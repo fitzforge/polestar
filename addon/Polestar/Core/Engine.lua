@@ -33,6 +33,7 @@ ns.RegisterDefaults("behavior", {
 	guideEnd = "ask", -- "ask" | "continue": at the end of a leveling guide the guide-end window asks (UI/GuideEnd.lua), or the next guide loads by itself; other guides always go on (Own.endAsks)
 	autoSelectGuide = true,
 	skipGrey = true, -- on since 0.4.3 for a new account and a new profile; profiles saved before keep theirs (the migration below)
+	chainOnly = false, -- going back to a leveling guide behind one open in another tab: only the quests a later guide needs (Own.chainOnlyIn)
 	deathskips = false, -- `die` goals (deathskips) apply; never on a Hardcore character (Own.deathskips)
 	warnClosing = false, -- name what an offered quest closes for good, and leave its accept to the player (Closes.lua)
 	closeSkipped = true, -- close the quest window the game opens after an auto accept/turn-in when it shows only quests the guide skips (Automation.lua)
@@ -326,6 +327,8 @@ function Own.chainOf(g)
 	end
 	local open = {}
 	local pres, accepts = {}, {}
+	-- laterTurnins: the hand-ins of the guides after g ({ goal, ... }, once per quest), for Chain quests only.
+	local laterTurnins, turninSeen = {}, {}
 	-- unknown: a guide down the chain is not loaded, so what it needs is not known.
 	local unknown = false
 	local seenIds, queue, head = {}, { g }, 1
@@ -347,6 +350,9 @@ function Own.chainOf(g)
 						if type(goal.pre) == "table" then list[#list + 1] = goal.pre end
 						if type(goal.preAll) == "table" then list[#list + 1] = goal.preAll end
 						accepts[#accepts + 1] = goal
+					elseif goal.t == "turnin" and goal.quest and cur ~= g and not turninSeen[goal.quest] then
+						turninSeen[goal.quest] = true
+						laterTurnins[#laterTurnins + 1] = goal
 					end
 				end
 			end
@@ -364,7 +370,7 @@ function Own.chainOf(g)
 		end
 	end
 	if queue[head] then unknown = true end -- past the walk's cap
-	c.chain, c.open = { accepts = accepts, pres = pres, unknown = unknown }, open
+	c.chain, c.open = { accepts = accepts, pres = pres, unknown = unknown, ids = seenIds, laterTurnins = laterTurnins }, open
 	return c.chain
 end
 
@@ -455,7 +461,16 @@ end
 -- accept it leads to; nil when the setting is off or the accept is not grey
 -- and open.
 local function greyNeed(goal)
-	if not (goal.t == "accept" or goal.direct) or not goal.qlvl or not ns.Get("behavior.skipGrey") or Own.everyStep(guide) then return nil end
+	if not (goal.t == "accept" or goal.direct) then return nil end
+	-- Chain quests only (Own.chainOnlyIn): every accept not taken yet, grey or
+	-- not, stays only when a later guide needs it (Own.chainOnlyNeeds); the
+	-- second result says the guide is in that mode.
+	if goal.quest and Own.chainOnlyIn(guide) then
+		local C, q = Compat(), goal.quest
+		if C.IsOnQuest(q) or questDone(q) then return nil, true end
+		return Own.chainOnlyNeeds(guide, player.level or 1)[q] or false, true
+	end
+	if not goal.qlvl or not ns.Get("behavior.skipGrey") or Own.everyStep(guide) then return nil end
 	local C = Compat()
 	local level = player.level or 1
 	if not Own.greyOut(goal.qlvl, level) then return nil end
@@ -578,6 +593,65 @@ local function layoutOf(g)
 	end
 	Own.layoutCache[g.steps] = l
 	return l
+end
+
+-- "Chain quests only" (behavior.chainOnly): going back to a leveling guide
+-- that leads to one open in another tab (a fresh start's "Open <guide>", a
+-- character out-levelling a zone in a dungeon), the guide keeps only what the
+-- guides after it need, grey or not: the prerequisites of their accepts that
+-- are not grey at the character's level (down the chain, this guide's own
+-- accepts included: a lead-in here to a quest here that opens one there), and
+-- the quests they hand in without taking them, with what those need. Each
+-- such quest maps to the accept or hand-in of the later guide it leads to.
+-- Cached per guide and level beside chainNeeds. -> { [q] = goal }
+function Own.chainOnlyNeeds(g, level)
+	local chain = Own.chainOf(g)
+	local c = chainNeedsCache[g]
+	local key = "chainOnly:" .. level
+	local set = c[key]
+	if set then return set end
+	local l = layoutOf(g)
+	local open = {}
+	for _, goal in ipairs(chain.accepts) do
+		if not l.stepOf[goal] and not Own.greyOut(goal.qlvl, level) then open[#open + 1] = goal end
+	end
+	local carried = {}
+	for _, goal in ipairs(chain.laterTurnins) do
+		if l.accepts[goal.quest] then
+			carried[#carried + 1] = goal
+			open[#open + 1] = goal
+		end
+	end
+	set = Own.needsFrom(chain.pres, open)
+	for _, goal in ipairs(carried) do
+		if set[goal.quest] == nil then set[goal.quest] = goal end
+	end
+	c[key] = set
+	return set
+end
+
+-- Whether guide g runs as "Chain quests only": the setting on, a leveling
+-- guide, and a guide after it (`next`, every route choice, down the chain) is
+-- open in another tab, so the player went back to it. Read once per
+-- evaluation (Own.behindTab: the tabs are further down the file).
+Own.chainOnlyMemo = {}
+function Own.chainOnlyIn(g)
+	if not (g and ns.Get("behavior.chainOnly") and Own.leveling(g)) then return false end
+	local m = Own.chainOnlyMemo
+	if m.gen == generation and m.guide == g then return m.val end
+	local val = Own.behindTab(g)
+	m.gen, m.guide, m.val = generation, g, val
+	return val
+end
+
+-- A quest in the log that Chain quests only leaves out of the loaded guide:
+-- no later guide needs it and it is not ready to hand in (one ready to hand
+-- in stays: its XP is a talk away). Its objectives and hand-in go with it.
+function Own.chainOnlyLog(q)
+	if not (q and Own.chainOnlyIn(guide)) then return false end
+	local C = Compat()
+	if not C.IsOnQuest(q) or C.IsQuestReadyForTurnIn(q) or questDone(q) then return false end
+	return Own.chainOnlyNeeds(guide, player.level or 1)[q] == nil
 end
 
 -- A plain `collect` or `use` (no quest) of an item that an accept before it
@@ -772,6 +846,7 @@ local function goalApplies(goal)
 			if (rank or 0) < (goal.profRank or 1) then return false end
 		end
 	end
+	if goal.quest and Own.chainOnlyLog(goal.quest) then return false end
 	local out = goal.quest and guide and Own.leftOut[guide.id]
 	local why = out and out[goal.quest]
 	if why and not questDone(goal.quest) then
@@ -7916,9 +7991,18 @@ local function goalView(s, g, goal, stepStatus, group)
 		local way = Own.travelWayFor(s, g)
 		if way then text = way end
 	end
-	local need = player and greyNeed(goal)
+	local need, chainOnly = nil, nil
+	if player then need, chainOnly = greyNeed(goal) end
 	-- A grey accept "Skip grey quests" keeps: the open accept it leads to.
+	-- With Chain quests only, every accept kept: the later guide's quest it
+	-- leads to, or the later guide's hand-in of this very quest.
 	local opens = need or nil
+	local keptText = nil
+	if opens and chainOnly then
+		keptText = opens.quest == goal.quest and L["Kept: a later guide hands it in"] or L["Kept for a later guide: opens %s"]:format(ns.Quoted(questTitle(opens)))
+	elseif opens then
+		keptText = L["Grey, kept: opens %s"]:format(ns.Quoted(questTitle(opens)))
+	end
 	return {
 		index = g,
 		group = group,
@@ -7972,7 +8056,7 @@ local function goalView(s, g, goal, stepStatus, group)
 		lost = lost or nil,
 		skippedGrey = need == false or nil,
 		keptGrey = opens and opens.quest or nil,
-		keptGreyText = opens and L["Grey, kept: opens %s"]:format(ns.Quoted(questTitle(opens))) or nil,
+		keptGreyText = keptText,
 		-- A hearth goal still to do while the Hearthstone waits, or while
 		-- travelling there is about as fast (#576, Own.hearthText).
 		hearthText = (status == "active" or status == "pending") and Own.hearthText(goal) or nil,
@@ -9296,6 +9380,18 @@ local function tabIndexOf(id)
 		if tabs[i].guide.id == id then return i end
 	end
 	return nil
+end
+
+-- Whether a guide after guide g (Own.chainOf: `next`, every route choice) is
+-- open in a tab (Own.chainOnlyIn). The loaded tab's guide is the live one.
+function Own.behindTab(g)
+	local ids = Own.chainOf(g).ids
+	for i = 1, #tabs do
+		local t = tabs[i]
+		local id = (t == loaded and guide or t.guide).id
+		if id ~= g.id and ids[id] then return true end
+	end
+	return false
 end
 
 -- Guides ever opened in a tab, for the picker's "started" state.
@@ -15373,6 +15469,9 @@ function Engine.LeftOutHere(i, alone)
 		end
 		local list = l.accepts[q]
 		local a = (goal.t == "accept" or goal.direct) and goal or (list and list[1] and list[1].goal)
+		if Own.chainOnlyLog(q) or (a and Own.chainOnlyIn(guide) and greyNeed(a) == false) then
+			return add(s, goal, "chainOnly", L["No later guide needs it (Chain quests only)"], { kind = "chainOnly" })
+		end
 		if a and greyNeed(a) == false then
 			return add(s, goal, "grey", L["Grey for you: pays %d%% XP (Skip grey quests)"]:format(share(a.qlvl)), { kind = "skipGrey" })
 		end
@@ -20863,7 +20962,7 @@ ns.On("SETTING_CHANGED", function(path)
 	-- Turned off, every quest the catch-up left out is back at once (the guide
 	-- window's "Turn off" under "left out here", Engine.LeftOutHere).
 	if path == "behavior.skipGrey" and not ns.Get("behavior.skipGrey") then Own.leftOut, Own.leftOutWhy = {}, {} end
-	if path == "behavior.groupQuests" or path == "behavior.deathskips" or path == "behavior.skipGrey" then requestUpdate() end
+	if path == "behavior.groupQuests" or path == "behavior.deathskips" or path == "behavior.skipGrey" or path == "behavior.chainOnly" then requestUpdate() end
 end)
 
 -- A quest that left the log while the window asks (Engine.LostQuestion) is
