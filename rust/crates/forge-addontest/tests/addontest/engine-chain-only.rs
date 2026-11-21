@@ -198,6 +198,33 @@ emit({ guide = g.id, kept = kept, out = out })
 	assert!(out["out"].as_u64().unwrap_or(0) > 0, "the rest of Redridge is left out: {out}");
 }
 
+// A later guide opened before its lead-ins: its plan leaves Onward out (Lead-in and Middle are in Early, far off).
+// Doing them, in any guide, plans the open tab again: Onward is back without reopening it, and the tab stays open.
+#[test]
+fn a_lead_in_handed_in_brings_the_quest_it_leads_to_back_into_the_open_later_guide() {
+	let report = r#"
+local function has(q)
+	for _, step in ipairs(E.GetGuide().steps) do
+		for _, gl in ipairs(step.goals) do if gl.t == "accept" and gl.quest == q then return true end end
+	end
+	return false
+end
+E.SetGuide("test/later"); flush()
+stub.fire("QUEST_LOG_UPDATE"); stub.advance(1)
+local before = has(401)
+local w = stub.world
+w.accept(301, {}); stub.advance(0.5); w.turnIn(301); stub.advance(0.5)
+local mid = has(401)
+w.accept(302, {}); stub.advance(0.5); w.turnIn(302); stub.advance(1)
+emit({ guide = E.GetGuide().id, before = before, mid = mid, after = has(401), tabs = #E.GetTabs() })
+"#;
+	let out = run_with(NEAR_GUIDES, false, "", report);
+	assert_eq!(out["before"], false, "planned out before its lead-ins: {out}");
+	assert_eq!(out["after"], true, "back once they are done: {out}");
+	assert_eq!(out["guide"], "test/later", "{out}");
+	assert_eq!(out["tabs"], 1, "{out}");
+}
+
 #[test]
 fn without_the_codex_only_the_chain_stays() {
 	let out = run_with(NEAR_GUIDES, true, BEHIND, NEAR_REPORT);

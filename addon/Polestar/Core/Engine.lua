@@ -21919,6 +21919,60 @@ function Own.replan(id)
 	evaluate()
 end
 
+-- A lead-in done elsewhere: a tab's plan (Own.feederPlan) left out the
+-- accepts of chains the player had not started (guide.hidden, the Duskwood
+-- quests that follow on from Redridge's). Accepting or handing in a quest on
+-- the way to one of them, in any guide, plans that tab again (Own.replan)
+-- once the quest log shows it, so the chain is back without reopening it.
+-- Own.leadinsSeen: the quests accepted or handed in since the last log update.
+Own.leadinsSeen = {}
+function Own.leadsTo(g, seen)
+	local hidden = g.hidden
+	if type(hidden) ~= "table" or next(hidden) == nil then return false end
+	local pres = Own.chainOf(g.base or g, true).pres
+	local visited, queue, head = {}, {}, 1
+	for q, h in pairs(hidden) do
+		if seen[q] or (h.need and seen[h.need]) then return true end
+		queue[#queue + 1] = q
+	end
+	while queue[head] do
+		local q = queue[head]
+		head = head + 1
+		for _, list in ipairs(pres[q] or NONE) do
+			for _, p in ipairs(list) do
+				if seen[p] then return true end
+				if not visited[p] then
+					visited[p] = true
+					queue[#queue + 1] = p
+				end
+			end
+		end
+	end
+	return false
+end
+
+function Own.replanLeadins()
+	local seen = Own.leadinsSeen
+	if next(seen) == nil then return end
+	Own.leadinsSeen = {}
+	sync()
+	local ids = {}
+	for _, t in ipairs(tabs) do
+		if Own.leadsTo(t.guide, seen) then ids[#ids + 1] = t.guide.id end
+	end
+	for _, id in ipairs(ids) do Own.replan(id) end
+end
+
+for _, event in ipairs({ "QUEST_ACCEPTED", "QUEST_TURNED_IN" }) do
+	ns.RegisterEvent(event, function(_, a, b)
+		local q = event == "QUEST_ACCEPTED" and type(b) == "number" and b or a
+		if type(q) == "number" then Own.leadinsSeen[q] = true end
+	end)
+end
+ns.RegisterEvent("QUEST_LOG_UPDATE", function()
+	if ns.IsLoggedIn() and logReady then Own.replanLeadins() end
+end)
+
 -- Guide `id` takes `steps` in place and for the session (Polestar.API.
 -- ReplaceSteps, Core/API.lua; the registry's part is Guides.ReplaceSteps).
 -- The player's done steps stay: those before the live step that the new
