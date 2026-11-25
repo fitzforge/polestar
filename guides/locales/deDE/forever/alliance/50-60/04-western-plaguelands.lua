@@ -255,33 +255,38 @@ return {
 
 	-- Step 44: Andorhal
 	["Andorhal"] = "Andorhal",
-	-- {item:12627} Temporal Displacer · {quest:5154} The Annals of Darrowshire · {quest:5537} Skeletal Fragments · {npc:1852} Araj the Summoner
-	-- plural, as words: Temporal Parasites = {npc:10717} Temporal Parasite · Skeletal Warlords = {npc:1788} Skeletal Warlord · Flesh Golems = {npc:1805} Flesh Golem
-	-- alt: ["Use the {item:12627} by the grain silos to draw out Temporal Parasites. {quest:5154} is one of the musty tomes in the town hall. Every skeleton in town drops {quest:5537}.\nCareful: the Temporal Parasites are 55-57, and Skeletal Warlords and Flesh Golems (57, elites) walk the streets: draw the parasites out by the silos, one at a time, and let the elites pass."] = "Benutze den {item:12627} bei den Getreidesilos, um Temporale Parasiten hervorzulocken. {quest:5154} ist einer der muffigen Folianten im Rathaus. Jedes Skelett in der Stadt droppt {quest:5537}.\nVorsicht: Die Temporalen Parasiten sind 55-57, und Skelettkriegsherren und Fleischgolems (57, Elite) laufen durch die Straßen: Lock die Parasiten einzeln bei den Silos hervor und lass die Elites vorbeiziehen."
-	["Use the {item:12627} by the grain silos to draw out Temporal Parasites. {quest:5154} is one of the musty tomes in the town hall. Every skeleton in town drops {quest:5537}.\nCareful: the Temporal Parasites are 56, and Skeletal Warlords and Flesh Golems (57, elites) walk the streets: draw the parasites out by the silos, one at a time, and let the elites pass.\n{npc:1852} is elite: grouping up is advised. He guards his phylactery in the middle of Andorhal."] = "Benutze das {item:12627} bei den Getreidesilos, um Zeitparasiten herauszulocken. {quest:5154} ist einer der moderigen Folianten im Rathaus. Jedes Skelett in der Stadt lässt {quest:5537} fallen.\nVorsicht: Die Zeitparasiten sind Stufe 55–57, und Skelettkriegsherren und Fleischgolems (57, Elite) laufen durch die Straßen: Lock die Parasiten einzeln bei den Silos heraus und lass die Eliten passieren.\n{npc:1852} ist ein Elite: Eine Gruppe wird empfohlen. Er bewacht sein Phylakterium in der Mitte von Andorhal.",
+	-- {quest:5154} The Annals of Darrowshire · {quest:5537} Skeletal Fragments · {npc:1852} Araj the Summoner
+	-- plural, as words: Skeletal Warlords = {npc:1788} Skeletal Warlord · Flesh Golems = {npc:1805} Flesh Golem
+	["{quest:5154} is one of the musty tomes in the town hall. Every skeleton in town drops {quest:5537}.\nCareful: Skeletal Warlords and Flesh Golems (57, elites) walk the streets: let them pass.\n{npc:1852} is elite: grouping up is advised. He guards his phylactery in the middle of Andorhal."] = "",
 
-	-- Step 45: Chromie
+	-- Step 45: Andorhal's grain silos
+	["Andorhal's grain silos"] = "",
+	-- {item:12627} Temporal Displacer
+	-- plural, as words: Temporal Parasites = {npc:10717} Temporal Parasite · Skeletal Warlords = {npc:1788} Skeletal Warlord · Flesh Golems = {npc:1805} Flesh Golem
+	["Use the {item:12627} by each grain silo on the north side of town to draw out Temporal Parasites, one silo after another.\nCareful: the Temporal Parasites are 55-57: draw them out one silo at a time, away from the Skeletal Warlords and Flesh Golems (57, elites) in the streets."] = "",
+
+	-- Step 46: Chromie
 	-- {quest:5210} Brother Carlin · {area:2268} Light's Hope Chapel
 	["{quest:5210}, at {area:2268}: keep it"] = "{quest:5210}, bei der {area:2268}: Behalte es",
 
-	-- Step 46: Sorrow Hill: kill these as you meet them
-	-- alt: ["{npc:1852} is elite: grouping up is advised. He guards his phylactery in the middle of Andorhal.\nSmall lockboxes lie in the rubble all over Andorhal; each holds a watch.\nCareful: Ghouls and skeletons usually stand next to the boxes and attack when you come close. Searing ghouls also hurt anyone nearby and will break stealth."] = "{npc:1852} ist Elite: Eine Gruppe wird empfohlen. Er bewacht sein Phylakterium mitten in Andorhal.\nKleine Schließkassetten liegen überall in den Trümmern von Andorhal; jede enthält eine Uhr.\nVorsicht: Ghule und Skelette stehen meist neben den Kassetten und greifen an, wenn du nahe kommst. Searing Ghouls verletzen außerdem jeden in der Nähe und brechen die Tarnung."
-	["Small lockboxes lie in the rubble all over Andorhal; each holds a watch.\nCareful: Ghouls and skeletons usually stand next to the boxes and attack when you come close. Searing ghouls also hurt anyone nearby and will break stealth."] = "Kleine Schließkästen liegen im Schutt überall in Andorhal; jeder birgt eine Uhr.\nVorsicht: Ghule und Skelette stehen meist neben den Kästen und greifen an, wenn du nah kommst. Siedende Ghule verletzen auch alle in der Nähe und durchbrechen dein Schleichen.",
+	-- Step 47: Sorrow Hill: kill these as you meet them
+	-- was: ["{npc:1852} is elite: grouping up is advised. He guards his phylactery in the middle of Andorhal.\nSmall lockboxes lie in the rubble all over Andorhal; each holds a watch.\nCareful: Ghouls and skeletons usually stand next to the boxes and attack when you come close. Searing ghouls also hurt anyone nearby and will break stealth."] = "{npc:1852} ist Elite: Eine Gruppe wird empfohlen. Er bewacht sein Phylakterium mitten in Andorhal.\nKleine Schließkassetten liegen überall in den Trümmern von Andorhal; jede enthält eine Uhr.\nVorsicht: Ghule und Skelette stehen meist neben den Kassetten und greifen an, wenn du nahe kommst. Searing Ghouls verletzen außerdem jeden in der Nähe und brechen die Tarnung."
+	["Small lockboxes lie in the rubble all over Andorhal; each holds a watch.\nCareful: Ghouls and skeletons usually stand next to the boxes and attack when you come close. Searing ghouls also hurt anyone nearby and will break stealth."] = "",
 
-	-- Step 48: Writhing Haunt cauldron
+	-- Step 49: Writhing Haunt cauldron
 	-- {area:202} Writhing Haunt
 	["{area:202} cauldron"] = "Kessel: {area:202}",
 	-- {area:202} Writhing Haunt · {npc:10739} Mulgris Deepriver
 	-- alt: ["The cauldron sits at the {area:202}, by {npc:10739}' farm."] = "Der Kessel steht am Ort {area:202}, bei {npc:10739}' Hof."
 	["The cauldron sits at the {area:202}, by {npc:10739}' farm, east of Andorhal."] = "Der Kessel steht im {area:202}, beim Bauernhaus von {npc:10739}, östlich von Andorhal.",
 
-	-- Step 49: Chillwind Camp
+	-- Step 50: Chillwind Camp
 	-- {area:201} Gahrron's Withering
 	["{area:201}'s cauldron, on this guide's ride north-east"] = "Der Kessel des {area:201}, auf der Fahrt nach Nordosten dieses Guides",
 	-- {area:976} Gadgetzan
 	["Arbington's next task goes to {area:976}, behind the route now: skip it."] = "Arbingtons nächste Aufgabe führt zum {area:976}, liegt hinter der Route: Überspringe sie.",
 
-	-- Step 50: Fly to Stormwind
+	-- Step 51: Fly to Stormwind
 	-- {zone:1453} Stormwind
 	["Fly to {zone:1453}"] = "Flieg nach {zone:1453}",
 	-- {zone:1453} Stormwind · {npc:10778} Janice Felstone
@@ -289,13 +294,13 @@ return {
 	-- {area:3197} Chillwind Camp
 	["{area:3197} flight master"] = "Flugmeister in {area:3197}",
 
-	-- Step 51: Stormwind Keep
+	-- Step 52: Stormwind Keep
 	-- {npc:332} Master Mathias Shaw
 	["{npc:332}, in SI:7"] = "{npc:332}, bei SI:7",
 	-- {quest:6184} Flint Shadowmore · {area:3197} Chillwind Camp
 	["{quest:6184} at {area:3197}, on the flight back"] = "{quest:6184} im {area:3197}, auf dem Rückflug",
 
-	-- Step 52: Stormwind
+	-- Step 53: Stormwind
 	-- {npc:14722} Clavicus Knavingham · {item:14047} Runecloth
 	["{npc:14722} takes sixty Silk, sixty Mageweave and sixty {item:14047}: hand in what you carry (or buy at the Auction House), skip the rest."] = "{npc:14722} nimmt sechzig Seidenstoff, sechzig Magiestoff und sechzig {item:14047}: Gib ab, was du dabeihast (oder kaufe es im Auktionshaus), den Rest überspring.",
 	-- {npc:3520} Ol' Emma
@@ -305,65 +310,65 @@ return {
 	-- {npc:14722} Clavicus Knavingham · {object:2096} Trade District
 	["{npc:14722}, in the {object:2096}"] = "{npc:14722}, im {object:2096}",
 
-	-- Step 53: Fly to Chillwind Camp
+	-- Step 54: Fly to Chillwind Camp
 	-- {area:3197} Chillwind Camp
 	["Fly to {area:3197}"] = "Flieg nach {area:3197}",
 	-- {zone:1453} Stormwind
 	["{zone:1453} flight master"] = "Flugmeister von {zone:1453}",
 
-	-- Step 54: Flint Shadowmore
+	-- Step 55: Flint Shadowmore
 	-- {area:2260} Marris Stead · {zone:1423} Eastern Plaguelands
 	["The agents' remains lie at the {area:2260} in the {zone:1423}, on this guide's ride east"] = "Die Überreste der Agenten liegen im {area:2260} im {zone:1423}, auf der Fahrt nach Osten dieses Guides",
 
-	-- Step 55: Kirsta Deepshadow
+	-- Step 56: Kirsta Deepshadow
 	-- {npc:11610} Kirsta Deepshadow
 	["Ride north up the road to the Northridge lumber mill; {npc:11610} hides at the camp's edge."] = "Reite auf der Straße nach Norden zum Holzlager Northridge; {npc:11610} versteckt sich am Rand des Lagers.",
 
-	-- Step 56: The Scarlet Crusade
+	-- Step 57: The Scarlet Crusade
 	["The Scarlet Crusade"] = "Der Scharlachrote Kreuzzug",
 	-- {area:190} Hearthglen
 	-- plural, as words: Scarlet Medics = {npc:10605} Scarlet Medic
 	["The Scarlet Medics, Hunters, Knights and Mages patrol the lumber camp and the road toward {area:190}."] = "Scharlachrote Sanitäter, Jäger, Ritter und Magier patrouillieren durch das Holzlager und auf der Straße Richtung {area:190}.",
 
-	-- Step 58: Radley and Durgen
+	-- Step 59: Radley and Durgen
 	["Radley and Durgen"] = "Radley und Durgen",
 	-- {npc:11613} Huntsman Radley · {npc:11610} Kirsta Deepshadow · {npc:11611} Cavalier Durgen · {area:190} Hearthglen
 	-- alt: ["{npc:11613} walks the Northridge camp east of {npc:11610}; {npc:11611} guards the tower at {area:190}'s southern approach.\nCareful: Guards stand at the tower's base and one more circles it on patrol. Clear them before you engage Durgen so they don't join the fight."] = "{npc:11613} läuft durch das Lager von Northridge östlich von {npc:11610}; {npc:11611} bewacht den Turm an der südlichen Zufahrt von {area:190}.\nVorsicht: Wachen stehen am Fuß des Turms, und eine weitere kreist patrouillierend um ihn. Räume sie, bevor du Durgen angreifst, damit sie sich dem Kampf nicht anschließen."
 	["{npc:11613} (56) walks the Northridge camp east of {npc:11610}; {npc:11611} (57) guards the tower at {area:190}'s southern approach.\nCareful: Guards stand at the tower's base and one more circles it on patrol. Clear them before you engage Durgen so they don't join the fight."] = "{npc:11613} (56) läuft im Holzlager Northridge östlich von {npc:11610} umher; {npc:11611} (57) bewacht den Turm am südlichen Zugang zum {area:190}.\nVorsicht: Wachen stehen am Fuß des Turms, und eine weitere patrouilliert um ihn. Räume sie auf, bevor du dich auf Durgen einlässt, damit sie nicht mitkämpfen.",
 
-	-- Step 59: Kirsta Deepshadow
+	-- Step 60: Kirsta Deepshadow
 	-- {npc:11610} Kirsta Deepshadow
 	["{npc:11610} hides at the lumber camp's edge."] = "{npc:11610} versteckt sich am Rand des Holzfällerlagers.",
 
-	-- Step 60: Hearthglen overlook
+	-- Step 61: Hearthglen overlook
 	-- {area:190} Hearthglen
 	["{area:190} overlook"] = "Aussichtspunkt über {area:190}",
 	-- {area:190} Hearthglen
 	["Climb the hill west of {area:190} to look down on the town.\nCareful: Sentinels posted at the gate can detect stealthed players. Additional sentinels are found within the town, and an elite walks a patrol route nearby."] = "Steig den Hügel westlich von {area:190} hinauf, um auf die Stadt hinabzublicken.\nVorsicht: Am Tor postierte Wachposten können getarnte Spieler entdecken. In der Stadt stehen weitere Wachposten, und ein Elite patrouilliert in der Nähe.",
 
-	-- Step 62: Tirion Fordring
+	-- Step 63: Tirion Fordring
 	-- {npc:1855} Tirion Fordring · {area:2277} Plaguewood · {area:2627} Terrordale
 	["Ride east to the border river: {npc:1855} lives in a small hut on the bank. His hunts are in the {area:2277} and {area:2627}, at the end of this guide's ride east."] = "Reite nach Osten zum Grenzfluss: {npc:1855} lebt in einer kleinen Hütte am Ufer. Seine Jagden liegen im {area:2277} und {area:2627}, am Ende der Fahrt nach Osten dieses Guides.",
 
-	-- Step 63: Gahrron's Withering
+	-- Step 64: Gahrron's Withering
 	-- {npc:1855} Tirion Fordring · {area:201} Gahrron's Withering · {npc:11078} Cauldron Lord Soulwrath
 	["Ride south from {npc:1855}'s hut to {area:201}. {npc:11078} (58) guards the cauldron.\nCareful: Soulwrath is level 58, a level over you here: clear the ghouls around the cauldron first and pull him alone."] = "Reite von der Hütte von {npc:1855} nach Süden zum {area:201}. {npc:11078} (58) bewacht den Kessel.\nVorsicht: Soulwrath ist Stufe 58, hier eine Stufe über dir: Räume zuerst die Ghule um den Kessel und zieh ihn allein.",
 	-- {npc:11053} High Priestess MacDonnell · {area:3197} Chillwind Camp
 	["For {npc:11053} at {area:3197}, at the end of this guide"] = "Für {npc:11053} im {area:3197}, am Ende dieses Guides",
 
-	-- Step 64: Marris Stead
+	-- Step 65: Marris Stead
 	-- {zone:1423} Eastern Plaguelands · {area:2260} Marris Stead · {area:2262} Darrowshire · {npc:11878} Nathanos Blightcaller
 	["Ride east into the {zone:1423}: the {area:2260} is the farm north of the southern road, north-west of {area:2262}. The three agents' remains are bone outlines on the ground: one by the road south of the farm, one on the hill east of the house, one on the mound in front of it.\nCareful: {npc:11878} (level 62 elite) and his elite hounds stand in front of the house: take the remains on the mound from the side and do not pull him. You don't have to fight him."] = "Reite nach Osten ins {zone:1423}: Der {area:2260} ist der Bauernhof nördlich der südlichen Straße, nordwestlich von {area:2262}. Die Überreste der drei Agenten sind Knochenumrisse am Boden: einer bei der Straße südlich des Bauernhofs, einer auf dem Hügel östlich des Hauses, einer auf dem Hügel davor.\nVorsicht: {npc:11878} (Stufe 62, Elite) und seine Elite-Hunde stehen vor dem Haus: Nimm die Überreste auf dem Hügel von der Seite und zieh ihn nicht. Du musst ihn nicht bekämpfen.",
 	["Close enough to see the Blightcaller in front of the house"] = "Nah genug, um den Blightcaller vor dem Haus zu sehen",
 
-	-- Step 65: Eastern Plaguelands: kill these as you meet them
+	-- Step 66: Eastern Plaguelands: kill these as you meet them
 	-- {zone:1423} Eastern Plaguelands
 	["{zone:1423}: kill these as you meet them"] = "{zone:1423}: Töte sie, wenn du ihnen begegnest",
 	-- {zone:1423} Eastern Plaguelands · {area:2268} Light's Hope Chapel
 	-- plural, as words: Plaguehound Runts = {npc:8596} Plaguehound Runt · Plaguebats = {npc:8600} Plaguebat · Gargantuan Plaguebats = {npc:272342} Gargantuan Plaguebat
 	["Ride east along the southern road across the {zone:1423} to {area:2268}: Plaguehound Runts and Plaguebats roam beside it.\nCareful: Gargantuan Plaguebats (60) fly among the smaller bats near the western border: take the Plaguebats of your level."] = "Reite nach Osten entlang der südlichen Straße durch {zone:1423} zum {area:2268}: Seuchenhundwelpen und Seuchenfledermäuse streifen daneben.\nVorsicht: Riesige Seuchenfledermäuse (60) fliegen unter den kleineren Fledermäusen nahe der Westgrenze: Nimm die Seuchenfledermäuse deiner Stufe.",
 
-	-- Step 66: Light's Hope Chapel
+	-- Step 67: Light's Hope Chapel
 	-- {npc:11063} Carlin Redpath · {area:2264} Corin's Crossing
 	["{npc:11063}'s next task, at {area:2264}, is among Scourge of 58-58: skip it."] = "{npc:11063}s nächste Aufgabe bei {area:2264} liegt zwischen Geißel-Mobs der Stufe 58-58: Überspringe sie.",
 	-- {npc:11038} Caretaker Alen · {npc:11140} Egan · {area:2627} Terrordale
@@ -371,114 +376,114 @@ return {
 	-- {npc:11038} Caretaker Alen · {npc:12250} Zaeldarr the Outcast · {area:2261} Undercroft
 	["{npc:11038}'s {npc:12250} is a group quest in the {area:2261} (a level 54 elite)."] = "{npc:11038}s {npc:12250} ist eine Gruppenquest im {area:2261} (ein Elite der Stufe 54).",
 
-	-- Step 67: Carlin Redpath: Heroes of Darrowshire
+	-- Step 68: Carlin Redpath: Heroes of Darrowshire
 	-- {area:190} Hearthglen · {item:12955} Redpath's Shield · {area:201} Gahrron's Withering
 	-- plural, as words: Haunting Visions = {npc:4472} Haunting Vision
 	["The libram is inside {area:190} among elite Scarlet guards, and {item:12955} among Haunting Visions at {area:201}: a group quest."] = "Das Libram liegt im {area:190} zwischen Scharlachroten Eliten, und {item:12955} zwischen Spukvisionen im {area:201}: eine Gruppenquest.",
 
-	-- Step 68: Villains of Darrowshire
+	-- Step 69: Villains of Darrowshire
 	-- {area:2623} Infectis Scar · {area:2624} Blackwood Lake
 	-- plural, as words: Plaguehounds = {npc:8597} Plaguehound
 	["West into the middle of the zone: Marduk's sword lies in the {area:2623} and Horgus' skull at {area:2624}, north of it, each where ghosts fight; grown Plaguehounds hunt the plains between."] = "Nach Westen in die Mitte des Gebiets: Marduks Schwert liegt im {area:2623} und Horgus' Schädel im {area:2624}, nördlich davon, jeweils dort, wo Geister kämpfen; ausgewachsene Seuchenhunde jagen die Ebenen dazwischen.",
 	-- {item:12956} Skull of Horgus
 	["{item:12956}; underwater"] = "{item:12956}; unter Wasser",
 
-	-- Step 69: Light's Hope Chapel
+	-- Step 70: Light's Hope Chapel
 	-- {npc:11063} Carlin Redpath
 	["Back east to {npc:11063} at the chapel."] = "Zurück nach Osten zu {npc:11063} bei der Kapelle.",
 
-	-- Step 70: Aurora Skycaller
+	-- Step 71: Aurora Skycaller
 	-- {area:2276} Quel'Lithien Lodge · {area:2277} Plaguewood
 	["Ride north-west to {area:2276}, at the edge of the {area:2277}."] = "Reite nach Nordwesten zur {area:2276}, am Rand des Gebiets {area:2277}.",
 
-	-- Step 71: Plaguewood: kill these as you meet them
+	-- Step 72: Plaguewood: kill these as you meet them
 	-- {area:2277} Plaguewood
 	["{area:2277}: kill these as you meet them"] = "{area:2277}: Töte sie, wenn du ihnen begegnest",
 	-- {area:2277} Plaguewood · {area:2627} Terrordale · {item:15042} Empty Termite Jar
 	-- plural, as words: Frenzied Plaguehounds = {npc:8598} Frenzied Plaguehound · Carrion Devourers = {npc:8605} Carrion Devourer
 	["West through the {area:2277} to {area:2627}: fill the {item:15042} at the big termite mounds, and kill the Frenzied Plaguehounds and the Carrion Devourers on the way.\nCareful: the Frenzied Plaguehounds are 57-58: pull them one at a time."] = "Nach Westen durch den {area:2277} zum {area:2627}: Fülle das {item:15042} an den großen Termitenhügeln und töte unterwegs die Rasenden Seuchenhunde und die Aasfresser.\nVorsicht: Die Rasenden Seuchenhunde sind Stufe 57–58: Zieh sie einzeln.",
 
-	-- Step 72: Augustus the Touched
+	-- Step 73: Augustus the Touched
 	-- {npc:12384} Augustus the Touched · {area:2627} Terrordale · {npc:11140} Egan
 	["{npc:12384} lives in the ruined hut in {area:2627}, and his receipt book lies in the ruined inn nearby. {npc:11140} stands by {npc:12384}' hut."] = "{npc:12384} lebt in der zerstörten Hütte im {area:2627}, und sein Quittungsbuch liegt im zerstörten Gasthaus in der Nähe. {npc:11140} steht bei der Hütte von {npc:12384}.",
 
-	-- Step 74: Tirion Fordring
+	-- Step 75: Tirion Fordring
 	-- {npc:1855} Tirion Fordring · {area:2627} Terrordale · {area:2626} Terrorweb Tunnel
 	-- plural, as words: Crypt Fiends = {npc:8555} Crypt Fiend
 	["Cross the river west to {npc:1855}'s hut.\nCareful: the short way from {area:2627} to {npc:1855} is the {area:2626}, whose south mouth opens by his hut: Crypt Fiends, Walkers, Horrors and Slayers (61-61) stand close together inside. Pull them one at a time, or ride round by the road outside it."] = "Quer den Fluss nach Westen zur Hütte von {npc:1855}.\nVorsicht: Der kurze Weg vom {area:2627} zu {npc:1855} ist der {area:2626}, dessen südliche Mündung an seiner Hütte liegt: Kryptenschrecken, Walker, Horrors und Schlitzer (53–58) stehen dicht gedrängt darin. Zieh sie einzeln, oder reite auf der Straße um ihn herum.",
 
-	-- Step 76: Tirion Fordring
+	-- Step 77: Tirion Fordring
 	["Listen to his story"] = "Hör dir seine Geschichte an",
 
-	-- Step 77: Tirion Fordring: Of Forgotten Memories
+	-- Step 78: Tirion Fordring: Of Forgotten Memories
 	-- {quest:5781} Of Forgotten Memories · {npc:11886} Mercutio Filthgorger · {area:2261} Undercroft
 	["{quest:5781} is a group quest: {npc:11886} (57, elite) and his adds in the {area:2261}."] = "{quest:5781} ist eine Gruppenquest: {npc:11886} (57, Elite) und seine Adds im {area:2261}.",
 
-	-- Step 78: Undercroft
+	-- Step 79: Undercroft
 	-- {area:2261} Undercroft
 	["Cross the river south-east to the {area:2261}, the crypt in the south-west of the zone.\nCareful: About four non-elite adds come with Mercutio. They walk to the grave instead of appearing on the spot."] = "Quer den Fluss nach Südosten zum {area:2261}, der Krypta im Südwesten des Gebiets.\nVorsicht: Etwa vier Adds ohne Elite kommen mit Mercutio. Sie gehen zum Grab, statt auf der Stelle zu erscheinen.",
 	-- {item:14613} Taelan's Hammer · {npc:11886} Mercutio Filthgorger
 	["{item:14613}, from {npc:11886} (57, elite)"] = "{item:14613}, von {npc:11886} (57, Elite)",
 
-	-- Step 79: Tirion Fordring
+	-- Step 80: Tirion Fordring
 	-- {quest:5845} Of Lost Honor · {area:2277} Plaguewood · {area:3197} Chillwind Camp
 	["{quest:5845}'s symbol lies in the lake south of the {area:2277}: your group fetches it before the ride back to {area:3197}."] = "Das Symbol der {quest:5845} liegt im See südlich des {area:2277}: Deine Gruppe holt es, bevor es zurück nach {area:3197} geht.",
 
-	-- Step 80: Davil's Libram
+	-- Step 81: Davil's Libram
 	-- {item:12954} Davil's Libram · {area:190} Hearthglen · {npc:1839} Scarlet High Clerist
 	-- plural, as words: Scarlet Paladins = {npc:1834} Scarlet Paladin
 	["Careful: Scarlet Paladins (63-63) and priests guard {item:12954} inside {area:190}'s town hall. They are elite, and a {npc:1839} (63, elite) stands near the book. Go in with your group; stay out of the Clerist's reach."] = "Vorsicht: Scharlachrote Paladine (55–56) und Priester bewachen {item:12954} im Rathaus des {area:190}. Sie sind Elite, und ein {npc:1839} (63, Elite) steht nahe des Buches. Geh mit deiner Gruppe hinein; bleib außerhalb der Reichweite des Cleristen.",
 	-- {item:12954} Davil's Libram
 	["{item:12954}; inside"] = "{item:12954}; drinnen",
 
-	-- Step 81: Redpath's Shield
+	-- Step 82: Redpath's Shield
 	-- {area:201} Gahrron's Withering
 	["The shield lies east of the barn at {area:201}. Take your group around the barn to reach it."] = "Der Schild liegt östlich der Scheune im {area:201}. Führe deine Gruppe um die Scheune herum, um ihn zu erreichen.",
 
-	-- Step 82: Carlin Redpath
+	-- Step 83: Carlin Redpath
 	-- {npc:11063} Carlin Redpath · {area:2268} Light's Hope Chapel
 	["Back to {npc:11063} at {area:2268} with your group."] = "Zurück zu {npc:11063} im {area:2268} mit deiner Gruppe.",
 
-	-- Step 83: Eastern Plaguelands
+	-- Step 84: Eastern Plaguelands
 	-- {area:2277} Plaguewood · {area:2268} Light's Hope Chapel
 	["Ride to the lake south of the {area:2277}, north-west of {area:2268}."] = "Reite zum See südlich des {area:2277}, nordwestlich von {area:2268}.",
 	-- {quest:5845} Of Lost Honor
 	["The lake for {quest:5845}"] = "Der See für {quest:5845}",
 
-	-- Step 84: Of Lost Honor
+	-- Step 85: Of Lost Honor
 	["Underwater"] = "Unter Wasser",
 
-	-- Step 85: Tirion Fordring
+	-- Step 86: Tirion Fordring
 	-- {npc:1855} Tirion Fordring · {area:3197} Chillwind Camp
 	["West across the zone to {npc:1855}'s hut on the way back to {area:3197}."] = "Nach Westen quer durch das Gebiet zur Hütte von {npc:1855} auf dem Rückweg zum {area:3197}.",
 
-	-- Step 86: Western Plaguelands
+	-- Step 87: Western Plaguelands
 	-- {zone:1422} Western Plaguelands · {area:3197} Chillwind Camp
 	["Ride south-west through the {zone:1422} to {area:3197}."] = "Reite nach Südwesten durch {zone:1422} zum {area:3197}.",
 
-	-- Step 86: Chillwind Camp
-	["Dumah's next task sets a barrel down at Northridge, behind you now: skip it."] = "Dumahs nächste Aufgabe stellt ein Fass in Northridge ab, liegt hinter dir: Überspringe sie.",
+	-- Step 88: Chillwind Camp
+	["Dumah's next task sets a barrel down at Northridge, behind you now: skip it."] = "",
 
-	-- Step 88: Flint Shadowmore
+	-- Step 89: Flint Shadowmore
 	-- {zone:1453} Stormwind
 	["Highlord Bolvar in {zone:1453}, on the way out of this guide"] = "Hochlord Bolvar in {zone:1453}, auf dem Weg aus diesem Guide",
 
-	-- Step 90: Stormwind City
+	-- Step 91: Stormwind City
 	["Stormwind City"] = "Sturmwind",
 	-- {npc:1748} Highlord Bolvar Fordragon · {object:2117} Stormwind Keep
 	["{npc:1748}, in {object:2117}"] = "{npc:1748}, in {object:2117}",
 
-	-- Step 91: Stormwind
+	-- Step 92: Stormwind
 	-- {zone:1453} Stormwind · {npc:10778} Janice Felstone · {npc:10782} Royal Factor Bathrilor · {object:2096} Trade District · {npc:3520} Ol' Emma · {npc:14722} Clavicus Knavingham · {item:14047} Runecloth
 	["Without the flight to {zone:1453} at 56 earlier in this guide: {npc:10778}'s parcel goes to {npc:10782} in the {object:2096}, then {npc:3520} takes her own errand on the canals. {npc:14722} takes sixty Silk, sixty Mageweave and sixty {item:14047}: hand in what you carry (or buy at the Auction House), skip the rest."] = "Ohne den Flug nach {zone:1453} mit 56 früher in diesem Guide: Das Paket von {npc:10778} geht zu {npc:10782} in {object:2096}, dann nimmt {npc:3520} ihren eigenen Auftrag an den Kanälen an. {npc:14722} nimmt sechzig Seidenstoff, sechzig Magiestoff und sechzig {item:14047}: Gib ab, was du dabeihast (oder kaufe es im Auktionshaus), den Rest überspring.",
 	-- {npc:10778} Janice Felstone · {zone:1422} Western Plaguelands
 	["Emma's charm goes back to {npc:10778} in the {zone:1422}, behind you now: skip it."] = "Emmas Amulett geht zurück zu {npc:10778} in {zone:1422}, liegt hinter dir: Überspringe es.",
 
-	-- Step 92: Fly to Menethil Harbor
+	-- Step 93: Fly to Menethil Harbor
 	-- {area:150} Menethil Harbor
 	["Fly to {area:150}"] = "Flieg nach {area:150}",
 
-	-- Step 93: Boat to Theramore
+	-- Step 94: Boat to Theramore
 	-- {zone:2482} Mount Hyjal · {area:2255} Everlook
 	["Take the boat to Theramore: {zone:2482}, the next guide, starts with the flight to {area:2255}."] = "Nimm das Boot nach Theramore: {zone:2482}, der nächste Guide, beginnt mit dem Flug nach {area:2255}.",
 

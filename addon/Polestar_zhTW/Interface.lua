@@ -112,6 +112,29 @@
 --   Perf probe: measurements cleared.
 --   /polestar perf: on, off, report or reset
 --   Find what makes your game stutter: times Polestar's own work (on, off, report, reset)
+--
+-- Machine-translated, to be reviewed (0.4.3 guide titles, 24 Nov 2026): translated by an AI model
+-- (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing
+-- one: keep or fix it, and take it off this list. The interface texts:
+--   Quests in
+--   Passes through
+-- and, in guides/locales/zhTW/, these guides' route-order line (the Horde 55-56 guide's title too,
+-- whose zone name is the client's own):
+--   forever/alliance/30-40/05-arathi-highlands
+--   forever/alliance/40-50/01-stranglethorn-vale
+--   forever/alliance/40-50/07-un-goro-crater
+--   forever/alliance/50-60/01-burning-steppes
+--   forever/alliance/50-60/02-felwood
+--   forever/alliance/50-60/03-winterspring
+--   forever/horde/40-50/02-feralas
+--   forever/horde/40-50/05-the-hinterlands
+--   forever/horde/40-50/06-azshara
+--   forever/horde/50-60/01-un-goro-crater
+--   forever/horde/50-60/02-felwood
+--   forever/horde/50-60/03-winterspring
+--   forever/horde/50-60/04-azshara
+--   forever/horde/50-60/05-eastern-plaguelands
+--   forever/horde/50-60/06-silithus
 
 local ns = Polestar
 if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "zhTW") then return end
@@ -342,6 +365,14 @@ L["Requires level %d: kept for a later guide"] = "需要等級 %d：保留給之
 L["A guide later on your route takes this quest here: taken now, its step is done when you get there."] = "你路線上之後的某份指南會在這裡接取此任務：現在接取的話，到達該步驟時它就已完成。"
 -- L["For %s, later on your route."] = ""
 -- L["kill %s as you meet them"] = ""
+-- L["Escort, about %d min"] = ""
+-- L["Escort"] = ""
+-- L["%s; 1 in %d runs fails"] = ""
+-- L["%s. Optional: the route doesn't need it."] = ""
+-- L["Kept for %s"] = ""
+-- L["Hand in %s to %s, who walks around here: look inside the circle on the map"] = ""
+-- L["A quest you carry that the route does not work here: its work is nearby."] = ""
+-- L["%s at %s"] = ""
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "選擇一項獎勵以完成繳交。"
@@ -590,6 +621,10 @@ L["Ride to the entrance"] = "騎乘前往入口"
 -- L["List the flight paths Polestar knows you have (reset: forget them)"] = ""
 -- L["Faster if you have the flight path at %s"] = ""
 -- L["Ask %s to teleport you to %s"] = ""
+-- L["Riding the boat to %s"] = ""
+-- L["Riding the zeppelin to %s"] = ""
+-- L["Riding the airship to %s"] = ""
+-- L["Riding the tram to %s"] = ""
 
 -- Nav/Journey.lua
 L["%s %d, %d"] = "%s %d, %d"
@@ -703,6 +738,8 @@ L["Airship to %s"] = "前往 %s 的飛艇"
 -- Quests/Tracker.lua
 L["Done"] = "已完成"
 L["Not done"] = "未完成"
+-- L["Hand-ins"] = ""
+-- L["Objectives"] = ""
 
 -- Quests/Tooltips.lua
 L["Starts a quest"] = "開始一個任務"
@@ -780,7 +817,6 @@ L["%s: 1 step ahead"] = "%s：領先 1 步"
 L["%s: %d steps ahead"] = "%s：領先 %d 步"
 L["%s: 1 step behind"] = "%s：落後 1 步"
 L["%s: %d steps behind"] = "%s：落後 %d 步"
-L["%s: on this step"] = "%s：在此步驟"
 L["Still at it: %s"] = "仍在進行：%s"
 L["already done"] = "已完成"
 L["quest log full"] = "任務日誌已滿"
@@ -841,6 +877,7 @@ L["%s is on Polestar %s: your guides can differ."] = "%s 使用的是 Polestar %
 L["Party sync is on: you and your party see each other's quest progress. Turn it off in Settings."] = "隊伍同步已開啟：你和隊友可以看到彼此的任務進度。可在「設定」中關閉。"
 L["Up to 10 hidden addon whispers a session, to players of your faction you target or mouse over outside cities, combat and dungeons, and an answer to theirs: only the version number, so Polestar can tell you when a newer one is out. Off: none sent or answered."] = "每次登入最多傳送 10 則隱藏的插件密語，對象是你在主城、戰鬥和地城之外選取或滑鼠指向的同陣營玩家，並回覆他們的詢問：只包含版本號，讓 Polestar 能在有新版本時告訴你。關閉：不傳送也不回覆。"
 L["You asked a moment ago: wait 1 second."] = "你剛才已詢問過：請等待 1 秒。"
+-- L["With %s"] = ""
 
 -- Gear/Gear.lua
 L["big upgrade"] = "大幅提升"
@@ -1352,6 +1389,7 @@ L["Tailoring"] = "裁縫"
 L["Cooking"] = "烹飪"
 L["Fishing"] = "釣魚"
 L["First Aid"] = "急救"
+-- L["%s walks around here: look inside the circle on the map"] = ""
 
 -- Lookup/Guide.lua
 L["Lookup is turned off (Settings > Discovery > Lookup)."] = "查詢已關閉（「設定」>「探索」>「查詢」）。"
@@ -1544,6 +1582,7 @@ L["(old price)"] = "（舊價格）"
 -- L["Group, or careful: a group is advised"] = ""
 -- L["Careful: elites nearby"] = ""
 -- L["Careful: elites, below your level"] = ""
+-- L["%s · kept for %s"] = ""
 
 -- UI/GuideFrame.lua
 L["Location"] = "位置"
@@ -1930,6 +1969,8 @@ L["This zone is new in Forever. Its guide is experimental and still a work in pr
 L["This zone is new in Forever."] = "此地區為 Forever 新增。"
 -- L["Suggested"] = ""
 -- L["The guides window only. Click to pick a size; right-click to reset."] = ""
+L["Quests in"] = "任務地區"
+L["Passes through"] = "途經"
 
 -- UI/Lookup.lua
 L["Companion"] = "小寵物"
@@ -2639,7 +2680,6 @@ L["%.1f MB"] = "%.1f MB"
 L["%d KB"] = "%d KB"
 L["Show the whole step"] = "顯示整個步驟"
 L["Every goal of the step at once, finished ones kept, instead of one person at a time with the others on one line each."] = "一次顯示步驟的所有目標（保留已完成的），而不是一次只顯示一個人、其餘每人一行。"
-L["How tall the window may grow, as a share of the screen. A longer step scrolls."] = "視窗最多能長到多高，以螢幕高度的比例計。較長的步驟可捲動查看。"
 L["Hide the arrow with the guide"] = "隨指南隱藏箭頭"
 L["When the guide window is hidden, hide the arrow too."] = "隱藏指南視窗時，也隱藏箭頭。"
 L["Did you mean:"] = "你是不是要找："
@@ -3376,6 +3416,7 @@ L["The licence differs from the stored guide's."] = "授權條款與已儲存指
 
 -- Nav/Pins.lua
 L["Polestar trail dots"] = "Polestar 路徑圓點"
+-- L["Click to open the zone's map"] = ""
 
 -- UI/LineStyle.lua
 L["Dots"] = "圓點"
@@ -3741,6 +3782,11 @@ L["Not part of your route"] = "不在你的路線中"
 L["Keep or abandon them"] = "保留或放棄"
 L["Each with its Abandon button, which asks in the game's own window first."] = "每個任務都有「放棄」按鈕，會先在遊戲本身的視窗中確認。"
 L["%s · at level %d"] = "%s · %d 級"
+-- L["%d steps left in %s"] = ""
+-- L["1 step left in %s"] = ""
+-- L["Do or skip what's left, and you choose where to go next."] = ""
+-- L["Do or skip what's left, and the next guide follows."] = ""
+-- L["Do or skip what's left, and the guide ends."] = ""
 
 -- UI/NameTargets.lua
 L["Click to target and mark %s (out of combat)."] = "點擊選取並標記 %s（戰鬥外）。"
@@ -4504,7 +4550,6 @@ L["Soft strength"] = "柔和強度"
 L["How dark the light shade behind each line of the transparent window is."] = "透明視窗每行文字後方淺色陰影的深淺。"
 L["Keep bars shown"] = "保持顯示列"
 L["The whole guide window, text and all."] = "整個指南視窗，包括文字。"
-L["Max height"] = "最大高度"
 L["Padding"] = "內距"
 L["Compact"] = "精簡"
 L["This window's own background opacity: how much of the world shows through. Its own colour is the swatch. Unset, both follow every Polestar window's."] = "此視窗自己的背景不透明度：能透出多少遊戲世界。其自訂顏色在色票中。未設定時，兩者都跟隨所有 Polestar 視窗的設定。"
@@ -4564,6 +4609,18 @@ L["The size of the guide window's text, apart from its scale and the rest of Pol
 -- L["Under the window, folded"] = ""
 -- L["On the timeline"] = ""
 -- L["In the foot"] = ""
+-- L["Window height"] = ""
+-- L["Fixed: the window is always the height below; drag its grip to resize it like any window. Follows the step: it grows with the step up to that height. Automatic: it grows into all the free room on screen."] = ""
+-- L["Fixed"] = ""
+-- L["Follows the step"] = ""
+-- L["Height"] = ""
+-- L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. A longer step scrolls."] = ""
+-- L["With a Fixed height: right under the last goal, the free room past it (above the goals with Grow upward), or on the window's edge."] = ""
+-- L["Under the last goal"] = ""
+-- L["On the window's edge"] = ""
+-- L["Rows under the step for quests you still have to finish or hand in off the route: ones a guide update left behind you, and finished quests no guide ahead takes in. Off, the guide window's menu still lists the finished ones under Hand in finished quests."] = ""
+-- L["XP line"] = ""
+-- L["The line under the steps: XP per hour, time to level and your pace. Boosted Rest keeps its own line."] = ""
 
 -- UI/Looks/Toasts.lua
 L["Alert line"] = "警示列"
@@ -4868,6 +4925,8 @@ L["Waiting for your level, taken where a later guide passes the giver: %s"] = "�
 -- L["On the way to your map point (%s)."] = ""
 -- L["Some of this guide's quests follow on from %s. Start there for the full set, or carry on here; the guide fills in with nearby quests."] = ""
 -- L["You are past this class quest's levels."] = ""
+-- L["Escort: %s"] = ""
+-- L["Do it"] = ""
 
 -- Core/Pause.lua
 L["Press %s to resume, or open the guide window."] = "按 %s 恢復，或打開指南視窗。"
@@ -5103,6 +5162,7 @@ L["Reload to finish?"] = "重新載入以完成？"
 L["Some guide window and look changes only show in full after a reload. Recommended."] = "部分指南視窗和外觀的變更需要重新載入介面後才會完全生效。建議重新載入。"
 L["New settings page"] = "新設定頁面"
 L["A preview of the settings in groups, with tabs, a filter and a preview beside the rows. The same settings; switch it off for the current page."] = "設定的預覽版面：分組顯示，附有分頁、篩選和列旁的預覽。設定相同；關閉即回到目前頁面。"
+-- L["New settings in this group"] = ""
 
 -- UI/Essentials.lua
 L["Most used"] = "常用設定"
@@ -5198,6 +5258,11 @@ L["%d of %d"] = "%d / %d"
 -- L["Atlas layout and tab styles by %s"] = ""
 -- L["Keep this"] = ""
 -- L["(your current)"] = ""
+
+-- Quests/KeptFor.lua
+-- L["kept for %s"] = ""
+-- L["kept"] = ""
+-- L["Kept for %s: the route hands it in there."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Set Polestar up again, a page at a time. Each choice works at once."] = "逐頁重新設定 Polestar。每項選擇立即生效。"
@@ -5463,3 +5528,6 @@ L["%d of %d"] = "%d / %d"
 -- L["Routes may start with a Teleport spell you know when it is faster: a mage's city teleports, a druid's Moonglade, or a shaman's Astral Recall (like a second Hearthstone). A city teleport needs a Rune of Teleportation in your bags."] = "在較快時，路線可能以你會的傳送法術開始：法師的主城傳送、德魯伊的月光林地，或薩滿的星界傳送（就像第二顆爐石）。主城傳送需要背包中有傳送符文。"
 -- L["Fresh start: about %d%% of this guide's quest XP follows on from %s."] = "從頭開始：此指南約 %d%% 的任務經驗承接自 %s。"
 -- L["Expect about %d minutes of extra grinding, or start there."] = "預計需要額外練等約 %d 分鐘，或者從那裡開始。"
+-- L["How tall the window may grow, as a share of the screen. A longer step scrolls."] = "視窗最多能長到多高，以螢幕高度的比例計。較長的步驟可捲動查看。"
+-- L["Max height"] = "最大高度"
+-- L["%s: on this step"] = "%s：在此步驟"
