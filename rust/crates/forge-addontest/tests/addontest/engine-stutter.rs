@@ -494,3 +494,46 @@ fn in_combat_the_map_layer_waits_and_catches_up_on_leaving_combat() {
 	);
 	assert_eq!(out, json!({ "stepInCombat": 1, "updatesInCombat": 0, "updatesAfterRegen": 1 }));
 }
+
+// Fitz's 0.4.3-rc probe (#4121): the kill that completed the Charred Vale's step, still in the fight, planned the next
+// step's route in the fight's frames (WAYPOINT_CHANGED -> Travel.Replan, ~2.4 ms of the 8.1 ms the step change cost).
+// The walk searches and measures wait out a fight (Nav/Walk.lua), so that plan was made again once they came in. In a
+// fight the plan for a new target is owed and made as the fight ends: the same route as planned out of a fight.
+#[test]
+fn a_target_set_in_a_fight_is_planned_as_it_ends_to_the_same_route_4121() {
+	let Some(out) = crate::mage_teleports::run(
+		"Alliance",
+		"Human",
+		"Warrior",
+		30,
+		r#"
+		flights("all")
+		local function route()
+			local legs, ci = N.GetRoute()
+			if not legs then return false end
+			local out = {}
+			for i = ci or 1, #legs do out[#out + 1] = legs[i].kind .. "|" .. legs[i].label end
+			return out
+		end
+		local plans, real = 0, N.PlanRoute
+		N.PlanRoute = function(...) plans = plans + 1 return real(...) end
+		local ironforge = { 1455, 30, 60 }
+		w.moveTo(1429, 42, 65)
+		N.SetTarget(ironforge[1], ironforge[2], ironforge[3], "Target"); stub.advance(0.1)
+		local calm = route()
+		N.SetTarget(1429, 45, 65, "Near"); stub.advance(0.1)
+		stub.inCombat = true
+		stub.fire("PLAYER_REGEN_DISABLED"); stub.advance(0.1)
+		plans = 0
+		N.SetTarget(ironforge[1], ironforge[2], ironforge[3], "Target"); stub.advance(0.5)
+		local fight = { plans = plans, route = route() }
+		stub.inCombat = false
+		stub.fire("PLAYER_REGEN_ENABLED"); stub.advance(0.1)
+		emit({ calm = calm, fight = fight, after = route(), plans = plans })"#,
+	) else {
+		return;
+	};
+	assert!(out["calm"].as_array().is_some_and(|l| l.len() > 1), "out of a fight the target has a route: {out}");
+	assert_eq!(out["fight"], json!({ "plans": 0, "route": false }), "in the fight: no plan, no route of the target before: {out}");
+	assert_eq!(out["after"], out["calm"], "as the fight ends: the route out of a fight: {out}");
+}
