@@ -24,7 +24,7 @@ return {
 	["Andorhal watchtowers and silos"] = "Wachtürme und Silos von Andorhal",
 	-- {npc:10667} Chromie · {item:12815} Beacon Torch · {item:12627} Temporal Displacer · {npc:10996} Fallen Hero · {zone:1422} Western Plaguelands
 	-- plural, as words: Temporal Parasites = {npc:10717} Temporal Parasite · Skeletal Warlords = {npc:1788} Skeletal Warlord
-[ "Ride south-west into Andorhal. {npc:10667} waits in the ruined inn on the west side of town. Stand in the doorway of each of the four towers with the {item:12815} to mark it; keep to the edges of town. Use the {item:12627} by the silos in the middle of town to bring out Temporal Parasites (55-57): fight them one at a time and let the biggest go.\nCareful: a {npc:10996}, a level 58-59 elite, can stand in Andorhal, as at many other spots of the {zone:1422}: give it room.\nCareful: Skeletal Warlords, level 56-57 elites, stand by the first and second towers (the south-western and the western one): mark those towers from the far side of the doorway once the Warlord has turned away, and never pull one. Putridius (58, rare) walks among the silos." ] = "Reite südwestlich in Andorhal. {npc:10667} wartet im ruinösen Gastei im Inneren.",
+[ "Ride south-west into Andorhal. {npc:10667} waits in the ruined inn on the west side of town. Stand in the doorway of each of the four towers with the {item:12815} to mark it; keep to the edges of town. Use the {item:12627} by the silos in the middle of town to bring out Temporal Parasites (58-60): fight them one at a time and let the biggest go.\nCareful: a {npc:10996}, a level 58-60 elite, can stand in Andorhal, as at many other spots of the {zone:1422}: give it room.\nCareful: Skeletal Warlords, level 58-60 elites, stand by the first and second towers (the south-western and the western one): mark those towers from the far side of the doorway once the Warlord has turned away, and never pull one. Putridius (58, rare) walks among the silos." ] = "Reite südwestlich in Andorhal. {npc:10667} wartet im ruinösen Gastei im Inneren.",
 	-- {npc:10667} Chromie
 	["{npc:10667}, upstairs"] = "{npc:10667}, oben",
 	-- {npc:10903} Andorhal Tower Two · {item:12815} Beacon Torch
@@ -139,7 +139,7 @@ return {
 
 	-- Step 33: Chromie
 	-- {npc:10667} Chromie
-	["Ride north-west into Andorhal. {npc:10667} waits in the ruined inn on the west side of town; the skeletons inside are 54-57, so keep to the edges."] = "Reite nach Nordwesten nach Andorhal. {npc:10667} wartet im zerstörten Gasthaus auf der Westseite der Stadt; die Skelette darin sind Stufe 54-57, also halte dich an die Ränder.",
+	["Ride north-west into Andorhal. {npc:10667} waits in the ruined inn on the west side of town; the skeletons inside are 63-63, so keep to the edges."] = "Reite nach Nordwesten nach Andorhal. {npc:10667} wartet im zerstörten Gasthaus auf der Westseite der Stadt; die Skelette darin sind Stufe 63-63, also halte dich an die Ränder.",
 
 	-- Step 34: The Annals of Darrowshire
 	-- {npc:10996} Fallen Hero · {zone:1422} Western Plaguelands
@@ -168,7 +168,7 @@ return {
 
 	-- Step 39: Nathanos Blightcaller
 	-- {npc:15193} The Banshee Queen · {area:2260} Marris Stead · {area:2261} Undercroft
-[ "{npc:15193}'s champion holds the {area:2260} farmhouse, north of the {area:2261}. His Ranger hunt (Rangers 59-60, in the north) is above you on this trip: leave it." ] = "{npc:15193}s Champion hält das Bauernhaus {area:2260}, nördlich von {area:2261}. Seine Rangertreiben (Ranger 59-60, im Norden) ist auf dieser Reise über dir: lass es.",
+[ "{npc:15193}'s champion holds the {area:2260} farmhouse, north of the {area:2261}. His Ranger hunt (Rangers 1-1, in the north) is above you on this trip: leave it." ] = "{npc:15193}s Champion hält das Bauernhaus {area:2260}, nördlich von {area:2261}. Seine Rangertreiben (Ranger 1-1, im Norden) ist auf dieser Reise über dir: lass es.",
 
 	-- Step 40: Eastern Plaguelands: kill these as you meet them
 	-- {area:2260} Marris Stead · {area:2627} Terrordale
@@ -178,8 +178,9 @@ return {
 	-- Step 41: Egan
 	-- {npc:11140} Egan · {area:2627} Terrordale · {npc:12384} Augustus the Touched
 	-- plural, as words: Terrordale Spirits = {npc:14564} Terrordale Spirit · Crypt Horrors = {npc:8557} Crypt Horror · Crypt Walkers = {npc:8556} Crypt Walker
-	["{npc:11140} the ghost stands by a hut in {area:2627}, in the north-west corner; {npc:12384} sits inside the hut.\nCareful: Terrordale Spirits (59-60) drift through the north-west corner just north of {npc:11140}'s hut, and Crypt Horrors (57-58) and Crypt Walkers (55-56) stand around it; some of them root you. Walk in slowly and pull one at a time."] = "",
-	-- {npc:12384} Augustus the Touched
+	["{npc:11140} the ghost stands by a hut in {area:2627}, in the north-west corner; {npc:12384} sits inside the hut.\nCareful: Terrordale Spirits (55-55) drift through the north-west corner just north of {npc:11140}'s hut, and Crypt Horrors (55-55) and Crypt Walkers (55-55) stand around it; some of them root you. Walk in slowly and pull one at a time."NPC:11140 der Geist steht neben einer Hütte in {area:2627}, im Nordwesten; {npc:12384} sitzt in der Hut drinnen.
+Vorsicht: Terrordale-Geister (59-59) schwirren im Nordwesten gerade nördlich der Hut von {npc:11140} herum, und Krypthorrors (59-59) sowie Kryptwandler (59-59) stehen um ihn herum; einige wurzeln dich. Geh langsam herein und ziehst einen nach dem einzelnen.",
+Vorsicht: Terrordale-Geister (59-59) schwirren im Nordwesten gerade nördlich der Hut von {npc:11140} herum, und Krypthorrors (59-59) sowie Kryptwandler (59-59) stehen um ihn herum; einige wurzeln dich. Geh langsam herein und ziehst einen nach dem einzelnen.",Vorsicht: Terrordale-Geister (59-59) schwirren im Nordwesten gerade nördlich der Hut von {npc:11140} herum, und Krypthorrors (59-59) sowie Kryptwandler (59-59) stehen um ihn herum; einige wurzeln dich. Geh langsam herein und ziehst einen nach dem einzelnen.",	-- {npc:12384} Augustus the Touched
 	["{npc:12384}, inside"] = "{npc:12384}, drinnen",
 
 	-- Step 42: Terrordale: kill these as you meet them
@@ -215,11 +216,11 @@ return {
 	-- plural, as words: Darrowshire Spirits = {npc:11064} Darrowshire Spirit
 	["Free Darrowshire Spirits: talk to them"] = "Befreie Geister von Darrowehr: Sprich mit ihnen",
 	-- {npc:8530} Cannibal Ghoul · {npc:11064} Darrowshire Spirit
-	["{npc:8530}: a {npc:11064} rises where one dies"] = "",
+	["{npc:8530}: a {npc:11064} rises where one dies"] = "{npc:8530}: ein {npc:11064} erwacht, wo ein Tod passiert",
 	-- {npc:8531} Gibbering Ghoul
-	["{npc:8531}: leaves a spirit too"] = "",
+	["{npc:8531}: leaves a spirit too"] = "{npc:8531}: lässt auch einen Geist zurück",
 	-- {npc:8532} Diseased Flayer
-	["{npc:8532}: leaves a spirit too"] = "",
+	["{npc:8532}: leaves a spirit too"] = "{npc:8532}: lässt auch einen Geist zurück",
 
 	-- Step 47: Carlin Redpath
 	-- {area:2268} Light's Hope Chapel
@@ -241,7 +242,7 @@ return {
 	-- {npc:1855} Tirion Fordring
 [ "Back north-west to {npc:1855}'s hut." ] = "Zurück nordwestlich zu {npc:1855}'s Hütte.",
 	-- {npc:1855} Tirion Fordring
-[ "{npc:1855}'s next errand, Of Lost Honor, leads into the Mossflayer trolls (57-59) of the far north-east: leave it." ] = "{npc:1855}s nächste Aufgabe, Of Lost Honor, führt zu den Moosflayer-Trollen (57-59) im äußersten Nordosten: lass es.",
+[ "{npc:1855}'s next errand, Of Lost Honor, leads into the Mossflayer trolls (61-61) of the far north-east: leave it." ] = "{npc:1855}s nächste Aufgabe, Of Lost Honor, führt zu den Moosflayer-Trollen (61-61) im äußersten Nordosten: lass es.",
 
 	-- Step 52: Kirsta Deepshadow
 	-- {npc:1855} Tirion Fordring · {zone:1422} Western Plaguelands · {npc:11610} Kirsta Deepshadow · {area:192} Northridge Lumber Camp · {area:152} The Bulwark
@@ -260,7 +261,7 @@ return {
 	-- Step 58: Scarlet Crusade
 	["Scarlet Crusade"] = "Scharlachroter Kreuzzug",
 	-- {area:192} Northridge Lumber Camp · {npc:11615} Mickey Levine · {npc:10996} Fallen Hero · {zone:1422} Western Plaguelands
-[ "Back north-east to the {area:192}: knights and magi work the camp, the medics and hunters camp south of it. Set {npc:11615}'s termite barrel down in the middle of the lumber mill while you are there.\nCareful: a {npc:10996}, a level 58-59 elite, can stand at the lumber camp, as at many other spots of the {zone:1422}: give it room." ] = "Zurück nordöstlich zum {area:192}: Ritter und Magier arbeiten im Lager, die Sanitäter und Jäger lagern südlich davon. Stell {npc:11615}s Termitenfass in der Mitte des Sägewerks ab, während du dort bist.\nVorsicht: ein {npc:10996}, ein Elite der Stufe 58-59, kann am Sägewerk stehen, wie an vielen anderen Stellen der {zone:1422}: lass ihm Raum.",
+[ "Back north-east to the {area:192}: knights and magi work the camp, the medics and hunters camp south of it. Set {npc:11615}'s termite barrel down in the middle of the lumber mill while you are there.\nCareful: a {npc:10996}, a level 58-60 elite, can stand at the lumber camp, as at many other spots of the {zone:1422}: give it room." ] = "Zurück nordöstlich zum {area:192}: Ritter und Magier arbeiten im Lager, die Sanitäter und Jäger lagern südlich davon. Stell {npc:11615}s Termitenfass in der Mitte des Sägewerks ab, während du dort bist.\nVorsicht: ein {npc:10996}, ein Elite der Stufe 58-60, kann am Sägewerk stehen, wie an vielen anderen Stellen der {zone:1422}: lass ihm Raum.",
 
 	-- Step 60: Radley and Durgen
 	["Radley and Durgen"] = "Radley und Durgen",
@@ -269,7 +270,7 @@ return {
 
 	-- Step 61: Kirsta Deepshadow
 	-- {npc:11610} Kirsta Deepshadow · {area:190} Hearthglen
-[ "{npc:11610}'s last errand looks over {area:190}, among Scarlets of 58-60: leave it." ] = "{npc:11610}'s letzte Aufgabe blickt über {area:190}, unter den Scarlets von 58-",
+[ "{npc:11610}'s last errand looks over {area:190}, among Scarlets of 53-53: leave it." ] = "{npc:11610}'s letzte Aufgabe blickt über {area:190}, unter den Scarlets von 58-",
 
 	-- Step 62: Target: Gahrron's Withering
 	-- {area:201} Gahrron's Withering · {npc:11078} Cauldron Lord Soulwrath
@@ -377,7 +378,7 @@ return {
 
 	-- Step 84: Deadwood Cauldron
 	-- {zone:1448} Felwood · {area:1997} Bloodvenom Post · {area:1762} Felpaw Village · {area:1769} Timbermaw Hold
-	-- was: ["Ride north up the road. The cauldron stands in {area:1762}, just south-west of {area:1769}; the Deadwood furbolgs there are hostile."] = "Reite die Straße nach Norden. Der Kessel steht in {area:1762}, direkt südwestlich von {area:1769}; die Deadwood-Furbolgs dort sind feindlich."
+	-- alt: ["Ride north up the road. The cauldron stands in {area:1762}, just south-west of {area:1769}; the Deadwood furbolgs there are hostile."] = "Reite die Straße nach Norden. Der Kessel steht in {area:1762}, direkt südwestlich von {area:1769}; die Deadwood-Furbolgs dort sind feindlich."
 [ "Ride north up the whole {zone:1448} road, past {area:1997}. The cauldron stands in {area:1762}, just south-west of {area:1769}; the Deadwood furbolgs there are hostile." ] = "Reite nördlich die ganze {zone:1448}-Straße hinauf, vorbei an {area:1997}. Der Kessel steht in {area:1762}, knapp südwestlich von {area:1769}; die Deadwood-Furbolgs dort sind feindselig.",
 
 	-- Step 85: Kernda

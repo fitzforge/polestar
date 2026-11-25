@@ -20,7 +20,7 @@ return {
 
 	-- Step 3: Apothecary Zamah
 	-- {npc:3419} Apothecary Zamah · {quest:1086} The Flying Machine Airport · {area:2197} Pools of Vision · {area:1640} Spirit Rise
-	["The toxin is already with {npc:3419}: take {quest:1086} from her in the {area:2197}, under {area:1640}."] = "",
+	["The toxin is already with {npc:3419}: take {quest:1086} from her in the {area:2197}, under {area:1640}."] = "Das Gift ist bereits bei {npc:3419}: nimm {quest:1086} von ihr in den Kaserne von {area:2197}, unter {area:1640}.",
 
 	-- Step 4: Thunder Bluff
 	-- {npc:2995} Tal · {npc:3024} Tah Winterhoof · {npc:4721} Zangen Stonehoof
@@ -81,14 +81,14 @@ return {
 
 	-- Step 14: Bael Modan
 	-- {area:359} Bael Modan · {npc:3392} Prospector Khazgorm
-	["South of Gann, the Bael'dun dwarves dig at {area:359}. Excavators and Foremen work the pit; {npc:3392} (26) carries the journal: pull him alone.\nCareful: Excavators (level 21-22) and Foremen (level 22-23) run off for help once they fall to 15% health, so more dwarves can join the fight."] = "Südlich von Gann graben die Zwerge von Bael'dun bei {area:359}. Ausgräber und Vorarbeiter arbeiten in der Grube; {npc:3392} (26) trägt das Tagebuch: Zieh ihn allein.\nVorsicht: Ausgräber (Stufe 21-22) und Vorarbeiter (Stufe 22-23) rennen bei 15% Gesundheit los, um Hilfe zu holen, sodass weitere Zwerge in den Kampf eingreifen können.",
+	["South of Gann, the Bael'dun dwarves dig at {area:359}. Excavators and Foremen work the pit; {npc:3392} (26) carries the journal: pull him alone.\nCareful: Excavators (level 24-26) and Foremen (level 24-26) run off for help once they fall to 15% health, so more dwarves can join the fight."] = "Südlich von Gann graben die Zwerge von Bael'dun bei {area:359}. Ausgräber und Vorarbeiter arbeiten in der Grube; {npc:3392} (26) trägt das Tagebuch: Zieh ihn allein.\nVorsicht: Ausgräber (Stufe 24-26) und Vorarbeiter (Stufe 24-26) rennen bei 15% Gesundheit los, um Hilfe zu holen, sodass weitere Zwerge in den Kampf eingreifen können.",
 	-- {npc:3375} Bael'dun Foreman · {area:359} Bael Modan
 	["{npc:3375} walks around {area:359}: look inside the circle on the map"] = "{npc:3375} läuft um {area:359} herum: Schau in den Kreis auf der Karte",
 
 	-- Step 15: Blackthorn Ridge
 	-- {area:1701} Blackthorn Ridge · {npc:3436} Kuz · {npc:3434} Nak · {npc:3435} Lok Orcbane · {npc:5859} Hagg Taurenbane · {quest:885} Washte Pawne · {spell:1752} Sinister Strike
 	-- plural, as words: Razormane Stalkers = {npc:3457} Razormane Stalker
-	["West of Gann, the Razormane hold {area:1701}. {npc:3436} is on the east side, {npc:3434} to the south, {npc:3435} at the west end. Lok (25) and the Warfrenzies (24-25) are a few levels above you; {npc:5859}, a rare elite, sometimes walks the ridge: leave him. Pathfinders and Stalkers drop the Backstabber, Seers the Wand, Warfrenzies the War Shield. {quest:885}, a rare red wind serpent, flies over the ridge: its feather starts a quest.\nCareful: Razormane Stalkers move around in stealth and hit with {spell:1752}, so they can join a fight without warning."] = "Westlich von Gann halten die Klingenmähnen {area:1701}. {npc:3436} ist auf der Ostseite, {npc:3434} im Süden, {npc:3435} am Westende. Lok (25) und die Kriegsrasenden (24-25) sind ein paar Stufen über dir; {npc:5859}, ein seltener Elite, läuft manchmal über den Kamm: Lass ihn in Ruhe. Pfadfinder und Pirscher lassen den Meuchler fallen, Seher den Zauberstab, Kriegsrasende den Kriegsschild. {quest:885}, eine seltene rote Windschlange, fliegt über den Kamm: Ihre Feder startet eine Quest.\nVorsicht: Klingenmähnen-Pirscher bewegen sich getarnt und treffen mit {spell:1752}, sodass sie ohne Vorwarnung in einen Kampf eingreifen können.",
+	["West of Gann, the Razormane hold {area:1701}. {npc:3436} is on the east side, {npc:3434} to the south, {npc:3435} at the west end. Lok (25) and the Warfrenzies (25) are a few levels above you; {npc:5859}, a rare elite, sometimes walks the ridge: leave him. Pathfinders and Stalkers drop the Backstabber, Seers the Wand, Warfrenzies the War Shield. {quest:885}, a rare red wind serpent, flies over the ridge: its feather starts a quest.\nCareful: Razormane Stalkers move around in stealth and hit with {spell:1752}, so they can join a fight without warning."] = "Westlich von Gann halten die Klingenmähnen {area:1701}. {npc:3436} ist auf der Ostseite, {npc:3434} im Süden, {npc:3435} am Westende. Lok (25) und die Kriegsrasenden (25) sind ein paar Stufen über dir; {npc:5859}, ein seltener Elite, läuft manchmal über den Kamm: Lass ihn in Ruhe. Pfadfinder und Pirscher lassen den Meuchler fallen, Seher den Zauberstab, Kriegsrasende den Kriegsschild. {quest:885}, eine seltene rote Windschlange, fliegt über den Kamm: Ihre Feder startet eine Quest.\nVorsicht: Klingenmähnen-Pirscher bewegen sich getarnt und treffen mit {spell:1752}, sodass sie ohne Vorwarnung in einen Kampf eingreifen können.",
 
 	-- Step 16: Field to Clear
 	-- {npc:3341} Gann Stonespire · {npc:3238} Stormhide
@@ -101,7 +101,7 @@ return {
 	["Bael'dun fortress"] = "Festung von Bael'dun",
 	-- {npc:3414} General Twinbraid
 	-- plural, as words: Bael'dun Soldiers = {npc:3376} Bael'dun Soldier
-	["The Bael'dun Soldiers, Riflemen and Officers guard the fortress on the east side of the dig; all three items drop from them. {npc:3414} (30) and his Officers stand on the bottom floor: work the soldiers and riflemen on the upper levels and keep away from him.\nCareful: Riflemen (level 24-25) Shoot from 5-30 yd, so nearby ones can join a fight from range."] = "Die Soldaten, Gewehrschützen und Offiziere von Bael'dun bewachen die Festung auf der Ostseite der Grabung; alle drei Gegenstände fallen von ihnen. {npc:3414} (30) und seine Offiziere stehen im untersten Stockwerk: Kümmere dich um die Soldaten und Gewehrschützen auf den oberen Ebenen und halte dich von ihm fern.\nVorsicht: Gewehrschützen (Stufe 24-25) schießen aus 5-30 yd, sodass nahe stehende aus der Ferne in einen Kampf eingreifen können.",
+	["The Bael'dun Soldiers, Riflemen and Officers guard the fortress on the east side of the dig; all three items drop from them. {npc:3414} (30) and his Officers stand on the bottom floor: work the soldiers and riflemen on the upper levels and keep away from him.\nCareful: Riflemen (level 30-30) Shoot from 5-30 yd, so nearby ones can join a fight from range."] = "Die Soldaten, Gewehrschützen und Offiziere von Bael'dun bewachen die Festung auf der Ostseite der Grabung; alle drei Gegenstände fallen von ihnen. {npc:3414} (30) und seine Offiziere stehen im untersten Stockwerk: Kümmere dich um die Soldaten und Gewehrschützen auf den oberen Ebenen und halte dich von ihm fern.\nVorsicht: Gewehrschützen (Stufe 30-30) schießen aus 5-30 yd, sodass nahe stehende aus der Ferne in einen Kampf eingreifen können.",
 
 	-- Step 20: The flying machine
 	["The flying machine"] = "Die Flugmaschine",
@@ -144,7 +144,7 @@ return {
 
 	-- Step 29: Sputtervalve
 	-- {npc:3442} Sputtervalve · {npc:4201} Ziz Fizziks · {area:1076} Webwinder Path
-	["{npc:3442} stands beside the flight master. His new orders go back to {npc:4201} on the {area:1076}, later in this guide."] = "",
+	["{npc:3442} stands beside the flight master. His new orders go back to {npc:4201} on the {area:1076}, later in this guide."] = "{npc:3442} steht neben dem Flugmeister. Seine neuen Befehle gehen später in diesem Guide zurück an {npc:4201} auf dem {area:1076}.",
 
 	-- Step 30: Mebok Mizzyrix
 	-- {area:718} Wailing Caverns · {npc:3446} Mebok Mizzyrix

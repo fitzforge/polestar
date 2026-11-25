@@ -67,7 +67,7 @@ return {
 	["The crypt under {area:16881}"] = "Die Gruft unter {area:16881}",
 	-- {item:246213} Sturdy Lumber · {npc:260396} Whispering Horror
 	-- plural, as words: Lumber Piles = {object:554626} Lumber Pile
-	["The cellar is under the village, not on the surface: the way down is inside a burned-out house, where the arrow points. Twelve Lumber Piles (stacked beams) lie in the cellar, each good for one {item:246213}. {npc:260396}, an elite (level 11-13), sits at the far end: leave it alone."] = "Der Keller liegt unter dem Dorf, nicht an der Oberfläche: Der Weg nach unten führt durch ein ausgebranntes Haus, dorthin zeigt der Pfeil. Im Keller liegen zwölf Lumber Piles (gestapelte Balken), jeder gut für ein {item:246213}. {npc:260396}, ein Elite (Stufe 11-13), sitzt am hinteren Ende: Lass ihn in Ruhe.",
+	["The cellar is under the village, not on the surface: the way down is inside a burned-out house, where the arrow points. Twelve Lumber Piles (stacked beams) lie in the cellar, each good for one {item:246213}. {npc:260396}, an elite (level 13-13), sits at the far end: leave it alone."] = "Der Keller liegt unter dem Dorf, nicht an der Oberfläche: Der Weg nach unten führt durch ein ausgebranntes Haus, dorthin zeigt der Pfeil. Im Keller liegen zwölf Lumber Piles (gestapelte Balken), jeder gut für ein {item:246213}. {npc:260396}, ein Elite (Stufe 13-13), sitzt am hinteren Ende: Lass ihn in Ruhe.",
 	-- plural, as words: Lumber Piles = {object:554626} Lumber Pile
 	["Lumber Piles, in the cellar: the way down is here"] = "Lumber Piles, im Keller: Hier geht es nach unten",
 

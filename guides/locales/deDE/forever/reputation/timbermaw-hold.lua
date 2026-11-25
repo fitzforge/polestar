@@ -17,7 +17,7 @@ return {
 
 	-- Step 2: Deadwood Village
 	-- {zone:1448} Felwood · {item:21377} Deadwood Headdress Feather · {npc:9464} Overlord Ror · {npc:14342} Ragepaw
-	["The Deadwood furbolgs (level 48-50) hold the village at the south end of {zone:1448}. Keep every {item:21377}: they are worth 10 reputation each later and never stop counting. {npc:9464} (15 reputation) and the rare {npc:14342} (25) live here and count until Exalted. Forever pays quests in full at any level; in Classic grey mobs gave about a fifth, about 1 a kill for these furbolgs at 60. Do it while leveling if you can."] = "Die Deadwood-Furbolgs (Stufe 48-50) halten das Dorf am Südende von {zone:1448}. Behalte jedes {item:21377}: Sie sind später je 10 Ruf wert und hören nie auf zu zählen. {npc:9464} (15 Ruf) und der seltene {npc:14342} (25) leben hier und zählen bis Ehrfürchtig. Forever zahlt Quests auf jeder Stufe voll; in Classic gaben graue Gegner etwa ein Fünftel, bei diesen Furbolgs auf 60 etwa 1 pro Kill. Mach es beim Leveln, wenn du kannst.",
+	["The Deadwood furbolgs (level 51-51) hold the village at the south end of {zone:1448}. Keep every {item:21377}: they are worth 10 reputation each later and never stop counting. {npc:9464} (15 reputation) and the rare {npc:14342} (25) live here and count until Exalted. Forever pays quests in full at any level; in Classic grey mobs gave about a fifth, about 1 a kill for these furbolgs at 60. Do it while leveling if you can."] = "Die Deadwood-Furbolgs (Stufe 51-51) halten das Dorf am Südende von {zone:1448}. Behalte jedes {item:21377}: Sie sind später je 10 Ruf wert und hören nie auf zu zählen. {npc:9464} (15 Ruf) und der seltene {npc:14342} (25) leben hier und zählen bis Ehrfürchtig. Forever zahlt Quests auf jeder Stufe voll; in Classic gaben graue Gegner etwa ein Fünftel, bei diesen Furbolgs auf 60 etwa 1 pro Kill. Mach es beim Leveln, wenn du kannst.",
 	-- {npc:14342} Ragepaw
 	["{npc:14342}, rare"] = "{npc:14342}, selten",
 
@@ -31,7 +31,7 @@ return {
 
 	-- Step 5: Felpaw Village
 	-- {npc:9462} Chieftain Bloodmaw
-	["The northern Deadwood (level 53-55) camp just south of the tunnel. They drop feathers about half the time: the best feather spot. {npc:9462} gives 15 until Exalted."] = "Das nördliche Deadwood-Lager (Stufe 53-55) knapp südlich des Tunnels. Sie lassen Federn etwa jedes zweite Mal fallen: die beste Stelle für Federn. {npc:9462} gibt 15 bis Ehrfürchtig.",
+	["The northern Deadwood (level 55-56) camp just south of the tunnel. They drop feathers about half the time: the best feather spot. {npc:9462} gives 15 until Exalted."] = "Das nördliche Deadwood-Lager (Stufe 55-56) knapp südlich des Tunnels. Sie lassen Federn etwa jedes zweite Mal fallen: die beste Stelle für Federn. {npc:9462} gibt 15 bis Ehrfürchtig.",
 
 	-- Step 6: Back to Nafien
 	-- {npc:15395} Nafien
@@ -99,7 +99,7 @@ return {
 	-- {quest:6031} Runecloth · {npc:11557} Meilosh
 	["{quest:6031} for {npc:11557}"] = "{quest:6031} für {npc:11557}",
 	-- {quest:6031} Runecloth
-	["{quest:6031} drops from the humanoids of the level 50-60 zones, the Deadwood and Winterfall furbolgs among them."] = "{quest:6031} fällt von den Humanoiden der Zonen der Stufen 50-60, darunter die Deadwood- und Winterquell-Furbolgs.",
+	["{quest:6031} drops from the humanoids of the level 55 zones, the Deadwood and Winterfall furbolgs among them."] = "{quest:6031} fällt von den Humanoiden der Zonen der Stufen 55, darunter die Deadwood- und Winterquell-Furbolgs.",
 
 	-- Step 18: Sacred Cloth
 	-- {npc:11557} Meilosh · {item:14342} Mooncloth · {item:15802} Mooncloth Boots

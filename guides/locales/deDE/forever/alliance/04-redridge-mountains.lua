@@ -53,7 +53,7 @@ return {
 	-- Step 9: Henze Faulk
 	-- {npc:6172} Henze Faulk · {quest:1786} The Tome of Divinity · {area:86} Stone Cairn Lake · {item:6846} Defias Script
 	-- plural, as words: Defias Rogue Wizards = {npc:474} Defias Rogue Wizard
-	["{npc:6172} is already raised: take the next part of {quest:1786} from him, south of {area:86}. The Defias Rogue Wizards around him carry the {item:6846}."] = "",
+	["{npc:6172} is already raised: take the next part of {quest:1786} from him, south of {area:86}. The Defias Rogue Wizards around him carry the {item:6846}."] = "{npc:6172} ist bereits erhört: nimm den nächsten Teil von {quest:1786} von ihm, auf der Südseite von Augmenting.",
 
 	-- Step 10: Three Corners
 	-- {area:1002} Three Corners · {zone:1431} Duskwood
@@ -141,7 +141,7 @@ return {
 	["{area:492}: kill these as you meet them"] = "{area:492}: Töte diese, wenn sie dir begegnen",
 	-- {npc:522} Mor'Ladim
 	-- plural, as words: Skeletal Horrors = {npc:202} Skeletal Horror · Skeletal Fiends = {npc:531} Skeletal Fiend · Flesh Eaters = {npc:3} Flesh Eater · Bone Chewers = {npc:210} Bone Chewer · Plague Spreaders = {npc:604} Plague Spreader · Fetid Corpses = {npc:1270} Fetid Corpse
-	["The cemetery lies north of the village. Skeletal Horrors and Skeletal Fiends (23-25) walk its southern half and carry the fingers; for the fangs, Flesh Eaters (24-25) drop the most, so leave the Bone Chewers, Plague Spreaders and Fetid Corpses (26-30) further in alone. {npc:522}, an elite, wanders the graves: keep away from him.\nCareful: Eliza, a level 31 elite, rises from her grave at the cemetery's north end: keep away from it."] = "Der Friedhof liegt nördlich des Dorfes. Skelettschrecken und Skelettsatanskreaturen (23-25) laufen in seiner südlichen Hälfte und tragen die Finger; für die Reißzähne lassen Fleischfresser (24-25) die meisten fallen, also lass die Knochenkauer, Seuchenverbreiter und Stinkenden Leichname (26-30) weiter drinnen in Ruhe. {npc:522}, ein Elite, wandert zwischen den Gräbern: Halte dich von ihm fern.\nVorsicht: Eliza, ein Elite der Stufe 31, erhebt sich am Nordende des Friedhofs aus ihrem Grab: Halte dich davon fern.",
+	["The cemetery lies north of the village. Skeletal Horrors and Skeletal Fiends (35-35) walk its southern half and carry the fingers; for the fangs, Flesh Eaters (35-35) drop the most, so leave the Bone Chewers, Plague Spreaders and Fetid Corpses (35-35) further in alone. {npc:522}, an elite, wanders the graves: keep away from him.\nCareful: Eliza, a level 31 elite, rises from her grave at the cemetery's north end: keep away from it."] = "Der Friedhof liegt nördlich des Dorfes. Skelettschrecken und Skelettsatanskreaturen (35-35) laufen in seiner südlichen Hälfte und tragen die Finger; für die Reißzähne lassen Fleischfresser (35-35) die meisten fallen, also lass die Knochenkauer, Seuchenverbreiter und Stinkenden Leichname (35-35) weiter drinnen in Ruhe. {npc:522}, ein Elite, wandert zwischen den Gräbern: Halte dich von ihm fern.\nVorsicht: Eliza, ein Elite der Stufe 31, erhebt sich am Nordende des Friedhofs aus ihrem Grab: Halte dich davon fern.",
 
 	-- Step 23: Watcher Dodds
 	-- {area:245} Yorgen Farmstead

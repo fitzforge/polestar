@@ -87,7 +87,7 @@ return {
 	-- Step 14: Myriam Moonsinger
 	-- {npc:12866} Myriam Moonsinger · {area:1316} Razorfen Downs · {area:485} Great Lift
 	-- plural, as words: Razorfen Battleguards = {npc:7873} Razorfen Battleguard · Death's Head Cultists = {npc:7872} Death's Head Cultist
-[ "These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:12866} stands by the entrance of {area:1316}, a few hundred yards north-east of the top of the {area:485}; the Razorfen Battleguards, Thornweavers and Death's Head Cultists (33-34, elite) hold the thorny slopes around her. Skip it if you are alone." ] = "Das sind Elite-Mobs: Gruppierung ist empfohlen, suche nach Menschen, die d...",
+[ "These are elite mobs: grouping up is encouraged, look for people to do it with. {npc:12866} stands by the entrance of {area:1316}, a few hundred yards north-east of the top of the {area:485}; the Razorfen Battleguards, Thornweavers and Death's Head Cultists (35-35, elite) hold the thorny slopes around her. Skip it if you are alone." ] = "Das sind Elite-Mobs: Gruppierung ist empfohlen, suche nach Menschen, die d...",
 
 	-- Step 15: Henrig Lonebrow's Journal
 	-- {area:485} Great Lift · {zone:1441} Thousand Needles · {item:5791} Henrig Lonebrow's Journal · {area:2097} Darkcloud Pinnacle
@@ -120,8 +120,8 @@ return {
 	["{area:2240}: kill these as you meet them"] = "{area:2240}: Töte diese, sobald sie dir begegnen",
 	-- {object:19868} Rocket Car Rubble · {npc:5935} Ironeye the Invincible
 	-- plural, as words: Scorpid Reavers = {npc:4140} Scorpid Reaver · Salt Flats Scavengers = {npc:4154} Salt Flats Scavenger · Sparkleshell Tortoises = {npc:4142} Sparkleshell Tortoise · Sparkleshell Snappers = {npc:4143} Sparkleshell Snapper · Saltstone Gazers = {npc:4150} Saltstone Gazer · Scorpid Terrors = {npc:4139} Scorpid Terror
-	-- was: ["{object:19868} lies all over the flats. Scorpid Reavers and Salt Flats Scavengers roam the north half, Sparkleshell Tortoises (30-31) the middle of the flats: hunt them for the shells. Careful: Sparkleshell Snappers (34-35) wander the whole flats, and the Saltstone Gazers (34-35) and Scorpid Terrors (33-34) hold the far south: leave them and keep to the north half."] = "{object:19868} liegen überall in der Ebene. Skorpidhäscher und Salzwüstenaasfresser streifen durch die Nordhälfte, Spiegelpanzerschildkröten (30-31) durch die Mitte der Ebene: Jag sie für die Panzer. Vorsicht: Spiegelpanzerschnapper (34-35) wandern durch die ganze Ebene, und die Salzsteinstarrer (34-35) und Skorpidschrecker (33-34) halten den äußersten Süden: Lass sie in Ruhe und bleib in der Nordhälfte."
-[ "{object:19868} lies all over the flats. Scorpid Reavers and Salt Flats Scavengers roam the north half, Sparkleshell Tortoises (30-31) the middle of the flats: hunt them for the shells. Careful: Sparkleshell Snappers (34-35) wander the whole flats, and the Saltstone Gazers (34-35) and Scorpid Terrors (33-34) hold the far south: leave them and keep to the north half.\nCareful: {npc:5935} (37, rare) roams the south-east of the flats, around 83-88,71-84: leave it be." ] = "{object:19868} liegt überall auf den Ebenen. Scorpid Reavers und Salzflächen...",
+	-- alt: ["{object:19868} lies all over the flats. Scorpid Reavers and Salt Flats Scavengers roam the north half, Sparkleshell Tortoises (30-31) the middle of the flats: hunt them for the shells. Careful: Sparkleshell Snappers (34-35) wander the whole flats, and the Saltstone Gazers (34-35) and Scorpid Terrors (33-34) hold the far south: leave them and keep to the north half."] = "{object:19868} liegen überall in der Ebene. Skorpidhäscher und Salzwüstenaasfresser streifen durch die Nordhälfte, Spiegelpanzerschildkröten (30-31) durch die Mitte der Ebene: Jag sie für die Panzer. Vorsicht: Spiegelpanzerschnapper (34-35) wandern durch die ganze Ebene, und die Salzsteinstarrer (34-35) und Skorpidschrecker (33-34) halten den äußersten Süden: Lass sie in Ruhe und bleib in der Nordhälfte."
+[ "{object:19868} lies all over the flats. Scorpid Reavers and Salt Flats Scavengers roam the north half, Sparkleshell Tortoises (37-37) the middle of the flats: hunt them for the shells. Careful: Sparkleshell Snappers (37-37) wander the whole flats, and the Saltstone Gazers (37-37) and Scorpid Terrors (37-37) hold the far south: leave them and keep to the north half.\nCareful: {npc:5935} (37, rare) roams the south-east of the flats, around 37-37,37-37: leave it be." ] = "{object:19868} liegt überall auf den Ebenen. Scorpid Reavers und Salzflächen...",
 	-- {item:5795} Hardened Tortoise Shell
 	-- plural, as words: Sparkleshell Tortoises = {npc:4142} Sparkleshell Tortoise
 	["{item:5795}, from the Sparkleshell Tortoises"] = "{item:5795}, von den Spiegelpanzerschildkröten",
@@ -133,7 +133,7 @@ return {
 	-- {npc:4452} Kravel Koalbeard · {quest:1111} Wharfmaster Dizzywig · {area:392} Ratchet
 [ "{npc:4452}: for {quest:1111} on {area:392}'s dock, where this guide ends" ] = "{npc:4452}: für {quest:1111} auf {area:392}'s Dock, wo dieser Guide endet...",
 	-- {npc:4454} Fizzle Brassbolts · {zone:1418} Badlands
-	["{npc:4454}: for Martek in the {zone:1418}, at the end of 30-40"] = "{npc:4454}: für Martek in {zone:1418}, am Ende von 30-40",
+	["{npc:4454}: for Martek in the {zone:1418}, at the end of 30-30"] = "{npc:4454}: für Martek in {zone:1418}, am Ende von 30-30",
 	-- {npc:4630} Pozzik · {npc:3391} Gazlowe · {area:392} Ratchet
 [ "{npc:4630}: for {npc:3391} in {area:392}, on the way to the boat" ] = "{npc:4630}: für {npc:3391} in {area:392}, auf dem Weg zum Boot",
 
@@ -160,7 +160,7 @@ return {
 
 	-- Step 27: Ratchet
 	-- {zone:1413} Barrens · {area:392} Ratchet · {area:35} Booty Bay · {npc:3391} Gazlowe · {quest:1111} Wharfmaster Dizzywig
-	-- was: ["From Theramore follow the road north-west through the marsh into the {zone:1413} and up the coast to {area:392}: Stranglethorn starts at {area:35}, across the sea. {area:392}'s gryphon master stands above the dock."] = "Folge von Theramore der Straße nordwestlich durch den Sumpf in das {zone:1413} und die Küste hinauf bis {area:392}: Schlingendorntal beginnt bei {area:35}, jenseits des Meeres. Der Greifenmeister von {area:392} steht über dem Steg."
+	-- alt: ["From Theramore follow the road north-west through the marsh into the {zone:1413} and up the coast to {area:392}: Stranglethorn starts at {area:35}, across the sea. {area:392}'s gryphon master stands above the dock."] = "Folge von Theramore der Straße nordwestlich durch den Sumpf in das {zone:1413} und die Küste hinauf bis {area:392}: Schlingendorntal beginnt bei {area:35}, jenseits des Meeres. Der Greifenmeister von {area:392} steht über dem Steg."
 [ "From Theramore follow the road north-west through the marsh into the {zone:1413} and up the coast to {area:392}: Stranglethorn starts at {area:35}, across the sea. {area:392}'s gryphon master stands above the dock; {npc:3391} is upstairs in the house above it; {quest:1111} waits on the dock by the boat." ] = "Vom Theramore aus, folge der Straße nordwestlich durch die Sumpfe in den {...",
 	-- {npc:3391} Gazlowe · {npc:4631} Wharfmaster Lozgil · {area:35} Booty Bay
 [ "{npc:3391}: for {npc:4631}, on {area:35}'s dock where the boat lands" ] = "{npc:3391}: für {npc:4631}, auf {area:35}'s Dock, wo das Boot landet",

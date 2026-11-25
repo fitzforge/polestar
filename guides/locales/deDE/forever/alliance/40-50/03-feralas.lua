@@ -63,7 +63,7 @@ return {
 	-- Step 12: Gordunni ogres
 	["Gordunni ogres"] = "Oger der Gordunni",
 	-- {npc:5236} Gordunni Shaman
-	["Ride east to the Gordunni camp in the hills south-east of the yeti valley: Warlocks and Shaman hold the camp, Brutes wander the slopes around it and further north.\nCareful: the {npc:5236} are 44-45 and the Warlocks 43-44, casters a level or two over you here: pull them one at a time from the camp's edge, and take the Brutes (42-43) on the slopes first."] = "Reite nach Osten zum Lager der Gordunni in den Hügeln südöstlich des Yetitals: Hexenmeister und Schamanen halten das Lager, Schläger streifen über die Hänge drumherum und weiter nördlich.\nVorsicht: Die {npc:5236} sind Stufe 44-45 und die Hexenmeister 43-44, Zauberwirker also ein oder zwei Stufen über dir: Zieh sie einzeln vom Rand des Lagers und nimm dir zuerst die Schläger (42-43) an den Hängen vor.",
+	["Ride east to the Gordunni camp in the hills south-east of the yeti valley: Warlocks and Shaman hold the camp, Brutes wander the slopes around it and further north.\nCareful: the {npc:5236} are 44-45 and the Warlocks 44-45, casters a level or two over you here: pull them one at a time from the camp's edge, and take the Brutes (44-45) on the slopes first."] = "Reite nach Osten zum Lager der Gordunni in den Hügeln südöstlich des Yetitals: Hexenmeister und Schamanen halten das Lager, Schläger streifen über die Hänge drumherum und weiter nördlich.\nVorsicht: Die {npc:5236} sind Stufe 44-45 und die Hexenmeister 44-45, Zauberwirker also ein oder zwei Stufen über dir: Zieh sie einzeln vom Rand des Lagers und nimm dir zuerst die Schläger (44-45) an den Hängen vor.",
 
 	-- Step 13: Feral Scar Vale
 	-- {npc:5346} Bloodroar the Stalker
@@ -82,7 +82,7 @@ return {
 	-- {npc:7879} Quintis Jonespyre
 	["{npc:7879}, upstairs"] = "{npc:7879}, oben",
 	-- {npc:7852} Pratt McGrubben
-	["{npc:7852}'s next order, Improved Quality, wants Rage Scar hides from yetis of 46-49: skip it."] = "Der nächste Auftrag von {npc:7852}, Verbesserte Qualität, verlangt Häute von Narbenwut-Yetis der Stufe 46-49: Überspring ihn.",
+	["{npc:7852}'s next order, Improved Quality, wants Rage Scar hides from yetis of 55-55: skip it."] = "Der nächste Auftrag von {npc:7852}, Verbesserte Qualität, verlangt Häute von Narbenwut-Yetis der Stufe 55-55: Überspring ihn.",
 
 	-- Step 16: Fly to Thalanaar
 	-- {area:489} Thalanaar
