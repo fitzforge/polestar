@@ -58,19 +58,6 @@
 			{
 				"a": [
 					"accept",
-					9415
-				],
-				"b": [
-					"accept",
-					8304
-				],
-				"faction": "Alliance",
-				"why": "From the Alliance flight master, start with Torrig and the commander, then visit the other quest givers on the way down into the sands.",
-				"issue": "#3144"
-			},
-			{
-				"a": [
-					"accept",
 					8304
 				],
 				"b": [
@@ -4022,65 +4009,11 @@
 				"faction": "Horde",
 				"why": "Feralas in two visits (fix round 2026-11-20): Natural Materials (3128) and Improved Quality (7734) are worked on 40-50/06's Feralas loop at about 51 with the Muisek chain, not on a 48 loop of their own in 40-50/03. The materials come from the hippogryphs, sprite darters and forest walkers of the chain's first three hunts and go to Uzer'i on the return after the forest walkers; the Rage Scar yetis are on the ride back from the Northspring harpies, and Jangdor takes their hides on the last Camp Mojache stop."
 			},
-			{
-				"a": [
-					"turnin",
-					1172
-				],
-				"b": [
-					"task",
-					7003
-				],
-				"faction": "Horde",
-				"why": "Feralas in two visits (fix round 2026-11-20): Zorbin's first round (Zapped Giants 7003, Fuel for the Zapping 7721) is done on 40-50/06's Forgotten Coast stay at about 51, right before his second round (7725, 7726, which need the first), instead of a coast stay at 48 after Dustwallow (40-50/03) and another at 51. All four are level 48-50."
-			},
-			{
-				"a": [
-					"task",
-					3520
-				],
-				"b": [
-					"turnin",
-					2980
-				],
-				"faction": "Horde",
-				"why": "Feralas in two visits (fix round 2026-11-20): Screecher Spirits' Rogue Vale screechers (44-46) are worked on 40-50/02's west sweep, north of Feral Scar Vale on the way back to Camp Mojache, instead of on a later Feralas loop; Yeh'kinya takes them on the Tanaris guide's Steamwheedle Port stop as before."
-			},
-			{
-				"a": [
-					"turnin",
-					573
-				],
-				"b": [
-					"task",
-					1426
-				],
-				"faction": "Horde",
-				"why": "Fix round 2026-11-20: the Swamp of Sorrows' second stay (Misty Reed Post's murlocs 41-45, Fresh Meat's crawlers 42-44, Stonard) comes on 40-50/02 right after Stranglethorn's errands, by the Grom'gol -> Stonard flight, at about 44.7 (level model), instead of on 40-50/03 at 47 by Orgrimmar -> zeppelin to the Undercity -> zeppelin to Grom'gol -> flight to Stonard -> hearth to Camp Mojache: two transport legs and the Eastern Kingdoms round trip fewer, about 12 minutes less over 02-03 in the level model."
-			},
-			{
-				"a": [
-					"turnin",
-					1430
-				],
-				"b": [
-					"accept",
-					232
-				],
-				"faction": "Horde",
-				"why": "Fix round 2026-11-20: the Undercity (Apothecary Zinge's errands 232/238/243, Keeper Bel'dugur's 728, Lines of Communication 2995, the Undercity's classes' training) is on the way from Stonard to Orgrimmar: the flight from Stonard to the Undercity, then the zeppelin to Orgrimmar, where 40-50/02 goes on to Tanaris and Feralas."
-			},
-			{
-				"a": [
-					"turnin",
-					3123
-				],
-				"b": [
-					"accept",
-					3063
-				],
-				"faction": "Horde",
-				"why": "Feralas in two visits (fix round 2026-11-20): Vengeance on the Northspring (3063, harpies 48-50) is taken from Talo on 40-50/06's Camp Mojache stop, with Uzer'i's Muisek hand-in, and done at that loop's far end, instead of being taken on 40-50/03's stop at 47.5 and carried three guides (Talo stands about 120 yards from Uzer'i, off that stop's path)."
+			{ "a": ["turnin", 1172], "b": ["task", 7003], "faction": "Horde", "why": "Feralas in two visits (fix round 2026-11-20): Zorbin's first round (Zapped Giants 7003, Fuel for the Zapping 7721) is done on 40-50/06's Forgotten Coast stay at about 51, right before his second round (7725, 7726, which need the first), instead of a coast stay at 48 after Dustwallow (40-50/03) and another at 51. All four are level 48-50." },
+			{ "a": ["task", 3520], "b": ["turnin", 2980], "faction": "Horde", "why": "Feralas in two visits (fix round 2026-11-20): Screecher Spirits' Rogue Vale screechers (44-46) are worked on 40-50/02's west sweep, north of Feral Scar Vale on the way back to Camp Mojache, instead of on a later Feralas loop; Yeh'kinya takes them on the Tanaris guide's Steamwheedle Port stop as before." },
+			{ "a": ["turnin", 573], "b": ["task", 1426], "faction": "Horde", "why": "Fix round 2026-11-20: the Swamp of Sorrows' second stay (Misty Reed Post's murlocs 41-45, Fresh Meat's crawlers 42-44, Stonard) comes on 40-50/02 right after Stranglethorn's errands, by the Grom'gol -> Stonard flight, at about 44.7 (level model), instead of on 40-50/03 at 47 by Orgrimmar -> zeppelin to the Undercity -> zeppelin to Grom'gol -> flight to Stonard -> hearth to Camp Mojache: two transport legs and the Eastern Kingdoms round trip fewer, about 12 minutes less over 02-03 in the level model." },
+			{ "a": ["turnin", 1430], "b": ["accept", 232], "faction": "Horde", "why": "Fix round 2026-11-20: the Undercity (Apothecary Zinge's errands 232/238/243, Keeper Bel'dugur's 728, Lines of Communication 2995, the Undercity's classes' training) is on the way from Stonard to Orgrimmar: the flight from Stonard to the Undercity, then the zeppelin to Orgrimmar, where 40-50/02 goes on to Tanaris and Feralas." },
+			{ "a": ["turnin", 3123], "b": ["accept", 3063], "faction": "Horde", "why": "Feralas in two visits (fix round 2026-11-20): Vengeance on the Northspring (3063, harpies 48-50) is taken from Talo on 40-50/06's Camp Mojache stop, with Uzer'i's Muisek hand-in, and done at that loop's far end, instead of being taken on 40-50/03's stop at 47.5 and carried three guides (Talo stands about 120 yards from Uzer'i, off that stop's path)."
 			},
 			{
 				"a": [
@@ -5319,18 +5252,7 @@
 				"faction": "Horde",
 				"why": "Horde Swamp of Sorrows: see turnin 1393 before turnin 1389 (the pool on the ride east, before Misty Reed Post)."
 			},
-			{
-				"a": [
-					"turnin",
-					1389
-				],
-				"b": [
-					"task",
-					1424
-				],
-				"faction": "Horde",
-				"why": "Horde Swamp of Sorrows, first stay: Magtoor's hand-ins at the Harborage before the one ride east to the Pool of Tears, Misty Reed Post and Stonard's flight master (see turnin 1393 before turnin 1389)."
-			},
+			{ "a": ["turnin", 1389], "b": ["task", 1424], "faction": "Horde", "why": "Horde Swamp of Sorrows, first stay: Magtoor's hand-ins at the Harborage before the one ride east to the Pool of Tears, Misty Reed Post and Stonard's flight master (see turnin 1393 before turnin 1389)." },
 			{
 				"a": [
 					"turnin",
@@ -6807,7 +6729,7 @@
 					151,
 					0
 				],
-				"why": "c14 review (shared Alliance, Dwarf/Gnome/NightElf/Skyborne): the Jansen Stead well vial for Testing the Wells is filled with Poor Old Blanchy's oats in the same fields, on the return to the Jansen Stead after the north loop, as v1 and #416's road-in design have it. c14 sent these starts from the first Sentinel Hill stop back north to the Jansen Stead for the vial alone (02-westfall.guide:178-182), then south to Molsen Farm and Sentinel Hill, then north again for the loop: about 1,000 yd walked twice Chained the other way (vial, then oats) so it meets #621's oats\u2192Blanchy hand-in record: well vial, oats, hand-in in one go (c15 RECORD CONFLICT)."
+				"why": "c14 review (shared Alliance, Dwarf/Gnome/NightElf/Skyborne): the Jansen Stead well vial for Testing the Wells is filled with Poor Old Blanchy's oats in the same fields, on the return to the Jansen Stead after the north loop, as v1 and #416's road-in design have it. c14 sent these starts from the first Sentinel Hill stop back north to the Jansen Stead for the vial alone (02-westfall.guide:178-182), then south to Molsen Farm and Sentinel Hill, then north again for the loop: about 1,000 yd walked twice Chained the other way (vial, then oats) so it meets #621's oats→Blanchy hand-in record: well vial, oats, hand-in in one go (c15 RECORD CONFLICT)."
 			},
 			{
 				"a": [
@@ -7277,7 +7199,7 @@
 					"task",
 					93172
 				],
-				"why": "c14 review: Unwelcome Spirits' Wind Hollow Essences drop from the Wind Hollows (npc 251676), which spawn only around Windsong Lake's refugee camp (56.6-59.8, 26.6-35.3), the same mobs Free the Hollows kills. c14 took Endaria's quest at Valanaar at 10, walked ~1450 yd north to the lake for the hollows (order 122, written 'Wind Hollows drift over the lowlands around Valanaar', 01-zephras-isle:400-402) and came back to the same camp at 13.9 for Free the Hollows (:677). One camp visit with the hermit's quests; Endaria takes it beside Ayessa at the end Chained the other way (essences, then the Hollows) so it meets the earlier review's Hollows\u2192belongings\u2192heirloom records: one camp visit in that order (c15 RECORD CONFLICT)."
+				"why": "c14 review: Unwelcome Spirits' Wind Hollow Essences drop from the Wind Hollows (npc 251676), which spawn only around Windsong Lake's refugee camp (56.6-59.8, 26.6-35.3), the same mobs Free the Hollows kills. c14 took Endaria's quest at Valanaar at 10, walked ~1450 yd north to the lake for the hollows (order 122, written 'Wind Hollows drift over the lowlands around Valanaar', 01-zephras-isle:400-402) and came back to the same camp at 13.9 for Free the Hollows (:677). One camp visit with the hermit's quests; Endaria takes it beside Ayessa at the end Chained the other way (essences, then the Hollows) so it meets the earlier review's Hollows→belongings→heirloom records: one camp visit in that order (c15 RECORD CONFLICT)."
 			},
 			{
 				"a": [
@@ -9288,27 +9210,25 @@
 				"q": 5121,
 				"size": 3,
 				"why": "High Chief Winterfall: a level 59 elite with his guards in the cave at the back of Winterfall Village, at the player's level on 07 (about 59.5): a group choice after Donova's Winterfall Runners, with his log (5123, The Final Piece) and Words of the High Chief (5128) to Kelek Skykeeper at 07's last stop: 16,000 XP for a group (Horde fix pass, 2026-11-20)."
+			},
+			{
+				"q": 5041,
+				"size": 3,
+				"why": "Horde 0.4.3 route round (#3145): Supplies for the Crossroads' three crates lie in the Razormane camp east of the Crossroads among Forever's Razormane Flesheaters and Berserkers (18-19, elite; 62 spawns over 54.8-60.0,21.1-27.4, 7 to 13 of them within a map unit of each crate), at a route level of 15-16. No later Horde visit passes the camp at their level, so Thork's accept is a group choice with the house's elite tip (975 XP, no follow-up)."
+			},
+			{
+				"q": 872,
+				"size": 3,
+				"why": "Horde 0.4.3 route round (#3145): The Disruption Ends sends players of about 16-17 back into the Razormane camp's eastern half, where Kreenig Snarlsnout has 7 elite Flesheater and Berserker (18-19) spawns within a map unit and every Defender and Geomancer spawn is 0.1-1.0 units from an elite. Players' recordings: of 19 people on 0.4.x who handed it in, 5 died in the camp while following the guide (3 of them at 19-20, on the quest's own step). A group choice with the house's elite tip (1050 XP, no follow-up); Disrupt the Attacks (871, the western half) stays solo with its tip."
 			}
 		]
 	},
 	"overrides": {
 		"about": "Route overrides: one line each, honoured by every cut as hard constraints, shown as `override` in the skip and edit ledgers. include: {q, after: [accept|task|turnin, quest] (optional), reason, issue}: the quest is in the route (after that step when given). skip: {q, reason, issue}: never in the route. revert: {s: [accept|task|turnin, quest, task index (optional)], reason, issue} keeps that step between v1's neighbours (undoes a move); {q, edit: \"drop\"} keeps a quest the cut dropped; {q, edit: \"insert\"} undoes an insert (as skip). pairs: {a, b: [accept|task|turnin, quest], why, source}: a before b. leftout: {q, guide, reason, issue}: an accept of that guide whose prerequisite only an earlier visit to the zone brings, left out for characters without it instead of brought back (read by forge guide lint, not the route build). Lines whose reason or source starts F<n> come from player reports (forge judge feedback, data/local/research/RouteFeedback.json).",
 		"include": [
-			{
-				"q": 1182,
-				"reason": "Horde route, fix round 2026-11-20: Goblin Sponsorship part 4 (1182, 2,850 XP) on 40-50/01 at about 40: Baron Revilgaz gives it on the first Booty Bay stop (after Gazlowe's letter, 1180/1181), Foreman Cozzle's footlocker is in his house by Lake Nazferiti, about 9 map units off the ride from Grom'gol north to Nesingwary's camp (Cozzle 38, Venture Co. Agents 39: at or under the player there; on 30-40/03 at 33.6 they were four and five over), and the second Booty Bay stop takes it back with 1183, which Pozzik takes on 40-50/02's Mirage Raceway stop with 1186 (Razzeric, beside him).",
-				"issue": "-"
-			},
-			{
-				"q": 2876,
-				"reason": "Horde route, fix round 2026-11-20: Ship Schedules (2876, 4,850 XP) starts from a Ship Schedule in a Pirate's Footlocker dropped by Lost Rigger Cove's Southsea pirates, which 40-50/02 works at about 45.6; Security Chief Bilgewhizzle takes it on the Steamwheedle Port stop right after. Optional (a drop); players' recordings: 11 people took and handed it in at levels 43-51.",
-				"issue": "-"
-			},
-			{
-				"q": 1261,
-				"reason": "Horde route, fix round 2026-11-20: Marg Speaks (1261, 3,150 XP) is offered by the Bubbling Cauldron beside Kin'weelay once The Troll Witchdoctor (1240) is handed in on 40-50/01's first Grom'gol stop: taken there (the route stands at the cauldron). Its Jeweled Pendant drops from the Muckshell crabs just north of Dustwallow's dragon caves, on 40-50/03's ride back from the eggs, and Nazeer Bloodpike takes it in Brackenwall Village on that guide's last stop; Report to Zor (1262) and Service to the Horde (7541) go to Zor Lonetree on 40-50/06's first Orgrimmar stop (7,850 XP in all).",
-				"issue": "-"
-			},
+			{ "q": 1182, "reason": "Horde route, fix round 2026-11-20: Goblin Sponsorship part 4 (1182, 2,850 XP) on 40-50/01 at about 40: Baron Revilgaz gives it on the first Booty Bay stop (after Gazlowe's letter, 1180/1181), Foreman Cozzle's footlocker is in his house by Lake Nazferiti, about 9 map units off the ride from Grom'gol north to Nesingwary's camp (Cozzle 38, Venture Co. Agents 39: at or under the player there; on 30-40/03 at 33.6 they were four and five over), and the second Booty Bay stop takes it back with 1183, which Pozzik takes on 40-50/02's Mirage Raceway stop with 1186 (Razzeric, beside him).", "issue": "-" },
+			{ "q": 2876, "reason": "Horde route, fix round 2026-11-20: Ship Schedules (2876, 4,850 XP) starts from a Ship Schedule in a Pirate's Footlocker dropped by Lost Rigger Cove's Southsea pirates, which 40-50/02 works at about 45.6; Security Chief Bilgewhizzle takes it on the Steamwheedle Port stop right after. Optional (a drop); players' recordings: 11 people took and handed it in at levels 43-51.", "issue": "-" },
+			{ "q": 1261, "reason": "Horde route, fix round 2026-11-20: Marg Speaks (1261, 3,150 XP) is offered by the Bubbling Cauldron beside Kin'weelay once The Troll Witchdoctor (1240) is handed in on 40-50/01's first Grom'gol stop: taken there (the route stands at the cauldron). Its Jeweled Pendant drops from the Muckshell crabs just north of Dustwallow's dragon caves, on 40-50/03's ride back from the eggs, and Nazeer Bloodpike takes it in Brackenwall Village on that guide's last stop; Report to Zor (1262) and Service to the Horde (7541) go to Zor Lonetree on 40-50/06's first Orgrimmar stop (7,850 XP in all).", "issue": "-" },
 			{
 				"q": 5726,
 				"after": [
@@ -10344,6 +10264,50 @@
 				"issue": "-"
 			},
 			{
+				"q": 97971,
+				"reason": "Horde start zones (0.3.6): Camping 101 profession variant at the skyborne/01-zephras-isle Horde (Raan Wildwind) campfire (270 XP, needs the profession at accept, after the campfire's rest quest): a `when skill` step right after the Cooking variant, handed to the trainer on a stop the route already makes (Orgrimmar/Undercity trainers on 03-silverpine-forest's stops). Recordings (game facts, Horde starts): 36 variants seen, e.g. Tirisfal First Aid 14 accepts/11 hand-ins, Mining 13/12, Durotar Skinning 12/9, Mulgore Skinning 7/7.",
+				"issue": "-"
+			},
+			{
+				"q": 97965,
+				"reason": "Horde start zones (0.3.6): Camping 101 profession variant at the skyborne/01-zephras-isle Horde (Raan Wildwind) campfire (270 XP, needs the profession at accept, after the campfire's rest quest): a `when skill` step right after the Cooking variant, handed to the trainer on a stop the route already makes (Orgrimmar/Undercity trainers on 03-silverpine-forest's stops). Recordings (game facts, Horde starts): 36 variants seen, e.g. Tirisfal First Aid 14 accepts/11 hand-ins, Mining 13/12, Durotar Skinning 12/9, Mulgore Skinning 7/7.",
+				"issue": "-"
+			},
+			{
+				"q": 97969,
+				"reason": "Horde start zones (0.3.6): Camping 101 profession variant at the skyborne/01-zephras-isle Horde (Raan Wildwind) campfire (270 XP, needs the profession at accept, after the campfire's rest quest): a `when skill` step right after the Cooking variant, handed to the trainer on a stop the route already makes (Orgrimmar/Undercity trainers on 03-silverpine-forest's stops). Recordings (game facts, Horde starts): 36 variants seen, e.g. Tirisfal First Aid 14 accepts/11 hand-ins, Mining 13/12, Durotar Skinning 12/9, Mulgore Skinning 7/7.",
+				"issue": "-"
+			},
+			{
+				"q": 97970,
+				"reason": "Horde start zones (0.3.6): Camping 101 profession variant at the skyborne/01-zephras-isle Horde (Raan Wildwind) campfire (270 XP, needs the profession at accept, after the campfire's rest quest): a `when skill` step right after the Cooking variant, handed to the trainer on a stop the route already makes (Orgrimmar/Undercity trainers on 03-silverpine-forest's stops). Recordings (game facts, Horde starts): 36 variants seen, e.g. Tirisfal First Aid 14 accepts/11 hand-ins, Mining 13/12, Durotar Skinning 12/9, Mulgore Skinning 7/7.",
+				"issue": "-"
+			},
+			{
+				"q": 97963,
+				"reason": "Horde start zones (0.3.6): Camping 101 profession variant at the skyborne/01-zephras-isle Horde (Raan Wildwind) campfire (270 XP, needs the profession at accept, after the campfire's rest quest): a `when skill` step right after the Cooking variant, handed to the trainer on a stop the route already makes (Orgrimmar/Undercity trainers on 03-silverpine-forest's stops). Recordings (game facts, Horde starts): 36 variants seen, e.g. Tirisfal First Aid 14 accepts/11 hand-ins, Mining 13/12, Durotar Skinning 12/9, Mulgore Skinning 7/7.",
+				"issue": "-"
+			},
+			{
+				"q": 97964,
+				"reason": "Horde start zones (0.3.6): Camping 101 profession variant at the skyborne/01-zephras-isle Horde (Raan Wildwind) campfire (270 XP, needs the profession at accept, after the campfire's rest quest): a `when skill` step right after the Cooking variant, handed to the trainer on a stop the route already makes (Orgrimmar/Undercity trainers on 03-silverpine-forest's stops). Recordings (game facts, Horde starts): 36 variants seen, e.g. Tirisfal First Aid 14 accepts/11 hand-ins, Mining 13/12, Durotar Skinning 12/9, Mulgore Skinning 7/7.",
+				"issue": "-"
+			},
+			{
+				"q": 97967,
+				"reason": "Horde start zones (0.3.6): Camping 101 profession variant at the skyborne/01-zephras-isle Horde (Raan Wildwind) campfire (270 XP, needs the profession at accept, after the campfire's rest quest): a `when skill` step right after the Cooking variant, handed to the trainer on a stop the route already makes (Orgrimmar/Undercity trainers on 03-silverpine-forest's stops). Recordings (game facts, Horde starts): 36 variants seen, e.g. Tirisfal First Aid 14 accepts/11 hand-ins, Mining 13/12, Durotar Skinning 12/9, Mulgore Skinning 7/7.",
+				"issue": "-"
+			},
+			{
+				"q": 1359,
+				"reason": "Flow coverage, 2026-11-07: Zinge's Delivery (level 15, from 10) is offered by Apothecary Renferrel at the Sepulcher, and Apothecary Zinge stands in the Undercity's Apothecarium, which the Silverpine stay passes at its end (Horde 12-30 re-chain (2026-11-07)); recorded players take it (6 accepts, 6 hand-ins). Solo in Forever's quest data.",
+				"issue": "-",
+				"after": [
+					"turnin",
+					3221
+				]
+			},
+			{
 				"q": 1358,
 				"reason": "Flow coverage, 2026-11-07: Sample for Helbrim (level 15, from 10) is offered by Apothecary Zinge when Zinge's Delivery is handed in; Helbrim stands at the Crossroads, the Barrens stay's first stop; recorded players take it (6 accepts, 5 hand-ins). Solo in Forever's quest data.",
 				"issue": "-",
@@ -10351,6 +10315,15 @@
 					"turnin",
 					1359
 				]
+			},
+			{
+				"q": 98069,
+				"after": [
+					"accept",
+					98070
+				],
+				"reason": "Horde 30-40 re-order (2026-11-07; level tidy 2026-11-15; 0.4.2 route round): Jandia offers Stolen Freewind Supplies beside Stop the Screeching, and its 8 supply crates lie in the same Roguefeather harpy den as 98070's harpies; taken with 98070 on 07-ashenvale's second Freewind stop, gathered in the den on the walk back east from Whitereach Post and handed in with it on the last Freewind stop.",
+				"issue": ""
 			},
 			{
 				"q": 1145,
@@ -11443,15 +11416,6 @@
 				"issue": "#3263"
 			},
 			{
-				"q": 98240,
-				"after": [
-					"turnin",
-					98072
-				],
-				"reason": "Alliance 12-31 fix round (2026-11-20): Crimson Crate Delivery (29, 1,200 XP), offered by James Halloran only once Crocs of the Sky (98072) is handed in (#1134), is taken with that hand-in on 06-wetlands' last Menethil stop and handed to Howin Kindfeather on 30-40/01-hillsbrad-foothills' Wetlands loop, which walks past him (agreed with the Alliance 30-40 band). Before, the route had no visit to Howin after 98072, so it was left out.",
-				"issue": "#3263"
-			},
-			{
 				"q": 3524,
 				"reason": "Catch-up in forever/alliance/nightelf/02-darkshore (#2635): a Night Elf who skipped forever/alliance/nightelf/01-teldrassil arrives without Washed Ashore (3524, 4681), so Beached Sea Turtle and Beached Sea Creature (4722, 4723, 4728) were hidden. The guide's Auberdine and beach steps for 3524 (written for other races, who never follow this guide) now show `when !turnedin 3524`, and Gwennyth takes 3524 and gives 4681 before the skeletal turtle step the guide works anyway: 675 and 975 XP at full rate at 12, on the beach the guide walks. Recordings: 110 players took 3524 at 11-21.",
 				"issue": "#2635"
@@ -11633,6 +11597,15 @@
 				"issue": "-"
 			},
 			{
+				"q": 97328,
+				"after": [
+					"accept",
+					194
+				],
+				"reason": "Alliance level tidy (0.4.0), quest volume: Anything of Value (35, 2,750 XP): the looted crate that starts it lies west of Nesingwary's camp, where 30-40/04 hunts the raptors (players' recordings: 31.5,12.8, 21 people, most on this guide at about 34.5), and the Stolen Shipments lie in the Bloodscalp ruins of Zul'Kunda, which the guide's Savage Coast step works for Kebok's ears and Zimmix; Wharfmaster Lozgil takes it with Zimmix's Great Escape on the second Booty Bay stop. Fix round 1 (0.4.0): the Stolen Shipments are taken in the ruins on 04b's Zul'Kunda step, handed to Lozgil on its Booty Bay stop.",
+				"issue": "-"
+			},
+			{
 				"q": 98205,
 				"after": [
 					"turnin",
@@ -11658,6 +11631,33 @@
 				],
 				"reason": "Level tidy 0.4.0 (Alliance 40-50): an at-level quest on a walk the route already makes, so the band levels by questing rather than by the written grinds. Active Ingredient (level 44, 3,750 XP): the Wyrmtail grows in the Wyrmbog east of Mudsprocket (players' recordings at 44-48,74-83), on the same Wyrmbog loop.",
 				"issue": "-"
+			},
+			{
+				"q": 98205,
+				"after": [
+					"accept",
+					1169
+				],
+				"reason": "Horde Dustwallow (40-50/03, #3656): Whelps are the Worst! (level 44, 3,750 XP) from Drazzit Dripvalve in Mudsprocket, south-east of the Musty Scroll on the way into the Dragonmurk. Its Searing Hatchlings and Whelps (41-43) are the ones Draz'Zilb's Searing Tongues and Hearts (1169) come from, on the same Wyrmbog loop; handed back at Mudsprocket before the ride north to Brackenwall. The Alliance guide had it; the Horde route walked past.",
+				"issue": "#3656"
+			},
+			{
+				"q": 98215,
+				"after": [
+					"accept",
+					1169
+				],
+				"reason": "Horde Dustwallow (40-50/03, #3656): Dragon Scales, Post Burnt Tails (level 44, 3,750 XP): the scales drop from the same whelps and the Firemane dragonkin (41-44) the Dragonmurk step kills for Tharg and Draz'Zilb, taken and handed in with Whelps are the Worst!.",
+				"issue": "#3656"
+			},
+			{
+				"q": 98231,
+				"after": [
+					"accept",
+					1169
+				],
+				"reason": "Horde Dustwallow (40-50/03, #3656): Active Ingredient (level 44, 3,750 XP): the Wyrmtail grows in the bog just east of Mudsprocket (players' recordings at 44-48,74-83), on the same Wyrmbog loop as the two quests above.",
+				"issue": "#3656"
 			},
 			{
 				"q": 93585,
@@ -11862,6 +11862,34 @@
 					4290
 				],
 				"reason": "Horde 0.4.0 audit: The Apes of Un'Goro (level 55, from 47, 5,650 XP) from Torwa Pathfinder on 50-60/01's first Torwa stop; the gorilla pelts on the pylon loop's north-east plateau (gorillas 50-53, at most one over at about 52.5), handed back to Torwa on the Marshlands leg the loop makes anyway. Taken at 58.7 on 50-60/06's return it gave no level where it was needed. Players' recordings: 8 Horde accepts at Torwa, the pelts on the same plateau.",
+				"issue": "-"
+			},
+			{
+				"q": 87492,
+				"after": [
+					"accept",
+					4290
+				],
+				"reason": "Horde 0.4.0 audit: Uncanny Crystal (level 55, from 50, 5,650 XP, new in Forever) from Torwa Pathfinder; the Damaged Blue Crystal lies at 66.3,75.2, a short ride west of his camp, beside the Threshadon carcass 50-60/01 already visits, and he takes it on the next Torwa stop. Players' recordings: 7 accepts at Torwa, the crystal picked up at 66.1-66.3,75.0-75.2 and handed back to Torwa.",
+				"issue": "-"
+			},
+			{
+				"q": 87494,
+				"reason": "Horde 0.4.0 audit: Microcrystal Contamination (level 55, 5,650 XP, new in Forever) starts from a Crystal Infused Scale that Un'Goro's ravasaurs and Diemetradons drop (players' recordings: 10 Horde starts all over the crater, 11 hand-ins at Torwa); optional on 50-60/01's ravasaur step, handed in at Torwa on either of the guide's Torwa stops.",
+				"issue": "-"
+			},
+			{
+				"q": 86577,
+				"after": [
+					"accept",
+					5156
+				],
+				"reason": "Horde 0.4.0 audit: A Sampling of Putrescence (level 55, 5,650 XP, new in Forever) from Kelek Skykeeper at the Emerald Sanctuary: the bear and wolf organs drop from the Angerclaw bears and Felpaw wolves 50-60/02 hunts in Irontree Woods for Talo; taken on the first Sanctuary stop and handed in on the second. Players' recordings: 3 Horde players took it at Kelek and handed it in there.",
+				"issue": "-"
+			},
+			{
+				"q": 86612,
+				"reason": "Horde 0.4.0 audit: Stag Lord's Bauble (level 55, 2,800 XP, new in Forever) starts at the Statue of Malorne (Felwood 42.0,47.3), by the road north past Shatter Scar Vale, and ends with Winna Hazzard at Bloodvenom Post, a stop 50-60/02 makes after it. Players' recordings (one Horde player): taken at the statue and handed in to Winna, as Forever's quest data has it.",
 				"issue": "-"
 			},
 			{
@@ -12234,110 +12262,6 @@
 				"issue": "-"
 			},
 			{
-				"q": 8313,
-				"reason": "Horde 50-60 fix pass (2026-11-20), the last guide's top-up: Sharing the Knowledge (Cooking 285): the cookbook's page back to Calandrath on 06's second Cenarion Hold stop.",
-				"issue": "-"
-			},
-			{
-				"q": 3378,
-				"after": [
-					"turnin",
-					3377
-				],
-				"reason": "#2915 (Soggy): Prayer to Elune's second part (5,900 XP), taken from Zamael Lunthistle right after the first part's hand-in, under the same group choice (when group 3377). Its page drops from the Twilight elites of his camp (Dark Shamans, Fire Guards, Geomancers and Idolaters, about one in five), so the group gets it on the same run, and Astarii Starseeker takes it on the 50-60 Felwood guide's Darnassus stop, which walks through the Temple of the Moon anyway. Left out, the guide suggested abandoning it after the group's first part.",
-				"issue": "#2915"
-			},
-			{
-				"q": 97971,
-				"reason": "Horde start zones (0.3.6): Camping 101 profession variant at the skyborne/01-zephras-isle Horde (Raan Wildwind) campfire (270 XP, needs the profession at accept, after the campfire's rest quest): a `when skill` step right after the Cooking variant, handed to the trainer on a stop the route already makes (Orgrimmar/Undercity trainers on 03-silverpine-forest's stops). Recordings (game facts, Horde starts): 36 variants seen, e.g. Tirisfal First Aid 14 accepts/11 hand-ins, Mining 13/12, Durotar Skinning 12/9, Mulgore Skinning 7/7.",
-				"issue": "-"
-			},
-			{
-				"q": 97965,
-				"reason": "Horde start zones (0.3.6): Camping 101 profession variant at the skyborne/01-zephras-isle Horde (Raan Wildwind) campfire (270 XP, needs the profession at accept, after the campfire's rest quest): a `when skill` step right after the Cooking variant, handed to the trainer on a stop the route already makes (Orgrimmar/Undercity trainers on 03-silverpine-forest's stops). Recordings (game facts, Horde starts): 36 variants seen, e.g. Tirisfal First Aid 14 accepts/11 hand-ins, Mining 13/12, Durotar Skinning 12/9, Mulgore Skinning 7/7.",
-				"issue": "-"
-			},
-			{
-				"q": 97969,
-				"reason": "Horde start zones (0.3.6): Camping 101 profession variant at the skyborne/01-zephras-isle Horde (Raan Wildwind) campfire (270 XP, needs the profession at accept, after the campfire's rest quest): a `when skill` step right after the Cooking variant, handed to the trainer on a stop the route already makes (Orgrimmar/Undercity trainers on 03-silverpine-forest's stops). Recordings (game facts, Horde starts): 36 variants seen, e.g. Tirisfal First Aid 14 accepts/11 hand-ins, Mining 13/12, Durotar Skinning 12/9, Mulgore Skinning 7/7.",
-				"issue": "-"
-			},
-			{
-				"q": 97970,
-				"reason": "Horde start zones (0.3.6): Camping 101 profession variant at the skyborne/01-zephras-isle Horde (Raan Wildwind) campfire (270 XP, needs the profession at accept, after the campfire's rest quest): a `when skill` step right after the Cooking variant, handed to the trainer on a stop the route already makes (Orgrimmar/Undercity trainers on 03-silverpine-forest's stops). Recordings (game facts, Horde starts): 36 variants seen, e.g. Tirisfal First Aid 14 accepts/11 hand-ins, Mining 13/12, Durotar Skinning 12/9, Mulgore Skinning 7/7.",
-				"issue": "-"
-			},
-			{
-				"q": 97963,
-				"reason": "Horde start zones (0.3.6): Camping 101 profession variant at the skyborne/01-zephras-isle Horde (Raan Wildwind) campfire (270 XP, needs the profession at accept, after the campfire's rest quest): a `when skill` step right after the Cooking variant, handed to the trainer on a stop the route already makes (Orgrimmar/Undercity trainers on 03-silverpine-forest's stops). Recordings (game facts, Horde starts): 36 variants seen, e.g. Tirisfal First Aid 14 accepts/11 hand-ins, Mining 13/12, Durotar Skinning 12/9, Mulgore Skinning 7/7.",
-				"issue": "-"
-			},
-			{
-				"q": 97964,
-				"reason": "Horde start zones (0.3.6): Camping 101 profession variant at the skyborne/01-zephras-isle Horde (Raan Wildwind) campfire (270 XP, needs the profession at accept, after the campfire's rest quest): a `when skill` step right after the Cooking variant, handed to the trainer on a stop the route already makes (Orgrimmar/Undercity trainers on 03-silverpine-forest's stops). Recordings (game facts, Horde starts): 36 variants seen, e.g. Tirisfal First Aid 14 accepts/11 hand-ins, Mining 13/12, Durotar Skinning 12/9, Mulgore Skinning 7/7.",
-				"issue": "-"
-			},
-			{
-				"q": 97967,
-				"reason": "Horde start zones (0.3.6): Camping 101 profession variant at the skyborne/01-zephras-isle Horde (Raan Wildwind) campfire (270 XP, needs the profession at accept, after the campfire's rest quest): a `when skill` step right after the Cooking variant, handed to the trainer on a stop the route already makes (Orgrimmar/Undercity trainers on 03-silverpine-forest's stops). Recordings (game facts, Horde starts): 36 variants seen, e.g. Tirisfal First Aid 14 accepts/11 hand-ins, Mining 13/12, Durotar Skinning 12/9, Mulgore Skinning 7/7.",
-				"issue": "-"
-			},
-			{
-				"q": 1359,
-				"reason": "Flow coverage, 2026-11-07: Zinge's Delivery (level 15, from 10) is offered by Apothecary Renferrel at the Sepulcher, and Apothecary Zinge stands in the Undercity's Apothecarium, which the Silverpine stay passes at its end (Horde 12-30 re-chain (2026-11-07)); recorded players take it (6 accepts, 6 hand-ins). Solo in Forever's quest data.",
-				"issue": "-",
-				"after": [
-					"turnin",
-					3221
-				]
-			},
-			{
-				"q": 98069,
-				"after": [
-					"accept",
-					98070
-				],
-				"reason": "Horde 30-40 re-order (2026-11-07; level tidy 2026-11-15; 0.4.2 route round): Jandia offers Stolen Freewind Supplies beside Stop the Screeching, and its 8 supply crates lie in the same Roguefeather harpy den as 98070's harpies; taken with 98070 on 07-ashenvale's second Freewind stop, gathered in the den on the walk back east from Whitereach Post and handed in with it on the last Freewind stop.",
-				"issue": ""
-			},
-			{
-				"q": 97328,
-				"after": [
-					"accept",
-					194
-				],
-				"reason": "Alliance level tidy (0.4.0), quest volume: Anything of Value (35, 2,750 XP): the looted crate that starts it lies west of Nesingwary's camp, where 30-40/04 hunts the raptors (players' recordings: 31.5,12.8, 21 people, most on this guide at about 34.5), and the Stolen Shipments lie in the Bloodscalp ruins of Zul'Kunda, which the guide's Savage Coast step works for Kebok's ears and Zimmix; Wharfmaster Lozgil takes it with Zimmix's Great Escape on the second Booty Bay stop. Fix round 1 (0.4.0): the Stolen Shipments are taken in the ruins on 04b's Zul'Kunda step, handed to Lozgil on its Booty Bay stop.",
-				"issue": "-"
-			},
-			{
-				"q": 87492,
-				"after": [
-					"accept",
-					4290
-				],
-				"reason": "Horde 0.4.0 audit: Uncanny Crystal (level 55, from 50, 5,650 XP, new in Forever) from Torwa Pathfinder; the Damaged Blue Crystal lies at 66.3,75.2, a short ride west of his camp, beside the Threshadon carcass 50-60/01 already visits, and he takes it on the next Torwa stop. Players' recordings: 7 accepts at Torwa, the crystal picked up at 66.1-66.3,75.0-75.2 and handed back to Torwa.",
-				"issue": "-"
-			},
-			{
-				"q": 87494,
-				"reason": "Horde 0.4.0 audit: Microcrystal Contamination (level 55, 5,650 XP, new in Forever) starts from a Crystal Infused Scale that Un'Goro's ravasaurs and Diemetradons drop (players' recordings: 10 Horde starts all over the crater, 11 hand-ins at Torwa); optional on 50-60/01's ravasaur step, handed in at Torwa on either of the guide's Torwa stops.",
-				"issue": "-"
-			},
-			{
-				"q": 86577,
-				"after": [
-					"accept",
-					5156
-				],
-				"reason": "Horde 0.4.0 audit: A Sampling of Putrescence (level 55, 5,650 XP, new in Forever) from Kelek Skykeeper at the Emerald Sanctuary: the bear and wolf organs drop from the Angerclaw bears and Felpaw wolves 50-60/02 hunts in Irontree Woods for Talo; taken on the first Sanctuary stop and handed in on the second. Players' recordings: 3 Horde players took it at Kelek and handed it in there.",
-				"issue": "-"
-			},
-			{
-				"q": 86612,
-				"reason": "Horde 0.4.0 audit: Stag Lord's Bauble (level 55, 2,800 XP, new in Forever) starts at the Statue of Malorne (Felwood 42.0,47.3), by the road north past Shatter Scar Vale, and ends with Winna Hazzard at Bloodvenom Post, a stop 50-60/02 makes after it. Players' recordings (one Horde player): taken at the statue and handed in to Winna, as Forever's quest data has it.",
-				"issue": "-"
-			},
-			{
 				"q": 5203,
 				"reason": "Horde 50-60 fix pass (2026-11-20), the last guide's top-up: Rescue From Jaedenar: after the Blood Red Key (5202, a chance drop in Shadow Hold on 05), Arko'narin is led out of the cave and Jessir Moonbow at the Emerald Sanctuary, 05's next stop, takes it.",
 				"issue": "-"
@@ -12692,6 +12616,12 @@
 				"reason": "c13 review, Alliance 40-50: the Bloodsail captains (45, 46, 48) stand on ship decks with crews of 42-45; the seed writes them optional, yet the route counts them and the model grinds 41.2 -> 42.0 before Captain Keelhaul (40-50/01-stranglethorn-vale:328), a hidden grind the guide never shows. It is on level only on a Stranglethorn visit at 48-50, which this route does not make. Alliance (0.3.7 quest volume, 2026-11-09): the Hinterlands guide now ends with a Booty Bay stop at 48 for everyone, where the captains are level; the include record takes it there",
 				"issue": "",
 				"faction": "Horde"
+			},
+			{
+				"q": 608,
+				"faction": "Alliance",
+				"reason": "c13 review, Alliance 40-50: the Bloodsail captains (45, 46, 48) stand on ship decks with crews of 42-45; the seed writes them optional, yet the route counts them and the model grinds 41.2 -> 42.0 before Captain Keelhaul (40-50/01-stranglethorn-vale:328), a hidden grind the guide never shows. It is on level only on a Stranglethorn visit at 48-50, which this route does not make",
+				"issue": ""
 			},
 			{
 				"q": 5218,
@@ -13095,6 +13025,18 @@
 				"issue": "-"
 			},
 			{
+				"q": 3381,
+				"faction": "Horde",
+				"reason": "A Meeting with the Master is no longer a quest on Forever: Sanath Lim-yo's gossip teleports you to Archmage Xylem's tower for free, with no Undamaged Hippogryph Feathers asked (g4dz1n4's report, #2460). The quest data's era rules mark it removed, and no recorded player took or handed it in. Left out of the Horde Azshara guide (40-50/06) too.",
+				"issue": "#2460"
+			},
+			{
+				"q": 98094,
+				"faction": "Horde",
+				"reason": "Horde 0.4.0 audit: Scout Support only leads to Valuable Vantages (98095), left out below; on its own it is a walk to Deathstalker Masoj for 1,000 XP.",
+				"issue": "-"
+			},
+			{
 				"q": 98095,
 				"faction": "Horde",
 				"reason": "Horde 0.4.0 audit: Valuable Vantages' western vial goes on the Alterac peak (38.6,94.8), where 33 of the 34 recorded players placed it, among Ferocious Yetis (31-32) and Mountain Lions and Hulking Mountain Lions (32-34): two to four levels over players at about 29.5 on 30-40/01, with 4 recorded deaths there. No later Horde guide passes the peak. Left out (2,000 XP); the walk to the three peaks and back to Masoj goes with it.",
@@ -13152,8 +13094,8 @@
 				"q": 4973,
 				"reason": "#3001 (Edet): the second Counting Out Time is repeatable (575 XP for five more watches), and the game never flags a repeatable quest as completed, so after a relog the guide could not tell it had been handed in and went back to it. The repeat leaves the leveling route; the first Counting Out Time (4972) stays.",
 				"issue": "#3001"
-			},
-			{
+		},
+		{
 				"q": 8464,
 				"faction": "Alliance",
 				"reason": "0.4.2 danger gate: Winterfall Activity sends the player into Winterfall Village east of Everlook for eight Ursa (57-58) and eight Shaman (56-57); the Alliance route reaches it at about 54.4 by the level model (Tanaris, Un'Goro Crater, Felwood & Winterspring guide), so the Ursa stand about three levels over the player. Players' recordings agree it doesn't fit there: 26 people took it (at 49.7-55.5), 6 finished it (at 54.1-59.6) and 7 abandoned it. The route has no later Winterspring stop near Salfa, so it is left out with its follow-up 8469 (the Horde route does it in its last Felwood guide at about 59).",
@@ -13172,22 +13114,10 @@
 				"issue": "-"
 			},
 			{
-				"q": 608,
+				"q": 98240,
 				"faction": "Alliance",
-				"reason": "c13 review, Alliance 40-50: the Bloodsail captains (45, 46, 48) stand on ship decks with crews of 42-45; the seed writes them optional, yet the route counts them and the model grinds 41.2 -> 42.0 before Captain Keelhaul (40-50/01-stranglethorn-vale:328), a hidden grind the guide never shows. It is on level only on a Stranglethorn visit at 48-50, which this route does not make",
-				"issue": ""
-			},
-			{
-				"q": 3381,
-				"faction": "Horde",
-				"reason": "A Meeting with the Master is no longer a quest on Forever: Sanath Lim-yo's gossip teleports you to Archmage Xylem's tower for free, with no Undamaged Hippogryph Feathers asked (g4dz1n4's report, #2460). The quest data's era rules mark it removed, and no recorded player took or handed it in. Left out of the Horde Azshara guide (40-50/06) too.",
-				"issue": "#2460"
-			},
-			{
-				"q": 98094,
-				"faction": "Horde",
-				"reason": "Horde 0.4.0 audit: Scout Support only leads to Valuable Vantages (98095), left out below; on its own it is a walk to Deathstalker Masoj for 1,000 XP.",
-				"issue": "-"
+				"reason": "Crimson Crate Delivery (29, 1,200 XP) is James Halloran's breadcrumb to Howin Kindfeather, whose follow-up is Razormaw Needling (98245). Three players on 0.4.2.2 (#3782, #3783, #3786) found Halloran no longer offers it once Needling is done, and the route takes and hands in Needling at Howin on 06-wetlands' east loop before Crocs of the Sky (98072, its prerequisite) is handed in. Taking it before Needling would mean leaving Howin's raptors until after the last Menethil stop and walking back east, so it is left out of 06-wetlands and 30-40/01-hillsbrad-foothills.",
+				"issue": "#3782"
 			}
 		],
 		"revert": [
@@ -17361,19 +17291,6 @@
 				],
 				"faction": "Alliance",
 				"why": "Alliance 40-50 fix round 2 (0.4.0): The Scent of Lar'korwi goes back to Torwa from the raft on the first Un'Goro visit, at about 50, instead of riding the log for 29 hours through five guides to the second visit's Torwa stop.",
-				"source": "Alliance fix round 2 2026-11-16"
-			},
-			{
-				"a": [
-					"accept",
-					8278
-				],
-				"b": [
-					"accept",
-					9415
-				],
-				"faction": "Alliance",
-				"why": "Alliance 50-60 fix round 2 (0.4.0): Report to Marshal Bluewall and The Twilight Mystery are taken on the Silithus guide's first Cenarion Hold stop, where their work and hand-ins are, not on the Western Plaguelands guide's Cenarion Hold stop at about 57, which carried them through Mount Hyjal (quest log 36 there) and the trip back.",
 				"source": "Alliance fix round 2 2026-11-16"
 			},
 			{
