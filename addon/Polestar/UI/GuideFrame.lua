@@ -354,6 +354,9 @@ GF.Part(function(GF)
 		-- Where the Journey goes: "inside" (under the step); a layout may offer
 		-- more ("joined", "folded", "rail", "foot": Polestar_Skins/Layouts/Atlas).
 		journeyStyle = "inside",
+		-- Where a layout's cards stand: "above" the window or "below" it
+		-- (offered by a layout that names it in its defaults: Atlas).
+		cardsPlace = "above",
 		-- A layout that keeps finished goals in place may fold them into
 		-- "✓ N done" out of compact mode too (offered by a layout that names
 		-- it in its defaults: Atlas); Polestar's own always folds them.
