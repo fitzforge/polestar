@@ -96,7 +96,8 @@ test("a banner's two links never overlap: right or under mode, long names, narro
 				end
 			end
 		end`);
-	assert.ok(rows.length >= 24 && rows.every((r) => r.later), 'every case shows the second link');
+	// The free banner carries no links since the Free mode page (it says what Free mode is, once); the wear banner has its second.
+	assert.ok(rows.length >= 24 && rows.every((r) => r.later === (r.case === 3)), 'the wear case shows the second link, the free cases none');
 	const hit = rows.filter((r) => r.hit);
 	assert.deepEqual(hit, [], `links overlap: ${JSON.stringify(hit)}`);
 });

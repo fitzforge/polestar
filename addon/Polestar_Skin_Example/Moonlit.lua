@@ -312,5 +312,15 @@ check("skin moonlit", Theme.RegisterSkin("moonlit", {
 		trackerPlace = Theme.HasCapability("surfaces.trackerPlace") and function(name, frame, width, height)
 			if name == "loot" then moonline(frame, "moon") end
 		end or nil,
+		-- A row of a profession, reputation or dungeon guide's regions once
+		-- painted (`info.kind`: "supply", "more", "pickup", "ready", "boss",
+		-- "objective") and that guide's skill or standing meter. Rows are
+		-- pooled: a skin sets every piece it uses each time. Moonlit leaves
+		-- both as Polestar paints them. Newer hooks (0.4.4), offered only
+		-- where Polestar has them.
+		guideKindRow = Theme.HasCapability("guideParts.kind") and function(row, item, info)
+		end or nil,
+		guideMeter = Theme.HasCapability("guideParts.kind") and function(meter, info)
+		end or nil,
 	},
 }))
