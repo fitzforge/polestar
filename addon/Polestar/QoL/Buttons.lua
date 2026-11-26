@@ -4037,7 +4037,7 @@ end
 local function refresh()
 	if not itemButton then return end
 	-- One view of the current step for all three buttons.
-	local view, raw = QoL.CurrentStep()
+	local view, raw = QoL.CurrentStep(true)
 	farWatch = nil
 	local guideShown = Buttons.Shown() -- the guide window's, or kept without it (qol.hideButtonsWithGuide)
 	-- Inside a dungeon, the dungeon tracker's quest item (UI/DungeonTracker.lua)
@@ -4345,7 +4345,7 @@ ns.RegisterEvent("BAG_UPDATE_DELAYED", function()
 	repaintItems()
 	refreshSoon()
 end)
-ns.RegisterEvent("QUEST_LOG_UPDATE", refreshOnLog)
+ns.On("QUEST_LOG_REFRESH", refreshOnLog)
 -- The bags' green items for an Enchanting guide's disenchant (QoL/DisenchantBag.lua), and the way picked.
 ns.On("DISENCHANT_BAG_CHANGED", refreshSoon)
 ns.RegisterEvent("BAG_UPDATE_COOLDOWN", repaintItems)
