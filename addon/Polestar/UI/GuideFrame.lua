@@ -3293,7 +3293,7 @@ GF.Part(function(GF)
 		-- the hand-in guide (UI.GuideCarried). Its × hides it until the count
 		-- changes. Read on every fill: a quest finishing changes it at once.
 		model.handins = nil
-		if GF.live and GF.On("handinRow") and ns.Handins and ns.Handins.Ready then
+		if GF.live and GF.KindHas("handinRow", "handinRow") and ns.Handins and ns.Handins.Ready then
 			local ready = ns.Handins.Ready()
 			local inStep = {}
 			for _, goal in ipairs(view.goals) do
