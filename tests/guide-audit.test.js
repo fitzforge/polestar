@@ -89,7 +89,10 @@ test("a banner's two links never overlap: right or under mode, long names, narro
 			for _, width in ipairs({ 220, 260, 400, 560 }) do
 				for i, c in ipairs(cases) do
 					banner.Later:Hide()
+					local door = Polestar.Free -- the free banner reads Lookup/Free.lua's door, which the stub doesn't load: a stand-in for the call
+					if not door then Polestar.Free = { PickLabel = function(rule) return rule end, NextPick = function(rule) return rule end } end
 					GF.LayoutBanner(width, true, c[1], c[2])
+					Polestar.Free = door
 					local a, b = rect(banner.Jump), rect(banner.Later)
 					emit({ mode = mode, width = width, case = i, later = banner.Later:IsShown(),
 						hit = a.l < b.r and b.l < a.r and a.b < b.t and b.b < a.t })
