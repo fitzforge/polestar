@@ -368,6 +368,8 @@ function UI.GuideWindowScene(band)
 			-- The window itself shown and held in place; the step's goals, whole or one person's; the tip and Up next open.
 			["ui.shown"] = window, ["ui.locked"] = window, ["ui.wholeStep"] = moving, ["ui.notesOpen"] = { P.tip },
 			["ui.upcomingOpen"] = { up },
+			-- The cards stand round the window: the window lights.
+			["guideWindow.cardsPlace"] = window,
 		}) do
 			light(key, parts)
 		end
