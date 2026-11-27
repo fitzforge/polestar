@@ -27,6 +27,7 @@ local keys = {}
 for k in pairs(f.rows) do keys[#keys + 1] = k end
 table.sort(keys)
 out.panel = { f:IsShown(), f.Title:GetText(), keys }
+out.hasCards = Polestar.GetDefault("guideWindow.cardsPlace") ~= nil
 local _, rel = f:GetPoint(1)
 out.beside = rel == PolestarQuickSettings
 b:Click()
@@ -53,8 +54,11 @@ test('Atlas settings in Quick settings: only under Atlas, a second popover besid
 	assert.deepEqual(out.atlas, [true, 'Atlas settings…']);
 	assert.equal(out.panel[0], true);
 	assert.equal(out.panel[1], 'Atlas settings');
-	assert.deepEqual(out.panel[2], ['guideWindow.journeyStyle', 'guideWindow.stepSpace', 'guideWindow.tipPadding',
-		'guideWindow.tipSpace', 'guideWindow.titleSpace', 'guideWindow.xpRowHeight'], 'Cards left out: this Polestar has no such setting');
+	// Cards only where this Polestar has the setting (guideWindow.cardsPlace).
+	const want = ['guideWindow.journeyStyle', 'guideWindow.stepSpace', 'guideWindow.tipPadding',
+		'guideWindow.tipSpace', 'guideWindow.titleSpace', 'guideWindow.xpRowHeight'];
+	if (out.hasCards) want.unshift('guideWindow.cardsPlace'); // sorted: first
+	assert.deepEqual(out.panel[2], want, out.hasCards ? 'Cards in: the setting exists' : 'Cards left out: no such setting');
 	assert.equal(out.beside, true, 'beside Quick settings');
 	assert.equal(out.toggled, false, 'its button again closes it');
 	assert.equal(out.closed, false, 'closes with Quick settings');
