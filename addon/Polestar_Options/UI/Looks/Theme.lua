@@ -633,7 +633,7 @@ local SPECS = {
 				ns.Set("ui.font", v)
 				if Theme.IsEllesmere() then ns.Set("ui.matchFont", false) end
 			end },
-		{ kind = "slider", key = "ui.textSize", label = L["Text size"], min = 0.8, max = 1.4, step = 0.05, format = percent,
+		{ kind = "slider", key = "ui.textSize", label = L["Text size"], min = 0.5, max = 1.5, step = 0.05, format = percent,
 			search = "text size, font size, bigger text, smaller text, readability, larger, huge, tiny",
 			help = L["The size of Polestar's text, apart from the window scale. The guide window has its own, on its page. Changes at once. Right-click to reset."] },
 		{ kind = "font", key = "ui.headingFont", label = L["Heading font"], new = NEW,

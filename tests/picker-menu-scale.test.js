@@ -324,3 +324,31 @@ emit(r)`,
 	assert.deepEqual([out.open, out.afterHide, out.catcher], [true, false, false], JSON.stringify(out));
 	assert.equal(out.escape, true, 'listed for Escape');
 });
+
+// Every text size runs 50 % to 150 %; no string is drawn under 6 px.
+test('text sizes clamp to 50-150 % and a small role at 50 % stays at 6 px or more', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		login: true,
+		script: `
+local T = Polestar.Theme
+local r = {}
+Polestar.Set("ui.pickerTextSize", 0.2); r.lo = T.TextScale("ui.pickerTextSize")
+Polestar.Set("ui.pickerTextSize", 3); r.hi = T.TextScale("ui.pickerTextSize")
+Polestar.Set("ui.pickerTextSize", 0.5); r.half = T.TextScale("ui.pickerTextSize")
+Polestar.Set("ui.smallSize", 0.7)
+r.small = select(2, T.FontSpec("caption", 0.5))
+r.body = select(2, T.FontSpec("body", 0.5))
+Polestar.UI.ShowPicker()
+local t = PolestarPicker.HeaderTools
+t:Click("LeftButton")
+local s = t.Sizes.rows.text
+r.min, r.max = s.Slider:GetMinMaxValues()
+emit(r)`,
+	}).emitted;
+	assert.deepEqual([out.lo, out.hi, out.half], [0.5, 1.5, 0.5]);
+	assert.ok(out.small >= 6, `caption at 50 % is ${out.small} px`);
+	assert.ok(out.body >= 6 && out.body < 13, `body at 50 % is ${out.body} px`);
+	assert.deepEqual([out.min, out.max], [0.5, 1.5], 'the slider runs 50-150 %');
+});

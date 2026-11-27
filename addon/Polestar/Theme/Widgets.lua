@@ -4752,7 +4752,7 @@ end
 -- The window's scale as a small button beside its close button (opts.scaleButton,
 -- the guides window): a window glyph whose click opens a small panel under it
 -- with the scale as a slider, 70 % to 140 %, and, with textPath, the window's
--- own text size (80 % to 140 %; Theme.TextScope). The scale is set when the
+-- own text size (50 % to 150 %; Theme.TextScope). The scale is set when the
 -- slider is let go (the window resizes under it). Right-click resets the
 -- scale, the wheel steps it. Beside the close button in the
 -- header, or where the shell holds that button out of the header, in the shell's
@@ -4782,7 +4782,7 @@ local function sizePopover(t, path, label, textPath, textLabel)
 	end
 	add("scale", W.Slider(pop, label or L["Scale"], path, SCALE_LO, SCALE_HI, SCALE_STEP, scaleText, nil, nil, { release = true }))
 	if textPath then
-		add("text", W.Slider(pop, textLabel or L["Text size"], textPath, 0.8, 1.4, 0.05, scaleText))
+		add("text", W.Slider(pop, textLabel or L["Text size"], textPath, 0.5, 1.5, 0.05, scaleText))
 	end
 	pop:SetSize(SIZE_POP_W, y + 6)
 	-- A click anywhere else closes it.
