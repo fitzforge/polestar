@@ -157,15 +157,20 @@ local function dungeonButton(r, quest, right)
 end
 
 -- A Make room or Not part of your route row: its plain-word worth
--- (RoutePlan.Worth) on the row, else why the route leaves it; the tooltip
--- has both and what it gives now. -> row line, tooltip lines
+-- (RoutePlan.Worth) on the row, else why the route leaves it, then the XP it
+-- gives now; the tooltip has them all. -> row line, tooltip lines
 local function worthWhy(quest, status)
 	local P, _, worth, xp = ns.RoutePlan
 	if P.Worth then _, worth, xp = P.Worth(quest) end
 	local tip = { status }
 	if worth and worth ~= status then tip[2] = worth end
-	if xp and xp > 0 then tip[#tip + 1] = L["%s XP"]:format(ns.Thousands(xp)) end
-	return worth or status, tip
+	local line = worth or status
+	if xp and xp > 0 then
+		local gives = L["%s XP"]:format(ns.Thousands(xp))
+		tip[#tip + 1] = gives
+		line = line .. "  \194\183  " .. gives
+	end
+	return line, tip
 end
 
 local function row(i)

@@ -116,22 +116,22 @@ emit({ why = r.Why:GetText(), lines = GameTooltip.lines })`;
 
 test('a Make room row says its XP is low for the walk; the tooltip keeps why the route leaves it and the XP', () => {
 	const out = worth('{ quests = { [1] = { level = 18, xp = 500, objectives = {} } } }', `Polestar.UI.ShowQuestRoom()\n${HOVER}`);
-	assert.equal(out.why, 'Low XP for the walk');
+	assert.equal(out.why, 'Low XP for the walk  ·  500 XP', 'the row gives its XP too');
 	assert.deepEqual(out.lines.slice(-3), ['Not handed in on this route', 'Low XP for the walk', '500 XP']);
 });
 
 test('a Make room row says a good-XP quest is worth keeping', () => {
 	const out = worth('{ quests = { [1] = { level = 18, xp = 3000, objectives = {} } } }', `Polestar.UI.ShowQuestRoom()\n${HOVER}`);
-	assert.equal(out.why, 'Good XP: worth keeping');
+	assert.equal(out.why, 'Good XP: worth keeping  ·  3,000 XP');
 });
 
 test('a loot it still needs that drops rarely reads "Rare drop, slow", even with good XP', () => {
 	const codex = `{ quests = { [1] = { level = 18, xp = 3000, objectives = { { type = "item", id = 5, count = 8 } } } },
 	items = { [5] = { sources = { { type = "drop", npc = 7, chance = 3 } } } }, npcs = { [7] = { level = 18 } } }`;
 	const out = worth(codex, `Polestar.UI.ShowQuestRoom()\n${HOVER}`);
-	assert.equal(out.why, 'Rare drop, slow');
+	assert.equal(out.why, 'Rare drop, slow  ·  3,000 XP');
 	const common = worth(codex.replace('chance = 3', 'chance = 60'), `Polestar.UI.ShowQuestRoom()\n${HOVER}`);
-	assert.equal(common.why, 'Good XP: worth keeping');
+	assert.equal(common.why, 'Good XP: worth keeping  ·  3,000 XP');
 });
 
 test('a "Not part of your route" row says a grey quest is grey for your level; nothing known keeps the route\'s reason', () => {
