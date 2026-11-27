@@ -41,3 +41,36 @@ test('Unskip all brings every skipped step back', () => {
 	assert.equal(out.left, 0);
 	assert.equal(out.none, 0, 'nothing left to bring back');
 });
+
+// The guide window's header: Unskip all only with the step browser open and a
+// step skipped; its click asks first, and only yes unskips.
+test('Unskip all is in the header with All steps open, and asks before it unskips', () => {
+	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT.replace('out.n = E.UnskipAll()', `
+local UI, W = Polestar.UI, Polestar.Widgets
+local GF = UI.GuideFrame
+local N = GF.parts.nav
+GF.Render()
+out.normal = N.UnskipAll:IsShown()
+UI.StepList.Toggle(true)
+out.open = N.UnskipAll:IsShown()
+local spec
+local modal = W.Modal
+W.Modal = function(s) spec = s return modal(s) end
+N.UnskipAll:Click()
+out.title = spec and spec.title
+W.HideModal()
+out.cancelled = #E.SkippedSteps()
+N.UnskipAll:Click()
+spec.onAccept()
+out.n = 2
+stub.advance(0.2)
+GF.Render()
+out.gone = N.UnskipAll:IsShown()
+UI.StepList.Toggle(false)`) }).emitted[0];
+	assert.equal(out.normal, false, 'the normal view has none');
+	assert.equal(out.open, true, 'with All steps open');
+	assert.equal(out.title, 'Unskip all 2 steps?');
+	assert.equal(out.cancelled, 2, 'Cancel leaves the skips');
+	assert.equal(out.left, 0, 'yes brings them back');
+	assert.equal(out.gone, false, 'nothing skipped: no button');
+});

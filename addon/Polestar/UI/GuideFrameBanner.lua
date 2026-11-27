@@ -411,7 +411,6 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- redraw, a click in progress on it was lost ("Not this one", "Do it with
 	-- a group" took several clicks, #3726, #3563).
 	local laterPlaced = false
-	local allPlaced = false -- banner.All (Unskip all) placed by this layout
 	-- A notice's tint and glyph by its kind (the wash and the icon); any
 	-- other kind is neutral. The accent stays the main action's.
 	GF.BANNER_ROLE = { bags = "warning", away = "npc", train = "npc", riding = "npc", skipped = "textMuted", questSkip = "textMuted" }
@@ -636,22 +635,6 @@ ns.UI.GuideFrame.Part(function(GF)
 				if n.live and n.live ~= n.index then
 					placeLink(banner.Later, string.format(L["Back to step %d"], UI.StepNo(n.live)), w + 10, -4)
 				end
-				-- With more than one step skipped: Unskip all, at the row's right end.
-				local E = ns.Engine
-				if E and E.SkippedSteps and #E.SkippedSteps() > 1 then
-					local all = banner.All
-					if not all.psArmed then all.psSetText(all, L["Unskip all"]) end
-					-- Unskip it on the text's line (links on the right): back under the text, the row Unskip all ends.
-					if onRight > 0 or jumpUnder then
-						onRight, jumpUnder = 0, false
-						banner.Jump:ClearAllPoints()
-						banner.Jump:SetPoint("TOPLEFT", banner.Text, "BOTTOMLEFT", 0, jumpY)
-					end
-					all:ClearAllPoints()
-					all:SetPoint("TOPRIGHT", banner.Text, "BOTTOMRIGHT", 0, banner.Later:IsShown() and laterPlaced and select(5, banner.Later:GetPoint(1)) or jumpY)
-					all:Show()
-					allPlaced = true
-				end
 			else
 				local live = UI.StepNo(n.live)
 				-- With its link on the right ("Back to step 2" on the same line), the
@@ -873,10 +856,9 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 
 	function GF.LayoutBanner(width, known, kind, n)
-		laterPlaced, allPlaced = false, false
+		laterPlaced = false
 		local h = layoutBanner(width, known, kind, n)
 		if not laterPlaced then banner.Later:Hide() end
-		if not allPlaced and banner.All then banner.All:Hide() end
 		return h
 	end
 

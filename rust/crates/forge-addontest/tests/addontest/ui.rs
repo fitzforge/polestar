@@ -3347,34 +3347,58 @@ fn looking_at_another_step_than_the_live_one_offers_the_way_back_a_skipped_step_
 	assert_eq!(out["unskip"], json!(["Unskip", 3]));
 }
 
-// More than one step skipped: the skipped step's banner offers Unskip all at its row's right end, on a second
-// click (Engine.UnskipAll); with one step skipped it does not.
+// Unskip all is in the guide window's header while the step browser is open and a step is skipped, left of the
+// icons; the normal view has none. Its click asks first (W.Modal: "Unskip all N steps?", the singular for one); yes
+// calls Engine.UnskipAll, Cancel does not.
 #[test]
-fn a_skipped_step_with_more_skipped_offers_unskip_all_on_a_second_click() {
+fn unskip_all_shows_in_the_header_with_the_step_browser_open_and_asks_first() {
 	let out = run(r#"
 		uistub.setGuide(uistub.elwynn, 3)
-		local B = GF.parts.banner
+		local N = GF.parts.nav
 		local E = Polestar.Engine
-		local list, calls = { 3 }, 0
+		local W = Polestar.Widgets
+		local list, calls = { 2, 3 }, 0
 		E.SkippedSteps = function() return list end
 		E.UnskipAll = function() calls = calls + 1; return #list end
-		uistub.live = 4
-		uistub.skipped[3] = true
-		uistub.setStep(3)
-		local one = B.All:IsShown()
-		list = { 2, 3 }
-		uistub.setStep(4); uistub.setStep(3)
-		local two = { B.All:IsShown(), B.All.Label:GetText() }
-		B.All:Click()
-		local armed = { B.All.Label:GetText(), calls }
-		B.All:Click()
-		emit({ one = one, two = two, armed = armed, calls = calls, jump = B.Jump.Label:GetText() })"#)
+		local spec
+		local modal = W.Modal
+		W.Modal = function(s) spec = s return modal(s) end
+		GF.Render()
+		local normal = N.UnskipAll:IsShown()
+		UI.StepList.Toggle(true)
+		local open = { N.UnskipAll:IsShown(), N.UnskipAll.Label:GetText() }
+		local _, rel = N.UnskipAll:GetPoint(1)
+		local leftOfIcons = rel == N.Skip or rel == N.AllSteps or rel == N.Nearby or rel == N.Settings or rel == N.QuickSettings or rel == N.HandIn or rel == N.ChooseGuide or rel == N.Lookup
+		N.UnskipAll:Click()
+		local asked = { spec and spec.title, spec and spec.text, spec and spec.action, W.ModalShown(), calls }
+		W.HideModal()
+		local cancelled = calls
+		N.UnskipAll:Click()
+		spec.onAccept()
+		local accepted = calls
+		W.HideModal()
+		list = { 3 }
+		N.UnskipAll:Click()
+		local one = spec.title
+		W.HideModal()
+		list = {}
+		GF.Render()
+		local none = N.UnskipAll:IsShown()
+		list = { 2 }
+		UI.StepList.Toggle(false)
+		local closed = N.UnskipAll:IsShown()
+		emit({ normal = normal, open = open, leftOfIcons = leftOfIcons, asked = asked, cancelled = cancelled,
+			accepted = accepted, one = one, none = none, closed = closed })"#)
 	.remove(0);
-	assert_eq!(out["one"], false, "one step skipped: no Unskip all");
-	assert_eq!(out["two"], json!([true, "Unskip all"]));
-	assert_eq!(out["armed"], json!(["Click again to confirm", 0]), "the first click only arms it");
-	assert_eq!(out["calls"], 1);
-	assert_eq!(out["jump"], "Unskip it", "Unskip it stays");
+	assert_eq!(out["normal"], false, "the normal view has no Unskip all: {out}");
+	assert_eq!(out["open"], json!([true, "Unskip all"]), "{out}");
+	assert_eq!(out["leftOfIcons"], true);
+	assert_eq!(out["asked"], json!(["Unskip all 2 steps?", "Each step comes back where it still applies.", "Unskip all", true, 0]));
+	assert_eq!(out["cancelled"], 0, "Cancel unskips nothing");
+	assert_eq!(out["accepted"], 1, "yes calls Engine.UnskipAll");
+	assert_eq!(out["one"], "Unskip the skipped step?");
+	assert_eq!(out["none"], false, "nothing skipped: no Unskip all");
+	assert_eq!(out["closed"], false, "the step browser closed: none");
 }
 
 // #2847: a skipped step that holds nothing for the character (the view's `why`, its quest not in the log) offers the
