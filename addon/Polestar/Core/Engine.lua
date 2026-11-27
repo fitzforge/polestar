@@ -13045,6 +13045,25 @@ function Engine.GetGuideState(id)
 	return "new", done, total
 end
 
+-- The guide list's "Mark as finished" / "Mark as not finished": the save's
+-- record of guide id's finish (CharState().guideDone, as its end writes it),
+-- for a guide the player left before its end (moved on to the next one, its
+-- last quests skipped). Not for a guide open in a tab: its own steps say
+-- whether it is done. Its steps, skips and check-offs stay as they are.
+-- -> true when it changed
+function Engine.SetGuideFinished(id, finished)
+	if not (id and Guides.Get(id)) or tabIndexOf(id) then return false end
+	local s = ns.CharState()
+	if finished then
+		s.guideDone[id] = true
+	else
+		s.guideDone[id] = nil
+		if type(s.guideEnds) == "table" then s.guideEnds[id] = nil end
+		completedFired[id] = nil
+	end
+	return true
+end
+
 ---------------------------------------------------------------------------
 -- Public API
 ---------------------------------------------------------------------------

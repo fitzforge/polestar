@@ -1075,9 +1075,26 @@ local function paintFolder(f, text, count, id, inline, mark)
 	folderPaint(f, false)
 end
 
+-- A guide row's right-click (one with no tab card's menu): mark it finished
+-- (the player moved on before its end) or not finished
+-- (Engine.SetGuideFinished). Open in a tab, its steps say: the row is off.
+local function guideMenu(row)
+	local E, g = ns.Engine, row.psGuide
+	if not (E and E.SetGuideFinished and g) then return end
+	local done = guideState(g.id) == "done"
+	local open = false
+	for _, t in ipairs(tabsInfo() or {}) do if t.guideId == g.id then open = true end end
+	W.ShowMenu(row, {
+		{ text = done and L["Mark as not finished"] or L["Mark as finished"], icon = done and "reset" or "check", disabled = open,
+			tip = open and L["Open in a tab: its steps say when it is finished."] or nil, onClick = function()
+			if E.SetGuideFinished(g.id, not done) then P.Render() end
+		end },
+	}, { point = "TOPLEFT", relPoint = "BOTTOMLEFT", x = 0, y = -2 })
+end
+
 local function rowClick(self, button)
 	if button == "RightButton" then
-		if self.psIndex then cardMenu(self) end
+		if self.psIndex then cardMenu(self) elseif self.psGuide then guideMenu(self) end
 		return
 	end
 	if self.psGuide then P.Select(self.psGuide.id) end
