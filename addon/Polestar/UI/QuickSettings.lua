@@ -6,7 +6,7 @@
 -- needs the settings window's own addon. Rows are the settings window's
 -- compact halves (W.CompactRow), one column, 32 px; help in their tooltips.
 -- A layout or addon adds a panel of its own (QS.RegisterPanel): a button
--- over All settings… opens its rows in a second popover beside this one.
+-- over All settings… opens its rows in a dialog of their own.
 -- Escape, a click outside it or the menu button again closes it; with the
 -- gamepad it takes the focus like any Polestar window (B closes).
 
@@ -19,8 +19,9 @@ local QS = {}
 UI.QuickSettings = QS
 
 local WIDTH, ROW_H, FOOT_H = 280, 32, 44
--- A panel's popover: wider, its labels read whole beside the controls.
-local PANEL_W = 380
+-- A panel's dialog (QS.RegisterPanel): centred over a dimmed screen, wide
+-- enough that its labels read whole, its body scrolling past MODAL_MAX_H.
+local MODAL_W, MODAL_MAX_H, HEAD_H = 440, 460, 30
 
 -- A dropdown row's choices as W.Dropdown reads them ({ value, text }); a
 -- choice may give `label`, as the settings window's specs do.
@@ -47,6 +48,43 @@ QS.ROWS = {
 local pop
 local panels, panelOrder = {}, {} -- id -> { label, rows, shown, frame, button }
 
+-- `list`'s rows onto `parent` from y down, `width` wide, kept in holder.rows
+-- by key: toggle, slider, dropdown { choices }, or header { label } (a
+-- section's caps heading, shown only when a row of its follows). A row whose
+-- key has no default (its module not loaded) is left out. -> the y under the
+-- last row
+local function rowsInto(holder, parent, list, width, y)
+	holder.heads = holder.heads or {}
+	local head
+	for _, c in ipairs(list) do
+		if c.kind == "header" then
+			head = c
+		elseif c.key and ns.GetDefault(c.key) ~= nil then
+			if head then
+				local h = W.Text(parent, "small", "textMuted")
+				h:SetText(ns.Upper and ns.Upper(head.label or "") or (head.label or ""):upper())
+				h:SetPoint("TOPLEFT", parent, "TOPLEFT", 16, -(y + 12))
+				holder.heads[#holder.heads + 1] = h
+				y = y + 30
+				head = nil
+			end
+			local w
+			if c.kind == "slider" then
+				w = W.Slider(parent, c.label, c.key, c.min, c.max, c.step, c.format, c.help)
+			elseif c.kind == "dropdown" then
+				w = W.Dropdown(parent, c.label, c.key, choicesOf(c.choices), c.help)
+			else
+				w = W.Toggle(parent, c.label, c.key, c.help)
+			end
+			W.CompactRow(w, { height = ROW_H })
+			w:SetPoint("TOPLEFT", parent, "TOPLEFT", 0, -y)
+			y = y + W.LayoutRow(w, width)
+			holder.rows[c.key] = w
+		end
+	end
+	return y
+end
+
 -- A popover frame `name` titled `title`, its rows (`list`, each as QS.ROWS'
 -- are: toggle, slider or dropdown { choices }) under the title. -> f, the y
 -- under its last row
@@ -67,40 +105,86 @@ local function popover(name, title, list, width)
 	f.Rule:SetPoint("TOPLEFT", f, "TOPLEFT", 1, -W.CARD_HEADER)
 	f.Rule:SetPoint("TOPRIGHT", f, "TOPRIGHT", -1, -W.CARD_HEADER)
 	f.rows = {}
-	local y = W.CARD_HEADER + 1
-	for _, c in ipairs(list) do
-		if ns.GetDefault(c.key) ~= nil then
-			local w
-			if c.kind == "slider" then
-				w = W.Slider(f, c.label, c.key, c.min, c.max, c.step, c.format, c.help)
-			elseif c.kind == "dropdown" then
-				w = W.Dropdown(f, c.label, c.key, choicesOf(c.choices), c.help)
-			else
-				w = W.Toggle(f, c.label, c.key, c.help)
-			end
-			W.CompactRow(w, { height = ROW_H })
-			w:SetPoint("TOPLEFT", f, "TOPLEFT", 0, -y)
-			y = y + W.LayoutRow(w, width)
-			f.rows[c.key] = w
-		end
-	end
+	local y = rowsInto(f, f, list, width, W.CARD_HEADER + 1)
 	return f, y
 end
 
--- A panel's popover, beside the Quick settings one (built on first open).
+-- A panel's dialog (built on first open): its title and ×, its rows in a
+-- body that scrolls past MODAL_MAX_H, and, with spec.page, a link at its foot
+-- to that settings page. Centred over a dimmed screen whose click closes it,
+-- as Escape and × do.
 local function panelFrame(p)
 	if p.frame then return p.frame end
 	local name = "PolestarQuickPanel_" .. p.id:gsub("[^%w]", "")
-	local f, y = popover(name, p.label, p.rows, PANEL_W)
-	f:SetSize(PANEL_W, y + 12)
+	local f = CreateFrame("Frame", name, ns.UIParent)
+	f:SetFrameStrata("DIALOG")
+	f:SetFrameLevel(40)
+	f:SetClampedToScreen(true)
+	f:EnableMouse(true)
+	f.psMenu = true
+	Theme.Skin(f, "panel")
+	f.Title = W.Text(f, "heading", "text")
+	f.Title:SetText(p.label)
+	f.Title:SetPoint("TOPLEFT", f, "TOPLEFT", 16, -12)
+	f.Close = W.IconButton(f, "close", 24, L["Close"], function() f:Hide() end, 12)
+	f.Close:SetPoint("TOPRIGHT", f, "TOPRIGHT", -8, -8)
+	f.Rule = W.Divider(f)
+	f.Rule:SetPoint("TOPLEFT", f, "TOPLEFT", 1, -W.CARD_HEADER)
+	f.Rule:SetPoint("TOPRIGHT", f, "TOPRIGHT", -1, -W.CARD_HEADER)
+	f.rows = {}
+	local sc = W.Scroll(f)
+	f.Scroll = sc
+	local inner = MODAL_W - 12
+	sc.Child:SetWidth(inner)
+	local y = rowsInto(f, sc.Child, p.rows, inner, 4) + 8
+	local view = math.min(y, MODAL_MAX_H)
+	sc:SetPoint("TOPLEFT", f, "TOPLEFT", 0, -(W.CARD_HEADER + 1))
+	sc:SetPoint("TOPRIGHT", f, "TOPRIGHT", -12, -(W.CARD_HEADER + 1))
+	sc:SetHeight(view)
+	W.SetScrollContent(sc, y, view)
+	local foot = 0
+	if p.page then
+		f.Page = W.Button(f, L["All settings\226\128\166"], function()
+			f:Hide()
+			ns.Fire("SHOW_OPTIONS", p.page)
+		end, { width = MODAL_W - 32 })
+		f.Page:SetPoint("TOP", f, "TOPLEFT", MODAL_W / 2, -(W.CARD_HEADER + 1 + view + 8))
+		foot = 8 + f.Page:GetHeight()
+	end
+	f:SetSize(MODAL_W, W.CARD_HEADER + 1 + view + foot + 12)
+	-- The dimmed screen under it: a click there closes it.
+	local dim = CreateFrame("Button", nil, ns.UIParent)
+	dim:SetAllPoints(UIParent)
+	dim:SetFrameStrata("DIALOG")
+	dim:SetFrameLevel(39)
+	dim:RegisterForClicks("AnyUp")
+	dim.Shade = dim:CreateTexture(nil, "BACKGROUND")
+	dim.Shade:SetAllPoints(dim)
+	dim.Shade:SetColorTexture(0, 0, 0, 0.5)
+	dim:SetScript("OnClick", function() f:Hide() end)
+	dim:Hide()
+	f.Dim = dim
+	f:SetScript("OnShow", function() dim:Show() end)
+	f:SetScript("OnHide", function() dim:Hide() end)
 	f:Hide()
 	ns.CloseOnEscape(name)
-	-- Open alone (from the guide menu, QS.ShowPanel): the click-catcher goes with it.
-	f:SetScript("OnHide", function() if pop and not pop:IsShown() then pop.Catcher:Hide() end end)
 	if ns.Gamepad and ns.Gamepad.Register then
 		ns.Gamepad.Register(f, { back = function() f:Hide() end })
 	end
 	p.frame = f
+	return f
+end
+
+-- Panel p's dialog shown, centred, Quick settings closed.
+local function openPanel(p)
+	local f = panelFrame(p)
+	if pop then pop:Hide() end
+	W.HideMenu()
+	f:ClearAllPoints()
+	f:SetPoint("CENTER", UIParent, "CENTER", 0, 40)
+	f:Show()
+	f:Raise()
+	Anim.To(f, "alpha", 0, 1, Anim.FAST, "out")
 	return f
 end
 
@@ -116,16 +200,7 @@ local function placeFoot()
 		local p = panels[id]
 		local on = not p.shown or p.shown()
 		if on and not p.button then
-			p.button = W.Button(pop, p.label .. "\226\128\166", function()
-				local f = panelFrame(p)
-				if f:IsShown() then return f:Hide() end
-				hidePanels()
-				f:ClearAllPoints()
-				f:SetPoint("TOPRIGHT", pop, "TOPLEFT", -6, 0)
-				f:Show()
-				f:Raise()
-				Anim.To(f, "alpha", 0, 1, Anim.FAST, "out")
-			end, { width = WIDTH - 32 })
+			p.button = W.Button(pop, p.label .. "\226\128\166", function() openPanel(p) end, { width = WIDTH - 32 })
 		end
 		if p.button then
 			p.button:SetShown(on)
@@ -142,11 +217,13 @@ local function placeFoot()
 end
 
 -- Registers a panel of settings in Quick settings (a layout's own, an
--- addon's): spec = { label, rows (as QS.ROWS'; a row whose key has no
--- default is left out), shown = fn -> whether its button shows now (nil:
--- always), icon = the guide menu row's glyph (nil: sliders) }. Its button
--- stands over All settings…, and a row in the guide menu after Quick
--- settings opens it alone (QS.MenuItems). Again with the same id
+-- addon's): spec = { label, rows (as QS.ROWS', plus { kind = "header",
+-- label } for a section; a row whose key has no default is left out), shown
+-- = fn -> whether its button shows now (nil: always), icon = the guide menu
+-- row's glyph (nil: sliders), page = a settings page key for the link at its
+-- foot (nil: none) }. Its button stands over All settings…, and a row in the
+-- guide menu after Quick settings opens it too (QS.MenuItems): a dialog
+-- centred over the screen (panelFrame). Again with the same id
 -- replaces it. -> true
 function QS.RegisterPanel(id, spec)
 	if type(id) ~= "string" or type(spec) ~= "table" or type(spec.label) ~= "string" or type(spec.rows) ~= "table" then return false end
@@ -157,7 +234,7 @@ function QS.RegisterPanel(id, spec)
 	else
 		panelOrder[#panelOrder + 1] = id
 	end
-	panels[id] = { id = id, label = spec.label, rows = spec.rows, shown = spec.shown, icon = spec.icon }
+	panels[id] = { id = id, label = spec.label, rows = spec.rows, shown = spec.shown, icon = spec.icon, page = spec.page }
 	if pop and pop:IsShown() then placeFoot() end
 	return true
 end
@@ -219,26 +296,12 @@ function QS.Hide()
 	hidePanels()
 end
 
--- Panel id open by itself, under `anchor` (the guide window's menu button),
--- as Quick settings opens. -> its frame, or nil
-function QS.ShowPanel(id, anchor)
+-- Panel id's dialog, centred (the guide menu's row; Quick settings' button).
+-- -> its frame, or nil
+function QS.ShowPanel(id)
 	local p = panels[id]
 	if not p or (p.shown and not p.shown()) then return nil end
-	if not pop then build() end
-	W.HideMenu()
-	pop:Hide()
-	local f = panelFrame(p)
-	f:ClearAllPoints()
-	if anchor then
-		f:SetPoint("TOPRIGHT", anchor, "BOTTOMRIGHT", 0, -4)
-	else
-		f:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
-	end
-	pop.Catcher:Show()
-	f:Show()
-	f:Raise()
-	Anim.To(f, "alpha", 0, 1, Anim.FAST, "out")
-	return f
+	return openPanel(p)
 end
 
 -- The guide menu's rows for the panels that show now (each opens its panel
@@ -248,7 +311,7 @@ function QS.MenuItems(anchor)
 	for _, id in ipairs(panelOrder) do
 		local p = panels[id]
 		if not p.shown or p.shown() then
-			out[#out + 1] = { text = p.label, icon = p.icon or "sliders", onClick = function() QS.ShowPanel(id, anchor) end }
+			out[#out + 1] = { text = p.label, icon = p.icon or "sliders", onClick = function() QS.ShowPanel(id) end }
 		end
 	end
 	return out

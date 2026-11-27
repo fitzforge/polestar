@@ -3485,9 +3485,9 @@ if not ok and tostring(message):find("is a skin's", 1, true) then
 end
 check("layout atlas", ok, message)
 
--- Atlas settings in the guide window's Quick settings (QS.RegisterPanel, on
--- a Polestar that has it): the settings only Atlas draws, and the step card's
--- air it sets, beside Quick settings while Atlas is the layout in use. They
+-- Atlas settings (QS.RegisterPanel, on a Polestar that has it): the settings
+-- only Atlas draws, and the step card's air it sets, in a dialog from Quick
+-- settings and the guide menu while Atlas is the layout in use. They
 -- stay in the settings window too. A row whose setting this Polestar lacks
 -- (Cards, before it has it) is left out.
 do
@@ -3497,8 +3497,11 @@ do
 		QS.RegisterPanel("atlas", {
 			label = tr("Atlas settings"),
 			icon = "palette",
+			page = "guidewindow",
 			shown = function() return Theme.LayoutId and Theme.LayoutId() == "atlas" end,
+			-- One entry a setting, under its section's header; a new Atlas setting is a row here.
 			rows = {
+				{ kind = "header", label = tr("Journey") },
 				{ kind = "dropdown", key = "guideWindow.journeyStyle", label = tr("Journey style"),
 					help = tr("Where the travel route shows while you travel: under the step, in a card under the window, folded to the leg you are on, as nodes on the timeline, or as chips in the window's foot."),
 					choices = {
@@ -3508,12 +3511,14 @@ do
 						{ value = "rail", label = tr("On the timeline") },
 						{ value = "foot", label = tr("In the foot") },
 					} },
-				{ kind = "dropdown", key = "guideWindow.cardsPlace", label = tr("Cards"),
+				{ kind = "header", label = tr("Cards") },
+				{ kind = "dropdown", key = "guideWindow.cardsPlace", label = tr("Place"),
 					help = tr("Where the cards stand: above the guide window or below it."),
 					choices = {
 						{ value = "above", label = tr("Above the window") },
 						{ value = "below", label = tr("Below the window") },
 					} },
+				{ kind = "header", label = tr("Step card spacing") },
 				{ kind = "slider", key = "guideWindow.stepSpace", label = tr("Above the title"), min = 0, max = 30, step = 1, format = px,
 					help = tr("Out of compact mode: the room over the step's title.") },
 				{ kind = "slider", key = "guideWindow.titleSpace", label = tr("Under the title"), min = 0, max = 20, step = 1, format = px,
