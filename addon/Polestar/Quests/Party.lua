@@ -402,6 +402,28 @@ function Party.StepAt(g, key)
 	return k and type(key) == "string" and k.at[key] or nil
 end
 
+-- A guide id's name: its last part, without a converter's "-<8 hex>" tail
+-- ("rxp-local/24-27-duskwood-redridge-e1e97a06" -> "24-27-duskwood-redridge").
+local function idName(id)
+	local name = type(id) == "string" and id:match("([^/]+)$") or nil
+	return name and (name:match("^(.-)%-%x%x%x%x%x%x%x%x$") or name) or nil
+end
+
+-- Whether a member on guide `id`, at step key `key`, is on your guide g: the
+-- same id, or another build of it (a pack converted again, or by another
+-- player: its ids differ) whose step key is a step of g. Another build is a
+-- guide of yours with g's title, or, one you do not have, an id of g's name
+-- (idName). The key keeps two guides of one name apart.
+function Party.SameGuide(g, id, key)
+	if type(g) ~= "table" or type(id) ~= "string" then return false end
+	if id == g.id then return true end
+	if not Party.StepAt(g, key) then return false end
+	local G = ns.Guides
+	local tg = G and G.Get and G.Get(id)
+	if tg then return tg.title ~= nil and tg.title == g.title end
+	return idName(id) ~= nil and idName(id) == idName(g.id)
+end
+
 -- Steps from step a to step b of guide g that are steps of their own for
 -- both you and `who` (a member's { class, race, faction }; Engine.
 -- StepHiddenFor): b's place minus a's, counting only those. Steps one of
@@ -1033,6 +1055,9 @@ end
 function Party.SyncOffer(at, who)
 	local G, E, C = ns.Guides, ns.Engine, ns.Compat
 	local g = type(at) == "table" and G and G.Get and G.Get(at.guide)
+	-- Another build of the guide you are on (Party.SameGuide): yours.
+	local on = E.GetGuide and E.GetGuide()
+	if type(at) == "table" and on and on.id ~= at.guide and (not g or not Party.StepAt(g, at.key)) and Party.SameGuide(on, at.guide, at.key) then g = on end
 	if not g then return nil end
 	local me = C.GetPlayerInfo()
 	if not (G.GuideMatches(g, me) or G.OtherStart(g, me)) then return nil end
@@ -1924,7 +1949,7 @@ end
 -- (0.3.5), its number on the same pack version. nil when neither.
 local function theirStep(m, g, mine)
 	local at = m.at
-	if at and at.guide == g.id then
+	if at and Party.SameGuide(g, at.guide, at.key) then
 		local i = Party.StepAt(g, at.key)
 		if i then return i end
 	end
@@ -2015,7 +2040,7 @@ function Party.StepLine(paneled)
 		elseif d and d < -1 then
 			parts[#parts + 1] = L["%s: %d steps behind"]:format(m.name, -d)
 			marks["behind:" .. m.name] = true
-		elseif p and p.guide ~= (mine and mine.guide) then
+		elseif p and not theirs and p.guide ~= (mine and mine.guide) then
 			parts[#parts + 1] = L["%s: other guide"]:format(m.name)
 			marks["other:" .. m.name] = true
 		end
@@ -2099,7 +2124,7 @@ function Party.Roster()
 			}
 			if m then
 				local p = m.pos
-				if p and g and p.guide == g.id then
+				if p and g and (p.guide == g.id or (m.at and Party.SameGuide(g, m.at.guide, m.at.key))) then
 					local s = theirStep(m, g, mine) or (not m.at and p.step) or nil
 					local st = s and g.steps and g.steps[s]
 					row.step = st and st.title or (s and L["Step %d"]:format(E.StepNumberOf and (E.StepNumberOf(g, s)) or s)) or nil

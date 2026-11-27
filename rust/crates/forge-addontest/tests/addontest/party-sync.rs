@@ -460,3 +460,42 @@ emit({ P.RequestSync(), #texts() })"#,
 	assert!(said[0].contains("built for your character"), "{said:?}");
 	assert_eq!(out[3], json!([true, 1]), "a pack's guide still sends its request");
 }
+
+// A guide pack converted again or by another player (a converter's ids end in a hash of its own): the member's
+// guide id is one you do not have, its name and its steps are yours. Matched by the step's key, it is your guide
+// ("1 step ahead", their sync request offered), not "other guide"; the same name with a step you do not have is
+// still another guide.
+#[test]
+fn sync_another_build_of_your_guide_with_another_id_is_your_guide() {
+	let out = run(
+		MAGE,
+		WARRIOR_ANA,
+		&format!(
+			"{TO_KOBOLDS}{}",
+			r#"
+local TWIN = "other-pack/01-northshire-1a2b3c4d"
+local function on(guide, key)
+	local m = P.MyPos()
+	p.receive("Ana-TestRealm", "1P|5|0.4.3|other-pack|1|" .. guide)
+	p.receive("Ana-TestRealm", "2P|" .. key .. "|" .. guide)
+end
+local g = Polestar.Guides.Get(G)
+on(TWIN, P.StepKey(g, 5))
+emit(line())
+local row
+for _, r in ipairs(P.Roster()) do if r.name == "Ana" then row = { r.otherGuide or false, r.step or false } end end
+emit(row)
+p.sent = {}
+p.receive("Ana-TestRealm", "2G|" .. P.StepKey(g, 5) .. "|" .. TWIN)
+emit(prompt() ~= nil)
+on(TWIN, "nosuchstep")
+emit(line())
+emit({ P.SameGuide(g, TWIN, P.StepKey(g, 5)), P.SameGuide(g, "other-pack/01-elsewhere-1a2b3c4d", P.StepKey(g, 5)), P.SameGuide(g, G, nil) })"#
+		),
+	);
+	assert_eq!(out[0], "Ana: 1 step ahead", "her step found in your copy");
+	assert_eq!(out[1], json!([false, "Back to the abbey"]), "the panel places her on your guide");
+	assert_eq!(out[2], true, "her sync request is offered");
+	assert_eq!(out[3], "Ana: other guide", "a step you do not have");
+	assert_eq!(out[4], json!([true, false, true]));
+}
