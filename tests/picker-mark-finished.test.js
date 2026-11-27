@@ -59,7 +59,7 @@ test('a guide in no tab is marked finished and back from its right-click', () =>
 	assert.deepEqual(out.menuDone, ['Mark as not finished', false]);
 	assert.equal(out.unmarked, 'new');
 	assert.deepEqual(out.pane, ['0 of 1 quests done', 'Mark as finished'], 'the tally and the button over Load guide');
-	assert.deepEqual(out.openPane, ['1 of 1 steps done  ·  1 skipped', 'Mark as not finished', false], 'open in a tab: its steps, the button off');
+	assert.deepEqual(out.openPane, ['1 of 1 steps done  ·  1 skipped', false, false], 'open in a tab: its steps, no button');
 	assert.deepEqual(out.openMenu, ['Mark as not finished', true], 'off for a guide open in a tab');
 	assert.equal(out.openRefused, false, 'not for a guide open in a tab');
 });

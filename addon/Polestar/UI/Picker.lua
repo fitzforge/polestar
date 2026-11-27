@@ -2349,7 +2349,7 @@ local function renderDetails(byId, tabs, active)
 		setPrimary(d.Load, true)
 	end
 	-- The tally: steps done and skipped (open in a tab), else quests done and
-	-- steps skipped; Mark as finished or not, off for a guide open in a tab.
+	-- steps skipped; Mark as finished or not, none for a guide open in a tab.
 	local tally = E and E.GuideTally and E.GuideTally(g.id)
 	local tallyText
 	if tally then
@@ -2367,19 +2367,18 @@ local function renderDetails(byId, tabs, active)
 		local done = state == "done"
 		W.SetButtonText(d.Mark, done and L["Mark as not finished"] or L["Mark as finished"])
 		setButtonWidth(d.Mark, nil)
-		d.Mark:SetEnabled(not tab)
-		d.Mark.psTip = tab and L["Open in a tab: its steps say when it is finished."]
-			or (done and L["Takes the guide's check off the list."] or L["Moved on before its end? The list shows it finished."])
-		d.Mark:Show()
+		-- Open in a tab, its steps say when it is finished: no button, the tally the row's width.
+		d.Mark.psTip = done and L["Takes the guide's check off the list."] or L["Moved on before its end? The list shows it finished."]
+		d.Mark:SetShown(not tab)
 		d.Tally:SetText(tallyText or "")
-		d.Tally:SetWidth(math.max(40, inner - d.Mark:GetWidth() - 8))
+		d.Tally:SetWidth(math.max(40, inner - (tab and 0 or d.Mark:GetWidth() + 8)))
 		d.Tally:SetShown(tallyText ~= nil and tallyText ~= "")
 	else
 		d.Mark:Hide()
 		d.Tally:Hide()
 	end
 	P.detail = { id = g.id, art = d.psArt, state = state, tab = tabIndex, label = label, frac = frac, facts = shownFacts,
-		tally = tallyText, mark = d.Mark:IsShown() and d.Mark.Label and d.Mark.Label:GetText() or nil, markOn = d.Mark:IsEnabled() and true or false,
+		tally = tallyText, mark = d.Mark:IsShown() and d.Mark.Label and d.Mark.Label:GetText() or nil, markOn = d.Mark:IsShown() and true or false,
 		reward = #shownRewards > 0 and shownRewards or nil, credits = credits, source = source }
 end
 
