@@ -4368,6 +4368,28 @@ GF.Part(function(GF)
 		banner.Later:SetScript("OnClick", function() GF.LaterBanner() end)
 		banner.Later:SetScript("OnEnter", function(self) W.Color(self.Label, "text"); GF.HoverIn() end)
 		banner.Later:SetScript("OnLeave", function(self) W.Color(self.Label, "textDim") end)
+		-- "Unskip all" at the right of a skipped step's links (Engine.UnskipAll),
+		-- on a second click (W.Confirm).
+		banner.All = CreateFrame("Button", nil, banner)
+		banner.All:SetHeight(18)
+		banner.All.Label = T(banner.All, "label", "textDim")
+		banner.All.Label:SetPoint("RIGHT", banner.All, "RIGHT", 0, 0)
+		banner.All.psSetText = function(self, text)
+			self.Label:SetText(text)
+			self:SetWidth(math.floor(self.Label:GetStringWidth() + 0.5))
+		end
+		W.Confirm(banner.All, L["Unskip all"], function()
+			local E = ns.Engine
+			if E and E.UnskipAll then E.UnskipAll() end
+		end)
+		banner.All.psTip = L["Every step you skipped in this guide comes back, where it still applies."]
+		banner.All:SetScript("OnEnter", function(self)
+			W.Color(self.Label, "text")
+			W.Tooltip(self, "ANCHOR_TOP", L["Unskip all"], { self.psTip })
+			GF.HoverIn()
+		end)
+		banner.All:SetScript("OnLeave", function(self) W.Color(self.Label, "textDim"); W.HideTooltip(self) end)
+		banner.All:Hide()
 		-- A 12px glyph in a 24px target, centred where the old 18px one sat.
 		banner.Close = W.IconButton(banner, "close", 24, L["Dismiss"], function() GF.DismissBanner() end, 12)
 		banner.Close:SetPoint("TOPRIGHT", banner, "TOPRIGHT", -5, -3)

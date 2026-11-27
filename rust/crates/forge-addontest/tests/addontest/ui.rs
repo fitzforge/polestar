@@ -3347,6 +3347,36 @@ fn looking_at_another_step_than_the_live_one_offers_the_way_back_a_skipped_step_
 	assert_eq!(out["unskip"], json!(["Unskip", 3]));
 }
 
+// More than one step skipped: the skipped step's banner offers Unskip all at its row's right end, on a second
+// click (Engine.UnskipAll); with one step skipped it does not.
+#[test]
+fn a_skipped_step_with_more_skipped_offers_unskip_all_on_a_second_click() {
+	let out = run(r#"
+		uistub.setGuide(uistub.elwynn, 3)
+		local B = GF.parts.banner
+		local E = Polestar.Engine
+		local list, calls = { 3 }, 0
+		E.SkippedSteps = function() return list end
+		E.UnskipAll = function() calls = calls + 1; return #list end
+		uistub.live = 4
+		uistub.skipped[3] = true
+		uistub.setStep(3)
+		local one = B.All:IsShown()
+		list = { 2, 3 }
+		uistub.setStep(4); uistub.setStep(3)
+		local two = { B.All:IsShown(), B.All.Label:GetText() }
+		B.All:Click()
+		local armed = { B.All.Label:GetText(), calls }
+		B.All:Click()
+		emit({ one = one, two = two, armed = armed, calls = calls, jump = B.Jump.Label:GetText() })"#)
+	.remove(0);
+	assert_eq!(out["one"], false, "one step skipped: no Unskip all");
+	assert_eq!(out["two"], json!([true, "Unskip all"]));
+	assert_eq!(out["armed"], json!(["Click again to confirm", 0]), "the first click only arms it");
+	assert_eq!(out["calls"], 1);
+	assert_eq!(out["jump"], "Unskip it", "Unskip it stays");
+}
+
 // #2847: a skipped step that holds nothing for the character (the view's `why`, its quest not in the log) offers the
 // way back to the live step, not an unskip that would bring back nothing.
 #[test]
