@@ -3484,3 +3484,46 @@ if not ok and tostring(message):find("is a skin's", 1, true) then
 	ok, message = Theme.RegisterLayout("atlas", spec(hooksOf(false)))
 end
 check("layout atlas", ok, message)
+
+-- Atlas settings in the guide window's Quick settings (QS.RegisterPanel, on
+-- a Polestar that has it): the settings only Atlas draws, and the step card's
+-- air it sets, beside Quick settings while Atlas is the layout in use. They
+-- stay in the settings window too. A row whose setting this Polestar lacks
+-- (Cards, before it has it) is left out.
+do
+	local QS = P and P.UI and P.UI.QuickSettings
+	if QS and QS.RegisterPanel then
+		local function px(v) return tostring(math.floor((tonumber(v) or 0) + 0.5)) .. " px" end
+		QS.RegisterPanel("atlas", {
+			label = tr("Atlas settings"),
+			shown = function() return Theme.LayoutId and Theme.LayoutId() == "atlas" end,
+			rows = {
+				{ kind = "dropdown", key = "guideWindow.journeyStyle", label = tr("Journey style"),
+					help = tr("Where the travel route shows while you travel: under the step, in a card under the window, folded to the leg you are on, as nodes on the timeline, or as chips in the window's foot."),
+					choices = {
+						{ value = "inside", label = tr("Under the step") },
+						{ value = "joined", label = tr("Under the window") },
+						{ value = "folded", label = tr("Under the window, folded") },
+						{ value = "rail", label = tr("On the timeline") },
+						{ value = "foot", label = tr("In the foot") },
+					} },
+				{ kind = "dropdown", key = "guideWindow.cardsPlace", label = tr("Cards"),
+					help = tr("Where the cards stand: above the guide window or below it."),
+					choices = {
+						{ value = "above", label = tr("Above the window") },
+						{ value = "below", label = tr("Below the window") },
+					} },
+				{ kind = "slider", key = "guideWindow.stepSpace", label = tr("Space over the title"), min = 0, max = 30, step = 1, format = px,
+					help = tr("Out of compact mode: the room over the step's title.") },
+				{ kind = "slider", key = "guideWindow.titleSpace", label = tr("Space under the title"), min = 0, max = 20, step = 1, format = px,
+					help = tr("Out of compact mode: the room between the title and the line under it.") },
+				{ kind = "slider", key = "guideWindow.tipSpace", label = tr("Space over the tip"), min = 0, max = 20, step = 1, format = px,
+					help = tr("Out of compact mode: the room over the step's tip.") },
+				{ kind = "slider", key = "guideWindow.tipPadding", label = tr("Tip padding"), min = 0, max = 16, step = 1, format = px,
+					help = tr("Out of compact mode: the room round the tip's text.") },
+				{ kind = "slider", key = "guideWindow.xpRowHeight", label = tr("XP row height"), min = 16, max = 40, step = 1, format = px,
+					help = tr("Out of compact mode: the XP row's height.") },
+			},
+		})
+	end
+end

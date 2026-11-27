@@ -5,6 +5,8 @@
 -- settings window (SHOW_OPTIONS). Core, small, built on first open: it never
 -- needs the settings window's own addon. Rows are the settings window's
 -- compact halves (W.CompactRow), one column, 32 px; help in their tooltips.
+-- A layout or addon adds a panel of its own (QS.RegisterPanel): a button
+-- over All settings… opens its rows in a second popover beside this one.
 -- Escape, a click outside it or the menu button again closes it; with the
 -- gamepad it takes the focus like any Polestar window (B closes).
 
@@ -33,46 +35,134 @@ QS.ROWS = {
 }
 
 local pop
+local panels, panelOrder = {}, {} -- id -> { label, rows, shown, frame, button }
 
-local function build()
-	pop = CreateFrame("Frame", "PolestarQuickSettings", ns.UIParent)
-	pop:SetFrameStrata("DIALOG")
-	pop:SetFrameLevel(20)
-	pop:SetClampedToScreen(true)
-	pop:EnableMouse(true)
+-- A popover frame `name` titled `title`, its rows (`list`, each as QS.ROWS'
+-- are: toggle, slider or dropdown { choices }) under the title. -> f, the y
+-- under its last row
+local function popover(name, title, list)
+	local f = CreateFrame("Frame", name, ns.UIParent)
+	f:SetFrameStrata("DIALOG")
+	f:SetFrameLevel(20)
+	f:SetClampedToScreen(true)
+	f:EnableMouse(true)
 	-- A popup over other frames: its ground never see-through (Theme's menuBg).
-	pop.psMenu = true
-	Theme.Skin(pop, "panel")
-	pop.Title = W.Text(pop, "heading", "text")
-	pop.Title:SetText(L["Quick settings"])
-	pop.Title:SetPoint("TOPLEFT", pop, "TOPLEFT", 16, -12)
-	pop.Rule = W.Divider(pop)
-	pop.Rule:SetPoint("TOPLEFT", pop, "TOPLEFT", 1, -W.CARD_HEADER)
-	pop.Rule:SetPoint("TOPRIGHT", pop, "TOPRIGHT", -1, -W.CARD_HEADER)
-	pop.rows = {}
+	f.psMenu = true
+	Theme.Skin(f, "panel")
+	f.Title = W.Text(f, "heading", "text")
+	f.Title:SetText(title)
+	f.Title:SetPoint("TOPLEFT", f, "TOPLEFT", 16, -12)
+	f.Rule = W.Divider(f)
+	f.Rule:SetPoint("TOPLEFT", f, "TOPLEFT", 1, -W.CARD_HEADER)
+	f.Rule:SetPoint("TOPRIGHT", f, "TOPRIGHT", -1, -W.CARD_HEADER)
+	f.rows = {}
 	local y = W.CARD_HEADER + 1
-	for _, c in ipairs(QS.ROWS) do
+	for _, c in ipairs(list) do
 		if ns.GetDefault(c.key) ~= nil then
 			local w
 			if c.kind == "slider" then
-				w = W.Slider(pop, c.label, c.key, c.min, c.max, c.step, c.format, c.help)
+				w = W.Slider(f, c.label, c.key, c.min, c.max, c.step, c.format, c.help)
+			elseif c.kind == "dropdown" then
+				w = W.Dropdown(f, c.label, c.key, c.choices, c.help)
 			else
-				w = W.Toggle(pop, c.label, c.key, c.help)
+				w = W.Toggle(f, c.label, c.key, c.help)
 			end
 			W.CompactRow(w, { height = ROW_H })
-			w:SetPoint("TOPLEFT", pop, "TOPLEFT", 0, -y)
+			w:SetPoint("TOPLEFT", f, "TOPLEFT", 0, -y)
 			y = y + W.LayoutRow(w, WIDTH)
-			pop.rows[c.key] = w
+			f.rows[c.key] = w
 		end
 	end
+	return f, y
+end
+
+-- A panel's popover, beside the Quick settings one (built on first open).
+local function panelFrame(p)
+	if p.frame then return p.frame end
+	local name = "PolestarQuickPanel_" .. p.id:gsub("[^%w]", "")
+	local f, y = popover(name, p.label, p.rows)
+	f:SetSize(WIDTH, y + 12)
+	f:Hide()
+	ns.CloseOnEscape(name)
+	if ns.Gamepad and ns.Gamepad.Register then
+		ns.Gamepad.Register(f, { back = function() f:Hide() end })
+	end
+	p.frame = f
+	return f
+end
+
+local function hidePanels()
+	for _, p in pairs(panels) do if p.frame then p.frame:Hide() end end
+end
+
+-- The panels' buttons that show (each panel's shown()), then All settings…,
+-- under the rows; the popover's height follows.
+local function placeFoot()
+	local y = pop.psRowsY
+	for _, id in ipairs(panelOrder) do
+		local p = panels[id]
+		local on = not p.shown or p.shown()
+		if on and not p.button then
+			p.button = W.Button(pop, p.label .. "\226\128\166", function()
+				local f = panelFrame(p)
+				if f:IsShown() then return f:Hide() end
+				hidePanels()
+				f:ClearAllPoints()
+				f:SetPoint("TOPRIGHT", pop, "TOPLEFT", -6, 0)
+				f:Show()
+				f:Raise()
+				Anim.To(f, "alpha", 0, 1, Anim.FAST, "out")
+			end, { width = WIDTH - 32 })
+		end
+		if p.button then
+			p.button:SetShown(on)
+			if on then
+				p.button:ClearAllPoints()
+				p.button:SetPoint("TOP", pop, "TOPLEFT", WIDTH / 2, -(y + 8))
+				y = y + 8 + p.button:GetHeight()
+			end
+		end
+	end
+	pop.All:ClearAllPoints()
+	pop.All:SetPoint("TOP", pop, "TOPLEFT", WIDTH / 2, -(y + 8))
+	pop:SetSize(WIDTH, y + FOOT_H)
+end
+
+-- Registers a panel of settings in Quick settings (a layout's own, an
+-- addon's): spec = { label, rows (as QS.ROWS'; a row whose key has no
+-- default is left out), shown = fn -> whether its button shows now (nil:
+-- always) }. Its button stands over All settings…. Again with the same id
+-- replaces it. -> true
+function QS.RegisterPanel(id, spec)
+	if type(id) ~= "string" or type(spec) ~= "table" or type(spec.label) ~= "string" or type(spec.rows) ~= "table" then return false end
+	local old = panels[id]
+	if old then
+		if old.button then old.button:Hide() end
+		if old.frame then old.frame:Hide() end
+	else
+		panelOrder[#panelOrder + 1] = id
+	end
+	panels[id] = { id = id, label = spec.label, rows = spec.rows, shown = spec.shown }
+	if pop and pop:IsShown() then placeFoot() end
+	return true
+end
+
+-- A panel's popover by id, once opened (tests).
+function QS.Panel(id) return panels[id] and panels[id].frame or nil end
+-- A panel's button by id, once Quick settings drew it (tests).
+function QS.PanelButton(id) return panels[id] and panels[id].button or nil end
+
+local function build()
+	local y
+	pop, y = popover("PolestarQuickSettings", L["Quick settings"], QS.ROWS)
+	pop.psRowsY = y
 	-- All settings…: the settings window, where everything else is.
 	local all = W.Button(pop, L["All settings\226\128\166"], function()
 		QS.Hide()
 		ns.Fire("SHOW_OPTIONS")
 	end, { width = WIDTH - 32 })
-	all:SetPoint("TOP", pop, "TOPLEFT", WIDTH / 2, -(y + 8))
 	pop.All = all
-	pop:SetSize(WIDTH, y + FOOT_H)
+	placeFoot()
 	-- A click anywhere else closes it.
 	local catcher = CreateFrame("Button", nil, ns.UIParent)
 	catcher:SetAllPoints(UIParent)
@@ -82,7 +172,7 @@ local function build()
 	catcher:SetScript("OnClick", function() QS.Hide() end)
 	catcher:Hide()
 	pop.Catcher = catcher
-	pop:SetScript("OnHide", function() catcher:Hide() end)
+	pop:SetScript("OnHide", function() catcher:Hide(); hidePanels() end)
 	pop:Hide()
 	ns.CloseOnEscape("PolestarQuickSettings")
 	if ns.Gamepad and ns.Gamepad.Register then
@@ -95,6 +185,7 @@ end
 function QS.Show(anchor)
 	if not pop then build() end
 	W.HideMenu()
+	placeFoot()
 	pop:ClearAllPoints()
 	if anchor then
 		pop:SetPoint("TOPRIGHT", anchor, "BOTTOMRIGHT", 0, -4)
