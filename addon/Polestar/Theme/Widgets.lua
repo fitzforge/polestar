@@ -4760,8 +4760,12 @@ end
 -- close button comes back). -> the button (control:Place() after the close
 -- button comes or goes)
 local SIZE_POP_W = 300
+local sizePops = 0
 local function sizePopover(t, path, label, textPath, textLabel)
-	local pop = CreateFrame("Frame", nil, ns.UIParent)
+	-- Named so Escape closes it (ns.CloseOnEscape).
+	sizePops = sizePops + 1
+	local name = "PolestarSizes" .. sizePops
+	local pop = CreateFrame("Frame", name, ns.UIParent)
 	pop:SetFrameStrata("DIALOG")
 	pop:SetFrameLevel(30)
 	pop:SetClampedToScreen(true)
@@ -4792,6 +4796,7 @@ local function sizePopover(t, path, label, textPath, textLabel)
 	pop.Catcher = catcher
 	pop:SetScript("OnHide", function() catcher:Hide() end)
 	pop:Hide()
+	ns.CloseOnEscape(name)
 	return pop
 end
 
@@ -4801,6 +4806,11 @@ function W.HeaderScaleButton(f, path, label, tip, textPath, textLabel)
 	local t = W.IconButton(head, "window", 28, label, nil, 14)
 	t:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 	t.psTipLines = { tip }
+	-- The panel goes with the window.
+	f:HookScript("OnHide", function()
+		local pop = rawget(t, "Sizes")
+		if pop then pop:Hide() end
+	end)
 	t:SetScript("OnClick", function(self, button)
 		if button == "RightButton" then return ns.Set(path, nil) end
 		local pop = rawget(self, "Sizes")

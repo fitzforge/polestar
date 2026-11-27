@@ -299,3 +299,28 @@ emit(r)`,
 	assert.equal(out.top, 1.4, 'held at 140 %');
 	assert.equal(out.down, 1.35);
 });
+
+// The panel goes with the window, and Escape closes it.
+test('the Guides size panel hides with the Guides window and closes on Escape', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		login: true,
+		script: `
+Polestar.UI.ShowPicker()
+local f = PolestarPicker
+local t = f.HeaderTools
+t:Click("LeftButton")
+local pop = t.Sizes
+local r = { open = pop:IsShown() }
+f:Hide()
+r.afterHide = pop:IsShown()
+r.catcher = pop.Catcher:IsShown()
+local esc = false
+for _, n in ipairs(UISpecialFrames or {}) do if _G[n] == pop then esc = true end end
+r.escape = esc
+emit(r)`,
+	}).emitted;
+	assert.deepEqual([out.open, out.afterHide, out.catcher], [true, false, false], JSON.stringify(out));
+	assert.equal(out.escape, true, 'listed for Escape');
+});
