@@ -19,6 +19,16 @@ local QS = {}
 UI.QuickSettings = QS
 
 local WIDTH, ROW_H, FOOT_H = 280, 32, 44
+-- A panel's popover: wider, its labels read whole beside the controls.
+local PANEL_W = 380
+
+-- A dropdown row's choices as W.Dropdown reads them ({ value, text }); a
+-- choice may give `label`, as the settings window's specs do.
+local function choicesOf(list)
+	local out = {}
+	for i, c in ipairs(list or {}) do out[i] = { value = c.value, text = c.text or c.label } end
+	return out
+end
 
 local function percent(v) return floor(v * 100 + 0.5) .. "%" end
 
@@ -40,7 +50,8 @@ local panels, panelOrder = {}, {} -- id -> { label, rows, shown, frame, button }
 -- A popover frame `name` titled `title`, its rows (`list`, each as QS.ROWS'
 -- are: toggle, slider or dropdown { choices }) under the title. -> f, the y
 -- under its last row
-local function popover(name, title, list)
+local function popover(name, title, list, width)
+	width = width or WIDTH
 	local f = CreateFrame("Frame", name, ns.UIParent)
 	f:SetFrameStrata("DIALOG")
 	f:SetFrameLevel(20)
@@ -63,13 +74,13 @@ local function popover(name, title, list)
 			if c.kind == "slider" then
 				w = W.Slider(f, c.label, c.key, c.min, c.max, c.step, c.format, c.help)
 			elseif c.kind == "dropdown" then
-				w = W.Dropdown(f, c.label, c.key, c.choices, c.help)
+				w = W.Dropdown(f, c.label, c.key, choicesOf(c.choices), c.help)
 			else
 				w = W.Toggle(f, c.label, c.key, c.help)
 			end
 			W.CompactRow(w, { height = ROW_H })
 			w:SetPoint("TOPLEFT", f, "TOPLEFT", 0, -y)
-			y = y + W.LayoutRow(w, WIDTH)
+			y = y + W.LayoutRow(w, width)
 			f.rows[c.key] = w
 		end
 	end
@@ -80,10 +91,12 @@ end
 local function panelFrame(p)
 	if p.frame then return p.frame end
 	local name = "PolestarQuickPanel_" .. p.id:gsub("[^%w]", "")
-	local f, y = popover(name, p.label, p.rows)
-	f:SetSize(WIDTH, y + 12)
+	local f, y = popover(name, p.label, p.rows, PANEL_W)
+	f:SetSize(PANEL_W, y + 12)
 	f:Hide()
 	ns.CloseOnEscape(name)
+	-- Open alone (from the guide menu, QS.ShowPanel): the click-catcher goes with it.
+	f:SetScript("OnHide", function() if pop and not pop:IsShown() then pop.Catcher:Hide() end end)
 	if ns.Gamepad and ns.Gamepad.Register then
 		ns.Gamepad.Register(f, { back = function() f:Hide() end })
 	end
@@ -131,7 +144,9 @@ end
 -- Registers a panel of settings in Quick settings (a layout's own, an
 -- addon's): spec = { label, rows (as QS.ROWS'; a row whose key has no
 -- default is left out), shown = fn -> whether its button shows now (nil:
--- always) }. Its button stands over All settings…. Again with the same id
+-- always), icon = the guide menu row's glyph (nil: sliders) }. Its button
+-- stands over All settings…, and a row in the guide menu after Quick
+-- settings opens it alone (QS.MenuItems). Again with the same id
 -- replaces it. -> true
 function QS.RegisterPanel(id, spec)
 	if type(id) ~= "string" or type(spec) ~= "table" or type(spec.label) ~= "string" or type(spec.rows) ~= "table" then return false end
@@ -142,7 +157,7 @@ function QS.RegisterPanel(id, spec)
 	else
 		panelOrder[#panelOrder + 1] = id
 	end
-	panels[id] = { id = id, label = spec.label, rows = spec.rows, shown = spec.shown }
+	panels[id] = { id = id, label = spec.label, rows = spec.rows, shown = spec.shown, icon = spec.icon }
 	if pop and pop:IsShown() then placeFoot() end
 	return true
 end
@@ -201,6 +216,42 @@ end
 
 function QS.Hide()
 	if pop then pop:Hide() end
+	hidePanels()
+end
+
+-- Panel id open by itself, under `anchor` (the guide window's menu button),
+-- as Quick settings opens. -> its frame, or nil
+function QS.ShowPanel(id, anchor)
+	local p = panels[id]
+	if not p or (p.shown and not p.shown()) then return nil end
+	if not pop then build() end
+	W.HideMenu()
+	pop:Hide()
+	local f = panelFrame(p)
+	f:ClearAllPoints()
+	if anchor then
+		f:SetPoint("TOPRIGHT", anchor, "BOTTOMRIGHT", 0, -4)
+	else
+		f:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
+	end
+	pop.Catcher:Show()
+	f:Show()
+	f:Raise()
+	Anim.To(f, "alpha", 0, 1, Anim.FAST, "out")
+	return f
+end
+
+-- The guide menu's rows for the panels that show now (each opens its panel
+-- under `anchor`), in the order they registered. -> { item, ... }
+function QS.MenuItems(anchor)
+	local out = {}
+	for _, id in ipairs(panelOrder) do
+		local p = panels[id]
+		if not p.shown or p.shown() then
+			out[#out + 1] = { text = p.label, icon = p.icon or "sliders", onClick = function() QS.ShowPanel(id, anchor) end }
+		end
+	end
+	return out
 end
 
 function QS.Shown() return pop ~= nil and pop:IsShown() end

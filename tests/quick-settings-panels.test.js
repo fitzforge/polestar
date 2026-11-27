@@ -30,11 +30,24 @@ out.panel = { f:IsShown(), f.Title:GetText(), keys }
 out.hasCards = Polestar.GetDefault("guideWindow.cardsPlace") ~= nil
 local _, rel = f:GetPoint(1)
 out.beside = rel == PolestarQuickSettings
+local jr = f.rows["guideWindow.journeyStyle"]
+out.journeyText = jr.Button.Label:GetText()
+out.width = f:GetWidth()
 b:Click()
 out.toggled = f:IsShown()
 b:Click()
 QS.Hide()
 out.closed = f:IsShown()
+-- The guide menu's row: Atlas settings, opened alone under the button, Quick settings closed.
+local items = QS.MenuItems(UIParent)
+out.menu = { #items, items[1] and items[1].text or false, items[1] and items[1].icon or false }
+items[1].onClick()
+out.alone = { f:IsShown(), PolestarQuickSettings:IsShown(), PolestarQuickSettings.Catcher:IsShown() }
+QS.Hide()
+out.aloneClosed = { f:IsShown(), PolestarQuickSettings.Catcher:IsShown() }
+T.SetLayout()
+out.menuOther = #QS.MenuItems(UIParent)
+T.SetLayout("atlas")
 -- An addon's own panel, every row's setting known; a row of no setting is left out.
 QS.RegisterPanel("mine", { label = "Mine", rows = {
 	{ kind = "toggle", key = "nav.arrow", label = "Arrow" },
@@ -60,8 +73,14 @@ test('Atlas settings in Quick settings: only under Atlas, a second popover besid
 	if (out.hasCards) want.unshift('guideWindow.cardsPlace'); // sorted: first
 	assert.deepEqual(out.panel[2], want, out.hasCards ? 'Cards in: the setting exists' : 'Cards left out: no such setting');
 	assert.equal(out.beside, true, 'beside Quick settings');
+	assert.equal(out.journeyText, 'Under the window, folded', "the dropdown names Atlas's default");
+	assert.equal(out.width, 380);
 	assert.equal(out.toggled, false, 'its button again closes it');
 	assert.equal(out.closed, false, 'closes with Quick settings');
+	assert.deepEqual(out.menu, [1, 'Atlas settings', 'palette'], 'a guide menu row');
+	assert.deepEqual(out.alone, [true, false, true], 'opened alone, with its click-catcher');
+	assert.deepEqual(out.aloneClosed, [false, false]);
+	assert.equal(out.menuOther, 0, 'no row under another layout');
 	assert.deepEqual(out.mine, ['nav.arrow']);
 	assert.equal(out.bad, false);
 });

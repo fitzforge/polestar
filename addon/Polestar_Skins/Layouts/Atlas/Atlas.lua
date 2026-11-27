@@ -3496,6 +3496,7 @@ do
 		local function px(v) return tostring(math.floor((tonumber(v) or 0) + 0.5)) .. " px" end
 		QS.RegisterPanel("atlas", {
 			label = tr("Atlas settings"),
+			icon = "palette",
 			shown = function() return Theme.LayoutId and Theme.LayoutId() == "atlas" end,
 			rows = {
 				{ kind = "dropdown", key = "guideWindow.journeyStyle", label = tr("Journey style"),
@@ -3513,11 +3514,11 @@ do
 						{ value = "above", label = tr("Above the window") },
 						{ value = "below", label = tr("Below the window") },
 					} },
-				{ kind = "slider", key = "guideWindow.stepSpace", label = tr("Space over the title"), min = 0, max = 30, step = 1, format = px,
+				{ kind = "slider", key = "guideWindow.stepSpace", label = tr("Above the title"), min = 0, max = 30, step = 1, format = px,
 					help = tr("Out of compact mode: the room over the step's title.") },
-				{ kind = "slider", key = "guideWindow.titleSpace", label = tr("Space under the title"), min = 0, max = 20, step = 1, format = px,
+				{ kind = "slider", key = "guideWindow.titleSpace", label = tr("Under the title"), min = 0, max = 20, step = 1, format = px,
 					help = tr("Out of compact mode: the room between the title and the line under it.") },
-				{ kind = "slider", key = "guideWindow.tipSpace", label = tr("Space over the tip"), min = 0, max = 20, step = 1, format = px,
+				{ kind = "slider", key = "guideWindow.tipSpace", label = tr("Above the tip"), min = 0, max = 20, step = 1, format = px,
 					help = tr("Out of compact mode: the room over the step's tip.") },
 				{ kind = "slider", key = "guideWindow.tipPadding", label = tr("Tip padding"), min = 0, max = 16, step = 1, format = px,
 					help = tr("Out of compact mode: the room round the tip's text.") },
