@@ -747,9 +747,10 @@ ns.UI.GuideFrame.Part(function(GF)
 			y = stack(empty, y, layoutEmpty(width))
 			y = stackJourney(y, width)
 		end
-		-- Compact mode keeps it only while the group holds the step, so a
-		-- step that waits says why and offers "Go on without them".
-		if GF.party.psText and (not isCompact or GF.party.psHolding) and state == "steps" and not list then
+		-- Compact mode keeps it while the group holds the step, so a step
+		-- that waits says why and offers "Go on without them"; with
+		-- ui.compactParty, always.
+		if GF.party.psText and (not isCompact or GF.party.psHolding or ns.Get("ui.compactParty")) and state == "steps" and not list then
 			GF.party:Show()
 			y = place("party", GF.party, y, GF.party:GetHeight(), width)
 		else

@@ -22,6 +22,7 @@ ns.RegisterDefaults("ui", {
 	growUp = false, -- pin the guide window by its bottom edge, so it grows upward
 	barsBottom = false, -- with growUp: tabs and navigator at the bottom, by the pinned edge
 	compact = false,
+	compactParty = false, -- compact mode: the party line always shows (off: only while the group holds the step)
 	style = "standard", -- "standard" | "transparent"
 	backing = "soft", -- transparent: "soft" (a light shade behind each line) | "dark" (a dark backing) | "none" (GuideFrame GF.SHADE, GF.VEIL)
 	barShown = false, -- transparent: the tabs and the step bar stay shown instead of only under the cursor

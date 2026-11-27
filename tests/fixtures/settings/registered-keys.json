@@ -553,6 +553,7 @@
 	"ui.colors.warning",
 	"ui.combat",
 	"ui.compact",
+	"ui.compactParty",
 	"ui.font",
 	"ui.fontOutline",
 	"ui.footAt",

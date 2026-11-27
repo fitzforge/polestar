@@ -1,7 +1,8 @@
 'use strict';
 // Compact mode and the party line (UI/GuideFrameLayout.lua): the line is left
-// out of the compact window, except while the group holds the step. Then it
-// says why the step waits and offers "Go on without them".
+// out of the compact window, except while the group holds the step (then it
+// says why the step waits and offers "Go on without them") or with
+// ui.compactParty on.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
@@ -39,6 +40,13 @@ holding = true
 out.wait = shown()
 holding = false
 out.after = shown()
+Polestar.Set("ui.compactParty", true)
+out.always = shown()
+local QS = Polestar.UI.QuickSettings
+QS.Show()
+out.quick = QS.Rows()["ui.compactParty"] ~= nil
+QS.Hide()
+Polestar.Set("ui.compactParty", false)
 Polestar.Set("ui.compact", false)
 out.full = shown()
 emit(out)`;
@@ -49,4 +57,10 @@ test('compact mode shows the party line only while the group holds the step', ()
 	assert.deepEqual(out.wait, [true, true], 'the wait and Go on without them show');
 	assert.deepEqual(out.after, [false, false], 'gone once the wait ends');
 	assert.deepEqual(out.full, [true, false], 'the full window keeps the line as before');
+});
+
+test('Party line in compact mode keeps the line in the compact window, and Quick settings has it', () => {
+	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT }).emitted[0];
+	assert.deepEqual(out.always, [true, false], 'shown with no wait');
+	assert.equal(out.quick, true, 'a row in Quick settings');
 });
