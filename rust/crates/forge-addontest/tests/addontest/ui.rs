@@ -3381,6 +3381,13 @@ fn unskip_all_shows_in_the_header_with_the_step_browser_open_and_asks_first() {
 		N.UnskipAll:Click()
 		local one = spec.title
 		W.HideModal()
+		-- With header buttons on, it stands left of the leftmost one, not of All steps.
+		Polestar.Set("guideWindow.chooseGuideButton", true)
+		GF.Render()
+		local leftmost = N.Skip:IsShown() and N.Skip or N.ChooseGuide
+		local _, rel2 = N.UnskipAll:GetPoint(1)
+		local withButtons = { N.UnskipAll:IsShown(), rel2 == leftmost, N.ChooseGuide:IsShown() }
+		Polestar.Set("guideWindow.chooseGuideButton", nil)
 		list = {}
 		GF.Render()
 		local none = N.UnskipAll:IsShown()
@@ -3388,7 +3395,7 @@ fn unskip_all_shows_in_the_header_with_the_step_browser_open_and_asks_first() {
 		UI.StepList.Toggle(false)
 		local closed = N.UnskipAll:IsShown()
 		emit({ normal = normal, open = open, leftOfIcons = leftOfIcons, asked = asked, cancelled = cancelled,
-			accepted = accepted, one = one, none = none, closed = closed })"#)
+			accepted = accepted, one = one, withButtons = withButtons, none = none, closed = closed })"#)
 	.remove(0);
 	assert_eq!(out["normal"], false, "the normal view has no Unskip all: {out}");
 	assert_eq!(out["open"], json!([true, "Unskip all"]), "{out}");
@@ -3397,6 +3404,8 @@ fn unskip_all_shows_in_the_header_with_the_step_browser_open_and_asks_first() {
 	assert_eq!(out["cancelled"], 0, "Cancel unskips nothing");
 	assert_eq!(out["accepted"], 1, "yes calls Engine.UnskipAll");
 	assert_eq!(out["one"], "Unskip the skipped step?");
+	assert_eq!(out["withButtons"][1], true, "left of the leftmost header button: {out}");
+	assert_eq!(out["withButtons"][2], true);
 	assert_eq!(out["none"], false, "nothing skipped: no Unskip all");
 	assert_eq!(out["closed"], false, "the step browser closed: none");
 }
