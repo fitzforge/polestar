@@ -40,6 +40,12 @@ out.saved = Polestar.CharState().guideDone["test/b"] == true
 out.menuDone = menu("test/b")
 items[1].onClick()
 out.unmarked = E.GetGuideState("test/b")
+P.Select("test/b"); P.Render()
+local d = P.detail
+out.pane = { d.tally or false, d.mark or false }
+E.Skip()
+P.Select("test/a"); P.Render()
+out.openPane = { P.detail.tally or false, P.detail.mark or false, P.detail.markOn }
 out.openMenu = menu("test/a")
 out.openRefused = E.SetGuideFinished("test/a", true)
 emit(out)`;
@@ -52,6 +58,8 @@ test('a guide in no tab is marked finished and back from its right-click', () =>
 	assert.equal(out.saved, true, 'kept in the save, as the end of a guide keeps it');
 	assert.deepEqual(out.menuDone, ['Mark as not finished', false]);
 	assert.equal(out.unmarked, 'new');
-	assert.deepEqual(out.openMenu, ['Mark as finished', true], 'off for a guide open in a tab');
+	assert.deepEqual(out.pane, ['0 of 1 quests done', 'Mark as finished'], 'the tally and the button over Load guide');
+	assert.deepEqual(out.openPane, ['1 of 1 steps done  ·  1 skipped', 'Mark as not finished', false], 'open in a tab: its steps, the button off');
+	assert.deepEqual(out.openMenu, ['Mark as not finished', true], 'off for a guide open in a tab');
 	assert.equal(out.openRefused, false, 'not for a guide open in a tab');
 });

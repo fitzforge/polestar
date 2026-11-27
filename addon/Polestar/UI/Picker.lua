@@ -1943,6 +1943,18 @@ local function buildDetails()
 	d.NewTab = W.Button(d, L["Open in new tab"], function() load(P.Selected(), true) end, { height = 32, icon = "plus" })
 	d.NewTab:SetPoint("BOTTOMRIGHT", d, "BOTTOMRIGHT", -DPAD, DPAD)
 	d.Load:SetPoint("BOTTOMLEFT", d, "BOTTOMLEFT", DPAD, DPAD)
+	-- Over them: what the guide holds for you (Engine.GuideTally), and Mark as
+	-- finished at the right (Engine.SetGuideFinished).
+	d.Mark = W.Button(d, L["Mark as finished"], function()
+		local E, g = ns.Engine, P.Selected()
+		if not (E and E.SetGuideFinished and g) then return end
+		if E.SetGuideFinished(g, not (guideState(g) == "done")) then P.Render() end
+	end, { height = 24 })
+	d.Mark:SetPoint("BOTTOMRIGHT", d, "BOTTOMRIGHT", -DPAD, DPAD + 32 + 10)
+	d.Tally = W.Text(d, "small", "textDim")
+	d.Tally:SetJustifyH("LEFT")
+	d.Tally:SetWordWrap(false)
+	d.Tally:SetPoint("LEFT", d, "BOTTOMLEFT", DPAD, DPAD + 32 + 10 + 12)
 
 	-- Nothing selected yet.
 	d.EmptyTitle = W.Text(d, "display", "text")
@@ -1995,7 +2007,7 @@ local function renderDetails(byId, tabs, active)
 	local id = P.Selected()
 	local g = id and byId[id]
 	local E = ns.Engine
-	local parts = { d.Star, d.Title, d.ProgLabel, d.ProgPct, d.Prog, d.FactRule, d.Scroll, d.Load, d.NewTab, d.Credits, d.Source }
+	local parts = { d.Star, d.Title, d.ProgLabel, d.ProgPct, d.Prog, d.FactRule, d.Scroll, d.Load, d.NewTab, d.Credits, d.Source, d.Mark, d.Tally }
 	if not g then
 		d.psArt = ZoneArt.Paint(d.Art, nil, nil, nil, 1)
 		for _, p in ipairs(parts) do p:Hide() end
@@ -2248,8 +2260,8 @@ local function renderDetails(byId, tabs, active)
 	end
 	if credits or source then y = y + 10 end
 
-	-- Pitch, pros, cons.
-	local bottom = DPAD + 32 + 16
+	-- Pitch, pros, cons, over the tally's row and the buttons.
+	local bottom = DPAD + 32 + 16 + (E and E.SetGuideFinished and (24 + 10) or 0)
 	d.Scroll:ClearAllPoints()
 	d.Scroll:SetPoint("TOPLEFT", d, "TOPLEFT", DPAD, -y)
 	d.Scroll:SetPoint("BOTTOMRIGHT", d, "BOTTOMRIGHT", -DPAD + 10, bottom)
@@ -2336,7 +2348,38 @@ local function renderDetails(byId, tabs, active)
 		setButtonWidth(d.Load, inner)
 		setPrimary(d.Load, true)
 	end
+	-- The tally: steps done and skipped (open in a tab), else quests done and
+	-- steps skipped; Mark as finished or not, off for a guide open in a tab.
+	local tally = E and E.GuideTally and E.GuideTally(g.id)
+	local tallyText
+	if tally then
+		local bits = {}
+		if tally.steps and tally.steps > 0 then
+			bits[1] = string.format(L["%d of %d steps done"], tally.stepsDone or 0, tally.steps)
+			if tally.skipped > 0 then bits[2] = string.format(L["%d skipped"], tally.skipped) end
+		else
+			if tally.quests > 0 then bits[1] = string.format(L["%d of %d quests done"], tally.questsDone, tally.quests) end
+			if tally.skipped > 0 then bits[#bits + 1] = string.format(L["%d steps skipped"], tally.skipped) end
+		end
+		tallyText = table.concat(bits, DOT)
+	end
+	if E and E.SetGuideFinished then
+		local done = state == "done"
+		W.SetButtonText(d.Mark, done and L["Mark as not finished"] or L["Mark as finished"])
+		setButtonWidth(d.Mark, nil)
+		d.Mark:SetEnabled(not tab)
+		d.Mark.psTip = tab and L["Open in a tab: its steps say when it is finished."]
+			or (done and L["Takes the guide's check off the list."] or L["Moved on before its end? The list shows it finished."])
+		d.Mark:Show()
+		d.Tally:SetText(tallyText or "")
+		d.Tally:SetWidth(math.max(40, inner - d.Mark:GetWidth() - 8))
+		d.Tally:SetShown(tallyText ~= nil and tallyText ~= "")
+	else
+		d.Mark:Hide()
+		d.Tally:Hide()
+	end
 	P.detail = { id = g.id, art = d.psArt, state = state, tab = tabIndex, label = label, frac = frac, facts = shownFacts,
+		tally = tallyText, mark = d.Mark:IsShown() and d.Mark.Label and d.Mark.Label:GetText() or nil, markOn = d.Mark:IsEnabled() and true or false,
 		reward = #shownRewards > 0 and shownRewards or nil, credits = credits, source = source }
 end
 

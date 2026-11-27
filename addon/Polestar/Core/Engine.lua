@@ -13045,6 +13045,41 @@ function Engine.GetGuideState(id)
 	return "new", done, total
 end
 
+-- What guide id holds for the character, for the guide list's details: its
+-- quests (accept, turnin, complete, not optional, for them; each once) and
+-- how many are done, and its steps saved as skipped. Open in a tab, its steps
+-- done of its numbered ones too (GetGuideState). -> { quests, questsDone,
+-- skipped, steps, stepsDone } | nil
+function Engine.GuideTally(id)
+	local g = id and Guides.Get(id)
+	if not g then return nil end
+	if not player then refreshPlayer() end
+	local seen, quests, qdone = {}, 0, 0
+	for _, step in ipairs(g.steps) do
+		if Guides.Matches(step.only, player) then
+			for _, goal in ipairs(step.goals) do
+				local q, t = goal.quest, goal.t
+				if q and not seen[q] and (t == "accept" or t == "turnin" or t == "complete") and not goal.optional and not goal.either
+					and Guides.Matches(goal.only, player) then
+					seen[q] = true
+					quests = quests + 1
+					if questDone(q) then qdone = qdone + 1 end
+				end
+			end
+		end
+	end
+	local skipped = 0
+	for s, v in pairs(skippedFor(id) or NONE) do
+		if type(s) == "number" and v == true then skipped = skipped + 1 end
+	end
+	local out = { quests = quests, questsDone = qdone, skipped = skipped }
+	if tabIndexOf(id) then
+		local _, done, total = Engine.GetGuideState(id)
+		out.steps, out.stepsDone = total, done
+	end
+	return out
+end
+
 -- The guide list's "Mark as finished" / "Mark as not finished": the save's
 -- record of guide id's finish (CharState().guideDone, as its end writes it),
 -- for a guide the player left before its end (moved on to the next one, its
