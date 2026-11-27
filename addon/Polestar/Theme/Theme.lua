@@ -1546,9 +1546,13 @@ end
 
 -- The text size against every role's own (ui.textSize, 0.5 to 1.5): the
 -- window scale leaves the text as it is, this only the text. `key` names
--- another setting of the same kind (a window's own, Theme.TextScope).
+-- another setting of the same kind (a window's own, Theme.TextScope); one in
+-- TEXT_ON_GENERAL sizes against the general size instead of in its place (the
+-- settings window's ui.menuTextSize: the general Text size is set there).
+local TEXT_ON_GENERAL = { ["ui.menuTextSize"] = true }
 function Theme.TextScale(key)
 	local v = tonumber(get(key or "ui.textSize")) or 1
+	if key and TEXT_ON_GENERAL[key] then v = v * (tonumber(get("ui.textSize")) or 1) end
 	return math.max(0.5, math.min(1.5, v))
 end
 
@@ -3298,7 +3302,7 @@ function Theme.RetextLater(frame)
 end
 
 local LOOKS = {
-	["ui.accent"] = true, ["ui.font"] = true, ["ui.textSize"] = true, ["ui.guideTextSize"] = true, ["ui.pickerTextSize"] = true, ["ui.skin"] = true, ["ui.scheme"] = true, ["ui.bgColor"] = true, ["ui.bgOpacity"] = true,
+	["ui.accent"] = true, ["ui.font"] = true, ["ui.textSize"] = true, ["ui.guideTextSize"] = true, ["ui.pickerTextSize"] = true, ["ui.menuTextSize"] = true, ["ui.skin"] = true, ["ui.scheme"] = true, ["ui.bgColor"] = true, ["ui.bgOpacity"] = true,
 	["ui.brightness"] = true, ["ui.matchAccent"] = true, ["ui.classAccent"] = true, ["ui.matchFont"] = true,
 	["ui.border"] = true, ["ui.borderColor"] = true, ["ui.borderAccent"] = true, ["ui.borderSize"] = true,
 	["ui.band"] = true, ["ui.shadow"] = true, ["nav.arrowColor"] = true, ["nav.arrowNearColor"] = true, ["nav.mapIcons"] = true,

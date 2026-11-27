@@ -4853,6 +4853,8 @@ local function build()
 		},
 	})
 	O.frame = win
+	-- Its text: the general size, and its own on top (the header's size button).
+	Theme.TextScope(win, "ui.menuTextSize")
 	O.Dropdown.Attach(win)
 	applySize()
 	UI.Report.SidebarLink(win)

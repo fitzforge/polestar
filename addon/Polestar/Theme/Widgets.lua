@@ -4800,10 +4800,12 @@ local function sizePopover(t, path, label, textPath, textLabel)
 	return pop
 end
 
-function W.HeaderScaleButton(f, path, label, tip, textPath, textLabel)
-	local head = f.Header
+-- The size button itself (W.HeaderScaleButton's, the settings window's in its
+-- header tools): `box` and `glyph` its sizes, `f` the window it goes with
+-- (its panel hides with it). -> the button
+function W.SizeButton(parent, box, glyph, f, path, label, tip, textPath, textLabel)
 	local function set(v) ns.Set(path, math.abs(v - 1) < 0.001 and nil or v) end
-	local t = W.IconButton(head, "window", 28, label, nil, 14)
+	local t = W.IconButton(parent, "window", box, label, nil, glyph)
 	t:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 	t.psTipLines = { tip }
 	-- The panel goes with the window.
@@ -4830,6 +4832,12 @@ function W.HeaderScaleButton(f, path, label, tip, textPath, textLabel)
 	t:SetScript("OnMouseWheel", function(_, delta)
 		set(min(SCALE_HI, max(SCALE_LO, roundTo(W.ScaleSetting(path) + delta * SCALE_STEP, SCALE_STEP))))
 	end)
+	return t
+end
+
+function W.HeaderScaleButton(f, path, label, tip, textPath, textLabel)
+	local head = f.Header
+	local t = W.SizeButton(head, 28, 14, f, path, label, tip, textPath, textLabel)
 	function t.Place()
 		local inHeader = f.Close:GetParent() == head
 		local hold = rawget(f, "psPlaceScale")
