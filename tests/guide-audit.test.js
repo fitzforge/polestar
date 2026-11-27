@@ -89,18 +89,14 @@ test("a banner's two links never overlap: right or under mode, long names, narro
 			for _, width in ipairs({ 220, 260, 400, 560 }) do
 				for i, c in ipairs(cases) do
 					banner.Later:Hide()
-					local door = Polestar.Free -- the free banner reads Lookup/Free.lua's door, which the stub doesn't load: a stand-in for the call
-					if not door then Polestar.Free = { PickLabel = function(rule) return rule end, NextPick = function(rule) return rule end } end
 					GF.LayoutBanner(width, true, c[1], c[2])
-					Polestar.Free = door
 					local a, b = rect(banner.Jump), rect(banner.Later)
 					emit({ mode = mode, width = width, case = i, later = banner.Later:IsShown(),
 						hit = a.l < b.r and b.l < a.r and a.b < b.t and b.b < a.t })
 				end
 			end
 		end`);
-	// The free banner carries no links since the Free mode page (it says what Free mode is, once); the wear banner has its second.
-	assert.ok(rows.length >= 24 && rows.every((r) => r.later === (r.case === 3)), 'the wear case shows the second link, the free cases none');
+	assert.ok(rows.length >= 24 && rows.every((r) => r.later), 'every case shows the second link');
 	const hit = rows.filter((r) => r.hit);
 	assert.deepEqual(hit, [], `links overlap: ${JSON.stringify(hit)}`);
 });
