@@ -9,8 +9,8 @@ return {
 	-- Step 1: Learn Mining
 	-- {skill:186} Mining
 	["Learn {skill:186}"] = "Aprenda {skill:186}",
-	-- {item:247840} Mining for Dummies
-	["No character level needed. On Zephras Isle, {item:247840} from Harvesting Windstones teaches it too."] = "",
+	-- {zone:2521} Zephras Isle · {item:247840} Mining for Dummies
+	["No character level needed. On {zone:2521}, {item:247840} from Harvesting Windstones teaches it too."] = "",
 
 	-- Step 2: Buy a Mining Pick
 	-- {item:2901} Mining Pick
