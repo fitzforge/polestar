@@ -211,8 +211,9 @@ function renderRoute(ctx, prof, route) {
 	};
 	const CATCH_SECONDS = 15;
 	const LURE_SECONDS = 600;
-	// Artisan Fishing: the fishing trainer's quest, Nat Pagle's quest, his four fish (each at its fishing
-	// location, fishing.js), the hand-in.
+	// Artisan Fishing: the fishing trainer's errand to Nat Pagle when the data makes it his quest's prerequisite,
+	// Nat Pagle's quest, his four fish (each at its fishing location, fishing.js), the hand-in. With no prerequisite
+	// in the data (Forever: he offers it from level 35, players' recordings) the route goes straight to him.
 	const pagleSteps = (e) => {
 		const pagle = ctx.data.quest(6607);
 		const firsts = { Alliance: 6609, Horde: 6608 };
@@ -221,13 +222,14 @@ function renderRoute(ctx, prof, route) {
 			const map = Object.keys(n.spawns || {})[0];
 			return `${n.name}, ${zoneName(ctx, Number(map))}`;
 		};
-		for (const side of FACTIONS) {
+		const pre = new Set([...(pagle.pre || []), ...(pagle.preAny || []), ...(pagle.preAll || [])].map(Number));
+		const errand = FACTIONS.filter((side) => pre.has(firsts[side]));
+		for (const side of errand) {
 			const q = ctx.data.quest(firsts[side]);
-			if (!(pagle.pre || []).includes(q.id)) errs.push(`quest ${q.id} is no step before Nat Pagle's in the data`);
 			step('quest', `Accept ${q.title} · ${placeOf(q.start.npc[0])}`, 'The fishing trainer sends you to Nat Pagle, who teaches Artisan.', [`  only ${side}`, `  accept ${q.id}`]);
 		}
-		for (const side of FACTIONS) step('quest', `Hand in ${ctx.data.quest(firsts[side]).title} · Nat Pagle, island off Dustwallow Marsh`, 'His island lies off the east coast, south of Theramore.', [`  only ${side}`, `  turnin ${firsts[side]}`]);
-		step('quest', `Accept ${pagle.title} · Nat Pagle`, 'Four fish, each from its own water; about one catch in five brings it up there.', [`  accept 6607`]);
+		for (const side of errand) step('quest', `Hand in ${ctx.data.quest(firsts[side]).title} · Nat Pagle, island off Dustwallow Marsh`, 'His island lies off the east coast, south of Theramore.', [`  only ${side}`, `  turnin ${firsts[side]}`]);
+		step('quest', `Accept ${pagle.title} · Nat Pagle, island off Dustwallow Marsh`, errand.length ? 'Four fish, each from its own water; about one catch in five brings it up there.' : 'His island lies off the east coast, south of Theramore. Four fish, each from its own water.', [`  accept 6607`]);
 		for (const f of F.PAGLE_FISH) {
 			const item = itemName(f.item);
 			const w = (e.where || {})[f.item] || {};
