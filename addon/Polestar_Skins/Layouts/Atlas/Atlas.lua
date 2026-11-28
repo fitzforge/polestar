@@ -1907,14 +1907,19 @@ on("guidePlace", function(name, part, width, height)
 		local style = journeyStyle()
 		journeyFrames[part] = true
 		journeyRowsLook(style == "rail", part)
-		-- Inside and on the rail: Polestar stacks it under the step.
-		if style == "inside" or style == "rail" then return nil end
+		-- Inside and on the rail: Polestar stacks it under the step. Clear any
+		-- folded-card header left by "folded" before returning control.
+		if style == "inside" or style == "rail" then
+			foldedHead(false, part)
+			return nil
+		end
 		-- In the foot: the chips stand for it (layoutBottom); the panel waits hidden.
 		if style == "foot" then
 			part:Hide()
 			slots.journey, slots.journeyFoot = part, true
 			return true
 		end
+		part:Show()
 		part:SetHeight(height)
 		slots.journey = part
 		return true
