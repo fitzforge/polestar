@@ -1652,6 +1652,7 @@ L["Targets the first name in the list that is close. Click a name to target that
 L["Dragging the Polestar mark in combat places the buttons after the fight."] = "在戰鬥中拖曳 Polestar 標記時，按鈕會在戰鬥結束後才放置。"
 L["Press to equip"] = "按下以裝備"
 L["Press to equip it."] = "按下以裝備它。"
+-- L["Click to disenchant it."] = ""
 
 -- QoL/XP.lua
 L["Level %d"] = "等級 %d"
@@ -5910,6 +5911,14 @@ L["Near %s, %s, is picked clean for now"] = "%2$s，%1$s附近的草藥暫時採
 L["Near %s, %s, is hunted out for now"] = "%2$s，%1$s附近的野獸暫時獵完了"
 L["Near %s, %s, is mined out for now"] = "%2$s，%1$s附近的礦脈暫時採完了"
 L["Try near %s, %s, next"] = "接下來試試%2$s，%1$s附近"
+-- L["Disenchant greens you have"] = ""
+-- L["Buy cheap greens at the Auction House"] = ""
+-- L["%d in your bags"] = ""
+-- L["None in your bags"] = ""
+-- L["Your item button and step key disenchant the first one."] = ""
+-- L["Guide me leads the arrow to the nearest auctioneer."] = ""
+-- L["Click to skip the step."] = ""
+-- L["Next: your item button or step key"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "%2$s，%1$s附近"
