@@ -3281,9 +3281,10 @@ GF.Part(function(GF)
 		end
 		-- With the regions standing for every goal, the step's header goes too; a step none of whose goals a region
 		-- stands for keeps it (every goal left out for this character: its title, never an empty card). A gathering
-		-- step's action row says its title (GF.PaintGatherRow): the header would say it again over a note left beside it.
-		local sm, am = GF.RegionModel("stretch"), GF.RegionModel("areas")
-		local titled = (sm and sm.skill and sm.title) or (am and am.title)
+		-- step's action row says its title (GF.PaintGatherRow; an Enchanting guide's disenchanting step's head row too):
+		-- the header would say it again over a note left beside it.
+		local sm, am, dm = GF.RegionModel("stretch"), GF.RegionModel("areas"), GF.RegionModel("disenchant")
+		local titled = (sm and sm.skill and sm.title) or (am and am.title) or (dm and dm.title)
 		if (n == 0 and GF.RegionsActive() and GF.RegionsCoverAny()) or titled then person:Hide() end
 		-- A profession guide's step that is one action out in the open (no one to talk to) with one row: the header and
 		-- the row said it twice ("Go to a forge" over "Go to Forge", "Turn on Find Minerals" over "Cast Find Minerals",
