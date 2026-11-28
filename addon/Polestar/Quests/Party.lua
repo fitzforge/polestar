@@ -403,7 +403,7 @@ function Party.StepAt(g, key)
 end
 
 -- A guide id's name: its last part, without a converter's "-<8 hex>" tail
--- ("rxp-local/24-27-duskwood-redridge-e1e97a06" -> "24-27-duskwood-redridge").
+-- ("pack/24-27-duskwood-redridge-e1e97a06" -> "24-27-duskwood-redridge").
 local function idName(id)
 	local name = type(id) == "string" and id:match("([^/]+)$") or nil
 	return name and (name:match("^(.-)%-%x%x%x%x%x%x%x%x$") or name) or nil
