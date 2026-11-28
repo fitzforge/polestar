@@ -89,6 +89,7 @@ return {
 	-- Step 14: Bring your writ to "Sea Wolf" MacKinley · Booty Bay inn, top floor
 	-- {area:35} Booty Bay
 	["Bring your writ to \"Sea Wolf\" MacKinley · {area:35} inn, top floor"] = "",
+	["No quest mark: right-click them. MacKinley is on the top floor of the inn."] = "",
 	-- {item:3485} Green Iron Gauntlets
 	["{item:3485}, 75 reputation"] = "{item:3485}, 75 de reputación",
 

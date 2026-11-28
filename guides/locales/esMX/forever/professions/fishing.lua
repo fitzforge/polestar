@@ -38,124 +38,124 @@ return {
 	["Every catch gives a point."] = "",
 	["Cast, then right-click the bobber when it splashes."] = "",
 
-	-- Step 7: Reach level 10
+	-- Step 8: Reach level 10
 	["Reach level 10"] = "",
 	-- {skill:356} Fishing
 	["Journeyman {skill:356} needs level 10."] = "",
 
-	-- Step 8: Train Journeyman Fishing
+	-- Step 9: Train Journeyman Fishing
 	-- {skill:356} Fishing
 	["Train Journeyman {skill:356}"] = "",
 	-- {skill:356} Fishing
 	["Needs {skill:356} skill 50 and level 10."] = "",
 
-	-- Step 9: Fish in a capital or a nearby lake until 150
+	-- Step 10: Fish in a capital or a nearby lake until 150
 	["Fish in a capital or a nearby lake until 150"] = "",
 	-- {item:6530} Nightcrawlers
 	["{item:6530} on the pole help when fish get away."] = "",
 
-	-- Step 10: Reach level 20
+	-- Step 11: Reach level 20
 	["Reach level 20"] = "",
 	-- {skill:356} Fishing
 	["Expert {skill:356} needs level 20."] = "",
 
-	-- Step 11: Buy Expert Fishing - The Bass and You · Old Man Heming, Booty Bay
+	-- Step 12: Buy Expert Fishing - The Bass and You · Old Man Heming, Booty Bay
 	-- {item:16083} Expert Fishing - The Bass and You · {npc:2626} Old Man Heming · {area:35} Booty Bay
 	["Buy {item:16083} · {npc:2626}, {area:35}"] = "",
 	["Sold there only, or at the Auction House."] = "",
 
-	-- Step 12: Read Expert Fishing - The Bass and You
+	-- Step 13: Read Expert Fishing - The Bass and You
 	-- {item:16083} Expert Fishing - The Bass and You
 	-- was: ["Buy and read {item:16083} (Expert {skill:356})"] = "Compra y lee {item:16083} (Experto de {skill:356})"
 	["Read {item:16083}"] = "",
 	-- {skill:356} Fishing
 	["It teaches Expert {skill:356}: needs {skill:356} skill 125 and level 20."] = "",
 
-	-- Step 13: Buy 11 Bright Baubles
+	-- Step 14: Buy 11 Bright Baubles
 	-- {item:6532} Bright Baubles
 	["Buy 11 {item:6532}"] = "",
 	["For the water that loses fish below 225: ten minutes each, about 11 to 225."] = "",
 
-	-- Step 14: Fish in the mid-level waters until 225
+	-- Step 15: Fish in the mid-level waters until 225
 	["Fish in the mid-level waters until 225"] = "",
 	-- {npc:12919} Nat Pagle · {zone:1445} Dustwallow Marsh
 	["{npc:12919}, who teaches Artisan, fishes in {zone:1445}."] = "",
 
-	-- Step 15: Reach level 35
+	-- Step 16: Reach level 35
 	["Reach level 35"] = "",
 	-- {npc:12919} Nat Pagle
 	["{npc:12919}'s quests need level 35."] = "",
 
-	-- Step 16: Accept I Got Nothin' Left! · Grimnur Stonebrand, Ironforge
+	-- Step 17: Accept I Got Nothin' Left! · Grimnur Stonebrand, Ironforge
 	-- {quest:6609} I Got Nothin' Left! · {npc:5161} Grimnur Stonebrand · {zone:1455} Ironforge
 	["Accept {quest:6609} · {npc:5161}, {zone:1455}"] = "",
 	-- {npc:12919} Nat Pagle
 	["The fishing trainer sends you to {npc:12919}, who teaches Artisan."] = "",
 
-	-- Step 17: Accept You Too Good. · Lumak, Orgrimmar
+	-- Step 18: Accept You Too Good. · Lumak, Orgrimmar
 	-- {quest:6608} You Too Good. · {npc:3332} Lumak · {zone:1454} Orgrimmar
 	["Accept {quest:6608} · {npc:3332}, {zone:1454}"] = "",
 
-	-- Step 18: Hand in I Got Nothin' Left! · Nat Pagle, island off Dustwallow Marsh
+	-- Step 19: Hand in I Got Nothin' Left! · Nat Pagle, island off Dustwallow Marsh
 	-- {quest:6609} I Got Nothin' Left! · {npc:12919} Nat Pagle · {zone:1445} Dustwallow Marsh
 	["Hand in {quest:6609} · {npc:12919}, island off {zone:1445}"] = "",
 	["His island lies off the east coast, south of Theramore."] = "",
 
-	-- Step 19: Hand in You Too Good. · Nat Pagle, island off Dustwallow Marsh
+	-- Step 20: Hand in You Too Good. · Nat Pagle, island off Dustwallow Marsh
 	-- {quest:6608} You Too Good. · {npc:12919} Nat Pagle · {zone:1445} Dustwallow Marsh
 	["Hand in {quest:6608} · {npc:12919}, island off {zone:1445}"] = "",
 
-	-- Step 20: Accept Nat Pagle, Angler Extreme · Nat Pagle
+	-- Step 21: Accept Nat Pagle, Angler Extreme · Nat Pagle
 	-- {quest:6607} Nat Pagle, Angler Extreme · {npc:12919} Nat Pagle
 	["Accept {quest:6607} · {npc:12919}"] = "",
 	["Four fish, each from its own water; about one catch in five brings it up there."] = "",
 
-	-- Step 21: Catch a Sar'theris Striker · Desolace's northern coast, by the tower
+	-- Step 22: Catch a Sar'theris Striker · Desolace's northern coast, by the tower
 	-- {item:16968} Sar'theris Striker · {zone:1443} Desolace
 	["Catch a {item:16968} · {zone:1443}'s northern coast, by the tower"] = "",
 	["It bites nowhere else."] = "",
 
-	-- Step 22: Catch a Sar'theris Striker · Desolace coast by Shadowprey Village
+	-- Step 23: Catch a Sar'theris Striker · Desolace coast by Shadowprey Village
 	-- {item:16968} Sar'theris Striker · {zone:1443} Desolace · {area:2408} Shadowprey Village
 	["Catch a {item:16968} · {zone:1443} coast by {area:2408}"] = "",
 
-	-- Step 23: Buy 2 Bright Baubles
+	-- Step 24: Buy 2 Bright Baubles
 	-- {item:6532} Bright Baubles
 	["Buy 2 {item:6532}"] = "",
 	-- {zone:1444} Feralas
 	["Fish get away in {zone:1444} below skill 300; a lure adds 75 for ten minutes."] = "",
 
-	-- Step 24: Catch a Feralas Ahi · Verdantis River, west of the road bridge
+	-- Step 25: Catch a Feralas Ahi · Verdantis River, west of the road bridge
 	-- {item:16967} Feralas Ahi · {area:2521} Verdantis River
 	["Catch a {item:16967} · {area:2521}, west of the road bridge"] = "",
 
-	-- Step 25: Catch a Savage Coast Blue Sailfin · Savage Coast, Stranglethorn Vale
+	-- Step 26: Catch a Savage Coast Blue Sailfin · Savage Coast, Stranglethorn Vale
 	-- {item:16969} Savage Coast Blue Sailfin · {area:301} Savage Coast · {zone:1434} Stranglethorn Vale
 	["Catch a {item:16969} · {area:301}, {zone:1434}"] = "",
 	-- {item:8364} Mithril Head Trout
 	["Only {item:8364} and Catfish biting means another spot."] = "",
 
-	-- Step 27: Catch a Misty Reed Mahi Mahi · Misty Reed Strand, Swamp of Sorrows
+	-- Step 28: Catch a Misty Reed Mahi Mahi · Misty Reed Strand, Swamp of Sorrows
 	-- {item:16970} Misty Reed Mahi Mahi · {area:300} Misty Reed Strand · {zone:1435} Swamp of Sorrows
 	["Catch a {item:16970} · {area:300}, {zone:1435}"] = "",
 	["The small islands stand clear of the murlocs."] = "",
 
-	-- Step 28: Hand in Nat Pagle, Angler Extreme
+	-- Step 29: Hand in Nat Pagle, Angler Extreme
 	-- {quest:6607} Nat Pagle, Angler Extreme
 	["Hand in {quest:6607}"] = "",
 
-	-- Step 29: Train Artisan Fishing
+	-- Step 30: Train Artisan Fishing
 	-- {skill:356} Fishing
 	["Train Artisan {skill:356}"] = "",
 	-- {npc:12919} Nat Pagle · {skill:356} Fishing
 	["{npc:12919} teaches it once his quest is done: needs {skill:356} skill 225 and level 35."] = "",
 
-	-- Step 30: Buy 16 Bright Baubles
+	-- Step 31: Buy 16 Bright Baubles
 	-- {item:6532} Bright Baubles
 	["Buy 16 {item:6532}"] = "",
 	["For the water that loses fish below 300: ten minutes each, about 16 to 300."] = "",
 
-	-- Step 31: Fish in the high-level waters until 300
+	-- Step 32: Fish in the high-level waters until 300
 	["Fish in the high-level waters until 300"] = "",
 	["Fish get away here without a lure."] = "",
 
