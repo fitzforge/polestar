@@ -81,7 +81,11 @@ if ns.QuestieTurnIns then
 		{ kind = "toggle", key = "routePlan.questie", label = L["Show planned turn-ins in Questie"],
 			help = L["Completed quests in Questie's tracker show their Polestar turn-in step. Earlier, skipped and unplanned hand-ins are flagged."],
 			needs = function() return ns.Compat.AddOnPresent("Questie") end },
-		-- At home under Questing > Quests > Quest tooltips; here a link to it.
-		ns.Widgets.Ref("toggle", "qol.questTooltipsQuestie", { needs = function() return ns.Compat.AddOnPresent("Questie") end }),
+		-- Questing > Quests > Quest tooltips links here (that tab holds 22 settings at most).
+		{ kind = "toggle", key = "qol.questTooltipsQuestie", label = L["Replace Questie's quest lines"],
+			disabled = function() return not ns.Get("qol.questDB") or not ns.Get("qol.questTooltips") end,
+			search = "questie, duplicate, twice, double, hide questie",
+			needs = function() return ns.Compat.AddOnPresent("Questie") end,
+			help = L["On mobs, items and objects, leave out Questie's lines for the quests these tooltips name, so each quest shows once. Questie's other lines stay, and in a group all of them do: they show your party's progress. Plater's nameplate quest lines come from Questie and leave out the same quests."] },
 	} })
 end
