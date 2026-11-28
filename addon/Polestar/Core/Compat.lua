@@ -973,6 +973,16 @@ function Compat.SpellIcon(spellID)
 	return nil
 end
 
+-- A spell's name in the client's language from its id, or nil when the client does not know it.
+function Compat.SpellName(spellID)
+	if type(spellID) ~= "number" then return nil end
+	local fn = (C_Spell and C_Spell.GetSpellName) or (GetSpellInfo and function(id) return (GetSpellInfo(id)) end)
+	if not fn then return nil end
+	local ok, name = pcall(fn, spellID)
+	if ok and type(name) == "string" and name ~= "" and not isSecret(name) then return name end
+	return nil
+end
+
 -- An item's link ("|cff...|Hitem:...|h[Name]|h|r"), or nil while the item
 -- is not cached (C_Item.GetItemInfo answers only from the cache).
 function Compat.ItemLink(itemID)
@@ -991,6 +1001,16 @@ function Compat.ItemKind(itemID)
 	local ok, id, _, _, _, _, classID, subclassID = pcall(fn, itemID)
 	if not (ok and id) then return nil end
 	return classID, subclassID
+end
+
+-- An item's level (C_Item.GetItemInfo's itemLevel) from its id or link, or
+-- nil while the item is not cached.
+function Compat.ItemLevel(item)
+	local fn = (type(item) == "number" or type(item) == "string") and ((C_Item and C_Item.GetItemInfo) or GetItemInfo)
+	if not fn then return nil end
+	local ok, name, _, _, level = pcall(fn, item)
+	if not (ok and name and type(level) == "number" and not isSecret(level)) then return nil end
+	return level
 end
 
 -- How an item binds (C_Item.GetItemInfo's bindType: 0 not at all, 1 when

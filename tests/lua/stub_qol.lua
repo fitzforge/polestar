@@ -266,8 +266,9 @@ function C_UnitAuras.GetPlayerAuraBySpellID(id) return q.auras[id] end
 ---------------------------------------------------------------------------
 
 -- q.items[id] = { name, quality = 0..5, price (sell, copper), classID, spell, noValue, icon, questID (begins that
--- quest), questItem (an item for a quest) }. A slot's `worn` is what the merchant pays for a damaged item in it
--- (less than its price), as the slot's tooltip says (C_TooltipInfo.GetBagItem's SellPrice line) and a sale pays.
+-- quest), questItem (an item for a quest), level (item level), bind (bindType) }. A slot's `worn` is what the
+-- merchant pays for a damaged item in it (less than its price), as the slot's tooltip says (C_TooltipInfo.GetBagItem's
+-- SellPrice line) and a sale pays; its `bound`: soulbound (ContainerItemInfo.isBound).
 function q.addItem(bag, slot, id, count)
 	q.bags[bag].slots[slot] = { itemID = id, stackCount = count or 1 }
 end
@@ -284,7 +285,7 @@ local function slotInfo(bag, slot)
 	if not s then return nil end
 	local it = q.items[s.itemID] or {}
 	return {
-		itemID = s.itemID, stackCount = s.stackCount, quality = it.quality, isLocked = s.locked or false,
+		itemID = s.itemID, stackCount = s.stackCount, quality = it.quality, isLocked = s.locked or false, isBound = s.bound or false,
 		hasNoValue = it.noValue or false, hyperlink = "|Hitem:" .. s.itemID .. "|h[" .. (it.name or "?") .. "]|h",
 		iconFileID = it.icon or 134400, itemName = it.name or "?",
 	}
@@ -423,7 +424,8 @@ function C_Item.GetItemInfo(item)
 	local id = type(item) == "number" and item or tonumber(tostring(item):match("item:(%d+)"))
 	local it = id and q.items[id]
 	if not it or it.uncached then return nil end
-	return it.name, "|Hitem:" .. id .. "|h[" .. (it.name or "?") .. "]|h", it.quality, 1, it.minLevel or 1, "", "", 1, it.equipLoc or "", 134400, it.price
+	return it.name, "|Hitem:" .. id .. "|h[" .. (it.name or "?") .. "]|h", it.quality, it.level or 1, it.minLevel or 1, "", "", 1, it.equipLoc or "", 134400, it.price,
+		it.classID or 0, it.subclassID or 0, it.bind or 0
 end
 -- Spell names: the client's Drink and Food (spells 430 and 433).
 C_Spell = C_Spell or {}

@@ -8111,6 +8111,38 @@ starter on it (`PostClick`, not mid-drag) marks it used, so the next one
 takes its place; the tooltip adds "You can take the quest this item starts.
 Click to read it."
 
+On an Enchanting guide's disenchanting step ("Disenchant green items until
+20", QoL/DisenchantBag): with no step item, the button takes the first green
+item in the bags while the step's way is Disenchant greens you have, before a
+quest starter. It is a macro, `/cast Disenchant` then `/use <bag> <slot>`
+(Disenchant's name in the client's language): the client's `/use` with a bag
+and slot runs `C_Container.UseContainerItem`, which puts a spell waiting for
+an item on that slot, as SecureActionButtonTemplate's own `target-bag` /
+`target-slot` do after a spell. The icon is the item's; the tooltip is the bag
+slot's with "Click to disenchant it.". The attributes change through
+`QoL.Secure` like the item's; a loot or bag change picks again
+(BAG_UPDATE_DELAYED, DISENCHANT_BAG_CHANGED), and the button's and the step
+key's PreClick, out of combat only, check the slot still holds the item
+(`DisenchantBag.Holds`) and take the next one otherwise. The step key casts the
+same macro after the step's goals and the quest item.
+
+```lua
+DisenchantBag.Scan() -> { { bag, slot, item, link, name, icon, quality, level }, ... }  -- greens first, then item level
+DisenchantBag.Eligible(bag, slot, rank) -> entry | nil, why   -- "quality" | "kind" | "level" | "quest" | "skill" |
+                                                              -- "upgrade" | "better" | "pending"
+DisenchantBag.Step(guide, s) -> { skill, auction, skip } | nil  -- `skill <Enchanting> N "<words>" either` + either tasks
+DisenchantBag.Way(guideId, count) / SetWay(guideId, way)       -- "disenchant" | "auction" | "skip"; per character
+DisenchantBag.Offer(view) -> entry | nil                       -- what the item button and the step key cast on
+DisenchantBag.Macro(entry), DisenchantBag.Holds(entry)
+```
+
+An item counts when it is in the bags (worn slots are never read), uncommon
+or better, a weapon or armour, item level 5 or more, not a quest's and not
+bound to a quest, within the Enchanting skill (Classic's per-item
+requirement), and not rated an upgrade by the gear advice (`Gear.IsUpgrade`,
+`Gear.FillsEmptySlot`); a soulbound one also not when it is better than what
+is worn at all.
+
 ### Dungeon quests only — QoL/InstanceTrack
 
 ```lua
@@ -9651,14 +9683,14 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
 
   ```lua
   GF.REGIONS = {
-    profession = { "meter", "stretch", "get", "areas", "step", "shopping" },
+    profession = { "meter", "stretch", "get", "areas", "disenchant", "step", "shopping" },
     reputation = { "meter", "turnin", "step", "more" },
     dungeon    = { "brief", "ready", "step", "pickups", "entrance" },   -- outside its instance
     -- "step": the card's own header and goal rows there, the leveling view's (GF.LayoutRegionsAfter
     -- lays the regions after it out under the goals area and the step's tip). A profession guide's
-    -- train, learn, buy and go-to steps read there; its craft, get and gathering-area skill steps are goal
-    -- rows of the "stretch", "get" and "areas" regions (GF.NewGoalRow, GF.PaintGoalRow), which cover the
-    -- step's goals
+    -- train, learn, buy and go-to steps read there; its craft, get, gathering-area skill and disenchanting
+    -- steps are goal rows of the "stretch", "get", "areas" and "disenchant" regions (GF.NewGoalRow,
+    -- GF.PaintGoalRow), which cover the step's goals
   }
   GF.RegionOverride(view, kind) -> { id, ... } | nil   -- a part taking the card for any kind
                                                       -- (the docked dungeon tracker: { "tracker" })
@@ -9693,6 +9725,10 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
                --   { i, name, count, levels, safeFrom, minutes, here, best, current }, safeFrom, out = { name, next, i },
                --   what (the item, for "Safe Copper Ore area from level 6"), step, goalIndex }
   areas    = { goal (the skill goal's view), step, goalIndex, verb, areas }   -- a skill step that gathers in areas
+  disenchant = { goal (the skill goal's view), step, goalIndex, skill, level, count, items = { bag entry, ... } (up to 3),
+               more, current = "disenchant"|"auction"|"skip"|nil, ways = { { way, goalIndex, text, note, current } } }
+               -- an Enchanting guide's disenchanting step (QoL/DisenchantBag.lua): Disenchant greens you have, the
+               --   Auction House's task, the way out's task; the first way taken while the bags hold a green item
   shopping = { rows = { { item, name, quality, have, need, toGet, way = "gather"|"buy"|"vendor" } }, met,
                buy = { { item, name, count } } }
   turnin   = { quest, title, repeatable, items = { { item, count } }, rep, npc, map, ready }

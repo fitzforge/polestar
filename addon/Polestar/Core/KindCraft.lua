@@ -513,6 +513,43 @@ M.areas = function(view, kind)
 	return nil
 end
 
+-- An Enchanting guide's disenchanting step ("Disenchant green items until 20": QoL/DisenchantBag.lua,
+-- DisenchantBag.Step): its skill goal's row and its ways, each a choice: Disenchant greens you have (how many the
+-- bags hold and the first few of them: icon and name, then how many more), Buy cheap greens at the Auction House,
+-- Skip (the way out, its task). `current` the way taken (DisenchantBag.Way: the player's pick, else disenchanting
+-- while the bags hold a green item; none picked without one). nil for any other step and once the skill goal is done.
+-- -> { goal (the skill goal's view), step, goalIndex, count, items = { entry, ... } (up to DisenchantBag.LIST),
+--      more, ways = { { way = "disenchant" | "auction" | "skip", goalIndex, text, note, current } }, current, covers }
+M.disenchant = function(view, kind)
+	if kind ~= "profession" then return nil end
+	local DB = ns.DisenchantBag
+	local G = access().guide()
+	local st = DB and view and G and DB.Step(G, view.index)
+	if not st then return nil end
+	local gv = view.goals and view.goals[st.skill]
+	if not (gv and (gv.status == "active" or gv.status == "pending")) then return nil end
+	local step = G.steps[view.index]
+	local bagItems = DB.Scan()
+	local count = #bagItems
+	local items = {}
+	for i = 1, min(count, DB.LIST) do items[i] = bagItems[i] end
+	local current = DB.Way(G.id, count)
+	local ways, covers = {}, { st.skill }
+	local function way(name, gi)
+		if not gi then return end
+		local goal = step.goals[gi]
+		ways[#ways + 1] = { way = name, goalIndex = gi, text = goal.text, note = goal.note, current = current == name }
+		if gi ~= st.skill then covers[#covers + 1] = gi end
+	end
+	way("disenchant", st.skill)
+	way("auction", st.auction)
+	way("skip", st.skip)
+	local sg = step.goals[st.skill]
+	return { goal = gv, step = view.index, goalIndex = st.skill, skill = KC.SkillName(sg.skillLine) or sg.skill, level = sg.level,
+		count = count, items = items, more = count - #items,
+		ways = ways, current = current, covers = covers }
+end
+
 -- The shopping list: the materials of the section (the bracket) the step is in, each with what the character holds
 -- (bags, bank, mail) of what the section's goals ask, and the way the guide takes for it ("gather" | "buy" |
 -- "vendor"); `buy`: the items set to Buy still to get, for "Buy the whole list".

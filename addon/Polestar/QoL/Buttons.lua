@@ -10,7 +10,16 @@
 --     item of a quest in the current step; else a usable quest item in the
 --     bags that one of the step's open quests handed over when taken
 --     (Polestar.QuestDB; none without it), never one left from another quest.
---     Never during a flight.
+--     Never during a flight. Else, on an Enchanting guide's disenchanting
+--     step while its way is Disenchant greens you have, the first green item
+--     in the bags (QoL/DisenchantBag.lua, DisenchantBag.Offer): a macro,
+--     /cast Disenchant then /use <bag> <slot> (the client's /use runs
+--     C_Container.UseContainerItem, which puts the spell waiting for an item
+--     on that slot, as SecureActionButtonTemplate's own target-bag and
+--     target-slot do), with the item's icon. Picked again after each loot or
+--     bag change (the attributes out of combat, as every secure change here);
+--     its PreClick, out of combat, checks the slot still holds the item and
+--     takes the next one otherwise (Buttons.CheckDisenchant).
 --   Hearthstone: while the current step has an open `hearth` goal, never
 --     during a flight.
 --   Target: /targetexact for the current step's kill targets (every creature
@@ -65,7 +74,8 @@
 --   Step key: no button on screen, only a binding: the first open goal it can
 --     act on, in guide order (a use goal's item, a hearth goal's Hearthstone,
 --     a kill or collect's mobs, an NPC goal's NPC by name), else the quest
---     item. While it targets, or has nothing else to do, the mobs of the
+--     item, else the quest item button's disenchant (the same macro and
+--     check). While it targets, or has nothing else to do, the mobs of the
 --     While you're here rows follow the step's own names, nearest row first
 --     (behavior.whileHereStepKey, #1316); on an NPC goal they follow the NPC,
 --     or go before it while the player is farther than the While you're
@@ -1058,7 +1068,7 @@ local function newButton(name, kind, onEnter)
 	b:RegisterForClicks("AnyUp", "AnyDown")
 	b:RegisterForDrag("LeftButton")
 	-- A /reload in combat creates the buttons under lockdown.
-	QoL.Secure("init:" .. name, function() if not b.itemID and not b.applied then b:Hide() end end)
+	QoL.Secure("init:" .. name, function() if not b.itemID and not b.psDisenchant and not b.applied then b:Hide() end end)
 	buildFace(b, kind)
 	paintFace(b)
 	local T = Theme()
@@ -1077,7 +1087,10 @@ end
 
 local function paintItem(b)
 	local id = b.itemID
-	if not id then return end
+	if not id then
+		if b.psDisenchant then Buttons.PaintDisenchant(b) end
+		return
+	end
 	b.Icon:SetTexture(Client.ItemIcon(id) or media("icon-use"))
 	local n = Client.ItemCount(id)
 	b.Count:SetText(n > 1 and tostring(n) or "")
@@ -1085,6 +1098,32 @@ local function paintItem(b)
 	if duration and duration > 0 then b.Cooldown:SetCooldown(start, duration) else b.Cooldown:Clear() end
 	b.Icon:SetDesaturated(n == 0 or not Client.ItemUsable(id))
 	if b.psGlowOn then paintGlow(b) end
+end
+
+-- The quest item button holding a disenchant (QoL/DisenchantBag.lua): the item's icon, no count.
+function Buttons.PaintDisenchant(b)
+	local e = b.psDisenchant
+	if not e then return end
+	b.Icon:SetTexture(e.icon or Client.ItemIcon(e.item) or media("icon-use"))
+	b.Icon:SetVertexColor(1, 1, 1, 1)
+	b.Icon:SetDesaturated(false)
+	b.Count:SetText("")
+	b.Cooldown:Clear()
+end
+
+-- PreClick of the quest item button and the step key, out of combat: a disenchant whose slot no longer holds its
+-- item (moved, put on, sold since the last pick) takes the next one, or none, before the secure click reads the
+-- macro. In combat the attributes stay as they are.
+function Buttons.CheckDisenchant(b)
+	local e, DB = b.psDisenchant, QoL.DisenchantBag
+	if not (e and DB) or QoL.InLockdown() or DB.Holds(e) then return end
+	DB.Invalidate()
+	local fresh = DB.Offer((QoL.CurrentStep()))
+	b.psDisenchant = fresh
+	if b.wantDE then b.wantDE = fresh end
+	b:SetAttribute("type", fresh and "macro" or nil)
+	b:SetAttribute("macrotext", fresh and DB.Macro(fresh) or nil)
+	if fresh and b.psKind == "item" then Buttons.PaintDisenchant(b) end
 end
 
 -- Range tint: red out of range, white otherwise; and with buttons.glow, the
@@ -1116,6 +1155,11 @@ end
 
 local function itemTooltip(b, tip)
 	if b.itemID and tip.SetItemByID then tip:SetItemByID(b.itemID) end
+	local de = not b.itemID and b.psDisenchant
+	if de then
+		if tip.SetBagItem then tip:SetBagItem(de.bag, de.slot) else tip:AddLine(tostring(de.name), 1, 1, 1) end
+		tip:AddLine(L["Click to disenchant it."], 1, 1, 1, true)
+	end
 	if b.itemID and b.itemID == b.glowID then tip:AddLine(L["You can take the quest this item starts. Click to read it."], 1, 1, 1, true) end
 	tip:AddLine(ns.Get("ui.lockHud") and L["Shift-drag to move."] or L["Drag to move."], 0.6, 0.6, 0.6)
 end
@@ -1167,18 +1211,21 @@ local function paintGlow(b)
 	end
 end
 
--- Apply the wanted item (secure) and repaint. glowID: the item glows while
--- the button holds it (a quest starter from the bags).
-local function applyItem(b, itemID, glowID)
+-- Apply the wanted item, or a disenchant (`de`: a bag entry, QoL/DisenchantBag.lua, cast by a macro), secure, and
+-- repaint. glowID: the item glows while the button holds it (a quest starter from the bags).
+local function applyItem(b, itemID, glowID, de)
 	b.wantID = itemID
+	b.wantDE = not itemID and de or nil
 	b.glowID = glowID
 	QoL.Secure("item:" .. b:GetName(), function()
-		local id = b.wantID
-		b:SetAttribute("type", id and "item" or nil)
+		local id, want = b.wantID, b.wantDE
+		local text = want and QoL.DisenchantBag.Macro(want) or nil
+		b:SetAttribute("type", id and "item" or text and "macro" or nil)
 		b:SetAttribute("item", id and ("item:" .. id) or nil)
-		b.itemID = id
+		b:SetAttribute("macrotext", text)
+		b.itemID, b.psDisenchant = id, want
 		b.tint = nil
-		if id then
+		if id or want then
 			paintItem(b)
 			b:Show()
 		else
@@ -1186,7 +1233,7 @@ local function applyItem(b, itemID, glowID)
 		end
 		paintGlow(b)
 	end)
-	if b.itemID then paintItem(b) end
+	if b.itemID or b.psDisenchant then paintItem(b) end
 	paintGlow(b)
 end
 
@@ -3400,7 +3447,8 @@ end
 
 -- What the step key does now. view, raw: QoL.CurrentStep()'s, when the
 -- caller has them. -> "item", itemID | "target", names (reused list), the
--- one NPC's name among them or nil | "npc", name | nil. The route's own goals come first, in guide order, then
+-- one NPC's name among them or nil | "npc", name | "disenchant", the bag entry (QoL/DisenchantBag.lua) | nil.
+-- The route's own goals come first, in guide order, then
 -- the optional ones, so an optional accept never takes the key.
 local function stepGoal(view, raw, goals, optional)
 	for g = 1, #goals do
@@ -3440,6 +3488,12 @@ function Buttons.StepAction(view, raw)
 	if not kind and not onTaxi() then
 		local item = Buttons.ChooseQuestItem(view, raw)
 		if item then kind, value = "item", item end
+	end
+	-- An Enchanting guide's disenchanting step: the first green item in the bags.
+	if not kind then
+		local DB = QoL.DisenchantBag
+		local de = DB and DB.Offer(view)
+		if de then kind, value = "disenchant", de end
 	end
 	-- Targeting, or with nothing else to do: the While you're here rows' mobs
 	-- after the step's own names (#1316; Buttons.HereNames, the target
@@ -3491,7 +3545,7 @@ end
 
 local function applyStep(b)
 	QoL.Secure("step", function()
-		local text, item
+		local text, item, de
 		if step.kind == "target" then
 			-- A fallback of the other kind takes its own kind's mark (#2152); both kinds are pinged.
 			text = Buttons.MarkedMacro(step.list, step.cycle, stepKind, Buttons.QuestPingLine())
@@ -3501,12 +3555,16 @@ local function applyStep(b)
 			Buttons.SetPress(b, { step.value }, "npc", text, true)
 		elseif step.kind == "item" then
 			item = "item:" .. step.value
+		elseif step.kind == "disenchant" then
+			de = step.value
+			text = QoL.DisenchantBag.Macro(de)
 		end
 		if step.kind ~= "target" and step.kind ~= "npc" then Buttons.SetPress(b, nil, nil, nil) end
 		b:SetAttribute("type", item and "item" or text and "macro" or nil)
 		b:SetAttribute("item", item)
 		b:SetAttribute("macrotext", text)
 		b.aList, b.aNpc, b.aKind, b.aCycle = step.list, step.npc, step.kind, step.cycle
+		b.psDisenchant = de
 	end)
 end
 
@@ -3629,13 +3687,15 @@ local function refresh()
 	local view, raw = QoL.CurrentStep()
 	farWatch = nil
 	local guideShown = ns.GuideShown()
-	-- The step's item first; with none, a quest starter from the bags, glowing.
-	-- Never on a taxi: the client refuses item spells there (#1583).
+	-- The step's item first; with none, an Enchanting guide's disenchant (DisenchantBag.Offer); then a quest starter
+	-- from the bags, glowing. Never on a taxi: the client refuses item spells there (#1583).
 	local itemOn = QoL.On("itemButton") and guideShown and not onTaxi()
 	local item = itemOn and view and Buttons.ChooseQuestItem(view, raw) or nil
+	local DB = QoL.DisenchantBag
+	local de = itemOn and not item and DB and DB.Offer(view) or nil
 	local QL = QoL.QuestLoot
-	local loot = itemOn and not item and QL and QL.Current() or nil
-	applyItem(itemButton, item or loot, loot)
+	local loot = itemOn and not item and not de and QL and QL.Current() or nil
+	applyItem(itemButton, item or loot, loot, de)
 	applyItem(hearthButton, QoL.On("hearthButton") and guideShown and view and Buttons.WantsHearth(view) and Client.HEARTHSTONE or nil)
 
 	-- The list shows qol.targetRows names; the single button, the step key
@@ -3705,7 +3765,8 @@ local function refresh()
 
 	local kind, value, npc = nil, nil, nil
 	if view then kind, value, npc = Buttons.StepAction(view, raw) end
-	local stepSig = mark .. (kind == "target" and ("target\n" .. tostring(npc) .. "\n" .. concat(value, "\n")) or (tostring(kind) .. "\n" .. tostring(value)))
+	local stepSig = mark .. (kind == "target" and ("target\n" .. tostring(npc) .. "\n" .. concat(value, "\n"))
+		or (tostring(kind) .. "\n" .. (kind == "disenchant" and DB.Macro(value) or tostring(value))))
 	if stepSig ~= step.sig then
 		step.sig, step.kind, step.npc, step.cycle = stepSig, kind, npc, 1
 		local copy = {}
@@ -3754,6 +3815,7 @@ local function create()
 		local id = self.itemID
 		if id and id == self.glowID and QoL.QuestLoot then QoL.QuestLoot.Used(id) end
 	end)
+	itemButton:HookScript("PreClick", Buttons.CheckDisenchant)
 	targetButton = newButton("PolestarTargetButton", "target", targetTooltip)
 	targetButton:HookScript("PostClick", function(self, _, down)
 		if down or self.dragging then return end
@@ -3796,6 +3858,7 @@ local function create()
 	stepButton = CreateFrame("Button", "PolestarStepButton", UIParent, "SecureActionButtonTemplate")
 	stepButton:RegisterForClicks("AnyUp", "AnyDown")
 	QoL.Secure("init:PolestarStepButton", function() stepButton:Hide() end)
+	stepButton:HookScript("PreClick", Buttons.CheckDisenchant)
 	stepButton:HookScript("PostClick", function(self, _, down)
 		if down then return end
 		-- No secure action while it flies: the press takes the marked node.
@@ -3880,6 +3943,8 @@ ns.RegisterEvent("BAG_UPDATE_DELAYED", function()
 	refreshSoon()
 end)
 ns.RegisterEvent("QUEST_LOG_UPDATE", refreshOnLog)
+-- The bags' green items for an Enchanting guide's disenchant (QoL/DisenchantBag.lua), and the way picked.
+ns.On("DISENCHANT_BAG_CHANGED", refreshSoon)
 ns.RegisterEvent("BAG_UPDATE_COOLDOWN", repaintItems)
 -- Who may mark (Buttons.MarkRight) follows the group.
 ns.RegisterEvent("GROUP_ROSTER_UPDATE", refreshSoon)
