@@ -74,6 +74,39 @@ for (const look of ['polestar', 'blizzard']) {
 	};
 }
 
+// The disenchanting step (QoL/DisenchantBag.lua) as the professions route writes it, in the place of the guide's
+// Strange Dust step until the guide carries it: three greens in the bags (Disenchant greens you have taken, the list,
+// the quest item button's Disenchant for the first), and none (no way picked, where greens come from). The gear
+// advice is off so the warrior's empty slots don't keep the greens as upgrades; the item names take the client's
+// quality colours (ITEM_QUALITY_COLORS, which the stub client lacks).
+const DE_STEP = `do
+	local G = Polestar.Guides.Get("forever/professions/enchanting")
+	G.steps[3] = { title = "Disenchant green items until 20", section = G.steps[3].section, note = "Nearly every item gives a point below 20.", goals = {
+		{ t = "skill", skill = "Enchanting", skillLine = 333, level = 20, either = true, text = "Disenchant greens you have", note = "from quests and mobs" },
+		{ t = "task", text = "Buy cheap greens at the Auction House (level 5-15)", either = true, note = "Cheap low-level greens are usually worth it for the dust too." },
+		{ t = "task", text = "Skip: the bracer enchants next get you to 20", either = true } } }
+end
+Polestar.Set("gear.enabled", false)
+ITEM_QUALITY_COLORS = ITEM_QUALITY_COLORS or { [0] = { r = 0.62, g = 0.62, b = 0.62 }, [1] = { r = 1, g = 1, b = 1 },
+	[2] = { r = 0.12, g = 1, b = 0 }, [3] = { r = 0, g = 0.44, b = 0.87 }, [4] = { r = 0.64, g = 0.21, b = 0.93 } }
+studio.learn({ 13262 })`;
+const GREENS = [1913, 3008, 763];
+const DE_SHOTS = {
+	'ench-de-3': ['Enchanting: Disenchant green items until 20 with three greens in the bags: the count, the list, the item button', `${DE_STEP}\n${GREENS.map((id) => `studio.bag(${id})`).join('\n')}\nstudio.bag(2387)`],
+	'ench-de-0': ['Enchanting: Disenchant green items until 20 with no green in the bags: no way picked, where greens come from', `${DE_STEP}\nstudio.bag(2387)`],
+};
+for (const look of ['polestar', 'blizzard']) {
+	for (const [layout, set] of Object.entries(LAYOUTS)) {
+		for (const [step, [title, extra]] of Object.entries(DE_SHOTS)) {
+			shots[`${step}-${look}-${layout}`] = {
+				title: `${title} (${look}, ${layout})`,
+				capture: [...(layout === 'atlas' ? ['PolestarGuideFrame', 'PolestarGuideFrameCards'] : ['PolestarGuideFrame']), 'PolestarQuestItemButton'],
+				lua: `${skins.pick(look, null)}\n${set}\n${OPEN('forever/professions/enchanting', 3, ENCHANTING, 'Enchanting', 4, extra)}`,
+			};
+		}
+	}
+}
+
 module.exports = {
 	title: 'Profession steps: a learn, get and craft step and a disenchant get step, drawn as leveling rows (profession-steps)',
 	character: { race: 'Orc', cls: 'WARRIOR', faction: 'Horde', level: 8, money: 50000 },
@@ -85,7 +118,8 @@ module.exports = {
 	// The client's own spell and item data, so the rows wear the game's icons: the enchants and the Enchanting guide's
 	// materials (Copper Rod, Mote of Magic, Strange Dust, the Runed Copper Rod), the Rough Stone, and the professions' own
 	// spells (Enchanting, Blacksmithing: the icon of the window's Open button without its words).
-	data: { spells: [7411, 2018, 7418, 7420, 7421, 7771, 1230643], items: [2835, 6217, 6218, 10940, 247786] },
+	// Disenchant (its name and icon) and the greens the disenchanting step lists, with a white one it leaves out.
+	data: { spells: [7411, 2018, 7418, 7420, 7421, 7771, 1230643, 13262], items: [2835, 6217, 6218, 10940, 247786, 1913, 3008, 763, 2387] },
 	capture: ['PolestarGuideFrame'],
 	shots,
 };

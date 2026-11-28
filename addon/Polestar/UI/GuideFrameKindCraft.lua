@@ -1063,6 +1063,175 @@ ns.UI.GuideFrame.Part(function(GF)
 	})
 
 	---------------------------------------------------------------------------
+	-- An Enchanting guide's disenchanting step: its skill row and its ways
+	---------------------------------------------------------------------------
+
+	-- KindCraft's `disenchant` (QoL/DisenchantBag.lua): "Raise Enchanting to 20  4/20", "Pick one way:", then a row per
+	-- way, picked like an option (a radio mark): Disenchant greens you have ("3 in your bags", none: "None in your
+	-- bags" with the goal's note on where greens come from), and while it is the way taken, the first few of them
+	-- (the item's icon and name in its quality's colour, the first marked as the one the quest item button and the
+	-- step key disenchant) and "and 2 more"; Buy cheap greens at the Auction House (its note, Guide me: the arrow to
+	-- the nearest auctioneer of the character's side, Nearby.Go); Skip (a click ticks its task: the step is done).
+	-- Compact: the skill row and how many greens the bags hold.
+	local DE_SPELL = 13262
+	local function deWayText(w)
+		if w.text and w.text ~= "" then return w.text end
+		if w.way == "disenchant" then return L["Disenchant greens you have"] end
+		if w.way == "auction" then return L["Buy cheap greens at the Auction House"] end
+		return L["Skip"]
+	end
+	local function deCount(m)
+		return m.count > 0 and format(L["%d in your bags"], m.count) or L["None in your bags"]
+	end
+	local function deSub(w, m)
+		if w.way == "disenchant" then
+			local n = deCount(m)
+			return m.count == 0 and w.note and w.note ~= "" and (n .. DOT .. w.note) or n
+		end
+		return w.note ~= "" and w.note or nil
+	end
+	-- A way picked: Disenchant greens you have and the Auction House are kept (DisenchantBag.SetWay) and the arrow
+	-- leads to the goal; Skip ticks its task too, which ends the step.
+	local function dePick(r)
+		local w, m = r.psWay, r.psDE
+		local DB, id = ns.DisenchantBag, guideId()
+		if not (w and m and DB and id) then return end
+		DB.SetWay(id, w.way)
+		if w.way == "skip" then
+			local e = E()
+			if e and e.ToggleGoal and not (e.GoalDone and e.GoalDone(m.step, w.goalIndex)) then e.ToggleGoal(m.step, w.goalIndex) end
+		elseif GF.Render then
+			GF.Render()
+		end
+	end
+	local function deGuide()
+		local Nearby = ns.Nav and ns.Nav.nearby
+		if Nearby and Nearby.Go then Nearby.Go("auction") end
+	end
+	local function deTip(r)
+		local w, m = r.psWay, r.psDE
+		if not (w and m) then return end
+		local lines = {}
+		local sub = deSub(w, m)
+		if sub then lines[#lines + 1] = { sub, Theme.Color("textDim") } end
+		if w.way == "disenchant" and m.count > 0 then lines[#lines + 1] = { L["Your item button and step key disenchant the first one."], Theme.Accent() } end
+		if w.way == "auction" then lines[#lines + 1] = { L["Guide me leads the arrow to the nearest auctioneer."], Theme.Accent() } end
+		if w.way == "skip" then lines[#lines + 1] = { L["Click to skip the step."], Theme.Accent() } end
+		W.Tooltip(r, tipAnchor(), deWayText(w), lines)
+	end
+	local function deItemTip(r)
+		local e = r.psEntry
+		if e then W.ItemTip(r, e.link or e.item, nil, tipAnchor()) end
+	end
+	local function deWayRow(f, i)
+		local r = f.Ways[i]
+		if r then return r end
+		r = regionRow(f)
+		r:SetScript("OnClick", dePick)
+		r.psTipFn = deTip
+		r.psButton = W.Button(r, L["Guide me"], function() dePick(r); deGuide() end, { height = 22 })
+		r.psPadLabel = L["Guide me"]
+		f.Ways[i] = r
+		return r
+	end
+	local function deItemRow(f, i)
+		local r = f.Items[i]
+		if r then return r end
+		r = regionRow(f)
+		r.psTipFn = deItemTip
+		r:SetScript("OnClick", function(self) local e = self.psEntry; if e then W.ItemClick(e.link or e.item) end end)
+		f.Items[i] = r
+		return r
+	end
+
+	GF.RegisterRegion("disenchant", {
+		build = function(parent)
+			local f = CreateFrame("Frame", nil, parent)
+			f.Goal = regionRow(f)
+			f.Goal:SetScript("OnClick", function() local m = f.psModel; if m then guideTo(m.step, m.goalIndex) end end)
+			f.Ways, f.Items, f.List = {}, {}, {}
+			return f
+		end,
+		model = function(view, kind)
+			local e = E()
+			return e and e.KindModel and e.KindModel("disenchant", view, kind)
+		end,
+		paint = function(f, m, mode)
+			f.psModel = m
+			local list = f.List
+			for i = #list, 1, -1 do list[i] = nil end
+			local compact = mode == "compact"
+			local r = f.Goal
+			-- "Raise Enchanting to 20  4/20": the goal's own words are its way's (Disenchant greens you have).
+			local hg = GF.SkillRowGoal(r, m.goal, C().SpellIcon and C().SpellIcon(DE_SPELL))
+			hg.text = L["Raise"] .. " " .. tostring(m.skill) .. " " .. format(L["to %d"], m.level)
+			GF.PaintGoalRow(r, hg, true)
+			local choices = not compact and #m.ways > 1
+			local sub = compact and deCount(m) or (choices and L["Pick one way:"]) or nil
+			UI.SetCounted(r.Sub, sub or "")
+			r.Sub:SetShown(sub ~= nil)
+			r.psIndent = 0
+			list[1] = r
+			local nw, ni = 0, 0
+			if not compact then
+				for _, w in ipairs(m.ways) do
+					nw = nw + 1
+					local wr = deWayRow(f, nw)
+					local wg = wr.psGoal
+					if type(wg) ~= "table" or wg.psKind ~= "deWay" then wg = { psKind = "deWay" } end
+					wg.t, wg.index, wg.status, wg.text = w.way == "auction" and "buy" or "collect", w.goalIndex, "active", deWayText(w)
+					wg.art = nil
+					GF.PaintGoalRow(wr, wg, false)
+					if choices then radio(wr, w.current) else noRadio(wr) end
+					W.Color(wr.Text, w.current and "text" or "textDim")
+					local ws = deSub(w, m)
+					UI.SetCounted(wr.Sub, ws or "")
+					wr.Sub:SetShown(ws ~= nil)
+					wr.psWay, wr.psDE, wr.psIndent = w, m, 16
+					wr.psButton:SetShown(w.way == "auction")
+					list[#list + 1] = wr
+					-- The greens the bags hold, under their way while it is taken: the first is the one the buttons cast on.
+					if w.way == "disenchant" and w.current then
+						for k, e in ipairs(m.items) do
+							ni = ni + 1
+							local ir = deItemRow(f, ni)
+							local ig = ir.psGoal
+							if type(ig) ~= "table" or ig.psKind ~= "deItem" then ig = { psKind = "deItem" } end
+							ig.t, ig.index, ig.status = "collect", w.goalIndex, "active"
+							ig.text = itemHex(e.item, e.name)
+							ig.art = e.icon or (C().ItemIcon and C().ItemIcon(e.item))
+							GF.PaintGoalRow(ir, ig, false)
+							noRadio(ir)
+							local is = k == 1 and L["Next: your item button or step key"] or nil
+							UI.SetCounted(ir.Sub, is or "")
+							ir.Sub:SetShown(is ~= nil)
+							ir.psEntry, ir.psIndent = e, 32
+							list[#list + 1] = ir
+						end
+						if m.more > 0 then
+							ni = ni + 1
+							local mr = deItemRow(f, ni)
+							local mg = mr.psGoal
+							if type(mg) ~= "table" or mg.psKind ~= "deItem" then mg = { psKind = "deItem" } end
+							mg.t, mg.index, mg.status, mg.art = "collect", w.goalIndex, "active", nil
+							mg.text = format(L["and %d more"], m.more)
+							GF.PaintGoalRow(mr, mg, false)
+							noRadio(mr)
+							W.Color(mr.Text, "textDim")
+							mr.Sub:Hide()
+							mr.psEntry, mr.psIndent = nil, 32
+							list[#list + 1] = mr
+						end
+					end
+				end
+			end
+			for i = nw + 1, #f.Ways do f.Ways[i]:Hide() end
+			for i = ni + 1, #f.Items do f.Items[i]:Hide() end
+		end,
+		layout = function(f, _, width) return layoutList(f, width) end,
+	})
+
+	---------------------------------------------------------------------------
 	-- The shopping list: one folded row
 	---------------------------------------------------------------------------
 
@@ -1418,6 +1587,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		ns.On("MATERIALS_CHANGED", again)
 		ns.On("MATERIALS_PRICES", again)
 		ns.On("KIND_CRAFT_MADE", again)
+		-- The bags' greens and the way picked on a disenchanting step (QoL/DisenchantBag.lua).
+		ns.On("DISENCHANT_BAG_CHANGED", function() if GF.RegionShown("disenchant") then again() end end)
 		-- The areas: their ranking, the arrow's area, the mined-out line (Engine's AREA_CHANGED).
 		ns.On("AREA_CHANGED", function() if GF.RegionShown("get") or GF.RegionShown("areas") then again() end end)
 		-- Open <Profession> (secure) shows or hides only out of combat: once the fight ends.

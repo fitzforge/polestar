@@ -79,7 +79,7 @@ HOOKS.trackerPlace, LAYOUT_HOOKS.trackerPlace = true, true
 -- current, way) and its skill or standing meter (guideMeter(meter, info): info.kind "skill" | "rep", frac, seg,
 -- bar; a paired guide's two skills call it once each, info.pair 1 | 2). A skin or a layout may set them; their parts
 -- are in Theme.GuideParts() (capability "guideParts.kind"). guidePlace is also asked for each region by its id
--- ("meter", "stretch", "get", "areas", "shopping", "turnin", "more", "brief", "ready", "skipped", ...), guideSpace
+-- ("meter", "stretch", "get", "areas", "disenchant", "shopping", "turnin", "more", "brief", "ready", "skipped", ...), guideSpace
 -- for "bossRow".
 HOOKS.guideKindRow, HOOKS.guideMeter = true, true
 LAYOUT_HOOKS.guideKindRow, LAYOUT_HOOKS.guideMeter = true, true
