@@ -444,6 +444,22 @@ function KC.Areas(s, gi, goal)
 		step = s, goalIndex = gi }
 end
 
+-- Whether gather goal `goal` of step `step` needs a gathering profession (or rank) the character lacks and the guide's
+-- earlier steps do not train (Materials.CanGather's "skill"), while the same step can buy the item at the Auction
+-- House. A table field, not a local: the file's main chunk stays clear of Lua 5.1's local limit.
+function KC.NoSkill(G, step, goal)
+	local w = type(goal.gather) == "table" and goal.gather or nil
+	if not (w and (w.skillLine or w.skill)) then return false end
+	local buys = false
+	for _, o in ipairs(step.goals or {}) do
+		if o.t == "auction" and o.item == goal.item then buys = true end
+	end
+	if not buys then return false end
+	Materials.Index(G)
+	local _, why = Materials.CanGather(goal)
+	return why == "skill"
+end
+
 -- A get step: per item of the step's material goals, "Get 42 Rough Stone" with the bags' count, and the ways the
 -- item's goals in the step allow, each a choice: { way = "gather", verb, npc, map, minutes (for the rest at the
 -- chosen spot), rate (an hour there), levels (a disenchant's green items: { min, max } Requires Level), areas (a
@@ -451,7 +467,8 @@ end
 -- { way = "buy", toGet (what the bags, bank and mail still lack), copper } | { way = "vendor", npc, map };
 -- `current` the way the guide takes now (the goal that applies: the player's pick, else the guide's way). The
 -- Auction House is no way for a Self-Found character, nor in a guide that levels one gathering profession (its own
--- material is gathered: GuideKinds.GatheringOnly), whatever the data says; there gathering is always the way.
+-- material is gathered: GuideKinds.GatheringOnly), whatever the data says; there gathering is always the way. A
+-- gather way needing a profession the character lacks is not offered beside the Auction House (KC.NoSkill).
 M.get = function(view, kind)
 	if kind ~= "profession" then return nil end
 	local a = access()
@@ -479,7 +496,12 @@ M.get = function(view, kind)
 				e.have = min(p and p.cur or bags(goal.item), e.need)
 			end
 			local w
-			if goal.t == "collect" then
+			-- A gather way that needs a gathering profession the character lacks (and the guide does not train:
+			-- Materials.CanGather) is not offered while the Auction House can supply it: no "Kill and skin it" for a
+			-- character without Skinning, no "Mine it" without Mining.
+			if goal.t == "collect" and not (selfFound or gatherOnly) and KC.NoSkill(G, step, goal) then
+				w = nil
+			elseif goal.t == "collect" then
 				local npc, map = placeOf(goal)
 				w = { way = "gather", verb = KC.GatherVerb(goal), npc = npc, map = map }
 				local areas = KC.Areas(view.index, gi, goal)

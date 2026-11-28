@@ -247,12 +247,33 @@ GF.Layout(); stub.advance(1)
 emit({ rows = getRows() })`);
 	assert.equal(short.rows[1].sub, 'Blackrock Grunt  ·  Elwynn Forest  ·  about 30 min for the rest');
 	assert.equal(short.rows[1].on, true, 'a short farm is farmed');
-	const dust = run('', `${GET_ROWS}
+	// An enchanter (the disenchant way needs Enchanting).
+	const ENCHANTER = 'local rank0 = C.GetSkillRank; C.GetSkillRank = function(line) if line == 333 or line == "Enchanting" then return 50, 75 end return rank0(line) end';
+	const dust = run(ENCHANTER, `${GET_ROWS}
 at(6); GF.Layout(); stub.advance(1)
 emit({ rows = getRows() })`);
 	assert.match(dust.rows[0].text, /^Get 25 Strange Dust/);
 	assert.deepEqual([dust.rows[1].text, dust.rows[1].sub, dust.rows[1].button], ['Disenchant green armour', 'Requires Level 1-20', false]);
 	assert.equal(dust.rows[2].text, 'Buy it at the Auction House');
+});
+
+// A gather way needs its profession (Main, from a first-timer's read of Mining + Blacksmithing's "Get 24 Heavy Leather",
+// which offered "Kill and skin it" to a character without Skinning): without Enchanting the dust's only way is the
+// Auction House, it is the way taken, and an old pick to gather it no longer holds. With Enchanting both ways show.
+test('a gather way is offered only to a character with its profession', () => {
+	const model = `
+at(6); GF.Layout(); stub.advance(1)
+local get = E.KindModel("get", E.GetStepView(6), "profession")
+local ways = {}
+for _, w in ipairs(get.items[1].ways) do ways[#ways + 1] = { way = w.way, current = w.current and true or false } end
+local texts = {}
+for _, r in ipairs(getRows()) do texts[#texts + 1] = r.text end
+emit({ ways = ways, texts = texts })`;
+	const none = run('Polestar.Materials.SetWay("test/craft", 10940, "gather")', `${GET_ROWS}${model}`);
+	assert.deepEqual(none.ways, [{ way: 'buy', current: true }], 'only the Auction House, taken despite the old gather pick');
+	assert.ok(!none.texts.some((t) => /Disenchant/.test(t || '')), `no disenchant row: ${none.texts.join(' / ')}`);
+	const enchanter = run('local rank0 = C.GetSkillRank; C.GetSkillRank = function(line) if line == 333 or line == "Enchanting" then return 50, 75 end return rank0(line) end', `${GET_ROWS}${model}`);
+	assert.deepEqual(enchanter.ways.map((w) => w.way), ['gather', 'buy'], 'an enchanter is offered both');
 });
 
 test('Self-Found: no Auction House way; a vendor step is the item\'s own row, "Buy it from Rachel" under it, with Guide me', () => {
