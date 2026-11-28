@@ -899,6 +899,9 @@ L["You are out of Runes of Teleportation and this vendor sells them: buying one 
 -- L["For %s (levels %s), to carry until then"] = ""
 -- L["It opens a quest for %s: take it as you pass, and the dungeon's quest is ready when you get there."] = ""
 -- L["A quest for %s: take it as you pass, and it is in your log when you get there."] = ""
+-- L["Buy a rune at %s"] = ""
+-- L["Buy a rune and cast %s to save about %s"] = ""
+-- L["You are out of Runes of Teleportation and this vendor sells them: buying one and teleporting beats the flight on your route."] = ""
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "选择一个奖励以完成交还。"
@@ -1151,6 +1154,9 @@ L["Riding the boat to %s"] = "乘船前往 %s"
 L["Riding the zeppelin to %s"] = "乘飞艇前往 %s"
 L["Riding the airship to %s"] = "乘飞空艇前往 %s"
 L["Riding the tram to %s"] = "乘地铁前往 %s"
+L["Wait %s for your Hearthstone, then hearth to %s"] = "等待炉石 %s，然后炉石回到 %s"
+L["Wait %s, then cast %s"] = "等待 %s，然后施放 %s"
+L["%s ready in %s"] = "%s 将在 %s 后就绪"
 
 -- Nav/Journey.lua
 L["%s %d, %d"] = "%s %d, %d"
@@ -1849,7 +1855,6 @@ L["Button look"] = "按钮外观"
 L["Size, spacing, layout, backing, text, opacity and glow of these buttons, with a live preview, on the Buttons page."] = "这些按钮的大小、间距、布局、底板、文字、不透明度和发光，可在“按钮”页面中设置并实时预览。"
 L["Targeting"] = "选取目标"
 L["Rewards, buttons and tracker"] = "奖励、按钮和追踪器"
-L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth. Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "指南要求使用炉石时，在动作按钮中、任务物品按钮和目标按钮旁显示你的炉石。可绑定按键。箭头下方的旅行按钮有自己的开关：关闭这个不会关闭那个。"
 L["Under the arrow, while the route's next leg is your Hearthstone, a teleport or a portal: a button that casts it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = "当路线的下一段是炉石、传送或传送门时，箭头下方出现一个按钮来施放它。右键点击箭头可跳过这一段。动作按钮中的炉石有自己的开关：关闭这个不会关闭那个。"
 L["Hearthstone in the button set"] = "动作按钮中的炉石"
 L["Travel button under the arrow"] = "箭头下方的旅行按钮"
@@ -1884,6 +1889,7 @@ L["When your bags are nearly full and a bag sits in them while a bag slot is emp
 L["Step errands"] = "步骤杂务"
 L["Level pace"] = "升级节奏"
 -- L["Clicking an objective row, an NPC heading or a While you're here line also targets its mob or NPC outside combat, using the Target button's marking settings. This replaces your current target. A failed search clears it."] = ""
+L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "指南要求使用炉石时，以及路线的下一段是职业传送或炉石时，在动作按钮中、任务物品按钮和目标按钮旁显示该施放（此时箭头下方的旅行按钮会让开）。可绑定按键。箭头下方的旅行按钮有自己的开关：关闭这个不会关闭那个。"
 
 -- Lookup/Sources.lua
 L["Alliance only"] = "仅限联盟"
@@ -2537,6 +2543,7 @@ L["Quests in"] = "任务地区"
 L["Passes through"] = "途经"
 L["%s: optional class quests"] = "%s：可选职业任务"
 L["Import a guide"] = "导入指南"
+-- L["%s: optional class quests"] = ""
 
 -- UI/Lookup.lua
 L["Companion"] = "宠物"
@@ -3399,6 +3406,7 @@ L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one,
 -- L["Also a dungeon's quest, or the first quest of its chain, when you walk by its giver: for a dungeon up to 10 levels ahead, while your quest log has 5 free slots. Taken now, it is in your log when you get there."] = ""
 -- L["Hide the pins with the guide"] = ""
 -- L["When the guide window is hidden, hide the guide's pins and route lines on the world map and the minimap too."] = ""
+-- L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one, when buying it and teleporting beats the route."] = ""
 
 -- Rares/Rares.lua
 L["Raid warning"] = "团队通知"
@@ -4299,6 +4307,8 @@ L["Not in any guide of your route"] = "不在你路线中的任何指南里"
 L["Guide me opens a travel order for all finished quests in your log, including those kept for a later guide."] = "“指引我”会为任务日志中所有已完成的任务打开路线顺序，包括留给之后指南的任务。"
 L["Every finished quest in your log, including those on your route. Guide me estimates a travel order; quests with unknown locations stay listed for manual hand-in. A grey one gives almost no XP any more."] = "任务日志中每个已完成的任务，包括你路线上的任务。“指引我”会估算路线顺序；位置未知的任务仍留在列表中供手动交还。灰色任务几乎不再给经验。"
 -- L["Click to open its dungeon page."] = ""
+-- L["Guide me opens a travel order for all finished quests in your log, including those kept for a later guide."] = ""
+-- L["Every finished quest in your log, including those on your route. Guide me estimates a travel order; quests with unknown locations stay listed for manual hand-in. A grey one gives almost no XP any more."] = ""
 
 -- UI/ClassCard.lua
 L["NEW ABILITY"] = "新技能"
@@ -5211,6 +5221,8 @@ L["The lines about your quest log: quests that aren't part of your route, on the
 -- L["Finished goals fold into one \"✓ N done\" line, as in compact mode, instead of staying in place."] = ""
 -- L["Count dungeon quests"] = ""
 -- L["Dungeon quests, and the quests that lead to them, count among the quests that aren't part of your route. Off, they are left out of that line and its list: kept for a later run."] = ""
+-- L["Quest log notices"] = ""
+-- L["The lines about your quest log: quests that aren't part of your route, on the step and when a guide is complete, and finished quests no guide ahead takes in. Off, the guide window's menu still has Clean up quest log and Hand in finished quests."] = ""
 
 -- UI/Looks/Toasts.lua
 L["Alert line"] = "提醒队列"
@@ -6049,6 +6061,14 @@ L["Disenchants into: %s"] = "分解为：%s"
 -- L["works"] = ""
 -- L["hands in"] = ""
 -- L["Polestar guides"] = ""
+-- Lookup/Handins.lua
+-- L["No quests in your log are ready to hand in."] = ""
+-- L["Wait until combat ends to load the quest data."] = ""
+-- L["The hand-in guide could not load. Check that the Polestar_Handins addon is installed and enabled."] = ""
+
+-- UI/QuestLinks.lua
+-- L["Start quest guide"] = ""
+-- L["Click to show quest guide actions."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "返回%s"
@@ -6497,3 +6517,5 @@ L["Disenchants into: %s"] = "分解为：%s"
 -- L["Copy list"] = "复制清单"
 -- L["Show how the profession guide gets its materials"] = "显示专业指南如何获取材料"
 -- L["A long farm: bought instead"] = "刷取太久：改为购买"
+-- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth. Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "指南要求使用炉石时，在动作按钮中、任务物品按钮和目标按钮旁显示你的炉石。可绑定按键。箭头下方的旅行按钮有自己的开关：关闭这个不会关闭那个。"
+-- L["None of these has a known place to hand it in."] = "这些任务都没有已知的交还地点。"

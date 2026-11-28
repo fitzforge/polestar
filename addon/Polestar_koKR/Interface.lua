@@ -1042,6 +1042,9 @@ L["You are out of Runes of Teleportation and this vendor sells them: buying one 
 -- L["For %s (levels %s), to carry until then"] = ""
 -- L["It opens a quest for %s: take it as you pass, and the dungeon's quest is ready when you get there."] = ""
 -- L["A quest for %s: take it as you pass, and it is in your log when you get there."] = ""
+-- L["Buy a rune at %s"] = ""
+-- L["Buy a rune and cast %s to save about %s"] = ""
+-- L["You are out of Runes of Teleportation and this vendor sells them: buying one and teleporting beats the flight on your route."] = ""
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "보상을 선택해 제출을 마치십시오."
@@ -1294,6 +1297,9 @@ L["Riding the boat to %s"] = "배를 타고 %s(으)로 가는 중"
 L["Riding the zeppelin to %s"] = "비행선을 타고 %s(으)로 가는 중"
 L["Riding the airship to %s"] = "비행정을 타고 %s(으)로 가는 중"
 L["Riding the tram to %s"] = "지하철을 타고 %s(으)로 가는 중"
+L["Wait %s for your Hearthstone, then hearth to %s"] = "귀환석 대기 %s, 그다음 귀환석으로 이동: %s"
+L["Wait %s, then cast %s"] = "%s 대기 후 시전: %s"
+L["%s ready in %s"] = "%s: %s 후 사용 가능"
 
 -- Nav/Journey.lua
 L["%s %d, %d"] = "%s %d, %d"
@@ -1992,7 +1998,6 @@ L["Button look"] = "버튼 모양"
 L["Size, spacing, layout, backing, text, opacity and glow of these buttons, with a live preview, on the Buttons page."] = "이 버튼들의 크기, 간격, 배치, 받침, 글자, 불투명도, 빛나는 효과를 버튼 페이지에서 실시간 미리보기와 함께 설정합니다."
 L["Targeting"] = "대상 지정"
 L["Rewards, buttons and tracker"] = "보상, 버튼, 추적기"
-L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth. Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "가이드가 귀환석 사용을 지시하는 동안 퀘스트 아이템 버튼과 대상 버튼 옆, 행동 버튼 묶음에 귀환석을 표시합니다. 단축키 지정 가능. 화살표 아래 이동 버튼은 따로 켜고 끕니다: 이것을 꺼도 그쪽은 켜진 채로 남습니다."
 L["Under the arrow, while the route's next leg is your Hearthstone, a teleport or a portal: a button that casts it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = "경로의 다음 구간이 귀환석, 순간이동 또는 차원문일 때 화살표 아래에 나타나 그것을 시전하는 버튼입니다. 화살표를 오른쪽 클릭하면 구간을 건너뜁니다. 행동 버튼 묶음의 귀환석은 따로 켜고 끕니다: 이것을 꺼도 그쪽은 켜진 채로 남습니다."
 L["Hearthstone in the button set"] = "행동 버튼 묶음의 귀환석"
 L["Travel button under the arrow"] = "화살표 아래 이동 버튼"
@@ -2026,6 +2031,7 @@ L["When your bags are nearly full and a bag sits in them while a bag slot is emp
 L["Step errands"] = "단계 심부름"
 L["Level pace"] = "레벨 속도"
 -- L["Clicking an objective row, an NPC heading or a While you're here line also targets its mob or NPC outside combat, using the Target button's marking settings. This replaces your current target. A failed search clears it."] = ""
+L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "가이드가 귀환석 사용을 지시하는 동안, 그리고 경로의 다음 구간이 직업 순간이동이나 귀환석인 동안 그 시전을, 퀘스트 아이템 버튼과 대상 버튼 옆 행동 버튼 묶음에 표시합니다(그때 화살표 아래 이동 버튼은 물러납니다). 단축키 지정 가능. 화살표 아래 이동 버튼은 따로 켜고 끕니다: 이것을 꺼도 그쪽은 켜진 채로 남습니다."
 
 -- Lookup/Sources.lua
 L["Alliance only"] = "얼라이언스 전용"
@@ -2679,6 +2685,7 @@ L["Quests in"] = "퀘스트 지역"
 L["Passes through"] = "지나가는 지역"
 L["%s: optional class quests"] = "%s: 선택 직업 퀘스트"
 L["Import a guide"] = "가이드 가져오기"
+-- L["%s: optional class quests"] = ""
 
 -- UI/Lookup.lua
 L["Companion"] = "애완동물"
@@ -3541,6 +3548,7 @@ L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one,
 -- L["Also a dungeon's quest, or the first quest of its chain, when you walk by its giver: for a dungeon up to 10 levels ahead, while your quest log has 5 free slots. Taken now, it is in your log when you get there."] = ""
 -- L["Hide the pins with the guide"] = ""
 -- L["When the guide window is hidden, hide the guide's pins and route lines on the world map and the minimap too."] = ""
+-- L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one, when buying it and teleporting beats the route."] = ""
 
 -- Rares/Rares.lua
 L["Raid warning"] = "공격대 경보"
@@ -4441,6 +4449,8 @@ L["Not in any guide of your route"] = "경로의 어떤 가이드에도 없음"
 L["Guide me opens a travel order for all finished quests in your log, including those kept for a later guide."] = "가이드 시작은 나중 가이드를 위해 남겨 둔 것을 포함해, 목록에 있는 완료한 퀘스트 전체의 이동 순서를 엽니다."
 L["Every finished quest in your log, including those on your route. Guide me estimates a travel order; quests with unknown locations stay listed for manual hand-in. A grey one gives almost no XP any more."] = "경로에 있는 것을 포함해 목록에 있는 완료한 퀘스트 전부입니다. 가이드 시작은 이동 순서를 추정하며, 위치를 모르는 퀘스트는 직접 제출하도록 목록에 남습니다. 회색 퀘스트는 이제 경험치를 거의 주지 않습니다."
 -- L["Click to open its dungeon page."] = ""
+-- L["Guide me opens a travel order for all finished quests in your log, including those kept for a later guide."] = ""
+-- L["Every finished quest in your log, including those on your route. Guide me estimates a travel order; quests with unknown locations stay listed for manual hand-in. A grey one gives almost no XP any more."] = ""
 
 -- UI/ClassCard.lua
 L["NEW ABILITY"] = "새 능력"
@@ -5353,6 +5363,8 @@ L["The lines about your quest log: quests that aren't part of your route, on the
 -- L["Finished goals fold into one \"✓ N done\" line, as in compact mode, instead of staying in place."] = ""
 -- L["Count dungeon quests"] = ""
 -- L["Dungeon quests, and the quests that lead to them, count among the quests that aren't part of your route. Off, they are left out of that line and its list: kept for a later run."] = ""
+-- L["Quest log notices"] = ""
+-- L["The lines about your quest log: quests that aren't part of your route, on the step and when a guide is complete, and finished quests no guide ahead takes in. Off, the guide window's menu still has Clean up quest log and Hand in finished quests."] = ""
 
 -- UI/Looks/Toasts.lua
 L["Alert line"] = "알림 줄"
@@ -6192,6 +6204,14 @@ L["Disenchants into: %s"] = "마력 추출 결과: %s"
 -- L["works"] = ""
 -- L["hands in"] = ""
 -- L["Polestar guides"] = ""
+-- Lookup/Handins.lua
+-- L["No quests in your log are ready to hand in."] = ""
+-- L["Wait until combat ends to load the quest data."] = ""
+-- L["The hand-in guide could not load. Check that the Polestar_Handins addon is installed and enabled."] = ""
+
+-- UI/QuestLinks.lua
+-- L["Start quest guide"] = ""
+-- L["Click to show quest guide actions."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "%s(으)로 돌아가기"
@@ -6631,3 +6651,5 @@ L["Disenchants into: %s"] = "마력 추출 결과: %s"
 -- L["Copy list"] = "목록 복사"
 -- L["Show how the profession guide gets its materials"] = "전문 기술 가이드가 재료를 얻는 방법 보기"
 -- L["A long farm: bought instead"] = "긴 파밍: 대신 구매"
+-- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth. Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "가이드가 귀환석 사용을 지시하는 동안 퀘스트 아이템 버튼과 대상 버튼 옆, 행동 버튼 묶음에 귀환석을 표시합니다. 단축키 지정 가능. 화살표 아래 이동 버튼은 따로 켜고 끕니다: 이것을 꺼도 그쪽은 켜진 채로 남습니다."
+-- L["None of these has a known place to hand it in."] = "이 중 제출 장소가 알려진 퀘스트가 없습니다."

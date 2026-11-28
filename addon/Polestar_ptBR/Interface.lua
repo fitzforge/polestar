@@ -960,6 +960,9 @@ L["You are out of Runes of Teleportation and this vendor sells them: buying one 
 -- L["For %s (levels %s), to carry until then"] = ""
 -- L["It opens a quest for %s: take it as you pass, and the dungeon's quest is ready when you get there."] = ""
 -- L["A quest for %s: take it as you pass, and it is in your log when you get there."] = ""
+-- L["Buy a rune at %s"] = ""
+-- L["Buy a rune and cast %s to save about %s"] = ""
+-- L["You are out of Runes of Teleportation and this vendor sells them: buying one and teleporting beats the flight on your route."] = ""
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "Escolha uma recompensa para concluir a entrega."
@@ -1212,6 +1215,9 @@ L["Riding the boat to %s"] = "De barco para %s"
 L["Riding the zeppelin to %s"] = "De zepelim para %s"
 L["Riding the airship to %s"] = "De aeronave para %s"
 L["Riding the tram to %s"] = "De metrô para %s"
+L["Wait %s for your Hearthstone, then hearth to %s"] = "Espere %s pela Pedra de Regresso e então regresse para %s"
+L["Wait %s, then cast %s"] = "Espere %s e então lance %s"
+L["%s ready in %s"] = "%s pronto em %s"
 
 -- Nav/Journey.lua
 L["%s %d, %d"] = "%s %d, %d"
@@ -1910,7 +1916,6 @@ L["Button look"] = "Visual dos botões"
 L["Size, spacing, layout, backing, text, opacity and glow of these buttons, with a live preview, on the Buttons page."] = "Tamanho, espaçamento, disposição, fundo, texto, opacidade e brilho destes botões, com prévia ao vivo, na página Botões."
 L["Targeting"] = "Seleção de alvo"
 L["Rewards, buttons and tracker"] = "Recompensas, botões e rastreador"
-L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth. Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "Sua Pedra de Regresso nos botões de ação, ao lado dos botões de item de missão e de alvo, quando o guia mandar usá-la. Aceita atalho. O botão de viagem sob a seta tem seu próprio interruptor: desligar este deixa aquele ligado."
 L["Under the arrow, while the route's next leg is your Hearthstone, a teleport or a portal: a button that casts it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = "Sob a seta, quando o próximo trecho da rota for sua Pedra de Regresso, um teleporte ou um portal: um botão que o lança. Clique direito na seta para pular o trecho. A Pedra de Regresso dos botões de ação tem seu próprio interruptor: desligar este deixa aquele ligado."
 L["Hearthstone in the button set"] = "Pedra de Regresso nos botões de ação"
 L["Travel button under the arrow"] = "Botão de viagem sob a seta"
@@ -1945,6 +1950,7 @@ L["When your bags are nearly full and a bag sits in them while a bag slot is emp
 L["Step errands"] = "Tarefas da etapa"
 L["Level pace"] = "Ritmo de nível"
 -- L["Clicking an objective row, an NPC heading or a While you're here line also targets its mob or NPC outside combat, using the Target button's marking settings. This replaces your current target. A failed search clears it."] = ""
+L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "Sua Pedra de Regresso nos botões de ação, ao lado dos botões de item de missão e de alvo, quando o guia mandar usá-la; e, quando o próximo trecho da rota for um teleporte de classe ou a Pedra de Regresso, esse lançamento (o botão de viagem sob a seta então sai de cena). Aceita atalho. O botão de viagem sob a seta tem seu próprio interruptor: desligar este deixa aquele ligado."
 
 -- Lookup/Sources.lua
 L["Alliance only"] = "Só Aliança"
@@ -2598,6 +2604,7 @@ L["Quests in"] = "Missões em"
 L["Passes through"] = "Passa por"
 L["%s: optional class quests"] = "%s: missões de classe opcionais"
 L["Import a guide"] = "Importar um guia"
+-- L["%s: optional class quests"] = ""
 
 -- UI/Lookup.lua
 L["Companion"] = "Mascote"
@@ -3460,6 +3467,7 @@ L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one,
 -- L["Also a dungeon's quest, or the first quest of its chain, when you walk by its giver: for a dungeon up to 10 levels ahead, while your quest log has 5 free slots. Taken now, it is in your log when you get there."] = ""
 -- L["Hide the pins with the guide"] = ""
 -- L["When the guide window is hidden, hide the guide's pins and route lines on the world map and the minimap too."] = ""
+-- L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one, when buying it and teleporting beats the route."] = ""
 
 -- Rares/Rares.lua
 L["Raid warning"] = "Aviso do raide"
@@ -4360,6 +4368,8 @@ L["Not in any guide of your route"] = "Não está em nenhum guia da sua rota"
 L["Guide me opens a travel order for all finished quests in your log, including those kept for a later guide."] = "Guie-me abre uma ordem de viagem para todas as missões concluídas no seu registro, incluindo as guardadas para um guia posterior."
 L["Every finished quest in your log, including those on your route. Guide me estimates a travel order; quests with unknown locations stay listed for manual hand-in. A grey one gives almost no XP any more."] = "Toda missão concluída no seu registro, incluindo as da sua rota. Guie-me estima uma ordem de viagem; missões sem local conhecido continuam na lista para entrega manual. Uma cinza quase não dá mais EXP."
 -- L["Click to open its dungeon page."] = ""
+-- L["Guide me opens a travel order for all finished quests in your log, including those kept for a later guide."] = ""
+-- L["Every finished quest in your log, including those on your route. Guide me estimates a travel order; quests with unknown locations stay listed for manual hand-in. A grey one gives almost no XP any more."] = ""
 
 -- UI/ClassCard.lua
 L["NEW ABILITY"] = "NOVA HABILIDADE"
@@ -5272,6 +5282,8 @@ L["The lines about your quest log: quests that aren't part of your route, on the
 -- L["Finished goals fold into one \"✓ N done\" line, as in compact mode, instead of staying in place."] = ""
 -- L["Count dungeon quests"] = ""
 -- L["Dungeon quests, and the quests that lead to them, count among the quests that aren't part of your route. Off, they are left out of that line and its list: kept for a later run."] = ""
+-- L["Quest log notices"] = ""
+-- L["The lines about your quest log: quests that aren't part of your route, on the step and when a guide is complete, and finished quests no guide ahead takes in. Off, the guide window's menu still has Clean up quest log and Hand in finished quests."] = ""
 
 -- UI/Looks/Toasts.lua
 L["Alert line"] = "Fila de alertas"
@@ -6110,6 +6122,14 @@ L["Disenchants into: %s"] = "Desencanta em: %s"
 -- L["works"] = ""
 -- L["hands in"] = ""
 -- L["Polestar guides"] = ""
+-- Lookup/Handins.lua
+-- L["No quests in your log are ready to hand in."] = ""
+-- L["Wait until combat ends to load the quest data."] = ""
+-- L["The hand-in guide could not load. Check that the Polestar_Handins addon is installed and enabled."] = ""
+
+-- UI/QuestLinks.lua
+-- L["Start quest guide"] = ""
+-- L["Click to show quest guide actions."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Voltar para %s"
@@ -6563,3 +6583,5 @@ L["Disenchants into: %s"] = "Desencanta em: %s"
 -- L["Copy list"] = "Copiar lista"
 -- L["Show how the profession guide gets its materials"] = "Mostrar como o guia de profissão obtém os materiais"
 -- L["A long farm: bought instead"] = "Coleta longa: comprado no lugar"
+-- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth. Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "Sua Pedra de Regresso nos botões de ação, ao lado dos botões de item de missão e de alvo, quando o guia mandar usá-la. Aceita atalho. O botão de viagem sob a seta tem seu próprio interruptor: desligar este deixa aquele ligado."
+-- L["None of these has a known place to hand it in."] = "Nenhuma delas tem um lugar conhecido para entregar."
