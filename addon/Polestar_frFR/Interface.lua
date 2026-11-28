@@ -703,6 +703,16 @@
 --   When to use it
 --   Your own quests as a guide, in a tab of its own: the arrow takes them in the order that gets the most done for the walk, or nearest first, or the most XP a minute. Turn it on and off on its Main page, from the guide window's menu or with /polestar free.
 --   Your quests in Free mode's order, which quest first and the quests left out.
+-- Machine-translated, to be reviewed (guide kinds and the long farm line, 26 Nov 2026): translated by an AI
+-- model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
+-- keep or fix its line below, and take its key off this list.
+--   next stretch to %d
+--   step %d needs level %d (%s)
+--   step %d needs level %d
+--   Nearest %s trainer
+--   Most of it drops as you level %s
+--   A long farm: most of it drops as you level
+--   or the Auction House
 
 local ns = Polestar
 if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "frFR") then return end
@@ -2171,6 +2181,9 @@ L["1 level above you: careful"] = "1 niveau au-dessus : prudence"
 L["about %d kills, %d min"] = "environ %d victimes, %d min"
 L["about %d kills"] = "environ %d victimes"
 L["or %s (%s)"] = "ou %s (%s)"
+L["Most of it drops as you level %s"] = "L'essentiel tombe pendant que vous montez les niveaux %s"
+L["A long farm: most of it drops as you level"] = "Farm long : l'essentiel tombe pendant que vous montez de niveau"
+L["or the Auction House"] = "ou l'hôtel des ventes"
 L["or %s"] = "ou %s"
 L["Optional: buy at the auction house (/polestar ah)"] = "Facultatif : acheter à l'hôtel des ventes (/polestar ah)"
 -- L["%s loop"] = ""
@@ -2334,6 +2347,10 @@ L["Quest log full: this step takes %d, and there is room for %d."] = "Journal de
 L["Room to make: %s"] = "Place à faire : %s"
 L["Make room"] = "Faire de la place"
 L["On pace for level %s by step %d"] = "En bonne voie pour le niveau %s à l'étape %d"
+L["next stretch to %d"] = "prochaine étape jusqu'à %d"
+L["step %d needs level %d (%s)"] = "l'étape %d demande le niveau %d (%s)"
+L["step %d needs level %d"] = "l'étape %d demande le niveau %d"
+L["Nearest %s trainer"] = "Entraîneur de %s le plus proche"
 L["Your class quest is done. Back to %s."] = "Votre quête de classe est terminée. Retour à %s."
 L["Close and return"] = "Fermer et revenir"
 L["The guide has no class training ahead."] = "Le guide ne prévoit plus d'entraînement de classe."
