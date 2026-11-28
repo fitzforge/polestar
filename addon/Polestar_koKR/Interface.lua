@@ -2817,7 +2817,6 @@ L["Load it anyway? They stay in your log, and the guide lists who takes each in.
 L["This zone is new in Forever. Its guide is experimental and still a work in progress: thanks for trying it."] = "이 지역은 Forever에 새로 추가되었습니다. 가이드는 실험적이며 아직 작업 중입니다. 사용해 주셔서 감사합니다."
 L["This zone is new in Forever."] = "이 지역은 Forever에 새로 추가되었습니다."
 L["Suggested"] = "추천"
-L["The guides window only. Click to pick a size; right-click to reset."] = "가이드 창에만 적용됩니다. 클릭하여 크기를 고르고, 우클릭하면 초기화됩니다."
 L["Quests in"] = "퀘스트 지역"
 L["Passes through"] = "지나가는 지역"
 L["Tools"] = "도구"

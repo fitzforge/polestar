@@ -4759,12 +4759,12 @@ end
 -- own place for it (f.psPlaceScale(t, true); f.psPlaceScale(t, false) when the
 -- close button comes back). -> the button (control:Place() after the close
 -- button comes or goes)
-local SIZE_POP_W = 300
-local sizePops = 0
-local function sizePopover(t, path, label, textPath, textLabel)
+-- The size button's panel (no main-chunk locals here: the file is at its limit).
+function W.SizePopover(t, path, label, textPath, textLabel)
+	local SIZE_POP_W = 300
 	-- Named so Escape closes it (ns.CloseOnEscape).
-	sizePops = sizePops + 1
-	local name = "PolestarSizes" .. sizePops
+	W.psSizePops = (rawget(W, "psSizePops") or 0) + 1
+	local name = "PolestarSizes" .. W.psSizePops
 	local pop = CreateFrame("Frame", name, ns.UIParent)
 	pop:SetFrameStrata("DIALOG")
 	pop:SetFrameLevel(30)
@@ -4817,7 +4817,7 @@ function W.SizeButton(parent, box, glyph, f, path, label, tip, textPath, textLab
 		if button == "RightButton" then return ns.Set(path, nil) end
 		local pop = rawget(self, "Sizes")
 		if not pop then
-			pop = sizePopover(self, path, label, textPath, textLabel)
+			pop = W.SizePopover(self, path, label, textPath, textLabel)
 			self.Sizes = pop
 		end
 		if pop:IsShown() then return pop:Hide() end

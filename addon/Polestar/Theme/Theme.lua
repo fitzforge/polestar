@@ -1547,12 +1547,11 @@ end
 -- The text size against every role's own (ui.textSize, 0.5 to 1.5): the
 -- window scale leaves the text as it is, this only the text. `key` names
 -- another setting of the same kind (a window's own, Theme.TextScope); one in
--- TEXT_ON_GENERAL sizes against the general size instead of in its place (the
--- settings window's ui.menuTextSize: the general Text size is set there).
-local TEXT_ON_GENERAL = { ["ui.menuTextSize"] = true }
+-- ui.menuTextSize (the settings window's) sizes against the general size
+-- instead of in its place: the general Text size is set there.
 function Theme.TextScale(key)
 	local v = tonumber(get(key or "ui.textSize")) or 1
-	if key and TEXT_ON_GENERAL[key] then v = v * (tonumber(get("ui.textSize")) or 1) end
+	if key == "ui.menuTextSize" then v = v * (tonumber(get("ui.textSize")) or 1) end
 	return math.max(0.5, math.min(1.5, v))
 end
 

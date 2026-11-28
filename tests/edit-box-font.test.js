@@ -71,6 +71,8 @@ local function state()
 end
 emit({ game = gameChat, built = state() })
 Polestar.Set("ui.textSize", 1.3)
+-- The guides window's search box follows that window's own text size (ui.pickerTextSize).
+Polestar.Set("ui.pickerTextSize", 1.3)
 stub.runTimers()
 emit(state())`;
 
