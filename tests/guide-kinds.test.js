@@ -95,10 +95,13 @@ test('`kind` beats the category; a part turned off in the settings stays off in 
 const DUNGEON = (extra = '') => `{ id = "test/kind", pack = "test", title = "Blackfathom Deeps", minLevel = 20, maxLevel = 30, category = "Dungeons"${extra},
 	steps = { { goals = { { t = "accept", quest = 7, title = "Kobold Camp Cleanup", npc = 197, npcName = "Marshal McBride" } } } } }`;
 
-test('the finished quests\' row (handinRow): a dungeon guide has none, whatever the log holds; a leveling guide keeps it', () => {
-	assert.equal(run(DUNGEON()).handinRow, false, 'the Dungeons category');
-	assert.equal(run(DUNGEON(', kind = "dungeon"')).handinRow, false, 'kind dungeon');
-	assert.equal(run(LEVELING.replace('maxLevel = 20,', 'maxLevel = 20, kind = "dungeon",')).handinRow, false, 'kind beats a leveling category');
-	assert.equal(run(LEVELING).handinRow, true, 'a leveling guide with the same two finished quests');
-	assert.equal(run(DUNGEON().replace('category = "Dungeons"', 'category = "Leveling"')).handinRow, true, 'category alone decides, never the id');
+test('a dungeon guide has no hand-in row either, whatever the log holds; its menu still counts the finished quests', () => {
+	const guides = [['the Dungeons category', DUNGEON()], ['kind dungeon', DUNGEON(', kind = "dungeon"')],
+		['kind beats a leveling category', LEVELING.replace('maxLevel = 20,', 'maxLevel = 20, kind = "dungeon",')]];
+	for (const [name, guide] of guides) {
+		const out = run(guide);
+		assert.equal(out.kind, 'dungeon', name);
+		assert.deepEqual(out.shown.filter((t) => /ready to hand in/i.test(t)), [], `${name}: ${out.shown.join(' | ')}`);
+		assert.ok(out.menu.includes('Hand in finished quests (2)'), `${name}: ${out.menu.join(' | ')}`);
+	}
 });
