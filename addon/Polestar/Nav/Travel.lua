@@ -2299,7 +2299,6 @@ local dirty = false
 local wasTaxi = false
 local lastHearth -- the Hearthstone was ready at the last plan (hearthWait() == 0)
 local legsFor -- the target the live route (legs) was planned for: its hearth is held (Nav.PlanRoute's hearthHeld)
-local planSpeed = RUN_SPEED
 local planAt, planC, planX, planY = 0, nil, 0, 0 -- when and where the route was planned
 local lastMoveCheck = 0
 local skipFor      -- the target the skipped legs below were for
@@ -2654,7 +2653,6 @@ local function plan(target, held)
 	if C and C.GetPlayerWorldPosition then pc, px, py = C.GetPlayerWorldPosition() end
 	if not (tc and pc) then return nil end
 	refreshFaction()
-	planSpeed = runSpeed()
 	local wait = hearthWait()
 	lastHearth = wait == 0
 	questTimed, timedCheck = readTimed(), false
@@ -2730,7 +2728,7 @@ local function plan(target, held)
 		-- Flight masters the player may have though Polestar doesn't know them (#1795).
 		seen = seenSet(), level = Nav.danger and Nav.danger.Level(), maybe = maybeTaxi,
 		-- Walks at the character's ground speed (Travel.GroundSpeed, #3913): mounted, a way with more walking was
-		-- priced as if run, and lost to one with less by minutes it doesn't take. planSpeed (the live speed) only
+		-- priced as if run, and lost to one with less by minutes it doesn't take. The live run speed (runSpeed) only
 		-- scales the ETA of the current walk.
 		speed = Travel.walkSpeed,
 		hearth = inn,
@@ -3213,7 +3211,7 @@ function Travel.Remaining(dist, measured)
 	if not leg then return nil end
 	local here = leg.seconds
 	if leg.kind == "walk" then
-		if dist then here = dist * (measured and 1 or WALK_DETOUR) / planSpeed end
+		if dist then here = dist * (measured and 1 or WALK_DETOUR) / runSpeed() end
 	else
 		here = here - (GetTime() - legSince)
 		if here < 0 then here = 0 end
@@ -3242,7 +3240,7 @@ function Travel.Progress()
 				y = d and d < huge and d * WALK_DETOUR or nil
 			end
 		end
-		if y then return y / planSpeed, y end
+		if y then return y / runSpeed(), y end
 	end
 	local s = leg.seconds - (GetTime() - legSince)
 	return s > 0 and s or 0, leg.yards
