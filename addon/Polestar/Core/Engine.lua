@@ -16601,10 +16601,17 @@ end
 -- click needs, or a step fetches for its own later goal: Own.hereCarries,
 -- Own.hereAfterOwn), the player's pins, ticks and skips, a new
 -- zone (which also ends the zone stay: dismissed lines may come back), the
--- settings.
+-- settings, and a spell or recipe learned (a pick-up's step `when !knows`: a
+-- camp item closes its Camping 101, #4613).
 function Own.hereChanged() Own.hereDirty = true end
 for _, event in ipairs({ "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "QUEST_LOG_UPDATE", "UNIT_QUEST_LOG_CHANGED", "PLAYER_LEVEL_UP", "BAG_UPDATE_DELAYED" }) do
 	ns.RegisterEvent(event, Own.hereChanged)
+end
+for _, event in ipairs({ "NEW_RECIPE_LEARNED", "LEARNED_SPELL_IN_SKILL_LINE" }) do
+	ns.RegisterEvent(event, function()
+		Own.hereDirty = true
+		requestUpdate()
+	end)
 end
 -- PLAYER_(UN)SKIPPED_QUEST comes after the skip's evaluation: one more.
 for _, msg in ipairs({ "PINS_CHANGED", "PLAYER_SKIPPED_STEP", "PLAYER_SKIPPED_QUEST", "PLAYER_UNSKIPPED_QUEST" }) do
