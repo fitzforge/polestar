@@ -104,7 +104,7 @@ test('a dungeon guide has no hand-in row either, whatever the log holds; its men
 	for (const [name, guide] of guides) {
 		const out = run(guide);
 		assert.equal(out.kind, 'dungeon', name);
-		assert.deepEqual(out.shown.filter((t) => /ready to hand in/i.test(t)), [], `${name}: ${out.shown.join(' | ')}`);
+		assert.deepEqual(shownLines(out).filter((t) => /ready to hand in/i.test(t)), [], `${name}: ${shownLines(out).join(' | ')}`);
 		assert.ok(out.menu.includes('Hand in finished quests (2)'), `${name}: ${out.menu.join(' | ')}`);
 	}
 });
