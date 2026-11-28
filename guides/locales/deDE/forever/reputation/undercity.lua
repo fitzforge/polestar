@@ -80,7 +80,7 @@ return {
 	["{area:157} again"] = "{area:157} noch einmal",
 	-- {area:157} Agamand Mills
 	-- plural, as words: Darkeye Bonecasters = {npc:1522} Darkeye Bonecaster
-	["The skeletons of {area:157} drop the ribs; the Darkeye Bonecasters the skulls."] = "Die Skelette von {area:157} droppen die Rippen; die Darkeye Bonecasters die Schädel.",
+	["The skeletons of {area:157} drop the ribs; the Darkeye Bonecasters the skulls."] = "Die Skelette von {area:157} droppen die Rippen; die Dunklen Skelettmagier die Schädel.",
 
 	-- Step 13: Ralston Farnsley: A Donation of Wool
 	-- {npc:14729} Ralston Farnsley · {item:14047} Runecloth · {quest:7819} Additional Runecloth
@@ -179,7 +179,7 @@ return {
 	["Plaguebats, {area:2276} and {area:2264}"] = "Plaguebats, {area:2276} und {area:2264}",
 	-- {area:2276} Quel'Lithien Lodge · {area:2268} Light's Hope Chapel · {item:15847} Quel'Thalas Registry · {area:2264} Corin's Crossing · {item:15447} Living Rot · {item:15454} Mortar and Pestle · {item:15448} Coagulated Rot
 	-- plural, as words: Noxious Plaguebats = {npc:8601} Noxious Plaguebat · Monstrous Plaguebats = {npc:8602} Monstrous Plaguebat
-	["The Noxious Plaguebats fly in the south of the zone, the Monstrous Plaguebats further north-west. {area:2276} is north-west of {area:2268}; the {item:15847} lies inside. Do {area:2264} last: its Scourge drop {item:15447}, which lasts only 10 minutes. With 7 in your bags, use the {item:15454} at once for the {item:15448}."] = "Die Noxious Plaguebats fliegen im Süden des Gebiets, die Monstrous Plaguebats weiter nordwestlich. {area:2276} liegt nordwestlich von {area:2268}; die {item:15847} liegt drinnen. Mach {area:2264} zuletzt: Die Geißel dort droppt {item:15447}, das nur 10 Minuten hält. Wenn du 7 in deinen Taschen hast, benutze sofort den {item:15454} für das {item:15448}.",
+	["The Noxious Plaguebats fly in the south of the zone, the Monstrous Plaguebats further north-west. {area:2276} is north-west of {area:2268}; the {item:15847} lies inside. Do {area:2264} last: its Scourge drop {item:15447}, which lasts only 10 minutes. With 7 in your bags, use the {item:15454} at once for the {item:15448}."] = "Die giftigen Seuchenfledermäuse fliegen im Süden des Gebiets, die monströsen Seuchenfledermäuse weiter nordwestlich. {area:2276} liegt nordwestlich von {area:2268}; die {item:15847} liegt drinnen. Mach {area:2264} zuletzt: Die Geißel dort droppt {item:15447}, das nur 10 Minuten hält. Wenn du 7 in deinen Taschen hast, benutze sofort den {item:15454} für das {item:15448}.",
 	-- {item:15448} Coagulated Rot · {item:15447} Living Rot · {item:15454} Mortar and Pestle
 	["{item:15448}: 7 {item:15447} and the {item:15454}"] = "{item:15448}: 7 {item:15447} und der {item:15454}",
 
@@ -206,10 +206,10 @@ return {
 	["{area:353}: an {quest:2934}"] = "{area:353}: ein {quest:2934}",
 	-- {area:353} Shadra'Alor · {zone:1425} Hinterlands
 	-- plural, as words: Witherbark Broodguards = {npc:2686} Witherbark Broodguard
-	["The Witherbark Broodguards crawl around {area:353} in the south-west of the {zone:1425}; about one in ten carries an undamaged sac."] = "Die Witherbark Broodguards kriechen rund um {area:353} im Südwesten des {zone:1425}; etwa jeder zehnte trägt einen unbeschädigten Sack.",
+	["The Witherbark Broodguards crawl around {area:353} in the south-west of the {zone:1425}; about one in ten carries an undamaged sac."] = "Die Brutwachen der Witherbark kriechen rund um {area:353} im Südwesten des {zone:1425}; etwa jeder zehnte trägt einen unbeschädigten Sack.",
 	-- {quest:2934} Undamaged Venom Sac
 	-- plural, as words: Witherbark Broodguards = {npc:2686} Witherbark Broodguard
-	["{quest:2934}, from Witherbark Broodguards"] = "{quest:2934}, von Witherbark Broodguards",
+	["{quest:2934}, from Witherbark Broodguards"] = "{quest:2934}, von Brutwachen der Witherbark",
 
 	-- Step 35: Tarren Mill, then Sen'jin Village
 	-- {area:272} Tarren Mill · {area:367} Sen'jin Village
