@@ -702,6 +702,54 @@
 --   A long farm: most of it drops as you level
 --   or the Auction House
 
+-- Machine-translated, to be reviewed (the profession and reputation guides' window, 26 Nov 2026): translated by an
+-- AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
+-- keep or fix its line below, and take its key off this list.
+--   %d made
+--   %d ready
+--   %s a turn-in
+--   about %d to go
+--   Learn %s first
+--   %s loop on your map
+--   %s more
+--   %s more, about %s at your last search
+--   Buy it at the Auction House
+--   Buy it from %s
+--   Buy it from a vendor
+--   Buy list
+--   Buy the whole list
+--   Craft %s until %d
+--   Disenchant green armour
+--   Farm it
+--   Fish it
+--   Get %d %s
+--   Make it
+--   Mine it
+--   Not learned yet
+--   Pick it
+--   Pick one way:
+--   Requires Level %d-%d
+--   Shopping list
+--   Skin it
+--   about %d an hour
+--   about %d min for the rest
+--   %s reached
+--   %s to %s
+--   %s to %s  \194\183  about %d turn-ins
+--   +%d each
+--   +%d once
+--   +%d reputation
+--   A long farm: bought instead
+--   Expert
+--   Green
+--   More reputation
+--   Next turn-in: %d more %s
+--   Open list
+--   Repeatable
+--   Turn in %d now
+--   once
+--   repeats
+--   %d more
 local ns = Polestar
 if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "koKR") then return end
 local L = ns.L
@@ -6055,6 +6103,53 @@ L["Turn Free mode off on its Main page or from the guide window's menu: the arro
 -- UI/GuideFrameTabs.lua
 -- L["Move up"] = ""
 -- L["Move down"] = ""
+
+-- UI/GuideFrameKindCraft.lua
+L["%d made"] = "%d개 제작"
+L["%d ready"] = "%d개 준비"
+L["%s a turn-in"] = "납품당 %s"
+L["about %d to go"] = "약 %d 남음"
+L["Learn %s first"] = "먼저 %s 배우기"
+L["%s loop on your map"] = "지도에 %s 순환 경로"
+L["%s more"] = "%s개 더"
+L["%s more, about %s at your last search"] = "%s개 더, 마지막 검색 기준 약 %s"
+L["Buy it at the Auction House"] = "경매장에서 구매"
+L["Buy it from %s"] = "%s에게서 구매"
+L["Buy it from a vendor"] = "상인에게서 구매"
+L["Buy list"] = "구매 목록"
+L["Buy the whole list"] = "목록 전체 구매"
+L["Craft %s until %d"] = "%s 제작 (%d까지)"
+L["Disenchant green armour"] = "녹색 방어구 마력 추출"
+L["Farm it"] = "직접 파밍"
+L["Fish it"] = "낚시로 얻기"
+L["Get %d %s"] = "%d개의 %s 구하기"
+L["Make it"] = "직접 제작"
+L["Mine it"] = "채광으로 얻기"
+L["Not learned yet"] = "아직 배우지 않음"
+L["Pick it"] = "약초 채집으로 얻기"
+L["Pick one way:"] = "방법 하나를 고르세요:"
+L["Requires Level %d-%d"] = "요구 레벨 %d-%d"
+L["Shopping list"] = "쇼핑 목록"
+L["Skin it"] = "무두질로 얻기"
+L["about %d an hour"] = "시간당 약 %d"
+L["about %d min for the rest"] = "나머지 약 %d분"
+L["%s reached"] = "%s 달성"
+L["%s to %s"] = "%s → %s"
+L["%s to %s  \194\183  about %d turn-ins"] = "%s → %s  \194\183  약 %d회 납품"
+L["+%d each"] = "매번 +%d"
+L["+%d once"] = "1회 +%d"
+L["+%d reputation"] = "평판 +%d"
+L["A long farm: bought instead"] = "긴 파밍: 대신 구매"
+L["Expert"] = "전문가"
+L["Green"] = "녹색"
+L["More reputation"] = "추가 평판"
+L["Next turn-in: %d more %s"] = "다음 납품: %d개 더 %s"
+L["Open list"] = "목록 열기"
+L["Repeatable"] = "반복 가능"
+L["Turn in %d now"] = "지금 %d회 납품"
+L["once"] = "1회"
+L["repeats"] = "반복"
+L["%d more"] = "%d개 더"
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "%s(으)로 돌아가기"

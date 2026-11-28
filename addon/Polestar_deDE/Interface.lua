@@ -476,6 +476,54 @@
 --   A long farm: most of it drops as you level
 --   or the Auction House
 
+-- Machine-translated, to be reviewed (the profession and reputation guides' window, 26 Nov 2026): translated by an
+-- AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
+-- keep or fix its line below, and take its key off this list.
+--   %d made
+--   %d ready
+--   %s a turn-in
+--   about %d to go
+--   Learn %s first
+--   %s loop on your map
+--   %s more
+--   %s more, about %s at your last search
+--   Buy it at the Auction House
+--   Buy it from %s
+--   Buy it from a vendor
+--   Buy list
+--   Buy the whole list
+--   Craft %s until %d
+--   Disenchant green armour
+--   Farm it
+--   Fish it
+--   Get %d %s
+--   Make it
+--   Mine it
+--   Not learned yet
+--   Pick it
+--   Pick one way:
+--   Requires Level %d-%d
+--   Shopping list
+--   Skin it
+--   about %d an hour
+--   about %d min for the rest
+--   %s reached
+--   %s to %s
+--   %s to %s  \194\183  about %d turn-ins
+--   +%d each
+--   +%d once
+--   +%d reputation
+--   A long farm: bought instead
+--   Expert
+--   Green
+--   More reputation
+--   Next turn-in: %d more %s
+--   Open list
+--   Repeatable
+--   Turn in %d now
+--   once
+--   repeats
+--   %d more
 local ns = Polestar
 if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "deDE") then return end
 local L = ns.L
@@ -5825,6 +5873,53 @@ L["Turn Free mode off on its Main page or from the guide window's menu: the arro
 -- UI/GuideFrameTabs.lua
 -- L["Move up"] = ""
 -- L["Move down"] = ""
+
+-- UI/GuideFrameKindCraft.lua
+L["%d made"] = "%d hergestellt"
+L["%d ready"] = "%d bereit"
+L["%s a turn-in"] = "%s pro Abgabe"
+L["about %d to go"] = "noch etwa %d"
+L["Learn %s first"] = "Lerne zuerst %s"
+L["%s loop on your map"] = "%s-Runde auf deiner Karte"
+L["%s more"] = "noch %s"
+L["%s more, about %s at your last search"] = "noch %s, etwa %s bei deiner letzten Suche"
+L["Buy it at the Auction House"] = "Im Auktionshaus kaufen"
+L["Buy it from %s"] = "Bei %s kaufen"
+L["Buy it from a vendor"] = "Bei einem Händler kaufen"
+L["Buy list"] = "Kaufliste"
+L["Buy the whole list"] = "Die ganze Liste kaufen"
+L["Craft %s until %d"] = "%s herstellen bis %d"
+L["Disenchant green armour"] = "Grüne Rüstung entzaubern"
+L["Farm it"] = "Selbst farmen"
+L["Fish it"] = "Angeln"
+L["Get %d %s"] = "%d %s besorgen"
+L["Make it"] = "Selbst herstellen"
+L["Mine it"] = "Abbauen"
+L["Not learned yet"] = "Noch nicht erlernt"
+L["Pick it"] = "Pflücken"
+L["Pick one way:"] = "Wähle einen Weg:"
+L["Requires Level %d-%d"] = "Benötigt Stufe %d-%d"
+L["Shopping list"] = "Einkaufsliste"
+L["Skin it"] = "Kürschnern"
+L["about %d an hour"] = "etwa %d pro Stunde"
+L["about %d min for the rest"] = "etwa %d Min. für den Rest"
+L["%s reached"] = "%s erreicht"
+L["%s to %s"] = "%s bis %s"
+L["%s to %s  \194\183  about %d turn-ins"] = "%s bis %s  \194\183  etwa %d Abgaben"
+L["+%d each"] = "+%d je Abgabe"
+L["+%d once"] = "+%d einmalig"
+L["+%d reputation"] = "+%d Ruf"
+L["A long farm: bought instead"] = "Lange Farm: wird stattdessen gekauft"
+L["Expert"] = "Experte"
+L["Green"] = "Grün"
+L["More reputation"] = "Mehr Ruf"
+L["Next turn-in: %d more %s"] = "Nächste Abgabe: noch %d %s"
+L["Open list"] = "Liste öffnen"
+L["Repeatable"] = "Wiederholbar"
+L["Turn in %d now"] = "Jetzt %d abgeben"
+L["once"] = "einmalig"
+L["repeats"] = "wiederholbar"
+L["%d more"] = "noch %d"
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Zurück zu %s"

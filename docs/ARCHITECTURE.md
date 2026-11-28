@@ -4464,7 +4464,7 @@ gather steps. The way is never stored on a step; only the goals' own bag-count
 latches are, as for `collect` and `buy`.
 
 ```lua
-Polestar.Materials.Way(guide, item, player) -> "gather" | "buy", reason   -- first rule that fits: Self-Found (C_PlayerInfo.IsSelfFoundActive) gathers ("selfFound"); no auction goal for the character gathers ("noBuy"), no gather goal buys ("noGather"); the player's pick ("picked"); Buy all ("mode"); Gather all, buying what takes a profession or rank the character lacks ("skill"); Mix: that too, mobs more than Materials.LOW (2) levels above ("low"), a bag count with no place more than Materials.PAST (5) levels past its mobs ("past"), else gather ("mix")
+Polestar.Materials.Way(guide, item, player[, farmMinutes]) -> "gather" | "buy", reason   -- first rule that fits: Self-Found (C_PlayerInfo.IsSelfFoundActive) gathers ("selfFound"); no auction goal for the character gathers ("noBuy"), no gather goal buys ("noGather"); the player's pick ("picked"); Buy all ("mode"); Gather all, buying what takes a profession or rank the character lacks ("skill"); Mix: that too, mobs more than Materials.LOW (2) levels above ("low"), a bag count with no place more than Materials.PAST (5) levels past its mobs ("past"), a farm of what is still needed longer than Materials.LONG (45) minutes ("long": farmMinutes(), the Engine's Engine.FarmMinutes(item): the current stretch's need at the farm spot's rate, Core/KindCraft.lua), else gather ("mix")
 Polestar.Materials.Mode(guideId[, item]) -> mode, answered, pick   -- the character's answer for the guide (CharState().materials.guides[guideId] = { mode, ways }), else Options' default (`professions.materials`: "ask", the default, reads Mix)
 Polestar.Materials.Asks(guideId) -> bool                         -- no answer yet, the default is to ask and Later never told it (never Self-Found)
 Polestar.Materials.Dismiss(guideId)                              -- Later on the card: the default stays, the guide asks no more
@@ -9957,6 +9957,70 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   `UI/GuideFrameMenu.lua`, the While you're here filter in
   `UI/GuideFrameHere.lua`. A layout that draws a kind its own way reads
   the same table.
+- **Guide kind regions** (`UI/GuideFrameRegions.lua`; design in
+  docs/DESIGN.md, "The Guide Window"): a kind with regions shows them where
+  the card's header and goal rows sit, in order, after the banner and before
+  Then:, Up next and the foot; a kind without (leveling, class, collectible,
+  exploration, misc) keeps today's card. The contract every kind's files share:
+
+  ```lua
+  GF.REGIONS = {
+    profession = { "meter", "stretch", "get", "step", "shopping" },
+    reputation = { "meter", "turnin", "step", "more" },
+    dungeon    = { "brief", "ready", "step", "pickups", "entrance" },   -- outside its instance
+    -- "step": the card's own header and goal rows there, the leveling view's (GF.LayoutRegionsAfter
+    -- lays the regions after it out under the goals area and the step's tip). A profession guide's
+    -- train, learn, buy and go-to steps read there; its craft and get steps are goal rows of the
+    -- "stretch" and "get" regions (GF.NewGoalRow, GF.PaintGoalRow), which cover the step's goals
+  }
+  GF.RegionOverride(view, kind) -> { id, ... } | nil   -- a part taking the card for any kind
+                                                      -- (the docked dungeon tracker: { "tracker" })
+  GF.RegionsFor(view, kind) = (GF.RegionOverride and GF.RegionOverride(view, kind)) or GF.REGIONS[kind]
+  GF.RegisterRegion(id, {
+    build  = function(parent) -> frame,                -- once; frames per window (live + settings copy)
+    model  = function(view, kind) -> model | nil,      -- nil: the region is left out (and its height)
+    paint  = function(frame, model, mode),             -- optional: text and colours, on a render only
+    layout = function(frame, model, width, mode) -> h, -- mode "standard" | "compact"; measures and anchors only
+  })
+  Engine.KindModel(region, view[, kind]) -> model     -- pure data, no frames: the window, tests, preview
+  Engine.KindModels[region] = function(view, kind)    -- each kind's model makers (Core/KindCraft.lua,
+                                                      -- Core/KindDungeon.lua)
+  ```
+
+  A model's `covers` (goal indexes of the step, a list or a set) takes those
+  goals' rows off the card; with every open goal covered the step's header
+  goes too. A region frame is a part in `Theme.GuideParts()` under its id and
+  is offered to `guidePlace` by its id (Atlas places `turnin` and `pickups`
+  in cards). `layout` never builds
+  strings: `paint` does, on a render, not on a drag-resize. Model shapes:
+
+  ```lua
+  meter    = { kind = "skill"|"rep", name, nameKind, value, max, rank, frac, learned, seg = { a, b }, line }
+  stretch  = { item, recipe, name, quality, colour = "orange"|"yellow"|"green"|"grey", yellow, green, grey,
+               made, left, moveOn, learned, spell, step, goalIndex, done }
+               -- made: the recipe's casts counted (never guessed from the skill); left: the crafts the skill still takes
+  get      = { items = { { item, name, quality, need, have, goalIndex, done,
+               ways = { { way = "gather"|"buy"|"vendor", current, goalIndex, verb = "mine"|"herb"|"skin"|"fish"|
+                          "disenchant"|"make"|"farm", npc, map, loop, minutes, rate, levels, copper } } } } }
+  shopping = { rows = { { item, name, quality, have, need, toGet, way = "gather"|"buy"|"vendor" } }, met,
+               buy = { { item, name, count } } }
+  turnin   = { quest, title, repeatable, items = { { item, count } }, rep, npc, map, ready }
+  more     = { { quest, title, rep, once, progress = { cur, max }, from, current, step, goalIndex }, covers = { goal index, ... } }
+  brief    = { key, name, lo, hi, best, players, zone }      ready = { level, best, floor, group = { n, max, names } }
+  pickups  = { held, total, missing = { { quest, title, npc, where, onWay, minutesOff, xp } } }
+  entrance = { map, x, y, eta, cap = { used, max }, needs }
+  tracker  = { key, name, bossesDone, bossesTotal, elapsed, loot = { { item, boss, quest, how, until } },
+               quests = { { id, title, done, objectives = { { text, cur, max, done, boss, pending } } } },
+               bosses = { { order, name, npc, state = "dead"|"next"|"ahead", role, ties = { { how, item, quest } } } },
+               use = { { item, quest } } }
+  ```
+
+  Skin API names the regions add (each behind its capability): parts in
+  `Theme.GuideParts()` (`guideParts.kind`), hooks `guideKindRow(row, item,
+  info)` and `guideMeter(meter, info)`, `guidePlace` names `meter`,
+  `stretch`, `get`, `shopping`, `turnin`, `more`, `pickups`, `guideSpace`
+  names `bossRow`, tokens `craftOrange`, `craftYellow`, `craftGreen`,
+  `craftGrey`; the dungeon tracker's `trackerPlace(name, frame, width, height)`.
 - **Guide window** (`UI/GuideFrame.lua`): tab strip (each tab's close button
   faint at rest, full under the pointer; right-click for Choose guide, Close
   tab, Move left/right; middle-click closes), a slim navigator (prev,

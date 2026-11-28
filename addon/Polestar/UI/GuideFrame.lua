@@ -224,7 +224,10 @@ GF.Part(function(GF)
 
 	local F, strip, nav, body, card, person, after, along, upnext, empty, grip, band, banner, foot, goals
 	local rows, upRows, alongRows, tabButtons, lines = {}, {}, {}, {}, {}
+	-- The goal rows the guide kinds' regions made (GF.NewGoalRow): the look passes dress them with the goals area's.
+	local kindRows = {}
 	GF.rows, GF.upRows, GF.alongRows, GF.tabs, GF.lines = rows, upRows, alongRows, tabButtons, lines -- the pools, for inspection (tests, preview)
+	GF.kindRows = kindRows
 	local view -- the step view on screen
 	local focusGroup -- the group on screen
 	local shownIndex, shownGuide, shownFocus -- what the card shows, to tell a change from an update
@@ -548,6 +551,40 @@ GF.Part(function(GF)
 	end
 	GF.TooltipAnchor = tooltipAnchor
 
+	-- The spell a craft goal, or a learn goal of a profession guide, stands for: the recipe's spell, whose icon and
+	-- tooltip the row shows when the recipe makes no item (an enchant, a smelt, a transmute).
+	function GF.RecipeSpell(goal)
+		local spell = goal and goal.spell
+		if type(spell) ~= "number" then return nil end
+		if goal.t == "craft" then return spell end
+		if goal.t == "learn" then
+			local E = Engine()
+			return E and E.GuideKind and E.GuideKind() == "profession" and spell or nil
+		end
+		return nil
+	end
+
+	-- The icon a goal row wears in place of its verb's glyph (the game's own art), or nil for the glyph: a craft's item
+	-- or, with none, its recipe's spell; a learn step's spell; a profession guide's materials (collect, buy, the
+	-- Auction House) their item. The glyph stays only where the client gives nothing.
+	function GF.GoalIcon(goal)
+		local C = ns.Compat
+		if not goal then return nil end
+		local item = type(goal.item) == "number" and goal.item or nil
+		if goal.t == "craft" then
+			return (item and C.ItemIcon and C.ItemIcon(item)) or (goal.spell and C.SpellIcon and C.SpellIcon(goal.spell)) or nil
+		end
+		if goal.t == "learn" then
+			local spell = GF.RecipeSpell(goal)
+			return spell and C.SpellIcon and C.SpellIcon(spell) or nil
+		end
+		if item and (goal.t == "collect" or goal.t == "buy" or goal.t == "auction") then
+			local E = Engine()
+			return E and E.GuideKind and E.GuideKind() == "profession" and C.ItemIcon and C.ItemIcon(item) or nil
+		end
+		return nil
+	end
+
 	local function goalTooltip(row)
 		local goal = row.psGoal
 		if not goal then return end
@@ -573,7 +610,9 @@ GF.Part(function(GF)
 			lines[#lines + 1] = { left = L["NPC"], right = name and (name .. id .. goal.npc .. "|r") or ("#" .. goal.npc) }
 		end
 		-- An item goal shows the game's tooltip of its item, the guide's lines under it.
-		local itemTip = goal.item and goal.subjectKind == "item" and W.ItemTip and W.TooltipLines
+		local itemTip = goal.item and (goal.subjectKind == "item" or goal.t == "craft") and W.ItemTip and W.TooltipLines
+		-- A recipe with no item of its own: the recipe's tooltip.
+		local recipe = not itemTip and W.RecipeTip and W.TooltipLines and GF.RecipeSpell(goal) or nil
 		if goal.item and not itemTip then
 			lines[#lines + 1] = { left = L["Item"], right = "#" .. goal.item }
 		end
@@ -609,7 +648,7 @@ GF.Part(function(GF)
 			local text = UI.GoalProgress(goal)
 			if text then lines[#lines + 1] = { left = L["Progress"], right = text } end
 		end
-		if goal.spell then lines[#lines + 1] = { left = L["Spell"], right = "#" .. goal.spell } end
+		if goal.spell and not recipe then lines[#lines + 1] = { left = L["Spell"], right = "#" .. goal.spell } end
 		if goal.achievement then
 			lines[#lines + 1] = { left = L["Achievement"], right = "#" .. goal.achievement .. (goal.criteria and ("  \194\183  " .. L["criterion"] .. " " .. goal.criteria) or "") }
 		end
@@ -641,6 +680,14 @@ GF.Part(function(GF)
 		end
 		if itemTip then
 			W.ItemTip(row, goal.item, function(tip)
+				tip:AddLine(" ")
+				tip:AddLine(goal.text or "", 1, 1, 1, true)
+				W.TooltipLines(tip, lines)
+			end, tooltipAnchor())
+			return
+		end
+		if recipe then
+			W.RecipeTip(row, recipe, function(tip)
 				tip:AddLine(" ")
 				tip:AddLine(goal.text or "", 1, 1, 1, true)
 				W.TooltipLines(tip, lines)
@@ -769,10 +816,11 @@ GF.Part(function(GF)
 		W.HideTooltip(row)
 	end
 
-	local function goalRow(i)
-		local r = rows[i]
-		if r then return r end
-		r = CreateFrame("Button", nil, goals.Child)
+	-- A goal row under `parent`: the goals area's own (goalRow), and a guide
+	-- kind region's list that reads as goal rows (GF.NewGoalRow: the dungeon
+	-- window's pick-ups, painted with GF.PaintGoalRow, measured with GF.MeasureRow).
+	local function buildRow(parent)
+		local r = CreateFrame("Button", nil, parent)
 		r:RegisterForClicks("LeftButtonUp", "RightButtonUp", "MiddleButtonUp")
 		r.Hover = r:CreateTexture(nil, "BACKGROUND")
 		r.Hover:SetTexture(Theme.Media("white"))
@@ -893,6 +941,18 @@ GF.Part(function(GF)
 		r:SetScript("OnClick", rowClick)
 		r:SetScript("OnEnter", rowEnter)
 		r:SetScript("OnLeave", rowLeave)
+		return r
+	end
+	function GF.NewGoalRow(parent)
+		local r = buildRow(parent)
+		kindRows[#kindRows + 1] = r
+		return r
+	end
+
+	local function goalRow(i)
+		local r = rows[i]
+		if r then return r end
+		r = buildRow(goals.Child)
 		rows[i] = r
 		return r
 	end
@@ -939,12 +999,22 @@ GF.Part(function(GF)
 		local status = goal.status
 		local done = status == "done"
 		local skipped = status == "skipped"
-		r.Icon:SetTexture(done and Theme.Media("check") or (goal.dismissed and Theme.Media("skip")) or Theme.VerbIcon(goal.t))
-		if skipped then
-			W.Color(r.Icon, "textMuted", 0.8)
+		-- A recipe's or a material's own art where the client has it (GF.GoalIcon), the verb's glyph otherwise.
+		local art = not (done or skipped or goal.dismissed) and GF.GoalIcon(goal) or nil
+		if art then
+			r.Icon:SetTexture(art)
+			r.Icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+			W.Uncolor(r.Icon)
+			r.Icon:SetVertexColor(1, 1, 1, 1)
 		else
-			-- Gold is the live goal's alone; a goal at rest is dim.
-			W.Color(r.Icon, done and "success" or (current and "accent" or "textDim"))
+			r.Icon:SetTexture(done and Theme.Media("check") or (goal.dismissed and Theme.Media("skip")) or Theme.VerbIcon(goal.t))
+			r.Icon:SetTexCoord(0, 1, 0, 1)
+			if skipped then
+				W.Color(r.Icon, "textMuted", 0.8)
+			else
+				-- Gold is the live goal's alone; a goal at rest is dim.
+				W.Color(r.Icon, done and "success" or (current and "accent" or "textDim"))
+			end
 		end
 		-- The game's looks light the goal to do now with their own art.
 		r.psKitLit = Theme.KitRowLit(r, current and not done and not skipped and not transparent(), nil, GF.LookSpace("litInset", Theme.Metric("guideLitInset", 4))) or nil
@@ -1027,6 +1097,12 @@ GF.Part(function(GF)
 		end
 		info.current, info.done, info.skipped = current and true or false, done, skipped
 		GF.Hook("guideRow", r, goal, info)
+	end
+	-- A region's goal row (GF.NewGoalRow) painted as the goals area paints one:
+	-- its goal view (a step's own, or one with the same fields), `current` the
+	-- arrow's target. The party, escort and finder lines are the step's rows' to say.
+	function GF.PaintGoalRow(r, goal, current)
+		paintRow(r, goal, false, false, current, true, true, true, nil, nil, nil, true)
 	end
 
 	local function layoutBar(b, tw)
@@ -2679,7 +2755,7 @@ GF.Part(function(GF)
 			local goal = v.goals[gi]
 			local ran, taken
 			if goal then ran, taken = GF.HookValue("guideTakes", goal) end
-			if goal and goal.status ~= "na" and not goal.folded and not (ran and taken == true) then
+			if goal and goal.status ~= "na" and not goal.folded and not (ran and taken == true) and not GF.RegionCovers(v, gi) then
 				list[#list + 1] = UI.ReadingGoal(v, goal)
 				if not goal.header then others = others + 1 end
 			end
@@ -2709,7 +2785,7 @@ GF.Part(function(GF)
 		local fold = CC and E and E.GetGuide and CC.Fold(E.GetGuide(), v)
 		local list = {}
 		for gi, goal in ipairs(v.goals) do
-			if goal.status ~= "na" and not goal.folded and gi ~= fold and not (header and header.index == gi) then
+			if goal.status ~= "na" and not goal.folded and gi ~= fold and not (header and header.index == gi) and not GF.RegionCovers(v, gi) then
 				list[#list + 1] = UI.ReadingGoal(v, goal)
 			end
 		end
@@ -2806,6 +2882,9 @@ GF.Part(function(GF)
 	-- (with "Show the whole step", or on a done step, every goal as written).
 	-- sameFocus = repaint in place; a goal that just turned done pops and folds.
 	local function fillCard(sameFocus)
+		-- The guide kind's regions (UI/GuideFrameRegions.lua) first: the goals they
+		-- stand for leave the rows below.
+		GF.FillRegions(view)
 		local groups, focus = UI.StepGroups(view)
 		local g = shownGroup(view, groups, focus)
 		focusGroup = g
@@ -2827,7 +2906,8 @@ GF.Part(function(GF)
 		local sv = view.section
 		card.Section:SetText(sv and sv.title or "")
 		if sv then W.Color(card.Section, sv.state == "current" and "accent" or "textDim") end
-		card.Section:SetShown(sv ~= nil)
+		-- The kind's skill meter (UI/GuideFrameKindCraft.lua) says it already.
+		card.Section:SetShown(sv ~= nil and not GF.RegionShown("meter"))
 		person:Show()
 		-- A class quest's step: the class card, its colour on the step's quest
 		-- names (the live window's alone).
@@ -3235,6 +3315,8 @@ GF.Part(function(GF)
 				end
 			end
 		end
+		-- With the regions standing for every goal, the step's header goes too.
+		if n == 0 and GF.RegionsActive() then person:Hide() end
 		for gi, goal in ipairs(view.goals) do model.last[gi] = goal.status end
 		for i = n + 1, #rows do
 			local r = rows[i]
@@ -3258,6 +3340,10 @@ GF.Part(function(GF)
 		card.Tip.psImage = pic
 		card.Tip.Text:SetText(note or (pic and L["Picture of this spot"]) or "")
 		card.Tip:SetShown(note ~= nil or pic ~= nil)
+		-- A profession guide's tip is one short line under the step, never opened: the whole text is its tooltip.
+		card.Tip.psLine = E and E.GuideKind and E.GuideKind() == "profession" and true or nil
+		card.Tip.psNote = note
+		card.Tip.Toggle:SetShown(not card.Tip.psLine)
 		W.SetIcon(card.Tip.Toggle, tipOpen and "chevron-up" or "chevron-down")
 		return groups, focus
 	end
@@ -3788,11 +3874,16 @@ GF.Part(function(GF)
 		tip.Toggle:EnableMouse(false)
 		tip.Toggle:SetPoint("TOPLEFT", tip, "TOPLEFT", PAD - 2, -3)
 		tip:SetScript("OnClick", function()
+			if tip.psLine then return end
 			tipOpen = not tipOpen
 			W.SetIcon(tip.Toggle, tipOpen and "chevron-up" or "chevron-down")
 			GF.Layout()
 		end)
-		tip:SetScript("OnEnter", function() GF.HoverIn() end)
+		tip:SetScript("OnEnter", function()
+			GF.HoverIn()
+			if tip.psLine and tip.psNote then W.Tooltip(tip, "ANCHOR_TOP", tip.psNote) end
+		end)
+		tip:SetScript("OnLeave", function() W.HideTooltip(tip) end)
 		card.Tip = tip
 
 		-- "Then: Gazrog" on the left, "Person 2 of 8" on the right.

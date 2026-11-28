@@ -4,6 +4,8 @@
 //! the skin in use (one hidden by a closed window above it as that window shows), the floating ones on the window
 //! skin (Halo's veil, not a menu's fill), and the quest item and
 //! travel buttons' hover wash follows the skin's.
+//! A profession guide's regions (UI/GuideFrameKindCraft.lua) are swept too: the craft row's Open button and a way's
+//! button, each on its own step, in every built-in look and every look of Polestar_Skins.
 
 use forge_addontest::codex::{fixture, write_codex_pack, CodexOpts};
 use forge_addontest::{emitted, Addon, RunAddon};
@@ -22,6 +24,48 @@ Polestar.Rares.Toast.Show({ kind = "rare", name = "Mother Fang", map = 1429, x =
 Polestar.UI.ShowCopy("Copy", "text")
 Polestar.UI.ShowCommandBox()
 Polestar.UI.Materials.Show()
+-- A profession guide in the guide window (its kind's regions, UI/GuideFrameKindCraft.lua): Tailoring 87, the craft
+-- step's Open Tailoring, the get step's ways with their buttons, the shopping list's Buy the whole list.
+local w = stub.world
+w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.moveTo(1429, 48, 42)
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide({ id = "test/craft", pack = "test", title = "Tailoring 1-300", minLevel = 5, maxLevel = 60, category = "Professions",
+	sections = { { skill = "Tailoring", skillLine = 197, from = 75, to = 150 } },
+	steps = {
+		{ title = "Get Wool Cloth", section = 1, goals = {
+			{ t = "collect", item = 2592, itemName = "Wool Cloth", count = 288, gather = { min = 15, max = 30 } },
+			{ t = "auction", item = 2592, itemName = "Wool Cloth", count = 288 } } },
+		{ title = "Woolen Cape to 100", section = 1, goals = { { t = "craft", spell = 2402, spellName = "Woolen Cape", item = 2584, itemName = "Woolen Cape",
+			skillLine = 197, untilSkill = 100, yellow = 80, grey = 115, reagents = { { item = 2592, itemName = "Wool Cloth", count = 3 } } } } },
+	} })
+Polestar.Compat.GetSkillRank = function(line) if line == 197 or line == "Tailoring" then return 87, 150 end return nil end
+w.items[2592] = 9
+Polestar.Set("ui.shown", true)
+Polestar.Engine.SetGuide("test/craft")
+stub.advance(1)
+local GF = Polestar.UI.GuideFrame
+Polestar.Engine.Goto(2); stub.advance(0.5)
+GF.Render(); GF.Layout()
+Polestar.Engine.Goto(1); stub.advance(0.5)
+GF.Render(); GF.Layout()
+-- Each part as it shows on its own step: the craft step's Open Tailoring, the get step's first way button shown (the
+-- Auction House's Buy list: the farm here has no spot to lead to).
+local function shownSkin(f) return f and f:IsVisible() and f.psSkin and f.psSkin.skin or false end
+local function kindSkins()
+	local k = {}
+	Polestar.Engine.Goto(2); stub.advance(0.2); GF.Render(); GF.Layout()
+	local stretch = GF.RegionFrame("stretch")
+	k.open = shownSkin(stretch and stretch.Row.psOpen)
+	Polestar.Engine.Goto(1); stub.advance(0.2); GF.Render(); GF.Layout()
+	local get = GF.RegionFrame("get")
+	local way = false
+	for _, r in ipairs(get and get.Ways or {}) do
+		if not way and r.psButton:IsVisible() then way = shownSkin(r.psButton) end
+	end
+	k.way = way
+	return k
+end
 -- The swept frames by global name: a name that is gone (a renamed frame) is reported missing, not skipped.
 local NAMES = {
 	timer = "PolestarFlightTimer", tracker = "PolestarInstanceTracker", party = "PolestarPartyPanel",
@@ -35,9 +79,10 @@ for k, name in pairs(NAMES) do
 	if f then named[k] = f else missing[#missing + 1] = k end
 end
 table.sort(missing)
--- Every frame a skin painted.
+-- Every frame a skin painted (a look's own pieces inside one, as the house look's tick box in a goal row's check,
+-- carry its state without being painted themselves).
 local painted = {}
-for _, f in ipairs(stub.frames) do if rawget(f, "psSkin") then painted[#painted + 1] = f end end
+for _, f in ipairs(stub.frames) do if rawget(f, "psSkin") and f.psSkin.skin then painted[#painted + 1] = f end end
 local function hover(b) local hl = b and rawget(b, "Hl"); return hl and { hl:GetVertexColor() } or false end
 local out = { missing = table.concat(missing, ","), painted = #painted, skins = {} }
 for _, key in ipairs(T.SKIN_ORDER) do
@@ -73,13 +118,27 @@ for _, key in ipairs(T.SKIN_ORDER) do
 	s.item = hover(PolestarQuestItemButton)
 	s.travel = hover(PolestarTravelButton)
 	s.wash = { T.Wash("hover") }
+	s.kind = kindSkins()
 	out.skins[key] = s
+end
+-- Our skins (Polestar_Skins): the guide kinds' parts painted in each.
+out.own = {}
+for _, key in ipairs({ "vellum", "lumen", "beacon", "aurora", "hairline", "umbra", "waymark", "lanterns", "sheen", "atlas" }) do
+	Polestar.Set("ui.skin", key)
+	out.own[key] = { registered = T.SkinInfo(key) ~= nil, kind = kindSkins() }
 end
 emit(out)
 "#;
 
 fn run() -> Value {
-	emitted(&RunAddon { stubs: vec!["stub_world.lua"], addons: vec![Addon::name("Polestar")], login: true, script: SCRIPT.into(), ..Default::default() }).remove(0)
+	emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		addons: vec![Addon::name("Polestar"), Addon::name("Polestar_Skins")],
+		login: true,
+		script: SCRIPT.into(),
+		..Default::default()
+	})
+	.remove(0)
 }
 
 #[test]
@@ -106,9 +165,26 @@ fn switching_the_skin_restyles_the_flight_timer_and_every_polestar_frame_live_13
 				assert_eq!(s[b], s["wash"], "{key}: the {b} button's hover wash is the skin's");
 			}
 		}
+		// The guide kinds' parts (UI/GuideFrameKindCraft.lua): the craft row's Open button and a way's button, each in
+		// the skin in use.
+		let kind = s["kind"].as_object().unwrap();
+		assert_eq!(kind.len(), 2, "{key}: every kind part reported");
+		for (name, skin) in kind {
+			assert_eq!(skin, &json!(key), "{key}: the profession guide's {name} painted in it");
+		}
 	}
 	assert_ne!(skins["polestar"]["wash"], skins["hearth"]["wash"], "the skins' hover washes differ");
 	assert!(skins["polestar"]["item"] != json!(false), "the quest item button was built");
+	let own = out["own"].as_object().unwrap();
+	assert_eq!(own.len(), 10, "every skin of Polestar_Skins swept");
+	for (key, s) in own {
+		assert_eq!(s["registered"], true, "{key}: registered");
+		for (name, skin) in s["kind"].as_object().unwrap() {
+			// A skin drawn over another's painters names both ("atlas/polestar").
+			let skin = skin.as_str().unwrap_or("");
+			assert!(skin == key || skin.starts_with(&format!("{key}/")), "{key}: the profession guide's {name} painted in it: {skin}");
+		}
+	}
 }
 
 // Free mode's Your quests page, its line on the guide window and its tab, through every skin, live: the hand-in card

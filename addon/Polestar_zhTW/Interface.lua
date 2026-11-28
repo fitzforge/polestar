@@ -702,6 +702,54 @@
 --   A long farm: most of it drops as you level
 --   or the Auction House
 
+-- Machine-translated, to be reviewed (the profession and reputation guides' window, 26 Nov 2026): translated by an
+-- AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
+-- keep or fix its line below, and take its key off this list.
+--   %d made
+--   %d ready
+--   %s a turn-in
+--   about %d to go
+--   Learn %s first
+--   %s loop on your map
+--   %s more
+--   %s more, about %s at your last search
+--   Buy it at the Auction House
+--   Buy it from %s
+--   Buy it from a vendor
+--   Buy list
+--   Buy the whole list
+--   Craft %s until %d
+--   Disenchant green armour
+--   Farm it
+--   Fish it
+--   Get %d %s
+--   Make it
+--   Mine it
+--   Not learned yet
+--   Pick it
+--   Pick one way:
+--   Requires Level %d-%d
+--   Shopping list
+--   Skin it
+--   about %d an hour
+--   about %d min for the rest
+--   %s reached
+--   %s to %s
+--   %s to %s  \194\183  about %d turn-ins
+--   +%d each
+--   +%d once
+--   +%d reputation
+--   A long farm: bought instead
+--   Expert
+--   Green
+--   More reputation
+--   Next turn-in: %d more %s
+--   Open list
+--   Repeatable
+--   Turn in %d now
+--   once
+--   repeats
+--   %d more
 local ns = Polestar
 if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "zhTW") then return end
 local L = ns.L
@@ -6055,6 +6103,53 @@ L["Turn Free mode off on its Main page or from the guide window's menu: the arro
 -- UI/GuideFrameTabs.lua
 -- L["Move up"] = ""
 -- L["Move down"] = ""
+
+-- UI/GuideFrameKindCraft.lua
+L["%d made"] = "已製作 %d"
+L["%d ready"] = "%d 份就緒"
+L["%s a turn-in"] = "每次上繳 %s"
+L["about %d to go"] = "還差約 %d"
+L["Learn %s first"] = "先學習%s"
+L["%s loop on your map"] = "地圖上的%s路線"
+L["%s more"] = "還差 %s"
+L["%s more, about %s at your last search"] = "還差 %s，依你上次搜尋約 %s"
+L["Buy it at the Auction House"] = "在拍賣場購買"
+L["Buy it from %s"] = "向%s購買"
+L["Buy it from a vendor"] = "向商人購買"
+L["Buy list"] = "購物清單"
+L["Buy the whole list"] = "購買整張清單"
+L["Craft %s until %d"] = "製作%s直到 %d"
+L["Disenchant green armour"] = "分解綠色護甲"
+L["Farm it"] = "自己刷"
+L["Fish it"] = "釣魚獲得"
+L["Get %d %s"] = "取得 %d 個%s"
+L["Make it"] = "自己製作"
+L["Mine it"] = "採礦獲得"
+L["Not learned yet"] = "尚未學習"
+L["Pick it"] = "採藥獲得"
+L["Pick one way:"] = "選一種方式："
+L["Requires Level %d-%d"] = "需要等級 %d-%d"
+L["Shopping list"] = "採購清單"
+L["Skin it"] = "剝皮獲得"
+L["about %d an hour"] = "每小時約 %d"
+L["about %d min for the rest"] = "剩餘約 %d 分鐘"
+L["%s reached"] = "已達到%s"
+L["%s to %s"] = "%s 至%s"
+L["%s to %s  \194\183  about %d turn-ins"] = "%s 至%s  \194\183  約 %d 次上繳"
+L["+%d each"] = "每次 +%d"
+L["+%d once"] = "一次 +%d"
+L["+%d reputation"] = "聲望 +%d"
+L["A long farm: bought instead"] = "刷取太久：改為購買"
+L["Expert"] = "專家"
+L["Green"] = "綠色"
+L["More reputation"] = "更多聲望"
+L["Next turn-in: %d more %s"] = "下次上繳：還差 %d 個%s"
+L["Open list"] = "開啟清單"
+L["Repeatable"] = "可重複"
+L["Turn in %d now"] = "現在上繳 %d 次"
+L["once"] = "一次"
+L["repeats"] = "可重複"
+L["%d more"] = "還差 %d"
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "返回%s"
