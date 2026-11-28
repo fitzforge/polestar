@@ -37,7 +37,7 @@ function stepsOf(text) {
 			const [, verb, rest = ''] = /^ {2}(\S+)\s*(.*)$/.exec(l);
 			if (verb === 'when') cur.when.push(rest);
 			else if (verb === 'tip') cur.tip = rest;
-			else if (verb !== 'loop' && verb !== 'zone' && verb !== 'only') cur.goals.push({ verb, rest });
+			else if (verb !== 'loop' && verb !== 'area' && verb !== 'zone' && verb !== 'only') cur.goals.push({ verb, rest });
 		}
 	});
 	return out;
@@ -237,16 +237,16 @@ test('no skinning loop targets a creature that cannot be skinned (#4504)', { ski
 
 // Fitz's in-game test (Mining, 'Get 140 Copper Ore' offered the Auction House and put the ore on the Shopping list):
 // a gathering guide never offers to buy what its own profession gathers, nor does a paired guide for what its
-// gathering profession gathers: those are gathered (`collect … gather` with loops), with no `auction` goal, so the
+// gathering profession gathers: those are gathered (`collect … gather` with areas, Fishing's loops), with no `auction` goal, so the
 // Materials window has no choice for them and the Shopping list holds only what is really bought. A crafting-only
 // guide still offers the Auction House beside the gathering.
 test('gathering and paired guides never offer to buy what their gathering profession gathers; crafting guides still do', () => {
 	const GATHERS = { mining: 'Mining', herbalism: 'Herbalism', skinning: 'Skinning', fishing: 'Fishing', 'mining-blacksmithing': 'Mining', 'mining-engineering': 'Mining', 'herbalism-alchemy': 'Herbalism', 'skinning-leatherworking': 'Skinning', 'fishing-cooking': 'Fishing' };
 	for (const [name, prof] of Object.entries(GATHERS).filter(([n]) => exists(n))) {
 		const text = read(name);
-		// Gathered: what a step gathers on its loops (a rare find with no loop, Silver Ore, stays a buy).
+		// Gathered: what a step gathers in its areas or loops (a rare find with none, Silver Ore, stays a buy).
 		const gathered = new Set();
-		for (const block of text.split('\nstep ').filter((b) => /\n {2}loop /.test(b))) for (const m of block.matchAll(new RegExp(`^ {2}collect (\\d+) x\\d+.* gather ${prof}\\b`, 'gm'))) gathered.add(m[1]);
+		for (const block of text.split('\nstep ').filter((b) => /\n {2}(?:loop|area) /.test(b))) for (const m of block.matchAll(new RegExp(`^ {2}collect (\\d+) x\\d+.* gather ${prof}\\b`, 'gm'))) gathered.add(m[1]);
 		const bought = [...text.matchAll(/^ {2}auction (\d+) /gm)].map((m) => m[1]).filter((id) => gathered.has(id));
 		assert.deepEqual([...new Set(bought)], [], `${name}: ${prof} gathers these, yet the guide offers to buy them (the Shopping list would list them)`);
 	}
@@ -258,7 +258,7 @@ test('gathering and paired guides never offer to buy what their gathering profes
 		}
 	}
 	const smith = read('blacksmithing');
-	assert.match(smith, /^ {2}collect 2835 x\d+ gather Mining 1\n(?: {2}loop [^\n]+\n)+ {2}auction 2835 x\d+$/m, 'Blacksmithing still offers Rough Stone at the Auction House');
+	assert.match(smith, /^ {2}collect 2835 x\d+ gather Mining 1\n(?: {2}area [^\n]+\n)+ {2}auction 2835 x\d+$/m, 'Blacksmithing still offers Rough Stone at the Auction House');
 });
 
 // Fitz's in-game test (Mining, 'Cast Find Minerals'): a row that has the player cast a spell says where the spell
