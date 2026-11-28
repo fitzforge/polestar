@@ -9,5 +9,5 @@ section: players
   vendor gets its own step, naming who sells it, on the trip before you need it.
 - Blacksmithing: with the Radiant Boots plans but not the leggings plans, the
   guide now takes you from 290 to 300 too.
-- Materials window: a gathering way reads "needs Mining skill 65" instead of
-  "Mining 65".
+- Profession guides: a material bought because a gathering skill is missing
+  reads "needs Mining skill 65" instead of "Mining 65".

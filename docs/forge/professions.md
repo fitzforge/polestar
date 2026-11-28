@@ -119,7 +119,7 @@ the same stand safety, or is reported by the build (`note: … has no safe loop`
 ## Profession guide rules
 
 1. **Every material has a Get it way.** In a crafting guide a material the Auction House sells is written both
-   ways (a `collect … gather` and an `auction`), so Gather, Buy and Mix all work (docs/GUIDE_FORMAT.md,
+   ways (a `collect … gather` and an `auction`), so the get step offers both (docs/GUIDE_FORMAT.md,
    "Materials"). A gathering guide never offers to buy what its own profession gathers, nor a paired guide what
    its gathering profession gathers: those are `collect … gather` with loops and no `auction`, so the Shopping
    list holds only what is really bought (a pick, a knife, lures, thread). Every step that casts a spell says
@@ -216,5 +216,5 @@ professions' ranks trained on one visit when both are due.
 - **Header.** `kind profession` and `skills <Gathering>, <Crafting>`; a paired guide's sections alternate
   between its two skills, each rising in order (lint checks each profession's order on its own).
 - **The Materials way.** A material a paired guide gathers itself (`collect … gather` beside an
-  `auction`) is gathered by default, whatever Options' default for new guides says: the guide is there to
-  level the gathering skill too. Mix's per-item pick (Buy) and Buy all still buy it.
+  `auction`) is gathered by default whenever the character has the gathering skill, even past its levels or
+  for a long farm: the guide is there to level that skill too. The player's pick (Buy) on the step still buys it.
