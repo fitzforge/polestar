@@ -7553,14 +7553,63 @@ local function waypointOf(g, goal, at, s, held)
 	local ac = goal.candidates and Own.isAreaGoal(goal) and chosen(goal) or nil
 	return {
 		map = map, x = x, y = y, f = f, z = z,
-		label = walk and (Own.rides() and L["Ride to %s"] or L["Walk to %s"]):format(subject) or (goalText(goal, verb, subject, detail, kind)),
+		label = (ac and Own.areaLabel(goal, s, ac, subject))
+			or walk and (Own.rides() and L["Ride to %s"] or L["Walk to %s"]):format(subject) or (goalText(goal, verb, subject, detail, kind)),
 		stepIndex = s, goalIndex = g, kind = goal.t, quest = goal.quest,
 		r = goal.r or DEFAULT_RADIUS, area = area,
 		placeGoal = (at ~= nil or (goal.t == "goto" and goal.area ~= nil)) or nil,
 		search = area and (goal.spread or exact) or nil,
 		spots = many and goal.spots or nil, spot = many and Spots.index(goal) or nil, exact = many and exact or nil,
-		areaCand = ac,
+		areaCand = ac, place = ac and Own.areaPlace(ac) or nil,
 	}
+end
+
+-- A gathering area's place as a journey's last walk names it ("Walk to Red Cloud Mesa"): its subzone, open ground's
+-- nearest one.
+function Own.areaPlace(c)
+	return (c.aid and ns.Names and ns.Names.Area and ns.Names.Area(c.aid)) or c.area or nil
+end
+
+-- The arrow's (and the journey's) label for a gathering area goal: what to do there, in the action words, and where
+-- ("Mine Copper Veins in Red Cloud Mesa", "Mine Rough Stone near Bael'dun Digsite, Mulgore", "Skin Durotar Tiger and
+-- Scorpid Worker in Razormane Grounds"), never the goal's "Raise Mining to 65". A skill goal: its step's title before
+-- the " · " where-part, without its "until N" (the count column says it); Skinning names the area's beasts (two at
+-- most); a collect (a crafting guide's material gathered): the line's verb and the item. nil: no words for it.
+function Own.areaLabel(goal, s, c, subject)
+	local line = Own.gatherLine(goal)
+	local what
+	local ids = line == 393 and Own.areaBeastIds(c) or nil
+	if ids then
+		local N, names = ns.Names, {}
+		for _, id in ipairs(ids) do
+			local n = N and N.Npc and N.Npc(id)
+			if n and n ~= "" then names[#names + 1] = n end
+		end
+		local who = names[1]
+		if #names == 2 then who = L["%s and %s"]:format(names[1], names[2]) end
+		if #names > 2 then who = L["%s and %d more"]:format(names[1], #names - 1) end
+		if who then what = L["Skin %s"]:format(who) end
+	end
+	if not what and goal.t == "skill" then
+		local title = guide and guide.steps[s] and guide.steps[s].title
+		local head = type(title) == "string" and (title:match("^(.-) \194\183 ") or title) or nil
+		if head and goal.level then head = head:gsub("%s+until%s+" .. tostring(goal.level) .. "$", "") end
+		if head and head ~= "" then what = head end
+	end
+	if not what and goal.t == "collect" and subject then
+		if line == 186 then what = L["Mine %s"]:format(subject)
+		elseif line == 182 then what = L["Gather %s"]:format(subject)
+		elseif line == 393 then what = L["Skin %s"]:format(subject)
+		elseif line == 356 then what = L["Fish for %s"]:format(subject) end
+	end
+	if not what then return nil end
+	local place = Own.areaPlace(c)
+	if not place then return what end
+	if c.near then
+		local C = Compat()
+		return L["%s near %s, %s"]:format(what, place, (C.GetMapName and C.GetMapName(c.map)) or "")
+	end
+	return L["%s in %s"]:format(what, place)
 end
 
 -- A "Go to" naming its step (the window's header) in a field group that holds
@@ -18814,7 +18863,7 @@ function Engine.AreaChoices(stepIndex, goalIndex)
 		local here = inside == c or (inside == nil and pc ~= nil and Own.areaInside(goal, c, pc, px, py))
 		local e = {
 			i = index[c], name = Own.areaName(c), zone = C.GetMapName and C.GetMapName(c.map) or nil, map = c.map,
-			count = tonumber(c.count), levels = Own.areaLevels(c), safeFrom = Own.loopLevel(c),
+			count = tonumber(c.count), levels = Own.areaLevels(c), beasts = Own.areaBeastIds(c), safeFrom = Own.loopLevel(c),
 			minutes = here and 0 or (s and s < Own.UNMEASURED and math.max(1, math.floor(s / 60 + 0.5))) or nil,
 			here = here, starter = c.starter == true, current = k == p.i, best = c == p.best, picked = Own.sameArea(c, pick),
 		}
@@ -18977,12 +19026,11 @@ function Engine.AreaRoam()
 		level = goal.t == "skill" and tonumber(goal.level) or nil, beasts = Own.areaBeastIds(c) }
 end
 
--- An area's creatures (its `beasts`, most first), at most three ids: the roam line names them.
+-- An area's creatures (its `beasts`, most first), every id: the roam line names two and counts the rest.
 function Own.areaBeastIds(c)
 	local out = {}
 	for npc in tostring(c.beasts or ""):gmatch("(%d+):%d+") do
 		out[#out + 1] = tonumber(npc)
-		if #out == 3 then break end
 	end
 	return out[1] and out or nil
 end

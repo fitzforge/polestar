@@ -1,0 +1,257 @@
+'use strict';
+// Node spawn markers (Nav/Nodes.lua; Polestar 0.4.4, Fitz: "I've loaded the guide for copper ore. Copper Ore spawn
+// locations have spawned on my map. I run around collecting and mine. Simple."). While a gathering guide's tab is
+// open, active or not, its current step's node kinds show on zone maps and the minimap: only the kinds the step names
+// (its areas' `nodes`), never every kind the skill could gather; never on a continent, nor on a view zoomed out past
+// the yards-per-unit limit; the minimap visits only the grid squares around the player and redraws only when its view
+// changes; the window's line under the areas says which spawns show, with the switch (nav.gatherNodes) that hides them
+// for every gathering tab and is kept over a reload; a crafting guide's material shows its spawns while it is gathered,
+// none while it is bought.
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { runAddon } = require('./helpers/lua');
+
+// The base-60 digits of Core/NodeData.lua (tools/lib/professions/gathering/spots.js): a point in 3599ths of the map.
+const DIGITS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWYabcdefghijklmnopqrstuvwy+/';
+const enc = (v) => {
+	const n = Math.max(0, Math.min(3599, Math.round((v / 100) * 3599)));
+	return DIGITS[Math.floor(n / 60)] + DIGITS[n % 60];
+};
+// n points on a grid inside [x0, x1] x [y0, y1] (map percent), deterministic.
+const grid = (n, x0, y0, x1, y1) => {
+	const side = Math.ceil(Math.sqrt(n));
+	let s = '';
+	for (let i = 0; i < n; i++) {
+		const x = x0 + ((i % side) + 0.5) * ((x1 - x0) / side);
+		const y = y0 + (Math.floor(i / side) + 0.5) * ((y1 - y0) / side);
+		s += enc(x) + enc(y);
+	}
+	return s;
+};
+// Mulgore (1412, live frame): 306 Copper Veins over the zone, a few Poor Copper Veins, Tin, Iron, Gold, Mithril,
+// herbs and pools; a creature for Skinning.
+const NODE_DATA = `Polestar.NodeData = {
+	kinds = {
+		{ "Copper Vein", 186, 1, 0, 2770, "2770,2835", 1731 },
+		{ "Poor Copper Vein", 186, 1, 1, 2770, "2770,2835", 562111 },
+		{ "Tin Vein", 186, 65, 0, 2771, "2771,2836", 1732 },
+		{ "Iron Deposit", 186, 125, 0, 2772, "2772", 1735 },
+		{ "Gold Vein", 186, 155, 0, 2776, "2776", 1734 },
+		{ "Mithril Deposit", 186, 175, 0, 3858, "3858", 2040 },
+		{ "Peacebloom", 182, 1, 0, 2447, "2447", 1618 },
+		{ "Silverleaf", 182, 1, 0, 765, "765", 1617 },
+		{ "Firefin Snapper School", 356, 1, 0, 6359, "", 180657 },
+	},
+	maps = {
+		[1412] = "l;1:${grid(306, 25, 15, 75, 90)};2:${grid(6, 44, 78, 48, 84)};3:${grid(40, 30, 30, 60, 60)};4:${grid(12, 60, 20, 70, 30)};5:${grid(8, 62, 22, 68, 28)};6:${grid(10, 61, 21, 69, 29)};7:${grid(60, 35, 40, 55, 70)};8:${grid(50, 36, 41, 56, 71)};9:${grid(9, 42, 58, 46, 62)}",
+	},
+	beasts = {
+		[2959] = { "Prairie Stalker", 7, "1412l:${grid(30, 40, 50, 60, 70)}" },
+	},
+}`;
+
+const POLY = 'poly = "40,78;48,78;48,86;40,86"';
+const area = (name, extra) => `{ map = 1412, x = 44, y = 82, faction = "AH", lvl = { min = 1, max = 1 }, lap = 300, count = 12, area = "${name}", ${extra}, ${POLY} }`;
+const MINING = `{ id = "test/mining", pack = "test", title = "Mining 1-300", minLevel = 1, maxLevel = 60, category = "Professions",
+	sections = { { skill = "Mining", skillLine = 186, from = 1, to = 300 } },
+	steps = {
+		{ title = "Mine 140 Copper Ore", section = 1, goals = {
+			{ t = "collect", item = 2770, itemName = "Copper Ore", count = 140, gather = { rank = 1, skill = "Mining", skillLine = 186 },
+				candidates = { ${area('Red Cloud Mesa', 'yield = 9, items = "2770,2835", nodes = "Copper Vein,Poor Copper Vein"')} } } } },
+		{ title = "Mine Copper and Tin until 125", section = 1, goals = {
+			{ t = "skill", skill = "Mining", skillLine = 186, level = 125, candidates = { ${area('Red Cloud Mesa', 'gain = 6, items = "2770,2771", nodes = "Copper Vein,Tin Vein"')} } } } },
+		{ title = "Mine Iron, Gold and Mithril until 230", section = 1, goals = {
+			{ t = "skill", skill = "Mining", skillLine = 186, level = 230, candidates = { ${area('Red Cloud Mesa', 'gain = 6, items = "2772,2776,3858", nodes = "Gold Vein,Iron Deposit,Mithril Deposit"')} } } } },
+	} }`;
+const HERBS = `{ id = "test/herbs", pack = "test", title = "Herbalism 1-300", minLevel = 1, maxLevel = 60, category = "Professions",
+	sections = { { skill = "Herbalism", skillLine = 182, from = 1, to = 300 } },
+	steps = { { title = "Gather Peacebloom and Silverleaf until 50", section = 1, goals = {
+		{ t = "skill", skill = "Herbalism", skillLine = 182, level = 50, candidates = { ${area('Red Cloud Mesa', 'gain = 6, items = "2447,765", nodes = "Peacebloom,Silverleaf"')} } } } } } }`;
+const FISHING = `{ id = "test/fishing", pack = "test", title = "Fishing 1-300", minLevel = 1, maxLevel = 60, category = "Professions",
+	sections = { { skill = "Fishing", skillLine = 356, from = 1, to = 300 } },
+	steps = { { title = "Fish until 75", section = 1, goals = { { t = "skill", skill = "Fishing", skillLine = 356, level = 75, map = 1412, x = 44, y = 60 } } } } }`;
+const SKINNING = `{ id = "test/skinning", pack = "test", title = "Skinning 1-300", minLevel = 1, maxLevel = 60, category = "Professions",
+	sections = { { skill = "Skinning", skillLine = 393, from = 1, to = 300 } },
+	steps = { { title = "Skin Prairie Stalkers until 50", section = 1, goals = {
+		{ t = "skill", skill = "Skinning", skillLine = 393, level = 50, candidates = { ${area('The Golden Plains', 'gain = 6, beasts = "2959:30", levels = { min = 6, max = 8 }')} } } } } } }`;
+const SMITHING = `{ id = "test/smithing", pack = "test", title = "Blacksmithing 1-300", minLevel = 1, maxLevel = 60, category = "Professions",
+	sections = { { skill = "Blacksmithing", skillLine = 164, from = 1, to = 75 } },
+	steps = { { title = "Get Rough Stone", section = 1, goals = {
+		{ t = "collect", item = 2835, itemName = "Rough Stone", count = 40, gather = { rank = 1, skill = "Mining", skillLine = 186 },
+			candidates = { ${area('Red Cloud Mesa', 'yield = 9, items = "2835", nodes = "Copper Vein"')} } },
+		{ t = "auction", item = 2835, itemName = "Rough Stone", count = 40 } } } } }`;
+const LEVELING = `{ id = "test/level", pack = "test", title = "Mulgore 1-10", minLevel = 1, maxLevel = 10,
+	steps = { { title = "Go to Bloodhoof Village", goals = { { t = "goto", map = 1412, x = 47, y = 59 } } } } }`;
+
+const script = (body) => `
+w = stub.world
+w.addMap(1412, { name = "Mulgore", c = 1, left = 2047.917, right = -3089.583, top = -272.917, bottom = -3697.917, parent = 1414 })
+w.addMap(1414, { name = "Kalimdor", c = 1, left = 12000, right = -12000, top = 12000, bottom = -12000, mapType = 2 })
+w.moveTo(1412, 44, 82)
+w.setZone("Mulgore", "Red Cloud Mesa")
+w.setLevel(9)
+${NODE_DATA}
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+for _, g in ipairs({ ${MINING}, ${HERBS}, ${FISHING}, ${SKINNING}, ${SMITHING}, ${LEVELING} }) do Polestar.RegisterGuide(g) end
+stub.login()
+stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.6)
+local C = Polestar.Compat
+-- Mining far enough for every test step; the other skills low, so their one-step guides stay open.
+local ranks = { [186] = 230, Mining = 230, [182] = 20, [356] = 20, [393] = 20 }
+C.GetSkillRank = function(line) if ranks[line] then return ranks[line], 300 end return nil end
+E, N, Nodes = Polestar.Engine, Polestar.Nav, Polestar.Nodes
+Polestar.Set("nav.worldPins", true); Polestar.Set("nav.minimapPins", true)
+-- The kinds shown now, by name (a beast's by its negative creature id).
+function shown()
+	local out = {}
+	for i, k in ipairs(Nodes.Selected()) do out[i] = k < 0 and ("beast " .. -k) or Nodes.Kinds()[k].name end
+	return out
+end
+-- Tabs: the guides open, \`active\` the one in front; the step each shows.
+function open(list, active)
+	for _, id in ipairs(list) do E.OpenTab(id, false) end
+	E.SetGuide(active); stub.advance(0.6)
+	N.layers.Update(); stub.advance(0.2)
+end
+-- The world map open on \`map\` at canvas scale \`scale\`, one frame run: the markers drawn there.
+function mapOn(map, scale)
+	stub.worldMapID = map
+	local canvas = WorldMapFrame:GetCanvas()
+	canvas:SetSize(1002, 668)
+	WorldMapFrame.ScrollContainer.currentScale = scale or 1
+	WorldMapFrame:Show()
+	stub.runMapFrame(WorldMapFrame, 0.05); stub.runMapFrame(WorldMapFrame, 0.05)
+	return Nodes.stats.worldShown
+end
+-- The saved variables as Lua (the reload's PolestarDB).
+function dump(v)
+	if type(v) == "string" then return string.format("%q", v) end
+	if type(v) ~= "table" then return tostring(v) end
+	local parts = {}
+	for k, x in pairs(v) do
+		if type(x) ~= "function" then parts[#parts + 1] = "[" .. (type(k) == "string" and string.format("%q", k) or tostring(k)) .. "] = " .. dump(x) end
+	end
+	return "{ " .. table.concat(parts, ", ") .. " }"
+end
+${body}`;
+
+const run = (body, saved) => runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], saved: saved ? { Polestar: saved } : undefined, script: script(body) }).emitted[0];
+
+test('an open Mining tab in the background shows its Copper step\'s veins on the zone map and the minimap, none on the continent', () => {
+	const out = run(`open({ "test/mining", "test/level" }, "test/level")
+local kinds = shown()
+local zone = mapOn(1412, 1)
+local continent = mapOn(1414, 1)
+local mm = Nodes.stats.mmShown
+emit({ kinds = kinds, zone = zone, continent = continent, mm = mm })`);
+	assert.deepEqual(out.kinds, ['Copper Vein', 'Poor Copper Vein'], 'the step\'s named kind and its variant, no other ore');
+	assert.equal(out.zone, 312, 'every Copper Vein spawn of Mulgore (306) and the Poor Copper Veins (6) on its zone map');
+	assert.equal(out.continent, 0, 'none on Kalimdor');
+	assert.ok(out.mm > 0, `rings on the minimap around the player: ${out.mm}`);
+});
+
+test('the kinds per step: Copper alone shows no Tin; Copper and Tin both; Iron, Gold and Mithril each with its own icon', () => {
+	const out = run(`open({ "test/mining" }, "test/mining")
+local copper = shown()
+E.Goto(2); stub.advance(0.6); Polestar.Fire("STEP_CHANGED"); stub.advance(0.2)
+local both = shown()
+E.Goto(3); stub.advance(0.6); Polestar.Fire("STEP_CHANGED"); stub.advance(0.2)
+local three = shown()
+local icons = {}
+for _, k in ipairs(Nodes.Selected()) do icons[#icons + 1] = Nodes.Kinds()[k].icon end
+local zone = mapOn(1412, 1)
+emit({ copper = copper, both = both, three = three, icons = icons, zone = zone })`);
+	assert.deepEqual(out.copper, ['Copper Vein', 'Poor Copper Vein']);
+	assert.ok(!out.copper.includes('Tin Vein'), 'no Tin on a Copper step');
+	assert.deepEqual(out.both, ['Copper Vein', 'Poor Copper Vein', 'Tin Vein']);
+	assert.deepEqual(out.three, ['Iron Deposit', 'Gold Vein', 'Mithril Deposit']);
+	assert.equal(new Set(out.icons).size, 3, 'three kinds, three icons');
+	assert.equal(out.zone, 30, 'their 12 + 8 + 10 spawns on the zone map');
+});
+
+test('Herbalism shows its step\'s herbs, Fishing the pools, Skinning its creatures; two gathering tabs show both', () => {
+	const out = run(`open({ "test/herbs" }, "test/herbs")
+local herbs = shown()
+open({ "test/fishing" }, "test/fishing")
+local both = shown()
+E.CloseTab(1); E.CloseTab(1); stub.advance(0.3)
+open({ "test/skinning" }, "test/skinning")
+local beasts = shown()
+local zone = mapOn(1412, 1)
+emit({ herbs = herbs, both = both, beasts = beasts, zone = zone })`);
+	assert.deepEqual(out.herbs, ['Peacebloom', 'Silverleaf']);
+	assert.deepEqual(out.both, ['Peacebloom', 'Silverleaf', 'Firefin Snapper School'], 'the Herbalism tab in the background and the Fishing tab in front');
+	assert.deepEqual(out.beasts, ['beast 2959']);
+	assert.equal(out.zone, 30, 'the Prairie Stalkers\' spawns');
+});
+
+test('zoom: a zone map at its scale shows the markers, the same map zoomed far out shows none', () => {
+	const out = run(`open({ "test/mining" }, "test/mining")
+emit({ near = mapOn(1412, 1), far = mapOn(1412, 0.02) })`);
+	assert.equal(out.near, 312);
+	assert.equal(out.far, 0, 'more than 22 yards a unit on screen: no carpet of dots');
+});
+
+test('the minimap visits only the grid squares around the player, shows at most its cap, and redraws only when its view changes', () => {
+	const out = run(`open({ "test/mining" }, "test/mining")
+local s = Nodes.stats
+Minimap:SetSize(140, 140)
+local c, x, y = Polestar.Compat.GetPlayerWorldPosition()
+s.mmVisited, s.mmDraws = 0, 0
+Nodes.DrawMinimap(c, x, y, 233, nil, false)
+local visited, shown1 = s.mmVisited, s.mmShown
+-- Zoomed far out: more veins in view than the cap.
+Nodes.DrawMinimap(c, x, y, 2500, nil, false)
+local capped = s.mmShown
+local draws = s.mmDraws
+stub.advance(2)
+emit({ visited = visited, shown = shown1, capped = capped, still = s.mmDraws - draws })`);
+	assert.ok(out.visited > 0 && out.visited < 80, `a few grid squares' worth of 312 points: ${out.visited}`);
+	assert.ok(out.shown > 0 && out.shown <= out.visited);
+	assert.equal(out.capped, 80, 'the nearest 80 when more are in view');
+	assert.equal(out.still, 0, 'standing still: no redraw');
+});
+
+test('the window\'s line under the areas names the spawns; its switch hides them on both maps for every gathering tab and is kept over a reload', () => {
+	const first = run(`open({ "test/herbs", "test/mining" }, "test/mining")
+local GF = Polestar.UI.GuideFrame
+Polestar.Set("ui.shown", true); stub.advance(0.5); GF.Layout(); stub.advance(0.5)
+local line = Nodes.StepLine(E.GetStepIndex())
+local f = GF.RegionFrame("get") or GF.RegionFrame("areas")
+local row = f and f.psSpawns
+local listed = row and row:IsShown() and row.Text:GetText() or false
+row.psButton:Click(); stub.advance(0.3)
+local off = Nodes.StepLine(E.GetStepIndex())
+emit({ line = line.text, listed = listed, offText = off.text, shownOff = #Nodes.Selected(), zone = mapOn(1412, 1), saved = "PolestarDB = " .. dump(PolestarDB) })`);
+	assert.equal(first.line, 'Copper spawns on your map and minimap', 'the English node noun dropped: the line says "spawns"');
+	assert.equal(first.listed, 'Copper spawns on your map and minimap', 'under the areas, with its switch');
+	assert.equal(first.offText, 'Copper spawns hidden');
+	assert.equal(first.shownOff, 0, 'no markers for either gathering tab');
+	assert.equal(first.zone, 0);
+	const second = run(`open({ "test/mining" }, "test/mining")
+emit({ on = Polestar.Get("nav.gatherNodes"), n = #Nodes.Selected(), text = Nodes.StepLine(E.GetStepIndex()).text })`, first.saved);
+	assert.equal(second.on, false, 'kept over a reload');
+	assert.equal(second.n, 0);
+	assert.equal(second.text, 'Copper spawns hidden');
+});
+
+test('several kinds read once in English: "Copper and Tin spawns"; Fishing "Fishing pool spawns"', () => {
+	const out = run(`open({ "test/mining" }, "test/mining")
+E.Goto(2); stub.advance(0.6)
+local tin = Nodes.StepLine(2).text
+open({ "test/fishing" }, "test/fishing")
+emit({ tin = tin, fish = Nodes.StepLine(1).text })`);
+	assert.equal(out.tin, 'Copper and Tin spawns on your map and minimap');
+	assert.equal(out.fish, 'Fishing pool spawns on your map and minimap');
+});
+
+test('a crafting guide\'s material: its spawns while it is gathered, none while it is bought', () => {
+	const out = run(`open({ "test/smithing" }, "test/smithing")
+local gathered = shown()
+Polestar.Materials.SetWay("test/smithing", 2835, "buy"); stub.advance(0.5)
+local bought = shown()
+emit({ gathered = gathered, bought = bought, line = Nodes.StepLine(1) or false })`);
+	assert.deepEqual(out.gathered, ['Copper Vein', 'Poor Copper Vein'], 'the kind and its variant');
+	assert.deepEqual(Object.values(out.bought), [], 'Lua\'s empty table reads as {}');
+	assert.equal(out.line, false, 'no spawns line for a material bought');
+});

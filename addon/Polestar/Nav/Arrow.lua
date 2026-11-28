@@ -816,10 +816,10 @@ end
 
 -- The roam line (Engine.AreaRoam; docs/GUIDE_FORMAT.md "Gathering areas"): resting inside the gathering area the
 -- arrow led to, the needle gives way to what to do there, in two lines: "Roam Red Cloud Mesa for Copper Ore" over
--- "Find Minerals shows them on your minimap" (herbs: Find Herbs; beasts: "Roam The Golden Plains for beasts (level
--- 1-6)" over "Loot, then skin them"). Open ground named after its nearest subzone (`near`, with `place` and `zone`)
--- reads "Roam near Razor Hill, Durotar, for Copper Ore". A water (Fishing): "Fish here until 150" over its name.
--- -> the two lines, or nil. A literal key each.
+-- "Veins show on your minimap" (herbs: "Herbs show …", the step's spawn markers; beasts: "Roam Razormane Grounds for
+-- Durotar Tigers and 1 more" (two names at most) over "Loot, then skin them"). Open ground named after its nearest
+-- subzone (`near`, with `place` and `zone`) reads "Roam near Razor Hill, Durotar, for Copper Ore". A water
+-- (Fishing): "Fish here until 150" over its name. -> the two lines, or nil. A literal key each.
 local function itemNames(items)
 	local C, out = ns.Compat, {}
 	for _, id in ipairs(type(items) == "table" and items or {}) do
@@ -856,9 +856,10 @@ function Arrow.RoamLines(roam)
 			if n and n ~= "" then names[#names + 1] = n end
 		end
 		if names[1] then
+			-- Two names at most: "Durotar Tigers and Mottled Boars", "Durotar Tigers and 2 more".
 			local s = names[1]
-			for i = 2, #names - 1 do s = format(L["%s, %s"], s, names[i]) end
-			if #names > 1 then s = format(L["%s and %s"], s, names[#names]) end
+			if #names == 2 then s = format(L["%s and %s"], s, names[2]) end
+			if #names > 2 then s = format(L["%s and %d more"], s, #names - 1) end
 			return say(L["Roam %s for %s"], L["Roam near %s, %s, for %s"], s), L["Loot, then skin them"]
 		end
 		if lv and lv.min and lv.max and lv.max > lv.min then
@@ -879,7 +880,7 @@ function Arrow.RoamLines(roam)
 	else
 		first = say(L["Roam %s for ore"], L["Roam near %s, %s, for ore"])
 	end
-	return first, roam.verb == "herb" and L["Find Herbs shows them on your minimap"] or L["Find Minerals shows them on your minimap"]
+	return first, roam.verb == "herb" and L["Herbs show on your minimap"] or L["Veins show on your minimap"]
 end
 -- The profession's glyph the dial wears while the arrow rests in a gathering area (Media/UI prof-*), by the roam's verb.
 Arrow.ROAM_GLYPH = { mine = "prof-mining", herb = "prof-herbalism", skin = "prof-skinning", fish = "prof-fishing" }
