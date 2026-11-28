@@ -1163,15 +1163,29 @@ local function paintRow(r, g, note, width, title, home, suggested)
 	r.psCard = r.psIndex and true or nil
 	r:SetHeight(home and HOME_ROW_H or ROW_H)
 	r.Rule:SetShown(home and home.rule and true or false)
-	-- A profession guide wears its profession's own icon in every list (UI.GuideArt); Home's rows their category glyph.
-	local art = UI.GuideArt(g)
+	-- A profession guide wears its profession's own icon in every list (UI.GuideArt), a paired guide its two side by
+	-- side (the gathering one first); Home's rows their category glyph.
+	local art, art2 = UI.GuideArt(g)
 	r.Icon:SetShown(home ~= nil or art ~= nil)
 	if art then
 		UI.SetArtOrGlyph(r.Icon, art)
 	elseif home then
 		UI.SetArtOrGlyph(r.Icon, nil, CATEGORY_ICON[categoryOf(g)] or "icon-level", "textMuted")
 	end
-	local iconW = (home or art) and (14 + 10) or 0
+	-- (rawget: a pooled row has its second icon only once a paired guide was painted on it.)
+	local icon2 = rawget(r, "Icon2")
+	if art2 and not icon2 then
+		icon2 = r:CreateTexture(nil, "ARTWORK")
+		icon2:SetSize(14, 14)
+		icon2:SetPoint("LEFT", r.Icon, "RIGHT", 2, 0)
+		r.Icon2 = icon2
+	end
+	if icon2 then
+		icon2:SetShown(art2 ~= nil)
+		if art2 then UI.SetArtOrGlyph(icon2, art2) end
+	end
+	-- Every profession row keeps room for two icons, so a single guide's title lines up with a paired one's.
+	local iconW = art and (14 + 2 + 14 + 10) or home and (14 + 10) or 0
 	r.Title:ClearAllPoints()
 	r.Title:SetPoint("LEFT", r, "LEFT", TEXT_X + iconW, 0)
 	local frac = home and home.frac

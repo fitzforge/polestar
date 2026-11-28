@@ -176,20 +176,45 @@ emit({ shown = f:IsShown(), right = f.Head.Right:GetText(), success = same(f.Hea
 	assert.match(out.tip, /1 \/ 1/);
 });
 
-test('a profession guide\'s tab and list carry no level range and wear the profession\'s icon; Lookup says Professions', () => {
+test('the tab wears the house glyph (a paired guide its two, twice as wide), the guide list the game\'s icons (a pair\'s two); no level range; Lookup says Professions', () => {
 	const [out] = run(`
 local b = {}
 GF.TabFacts(b, { guideId = "test/mining" })
 local l = {}
 GF.TabFacts(l, { guideId = "test/level" })
+local pair = { category = "Professions", skillLines = { 186, 164 } }
+local pg, pw, ps = UI.ProfessionGlyph(pair)
+local pa, pa2 = UI.GuideArt(pair)
 local sub
 for _, r in ipairs(Polestar.Search.Query("Mining", {}) or {}) do if r.kind == "guide" and r.id == "test/mining" then sub = r.subtitle end end
-emit({ range = b.psRange or false, art = b.psArt or false, levelRange = l.psRange or false, levelArt = l.psArt or false,
-	listArt = UI.GuideArt(Polestar.Guides.Get("test/mining")) or false, sub = sub or false })`);
+emit({ range = b.psRange or false, icon = b.psIcon, wide = b.psIconWide or false, levelRange = l.psRange or false, levelIcon = l.psIcon,
+	listArt = UI.GuideArt(Polestar.Guides.Get("test/mining")) or false, pair = { pg, pw, ps, pa, pa2 }, sub = sub or false })`);
 	assert.equal(out.range, false);
-	assert.equal(out.art, 'spell2575');
+	assert.equal(out.icon, 'prof-mining', 'chrome: the house glyph, never a client file id');
+	assert.equal(out.wide, false);
 	assert.equal(out.levelRange, '(1–10)');
-	assert.equal(out.levelArt, false);
-	assert.equal(out.listArt, 'spell2575');
+	assert.equal(out.levelIcon, 'icon-level', 'a leveling tab keeps its category glyph');
+	assert.equal(out.listArt, 'spell2575', 'the guide list keeps the game\'s icon');
+	assert.deepEqual(out.pair, ['prof-mining-blacksmithing', true, 'prof-blacksmithing', 'spell2575', 'spell2018']);
 	assert.equal(out.sub, 'Professions · 1-60');
+});
+
+test('every profession glyph a tab can ask for is drawn and shipped (tools/media/ui.js -> Media/UI), every shipped pair among them', () => {
+	const fs = require('node:fs');
+	const path = require('node:path');
+	const ROOT = path.join(__dirname, '..');
+	const ui = require('../tools/media/ui.js');
+	const lua = fs.readFileSync(path.join(ROOT, 'addon/Polestar/UI/UI.lua'), 'utf8');
+	const block = /UI\.PROFESSION_GLYPH = \{([^}]*)\}/.exec(lua)[1];
+	const map = Object.fromEntries([...block.matchAll(/\[(\d+)\] = "([a-z-]+)"/g)].map(([, l, n]) => [l, n]));
+	assert.equal(Object.keys(map).length, 13, 'every profession and Lockpicking');
+	const names = ['prof-camping', ...Object.values(map).map((n) => `prof-${n}`)];
+	for (const [l, n] of Object.entries(map)) assert.ok(ui.GLYPHS[`prof-${n}`], `skill line ${l}: prof-${n} drawn`);
+	const guides = fs.readFileSync(path.join(ROOT, 'addon/Polestar_Guides/Guides.lua'), 'utf8');
+	for (const m of guides.matchAll(/skillLines = \{ (\d+), (\d+) \}/g)) {
+		const pair = `prof-${map[m[1]]}-${map[m[2]]}`;
+		assert.ok(ui.PROF_PAIRS.some(([a, b]) => `prof-${a}-${b}` === pair), `${pair} drawn`);
+		names.push(pair);
+	}
+	for (const n of names) assert.ok(fs.existsSync(path.join(ROOT, 'addon/Polestar/Media/UI', `${n}.tga`)), `${n}.tga shipped`);
 });

@@ -160,16 +160,48 @@ function UI.ProfessionIcon(line)
 	return spell and C.SpellIcon and C.SpellIcon(spell) or nil
 end
 
--- A guide's own art in the guide lists and on its tab, or nil (its category's glyph): a profession guide's profession
--- (its first section's skill line), else the item it is about (`collects`: Camping's Basic Campfire Kit).
-function UI.GuideArt(g)
+-- A profession guide's professions by skill line: a paired guide's two (`skillLines`, the gathering one first), else
+-- its first section's; nil for one with none (Camping) or another kind of guide.
+local function guideLines(g)
 	if type(g) ~= "table" or UI.Category(g) ~= "Professions" then return nil end
+	local two = type(g.skillLines) == "table" and #g.skillLines == 2 and g.skillLines or nil
+	if two then return two[1], two[2] end
 	local sec = type(g.sections) == "table" and g.sections[1]
-	local icon = type(sec) == "table" and UI.ProfessionIcon(sec.skillLine)
-	if icon then return icon end
+	return type(sec) == "table" and sec.skillLine or nil
+end
+
+-- A guide's own art in the guide lists and Lookup (content: the game's icons), or nil (its category's glyph): a
+-- profession guide's profession, a paired guide's two (art, art2: the gathering one's, then the crafting one's),
+-- else the item it is about (`collects`: Camping's Basic Campfire Kit).
+function UI.GuideArt(g)
+	local a, b = guideLines(g)
+	local icon = a and UI.ProfessionIcon(a)
+	if icon then return icon, b and UI.ProfessionIcon(b) or nil end
+	if type(g) ~= "table" or UI.Category(g) ~= "Professions" then return nil end
 	local item = type(g.collects) == "table" and g.collects[1]
 	local C = ns.Compat
 	return type(item) == "number" and C.ItemIcon and C.ItemIcon(item) or nil
+end
+
+-- A guide's glyph on its tab (chrome: the house style, Media/UI's prof-* glyphs drawn by tools/media/ui.js), or nil
+-- (its category's): a profession's own; a paired guide's two side by side on one texture twice as wide (`wide`),
+-- with `single` (the crafting profession's) where only a square fits (a menu row); Camping's campfire.
+-- -> media name, wide, single
+UI.PROFESSION_GLYPH = {
+	[186] = "mining", [182] = "herbalism", [393] = "skinning", [197] = "tailoring", [164] = "blacksmithing", [171] = "alchemy",
+	[202] = "engineering", [129] = "first-aid", [185] = "cooking", [356] = "fishing", [333] = "enchanting", [165] = "leatherworking",
+	[633] = "lockpicking",
+}
+local GUIDE_ITEM_GLYPH = { [279981] = "prof-camping" } -- Camping's Basic Campfire Kit
+function UI.ProfessionGlyph(g)
+	local a, b = guideLines(g)
+	local na, nb = UI.PROFESSION_GLYPH[a or 0], UI.PROFESSION_GLYPH[b or 0]
+	if na and nb then return "prof-" .. na .. "-" .. nb, true, "prof-" .. nb end
+	if na then return "prof-" .. na, false, "prof-" .. na end
+	local item = type(g) == "table" and UI.Category(g) == "Professions" and type(g.collects) == "table" and g.collects[1]
+	local glyph = item and GUIDE_ITEM_GLYPH[item]
+	if glyph then return glyph, false, glyph end
+	return nil
 end
 
 -- Texture t wears `art` (the client's, in its own colours, the rim cropped) or else glyph `glyph` (a Media/UI name) in
