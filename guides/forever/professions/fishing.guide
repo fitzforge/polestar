@@ -202,6 +202,8 @@ step Buy 16 Bright Baubles
 
 step Fish in the high-level waters until 300
   tip Fish get away here without a lure.
-  loop Tanaris lvl 43 lap 568 gain 3.5 only Alliance r 15 at 67.3,25.5 67.7,27.2 67.7,23.2 67.9,22.8 67.7,22.4 67.2,19.5
-  loop Tanaris lvl 43 lap 568 gain 3.5 only Horde r 15 at 67.3,25.5 67.7,27.2 67.7,23.2 67.9,22.8 67.7,22.4 67.2,19.5
+  loop Feralas lvl 41 lap 233 gain 1.2 only Alliance r 15 at 62.6,50.2 62.0,50.3
+  loop Tanaris lvl 41 lap 364 gain 2.4 only Alliance r 15 at 71.2,41.4 72.6,43.6 72.8,44.1 73.2,44.2
+  loop Feralas lvl 41 lap 233 gain 1.2 only Horde r 15 at 62.6,50.2 62.0,50.3
+  loop Tanaris lvl 41 lap 364 gain 2.4 only Horde r 15 at 71.2,41.4 72.6,43.6 72.8,44.1 73.2,44.2
   skill Fishing 300

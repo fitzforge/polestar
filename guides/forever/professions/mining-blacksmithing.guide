@@ -232,6 +232,16 @@ step Mine 46 Copper Ore and 46 Tin Ore
   auction 2770 x46
   auction 2771 x46
 
+step Learn Smelt Tin
+  when !knows 3304
+  tip Taught at Mining 65, before the part of the guide you started from.
+  learn 3304
+
+step Learn Smelt Bronze
+  when !knows 2659
+  tip Taught at Mining 65, before the part of the guide you started from.
+  learn 2659
+
 step Go to a forge
   tip Smelting needs a forge.
   goto 51.9,40.7 "Forge" map 1411 nearest only Horde
@@ -411,6 +421,16 @@ step Mine 25 Copper Ore and 25 Tin Ore
   auction 2770 x25
   auction 2771 x25
 
+step Learn Smelt Tin
+  when !knows 3304
+  tip Taught at Mining 65, before the part of the guide you started from.
+  learn 3304
+
+step Learn Smelt Bronze
+  when !knows 2659
+  tip Taught at Mining 65, before the part of the guide you started from.
+  learn 2659
+
 step Go to a forge
   tip Smelting needs a forge.
   goto 51.9,40.7 "Forge" map 1411 nearest only Horde
@@ -493,6 +513,16 @@ step Mine 60 Copper Ore and 60 Tin Ore
   collect 2771 x60 anywhere gather Mining 65
   auction 2770 x60
   auction 2771 x60
+
+step Learn Smelt Tin
+  when !knows 3304
+  tip Taught at Mining 65, before the part of the guide you started from.
+  learn 3304
+
+step Learn Smelt Bronze
+  when !knows 2659
+  tip Taught at Mining 65, before the part of the guide you started from.
+  learn 2659
 
 step Go to a forge
   tip Smelting needs a forge.
@@ -582,6 +612,11 @@ step Mine 240 Iron Ore
   loop Stranglethorn Vale lvl 35 lap 618 yield 2.2 r 60 at 46.2,7.4 30.5,7.6 27.0,10.1 27.4,13.6 25.7,15.4 26.3,18.0 27.6,18.0 30.0,17.7 29.3,15.3 31.3,13.8 29.8,12.1 31.3,9.5
   loop Badlands lvl 42 lap 628 yield 5.0 only Horde r 60 at 15.6,34.9 14.8,48.6 15.0,54.5 20.2,63.0 23.7,61.3 34.9,53.0 42.2,78.9 22.6,73.3 18.5,74.8 18.0,70.3 12.9,58.9 10.8,55.3
   auction 2772 x240
+
+step Learn Smelt Iron
+  when !knows 3307
+  tip Taught at Mining 125, before the part of the guide you started from.
+  learn 3307
 
 step Go to a forge
   tip Smelting needs a forge.
@@ -703,6 +738,16 @@ step Mine 75 Iron Ore
   loop Badlands lvl 42 lap 628 yield 5.0 only Horde r 60 at 15.6,34.9 14.8,48.6 15.0,54.5 20.2,63.0 23.7,61.3 34.9,53.0 42.2,78.9 22.6,73.3 18.5,74.8 18.0,70.3 12.9,58.9 10.8,55.3
   auction 2772 x75
 
+step Learn Smelt Iron
+  when !knows 3307
+  tip Taught at Mining 125, before the part of the guide you started from.
+  learn 3307
+
+step Learn Smelt Steel
+  when !knows 3569
+  tip Taught at Mining 165, before the part of the guide you started from.
+  learn 3569
+
 step Go to a forge
   tip Smelting needs a forge.
   goto 51.9,40.7 "Forge" map 1411 nearest only Horde
@@ -791,6 +836,11 @@ step Mine 204 Mithril Ore
   loop Burning Steppes lvl 53 lap 617 yield 2.3 r 60 at 80.3,44.7 76.7,47.4 77.3,42.9 81.5,40.0 80.2,35.4 86.0,37.1 83.2,42.0 83.7,46.1 84.8,48.8 80.9,48.5
   loop Searing Gorge lvl 57 lap 616 yield 2.3 r 60 at 64.1,61.6 57.5,68.4 57.1,81.6 49.5,75.9 48.7,51.7 52.0,49.5 55.0,51.2 61.1,42.8 56.9,41.2 56.0,30.6 67.9,32.3 73.2,73.0
   auction 3858 x204
+
+step Learn Smelt Mithril
+  when !knows 10097
+  tip Taught at Mining 175, before the part of the guide you started from.
+  learn 10097
 
 step Go to a forge
   tip Smelting needs a forge.
@@ -889,6 +939,12 @@ step Mine 60 Mithril Ore
   loop Burning Steppes lvl 53 lap 617 yield 2.3 r 60 at 80.3,44.7 76.7,47.4 77.3,42.9 81.5,40.0 80.2,35.4 86.0,37.1 83.2,42.0 83.7,46.1 84.8,48.8 80.9,48.5
   loop Searing Gorge lvl 57 lap 616 yield 2.3 r 60 at 64.1,61.6 57.5,68.4 57.1,81.6 49.5,75.9 48.7,51.7 52.0,49.5 55.0,51.2 61.1,42.8 56.9,41.2 56.0,30.6 67.9,32.3 73.2,73.0
   auction 3858 x60
+
+step Learn Smelt Mithril
+  when knows 9964
+  when !knows 10097
+  tip Taught at Mining 175, before the part of the guide you started from.
+  learn 10097
 
 step Go to a forge
   when knows 9964
@@ -1011,6 +1067,12 @@ step Mine 112 Mithril Ore
   loop Alterac Mountains lvl 38 lap 641 yield 4.1 only Horde r 60 at 50.9,44.2 53.2,48.4 54.1,45.6 55.1,40.6 52.7,36.8 48.0,33.1 42.8,34.7 37.9,32.5 35.6,39.7 33.3,43.9 39.5,38.0 45.4,39.8
   auction 3858 x112
 
+step Learn Smelt Mithril
+  when knows 9964
+  when !knows 10097
+  tip Taught at Mining 175, before the part of the guide you started from.
+  learn 10097
+
 step Go to a forge
   when knows 9964
   tip Smelting needs a forge.
@@ -1100,6 +1162,12 @@ step Mine 72 Mithril Ore
   loop Burning Steppes lvl 53 lap 617 yield 2.3 r 60 at 80.3,44.7 76.7,47.4 77.3,42.9 81.5,40.0 80.2,35.4 86.0,37.1 83.2,42.0 83.7,46.1 84.8,48.8 80.9,48.5
   loop Searing Gorge lvl 57 lap 616 yield 2.3 r 60 at 64.1,61.6 57.5,68.4 57.1,81.6 49.5,75.9 48.7,51.7 52.0,49.5 55.0,51.2 61.1,42.8 56.9,41.2 56.0,30.6 67.9,32.3 73.2,73.0
   auction 3858 x72
+
+step Learn Smelt Mithril
+  when !knows 9964
+  when !knows 10097
+  tip Taught at Mining 175, before the part of the guide you started from.
+  learn 10097
 
 step Go to a forge
   when !knows 9964
@@ -1198,6 +1266,12 @@ step Mine 100 Mithril Ore
   loop Burning Steppes lvl 53 lap 617 yield 2.3 r 60 at 80.3,44.7 76.7,47.4 77.3,42.9 81.5,40.0 80.2,35.4 86.0,37.1 83.2,42.0 83.7,46.1 84.8,48.8 80.9,48.5
   loop Searing Gorge lvl 57 lap 616 yield 2.3 r 60 at 64.1,61.6 57.5,68.4 57.1,81.6 49.5,75.9 48.7,51.7 52.0,49.5 55.0,51.2 61.1,42.8 56.9,41.2 56.0,30.6 67.9,32.3 73.2,73.0
   auction 3858 x100
+
+step Learn Smelt Mithril
+  when !knows 9964
+  when !knows 10097
+  tip Taught at Mining 175, before the part of the guide you started from.
+  learn 10097
 
 step Go to a forge
   when !knows 9964
@@ -1306,6 +1380,12 @@ step Mine 154 Mithril Ore
   loop Burning Steppes lvl 53 lap 617 yield 2.3 r 60 at 80.3,44.7 76.7,47.4 77.3,42.9 81.5,40.0 80.2,35.4 86.0,37.1 83.2,42.0 83.7,46.1 84.8,48.8 80.9,48.5
   loop Searing Gorge lvl 57 lap 616 yield 2.3 r 60 at 64.1,61.6 57.5,68.4 57.1,81.6 49.5,75.9 48.7,51.7 52.0,49.5 55.0,51.2 61.1,42.8 56.9,41.2 56.0,30.6 67.9,32.3 73.2,73.0
   auction 3858 x154
+
+step Learn Smelt Mithril
+  when !knows 9964
+  when !knows 10097
+  tip Taught at Mining 175, before the part of the guide you started from.
+  learn 10097
 
 step Go to a forge
   when !knows 9964
@@ -1442,6 +1522,12 @@ step Mine 150 Thorium Ore
   loop Burning Steppes lvl 53 lap 615 yield 1.9 r 60 at 80.4,44.7 76.7,47.4 77.5,42.8 81.0,40.2 80.2,35.4 86.0,37.1 83.2,41.3 83.7,46.1 84.8,48.8 80.9,48.5
   auction 10620 x150
 
+step Learn Smelt Thorium
+  when !knows 9964
+  when !knows 16153
+  tip Taught at Mining 250, before the part of the guide you started from.
+  learn 16153
+
 step Go to a forge
   when !knows 9964
   tip Smelting needs a forge.
@@ -1566,6 +1652,11 @@ step Mine 560 Thorium Ore
   loop Burning Steppes lvl 53 lap 615 yield 1.9 r 60 at 80.4,44.7 76.7,47.4 77.5,42.8 81.0,40.2 80.2,35.4 86.0,37.1 83.2,41.3 83.7,46.1 84.8,48.8 80.9,48.5
   auction 10620 x560
 
+step Learn Smelt Thorium
+  when !knows 16153
+  tip Taught at Mining 250, before the part of the guide you started from.
+  learn 16153
+
 step Go to a forge
   tip Smelting needs a forge.
   goto 51.9,40.7 "Forge" map 1411 nearest only Horde
@@ -1679,6 +1770,13 @@ step Mine 308 Thorium Ore
   loop Burning Steppes lvl 53 lap 615 yield 1.9 r 60 at 80.4,44.7 76.7,47.4 77.5,42.8 81.0,40.2 80.2,35.4 86.0,37.1 83.2,41.3 83.7,46.1 84.8,48.8 80.9,48.5
   auction 10620 x308
 
+step Learn Smelt Thorium
+  when knows 16656
+  when has 12713
+  when !knows 16153
+  tip Taught at Mining 250, before the part of the guide you started from.
+  learn 16153
+
 step Go to a forge
   when knows 16656
   when has 12713
@@ -1762,6 +1860,13 @@ step Mine 200 Thorium Ore
   loop Winterspring lvl 58 lap 621 yield 4.0 r 60 at 70.5,40.2 69.6,42.0 69.1,39.8 67.7,38.6 66.5,37.5 64.6,34.6 64.6,29.7 63.6,25.6 66.7,28.2 68.0,35.6 68.8,37.3 70.9,37.4
   loop Burning Steppes lvl 53 lap 615 yield 1.9 r 60 at 80.4,44.7 76.7,47.4 77.5,42.8 81.0,40.2 80.2,35.4 86.0,37.1 83.2,41.3 83.7,46.1 84.8,48.8 80.9,48.5
   auction 10620 x200
+
+step Learn Smelt Thorium
+  when knows 16656
+  when has 12713
+  when !knows 16153
+  tip Taught at Mining 250, before the part of the guide you started from.
+  learn 16153
 
 step Go to a forge
   when knows 16656
@@ -1855,6 +1960,14 @@ step Mine 308 Thorium Ore
   loop Winterspring lvl 58 lap 621 yield 4.0 r 60 at 70.5,40.2 69.6,42.0 69.1,39.8 67.7,38.6 66.5,37.5 64.6,34.6 64.6,29.7 63.6,25.6 66.7,28.2 68.0,35.6 68.8,37.3 70.9,37.4
   loop Burning Steppes lvl 53 lap 615 yield 1.9 r 60 at 80.4,44.7 76.7,47.4 77.5,42.8 81.0,40.2 80.2,35.4 86.0,37.1 83.2,41.3 83.7,46.1 84.8,48.8 80.9,48.5
   auction 10620 x308
+
+step Learn Smelt Thorium
+  when !has 12713
+  when !knows 16725
+  when knows 16656
+  when !knows 16153
+  tip Taught at Mining 250, before the part of the guide you started from.
+  learn 16153
 
 step Go to a forge
   when !has 12713
@@ -1952,6 +2065,14 @@ step Mine 500 Thorium Ore
   loop Winterspring lvl 58 lap 621 yield 4.0 r 60 at 70.5,40.2 69.6,42.0 69.1,39.8 67.7,38.6 66.5,37.5 64.6,34.6 64.6,29.7 63.6,25.6 66.7,28.2 68.0,35.6 68.8,37.3 70.9,37.4
   loop Burning Steppes lvl 53 lap 615 yield 1.9 r 60 at 80.4,44.7 76.7,47.4 77.5,42.8 81.0,40.2 80.2,35.4 86.0,37.1 83.2,41.3 83.7,46.1 84.8,48.8 80.9,48.5
   auction 10620 x500
+
+step Learn Smelt Thorium
+  when !has 12713
+  when !knows 16725
+  when knows 16656
+  when !knows 16153
+  tip Taught at Mining 250, before the part of the guide you started from.
+  learn 16153
 
 step Go to a forge
   when !has 12713
@@ -2055,6 +2176,13 @@ step Mine 220 Thorium Ore
   loop Burning Steppes lvl 53 lap 615 yield 1.9 r 60 at 80.4,44.7 76.7,47.4 77.5,42.8 81.0,40.2 80.2,35.4 86.0,37.1 83.2,41.3 83.7,46.1 84.8,48.8 80.9,48.5
   auction 10620 x220
 
+step Learn Smelt Thorium
+  when !knows 16656
+  when has 12704
+  when !knows 16153
+  tip Taught at Mining 250, before the part of the guide you started from.
+  learn 16153
+
 step Go to a forge
   when !knows 16656
   when has 12704
@@ -2144,6 +2272,13 @@ step Mine 702 Thorium Ore
   loop Winterspring lvl 58 lap 621 yield 4.0 r 60 at 70.5,40.2 69.6,42.0 69.1,39.8 67.7,38.6 66.5,37.5 64.6,34.6 64.6,29.7 63.6,25.6 66.7,28.2 68.0,35.6 68.8,37.3 70.9,37.4
   loop Burning Steppes lvl 53 lap 615 yield 1.9 r 60 at 80.4,44.7 76.7,47.4 77.5,42.8 81.0,40.2 80.2,35.4 86.0,37.1 83.2,41.3 83.7,46.1 84.8,48.8 80.9,48.5
   auction 10620 x702
+
+step Learn Smelt Thorium
+  when !knows 16656
+  when has 12704
+  when !knows 16153
+  tip Taught at Mining 250, before the part of the guide you started from.
+  learn 16153
 
 step Go to a forge
   when !knows 16656
@@ -2243,6 +2378,14 @@ step Mine 720 Thorium Ore
   loop Winterspring lvl 58 lap 621 yield 4.0 r 60 at 70.5,40.2 69.6,42.0 69.1,39.8 67.7,38.6 66.5,37.5 64.6,34.6 64.6,29.7 63.6,25.6 66.7,28.2 68.0,35.6 68.8,37.3 70.9,37.4
   loop Burning Steppes lvl 53 lap 615 yield 1.9 r 60 at 80.4,44.7 76.7,47.4 77.5,42.8 81.0,40.2 80.2,35.4 86.0,37.1 83.2,41.3 83.7,46.1 84.8,48.8 80.9,48.5
   auction 10620 x720
+
+step Learn Smelt Thorium
+  when !knows 16656
+  when !has 12704
+  when !knows 16662
+  when !knows 16153
+  tip Taught at Mining 250, before the part of the guide you started from.
+  learn 16153
 
 step Go to a forge
   when !knows 16656
@@ -2347,6 +2490,14 @@ step Mine 500 Thorium Ore
   loop Winterspring lvl 58 lap 621 yield 4.0 r 60 at 70.5,40.2 69.6,42.0 69.1,39.8 67.7,38.6 66.5,37.5 64.6,34.6 64.6,29.7 63.6,25.6 66.7,28.2 68.0,35.6 68.8,37.3 70.9,37.4
   loop Burning Steppes lvl 53 lap 615 yield 1.9 r 60 at 80.4,44.7 76.7,47.4 77.5,42.8 81.0,40.2 80.2,35.4 86.0,37.1 83.2,41.3 83.7,46.1 84.8,48.8 80.9,48.5
   auction 10620 x500
+
+step Learn Smelt Thorium
+  when !knows 16656
+  when !has 12704
+  when !knows 16662
+  when !knows 16153
+  tip Taught at Mining 250, before the part of the guide you started from.
+  learn 16153
 
 step Go to a forge
   when !knows 16656
