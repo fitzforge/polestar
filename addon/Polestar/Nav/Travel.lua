@@ -101,7 +101,6 @@ local BOARD = 60             -- yards: at the dock / flight master
 local LEAVE = 90             -- yards: walked away from it, plan again
 local DOCK_ARRIVE = 120      -- yards: a ride or hearth has arrived
 local LIFT_LEAVE = 30       -- yards from a lift's landing: at it (the ride is shown), or walked off it (the ride is over)
-local OWN_DISEMBARK = 5      -- seconds of moving under own power without being carried or riding: left the ride onto dry land
 local DECK_DZ = 3           -- yards of the observed boarding or receiving floor
 function Travel.ObservedFloor(c)
 	local C = ns.Compat
@@ -2218,8 +2217,7 @@ end
 local legs          -- current plan, or nil
 local ci = 1        -- current leg
 local boarded = false
-local boardDeadline = 0
-local ownMoveSince = nil
+local board = { deadline = 0, ownMove = nil }
 local floorless = false -- the plan was made with the player's floor unknown (Walk.Floor, Walk.Floors): planned again once it is known
 local atLift = false -- the walk the arrow is on ends at a lift and the player is at its landing (boardingRide)
 local dirty = false
@@ -2738,8 +2736,8 @@ function Travel.Replan()
 	-- the live route stays unless the fresh plan goes another way and saves keep.SAVES seconds (keepLive).
 	local soft = dirty == "zone"
 	local old, was, oldCi, oldBoarded, oldProgress, oldSince, oldOwed = legs, legs and legs[ci], ci, boarded, progressYards, legSince, remeasureOwed
-	local oldFloorless, oldMoveSince = floorless, ownMoveSince
-	legs, ci, boarded, dirty, progressYards, legSince, remeasureOwed, ownMoveSince = nil, 1, false, false, nil, GetTime(), false, nil
+	local oldFloorless, oldMoveSince = floorless, board.ownMove
+	legs, ci, boarded, dirty, progressYards, legSince, remeasureOwed, board.ownMove = nil, 1, false, false, nil, GetTime(), false, nil
 	local target = Nav.GetTarget()
 	if skipFor ~= target then
 		skipFor = nil
@@ -2752,7 +2750,7 @@ function Travel.Replan()
 	if soft and keepLive(old, oldCi, oldProgress, legs, target, pc, px, py) then
 		-- (floorless too: the fresh plan made without the player's floor is not the one kept, and planning once more
 		-- with the floor would take it after all.)
-		legs, ci, boarded, progressYards, legSince, remeasureOwed, floorless, ownMoveSince = old, oldCi, oldBoarded, oldProgress, oldSince, oldOwed, oldFloorless, oldMoveSince
+		legs, ci, boarded, progressYards, legSince, remeasureOwed, floorless, board.ownMove = old, oldCi, oldBoarded, oldProgress, oldSince, oldOwed, oldFloorless, oldMoveSince
 		if pc then planAt, planC, planX, planY = GetTime(), pc, px, py end
 		return
 	end
@@ -2761,7 +2759,7 @@ function Travel.Replan()
 	-- crossing drew the whole route again (its layers, the walk, the strokes: ~2.5 ms each).
 	if soft and Travel.KeepSame(old, oldCi, legs, target) then
 		local fresh = legs
-		legs, ci, boarded, progressYards, legSince, remeasureOwed, floorless, ownMoveSince = old, oldCi, oldBoarded, oldProgress, oldSince, oldOwed, oldFloorless, oldMoveSince
+		legs, ci, boarded, progressYards, legSince, remeasureOwed, floorless, board.ownMove = old, oldCi, oldBoarded, oldProgress, oldSince, oldOwed, oldFloorless, oldMoveSince
 		if pc then planAt, planC, planX, planY = GetTime(), pc, px, py end
 		if Travel.TakePrices(fresh) then
 			Travel.version = Travel.version + 1
@@ -3134,7 +3132,7 @@ end
 
 local function advance()
 	ci = ci + 1
-	boarded, atLift, ownMoveSince = false, false, nil
+	boarded, atLift, board.ownMove = false, false, nil
 	progressYards, legSince = nil, GetTime()
 	Travel.version = Travel.version + 1
 	ns.Fire("ROUTE_ADVANCED", legs, ci)
@@ -3769,14 +3767,14 @@ function Travel.Placed(pc, px, py)
 	return Travel.place ~= was
 end
 
-local function arrivedTransport(leg, pc, px, py)
+function board.arrived(leg, pc, px, py)
 	local to, placed = leg.to, leg.place
 	if placed ~= nil then return Travel.place == (placed or nil) end
 	return to ~= nil and pc ~= nil and yards(pc, px, py, to.c, to.wx, to.wy) <= DOCK_ARRIVE
 end
 
-local function clearBoarded(leg)
-	boarded, ownMoveSince, dirty = false, nil, true
+function board.clear(leg)
+	boarded, board.ownMove, dirty = false, nil, true
 	if leg.underway then
 		leg.underway = nil
 		Travel.version = Travel.version + 1
@@ -3785,38 +3783,38 @@ end
 
 -- Update dock boarding and catch early disembarks (#4595): swimming past
 -- BOARD or after departure, walking past LEAVE inland under own power, or
--- running on dry ground past OWN_DISEMBARK without being carried or riding.
-local function checkBoarding(leg, d)
+-- running on dry ground past 5 s without being carried or riding.
+function board.check(leg, d)
 	local C, X = ns.Compat, ns.Transit
 	local swimming = C and C.IsSwimming and C.IsSwimming() == true or false
 	local ownSpeed = C and C.GetPlayerSpeed and C.GetPlayerSpeed()
 	local carried = X and X.Carried and X.Carried() or false
 	local onRide = X and X.Riding and X.Riding(transitNow()) ~= nil or false
 	if not boarded then
-		ownMoveSince = nil
+		board.ownMove = nil
 		if d <= BOARD and not swimming then
 			boarded = true
-			boardDeadline = GetTime() + 2 * (leg.seconds + 60)
+			board.deadline = GetTime() + 2 * (leg.seconds + 60)
 		elseif d > LEAVE then
 			dirty = true
 		end
 		return
 	end
 	local now = GetTime()
-	if now > boardDeadline then
+	if now > board.deadline then
 		dirty = true
 	elseif swimming and (leg.underway or d > BOARD) then
-		clearBoarded(leg)
+		board.clear(leg)
 	elseif not leg.underway and d > LEAVE and not carried and not onRide and ownSpeed ~= nil and ownSpeed > 0 then
-		clearBoarded(leg)
+		board.clear(leg)
 	elseif leg.underway and not swimming and not carried and not onRide and ownSpeed ~= nil and ownSpeed > 0 then
-		if not ownMoveSince then
-			ownMoveSince = now
-		elseif now - ownMoveSince >= OWN_DISEMBARK then
-			clearBoarded(leg)
+		if not board.ownMove then
+			board.ownMove = now
+		elseif now - board.ownMove >= 5 then
+			board.clear(leg)
 		end
 	else
-		ownMoveSince = nil
+		board.ownMove = nil
 	end
 end
 
@@ -3944,7 +3942,7 @@ function Travel.Aim(pc, px, py)
 			return "instruction", from.c, from.wx, from.wy
 		else
 			local to = leg.to
-			if arrivedTransport(leg, pc, px, py) then
+			if board.arrived(leg, pc, px, py) then
 				Travel.Behind(nil, leg.transport)
 				advance()
 			elseif kind == "hearth" or kind == "teleport" then
@@ -3952,7 +3950,7 @@ function Travel.Aim(pc, px, py)
 			else
 				local from = leg.from
 				local d = yards(pc, px, py, from.c, from.wx, from.wy)
-				checkBoarding(leg, d)
+				board.check(leg, d)
 				-- Off the dock it boarded at, carried (Transit.Carried: moved with no speed of one's own) or past LEAVE:
 				-- under way (#3538). The leg says where it goes, the arrow aims at the far dock, and the time left is
 				-- the ride's own from here (its wait is over).
@@ -4145,7 +4143,7 @@ function Travel.Remeasured()
 	local fresh, pc, px, py, owed = plan(target, now and (now.kind == "hearth" or now.bind) and legsFor == target)
 	if not fresh then
 		if not Travel.RefusedTail(legs, ci, pc, px, py) then return false end
-		legs, ci, boarded, progressYards, ownMoveSince = nil, 1, false, nil, nil
+		legs, ci, boarded, progressYards, board.ownMove = nil, 1, false, nil, nil
 	elseif sameWay(fresh, 1, legs, ci) then
 		if not takePrices(fresh) then return false end
 	elseif owed and not Travel.RefusedTail(legs, ci, pc, px, py) then
@@ -4155,7 +4153,7 @@ function Travel.Remeasured()
 		-- it flew a player at Camp Taurajo back to the Crossroads (#1728).
 		return false
 	else
-		legs, ci, boarded, progressYards, legSince, ownMoveSince = fresh, 1, false, nil, GetTime(), nil
+		legs, ci, boarded, progressYards, legSince, board.ownMove = fresh, 1, false, nil, GetTime(), nil
 		planAt, planC, planX, planY = GetTime(), pc, px, py
 		legsFor = target
 		pricePaths()
@@ -4206,8 +4204,8 @@ function Travel:Refresh()
 		local leg, C = legs[ci], ns.Compat
 		local pc, px, py
 		if C and C.GetPlayerWorldPosition then pc, px, py = C.GetPlayerWorldPosition() end
-		if pc and leg.from and not arrivedTransport(leg, pc, px, py) then
-			checkBoarding(leg, yards(pc, px, py, leg.from.c, leg.from.wx, leg.from.wy))
+		if pc and leg.from and not board.arrived(leg, pc, px, py) then
+			board.check(leg, yards(pc, px, py, leg.from.c, leg.from.wx, leg.from.wy))
 		end
 	end
 	-- A quest timer or an escort started or ended: the Hearthstone and teleports
