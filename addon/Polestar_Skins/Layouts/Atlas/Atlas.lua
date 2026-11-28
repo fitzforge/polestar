@@ -2237,13 +2237,14 @@ end
 -- over the last part's foot: Atlas leaves 14 under it, not Polestar's
 -- progress bar, so the grip takes the mouse over the corner 13 a side (its
 -- glyph, 10, is drawn as it was); back to its own when Atlas leaves.
-local GRIP_IN = 3
 local gripWas
 local function gripFits(on)
 	local G = P.UI and P.UI.GuideFrame
 	local grip = G and G.grip
 	if not (grip and grip.SetHitRectInsets) then return end
 	if on then
+		-- 3 in from each side: the corner's 13 of the grip's 16.
+		local GRIP_IN = 3
 		if not gripWas then gripWas = { grip:GetHitRectInsets() } end
 		grip:SetHitRectInsets(GRIP_IN, 0, GRIP_IN, 0)
 	elseif gripWas then
