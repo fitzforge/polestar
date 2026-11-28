@@ -1029,9 +1029,25 @@ L["%s at %s"] = "%2$s 處的 %1$s"
 L["Buy a rune at %s"] = "在%s處購買符文"
 L["Buy a rune and cast %s to save about %s"] = "購買符文並施放%s，約可節省%s"
 L["You are out of Runes of Teleportation and this vendor sells them: buying one and teleporting beats the flight on your route."] = "你的傳送符文用完了，而這位商人有販售：買一個再傳送比你路線上的飛行更快。"
--- L["Buy a rune at %s"] = ""
--- L["Buy a rune and cast %s to save about %s"] = ""
--- L["You are out of Runes of Teleportation and this vendor sells them: buying one and teleporting beats the flight on your route."] = ""
+-- L["%s, then fly to %s"] = ""
+-- L["%s, then take the boat to %s"] = ""
+-- L["%s, then take the zeppelin to %s"] = ""
+-- L["%s, then take the airship to %s"] = ""
+-- L["%s, then take the tram to %s"] = ""
+-- L["%s, then take the portal to %s"] = ""
+-- L["%s, then ride to %s"] = ""
+-- L["%s, then walk to %s"] = ""
+-- L["needs %s handed in"] = ""
+-- L["needs %s ready to hand in"] = ""
+-- L["needs %s in your quest log"] = ""
+-- L["only before %s is handed in"] = ""
+-- L["only without %s in your quest log"] = ""
+-- L["%s (%s guide)"] = ""
+-- L["Not for you: %s"] = ""
+-- L["Passed by the guide: its condition did not hold when you got there"] = ""
+-- L["For %s (levels %s), to carry until then"] = ""
+-- L["It opens a quest for %s: take it as you pass, and the dungeon's quest is ready when you get there."] = ""
+-- L["A quest for %s: take it as you pass, and it is in your log when you get there."] = ""
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "選擇一項獎勵以完成繳交。"
@@ -1473,6 +1489,8 @@ L["XP and drop rates"] = "經驗和掉落率"
 L["The XP each hand-in pays, and a collect whose items rarely drop says so."] = "每次交任務獲得的經驗，以及物品很少掉落的收集目標會註明。"
 L["Your own quests as a guide, in a tab of its own: the arrow takes them in the order that gets the most done for the walk, or nearest first, or the most XP a minute. Turn it on and off on its Main page, from the guide window's menu or with /polestar free."] = "把你自己的任務當作指南，在單獨的分頁中：箭頭按路程上完成最多的順序帶你去，或最近的優先，或每分鐘經驗最多的優先。可在它的主頁、指南視窗的選單中或用 /polestar free 開啟和關閉。"
 L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes."] = "均衡：任務給的經驗與路程和剩餘工作相比；已經開始的任務、地點或怪物相同的任務、以及順路繳交的任務排得更前。最近的優先：最快能到達的任務，然後是它附近的任務。每分鐘經驗最多的優先：任務給的經驗與路程和所需工作相比。"
+-- L["Guides for each quest"] = ""
+-- L["Name the Polestar guides that pick up, work or hand in a quest: on its tooltips, under its details, and as a mark after its title in the quest log, the tracker and quest givers' lists."] = ""
 
 -- Quests/Party.lua
 L["%s done"] = "%s 已完成"
@@ -2543,6 +2561,10 @@ L["Click for the shortest trip through their hand-ins"] = "點擊查看依序繳
 L["Hides this line until the number of finished quests changes."] = "隱藏此行，直到已完成任務的數量改變。"
 L["%d quests ready to hand in"] = "%d 個任務可繳交"
 L["Finished quests"] = "已完成的任務"
+-- L["Left out: %s"] = ""
+-- L["+1 more step left out"] = ""
+-- L["+%d more steps left out"] = ""
+-- L["Points the arrow at every quest ready to hand in."] = ""
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "前往 %s 的升降梯"
@@ -2666,7 +2688,6 @@ L["The guides window only. Click to pick a size; right-click to reset."] = "僅�
 L["Quests in"] = "任務地區"
 L["Passes through"] = "途經"
 L["%s: optional class quests"] = "%s：選擇性職業任務"
--- L["%s: optional class quests"] = ""
 L["Import a guide"] = "匯入指南"
 
 -- UI/Lookup.lua
@@ -3529,7 +3550,10 @@ L["The language Polestar shows."] = "Polestar 顯示的語言。"
 L["Say when I've outlevelled a guide"] = "我的等級超過指南時提醒"
 L["A notice in the guide window, once per guide each session, when your level is past the guide's, with a guide that fits your level. Off: no notice; the guide stays as it is."] = "當你的等級超過指南的等級時，在指南視窗顯示提醒，每個指南每次登入一次，並附上適合你等級的指南。關閉：不提醒；指南保持不變。"
 L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one, when buying it and teleporting beats the route."] = "對於沒有傳送符文的法師，當購買並傳送比路線更快時，也顯示附近販售符文的商人。"
--- L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one, when buying it and teleporting beats the route."] = ""
+-- L["Dungeon quests you pass"] = ""
+-- L["Also a dungeon's quest, or the first quest of its chain, when you walk by its giver: for a dungeon up to 10 levels ahead, while your quest log has 5 free slots. Taken now, it is in your log when you get there."] = ""
+-- L["Hide the pins with the guide"] = ""
+-- L["When the guide window is hidden, hide the guide's pins and route lines on the world map and the minimap too."] = ""
 
 -- Rares/Rares.lua
 L["Raid warning"] = "團隊警告"
@@ -4429,8 +4453,7 @@ L["Finished: no guide of your route hands it in"] = "已完成：路線中沒有
 L["Not in any guide of your route"] = "不在你路線中的任何指南裡"
 L["Guide me opens a travel order for all finished quests in your log, including those kept for a later guide."] = "「指引我」會為任務日誌中所有已完成的任務開啟路線順序，包括留給之後指南的任務。"
 L["Every finished quest in your log, including those on your route. Guide me estimates a travel order; quests with unknown locations stay listed for manual hand-in. A grey one gives almost no XP any more."] = "任務日誌中每個已完成的任務，包括你路線上的任務。「指引我」會估算路線順序；位置未知的任務仍留在列表中供手動繳交。灰色任務幾乎不再給經驗。"
--- L["Guide me opens a travel order for all finished quests in your log, including those kept for a later guide."] = ""
--- L["Every finished quest in your log, including those on your route. Guide me estimates a travel order; quests with unknown locations stay listed for manual hand-in. A grey one gives almost no XP any more."] = ""
+-- L["Click to open its dungeon page."] = ""
 
 -- UI/ClassCard.lua
 L["NEW ABILITY"] = "新技能"
@@ -5330,11 +5353,21 @@ L["XP line"] = "經驗列"
 L["The line under the steps: XP per hour, time to level and your pace. Boosted Rest keeps its own line."] = "步驟下方的一行：每小時經驗、升級時間和你的節奏。加強休息保留自己的一行。"
 L["Quest log notices"] = "任務日誌提示"
 L["The lines about your quest log: quests that aren't part of your route, on the step and when a guide is complete, and finished quests no guide ahead takes in. Off, the guide window's menu still has Clean up quest log and Hand in finished quests."] = "關於任務日誌的提示行：不在你路線上的任務（在步驟中以及指南完成時），以及之後沒有指南會接收的已完成任務。關閉後，指南視窗的選單中仍有「清理任務日誌」和「繳交已完成的任務」。"
--- L["Quest log notices"] = ""
--- L["The lines about your quest log: quests that aren't part of your route, on the step and when a guide is complete, and finished quests no guide ahead takes in. Off, the guide window's menu still has Clean up quest log and Hand in finished quests."] = ""
 L["Hand-in row"] = "繳交提示列"
 L["A slim line under the step when 2 or more quests in your log are finished and none is part of this step: how many, and Route, the shortest trip through their hand-ins. Its close button hides it until that number changes."] = "當任務日誌中有 2 個或更多任務已完成，且其中沒有屬於目前步驟的任務時，在步驟下方顯示的一列：數量，以及路線（依序繳交它們的最短路線）。關閉按鈕會將其隱藏，直到該數量改變。"
 -- L["The game's looks keep their own bar."] = ""
+-- L["A button in the step bar that opens every step of the guide in one list. Off, the guide menu has it; the step number opens it too."] = ""
+-- L["The search button in the step bar. Off, the guide menu has it."] = ""
+-- L["The Nearby services button in the step bar. Off, the guide menu has it."] = ""
+-- L["A Settings button in the step bar. Off, the guide menu has it."] = ""
+-- L["A Quick settings button in the step bar. Off, the guide menu has it."] = ""
+-- L["A Hand in button in the step bar. Off, the guide menu has it."] = ""
+-- L["A Choose guide button in the step bar. Off, the guide menu has it."] = ""
+-- L["Fold finished goals"] = ""
+-- L["Polestar's layout always folds finished goals into one line. Pick a layout that keeps them, such as Atlas, in Presets."] = ""
+-- L["Finished goals fold into one \"✓ N done\" line, as in compact mode, instead of staying in place."] = ""
+-- L["Count dungeon quests"] = ""
+-- L["Dungeon quests, and the quests that lead to them, count among the quests that aren't part of your route. Off, they are left out of that line and its list: kept for a later run."] = ""
 
 -- UI/Looks/Toasts.lua
 L["Alert line"] = "警示列"
@@ -5896,6 +5929,9 @@ L["Some guide window and look changes only show in full after a reload. Recommen
 L["New settings page"] = "新設定頁面"
 L["A preview of the settings in groups, with tabs, a filter and a preview beside the rows. The same settings; switch it off for the current page."] = "設定的預覽版面：分組顯示，附有分頁、篩選和列旁的預覽。設定相同；關閉即回到目前頁面。"
 L["New settings in this group"] = "此群組中的新設定"
+-- L["Add-ons"] = ""
+-- L["Language, profiles and gamepad."] = ""
+-- L["Other addons, community guides and the recorder."] = ""
 
 -- UI/Essentials.lua
 L["Most used"] = "常用設定"
@@ -5998,32 +6034,18 @@ L["kept"] = "保留"
 L["Kept for %s: the route hands it in there."] = "保留給 %s：路線會在那裡繳交。"
 
 -- Handins.lua
+
 -- UI/CommandBox.lua
 L["Run a command"] = "執行指令"
 L["Type help to see every command."] = "輸入 help 查看所有指令。"
 L["Commands: %s"] = "指令：%s"
 L["Type a command, such as next, options or way 52 40, and press Enter. Escape or B closes."] = "輸入指令，例如 next、options 或 way 52 40，然後按 Enter 鍵。按 Esc 或 B 關閉。"
+
 -- Lookup/Handins.lua
 L["No quests in your log are ready to hand in."] = "任務日誌中沒有可繳交的任務。"
 L["Wait until combat ends to load the quest data."] = "請等戰鬥結束後再載入任務資料。"
 L["The hand-in guide could not load. Check that the Polestar_FreeMode addon is installed and enabled."] = "繳交任務指南無法載入。請檢查插件 Polestar_FreeMode 是否已安裝並啟用。"
 -- L["None of these has a known place to hand it in."] = ""
--- Lookup/Handins.lua
--- L["No quests in your log are ready to hand in."] = ""
--- L["Wait until combat ends to load the quest data."] = ""
--- L["The hand-in guide could not load. Check that the Polestar_Handins addon is installed and enabled."] = ""
-
--- UI/QuestLinks.lua
--- L["Start quest guide"] = ""
--- L["Click to show quest guide actions."] = ""
-
--- Handins.lua
--- L["Travel time to this hand-in is unknown. Its location is still shown."] = ""
--- L["Hand-ins without a known location"] = ""
--- L["Refining the travel order. Travel times are estimates."] = ""
--- L["Travel estimates are incomplete. The order uses the estimates available and approximate distances."] = ""
--- L["Waiting for your quest log."] = ""
--- L["The hand-in guide could not load. Check that the Polestar_Codex addon is installed and enabled."] = ""
 
 -- Lookup/Free.lua
 L["Free mode starts after combat."] = "自由模式將在戰鬥結束後啟動。"
@@ -6175,6 +6197,7 @@ L["loot it"] = "去拾取"
 L["starts a quest"] = "開始任務"
 L["Loot now"] = "立即拾取"
 L["%s · quests"] = "%s · 任務"
+
 -- UI/GuideFrameKindCraft.lua
 L["%d made"] = "已製作 %d"
 L["%d ready"] = "%d 份就緒"
@@ -6211,8 +6234,6 @@ L["+%d each"] = "每次 +%d"
 L["+%d once"] = "一次 +%d"
 L["+%d reputation"] = "聲望 +%d"
 L["A long farm: bought instead"] = "刷取太久：改為購買"
-L["Expert"] = "專家"
-L["Green"] = "綠色"
 L["More reputation"] = "更多聲望"
 L["Next turn-in: %d more %s"] = "下次上繳：還差 %d 個%s"
 L["Open list"] = "開啟清單"
@@ -6223,9 +6244,17 @@ L["repeats"] = "可重複"
 L["%d more"] = "還差 %d"
 
 -- UI/GuideFrameKindCraft.lua
+-- L["%d / %d"] = ""
+
 -- QoL/Disenchant.lua
 L["%s (or %s)"] = "%s（或%s）"
 L["Disenchants into: %s"] = "分解為：%s"
+
+-- Quests/QuestGuides.lua
+-- L["picks up"] = ""
+-- L["works"] = ""
+-- L["hands in"] = ""
+-- L["Polestar guides"] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "返回%s"
@@ -6561,3 +6590,5 @@ L["Disenchants into: %s"] = "分解為：%s"
 -- L["With your %d quests, Free mode starts with %s."] = "你有 %d 個任務，自由模式將從%s開始。"
 -- L["You pick up quests"] = "你來接任務"
 -- L["Polestar plans the order"] = "Polestar 規劃順序"
+-- L["Expert"] = "專家"
+-- L["Green"] = "綠色"
