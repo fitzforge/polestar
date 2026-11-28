@@ -911,6 +911,40 @@ fn a_new_character_with_a_deleted_ones_name_starts_with_none_of_its_flight_paths
 	);
 }
 
+// #4651 (RealMonk, Orc Hunter 52, 0.4.3.1): at Freewind Post, bound for Un'Goro Crater, the route rode through Tanaris
+// though he knew Gadgetzan; his travel line ("Ride the elevator down 0:20 · Ride to Tanaris 4:44 · Ride to Tanaris
+// 0:50 ...", "faster with the flight path at Cenarion Hold") is the plan after a flight to Gadgetzan and back with that
+// target. Each flight left its departure behind (#1890), and landing back at Freewind Post brought only Freewind Post
+// back (#4227), so Gadgetzan stayed out. Here: West Hold to East Hold and back, then the walk away from the flight
+// master; the target is East Hold's Kobolds, which the route flew to from there before.
+#[test]
+fn back_where_the_trip_flew_from_the_route_flies_again_to_where_it_had_been_4651() {
+	let out = run(r#"
+		known(1, 2)
+		nav.place(0, 600)
+		target(0, -780, "Kobolds")
+		local r = { start = route() }
+		local function fly(from, to)
+			nav.place(0, from)
+			nav.taxi = true
+			stub.advance(1.5)
+			nav.place(0, to)
+			nav.taxi = false
+			stub.advance(1.5)
+		end
+		fly(790, -795)
+		r.there = route()
+		fly(-795, 790)
+		nav.place(0, 600)
+		N.travel.Replan()
+		r.back = route()
+		emit(r)"#);
+	let flown = json!(["walk|Walk to the flight master", "fly|Fly to East Hold", "walk|Kobolds"]);
+	assert_eq!(out["start"], flown, "{out}");
+	assert_eq!(out["there"], json!(["walk|Kobolds"]), "landed at East Hold: the Kobolds on foot, no flight back (#1890)");
+	assert_eq!(out["back"], flown, "back at West Hold: the flight to East Hold again");
+}
+
 // A flight map forgets a known flight path only where it proves it missing: a node one flight from one it lists, on its
 // continent, that it doesn't list (#3290: known nodes were only ever added). The other faction's stays.
 #[test]

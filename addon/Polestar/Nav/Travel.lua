@@ -3659,10 +3659,10 @@ end
 -- not after a flight that came down within LEARN_FP yards of it: one that never got away), a ride's boat, zeppelin,
 -- tram or portal once it has arrived (Travel.Aim). From Stormwind the route flew to Sentinel Hill, and on landing it
 -- planned the flight back, and there the flight to Sentinel Hill again (#1890). Another target may use them again. A
--- flight master left behind counts again once the player is back at it: landed there (Travel.Landed), or standing
--- within LEARN_FP yards of it (planBody); from there, flying from it goes nowhere it has been. From Southshore a flight
--- to Menethil Harbor and back left Southshore out, and the route rode round into the Hinterlands instead of flying to
--- Aerie Peak (#4227).
+-- flight master left behind counts again once the player is back at it: landed there (Travel.Landed, and with it
+-- every flight master the trip left behind, #4651), or standing within LEARN_FP yards of it (planBody: from there,
+-- flying from it goes nowhere it has been). From Southshore a flight to Menethil Harbor and back left Southshore out,
+-- and the route rode round into the Hinterlands instead of flying to Aerie Peak (#4227).
 -- (Fields, not locals: the file's main chunk keeps clear of Lua 5.1's 200.)
 function Travel.Behind(node, transport)
 	local target = Nav.GetTarget()
@@ -3697,11 +3697,18 @@ function Travel.Landed()
 	if C and C.GetPlayerWorldPosition then pc, px, py = C.GetPlayerWorldPosition() end
 	-- A flight lands at a flight master the character has: known, whatever the saved data said (#3632).
 	Travel.LearnAt(pc, px, py)
-	-- Landed back at a flight master left behind for this target: it counts again (#4227).
+	-- Landed back at a flight master left behind for this target: the player has come back to where the trip flew
+	-- from, and the trip starts again from there. Nothing it flew from stays left out, the flight just taken included:
+	-- the route never flew back itself, so it can't be going round in circles. Until 0.4.4 only the flight master
+	-- landed at counted again (#4227), and after Freewind Post to Gadgetzan and back the route left Gadgetzan out and
+	-- rode through Tanaris to Un'Goro Crater instead of flying there again (#4651).
 	if pc and skipFor == Nav.GetTarget() then
 		for id in pairs(skipped.behind) do
 			local t = taxi[id]
-			if t and yards(pc, px, py, t.c, t.wx, t.wy) <= LEARN_FP then skipped.behind[id] = nil end
+			if t and yards(pc, px, py, t.c, t.wx, t.wy) <= LEARN_FP then
+				skipped.behind = {}
+				return
+			end
 		end
 	end
 	if not (node and target == Nav.GetTarget()) then return end
