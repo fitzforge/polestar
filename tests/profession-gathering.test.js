@@ -638,7 +638,11 @@ test('the gathering areas as data for the crafting guides: one entry per area an
 	const { gatherAreas } = require('../tools/lib/professions/gathering/build');
 	const { context } = require('../tools/lib/professions/gathering/common');
 	const areas = gatherAreas(context(DATA));
-	for (const l of areas) assert.deepEqual(Object.keys(l), ['item', 'kind', 'skill', 'factions', 'rec']);
+	for (const l of areas) assert.deepEqual(Object.keys(l), ['item', 'kind', 'skill', 'factions', 'picked', 'rec']);
+	// Every area of a range's zones, not only the gathering step's: the Horde's Tin in the Barrens' Dry Hills, which
+	// the skill ranks below the zone's copper areas.
+	assert.ok(areas.some((l) => !l.picked) && areas.some((l) => l.picked));
+	assert.ok(areas.some((l) => l.item === 2771 && l.rec.name === 'The Dry Hills' && l.factions.includes('Horde')), 'Tin in the Dry Hills');
 	assert.deepEqual([...new Set(areas.map((l) => l.kind))].sort(), ['herb', 'hide', 'ore']);
 	// Briarthorn (2450) comes from areas that start at 70 or later (#2892).
 	const briar = areas.filter((l) => l.item === 2450);
