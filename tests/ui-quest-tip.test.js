@@ -127,6 +127,25 @@ test('a Make room row says a good-XP quest is worth keeping', () => {
 	assert.equal(out.xp, '3,000 XP');
 });
 
+test('a row between low and good XP keeps the route\'s reason and still shows its XP', () => {
+	const out = worth('{ quests = { [1] = { level = 18, xp = 1500, objectives = {} } } }', `Polestar.UI.ShowQuestRoom()\n${HOVER}`);
+	assert.equal(out.why, 'Not handed in on this route');
+	assert.equal(out.xp, '1,500 XP', 'its XP in the right column without a verdict');
+	assert.equal(out.lines.at(-1), '1,500 XP');
+	const off = worth('{ quests = { [1] = { level = 18, xp = 1500, objectives = {} } } }', `Polestar.RoutePlan.OffRoute = function() return { { quest = 1, title = "Crawler Mucus" } } end
+Polestar.UI.ShowQuestRoom("offroute", "x")\n${HOVER}`);
+	assert.equal(off.why, 'Not in any guide of your route');
+	assert.equal(off.xp, '1,500 XP');
+});
+
+test('a grey "Not part of your route" row shows the XP it still gives', () => {
+	const out = worth('{ quests = { [1] = { level = 10, xp = 800, objectives = {} } } }', `C.GetQuestLevel = function() return 10 end
+Polestar.RoutePlan.OffRoute = function() return { { quest = 1, title = "Crawler Mucus" } } end
+Polestar.UI.ShowQuestRoom("offroute", "x")\n${HOVER}`);
+	assert.equal(out.why, 'Grey for your level');
+	assert.match(String(out.xp), /^\d[\d,]* XP$/);
+});
+
 test('a loot it still needs that drops rarely reads "Rare drop, slow", even with good XP', () => {
 	const codex = `{ quests = { [1] = { level = 18, xp = 3000, objectives = { { type = "item", id = 5, count = 8 } } } },
 	items = { [5] = { sources = { { type = "drop", npc = 7, chance = 3 } } } }, npcs = { [7] = { level = 18 } } }`;
