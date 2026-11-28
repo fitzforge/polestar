@@ -321,7 +321,7 @@ test('pair gathering rows name what is gathered: the herbs, ore or beasts of the
 // Fitz's in-game test (Mining, 'Get 140 Copper Ore' offered the Auction House and put the ore on the Shopping list):
 // a gathering guide never offers to buy what its own profession gathers, nor does a paired guide for what its
 // gathering profession gathers: those are gathered (`collect … gather` with loops), with no `auction` goal, so the
-// Materials window has no choice for them and the Shopping list holds only what is really bought. A crafting-only
+// get step offers no choice for them and the Shopping list holds only what is really bought. A crafting-only
 // guide still offers the Auction House beside the gathering.
 test('gathering and paired guides never offer to buy what their gathering profession gathers; crafting guides still do', () => {
 	const GATHERS = { mining: 'Mining', herbalism: 'Herbalism', skinning: 'Skinning', fishing: 'Fishing', 'mining-blacksmithing': 'Mining', 'mining-engineering': 'Mining', 'herbalism-alchemy': 'Herbalism', 'skinning-leatherworking': 'Skinning', 'fishing-cooking': 'Fishing' };
