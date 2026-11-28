@@ -36,12 +36,12 @@ return {
 	-- {item:2318} Light Leather · {item:2934} Ruined Leather Scraps
 	["{item:2318} is orange at 1 (yellow 20, green 30, grey 40): about 19 crafts to 20, a point every craft. Each takes 3 {item:2934}. Three {item:2934} a craft: the beasts of the starting zones give them as you skin. Orange to 20, and the {item:2318} goes into the kits next."] = "",
 
-	-- Step 6: Skin Light Leather
-	-- {item:2318} Light Leather
-	["Skin {item:2318}"] = "",
+	-- Step 6: Skin Light Leather (Skinning 58-60)
+	-- {item:2318} Light Leather · {skill:393} Skinning
+	["Skin {item:2318} ({skill:393} 58-60)"] = "",
 	-- {item:2318} Light Leather · {skill:165} Leatherworking · {skill:393} Skinning
 	-- plural, as words: Light Armor Kits = {spell:2152} Light Armor Kit
-	["34 {item:2318} for {skill:165} 20-51: 53 Light Armor Kits; from your skinning on the way: 31 of 34 {item:2318}. Skin 3 {item:2318} ({skill:393} 58), then craft 45 Light Armor Kits ({skill:165} 20 to 51). The window lists the {skill:393} areas for your level, best first: the arrow leads to the one you pick and rests there until your bags hold them."] = "",
+	["34 {item:2318} for {skill:165} 20-51: 53 Light Armor Kits; from your skinning on the way: 31 of 34 {item:2318}. Skin 4 {item:2318} ({skill:393} 58 to 60), then craft 45 Light Armor Kits ({skill:165} 20 to 51). The window lists the {skill:393} areas for your level, best first: the arrow leads to the one you pick and rests there until your bags hold them."] = "",
 
 	-- Step 7: Light Armor Kit to 51
 	-- {spell:2152} Light Armor Kit
@@ -49,11 +49,11 @@ return {
 	-- {spell:2152} Light Armor Kit · {item:2318} Light Leather
 	["{spell:2152} is orange at 20 (yellow 30, green 45, grey 60): about 45 crafts to 51, up to 53 for 9 players in 10 (the gathered materials above count that many). Each takes 1 {item:2318}. Use the 19 {item:2318} you made earlier; the counts above leave them out. One {item:2318} a craft; the kits sell to vendors."] = "",
 
-	-- Step 8: Skinning 58-75: Beasts 1-15
+	-- Step 8: Skinning 60-75: Beasts 1-15
 	-- {skill:393} Skinning
-	["{skill:393} 58-75: Beasts 1-15"] = "",
+	["{skill:393} 60-75: Beasts 1-15"] = "",
 	-- {skill:393} Skinning · {spell:3756} Embossed Leather Gloves · {item:2318} Light Leather
-	["Skin from {skill:393} 58 to 75 for {spell:3756}: this area gives {item:2318}, and the next one the rest from {skill:393} 75. The window lists the areas for your level, best first: the arrow leads to the one you pick and rests once you are in it; each keeps to creatures no more than a level above you and away from the other faction's towns."] = "",
+	["Skin from {skill:393} 60 to 75 for {spell:3756}: this area gives {item:2318}, and the next one the rest from {skill:393} 75. The window lists the areas for your level, best first: the arrow leads to the one you pick and rests once you are in it; each keeps to creatures no more than a level above you and away from the other faction's towns."] = "",
 
 	-- Step 9: Journeyman Skinning
 	-- {skill:393} Skinning
@@ -67,11 +67,11 @@ return {
 	-- {skill:393} Skinning · {spell:3756} Embossed Leather Gloves · {item:2318} Light Leather
 	["Skin from {skill:393} 75 to 100 for {spell:3756}: this area gives {item:2318}, and the next one the rest from {skill:393} 100. The window lists the areas for your level, best first: the arrow leads to the one you pick and rests once you are in it; each keeps to creatures no more than a level above you and away from the other faction's towns."] = "",
 
-	-- Step 11: Skin Light Leather (Skinning 100-103)
+	-- Step 11: Skin Light Leather (Skinning 100-104)
 	-- {item:2318} Light Leather · {skill:393} Skinning
-	["Skin {item:2318} ({skill:393} 100-103)"] = "",
+	["Skin {item:2318} ({skill:393} 100-104)"] = "",
 	-- {item:2318} Light Leather · {skill:165} Leatherworking · {spell:3756} Embossed Leather Gloves · {skill:393} Skinning
-	["78 {item:2318} for {skill:165} 51-75: 26 {spell:3756}. Skin 78 {item:2318} ({skill:393} 100 to 103), then craft 25 {spell:3756} ({skill:165} 51 to 75). The window lists the {skill:393} areas for your level, best first: the arrow leads to the one you pick and rests there until your bags hold them."] = "",
+	["78 {item:2318} for {skill:165} 51-75: 26 {spell:3756}. Skin 78 {item:2318} ({skill:393} 100 to 104), then craft 25 {spell:3756} ({skill:165} 51 to 75). The window lists the {skill:393} areas for your level, best first: the arrow leads to the one you pick and rests there until your bags hold them."] = "",
 
 	-- Step 12: Leatherworking recipes at 51
 	-- {skill:165} Leatherworking
@@ -117,11 +117,11 @@ return {
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
 	["24 {item:4235} for {skill:165} 75-150: 19 Cured Heavy Hides and 15 {item:5966} (5 of them for 150-225: get them all now). {skill:393}: beasts of level 28-40. Skin {npc:4107}, {npc:4147}, {npc:4140}, {npc:4139}, {npc:4143} and {npc:4142} here (level 28-40); the {skill:393} guide routes this. Or buy them at the Auction House."] = "",
 
-	-- Step 21: Skinning 103-125: Beasts 8-20
+	-- Step 21: Skinning 104-125: Beasts 8-20
 	-- {skill:393} Skinning
-	["{skill:393} 103-125: Beasts 8-20"] = "",
+	["{skill:393} 104-125: Beasts 8-20"] = "",
 	-- {skill:393} Skinning · {spell:3763} Fine Leather Belt · {item:2318} Light Leather
-	["Skin from {skill:393} 103 to 125 for {spell:3763}: this area gives {item:2318}, and the next one the rest from {skill:393} 125. The window lists the areas for your level, best first: the arrow leads to the one you pick and rests once you are in it; each keeps to creatures no more than a level above you and away from the other faction's towns."] = "",
+	["Skin from {skill:393} 104 to 125 for {spell:3763}: this area gives {item:2318}, and the next one the rest from {skill:393} 125. The window lists the areas for your level, best first: the arrow leads to the one you pick and rests once you are in it; each keeps to creatures no more than a level above you and away from the other faction's towns."] = "",
 
 	-- Step 22: Skinning 125-150: Beasts 13-25
 	-- {skill:393} Skinning
@@ -130,6 +130,8 @@ return {
 	["Skin from {skill:393} 125 to 150 for {spell:3763}: this area gives {item:2318}, and the next one the rest from {skill:393} 150. The window lists the areas for your level, best first: the arrow leads to the one you pick and rests once you are in it; each keeps to creatures no more than a level above you and away from the other faction's towns."] = "",
 
 	-- Step 23: Skin Light Leather
+	-- {item:2318} Light Leather
+	["Skin {item:2318}"] = "",
 	-- {item:2318} Light Leather · {skill:165} Leatherworking · {skill:393} Skinning
 	-- plural, as words: Fine Leather Belts = {spell:3763} Fine Leather Belt
 	["240 {item:2318} for {skill:165} 75-102: 40 Fine Leather Belts. Skin 240 {item:2318} at the areas of {skill:393} 100-125, the richest in it (they give no more points), then craft 35 Fine Leather Belts ({skill:165} 75 to 102). The window lists the {skill:393} areas for your level, best first: the arrow leads to the one you pick and rests there until your bags hold them."] = "",
@@ -146,15 +148,15 @@ return {
 	-- {skill:393} Skinning
 	["Expert {skill:393} raises {skill:393}'s cap to 225, needs {skill:393} 125 and costs 50s (the arrow picks the nearest {skill:393} trainer of your faction)."] = "",
 
-	-- Step 26: Skinning 150-175: Beasts 25-30
+	-- Step 26: Skinning 150-175: Beasts 16-30
 	-- {skill:393} Skinning
-	["{skill:393} 150-175: Beasts 25-30"] = "",
+	["{skill:393} 150-175: Beasts 16-30"] = "",
 	-- {skill:393} Skinning · {item:7285} Nimble Leather Gloves · {item:2319} Medium Leather
 	["Skin from {skill:393} 150 to 175 for {item:7285}: this area gives {item:2319}, and the next one the rest from {skill:393} 175. The window lists the areas for your level, best first: the arrow leads to the one you pick and rests once you are in it; each keeps to creatures no more than a level above you and away from the other faction's towns."] = "",
 
-	-- Step 27: Skinning 175-200: Beasts 29-35
+	-- Step 27: Skinning 175-200: Beasts 18-35
 	-- {skill:393} Skinning
-	["{skill:393} 175-200: Beasts 29-35"] = "",
+	["{skill:393} 175-200: Beasts 18-35"] = "",
 	-- {skill:393} Skinning · {item:7285} Nimble Leather Gloves · {item:2319} Medium Leather
 	["Skin from {skill:393} 175 to 200 for {item:7285}: this area gives {item:2319}, and the next one the rest from {skill:393} 200. The window lists the areas for your level, best first: the arrow leads to the one you pick and rests once you are in it; each keeps to creatures no more than a level above you and away from the other faction's towns."] = "",
 
@@ -162,7 +164,7 @@ return {
 	-- {item:2319} Medium Leather
 	["Skin {item:2319}"] = "",
 	-- {item:2319} Medium Leather · {skill:165} Leatherworking · {item:7285} Nimble Leather Gloves · {skill:393} Skinning
-	["150 {item:2319} for {skill:165} 102-125: 25 {item:7285}; from your skinning on the way: 56 of 150 {item:2319}. Skin 94 {item:2319} at the areas of {skill:393} 150-175, the richest in it (they give no more points), then craft 24 {item:7285} ({skill:165} 102 to 125). The window lists the {skill:393} areas for your level, best first: the arrow leads to the one you pick and rests there until your bags hold them."] = "",
+	["150 {item:2319} for {skill:165} 102-125: 25 {item:7285}; from your skinning on the way: 57 of 150 {item:2319}. Skin 94 {item:2319} at the areas of {skill:393} 150-175, the richest in it (they give no more points), then craft 24 {item:7285} ({skill:165} 102 to 125). The window lists the {skill:393} areas for your level, best first: the arrow leads to the one you pick and rests there until your bags hold them."] = "",
 
 	-- Step 29: Leatherworking recipes at 102
 	-- {skill:165} Leatherworking
@@ -194,12 +196,12 @@ return {
 	-- {skill:393} Skinning · {spell:3780} Heavy Armor Kit · {item:4234} Heavy Leather
 	["Skin from {skill:393} 200 to 225 for {spell:3780}: this area gives {item:4234}, and the next one the rest from {skill:393} 225. The window lists the areas for your level, best first: the arrow leads to the one you pick and rests once you are in it; each keeps to creatures no more than a level above you and away from the other faction's towns."] = "",
 
-	-- Step 34: Skin Heavy Leather (Skinning 225-236)
+	-- Step 34: Skin Heavy Leather (Skinning 225-248)
 	-- {item:4234} Heavy Leather · {skill:393} Skinning
-	["Skin {item:4234} ({skill:393} 225-236)"] = "",
+	["Skin {item:4234} ({skill:393} 225-248)"] = "",
 	-- {item:4234} Heavy Leather · {skill:165} Leatherworking · {skill:393} Skinning
 	-- plural, as words: Heavy Armor Kits = {spell:3780} Heavy Armor Kit
-	["65 {item:4234} for {skill:165} 140-150: 13 Heavy Armor Kits; from your skinning on the way: 34 of 65 {item:4234}. Skin 32 {item:4234} ({skill:393} 225 to 236), then craft 11 Heavy Armor Kits ({skill:165} 140 to 150). The window lists the {skill:393} areas for your level, best first: the arrow leads to the one you pick and rests there until your bags hold them."] = "",
+	["65 {item:4234} for {skill:165} 140-150: 13 Heavy Armor Kits; from your skinning on the way: 23 of 65 {item:4234}. Skin 42 {item:4234} ({skill:393} 225 to 248), then craft 11 Heavy Armor Kits ({skill:165} 140 to 150). The window lists the {skill:393} areas for your level, best first: the arrow leads to the one you pick and rests there until your bags hold them."] = "",
 
 	-- Step 35: Heavy Armor Kit to 150
 	-- {spell:3780} Heavy Armor Kit
@@ -219,11 +221,11 @@ return {
 	-- {skill:165} Leatherworking · {npc:4212} Telonis · {zone:1457} Darnassus · {npc:3007} Una · {zone:1456} Thunder Bluff · {spell:7151} Barbaric Shoulders · {item:4304} Thick Leather · {item:8193} Nightscape Pants
 	["Expert raises the cap from 150 to 225; it needs {skill:165} 125 and character level 20, so you can take it on any visit from 125. Only a few trainers teach it: Alliance {npc:4212} ({zone:1457}); Horde {npc:3007} ({zone:1456}). This route trains it at {npc:4212} ({zone:1457}) for the Alliance and {npc:3007} ({zone:1456}) for the Horde, who also teach the recipes of 150-225: one trainer for every visit. Learn now: {spell:7151} (from 150). 150-225 takes about 7g 61s 50c of vendor goods, plus 398 {item:4304} to gather or buy. The gathering steps below come between the visits: learn each recipe when you are back for it. {item:8193} (from 205) takes a second trip, to other trainers (below)."] = "",
 
-	-- Step 38: Skinning 236-250: Beasts 35-45
+	-- Step 38: Skinning 248-250: Beasts 35-45
 	-- {skill:393} Skinning
-	["{skill:393} 236-250: Beasts 35-45"] = "",
+	["{skill:393} 248-250: Beasts 35-45"] = "",
 	-- {skill:393} Skinning · {spell:3780} Heavy Armor Kit · {item:4234} Heavy Leather
-	["Skin from {skill:393} 236 to 250 for {spell:3780}: this area gives {item:4234}, and the next one the rest from {skill:393} 250. The window lists the areas for your level, best first: the arrow leads to the one you pick and rests once you are in it; each keeps to creatures no more than a level above you and away from the other faction's towns."] = "",
+	["Skin from {skill:393} 248 to 250 for {spell:3780}: this area gives {item:4234}, and the next one the rest from {skill:393} 250. The window lists the areas for your level, best first: the arrow leads to the one you pick and rests once you are in it; each keeps to creatures no more than a level above you and away from the other faction's towns."] = "",
 
 	-- Step 39: Skin Heavy Leather
 	-- {item:4234} Heavy Leather
@@ -275,7 +277,7 @@ return {
 	["Skin {item:4304}"] = "",
 	-- {item:4304} Thick Leather · {skill:165} Leatherworking · {skill:393} Skinning
 	-- plural, as words: Nightscape Headbands = {item:8176} Nightscape Headband
-	["230 {item:4304} for {skill:165} 180-213: 46 Nightscape Headbands; from your skinning on the way: 82 of 230 {item:4304}. Skin 149 {item:4304} at the areas of {skill:393} 250-275, the richest in it (they give no more points), then craft 41 Nightscape Headbands ({skill:165} 180 to 213). The window lists the {skill:393} areas for your level, best first: the arrow leads to the one you pick and rests there until your bags hold them."] = "",
+	["230 {item:4304} for {skill:165} 180-213: 46 Nightscape Headbands; from your skinning on the way: 85 of 230 {item:4304}. Skin 146 {item:4304} at the areas of {skill:393} 250-275, the richest in it (they give no more points), then craft 41 Nightscape Headbands ({skill:165} 180 to 213). The window lists the {skill:393} areas for your level, best first: the arrow leads to the one you pick and rests there until your bags hold them."] = "",
 
 	-- Step 48: Leatherworking recipes at 180
 	-- {skill:165} Leatherworking
@@ -343,7 +345,7 @@ return {
 	["Skin {item:8170}"] = "",
 	-- {item:8170} Rugged Leather · {skill:165} Leatherworking · {skill:393} Skinning
 	-- plural, as words: Rugged Armor Kits = {item:15564} Rugged Armor Kit
-	["145 {item:8170} for {skill:165} 225-239: 29 Rugged Armor Kits; from your skinning on the way: 82 of 145 {item:8170}. Skin 63 {item:8170} at the areas of {skill:393} 275-300, the richest in it (they give no more points), then craft 23 Rugged Armor Kits ({skill:165} 225 to 239). The window lists the {skill:393} areas for your level, best first: the arrow leads to the one you pick and rests there until your bags hold them."] = "",
+	["145 {item:8170} for {skill:165} 225-239: 29 Rugged Armor Kits; from your skinning on the way: 82 of 145 {item:8170}. Skin 64 {item:8170} at the areas of {skill:393} 275-300, the richest in it (they give no more points), then craft 23 Rugged Armor Kits ({skill:165} 225 to 239). The window lists the {skill:393} areas for your level, best first: the arrow leads to the one you pick and rests there until your bags hold them."] = "",
 
 	-- Step 60: Rugged Armor Kit to 239
 	-- {item:15564} Rugged Armor Kit

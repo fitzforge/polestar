@@ -47,12 +47,12 @@ return {
 	["Skin beasts of level 13-25 until 150"] = "",
 	["They come back fast."] = "",
 
-	-- Step 10: Skin beasts of level 19-30 until 175
-	["Skin beasts of level 19-30 until 175"] = "",
+	-- Step 10: Skin beasts of level 16-30 until 175
+	["Skin beasts of level 16-30 until 175"] = "",
 	["The cave yetis come back fast."] = "",
 
-	-- Step 11: Skin beasts of level 19-35 until 200
-	["Skin beasts of level 19-35 until 200"] = "",
+	-- Step 11: Skin beasts of level 18-35 until 200
+	["Skin beasts of level 18-35 until 200"] = "",
 
 	-- Step 12: Train Artisan Skinning
 	-- {skill:393} Skinning

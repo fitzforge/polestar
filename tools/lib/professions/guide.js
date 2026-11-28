@@ -92,7 +92,7 @@ function itemAreas(data, item, per = 1) {
 		if (best.length && Math.min(...best.map((l) => l.skill[0])) > low) {
 			for (const l of own.filter((x) => x.skill[0] === low).sort((a, b) => rate(b) - rate(a) || a.rec.map - b.rec.map)) if (!best.some((o) => o.rec.map === l.rec.map)) best.push(l);
 		}
-		for (const l of own.filter((x) => x.rec.starter && x.skill[0] === low)) if (!best.some((o) => key(o) === key(l))) best.push(l);
+		for (const l of own.filter((x) => x.picked && x.rec.starter && x.skill[0] === low)) if (!best.some((o) => key(o) === key(l))) best.push(l);
 		for (const g of RACE_GROUPS[side]) {
 			const home = new Set([g.start[0], ...g.next].map(cont));
 			const there = own.filter((l) => home.has(cont(l.rec.map))).sort((a, b) => a.rec.lvl - b.rec.lvl || rate(b) - rate(a) || a.rec.map - b.rec.map);
