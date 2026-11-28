@@ -378,9 +378,11 @@ local function fillRow(r, v, i, live, at)
 	local n, more, key = 0, 0, { mine and "unskip" or "" }
 	-- A profession guide's gathering step is one line, its action in its title's words with the count and what it
 	-- yields as its icon (as the step card's action row: KindCraft's GatherTitle and GatherItem), never a title over a
-	-- "Raise Mining to 230" saying it again: the number alone heads the card.
+	-- "Raise Mining to 230" saying it again: the number alone heads the card. So is any of its steps with one goal
+	-- line ("Go to a forge" over "Go to Forge"), as the step card says it once.
 	local KC = ns.KindCraft
 	local gather = E.GuideKind and E.GuideKind() == "profession" and KC and KC.GatherTitle and KC.GatherTitle(v) or nil
+	local lone = gather and #list == 1 and not list[1].psPerson and not mine and not only
 	local titled = false
 	-- A first goal that says the title draws no line, as on the step card,
 	-- unless it is the player's skip: that line carries its Unskip.
@@ -448,6 +450,9 @@ local function fillRow(r, v, i, live, at)
 					if off then g.Icon:SetVertexColor(1, 1, 1, 0.6) end
 					g.psArt = true
 				end
+			elseif lone and not titled and not skip then
+				titled = true
+				text = (gone and not done) and gather or UI.GoalLine(setmetatable({ text = gather, subjectKind = false }, { __index = goal }))
 			end
 			g.Text:SetText(text)
 			key[n] = text .. (qskip and "|unskip" or "")
