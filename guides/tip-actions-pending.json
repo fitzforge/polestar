@@ -70,6 +70,26 @@
 			"file": "forever/professions/fishing.guide",
 			"verb": "use",
 			"text": "Buy it and read it;"
+		},
+		{
+			"file": "forever/reputation/merchants-favor.guide",
+			"verb": "use",
+			"text": "right-click them."
+		},
+		{
+			"file": "forever/professions/first-aid.guide",
+			"verb": "use",
+			"text": "Use his Triage Bandages, the worst wounds first:"
+		},
+		{
+			"file": "forever/professions/fishing-cooking.guide",
+			"verb": "use",
+			"text": "Buy it and read it;"
+		},
+		{
+			"file": "forever/professions/fishing-cooking.guide",
+			"verb": "equip",
+			"text": "Buy a Fishing Pole (23c) and equip it:"
 		}
 	]
 }
