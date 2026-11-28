@@ -33,6 +33,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const D = require('./describe');
+const { INSTRUCTION } = require('./tips');
 
 const DIR = path.join(__dirname, 'routes');
 const SIDES = ['Alliance', 'Horde'];
@@ -281,7 +282,7 @@ function routeGuide(name, data, opts = {}) {
 	const tipOf = (text) => {
 		if (!text) return null;
 		if (text.length > TIP_MAX) throw new Error(`${P}: a tip over ${TIP_MAX} characters: "${text}"`);
-		if (IMPERATIVE.test(text)) throw new Error(`${P}: a tip that tells the player to do something (make it a step): "${text}"`);
+		if (IMPERATIVE.test(text) || INSTRUCTION.test(text)) throw new Error(`${P}: a tip that tells the player to do something (make it a step): "${text}"`);
 		return text;
 	};
 	const stations = new Map();
@@ -446,7 +447,9 @@ function routeGuide(name, data, opts = {}) {
 		if (learned.has(r.spell)) {
 			const first = taughtAt.get(r.spell);
 			const here = sectionNo();
-			if (first && first.sec !== here && again.get(r.spell) !== here) {
+			// A fork way that holds only while the recipe is known (Mithril Spurs) never repeats it: the repeat
+			// would hold on `knows` and `!knows` at once, a step no player ever sees.
+			if (first && first.sec !== here && again.get(r.spell) !== here && !when.includes(`knows ${r.spell}`)) {
 				again.set(r.spell, here);
 				// A trainer's recipe is learned again from this section's trainers (the master trainer of a later
 				// rank teaches the earlier recipes too); one from an item is used from the bags as before.
@@ -519,10 +522,12 @@ function routeGuide(name, data, opts = {}) {
 		const lead = band.make ? null : counted ? `${band.count === 1 ? 'It takes' : 'They take'} ${P} to about ${band.to}.` : shortOf || (band.count < 2 ? null : `About ${band.count} crafts.`);
 		const tip = shortOf ? (own && `${shortOf} ${own}`.length <= TIP_MAX ? `${shortOf} ${own}` : shortOf) : fit(lead, own);
 		const keep = band.keep ? ` · keep ${band.keep}` : '';
+		// Food is cooked, as the paired Fishing + Cooking guide says it ("Cook 50 Brilliant Smallfish until 50").
+		const verb = P === 'Cooking' ? 'Cook' : 'Craft';
 		if (band.make || counted) {
-			const title = `Craft ${D.crafts(band.count, r.name)}${keep}`;
+			const title = `${verb} ${D.crafts(band.count, r.name)}${keep}`;
 			step(band.make ? 'make' : 'craft', title, { tip, lines: [`  craft ${r.spell} x${band.count}`], extra: { band } });
-		} else step('craft', `Craft ${D.crafts(band.count, r.name)} until ${band.to}`, { tip, lines: [`  craft ${r.spell} until ${band.to}`], extra: { band } });
+		} else step('craft', `${verb} ${D.crafts(band.count, r.name)} until ${band.to}`, { tip, lines: [`  craft ${r.spell} until ${band.to}`], extra: { band } });
 		if (!band.make) {
 			segments.push({ from: band.from, to: band.to, recipe: r, count: band.count, count90: band.count, need: Object.entries(band.mats).filter(([k]) => madeHere(prof, Number(k), route) === undefined).map(([k, n]) => ({ item: Number(k), count: n })), make: [], tools: [], when: when.slice() });
 			skill = Math.max(skill, band.to);
@@ -742,13 +747,17 @@ function routeGuide(name, data, opts = {}) {
 			if (sec.outside) {
 				for (const s of SIDES) {
 					const ids = sec.outside[s] || [];
-					step('train', `Train ${sec.rank} ${P} · ${orList(ids.map(npcName))}`, { only: s, tip: `${needs}${npc.name} teaches it too, inside ${where}.`, lines: [`  train ${ids[0]}`] });
+					// The rank's goal at that trainer (done once the rank is trained), as every other train step, so its row
+					// says what is trained ("Artisan Enchanting"), not only whom to see.
+					step('train', `Train ${sec.rank} ${P} · ${orList(ids.map(npcName))}`, { only: s, tip: `${needs}${npc.name} teaches it too, inside ${where}.`, lines: [`  train ${P} ${sec.rank} npc ${ids[0]}`] });
 				}
 			} else {
 				const door = (inst.entrances || []).slice().sort((a, b) => b.n - a.n)[0];
 				if (!door) throw new Error(`${P}: ${sec.rank}: no entrance of ${where} in instances.json`);
 				step('goto', `Go to ${where}`, { tip: `${needs}${npc.name}, the only ${sec.rank} trainer, is inside this dungeon.`, lines: [`  goto ${door.x},${door.y} "${where}" map ${door.map}`] });
-				step('train', `Train ${sec.rank} ${P} · ${npc.name}`, { tip: sec.dungeonTip || `${where} is a dungeon: grouping up is advised.`, lines: [`  train ${inside[0]}`] });
+				// The heads-up rides on the goal line (` -- `), shown whole under the row; a step's tip folds to one line.
+				const heads = tipOf(sec.dungeonTip || `${where} is a dungeon: grouping up is advised.`);
+				step('train', `Train ${sec.rank} ${P} · ${npc.name}`, { lines: [`  train ${P} ${sec.rank} npc ${inside[0]} -- ${heads}`] });
 				ahead();
 			}
 		} else {

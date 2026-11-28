@@ -84,7 +84,8 @@ pin lead to, or any station with the nearest pinned), how many, and what finishe
   without the Radiant Leggings) comes after it.
 
 Tips are at most one short line (120 characters) of why or a heads-up ("Keep all 60: the bracers at 95 and
-115 use them"), never an instruction: an action is a step or a goal. Costs and totals go in the header.
+115 use them"), never an instruction: an action is a step or a goal, and no sentence of a tip opens with one
+("Loot each beast, then skin it": `tools/lib/professions/tips.js`). Costs and totals go in the header.
 
 ## Profession guide rules
 

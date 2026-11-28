@@ -17,6 +17,7 @@ const ROOT = path.join(__dirname, '..');
 const DATA = path.join(ROOT, 'data', 'forever');
 const skip = !fs.existsSync(path.join(DATA, 'professions.json')) && 'needs data/forever';
 const { loadRoute, checkRoute, TIP_MAX, IMPERATIVE } = require('../tools/lib/professions/route');
+const { INSTRUCTION } = require('../tools/lib/professions/tips');
 
 // The guides a route builds: the crafting guide and the paired guide on top of it.
 const ROUTED = ['blacksmithing', 'mining-blacksmithing', 'alchemy', 'herbalism-alchemy', 'tailoring', 'leatherworking', 'skinning-leatherworking', 'tailoring-enchanting', 'enchanting', 'engineering', 'mining-engineering', 'first-aid', 'cooking'];
@@ -82,8 +83,42 @@ test('tips are one short line, never an instruction', () => {
 			if (!s.tip) continue;
 			assert.ok(s.tip.length <= TIP_MAX, `${name}:${s.line} ${s.title}: a tip of ${s.tip.length} characters (at most ${TIP_MAX}): ${s.tip}`);
 			assert.doesNotMatch(s.tip, IMPERATIVE, `${name}:${s.line} ${s.title}: the tip tells the player to do something; make it a step: ${s.tip}`);
+			assert.doesNotMatch(s.tip, INSTRUCTION, `${name}:${s.line} ${s.title}: a sentence of the tip opens with an action; make it a step: ${s.tip}`);
 		}
 	}
+});
+
+// Herbs are gathered, as the window's own "Gather it" row says: every herb step and its tip say so, never "Pick".
+test('herb steps say Gather, never Pick', () => {
+	for (const name of ['herbalism', 'herbalism-alchemy'].filter(exists)) {
+		const steps = stepsOf(read(name));
+		assert.ok(steps.some((s) => /^Gather /.test(s.title)), `${name}: its herb steps start with Gather`);
+		for (const s of steps) {
+			assert.doesNotMatch(s.title, /^Pick /, `${name}:${s.line} ${s.title}`);
+			if (s.tip) assert.doesNotMatch(s.tip, /^Pick /, `${name}:${s.line} ${s.tip}`);
+		}
+	}
+});
+
+// A step that holds on a condition and its opposite (a fork way kept for players who know Mithril Spurs, repeating
+// its plans for those who don't) is never shown: dead weight, and a sign the way's gates are wrong.
+test('no step holds on a condition and its opposite', () => {
+	for (const name of ROUTED.filter(exists)) {
+		for (const s of stepsOf(read(name))) assert.ok(!s.when.some((w) => s.when.includes(`!${w}`)), `${name}:${s.line} ${s.title}: ${s.when.join(', ')}`);
+	}
+});
+
+// Every train step trains its rank (`train <Profession> <Rank>`, with `npc <id>` where one trainer is meant), Annora
+// inside Uldaman too: a bare `train <npc>` row says only whom to see, never "Artisan Enchanting".
+test('every train step names the profession and rank it trains', () => {
+	for (const name of ROUTED.filter(exists)) {
+		for (const s of stepsOf(read(name))) {
+			for (const g of s.goals.filter((x) => x.verb === 'train')) assert.doesNotMatch(g.rest, /^\d+\b/, `${name}:${s.line} ${s.title}: train ${g.rest}`);
+		}
+	}
+	const annora = stepsOf(read('enchanting')).flatMap((s) => s.goals).find((g) => g.verb === 'train' && g.rest.startsWith('Enchanting Artisan npc 11073'));
+	assert.ok(annora, 'Annora trains Artisan Enchanting');
+	assert.match(annora.rest, / -- .*group/, 'her heads-up rides on the goal line, shown whole');
 });
 
 test('every step says what, where, how many and when it is done, on its own', () => {
@@ -92,8 +127,9 @@ test('every step says what, where, how many and when it is done, on its own', ()
 	// Goals that may sit anywhere: a craft (its station step comes before when it needs one), a level, a task.
 	// A recipe item used from the bags ("Use Recipe: X") needs no place: the buy step before it led to the seller.
 	const anywhere = (g) => /^(craft|level|task|skill)$/.test(g.verb) || (g.verb === 'use' && (/\beither\b/.test(g.rest) || recipeItems().has(Number(g.rest.split(' ')[0]))));
-	// A craft until a skill says its count in the title ("Craft 30 Rough Sharpening Stones until 25").
-	const counted = (g, s) => (g.verb === 'craft' && /\buntil \d+/.test(g.rest) ? /^Craft \d+ /.test(s.title) : !/^(buy|auction|collect|craft)$/.test(g.verb) || /\bx\d+\b/.test(g.rest));
+	// A craft until a skill says its count in the title ("Craft 30 Rough Sharpening Stones until 25", "Cook 55 Brilliant
+	// Smallfish until 50").
+	const counted = (g, s) => (g.verb === 'craft' && /\buntil \d+/.test(g.rest) ? /^(Craft|Cook) \d+ /.test(s.title) : !/^(buy|auction|collect|craft)$/.test(g.verb) || /\bx\d+\b/.test(g.rest));
 	for (const name of ROUTED.filter(exists)) {
 		for (const s of stepsOf(read(name))) {
 			const at = `${name}:${s.line} ${s.title}`;
