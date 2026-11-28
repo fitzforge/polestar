@@ -2455,6 +2455,7 @@ L["Suggested"] = "Sugerido"
 L["The guides window only. Click to pick a size; right-click to reset."] = "Somente a janela de guias. Clique para escolher um tamanho; clique com o botão direito para redefinir."
 L["Quests in"] = "Missões em"
 L["Passes through"] = "Passa por"
+L["Tools"] = "Ferramentas"
 L["%s: optional class quests"] = "%s: missões de classe opcionais"
 
 -- UI/Lookup.lua

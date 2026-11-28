@@ -2520,6 +2520,7 @@ L["Suggested"] = "Рекомендуемый"
 L["The guides window only. Click to pick a size; right-click to reset."] = "Только окно гайдов. Нажмите, чтобы выбрать размер; правый клик — сброс."
 L["Quests in"] = "Задания в"
 L["Passes through"] = "Проходит через"
+L["Tools"] = "Инструменты"
 L["%s: optional class quests"] = "%s: необязательные классовые задания"
 
 -- UI/Lookup.lua

@@ -2548,6 +2548,7 @@ L["Suggested"] = "Suggéré"
 L["The guides window only. Click to pick a size; right-click to reset."] = "La fenêtre des guides seulement. Cliquez pour choisir une taille ; clic droit pour réinitialiser."
 L["Quests in"] = "Quêtes dans"
 L["Passes through"] = "Traverse"
+L["Tools"] = "Outils"
 L["%s: optional class quests"] = "%s : quêtes de classe facultatives"
 
 -- UI/Lookup.lua

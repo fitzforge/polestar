@@ -2536,6 +2536,7 @@ L["Suggested"] = "推薦"
 L["The guides window only. Click to pick a size; right-click to reset."] = "僅限指南視窗。點擊選擇大小；右鍵點擊重設。"
 L["Quests in"] = "任務地區"
 L["Passes through"] = "途經"
+L["Tools"] = "工具"
 L["%s: optional class quests"] = "%s：選擇性職業任務"
 
 -- UI/Lookup.lua
