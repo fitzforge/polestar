@@ -25,7 +25,7 @@ const SCRIPT: &str = r#"
 fn area_lines_compile_to_the_skill_goal_s_area_candidates_that_the_engine_registry_accepts() {
 	let text = src(&[
 		"  area Elwynn Forest \"Fargodeep Mine\" near lvl 3 count 12 lap 300 gain 2.5 levels 2-5 items 2770,2835 only Alliance starter respawn 300 skill 40 nodes \"Copper Vein,Poor Copper Vein\" at 40,80 42,80 41,83",
-		"  area map 1429 \"Jasperlode Mine\" lvl 6 count 8 lap 250 gain 3 at 60,50 62,50 61,53",
+		"  area map 1429 \"Jasperlode Mine\" lvl 6 count 8 lap 250 gain 3 beasts 3121:62,3099:40 at 60,50 62,50 61,53",
 		"  skill Mining 65",
 	]);
 	let r = compile_with(&[("test.guide", &text)], &fixture_data(), Some("test"));
@@ -38,6 +38,7 @@ fn area_lines_compile_to_the_skill_goal_s_area_candidates_that_the_engine_regist
 	assert!(is_match(lua, r#"nodes = \\?"Copper Vein,Poor Copper Vein\\?""#), "{lua}");
 	assert!(is_match(lua, r#"skill = 40"#), "{lua}");
 	assert!(!lua.contains("dots"), "{lua}");
+	assert!(is_match(lua, r#"beasts = \\?"3121:62,3099:40\\?""#), "{lua}");
 	assert!(is_match(lua, r#"items = \\?"2770,2835\\?""#), "{lua}");
 	let file = serde_json::to_string(&pack.dir.join(at)).unwrap();
 	let out = emitted(&RunAddon { addons: vec![Addon::files("Polestar", &["Core/Core.xml"])], script: SCRIPT.replace("${TEST_PACK}", TEST_PACK).replace("${FILE}", &file), ..Default::default() });
