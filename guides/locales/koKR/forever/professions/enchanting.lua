@@ -30,7 +30,8 @@ return {
 
 	-- Step 5: Disenchant your green items until 20
 	["Disenchant your green items until 20"] = "",
-	["Nearly every item gives a point below 20."] = "",
+	-- {skill:333} Enchanting
+	["Disenchant is in the {skill:333} window, not the spellbook. Nearly every item gives a point below 20."] = "",
 	["No green items left to break"] = "",
 
 	-- Step 6: Craft 18 Enchant Bracer - Inferior Stamina until 20
@@ -209,11 +210,10 @@ return {
 	-- {item:20752} Formula: Minor Mana Oil · {npc:3346} Kithas · {npc:3012} Nata Dawnstrider · {npc:4617} Thaddeus Webb · {npc:5757} Lilly · {npc:5758} Leo Sarn · {npc:15419} Kania · {npc:257020} Nasalanna Windsinger
 	["Buy {item:20752} · {npc:3346}, {npc:3012}, {npc:4617}, {npc:5757}, {npc:5758}, {npc:15419} or {npc:257020}"] = "",
 
-	-- Step 42: Use Formula: Minor Mana Oil
-	-- {item:20752} Formula: Minor Mana Oil
-	["Use {item:20752}"] = "",
-	-- {item:20745} Minor Mana Oil
-	["It teaches {item:20745}."] = "",
+	-- Step 42: Learn Minor Mana Oil
+	-- {spell:25125} Minor Mana Oil
+	["Learn {spell:25125}"] = "",
+	["From the formula in your bags."] = "",
 
 	-- Step 43: Craft 16 Minor Mana Oils until 165
 	-- plural, as words: Minor Mana Oils = {item:20745} Minor Mana Oil
@@ -272,11 +272,9 @@ return {
 	-- {item:20753} Formula: Lesser Wizard Oil · {npc:3346} Kithas · {npc:3012} Nata Dawnstrider · {npc:4617} Thaddeus Webb · {npc:5757} Lilly · {npc:5758} Leo Sarn · {npc:15419} Kania · {npc:257020} Nasalanna Windsinger
 	["Buy {item:20753} · {npc:3346}, {npc:3012}, {npc:4617}, {npc:5757}, {npc:5758}, {npc:15419} or {npc:257020}"] = "",
 
-	-- Step 55: Use Formula: Lesser Wizard Oil
-	-- {item:20753} Formula: Lesser Wizard Oil
-	["Use {item:20753}"] = "",
-	-- {item:20746} Lesser Wizard Oil
-	["It teaches {item:20746}."] = "",
+	-- Step 55: Learn Lesser Wizard Oil
+	-- {spell:25126} Lesser Wizard Oil
+	["Learn {spell:25126}"] = "",
 
 	-- Step 56: Craft 25 Lesser Wizard Oils until 220
 	-- plural, as words: Lesser Wizard Oils = {item:20746} Lesser Wizard Oil
@@ -338,11 +336,9 @@ return {
 	-- {item:20754} Formula: Lesser Mana Oil · {npc:15419} Kania
 	["Buy {item:20754} · {npc:15419}"] = "",
 
-	-- Step 68: Use Formula: Lesser Mana Oil
-	-- {item:20754} Formula: Lesser Mana Oil
-	["Use {item:20754}"] = "",
-	-- {item:20747} Lesser Mana Oil
-	["It teaches {item:20747}."] = "",
+	-- Step 68: Learn Lesser Mana Oil
+	-- {spell:25127} Lesser Mana Oil
+	["Learn {spell:25127}"] = "",
 
 	-- Step 69: Craft 26 Lesser Mana Oils until 270
 	-- plural, as words: Lesser Mana Oils = {item:20747} Lesser Mana Oil
@@ -363,11 +359,9 @@ return {
 	-- {item:16217} Formula: Enchant Shield - Greater Stamina · {npc:4561} Daniel Bartlett
 	["Buy {item:16217} · {npc:4561}"] = "",
 
-	-- Step 73: Use Formula: Enchant Shield - Greater Stamina
-	-- {item:16217} Formula: Enchant Shield - Greater Stamina
-	["Use {item:16217}"] = "",
+	-- Step 73: Learn Enchant Shield - Greater Stamina
 	-- {spell:20017} Enchant Shield - Greater Stamina
-	["It teaches {spell:20017}."] = "",
+	["Learn {spell:20017}"] = "",
 
 	-- Step 74: Craft 5 Enchant Shield - Greater Stamina until 275
 	-- {spell:20017} Enchant Shield - Greater Stamina
@@ -388,11 +382,9 @@ return {
 	-- {item:20755} Formula: Wizard Oil · {npc:15419} Kania
 	["Buy {item:20755} · {npc:15419}"] = "",
 
-	-- Step 78: Use Formula: Wizard Oil
-	-- {item:20755} Formula: Wizard Oil
-	["Use {item:20755}"] = "",
-	-- {item:20750} Wizard Oil
-	["It teaches {item:20750}."] = "",
+	-- Step 78: Learn Wizard Oil
+	-- {spell:25128} Wizard Oil
+	["Learn {spell:25128}"] = "",
 
 	-- Step 79: Craft 26 Wizard Oils until 295
 	-- plural, as words: Wizard Oils = {item:20750} Wizard Oil
@@ -404,7 +396,7 @@ return {
 	-- {spell:20017} Enchant Shield - Greater Stamina
 	["For 8 {spell:20017}."] = "",
 
-	-- Step 81: Use Formula: Enchant Shield - Greater Stamina
+	-- Step 81: Learn Enchant Shield - Greater Stamina
 	["Taught at 270, before the part of the guide you started from."] = "",
 
 	-- Step 82: Craft 8 Enchant Shield - Greater Stamina until 299
@@ -442,11 +434,9 @@ return {
 	-- {item:16243} Formula: Runed Arcanite Rod · {npc:12022} Lorelae Wintersong
 	["Buy {item:16243} · {npc:12022}"] = "",
 
-	-- Step 90: Use Formula: Runed Arcanite Rod
-	-- {item:16243} Formula: Runed Arcanite Rod
-	["Use {item:16243}"] = "",
-	-- {item:16207} Runed Arcanite Rod
-	["It teaches {item:16207}."] = "",
+	-- Step 90: Learn Runed Arcanite Rod
+	-- {spell:20051} Runed Arcanite Rod
+	["Learn {spell:20051}"] = "",
 
 	-- Step 91: Craft 1 Runed Arcanite Rod until 300
 	-- {item:16207} Runed Arcanite Rod

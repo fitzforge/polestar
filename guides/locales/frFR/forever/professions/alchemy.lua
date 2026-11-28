@@ -196,11 +196,11 @@ return {
 	-- {item:6057} Recipe: Nature Protection Potion · {npc:5594} Alchemist Pestlezugg · {npc:2848} Glyx Brewright · {npc:8158} Bronk
 	["Buy {item:6057} · {npc:5594}, {npc:2848} or {npc:8158}"] = "",
 
-	-- Step 43: Use Recipe: Nature Protection Potion
-	-- {item:6057} Recipe: Nature Protection Potion
-	["Use {item:6057}"] = "",
-	-- {item:6052} Nature Protection Potion
-	["It teaches {item:6052}."] = "",
+	-- Step 43: Learn Nature Protection Potion
+	-- {spell:7259} Nature Protection Potion
+	["Learn {spell:7259}"] = "",
+	-- was: ["from the recipe in your bags"] = "avec la recette dans vos sacs"
+	["From the recipe in your bags."] = "",
 
 	-- Step 44: Craft 36 Nature Protection Potions until 225
 	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion
@@ -232,7 +232,7 @@ return {
 	["Train Artisan {skill:171}"] = "",
 	["Needs level 35."] = "",
 
-	-- Step 50: Use Recipe: Nature Protection Potion
+	-- Step 50: Learn Nature Protection Potion
 	["Taught at 195, before the part of the guide you started from."] = "",
 
 	-- Step 51: Craft 26 Nature Protection Potions until 235
@@ -302,11 +302,9 @@ return {
 	-- {item:13478} Recipe: Elixir of Superior Defense · {npc:3348} Kor'geld
 	["Buy {item:13478} · {npc:3348}"] = "",
 
-	-- Step 66: Use Recipe: Elixir of Superior Defense
-	-- {item:13478} Recipe: Elixir of Superior Defense
-	["Use {item:13478}"] = "",
-	-- {item:13445} Elixir of Greater Defense
-	["It teaches {item:13445}."] = "",
+	-- Step 66: Learn Elixir of Greater Defense
+	-- {spell:17554} Elixir of Greater Defense
+	["Learn {spell:17554}"] = "",
 
 	-- Step 67: Craft 44 Elixirs of Greater Defense until 300
 	["Craft 44 Elixirs of Greater Defense until 300"] = "",

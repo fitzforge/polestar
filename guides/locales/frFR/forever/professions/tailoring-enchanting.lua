@@ -59,7 +59,8 @@ return {
 
 	-- Step 11: Disenchant your green items until 20
 	["Disenchant your green items until 20"] = "",
-	["Nearly every item gives a point below 20."] = "",
+	-- {skill:333} Enchanting
+	["Disenchant is in the {skill:333} window, not the spellbook. Nearly every item gives a point below 20."] = "",
 	["No green items left to break"] = "",
 
 	-- Step 12: Craft 18 Enchant Bracer - Inferior Stamina until 20
@@ -509,11 +510,10 @@ return {
 	-- {item:20752} Formula: Minor Mana Oil · {npc:3346} Kithas · {npc:3012} Nata Dawnstrider · {npc:4617} Thaddeus Webb · {npc:5757} Lilly · {npc:5758} Leo Sarn · {npc:15419} Kania · {npc:257020} Nasalanna Windsinger
 	["Buy {item:20752} · {npc:3346}, {npc:3012}, {npc:4617}, {npc:5757}, {npc:5758}, {npc:15419} or {npc:257020}"] = "",
 
-	-- Step 108: Use Formula: Minor Mana Oil
-	-- {item:20752} Formula: Minor Mana Oil
-	["Use {item:20752}"] = "",
-	-- {item:20745} Minor Mana Oil
-	["It teaches {item:20745}."] = "",
+	-- Step 108: Learn Minor Mana Oil
+	-- {spell:25125} Minor Mana Oil
+	["Learn {spell:25125}"] = "",
+	["From the formula in your bags."] = "",
 
 	-- Step 109: Craft 16 Minor Mana Oils until 165
 	-- plural, as words: Minor Mana Oils = {item:20745} Minor Mana Oil
@@ -574,11 +574,9 @@ return {
 	-- {item:20753} Formula: Lesser Wizard Oil · {npc:3346} Kithas · {npc:3012} Nata Dawnstrider · {npc:4617} Thaddeus Webb · {npc:5757} Lilly · {npc:5758} Leo Sarn · {npc:15419} Kania · {npc:257020} Nasalanna Windsinger
 	["Buy {item:20753} · {npc:3346}, {npc:3012}, {npc:4617}, {npc:5757}, {npc:5758}, {npc:15419} or {npc:257020}"] = "",
 
-	-- Step 121: Use Formula: Lesser Wizard Oil
-	-- {item:20753} Formula: Lesser Wizard Oil
-	["Use {item:20753}"] = "",
-	-- {item:20746} Lesser Wizard Oil
-	["It teaches {item:20746}."] = "",
+	-- Step 121: Learn Lesser Wizard Oil
+	-- {spell:25126} Lesser Wizard Oil
+	["Learn {spell:25126}"] = "",
 
 	-- Step 122: Craft 25 Lesser Wizard Oils until 220
 	-- plural, as words: Lesser Wizard Oils = {item:20746} Lesser Wizard Oil
@@ -635,11 +633,10 @@ return {
 	-- {area:2255} Everlook · {zone:1452} Winterspring
 	["In the {area:2255} bank building, {zone:1452}."] = "",
 
-	-- Step 135: Use Pattern: Runecloth Gloves
-	-- {item:14481} Pattern: Runecloth Gloves
-	["Use {item:14481}"] = "",
-	-- {item:13863} Runecloth Gloves
-	["It teaches {item:13863}."] = "",
+	-- Step 135: Learn Runecloth Gloves
+	-- {spell:18417} Runecloth Gloves
+	["Learn {spell:18417}"] = "",
+	["From the pattern in your bags."] = "",
 
 	-- Step 136: Craft 11 Runecloth Gloves until 250
 	-- {item:13863} Runecloth Gloves
@@ -667,11 +664,9 @@ return {
 	-- {npc:266901} Pexmit · {zone:2482} Mount Hyjal
 	["{npc:266901} roams {zone:2482}. It binds when picked up."] = "",
 
-	-- Step 142: Use Pattern: Runecloth Cuffs
-	-- {item:254124} Pattern: Runecloth Cuffs
-	["Use {item:254124}"] = "",
-	-- {item:254123} Runecloth Cuffs
-	["It teaches {item:254123}."] = "",
+	-- Step 142: Learn Runecloth Cuffs
+	-- {spell:1257487} Runecloth Cuffs
+	["Learn {spell:1257487}"] = "",
 
 	-- Step 143: Craft 39 Runecloth Cuffs until 280
 	-- {item:254123} Runecloth Cuffs
@@ -689,17 +684,13 @@ return {
 	["Buy {item:14505} at the Auction House"] = "",
 	["A rarer world drop: with it, the turbans reach 300."] = "",
 
-	-- Step 146: Use Pattern: Runecloth Shoulders
-	-- {item:14504} Pattern: Runecloth Shoulders
-	["Use {item:14504}"] = "",
-	-- {item:13867} Runecloth Shoulders
-	["It teaches {item:13867}."] = "",
+	-- Step 146: Learn Runecloth Shoulders
+	-- {spell:18449} Runecloth Shoulders
+	["Learn {spell:18449}"] = "",
 
-	-- Step 147: Use Pattern: Wizardweave Turban
-	-- {item:14505} Pattern: Wizardweave Turban
-	["Use {item:14505}"] = "",
-	-- {item:14130} Wizardweave Turban
-	["It teaches {item:14130}."] = "",
+	-- Step 147: Learn Wizardweave Turban
+	-- {spell:18450} Wizardweave Turban
+	["Learn {spell:18450}"] = "",
 
 	-- Step 148: Buy 52 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
@@ -750,11 +741,9 @@ return {
 	-- {item:20754} Formula: Lesser Mana Oil · {npc:15419} Kania
 	["Buy {item:20754} · {npc:15419}"] = "",
 
-	-- Step 157: Use Formula: Lesser Mana Oil
-	-- {item:20754} Formula: Lesser Mana Oil
-	["Use {item:20754}"] = "",
-	-- {item:20747} Lesser Mana Oil
-	["It teaches {item:20747}."] = "",
+	-- Step 157: Learn Lesser Mana Oil
+	-- {spell:25127} Lesser Mana Oil
+	["Learn {spell:25127}"] = "",
 
 	-- Step 158: Craft 26 Lesser Mana Oils until 270
 	-- plural, as words: Lesser Mana Oils = {item:20747} Lesser Mana Oil
@@ -775,11 +764,9 @@ return {
 	-- {item:16217} Formula: Enchant Shield - Greater Stamina · {npc:4561} Daniel Bartlett
 	["Buy {item:16217} · {npc:4561}"] = "",
 
-	-- Step 162: Use Formula: Enchant Shield - Greater Stamina
-	-- {item:16217} Formula: Enchant Shield - Greater Stamina
-	["Use {item:16217}"] = "",
+	-- Step 162: Learn Enchant Shield - Greater Stamina
 	-- {spell:20017} Enchant Shield - Greater Stamina
-	["It teaches {spell:20017}."] = "",
+	["Learn {spell:20017}"] = "",
 
 	-- Step 163: Craft 5 Enchant Shield - Greater Stamina until 275
 	-- {spell:20017} Enchant Shield - Greater Stamina
@@ -803,11 +790,9 @@ return {
 	-- {item:20755} Formula: Wizard Oil · {npc:15419} Kania
 	["Buy {item:20755} · {npc:15419}"] = "",
 
-	-- Step 167: Use Formula: Wizard Oil
-	-- {item:20755} Formula: Wizard Oil
-	["Use {item:20755}"] = "",
-	-- {item:20750} Wizard Oil
-	["It teaches {item:20750}."] = "",
+	-- Step 167: Learn Wizard Oil
+	-- {spell:25128} Wizard Oil
+	["Learn {spell:25128}"] = "",
 
 	-- Step 168: Craft 26 Wizard Oils until 295
 	-- plural, as words: Wizard Oils = {item:20750} Wizard Oil
@@ -819,7 +804,7 @@ return {
 	-- {spell:20017} Enchant Shield - Greater Stamina · {skill:197} Tailoring
 	["For 8 {spell:20017}. Your {skill:197} greens of 225-300 give about 48 when disenchanted."] = "",
 
-	-- Step 170: Use Formula: Enchant Shield - Greater Stamina
+	-- Step 170: Learn Enchant Shield - Greater Stamina
 	["Taught at 270, before the part of the guide you started from."] = "",
 
 	-- Step 171: Craft 8 Enchant Shield - Greater Stamina until 299
@@ -863,11 +848,9 @@ return {
 	-- {item:16243} Formula: Runed Arcanite Rod · {npc:12022} Lorelae Wintersong
 	["Buy {item:16243} · {npc:12022}"] = "",
 
-	-- Step 179: Use Formula: Runed Arcanite Rod
-	-- {item:16243} Formula: Runed Arcanite Rod
-	["Use {item:16243}"] = "",
-	-- {item:16207} Runed Arcanite Rod
-	["It teaches {item:16207}."] = "",
+	-- Step 179: Learn Runed Arcanite Rod
+	-- {spell:20051} Runed Arcanite Rod
+	["Learn {spell:20051}"] = "",
 
 	-- Step 180: Craft 1 Runed Arcanite Rod until 300
 	-- {item:16207} Runed Arcanite Rod
@@ -922,7 +905,7 @@ return {
 	["Craft 348 Bolts of Runecloth"] = "",
 	["Parts for the turbans; no skill points from these."] = "",
 
-	-- Step 194: Use Pattern: Wizardweave Turban
+	-- Step 194: Learn Wizardweave Turban
 	["Taught at 280, before the part of the guide you started from."] = "",
 
 	-- Step 195: Craft 58 Wizardweave Turbans until 300
@@ -948,7 +931,7 @@ return {
 	["Craft 155 Bolts of Runecloth"] = "",
 	["Parts for the last cuffs; no skill points from these."] = "",
 
-	-- Step 201: Use Pattern: Runecloth Cuffs
+	-- Step 201: Learn Runecloth Cuffs
 	["Taught at 250, before the part of the guide you started from."] = "",
 
 	-- Step 202: Craft 31 Runecloth Cuffs until 290

@@ -289,9 +289,9 @@ return {
 	-- {item:5964} Barbaric Shoulders
 	["This loop gives part of what {item:5964} needs; the next one the rest."] = "",
 
-	-- Step 57: Skin beasts of level 38-45 until Skinning 250
+	-- Step 57: Skin beasts of level 41-45 until Skinning 250
 	-- {skill:393} Skinning
-	["Skin beasts of level 38-45 until {skill:393} 250"] = "",
+	["Skin beasts of level 41-45 until {skill:393} 250"] = "",
 
 	-- Step 58: Skin beasts for 152 Heavy Leather
 	-- {item:4234} Heavy Leather
@@ -378,9 +378,9 @@ return {
 	-- plural, as words: Runic Leather Headbands = {item:15094} Runic Leather Headband
 	["For 36 {item:15083} and 49 Runic Leather Headbands."] = "",
 
-	-- Step 75: Skin beasts of level 47-50 until Skinning 275
+	-- Step 75: Skin beasts of level 46-49 until Skinning 275
 	-- {skill:393} Skinning
-	["Skin beasts of level 47-50 until {skill:393} 275"] = "",
+	["Skin beasts of level 46-49 until {skill:393} 275"] = "",
 	-- {item:8193} Nightscape Pants
 	["This loop gives part of what {item:8193} needs; the next one the rest."] = "",
 
@@ -402,9 +402,9 @@ return {
 	["Craft 36 {item:8193} until 235"] = "",
 	["About 36 crafts. No points past 225 until Artisan is trained."] = "",
 
-	-- Step 80: Skin beasts of level 48-55 until Skinning 300
+	-- Step 80: Skin beasts of level 48-54 until Skinning 300
 	-- {skill:393} Skinning
-	["Skin beasts of level 48-55 until {skill:393} 300"] = "",
+	["Skin beasts of level 48-54 until {skill:393} 300"] = "",
 	-- {item:15083} Wicked Leather Gauntlets
 	["This loop gives part of what {item:15083} needs; the next one the rest."] = "",
 
@@ -421,11 +421,10 @@ return {
 	-- {item:15725} Pattern: Wicked Leather Gauntlets · {npc:12943} Werg Thickblade
 	["Buy {item:15725} · {npc:12943}"] = "",
 
-	-- Step 84: Use Pattern: Wicked Leather Gauntlets
-	-- {item:15725} Pattern: Wicked Leather Gauntlets
-	["Use {item:15725}"] = "",
-	-- {item:15083} Wicked Leather Gauntlets
-	["It teaches {item:15083}."] = "",
+	-- Step 84: Learn Wicked Leather Gauntlets
+	-- {spell:19049} Wicked Leather Gauntlets
+	["Learn {spell:19049}"] = "",
+	["From the pattern in your bags."] = "",
 
 	-- Step 85: Craft 36 Wicked Leather Gauntlets until 265
 	-- {item:15083} Wicked Leather Gauntlets
@@ -448,11 +447,9 @@ return {
 	-- {area:2268} Light's Hope Chapel
 	["At {area:2268}. It binds when picked up."] = "",
 
-	-- Step 89: Use Pattern: Runic Leather Headband
-	-- {item:15756} Pattern: Runic Leather Headband
-	["Use {item:15756}"] = "",
-	-- {item:15094} Runic Leather Headband
-	["It teaches {item:15094}."] = "",
+	-- Step 89: Learn Runic Leather Headband
+	-- {spell:19082} Runic Leather Headband
+	["Learn {spell:19082}"] = "",
 
 	-- Step 90: Craft 49 Runic Leather Headbands until 300
 	-- plural, as words: Runic Leather Headbands = {item:15094} Runic Leather Headband

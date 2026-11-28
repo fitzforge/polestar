@@ -120,11 +120,10 @@ return {
 	["Craft 44 Silk Bandages until 180"] = "",
 	["About 44 crafts."] = "",
 
-	-- Step 25: Use Manual: Heavy Silk Bandage
-	-- {item:16112} Manual: Heavy Silk Bandage
-	["Use {item:16112}"] = "",
-	-- {item:6451} Heavy Silk Bandage
-	["It teaches {item:6451}."] = "",
+	-- Step 25: Learn Heavy Silk Bandage
+	-- {spell:7929} Heavy Silk Bandage
+	["Learn {spell:7929}"] = "",
+	["From the manual in your bags."] = "",
 
 	-- Step 26: Craft 44 Heavy Silk Bandages until 210
 	-- plural, as words: Heavy Silk Bandages = {item:6451} Heavy Silk Bandage
@@ -136,11 +135,9 @@ return {
 	-- plural, as words: Mageweave Bandages = {item:8544} Mageweave Bandage
 	["For 19 Mageweave Bandages."] = "",
 
-	-- Step 28: Use Manual: Mageweave Bandage
-	-- {item:16113} Manual: Mageweave Bandage
-	["Use {item:16113}"] = "",
-	-- {item:8544} Mageweave Bandage
-	["It teaches {item:8544}."] = "",
+	-- Step 28: Learn Mageweave Bandage
+	-- {spell:10840} Mageweave Bandage
+	["Learn {spell:10840}"] = "",
 
 	-- Step 29: Craft 19 Mageweave Bandages until 225
 	-- plural, as words: Mageweave Bandages = {item:8544} Mageweave Bandage
@@ -202,7 +199,7 @@ return {
 	-- {quest:6622} Triage
 	["Hand in {quest:6622}"] = "",
 
-	-- Step 42: Use Manual: Mageweave Bandage
+	-- Step 42: Learn Mageweave Bandage
 	["Taught at 210, before the part of the guide you started from."] = "",
 
 	-- Step 43: Craft 26 Mageweave Bandages until 240

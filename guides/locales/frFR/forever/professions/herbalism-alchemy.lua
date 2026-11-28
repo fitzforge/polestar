@@ -262,11 +262,10 @@ return {
 	-- {item:6057} Recipe: Nature Protection Potion · {npc:5594} Alchemist Pestlezugg · {npc:2848} Glyx Brewright · {npc:8158} Bronk
 	["Buy {item:6057} · {npc:5594}, {npc:2848} or {npc:8158}"] = "",
 
-	-- Step 56: Use Recipe: Nature Protection Potion
-	-- {item:6057} Recipe: Nature Protection Potion
-	["Use {item:6057}"] = "",
-	-- {item:6052} Nature Protection Potion
-	["It teaches {item:6052}."] = "",
+	-- Step 56: Learn Nature Protection Potion
+	-- {spell:7259} Nature Protection Potion
+	["Learn {spell:7259}"] = "",
+	["From the recipe in your bags."] = "",
 
 	-- Step 57: Craft 36 Nature Protection Potions until 225
 	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion
@@ -306,7 +305,7 @@ return {
 	-- {skill:182} Herbalism
 	["Train Artisan {skill:182}"] = "",
 
-	-- Step 65: Use Recipe: Nature Protection Potion
+	-- Step 65: Learn Nature Protection Potion
 	["Taught at 195, before the part of the guide you started from."] = "",
 
 	-- Step 66: Craft 26 Nature Protection Potions until 235
@@ -398,11 +397,9 @@ return {
 	-- {item:13478} Recipe: Elixir of Superior Defense · {npc:3348} Kor'geld
 	["Buy {item:13478} · {npc:3348}"] = "",
 
-	-- Step 85: Use Recipe: Elixir of Superior Defense
-	-- {item:13478} Recipe: Elixir of Superior Defense
-	["Use {item:13478}"] = "",
-	-- {item:13445} Elixir of Greater Defense
-	["It teaches {item:13445}."] = "",
+	-- Step 85: Learn Elixir of Greater Defense
+	-- {spell:17554} Elixir of Greater Defense
+	["Learn {spell:17554}"] = "",
 
 	-- Step 86: Pick Purple Lotus, Arthas' Tears, Sungrass, Golden Sansam, Dreamfoil, Mountain Silversage and Plaguebloom until Herbalism 300
 	-- {item:8831} Purple Lotus · {item:8836} Arthas' Tears · {item:8838} Sungrass · {item:13464} Golden Sansam · {item:13463} Dreamfoil · {item:13465} Mountain Silversage · {item:13466} Plaguebloom · {skill:182} Herbalism
