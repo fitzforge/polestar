@@ -977,7 +977,8 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- An Enchanting guide's disenchanting step: its skill row and its ways
 	---------------------------------------------------------------------------
 
-	-- KindCraft's `disenchant` (QoL/DisenchantBag.lua): "Raise Enchanting to 20  4/20", "Pick one way:", then a row per
+	-- KindCraft's `disenchant` (QoL/DisenchantBag.lua): the step's action, "Disenchant green items until 20  4/20" (no bar:
+	-- the skill line above says the skill), "Pick one way:" after where its spell is, then a row per
 	-- way, picked like an option (a radio mark): Disenchant greens you have ("3 in your bags", none: "None in your
 	-- bags" with the goal's note on where greens come from), and while it is the way taken, the first few of them
 	-- (the item's icon and name in its quality's colour, the first marked as the one the quest item button and the
@@ -1073,12 +1074,16 @@ ns.UI.GuideFrame.Part(function(GF)
 			for i = #list, 1, -1 do list[i] = nil end
 			local compact = mode == "compact"
 			local r = f.Goal
-			-- "Raise Enchanting to 20  4/20": the goal's own words are its way's (Disenchant greens you have).
-			local hg = GF.SkillRowGoal(r, m.goal, C().SpellIcon and C().SpellIcon(DE_SPELL))
-			hg.text = L["Raise"] .. " " .. tostring(m.skill) .. " " .. format(L["to %d"], m.level)
+			-- The step's action, "Disenchant green items until 20  4/20" (KindCraft's `title`), no bar: the skill line
+			-- above says the skill (GF.SkillRowGoal's `text`, as a gathering step's action row). Untitled: the skill goal.
+			local text = m.title or (L["Raise"] .. " " .. tostring(m.skill) .. " " .. format(L["to %d"], m.level))
+			local hg = GF.SkillRowGoal(r, m.goal, C().SpellIcon and C().SpellIcon(DE_SPELL), text)
+			hg.text, hg.subjectKind = text, false
 			GF.PaintGoalRow(r, hg, true)
 			local choices = not compact and #m.ways > 1
-			local sub = compact and deCount(m) or (choices and L["Pick one way:"]) or nil
+			-- Where the spell is (the title's " · " rest) on its own line, the choice's lead-in under it, so it is not lost with the header.
+			local lead = choices and L["Pick one way:"] or nil
+			local sub = compact and deCount(m) or (lead and m.where and (m.where .. "\n" .. lead)) or lead or (not compact and m.where) or nil
 			UI.SetCounted(r.Sub, sub or "")
 			r.Sub:SetShown(sub ~= nil)
 			r.psIndent = 0

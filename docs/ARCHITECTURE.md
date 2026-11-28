@@ -8127,7 +8127,7 @@ key's PreClick, out of combat only, check the slot still holds the item
 same macro after the step's goals and the quest item.
 
 ```lua
-DisenchantBag.Scan() -> { { bag, slot, item, link, name, icon, quality, level }, ... }  -- greens first, then item level
+DisenchantBag.Scan() -> { { bag, slot, item, link, name, icon, quality, level }, ... }  -- greens only, by item level
 DisenchantBag.Eligible(bag, slot, rank) -> entry | nil, why   -- "quality" | "kind" | "level" | "quest" | "skill" |
                                                               -- "upgrade" | "better" | "pending"
 DisenchantBag.Step(guide, s) -> { skill, auction, skip } | nil  -- `skill <Enchanting> N "<words>" either` + either tasks
@@ -8137,7 +8137,7 @@ DisenchantBag.Macro(entry), DisenchantBag.Holds(entry)
 ```
 
 An item counts when it is in the bags (worn slots are never read), uncommon
-or better, a weapon or armour, item level 5 or more, not a quest's and not
+(green: never a blue or an epic), a weapon or armour, item level 5 or more, not a quest's and not
 bound to a quest, within the Enchanting skill (Classic's per-item
 requirement), and not rated an upgrade by the gear advice (`Gear.IsUpgrade`,
 `Gear.FillsEmptySlot`); a soulbound one also not when it is better than what
@@ -9725,7 +9725,9 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
                --   { i, name, count, levels, safeFrom, minutes, here, best, current }, safeFrom, out = { name, next, i },
                --   what (the item, for "Safe Copper Ore area from level 6"), step, goalIndex }
   areas    = { goal (the skill goal's view), step, goalIndex, verb, areas }   -- a skill step that gathers in areas
-  disenchant = { goal (the skill goal's view), step, goalIndex, skill, level, count, items = { bag entry, ... } (up to 3),
+  disenchant = { goal (the skill goal's view), step, goalIndex, title, where, skill, level, count, items = { bag entry, ... } (up to 3),
+               -- title, where: the step's action and its " · " rest (KC.GatherTitle), the head row's words: the skill
+               --   line above already says the skill
                more, current = "disenchant"|"auction"|"skip"|nil, ways = { { way, goalIndex, text, note, current } } }
                -- an Enchanting guide's disenchanting step (QoL/DisenchantBag.lua): Disenchant greens you have, the
                --   Auction House's task, the way out's task; the first way taken while the bags hold a green item

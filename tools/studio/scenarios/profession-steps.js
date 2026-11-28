@@ -81,7 +81,7 @@ for (const look of ['polestar', 'blizzard']) {
 // quality colours (ITEM_QUALITY_COLORS, which the stub client lacks).
 const DE_STEP = `do
 	local G = Polestar.Guides.Get("forever/professions/enchanting")
-	G.steps[3] = { title = "Disenchant green items until 20", section = G.steps[3].section, note = "Nearly every item gives a point below 20.", goals = {
+	G.steps[3] = { title = "Disenchant green items until 20 · Disenchant: Professions tab (K by default)", section = G.steps[3].section, note = "Nearly every item gives a point below 20.", goals = {
 		{ t = "skill", skill = "Enchanting", skillLine = 333, level = 20, either = true, text = "Disenchant greens you have", note = "from quests and mobs" },
 		{ t = "task", text = "Buy cheap greens at the Auction House (level 5-15)", either = true, note = "Cheap low-level greens are usually worth it for the dust too." },
 		{ t = "task", text = "Skip: the bracer enchants next get you to 20", either = true } } }
