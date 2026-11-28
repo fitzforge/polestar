@@ -28,7 +28,7 @@ return {
 	-- Step 5: Trial at the Field of Giants
 	-- {item:7119} Twitching Antenna · {area:390} Field of Giants · {area:378} Camp Taurajo · {item:7120} Ruga's Bulwark
 	-- plural, as words: Silithid Mounds = {object:3685} Silithid Mound
-	["You have 30 minutes, and each {item:7119} rots 15 minutes after you loot it, so take the quest only when ready (logging out does not stop the clock). The Silithid Mounds dot the {area:390} south of {area:378}; every silithid drops an antenna. Creepers (level 20-21) and Grubs are the easiest: Swarmers (21-22) call small swarms and Creepers lay eggs that hatch adds. The eastern part of the field has plenty of Creepers. {item:7120}, a shield, is the reward."] = "Du hast 30 Minuten, und jedes {item:7119} verrottet 15 Minuten, nachdem du es geplündert hast, nimm die Quest also nur an, wenn du bereit bist (Ausloggen hält die Uhr nicht an). Die Silithid Mounds sind über das {area:390} südlich von {area:378} verstreut; jeder Silithid lässt eine Antenne fallen. Creepers (Stufe 20-21) und Grubs sind am leichtesten: Swarmers (21-22) rufen kleine Schwärme und Creepers legen Eier, aus denen Adds schlüpfen. Im östlichen Teil des Feldes gibt es viele Creepers. Die Belohnung ist {item:7120}, ein Schild.",
+	["You have 30 minutes, and each {item:7119} rots 15 minutes after you loot it, so take the quest only when ready (logging out does not stop the clock). The Silithid Mounds dot the {area:390} south of {area:378}; every silithid drops an antenna. Creepers (level 20-21) and Grubs are the easiest: Swarmers (21-22) call small swarms and Creepers lay eggs that hatch adds. The eastern part of the field has plenty of Creepers. {item:7120}, a shield, is the reward."] = "Du hast 30 Minuten, und jedes {item:7119} verrottet 15 Minuten, nachdem du es geplündert hast, nimm die Quest also nur an, wenn du bereit bist (Ausloggen hält die Uhr nicht an). Die Silithid-Buckel sind über das {area:390} südlich von {area:378} verstreut; jeder Silithid lässt eine Antenne fallen. Silithidkrabbler (Stufe 20-21) und Silithidlarven sind am leichtesten: Silithidschwärmer (21-22) rufen kleine Schwärme und Silithidkrabbler legen Eier, aus denen Adds schlüpfen. Im östlichen Teil des Feldes gibt es viele Silithidkrabbler. Die Belohnung ist {item:7120}, ein Schild.",
 	-- {item:7119} Twitching Antenna
 	["{item:7119}, from the silithid"] = "{item:7119}, von den Silithiden",
 
@@ -39,7 +39,7 @@ return {
 	-- Step 7: Windshear Mine
 	-- {area:2160} Windshear Mine · {area:461} Windshear Crag · {area:460} Sun Rock Retreat · {spell:116} Frostbolt
 	-- plural, as words: Smoky Iron Ingots = {item:7126} Smoky Iron Ingot
-	["You need 15 Smoky Iron Ingots. The {area:2160} lies at the east end of {area:461}, east of {area:460}; every Windshear kobold (level 19-23) drops an ingot four kills in five. Stonecutters, Geomancers and Overlords run for help when low; Geomancers cast {spell:116}."] = "Du brauchst 15 Smoky Iron Ingots. {area:2160} liegt am Ostende von {area:461}, östlich von {area:460}; jeder Windshear-Kobold (Stufe 19-23) lässt bei vier von fünf Kills einen Barren fallen. Stonecutters, Geomancers und Overlords rufen bei niedriger Gesundheit um Hilfe; Geomancers wirken {spell:116}.",
+	["You need 15 Smoky Iron Ingots. The {area:2160} lies at the east end of {area:461}, east of {area:460}; every Windshear kobold (level 19-23) drops an ingot four kills in five. Stonecutters, Geomancers and Overlords run for help when low; Geomancers cast {spell:116}."] = "Du brauchst 15 rauchige Eisenblöcke. {area:2160} liegt am Ostende von {area:461}, östlich von {area:460}; jeder Windshear-Kobold (Stufe 19-23) lässt bei vier von fünf Kills einen Barren fallen. Steinfräser, Geomanten und Oberanführer der Scherwindmine rufen bei niedriger Gesundheit um Hilfe; Geomanten wirken {spell:116}.",
 	-- {item:7126} Smoky Iron Ingot
 	["{item:7126}, from the Windshear kobolds"] = "{item:7126}, von den Windshear-Kobolden",
 
@@ -51,7 +51,7 @@ return {
 	["You need 10 {item:7127}. The guide waits for level 30 first ({quest:1838} is a level 30 quest). The Hillsbrad Miners (level 26-27) work the mine in the hills west of {area:271} and drop the azurite four kills in five; they fight in {spell:71}, sunder your armor and run for help at 30% health. Fly to {area:272} and head south-west."] = "Du brauchst 10 {item:7127}. Der Guide wartet zuerst auf Stufe 30 ({quest:1838} ist eine Quest der Stufe 30). Die Minenarbeiter von Hillsbrad (Stufe 26-27) arbeiten in der Mine in den Hügeln westlich von {area:271} und lassen den Azurit bei vier von fünf Kills fallen; sie kämpfen in {spell:71}, zerreißen deine Rüstung und rufen bei 30 % Gesundheit um Hilfe. Flieg nach {area:272} und geh nach Südwesten.",
 	-- {item:7127} Powdered Azurite
 	-- plural, as words: Hillsbrad Miners = {npc:2269} Hillsbrad Miner
-	["{item:7127}, from the Hillsbrad Miners"] = "{item:7127}, von den Hillsbrad Miners",
+	["{item:7127}, from the Hillsbrad Miners"] = "{item:7127}, von den Minenarbeitern von Hillsbrad",
 
 	-- Step 9: Roogug in Razorfen Kraul
 	-- {area:1717} Razorfen Kraul
@@ -97,7 +97,7 @@ return {
 	-- Step 18: Velora Nitely
 	-- {zone:1454} Orgrimmar · {zone:1420} Tirisfal Glades · {npc:6411} Velora Nitely · {zone:1458} Undercity · {object:36078} Trade Quarter
 	-- plural, as words: Sturdy Dragonmaw Shinbones = {item:7134} Sturdy Dragonmaw Shinbone
-	["Take the zeppelin from {zone:1454} to {zone:1420}; {npc:6411} works in the {zone:1458}'s {object:36078}. She wants 8 Sturdy Dragonmaw Shinbones."] = "Nimm das Luftschiff von {zone:1454} nach {zone:1420}; {npc:6411} arbeitet im {object:36078} von {zone:1458}. Sie will 8 Sturdy Dragonmaw Shinbones.",
+	["Take the zeppelin from {zone:1454} to {zone:1420}; {npc:6411} works in the {zone:1458}'s {object:36078}. She wants 8 Sturdy Dragonmaw Shinbones."] = "Nimm das Luftschiff von {zone:1454} nach {zone:1420}; {npc:6411} arbeitet im {object:36078} von {zone:1458}. Sie will 8 stabile Schienbeinknochen eines Dragonmaw.",
 
 	-- Step 19: Dragonmaw Shinbones
 	-- {zone:1437} Wetlands · {area:321} Hammerfall · {area:881} Thandol Span · {area:150} Menethil Harbor · {quest:1846} Dragonmaw Shinbones · {npc:6411} Velora Nitely · {item:7131} Dragonmaw Shinbone · {spell:686} Shadow Bolt
