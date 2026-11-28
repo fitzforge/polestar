@@ -2505,6 +2505,8 @@ GF.Part(function(GF)
 			r.psIndex, r.psView, r.psStatus, r.psSummary, r.psTitle = nil, nil, nil, nil, nil
 			r:Hide()
 		end
+		-- The number column fits the widest number shown, as Up next's does ("130", not "1…").
+		GF.FitNumColumn(last.Rows, n)
 		last.psCount = n
 		last:SetShown(n > 0)
 	end
