@@ -3285,6 +3285,32 @@ GF.Part(function(GF)
 		local sm, am = GF.RegionModel("stretch"), GF.RegionModel("areas")
 		local titled = (sm and sm.skill and sm.title) or (am and am.title)
 		if (n == 0 and GF.RegionsActive() and GF.RegionsCoverAny()) or titled then person:Hide() end
+		-- A profession guide's step that is one action out in the open (no one to talk to) with one row: the header and
+		-- the row said it twice ("Go to a forge" over "Go to Forge", "Turn on Find Minerals" over "Cast Find Minerals",
+		-- "Use Recipe: X" twice). One row says it, in the step's own words with the row's count, icon, tick and tooltip;
+		-- the header's where-line ("Orgrimmar", "Professions tab (K by default)") goes on the line under it.
+		-- Only where that row is the step's one open goal: a row beside goals a region shows ("No green items left
+		-- to break" beside the skill the meter shows) is not the step's whole action.
+		local open = 0
+		for _, gv in ipairs(view.goals) do
+			if (gv.status == "active" or gv.status == "pending") and gv.t ~= "note" then open = open + 1 end
+		end
+		if not titled and n == 1 and m == 0 and open == 1 and #groups <= 1 and g.kind == "here" and person:IsShown()
+			and E.GuideKind and E.GuideKind() == "profession" then
+			local r = rows[1]
+			local goal = r.psGoal
+			local head = person.psLabel
+			if goal and goal.status ~= "done" and goal.status ~= "skipped" and type(head) == "string" and head ~= "" then
+				UI.SetCounted(r.Text, UI.GoalLine(setmetatable({ text = head, subjectKind = false }, { __index = goal })))
+				local where = person.Where:IsShown() and person.Where:GetText() or nil
+				local sub = r.Sub:IsShown() and r.Sub:GetText() or nil
+				local line = where and sub and (where .. "\n" .. sub) or where or sub
+				UI.SetCounted(r.Sub, line or "")
+				r.Sub:SetShown(line ~= nil)
+				person:Hide()
+				GF.ShowMark(r, isTarget(goal, t))
+			end
+		end
 		for gi, goal in ipairs(view.goals) do model.last[gi] = goal.status end
 		for i = n + 1, #rows do
 			local r = rows[i]

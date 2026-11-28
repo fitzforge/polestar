@@ -123,10 +123,10 @@ emit({ rows = rows(), person = GF.parts.person:IsShown(), bar = r.psBar ~= nil a
 	assert.equal(out.rows.length, 1, 'the row once');
 });
 
-test('a smelt reads "Smelt Copper Bar", another craft names the item it makes', () => {
+test('a smelt reads "Smelt Copper Bar", another craft names the item it makes (the goal\'s own words, the row\'s when the step\'s title does not stand in)', () => {
 	const [out] = run(`
-at(8); local smelt = rows()[1].text
-at(11); local bolt = rows()[1].text
+at(8); local smelt = rowOf("craft").psGoal.text
+at(11); local bolt = rowOf("craft").psGoal.text
 emit({ smelt = smelt, bolt = bolt })`);
 	assert.match(out.smelt, /^Smelt Copper Bar/);
 	assert.doesNotMatch(out.smelt, /Smelt Copper(?! Bar)/);
@@ -141,6 +141,24 @@ emit({ cast = cast, craft = craft })`);
 	assert.match(out.cast, /^spell tooltip 2580/);
 	assert.doesNotMatch(out.cast, /#2580/);
 	assert.doesNotMatch(out.craft, /#2657/, out.craft);
+});
+
+test('one action, one row: a step out in the open with one row says it once, in the step\'s words, the header\'s where-line under it', () => {
+	const [out] = run(`
+local function card(n)
+	at(n)
+	local rs = rows()
+	local r = rowOf(rs[1] and rs[1].t)
+	return { person = GF.parts.person:IsShown(), n = #rs, text = rs[1] and rs[1].text, icon = rs[1] and rs[1].icon,
+		sub = r and r.Sub:IsShown() and plain(r.Sub:GetText()) or false }
+end
+emit({ cast = card(2), forge = card(4), two = card(3) })`);
+	assert.deepEqual(out.cast, { person: false, n: 1, text: 'Turn on Find Minerals', icon: 'spell2580', sub: 'Professions tab (K by default)' });
+	assert.equal(out.forge.person, false);
+	assert.equal(out.forge.text, 'Go to a forge');
+	assert.equal(out.forge.icon, 'spell2656', 'the station\'s art stays');
+	assert.match(out.forge.sub, /Elwynn Forest/, 'the header\'s where-line');
+	assert.equal(out.two.person, true, 'two rows: the header names the step over them');
 });
 
 test('a lone way is the item\'s own row: "Get 1 Mining Pick" with "Buy it from Rachel" under it and the way\'s button, never a second row saying it again', () => {

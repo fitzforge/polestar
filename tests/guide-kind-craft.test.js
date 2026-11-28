@@ -464,6 +464,9 @@ for _, n in ipairs({ 1, 2 }) do
 	out[n] = { shown = p:IsShown(), name = plain(p.Name:GetText()), where = p.Where:IsShown() and plain(p.Where:GetText()) or false,
 		nameCut = p.Name:IsTruncated() or p.Name:GetWidth() + 0.5 < p.Name:GetUnboundedStringWidth(),
 		whereCut = p.Where:IsShown() and (p.Where:IsTruncated() or p.Where:GetWidth() + 0.5 < p.Where:GetUnboundedStringWidth()) or false }
+	-- One action, one row (the step's only goal): the row says the title, the where-line under it.
+	local r = GF.rows[1]
+	out[n].row = r:IsShown() and { text = plain(r.Text:GetText()), sub = r.Sub:IsShown() and plain(r.Sub:GetText()) or false, cut = r.Text:IsTruncated() or r.Sub:IsTruncated() } or false
 end
 emit(out)`;
 
@@ -476,8 +479,9 @@ test('a profession step\'s title keeps whole: where its spell is goes on the lin
 		['Atlas compact', 'Polestar.Set("ui.layout", "atlas"); Polestar.Set("ui.compact", true)', atlas],
 	]) {
 		const out = runAddon({ stubs: ['stub_world.lua'], addons: addons || ['Polestar'], script: script(setup, SPELL_HEADER, SPELL_STEPS, 'test/spells') }).emitted[0];
-		assert.deepEqual(out[0], { shown: true, name: 'Disenchant your green items until 20', where: 'Disenchant: Professions tab (K by default)', nameCut: false, whereCut: false }, name);
-		assert.deepEqual(out[1], { shown: true, name: 'Turn on Find Minerals', where: 'Professions tab (K by default)', nameCut: false, whereCut: false }, name);
+		assert.deepEqual([out[0].shown, out[0].name, out[0].where, out[0].nameCut, out[0].whereCut], [true, 'Disenchant your green items until 20', 'Disenchant: Professions tab (K by default)', false, false], name);
+		assert.equal(out[1].shown, false, `${name}: one action, one row: no header over it`);
+		assert.deepEqual(out[1].row, { text: 'Turn on Find Minerals', sub: 'Professions tab (K by default)', cut: false }, name);
 	}
 });
 
