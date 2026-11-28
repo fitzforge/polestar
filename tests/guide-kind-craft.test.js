@@ -311,6 +311,153 @@ emit({ get = GF.RegionFrame("get"):GetParent() == GF.parts.card, meter = GF.Regi
 	assert.deepEqual(out, { get: true, meter: true, shopping: true });
 });
 
+// A paired guide (`skills Skinning, Leatherworking`, compiled as `skillLines = { 393, 165 }`): the window shows both
+// skills on two slim lines; a step reads as for one skill, a craft row of its own skill.
+const PAIR = `{ id = "test/pair", pack = "test", title = "Skinning + Leatherworking 1-300", minLevel = 5, maxLevel = 60, category = "Professions",
+	kind = "profession", skillLines = { 393, 165 },
+	sections = { { skill = "Leatherworking", skillLine = 165, from = 20, to = 75 } },
+	steps = {
+		{ title = "Skin Light Leather (Skinning 50-72)", section = 1, goals = {
+			{ t = "collect", item = 2318, itemName = "Light Leather", count = 34, gather = { skill = "Skinning", skillLine = 393, rank = 50 } },
+			{ t = "auction", item = 2318, itemName = "Light Leather", count = 34 } } },
+		{ title = "Light Armor Kit to 51", section = 1, goals = {
+			{ t = "craft", spell = 2152, spellName = "Light Armor Kit", item = 2304, itemName = "Light Armor Kit", skillLine = 165, untilSkill = 51,
+				yellow = 30, grey = 60, reagents = { { item = 2318, itemName = "Light Leather", count = 1 } } } } },
+		{ title = "Skinning 72-75", section = 1, goals = { { t = "skill", skill = "Skinning", skillLine = 393, level = 75 } } },
+		{ title = "Journeyman Skinning", section = 1, goals = { { t = "train", skill = "Skinning", skillLine = 393, rank = 2, rankMax = 150 } } },
+		{ title = "Journeyman Leatherworking", section = 1, goals = { { t = "level", level = 10 }, { t = "train", skill = "Leatherworking", skillLine = 165, rank = 2, rankMax = 150 } } },
+	} }`;
+
+const pairScript = (setup, body) => `
+w = stub.world
+w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.moveTo(1429, 48, 42)
+w.setLevel(24)
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide(${PAIR})
+stub.login()
+stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.6)
+Polestar.Set("ui.shown", true)
+local C = Polestar.Compat
+C.GetSkillRank = function(line) if line == 393 or line == "Skinning" then return 55, 75 end if line == 165 or line == "Leatherworking" then return 32, 75 end return nil end
+C.GetSkillLineName = function(line) return line == 393 and "Skinning" or line == 165 and "Leatherworking" or nil end
+w.items[2318] = 20
+local E = Polestar.Engine
+${setup}
+E.SetGuide("test/pair")
+stub.advance(1)
+local GF = Polestar.UI.GuideFrame
+local function at(n) E.Goto(n); stub.advance(0.5) end
+local function plain(s) return s and (s:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("\\194\\160", " "):gsub("  +", " ")) or s end
+${body}`;
+const runPair = (setup, body, addons = ['Polestar']) => runAddon({ stubs: ['stub_world.lua'], addons, script: pairScript(setup, body) }).emitted[0];
+const RANKS = (a, b) => `C.GetSkillRank = function(line) if line == 393 or line == "Skinning" then return ${a} end if line == 165 or line == "Leatherworking" then return ${b} end return nil end`;
+
+test('a paired guide: GuideKinds.SkillLine and Engine.SkillBar give both skills, gathering first; a single guide one', () => {
+	const out = run('', `
+local K = Polestar.GuideKinds
+local single = { K.SkillLine(Polestar.Guides.Get("test/craft")) }
+local a, b = E.SkillBar()
+emit({ single = single, singleBar2 = select(2, E.SkillBar()) or false, singleLine = a.line })`);
+	assert.deepEqual(out.single, [197]);
+	assert.equal(out.singleBar2, false);
+	assert.equal(out.singleLine, 197);
+	const pair = runPair('', `
+local K = Polestar.GuideKinds
+local lines = { K.SkillLine(Polestar.Guides.Get("test/pair")) }
+local a, b = E.SkillBar()
+emit({ lines = lines, bars = { a.line, b.line }, ranks = { a.rank, b.rank }, next = { a.next or false, b.next or false }, kind = E.GuideKind() })`);
+	assert.deepEqual(pair.lines, [393, 165]);
+	assert.deepEqual(pair.bars, [393, 165]);
+	assert.deepEqual(pair.ranks, [55, 32]);
+	assert.deepEqual(pair.next, [75, 51]);
+	assert.equal(pair.kind, 'profession');
+});
+
+test('a paired guide: two skill lines; the get step\'s gathering way is Skinning\'s; the craft row is Leatherworking\'s', () => {
+	const out = runPair('', `
+local view = E.GetStepView(1)
+local meter, get = E.KindModel("meter", view, "profession"), E.KindModel("get", view, "profession")
+local craft = E.KindModel("stretch", E.GetStepView(2), "profession")
+local function brief(m) return { name = m.name, value = m.value, max = m.max, learned = m.learned } end
+emit({ pair = { brief(meter.pair[1]), brief(meter.pair[2]) }, verb = get.items[1].ways[1].verb, ways = #get.items[1].ways,
+	spell = craft.spell, moveOn = craft.moveOn, left = craft.left })`);
+	assert.deepEqual(out.pair, [{ name: 'Skinning', value: 55, max: 75, learned: true }, { name: 'Leatherworking', value: 32, max: 75, learned: true }]);
+	assert.equal(out.verb, 'skin');
+	assert.equal(out.ways, 2);
+	assert.equal(out.spell, 'Leatherworking', 'Open Leatherworking, not Open Skinning');
+	assert.equal(out.moveOn, 51);
+	assert.ok(out.left > 0, 'what is left counts from Leatherworking 32, not Skinning 55');
+});
+
+const PAIR_WINDOW = `
+GF.Render(); GF.Layout(); stub.advance(1)
+local m = GF.RegionFrame("meter")
+local rows = {}
+for i, r in ipairs(m.PairRows) do
+	rows[i] = { shown = r:IsShown(), name = r.Name:GetText(), value = r.Value:GetText(), max = r.Max:GetText(), bar = r.Bar:IsShown(), w = r.Name:GetWidth() }
+end
+emit({ meterShown = m:IsShown(), meterH = m:GetHeight(), rows = rows, single = m.Name:IsShown(), line = plain(m.PairLine:GetText()), lineShown = m.PairLine:IsShown(),
+	xp = GF.xp.psHas and plain(GF.xp.Text:GetText()) or false })`;
+
+test('a paired guide, in the window: two slim lines stacked, the bars in one column; the XP row leaves them out', () => {
+	const out = runPair('', PAIR_WINDOW);
+	assert.equal(out.meterShown, true);
+	assert.equal(out.single, false, 'the single meter\'s widgets stay quiet');
+	assert.deepEqual(out.rows.map((r) => [r.shown, r.name, r.value, r.max, r.bar]), [
+		[true, 'Skinning', '55', '/ 75', true],
+		[true, 'Leatherworking', '32', '/ 75', true],
+	]);
+	assert.equal(out.rows[0].w, out.rows[1].w, 'one name column: the bars line up');
+	assert.equal(out.lineShown, false, 'the one line is the compact window\'s');
+	assert.equal(out.meterH, 26 * 2);
+	assert.ok(!out.xp || !String(out.xp).includes('Skinning'), 'the lines say the skills, not the XP row');
+});
+
+test('a paired guide, compact: one line, "Skinning 55 · Leatherworking 32"', () => {
+	const out = runPair('Polestar.Set("ui.compact", true)', PAIR_WINDOW);
+	assert.equal(out.lineShown, true);
+	assert.equal(out.line, 'Skinning 55 · Leatherworking 32');
+	assert.deepEqual(out.rows.map((r) => r.shown), [false, false]);
+	assert.equal(out.meterH, 26);
+});
+
+test('a paired guide, a skill not learned yet: "Not learned yet" at its right, no bar; the craft row says to learn it first', () => {
+	const one = runPair(RANKS('55, 75', 'nil'), PAIR_WINDOW);
+	assert.deepEqual(one.rows.map((r) => [r.name, r.max, r.bar]), [['Skinning', '/ 75', true], ['Leatherworking', 'Not learned yet', false]]);
+	const none = runPair(RANKS('nil', 'nil'), `
+at(2); GF.Render(); GF.Layout(); stub.advance(1)
+local r = GF.RegionFrame("stretch").Row
+emit({ sub = plain(r.Sub:GetText()), open = r.psOpen:IsShown(), line = plain(GF.RegionFrame("meter").PairLine:GetText()) })`);
+	assert.equal(none.sub, 'Learn Leatherworking first');
+	assert.equal(none.open, false);
+	assert.equal(none.line, 'Skinning Not learned yet · Leatherworking Not learned yet');
+});
+
+test('a paired guide in Atlas: both skills in the XP slot, none stacked in the window; compact too', () => {
+	for (const compact of [false, true]) {
+		const out = runPair(`Polestar.Set("ui.layout", "atlas")${compact ? '; Polestar.Set("ui.compact", true)' : ''}`, `
+GF.Render(); GF.Layout(); stub.advance(1); GF.Layout()
+local m = GF.RegionFrame("meter")
+emit({ meter = m:IsShown(), xpHas = GF.xp.psHas, xpShown = GF.xp:IsShown(), text = plain(GF.xp.Text:GetText()) })`, ['Polestar', { name: 'Polestar_Skins', files: ['Layouts/Atlas/Atlas.lua'] }]);
+		assert.equal(out.meter, false, `compact ${compact}: the meter leaves the window`);
+		assert.equal(out.xpHas, true);
+		assert.equal(out.xpShown, true);
+		assert.match(out.text, /Skinning 55 \/ 75 · Leatherworking 32 \/ 75/);
+		assert.match(out.text, /next stretch to 51/);
+	}
+});
+
+test('a single-skill guide keeps one line: no pair, the skill in no XP row', () => {
+	const out = run('', `
+GF.Render(); GF.Layout(); stub.advance(1)
+local m = E.KindModel("meter", E.GetStepView(1), "profession")
+local f = GF.RegionFrame("meter")
+emit({ pair = m.pair or false, shown = f:IsShown(), single = f.Name:IsShown(), rows = f.PairRows[1]:IsShown(), xp = GF.xp.psHas and GF.xp.Text:GetText() or false })`);
+	assert.deepEqual([out.pair, out.shown, out.single, out.rows], [false, true, true, false]);
+	assert.ok(!out.xp || !String(out.xp).includes('Tailoring'));
+});
+
 const REP = `{ id = "test/rep", pack = "test", title = "Darnassus Reputation", minLevel = 12, maxLevel = 60, category = "Reputation",
 	steps = {
 		{ title = "Cloth for Darnassus", goals = {

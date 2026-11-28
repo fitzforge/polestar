@@ -2,7 +2,8 @@
 -- contract in docs/ARCHITECTURE.md, "Guide kind regions"; the models in Core/KindCraft.lua).
 --
 -- Profession: steps a first-timer follows, drawn as the leveling view's goal rows (GF.NewGoalRow). The slim skill
--- line on top ("Blacksmithing 12 / 75", "Not learned yet"); then the step: a train, learn, buy or go-to step is
+-- line on top ("Blacksmithing 12 / 75", "Not learned yet"; a paired guide's two, gathering first, or in a layout that
+-- says them in the XP row (GF.Shows "pairMeter", Atlas) none); then the step: a train, learn, buy or go-to step is
 -- the step's own rows (UI/GuideFrameRegions.lua, "step"); a get step is "Get 200 Rough Stone 64/200" with a row
 -- per way its goals allow, picked like an option (a radio mark), each with one button ("Guide me", "Buy list") and
 -- a short line ("Durotar loop on your map  ·  about 25 min for the rest", "136 more, about 14s at your last search");
@@ -184,8 +185,89 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 
 	---------------------------------------------------------------------------
-	-- Meter: the skill (one slim line) or the standing
+	-- Meter: the skill (one slim line; a paired guide's two) or the standing
 	---------------------------------------------------------------------------
+
+	-- A slim line of a paired guide's skill: its glyph, name, bar, rank / max.
+	local function pairRow(parent)
+		local r = CreateFrame("Frame", nil, parent)
+		r.Glyph = glyph(r, "skill", 13)
+		r.Name = W.Text(r, "name", "skill")
+		r.Value = W.Text(r, "title", "text")
+		r.Max = W.Text(r, "label", "textDim")
+		r.Bar = meterBar(r, 3)
+		return r
+	end
+	-- What a paired guide's meter says: a line each, and in compact mode one line: "Skinning 72 · Leatherworking 51".
+	local function paintPair(f, m)
+		local words = {}
+		for i, sub in ipairs(m.pair) do
+			local r = f.PairRows[i]
+			W.Color(r.Name, sub.nameKind or "skill")
+			local learned = sub.learned ~= false
+			r.Name:SetText(sub.name or "")
+			r.Value:SetText(learned and tostring(sub.value) or "")
+			r.Max:SetText(learned and ("/ " .. tostring(sub.max)) or L["Not learned yet"])
+			local name = hexed(sub.nameKind or "skill", sub.name or "")
+			words[i] = name .. " " .. (learned and tostring(sub.value) or hexed("textDim", L["Not learned yet"]))
+			GF.Hook("guideMeter", f, { kind = sub.kind, frac = sub.frac, bar = r.Bar, pair = i })
+		end
+		f.PairLine:SetText(table.concat(words, DOT))
+	end
+	local function layoutPair(f, m, width, mode)
+		-- A layout that says the two skills in the XP row (GF.Shows "pairMeter", Atlas) leaves the window none.
+		if not GF.Shows("pairMeter", true) then return 0 end
+		local compact = mode == "compact"
+		for _, r in ipairs(f.PairRows) do r:SetShown(not compact) end
+		f.PairLine:SetShown(compact)
+		f.PairGlyph:SetShown(compact)
+		local textX = PAD + 22
+		if compact then
+			local h = 26
+			f.PairGlyph:ClearAllPoints()
+			f.PairGlyph:SetPoint("LEFT", f, "TOPLEFT", PAD, -h / 2)
+			f.PairLine:ClearAllPoints()
+			f.PairLine:SetPoint("LEFT", f, "TOPLEFT", textX, -h / 2)
+			f.PairLine:SetWidth(max(40, width - textX - PAD))
+			return h
+		end
+		-- The lines that draw a bar share their columns: names, then the bars, then the ranks, so the bars line up. A
+		-- skill not learned yet draws no bar: "Not learned yet" at its right.
+		local nameW, maxW, valW = 0, 0, 0
+		for i, r in ipairs(f.PairRows) do
+			nameW = max(nameW, r.Name:GetUnboundedStringWidth())
+			if m.pair[i].learned ~= false then
+				maxW = max(maxW, r.Max:GetStringWidth())
+				valW = max(valW, r.Value:GetStringWidth())
+			end
+		end
+		nameW = min(nameW, max(40, (width - textX - PAD) * 0.45))
+		local rowH, y = 26, 0
+		for i, r in ipairs(f.PairRows) do
+			local sub = m.pair[i]
+			r:ClearAllPoints()
+			r:SetPoint("TOPLEFT", f, "TOPLEFT", 0, -y)
+			r:SetPoint("TOPRIGHT", f, "TOPRIGHT", 0, -y)
+			r:SetHeight(rowH)
+			r.Glyph:ClearAllPoints()
+			r.Glyph:SetPoint("LEFT", r, "LEFT", PAD, 0)
+			r.Name:ClearAllPoints()
+			r.Name:SetPoint("LEFT", r, "LEFT", textX, 0)
+			r.Name:SetWidth(nameW)
+			r.Max:ClearAllPoints()
+			r.Max:SetPoint("RIGHT", r, "RIGHT", -PAD, -1)
+			r.Value:ClearAllPoints()
+			r.Value:SetPoint("RIGHT", r.Max, "LEFT", -3, 1)
+			local bx = textX + nameW + 10
+			local bw = width - PAD - maxW - valW - 3 - 10 - bx
+			r.Bar:ClearAllPoints()
+			r.Bar:SetPoint("LEFT", r, "LEFT", bx, 0)
+			r.Bar:SetShown(bw > 20 and sub.learned ~= false)
+			placeBar(r.Bar, bw, sub.frac, nil, false)
+			y = y + rowH
+		end
+		return y
+	end
 
 	GF.RegisterRegion("meter", {
 		build = function(parent)
@@ -197,6 +279,13 @@ ns.UI.GuideFrame.Part(function(GF)
 			f.Rank = W.Text(f, "label", "textDim")
 			f.Bar = meterBar(f, 3)
 			f.Line = W.Text(f, "small", "textDim")
+			-- A paired guide's two skills: two slim lines, or one line in compact mode.
+			f.PairRows = { pairRow(f), pairRow(f) }
+			f.PairGlyph = glyph(f, "skill", 14)
+			f.PairLine = W.Text(f, "goal", "text")
+			for _, r in ipairs(f.PairRows) do r:Hide() end
+			f.PairGlyph:Hide()
+			f.PairLine:Hide()
 			return f
 		end,
 		model = function(view, kind)
@@ -205,6 +294,24 @@ ns.UI.GuideFrame.Part(function(GF)
 		end,
 		paint = function(f, m, mode)
 			f.psModel = m
+			-- One skill's widgets, or a paired guide's (the single's go quiet).
+			local pair = m.pair ~= nil
+			if f.psPair ~= pair then
+				f.psPair = pair
+				for _, w in ipairs({ f.Glyph, f.Name, f.Value, f.Max }) do w:SetShown(not pair) end
+				if pair then
+					f.Rank:Hide()
+					f.Bar:Hide()
+					f.Line:Hide()
+				end
+				for _, r in ipairs(f.PairRows) do r:SetShown(pair) end
+				f.PairGlyph:SetShown(pair)
+				f.PairLine:SetShown(pair)
+			end
+			if pair then
+				paintPair(f, m)
+				return
+			end
 			f.Glyph:SetTexture(Theme.VerbIcon(m.kind == "rep" and "rep" or "skill"))
 			W.Color(f.Glyph, m.done and "success" or "textDim")
 			W.Color(f.Name, m.nameKind or "skill")
@@ -240,6 +347,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			GF.Hook("guideMeter", f, { kind = m.kind, frac = m.frac, seg = m.seg, bar = f.Bar })
 		end,
 		layout = function(f, m, width, mode)
+			if m.pair then return layoutPair(f, m, width, mode) end
 			local x = PAD
 			f.Glyph:ClearAllPoints()
 			f.Name:ClearAllPoints()

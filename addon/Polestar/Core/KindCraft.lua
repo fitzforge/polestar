@@ -10,6 +10,9 @@
 -- Reputation: "meter" (the standing), "turnin" (the step's turn-in), "more" (the guide's other quests for the
 -- faction).
 --
+-- A paired guide (`skills Skinning, Leatherworking`, compiled as `skillLines`) levels two skills: the meter is
+-- `{ pair = { gathering, crafting } }`, and a stretch is of its own craft's skill (its rank decides when it is done).
+--
 -- The stretch: the first `craft … until` goal from the step in view on that the skill is under. Its colours
 -- (Classic's): orange below `yellow`, yellow below green ((yellow + grey) / 2), green below `grey`, grey from
 -- there. Crafts left (Engine's craftsFrom, the skill-up chance) from the skill now to the move-on, whatever made
@@ -94,26 +97,55 @@ function KC.Stretches()
 	return list
 end
 
--- The stretch the skill is in from step `index` on: the entry and its place in the list; nil without one.
+-- The stretch the skills are in from step `index` on: the entry and its place in the list; nil without one.
+-- `rank`: the rank held, a number for every skill line or { [skillLine] = rank } (a paired guide's two skills);
+-- a stretch is the next one whose own skill line is under its move-on.
 function KC.Stretch(index, rank)
 	local list = KC.Stretches()
-	rank = rank or 0
-	for k, st in ipairs(list) do
-		if st.s >= (index or 1) and st.goal.untilSkill > rank then return st, k end
+	local function under(st)
+		local r = type(rank) == "table" and (rank[st.goal.skillLine or 0] or rank[0]) or rank
+		return st.goal.untilSkill > (r or 0)
 	end
 	for k, st in ipairs(list) do
-		if st.goal.untilSkill > rank then return st, k end
+		if st.s >= (index or 1) and under(st) then return st, k end
+	end
+	for k, st in ipairs(list) do
+		if under(st) then return st, k end
 	end
 	return nil
 end
 
--- The skill the guide levels: line, rank (nil: not learned), cap.
-local function skill()
-	local b = Engine.SkillBar and Engine.SkillBar()
-	if not b then return nil end
-	local rank, cap = C().GetSkillRank(b.line)
-	if type(rank) ~= "number" or rank <= 0 then rank = nil end
-	return b, rank, cap
+-- The skills the guide levels, one per skill line (a paired guide's gathering skill, then its crafting one):
+-- { b = Engine.SkillBar's bar, rank (nil: not learned), cap }.
+local function skills()
+	local out = {}
+	local first, second
+	if Engine.SkillBar then first, second = Engine.SkillBar() end
+	for _, bar in ipairs({ first, second }) do
+		local rank, cap = C().GetSkillRank(bar.line)
+		if type(rank) ~= "number" or rank <= 0 then rank = nil end
+		out[#out + 1] = { b = bar, rank = rank, cap = cap }
+	end
+	return out
+end
+
+-- The skill of skill line `line` among `list`; a goal without a skill line is the last one's (a paired guide's
+-- crafting skill).
+local function skillOf(list, line)
+	for _, s in ipairs(list) do
+		if s.b.line == line then return s end
+	end
+	return list[#list]
+end
+
+-- The ranks held, { [skillLine] = rank } (0: not learned), and [0], the last skill's, for a goal with no skill line.
+local function ranksOf(list)
+	local r = {}
+	for _, s in ipairs(list) do
+		r[s.b.line] = s.rank or 0
+		r[0] = s.rank or 0
+	end
+	return r
 end
 
 local function craftName(goal)
@@ -242,9 +274,10 @@ function Engine.FarmMinutes(item)
 		local fv = a.farm(gg)
 		if not (fv and fv.minutes) or fv.loop then return nil end
 		local missing = a.needOf(gg) - bags(item)
-		local b, rank = skill()
-		local st = b and KC.Stretch(a.current(), rank)
+		local list = skills()
+		local st = list[1] and KC.Stretch(a.current(), ranksOf(list))
 		if st and missing > 0 then
+			local rank = skillOf(list, st.goal.skillLine).rank
 			for _, r in ipairs(KC.StretchNeeds(st, rank)) do
 				if r.item == item then return ceil(fv.minutes * max(0, r.need - r.have) / missing) end
 			end
@@ -261,18 +294,28 @@ end
 
 local M = Engine.KindModels
 
--- The slim skill line: the skill and its cap; not learned yet: learned = false.
-local function professionMeter(view)
-	local b, rank, cap = skill()
-	if not b then return nil end
+-- One skill's slim line: its rank against its cap; not learned yet: learned = false.
+local function skillMeter(s)
+	local b, rank, cap = s.b, s.rank, s.cap
 	local name = KC.SkillName(b.line)
-	local covers = coverTypes(view, { skill = true })
 	if not rank then
-		return { kind = "skill", name = name, nameKind = "skill", value = 0, max = 0, frac = 0, learned = false, skillLine = b.line, covers = covers }
+		return { kind = "skill", name = name, nameKind = "skill", value = 0, max = 0, frac = 0, learned = false, skillLine = b.line }
 	end
 	cap = (type(cap) == "number" and cap > 0) and cap or max(rank, 1)
-	return { kind = "skill", name = name, nameKind = "skill", value = rank, max = cap, frac = min(1, rank / cap), learned = true,
-		skillLine = b.line, covers = covers }
+	return { kind = "skill", name = name, nameKind = "skill", value = rank, max = cap, frac = min(1, rank / cap), learned = true, skillLine = b.line }
+end
+
+-- The skill line: one skill's, or a paired guide's two (`pair`: the gathering skill's, then the crafting one's).
+local function professionMeter(view)
+	local list = skills()
+	if #list == 0 then return nil end
+	local covers = coverTypes(view, { skill = true })
+	if #list == 1 then
+		local m = skillMeter(list[1])
+		m.covers = covers
+		return m
+	end
+	return { kind = "skill", pair = { skillMeter(list[1]), skillMeter(list[2]) }, covers = covers }
 end
 
 M.meter = function(view, kind)
@@ -286,12 +329,14 @@ end
 -- and for what is done of the step; the step's other crafts (the bolts first) stay its own rows.
 M.stretch = function(view, kind)
 	if kind ~= "profession" then return nil end
-	local b, rank = skill()
-	if not b then return nil end
-	local learned = rank ~= nil
-	rank = rank or 0
-	local st = KC.Stretch(view and view.index, rank)
+	local list = skills()
+	if #list == 0 then return nil end
+	local st = KC.Stretch(view and view.index, ranksOf(list))
 	if not (st and view and st.s == view.index) then return nil end
+	-- A paired guide's craft is of its own skill: that skill's rank decides its colour and what is left.
+	local own = skillOf(list, st.goal.skillLine)
+	local learned = own.rank ~= nil
+	local rank = own.rank or 0
 	local a = access()
 	local G = a.guide()
 	local goal = st.goal
@@ -305,7 +350,7 @@ M.stretch = function(view, kind)
 	local covers = coverTypes(view, {}, { st.g }, true)
 	return { item = goal.item, recipe = goal.spell, name = craftName(goal), quality = goal.item and quality(goal.item), colour = colour,
 		yellow = goal.yellow, green = green, grey = goal.grey, made = made, left = left, moveOn = goal.untilSkill, rank = rank,
-		learned = learned, spell = KC.SkillName(b.line), step = st.s, goalIndex = st.g, done = gv and gv.status == "done" or false,
+		learned = learned, spell = KC.SkillName(own.b.line), step = st.s, goalIndex = st.g, done = gv and gv.status == "done" or false,
 		covers = covers }
 end
 

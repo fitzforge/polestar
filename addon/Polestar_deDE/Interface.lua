@@ -556,6 +556,12 @@
 --   once
 --   repeats
 --   %d more
+--   About %s for %d at your level.
+--   %d %s already made
+
+-- Machine-translated, to be reviewed (a paired profession guide's two skill meters, 27 Nov 2026): translated by an
+-- AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
+-- keep or fix its line below, and take its key off this list.
 local ns = Polestar
 if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "deDE") then return end
 local L = ns.L
@@ -5984,6 +5990,8 @@ L["Turn in %d now"] = "Jetzt %d abgeben"
 L["once"] = "einmalig"
 L["repeats"] = "wiederholbar"
 L["%d more"] = "noch %d"
+
+-- UI/GuideFrameKindCraft.lua
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Zurück zu %s"
