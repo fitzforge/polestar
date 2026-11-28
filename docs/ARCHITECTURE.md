@@ -4379,7 +4379,9 @@ Polestar.Materials.Stored(item) -> bank, mail, coming
 Polestar.Materials.Price(item, count) -> copper | nil, { each, age, source = "search" | "auctionator", short }
 Polestar.Materials.NoteSearch(item, rows)                        -- a search's listings: { { price, quantity } }
 Polestar.Materials.BuyRows() -> { { guide, guideTitle, section, item, name, toBuy, need, have, price, info } }  -- the running guide's materials whose way is Buy, still to buy, the earliest section first (the shopping list at the Auction House)
-Polestar.Materials.Search(item, count) -> bool                   -- at the open Auction House: the game's own buy view of the item, the count filled in once its listings come
+Polestar.Materials.Search(item, count) -> bool                   -- at the open Auction House: the game's own buy view of the item, the count filled in once its listings come; one native search out at a time, a click meanwhile waits (the last one wins)
+Polestar.Materials.SearchWait() -> bool                          -- a native search is out or waits, or the Auction House's throttle is not ready (MATERIALS_SEARCH on each change)
+Polestar.Materials.SearchFailed(item) -> bool                    -- the item's search was dropped by the throttle twice, until its next search or the Auction House closes
 Polestar.Materials.ToAuctionator(title, { { item, name, count } }) -> bool  -- Auctionator's shopping list, while it is installed
 Polestar.Engine.MaterialRows(scope) -> { { n, title, from, to, rank, items = { { item, name, need, held, toGet, way, reason, pick, buy, gatherGoal, canGather, gatherWhy, price, info } } } }  -- the sections the skill has not passed ("section": the first only); what the character holds counts toward the earliest section first
 Polestar.Engine.RefreshMaterials()                               -- the ways changed: forget them, evaluate
@@ -4434,8 +4436,24 @@ Polestar.Engine.RefreshMaterials()                               -- the ways cha
   once `GetItemKeyInfo` has the item: `ITEM_KEY_ITEM_INFO_RECEIVED`), then
   fills in the count to buy through the window's own quantity event
   (`CommoditiesQuantitySelectionChanged`) once the listings are there.
+  A buy view already up only takes the new item and sends nothing (its list
+  queries when it comes up), so there the search also asks for the listings
+  as the view's refresh button does (`AuctionHouseFrame:RefreshSearchResults`).
+  The server throttles these queries (`C_AuctionHouse.IsThrottledMessageSystemReady`
+  and the `AUCTION_HOUSE_THROTTLED_*` events, which name no query: one sent
+  too soon is queued, one queued behind another dropped). One Polestar search
+  is out at a time and goes only while the throttle is ready; a search while
+  one is out or the throttle is busy waits, the last one winning, and goes on
+  `AUCTION_HOUSE_THROTTLED_SYSTEM_READY` or once ours is answered (its
+  results event, or the throttle's response after our message went out: an
+  item with no listings may bring no results event). A message dropped before
+  ours went out was ours: sent again once, dropped again it is
+  `Materials.SearchFailed`. One unanswered after `Materials.SEARCH_TIMEOUT`
+  (5 s) is let go; `AUCTION_HOUSE_CLOSED` clears it all. The gamepad's
+  browse query is the same, answered by `AUCTION_HOUSE_BROWSE_RESULTS_UPDATED`.
   Buying stays the game's Buy Now, the player's own click; nothing else of the
-  Auction House is touched (no scans, no favourites).
+  Auction House is touched (no scans, no favourites), and nothing queries
+  without the player's click.
 - **On screen** (`UI/Materials.lua`). The card: the first time a guide with a
   material to choose for is the running guide of a character that never
   answered for it (`Materials.Asks`), with something still to get, the
@@ -6996,8 +7014,11 @@ to be dismissed:
   House (`AUCTION_HOUSE_SHOW`) it opens beside the game's window while either
   group has something to buy, and goes with it (`AUCTION_HOUSE_CLOSED`); each
   row offers a search when supported. `Materials.Search` opens the native
-  buy view or an exact Auctionator search with the missing quantity. Show me
-  the auction house goes while the Auction House is open.
+  buy view or an exact Auctionator search with the missing quantity. While
+  `Materials.SearchWait`, every Search reads "Wait…" and is disabled; a click
+  over one is still taken and waits its turn (an invisible button over it).
+  A row whose search was dropped twice adds "Auction House busy, try again".
+  Show me the auction house goes while the Auction House is open.
 
 The heads-up card itself is registered with the gamepad as a window that
 showed on its own: it waits for the focus binding, then the D-pad walks its
