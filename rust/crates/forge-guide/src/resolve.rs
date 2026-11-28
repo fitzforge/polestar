@@ -1692,7 +1692,8 @@ fn apply_loop_candidates(step: &V, s: &V, faction: &V, r: &mut R) {
 /// Engine's farm ranking (pickFor): one `candidates` entry per area, { map, x, y, f, faction, races, classes,
 /// lvl = { min, max }, lap, gain | yield, respawn?, starter?, area (its name), aid (its AreaTable id: the client
 /// names it in the player's language), near?, count, levels? = { min, max }, items?, skill? (the rank it asks), nodes?
-/// = "<kind>,<kind>" (the node kinds the step gathers there), poly = "x,y;…" (its outline) }, x, y the middle of its
+/// = "<kind>,<kind>" (the node kinds the step gathers there), beasts? = "<npc>:<count>,…" (the creatures it skins
+/// there), poly = "x,y;…" (its outline) }, x, y the middle of its
 /// outline. The goal's own place is the first area's until the
 /// Engine picks; an area goal has no spawn areas.
 fn apply_area_candidates(step: &V, s: &V, faction: &V, r: &mut R) {
@@ -1791,6 +1792,9 @@ fn apply_area_candidates(step: &V, s: &V, faction: &V, r: &mut R) {
 		}
 		if a.get("skill").truthy() {
 			c.set("skill", a.get("skill"));
+		}
+		if a.get("beasts").truthy() {
+			c.set("beasts", a.get("beasts"));
 		}
 		let nodes = a.get("nodes").items();
 		if !nodes.is_empty() {

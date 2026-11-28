@@ -210,10 +210,11 @@ const OBJ_KEYS: [&str; 2] = ["text", "count"];
 /// `z` (heights.js) follows y in candidates and spawn areas as in goals. A farming loop (`loop <zone> …`) adds
 /// `lap` (seconds), `gain` (skill points) or `yield` (items) a lap, and its stops as `spotsPacked`; a gathering area
 /// (`area <zone> "<name>" …`) its `respawn`, `starter`, name (`area`, `aid`, `near`), `count`, beasts' `levels`,
-/// `items`, the rank it asks (`skill`), the node kinds gathered there (`nodes`) and outline (`poly`).
-pub const CANDIDATE_KEYS: [&str; 28] = [
+/// `items`, the rank it asks (`skill`), the node kinds gathered there (`nodes`), the creatures skinned there (`beasts`)
+/// and outline (`poly`).
+pub const CANDIDATE_KEYS: [&str; 29] = [
 	"npc", "npcName", "map", "x", "y", "z", "f", "faction", "races", "classes", "lvl", "rate", "spawns", "lap", "gain", "yield", "spotsPacked", "respawn", "starter", "area", "aid", "near", "count",
-	"levels", "items", "skill", "nodes", "poly",
+	"levels", "items", "skill", "nodes", "beasts", "poly",
 ];
 /// A collect's `fromNpcs`: the creatures its point and spawn areas belong to.
 const SOURCE_NPC_KEYS: [&str; 2] = ["npc", "npcName"];

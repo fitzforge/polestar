@@ -458,6 +458,7 @@ function areaRecord(ctx, prof, l, per = 'gain', value = l.area.gain, want = {}) 
 		starter: !!l.starter,
 		respawn: Math.round(a.respawn),
 		nodes: prof.skins ? null : areaKinds(a.on, want.kinds || null, want.item ? [want.item] : items),
+		beasts: prof.skins ? areaBeasts(a.on) : null,
 		poly: a.poly,
 	};
 }
@@ -476,12 +477,28 @@ function areaKinds(on, kinds, items) {
 	return out.size ? [...out].sort() : null;
 }
 
+// A skinning area's creatures: [{ npc (the lowest id of a name), count (its spawn points there) }], most first, then
+// by id; null for none.
+function areaBeasts(on) {
+	const by = new Map();
+	for (const p of on) {
+		if (!p.id) continue;
+		const e = by.get(p.name) || { npc: p.id, count: 0 };
+		e.npc = Math.min(e.npc, p.id);
+		e.count++;
+		by.set(p.name, e);
+	}
+	const out = [...by.values()].sort((a, b) => b.count - a.count || a.npc - b.npc);
+	return out.length ? out : null;
+}
+
 // One gathering area line: `area <zone> "<name>" [near] lvl <the least character level safe in it> count <nodes
 // (beasts) up at once> lap <seconds a sweep of its nodes takes> gain|yield <per sweep> [levels <min>-<max>]
-// [only <conditions>] [live] [starter] respawn <seconds> [nodes "<kind>,<kind>"] at <x,y> …` (docs/GUIDE_FORMAT.md,
-// "Gathering areas"): `near` for open ground named after the subzone nearest it, `levels` the beasts' levels
-// (Skinning), `starter` for a starting area's own, `nodes` the node kinds the step gathers there (their spawn
-// markers), `at` its outline.
+// [only <conditions>] [live] [starter] respawn <seconds> [skill <rank>] [nodes "<kind>,<kind>"] [beasts <npc>:<n>,…]
+// at <x,y> …` (docs/GUIDE_FORMAT.md, "Gathering areas"): `near` for open ground named after the subzone nearest it,
+// `levels` the beasts' levels (Skinning), `starter` for a starting area's own, `skill` the rank it asks (a water's),
+// `nodes` the node kinds the step gathers there (their spawn markers), `beasts` the creatures it skins there, `at` its
+// outline.
 function areaLine(ctx, rec) {
 	const pt = (p) => `${fmt(p.x)},${fmt(p.y)}`;
 	const words = [`  area ${zoneName(ctx, rec.map)}`, `"${rec.name}"`];
@@ -493,7 +510,9 @@ function areaLine(ctx, rec) {
 	if (rec.live) words.push('live');
 	if (rec.starter) words.push('starter');
 	if (rec.respawn) words.push(`respawn ${rec.respawn}`);
+	if (rec.skill) words.push(`skill ${rec.skill}`);
 	if (rec.nodes) words.push(`nodes "${rec.nodes.join(',')}"`);
+	if (rec.beasts) words.push(`beasts ${rec.beasts.map((b) => `${b.npc}:${b.count}`).join(',')}`);
 	words.push('at', ...rec.poly.map(pt));
 	return words.join(' ');
 }
