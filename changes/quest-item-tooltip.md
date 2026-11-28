@@ -16,6 +16,7 @@ section: players
   ahead needs it and you haven't marked it to keep. Its tooltip names each
   quest with why: Done, Grey, Not in your log, or Not for you. An item for a
   grey quest still in your log says to abandon the quest first. When your
-  bags run low, the bag-space button offers to delete leftovers no quest in
-  your log asks for (two presses, as for junk), never a quest starter.
+  bags run low and no grey or junk item is left, the bag-space button offers
+  to delete leftovers no quest in your log asks for (two presses, as for
+  junk), never a quest starter.
   (thanks Qabhal-Oğuz, Bruatel, gidi_)
