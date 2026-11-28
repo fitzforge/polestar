@@ -2496,6 +2496,17 @@ GF.Part(function(GF)
 			nav.Title:SetPoint("LEFT", nav, "LEFT", PAD, 0)
 		end
 		if GF.catchingUp == "guides" then return end
+		-- A profession guide's count takes its short form ("75-150 · 3/12") where the full one would run under the
+		-- buttons (a narrow window, a long band name).
+		local navW = nav:GetWidth() or 0
+		if guide and navW > 0 and nav.psCountShort and nav.psCountShort ~= nav.psCountFull and not compact() then
+			local right = 0
+			for _, b in ipairs({ nav.Menu, nav.Lookup, nav.Report, nav.Nearby, nav.AllSteps, nav.Skip }) do
+				if b:IsShown() then right = right + b:GetWidth() end
+			end
+			nav.Steps.Count:SetText(nav.psCountFull)
+			if nav.Steps.Count:GetStringWidth() > navW - 8 - 48 - right - 12 then nav.Steps.Count:SetText(nav.psCountShort) end
+		end
 		-- At least 40 wide at its own size (guideWindow.stepNumberSize), so
 		-- the arrows hold still as the number changes.
 		local cw = max(floor(nav.Steps.Count:GetStringWidth() + 0.5), floor(40 * GF.Num("stepNumberSize") + 0.5))
