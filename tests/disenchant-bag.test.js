@@ -273,3 +273,20 @@ emit({ step = E.GetStepIndex() })`);
 	assert.deepEqual(out[0], { way: 'auction', rows: 4 });
 	assert.equal(out[1].step, 2, 'the skip ticks its task: the step is done');
 });
+
+test('away from a disenchanting step the bag and gear events wake nothing: no scan, no DISENCHANT_BAG_CHANGED', () => {
+	const out = qol(`
+local fired = 0
+Polestar.On("DISENCHANT_BAG_CHANGED", function() fired = fired + 1 end)
+q.step({ { t = "kill", target = "Kobold Vermin" } })
+for _ = 1, 5 do stub.fire("BAG_UPDATE_DELAYED"); stub.fire("SPELLS_CHANGED"); Polestar.Fire("GEAR_UPDATED", "bags") end
+stub.runTimers()
+emit({ fired = fired, offer = DB.Offer(q.engine.view) or false })
+-- On the step the list is read, and a bag change after that is announced once.
+q.step(${STEP_GOALS})
+fired = 0
+bagsChanged()
+emit({ fired = fired })`);
+	assert.deepEqual(out[0], { fired: 0, offer: false });
+	assert.equal(out[1].fired, 1);
+});
