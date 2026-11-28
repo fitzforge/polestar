@@ -7842,24 +7842,15 @@ t.guides["forever/professions/fishing"] = (function() return {
 } end)()
 t.guides["forever/professions/fishing-cooking"] = (function() return {
 		["Artisan {skill:185}"] = "전문 {skill:185}",
-		["Artisan {skill:185} comes from {npc:8125} in {area:976} ({zone:1446}). The cooking trainer in {zone:1454} sends you; it needs skill 225 and level 35."] = "전문 {skill:185}은(는) {area:976}({zone:1446})의 {npc:8125}에게 배웁니다. {zone:1454}의 요리 상급자가 보내 줍니다. 숙련도 225, 레벨 35가 필요합니다.",
-		["Artisan {skill:185} comes from {npc:8125} in {area:976} ({zone:1446}). The cooking trainer in {zone:1455} sends you; it needs skill 225 and level 35."] = "전문 {skill:185}은(는) {area:976}({zone:1446})의 {npc:8125}에게 배웁니다. {zone:1455}의 요리 상급자가 보내 줍니다. 숙련도 225, 레벨 35가 필요합니다.",
 		["Artisan {skill:356}"] = "전문 {skill:356}",
 		["Artisan {skill:356} (cap 300) comes from {npc:12919} in {zone:1445}. The fishing trainer in {zone:1454} sends you to him; the quest needs skill 225 and level 35."] = "전문 {skill:356}(최대 300)은(는) {zone:1445}의 {npc:12919}에게서 배웁니다. {zone:1454}의 낚시 상급자가 그에게 보내 줍니다. 퀘스트에는 숙련도 225, 레벨 35가 필요합니다.",
 		["Artisan {skill:356} (cap 300) comes from {npc:12919} in {zone:1445}. The fishing trainer in {zone:1455} sends you to him; the quest needs skill 225 and level 35."] = "전문 {skill:356}(최대 300)은(는) {zone:1445}의 {npc:12919}에게서 배웁니다. {zone:1455}의 낚시 상급자가 그에게 보내 줍니다. 퀘스트에는 숙련도 225, 레벨 35가 필요합니다.",
 		["Buy and read {item:16072} (Expert {skill:185})"] = "{item:16072} 사서 읽기 (숙련 {skill:185})",
 		["Buy and read {item:16083} (Expert {skill:356})"] = "{item:16083} 사서 읽기 (숙련 {skill:356})",
-		["Expert {skill:185}"] = "숙련 {skill:185}",
-		["Expert {skill:356}"] = "숙련 {skill:356}",
 		["Fish along the coast of {zone:1443} ({area:598} in the north-west, or the shore west of {area:2408}) until you catch a {item:16968}: about one catch in five there brings it up, and it bites nowhere else. At skill 225 nothing gets away here."] = "{zone:1443} 해안을 따라 낚아 {item:16968}을(를) 낚을 때까지 하세요({area:598}는 북서쪽, 또는 {area:2408} 서쪽 해안). 여기서는 다섯 마리 중 한 마리에서 숙련도가 오르고, 다른 곳에서는 물지 않습니다. 숙련도 225에서는 여기서 아무것도 도망가지 않습니다.",
 		["Fish along the {area:2521} in {zone:1444} (south-east of {area:2577}) until you catch a {item:16967}: about one catch in five there brings it up, and it bites nowhere else. This water loses fish below skill 300: at 225 most get away, so put {item:6532} (+75) on the pole first."] = "{zone:1444}의 {area:2521}({area:2577} 남동쪽)을 따라 낚아 {item:16967}을(를) 낚을 때까지 하세요. 여기서는 다섯 마리 중 한 마리에서 숙련도가 오르고, 다른 곳에서는 물지 않습니다. 이 물은 숙련도 300 아래에서 물고기를 잃습니다. 225에서는 대부분 도망가니 먼저 {item:6532}(+75)를(을) 낚싯대에 달세요.",
 		["Fish along the {area:300} (the east shore of {zone:1435}) until you catch a {item:16970}: about one catch in five there brings it up, and it bites nowhere else. At skill 225 nothing gets away here."] = "{area:300}({zone:1435}의 동쪽 해안)을 따라 낚아 {item:16970}을(를) 낚을 때까지 하세요. 여기서는 다섯 마리 중 한 마리에서 숙련도가 오르고, 다른 곳에서는 물지 않습니다. 숙련도 225에서는 여기서 아무것도 도망가지 않습니다.",
 		["Fish along {zone:1434}'s {area:301} (the west shore) until you catch a {item:16969}: about one catch in five there brings it up, and it bites nowhere else. At skill 225 nothing gets away here."] = "{zone:1434}의 {area:301}(서쪽 해안)을 따라 낚아 {item:16969}을(를) 낚을 때까지 하세요. 여기서는 다섯 마리 중 한 마리에서 숙련도가 오르고, 다른 곳에서는 물지 않습니다. 숙련도 225에서는 여기서 아무것도 도망가지 않습니다.",
-		["Giant Eggs"] = "거대한 알",
-		["Innkeepers and food vendors sell {item:8932}; the arrow picks the nearest."] = "여관주인과 음식 상인이 {item:8932}을(를) 팝니다. 화살표가 가장 가까운 이를 가리킵니다.",
-		["Journeyman {skill:185}"] = "수습 {skill:185}",
-		["Journeyman {skill:356}"] = "수습 {skill:356}",
-		["{item:7974} comes from Big-mouth Clams: open each one, every clam holds one. The Muckshell crabs on the {zone:1445} coast south-west of Theramore drop a clam about seven kills in ten, so ten clams take about fifteen kills, on your way to {zone:1446}. The Steeljaw Snappers on {zone:1446}'s east coast drop them about one kill in three."] = "{item:7974}은(는) 큰입조개에게서 나옵니다. 하나씩 열으세요. 모든 조개가 하나씩 담고 있습니다. 테라모어 남서쪽 {zone:1445} 해안의 먹물집게는 열 마리 중 일곱 마리에서 조개를 떨어뜨리니 열 개는 약 열다섯 마리를 잡는 것으로, {zone:1446}에 가는 길에 하세요. {zone:1446} 동쪽 해안의 강철 무쇠턱거북은 세 마리 중 한 마리에서 떨어뜨립니다.",
 		["{npc:12919} fishes from the shore of a small island off the east coast, south of Theramore; swim over from the coast."] = "{npc:12919}은(는) 테라모어 섬 남쪽, 동쪽 해안 앞바다의 작은 섬 물가에서 낚시하고 있습니다. 해안에서 헤엄쳐 건너가세요.",
 } end)()
 t.guides["forever/professions/herbalism"] = (function() return {

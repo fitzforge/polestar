@@ -52,7 +52,7 @@ return {
 	-- Step 9: Fish in a capital or a nearby lake until 150
 	["Fish in a capital or a nearby lake until 150"] = "",
 	-- {item:6530} Nightcrawlers
-	["{item:6530} on the pole help when fish keep getting away."] = "",
+	["{item:6530} on the pole help when fish get away."] = "",
 
 	-- Step 10: Reach level 20
 	["Reach level 20"] = "",
@@ -138,7 +138,7 @@ return {
 	-- Step 27: Catch a Misty Reed Mahi Mahi · Misty Reed Strand, Swamp of Sorrows
 	-- {item:16970} Misty Reed Mahi Mahi · {area:300} Misty Reed Strand · {zone:1435} Swamp of Sorrows
 	["Catch a {item:16970} · {area:300}, {zone:1435}"] = "",
-	["The small islands keep you clear of the murlocs."] = "",
+	["The small islands stand clear of the murlocs."] = "",
 
 	-- Step 28: Hand in Nat Pagle, Angler Extreme
 	-- {quest:6607} Nat Pagle, Angler Extreme

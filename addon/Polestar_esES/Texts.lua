@@ -9547,20 +9547,11 @@ t.guides["forever/professions/fishing"] = (function() return {
 } end)()
 t.guides["forever/professions/fishing-cooking"] = (function() return {
 		["Artisan {skill:185}"] = "{skill:185} de artesano",
-		["Artisan {skill:185} comes from {npc:8125} in {area:976} ({zone:1446}). The cooking trainer in {zone:1454} sends you; it needs skill 225 and level 35."] = "{skill:185} de artesano lo enseña {npc:8125} en {area:976} ({zone:1446}). El instructor de cocina de {zone:1454} te envía allí; requiere habilidad 225 y nivel 35.",
-		["Artisan {skill:185} comes from {npc:8125} in {area:976} ({zone:1446}). The cooking trainer in {zone:1455} sends you; it needs skill 225 and level 35."] = "{skill:185} de artesano lo enseña {npc:8125} en {area:976} ({zone:1446}). El instructor de cocina de {zone:1455} te envía allí; requiere habilidad 225 y nivel 35.",
 		["Artisan {skill:356}"] = "{skill:356} de artesano",
 		["Artisan {skill:356} (cap 300) comes from {npc:12919} in {zone:1445}. The fishing trainer in {zone:1454} sends you to him; the quest needs skill 225 and level 35."] = "{skill:356} de artesano (límite 300) se consigue con {npc:12919} en {zone:1445}. El instructor de pesca de {zone:1454} te envía con él; la misión requiere 225 de habilidad y nivel 35.",
 		["Artisan {skill:356} (cap 300) comes from {npc:12919} in {zone:1445}. The fishing trainer in {zone:1455} sends you to him; the quest needs skill 225 and level 35."] = "{skill:356} de artesano (límite 300) se consigue con {npc:12919} en {zone:1445}. El instructor de pesca de {zone:1455} te envía con él; la misión requiere 225 de habilidad y nivel 35.",
 		["Buy and read {item:16072} (Expert {skill:185})"] = "Compra y lee {item:16072} ({skill:185} de experto)",
 		["Buy and read {item:16083} (Expert {skill:356})"] = "Compra y lee {item:16083} ({skill:356} de experto)",
-		["Expert {skill:185}"] = "{skill:185} de experto",
-		["Expert {skill:356}"] = "{skill:356} de experto",
-		["Giant Eggs"] = "Huevos gigantes",
-		["Innkeepers and food vendors sell {item:8932}; the arrow picks the nearest."] = "Los posaderos y los mercaderes de comida venden {item:8932}; la flecha elige el más cercano.",
-		["Journeyman {skill:185}"] = "{skill:185} de oficial",
-		["Journeyman {skill:356}"] = "{skill:356} de oficial",
-		["{item:7974} comes from Big-mouth Clams: open each one, every clam holds one. The Muckshell crabs on the {zone:1445} coast south-west of Theramore drop a clam about seven kills in ten, so ten clams take about fifteen kills, on your way to {zone:1446}. The Steeljaw Snappers on {zone:1446}'s east coast drop them about one kill in three."] = "{item:7974} sale de las almejas de boca grande: abre cada una, todas tienen una. Los cangrejos Caparazón de Lodo de la costa de {zone:1445}, al suroeste de Theramore, sueltan una almeja más o menos siete de cada diez muertes, así que diez almejas son unas quince muertes, de camino a {zone:1446}. Las sacudidores Mandiacero de la costa este de {zone:1446} las sueltan más o menos una de cada tres muertes.",
 		["{npc:12919} fishes from the shore of a small island off the east coast, south of Theramore; swim over from the coast."] = "{npc:12919} pesca desde la orilla de un islote frente a la costa este, al sur de Isla de Theramore; cruza a nado desde la costa.",
 } end)()
 t.guides["forever/professions/herbalism"] = (function() return {
