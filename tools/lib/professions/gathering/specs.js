@@ -30,13 +30,13 @@ function manualTip(book) {
 	return `The first-hour quest of each starting area (Rascally Rodents, Coldridge Valley Mail Delivery, The Woodland Protector, Galgar's Cactus Apple Surprise, A Humble Task, Marla's Last Wish) offers ${book} as a reward: reading it gives 2 skill, up to 15.`;
 }
 
-// Quests in a range's loop zones that need the profession (quests.json
+// Quests in a range's area zones that need the profession (quests.json
 // `skill`), on the range's first step: " Quests in these zones need
 // Skinning: Rough Wolf Pelts (level 7, Helene Peltskinner, Elwynn Forest;
 // Alliance)." Camping 101 has its own tip.
 function skillQuests(ctx, skillLine, e) {
 	if (e.cont) return '';
-	const zones = new Set(e.loops.map((l) => l.zone));
+	const zones = new Set(e.areas.map((l) => l.zone));
 	const seen = new Set();
 	const out = [];
 	for (const q of Object.values(ctx.data.quests || {})) {
@@ -112,6 +112,14 @@ const mining = {
 	role: 'mine',
 	tool: { item: 2901, name: 'Mining Pick', why: 'keep it in your bags, you cannot mine without it.' },
 	shortName: shortOre,
+	// Area tuning (areas.js DEFAULTS), found by sweeping the knobs over every band, faction and race of the guide.
+	// Ore is sparse, a few veins to a hill, so the areas start small and grow: patchYards 300 (the 400 default leaves a
+	// hill's veins in one patch that an elite or the other faction's town at its edge rules out whole), minNodes 2 and
+	// minUp 1 (a pair of veins is an area where ore is this sparse), mergeYards 1200 and maxSpan 2200 (neighbouring
+	// patches of one name join while the ground stays clear), tierGrowth 0.1 (an area is offered again at a higher
+	// level once it holds a tenth more veins), levelShare 0.85 and groundShare 0.4 (the share of its veins its level
+	// covers, and the quantile of the ground between them it counts).
+	areaTuning: { patchYards: 300, minNodes: 2, minUp: 1, mergeYards: 1200, maxSpan: 2200, tierGrowth: 0.1, levelShare: 0.85, groundShare: 0.4 },
 	// Yards' worth of time to stop at a node and gather it (about 5 seconds at a run).
 	stopYards: 35,
 	points(ctx, map, from, to) {
@@ -150,14 +158,14 @@ const mining = {
 		const names = new Set(nodes.filter((n) => n.color && n.color !== 'grey').map((n) => n.name));
 		const dark = all.find((r) => r.focus === 'Black Forge');
 		if (names.has('Dark Iron Deposit') && dark) smelt += ` Dark Iron Ore smelts only at the Black Forge in Blackrock Depths (${dark.reagents[0].count} ore a bar).`;
-		return `Walk the loop and mine every ${list(nodes, shortOre)} node on the way until Mining ${e.to}.${smelt}${skillQuests(ctx, 186, e)}`;
+		return `Roam the area and mine every ${list(nodes, shortOre)} node you find until Mining ${e.to}.${smelt}${skillQuests(ctx, 186, e)}`;
 	},
 	header: [
-		'Mining 1-300 for both factions: for each skill band, a loop the arrow walks',
-		'through the densest ground of nodes the skill can mine (expected skill-ups per',
-		'yard of a lap, with the time to mine each node and the nodes\' respawn), at',
-		'the lowest character level that keeps the loop nearly as good: no creature on',
-		'it more than a level above that level, and away from the other faction\'s',
+		'Mining 1-300 for both factions: for each skill band, the areas to roam with',
+		'the most nodes the skill can mine (expected skill-ups per yard of a sweep',
+		'through them, with the time to mine each node and the nodes\' respawn), each',
+		'at the lowest character level safe in it: no creature there more than a level',
+		'above that level, no elite by the way between its nodes, and away from the other faction\'s',
 		'towns. Nodes are the Forever server\'s own spawns with the chance its spawn',
 		'pools keep each up, and what a node gives comes from players\' recorded',
 		'gathers (tools/lib/professions/gathering/gathering-nodes.json).',
@@ -168,6 +176,9 @@ const mining = {
 		...GATHERING_NOTE,
 	],
 };
+
+// Zone map ids the Herbalism bands add (`also`).
+const ZONE = { Redridge: 1433, Wetlands: 1437, Duskwood: 1431, Hillsbrad: 1424, Stonetalon: 1442, Ashenvale: 1440, Darkshore: 1439, Desolace: 1443, Swamp: 1435, Dustwallow: 1445, Stranglethorn: 1434, Feralas: 1444, Hinterlands: 1425, Azshara: 1447 };
 
 const herbalism = {
 	file: 'herbalism',
@@ -180,17 +191,20 @@ const herbalism = {
 	points(ctx, map, from, to) {
 		return N.nodePoints(ctx.project, { table: HERB_NODES, map, from, to });
 	},
+	// `also`: zones the planner offers on top of its ranking (build.js zonePicks), so the paired and crafting guides
+	// reach them as the gathering guide's route does: Kalimdor and Eastern Kingdoms places for the characters of
+	// each continent who have the skill before the level for the ranked zones (areas keep to what is safe).
 	bands: [
 		{ from: 1, to: 50, scope: 'start' },
 		{ from: 50, to: 100, scope: 'next' },
-		{ from: 100, to: 125, scope: 'region' },
-		{ from: 125, to: 160, scope: 'faction' },
-		{ from: 160, to: 185, scope: 'faction' },
-		{ from: 185, to: 210, scope: 'faction' },
-		{ from: 210, to: 230, scope: 'faction' },
-		{ from: 230, to: 260, scope: 'faction' },
-		{ from: 260, to: 285, scope: 'faction' },
-		{ from: 285, to: 300, scope: 'faction' },
+		{ from: 100, to: 125, scope: 'region', also: { Alliance: [ZONE.Darkshore] } },
+		{ from: 125, to: 160, scope: 'faction', also: { Alliance: [ZONE.Redridge, ZONE.Wetlands, ZONE.Ashenvale], Horde: [ZONE.Ashenvale] } },
+		{ from: 160, to: 185, scope: 'faction', also: { Alliance: [ZONE.Ashenvale, ZONE.Stonetalon, ZONE.Hillsbrad, ZONE.Desolace, ZONE.Duskwood], Horde: [ZONE.Ashenvale, ZONE.Stonetalon, ZONE.Hillsbrad, ZONE.Desolace] } },
+		{ from: 185, to: 210, scope: 'faction', also: { Alliance: [ZONE.Ashenvale, ZONE.Stonetalon, ZONE.Hillsbrad, ZONE.Desolace, ZONE.Duskwood, ZONE.Swamp, ZONE.Dustwallow], Horde: [ZONE.Ashenvale, ZONE.Stonetalon, ZONE.Hillsbrad, ZONE.Desolace, ZONE.Swamp, ZONE.Dustwallow] } },
+		{ from: 210, to: 230, scope: 'faction', also: { Alliance: [ZONE.Stranglethorn, ZONE.Swamp, ZONE.Dustwallow, ZONE.Desolace], Horde: [ZONE.Stranglethorn, ZONE.Swamp, ZONE.Dustwallow, ZONE.Desolace] } },
+		{ from: 230, to: 260, scope: 'faction', also: { Alliance: [ZONE.Stranglethorn, ZONE.Dustwallow, ZONE.Feralas], Horde: [ZONE.Stranglethorn, ZONE.Dustwallow, ZONE.Feralas] } },
+		{ from: 260, to: 285, scope: 'faction', also: { Alliance: [ZONE.Feralas, ZONE.Hinterlands, ZONE.Azshara], Horde: [ZONE.Feralas, ZONE.Hinterlands, ZONE.Azshara] } },
+		{ from: 285, to: 300, scope: 'faction', also: { Alliance: [ZONE.Hinterlands, ZONE.Azshara], Horde: [ZONE.Hinterlands, ZONE.Azshara] } },
 	],
 	bandTitle(nodes) {
 		return title(nodes, (n) => n);
@@ -209,21 +223,21 @@ const herbalism = {
 		if (names.has('Ghost Mushroom')) extra.push('Ghost Mushroom grows in caves and dark hollows: look inside as well.');
 		if (names.has('Purple Lotus')) extra.push('Purple Lotus sometimes gives a Wildvine as well.');
 		if (names.has('Gromsblood')) extra.push('Gromsblood grows near demon and satyr camps: pull carefully.');
-		// A loop without the herb that is orange at the band's start gives fewer points a lap; say which,
-		// so the lower-level zone is a choice (Loch Modan's loop at 125-150 has Bruiseweed, no Kingsblood).
+		// An area without the herb that is orange at the band's start gives fewer points a sweep; say which,
+		// so the lower-level zone is a choice (Loch Modan at 125-150 has Bruiseweed, no Kingsblood).
 		const orange = nodes.filter((n) => n.color === 'orange' && !n.rare && !n.later).map((n) => n.name);
 		for (const herb of orange) {
-			const zones = [...new Set(e.loops.filter((l) => !l.farm.on.some((p) => p.name === herb)).map((l) => zoneName(ctx, l.zone)))];
-			if (zones.length && zones.length < e.loops.length) extra.push(`The ${zones.join(', ')} ${zones.length > 1 ? 'loops have' : 'loop has'} no ${herb}, so fewer points a lap: worth it only when the zone suits your level better.`);
+			const zones = [...new Set(e.areas.filter((l) => !l.area.on.some((p) => p.name === herb)).map((l) => zoneName(ctx, l.zone)))];
+			if (zones.length && zones.length < new Set(e.areas.map((l) => l.zone)).size) extra.push(`The areas in ${zones.join(', ')} have no ${herb}, so fewer points: worth it only when the zone suits your level better.`);
 		}
-		return `Walk the loop and pick every ${list(nodes, (n) => n)} on the way until Herbalism ${e.to}.${extra.length ? ` ${extra.join(' ')}` : ''}${skillQuests(ctx, 182, e)}`;
+		return `Roam the area and pick every ${list(nodes, (n) => n)} you find until Herbalism ${e.to}.${extra.length ? ` ${extra.join(' ')}` : ''}${skillQuests(ctx, 182, e)}`;
 	},
 	header: [
-		'Herbalism 1-300 for both factions: for each skill band, a loop the arrow walks',
-		'through the densest ground of herbs the skill can pick (expected skill-ups per',
-		'yard of a lap, with the time to pick each herb and the herbs\' respawn), at',
-		'the lowest character level that keeps the loop nearly as good: no creature on',
-		'it more than a level above that level, and away from the other faction\'s',
+		'Herbalism 1-300 for both factions: for each skill band, the areas to roam with',
+		'the most herbs the skill can pick (expected skill-ups per yard of a sweep',
+		'through them, with the time to pick each herb and the herbs\' respawn), each',
+		'at the lowest character level safe in it: no creature there more than a level',
+		'above that level, no elite by the way between its herbs, and away from the other faction\'s',
 		'towns. Herbs are the Forever server\'s own spawns with the chance its spawn',
 		'pools keep each up, and what a herb gives comes from players\' recorded',
 		'gathers (tools/lib/professions/gathering/gathering-nodes.json).',
@@ -240,12 +254,9 @@ const skinning = {
 	levels: '1-60',
 	headerZone: 'Ironforge',
 	tool: { item: 7005, name: 'Skinning Knife', why: 'keep it in your bags, you cannot skin without it.' },
-	radius: 80,
 	minPoints: 4,
-	// The longest lap a round may have, in yards: past it the round never comes back to a beast that
-	// respawned (rounds of 2.4-12 km before: Zephras Isle's Horde round was 12,066 yards; the herb and ore
-	// rounds stay under 1,000).
-	maxLap: 2000,
+	// Offer a zone's best areas for the levels across a skill band, with every tier of each (build.js zoneAreas).
+	spanLevels: true,
 	// The world database respawns most skinnable beasts in 300 seconds (the median spawn).
 	respawn: 300,
 	// Yields per skinning by beast level (gathering-nodes.json `skins`).
@@ -259,10 +270,16 @@ const skinning = {
 	bands: [
 		{ from: 1, to: 50, scope: 'start' },
 		// Two bands: the character levels between them (beasts of level 15 open at 50, of 17 at 75).
-		{ from: 50, to: 75, scope: 'next' },
-		{ from: 75, to: 100, scope: 'next' },
-		{ from: 100, to: 125, scope: 'region' },
-		{ from: 125, to: 150, scope: 'region' },
+		// `also`: zones the band offers for a side besides the planner's picks, the places a character of the band's
+		// levels skins (map ids: 1411 Durotar, 1412 Mulgore, 1413 The Barrens, 1420 Tirisfal Glades,
+		// 1421 Silverpine Forest, 1424 Hillsbrad Foothills, 1426 Dun Morogh, 1429 Elwynn Forest, 1431 Duskwood, 1432
+		// Loch Modan, 1433 Redridge Mountains, 1436 Westfall, 1437 Wetlands, 1438 Teldrassil, 1439 Darkshore, 1440
+		// Ashenvale). Each starting zone stays while its race is level 5-10 there (a dwarf of 7 at Kharanos skins its boars
+		// and bears at 50-75).
+		{ from: 50, to: 75, scope: 'next', also: { Horde: [1411, 1412, 1420, 1421], Alliance: [1426, 1429, 1438, 1439, 1436] } },
+		{ from: 75, to: 100, scope: 'next', also: { Horde: [1413, 1411, 1412, 1421], Alliance: [1426, 1432, 1439, 1436, 1433] } },
+		{ from: 100, to: 125, scope: 'region', also: { Horde: [1413, 1421, 1440], Alliance: [1432, 1439, 1433, 1431] } },
+		{ from: 125, to: 150, scope: 'region', also: { Horde: [1413, 1424, 1440], Alliance: [1437, 1424, 1440] } },
 		{ from: 150, to: 175, scope: 'faction' },
 		{ from: 175, to: 200, scope: 'faction' },
 		{ from: 200, to: 225, scope: 'faction' },
@@ -281,14 +298,14 @@ const skinning = {
 	partners: ['Leatherworking'],
 	bandTip(nodes, e, ctx) {
 		const names = nodes.filter((n) => n.color && n.color !== 'grey').map((n) => `${n.name} (${n.level}${n.later ? `, needs ${n.req}` : ''})`);
-		return `Walk the loop and kill and skin ${names.join(', ')} until Skinning ${e.to}; loot each corpse, then skin it, and skin the highest-level beasts your skill allows. A beast of level L needs skill (L-10)x10 up to level 20 and Lx5 above.${skillQuests(ctx, 393, e)}`;
+		return `Roam the area and kill and skin ${names.join(', ')} until Skinning ${e.to}; loot each corpse, then skin it, and skin the highest-level beasts your skill allows. A beast of level L needs skill (L-10)x10 up to level 20 and Lx5 above.${skillQuests(ctx, 393, e)}`;
 	},
 	header: [
-		'Skinning 1-300 for both factions: for each skill band, a loop the arrow walks',
-		'through the densest camps of skinnable beasts of the right level (expected',
-		'skill-ups per yard of a lap, with the time to kill and skin each beast), at the',
-		'lowest character level that keeps the loop nearly as good: no beast or other',
-		'creature on it more than a level above that level, and away from the other',
+		'Skinning 1-300 for both factions: for each skill band, the areas to roam with',
+		'the most skinnable beasts of the right level (expected skill-ups per yard of',
+		'a sweep through them, with the time to kill and skin each beast), each at the',
+		'lowest character level safe in it: no beast or other creature there more than',
+		'a level above that level, no elite by the way between its beasts, and away from the other',
 		'faction\'s towns. Skill needed: 1 for level 10 and below, (level-10)x10 for',
 		'11-20, level x5 above 20. Beast lists per zone are curated',
 		'(tools/lib/professions/gathering/skinning.js); levels and spawns come from',

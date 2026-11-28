@@ -54,7 +54,7 @@ return {
 	-- {skill:356} Fishing
 	["Fish in a capital or a nearby lake until 150 · {skill:356}: Professions tab (K by default)"] = "",
 	-- {item:6530} Nightcrawlers
-	["{item:6530} on the pole help when fish get away."] = "",
+	["{item:6530} on the pole help when fish keep getting away."] = "",
 
 	-- Step 11: Reach level 20
 	["Reach level 20"] = "",
@@ -141,7 +141,7 @@ return {
 	-- Step 28: Catch a Misty Reed Mahi Mahi · Misty Reed Strand, Swamp of Sorrows · Fishing: Professions tab (K by default)
 	-- {item:16970} Misty Reed Mahi Mahi · {area:300} Misty Reed Strand · {zone:1435} Swamp of Sorrows · {skill:356} Fishing
 	["Catch a {item:16970} · {area:300}, {zone:1435} · {skill:356}: Professions tab (K by default)"] = "",
-	["The small islands stand clear of the murlocs."] = "",
+	["The small islands keep you clear of the murlocs."] = "",
 
 	-- Step 29: Hand in Nat Pagle, Angler Extreme
 	-- {quest:6607} Nat Pagle, Angler Extreme

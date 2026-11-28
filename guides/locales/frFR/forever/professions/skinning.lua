@@ -17,8 +17,8 @@ return {
 	["Buy a {item:7005}"] = "",
 	["A tool: it stays in your bags, and every corpse needs it."] = "",
 
-	-- Step 3: Skin beasts of level 1-6 until 50
-	["Skin beasts of level 1-6 until 50"] = "",
+	-- Step 3: Skin beasts of level 1-10 until 50
+	["Skin beasts of level 1-10 until 50"] = "",
 	["Loot each beast, then skin it. Starting-area beasts give points all the way to 75."] = "",
 
 	-- Step 4: Train Journeyman Skinning
@@ -27,15 +27,15 @@ return {
 	-- {skill:393} Skinning
 	["Needs {skill:393} skill 50. The trainers in the starting areas teach only up to 75."] = "",
 
-	-- Step 5: Skin beasts of level 1-14 until 75
-	["Skin beasts of level 1-14 until 75"] = "",
+	-- Step 5: Skin beasts of level 1-15 until 75
+	["Skin beasts of level 1-15 until 75"] = "",
 
-	-- Step 6: Skin beasts of level 5-17 until 100
-	["Skin beasts of level 5-17 until 100"] = "",
+	-- Step 6: Skin beasts of level 1-17 until 100
+	["Skin beasts of level 1-17 until 100"] = "",
 	["Higher-level beasts become skinnable as the skill rises."] = "",
 
-	-- Step 7: Skin beasts of level 14-20 until 125
-	["Skin beasts of level 14-20 until 125"] = "",
+	-- Step 7: Skin beasts of level 8-20 until 125
+	["Skin beasts of level 8-20 until 125"] = "",
 
 	-- Step 8: Train Expert Skinning
 	-- {skill:393} Skinning
@@ -43,16 +43,16 @@ return {
 	-- {skill:393} Skinning
 	["Needs {skill:393} skill 125; past 150 nothing gives points without it."] = "",
 
-	-- Step 9: Skin beasts of level 16-25 until 150
-	["Skin beasts of level 16-25 until 150"] = "",
+	-- Step 9: Skin beasts of level 13-25 until 150
+	["Skin beasts of level 13-25 until 150"] = "",
 	["They come back fast."] = "",
 
-	-- Step 10: Skin beasts of level 22-30 until 175
-	["Skin beasts of level 22-30 until 175"] = "",
+	-- Step 10: Skin beasts of level 19-30 until 175
+	["Skin beasts of level 19-30 until 175"] = "",
 	["The cave yetis come back fast."] = "",
 
-	-- Step 11: Skin beasts of level 26-35 until 200
-	["Skin beasts of level 26-35 until 200"] = "",
+	-- Step 11: Skin beasts of level 19-35 until 200
+	["Skin beasts of level 19-35 until 200"] = "",
 
 	-- Step 12: Train Artisan Skinning
 	-- {skill:393} Skinning
@@ -60,17 +60,17 @@ return {
 	-- {skill:393} Skinning
 	["Needs {skill:393} skill 200; past 225 nothing gives points without it."] = "",
 
-	-- Step 13: Skin beasts of level 26-40 until 225
-	["Skin beasts of level 26-40 until 225"] = "",
+	-- Step 13: Skin beasts of level 21-40 until 225
+	["Skin beasts of level 21-40 until 225"] = "",
 
-	-- Step 14: Skin beasts of level 38-45 until 250
-	["Skin beasts of level 38-45 until 250"] = "",
+	-- Step 14: Skin beasts of level 35-45 until 250
+	["Skin beasts of level 35-45 until 250"] = "",
 
-	-- Step 15: Skin beasts of level 43-50 until 275
-	["Skin beasts of level 43-50 until 275"] = "",
+	-- Step 15: Skin beasts of level 40-50 until 275
+	["Skin beasts of level 40-50 until 275"] = "",
 
-	-- Step 16: Skin beasts of level 51-55 until 300
-	["Skin beasts of level 51-55 until 300"] = "",
+	-- Step 16: Skin beasts of level 48-55 until 300
+	["Skin beasts of level 48-55 until 300"] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Any {skill:393} trainer of your faction teaches Apprentice {skill:393} (character level 5); the arrow picks the nearest. Buy a {item:7005} from a trade goods or general vendor: keep it in your bags, you cannot skin without it."] = "Tout maître en {skill:393} de votre faction enseigne {skill:393} (Apprenti) (niveau 5) ; la flèche indique le plus proche. Achetez un {item:7005} chez un marchand de fournitures d'artisanat ou de marchandises : gardez-le dans vos sacs, impossible de dépecer sans lui.",
