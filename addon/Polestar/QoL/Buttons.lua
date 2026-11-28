@@ -1364,8 +1364,8 @@ end
 
 -- Whether the route's teleport can be cast: known, with its reagent at hand
 -- (Transit.Teleports lists only those: a Mage's Rune of Teleportation, or a
--- talent that does away with it).
-local function teleportReady(spell)
+-- talent that does away with it). A field: the main chunk keeps clear of Lua 5.1's local cap.
+function Buttons.TeleportReady(spell)
 	local X = ns.Transit
 	if not (X and X.Teleports) then return false end
 	for _, t in ipairs(X.Teleports()) do
@@ -1375,7 +1375,7 @@ local function teleportReady(spell)
 end
 
 -- The route's current leg as a cast for the Hearthstone's slot and the step
--- key: a class teleport the character can cast (teleportReady) or a hearth
+-- key: a class teleport the character can cast (Buttons.TeleportReady) or a hearth
 -- with the Hearthstone in the bags; never on a flight. -> "spell", spellID |
 -- "item", itemID, then whether it is off cooldown now and, while it is not,
 -- the seconds left; nil without one.
@@ -1388,7 +1388,7 @@ function Buttons.RouteCast()
 	if type(leg) ~= "table" then return nil end
 	local kind, id, left
 	if leg.kind == "teleport" and leg.spell then
-		if not teleportReady(leg.spell) then return nil end
+		if not Buttons.TeleportReady(leg.spell) then return nil end
 		kind, id, left = "spell", leg.spell, coolingLeft(ns.Compat.GetSpellCooldown(leg.spell))
 	elseif leg.kind == "hearth" then
 		if Client.ItemCount(Client.HEARTHSTONE) < 1 then return nil end
@@ -3752,17 +3752,20 @@ local farTicker, farWatched
 
 -- A route cast on its cooldown (Buttons.RouteCast's seconds left): one
 -- refresh as it comes ready. The cooldown's end has no event of its own.
-local readyAt -- GetTime() the refresh is set for
-local function watchReady(left)
-	if not left then return end
-	local now = GetTime()
-	local at = now + left
-	if readyAt and readyAt > now and readyAt <= at + 0.05 then return end
-	readyAt = at
-	ns.After(left + 0.05, function()
-		readyAt = nil
-		Buttons.Refresh()
-	end)
+local watchReady
+do
+	local readyAt -- GetTime() the refresh is set for
+	function watchReady(left)
+		if not left then return end
+		local now = GetTime()
+		local at = now + left
+		if readyAt and readyAt > now and readyAt <= at + 0.05 then return end
+		readyAt = at
+		ns.After(left + 0.05, function()
+			readyAt = nil
+			Buttons.Refresh()
+		end)
+	end
 end
 
 local function refresh()
