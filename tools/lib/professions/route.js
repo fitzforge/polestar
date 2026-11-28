@@ -605,13 +605,19 @@ function routeGuide(name, data, opts = {}) {
 	};
 	// Disenchanting raises Enchanting too (players' recordings: a point for nearly every item below 20, fewer
 	// after, none from 60): the green items in the bags go first, so the crafts after it need fewer materials.
-	// Done at the band's top or when the player says nothing is left to break.
+	// One step with three ways, each a row (`either`): the greens the player has, disenchanted until the band's top
+	// (the skill finishes it); cheap low-level greens bought at the Auction House and broken (ticked); or the
+	// band's way out (`skip`: no greens, the crafts next carry on; ticked).
 	let disenchantTo = null; // the skill the last disenchanting step aimed at, until a craft passes it
 	const disenchantStep = (b) => {
 		disenchantTo = b.to;
-		step('disenchant', `Disenchant your green items until ${b.to}`, {
-			tip: 'Nearly every item gives a point below 20.',
-			lines: [`  skill ${pq} ${b.to} either`, '  task "No green items left to break" either'],
+		step('disenchant', `Disenchant green items until ${b.to}`, {
+			tip: `Nearly every item gives a point below ${b.to}.`,
+			lines: [
+				`  skill ${pq} ${b.to} "Disenchant greens you have" either -- from quests and mobs`,
+				'  task "Buy cheap greens at the Auction House (level 5-15)" either -- Cheap low-level greens are usually worth it for the dust too.',
+				`  task "${b.skip || `Skip: the crafts next get you to ${b.to}`}" either`,
+			],
 		});
 	};
 	// Bands into groups that share one get: consecutive bands whose gathered material is one and the same, and

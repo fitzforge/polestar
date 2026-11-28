@@ -25,7 +25,7 @@
 			},
 			"route": [
 				{ "from": 1, "to": 2, "recipe": 7421, "count": 1, "mats": { "6217": 1, "247786": 1 }, "note": "A tool: it stays in your bags, and every enchant needs it." },
-				{ "disenchant": true, "from": 2, "to": 20 },
+				{ "disenchant": true, "from": 2, "to": 20, "skip": "Skip: the bracer enchants next get you to 20" },
 				{ "from": 2, "to": 20, "recipe": 7418, "count": 18, "mats": { "247786": 18 }, "note": "Any bracer you wear or carry takes them all, one over the last." },
 				{ "from": 20, "to": 70, "recipe": 7420, "count": 50, "mats": { "10940": 50 }, "note": "Any chest piece you wear or carry takes them all." }
 			]
