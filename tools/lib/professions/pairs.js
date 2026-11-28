@@ -30,6 +30,7 @@
 
 const { draftGuide, draftData, itemAreas } = require('./guide');
 const B = require('./gathering/build');
+const { HERB_NODES, MINING_NODES } = require('./gathering/tables');
 const { GUIDE_HEADER, money, fmt, rankInfo } = require('./gathering/common');
 const D = require('./describe');
 const { fishingSide } = require('./pair-fishing');
@@ -40,7 +41,7 @@ const PAIRS = [
 	{ file: 'mining-blacksmithing', gather: 'Mining', craft: 'Blacksmithing', verb: 'Mine', doing: 'mining', zone: 'Ironforge' },
 	{ file: 'mining-engineering', gather: 'Mining', craft: 'Engineering', verb: 'Mine', doing: 'mining', zone: 'Ironforge' },
 	{ file: 'skinning-leatherworking', gather: 'Skinning', craft: 'Leatherworking', verb: 'Skin', doing: 'skinning', zone: 'Orgrimmar' },
-	{ file: 'fishing-cooking', gather: 'Fishing', craft: 'Cooking', verb: 'Fish', doing: 'fishing', zone: 'Ironforge', side: fishingSide },
+	{ file: 'fishing-cooking', gather: 'Fishing', craft: 'Cooking', verb: 'Fish', doing: 'fishing', zone: 'Ironforge', side: fishingSide, guards: false, single: true },
 ];
 
 // A share of a stretch's material below this many is not worth a step of its own: the next step's loop
@@ -124,6 +125,8 @@ function renderPair(ctx, pair) {
 	// A crafting guide built from its route file (route.js) comes as one-action steps (`blocks`): the pair keeps
 	// them, one action and one short line of why each (docs/forge/professions.md, "Route files").
 	const routed = !!draft.blocks;
+	// One action a step with one short line of why: a routed draft's pair, and Fishing + Cooking (`single`).
+	const single = routed || !!pair.single;
 	const itemName = (id) => (ctx.data.item(id) || {}).name || `item ${id}`;
 	const track = side ? side.track : gatherTrack(ctx, gprof);
 	const smelts = smeltsOf(ctx);
@@ -276,19 +279,67 @@ function renderPair(ctx, pair) {
 		report.seconds += (n / e.rate.up) * e.rate.lap;
 		return { from, to: st.g };
 	};
+	// What a band's loops gather, as a routed row names it: every herb or ore kind that still gives points there
+	// (rare ones aside), or for Skinning the levels of the beasts the loops hold ("beasts of level 1-4").
+	const shortNode = (n) => n.replace(/ (Mineral Vein|Vein|Deposit)$/, '').replace(/^(Wilted|Stunted|Poor|Large) /, '');
+	const whatOf = (e) => {
+		if (e.title || e.solo || !e.loops) return e.title || null;
+		const nodes = B.nodeSummary(gprof, e.loops.flatMap((l) => l.area.on), e.from, e.to);
+		const live = nodes.filter((n) => n.color && n.color !== 'grey' && n.gain > 0);
+		const use = live.length ? live : nodes;
+		if (gprof.skins) {
+			const lv = use.map((n) => n.level).filter((x) => x != null);
+			return lv.length ? `beasts of level ${Math.min(...lv)}-${Math.max(...lv)}` : 'beasts';
+		}
+		return D.list([...new Set((use.some((n) => !n.rare) ? use.filter((n) => !n.rare) : use).map((n) => shortNode(n.name)))]);
+	};
+	// The smelts that turn ore into `n` of a bar, in order (Copper and Tin before Bronze): [{ r, n }].
+	const smeltChain = (item, n) => {
+		const r = smelts.get(item);
+		if (!r) return [];
+		const crafts = Math.ceil(n / (r.itemCount || 1));
+		const before = (r.reagents || []).filter((g) => smelts.has(g.item)).flatMap((g) => smeltChain(g.item, crafts * g.count));
+		return [...before, { r, n: crafts }];
+	};
+	// The forges a smelting step goes to (route.js stationPlaces over Mining's trainers), one goal over them.
+	let forges = null;
+	const forgeLines = () => {
+		if (!forges) {
+			const { stationPlaces } = require('./route');
+			const mining = Object.values(data.professions).find((p) => p && p.name === 'Mining');
+			forges = stationPlaces('Forge', mining, { tools: [] }, data).map((s) => `  goto ${s.x},${s.y} "Forge" map ${s.map} ${s.f === 'l' ? 'live ' : ''}nearest${s.side ? ` only ${s.side}` : ''}`);
+		}
+		return forges;
+	};
+	// A routed gathering row says what to gather; its tip only why: it names no herb or ore the row leaves out and
+	// gives no beast levels (the build stops otherwise).
+	const KINDS = [...new Set(Object.keys(G === 'Mining' ? MINING_NODES : G === 'Herbalism' ? HERB_NODES : {}).map(shortNode))];
+	const checkRow = (title, tip) => {
+		for (const k of KINDS) if (new RegExp(`\\b${k}\\b`).test(tip) && !title.includes(k)) throw new Error(`${pair.file}: "${title}": the tip names ${k}, which the row does not: "${tip}"`);
+		if (gprof.skins && /\blevels? \d/.test(tip)) throw new Error(`${pair.file}: "${title}": beast levels belong in the row, not the tip: "${tip}"`);
+	};
 	// A skill-only step on band e's loops from skill `from` to `to` (catch-up, the end, or a floor).
 	const skillStep = (e, from, to, tip) => {
 		const title = e.title || gprof.bandTitle(B.nodeSummary(gprof, e.loops.flatMap((l) => l.area.on), e.from, e.to), e);
-		const short = routed ? (tip.length <= 120 ? tip : `${G} ${to} first: the next ${W.many} need it.`) : tip;
-		push([routed ? `step ${pair.verb} until ${G} ${to}` : `step ${G} ${from}-${to}: ${title}`, `  tip ${short}`, ...loopsGain(e), `  skill ${G} ${to}`]);
+		const short = single ? (tip.length <= 120 ? tip : `${G} ${to} first: the next ${W.many} need it.`) : tip;
+		const what = single && !side ? whatOf(e) : null;
+		const row = single ? `${pair.verb}${what ? ` ${what}` : ''} until ${G} ${to}` : null;
+		if (row && !side) checkRow(row, short);
+		push([single ? `step ${row}` : `step ${G} ${from}-${to}: ${title}`, `  tip ${short}`, ...loopsGain(e), `  skill ${G} ${to}`]);
 		st.floor = Math.max(st.floor, to);
 		st.sinceTrainer = true;
 	};
-	// Keep the skill at or above band e's start: the loops of e need it (a step most players find done).
+	// Keep the skill at or above band e's start: the loops of e need it (a step most players find done). Fishing
+	// + Cooking has none (`guards: false`): its fishing steps already end at each band's start, and a step that
+	// completes as it appears only adds a row.
 	const floorFor = (e) => {
 		if (st.floor >= e.from) return;
+		if (pair.guards === false) {
+			st.floor = e.from;
+			return;
+		}
 		const prev = [...track.slice(0, st.ptr)].reverse().find((x) => x.kind === 'band' && visible(x));
-		if (prev) skillStep(prev, Math.floor(st.floor), e.from, routed ? `The next ${W.many} need ${G} ${e.from}; most players are past it.` : `${G} ${e.from} first: the next ${W.many} need it. Most players are past it already from the steps above, and then this step is done.`);
+		if (prev) skillStep(prev, Math.floor(st.floor), e.from, single ? `The next ${W.many} need ${G} ${e.from}; most players are past it.` : `${G} ${e.from} first: the next ${W.many} need it. Most players are past it already from the steps above, and then this step is done.`);
 		st.floor = Math.max(st.floor, e.from);
 	};
 	// The skill to `to`, band by band on the gathering guide's loops: catch-up or the finish.
@@ -302,7 +353,7 @@ function renderPair(ctx, pair) {
 			report.catchUp += n;
 			const got = [...e.rate.items].map(([item, per]) => ({ item, n: Math.round((n * per) / 5) * 5 })).filter((x) => x.n >= 5);
 			const yields = got.length ? ` The ${W.one} also gives about ${D.list(got.slice(0, 4).map((x) => `${x.n} ${itemName(x.item)}`))}: keep them, the next stretches use them.` : '';
-			skillStep(e, Math.floor(from), target, routed ? why(Math.floor(from), target) : `${why(Math.floor(from), target)}${yields} ${pickOf(e)}`);
+			skillStep(e, Math.floor(from), target, single ? why(Math.floor(from), target) : `${why(Math.floor(from), target)}${yields} ${pickOf(e)}`);
 			settle();
 		}
 	};
@@ -349,7 +400,7 @@ function renderPair(ctx, pair) {
 					// A band above gives it: catch up there first.
 					const next = up.map(([, x]) => x).sort((a, b) => a.from - b.from)[0];
 					const names = D.list(up.filter(([, x]) => x === next).map(([raw]) => itemName(raw)));
-					raiseTo(next.from, (a, b) => `${G} ${a} to ${b} before ${seg.recipe.name}: its ${names} come from ${G} ${next.from}.`);
+					raiseTo(next.from, (a, b) => (routed ? `What ${seg.recipe.name} needs comes from ${G} ${next.from}.` : `${G} ${a} to ${b} before ${seg.recipe.name}: its ${names} come from ${G} ${next.from}.`));
 					continue;
 				}
 				// The skill is past the bands that give it best: farm it there, no skill-ups.
@@ -386,7 +437,7 @@ function renderPair(ctx, pair) {
 			// The band ends first: gather it to its end (skill goal), then on in the next band.
 			const a = Math.floor(st.g);
 			gatherNodes(e, toEnd);
-			skillStep(e, a, e.to, routed ? `This ${W.one} gives the ${D.list(here_.map(itemName))} to ${G} ${e.to}; the next one the rest.` : `${pair.verb} from ${G} ${a} to ${e.to} for ${seg.recipe.name}: this ${W.one} gives ${D.list(here_.map(itemName))}, and the next one the rest from ${G} ${e.to}. ${pickOf(e)}`);
+			skillStep(e, a, e.to, single ? `This ${W.one} gives part of what ${seg.recipe.name} needs; the next one the rest.` : `${pair.verb} from ${G} ${a} to ${e.to} for ${seg.recipe.name}: this ${W.one} gives ${D.list(here_.map(itemName))}, and the next one the rest from ${G} ${e.to}. ${pickOf(e)}`);
 			settle();
 		}
 		range = range || [st.g, st.g];
@@ -410,6 +461,23 @@ function renderPair(ctx, pair) {
 			loops = l ? l.lines : [];
 			skillAsk = l ? l.skill : 1;
 		}
+		// A band whose loops for it serve one faction only (Blindweed at Herbalism 260: a Horde zone): the other
+		// faction takes the gathering guides' best loops for it, so every character has somewhere to go.
+		const sidesOf = (l) => {
+			const m = / only (Alliance|Horde)\b/.exec(l);
+			return m ? [m[1]] : ['Alliance', 'Horde'];
+		};
+		if (loops.length && !solo) {
+			const have = new Set(loops.flatMap(sidesOf));
+			if (have.size < 2) {
+				const raw = main.raws.slice().sort((a, b) => a.per - b.per)[0];
+				const l = itemAreas(data, raw.raw, raw.per);
+				if (l) loops = [...loops, ...l.lines.filter((x) => sidesOf(x).some((s) => !have.has(s)))];
+			}
+		}
+		// Still one faction's loops only (no Blindweed loop of the Alliance's): the other faction buys it.
+		const sides = new Set(loops.flatMap(sidesOf));
+		const onlySide = loops.length && !solo && sides.size === 1 ? ` only ${[...sides][0]}` : '';
 		const made = (c) => c.raws.length > 1 || c.raws[0].raw !== c.item;
 		const ask = (c) => Math.max(skillAsk, ...(made(c) ? [(smelts.get(c.item) || {}).learnedAt || 1] : []));
 		const kept = [...need].map(([raw, n]) => ({ raw, n: Math.round(fromStock.get(raw) || 0), of: Math.round(n) })).filter((x) => x.n >= MIN_SHORT);
@@ -424,18 +492,52 @@ function renderPair(ctx, pair) {
 		const bars = counts.filter(made).map((c) => itemName(c.item));
 		// What the pair's gathering profession gathers is gathered, never bought: no Auction House row, so the
 		// Materials setting leaves it gathered and the Shopping list (what a player buys) never lists it.
-		// Everything already gathered on the way (nothing left to get) and no water or loop of its own to lead
-		// to: no step, so a player never meets a step with no place (the Horde's Mithril Head Trout, all 53 from
-		// the fishing before it); the craft step takes them from the bags.
-		if (!toGet.length && !loops.length && !solo) {
+		// Everything already gathered on the way (nothing left to get or smelt) and no water or loop of its own to
+		// lead to: no step, so a player never meets a step with no place (the Horde's Mithril Head Trout, all 53
+		// from the fishing before it); the craft step takes them from the bags.
+		if (!toGet.length && !loops.length && !solo && !counts.some(made)) {
 			report.stretches++;
 			return;
 		}
-		if (routed) {
+		if (single) {
 			// One material and its loops: the crafting guide's Get step, gathered on the way.
 			const rise = g1 > g0 ? ` ${G} ${g0} to ${g1} on the way.` : '';
-			const tip = `${routedTip}${rise}`.length <= 120 ? `${routedTip}${rise}` : routedTip;
-			push([`step ${made(main) ? `${pair.verb} and smelt` : pair.verb} ${main.total} ${itemName(main.item)}`, `  tip ${tip}`, `  collect ${main.item} x${main.total} gather ${G} ${ask(main)}`, ...loops]);
+			const forTip = routedTip || `For ${D.crafts(seg.count90 || seg.count, seg.recipe.name)}.`;
+			const tip = `${forTip}${rise}`.length <= 120 ? `${forTip}${rise}` : forTip;
+			if (!made(main)) {
+				// Skinning names the beasts ("Skin beasts for 105 Ruined Leather Scraps"); herbs, ore and fish are the
+				// row's own. One stand (no loop): the arrow goes there and the catch is a bag count.
+				const count = D.items(main.total, itemName(main.item), true);
+				const row = gprof.skins ? `${pair.verb} beasts for ${count}` : `${pair.verb} ${count}`;
+				if (!side) checkRow(row, tip);
+				const at = solo ? [`  zone ${solo.zone}`, `  goto ${solo.at} r 15`] : [];
+				push([`step ${row}`, `  tip ${tip}`, ...at, `  collect ${main.item} x${main.total}${solo ? ' anywhere' : ''} gather ${G} ${ask(main)}${onlySide}`, ...loops]);
+			} else {
+				// A bar is two actions: the ore mined (its loops), then smelted at a forge, a smelt each.
+				const ores = main.raws.map((r) => ({ raw: r.raw, n: Math.ceil(main.total / r.per) })).sort((a, b) => b.n - a.n || a.raw - b.raw);
+				const lead = ores[0];
+				let oreLoops = loops;
+				if (where && !solo) oreLoops = loopsYield(where.e, [{ raw: lead.raw, per: 1 }]);
+				if (!oreLoops.length) {
+					const l = itemAreas(data, lead.raw, 1);
+					oreLoops = l ? l.lines : loops;
+				}
+				const row = `${pair.verb} ${D.list(ores.map((o) => D.items(o.n, itemName(o.raw), true)))}`;
+				if (!side) checkRow(row, tip);
+				push([
+					`step ${row}`,
+					`  tip ${tip}`,
+					`  collect ${lead.raw} x${lead.n} gather ${G} ${ask(main)}${onlySide}`,
+					...oreLoops,
+					...ores.slice(1).map((o) => `  collect ${o.raw} x${o.n} anywhere gather ${G} ${ask(main)}`),
+				]);
+				// Each smelt learned again first, for a player who loads the guide past the visit that taught it (shown
+				// only while unknown; #3401), then the forge and the smelts.
+				const chain = smeltChain(main.item, main.count);
+				for (const { r } of chain) if (Number(r.learnedAt) > 1) push([`step Learn ${r.name}`, `  when !knows ${r.spell}`, `  tip Taught at Mining ${r.learnedAt}, before the part of the guide you started from.`, `  learn ${r.spell}`]);
+				push([`step Go to a forge`, `  tip Smelting needs a forge.`, ...forgeLines()]);
+				for (const { r, n } of chain) push([`step Smelt ${D.crafts(n, itemName(r.item))}`, `  craft ${r.spell} x${n}`]);
+			}
 		} else {
 			const title = `${pair.verb} ${D.list(raws)}${bars.length ? `, smelt ${D.list(bars)}` : ''}${g1 > g0 ? ` (${G} ${g0}-${g1})` : ''}`;
 			const lines = [`step ${title}`];
@@ -563,7 +665,8 @@ function renderPair(ctx, pair) {
 				continue;
 			}
 		}
-		const w = b.lines.find((l) => /^ {2}when /.test(l)) || null;
+		// A side draft (Fishing + Cooking) has no forks: its `when` lines are gates (a lure, a recipe unknown).
+		const w = side ? null : b.lines.find((l) => /^ {2}when /.test(l)) || null;
 		// A fork: path A goes on from the state at the fork, path B starts again from it (its gathering is
 		// reported apart: a player takes one way).
 		if (w && w !== when) {
@@ -577,12 +680,22 @@ function renderPair(ctx, pair) {
 		}
 		when = w;
 		if (b.step === `Learn ${P}`) {
+			if (track[0] && track[0].kind === 'learn') st.ptr = 1;
+			if (pair.single) {
+				// One action a step: both professions learned, the tool bought, then held in hand.
+				emitBlock(b);
+				push([`step Learn ${G}`, '  tip No character level needed.', `  train ${G} Apprentice`]);
+				if (gprof.tool) {
+					push([`step Buy ${/^[aeiou]/i.test(itemName(gprof.tool.item)) ? 'an' : 'a'} ${itemName(gprof.tool.item)}`, '  tip A tool: you fish with it in your hands.', `  buy ${gprof.tool.item} x1 nearest`]);
+					push([`step Equip the ${itemName(gprof.tool.item)}`, '  tip Fishing needs the pole in your hands.', `  equip ${gprof.tool.item}`]);
+				}
+				continue;
+			}
 			// The first visit: both professions.
 			const lines = b.lines.slice(1);
 			const tip = lines.findIndex((l) => /^ {2}tip /.test(l));
 			lines[tip] = `${lines[tip]} Learn Apprentice ${G} on the same trip: any ${G} trainer of your faction teaches it at any level, and the arrow picks the nearest.${gprof.tool ? ` ${gprof.tool.text || `Buy a ${gprof.tool.name} from a trade goods or general vendor: ${gprof.tool.why}`}` : ''}`;
 			lines.splice(lines.findIndex((l) => /^ {2}train /.test(l)) + 1, 0, `  train ${G} Apprentice`, ...(gprof.tool ? [`  buy ${gprof.tool.item} x1 nearest`] : []));
-			if (track[0] && track[0].kind === 'learn') st.ptr = 1;
 			push([`step Learn ${G} and ${P}`, ...lines]);
 			continue;
 		}
@@ -594,7 +707,12 @@ function renderPair(ctx, pair) {
 		}
 		const craft = b.lines.map((l) => /^ {2}craft (\d+) until (\d+)/.exec(l)).find(Boolean);
 		if (!craft) {
-			if (/ recipes at \d+$/.test(b.step) || b.lines.some((l) => /^ {2}accept /.test(l))) held.push(b);
+			// Held to just before the craft (after its gathering): the recipe, its goods and its station, and quest
+			// accepts and hand-ins, in order (a hand-in never ahead of its accept). Fishing + Cooking marks its own
+			// with `@hold`.
+			const hold = b.lines.includes('  @hold');
+			if (hold) b = { ...b, lines: b.lines.filter((l) => l !== '  @hold') };
+			if (hold || / recipes at \d+$/.test(b.step) || b.lines.some((l) => /^ {2}(accept|turnin) /.test(l))) held.push(b);
 			else emitBlock(b);
 			continue;
 		}
@@ -740,13 +858,18 @@ function wrap(text, width = 100) {
 
 // ------------------------------------------------------------ Tailoring + Enchanting
 // Neither gathers: the cloth comes from the mobs a player kills (or the Auction House), and Enchanting's dust
-// and essences from disenchanting green gear. The blend flows that way: each rank bracket levels Tailoring
-// first, then Enchanting, and the green armour Tailoring made in the bracket is disenchanted for it. The
-// counts are honest: what disenchanting the bracket's own crafts gives (data/disenchant.json: the client's
-// disenchant bands with the server's loot, green armour; tailoring-item-levels.json: the client's item level
-// of each green Tailoring makes), set against what Enchanting asks; the rest is
-// bought or looted, as in the Enchanting guide. Disenchanting asks Enchanting skill by item level (Classic's
-// rule, ASSUMED): Tailoring's greens of a bracket are disenchanted when Enchanting has reached that bracket.
+// and essences from disenchanting green gear. The blend flows that way: each rank bracket runs Tailoring's
+// steps first, then Enchanting's, and the green armour Tailoring made in the bracket is disenchanted for it.
+// Both drafts come from their route files (route.js) as one-action steps, kept as they are; the pair only
+// orders them: Learn Enchanting on the first trip with Learn Tailoring, an Enchanting rank trained right after
+// the Tailoring rank of the same bracket (one trip to the capitals), and Tailoring's last fork after
+// Enchanting 225-300 (a way may stop short of 300). Enchanting's disenchanting step stays where its guide has
+// it, after the rod (a craft "until 2" past 2 would be done without the tool): the bracket's greens are in the
+// bags by then. Each Enchanting Get of a dust or essence says how much the bracket's own Tailoring
+// greens give (data/disenchant.json: the client's disenchant bands with the server's loot, green armour;
+// tailoring-item-levels.json: the client's item level of each green Tailoring makes). Disenchanting asks
+// Enchanting skill by item level (Classic's rule, ASSUMED): a bracket's greens count where Enchanting's bracket
+// reaches that skill.
 const DE = {
 	bands: require('../../../data/disenchant.json').bands.filter((b) => b.class === 4 && b.quality === 2),
 	tailoring: require('./tailoring-item-levels.json').items,
@@ -763,106 +886,73 @@ function disenchant(ilvl, n) {
 	return out;
 }
 
-// A draft's blocks after its header, grouped by rank bracket (the cap of each section's range).
-function byBracket(text) {
-	const bl = blocks(text);
-	const start = bl.findIndex((b) => b.step !== undefined || /^section |^# -{10,}/.test(b.raw || ''));
+// A routed draft's blocks grouped by rank bracket (the cap of each section's range): Map(cap -> blocks).
+function byBracket(draft) {
 	const groups = new Map(CAPS.map((c) => [c, []]));
 	let cap = 75;
-	for (let i = start; i < bl.length; i++) {
-		const b = bl[i];
-		const sec = /^section .* (\d+)-(\d+)$/.exec(b.raw || '');
-		const banner = /^# -{10,} .*\((\d+)-(\d+)\)$/.exec(b.raw || '');
-		const m = sec || banner;
-		if (m) cap = CAPS.find((c) => c >= Number(m[2])) || 300;
+	for (const b of draft.blocks) {
+		if (b.kind === 'section') cap = CAPS.find((c) => c >= b.to) || 300;
 		groups.get(cap).push(b);
 	}
-	return { header: bl.slice(0, start), groups };
+	return groups;
 }
 
 function renderCloth(ctx) {
 	const data = dataFor(ctx);
 	const T = draftGuide('Tailoring', data);
 	const E = draftGuide('Enchanting', data);
-	const itemName = (id) => (ctx.data.item(id) || {}).name || `item ${id}`;
-	const t = byBracket(T.text);
-	const e = byBracket(E.text);
-	// The Tailoring fork (Runecloth Shoulders' pattern at 265): its paths come last, after Enchanting 225-300,
-	// since a path's last step may say what is left of Tailoring and hold there.
-	const forkAt = T.alt ? T.alt.segments[0].from : 301;
-	// Per bracket: the greens Tailoring makes before the fork and what disenchanting them gives.
-	const greens = (segs, cap) =>
-		segs
-			.filter((s) => (CAPS.find((c) => c > s.from) || 300) === cap && s.from < forkAt && DE.tailoring[s.recipe.item])
-			.map((s) => ({ name: s.recipe.name, n: s.count * (s.recipe.itemCount || 1), ilvl: DE.tailoring[s.recipe.item], from: s.from, to: s.to }));
-	const yields = (list) => {
-		const out = new Map();
-		for (const g of list) for (const [item, n] of disenchant(g.ilvl, g.n)) out.set(item, (out.get(item) || 0) + n);
-		return out;
-	};
+	if (!T.blocks || !E.blocks) throw new Error('Tailoring + Enchanting: both guides are built from their route files (tools/lib/professions/routes)');
+	const t = byBracket(T);
+	const e = byBracket(E);
 	const report = { de: new Map(), asked: new Map() };
 	const out = [];
-	const emit = (b) => out.push(...(b.raw !== undefined ? [b.raw] : b.lines));
-	let enchantAt = 1; // the Enchanting skill the route has reached when a bracket's greens come
+	const emit = (b) => out.push('', ...b.lines);
+	const plainRank = (b, P) => b.kind === 'train' && new RegExp(`^Train (Journeyman|Expert|Artisan) ${P}$`).test(b.title);
+	const learnE = E.blocks.find((b) => b.kind === 'train' && b.title === 'Learn Enchanting');
+	const moved = new Set([learnE].filter(Boolean));
+	const range = (cap) => `${cap === 75 ? 1 : CAPS[CAPS.indexOf(cap) - 1]}-${cap}`;
 	for (const cap of CAPS) {
-		const tb = t.groups.get(cap);
-		// The fork's blocks: from the section or banner that opens the fork step's range on.
-		let cut = tb.findIndex((b) => b.step !== undefined && b.lines.some((l) => /^ {2}when /.test(l)));
-		if (cut >= 0) {
-			while (cut > 0 && (tb[cut - 1].raw !== undefined || !tb[cut - 1].lines.some((l) => /^ {2}craft /.test(l)))) cut--;
-		} else cut = tb.length;
-		// Both ranks on one visit: an Enchanting rank any trainer teaches is trained at the Tailoring rank's
-		// visit (the city trainers stand in the same capitals); a rank only a few trainers teach keeps its trip.
-		const eRank = e.groups.get(cap).find((b) => b.step !== undefined && /^(Journeyman|Expert|Artisan) Enchanting$/.test(b.step));
-		const eTrain = eRank && eRank.lines.find((l) => /^ {2}train Enchanting \w+$/.test(l));
-		const eLevel = eRank && eRank.lines.find((l) => /^ {2}level \d+$/.test(l));
+		const tb = t.get(cap);
+		const eb = e.get(cap);
+		// Tailoring's last fork comes after Enchanting's bracket: from its first step on a fork way.
+		let cut = tb.findIndex((b) => b.way);
+		if (cut < 0) cut = tb.length;
+		else while (cut > 0 && tb[cut - 1].kind === 'section') cut--;
+		// An Enchanting rank of this bracket any trainer teaches rides on the Tailoring rank's trip of the
+		// same bracket (a dungeon trainer keeps its own).
+		const eRank = eb.find((b) => plainRank(b, 'Enchanting'));
+		const tRank = tb.slice(0, cut).find((b) => plainRank(b, 'Tailoring'));
+		if (eRank && tRank) moved.add(eRank);
 		for (const b of tb.slice(0, cut)) {
-			if (eTrain && b.step !== undefined && /^(Journeyman|Expert|Artisan) Tailoring$/.test(b.step)) {
-				const lines = b.lines.slice();
-				const tip = lines.findIndex((l) => /^ {2}tip /.test(l));
-				const rank = eRank.step.split(' ')[0];
-				const need = { Journeyman: 50, Expert: 125, Artisan: 200 }[rank];
-				lines[tip] = `${lines[tip]} Train ${rank} Enchanting on the same trip (it needs Enchanting ${need}${eLevel ? ` and character level ${eLevel.trim().split(' ')[1]}` : ''}; the arrow picks the nearest Enchanting trainer who teaches it): the Enchanting steps below need it.`;
-				const at = lines.findIndex((l) => /^ {2}train Tailoring /.test(l));
-				lines.splice(at + 1, 0, '  train Enchanting ' + rank);
-				emit({ lines });
-			} else emit(b);
+			emit(b);
+			if (b.kind === 'train' && b.title === 'Learn Tailoring' && learnE) emit(learnE);
+			if (b === tRank && moved.has(eRank)) emit(eRank);
 		}
-		const a = greens(T.plan.segments, cap);
-		const got = yields(a);
+		// What disenchanting this bracket's Tailoring greens gives, at the Enchanting skill its bracket reaches.
+		const got = new Map();
+		for (const s of T.plan.segments) {
+			const ilvl = DE.tailoring[s.recipe.item];
+			if (!ilvl || (s.when || []).length || (CAPS.find((c) => c >= s.to) || 300) !== cap || deSkill(ilvl) > cap) continue;
+			for (const [item, n] of disenchant(ilvl, s.count * (s.recipe.itemCount || 1))) got.set(item, (got.get(item) || 0) + n);
+		}
 		for (const [item, n] of got) report.de.set(item, (report.de.get(item) || 0) + n);
-		const later = a.filter((g) => deSkill(g.ilvl) > enchantAt);
-		const listOf = (m) => D.list([...m].filter(([, n]) => n >= 1).sort((x, y) => y[1] - x[1]).map(([item, n]) => `${Math.round(n)} ${itemName(item)}`));
-		const deText = a.length
-			? `Disenchant the green armour you made for Tailoring ${cap === 75 ? 1 : CAPS[CAPS.indexOf(cap) - 1]}-${cap}: ${D.list(a.map((g) => `${D.crafts(Math.round(g.n), g.name)}${deSkill(g.ilvl) > 1 ? ` (item level ${g.ilvl}, from Enchanting ${deSkill(g.ilvl)})` : ''}`))} give about ${listOf(got)}.${later.length ? ` ${D.list(later.map((g) => g.name))} ${later.length > 1 ? 'ask' : 'asks'} more Enchanting than you have at the bracket's start: keep ${later.length > 1 ? 'them' : 'it'} and disenchant ${later.length > 1 ? 'them' : 'it'} as your skill gets there.` : ''}`
-			: '';
-		// The Enchanting bracket: the disenchanting line leads its rank step (else its first step), and each
-		// dust's Get it step says how much of it the Tailoring crafts give.
-		const eb = e.groups.get(cap);
-		const lead = eb.find((b) => b.step !== undefined && /^(Learn|Journeyman|Expert|Artisan) Enchanting$/.test(b.step)) || eb.find((b) => b.step !== undefined);
 		for (const b of eb) {
-			if (b.raw !== undefined) {
-				out.push(b.raw);
-				continue;
-			}
+			if (moved.has(b)) continue;
 			const lines = b.lines.slice();
-			const tip = lines.findIndex((l) => /^ {2}tip /.test(l));
-			if (b === lead && deText && tip >= 0) lines[tip] = `  tip ${deText} ${lines[tip].slice(6)}`;
-			const c = /^Get /.test(b.step) && lines.map((l) => /^ {2}collect (\d+) x(\d+)/.exec(l)).find(Boolean);
-			if (c && tip >= 0) {
-				const item = Number(c[1]);
-				const ask = Number(c[2]);
+			const item = b.kind === 'get' && b.items && b.items[0] && b.items[0].item;
+			if (item) {
+				const ask = b.items[0].count;
 				report.asked.set(item, (report.asked.get(item) || 0) + ask);
 				const n = Math.min(ask, Math.round(got.get(item) || 0));
-				const rest = ask - n;
-				if (n >= 1) lines[tip] = lines[tip].replace(/^( {2}tip [^.]*\.)/, `$1 Disenchanting your Tailoring crafts of this bracket gives about ${n} of them (see ${lead.step}); ${rest > 0 ? `the other ${rest} come from greens you loot or the Auction House.` : 'that covers them.'}`);
+				const tip = lines.findIndex((l) => /^ {2}tip /.test(l));
+				const add = ` Your Tailoring greens of ${range(cap)} give about ${n} when disenchanted.`;
+				if (n >= 1 && tip >= 0 && lines[tip].length - 6 + add.length <= 120) lines[tip] += add;
 			}
-			out.push(...lines);
+			out.push('', ...lines);
 		}
 		for (const b of tb.slice(cut)) emit(b);
-		enchantAt = cap;
 	}
-	const comment = (h) => h.filter((b) => /^#/.test(b.raw || '') && !/^# Generated by /.test(b.raw)).map((b) => b.raw);
+	const comment = (text) => text.split('\n').filter((l) => /^#/.test(l) && !/^# Generated by /.test(l));
 	const sum = (m) => [...m.values()].reduce((x, n) => x + n, 0);
 	const head = [
 		GUIDE_HEADER,
@@ -879,11 +969,10 @@ function renderCloth(ctx) {
 		...wrap(`What disenchanting gives is Forever's server data for green armour of each item level, and the item levels the client's; the item level bands and the Enchanting skill disenchanting asks are Classic's (ASSUMED). Over the route your own crafts give about ${Math.round(sum(report.de))} enchanting materials against the ${Math.round(sum(report.asked))} the Enchanting steps ask for.`),
 		'#',
 		'# Tailoring:',
-		...comment(t.header),
+		...comment(T.text.split(/\nsection /)[0]),
 		'#',
 		'# Enchanting:',
-		...comment(e.header),
-		'',
+		...comment(E.text.split(/\nsection /)[0]),
 	];
 	const text = `${[...head, ...out].join('\n').replace(/\n{3,}/g, '\n\n').replace(/\n+$/, '')}\n`;
 	return { text, report };
