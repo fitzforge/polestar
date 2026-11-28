@@ -590,6 +590,7 @@
 --   The size of the dungeon's name and the headings against Polestar's text size.
 --   Without quests too
 --   dungeon tracker
+--   %s / %s for %s
 
 -- Machine-translated, to be reviewed (the profession and reputation guides' window, 26 Nov 2026): translated by an
 -- AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
@@ -4218,6 +4219,7 @@ L["Used in guides:"] = "用于指南："
 L["Don't sell, used in guides:"] = "不要出售，用于指南："
 L["%s: step %d (%s)"] = "%s：步骤 %d（%s）"
 L["%s: step %d"] = "%s：步骤 %d"
+L["%s / %s for %s"] = "%3$s：%1$s / %2$s"
 L["Keep %s: a later step of the guide needs it."] = "请保留%s：指南后续的步骤需要它。"
 L["Keep %s: later steps of the guide need them."] = "请保留%s：指南后续的步骤需要它们。"
 

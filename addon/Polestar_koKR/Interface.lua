@@ -733,6 +733,7 @@
 --   The size of the dungeon's name and the headings against Polestar's text size.
 --   Without quests too
 --   dungeon tracker
+--   %s / %s for %s
 
 -- Machine-translated, to be reviewed (the profession and reputation guides' window, 26 Nov 2026): translated by an
 -- AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
@@ -4360,6 +4361,7 @@ L["Used in guides:"] = "사용되는 가이드:"
 L["Don't sell, used in guides:"] = "판매 금지, 사용되는 가이드:"
 L["%s: step %d (%s)"] = "%s: %d단계 (%s)"
 L["%s: step %d"] = "%s: %d단계"
+L["%s / %s for %s"] = "%3$s: %1$s / %2$s"
 L["Keep %s: a later step of the guide needs it."] = "%s을(를) 보관하십시오: 가이드의 이후 단계에 필요합니다."
 L["Keep %s: later steps of the guide need them."] = "%s을(를) 보관하십시오: 가이드의 이후 단계들에 필요합니다."
 
