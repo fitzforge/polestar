@@ -184,9 +184,9 @@ function UI.GuideArt(g)
 end
 
 -- A guide's glyph on its tab (chrome: the house style, Media/UI's prof-* glyphs drawn by tools/media/ui.js), or nil
--- (its category's): a profession's own; a paired guide's two side by side on one texture twice as wide (`wide`),
--- with `single` (the crafting profession's) where only a square fits (a menu row); Camping's campfire.
--- -> media name, wide, single
+-- (its category's): a profession's own; a paired guide's one square glyph, the crafting profession's (Tailoring's
+-- beside Enchanting) with the other's as a small badge in its corner (prof-<first>-<second>); Camping's campfire.
+-- -> media name
 UI.PROFESSION_GLYPH = {
 	[186] = "mining", [182] = "herbalism", [393] = "skinning", [197] = "tailoring", [164] = "blacksmithing", [171] = "alchemy",
 	[202] = "engineering", [129] = "first-aid", [185] = "cooking", [356] = "fishing", [333] = "enchanting", [165] = "leatherworking",
@@ -196,12 +196,10 @@ local GUIDE_ITEM_GLYPH = { [279981] = "prof-camping" } -- Camping's Basic Campfi
 function UI.ProfessionGlyph(g)
 	local a, b = guideLines(g)
 	local na, nb = UI.PROFESSION_GLYPH[a or 0], UI.PROFESSION_GLYPH[b or 0]
-	if na and nb then return "prof-" .. na .. "-" .. nb, true, "prof-" .. nb end
-	if na then return "prof-" .. na, false, "prof-" .. na end
+	if na and nb then return "prof-" .. na .. "-" .. nb end
+	if na then return "prof-" .. na end
 	local item = type(g) == "table" and UI.Category(g) == "Professions" and type(g.collects) == "table" and g.collects[1]
-	local glyph = item and GUIDE_ITEM_GLYPH[item]
-	if glyph then return glyph, false, glyph end
-	return nil
+	return item and GUIDE_ITEM_GLYPH[item] or nil
 end
 
 -- Texture t wears `art` (the client's, in its own colours, the rim cropped) or else glyph `glyph` (a Media/UI name) in

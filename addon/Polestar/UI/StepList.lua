@@ -277,6 +277,11 @@ end
 -- Card r's goal line j: the kind glyph and its line, wrapping.
 local function line(r, j)
 	local g = r.G[j]
+	-- A line that wore an item's art last time takes glyphs again (their texture coordinates whole).
+	if g and g.psArt then
+		g.psArt = nil
+		g.Icon:SetTexCoord(0, 1, 0, 1)
+	end
 	if g then return g end
 	g = {}
 	g.Icon = r:CreateTexture(nil, "ARTWORK")
@@ -377,6 +382,14 @@ local function fillRow(r, v, i, live, at)
 	r.Unskip:SetShown(false)
 	r.Unskip.psTip = L["Bring it back"]
 	local n, more, key = 0, 0, { (mine or back) and "unskip" or "" }
+	-- A profession guide's gathering step is one line, its action in its title's words with the count and what it
+	-- yields as its icon (as the step card's action row: KindCraft's GatherTitle and GatherItem), never a title over a
+	-- "Raise Mining to 230" saying it again: the number alone heads the card. So is any of its steps with one goal
+	-- line ("Go to a forge" over "Go to Forge"), as the step card says it once.
+	local KC = ns.KindCraft
+	local gather = E.GuideKind and E.GuideKind() == "profession" and KC and KC.GatherTitle and KC.GatherTitle(v) or nil
+	local lone = gather and #list == 1 and not list[1].psPerson and not (mine or back) and not only
+	local titled = false
 	-- A first goal that says the title draws no line, as on the step card,
 	-- unless it is the player's skip: that line carries its Unskip.
 	local said = false
@@ -438,8 +451,25 @@ local function fillRow(r, v, i, live, at)
 			g.Unskip.psQuest, g.Unskip.psStep = qskip and goal.quest or nil, nil
 			g.psUnskip = qskip and true or nil
 			local text = (gone and not done) and UI.PlainGoalText(goal) or UI.GoalLine(goal)
+			if gather and goal.t == "skill" and not titled then
+				titled = true
+				local p = goal.progress
+				local as = setmetatable({ text = gather, subjectKind = false, progress = p and { cur = p.cur, max = p.max, kind = "count" } or nil },
+					{ __index = goal })
+				text = (gone and not done) and gather or UI.GoalLine(as)
+				local compiled = guide and guide.steps and guide.steps[i] and guide.steps[i].goals[goal.index]
+				local item = not (done or skip) and KC.GatherItem(v, compiled)
+				local art = item and ns.Compat.ItemIcon and ns.Compat.ItemIcon(item)
+				if art then
+					UI.SetArtOrGlyph(g.Icon, art)
+					if off then g.Icon:SetVertexColor(1, 1, 1, 0.6) end
+					g.psArt = true
+				end
+			elseif lone and not titled and not skip then
+				titled = true
+				text = (gone and not done) and gather or UI.GoalLine(setmetatable({ text = gather, subjectKind = false }, { __index = goal }))
+			end
 			g.Text:SetText(text)
-			W.Color(g.Text, off and "textMuted" or "text")
 			key[n] = text .. (qskip and "|unskip" or "")
 		end
 	end
@@ -470,6 +500,10 @@ local function fillRow(r, v, i, live, at)
 		key[#key + 1] = "out" .. #out
 	end
 	if one then n, more, key = 0, 0, { "one" } end
+	if titled and not one then
+		r.Tab:SetText(no .. (mark and (" \194\183 " .. UI.StepMarkGlyph(mark)) or ""))
+		key[#key + 1] = "titled"
+	end
 	-- The step's Unskip on its line.
 	if (mine or back) and n > 0 then
 		local g = r.G[1]

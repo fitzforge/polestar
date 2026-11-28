@@ -161,7 +161,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			GF.TabFacts(probe, t)
 			local num, total = t.stepNumber or t.stepIndex, t.stepTotal or t.stepCount
 			items[#items + 1] = {
-				text = probe.psTitle, icon = probe.psIconSingle or probe.psIcon, sub = probe.psRange, marked = i == active,
+				text = probe.psTitle, icon = probe.psIcon, sub = probe.psRange, marked = i == active,
 				right = (num and total) and (num .. "/" .. total) or nil,
 				onClick = function() if i ~= active and E.SelectTab then E.SelectTab(i) end end,
 				onRemove = function()
@@ -561,7 +561,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			b.Icon:ClearAllPoints()
 			b.Icon:SetPoint("LEFT", b, "LEFT", 7, 0)
 			b.Icon:Show()
-			textX, back = 7 + 14 + 8 + GF.TabIconExtra(b), 7
+			textX, back = 7 + 14 + 8, 7
 		end
 		-- The title's own face (a layout may set it).
 		local path, size, flags = nav.Title:GetFont()

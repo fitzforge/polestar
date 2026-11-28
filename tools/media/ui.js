@@ -441,12 +441,24 @@ function glyph(shape) {
 	return new Canvas(SIZE, SIZE).fill(shape, [1, 1, 1, 1]);
 }
 
-// A paired profession guide's tab: its two professions' glyphs side by side on one 2:1 texture, the gathering
-// profession first (the tab shows it twice as wide as a single glyph, at the same height).
-const PROF_PAIRS = [['fishing', 'cooking'], ['herbalism', 'alchemy'], ['mining', 'blacksmithing'], ['mining', 'engineering'], ['skinning', 'leatherworking'], ['tailoring', 'enchanting']];
-function profPair(a, b) {
-	const left = GLYPHS[`prof-${a}`], right = GLYPHS[`prof-${b}`];
-	return new Canvas(SIZE * 2, SIZE).fill(left, [1, 1, 1, 1]).fill((x, y) => right(x - SIZE, y), [1, 1, 1, 1]);
+// A paired profession guide's tab glyph, square as every tab glyph: the main profession's glyph (the crafting one's;
+// Tailoring's for Tailoring + Enchanting), cut clear around a small badge in the bottom-right corner, the second
+// profession's glyph at half size on a dark disc (black stays black under the look's tint, so the badge reads at
+// tab size). Each entry: the guide's skill order (the file name, prof-<first>-<second>), then main and badge.
+const PROF_PAIRS = [
+	['fishing', 'cooking', 'cooking', 'fishing'], ['herbalism', 'alchemy', 'alchemy', 'herbalism'],
+	['mining', 'blacksmithing', 'blacksmithing', 'mining'], ['mining', 'engineering', 'engineering', 'mining'],
+	['skinning', 'leatherworking', 'leatherworking', 'skinning'], ['tailoring', 'enchanting', 'tailoring', 'enchanting'],
+];
+const BADGE = { cx: 18, cy: 18, r: 6, gap: 1.2, scale: 0.42, main: 0.84, mx: 10.4, my: 10.4 };
+// Shape `shape` (24-unit space) scaled by s about the grid's centre onto the point (cx, cy).
+const scaled = (shape, s, cx, cy) => (x, y) => shape((x - g(cx)) / s + g(12), (y - g(cy)) / s + g(12)) * s;
+function profPair(main, badge) {
+	const b = BADGE;
+	return new Canvas(SIZE, SIZE)
+		.fill(subtract(scaled(GLYPHS[`prof-${main}`], b.main, b.mx, b.my), dot(b.cx, b.cy, b.r + b.gap)), [1, 1, 1, 1])
+		.fill(dot(b.cx, b.cy, b.r), [0, 0, 0, 0.92])
+		.fill(scaled(GLYPHS[`prof-${badge}`], b.scale, b.cx, b.cy), [1, 1, 1, 1]);
 }
 
 // The Discord mark, only ever beside the link to the Polestar Discord: the
@@ -871,7 +883,7 @@ function generate(addonRoot) {
 	}
 	written.push(knobShadow().write(path.join(dir, 'knob-shadow.tga')));
 	for (const [name, shape] of Object.entries(GLYPHS)) written.push(glyph(shape).write(path.join(dir, `${name}.tga`)));
-	for (const [a, b] of PROF_PAIRS) written.push(profPair(a, b).write(path.join(dir, `prof-${a}-${b}.tga`)));
+	for (const [a, b, main, badge] of PROF_PAIRS) written.push(profPair(main, badge).write(path.join(dir, `prof-${a}-${b}.tga`)));
 	written.push(glyph(discordMark()).write(path.join(dir, 'discord.tga')));
 	written.push(glow().write(path.join(dir, 'glow.tga')));
 	written.push(shadow().write(path.join(dir, 'shadow.tga')));
