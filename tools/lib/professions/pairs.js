@@ -484,8 +484,10 @@ function renderPair(ctx, pair) {
 		const why = `${D.list(counts.map((c) => `${c.count} ${itemName(c.item)}`))} for ${P} ${seg.from}-${seg.to}: ${D.crafts(seg.count90 || seg.count, seg.recipe.name)}${kept.length ? `; from your ${pair.doing} on the way: ${D.list(kept.map((x) => `${x.n} of ${x.of} ${itemName(x.raw)}`))}` : ''}.`;
 		const raws = [...need.keys()].map(itemName);
 		const bars = counts.filter(made).map((c) => itemName(c.item));
+		// What the pair's gathering profession gathers is gathered, never bought: no Auction House row, so the
+		// Materials setting leaves it gathered and the Shopping list (what a player buys) never lists it.
 		if (single) {
-			// One material, its loops and the Auction House: the crafting guide's Get step, gathered on the way.
+			// One material and its loops: the crafting guide's Get step, gathered on the way.
 			const rise = g1 > g0 ? ` ${G} ${g0} to ${g1} on the way.` : '';
 			const forTip = routedTip || `For ${D.crafts(seg.count90 || seg.count, seg.recipe.name)}.`;
 			const tip = `${forTip}${rise}`.length <= 120 ? `${forTip}${rise}` : forTip;
@@ -496,9 +498,9 @@ function renderPair(ctx, pair) {
 				const row = gprof.skins ? `${pair.verb} beasts for ${count}` : `${pair.verb} ${count}`;
 				if (!side) checkRow(row, tip);
 				const at = solo ? [`  zone ${solo.zone}`, `  goto ${solo.at} r 15`] : [];
-				push([`step ${row}`, `  tip ${tip}`, ...at, `  collect ${main.item} x${main.total}${solo ? ' anywhere' : ''} gather ${G} ${ask(main)}${onlySide}`, ...loops, `  auction ${main.item} x${main.total}`]);
+				push([`step ${row}`, `  tip ${tip}`, ...at, `  collect ${main.item} x${main.total}${solo ? ' anywhere' : ''} gather ${G} ${ask(main)}${onlySide}`, ...loops]);
 			} else {
-				// A bar is two actions: the ore mined (its loops, or bought), then smelted at a forge, a smelt each.
+				// A bar is two actions: the ore mined (its loops), then smelted at a forge, a smelt each.
 				const ores = main.raws.map((r) => ({ raw: r.raw, n: Math.ceil(main.total / r.per) })).sort((a, b) => b.n - a.n || a.raw - b.raw);
 				const lead = ores[0];
 				let oreLoops = loops;
@@ -515,7 +517,6 @@ function renderPair(ctx, pair) {
 					`  collect ${lead.raw} x${lead.n} gather ${G} ${ask(main)}${onlySide}`,
 					...oreLoops,
 					...ores.slice(1).map((o) => `  collect ${o.raw} x${o.n} anywhere gather ${G} ${ask(main)}`),
-					...ores.map((o) => `  auction ${o.raw} x${o.n}`),
 				]);
 				// Each smelt learned again first, for a player who loads the guide past the visit that taught it (shown
 				// only while unknown; #3401), then the forge and the smelts.
@@ -530,14 +531,13 @@ function renderPair(ctx, pair) {
 			const arrow = solo
 				? `The arrow leads to the stand players fish them at in ${solo.zone}: stay there until your bags hold them.`
 				: `The arrow takes the ${G} loop that gets you them soonest from where you are and walks it until your bags hold them; the window names the loop, its lap and the laps left.${side && side.gatherNote ? ` ${side.gatherNote}` : ''}`;
-			lines.push(`  tip ${why} ${flow} ${arrow} Or buy them at the Auction House.`);
+			lines.push(`  tip ${why} ${flow} ${arrow}`);
 			// One stand: the arrow goes there (`goto`) and the fish are a bag count (`anywhere`: the stand is where
 			// they bite, not a spawn of theirs).
 			if (solo) lines.push(`  zone ${solo.zone}`, `  goto ${solo.at} r 15`);
 			lines.push(`  collect ${main.item} x${main.total}${solo ? ' anywhere' : ''} gather ${G} ${ask(main)}`);
 			lines.push(...loops);
 			for (const c of counts) if (c !== main) lines.push(`  collect ${c.item} x${c.total} anywhere gather ${G} ${ask(c)}`);
-			for (const c of counts) lines.push(`  auction ${c.item} x${c.total}`);
 			push(lines);
 		}
 		st.sinceTrainer = true;
