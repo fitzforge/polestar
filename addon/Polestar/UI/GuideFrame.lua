@@ -1075,6 +1075,14 @@ GF.Part(function(GF)
 		if GF.live and UI.GearPick then UI.GearPick.Paint(r, goal) end
 		local alts = type(goal.alternatives) == "number" and goal.alternatives > 0 and Engine() and Engine().CycleCandidate
 		local spots = type(goal.spots) == "number" and goal.spots > 1 and Engine() and Engine().CycleSpot
+		-- A gathering area goal's other choices are its region rows, under the row: no ↻ beside it doing the same
+		-- (one control per choice, Fitz 0.4.4).
+		if alts or spots then
+			local E = Engine()
+			local G = view and E.IsAreaGoal and E.GetGuide and E.GetGuide()
+			local s = G and G.steps and G.steps[view.index]
+			if s and s.goals and E.IsAreaGoal(s.goals[goal.index]) then alts, spots = false, false end
+		end
 		r.Alt:SetShown((alts or spots) and not done and not skipped and true or false)
 		local frac, label = UI.GoalBar(goal)
 		if frac and not skipped then
