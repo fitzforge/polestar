@@ -41,7 +41,7 @@ one, so no step could lead a player to it), a rank book or quest the data does n
 | `vendors`, `smelt`, `colours` | Who sells a vendor good (checked); a bar's smelting extras (Coal for Steel, from a Mining skill); a recipe's grey where recordings show the client table is wrong, with the evidence |
 | `npcMaps` | NPC -> map: a pinned seller who stands where two zone maps overlap (Werg Thickblade at the Tirisfal Glades border) is pinned on the map of the zone it is in (checked: a spawn of it is on that map) |
 | `taught` | Recipes the data marks as from an item that trainers teach (Enchant Boots - Minor Stamina): learned from the section's teachers |
-| disenchant band | `{ disenchant: true, from, to }` (Enchanting): disenchanting the green items in the bags first, since each gives a point below 20 and fewer up to 60; the crafts after it carry on from wherever it leaves the skill |
+| disenchant band | `{ disenchant: true, from, to, skip? }` (Enchanting): disenchanting the green items in the bags first, since each gives a point below 20 and fewer up to 60; the crafts after it carry on from wherever it leaves the skill. `skip` words the way out for a player with no greens |
 
 The steps, one action each, each answering on its own what to do, where (a place the arrow and the map
 pin lead to, or any station with the nearest pinned), how many, and what finishes it:
@@ -74,7 +74,9 @@ pin lead to, or any station with the nearest pinned), how many, and what finishe
   towns with a trainer or tool seller), before a craft that needs one unless the step before was a craft
   there; the engine finishes it on arrival at any of them. A cooking fire's step is also finished by placing a
   Basic Campfire Kit (`use 279981 either` beside the fires, each `either`).
-- **Disenchant your green items until N** (`skill … either` beside `task "No green items left to break" either`).
+- **Disenchant green items until N**, one way of three (each `either`): **Disenchant greens you have** (`skill …
+  "Disenchant greens you have"`, a note: from quests and mobs), **Buy cheap greens at the Auction House (level
+  5-15)** (a `task`), or the band's `skip` ("Skip: the bracer enchants next get you to 20", a `task`).
 - **Craft N <recipe> until <skill>**; **Craft N <part>** for parts, and for a tool the profession makes.
 - **Buy <plans> at the Auction House** (`auction … either` beside a "none listed" task; plans two ways share
   are bought once), **Hand in <quest>**. A fork way holds while all its plans are known (or, learned later,
