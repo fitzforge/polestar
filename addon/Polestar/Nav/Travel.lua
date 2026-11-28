@@ -4299,16 +4299,37 @@ ns.RegisterEvent("PLAYER_LEAVING_WORLD", function() Travel.taxiOffer = nil end)
 ns.RegisterEvent("UI_INFO_MESSAGE", onInfoMessage)
 
 -- The known flight paths and the continents a flight map has shown, kept a second time account-wide by character
--- (PolestarFlightsDB["Name-Realm"]: its own saved file, which neither a profile reset nor a lost or reset
+-- (PolestarFlightsDB[<the character's GUID>]: its own saved file, which neither a profile reset nor a lost or reset
 -- PolestarCharDB touches): on login each side gains what the other has (a node known in either is known), and from
 -- then on both name the same tables. Players' recordings could rebuild it on the server later; not here.
+-- Both copies belong to one character, by its GUID. The client gives a character made with a deleted one's name the
+-- old one's per-character saved file, and until 0.4.4 the second copy was kept by "Name-Realm", so the new character
+-- started out knowing the old one's flight paths and the route flew where it couldn't (#4647: "Fly to Booty Bay"
+-- from Stormwind for a level 14 who had neither). The character's own flight data stamped with another GUID
+-- (flags.taxiGuid) is dropped; a copy under the "Name-Realm" key, from before, is taken as this character's, once,
+-- and moved to its GUID.
+function Travel.PlayerGuid()
+	local guid = UnitGUID and UnitGUID("player")
+	local C = ns.Compat
+	if C and C.Readable then guid = C.Readable(guid) end
+	if type(guid) == "string" and guid ~= "" then return guid end
+end
 function Travel.Mirror()
-	local name = UnitName and UnitName("player")
-	local realm = GetRealmName and GetRealmName()
-	if not (name and realm) then return end
+	local guid = Travel.PlayerGuid()
+	if not guid then return end
 	if type(PolestarFlightsDB) ~= "table" then PolestarFlightsDB = {} end
-	local key = name .. "-" .. realm
-	local m = PolestarFlightsDB[key]
+	local flags = ns.CharState().flags
+	if flags.taxiGuid ~= nil and flags.taxiGuid ~= guid then
+		flags.taxi, flags.taxiSeen, flags.fp, flags.taxiMapAsked = {}, {}, {}, nil
+	end
+	flags.taxiGuid = guid
+	local m = PolestarFlightsDB[guid]
+	local name, realm = UnitName and UnitName("player"), GetRealmName and GetRealmName()
+	local byName = name and realm and (name .. "-" .. realm)
+	if byName and PolestarFlightsDB[byName] ~= nil then
+		if m == nil then m = PolestarFlightsDB[byName] end
+		PolestarFlightsDB[byName] = nil
+	end
 	local known, seen = knownSet(), seenSet()
 	if type(m) == "table" then
 		for id, v in pairs(type(m.known) == "table" and m.known or {}) do
@@ -4318,7 +4339,7 @@ function Travel.Mirror()
 			if v and not seen[c] then seen[c] = true end
 		end
 	end
-	PolestarFlightsDB[key] = { known = known, seen = seen }
+	PolestarFlightsDB[guid] = { known = known, seen = seen }
 end
 
 -- A long walk that a flight would beat if the character had a flight path Polestar doesn't know it has (a flight
@@ -4381,8 +4402,8 @@ end
 function Nav.ResetKnownTaxi()
 	local flags = ns.CharState().flags
 	flags.taxi, flags.taxiSeen = {}, {}
-	local name, realm = UnitName and UnitName("player"), GetRealmName and GetRealmName()
-	if type(PolestarFlightsDB) == "table" and name and realm then PolestarFlightsDB[name .. "-" .. realm] = nil end
+	local guid = Travel.PlayerGuid()
+	if type(PolestarFlightsDB) == "table" and guid then PolestarFlightsDB[guid] = nil end
 	Travel.Mirror()
 	Travel.Replan()
 end
