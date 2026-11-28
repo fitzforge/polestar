@@ -31,7 +31,11 @@
 --   guide window's menu and /polestar ah; at the Auction House it opens
 --   beside the game's window while either group has something to buy and goes
 --   with it. When supported, Search opens the native buy view or Auctionator
---   with the count filled in (Materials.Search).
+--   with the count filled in (Materials.Search). One search is out at a time:
+--   meanwhile, and while the Auction House's throttle is not ready, every
+--   Search reads "Wait…", disabled, and a click on one is kept for when it
+--   is free (Materials.SearchWait; the last click wins); a search the server
+--   dropped twice says so on its row (Materials.SearchFailed).
 --
 -- Another heads-up on the card goes first: these wait for it to be dismissed
 -- (HEADS_UP_HIDDEN), the newest of each kind kept. Colours are Theme tokens.
@@ -328,7 +332,7 @@ local function build()
 	if ns.Gamepad and ns.Gamepad.Register then ns.Gamepad.Register(F, {}) end
 end
 
--- Open an exact search for the row's remaining quantity.
+-- Open an exact search for the row's remaining quantity (r.Wait: the click while the buttons wait, kept for later).
 local function search(self)
 	local r, M = self:GetParent(), ns.Materials
 	if r.psItem and M and M.Search then M.Search(r.psItem, r.psCount) end
@@ -351,6 +355,11 @@ local function row(i, pool)
 	r.Item:SetScript("OnClick", function(self) if self.psItem then W.ItemClick(self.psItem) end end)
 	r.Search = W.Button(r, L["Search"], search, { height = 24 })
 	r.Search:SetPoint("RIGHT", r, "RIGHT", 0, 0)
+	r.Wait = CreateFrame("Button", nil, r)
+	r.Wait:SetAllPoints(r.Search)
+	r.Wait:SetFrameLevel(r.Search:GetFrameLevel() + 2)
+	r.Wait:SetScript("OnClick", search)
+	r.Wait:Hide()
 	r.Title = W.Text(r, "label", "text")
 	r.Title:SetPoint("TOPLEFT", r.Item, "TOPRIGHT", 10, 0)
 	r.Title:SetJustifyH("LEFT")
@@ -367,15 +376,22 @@ local function row(i, pool)
 	return r
 end
 
--- A row's texts run up to its Search button while the Auction House is open, else to its edge.
-local function fill(r, item, count, title, why, open, price)
+-- A row's texts run up to its Search button while the Auction House is open, else to its edge. wait: every Search
+-- reads "Wait…", disabled (Materials.SearchWait); a search of the row's item dropped twice adds a line saying so.
+local function fill(r, item, count, title, why, open, price, wait)
 	r.psItem, r.psCount, r.Item.psItem = item, count, item
 	r.Item.Icon:SetTexture(ns.Compat.ItemIcon(item) or 134400)
 	r.Title:SetText(title)
 	r.Why:SetText(why)
+	if open and ns.Materials.SearchFailed(item) then
+		price = (price and price .. "\n" or "") .. L["Auction House busy, try again"]
+	end
 	r.Price:SetText(price or "")
 	r.Price:SetShown(price ~= nil)
 	r.Search:SetShown(open)
+	W.SetButtonText(r.Search, wait and L["Wait…"] or L["Search"])
+	r.Search:SetEnabled(not wait)
+	r.Wait:SetShown(open and wait or false)
 	local right = open and r.Search or r
 	local point = open and "LEFT" or "RIGHT"
 	r.Title:SetPoint("RIGHT", right, point, open and -8 or 0, 0)
@@ -409,6 +425,7 @@ function AU.Layout()
 	local M = ns.Materials
 	local open = M and M.AuctionFrame()
 	local canSearch = open and M.CanSearch()
+	local wait = canSearch and M.SearchWait()
 	local hint
 	if #list == 0 and #mats > 0 then
 		hint = L["Your profession guide buys these at the Auction House: what is still to get after your bags, bank and mail."]
@@ -437,7 +454,7 @@ function AU.Layout()
 		if price then cost, quoted = cost + price, quoted + 1 end
 		if not price or (info and info.short) then incomplete = incomplete + 1 end
 		fill(r, e.item, e.need, format(L["%d %s"], e.need, e.name), concat(parts, DOT), canSearch,
-			price and quoteText(price, info) or L["No cached price"])
+			price and quoteText(price, info) or L["No cached price"], wait)
 		y = y + r:GetHeight() + 6
 	end
 	F.Total:SetShown(#list > 0)
@@ -473,7 +490,7 @@ function AU.Layout()
 		local parts = { e.section }
 		if e.price then parts[#parts + 1] = Theme.Approx() .. " " .. ns.MoneyText(e.price) end
 		if e.have > 0 then parts[#parts + 1] = format(L["%s held"], e.have) end
-		fill(r, e.item, e.toBuy, format(L["%d %s"], e.toBuy, ns.Compat.GetItemName(e.item) or e.name), concat(parts, DOT), canSearch)
+		fill(r, e.item, e.toBuy, format(L["%d %s"], e.toBuy, ns.Compat.GetItemName(e.item) or e.name), concat(parts, DOT), canSearch, nil, wait)
 		y = y + r:GetHeight() + 6
 	end
 	for i = #mats + 1, #F.mrows do F.mrows[i]:Hide() end
@@ -649,5 +666,7 @@ local function relayout()
 	end)
 end
 for _, msg in ipairs({ "MATERIALS_CHANGED", "MATERIALS_COUNTS", "MATERIALS_PRICES", "STEP_CHANGED", "GUIDE_CHANGED" }) do ns.On(msg, relayout) end
+-- A search went out, was answered or dropped, or the throttle turned: the Search buttons follow at once.
+ns.On("MATERIALS_SEARCH", AU.Layout)
 
 ns.RegisterCommand("ah", function() AU.Show() end, L["Show the quest items to buy at the auction house"])

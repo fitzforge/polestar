@@ -13,7 +13,10 @@
 --   Materials.BuyRows() -> the running guide's materials to buy, for the shopping list at the Auction House
 --   Materials.AuctionFrame() -> the open Auction House frame, or nil
 --   Materials.CanSearch() -> whether the open Auction House supports a search
---   Materials.Search(item, count) -> true: opens a native or Auctionator search for the item and quantity
+--   Materials.Search(item, count) -> true: opens a native or Auctionator search for the item and quantity (one native
+--     search at a time: a click while one is out waits for it, the last click winning)
+--   Materials.SearchWait() -> true while a native search is out or waits, or the Auction House's throttle is not
+--     ready; Materials.SearchFailed(item) -> true when its search was dropped twice (MATERIALS_SEARCH on each change)
 --   Materials.ToAuctionator(title, list) -> true: Auctionator's shopping list of { { item, name, count } }
 --   Materials.Have(item) -> total, parts { bags, bank, mail, coming, alts = { { name, count } }, altsCounted }
 --   Materials.Stored(item) -> bank, mail, coming: this character's, out of the bags
@@ -644,11 +647,24 @@ end
 -- window (its buy view, its quantity event), and the controller's own actions are then blocked (#3700). There the
 -- search is only the game's browse query for the item's name: the window fills its list from its own event, and
 -- the player picks the result and the count.
+-- The server throttles the Auction House's queries (C_AuctionHouse.IsThrottledMessageSystemReady and the
+-- AUCTION_HOUSE_THROTTLED_* events, which name no query): a query sent too soon is queued, and one queued behind
+-- another is dropped. So one Polestar search is out at a time, sent only while the throttle is ready; a click
+-- meanwhile waits (the last one wins) and goes once the search is answered and the throttle ready again. A
+-- search dropped before it went out is sent again once; dropped again, its row says so (Materials.SearchFailed).
+-- One unanswered after SEARCH_TIMEOUT seconds is let go, so the Search buttons never stay locked. Only a click
+-- sends anything: nothing here queries on its own.
+Materials.SEARCH_TIMEOUT = 5
+
 local searching = {} -- item -> the count to fill in when its listings come
 local keyWait -- an item whose auction key the client is still loading
+local pending -- the search out: { item, count, resent, browse (gamepad), wire (went out), token }
+local waiting -- a click while one was out: { item, count, resent }
+local failed = {} -- item -> true: its search was dropped twice
+local token = 0
 
 local function shown(frame)
-	return frame and frame.IsShown and frame:IsShown()
+	return type(frame) == "table" and frame.IsShown and frame:IsShown()
 end
 
 function Materials.AuctionFrame()
@@ -673,6 +689,23 @@ function Materials.CanSearch()
 	return not not (nativeSearch() or (Materials.AuctionFrame() and auctionatorSearch()))
 end
 
+local function ready()
+	local AH = C_AuctionHouse
+	return not (AH and AH.IsThrottledMessageSystemReady) or AH.IsThrottledMessageSystemReady() and true or false
+end
+
+function Materials.SearchWait()
+	return nativeSearch() and (pending ~= nil or waiting ~= nil or not ready()) or false
+end
+
+function Materials.SearchFailed(item)
+	return failed[item] == true
+end
+
+local function changed()
+	ns.Fire("MATERIALS_SEARCH")
+end
+
 local function openItem(item)
 	local AH = C_AuctionHouse
 	local key = AH.MakeItemKey(item)
@@ -689,15 +722,58 @@ local function openItem(item)
 			filters = {}, itemClassFilters = {} })
 		return
 	end
-	AuctionHouseFrame:SelectBrowseResult({ itemKey = key, minPrice = 0, totalQuantity = 0 })
+	-- The window asks for an item's listings when its buy view comes up. One already up only takes the new item and
+	-- waits on "Searching..." for listings nobody asked for: there it is asked as the view's refresh button does.
+	local F, ctx = AuctionHouseFrame, AuctionHouseSearchContext
+	local up = shown(info.isCommodity and F.CommoditiesBuyFrame or F.ItemBuyFrame)
+	F:SelectBrowseResult({ itemKey = key, minPrice = 0, totalQuantity = 0 })
+	if up and ctx and F.RefreshSearchResults then
+		F:RefreshSearchResults(info.isCommodity and ctx.BuyCommodities or ctx.BuyItems, key)
+	end
+end
+
+local send
+
+-- The click that waited goes once nothing of ours is out and the throttle is ready.
+local function pump()
+	if pending or not waiting or not ready() or not nativeSearch() then return end
+	local w = waiting
+	waiting = nil
+	send(w.item, w.count, w.resent)
+end
+
+-- Our search answered (or let go): the next one may go.
+local function settle()
+	pending = nil
+	pump()
+	changed()
+end
+
+function send(item, count, resent)
+	token = token + 1
+	local mine = token
+	failed[item] = nil
+	searching[item] = count
+	pending = { item = item, count = count, resent = resent, browse = ns.GamepadUI(), token = mine }
+	ns.After(Materials.SEARCH_TIMEOUT, function()
+		if not (pending and pending.token == mine) then return end
+		searching[item], keyWait = nil, nil
+		settle()
+	end)
+	openItem(item)
+	changed()
 end
 
 function Materials.Search(item, count)
 	if type(item) ~= "number" or not Materials.AuctionFrame() then return false end
 	count = max(1, count or 1)
 	if nativeSearch() then
-		searching[item] = count
-		openItem(item)
+		if pending or not ready() then
+			waiting = { item = item, count = count }
+			changed()
+		else
+			send(item, count)
+		end
 		return true
 	end
 	local search, name = auctionatorSearch(), Compat.GetItemName(item)
@@ -705,10 +781,16 @@ function Materials.Search(item, count)
 	return (pcall(search, CALLER, { { searchString = name, isExact = true, quantity = count } }))
 end
 
+-- The listings of our search's item came.
+local function answered(item)
+	if pending and not pending.browse and pending.item == item then settle() end
+end
+
 -- A stackable's listings (COMMODITY_SEARCH_RESULTS_UPDATED): priced per unit, cheapest first; then the count to buy
 -- of a search Polestar opened, through the window's own quantity event (its buy panel and its list both take it).
 ns.RegisterEvent("COMMODITY_SEARCH_RESULTS_UPDATED", function(_, item)
 	item = Compat.Readable(item)
+	answered(item)
 	local AH = C_AuctionHouse
 	if type(item) ~= "number" or not AH or not (searching[item] or Materials.Tracked()[item]) then return end
 	local rows = {}
@@ -732,6 +814,7 @@ end)
 -- Another item's listings (ITEM_SEARCH_RESULTS_UPDATED: a pattern, gear): each listing's buyout over its count.
 ns.RegisterEvent("ITEM_SEARCH_RESULTS_UPDATED", function(_, key)
 	local item = type(key) == "table" and Compat.Readable(key.itemID) or nil
+	answered(item)
 	local AH = C_AuctionHouse
 	if type(item) ~= "number" or not AH or not (searching[item] or Materials.Tracked()[item]) then return end
 	searching[item] = nil
@@ -745,10 +828,42 @@ ns.RegisterEvent("ITEM_SEARCH_RESULTS_UPDATED", function(_, key)
 	Materials.NoteSearch(item, rows)
 end)
 
+-- The gamepad's browse query answered.
+ns.RegisterEvent("AUCTION_HOUSE_BROWSE_RESULTS_UPDATED", function()
+	if pending and pending.browse then settle() end
+end)
+
 ns.RegisterEvent("ITEM_KEY_ITEM_INFO_RECEIVED", function(_, item)
 	if keyWait and Compat.Readable(item) == keyWait and nativeSearch() then openItem(keyWait) end
 end)
 
+-- The throttle. We send only while it is ready, so the message that goes out while ours is pending is ours, the
+-- answer after it too (an item with no listings may bring no results event), and a message dropped before ours
+-- went out was ours.
+ns.RegisterEvent("AUCTION_HOUSE_THROTTLED_MESSAGE_SENT", function()
+	if pending then pending.wire = true end
+	changed()
+end)
+ns.RegisterEvent("AUCTION_HOUSE_THROTTLED_MESSAGE_RESPONSE_RECEIVED", function()
+	if pending and pending.wire then settle() end
+end)
+ns.RegisterEvent("AUCTION_HOUSE_THROTTLED_MESSAGE_DROPPED", function()
+	if not pending or pending.wire then return end
+	local p = pending
+	pending, searching[p.item], keyWait = nil, nil, nil
+	if p.resent then
+		failed[p.item] = true
+	elseif not waiting then
+		waiting = { item = p.item, count = p.count, resent = true }
+	end
+	settle()
+end)
+ns.RegisterEvent("AUCTION_HOUSE_THROTTLED_SYSTEM_READY", function()
+	pump()
+	changed()
+end)
+
 ns.RegisterEvent("AUCTION_HOUSE_CLOSED", function()
-	searching, keyWait = {}, nil
+	searching, keyWait, pending, waiting, failed = {}, nil, nil, nil, {}
+	changed()
 end)
