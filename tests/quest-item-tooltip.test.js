@@ -103,7 +103,8 @@ test('quest tooltips name the quest with its level, difficulty colour and state'
 
 // qol.questTooltipsQuestie: Questie's GetTooltip leaves out the quests Polestar
 // names on that mob or item, puts its entries back, and stays as it was
-// with the setting off, in a group, or when Polestar's side fails.
+// with the setting off, in a group (but for a quest giver's lines), or when
+// Polestar's side fails.
 test('Questie leaves out its lines for the quests Polestar names', () => {
 	const fixture = path.join(__dirname, 'fixtures', 'questdb', 'expected', 'Quests.lua');
 	const out = runAddon({
@@ -163,7 +164,15 @@ test('Questie leaves out its lines for the quests Polestar names', () => {
 		emit(#questie.GetTooltip("i_902"))
 		s.group = true
 		emit(questie.GetTooltip("m_55"))
+		-- A quest giver's line (Questie's starter entry, with a name) carries no party progress: it leaves in a group too.
+		Polestar.Set("qol.questTooltipsNpc", true)
+		Q.TurnInsAt = function() return nil end
+		Q.AvailableFrom = function(id) if id == 77 then return { 9001 } end end
+		questie.lookupByKey.m_77 = { ["9001 Tarrel 77"] = { questId = 9001, name = "Tarrel", starterId = 77, type = "NPC" },
+			["9002 Tarrel 77"] = { questId = 9002, name = "Tarrel", starterId = 77, type = "NPC" } }
+		emit({ questie.GetTooltip("m_77"), count("m_77") })
 		s.group = false
+		emit(questie.GetTooltip("m_77"))
 		emit({ #questie.GetTooltip("m_66"), errors })
 		questie.fail = true
 		emit({ pcall(questie.GetTooltip, "m_55") == false, count("m_55") })
@@ -175,6 +184,6 @@ test('Questie leaves out its lines for the quests Polestar names', () => {
 		emit(questie.GetTooltip("m_55"))
 	` }).emitted;
 	assert.deepEqual(out, [
-		[9001, 9002], [9002], 2, 1, 0, [9001, 9002], [1, 1], [true, 2], [9001, 9002], [9001, 9002],
+		[9001, 9002], [9002], 2, 1, 0, [9001, 9002], [[9002], 2], [9002], [1, 1], [true, 2], [9001, 9002], [9001, 9002],
 	]);
 });
