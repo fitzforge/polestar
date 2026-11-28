@@ -1,11 +1,11 @@
 -- The green items an Enchanter can break now, for the Enchanting guides'
 -- "Disenchant green items until 20" step (Enchanting, Tailoring +
--- Enchanting): the bags' uncommon (green) or better weapons and armour that
+-- Enchanting): the bags' uncommon (green) weapons and armour that
 -- Disenchant takes, the step's ways (disenchant the greens you have, buy
 -- cheap ones at the Auction House, skip), and the cast the quest item button
 -- and the step key offer for the first of them (QoL/Buttons.lua).
 --
---   DisenchantBag.Scan() -> { entry, ... }   the bags' items, greens first, then by item level; read again
+--   DisenchantBag.Scan() -> { entry, ... }   the bags' greens, by item level; read again
 --       after a bag, gear, skill or item-cache change. entry = { bag, slot, item, link, name, icon, quality, level }
 --   DisenchantBag.Eligible(bag, slot, rank) -> entry | nil, why   one slot ("quality", "kind", "level", "quest",
 --       "skill", "upgrade", "better", "pending")
@@ -21,7 +21,8 @@
 --       step is a disenchanting step whose skill goal is open, its way is Disenchant greens you have, the character
 --       knows Disenchant and is not on a flight
 --
--- An item counts when it is in the bags (never worn: the worn slots are not read), uncommon or better (quality 2-4),
+-- An item counts when it is in the bags (never worn: the worn slots are not read), uncommon (green, quality 2: the
+-- step says greens, and a rare or epic broken by a click is a costly mistake),
 -- a weapon or armour (item class 2 or 4: the client's ItemDisenchantLoot covers only those), of item level 5 or more
 -- (the table's first band), not a quest's item and not bound to a quest (C_Container.GetContainerItemQuestInfo,
 -- bindType 4), within the character's Enchanting skill (SkillFor: Classic's per-item requirement, 1 to item level 20
@@ -51,7 +52,8 @@ DB.LIST = 3 -- the items the step names before "and N more"
 local function C() return ns.Compat end
 
 -- Classic's requirement: item level 20 and below at any skill, then 25 more for every 5 item levels (21-25: 25,
--- 56-60: 200, 61-65: 225), up to 300.
+-- 56-60: 200, 61-65: 225), up to 300. UNVERIFIED for Forever: its client table (ItemDisenchantLoot) leaves the skill
+-- to the server; an in-game check is a green above the skill refused with "requires Enchanting N".
 function DB.SkillFor(level)
 	if type(level) ~= "number" or level <= 20 then return 1 end
 	return min(300, 25 * (floor((level - 21) / 5) + 1))
@@ -83,7 +85,7 @@ function DB.Eligible(bag, slot, rank)
 	if type(id) ~= "number" then return nil, "empty" end
 	local Cm = C()
 	local quality = info.quality or Cm.GetItemQuality(id)
-	if type(quality) ~= "number" or quality < 2 or quality > 4 then return nil, "quality" end
+	if quality ~= 2 then return nil, "quality" end
 	local class = Cm.ItemKind(id)
 	if class ~= 2 and class ~= 4 then return nil, "kind" end
 	local link = info.hyperlink
@@ -104,7 +106,6 @@ function DB.Eligible(bag, slot, rank)
 end
 
 local function before(a, b)
-	if a.quality ~= b.quality then return a.quality < b.quality end
 	if a.level ~= b.level then return a.level < b.level end
 	if a.bag ~= b.bag then return a.bag < b.bag end
 	return a.slot < b.slot

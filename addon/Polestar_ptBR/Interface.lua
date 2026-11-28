@@ -1772,6 +1772,7 @@ L["Targets the first name in the list that is close. Click a name to target that
 L["Dragging the Polestar mark in combat places the buttons after the fight."] = "Arrastar a marca do Polestar em combate posiciona os botões depois da luta."
 L["Press to equip"] = "Aperte para equipar"
 L["Press to equip it."] = "Aperte para equipar."
+-- L["Click to disenchant it."] = ""
 
 -- QoL/XP.lua
 L["Level %d"] = "Nível %d"
@@ -6189,6 +6190,14 @@ L["Near %s, %s, is picked clean for now"] = "Perto de %s, %s, está sem ervas po
 L["Near %s, %s, is hunted out for now"] = "Perto de %s, %s, está sem feras por enquanto"
 L["Near %s, %s, is mined out for now"] = "Perto de %s, %s, está sem minério por enquanto"
 L["Try near %s, %s, next"] = "Tente perto de %s, %s, em seguida"
+-- L["Disenchant greens you have"] = ""
+-- L["Buy cheap greens at the Auction House"] = ""
+-- L["%d in your bags"] = ""
+-- L["None in your bags"] = ""
+-- L["Your item button and step key disenchant the first one."] = ""
+-- L["Guide me leads the arrow to the nearest auctioneer."] = ""
+-- L["Click to skip the step."] = ""
+-- L["Next: your item button or step key"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "Perto de %s, %s"

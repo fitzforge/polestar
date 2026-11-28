@@ -1854,6 +1854,7 @@ L["Targets the first name in the list that is close. Click a name to target that
 L["Dragging the Polestar mark in combat places the buttons after the fight."] = "전투 중에 Polestar 표시를 끌면 전투가 끝난 뒤 버튼이 배치됩니다."
 L["Press to equip"] = "눌러서 착용"
 L["Press to equip it."] = "누르면 착용합니다."
+-- L["Click to disenchant it."] = ""
 
 -- QoL/XP.lua
 L["Level %d"] = "레벨 %d"
@@ -6271,6 +6272,14 @@ L["Near %s, %s, is picked clean for now"] = "%2$s, %1$s 근처: 당분간 약초
 L["Near %s, %s, is hunted out for now"] = "%2$s, %1$s 근처: 당분간 야수가 없습니다"
 L["Near %s, %s, is mined out for now"] = "%2$s, %1$s 근처: 당분간 광맥이 없습니다"
 L["Try near %s, %s, next"] = "다음 추천: %2$s, %1$s 근처"
+-- L["Disenchant greens you have"] = ""
+-- L["Buy cheap greens at the Auction House"] = ""
+-- L["%d in your bags"] = ""
+-- L["None in your bags"] = ""
+-- L["Your item button and step key disenchant the first one."] = ""
+-- L["Guide me leads the arrow to the nearest auctioneer."] = ""
+-- L["Click to skip the step."] = ""
+-- L["Next: your item button or step key"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "%2$s, %1$s 근처"

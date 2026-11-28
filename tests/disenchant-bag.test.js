@@ -14,13 +14,14 @@ const STEP_GOALS = `{
 	{ t = "task", text = "Buy cheap greens at the Auction House (level 5-15)", either = true, note = "Cheap low-level greens are usually worth it for the dust too." },
 	{ t = "task", text = "Skip: the bracer enchants next get you to 20", either = true } }`;
 
-// Items: three greens that count (a weapon of item level 8, gloves of 12, a blue cloak of 18 after them), and every
-// kind that does not.
+// Items: three greens that count (a weapon of item level 8, gloves of 12, a cloak of 18), and every kind that does
+// not (a blue among them: the step breaks greens only).
 const ITEMS = `
 local items = {
 	[101] = { name = "Bright Gloves", quality = 2, classID = 4, level = 12 },
 	[102] = { name = "Ironwood Club", quality = 2, classID = 2, level = 8 },
-	[103] = { name = "Azure Cloak", quality = 3, classID = 4, level = 18 },
+	[103] = { name = "Azure Cloak", quality = 2, classID = 4, level = 18 },
+	[112] = { name = "Sapphire Blade", quality = 3, classID = 2, level = 16 },
 	[104] = { name = "Questbound Ring", quality = 2, classID = 4, level = 10 },
 	[105] = { name = "Oath Bracers", quality = 2, classID = 4, level = 10, bind = 4 },
 	[106] = { name = "Worn Tunic", quality = 1, classID = 4, level = 10 },
@@ -52,27 +53,27 @@ ${ITEMS}
 for id, it in pairs(items) do q.items[id] = it end
 q.items[104].questItem = true
 q.addItem(0, 1, 101); q.addItem(0, 2, 102); q.addItem(0, 3, 103); q.addItem(0, 4, 104); q.addItem(0, 5, 105)
-q.addItem(0, 6, 106); q.addItem(0, 7, 107); q.addItem(0, 8, 108); q.addItem(0, 9, 109); q.addItem(0, 10, 110)
+q.addItem(0, 6, 106); q.addItem(0, 7, 107); q.addItem(0, 8, 108); q.addItem(0, 9, 109); q.addItem(0, 10, 110); q.addItem(0, 11, 112)
 q.bags[0].slots[9].bound = true
 local function attrs(b) return { type = b:GetAttribute("type") or false, macro = b:GetAttribute("macrotext") or false, item = b:GetAttribute("item") or false, shown = b:IsShown() } end
 local function bagsChanged() stub.fire("BAG_UPDATE_DELAYED"); stub.runTimers() end
 ${body}` }).emitted;
 }
 
-test('detection: the bags\' greens and better that Disenchant takes, greens first by item level; never a quest\'s, an upgrade or one above the skill', () => {
+test('detection: the bags\' greens that Disenchant takes, by item level (never a blue); never a quest\'s, an upgrade or one above the skill', () => {
 	const out = qol(`
 local list = {}
 for _, e in ipairs(DB.Scan()) do list[#list + 1] = { e.bag, e.slot, e.item, e.name, e.quality, e.level } end
 local why = {}
-for slot = 4, 10 do local e, reason = DB.Eligible(0, slot, 4); why[#why + 1] = reason or "ok" end
+for slot = 4, 11 do local e, reason = DB.Eligible(0, slot, 4); why[#why + 1] = reason or "ok" end
 emit({ list = list, why = why, skill = { DB.SkillFor(12), DB.SkillFor(21), DB.SkillFor(25), DB.SkillFor(26), DB.SkillFor(60), DB.SkillFor(99) } })`);
 	assert.deepEqual(out[0].list, [
 		[0, 2, 102, 'Ironwood Club', 2, 8],
 		[0, 1, 101, 'Bright Gloves', 2, 12],
-		[0, 3, 103, 'Azure Cloak', 3, 18],
+		[0, 3, 103, 'Azure Cloak', 2, 18],
 	]);
-	// A quest's item, bound to a quest, white, a trade good, an upgrade, soulbound and better, above the skill.
-	assert.deepEqual(out[0].why, ['quest', 'quest', 'quality', 'kind', 'upgrade', 'better', 'skill']);
+	// A quest's item, bound to a quest, white, a trade good, an upgrade, soulbound and better, above the skill, blue.
+	assert.deepEqual(out[0].why, ['quest', 'quest', 'quality', 'kind', 'upgrade', 'better', 'skill', 'quality']);
 	assert.deepEqual(out[0].skill, [1, 25, 25, 50, 200, 300]);
 });
 
@@ -166,7 +167,7 @@ emit({ none = attrs(B.item), way = DB.Way("test", #DB.Scan()) or false })`);
 const PROFESSION = `{ id = "test/enchanting", pack = "test", title = "Enchanting 1-300", minLevel = 5, maxLevel = 60, category = "Professions",
 	sections = { { skill = "Enchanting", skillLine = 333, from = 1, to = 75 } },
 	steps = {
-		{ title = "Disenchant green items until 20", section = 1, note = "Nearly every item gives a point below 20.", goals = ${STEP_GOALS} },
+		{ title = "Disenchant green items until 20 · Disenchant: Professions tab (K by default)", section = 1, note = "Nearly every item gives a point below 20.", goals = ${STEP_GOALS} },
 		{ title = "Craft 18 Enchant Bracer - Inferior Stamina until 20", section = 1, goals = { { t = "craft", spell = 7418, spellName = "Enchant Bracer - Minor Health", skillLine = 333,
 			untilSkill = 20, yellow = 20, grey = 25, reagents = { { item = 247786, itemName = "Mote of Magic", count = 1 } } } } },
 	} }`;
@@ -224,12 +225,15 @@ test('the window: three greens in the bags pick Disenchant greens you have, with
 GF.Layout(); stub.advance(1)
 local view = E.GetStepView(E.GetStepIndex())
 local m = E.KindModel("disenchant", view, "profession")
-emit({ count = m.count, more = m.more, current = m.current, covers = m.covers, rows = rows(), person = GF.parts.person:IsShown() })`);
+local head = GF.RegionFrame("disenchant").Goal
+emit({ count = m.count, more = m.more, current = m.current, covers = m.covers, rows = rows(), person = GF.parts.person:IsShown(), bar = head.psBar and head.psBar:IsShown() or false })`);
 	assert.deepEqual([out[0].count, out[0].more, out[0].current], [3, 0, 'disenchant']);
 	assert.deepEqual(out[0].covers, [1, 2, 3]);
 	assert.equal(out[0].person, false, 'the region stands for every goal of the step');
-	assert.equal(out[0].rows[0].sub, 'Pick one way:');
-	assert.match(out[0].rows[0].text, /^Raise Enchanting to 20  4\/20/);
+	// The step's action, not the skill again (the skill line above says it): the title's words, the count, no bar.
+	assert.match(out[0].rows[0].text, /^Disenchant green items until 20  4\/20/);
+	assert.equal(out[0].rows[0].sub, 'Disenchant: Professions tab (K by default)\nPick one way:');
+	assert.equal(out[0].bar, false);
 	assert.deepEqual(out[0].rows.slice(1), [
 		{ text: 'Disenchant greens you have', sub: '3 in your bags', on: true, button: false },
 		{ text: 'Ironwood Club', sub: 'Next: your item button or step key', on: false, button: false },

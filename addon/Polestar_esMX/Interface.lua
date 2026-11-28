@@ -1593,6 +1593,7 @@ L["Targets the first name in the list that is close. Click a name to target that
 L["Dragging the Polestar mark in combat places the buttons after the fight."] = "Si arrastras la marca de Polestar en combate, los botones se colocan al terminar la pelea."
 L["Press to equip"] = "Pulsa para equipar"
 L["Press to equip it."] = "Pulsa para equiparla."
+-- L["Click to disenchant it."] = ""
 
 -- QoL/Buy.lua
 L["Left %d %s (%s) for you to buy."] = "Quedan %d %s (%s) para que los compres tú."
@@ -6160,6 +6161,14 @@ L["Near %s, %s, is picked clean for now"] = "Cerca de %s, %s, se ha quedado sin 
 L["Near %s, %s, is hunted out for now"] = "Cerca de %s, %s, se ha quedado sin bestias por ahora"
 L["Near %s, %s, is mined out for now"] = "Cerca de %s, %s, se ha quedado sin mineral por ahora"
 L["Try near %s, %s, next"] = "Prueba cerca de %s, %s, después"
+-- L["Disenchant greens you have"] = ""
+-- L["Buy cheap greens at the Auction House"] = ""
+-- L["%d in your bags"] = ""
+-- L["None in your bags"] = ""
+-- L["Your item button and step key disenchant the first one."] = ""
+-- L["Guide me leads the arrow to the nearest auctioneer."] = ""
+-- L["Click to skip the step."] = ""
+-- L["Next: your item button or step key"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "Cerca de %s, %s"
