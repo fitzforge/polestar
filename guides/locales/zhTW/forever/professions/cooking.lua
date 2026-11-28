@@ -185,62 +185,46 @@ return {
 	-- {quest:6610} Clamlette Surprise
 	["{quest:6610} asks for level 35."] = "",
 
-	-- Step 41: Accept I Know A Guy...
-	-- {quest:6612} I Know A Guy...
-	["Accept {quest:6612}"] = "",
-
-	-- Step 42: Hand in I Know A Guy...
-	-- {quest:6612} I Know A Guy...
-	["Hand in {quest:6612}"] = "",
-
-	-- Step 43: Accept To Gadgetzan You Go!
-	-- {quest:6611} To Gadgetzan You Go!
-	["Accept {quest:6611}"] = "",
-
-	-- Step 44: Hand in To Gadgetzan You Go!
-	-- {quest:6611} To Gadgetzan You Go!
-	["Hand in {quest:6611}"] = "",
-
-	-- Step 45: Accept Clamlette Surprise
+	-- Step 41: Accept Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise
 	["Accept {quest:6610}"] = "",
 
-	-- Step 46: Hand in Clamlette Surprise
+	-- Step 42: Hand in Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise
 	["Hand in {quest:6610}"] = "",
 	-- {skill:185} Cooking
 	["It teaches Artisan {skill:185}."] = "",
 
-	-- Step 47: Buy Recipe: Spotted Yellowtail · Gikkix
+	-- Step 43: Buy Recipe: Spotted Yellowtail · Gikkix
 	-- {item:13939} Recipe: Spotted Yellowtail · {npc:8137} Gikkix
 	["Buy {item:13939} · {npc:8137}"] = "",
 
-	-- Step 48: Use Recipe: Spotted Yellowtail
+	-- Step 44: Use Recipe: Spotted Yellowtail
 	-- {item:13939} Recipe: Spotted Yellowtail
 	["Use {item:13939}"] = "",
 	-- {item:6887} Spotted Yellowtail
 	["It teaches {item:6887}."] = "",
 
-	-- Step 50: Craft 72 Spotted Yellowtail until 285
+	-- Step 46: Craft 72 Spotted Yellowtail until 285
 	-- {item:6887} Spotted Yellowtail
 	["Craft 72 {item:6887} until 285"] = "",
 	["About 72 crafts."] = "",
 
-	-- Step 51: Get 18 Raw Nightfin Snapper
+	-- Step 47: Get 18 Raw Nightfin Snapper
 	-- {item:13759} Raw Nightfin Snapper
 	["Get 18 {item:13759}"] = "",
 
-	-- Step 52: Buy Recipe: Nightfin Soup · Gikkix
+	-- Step 48: Buy Recipe: Nightfin Soup · Gikkix
 	-- {item:13945} Recipe: Nightfin Soup · {npc:8137} Gikkix
 	["Buy {item:13945} · {npc:8137}"] = "",
 
-	-- Step 53: Use Recipe: Nightfin Soup
+	-- Step 49: Use Recipe: Nightfin Soup
 	-- {item:13945} Recipe: Nightfin Soup
 	["Use {item:13945}"] = "",
 	-- {item:13931} Nightfin Soup
 	["It teaches {item:13931}."] = "",
 
-	-- Step 55: Craft 18 Nightfin Soups until 300
+	-- Step 51: Craft 18 Nightfin Soups until 300
 	-- plural, as words: Nightfin Soups = {item:13931} Nightfin Soup
 	["Craft 18 Nightfin Soups until 300"] = "",
 	["About 18 crafts."] = "",

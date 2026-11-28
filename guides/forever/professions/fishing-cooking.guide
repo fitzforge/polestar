@@ -571,26 +571,11 @@ step Fish 86 Raw Mithril Head Trout · Fishing: Professions tab (K by default)
   loop Alterac Mountains lvl 38 lap 722 yield 5.2 only Horde r 15 at 36.0,24.1 37.0,15.9 33.9,9.7
   loop Arathi Highlands lvl 40 lap 484 yield 6.0 only Horde r 15 at 32.9,81.1 29.8,83.2
 
-step Accept I Know A Guy...
-  only Alliance
-  zone Ironforge
-  tip Needs Cooking skill 225 and level 35; it sends you to Dirge Quikcleave in Gadgetzan.
-  skill Cooking 225
-  level 35
-  accept 6612                             -- Daryl Riknussun, Ironforge
-
-step Accept To Gadgetzan You Go!
-  only Horde
-  zone Orgrimmar
-  tip Needs Cooking skill 225 and level 35; it sends you to Dirge Quikcleave in Gadgetzan.
-  skill Cooking 225
-  level 35
-  accept 6611                             -- Zamja, Orgrimmar
-
 step Accept Clamlette Surprise
   zone Tanaris
-  turnin 6612 only Alliance
-  turnin 6611 only Horde
+  tip Needs Cooking skill 225 and level 35.
+  skill Cooking 225
+  level 35
   accept 6610
 
 step Hand in Clamlette Surprise
@@ -625,27 +610,11 @@ step Cook 69 Mithril Headed Trout until Cooking 250
   tip About 69 crafts.
   craft 20916 until 250
 
-step Nat Pagle, Angler Extreme · Fishing: Professions tab (K by default)
-  only Alliance
-  zone Ironforge
-  tip Artisan Fishing (cap 300) comes from Nat Pagle in Dustwallow Marsh. The fishing trainer in Ironforge sends you to him; the quest needs skill 225 and level 35.
-  skill Fishing 225
-  level 35
-  accept 6609                             -- Grimnur Stonebrand, Ironforge
-
-step Nat Pagle, Angler Extreme · Fishing: Professions tab (K by default)
-  only Horde
-  zone Orgrimmar
-  tip Artisan Fishing (cap 300) comes from Nat Pagle in Dustwallow Marsh. The fishing trainer in Orgrimmar sends you to him; the quest needs skill 225 and level 35.
-  skill Fishing 225
-  level 35
-  accept 6608                             -- Lumak, Orgrimmar
-
-step Nat Pagle
+step Nat Pagle · Fishing: Professions tab (K by default)
   zone Dustwallow Marsh
-  tip Nat Pagle fishes from the shore of a small island off the east coast, south of Theramore; swim over from the coast.
-  turnin 6609 only Alliance
-  turnin 6608 only Horde
+  tip Artisan Fishing (cap 300) comes from Nat Pagle's quest (skill 225, level 35). He fishes from a small island off the east coast, south of Theramore; swim over.
+  skill Fishing 225
+  level 35
   accept 6607
 
 step Sar'theris Striker

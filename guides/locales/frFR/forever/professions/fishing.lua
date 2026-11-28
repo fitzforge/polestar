@@ -54,7 +54,7 @@ return {
 	-- {skill:356} Fishing
 	["Fish in a capital or a nearby lake until 150 · {skill:356}: Professions tab (K by default)"] = "",
 	-- {item:6530} Nightcrawlers
-	["{item:6530} on the pole help when fish keep getting away."] = "",
+	["{item:6530} on the pole help when fish get away."] = "",
 
 	-- Step 11: Reach level 20
 	["Reach level 20"] = "",
@@ -89,76 +89,57 @@ return {
 	-- {npc:12919} Nat Pagle
 	["{npc:12919}'s quests need level 35."] = "",
 
-	-- Step 17: Accept I Got Nothin' Left! · Grimnur Stonebrand, Ironforge
-	-- {quest:6609} I Got Nothin' Left! · {npc:5161} Grimnur Stonebrand · {zone:1455} Ironforge
-	["Accept {quest:6609} · {npc:5161}, {zone:1455}"] = "",
-	-- {npc:12919} Nat Pagle
-	["The fishing trainer sends you to {npc:12919}, who teaches Artisan."] = "",
+	-- Step 17: Accept Nat Pagle, Angler Extreme · Nat Pagle, island off Dustwallow Marsh
+	-- {quest:6607} Nat Pagle, Angler Extreme · {npc:12919} Nat Pagle · {zone:1445} Dustwallow Marsh
+	["Accept {quest:6607} · {npc:12919}, island off {zone:1445}"] = "",
+	["His island lies off the east coast, south of Theramore. Four fish, each from its own water."] = "",
 
-	-- Step 18: Accept You Too Good. · Lumak, Orgrimmar
-	-- {quest:6608} You Too Good. · {npc:3332} Lumak · {zone:1454} Orgrimmar
-	["Accept {quest:6608} · {npc:3332}, {zone:1454}"] = "",
-
-	-- Step 19: Hand in I Got Nothin' Left! · Nat Pagle, island off Dustwallow Marsh
-	-- {quest:6609} I Got Nothin' Left! · {npc:12919} Nat Pagle · {zone:1445} Dustwallow Marsh
-	["Hand in {quest:6609} · {npc:12919}, island off {zone:1445}"] = "",
-	["His island lies off the east coast, south of Theramore."] = "",
-
-	-- Step 20: Hand in You Too Good. · Nat Pagle, island off Dustwallow Marsh
-	-- {quest:6608} You Too Good. · {npc:12919} Nat Pagle · {zone:1445} Dustwallow Marsh
-	["Hand in {quest:6608} · {npc:12919}, island off {zone:1445}"] = "",
-
-	-- Step 21: Accept Nat Pagle, Angler Extreme · Nat Pagle
-	-- {quest:6607} Nat Pagle, Angler Extreme · {npc:12919} Nat Pagle
-	["Accept {quest:6607} · {npc:12919}"] = "",
-	["Four fish, each from its own water; about one catch in five brings it up there."] = "",
-
-	-- Step 22: Catch a Sar'theris Striker · Desolace's northern coast, by the tower · Fishing: Professions tab (K by default)
+	-- Step 18: Catch a Sar'theris Striker · Desolace's northern coast, by the tower · Fishing: Professions tab (K by default)
 	-- {item:16968} Sar'theris Striker · {zone:1443} Desolace · {skill:356} Fishing
 	["Catch a {item:16968} · {zone:1443}'s northern coast, by the tower · {skill:356}: Professions tab (K by default)"] = "",
 	["It bites nowhere else."] = "",
 
-	-- Step 23: Catch a Sar'theris Striker · Desolace coast by Shadowprey Village · Fishing: Professions tab (K by default)
+	-- Step 19: Catch a Sar'theris Striker · Desolace coast by Shadowprey Village · Fishing: Professions tab (K by default)
 	-- {item:16968} Sar'theris Striker · {zone:1443} Desolace · {area:2408} Shadowprey Village · {skill:356} Fishing
 	["Catch a {item:16968} · {zone:1443} coast by {area:2408} · {skill:356}: Professions tab (K by default)"] = "",
 
-	-- Step 24: Buy 2 Bright Baubles
+	-- Step 20: Buy 2 Bright Baubles
 	-- {item:6532} Bright Baubles
 	["Buy 2 {item:6532}"] = "",
 	-- {zone:1444} Feralas
 	["Fish get away in {zone:1444} below skill 300; a lure adds 75 for ten minutes."] = "",
 
-	-- Step 25: Catch a Feralas Ahi · Verdantis River, west of the road bridge · Fishing: Professions tab (K by default)
+	-- Step 21: Catch a Feralas Ahi · Verdantis River, west of the road bridge · Fishing: Professions tab (K by default)
 	-- {item:16967} Feralas Ahi · {area:2521} Verdantis River · {skill:356} Fishing
 	["Catch a {item:16967} · {area:2521}, west of the road bridge · {skill:356}: Professions tab (K by default)"] = "",
 
-	-- Step 26: Catch a Savage Coast Blue Sailfin · Savage Coast, Stranglethorn Vale · Fishing: Professions tab (K by default)
+	-- Step 22: Catch a Savage Coast Blue Sailfin · Savage Coast, Stranglethorn Vale · Fishing: Professions tab (K by default)
 	-- {item:16969} Savage Coast Blue Sailfin · {area:301} Savage Coast · {zone:1434} Stranglethorn Vale · {skill:356} Fishing
 	["Catch a {item:16969} · {area:301}, {zone:1434} · {skill:356}: Professions tab (K by default)"] = "",
 	-- {item:8364} Mithril Head Trout
 	["Only {item:8364} and Catfish biting means another spot."] = "",
 
-	-- Step 28: Catch a Misty Reed Mahi Mahi · Misty Reed Strand, Swamp of Sorrows · Fishing: Professions tab (K by default)
+	-- Step 24: Catch a Misty Reed Mahi Mahi · Misty Reed Strand, Swamp of Sorrows · Fishing: Professions tab (K by default)
 	-- {item:16970} Misty Reed Mahi Mahi · {area:300} Misty Reed Strand · {zone:1435} Swamp of Sorrows · {skill:356} Fishing
 	["Catch a {item:16970} · {area:300}, {zone:1435} · {skill:356}: Professions tab (K by default)"] = "",
-	["The small islands keep you clear of the murlocs."] = "",
+	["The small islands stand clear of the murlocs."] = "",
 
-	-- Step 29: Hand in Nat Pagle, Angler Extreme
+	-- Step 25: Hand in Nat Pagle, Angler Extreme
 	-- {quest:6607} Nat Pagle, Angler Extreme
 	["Hand in {quest:6607}"] = "",
 
-	-- Step 30: Train Artisan Fishing
+	-- Step 26: Train Artisan Fishing
 	-- {skill:356} Fishing
 	["Train Artisan {skill:356}"] = "",
 	-- {npc:12919} Nat Pagle · {skill:356} Fishing
 	["{npc:12919} teaches it once his quest is done: needs {skill:356} skill 225 and level 35."] = "",
 
-	-- Step 31: Buy 16 Bright Baubles
+	-- Step 27: Buy 16 Bright Baubles
 	-- {item:6532} Bright Baubles
 	["Buy 16 {item:6532}"] = "",
 	["For the water that loses fish below 300: ten minutes each, about 16 to 300."] = "",
 
-	-- Step 32: Fish in the high-level waters until 300 · Fishing: Professions tab (K by default)
+	-- Step 28: Fish in the high-level waters until 300 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
 	["Fish in the high-level waters until 300 · {skill:356}: Professions tab (K by default)"] = "",
 	["Fish get away here without a lure."] = "",

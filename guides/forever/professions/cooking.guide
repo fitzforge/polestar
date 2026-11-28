@@ -292,22 +292,6 @@ step Reach level 35
   tip Clamlette Surprise asks for level 35.
   level 35
 
-step Accept I Know A Guy...
-  only Alliance
-  accept 6612
-
-step Hand in I Know A Guy...
-  only Alliance
-  turnin 6612
-
-step Accept To Gadgetzan You Go!
-  only Horde
-  accept 6611
-
-step Hand in To Gadgetzan You Go!
-  only Horde
-  turnin 6611
-
 step Accept Clamlette Surprise
   accept 6610
 

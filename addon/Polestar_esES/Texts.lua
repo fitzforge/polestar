@@ -9540,11 +9540,8 @@ t.guides["forever/professions/fishing"] = (function() return {
 t.guides["forever/professions/fishing-cooking"] = (function() return {
 		["Artisan {skill:185}"] = "{skill:185} de artesano",
 		["Artisan {skill:356}"] = "{skill:356} de artesano",
-		["Artisan {skill:356} (cap 300) comes from {npc:12919} in {zone:1445}. The fishing trainer in {zone:1454} sends you to him; the quest needs skill 225 and level 35."] = "{skill:356} de artesano (límite 300) se consigue con {npc:12919} en {zone:1445}. El instructor de pesca de {zone:1454} te envía con él; la misión requiere 225 de habilidad y nivel 35.",
-		["Artisan {skill:356} (cap 300) comes from {npc:12919} in {zone:1445}. The fishing trainer in {zone:1455} sends you to him; the quest needs skill 225 and level 35."] = "{skill:356} de artesano (límite 300) se consigue con {npc:12919} en {zone:1445}. El instructor de pesca de {zone:1455} te envía con él; la misión requiere 225 de habilidad y nivel 35.",
 		["Buy and read {item:16072} (Expert {skill:185})"] = "Compra y lee {item:16072} ({skill:185} de experto)",
 		["Buy and read {item:16083} (Expert {skill:356})"] = "Compra y lee {item:16083} ({skill:356} de experto)",
-		["{npc:12919} fishes from the shore of a small island off the east coast, south of Theramore; swim over from the coast."] = "{npc:12919} pesca desde la orilla de un islote frente a la costa este, al sur de Isla de Theramore; cruza a nado desde la costa.",
 } end)()
 t.guides["forever/professions/herbalism"] = (function() return {
 		["Learn {skill:182}"] = "Aprende {skill:182}",

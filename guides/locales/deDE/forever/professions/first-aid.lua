@@ -158,86 +158,70 @@ return {
 	-- {quest:6622} Triage
 	["{quest:6622} asks for level 35."] = "",
 
-	-- Step 32: Accept Alliance Trauma
-	-- {quest:6625} Alliance Trauma
-	["Accept {quest:6625}"] = "",
-
-	-- Step 33: Hand in Alliance Trauma
-	-- {quest:6625} Alliance Trauma
-	["Hand in {quest:6625}"] = "",
-
-	-- Step 34: Accept Triage
+	-- Step 32: Accept Triage
 	-- {quest:6624} Triage
 	["Accept {quest:6624}"] = "",
 
-	-- Step 35: Complete Triage
+	-- Step 33: Complete Triage
 	-- {quest:6624} Triage
 	["Complete {quest:6624}"] = "",
 	-- plural, as words: Triage Bandages = {item:16991} Triage Bandage
 	["Use his Triage Bandages, the worst wounds first: 15 saved completes it, and 6 deaths fail it."] = "",
 
-	-- Step 36: Hand in Triage
+	-- Step 34: Hand in Triage
 	-- {quest:6624} Triage
 	["Hand in {quest:6624}"] = "",
 	-- {skill:129} First Aid
 	["It teaches Artisan {skill:129}."] = "",
 
-	-- Step 37: Accept Horde Trauma
-	-- {quest:6623} Horde Trauma
-	["Accept {quest:6623}"] = "",
-
-	-- Step 38: Hand in Horde Trauma
-	-- {quest:6623} Horde Trauma
-	["Hand in {quest:6623}"] = "",
-
-	-- Step 39: Accept Triage
+	-- Step 35: Accept Triage
 	-- {quest:6622} Triage
 	["Accept {quest:6622}"] = "",
 
-	-- Step 40: Complete Triage
+	-- Step 36: Complete Triage
 	-- {quest:6622} Triage
 	["Complete {quest:6622}"] = "",
 
-	-- Step 41: Hand in Triage
+	-- Step 37: Hand in Triage
 	-- {quest:6622} Triage
 	["Hand in {quest:6622}"] = "",
 
-	-- Step 42: Use Manual: Mageweave Bandage
+	-- Step 38: Use Manual: Mageweave Bandage
 	["Taught at 210, before the part of the guide you started from."] = "",
 
-	-- Step 43: Craft 26 Mageweave Bandages until 240
+	-- Step 39: Craft 26 Mageweave Bandages until 240
 	-- plural, as words: Mageweave Bandages = {item:8544} Mageweave Bandage
 	["Craft 26 Mageweave Bandages until 240"] = "",
 	["About 26 crafts. The doctor teaches the next bandages at 240, 260 and 290: crafting beside him saves trips."] = "",
 
-	-- Step 44: Learn Heavy Mageweave Bandage
+	-- Step 40: Learn Heavy Mageweave Bandage
 	-- {spell:10841} Heavy Mageweave Bandage
 	["Learn {spell:10841}"] = "",
 
-	-- Step 45: Craft 30 Heavy Mageweave Bandages until 260
+	-- Step 41: Craft 30 Heavy Mageweave Bandages until 260
 	-- plural, as words: Heavy Mageweave Bandages = {item:8545} Heavy Mageweave Bandage
 	["Craft 30 Heavy Mageweave Bandages until 260"] = "",
 	["About 30 crafts."] = "",
 
-	-- Step 46: Get 71 Runecloths
+	-- Step 42: Get 71 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
 	["Get 71 Runecloths"] = "",
 	-- plural, as words: Runecloth Bandages = {item:14529} Runecloth Bandage · Heavy Runecloth Bandages = {item:14530} Heavy Runecloth Bandage
 	["For 47 Runecloth Bandages and 12 Heavy Runecloth Bandages."] = "",
 
-	-- Step 47: Learn Runecloth Bandage
+	-- Step 43: Learn Runecloth Bandage
 	-- {spell:18629} Runecloth Bandage
 	["Learn {spell:18629}"] = "",
 
-	-- Step 48: Craft 47 Runecloth Bandages until 290
+	-- Step 44: Craft 47 Runecloth Bandages until 290
 	-- plural, as words: Runecloth Bandages = {item:14529} Runecloth Bandage
 	["Craft 47 Runecloth Bandages until 290"] = "",
 
-	-- Step 49: Learn Heavy Runecloth Bandage
+	-- Step 45: Learn Heavy Runecloth Bandage
 	-- {spell:18630} Heavy Runecloth Bandage
 	["Learn {spell:18630}"] = "",
 
-	-- Step 50: Craft 12 Heavy Runecloth Bandages until 300
+	-- Step 46: Craft 12 Heavy Runecloth Bandages until 300
 	-- plural, as words: Heavy Runecloth Bandages = {item:14530} Heavy Runecloth Bandage
 	["Craft 12 Heavy Runecloth Bandages until 300"] = "",
 	["About 12 crafts."] = "",

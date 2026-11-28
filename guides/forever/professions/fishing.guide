@@ -126,28 +126,8 @@ step Reach level 35
   tip Nat Pagle's quests need level 35.
   level 35
 
-step Accept I Got Nothin' Left! · Grimnur Stonebrand, Ironforge
-  tip The fishing trainer sends you to Nat Pagle, who teaches Artisan.
-  only Alliance
-  accept 6609
-
-step Accept You Too Good. · Lumak, Orgrimmar
-  tip The fishing trainer sends you to Nat Pagle, who teaches Artisan.
-  only Horde
-  accept 6608
-
-step Hand in I Got Nothin' Left! · Nat Pagle, island off Dustwallow Marsh
-  tip His island lies off the east coast, south of Theramore.
-  only Alliance
-  turnin 6609
-
-step Hand in You Too Good. · Nat Pagle, island off Dustwallow Marsh
-  tip His island lies off the east coast, south of Theramore.
-  only Horde
-  turnin 6608
-
 step Accept Nat Pagle, Angler Extreme · Nat Pagle, island off Dustwallow Marsh
-  tip Four fish, each from its own water; about one catch in five brings it up there.
+  tip His island lies off the east coast, south of Theramore. Four fish, each from its own water.
   accept 6607
 
 step Catch a Sar'theris Striker · Desolace's northern coast, by the tower · Fishing: Professions tab (K by default)

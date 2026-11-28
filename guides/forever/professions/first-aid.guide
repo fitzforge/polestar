@@ -177,14 +177,6 @@ step Reach level 35
   tip Triage asks for level 35.
   level 35
 
-step Accept Alliance Trauma
-  only Alliance
-  accept 6625
-
-step Hand in Alliance Trauma
-  only Alliance
-  turnin 6625
-
 step Accept Triage
   only Alliance
   accept 6624
@@ -198,14 +190,6 @@ step Hand in Triage
   only Alliance
   tip It teaches Artisan First Aid.
   turnin 6624
-
-step Accept Horde Trauma
-  only Horde
-  accept 6623
-
-step Hand in Horde Trauma
-  only Horde
-  turnin 6623
 
 step Accept Triage
   only Horde

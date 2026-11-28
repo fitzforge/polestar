@@ -100,8 +100,8 @@ step Buy a Mining Pick
   tip A tool: it stays in your bags, and mining needs it.
   buy 2901 x1 nearest
 
-step Mine until Mining 50
-  tip This area gives the Rough Stone to Mining 50; the next one the rest.
+step Mine Chunk of Amber and Copper until Mining 50
+  tip This area gives part of what Rough Sharpening Stone needs; the next one the rest.
   area Teldrassil "Shadowglen" near lvl 3 count 29 lap 445 gain 23.3 items 2835,2770 only Alliance starter respawn 300 at 57.2,32.8 58.8,28.7 58.8,26.9 58.0,25.1 56.2,23.7 55.4,24.6 54.8,27.5 54.9,28.2 56.4,32.7 dots 57.1,31.9 56.5,31.8 56.4,30.5 57.2,30.0 57.6,29.7 56.3,29.7 57.7,29.3 56.6,29.2 57.2,28.9 56.1,28.9 56.9,28.7 55.7,28.7 58.2,28.5 55.5,28.1 57.9,27.8 56.8,27.7 55.4,27.6 57.4,27.4 55.6,27.3 58.2,27.2 57.8,26.5 55.9,26.4 57.4,26.2 57.7,25.8 57.1,25.6 56.8,25.4 56.4,25.3 55.7,25.3 56.3,24.6
   area Zephras Isle "Thendal Grove" lvl 1 count 29 lap 451 gain 23.3 items 2770,2835 only Skyborne live starter respawn 120 at 38.5,35.8 46.7,32.9 49.4,28.3 50.6,23.3 43.7,19.9 dots 38.9,35.3 40.0,32.2 46.6,32.1 45.9,30.4 45.9,30.4 44.1,29.7 42.8,29.5 45.4,29.3 45.6,29.2 43.1,29.2 44.5,29.0 48.9,28.1 47.7,26.7 47.7,26.7 48.9,26.1 48.9,26.1 47.8,26.0 47.8,26.0 44.1,25.8 44.2,25.6 44.6,25.1 44.6,25.0 50.1,23.7 44.6,23.7 44.6,23.7 49.5,23.6 49.5,23.5 43.9,20.7 43.9,20.6
   area Zephras Isle "Shen'dar Village" lvl 5 count 15 lap 304 gain 12.1 items 2770,2835 only Skyborne,Horde live starter respawn 120 at 43.5,50.1 44.6,49.8 46.9,41.3 45.9,35.0 43.8,34.7 40.0,40.6 40.6,48.4 40.7,49.0 dots 43.5,49.3 44.4,49.0 43.8,49.0 41.1,48.4 43.8,48.3 41.0,47.8 43.9,47.7 43.8,47.1 42.1,43.4 42.0,42.7 43.7,41.8 46.4,41.7 40.4,41.1 45.7,35.7 43.8,35.5
@@ -168,8 +168,8 @@ step Mine until Mining 50
   area Westfall "Westfall Lighthouse" near lvl 10 count 1 lap 307 gain 1.1 items 2770,2835 only Alliance respawn 300 at 41.7,93.5 39.7,80.1 30.9,89.7 dots 41.1,92.5 31.7,89.4 39.2,85.1 39.4,81.3
   skill Mining 50
 
-step Mine until Mining 65
-  tip This area gives the Rough Stone to Mining 65; the next one the rest.
+step Mine Chunk of Amber and Copper until Mining 65
+  tip This area gives part of what Rough Sharpening Stone needs; the next one the rest.
   area Teldrassil "Dolanaar" near lvl 7 count 30 lap 450 gain 5.4 items 2770,2835 only Alliance respawn 300 at 55.3,53.3 55.3,51.3 53.9,47.9 51.9,47.6 45.6,51.1 45.5,52.4 dots 54.8,52.9 54.6,52.5 52.4,52.4 46.1,52.2 54.5,51.9 53.1,51.9 46.3,51.9 51.7,51.8 46.3,51.6 52.2,51.5 54.7,51.2 53.9,51.2 46.2,51.1 51.9,51.0 51.1,51.0 53.4,50.6 52.9,50.3 51.2,50.3 52.5,50.2 51.4,50.1 53.5,49.9 53.4,49.5 53.1,49.4 52.7,49.3 52.4,49.2 51.4,49.1 52.4,48.9 53.1,48.8 53.5,48.5 51.9,48.5
   area Teldrassil "Shadowglen" near lvl 3 count 29 lap 445 gain 5.2 items 2835,2770 only Alliance starter respawn 300 at 57.2,32.8 58.8,28.7 58.8,26.9 58.0,25.1 56.2,23.7 55.4,24.6 54.8,27.5 54.9,28.2 56.4,32.7 dots 57.1,31.9 56.5,31.8 56.4,30.5 57.2,30.0 57.6,29.7 56.3,29.7 57.7,29.3 56.6,29.2 57.2,28.9 56.1,28.9 56.9,28.7 55.7,28.7 58.2,28.5 55.5,28.1 57.9,27.8 56.8,27.7 55.4,27.6 57.4,27.4 55.6,27.3 58.2,27.2 57.8,26.5 55.9,26.4 57.4,26.2 57.7,25.8 57.1,25.6 56.8,25.4 56.4,25.3 55.7,25.3 56.3,24.6
   area Zephras Isle "Thendal Grove" lvl 1 count 29 lap 451 gain 5.2 items 2770,2835 only Skyborne live starter respawn 120 at 38.5,35.8 46.7,32.9 49.4,28.3 50.6,23.3 43.7,19.9 dots 38.9,35.3 40.0,32.2 46.6,32.1 45.9,30.4 45.9,30.4 44.1,29.7 42.8,29.5 45.4,29.3 45.6,29.2 43.1,29.2 44.5,29.0 48.9,28.1 47.7,26.7 47.7,26.7 48.9,26.1 48.9,26.1 47.8,26.0 47.8,26.0 44.1,25.8 44.2,25.6 44.6,25.1 44.6,25.0 50.1,23.7 44.6,23.7 44.6,23.7 49.5,23.6 49.5,23.5 43.9,20.7 43.9,20.6
@@ -247,8 +247,8 @@ step Learn Smelt Bronze
 step Learn Smelt Tin
   learn 3304
 
-step Mine until Mining 125
-  tip This area gives the Rough Stone to Mining 125; the next one the rest.
+step Mine Copper and Tin until Mining 125
+  tip This area gives part of what Rough Sharpening Stone needs; the next one the rest.
   area Westfall "Gold Coast Quarry" lvl 14 count 7 lap 397 gain 2.2 items 2770,2835 only Alliance respawn 362 at 28.6,56.0 39.4,41.7 37.3,28.5 34.5,14.3 28.6,40.4 28.4,52.1 dots 28.9,54.8 31.5,46.8 30.5,43.3 34.7,42.9 30.7,38.2 36.8,29.6 35.0,24.3 34.4,15.6 28.8,50.9 29.8,50.7 30.8,48.6 30.2,47.2 30.7,46.6 30.0,46.5 29.7,46.5 30.7,45.6 29.2,45.6 33.0,45.5 31.5,45.1 30.4,45.1 38.5,41.8 31.9,41.8 29.4,40.9 32.0,30.9 29.3,51.2 30.5,49.6 30.8,48.4 30.5,48.2 30.4,47.9 30.1,47.8 29.7,47.4 29.4,47.1 29.2,46.2 30.4,46.1 30.0,46.1 30.4,45.5 31.0,44.8 31.0,44.2
   area Westfall "Gold Coast Quarry" lvl 15 count 8 lap 418 gain 2.5 items 2770,2835 only Alliance respawn 362 at 28.7,56.0 39.4,41.9 36.6,19.7 34.5,14.3 27.4,31.9 dots 28.9,54.8 31.5,46.8 30.5,43.3 34.7,42.9 30.7,38.2 36.8,29.6 32.9,26.1 35.0,24.3 36.3,20.9 34.4,15.6 28.8,50.9 29.8,50.7 30.8,48.6 29.0,48.4 30.2,47.2 30.7,46.6 30.0,46.5 29.7,46.5 30.7,45.6 29.2,45.6 33.0,45.5 31.5,45.1 30.4,45.1 38.5,41.8 31.9,41.8 29.4,40.9 27.9,33.0 32.0,30.9 29.3,51.2 28.7,49.8 29.6,49.7 30.5,49.6 29.2,49.0 30.8,48.4 30.5,48.2 30.4,47.9 30.1,47.8 29.7,47.4 29.4,47.1 29.2,46.2
   area Loch Modan "Mo'grosh Stronghold" lvl 13 count 5 lap 426 gain 1.4 items 2770,2835 only Alliance respawn 375 at 66.8,78.5 70.0,78.3 80.8,75.0 85.3,57.0 78.2,31.2 61.4,67.7 63.0,75.7 dots 67.3,77.1 63.8,74.6 62.4,67.1 76.6,60.8 84.2,57.3 73.3,57.2 78.6,56.3 77.9,53.8 73.7,48.3 77.7,38.1 78.0,32.8 80.2,73.6 63.3,71.5 77.5,67.7 76.3,65.4 70.3,76.8 72.9,73.7 77.5,70.6 72.5,53.4 78.9,46.8
@@ -368,8 +368,8 @@ step Craft 84 Rough Grinding Stones until 75
 
 section Blacksmithing 75-84
 
-step Mine until Mining 155
-  tip This area gives the Coarse Stone to Mining 155; the next one the rest.
+step Mine Tin, Silver and Iron until Mining 155
+  tip This area gives part of what Coarse Grinding Stone needs; the next one the rest.
   area Duskwood "Brightwood Grove" lvl 24 count 6 lap 634 gain 2.9 items 2771,2772 only Alliance respawn 600 at 58.2,82.9 80.3,77.6 83.2,72.3 88.3,49.1 85.9,31.3 81.6,27.2 79.0,27.4 57.6,37.0 51.5,55.8 55.9,78.0 dots 57.7,46.8 79.5,40.5 77.3,38.8 58.6,37.7 82.9,35.9 85.2,32.5 78.7,29.0 81.2,28.7 85.9,49.1 86.7,47.3 87.2,49.1 85.9,47.0 58.9,81.6 71.2,77.3 56.7,76.8 80.0,76.0 82.7,70.8 81.8,62.9 57.9,61.3 84.1,58.3 59.9,56.2 52.6,55.5 85.5,54.0 82.7,53.0 67.4,51.5 84.9,50.9 68.2,47.7 68.7,40.7 57.7,46.8 79.5,40.5 77.3,38.8 58.6,37.7 82.9,35.9 85.2,32.5 78.7,29.0 81.2,28.7 58.9,81.6 71.2,77.3 56.7,76.8 80.0,76.0
   area Ashenvale "Felfire Hill" lvl 25 count 5 lap 777 gain 2.7 items 2771,2772 only Horde respawn 600 at 89.8,87.1 90.4,86.8 93.6,55.8 94.0,49.8 91.6,48.7 78.1,59.9 77.7,64.2 78.0,80.7 88.9,86.8 dots 79.1,63.3 79.1,63.3 89.6,86.4 90.1,86.1 88.7,86.1 83.0,80.0 83.9,78.9 84.2,76.3 78.4,80.2 82.8,80.1 88.9,79.2 85.0,78.9 81.5,77.8 83.1,77.3 84.8,76.6 90.3,76.4 85.4,74.3 79.7,70.9 88.5,69.5 85.3,68.9 86.5,68.2 80.0,67.1 91.2,66.5 78.5,62.4 78.4,60.5 93.7,50.5 81.1,73.3 85.1,71.4 79.8,70.4 86.8,69.2 90.9,68.4 82.2,64.8 78.1,64.7 93.3,56.4 91.4,49.4 79.1,63.3 89.6,86.4 90.1,86.1 88.7,86.1 78.4,80.2
   area Duskwood "Brightwood Grove" lvl 18 count 3 lap 613 gain 1.6 items 2772,2838 only Alliance respawn 600 at 58.3,83.0 71.1,79.0 87.8,47.3 86.1,31.5 57.6,36.9 51.5,55.9 56.0,78.1 dots 57.7,46.8 79.5,40.5 58.6,37.7 82.9,35.9 85.2,32.5 86.7,47.3 85.9,47.0 58.9,81.6 71.2,77.3 56.7,76.8 52.6,55.5 68.7,40.7 57.7,46.8 79.5,40.5 58.6,37.7 82.9,35.9 85.2,32.5 58.9,81.6 71.2,77.3 56.7,76.8 52.6,55.5 86.7,47.3 85.9,47.0 68.7,40.7
@@ -428,15 +428,15 @@ step Learn Smelt Gold
 step Learn Coarse Grinding Stone
   learn 3326 npc 5511,10276,252479,1383,4596,2998,276067
 
-step Craft 60 Coarse Grinding Stones until 84
-  tip About 60 crafts. Keep all 60: the bracers at 95 and 115 and the gauntlets at 125 use them.
-  craft 3326 until 84
+step Craft 60 Coarse Grinding Stones · keep them for the bracers and gauntlets
+  tip They take Blacksmithing to about 84.
+  craft 3326 x60
 
 section Blacksmithing 84-100
 
-step Mine and smelt 91 Bronze Bar
+step Mine 46 Copper Ore and 46 Tin Ore
   tip For 11 Rough Bronze Leggings and 5 Patterned Bronze Bracers.
-  collect 2841 x91 gather Mining 65
+  collect 2770 x46 gather Mining 65
   area Zephras Isle "Thendal Grove" lvl 3 count 58 lap 665 yield 114.0 items 2770,2835 only Skyborne live starter respawn 120 at 38.8,36.1 46.4,30.6 45.1,23.3 36.4,22.1 35.2,22.2 34.9,22.9 34.5,33.8 37.5,36.1 dots 38.9,35.3 37.7,35.3 36.6,34.3 36.6,34.2 34.9,33.3 34.9,33.3 40.0,32.2 39.3,31.6 37.3,30.6 37.3,30.5 45.9,30.4 45.9,30.4 36.4,30.4 36.4,30.4 38.3,30.2 44.1,29.7 42.8,29.5 45.4,29.3 38.9,29.3 37.0,29.3 37.0,29.3 45.6,29.2 43.1,29.2 38.3,29.2 44.5,29.0 39.1,28.5 40.2,28.0 40.2,28.0 40.9,27.8 40.8,27.8 40.6,27.8 40.6,27.8 38.3,27.8 40.7,27.5 40.7,27.4 38.5,27.2 39.5,26.7 37.2,26.5 38.1,26.1 38.1,26.1
   area Teldrassil "Dolanaar" near lvl 7 count 30 lap 450 yield 51.0 items 2770,2835 only Alliance respawn 300 at 55.3,53.3 55.3,51.3 53.9,47.9 51.9,47.6 45.6,51.1 45.5,52.4 dots 54.8,52.9 54.6,52.5 52.4,52.4 46.1,52.2 54.5,51.9 53.1,51.9 46.3,51.9 51.7,51.8 46.3,51.6 52.2,51.5 54.7,51.2 53.9,51.2 46.2,51.1 51.9,51.0 51.1,51.0 53.4,50.6 52.9,50.3 51.2,50.3 52.5,50.2 51.4,50.1 53.5,49.9 53.4,49.5 53.1,49.4 52.7,49.3 52.4,49.2 51.4,49.1 52.4,48.9 53.1,48.8 53.5,48.5 51.9,48.5
   area Dun Morogh "Coldridge Valley" lvl 3 count 16 lap 446 yield 31.2 items 2770,2835 only Alliance starter respawn 246 at 28.8,83.9 30.8,82.9 32.2,58.1 24.8,56.1 21.4,79.6 dots 28.7,83.0 30.5,82.1 28.1,80.8 29.8,80.7 27.9,80.5 27.2,80.2 29.6,80.0 26.4,79.7 26.9,79.5 22.0,79.3 30.3,79.2 29.6,75.7 26.4,67.8 26.7,66.0 27.1,63.9 32.0,59.0 28.6,58.9 24.9,57.0
@@ -447,6 +447,39 @@ step Mine and smelt 91 Bronze Bar
   area Mulgore "The Venture Co. Mine" lvl 9 count 10 lap 500 yield 19.8 items 2770,2835 only Horde respawn 277 at 61.3,52.5 66.3,44.0 67.7,38.9 60.8,28.3 58.0,30.6 56.9,34.6 56.0,40.6 57.1,43.5 dots 61.3,51.6 61.6,50.4 59.4,45.9 57.6,43.0 56.6,40.4 56.9,38.6 57.4,35.1 60.9,32.5 59.4,31.4 58.3,31.4 61.7,30.8 60.1,30.0 60.8,29.2 63.5,44.9 64.9,44.8 62.3,44.2 65.8,43.5 59.9,42.9 62.7,42.4 64.3,42.1 61.7,41.8 63.4,41.5 65.5,41.2 62.3,41.0 61.0,40.2 63.3,40.1 62.6,39.9 61.1,39.9 64.3,38.9 65.7,38.9 67.1,38.9 62.8,38.7 62.4,38.7 62.8,37.5 65.3,37.5 60.9,37.4 62.0,36.7 63.1,35.4
   area Durotar "Valley of Trials" lvl 1 count 9 lap 386 yield 17.6 items 2770,2835 only Horde starter respawn 259 at 54.4,80.2 56.3,66.8 50.9,62.5 43.2,60.9 42.5,72.0 dots 43.0,71.6 45.6,70.7 46.0,69.8 44.6,69.6 45.5,67.2 46.1,65.9 43.5,61.6 54.0,79.6 52.1,75.1 54.4,75.0 53.4,73.3 55.7,66.9 50.5,63.1
   area Tirisfal Glades "Deathknell" lvl 1 count 7 lap 287 yield 13.8 items 2770,2835 only Horde starter respawn 244 at 30.0,73.9 35.8,71.3 40.7,62.2 39.0,52.6 37.9,51.9 33.6,51.8 32.1,54.8 28.7,63.4 dots 30.3,73.0 31.3,72.2 35.4,70.5 33.4,69.7 29.3,63.8 32.2,55.8 40.1,62.5 38.6,53.4 37.6,52.8 33.5,52.8
+  collect 2771 x46 anywhere gather Mining 65
+
+step Learn Smelt Tin
+  when !knows 3304
+  tip Taught at Mining 65, before the part of the guide you started from.
+  learn 3304
+
+step Learn Smelt Bronze
+  when !knows 2659
+  tip Taught at Mining 65, before the part of the guide you started from.
+  learn 2659
+
+step Go to a forge
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 46 Copper Bars · Professions tab (K by default)
+  craft 2657 x46
+
+step Smelt 46 Tin Bars · Professions tab (K by default)
+  craft 3304 x46
+
+step Smelt 46 Bronze Bars · Professions tab (K by default)
+  craft 2659 x46
 
 step Learn Rough Bronze Leggings
   learn 2668 npc 5511,10276,252479,1383,4596,2998,276067
@@ -536,8 +569,8 @@ step Craft 5 Patterned Bronze Bracers until 100
 
 section Blacksmithing 100-115
 
-step Mine until Mining 175
-  tip This area gives the Heavy Stone to Mining 175; the next one the rest.
+step Mine Tin, Silver and Iron until Mining 175
+  tip This area gives part of what Heavy Grinding Stone needs; the next one the rest.
   area Duskwood "Brightwood Grove" lvl 30 count 11 lap 886 gain 4.0 items 2772,2771 only Alliance respawn 600 at 62.9,86.0 74.4,81.8 80.7,77.3 83.6,71.8 88.3,48.7 86.0,31.3 81.8,27.3 56.4,30.2 45.5,60.4 49.0,80.5 dots 62.2,83.0 63.0,79.2 67.5,71.9 64.5,53.4 64.0,52.5 57.7,46.8 59.4,42.8 79.5,40.5 59.8,40.0 77.3,38.8 58.6,37.7 82.9,35.9 85.2,32.5 57.1,31.5 78.7,29.0 81.2,28.7 85.9,49.1 86.7,47.3 87.2,49.1 85.9,47.0 73.6,79.7 72.4,75.5 74.1,80.2 74.4,78.9 72.0,75.8 63.3,84.4 61.7,82.4 63.4,81.9 58.9,81.6 62.2,79.9 49.9,79.5 62.1,78.9 71.2,77.3 56.7,76.8 80.0,76.0 51.0,71.2 82.7,70.8 50.6,63.2 81.8,62.9 57.9,61.3
   area Thousand Needles "Highperch" lvl 28 count 4 lap 620 gain 2.2 items 2772,2838 only Horde respawn 600 at 18.2,43.1 21.4,38.1 21.8,33.4 14.7,24.5 12.4,24.3 9.8,30.2 8.9,35.1 10.0,42.0 dots 10.4,41.2 16.6,40.9 15.2,40.3 10.6,38.3 11.8,38.2 20.7,37.8 13.3,36.9 10.3,36.3 18.0,36.0 13.0,34.8 14.7,34.4 21.1,33.5 12.1,33.1 10.1,32.8 15.6,31.1 10.4,30.8 12.6,25.3 18.0,32.8 14.6,25.5 17.8,42.3 10.4,41.2 10.4,41.2 16.6,40.9 16.6,40.9 15.2,40.3 15.2,40.3 10.8,40.0 14.0,39.8 10.6,38.3 10.6,38.3 11.8,38.2 11.8,38.2 20.7,37.8 20.7,37.8 13.3,36.9 13.3,36.9 11.8,36.8 10.3,36.3 10.3,36.3 18.0,36.0
   area Hillsbrad Foothills "Darrow Hill" near lvl 31 count 4 lap 621 gain 2.0 items 2772,2838 only Alliance respawn 600 at 43.3,36.0 45.2,35.0 51.8,29.4 49.8,26.0 45.0,23.2 36.7,25.6 35.3,28.3 dots 42.7,33.6 46.3,31.6 43.9,31.5 41.8,31.2 45.2,30.7 44.5,28.1 43.1,27.7 44.4,27.6 45.4,27.0 43.1,26.1 43.4,34.6 44.8,33.7 40.1,31.3 50.9,29.4 36.2,28.4 48.9,26.5 39.5,26.5 37.6,26.1 45.9,25.9 43.4,34.6 44.8,33.7 42.7,33.6 42.7,33.6 42.5,32.4 46.3,31.6 46.3,31.6 45.3,31.6 43.9,31.5 43.9,31.5 40.1,31.3 41.8,31.2 41.8,31.2 45.2,30.7 45.2,30.7 42.9,30.6 50.9,29.4 36.2,28.4 44.5,28.1 44.5,28.1 43.1,27.7
@@ -573,8 +606,8 @@ step Mine until Mining 175
   area Badlands "Valley of Fangs" lvl 40 count 7 lap 637 gain 4.4 items 2772,2838 only Alliance respawn 600 at 20.3,83.9 42.5,66.3 50.6,58.3 52.7,52.8 53.3,45.8 36.2,37.5 15.1,31.4 11.2,33.9 8.0,66.0 dots 15.5,35.5 14.9,34.6 16.5,34.4 25.3,78.2 18.5,74.8 22.6,73.3 24.8,71.6 18.0,70.3 26.7,66.8 41.4,65.5 20.1,64.5 20.2,61.4 23.7,61.3 28.7,60.6 42.5,59.1 12.9,58.9 49.4,58.2 45.9,54.6 15.0,54.5 35.6,54.1 30.8,53.1 34.3,51.9 40.7,51.4 44.4,49.4 14.8,48.6 37.6,47.7 52.1,46.3 32.3,44.1 15.5,35.5 15.5,35.5 14.9,34.6 14.9,34.6 16.5,34.4 16.5,34.4 20.8,82.2 25.3,78.2 25.3,78.2 18.5,74.8 18.5,74.8 22.6,73.3
   skill Mining 175
 
-step Mine until Mining 200
-  tip This area gives the Heavy Stone to Mining 200; the next one the rest.
+step Mine Iron, Gold and Mithril until Mining 200
+  tip This area gives part of what Heavy Grinding Stone needs; the next one the rest.
   area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 632 gain 3.8 items 3858,7912 respawn 600 at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9 dots 51.6,41.7 55.1,40.6 52.7,36.8 42.8,34.7 37.9,32.5 49.4,31.9 51.6,50.8 53.9,46.8 51.1,42.0 45.9,39.1 40.2,30.7 45.5,28.5 53.6,50.6 53.1,49.2 54.7,49.1 53.9,48.6 51.2,48.5 51.2,47.3 52.5,47.2 54.1,46.5 52.9,46.5 52.2,46.1 54.2,45.9 51.2,45.8 50.5,45.5 54.0,45.3 52.8,45.0 51.3,43.9 50.0,43.8 50.2,43.4 48.7,34.3 48.3,34.3 47.5,34.3 47.1,33.8 47.5,33.0 48.5,32.8 48.0,32.7 48.0,32.1 47.3,32.1 51.6,41.7
   area Stonetalon Mountains "The Charred Vale" lvl 25 count 3 lap 617 gain 2.8 items 3858,7912 respawn 600 at 36.7,77.0 38.4,69.4 38.6,65.0 35.5,45.9 26.5,62.8 25.3,71.1 28.6,74.4 31.7,76.0 33.7,76.6 dots 36.4,76.2 33.6,75.7 29.0,73.7 25.9,70.8 37.8,69.2 26.8,67.0 34.9,66.7 29.8,66.3 38.0,65.2 27.1,63.2 35.9,61.4 30.1,59.8 32.6,58.9 35.4,46.8 31.8,75.1 35.3,75.1 27.5,71.4 37.5,69.9 28.6,62.2 36.4,76.2 33.6,75.7 31.8,75.1 35.3,75.1 29.0,73.7 27.5,71.4 25.9,70.8 37.5,69.9 37.8,69.2 26.8,67.0 34.9,66.7 29.8,66.3 38.0,65.2 27.1,63.2 28.6,62.2 35.9,61.4 30.1,59.8 32.6,58.9 35.4,46.8
   area Alterac Mountains "The Uplands" lvl 34 count 5 lap 623 gain 2.8 items 3858,7912 only Alliance respawn 600 at 26.1,51.8 52.0,52.3 54.1,52.0 55.4,50.4 59.6,23.2 50.7,16.8 44.1,13.6 dots 51.6,41.7 55.1,40.6 52.7,36.8 42.8,34.7 37.9,32.5 49.4,31.9 27.1,51.1 51.6,50.8 51.1,42.0 45.9,39.1 40.2,30.7 45.5,28.5 50.6,27.0 41.9,24.8 58.7,24.1 50.5,18.4 44.4,15.2 53.6,50.6 54.7,49.1 53.9,48.6 50.0,43.8 50.2,43.4 51.6,41.7 55.1,40.6 52.7,36.8 42.8,34.7 37.9,32.5 49.4,31.9 27.1,51.1 51.6,50.8 53.6,50.6 54.7,49.1 53.9,48.6 50.0,43.8 50.2,43.4 51.1,42.0 45.9,39.1 40.2,30.7 45.5,28.5 50.6,27.0
@@ -596,8 +629,8 @@ step Mine until Mining 200
 step Train Artisan Mining
   train Mining Artisan
 
-step Mine until Mining 230
-  tip This area gives the Heavy Stone to Mining 230; the next one the rest.
+step Mine Iron, Gold and Mithril until Mining 230
+  tip This area gives part of what Heavy Grinding Stone needs; the next one the rest.
   area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 632 gain 2.1 items 3858,7912 respawn 600 at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9 dots 51.6,41.7 55.1,40.6 52.7,36.8 42.8,34.7 37.9,32.5 49.4,31.9 51.6,50.8 53.9,46.8 51.1,42.0 45.9,39.1 40.2,30.7 45.5,28.5 53.6,50.6 53.1,49.2 54.7,49.1 53.9,48.6 51.2,48.5 51.2,47.3 52.5,47.2 54.1,46.5 52.9,46.5 52.2,46.1 54.2,45.9 51.2,45.8 50.5,45.5 54.0,45.3 52.8,45.0 51.3,43.9 50.0,43.8 50.2,43.4 48.7,34.3 48.3,34.3 47.5,34.3 47.1,33.8 47.5,33.0 48.5,32.8 48.0,32.7 48.0,32.1 47.3,32.1 51.6,41.7
   area Badlands "Agmond's End" lvl 39 count 9 lap 913 gain 2.5 items 2772,2838 respawn 600 at 45.4,86.4 81.9,65.7 80.8,32.5 34.9,37.5 31.4,42.8 22.7,66.6 19.7,83.0 dots 45.4,84.6 20.8,82.2 42.2,82.0 42.1,78.8 42.3,77.9 32.0,76.5 36.7,75.5 22.6,73.3 71.7,67.2 26.7,66.8 23.9,66.4 80.7,65.6 41.4,65.5 28.7,60.6 42.5,59.1 49.4,58.2 45.9,54.6 35.6,54.1 30.8,53.1 34.3,51.9 40.7,51.4 44.4,49.4 37.6,47.7 52.1,46.3 32.3,44.1 79.8,33.4 43.5,74.1 31.7,72.6 64.0,68.8 61.2,64.0 63.0,56.3 51.5,52.9 51.0,77.6 45.1,76.5 56.9,75.8 61.7,73.6 64.6,72.0 63.5,63.6 72.8,61.0 68.7,51.1
   area Alterac Mountains "The Uplands" lvl 34 count 5 lap 623 gain 1.5 items 3858,7912 only Alliance respawn 600 at 26.1,51.8 52.0,52.3 54.1,52.0 55.4,50.4 59.6,23.2 50.7,16.8 44.1,13.6 dots 51.6,41.7 55.1,40.6 52.7,36.8 42.8,34.7 37.9,32.5 49.4,31.9 27.1,51.1 51.6,50.8 51.1,42.0 45.9,39.1 40.2,30.7 45.5,28.5 50.6,27.0 41.9,24.8 58.7,24.1 50.5,18.4 44.4,15.2 53.6,50.6 54.7,49.1 53.9,48.6 50.0,43.8 50.2,43.4 51.6,41.7 55.1,40.6 52.7,36.8 42.8,34.7 37.9,32.5 49.4,31.9 27.1,51.1 51.6,50.8 53.6,50.6 54.7,49.1 53.9,48.6 50.0,43.8 50.2,43.4 51.1,42.0 45.9,39.1 40.2,30.7 45.5,28.5 50.6,27.0
@@ -639,15 +672,15 @@ step Mine 90 Heavy Stone
 step Learn Heavy Grinding Stone
   learn 3337 npc 5511,10276,252479,1383,4596,2998,276067
 
-step Craft 30 Heavy Grinding Stones until 115
-  tip About 30 crafts. Keep all 30 for the Golden Scale Bracers at 185.
-  craft 3337 until 115
+step Craft 30 Heavy Grinding Stones · keep them for the bracers at 185
+  tip They take Blacksmithing to about 115.
+  craft 3337 x30
 
 section Blacksmithing 115-125
 
-step Mine and smelt 50 Bronze Bar
+step Mine 25 Copper Ore and 25 Tin Ore
   tip For 10 Patterned Bronze Bracers.
-  collect 2841 x50 gather Mining 65
+  collect 2770 x25 gather Mining 65
   area Zephras Isle "Thendal Grove" lvl 3 count 58 lap 665 yield 114.0 items 2770,2835 only Skyborne live starter respawn 120 at 38.8,36.1 46.4,30.6 45.1,23.3 36.4,22.1 35.2,22.2 34.9,22.9 34.5,33.8 37.5,36.1 dots 38.9,35.3 37.7,35.3 36.6,34.3 36.6,34.2 34.9,33.3 34.9,33.3 40.0,32.2 39.3,31.6 37.3,30.6 37.3,30.5 45.9,30.4 45.9,30.4 36.4,30.4 36.4,30.4 38.3,30.2 44.1,29.7 42.8,29.5 45.4,29.3 38.9,29.3 37.0,29.3 37.0,29.3 45.6,29.2 43.1,29.2 38.3,29.2 44.5,29.0 39.1,28.5 40.2,28.0 40.2,28.0 40.9,27.8 40.8,27.8 40.6,27.8 40.6,27.8 38.3,27.8 40.7,27.5 40.7,27.4 38.5,27.2 39.5,26.7 37.2,26.5 38.1,26.1 38.1,26.1
   area Teldrassil "Dolanaar" near lvl 7 count 30 lap 450 yield 51.0 items 2770,2835 only Alliance respawn 300 at 55.3,53.3 55.3,51.3 53.9,47.9 51.9,47.6 45.6,51.1 45.5,52.4 dots 54.8,52.9 54.6,52.5 52.4,52.4 46.1,52.2 54.5,51.9 53.1,51.9 46.3,51.9 51.7,51.8 46.3,51.6 52.2,51.5 54.7,51.2 53.9,51.2 46.2,51.1 51.9,51.0 51.1,51.0 53.4,50.6 52.9,50.3 51.2,50.3 52.5,50.2 51.4,50.1 53.5,49.9 53.4,49.5 53.1,49.4 52.7,49.3 52.4,49.2 51.4,49.1 52.4,48.9 53.1,48.8 53.5,48.5 51.9,48.5
   area Dun Morogh "Coldridge Valley" lvl 3 count 16 lap 446 yield 31.2 items 2770,2835 only Alliance starter respawn 246 at 28.8,83.9 30.8,82.9 32.2,58.1 24.8,56.1 21.4,79.6 dots 28.7,83.0 30.5,82.1 28.1,80.8 29.8,80.7 27.9,80.5 27.2,80.2 29.6,80.0 26.4,79.7 26.9,79.5 22.0,79.3 30.3,79.2 29.6,75.7 26.4,67.8 26.7,66.0 27.1,63.9 32.0,59.0 28.6,58.9 24.9,57.0
@@ -658,6 +691,44 @@ step Mine and smelt 50 Bronze Bar
   area Mulgore "The Venture Co. Mine" lvl 9 count 10 lap 500 yield 19.8 items 2770,2835 only Horde respawn 277 at 61.3,52.5 66.3,44.0 67.7,38.9 60.8,28.3 58.0,30.6 56.9,34.6 56.0,40.6 57.1,43.5 dots 61.3,51.6 61.6,50.4 59.4,45.9 57.6,43.0 56.6,40.4 56.9,38.6 57.4,35.1 60.9,32.5 59.4,31.4 58.3,31.4 61.7,30.8 60.1,30.0 60.8,29.2 63.5,44.9 64.9,44.8 62.3,44.2 65.8,43.5 59.9,42.9 62.7,42.4 64.3,42.1 61.7,41.8 63.4,41.5 65.5,41.2 62.3,41.0 61.0,40.2 63.3,40.1 62.6,39.9 61.1,39.9 64.3,38.9 65.7,38.9 67.1,38.9 62.8,38.7 62.4,38.7 62.8,37.5 65.3,37.5 60.9,37.4 62.0,36.7 63.1,35.4
   area Durotar "Valley of Trials" lvl 1 count 9 lap 386 yield 17.6 items 2770,2835 only Horde starter respawn 259 at 54.4,80.2 56.3,66.8 50.9,62.5 43.2,60.9 42.5,72.0 dots 43.0,71.6 45.6,70.7 46.0,69.8 44.6,69.6 45.5,67.2 46.1,65.9 43.5,61.6 54.0,79.6 52.1,75.1 54.4,75.0 53.4,73.3 55.7,66.9 50.5,63.1
   area Tirisfal Glades "Deathknell" lvl 1 count 7 lap 287 yield 13.8 items 2770,2835 only Horde starter respawn 244 at 30.0,73.9 35.8,71.3 40.7,62.2 39.0,52.6 37.9,51.9 33.6,51.8 32.1,54.8 28.7,63.4 dots 30.3,73.0 31.3,72.2 35.4,70.5 33.4,69.7 29.3,63.8 32.2,55.8 40.1,62.5 38.6,53.4 37.6,52.8 33.5,52.8
+  collect 2771 x25 anywhere gather Mining 65
+
+step Learn Smelt Tin
+  when !knows 3304
+  tip Taught at Mining 65, before the part of the guide you started from.
+  learn 3304
+
+step Learn Smelt Bronze
+  when !knows 2659
+  tip Taught at Mining 65, before the part of the guide you started from.
+  learn 2659
+
+step Go to a forge
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 25 Copper Bars · Professions tab (K by default)
+  craft 2657 x25
+
+step Smelt 25 Tin Bars · Professions tab (K by default)
+  craft 3304 x25
+
+step Smelt 25 Bronze Bars · Professions tab (K by default)
+  craft 2659 x25
+
+step Learn Patterned Bronze Bracers
+  when !knows 2672
+  tip Taught at 95, before the part of the guide you started from.
+  learn 2672 npc 5511,10276,252479,1383,4596,2998,276067
 
 step Go to an anvil
   goto 51.8,40.8 "Anvil" map 1411 nearest only Horde
@@ -701,9 +772,9 @@ step Craft 10 Patterned Bronze Bracers until 125
 
 section Blacksmithing 125-140
 
-step Mine and smelt 120 Bronze Bar
+step Mine 60 Copper Ore and 60 Tin Ore
   tip For 15 Silvered Bronze Gauntlets.
-  collect 2841 x120 gather Mining 65
+  collect 2770 x60 gather Mining 65
   area Zephras Isle "Thendal Grove" lvl 3 count 58 lap 665 yield 114.0 items 2770,2835 only Skyborne live starter respawn 120 at 38.8,36.1 46.4,30.6 45.1,23.3 36.4,22.1 35.2,22.2 34.9,22.9 34.5,33.8 37.5,36.1 dots 38.9,35.3 37.7,35.3 36.6,34.3 36.6,34.2 34.9,33.3 34.9,33.3 40.0,32.2 39.3,31.6 37.3,30.6 37.3,30.5 45.9,30.4 45.9,30.4 36.4,30.4 36.4,30.4 38.3,30.2 44.1,29.7 42.8,29.5 45.4,29.3 38.9,29.3 37.0,29.3 37.0,29.3 45.6,29.2 43.1,29.2 38.3,29.2 44.5,29.0 39.1,28.5 40.2,28.0 40.2,28.0 40.9,27.8 40.8,27.8 40.6,27.8 40.6,27.8 38.3,27.8 40.7,27.5 40.7,27.4 38.5,27.2 39.5,26.7 37.2,26.5 38.1,26.1 38.1,26.1
   area Teldrassil "Dolanaar" near lvl 7 count 30 lap 450 yield 51.0 items 2770,2835 only Alliance respawn 300 at 55.3,53.3 55.3,51.3 53.9,47.9 51.9,47.6 45.6,51.1 45.5,52.4 dots 54.8,52.9 54.6,52.5 52.4,52.4 46.1,52.2 54.5,51.9 53.1,51.9 46.3,51.9 51.7,51.8 46.3,51.6 52.2,51.5 54.7,51.2 53.9,51.2 46.2,51.1 51.9,51.0 51.1,51.0 53.4,50.6 52.9,50.3 51.2,50.3 52.5,50.2 51.4,50.1 53.5,49.9 53.4,49.5 53.1,49.4 52.7,49.3 52.4,49.2 51.4,49.1 52.4,48.9 53.1,48.8 53.5,48.5 51.9,48.5
   area Dun Morogh "Coldridge Valley" lvl 3 count 16 lap 446 yield 31.2 items 2770,2835 only Alliance starter respawn 246 at 28.8,83.9 30.8,82.9 32.2,58.1 24.8,56.1 21.4,79.6 dots 28.7,83.0 30.5,82.1 28.1,80.8 29.8,80.7 27.9,80.5 27.2,80.2 29.6,80.0 26.4,79.7 26.9,79.5 22.0,79.3 30.3,79.2 29.6,75.7 26.4,67.8 26.7,66.0 27.1,63.9 32.0,59.0 28.6,58.9 24.9,57.0
@@ -714,8 +785,41 @@ step Mine and smelt 120 Bronze Bar
   area Mulgore "The Venture Co. Mine" lvl 9 count 10 lap 500 yield 19.8 items 2770,2835 only Horde respawn 277 at 61.3,52.5 66.3,44.0 67.7,38.9 60.8,28.3 58.0,30.6 56.9,34.6 56.0,40.6 57.1,43.5 dots 61.3,51.6 61.6,50.4 59.4,45.9 57.6,43.0 56.6,40.4 56.9,38.6 57.4,35.1 60.9,32.5 59.4,31.4 58.3,31.4 61.7,30.8 60.1,30.0 60.8,29.2 63.5,44.9 64.9,44.8 62.3,44.2 65.8,43.5 59.9,42.9 62.7,42.4 64.3,42.1 61.7,41.8 63.4,41.5 65.5,41.2 62.3,41.0 61.0,40.2 63.3,40.1 62.6,39.9 61.1,39.9 64.3,38.9 65.7,38.9 67.1,38.9 62.8,38.7 62.4,38.7 62.8,37.5 65.3,37.5 60.9,37.4 62.0,36.7 63.1,35.4
   area Durotar "Valley of Trials" lvl 1 count 9 lap 386 yield 17.6 items 2770,2835 only Horde starter respawn 259 at 54.4,80.2 56.3,66.8 50.9,62.5 43.2,60.9 42.5,72.0 dots 43.0,71.6 45.6,70.7 46.0,69.8 44.6,69.6 45.5,67.2 46.1,65.9 43.5,61.6 54.0,79.6 52.1,75.1 54.4,75.0 53.4,73.3 55.7,66.9 50.5,63.1
   area Tirisfal Glades "Deathknell" lvl 1 count 7 lap 287 yield 13.8 items 2770,2835 only Horde starter respawn 244 at 30.0,73.9 35.8,71.3 40.7,62.2 39.0,52.6 37.9,51.9 33.6,51.8 32.1,54.8 28.7,63.4 dots 30.3,73.0 31.3,72.2 35.4,70.5 33.4,69.7 29.3,63.8 32.2,55.8 40.1,62.5 38.6,53.4 37.6,52.8 33.5,52.8
+  collect 2771 x60 anywhere gather Mining 65
 
-step Get 15 Silver Bar
+step Learn Smelt Tin
+  when !knows 3304
+  tip Taught at Mining 65, before the part of the guide you started from.
+  learn 3304
+
+step Learn Smelt Bronze
+  when !knows 2659
+  tip Taught at Mining 65, before the part of the guide you started from.
+  learn 2659
+
+step Go to a forge
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 60 Copper Bars · Professions tab (K by default)
+  craft 2657 x60
+
+step Smelt 60 Tin Bars · Professions tab (K by default)
+  craft 3304 x60
+
+step Smelt 60 Bronze Bars · Professions tab (K by default)
+  craft 2659 x60
+
+step Get 15 Silver Bars
   tip For 15 Silvered Bronze Gauntlets.
   auction 2842 x15
 
@@ -768,9 +872,9 @@ step Buy 40 Green Dye
   tip For 40 Green Iron Bracers.
   buy 2605 x40 nearest
 
-step Mine and smelt 240 Iron Bar
+step Mine 240 Iron Ore
   tip For 40 Green Iron Bracers.
-  collect 3575 x240 gather Mining 125
+  collect 2772 x240 gather Mining 125
   area Duskwood "Brightwood Grove" lvl 24 count 6 lap 634 yield 2.6 items 2771,2772 only Alliance respawn 600 at 58.2,82.9 80.3,77.6 83.2,72.3 88.3,49.1 85.9,31.3 81.6,27.2 79.0,27.4 57.6,37.0 51.5,55.8 55.9,78.0 dots 57.7,46.8 79.5,40.5 77.3,38.8 58.6,37.7 82.9,35.9 85.2,32.5 78.7,29.0 81.2,28.7 85.9,49.1 86.7,47.3 87.2,49.1 85.9,47.0 58.9,81.6 71.2,77.3 56.7,76.8 80.0,76.0 82.7,70.8 81.8,62.9 57.9,61.3 84.1,58.3 59.9,56.2 52.6,55.5 85.5,54.0 82.7,53.0 67.4,51.5 84.9,50.9 68.2,47.7 68.7,40.7 57.7,46.8 79.5,40.5 77.3,38.8 58.6,37.7 82.9,35.9 85.2,32.5 78.7,29.0 81.2,28.7 58.9,81.6 71.2,77.3 56.7,76.8 80.0,76.0
   area Ashenvale "Felfire Hill" lvl 25 count 5 lap 777 yield 2.4 items 2771,2772 only Horde respawn 600 at 89.8,87.1 90.4,86.8 93.6,55.8 94.0,49.8 91.6,48.7 78.1,59.9 77.7,64.2 78.0,80.7 88.9,86.8 dots 79.1,63.3 79.1,63.3 89.6,86.4 90.1,86.1 88.7,86.1 83.0,80.0 83.9,78.9 84.2,76.3 78.4,80.2 82.8,80.1 88.9,79.2 85.0,78.9 81.5,77.8 83.1,77.3 84.8,76.6 90.3,76.4 85.4,74.3 79.7,70.9 88.5,69.5 85.3,68.9 86.5,68.2 80.0,67.1 91.2,66.5 78.5,62.4 78.4,60.5 93.7,50.5 81.1,73.3 85.1,71.4 79.8,70.4 86.8,69.2 90.9,68.4 82.2,64.8 78.1,64.7 93.3,56.4 91.4,49.4 79.1,63.3 89.6,86.4 90.1,86.1 88.7,86.1 78.4,80.2
   area Duskwood "Brightwood Grove" lvl 18 count 3 lap 613 yield 1.6 items 2772,2838 only Alliance respawn 600 at 58.3,83.0 71.1,79.0 87.8,47.3 86.1,31.5 57.6,36.9 51.5,55.9 56.0,78.1 dots 57.7,46.8 79.5,40.5 58.6,37.7 82.9,35.9 85.2,32.5 86.7,47.3 85.9,47.0 58.9,81.6 71.2,77.3 56.7,76.8 52.6,55.5 68.7,40.7 57.7,46.8 79.5,40.5 58.6,37.7 82.9,35.9 85.2,32.5 58.9,81.6 71.2,77.3 56.7,76.8 52.6,55.5 86.7,47.3 85.9,47.0 68.7,40.7
@@ -793,9 +897,31 @@ step Mine and smelt 240 Iron Bar
   area Badlands "Apocryphan's Rest" lvl 35 count 1 lap 607 yield 1.4 items 2772,2838 respawn 600 at 18.8,76.6 23.4,74.7 21.2,65.1 14.6,46.8 9.9,54.1 dots 18.5,74.8 22.6,73.3 20.1,64.5 12.9,58.9 10.8,55.3 14.8,48.6 18.5,74.8 22.6,73.3 20.1,64.5 12.9,58.9 10.8,55.3 14.8,48.6
   area Badlands "Valley of Fangs" lvl 38 count 3 lap 614 yield 2.7 items 2772,2838 only Alliance respawn 600 at 41.5,67.3 50.5,58.9 53.2,45.7 31.3,43.1 29.6,53.1 dots 41.4,65.5 42.5,59.1 49.4,58.2 45.9,54.6 35.6,54.1 30.8,53.1 34.3,51.9 40.7,51.4 44.4,49.4 37.6,47.7 52.1,46.3 32.3,44.1 41.4,65.5 42.5,59.1 49.4,58.2 45.9,54.6 35.6,54.1 30.8,53.1 34.3,51.9 40.7,51.4 44.4,49.4 37.6,47.7 52.1,46.3 32.3,44.1
 
+step Learn Smelt Iron
+  when !knows 3307
+  tip Taught at Mining 125, before the part of the guide you started from.
+  learn 3307
+
+step Go to a forge
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 240 Iron Bars · Professions tab (K by default)
+  craft 3307 x240
+
 step Train Expert Blacksmithing
   tip Needs level 20.
-  train Blacksmithing Expert
+  train Blacksmithing Expert npc 4258 only Alliance
+  train Blacksmithing Expert npc 3355 only Horde
 
 step Learn Green Iron Bracers
   learn 3501 npc 4258,3355
@@ -868,9 +994,9 @@ step Learn Golden Scale Bracers
   tip For 185-195: taught here now, so no second trip.
   learn 7223 npc 4258,3355
 
-step Craft 8 Solid Grinding Stones until 180
-  tip About 8 crafts. Keep all 8 for the step at 210.
-  craft 9920 until 180
+step Craft 8 Solid Grinding Stones · keep them for 210
+  tip They take Blacksmithing to about 180.
+  craft 9920 x8
 
 step Craft 28 Solid Sharpening Stones until 185
   tip About 28 crafts. Green from 180: short of 185? A few more do it.
@@ -887,9 +1013,9 @@ step Learn Smelt Steel
   tip The bars next are smelted from what you mine.
   learn 3569
 
-step Mine and smelt 75 Steel Bar
+step Mine 75 Iron Ore
   tip For 15 Golden Scale Bracers.
-  collect 3859 x75 gather Mining 165
+  collect 2772 x75 gather Mining 165
   area Duskwood "Brightwood Grove" lvl 24 count 6 lap 634 yield 2.6 items 2771,2772 only Alliance respawn 600 at 58.2,82.9 80.3,77.6 83.2,72.3 88.3,49.1 85.9,31.3 81.6,27.2 79.0,27.4 57.6,37.0 51.5,55.8 55.9,78.0 dots 57.7,46.8 79.5,40.5 77.3,38.8 58.6,37.7 82.9,35.9 85.2,32.5 78.7,29.0 81.2,28.7 85.9,49.1 86.7,47.3 87.2,49.1 85.9,47.0 58.9,81.6 71.2,77.3 56.7,76.8 80.0,76.0 82.7,70.8 81.8,62.9 57.9,61.3 84.1,58.3 59.9,56.2 52.6,55.5 85.5,54.0 82.7,53.0 67.4,51.5 84.9,50.9 68.2,47.7 68.7,40.7 57.7,46.8 79.5,40.5 77.3,38.8 58.6,37.7 82.9,35.9 85.2,32.5 78.7,29.0 81.2,28.7 58.9,81.6 71.2,77.3 56.7,76.8 80.0,76.0
   area Ashenvale "Felfire Hill" lvl 25 count 5 lap 777 yield 2.4 items 2771,2772 only Horde respawn 600 at 89.8,87.1 90.4,86.8 93.6,55.8 94.0,49.8 91.6,48.7 78.1,59.9 77.7,64.2 78.0,80.7 88.9,86.8 dots 79.1,63.3 79.1,63.3 89.6,86.4 90.1,86.1 88.7,86.1 83.0,80.0 83.9,78.9 84.2,76.3 78.4,80.2 82.8,80.1 88.9,79.2 85.0,78.9 81.5,77.8 83.1,77.3 84.8,76.6 90.3,76.4 85.4,74.3 79.7,70.9 88.5,69.5 85.3,68.9 86.5,68.2 80.0,67.1 91.2,66.5 78.5,62.4 78.4,60.5 93.7,50.5 81.1,73.3 85.1,71.4 79.8,70.4 86.8,69.2 90.9,68.4 82.2,64.8 78.1,64.7 93.3,56.4 91.4,49.4 79.1,63.3 89.6,86.4 90.1,86.1 88.7,86.1 78.4,80.2
   area Duskwood "Brightwood Grove" lvl 18 count 3 lap 613 yield 1.6 items 2772,2838 only Alliance respawn 600 at 58.3,83.0 71.1,79.0 87.8,47.3 86.1,31.5 57.6,36.9 51.5,55.9 56.0,78.1 dots 57.7,46.8 79.5,40.5 58.6,37.7 82.9,35.9 85.2,32.5 86.7,47.3 85.9,47.0 58.9,81.6 71.2,77.3 56.7,76.8 52.6,55.5 68.7,40.7 57.7,46.8 79.5,40.5 58.6,37.7 82.9,35.9 85.2,32.5 58.9,81.6 71.2,77.3 56.7,76.8 52.6,55.5 86.7,47.3 85.9,47.0 68.7,40.7
@@ -911,6 +1037,40 @@ step Mine and smelt 75 Steel Bar
   area Badlands "Valley of Fangs" lvl 40 count 7 lap 636 yield 6.8 items 2772,2838 only Horde respawn 600 at 25.1,80.0 42.5,66.3 50.6,58.3 53.3,45.8 15.8,33.0 14.1,33.3 9.6,55.3 17.8,76.3 dots 15.5,35.5 14.9,34.6 16.5,34.4 25.3,78.2 18.5,74.8 22.6,73.3 24.8,71.6 18.0,70.3 26.7,66.8 41.4,65.5 20.1,64.5 20.2,61.4 23.7,61.3 28.7,60.6 42.5,59.1 12.9,58.9 49.4,58.2 10.8,55.3 45.9,54.6 15.0,54.5 35.6,54.1 30.8,53.1 34.3,51.9 40.7,51.4 44.4,49.4 14.8,48.6 37.6,47.7 52.1,46.3 32.3,44.1 15.5,35.5 14.9,34.6 16.5,34.4 25.3,78.2 18.5,74.8 22.6,73.3 24.8,71.6 18.0,70.3 26.7,66.8 41.4,65.5 20.1,64.5
   area Badlands "Apocryphan's Rest" lvl 35 count 1 lap 607 yield 1.4 items 2772,2838 respawn 600 at 18.8,76.6 23.4,74.7 21.2,65.1 14.6,46.8 9.9,54.1 dots 18.5,74.8 22.6,73.3 20.1,64.5 12.9,58.9 10.8,55.3 14.8,48.6 18.5,74.8 22.6,73.3 20.1,64.5 12.9,58.9 10.8,55.3 14.8,48.6
   area Badlands "Valley of Fangs" lvl 38 count 3 lap 614 yield 2.7 items 2772,2838 only Alliance respawn 600 at 41.5,67.3 50.5,58.9 53.2,45.7 31.3,43.1 29.6,53.1 dots 41.4,65.5 42.5,59.1 49.4,58.2 45.9,54.6 35.6,54.1 30.8,53.1 34.3,51.9 40.7,51.4 44.4,49.4 37.6,47.7 52.1,46.3 32.3,44.1 41.4,65.5 42.5,59.1 49.4,58.2 45.9,54.6 35.6,54.1 30.8,53.1 34.3,51.9 40.7,51.4 44.4,49.4 37.6,47.7 52.1,46.3 32.3,44.1
+
+step Learn Smelt Iron
+  when !knows 3307
+  tip Taught at Mining 125, before the part of the guide you started from.
+  learn 3307
+
+step Learn Smelt Steel
+  when !knows 3569
+  tip Taught at Mining 165, before the part of the guide you started from.
+  learn 3569
+
+step Go to a forge
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 75 Iron Bars · Professions tab (K by default)
+  craft 3307 x75
+
+step Smelt 75 Steel Bars · Professions tab (K by default)
+  craft 3569 x75
+
+step Learn Golden Scale Bracers
+  when !knows 7223
+  tip Taught at 175, before the part of the guide you started from.
+  learn 7223 npc 4258,3355
 
 step Go to an anvil
   goto 51.8,40.8 "Anvil" map 1411 nearest only Horde
@@ -949,7 +1109,7 @@ step Go to an anvil
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
 
 step Craft 15 Golden Scale Bracers until 195
-  tip About 15 crafts. Alliance smiths who want Armorsmithing later: keep 6.
+  tip About 15 crafts. The Alliance Armorsmithing quest asks for 6 of these.
   craft 7223 until 195
 
 section Blacksmithing 195-210
@@ -958,8 +1118,8 @@ step Learn Smelt Mithril
   tip The bars next are smelted from what you mine.
   learn 10097
 
-step Mine until Mining 245
-  tip This area gives the Mithril Ore to Mining 245; the next one the rest.
+step Mine Gold, Mithril, Dark Iron and Truesilver until Mining 245
+  tip This area gives part of what Mithril Plate Pants needs; the next one the rest.
   area Badlands "Camp Cagg" lvl 44 count 5 lap 623 gain 0.8 items 3858,7912 only Horde respawn 600 at 7.9,97.6 16.1,93.3 26.4,77.6 23.6,72.3 18.7,68.8 9.0,63.6 3.0,79.5 6.1,96.9 dots 8.3,95.9 6.7,95.4 10.1,92.9 15.2,92.1 8.5,90.6 6.5,90.2 7.6,89.8 10.2,89.6 9.5,88.0 15.1,85.8 20.8,82.2 4.0,80.4 6.1,77.3 7.6,73.3 15.0,92.1 16.2,88.1 15.1,81.7 11.5,77.9 9.1,65.4 8.3,95.9 8.3,95.9 6.7,95.4 6.7,95.4 7.6,93.8 10.1,92.9 10.1,92.9 15.2,92.1 15.2,92.1 15.0,92.1 15.0,92.1 7.4,91.7 8.5,90.6 8.5,90.6 8.9,90.2 6.5,90.2 6.5,90.2 7.6,89.8 7.6,89.8 10.2,89.6 10.2,89.6
   area Badlands "Camp Cagg" lvl 44 count 4 lap 622 gain 0.8 items 3858,7912 only Alliance respawn 600 at 7.9,97.6 16.2,93.2 26.4,77.5 23.6,72.2 18.7,68.8 7.2,71.6 3.0,79.4 6.0,96.9 dots 8.3,95.9 6.7,95.4 10.1,92.9 15.2,92.1 8.5,90.6 6.5,90.2 7.6,89.8 10.2,89.6 9.5,88.0 15.1,85.8 20.8,82.2 4.0,80.4 6.1,77.3 7.6,73.3 15.0,92.1 16.2,88.1 15.1,81.7 11.5,77.9 8.3,95.9 8.3,95.9 6.7,95.4 6.7,95.4 7.6,93.8 10.1,92.9 10.1,92.9 15.2,92.1 15.2,92.1 15.0,92.1 15.0,92.1 7.4,91.7 8.5,90.6 8.5,90.6 8.9,90.2 6.5,90.2 6.5,90.2 7.6,89.8 7.6,89.8 10.2,89.6 10.2,89.6 16.2,88.1
   area Alterac Mountains "The Uplands" lvl 35 count 4 lap 619 gain 0.8 items 3858,7912 only Horde respawn 600 at 52.2,59.8 61.0,57.7 64.2,56.1 64.6,50.0 59.4,22.9 50.6,16.8 44.1,13.7 36.9,31.9 dots 51.6,41.7 55.1,40.6 52.7,36.8 42.8,34.7 37.9,32.5 49.4,31.9 53.6,50.6 54.7,49.1 53.9,48.6 54.1,46.5 52.2,46.1 50.5,45.5 54.0,45.3 50.2,43.4 48.3,34.3 47.5,33.0 48.0,32.7 51.6,41.7 51.6,41.7 55.1,40.6 55.1,40.6 52.7,36.8 52.7,36.8 42.8,34.7 42.8,34.7 37.9,32.5 37.9,32.5 49.4,31.9 49.4,31.9 52.0,58.2 60.3,56.5 63.4,55.1 51.6,50.8 53.6,50.6 53.6,50.6 63.6,49.3 53.1,49.2 54.7,49.1 54.7,49.1 53.9,48.6
@@ -986,8 +1146,8 @@ step Mine until Mining 245
   area Burning Steppes "Dreadmaul Rock" lvl 51 count 2 lap 609 gain 0.7 items 3858,7912 respawn 600 at 74.6,57.4 85.7,49.6 84.6,41.3 84.0,38.5 68.7,35.5 dots 76.7,47.4 76.3,44.1 80.3,40.7 84.8,48.8 77.6,42.2 83.1,39.3 71.4,39.3 76.7,47.4 76.3,44.1 77.5,44.0 80.3,40.7 75.0,56.0 84.8,48.8 77.6,42.2 83.6,41.6 83.1,39.3 71.4,39.3 69.6,36.2 75.0,56.0 84.8,48.8 84.8,48.8 76.7,47.4 76.7,47.4 76.3,44.1 76.3,44.1 77.5,44.0 77.6,42.2 77.6,42.2 83.6,41.6 80.3,40.7 80.3,40.7 83.1,39.3 83.1,39.3 71.4,39.3 71.4,39.3 69.6,36.2
   skill Mining 245
 
-step Mine until Mining 275
-  tip This area gives the Mithril Ore to Mining 275; the next one the rest.
+step Mine Mithril, Dark Iron, Truesilver and Small Thorium until Mining 275
+  tip This area gives part of what Mithril Plate Pants needs; the next one the rest.
   area Burning Steppes "Dreadmaul Rock" lvl 52 count 6 lap 632 gain 3.7 items 10620,12365 only Horde respawn 600 at 71.5,65.5 85.7,49.5 84.6,41.1 83.9,38.4 72.1,22.9 63.6,44.0 69.0,64.5 dots 80.9,48.5 81.5,45.7 79.7,45.7 80.9,44.8 77.5,44.0 80.2,42.9 82.8,42.4 78.3,41.0 76.7,47.4 79.3,44.1 76.3,44.1 80.3,40.7 72.0,64.1 75.0,56.0 64.6,44.0 83.6,41.6 81.3,40.1 72.5,24.3 84.8,48.8 81.6,46.7 83.7,46.1 80.9,44.1 78.8,43.9 77.6,42.2 81.2,40.0 83.1,39.3 71.4,39.3 80.2,35.4 69.6,63.3 80.9,48.5 76.7,47.4 81.5,45.7 79.7,45.7 80.9,44.8 79.3,44.1 76.3,44.1 77.5,44.0 80.2,42.9 82.8,42.4 78.3,41.0
   area Tanaris "The Gaping Chasm" lvl 49 count 4 lap 621 gain 1.5 items 3858,7912 respawn 600 at 50.4,79.8 55.7,78.4 58.8,75.6 58.4,68.5 57.1,67.1 52.0,63.2 49.1,66.5 48.4,70.9 47.4,78.8 dots 56.6,73.4 56.4,73.0 55.4,73.0 58.1,69.0 56.9,67.7 55.7,77.7 54.7,77.4 55.2,75.9 53.6,72.2 57.8,71.9 56.0,71.4 57.7,70.3 57.2,70.2 55.5,69.9 56.8,69.6 57.3,68.6 50.7,79.4 49.7,78.8 47.8,78.5 53.5,77.0 58.4,75.3 57.9,74.8 53.6,73.0 57.1,68.2 50.7,79.4 50.7,79.4 49.7,78.8 49.7,78.8 47.8,78.5 47.8,78.5 55.7,77.7 55.7,77.7 54.7,77.4 54.7,77.4 53.5,77.0 53.5,77.0 55.2,75.9 55.2,75.9 58.4,75.3 58.4,75.3
   area Burning Steppes "Dreadmaul Rock" lvl 52 count 6 lap 631 gain 3.5 items 10620,3858 only Alliance respawn 600 at 71.5,65.5 85.7,49.4 84.5,40.9 83.9,38.3 80.4,33.9 70.5,38.6 63.6,43.9 69.0,64.5 dots 80.9,48.5 81.5,45.7 79.7,45.7 80.9,44.8 77.5,44.0 80.2,42.9 82.8,42.4 78.3,41.0 76.7,47.4 79.3,44.1 76.3,44.1 80.3,40.7 72.0,64.1 75.0,56.0 64.6,44.0 83.6,41.6 81.3,40.1 84.8,48.8 81.6,46.7 83.7,46.1 80.9,44.1 78.8,43.9 77.6,42.2 81.2,40.0 83.1,39.3 71.4,39.3 80.2,35.4 69.6,63.3 80.9,48.5 76.7,47.4 81.5,45.7 79.7,45.7 80.9,44.8 79.3,44.1 76.3,44.1 77.5,44.0 80.2,42.9 82.8,42.4 78.3,41.0 80.3,40.7
@@ -1006,9 +1166,9 @@ step Mine until Mining 275
   area Burning Steppes "Ruins of Thaurissan" lvl 57 count 1 lap 606 gain 0.6 items 3858,7912 only Alliance respawn 600 at 44.6,54.3 51.9,54.7 59.8,45.5 61.9,37.9 55.4,31.8 48.0,43.6 dots 57.5,37.9 45.4,53.4 58.8,45.3 55.2,33.3 52.1,53.2 49.0,43.7 45.4,53.4 52.1,53.2 58.8,45.3 49.0,43.7 61.0,38.6 57.5,37.9 55.2,33.3 45.4,53.4 45.4,53.4 52.1,53.2 52.1,53.2 58.8,45.3 58.8,45.3 49.0,43.7 61.0,38.6 57.5,37.9 55.2,33.3 55.2,33.3
   skill Mining 275
 
-step Mine and smelt 204 Mithril Bar
+step Mine 204 Mithril Ore
   tip For 17 Mithril Plate Pants.
-  collect 3860 x204 gather Mining 230
+  collect 3858 x204 gather Mining 230
   area Badlands "Camp Cagg" lvl 44 count 5 lap 623 yield 4.1 items 3858,7912 only Horde respawn 600 at 7.9,97.6 16.1,93.3 26.4,77.6 23.6,72.3 18.7,68.8 9.0,63.6 3.0,79.5 6.1,96.9 dots 8.3,95.9 6.7,95.4 10.1,92.9 15.2,92.1 8.5,90.6 6.5,90.2 7.6,89.8 10.2,89.6 9.5,88.0 15.1,85.8 20.8,82.2 4.0,80.4 6.1,77.3 7.6,73.3 15.0,92.1 16.2,88.1 15.1,81.7 11.5,77.9 9.1,65.4 8.3,95.9 8.3,95.9 6.7,95.4 6.7,95.4 7.6,93.8 10.1,92.9 10.1,92.9 15.2,92.1 15.2,92.1 15.0,92.1 15.0,92.1 7.4,91.7 8.5,90.6 8.5,90.6 8.9,90.2 6.5,90.2 6.5,90.2 7.6,89.8 7.6,89.8 10.2,89.6 10.2,89.6
   area Badlands "Camp Cagg" lvl 44 count 4 lap 622 yield 3.9 items 3858,7912 only Alliance respawn 600 at 7.9,97.6 16.2,93.2 26.4,77.5 23.6,72.2 18.7,68.8 7.2,71.6 3.0,79.4 6.0,96.9 dots 8.3,95.9 6.7,95.4 10.1,92.9 15.2,92.1 8.5,90.6 6.5,90.2 7.6,89.8 10.2,89.6 9.5,88.0 15.1,85.8 20.8,82.2 4.0,80.4 6.1,77.3 7.6,73.3 15.0,92.1 16.2,88.1 15.1,81.7 11.5,77.9 8.3,95.9 8.3,95.9 6.7,95.4 6.7,95.4 7.6,93.8 10.1,92.9 10.1,92.9 15.2,92.1 15.2,92.1 15.0,92.1 15.0,92.1 7.4,91.7 8.5,90.6 8.5,90.6 8.9,90.2 6.5,90.2 6.5,90.2 7.6,89.8 7.6,89.8 10.2,89.6 10.2,89.6 16.2,88.1
   area Alterac Mountains "The Uplands" lvl 35 count 4 lap 619 yield 3.1 items 3858,7912 only Horde respawn 600 at 52.2,59.8 61.0,57.7 64.2,56.1 64.6,50.0 59.4,22.9 50.6,16.8 44.1,13.7 36.9,31.9 dots 51.6,41.7 55.1,40.6 52.7,36.8 42.8,34.7 37.9,32.5 49.4,31.9 53.6,50.6 54.7,49.1 53.9,48.6 54.1,46.5 52.2,46.1 50.5,45.5 54.0,45.3 50.2,43.4 48.3,34.3 47.5,33.0 48.0,32.7 51.6,41.7 51.6,41.7 55.1,40.6 55.1,40.6 52.7,36.8 52.7,36.8 42.8,34.7 42.8,34.7 37.9,32.5 37.9,32.5 49.4,31.9 49.4,31.9 52.0,58.2 60.3,56.5 63.4,55.1 51.6,50.8 53.6,50.6 53.6,50.6 63.6,49.3 53.1,49.2 54.7,49.1 54.7,49.1 53.9,48.6
@@ -1033,6 +1193,27 @@ step Mine and smelt 204 Mithril Bar
   area Alterac Mountains "The Uplands" lvl 30 count 1 lap 605 yield 0.8 items 3858,7912 only Alliance respawn 600 at 54.4,51.7 55.6,50.1 59.6,23.2 51.0,16.9 44.4,13.6 36.9,31.8 dots 42.8,34.7 37.9,32.5 53.6,50.6 54.7,49.1 42.8,34.7 42.8,34.7 37.9,32.5 37.9,32.5 53.6,50.6 53.6,50.6 54.7,49.1 54.7,49.1 40.2,30.7 50.6,27.0 41.9,24.8 58.7,24.1 50.5,18.4 44.4,15.2
   area Burning Steppes "Dreadmaul Rock" lvl 50 count 1 lap 606 yield 0.8 items 3858,7912 respawn 600 at 74.7,57.5 85.8,49.3 84.6,41.2 68.8,35.3 dots 76.7,47.4 76.3,44.1 84.8,48.8 77.6,42.2 71.4,39.3 76.7,47.4 76.3,44.1 77.5,44.0 75.0,56.0 84.8,48.8 77.6,42.2 83.6,41.6 71.4,39.3 69.6,36.2 75.0,56.0 84.8,48.8 84.8,48.8 76.7,47.4 76.7,47.4 76.3,44.1 76.3,44.1 77.5,44.0 77.6,42.2 77.6,42.2 83.6,41.6 71.4,39.3 71.4,39.3 69.6,36.2
   area Burning Steppes "Dreadmaul Rock" lvl 51 count 2 lap 609 yield 1.2 items 3858,7912 respawn 600 at 74.6,57.4 85.7,49.6 84.6,41.3 84.0,38.5 68.7,35.5 dots 76.7,47.4 76.3,44.1 80.3,40.7 84.8,48.8 77.6,42.2 83.1,39.3 71.4,39.3 76.7,47.4 76.3,44.1 77.5,44.0 80.3,40.7 75.0,56.0 84.8,48.8 77.6,42.2 83.6,41.6 83.1,39.3 71.4,39.3 69.6,36.2 75.0,56.0 84.8,48.8 84.8,48.8 76.7,47.4 76.7,47.4 76.3,44.1 76.3,44.1 77.5,44.0 77.6,42.2 77.6,42.2 83.6,41.6 80.3,40.7 80.3,40.7 83.1,39.3 83.1,39.3 71.4,39.3 71.4,39.3 69.6,36.2
+
+step Learn Smelt Mithril
+  when !knows 10097
+  tip Taught at Mining 175, before the part of the guide you started from.
+  learn 10097
+
+step Go to a forge
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 204 Mithril Bars · Professions tab (K by default)
+  craft 10097 x204
 
 step Learn Mithril Plate Pants
   learn 9931 npc 4258,3355
@@ -1081,17 +1262,18 @@ section Blacksmithing 210-225
 
 step Train Artisan Blacksmithing
   tip Needs level 35.
-  train Blacksmithing Artisan
+  train Blacksmithing Artisan npc 2836
 
 step Buy Plans: Mithril Spurs at the Auction House
   tip Saves about 130 Thorium and 150 Mithril Bars.
   auction 7989 x1 either
   task "None listed, or too dear" either
 
-step Learn Mithril Spurs
+step Use Plans: Mithril Spurs
   when has 7989
-  tip From the plans in your bags.
-  learn 9964
+  when !knows 9964
+  tip It teaches Mithril Spurs.
+  use 7989
 
 step Mine 148 Solid Stone
   when knows 9964
@@ -1122,10 +1304,10 @@ step Mine 148 Solid Stone
   area Burning Steppes "Dreadmaul Rock" lvl 50 count 1 lap 606 yield 0.8 items 3858,7912 respawn 600 at 74.7,57.5 85.8,49.3 84.6,41.2 68.8,35.3 dots 76.7,47.4 76.3,44.1 84.8,48.8 77.6,42.2 71.4,39.3 76.7,47.4 76.3,44.1 77.5,44.0 75.0,56.0 84.8,48.8 77.6,42.2 83.6,41.6 71.4,39.3 69.6,36.2 75.0,56.0 84.8,48.8 84.8,48.8 76.7,47.4 76.7,47.4 76.3,44.1 76.3,44.1 77.5,44.0 77.6,42.2 77.6,42.2 83.6,41.6 71.4,39.3 71.4,39.3 69.6,36.2
   area Burning Steppes "Dreadmaul Rock" lvl 51 count 2 lap 609 yield 1.1 items 3858,7912 respawn 600 at 74.6,57.4 85.7,49.6 84.6,41.3 84.0,38.5 68.7,35.5 dots 76.7,47.4 76.3,44.1 80.3,40.7 84.8,48.8 77.6,42.2 83.1,39.3 71.4,39.3 76.7,47.4 76.3,44.1 77.5,44.0 80.3,40.7 75.0,56.0 84.8,48.8 77.6,42.2 83.6,41.6 83.1,39.3 71.4,39.3 69.6,36.2 75.0,56.0 84.8,48.8 84.8,48.8 76.7,47.4 76.7,47.4 76.3,44.1 76.3,44.1 77.5,44.0 77.6,42.2 77.6,42.2 83.6,41.6 80.3,40.7 80.3,40.7 83.1,39.3 83.1,39.3 71.4,39.3 71.4,39.3 69.6,36.2
 
-step Mine and smelt 60 Mithril Bar
+step Mine 60 Mithril Ore
   when knows 9964
   tip For 15 Mithril Spurs.
-  collect 3860 x60 gather Mining 230
+  collect 3858 x60 gather Mining 230
   area Badlands "Camp Cagg" lvl 44 count 5 lap 623 yield 4.1 items 3858,7912 only Horde respawn 600 at 7.9,97.6 16.1,93.3 26.4,77.6 23.6,72.3 18.7,68.8 9.0,63.6 3.0,79.5 6.1,96.9 dots 8.3,95.9 6.7,95.4 10.1,92.9 15.2,92.1 8.5,90.6 6.5,90.2 7.6,89.8 10.2,89.6 9.5,88.0 15.1,85.8 20.8,82.2 4.0,80.4 6.1,77.3 7.6,73.3 15.0,92.1 16.2,88.1 15.1,81.7 11.5,77.9 9.1,65.4 8.3,95.9 8.3,95.9 6.7,95.4 6.7,95.4 7.6,93.8 10.1,92.9 10.1,92.9 15.2,92.1 15.2,92.1 15.0,92.1 15.0,92.1 7.4,91.7 8.5,90.6 8.5,90.6 8.9,90.2 6.5,90.2 6.5,90.2 7.6,89.8 7.6,89.8 10.2,89.6 10.2,89.6
   area Badlands "Camp Cagg" lvl 44 count 4 lap 622 yield 3.9 items 3858,7912 only Alliance respawn 600 at 7.9,97.6 16.2,93.2 26.4,77.5 23.6,72.2 18.7,68.8 7.2,71.6 3.0,79.4 6.0,96.9 dots 8.3,95.9 6.7,95.4 10.1,92.9 15.2,92.1 8.5,90.6 6.5,90.2 7.6,89.8 10.2,89.6 9.5,88.0 15.1,85.8 20.8,82.2 4.0,80.4 6.1,77.3 7.6,73.3 15.0,92.1 16.2,88.1 15.1,81.7 11.5,77.9 8.3,95.9 8.3,95.9 6.7,95.4 6.7,95.4 7.6,93.8 10.1,92.9 10.1,92.9 15.2,92.1 15.2,92.1 15.0,92.1 15.0,92.1 7.4,91.7 8.5,90.6 8.5,90.6 8.9,90.2 6.5,90.2 6.5,90.2 7.6,89.8 7.6,89.8 10.2,89.6 10.2,89.6 16.2,88.1
   area Alterac Mountains "The Uplands" lvl 35 count 4 lap 619 yield 3.1 items 3858,7912 only Horde respawn 600 at 52.2,59.8 61.0,57.7 64.2,56.1 64.6,50.0 59.4,22.9 50.6,16.8 44.1,13.7 36.9,31.9 dots 51.6,41.7 55.1,40.6 52.7,36.8 42.8,34.7 37.9,32.5 49.4,31.9 53.6,50.6 54.7,49.1 53.9,48.6 54.1,46.5 52.2,46.1 50.5,45.5 54.0,45.3 50.2,43.4 48.3,34.3 47.5,33.0 48.0,32.7 51.6,41.7 51.6,41.7 55.1,40.6 55.1,40.6 52.7,36.8 52.7,36.8 42.8,34.7 42.8,34.7 37.9,32.5 37.9,32.5 49.4,31.9 49.4,31.9 52.0,58.2 60.3,56.5 63.4,55.1 51.6,50.8 53.6,50.6 53.6,50.6 63.6,49.3 53.1,49.2 54.7,49.1 54.7,49.1 53.9,48.6
@@ -1150,6 +1332,36 @@ step Mine and smelt 60 Mithril Bar
   area Alterac Mountains "The Uplands" lvl 30 count 1 lap 605 yield 0.8 items 3858,7912 only Alliance respawn 600 at 54.4,51.7 55.6,50.1 59.6,23.2 51.0,16.9 44.4,13.6 36.9,31.8 dots 42.8,34.7 37.9,32.5 53.6,50.6 54.7,49.1 42.8,34.7 42.8,34.7 37.9,32.5 37.9,32.5 53.6,50.6 53.6,50.6 54.7,49.1 54.7,49.1 40.2,30.7 50.6,27.0 41.9,24.8 58.7,24.1 50.5,18.4 44.4,15.2
   area Burning Steppes "Dreadmaul Rock" lvl 50 count 1 lap 606 yield 0.8 items 3858,7912 respawn 600 at 74.7,57.5 85.8,49.3 84.6,41.2 68.8,35.3 dots 76.7,47.4 76.3,44.1 84.8,48.8 77.6,42.2 71.4,39.3 76.7,47.4 76.3,44.1 77.5,44.0 75.0,56.0 84.8,48.8 77.6,42.2 83.6,41.6 71.4,39.3 69.6,36.2 75.0,56.0 84.8,48.8 84.8,48.8 76.7,47.4 76.7,47.4 76.3,44.1 76.3,44.1 77.5,44.0 77.6,42.2 77.6,42.2 83.6,41.6 71.4,39.3 71.4,39.3 69.6,36.2
   area Burning Steppes "Dreadmaul Rock" lvl 51 count 2 lap 609 yield 1.2 items 3858,7912 respawn 600 at 74.6,57.4 85.7,49.6 84.6,41.3 84.0,38.5 68.7,35.5 dots 76.7,47.4 76.3,44.1 80.3,40.7 84.8,48.8 77.6,42.2 83.1,39.3 71.4,39.3 76.7,47.4 76.3,44.1 77.5,44.0 80.3,40.7 75.0,56.0 84.8,48.8 77.6,42.2 83.6,41.6 83.1,39.3 71.4,39.3 69.6,36.2 75.0,56.0 84.8,48.8 84.8,48.8 76.7,47.4 76.7,47.4 76.3,44.1 76.3,44.1 77.5,44.0 77.6,42.2 77.6,42.2 83.6,41.6 80.3,40.7 80.3,40.7 83.1,39.3 83.1,39.3 71.4,39.3 71.4,39.3 69.6,36.2
+
+step Learn Smelt Mithril
+  when knows 9964
+  when !knows 10097
+  tip Taught at Mining 175, before the part of the guide you started from.
+  learn 10097
+
+step Go to a forge
+  when knows 9964
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 60 Mithril Bars · Professions tab (K by default)
+  when knows 9964
+  craft 10097 x60
+
+step Learn Solid Grinding Stone
+  when knows 9964
+  when !knows 9920
+  tip Taught at 175, before the part of the guide you started from.
+  learn 9920 npc 2836
 
 step Craft 37 Solid Grinding Stones
   when knows 9964
@@ -1255,10 +1467,10 @@ step Mine 336 Solid Stone
   area Burning Steppes "Dreadmaul Rock" lvl 50 count 1 lap 606 yield 0.8 items 3858,7912 respawn 600 at 74.7,57.5 85.8,49.3 84.6,41.2 68.8,35.3 dots 76.7,47.4 76.3,44.1 84.8,48.8 77.6,42.2 71.4,39.3 76.7,47.4 76.3,44.1 77.5,44.0 75.0,56.0 84.8,48.8 77.6,42.2 83.6,41.6 71.4,39.3 69.6,36.2 75.0,56.0 84.8,48.8 84.8,48.8 76.7,47.4 76.7,47.4 76.3,44.1 76.3,44.1 77.5,44.0 77.6,42.2 77.6,42.2 83.6,41.6 71.4,39.3 71.4,39.3 69.6,36.2
   area Burning Steppes "Dreadmaul Rock" lvl 51 count 2 lap 609 yield 1.1 items 3858,7912 respawn 600 at 74.6,57.4 85.7,49.6 84.6,41.3 84.0,38.5 68.7,35.5 dots 76.7,47.4 76.3,44.1 80.3,40.7 84.8,48.8 77.6,42.2 83.1,39.3 71.4,39.3 76.7,47.4 76.3,44.1 77.5,44.0 80.3,40.7 75.0,56.0 84.8,48.8 77.6,42.2 83.6,41.6 83.1,39.3 71.4,39.3 69.6,36.2 75.0,56.0 84.8,48.8 84.8,48.8 76.7,47.4 76.7,47.4 76.3,44.1 76.3,44.1 77.5,44.0 77.6,42.2 77.6,42.2 83.6,41.6 80.3,40.7 80.3,40.7 83.1,39.3 83.1,39.3 71.4,39.3 71.4,39.3 69.6,36.2
 
-step Mine and smelt 112 Mithril Bar
+step Mine 112 Mithril Ore
   when knows 9964
   tip For 28 Mithril Spurs.
-  collect 3860 x112 gather Mining 175
+  collect 3858 x112 gather Mining 175
   area The Hinterlands "Skulk Rock" lvl 50 count 7 lap 710 yield 6.1 items 3858,7912 only Alliance respawn 600 at 73.0,67.6 74.8,67.2 80.3,64.3 83.8,50.5 81.5,42.2 69.1,33.6 60.4,33.3 56.1,34.8 49.2,48.2 53.6,54.9 dots 72.6,66.6 74.3,66.3 79.7,63.6 77.3,59.5 75.2,57.1 67.9,55.5 54.3,54.4 56.0,54.2 72.2,52.4 65.1,52.3 83.0,50.4 58.1,49.5 50.0,48.2 78.7,48.0 57.2,44.6 63.4,43.6 80.7,42.4 57.3,41.3 67.9,38.2 64.2,36.6 56.6,35.6 68.7,34.6 60.7,34.4 55.5,44.9 55.5,44.4 59.6,43.7 56.9,43.7 57.1,43.4 56.8,43.1 59.8,42.7 56.7,42.5 58.6,41.7 60.1,41.2 57.7,40.6 72.6,66.6 72.6,66.6 74.3,66.3 74.3,66.3 79.7,63.6 79.7,63.6
   area Badlands "Camp Cagg" lvl 44 count 4 lap 622 yield 3.9 items 3858,7912 only Alliance respawn 600 at 7.9,97.6 16.2,93.2 26.4,77.5 23.6,72.2 18.7,68.8 7.2,71.6 3.0,79.4 6.0,96.9 dots 8.3,95.9 6.7,95.4 10.1,92.9 15.2,92.1 8.5,90.6 6.5,90.2 7.6,89.8 10.2,89.6 9.5,88.0 15.1,85.8 20.8,82.2 4.0,80.4 6.1,77.3 7.6,73.3 15.0,92.1 16.2,88.1 15.1,81.7 11.5,77.9 8.3,95.9 8.3,95.9 6.7,95.4 6.7,95.4 7.6,93.8 10.1,92.9 10.1,92.9 15.2,92.1 15.2,92.1 15.0,92.1 15.0,92.1 7.4,91.7 8.5,90.6 8.5,90.6 8.9,90.2 6.5,90.2 6.5,90.2 7.6,89.8 7.6,89.8 10.2,89.6 10.2,89.6 16.2,88.1
   area Alterac Mountains "The Uplands" lvl 35 count 4 lap 619 yield 3.1 items 3858,7912 only Alliance respawn 600 at 26.7,57.0 54.1,52.0 55.4,50.4 59.4,22.9 50.6,16.8 44.1,13.7 26.1,51.6 dots 51.6,41.7 55.1,40.6 52.7,36.8 42.8,34.7 37.9,32.5 49.4,31.9 53.6,50.6 54.7,49.1 53.9,48.6 54.1,46.5 52.2,46.1 50.5,45.5 54.0,45.3 50.2,43.4 48.3,34.3 47.5,33.0 48.0,32.7 51.6,41.7 51.6,41.7 55.1,40.6 55.1,40.6 52.7,36.8 52.7,36.8 42.8,34.7 42.8,34.7 37.9,32.5 37.9,32.5 49.4,31.9 49.4,31.9 27.7,56.3 27.1,51.1 51.6,50.8 53.6,50.6 53.6,50.6 53.1,49.2 54.7,49.1 54.7,49.1 53.9,48.6 53.9,48.6 51.2,48.5
@@ -1271,10 +1483,46 @@ step Mine and smelt 112 Mithril Bar
   area Alterac Mountains "The Uplands" lvl 35 count 4 lap 619 yield 3.1 items 3858,7912 only Horde respawn 600 at 52.2,59.8 61.0,57.7 64.2,56.1 64.6,50.0 59.4,22.9 50.6,16.8 44.1,13.7 36.9,31.9 dots 51.6,41.7 55.1,40.6 52.7,36.8 42.8,34.7 37.9,32.5 49.4,31.9 53.6,50.6 54.7,49.1 53.9,48.6 54.1,46.5 52.2,46.1 50.5,45.5 54.0,45.3 50.2,43.4 48.3,34.3 47.5,33.0 48.0,32.7 51.6,41.7 51.6,41.7 55.1,40.6 55.1,40.6 52.7,36.8 52.7,36.8 42.8,34.7 42.8,34.7 37.9,32.5 37.9,32.5 49.4,31.9 49.4,31.9 52.0,58.2 60.3,56.5 63.4,55.1 51.6,50.8 53.6,50.6 53.6,50.6 63.6,49.3 53.1,49.2 54.7,49.1 54.7,49.1 53.9,48.6
   area Alterac Mountains "The Uplands" lvl 30 count 1 lap 605 yield 0.8 items 3858,7912 only Horde respawn 600 at 61.1,57.5 64.3,55.9 59.6,23.2 50.9,16.9 44.4,13.6 36.9,31.8 54.4,51.7 dots 42.8,34.7 37.9,32.5 53.6,50.6 54.7,49.1 42.8,34.7 42.8,34.7 37.9,32.5 37.9,32.5 60.3,56.5 63.4,55.1 53.6,50.6 53.6,50.6 54.7,49.1 54.7,49.1 40.2,30.7 50.6,27.0 41.9,24.8 58.7,24.1 50.5,18.4 44.4,15.2
 
+step Learn Smelt Mithril
+  when knows 9964
+  when !knows 10097
+  tip Taught at Mining 175, before the part of the guide you started from.
+  learn 10097
+
+step Go to a forge
+  when knows 9964
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 112 Mithril Bars · Professions tab (K by default)
+  when knows 9964
+  craft 10097 x112
+
+step Learn Solid Grinding Stone
+  when knows 9964
+  when !knows 9920
+  tip Taught at 175, before the part of the guide you started from.
+  learn 9920 npc 2836
+
 step Craft 84 Solid Grinding Stones
   when knows 9964
   tip Parts for the spurs; no skill points from these.
   craft 9920 x84
+
+step Use Plans: Mithril Spurs
+  when knows 9964
+  when !knows 9964
+  tip Taught at 210, before the part of the guide you started from.
+  use 7989
 
 step Go to an anvil
   when knows 9964
@@ -1320,10 +1568,10 @@ step Craft 28 Mithril Spurs until 245
 
 section Blacksmithing 210-215
 
-step Mine and smelt 72 Mithril Bar
+step Mine 72 Mithril Ore
   when !knows 9964
   tip For 6 Heavy Mithril Axes.
-  collect 3860 x72 gather Mining 230
+  collect 3858 x72 gather Mining 230
   area Badlands "Camp Cagg" lvl 44 count 5 lap 623 yield 4.1 items 3858,7912 only Horde respawn 600 at 7.9,97.6 16.1,93.3 26.4,77.6 23.6,72.3 18.7,68.8 9.0,63.6 3.0,79.5 6.1,96.9 dots 8.3,95.9 6.7,95.4 10.1,92.9 15.2,92.1 8.5,90.6 6.5,90.2 7.6,89.8 10.2,89.6 9.5,88.0 15.1,85.8 20.8,82.2 4.0,80.4 6.1,77.3 7.6,73.3 15.0,92.1 16.2,88.1 15.1,81.7 11.5,77.9 9.1,65.4 8.3,95.9 8.3,95.9 6.7,95.4 6.7,95.4 7.6,93.8 10.1,92.9 10.1,92.9 15.2,92.1 15.2,92.1 15.0,92.1 15.0,92.1 7.4,91.7 8.5,90.6 8.5,90.6 8.9,90.2 6.5,90.2 6.5,90.2 7.6,89.8 7.6,89.8 10.2,89.6 10.2,89.6
   area Badlands "Camp Cagg" lvl 44 count 4 lap 622 yield 3.9 items 3858,7912 only Alliance respawn 600 at 7.9,97.6 16.2,93.2 26.4,77.5 23.6,72.2 18.7,68.8 7.2,71.6 3.0,79.4 6.0,96.9 dots 8.3,95.9 6.7,95.4 10.1,92.9 15.2,92.1 8.5,90.6 6.5,90.2 7.6,89.8 10.2,89.6 9.5,88.0 15.1,85.8 20.8,82.2 4.0,80.4 6.1,77.3 7.6,73.3 15.0,92.1 16.2,88.1 15.1,81.7 11.5,77.9 8.3,95.9 8.3,95.9 6.7,95.4 6.7,95.4 7.6,93.8 10.1,92.9 10.1,92.9 15.2,92.1 15.2,92.1 15.0,92.1 15.0,92.1 7.4,91.7 8.5,90.6 8.5,90.6 8.9,90.2 6.5,90.2 6.5,90.2 7.6,89.8 7.6,89.8 10.2,89.6 10.2,89.6 16.2,88.1
   area Alterac Mountains "The Uplands" lvl 35 count 4 lap 619 yield 3.1 items 3858,7912 only Horde respawn 600 at 52.2,59.8 61.0,57.7 64.2,56.1 64.6,50.0 59.4,22.9 50.6,16.8 44.1,13.7 36.9,31.9 dots 51.6,41.7 55.1,40.6 52.7,36.8 42.8,34.7 37.9,32.5 49.4,31.9 53.6,50.6 54.7,49.1 53.9,48.6 54.1,46.5 52.2,46.1 50.5,45.5 54.0,45.3 50.2,43.4 48.3,34.3 47.5,33.0 48.0,32.7 51.6,41.7 51.6,41.7 55.1,40.6 55.1,40.6 52.7,36.8 52.7,36.8 42.8,34.7 42.8,34.7 37.9,32.5 37.9,32.5 49.4,31.9 49.4,31.9 52.0,58.2 60.3,56.5 63.4,55.1 51.6,50.8 53.6,50.6 53.6,50.6 63.6,49.3 53.1,49.2 54.7,49.1 54.7,49.1 53.9,48.6
@@ -1348,6 +1596,30 @@ step Mine and smelt 72 Mithril Bar
   area Alterac Mountains "The Uplands" lvl 30 count 1 lap 605 yield 0.8 items 3858,7912 only Alliance respawn 600 at 54.4,51.7 55.6,50.1 59.6,23.2 51.0,16.9 44.4,13.6 36.9,31.8 dots 42.8,34.7 37.9,32.5 53.6,50.6 54.7,49.1 42.8,34.7 42.8,34.7 37.9,32.5 37.9,32.5 53.6,50.6 53.6,50.6 54.7,49.1 54.7,49.1 40.2,30.7 50.6,27.0 41.9,24.8 58.7,24.1 50.5,18.4 44.4,15.2
   area Burning Steppes "Dreadmaul Rock" lvl 50 count 1 lap 606 yield 0.8 items 3858,7912 respawn 600 at 74.7,57.5 85.8,49.3 84.6,41.2 68.8,35.3 dots 76.7,47.4 76.3,44.1 84.8,48.8 77.6,42.2 71.4,39.3 76.7,47.4 76.3,44.1 77.5,44.0 75.0,56.0 84.8,48.8 77.6,42.2 83.6,41.6 71.4,39.3 69.6,36.2 75.0,56.0 84.8,48.8 84.8,48.8 76.7,47.4 76.7,47.4 76.3,44.1 76.3,44.1 77.5,44.0 77.6,42.2 77.6,42.2 83.6,41.6 71.4,39.3 71.4,39.3 69.6,36.2
   area Burning Steppes "Dreadmaul Rock" lvl 51 count 2 lap 609 yield 1.2 items 3858,7912 respawn 600 at 74.6,57.4 85.7,49.6 84.6,41.3 84.0,38.5 68.7,35.5 dots 76.7,47.4 76.3,44.1 80.3,40.7 84.8,48.8 77.6,42.2 83.1,39.3 71.4,39.3 76.7,47.4 76.3,44.1 77.5,44.0 80.3,40.7 75.0,56.0 84.8,48.8 77.6,42.2 83.6,41.6 83.1,39.3 71.4,39.3 69.6,36.2 75.0,56.0 84.8,48.8 84.8,48.8 76.7,47.4 76.7,47.4 76.3,44.1 76.3,44.1 77.5,44.0 77.6,42.2 77.6,42.2 83.6,41.6 80.3,40.7 80.3,40.7 83.1,39.3 83.1,39.3 71.4,39.3 71.4,39.3 69.6,36.2
+
+step Learn Smelt Mithril
+  when !knows 9964
+  when !knows 10097
+  tip Taught at Mining 175, before the part of the guide you started from.
+  learn 10097
+
+step Go to a forge
+  when !knows 9964
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 72 Mithril Bars · Professions tab (K by default)
+  when !knows 9964
+  craft 10097 x72
 
 step Get 12 Citrine
   when !knows 9964
@@ -1420,15 +1692,15 @@ step Go to an anvil
 
 step Craft 6 Heavy Mithril Axes until 215
   when !knows 9964
-  tip About 6 crafts. Weaponsmithing later? Keep 2: its quest asks for them.
+  tip About 6 crafts. The Weaponsmithing quest asks for 2 of these.
   craft 9993 until 215
 
 section Blacksmithing 215-225
 
-step Mine and smelt 100 Mithril Bar
+step Mine 100 Mithril Ore
   when !knows 9964
   tip For 10 Mithril Coifs.
-  collect 3860 x100 gather Mining 230
+  collect 3858 x100 gather Mining 230
   area Badlands "Camp Cagg" lvl 44 count 5 lap 623 yield 4.1 items 3858,7912 only Horde respawn 600 at 7.9,97.6 16.1,93.3 26.4,77.6 23.6,72.3 18.7,68.8 9.0,63.6 3.0,79.5 6.1,96.9 dots 8.3,95.9 6.7,95.4 10.1,92.9 15.2,92.1 8.5,90.6 6.5,90.2 7.6,89.8 10.2,89.6 9.5,88.0 15.1,85.8 20.8,82.2 4.0,80.4 6.1,77.3 7.6,73.3 15.0,92.1 16.2,88.1 15.1,81.7 11.5,77.9 9.1,65.4 8.3,95.9 8.3,95.9 6.7,95.4 6.7,95.4 7.6,93.8 10.1,92.9 10.1,92.9 15.2,92.1 15.2,92.1 15.0,92.1 15.0,92.1 7.4,91.7 8.5,90.6 8.5,90.6 8.9,90.2 6.5,90.2 6.5,90.2 7.6,89.8 7.6,89.8 10.2,89.6 10.2,89.6
   area Badlands "Camp Cagg" lvl 44 count 4 lap 622 yield 3.9 items 3858,7912 only Alliance respawn 600 at 7.9,97.6 16.2,93.2 26.4,77.5 23.6,72.2 18.7,68.8 7.2,71.6 3.0,79.4 6.0,96.9 dots 8.3,95.9 6.7,95.4 10.1,92.9 15.2,92.1 8.5,90.6 6.5,90.2 7.6,89.8 10.2,89.6 9.5,88.0 15.1,85.8 20.8,82.2 4.0,80.4 6.1,77.3 7.6,73.3 15.0,92.1 16.2,88.1 15.1,81.7 11.5,77.9 8.3,95.9 8.3,95.9 6.7,95.4 6.7,95.4 7.6,93.8 10.1,92.9 10.1,92.9 15.2,92.1 15.2,92.1 15.0,92.1 15.0,92.1 7.4,91.7 8.5,90.6 8.5,90.6 8.9,90.2 6.5,90.2 6.5,90.2 7.6,89.8 7.6,89.8 10.2,89.6 10.2,89.6 16.2,88.1
   area Alterac Mountains "The Uplands" lvl 35 count 4 lap 619 yield 3.1 items 3858,7912 only Horde respawn 600 at 52.2,59.8 61.0,57.7 64.2,56.1 64.6,50.0 59.4,22.9 50.6,16.8 44.1,13.7 36.9,31.9 dots 51.6,41.7 55.1,40.6 52.7,36.8 42.8,34.7 37.9,32.5 49.4,31.9 53.6,50.6 54.7,49.1 53.9,48.6 54.1,46.5 52.2,46.1 50.5,45.5 54.0,45.3 50.2,43.4 48.3,34.3 47.5,33.0 48.0,32.7 51.6,41.7 51.6,41.7 55.1,40.6 55.1,40.6 52.7,36.8 52.7,36.8 42.8,34.7 42.8,34.7 37.9,32.5 37.9,32.5 49.4,31.9 49.4,31.9 52.0,58.2 60.3,56.5 63.4,55.1 51.6,50.8 53.6,50.6 53.6,50.6 63.6,49.3 53.1,49.2 54.7,49.1 54.7,49.1 53.9,48.6
@@ -1453,6 +1725,30 @@ step Mine and smelt 100 Mithril Bar
   area Alterac Mountains "The Uplands" lvl 30 count 1 lap 605 yield 0.8 items 3858,7912 only Alliance respawn 600 at 54.4,51.7 55.6,50.1 59.6,23.2 51.0,16.9 44.4,13.6 36.9,31.8 dots 42.8,34.7 37.9,32.5 53.6,50.6 54.7,49.1 42.8,34.7 42.8,34.7 37.9,32.5 37.9,32.5 53.6,50.6 53.6,50.6 54.7,49.1 54.7,49.1 40.2,30.7 50.6,27.0 41.9,24.8 58.7,24.1 50.5,18.4 44.4,15.2
   area Burning Steppes "Dreadmaul Rock" lvl 50 count 1 lap 606 yield 0.8 items 3858,7912 respawn 600 at 74.7,57.5 85.8,49.3 84.6,41.2 68.8,35.3 dots 76.7,47.4 76.3,44.1 84.8,48.8 77.6,42.2 71.4,39.3 76.7,47.4 76.3,44.1 77.5,44.0 75.0,56.0 84.8,48.8 77.6,42.2 83.6,41.6 71.4,39.3 69.6,36.2 75.0,56.0 84.8,48.8 84.8,48.8 76.7,47.4 76.7,47.4 76.3,44.1 76.3,44.1 77.5,44.0 77.6,42.2 77.6,42.2 83.6,41.6 71.4,39.3 71.4,39.3 69.6,36.2
   area Burning Steppes "Dreadmaul Rock" lvl 51 count 2 lap 609 yield 1.2 items 3858,7912 respawn 600 at 74.6,57.4 85.7,49.6 84.6,41.3 84.0,38.5 68.7,35.5 dots 76.7,47.4 76.3,44.1 80.3,40.7 84.8,48.8 77.6,42.2 83.1,39.3 71.4,39.3 76.7,47.4 76.3,44.1 77.5,44.0 80.3,40.7 75.0,56.0 84.8,48.8 77.6,42.2 83.6,41.6 83.1,39.3 71.4,39.3 69.6,36.2 75.0,56.0 84.8,48.8 84.8,48.8 76.7,47.4 76.7,47.4 76.3,44.1 76.3,44.1 77.5,44.0 77.6,42.2 77.6,42.2 83.6,41.6 80.3,40.7 80.3,40.7 83.1,39.3 83.1,39.3 71.4,39.3 71.4,39.3 69.6,36.2
+
+step Learn Smelt Mithril
+  when !knows 9964
+  when !knows 10097
+  tip Taught at Mining 175, before the part of the guide you started from.
+  learn 10097
+
+step Go to a forge
+  when !knows 9964
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 100 Mithril Bars · Professions tab (K by default)
+  when !knows 9964
+  craft 10097 x100
 
 step Get 60 Mageweave Cloth
   when !knows 9964
@@ -1503,7 +1799,7 @@ step Go to an anvil
 
 step Craft 10 Mithril Coifs until 225
   when !knows 9964
-  tip About 10 crafts. Armorsmithing later? Keep 2: its quest asks for them.
+  tip About 10 crafts. The Armorsmithing quest asks for 2 of these.
   craft 9961 until 225
 
 section Blacksmithing 225-235
@@ -1534,10 +1830,10 @@ step Craft 16 Dense Sharpening Stones until 235
 
 section Blacksmithing 235-240
 
-step Mine and smelt 154 Mithril Bar
+step Mine 154 Mithril Ore
   when !knows 9964
   tip For 11 Heavy Mithril Boots.
-  collect 3860 x154 gather Mining 230
+  collect 3858 x154 gather Mining 230
   area Badlands "Camp Cagg" lvl 44 count 5 lap 623 yield 4.1 items 3858,7912 only Horde respawn 600 at 7.9,97.6 16.1,93.3 26.4,77.6 23.6,72.3 18.7,68.8 9.0,63.6 3.0,79.5 6.1,96.9 dots 8.3,95.9 6.7,95.4 10.1,92.9 15.2,92.1 8.5,90.6 6.5,90.2 7.6,89.8 10.2,89.6 9.5,88.0 15.1,85.8 20.8,82.2 4.0,80.4 6.1,77.3 7.6,73.3 15.0,92.1 16.2,88.1 15.1,81.7 11.5,77.9 9.1,65.4 8.3,95.9 8.3,95.9 6.7,95.4 6.7,95.4 7.6,93.8 10.1,92.9 10.1,92.9 15.2,92.1 15.2,92.1 15.0,92.1 15.0,92.1 7.4,91.7 8.5,90.6 8.5,90.6 8.9,90.2 6.5,90.2 6.5,90.2 7.6,89.8 7.6,89.8 10.2,89.6 10.2,89.6
   area Badlands "Camp Cagg" lvl 44 count 4 lap 622 yield 3.9 items 3858,7912 only Alliance respawn 600 at 7.9,97.6 16.2,93.2 26.4,77.5 23.6,72.2 18.7,68.8 7.2,71.6 3.0,79.4 6.0,96.9 dots 8.3,95.9 6.7,95.4 10.1,92.9 15.2,92.1 8.5,90.6 6.5,90.2 7.6,89.8 10.2,89.6 9.5,88.0 15.1,85.8 20.8,82.2 4.0,80.4 6.1,77.3 7.6,73.3 15.0,92.1 16.2,88.1 15.1,81.7 11.5,77.9 8.3,95.9 8.3,95.9 6.7,95.4 6.7,95.4 7.6,93.8 10.1,92.9 10.1,92.9 15.2,92.1 15.2,92.1 15.0,92.1 15.0,92.1 7.4,91.7 8.5,90.6 8.5,90.6 8.9,90.2 6.5,90.2 6.5,90.2 7.6,89.8 7.6,89.8 10.2,89.6 10.2,89.6 16.2,88.1
   area Alterac Mountains "The Uplands" lvl 35 count 4 lap 619 yield 3.1 items 3858,7912 only Horde respawn 600 at 52.2,59.8 61.0,57.7 64.2,56.1 64.6,50.0 59.4,22.9 50.6,16.8 44.1,13.7 36.9,31.9 dots 51.6,41.7 55.1,40.6 52.7,36.8 42.8,34.7 37.9,32.5 49.4,31.9 53.6,50.6 54.7,49.1 53.9,48.6 54.1,46.5 52.2,46.1 50.5,45.5 54.0,45.3 50.2,43.4 48.3,34.3 47.5,33.0 48.0,32.7 51.6,41.7 51.6,41.7 55.1,40.6 55.1,40.6 52.7,36.8 52.7,36.8 42.8,34.7 42.8,34.7 37.9,32.5 37.9,32.5 49.4,31.9 49.4,31.9 52.0,58.2 60.3,56.5 63.4,55.1 51.6,50.8 53.6,50.6 53.6,50.6 63.6,49.3 53.1,49.2 54.7,49.1 54.7,49.1 53.9,48.6
@@ -1562,6 +1858,30 @@ step Mine and smelt 154 Mithril Bar
   area Alterac Mountains "The Uplands" lvl 30 count 1 lap 605 yield 0.8 items 3858,7912 only Alliance respawn 600 at 54.4,51.7 55.6,50.1 59.6,23.2 51.0,16.9 44.4,13.6 36.9,31.8 dots 42.8,34.7 37.9,32.5 53.6,50.6 54.7,49.1 42.8,34.7 42.8,34.7 37.9,32.5 37.9,32.5 53.6,50.6 53.6,50.6 54.7,49.1 54.7,49.1 40.2,30.7 50.6,27.0 41.9,24.8 58.7,24.1 50.5,18.4 44.4,15.2
   area Burning Steppes "Dreadmaul Rock" lvl 50 count 1 lap 606 yield 0.8 items 3858,7912 respawn 600 at 74.7,57.5 85.8,49.3 84.6,41.2 68.8,35.3 dots 76.7,47.4 76.3,44.1 84.8,48.8 77.6,42.2 71.4,39.3 76.7,47.4 76.3,44.1 77.5,44.0 75.0,56.0 84.8,48.8 77.6,42.2 83.6,41.6 71.4,39.3 69.6,36.2 75.0,56.0 84.8,48.8 84.8,48.8 76.7,47.4 76.7,47.4 76.3,44.1 76.3,44.1 77.5,44.0 77.6,42.2 77.6,42.2 83.6,41.6 71.4,39.3 71.4,39.3 69.6,36.2
   area Burning Steppes "Dreadmaul Rock" lvl 51 count 2 lap 609 yield 1.2 items 3858,7912 respawn 600 at 74.6,57.4 85.7,49.6 84.6,41.3 84.0,38.5 68.7,35.5 dots 76.7,47.4 76.3,44.1 80.3,40.7 84.8,48.8 77.6,42.2 83.1,39.3 71.4,39.3 76.7,47.4 76.3,44.1 77.5,44.0 80.3,40.7 75.0,56.0 84.8,48.8 77.6,42.2 83.6,41.6 83.1,39.3 71.4,39.3 69.6,36.2 75.0,56.0 84.8,48.8 84.8,48.8 76.7,47.4 76.7,47.4 76.3,44.1 76.3,44.1 77.5,44.0 77.6,42.2 77.6,42.2 83.6,41.6 80.3,40.7 80.3,40.7 83.1,39.3 83.1,39.3 71.4,39.3 71.4,39.3 69.6,36.2
+
+step Learn Smelt Mithril
+  when !knows 9964
+  when !knows 10097
+  tip Taught at Mining 175, before the part of the guide you started from.
+  learn 10097
+
+step Go to a forge
+  when !knows 9964
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 154 Mithril Bars · Professions tab (K by default)
+  when !knows 9964
+  craft 10097 x154
 
 step Get 44 Thick Leather
   when !knows 9964
@@ -1623,7 +1943,7 @@ step Go to an anvil
 
 step Craft 11 Heavy Mithril Boots until 240
   when !knows 9964
-  tip About 11 crafts. Armorsmithing later? Keep 2: its quest asks for them.
+  tip About 11 crafts. The Armorsmithing quest asks for 2 of these.
   craft 9968 until 240
 
 section Blacksmithing 240-245
@@ -1653,9 +1973,9 @@ step Learn Smelt Thorium
   tip The bars next are smelted from what you mine.
   learn 16153
 
-step Mine until Mining 300
+step Mine Truesilver, Small Thorium and Rich Thorium until Mining 300
   when !knows 9964
-  tip This area gives the Thorium Ore to Mining 300; the next one the rest.
+  tip This area gives part of what Imperial Plate Belt needs; the next one the rest.
   area Eastern Plaguelands "Northdale" lvl 55 count 2 lap 611 gain 2.0 items 10620,12365 respawn 600 at 75.6,71.1 85.1,46.7 84.2,35.3 73.3,27.6 66.7,61.7 dots 75.6,69.9 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 75.6,69.9 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7
   area Un'Goro Crater "Lakkari Tar Pits" lvl 52 count 4 lap 618 gain 1.8 items 10620,12365 respawn 600 at 55.0,36.3 59.9,36.1 63.3,34.6 70.6,19.2 70.0,15.2 69.0,13.8 68.1,12.9 56.1,10.8 38.3,15.3 44.7,35.9 dots 55.4,35.2 45.4,35.2 63.1,33.4 52.2,32.0 69.8,19.2 68.9,17.8 68.6,15.9 69.2,15.6 39.1,15.4 68.3,14.3 67.4,13.6 50.1,13.3 56.6,11.7 66.2,17.7 67.7,16.8 63.8,16.2 66.7,15.6 65.3,14.2 66.3,13.6 55.4,35.2 45.4,35.2 60.0,34.9 63.1,33.4 52.2,32.0 69.8,19.2 62.7,18.2 68.9,17.8 66.2,17.7 67.7,16.8 63.8,16.2 68.6,15.9 69.2,15.6 66.7,15.6 57.3,15.4 39.1,15.4 68.3,14.3 65.3,14.2 67.4,13.6 66.3,13.6 50.1,13.3
   area Eastern Plaguelands "Northdale" lvl 57 count 3 lap 668 gain 3.1 items 10620,12365 only Horde respawn 600 at 75.7,71.0 85.2,47.4 84.4,35.8 69.8,11.3 54.2,26.8 67.0,62.1 dots 69.9,12.5 75.6,69.9 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7 68.4,26.5 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 64.5,32.0 61.8,29.9 54.9,27.4 61.8,25.4 75.6,69.9 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 64.5,32.0 61.8,29.9 73.4,28.7 54.9,27.4 68.4,26.5 61.8,25.4 69.9,12.5
@@ -1665,10 +1985,10 @@ step Mine until Mining 300
   area Un'Goro Crater "The Marshlands" lvl 48 count 1 lap 606 gain 0.6 items 10620,12365 respawn 600 at 55.0,93.6 82.2,60.7 77.3,48.5 58.7,64.8 53.8,87.6 dots 55.5,92.6 54.4,86.8 61.7,84.9 59.4,65.4 76.5,61.6 81.5,61.2 76.8,49.5 55.5,92.6 54.4,86.8 61.7,84.9 59.4,65.4 76.5,61.6 81.5,61.2 78.9,57.7 76.8,49.5
   skill Mining 300
 
-step Mine and smelt 150 Thorium Bar
+step Mine 150 Thorium Ore
   when !knows 9964
   tip For 5 Imperial Plate Belts and the plans.
-  collect 12359 x150 gather Mining 275
+  collect 10620 x150 gather Mining 275
   area Eastern Plaguelands "Northdale" lvl 55 count 2 lap 611 yield 2.2 items 10620,12365 respawn 600 at 75.6,71.1 85.1,46.7 84.2,35.3 73.3,27.6 66.7,61.7 dots 75.6,69.9 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 75.6,69.9 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7
   area Un'Goro Crater "Lakkari Tar Pits" lvl 52 count 4 lap 618 yield 3.4 items 10620,12365 respawn 600 at 55.0,36.3 59.9,36.1 63.3,34.6 70.6,19.2 70.0,15.2 69.0,13.8 68.1,12.9 56.1,10.8 38.3,15.3 44.7,35.9 dots 55.4,35.2 45.4,35.2 63.1,33.4 52.2,32.0 69.8,19.2 68.9,17.8 68.6,15.9 69.2,15.6 39.1,15.4 68.3,14.3 67.4,13.6 50.1,13.3 56.6,11.7 66.2,17.7 67.7,16.8 63.8,16.2 66.7,15.6 65.3,14.2 66.3,13.6 55.4,35.2 45.4,35.2 60.0,34.9 63.1,33.4 52.2,32.0 69.8,19.2 62.7,18.2 68.9,17.8 66.2,17.7 67.7,16.8 63.8,16.2 68.6,15.9 69.2,15.6 66.7,15.6 57.3,15.4 39.1,15.4 68.3,14.3 65.3,14.2 67.4,13.6 66.3,13.6 50.1,13.3
   area Eastern Plaguelands "Northdale" lvl 57 count 3 lap 668 yield 3.2 items 10620,12365 only Horde respawn 600 at 75.7,71.0 85.2,47.4 84.4,35.8 69.8,11.3 54.2,26.8 67.0,62.1 dots 69.9,12.5 75.6,69.9 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7 68.4,26.5 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 64.5,32.0 61.8,29.9 54.9,27.4 61.8,25.4 75.6,69.9 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 64.5,32.0 61.8,29.9 73.4,28.7 54.9,27.4 68.4,26.5 61.8,25.4 69.9,12.5
@@ -1676,6 +1996,30 @@ step Mine and smelt 150 Thorium Bar
   area Eastern Plaguelands "Northpass Tower" lvl 58 count 2 lap 612 yield 2.3 items 10620,12365 only Alliance respawn 600 at 71.5,46.6 74.2,28.9 73.8,17.2 70.0,11.4 61.0,25.2 61.1,30.2 66.4,39.6 dots 65.4,22.6 70.1,20.0 73.3,18.1 69.9,12.5 71.3,45.5 73.4,28.7 68.4,26.5 68.7,40.7 66.6,38.5 64.5,32.0 61.8,29.9 61.8,25.4 71.3,45.5 68.7,40.7 66.6,38.5 64.5,32.0 61.8,29.9 73.4,28.7 68.4,26.5 61.8,25.4 65.4,22.6 70.1,20.0 73.3,18.1 69.9,12.5
   area Un'Goro Crater "Lakkari Tar Pits" lvl 51 count 2 lap 608 yield 1.5 items 10620,12365 respawn 600 at 55.5,36.4 60.5,35.8 63.8,34.1 72.4,24.4 70.6,18.9 56.8,10.5 38.3,14.9 44.8,36.0 dots 55.4,35.2 45.4,35.2 63.1,33.4 52.2,32.0 69.8,19.2 39.1,15.4 50.1,13.3 56.6,11.7 55.4,35.2 45.4,35.2 60.0,34.9 63.1,33.4 52.2,32.0 71.6,24.4 69.8,19.2 57.3,15.4 39.1,15.4 50.1,13.3 56.6,11.7
   area Un'Goro Crater "The Marshlands" lvl 48 count 1 lap 606 yield 1.1 items 10620,12365 respawn 600 at 55.0,93.6 82.2,60.7 77.3,48.5 58.7,64.8 53.8,87.6 dots 55.5,92.6 54.4,86.8 61.7,84.9 59.4,65.4 76.5,61.6 81.5,61.2 76.8,49.5 55.5,92.6 54.4,86.8 61.7,84.9 59.4,65.4 76.5,61.6 81.5,61.2 78.9,57.7 76.8,49.5
+
+step Learn Smelt Thorium
+  when !knows 9964
+  when !knows 16153
+  tip Taught at Mining 250, before the part of the guide you started from.
+  learn 16153
+
+step Go to a forge
+  when !knows 9964
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 150 Thorium Bars · Professions tab (K by default)
+  when !knows 9964
+  craft 16153 x150
 
 step Reach level 50
   when !knows 9964
@@ -1696,10 +2040,11 @@ step Hand in Imperial Plate Bracer
   when has 12359 x20
   turnin 7655 direct
 
-step Learn Imperial Plate Belt
+step Use Plans: Imperial Plate Belt
   when !knows 9964
-  tip From the plans in your bags.
-  learn 16647
+  when !knows 16647
+  tip It teaches Imperial Plate Belt.
+  use 12688
 
 step Go to an anvil
   when !knows 9964
@@ -1753,8 +2098,8 @@ step Learn Smelt Thorium
   tip The bars next are smelted from what you mine.
   learn 16153
 
-step Mine until Mining 300
-  tip This area gives the Thorium Ore to Mining 300; the next one the rest.
+step Mine Truesilver, Small Thorium and Rich Thorium until Mining 300
+  tip This area gives part of what Imperial Plate Bracers needs; the next one the rest.
   area Eastern Plaguelands "Northdale" lvl 55 count 2 lap 611 gain 2.0 items 10620,12365 respawn 600 at 75.6,71.1 85.1,46.7 84.2,35.3 73.3,27.6 66.7,61.7 dots 75.6,69.9 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 75.6,69.9 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7
   area Un'Goro Crater "Lakkari Tar Pits" lvl 52 count 4 lap 618 gain 1.8 items 10620,12365 respawn 600 at 55.0,36.3 59.9,36.1 63.3,34.6 70.6,19.2 70.0,15.2 69.0,13.8 68.1,12.9 56.1,10.8 38.3,15.3 44.7,35.9 dots 55.4,35.2 45.4,35.2 63.1,33.4 52.2,32.0 69.8,19.2 68.9,17.8 68.6,15.9 69.2,15.6 39.1,15.4 68.3,14.3 67.4,13.6 50.1,13.3 56.6,11.7 66.2,17.7 67.7,16.8 63.8,16.2 66.7,15.6 65.3,14.2 66.3,13.6 55.4,35.2 45.4,35.2 60.0,34.9 63.1,33.4 52.2,32.0 69.8,19.2 62.7,18.2 68.9,17.8 66.2,17.7 67.7,16.8 63.8,16.2 68.6,15.9 69.2,15.6 66.7,15.6 57.3,15.4 39.1,15.4 68.3,14.3 65.3,14.2 67.4,13.6 66.3,13.6 50.1,13.3
   area Eastern Plaguelands "Northdale" lvl 57 count 3 lap 668 gain 3.1 items 10620,12365 only Horde respawn 600 at 75.7,71.0 85.2,47.4 84.4,35.8 69.8,11.3 54.2,26.8 67.0,62.1 dots 69.9,12.5 75.6,69.9 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7 68.4,26.5 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 64.5,32.0 61.8,29.9 54.9,27.4 61.8,25.4 75.6,69.9 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 64.5,32.0 61.8,29.9 73.4,28.7 54.9,27.4 68.4,26.5 61.8,25.4 69.9,12.5
@@ -1764,9 +2109,9 @@ step Mine until Mining 300
   area Un'Goro Crater "The Marshlands" lvl 48 count 1 lap 606 gain 0.6 items 10620,12365 respawn 600 at 55.0,93.6 82.2,60.7 77.3,48.5 58.7,64.8 53.8,87.6 dots 55.5,92.6 54.4,86.8 61.7,84.9 59.4,65.4 76.5,61.6 81.5,61.2 76.8,49.5 55.5,92.6 54.4,86.8 61.7,84.9 59.4,65.4 76.5,61.6 81.5,61.2 78.9,57.7 76.8,49.5
   skill Mining 300
 
-step Mine and smelt 560 Thorium Bar
+step Mine 560 Thorium Ore
   tip For 27 Imperial Plate Bracers and the plans.
-  collect 12359 x560 gather Mining 275
+  collect 10620 x560 gather Mining 275
   area Eastern Plaguelands "Northdale" lvl 55 count 2 lap 611 yield 2.2 items 10620,12365 respawn 600 at 75.6,71.1 85.1,46.7 84.2,35.3 73.3,27.6 66.7,61.7 dots 75.6,69.9 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 75.6,69.9 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7
   area Un'Goro Crater "Lakkari Tar Pits" lvl 52 count 4 lap 618 yield 3.4 items 10620,12365 respawn 600 at 55.0,36.3 59.9,36.1 63.3,34.6 70.6,19.2 70.0,15.2 69.0,13.8 68.1,12.9 56.1,10.8 38.3,15.3 44.7,35.9 dots 55.4,35.2 45.4,35.2 63.1,33.4 52.2,32.0 69.8,19.2 68.9,17.8 68.6,15.9 69.2,15.6 39.1,15.4 68.3,14.3 67.4,13.6 50.1,13.3 56.6,11.7 66.2,17.7 67.7,16.8 63.8,16.2 66.7,15.6 65.3,14.2 66.3,13.6 55.4,35.2 45.4,35.2 60.0,34.9 63.1,33.4 52.2,32.0 69.8,19.2 62.7,18.2 68.9,17.8 66.2,17.7 67.7,16.8 63.8,16.2 68.6,15.9 69.2,15.6 66.7,15.6 57.3,15.4 39.1,15.4 68.3,14.3 65.3,14.2 67.4,13.6 66.3,13.6 50.1,13.3
   area Eastern Plaguelands "Northdale" lvl 57 count 3 lap 668 yield 3.2 items 10620,12365 only Horde respawn 600 at 75.7,71.0 85.2,47.4 84.4,35.8 69.8,11.3 54.2,26.8 67.0,62.1 dots 69.9,12.5 75.6,69.9 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7 68.4,26.5 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 64.5,32.0 61.8,29.9 54.9,27.4 61.8,25.4 75.6,69.9 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 64.5,32.0 61.8,29.9 73.4,28.7 54.9,27.4 68.4,26.5 61.8,25.4 69.9,12.5
@@ -1774,6 +2119,27 @@ step Mine and smelt 560 Thorium Bar
   area Eastern Plaguelands "Northpass Tower" lvl 58 count 2 lap 612 yield 2.3 items 10620,12365 only Alliance respawn 600 at 71.5,46.6 74.2,28.9 73.8,17.2 70.0,11.4 61.0,25.2 61.1,30.2 66.4,39.6 dots 65.4,22.6 70.1,20.0 73.3,18.1 69.9,12.5 71.3,45.5 73.4,28.7 68.4,26.5 68.7,40.7 66.6,38.5 64.5,32.0 61.8,29.9 61.8,25.4 71.3,45.5 68.7,40.7 66.6,38.5 64.5,32.0 61.8,29.9 73.4,28.7 68.4,26.5 61.8,25.4 65.4,22.6 70.1,20.0 73.3,18.1 69.9,12.5
   area Un'Goro Crater "Lakkari Tar Pits" lvl 51 count 2 lap 608 yield 1.5 items 10620,12365 respawn 600 at 55.5,36.4 60.5,35.8 63.8,34.1 72.4,24.4 70.6,18.9 56.8,10.5 38.3,14.9 44.8,36.0 dots 55.4,35.2 45.4,35.2 63.1,33.4 52.2,32.0 69.8,19.2 39.1,15.4 50.1,13.3 56.6,11.7 55.4,35.2 45.4,35.2 60.0,34.9 63.1,33.4 52.2,32.0 71.6,24.4 69.8,19.2 57.3,15.4 39.1,15.4 50.1,13.3 56.6,11.7
   area Un'Goro Crater "The Marshlands" lvl 48 count 1 lap 606 yield 1.1 items 10620,12365 respawn 600 at 55.0,93.6 82.2,60.7 77.3,48.5 58.7,64.8 53.8,87.6 dots 55.5,92.6 54.4,86.8 61.7,84.9 59.4,65.4 76.5,61.6 81.5,61.2 76.8,49.5 55.5,92.6 54.4,86.8 61.7,84.9 59.4,65.4 76.5,61.6 81.5,61.2 78.9,57.7 76.8,49.5
+
+step Learn Smelt Thorium
+  when !knows 16153
+  tip Taught at Mining 250, before the part of the guide you started from.
+  learn 16153
+
+step Go to a forge
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 560 Thorium Bars · Professions tab (K by default)
+  craft 16153 x560
 
 step Reach level 50
   tip A Blue Light Bargain asks for level 50.
@@ -1786,9 +2152,10 @@ step Hand in Imperial Plate Bracer
   when has 12359 x20
   turnin 7655 direct
 
-step Learn Imperial Plate Bracers
-  tip From the plans in your bags.
-  learn 16649
+step Use Plans: Imperial Plate Bracers
+  when !knows 16649
+  tip It teaches Imperial Plate Bracers.
+  use 12690
 
 step Go to an anvil
   goto 51.8,40.8 "Anvil" map 1411 nearest only Horde
@@ -1847,23 +2214,24 @@ step Buy Plans: Thorium Leggings at the Auction House
   auction 12704 x1 either
   task "None listed, or too dear" either
 
-step Learn Radiant Boots
+step Use Plans: Radiant Boots
   when has 12697
-  tip From the plans in your bags.
-  learn 16656
+  when !knows 16656
+  tip It teaches Radiant Boots.
+  use 12697
 
-step Get 88 Heart of Fire
+step Get 88 Hearts of Fire
   when knows 16656
   when has 12713
   tip For 22 Radiant Boots.
   collect 7077 x88 nearest gather levels 44-55
   auction 7077 x88
 
-step Mine and smelt 308 Thorium Bar
+step Mine 308 Thorium Ore
   when knows 16656
   when has 12713
   tip For 22 Radiant Boots.
-  collect 12359 x308 gather Mining 275
+  collect 10620 x308 gather Mining 275
   area Eastern Plaguelands "Northdale" lvl 55 count 2 lap 611 yield 2.2 items 10620,12365 respawn 600 at 75.6,71.1 85.1,46.7 84.2,35.3 73.3,27.6 66.7,61.7 dots 75.6,69.9 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 75.6,69.9 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7
   area Un'Goro Crater "Lakkari Tar Pits" lvl 52 count 4 lap 618 yield 3.4 items 10620,12365 respawn 600 at 55.0,36.3 59.9,36.1 63.3,34.6 70.6,19.2 70.0,15.2 69.0,13.8 68.1,12.9 56.1,10.8 38.3,15.3 44.7,35.9 dots 55.4,35.2 45.4,35.2 63.1,33.4 52.2,32.0 69.8,19.2 68.9,17.8 68.6,15.9 69.2,15.6 39.1,15.4 68.3,14.3 67.4,13.6 50.1,13.3 56.6,11.7 66.2,17.7 67.7,16.8 63.8,16.2 66.7,15.6 65.3,14.2 66.3,13.6 55.4,35.2 45.4,35.2 60.0,34.9 63.1,33.4 52.2,32.0 69.8,19.2 62.7,18.2 68.9,17.8 66.2,17.7 67.7,16.8 63.8,16.2 68.6,15.9 69.2,15.6 66.7,15.6 57.3,15.4 39.1,15.4 68.3,14.3 65.3,14.2 67.4,13.6 66.3,13.6 50.1,13.3
   area Eastern Plaguelands "Northdale" lvl 57 count 3 lap 668 yield 3.2 items 10620,12365 only Horde respawn 600 at 75.7,71.0 85.2,47.4 84.4,35.8 69.8,11.3 54.2,26.8 67.0,62.1 dots 69.9,12.5 75.6,69.9 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7 68.4,26.5 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 64.5,32.0 61.8,29.9 54.9,27.4 61.8,25.4 75.6,69.9 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 64.5,32.0 61.8,29.9 73.4,28.7 54.9,27.4 68.4,26.5 61.8,25.4 69.9,12.5
@@ -1871,6 +2239,33 @@ step Mine and smelt 308 Thorium Bar
   area Eastern Plaguelands "Northpass Tower" lvl 58 count 2 lap 612 yield 2.3 items 10620,12365 only Alliance respawn 600 at 71.5,46.6 74.2,28.9 73.8,17.2 70.0,11.4 61.0,25.2 61.1,30.2 66.4,39.6 dots 65.4,22.6 70.1,20.0 73.3,18.1 69.9,12.5 71.3,45.5 73.4,28.7 68.4,26.5 68.7,40.7 66.6,38.5 64.5,32.0 61.8,29.9 61.8,25.4 71.3,45.5 68.7,40.7 66.6,38.5 64.5,32.0 61.8,29.9 73.4,28.7 68.4,26.5 61.8,25.4 65.4,22.6 70.1,20.0 73.3,18.1 69.9,12.5
   area Un'Goro Crater "Lakkari Tar Pits" lvl 51 count 2 lap 608 yield 1.5 items 10620,12365 respawn 600 at 55.5,36.4 60.5,35.8 63.8,34.1 72.4,24.4 70.6,18.9 56.8,10.5 38.3,14.9 44.8,36.0 dots 55.4,35.2 45.4,35.2 63.1,33.4 52.2,32.0 69.8,19.2 39.1,15.4 50.1,13.3 56.6,11.7 55.4,35.2 45.4,35.2 60.0,34.9 63.1,33.4 52.2,32.0 71.6,24.4 69.8,19.2 57.3,15.4 39.1,15.4 50.1,13.3 56.6,11.7
   area Un'Goro Crater "The Marshlands" lvl 48 count 1 lap 606 yield 1.1 items 10620,12365 respawn 600 at 55.0,93.6 82.2,60.7 77.3,48.5 58.7,64.8 53.8,87.6 dots 55.5,92.6 54.4,86.8 61.7,84.9 59.4,65.4 76.5,61.6 81.5,61.2 76.8,49.5 55.5,92.6 54.4,86.8 61.7,84.9 59.4,65.4 76.5,61.6 81.5,61.2 78.9,57.7 76.8,49.5
+
+step Learn Smelt Thorium
+  when knows 16656
+  when has 12713
+  when !knows 16153
+  tip Taught at Mining 250, before the part of the guide you started from.
+  learn 16153
+
+step Go to a forge
+  when knows 16656
+  when has 12713
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 308 Thorium Bars · Professions tab (K by default)
+  when knows 16656
+  when has 12713
+  craft 16153 x308
 
 step Go to an anvil
   when knows 16656
@@ -1918,18 +2313,18 @@ step Craft 22 Radiant Boots until 290
 
 section Blacksmithing 290-300
 
-step Get 40 Heart of Fire
+step Get 40 Hearts of Fire
   when knows 16656
   when has 12713
   tip For 10 Radiant Leggings.
   collect 7077 x40 nearest gather levels 44-55
   auction 7077 x40
 
-step Mine and smelt 200 Thorium Bar
+step Mine 200 Thorium Ore
   when knows 16656
   when has 12713
   tip For 10 Radiant Leggings.
-  collect 12359 x200 gather Mining 275
+  collect 10620 x200 gather Mining 275
   area Eastern Plaguelands "Northdale" lvl 55 count 2 lap 611 yield 2.2 items 10620,12365 respawn 600 at 75.6,71.1 85.1,46.7 84.2,35.3 73.3,27.6 66.7,61.7 dots 75.6,69.9 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 75.6,69.9 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7
   area Un'Goro Crater "Lakkari Tar Pits" lvl 52 count 4 lap 618 yield 3.4 items 10620,12365 respawn 600 at 55.0,36.3 59.9,36.1 63.3,34.6 70.6,19.2 70.0,15.2 69.0,13.8 68.1,12.9 56.1,10.8 38.3,15.3 44.7,35.9 dots 55.4,35.2 45.4,35.2 63.1,33.4 52.2,32.0 69.8,19.2 68.9,17.8 68.6,15.9 69.2,15.6 39.1,15.4 68.3,14.3 67.4,13.6 50.1,13.3 56.6,11.7 66.2,17.7 67.7,16.8 63.8,16.2 66.7,15.6 65.3,14.2 66.3,13.6 55.4,35.2 45.4,35.2 60.0,34.9 63.1,33.4 52.2,32.0 69.8,19.2 62.7,18.2 68.9,17.8 66.2,17.7 67.7,16.8 63.8,16.2 68.6,15.9 69.2,15.6 66.7,15.6 57.3,15.4 39.1,15.4 68.3,14.3 65.3,14.2 67.4,13.6 66.3,13.6 50.1,13.3
   area Eastern Plaguelands "Northdale" lvl 57 count 3 lap 668 yield 3.2 items 10620,12365 only Horde respawn 600 at 75.7,71.0 85.2,47.4 84.4,35.8 69.8,11.3 54.2,26.8 67.0,62.1 dots 69.9,12.5 75.6,69.9 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7 68.4,26.5 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 64.5,32.0 61.8,29.9 54.9,27.4 61.8,25.4 75.6,69.9 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 64.5,32.0 61.8,29.9 73.4,28.7 54.9,27.4 68.4,26.5 61.8,25.4 69.9,12.5
@@ -1938,11 +2333,39 @@ step Mine and smelt 200 Thorium Bar
   area Un'Goro Crater "Lakkari Tar Pits" lvl 51 count 2 lap 608 yield 1.5 items 10620,12365 respawn 600 at 55.5,36.4 60.5,35.8 63.8,34.1 72.4,24.4 70.6,18.9 56.8,10.5 38.3,14.9 44.8,36.0 dots 55.4,35.2 45.4,35.2 63.1,33.4 52.2,32.0 69.8,19.2 39.1,15.4 50.1,13.3 56.6,11.7 55.4,35.2 45.4,35.2 60.0,34.9 63.1,33.4 52.2,32.0 71.6,24.4 69.8,19.2 57.3,15.4 39.1,15.4 50.1,13.3 56.6,11.7
   area Un'Goro Crater "The Marshlands" lvl 48 count 1 lap 606 yield 1.1 items 10620,12365 respawn 600 at 55.0,93.6 82.2,60.7 77.3,48.5 58.7,64.8 53.8,87.6 dots 55.5,92.6 54.4,86.8 61.7,84.9 59.4,65.4 76.5,61.6 81.5,61.2 76.8,49.5 55.5,92.6 54.4,86.8 61.7,84.9 59.4,65.4 76.5,61.6 81.5,61.2 78.9,57.7 76.8,49.5
 
-step Learn Radiant Leggings
+step Learn Smelt Thorium
   when knows 16656
   when has 12713
-  tip From the plans in your bags.
-  learn 16725
+  when !knows 16153
+  tip Taught at Mining 250, before the part of the guide you started from.
+  learn 16153
+
+step Go to a forge
+  when knows 16656
+  when has 12713
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 200 Thorium Bars · Professions tab (K by default)
+  when knows 16656
+  when has 12713
+  craft 16153 x200
+
+step Use Plans: Radiant Leggings
+  when knows 16656
+  when has 12713
+  when !knows 16725
+  tip It teaches Radiant Leggings.
+  use 12713
 
 step Go to an anvil
   when knows 16656
@@ -1990,7 +2413,7 @@ step Craft 10 Radiant Leggings until 300
 
 section Blacksmithing 270-290
 
-step Get 88 Heart of Fire
+step Get 88 Hearts of Fire
   when !has 12713
   when !knows 16725
   when knows 16656
@@ -1998,12 +2421,12 @@ step Get 88 Heart of Fire
   collect 7077 x88 nearest gather levels 44-55
   auction 7077 x88
 
-step Mine and smelt 308 Thorium Bar
+step Mine 308 Thorium Ore
   when !has 12713
   when !knows 16725
   when knows 16656
   tip For 22 Radiant Boots.
-  collect 12359 x308 gather Mining 275
+  collect 10620 x308 gather Mining 275
   area Eastern Plaguelands "Northdale" lvl 55 count 2 lap 611 yield 2.2 items 10620,12365 respawn 600 at 75.6,71.1 85.1,46.7 84.2,35.3 73.3,27.6 66.7,61.7 dots 75.6,69.9 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 75.6,69.9 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7
   area Un'Goro Crater "Lakkari Tar Pits" lvl 52 count 4 lap 618 yield 3.4 items 10620,12365 respawn 600 at 55.0,36.3 59.9,36.1 63.3,34.6 70.6,19.2 70.0,15.2 69.0,13.8 68.1,12.9 56.1,10.8 38.3,15.3 44.7,35.9 dots 55.4,35.2 45.4,35.2 63.1,33.4 52.2,32.0 69.8,19.2 68.9,17.8 68.6,15.9 69.2,15.6 39.1,15.4 68.3,14.3 67.4,13.6 50.1,13.3 56.6,11.7 66.2,17.7 67.7,16.8 63.8,16.2 66.7,15.6 65.3,14.2 66.3,13.6 55.4,35.2 45.4,35.2 60.0,34.9 63.1,33.4 52.2,32.0 69.8,19.2 62.7,18.2 68.9,17.8 66.2,17.7 67.7,16.8 63.8,16.2 68.6,15.9 69.2,15.6 66.7,15.6 57.3,15.4 39.1,15.4 68.3,14.3 65.3,14.2 67.4,13.6 66.3,13.6 50.1,13.3
   area Eastern Plaguelands "Northdale" lvl 57 count 3 lap 668 yield 3.2 items 10620,12365 only Horde respawn 600 at 75.7,71.0 85.2,47.4 84.4,35.8 69.8,11.3 54.2,26.8 67.0,62.1 dots 69.9,12.5 75.6,69.9 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7 68.4,26.5 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 64.5,32.0 61.8,29.9 54.9,27.4 61.8,25.4 75.6,69.9 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 64.5,32.0 61.8,29.9 73.4,28.7 54.9,27.4 68.4,26.5 61.8,25.4 69.9,12.5
@@ -2011,6 +2434,44 @@ step Mine and smelt 308 Thorium Bar
   area Eastern Plaguelands "Northpass Tower" lvl 58 count 2 lap 612 yield 2.3 items 10620,12365 only Alliance respawn 600 at 71.5,46.6 74.2,28.9 73.8,17.2 70.0,11.4 61.0,25.2 61.1,30.2 66.4,39.6 dots 65.4,22.6 70.1,20.0 73.3,18.1 69.9,12.5 71.3,45.5 73.4,28.7 68.4,26.5 68.7,40.7 66.6,38.5 64.5,32.0 61.8,29.9 61.8,25.4 71.3,45.5 68.7,40.7 66.6,38.5 64.5,32.0 61.8,29.9 73.4,28.7 68.4,26.5 61.8,25.4 65.4,22.6 70.1,20.0 73.3,18.1 69.9,12.5
   area Un'Goro Crater "Lakkari Tar Pits" lvl 51 count 2 lap 608 yield 1.5 items 10620,12365 respawn 600 at 55.5,36.4 60.5,35.8 63.8,34.1 72.4,24.4 70.6,18.9 56.8,10.5 38.3,14.9 44.8,36.0 dots 55.4,35.2 45.4,35.2 63.1,33.4 52.2,32.0 69.8,19.2 39.1,15.4 50.1,13.3 56.6,11.7 55.4,35.2 45.4,35.2 60.0,34.9 63.1,33.4 52.2,32.0 71.6,24.4 69.8,19.2 57.3,15.4 39.1,15.4 50.1,13.3 56.6,11.7
   area Un'Goro Crater "The Marshlands" lvl 48 count 1 lap 606 yield 1.1 items 10620,12365 respawn 600 at 55.0,93.6 82.2,60.7 77.3,48.5 58.7,64.8 53.8,87.6 dots 55.5,92.6 54.4,86.8 61.7,84.9 59.4,65.4 76.5,61.6 81.5,61.2 76.8,49.5 55.5,92.6 54.4,86.8 61.7,84.9 59.4,65.4 76.5,61.6 81.5,61.2 78.9,57.7 76.8,49.5
+
+step Learn Smelt Thorium
+  when !has 12713
+  when !knows 16725
+  when knows 16656
+  when !knows 16153
+  tip Taught at Mining 250, before the part of the guide you started from.
+  learn 16153
+
+step Go to a forge
+  when !has 12713
+  when !knows 16725
+  when knows 16656
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 308 Thorium Bars · Professions tab (K by default)
+  when !has 12713
+  when !knows 16725
+  when knows 16656
+  craft 16153 x308
+
+step Use Plans: Radiant Boots
+  when !has 12713
+  when !knows 16725
+  when knows 16656
+  when !knows 16656
+  tip Taught at 270, before the part of the guide you started from.
+  use 12697
 
 step Go to an anvil
   when !has 12713
@@ -2067,12 +2528,12 @@ step Get 20 Star Ruby
   tip For 10 Imperial Plate Leggings.
   auction 7910 x20
 
-step Mine and smelt 500 Thorium Bar
+step Mine 500 Thorium Ore
   when !has 12713
   when !knows 16725
   when knows 16656
   tip For 10 Imperial Plate Leggings and the plans.
-  collect 12359 x500 gather Mining 275
+  collect 10620 x500 gather Mining 275
   area Eastern Plaguelands "Northdale" lvl 55 count 2 lap 611 yield 2.2 items 10620,12365 respawn 600 at 75.6,71.1 85.1,46.7 84.2,35.3 73.3,27.6 66.7,61.7 dots 75.6,69.9 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 75.6,69.9 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7
   area Un'Goro Crater "Lakkari Tar Pits" lvl 52 count 4 lap 618 yield 3.4 items 10620,12365 respawn 600 at 55.0,36.3 59.9,36.1 63.3,34.6 70.6,19.2 70.0,15.2 69.0,13.8 68.1,12.9 56.1,10.8 38.3,15.3 44.7,35.9 dots 55.4,35.2 45.4,35.2 63.1,33.4 52.2,32.0 69.8,19.2 68.9,17.8 68.6,15.9 69.2,15.6 39.1,15.4 68.3,14.3 67.4,13.6 50.1,13.3 56.6,11.7 66.2,17.7 67.7,16.8 63.8,16.2 66.7,15.6 65.3,14.2 66.3,13.6 55.4,35.2 45.4,35.2 60.0,34.9 63.1,33.4 52.2,32.0 69.8,19.2 62.7,18.2 68.9,17.8 66.2,17.7 67.7,16.8 63.8,16.2 68.6,15.9 69.2,15.6 66.7,15.6 57.3,15.4 39.1,15.4 68.3,14.3 65.3,14.2 67.4,13.6 66.3,13.6 50.1,13.3
   area Eastern Plaguelands "Northdale" lvl 57 count 3 lap 668 yield 3.2 items 10620,12365 only Horde respawn 600 at 75.7,71.0 85.2,47.4 84.4,35.8 69.8,11.3 54.2,26.8 67.0,62.1 dots 69.9,12.5 75.6,69.9 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7 68.4,26.5 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 64.5,32.0 61.8,29.9 54.9,27.4 61.8,25.4 75.6,69.9 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 64.5,32.0 61.8,29.9 73.4,28.7 54.9,27.4 68.4,26.5 61.8,25.4 69.9,12.5
@@ -2081,6 +2542,36 @@ step Mine and smelt 500 Thorium Bar
   area Un'Goro Crater "Lakkari Tar Pits" lvl 51 count 2 lap 608 yield 1.5 items 10620,12365 respawn 600 at 55.5,36.4 60.5,35.8 63.8,34.1 72.4,24.4 70.6,18.9 56.8,10.5 38.3,14.9 44.8,36.0 dots 55.4,35.2 45.4,35.2 63.1,33.4 52.2,32.0 69.8,19.2 39.1,15.4 50.1,13.3 56.6,11.7 55.4,35.2 45.4,35.2 60.0,34.9 63.1,33.4 52.2,32.0 71.6,24.4 69.8,19.2 57.3,15.4 39.1,15.4 50.1,13.3 56.6,11.7
   area Un'Goro Crater "The Marshlands" lvl 48 count 1 lap 606 yield 1.1 items 10620,12365 respawn 600 at 55.0,93.6 82.2,60.7 77.3,48.5 58.7,64.8 53.8,87.6 dots 55.5,92.6 54.4,86.8 61.7,84.9 59.4,65.4 76.5,61.6 81.5,61.2 76.8,49.5 55.5,92.6 54.4,86.8 61.7,84.9 59.4,65.4 76.5,61.6 81.5,61.2 78.9,57.7 76.8,49.5
 
+step Learn Smelt Thorium
+  when !has 12713
+  when !knows 16725
+  when knows 16656
+  when !knows 16153
+  tip Taught at Mining 250, before the part of the guide you started from.
+  learn 16153
+
+step Go to a forge
+  when !has 12713
+  when !knows 16725
+  when knows 16656
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 500 Thorium Bars · Professions tab (K by default)
+  when !has 12713
+  when !knows 16725
+  when knows 16656
+  craft 16153 x500
+
 step Hand in Imperial Plate Leggings
   when !has 12713
   when !knows 16725
@@ -2088,12 +2579,13 @@ step Hand in Imperial Plate Leggings
   when has 12359 x60
   turnin 7658 direct
 
-step Learn Imperial Plate Leggings
+step Use Plans: Imperial Plate Leggings
   when !has 12713
   when !knows 16725
   when knows 16656
-  tip From the plans in your bags.
-  learn 16730
+  when !knows 16730
+  tip It teaches Imperial Plate Leggings.
+  use 12715
 
 step Go to an anvil
   when !has 12713
@@ -2149,11 +2641,11 @@ step Get 11 Star Ruby
   tip For 11 Imperial Plate Bracers.
   auction 7910 x11
 
-step Mine and smelt 220 Thorium Bar
+step Mine 220 Thorium Ore
   when !knows 16656
   when has 12704
   tip For 11 Imperial Plate Bracers.
-  collect 12359 x220 gather Mining 275
+  collect 10620 x220 gather Mining 275
   area Eastern Plaguelands "Northdale" lvl 55 count 2 lap 611 yield 2.2 items 10620,12365 respawn 600 at 75.6,71.1 85.1,46.7 84.2,35.3 73.3,27.6 66.7,61.7 dots 75.6,69.9 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 75.6,69.9 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7
   area Un'Goro Crater "Lakkari Tar Pits" lvl 52 count 4 lap 618 yield 3.4 items 10620,12365 respawn 600 at 55.0,36.3 59.9,36.1 63.3,34.6 70.6,19.2 70.0,15.2 69.0,13.8 68.1,12.9 56.1,10.8 38.3,15.3 44.7,35.9 dots 55.4,35.2 45.4,35.2 63.1,33.4 52.2,32.0 69.8,19.2 68.9,17.8 68.6,15.9 69.2,15.6 39.1,15.4 68.3,14.3 67.4,13.6 50.1,13.3 56.6,11.7 66.2,17.7 67.7,16.8 63.8,16.2 66.7,15.6 65.3,14.2 66.3,13.6 55.4,35.2 45.4,35.2 60.0,34.9 63.1,33.4 52.2,32.0 69.8,19.2 62.7,18.2 68.9,17.8 66.2,17.7 67.7,16.8 63.8,16.2 68.6,15.9 69.2,15.6 66.7,15.6 57.3,15.4 39.1,15.4 68.3,14.3 65.3,14.2 67.4,13.6 66.3,13.6 50.1,13.3
   area Eastern Plaguelands "Northdale" lvl 57 count 3 lap 668 yield 3.2 items 10620,12365 only Horde respawn 600 at 75.7,71.0 85.2,47.4 84.4,35.8 69.8,11.3 54.2,26.8 67.0,62.1 dots 69.9,12.5 75.6,69.9 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7 68.4,26.5 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 64.5,32.0 61.8,29.9 54.9,27.4 61.8,25.4 75.6,69.9 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 64.5,32.0 61.8,29.9 73.4,28.7 54.9,27.4 68.4,26.5 61.8,25.4 69.9,12.5
@@ -2161,6 +2653,40 @@ step Mine and smelt 220 Thorium Bar
   area Eastern Plaguelands "Northpass Tower" lvl 58 count 2 lap 612 yield 2.3 items 10620,12365 only Alliance respawn 600 at 71.5,46.6 74.2,28.9 73.8,17.2 70.0,11.4 61.0,25.2 61.1,30.2 66.4,39.6 dots 65.4,22.6 70.1,20.0 73.3,18.1 69.9,12.5 71.3,45.5 73.4,28.7 68.4,26.5 68.7,40.7 66.6,38.5 64.5,32.0 61.8,29.9 61.8,25.4 71.3,45.5 68.7,40.7 66.6,38.5 64.5,32.0 61.8,29.9 73.4,28.7 68.4,26.5 61.8,25.4 65.4,22.6 70.1,20.0 73.3,18.1 69.9,12.5
   area Un'Goro Crater "Lakkari Tar Pits" lvl 51 count 2 lap 608 yield 1.5 items 10620,12365 respawn 600 at 55.5,36.4 60.5,35.8 63.8,34.1 72.4,24.4 70.6,18.9 56.8,10.5 38.3,14.9 44.8,36.0 dots 55.4,35.2 45.4,35.2 63.1,33.4 52.2,32.0 69.8,19.2 39.1,15.4 50.1,13.3 56.6,11.7 55.4,35.2 45.4,35.2 60.0,34.9 63.1,33.4 52.2,32.0 71.6,24.4 69.8,19.2 57.3,15.4 39.1,15.4 50.1,13.3 56.6,11.7
   area Un'Goro Crater "The Marshlands" lvl 48 count 1 lap 606 yield 1.1 items 10620,12365 respawn 600 at 55.0,93.6 82.2,60.7 77.3,48.5 58.7,64.8 53.8,87.6 dots 55.5,92.6 54.4,86.8 61.7,84.9 59.4,65.4 76.5,61.6 81.5,61.2 76.8,49.5 55.5,92.6 54.4,86.8 61.7,84.9 59.4,65.4 76.5,61.6 81.5,61.2 78.9,57.7 76.8,49.5
+
+step Learn Smelt Thorium
+  when !knows 16656
+  when has 12704
+  when !knows 16153
+  tip Taught at Mining 250, before the part of the guide you started from.
+  learn 16153
+
+step Go to a forge
+  when !knows 16656
+  when has 12704
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 220 Thorium Bars · Professions tab (K by default)
+  when !knows 16656
+  when has 12704
+  craft 16153 x220
+
+step Use Plans: Imperial Plate Bracers
+  when !knows 16656
+  when has 12704
+  when !knows 16649
+  tip Taught at 245, before the part of the guide you started from.
+  use 12690
 
 step Go to an anvil
   when !knows 16656
@@ -2208,17 +2734,17 @@ step Craft 11 Imperial Plate Bracers until 275
 
 section Blacksmithing 275-300
 
-step Get 108 Red Power Crystal
+step Get 108 Red Power Crystals
   when !knows 16656
   when has 12704
   tip For 27 Thorium Leggings.
   auction 11186 x108
 
-step Mine and smelt 702 Thorium Bar
+step Mine 702 Thorium Ore
   when !knows 16656
   when has 12704
   tip For 27 Thorium Leggings.
-  collect 12359 x702 gather Mining 275
+  collect 10620 x702 gather Mining 275
   area Eastern Plaguelands "Northdale" lvl 55 count 2 lap 611 yield 2.2 items 10620,12365 respawn 600 at 75.6,71.1 85.1,46.7 84.2,35.3 73.3,27.6 66.7,61.7 dots 75.6,69.9 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 75.6,69.9 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7
   area Un'Goro Crater "Lakkari Tar Pits" lvl 52 count 4 lap 618 yield 3.4 items 10620,12365 respawn 600 at 55.0,36.3 59.9,36.1 63.3,34.6 70.6,19.2 70.0,15.2 69.0,13.8 68.1,12.9 56.1,10.8 38.3,15.3 44.7,35.9 dots 55.4,35.2 45.4,35.2 63.1,33.4 52.2,32.0 69.8,19.2 68.9,17.8 68.6,15.9 69.2,15.6 39.1,15.4 68.3,14.3 67.4,13.6 50.1,13.3 56.6,11.7 66.2,17.7 67.7,16.8 63.8,16.2 66.7,15.6 65.3,14.2 66.3,13.6 55.4,35.2 45.4,35.2 60.0,34.9 63.1,33.4 52.2,32.0 69.8,19.2 62.7,18.2 68.9,17.8 66.2,17.7 67.7,16.8 63.8,16.2 68.6,15.9 69.2,15.6 66.7,15.6 57.3,15.4 39.1,15.4 68.3,14.3 65.3,14.2 67.4,13.6 66.3,13.6 50.1,13.3
   area Eastern Plaguelands "Northdale" lvl 57 count 3 lap 668 yield 3.2 items 10620,12365 only Horde respawn 600 at 75.7,71.0 85.2,47.4 84.4,35.8 69.8,11.3 54.2,26.8 67.0,62.1 dots 69.9,12.5 75.6,69.9 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7 68.4,26.5 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 64.5,32.0 61.8,29.9 54.9,27.4 61.8,25.4 75.6,69.9 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 64.5,32.0 61.8,29.9 73.4,28.7 54.9,27.4 68.4,26.5 61.8,25.4 69.9,12.5
@@ -2227,11 +2753,39 @@ step Mine and smelt 702 Thorium Bar
   area Un'Goro Crater "Lakkari Tar Pits" lvl 51 count 2 lap 608 yield 1.5 items 10620,12365 respawn 600 at 55.5,36.4 60.5,35.8 63.8,34.1 72.4,24.4 70.6,18.9 56.8,10.5 38.3,14.9 44.8,36.0 dots 55.4,35.2 45.4,35.2 63.1,33.4 52.2,32.0 69.8,19.2 39.1,15.4 50.1,13.3 56.6,11.7 55.4,35.2 45.4,35.2 60.0,34.9 63.1,33.4 52.2,32.0 71.6,24.4 69.8,19.2 57.3,15.4 39.1,15.4 50.1,13.3 56.6,11.7
   area Un'Goro Crater "The Marshlands" lvl 48 count 1 lap 606 yield 1.1 items 10620,12365 respawn 600 at 55.0,93.6 82.2,60.7 77.3,48.5 58.7,64.8 53.8,87.6 dots 55.5,92.6 54.4,86.8 61.7,84.9 59.4,65.4 76.5,61.6 81.5,61.2 76.8,49.5 55.5,92.6 54.4,86.8 61.7,84.9 59.4,65.4 76.5,61.6 81.5,61.2 78.9,57.7 76.8,49.5
 
-step Learn Thorium Leggings
+step Learn Smelt Thorium
   when !knows 16656
   when has 12704
-  tip From the plans in your bags.
-  learn 16662
+  when !knows 16153
+  tip Taught at Mining 250, before the part of the guide you started from.
+  learn 16153
+
+step Go to a forge
+  when !knows 16656
+  when has 12704
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 702 Thorium Bars · Professions tab (K by default)
+  when !knows 16656
+  when has 12704
+  craft 16153 x702
+
+step Use Plans: Thorium Leggings
+  when !knows 16656
+  when has 12704
+  when !knows 16662
+  tip It teaches Thorium Leggings.
+  use 12704
 
 step Go to an anvil
   when !knows 16656
@@ -2293,12 +2847,12 @@ step Get 20 Star Ruby
   tip For 20 Imperial Plate Boots.
   auction 7910 x20
 
-step Mine and smelt 720 Thorium Bar
+step Mine 720 Thorium Ore
   when !knows 16656
   when !has 12704
   when !knows 16662
   tip For 20 Imperial Plate Boots and the plans.
-  collect 12359 x720 gather Mining 275
+  collect 10620 x720 gather Mining 275
   area Eastern Plaguelands "Northdale" lvl 55 count 2 lap 611 yield 2.2 items 10620,12365 respawn 600 at 75.6,71.1 85.1,46.7 84.2,35.3 73.3,27.6 66.7,61.7 dots 75.6,69.9 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 75.6,69.9 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7
   area Un'Goro Crater "Lakkari Tar Pits" lvl 52 count 4 lap 618 yield 3.4 items 10620,12365 respawn 600 at 55.0,36.3 59.9,36.1 63.3,34.6 70.6,19.2 70.0,15.2 69.0,13.8 68.1,12.9 56.1,10.8 38.3,15.3 44.7,35.9 dots 55.4,35.2 45.4,35.2 63.1,33.4 52.2,32.0 69.8,19.2 68.9,17.8 68.6,15.9 69.2,15.6 39.1,15.4 68.3,14.3 67.4,13.6 50.1,13.3 56.6,11.7 66.2,17.7 67.7,16.8 63.8,16.2 66.7,15.6 65.3,14.2 66.3,13.6 55.4,35.2 45.4,35.2 60.0,34.9 63.1,33.4 52.2,32.0 69.8,19.2 62.7,18.2 68.9,17.8 66.2,17.7 67.7,16.8 63.8,16.2 68.6,15.9 69.2,15.6 66.7,15.6 57.3,15.4 39.1,15.4 68.3,14.3 65.3,14.2 67.4,13.6 66.3,13.6 50.1,13.3
   area Eastern Plaguelands "Northdale" lvl 57 count 3 lap 668 yield 3.2 items 10620,12365 only Horde respawn 600 at 75.7,71.0 85.2,47.4 84.4,35.8 69.8,11.3 54.2,26.8 67.0,62.1 dots 69.9,12.5 75.6,69.9 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7 68.4,26.5 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 64.5,32.0 61.8,29.9 54.9,27.4 61.8,25.4 75.6,69.9 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 64.5,32.0 61.8,29.9 73.4,28.7 54.9,27.4 68.4,26.5 61.8,25.4 69.9,12.5
@@ -2307,6 +2861,36 @@ step Mine and smelt 720 Thorium Bar
   area Un'Goro Crater "Lakkari Tar Pits" lvl 51 count 2 lap 608 yield 1.5 items 10620,12365 respawn 600 at 55.5,36.4 60.5,35.8 63.8,34.1 72.4,24.4 70.6,18.9 56.8,10.5 38.3,14.9 44.8,36.0 dots 55.4,35.2 45.4,35.2 63.1,33.4 52.2,32.0 69.8,19.2 39.1,15.4 50.1,13.3 56.6,11.7 55.4,35.2 45.4,35.2 60.0,34.9 63.1,33.4 52.2,32.0 71.6,24.4 69.8,19.2 57.3,15.4 39.1,15.4 50.1,13.3 56.6,11.7
   area Un'Goro Crater "The Marshlands" lvl 48 count 1 lap 606 yield 1.1 items 10620,12365 respawn 600 at 55.0,93.6 82.2,60.7 77.3,48.5 58.7,64.8 53.8,87.6 dots 55.5,92.6 54.4,86.8 61.7,84.9 59.4,65.4 76.5,61.6 81.5,61.2 76.8,49.5 55.5,92.6 54.4,86.8 61.7,84.9 59.4,65.4 76.5,61.6 81.5,61.2 78.9,57.7 76.8,49.5
 
+step Learn Smelt Thorium
+  when !knows 16656
+  when !has 12704
+  when !knows 16662
+  when !knows 16153
+  tip Taught at Mining 250, before the part of the guide you started from.
+  learn 16153
+
+step Go to a forge
+  when !knows 16656
+  when !has 12704
+  when !knows 16662
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 720 Thorium Bars · Professions tab (K by default)
+  when !knows 16656
+  when !has 12704
+  when !knows 16662
+  craft 16153 x720
+
 step Hand in Imperial Plate Boots
   when !knows 16656
   when !has 12704
@@ -2314,12 +2898,13 @@ step Hand in Imperial Plate Boots
   when has 12359 x40
   turnin 7654 direct
 
-step Learn Imperial Plate Boots
+step Use Plans: Imperial Plate Boots
   when !knows 16656
   when !has 12704
   when !knows 16662
-  tip From the plans in your bags.
-  learn 16657
+  when !knows 16657
+  tip It teaches Imperial Plate Boots.
+  use 12700
 
 step Go to an anvil
   when !knows 16656
@@ -2376,12 +2961,12 @@ step Get 20 Star Ruby
   tip For 10 Imperial Plate Leggings.
   auction 7910 x20
 
-step Mine and smelt 500 Thorium Bar
+step Mine 500 Thorium Ore
   when !knows 16656
   when !has 12704
   when !knows 16662
   tip For 10 Imperial Plate Leggings and the plans.
-  collect 12359 x500 gather Mining 275
+  collect 10620 x500 gather Mining 275
   area Eastern Plaguelands "Northdale" lvl 55 count 2 lap 611 yield 2.2 items 10620,12365 respawn 600 at 75.6,71.1 85.1,46.7 84.2,35.3 73.3,27.6 66.7,61.7 dots 75.6,69.9 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 75.6,69.9 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7
   area Un'Goro Crater "Lakkari Tar Pits" lvl 52 count 4 lap 618 yield 3.4 items 10620,12365 respawn 600 at 55.0,36.3 59.9,36.1 63.3,34.6 70.6,19.2 70.0,15.2 69.0,13.8 68.1,12.9 56.1,10.8 38.3,15.3 44.7,35.9 dots 55.4,35.2 45.4,35.2 63.1,33.4 52.2,32.0 69.8,19.2 68.9,17.8 68.6,15.9 69.2,15.6 39.1,15.4 68.3,14.3 67.4,13.6 50.1,13.3 56.6,11.7 66.2,17.7 67.7,16.8 63.8,16.2 66.7,15.6 65.3,14.2 66.3,13.6 55.4,35.2 45.4,35.2 60.0,34.9 63.1,33.4 52.2,32.0 69.8,19.2 62.7,18.2 68.9,17.8 66.2,17.7 67.7,16.8 63.8,16.2 68.6,15.9 69.2,15.6 66.7,15.6 57.3,15.4 39.1,15.4 68.3,14.3 65.3,14.2 67.4,13.6 66.3,13.6 50.1,13.3
   area Eastern Plaguelands "Northdale" lvl 57 count 3 lap 668 yield 3.2 items 10620,12365 only Horde respawn 600 at 75.7,71.0 85.2,47.4 84.4,35.8 69.8,11.3 54.2,26.8 67.0,62.1 dots 69.9,12.5 75.6,69.9 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 73.4,28.7 68.4,26.5 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 64.5,32.0 61.8,29.9 54.9,27.4 61.8,25.4 75.6,69.9 74.0,67.1 76.6,64.3 72.4,63.3 77.1,61.3 67.3,61.0 84.4,47.1 71.3,45.5 80.8,45.1 83.7,36.2 76.4,35.2 64.5,32.0 61.8,29.9 73.4,28.7 54.9,27.4 68.4,26.5 61.8,25.4 69.9,12.5
@@ -2390,6 +2975,36 @@ step Mine and smelt 500 Thorium Bar
   area Un'Goro Crater "Lakkari Tar Pits" lvl 51 count 2 lap 608 yield 1.5 items 10620,12365 respawn 600 at 55.5,36.4 60.5,35.8 63.8,34.1 72.4,24.4 70.6,18.9 56.8,10.5 38.3,14.9 44.8,36.0 dots 55.4,35.2 45.4,35.2 63.1,33.4 52.2,32.0 69.8,19.2 39.1,15.4 50.1,13.3 56.6,11.7 55.4,35.2 45.4,35.2 60.0,34.9 63.1,33.4 52.2,32.0 71.6,24.4 69.8,19.2 57.3,15.4 39.1,15.4 50.1,13.3 56.6,11.7
   area Un'Goro Crater "The Marshlands" lvl 48 count 1 lap 606 yield 1.1 items 10620,12365 respawn 600 at 55.0,93.6 82.2,60.7 77.3,48.5 58.7,64.8 53.8,87.6 dots 55.5,92.6 54.4,86.8 61.7,84.9 59.4,65.4 76.5,61.6 81.5,61.2 76.8,49.5 55.5,92.6 54.4,86.8 61.7,84.9 59.4,65.4 76.5,61.6 81.5,61.2 78.9,57.7 76.8,49.5
 
+step Learn Smelt Thorium
+  when !knows 16656
+  when !has 12704
+  when !knows 16662
+  when !knows 16153
+  tip Taught at Mining 250, before the part of the guide you started from.
+  learn 16153
+
+step Go to a forge
+  when !knows 16656
+  when !has 12704
+  when !knows 16662
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 500 Thorium Bars · Professions tab (K by default)
+  when !knows 16656
+  when !has 12704
+  when !knows 16662
+  craft 16153 x500
+
 step Hand in Imperial Plate Leggings
   when !knows 16656
   when !has 12704
@@ -2397,12 +3012,13 @@ step Hand in Imperial Plate Leggings
   when has 12359 x60
   turnin 7658 direct
 
-step Learn Imperial Plate Leggings
+step Use Plans: Imperial Plate Leggings
   when !knows 16656
   when !has 12704
   when !knows 16662
-  tip From the plans in your bags.
-  learn 16730
+  when !knows 16730
+  tip It teaches Imperial Plate Leggings.
+  use 12715
 
 step Go to an anvil
   when !knows 16656
