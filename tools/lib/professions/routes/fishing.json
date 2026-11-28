@@ -116,7 +116,7 @@
 							"Silverpine Forest"
 						]
 					},
-					"tip": "Nightcrawlers on the pole help when fish keep getting away."
+					"tip": "Nightcrawlers on the pole help when fish get away."
 				}
 			]
 		},
@@ -182,7 +182,7 @@
 						},
 						"16970": {
 							"row": "Misty Reed Strand, Swamp of Sorrows",
-							"tip": "The small islands keep you clear of the murlocs."
+							"tip": "The small islands stand clear of the murlocs."
 						},
 						"16967": {
 							"row": "Verdantis River, west of the road bridge",
