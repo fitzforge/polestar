@@ -6224,6 +6224,9 @@ L["repeats"] = "반복"
 L["%d more"] = "%d개 더"
 
 -- UI/GuideFrameKindCraft.lua
+-- QoL/Disenchant.lua
+L["%s (or %s)"] = "%s (또는 %s)"
+L["Disenchants into: %s"] = "마력 추출 결과: %s"
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "%s(으)로 돌아가기"

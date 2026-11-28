@@ -6207,6 +6207,9 @@ L["repeats"] = "повторяется"
 L["%d more"] = "ещё %d"
 
 -- UI/GuideFrameKindCraft.lua
+-- QoL/Disenchant.lua
+L["%s (or %s)"] = "%s (или %s)"
+L["Disenchants into: %s"] = "Распыление даёт: %s"
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Назад к %s"

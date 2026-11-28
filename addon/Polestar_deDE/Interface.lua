@@ -5994,6 +5994,9 @@ L["repeats"] = "wiederholbar"
 L["%d more"] = "noch %d"
 
 -- UI/GuideFrameKindCraft.lua
+-- QoL/Disenchant.lua
+L["%s (or %s)"] = "%s (oder %s)"
+L["Disenchants into: %s"] = "Entzaubert zu: %s"
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Zurück zu %s"

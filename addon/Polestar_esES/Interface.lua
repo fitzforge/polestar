@@ -6224,6 +6224,9 @@ L["repeats"] = "repetible"
 L["%d more"] = "%d más"
 
 -- UI/GuideFrameKindCraft.lua
+-- QoL/Disenchant.lua
+L["%s (or %s)"] = "%s (o %s)"
+L["Disenchants into: %s"] = "Se desencanta en: %s"
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Volver a %s"
