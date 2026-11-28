@@ -129,6 +129,7 @@ nearWalk.HOLD = nearWalk.CROSS * nearWalk.SLACK + nearWalk.PAD
 local taxi, taxiList, flights = {}, {}, {}
 local taxiByName -- built on the first flight path reported by name
 local npcClass = {} -- [npc] = class: a class's own flight master (Nighthaven's), from its taxi node
+local npcSide = {} -- [npc] = 1 Alliance | 2 Horde | 3 both: the side its taxi node flies (TaxiNodes), for a node naming its npc
 local transports, inns, innByName, innByNpc, portals = {}, {}, {}, {}, {}
 local pathC, pathX, pathY, pathAdj, pathMap = {}, {}, {}, {}, {}
 local pathCount = 0
@@ -212,7 +213,7 @@ function Travel.CuratedEnd(c, wx, wy)
 end
 
 local function clearData()
-	taxi, taxiList, flights, npcClass = {}, {}, {}, {}
+	taxi, taxiList, flights, npcClass, npcSide = {}, {}, {}, {}, {}
 	taxiByName = nil
 	transports, inns, innByName, innByNpc, portals = {}, {}, {}, {}, {}
 	pathC, pathX, pathY, pathAdj, pathMap = {}, {}, {}, {}, {}
@@ -240,6 +241,7 @@ function Nav.RegisterTravelData(d, replace)
 		-- master's npc (t[12]), whom no other class may fly with.
 		node.class = t[10]
 		if t[10] and t[12] then npcClass[t[12]] = t[10] end
+		if t[12] then npcSide[t[12]] = t[8] end
 		taxi[node.id] = node
 		taxiList[#taxiList + 1] = node
 	end
@@ -443,6 +445,12 @@ end
 -- one any class of its side flies with.
 function Nav.TaxiNpcClass(npc)
 	return npc and npcClass[npc] or nil
+end
+
+-- The side a flight master's taxi node flies (1 Alliance, 2 Horde, 3 both), for a node that names its npc
+-- (Nighthaven's: Silva Fil'naveth the Alliance's Druids, Bunthen Plainswind the Horde's), or nil.
+function Nav.TaxiNpcSide(npc)
+	return npc and npcSide[npc] or nil
 end
 
 ---------------------------------------------------------------------------
