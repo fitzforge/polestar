@@ -519,11 +519,6 @@ step Get 10 Zesty Clam Meat
   tip Muckshell crabs south-west of Theramore drop Big-mouth Clams; each holds one.
   collect 7974 x10 @55.6,63.5
 
-step Hand in Clamlette Surprise
-  zone Tanaris
-  tip It teaches Artisan Cooking.
-  turnin 6610                             -- Artisan Cooking
-
 step Buy 11 Nightcrawlers
   tip This water loses fish below Fishing 300; a lure adds +50 for ten minutes.
   buy 6530 x11 nearest
@@ -562,6 +557,11 @@ step Accept Clamlette Surprise
   turnin 6612 only Alliance
   turnin 6611 only Horde
   accept 6610
+
+step Hand in Clamlette Surprise
+  zone Tanaris
+  tip It teaches Artisan Cooking.
+  turnin 6610                             -- Artisan Cooking
 
 step Use Recipe: Mithril Head Trout
   tip It teaches Mithril Headed Trout.
