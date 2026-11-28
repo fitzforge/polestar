@@ -486,6 +486,13 @@ function renderPair(ctx, pair) {
 		const bars = counts.filter(made).map((c) => itemName(c.item));
 		// What the pair's gathering profession gathers is gathered, never bought: no Auction House row, so the
 		// Materials setting leaves it gathered and the Shopping list (what a player buys) never lists it.
+		// Everything already gathered on the way (nothing left to get or smelt) and no water or loop of its own to
+		// lead to: no step, so a player never meets a step with no place (the Horde's Mithril Head Trout, all 53
+		// from the fishing before it); the craft step takes them from the bags.
+		if (!toGet.length && !loops.length && !solo && !counts.some(made)) {
+			report.stretches++;
+			return;
+		}
 		if (single) {
 			// One material and its loops: the crafting guide's Get step, gathered on the way.
 			const rise = g1 > g0 ? ` ${G} ${g0} to ${g1} on the way.` : '';

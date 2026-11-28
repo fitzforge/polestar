@@ -105,7 +105,8 @@ const FROM = [
 // The fish step ("Fish 25 Raw Longjaw Mud Snapper", `collect … gather Fishing 75`) of a fish and skill.
 const isFishStep = (st, key) => {
 	const [fish, skill] = key.split('@');
-	return new RegExp(`^Fish \\d+ ${fish}$`).test(st.title) && st.skill === Number(skill);
+	// The row may end in where the spell is (" · Fishing: Professions tab …", describe.js withSpellWhere).
+	return new RegExp(`^Fish \\d+ ${fish}( · |$)`).test(st.title) && st.skill === Number(skill);
 };
 
 // Every race of each side, and each fish step a character of it takes: it has a water (a loop the race may take,
