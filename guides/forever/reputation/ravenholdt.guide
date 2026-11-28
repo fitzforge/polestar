@@ -128,9 +128,11 @@ step A Simple Request, rogues 50+
   accept 8234
   zone Azshara
   collect 19775 quest 8234.1          -- Sealed Azure Bag: Timbermaw Shamans
+  goto 28.1,50.1 "Sanath Lim-yo"      -- his teleport up to Xylem's tower
   turnin 8234                         -- Archmage Xylem
   accept 8235
   collect 20023 x10 quest 8235.1      -- Encoded Fragment: Forest Oozes
+  goto 28.1,50.1 "Sanath Lim-yo"
   turnin 8235
   accept 8236
   zone Swamp of Sorrows

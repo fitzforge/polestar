@@ -19359,9 +19359,9 @@ test('forever/50-60/mount-hyjal.guide: the Deadwood camps are entered through th
 // #3985 (Aireil), #4080 (Clownfondre), 0.4.2.2: Archmage Xylem stands at the top of his tower on the cliff; Sanath
 // Lim-yo, at its foot (28.1,50.1), teleports you up. Every Xylem hand-in or accept the player walks back to leads to
 // Sanath first, in the Mage class guides as in the leveling guides (#3275).
-test('Archmage Xylem: every walk back to him leads to Sanath Lim-yo first (#3985, #4080)', { skip }, () => {
-	const xylem = new Set([8251, 8252, 8253, 9362, 9364, 3561]);
-	for (const guide of ['forever/class/mage/polymorph-pig.guide', 'forever/class/mage/destroy-morphaz.guide', 'forever/alliance/50-60/01-burning-steppes.guide', 'forever/horde/50-60/02-felwood.guide']) {
+test('Archmage Xylem: every walk back to him leads to Sanath Lim-yo first (#3985, #4080, #4632)', { skip }, () => {
+	const xylem = new Set([8234, 8235, 8251, 8252, 8253, 9362, 9364, 3561]);
+	for (const guide of ['forever/class/mage/polymorph-pig.guide', 'forever/class/mage/destroy-morphaz.guide', 'forever/alliance/50-60/01-burning-steppes.guide', 'forever/horde/50-60/02-felwood.guide', 'forever/class/rogue/the-azure-key.guide', 'forever/reputation/ravenholdt.guide']) {
 		const { steps } = compiled(guide);
 		steps.forEach((st, i) => {
 			const xi = st.goals.findIndex((g) => (g.t === 'turnin' || g.t === 'accept') && xylem.has(g.quest) && g.npc === 8379);
