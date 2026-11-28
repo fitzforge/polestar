@@ -48,9 +48,9 @@ zone Azeroth
 # sniffed lists, and players' recordings train them at 6 and 7). In-game check: reading an Expert
 # book below level 20. Waypoints are Era-frame (`coords era`); the engine converts them where
 # Forever changed a map frame, and a map without an Era frame (Zephras Isle) compiles live.
-# About 11 hours of fishing in 9 gathering stretches; it gathers about 290 Raw Mithril Head Trout,
+# About 10 hours of fishing in 9 gathering stretches; it gathers about 300 Raw Mithril Head Trout,
 # 280 Raw Bristle Whisker Catfish, 230 Raw Redgill, 220 Raw Longjaw Mud Snapper, 90 Raw Brilliant
-# Smallfish and 70 Raw Greater Sagefish.
+# Smallfish and 60 Raw Sunscale Salmon.
 #
 # Cooking turns the fish into food: each recipe here is a vendor recipe whose fish the band you fish
 # then gives, the one with the best chance of a skill-up at each point (orange first, the one already
@@ -80,30 +80,25 @@ step Buy 1 Shiny Bauble
   tip Some waters here lose fish below Fishing 25; a lure adds +25 for ten minutes.
   buy 6529 x1 nearest
 
-step Fish 50 Raw Brilliant Smallfish
-  only Human,Dwarf,Gnome,Skyborne,Tauren,Undead
+step Fish 50 Raw Brilliant Smallfish · Fishing: Professions tab (K by default)
+  only Human
   tip For 50 Brilliant Smallfish. Fishing 1 to 75 on the way.
-  collect 6291 x50 gather Fishing 1
-  loop Elwynn Forest lvl 2 lap 338 yield 15.3 only Alliance r 15 at 47.1,64.0 47.5,63.2 48.8,63.3 48.9,65.1 46.5,64.6
-  loop Dun Morogh lvl 2 lap 126 yield 6.2 only Alliance r 15 at 35.5,40.6 35.4,40.0
-  loop Zephras Isle lvl 6 lap 175 yield 6.1 only Skyborne,Alliance live r 15 at 46.9,48.5 46.0,48.8
-  loop Mulgore lvl 2 lap 146 yield 6.1 only Horde r 15 at 44.5,61.2 43.8,58.8
-  loop Tirisfal Glades lvl 2 lap 137 yield 4.6 only Horde r 15 at 66.4,48.6 66.9,50.5
-  loop Zephras Isle lvl 6 lap 175 yield 6.1 only Skyborne,Horde live r 15 at 46.9,48.5 46.0,48.8
-  auction 6291 x50
+  zone Elwynn Forest
+  goto 47.1,64.0 r 15
+  collect 6291 x50 anywhere gather Fishing 1
 
 step Buy Recipe: Brilliant Smallfish
-  only Human,Dwarf,Gnome,Skyborne,Tauren,Undead
+  only Human
   tip It teaches Brilliant Smallfish.
   buy 6325 x1 nearest
 
 step Use Recipe: Brilliant Smallfish
-  only Human,Dwarf,Gnome,Skyborne,Tauren,Undead
+  only Human
   tip It teaches Brilliant Smallfish.
   use 6325
 
 step Go to a cooking fire
-  only Human,Dwarf,Gnome,Skyborne,Tauren,Undead
+  only Human
   tip A Basic Campfire Kit placed from your bags counts too.
   goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
   goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
@@ -123,22 +118,71 @@ step Go to a cooking fire
   use 279981 either
 
 step Cook 50 Brilliant Smallfish until Cooking 50
-  only Human,Dwarf,Gnome,Skyborne,Tauren,Undead
+  only Human
   tip About 50 crafts.
   craft 7751 until 50
 
 step Train Journeyman Fishing
-  only Human,Dwarf,Gnome,Skyborne,Tauren,Undead
+  only Human
   tip Needs level 10.
   train Fishing Journeyman
 
-step Fish 50 Raw Slitherskin Mackerel
+step Fish 50 Raw Brilliant Smallfish · Fishing: Professions tab (K by default)
+  only Dwarf,Gnome,Skyborne,Tauren,Undead
+  tip For 50 Brilliant Smallfish. Fishing 1 to 75 on the way.
+  collect 6291 x50 gather Fishing 1
+  loop Dun Morogh lvl 1 lap 126 yield 6.2 only Alliance r 15 at 35.5,40.6 35.4,40.0
+  loop Zephras Isle lvl 5 lap 175 yield 6.1 only Skyborne,Alliance live r 15 at 46.9,48.5 46.0,48.8
+  loop Mulgore lvl 1 lap 146 yield 6.1 only Horde r 15 at 44.5,61.2 43.8,58.8
+  loop Tirisfal Glades lvl 1 lap 137 yield 4.6 only Horde r 15 at 66.4,48.6 66.9,50.5
+  loop Zephras Isle lvl 5 lap 175 yield 6.1 only Skyborne,Horde live r 15 at 46.9,48.5 46.0,48.8
+
+step Buy Recipe: Brilliant Smallfish
+  only Dwarf,Gnome,Skyborne,Tauren,Undead
+  tip It teaches Brilliant Smallfish.
+  buy 6325 x1 nearest
+
+step Use Recipe: Brilliant Smallfish
+  only Dwarf,Gnome,Skyborne,Tauren,Undead
+  tip It teaches Brilliant Smallfish.
+  use 6325
+
+step Go to a cooking fire
+  only Dwarf,Gnome,Skyborne,Tauren,Undead
+  tip A Basic Campfire Kit placed from your bags counts too.
+  goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
+  goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
+  goto 59.4,52.5 "Cooking Fire" map 1420 nearest only Horde either
+  goto 47.3,52.6 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 68.4,54.4 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 43.5,65.5 "Cooking Fire" map 1429 nearest only Alliance either
+  goto 16,45.6 "Cooking Fire" map 1433 live nearest only Alliance either
+  goto 31,28.3 "Cooking Fire" map 1434 nearest only Horde either
+  goto 57.1,61.2 "Cooking Fire" map 1438 nearest only Alliance either
+  goto 78.5,52.5 "Cooking Fire" map 1453 live nearest only Alliance either
+  goto 49.1,52.8 "Cooking Fire" map 1454 nearest only Horde either
+  goto 48,29.3 "Cooking Fire" map 1455 nearest only Alliance either
+  goto 43.1,44 "Cooking Fire" map 1456 nearest only Horde either
+  goto 48.5,20.9 "Cooking Fire" map 1457 nearest only Alliance either
+  goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
+  use 279981 either
+
+step Cook 50 Brilliant Smallfish until Cooking 50
+  only Dwarf,Gnome,Skyborne,Tauren,Undead
+  tip About 50 crafts.
+  craft 7751 until 50
+
+step Train Journeyman Fishing
+  only Dwarf,Gnome,Skyborne,Tauren,Undead
+  tip Needs level 10.
+  train Fishing Journeyman
+
+step Fish 50 Raw Slitherskin Mackerel · Fishing: Professions tab (K by default)
   only NightElf
   tip For 50 Slitherskin Mackerel. Fishing 1 to 53 on the way.
   zone Teldrassil
   goto 55.7,93.5 r 15
   collect 6303 x50 anywhere gather Fishing 1
-  auction 6303 x50
 
 step Buy Recipe: Slitherskin Mackerel
   only NightElf
@@ -175,7 +219,7 @@ step Cook 50 Slitherskin Mackerel until Cooking 50
   tip About 50 crafts.
   craft 7752 until 50
 
-step Fish until Fishing 75
+step Fish until Fishing 75 · Fishing: Professions tab (K by default)
   only NightElf
   tip Fishing 53 to 75 where you are: the next Cooking stretches' fish come from waters that ask Fishing 75.
   zone Teldrassil
@@ -187,13 +231,12 @@ step Train Journeyman Fishing
   tip Needs level 10.
   train Fishing Journeyman
 
-step Fish 50 Raw Slitherskin Mackerel
+step Fish 50 Raw Slitherskin Mackerel · Fishing: Professions tab (K by default)
   only Orc,Troll
   tip For 50 Slitherskin Mackerel. Fishing 1 to 51 on the way.
   zone Durotar
   goto 53.5,83.3 r 15
   collect 6303 x50 anywhere gather Fishing 1
-  auction 6303 x50
 
 step Buy Recipe: Slitherskin Mackerel
   only Orc,Troll
@@ -230,7 +273,7 @@ step Cook 50 Slitherskin Mackerel until Cooking 50
   tip About 50 crafts.
   craft 7752 until 50
 
-step Fish until Fishing 75
+step Fish until Fishing 75 · Fishing: Professions tab (K by default)
   only Orc,Troll
   tip Fishing 51 to 75 where you are: the next Cooking stretches' fish come from waters that ask Fishing 75.
   zone Durotar
@@ -242,17 +285,16 @@ step Train Journeyman Fishing
   tip Needs level 10.
   train Fishing Journeyman
 
-step Fish 25 Raw Longjaw Mud Snapper
+step Fish 25 Raw Longjaw Mud Snapper · Fishing: Professions tab (K by default)
   tip For 25 Longjaw Mud Snapper. Fishing 75 to 98 on the way.
   collect 6289 x25 gather Fishing 75
-  loop Stormwind City lvl 11 lap 496 yield 17.8 only Alliance r 15 at 61.7,50.8 47.4,60.5 45.9,58.5 44.5,60.8 47.5,63.8 63.7,87.6
-  loop Loch Modan lvl 11 lap 198 yield 5.8 only Alliance r 15 at 41.3,38.8 41.1,37.0 41.2,35.4
-  loop Darnassus lvl 11 lap 137 yield 6.1 only Alliance r 15 at 46.4,56.0 52.0,56.4
-  loop Orgrimmar lvl 11 lap 387 yield 18.0 only Horde r 15 at 68.8,35.5 67.6,33.2 68.3,29.6 69.8,30.0 70.8,28.5 70.9,34.1
-  loop Thunder Bluff lvl 11 lap 191 yield 8.5 only Horde r 15 at 41.5,57.9 40.7,61.1 38.8,60.4
-  loop Silverpine Forest lvl 13 lap 284 yield 4.4 only Horde r 15 at 59.0,34.9 56.8,21.5
-  loop The Barrens lvl 14 lap 267 yield 5.1 only Horde r 15 at 46.4,37.4 46.4,37.8 45.9,37.7
-  auction 6289 x25
+  loop Stormwind City lvl 10 lap 496 yield 17.8 only Alliance r 15 at 61.7,50.8 47.4,60.5 45.9,58.5 44.5,60.8 47.5,63.8 63.7,87.6
+  loop Loch Modan lvl 10 lap 198 yield 5.8 only Alliance r 15 at 41.3,38.8 41.1,37.0 41.2,35.4
+  loop Darnassus lvl 10 lap 137 yield 6.1 only Alliance r 15 at 46.4,56.0 52.0,56.4
+  loop Orgrimmar lvl 10 lap 387 yield 18.0 only Horde r 15 at 68.8,35.5 67.6,33.2 68.3,29.6 69.8,30.0 70.8,28.5 70.9,34.1
+  loop Thunder Bluff lvl 10 lap 191 yield 8.5 only Horde r 15 at 41.5,57.9 40.7,61.1 38.8,60.4
+  loop Silverpine Forest lvl 12 lap 284 yield 4.4 only Horde r 15 at 59.0,34.9 56.8,21.5
+  loop The Barrens lvl 13 lap 267 yield 5.1 only Horde r 15 at 46.4,37.4 46.4,37.8 45.9,37.7
 
 step Buy Recipe: Longjaw Mud Snapper
   tip It teaches Longjaw Mud Snapper.
@@ -291,17 +333,16 @@ section Cooking 75-150
 step Train Journeyman Cooking
   train Cooking Journeyman
 
-step Fish 28 Raw Longjaw Mud Snapper
+step Fish 28 Raw Longjaw Mud Snapper · Fishing: Professions tab (K by default)
   tip For 28 Longjaw Mud Snapper. Fishing 98 to 125 on the way.
   collect 6289 x28 gather Fishing 75
-  loop Stormwind City lvl 11 lap 496 yield 17.8 only Alliance r 15 at 61.7,50.8 47.4,60.5 45.9,58.5 44.5,60.8 47.5,63.8 63.7,87.6
-  loop Loch Modan lvl 11 lap 198 yield 5.8 only Alliance r 15 at 41.3,38.8 41.1,37.0 41.2,35.4
-  loop Darnassus lvl 11 lap 137 yield 6.1 only Alliance r 15 at 46.4,56.0 52.0,56.4
-  loop Orgrimmar lvl 11 lap 387 yield 18.0 only Horde r 15 at 68.8,35.5 67.6,33.2 68.3,29.6 69.8,30.0 70.8,28.5 70.9,34.1
-  loop Thunder Bluff lvl 11 lap 191 yield 8.5 only Horde r 15 at 41.5,57.9 40.7,61.1 38.8,60.4
-  loop Silverpine Forest lvl 13 lap 284 yield 4.4 only Horde r 15 at 59.0,34.9 56.8,21.5
-  loop The Barrens lvl 14 lap 267 yield 5.1 only Horde r 15 at 46.4,37.4 46.4,37.8 45.9,37.7
-  auction 6289 x28
+  loop Stormwind City lvl 10 lap 496 yield 17.8 only Alliance r 15 at 61.7,50.8 47.4,60.5 45.9,58.5 44.5,60.8 47.5,63.8 63.7,87.6
+  loop Loch Modan lvl 10 lap 198 yield 5.8 only Alliance r 15 at 41.3,38.8 41.1,37.0 41.2,35.4
+  loop Darnassus lvl 10 lap 137 yield 6.1 only Alliance r 15 at 46.4,56.0 52.0,56.4
+  loop Orgrimmar lvl 10 lap 387 yield 18.0 only Horde r 15 at 68.8,35.5 67.6,33.2 68.3,29.6 69.8,30.0 70.8,28.5 70.9,34.1
+  loop Thunder Bluff lvl 10 lap 191 yield 8.5 only Horde r 15 at 41.5,57.9 40.7,61.1 38.8,60.4
+  loop Silverpine Forest lvl 12 lap 284 yield 4.4 only Horde r 15 at 59.0,34.9 56.8,21.5
+  loop The Barrens lvl 13 lap 267 yield 5.1 only Horde r 15 at 46.4,37.4 46.4,37.8 45.9,37.7
 
 step Use Recipe: Longjaw Mud Snapper
   tip It teaches Longjaw Mud Snapper.
@@ -334,35 +375,34 @@ step Buy 2 Shiny Baubles
   tip Some waters here lose fish below Fishing 150; a lure adds +25 for ten minutes.
   buy 6529 x2 nearest
 
-step Fish until Fishing 130
+step Fish until Fishing 130 · Fishing: Professions tab (K by default)
   tip This loop gives part of what Bristle Whisker Catfish needs; the next one the rest.
-  loop Stormwind City lvl 11 lap 496 gain 14.4 only Alliance r 15 at 61.7,50.8 47.4,60.5 45.9,58.5 44.5,60.8 47.5,63.8 63.7,87.6
-  loop Loch Modan lvl 11 lap 198 gain 7.2 only Alliance r 15 at 41.3,38.8 41.1,37.0 41.2,35.4
-  loop Darnassus lvl 11 lap 137 gain 4.8 only Alliance r 15 at 46.4,56.0 52.0,56.4
-  loop Orgrimmar lvl 11 lap 387 gain 14.4 only Horde r 15 at 68.8,35.5 67.6,33.2 68.3,29.6 69.8,30.0 70.8,28.5 70.9,34.1
-  loop Thunder Bluff lvl 11 lap 191 gain 7.2 only Horde r 15 at 41.5,57.9 40.7,61.1 38.8,60.4
-  loop Silverpine Forest lvl 13 lap 284 gain 4.8 only Horde r 15 at 59.0,34.9 56.8,21.5
-  loop The Barrens lvl 14 lap 267 gain 7.2 only Horde r 15 at 46.4,37.4 46.4,37.8 45.9,37.7
+  loop Stormwind City lvl 10 lap 496 gain 14.4 only Alliance r 15 at 61.7,50.8 47.4,60.5 45.9,58.5 44.5,60.8 47.5,63.8 63.7,87.6
+  loop Loch Modan lvl 10 lap 198 gain 7.2 only Alliance r 15 at 41.3,38.8 41.1,37.0 41.2,35.4
+  loop Darnassus lvl 10 lap 137 gain 4.8 only Alliance r 15 at 46.4,56.0 52.0,56.4
+  loop Orgrimmar lvl 10 lap 387 gain 14.4 only Horde r 15 at 68.8,35.5 67.6,33.2 68.3,29.6 69.8,30.0 70.8,28.5 70.9,34.1
+  loop Thunder Bluff lvl 10 lap 191 gain 7.2 only Horde r 15 at 41.5,57.9 40.7,61.1 38.8,60.4
+  loop Silverpine Forest lvl 12 lap 284 gain 4.8 only Horde r 15 at 59.0,34.9 56.8,21.5
+  loop The Barrens lvl 13 lap 267 gain 7.2 only Horde r 15 at 46.4,37.4 46.4,37.8 45.9,37.7
   skill Fishing 130
 
 step Read Expert Fishing - The Bass and You
   tip Old Man Heming (Stranglethorn Vale) sells it; it needs level 20.
   train Fishing Expert "Buy and read Expert Fishing - The Bass and You (Expert Fishing)"
 
-step Fish 53 Raw Bristle Whisker Catfish
+step Fish 53 Raw Bristle Whisker Catfish · Fishing: Professions tab (K by default)
   tip For 53 Bristle Whisker Catfish. Fishing 130 to 149 on the way.
   collect 6308 x53 gather Fishing 130
-  loop Ashenvale lvl 27 lap 289 yield 4.2 only Alliance r 15 at 44.5,70.2 48.8,68.3
-  loop Stormwind City lvl 21 lap 496 yield 6.8 only Alliance r 15 at 61.7,50.8 47.4,60.5 45.9,58.5 44.5,60.8 47.5,63.8 63.7,87.6
-  loop Stonetalon Mountains lvl 21 lap 392 yield 10.1 only Alliance r 15 at 47.4,38.0 47.9,40.1 47.3,40.1 46.6,41.9 49.6,37.7
-  loop Redridge Mountains lvl 21 lap 358 yield 16.1 only Alliance r 15 at 28.5,53.5 26.2,51.1 25.1,49.2 27.9,49.8 31.1,50.3
-  loop Hillsbrad Foothills lvl 21 lap 130 yield 4.8 only Alliance r 15 at 65.0,38.9 65.5,39.5
-  loop Stonetalon Mountains lvl 21 lap 392 yield 10.1 only Horde r 15 at 46.6,41.9 47.3,40.1 47.9,40.1 47.4,38.0 49.6,37.7
-  loop Orgrimmar lvl 21 lap 387 yield 6.4 only Horde r 15 at 68.8,35.5 67.6,33.2 68.3,29.6 69.8,30.0 70.8,28.5 70.9,34.1
-  loop Thunder Bluff lvl 21 lap 191 yield 3.6 only Horde r 15 at 41.5,57.9 40.7,61.1 38.8,60.4
-  loop Silverpine Forest lvl 21 lap 327 yield 3.6 only Horde r 15 at 59.0,34.9 59.8,33.8 56.8,21.5
-  loop The Barrens lvl 21 lap 132 yield 1.7 only Horde r 15 at 46.4,37.4 46.4,37.8
-  auction 6308 x53
+  loop Ashenvale lvl 26 lap 289 yield 4.2 only Alliance r 15 at 44.5,70.2 48.8,68.3
+  loop Stormwind City lvl 20 lap 496 yield 6.8 only Alliance r 15 at 61.7,50.8 47.4,60.5 45.9,58.5 44.5,60.8 47.5,63.8 63.7,87.6
+  loop Stonetalon Mountains lvl 20 lap 392 yield 10.1 only Alliance r 15 at 47.4,38.0 47.9,40.1 47.3,40.1 46.6,41.9 49.6,37.7
+  loop Redridge Mountains lvl 20 lap 358 yield 16.1 only Alliance r 15 at 28.5,53.5 26.2,51.1 25.1,49.2 27.9,49.8 31.1,50.3
+  loop Hillsbrad Foothills lvl 20 lap 130 yield 4.8 only Alliance r 15 at 65.0,38.9 65.5,39.5
+  loop Stonetalon Mountains lvl 20 lap 392 yield 10.1 only Horde r 15 at 46.6,41.9 47.3,40.1 47.9,40.1 47.4,38.0 49.6,37.7
+  loop Orgrimmar lvl 20 lap 387 yield 6.4 only Horde r 15 at 68.8,35.5 67.6,33.2 68.3,29.6 69.8,30.0 70.8,28.5 70.9,34.1
+  loop Thunder Bluff lvl 20 lap 191 yield 3.6 only Horde r 15 at 41.5,57.9 40.7,61.1 38.8,60.4
+  loop Silverpine Forest lvl 20 lap 327 yield 3.6 only Horde r 15 at 59.0,34.9 59.8,33.8 56.8,21.5
+  loop The Barrens lvl 20 lap 132 yield 1.7 only Horde r 15 at 46.4,37.4 46.4,37.8
 
 step Buy Recipe: Bristle Whisker Catfish
   tip It teaches Bristle Whisker Catfish.
@@ -402,20 +442,19 @@ step Read Expert Cookbook
   tip Shandrina (Ashenvale) and Wulan (Desolace) sell it; it needs level 20.
   train Cooking Expert "Buy and read Expert Cookbook (Expert Cooking)"
 
-step Fish 86 Raw Bristle Whisker Catfish
+step Fish 86 Raw Bristle Whisker Catfish · Fishing: Professions tab (K by default)
   tip For 86 Bristle Whisker Catfish. Fishing 149 to 202 on the way.
   collect 6308 x86 gather Fishing 130
-  loop Ashenvale lvl 27 lap 289 yield 4.2 only Alliance r 15 at 44.5,70.2 48.8,68.3
-  loop Stormwind City lvl 21 lap 496 yield 6.8 only Alliance r 15 at 61.7,50.8 47.4,60.5 45.9,58.5 44.5,60.8 47.5,63.8 63.7,87.6
-  loop Stonetalon Mountains lvl 21 lap 392 yield 10.1 only Alliance r 15 at 47.4,38.0 47.9,40.1 47.3,40.1 46.6,41.9 49.6,37.7
-  loop Redridge Mountains lvl 21 lap 358 yield 16.1 only Alliance r 15 at 28.5,53.5 26.2,51.1 25.1,49.2 27.9,49.8 31.1,50.3
-  loop Hillsbrad Foothills lvl 21 lap 130 yield 4.8 only Alliance r 15 at 65.0,38.9 65.5,39.5
-  loop Stonetalon Mountains lvl 21 lap 392 yield 10.1 only Horde r 15 at 46.6,41.9 47.3,40.1 47.9,40.1 47.4,38.0 49.6,37.7
-  loop Orgrimmar lvl 21 lap 387 yield 6.4 only Horde r 15 at 68.8,35.5 67.6,33.2 68.3,29.6 69.8,30.0 70.8,28.5 70.9,34.1
-  loop Thunder Bluff lvl 21 lap 191 yield 3.6 only Horde r 15 at 41.5,57.9 40.7,61.1 38.8,60.4
-  loop Silverpine Forest lvl 21 lap 327 yield 3.6 only Horde r 15 at 59.0,34.9 59.8,33.8 56.8,21.5
-  loop The Barrens lvl 21 lap 132 yield 1.7 only Horde r 15 at 46.4,37.4 46.4,37.8
-  auction 6308 x86
+  loop Ashenvale lvl 26 lap 289 yield 4.2 only Alliance r 15 at 44.5,70.2 48.8,68.3
+  loop Stormwind City lvl 20 lap 496 yield 6.8 only Alliance r 15 at 61.7,50.8 47.4,60.5 45.9,58.5 44.5,60.8 47.5,63.8 63.7,87.6
+  loop Stonetalon Mountains lvl 20 lap 392 yield 10.1 only Alliance r 15 at 47.4,38.0 47.9,40.1 47.3,40.1 46.6,41.9 49.6,37.7
+  loop Redridge Mountains lvl 20 lap 358 yield 16.1 only Alliance r 15 at 28.5,53.5 26.2,51.1 25.1,49.2 27.9,49.8 31.1,50.3
+  loop Hillsbrad Foothills lvl 20 lap 130 yield 4.8 only Alliance r 15 at 65.0,38.9 65.5,39.5
+  loop Stonetalon Mountains lvl 20 lap 392 yield 10.1 only Horde r 15 at 46.6,41.9 47.3,40.1 47.9,40.1 47.4,38.0 49.6,37.7
+  loop Orgrimmar lvl 20 lap 387 yield 6.4 only Horde r 15 at 68.8,35.5 67.6,33.2 68.3,29.6 69.8,30.0 70.8,28.5 70.9,34.1
+  loop Thunder Bluff lvl 20 lap 191 yield 3.6 only Horde r 15 at 41.5,57.9 40.7,61.1 38.8,60.4
+  loop Silverpine Forest lvl 20 lap 327 yield 3.6 only Horde r 15 at 59.0,34.9 59.8,33.8 56.8,21.5
+  loop The Barrens lvl 20 lap 132 yield 1.7 only Horde r 15 at 46.4,37.4 46.4,37.8
 
 step Use Recipe: Bristle Whisker Catfish
   tip It teaches Bristle Whisker Catfish.
@@ -444,32 +483,30 @@ step Cook 69 Bristle Whisker Catfish until Cooking 175
   tip About 69 crafts.
   craft 7755 until 175
 
-step Fish until Fishing 205
+step Fish until Fishing 205 · Fishing: Professions tab (K by default)
   tip Fishing 202 to 205 before Mithril Headed Trout: its Raw Mithril Head Trout come from Fishing 205.
-  loop Ashenvale lvl 27 lap 289 gain 2.1 only Alliance r 15 at 44.5,70.2 48.8,68.3
-  loop Stormwind City lvl 21 lap 496 gain 6.4 only Alliance r 15 at 61.7,50.8 47.4,60.5 45.9,58.5 44.5,60.8 47.5,63.8 63.7,87.6
-  loop Stonetalon Mountains lvl 21 lap 392 gain 5.3 only Alliance r 15 at 47.4,38.0 47.9,40.1 47.3,40.1 46.6,41.9 49.6,37.7
-  loop Redridge Mountains lvl 21 lap 358 gain 5.3 only Alliance r 15 at 28.5,53.5 26.2,51.1 25.1,49.2 27.9,49.8 31.1,50.3
-  loop Hillsbrad Foothills lvl 21 lap 130 gain 2.1 only Alliance r 15 at 65.0,38.9 65.5,39.5
-  loop Stonetalon Mountains lvl 21 lap 392 gain 5.3 only Horde r 15 at 46.6,41.9 47.3,40.1 47.9,40.1 47.4,38.0 49.6,37.7
-  loop Orgrimmar lvl 21 lap 387 gain 6.4 only Horde r 15 at 68.8,35.5 67.6,33.2 68.3,29.6 69.8,30.0 70.8,28.5 70.9,34.1
-  loop Thunder Bluff lvl 21 lap 191 gain 3.2 only Horde r 15 at 41.5,57.9 40.7,61.1 38.8,60.4
-  loop Silverpine Forest lvl 21 lap 327 gain 3.2 only Horde r 15 at 59.0,34.9 59.8,33.8 56.8,21.5
-  loop The Barrens lvl 21 lap 132 gain 2.1 only Horde r 15 at 46.4,37.4 46.4,37.8
+  loop Ashenvale lvl 26 lap 289 gain 2.1 only Alliance r 15 at 44.5,70.2 48.8,68.3
+  loop Stormwind City lvl 20 lap 496 gain 6.4 only Alliance r 15 at 61.7,50.8 47.4,60.5 45.9,58.5 44.5,60.8 47.5,63.8 63.7,87.6
+  loop Stonetalon Mountains lvl 20 lap 392 gain 5.3 only Alliance r 15 at 47.4,38.0 47.9,40.1 47.3,40.1 46.6,41.9 49.6,37.7
+  loop Redridge Mountains lvl 20 lap 358 gain 5.3 only Alliance r 15 at 28.5,53.5 26.2,51.1 25.1,49.2 27.9,49.8 31.1,50.3
+  loop Hillsbrad Foothills lvl 20 lap 130 gain 2.1 only Alliance r 15 at 65.0,38.9 65.5,39.5
+  loop Stonetalon Mountains lvl 20 lap 392 gain 5.3 only Horde r 15 at 46.6,41.9 47.3,40.1 47.9,40.1 47.4,38.0 49.6,37.7
+  loop Orgrimmar lvl 20 lap 387 gain 6.4 only Horde r 15 at 68.8,35.5 67.6,33.2 68.3,29.6 69.8,30.0 70.8,28.5 70.9,34.1
+  loop Thunder Bluff lvl 20 lap 191 gain 3.2 only Horde r 15 at 41.5,57.9 40.7,61.1 38.8,60.4
+  loop Silverpine Forest lvl 20 lap 327 gain 3.2 only Horde r 15 at 59.0,34.9 59.8,33.8 56.8,21.5
+  loop The Barrens lvl 20 lap 132 gain 2.1 only Horde r 15 at 46.4,37.4 46.4,37.8
   skill Fishing 205
 
-step Fish 53 Raw Mithril Head Trout
+step Fish 53 Raw Mithril Head Trout · Fishing: Professions tab (K by default)
   tip For 53 Mithril Headed Trout. Fishing 205 to 221 on the way.
   collect 8365 x53 gather Fishing 205
-  loop Stranglethorn Vale lvl 31 lap 1319 yield 9.4 only Alliance r 15 at 37.1,10.3 35.6,9.9 34.1,9.0 35.3,10.4
-  loop Desolace lvl 33 lap 221 yield 3.9 only Alliance r 15 at 36.0,28.3 36.0,30.2
-  loop Alterac Mountains lvl 36 lap 646 yield 3.5 only Alliance r 15 at 36.0,24.1 23.7,45.3
-  loop Arathi Highlands lvl 41 lap 484 yield 6.0 only Alliance r 15 at 32.9,81.1 29.8,83.2
-  loop Desolace lvl 31 lap 501 yield 12.7 only Horde r 15 at 21.5,73.8 22.1,73.1 22.3,72.3 23.9,73.2
-  loop Stranglethorn Vale lvl 31 lap 1319 yield 9.4 only Horde r 15 at 37.1,10.3 35.6,9.9 34.1,9.0 35.3,10.4
-  loop Alterac Mountains lvl 39 lap 722 yield 5.2 only Horde r 15 at 36.0,24.1 37.0,15.9 33.9,9.7
-  loop Arathi Highlands lvl 41 lap 484 yield 6.0 only Horde r 15 at 32.9,81.1 29.8,83.2
-  auction 8365 x53
+  loop Stranglethorn Vale lvl 30 lap 1319 yield 9.4 only Alliance r 15 at 37.1,10.3 35.6,9.9 34.1,9.0 35.3,10.4
+  loop Desolace lvl 32 lap 221 yield 3.9 only Alliance r 15 at 36.0,28.3 36.0,30.2
+  loop Arathi Highlands lvl 40 lap 484 yield 6.0 only Alliance r 15 at 32.9,81.1 29.8,83.2
+  loop Desolace lvl 30 lap 501 yield 12.7 only Horde r 15 at 21.5,73.8 22.1,73.1 22.3,72.3 23.9,73.2
+  loop Stranglethorn Vale lvl 30 lap 1319 yield 9.4 only Horde r 15 at 37.1,10.3 35.6,9.9 34.1,9.0 35.3,10.4
+  loop Alterac Mountains lvl 38 lap 722 yield 5.2 only Horde r 15 at 36.0,24.1 37.0,15.9 33.9,9.7
+  loop Arathi Highlands lvl 40 lap 484 yield 6.0 only Horde r 15 at 32.9,81.1 29.8,83.2
 
 step Buy Recipe: Mithril Head Trout
   tip It teaches Mithril Headed Trout.
@@ -523,18 +560,16 @@ step Buy 11 Nightcrawlers
   tip This water loses fish below Fishing 300; a lure adds +50 for ten minutes.
   buy 6530 x11 nearest
 
-step Fish 86 Raw Mithril Head Trout
+step Fish 86 Raw Mithril Head Trout · Fishing: Professions tab (K by default)
   tip For 86 Mithril Headed Trout. Fishing 221 to 225 on the way.
   collect 8365 x86 gather Fishing 205
-  loop Stranglethorn Vale lvl 31 lap 1319 yield 9.4 only Alliance r 15 at 37.1,10.3 35.6,9.9 34.1,9.0 35.3,10.4
-  loop Desolace lvl 33 lap 221 yield 3.9 only Alliance r 15 at 36.0,28.3 36.0,30.2
-  loop Alterac Mountains lvl 36 lap 646 yield 3.5 only Alliance r 15 at 36.0,24.1 23.7,45.3
-  loop Arathi Highlands lvl 41 lap 484 yield 6.0 only Alliance r 15 at 32.9,81.1 29.8,83.2
-  loop Desolace lvl 31 lap 501 yield 12.7 only Horde r 15 at 21.5,73.8 22.1,73.1 22.3,72.3 23.9,73.2
-  loop Stranglethorn Vale lvl 31 lap 1319 yield 9.4 only Horde r 15 at 37.1,10.3 35.6,9.9 34.1,9.0 35.3,10.4
-  loop Alterac Mountains lvl 39 lap 722 yield 5.2 only Horde r 15 at 36.0,24.1 37.0,15.9 33.9,9.7
-  loop Arathi Highlands lvl 41 lap 484 yield 6.0 only Horde r 15 at 32.9,81.1 29.8,83.2
-  auction 8365 x86
+  loop Stranglethorn Vale lvl 30 lap 1319 yield 9.4 only Alliance r 15 at 37.1,10.3 35.6,9.9 34.1,9.0 35.3,10.4
+  loop Desolace lvl 32 lap 221 yield 3.9 only Alliance r 15 at 36.0,28.3 36.0,30.2
+  loop Arathi Highlands lvl 40 lap 484 yield 6.0 only Alliance r 15 at 32.9,81.1 29.8,83.2
+  loop Desolace lvl 30 lap 501 yield 12.7 only Horde r 15 at 21.5,73.8 22.1,73.1 22.3,72.3 23.9,73.2
+  loop Stranglethorn Vale lvl 30 lap 1319 yield 9.4 only Horde r 15 at 37.1,10.3 35.6,9.9 34.1,9.0 35.3,10.4
+  loop Alterac Mountains lvl 38 lap 722 yield 5.2 only Horde r 15 at 36.0,24.1 37.0,15.9 33.9,9.7
+  loop Arathi Highlands lvl 40 lap 484 yield 6.0 only Horde r 15 at 32.9,81.1 29.8,83.2
 
 step Accept I Know A Guy...
   only Alliance
@@ -590,7 +625,7 @@ step Cook 69 Mithril Headed Trout until Cooking 250
   tip About 69 crafts.
   craft 20916 until 250
 
-step Nat Pagle, Angler Extreme
+step Nat Pagle, Angler Extreme · Fishing: Professions tab (K by default)
   only Alliance
   zone Ironforge
   tip Artisan Fishing (cap 300) comes from Nat Pagle in Dustwallow Marsh. The fishing trainer in Ironforge sends you to him; the quest needs skill 225 and level 35.
@@ -598,7 +633,7 @@ step Nat Pagle, Angler Extreme
   level 35
   accept 6609                             -- Grimnur Stonebrand, Ironforge
 
-step Nat Pagle, Angler Extreme
+step Nat Pagle, Angler Extreme · Fishing: Professions tab (K by default)
   only Horde
   zone Orgrimmar
   tip Artisan Fishing (cap 300) comes from Nat Pagle in Dustwallow Marsh. The fishing trainer in Orgrimmar sends you to him; the quest needs skill 225 and level 35.
@@ -652,24 +687,22 @@ step Nat Pagle
   zone Dustwallow Marsh
   turnin 6607                             -- Artisan Fishing
 
-step Fish until Fishing 255
+step Fish until Fishing 255 · Fishing: Professions tab (K by default)
   tip Fishing 225 to 255 before Filet of Redgill: its Raw Redgill come from Fishing 255.
-  loop Stranglethorn Vale lvl 36 lap 1601 gain 4.0 only Alliance r 15 at 40.0,15.2 37.1,10.3 35.6,9.9 34.1,9.0 30.6,6.7 35.3,10.4
-  loop Desolace lvl 36 lap 434 gain 2.6 only Alliance r 15 at 37.5,25.1 36.2,26.9 36.0,28.3 36.0,30.2
-  loop Alterac Mountains lvl 36 lap 646 gain 1.3 only Alliance r 15 at 36.0,24.1 23.7,45.3
-  loop Arathi Highlands lvl 41 lap 484 gain 1.3 only Alliance r 15 at 32.9,81.1 29.8,83.2
-  loop Desolace lvl 36 lap 501 gain 2.6 only Horde r 15 at 21.5,73.8 22.1,73.1 22.3,72.3 23.9,73.2
-  loop Stranglethorn Vale lvl 36 lap 1601 gain 4.0 only Horde r 15 at 40.0,15.2 37.1,10.3 35.6,9.9 34.1,9.0 30.6,6.7 35.3,10.4
-  loop Alterac Mountains lvl 39 lap 722 gain 2.0 only Horde r 15 at 36.0,24.1 37.0,15.9 33.9,9.7
-  loop Arathi Highlands lvl 41 lap 484 gain 1.3 only Horde r 15 at 32.9,81.1 29.8,83.2
+  loop Stranglethorn Vale lvl 35 lap 1601 gain 4.0 only Alliance r 15 at 40.0,15.2 37.1,10.3 35.6,9.9 34.1,9.0 30.6,6.7 35.3,10.4
+  loop Desolace lvl 35 lap 434 gain 2.6 only Alliance r 15 at 37.5,25.1 36.2,26.9 36.0,28.3 36.0,30.2
+  loop Arathi Highlands lvl 40 lap 484 gain 1.3 only Alliance r 15 at 32.9,81.1 29.8,83.2
+  loop Desolace lvl 35 lap 501 gain 2.6 only Horde r 15 at 21.5,73.8 22.1,73.1 22.3,72.3 23.9,73.2
+  loop Stranglethorn Vale lvl 35 lap 1601 gain 4.0 only Horde r 15 at 40.0,15.2 37.1,10.3 35.6,9.9 34.1,9.0 30.6,6.7 35.3,10.4
+  loop Alterac Mountains lvl 38 lap 722 gain 2.0 only Horde r 15 at 36.0,24.1 37.0,15.9 33.9,9.7
+  loop Arathi Highlands lvl 40 lap 484 gain 1.3 only Horde r 15 at 32.9,81.1 29.8,83.2
   skill Fishing 255
 
-step Fish 47 Raw Redgill
+step Fish 47 Raw Redgill · Fishing: Professions tab (K by default)
   tip For 47 Filets of Redgill. Fishing 255 to 264 on the way.
   collect 13758 x47 gather Fishing 255
-  loop Feralas lvl 36 lap 344 yield 13.9 only Alliance r 15 at 63.4,53.6 62.8,52.5 62.3,52.4 62.7,51.2 63.1,51.5
-  loop Feralas lvl 36 lap 344 yield 13.9 only Horde r 15 at 63.1,51.5 62.7,51.2 62.3,52.4 62.8,52.5 63.4,53.6
-  auction 13758 x47
+  loop Feralas lvl 35 lap 344 yield 13.9 only Alliance r 15 at 63.4,53.6 62.8,52.5 62.3,52.4 62.7,51.2 63.1,51.5
+  loop Feralas lvl 35 lap 344 yield 13.9 only Horde r 15 at 63.1,51.5 62.7,51.2 62.3,52.4 62.8,52.5 63.4,53.6
 
 step Buy Recipe: Filet of Redgill
   tip It teaches Filet of Redgill.
@@ -702,17 +735,16 @@ step Cook 43 Filets of Redgill until Cooking 285
   tip About 43 crafts.
   craft 18241 until 285
 
-step Fish 18 Raw Nightfin Snapper
+step Fish 18 Raw Nightfin Snapper · Fishing: Professions tab (K by default)
   tip For 18 Nightfin Soups. Fishing 264 to 272 on the way.
   collect 13759 x18 gather Fishing 255
-  loop Feralas lvl 36 lap 344 yield 2.8 only Alliance r 15 at 63.4,53.6 62.8,52.5 62.3,52.4 62.7,51.2 63.1,51.5
-  loop Feralas lvl 36 lap 344 yield 2.8 only Horde r 15 at 63.1,51.5 62.7,51.2 62.3,52.4 62.8,52.5 63.4,53.6
-  auction 13759 x18
+  loop Feralas lvl 35 lap 344 yield 2.8 only Alliance r 15 at 63.4,53.6 62.8,52.5 62.3,52.4 62.7,51.2 63.1,51.5
+  loop Feralas lvl 35 lap 344 yield 2.8 only Horde r 15 at 63.1,51.5 62.7,51.2 62.3,52.4 62.8,52.5 63.4,53.6
 
-step Fish until Fishing 300
+step Fish until Fishing 300 · Fishing: Professions tab (K by default)
   tip Fishing 272 to 300 before the last stretch: the guide ends with Cooking, so finish Fishing here.
-  loop Feralas lvl 36 lap 344 gain 2.8 only Alliance r 15 at 63.4,53.6 62.8,52.5 62.3,52.4 62.7,51.2 63.1,51.5
-  loop Feralas lvl 36 lap 344 gain 2.8 only Horde r 15 at 63.1,51.5 62.7,51.2 62.3,52.4 62.8,52.5 63.4,53.6
+  loop Feralas lvl 35 lap 344 gain 2.8 only Alliance r 15 at 63.4,53.6 62.8,52.5 62.3,52.4 62.7,51.2 63.1,51.5
+  loop Feralas lvl 35 lap 344 gain 2.8 only Horde r 15 at 63.1,51.5 62.7,51.2 62.3,52.4 62.8,52.5 63.4,53.6
   skill Fishing 300
 
 step Buy Recipe: Nightfin Soup

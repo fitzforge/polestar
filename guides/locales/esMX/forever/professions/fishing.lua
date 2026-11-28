@@ -33,8 +33,9 @@ return {
 	["Put a {item:6529} on the pole"] = "",
 	["It lasts ten minutes."] = "",
 
-	-- Step 6: Fish near your starting area until 75
-	["Fish near your starting area until 75"] = "",
+	-- Step 6: Fish near your starting area until 75 · Fishing: Professions tab (K by default)
+	-- {skill:356} Fishing
+	["Fish near your starting area until 75 · {skill:356}: Professions tab (K by default)"] = "",
 	["Every catch gives a point."] = "",
 	["Cast, then right-click the bobber when it splashes."] = "",
 
@@ -49,8 +50,9 @@ return {
 	-- {skill:356} Fishing
 	["Needs {skill:356} skill 50 and level 10."] = "",
 
-	-- Step 10: Fish in a capital or a nearby lake until 150
-	["Fish in a capital or a nearby lake until 150"] = "",
+	-- Step 10: Fish in a capital or a nearby lake until 150 · Fishing: Professions tab (K by default)
+	-- {skill:356} Fishing
+	["Fish in a capital or a nearby lake until 150 · {skill:356}: Professions tab (K by default)"] = "",
 	-- {item:6530} Nightcrawlers
 	["{item:6530} on the pole help when fish get away."] = "",
 
@@ -76,8 +78,9 @@ return {
 	["Buy 11 {item:6532}"] = "",
 	["For the water that loses fish below 225: ten minutes each, about 11 to 225."] = "",
 
-	-- Step 15: Fish in the mid-level waters until 225
-	["Fish in the mid-level waters until 225"] = "",
+	-- Step 15: Fish in the mid-level waters until 225 · Fishing: Professions tab (K by default)
+	-- {skill:356} Fishing
+	["Fish in the mid-level waters until 225 · {skill:356}: Professions tab (K by default)"] = "",
 	-- {npc:12919} Nat Pagle · {zone:1445} Dustwallow Marsh
 	["{npc:12919}, who teaches Artisan, fishes in {zone:1445}."] = "",
 
@@ -110,14 +113,14 @@ return {
 	["Accept {quest:6607} · {npc:12919}"] = "",
 	["Four fish, each from its own water; about one catch in five brings it up there."] = "",
 
-	-- Step 22: Catch a Sar'theris Striker · Desolace's northern coast, by the tower
-	-- {item:16968} Sar'theris Striker · {zone:1443} Desolace
-	["Catch a {item:16968} · {zone:1443}'s northern coast, by the tower"] = "",
+	-- Step 22: Catch a Sar'theris Striker · Desolace's northern coast, by the tower · Fishing: Professions tab (K by default)
+	-- {item:16968} Sar'theris Striker · {zone:1443} Desolace · {skill:356} Fishing
+	["Catch a {item:16968} · {zone:1443}'s northern coast, by the tower · {skill:356}: Professions tab (K by default)"] = "",
 	["It bites nowhere else."] = "",
 
-	-- Step 23: Catch a Sar'theris Striker · Desolace coast by Shadowprey Village
-	-- {item:16968} Sar'theris Striker · {zone:1443} Desolace · {area:2408} Shadowprey Village
-	["Catch a {item:16968} · {zone:1443} coast by {area:2408}"] = "",
+	-- Step 23: Catch a Sar'theris Striker · Desolace coast by Shadowprey Village · Fishing: Professions tab (K by default)
+	-- {item:16968} Sar'theris Striker · {zone:1443} Desolace · {area:2408} Shadowprey Village · {skill:356} Fishing
+	["Catch a {item:16968} · {zone:1443} coast by {area:2408} · {skill:356}: Professions tab (K by default)"] = "",
 
 	-- Step 24: Buy 2 Bright Baubles
 	-- {item:6532} Bright Baubles
@@ -125,19 +128,19 @@ return {
 	-- {zone:1444} Feralas
 	["Fish get away in {zone:1444} below skill 300; a lure adds 75 for ten minutes."] = "",
 
-	-- Step 25: Catch a Feralas Ahi · Verdantis River, west of the road bridge
-	-- {item:16967} Feralas Ahi · {area:2521} Verdantis River
-	["Catch a {item:16967} · {area:2521}, west of the road bridge"] = "",
+	-- Step 25: Catch a Feralas Ahi · Verdantis River, west of the road bridge · Fishing: Professions tab (K by default)
+	-- {item:16967} Feralas Ahi · {area:2521} Verdantis River · {skill:356} Fishing
+	["Catch a {item:16967} · {area:2521}, west of the road bridge · {skill:356}: Professions tab (K by default)"] = "",
 
-	-- Step 26: Catch a Savage Coast Blue Sailfin · Savage Coast, Stranglethorn Vale
-	-- {item:16969} Savage Coast Blue Sailfin · {area:301} Savage Coast · {zone:1434} Stranglethorn Vale
-	["Catch a {item:16969} · {area:301}, {zone:1434}"] = "",
+	-- Step 26: Catch a Savage Coast Blue Sailfin · Savage Coast, Stranglethorn Vale · Fishing: Professions tab (K by default)
+	-- {item:16969} Savage Coast Blue Sailfin · {area:301} Savage Coast · {zone:1434} Stranglethorn Vale · {skill:356} Fishing
+	["Catch a {item:16969} · {area:301}, {zone:1434} · {skill:356}: Professions tab (K by default)"] = "",
 	-- {item:8364} Mithril Head Trout
 	["Only {item:8364} and Catfish biting means another spot."] = "",
 
-	-- Step 28: Catch a Misty Reed Mahi Mahi · Misty Reed Strand, Swamp of Sorrows
-	-- {item:16970} Misty Reed Mahi Mahi · {area:300} Misty Reed Strand · {zone:1435} Swamp of Sorrows
-	["Catch a {item:16970} · {area:300}, {zone:1435}"] = "",
+	-- Step 28: Catch a Misty Reed Mahi Mahi · Misty Reed Strand, Swamp of Sorrows · Fishing: Professions tab (K by default)
+	-- {item:16970} Misty Reed Mahi Mahi · {area:300} Misty Reed Strand · {zone:1435} Swamp of Sorrows · {skill:356} Fishing
+	["Catch a {item:16970} · {area:300}, {zone:1435} · {skill:356}: Professions tab (K by default)"] = "",
 	["The small islands stand clear of the murlocs."] = "",
 
 	-- Step 29: Hand in Nat Pagle, Angler Extreme
@@ -155,8 +158,9 @@ return {
 	["Buy 16 {item:6532}"] = "",
 	["For the water that loses fish below 300: ten minutes each, about 16 to 300."] = "",
 
-	-- Step 32: Fish in the high-level waters until 300
-	["Fish in the high-level waters until 300"] = "",
+	-- Step 32: Fish in the high-level waters until 300 · Fishing: Professions tab (K by default)
+	-- {skill:356} Fishing
+	["Fish in the high-level waters until 300 · {skill:356}: Professions tab (K by default)"] = "",
 	["Fish get away here without a lure."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.

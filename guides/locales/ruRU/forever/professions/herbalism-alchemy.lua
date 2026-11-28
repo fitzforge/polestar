@@ -45,7 +45,7 @@ return {
 	-- {item:765} Silverleaf
 	["Pick 45 {item:765}"] = "",
 	-- {skill:182} Herbalism
-	["For 45 Elixirs of Minor Defense. {skill:182} 50 to 67 on the way."] = "",
+	["For 45 Elixirs of Minor Defense. {skill:182} 50 to 63 on the way."] = "",
 
 	-- Step 9: Pick 45 Peacebloom
 	-- {item:2447} Peacebloom
@@ -100,9 +100,9 @@ return {
 	["Pick 28 {item:2447}"] = "",
 	["For 28 Elixirs of Minor Fortitude."] = "",
 
-	-- Step 20: Pick Silverleaf, Peacebloom, Earthroot and Mageroyal until Herbalism 70
-	-- {item:765} Silverleaf · {item:2447} Peacebloom · {item:2449} Earthroot · {item:785} Mageroyal · {skill:182} Herbalism
-	["Pick {item:765}, {item:2447}, {item:2449} and {item:785} until {skill:182} 70"] = "",
+	-- Step 20: Pick Peacebloom, Silverleaf, Earthroot and Mageroyal until Herbalism 70
+	-- {item:2447} Peacebloom · {item:765} Silverleaf · {item:2449} Earthroot · {item:785} Mageroyal · {skill:182} Herbalism
+	["Pick {item:2447}, {item:765}, {item:2449} and {item:785} until {skill:182} 70"] = "",
 	-- {spell:2334} Elixir of Minor Fortitude
 	["This loop gives part of what {spell:2334} needs; the next one the rest."] = "",
 
@@ -126,9 +126,9 @@ return {
 	["Pick 30 {item:785}"] = "",
 	["For 30 Elixirs of Wisdom."] = "",
 
-	-- Step 26: Pick Mageroyal, Briarthorn, Stranglekelp and Bruiseweed until Herbalism 115
-	-- {item:785} Mageroyal · {item:2450} Briarthorn · {item:2453} Bruiseweed · {skill:182} Herbalism
-	["Pick {item:785}, {item:2450}, Stranglekelp and {item:2453} until {skill:182} 115"] = "",
+	-- Step 26: Pick Earthroot, Mageroyal, Briarthorn, Stranglekelp and Bruiseweed until Herbalism 115
+	-- {item:2449} Earthroot · {item:785} Mageroyal · {item:2450} Briarthorn · {item:2453} Bruiseweed · {skill:182} Herbalism
+	["Pick {item:2449}, {item:785}, {item:2450}, Stranglekelp and {item:2453} until {skill:182} 115"] = "",
 	-- {spell:3171} Elixir of Wisdom
 	["This loop gives part of what {spell:3171} needs; the next one the rest."] = "",
 
@@ -144,9 +144,9 @@ return {
 	-- {skill:182} Herbalism
 	["Train Expert {skill:182}"] = "",
 
-	-- Step 30: Pick Briarthorn, Bruiseweed, Wild Steelbloom, Kingsblood and Liferoot until Herbalism 160
-	-- {item:2450} Briarthorn · {item:2453} Bruiseweed · {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot · {skill:182} Herbalism
-	["Pick {item:2450}, {item:2453}, {object:1623}, {item:3356} and {item:3357} until {skill:182} 160"] = "",
+	-- Step 30: Pick Briarthorn, Bruiseweed, Wild Steelbloom and Kingsblood until Herbalism 160
+	-- {item:2450} Briarthorn · {item:2453} Bruiseweed · {item:3356} Kingsblood · {skill:182} Herbalism
+	["Pick {item:2450}, {item:2453}, Wild Steelbloom and {item:3356} until {skill:182} 160"] = "",
 
 	-- Step 31: Pick 60 Briarthorn
 	-- {item:2450} Briarthorn
@@ -216,9 +216,9 @@ return {
 	["Craft 15 Elixirs of Fire Power until 165"] = "",
 	["About 15 crafts."] = "",
 
-	-- Step 46: Pick Briarthorn, Wild Steelbloom, Kingsblood, Liferoot and Fadeleaf until Herbalism 170
-	-- {item:2450} Briarthorn · {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot · {item:3818} Fadeleaf · {skill:182} Herbalism
-	["Pick {item:2450}, {object:1623}, {item:3356}, {item:3357} and {item:3818} until {skill:182} 170"] = "",
+	-- Step 46: Pick Kingsblood, Liferoot and Fadeleaf until Herbalism 170
+	-- {item:3356} Kingsblood · {item:3357} Liferoot · {item:3818} Fadeleaf · {skill:182} Herbalism
+	["Pick {item:3356}, {item:3357} and {item:3818} until {skill:182} 170"] = "",
 	-- {spell:3452} Mana Potion
 	["This loop gives part of what {spell:3452} needs; the next one the rest."] = "",
 
@@ -241,9 +241,9 @@ return {
 	["Craft 36 Mana Potions until 195"] = "",
 	["About 36 crafts."] = "",
 
-	-- Step 51: Pick Wild Steelbloom, Kingsblood, Liferoot, Fadeleaf and Goldthorn until Herbalism 185
-	-- {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn · {skill:182} Herbalism
-	["Pick {object:1623}, {item:3356}, {item:3357}, {item:3818} and {item:3821} until {skill:182} 185"] = "",
+	-- Step 51: Pick Kingsblood, Liferoot, Fadeleaf and Goldthorn until Herbalism 185
+	-- {item:3356} Kingsblood · {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn · {skill:182} Herbalism
+	["Pick {item:3356}, {item:3357}, {item:3818} and {item:3821} until {skill:182} 185"] = "",
 	-- {item:6052} Nature Protection Potion
 	["This loop gives part of what {item:6052} needs; the next one the rest."] = "",
 
@@ -262,10 +262,11 @@ return {
 	-- {item:6057} Recipe: Nature Protection Potion · {npc:5594} Alchemist Pestlezugg · {npc:2848} Glyx Brewright · {npc:8158} Bronk
 	["Buy {item:6057} · {npc:5594}, {npc:2848} or {npc:8158}"] = "",
 
-	-- Step 56: Learn Nature Protection Potion
-	-- {spell:7259} Nature Protection Potion
-	["Learn {spell:7259}"] = "",
-	["From the recipe in your bags."] = "",
+	-- Step 56: Use Recipe: Nature Protection Potion
+	-- {item:6057} Recipe: Nature Protection Potion
+	["Use {item:6057}"] = "",
+	-- {item:6052} Nature Protection Potion
+	["It teaches {item:6052}."] = "",
 
 	-- Step 57: Craft 36 Nature Protection Potions until 225
 	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion
@@ -282,51 +283,54 @@ return {
 	["Buy 69 Crystal Vials"] = "",
 	["For 25 Elixirs of Greater Intellect and 44 Elixirs of Greater Defense."] = "",
 
-	-- Step 60: Pick Kingsblood, Liferoot, Fadeleaf, Goldthorn and Khadgar's Whisker until Herbalism 200
-	-- {item:3356} Kingsblood · {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn · {skill:182} Herbalism
-	["Pick {item:3356}, {item:3357}, {item:3818}, {item:3821} and Khadgar's Whisker until {skill:182} 200"] = "",
-
-	-- Step 61: Pick 26 Liferoot
+	-- Step 60: Pick 26 Liferoot
 	-- {item:3357} Liferoot
 	["Pick 26 {item:3357}"] = "",
 	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion
 	["For 26 Nature Protection Potions."] = "",
 
-	-- Step 62: Pick 26 Stranglekelp
+	-- Step 61: Pick 26 Stranglekelp
 	-- {object:2045} Stranglekelp
 	["Pick 26 {object:2045}"] = "",
 
-	-- Step 63: Train Artisan Alchemy
+	-- Step 62: Train Artisan Alchemy
 	-- {skill:171} Alchemy
 	["Train Artisan {skill:171}"] = "",
 	["Needs level 35."] = "",
 
-	-- Step 64: Train Artisan Herbalism
-	-- {skill:182} Herbalism
-	["Train Artisan {skill:182}"] = "",
-
-	-- Step 65: Learn Nature Protection Potion
+	-- Step 63: Use Recipe: Nature Protection Potion
 	["Taught at 195, before the part of the guide you started from."] = "",
 
-	-- Step 66: Craft 26 Nature Protection Potions until 235
+	-- Step 64: Craft 26 Nature Protection Potions until 235
 	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion
 	["Craft 26 Nature Protection Potions until 235"] = "",
 	["About 26 crafts. Green for the last 5 points: short of 235? A few more do it."] = "",
 
-	-- Step 67: Pick 15 Khadgar's Whisker
+	-- Step 65: Pick Kingsblood, Liferoot, Fadeleaf, Goldthorn and Khadgar's Whisker until Herbalism 200
+	-- {item:3356} Kingsblood · {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn · {skill:182} Herbalism
+	["Pick {item:3356}, {item:3357}, {item:3818}, {item:3821} and Khadgar's Whisker until {skill:182} 200"] = "",
+	-- {item:9179} Elixir of Greater Intellect
+	["This loop gives part of what {item:9179} needs; the next one the rest."] = "",
+
+	-- Step 66: Pick 15 Khadgar's Whisker
 	-- {object:2043} Khadgar's Whisker
 	["Pick 15 {object:2043}"] = "",
-	["For 15 Elixirs of Greater Intellect."] = "",
+	-- {skill:182} Herbalism
+	["For 15 Elixirs of Greater Intellect. {skill:182} 200 to 203 on the way."] = "",
 
-	-- Step 68: Pick Kingsblood, Liferoot, Fadeleaf, Goldthorn and Khadgar's Whisker until Herbalism 210
+	-- Step 67: Pick Kingsblood, Liferoot, Fadeleaf, Goldthorn and Khadgar's Whisker until Herbalism 210
 	-- {item:3356} Kingsblood · {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn · {skill:182} Herbalism
 	["Pick {item:3356}, {item:3357}, {item:3818}, {item:3821} and Khadgar's Whisker until {skill:182} 210"] = "",
 	-- {item:9179} Elixir of Greater Intellect · {skill:182} Herbalism
 	["What {item:9179} needs comes from {skill:182} 260."] = "",
 
-	-- Step 69: Pick Goldthorn, Khadgar's Whisker, Wintersbite, Firebloom and Purple Lotus until Herbalism 230
-	-- {item:3821} Goldthorn · {object:2043} Khadgar's Whisker · {item:3819} Wintersbite · {item:4625} Firebloom · {item:8831} Purple Lotus · {skill:182} Herbalism
-	["Pick {item:3821}, {object:2043}, {item:3819}, {item:4625} and {item:8831} until {skill:182} 230"] = "",
+	-- Step 68: Train Artisan Herbalism
+	-- {skill:182} Herbalism
+	["Train Artisan {skill:182}"] = "",
+
+	-- Step 69: Pick Kingsblood, Fadeleaf, Goldthorn, Khadgar's Whisker, Wintersbite, Firebloom and Purple Lotus until Herbalism 230
+	-- {item:3356} Kingsblood · {item:3818} Fadeleaf · {item:3821} Goldthorn · {object:2043} Khadgar's Whisker · {item:3819} Wintersbite · {item:4625} Firebloom · {item:8831} Purple Lotus · {skill:182} Herbalism
+	["Pick {item:3356}, {item:3818}, {item:3821}, {object:2043}, {item:3819}, {item:4625} and {item:8831} until {skill:182} 230"] = "",
 
 	-- Step 70: Pick Fadeleaf, Goldthorn, Purple Lotus and Sungrass until Herbalism 260
 	-- {item:3818} Fadeleaf · {item:3821} Goldthorn · {item:8831} Purple Lotus · {item:8838} Sungrass · {skill:182} Herbalism
@@ -336,7 +340,7 @@ return {
 	-- {item:8839} Blindweed
 	["Pick 15 {item:8839}"] = "",
 	-- {skill:182} Herbalism
-	["For 15 Elixirs of Greater Intellect. {skill:182} 260 to 281 on the way."] = "",
+	["For 15 Elixirs of Greater Intellect. {skill:182} 260 to 272 on the way."] = "",
 
 	-- Step 72: Learn Elixir of Greater Intellect
 	-- {spell:11465} Elixir of Greater Intellect
@@ -366,44 +370,48 @@ return {
 	["Pick 10 {object:2043}"] = "",
 	["For 10 Elixirs of Greater Intellect."] = "",
 
-	-- Step 78: Pick Goldthorn, Khadgar's Whisker, Purple Lotus, Sungrass, Blindweed, Ghost Mushroom, Gromsblood and Golden Sansam until Herbalism 285
-	-- {item:3821} Goldthorn · {object:2043} Khadgar's Whisker · {item:8831} Purple Lotus · {item:8838} Sungrass · {item:8839} Blindweed · {item:8845} Ghost Mushroom · {item:8846} Gromsblood · {item:13464} Golden Sansam · {skill:182} Herbalism
-	["Pick {item:3821}, {object:2043}, {item:8831}, {item:8838}, {item:8839}, {item:8845}, {item:8846} and {item:13464} until {skill:182} 285"] = "",
-	-- {item:9179} Elixir of Greater Intellect
-	["This loop gives part of what {item:9179} needs; the next one the rest."] = "",
-
-	-- Step 79: Pick 10 Blindweed
+	-- Step 78: Pick 10 Blindweed
 	-- {item:8839} Blindweed
 	["Pick 10 {item:8839}"] = "",
+	-- {skill:182} Herbalism
+	["For 10 Elixirs of Greater Intellect. {skill:182} 272 to 281 on the way."] = "",
 
-	-- Step 80: Learn Elixir of Greater Intellect
+	-- Step 79: Learn Elixir of Greater Intellect
 	["Taught at 235, before the part of the guide you started from."] = "",
 
-	-- Step 81: Craft 10 Elixirs of Greater Intellect until 265
+	-- Step 80: Craft 10 Elixirs of Greater Intellect until 265
 	["Craft 10 Elixirs of Greater Intellect until 265"] = "",
 
-	-- Step 82: Pick 44 Sungrass
+	-- Step 81: Pick 44 Sungrass
 	-- {item:8838} Sungrass
 	["Pick 44 {item:8838}"] = "",
 	["For 44 Elixirs of Greater Defense."] = "",
 
-	-- Step 83: Buy Recipe: Elixir of Superior Defense · Soolie Berryfizz
+	-- Step 82: Buy Recipe: Elixir of Superior Defense · Soolie Berryfizz
 	-- {item:13478} Recipe: Elixir of Superior Defense · {npc:5178} Soolie Berryfizz
 	["Buy {item:13478} · {npc:5178}"] = "",
 	-- {item:13445} Elixir of Greater Defense
 	["Its name says Superior Defense; it teaches the {item:13445}."] = "",
 
-	-- Step 84: Buy Recipe: Elixir of Superior Defense · Kor'geld
+	-- Step 83: Buy Recipe: Elixir of Superior Defense · Kor'geld
 	-- {item:13478} Recipe: Elixir of Superior Defense · {npc:3348} Kor'geld
 	["Buy {item:13478} · {npc:3348}"] = "",
 
-	-- Step 85: Learn Elixir of Greater Defense
-	-- {spell:17554} Elixir of Greater Defense
-	["Learn {spell:17554}"] = "",
+	-- Step 84: Use Recipe: Elixir of Superior Defense
+	-- {item:13478} Recipe: Elixir of Superior Defense
+	["Use {item:13478}"] = "",
+	-- {item:13445} Elixir of Greater Defense
+	["It teaches {item:13445}."] = "",
 
-	-- Step 86: Pick Purple Lotus, Arthas' Tears, Sungrass, Golden Sansam, Dreamfoil, Mountain Silversage and Plaguebloom until Herbalism 300
-	-- {item:8831} Purple Lotus · {item:8836} Arthas' Tears · {item:8838} Sungrass · {item:13464} Golden Sansam · {item:13463} Dreamfoil · {item:13465} Mountain Silversage · {item:13466} Plaguebloom · {skill:182} Herbalism
-	["Pick {item:8831}, {item:8836}, {item:8838}, {item:13464}, {item:13463}, {item:13465} and {item:13466} until {skill:182} 300"] = "",
+	-- Step 85: Pick Goldthorn, Khadgar's Whisker, Purple Lotus, Sungrass, Blindweed, Ghost Mushroom and Golden Sansam until Herbalism 285
+	-- {item:3821} Goldthorn · {object:2043} Khadgar's Whisker · {item:8831} Purple Lotus · {item:8838} Sungrass · {item:8839} Blindweed · {item:8845} Ghost Mushroom · {item:13464} Golden Sansam · {skill:182} Herbalism
+	["Pick {item:3821}, {object:2043}, {item:8831}, {item:8838}, {item:8839}, {item:8845} and {item:13464} until {skill:182} 285"] = "",
+	-- {skill:182} Herbalism · {skill:171} Alchemy
+	["{skill:182} 285 before the last stretch: the guide ends with {skill:171}."] = "",
+
+	-- Step 86: Pick Purple Lotus, Sungrass, Ghost Mushroom, Gromsblood, Golden Sansam, Dreamfoil, Mountain Silversage and Plaguebloom until Herbalism 300
+	-- {item:8831} Purple Lotus · {item:8838} Sungrass · {item:8845} Ghost Mushroom · {item:8846} Gromsblood · {item:13464} Golden Sansam · {item:13463} Dreamfoil · {item:13465} Mountain Silversage · {item:13466} Plaguebloom · {skill:182} Herbalism
+	["Pick {item:8831}, {item:8838}, {item:8845}, {item:8846}, {item:13464}, {item:13463}, {item:13465} and {item:13466} until {skill:182} 300"] = "",
 	-- {skill:182} Herbalism · {skill:171} Alchemy
 	["{skill:182} 300 before the last stretch: the guide ends with {skill:171}."] = "",
 

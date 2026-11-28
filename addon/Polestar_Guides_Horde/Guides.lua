@@ -18712,7 +18712,6 @@ do
 				{
 					title = "To {zone:1454}",
 					note = "From {npc:3293}'s camp, go on to {zone:1454}'s main gate, a few hundred yards away. The next guide starts in {zone:1454}: Thrall takes {quest:95350}, and the zeppelin leaves for {zone:1420} and {zone:1421}.",
-					via = true,
 					goals = {
 						{ t = "goto", text = "{zone:1454}'s {object:172982}", map = 1454, x = 55.6, y = 72.3 },
 					},
@@ -19717,7 +19716,6 @@ do
 				{
 					title = "To {zone:1454}",
 					note = "From {npc:3293}'s camp, go on to {zone:1454}'s main gate, a few hundred yards away. The next guide starts in {zone:1454} and takes the zeppelin to {zone:1420} and {zone:1421}.",
-					via = true,
 					goals = {
 						{ t = "goto", text = "{zone:1454}'s {object:172982}", map = 1454, x = 55.6, y = 72.3, f = "e" },
 					},

@@ -28,10 +28,9 @@ return {
 	-- {skill:333} Enchanting
 	["It takes {skill:333} to about 2. A tool: it stays in your bags, and every enchant needs it."] = "",
 
-	-- Step 5: Disenchant your green items until 20
-	["Disenchant your green items until 20"] = "",
-	-- {skill:333} Enchanting
-	["Disenchant is in the {skill:333} window, not the spellbook. Nearly every item gives a point below 20."] = "",
+	-- Step 5: Disenchant your green items until 20 · Disenchant: Professions tab (K by default)
+	["Disenchant your green items until 20 · Disenchant: Professions tab (K by default)"] = "",
+	["Nearly every item gives a point below 20."] = "",
 	["No green items left to break"] = "",
 
 	-- Step 6: Craft 18 Enchant Bracer - Inferior Stamina until 20
@@ -39,9 +38,9 @@ return {
 	["Craft 18 {spell:7418} until 20"] = "",
 	["Only if disenchanting didn't get you to 20. Any bracer you wear or carry takes them all, one over the last."] = "",
 
-	-- Step 7: Get 50 Strange Dust
+	-- Step 7: Get 50 Strange Dust · Disenchant: Professions tab (K by default)
 	-- {item:10940} Strange Dust
-	["Get 50 {item:10940}"] = "",
+	["Get 50 {item:10940} · Disenchant: Professions tab (K by default)"] = "",
 	-- {spell:7420} Enchant Chest - Inferior Stamina
 	["For 50 {spell:7420}."] = "",
 
@@ -54,9 +53,9 @@ return {
 	["Craft 50 {spell:7420} until 70"] = "",
 	["About 50 crafts. Any chest piece you wear or carry takes them all."] = "",
 
-	-- Step 10: Get 69 Strange Dust
+	-- Step 10: Get 69 Strange Dust · Disenchant: Professions tab (K by default)
 	-- {item:10940} Strange Dust
-	["Get 69 {item:10940}"] = "",
+	["Get 69 {item:10940} · Disenchant: Professions tab (K by default)"] = "",
 	-- {spell:7420} Enchant Chest - Inferior Stamina · {spell:7457} Enchant Bracer - Minor Stamina · {spell:7771} Enchant Cloak - Minor Protection
 	["For 21 {spell:7420}, 15 {spell:7457} and 9 {spell:7771}."] = "",
 
@@ -103,13 +102,13 @@ return {
 	-- {item:6338} Silver Rod
 	["Get 1 {item:6338}"] = "",
 
-	-- Step 20: Get 4 Lesser Magic Essences
+	-- Step 20: Get 4 Lesser Magic Essences · Disenchant: Professions tab (K by default)
 	-- plural, as words: Lesser Magic Essences = {item:10938} Lesser Magic Essence
-	["Get 4 Lesser Magic Essences"] = "",
+	["Get 4 Lesser Magic Essences · Disenchant: Professions tab (K by default)"] = "",
 
-	-- Step 21: Get 3 Strange Dust
+	-- Step 21: Get 3 Strange Dust · Disenchant: Professions tab (K by default)
 	-- {item:10940} Strange Dust
-	["Get 3 {item:10940}"] = "",
+	["Get 3 {item:10940} · Disenchant: Professions tab (K by default)"] = "",
 
 	-- Step 22: Learn Runed Silver Rod
 	-- {spell:7795} Runed Silver Rod
@@ -121,9 +120,9 @@ return {
 	-- {skill:333} Enchanting
 	["It takes {skill:333} to about 110. A tool: the enchants from 130 need this rod in your bags."] = "",
 
-	-- Step 24: Get 138 Strange Dust
+	-- Step 24: Get 138 Strange Dust · Disenchant: Professions tab (K by default)
 	-- {item:10940} Strange Dust
-	["Get 138 {item:10940}"] = "",
+	["Get 138 {item:10940} · Disenchant: Professions tab (K by default)"] = "",
 	-- {spell:7771} Enchant Cloak - Minor Protection · {spell:7863} Enchant Boots - Minor Stamina
 	["For 29 {spell:7771} and 20 {spell:7863}."] = "",
 
@@ -168,13 +167,13 @@ return {
 	-- {item:11130} Runed Golden Rod
 	["For 1 {item:11130}."] = "",
 
-	-- Step 33: Get 1 Greater Astral Essence
+	-- Step 33: Get 1 Greater Astral Essence · Disenchant: Professions tab (K by default)
 	-- {item:11082} Greater Astral Essence
-	["Get 1 {item:11082}"] = "",
+	["Get 1 {item:11082} · Disenchant: Professions tab (K by default)"] = "",
 
-	-- Step 34: Get 1 Soul Dust
+	-- Step 34: Get 1 Soul Dust · Disenchant: Professions tab (K by default)
 	-- {item:11083} Soul Dust
-	["Get 1 {item:11083}"] = "",
+	["Get 1 {item:11083} · Disenchant: Professions tab (K by default)"] = "",
 
 	-- Step 35: Get 1 Golden Rod
 	-- {item:11128} Golden Rod
@@ -195,9 +194,9 @@ return {
 	-- {skill:333} Enchanting
 	["It takes {skill:333} to about 151. A tool: the enchants from 160 need this rod in your bags."] = "",
 
-	-- Step 39: Get 60 Soul Dust
+	-- Step 39: Get 60 Soul Dust · Disenchant: Professions tab (K by default)
 	-- {item:11083} Soul Dust
-	["Get 60 {item:11083}"] = "",
+	["Get 60 {item:11083} · Disenchant: Professions tab (K by default)"] = "",
 	-- {spell:13637} Enchant Boots - Lesser Agility
 	-- plural, as words: Minor Mana Oils = {item:20745} Minor Mana Oil
 	["For 16 Minor Mana Oils and 44 {spell:13637}."] = "",
@@ -210,10 +209,11 @@ return {
 	-- {item:20752} Formula: Minor Mana Oil · {npc:3346} Kithas · {npc:3012} Nata Dawnstrider · {npc:4617} Thaddeus Webb · {npc:5757} Lilly · {npc:5758} Leo Sarn · {npc:15419} Kania · {npc:257020} Nasalanna Windsinger
 	["Buy {item:20752} · {npc:3346}, {npc:3012}, {npc:4617}, {npc:5757}, {npc:5758}, {npc:15419} or {npc:257020}"] = "",
 
-	-- Step 42: Learn Minor Mana Oil
-	-- {spell:25125} Minor Mana Oil
-	["Learn {spell:25125}"] = "",
-	["From the formula in your bags."] = "",
+	-- Step 42: Use Formula: Minor Mana Oil
+	-- {item:20752} Formula: Minor Mana Oil
+	["Use {item:20752}"] = "",
+	-- {item:20745} Minor Mana Oil
+	["It teaches {item:20745}."] = "",
 
 	-- Step 43: Craft 16 Minor Mana Oils until 165
 	-- plural, as words: Minor Mana Oils = {item:20745} Minor Mana Oil
@@ -235,13 +235,13 @@ return {
 	-- {item:11145} Runed Truesilver Rod
 	["For 1 {item:11145}."] = "",
 
-	-- Step 47: Get 1 Greater Mystic Essence
+	-- Step 47: Get 1 Greater Mystic Essence · Disenchant: Professions tab (K by default)
 	-- {item:11135} Greater Mystic Essence
-	["Get 1 {item:11135}"] = "",
+	["Get 1 {item:11135} · Disenchant: Professions tab (K by default)"] = "",
 
-	-- Step 48: Get 1 Vision Dust
+	-- Step 48: Get 1 Vision Dust · Disenchant: Professions tab (K by default)
 	-- {item:11137} Vision Dust
-	["Get 1 {item:11137}"] = "",
+	["Get 1 {item:11137} · Disenchant: Professions tab (K by default)"] = "",
 
 	-- Step 49: Get 1 Truesilver Rod
 	-- {item:11144} Truesilver Rod
@@ -257,9 +257,9 @@ return {
 	-- {skill:333} Enchanting
 	["It takes {skill:333} to about 201. A tool: the enchants from 205 need this rod in your bags."] = "",
 
-	-- Step 52: Get 30 Vision Dust
+	-- Step 52: Get 30 Vision Dust · Disenchant: Professions tab (K by default)
 	-- {item:11137} Vision Dust
-	["Get 30 {item:11137}"] = "",
+	["Get 30 {item:11137} · Disenchant: Professions tab (K by default)"] = "",
 	-- {spell:13746} Enchant Cloak - Greater Defense
 	-- plural, as words: Lesser Wizard Oils = {item:20746} Lesser Wizard Oil
 	["For 25 Lesser Wizard Oils and 5 {spell:13746}."] = "",
@@ -272,9 +272,11 @@ return {
 	-- {item:20753} Formula: Lesser Wizard Oil · {npc:3346} Kithas · {npc:3012} Nata Dawnstrider · {npc:4617} Thaddeus Webb · {npc:5757} Lilly · {npc:5758} Leo Sarn · {npc:15419} Kania · {npc:257020} Nasalanna Windsinger
 	["Buy {item:20753} · {npc:3346}, {npc:3012}, {npc:4617}, {npc:5757}, {npc:5758}, {npc:15419} or {npc:257020}"] = "",
 
-	-- Step 55: Learn Lesser Wizard Oil
-	-- {spell:25126} Lesser Wizard Oil
-	["Learn {spell:25126}"] = "",
+	-- Step 55: Use Formula: Lesser Wizard Oil
+	-- {item:20753} Formula: Lesser Wizard Oil
+	["Use {item:20753}"] = "",
+	-- {item:20746} Lesser Wizard Oil
+	["It teaches {item:20746}."] = "",
 
 	-- Step 56: Craft 25 Lesser Wizard Oils until 220
 	-- plural, as words: Lesser Wizard Oils = {item:20746} Lesser Wizard Oil
@@ -296,9 +298,9 @@ return {
 	-- plural, as words: Lesser Mana Oils = {item:20747} Lesser Mana Oil · Wizard Oils = {item:20750} Wizard Oil
 	["For 26 Lesser Mana Oils and 26 Wizard Oils."] = "",
 
-	-- Step 60: Get 34 Vision Dust
+	-- Step 60: Get 34 Vision Dust · Disenchant: Professions tab (K by default)
 	-- {item:11137} Vision Dust
-	["Get 34 {item:11137}"] = "",
+	["Get 34 {item:11137} · Disenchant: Professions tab (K by default)"] = "",
 	-- {spell:13815} Enchant Gloves - Agility
 	["For 34 {spell:13815}."] = "",
 
@@ -328,26 +330,28 @@ return {
 	-- plural, as words: Lesser Mana Oils = {item:20747} Lesser Mana Oil
 	["For 26 Lesser Mana Oils."] = "",
 
-	-- Step 66: Get 26 Dream Dust
+	-- Step 66: Get 26 Dream Dust · Disenchant: Professions tab (K by default)
 	-- {item:11176} Dream Dust
-	["Get 26 {item:11176}"] = "",
+	["Get 26 {item:11176} · Disenchant: Professions tab (K by default)"] = "",
 
 	-- Step 67: Buy Formula: Lesser Mana Oil · Kania
 	-- {item:20754} Formula: Lesser Mana Oil · {npc:15419} Kania
 	["Buy {item:20754} · {npc:15419}"] = "",
 
-	-- Step 68: Learn Lesser Mana Oil
-	-- {spell:25127} Lesser Mana Oil
-	["Learn {spell:25127}"] = "",
+	-- Step 68: Use Formula: Lesser Mana Oil
+	-- {item:20754} Formula: Lesser Mana Oil
+	["Use {item:20754}"] = "",
+	-- {item:20747} Lesser Mana Oil
+	["It teaches {item:20747}."] = "",
 
 	-- Step 69: Craft 26 Lesser Mana Oils until 270
 	-- plural, as words: Lesser Mana Oils = {item:20747} Lesser Mana Oil
 	["Craft 26 Lesser Mana Oils until 270"] = "",
 	["About 26 crafts."] = "",
 
-	-- Step 70: Get 30 Dream Dust
+	-- Step 70: Get 30 Dream Dust · Disenchant: Professions tab (K by default)
 	-- {item:11176} Dream Dust
-	["Get 30 {item:11176}"] = "",
+	["Get 30 {item:11176} · Disenchant: Professions tab (K by default)"] = "",
 	-- {spell:20017} Enchant Shield - Greater Stamina
 	["For 5 {spell:20017}."] = "",
 
@@ -359,9 +363,11 @@ return {
 	-- {item:16217} Formula: Enchant Shield - Greater Stamina · {npc:4561} Daniel Bartlett
 	["Buy {item:16217} · {npc:4561}"] = "",
 
-	-- Step 73: Learn Enchant Shield - Greater Stamina
+	-- Step 73: Use Formula: Enchant Shield - Greater Stamina
+	-- {item:16217} Formula: Enchant Shield - Greater Stamina
+	["Use {item:16217}"] = "",
 	-- {spell:20017} Enchant Shield - Greater Stamina
-	["Learn {spell:20017}"] = "",
+	["It teaches {spell:20017}."] = "",
 
 	-- Step 74: Craft 5 Enchant Shield - Greater Stamina until 275
 	-- {spell:20017} Enchant Shield - Greater Stamina
@@ -374,29 +380,31 @@ return {
 	-- plural, as words: Wizard Oils = {item:20750} Wizard Oil
 	["For 26 Wizard Oils."] = "",
 
-	-- Step 76: Get 78 Illusion Dust
+	-- Step 76: Get 78 Illusion Dust · Disenchant: Professions tab (K by default)
 	-- {item:16204} Illusion Dust
-	["Get 78 {item:16204}"] = "",
+	["Get 78 {item:16204} · Disenchant: Professions tab (K by default)"] = "",
 
 	-- Step 77: Buy Formula: Wizard Oil · Kania
 	-- {item:20755} Formula: Wizard Oil · {npc:15419} Kania
 	["Buy {item:20755} · {npc:15419}"] = "",
 
-	-- Step 78: Learn Wizard Oil
-	-- {spell:25128} Wizard Oil
-	["Learn {spell:25128}"] = "",
+	-- Step 78: Use Formula: Wizard Oil
+	-- {item:20755} Formula: Wizard Oil
+	["Use {item:20755}"] = "",
+	-- {item:20750} Wizard Oil
+	["It teaches {item:20750}."] = "",
 
 	-- Step 79: Craft 26 Wizard Oils until 295
 	-- plural, as words: Wizard Oils = {item:20750} Wizard Oil
 	["Craft 26 Wizard Oils until 295"] = "",
 
-	-- Step 80: Get 48 Dream Dust
+	-- Step 80: Get 48 Dream Dust · Disenchant: Professions tab (K by default)
 	-- {item:11176} Dream Dust
-	["Get 48 {item:11176}"] = "",
+	["Get 48 {item:11176} · Disenchant: Professions tab (K by default)"] = "",
 	-- {spell:20017} Enchant Shield - Greater Stamina
 	["For 8 {spell:20017}."] = "",
 
-	-- Step 81: Learn Enchant Shield - Greater Stamina
+	-- Step 81: Use Formula: Enchant Shield - Greater Stamina
 	["Taught at 270, before the part of the guide you started from."] = "",
 
 	-- Step 82: Craft 8 Enchant Shield - Greater Stamina until 299
@@ -410,21 +418,21 @@ return {
 	-- {item:16207} Runed Arcanite Rod
 	["For 1 {item:16207}."] = "",
 
-	-- Step 84: Get 4 Small Brilliant Shards
+	-- Step 84: Get 4 Small Brilliant Shards · Disenchant: Professions tab (K by default)
 	-- plural, as words: Small Brilliant Shards = {item:14343} Small Brilliant Shard
-	["Get 4 Small Brilliant Shards"] = "",
+	["Get 4 Small Brilliant Shards · Disenchant: Professions tab (K by default)"] = "",
 
-	-- Step 85: Get 2 Large Brilliant Shards
+	-- Step 85: Get 2 Large Brilliant Shards · Disenchant: Professions tab (K by default)
 	-- plural, as words: Large Brilliant Shards = {item:14344} Large Brilliant Shard
-	["Get 2 Large Brilliant Shards"] = "",
+	["Get 2 Large Brilliant Shards · Disenchant: Professions tab (K by default)"] = "",
 
-	-- Step 86: Get 4 Greater Eternal Essences
+	-- Step 86: Get 4 Greater Eternal Essences · Disenchant: Professions tab (K by default)
 	-- plural, as words: Greater Eternal Essences = {item:16203} Greater Eternal Essence
-	["Get 4 Greater Eternal Essences"] = "",
+	["Get 4 Greater Eternal Essences · Disenchant: Professions tab (K by default)"] = "",
 
-	-- Step 87: Get 10 Illusion Dust
+	-- Step 87: Get 10 Illusion Dust · Disenchant: Professions tab (K by default)
 	-- {item:16204} Illusion Dust
-	["Get 10 {item:16204}"] = "",
+	["Get 10 {item:16204} · Disenchant: Professions tab (K by default)"] = "",
 
 	-- Step 88: Get 1 Arcanite Rod
 	-- {item:16206} Arcanite Rod
@@ -434,9 +442,11 @@ return {
 	-- {item:16243} Formula: Runed Arcanite Rod · {npc:12022} Lorelae Wintersong
 	["Buy {item:16243} · {npc:12022}"] = "",
 
-	-- Step 90: Learn Runed Arcanite Rod
-	-- {spell:20051} Runed Arcanite Rod
-	["Learn {spell:20051}"] = "",
+	-- Step 90: Use Formula: Runed Arcanite Rod
+	-- {item:16243} Formula: Runed Arcanite Rod
+	["Use {item:16243}"] = "",
+	-- {item:16207} Runed Arcanite Rod
+	["It teaches {item:16207}."] = "",
 
 	-- Step 91: Craft 1 Runed Arcanite Rod until 300
 	-- {item:16207} Runed Arcanite Rod

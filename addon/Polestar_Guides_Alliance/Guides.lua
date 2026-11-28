@@ -831,7 +831,6 @@ do
 				{
 					title = "{object:176370}",
 					when = { { k = "zone", neg = true, name = "Darkshore", area = 148 } },
-					via = true,
 					goals = {
 						{ t = "goto", text = "{object:176370}", map = 1453, x = 22.71, y = 56.69 },
 					},
@@ -2713,7 +2712,6 @@ do
 				{
 					title = "{object:176370}",
 					when = { { k = "zone", neg = true, name = "Darkshore", area = 148 } },
-					via = true,
 					goals = {
 						{ t = "goto", text = "{object:176370}", map = 1453, x = 22.71, y = 56.69 },
 					},
@@ -5910,7 +5908,6 @@ do
 				},
 				{
 					title = "Fly to {area:150}",
-					via = true,
 					goals = {
 						{ t = "goto", text = "{area:42} flight master", map = 1431, x = 77.6, y = 44.4, f = "e" },
 						{ t = "fly", location = "Menethil Harbor", node = 7, area = 150 },
@@ -6749,7 +6746,6 @@ do
 				},
 				{
 					title = "Fly to {area:442}",
-					via = true,
 					goals = {
 						{ t = "goto", text = "{area:608} flight master", map = 1443, x = 64.7, y = 10.4, f = "e" },
 						{ t = "fly", location = "Auberdine", node = 26, area = 442 },
@@ -6758,7 +6754,6 @@ do
 				{
 					title = "Boat to {area:17203}",
 					when = { { k = "zone", neg = true, name = "Stormwind City", area = 1519 } },
-					via = true,
 					goals = {
 						{ t = "goto", text = "Boat to {area:17203}", map = 1439, x = 30.7, y = 41, f = "e" },
 					},
@@ -7045,7 +7040,6 @@ do
 				{
 					title = "Boat to {area:35}",
 					when = { { k = "zone", neg = true, name = "Stranglethorn Vale", area = 33 } },
-					via = true,
 					goals = {
 						{ t = "goto", text = "Boat to {area:35}", map = 1413, x = 63.4, y = 38.5, f = "e" },
 					},
@@ -7361,7 +7355,6 @@ do
 				{
 					title = "{zone:1442}",
 					when = { { k = "zone", neg = true, name = "Desolace", area = 405 } },
-					via = true,
 					goals = {
 						{ t = "goto", text = "The road to {area:608}", map = 1442, x = 30, y = 76.5, f = "e" },
 					},
@@ -8786,7 +8779,6 @@ do
 				{
 					title = "Fly to Theramore",
 					note = "The next guide starts in Theramore.",
-					via = true,
 					goals = {
 						{ t = "fly", location = "Theramore", node = 32 },
 					},
@@ -10719,7 +10711,6 @@ do
 					title = "Leave {zone:1453}",
 					note = "The next guide starts in the {zone:1418}, south of {zone:1432}: fly to {area:144}. {zone:1453}'s gryphon master stands in the {object:2096}.",
 					when = { { k = "taxi", name = "Thelsamar", node = 8 }, { k = "zone", name = "Stormwind City", area = 1519 } },
-					via = true,
 					goals = {
 						{ t = "goto", text = "{zone:1453} flight master", map = 1453, x = 66.3, y = 62.7 },
 						{ t = "fly", location = "Thelsamar", node = 8, area = 144 },
@@ -10729,7 +10720,6 @@ do
 					title = "{zone:1432}",
 					note = "No flight path to {area:144} yet: go to {zone:1455} (by the {area:2257} from {zone:1453}), ride out of its gates east through {zone:1426} and the tunnel into {zone:1432}, and on along the road to {area:144}.",
 					when = { { k = "taxi", neg = true, name = "Thelsamar", node = 8 }, { k = "zone", neg = true, name = "Loch Modan", area = 38 } },
-					via = true,
 					goals = {
 						{ t = "goto", text = "{area:144}", area = 144, map = 1432, x = 35.5, y = 48.4 },
 					},
@@ -10738,7 +10728,6 @@ do
 					title = "Fly to {area:144}",
 					note = "The next guide starts in the {zone:1418}, south of {zone:1432}: fly to {area:144}.",
 					when = { { k = "taxi", name = "Thelsamar", node = 8 }, { k = "zone", neg = true, name = "Loch Modan", area = 38 } },
-					via = true,
 					goals = {
 						{ t = "fly", location = "Thelsamar", node = 8, area = 144 },
 					},
@@ -15807,7 +15796,6 @@ do
 				},
 				{
 					title = "Fly to {area:150}",
-					via = true,
 					goals = {
 						{ t = "goto", text = "{zone:1453} flight master", map = 1453, x = 66.3, y = 62.1, f = "e" },
 						{ t = "fly", location = "Menethil Harbor", node = 7, area = 150 },
@@ -15817,7 +15805,6 @@ do
 					title = "{object:176369}",
 					note = "Take the boat to Theramore: {zone:2482}, the next guide, starts with the flight to {area:2255}.",
 					when = { { k = "zone", neg = true, name = "Dustwallow Marsh", area = 15 } },
-					via = true,
 					goals = {
 						{ t = "goto", text = "{object:176369}", map = 1437, x = 5.13, y = 63.61, f = "e" },
 					},
@@ -17460,7 +17447,6 @@ do
 				{
 					title = "{area:87}",
 					note = "Leave {zone:1453} by the main gate and follow the road south to {area:87}: east Elwynn comes before {zone:1436}.",
-					via = true,
 					goals = {
 						{ t = "goto", text = "{area:87}", area = 87, map = 1429, x = 42.1, y = 65.9, f = "e" },
 					},
@@ -18732,7 +18718,6 @@ do
 				{
 					title = "{area:87}",
 					note = "Leave {zone:1453} by the main gate and follow the road south to {area:87}: east Elwynn comes before {zone:1436}.",
-					via = true,
 					goals = {
 						{ t = "goto", text = "{area:87}", area = 87, map = 1429, x = 42.1, y = 65.9, f = "e" },
 					},
@@ -20925,7 +20910,6 @@ do
 					title = "Back to {area:442}",
 					note = "Take the portal down to the hippogryphs at {area:702}.",
 					only = { classes = { "DRUID" } },
-					via = true,
 					goals = {
 						{ t = "goto", text = "{area:702} flight master", map = 1438, x = 58.4, y = 93.9, f = "e" },
 						{ t = "fly", location = "Auberdine", node = 26, area = 442 },
@@ -22709,7 +22693,6 @@ do
 				},
 				{
 					title = "{zone:1436}",
-					via = true,
 					goals = {
 						{ t = "goto", text = "{area:916}", area = 916, map = 1436, x = 59.9, y = 19.4, f = "e" },
 					},

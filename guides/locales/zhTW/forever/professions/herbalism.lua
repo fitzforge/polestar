@@ -12,9 +12,9 @@ return {
 	-- {zone:2521} Zephras Isle · {item:247841} Wild Harvest
 	["No character level needed. On {zone:2521}, {item:247841} from Harvesting Windstones teaches it too."] = "",
 
-	-- Step 2: Turn on Find Herbs
+	-- Step 2: Turn on Find Herbs · Professions tab (K by default)
 	-- {spell:2383} Find Herbs
-	["Turn on {spell:2383}"] = "",
+	["Turn on {spell:2383} · Professions tab (K by default)"] = "",
 	["Herbs show on the minimap. Dying turns it off, and only one kind of tracking is on at a time."] = "",
 
 	-- Step 3: Pick Peacebloom and Silverleaf until 15
@@ -90,22 +90,22 @@ return {
 	-- {zone:1446} Tanaris · {zone:1427} Searing Gorge
 	["{zone:1446} and {zone:1427} come at 210, once the loops there suit your level."] = "",
 
-	-- Step 18: Pick Goldthorn, Khadgar's Whisker, Wintersbite, Firebloom and Purple Lotus until 230
-	-- {item:3821} Goldthorn · {object:2043} Khadgar's Whisker · {item:3819} Wintersbite · {item:4625} Firebloom · {item:8831} Purple Lotus
-	["Pick {item:3821}, {object:2043}, {item:3819}, {item:4625} and {item:8831} until 230"] = "",
+	-- Step 18: Pick Kingsblood, Goldthorn, Khadgar's Whisker, Firebloom and Purple Lotus until 230
+	-- {item:3356} Kingsblood · {item:3821} Goldthorn · {object:2043} Khadgar's Whisker · {item:4625} Firebloom · {item:8831} Purple Lotus
+	["Pick {item:3356}, {item:3821}, {object:2043}, {item:4625} and {item:8831} until 230"] = "",
 
 	-- Step 19: Pick Fadeleaf, Goldthorn, Purple Lotus and Sungrass until 260
 	-- {item:3818} Fadeleaf · {item:3821} Goldthorn · {item:8831} Purple Lotus · {item:8838} Sungrass
 	["Pick {item:3818}, {item:3821}, {item:8831} and {item:8838} until 260"] = "",
 	["Many herbs here grow in caves."] = "",
 
-	-- Step 20: Pick Goldthorn, Khadgar's Whisker, Purple Lotus, Sungrass, Blindweed, Ghost Mushroom, Gromsblood and Golden Sansam until 285
-	-- {item:3821} Goldthorn · {object:2043} Khadgar's Whisker · {item:8831} Purple Lotus · {item:8838} Sungrass · {item:8839} Blindweed · {item:8845} Ghost Mushroom · {item:8846} Gromsblood · {item:13464} Golden Sansam
-	["Pick {item:3821}, {object:2043}, {item:8831}, {item:8838}, {item:8839}, {item:8845}, {item:8846} and {item:13464} until 285"] = "",
+	-- Step 20: Pick Goldthorn, Khadgar's Whisker, Purple Lotus, Arthas' Tears, Sungrass, Blindweed, Ghost Mushroom, Gromsblood and Golden Sansam until 285
+	-- {item:3821} Goldthorn · {object:2043} Khadgar's Whisker · {item:8831} Purple Lotus · {item:8836} Arthas' Tears · {item:8838} Sungrass · {item:8839} Blindweed · {item:8845} Ghost Mushroom · {item:8846} Gromsblood · {item:13464} Golden Sansam
+	["Pick {item:3821}, {object:2043}, {item:8831}, {item:8836}, {item:8838}, {item:8839}, {item:8845}, {item:8846} and {item:13464} until 285"] = "",
 
-	-- Step 21: Pick Purple Lotus, Arthas' Tears, Sungrass, Golden Sansam, Dreamfoil, Mountain Silversage and Plaguebloom until 300
-	-- {item:8831} Purple Lotus · {item:8836} Arthas' Tears · {item:8838} Sungrass · {item:13464} Golden Sansam · {item:13463} Dreamfoil · {item:13465} Mountain Silversage · {item:13466} Plaguebloom
-	["Pick {item:8831}, {item:8836}, {item:8838}, {item:13464}, {item:13463}, {item:13465} and {item:13466} until 300"] = "",
+	-- Step 21: Pick Purple Lotus, Sungrass, Ghost Mushroom, Gromsblood, Golden Sansam, Dreamfoil, Mountain Silversage and Plaguebloom until 300
+	-- {item:8831} Purple Lotus · {item:8838} Sungrass · {item:8845} Ghost Mushroom · {item:8846} Gromsblood · {item:13464} Golden Sansam · {item:13463} Dreamfoil · {item:13465} Mountain Silversage · {item:13466} Plaguebloom
+	["Pick {item:8831}, {item:8838}, {item:8845}, {item:8846}, {item:13464}, {item:13463}, {item:13465} and {item:13466} until 300"] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Any {skill:182} trainer of your faction teaches Apprentice {skill:182} (character level 5); the arrow picks the nearest."] = "你陣營的任何{skill:182}訓練師都能教初級{skill:182}（角色等級5）；箭頭會指向最近的一位。",

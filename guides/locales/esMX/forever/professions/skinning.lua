@@ -17,8 +17,8 @@ return {
 	["Buy a {item:7005}"] = "",
 	["A tool: it stays in your bags, and every corpse needs it."] = "",
 
-	-- Step 3: Skin beasts of level 1-4 until 50
-	["Skin beasts of level 1-4 until 50"] = "",
+	-- Step 3: Skin beasts of level 1-6 until 50
+	["Skin beasts of level 1-6 until 50"] = "",
 	["Loot each beast, then skin it. Starting-area beasts give points all the way to 75."] = "",
 
 	-- Step 4: Train Journeyman Skinning
@@ -27,8 +27,8 @@ return {
 	-- {skill:393} Skinning
 	["Needs {skill:393} skill 50. The trainers in the starting areas teach only up to 75."] = "",
 
-	-- Step 5: Skin beasts of level 1-15 until 75
-	["Skin beasts of level 1-15 until 75"] = "",
+	-- Step 5: Skin beasts of level 1-14 until 75
+	["Skin beasts of level 1-14 until 75"] = "",
 
 	-- Step 6: Skin beasts of level 5-17 until 100
 	["Skin beasts of level 5-17 until 100"] = "",
@@ -51,8 +51,8 @@ return {
 	["Skin beasts of level 22-30 until 175"] = "",
 	["The cave yetis come back fast."] = "",
 
-	-- Step 11: Skin beasts of level 25-35 until 200
-	["Skin beasts of level 25-35 until 200"] = "",
+	-- Step 11: Skin beasts of level 26-35 until 200
+	["Skin beasts of level 26-35 until 200"] = "",
 
 	-- Step 12: Train Artisan Skinning
 	-- {skill:393} Skinning

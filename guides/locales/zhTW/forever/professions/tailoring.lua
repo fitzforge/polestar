@@ -350,10 +350,11 @@ return {
 	-- {area:2255} Everlook · {zone:1452} Winterspring
 	["In the {area:2255} bank building, {zone:1452}."] = "",
 
-	-- Step 77: Learn Runecloth Gloves
-	-- {spell:18417} Runecloth Gloves
-	["Learn {spell:18417}"] = "",
-	["From the pattern in your bags."] = "",
+	-- Step 77: Use Pattern: Runecloth Gloves
+	-- {item:14481} Pattern: Runecloth Gloves
+	["Use {item:14481}"] = "",
+	-- {item:13863} Runecloth Gloves
+	["It teaches {item:13863}."] = "",
 
 	-- Step 78: Craft 11 Runecloth Gloves until 250
 	-- {item:13863} Runecloth Gloves
@@ -381,9 +382,11 @@ return {
 	-- {npc:266901} Pexmit · {zone:2482} Mount Hyjal
 	["{npc:266901} roams {zone:2482}. It binds when picked up."] = "",
 
-	-- Step 84: Learn Runecloth Cuffs
-	-- {spell:1257487} Runecloth Cuffs
-	["Learn {spell:1257487}"] = "",
+	-- Step 84: Use Pattern: Runecloth Cuffs
+	-- {item:254124} Pattern: Runecloth Cuffs
+	["Use {item:254124}"] = "",
+	-- {item:254123} Runecloth Cuffs
+	["It teaches {item:254123}."] = "",
 
 	-- Step 85: Craft 39 Runecloth Cuffs until 280
 	-- {item:254123} Runecloth Cuffs
@@ -401,13 +404,17 @@ return {
 	["Buy {item:14505} at the Auction House"] = "",
 	["A rarer world drop: with it, the turbans reach 300."] = "",
 
-	-- Step 88: Learn Runecloth Shoulders
-	-- {spell:18449} Runecloth Shoulders
-	["Learn {spell:18449}"] = "",
+	-- Step 88: Use Pattern: Runecloth Shoulders
+	-- {item:14504} Pattern: Runecloth Shoulders
+	["Use {item:14504}"] = "",
+	-- {item:13867} Runecloth Shoulders
+	["It teaches {item:13867}."] = "",
 
-	-- Step 89: Learn Wizardweave Turban
-	-- {spell:18450} Wizardweave Turban
-	["Learn {spell:18450}"] = "",
+	-- Step 89: Use Pattern: Wizardweave Turban
+	-- {item:14505} Pattern: Wizardweave Turban
+	["Use {item:14505}"] = "",
+	-- {item:14130} Wizardweave Turban
+	["It teaches {item:14130}."] = "",
 
 	-- Step 90: Buy 58 Rune Thread
 	-- {item:14341} Rune Thread
@@ -449,15 +456,15 @@ return {
 	-- {item:7910} Star Ruby
 	["Get 58 {item:7910}"] = "",
 
-	-- Step 100: Get 232 Dream Dust
+	-- Step 100: Get 232 Dream Dust · Disenchant: Professions tab (K by default)
 	-- {item:11176} Dream Dust
-	["Get 232 {item:11176}"] = "",
+	["Get 232 {item:11176} · Disenchant: Professions tab (K by default)"] = "",
 
 	-- Step 102: Craft 348 Bolts of Runecloth
 	["Craft 348 Bolts of Runecloth"] = "",
 	["Parts for the turbans; no skill points from these."] = "",
 
-	-- Step 103: Learn Wizardweave Turban
+	-- Step 103: Use Pattern: Wizardweave Turban
 	["Taught at 280, before the part of the guide you started from."] = "",
 
 	-- Step 104: Craft 58 Wizardweave Turbans until 300
@@ -483,7 +490,7 @@ return {
 	["Craft 155 Bolts of Runecloth"] = "",
 	["Parts for the last cuffs; no skill points from these."] = "",
 
-	-- Step 110: Learn Runecloth Cuffs
+	-- Step 110: Use Pattern: Runecloth Cuffs
 	["Taught at 250, before the part of the guide you started from."] = "",
 
 	-- Step 111: Craft 31 Runecloth Cuffs until 290
