@@ -93,7 +93,8 @@ order; its bands are zones and areas, not recipes. `gathering/steps.js` writes t
 are the gathering planner's (`build.js` plan over `areas.js`: per band, the subzones and stretches of open
 ground with the most nodes up per yard of a sweep at a safe level, the same areas the paired guides and the
 crafting guides' Get steps use); a zone the route names adds its areas built the same way, or is reported by
-the build (`note: … has no safe area`) when none is safe. Fishing keeps its rounds of stands (`loop` lines).
+the build (`note: … has no safe area`) when none is safe. Fishing's waters are its own (`gathering/fish-waters.js`,
+below).
 
 | Field | What it holds |
 |---|---|
@@ -111,11 +112,11 @@ the build (`note: … has no safe area`) when none is safe. Fishing keeps its ro
 | `{ track: <spell>, name }` | **Turn on <tracking>** (`cast`) |
 | `{ get: <ore>, count, rank }` | **Get N <ore>**: `collect … gather` on the areas that give it, and `auction` |
 | `{ smelt: <spell>, count, to, row? }` | **Go to a forge** (once before a run of smelts) and **Smelt N <bars>** (`row`: what to keep, "keep 70 for Bronze"); the ore must be in the bags from a get before it |
-| `{ gather: N, zones?, mobs?, title?, how? }` | **Mine / Pick / Skin … until N** (`skill` on the areas of the planner's band ending at N; `zones` per side add areas, `mobs` per zone puts Skinning areas on those beasts). The row names every kind the areas still gather (rare ones aside), or for Skinning the beasts' levels; the build fails on a tip that names a herb or ore the row leaves out, or gives beast levels. Skinning areas take only creatures the world database lets a player skin (`skinnable.json`, `profession gathering skinnable`: type Beast, or skinning loot; #4504). Fishing: **Fish … until N** on the rounds of the named waters (`fish-rounds.js`), with the band's `level` (never under the zone's own) and `how` as a note line |
-| `{ lure: <item> }` | **Buy N <lures>**: enough for the next fishing step's catches below its waters' no-getaway skill |
-| `{ equip: <item> }`, `{ use: <item> }`, `{ level: N }` | **Equip the <item>**, a use (a lure on the pole), **Reach level N** |
+| `{ gather: N, zones?, mobs?, title?, how? }` | **Mine / Pick / Skin … until N** (`skill` on the areas of the planner's band ending at N; `zones` per side add areas, `mobs` per zone puts Skinning areas on those beasts). The row names every kind the areas still gather (rare ones aside), or for Skinning the beasts' levels; the build fails on a tip that names a herb or ore the row leaves out, or gives beast levels. Skinning areas take only creatures the world database lets a player skin (`skinnable.json`, `profession gathering skinnable`: type Beast, or skinning loot; #4504). Fishing (`gather: N, waters: { minFull, maxFull, maxLevel }, how?`): **Fish lakes and coasts until N** on every water of each side (`fish-waters.js`) whose no-getaway skill lies in `minFull`-`maxFull` and that is safe by `maxLevel`; each water's `skill` is that skill less the lure the section put on the pole, and the build fails on a water that would open only at N or later, or a side with none |
+| `{ lure: <item> }` | **Buy N <lures>**: one for every ten minutes of the section's fishing step (its catches); the build fails on a lure the skill cannot use yet |
+| `{ equip: <item> }`, `{ use: <item> }`, `{ level: N }` | **Equip the <item>**, a use (a lure on the pole: its bonus counts in the section's waters' `skill`), **Reach level N** |
 | `{ book: <item>, row? }` | **Buy <book> · <row>** and **Read <book>**, the rank the book teaches (professions.json rank `book`) |
-| `{ pagle: true, where }` | Artisan Fishing: the fishing trainer's quest, Nat Pagle's, a step per fish, the hand-in and the rank |
+| `{ pagle: true }` | Artisan Fishing (`fishing.js` artisanSteps): the fishing trainer's quest while the data makes it Nat Pagle's prerequisite, his quest, **Fish a <fish> · <zone>** at the waters of each fish's fishing location (a Bright Bauble on the pole first where the water loses fish at 225), the hand-in and the rank |
 | `{ spell, name, minLevel }` | **Learn <class spell>** at the class trainer, skipped once known (Pick Lock) |
 | `{ pick: N, at: [{ object, map, boxes, place, only?, tip? }] }` | **Pick the <boxes> until N · <place>** at the boxes' spawns on that map; one step per side where the sides' boxes differ |
 
@@ -137,7 +138,15 @@ the build (`note: … has no safe area`) when none is safe. Fishing keeps its ro
    placeholder ("lvl 2" among level 15-55 creatures, "lvl 9999"). A step offers each zone's best few areas
    (and its lowest-level one), named after their subzone; the window lists those for the player's level and
    zones are ranked by what stands up at once at a level the band allows (a zone with three times the
-   Mithril beats a nearer, thinner one). Fishing's rounds keep a lap a player can walk.
+   Mithril beats a nearer, thinner one).
+   **Fishing waters** (`fish-waters.js`): the subzones and shores where players' recorded catches
+   (`fishing-waters.json` stands, three people or more) and the zone's fishing pools are, grouped by areas.js
+   as areas are (named after their subzone, `near` for open shore), each at the least level safe at it. A
+   water's `skill` is the rank from which it loses no fish (the server's base skill + 95; a subzone's own base
+   where the server has one: Jaguero Isle, Jademir Lake, Azshara's coves), less the lure the guide has the
+   player put on the pole; the engine offers it only from that rank. Its `nodes` are the pools in it (their
+   markers). A zone with no base skill in the server data (Riverglades) is not offered; Zephras Isle is fished
+   as the other starting areas (25, assumed).
 3. **Material maths.** Intermediates made for points are counted once and used later (bolts, bars, cured
    hides, powders: plan.js `later`). Gathered and dropped materials are counted for 9 players in 10;
    bought goods at the expected crafts. A stretch asking for more than 300 of one material is a flag:
@@ -199,14 +208,9 @@ professions' ranks trained on one visit when both are due.
   bracket's own Tailoring greens give when disenchanted (`data/disenchant.json`: the client's disenchant bands
   with the server's loot; `tailoring-item-levels.json`: the client's item levels); the rest is looted or bought.
 - **Fishing + Cooking** (`pair-fishing.js`) is blended the same way. Its track is the Fishing bands
-  (`gathering/fish-rounds.js`): per band and faction, every water of the side that gives the band's fish
-  as a farming loop of its stands (where players stood when they caught fish, `fishing-waters.json`), a
-  catch its node; the arrow takes the one water that gets the fish soonest, travel included. A stand is
-  left out near a hostile creature above the band's level (an elite counts three levels higher), the other
-  faction's towns and guards (an NPC of a side at level 50 or more with three spawns on the map) and boat
-  docks; a loop's lap adds 20 s for each hostile creature by a stand that is not grey to the loop's level
-  and three minutes for each death recorded within 30 yd of a stand, per catch, so the quieter water wins
-  a close call. Its draft is each band's `cook` stretches (per stretch the first of its recipes whose fish
+  (`gathering/fish-rounds.js`): per band and faction, the planned water (the band's zone's water that gives
+  most of its fish) and every water of the side that gives the fish the band cooks, safe by the band's level and
+  losing no fish from its start with the lure it puts on the pole (fish-waters.js, as above). Its draft is each band's `cook` stretches (per stretch the first of its recipes whose fish
   the band's water gives or the bags hold: Brilliant Smallfish or Slitherskin Mackerel to 50 in the starting
   areas, Longjaw Mud Snapper to 100 in the capitals to Fishing 130, Bristle Whisker Catfish to 175 on catfish
   water to 205, Mithril Headed Trout to 225 on trout water after Nat Pagle, then in Feralas to 300 the kept

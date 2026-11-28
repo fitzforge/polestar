@@ -118,9 +118,10 @@ function renderPair(ctx, pair) {
 	const side = pair.side ? pair.side(ctx) : null;
 	const gprof = side ? side.prof : SPECS.find((p) => p.skill === pair.gather);
 	const G = pair.gather;
-	// The gathering side's places: a fishing pair's are loops of stands (pair-fishing.js), the others' areas.
-	const W = G === 'Fishing' ? { one: 'loop', many: 'loops' } : { one: 'area', many: 'areas' };
+	// The gathering side's places: a fishing pair's are waters (pair-fishing.js), the others' areas.
+	const W = G === 'Fishing' ? { one: 'water', many: 'waters' } : { one: 'area', many: 'areas' };
 	const P = pair.craft;
+	const TIP_LINE = G === 'Fishing' ? 55 : 120;
 	const draft = side ? side.draft : draftGuide(P, data);
 	// A crafting guide built from its route file (route.js) comes as one-action steps (`blocks`): the pair keeps
 	// them, one action and one short line of why each (docs/forge/professions.md, "Route files").
@@ -255,18 +256,15 @@ function renderPair(ctx, pair) {
 		floorFor(e);
 	};
 	const lineOf = (l) => l.line;
-	// A side's band of one stand (`solo`: its zone and point) is a place to stand at, not a loop.
-	const loopsGain = (e) => (e.solo ? [`  zone ${e.solo.zone}`, `  goto ${e.solo.at} r 15`] : e.loops.map(lineOf));
-	// The band's loops as `yield` loops for a collect item (its raws: [{ raw, per }]): what one lap gives of it.
+	const loopsGain = (e) => e.loops.map(lineOf);
+	// The band's places as `yield` lines for a collect item (its raws: [{ raw, per }]): what one lap gives of it.
 	const loopsYield = (e, raws) =>
-		e.solo
-			? []
-			: e.loops
-					.map((l, i) => {
-						const y = Math.min(...raws.map((r) => (e.perLoop[i].get(r.raw) || 0) * r.per));
-						return y >= 0.5 ? lineOf(l).replace(/ gain [\d.]+ /, ` yield ${fmt(y)} `) : null;
-					})
-					.filter(Boolean);
+		e.loops
+			.map((l, i) => {
+				const y = Math.min(...raws.map((r) => (e.perLoop[i].get(r.raw) || 0) * r.per));
+				return y >= 0.5 ? lineOf(l).replace(/ gain [\d.]+ /, ` yield ${fmt(y)} `) : null;
+			})
+			.filter(Boolean);
 	// Gather `n` nodes in band e (`skill` false: a band the skill is past, no points): skill, stock and the
 	// report move on.
 	const gatherNodes = (e, n, skill = true) => {
@@ -283,7 +281,7 @@ function renderPair(ctx, pair) {
 	// (rare ones aside), or for Skinning the levels of the beasts the loops hold ("beasts of level 1-4").
 	const shortNode = (n) => n.replace(/ (Mineral Vein|Vein|Deposit)$/, '').replace(/^(Wilted|Stunted|Poor|Large) /, '');
 	const whatOf = (e) => {
-		if (e.title || e.solo || !e.loops) return e.title || null;
+		if (e.title || !e.loops) return e.title || null;
 		const nodes = B.nodeSummary(gprof, e.loops.flatMap((l) => l.area.on), e.from, e.to);
 		const live = nodes.filter((n) => n.color && n.color !== 'grey' && n.gain > 0);
 		const use = live.length ? live : nodes;
@@ -318,10 +316,23 @@ function renderPair(ctx, pair) {
 		for (const k of KINDS) if (new RegExp(`\\b${k}\\b`).test(tip) && !title.includes(k)) throw new Error(`${pair.file}: "${title}": the tip names ${k}, which the row does not: "${tip}"`);
 		if (gprof.skins && /\blevels? \d/.test(tip)) throw new Error(`${pair.file}: "${title}": beast levels belong in the row, not the tip: "${tip}"`);
 	};
+	// A side's band lead (Fishing + Cooking's lures: buy them, then one on the pole), once per group of characters,
+	// right before the band's first gathering step, so the lure is on when the fishing starts.
+	const led = new Set();
+	const leadFor = (e) => {
+		for (const l of (e && e.lead) || []) {
+			const groups = l.groups.filter((g) => !led.has(`${e.key}|${g}`));
+			if (!groups.length) continue;
+			for (const g of groups) led.add(`${e.key}|${g}`);
+			for (const [title, lines] of l.steps) push([`step ${title}`, ...lines.map((x) => `  ${x}`)]);
+		}
+	};
 	// A skill-only step on band e's loops from skill `from` to `to` (catch-up, the end, or a floor).
 	const skillStep = (e, from, to, tip) => {
+		leadFor(e);
 		const title = e.title || gprof.bandTitle(B.nodeSummary(gprof, e.loops.flatMap((l) => l.area.on), e.from, e.to), e);
-		const short = single ? (tip.length <= 120 ? tip : `${G} ${to} first: the next ${W.many} need it.`) : tip;
+		// Fishing + Cooking's tips fit one line (55 characters); the other pairs' tips are ProfReview's sweep.
+		const short = single ? (tip.length <= TIP_LINE ? tip : `${G} ${to} first: the next ${W.many} need it.`) : tip;
 		const what = single && !side ? whatOf(e) : null;
 		const row = single ? `${pair.verb}${what ? ` ${what}` : ''} until ${G} ${to}` : null;
 		if (row && !side) checkRow(row, short);
@@ -359,9 +370,9 @@ function renderPair(ctx, pair) {
 	};
 	const PICK =
 		G === 'Fishing'
-			? `The arrow takes the loop that gets you there soonest from where you are and walks it; each loop keeps to creatures no more than a level above you and away from the other faction's towns, and the window names it and its lap.`
+			? `The window lists the waters your skill and level reach, nearest first and the one you stand in first: the arrow leads to the one you pick and rests once you are in it; each keeps to creatures no more than a level above you and away from the other faction's towns.`
 			: `The window lists the areas for your level, best first: the arrow leads to the one you pick and rests once you are in it; each keeps to creatures no more than a level above you and away from the other faction's towns.`;
-	const pickOf = (e) => (e && e.solo ? `The arrow leads to the stand players fish at in ${e.solo.zone}: stay there while you catch fish.` : PICK);
+	const pickOf = () => PICK;
 	// Where to gather an item: the band the skill is in while its loops give at least half of what the best
 	// band reachable so far gives per node (a trickle of it is no place to farm 240 of it); past that, the
 	// richest band below when one gives half of the best of all (no more skill-ups there), else the first
@@ -437,7 +448,8 @@ function renderPair(ctx, pair) {
 			// The band ends first: gather it to its end (skill goal), then on in the next band.
 			const a = Math.floor(st.g);
 			gatherNodes(e, toEnd);
-			skillStep(e, a, e.to, single ? `This ${W.one} gives part of what ${seg.recipe.name} needs; the next one the rest.` : `${pair.verb} from ${G} ${a} to ${e.to} for ${seg.recipe.name}: this ${W.one} gives ${D.list(here_.map(itemName))}, and the next one the rest from ${G} ${e.to}. ${pickOf(e)}`);
+			const partTip = G === 'Fishing' ? `Part of what ${seg.recipe.name} needs; the rest comes from ${G} ${e.to}.` : `This ${W.one} gives part of what ${seg.recipe.name} needs; the next one the rest.`;
+			skillStep(e, a, e.to, single ? partTip : `${pair.verb} from ${G} ${a} to ${e.to} for ${seg.recipe.name}: this ${W.one} gives ${D.list(here_.map(itemName))}, and the next one the rest from ${G} ${e.to}. ${pickOf(e)}`);
 			settle();
 		}
 		range = range || [st.g, st.g];
@@ -453,8 +465,7 @@ function renderPair(ctx, pair) {
 		const where = main.raws.map((r) => src.get(r.raw)).find(Boolean) || null;
 		let loops = where ? loopsYield(where.e, main.raws) : [];
 		let skillAsk = where ? where.e.from : 1;
-		const solo = where && where.e.solo;
-		if (!loops.length && !solo) {
+		if (!loops.length) {
 			// Nothing gathered for it here (the bags hold it): the gathering guides' best areas for it.
 			const raw = main.raws.slice().sort((a, b) => a.per - b.per)[0];
 			const l = itemAreas(data, raw.raw, raw.per);
@@ -467,7 +478,7 @@ function renderPair(ctx, pair) {
 			const m = / only (Alliance|Horde)\b/.exec(l);
 			return m ? [m[1]] : ['Alliance', 'Horde'];
 		};
-		if (loops.length && !solo) {
+		if (loops.length) {
 			const have = new Set(loops.flatMap(sidesOf));
 			if (have.size < 2) {
 				const raw = main.raws.slice().sort((a, b) => a.per - b.per)[0];
@@ -477,7 +488,7 @@ function renderPair(ctx, pair) {
 		}
 		// Still one faction's loops only (no Blindweed loop of the Alliance's): the other faction buys it.
 		const sides = new Set(loops.flatMap(sidesOf));
-		const onlySide = loops.length && !solo && sides.size === 1 ? ` only ${[...sides][0]}` : '';
+		const onlySide = loops.length && sides.size === 1 ? ` only ${[...sides][0]}` : '';
 		const made = (c) => c.raws.length > 1 || c.raws[0].raw !== c.item;
 		const ask = (c) => Math.max(skillAsk, ...(made(c) ? [(smelts.get(c.item) || {}).learnedAt || 1] : []));
 		const kept = [...need].map(([raw, n]) => ({ raw, n: Math.round(fromStock.get(raw) || 0), of: Math.round(n) })).filter((x) => x.n >= MIN_SHORT);
@@ -495,7 +506,7 @@ function renderPair(ctx, pair) {
 		// Everything already gathered on the way (nothing left to get or smelt) and no water or loop of its own to
 		// lead to: no step, so a player never meets a step with no place (the Horde's Mithril Head Trout, all 53
 		// from the fishing before it); the craft step takes them from the bags.
-		if (!toGet.length && !loops.length && !solo && !counts.some(made)) {
+		if (!toGet.length && !loops.length && !counts.some(made)) {
 			report.stretches++;
 			return;
 		}
@@ -503,21 +514,21 @@ function renderPair(ctx, pair) {
 			// One material and its loops: the crafting guide's Get step, gathered on the way.
 			const rise = g1 > g0 ? ` ${G} ${g0} to ${g1} on the way.` : '';
 			const forTip = routedTip || `For ${D.crafts(seg.count90 || seg.count, seg.recipe.name)}.`;
-			const tip = `${forTip}${rise}`.length <= 120 ? `${forTip}${rise}` : forTip;
+			const tip = `${forTip}${rise}`.length <= TIP_LINE ? `${forTip}${rise}` : forTip;
 			if (!made(main)) {
 				// Skinning names the beasts ("Skin beasts for 105 Ruined Leather Scraps"); herbs, ore and fish are the
-				// row's own. One stand (no loop): the arrow goes there and the catch is a bag count.
+				// row's own.
 				const count = D.items(main.total, itemName(main.item), true);
 				const row = gprof.skins ? `${pair.verb} beasts for ${count}` : `${pair.verb} ${count}`;
 				if (!side) checkRow(row, tip);
-				const at = solo ? [`  zone ${solo.zone}`, `  goto ${solo.at} r 15`] : [];
-				push([`step ${row}`, `  tip ${tip}`, ...at, `  collect ${main.item} x${main.total}${solo ? ' anywhere' : ''} gather ${G} ${ask(main)}${onlySide}`, ...loops]);
+				leadFor(where && where.e);
+				push([`step ${row}`, `  tip ${tip}`, `  collect ${main.item} x${main.total} gather ${G} ${ask(main)}${onlySide}`, ...loops]);
 			} else {
 				// A bar is two actions: the ore mined (its loops), then smelted at a forge, a smelt each.
 				const ores = main.raws.map((r) => ({ raw: r.raw, n: Math.ceil(main.total / r.per) })).sort((a, b) => b.n - a.n || a.raw - b.raw);
 				const lead = ores[0];
 				let oreLoops = loops;
-				if (where && !solo) oreLoops = loopsYield(where.e, [{ raw: lead.raw, per: 1 }]);
+				if (where) oreLoops = loopsYield(where.e, [{ raw: lead.raw, per: 1 }]);
 				if (!oreLoops.length) {
 					const l = itemAreas(data, lead.raw, 1);
 					oreLoops = l ? l.lines : loops;
@@ -541,14 +552,9 @@ function renderPair(ctx, pair) {
 		} else {
 			const title = `${pair.verb} ${D.list(raws)}${bars.length ? `, smelt ${D.list(bars)}` : ''}${g1 > g0 ? ` (${G} ${g0}-${g1})` : ''}`;
 			const lines = [`step ${title}`];
-			const arrow = solo
-				? `The arrow leads to the stand players fish them at in ${solo.zone}: stay there until your bags hold them.`
-				: `${G === 'Fishing' ? `The arrow takes the ${G} loop that gets you them soonest from where you are and walks it until your bags hold them; the window names the loop, its lap and the laps left.` : `The window lists the ${G} areas for your level, best first: the arrow leads to the one you pick and rests there until your bags hold them.`}${side && side.gatherNote ? ` ${side.gatherNote}` : ''}`;
+			const arrow = `${G === 'Fishing' ? 'The window lists the waters your skill and level reach that give them, nearest first: the arrow leads to the one you pick and rests there until your bags hold them.' : `The window lists the ${G} areas for your level, best first: the arrow leads to the one you pick and rests there until your bags hold them.`}${side && side.gatherNote ? ` ${side.gatherNote}` : ''}`;
 			lines.push(`  tip ${why} ${flow} ${arrow}`);
-			// One stand: the arrow goes there (`goto`) and the fish are a bag count (`anywhere`: the stand is where
-			// they bite, not a spawn of theirs).
-			if (solo) lines.push(`  zone ${solo.zone}`, `  goto ${solo.at} r 15`);
-			lines.push(`  collect ${main.item} x${main.total}${solo ? ' anywhere' : ''} gather ${G} ${ask(main)}`);
+			lines.push(`  collect ${main.item} x${main.total} gather ${G} ${ask(main)}`);
 			lines.push(...loops);
 			for (const c of counts) if (c !== main) lines.push(`  collect ${c.item} x${c.total} anywhere gather ${G} ${ask(c)}`);
 			push(lines);
