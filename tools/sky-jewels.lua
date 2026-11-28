@@ -65,6 +65,8 @@ end
 local function play(level, policy)
 	local state = Board.Start(level)
 	local rules, path = Board.levels[level], {}
+	-- Keep the original move budget when checking the generated difficulty bands.
+	state.moves = rules.baseMoves or rules.moves
 	local openings
 	while state.moves > 0 and not Board.Won(state) do
 		local best, bestValue, bestSwap, legal = nil, -math.huge, nil, 0
@@ -145,7 +147,7 @@ for level = FIRST, LAST do
 		output[#output + 1] = ("\t{ %s }, -- %d"):format(formatRules(rules), level)
 	end
 	replay(level, path)
-	io.stderr:write(("Level %d: %d/%d wins, %d opening moves, solved in %d/%d moves\n"):format(level, won, POLICIES, openings, #path, rules.moves))
+	io.stderr:write(("Level %d: %d/%d wins, %d opening moves, solved in %d/%d moves\n"):format(level, won, POLICIES, openings, #path, rules.baseMoves or rules.moves))
 	local bandLength = (level - FIRST) % BAND_SIZE + 1
 	if verify and (bandLength == BAND_SIZE or level == LAST) then
 		io.stderr:write(("Levels %d-%d, separate sample: %d/%d wins\n"):format(level - bandLength + 1, level, sample, bandLength * POLICIES))

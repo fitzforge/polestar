@@ -127,6 +127,7 @@ function readout()
 	frame.Result.Credit:SetShown(won and last)
 	frame.Result:SetShown(finished)
 	frame.Hint:SetShown(not finished)
+	W.SetIconState(frame.Restart, false, not won)
 end
 
 local function finishMotion()
@@ -300,7 +301,6 @@ local function build()
 
 	local header = CreateFrame("Frame", nil, f)
 	header:SetPoint("TOPLEFT", f, "TOPLEFT", 2, -2)
-	header:SetPoint("TOPRIGHT", f, "TOPRIGHT", -120, -2)
 	header:SetHeight(62)
 	ns.DragWindow(header, f)
 	label("title", "title", 16, 12, SkyJewels.title)
@@ -312,13 +312,22 @@ local function build()
 	instructions:SetWordWrap(false)
 	local close = W.IconButton(f, "close", 24, L["Close"], function() SkyJewels.Close() end)
 	close:SetPoint("TOPRIGHT", f, "TOPRIGHT", -12, -9)
+	f.Restart = W.IconButton(f, "reset", 24, L["Retry level"], function()
+		if Board.Won(state) then return end
+		motion = nil
+		f:SetScript("OnUpdate", nil)
+		stopSound()
+		start(state.level)
+	end)
+	f.Restart:SetPoint("RIGHT", close, "LEFT", -6, 0)
 	local mute = W.Button(f, "", function(self)
 		local s = ns.CharState()
 		s.skyJewelsMuted = not s.skyJewelsMuted
 		W.SetButtonText(self, s.skyJewelsMuted and L["Sound off"] or L["Sound on"])
 		stopSound()
 	end, { height = 23 })
-	mute:SetPoint("RIGHT", close, "LEFT", -6, 0)
+	mute:SetPoint("RIGHT", f.Restart, "LEFT", -6, 0)
+	header:SetPoint("TOPRIGHT", mute, "LEFT", -6, 19)
 	f.Mute = mute
 
 	local board = CreateFrame("Frame", nil, f)
@@ -427,7 +436,7 @@ function SkyJewels.Open()
 	if not frame then frame = build() end
 	local player = ns.CharState()
 	state = player.skyJewels
-	if not Board.Valid(state) then
+	if not Board.Restore(state) then
 		local level = type(state) == "table" and state.level
 		start(type(level) == "number" and Board.levels[level] and level or 1)
 	end
