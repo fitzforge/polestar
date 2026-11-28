@@ -133,9 +133,20 @@ step The dam in Loch Modan
   turnin 79974
   accept 79975
 
+# Bound at Tarren Mill with the Hearthstone ready, the player hearths straight off the dam's ledge (the next step's
+# arrow takes the Hearthstone): no walk out of the river (#4602). Two copies, since `when` has no "or".
 step Out of the river
   zone Wetlands
-  tip Careful: off the dam's ledge you land in the river below it, in the Wetlands. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over Thandol Span into Arathi, or hearth if your Hearthstone is set at Tarren Mill.
+  when !bound "Tarren Mill"
+  tip Careful: off the dam's ledge you land in the river below it, in the Wetlands. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over Thandol Span into Arathi.
+  goto 64.4,79.4 map 1437 "West bank, before the waterfall" r 12
+  goto 62.2,76.8 map 1437 "West bank" r 15
+
+step Out of the river
+  zone Wetlands
+  when bound "Tarren Mill"
+  when cooldown item 6948
+  tip Careful: off the dam's ledge you land in the river below it, in the Wetlands. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Your Hearthstone isn't ready yet: head north-west to the road and follow it north over Thandol Span into Arathi, or hearth to Tarren Mill once it is.
   goto 64.4,79.4 map 1437 "West bank, before the waterfall" r 12
   goto 62.2,76.8 map 1437 "West bank" r 15
 

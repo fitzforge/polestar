@@ -13335,13 +13335,30 @@ test("forever/miscellaneous/cozy-sleeping-bag.guide: off the dam's ledge the arr
 	const list = goals(guide);
 	const dam = at(list, 'accept 79975', is('accept', 79975));
 	const cart = at(list, 'the fallen cart', (g) => g.t === 'goto' && /cart/i.test(g.text || ''));
-	const bank = list.slice(dam + 1, cart).filter(({ goal }) => goal.t === 'goto' && goal.map === 1437);
-	assert.equal(bank.length, 2, 'two gotos on the Wetlands bank before the cart');
-	assert.ok(yards(bank[0].goal, { map: 1437, x: 64.4, y: 79.4 }) <= 20, 'first where the survivors leave the river');
-	assert.ok(yards(bank[1].goal, { map: 1437, x: 62.2, y: 76.8 }) <= 20, 'then along the west bank');
-	for (const fall of [{ map: 1437, x: 65.0, y: 77.4 }, { map: 1437, x: 66.7, y: 75.1 }]) {
-		for (const { goal } of bank) assert.ok(goal.x < fall.x, `${goal.x},${goal.y} lies west of the waterfall at ${fall.x},${fall.y}`);
+	const gotos = list.slice(dam + 1, cart).filter(({ goal }) => goal.t === 'goto' && goal.map === 1437);
+	const steps = [...new Set(gotos.map(({ s }) => s))];
+	assert.ok(steps.length >= 1, 'a step on the Wetlands bank before the cart');
+	for (const s of steps) {
+		const bank = gotos.filter((e) => e.s === s);
+		assert.equal(bank.length, 2, `two gotos on the Wetlands bank (step ${s})`);
+		assert.ok(yards(bank[0].goal, { map: 1437, x: 64.4, y: 79.4 }) <= 20, 'first where the survivors leave the river');
+		assert.ok(yards(bank[1].goal, { map: 1437, x: 62.2, y: 76.8 }) <= 20, 'then along the west bank');
+		for (const fall of [{ map: 1437, x: 65.0, y: 77.4 }, { map: 1437, x: 66.7, y: 75.1 }]) {
+			for (const { goal } of bank) assert.ok(goal.x < fall.x, `${goal.x},${goal.y} lies west of the waterfall at ${fall.x},${fall.y}`);
+		}
 	}
+});
+
+// #4602 (Arche, 0.4.2.2): bound at Tarren Mill (#1994's step), the player can hearth straight off the dam's ledge, yet
+// the guide still sent them down into the river to its west bank first. The river steps are for a player not bound
+// there, or bound with the Hearthstone still cooling; bound with it ready, none applies and the wall's arrow hearths.
+test("forever/miscellaneous/cozy-sleeping-bag.guide: Arche's report: bound at Tarren Mill with the Hearthstone ready, no walk out of the river (#4602)", { skip }, () => {
+	const list = goals('forever/miscellaneous/cozy-sleeping-bag.guide');
+	const dam = at(list, 'accept 79975', is('accept', 79975));
+	const cart = at(list, 'the fallen cart', (g) => g.t === 'goto' && /cart/i.test(g.text || ''));
+	const river = [...new Map(list.slice(dam + 1, cart).filter(({ goal }) => goal.map === 1437).map((e) => [e.s, e.step])).values()];
+	const whens = river.map((step) => (step.when || []).map((w) => `${w.neg ? '!' : ''}${w.k} ${w.name ?? w.item}`).join(', '));
+	assert.deepEqual(whens, ['!bound Tarren Mill', 'bound Tarren Mill, cooldown item 6948']);
 });
 
 // Schenkee (#1994): a Horde player walks east through Hillsbrad to the Stonewrought Dam, and the chain ends at
