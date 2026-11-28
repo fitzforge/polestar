@@ -31,7 +31,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { MINING_NODES, HERB_NODES, OTHER_NODES, FOREVER_NODES, ZONES, bandWeight } = require('./tables');
+const { MINING_NODES, HERB_NODES, OTHER_NODES, FOREVER_KINDS, ZONES, bandWeight } = require('./tables');
 const { poolOdds, nodeGrid, nearestMap } = require('./abundance');
 const { peopleOf } = require('./waters');
 const { dist } = require('../../route/geo');
@@ -65,7 +65,7 @@ function skillOf(name, line, imported) {
 }
 
 // Every gathering node kind: name -> { line, skill }. objects.json's kinds with a herb, mine or fishing role
-// (Forever's own starting-area kinds by name: FOREVER_NODES), the import's kinds and the tables' kinds; a kind
+// (Forever's own starting-area kinds by name: FOREVER_KINDS), the import's kinds and the tables' kinds; a kind
 // with no skill anywhere is left out.
 function nodeKinds(objects, imported = IM.load()) {
 	const out = new Map();
@@ -79,7 +79,7 @@ function nodeKinds(objects, imported = IM.load()) {
 	for (const name of Object.keys(OTHER_NODES)) add(name, 186);
 	for (const o of Object.values(objects)) {
 		if (!o || !o.name) continue;
-		const role = (o.roles || []).find((r) => LINES[r]) || (FOREVER_NODES.has(o.name) ? (MINING_NODES[o.name] !== undefined ? 'mine' : 'herb') : null);
+		const role = (o.roles || []).find((r) => LINES[r]) || (FOREVER_KINDS.has(o.name) ? (MINING_NODES[o.name] !== undefined ? 'mine' : 'herb') : null);
 		if (role) add(o.name, LINES[role]);
 	}
 	for (const [name, k] of Object.entries(imported.kinds)) add(name, k.line);
