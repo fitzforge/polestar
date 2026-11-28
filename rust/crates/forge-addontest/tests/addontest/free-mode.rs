@@ -569,10 +569,10 @@ emit({ xp = xp, on = on, first = first, near = near, pick = Polestar.Get("free.p
 }
 
 #[test]
-fn the_settings_button_starts_and_stops_it_beside_its_order_and_details() {
-	// Settings > Questing > Quests > Free mode (Polestar_Options/Quests/Options.lua): the start is a button (the tab
-	// is the character's, no setting holds it; pressed again it goes back), then the order, zone hints and XP and
-	// drop rates.
+fn the_settings_button_opens_the_main_page_beside_the_order_and_details() {
+	// Settings > Questing > Quests > Free mode (Polestar_Options/Quests/Options.lua): Open, which shows the Free mode
+	// section's Main page (Free mode is turned on and off there, not by a second switch here), then the order, zone
+	// hints and XP and drop rates.
 	let out = run_with(
 		r#"
 take(7001)
@@ -583,18 +583,16 @@ local c = O.ControlByKey("free.pick")
 O.Select(c.page.key, c.tab)
 stub.advance(0.2)
 local rows = O.Controls(c.page.key, c.tab)
-local start
+local open
 for _, x in ipairs(O.AllControls()) do
-	if x.kind == "button" and x.label == "Free mode" then start = x end
+	if x.kind == "button" and x.label == "Free mode" then open = x end
 end
-start.onClick()
-stub.advance(1)
-local on, guide = F.IsOn(), E.GetGuide().id
-start.onClick()
+open.onClick()
 stub.advance(1)
 local choices = {}
 for _, ch in ipairs(c.choices) do choices[#choices + 1] = ch.value end
-emit({ page = c.page.key, tab = c.tab, hints = rows["free.hints"] ~= nil, details = rows["free.details"] ~= nil, on = on, guide = guide, after = F.IsOn(),
+emit({ page = c.page.key, tab = c.tab, hints = rows["free.hints"] ~= nil, details = rows["free.details"] ~= nil, button = open.button,
+	section = Polestar.UI.Picker.Section(), shown = PolestarPicker:IsShown(), freePage = F.Page and F.Page.Current() or false, on = F.IsOn(),
 	choices = choices, default = Polestar.GetDefault("free.pick") })
 "#,
 		&Opts { files: None, ..Default::default() },
@@ -605,9 +603,11 @@ emit({ page = c.page.key, tab = c.tab, hints = rows["free.hints"] ~= nil, detail
 	assert!(truthy(&o["hints"]) && truthy(&o["details"]));
 	assert_eq!(strs(&o["choices"]), ["balanced", "near", "xp"]);
 	assert_eq!(text(&o["default"]), "balanced");
-	assert!(truthy(&o["on"]));
-	assert_eq!(text(&o["guide"]), "lookup/free/log");
-	assert!(!truthy(&o["after"]));
+	assert_eq!(text(&o["button"]), "Open");
+	assert!(truthy(&o["shown"]), "the main window opens");
+	assert_eq!(text(&o["section"]), "FreeMode");
+	assert_eq!(text(&o["freePage"]), "main", "on the Main page");
+	assert!(!truthy(&o["on"]), "opening it turns nothing on");
 }
 
 // Balanced (Polestar_FreeMode/Order.lua), from 45,50: the Field Rats 20 yd west, the Ridge Gnolls 200 yd east.
