@@ -255,19 +255,21 @@ emit({ rows = getRows() })`);
 	assert.equal(dust.rows[2].text, 'Buy it at the Auction House');
 });
 
-test('Self-Found: no Auction House way; a vendor step reads "Buy it from Rachel" with Guide me', () => {
+test('Self-Found: no Auction House way; a vendor step is the item\'s own row, "Buy it from Rachel" under it, with Guide me', () => {
 	const sf = run('C_PlayerInfo = C_PlayerInfo or {}; C_PlayerInfo.IsSelfFoundActive = function() return true end', `${GET_ROWS}
 GF.Layout(); stub.advance(1)
 emit({ rows = getRows() })`);
-	assert.equal(sf.rows.length, 2, 'the item and its one way');
-	assert.equal(sf.rows[0].sub, false, 'one way: nothing to pick');
-	assert.equal(sf.rows[1].way, 'gather');
+	assert.equal(sf.rows.length, 1, 'one way: the item\'s row is its row');
+	assert.equal(sf.rows[0].way, 'gather');
+	assert.doesNotMatch(String(sf.rows[0].sub), /Pick one way/, 'nothing to pick');
 	const vendor = run('', `${GET_ROWS}
 at(2); GF.Layout(); stub.advance(1)
 emit({ rows = getRows(), person = GF.parts.person:IsShown() })`);
+	assert.equal(vendor.rows.length, 1);
 	assert.match(vendor.rows[0].text, /^Get 48 Coarse Thread +12\/48$/, 'the thread the crafts made to 87 used is left out');
-	assert.equal(vendor.rows[1].text, 'Buy it from Rachel');
-	assert.equal(vendor.rows[1].way, 'vendor');
+	assert.match(vendor.rows[0].sub, /^Buy it from Rachel/);
+	assert.equal(vendor.rows[0].way, 'vendor');
+	assert.equal(vendor.rows[0].button, 'Guide me');
 	assert.equal(vendor.person, false);
 });
 

@@ -109,15 +109,15 @@ emit({ icons = icons, meter = tostring(meter), level = level })`);
 	assert.match(out.level, /icon-use$/, 'a leveling guide\'s cast keeps its glyph');
 });
 
-test('a skill-only step shows its skill row with the profession\'s icon and its count, no bar under the skill line\'s, no separate title', () => {
+test('a gathering skill step is one action row: the step\'s own words with the count, what it yields as its icon (never the profession\'s), no bar, no separate title', () => {
 	const [out] = run(`
 at(7)
 local r = GF.RegionFrame("stretch").Row
 emit({ rows = rows(), person = GF.parts.person:IsShown(), bar = r.psBar ~= nil and r.psBar:IsShown() })`);
 	const row = out.rows.find((r) => r.region === 'stretch');
 	assert.ok(row, `a row in the stretch region: ${JSON.stringify(out.rows)}`);
-	assert.match(row.text, /^Raise Mining to 65  20\/65$/);
-	assert.equal(row.icon, 'spell2575');
+	assert.equal(row.text, 'Mine Chunk of Amber and Copper until 65  20/65');
+	assert.equal(row.icon, 'item2770', 'Copper Ore, what the band yields; the pickaxe is the skill line\'s');
 	assert.equal(out.bar, false, 'one bar for one skill: the skill line\'s');
 	assert.equal(out.person, false, 'no title over it, as an area step');
 	assert.equal(out.rows.length, 1, 'the row once');
@@ -141,6 +141,37 @@ emit({ cast = cast, craft = craft })`);
 	assert.match(out.cast, /^spell tooltip 2580/);
 	assert.doesNotMatch(out.cast, /#2580/);
 	assert.doesNotMatch(out.craft, /#2657/, out.craft);
+});
+
+test('a lone way is the item\'s own row: "Get 1 Mining Pick" with "Buy it from Rachel" under it and the way\'s button, never a second row saying it again', () => {
+	const [out] = run(`
+at(10)
+local f, rs = GF.RegionFrame("get"), {}
+for _, r in ipairs(f.List) do
+	if r:IsShown() then rs[#rs + 1] = { text = plain(r.Text:GetText()), sub = r.Sub:IsShown() and plain(r.Sub:GetText()) or false,
+		button = r.psButton and r.psButton:IsShown() and r.psButton.Label:GetText() or false, icon = tostring(r.Icon:GetTexture()) } end
+end
+emit(rs)`);
+	assert.equal(out.length, 1, JSON.stringify(out));
+	assert.match(out[0].text, /^Get 1 Mining Pick/);
+	assert.match(out[0].sub, /^Buy it from Rachel/);
+	assert.equal(out[0].button, 'Guide me');
+	assert.equal(out[0].icon, 'item2901');
+});
+
+test('the step list: a gathering step is one line, its action with the count and what it yields; no "Raise Mining" line under a title saying it', () => {
+	const [out] = run(`
+at(1)
+local SL = Polestar.UI.StepList
+SL.Toggle(true)
+stub.advance(0.5)
+local card
+for i = 1, SL.n or 0 do if SL.rows[i].psIndex == 7 then card = SL.rows[i] end end
+local lines = {}
+for j = 1, card.psN do lines[j] = { text = plain(card.G[j].Text:GetText()), icon = tostring(card.G[j].Icon:GetTexture()) } end
+emit({ tab = plain(card.Tab:GetText()), lines = lines })`);
+	assert.equal(out.tab, '7');
+	assert.deepEqual(out.lines, [{ text: 'Mine Chunk of Amber and Copper until 65  20/65', icon: 'item2770' }]);
 });
 
 test('"Next step:" names the next step itself in a profession guide', () => {

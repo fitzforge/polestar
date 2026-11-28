@@ -284,20 +284,64 @@ M.meter = function(view, kind)
 	return nil
 end
 
--- A step whose one open goal is its skill ("Mine Chunk of Amber and Copper until 65"): that goal's own row, "Raise
--- Mining to 65  1/65" with the profession's icon (GF.GoalIcon), as a step with gathering areas draws it in its
--- "areas" region, which keeps it there. Without it the meter covers the goal and the step shows nothing to do.
--- -> { skill = the goal's view, goalIndex, step, covers } | nil
+-- A gathering step's action, in the guide's own words: its title before the " · " where-part ("Mine Copper and Tin
+-- until 125", "Skin beasts of level 1-15 until 75", "Fish in a capital or a nearby lake until 150"), and that
+-- where-part ("Fishing: Professions tab (K by default)") or nil. nil: untitled.
+function KC.GatherTitle(view)
+	local t = view and view.title
+	if type(t) ~= "string" or t == "" then return nil end
+	local head, rest = t:match("^(.-) \194\183 (.+)$")
+	if head and head ~= "" then return head, rest end
+	return t
+end
+
+-- What a gathering skill goal yields, the item its action row wears (never the profession's icon, which is the skill
+-- line's): the ore or herb its area (the arrow's, else the first) lists first, else the first item the step's title
+-- names, else what the skill gives at that level (the ore, herb, leather or fish of that skill band). -> item id | nil
+local TIER_ITEM = {
+	[186] = { { 65, 2770 }, { 125, 2771 }, { 175, 2772 }, { 245, 3858 }, { 300, 10620 } }, -- Copper, Tin, Iron, Mithril, Thorium Ore
+	[182] = { { 70, 2447 }, { 115, 2450 }, { 160, 3355 }, { 205, 3358 }, { 230, 8836 }, { 300, 13464 } }, -- Peacebloom .. Golden Sansam
+	[393] = { { 100, 2318 }, { 150, 2319 }, { 200, 4234 }, { 250, 4304 }, { 300, 8170 } }, -- Light, Medium, Heavy, Thick, Rugged Leather
+	[356] = { { 75, 6291 }, { 150, 6308 }, { 225, 6362 }, { 300, 13754 } }, -- Raw Brilliant Smallfish, Bristle Whisker Catfish, Rockscale Cod, Glossy Mightfish
+}
+function KC.GatherItem(view, goal, areas)
+	local cands = goal and goal.candidates
+	local i = areas and areas.list and areas.list[1] and areas.list[1].i
+	for _, a in ipairs(areas and areas.list or {}) do if a.current then i = a.i end end
+	local c = cands and (cands[i or 1] or cands[1])
+	local first = c and type(c.items) == "string" and tonumber(c.items:match("^(%d+)"))
+	if first then return first end
+	local G = access().guide()
+	local step = G and view and G.steps[view.index]
+	local raw = step and step.title
+	local named = type(raw) == "string" and tonumber(raw:match("{item:(%d+)}"))
+	if named then return named end
+	local tiers = goal and TIER_ITEM[goal.skillLine or 0]
+	for _, t in ipairs(tiers or {}) do
+		if (goal.level or 0) <= t[1] then return t[2] end
+	end
+	return nil
+end
+
+-- A step whose one open goal is its skill ("Mine Copper and Tin until 125"; a note beside it, as Fishing's "Cast,
+-- then right-click the bobber", does not count): that goal's row, the step's action in its title's words with the
+-- count, wearing what it yields (KC.GatherItem), as a step with gathering areas draws it in its "areas" region,
+-- which keeps it there. Without it the meter covers the goal and the step shows nothing to do.
+-- -> { skill = the goal's view, goalIndex, step, title, item, covers } | nil
 local function skillRow(view)
 	local gi
 	for i, gv in ipairs(view.goals or {}) do
-		if gv.status == "active" or gv.status == "pending" then
+		if (gv.status == "active" or gv.status == "pending") and gv.t ~= "note" then
 			if gv.t ~= "skill" or gi then return nil end
 			gi = i
 		end
 	end
 	if not gi or (M.areas and M.areas(view, "profession")) then return nil end
-	return { skill = view.goals[gi], goalIndex = gi, step = view.index, covers = { gi } }
+	local G = access().guide()
+	local goal = G and G.steps[view.index] and G.steps[view.index].goals[gi]
+	local title, where = KC.GatherTitle(view)
+	return { skill = view.goals[gi], goalIndex = gi, step = view.index, title = title, where = where, item = KC.GatherItem(view, goal),
+		covers = { gi } }
 end
 
 -- The craft step's row: its `craft … until` goal ("Craft Woolen Cape until 100"), the recipe's colour now, about how
@@ -400,20 +444,6 @@ function KC.Areas(s, gi, goal)
 		step = s, goalIndex = gi }
 end
 
--- The client's own art for a gathering way, as the game shows the profession: Mining's spell 2575 (trade_mining, the
--- pickaxe), Herbalism's 2366 (spell_nature_naturetouchgrow, the herb), the Skinning Knife 7005
--- (inv_weapon_shortblade_01) and the Fishing Pole 6256 (inv_fishingpole_02), file ids from the client's SpellMisc and
--- Item tables. KC.GatherIcon(verb) -> a texture, or nil (the glyph stays).
-KC.GATHER_ICON = { mine = { spell = 2575 }, herb = { spell = 2366 }, skin = { item = 7005 }, fish = { item = 6256 } }
-function KC.GatherIcon(verb)
-	local i = KC.GATHER_ICON[verb]
-	if not i then return nil end
-	if i.spell then return C().SpellIcon and C().SpellIcon(i.spell) or nil end
-	return C().ItemIcon and C().ItemIcon(i.item) or nil
-end
--- The gathering verb of a skill line ("mine", "herb", "skin", "fish"), or nil.
-function KC.LineVerb(line) return GATHER_LINE[line or 0] end
-
 -- A get step: per item of the step's material goals, "Get 42 Rough Stone" with the bags' count, and the ways the
 -- item's goals in the step allow, each a choice: { way = "gather", verb, npc, map, minutes (for the rest at the
 -- chosen spot), rate (an hour there), levels (a disenchant's green items: { min, max } Requires Level), areas (a
@@ -506,7 +536,10 @@ M.areas = function(view, kind)
 		if goal.t == "skill" and gv and (gv.status == "active" or gv.status == "pending") then
 			local areas = KC.Areas(view.index, gi, goal)
 			if areas then
-				return { goal = gv, step = view.index, goalIndex = gi, verb = areas.verb, areas = areas, covers = { gi } }
+				-- `title`, `where`, `item`: the action row's words, its where-line, what it yields (KC.GatherTitle, KC.GatherItem).
+				local title, where = KC.GatherTitle(view)
+				return { goal = gv, step = view.index, goalIndex = gi, verb = areas.verb, areas = areas, covers = { gi },
+					title = title, where = where, item = KC.GatherItem(view, goal, areas) }
 			end
 		end
 	end

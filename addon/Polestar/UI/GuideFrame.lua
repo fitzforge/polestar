@@ -581,8 +581,8 @@ GF.Part(function(GF)
 	-- The icon a goal row wears in place of its verb's glyph (the game's own art), or nil for the glyph: a craft's or
 	-- learn step's recipe item, or, with none, its recipe's spell; in a profession guide also its materials (collect,
 	-- buy, the Auction House), the item a use or equip step uses, the spell a cast or buff step casts, the profession's
-	-- own icon on a learn-the-profession and a skill step (a gathering skill's as its way wears it, KC.GatherIcon) and a
-	-- station's art. The glyph stays only where the client gives nothing.
+	-- own icon on a learn-the-profession step and a station's art (a gathering step's action row wears what it yields,
+	-- GF.PaintGatherRow; the profession's icon is the skill line's). The glyph stays only where the client gives nothing.
 	function GF.GoalIcon(goal)
 		local C = ns.Compat
 		if not goal then return nil end
@@ -600,11 +600,7 @@ GF.Part(function(GF)
 			return C.ItemIcon and C.ItemIcon(item) or nil
 		end
 		if (t == "cast" or t == "buff") and type(goal.spell) == "number" then return C.SpellIcon and C.SpellIcon(goal.spell) or nil end
-		if t == "train" or t == "skill" then
-			local KC = ns.KindCraft
-			local gather = t == "skill" and KC and KC.GatherIcon and KC.LineVerb and KC.GatherIcon(KC.LineVerb(goal.skillLine))
-			return gather or UI.ProfessionIcon(goal.skillLine)
-		end
+		if t == "train" then return UI.ProfessionIcon(goal.skillLine) end
 		if t == "goto" then return GF.StationArt(goal) end
 		return nil
 	end
@@ -3284,8 +3280,11 @@ GF.Part(function(GF)
 			model.offRoute = nil
 		end
 		-- With the regions standing for every goal, the step's header goes too; a step none of whose goals a region
-		-- stands for keeps it (every goal left out for this character: its title, never an empty card).
-		if n == 0 and GF.RegionsActive() and GF.RegionsCoverAny() then person:Hide() end
+		-- stands for keeps it (every goal left out for this character: its title, never an empty card). A gathering
+		-- step's action row says its title (GF.PaintGatherRow): the header would say it again over a note left beside it.
+		local sm, am = GF.RegionModel("stretch"), GF.RegionModel("areas")
+		local titled = (sm and sm.skill and sm.title) or (am and am.title)
+		if (n == 0 and GF.RegionsActive() and GF.RegionsCoverAny()) or titled then person:Hide() end
 		for gi, goal in ipairs(view.goals) do model.last[gi] = goal.status end
 		for i = n + 1, #rows do
 			local r = rows[i]

@@ -19,7 +19,7 @@ const cands = (extra) => NAMES.map((n) => `{ map = 1412, x = 44, y = 80, ${n}, l
 const MINING = `{ id = "test/mining", pack = "test", title = "Mining 1-300", minLevel = 1, maxLevel = 60, category = "Professions",
 	sections = { { skill = "Mining", skillLine = 186, from = 1, to = 75 } },
 	steps = {
-		{ title = "Copper (1-50)", section = 1, goals = {
+		{ title = "Mine Copper and Tin until 50 · Mining: Professions tab (K by default)", section = 1, goals = {
 			{ t = "skill", skill = "Mining", skillLine = 186, level = 50, candidates = { ${cands('gain = 6, items = "2770,2835"')} } } } },
 		{ title = "Get Copper Ore", section = 1, goals = {
 			{ t = "collect", item = 2770, itemName = "Copper Ore", count = 40, gather = { rank = 1, skill = "Mining", skillLine = 186 }, candidates = { ${cands('yield = 9')} } },
@@ -102,18 +102,18 @@ ${body}`;
 
 const run = (setup, body, addons = ['Polestar']) => runAddon({ stubs: ['stub_world.lua'], addons, script: script(setup, body) }).emitted[0];
 
-test('a skill step in areas: its goal\'s row, Mine it, then three areas best first and marked, the arrow\'s with the dot', () => {
+test('a skill step in areas: one action row in the step\'s words with the count, then three areas best first and marked, the arrow\'s with the dot; no way row', () => {
 	const out = run('', `at(1)
 emit({ rows = rows("areas"), shown = GF.RegionFrame("areas"):IsShown() })`);
 	assert.equal(out.shown, true);
 	const r = out.rows;
-	assert.equal(r.length, 5, 'the goal, the way and three areas (five eligible)');
-	assert.equal(r[0].x, 0);
-	assert.deepEqual([r[1].text, r[1].x, r[1].button], ['Mine it', 16, false], 'the areas carry the Guide me buttons');
-	assert.deepEqual(r.slice(2).map((a) => [a.text, a.sub, a.on, a.button, a.x, a.area]), [
-		['Red Cloud Mesa  Best', '~12 veins  ·  you\'re here', true, 'Guide me', 32, 3],
-		['Near Bael\'dun Digsite, Mulgore', '~9 veins  ·  safe from 8  ·  4 min away', false, 'Guide me', 32, 1],
-		['The Golden Plains', '~7 veins  ·  safe from 6  ·  6 min away', false, 'Guide me', 32, 2],
+	assert.equal(r.length, 4, 'the action row and three areas (five eligible)');
+	assert.deepEqual([r[0].text, r[0].x, r[0].button], ['Mine Copper and Tin until 50  23/50', 0, false], 'the step\'s own words, not "Raise Mining"');
+	assert.ok(!r.some((a) => /^(Mine|Gather|Kill and skin) it$/.test(a.text)), 'no way row: gathering is the only way');
+	assert.deepEqual(r.slice(1).map((a) => [a.text, a.sub, a.on, a.button, a.x, a.area]), [
+		['Red Cloud Mesa  Best', '~12 veins  ·  you\'re here', true, 'Guide me', 16, 3],
+		['Near Bael\'dun Digsite, Mulgore', '~9 veins  ·  safe from 8  ·  4 min away', false, 'Guide me', 16, 1],
+		['The Golden Plains', '~7 veins  ·  safe from 6  ·  6 min away', false, 'Guide me', 16, 2],
 	]);
 });
 
@@ -121,43 +121,43 @@ test('the arrow\'s area ranked past three stays listed in third place', () => {
 	const out = run('', `AREAS.list[1].current = nil; AREAS.list[5].current = true
 at(1)
 emit(rows("areas"))`);
-	assert.deepEqual(out.slice(2).map((a) => [a.text, a.on]), [['Red Cloud Mesa  Best', false], ['Near Bael\'dun Digsite, Mulgore', false], ['Thunder Bluff', true]]);
+	assert.deepEqual(out.slice(1).map((a) => [a.text, a.on]), [['Red Cloud Mesa  Best', false], ['Near Bael\'dun Digsite, Mulgore', false], ['Thunder Bluff', true]]);
 });
 
 test('Guide me on an area picks it through the Engine and leads the arrow there', () => {
 	const out = run('', `at(1)
 local f = GF.RegionFrame("areas")
-f.List[4].psButton:Click()
+f.List[3].psButton:Click()
 stub.advance(0.5); GF.Layout(); stub.advance(0.5)
 local after = rows("areas")
-f.List[5]:Click()
-emit({ picks = picks, aims = aims, after = { after[3].on, after[4].on } })`);
+f.List[4]:Click()
+emit({ picks = picks, aims = aims, after = { after[2].on, after[3].on } })`);
 	assert.deepEqual(out.picks, [[1, 1, 1], [1, 1, 2]], 'the button, then a click on the row');
 	assert.deepEqual(out.aims[0], [1, 1]);
 	assert.deepEqual(out.after, [false, true], 'the picked area wears the dot');
 });
 
-test('none safe yet: the way says from which level ("Safe Copper Ore area from level 6"), no areas, no Guide me', () => {
+test('none safe yet: the action row says from which level ("Safe Copper Ore area from level 6"), no areas, no Guide me', () => {
 	const out = run('w.setLevel(2); AREAS = { verb = "mine", list = {}, safeFrom = 6 }', `at(1)
 emit(rows("areas"))`);
-	assert.equal(out.length, 2);
-	assert.deepEqual([out[1].text, out[1].sub, out[1].button], ['Mine it', 'Safe Copper Ore area from level 6', false]);
+	assert.equal(out.length, 1);
+	assert.deepEqual([out[0].text, out[0].sub, out[0].button], ['Mine Copper and Tin until 50  23/50', 'Safe Copper Ore area from level 6', false]);
 });
 
 test('mined out: "Try <Area> next" first, saying the pick is mined out; its Guide me picks the next; open ground reads "Try near X, Zone, next"', () => {
 	const near = run('AREAS.out = { name = "Red Cloud Mesa", from = 3, next = "Near Bael\'dun Digsite, Mulgore", i = 1 }', `at(1)
 emit(rows("areas"))`);
-	assert.deepEqual([near[2].text, near[2].sub], ['Try near Bael\'dun Digsite, Mulgore, next', 'Red Cloud Mesa is mined out for now']);
+	assert.deepEqual([near[1].text, near[1].sub], ['Try near Bael\'dun Digsite, Mulgore, next', 'Red Cloud Mesa is mined out for now']);
 	const out = run('AREAS.out = { name = "Red Cloud Mesa", from = 3, next = "The Golden Plains", i = 2 }', `at(1)
 local r = rows("areas")
-GF.RegionFrame("areas").List[3].psButton:Click()
+GF.RegionFrame("areas").List[2].psButton:Click()
 emit({ r = r, picks = picks })`);
-	assert.deepEqual([out.r[2].text, out.r[2].sub, out.r[2].on, out.r[2].button], ['Try The Golden Plains next', 'Red Cloud Mesa is mined out for now', false, 'Guide me']);
-	assert.equal(out.r.length, 6);
+	assert.deepEqual([out.r[1].text, out.r[1].sub, out.r[1].on, out.r[1].button], ['Try The Golden Plains next', 'Red Cloud Mesa is mined out for now', false, 'Guide me']);
+	assert.equal(out.r.length, 5);
 	assert.deepEqual(out.picks, [[1, 1, 2]]);
 });
 
-test('herbs and beasts: Gather it with ~N herbs; Kill and skin it with ~N beasts and their levels; the out line per profession', () => {
+test('herbs and beasts: ~N herbs; ~N beasts and their levels; the out line per profession; no way row', () => {
 	const out = run('w.addMap(1411, { name = "Durotar", c = 1, left = -1962.5, right = -7250, top = 1808.333, bottom = -1716.667 })', `local cs = E.GetGuide().steps[1].goals[1].candidates
 cs[1].area, cs[1].map, cs[1].near = "Valley of Trials", 1411, nil
 cs[2].area, cs[2].map, cs[2].near = "Razor Hill", 1411, true
@@ -173,27 +173,26 @@ cs[2].area, cs[2].map, cs[2].near = "Red Cloud Mesa", 1412, nil
 cs[3].area, cs[3].map, cs[3].near = "Bloodhoof Village", 1412, true
 Polestar.Fire("AREA_CHANGED"); stub.advance(0.5); GF.Layout(); stub.advance(0.5)
 emit({ herbs = herbs, skins = rows("areas") })`);
-	assert.equal(out.herbs[1].text, 'Gather it');
-	assert.deepEqual([out.herbs[2].text, out.herbs[2].sub], ['Try Valley of Trials next', 'Near Razor Hill, Durotar, is picked clean for now']);
-	assert.deepEqual([out.herbs[3].text, out.herbs[3].sub], ['Valley of Trials', '~14 herbs  ·  2 min away'], 'one area: no Best mark');
-	assert.equal(out.skins[1].text, 'Kill and skin it');
-	assert.equal(out.skins[2].sub, 'Near Bloodhoof Village, Mulgore, is hunted out for now');
-	assert.deepEqual(out.skins.slice(3).map((a) => [a.text, a.sub]), [
+	assert.match(out.herbs[0].text, /^Mine Copper and Tin until 50/, 'the action row: the step\'s own words');
+	assert.deepEqual([out.herbs[1].text, out.herbs[1].sub], ['Try Valley of Trials next', 'Near Razor Hill, Durotar, is picked clean for now']);
+	assert.deepEqual([out.herbs[2].text, out.herbs[2].sub], ['Valley of Trials', '~14 herbs  ·  2 min away'], 'one area: no Best mark');
+	assert.ok(!out.herbs.concat(out.skins).some((a) => /^(Gather it|Kill and skin it)$/.test(a.text)), 'no way row');
+	assert.equal(out.skins[1].sub, 'Near Bloodhoof Village, Mulgore, is hunted out for now');
+	assert.deepEqual(out.skins.slice(2).map((a) => [a.text, a.sub]), [
 		['The Golden Plains  Best', '~22 beasts (level 1-6)  ·  safe from 3  ·  1 min away'],
 		['Red Cloud Mesa', '~18 beasts (level 2)  ·  under a minute away'],
 	]);
 });
 
-test('a gathering guide\'s get step: only Mine it and its areas, no Auction House way even with one in the data; Mine it carries no Guide me', () => {
+test('a gathering guide\'s get step: the item\'s row and its areas right under it, no way row, no Auction House way even with one in the data', () => {
 	const out = run('', `at(2)
 local r = rows("get")
 Polestar.Materials.SetWay("test/mining", 2770, "buy"); stub.advance(0.5); Polestar.Fire("AREA_CHANGED"); stub.advance(0.2); GF.Layout(); stub.advance(0.5)
 emit({ r = r, picked = rows("get") })`);
 	const g = out.r;
 	assert.match(g[0].text, /^Get 40 Copper Ore/);
-	assert.equal(g[0].sub, false, 'one way: no "Pick one way:"');
-	assert.deepEqual([g[1].text, g[1].button, g[1].x], ['Mine it', false, 16], 'its areas carry the buttons');
-	assert.deepEqual(g.slice(2).map((a) => [a.text, a.x, a.button]), [['Red Cloud Mesa  Best', 32, 'Guide me'], ['Near Bael\'dun Digsite, Mulgore', 32, 'Guide me'], ['The Golden Plains', 32, 'Guide me']]);
+	assert.deepEqual([g[0].sub, g[0].button], [false, false], 'one way: no "Pick one way:", no "Mine it", its areas carry the buttons');
+	assert.deepEqual(g.slice(1).map((a) => [a.text, a.x, a.button]), [['Red Cloud Mesa  Best', 16, 'Guide me'], ['Near Bael\'dun Digsite, Mulgore', 16, 'Guide me'], ['The Golden Plains', 16, 'Guide me']]);
 	assert.ok(!g.some((a) => /Auction House/.test(a.text)), 'no Auction House way');
 	assert.deepEqual(out.picked.map((a) => a.text), g.map((a) => a.text), 'a saved Auction House pick changes nothing');
 });
@@ -214,23 +213,19 @@ emit({ mine = mine, buy = rows("get") })`);
 	assert.deepEqual([out.buy[1].text, out.buy[1].on, out.buy[1].sub, out.buy[1].button], ['Mine it', false, 'Red Cloud Mesa  ·  you\'re here', 'Guide me']);
 });
 
-test('each gathering row wears its icon: the profession\'s for the skill goal and the way (Mining\'s pickaxe, Herbalism\'s herb, the Skinning Knife), the location pin for the areas and the next to try', () => {
+test('the profession\'s icon is the skill line\'s alone: the action row wears what the step yields (its area\'s first item), the areas the location pin', () => {
 	const out = run(`C.SpellIcon = function(id) return "spell" .. id end
 C.ItemIcon = function(id) return "item" .. id end`, `AREAS.out = { name = "Red Cloud Mesa", from = 3, next = "The Golden Plains", i = 2 }
 at(1)
 local mine = rows("areas")
 AREAS.verb = "herb"; Polestar.Fire("AREA_CHANGED"); stub.advance(0.2); GF.Layout(); stub.advance(0.3)
-local herb = rows("areas")
-AREAS.verb = "skin"; Polestar.Fire("AREA_CHANGED"); stub.advance(0.2); GF.Layout(); stub.advance(0.3)
-local skin = rows("areas")
-local KC = Polestar.KindCraft
-emit({ mine = mine, herb = herb, skin = skin, fish = KC.GatherIcon("fish") })`);
+emit({ mine = mine, herb = rows("areas"), meter = tostring(GF.RegionFrame("meter").Glyph:GetTexture()) })`);
 	const icons = (r) => r.map((a) => a.icon);
-	assert.deepEqual(icons(out.mine), ['spell2575', 'spell2575', 'icon-goto-open', 'icon-goto', 'icon-goto-open', 'icon-goto-open'],
-		'Raise Mining, Mine it, Try next, the arrow\'s area (filled), the others');
-	assert.deepEqual(icons(out.herb).slice(0, 2), ['spell2366', 'spell2366']);
-	assert.deepEqual(icons(out.skin).slice(0, 2), ['item7005', 'item7005']);
-	assert.equal(out.fish, 'item6256', 'the Fishing Pole');
+	assert.deepEqual(icons(out.mine), ['item2770', 'icon-goto-open', 'icon-goto', 'icon-goto-open', 'icon-goto-open'],
+		'the action row (Copper Ore), Try next, the arrow\'s area (filled), the others');
+	assert.equal(icons(out.herb)[0], 'item2770');
+	assert.equal(out.meter, 'spell2575', 'the skill line: Mining\'s icon');
+	assert.ok(!out.mine.concat(out.herb).some((a) => a.icon === 'spell2575' || a.icon === 'spell2366'), 'no row wears the profession\'s icon');
 });
 
 test('every way and area row has its tooltip: the way, the item, its line whole and what a click does; an area its nodes, safe level and how far', () => {
@@ -253,14 +248,13 @@ local smith = { mine = tip(get[2]), area = tip(get[3]), ah = tip(get[6]) }
 E.SetGuide("test/mining"); stub.advance(0.5)
 at(1)
 local areas = rowsOf("areas")
-emit({ smith = smith, way = tip(areas[2]), near = tip(areas[4]) })`);
+emit({ smith = smith, near = tip(areas[3]) })`);
 	assert.match(out.smith.mine, /^Mine it/);
 	assert.match(out.smith.mine, /Rough Stone/);
 	assert.match(out.smith.area, /^Red Cloud Mesa \/ /);
 	assert.match(out.smith.area, /~12 veins  ·  you're here/);
 	assert.match(out.smith.ah, /^Buy it at the Auction House/);
 	assert.match(out.smith.ah, /40 more/);
-	assert.match(out.way, /^Mine it/);
 	assert.match(out.near, /^Near Bael'dun Digsite, Mulgore/);
 	assert.match(out.near, /safe from 8  ·  4 min away/);
 	assert.match(out.near, /Click to point the arrow here/);
@@ -277,7 +271,7 @@ test('Atlas keeps the area rows in the window', () => {
 	const out = run('Polestar.Set("ui.layout", "atlas")', `at(1)
 emit({ card = GF.RegionFrame("areas"):GetParent() == GF.parts.card, n = #rows("areas") })`,
 	['Polestar', { name: 'Polestar_Skins', files: ['Layouts/Atlas/Atlas.lua'] }]);
-	assert.deepEqual(out, { card: true, n: 5 });
+	assert.deepEqual(out, { card: true, n: 4 });
 });
 
 test('no area text is cut: every row\'s text wraps whole, clear of its button, at the narrowest window', () => {
@@ -301,7 +295,7 @@ for _, r in ipairs(f.List) do
 end
 emit({ bad = bad, n = n })`);
 	assert.deepEqual(Object.values(out.bad), [], 'Lua\'s empty table reads as {}');
-	assert.equal(out.n, 8, 'the goal\'s and the way\'s text, three areas with their lines');
+	assert.equal(out.n, 8, 'the action row\'s text and its where-line, three areas with their lines');
 });
 
 // The map (Nav/Layers.lua): the active area's outline on zone maps only, its node dots as a dense layer.
