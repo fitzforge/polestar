@@ -405,14 +405,16 @@ local function Segment(x1, y1, x2, y2, low, high, color, mode)
 	end
 end
 
--- A line between two map fractions, clipped to the map.
+-- A line between two map fractions, clipped to the range drawn (the map, or
+-- the view's lo..hi: past the map where the view shows beyond it).
+local vLo, vHi = 0, 1
 local function Line(x1, y1, x2, y2, color, mode)
 	local dashed = mode == "dots"
 	local reach = dot / 2 + RIM
 	local mx = dashed and reach / scale / width or 0
 	local my = dashed and reach / scale / height or 0
-	local low, high = ClipAxis(x1, x2 - x1, 0, 1, mx, 1 - mx)
-	if low then low, high = ClipAxis(y1, y2 - y1, low, high, my, 1 - my) end
+	local low, high = ClipAxis(x1, x2 - x1, 0, 1, vLo + mx, vHi - mx)
+	if low then low, high = ClipAxis(y1, y2 - y1, low, high, vLo + my, vHi - my) end
 	Segment(x1 * width, -y1 * height, x2 * width, -y2 * height, low, high, color, mode)
 end
 
@@ -492,12 +494,16 @@ end
 --            dot, spacing           the dots' size and spacing in px (nil: DOT, SPACING)
 --            laterAlpha             the legs after the current one (nil: LATER_ALPHA)
 --            tail                   false: no fading walked stretch behind the player
---            dash                   false: the line style's flights solid, as the walk }
+--            dash                   false: the line style's flights solid, as the walk
+--            project, lo, hi        a map that shows the world around it (OpenMap's stitched
+--                                   map): project(c, wx, wy) -> fx, fy (or nil) in place of
+--                                   c .. ky, and the fractions drawn, lo to hi on both axes }
 ---------------------------------------------------------------------------
 
-local vc, vLeft, vTop, vKx, vKy
+local vc, vLeft, vTop, vKx, vKy, vProject
 
 local function position(c, wx, wy)
+	if vProject then return vProject(c, wx, wy) end
 	if c ~= vc then return nil end
 	return (wy - vLeft) * vKx, (wx - vTop) * vKy
 end
@@ -511,8 +517,9 @@ local MapLine = Line
 function Strokes.Map(buffer, paths, view)
 	Begin(buffer, view, view.small)
 	width, height = view.width, view.height
-	vc, vLeft, vTop, vKx, vKy = view.c, view.left, view.top, view.kx, view.ky
-	if not (vc and width > 0 and height > 0) then return end
+	vc, vLeft, vTop, vKx, vKy, vProject = view.c, view.left, view.top, view.kx, view.ky, view.project
+	vLo, vHi = view.project and view.lo or 0, view.project and view.hi or 1
+	if not ((vc or vProject) and width > 0 and height > 0) then return end
 	local marks = view.marks
 	for i = 1, (view.markCount or 0) * 3, 3 do
 		Circle(marks[i] * width, -marks[i + 1] * height, marks[i + 2])
