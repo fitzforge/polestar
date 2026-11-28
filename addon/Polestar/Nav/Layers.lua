@@ -154,6 +154,28 @@ local function updateLoop(world, minimap)
 	Pins.SetLayer(LOOP, pins, { world = world, minimap = minimap, minMapType = Enum and Enum.UIMapType and Enum.UIMapType.Zone or 3 })
 end
 
+-- The farming loop's points (nav.loop above), in the arrow's colour; zone
+-- maps only on the world map (minMapType, as the dense layers: #4520). Set
+-- again only when the loop or the surfaces changed.
+local loopShown = {}
+local function updateLoop(world, minimap)
+	local Engine = ns.Engine
+	local t = (world or minimap) and Engine and Engine.GetLoopTrack and Engine.GetLoopTrack() or nil
+	if loopShown.t == t and loopShown.world == world and loopShown.minimap == minimap and loopShown.theme == Nav.RGB("arrow") then return end
+	loopShown.t, loopShown.world, loopShown.minimap, loopShown.theme = t, world, minimap, Nav.RGB("arrow")
+	if not t then
+		Pins.ClearLayer(LOOP)
+		return
+	end
+	local r, g, b = Nav.RGB("arrow")
+	local pins = {}
+	for i = 1, t.stops do
+		local n = t.stopNode[i]
+		pins[i] = { c = t.c, wx = t.wx[n], wy = t.wy[n], icon = "map:pin-small", medal = false, size = 6, color = { r, g, b, 0.9 }, priority = 11 }
+	end
+	Pins.SetLayer(LOOP, pins, { world = world, minimap = minimap, minMapType = Enum and Enum.UIMapType and Enum.UIMapType.Zone or 3 })
+end
+
 -- A leg that ends at a chokepoint (leg.choke = { kind, name }, Travel.lua)
 -- marks it with its passage glyph; other stops with the stop glyph.
 local CHOKE_ICON = {
