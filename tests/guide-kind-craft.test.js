@@ -290,6 +290,22 @@ emit({ folded = folded, head = f.Head.Text:GetText(), rows = rows, buy = f.Buy:I
 	assert.deepEqual([out.itemOn, out.itemAfter], [true, false], 'the game\'s item tooltip goes as the cursor leaves');
 });
 
+test('Buy the whole list at an Auction House that can search starts the search for the first material (Materials.CanSearch)', () => {
+	const out = run('', `
+GF.Layout(); stub.advance(1)
+local f = GF.RegionFrame("shopping")
+f.Head:Click()
+stub.advance(0.5); GF.Render(); GF.Layout(); stub.advance(0.5)
+local Mt, searched = Polestar.Materials, {}
+Mt.CanSearch = function() return true end
+Mt.Search = function(item, count) searched[#searched + 1] = { item, count } end
+f.Buy:Click()
+emit({ searched = searched })`);
+	assert.equal(out.searched.length, 1, 'one search, at the open Auction House');
+	assert.equal(out.searched[0][0], 2592, 'for the list\'s first material, Wool Cloth');
+	assert.ok(out.searched[0][1] > 0, 'and what is still to get');
+});
+
 test('compact: the skill line and the item\'s row, no ways and no shopping list', () => {
 	const out = run('Polestar.Set("ui.compact", true)', `${GET_ROWS}
 GF.Layout(); stub.advance(1)

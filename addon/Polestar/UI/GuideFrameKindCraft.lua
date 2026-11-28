@@ -602,7 +602,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	local function buyList(list)
 		local Mt = M()
 		if not (Mt and list[1]) then return end
-		if Mt.AuctionOpen and Mt.AuctionOpen() and Mt.Search then
+		if Mt.CanSearch and Mt.CanSearch() and Mt.Search then
 			Mt.Search(list[1].item, list[1].count)
 			return
 		end
