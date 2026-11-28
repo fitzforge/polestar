@@ -296,6 +296,50 @@ test('node points are the server\'s spawns, each counting for the chance its poo
 	assert.equal(N.respawnOf(2, 'Iron Deposit', nodes), null);
 });
 
+test('the spawn merge: the import\'s and recorded points join the database\'s, those within 10 yards of one of their kind dropped; a zone keeps its number up', () => {
+	const N = require('../tools/lib/professions/gathering/nodes');
+	// A 1000-yard square map: one map percent is 10 yards.
+	const frames = { era: { 1412: { c: 1, left: 0, right: -1000, top: 0, bottom: -1000 } } };
+	const project = makeProjector(frames);
+	const maps = { 1412: { kinds: { 'Copper Vein': { respawn: 300, pts: '10,10,0.4 50,50,0.4' } } } };
+	const stats = N.merge(maps, [
+		{ src: 'import', points: [
+			{ map: '1412', name: 'Copper Vein', x: 10.5, y: 10.5, f: 'e' }, // 7 yards from 10,10: the same vein
+			{ map: '1412', name: 'Copper Vein', x: 30, y: 30, f: 'e' },
+			{ map: '1412', name: 'Tin Vein', x: 10.5, y: 10.5, f: 'e' }, // another kind: kept
+		] },
+		{ src: 'recorded', points: [{ map: '1412', name: 'Copper Vein', x: 30.2, y: 30.3, f: 'e' }, { map: '1412', name: 'Copper Vein', x: 70, y: 70, f: 'e' }] },
+	], project, frames);
+	const copper = maps[1412].kinds['Copper Vein'].pts.split(' ').map((s) => s.split(',').map(Number));
+	assert.deepEqual(copper.map(([x, y]) => [x, y]), [[10, 10], [30, 30], [50, 50], [70, 70]]);
+	assert.equal(Math.round(copper.reduce((s, p) => s + p[2], 0) * 100) / 100, 0.8, 'the zone\'s Copper still about 0.8 up at once, spread over four points');
+	assert.equal(maps[1412].kinds['Copper Vein'].respawn, 300);
+	assert.deepEqual(stats[1412]['Copper Vein'], { db: 2, import: 1, recorded: 1 });
+	assert.deepEqual(stats[1412]['Tin Vein'], { import: 1 });
+	assert.equal(maps[1412].kinds['Tin Vein'].pts, '10.5,10.5,0.3', 'a kind only the import knows: the default share up');
+});
+
+test('the import reads a node table\'s kinds and points as map percent', () => {
+	const IM = require('../tools/lib/professions/gathering/import');
+	const text = `local _, T = ...
+T.nodes = {
+    { key = "copper_vein", kind = "ore", name = "Copper Vein", icon = "Ore\\\\copper", skill = 1 },
+    { key = "firefin", kind = "fish", name = "Firefin Snapper School", icon = "Fish\\\\x", skill = 0 },
+}
+T.points = {
+    copper_vein = {
+        [1412]={0.304,0.216,0.317,0.256},
+    },
+    firefin = {
+        [1413]={0.5,0.5},
+    },
+}`;
+	const t = IM.parse(text);
+	assert.deepEqual(t.kinds, { 'Copper Vein': { line: 186, skill: 1 }, 'Firefin Snapper School': { line: 356, skill: 1 } });
+	assert.deepEqual(t.maps, { 1412: { 'Copper Vein': [[30.4, 21.6], [31.7, 25.6]] }, 1413: { 'Firefin Snapper School': [[50, 50]] } });
+	assert.match(IM.render(t), /"1412": \{\n\t\t\t"Copper Vein": "30.4,21.6 31.7,25.6"/);
+});
+
 test('a kind the world database lacks in a zone takes its objects.json spawns once three players gathered it there: Teldrassil\'s Amber', () => {
 	const N = require('../tools/lib/professions/gathering/nodes');
 	const project = makeProjector({ era: { 1438: { c: 1, left: 0, right: -1000, top: 0, bottom: -1000 } } });
