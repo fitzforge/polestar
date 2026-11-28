@@ -1,9 +1,10 @@
 //! #1390: every Polestar frame follows Appearance > Windows > Skin, live. The whole addon is loaded, its frames
-//! are built (the flight timer, the instance tracker, the party panel, the confirm dialog, the toasts, the
-//! welcome, copy and Materials windows), and the skin is switched through every choice: each skinned frame is painted in
-//! the skin in use (one hidden by a closed window above it as that window shows), the floating ones on the window
-//! skin (Halo's veil, not a menu's fill), and the quest item and
-//! travel buttons' hover wash follows the skin's.
+//! are built (the flight timer, the instance tracker, the dungeon tracker, the party panel, the confirm dialog,
+//! the toasts, the welcome, copy and Materials windows), and the skin is switched through every choice: each
+//! skinned frame is painted in the skin in use (one hidden by a closed window above it as that window shows), the
+//! floating ones on the window skin (Halo's veil, not a menu's fill), and the quest item and
+//! travel buttons' hover wash follows the skin's. A dungeon guide's regions outside the dungeon (the picture, the
+//! level, the pick-ups, the way in with its button) follow it too.
 //! A profession guide's regions (UI/GuideFrameKindCraft.lua) are swept too: the craft row's Open button and a way's
 //! button, each on its own step, in every built-in look and every look of Polestar_Skins.
 
@@ -24,6 +25,8 @@ Polestar.Rares.Toast.Show({ kind = "rare", name = "Mother Fang", map = 1429, x =
 Polestar.UI.ShowCopy("Copy", "text")
 Polestar.UI.ShowCommandBox()
 Polestar.UI.Materials.Show()
+-- The dungeon tracker on its sample run (UI/DungeonTracker.lua), floating: the guide window is not shown.
+Polestar.UI.DungeonTracker.ShowSample()
 -- A profession guide in the guide window (its kind's regions, UI/GuideFrameKindCraft.lua): Tailoring 87, the craft
 -- step's Open Tailoring, the get step's ways with their buttons, the shopping list's Buy the whole list.
 local w = stub.world
@@ -70,7 +73,7 @@ end
 local NAMES = {
 	timer = "PolestarFlightTimer", tracker = "PolestarInstanceTracker", party = "PolestarPartyPanel",
 	modal = "PolestarModal", transit = "PolestarAlert", rare = "PolestarRareToast", copy = "PolestarCopy",
-	materials = "PolestarMaterials", commandBox = "PolestarCommandBox",
+	materials = "PolestarMaterials", commandBox = "PolestarCommandBox", dungeon = "PolestarDungeonTracker",
 }
 local named, missing = {}, {}
 for k, name in pairs(NAMES) do
@@ -411,5 +414,104 @@ fn the_free_mode_main_page_on_and_its_about_page_follow_every_skin_live_through_
 		for token in ["emblem", "statusIcon", "status", "note", "title", "num", "beat", "line", "when", "back"] {
 			assert_eq!(s[token], true, "{key}: {token} in the skin's own token");
 		}
+	}
+}
+
+// A dungeon guide outside its dungeon (Core/KindDungeon.lua, UI/GuideFrameKindDungeon.lua): its regions in the
+// window, the same in every skin as it changes.
+const DUNGEON_GUIDE: &str = r#"
+local w = stub.world
+w.addMap(1413, { name = "The Barrens", c = 1, left = 1000, right = -1000, top = 1000, bottom = -1000 })
+w.level = 20
+w.moveTo(1413, 52, 30)
+local PAGE = { key = "wailing-caverns", name = "Wailing Caverns", map = 43, minLevel = 17, maxLevel = 24, floor = 17, players = 5,
+	zoneName = "The Barrens", entrance = { map = 1413, x = 46, y = 36 } }
+local D = Polestar.Dungeons
+D.Load = function() return true end
+D.Get = function(key) return key == PAGE.key and PAGE or nil end
+D.BestAt = function() return 20 end
+D.Entrance = function() return 1413, 46, 36 end
+D.Attunements = function() return {} end
+D.PickupPlan = function() return { dungeon = PAGE, take = {}, carried = { { id = 914 } }, later = 0 } end
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide({ id = "test/wc", pack = "test", title = "Wailing Caverns", kind = "dungeon", dungeon = "wailing-caverns",
+	minLevel = 17, maxLevel = 24, steps = { { title = "Wailing Caverns", goals = { { t = "goto", text = "Wailing Caverns", map = 1413, x = 46, y = 36, entrance = true } } } } })
+Polestar.Set("ui.shown", true)
+Polestar.Engine.SetGuide("test/wc")
+stub.advance(1)
+local GF = Polestar.UI.GuideFrame
+GF.Render()
+local out = { regions = {}, skins = {} }
+for _, id in ipairs({ "brief", "ready", "pickups", "entrance" }) do out.regions[id] = GF.RegionShown(id) end
+for _, key in ipairs(Polestar.Theme.SKIN_ORDER) do
+	Polestar.Set("ui.skin", key)
+	GF.Render()
+	out.skins[key] = {}
+	for _, id in ipairs({ "brief", "ready", "pickups", "entrance" }) do out.skins[key][id] = GF.RegionShown(id) end
+end
+emit(out)
+"#;
+
+#[test]
+fn a_dungeon_guides_regions_follow_the_skin() {
+	let out = emitted(&RunAddon { stubs: vec!["stub_world.lua"], addons: vec![Addon::name("Polestar")], login: true, script: DUNGEON_GUIDE.into(), ..Default::default() }).remove(0);
+	assert_eq!(out["regions"], json!({ "brief": true, "ready": false, "pickups": false, "entrance": false }), "no ready line at 20 over the floor of 17, no pick-ups or entrance region");
+	for (key, s) in out["skins"].as_object().unwrap() {
+		assert_eq!(s, &out["regions"], "{key}: the same regions in every skin");
+	}
+}
+
+// Atlas puts a guide's extra cards (While you're here, a class card) above the window. A dungeon guide's regions are
+// rows in the window: no card of theirs, empty or not, stands above it (an empty "Quests for the run" card did, once).
+const ATLAS_TAIL: &str = r#"
+Polestar.Set("ui.skin", "atlas")
+Polestar.Theme.SetLayout("atlas")
+local function cards()
+	stub.advance(0.5)
+	GF.Render() GF.Layout()
+	stub.advance(0.5)
+	local c = _G.PolestarGuideFrameCards
+	local n = 0
+	for _, ch in ipairs({ c and c:GetChildren() }) do if ch:IsShown() then n = n + 1 end end
+	local way = false
+	for _, r in ipairs(GF.rows) do if r:IsShown() and r.psGoal and r.psGoal.t == "goto" then way = true end end
+	return { stack = c ~= nil and c:IsShown() or false, shown = n, brief = GF.RegionShown("brief"), entrance = GF.RegionShown("entrance") or GF.RegionFrame("entrance") ~= nil, way = way, pickups = GF.RegionShown("pickups"), skipped = GF.RegionShown("skipped") }
+end
+local standard = cards()
+Polestar.Set("ui.compact", true)
+emit({ standard = standard, compact = cards() })
+"#;
+
+#[test]
+fn atlas_shows_no_card_above_a_dungeon_guides_window() {
+	let script = DUNGEON_GUIDE.replace("emit(out)", ATLAS_TAIL);
+	let addons = vec![Addon::name("Polestar"), Addon::name("Polestar_Skins")];
+	let out = emitted(&RunAddon { stubs: vec!["stub_world.lua"], addons, login: true, script, ..Default::default() }).remove(0);
+	for mode in ["standard", "compact"] {
+		let m = &out[mode];
+		assert_eq!(m["stack"], false, "{mode}: no card stack above the window: {out}");
+		assert_eq!(m["shown"], 0, "{mode}: no card above the window: {out}");
+		assert_eq!(m["brief"], true, "{mode}: the brief stays in the window: {out}");
+		assert_eq!(m["entrance"], false, "{mode}: no entrance region or card: {out}");
+		assert_eq!(m["way"], true, "{mode}: the way in is the step's own row in the window: {out}");
+		assert_eq!(m["pickups"], false, "{mode}: no pick-ups region: {out}");
+	}
+}
+
+// The skipped line (the plan left out a quest the player skipped) is a row of the window in Atlas too, in Standard
+// and Compact: no card above it, the line the window's own.
+#[test]
+fn atlas_keeps_the_skipped_line_in_the_window() {
+	let script = DUNGEON_GUIDE
+		.replace("later = 0 } end", "later = 0, skipped = { { quest = { id = 914, title = \"Leaders of the Fang\" }, by = 914 } } } end")
+		.replace("Polestar.Set(\"ui.shown\", true)", "Polestar.CharState().skippedQuests = { [914] = true }\nPolestar.Set(\"ui.shown\", true)")
+		.replace("emit(out)", ATLAS_TAIL);
+	let addons = vec![Addon::name("Polestar"), Addon::name("Polestar_Skins")];
+	let out = emitted(&RunAddon { stubs: vec!["stub_world.lua"], addons, login: true, script, ..Default::default() }).remove(0);
+	for mode in ["standard", "compact"] {
+		let m = &out[mode];
+		assert_eq!(m["skipped"], true, "{mode}: the line shows: {out}");
+		assert_eq!(m["shown"], 0, "{mode}: and no card stands above the window: {out}");
+		assert_eq!(m["stack"], false, "{mode}: {out}");
 	}
 }

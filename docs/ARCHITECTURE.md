@@ -1659,7 +1659,9 @@ on every goal of a leveling guide's dungeon run (`when dungeon`,
 (`UI.FinderLine`), "Need a group? Press I for the group finder." with the
 player's key for the client's TOGGLEGROUPFINDER binding (`GetBindingKey`,
 named by `GetBindingText`), or "Need a group? Open the group finder."
-without one; never inside an instance or in a full party.
+without one; never inside an instance or in a full party. The same goal's
+line also says the hourly instance count (`UI.InstanceCapLine`: "instances
+this hour: 4 of 5") from one short of the cap, in the warning colour at it.
 
 A guide's `reward` (format 2; GUIDE_FORMAT, `reward`) lists what its goal
 gives: `{ item, itemName, quality, choice }`, `{ spell, spellName }` or
@@ -9167,8 +9169,9 @@ Orgrimmar and in. Stops: each prerequisite once, after the one before it in
 its chain (a full quest step, `Lookup.QuestStep`, from its giver nearest the
 player; the player then stands at its turn-in), and a giver once per set of
 prerequisites its quests wait on (one step with an accept per quest; the
-giver comes up again for a quest still waiting, and visits to the same giver
-in a row are one step). The last step names the carried quests in one line,
+giver comes up again for a quest still waiting, and visits to the same giver,
+or to givers within 60 yards of one another (the leveling stop's reach,
+`SAME_STOP`), in a row are one step). The last step names the carried quests in one line,
 its note (#1591: not a row each above the way in), goes to the entrance and
 says where the hand-in guide is (a note naming
 `/polestar dungeons <name>`). Nothing to take: nil, "nothing". The route is
@@ -9967,7 +9970,7 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   GF.REGIONS = {
     profession = { "meter", "stretch", "get", "step", "shopping" },
     reputation = { "meter", "turnin", "step", "more" },
-    dungeon    = { "brief", "ready", "step", "pickups", "entrance" },   -- outside its instance
+    dungeon    = { "brief", "ready", "skipped", "step" },   -- outside its instance
     -- "step": the card's own header and goal rows there, the leveling view's (GF.LayoutRegionsAfter
     -- lays the regions after it out under the goals area and the step's tip). A profession guide's
     -- train, learn, buy and go-to steps read there; its craft and get steps are goal rows of the
@@ -9990,8 +9993,7 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   A model's `covers` (goal indexes of the step, a list or a set) takes those
   goals' rows off the card; with every open goal covered the step's header
   goes too. A region frame is a part in `Theme.GuideParts()` under its id and
-  is offered to `guidePlace` by its id (Atlas places `turnin` and `pickups`
-  in cards). `layout` never builds
+  is offered to `guidePlace` by its id (Atlas places `turnin` in a card). `layout` never builds
   strings: `paint` does, on a render, not on a drag-resize. Model shapes:
 
   ```lua
@@ -10006,9 +10008,7 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
                buy = { { item, name, count } } }
   turnin   = { quest, title, repeatable, items = { { item, count } }, rep, npc, map, ready }
   more     = { { quest, title, rep, once, progress = { cur, max }, from, current, step, goalIndex }, covers = { goal index, ... } }
-  brief    = { key, name, lo, hi, best, players, zone }      ready = { level, best, floor, group = { n, max, names } }
-  pickups  = { held, total, missing = { { quest, title, npc, where, onWay, minutesOff, xp } } }
-  entrance = { map, x, y, eta, cap = { used, max }, needs }
+  brief    = { key, name, art }      ready = { level, floor }      -- ready: only below the dungeon's floor
   tracker  = { key, name, bossesDone, bossesTotal, elapsed, loot = { { item, boss, quest, how, until } },
                quests = { { id, title, done, objectives = { { text, cur, max, done, boss, pending } } } },
                bosses = { { order, name, npc, state = "dead"|"next"|"ahead", role, ties = { { how, item, quest } } } },
@@ -10018,9 +10018,49 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   Skin API names the regions add (each behind its capability): parts in
   `Theme.GuideParts()` (`guideParts.kind`), hooks `guideKindRow(row, item,
   info)` and `guideMeter(meter, info)`, `guidePlace` names `meter`,
-  `stretch`, `get`, `shopping`, `turnin`, `more`, `pickups`, `guideSpace`
+  `stretch`, `get`, `shopping`, `turnin`, `more`, `brief`, `ready`, `skipped`, `guideSpace`
   names `bossRow`, tokens `craftOrange`, `craftYellow`, `craftGreen`,
   `craftGrey`; the dungeon tracker's `trackerPlace(name, frame, width, height)`.
+- **The dungeon kind** (`Core/KindDungeon.lua` models, `UI/GuideFrameKindDungeon.lua`
+  regions; design in docs/DESIGN.md, "The Guide Window"): a guide of kind `dungeon`
+  names its dungeon by `dungeon` (the pick-up guide, `Dungeons.PickupGuide`, sets it and
+  `kind = "dungeon"`), a pick-up or hand-in guide's id, else its title
+  (`ns.KindDungeon.KeyOf`). Its regions are the picture and name (`brief`, with `art`:
+  Dungeons.Art), a line only below the dungeon's floor (`ready`: nil, so no region, at or
+  above it), a line only while the plan left a quest out because the player skipped it
+  (`skipped`: `{ key, count, items = { { quest, title, by, byTitle } } }`, nil without one;
+  `Dungeons.PickupPlan`'s `skipped` = `{ { quest, by } }`: the quest itself or a quest of its chain
+  in `CharState().skippedQuests`, `Engine.SkipQuest`; the route's passed steps never count; kept
+  30 seconds or until the log or a skip changes, and read only while a skip exists; Review opens
+  the list, its Unskip it calls `Engine.SkipQuest(by, false)` and builds the pick-up guide again
+  in its place) and the step. The Dungeons hub already says the level range, the group and the
+  best level, and the step list holds the rest, so the window has no range chip, group row,
+  list of the run's quests or way-in region: the way in is the pick-up guide's last step
+  (`goto ... entrance`), a plain goal row with the arrow, and its sub-line carries the
+  instance count (`UI.InstanceCapLine`, "instances this hour: 4 of 5", only at one short of
+  the cap or more). A key or attunement the character still lacks is steps of its own before
+  the way in (`Dungeons.PickupGuide` adds the attunement guide's steps, `Dungeons.AttuneGuide`
+  less its closing step, else one step "Needs <key>", `Dungeons.KeySteps`); a dungeon with no quest to take and a key
+  missing still gets the guide (the key steps, then the way in), and its Dungeons page offers Pick up the quests for it;
+  with the key owned the page says nothing to pick up.
+- **The dungeon run and its tracker** (`Dungeons/Run.lua`, `UI/DungeonTracker.lua`;
+  design in docs/DESIGN.md, "The Dungeon Tracker"): inside a party or raid instance
+  with a Dungeons page, `Dungeons.Run` checks bosses off (ENCOUNTER_END won, by
+  `encounter`; UNIT_DIED in the combat log for a boss without one, listened to only
+  then), keeps them per character for the run (`CharState().dungeonRun`, a new run of
+  Maps' instance tracker starts over) and raises loot reminders for a dead boss's
+  `item` ties to quests still short of the item (`starts` ties: a quest neither done
+  nor held), gone at the item's count, after `Run.LOOT_SECONDS` (180) or at the next
+  ENCOUNTER_START; `Run.Model()` is the `tracker` model (nil while no quest here is
+  held, unless `trackers.dungeon.bossesAlone`). The tracker floats
+  (`PolestarDungeonTracker`, `Maps.CompactFrame`, `UI.Trackers` kind `dungeon`) unless
+  the guide window is shown, which takes it as the region `tracker` through
+  `GF.RegionOverride` for every guide kind. Its parts `loot`, `quests` and `bosses`
+  are offered to `trackerPlace` (Atlas's cards: Polestar_Skins/Layouts/Atlas/AtlasDungeon.lua,
+  handed Atlas's registry through `S.atlasParts`). A height change in a fight waits for
+  its end. `UI.DungeonTracker.UseItem()` hands the run's quest item (a held quest's
+  Codex `useItem` in the bags) to the quest item button (QoL/Buttons.lua), which then
+  shows while the tracker does.
 - **Guide window** (`UI/GuideFrame.lua`): tab strip (each tab's close button
   faint at rest, full under the pointer; right-click for Choose guide, Close
   tab, Move left/right; middle-click closes), a slim navigator (prev,

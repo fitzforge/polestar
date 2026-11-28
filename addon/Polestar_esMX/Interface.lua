@@ -590,6 +590,38 @@
 --   Most of it drops as you level %s
 --   A long farm: most of it drops as you level
 --   or the Auction House
+-- Machine-translated, to be reviewed (dungeon guides and the dungeon tracker, 26 Nov 2026): translated by an AI
+-- model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
+-- keep or fix its line below, and take its key off this list.
+--   Level %d: come back at %d
+--   Needs %s
+--   A guide to the key or attunement you still need, ending at the entrance.
+--   1 of this dungeon's quests is left out because you skipped it
+--   %d of this dungeon's quests are left out because you skipped them
+--   Review
+--   instances this hour: %d of %d
+--   %d / %d bosses
+--   All %d quests ready to turn in: hand them in after the run
+--   Every boss is down
+--   Its quest is ready to turn in: hand it in after the run
+--   Loot %s
+--   Next: %s · then %s
+--   Quests here
+--   for your quest
+--   from %s: it starts a quest
+--   in kill order
+--   loot it
+--   starts a quest
+--   Loot now
+--   %s · quests
+--   Also show it, with its bosses alone, in a dungeon where you hold none of its quests.
+--   Dungeon tracker
+--   Inside a dungeon or raid where you hold its quests: what is left for them, the bosses in kill order, and what to loot. It docks into the guide window when that is shown.
+--   Only the objectives still open and the next two bosses.
+--   Only what's left
+--   The size of the dungeon's name and the headings against Polestar's text size.
+--   Without quests too
+--   dungeon tracker
 
 -- Machine-translated, to be reviewed (the profession and reputation guides' window, 26 Nov 2026): translated by an
 -- AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
@@ -5267,6 +5299,14 @@ L["Class quest chime"] = "Timbre de misión de clase"
 L["The rare alert, the transport banner, the heads-up card and the class quest card: their size, look, motion, sound and time on screen."] = "La alerta de raro, el aviso de transporte, la tarjeta de aviso y la tarjeta de misión de clase: su tamaño, aspecto, movimiento, sonido y tiempo en pantalla."
 
 -- UI/Looks/Trackers.lua
+L["Also show it, with its bosses alone, in a dungeon where you hold none of its quests."] = "Mostrarlo también, solo con sus jefes, en un calabozo del que no tienes ninguna misión."
+L["Dungeon tracker"] = "Rastreador de calabozos"
+L["Inside a dungeon or raid where you hold its quests: what is left for them, the bosses in kill order, and what to loot. It docks into the guide window when that is shown."] = "Dentro de un calabozo o banda del que tienes misiones: lo que les falta, los jefes en orden y qué saquear. Se acopla a la ventana de la guía cuando está abierta."
+L["Only the objectives still open and the next two bosses."] = "Solo los objetivos aún abiertos y los dos jefes siguientes."
+L["Only what's left"] = "Solo lo que falta"
+L["The size of the dungeon's name and the headings against Polestar's text size."] = "El tamaño del nombre del calabozo y de los títulos respecto al tamaño de texto de Polestar."
+L["Without quests too"] = "También sin misiones"
+L["dungeon tracker"] = "rastreador de calabozos"
 L["Aelindra"] = "Aelindra"
 L["The Defias Brotherhood"] = "La Hermandad Defias"
 L["Brogan"] = "Brogan"
@@ -5993,6 +6033,30 @@ L["Turn Free mode off on its Main page or from the guide window's menu: the arro
 -- L["Move up"] = ""
 -- L["Move down"] = ""
 
+-- UI/GuideFrameKindDungeon.lua
+L["Level %d: come back at %d"] = "Nivel %d: regresa en el nivel %d"
+L["Needs %s"] = "Necesita %s"
+L["A guide to the key or attunement you still need, ending at the entrance."] = "Una guía para la llave o la sintonización que aún necesitas, que termina en la entrada."
+L["1 of this dungeon's quests is left out because you skipped it"] = "1 misión de esta mazmorra queda fuera porque la omitiste"
+L["%d of this dungeon's quests are left out because you skipped them"] = "%d misiones de esta mazmorra quedan fuera porque las omitiste"
+L["Review"] = "Revisar"
+L["instances this hour: %d of %d"] = "estancias esta hora: %d de %d"
+
+-- UI/DungeonTracker.lua
+L["%d / %d bosses"] = "%d / %d jefes"
+L["All %d quests ready to turn in: hand them in after the run"] = "Las %d misiones listas para entregar: entrégalas al salir"
+L["Every boss is down"] = "Todos los jefes derrotados"
+L["Its quest is ready to turn in: hand it in after the run"] = "Su misión está lista para entregar: entrégala al salir"
+L["Loot %s"] = "Saquea %s"
+L["Next: %s · then %s"] = "Siguiente: %s · luego %s"
+L["Quests here"] = "Misiones aquí"
+L["for your quest"] = "para tu misión"
+L["from %s: it starts a quest"] = "de %s: inicia una misión"
+L["in kill order"] = "en orden"
+L["loot it"] = "saquéalo"
+L["starts a quest"] = "inicia una misión"
+L["Loot now"] = "Saquear ahora"
+L["%s · quests"] = "%s · misiones"
 -- UI/GuideFrameKindCraft.lua
 L["%d made"] = "%d fabricados"
 L["%d ready"] = "%d listas"

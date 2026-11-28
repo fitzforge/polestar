@@ -794,12 +794,23 @@ it read as before.
 |---|---|---|
 | `leveling` | nothing | everything |
 | `profession` | the XP line and the route's pace (the row shows the profession's skill instead: `Tailoring 87 / 150 · next stretch to 100 · step 29 needs level 35 (Artisan Tailoring)`), the finished quests' row, Still to do and While you're here rows of quests | leads with the materials (Gather, buy or mix) and the profession's nearest trainer; no Free mode, Hand in finished quests or Clean up quest log |
-| `reputation`, `dungeon`, `class`, `collectible`, `exploration`, `misc` | the route's pace | everything |
+| `reputation`, `class`, `collectible`, `exploration`, `misc` | the route's pace | everything |
+| `dungeon` | the route's pace and the finished quests' row (a dungeon guide's quests are its own; the log's finished quests are in the menu's Hand in finished quests) | everything |
 
 A part's own setting (Options: the XP line, the pace, Still to do) still
 turns it off for every kind. The addon's table is `ns.GuideKinds`
 (`addon/Polestar/Core/Guides.lua`); `Engine.GuideKind()` gives the kind of
 the guide in view.
+
+A `dungeon` guide's window shows its dungeon in place of the step's person
+(docs/DESIGN.md, "The Guide Window"): the dungeon's picture and name and a line
+only when your level is under its floor; the step follows as any guide's, with
+its way in (`goto … entrance`) as the last row, the hourly instance count under it
+from one short of the cap. It repeats nothing the Dungeons page and the step list
+hold (the level range, the group, the run's quests).
+It finds the dungeon by the guide's title (a Dungeons page's name, "Wailing
+Caverns"); a pack's Lua guide may name it by `dungeon` (its Dungeons key,
+PACK_FORMAT). Polestar's own pick-up guides are this kind.
 
 ## Sections
 
