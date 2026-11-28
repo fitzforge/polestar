@@ -600,7 +600,8 @@ GF.Part(function(GF)
 			return C.ItemIcon and C.ItemIcon(item) or nil
 		end
 		if (t == "cast" or t == "buff") and type(goal.spell) == "number" then return C.SpellIcon and C.SpellIcon(goal.spell) or nil end
-		if t == "train" then return UI.ProfessionIcon(goal.skillLine) end
+		-- A rank row ("Learn Journeyman Mining") wears the trainer glyph (the verb's): the profession's icon is the
+		-- skill line's alone.
 		if t == "goto" then return GF.StationArt(goal) end
 		return nil
 	end
@@ -1051,7 +1052,45 @@ GF.Part(function(GF)
 		end
 		-- The game's looks light the goal to do now with their own art.
 		r.psKitLit = Theme.KitRowLit(r, current and not done and not skipped and not transparent(), nil, GF.LookSpace("litInset", Theme.Metric("guideLitInset", 4))) or nil
-		UI.SetCounted(r.Text, UI.GoalLine(goal, questHex, true))
+		-- A profession guide's counted row (a skill row's "1/15": goal.countText, its text no "until 15"; a get's, a
+		-- smelt's "11/140") shows its count in a column at the right, on the text's first line, never inline where
+		-- the text could wrap it apart: textDim while it is to be done, success once met (measureRow keeps the text
+		-- clear of it; a skin with its own column takes r.psCountText).
+		local cnt, full = nil, false
+		local prof = Engine() and Engine().GuideKind and Engine().GuideKind() == "profession"
+		if not skipped then
+			cnt = goal.countText
+			if cnt then
+				full = done or goal.countFull
+			elseif prof then
+				cnt = UI.GoalProgress(goal)
+				full = cnt and (done or (goal.progress.cur or 0) >= goal.progress.max)
+			end
+		end
+		r.psCountText = cnt
+		-- A rank row names its profession in the text's colour: the skill's green is the skill line's. A recipe that
+		-- makes an item is named in the item's colour, on its learn row as on its craft row (spell colour: enchants).
+		local said = goal
+		if prof and goal.t == "train" then
+			said = setmetatable({ subjectKind = false }, { __index = goal })
+		elseif prof and goal.subjectKind == "spell" and GF.RecipeSpell(goal) and GF.RecipeItem(goal) then
+			said = setmetatable({ subjectKind = "item" }, { __index = goal })
+		end
+		UI.SetCounted(r.Text, UI.GoalLine(said, questHex, true, cnt ~= nil))
+		if cnt then
+			local c = r.psCountCol
+			if not c then
+				c = r:CreateFontString(nil, "OVERLAY")
+				c:SetJustifyH("RIGHT")
+				r.psCountCol = c
+			end
+			c:SetFont(r.Text:GetFont())
+			c:SetText(cnt)
+			W.Color(c, full and "success" or "textDim")
+			c:Show()
+		elseif r.psCountCol then
+			r.psCountCol:Hide()
+		end
 		-- White while it is to be done; done and skipped goals step back. The
 		-- turn-in of a quest whose objectives are still open, pinned (#644),
 		-- ticked by hand (#1135) or worked along the way (#853): the warning
@@ -1176,6 +1215,13 @@ GF.Part(function(GF)
 		-- A skin that puts its own column at the edge (Atlas's count) asks
 		-- for at least that much room with r.psRightMin.
 		if r.psRightMin and r.psRightMin > right then right = r.psRightMin end
+		local c = r.psCountCol
+		if c and c:IsShown() then
+			c:ClearAllPoints()
+			c:SetPoint("TOP", r.Text, "TOP", 0, 0)
+			c:SetPoint("RIGHT", r, "RIGHT", -(right - 4), 0)
+			right = right + math.ceil(c:GetUnboundedStringWidth()) + 8
+		end
 		local tw = max(40, width - TEXT_X - right)
 		r.Text:SetWidth(tw)
 		UI.FitCounts(r.Text)
@@ -2377,15 +2423,49 @@ GF.Part(function(GF)
 		nav.Skip:SetPoint("RIGHT", (nav.AllSteps:IsShown() and nav.AllSteps) or (nav.Nearby:IsShown() and nav.Nearby) or (nav.Report:IsShown() and nav.Report) or nav.Menu, "LEFT", -2, 0)
 	end
 
+	-- The navigator's count for step `index` of `guide`: "11 / 199"; in a profession guide with skill-band sections
+	-- (`section Tailoring 75-150`), where the step stands in its band instead, "Tailoring 75-150 · 3 of 12" (the
+	-- steps before the first band under the first band's profession), its short form "75-150 · 3/12" for Atlas and
+	-- compact. Steps hidden from the character count in neither. -> full, short, plain ("11 / 199")
+	function GF.StepCount(guide, index, E)
+		local count = UI.StepTotal(E)
+		local plain = string.format("%d / %d", index and UI.StepNo(index, E) or count, count)
+		local secs = guide.sections
+		local step = index and guide.steps and guide.steps[index]
+		if not (step and type(secs) == "table" and secs[1] and E and E.GuideKind and E.GuideKind() == "profession") then
+			return plain, plain, plain
+		end
+		local n = step.section or 0
+		local k, of = 0, 0
+		for i, s in ipairs(guide.steps) do
+			if (s.section or 0) == n and not UI.StepHidden(i, E) then
+				of = of + 1
+				if i <= index then k = of end
+			end
+		end
+		if of == 0 then return plain, plain, plain end
+		k = max(1, k)
+		local sec = secs[n]
+		local KC = ns.KindCraft
+		local function skill(s) return (s.skillLine and KC and KC.SkillName(s.skillLine)) or s.skill end
+		if not sec then
+			return string.format(L["%s · %d of %d"], skill(secs[1]), k, of), string.format("%d/%d", k, of), plain
+		end
+		local band = sec.from .. "-" .. sec.to
+		return string.format(L["%s · %d of %d"], skill(sec) .. " " .. band, k, of),
+			string.format(L["%s · %d/%d"], band, k, of), plain
+	end
+
 	local function navigatorFor(guide, index)
 		local E = Engine()
-		local count = guide and UI.StepTotal(E) or 0
 		if guide then
 			-- While the catch-up shows the guides passed whole, the count and title
 			-- are its (GF.PlayCatchUp). The numbers leave out the steps hidden
-			-- from the character (UI.StepNo, #942).
+			-- from the character (UI.StepNo, #942). Compact takes the short form.
 			if GF.catchingUp ~= "guides" then
-				nav.Steps.Count:SetText(string.format("%d / %d", index and UI.StepNo(index, E) or count, count))
+				local full, short, plain = GF.StepCount(guide, index, E)
+				nav.psCountFull, nav.psCountShort, nav.psCountPlain = full, short, plain
+				nav.Steps.Count:SetText(compact() and short or full)
 				nav.Title:SetText(guide.title or guide.id)
 			end
 			nav.psMeta = UI.GuideMeta(guide)
@@ -2554,9 +2634,18 @@ GF.Part(function(GF)
 			-- An along step never holds the route: "Then:" names the next step that does.
 			if v and v.status ~= "na" and not v.along and not UI.StepHidden(s, E) then
 				-- A profession guide's next step is named by what it does ("Next step: Learn Smelt Tin"), its title
-				-- before the " · " where-part: its trainer's or vendor's name alone says nothing to a first-timer.
+				-- before the " · " where-part: its trainer's or vendor's name alone says nothing to a first-timer. A
+				-- gathering step's by its action alone ("Next step: Mine Tin", KindCraft's GatherAction), as its row.
 				local title = v.title
 				if type(title) == "string" and title ~= "" and E.GuideKind and E.GuideKind() == "profession" then
+					local KC = ns.KindCraft
+					for gi, gv in ipairs(v.goals or {}) do
+						if gv.t == "skill" and KC and KC.GatherAction then
+							local G = E.GetGuide and E.GetGuide()
+							local st = G and G.steps and G.steps[s]
+							return KC.GatherAction(v, st and st.goals and st.goals[gi]), "here", true
+						end
+					end
 					return title:match("^(.-) \194\183 ") or title, "here", true
 				end
 				local gs, f = UI.StepGroups(v)
@@ -3295,16 +3384,21 @@ GF.Part(function(GF)
 		for _, gv in ipairs(view.goals) do
 			if (gv.status == "active" or gv.status == "pending") and gv.t ~= "note" then open = open + 1 end
 		end
-		if not titled and n == 1 and m == 0 and open == 1 and #groups <= 1 and g.kind == "here" and person:IsShown()
+		-- A train step folds the same way ("Train Journeyman Blacksmithing · Orgrimmar" over "Learn Journeyman
+		-- Blacksmithing"): its row keeps its own words, the trainer and the place under it.
+		local train = rows[1] and rows[1].psGoal and rows[1].psGoal.t == "train"
+		if not titled and n == 1 and m == 0 and open == 1 and #groups <= 1 and (g.kind == "here" or train) and person:IsShown()
 			and E.GuideKind and E.GuideKind() == "profession" then
 			local r = rows[1]
 			local goal = r.psGoal
 			local head = person.psLabel
 			if goal and goal.status ~= "done" and goal.status ~= "skipped" and type(head) == "string" and head ~= "" then
-				UI.SetCounted(r.Text, UI.GoalLine(setmetatable({ text = head, subjectKind = false }, { __index = goal })))
+				if not train then
+					UI.SetCounted(r.Text, UI.GoalLine(setmetatable({ text = head, subjectKind = false }, { __index = goal }), nil, nil, r.psCountText ~= nil))
+				end
 				local where = person.Where:IsShown() and person.Where:GetText() or nil
 				local sub = r.Sub:IsShown() and r.Sub:GetText() or nil
-				local line = where and sub and (where .. "\n" .. sub) or where or sub
+				local line = where and sub and (sub:find(where, 1, true) and sub or (where .. "\n" .. sub)) or where or sub
 				UI.SetCounted(r.Sub, line or "")
 				r.Sub:SetShown(line ~= nil)
 				person:Hide()
@@ -3717,6 +3811,10 @@ GF.Part(function(GF)
 		countHit:SetScript("OnEnter", function(self)
 			local lines = {}
 			if view and view.title and view.title ~= "" then lines[#lines + 1] = view.title end
+			-- A profession guide's count says where the step stands in its skill band: the guide's own count here.
+			if nav.psCountPlain and nav.psCountPlain ~= nav.psCountFull then
+				lines[#lines + 1] = string.format(L["Step %s"], nav.psCountPlain)
+			end
 			if nav.psMeta and nav.psMeta ~= "" then lines[#lines + 1] = nav.psMeta end
 			if nav.psExperimental then lines[#lines + 1] = { L["Experimental"], Theme.Color("experimental") } end
 			W.Tooltip(self, tooltipAnchor(), nav.Title:GetText() or "", lines)

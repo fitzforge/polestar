@@ -285,14 +285,121 @@ M.meter = function(view, kind)
 end
 
 -- A gathering step's action, in the guide's own words: its title before the " · " where-part ("Mine Copper and Tin
--- until 125", "Skin beasts of level 1-15 until 75", "Fish in a capital or a nearby lake until 150"), and that
--- where-part ("Fishing: Professions tab (K by default)") or nil. nil: untitled.
+-- until 125", "Skin beasts of level 1-15 until 75", "Fish in a capital or a nearby lake until 150"), that where-part
+-- ("Fishing: Professions tab (K by default)") or nil, and the action without its "until 125" ("Mine Copper and Tin":
+-- the row's count column says the target). nil: untitled. -> head, where, action
 function KC.GatherTitle(view)
 	local t = view and view.title
 	if type(t) ~= "string" or t == "" then return nil end
 	local head, rest = t:match("^(.-) \194\183 (.+)$")
-	if head and head ~= "" then return head, rest end
-	return t
+	if not (head and head ~= "") then head, rest = t, nil end
+	local action = head:match("^(.-)%s+" .. (ns.L and ns.L["until"] or "until") .. "%s+.+$") or head:match("^(.-)%s+until%s+.+$")
+	return head, rest, (action and action ~= "") and action or head
+end
+
+-- The beasts a Skinning step's areas offer the character, the most first (NodeMap's Engine.StepNodeWants, summed
+-- over the areas offered; else the shown areas' candidates' `beasts = "npc:count,…"`), up to three, by name: the
+-- English client's in the plural ("Durotar Tigers"), another's as the game names them. -> { name } (maybe empty)
+local function plural(name)
+	if name:find("[sx]$") or name:find("[cs]h$") then return name .. "es" end
+	if name:find("[^aeiou]y$") then return name:sub(1, -2) .. "ies" end
+	if name:find("wolf$") or name:find("Wolf$") then return name:sub(1, -2) .. "ves" end
+	return name .. "s"
+end
+function KC.Beasts(view, goal, areas)
+	local sum, order = {}, {}
+	local function add(npc, n)
+		npc, n = tonumber(npc), tonumber(n) or 0
+		if not npc then return end
+		if not sum[npc] then order[#order + 1] = npc end
+		sum[npc] = (sum[npc] or 0) + n
+	end
+	local wants = view and Engine.StepNodeWants and Engine.StepNodeWants(view.index)
+	for _, w in ipairs(type(wants) == "table" and wants or {}) do
+		for _, b in ipairs(type(w.beasts) == "table" and w.beasts or {}) do add(b.npc, b.count) end
+	end
+	if #order == 0 then
+		local cands = goal and goal.candidates or {}
+		for _, a in ipairs(areas and areas.list or {}) do
+			local c = cands[a.i]
+			if c and type(c.beasts) == "string" then
+				for npc, n in c.beasts:gmatch("(%d+):(%d+)") do add(npc, n) end
+			end
+		end
+	end
+	table.sort(order, function(a, b) if sum[a] ~= sum[b] then return sum[a] > sum[b] end return a < b end)
+	local english = not GetLocale or GetLocale():sub(1, 2) == "en"
+	local out = {}
+	for _, npc in ipairs(order) do
+		local name = ns.Names and ns.Names.Npc and ns.Names.Npc(npc)
+		if name then out[#out + 1] = english and plural(name) or name end
+		if #out == 3 then break end
+	end
+	return out
+end
+
+-- The node kinds a Mining or Herbalism step's areas offer the character (NodeMap's Engine.StepNodeWants: side, level
+-- and trip filtered; Nodes.KindsOf a set of NodeData indexes), variants folded into their base kind, in NodeData's
+-- order (skill line, skill, name: "Copper, Tin and Silver"), in the client's words, the first three: never the
+-- title's, which names one race's start ("Chunk of Amber" is Teldrassil's). -> { name } (maybe empty)
+local function nodeKinds(view, line)
+	local N = ns.Nodes
+	local wants = view and Engine.StepNodeWants and Engine.StepNodeWants(view.index)
+	if type(wants) ~= "table" or not (N and N.KindsOf and N.KindName) then return {} end
+	local all = N.Kinds and N.Kinds() or {}
+	local set, list = {}, {}
+	for _, w in ipairs(wants) do
+		for i in pairs((w.line == nil or w.line == line) and N.KindsOf(w, {}) or {}) do
+			local base = all[i] and all[i].base or i
+			if not set[base] then
+				set[base] = true
+				list[#list + 1] = base
+			end
+		end
+	end
+	table.sort(list)
+	local out = {}
+	for _, i in ipairs(list) do
+		local name = N.KindName(i)
+		if name then out[#out + 1] = name end
+		if #out == 3 then break end
+	end
+	return out
+end
+
+local function andList(names)
+	local L = ns.L
+	if #names == 1 then return names[1] end
+	if #names == 2 then return string.format(L["%s and %s"], names[1], names[2]) end
+	return string.format(L["%s, %s and %s"], names[1], names[2], names[3])
+end
+
+-- A gathering skill step's row words: GatherTitle's action, or what the step's areas offer the character where
+-- known: "Mine Copper and Tin Veins", "Gather Peacebloom, Silverleaf and Earthroot", "Skin Durotar Tigers and
+-- Mottled Boars" (never "Skin beasts of level 1-10").
+function KC.GatherAction(view, goal, areas)
+	local _, _, action = KC.GatherTitle(view)
+	local line = goal and (goal.skillLine or (type(goal.gather) == "table" and goal.gather.skillLine))
+	local L = ns.L
+	if not L then return action end
+	if line == 393 then
+		local names = KC.Beasts(view, goal, areas)
+		return #names > 0 and string.format(L["Skin %s"], andList(names)) or action
+	end
+	if line ~= 186 and line ~= 182 then return action end
+	local names = nodeKinds(view, line)
+	if #names == 0 then return action end
+	if line == 182 then return string.format(L["Gather %s"], andList(names)) end
+	-- Veins share the word: "Copper, Tin and Silver Veins" (the English client's; another's names each whole).
+	local english = not GetLocale or GetLocale():sub(1, 2) == "en"
+	local stems, veins = {}, english
+	for i, n in ipairs(names) do
+		stems[i] = n:match("^(.-) Vein$")
+		if not stems[i] then veins = false end
+	end
+	if veins then return string.format(L["Mine %s"], andList(stems) .. " Veins") end
+	if english then for i, n in ipairs(names) do names[i] = plural(n) end end
+	return string.format(L["Mine %s"], andList(names))
 end
 
 -- What a gathering skill goal yields, the item its action row wears (never the profession's icon, which is the skill
@@ -339,7 +446,8 @@ local function skillRow(view)
 	if not gi or (M.areas and M.areas(view, "profession")) then return nil end
 	local G = access().guide()
 	local goal = G and G.steps[view.index] and G.steps[view.index].goals[gi]
-	local title, where = KC.GatherTitle(view)
+	local _, where = KC.GatherTitle(view)
+	local title = KC.GatherAction(view, goal)
 	return { skill = view.goals[gi], goalIndex = gi, step = view.index, title = title, where = where, item = KC.GatherItem(view, goal),
 		covers = { gi } }
 end
@@ -558,8 +666,10 @@ M.areas = function(view, kind)
 		if goal.t == "skill" and gv and (gv.status == "active" or gv.status == "pending") then
 			local areas = KC.Areas(view.index, gi, goal)
 			if areas then
-				-- `title`, `where`, `item`: the action row's words, its where-line, what it yields (KC.GatherTitle, KC.GatherItem).
-				local title, where = KC.GatherTitle(view)
+				-- `title`, `where`, `item`: the action row's words, its where-line, what it yields (KC.GatherAction,
+				-- KC.GatherTitle, KC.GatherItem).
+				local _, where = KC.GatherTitle(view)
+				local title = KC.GatherAction(view, goal, areas)
 				return { goal = gv, step = view.index, goalIndex = gi, verb = areas.verb, areas = areas, covers = { gi },
 					title = title, where = where, item = KC.GatherItem(view, goal, areas) }
 			end

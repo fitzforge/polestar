@@ -63,7 +63,10 @@ const GET_ROWS = `
 local function getRows()
 	local f, out = GF.RegionFrame("get"), {}
 	for _, r in ipairs(f and f.List or {}) do
-		if r:IsShown() then
+		-- "Pick one way", the ways' first line: on the row it heads the ways of (D11).
+		if r:IsShown() and r.psMeasure then
+			out[#out].pick = plain(r.Text:GetText())
+		elseif r:IsShown() then
 			out[#out + 1] = { text = plain(r.Text:GetText()), sub = r.Sub:IsShown() and plain(r.Sub:GetText()) or false, way = r.psWay and r.psWay.way or false,
 				on = r.psDot and r.psDot:IsShown() or false, button = r.psButton and r.psButton:IsShown() and r.psButton.Label:GetText() or false }
 		end
@@ -107,10 +110,10 @@ emit({ regions = { meter = shown("meter"), stretch = shown("stretch"), get = sho
 	max = GF.RegionFrame("meter").Max:GetText(), h = GF.RegionFrame("meter"):GetHeight() } })`);
 	assert.deepEqual(out.regions, { meter: true, stretch: false, get: true, shopping: true });
 	assert.equal(out.person, false, 'the get rows stand for every goal of the step');
-	assert.deepEqual(out.meter, { name: 'Tailoring', value: '87', max: '/ 150', h: 26 }, 'one slim line');
+	assert.deepEqual(out.meter, { name: 'Tailoring', value: '87', max: '/150', h: 26 }, 'one slim line, N/M');
 	assert.equal(out.rows.length, 3);
-	assert.match(out.rows[0].text, /^Get 265 Wool Cloth +58\/265$/);
-	assert.equal(out.rows[0].sub, 'Pick one way:');
+	assert.match(out.rows[0].text, /^Get 265 Wool Cloth$/, 'the count in its column, not the text');
+	assert.deepEqual([out.rows[0].sub, out.rows[0].pick], [false, 'Pick one way']);
 	assert.deepEqual(out.rows[1], { text: 'Farm it', sub: 'Blackrock Grunt  ·  Elwynn Forest  ·  about 62 an hour', way: 'gather', on: false, button: 'Guide me' });
 	assert.deepEqual(out.rows[2], { text: 'Buy it at the Auction House', sub: '197 more', way: 'buy', on: true, button: 'Guide me' },
 		'away from an Auction House the button leads the arrow there');
@@ -119,7 +122,7 @@ emit({ regions = { meter = shown("meter"), stretch = shown("stretch"), get = sho
 test('a way row\'s click picks it: the item takes that way, the arrow follows its goal, and the pick is kept', () => {
 	const out = run('', `${GET_ROWS}
 GF.Layout(); stub.advance(1)
-local farm = GF.RegionFrame("get").List[2]
+local farm = GF.RegionFrame("get").List[3] -- after the item's row and "Pick one way"
 farm:Click()
 stub.advance(0.5); GF.Layout(); stub.advance(0.5)
 local pick = Polestar.Materials.Pick("test/craft", 2592)
@@ -134,7 +137,7 @@ E.SetGuide("test/other"); stub.advance(1)
 E.SetGuide("test/craft"); stub.advance(1); GF.Layout(); stub.advance(0.5)
 local back = getRows()
 -- The Auction House row picked: the pick changes and is kept the same way.
-GF.RegionFrame("get").List[3]:Click()
+GF.RegionFrame("get").List[4]:Click()
 stub.advance(0.5); GF.Layout(); stub.advance(0.5)
 emit({ picked = picked, back = { back[2].on, back[3].on }, again = Polestar.Materials.Pick("test/craft", 2592) or false,
 	auction = E.GetStepView(E.GetStepIndex()).goals[2].status })`);
@@ -207,14 +210,14 @@ E.AimGoal = function(s, gi) aimed[#aimed + 1] = { s, gi } end
 Mt.Search = function(item, count) searched[#searched + 1] = { item, count } return true end
 local away = getRows()[3].button
 local ways = GF.RegionFrame("get").List
-local fit = { text = not ways[3].Text:IsTruncated(), sub = not ways[3].Sub:IsTruncated(), width = ways[3].psButton:GetWidth() == ways[2].psButton:GetWidth() }
-GF.RegionFrame("get").List[3].psButton:Click()
+local fit = { text = not ways[4].Text:IsTruncated(), sub = not ways[4].Sub:IsTruncated(), width = ways[4].psButton:GetWidth() == ways[3].psButton:GetWidth() }
+GF.RegionFrame("get").List[4].psButton:Click()
 local awayAimed, awaySearched = #aimed, #searched
 local aimedAt = aimed[1] and aimed[1][2] or false
 Mt.CanSearch = function() return true end
 GF.Render(); GF.Layout(); stub.advance(0.5)
 local at = getRows()[3].button
-GF.RegionFrame("get").List[3].psButton:Click()
+GF.RegionFrame("get").List[4].psButton:Click()
 emit({ away = away, fit = fit, awayAimed = awayAimed, awaySearched = awaySearched, aimedAt = aimedAt, at = at, atAimed = #aimed - awayAimed, searched = searched })`);
 	assert.equal(out.away, 'Guide me');
 	assert.deepEqual(out.fit, { text: true, sub: true, width: true }, 'the button takes no more room than the farm way\'s: the way\'s words keep whole');
@@ -287,7 +290,7 @@ emit({ rows = getRows() })`);
 at(2); GF.Layout(); stub.advance(1)
 emit({ rows = getRows(), person = GF.parts.person:IsShown() })`);
 	assert.equal(vendor.rows.length, 1);
-	assert.match(vendor.rows[0].text, /^Get 48 Coarse Thread +12\/48$/, 'the thread the crafts made to 87 used is left out');
+	assert.match(vendor.rows[0].text, /^Get 48 Coarse Thread$/, 'the thread the crafts made to 87 used is left out');
 	assert.match(vendor.rows[0].sub, /^Buy it from Rachel/);
 	assert.equal(vendor.rows[0].way, 'vendor');
 	assert.equal(vendor.rows[0].button, 'Guide me');
@@ -418,9 +421,9 @@ local itemOn = GameTooltip:IsShown() and GameTooltip:GetOwner() == tile
 tile:GetScript("OnLeave")(tile)
 emit({ folded = folded, head = f.Head.Text:GetText(), rows = rows, buy = f.Buy:IsShown() and f.Buy.Label:GetText() or false,
 	itemOn = itemOn, itemAfter = GameTooltip:IsShown() and GameTooltip:GetOwner() == tile })`);
-	assert.deepEqual(out.folded, { right: '0 / 3', rows: 0, buy: false });
+	assert.deepEqual(out.folded, { right: '3 to buy', rows: 0, buy: false }, 'what is left to get, in words');
 	assert.equal(out.head, 'Shopping list');
-	assert.deepEqual(out.rows.map((r) => r.count), ['68 / 265', '12 / 48', '0 / 25']);
+	assert.deepEqual(out.rows.map((r) => r.count), ['68/265', '12/48', '0/25'], 'N/M as every count');
 	assert.equal(out.buy, 'Buy the whole list');
 	assert.deepEqual([out.itemOn, out.itemAfter], [true, false], 'the game\'s item tooltip goes as the cursor leaves');
 });

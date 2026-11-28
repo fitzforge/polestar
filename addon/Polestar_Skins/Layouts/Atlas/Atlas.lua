@@ -310,7 +310,7 @@ local function stepsMode(nav, own, mode)
 		count:SetPoint("LEFT", nav.Steps, "LEFT", 0, 0)
 	end
 	local full = own.countFull
-	if full then count:SetText(mode >= 2 and (full:match("^%s*(%S+)") or full) or full) end
+	if full then count:SetText(mode >= 2 and (full:match("(%d+/%d+)$") or full:match("^%s*(%S+)") or full) or full) end
 end
 
 local function navBack(nav)
@@ -374,7 +374,8 @@ end)
 -- Right to left from the menu: Report and Nearby where the player shows
 -- them, Skip (its glyph alone), then the step count.
 local SKIP_W = 7 + 11 + 7
--- The room the row has, shrinking in this order: the step count loses its arrows, then it shows the number alone,
+-- The room the row has, shrinking in this order: the step count loses its arrows, then it shows the number alone
+-- (a profession guide's "75-150 · 3/12", Polestar's short form of "Tailoring 75-150 · 3 of 12", to its "3/12"),
 -- while that keeps the title whole (up to 200 wide: "Mining + Blacksmithing 1-300", never "Mining + Blac…"); past
 -- that the title is cut short ("...") down to TITLE_MIN with the count as roomy as it can be, and only then does the
 -- title go. (One local: the main chunk is at Lua's limit.)
@@ -382,6 +383,7 @@ local TITLE_MIN = 80
 local function fitRow(nav, own, prev)
 	local title, steps, count = nav.Title, nav.Steps, nav.Steps.Count
 	local text = count:GetText()
+	if text ~= nil and text == nav.psCountFull then text = nav.psCountShort end
 	if type(text) == "string" and text:find("/", 1, true) then own.countFull = text end
 	local full = own.countFull
 	local navW = nav:GetWidth() or 0
@@ -399,7 +401,7 @@ local function fitRow(nav, own, prev)
 	end
 	local keep = text
 	local fullW = width(full or keep or "")
-	local shortW = full and width(full:match("^%s*(%S+)") or full) or fullW
+	local shortW = full and width(full:match("(%d+/%d+)$") or full:match("^%s*(%S+)") or full) or fullW
 	count:SetText(keep)
 	local mode = 3
 	if full then
@@ -2363,7 +2365,9 @@ local function countColumn(row, goal, info)
 		if text == row.Text:GetText() then text = text:gsub("%s+%d+/%d+%s*$", "", 1) end
 		row.Text:SetText(text)
 	else
-		count = oneCount(goal, info)
+		-- A row whose count Polestar keeps out of its text (r.psCountText: a profession guide's counted rows): this one.
+		count = (not info.skipped and row.psCountText) or oneCount(goal, info)
+		if row.psCountText and row.psCountCol then row.psCountCol:Hide() end
 		if not count then return end
 	end
 	if not own.count then
@@ -2373,11 +2377,10 @@ local function countColumn(row, goal, info)
 	local path, size, flags = row.Text:GetFont()
 	own.count:SetFont(path, size, flags)
 	own.count:SetText(count)
-	if info.current and not info.done and not info.skipped then
-		own.count:SetTextColor(Theme.Accent())
-	else
-		own.count:SetTextColor(Theme.Color(info.done and "textMuted" or "textDim"))
-	end
+	-- textDim while open, success once met (the accent is the one pick's alone, never a count's).
+	local cur, max = count:match("^(%d+)/(%d+)$")
+	local met = not info.skipped and (info.done or (cur and tonumber(cur) >= tonumber(max)))
+	own.count:SetTextColor(Theme.Color(met and "success" or (info.skipped and "textMuted" or "textDim")))
 	-- On the text's first line.
 	local right = 14
 	own.count:ClearAllPoints()
