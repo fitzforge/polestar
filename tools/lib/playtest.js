@@ -1016,7 +1016,10 @@ end
 -- are matched by npc; farm spots (no npc) by the chosen position; a farming
 -- loop by any point of its closed track (the arrow leads along it). A loop goal
 -- with no loop safe at the character's level yet has no place (its farm view
--- says from which level one is): no pick to check.
+-- says from which level one is): no pick to check. A gathering area goal's pick
+-- is the area the arrow leads into (Engine.AreaChoices: its current row; the
+-- waypoint is the way in, at its edge or a landing inside it, not the area's
+-- middle); with none safe yet (safeFrom) there is no pick to check.
 local wrongPick = {}
 local function onTrack(c, x, y)
 	local s = Polestar.Guides.CandidateSpots(c) or {}
@@ -1033,6 +1036,43 @@ local function checkPick(i, g, r)
 	if not r.candidates then return end
 	local tag = w.faction == "Horde" and "H" or "A"
 	local function bad(why) wrongPick[#wrongPick + 1] = ("step %d goal %d (%s): %s"):format(i, g.index, r.t, why) end
+	local E = Polestar.Engine
+	if E.IsAreaGoal and E.IsAreaGoal(r) then
+		local v = E.AreaChoices(i, g.index)
+		if not (v and v.list and v.list[1]) then
+			if v and v.safeFrom then return end
+			return bad("no usable area for " .. w.faction)
+		end
+		-- The waypoint lies in the area or at its edge (within AREA_NEAR map percent of its outline).
+		local function atArea(c)
+			if g.map ~= c.map or type(c.poly) ~= "string" then return false end
+			local pts = {}
+			for x, y in c.poly:gmatch("(-?[%d%.]+),(-?[%d%.]+)") do pts[#pts + 1] = { x = tonumber(x), y = tonumber(y) } end
+			local inside, near = false, false
+			for k = 1, #pts do
+				local a, b = pts[k], pts[k % #pts + 1]
+				if (a.y > g.y) ~= (b.y > g.y) and g.x < (b.x - a.x) * (g.y - a.y) / (b.y - a.y) + a.x then inside = not inside end
+				local dx, dy = b.x - a.x, b.y - a.y
+				local l2 = dx * dx + dy * dy
+				local t = l2 > 0 and math.max(0, math.min(1, ((g.x - a.x) * dx + (g.y - a.y) * dy) / l2)) or 0
+				if (g.x - a.x - t * dx) ^ 2 + (g.y - a.y - t * dy) ^ 2 < 1 then near = true end
+			end
+			return inside or near
+		end
+		for _, e in ipairs(v.list) do
+			if e.current then
+				local c = r.candidates[e.i]
+				if not (c and (c.faction or "AH"):find(tag, 1, true)) then
+					return bad(("leads into %s (%s) for %s"):format(tostring(c and c.area), tostring(c and c.faction), w.faction))
+				end
+				if g.map and not atArea(c) then
+					return bad(("the arrow is at %s %s,%s, not at its area %s (%s)"):format(tostring(g.map), tostring(g.x), tostring(g.y), tostring(c.area), tostring(c.map)))
+				end
+				return
+			end
+		end
+		return bad("no area the arrow leads into")
+	end
 	if not (g.npc or g.map) then
 		if type(g.farm) == "table" and g.farm.safeFrom then return end
 		return bad("no usable candidate for " .. w.faction)
