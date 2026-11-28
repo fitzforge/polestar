@@ -129,7 +129,10 @@ function DB.Scan()
 	return list
 end
 
+-- Only a list someone read is dropped and announced: away from a disenchanting step nothing scans, so the bag, gear,
+-- skill and spell events that come and go all the time never wake the buttons or the window for it.
 local function changed()
+	if not list then return end
 	list = nil
 	ns.Fire("DISENCHANT_BAG_CHANGED")
 end
