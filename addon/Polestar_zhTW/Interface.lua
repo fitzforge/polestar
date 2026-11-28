@@ -563,6 +563,48 @@
 --   A long farm: most of it drops as you level
 --   or the Auction House
 
+-- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
+-- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
+-- and take its key off this list.
+--   Roam %s for beasts (level %d-%d)
+--   Roam %s for beasts (level %d)
+--   Roam %s for beasts
+--   Loot, then skin them
+--   Roam %s for %s
+--   Roam %s for herbs
+--   Find Herbs shows them on your minimap
+--   Roam %s for ore
+--   Find Minerals shows them on your minimap
+--   Kill and skin it
+--   ~%d beasts (level %d-%d)
+--   ~%d beasts (level %d)
+--   ~%d beasts
+--   ~%d herbs
+--   ~%d veins
+--   safe from %d
+--   you're here
+--   under a minute away
+--   Safe %s area from level %d
+--   Safe herb area from level %d
+--   Safe skinning area from level %d
+--   Safe mining area from level %d
+--   %s is picked clean for now
+--   %s is hunted out for now
+--   %s is mined out for now
+--   Try %s next
+--   Best
+--   Roam near %s, %s, for beasts (level %d-%d)
+--   Roam near %s, %s, for beasts (level %d)
+--   Roam near %s, %s, for beasts
+--   Roam near %s, %s, for %s
+--   Roam near %s, %s, for herbs
+--   Roam near %s, %s, for ore
+--   Near %s, %s, is picked clean for now
+--   Near %s, %s, is hunted out for now
+--   Near %s, %s, is mined out for now
+--   Try near %s, %s, next
+--   Near %s, %s
+
 -- Machine-translated, to be reviewed (the profession and reputation guides' window, 26 Nov 2026): translated by an
 -- AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
 -- keep or fix its line below, and take its key off this list.
@@ -572,7 +614,6 @@
 --   %s a turn-in
 --   about %d to go
 --   Learn %s first
---   %s loop on your map
 --   %s more
 --   %s more, about %s at your last search
 --   Buy it at the Auction House
@@ -588,11 +629,10 @@
 --   Make it
 --   Mine it
 --   Not learned yet
---   Pick it
+--   Gather it
 --   Pick one way:
 --   Requires Level %d-%d
 --   Shopping list
---   Skin it
 --   about %d an hour
 --   about %d min for the rest
 --   %s reached
@@ -1005,6 +1045,21 @@ L["No waypoint"] = "沒有路徑點"
 L["Arrived underwater"] = "已抵達水下"
 L["Under water nearby: swim down to it"] = "附近水下：往下游過去"
 L["%d yd below you: swim down"] = "在你下方 %d 碼：往下游"
+L["Roam %s for beasts (level %d-%d)"] = "在%s四處尋找野獸（%d-%d級）"
+L["Roam %s for beasts (level %d)"] = "在%s四處尋找野獸（%d級）"
+L["Roam %s for beasts"] = "在%s四處尋找野獸"
+L["Loot, then skin them"] = "拾取後剝皮"
+L["Roam %s for %s"] = "在%s四處尋找%s"
+L["Roam %s for herbs"] = "在%s四處尋找草藥"
+L["Find Herbs shows them on your minimap"] = "尋找草藥會在小地圖上顯示它們"
+L["Roam %s for ore"] = "在%s四處尋找礦石"
+L["Find Minerals shows them on your minimap"] = "尋找礦物會在小地圖上顯示它們"
+L["Roam near %s, %s, for beasts (level %d-%d)"] = "在%2$s，%1$s附近四處尋找野獸（%3$d-%4$d級）"
+L["Roam near %s, %s, for beasts (level %d)"] = "在%2$s，%1$s附近四處尋找野獸（%3$d級）"
+L["Roam near %s, %s, for beasts"] = "在%2$s，%1$s附近四處尋找野獸"
+L["Roam near %s, %s, for %s"] = "在%2$s，%1$s附近四處尋找%3$s"
+L["Roam near %s, %s, for herbs"] = "在%2$s，%1$s附近四處尋找草藥"
+L["Roam near %s, %s, for ore"] = "在%2$s，%1$s附近四處尋找礦石"
 
 -- Nav/Layers.lua
 L["Spot %d of %d"] = "第 %d/%d 處"
@@ -2086,11 +2141,11 @@ L["Most of it drops as you level %s"] = "大部分會在你升到 %s 級的途�
 L["A long farm: most of it drops as you level"] = "耗時很長：大部分會在升級途中掉落"
 L["or the Auction House"] = "或拍賣場"
 L["or %s"] = "或%s"
+-- L["Safe %s loop from level %d"] = ""
 -- L["%s loop"] = ""
 -- L["Farming loop"] = ""
 -- L["%d min a lap"] = ""
 -- L["about %d laps"] = ""
--- L["Safe %s loop from level %d"] = ""
 
 -- UI/GuideFrame.lua
 L["Location"] = "位置"
@@ -5803,7 +5858,6 @@ L["%d ready"] = "%d 份就緒"
 L["%s a turn-in"] = "每次上繳 %s"
 L["about %d to go"] = "還差約 %d"
 L["Learn %s first"] = "先學習%s"
-L["%s loop on your map"] = "地圖上的%s路線"
 L["%s more"] = "還差 %s"
 L["%s more, about %s at your last search"] = "還差 %s，依你上次搜尋約 %s"
 L["Buy it at the Auction House"] = "在拍賣場購買"
@@ -5819,11 +5873,10 @@ L["Get %d %s"] = "取得 %d 個%s"
 L["Make it"] = "自己製作"
 L["Mine it"] = "採礦獲得"
 L["Not learned yet"] = "尚未學習"
-L["Pick it"] = "採藥獲得"
+L["Gather it"] = "採集獲得"
 L["Pick one way:"] = "選一種方式："
 L["Requires Level %d-%d"] = "需要等級 %d-%d"
 L["Shopping list"] = "採購清單"
-L["Skin it"] = "剝皮獲得"
 L["about %d an hour"] = "每小時約 %d"
 L["about %d min for the rest"] = "剩餘約 %d 分鐘"
 L["%s reached"] = "已達到%s"
@@ -5841,6 +5894,31 @@ L["once"] = "一次"
 L["repeats"] = "可重複"
 L["%d more"] = "還差 %d"
 -- L["%d / %d"] = ""
+L["Kill and skin it"] = "擊殺並剝皮獲得"
+L["~%d beasts (level %d-%d)"] = "約%d隻野獸（%d-%d級）"
+L["~%d beasts (level %d)"] = "約%d隻野獸（%d級）"
+L["~%d beasts"] = "約%d隻野獸"
+L["~%d herbs"] = "約%d株草藥"
+L["~%d veins"] = "約%d處礦脈"
+L["safe from %d"] = "%d級起安全"
+L["you're here"] = "你在這裡"
+L["under a minute away"] = "不到1分鐘路程"
+L["Safe %s area from level %d"] = "%s安全區域：%d級起"
+L["Safe herb area from level %d"] = "草藥安全區域：%d級起"
+L["Safe skinning area from level %d"] = "剝皮安全區域：%d級起"
+L["Safe mining area from level %d"] = "採礦安全區域：%d級起"
+L["%s is picked clean for now"] = "%s的草藥暫時採完了"
+L["%s is hunted out for now"] = "%s的野獸暫時獵完了"
+L["%s is mined out for now"] = "%s的礦脈暫時採完了"
+L["Try %s next"] = "接下來試試%s"
+L["Best"] = "最佳"
+L["Near %s, %s, is picked clean for now"] = "%2$s，%1$s附近的草藥暫時採完了"
+L["Near %s, %s, is hunted out for now"] = "%2$s，%1$s附近的野獸暫時獵完了"
+L["Near %s, %s, is mined out for now"] = "%2$s，%1$s附近的礦脈暫時採完了"
+L["Try near %s, %s, next"] = "接下來試試%2$s，%1$s附近"
+
+-- Core/KindCraft.lua
+L["Near %s, %s"] = "%2$s，%1$s附近"
 
 -- UI/GuideFrameKindCraft.lua
 
@@ -6163,3 +6241,5 @@ L["%d more"] = "還差 %d"
 -- L["A long farm: bought instead"] = "刷取太久：改為購買"
 -- L["Expert"] = "專家"
 -- L["Green"] = "綠色"
+-- L["%s loop on your map"] = "地圖上的%s路線"
+-- L["Skin it"] = "剝皮獲得"
