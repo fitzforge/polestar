@@ -606,6 +606,9 @@ L["%s at %s"] = "%s bei %s"
 L["Buy a rune at %s"] = "Rune kaufen bei %s"
 L["Buy a rune and cast %s to save about %s"] = "Kauf eine Rune und wirke %s, das spart etwa %s"
 L["You are out of Runes of Teleportation and this vendor sells them: buying one and teleporting beats the flight on your route."] = "Du hast keine Runen der Teleportation mehr und dieser Händler verkauft sie: Eine kaufen und teleportieren ist schneller als der Flug auf deiner Route."
+-- L["Buy a rune at %s"] = ""
+-- L["Buy a rune and cast %s to save about %s"] = ""
+-- L["You are out of Runes of Teleportation and this vendor sells them: buying one and teleporting beats the flight on your route."] = ""
 
 -- Core/Guides.lua
 L["Needs Polestar %s or newer."] = "Benötigt Polestar %s oder neuer."
@@ -1207,6 +1210,7 @@ L["The guides window only. Click to pick a size; right-click to reset."] = "Nur 
 L["Quests in"] = "Quests in"
 L["Passes through"] = "Durchquert"
 L["%s: optional class quests"] = "%s: optionale Klassenquests"
+-- L["%s: optional class quests"] = ""
 
 -- UI/Report.lua
 L["skipped"] = "übersprungen"
@@ -1305,6 +1309,10 @@ L["about %d kills"] = "etwa %d Kills"
 L["or %s (%s)"] = "oder %s (%s)"
 L["or %s"] = "oder %s"
 L["Optional: buy at the auction house (/polestar ah)"] = "Optional: im Auktionshaus kaufen (/polestar ah)"
+-- L["%s loop"] = ""
+-- L["Farming loop"] = ""
+-- L["%d min a lap"] = ""
+-- L["about %d laps"] = ""
 
 -- UI/Welcome.lua
 L["level %d %s"] = "Stufe %d, %s"
@@ -2000,6 +2008,7 @@ L["The language Polestar shows."] = "Die Sprache, die Polestar anzeigt."
 L["Say when I've outlevelled a guide"] = "Melden, wenn ich über einen Guide hinaus bin"
 L["A notice in the guide window, once per guide each session, when your level is past the guide's, with a guide that fits your level. Off: no notice; the guide stays as it is."] = "Ein Hinweis im Guide-Fenster, einmal pro Guide und Sitzung, wenn deine Stufe über der des Guides liegt, mit einem Guide, der zu deiner Stufe passt. Aus: kein Hinweis; der Guide bleibt, wie er ist."
 L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one, when buying it and teleporting beats the route."] = "Für einen Magier ohne Rune der Teleportation auch ein Händler in der Nähe, der eine verkauft, wenn Kaufen und Teleportieren schneller ist als die Route."
+-- L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one, when buying it and teleporting beats the route."] = ""
 
 -- UI/Dungeons.lua
 L["Ready to turn in"] = "Bereit zur Abgabe"
@@ -3950,6 +3959,8 @@ L["Finished: no guide of your route hands it in"] = "Erledigt: Kein Guide deiner
 L["Not in any guide of your route"] = "In keinem Guide deiner Route"
 L["Guide me opens a travel order for all finished quests in your log, including those kept for a later guide."] = "„Führe mich“ öffnet eine Reisereihenfolge für alle erledigten Quests in deinem Log, auch die für einen späteren Guide behaltenen."
 L["Every finished quest in your log, including those on your route. Guide me estimates a travel order; quests with unknown locations stay listed for manual hand-in. A grey one gives almost no XP any more."] = "Jede erledigte Quest in deinem Log, auch die auf deiner Route. „Führe mich“ schätzt eine Reisereihenfolge; Quests mit unbekanntem Ort bleiben zur Abgabe von Hand aufgelistet. Eine graue bringt kaum noch EP."
+-- L["Guide me opens a travel order for all finished quests in your log, including those kept for a later guide."] = ""
+-- L["Every finished quest in your log, including those on your route. Guide me estimates a travel order; quests with unknown locations stay listed for manual hand-in. A grey one gives almost no XP any more."] = ""
 
 -- UI/ClassCard.lua
 L["NEW ABILITY"] = "NEUE FÄHIGKEIT"
@@ -4869,6 +4880,8 @@ L["XP line"] = "EP-Zeile"
 L["The line under the steps: XP per hour, time to level and your pace. Boosted Rest keeps its own line."] = "Die Zeile unter den Schritten: EP pro Stunde, Zeit bis zur nächsten Stufe und dein Tempo. Verbesserter Ruhebonus behält seine eigene Zeile."
 L["Quest log notices"] = "Hinweise zum Questlog"
 L["The lines about your quest log: quests that aren't part of your route, on the step and when a guide is complete, and finished quests no guide ahead takes in. Off, the guide window's menu still has Clean up quest log and Hand in finished quests."] = "Die Zeilen zu deinem Questlog: Quests, die nicht zu deiner Route gehören, beim Schritt und wenn ein Guide fertig ist, und erledigte Quests, die kein späterer Guide annimmt. Aus: Das Menü des Guide-Fensters hat weiterhin „Questlog aufräumen“ und „Erledigte Quests abgeben“."
+-- L["Quest log notices"] = ""
+-- L["The lines about your quest log: quests that aren't part of your route, on the step and when a guide is complete, and finished quests no guide ahead takes in. Off, the guide window's menu still has Clean up quest log and Hand in finished quests."] = ""
 
 -- UI/Looks/Toasts.lua
 L["Alert line"] = "Alarmreihe"
@@ -5538,6 +5551,18 @@ L["The hand-in guide could not load. Check that the Polestar_FreeMode addon is i
 -- L["Travel time to this hand-in is unknown. Its location is still shown."] = ""
 -- L["Hand-ins without a known location"] = ""
 -- L["None of these has a known place to hand it in."] = ""
+-- Lookup/Handins.lua
+-- L["No quests in your log are ready to hand in."] = ""
+-- L["Wait until combat ends to load the quest data."] = ""
+-- L["The hand-in guide could not load. Check that the Polestar_Handins addon is installed and enabled."] = ""
+
+-- UI/QuestLinks.lua
+-- L["Start quest guide"] = ""
+-- L["Click to show quest guide actions."] = ""
+
+-- Handins.lua
+-- L["Travel time to this hand-in is unknown. Its location is still shown."] = ""
+-- L["Hand-ins without a known location"] = ""
 -- L["Refining the travel order. Travel times are estimates."] = ""
 -- L["Travel estimates are incomplete. The order uses the estimates available and approximate distances."] = ""
 -- L["Waiting for your quest log."] = ""
