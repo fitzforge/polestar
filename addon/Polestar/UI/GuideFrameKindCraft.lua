@@ -1175,9 +1175,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			-- The step's action, "Disenchant green items until 20  4/20" (KindCraft's `title`), no bar: the skill line
 			-- above says the skill (GF.SkillRowGoal's `text`, as a gathering step's action row). Untitled: the skill goal.
 			local text = m.title or (L["Raise"] .. " " .. tostring(m.skill) .. " " .. format(L["to %d"], m.level))
-			local hg = GF.SkillRowGoal(r, m.goal, C().SpellIcon and C().SpellIcon(DE_SPELL), text)
-			hg.text, hg.subjectKind = text, false
-			GF.PaintGoalRow(r, hg, true)
+			GF.PaintGoalRow(r, GF.SkillRowGoal(r, m.goal, C().SpellIcon and C().SpellIcon(DE_SPELL), text), true)
 			local choices = not compact and #m.ways > 1
 			-- Where the spell is (the title's " · " rest) on its own line, the choice's lead-in under it, so it is not lost with the header.
 			local lead = choices and L["Pick one way:"] or nil
