@@ -5205,7 +5205,12 @@ permission; `addon/Polestar_Nav/CREDITS.md`).
   are straight 2 px strokes over a 4 px outline. Hearthstone, teleport and
   portal legs draw nothing (their pins mark them). Legs after the current one
   are at 40%. Lines are clipped to the map (segments, not points) and to the
-  minimap's disc or square. Every buffer is bounded (4096 strokes; the
+  minimap's disc or square. On OpenMap's stitched world map
+  (`OpenMapAPI.IsStitched`) the world map frame's map is only the zone under
+  the view's centre, so every style is placed with
+  `OpenMapAPI.CanvasFromWorldPos` and clipped from -1 to 2 of that map
+  (what the view shows around it), the frame lifted above
+  `OpenMapAPI.ArtTopLevel()`. Every buffer is bounded (4096 strokes; the
   minimap's 600), so the pools of lines, which the client cannot destroy,
   are too.
 - `RouteLines.lua` builds the draw paths once per `NAV_ROUTE_GEOMETRY` and
@@ -5324,10 +5329,8 @@ permission; `addon/Polestar_Nav/CREDITS.md`).
   or the map's canvas (`Sparkle.Spans`, over the run projected once per
   route, map, canvas size or OpenMap change), at most 4000 places per
   surface, and sets a texture's colour or shows it only when that changes:
-  its cost follows the sparkles shown, not the route's length. With
-  OpenMap's stitched world map on (`OpenMapAPI.IsStitched`), the world map
-  places them with `OpenMapAPI.CanvasFromWorldPos` and lifts the frame above
-  `OpenMapAPI.ArtTopLevel()`.
+  its cost follows the sparkles shown, not the route's length. On OpenMap's
+  stitched world map they are placed as the lines are (above).
 - Chokepoints: a Travel leg ending at one carries `choke = { kind, name }`;
   `Nav/Layers.lua` gives its route stop (`nav.route`) the kind's glyph on a
   scrim disc in the accent (`icon-lift`; `icon-gate` for gates and building

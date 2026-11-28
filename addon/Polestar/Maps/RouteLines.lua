@@ -68,8 +68,9 @@
 -- (Maps/RouteSparkle.lua: where each one sits and how it twinkles), on the
 -- same two frames, each from its own pool of star and halo textures. They
 -- move, so both surfaces redraw them about 30 times a second while they
--- show; with OpenMap's stitched world map on, the world map places them
--- through OpenMapAPI.CanvasFromWorldPos, above OpenMap's art. A draw looks
+-- show. With OpenMap's stitched world map on, the world map places every
+-- style (lines, dots, sparkles) through OpenMapAPI.CanvasFromWorldPos, past
+-- the map under the view's centre and above OpenMap's art. A sparkle draw looks
 -- only along the stretches of the route that reach the minimap's face or the
 -- map's canvas (Sparkle.Spans; the route projected on the map once per
 -- route, map or size), so its cost follows the sparkles shown, not the
@@ -717,22 +718,40 @@ local function openMap()
 	return ok and stitched and O or nil
 end
 
+-- A world point on OpenMap's stitched map (stitched: OpenMap's API, while it
+-- stitches) as fractions of the world map's canvas, or nil; drawn from LO to
+-- HI of them, past the map where the view shows beyond it.
+local stitched
+local STITCHED_LO, STITCHED_HI = -1, 2
+local function stitchedPoint(c, x, y)
+	local ok, u, v = pcall(stitched.CanvasFromWorldPos, c, x, y)
+	if ok and type(u) == "number" and type(v) == "number" then return u, v end
+end
+
+-- The level of a world map frame of the route's (view: its map's view; O:
+-- OpenMap's API while it stitches): under every pin, above OpenMap's art.
+local function pinLevel(view, O)
+	local level = view:Level("PIN_FRAME_LEVEL_QUEST_BLOB")
+	if O and type(O.ArtTopLevel) == "function" then
+		local ok, top = pcall(O.ArtTopLevel)
+		if ok and type(top) == "number" and top + 1 > level then level = top + 1 end
+	end
+	return level
+end
+
 -- What the open map shows as a projector (O: OpenMap's API while it
 -- stitches): project(c, wx, wy) -> canvas fractions u, v or nil; the canvas
 -- units a yard spans near (c, wx, wy); the range of u, v worth drawing in.
 local function projector(O, mapID, c, wx, wy, width, height)
 	if O then
-		local project = function(pc, x, y)
-			local ok, u, v = pcall(O.CanvasFromWorldPos, pc, x, y)
-			if ok and type(u) == "number" and type(v) == "number" then return u, v end
-		end
-		local u1, v1 = project(c, wx, wy)
-		local u2, v2 = project(c, wx + 100, wy)
+		stitched = O
+		local u1, v1 = stitchedPoint(c, wx, wy)
+		local u2, v2 = stitchedPoint(c, wx + 100, wy)
 		if not (u1 and u2) then return nil end
 		local du, dv = (u2 - u1) * width, (v2 - v1) * height
 		local perYard = math.sqrt(du * du + dv * dv) / 100
 		if perYard <= 0 then return nil end
-		return project, perYard, -1, 2
+		return stitchedPoint, perYard, STITCHED_LO, STITCHED_HI
 	end
 	local b = mapID and boundsOf(mapID)
 	if not b then return nil end
@@ -833,12 +852,7 @@ local function drawWorldSparkles(pin)
 		return
 	end
 	pin:SetSize(width, height)
-	local level = view:Level("PIN_FRAME_LEVEL_QUEST_BLOB")
-	local O = P.O
-	if O and type(O.ArtTopLevel) == "function" then
-		local ok, top = pcall(O.ArtTopLevel)
-		if ok and type(top) == "number" and top + 1 > level then level = top + 1 end
-	end
+	local level = pinLevel(view, P.O)
 	if pin:GetFrameLevel() ~= level then pin:SetFrameLevel(level) end
 	local zoom = view.scale and view.scale > 0 and view.scale or 1
 	mapSparkles(pin, runs, runFrom, P, width, height, zoom, (view.alpha or 1) * worldAlpha)
@@ -861,26 +875,43 @@ local function drawWorld(pin)
 		finishSparkles(pin, 0)
 	end
 	local mapID = view.mapID
-	local b = mapID and boundsOf(mapID)
-	if not b then
+	-- On OpenMap's stitched map the world map frame's map is only the zone under
+	-- the view's centre, the zones around it OpenMap's: the route is placed
+	-- through OpenMap and drawn past that map, the whole of it in view (clipped
+	-- to that zone, the rest of a flight showed only once the map under the
+	-- view held it all).
+	local O = view.map == WorldMapFrame and openMap() or nil
+	local b = not O and mapID and boundsOf(mapID)
+	if not (O or b) then
 		worldStrokes.n = 0
 		paint(pin, worldStrokes)
 		return
 	end
 	local width, height = view.width, view.height
 	pin:SetSize(width, height)
+	local level = pinLevel(view, O)
+	if pin:GetFrameLevel() ~= level then pin:SetFrameLevel(level) end
 	local zoom = view.scale
 	local v = mapView
-	v.c, v.left, v.top, v.kx, v.ky = b.c, b.left, b.top, b.kx, b.ky
+	if O then
+		stitched = O
+		v.c, v.project, v.lo, v.hi = nil, stitchedPoint, STITCHED_LO, STITCHED_HI
+	else
+		v.c, v.left, v.top, v.kx, v.ky, v.project = b.c, b.left, b.top, b.kx, b.ky, nil
+	end
 	v.width, v.height, v.small = width, height, isSmall(mapID)
 	pin.opacity = look(v, "world", pin:GetEffectiveScale())
 	-- Polestar's pins keep their size on screen while the canvas zooms under them.
 	local vm, n = v.marks, 0
 	for i = 1, markCount * 4, 4 do
-		if marks[i] == b.c then
-			vm[n * 3 + 1] = (marks[i + 2] - b.left) * b.kx
-			vm[n * 3 + 2] = (marks[i + 1] - b.top) * b.ky
-			vm[n * 3 + 3] = marks[i + 3] / zoom
+		local fx, fy
+		if O then
+			fx, fy = stitchedPoint(marks[i], marks[i + 1], marks[i + 2])
+		elseif marks[i] == b.c then
+			fx, fy = (marks[i + 2] - b.left) * b.kx, (marks[i + 1] - b.top) * b.ky
+		end
+		if fx then
+			vm[n * 3 + 1], vm[n * 3 + 2], vm[n * 3 + 3] = fx, fy, marks[i + 3] / zoom
 			n = n + 1
 		end
 	end

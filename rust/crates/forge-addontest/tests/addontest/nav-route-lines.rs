@@ -744,6 +744,64 @@ fn a_map_canvas_another_addon_adds_draws_the_route_lines_as_the_world_map_does()
 	assert_eq!(out["errors"], 0, "no listener error: {out}");
 }
 
+// A walk to a flight master, the flight and the walk after it, planned, then the map opened: the first draw holds
+// every leg, on the game's map and on OpenMap's stitched map. OpenMap's world map frame shows only the zone under
+// its view's centre (here 9002, the east half of Testshire, as Durotar under Orgrimmar's flight master) while its
+// view shows the zones around it: the lines were clipped to that zone, so only the last walk and the end of the
+// flight drew until the view settled on a map holding the whole route.
+fn first_draw(open: &str) -> Value {
+	painted(&format!(
+		r#"
+		_G.OpenMapAPI = {{
+			IsStitched = function() return stub.stitched end,
+			-- The host map's fractions, past 0..1 where the view shows beyond it (OpenMap's CanvasFromWorldPos).
+			CanvasFromWorldPos = function(c, wx, wy)
+				local b = nav.maps[stub.worldMapID]
+				if c ~= b.c then return nil end
+				return (wy - b.left) / (b.right - b.left), (wx - b.top) / (b.bottom - b.top)
+			end,
+			ArtTopLevel = function() return 700 end,
+		}}
+		nav.maps[9002] = {{ c = 0, top = 1000, bottom = -1000, left = 0, right = -1000, name = "East Testshire" }}
+		nav.useTravelWorld()
+		local flags = Polestar.CharState().flags
+		flags.taxi = {{ [1] = true, [2] = true }}
+		-- What the flight master flies: a bow north of the straight line.
+		Polestar.FlightTracks[1] = {{ [2] = {{ 0, 790, 0, 780, 200, 400, 300, 0, 200, -400, 0, -790, 0, -800 }} }}
+		nav.place(0, 600)
+		target(-200, -850)
+		stub.advance(0.3)
+		{open}
+		local legs, ci = N.GetRoute()
+		local kinds = {{}}
+		for i = ci or 1, legs and #legs or 0 do kinds[#kinds + 1] = legs[i].kind end
+		-- First draw: each leg's strokes, by kind and by side of the host map's west edge (canvas x 0 on 9002).
+		local s, mid = R.GetStrokes("world"), stub.worldMapID == 9002 and 0 or 500
+		local r = {{ kinds = kinds, n = s.n, painted = shown(worldPin()), westWalk = 0, eastWalk = 0, flightWest = 0, flightEast = 0 }}
+		for i = 1, s.n do
+			local x = (s.x1[i] + s.x2[i]) / 2
+			if s.dot[i] then
+				if x < mid then r.westWalk = r.westWalk + 1 else r.eastWalk = r.eastWalk + 1 end
+			elseif x < mid then r.flightWest = r.flightWest + 1 else r.flightEast = r.flightEast + 1 end
+		end
+		emit(r)"#
+	))
+}
+
+fn assert_every_leg(out: &Value, surface: &str) {
+	assert_eq!(out["kinds"], json!(["walk", "fly", "walk"]), "{surface}: the route");
+	assert!(f(&out["westWalk"]) > 0.0, "{surface}: the walk to the flight master: {out}");
+	assert!(f(&out["flightWest"]) > 0.0 && f(&out["flightEast"]) > 0.0, "{surface}: the whole flight: {out}");
+	assert!(f(&out["eastWalk"]) > 0.0, "{surface}: the walk from the flight master: {out}");
+	assert_eq!(out["painted"], out["n"], "{surface}: every stroke painted on the first draw: {out}");
+}
+
+#[test]
+fn the_map_opened_right_after_a_walk_flight_walk_is_planned_draws_every_leg_on_its_first_draw() {
+	assert_every_leg(&first_draw("nav.showWorldMap(9000)"), "the game's map");
+	assert_every_leg(&first_draw("stub.stitched = true\nnav.showWorldMap(9002)"), "OpenMap's stitched map");
+}
+
 #[test]
 fn review_p3_9_the_world_map_walk_starts_at_the_player_with_the_minimap_line_off() {
 	let out = painted(
