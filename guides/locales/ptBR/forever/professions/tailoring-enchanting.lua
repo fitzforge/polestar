@@ -57,10 +57,14 @@ return {
 	-- {skill:333} Enchanting
 	["It takes {skill:333} to about 2. A tool: it stays in your bags, and every enchant needs it."] = "",
 
-	-- Step 11: Disenchant your green items until 20 · Disenchant: Professions tab (K by default)
-	["Disenchant your green items until 20 · Disenchant: Professions tab (K by default)"] = "",
+	-- Step 11: Disenchant green items until 20 · Disenchant: Professions tab (K by default)
+	["Disenchant green items until 20 · Disenchant: Professions tab (K by default)"] = "",
 	["Nearly every item gives a point below 20."] = "",
-	["No green items left to break"] = "",
+	["from quests and mobs"] = "",
+	["Disenchant greens you have"] = "",
+	["Cheap low-level greens are usually worth it for the dust too."] = "",
+	["Buy cheap greens at the Auction House (level 5-15)"] = "",
+	["Skip: the bracer enchants next get you to 20"] = "",
 
 	-- Step 12: Craft 18 Enchant Bracer - Inferior Stamina until 20
 	-- {spell:7418} Enchant Bracer - Inferior Stamina

@@ -18,7 +18,6 @@ return {
 	-- {area:2255} Everlook · {npc:11754} Meggi Peppinrocker
 	["The flight lands in {area:2255}: {npc:11754} and Umi stand around the town before you ride west."] = "飞抵{area:2255}。{npc:11754}和乌米都在镇上，之后再往西骑。",
 	-- {npc:11754} Meggi Peppinrocker · {npc:9298} Donova Snowden · {area:2255} Everlook
-	-- was: ["{npc:11754} walks around {area:2255}: look inside the circle on the map"] = "{npc:11754}在{area:2255}巡逻，请在地图标示的圆圈内寻找"
 	["{npc:11754}, for {npc:9298}: walks around {area:2255}, look inside the circle on the map"] = "{npc:11754}（{npc:9298}的任务）在{area:2255}四处走动，请在地图圈出的范围内寻找。",
 	-- {npc:10305} Umi Rumplesnicker
 	-- plural, as words: Rogue Ice Thistles = {npc:7457} Rogue Ice Thistle
@@ -444,7 +443,6 @@ return {
 	-- {npc:10301} Jaron Stoneshaper
 	["{npc:10301}'s camp"] = "{npc:10301}的营地",
 	-- {area:2255} Everlook · {npc:10301} Jaron Stoneshaper · {area:2245} Mazthoril
-	-- was: ["Ride south-east down the valley to {npc:10301}'s damaged crate in the snow at {area:2245}, with his wrecked wagon just east of it."] = "向东南沿山谷而下，到{area:2245}雪地里{npc:10301}的破损箱子处，他被毁的马车就在东边。"
 	["Ride south-east from {area:2255} down the valley to {npc:10301}'s damaged crate in the snow at {area:2245}, with his wrecked wagon just east of it."] = "从{area:2255}骑马沿山谷向东南下行，去找{npc:10301}留在{area:2245}雪地里的「破损的箱子」。他被毁的马车就在箱子东边。",
 
 	-- Step 88: Sindrayl

@@ -162,10 +162,11 @@ step Craft 1 Runed Copper Rod
 
 section Enchanting 2-20
 
-step Disenchant your green items until 20 · Disenchant: Professions tab (K by default)
+step Disenchant green items until 20 · Disenchant: Professions tab (K by default)
   tip Nearly every item gives a point below 20.
-  skill Enchanting 20 either
-  task "No green items left to break" either
+  skill Enchanting 20 "Disenchant greens you have" either -- from quests and mobs
+  task "Buy cheap greens at the Auction House (level 5-15)" either -- Cheap low-level greens are usually worth it for the dust too.
+  task "Skip: the bracer enchants next get you to 20" either
 
 step Craft 18 Enchant Bracer - Inferior Stamina until 20
   tip Only if disenchanting didn't get you to 20. Any bracer you wear or carry takes them all, one over the last.
