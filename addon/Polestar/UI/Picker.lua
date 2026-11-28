@@ -1078,7 +1078,7 @@ end
 -- A guide row's right-click (one with no tab card's menu): mark it finished
 -- (the player moved on before its end) or not finished
 -- (Engine.SetGuideFinished). Open in a tab, its steps say: the row is off.
-local function guideMenu(row)
+function P.guideMenu(row)
 	local E, g = ns.Engine, row.psGuide
 	if not (E and E.SetGuideFinished and g) then return end
 	local done = guideState(g.id) == "done"
@@ -1094,7 +1094,7 @@ end
 
 local function rowClick(self, button)
 	if button == "RightButton" then
-		if self.psIndex then cardMenu(self) elseif self.psGuide then guideMenu(self) end
+		if self.psIndex then cardMenu(self) elseif self.psGuide then P.guideMenu(self) end
 		return
 	end
 	if self.psGuide then P.Select(self.psGuide.id) end
