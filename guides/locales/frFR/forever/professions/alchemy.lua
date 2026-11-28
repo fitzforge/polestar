@@ -83,7 +83,7 @@ return {
 	["Get 56 {item:2449}"] = "",
 
 	-- Step 17: Learn Elixir of Minor Fortitude
-	["Taught at 55; done at once if you learned it then."] = "",
+	["Taught at 55, before this part of the guide."] = "",
 
 	-- Step 18: Craft 28 Elixirs of Minor Fortitude until 90
 	["Craft 28 Elixirs of Minor Fortitude until 90"] = "",
@@ -195,11 +195,11 @@ return {
 	-- {item:6057} Recipe: Nature Protection Potion · {npc:5594} Alchemist Pestlezugg · {npc:2848} Glyx Brewright · {npc:8158} Bronk
 	["Buy {item:6057} · {npc:5594}, {npc:2848} or {npc:8158}"] = "",
 
-	-- Step 43: Learn Nature Protection Potion
-	-- {spell:7259} Nature Protection Potion
-	["Learn {spell:7259}"] = "",
-	-- was: ["from the recipe in your bags"] = "avec la recette dans vos sacs"
-	["From the recipe in your bags."] = "",
+	-- Step 43: Use Recipe: Nature Protection Potion
+	-- {item:6057} Recipe: Nature Protection Potion
+	["Use {item:6057}"] = "",
+	-- {item:6052} Nature Protection Potion
+	["It teaches {item:6052}."] = "",
 
 	-- Step 44: Craft 36 Nature Protection Potions until 225
 	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion
@@ -231,8 +231,8 @@ return {
 	["Train Artisan {skill:171}"] = "",
 	["Needs level 35."] = "",
 
-	-- Step 50: Learn Nature Protection Potion
-	["Taught at 195; done at once if you learned it then."] = "",
+	-- Step 50: Use Recipe: Nature Protection Potion
+	["Taught at 195, before this part of the guide."] = "",
 
 	-- Step 51: Craft 26 Nature Protection Potions until 235
 	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion
@@ -280,7 +280,7 @@ return {
 	["Get 10 {item:8839}"] = "",
 
 	-- Step 61: Learn Elixir of Greater Intellect
-	["Taught at 235; done at once if you learned it then."] = "",
+	["Taught at 235, before this part of the guide."] = "",
 
 	-- Step 62: Craft 10 Elixirs of Greater Intellect until 265
 	["Craft 10 Elixirs of Greater Intellect until 265"] = "",
@@ -300,9 +300,11 @@ return {
 	-- {item:13478} Recipe: Elixir of Superior Defense · {npc:3348} Kor'geld
 	["Buy {item:13478} · {npc:3348}"] = "",
 
-	-- Step 66: Learn Elixir of Greater Defense
-	-- {spell:17554} Elixir of Greater Defense
-	["Learn {spell:17554}"] = "",
+	-- Step 66: Use Recipe: Elixir of Superior Defense
+	-- {item:13478} Recipe: Elixir of Superior Defense
+	["Use {item:13478}"] = "",
+	-- {item:13445} Elixir of Greater Defense
+	["It teaches {item:13445}."] = "",
 
 	-- Step 67: Craft 44 Elixirs of Greater Defense until 300
 	["Craft 44 Elixirs of Greater Defense until 300"] = "",

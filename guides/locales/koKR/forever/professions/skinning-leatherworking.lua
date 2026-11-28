@@ -140,7 +140,7 @@ return {
 	["For 95-105: taught here now, so no second trip."] = "",
 
 	-- Step 26: Learn Embossed Leather Gloves
-	["Taught at 40; done at once if you learned it then."] = "",
+	["Taught at 40, before this part of the guide."] = "",
 
 	-- Step 27: Craft 10 Embossed Leather Gloves until 70
 	-- {spell:3756} Embossed Leather Gloves
@@ -187,7 +187,7 @@ return {
 	["For 22 Fine Leather Belts."] = "",
 
 	-- Step 35: Learn Fine Leather Belt
-	["Taught at 60; done at once if you learned it then."] = "",
+	["Taught at 60, before this part of the guide."] = "",
 
 	-- Step 36: Train Expert Skinning
 	-- {skill:393} Skinning
@@ -240,7 +240,7 @@ return {
 	["For 25 Cured Heavy Hides."] = "",
 
 	-- Step 46: Learn Cured Heavy Hide
-	["Taught at 125; done at once if you learned it then."] = "",
+	["Taught at 125, before this part of the guide."] = "",
 
 	-- Step 47: Craft 25 Cured Heavy Hides until 143
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
@@ -344,7 +344,7 @@ return {
 	["Get 10 {item:7071}"] = "",
 
 	-- Step 67: Learn Barbaric Harness
-	["Taught at 165; done at once if you learned it then."] = "",
+	["Taught at 165, before this part of the guide."] = "",
 
 	-- Step 68: Craft 10 Barbaric Harness until 185
 	-- {item:5739} Barbaric Harness
@@ -427,10 +427,11 @@ return {
 	-- {item:15725} Pattern: Wicked Leather Gauntlets · {npc:12943} Werg Thickblade
 	["Buy {item:15725} · {npc:12943}"] = "",
 
-	-- Step 84: Learn Wicked Leather Gauntlets
-	-- {spell:19049} Wicked Leather Gauntlets
-	["Learn {spell:19049}"] = "",
-	["From the pattern in your bags."] = "",
+	-- Step 84: Use Pattern: Wicked Leather Gauntlets
+	-- {item:15725} Pattern: Wicked Leather Gauntlets
+	["Use {item:15725}"] = "",
+	-- {item:15083} Wicked Leather Gauntlets
+	["It teaches {item:15083}."] = "",
 
 	-- Step 85: Craft 36 Wicked Leather Gauntlets until 265
 	-- {item:15083} Wicked Leather Gauntlets
@@ -453,9 +454,11 @@ return {
 	-- {area:2268} Light's Hope Chapel
 	["At {area:2268}. It binds when picked up."] = "",
 
-	-- Step 89: Learn Runic Leather Headband
-	-- {spell:19082} Runic Leather Headband
-	["Learn {spell:19082}"] = "",
+	-- Step 89: Use Pattern: Runic Leather Headband
+	-- {item:15756} Pattern: Runic Leather Headband
+	["Use {item:15756}"] = "",
+	-- {item:15094} Runic Leather Headband
+	["It teaches {item:15094}."] = "",
 
 	-- Step 90: Craft 49 Runic Leather Headbands until 300
 	-- plural, as words: Runic Leather Headbands = {item:15094} Runic Leather Headband

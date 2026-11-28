@@ -25,10 +25,11 @@ return {
 	-- {item:6325} Recipe: Brilliant Smallfish · {npc:3029} Sewa Mistrunner · {npc:4574} Lizbeth Cromwell · {npc:5940} Harn Longcast · {npc:3550} Martine Tramblay
 	["Buy {item:6325} · {npc:3029}, {npc:4574}, {npc:5940} or {npc:3550}"] = "",
 
-	-- Step 5: Learn Brilliant Smallfish
-	-- {spell:7751} Brilliant Smallfish
-	["Learn {spell:7751}"] = "",
-	["From the recipe in your bags."] = "",
+	-- Step 5: Use Recipe: Brilliant Smallfish
+	-- {item:6325} Recipe: Brilliant Smallfish
+	["Use {item:6325}"] = "",
+	-- {item:6290} Brilliant Smallfish
+	["It teaches {item:6290}."] = "",
 
 	-- Step 6: Go to a cooking fire
 	["Go to a cooking fire"] = "",
@@ -58,9 +59,11 @@ return {
 	-- {item:6328} Recipe: Longjaw Mud Snapper · {npc:3027} Naal Mistrunner · {npc:4574} Lizbeth Cromwell · {npc:5940} Harn Longcast · {npc:5748} Killian Sanatha · {npc:257006} Nyalah Brightfire
 	["Buy {item:6328} · {npc:3027}, {npc:4574}, {npc:5940}, {npc:5748} or {npc:257006}"] = "",
 
-	-- Step 12: Learn Longjaw Mud Snapper
-	-- {spell:7753} Longjaw Mud Snapper
-	["Learn {spell:7753}"] = "",
+	-- Step 12: Use Recipe: Longjaw Mud Snapper
+	-- {item:6328} Recipe: Longjaw Mud Snapper
+	["Use {item:6328}"] = "",
+	-- {item:4592} Longjaw Mud Snapper
+	["It teaches {item:4592}."] = "",
 
 	-- Step 14: Craft 55 Longjaw Mud Snapper until 100
 	-- {item:4592} Longjaw Mud Snapper
@@ -80,9 +83,11 @@ return {
 	-- {item:6330} Recipe: Bristle Whisker Catfish · {npc:3027} Naal Mistrunner · {npc:4553} Ronald Burch · {npc:2397} Derak Nightfall · {npc:3029} Sewa Mistrunner · {npc:3497} Kilxx · {npc:260487} Gritta Chumwater
 	["Buy {item:6330} · {npc:3027}, {npc:4553}, {npc:2397}, {npc:3029}, {npc:3497} or {npc:260487}"] = "",
 
-	-- Step 18: Learn Bristle Whisker Catfish
-	-- {spell:7755} Bristle Whisker Catfish
-	["Learn {spell:7755}"] = "",
+	-- Step 18: Use Recipe: Bristle Whisker Catfish
+	-- {item:6330} Recipe: Bristle Whisker Catfish
+	["Use {item:6330}"] = "",
+	-- {item:4593} Bristle Whisker Catfish
+	["It teaches {item:4593}."] = "",
 
 	-- Step 20: Craft 53 Bristle Whisker Catfish until 150
 	-- {item:4593} Bristle Whisker Catfish
@@ -140,9 +145,11 @@ return {
 	-- {item:12228} Recipe: Roast Raptor · {npc:2821} Keena · {npc:4879} Ogg'marr · {npc:1148} Nerrist · {npc:12245} Vendor-Tron 1000
 	["Buy {item:12228} · {npc:2821}, {npc:4879}, {npc:1148} or {npc:12245}"] = "",
 
-	-- Step 32: Learn Roast Raptor
-	-- {spell:15855} Roast Raptor
-	["Learn {spell:15855}"] = "",
+	-- Step 32: Use Recipe: Roast Raptor
+	-- {item:12228} Recipe: Roast Raptor
+	["Use {item:12228}"] = "",
+	-- {item:12210} Roast Raptor
+	["It teaches {item:12210}."] = "",
 
 	-- Step 34: Craft 55 Roast Raptors until 225
 	-- plural, as words: Roast Raptors = {item:12210} Roast Raptor
@@ -209,9 +216,11 @@ return {
 	-- {item:13939} Recipe: Spotted Yellowtail · {npc:8137} Gikkix
 	["Buy {item:13939} · {npc:8137}"] = "",
 
-	-- Step 48: Learn Spotted Yellowtail
-	-- {spell:18238} Spotted Yellowtail
-	["Learn {spell:18238}"] = "",
+	-- Step 48: Use Recipe: Spotted Yellowtail
+	-- {item:13939} Recipe: Spotted Yellowtail
+	["Use {item:13939}"] = "",
+	-- {item:6887} Spotted Yellowtail
+	["It teaches {item:6887}."] = "",
 
 	-- Step 50: Craft 72 Spotted Yellowtail until 285
 	-- {item:6887} Spotted Yellowtail
@@ -226,9 +235,11 @@ return {
 	-- {item:13945} Recipe: Nightfin Soup · {npc:8137} Gikkix
 	["Buy {item:13945} · {npc:8137}"] = "",
 
-	-- Step 53: Learn Nightfin Soup
-	-- {spell:18243} Nightfin Soup
-	["Learn {spell:18243}"] = "",
+	-- Step 53: Use Recipe: Nightfin Soup
+	-- {item:13945} Recipe: Nightfin Soup
+	["Use {item:13945}"] = "",
+	-- {item:13931} Nightfin Soup
+	["It teaches {item:13931}."] = "",
 
 	-- Step 55: Craft 18 Nightfin Soups until 300
 	-- plural, as words: Nightfin Soups = {item:13931} Nightfin Soup

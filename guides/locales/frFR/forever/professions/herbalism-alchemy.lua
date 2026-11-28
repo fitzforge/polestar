@@ -117,7 +117,7 @@ return {
 	["Pick 56 {item:2449}"] = "",
 
 	-- Step 23: Learn Elixir of Minor Fortitude
-	["Taught at 55; done at once if you learned it then."] = "",
+	["Taught at 55, before this part of the guide."] = "",
 
 	-- Step 24: Craft 28 Elixirs of Minor Fortitude until 90
 	["Craft 28 Elixirs of Minor Fortitude until 90"] = "",
@@ -269,10 +269,11 @@ return {
 	-- {item:6057} Recipe: Nature Protection Potion · {npc:5594} Alchemist Pestlezugg · {npc:2848} Glyx Brewright · {npc:8158} Bronk
 	["Buy {item:6057} · {npc:5594}, {npc:2848} or {npc:8158}"] = "",
 
-	-- Step 56: Learn Nature Protection Potion
-	-- {spell:7259} Nature Protection Potion
-	["Learn {spell:7259}"] = "",
-	["From the recipe in your bags."] = "",
+	-- Step 56: Use Recipe: Nature Protection Potion
+	-- {item:6057} Recipe: Nature Protection Potion
+	["Use {item:6057}"] = "",
+	-- {item:6052} Nature Protection Potion
+	["It teaches {item:6052}."] = "",
 
 	-- Step 57: Craft 36 Nature Protection Potions until 225
 	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion
@@ -314,8 +315,8 @@ return {
 	-- {skill:182} Herbalism
 	["Train Artisan {skill:182}"] = "",
 
-	-- Step 65: Learn Nature Protection Potion
-	["Taught at 195; done at once if you learned it then."] = "",
+	-- Step 65: Use Recipe: Nature Protection Potion
+	["Taught at 195, before this part of the guide."] = "",
 
 	-- Step 66: Craft 26 Nature Protection Potions until 235
 	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion
@@ -389,7 +390,7 @@ return {
 	["Pick 10 {item:8839}"] = "",
 
 	-- Step 80: Learn Elixir of Greater Intellect
-	["Taught at 235; done at once if you learned it then."] = "",
+	["Taught at 235, before this part of the guide."] = "",
 
 	-- Step 81: Craft 10 Elixirs of Greater Intellect until 265
 	["Craft 10 Elixirs of Greater Intellect until 265"] = "",
@@ -409,9 +410,11 @@ return {
 	-- {item:13478} Recipe: Elixir of Superior Defense · {npc:3348} Kor'geld
 	["Buy {item:13478} · {npc:3348}"] = "",
 
-	-- Step 85: Learn Elixir of Greater Defense
-	-- {spell:17554} Elixir of Greater Defense
-	["Learn {spell:17554}"] = "",
+	-- Step 85: Use Recipe: Elixir of Superior Defense
+	-- {item:13478} Recipe: Elixir of Superior Defense
+	["Use {item:13478}"] = "",
+	-- {item:13445} Elixir of Greater Defense
+	["It teaches {item:13445}."] = "",
 
 	-- Step 86: Pick until Herbalism 300
 	-- {skill:182} Herbalism

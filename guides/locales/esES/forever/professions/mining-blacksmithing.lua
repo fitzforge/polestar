@@ -186,7 +186,7 @@ return {
 	["For 10 {spell:2672}."] = "",
 
 	-- Step 38: Learn Patterned Bronze Bracers
-	["Taught at 95; done at once if you learned it then."] = "",
+	["Taught at 95, before this part of the guide."] = "",
 
 	-- Step 40: Craft 10 Patterned Bronze Bracers until 125
 	-- {spell:2672} Patterned Bronze Bracers
@@ -285,7 +285,7 @@ return {
 	["For 15 {item:6040}."] = "",
 
 	-- Step 61: Learn Golden Scale Bracers
-	["Taught at 175; done at once if you learned it then."] = "",
+	["Taught at 175, before this part of the guide."] = "",
 
 	-- Step 63: Craft 15 Golden Scale Bracers until 195
 	-- {item:6040} Golden Scale Bracers
@@ -329,10 +329,11 @@ return {
 	["Saves about 130 Thorium and 150 Mithril Bars."] = "",
 	["None listed, or too dear"] = "",
 
-	-- Step 72: Learn Mithril Spurs
-	-- {spell:9964} Mithril Spurs
-	["Learn {spell:9964}"] = "",
-	["From the plans in your bags."] = "",
+	-- Step 72: Use Plans: Mithril Spurs
+	-- {item:7989} Plans: Mithril Spurs
+	["Use {item:7989}"] = "",
+	-- {item:7969} Mithril Spurs
+	["It teaches {item:7969}."] = "",
 
 	-- Step 73: Mine 148 Solid Stone
 	-- {item:7912} Solid Stone
@@ -388,8 +389,8 @@ return {
 	-- plural, as words: Solid Grinding Stones = {item:7966} Solid Grinding Stone
 	["Craft 84 Solid Grinding Stones"] = "",
 
-	-- Step 86: Learn Mithril Spurs
-	["Taught at 210; done at once if you learned it then."] = "",
+	-- Step 86: Use Plans: Mithril Spurs
+	["Taught at 210, before this part of the guide."] = "",
 
 	-- Step 88: Craft 28 Mithril Spurs until 245
 	-- {item:7969} Mithril Spurs
@@ -506,9 +507,11 @@ return {
 	-- {quest:7655} Imperial Plate Bracer
 	["Hand in {quest:7655}"] = "",
 
-	-- Step 118: Learn Imperial Plate Belt
-	-- {spell:16647} Imperial Plate Belt
-	["Learn {spell:16647}"] = "",
+	-- Step 118: Use Plans: Imperial Plate Belt
+	-- {item:12688} Plans: Imperial Plate Belt
+	["Use {item:12688}"] = "",
+	-- {quest:7653} Imperial Plate Belt
+	["It teaches {quest:7653}."] = "",
 
 	-- Step 120: Craft 5 Imperial Plate Belts until 245
 	-- plural, as words: Imperial Plate Belts = {item:12424} Imperial Plate Belt
@@ -526,9 +529,11 @@ return {
 	-- {item:12425} Imperial Plate Bracers
 	["For 27 {item:12425} and the plans."] = "",
 
-	-- Step 129: Learn Imperial Plate Bracers
-	-- {spell:16649} Imperial Plate Bracers
-	["Learn {spell:16649}"] = "",
+	-- Step 129: Use Plans: Imperial Plate Bracers
+	-- {item:12690} Plans: Imperial Plate Bracers
+	["Use {item:12690}"] = "",
+	-- {item:12425} Imperial Plate Bracers
+	["It teaches {item:12425}."] = "",
 
 	-- Step 131: Craft 27 Imperial Plate Bracers until 270
 	-- {item:12425} Imperial Plate Bracers
@@ -549,9 +554,11 @@ return {
 	["Buy {item:12704} at the Auction House"] = "",
 	["Next cheapest; the plans are learned at 275."] = "",
 
-	-- Step 135: Learn Radiant Boots
-	-- {spell:16656} Radiant Boots
-	["Learn {spell:16656}"] = "",
+	-- Step 135: Use Plans: Radiant Boots
+	-- {item:12697} Plans: Radiant Boots
+	["Use {item:12697}"] = "",
+	-- {item:12419} Radiant Boots
+	["It teaches {item:12419}."] = "",
 
 	-- Step 136: Get 88 Heart of Fire
 	-- {item:7077} Heart of Fire
@@ -578,16 +585,18 @@ return {
 	-- {item:12359} Thorium Bar
 	["Mine and smelt 200 {item:12359}"] = "",
 
-	-- Step 142: Learn Radiant Leggings
-	-- {spell:16725} Radiant Leggings
-	["Learn {spell:16725}"] = "",
+	-- Step 142: Use Plans: Radiant Leggings
+	-- {item:12713} Plans: Radiant Leggings
+	["Use {item:12713}"] = "",
+	-- {item:12420} Radiant Leggings
+	["It teaches {item:12420}."] = "",
 
 	-- Step 144: Craft 10 Radiant Leggings until 300
 	-- {item:12420} Radiant Leggings
 	["Craft 10 {item:12420} until 300"] = "",
 
-	-- Step 147: Learn Radiant Boots
-	["Taught at 270; done at once if you learned it then."] = "",
+	-- Step 147: Use Plans: Radiant Boots
+	["Taught at 270, before this part of the guide."] = "",
 
 	-- Step 150: Get 20 Star Ruby
 	-- {item:7910} Star Ruby
@@ -605,9 +614,11 @@ return {
 	-- {quest:7658} Imperial Plate Leggings
 	["Hand in {quest:7658}"] = "",
 
-	-- Step 153: Learn Imperial Plate Leggings
-	-- {spell:16730} Imperial Plate Leggings
-	["Learn {spell:16730}"] = "",
+	-- Step 153: Use Plans: Imperial Plate Leggings
+	-- {item:12715} Plans: Imperial Plate Leggings
+	["Use {item:12715}"] = "",
+	-- {quest:7658} Imperial Plate Leggings
+	["It teaches {quest:7658}."] = "",
 
 	-- Step 155: Craft 10 Imperial Plate Leggings until 300
 	-- {item:12429} Imperial Plate Leggings
@@ -623,8 +634,8 @@ return {
 	-- {item:12359} Thorium Bar
 	["Mine and smelt 220 {item:12359}"] = "",
 
-	-- Step 158: Learn Imperial Plate Bracers
-	["Taught at 245; done at once if you learned it then."] = "",
+	-- Step 158: Use Plans: Imperial Plate Bracers
+	["Taught at 245, before this part of the guide."] = "",
 
 	-- Step 160: Craft 11 Imperial Plate Bracers until 275
 	-- {item:12425} Imperial Plate Bracers
@@ -641,9 +652,11 @@ return {
 	-- {item:12359} Thorium Bar
 	["Mine and smelt 702 {item:12359}"] = "",
 
-	-- Step 163: Learn Thorium Leggings
-	-- {spell:16662} Thorium Leggings
-	["Learn {spell:16662}"] = "",
+	-- Step 163: Use Plans: Thorium Leggings
+	-- {item:12704} Plans: Thorium Leggings
+	["Use {item:12704}"] = "",
+	-- {item:12414} Thorium Leggings
+	["It teaches {item:12414}."] = "",
 
 	-- Step 165: Craft 27 Thorium Leggings until 300
 	-- {item:12414} Thorium Leggings
@@ -665,9 +678,11 @@ return {
 	-- {quest:7654} Imperial Plate Boots
 	["Hand in {quest:7654}"] = "",
 
-	-- Step 170: Learn Imperial Plate Boots
-	-- {spell:16657} Imperial Plate Boots
-	["Learn {spell:16657}"] = "",
+	-- Step 170: Use Plans: Imperial Plate Boots
+	-- {item:12700} Plans: Imperial Plate Boots
+	["Use {item:12700}"] = "",
+	-- {quest:7654} Imperial Plate Boots
+	["It teaches {quest:7654}."] = "",
 
 	-- Step 172: Craft 20 Imperial Plate Boots until 290
 	-- {item:12426} Imperial Plate Boots

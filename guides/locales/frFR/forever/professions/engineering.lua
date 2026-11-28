@@ -114,7 +114,7 @@ return {
 	["For 17 Coarse Dynamites."] = "",
 
 	-- Step 24: Learn Coarse Dynamite
-	["Taught at 75; done at once if you learned it then."] = "",
+	["Taught at 75, before this part of the guide."] = "",
 
 	-- Step 25: Craft 17 Coarse Dynamites until 100
 	-- plural, as words: Coarse Dynamites = {spell:3931} Coarse Dynamite
@@ -199,7 +199,7 @@ return {
 	["For 15 Whirring Bronze Gizmos. No {skill:186}? The bars, not the ore."] = "",
 
 	-- Step 41: Learn Heavy Blasting Powder
-	["Taught at 125; done at once if you learned it then."] = "",
+	["Taught at 125, before this part of the guide."] = "",
 
 	-- Step 42: Craft 40 Heavy Blasting Powder
 	-- {spell:3945} Heavy Blasting Powder
@@ -248,7 +248,7 @@ return {
 	["For 15 Explosive Sheeps."] = "",
 
 	-- Step 54: Learn Explosive Sheep
-	["Taught at 150; done at once if you learned it then."] = "",
+	["Taught at 150, before this part of the guide."] = "",
 
 	-- Step 56: Craft 15 Explosive Sheeps until 175
 	-- plural, as words: Explosive Sheeps = {spell:3955} Explosive Sheep
@@ -293,7 +293,7 @@ return {
 	["For 1 {item:10498}. No {skill:186}? The bars, not the ore."] = "",
 
 	-- Step 64: Learn Gyromatic Micro-Adjustor
-	["Taught at 175; done at once if you learned it then."] = "",
+	["Taught at 175, before this part of the guide."] = "",
 
 	-- Step 66: Craft 1 Gyromatic Micro-Adjustor until 194
 	-- {item:10498} Gyromatic Micro-Adjustor
@@ -425,10 +425,11 @@ return {
 	-- {item:16042} Schematic: Thorium Widget · {npc:3413} Sovik
 	["Buy {item:16042} · {npc:3413}"] = "",
 
-	-- Step 96: Learn Thorium Widget
-	-- {spell:19791} Thorium Widget
-	["Learn {spell:19791}"] = "",
-	["From the schematic in your bags."] = "",
+	-- Step 96: Use Schematic: Thorium Widget
+	-- {item:16042} Schematic: Thorium Widget
+	["Use {item:16042}"] = "",
+	-- {item:15994} Thorium Widget
+	["It teaches {item:15994}."] = "",
 
 	-- Step 98: Craft 28 Thorium Widgets until 286
 	-- plural, as words: Thorium Widgets = {item:15994} Thorium Widget
@@ -441,9 +442,11 @@ return {
 	["Saves 62 Thorium Bars; each craft makes 200 shells to sell."] = "",
 	["None listed, or too dear"] = "",
 
-	-- Step 100: Learn Thorium Shells
-	-- {spell:19800} Thorium Shells
-	["Learn {spell:19800}"] = "",
+	-- Step 100: Use Schematic: Thorium Shells
+	-- {item:16051} Schematic: Thorium Shells
+	["Use {item:16051}"] = "",
+	-- {item:15997} Thorium Shells
+	["It teaches {item:15997}."] = "",
 
 	-- Step 101: Get 28 Thorium Bar
 	-- {item:12359} Thorium Bar
@@ -471,9 +474,11 @@ return {
 	-- {item:16047} Schematic: Thorium Tube · {npc:11185} Xizzer Fizzbolt
 	["Buy {item:16047} · {npc:11185}"] = "",
 
-	-- Step 107: Learn Thorium Tube
-	-- {spell:19795} Thorium Tube
-	["Learn {spell:19795}"] = "",
+	-- Step 107: Use Schematic: Thorium Tube
+	-- {item:16047} Schematic: Thorium Tube
+	["Use {item:16047}"] = "",
+	-- {item:16000} Thorium Tube
+	["It teaches {item:16000}."] = "",
 
 	-- Step 109: Craft 15 Thorium Tubes until 300
 	-- plural, as words: Thorium Tubes = {item:16000} Thorium Tube
