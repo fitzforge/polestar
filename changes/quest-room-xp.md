@@ -1,6 +1,6 @@
 ---
 section: players
 ---
-- Not part of your route and Make room: each quest's row now says the XP it
-  gives on a line of its own under its worth ("Good XP: worth keeping", then
-  "1,250 XP"), not only in its tooltip.
+- Not part of your route and Make room: each quest's row now shows the XP it
+  gives in small text at its right, beside the dungeon mark and Abandon, so
+  quests can be compared at a glance; it was only in the tooltip.

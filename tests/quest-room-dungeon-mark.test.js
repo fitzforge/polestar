@@ -47,3 +47,24 @@ test('a dungeon quest\'s row tooltip names the dungeon under its other lines', (
 emit({ lines = GameTooltip.lines })`);
 	assert.equal(out.lines.at(-1), 'Part of the Gnomeregan quests', out.lines.join(' / '));
 });
+
+test('a row\'s XP sits in its right column: left of the dungeon button, else of Abandon; rows stay two lines', () => {
+	const out = run(`Polestar.RoutePlan.Worth = function(q) return "good", "Good XP: worth keeping", q * 1000 end
+Polestar.UI.ShowQuestRoom("offroute", "x")
+local function at(r) local p, rel = r.XP:GetPoint(1); return p .. ":" .. (rel == r.Dungeon and "dungeon" or rel == r.Abandon and "abandon" or "row") end
+emit({ plainAt = at(plain), dungeonAt = at(dungeon), xp = dungeon.XP:GetText(), shown = dungeon.XP:IsShown(),
+	h = dungeon:GetHeight(), why = dungeon.Why:GetText(),
+	clear = dungeon.Title:GetWidth() + dungeon.XP:GetWidth() + 8 + dungeon.Dungeon:GetWidth() + 6 + dungeon.Abandon:GetWidth() + 8 <= dungeon:GetWidth() + 0.5 })`);
+	assert.equal(out.dungeonAt, 'RIGHT:dungeon', 'by the dungeon mark');
+	assert.equal(out.plainAt, 'RIGHT:abandon', 'by Abandon without a mark');
+	assert.equal(out.xp, '2,000 XP');
+	assert.ok(out.shown);
+	assert.equal(out.h, 36, 'title and reason only');
+	assert.equal(out.why, 'Good XP: worth keeping');
+	assert.ok(out.clear, 'title, XP, mark and Abandon never overlap');
+});
+
+test('a row whose quest XP is unknown shows none', () => {
+	const out = run(`emit({ shown = plain.XP:IsShown() })`);
+	assert.equal(out.shown, false);
+});

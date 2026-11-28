@@ -158,8 +158,8 @@ end
 
 -- A Make room or Not part of your route row: its plain-word worth
 -- (RoutePlan.Worth) on the row, else why the route leaves it; the XP it gives
--- now on a line of its own under it; the tooltip has them all. -> row line,
--- tooltip lines, XP line | nil
+-- now in the row's right column; the tooltip has them all. -> row line,
+-- tooltip lines, XP text | nil
 local function worthWhy(quest, status)
 	local P, _, worth, xp = ns.RoutePlan
 	if P.Worth then _, worth, xp = P.Worth(quest) end
@@ -189,10 +189,10 @@ local function row(i)
 	r.Why:SetPoint("TOPLEFT", r.Title, "BOTTOMLEFT", 0, -2)
 	r.Why:SetJustifyH("LEFT")
 	r.Why:SetWordWrap(false)
-	-- The XP the quest gives, a third line (worthWhy) where it has any.
+	-- The XP the quest gives (worthWhy), where known: in the right column,
+	-- left of the dungeon button and Abandon.
 	r.XP = W.Text(r, "note", "textDim")
-	r.XP:SetPoint("TOPLEFT", r.Why, "BOTTOMLEFT", 0, -2)
-	r.XP:SetJustifyH("LEFT")
+	r.XP:SetJustifyH("RIGHT")
 	r.XP:SetWordWrap(false)
 	r.XP:Hide()
 	r.Abandon = W.Button(r, L["Abandon"], function(self)
@@ -320,23 +320,35 @@ function UI.LayoutQuestRoom()
 			r.Abandon:SetShown(u.grey)
 		else
 			local why
-			if u.status == "grey" then why = WHY.grey else why, r.psTip, xp = worthWhy(u.quest, WHY[u.status]) end
+			if u.status == "grey" then
+				why = WHY.grey
+				xp = select(3, worthWhy(u.quest, why))
+			else
+				why, r.psTip, xp = worthWhy(u.quest, WHY[u.status])
+			end
 			r.Why:SetText(why)
 			r.Abandon:Show()
 		end
 		-- Both lines to the Abandon button, or the row's end without it: cut short past it (the tooltip has them whole).
 		local textW = rowW - (r.Abandon:IsShown() and (r.Abandon:GetWidth() + 8) or 0)
-		textW = textW - dungeonButton(r, u.quest, r.Abandon:IsShown() and r.Abandon or nil)
+		local markW = dungeonButton(r, u.quest, r.Abandon:IsShown() and r.Abandon or nil)
+		textW = textW - markW
+		-- The XP left of the dungeon button, else of Abandon, else at the row's end.
+		r.XP:ClearAllPoints()
+		r.XP:SetText(xp or "")
+		r.XP:SetShown(xp ~= nil)
+		if xp then
+			local right = markW > 0 and r.Dungeon or r.Abandon:IsShown() and r.Abandon or nil
+			if right then r.XP:SetPoint("RIGHT", right, "LEFT", -8, 0) else r.XP:SetPoint("RIGHT", r, "RIGHT", 0, 0) end
+			local xpW = math.ceil(r.XP:GetStringWidth())
+			r.XP:SetWidth(xpW)
+			textW = textW - xpW - 8
+		end
 		r.Title:SetWidth(textW)
 		r.Why:SetWidth(textW)
-		r.XP:SetText(xp or "")
-		r.XP:SetWidth(textW)
-		r.XP:SetShown(xp ~= nil)
-		local h = ROW_H + (xp and math.floor(r.XP:GetStringHeight() + 2 + 0.5) or 0)
-		r:SetHeight(h)
 		r.Abandon.psQuest, r.psQuest = u.quest, u.quest
 		r:Show()
-		y = y + h + ROW_GAP
+		y = y + ROW_H + ROW_GAP
 	end
 	for i = #(list or {}) + 1, #F.rows do F.rows[i]:Hide() end
 	-- Make room: every finished quest in the log, when there are any.

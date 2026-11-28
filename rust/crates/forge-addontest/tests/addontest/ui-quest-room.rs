@@ -3,7 +3,7 @@
 //! the window keeps to the screen instead (1080 high, and a 1366x768 screen at UI scale 1), its rows scrolling
 //! inside it, every one reachable, the title, the close button, the switch to the finished quests and Guide me
 //! outside the list and in reach; a quest's title or second line cut short reads whole in its tooltip, and the
-//! second line keeps inside the window.
+//! second line keeps inside the window; a row's XP stands in its right column by the dungeon mark and Abandon.
 
 use forge_addontest::{emitted, Addon, RunAddon, TEST_PACK, TEST_SOURCE};
 use serde_json::{json, Value};
@@ -323,4 +323,29 @@ emit({{ label = label, disabled = disabled, id = guide and guide.id or false, qu
 	assert_eq!(out["disabled"], false, "{out}");
 	assert_eq!(out["id"], "lookup/carried/log", "{out}");
 	assert_eq!(out["quests"], json!([9005, 9010, 9015, 9020, 9025, 9030]), "{out}");
+}
+
+#[test]
+fn a_rows_xp_sits_right_of_a_long_title_by_the_dungeon_mark_at_1366x768() {
+	let out = run(
+		768,
+		r#"Polestar.RoutePlan.Worth = function(q) return "good", "Good XP: worth keeping", 125000 end
+Polestar.Dungeons = Polestar.Dungeons or {}
+Polestar.Dungeons.QuestMark = function(q) if q == 9001 then return { key = "deadmines" } end end
+Polestar.Dungeons.MarkTooltip = function(q) if q == 9001 then return "Part of the Deadmines quests" end end
+local m = measure()
+local r
+for _, row in ipairs(F.rows) do if row:IsShown() and row.psQuest == 9001 then r = row end end
+local _, rel = r.XP:GetPoint(1)
+emit({ m = m, xp = r.XP:GetText(), byMark = rel == r.Dungeon, h = r:GetHeight(),
+	titleCut = r.Title:IsTruncated(), xpCut = r.XP:IsTruncated(),
+	fits = r.Title:GetWidth() + r.XP:GetWidth() + 8 + r.Dungeon:GetWidth() + 6 + r.Abandon:GetWidth() + 8 <= r:GetWidth() + 0.5 })"#,
+	);
+	assert!(out["m"]["height"].as_f64().unwrap() <= 768.0 - 48.0, "{out}");
+	assert_eq!(out["xp"], "125,000 XP", "{out}");
+	assert_eq!(out["byMark"], true, "left of the dungeon mark: {out}");
+	assert_eq!(out["h"], 36.0, "title and reason only: {out}");
+	assert_eq!(out["titleCut"], true, "the long title is cut short, not the XP: {out}");
+	assert_eq!(out["xpCut"], false, "{out}");
+	assert_eq!(out["fits"], true, "title, XP, mark and Abandon never overlap: {out}");
 }

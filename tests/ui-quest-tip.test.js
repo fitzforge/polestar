@@ -117,7 +117,7 @@ emit({ why = r.Why:GetText(), xp = r.XP:IsShown() and r.XP:GetText() or false, l
 test('a Make room row says its XP is low for the walk; the tooltip keeps why the route leaves it and the XP', () => {
 	const out = worth('{ quests = { [1] = { level = 18, xp = 500, objectives = {} } } }', `Polestar.UI.ShowQuestRoom()\n${HOVER}`);
 	assert.equal(out.why, 'Low XP for the walk');
-	assert.equal(out.xp, '500 XP', 'its XP on a third line');
+	assert.equal(out.xp, '500 XP', 'its XP in the right column');
 	assert.deepEqual(out.lines.slice(-3), ['Not handed in on this route', 'Low XP for the walk', '500 XP']);
 });
 
