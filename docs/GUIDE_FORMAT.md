@@ -756,22 +756,25 @@ later): an older Polestar would wait for every goal of the set.
 Blacksmithing, Engineering and Leatherworking let a character take one
 specialisation, through quests that only the chosen one's characters do.
 A guide offers the choice as one step: a `spec` goal per specialisation,
-each `either`, with what it gives as its note and its giver as `npc`, and a
-`task` for not choosing yet. The steps of each choice's quests and every
-later step that differs carry `when spec <spell>`; steps for those who did
-not choose carry `when !spec` of each.
+each `either`, with what it gives as its note and its giver as `npc`, a
+`task` for not choosing yet, and a `note` on how lasting the pick is. The
+steps of each choice's quests carry `when spec <spell>` and `when !knows
+<spell>` (once learned, its quest steps are past), and every later step
+that differs carries `when spec <spell>`.
 
 ```
 step Choose your specialisation
   when !knows 9788
   when !knows 9787
-  spec 9788 npc 5164 either    -- plate armour recipes; best for tanks
-  spec 9787 npc 11146 either   -- weapon recipes; Axe, Hammer or Sword master later
-  task "Not now: no specialisation" either
+  spec 9788 either    -- Plate armour recipes, best for tanks
+  spec 9787 either    -- Weapon recipes, then an axe, hammer or sword master
+  task "Not now" either
+  note "Its quest makes it final."
 
-step Accept The Art of the Armorsmith
+step The armorsmith's quest
   when spec 9788
-  accept 5283
+  when !knows 9788
+  task "Craft the armour and hand it in"
 ```
 
 The player picks by clicking a row; the pick is kept per character, so the
