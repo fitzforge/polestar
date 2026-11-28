@@ -30,7 +30,8 @@ local function lines()
 	for _, r in ipairs(rows()) do
 		local mark = r.Check:IsShown() and "\226\156\147 " or ""
 		local note = r.Note:GetText() ~= "" and (" | " .. r.Note:GetText()) or ""
-		out[#out + 1] = mark .. r.Title:GetText() .. " " .. r.Range:GetText() .. note
+		local range = r.Range:GetText() ~= "" and (" " .. r.Range:GetText()) or ""
+		out[#out + 1] = mark .. r.Title:GetText() .. range .. note
 	end
 	return out
 end
@@ -329,7 +330,7 @@ fn left_pane_the_rail_holds_the_sections_and_options_the_sidebar_holds_the_categ
 		out["r"],
 		json!({
 			"view": "browse", "category": "Professions", "title": "Professions", "folders": ["Professions 3"],
-			"lines": ["Cooking 1-300 (5\u{2013}60)", "First Aid 1-300 (5\u{2013}60)", "Tailoring 1-300 (5\u{2013}60)"], "navOn": true, "tabOn": false, "browseOn": true,
+			"lines": ["Cooking 1-300", "First Aid 1-300", "Tailoring 1-300"], "navOn": true, "tabOn": false, "browseOn": true,
 			"tabs": ["Home", "Browse", "Current", "Recent"], "footer": false, "subtitle": "Alliance  \u{b7}  3 guides",
 			"home": { "view": "home", "homeOn": true }, "back": { "view": "browse", "category": "Professions", "browseOn": true },
 		})
@@ -974,7 +975,7 @@ fn current_lists_the_open_tabs_tab_and_progress_check_when_finished_recent_keeps
 	assert_eq!(out["view"], "current");
 	assert_eq!(
 		out["current"],
-		json!(["\u{2713} Elwynn Forest (1\u{2013}13) | Tab 1  \u{b7}  100%", "Tailoring 1-300 (5\u{2013}60) | Tab 2  \u{b7}  25%", "Stormwind Reputation (12\u{2013}60) | Tab 3  \u{b7}  50%",])
+		json!(["\u{2713} Elwynn Forest (1\u{2013}13) | Tab 1  \u{b7}  100%", "Tailoring 1-300 | Tab 2  \u{b7}  25%", "Stormwind Reputation (12\u{2013}60) | Tab 3  \u{b7}  50%",])
 	);
 	assert_eq!(out["recent"], json!(["\u{2713} Elwynn Forest (1\u{2013}13) | Tab 1"]));
 	assert_eq!(out["stored"], "forever/alliance/human/01-elwynn-forest");
