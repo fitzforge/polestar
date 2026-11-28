@@ -12,9 +12,9 @@
 --               map + minimap)
 --   nav.goalAreas  the regions the step's other open goals spawn in, fainter, in the
 --               goals' colour (world map); a goal of exact points marks each point instead
---   nav.loop    the points of the farming loop the arrow leads round (Engine.GetLoopTrack),
---               small marks where its nodes spawn, on zone maps and the minimap; its closed
---               track is Maps/RouteLines.lua's (a loop has no spawn regions)
+--   nav.areaShape  the gathering area the arrow leads to (Engine.AreaShape): its outline shaded in the
+--               arrow's colour, on zone maps only
+--   nav.areaNodes  that area's node spots, small dots (zone maps + minimap: a dense layer)
 -- and the trail (Pins.SetTrail): dots from the player along the travel route's lines (each
 -- leg's start where the mode changes, and its end), broken at a Hearthstone (a jump, not a
 -- path) and across continents; without a route, straight to the target (both surfaces).
@@ -35,8 +35,8 @@ Nav.layers = Layers
 
 local TARGET, ROUTE, GOALS, SPOTS = "nav.target", "nav.route", "nav.goals", "nav.spots"
 local AREAS, GOAL_AREAS = "nav.areas", "nav.goalAreas"
-local LOOP = "nav.loop"
 local HERE, HERE_AREAS = "nav.here", "nav.hereAreas"
+local AREA_SHAPE, AREA_NODES = "nav.areaShape", "nav.areaNodes"
 
 local function color(name)
 	local r, g, b = Nav.RGB(name)
@@ -80,9 +80,10 @@ local function updateTarget(world, minimap)
 		return
 	end
 	-- A guide goal's spawn areas are its regions (nav.areas), which cover the
-	-- spot the target sits in; any other area target shows its own disc.
+	-- spot the target sits in, and a gathering area its outline (nav.areaShape);
+	-- any other area target shows its own disc.
 	local goal = target.area and goalOf(target)
-	local area = not (goal and goal.spots) and target.area or nil
+	local area = not (goal and goal.spots) and not target.areaPoly and target.area or nil
 	local glow, pulse, grow, scale = Layers.TargetLook()
 	-- The target wears the arrow's colour (Theme "arrow": the accent unless
 	-- the player picked their own), so map and arrow agree.
@@ -130,50 +131,6 @@ local function updateSpots(world, minimap)
 		end
 	end
 	Pins.SetLayer(SPOTS, pins, { world = world, minimap = minimap, dense = true })
-end
-
--- The farming loop's points (nav.loop above), in the arrow's colour; zone
--- maps only on the world map (minMapType, as the dense layers: #4520). Set
--- again only when the loop or the surfaces changed.
-local loopShown = {}
-local function updateLoop(world, minimap)
-	local Engine = ns.Engine
-	local t = (world or minimap) and Engine and Engine.GetLoopTrack and Engine.GetLoopTrack() or nil
-	if loopShown.t == t and loopShown.world == world and loopShown.minimap == minimap and loopShown.theme == Nav.RGB("arrow") then return end
-	loopShown.t, loopShown.world, loopShown.minimap, loopShown.theme = t, world, minimap, Nav.RGB("arrow")
-	if not t then
-		Pins.ClearLayer(LOOP)
-		return
-	end
-	local r, g, b = Nav.RGB("arrow")
-	local pins = {}
-	for i = 1, t.stops do
-		local n = t.stopNode[i]
-		pins[i] = { c = t.c, wx = t.wx[n], wy = t.wy[n], icon = "map:pin-small", medal = false, size = 6, color = { r, g, b, 0.9 }, priority = 11 }
-	end
-	Pins.SetLayer(LOOP, pins, { world = world, minimap = minimap, minMapType = Enum and Enum.UIMapType and Enum.UIMapType.Zone or 3 })
-end
-
--- The farming loop's points (nav.loop above), in the arrow's colour; zone
--- maps only on the world map (minMapType, as the dense layers: #4520). Set
--- again only when the loop or the surfaces changed.
-local loopShown = {}
-local function updateLoop(world, minimap)
-	local Engine = ns.Engine
-	local t = (world or minimap) and Engine and Engine.GetLoopTrack and Engine.GetLoopTrack() or nil
-	if loopShown.t == t and loopShown.world == world and loopShown.minimap == minimap and loopShown.theme == Nav.RGB("arrow") then return end
-	loopShown.t, loopShown.world, loopShown.minimap, loopShown.theme = t, world, minimap, Nav.RGB("arrow")
-	if not t then
-		Pins.ClearLayer(LOOP)
-		return
-	end
-	local r, g, b = Nav.RGB("arrow")
-	local pins = {}
-	for i = 1, t.stops do
-		local n = t.stopNode[i]
-		pins[i] = { c = t.c, wx = t.wx[n], wy = t.wy[n], icon = "map:pin-small", medal = false, size = 6, color = { r, g, b, 0.9 }, priority = 11 }
-	end
-	Pins.SetLayer(LOOP, pins, { world = world, minimap = minimap, minMapType = Enum and Enum.UIMapType and Enum.UIMapType.Zone or 3 })
 end
 
 -- A leg that ends at a chokepoint (leg.choke = { kind, name }, Travel.lua)
@@ -435,6 +392,71 @@ local function updateAreas(world, minimap, index, view)
 	end
 end
 
+-- The gathering area the arrow leads to (Engine.AreaShape; docs/GUIDE_FORMAT.md "Gathering areas"), only the
+-- active one: its outline shaded in the arrow's colour on zone maps only (a continent's view is too wide for it,
+-- and on the minimap the player is in it or walking to it), and its node spots as small dots on zone maps and the
+-- minimap (a dense layer, #4520: never on a continent or the world map). Set again only when the area, its
+-- frame, the colour or the surfaces changed.
+local areaSig = {}
+local function clearAreaShape()
+	if areaSig[1] == nil then return end
+	areaSig = {}
+	Pins.ClearLayer(AREA_SHAPE)
+	Pins.ClearLayer(AREA_NODES)
+end
+local function updateAreaShape(world, minimap)
+	local Engine = ns.Engine
+	local target = Nav.GetTarget()
+	local goal = (world or minimap) and target and goalOf(target)
+	local shape = goal and Engine.IsAreaGoal and Engine.AreaShape and Engine.IsAreaGoal(goal)
+		and Engine.AreaShape(target.stepIndex, target.goalIndex)
+	local C = ns.Compat
+	if not (type(shape) == "table" and type(shape.poly) == "table" and shape.map and C and C.MapToWorld) then
+		clearAreaShape()
+		return
+	end
+	local poly, dots = shape.poly, type(shape.dots) == "table" and shape.dots or {}
+	local r, g, b = Nav.RGB("arrow")
+	local p1, d1 = poly[1] or {}, dots[1] or {}
+	local sig = { shape.map, shape.f or false, #poly, p1[1] or p1.x or false, p1[2] or p1.y or false, #dots,
+		d1[1] or d1.x or false, d1[2] or d1.y or false, r, g, b, world, minimap, target.label or false }
+	local same = #sig == #areaSig
+	for i = 1, #sig do
+		if sig[i] ~= areaSig[i] then same = false break end
+	end
+	if same then return end
+	local hull, c, sx, sy = {}, nil, 0, 0
+	for _, p in ipairs(poly) do
+		local pc, wx, wy = C.MapToWorld(shape.map, p[1] or p.x, p[2] or p.y, shape.f)
+		if not pc or (c and pc ~= c) then
+			-- Not resolvable yet (no frame for the map): tried again on the next update.
+			clearAreaShape()
+			return
+		end
+		c = pc
+		hull[#hull + 1], hull[#hull + 2] = wx, wy
+		sx, sy = sx + wx, sy + wy
+	end
+	areaSig = sig
+	local n = #hull / 2
+	if world and n >= 3 then
+		Pins.SetLayer(AREA_SHAPE, { { c = c, wx = sx / n, wy = sy / n, hull = hull, areaOnly = true, color = { r, g, b, 1 } } },
+			{ world = true, minimap = false, minMapType = 3 })
+	else
+		Pins.ClearLayer(AREA_SHAPE)
+	end
+	if #dots > 0 then
+		local pins, label = {}, target.label
+		for i, d in ipairs(dots) do
+			pins[i] = { map = shape.map, x = d[1] or d.x, y = d[2] or d.y, f = shape.f, icon = "map:pin-small", medal = false,
+				size = 6, minimapSize = 6, color = { r, g, b, 0.8 }, priority = 11, tooltip = label }
+		end
+		Pins.SetLayer(AREA_NODES, pins, { world = world, minimap = minimap, dense = true, minMapType = 3 })
+	else
+		Pins.ClearLayer(AREA_NODES)
+	end
+end
+
 -- The While you're here lines (Engine.GetWhileHereList) on both surfaces
 -- until the arrow leads to one: each one's mark in the accent with a soft
 -- glow, clamped to the minimap's rim with the edge pointer when it is off it
@@ -585,8 +607,8 @@ function Layers.Update()
 	updateRoute(world)
 	updateGoals(steps and world, index, view)
 	updateSpots(world, minimap)
-	updateLoop(steps and world, steps and minimap)
 	updateAreas(steps and world, steps and minimap, index, view)
+	updateAreaShape(steps and world, steps and minimap)
 	updateHere(steps and world, steps and minimap)
 	updateTrail(world, minimap)
 end
@@ -614,6 +636,7 @@ end
 ns.On("STEP_UPDATED", onCombatDeferrableUpdate)
 ns.On("ROUTE_CHANGED", onCombatDeferrableUpdate)
 ns.On("WHILE_HERE_CHANGED", onCombatDeferrableUpdate)
+ns.On("AREA_CHANGED", onCombatDeferrableUpdate)
 ns.RegisterEvent("PLAYER_REGEN_ENABLED", function()
 	if pendingCombatUpdate then
 		pendingCombatUpdate = false

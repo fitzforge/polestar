@@ -586,6 +586,48 @@
 --   dungeon tracker
 --   %s / %s for %s
 
+-- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
+-- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
+-- and take its key off this list.
+--   Roam %s for beasts (level %d-%d)
+--   Roam %s for beasts (level %d)
+--   Roam %s for beasts
+--   Loot, then skin them
+--   Roam %s for %s
+--   Roam %s for herbs
+--   Find Herbs shows them on your minimap
+--   Roam %s for ore
+--   Find Minerals shows them on your minimap
+--   Kill and skin it
+--   ~%d beasts (level %d-%d)
+--   ~%d beasts (level %d)
+--   ~%d beasts
+--   ~%d herbs
+--   ~%d veins
+--   safe from %d
+--   you're here
+--   under a minute away
+--   Safe %s area from level %d
+--   Safe herb area from level %d
+--   Safe skinning area from level %d
+--   Safe mining area from level %d
+--   %s is picked clean for now
+--   %s is hunted out for now
+--   %s is mined out for now
+--   Try %s next
+--   Best
+--   Roam near %s, %s, for beasts (level %d-%d)
+--   Roam near %s, %s, for beasts (level %d)
+--   Roam near %s, %s, for beasts
+--   Roam near %s, %s, for %s
+--   Roam near %s, %s, for herbs
+--   Roam near %s, %s, for ore
+--   Near %s, %s, is picked clean for now
+--   Near %s, %s, is hunted out for now
+--   Near %s, %s, is mined out for now
+--   Try near %s, %s, next
+--   Near %s, %s
+
 -- Machine-translated, to be reviewed (the profession and reputation guides' window, 26 Nov 2026): translated by an
 -- AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
 -- keep or fix its line below, and take its key off this list.
@@ -595,7 +637,6 @@
 --   %s a turn-in
 --   about %d to go
 --   Learn %s first
---   %s loop on your map
 --   %s more
 --   %s more, about %s at your last search
 --   Buy it at the Auction House
@@ -611,11 +652,10 @@
 --   Make it
 --   Mine it
 --   Not learned yet
---   Pick it
+--   Gather it
 --   Pick one way:
 --   Requires Level %d-%d
 --   Shopping list
---   Skin it
 --   about %d an hour
 --   about %d min for the rest
 --   %s reached
@@ -1062,6 +1102,21 @@ L["No waypoint"] = "没有路径点"
 L["Arrived underwater"] = "已到达水下地点"
 L["Under water nearby: swim down to it"] = "附近水下：向下游过去"
 L["%d yd below you: swim down"] = "在你下方 %d 码：向下游"
+L["Roam %s for beasts (level %d-%d)"] = "在%s四处寻找野兽（%d-%d级）"
+L["Roam %s for beasts (level %d)"] = "在%s四处寻找野兽（%d级）"
+L["Roam %s for beasts"] = "在%s四处寻找野兽"
+L["Loot, then skin them"] = "拾取后剥皮"
+L["Roam %s for %s"] = "在%s四处寻找%s"
+L["Roam %s for herbs"] = "在%s四处寻找草药"
+L["Find Herbs shows them on your minimap"] = "寻找草药会在小地图上显示它们"
+L["Roam %s for ore"] = "在%s四处寻找矿石"
+L["Find Minerals shows them on your minimap"] = "寻找矿物会在小地图上显示它们"
+L["Roam near %s, %s, for beasts (level %d-%d)"] = "在%2$s，%1$s附近四处寻找野兽（%3$d-%4$d级）"
+L["Roam near %s, %s, for beasts (level %d)"] = "在%2$s，%1$s附近四处寻找野兽（%3$d级）"
+L["Roam near %s, %s, for beasts"] = "在%2$s，%1$s附近四处寻找野兽"
+L["Roam near %s, %s, for %s"] = "在%2$s，%1$s附近四处寻找%3$s"
+L["Roam near %s, %s, for herbs"] = "在%2$s，%1$s附近四处寻找草药"
+L["Roam near %s, %s, for ore"] = "在%2$s，%1$s附近四处寻找矿石"
 
 -- Nav/Layers.lua
 L["Spot %d of %d"] = "地点 %d/%d"
@@ -2154,11 +2209,11 @@ L["A long farm: most of it drops as you level"] = "耗时很长：大部分会�
 L["or the Auction House"] = "或拍卖行"
 L["or %s"] = "或%s"
 L["Optional: buy at the auction house (/polestar ah)"] = "可选：在拍卖行购买（/polestar ah）"
+-- L["Safe %s loop from level %d"] = ""
 -- L["%s loop"] = ""
 -- L["Farming loop"] = ""
 -- L["%d min a lap"] = ""
 -- L["about %d laps"] = ""
--- L["Safe %s loop from level %d"] = ""
 
 -- UI/GuideFrame.lua
 L["Left out: %s"] = "此处略过：%s"
@@ -6055,7 +6110,6 @@ L["%d ready"] = "%d 份就绪"
 L["%s a turn-in"] = "每次上交 %s"
 L["about %d to go"] = "还差约 %d"
 L["Learn %s first"] = "先学习%s"
-L["%s loop on your map"] = "地图上的%s路线"
 L["%s more"] = "还差 %s"
 L["%s more, about %s at your last search"] = "还差 %s，按你上次搜索约 %s"
 L["Buy it at the Auction House"] = "在拍卖行购买"
@@ -6071,11 +6125,10 @@ L["Get %d %s"] = "获取 %d 个%s"
 L["Make it"] = "自己制作"
 L["Mine it"] = "采矿获得"
 L["Not learned yet"] = "尚未学习"
-L["Pick it"] = "采药获得"
+L["Gather it"] = "采集获得"
 L["Pick one way:"] = "选一种方式："
 L["Requires Level %d-%d"] = "需要等级 %d-%d"
 L["Shopping list"] = "采购清单"
-L["Skin it"] = "剥皮获得"
 L["about %d an hour"] = "每小时约 %d"
 L["about %d min for the rest"] = "剩余约 %d 分钟"
 L["%s reached"] = "已达到%s"
@@ -6093,6 +6146,31 @@ L["once"] = "一次"
 L["repeats"] = "可重复"
 L["%d more"] = "还差 %d"
 -- L["%d / %d"] = ""
+L["Kill and skin it"] = "击杀并剥皮获得"
+L["~%d beasts (level %d-%d)"] = "约%d只野兽（%d-%d级）"
+L["~%d beasts (level %d)"] = "约%d只野兽（%d级）"
+L["~%d beasts"] = "约%d只野兽"
+L["~%d herbs"] = "约%d株草药"
+L["~%d veins"] = "约%d处矿脉"
+L["safe from %d"] = "%d级起安全"
+L["you're here"] = "你在这里"
+L["under a minute away"] = "不到1分钟路程"
+L["Safe %s area from level %d"] = "%s安全区域：%d级起"
+L["Safe herb area from level %d"] = "草药安全区域：%d级起"
+L["Safe skinning area from level %d"] = "剥皮安全区域：%d级起"
+L["Safe mining area from level %d"] = "采矿安全区域：%d级起"
+L["%s is picked clean for now"] = "%s的草药暂时采完了"
+L["%s is hunted out for now"] = "%s的野兽暂时猎完了"
+L["%s is mined out for now"] = "%s的矿脉暂时采完了"
+L["Try %s next"] = "接下来试试%s"
+L["Best"] = "最佳"
+L["Near %s, %s, is picked clean for now"] = "%2$s，%1$s附近的草药暂时采完了"
+L["Near %s, %s, is hunted out for now"] = "%2$s，%1$s附近的野兽暂时猎完了"
+L["Near %s, %s, is mined out for now"] = "%2$s，%1$s附近的矿脉暂时采完了"
+L["Try near %s, %s, next"] = "接下来试试%2$s，%1$s附近"
+
+-- Core/KindCraft.lua
+L["Near %s, %s"] = "%2$s，%1$s附近"
 
 -- QoL/Disenchant.lua
 L["%s (or %s)"] = "%s（或%s）"
@@ -6570,3 +6648,5 @@ L["Move down"] = "下移"
 -- L["A long farm: bought instead"] = "刷取太久：改为购买"
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth. Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "指南要求使用炉石时，在动作按钮中、任务物品按钮和目标按钮旁显示你的炉石。可绑定按键。箭头下方的旅行按钮有自己的开关：关闭这个不会关闭那个。"
 -- L["None of these has a known place to hand it in."] = "这些任务都没有已知的交还地点。"
+-- L["%s loop on your map"] = "地图上的%s路线"
+-- L["Skin it"] = "剥皮获得"

@@ -3001,15 +3001,7 @@ end
 -- walked to the target like any other, by the approach chain where the target
 -- lies in one (the Blackfathom tunnels: back to the stairs into the ruins), never
 -- the straight line from wherever they now stand, which no plan replaced.
--- A farming loop's aim (the waypoint's `loop`) with the player on the loop's
--- track (Engine.LoopOnTrack) is straight too: the track is the way, its
--- corner the target, and no walk is searched along it; off the track the walk
--- to the rejoin point is searched as for any target.
 function Walk.FollowsGoto(target, from)
-	if type(target) == "table" and target.loop then
-		local E = ns.Engine
-		return E and E.LoopOnTrack and E.LoopOnTrack() or false
-	end
 	local w = wayIn
 	if target ~= w.target then
 		w.target, w.step, w.goal, w.yd = target, nil, nil, nil

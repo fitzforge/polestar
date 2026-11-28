@@ -6,7 +6,9 @@
 -- Profession: the window draws its steps as the leveling view's rows (UI/GuideFrameRegions.lua, "step"): "meter"
 -- (the slim skill line), "stretch" (the craft step's row: its `craft … until` recipe, the colour now, about how many
 -- crafts still to go, the casts counted), "get" (a get step: "Get 42 Rough Stone" and its ways, each a choice:
--- gather it, the Auction House, a vendor), "shopping" (the section's materials, have / need, what is set to Buy).
+-- gather it, the Auction House, a vendor; a way that gathers in areas carries them, KC.Areas), "areas" (a step whose
+-- skill goal gathers in areas: Mining 1-50 and its areas), "shopping" (the section's materials, have / need, what is
+-- set to Buy).
 -- Reputation: "meter" (the standing), "turnin" (the step's turn-in), "more" (the guide's other quests for the
 -- faction).
 --
@@ -272,7 +274,8 @@ function Engine.FarmMinutes(item)
 	busy = true
 	local ok, minutes = pcall(function()
 		local fv = a.farm(gg)
-		if not (fv and fv.minutes) or fv.loop then return nil end
+		-- A gathering area is roamed, not farmed to a count: no minutes to buy past.
+		if not (fv and fv.minutes) or (Engine.IsAreaGoal and Engine.IsAreaGoal(gg)) then return nil end
 		local missing = a.needOf(gg) - bags(item)
 		local list = skills()
 		local st = list[1] and KC.Stretch(a.current(), ranksOf(list))
@@ -390,13 +393,80 @@ local function materialGoal(goal)
 	return (goal.t == "collect" and goal.gather ~= nil) or goal.t == "auction" or goal.t == "buy"
 end
 
+-- An area's name parts from its candidate (docs/GUIDE_FORMAT.md "Gathering areas"), for the sentences that carry an
+-- open ground's name mid-line ("Roam near Razor Hill, Durotar, for Copper Ore"): its subzone in the player's language
+-- (ns.Names.Area by its AreaTable id, else the guide's English), its zone, and whether it is open ground named after
+-- that subzone (`near`). The name a line starts with is the Engine's own (AreaChoices' `name`: "Near Razor Hill,
+-- Durotar", "Red Cloud Mesa"). -> place, zone, near
+function KC.AreaParts(c)
+	if type(c) ~= "table" then return nil end
+	local N = ns.Names
+	local place = (c.aid and N and N.Area and N.Area(c.aid)) or c.area or ""
+	local zone = c.map and C().GetMapName and C().GetMapName(c.map) or ""
+	return place, zone, c.near and true or false
+end
+
+-- A gathering area goal's choices for the window (Engine.AreaChoices, docs/GUIDE_FORMAT.md "Gathering areas"): the
+-- ranked list cut to AREA_ROWS, best first (the arrow's area kept among them when it ranks lower); the level the
+-- first area opens at while none is safe yet (`safeFrom`, list empty); the area left mined out (`out`: { name, fromC,
+-- next, nextC (their candidates, for the open ground's sentences), i }); and `what`: the item its nodes give most
+-- (the step's item, else the first area's), for "Safe Copper Ore area from level 6". nil for a goal that is no area
+-- goal.
+KC.AREA_ROWS = 3
+function KC.Areas(s, gi, goal)
+	if not (s and goal and Engine.IsAreaGoal and Engine.AreaChoices and Engine.IsAreaGoal(goal)) then return nil end
+	local v = Engine.AreaChoices(s, gi)
+	if type(v) ~= "table" then return nil end
+	local all, list = v.list or {}, {}
+	for i = 1, min(#all, KC.AREA_ROWS) do list[i] = all[i] end
+	for i = KC.AREA_ROWS + 1, #all do
+		if all[i].current or all[i].picked then
+			list[KC.AREA_ROWS] = all[i]
+			break
+		end
+	end
+	local cands = goal.candidates or {}
+	local out
+	if type(v.out) == "table" then
+		local o = v.out
+		out = { name = o.name, fromC = o.from and cands[o.from] or nil, next = o.next, nextC = o.i and cands[o.i] or nil, i = o.i }
+	end
+	local item = goal.item
+	if not item then
+		local c = cands[1]
+		item = c and tonumber(type(c.items) == "string" and c.items:match("^(%d+)") or nil)
+	end
+	local verb = v.verb
+	if not verb then
+		local line = goal.skillLine or (type(goal.gather) == "table" and goal.gather.skillLine)
+		verb = GATHER_LINE[line or 0] or KC.GatherVerb(goal)
+	end
+	return { verb = verb, list = list, safeFrom = #list == 0 and v.safeFrom or nil, out = out, what = item and itemName(item) or nil,
+		step = s, goalIndex = gi }
+end
+
+-- The client's own art for a gathering way, as the game shows the profession: Mining's spell 2575 (trade_mining, the
+-- pickaxe), Herbalism's 2366 (spell_nature_naturetouchgrow, the herb), the Skinning Knife 7005
+-- (inv_weapon_shortblade_01) and the Fishing Pole 6256 (inv_fishingpole_02), file ids from the client's SpellMisc and
+-- Item tables. KC.GatherIcon(verb) -> a texture, or nil (the glyph stays).
+KC.GATHER_ICON = { mine = { spell = 2575 }, herb = { spell = 2366 }, skin = { item = 7005 }, fish = { item = 6256 } }
+function KC.GatherIcon(verb)
+	local i = KC.GATHER_ICON[verb]
+	if not i then return nil end
+	if i.spell then return C().SpellIcon and C().SpellIcon(i.spell) or nil end
+	return C().ItemIcon and C().ItemIcon(i.item) or nil
+end
+-- The gathering verb of a skill line ("mine", "herb", "skin", "fish"), or nil.
+function KC.LineVerb(line) return GATHER_LINE[line or 0] end
+
 -- A get step: per item of the step's material goals, "Get 42 Rough Stone" with the bags' count, and the ways the
--- item's goals in the step allow, each a choice: { way = "gather", verb, npc, map, loop, minutes (for the rest at
--- the chosen spot), rate (an hour there), levels (a disenchant's green items: { min, max } Requires Level),
--- safeFrom (farming loops with none safe at the character's level yet: the level the first opens at; no map) } |
+-- item's goals in the step allow, each a choice: { way = "gather", verb, npc, map, minutes (for the rest at the
+-- chosen spot), rate (an hour there), levels (a disenchant's green items: { min, max } Requires Level), areas (a
+-- gathering area goal's choices: KC.Areas) } |
 -- { way = "buy", toGet (what the bags, bank and mail still lack), copper } | { way = "vendor", npc, map };
 -- `current` the way the guide takes now (the goal that applies: the player's pick, else the guide's way). The
--- Auction House is no way for a Self-Found character.
+-- Auction House is no way for a Self-Found character, nor in a guide that levels one gathering profession (its own
+-- material is gathered: GuideKinds.GatheringOnly), whatever the data says; there gathering is always the way.
 M.get = function(view, kind)
 	if kind ~= "profession" then return nil end
 	local a = access()
@@ -405,6 +475,7 @@ M.get = function(view, kind)
 	if not step then return nil end
 	local list, byItem, covers = {}, {}, {}
 	local selfFound = Materials.SelfFound()
+	local gatherOnly = ns.GuideKinds and ns.GuideKinds.GatheringOnly and ns.GuideKinds.GatheringOnly(G) or false
 	for gi, goal in ipairs(step.goals or {}) do
 		local gv = view.goals and view.goals[gi]
 		if gv and materialGoal(goal) then
@@ -426,19 +497,23 @@ M.get = function(view, kind)
 			if goal.t == "collect" then
 				local npc, map = placeOf(goal)
 				w = { way = "gather", verb = KC.GatherVerb(goal), npc = npc, map = map }
-				local fv = a.farm(goal)
-				local missing = a.needOf(goal) - bags(goal.item)
-				if fv and fv.safeFrom then
-					-- No loop safe at the character's level yet: no place to lead to, and the level one opens at.
-					w.map, w.safeFrom = nil, fv.safeFrom
-				elseif fv and fv.minutes and fv.minutes > 0 and missing > 0 then
-					w.minutes, w.loop = fv.minutes, fv.loop or nil
-					w.rate = max(1, floor(missing * 60 / fv.minutes + 0.5))
+				local areas = KC.Areas(view.index, gi, goal)
+				if areas then
+					-- Its areas say where; none safe yet: no place to lead to.
+					w.areas, w.verb = areas, areas.verb or w.verb
+					if areas.safeFrom then w.map = nil end
+				else
+					local fv = a.farm(goal)
+					local missing = a.needOf(goal) - bags(goal.item)
+					if fv and fv.minutes and fv.minutes > 0 and missing > 0 then
+						w.minutes = fv.minutes
+						w.rate = max(1, floor(missing * 60 / fv.minutes + 0.5))
+					end
 				end
 				local gw = type(goal.gather) == "table" and goal.gather or nil
 				if w.verb == "disenchant" and gw and gw.min and gw.max then w.levels = { gw.min, gw.max } end
 			elseif goal.t == "auction" then
-				if not selfFound then
+				if not (selfFound or gatherOnly) then
 					local toGet = max(0, a.needOf(goal) - Materials.Have(goal.item))
 					w = { way = "buy", toGet = toGet }
 					if toGet > 0 then w.copper = Materials.Price(goal.item, toGet) end
@@ -448,7 +523,7 @@ M.get = function(view, kind)
 				w = { way = "vendor", npc = npc, map = map }
 			end
 			if w then
-				w.goalIndex, w.current = gi, applies
+				w.goalIndex, w.current = gi, applies or (gatherOnly and w.way == "gather")
 				e.ways[#e.ways + 1] = w
 			end
 		end
@@ -460,6 +535,27 @@ M.get = function(view, kind)
 		e.done = e.status == "done"
 	end
 	return { items = list, covers = covers }
+end
+
+-- A gathering step that levels the skill (Mining 1-50 in an area): its `skill` goal's row (the goal view, its
+-- progress) and its areas (KC.Areas), as a get step's gather way shows them. nil for any other step, and once the
+-- goal is done (the step's own row says so).
+M.areas = function(view, kind)
+	if kind ~= "profession" then return nil end
+	local a = access()
+	local G = a.guide()
+	local step = view and G and G.steps[view.index]
+	if not step then return nil end
+	for gi, goal in ipairs(step.goals or {}) do
+		local gv = view.goals and view.goals[gi]
+		if goal.t == "skill" and gv and (gv.status == "active" or gv.status == "pending") then
+			local areas = KC.Areas(view.index, gi, goal)
+			if areas then
+				return { goal = gv, step = view.index, goalIndex = gi, verb = areas.verb, areas = areas, covers = { gi } }
+			end
+		end
+	end
+	return nil
 end
 
 -- The shopping list: the materials of the section (the bracket) the step is in, each with what the character holds

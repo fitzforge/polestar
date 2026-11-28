@@ -845,6 +845,92 @@ local function routeLabel(T)
 	return text ~= "" and (text .. "\n" .. warning) or warning
 end
 
+-- The roam line (Engine.AreaRoam; docs/GUIDE_FORMAT.md "Gathering areas"): resting inside the gathering area the
+-- arrow led to, the needle gives way to what to do there, in two lines: "Roam Red Cloud Mesa for Copper Ore" over
+-- "Find Minerals shows them on your minimap" (herbs: Find Herbs; beasts: "Roam The Golden Plains for beasts (level
+-- 1-6)" over "Loot, then skin them"). Open ground named after its nearest subzone (`near`, with `place` and `zone`)
+-- reads "Roam near Razor Hill, Durotar, for Copper Ore". -> the two lines, or nil. A literal key each.
+local function itemNames(items)
+	local C, out = ns.Compat, {}
+	for _, id in ipairs(type(items) == "table" and items or {}) do
+		local n = C and C.GetItemName and C.GetItemName(id)
+		if n and n ~= "" then out[#out + 1] = n end
+		if #out == 3 then break end
+	end
+	if #out == 0 then return nil end
+	if #out == 1 then return out[1] end
+	local s = out[1]
+	for i = 2, #out - 1 do s = string.format(L["%s, %s"], s, out[i]) end
+	return string.format(L["%s and %s"], s, out[#out])
+end
+function Arrow.RoamLines(roam)
+	if type(roam) ~= "table" or type(roam.name) ~= "string" then return nil end
+	local format = string.format
+	local near = roam.near and roam.place and roam.zone
+	-- The sentence with the area's name in it, `extra` the format's further values.
+	local function say(named, nearKey, ...)
+		if near then return format(nearKey, roam.place, roam.zone, ...) end
+		return format(named, roam.name, ...)
+	end
+	if roam.verb == "skin" then
+		local lv = type(roam.levels) == "table" and roam.levels or nil
+		local first
+		if lv and lv.min and lv.max and lv.max > lv.min then
+			first = say(L["Roam %s for beasts (level %d-%d)"], L["Roam near %s, %s, for beasts (level %d-%d)"], lv.min, lv.max)
+		elseif lv and lv.min then
+			first = say(L["Roam %s for beasts (level %d)"], L["Roam near %s, %s, for beasts (level %d)"], lv.min)
+		else
+			first = say(L["Roam %s for beasts"], L["Roam near %s, %s, for beasts"])
+		end
+		return first, L["Loot, then skin them"]
+	end
+	local what = itemNames(roam.items)
+	local first
+	if what then
+		first = say(L["Roam %s for %s"], L["Roam near %s, %s, for %s"], what)
+	elseif roam.verb == "herb" then
+		first = say(L["Roam %s for herbs"], L["Roam near %s, %s, for herbs"])
+	else
+		first = say(L["Roam %s for ore"], L["Roam near %s, %s, for ore"])
+	end
+	return first, roam.verb == "herb" and L["Find Herbs shows them on your minimap"] or L["Find Minerals shows them on your minimap"]
+end
+-- The roam of the arrow's area, open ground with its name parts from its candidate (the Engine's `i`; Core/
+-- KindCraft.lua KC.AreaParts).
+local function roamLines()
+	local E = ns.Engine
+	local roam = E and E.AreaRoam and E.AreaRoam()
+	if type(roam) ~= "table" then return nil end
+	local t, KC = Nav.GetTarget(), ns.KindCraft
+	local guide = roam.i and t and t.stepIndex and E.GetGuide and E.GetGuide()
+	local step = guide and guide.steps and guide.steps[t.stepIndex]
+	local goal = step and step.goals and step.goals[t.goalIndex]
+	local c = goal and goal.candidates and goal.candidates[roam.i]
+	if c and c.near and KC and KC.AreaParts then
+		local place, zone = KC.AreaParts(c)
+		roam = { name = roam.name, place = place, zone = zone, near = true, verb = roam.verb, items = roam.items, levels = roam.levels }
+	end
+	return Arrow.RoamLines(roam)
+end
+-- The roam lines wrap at the arrow's own width (the distance's and the ETA's lines are one line otherwise), so the
+-- longer text stays over the arrow's place rather than spreading across the screen; the first in the label's face a
+-- step up, not the distance's large figures. Off: the look's own faces again (dialText).
+local roamWide = false
+local function roamWidth(on)
+	if not on and not roamWide then return end
+	roamWide = on
+	local w = on and frame:GetWidth() or 0
+	distText:SetWidth(w)
+	etaText:SetWidth(w)
+	distText:SetWordWrap(on)
+	etaText:SetWordWrap(on)
+	if on then
+		hudFont(distText, "body", "semibold", textSize(14, look.labelSize), look)
+	else
+		dialText(D, look)
+	end
+end
+
 local tintR, tintG, tintB = Nav.RGB("arrow")
 
 -- The ETA / secondary line: text at 80%, or the player's (dialText).
@@ -891,7 +977,8 @@ local function setMode(m)
 	mode = m
 	if m == "travel" then D.near = nil end -- repaint after a mode or theme change
 	turnVel = 0 -- a speed from before an arrival or an instruction does not carry into the next walk
-	local travel, done, act, idle = m == "travel", m == "arrived" or m == "arrived-underwater" or m == "search", m == "instruction", m == "idle"
+	if roamWide and m ~= "roam" then roamWidth(false) end
+	local travel, done, act, idle = m == "travel", m == "arrived" or m == "arrived-underwater" or m == "search" or m == "roam", m == "instruction", m == "idle"
 	-- Waiting for a walking route, the arrow points straight at what the walk will lead to.
 	local routing = m == "routing"
 	dial:SetShown(travel or done or act or idle or routing)
@@ -920,6 +1007,14 @@ local function setMode(m)
 			etaColor()
 			etaText:SetText(L["Click the arrow for the next spot"])
 			etaText:Show()
+		elseif m == "roam" then
+			-- Inside the gathering area: what to do there, in the arrow's place.
+			local first, second = roamLines()
+			roamWidth(true)
+			distText:SetText(first or L["Arrived"])
+			etaColor()
+			etaText:SetText(second or "")
+			etaText:SetShown(second ~= nil)
 		end
 	elseif m == "far" then
 		local r, g, b = Nav.RGB("place")
@@ -1023,7 +1118,7 @@ local function applyLook()
 		showArrow(true)
 		tint(tintR, tintG, tintB)
 		travelDistColor()
-	elseif mode == "arrived" or mode == "arrived-underwater" or mode == "submerged" or mode == "water-depth" or mode == "search" or mode == "instruction" or mode == "idle" then
+	elseif mode == "arrived" or mode == "arrived-underwater" or mode == "submerged" or mode == "water-depth" or mode == "search" or mode == "instruction" or mode == "idle" or mode == "roam" then
 		local m = mode
 		mode = nil
 		setMode(m)
@@ -1151,6 +1246,14 @@ local function sample(elapsed)
 		return true
 	end
 	syncLabel(T, routed)
+	-- Resting inside a gathering area (Nav's target.roam): the roam line, not "Arrived".
+	if state == "arrived" then
+		local t = Nav.GetTarget()
+		if t and t.roam and roamLines() then
+			setMode("roam")
+			return true
+		end
+	end
 	if state == "far" or state == "arrived" or state == "search" or state == "nopos" or state == "unmapped" then
 		setMode(state)
 		if state == "unmapped" then
@@ -1279,7 +1382,7 @@ frame:SetScript("OnUpdate", ns.Safe(function(_, elapsed)
 			curAngle = shown
 			setRotation(curAngle)
 		end
-	elseif (mode == "arrived" or mode == "arrived-underwater" or mode == "search") and look.pulse then
+	elseif (mode == "arrived" or mode == "arrived-underwater" or mode == "search" or mode == "roam") and look.pulse then
 		pulse = pulse + elapsed
 		dialPulse(D, pulse)
 	end
@@ -1451,6 +1554,12 @@ function Arrow:Refresh()
 		sample(0)
 	end
 end
+
+-- The area or what it gives changed (the Engine's AREA_CHANGED): the roam line is written again.
+ns.On("AREA_CHANGED", function()
+	if mode == "roam" then mode = nil end
+	Arrow:Refresh()
+end)
 
 -- The catch-up (the guide window's CATCH_UP): the hourglass in the dial's
 -- place, or the arrow back.

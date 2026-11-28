@@ -741,6 +741,48 @@
 --   dungeon tracker
 --   %s / %s for %s
 
+-- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
+-- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
+-- and take its key off this list.
+--   Roam %s for beasts (level %d-%d)
+--   Roam %s for beasts (level %d)
+--   Roam %s for beasts
+--   Loot, then skin them
+--   Roam %s for %s
+--   Roam %s for herbs
+--   Find Herbs shows them on your minimap
+--   Roam %s for ore
+--   Find Minerals shows them on your minimap
+--   Kill and skin it
+--   ~%d beasts (level %d-%d)
+--   ~%d beasts (level %d)
+--   ~%d beasts
+--   ~%d herbs
+--   ~%d veins
+--   safe from %d
+--   you're here
+--   under a minute away
+--   Safe %s area from level %d
+--   Safe herb area from level %d
+--   Safe skinning area from level %d
+--   Safe mining area from level %d
+--   %s is picked clean for now
+--   %s is hunted out for now
+--   %s is mined out for now
+--   Try %s next
+--   Best
+--   Roam near %s, %s, for beasts (level %d-%d)
+--   Roam near %s, %s, for beasts (level %d)
+--   Roam near %s, %s, for beasts
+--   Roam near %s, %s, for %s
+--   Roam near %s, %s, for herbs
+--   Roam near %s, %s, for ore
+--   Near %s, %s, is picked clean for now
+--   Near %s, %s, is hunted out for now
+--   Near %s, %s, is mined out for now
+--   Try near %s, %s, next
+--   Near %s, %s
+
 -- Machine-translated, to be reviewed (the profession and reputation guides' window, 26 Nov 2026): translated by an
 -- AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
 -- keep or fix its line below, and take its key off this list.
@@ -750,7 +792,6 @@
 --   %s a turn-in
 --   about %d to go
 --   Learn %s first
---   %s loop on your map
 --   %s more
 --   %s more, about %s at your last search
 --   Buy it at the Auction House
@@ -766,11 +807,10 @@
 --   Make it
 --   Mine it
 --   Not learned yet
---   Pick it
+--   Gather it
 --   Pick one way:
 --   Requires Level %d-%d
 --   Shopping list
---   Skin it
 --   about %d an hour
 --   about %d min for the rest
 --   %s reached
@@ -1205,6 +1245,21 @@ L["No waypoint"] = "Aucun point de passage"
 L["Arrived underwater"] = "Arrivé sous l'eau"
 L["Under water nearby: swim down to it"] = "Sous l'eau, tout près : nagez jusqu'en bas"
 L["%d yd below you: swim down"] = "%d m sous vous : nagez vers le bas"
+L["Roam %s for beasts (level %d-%d)"] = "Parcourez %s à la recherche de bêtes (niveau %d-%d)"
+L["Roam %s for beasts (level %d)"] = "Parcourez %s à la recherche de bêtes (niveau %d)"
+L["Roam %s for beasts"] = "Parcourez %s à la recherche de bêtes"
+L["Loot, then skin them"] = "Fouillez-les, puis dépecez-les"
+L["Roam %s for %s"] = "Parcourez %s à la recherche de %s"
+L["Roam %s for herbs"] = "Parcourez %s à la recherche d'herbes"
+L["Find Herbs shows them on your minimap"] = "Découverte d'herbes les affiche sur votre minicarte"
+L["Roam %s for ore"] = "Parcourez %s à la recherche de minerai"
+L["Find Minerals shows them on your minimap"] = "Découverte de gisements les affiche sur votre minicarte"
+L["Roam near %s, %s, for beasts (level %d-%d)"] = "Parcourez les environs de %s, %s, à la recherche de bêtes (niveau %d-%d)"
+L["Roam near %s, %s, for beasts (level %d)"] = "Parcourez les environs de %s, %s, à la recherche de bêtes (niveau %d)"
+L["Roam near %s, %s, for beasts"] = "Parcourez les environs de %s, %s, à la recherche de bêtes"
+L["Roam near %s, %s, for %s"] = "Parcourez les environs de %s, %s, à la recherche de %s"
+L["Roam near %s, %s, for herbs"] = "Parcourez les environs de %s, %s, à la recherche d'herbes"
+L["Roam near %s, %s, for ore"] = "Parcourez les environs de %s, %s, à la recherche de minerai"
 
 -- Nav/Layers.lua
 L["Spot %d of %d"] = "Point %d sur %d"
@@ -2293,11 +2348,11 @@ L["A long farm: most of it drops as you level"] = "Farm long : l'essentiel tombe
 L["or the Auction House"] = "ou l'hôtel des ventes"
 L["or %s"] = "ou %s"
 L["Optional: buy at the auction house (/polestar ah)"] = "Facultatif : acheter à l'hôtel des ventes (/polestar ah)"
+-- L["Safe %s loop from level %d"] = ""
 -- L["%s loop"] = ""
 -- L["Farming loop"] = ""
 -- L["%d min a lap"] = ""
 -- L["about %d laps"] = ""
--- L["Safe %s loop from level %d"] = ""
 
 -- UI/GuideFrame.lua
 L["Location"] = "Lieu"
@@ -6170,7 +6225,6 @@ L["%d ready"] = "%d prêtes"
 L["%s a turn-in"] = "%s par remise"
 L["about %d to go"] = "encore environ %d"
 L["Learn %s first"] = "Apprends d'abord %s"
-L["%s loop on your map"] = "circuit en %s sur ta carte"
 L["%s more"] = "encore %s"
 L["%s more, about %s at your last search"] = "encore %s, environ %s à ta dernière recherche"
 L["Buy it at the Auction House"] = "L'acheter à l'hôtel des ventes"
@@ -6186,11 +6240,10 @@ L["Get %d %s"] = "Obtenir %d %s"
 L["Make it"] = "Le fabriquer"
 L["Mine it"] = "Le miner"
 L["Not learned yet"] = "Pas encore appris"
-L["Pick it"] = "Le cueillir"
+L["Gather it"] = "Le récolter"
 L["Pick one way:"] = "Choisis une façon :"
 L["Requires Level %d-%d"] = "Niveau %d-%d requis"
 L["Shopping list"] = "Liste de courses"
-L["Skin it"] = "Le dépecer"
 L["about %d an hour"] = "environ %d par heure"
 L["about %d min for the rest"] = "environ %d min pour le reste"
 L["%s reached"] = "%s atteint"
@@ -6208,6 +6261,31 @@ L["once"] = "une fois"
 L["repeats"] = "répétable"
 L["%d more"] = "%d de plus"
 -- L["%d / %d"] = ""
+L["Kill and skin it"] = "Le tuer et le dépecer"
+L["~%d beasts (level %d-%d)"] = "~%d bêtes (niveau %d-%d)"
+L["~%d beasts (level %d)"] = "~%d bêtes (niveau %d)"
+L["~%d beasts"] = "~%d bêtes"
+L["~%d herbs"] = "~%d herbes"
+L["~%d veins"] = "~%d filons"
+L["safe from %d"] = "sûr dès le niveau %d"
+L["you're here"] = "vous y êtes"
+L["under a minute away"] = "à moins d'une minute"
+L["Safe %s area from level %d"] = "Zone sûre pour %s dès le niveau %d"
+L["Safe herb area from level %d"] = "Zone d'herbes sûre dès le niveau %d"
+L["Safe skinning area from level %d"] = "Zone de dépeçage sûre dès le niveau %d"
+L["Safe mining area from level %d"] = "Zone de minage sûre dès le niveau %d"
+L["%s is picked clean for now"] = "%s est épuisé en herbes pour l'instant"
+L["%s is hunted out for now"] = "%s est vidé de ses bêtes pour l'instant"
+L["%s is mined out for now"] = "%s est épuisé en minerai pour l'instant"
+L["Try %s next"] = "Essayez %s ensuite"
+L["Best"] = "Meilleur"
+L["Near %s, %s, is picked clean for now"] = "Les environs de %s, %s, sont épuisés en herbes pour l'instant"
+L["Near %s, %s, is hunted out for now"] = "Les environs de %s, %s, sont vidés de leurs bêtes pour l'instant"
+L["Near %s, %s, is mined out for now"] = "Les environs de %s, %s, sont épuisés en minerai pour l'instant"
+L["Try near %s, %s, next"] = "Essayez ensuite les environs de %s, %s"
+
+-- Core/KindCraft.lua
+L["Near %s, %s"] = "Près de %s, %s"
 
 -- QoL/Disenchant.lua
 L["%s (or %s)"] = "%s (ou %s)"
@@ -6714,3 +6792,5 @@ L["Disenchants into: %s"] = "Désenchante en : %s"
 -- L["A long farm: bought instead"] = "Récolte longue : achetée à la place"
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth. Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "Votre pierre de foyer parmi les boutons d'action, à côté des boutons d'objet de quête et de ciblage, quand le guide demande de l'utiliser. Raccourci possible. Le bouton de voyage sous la flèche a son propre interrupteur : désactiver celui-ci laisse l'autre actif."
 -- L["None of these has a known place to hand it in."] = "Aucune n'a d'endroit connu où la rendre."
+-- L["%s loop on your map"] = "circuit en %s sur ta carte"
+-- L["Skin it"] = "Le dépecer"

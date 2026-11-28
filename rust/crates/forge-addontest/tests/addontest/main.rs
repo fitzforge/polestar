@@ -46,6 +46,8 @@ mod dsl_farm;
 mod dsl_gossip_wait;
 #[path = "dsl-guide-reward.rs"]
 mod dsl_guide_reward;
+#[path = "dsl-areas.rs"]
+mod dsl_areas;
 #[path = "dsl-loop.rs"]
 mod dsl_loop;
 #[path = "dsl-loops.rs"]
@@ -341,8 +343,6 @@ mod nav;
 mod nav_arrow_eta;
 #[path = "nav-arrow-look.rs"]
 mod nav_arrow_look;
-#[path = "nav-loop-calm.rs"]
-mod nav_loop_calm;
 #[path = "nav-crossings.rs"]
 mod nav_crossings;
 #[path = "nav-e2e.rs"]
