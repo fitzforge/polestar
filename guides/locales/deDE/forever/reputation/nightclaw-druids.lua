@@ -43,7 +43,7 @@ return {
 	-- Step 6: Shadowgale Forest
 	-- {npc:257944} Elegael Thornpaw · {item:265105} Lady's Tear Moss
 	-- plural, as words: Al'Aketh Footsoldiers = {npc:252665} Al'Aketh Footsoldier · Bloody Heirlooms = {item:265141} Bloody Heirloom · Shadowgale Shrieklings = {npc:256092} Shadowgale Shriekling
-	["The Al'Aketh Footsoldiers and Stormchasers camp just north of {npc:257944} and drop the Bloody Heirlooms (and ears, about one kill in four). The Shadowgale Shrieklings flying west of her drop the feathers; the {item:265105} grows on the trees along the stream west of her."] = "Die Al'Aketh Footsoldiers und Stormchasers lagern knapp nördlich von {npc:257944} und lassen die Bloody Heirlooms fallen (und Ohren, etwa bei jedem vierten Kill). Die Shadowgale Shrieklings, die westlich von ihr fliegen, lassen die Federn fallen; die {item:265105} wächst an den Bäumen am Bach westlich von ihr.",
+	["The Al'Aketh Footsoldiers and Stormchasers camp just north of {npc:257944} and drop the Bloody Heirlooms (and ears, about one kill in four). The Shadowgale Shrieklings flying west of her drop the feathers; the {item:265105} grows on the trees along the stream west of her."] = "Die Fußsoldaten und Sturmjäger der Al'Aketh lagern knapp nördlich von {npc:257944} und lassen die blutigen Erbstücke fallen (und Ohren, etwa bei jedem vierten Kill). Die Schattenwindkreischlinge, die westlich von ihr fliegen, lassen die Federn fallen; die {item:265105} wächst an den Bäumen am Bach westlich von ihr.",
 	-- {npc:254151} Vayn Moongaze
 	["ears for {npc:254151}: keep every one"] = "Ohren für {npc:254151}: behalte jedes",
 
@@ -70,7 +70,7 @@ return {
 	["Ears at the {area:16629}"] = "Ohren am {area:16629}",
 	-- {area:16629} Shrine of Akir · {area:16626} Gustberry Lowlands · {area:16638} Valanaar
 	-- plural, as words: Honor Guards = {npc:3083} Honor Guard
-	["The best ears are south of the forest at the {area:16629}: Skypriests drop one in more than half their kills, Guardians in four of ten, Spiritcallers and Honor Guards in a third. The {area:16626} just north-west of {area:16638} are next best (Brawlers and Pillagers, about four in ten). All cultists are level 8 to 10."] = "Die besten Ohren liegen südlich des Waldes am {area:16629}: Skypriests lassen in mehr als der Hälfte ihrer Kills eines fallen, Guardians in vier von zehn, Spiritcallers und Honor Guards in einem Drittel. Die {area:16626} knapp nordwestlich von {area:16638} sind die zweitbesten (Brawlers und Pillagers, etwa vier von zehn). Alle Kultisten sind Stufe 8 bis 10.",
+	["The best ears are south of the forest at the {area:16629}: Skypriests drop one in more than half their kills, Guardians in four of ten, Spiritcallers and Honor Guards in a third. The {area:16626} just north-west of {area:16638} are next best (Brawlers and Pillagers, about four in ten). All cultists are level 8 to 10."] = "Die besten Ohren liegen südlich des Waldes am {area:16629}: Himmelspriester der Al'Aketh lassen in mehr als der Hälfte ihrer Kills eines fallen, Wächter der Al'Aketh in vier von zehn, Geistrufer der Al'Aketh und Ehrenwachen in einem Drittel. Die {area:16626} knapp nordwestlich von {area:16638} sind die zweitbesten (Schläger und Plünderer der Al'Aketh, etwa vier von zehn). Alle Kultisten sind Stufe 8 bis 10.",
 
 	-- Step 11: Mercy Falls on Deaf Ears
 	-- {npc:254151} Vayn Moongaze
