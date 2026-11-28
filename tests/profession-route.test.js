@@ -20,7 +20,10 @@ const { loadRoute, checkRoute, TIP_MAX, IMPERATIVE } = require('../tools/lib/pro
 
 // The guides a route builds: the crafting guide and the paired guide on top of it, and the gathering guides
 // (routes/<profession>.json with `"kind": "gathering"`, gathering/steps.js).
-const ROUTED = ['blacksmithing', 'mining-blacksmithing', 'mining', 'herbalism', 'skinning', 'fishing', 'lockpicking'];
+const ROUTED = ['blacksmithing', 'mining-blacksmithing', 'alchemy', 'herbalism-alchemy', 'tailoring', 'leatherworking', 'skinning-leatherworking', 'tailoring-enchanting', 'enchanting', 'engineering', 'mining-engineering', 'first-aid', 'cooking', 'mining', 'herbalism', 'skinning', 'fishing', 'lockpicking'];
+const slugOf = (name) => String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+// The profession a routed guide levels by its route: the crafting one of a pair (its file name ends with it).
+const profOf = (d, name) => Object.values(d.professions).find((p) => p && p.recipes && name.endsWith(slugOf(p.name)) && (p.kind !== 'secondary' || name === slugOf(p.name)));
 const read = (name) => fs.readFileSync(path.join(ROOT, 'guides', 'forever', 'professions', `${name}.guide`), 'utf8');
 const exists = (name) => fs.existsSync(path.join(ROOT, 'guides', 'forever', 'professions', `${name}.guide`));
 
@@ -76,9 +79,11 @@ test('every step says what, where, how many and when it is done, on its own', ()
 			assert.ok(goals.every((g) => placed(g) || anywhere(g)), `${at}: a goal with no place: ${goals.map((g) => g.verb).join(', ')}`);
 			assert.ok(goals.every((g) => counted(g, s)), `${at}: a material or craft without a count`);
 			// One action: the goals of a step are one verb (a get's ways are its choice rows: collect, a vendor and
-			// the Auction House).
-			// A skill step's gotos are where the skill is earned (Lockpicking's boxes), not a second action.
-			const verbs = new Set(goals.map((g) => (g.verb === 'auction' || g.verb === 'collect' || g.verb === 'task' ? 'get' : g.verb === 'buy' && goals.some((x) => x.verb === 'collect' || x.verb === 'auction') ? 'get' : g.verb === 'goto' && goals.some((x) => x.verb === 'skill') ? 'skill' : g.verb)));
+			// the Auction House). An `either` task or kit beside the action is its other way out ("No green items left
+			// to break", a Basic Campfire Kit beside the cooking fires), not a second action. A skill step's gotos are
+			// where the skill is earned (Lockpicking's boxes), not a second action.
+			const main = goals.filter((g) => !(/^(task|use)$/.test(g.verb) && /\beither\b/.test(g.rest)));
+			const verbs = new Set((main.length ? main : goals).map((g) => (g.verb === 'auction' || g.verb === 'collect' || g.verb === 'task' ? 'get' : g.verb === 'buy' && goals.some((x) => x.verb === 'collect' || x.verb === 'auction') ? 'get' : g.verb === 'goto' && goals.some((x) => x.verb === 'skill') ? 'skill' : g.verb)));
 			assert.ok(verbs.size === 1, `${at}: more than one action (${[...verbs].join(', ')})`);
 		}
 	}
@@ -88,8 +93,8 @@ test('the route rules: recipe learnable, materials got, tools and stations befor
 	const d = loadData();
 	for (const name of ROUTED.filter(exists)) {
 		const steps = stepsOf(read(name));
-		const prof = Object.values(d.professions).find((p) => name.endsWith(p.name.toLowerCase()) && p.recipes && p.kind !== 'secondary');
-		if (!prof) continue; // Fishing crafts nothing
+		const prof = profOf(d, name);
+		if (!prof || name === 'fishing') continue; // Fishing crafts nothing
 		const recipes = new Map(prof.recipes.map((r) => [r.spell, r]));
 		const known = new Set(prof.recipes.filter((r) => Number(r.learnedAt) <= 1 && !r.cost && r.source === 'trainer').map((r) => r.spell));
 		const got = new Set();
@@ -126,8 +131,8 @@ test('the route rules: recipe learnable, materials got, tools and stations befor
 test('a trainer visit learns every recipe of the rank the skill already allows: no second trip', { skip }, () => {
 	const d = loadData();
 	for (const name of ROUTED.filter(exists)) {
-		const prof = Object.values(d.professions).find((p) => name.endsWith(p.name.toLowerCase()) && p.recipes && p.kind !== 'secondary');
-		if (!prof) continue; // Fishing and Lockpicking learn no trainer recipes
+		const prof = profOf(d, name);
+		if (!prof || name === 'fishing' || name === 'lockpicking') continue; // Fishing and Lockpicking learn no trainer recipes
 		const recipes = new Map(prof.recipes.map((r) => [r.spell, r]));
 		let skill = 1;
 		const visits = []; // trainer visits outside fork ways: { npcs, skill }
@@ -136,7 +141,8 @@ test('a trainer visit learns every recipe of the rank the skill already allows: 
 				const until = /\buntil (\d+)/.exec(g.rest);
 				if (g.verb === 'craft' && until && recipes.has(Number(g.rest.split(' ')[0]))) skill = Math.max(skill, Number(until[1]));
 				const m = /^(\d+) npc ([\d,]+)/.exec(g.rest);
-				if (g.verb !== 'learn' || !m || s.when.length) continue;
+				// A repeat of an earlier learn (for a player who loads the guide past it) is no trip: done at once.
+				if (g.verb !== 'learn' || !m || s.when.length || /^Taught at /.test(s.tip || '')) continue;
 				const r = recipes.get(Number(m[1]));
 				if (!r) continue;
 				const early = visits.find((v) => v.npcs === m[2] && v.skill >= Number(r.learnedAt) && v.skill < skill);
