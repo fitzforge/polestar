@@ -15651,7 +15651,8 @@ function Own.hereCollect(list, live, pc)
 		-- skipped at once.
 		local all = ns.CharState().behind
 		local behind = type(all) == "table" and all[guide.id] or nil
-		-- Pick-ups a profession learned since opened behind the player (Own.noteOpened, #2749).
+		-- Pick-ups a profession learned since opened behind the player (Own.noteOpened, #2749), while the
+		-- step's `when` still holds now: a camp item learned since (`!knows`) closes its Camping 101 again (#4613).
 		local opens = ns.CharState().opened
 		local opened = type(opens) == "table" and opens[guide.id] or nil
 		for i = 1, #idx, 2 do
@@ -15666,6 +15667,7 @@ function Own.hereCollect(list, live, pc)
 			-- skip moves the route past the step, not past the other quests' items in it (#3385).
 			local leftWork = s < live and not back and not carried and Own.skipLeftWork(s, goal, live)
 			local fresh = s < live and not back and opened ~= nil and goal.t == "accept" and opened[q] == true
+				and Own.whenFails(steps[s]) == nil
 			if (back and Own.behindApplies(steps[s], goal)) or (not back and (s > live or carried or leftWork or fresh)) then
 				local g = idx[i + 1]
 				local on = C.IsOnQuest(q)
