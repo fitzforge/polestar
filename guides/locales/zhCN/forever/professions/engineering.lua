@@ -192,8 +192,10 @@ return {
 
 	-- Step 39: Get 15 Wool Cloth
 	-- {item:2592} Wool Cloth
+	["Get {item:2592}"] = "获取{item:2592}",
+	-- {item:2592} Wool Cloth · {skill:202} Engineering · {spell:3953} Bronze Framework
+	["You need 19 {item:2592} for {skill:202} 150-225: {spell:3953}. Humanoids of level 15-30 drop it, and what you loot as you level counts. The arrow takes you to the best farm for your level: mobs at or below it first, then the most {item:2592} per minute and the nearest; it picks again as you level. The guide window shows the kills and minutes it takes there and a second choice. Or buy them at the Auction House."] = "",
 	["Get 15 {item:2592}"] = "",
-	-- plural, as words: Whirring Bronze Gizmos = {spell:3942} Whirring Bronze Gizmo
 	["For 15 Whirring Bronze Gizmos."] = "",
 
 	-- Step 40: Get 30 Bronze Bars
@@ -327,7 +329,62 @@ return {
 	["Craft 3 Iron Grenades until 195"] = "",
 	["About 3 crafts."] = "",
 
-	-- Step 72: Get 18 Mithril Bars
+	-- Step 67: Schematic: Thorium Tube
+	-- {item:16047} Schematic: Thorium Tube · {item:16000} Thorium Tube · {skill:202} Engineering · {npc:260565} Kor'gar · {zone:2548} Riverglades · {npc:11185} Xizzer Fizzbolt · {zone:1452} Winterspring
+	["{item:16047} teaches {item:16000} ({skill:202} 275) for 1g 60s. Sold by {npc:260565} ({zone:2548}) and {npc:11185} ({zone:1452}), limited stock."] = "{item:16047}用于学习{item:16000}（需要{skill:202}275），售价1金60银。出售者：{npc:260565}（{zone:2548}）和{npc:11185}（{zone:1452}），限量供应。",
+
+	-- Step 68: Get Mithril Bar (Alliance)
+	-- {item:3860} Mithril Bar · {skill:202} Engineering · {item:10512} Hi-Impact Mithril Slugs · {item:10513} Mithril Gyro-Shot · {object:2040} Mithril Deposit · {skill:186} Mining · {item:3858} Mithril Ore · {zone:1425} The Hinterlands
+	["You need 118 {item:3860} for {skill:202} 225-300: {item:10512} and {item:10513}. Mine {object:2040} ({skill:186} 175) for {item:3858} and smelt it at a forge ({skill:186} 175). The densest cluster of {object:2040} in {zone:1425} is marked. Or buy them at the Auction House."] = "",
+
+	-- Step 69: Get Mithril Bar (Horde)
+	-- {item:3860} Mithril Bar · {skill:202} Engineering · {item:10512} Hi-Impact Mithril Slugs · {item:10513} Mithril Gyro-Shot · {object:2040} Mithril Deposit · {skill:186} Mining · {item:3858} Mithril Ore · {zone:1443} Desolace
+	["You need 118 {item:3860} for {skill:202} 225-300: {item:10512} and {item:10513}. Mine {object:2040} ({skill:186} 175) for {item:3858} and smelt it at a forge ({skill:186} 175). The densest cluster of {object:2040} in {zone:1443} is marked. Or buy them at the Auction House."] = "",
+
+	-- Step 70: Get Solid Stone (Alliance)
+	-- {item:7912} Solid Stone · {skill:202} Engineering · {item:10512} Hi-Impact Mithril Slugs · {item:10513} Mithril Gyro-Shot · {skill:186} Mining · {object:2040} Mithril Deposit · {zone:1425} The Hinterlands · {zone:1444} Feralas · {zone:1447} Azshara
+	-- was: ["212 {item:7912} for {item:10512} and {item:10513}: {skill:186}: {object:2040} (skill 175) in {zone:1425} (40-50), {zone:1444} (40-50) and {zone:1447} (45-55). The densest cluster of {object:2040} in {zone:1425} is marked."] = "准备 212 个 {item:7912}，用于 {item:10512} 和 {item:10513}：通过 {skill:186} 开采 {object:2040}（技能 175），产地有 {zone:1425}（40-50 级）、{zone:1444}（40-50 级）和 {zone:1447}（45-55 级）。已标记 {zone:1425} 中 {object:2040} 最密集的区域。"
+	["You need 212 {item:7912} for {skill:202} 225-300: {item:10512} and {item:10513}. {skill:186}: {object:2040} (skill 175) in {zone:1425} (40-50), {zone:1444} (40-50) and {zone:1447} (45-55). The densest cluster of {object:2040} in {zone:1425} is marked. Or buy them at the Auction House."] = "",
+
+	-- Step 71: Get Solid Stone (Horde)
+	-- {item:7912} Solid Stone · {skill:202} Engineering · {item:10512} Hi-Impact Mithril Slugs · {item:10513} Mithril Gyro-Shot · {skill:186} Mining · {object:2040} Mithril Deposit · {zone:1443} Desolace · {zone:1425} The Hinterlands · {zone:1444} Feralas
+	-- was: ["212 {item:7912} for {item:10512} and {item:10513}: {skill:186}: {object:2040} (skill 175) in {zone:1443} (30-40), {zone:1425} (40-50) and {zone:1444} (40-50). The densest cluster of {object:2040} in {zone:1443} is marked."] = "为{item:10512}和{item:10513}准备212个{item:7912}：通过{skill:186}在{zone:1443}（30-40级）、{zone:1425}（40-50级）和{zone:1444}（40-50级）开采{object:2040}（需要技能175）。已标记{zone:1443}中{object:2040}最密集的区域。"
+	["You need 212 {item:7912} for {skill:202} 225-300: {item:10512} and {item:10513}. {skill:186}: {object:2040} (skill 175) in {zone:1443} (30-40), {zone:1425} (40-50) and {zone:1444} (40-50). The densest cluster of {object:2040} in {zone:1443} is marked. Or buy them at the Auction House."] = "",
+
+	-- Step 72: Get Thorium Bar (Alliance)
+	-- {item:12359} Thorium Bar
+	["Get {item:12359} (Alliance)"] = "",
+	-- {item:12359} Thorium Bar · {skill:202} Engineering · {item:15994} Thorium Widget · {item:16000} Thorium Tube · {object:324} Small Thorium Vein · {skill:186} Mining · {item:10620} Thorium Ore · {zone:1419} Blasted Lands
+	["You need 156 {item:12359} for {skill:202} 225-300: {item:15994} and {item:16000}. Mine {object:324} ({skill:186} 245) for {item:10620} and smelt it at a forge ({skill:186} 250). The densest cluster of {object:324} in {zone:1419} is marked. Or buy them at the Auction House."] = "",
+
+	-- Step 73: Get Thorium Bar (Horde)
+	-- {item:12359} Thorium Bar
+	["Get {item:12359} (Horde)"] = "",
+	-- {item:12359} Thorium Bar · {skill:202} Engineering · {item:15994} Thorium Widget · {item:16000} Thorium Tube · {object:324} Small Thorium Vein · {skill:186} Mining · {item:10620} Thorium Ore · {zone:1448} Felwood
+	["You need 156 {item:12359} for {skill:202} 225-300: {item:15994} and {item:16000}. Mine {object:324} ({skill:186} 245) for {item:10620} and smelt it at a forge ({skill:186} 250). The densest cluster of {object:324} in {zone:1448} is marked. Or buy them at the Auction House."] = "",
+
+	-- Step 74: Get Runecloth
+	-- {item:14047} Runecloth
+	["Get {item:14047}"] = "获取{item:14047}",
+	-- {item:14047} Runecloth · {skill:202} Engineering · {item:15994} Thorium Widget
+	["You need 24 {item:14047} for {skill:202} 225-300: {item:15994}. Humanoids of level 45-60 drop it, and what you loot as you level counts. The arrow takes you to the best farm for your level: mobs at or below it first, then the most {item:14047} per minute and the nearest; it picks again as you level. The guide window shows the kills and minutes it takes there and a second choice. Or buy them at the Auction House."] = "",
+
+	-- Step 75: Hi-Impact Mithril Slugs to 245
+	-- {item:10512} Hi-Impact Mithril Slugs
+	["{item:10512} to 245"] = "将{item:10512}做到 245",
+	-- {item:10512} Hi-Impact Mithril Slugs · {item:3860} Mithril Bar · {item:10505} Solid Blasting Powder
+	["{item:10512} is yellow at 225 (yellow 210, green 230, grey 250): about 62 crafts to 245. Each takes 1 {item:3860} and 1 {item:10505} and makes 200. Make the 50 {item:10505} first. Use the 12 {item:10505} you made earlier; the counts above leave them out. One {item:3860} and one {item:10505} a craft; hunters buy the slugs. Needs an anvil nearby. If you got here without learning {item:10505} and {item:10512}, learn them now: an earlier step teaches them."] = "{item:10512}在225时为黄色（黄色210，绿色230，灰色250）：大约制作62次到245。每次需要1个{item:3860}和1个{item:10505}，产出200个。先做50个{item:10505}。用上你之前做的12个{item:10505}；上面的数量不包括它们。每次一个{item:3860}和一个{item:10505}；猎人会买子弹。需要附近有铁砧。如果你到这里还没学会{item:10505}和{item:10512}，现在就学：之前的步骤会教。",
+
+	-- Step 76: Engineering recipes at 245
+	-- {skill:202} Engineering
+	["{skill:202} recipes at 245"] = "{skill:202} 245 级配方",
+	-- {skill:202} Engineering · {spell:12621} Mithril Gyro-Shot
+	["Back to an {skill:202} trainer: {spell:12621} (from 245)."] = "返回{skill:202}训练师处，学习{spell:12621}（技能 245 起可学）。",
+
+	-- Step 77: Mithril Gyro-Shot to 265
+	-- {item:10513} Mithril Gyro-Shot
+	["{item:10513} to 265"] = "制作{item:10513}，提升至 265",
+	-- {item:10513} Mithril Gyro-Shot · {item:3860} Mithril Bar · {item:10505} Solid Blasting Powder
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
 	["Get 18 Mithril Bars"] = "",
 	-- {skill:186} Mining

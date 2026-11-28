@@ -13,8 +13,10 @@ return {
 
 	-- Step 2: Get 144 Linen Cloth
 	-- {item:2589} Linen Cloth
+	["Get {item:2589}"] = "获取{item:2589}",
+	-- {item:2589} Linen Cloth · {item:1251} Linen Bandage
+	["You need 41 {item:2589} for {item:1251} (1-40). {item:2589} drops from humanoids of level 5-20, and what you loot as you level counts. The arrow takes you to the best farm for your level: mobs at or below it first, then the most {item:2589} per minute and the nearest; it picks again as you level. The guide window shows the kills and minutes it takes there and a second choice. Or buy them at the Auction House."] = "",
 	["Get 144 {item:2589}"] = "",
-	-- plural, as words: Linen Bandages = {item:1251} Linen Bandage · Heavy Linen Bandages = {item:2581} Heavy Linen Bandage
 	["For 50 Linen Bandages and 47 Heavy Linen Bandages."] = "",
 
 	-- Step 3: Craft 50 Linen Bandages until 40
@@ -52,8 +54,10 @@ return {
 
 	-- Step 10: Get 154 Wool Cloth
 	-- {item:2592} Wool Cloth
+	["Get {item:2592}"] = "获取{item:2592}",
+	-- {item:2592} Wool Cloth · {spell:3277} Wool Bandage
+	["You need 49 {item:2592} for {spell:3277} (80-115). {item:2592} drops from humanoids of level 15-30, and what you loot as you level counts. The arrow takes you to the best farm for your level: mobs at or below it first, then the most {item:2592} per minute and the nearest; it picks again as you level. The guide window shows the kills and minutes it takes there and a second choice. Or buy them at the Auction House."] = "",
 	["Get 154 {item:2592}"] = "",
-	-- plural, as words: Wool Bandages = {spell:3277} Wool Bandage · Heavy Wool Bandages = {spell:3278} Heavy Wool Bandage
 	["For 52 Wool Bandages and 51 Heavy Wool Bandages."] = "",
 
 	-- Step 11: Learn Wool Bandage
@@ -76,8 +80,10 @@ return {
 
 	-- Step 15: Get 132 Silk Cloth
 	-- {item:4306} Silk Cloth
+	["Get {item:4306}"] = "获取{item:4306}",
+	-- {item:4306} Silk Cloth · {item:6450} Silk Bandage
+	["You need 42 {item:4306} for {item:6450} (150-180). {item:4306} drops from humanoids of level 25-45, and what you loot as you level counts. The arrow takes you to the best farm for your level: mobs at or below it first, then the most {item:4306} per minute and the nearest; it picks again as you level. The guide window shows the kills and minutes it takes there and a second choice. Or buy them at the Auction House."] = "",
 	["Get 132 {item:4306}"] = "",
-	-- plural, as words: Silk Bandages = {item:6450} Silk Bandage · Heavy Silk Bandages = {item:6451} Heavy Silk Bandage
 	["For 44 Silk Bandages and 44 Heavy Silk Bandages."] = "",
 
 	-- Step 16: Learn Silk Bandage
@@ -93,8 +99,29 @@ return {
 	-- {item:16084} Expert First Aid - Under Wraps · {npc:13476} Balai Lok'Wein
 	["Buy {item:16084} · {npc:13476}"] = "",
 
-	-- Step 19: Read Expert First Aid - Under Wraps
-	-- {item:16084} Expert First Aid - Under Wraps
+	-- Step 20: Get Mageweave Cloth
+	-- {item:4338} Mageweave Cloth
+	["Get {item:4338}"] = "获取{item:4338}",
+	-- {item:4338} Mageweave Cloth · {item:8544} Mageweave Bandage
+	["You need 18 {item:4338} for {item:8544} (210-225). {item:4338} drops from humanoids of level 35-50, and what you loot as you level counts. The arrow takes you to the best farm for your level: mobs at or below it first, then the most {item:4338} per minute and the nearest; it picks again as you level. The guide window shows the kills and minutes it takes there and a second choice. Or buy them at the Auction House."] = "",
+
+	-- Step 21: Mageweave Bandage (210-225)
+	-- {item:8544} Mageweave Bandage · {item:16113} Manual: Mageweave Bandage · {skill:129} First Aid
+	["{item:8544} is yellow from 210 (yellow at 210, green at 240, grey at 270): about 18 crafts to 225. Bandages need no fire: craft them anywhere. Read the {item:16113} you bought with Expert {skill:129} to learn it; without one, the vendor who sold you the book sells it too."] = "{item:8544}从210起为黄色（210黄色，240绿色，270灰色）：大约制作18次到225。绷带不需要火：随处都能做。阅读你随专家级{skill:129}一起买的{item:16113}来学会它；如果没有，卖书给你的商人也卖它。",
+
+	-- Step 22: Trauma
+	["Trauma"] = "创伤",
+	-- {skill:129} First Aid · {quest:6624} Triage · {zone:1455} Ironforge · {item:14047} Runecloth
+	["Artisan {skill:129} comes from the {quest:6624} quest. It needs skill 225 and level 35; the {skill:129} trainer in {zone:1455} sends you to the doctor in Theramore. Bring the Mageweave (about 74) and {item:14047} (about 65) for 225-300 now: bandages need no fire, so you craft 225-300 beside the doctor, who teaches the Artisan bandages."] = "专家级{skill:129}来自{quest:6624}任务。需要技能225和等级35；{zone:1455}的{skill:129}训练师会派你去塞拉摩找医生。现在就带上225-300所需的魔纹布（约74）和{item:14047}（约65）：绷带不需要火，所以你可以在教授专家级绷带的医生旁边练到300。",
+
+	-- Step 23: Trauma
+	-- {skill:129} First Aid · {quest:6622} Triage · {zone:1454} Orgrimmar · {area:321} Hammerfall · {item:14047} Runecloth
+	["Artisan {skill:129} comes from the {quest:6622} quest. It needs skill 225 and level 35; the {skill:129} trainer in {zone:1454} sends you to the doctor in {area:321}. Bring the Mageweave (about 74) and {item:14047} (about 65) for 225-300 now: bandages need no fire, so you craft 225-300 beside the doctor, who teaches the Artisan bandages."] = "专家级{skill:129}来自{quest:6622}任务。需要技能225和等级35；{zone:1454}的{skill:129}训练师会派你去{area:321}找医生。现在就带上225-300所需的魔纹布（约74）和{item:14047}（约65）：绷带不需要火，所以你可以在教授专家级绷带的医生旁边练到300。",
+
+	-- Step 24: Triage
+	-- {quest:6624} Triage
+	-- plural, as words: Triage Bandages = {item:16991} Triage Bandage
+	["{quest:6624}: the doctor hands you Triage Bandages; use those, not your own. Fifteen wounded soldiers lie inside: bandage the critically injured first, then the badly injured, then the injured, before any die (show the health bars with Ctrl+V). Turn the quest in the moment fifteen are saved: the others keep dying, and too many deaths fail it even after it reads complete. If it fails, abandon it and take it again."] = "{quest:6624}：医生会给你急救绷带；用这些，不要用你自己的。里面躺着十五名伤兵：在他们死亡前，先包扎危重伤员，再包扎重伤员，最后是伤员（按Ctrl+V显示生命条）。救满十五人后立即交还任务：其他人会继续死亡，死亡过多即使显示已完成也会失败。如果失败，放弃任务并重新接受。",
 	["Read {item:16084}"] = "",
 	-- {skill:129} First Aid
 	["It teaches Expert {skill:129} from your bags."] = "",
@@ -158,8 +185,11 @@ return {
 	-- {quest:6622} Triage
 	["{quest:6622} asks for level 35."] = "",
 
-	-- Step 32: Accept Alliance Trauma
-	-- {quest:6625} Alliance Trauma
+	-- Step 32: Get Runecloth
+	-- {item:14047} Runecloth
+	["Get {item:14047}"] = "获取{item:14047}",
+	-- {item:14047} Runecloth · {item:14529} Runecloth Bandage
+	["You need 65 {item:14047} for {item:14529} (260-300). {item:14047} drops from humanoids of level 45-60, and what you loot as you level counts. The arrow takes you to the best farm for your level: mobs at or below it first, then the most {item:14047} per minute and the nearest; it picks again as you level. The guide window shows the kills and minutes it takes there and a second choice. Or buy them at the Auction House."] = "",
 	["Accept {quest:6625}"] = "",
 
 	-- Step 33: Hand in Alliance Trauma

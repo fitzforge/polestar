@@ -26,9 +26,16 @@ return {
 	-- {item:6218} Runed Copper Rod
 	["Craft 1 {item:6218}"] = "",
 	-- {skill:333} Enchanting
-	["It takes {skill:333} to about 2. A tool: it stays in your bags, and every enchant needs it."] = "",
+	["{skill:333} 1-75: vendor goods"] = "{skill:333} 1–75：商人材料",
+	-- {item:6217} Copper Rod · {item:247786} Mote of Magic · {zone:1453} Stormwind City · {npc:1318} Jessara Cordell · {zone:1454} Orgrimmar · {npc:3346} Kithas
+	["Buy the whole bracket's share in one go: 1 {item:6217} (1s 24c) and 32 {item:247786} (3s 20c); about 4s 44c in all. The arrow picks the nearest seller of your faction ({zone:1453}: {npc:1318}; {zone:1454}: {npc:3346})."] = "一次买齐本阶段所需的1根{item:6217}（1银24铜）和32份{item:247786}（3银20铜），总计约4银44铜。箭头会指向最近的本阵营商人，{zone:1453}找{npc:1318}，{zone:1454}找{npc:3346}。",
 
-	-- Step 5: Disenchant your green items until 20 · Disenchant: Professions tab (K by default)
+	-- Step 3: Get Strange Dust
+	-- {item:10940} Strange Dust
+	["Get {item:10940}"] = "获取{item:10940}",
+	-- {item:10940} Strange Dust · {skill:333} Enchanting · {spell:7420} Enchant Chest - Inferior Stamina
+	["You need 51 {item:10940} for {skill:333} 1-75: {spell:7420}. {skill:333}: disenchant green items of item level 5-20. Or buy them at the Auction House."] = "",
+	["It takes {skill:333} to about 2. A tool: it stays in your bags, and every enchant needs it."] = "",
 	["Disenchant your green items until 20 · Disenchant: Professions tab (K by default)"] = "",
 	["Nearly every item gives a point below 20."] = "",
 	["No green items left to break"] = "",
@@ -44,7 +51,47 @@ return {
 	-- {spell:7420} Enchant Chest - Inferior Stamina
 	["For 50 {spell:7420}."] = "",
 
-	-- Step 8: Learn Enchant Chest - Inferior Stamina
+	-- Step 7: Journeyman Enchanting
+	-- {skill:333} Enchanting
+	["Journeyman {skill:333}"] = "中级{skill:333}",
+	-- {skill:333} Enchanting · {npc:5157} Gimble Thistlefuzz · {zone:1455} Ironforge · {npc:1317} Lucan Cordell · {zone:1453} Stormwind City · {npc:4213} Taladan · {zone:1457} Darnassus · {npc:7949} Xylinnia Starshine · {zone:1444} Feralas · {npc:3345} Godan · {zone:1454} Orgrimmar · {npc:4616} Lavinia Crowe · {zone:1458} Undercity · {npc:3011} Teg Dawnstrider · {zone:1456} Thunder Bluff · {spell:7771} Enchant Cloak - Minor Protection · {item:1210} Shadowgem · {item:6338} Silver Rod · {item:10938} Lesser Magic Essence · {item:10940} Strange Dust · {item:11083} Soul Dust
+	["Journeyman raises the cap from 75 to 150 for 5s (Classic's price; Forever's is not in the data); it needs {skill:333} 50 and character level 10, so you can take it on any visit from 50. Not every {skill:333} trainer teaches it: Alliance {npc:5157} ({zone:1455}), {npc:1317} ({zone:1453}), {npc:4213} ({zone:1457}) and {npc:7949} ({zone:1444}); Horde {npc:3345} ({zone:1454}), {npc:4616} ({zone:1458}) and {npc:3011} ({zone:1456}). The arrow picks the nearest of your faction. Learn now: {spell:7771} (from 70, 2s). 75-150 takes about 2s of recipes, plus 1 {item:1210}, 1 {item:6338}, 4 {item:10938}, 121 {item:10940} and 20 {item:11083} to gather or buy."] = "中级训练可将上限从75提高到150，费用5银币（这是经典版价格；数据中没有无限服的价格）；需要 {skill:333} 50及角色10级，因此从50点起，任何一次拜访都可以学习。并非所有 {skill:333} 训练师都会教：联盟有 {npc:5157}（{zone:1455}）、{npc:1317}（{zone:1453}）、{npc:4213}（{zone:1457}）和 {npc:7949}（{zone:1444}）；部落有 {npc:3345}（{zone:1454}）、{npc:4616}（{zone:1458}）和 {npc:3011}（{zone:1456}）。箭头会选择最近的本阵营训练师。现在学习：{spell:7771}（70点起可学，2银币）。75—150阶段的配方费用约2银币，另需收集或购买1颗 {item:1210}、1根 {item:6338}、4份 {item:10938}、121份 {item:10940} 和20份 {item:11083}。",
+
+	-- Step 8: Enchanting 75-150: vendor goods
+	-- {skill:333} Enchanting
+	["{skill:333} 75-150: vendor goods"] = "{skill:333} 75-150：商人材料",
+	-- {item:10938} Lesser Magic Essence
+	["Buy the whole bracket's share in one go: 4 {item:10938} (32s). The arrow picks the nearest seller of your faction. {item:10938}: no vendor of the other faction sells it; that side gathers or buys it at the Auction House (next steps)."] = "一次买齐本阶段的用量：4个{item:10938}（32银币）。箭头会指向本阵营最近的商人。{item:10938}：另一阵营没有商人出售；该阵营需要自己获取或在拍卖行购买（见后续步骤）。",
+
+	-- Step 9: Get Shadowgem
+	-- {item:1210} Shadowgem
+	["Get {item:1210}"] = "获取{item:1210}",
+	-- {item:1210} Shadowgem · {skill:333} Enchanting · {item:6339} Runed Silver Rod · {object:1731} Copper Vein · {object:1732} Tin Vein · {object:1733} Silver Vein
+	["You need 1 {item:1210} for {skill:333} 75-150: {item:6339}. {item:1210} turns up in about one {object:1731}, {object:1732} or {object:1733} in 100: keep the ones you find while mining. Or buy it at the Auction House."] = "",
+
+	-- Step 10: Get Silver Rod
+	-- {item:6338} Silver Rod
+	["Get {item:6338}"] = "获取{item:6338}",
+	-- {item:6338} Silver Rod · {skill:333} Enchanting · {item:6339} Runed Silver Rod · {skill:164} Blacksmithing
+	["You need 1 {item:6338} for {skill:333} 75-150: {item:6339}. {skill:164}: {item:6338}. Or buy it at the Auction House."] = "",
+
+	-- Step 11: Get Strange Dust
+	-- {item:10940} Strange Dust · {skill:333} Enchanting · {spell:7420} Enchant Chest - Inferior Stamina · {spell:7771} Enchant Cloak - Minor Protection · {item:6339} Runed Silver Rod
+	["You need 121 {item:10940} for {skill:333} 75-150: {spell:7420}, {spell:7771} and {item:6339}. {skill:333}: disenchant green items of item level 5-20. Or buy them at the Auction House."] = "",
+
+	-- Step 12: Get Soul Dust
+	-- {item:11083} Soul Dust
+	["Get {item:11083}"] = "获取{item:11083}",
+	-- {item:11083} Soul Dust · {skill:333} Enchanting · {spell:13501} Enchant Bracer - Lesser Stamina
+	["You need 20 {item:11083} for {skill:333} 75-150: {spell:13501}. {skill:333}: disenchant green items of item level 21-30. Or buy them at the Auction House."] = "",
+
+	-- Step 13: Enchanting 75-150: Auction House
+	-- {skill:333} Enchanting
+	["{skill:333} 75-150: Auction House"] = "{skill:333} 75-150：拍卖行",
+	-- {item:10938} Lesser Magic Essence
+	["What 75-150 takes that the Auction House sells and no step above farms: 4 {item:10938}. The counts drop by what your bags, bank and mail hold."] = "附魔75–150阶段需要4份{item:10938}，前面的步骤没有安排获取，可以在拍卖行购买。所需数量会扣除背包、银行和邮件中已有的材料。",
+
+	-- Step 14: Enchant Chest - Inferior Stamina to 90
 	-- {spell:7420} Enchant Chest - Inferior Stamina
 	["Learn {spell:7420}"] = "",
 
@@ -163,12 +210,22 @@ return {
 
 	-- Step 32: Get 1 Iridescent Pearl
 	-- {item:5500} Iridescent Pearl
-	["Get 1 {item:5500}"] = "",
-	-- {item:11130} Runed Golden Rod
-	["For 1 {item:11130}."] = "",
+	["Get {item:5500} (Alliance)"] = "获取{item:5500}（联盟）",
+	-- {item:5500} Iridescent Pearl · {skill:333} Enchanting · {item:11130} Runed Golden Rod
+	-- plural, as words: Giant Clams = {object:2744} Giant Clam
+	["You need 1 {item:5500} for {skill:333} 150-225: {item:11130}. Open the Giant Clams at the marked spot. Or buy it at the Auction House."] = "",
 
-	-- Step 33: Get 1 Greater Astral Essence · Disenchant: Professions tab (K by default)
+	-- Step 19: Get Iridescent Pearl (Horde)
+	-- {item:5500} Iridescent Pearl
+	["Get {item:5500} (Horde)"] = "获取{item:5500}（部落）",
+
+	-- Step 20: Get Greater Astral Essence
 	-- {item:11082} Greater Astral Essence
+	["Get {item:11082}"] = "获取{item:11082}",
+	-- {item:11082} Greater Astral Essence · {skill:333} Enchanting · {item:11130} Runed Golden Rod
+	["You need 1 {item:11082} for {skill:333} 150-225: {item:11130}. {skill:333}: disenchant green items of item level 16-25. Or buy it at the Auction House."] = "",
+	["Get 1 {item:5500}"] = "",
+	["For 1 {item:11130}."] = "",
 	["Get 1 {item:11082} · Disenchant: Professions tab (K by default)"] = "",
 
 	-- Step 34: Get 1 Soul Dust · Disenchant: Professions tab (K by default)
@@ -177,9 +234,30 @@ return {
 
 	-- Step 35: Get 1 Golden Rod
 	-- {item:11128} Golden Rod
-	["Get 1 {item:11128}"] = "",
+	["Get {item:11128}"] = "获取{item:11128}",
+	-- {item:11128} Golden Rod · {skill:333} Enchanting · {item:11130} Runed Golden Rod · {skill:164} Blacksmithing
+	["You need 1 {item:11128} for {skill:333} 150-225: {item:11130}. {skill:164}: {item:11128}. Or buy it at the Auction House."] = "",
 
-	-- Step 36: Train Expert Enchanting
+	-- Step 23: Get Greater Mystic Essence
+	-- {item:11135} Greater Mystic Essence
+	["Get {item:11135}"] = "获取{item:11135}",
+	-- {item:11135} Greater Mystic Essence · {skill:333} Enchanting · {item:11145} Runed Truesilver Rod
+	["You need 1 {item:11135} for {skill:333} 150-225: {item:11145}. {skill:333}: disenchant green items of item level 26-35. Or buy it at the Auction House."] = "",
+
+	-- Step 24: Get Vision Dust
+	-- {item:11137} Vision Dust
+	["Get {item:11137}"] = "获取{item:11137}",
+	-- {item:11137} Vision Dust · {skill:333} Enchanting · {item:11145} Runed Truesilver Rod · {spell:13746} Enchant Cloak - Greater Defense
+	["You need 21 {item:11137} for {skill:333} 150-225: {item:11145} and {spell:13746}. {skill:333}: disenchant green items of item level 31-40. Or buy them at the Auction House."] = "",
+
+	-- Step 25: Get Truesilver Rod
+	-- {item:11144} Truesilver Rod
+	["Get {item:11144}"] = "获取{item:11144}",
+	-- {item:11144} Truesilver Rod · {skill:333} Enchanting · {item:11145} Runed Truesilver Rod · {skill:164} Blacksmithing
+	["You need 1 {item:11144} for {skill:333} 150-225: {item:11145}. {skill:164}: {item:11144}. Or buy it at the Auction House."] = "",
+
+	-- Step 26: Enchanting 150-225: Auction House
+	["Get 1 {item:11128}"] = "",
 	-- {skill:333} Enchanting
 	["Train Expert {skill:333}"] = "",
 	["Needs level 20."] = "",
@@ -231,8 +309,8 @@ return {
 
 	-- Step 46: Get 1 Black Pearl
 	-- {item:7971} Black Pearl
+	["What 150-225 takes that the Auction House sells and no step above farms: 1 {item:7971}. The counts drop by what your bags, bank and mail hold."] = "附魔150–225阶段需要1颗{item:7971}，前面的步骤没有安排获取，可以在拍卖行购买。所需数量会扣除背包、银行和邮件中已有的材料。",
 	["Get 1 {item:7971}"] = "",
-	-- {item:11145} Runed Truesilver Rod
 	["For 1 {item:11145}."] = "",
 
 	-- Step 47: Get 1 Greater Mystic Essence · Disenchant: Professions tab (K by default)

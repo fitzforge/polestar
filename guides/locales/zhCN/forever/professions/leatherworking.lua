@@ -63,11 +63,12 @@ return {
 	["Craft 20 {spell:3756} until 60"] = "",
 	["About 20 crafts."] = "",
 
-	-- Step 12: Buy 84 Coarse Thread
-	-- {item:2320} Coarse Thread
+	-- Step 19: Get Elixir of Minor Agility
+	-- {item:2457} Elixir of Minor Agility
+	["Get {item:2457}"] = "获取{item:2457}",
+	-- {item:2457} Elixir of Minor Agility · {skill:165} Leatherworking · {item:7285} Nimble Leather Gloves · {skill:171} Alchemy
+	["You need 24 {item:2457} for {skill:165} 75-150: {item:7285}. {skill:171}: {item:2457}. Or buy them at the Auction House."] = "",
 	["Buy 84 {item:2320}"] = "",
-	-- {spell:3756} Embossed Leather Gloves · {spell:3759} Embossed Leather Pants
-	-- plural, as words: Fine Leather Belts = {spell:3763} Fine Leather Belt
 	["For 10 {spell:3756}, 10 {spell:3759} and 22 Fine Leather Belts."] = "",
 
 	-- Step 13: Buy 95 Salt
@@ -298,8 +299,56 @@ return {
 	-- {item:8193} Nightscape Pants
 	["For 36 {item:8193}."] = "",
 
-	-- Step 59: Buy 36 Black Dye
-	-- {item:2325} Black Dye
+	-- Step 43: Artisan Leatherworking
+	-- {skill:165} Leatherworking
+	["Artisan {skill:165}"] = "专家级{skill:165}",
+	-- {skill:165} Leatherworking · {npc:11097} Drakk Stonehand · {zone:1425} The Hinterlands · {npc:11098} Hahrana Ironhide · {zone:1444} Feralas · {spell:19058} Rugged Armor Kit · {item:8170} Rugged Leather · {item:14047} Runecloth
+	["Artisan raises the cap from 225 to 300; it needs {skill:165} 200 and character level 35, so you can take it on any visit from 200. Only a few trainers teach it: Alliance {npc:11097} ({zone:1425}); Horde {npc:11098} ({zone:1444}). The arrow picks the nearest of your faction. Learn now: {spell:19058} (from 225). 225-300 takes about 3g 40s of recipes and 44g 90s of vendor goods, plus 1029 {item:8170} and 430 {item:14047} to gather or buy."] = "大师级将上限从225提高到300；需要{skill:165}200、角色35级，因此达到200后每次路过都可学习。只有少数训练师教授：联盟为{npc:11097}（{zone:1425}）；部落为{npc:11098}（{zone:1444}）。箭头会选择本阵营最近的一位。现在学习：{spell:19058}（225起）。225-300约需3金40银学习配方、44金90银购买商人物品，另需收集或购买1029个{item:8170}和430个{item:14047}。",
+
+	-- Step 44: Leatherworking 225-300: vendor goods
+	-- {skill:165} Leatherworking
+	["{skill:165} 225-300: vendor goods"] = "{skill:165} 225–300：商人材料",
+	-- {item:2325} Black Dye · {item:14341} Rune Thread · {zone:1453} Stormwind City · {npc:1347} Alexandra Bolero · {npc:5565} Jillian Tanner · {zone:1454} Orgrimmar · {npc:3364} Borya · {npc:3366} Tamar
+	["Buy the whole bracket's share in one go: 39 {item:2325} (3g 90s) and 82 {item:14341} (41g); about 44g 90s in all. The arrow picks the nearest seller of your faction ({zone:1453}: {npc:1347} and {npc:5565}; {zone:1454}: {npc:3364} and {npc:3366})."] = "一次买齐本阶段所需的39份{item:2325}（3金90银）和82份{item:14341}（41金），总计约44金90银。箭头会指向最近的本阵营商人，{zone:1453}找{npc:1347}或{npc:5565}，{zone:1454}找{npc:3364}或{npc:3366}。",
+
+	-- Step 45: Pattern: Wicked Leather Gauntlets
+	-- {item:15725} Pattern: Wicked Leather Gauntlets · {item:15083} Wicked Leather Gauntlets · {skill:165} Leatherworking · {npc:12942} Leonard Porter · {zone:1422} Western Plaguelands · {npc:12943} Werg Thickblade
+	["{item:15725} teaches {item:15083} ({skill:165} 235) for 1g 20s. Sold by Alliance: {npc:12942} ({zone:1422}), limited stock; Horde: {npc:12943} ({zone:1422}), limited stock. Its sellers keep one or two in stock that come back some time after a sale; it binds when picked up, so the Auction House never has it."] = "{item:15725} 可教会制作 {item:15083}（{skill:165} 235），售价 1 金 20 银。出售者：联盟 {npc:12942}（{zone:1422}），限量；部落 {npc:12943}（{zone:1422}），限量。商人通常只备一两份，售出一段时间后补货；它是拾取绑定，拍卖行不会有售。",
+
+	-- Step 46: Pattern: Runic Leather Headband
+	-- {item:15756} Pattern: Runic Leather Headband · {item:15094} Runic Leather Headband · {skill:165} Leatherworking · {npc:12941} Jase Farlane · {zone:1423} Eastern Plaguelands
+	["{item:15756} teaches {item:15094} ({skill:165} 265) for 2g 20s. Sold by {npc:12941} ({zone:1423}), limited stock. Its sellers keep one or two in stock that come back some time after a sale; it binds when picked up, so the Auction House never has it."] = "{item:15756}用于学习{item:15094}（需要{skill:165}265），售价2金20银。由{npc:12941}（{zone:1423}）限量出售。商人库存为1-2份，售出一段时间后才会补货；此图样拾取绑定，拍卖行买不到。",
+
+	-- Step 47: Get Rugged Leather (Alliance)
+	-- {item:8170} Rugged Leather
+	-- was: ["{item:8170} (Alliance)"] = "{item:8170}（联盟）"
+	["Get {item:8170} (Alliance)"] = "",
+	-- {item:8170} Rugged Leather · {skill:165} Leatherworking · {item:15564} Rugged Armor Kit · {item:15083} Wicked Leather Gauntlets · {item:15094} Runic Leather Headband · {skill:393} Skinning · {npc:8598} Frenzied Plaguehound · {npc:8596} Plaguehound Runt
+	-- was: ["1029 {item:8170} for {item:15564}, {item:15083} and {item:15094}: {skill:393}: beasts of level 48-60. Skin {npc:8598}, Plaguehound and {npc:8596} here (level 48-60); the {skill:393} guide routes this."] = "为{item:15564}、{item:15083}和{item:15094}准备1029张{item:8170}：{skill:393}：剥取48-60级野兽。在这里剥取{npc:8598}、瘟疫犬和{npc:8596}（48-60级）；{skill:393}指南有对应路线。"
+	["You need 1029 {item:8170} for {skill:165} 225-300: {item:15564}, {item:15083} and {item:15094}. {skill:393}: beasts of level 48-60. Skin {npc:8598}, Plaguehound and {npc:8596} here (level 48-60); the {skill:393} guide routes this. Or buy them at the Auction House."] = "",
+
+	-- Step 48: Get Rugged Leather (Horde)
+	-- {item:8170} Rugged Leather
+	-- was: ["{item:8170} (Horde)"] = "{item:8170}（部落）"
+	["Get {item:8170} (Horde)"] = "",
+	-- {item:8170} Rugged Leather · {skill:165} Leatherworking · {item:15564} Rugged Armor Kit · {item:15083} Wicked Leather Gauntlets · {item:15094} Runic Leather Headband · {skill:393} Skinning · {npc:6369} Coralshell Tortoise · {npc:8760} Mosshoof Stag · {npc:6380} Thunderhead Consort · {npc:6379} Thunderhead Patriarch · {npc:6378} Thunderhead Skystormer · {npc:6377} Thunderhead Stagwing
+	-- was: ["1029 {item:8170} for {item:15564}, {item:15083} and {item:15094}: {skill:393}: beasts of level 48-60. Skin {npc:6369}, {npc:8760}, {npc:6380}, {npc:6379}, {npc:6378} and {npc:6377} here (level 48-60); the {skill:393} guide routes this."] = "为{item:15564}、{item:15083}和{item:15094}准备1029张{item:8170}：{skill:393}：剥取48-60级野兽。在这里剥取{npc:6369}、{npc:8760}、{npc:6380}、{npc:6379}、{npc:6378}和{npc:6377}（48-60级）；{skill:393}指南有对应路线。"
+	["You need 1029 {item:8170} for {skill:165} 225-300: {item:15564}, {item:15083} and {item:15094}. {skill:393}: beasts of level 48-60. Skin {npc:6369}, {npc:8760}, {npc:6380}, {npc:6379}, {npc:6378} and {npc:6377} here (level 48-60); the {skill:393} guide routes this. Or buy them at the Auction House."] = "",
+
+	-- Step 49: Get Runecloth
+	-- {item:14047} Runecloth
+	["Get {item:14047}"] = "获取{item:14047}",
+	-- {item:14047} Runecloth · {skill:165} Leatherworking · {item:15094} Runic Leather Headband
+	["You need 430 {item:14047} for {skill:165} 225-300: {item:15094}. Humanoids of level 45-60 drop it, and what you loot as you level counts. The arrow takes you to the best farm for your level: mobs at or below it first, then the most {item:14047} per minute and the nearest; it picks again as you level. The guide window shows the kills and minutes it takes there and a second choice. Or buy them at the Auction House."] = "",
+
+	-- Step 50: Rugged Armor Kit to 239
+	-- {item:15564} Rugged Armor Kit
+	["{item:15564} to 239"] = "制作{item:15564}，提升至 239",
+	-- {item:15564} Rugged Armor Kit · {item:8170} Rugged Leather · {npc:7866} Peter Galen · {zone:1447} Azshara · {npc:7867} Thorkaf Dragoneye · {zone:1418} Badlands · {item:8204} Tough Scorpid Gloves · {zone:1446} Tanaris · {item:8165} Worn Dragonscale · {npc:7868} Sarah Tanner · {zone:1427} Searing Gorge · {npc:7869} Brumn Winterhoof · {zone:1417} Arathi Highlands · {item:7077} Heart of Fire · {item:7079} Globe of Water · {item:7075} Core of Earth · {item:7081} Breath of Wind · {npc:7870} Caryssia Moonhunter · {zone:1444} Feralas · {npc:7871} Se'Jib · {zone:1434} Stranglethorn Vale · {item:8211} Wild Leather Vest · {npc:7852} Pratt McGrubben · {npc:7854} Jangdor Swiftstrider · {item:279941} Tanning Rack
+	-- plural, as words: Tough Scorpid Breastplates = {item:8203} Tough Scorpid Breastplate
+	["{item:15564} is yellow at 225 (yellow 225, green 235, grey 245): about 23 crafts to 239. Each takes 5 {item:8170}. Five {item:8170} a craft. Specialisation (optional): at 225 and character level 40. Dragonscale: {npc:7866} ({zone:1447}) or {npc:7867} ({zone:1418}) wants 2 Tough Scorpid Breastplates, 2 {item:8204} (patterns drop from the Wastewander bandits in {zone:1446}) and 10 {item:8165}. Elemental: {npc:7868} ({zone:1427}) or {npc:7869} ({zone:1417}) wants 2 each of {item:7077}, {item:7079}, {item:7075} and {item:7081}. Tribal (from 235): {npc:7870} ({zone:1444}) or {npc:7871} ({zone:1434}) wants a {item:8211} and Helmet, after the Wild Leather quests from {npc:7852} or {npc:7854} in {zone:1444}. On Forever the specialisation patterns need a {item:279941}. You can take only one; none is needed for 300, and the beta never tested them (it stopped at level 30)."] = "{item:15564} 在技能225时为黄色（225变黄，235变绿，245变灰）：大约制作23次升到239。每次需要5张 {item:8170}。每次需五张 {item:8170}。专精（可选）：需要技能225、角色40级。龙鳞制皮：{npc:7866}（{zone:1447}）或 {npc:7867}（{zone:1418}）需要2件硬化蝎壳胸甲、2件 {item:8204}（图样由 {zone:1446} 的废土强盗掉落）和10片 {item:8165}。元素制皮：{npc:7868}（{zone:1427}）或 {npc:7869}（{zone:1417}）需要 {item:7077}、{item:7079}、{item:7075} 和 {item:7081} 各2份。部族制皮（235起）：先完成 {zone:1444} 的 {npc:7852} 或 {npc:7854} 提供的蛮皮系列任务，再向 {npc:7870}（{zone:1444}）或 {npc:7871}（{zone:1434}）交一件 {item:8211} 和一件蛮皮头盔。在无限服中，专精图样需要 {item:279941}。只能选择一种专精；升到300不需要专精，而且测试版从未测试这些内容（测试止于30级）。",
+
+	-- Step 51: Wicked Leather Gauntlets to 269
 	["Buy 36 {item:2325}"] = "",
 	-- {item:15083} Wicked Leather Gauntlets
 	["For 36 {item:15083}."] = "",

@@ -41,10 +41,11 @@ return {
 	["Craft 55 {item:6290} until 50"] = "",
 	["About 55 crafts."] = "",
 
-	-- Step 8: Get 55 Raw Longjaw Mud Snapper
-	-- {item:6289} Raw Longjaw Mud Snapper
+	-- Step 8: Herb Baked Egg (1-50)
+	-- {item:6888} Herb Baked Egg · {object:29784} Basic Campfire · {skill:185} Cooking · {item:2678} Mild Spices · {zone:1438} Teldrassil · {item:6889} Small Egg · {zone:1439} Darkshore · {item:6290} Brilliant Smallfish · {npc:6286} Zarrin · {area:186} Dolanaar · {item:5472} Kaldorei Spider Kabob
+	-- plural, as words: Small Spider Legs = {item:5465} Small Spider Leg
+	["{item:6888} is orange from 1 (yellow at 45, green at 65, grey at 85): about 50 crafts to 50. Cook at any fire: a town hearth or your own {object:29784}. {item:6888} comes with {skill:185} (the client teaches it with the skill); {item:2678} are a cooking vendor's. The Strigid owls of {zone:1438} drop a {item:6889} more often than not, and {zone:1439}'s moonkin drop them too. Fishers can cook {item:6290} (recipe 40c) from Rut'theran's waters instead, and {npc:6286} in {area:186} gives Recipe of the Kaldorei (seven Small Spider Legs from the Webwood spiders) for {item:5472}, orange from 10 to 50."] = "{item:6888} ist ab 1 orange (gelb bei 45, grün bei 65, grau bei 85): etwa 50 Herstellungen bis 50. Koch an jedem Feuer: einem Stadtfeuer oder deinem eigenen {object:29784}. {item:6888} kommt mit {skill:185} (der Client bringt es mit der Fertigkeit bei); {item:2678} verkaufen Kochhändler. Die Strigideulen in {zone:1438} lassen meistens ein {item:6889} fallen, und auch die Moonkin in {zone:1439} lassen sie fallen. Angler können stattdessen {item:6290} (Rezept 40c) aus den Gewässern von Rut'theran kochen, und {npc:6286} in {area:186} gibt für {item:5472} Rezept der Kaldorei (sieben kleine Spinnenbeine von den Spinnen im Webwood), orange von 10 bis 50.",
 	["Get 55 {item:6289}"] = "",
-	-- {item:4592} Longjaw Mud Snapper
 	["For 55 {item:4592}."] = "",
 
 	-- Step 9: Train Journeyman Cooking
@@ -144,8 +145,140 @@ return {
 	-- {item:12228} Recipe: Roast Raptor · {npc:2821} Keena · {npc:4879} Ogg'marr · {npc:1148} Nerrist · {npc:12245} Vendor-Tron 1000
 	["Buy {item:12228} · {npc:2821}, {npc:4879}, {npc:1148} or {npc:12245}"] = "",
 
-	-- Step 32: Use Recipe: Roast Raptor
-	-- {item:12228} Recipe: Roast Raptor
+	-- Step 22: Crab Cake (90-130)
+	-- {spell:2544} Crab Cake · {object:29784} Basic Campfire · {skill:185} Cooking · {zone:1436} Westfall · {spell:3376} Curiously Tasty Omelet
+	["{spell:2544} is orange from 90 (yellow at 115, green at 135, grey at 155): about 44 crafts to 130. Cook at any fire: a town hearth or your own {object:29784}. Any {skill:185} trainer teaches it from skill 75 for 2s. Crawlers line the whole {zone:1436} coast. Cook it to 130, where {spell:3376} takes over."] = "{spell:2544} ist ab 90 orange (gelb bei 115, grün bei 135, grau bei 155): etwa 44 Herstellungen bis 130. Koch an jedem Feuer: einem Stadtfeuer oder deinem eigenen {object:29784}. Jeder {skill:185}-Lehrer bringt es ab Fertigkeit 75 für 2s bei. Krabben säumen die ganze Küste von {zone:1436}. Koch es bis 130, dann übernimmt {spell:3376}.",
+
+	-- Step 23: Smoked Bear Meat: shopping
+	-- {item:6890} Smoked Bear Meat
+	["{item:6890}: shopping"] = "{item:6890}: Einkauf",
+	["The arrow picks the nearest vendor of your faction for each item."] = "Der Pfeil wählt für jeden Gegenstand den nächsten Händler deiner Fraktion.",
+
+	-- Step 24: Get Bear Meat
+	-- {item:3173} Bear Meat
+	["Get {item:3173}"] = "Sammle {item:3173}",
+	-- {item:3173} Bear Meat · {item:6890} Smoked Bear Meat · {npc:1189} Black Bear Patriarch · {zone:1432} Loch Modan
+	["You need 30 {item:3173} for {item:6890} (50-80). It drops from {npc:1189} (39%) in {zone:1432}. The arrow takes you to the best farm for your level: mobs at or below it first, then the most per minute and the nearest; it picks again as you level. The guide window shows the kills and minutes it takes there and a second choice. Or buy them at the Auction House."] = "Du brauchst 30 {item:3173} für {item:6890} (50-80). Es fällt von {npc:1189} (39%) in {zone:1432}. Der Pfeil führt dich zur besten Farm für deine Stufe: zuerst Gegner auf oder unter deiner Stufe, dann die meisten pro Minute und die nächsten; er wählt beim Leveln neu. Das Guide-Fenster zeigt die Kills und Minuten dort sowie eine zweite Wahl. Oder kaufe sie im Auktionshaus.",
+
+	-- Step 25: Smoked Bear Meat (50-80)
+	-- {item:6890} Smoked Bear Meat · {object:29784} Basic Campfire · {item:6892} Recipe: Smoked Bear Meat · {zone:1432} Loch Modan
+	["{item:6890} is orange from 50 (yellow at 80, green at 100, grey at 120): about 30 crafts to 80. Cook at any fire: a town hearth or your own {object:29784}. {item:6892} costs 2s 50c at its vendor; the arrow picks the nearest one of your faction. Black bears roam the hills of {zone:1432}."] = "{item:6890} ist ab 50 orange (gelb bei 80, grün bei 100, grau bei 120): etwa 30 Herstellungen bis 80. Koch an jedem Feuer: einem Stadtfeuer oder deinem eigenen {object:29784}. {item:6892} kostet 2s 50c beim Händler; der Pfeil wählt den nächsten deiner Fraktion. Schwarzbären streifen durch die Hügel von {zone:1432}.",
+
+	-- Step 26: Dry Pork Ribs: shopping
+	-- {spell:2546} Dry Pork Ribs
+	["{spell:2546}: shopping"] = "{spell:2546}: Einkauf",
+	-- {item:2678} Mild Spices
+	["The arrow picks the nearest vendor of your faction for each item. You need 52 {item:2678} (1s 10c)."] = "Der Pfeil wählt für jeden Gegenstand den nächsten Händler deiner Fraktion. Du brauchst 52 {item:2678} (1s 10c).",
+
+	-- Step 27: Get Boar Ribs
+	-- {item:2677} Boar Ribs
+	["Get {item:2677}"] = "Sammle {item:2677}",
+	-- {item:2677} Boar Ribs · {spell:2546} Dry Pork Ribs · {npc:1191} Mangy Mountain Boar · {zone:1432} Loch Modan
+	["You need 52 {item:2677} for {spell:2546} (80-130). It drops from {npc:1191} (31%) in {zone:1432}. The arrow takes you to the best farm for your level: mobs at or below it first, then the most per minute and the nearest; it picks again as you level. The guide window shows the kills and minutes it takes there and a second choice. Or buy them at the Auction House."] = "Du brauchst 52 {item:2677} für {spell:2546} (80-130). Es fällt von {npc:1191} (31%) in {zone:1432}. Der Pfeil führt dich zur besten Farm für deine Stufe: zuerst Gegner auf oder unter deiner Stufe, dann die meisten pro Minute und die nächsten; er wählt beim Leveln neu. Das Guide-Fenster zeigt die Kills und Minuten dort sowie eine zweite Wahl. Oder kaufe sie im Auktionshaus.",
+
+	-- Step 28: Dry Pork Ribs (80-130)
+	-- {spell:2546} Dry Pork Ribs · {object:29784} Basic Campfire · {skill:185} Cooking · {zone:1432} Loch Modan · {spell:3376} Curiously Tasty Omelet
+	["{spell:2546} is orange from 80 (yellow at 120, green at 140, grey at 160): about 52 crafts to 130. Cook at any fire: a town hearth or your own {object:29784}. Any {skill:185} trainer teaches it from skill 80 for 1s 50c. Mountain boars roam all of {zone:1432}. Cook it to 130, where {spell:3376} takes over."] = "{spell:2546} ist ab 80 orange (gelb bei 120, grün bei 140, grau bei 160): etwa 52 Herstellungen bis 130. Koch an jedem Feuer: einem Stadtfeuer oder deinem eigenen {object:29784}. Jeder {skill:185}-Lehrer bringt es ab Fertigkeit 80 für 1s 50c bei. Bergeber streifen durch ganz {zone:1432}. Koch es bis 130, dann übernimmt {spell:3376}.",
+
+	-- Step 29: Boiled Clams: shopping
+	-- {item:5525} Boiled Clams
+	["{item:5525}: shopping"] = "{item:5525}: Einkauf",
+	-- {item:159} Refreshing Spring Water
+	["The arrow picks the nearest vendor of your faction for each item. You need 40 {item:159} (2s)."] = "Der Pfeil wählt für jeden Gegenstand den nächsten Händler deiner Fraktion. Du brauchst 40 {item:159} (2s).",
+
+	-- Step 30: Get Clam Meat
+	-- {item:5503} Clam Meat
+	["Get {item:5503}"] = "Sammle {item:5503}",
+	-- {item:5503} Clam Meat · {item:5525} Boiled Clams · {npc:3812} Clattering Crawler · {npc:3814} Spined Crawler · {npc:3944} Wrathtail Priestess · {zone:1439} Darkshore
+	-- plural, as words: Small Barnacled Clams = {item:5523} Small Barnacled Clam
+	["You need 40 {item:5503} for {item:5525} (50-90). It comes in Small Barnacled Clams, which {npc:3812} (42%), {npc:3814} (42%), {npc:3944} (42%) in {zone:1439} drop: open each one. The arrow takes you to the best farm for your level: mobs at or below it first, then the most per minute and the nearest; it picks again as you level. The guide window shows the kills and minutes it takes there and a second choice."] = "Du brauchst 40 {item:5503} für {item:5525} (50-90). Es kommt in kleinen rankenfüßigen Muscheln vor, die {npc:3812} (42%), {npc:3814} (42%), {npc:3944} (42%) in {zone:1439} fallen lassen: Öffne jede. Der Pfeil führt dich zur besten Farm für deine Stufe: zuerst Gegner auf oder unter deiner Stufe, dann die meisten pro Minute und die nächsten; er wählt beim Leveln neu. Das Guide-Fenster zeigt die Kills und Minuten dort sowie eine zweite Wahl.",
+
+	-- Step 31: Boiled Clams (50-90)
+	-- {item:5525} Boiled Clams · {object:29784} Basic Campfire · {skill:185} Cooking · {item:2674} Crawler Meat · {spell:2544} Crab Cake
+	["{item:5525} is orange from 50 (yellow at 90, green at 110, grey at 130): about 40 crafts to 90. Cook at any fire: a town hearth or your own {object:29784}. Any {skill:185} trainer teaches it from skill 50 for 1s. The same coastal crawlers drop {item:2674} for {spell:2544} next: keep it."] = "{item:5525} ist ab 50 orange (gelb bei 90, grün bei 110, grau bei 130): etwa 40 Herstellungen bis 90. Koch an jedem Feuer: einem Stadtfeuer oder deinem eigenen {object:29784}. Jeder {skill:185}-Lehrer bringt es ab Fertigkeit 50 für 1s bei. Dieselben Küstenkrabben lassen {item:2674} für das nächste {spell:2544} fallen: Behalte es.",
+
+	-- Step 33: Get Crawler Meat
+	-- {item:2674} Crawler Meat · {spell:2544} Crab Cake · {npc:3814} Spined Crawler · {npc:3812} Clattering Crawler · {zone:1439} Darkshore
+	["You need 44 {item:2674} for {spell:2544} (90-130). It drops from {npc:3814} (42%), {npc:3812} (40%) in {zone:1439}. The arrow takes you to the best farm for your level: mobs at or below it first, then the most per minute and the nearest; it picks again as you level. The guide window shows the kills and minutes it takes there and a second choice. Or buy them at the Auction House."] = "Du brauchst 44 {item:2674} für {spell:2544} (90-130). Es fällt von {npc:3814} (42%), {npc:3812} (40%) in {zone:1439}. Der Pfeil führt dich zur besten Farm für deine Stufe: zuerst Gegner auf oder unter deiner Stufe, dann die meisten pro Minute und die nächsten; er wählt beim Leveln neu. Das Guide-Fenster zeigt die Kills und Minuten dort sowie eine zweite Wahl. Oder kaufe sie im Auktionshaus.",
+
+	-- Step 34: Crab Cake (90-130)
+	-- {spell:2544} Crab Cake · {object:29784} Basic Campfire · {skill:185} Cooking · {zone:1439} Darkshore · {spell:3376} Curiously Tasty Omelet
+	["{spell:2544} is orange from 90 (yellow at 115, green at 135, grey at 155): about 44 crafts to 130. Cook at any fire: a town hearth or your own {object:29784}. Any {skill:185} trainer teaches it from skill 75 for 2s. Crawlers line the whole {zone:1439} coast. Cook it to 130, where {spell:3376} takes over."] = "{spell:2544} ist ab 90 orange (gelb bei 115, grün bei 135, grau bei 155): etwa 44 Herstellungen bis 130. Koch an jedem Feuer: einem Stadtfeuer oder deinem eigenen {object:29784}. Jeder {skill:185}-Lehrer bringt es ab Fertigkeit 75 für 2s bei. Krabben säumen die ganze Küste von {zone:1439}. Koch es bis 130, dann übernimmt {spell:3376}.",
+
+	-- Step 35: Strider Stew: shopping
+	-- {item:5477} Strider Stew
+	["{item:5477}: shopping"] = "{item:5477}: Einkauf",
+	-- {item:4536} Shiny Red Apple
+	["The arrow picks the nearest vendor of your faction for each item. You need 52 {item:4536} (2s 75c)."] = "Der Pfeil wählt für jeden Gegenstand den nächsten Händler deiner Fraktion. Du brauchst 52 {item:4536} (2s 75c).",
+
+	-- Step 36: Get Strider Meat
+	-- {item:5469} Strider Meat
+	["Get {item:5469}"] = "Sammle {item:5469}",
+	-- {item:5469} Strider Meat · {item:5477} Strider Stew · {npc:3246} Fleeting Plainstrider · {zone:1413} The Barrens
+	["You need 52 {item:5469} for {item:5477} (50-100). It drops from {npc:3246} (32%) in {zone:1413}. The arrow takes you to the best farm for your level: mobs at or below it first, then the most per minute and the nearest; it picks again as you level. The guide window shows the kills and minutes it takes there and a second choice. Or buy them at the Auction House."] = "Du brauchst 52 {item:5469} für {item:5477} (50-100). Es fällt von {npc:3246} (32%) in {zone:1413}. Der Pfeil führt dich zur besten Farm für deine Stufe: zuerst Gegner auf oder unter deiner Stufe, dann die meisten pro Minute und die nächsten; er wählt beim Leveln neu. Das Guide-Fenster zeigt die Kills und Minuten dort sowie eine zweite Wahl. Oder kaufe sie im Auktionshaus.",
+
+	-- Step 37: Strider Stew (50-100)
+	-- {item:5477} Strider Stew · {object:29784} Basic Campfire · {item:5486} Recipe: Strider Stew
+	["{item:5477} is orange from 50 (yellow at 90, green at 110, grey at 130): about 52 crafts to 100. Cook at any fire: a town hearth or your own {object:29784}. {item:5486} costs 4s 40c at its vendor; the arrow picks the nearest one of your faction."] = "{item:5477} ist ab 50 orange (gelb bei 90, grün bei 110, grau bei 130): etwa 52 Herstellungen bis 100. Koch an jedem Feuer: einem Stadtfeuer oder deinem eigenen {object:29784}. {item:5486} kostet 4s 40c beim Händler; der Pfeil wählt den nächsten deiner Fraktion.",
+
+	-- Step 38: Crispy Lizard Tail: shopping
+	-- {item:5479} Crispy Lizard Tail
+	["{item:5479}: shopping"] = "{item:5479}: Einkauf",
+	-- {item:2692} Hot Spices
+	["The arrow picks the nearest vendor of your faction for each item. You need 30 {item:2692} (12s)."] = "Der Pfeil wählt für jeden Gegenstand den nächsten Händler deiner Fraktion. Du brauchst 30 {item:2692} (12s).",
+
+	-- Step 39: Get Thunder Lizard Tail
+	-- {item:5470} Thunder Lizard Tail
+	["Get {item:5470}"] = "Sammle {item:5470}",
+	-- {item:5470} Thunder Lizard Tail · {item:5479} Crispy Lizard Tail · {npc:3239} Thunderhead · {zone:1413} The Barrens
+	["You need 30 {item:5470} for {item:5479} (100-130). It drops from {npc:3239} (59%), Owatanka (35%) in {zone:1413}. The arrow takes you to the best farm for your level: mobs at or below it first, then the most per minute and the nearest; it picks again as you level. The guide window shows the kills and minutes it takes there and a second choice. Or buy them at the Auction House."] = "Du brauchst 30 {item:5470} für {item:5479} (100-130). Es fällt von {npc:3239} (59%), Owatanka (35%) in {zone:1413}. Der Pfeil führt dich zur besten Farm für deine Stufe: zuerst Gegner auf oder unter deiner Stufe, dann die meisten pro Minute und die nächsten; er wählt beim Leveln neu. Das Guide-Fenster zeigt die Kills und Minuten dort sowie eine zweite Wahl. Oder kaufe sie im Auktionshaus.",
+
+	-- Step 40: Crispy Lizard Tail (100-130)
+	-- {item:5479} Crispy Lizard Tail · {object:29784} Basic Campfire · {item:5488} Recipe: Crispy Lizard Tail · {npc:3489} Zargh · {item:3735} Recipe: Hot Lion Chops
+	["{item:5479} is orange from 100 (yellow at 140, green at 160, grey at 180): about 30 crafts to 130. Cook at any fire: a town hearth or your own {object:29784}. {item:5488} costs 4s at its vendor; the arrow picks the nearest one of your faction. {npc:3489}, the butcher beside this vendor at the Crossroads, sells {item:3735} (18s), the recipe after Expert: buy it now."] = "{item:5479} ist ab 100 orange (gelb bei 140, grün bei 160, grau bei 180): etwa 30 Herstellungen bis 130. Koch an jedem Feuer: einem Stadtfeuer oder deinem eigenen {object:29784}. {item:5488} kostet 4s beim Händler; der Pfeil wählt den nächsten deiner Fraktion. {npc:3489}, der Metzger neben diesem Händler am Crossroads, verkauft {item:3735} (18s), das Rezept nach der Expertenstufe: Kauf es jetzt.",
+
+	-- Step 41: Expert Cooking
+	-- {skill:185} Cooking
+	["Expert {skill:185}"] = "Experte: {skill:185}",
+	-- {skill:185} Cooking · {item:16072} Expert Cookbook
+	["Expert {skill:185} raises the cap to 225; it needs skill 125 and character level 20: it is a book, {item:16072} (1g); the arrow picks its nearest seller for your faction. Buy it and read it."] = "Die Expertenstufe von {skill:185} erhöht das Limit auf 225; sie erfordert Fertigkeit 125 und Charakterstufe 20: Es ist ein Buch, {item:16072} (1g); der Pfeil wählt den nächsten Verkäufer für deine Fraktion. Kauf es und lies es.",
+	-- {item:16072} Expert Cookbook · {skill:185} Cooking
+	["Buy and read {item:16072} (Expert {skill:185})"] = "Kaufe und lies {item:16072} ({skill:185}, Experte)",
+
+	-- Step 42: Curiously Tasty Omelet: shopping
+	-- {spell:3376} Curiously Tasty Omelet
+	["{spell:3376}: shopping"] = "{spell:3376}: Einkauf",
+	-- {item:2692} Hot Spices
+	["The arrow picks the nearest vendor of your faction for each item. You need 46 {item:2692} (18s 40c)."] = "Der Pfeil wählt für jeden Gegenstand den nächsten Händler deiner Fraktion. Du brauchst 46 {item:2692} (18s 40c).",
+
+	-- Step 43: Get Raptor Egg
+	-- {item:3685} Raptor Egg
+	["Get {item:3685}"] = "Sammle {item:3685}",
+	-- {item:3685} Raptor Egg · {spell:3376} Curiously Tasty Omelet · {npc:1018} Highland Razormaw · {npc:1019} Elder Razormaw · {zone:1437} Wetlands
+	["You need 46 {item:3685} for {spell:3376} (130-175). It drops from {npc:1018} (72%), {npc:1019} (67%) in {zone:1437}. The arrow takes you to the best farm for your level: mobs at or below it first, then the most per minute and the nearest; it picks again as you level. The guide window shows the kills and minutes it takes there and a second choice. Or buy them at the Auction House."] = "Du brauchst 46 {item:3685} für {spell:3376} (130-175). Es fällt von {npc:1018} (72%), {npc:1019} (67%) in {zone:1437}. Der Pfeil führt dich zur besten Farm für deine Stufe: zuerst Gegner auf oder unter deiner Stufe, dann die meisten pro Minute und die nächsten; er wählt beim Leveln neu. Das Guide-Fenster zeigt die Kills und Minuten dort sowie eine zweite Wahl. Oder kaufe sie im Auktionshaus.",
+
+	-- Step 44: Curiously Tasty Omelet (130-175)
+	-- {spell:3376} Curiously Tasty Omelet · {object:29784} Basic Campfire · {item:3682} Recipe: Curiously Tasty Omelet · {zone:1437} Wetlands · {item:3685} Raptor Egg · {npc:340} Kendor Kabonka · {zone:1453} Stormwind
+	["{spell:3376} is orange from 130 (yellow at 170, green at 190, grey at 210): about 46 crafts to 175. Cook at any fire: a town hearth or your own {object:29784}. {item:3682} costs 16s at its vendor; the arrow picks the nearest one of your faction. The raptors of the {zone:1437} drop a {item:3685} about two kills in three. {npc:340} in {zone:1453} sells the recipe."] = "{spell:3376} ist ab 130 orange (gelb bei 170, grün bei 190, grau bei 210): etwa 46 Herstellungen bis 175. Koch an jedem Feuer: einem Stadtfeuer oder deinem eigenen {object:29784}. {item:3682} kostet 16s beim Händler; der Pfeil wählt den nächsten deiner Fraktion. Die Raptoren in {zone:1437} lassen etwa bei zwei von drei Kills ein {item:3685} fallen. {npc:340} in {zone:1453} verkauft das Rezept.",
+
+	-- Step 45: Hot Lion Chops: shopping
+	-- {spell:3398} Hot Lion Chops
+	["{spell:3398}: shopping"] = "{spell:3398}: Einkauf",
+	-- {item:2692} Hot Spices
+	["The arrow picks the nearest vendor of your faction for each item. You need 45 {item:2692} (18s)."] = "Der Pfeil wählt für jeden Gegenstand den nächsten Händler deiner Fraktion. Du brauchst 45 {item:2692} (18s).",
+
+	-- Step 46: Get Lion Meat
+	-- {item:3731} Lion Meat
+	["Get {item:3731}"] = "Sammle {item:3731}",
+	-- {item:3731} Lion Meat · {spell:3398} Hot Lion Chops · {npc:2384} Starving Mountain Lion · {zone:1424} Hillsbrad Foothills
+	["You need 45 {item:3731} for {spell:3398} (130-175). It drops from {npc:2384} (42%) in {zone:1424}. The arrow takes you to the best farm for your level: mobs at or below it first, then the most per minute and the nearest; it picks again as you level. The guide window shows the kills and minutes it takes there and a second choice. Or buy them at the Auction House."] = "Du brauchst 45 {item:3731} für {spell:3398} (130-175). Es fällt von {npc:2384} (42%) in {zone:1424}. Der Pfeil führt dich zur besten Farm für deine Stufe: zuerst Gegner auf oder unter deiner Stufe, dann die meisten pro Minute und die nächsten; er wählt beim Leveln neu. Das Guide-Fenster zeigt die Kills und Minuten dort sowie eine zweite Wahl. Oder kaufe sie im Auktionshaus.",
+
+	-- Step 47: Hot Lion Chops (130-175)
+	-- {spell:3398} Hot Lion Chops · {object:29784} Basic Campfire · {item:3735} Recipe: Hot Lion Chops · {item:3731} Lion Meat
+	-- plural, as words: Hulking Mountain Lions = {npc:2407} Hulking Mountain Lion
+	["{spell:3398} is orange from 130 (yellow at 175, green at 195, grey at 215): about 45 crafts to 175. Cook at any fire: a town hearth or your own {object:29784}. {item:3735} costs 18s at its vendor; the arrow picks the nearest one of your faction. The Feral and Hulking Mountain Lions of Hillsbrad Foothills drop {item:3731} more often than the Starving ones."] = "{spell:3398} ist ab 130 orange (gelb bei 175, grün bei 195, grau bei 215): etwa 45 Herstellungen bis 175. Koch an jedem Feuer: einem Stadtfeuer oder deinem eigenen {object:29784}. {item:3735} kostet 18s beim Händler; der Pfeil wählt den nächsten deiner Fraktion. Die Wilden und Titanischen Berglöwen im Vorgebirge von Hillsbrad lassen {item:3731} häufiger fallen als die Verhungernden.",
+
+	-- Step 48: Roast Raptor: shopping
 	["Use {item:12228}"] = "",
 	-- {item:12210} Roast Raptor
 	["It teaches {item:12210}."] = "",
@@ -168,8 +301,11 @@ return {
 
 	-- Step 37: Get 12 Giant Eggs
 	-- plural, as words: Giant Eggs = {item:12207} Giant Egg
+	["Giant Eggs"] = "Rieseneier",
+	-- {quest:6610} Clamlette Surprise · {item:7974} Zesty Clam Meat · {item:8932} Alterac Swiss · {zone:1446} Tanaris · {zone:1425} The Hinterlands · {npc:2929} Savage Owlbeast · {item:12218} Monster Omelet
+	-- plural, as words: Giant Eggs = {item:12207} Giant Egg
+	["{quest:6610} asks for 12 Giant Eggs, 10 {item:7974} and 20 {item:8932}: bring all three before you go to {zone:1446}, so you make the trip once. Giant Eggs drop from the owlbeasts of {zone:1425}: {npc:2929} (54%). {item:12218} takes about 120 more after Artisan: farm them now too if you like."] = "{quest:6610} verlangt 12 Rieseneier, 10 {item:7974} und 20 {item:8932}: Bring alle drei mit, bevor du nach {zone:1446} gehst, damit du die Reise nur einmal machst. Rieseneier lassen die Eulenbestien in {zone:1425} fallen: {npc:2929} (54%). {item:12218} braucht nach der Meisterstufe etwa 120 weitere: Farm sie ruhig auch schon jetzt.",
 	["Get 12 Giant Eggs"] = "",
-	-- {quest:6610} Clamlette Surprise · {skill:185} Cooking
 	["For {quest:6610}, which teaches Artisan {skill:185}."] = "",
 
 	-- Step 38: Get 10 Zesty Clam Meat
@@ -180,9 +316,11 @@ return {
 	-- {item:8932} Alterac Swiss
 	["Get 20 {item:8932}"] = "",
 
-	-- Step 40: Reach level 35
+	-- Step 55: Zesty Clam Meat
+	-- {item:7974} Zesty Clam Meat · {zone:1445} Dustwallow Marsh · {zone:1446} Tanaris
+	-- plural, as words: Big-mouth Clams = {item:7973} Big-mouth Clam · Steeljaw Snappers = {npc:14123} Steeljaw Snapper
+	["{item:7974} comes from Big-mouth Clams: open each one, every clam holds one. The Muckshell crabs on the {zone:1445} coast south-west of Theramore drop a clam about seven kills in ten, so ten clams take about fifteen kills, on your way to {zone:1446}. The Steeljaw Snappers on {zone:1446}'s east coast drop them about one kill in three."] = "{item:7974} stammt aus Großmaulmuscheln: Öffne jede, jede Muschel enthält eine. Die Muckshell-Krabben an der Küste von {zone:1445} südwestlich von Theramore lassen etwa bei sieben von zehn Kills eine Muschel fallen, zehn Muscheln brauchen also etwa fünfzehn Kills, auf deinem Weg nach {zone:1446}. Die Stahlkieferschnapper an der Ostküste von {zone:1446} lassen sie etwa bei jedem dritten Kill fallen.",
 	["Reach level 35"] = "",
-	-- {quest:6610} Clamlette Surprise
 	["{quest:6610} asks for level 35."] = "",
 
 	-- Step 41: Accept I Know A Guy...
