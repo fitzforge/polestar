@@ -280,8 +280,11 @@ const skinning = {
 		{ from: 75, to: 100, scope: 'next', also: { Horde: [1413, 1411, 1412, 1421], Alliance: [1426, 1432, 1439, 1436, 1433] } },
 		{ from: 100, to: 125, scope: 'region', also: { Horde: [1413, 1421, 1440], Alliance: [1432, 1439, 1433, 1431] } },
 		{ from: 125, to: 150, scope: 'region', also: { Horde: [1413, 1424, 1440], Alliance: [1437, 1424, 1440] } },
-		{ from: 150, to: 175, scope: 'faction' },
-		{ from: 175, to: 200, scope: 'faction' },
+		// Kalimdor's beasts of level 20-30 (the Barrens, Stonetalon Mountains 1442, Ashenvale, Thousand Needles 1441),
+		// where players' recordings put the Horde's skinners at 150-200 (the planner's picks lean to the Eastern
+		// Kingdoms' denser camps, a boat away).
+		{ from: 150, to: 175, scope: 'faction', also: { Horde: [1413, 1442, 1440, 1441], Alliance: [1440, 1442] } },
+		{ from: 175, to: 200, scope: 'faction', also: { Horde: [1413, 1442, 1440, 1441], Alliance: [1440, 1442] } },
 		{ from: 200, to: 225, scope: 'faction' },
 		{ from: 225, to: 250, scope: 'faction' },
 		{ from: 250, to: 275, scope: 'faction' },

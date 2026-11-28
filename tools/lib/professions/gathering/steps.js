@@ -33,6 +33,8 @@ const CAP = { Apprentice: 75, Journeyman: 150, Expert: 225, Artisan: 300 };
 const VERB = { Mining: 'Mine', Herbalism: 'Pick', Skinning: 'Skin' };
 // A get's areas: those that give the item at least this share of their sweep's yield.
 const MIN_SHARE = 0.05;
+// ...and of those, per zone and side, this many by the item a second (and the zone's lowest-level one).
+const GET_AREAS = 3;
 
 // The header's last paragraph: how a gathering step's areas are chosen (build.js, areas.js).
 const AREAS_NOTE = 'Each gathering step offers areas to roam with the most of what the skill can gather (the server\'s own spawns, how often each is up, and what players\' recorded gathers gave): the window lists those for your level, best first, the arrow leads to the one you pick and rests once you are in it, never among creatures two or more levels above you, and away from the other faction\'s towns and guards. Waypoints are Era-frame; a map without one (Zephras Isle) compiles live.';
@@ -276,14 +278,27 @@ function renderRoute(ctx, prof, route) {
 					step('track', `Turn on ${e.name}`, e.tip, [`  cast ${e.track} "${e.name}"`]);
 				} else if (e.get) {
 					const b = bands.find((x) => x.from <= skill && skill < x.to) || bands[0];
-					const lines = [];
-					for (const l of areasOf(b, null)) {
+					// The part's pool (every area of its zones), per zone and side its best GET_AREAS by the item a second
+					// and its lowest-level one: the Barrens' tin areas, not the copper ones the skill ranks first.
+					const { sweepSeconds } = require('./areas');
+					const byZone = new Map();
+					for (const l of b.pool) {
 						const sweep = B.bandYield(ctx, prof, l.area.on, l.area.up);
 						const all = sweep.reduce((s, x) => s + x.count, 0);
 						const mine = sweep.find((x) => x.item === e.get);
 						if (!mine || mine.count < all * MIN_SHARE) continue;
-						lines.push(B.areaLine(ctx, B.areaRecord(ctx, prof, l, 'yield', mine.count)));
+						const k = `${l.zone}|${l.factions.join()}`;
+						if (!byZone.has(k)) byZone.set(k, []);
+						byZone.get(k).push({ l, count: mine.count, rate: mine.count / sweepSeconds(prof, l.area) });
 					}
+					const got = [];
+					for (const list of byZone.values()) {
+						const best = list.slice().sort((x, y) => y.rate - x.rate).slice(0, GET_AREAS);
+						const low = list.reduce((x, y) => (!x || y.l.area.level < x.l.area.level ? y : x), null);
+						if (low && !best.includes(low)) best.push(low);
+						got.push(...best);
+					}
+					const lines = got.sort((x, y) => y.rate - x.rate).map((c) => B.areaLine(ctx, B.areaRecord(ctx, prof, c.l, 'yield', c.count)));
 					if (!lines.length) errs.push(`no ${P} area at ${skill} gives ${itemName(e.get)}`);
 					stock.set(e.get, (stock.get(e.get) || 0) + e.count);
 					// The guide's own material is gathered, never bought: no Auction House row, so the Materials setting

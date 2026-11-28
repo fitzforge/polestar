@@ -240,7 +240,9 @@ const STARTER_LEVEL = 5;
 const ZONE_AREAS = 3;
 const STARTER_AREAS = 3;
 const START_MAPS = new Set(Object.values(RACE_GROUPS).flatMap((gs) => gs.map((x) => x.start[0])));
-function partAreas(ctx, prof, picks, part) {
+// `all`: every area of the picked zones (the part's pool, for the get steps of one material: the Barrens' tin areas
+// beside the copper ones the skill ranks first), not each zone's best few.
+function partAreas(ctx, prof, picks, part, all = false) {
 	const level = skillLevel(part.from);
 	const out = [];
 	// One line for both factions only when the two sides' areas hold the same nodes: each side's is cut round its own
@@ -264,7 +266,7 @@ function partAreas(ctx, prof, picks, part) {
 			// is none for it: its line would read `gain 0.0`.
 			const list = areasFor(ctx, prof, zone, pts, faction).filter((a) => a.gain >= 0.05);
 			const rest = part.band.scope === 'start' && START_MAPS.has(zone) ? list.filter((a) => a.level > STARTER_LEVEL) : list;
-			for (const a of zoneAreas(rest.length ? rest : list, partLevels(prof, part), !!prof.spanLevels)) add(zone, a, faction, false);
+			for (const a of all ? list : zoneAreas(rest.length ? rest : list, partLevels(prof, part), !!prof.spanLevels)) add(zone, a, faction, false);
 		}
 	}
 	for (const s of starterAreas(ctx, prof, part)) add(s.zone, s.area, s.faction, true);
@@ -306,14 +308,18 @@ function partLevels(prof, part) {
 }
 
 // A starting area's own pool, STARTER_AREAS of its areas safe by STARTER_LEVEL: the safest first (the lowest level,
-// the most nodes up there), then the most nodes up, one per place while other places are left (Tirisfal's Whispering
+// the most nodes up there), then another place safe within STARTER_NEXT levels of it (a character of 2 whose valley is
+// mined out has a next), then the most nodes up, one per place while other places are left (Tirisfal's Whispering
 // Forest, 13 nodes at level 4, beside Deathknell).
+const STARTER_NEXT = 2;
 function starterPool(list) {
 	if (!list.length) return [];
 	const byUp = list.slice().sort((a, b) => b.up - a.up || a.level - b.level || a.name.localeCompare(b.name));
 	const safest = byUp.reduce((a, b) => (b.level < a.level ? b : a));
 	const out = [safest];
 	const same = (a, b) => a.name === b.name && a.near === b.near;
+	const near = byUp.find((a) => !same(a, safest) && a.level <= safest.level + STARTER_NEXT);
+	if (near) out.push(near);
 	for (const a of byUp) if (out.length < STARTER_AREAS && !out.includes(a) && !out.some((b) => same(a, b))) out.push(a);
 	for (const a of byUp) if (out.length < STARTER_AREAS && !out.includes(a)) out.push(a);
 	return out;
@@ -366,7 +372,8 @@ function plan(ctx, prof) {
 			const soon = [...(from === band.from ? skipped : []), ...within.filter((r) => r.learnedAt > from && r.learnedAt < stop)];
 			for (const p of startParts(prof, zonePts.flat(), from, stop)) {
 				const areas = partAreas(ctx, prof, picks, { ...p, band });
-				out.push({ kind: 'band', from: p.from, to: p.to, band, areas, cont: p.from !== from, soon: p.from === from ? soon : [] });
+				const pool = partAreas(ctx, prof, picks, { ...p, band }, true);
+				out.push({ kind: 'band', from: p.from, to: p.to, band, areas, pool, cont: p.from !== from, soon: p.from === from ? soon : [] });
 			}
 			const rank = splits.find((r) => r.learnAt === stop);
 			if (rank) out.push({ kind: 'train', rank, recipes: within.filter((r) => r.learnedAt === stop) });
@@ -611,10 +618,10 @@ function listItems(got) {
 }
 
 // Every range's areas as data for the crafting guides' Get it steps (`collect <item> xN` with `area`
-// lines whose `yield` is that item): [{ item, kind: 'herb'|'ore'|'hide', skill: [from, to], factions, rec }],
-// one per area and item that is a twentieth or more of the area's yield. `rec`: the area as areaLine writes
-// it (areaRecord) with `yield`: that item from one sweep (every node up in the area once); `factions`: the
-// sides it is for.
+// lines whose `yield` is that item): [{ item, kind: 'herb'|'ore'|'hide', skill: [from, to], factions, rec, picked }],
+// one per area of the range's pool and item that is a twentieth or more of the area's yield. `rec`: the area as
+// areaLine writes it (areaRecord) with `yield`: that item from one sweep (every node up in the area once);
+// `factions`: the sides it is for; `picked`: one of the range's own areas (the gathering step's).
 const KIND = { herbalism: 'herb', mining: 'ore', skinning: 'hide' };
 function gatherAreas(ctx) {
 	const { SPECS } = require('./specs');
@@ -622,12 +629,13 @@ function gatherAreas(ctx) {
 	for (const prof of SPECS.filter((p) => KIND[p.file])) {
 		for (const e of plan(ctx, prof)) {
 			if (e.kind !== 'band') continue;
-			for (const l of e.areas) {
+			const own = new Set(e.areas.map((l) => l.area));
+			for (const l of e.pool) {
 				const sweep = bandYield(ctx, prof, l.area.on, l.area.up);
 				const all = sweep.reduce((s, x) => s + x.count, 0);
 				for (const x of sweep) {
 					if (x.count < all / 20) continue;
-					out.push({ item: x.item, kind: KIND[prof.file], skill: [e.from, e.to], factions: l.factions, rec: areaRecord(ctx, prof, l, 'yield', Math.round(x.count * 10) / 10) });
+					out.push({ item: x.item, kind: KIND[prof.file], skill: [e.from, e.to], factions: l.factions, picked: own.has(l.area), rec: areaRecord(ctx, prof, l, 'yield', Math.round(x.count * 10) / 10) });
 				}
 			}
 		}
