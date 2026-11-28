@@ -282,7 +282,8 @@ step Get 17 Linen Cloth
   auction 2589 x17
 
 step Learn Coarse Dynamite
-  tip Taught at 75; done at once if you learned it then.
+  when !knows 3931
+  tip Taught at 75, before this part of the guide.
   learn 3931 npc 5518,11029,1676,11017,11031
 
 step Craft 17 Coarse Dynamites until 100
@@ -415,7 +416,8 @@ step Get 30 Bronze Bar
   auction 2841 x30
 
 step Learn Heavy Blasting Powder
-  tip Taught at 125; done at once if you learned it then.
+  when !knows 3945
+  tip Taught at 125, before this part of the guide.
   learn 3945 npc 5518,11029,1676,11017,11031
 
 step Craft 40 Heavy Blasting Powder
@@ -423,7 +425,8 @@ step Craft 40 Heavy Blasting Powder
   craft 3945 x40
 
 step Learn Whirring Bronze Gizmo
-  tip Taught at 125; done at once if you learned it then.
+  when !knows 3942
+  tip Taught at 125, before this part of the guide.
   learn 3942 npc 5518,11029,1676,11017,11031
 
 step Go to an anvil
@@ -475,7 +478,7 @@ step Get 15 Medium Leather
   loop Wetlands lvl 30 lap 943 yield 32.8 only Alliance r 80 at 69.2,31.6 69.3,28.2 65.1,28.7 66.5,30.7 68.3,36.5 71.0,38.9
   loop Alterac Mountains lvl 36 lap 1843 yield 52.6 only Alliance r 80 at 40.1,90.9 40.5,95.9 36.1,85.1 30.1,87.4 32.3,82.5 30.0,73.6 30.5,62.2 32.9,67.1 35.5,70.5 39.7,70.4 41.7,64.9 44.1,78.4
   loop Thousand Needles lvl 32 lap 629 yield 16.6 r 80 at 76.1,56.3 76.9,53.4 73.3,56.2 70.8,55.1 74.7,61.6 77.6,59.8
-  loop Redridge Mountains lvl 18 lap 714 yield 2.1 only Alliance r 80 at 15.4,65.1 18.7,71.9 27.7,79.5 31.5,71.2 33.9,61.1 25.4,60.5 18.5,43.6 17.1,52.5
+  loop Redridge Mountains lvl 18 lap 571 yield 2.1 only Alliance r 80 at 17.1,52.5 18.5,43.6 25.4,60.5 33.9,61.1 31.5,71.2 27.5,78.9 18.7,71.9
   loop Stranglethorn Vale lvl 32 lap 1043 yield 37.7 only Horde r 80 at 41.2,13.0 43.0,13.0 42.2,10.2 40.2,8.1 37.3,8.3 35.9,7.7 31.5,8.7 33.8,10.1 34.5,13.0 37.0,11.0 39.3,11.4 38.8,14.3
   loop Arathi Highlands lvl 33 lap 643 yield 17.3 only Horde r 80 at 65.3,42.3 62.9,45.8 64.0,50.5 67.1,56.3 70.6,51.0 74.0,48.3 69.1,38.5 69.9,31.0 67.2,34.1 65.7,37.2
   loop Alterac Mountains lvl 31 lap 543 yield 12.4 only Horde r 80 at 80.0,58.9 76.8,63.7 73.5,67.0 84.3,51.6 90.0,46.5
@@ -523,7 +526,8 @@ step Get 30 Wool Cloth
   auction 2592 x30
 
 step Learn Explosive Sheep
-  tip Taught at 150; done at once if you learned it then.
+  when !knows 3955
+  tip Taught at 150, before this part of the guide.
   learn 3955 npc 5174,11017
 
 step Go to an anvil
@@ -617,7 +621,8 @@ step Get 4 Steel Bar
   auction 3859 x4
 
 step Learn Gyromatic Micro-Adjustor
-  tip Taught at 175; done at once if you learned it then.
+  when !knows 12590
+  tip Taught at 175, before this part of the guide.
   learn 12590 npc 5174,11017
 
 step Go to an anvil
@@ -683,7 +688,8 @@ step Get 3 Silk Cloth
   auction 4306 x3
 
 step Learn Iron Grenade
-  tip Taught at 175; done at once if you learned it then.
+  when !knows 3962
+  tip Taught at 175, before this part of the guide.
   learn 3962 npc 5174,11017
 
 step Go to an anvil
@@ -999,9 +1005,10 @@ step Buy Schematic: Thorium Widget · Sovik
   only Horde
   buy 16042 x1 npc 3413
 
-step Learn Thorium Widget
-  tip From the schematic in your bags.
-  learn 19791
+step Use Schematic: Thorium Widget
+  when !knows 19791
+  tip It teaches Thorium Widget.
+  use 16042
 
 step Go to an anvil
   goto 51.8,40.8 "Anvil" map 1411 nearest only Horde
@@ -1050,10 +1057,11 @@ step Buy Schematic: Thorium Shells at the Auction House
   auction 16051 x1 either
   task "None listed, or too dear" either
 
-step Learn Thorium Shells
+step Use Schematic: Thorium Shells
   when has 16051
-  tip From the schematic in your bags.
-  learn 19800
+  when !knows 19800
+  tip It teaches Thorium Shells.
+  use 16051
 
 step Get 28 Thorium Bar
   when knows 19800
@@ -1141,10 +1149,11 @@ step Buy Schematic: Thorium Tube · Xizzer Fizzbolt
   only Horde
   buy 16047 x1 npc 11185
 
-step Learn Thorium Tube
+step Use Schematic: Thorium Tube
   when !knows 19800
-  tip From the schematic in your bags.
-  learn 19795
+  when !knows 19795
+  tip It teaches Thorium Tube.
+  use 16047
 
 step Go to an anvil
   when !knows 19800

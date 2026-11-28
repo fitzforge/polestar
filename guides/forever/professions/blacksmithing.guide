@@ -259,7 +259,8 @@ step Get 50 Bronze Bar
   auction 2841 x50
 
 step Learn Patterned Bronze Bracers
-  tip Taught at 95; done at once if you learned it then.
+  when !knows 2672
+  tip Taught at 95, before this part of the guide.
   learn 2672 npc 5511,10276,252479,1383,4596,2998,276067
 
 step Go to an anvil
@@ -486,7 +487,8 @@ step Get 75 Steel Bar
   auction 3859 x75
 
 step Learn Golden Scale Bracers
-  tip Taught at 175; done at once if you learned it then.
+  when !knows 7223
+  tip Taught at 175, before this part of the guide.
   learn 7223 npc 4258,3355
 
 step Go to an anvil
@@ -596,10 +598,11 @@ step Buy Plans: Mithril Spurs at the Auction House
   auction 7989 x1 either
   task "None listed, or too dear" either
 
-step Learn Mithril Spurs
+step Use Plans: Mithril Spurs
   when has 7989
-  tip From the plans in your bags.
-  learn 9964
+  when !knows 9964
+  tip It teaches Mithril Spurs.
+  use 7989
 
 step Get 148 Solid Stone
   when knows 9964
@@ -627,7 +630,8 @@ step Get 60 Mithril Bar
 
 step Learn Solid Grinding Stone
   when knows 9964
-  tip Taught at 175; done at once if you learned it then.
+  when !knows 9920
+  tip Taught at 175, before this part of the guide.
   learn 9920 npc 2836
 
 step Craft 37 Solid Grinding Stones
@@ -728,7 +732,8 @@ step Get 112 Mithril Bar
 
 step Learn Solid Grinding Stone
   when knows 9964
-  tip Taught at 175; done at once if you learned it then.
+  when !knows 9920
+  tip Taught at 175, before this part of the guide.
   learn 9920 npc 2836
 
 step Craft 84 Solid Grinding Stones
@@ -736,10 +741,11 @@ step Craft 84 Solid Grinding Stones
   tip Parts for the spurs; no skill points from these.
   craft 9920 x84
 
-step Learn Mithril Spurs
+step Use Plans: Mithril Spurs
   when knows 9964
-  tip Taught at 210; done at once if you learned it then.
-  learn 9964
+  when !knows 9964
+  tip Taught at 210, before this part of the guide.
+  use 7989
 
 step Go to an anvil
   when knows 9964
@@ -971,10 +977,10 @@ step Get 44 Thick Leather
   when !knows 9964
   tip For 11 Heavy Mithril Boots.
   collect 4304 x44 gather Skinning 200
-  loop The Hinterlands lvl 51 lap 2600 yield 110.5 r 80 at 63.7,51.0 67.2,50.9 69.5,54.7 72.0,58.6 66.0,58.2 61.9,55.3 58.7,52.2 54.1,53.1 54.7,44.6 57.4,48.1 62.1,44.3 61.1,48.6
   loop Un'Goro Crater lvl 51 lap 1229 yield 49.6 r 80 at 60.7,73.5 62.1,66.6 64.1,61.1 63.2,53.9 69.6,56.6 67.3,60.7 66.8,66.2 66.8,71.5 67.1,78.3 64.2,77.2 61.7,79.0 58.6,79.7
+  loop The Hinterlands lvl 50 lap 1029 yield 38.0 r 80 at 82.1,52.7 82.7,48.2 82.5,43.5 82.5,39.0 75.6,48.7 74.9,55.2 80.0,58.0 78.9,61.3 77.3,64.9 79.8,65.8 84.8,63.8 83.8,57.8
+  loop Azshara lvl 53 lap 1029 yield 27.5 r 80 at 58.0,20.4 59.7,17.9 56.7,17.4 54.9,15.7 47.9,19.7 47.7,23.8 49.9,24.6 51.0,28.6 52.6,33.0 53.1,25.6 55.3,22.4 58.0,23.4
   loop Tanaris lvl 45 lap 900 yield 21.2 r 80 at 45.4,39.2 47.9,39.0 46.9,36.7 45.7,35.1 44.5,36.2 43.4,37.4 42.7,41.3 43.4,43.1 45.2,42.2 46.9,42.1
-  loop Feralas lvl 46 lap 757 yield 16.4 r 80 at 55.7,56.2 56.7,59.9 57.8,57.9 58.3,55.6 57.7,54.8 54.7,52.8 54.3,55.6 52.6,57.4
   loop Swamp of Sorrows lvl 42 lap 3514 yield 64.7 only Alliance r 80 at 70.7,10.0 72.1,17.5 76.9,11.5 82.2,16.5 84.6,22.3 86.7,28.5 89.1,37.0 74.6,25.5 69.0,24.4 61.4,32.4 68.2,13.7 66.3,9.6
   loop Dustwallow Marsh lvl 41 lap 1000 yield 12.0 r 80 at 32.6,65.1 34.0,71.5 34.2,69.0 35.6,66.4 35.3,61.0 36.4,58.7 39.4,58.7 38.9,53.4 37.3,51.5 34.4,49.5 35.0,55.4 34.8,58.4
   loop Stranglethorn Vale lvl 41 lap 700 yield 7.0 r 80 at 33.1,66.3 32.3,68.4 31.3,66.9 31.7,59.9 32.4,58.0 33.7,63.3 34.7,65.5
@@ -1039,9 +1045,11 @@ step Get 30 Rugged Leather
   tip For 5 Imperial Plate Belts.
   collect 8170 x30 gather Skinning 225
   loop Un'Goro Crater lvl 55 lap 1371 yield 30.8 r 80 at 67.4,15.5 69.1,17.6 70.7,21.4 68.3,21.3 62.5,17.6 64.9,16.8
+  loop Winterspring lvl 58 lap 700 yield 15.4 r 80 at 67.0,44.2 66.1,45.7 66.5,48.6 69.0,48.3 67.9,41.5 65.3,39.6 65.8,41.6
   loop Western Plaguelands lvl 54 lap 700 yield 14.3 r 80 at 45.7,44.0 46.8,39.8 45.4,37.2 43.5,40.2 43.1,46.8 44.9,49.5 46.6,47.3 51.1,47.0
-  loop The Hinterlands lvl 51 lap 2600 yield 51.3 r 80 at 63.7,51.0 67.2,50.9 69.5,54.7 72.0,58.6 66.0,58.2 61.9,55.3 58.7,52.2 54.1,53.1 54.7,44.6 57.4,48.1 62.1,44.3 61.1,48.6
   loop Silithus lvl 56 lap 700 yield 11.2 r 80 at 60.1,25.8 56.5,32.2 55.3,23.4 59.8,19.7 63.5,17.0 62.8,24.1 65.5,27.8 64.2,31.3
+  loop Azshara lvl 53 lap 1029 yield 13.3 only Alliance r 80 at 58.0,20.4 59.7,17.9 56.7,17.4 54.9,15.7 47.9,19.7 47.7,23.8 49.9,24.6 51.0,28.6 52.6,33.0 53.1,25.6 55.3,22.4 58.0,23.4
+  loop The Hinterlands lvl 50 lap 1029 yield 11.3 only Alliance r 80 at 82.1,52.7 82.7,48.2 82.5,43.5 82.5,39.0 75.6,48.7 74.9,55.2 80.0,58.0 78.9,61.3 77.3,64.9 79.8,65.8 84.8,63.8 83.8,57.8
   loop Azshara lvl 57 lap 443 yield 1.5 only Horde r 80 at 22.5,62.5 19.7,66.4 20.5,69.6
   auction 8170 x30
 
@@ -1079,10 +1087,11 @@ step Hand in Imperial Plate Bracer
   when has 12359 x20
   turnin 7655 direct
 
-step Learn Imperial Plate Belt
+step Use Plans: Imperial Plate Belt
   when !knows 9964
-  tip From the plans in your bags.
-  learn 16647
+  when !knows 16647
+  tip It teaches Imperial Plate Belt.
+  use 12688
 
 step Go to an anvil
   when !knows 9964
@@ -1157,9 +1166,10 @@ step Hand in Imperial Plate Bracer
   when has 12359 x20
   turnin 7655 direct
 
-step Learn Imperial Plate Bracers
-  tip From the plans in your bags.
-  learn 16649
+step Use Plans: Imperial Plate Bracers
+  when !knows 16649
+  tip It teaches Imperial Plate Bracers.
+  use 12690
 
 step Go to an anvil
   goto 51.8,40.8 "Anvil" map 1411 nearest only Horde
@@ -1218,10 +1228,11 @@ step Buy Plans: Thorium Leggings at the Auction House
   auction 12704 x1 either
   task "None listed, or too dear" either
 
-step Learn Radiant Boots
+step Use Plans: Radiant Boots
   when has 12697
-  tip From the plans in your bags.
-  learn 16656
+  when !knows 16656
+  tip It teaches Radiant Boots.
+  use 12697
 
 step Get 88 Heart of Fire
   when knows 16656
@@ -1315,11 +1326,12 @@ step Get 200 Thorium Bar
   loop Tanaris lvl 50 lap 965 yield 2.7 only Horde r 60 at 57.2,68.7 56.5,73.2 55.4,73.0 29.7,68.4 29.4,64.8 31.0,63.8 33.4,46.1 35.1,46.8 62.7,48.5 64.4,47.1 65.5,52.3 64.0,53.3
   auction 12359 x200
 
-step Learn Radiant Leggings
+step Use Plans: Radiant Leggings
   when knows 16656
   when has 12713
-  tip From the plans in your bags.
-  learn 16725
+  when !knows 16725
+  tip It teaches Radiant Leggings.
+  use 12713
 
 step Go to an anvil
   when knows 16656
@@ -1392,12 +1404,13 @@ step Get 308 Thorium Bar
   loop Tanaris lvl 50 lap 965 yield 2.7 only Horde r 60 at 57.2,68.7 56.5,73.2 55.4,73.0 29.7,68.4 29.4,64.8 31.0,63.8 33.4,46.1 35.1,46.8 62.7,48.5 64.4,47.1 65.5,52.3 64.0,53.3
   auction 12359 x308
 
-step Learn Radiant Boots
+step Use Plans: Radiant Boots
   when !has 12713
   when !knows 16725
   when knows 16656
-  tip Taught at 270; done at once if you learned it then.
-  learn 16656
+  when !knows 16656
+  tip Taught at 270, before this part of the guide.
+  use 12697
 
 step Go to an anvil
   when !has 12713
@@ -1478,12 +1491,13 @@ step Hand in Imperial Plate Leggings
   when has 12359 x60
   turnin 7658 direct
 
-step Learn Imperial Plate Leggings
+step Use Plans: Imperial Plate Leggings
   when !has 12713
   when !knows 16725
   when knows 16656
-  tip From the plans in your bags.
-  learn 16730
+  when !knows 16730
+  tip It teaches Imperial Plate Leggings.
+  use 12715
 
 step Go to an anvil
   when !has 12713
@@ -1555,11 +1569,12 @@ step Get 220 Thorium Bar
   loop Tanaris lvl 50 lap 965 yield 2.7 only Horde r 60 at 57.2,68.7 56.5,73.2 55.4,73.0 29.7,68.4 29.4,64.8 31.0,63.8 33.4,46.1 35.1,46.8 62.7,48.5 64.4,47.1 65.5,52.3 64.0,53.3
   auction 12359 x220
 
-step Learn Imperial Plate Bracers
+step Use Plans: Imperial Plate Bracers
   when !knows 16656
   when has 12704
-  tip Taught at 245; done at once if you learned it then.
-  learn 16649
+  when !knows 16649
+  tip Taught at 245, before this part of the guide.
+  use 12690
 
 step Go to an anvil
   when !knows 16656
@@ -1629,11 +1644,12 @@ step Get 702 Thorium Bar
   loop Tanaris lvl 50 lap 965 yield 2.7 only Horde r 60 at 57.2,68.7 56.5,73.2 55.4,73.0 29.7,68.4 29.4,64.8 31.0,63.8 33.4,46.1 35.1,46.8 62.7,48.5 64.4,47.1 65.5,52.3 64.0,53.3
   auction 12359 x702
 
-step Learn Thorium Leggings
+step Use Plans: Thorium Leggings
   when !knows 16656
   when has 12704
-  tip From the plans in your bags.
-  learn 16662
+  when !knows 16662
+  tip It teaches Thorium Leggings.
+  use 12704
 
 step Go to an anvil
   when !knows 16656
@@ -1719,12 +1735,13 @@ step Hand in Imperial Plate Boots
   when has 12359 x40
   turnin 7654 direct
 
-step Learn Imperial Plate Boots
+step Use Plans: Imperial Plate Boots
   when !knows 16656
   when !has 12704
   when !knows 16662
-  tip From the plans in your bags.
-  learn 16657
+  when !knows 16657
+  tip It teaches Imperial Plate Boots.
+  use 12700
 
 step Go to an anvil
   when !knows 16656
@@ -1805,12 +1822,13 @@ step Hand in Imperial Plate Leggings
   when has 12359 x60
   turnin 7658 direct
 
-step Learn Imperial Plate Leggings
+step Use Plans: Imperial Plate Leggings
   when !knows 16656
   when !has 12704
   when !knows 16662
-  tip From the plans in your bags.
-  learn 16730
+  when !knows 16730
+  tip It teaches Imperial Plate Leggings.
+  use 12715
 
 step Go to an anvil
   when !knows 16656

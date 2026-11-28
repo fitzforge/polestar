@@ -386,7 +386,8 @@ step Mine and smelt 50 Bronze Bar
   auction 2841 x50
 
 step Learn Patterned Bronze Bracers
-  tip Taught at 95; done at once if you learned it then.
+  when !knows 2672
+  tip Taught at 95, before this part of the guide.
   learn 2672 npc 5511,10276,252479,1383,4596,2998,276067
 
 step Go to an anvil
@@ -615,7 +616,8 @@ step Mine and smelt 75 Steel Bar
   auction 3859 x75
 
 step Learn Golden Scale Bracers
-  tip Taught at 175; done at once if you learned it then.
+  when !knows 7223
+  tip Taught at 175, before this part of the guide.
   learn 7223 npc 4258,3355
 
 step Go to an anvil
@@ -737,10 +739,11 @@ step Buy Plans: Mithril Spurs at the Auction House
   auction 7989 x1 either
   task "None listed, or too dear" either
 
-step Learn Mithril Spurs
+step Use Plans: Mithril Spurs
   when has 7989
-  tip From the plans in your bags.
-  learn 9964
+  when !knows 9964
+  tip It teaches Mithril Spurs.
+  use 7989
 
 step Mine 148 Solid Stone
   when knows 9964
@@ -766,7 +769,8 @@ step Mine and smelt 60 Mithril Bar
 
 step Learn Solid Grinding Stone
   when knows 9964
-  tip Taught at 175; done at once if you learned it then.
+  when !knows 9920
+  tip Taught at 175, before this part of the guide.
   learn 9920 npc 2836
 
 step Craft 37 Solid Grinding Stones
@@ -868,7 +872,8 @@ step Mine and smelt 112 Mithril Bar
 
 step Learn Solid Grinding Stone
   when knows 9964
-  tip Taught at 175; done at once if you learned it then.
+  when !knows 9920
+  tip Taught at 175, before this part of the guide.
   learn 9920 npc 2836
 
 step Craft 84 Solid Grinding Stones
@@ -876,10 +881,11 @@ step Craft 84 Solid Grinding Stones
   tip Parts for the spurs; no skill points from these.
   craft 9920 x84
 
-step Learn Mithril Spurs
+step Use Plans: Mithril Spurs
   when knows 9964
-  tip Taught at 210; done at once if you learned it then.
-  learn 9964
+  when !knows 9964
+  tip Taught at 210, before this part of the guide.
+  use 7989
 
 step Go to an anvil
   when knows 9964
@@ -1242,10 +1248,11 @@ step Hand in Imperial Plate Bracer
   when has 12359 x20
   turnin 7655 direct
 
-step Learn Imperial Plate Belt
+step Use Plans: Imperial Plate Belt
   when !knows 9964
-  tip From the plans in your bags.
-  learn 16647
+  when !knows 16647
+  tip It teaches Imperial Plate Belt.
+  use 12688
 
 step Go to an anvil
   when !knows 9964
@@ -1339,9 +1346,10 @@ step Hand in Imperial Plate Bracer
   when has 12359 x20
   turnin 7655 direct
 
-step Learn Imperial Plate Bracers
-  tip From the plans in your bags.
-  learn 16649
+step Use Plans: Imperial Plate Bracers
+  when !knows 16649
+  tip It teaches Imperial Plate Bracers.
+  use 12690
 
 step Go to an anvil
   goto 51.8,40.8 "Anvil" map 1411 nearest only Horde
@@ -1400,10 +1408,11 @@ step Buy Plans: Thorium Leggings at the Auction House
   auction 12704 x1 either
   task "None listed, or too dear" either
 
-step Learn Radiant Boots
+step Use Plans: Radiant Boots
   when has 12697
-  tip From the plans in your bags.
-  learn 16656
+  when !knows 16656
+  tip It teaches Radiant Boots.
+  use 12697
 
 step Get 88 Heart of Fire
   when knows 16656
@@ -1487,11 +1496,12 @@ step Mine and smelt 200 Thorium Bar
   loop Burning Steppes lvl 53 lap 615 yield 1.9 r 60 at 80.4,44.7 76.7,47.4 77.5,42.8 81.0,40.2 80.2,35.4 86.0,37.1 83.2,41.3 83.7,46.1 84.8,48.8 80.9,48.5
   auction 12359 x200
 
-step Learn Radiant Leggings
+step Use Plans: Radiant Leggings
   when knows 16656
   when has 12713
-  tip From the plans in your bags.
-  learn 16725
+  when !knows 16725
+  tip It teaches Radiant Leggings.
+  use 12713
 
 step Go to an anvil
   when knows 16656
@@ -1559,12 +1569,13 @@ step Mine and smelt 308 Thorium Bar
   loop Burning Steppes lvl 53 lap 615 yield 1.9 r 60 at 80.4,44.7 76.7,47.4 77.5,42.8 81.0,40.2 80.2,35.4 86.0,37.1 83.2,41.3 83.7,46.1 84.8,48.8 80.9,48.5
   auction 12359 x308
 
-step Learn Radiant Boots
+step Use Plans: Radiant Boots
   when !has 12713
   when !knows 16725
   when knows 16656
-  tip Taught at 270; done at once if you learned it then.
-  learn 16656
+  when !knows 16656
+  tip Taught at 270, before this part of the guide.
+  use 12697
 
 step Go to an anvil
   when !has 12713
@@ -1640,12 +1651,13 @@ step Hand in Imperial Plate Leggings
   when has 12359 x60
   turnin 7658 direct
 
-step Learn Imperial Plate Leggings
+step Use Plans: Imperial Plate Leggings
   when !has 12713
   when !knows 16725
   when knows 16656
-  tip From the plans in your bags.
-  learn 16730
+  when !knows 16730
+  tip It teaches Imperial Plate Leggings.
+  use 12715
 
 step Go to an anvil
   when !has 12713
@@ -1712,11 +1724,12 @@ step Mine and smelt 220 Thorium Bar
   loop Burning Steppes lvl 53 lap 615 yield 1.9 r 60 at 80.4,44.7 76.7,47.4 77.5,42.8 81.0,40.2 80.2,35.4 86.0,37.1 83.2,41.3 83.7,46.1 84.8,48.8 80.9,48.5
   auction 12359 x220
 
-step Learn Imperial Plate Bracers
+step Use Plans: Imperial Plate Bracers
   when !knows 16656
   when has 12704
-  tip Taught at 245; done at once if you learned it then.
-  learn 16649
+  when !knows 16649
+  tip Taught at 245, before this part of the guide.
+  use 12690
 
 step Go to an anvil
   when !knows 16656
@@ -1781,11 +1794,12 @@ step Mine and smelt 702 Thorium Bar
   loop Burning Steppes lvl 53 lap 615 yield 1.9 r 60 at 80.4,44.7 76.7,47.4 77.5,42.8 81.0,40.2 80.2,35.4 86.0,37.1 83.2,41.3 83.7,46.1 84.8,48.8 80.9,48.5
   auction 12359 x702
 
-step Learn Thorium Leggings
+step Use Plans: Thorium Leggings
   when !knows 16656
   when has 12704
-  tip From the plans in your bags.
-  learn 16662
+  when !knows 16662
+  tip It teaches Thorium Leggings.
+  use 12704
 
 step Go to an anvil
   when !knows 16656
@@ -1866,12 +1880,13 @@ step Hand in Imperial Plate Boots
   when has 12359 x40
   turnin 7654 direct
 
-step Learn Imperial Plate Boots
+step Use Plans: Imperial Plate Boots
   when !knows 16656
   when !has 12704
   when !knows 16662
-  tip From the plans in your bags.
-  learn 16657
+  when !knows 16657
+  tip It teaches Imperial Plate Boots.
+  use 12700
 
 step Go to an anvil
   when !knows 16656
@@ -1947,12 +1962,13 @@ step Hand in Imperial Plate Leggings
   when has 12359 x60
   turnin 7658 direct
 
-step Learn Imperial Plate Leggings
+step Use Plans: Imperial Plate Leggings
   when !knows 16656
   when !has 12704
   when !knows 16662
-  tip From the plans in your bags.
-  learn 16730
+  when !knows 16730
+  tip It teaches Imperial Plate Leggings.
+  use 12715
 
 step Go to an anvil
   when !knows 16656

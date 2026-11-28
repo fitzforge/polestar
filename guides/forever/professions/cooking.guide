@@ -51,9 +51,10 @@ step Buy Recipe: Brilliant Smallfish · Sewa Mistrunner, Lizbeth Cromwell, Harn 
   only Horde
   buy 6325 x1 nearest
 
-step Learn Brilliant Smallfish
-  tip From the recipe in your bags.
-  learn 7751
+step Use Recipe: Brilliant Smallfish
+  when !knows 7751
+  tip It teaches Brilliant Smallfish.
+  use 6325
 
 step Go to a cooking fire
   tip A Basic Campfire Kit placed from your bags counts too.
@@ -97,9 +98,10 @@ step Buy Recipe: Longjaw Mud Snapper · Naal Mistrunner, Lizbeth Cromwell, Harn 
   only Horde
   buy 6328 x1 nearest
 
-step Learn Longjaw Mud Snapper
-  tip From the recipe in your bags.
-  learn 7753
+step Use Recipe: Longjaw Mud Snapper
+  when !knows 7753
+  tip It teaches Longjaw Mud Snapper.
+  use 6328
 
 step Go to a cooking fire
   tip A Basic Campfire Kit placed from your bags counts too.
@@ -140,9 +142,10 @@ step Buy Recipe: Bristle Whisker Catfish · Naal Mistrunner, Ronald Burch, Derak
   only Horde
   buy 6330 x1 nearest
 
-step Learn Bristle Whisker Catfish
-  tip From the recipe in your bags.
-  learn 7755
+step Use Recipe: Bristle Whisker Catfish
+  when !knows 7755
+  tip It teaches Bristle Whisker Catfish.
+  use 6330
 
 step Go to a cooking fire
   tip A Basic Campfire Kit placed from your bags counts too.
@@ -234,9 +237,10 @@ step Buy Recipe: Roast Raptor · Keena, Ogg'marr, Nerrist or Vendor-Tron 1000
   only Horde
   buy 12228 x1 nearest
 
-step Learn Roast Raptor
-  tip From the recipe in your bags.
-  learn 15855
+step Use Recipe: Roast Raptor
+  when !knows 15855
+  tip It teaches Roast Raptor.
+  use 12228
 
 step Go to a cooking fire
   tip A Basic Campfire Kit placed from your bags counts too.
@@ -315,9 +319,10 @@ step Buy Recipe: Spotted Yellowtail · Gikkix
   when !knows 18238
   buy 13939 x1 npc 8137
 
-step Learn Spotted Yellowtail
-  tip From the recipe in your bags.
-  learn 18238
+step Use Recipe: Spotted Yellowtail
+  when !knows 18238
+  tip It teaches Spotted Yellowtail.
+  use 13939
 
 step Go to a cooking fire
   tip A Basic Campfire Kit placed from your bags counts too.
@@ -352,9 +357,10 @@ step Buy Recipe: Nightfin Soup · Gikkix
   when !knows 18243
   buy 13945 x1 npc 8137
 
-step Learn Nightfin Soup
-  tip From the recipe in your bags.
-  learn 18243
+step Use Recipe: Nightfin Soup
+  when !knows 18243
+  tip It teaches Nightfin Soup.
+  use 13945
 
 step Go to a cooking fire
   tip A Basic Campfire Kit placed from your bags counts too.

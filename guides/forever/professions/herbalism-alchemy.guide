@@ -243,7 +243,8 @@ step Pick 56 Earthroot
   auction 2449 x56
 
 step Learn Elixir of Minor Fortitude
-  tip Taught at 55; done at once if you learned it then.
+  when !knows 2334
+  tip Taught at 55, before this part of the guide.
   learn 2334 npc 5499,5177,11042,3347,4609,3009
 
 step Craft 28 Elixirs of Minor Fortitude until 90
@@ -498,9 +499,10 @@ step Buy Recipe: Nature Protection Potion · Alchemist Pestlezugg, Glyx Brewrigh
   tip It binds when picked up.
   buy 6057 x1 nearest
 
-step Learn Nature Protection Potion
-  tip From the recipe in your bags.
-  learn 7259
+step Use Recipe: Nature Protection Potion
+  when !knows 7259
+  tip It teaches Nature Protection Potion.
+  use 6057
 
 step Craft 36 Nature Protection Potions until 225
   tip About 36 crafts.
@@ -559,9 +561,10 @@ step Train Artisan Alchemy
 step Train Artisan Herbalism
   train Herbalism Artisan
 
-step Learn Nature Protection Potion
-  tip Taught at 195; done at once if you learned it then.
-  learn 7259
+step Use Recipe: Nature Protection Potion
+  when !knows 7259
+  tip Taught at 195, before this part of the guide.
+  use 6057
 
 step Craft 26 Nature Protection Potions until 235
   tip About 26 crafts. Green for the last 5 points: short of 235? A few more do it.
@@ -613,7 +616,7 @@ step Pick until Herbalism 260
 
 step Pick 15 Blindweed
   tip For 15 Elixirs of Greater Intellect. Herbalism 260 to 281 on the way.
-  collect 8839 x15 gather Herbalism 260
+  collect 8839 x15 gather Herbalism 260 only Horde
   loop Swamp of Sorrows lvl 43 lap 414 yield 16.2 only Horde r 60 at 32.8,49.1 54.1,38.6 61.2,34.5 56.2,31.8 50.4,34.0 44.4,39.8 38.9,36.5 34.8,34.5 34.2,40.7 30.1,38.3 10.3,35.1 15.4,37.4
   auction 8839 x15
 
@@ -661,12 +664,13 @@ step Pick until Herbalism 285
 
 step Pick 10 Blindweed
   tip For 10 Elixirs of Greater Intellect.
-  collect 8839 x10 gather Herbalism 260
+  collect 8839 x10 gather Herbalism 260 only Horde
   loop Swamp of Sorrows lvl 43 lap 414 yield 16.2 only Horde r 60 at 32.8,49.1 54.1,38.6 61.2,34.5 56.2,31.8 50.4,34.0 44.4,39.8 38.9,36.5 34.8,34.5 34.2,40.7 30.1,38.3 10.3,35.1 15.4,37.4
   auction 8839 x10
 
 step Learn Elixir of Greater Intellect
-  tip Taught at 235; done at once if you learned it then.
+  when !knows 11465
+  tip Taught at 235, before this part of the guide.
   learn 11465 npc 7948,259585,1386
 
 step Craft 10 Elixirs of Greater Intellect until 265
@@ -698,9 +702,10 @@ step Buy Recipe: Elixir of Superior Defense · Kor'geld
   tip Its name says Superior Defense; it teaches the Elixir of Greater Defense.
   buy 13478 x1 npc 3348
 
-step Learn Elixir of Greater Defense
-  tip From the recipe in your bags.
-  learn 17554
+step Use Recipe: Elixir of Superior Defense
+  when !knows 17554
+  tip It teaches Elixir of Greater Defense.
+  use 13478
 
 step Pick until Herbalism 300
   tip Herbalism 300 before the last stretch: the guide ends with Alchemy.
