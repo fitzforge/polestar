@@ -304,7 +304,7 @@ function renderRoute(ctx, prof, route) {
 						if (low && !best.includes(low)) best.push(low);
 						got.push(...best);
 					}
-					const lines = got.sort((x, y) => y.rate - x.rate).map((c) => B.areaLine(ctx, B.areaRecord(ctx, prof, c.l, 'yield', c.count)));
+					const lines = got.sort((x, y) => y.rate - x.rate).map((c) => B.areaLine(ctx, B.areaRecord(ctx, prof, c.l, 'yield', c.count, { item: e.get })));
 					if (!lines.length) errs.push(`no ${P} area at ${skill} gives ${itemName(e.get)}`);
 					stock.set(e.get, (stock.get(e.get) || 0) + e.count);
 					// The guide's own material is gathered, never bought: no Auction House row, so the Materials setting
@@ -370,9 +370,12 @@ function renderRoute(ctx, prof, route) {
 					// for Skinning the levels of the beasts the areas hold.
 					const live = nodes.filter((n) => n.color && n.color !== 'grey' && n.gain > 0);
 					const lv = live.map((n) => n.level);
-					const kinds = [...new Set((live.some((n) => !n.rare) ? live.filter((n) => !n.rare) : live).map((n) => ({ req: n.req, name: shortNode(n.name) })).sort((a, b) => a.req - b.req || a.name.localeCompare(b.name)).map((n) => n.name))];
+					const named = live.some((n) => !n.rare) ? live.filter((n) => !n.rare) : live;
+					const kinds = [...new Set(named.map((n) => ({ req: n.req, name: shortNode(n.name) })).sort((a, b) => a.req - b.req || a.name.localeCompare(b.name)).map((n) => n.name))];
 					const what = e.title || (prof.skins ? `beasts of level ${Math.min(...lv)}-${Math.max(...lv)}` : listed(kinds));
-					step('gather', `${VERB[P]} ${what} until ${e.gather}`, e.tip, [...areas.map((l) => B.areaLine(ctx, B.areaRecord(ctx, prof, l))), `  skill ${pq} ${e.gather}`]);
+					// Each area's `nodes`: the kinds the row names (their spawn markers), none of the rare ones it leaves out.
+					const want = { kinds: named.map((n) => n.name) };
+					step('gather', `${VERB[P]} ${what} until ${e.gather}`, e.tip, [...areas.map((l) => B.areaLine(ctx, B.areaRecord(ctx, prof, l, 'gain', l.area.gain, want))), `  skill ${pq} ${e.gather}`]);
 					skill = e.gather;
 				} else if (e.buy) {
 					step('buy', `Buy ${e.count} ${e.plural || itemName(e.buy)}`, e.tip, [`  buy ${e.buy} x${e.count} nearest`]);
