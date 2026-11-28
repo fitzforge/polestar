@@ -101,7 +101,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	local function layoutTab(b)
 		-- A skin whose tab outline stands in from the tab's sides (WoW Forever's,
 		-- metric guideTabInset) keeps the close button and the text inside it.
-		local room = b:GetWidth() - TAB_TEXT_X - Theme.Metric("guideTabClosePad", TAB_CLOSE_PAD) - Theme.Metric("guideTabInset", 0)
+		local room = b:GetWidth() - TAB_TEXT_X - GF.TabIconExtra(b) - Theme.Metric("guideTabClosePad", TAB_CLOSE_PAD) - Theme.Metric("guideTabInset", 0)
 		local rangeW = b.psRange and (floor(b.Range:GetStringWidth() + 1) + TAB_RANGE_GAP) or 0
 		local fits = rangeW + min(b.psTitleW, TAB_TITLE_MIN) <= room
 		local titleW = max(0, min(b.psTitleW, room - (fits and rangeW or 0)))
@@ -169,14 +169,22 @@ ns.UI.GuideFrame.Part(function(GF)
 		return b
 	end
 
-	-- A tab's glyph: its guide's category glyph, as the picker draws it.
+	-- A tab's glyph (chrome, the house style): a planned guide's own (UI.GuideGlyph, where the addon has it), a
+	-- profession guide's (UI.ProfessionGlyph; a paired guide's two side by side, `wide`), else its guide's category
+	-- glyph, as the picker draws it. -> glyph, wide, single (a square one, for a menu row)
 	local function tabIcon(t, guide)
-		return UI.CategoryIcon(guide or (ns.Guides and ns.Guides.Get and ns.Guides.Get(t.guideId)) or t.category, true)
+		local own = UI.GuideGlyph and UI.GuideGlyph(t.guideId)
+		if own then return own, false, own end
+		guide = guide or (ns.Guides and ns.Guides.Get and ns.Guides.Get(t.guideId)) or nil
+		local glyph, wide, single = UI.ProfessionGlyph(guide)
+		if glyph then return glyph, wide, single end
+		local cat = UI.CategoryIcon(guide or t.category, true)
+		return cat, false, cat
 	end
 
 	-- A tab's facts on its button `b`, from the tab `t` (Engine.GetTabs):
-	-- psTitle, psMeta, psExperimental, psRange ("(1-10)" or nil), psIcon (a media name) and psArt (the guide's own
-	-- art, a profession's icon: UI.GuideArt, or nil).
+	-- psTitle, psMeta, psExperimental, psRange ("(1-10)" or nil), psIcon (a media name), psIconWide (a paired
+	-- profession guide's two glyphs, twice as wide) and psIconSingle (a square glyph, for a menu row).
 	function GF.TabFacts(b, t)
 		b.psTitle = t.title or t.guideId
 		-- The tab's guide as the registry knows it, else as the tab gives it
@@ -187,20 +195,20 @@ ns.UI.GuideFrame.Part(function(GF)
 		b.psExperimental = G and G.IsExperimental and G.IsExperimental(guide) or nil
 		local lv = guide and UI.GuideRange(guide)
 		b.psRange = lv and ("(" .. lv .. ")") or nil
-		b.psIcon = tabIcon(t, guide)
-		b.psArt = UI.GuideArt(guide)
+		b.psIcon, b.psIconWide, b.psIconSingle = tabIcon(t, guide)
 	end
 
-	-- A tab's icon (texture t of tab b): its guide's own art in its colours, a resting tab's faded a little; else its
-	-- category's glyph, in the accent on the active tab.
+	-- A tab's glyph (texture t of tab b), in the accent on the active tab: a paired guide's twice as wide as it is
+	-- tall, at the slot's height (the slot's own size kept on t.psIconH).
 	function GF.PaintTabIcon(t, b, active)
-		if b.psArt then
-			UI.SetArtOrGlyph(t, b.psArt)
-			t:SetVertexColor(1, 1, 1, active and 1 or 0.6)
-		else
-			UI.SetArtOrGlyph(t, nil, b.psIcon, active and "accent" or "textMuted")
-		end
+		t:SetTexture(Theme.Media(b.psIcon))
+		t:SetTexCoord(0, 1, 0, 1)
+		W.Color(t, active and "accent" or "textMuted")
+		t.psIconH = t.psIconH or floor(t:GetHeight() + 0.5)
+		t:SetSize(t.psIconH * (b.psIconWide and 2 or 1), t.psIconH)
 	end
+	-- What a paired guide's wider glyph takes beyond the slot (its title starts that much later).
+	function GF.TabIconExtra(b) return b.psIconWide and floor(b.Icon:GetHeight() + 0.5) or 0 end
 
 	-- The underline style's strip (guideWindow.tabStyle "underline"); the
 	-- other styles draw in UI/TabStyles (GF.RenderTabStyle).
@@ -247,7 +255,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			-- A lone tab takes the room its title and range need, up to the strip,
 			-- in every look: never "The Barre…" beside an empty strip.
 			if n == 1 then
-				local need = TAB_TEXT_X + b.psTitleW + (b.psRange and floor(b.Range:GetStringWidth() + 1) + TAB_RANGE_GAP or 0)
+				local need = TAB_TEXT_X + GF.TabIconExtra(b) + b.psTitleW + (b.psRange and floor(b.Range:GetStringWidth() + 1) + TAB_RANGE_GAP or 0)
 					+ Theme.Metric("guideTabClosePad", TAB_CLOSE_PAD) + Theme.Metric("guideTabInset", 0)
 				w = min(avail, max(w, need))
 			end
@@ -281,7 +289,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			local guide = G and G.Get and G.Get(t.guideId) or (t.minLevel and t) or nil
 			local lv = guide and UI.GuideRange(guide)
 			local text = (t.title or t.guideId) .. (lv and ("  |c" .. Theme.Hex("textMuted") .. "(" .. lv .. ")|r") or "")
-			items[#items + 1] = { text = text, icon = tabIcon(t, guide), checked = i == active,
+			items[#items + 1] = { text = text, icon = select(3, tabIcon(t, guide)), checked = i == active,
 				onClick = function() if E.SelectTab and i ~= active then E.SelectTab(i) end end }
 		end
 		items[#items + 1] = { separator = true }
