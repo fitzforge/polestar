@@ -225,26 +225,25 @@ emit({ shown = f:IsShown(), right = f.Head.Right:GetText(), success = same(f.Hea
 	assert.match(out.tip, /1 \/ 1/);
 });
 
-test('the tab wears the house glyph (a paired guide its two, twice as wide), the guide list the game\'s icons (a pair\'s two); no level range; Lookup says Professions', () => {
+test('the tab wears the house glyph (a paired guide one square glyph with a corner badge), the guide list the game\'s icons (a pair\'s two); no level range; Lookup says Professions', () => {
 	const [out] = run(`
 local b = {}
 GF.TabFacts(b, { guideId = "test/mining" })
 local l = {}
 GF.TabFacts(l, { guideId = "test/level" })
 local pair = { category = "Professions", skillLines = { 186, 164 } }
-local pg, pw, ps = UI.ProfessionGlyph(pair)
+local pg = UI.ProfessionGlyph(pair)
 local pa, pa2 = UI.GuideArt(pair)
 local sub
 for _, r in ipairs(Polestar.Search.Query("Mining", {}) or {}) do if r.kind == "guide" and r.id == "test/mining" then sub = r.subtitle end end
-emit({ range = b.psRange or false, icon = b.psIcon, wide = b.psIconWide or false, levelRange = l.psRange or false, levelIcon = l.psIcon,
-	listArt = UI.GuideArt(Polestar.Guides.Get("test/mining")) or false, pair = { pg, pw, ps, pa, pa2 }, sub = sub or false })`);
+emit({ range = b.psRange or false, icon = b.psIcon, levelRange = l.psRange or false, levelIcon = l.psIcon,
+	listArt = UI.GuideArt(Polestar.Guides.Get("test/mining")) or false, pair = { pg, pa, pa2 }, sub = sub or false })`);
 	assert.equal(out.range, false);
 	assert.equal(out.icon, 'prof-mining', 'chrome: the house glyph, never a client file id');
-	assert.equal(out.wide, false);
 	assert.equal(out.levelRange, '(1–10)');
 	assert.equal(out.levelIcon, 'icon-level', 'a leveling tab keeps its category glyph');
 	assert.equal(out.listArt, 'spell2575', 'the guide list keeps the game\'s icon');
-	assert.deepEqual(out.pair, ['prof-mining-blacksmithing', true, 'prof-blacksmithing', 'spell2575', 'spell2018']);
+	assert.deepEqual(out.pair, ['prof-mining-blacksmithing', 'spell2575', 'spell2018']);
 	assert.equal(out.sub, 'Professions · 1-60');
 });
 
@@ -266,4 +265,9 @@ test('every profession glyph a tab can ask for is drawn and shipped (tools/media
 		names.push(pair);
 	}
 	for (const n of names) assert.ok(fs.existsSync(path.join(ROOT, 'addon/Polestar/Media/UI', `${n}.tga`)), `${n}.tga shipped`);
+	// Every tab glyph is square, a paired guide's too (its second profession a corner badge, never a wider texture).
+	for (const n of names) {
+		const tga = fs.readFileSync(path.join(ROOT, 'addon/Polestar/Media/UI', `${n}.tga`));
+		assert.deepEqual([tga.readUInt16LE(12), tga.readUInt16LE(14)], [32, 32], `${n}.tga is 32 x 32`);
+	}
 });
