@@ -65,7 +65,7 @@ step Craft 1 Runed Copper Rod
 section Enchanting 2-20
 
 step Disenchant your green items until 20
-  tip Disenchant is in the Enchanting window, not the spellbook. Nearly every item gives a point below 20.
+  tip Nearly every item gives a point below 20.
   skill Enchanting 20 either
   task "No green items left to break" either
 
@@ -233,9 +233,10 @@ step Buy Formula: Minor Mana Oil · Kithas, Nata Dawnstrider, Thaddeus Webb, Lil
   only Horde
   buy 20752 x1 nearest
 
-step Learn Minor Mana Oil
-  tip From the formula in your bags.
-  learn 25125
+step Use Formula: Minor Mana Oil
+  when !knows 25125
+  tip It teaches Minor Mana Oil.
+  use 20752
 
 step Craft 16 Minor Mana Oils until 165
   tip About 16 crafts.
@@ -292,9 +293,10 @@ step Buy Formula: Lesser Wizard Oil · Kithas, Nata Dawnstrider, Thaddeus Webb, 
   only Horde
   buy 20753 x1 nearest
 
-step Learn Lesser Wizard Oil
-  tip From the formula in your bags.
-  learn 25126
+step Use Formula: Lesser Wizard Oil
+  when !knows 25126
+  tip It teaches Lesser Wizard Oil.
+  use 20753
 
 step Craft 25 Lesser Wizard Oils until 220
   tip About 25 crafts.
@@ -354,9 +356,10 @@ step Buy Formula: Lesser Mana Oil · Kania
   when !knows 25127
   buy 20754 x1 npc 15419
 
-step Learn Lesser Mana Oil
-  tip From the formula in your bags.
-  learn 25127
+step Use Formula: Lesser Mana Oil
+  when !knows 25127
+  tip It teaches Lesser Mana Oil.
+  use 20754
 
 step Craft 26 Lesser Mana Oils until 270
   tip About 26 crafts.
@@ -379,9 +382,10 @@ step Buy Formula: Enchant Shield - Greater Stamina · Daniel Bartlett
   only Horde
   buy 16217 x1 npc 4561
 
-step Learn Enchant Shield - Greater Stamina
-  tip From the formula in your bags.
-  learn 20017
+step Use Formula: Enchant Shield - Greater Stamina
+  when !knows 20017
+  tip It teaches Enchant Shield - Greater Stamina.
+  use 16217
 
 step Craft 5 Enchant Shield - Greater Stamina until 275
   tip About 5 crafts. Any shield you carry takes them all; they come back at 295.
@@ -405,9 +409,10 @@ step Buy Formula: Wizard Oil · Kania
   when !knows 25128
   buy 20755 x1 npc 15419
 
-step Learn Wizard Oil
-  tip From the formula in your bags.
-  learn 25128
+step Use Formula: Wizard Oil
+  when !knows 25128
+  tip It teaches Wizard Oil.
+  use 20755
 
 step Craft 26 Wizard Oils until 295
   tip About 26 crafts.
@@ -420,10 +425,10 @@ step Get 48 Dream Dust
   collect 11176 x48 anywhere gather Enchanting 1 levels 41-50
   auction 11176 x48
 
-step Learn Enchant Shield - Greater Stamina
+step Use Formula: Enchant Shield - Greater Stamina
   when !knows 20017
   tip Taught at 270, before the part of the guide you started from.
-  learn 20017
+  use 16217
 
 step Craft 8 Enchant Shield - Greater Stamina until 299
   tip About 8 crafts. No use for the rod yet? One more shield gives the last point.
@@ -463,9 +468,10 @@ step Buy Formula: Runed Arcanite Rod · Lorelae Wintersong
   when !knows 20051
   buy 16243 x1 npc 12022
 
-step Learn Runed Arcanite Rod
-  tip From the formula in your bags.
-  learn 20051
+step Use Formula: Runed Arcanite Rod
+  when !knows 20051
+  tip It teaches Runed Arcanite Rod.
+  use 16243
 
 step Craft 1 Runed Arcanite Rod until 300
   tip A tool: many enchants at 300 need this rod.

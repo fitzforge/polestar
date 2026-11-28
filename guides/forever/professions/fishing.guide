@@ -67,7 +67,7 @@ step Train Journeyman Fishing
   train Fishing Journeyman
 
 step Fish in a capital or a nearby lake until 150
-  tip Nightcrawlers on the pole help when fish keep getting away.
+  tip Nightcrawlers on the pole help when fish get away.
   loop Stormwind City lvl 11 lap 496 gain 12.1 only Alliance r 15 at 61.7,50.8 47.4,60.5 45.9,58.5 44.5,60.8 47.5,63.8 63.7,87.6
   loop Darnassus lvl 11 lap 137 gain 4.0 only Alliance r 15 at 46.4,56.0 52.0,56.4
   loop Darkshore lvl 11 lap 494 gain 8.1 only Alliance r 15 at 36.0,45.0 36.0,46.8 36.1,49.0 32.3,42.0
@@ -174,7 +174,7 @@ step Catch a Savage Coast Blue Sailfin · Savage Coast, Stranglethorn Vale
   collect 16969 x1 quest 6607 @33.0,32.1
 
 step Catch a Misty Reed Mahi Mahi · Misty Reed Strand, Swamp of Sorrows
-  tip The small islands keep you clear of the murlocs.
+  tip The small islands stand clear of the murlocs.
   zone Swamp of Sorrows
   collect 16970 x1 quest 6607 @76.2,95.6
 

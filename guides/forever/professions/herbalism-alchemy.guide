@@ -499,9 +499,10 @@ step Buy Recipe: Nature Protection Potion · Alchemist Pestlezugg, Glyx Brewrigh
   tip It binds when picked up.
   buy 6057 x1 nearest
 
-step Learn Nature Protection Potion
-  tip From the recipe in your bags.
-  learn 7259
+step Use Recipe: Nature Protection Potion
+  when !knows 7259
+  tip It teaches Nature Protection Potion.
+  use 6057
 
 step Craft 36 Nature Protection Potions until 225
   tip About 36 crafts.
@@ -560,10 +561,10 @@ step Train Artisan Alchemy
 step Train Artisan Herbalism
   train Herbalism Artisan
 
-step Learn Nature Protection Potion
+step Use Recipe: Nature Protection Potion
   when !knows 7259
   tip Taught at 195, before the part of the guide you started from.
-  learn 7259
+  use 6057
 
 step Craft 26 Nature Protection Potions until 235
   tip About 26 crafts. Green for the last 5 points: short of 235? A few more do it.
@@ -701,9 +702,10 @@ step Buy Recipe: Elixir of Superior Defense · Kor'geld
   tip Its name says Superior Defense; it teaches the Elixir of Greater Defense.
   buy 13478 x1 npc 3348
 
-step Learn Elixir of Greater Defense
-  tip From the recipe in your bags.
-  learn 17554
+step Use Recipe: Elixir of Superior Defense
+  when !knows 17554
+  tip It teaches Elixir of Greater Defense.
+  use 13478
 
 step Pick Purple Lotus, Arthas' Tears, Sungrass, Golden Sansam, Dreamfoil, Mountain Silversage and Plaguebloom until Herbalism 300
   tip Herbalism 300 before the last stretch: the guide ends with Alchemy.

@@ -141,9 +141,10 @@ step Craft 44 Silk Bandages until 180
   tip About 44 crafts.
   craft 7928 until 180
 
-step Learn Heavy Silk Bandage
-  tip From the manual in your bags.
-  learn 7929
+step Use Manual: Heavy Silk Bandage
+  when !knows 7929
+  tip It teaches Heavy Silk Bandage.
+  use 16112
 
 step Craft 44 Heavy Silk Bandages until 210
   tip About 44 crafts.
@@ -156,9 +157,10 @@ step Get 19 Mageweave Cloth
   collect 4338 x19 nearest gather levels 35-50
   auction 4338 x19
 
-step Learn Mageweave Bandage
-  tip From the manual in your bags.
-  learn 10840
+step Use Manual: Mageweave Bandage
+  when !knows 10840
+  tip It teaches Mageweave Bandage.
+  use 16113
 
 step Craft 19 Mageweave Bandages until 225
   tip About 19 crafts.
@@ -219,10 +221,10 @@ step Hand in Triage
   tip It teaches Artisan First Aid.
   turnin 6622
 
-step Learn Mageweave Bandage
+step Use Manual: Mageweave Bandage
   when !knows 10840
   tip Taught at 210, before the part of the guide you started from.
-  learn 10840
+  use 16113
 
 step Craft 26 Mageweave Bandages until 240
   tip About 26 crafts. The doctor teaches the next bandages at 240, 260 and 290: crafting beside him saves trips.

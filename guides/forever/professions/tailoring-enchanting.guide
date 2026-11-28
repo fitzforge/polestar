@@ -163,7 +163,7 @@ step Craft 1 Runed Copper Rod
 section Enchanting 2-20
 
 step Disenchant your green items until 20
-  tip Disenchant is in the Enchanting window, not the spellbook. Nearly every item gives a point below 20.
+  tip Nearly every item gives a point below 20.
   skill Enchanting 20 either
   task "No green items left to break" either
 
@@ -614,9 +614,10 @@ step Buy Formula: Minor Mana Oil · Kithas, Nata Dawnstrider, Thaddeus Webb, Lil
   only Horde
   buy 20752 x1 nearest
 
-step Learn Minor Mana Oil
-  tip From the formula in your bags.
-  learn 25125
+step Use Formula: Minor Mana Oil
+  when !knows 25125
+  tip It teaches Minor Mana Oil.
+  use 20752
 
 step Craft 16 Minor Mana Oils until 165
   tip About 16 crafts.
@@ -673,9 +674,10 @@ step Buy Formula: Lesser Wizard Oil · Kithas, Nata Dawnstrider, Thaddeus Webb, 
   only Horde
   buy 20753 x1 nearest
 
-step Learn Lesser Wizard Oil
-  tip From the formula in your bags.
-  learn 25126
+step Use Formula: Lesser Wizard Oil
+  when !knows 25126
+  tip It teaches Lesser Wizard Oil.
+  use 20753
 
 step Craft 25 Lesser Wizard Oils until 220
   tip About 25 crafts.
@@ -722,9 +724,11 @@ step Get 44 Rugged Leather
   tip For 11 Runecloth Gloves.
   collect 8170 x44 gather Skinning 225
   loop Un'Goro Crater lvl 55 lap 1371 yield 30.8 r 80 at 67.4,15.5 69.1,17.6 70.7,21.4 68.3,21.3 62.5,17.6 64.9,16.8
+  loop Winterspring lvl 58 lap 700 yield 15.4 r 80 at 67.0,44.2 66.1,45.7 66.5,48.6 69.0,48.3 67.9,41.5 65.3,39.6 65.8,41.6
   loop Western Plaguelands lvl 54 lap 700 yield 14.3 r 80 at 45.7,44.0 46.8,39.8 45.4,37.2 43.5,40.2 43.1,46.8 44.9,49.5 46.6,47.3 51.1,47.0
-  loop The Hinterlands lvl 51 lap 2600 yield 51.3 r 80 at 63.7,51.0 67.2,50.9 69.5,54.7 72.0,58.6 66.0,58.2 61.9,55.3 58.7,52.2 54.1,53.1 54.7,44.6 57.4,48.1 62.1,44.3 61.1,48.6
   loop Silithus lvl 56 lap 700 yield 11.2 r 80 at 60.1,25.8 56.5,32.2 55.3,23.4 59.8,19.7 63.5,17.0 62.8,24.1 65.5,27.8 64.2,31.3
+  loop Azshara lvl 53 lap 1029 yield 13.3 only Alliance r 80 at 58.0,20.4 59.7,17.9 56.7,17.4 54.9,15.7 47.9,19.7 47.7,23.8 49.9,24.6 51.0,28.6 52.6,33.0 53.1,25.6 55.3,22.4 58.0,23.4
+  loop The Hinterlands lvl 50 lap 1029 yield 11.3 only Alliance r 80 at 82.1,52.7 82.7,48.2 82.5,43.5 82.5,39.0 75.6,48.7 74.9,55.2 80.0,58.0 78.9,61.3 77.3,64.9 79.8,65.8 84.8,63.8 83.8,57.8
   loop Azshara lvl 57 lap 443 yield 1.5 only Horde r 80 at 22.5,62.5 19.7,66.4 20.5,69.6
   auction 8170 x44
 
@@ -742,9 +746,10 @@ step Buy Pattern: Runecloth Gloves · Qia
   tip In the Everlook bank building, Winterspring.
   buy 14481 x1 npc 11189
 
-step Learn Runecloth Gloves
-  tip From the pattern in your bags.
-  learn 18417
+step Use Pattern: Runecloth Gloves
+  when !knows 18417
+  tip It teaches Runecloth Gloves.
+  use 14481
 
 step Craft 11 Runecloth Gloves until 250
   tip About 11 crafts.
@@ -776,9 +781,10 @@ step Buy Pattern: Runecloth Cuffs · Pexmit
   tip Pexmit roams Mount Hyjal. It binds when picked up.
   buy 254124 x1 npc 266901
 
-step Learn Runecloth Cuffs
-  tip From the pattern in your bags.
-  learn 1257487
+step Use Pattern: Runecloth Cuffs
+  when !knows 1257487
+  tip It teaches Runecloth Cuffs.
+  use 254124
 
 step Craft 39 Runecloth Cuffs until 280
   tip About 39 crafts.
@@ -796,15 +802,17 @@ step Buy Pattern: Wizardweave Turban at the Auction House
   auction 14505 x1 either
   task "None listed, or too dear" either
 
-step Learn Runecloth Shoulders
+step Use Pattern: Runecloth Shoulders
   when has 14504
-  tip From the pattern in your bags.
-  learn 18449
+  when !knows 18449
+  tip It teaches Runecloth Shoulders.
+  use 14504
 
-step Learn Wizardweave Turban
+step Use Pattern: Wizardweave Turban
   when has 14505
-  tip From the pattern in your bags.
-  learn 18450
+  when !knows 18450
+  tip It teaches Wizardweave Turban.
+  use 14505
 
 section Enchanting 225-250
 
@@ -853,9 +861,10 @@ step Buy Formula: Lesser Mana Oil · Kania
   when !knows 25127
   buy 20754 x1 npc 15419
 
-step Learn Lesser Mana Oil
-  tip From the formula in your bags.
-  learn 25127
+step Use Formula: Lesser Mana Oil
+  when !knows 25127
+  tip It teaches Lesser Mana Oil.
+  use 20754
 
 step Craft 26 Lesser Mana Oils until 270
   tip About 26 crafts.
@@ -878,9 +887,10 @@ step Buy Formula: Enchant Shield - Greater Stamina · Daniel Bartlett
   only Horde
   buy 16217 x1 npc 4561
 
-step Learn Enchant Shield - Greater Stamina
-  tip From the formula in your bags.
-  learn 20017
+step Use Formula: Enchant Shield - Greater Stamina
+  when !knows 20017
+  tip It teaches Enchant Shield - Greater Stamina.
+  use 16217
 
 step Craft 5 Enchant Shield - Greater Stamina until 275
   tip About 5 crafts. Any shield you carry takes them all; they come back at 295.
@@ -904,9 +914,10 @@ step Buy Formula: Wizard Oil · Kania
   when !knows 25128
   buy 20755 x1 npc 15419
 
-step Learn Wizard Oil
-  tip From the formula in your bags.
-  learn 25128
+step Use Formula: Wizard Oil
+  when !knows 25128
+  tip It teaches Wizard Oil.
+  use 20755
 
 step Craft 26 Wizard Oils until 295
   tip About 26 crafts.
@@ -919,10 +930,10 @@ step Get 48 Dream Dust
   collect 11176 x48 anywhere gather Enchanting 1 levels 41-50
   auction 11176 x48
 
-step Learn Enchant Shield - Greater Stamina
+step Use Formula: Enchant Shield - Greater Stamina
   when !knows 20017
   tip Taught at 270, before the part of the guide you started from.
-  learn 20017
+  use 16217
 
 step Craft 8 Enchant Shield - Greater Stamina until 299
   tip About 8 crafts. No use for the rod yet? One more shield gives the last point.
@@ -962,9 +973,10 @@ step Buy Formula: Runed Arcanite Rod · Lorelae Wintersong
   when !knows 20051
   buy 16243 x1 npc 12022
 
-step Learn Runed Arcanite Rod
-  tip From the formula in your bags.
-  learn 20051
+step Use Formula: Runed Arcanite Rod
+  when !knows 20051
+  tip It teaches Runed Arcanite Rod.
+  use 16243
 
 step Craft 1 Runed Arcanite Rod until 300
   tip A tool: many enchants at 300 need this rod.
@@ -986,9 +998,11 @@ step Get 232 Rugged Leather
   tip For 58 Runecloth Shoulders.
   collect 8170 x232 gather Skinning 225
   loop Un'Goro Crater lvl 55 lap 1371 yield 30.8 r 80 at 67.4,15.5 69.1,17.6 70.7,21.4 68.3,21.3 62.5,17.6 64.9,16.8
+  loop Winterspring lvl 58 lap 700 yield 15.4 r 80 at 67.0,44.2 66.1,45.7 66.5,48.6 69.0,48.3 67.9,41.5 65.3,39.6 65.8,41.6
   loop Western Plaguelands lvl 54 lap 700 yield 14.3 r 80 at 45.7,44.0 46.8,39.8 45.4,37.2 43.5,40.2 43.1,46.8 44.9,49.5 46.6,47.3 51.1,47.0
-  loop The Hinterlands lvl 51 lap 2600 yield 51.3 r 80 at 63.7,51.0 67.2,50.9 69.5,54.7 72.0,58.6 66.0,58.2 61.9,55.3 58.7,52.2 54.1,53.1 54.7,44.6 57.4,48.1 62.1,44.3 61.1,48.6
   loop Silithus lvl 56 lap 700 yield 11.2 r 80 at 60.1,25.8 56.5,32.2 55.3,23.4 59.8,19.7 63.5,17.0 62.8,24.1 65.5,27.8 64.2,31.3
+  loop Azshara lvl 53 lap 1029 yield 13.3 only Alliance r 80 at 58.0,20.4 59.7,17.9 56.7,17.4 54.9,15.7 47.9,19.7 47.7,23.8 49.9,24.6 51.0,28.6 52.6,33.0 53.1,25.6 55.3,22.4 58.0,23.4
+  loop The Hinterlands lvl 50 lap 1029 yield 11.3 only Alliance r 80 at 82.1,52.7 82.7,48.2 82.5,43.5 82.5,39.0 75.6,48.7 74.9,55.2 80.0,58.0 78.9,61.3 77.3,64.9 79.8,65.8 84.8,63.8 83.8,57.8
   loop Azshara lvl 57 lap 443 yield 1.5 only Horde r 80 at 22.5,62.5 19.7,66.4 20.5,69.6
   auction 8170 x232
 
@@ -1055,12 +1069,12 @@ step Craft 348 Bolts of Runecloth
   tip Parts for the turbans; no skill points from these.
   craft 18401 x348
 
-step Learn Wizardweave Turban
+step Use Pattern: Wizardweave Turban
   when !knows 18449
   when knows 18450
   when !knows 18450
   tip Taught at 280, before the part of the guide you started from.
-  learn 18450
+  use 14505
 
 step Craft 58 Wizardweave Turbans until 300
   when !knows 18449
@@ -1103,12 +1117,12 @@ step Craft 155 Bolts of Runecloth
   tip Parts for the last cuffs; no skill points from these.
   craft 18401 x155
 
-step Learn Runecloth Cuffs
+step Use Pattern: Runecloth Cuffs
   when !knows 18449
   when !knows 18450
   when !knows 1257487
   tip Taught at 250, before the part of the guide you started from.
-  learn 1257487
+  use 254124
 
 step Craft 31 Runecloth Cuffs until 290
   when !knows 18449
