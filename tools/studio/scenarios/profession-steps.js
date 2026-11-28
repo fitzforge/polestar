@@ -77,7 +77,8 @@ for (const look of ['polestar', 'blizzard']) {
 // The disenchanting step (QoL/DisenchantBag.lua) as the professions route writes it, in the place of the guide's
 // Strange Dust step until the guide carries it: three greens in the bags (Disenchant greens you have taken, the list,
 // the quest item button's Disenchant for the first), and none (no way picked, where greens come from). The gear
-// advice is off so the warrior's empty slots don't keep the greens as upgrades.
+// advice is off so the warrior's empty slots don't keep the greens as upgrades; the item names take the client's
+// quality colours (ITEM_QUALITY_COLORS, which the stub client lacks).
 const DE_STEP = `do
 	local G = Polestar.Guides.Get("forever/professions/enchanting")
 	G.steps[3] = { title = "Disenchant green items until 20", section = G.steps[3].section, note = "Nearly every item gives a point below 20.", goals = {
@@ -86,6 +87,8 @@ const DE_STEP = `do
 		{ t = "task", text = "Skip: the bracer enchants next get you to 20", either = true } } }
 end
 Polestar.Set("gear.enabled", false)
+ITEM_QUALITY_COLORS = ITEM_QUALITY_COLORS or { [0] = { r = 0.62, g = 0.62, b = 0.62 }, [1] = { r = 1, g = 1, b = 1 },
+	[2] = { r = 0.12, g = 1, b = 0 }, [3] = { r = 0, g = 0.44, b = 0.87 }, [4] = { r = 0.64, g = 0.21, b = 0.93 } }
 studio.learn({ 13262 })`;
 const GREENS = [1913, 3008, 763];
 const DE_SHOTS = {
