@@ -818,7 +818,8 @@ end
 -- arrow led to, the needle gives way to what to do there, in two lines: "Roam Red Cloud Mesa for Copper Ore" over
 -- "Find Minerals shows them on your minimap" (herbs: Find Herbs; beasts: "Roam The Golden Plains for beasts (level
 -- 1-6)" over "Loot, then skin them"). Open ground named after its nearest subzone (`near`, with `place` and `zone`)
--- reads "Roam near Razor Hill, Durotar, for Copper Ore". -> the two lines, or nil. A literal key each.
+-- reads "Roam near Razor Hill, Durotar, for Copper Ore". A water (Fishing): "Fish here until 150" over its name.
+-- -> the two lines, or nil. A literal key each.
 local function itemNames(items)
 	local C, out = ns.Compat, {}
 	for _, id in ipairs(type(items) == "table" and items or {}) do
@@ -841,9 +842,25 @@ function Arrow.RoamLines(roam)
 		if near then return format(nearKey, roam.place, roam.zone, ...) end
 		return format(named, roam.name, ...)
 	end
+	if roam.verb == "fish" then
+		local first = roam.level and format(L["Fish here until %d"], roam.level) or L["Fish here"]
+		return first, near and format(L["%s, %s"], roam.place, roam.zone) or roam.name
+	end
 	if roam.verb == "skin" then
 		local lv = type(roam.levels) == "table" and roam.levels or nil
 		local first
+		-- The area's creatures by name ("Roam Razormane Grounds for Durotar Tigers and Scorpids"), when it says.
+		local N, names = ns.Names, {}
+		for _, npc in ipairs(type(roam.beasts) == "table" and roam.beasts or {}) do
+			local n = N and N.Npc and N.Npc(npc)
+			if n and n ~= "" then names[#names + 1] = n end
+		end
+		if names[1] then
+			local s = names[1]
+			for i = 2, #names - 1 do s = format(L["%s, %s"], s, names[i]) end
+			if #names > 1 then s = format(L["%s and %s"], s, names[#names]) end
+			return say(L["Roam %s for %s"], L["Roam near %s, %s, for %s"], s), L["Loot, then skin them"]
+		end
 		if lv and lv.min and lv.max and lv.max > lv.min then
 			first = say(L["Roam %s for beasts (level %d-%d)"], L["Roam near %s, %s, for beasts (level %d-%d)"], lv.min, lv.max)
 		elseif lv and lv.min then
@@ -864,6 +881,12 @@ function Arrow.RoamLines(roam)
 	end
 	return first, roam.verb == "herb" and L["Find Herbs shows them on your minimap"] or L["Find Minerals shows them on your minimap"]
 end
+-- The profession's glyph the dial wears while the arrow rests in a gathering area (Media/UI prof-*), by the roam's verb.
+Arrow.ROAM_GLYPH = { mine = "prof-mining", herb = "prof-herbalism", skin = "prof-skinning", fish = "prof-fishing" }
+Arrow.ROAM_BREATH = math.pi -- radians a second: one swell every two seconds
+function Arrow.RoamGlyph(verb)
+	return verb and Arrow.ROAM_GLYPH[verb] or nil
+end
 -- The roam of the arrow's area, open ground with its name parts from its candidate (the Engine's `i`; Core/
 -- KindCraft.lua KC.AreaParts).
 local function roamLines()
@@ -877,7 +900,8 @@ local function roamLines()
 	local c = goal and goal.candidates and goal.candidates[roam.i]
 	if c and c.near and KC and KC.AreaParts then
 		local place, zone = KC.AreaParts(c)
-		roam = { name = roam.name, place = place, zone = zone, near = true, verb = roam.verb, items = roam.items, levels = roam.levels }
+		roam = { name = roam.name, place = place, zone = zone, near = true, verb = roam.verb, items = roam.items, levels = roam.levels, level = roam.level,
+			beasts = roam.beasts }
 	end
 	return Arrow.RoamLines(roam)
 end
@@ -942,6 +966,7 @@ local function setMode(m)
 	routingPointed = false
 	dialArrival(D, done, look)
 	if act then halo:SetShown(look.glow) end
+	legIcon:SetAlpha(1)
 	legIcon:SetShown(act)
 	dialLayout(D, look, not travel or look.distance)
 	lastYards, lastEta = nil, nil
@@ -963,13 +988,26 @@ local function setMode(m)
 			etaText:SetText(L["Click the arrow for the next spot"])
 			etaText:Show()
 		elseif m == "roam" then
-			-- Inside the gathering area: what to do there, in the arrow's place.
+			-- Inside the gathering area: what to do there, in the arrow's place, and the profession's glyph in the
+			-- dial (Arrow.RoamGlyph), breathing gently unless ui.reduceMotion holds it still (Fitz, 0.4.4).
 			local first, second = roamLines()
 			roamWidth(true)
 			distText:SetText(first or L["Arrived"])
 			etaColor()
 			etaText:SetText(second or "")
 			etaText:SetShown(second ~= nil)
+			local E = ns.Engine
+			local roam = E and E.AreaRoam and E.AreaRoam()
+			local glyph = Arrow.RoamGlyph(roam and roam.verb)
+			if glyph then
+				legIcon:SetTexture(UI_MEDIA .. glyph)
+				legIcon:SetTexCoord(0, 1, 0, 1)
+				legIcon:SetVertexColor(Nav.RGB("arrowNear"))
+				legIcon:SetAlpha(1)
+				legIcon:Show()
+				skinCheck:Hide()
+				Arrow.roamT = 0
+			end
 		end
 	elseif m == "far" then
 		local r, g, b = Nav.RGB("place")
@@ -1308,9 +1346,21 @@ frame:SetScript("OnUpdate", ns.Safe(function(_, elapsed)
 			curAngle = shown
 			setRotation(curAngle)
 		end
-	elseif (mode == "arrived" or mode == "arrived-underwater" or mode == "search" or mode == "roam") and look.pulse then
-		pulse = pulse + elapsed
-		dialPulse(D, pulse)
+	elseif mode == "arrived" or mode == "arrived-underwater" or mode == "search" or mode == "roam" then
+		if look.pulse then
+			pulse = pulse + elapsed
+			dialPulse(D, pulse)
+		end
+		-- The roam glyph breathes (an alpha swell, Arrow.ROAM_BREATH radians a second); still under ui.reduceMotion.
+		if mode == "roam" and Arrow.roamT and legIcon:IsShown() then
+			local A = ns.Anim
+			if A and A.Reduced and A.Reduced() then
+				legIcon:SetAlpha(1)
+			else
+				Arrow.roamT = Arrow.roamT + elapsed
+				legIcon:SetAlpha(0.7 + 0.3 * (0.5 + 0.5 * math.cos(Arrow.roamT * Arrow.ROAM_BREATH)))
+			end
+		end
 	end
 end))
 

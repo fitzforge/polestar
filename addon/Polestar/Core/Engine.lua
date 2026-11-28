@@ -3238,7 +3238,13 @@ function Own.gatherLine(goal)
 	if goal.t == "skill" then return goal.skillLine end
 	return type(goal.gather) == "table" and goal.gather.skillLine or nil
 end
-Own.AREA_VERB = { [186] = "mine", [182] = "herb", [393] = "skin" }
+Own.AREA_VERB = { [186] = "mine", [182] = "herb", [393] = "skin", [356] = "fish" }
+
+-- The player's rank in an area goal's profession (an area's `skill` asks it: a water where no fish get away).
+function Own.gatherRank(goal)
+	local C, line = Compat(), Own.gatherLine(goal)
+	return C.GetSkillRank and ((line and C.GetSkillRank(line)) or (goal.skill and C.GetSkillRank(goal.skill))) or 0
+end
 
 local function farmSeconds(goal, c)
 	local level = player.level or 1
@@ -3287,12 +3293,19 @@ local function pickFor(goal)
 	local zoneLevels = ns.Maps and ns.Maps.GetZoneLevels
 	local list, tier, cost, extra, order, gap = {}, {}, {}, {}, {}, {}
 	local reasonable = false
-	local level, safeFrom = player.level or 1, nil
+	local level, safeFrom, skillFrom = player.level or 1, nil, nil
+	local rank = areaGoal and Own.gatherRank(goal) or 0
 	for i, c in ipairs(goal.candidates) do
 		local usable = Guides.CandidateMatches(c, player)
 		if usable and (loopGoal or areaGoal) and Own.loopLevel(c) > level then
 			local l = Own.loopLevel(c)
 			if not safeFrom or l < safeFrom then safeFrom = l end
+			usable = false
+		end
+		-- An area asking a higher rank than the player's (a water where fish still get away) is none of theirs yet.
+		local ask = areaGoal and tonumber(c.skill)
+		if usable and ask and ask > rank then
+			if not skillFrom or ask < skillFrom then skillFrom = ask end
 			usable = false
 		end
 		-- An area only reached through zones well above the character is none of theirs (Own.tripSafe).
@@ -3433,7 +3446,7 @@ local function pickFor(goal)
 			end
 		end
 	end
-	p = { list = list, i = #list > 0 and 1 or 0, gen = contextGen, tier = tier, safeFrom = safeFrom, cost = cost, extra = extra, best = best1 }
+	p = { list = list, i = #list > 0 and 1 or 0, gen = contextGen, tier = tier, safeFrom = safeFrom, skillFrom = skillFrom, cost = cost, extra = extra, best = best1 }
 	picks[goal] = p
 	if areaGoal then Own.applyArea(goal, list[p.i]) else Own.applyLoop(goal, list[p.i]) end
 	return p
@@ -3617,16 +3630,18 @@ end
 Own.LOOP_KEEP = 0.5
 -- Gathering areas (Polestar 0.4.4, Fitz: "areas, not circuits"). A starting area's own (`starter`) is offered up
 -- to its safe level plus STARTER_BAND (pickFor). An area on the player's own map comes first while it takes at
--- most 1 + AREA_HOME times the best one's minutes. The player is in an area once inside its outline and out of it
--- again AREA_BORDER yards past its edge (no flapping at the border); outside, the arrow leads into it the fastest
--- way (Own.areaEntry), looked for again each AREA_ENTRY_MOVE yards the player moves; inside it rests. Mined out:
+-- most 1 + AREA_HOME times the best one's minutes. The player is in an area while the client says they are in its
+-- subzone (its `aid`: Fitz, 0.4.4, "the region IS the game's subzone"), or for open ground (`near`, or an area with
+-- no subzone) within AREA_NEAR yards of its outline (the spread of its nodes); out of it again only AREA_BORDER yards
+-- past where they last were in it (no flapping at the border). Outside, the arrow leads into it the fastest way
+-- (Own.areaEntry), looked for again each AREA_ENTRY_MOVE yards the player moves; inside it rests. Mined out:
 -- inside it with nothing gathered for the area's respawn times AREA_IDLE seconds (AREA_IDLE_MIN to AREA_IDLE_MAX;
 -- the builder's `respawn`, else AREA_RESPAWN's), the window offers the next area; that holds until something is
 -- gathered there again or another area is picked.
 Own.STARTER_BAND, Own.AREA_HOME = 5, 0.5
-Own.AREA_BORDER, Own.AREA_ENTRY_MOVE, Own.AREA_INSET = 15, 150, 8
+Own.AREA_BORDER, Own.AREA_ENTRY_MOVE, Own.AREA_INSET, Own.AREA_NEAR = 15, 150, 8, 150
 Own.AREA_IDLE, Own.AREA_IDLE_MIN, Own.AREA_IDLE_MAX = 0.6, 150, 420
-Own.AREA_RESPAWN = { [186] = 300, [182] = 300, [393] = 300 }
+Own.AREA_RESPAWN = { [186] = 300, [182] = 300, [393] = 300, [356] = 300 }
 -- Whether the trip to an area is safe for the character (Polestar 0.4.4: a level 3 Tauren on Red Cloud Mesa was
 -- sent to Durotar's loop across the Barrens, 10.3k yd through creatures of 10-20): every zone the straight way
 -- from the player to the area's middle crosses (Nav's walking maps, Nav.danger.ZoneAt, every TRIP_STEP
@@ -3742,15 +3757,39 @@ Own.areaGather = setmetatable({}, { __mode = "k" }) -- goal -> GetTime() of the 
 Own.areaLastNeed = setmetatable({}, { __mode = "k" }) -- goal -> its need when last looked at
 Own.areaOut = setmetatable({}, { __mode = "k" }) -- goal -> the area it found mined out
 Own.areaEntries = setmetatable({}, { __mode = "k" }) -- goal -> the way into its area, where from
+Own.areaSeen = setmetatable({}, { __mode = "k" }) -- goal -> { c, px, py }: where the player was last in that area
 
--- Whether the player (pc, px, py) is in area c of goal: inside its outline, or within AREA_BORDER yards of its
--- edge while they were in it already.
+-- Whether the client puts the player in area c's subzone (its `aid`, in the player's language).
+function Own.inAreaSubzone(c)
+	local C = Compat()
+	local place = c.aid and C.GetAreaName and C.GetAreaName(c.aid)
+	if not place then return false end
+	local _, sub = C.GetZoneText()
+	return same(sub, place)
+end
+
+-- Whether the player (pc, px, py) is in area c of goal: in its subzone (an area with `aid`, not `near`), or for
+-- open ground within AREA_NEAR yards of its outline; while they were in it already (Own.areaIn), until AREA_BORDER
+-- yards past where they last were in it.
 function Own.areaInside(goal, c, pc, px, py)
 	local w = Own.areaWorld(c)
 	if not (w and pc == w.c) then return false end
-	local d = Own.areaDistance(w, px, py)
-	if Own.areaIn[goal] == c then return d <= Own.AREA_BORDER end
-	return d == 0
+	local now
+	if c.aid and not c.near then
+		now = Own.inAreaSubzone(c)
+	else
+		now = Own.areaDistance(w, px, py) <= Own.AREA_NEAR
+	end
+	local seen = Own.areaSeen[goal]
+	if now then
+		if seen and seen.c == c then
+			seen.px, seen.py = px, py
+		else
+			Own.areaSeen[goal] = { c = c, px = px, py = py }
+		end
+		return true
+	end
+	return Own.areaIn[goal] == c and seen ~= nil and seen.c == c and (px - seen.px) ^ 2 + (py - seen.py) ^ 2 <= Own.AREA_BORDER ^ 2
 end
 
 -- The area a goal's pick chose (pickFor): its current area. The way into it is looked for again.
@@ -3796,7 +3835,8 @@ function Own.sameArea(c, rec)
 end
 
 -- The area pickFor keeps first among the usable `list`: the player's pick while it is still usable (safe for
--- their level, a safe trip, not a starter area they have outgrown), else forgotten; else the one they stand in.
+-- their level, a safe trip, not a starter area they have outgrown), else forgotten; else the one they stand in
+-- (the one the arrow rests in, else any of them: Red Cloud Mesa while they are there, a water they fish at).
 function Own.areaKeep(goal, list)
 	local pick = Own.areaPicked(goal)
 	if pick then
@@ -3808,6 +3848,16 @@ function Own.areaKeep(goal, list)
 	local inside = Own.areaIn[goal]
 	for _, c in ipairs(list) do
 		if c == inside then return c end
+	end
+	return Own.areaHere(goal, list)
+end
+
+-- The first area of `list` the player stands in now (Own.areaInside), or nil.
+function Own.areaHere(goal, list)
+	local ok, pc, px, py = pcall(Compat().GetPlayerWorldPosition)
+	if not (ok and pc) then return nil end
+	for _, c in ipairs(list) do
+		if Own.areaInside(goal, c, pc, px, py) then return c end
 	end
 	return nil
 end
@@ -3864,13 +3914,24 @@ end
 
 -- The arrival poll for an area goal (checkArrival): whether the player came into or left its current area (the
 -- AREA_BORDER hysteresis), what they gathered there (the goal's need going down while inside), whether it is mined
--- out (Own.areaIdle), and whether they moved far enough for the way in to be looked for again. Fires AREA_CHANGED
--- when what the window or the arrow shows changes. -> true when the waypoint needs another look.
+-- out (Own.areaIdle), and whether they moved far enough for the way in to be looked for again. Standing in another
+-- area the step offers while no pick of theirs holds, the pick is made again (that area comes first: Own.areaKeep).
+-- Fires AREA_CHANGED when what the window or the arrow shows changes. -> true when the waypoint needs another look.
 function Own.areaTick(goal, pc, px, py)
 	local c = chosen(goal)
 	if not c then return false end
 	local now, changed, again = GetTime(), false, false
 	local inside = Own.areaInside(goal, c, pc, px, py)
+	if not inside and not Own.areaPicked(goal) then
+		local p = picks[goal]
+		local h = p and Own.areaHere(goal, p.list)
+		if h and h ~= c then
+			contextGen = contextGen + 1
+			c = chosen(goal)
+			inside = c == h
+			changed, again = true, true
+		end
+	end
 	if inside ~= (Own.areaIn[goal] == c) then
 		Own.areaIn[goal] = inside and c or nil
 		if inside then Own.areaEnter[goal] = now end
@@ -7467,6 +7528,9 @@ local function waypointOf(g, goal, at, s, held)
 	s = s or current
 	local map, x, y, f, area, z
 	local walk
+	-- A gathering area goal leads into its area (Own.areaEntry) even in a group with a place of its own (try11:
+	-- "141 yd Collect Copper Ore" at a group's point while the player stood in Red Cloud Mesa).
+	if at and goal.candidates and Own.isAreaGoal(goal) then at = nil end
 	if at then
 		map, x, y, f, z = at.map, at.x, at.y, at.f, at.z
 	else
@@ -7484,10 +7548,9 @@ local function waypointOf(g, goal, at, s, held)
 	local verb, subject, kind, detail = describe(goal, s)
 	local many = area and #goal.spots > 1
 	local exact = area and Spots.exact(goal) or nil
-	-- A gathering area (Own.areaEntry): its outline in world yards, so the arrow arrives anywhere inside it and
-	-- rests there (Nav.Sample).
-	local ac = not at and goal.candidates and Own.isAreaGoal(goal) and chosen(goal) or nil
-	local aw = ac and Own.areaWorld(ac)
+	-- A gathering area (Own.areaEntry): the area it leads into (`areaCand`), so the arrow arrives anywhere in it (its
+	-- subzone, or near its nodes: Engine.InArea) and rests there (Nav.Sample).
+	local ac = goal.candidates and Own.isAreaGoal(goal) and chosen(goal) or nil
 	return {
 		map = map, x = x, y = y, f = f, z = z,
 		label = walk and (Own.rides() and L["Ride to %s"] or L["Walk to %s"]):format(subject) or (goalText(goal, verb, subject, detail, kind)),
@@ -7496,7 +7559,7 @@ local function waypointOf(g, goal, at, s, held)
 		placeGoal = (at ~= nil or (goal.t == "goto" and goal.area ~= nil)) or nil,
 		search = area and (goal.spread or exact) or nil,
 		spots = many and goal.spots or nil, spot = many and Spots.index(goal) or nil, exact = many and exact or nil,
-		areaPoly = aw and aw.pts or nil, areaC = aw and aw.c or nil,
+		areaCand = ac,
 	}
 end
 
@@ -10100,7 +10163,7 @@ local function updateTicker()
 	end
 	useActive()
 	-- A gathering area as the waypoint: in or out of it, its gathers, mined out, the way in (Own.areaTick).
-	if not need then need = Spots.waypointGoal() ~= nil or (waypoint ~= nil and waypoint.areaPoly ~= nil) or (guide ~= nil and current ~= nil and Own.nearPick[guide.steps[current]] ~= nil) end
+	if not need then need = Spots.waypointGoal() ~= nil or (waypoint ~= nil and waypoint.areaCand ~= nil) or (guide ~= nil and current ~= nil and Own.nearPick[guide.steps[current]] ~= nil) end
 	-- A build of the While-here candidates queued for the next frame
 	-- (Own.hereLater) counts as candidates: the poll starts with the
 	-- evaluation, as when the build ran inside it, and runs that build first
@@ -18728,11 +18791,11 @@ function Own.areaLevels(c)
 	return type(l) == "table" and l.min and { l.min, l.max, min = l.min, max = l.max } or nil
 end
 
--- The areas a step's area goal offers the character now, best first (pickFor: safe for their level, a safe trip,
--- a starter area only while they are new, the largest of a name), each with its travel minutes, whether they
--- stand in it, the arrow's (`current`), the best (`best`) and their pick (`picked`); the level the first opens at
--- when none is safe yet (`safeFrom`); and the mined-out line (`out`: the area the arrow is on found mined out,
--- the next one). nil for another goal.
+-- The areas a step's area goal offers the character now, best first (pickFor: safe for their level, a rank they
+-- have, a safe trip, a starter area only while they are new, the largest of a name; the one they stand in first),
+-- each with its travel minutes, whether they stand in it, the arrow's (`current`), the best (`best`) and their pick
+-- (`picked`); the level the first opens at when none is safe yet (`safeFrom`), else the rank (`skillFrom`); and the
+-- mined-out line (`out`: the area the arrow is on found mined out, the next one). nil for another goal.
 function Engine.AreaChoices(stepIndex, goalIndex)
 	local goal = Own.areaGoalAt(stepIndex, goalIndex)
 	if not goal then return nil end
@@ -18741,14 +18804,19 @@ function Engine.AreaChoices(stepIndex, goalIndex)
 	local index = {}
 	for i, c in ipairs(goal.candidates) do index[c] = i end
 	local pick, inside, C = Own.areaPicked(goal), Own.areaIn[goal], Compat()
-	local view = { verb = Own.AREA_VERB[Own.gatherLine(goal) or 0] or "mine", list = {}, safeFrom = #p.list == 0 and p.safeFrom or nil }
+	local ok, pc, px, py = pcall(C.GetPlayerWorldPosition)
+	if not ok then pc = nil end
+	local none = #p.list == 0
+	local view = { verb = Own.AREA_VERB[Own.gatherLine(goal) or 0] or "mine", list = {}, safeFrom = none and p.safeFrom or nil,
+		skillFrom = none and not p.safeFrom and p.skillFrom or nil }
 	for k, c in ipairs(p.list) do
 		local s = p.cost and p.cost[c]
+		local here = inside == c or (inside == nil and pc ~= nil and Own.areaInside(goal, c, pc, px, py))
 		local e = {
 			i = index[c], name = Own.areaName(c), zone = C.GetMapName and C.GetMapName(c.map) or nil, map = c.map,
 			count = tonumber(c.count), levels = Own.areaLevels(c), safeFrom = Own.loopLevel(c),
-			minutes = inside == c and 0 or (s and s < Own.UNMEASURED and math.max(1, math.floor(s / 60 + 0.5))) or nil,
-			here = inside == c, starter = c.starter == true, current = k == p.i, best = c == p.best, picked = Own.sameArea(c, pick),
+			minutes = here and 0 or (s and s < Own.UNMEASURED and math.max(1, math.floor(s / 60 + 0.5))) or nil,
+			here = here, starter = c.starter == true, current = k == p.i, best = c == p.best, picked = Own.sameArea(c, pick),
 		}
 		view.list[k] = e
 		if e.picked then view.picked = k end
@@ -18781,28 +18849,108 @@ function Engine.PickArea(stepIndex, goalIndex, i)
 	return true
 end
 
--- The current area of a step's area goal as the maps draw it: its outline and node spots in map percent (frame
--- `f`), and its name. nil without one.
-Own.areaShapes = setmetatable({}, { __mode = "k" })
-function Engine.AreaShape(stepIndex, goalIndex)
-	local goal = Own.areaGoalAt(stepIndex, goalIndex)
-	local c = goal and chosen(goal)
-	if not c then return nil end
-	local shape = Own.areaShapes[c]
-	if not shape then
-		local function read(s)
-			local out = {}
-			for x, y in (s or ""):gmatch("(-?[%d%.]+),(-?[%d%.]+)") do
-				x, y = tonumber(x), tonumber(y)
-				out[#out + 1] = { x, y, x = x, y = y }
+-- Whether Nav's target (the Engine's waypoint for an area goal: `areaCand`, the area it leads into) has the player
+-- in that area now (Own.areaInside: its subzone, or near open ground's nodes), at (pc, px, py). Nav.Sample rests the
+-- arrow there.
+function Engine.InArea(target, pc, px, py)
+	local c = type(target) == "table" and target.areaCand
+	local goal = c and Own.areaGoalAt(target.stepIndex, target.goalIndex)
+	if not (goal and pc) then return false end
+	return Own.areaInside(goal, c, pc, px, py)
+end
+
+-- What a gathering goal's node spawn markers show (Nav/Nodes.lua): { line (its skill line), kinds = { name, … }
+-- (the node kinds of the areas offered to the character, their `nodes`), items = { id, … } (without kinds: the
+-- item a collect gathers, else the areas' items) }, or nil for a goal that gathers nothing. A Fishing goal's markers
+-- are the pools: kinds nil, items nil.
+function Own.nodeWant(goal)
+	local line = Own.gatherLine(goal)
+	if not (line == 186 or line == 182 or line == 356 or line == 393) then return nil end
+	-- A crafting guide's material gathered or bought (Materials.Way): bought, no markers.
+	if goal.t == "collect" and goal.gather and not Own.materialApplies(goal) then return nil end
+	local want = { line = line }
+	local list = goal.candidates and (Own.isAreaGoal(goal) and pickFor(goal).list or nil)
+	if line == 393 then
+		-- Skinning: the creatures of the areas offered, summed, most first ({ npc, count }).
+		local by, out = {}, {}
+		for _, c in ipairs(list or {}) do
+			for npc, n in tostring(c.beasts or ""):gmatch("(%d+):(%d+)") do
+				npc, n = tonumber(npc), tonumber(n)
+				local e = by[npc]
+				if not e then
+					e = { npc = npc, count = 0 }
+					by[npc] = e
+					out[#out + 1] = e
+				end
+				e.count = e.count + n
 			end
-			return out
 		end
-		shape = { map = c.map, f = c.f, poly = read(c.poly), dots = read(c.dots) }
-		Own.areaShapes[c] = shape
+		table.sort(out, function(a, b) return a.count > b.count or (a.count == b.count and a.npc < b.npc) end)
+		want.beasts = out[1] and out or nil
+		return want.beasts and want or nil
 	end
-	shape.name = Own.areaName(c)
-	return shape
+	local kinds, seen = {}, {}
+	for _, c in ipairs(list or {}) do
+		for name in tostring(c.nodes or ""):gmatch("[^,]+") do
+			if not seen[name] then
+				seen[name] = true
+				kinds[#kinds + 1] = name
+			end
+		end
+	end
+	if kinds[1] then
+		want.kinds = kinds
+	elseif goal.t == "collect" and goal.item then
+		want.items = { goal.item }
+	elseif line ~= 356 then
+		local items = {}
+		for _, c in ipairs(list or {}) do
+			for id in tostring(c.items or ""):gmatch("%d+") do
+				id = tonumber(id)
+				if not seen[id] then
+					seen[id] = true
+					items[#items + 1] = id
+				end
+			end
+		end
+		want.items = items[1] and items or nil
+	end
+	return want
+end
+
+-- The node spawn markers' wants of the loaded guide's step `stepIndex` (Own.nodeWant of each goal), in goal order.
+function Own.stepNodeWants(stepIndex)
+	local step = guide and stepIndex and guide.steps[stepIndex]
+	local out = {}
+	for _, goal in ipairs(step and step.goals or {}) do
+		if goalApplies(goal) then
+			local w = Own.nodeWant(goal)
+			if w then out[#out + 1] = w end
+		end
+	end
+	return out
+end
+
+-- The active guide's step `stepIndex` (default the current one): its gathering goals' marker wants (Own.nodeWant).
+function Engine.StepNodeWants(stepIndex)
+	if not player then refreshPlayer() end
+	return Own.stepNodeWants(stepIndex or current)
+end
+
+-- Every open tab's (active or not) current step's marker wants, in tab order: { { guideId, wants = { … } }, … }; a
+-- tab whose step gathers nothing is left out. The node spawn markers show these for every gathering tab at once.
+function Engine.TabNodeWants()
+	sync()
+	if not player and #tabs > 0 then refreshPlayer() end
+	local out = {}
+	for i = 1, #tabs do
+		local t = tabs[i]
+		use(t)
+		local wants = t.current and Own.stepNodeWants(t.current) or {}
+		if wants[1] then out[#out + 1] = { guideId = t.guide.id, wants = wants } end
+	end
+	useActive()
+	return out
 end
 
 -- The arrow resting inside the current area of the active step's area goal (Own.areaTick): what the arrow's line
@@ -18825,7 +18973,18 @@ function Engine.AreaRoam()
 	for i, o in ipairs(goal.candidates) do
 		if o == c then index = i break end
 	end
-	return { i = index, name = Own.areaName(c), verb = Own.AREA_VERB[Own.gatherLine(goal) or 0] or "mine", items = items, levels = Own.areaLevels(c) }
+	return { i = index, name = Own.areaName(c), verb = Own.AREA_VERB[Own.gatherLine(goal) or 0] or "mine", items = items, levels = Own.areaLevels(c),
+		level = goal.t == "skill" and tonumber(goal.level) or nil, beasts = Own.areaBeastIds(c) }
+end
+
+-- An area's creatures (its `beasts`, most first), at most three ids: the roam line names them.
+function Own.areaBeastIds(c)
+	local out = {}
+	for npc in tostring(c.beasts or ""):gmatch("(%d+):%d+") do
+		out[#out + 1] = tonumber(npc)
+		if #out == 3 then break end
+	end
+	return out[1] and out or nil
 end
 
 -- Move a goal with spawn areas on to its next spot: the nearest one not
