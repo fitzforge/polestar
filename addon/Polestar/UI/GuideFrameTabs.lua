@@ -169,14 +169,18 @@ ns.UI.GuideFrame.Part(function(GF)
 		return b
 	end
 
-	-- A tab's glyph: its guide's category glyph, as the picker draws it.
+	-- A tab's glyph (chrome, the house style): a planned guide's own (UI.GuideGlyph, where the addon has it), a
+	-- profession guide's (UI.ProfessionGlyph; a paired guide's carries the second profession as a corner badge),
+	-- else its guide's category glyph, as the picker draws it.
 	local function tabIcon(t, guide)
-		return UI.CategoryIcon(guide or (ns.Guides and ns.Guides.Get and ns.Guides.Get(t.guideId)) or t.category, true)
+		local own = UI.GuideGlyph and UI.GuideGlyph(t.guideId)
+		if own then return own end
+		guide = guide or (ns.Guides and ns.Guides.Get and ns.Guides.Get(t.guideId)) or nil
+		return UI.ProfessionGlyph(guide) or UI.CategoryIcon(guide or t.category, true)
 	end
 
 	-- A tab's facts on its button `b`, from the tab `t` (Engine.GetTabs):
-	-- psTitle, psMeta, psExperimental, psRange ("(1-10)" or nil), psIcon (a media name) and psArt (the guide's own
-	-- art, a profession's icon: UI.GuideArt, or nil).
+	-- psTitle, psMeta, psExperimental, psRange ("(1-10)" or nil) and psIcon (a media name).
 	function GF.TabFacts(b, t)
 		b.psTitle = t.title or t.guideId
 		-- The tab's guide as the registry knows it, else as the tab gives it
@@ -188,18 +192,12 @@ ns.UI.GuideFrame.Part(function(GF)
 		local lv = guide and UI.GuideRange(guide)
 		b.psRange = lv and ("(" .. lv .. ")") or nil
 		b.psIcon = tabIcon(t, guide)
-		b.psArt = UI.GuideArt(guide)
 	end
 
-	-- A tab's icon (texture t of tab b): its guide's own art in its colours, a resting tab's faded a little; else its
-	-- category's glyph, in the accent on the active tab.
+	-- A tab's glyph (texture t of tab b), in the accent on the active tab.
 	function GF.PaintTabIcon(t, b, active)
-		if b.psArt then
-			UI.SetArtOrGlyph(t, b.psArt)
-			t:SetVertexColor(1, 1, 1, active and 1 or 0.6)
-		else
-			UI.SetArtOrGlyph(t, nil, b.psIcon, active and "accent" or "textMuted")
-		end
+		t:SetTexture(Theme.Media(b.psIcon))
+		W.Color(t, active and "accent" or "textMuted")
 	end
 
 	-- The underline style's strip (guideWindow.tabStyle "underline"); the

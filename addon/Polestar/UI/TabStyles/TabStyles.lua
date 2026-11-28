@@ -119,7 +119,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			-- A resting tab's glyph lights a step on hover; a guide's own art comes up to its full colours.
 			b:SetScript("OnEnter", function(self)
 				if not self.psActive then
-					if self.psArt then self.Icon:SetVertexColor(1, 1, 1, 1) else W.Color(self.Icon, "textDim") end
+					W.Color(self.Icon, "textDim")
 				end
 				GF.TabTip(self, style == "edge" and "ANCHOR_TOP" or "ANCHOR_LEFT")
 			end)

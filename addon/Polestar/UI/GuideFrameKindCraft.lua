@@ -463,7 +463,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- A skill goal's row in a profession guide ("Raise Mining to 65  1/65"): the count in its text, no bar of its own
 	-- under the skill line's (one bar for one skill). The row's own view (r.psSkillGoal), reading the goal's fields.
 	-- `art`: an icon a region gives it (GF.GoalIcon). -> the view to paint
-	function GF.SkillRowGoal(r, gv, art)
+	function GF.SkillRowGoal(r, gv, art, text)
 		local g = r.psSkillGoal
 		if not g then
 			g = { psMeta = {}, psCount = { kind = "count" } }
@@ -475,7 +475,22 @@ ns.UI.GuideFrame.Part(function(GF)
 		if p then c.cur, c.max = p.cur, p.max end
 		g.progress = p and c or nil
 		g.art = art
+		-- A gathering step's action in its own words ("Mine Copper and Tin until 125"), its names in the title's colours.
+		g.text = text
+		if text then g.subjectKind = false else g.subjectKind = nil end
 		return g
+	end
+	-- A gathering step's action row (KindCraft's `title`, `where`, `item`): the step's action in its title's words, the
+	-- count, what it yields as its icon (the profession's own icon is the skill line's alone), the title's where-part
+	-- on the line under it ("Fishing: Professions tab (K by default)"): the card's header, which would say it all
+	-- again, steps aside (GuideFrame.lua).
+	function GF.PaintGatherRow(r, gv, m)
+		local icon = m.item and C().ItemIcon and C().ItemIcon(m.item) or nil
+		GF.PaintGoalRow(r, GF.SkillRowGoal(r, gv, icon, m.title), true)
+		if m.where and not r.Sub:IsShown() then
+			UI.SetCounted(r.Sub, m.where)
+			r.Sub:Show()
+		end
 	end
 
 	GF.RegisterRegion("stretch", {
@@ -493,10 +508,10 @@ ns.UI.GuideFrame.Part(function(GF)
 		paint = function(f, m)
 			f.psModel = m
 			local r = f.Row
-			-- A skill-only step's row (KindCraft's skillRow): the skill goal's own, "Raise Mining to 65  1/65", wearing
-			-- the profession's icon (GF.GoalIcon); no Open button.
+			-- A skill-only step's row (KindCraft's skillRow): the step's action, "Mine Copper and Tin until 125  20/125",
+			-- wearing what it yields (GF.PaintGatherRow); no Open button.
 			if m.skill then
-				GF.PaintGoalRow(r, GF.SkillRowGoal(r, m.skill), true)
+				GF.PaintGatherRow(r, m.skill, m)
 				r.psOpenOn = false
 				return
 			end
@@ -697,8 +712,6 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- about how many are up (beasts: their levels), the level it is safe from and how far it is (or the area left
 	-- mined out, for the next to try).
 	local function tipAnchor() return GF.TooltipAnchor and GF.TooltipAnchor() or "ANCHOR_RIGHT" end
-	-- The Auction House's own mark, the auctioneer's coins as the minimap shows them.
-	local AUCTION_ART = "Interface\\Minimap\\Tracking\\Auctioneer"
 	local function wayTip(r)
 		local w, e = r.psWay, r.psItem
 		if not w then return end
@@ -858,9 +871,20 @@ ns.UI.GuideFrame.Part(function(GF)
 			local ni, nw, na = 0, 0, 0
 			local compact = mode == "compact"
 			for _, e in ipairs(m.items) do
+				local open = not compact and not e.done
+				-- A lone way is no choice: the item's row is its row ("Get 140 Copper Ore", what the way adds on the
+				-- line under it: "Buy it from Trak'gen · Orgrimmar", "Durotar loop on your map", nothing over areas),
+				-- its click and button the way's, its areas right under it; never a second row saying it again.
+				local lone = open and #e.ways == 1 and e.ways[1] or nil
+				local r
+				if lone then
+					nw = nw + 1
+					r = wayRow(f, nw)
+				else
+					ni = ni + 1
+					r = itemRow(f, ni)
+				end
 				-- The item's row: what to get, the count once.
-				ni = ni + 1
-				local r = itemRow(f, ni)
 				local g = r.psGoal
 				if type(g) ~= "table" or g.psKind ~= "get" then g = { psKind = "get" } end
 				g.t, g.index, g.status = "collect", e.goalIndex, e.done and "done" or "active"
@@ -868,26 +892,42 @@ ns.UI.GuideFrame.Part(function(GF)
 				g.subject, g.subjectKind, g.item = e.name, "item", e.item
 				g.progress = { cur = e.have, max = e.need, kind = "count" }
 				GF.PaintGoalRow(r, g, not e.done)
-				local choices = not compact and not e.done and #e.ways > 1
-				UI.SetCounted(r.Sub, choices and L["Pick one way:"] or "")
-				r.Sub:SetShown(choices and true or false)
 				r.psIndent = 0
 				list[#list + 1] = r
-				-- A row per way, picked like an option (a radio mark while there is more than one; a lone way wears its
-				-- profession's own icon); each leads the arrow there.
-				if not compact and not e.done then
+				if lone then
+					noRadio(r)
+					-- It hovers as its item (the goal row's tooltip), not as a way among others.
+					r.psTipFn = nil
+					local w = lone
+					local where = waySub(w, max(0, e.need - e.have))
+					local sub = where
+					if w.way ~= "gather" then sub = where and (wayText(w) .. DOT .. where) or wayText(w) end
+					UI.SetCounted(r.Sub, sub or "")
+					r.Sub:SetShown(sub ~= nil)
+					r.psWay, r.psItem = w, e
+					local listed = w.areas and w.current and not w.areas.safeFrom
+					W.SetButtonText(r.psButton, w.way == "buy" and searchable() and L["Buy list"] or L["Guide me"])
+					r.psButton:SetShown((w.way == "buy" or w.map ~= nil or w.npc ~= nil) and not listed)
+					if listed then na = paintAreas(f, na, w.areas, 16, false, w, e) end
+				else
+					local choices = open and #e.ways > 1
+					UI.SetCounted(r.Sub, choices and L["Pick one way:"] or "")
+					r.Sub:SetShown(choices and true or false)
+				end
+				-- A row per way, picked like an option (a radio mark); each leads the arrow there.
+				if open and not lone then
 					for _, w in ipairs(e.ways) do
 						nw = nw + 1
 						local wr = wayRow(f, nw)
+						wr.psTipFn = wayTip
 						local wg = wr.psGoal
 						if type(wg) ~= "table" or wg.psKind ~= "way" then wg = { psKind = "way" } end
-						-- A farm is a kill (its glyph the kill's); a lone way wears the game's art: a gathering
-						-- profession's icon, the Auction House the auctioneer's coins (the minimap's mark).
+						-- A farm is a kill (its glyph the kill's).
 						wg.t, wg.index, wg.status = w.way == "gather" and (w.verb == "farm" and "kill" or "collect") or "buy", w.goalIndex, "active"
 						wg.text = wayText(w)
-						wg.art = not choices and (w.way == "gather" and KC().GatherIcon(w.verb) or w.way == "buy" and AUCTION_ART) or nil
+						wg.art = nil
 						GF.PaintGoalRow(wr, wg, false)
-						if choices then radio(wr, w.current) else noRadio(wr) end
+						radio(wr, w.current)
 						W.Color(wr.Text, w.current and "text" or "textDim")
 						local sub = waySub(w, max(0, e.need - e.have))
 						UI.SetCounted(wr.Sub, sub or "")
@@ -909,17 +949,14 @@ ns.UI.GuideFrame.Part(function(GF)
 		layout = function(f, _, width) return layoutList(f, width) end,
 	})
 
-	-- A gathering step that levels the skill in areas (KindCraft's `areas`): the skill goal's own row, then the
-	-- gathering way's row ('Mine it', 'Gather it', 'Kill and skin it'; a click leads to the area the arrow takes; the
-	-- areas under it carry the Guide me buttons) and the areas, or from which level one is safe. Compact: the goal's
-	-- row and the arrow's area.
+	-- A gathering step that levels the skill in areas (KindCraft's `areas`): one action row, the step's own words with
+	-- the count and what it yields ("Mine Copper and Tin until 125  20/125", the ore's icon: GF.PaintGatherRow; with no
+	-- area safe yet, from which level one is, under it), then the areas, which carry the Guide me buttons. No way row:
+	-- gathering is the only way. Compact: the action row and the arrow's area.
 	GF.RegisterRegion("areas", {
 		build = function(parent)
 			local f = CreateFrame("Frame", nil, parent)
 			f.Goal = regionRow(f)
-			f.Way = regionRow(f)
-			f.Way:SetScript("OnClick", function() local m = f.psModel; if m then guideTo(m.step, m.goalIndex) end end)
-			f.Way.psTipFn = wayTip
 			f.Areas, f.List = {}, {}
 			return f
 		end,
@@ -931,43 +968,15 @@ ns.UI.GuideFrame.Part(function(GF)
 			f.psModel = m
 			local list, areas = f.List, m.areas
 			for i = #list, 1, -1 do list[i] = nil end
-			local compact = mode == "compact"
 			local r = f.Goal
-			-- The skill goal wears the profession's own icon ("Raise Mining to 50": the pickaxe), as its way does.
-			local art = KC().GatherIcon(m.verb)
-			GF.PaintGoalRow(r, GF.SkillRowGoal(r, m.goal, art), true)
+			GF.PaintGatherRow(r, m.goal, m)
+			if areas.safeFrom then
+				UI.SetCounted(r.Sub, areaSafeText(areas))
+				r.Sub:Show()
+			end
 			r.psIndent = 0
 			list[1] = r
-			local na = 0
-			if not compact then
-				local wr = f.Way
-				local wg = wr.psGoal
-				if type(wg) ~= "table" or wg.psKind ~= "way" then wg = { psKind = "way" } end
-				wg.t, wg.index, wg.status = "skill", m.goalIndex, "active"
-				wg.text = wayText({ way = "gather", verb = m.verb })
-				wg.art = art
-				GF.PaintGoalRow(wr, wg, false)
-				noRadio(wr)
-				local sub = areas.safeFrom and areaSafeText(areas) or nil
-				UI.SetCounted(wr.Sub, sub or "")
-				wr.Sub:SetShown(sub ~= nil)
-				wr.psIndent = 16
-				-- Its tooltip: the way's words, the best area and how far (or from which level one is safe).
-				local tw = wr.psWay or {}
-				tw.way, tw.verb, tw.areas = "gather", m.verb, areas
-				wr.psWay, wr.psItem = tw, nil
-				list[2] = wr
-				na = paintAreas(f, na, areas, 32, false)
-			else
-				f.Way:Hide()
-				-- Compact: none safe yet says so under the goal's row; else the arrow's area.
-				if areas.safeFrom then
-					local sub = areaSafeText(areas)
-					UI.SetCounted(r.Sub, sub)
-					r.Sub:Show()
-				end
-				na = paintAreas(f, na, areas, 16, true)
-			end
+			local na = paintAreas(f, 0, areas, 16, mode == "compact")
 			for i = na + 1, #f.Areas do f.Areas[i]:Hide() end
 		end,
 		layout = function(f, _, width) return layoutList(f, width) end,

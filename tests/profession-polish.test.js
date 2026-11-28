@@ -109,24 +109,24 @@ emit({ icons = icons, meter = tostring(meter), level = level })`);
 	assert.match(out.level, /icon-use$/, 'a leveling guide\'s cast keeps its glyph');
 });
 
-test('a skill-only step shows its skill row with the profession\'s icon and its count, no bar under the skill line\'s, no separate title', () => {
+test('a gathering skill step is one action row: the step\'s own words with the count, what it yields as its icon (never the profession\'s), no bar, no separate title', () => {
 	const [out] = run(`
 at(7)
 local r = GF.RegionFrame("stretch").Row
 emit({ rows = rows(), person = GF.parts.person:IsShown(), bar = r.psBar ~= nil and r.psBar:IsShown() })`);
 	const row = out.rows.find((r) => r.region === 'stretch');
 	assert.ok(row, `a row in the stretch region: ${JSON.stringify(out.rows)}`);
-	assert.match(row.text, /^Raise Mining to 65  20\/65$/);
-	assert.equal(row.icon, 'spell2575');
+	assert.equal(row.text, 'Mine Chunk of Amber and Copper until 65  20/65');
+	assert.equal(row.icon, 'item2770', 'Copper Ore, what the band yields; the pickaxe is the skill line\'s');
 	assert.equal(out.bar, false, 'one bar for one skill: the skill line\'s');
 	assert.equal(out.person, false, 'no title over it, as an area step');
 	assert.equal(out.rows.length, 1, 'the row once');
 });
 
-test('a smelt reads "Smelt Copper Bar", another craft names the item it makes', () => {
+test('a smelt reads "Smelt Copper Bar", another craft names the item it makes (the goal\'s own words, the row\'s when the step\'s title does not stand in)', () => {
 	const [out] = run(`
-at(8); local smelt = rows()[1].text
-at(11); local bolt = rows()[1].text
+at(8); local smelt = rowOf("craft").psGoal.text
+at(11); local bolt = rowOf("craft").psGoal.text
 emit({ smelt = smelt, bolt = bolt })`);
 	assert.match(out.smelt, /^Smelt Copper Bar/);
 	assert.doesNotMatch(out.smelt, /Smelt Copper(?! Bar)/);
@@ -141,6 +141,55 @@ emit({ cast = cast, craft = craft })`);
 	assert.match(out.cast, /^spell tooltip 2580/);
 	assert.doesNotMatch(out.cast, /#2580/);
 	assert.doesNotMatch(out.craft, /#2657/, out.craft);
+});
+
+test('one action, one row: a step out in the open with one row says it once, in the step\'s words, the header\'s where-line under it', () => {
+	const [out] = run(`
+local function card(n)
+	at(n)
+	local rs = rows()
+	local r = rowOf(rs[1] and rs[1].t)
+	return { person = GF.parts.person:IsShown(), n = #rs, text = rs[1] and rs[1].text, icon = rs[1] and rs[1].icon,
+		sub = r and r.Sub:IsShown() and plain(r.Sub:GetText()) or false }
+end
+emit({ cast = card(2), forge = card(4), two = card(3) })`);
+	assert.deepEqual(out.cast, { person: false, n: 1, text: 'Turn on Find Minerals', icon: 'spell2580', sub: 'Professions tab (K by default)' });
+	assert.equal(out.forge.person, false);
+	assert.equal(out.forge.text, 'Go to a forge');
+	assert.equal(out.forge.icon, 'spell2656', 'the station\'s art stays');
+	assert.match(out.forge.sub, /Elwynn Forest/, 'the header\'s where-line');
+	assert.equal(out.two.person, true, 'two rows: the header names the step over them');
+});
+
+test('a lone way is the item\'s own row: "Get 1 Mining Pick" with "Buy it from Rachel" under it and the way\'s button, never a second row saying it again', () => {
+	const [out] = run(`
+at(10)
+local f, rs = GF.RegionFrame("get"), {}
+for _, r in ipairs(f.List) do
+	if r:IsShown() then rs[#rs + 1] = { text = plain(r.Text:GetText()), sub = r.Sub:IsShown() and plain(r.Sub:GetText()) or false,
+		button = r.psButton and r.psButton:IsShown() and r.psButton.Label:GetText() or false, icon = tostring(r.Icon:GetTexture()) } end
+end
+emit(rs)`);
+	assert.equal(out.length, 1, JSON.stringify(out));
+	assert.match(out[0].text, /^Get 1 Mining Pick/);
+	assert.match(out[0].sub, /^Buy it from Rachel/);
+	assert.equal(out[0].button, 'Guide me');
+	assert.equal(out[0].icon, 'item2901');
+});
+
+test('the step list: a gathering step is one line, its action with the count and what it yields; no "Raise Mining" line under a title saying it', () => {
+	const [out] = run(`
+at(1)
+local SL = Polestar.UI.StepList
+SL.Toggle(true)
+stub.advance(0.5)
+local card
+for i = 1, SL.n or 0 do if SL.rows[i].psIndex == 7 then card = SL.rows[i] end end
+local lines = {}
+for j = 1, card.psN do lines[j] = { text = plain(card.G[j].Text:GetText()), icon = tostring(card.G[j].Icon:GetTexture()) } end
+emit({ tab = plain(card.Tab:GetText()), lines = lines })`);
+	assert.equal(out.tab, '7');
+	assert.deepEqual(out.lines, [{ text: 'Mine Chunk of Amber and Copper until 65  20/65', icon: 'item2770' }]);
 });
 
 test('"Next step:" names the next step itself in a profession guide', () => {
@@ -176,20 +225,49 @@ emit({ shown = f:IsShown(), right = f.Head.Right:GetText(), success = same(f.Hea
 	assert.match(out.tip, /1 \/ 1/);
 });
 
-test('a profession guide\'s tab and list carry no level range and wear the profession\'s icon; Lookup says Professions', () => {
+test('the tab wears the house glyph (a paired guide one square glyph with a corner badge), the guide list the game\'s icons (a pair\'s two); no level range; Lookup says Professions', () => {
 	const [out] = run(`
 local b = {}
 GF.TabFacts(b, { guideId = "test/mining" })
 local l = {}
 GF.TabFacts(l, { guideId = "test/level" })
+local pair = { category = "Professions", skillLines = { 186, 164 } }
+local pg = UI.ProfessionGlyph(pair)
+local pa, pa2 = UI.GuideArt(pair)
 local sub
 for _, r in ipairs(Polestar.Search.Query("Mining", {}) or {}) do if r.kind == "guide" and r.id == "test/mining" then sub = r.subtitle end end
-emit({ range = b.psRange or false, art = b.psArt or false, levelRange = l.psRange or false, levelArt = l.psArt or false,
-	listArt = UI.GuideArt(Polestar.Guides.Get("test/mining")) or false, sub = sub or false })`);
+emit({ range = b.psRange or false, icon = b.psIcon, levelRange = l.psRange or false, levelIcon = l.psIcon,
+	listArt = UI.GuideArt(Polestar.Guides.Get("test/mining")) or false, pair = { pg, pa, pa2 }, sub = sub or false })`);
 	assert.equal(out.range, false);
-	assert.equal(out.art, 'spell2575');
+	assert.equal(out.icon, 'prof-mining', 'chrome: the house glyph, never a client file id');
 	assert.equal(out.levelRange, '(1–10)');
-	assert.equal(out.levelArt, false);
-	assert.equal(out.listArt, 'spell2575');
+	assert.equal(out.levelIcon, 'icon-level', 'a leveling tab keeps its category glyph');
+	assert.equal(out.listArt, 'spell2575', 'the guide list keeps the game\'s icon');
+	assert.deepEqual(out.pair, ['prof-mining-blacksmithing', 'spell2575', 'spell2018']);
 	assert.equal(out.sub, 'Professions · 1-60');
+});
+
+test('every profession glyph a tab can ask for is drawn and shipped (tools/media/ui.js -> Media/UI), every shipped pair among them', () => {
+	const fs = require('node:fs');
+	const path = require('node:path');
+	const ROOT = path.join(__dirname, '..');
+	const ui = require('../tools/media/ui.js');
+	const lua = fs.readFileSync(path.join(ROOT, 'addon/Polestar/UI/UI.lua'), 'utf8');
+	const block = /UI\.PROFESSION_GLYPH = \{([^}]*)\}/.exec(lua)[1];
+	const map = Object.fromEntries([...block.matchAll(/\[(\d+)\] = "([a-z-]+)"/g)].map(([, l, n]) => [l, n]));
+	assert.equal(Object.keys(map).length, 13, 'every profession and Lockpicking');
+	const names = ['prof-camping', ...Object.values(map).map((n) => `prof-${n}`)];
+	for (const [l, n] of Object.entries(map)) assert.ok(ui.GLYPHS[`prof-${n}`], `skill line ${l}: prof-${n} drawn`);
+	const guides = fs.readFileSync(path.join(ROOT, 'addon/Polestar_Guides/Guides.lua'), 'utf8');
+	for (const m of guides.matchAll(/skillLines = \{ (\d+), (\d+) \}/g)) {
+		const pair = `prof-${map[m[1]]}-${map[m[2]]}`;
+		assert.ok(ui.PROF_PAIRS.some(([a, b]) => `prof-${a}-${b}` === pair), `${pair} drawn`);
+		names.push(pair);
+	}
+	for (const n of names) assert.ok(fs.existsSync(path.join(ROOT, 'addon/Polestar/Media/UI', `${n}.tga`)), `${n}.tga shipped`);
+	// Every tab glyph is square, a paired guide's too (its second profession a corner badge, never a wider texture).
+	for (const n of names) {
+		const tga = fs.readFileSync(path.join(ROOT, 'addon/Polestar/Media/UI', `${n}.tga`));
+		assert.deepEqual([tga.readUInt16LE(12), tga.readUInt16LE(14)], [32, 32], `${n}.tga is 32 x 32`);
+	}
 });

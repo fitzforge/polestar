@@ -255,6 +255,81 @@ const GLYPHS = {
 		),
 		box(12, 12.6, 1.4, 2, 0.4),
 	),
+	// The professions, for chrome (a guide's tab, its row in the guide lists, Lookup): one glyph each in the house
+	// style, tinted by the look as the category glyphs are (the profession window's rows keep the game's own art).
+	// Mining: a pick, its double-pointed head over the handle, on the diagonal.
+	'prof-mining': rotate(union(
+		poly([[2.2, 14.6], [5.2, 8.6], [12, 5], [18.8, 8.6], [21.8, 14.6], [17.2, 11.4], [12, 9.4], [6.8, 11.4]]),
+		line(12, 7, 12, 22, 2.6),
+	), 30),
+	// Herbalism: a leaf, its midrib cut, on a short stem.
+	'prof-herbalism': union(
+		rotate(subtract(sdf.intersect(dot(5.2, 11, 10.4), dot(18.8, 11, 10.4)), line(12, 4.4, 12, 16.6, 1.3)), 40),
+		rotate(line(12, 17.6, 12, 22, 2.2), 40),
+	),
+	// Skinning: a skinning knife, its broad blade curved along the edge, the grip under it, on the diagonal.
+	'prof-skinning': rotate(union(
+		sdf.intersect(dot(6.4, 13.4, 10.6), box(11.6, 8, 3.8, 6.2)),
+		box(10.4, 17.6, 2.2, 4.2, 1.2),
+	), 35),
+	// Tailoring: a needle on the diagonal, its eye open, a thread looping off it.
+	'prof-tailoring': union(
+		subtract(union(line(5.6, 18.4, 16.6, 7.4, 3.2), poly([[2.6, 21.4], [5.4, 16.2], [7.8, 18.6]])), rotate(box(15.4, 8.6, 0.7, 2), 45, 15.4, 8.6)),
+		arc(14.4, 14.2, 5.4, -50, 160, 2.4),
+	),
+	// Blacksmithing: a hammer over an anvil.
+	'prof-blacksmithing': union(
+		poly([[2.4, 12.6], [21.2, 12.6], [20.4, 15.4], [16.6, 15.8], [8.4, 15.8], [5.2, 14.8]]),
+		box(12.6, 17.8, 2.8, 2.4),
+		box(12.6, 20.8, 6.4, 1.4, 0.6),
+		rotate(union(box(14, 4.4, 5, 2.4, 0.6), line(14, 6.4, 14, 11, 2.4)), -35, 14, 7.6),
+	),
+	// Alchemy: a flask, its neck and rim, the liquid's line across it.
+	'prof-alchemy': subtract(
+		union(box(12, 3.4, 3.6, 1.2, 0.6), box(12, 6.6, 2.2, 3), poly([[9.8, 8.6], [14.2, 8.6], [20.4, 19.2], [19.2, 21.2], [4.8, 21.2], [3.6, 19.2]])),
+		line(6.4, 15, 17.6, 15, 1.3),
+	),
+	// Engineering: a cog of six teeth, its hub open.
+	'prof-engineering': subtract(
+		union(dot(12, 12, 6.8), ...[0, 60, 120].map((a) => rotate(box(12, 12, 2.4, 9.8, 0.6), a))),
+		dot(12, 12, 3.2),
+	),
+	// First Aid: the medic's cross cut through a rounded square.
+	'prof-first-aid': subtract(box(12, 12, 9, 9, 2.6), union(box(12, 12, 2.2, 6, 0.4), box(12, 12, 6, 2.2, 0.4))),
+	// Cooking: a pot with its handles, steam rising.
+	'prof-cooking': union(
+		box(12, 16.6, 7.4, 4.6, 2),
+		box(12, 11.4, 9, 1.3, 0.6),
+		line(2.4, 14, 4.6, 14, 2), line(19.4, 14, 21.6, 14, 2),
+		arc(9.4, 6.6, 1.8, 90, 270, 1.4), arc(9.4, 3, 1.8, -90, 90, 1.4),
+		arc(14.6, 6.6, 1.8, 90, 270, 1.4), arc(14.6, 3, 1.8, -90, 90, 1.4),
+	),
+	// Fishing: a rod on the diagonal, its reel, the line down to the hook.
+	'prof-fishing': union(
+		line(3.4, 20.8, 17.6, 3.6, 2),
+		dot(7, 16.6, 2.2),
+		line(17.6, 3.6, 17.6, 15.6, 1.1),
+		arc(15.8, 15.6, 1.8, 0, 160, 1.4),
+	),
+	// Enchanting: a wand on the diagonal, a sparkle at its tip.
+	'prof-enchanting': union(
+		line(3.6, 20.4, 12.6, 11.4, 2.4),
+		poly([[17, 2], [18.4, 5.6], [22, 7], [18.4, 8.4], [17, 12], [15.6, 8.4], [12, 7], [15.6, 5.6]]),
+		dot(7.4, 6.4, 1.2), dot(20.2, 16, 1.2),
+	),
+	// Leatherworking: a stretched hide.
+	'prof-leatherworking': poly([[12, 4.8], [15.6, 5.4], [20.4, 2.2], [18.4, 8.2], [20.6, 12], [18.4, 15.8], [20.4, 21.8], [15.6, 18.6], [12, 19.2], [8.4, 18.6], [3.6, 21.8], [5.6, 15.8], [3.4, 12], [5.6, 8.2], [3.6, 2.2], [8.4, 5.4]]),
+	// Lockpicking: a pick, its grip and thin shaft, the hook at its end, on the diagonal.
+	'prof-lockpicking': rotate(union(
+		box(5.4, 12, 3.4, 3, 1.4),
+		line(8.6, 12, 18.6, 12, 1.9),
+		polyline([[18.2, 12], [19.8, 9.6], [21.4, 10.2]], 1.9),
+	), -40),
+	// Camping: a flame over crossed logs.
+	'prof-camping': union(
+		subtract(union(dot(12, 11.6, 4.8), poly([[7.4, 10.4], [16.6, 10.4], [13.2, 2.2], [12, 5.4], [10.4, 3.4]])), dot(12, 12.4, 1.8)),
+		line(4.6, 20.8, 19.4, 16.8, 2.2), line(4.6, 16.8, 19.4, 20.8, 2.2),
+	),
 
 	check: polyline([[5, 12.6], [10, 17.4], [19.2, 7]], 3),
 	cross: union(line(6.5, 6.5, 17.5, 17.5, 2.8), line(17.5, 6.5, 6.5, 17.5, 2.8)),
@@ -352,6 +427,26 @@ const GLYPHS = {
 
 function glyph(shape) {
 	return new Canvas(SIZE, SIZE).fill(shape, [1, 1, 1, 1]);
+}
+
+// A paired profession guide's tab glyph, square as every tab glyph: the main profession's glyph (the crafting one's;
+// Tailoring's for Tailoring + Enchanting), cut clear around a small badge in the bottom-right corner, the second
+// profession's glyph at half size on a dark disc (black stays black under the look's tint, so the badge reads at
+// tab size). Each entry: the guide's skill order (the file name, prof-<first>-<second>), then main and badge.
+const PROF_PAIRS = [
+	['fishing', 'cooking', 'cooking', 'fishing'], ['herbalism', 'alchemy', 'alchemy', 'herbalism'],
+	['mining', 'blacksmithing', 'blacksmithing', 'mining'], ['mining', 'engineering', 'engineering', 'mining'],
+	['skinning', 'leatherworking', 'leatherworking', 'skinning'], ['tailoring', 'enchanting', 'tailoring', 'enchanting'],
+];
+const BADGE = { cx: 18, cy: 18, r: 6, gap: 1.2, scale: 0.42, main: 0.84, mx: 10.4, my: 10.4 };
+// Shape `shape` (24-unit space) scaled by s about the grid's centre onto the point (cx, cy).
+const scaled = (shape, s, cx, cy) => (x, y) => shape((x - g(cx)) / s + g(12), (y - g(cy)) / s + g(12)) * s;
+function profPair(main, badge) {
+	const b = BADGE;
+	return new Canvas(SIZE, SIZE)
+		.fill(subtract(scaled(GLYPHS[`prof-${main}`], b.main, b.mx, b.my), dot(b.cx, b.cy, b.r + b.gap)), [1, 1, 1, 1])
+		.fill(dot(b.cx, b.cy, b.r), [0, 0, 0, 0.92])
+		.fill(scaled(GLYPHS[`prof-${badge}`], b.scale, b.cx, b.cy), [1, 1, 1, 1]);
 }
 
 // The Discord mark, only ever beside the link to the Polestar Discord: the
@@ -776,6 +871,7 @@ function generate(addonRoot) {
 	}
 	written.push(knobShadow().write(path.join(dir, 'knob-shadow.tga')));
 	for (const [name, shape] of Object.entries(GLYPHS)) written.push(glyph(shape).write(path.join(dir, `${name}.tga`)));
+	for (const [a, b, main, badge] of PROF_PAIRS) written.push(profPair(main, badge).write(path.join(dir, `prof-${a}-${b}.tga`)));
 	written.push(glyph(discordMark()).write(path.join(dir, 'discord.tga')));
 	written.push(glow().write(path.join(dir, 'glow.tga')));
 	written.push(shadow().write(path.join(dir, 'shadow.tga')));
@@ -797,4 +893,4 @@ function generate(addonRoot) {
 // GLYPHS (24-unit shapes in SIZE-pixel space), emblemShape, band and
 // bandStars are also read by the route planner, which renders the same art
 // at its own sizes for the browser (tools/planner/glyphs.js).
-module.exports = { name: 'ui', generate, GLYPHS, SIZE, emblemShape, band, bandStars };
+module.exports = { name: 'ui', generate, GLYPHS, SIZE, PROF_PAIRS, emblemShape, band, bandStars };
