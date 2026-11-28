@@ -363,7 +363,7 @@ function UI.GuideWindowScene(band)
 			["guideWindow.journeyStyle"] = { journey }, ["nav.journeySteps"] = { journey },
 			["guideWindow.progressHeight"] = { foot }, ["guideWindow.progressColor"] = { foot.Line }, ["guideWindow.progressPct"] = { foot.Pct },
 			["guideWindow.pace"] = { G.xp }, ["guideWindow.xpLine"] = { G.xp }, ["guideWindow.stillToDo"] = { P.along },
-			["guideWindow.questLogNotices"] = { G.lines[1] or person, P.along }, ["guideWindow.offRouteDungeons"] = { G.lines[1] or person },
+			["guideWindow.questLogNotices"] = { G.lines[1] or person, P.along }, ["guideWindow.offRouteDungeons"] = { G.lines[1] or person }, ["guideWindow.handinRow"] = { G.lines[1] or person },
 			-- The window itself shown and held in place; the step's goals, whole or one person's; the tip and Up next open.
 			["ui.shown"] = window, ["ui.locked"] = window, ["ui.wholeStep"] = moving, ["ui.notesOpen"] = { P.tip },
 			["ui.upcomingOpen"] = { up },
@@ -811,6 +811,9 @@ local SPECS = {
 					help = L["Dungeon quests, and the quests that lead to them, count among the quests that aren't part of your route. Off, they are left out of that line and its list: kept for a later run."],
 					search = "dungeon quests, dungeons, off route, aren't part of your route, ignore dungeon quests, clean up, keep" },
 			} },
+		{ kind = "toggle", key = "guideWindow.handinRow", label = L["Hand-in row"], new = "0.4.4",
+			help = L["A slim line under the step when 2 or more quests in your log are finished and none is part of this step: how many, and Route, the shortest trip through their hand-ins. Its close button hides it until that number changes."],
+			search = "hand-in row, hand in, finished quests, ready to hand in, route, hand-ins, turn in, hide row" },
 	} },
 	{ page = PAGE, tab = L["Parts"], section = L["Progress & pace"], controls = {
 		{ kind = "toggle", key = "guideWindow.progress", label = L["Progress bar"], new = NEW,

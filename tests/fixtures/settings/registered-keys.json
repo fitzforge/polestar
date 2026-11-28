@@ -90,6 +90,7 @@
 	"guideWindow.goalSize",
 	"guideWindow.guideTitle",
 	"guideWindow.handInButton",
+	"guideWindow.handinRow",
 	"guideWindow.hideTaxi",
 	"guideWindow.idleAlpha",
 	"guideWindow.journeyStyle",
