@@ -68,3 +68,38 @@ fn an_area_line_without_its_name_numbers_or_outline_or_beside_gotos_or_loops_is_
 	assert!(errors(&["  goto 40,40", "  area Elwynn Forest \"X\" lvl 3 count 1 lap 3 gain 1 at 1,1 2,2 3,3", "  skill Mining 65"]).contains("drop the step's `goto` lines"));
 	assert!(errors(&["  loop Elwynn Forest lvl 6 lap 300 gain 2.5 at 40,40 45,45", "  area Elwynn Forest \"X\" lvl 3 count 1 lap 3 gain 1 at 1,1 2,2 3,3", "  skill Mining 65"]).contains("two kinds of place"));
 }
+
+#[test]
+fn a_paired_gathering_step_s_two_skill_goals_share_its_areas_and_one_list_is_emitted() {
+	let text = src(&[
+		"  area Elwynn Forest \"Fargodeep Mine\" near lvl 3 count 12 lap 300 gain 2.5 items 2770,2447 only Alliance nodes \"Copper Vein,Peacebloom\" at 40,80 42,80 41,83",
+		"  area map 1429 \"Jasperlode Mine\" lvl 6 count 8 lap 250 gain 3 nodes \"Copper Vein,Silverleaf\" at 60,50 62,50 61,53",
+		"  skill Mining 50",
+		// The test data's second profession (Herbalism in the guides).
+		"  skill First Aid 50",
+	]);
+	let r = compile_with(&[("test.guide", &text)], &fixture_data(), Some("test"));
+	assert_eq!(r.errors, Vec::<String>::new());
+	let pack = write_our_test_pack(&r.guides);
+	let at = pack.guides_of("test/areas");
+	assert_eq!(pack.text(at).matches("Jasperlode Mine").count(), 1, "the two goals' list is emitted once");
+	let file = serde_json::to_string(&pack.dir.join(at)).unwrap();
+	let script = r#"
+			${TEST_PACK}
+			local got
+			local real = Polestar.RegisterGuide
+			Polestar.RegisterGuide = function(g) got = g; return real(g) end
+			assert(loadfile(${FILE}))("Polestar_Guides", {})
+			local a, b = got.steps[1].goals[1], got.steps[1].goals[2]
+			emit({ shared = a.candidates == b.candidates, n = #b.candidates, ta = a.t, tb = b.t, x = b.x })"#;
+	let out = emitted(&RunAddon { addons: vec![Addon::files("Polestar", &["Core/Core.xml"])], script: script.replace("${TEST_PACK}", TEST_PACK).replace("${FILE}", &file), ..Default::default() });
+	let out = &out[0];
+	assert_eq!(out["shared"], true, "one list for both skill goals: one pick (Engine Own.areaMates)");
+	assert_eq!(out["n"], 2);
+	assert_eq!(out["tb"], "skill");
+	assert_eq!(out["x"], 41, "the second goal's place is the first area's too");
+	let errors = |body: &[&str]| compile_with(&[("test.guide", &src(body))], &fixture_data(), Some("test")).errors.join("\n");
+	let area = "  area Elwynn Forest \"X\" lvl 3 count 1 lap 3 gain 1 at 1,1 2,2 3,3";
+	assert!(errors(&[area, "  skill Mining 50", "  skill Mining 65"]).contains("`skill` goals of different professions"), "two goals of one profession are no pair");
+	assert!(errors(&[area, "  skill Mining 50", "  collect 2770 x5"]).contains("exactly one unpinned"), "a skill goal and a collect goal are no pair");
+}

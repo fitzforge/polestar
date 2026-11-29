@@ -1224,6 +1224,10 @@ gets no `spots`, except an NPC who walks around:
   their paired guides and the crafting guides' Get steps): the step's one
   unpinned `skill` goal (`gain`: the skill points a sweep of the area gives) or
   `collect` goal (`yield`: its items a sweep gives) gets one candidate per area.
+  A paired gathering step (Herbalism + Mining) holds one unpinned `skill` goal
+  per profession instead: they share the areas (one pick for both, one row
+  counting both skills, the step done when both are), and `gain` is both
+  skills' points a sweep at the pace that brings them to their targets together.
   `<name>` is the subzone the area lies in, as the client's area table names it
   (shown in the player's language); `near` marks open ground named after the
   subzone nearest it ("Durotar: near Razor Hill"). `lvl` is the least character
