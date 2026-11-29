@@ -371,9 +371,13 @@ local function nodeKinds(view, line, whole)
 		local G = access().guide()
 		local step = G and view and G.steps[view.index]
 		local kinds, seen = {}, {}
+		-- The character's side's areas only (an Orc's later step never names Teldrassil's Chunks of Amber).
+		local side = UnitFactionGroup and UnitFactionGroup("player")
+		local code = side == "Alliance" and "A" or side == "Horde" and "H" or nil
 		for _, g in ipairs(step and step.goals or {}) do
 			for _, c in ipairs(g.t == "skill" and g.candidates or {}) do
-				for name in tostring(c.nodes or ""):gmatch("[^,]+") do
+				local theirs = not (code and c.faction and c.faction ~= "AH" and not c.faction:find(code, 1, true))
+				for name in tostring(theirs and c.nodes or ""):gmatch("[^,]+") do
 					if not seen[name] then seen[name], kinds[#kinds + 1] = true, name end
 				end
 			end
