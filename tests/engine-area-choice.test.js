@@ -202,9 +202,19 @@ Polestar.RegisterGuide({ id = "test/skill", pack = "test", title = "Mining 1-75"
 E.SetGuide("test/skill"); stub.advance(0.6)
 local row = Polestar.KindCraft.GatherAction(E.GetStepView(1), E.GetGuide().steps[1].goals[1])
 local t = N.GetTarget()
-emit({ row = row, label = t and t.label or false })`);
+-- Evaluations that change nothing the words say (bag and quest log updates) build the label no more.
+local KC, calls = Polestar.KindCraft, 0
+local gather = KC.GatherObject
+KC.GatherObject = function(...) calls = calls + 1; return gather(...) end
+for _ = 1, 5 do
+	stub.fire("BAG_UPDATE_DELAYED"); stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.4)
+end
+local again = N.GetTarget()
+emit({ row = row, label = t and t.label or false, again = again and again.label or false, calls = calls })`);
 	assert.match(out.row, /^Mine (Copper Veins|Chunks of Amber and Copper Veins|Copper Veins and Chunks of Amber)$/, `the row: what the areas offer, ${out.row}`);
 	assert.equal(out.label, `${out.row} in Red Cloud Mesa`, 'the arrow says the row\'s words, not "Mine Chunk of Amber and Copper"');
+	assert.equal(out.again, out.label);
+	assert.equal(out.calls, 0, 'the label is kept while the picks\' context holds');
 });
 
 test('border hysteresis: out of the subzone only a little past where the player last was in it, in again only inside', () => {
