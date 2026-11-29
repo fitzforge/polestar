@@ -389,6 +389,8 @@ local function fillRow(r, v, i, live, at)
 	local lone = gather and #list == 1 and not list[1].psPerson and not mine and not only
 	local prof = E.GuideKind and E.GuideKind() == "profession"
 	local titled = false
+	-- A paired gathering step's (Herbalism + Mining) skill goals share their areas: the first one's line names both.
+	local pairOf
 	-- A first goal that says the title draws no line, as on the step card,
 	-- unless it is the player's skip: that line carries its Unskip.
 	local said = false
@@ -421,6 +423,8 @@ local function fillRow(r, v, i, live, at)
 		elseif n == 0 and not said and not only and not mine and not mySkip(goal) and not UI.GoalProgress(goal)
 			and not UI.GoalBar(goal) and UI.PlainGoalText(UI.ReadingGoal(v, goal)) == title then
 			said = true
+		elseif pairOf and goal.t == "skill" and guide and guide.steps[i] and (guide.steps[i].goals[goal.index] or {}).candidates == pairOf then
+			-- The other skill goal of a paired gathering step: said by the first one's line (KC.GatherAction).
 		else
 			n = n + 1
 			goal = UI.ReadingGoal(v, goal)
@@ -446,6 +450,7 @@ local function fillRow(r, v, i, live, at)
 				-- The line keeps its "until 155" and no count (the step card's row says "20/155" instead), a Skinning
 				-- step's naming its beasts (KC.GatherAction) where they are known.
 				local compiled = guide and guide.steps and guide.steps[i] and guide.steps[i].goals[goal.index]
+				pairOf = compiled and compiled.candidates and KC.Mates and KC.Mates(v, compiled) and compiled.candidates or nil
 				local _, _, base = KC.GatherTitle(v)
 				local words = KC.GatherAction(v, compiled) .. gather:sub(#base + 1)
 				text = (gone and not done) and words or UI.GoalLine(setmetatable({ text = words, subjectKind = false, progress = false }, { __index = goal }))

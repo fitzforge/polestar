@@ -102,6 +102,19 @@ emit({ text = plain(r.Text:GetText()), count = r.psCountText })`);
 	assert.match(out.count, /^\|c[0-9a-f]{8}50\/50\|r · 31\/50$/, 'Mining met, Herbalism to go');
 });
 
+test('the step list: a paired step is one line naming both kinds with its target, never a second line for the other skill', () => {
+	const out = run([23, 31], `at(1)
+local SL = Polestar.UI.StepList
+SL.Toggle(true)
+stub.advance(0.5)
+local card
+for i = 1, SL.n or 0 do if SL.rows[i].psIndex == 1 then card = SL.rows[i] end end
+local lines = {}
+for j = 1, card.psN do lines[j] = plain(card.G[j].Text:GetText()) end
+emit(lines)`);
+	assert.deepEqual(out, ['Mine Copper Veins and gather Peacebloom and Silverleaf until 50']);
+});
+
 test('the Engine: one pick for both goals, the points both still need, and the section never passes the step', () => {
 	const out = runAddon({
 		stubs: ['stub_world.lua'],
