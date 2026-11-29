@@ -2580,6 +2580,22 @@
 		],
 		"note": "The Ruins of Kel'Theril (5244) is offered after either To Winterspring! (5249) or Starfall (5250), which lead to it and exclude each other. The merged data also asked for both at once, a need no player could meet; it goes, and the two stay the quest's lead-ins."
 	},
+	"5301": {
+		"set": {
+			"classes": null
+		},
+		"source": [
+			{
+				"kind": "tdb",
+				"ref": "Forever server data (world database dump 2026-11-10): quest_template_addon 5301 has AllowableClasses 0 (any class), as its Alliance twin 5283 and the Weaponsmith quests 5284 and 5302"
+			},
+			{
+				"kind": "pfquest",
+				"ref": "pfQuest's Classic data: The Art of the Armorsmith (5301) has no class limit"
+			}
+		],
+		"note": "The Art of the Armorsmith for the Horde (Okothos Ironrager, Orgrimmar) is every Horde blacksmith's at Blacksmithing 200 and level 40; the merged data limited it to Warriors and Paladins, so the Armorsmith steps of the Blacksmithing guide hid its accept from every other class."
+	},
 	"5321": {
 		"set": {
 			"objectives": [
