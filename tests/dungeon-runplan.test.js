@@ -1,0 +1,162 @@
+'use strict';
+// Dungeons.RunPlan (Dungeons/Pickup.lua): what one run of a dungeon does, and the chains it opens out in the
+// world that need an instance again: Blackrock Depths' The Bearer of Bad News is handed in to King Magni
+// Bronzebeard, whose The Fate of the Kingdom sends the player back for Emperor Dagran Thaurissan. The
+// pick-up guide says it before the run and the hand-in trip's end offers those chains, with the same numbers.
+// A world of our own first, then the real pages (needs the built Codex; skipped without it).
+
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { runAddon, ADDONS } = require('./helpers/lua');
+const { localPacks } = require('./helpers/profile');
+
+// Deep Hold, its entrance in Tirisfal: The Bad News (its boss inside) is handed in to Herald Ul outside; his
+// The Fate (another boss inside) needs a second run, and The Crown's giver stands inside, so it goes with it.
+// The Errand, from Herald Ul too, is done outside; Far Away, its follow-up, needs the Other Hold. The Toll,
+// given inside after The Bad News, is done in the first run.
+const WORLD = `
+local w = stub.world
+w.level, w.race, w.raceName, w.faction = 30, "Scourge", "Undead", "Horde"
+w.class, w.className = "WARRIOR", "WARRIOR"
+w.addMap(1420, { name = "Tirisfal Glades", c = 0, left = 1000, right = -1000, top = 1000, bottom = -1000 })
+w.moveTo(1420, 50, 50)
+local KEY, OTHER = "deep-hold", "other-hold"
+local function npc(id, name, x, y) return { id = id, name = name, faction = "H", spawns = { { map = 1420, x = x, y = y } } } end
+local function inside(id, name, key) return { id = id, name = name, instance = key or KEY, spawns = {} } end
+NPCS = {
+	[90701] = npc(90701, "Watcher Ka", 40, 40),
+	[90702] = npc(90702, "Herald Ul", 60, 60),
+	[90703] = npc(90703, "Courier Po", 45, 70),
+	[90711] = inside(90711, "Gate Boss"),
+	[90712] = inside(90712, "Throne Boss"),
+	[90713] = inside(90713, "Crown Keeper"),
+	[90714] = inside(90714, "Far Boss", OTHER),
+}
+local function quest(id, title, giver, ender, objectives, pre, xp)
+	return { id = id, title = title, level = 30, minLevel = 25, faction = "H", xp = xp,
+		start = { npc = { giver }, object = {}, item = {} }, ["end"] = { npc = { ender }, object = {} },
+		objectives = objectives, pre = pre or {}, preAny = {} }
+end
+local function kill(id) return { { type = "kill", id = id, count = 1, text = NPCS[id].name } } end
+QUESTS = {
+	[90721] = quest(90721, "The Bad News", 90701, 90702, kill(90711), {}, 1000),
+	[90722] = quest(90722, "The Fate", 90702, 90702, kill(90712), { 90721 }, 2000),
+	[90723] = quest(90723, "The Crown", 90713, 90713, kill(90713), { 90722 }, 500),
+	[90724] = quest(90724, "The Errand", 90702, 90703, {}, { 90721 }, 100),
+	[90725] = quest(90725, "Far Away", 90703, 90703, kill(90714), { 90724 }, 800),
+	[90726] = quest(90726, "The Toll", 90713, 90713, kill(90712), { 90721 }, 300),
+}
+local C = Polestar.Codex
+C.Ready = function() return true end
+C.Load = function() return true end
+C.Quest = function(id) return QUESTS[id] end
+C.Npc = function(id) return NPCS[id] end
+C.Object = function() return nil end
+C.Item = function() return nil end
+C.FollowUps = function(id)
+	local out = {}
+	for _, q in pairs(QUESTS) do
+		for _, p in ipairs(q.pre) do if p == id then out[#out + 1] = q end end
+	end
+	table.sort(out, function(a, b) return a.id < b.id end)
+	return out
+end
+local PAGES = {
+	[KEY] = { key = KEY, name = "Deep Hold", quests = { { id = 90721, title = "The Bad News", faction = "Horde" } } },
+	[OTHER] = { key = OTHER, name = "Other Hold", quests = {} },
+}
+local D = Polestar.Dungeons
+D.Get = function(key) return PAGES[key] end
+D.Quests = function(key) return PAGES[key] and PAGES[key].quests or {} end
+PLAN = { take = { { quest = { id = 90721 }, rec = QUESTS[90721] } }, carried = {} }
+function describe(rp)
+	if not rp then return false end
+	local more = {}
+	for _, m in ipairs(rp.more) do more[#more + 1] = { m.title, m.quest, m.quests, m.xp, m.dungeon } end
+	return { one = { rp.one.n, rp.one.xp }, more = more }
+end
+`;
+
+// An empty Lua table comes back as {}.
+const list = (x) => (Array.isArray(x) ? x : []);
+const run = (script) => runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], login: true, script: WORLD + script }).emitted;
+
+test('one run: the takes and what is given inside after them; the chains opened outside that need an instance again, with their quests and XP', () => {
+	const [rp] = run('emit(describe(Polestar.Dungeons.RunPlan("deep-hold", PLAN)))');
+	assert.deepEqual(rp, {
+		one: [2, 1300],
+		more: [
+			['The Fate', 90722, [90722, 90723], 2500, 'deep-hold'],
+			['Far Away', 90725, [90725], 800, 'other-hold'],
+		],
+	});
+});
+
+test('a chain done or in the log already is no more runs; a quest of the other side is none either', () => {
+	const [done, other] = run(`
+w.complete({ 90722 })
+emit(describe(Polestar.Dungeons.RunPlan("deep-hold", PLAN)))
+QUESTS[90725].faction = "A"
+emit(describe(Polestar.Dungeons.RunPlan("deep-hold", PLAN)))`);
+	assert.deepEqual(list(done.more).map((m) => m[1]), [90725], 'The Fate done: Far Away stays');
+	assert.deepEqual(done.one, [2, 1300]);
+	assert.deepEqual(list(other.more), [], 'Far Away is the Alliance\'s');
+});
+
+test('a quest above the character\'s level still counts: it will be taken by the second run', () => {
+	const [rp] = run(`
+QUESTS[90722].minLevel = 40
+emit(describe(Polestar.Dungeons.RunPlan("deep-hold", PLAN)))`);
+	assert.deepEqual(list(rp.more).map((m) => m[1]), [90722, 90725]);
+});
+
+test('nothing opened that needs a run: no more runs', () => {
+	const [rp] = run(`
+QUESTS[90722], QUESTS[90723], QUESTS[90725] = nil, nil, nil
+emit(describe(Polestar.Dungeons.RunPlan("deep-hold", PLAN)))`);
+	assert.deepEqual(rp.one, [2, 1300]);
+	assert.deepEqual(list(rp.more), []);
+});
+
+// The real pages at their level.
+const skip = !fs.existsSync(path.join(ADDONS, 'Polestar_Codex', 'Polestar_Codex.toc')) && 'the Codex is not built (forge data codex)';
+
+function real(faction, race, level, keys) {
+	const packs = localPacks();
+	const [out] = runAddon({
+		stubs: ['stub_world.lua', ...packs.stubs],
+		before: packs.before,
+		addons: ['Polestar'],
+		login: true,
+		script: `
+local w = stub.world
+w.level, w.race, w.raceName, w.faction = ${level}, "${race}", "${race}", "${faction}"
+w.class, w.className = "WARRIOR", "WARRIOR"
+local D = Polestar.Dungeons
+D.Load()
+local out = {}
+for _, key in ipairs(${JSON.stringify(keys).replace('[', '{').replace(/]$/, '}')}) do
+	local rp = D.RunPlan(key)
+	local more = {}
+	for _, m in ipairs(rp and rp.more or {}) do more[#more + 1] = { m.quest, m.quests, m.dungeon } end
+	out[key] = more
+end
+emit(out)`,
+	}).emitted;
+	return out;
+}
+
+test('the real pages, Alliance at 60: The Fate of the Kingdom after Blackrock Depths, The God Hakkar after Zul\'Farrak in the Sunken Temple; nothing after Gnomeregan', { skip }, () => {
+	const out = real('Alliance', 'Human', 60, ['blackrock-depths', 'zulfarrak', 'gnomeregan']);
+	assert.deepEqual(out['blackrock-depths'], [[4362, [4362, 4363], 'blackrock-depths']]);
+	assert.deepEqual(out.zulfarrak, [[3528, [3528], 'sunken-temple']]);
+	assert.deepEqual(list(out.gnomeregan), []);
+});
+
+test('the real pages, Horde: The Royal Rescue after Blackrock Depths; Hearts of Zeal after Razorfen Kraul in Scarlet Monastery', { skip }, () => {
+	const out = real('Horde', 'Orc', 60, ['blackrock-depths', 'razorfen-kraul']);
+	assert.ok(out['blackrock-depths'].some((m) => m[0] === 4003 && m[2] === 'blackrock-depths'), JSON.stringify(out['blackrock-depths']));
+	assert.deepEqual(out['razorfen-kraul'], [[1113, [1113], 'scarlet-monastery']]);
+});

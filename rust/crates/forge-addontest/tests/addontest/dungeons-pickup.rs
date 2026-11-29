@@ -1295,8 +1295,11 @@ emit({ take = take, carried = carried, pre = pre, steps = steps, notes = notes, 
 
 	// A variant where an item starts Nara Wildmane (as Nefarian's head starts The Lord of Blackrock), a giver
 	// listed beside it: no errand either, though it asks for nothing, so it still blocks Leaders of the Fang.
+	// The item drops (a start item nothing gives, beside a giver, is no item start: Warlord's Command).
 	let mut c3 = c.clone();
 	c3["quests"]["90402"]["start"] = json!({ "npc": [90411], "object": [], "item": [90422] });
+	c3["items"]["90422"] = json!({ "id": 90422, "name": "Severed Head", "quality": 1, "kind": "item", "spell": null, "reqLevel": null,
+		"sources": [{ "type": "drop", "npc": 90412, "chance": 100.0 }] });
 	let by_item = pack_of(&c3, &i);
 	let blocked = run(&by_item, &script, Opts { done: vec![1098, 90400], ..Default::default() }).remove(0);
 	assert!(!takes(&blocked, 90403), "an item starts Nara Wildmane: Leaders of the Fang is left for after the run");
