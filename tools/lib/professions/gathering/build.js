@@ -267,7 +267,8 @@ function partAreas(ctx, prof, picks, part, all = false) {
 			// is none for it: its line would read `gain 0.0`.
 			const list = areasFor(ctx, prof, zone, pts, faction).filter((a) => a.gain >= 0.05);
 			const rest = part.band.scope === 'start' && START_MAPS.has(zone) ? list.filter((a) => a.level > STARTER_LEVEL) : list;
-			for (const a of all ? list : zoneAreas(rest.length ? rest : list, partLevels(prof, part), !!prof.spanLevels)) add(zone, a, faction, false);
+			const starter = (a) => START_MAPS.has(zone) && a.level <= STARTER_LEVEL;
+			for (const a of all ? list : zoneAreas(rest.length ? rest : list, partLevels(prof, part), !!prof.spanLevels, starter)) add(zone, a, faction, false);
 		}
 	}
 	for (const s of starterAreas(ctx, prof, part)) add(s.zone, s.area, s.faction, true);
@@ -275,15 +276,21 @@ function partAreas(ctx, prof, picks, part, all = false) {
 	return out.sort((a, b) => rankScore(b.area, level) - rankScore(a.area, level) || a.zone - b.zone || a.area.name.localeCompare(b.area.name));
 }
 
-// A zone's areas a step offers: its best ZONE_AREAS for a character at each of `levels`, and its lowest-level one
-// unless that asks more than LOW_SPAN levels under the part's (the Barrens' Merchant Coast, level 10, is no place for
-// Herbalism 170). With `tiers` (a profession's `spanLevels`) every tier of a chosen area comes too (the same place
-// cut at a lower level: the engine offers the largest one safe for the character, so a character below the larger's
-// level gets the lower one).
+// A zone's areas a step offers: first its lowest-level usable one (not a starting area's own, which the engine offers
+// new characters only), so every level the step covers has a place in the zone (Mulgore's Palemane Rock at 7 for a
+// character of 8 in Skinning 50-75, beside Red Cloud Mesa's starter tiers), unless that asks more than LOW_SPAN levels
+// under the part's (the Barrens' Merchant Coast, level 10, is no place for Herbalism 170); then, as before, the best
+// ZONE_AREAS by rankScore for a character at each of `levels`. With `tiers` (a profession's `spanLevels`) every
+// tier of a chosen area comes too (the same place cut at a lower level: the engine offers the largest one safe for the
+// character, so a character below the larger's level gets the lower one). `starter(area)`: whether the area is a
+// starting area's own.
 const LOW_SPAN = 10;
-function zoneAreas(list, levels, tiers = false) {
+function zoneAreas(list, levels, tiers = false, starter = () => false) {
 	const best = [];
-	for (const level of [].concat(levels)) {
+	const lv = [].concat(levels);
+	const low = list.filter((a) => !starter(a)).reduce((a, b) => (!a || b.level < a.level || (b.level === a.level && b.score > a.score) ? b : a), null);
+	if (low && low.level >= Math.min(...lv) - LOW_SPAN) best.push(low);
+	for (const level of lv) {
 		for (const a of list
 			.slice()
 			.sort((x, y) => rankScore(y, level) - rankScore(x, level))
@@ -292,8 +299,6 @@ function zoneAreas(list, levels, tiers = false) {
 		}
 	}
 	if (tiers) for (const a of list) if (!best.includes(a) && best.some((b) => b.name === a.name && b.near === a.near)) best.push(a);
-	const low = list.reduce((a, b) => (!a || b.level < a.level || (b.level === a.level && b.score > a.score) ? b : a), null);
-	if (low && !best.includes(low) && low.level >= Math.min(...[].concat(levels)) - LOW_SPAN) best.push(low);
 	return best;
 }
 
