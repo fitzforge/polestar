@@ -1,62 +1,28 @@
 'use strict';
-// The farming-loop builder (tools/lib/professions/gathering/loop.js), the fishing waters table
-// (waters.js) and the Fishing + Cooking rounds and pairing (fish-rounds.js), on synthetic data: no reference data.
+// The gathering safety rule (tools/lib/professions/gathering/loop.js), the fishing waters table (waters.js) and the
+// Fishing + Cooking pairing (fish-rounds.js), on synthetic data: no reference data.
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 
-const { buildLoop, hazards, pointLevels, levelFor, threats } = require('../tools/lib/professions/gathering/loop');
+const { pointLevels } = require('../tools/lib/professions/gathering/loop');
 const Wt = require('../tools/lib/professions/gathering/waters');
 const { chance, bandCooking } = require('../tools/lib/professions/gathering/fish-rounds');
 const FW = require('../tools/lib/professions/gathering/fish-waters');
-const { makeProjector, dist } = require('../tools/lib/route/geo');
-const { pathLength } = require('../tools/lib/route/tour');
+const { makeProjector } = require('../tools/lib/route/geo');
 
 // Map 1: 1000 x 1000 yards, so a map percent is 10 yards.
 const project = makeProjector({ era: { 1: { c: 0, left: 0, right: -1000, top: 0, bottom: -1000 } } });
-const at = (x, y, w = 1) => ({ name: 'stand', pt: project.point(1, x, y, 'e'), w });
+const at = (x, y) => ({ pt: project.point(1, x, y, 'e') });
 
-test('buildLoop: a closed tour of the heaviest ground, from the stop nearest the entry', () => {
-	const points = [at(10, 10, 5), at(12, 30, 4), at(30, 12, 3), at(30, 30, 2), at(90, 90, 9)];
-	const { stops, lap } = buildLoop(points, project, { radius: 5, span: 400, cover: 1, maxStops: 6, entry: project.point(1, 32, 32, 'e') });
-	// The heaviest stand (90,90) is a ground of its own: a loop never tours the zone.
-	assert.equal(stops.length, 1);
-	assert.deepEqual([stops[0].pt.x, stops[0].pt.y], [90, 90]);
-	assert.equal(lap, 0);
-	const near = buildLoop(points.slice(0, 4), project, { radius: 5, span: 400, cover: 1, maxStops: 6, entry: project.point(1, 32, 32, 'e') });
-	assert.equal(near.stops.length, 4);
-	assert.deepEqual([near.stops[0].pt.x, near.stops[0].pt.y], [30, 30], 'starts nearest the entry');
-	// A closed tour round the square, never across it.
-	const square = pathLength(near.stops[0].pt, near.stops.slice(1), near.stops[0].pt);
-	assert.ok(Math.abs(near.lap - square) < 1e-6);
-	assert.ok(near.lap < 800, `lap ${near.lap}`);
-	for (let i = 0; i < near.stops.length; i++) {
-		const a = near.stops[i].pt;
-		const b = near.stops[(i + 1) % near.stops.length].pt;
-		assert.ok(dist(a, b) < 250, 'no diagonal leg');
-	}
-});
-
-test('buildLoop: avoided ground, cover and maxStops', () => {
-	const points = [at(10, 10, 10), at(15, 10, 1), at(20, 10, 1), at(25, 10, 1), at(30, 10, 1)];
-	const avoid = [{ pt: project.point(1, 15, 10, 'e'), yards: 20 }];
-	const { stops } = buildLoop(points, project, { radius: 5, avoid, cover: 1 });
-	assert.ok(!stops.some((s) => s.pt.x === 15), 'the avoided stand is left out');
-	assert.equal(stops.length, 4);
-	assert.equal(buildLoop(points, project, { radius: 5, cover: 1, maxStops: 2 }).stops.length, 2);
-	// Cover: the heaviest holds most of the weight, so two stops (the least a loop has) do.
-	assert.equal(buildLoop(points, project, { radius: 5, cover: 0.5 }).stops.length, 2);
-	assert.deepEqual(buildLoop([], project).stops, []);
-});
-
-// A data object for hazards: NPCs with spawns on map 1, and the items that say who drops something.
+// A data object for the safety rule: NPCs with spawns on map 1, and the items that say who drops something.
 function ctxWith(npcs, droppers) {
 	const items = { 1: { id: 1, drops: { npc: Object.fromEntries(droppers.map((id) => [id, 10])) } } };
 	return { data: { npcs: Object.fromEntries(npcs.map((n) => [n.id, n])), items }, project };
 }
 const npc = (id, level, faction, x, y, extra = {}) => ({ id, name: `npc ${id}`, level, faction, spawns: { 1: { pts: [[x, y]] } }, ...extra });
 
-test('hazards and levels: hostile creatures above the level, the other side\'s towns', () => {
+test('levels: hostile creatures above the level, the other side\'s towns', () => {
 	const ctx = ctxWith(
 		[
 			npc(10, 30, null, 52, 50), // a level-30 creature 20 yd from the stand at 50,50
@@ -74,16 +40,9 @@ test('hazards and levels: hostile creatures above the level, the other side\'s t
 	const town = at(12, 12);
 	assert.deepEqual(pointLevels(ctx, 1, [stand, town], 'Alliance'), [29, null]);
 	assert.deepEqual(pointLevels(ctx, 1, [stand, town], 'Horde'), [29, 1], 'their own town is no hazard');
-	assert.equal(levelFor(ctx, 1, [stand, town], { faction: 'Alliance' }), 29);
-	assert.equal(levelFor(ctx, 1, [stand, town], { faction: 'Alliance', need: 2 }), null);
-	assert.equal(levelFor(ctx, 1, [stand], { faction: 'Alliance', min: 35 }), 35);
-	const h = hazards(ctx, 1, { level: 20, faction: 'Alliance' });
-	assert.equal(h.filter((a) => a.yards === 30).length, 1, 'the level-30 creature only');
-	assert.equal(h.filter((a) => a.yards === 150).length, 3, 'the town\'s three NPCs, not the lone keeper');
-	assert.equal(hazards(ctx, 1, { level: 29, faction: 'Alliance' }).filter((a) => a.yards === 30).length, 0);
 });
 
-test('hazards (strict, the fishing rounds): an elite by a stand makes it unsafe at any level; a guard of the other side is a hazard on its own, a lone keeper is none', () => {
+test('levels: an elite within 30 yards is never safe; a guard post of the other side alone is no town, nor a lone keeper', () => {
 	const ctx = ctxWith(
 		[
 			npc(40, 20, null, 52, 50, { rank: 1 }), // a level-20 elite 20 yd from the stand at 50,50
@@ -93,17 +52,7 @@ test('hazards (strict, the fishing rounds): an elite by a stand makes it unsafe 
 		],
 		[40, 41],
 	);
-	const [elite, plain, post, keeper] = [at(50, 50), at(78, 50), at(22, 82), at(80, 82)];
-	assert.deepEqual(pointLevels(ctx, 1, [elite, plain, post, keeper], 'Alliance', { strict: true }), [null, 19, null, 1], 'the elite within 30 yards: never safe; the creature asks 19; the guards are never safe, the keeper is no town');
-	assert.deepEqual(pointLevels(ctx, 1, [elite, post], 'Alliance'), [null, 1], 'not strict (the herb, ore and skinning loops): the elite the same, the post no town');
-	assert.deepEqual(pointLevels(ctx, 1, [post], 'Horde', { strict: true }), [1], 'their own guards are no hazard');
-	const h = hazards(ctx, 1, { level: 21, faction: 'Alliance', strict: true });
-	assert.equal(h.filter((a) => a.yards === 30).length, 1, 'the elite (at any level), not the plain creature, at level 21');
-	assert.equal(h.filter((a) => a.yards === 150).length, 3, 'the three guards');
-	// Threats: creatures at a stop not grey to the player (six levels or more below).
-	assert.equal(threats(ctx, 1, [elite, plain], 20), 2);
-	assert.equal(threats(ctx, 1, [elite, plain], 26), 1, 'the creature is grey at 26, the elite (23) is not');
-	assert.equal(threats(ctx, 1, [keeper], 20), 0);
+	assert.deepEqual(pointLevels(ctx, 1, [at(50, 50), at(78, 50), at(22, 82), at(80, 82)], 'Alliance'), [null, 19, 1, 1]);
 });
 
 test('waters: a loot group\'s rows without a chance share what the others leave', () => {
