@@ -1,12 +1,12 @@
 'use strict';
 // A paired gathering step (Herbalism + Mining 1-300; docs/GUIDE_FORMAT.md "Gathering areas": one unpinned `skill` goal
 // per profession sharing the areas): the window draws one action row per skill, the herbs' first, each with its own
-// words, icon and count, the step's one checkbox on the first; the areas once with their herbs and veins together;
-// the step's spawns line names both; the guide is gathering only (no Shopping list), listed with the paired guides,
-// and its tab wears Herbalism's glyph (the herbs first everywhere, as the guide's title). The Engine's area calls
-// stand in as the core hands them over (tests/guide-kind-areas.test.js); the Engine's own side of a pair (one pick
-// for both goals, the points both still need, a section never passing a pair, the way there's label) is tested at
-// the end.
+// words, icon, count and checkbox (ticking one marks that skill's goal done); the areas once with their herbs and
+// veins together; the step's spawns line names both; the guide is gathering only (no Shopping list), listed with the
+// paired guides, and its tab wears Herbalism's glyph (the herbs first everywhere, as the guide's title). The Engine's
+// area calls stand in as the core hands them over (tests/guide-kind-areas.test.js); the Engine's own side of a pair
+// (one pick for both goals, the points both still need, a section never passing a pair, the way there's label) is
+// tested at the end.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
@@ -75,7 +75,7 @@ ${body}`;
 
 const run = (ranks, body) => runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: script(ranks, body) }).emitted[0];
 
-test('a paired gathering step: a row per skill, the herbs\' first, each with its own count, one checkbox, the areas once with herbs and veins together', () => {
+test('a paired gathering step: a row per skill, the herbs\' first, each with its own count and checkbox, the areas once with herbs and veins together', () => {
 	const out = run([23, 31], `at(1)
 local f = GF.RegionFrame("areas")
 local K = Polestar.GuideKinds
@@ -86,8 +86,8 @@ emit({ rows = rows("areas"), shown = f:IsShown(), spawns = f.psSpawns and f.psSp
 	const r = out.rows;
 	assert.deepEqual(r.slice(0, 2).map((a) => [a.text, a.count, a.check]), [
 		['Gather Peacebloom and Silverleaf', '31/50', true],
-		['Mine Copper', '23/50', false],
-	], 'Herbalism\'s row, then Mining\'s (the ore by its metal, as the step titles say it), each its own count, no "until 50"; the step\'s one checkbox on the first');
+		['Mine Copper', '23/50', true],
+	], 'Herbalism\'s row, then Mining\'s (the ore by its metal, as the step titles say it), each its own count and checkbox, no "until 50"');
 	assert.deepEqual(r.slice(2).map((a) => [a.text, a.sub]), [
 		['Red Cloud Mesa', '30 herbs and veins  ·  you\'re here'],
 		// One line at the default width: "safe from 6" gives way first (areaSubs), as for one kind's areas.
@@ -99,13 +99,30 @@ emit({ rows = rows("areas"), shown = f:IsShown(), spawns = f.psSpawns and f.psSp
 	assert.equal(out.group, 'Paired guides');
 });
 
-test('one skill met: both rows stay until both are, the met one\'s count full, the checkbox on the other\'s row too', () => {
+test('one skill met: both rows stay until both are, the met one\'s count full', () => {
 	const out = run([23, 52], `at(1)
 emit(rows("areas"))`);
 	assert.deepEqual(out.slice(0, 2).map((a) => [a.text, a.count, a.check]), [
 		['Gather Peacebloom and Silverleaf', '50/50', true],
 		['Mine Copper', '23/50', true],
-	], 'Herbalism met (its row\'s check says so), Mining to go: its own checkbox now');
+	], 'Herbalism met (its row\'s check says so), Mining to go');
+});
+
+test('ticking a row marks that skill\'s goal done, the other\'s not; the step is done once both are', () => {
+	const out = run([23, 31], `at(1)
+local f = GF.RegionFrame("areas")
+local function click(r) r.Check:Click(); stub.advance(0.6); GF.Layout(); stub.advance(0.5) end
+click(f.List[2])
+local v = E.GetStepView(1)
+local r = { mining = v.goals[2].status, herb = v.goals[1].status, step = E.GetLiveStep(), rows = rows("areas") }
+click(GF.RegionFrame("areas").List[1])
+r.after = E.GetLiveStep()
+emit(r)`);
+	assert.equal(out.mining, 'done', 'Mine Copper ticked: Mining\'s goal done');
+	assert.notEqual(out.herb, 'done', 'Herbalism\'s goal untouched');
+	assert.equal(out.step, 1, 'the step stays while Herbalism is to go');
+	assert.deepEqual(out.rows.slice(0, 2).map((a) => a.text), ['Gather Peacebloom and Silverleaf', 'Mine Copper'], 'both rows stay');
+	assert.equal(out.after, 2, 'both ticked: the step is done');
 });
 
 test('the row names a kind of its own (no starting-area variant) and leaves out one the rank cannot gather yet', () => {

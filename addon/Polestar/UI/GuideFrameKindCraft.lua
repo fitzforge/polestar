@@ -1487,8 +1487,9 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- area safe yet, from which level one is, under it), then the areas, which carry the Guide me buttons. No way row:
 	-- gathering is the only way. A paired gathering step (`m.rows`, Herbalism + Mining): one action row per skill, the
 	-- herbs' first, each with its own words, icon and count ("Gather Peacebloom and Silverleaf  3/15", "Mine Copper
-	-- 5/15"); the step's one checkbox on the first row, the second's only once the first is met (a done row shows its
-	-- check). Compact: the action rows and the arrow's area.
+	-- 5/15"), each with its own checkbox from the start, as any step of several goals: ticking a row marks that skill's
+	-- goal done (for that goal alone), and the step is done once both are (ticked or reached). Compact: the action rows
+	-- and the arrow's area.
 	GF.RegisterRegion("areas", {
 		build = function(parent)
 			local f = CreateFrame("Frame", nil, parent)
@@ -1509,14 +1510,10 @@ ns.UI.GuideFrame.Part(function(GF)
 			local r = f.Goal
 			if rows then
 				local first, second = rows[1].goal, rows[2].goal
-				local p = first.progress
-				local met = first.status == "done" or (p and p.max and (p.cur or 0) >= p.max) or false
 				GF.PaintGatherRow(r, first, { title = rows[1].title, item = rows[1].item, where = m.where })
 				r.psIndent, r.psSubs, r.psSubTip = 0, nil, nil
 				list[1] = r
 				r = f.Goal2
-				r.psSkillGoal = r.psSkillGoal or { psMeta = {} }
-				if met then r.psSkillGoal.tickable = nil else r.psSkillGoal.tickable = false end
 				GF.PaintGatherRow(r, second, { title = rows[2].title, item = rows[2].item })
 				r:Show()
 			else
