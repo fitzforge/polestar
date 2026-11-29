@@ -1695,7 +1695,9 @@ fn apply_loop_candidates(step: &V, s: &V, faction: &V, r: &mut R) {
 /// = "<kind>,<kind>" (the node kinds the step gathers there), beasts? = "<npc>:<count>,…" (the creatures it skins
 /// there), poly = "x,y;…" (its outline) }, x, y the middle of its
 /// outline. The goal's own place is the first area's until the
-/// Engine picks; an area goal has no spawn areas.
+/// Engine picks; an area goal has no spawn areas. Two unpinned `skill` goals of two professions (a paired gathering
+/// step: Mining and Herbalism in one sweep) share the areas: each gets the same `candidates`, the Engine keeps one
+/// pick for both (Own.areaMates).
 fn apply_area_candidates(step: &V, s: &V, faction: &V, r: &mut R) {
 	let areas = s.get("areas").items();
 	let first_line = areas[0].get("line");
@@ -1714,13 +1716,19 @@ fn apply_area_candidates(step: &V, s: &V, faction: &V, r: &mut R) {
 			_ => {}
 		}
 	}
-	if targets.len() != 1 {
-		return r.err(&first_line, "gathering areas (`area <zone> \"<name>\" …`) need exactly one unpinned `skill` or `collect` goal in their step", Some("the areas pick the place of that one goal"));
+	// Two or more: only `skill` goals, each of its own profession (a paired gathering step), share the areas.
+	let shared = targets.len() >= 2 && targets.iter().all(|(_, per)| *per == "gain") && {
+		let lines: Vec<String> = targets.iter().map(|(g, _)| if g.get("skillLine").truthy() { g.get("skillLine").to_js_string() } else { g.get("skill").to_js_string() }).collect();
+		lines.iter().enumerate().all(|(i, l)| !lines[..i].contains(l))
+	};
+	if targets.len() != 1 && !shared {
+		return r.err(&first_line, "gathering areas (`area <zone> \"<name>\" …`) need exactly one unpinned `skill` or `collect` goal in their step, or `skill` goals of different professions", Some("the areas pick the place of that one goal (or of every profession's skill goal in a paired gathering step)"));
 	}
 	if goals.iter().any(|g| g.get("t").as_str() == Some("goto")) {
 		return r.err(&first_line, "gathering areas (`area <zone> \"<name>\" …`) carry their own outline: drop the step's `goto` lines", None);
 	}
-	let (goal, per) = targets.remove(0);
+	let goal = targets[0].0.clone();
+	let per = targets[0].1;
 	let pack = |pts: &V| pts.items().iter().map(|p| format!("{},{}", crate::emit::lua_number(p.at(0).num(), 2), crate::emit::lua_number(p.at(1).num(), 2))).collect::<Vec<String>>().join(";");
 	let mut seen: Vec<String> = Vec::new();
 	let mut candidates: Vec<V> = Vec::new();
@@ -1804,18 +1812,21 @@ fn apply_area_candidates(step: &V, s: &V, faction: &V, r: &mut R) {
 		candidates.push(c);
 	}
 	let Some(c0) = candidates.first().cloned() else { return };
-	goal.set("map", c0.get("map"));
-	goal.set("x", c0.get("x"));
-	goal.set("y", c0.get("y"));
-	if c0.get("f").truthy() {
-		goal.set("f", c0.get("f"));
-	} else {
-		goal.as_obj().unwrap().delete("f");
+	let list = V::from(candidates);
+	for (goal, _) in &targets {
+		goal.set("map", c0.get("map"));
+		goal.set("x", c0.get("x"));
+		goal.set("y", c0.get("y"));
+		if c0.get("f").truthy() {
+			goal.set("f", c0.get("f"));
+		} else {
+			goal.as_obj().unwrap().delete("f");
+		}
+		for k in ["spots", "spread", "lvl", "z"] {
+			goal.as_obj().unwrap().delete(k);
+		}
+		goal.set("candidates", list.clone());
 	}
-	for k in ["spots", "spread", "lvl", "z"] {
-		goal.as_obj().unwrap().delete(k);
-	}
-	goal.set("candidates", V::from(candidates));
 }
 
 /// `skill <Profession> <N> nearest` (#2529): the step's `goto` points are the places to do it, each for the

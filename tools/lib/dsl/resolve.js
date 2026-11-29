@@ -932,7 +932,8 @@ function applyLoopCandidates(step, s, err, faction, resolveZone) {
 // nodes?: "<kind>,<kind>" (the node kinds the step gathers there), beasts?: "<npc>:<count>,…" (the creatures it skins
 // there), poly: "x,y;x,y;…" (its outline) }, x, y the
 // middle of its outline. The goal's own place is the first area's
-// until the Engine picks; an area goal has no spawn areas.
+// until the Engine picks; an area goal has no spawn areas. Two unpinned `skill` goals of two professions (a paired
+// gathering step: Mining and Herbalism in one sweep) share the areas: each gets the same `candidates`.
 function applyAreaCandidates(step, s, err, faction, resolveZone, data) {
 	const { luaNumber } = require('./emit');
 	const firstLine = s.areas[0].line;
@@ -943,7 +944,10 @@ function applyAreaCandidates(step, s, err, faction, resolveZone, data) {
 		if (free && g.t === 'skill') targets.push([g, 'gain']);
 		else if (free && g.t === 'collect') targets.push([g, 'yield']);
 	});
-	if (targets.length !== 1) return err(firstLine, 'gathering areas (`area <zone> "<name>" …`) need exactly one unpinned `skill` or `collect` goal in their step', 'the areas pick the place of that one goal');
+	// Two or more: only `skill` goals, each of its own profession (a paired gathering step), share the areas.
+	const lines = targets.map(([g]) => String(g.skillLine || g.skill));
+	const shared = targets.length >= 2 && targets.every(([, p]) => p === 'gain') && new Set(lines).size === lines.length;
+	if (targets.length !== 1 && !shared) return err(firstLine, 'gathering areas (`area <zone> "<name>" …`) need exactly one unpinned `skill` or `collect` goal in their step, or `skill` goals of different professions', "the areas pick the place of that one goal (or of every profession's skill goal in a paired gathering step)");
 	if (step.goals.some((g) => g.t === 'goto')) return err(firstLine, 'gathering areas (`area <zone> "<name>" …`) carry their own outline: drop the step\'s `goto` lines');
 	const [goal, per] = targets[0];
 	const out = [];
@@ -992,16 +996,18 @@ function applyAreaCandidates(step, s, err, faction, resolveZone, data) {
 	}
 	if (!out.length) return;
 	const c0 = out[0];
-	goal.map = c0.map;
-	goal.x = c0.x;
-	goal.y = c0.y;
-	if (c0.f) goal.f = c0.f;
-	else delete goal.f;
-	delete goal.spots;
-	delete goal.spread;
-	delete goal.lvl;
-	delete goal.z;
-	goal.candidates = out;
+	for (const [g] of targets) {
+		g.map = c0.map;
+		g.x = c0.x;
+		g.y = c0.y;
+		if (c0.f) g.f = c0.f;
+		else delete g.f;
+		delete g.spots;
+		delete g.spread;
+		delete g.lvl;
+		delete g.z;
+		g.candidates = out;
+	}
 }
 
 // The levels a guide's header spans: its plain `levels` and every `levels <min>-<max> <Faction>` together. -> [min, max] | null
