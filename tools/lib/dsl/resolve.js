@@ -2673,6 +2673,12 @@ function resolveGoal(g, zoneMap, prev, data, err, warn, ctx = { sides: ['Allianc
 	}
 	if (g.optional) goal.optional = true;
 	if (g.either) goal.either = true;
+	// `use <lure> optional lure`: a fishing lure for the step's waters (the engine shows the row only at one of them
+	// while the pole wears no lure); it never holds its step.
+	if (g.lure) {
+		if (!g.optional) err(ln, '`lure` is a row the player may take or leave: the goal needs `optional`', 'write `use <lure> optional lure`');
+		goal.lure = true;
+	}
 	// `turnin ... direct`: handed in from the giver's window with no accept;
 	// carry its minimum level and quest level for eligibility and grey-quest skipping.
 	if (g.direct) {

@@ -93,7 +93,8 @@ pub const MODS: [(&str, &[&str]); 37] = [
 	("talk", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame", "gossip", "quest", "upto"]),
 	("interact", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame", "quest", "upto"]),
 	// `use <item> anywhere`: used where the player stands (a crate to fill, a lure, a campfire kit): no place.
-	("use", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame", "quest", "upto", "anywhere"]),
+	// `lure`: a fishing lure for the step's waters, shown only at one of them while the pole wears none.
+	("use", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame", "quest", "upto", "anywhere", "lure"]),
 	("sethome", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame", "npc"]),
 	("hearth", &["text", "optional", "only", "group", "either"]),
 	// `die "<Graveyard>" @x,y`: die and take the Spirit Healer's resurrection there (a deathskip).
@@ -158,9 +159,9 @@ fn mod_label(m: &str) -> &str {
 		_ => m,
 	}
 }
-pub const MOD_WORDS: [&str; 27] = [
+pub const MOD_WORDS: [&str; 28] = [
 	"map", "npc", "object", "item", "quest", "r", "lvl", "optional", "only", "until", "criteria", "era", "live", "nearest", "anywhere", "gather", "reward", "choose", "xp", "money", "group", "direct",
-	"gossip", "grind", "either", "off", "upto",
+	"gossip", "grind", "either", "off", "upto", "lure",
 ];
 // A party or raid: 2 to 40 players.
 const GROUP_MIN: f64 = 2.0;
@@ -1786,6 +1787,12 @@ fn parse_goal(verb: &str, line: &[u16], lex: &Lex, ln: f64, cx: &mut Cx) -> Opti
 			"direct" => {
 				use_!("direct");
 				goal.set("direct", true);
+				i += 1;
+				continue;
+			}
+			"lure" => {
+				use_!("lure");
+				goal.set("lure", true);
 				i += 1;
 				continue;
 			}

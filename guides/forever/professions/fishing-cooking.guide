@@ -81,12 +81,6 @@ step Buy 1 Shiny Bauble
   tip Some waters here lose fish below Fishing 25.
   buy 6529 x1 nearest
 
-step Put a Shiny Bauble on the pole
-  only Human,Dwarf,Gnome,Skyborne,Tauren,Undead
-  when !skill Fishing 25
-  tip +25 Fishing for ten minutes, so no fish get away.
-  use 6529 anywhere
-
 step Fish 50 Raw Brilliant Smallfish · Fishing: Professions tab (K by default)
   only Human,Dwarf,Gnome,Skyborne,Tauren,Undead
   tip For 50 Brilliant Smallfish. Fishing 1 to 75 on the way.
@@ -129,6 +123,7 @@ step Fish 50 Raw Brilliant Smallfish · Fishing: Professions tab (K by default)
   area Tirisfal Glades "Brightwater Lake" lvl 8 count 3 lap 300 yield 9.3 items 6291,6289 only Horde skill 1 at 67.2,51.4 66.4,47.6 65.5,47.8
   area Tirisfal Glades "Whispering Shore" lvl 8 count 1 lap 300 yield 8.4 items 6291,6289 only Horde skill 1 at 34.1,40.2 29.7,29.8 29.0,28.4 29.4,29.3 29.8,30.6 30.7,35.0 32.3,36.9 33.3,38.9
   area Tirisfal Glades "Stillwater Pond" lvl 8 count 1 lap 300 yield 8.4 items 6291,6289 only Horde skill 1 at 50.7,56.5 52.0,54.6 52.8,51.6 52.9,45.2 51.9,44.4 49.6,43.6 46.2,47.4 44.4,51.2 46.4,54.7
+  use 6529 optional lure
 
 step Buy Recipe: Brilliant Smallfish
   only Human,Dwarf,Gnome,Skyborne,Tauren,Undead
@@ -163,12 +158,6 @@ step Go to a cooking fire
 step Cook 50 Brilliant Smallfish until Cooking 50
   only Human,Dwarf,Gnome,Skyborne,Tauren,Undead
   craft 7751 until 50
-
-step Put a Shiny Bauble on the pole
-  only Human,Dwarf,Gnome,Skyborne,Tauren,Undead
-  when !skill Fishing 25
-  tip +25 Fishing for ten minutes, so no fish get away.
-  use 6529 anywhere
 
 step Fish until Fishing 50 · Fishing: Professions tab (K by default)
   only Human,Dwarf,Gnome,Skyborne,Tauren,Undead
@@ -211,6 +200,7 @@ step Fish until Fishing 50 · Fishing: Professions tab (K by default)
   area Tirisfal Glades "Brightwater Lake" lvl 8 count 3 lap 300 gain 20.0 items 6291,6289 only Horde skill 1 at 67.2,51.4 66.4,47.6 65.5,47.8
   area Tirisfal Glades "Whispering Shore" lvl 8 count 1 lap 300 gain 20.0 items 6291,6289 only Horde skill 1 at 34.1,40.2 29.7,29.8 29.0,28.4 29.4,29.3 29.8,30.6 30.7,35.0 32.3,36.9 33.3,38.9
   area Tirisfal Glades "Stillwater Pond" lvl 8 count 1 lap 300 gain 20.0 items 6291,6289 only Horde skill 1 at 50.7,56.5 52.0,54.6 52.8,51.6 52.9,45.2 51.9,44.4 49.6,43.6 46.2,47.4 44.4,51.2 46.4,54.7
+  use 6529 optional lure
   skill Fishing 50
 
 step Train Journeyman Fishing
@@ -224,12 +214,6 @@ step Buy 1 Shiny Bauble
   when !skill Fishing 25
   tip Some waters here lose fish below Fishing 25.
   buy 6529 x1 nearest
-
-step Put a Shiny Bauble on the pole
-  only NightElf,Orc,Troll
-  when !skill Fishing 25
-  tip +25 Fishing for ten minutes, so no fish get away.
-  use 6529 anywhere
 
 step Fish 50 Raw Slitherskin Mackerel · Fishing: Professions tab (K by default)
   only NightElf,Orc,Troll
@@ -246,6 +230,7 @@ step Fish 50 Raw Slitherskin Mackerel · Fishing: Professions tab (K by default)
   area Tirisfal Glades "Whispering Shore" lvl 1 count 1 lap 300 yield 2.2 items 6291,6289 only Horde skill 1 at 34.1,40.2 29.7,29.8 29.0,28.4 29.4,29.3 29.8,30.6 30.7,35.0 32.3,36.9 33.3,38.9
   area Tirisfal Glades "Stillwater Pond" lvl 6 count 1 lap 300 yield 2.2 items 6291,6289 only Horde skill 1 at 50.7,56.5 52.0,54.6 52.8,51.6 52.9,45.2 51.9,44.4 49.6,43.6 46.2,47.4 44.4,51.2 46.4,54.7
   area Tirisfal Glades "The North Coast" lvl 8 count 1 lap 300 yield 2.2 items 6291,6289 only Horde skill 1 at 61.7,32.3 61.9,24.8 59.3,30.5
+  use 6529 optional lure
 
 step Buy Recipe: Slitherskin Mackerel
   only NightElf,Orc,Troll
@@ -281,12 +266,6 @@ step Cook 50 Slitherskin Mackerel until Cooking 50
   only NightElf,Orc,Troll
   craft 7752 until 50
 
-step Put a Shiny Bauble on the pole
-  only NightElf,Orc,Troll
-  when !skill Fishing 25
-  tip +25 Fishing for ten minutes, so no fish get away.
-  use 6529 anywhere
-
 step Fish until Fishing 75 · Fishing: Professions tab (K by default)
   only NightElf,Orc,Troll
   tip Fishing 75 first: the next waters need it.
@@ -301,6 +280,7 @@ step Fish until Fishing 75 · Fishing: Professions tab (K by default)
   area Tirisfal Glades "Whispering Shore" lvl 1 count 1 lap 300 gain 20.0 items 6291,6289 only Horde skill 1 at 34.1,40.2 29.7,29.8 29.0,28.4 29.4,29.3 29.8,30.6 30.7,35.0 32.3,36.9 33.3,38.9
   area Tirisfal Glades "Stillwater Pond" lvl 6 count 1 lap 300 gain 20.0 items 6291,6289 only Horde skill 1 at 50.7,56.5 52.0,54.6 52.8,51.6 52.9,45.2 51.9,44.4 49.6,43.6 46.2,47.4 44.4,51.2 46.4,54.7
   area Tirisfal Glades "The North Coast" lvl 8 count 1 lap 300 gain 20.0 items 6291,6289 only Horde skill 1 at 61.7,32.3 61.9,24.8 59.3,30.5
+  use 6529 optional lure
   skill Fishing 75
 
 step Train Journeyman Fishing
@@ -406,11 +386,6 @@ step Buy 2 Shiny Baubles
   tip Some waters here lose fish below Fishing 150.
   buy 6529 x2 nearest
 
-step Put a Shiny Bauble on the pole
-  when !skill Fishing 150
-  tip +25 Fishing for ten minutes, so no fish get away.
-  use 6529 anywhere
-
 step Fish 28 Raw Longjaw Mud Snapper · Fishing: Professions tab (K by default)
   tip For 28 Longjaw Mud Snapper.
   collect 6289 x28 gather Fishing 130
@@ -460,6 +435,7 @@ step Fish 28 Raw Longjaw Mud Snapper · Fishing: Professions tab (K by default)
   area Thunder Bluff "Thunder Bluff" near lvl 1 count 3 lap 300 yield 11.3 items 6289,6308 only Horde skill 50 at 41.8,65.1 43.4,54.7 36.0,61.4
   area Thunder Bluff "The Pools of Vision" lvl 1 count 1 lap 300 yield 12.0 items 6289,6308 only Horde skill 50 at 31.8,34.7 32.0,20.6 27.8,12.7 25.5,11.1 21.1,11.2 20.0,14.1 20.7,20.8 29.6,33.0
   area Undercity "Undercity" near lvl 1 count 3 lap 300 yield 8.4 items 6289 only Horde skill 50 at 63.2,50.8 83.8,30.0 61.8,41.7
+  use 6529 optional lure
 
 step Use Recipe: Longjaw Mud Snapper
   tip Using it teaches the recipe.
@@ -486,11 +462,6 @@ step Go to a cooking fire
 
 step Cook 27 Longjaw Mud Snapper until Cooking 100
   craft 7753 until 100
-
-step Put a Shiny Bauble on the pole
-  when !skill Fishing 150
-  tip +25 Fishing for ten minutes, so no fish get away.
-  use 6529 anywhere
 
 step Fish 53 Raw Bristle Whisker Catfish · Fishing: Professions tab (K by default)
   tip For 53 Bristle Whisker Catfish.
@@ -546,6 +517,7 @@ step Fish 53 Raw Bristle Whisker Catfish · Fishing: Professions tab (K by defau
   area Thunder Bluff "Thunder Bluff" near lvl 1 count 3 lap 300 yield 4.8 items 6289,6308 only Horde skill 50 at 41.8,65.1 43.4,54.7 36.0,61.4
   area Thunder Bluff "The Pools of Vision" lvl 1 count 1 lap 300 yield 4.4 items 6289,6308 only Horde skill 50 at 31.8,34.7 32.0,20.6 27.8,12.7 25.5,11.1 21.1,11.2 20.0,14.1 20.7,20.8 29.6,33.0
   area Undercity "Undercity" near lvl 1 count 3 lap 300 yield 2.9 items 6289 only Horde skill 50 at 63.2,50.8 83.8,30.0 61.8,41.7
+  use 6529 optional lure
 
 step Buy Recipe: Bristle Whisker Catfish
   tip The next Cooking recipe.
@@ -583,11 +555,6 @@ section Cooking 150-225
 step Read Expert Cookbook
   tip Shandrina and Wulan sell it.
   train Cooking Expert "Buy and read Expert Cookbook (Expert Cooking)"
-
-step Put a Shiny Bauble on the pole
-  when !skill Fishing 150
-  tip +25 Fishing for ten minutes, so no fish get away.
-  use 6529 anywhere
 
 step Fish until Fishing 205 · Fishing: Professions tab (K by default)
   tip Fishing 205 first: the next waters need it.
@@ -642,12 +609,8 @@ step Fish until Fishing 205 · Fishing: Professions tab (K by default)
   area Thunder Bluff "Thunder Bluff" near lvl 1 count 3 lap 300 gain 4.3 items 6289,6308 only Horde skill 50 at 41.8,65.1 43.4,54.7 36.0,61.4
   area Thunder Bluff "The Pools of Vision" lvl 1 count 1 lap 300 gain 4.3 items 6289,6308 only Horde skill 50 at 31.8,34.7 32.0,20.6 27.8,12.7 25.5,11.1 21.1,11.2 20.0,14.1 20.7,20.8 29.6,33.0
   area Undercity "Undercity" near lvl 1 count 3 lap 300 gain 4.3 items 6289 only Horde skill 50 at 63.2,50.8 83.8,30.0 61.8,41.7
+  use 6529 optional lure
   skill Fishing 205
-
-step Put a Shiny Bauble on the pole
-  when !skill Fishing 150
-  tip +25 Fishing for ten minutes, so no fish get away.
-  use 6529 anywhere
 
 step Fish 86 Raw Bristle Whisker Catfish · Fishing: Professions tab (K by default)
   tip For 86 Bristle Whisker Catfish.
@@ -703,6 +666,7 @@ step Fish 86 Raw Bristle Whisker Catfish · Fishing: Professions tab (K by defau
   area Thunder Bluff "Thunder Bluff" near lvl 1 count 3 lap 300 yield 4.8 items 6289,6308 only Horde skill 50 at 41.8,65.1 43.4,54.7 36.0,61.4
   area Thunder Bluff "The Pools of Vision" lvl 1 count 1 lap 300 yield 4.4 items 6289,6308 only Horde skill 50 at 31.8,34.7 32.0,20.6 27.8,12.7 25.5,11.1 21.1,11.2 20.0,14.1 20.7,20.8 29.6,33.0
   area Undercity "Undercity" near lvl 1 count 3 lap 300 yield 2.9 items 6289 only Horde skill 50 at 63.2,50.8 83.8,30.0 61.8,41.7
+  use 6529 optional lure
 
 step Use Recipe: Bristle Whisker Catfish
   tip Using it teaches the recipe.
@@ -734,11 +698,6 @@ step Buy 4 Shiny Baubles
   when !skill Fishing 225
   tip Some waters here lose fish below Fishing 225.
   buy 6529 x4 nearest
-
-step Put a Shiny Bauble on the pole
-  when !skill Fishing 225
-  tip +25 Fishing for ten minutes, so no fish get away.
-  use 6529 anywhere
 
 step Fish 53 Raw Mithril Head Trout · Fishing: Professions tab (K by default)
   tip For 53 Mithril Headed Trout.
@@ -772,6 +731,7 @@ step Fish 53 Raw Mithril Head Trout · Fishing: Professions tab (K by default)
   area Dustwallow Marsh "Witch Hill" near lvl 35 count 1 lap 300 yield 13.0 items 8365,6308 only Horde skill 200 at 59.5,35.7 59.1,36.0 58.9,36.6 59.1,37.2 59.5,37.4 59.9,37.2 60.1,36.6 59.9,36.0
   area Dustwallow Marsh "Brackenwall Village" near lvl 35 count 1 lap 300 yield 11.9 items 8365,6308 only Horde skill 200 at 37.7,29.7 37.2,29.9 37.1,30.5 37.2,31.2 37.7,31.4 38.1,31.2 38.2,30.5 38.1,29.9
   area Dustwallow Marsh "Dreadmurk Shore" lvl 37 count 5 lap 300 yield 1.0 items 6362,6358 only Horde skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 62.3,35.1 64.9,32.3 59.9,3.9 58.9,4.2 54.1,13.7 54.5,15.7
+  use 6529 optional lure
 
 step Buy Recipe: Mithril Head Trout
   tip The next Cooking recipe.
@@ -820,11 +780,6 @@ step Get 10 Zesty Clam Meat
   tip Big-mouth Clams from Muckshell crabs by Theramore.
   collect 7974 x10 @55.6,63.5
 
-step Put a Shiny Bauble on the pole
-  when !skill Fishing 225
-  tip +25 Fishing for ten minutes, so no fish get away.
-  use 6529 anywhere
-
 step Fish until Fishing 225 · Fishing: Professions tab (K by default)
   tip Artisan Fishing needs Fishing 225.
   area Stranglethorn Vale "Nesingwary's Expedition" near lvl 30 count 7 lap 300 gain 3.0 items 8365,21153 skill 200 nodes "Floating Wreckage,Greater Sagefish School" at 35.7,10.4 36.0,10.3 36.3,9.6 33.2,7.0 30.4,6.2 31.5,7.1
@@ -856,6 +811,7 @@ step Fish until Fishing 225 · Fishing: Professions tab (K by default)
   area Dustwallow Marsh "Witch Hill" near lvl 35 count 1 lap 300 gain 3.0 items 8365,6308 only Horde skill 200 at 59.5,35.7 59.1,36.0 58.9,36.6 59.1,37.2 59.5,37.4 59.9,37.2 60.1,36.6 59.9,36.0
   area Dustwallow Marsh "Brackenwall Village" near lvl 35 count 1 lap 300 gain 3.0 items 8365,6308 only Horde skill 200 at 37.7,29.7 37.2,29.9 37.1,30.5 37.2,31.2 37.7,31.4 38.1,31.2 38.2,30.5 38.1,29.9
   area Dustwallow Marsh "Dreadmurk Shore" lvl 37 count 5 lap 300 gain 3.0 items 6362,6358 only Horde skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 62.3,35.1 64.9,32.3 59.9,3.9 58.9,4.2 54.1,13.7 54.5,15.7
+  use 6529 optional lure
   skill Fishing 225
 
 step Reach level 35
@@ -877,14 +833,11 @@ step Buy 2 Bright Baubles
   tip Fish get away in Feralas below 300.
   buy 6532 x2 nearest
 
-step Put a Bright Bauble on the pole
-  tip +75 Fishing for ten minutes.
-  use 6532 anywhere
-
 step Fish a Feralas Ahi · Feralas · Fishing: Professions tab (K by default)
   tip It bites only here, about one catch in five.
   collect 16967 x1 gather Fishing 225
   area Feralas "Dire Maul" near lvl 40 count 10 lap 300 yield 4.0 items 16967 skill 225 at 63.7,54.2 64.3,53.7 62.5,48.7 62.0,49.4 62.1,52.9
+  use 6532 optional lure
 
 step Fish a Savage Coast Blue Sailfin · Stranglethorn Vale · Fishing: Professions tab (K by default)
   tip It bites only here, about one catch in five.
@@ -1019,11 +972,6 @@ step Buy 11 Nightcrawlers
   tip Some waters here lose fish below Fishing 300.
   buy 6530 x11 nearest
 
-step Put Nightcrawlers on the pole
-  when !skill Fishing 300
-  tip +50 Fishing for ten minutes, so no fish get away.
-  use 6530 anywhere
-
 step Fish 47 Raw Redgill · Fishing: Professions tab (K by default)
   tip For 47 Filets of Redgill.
   collect 13758 x47 gather Fishing 255
@@ -1036,6 +984,7 @@ step Fish 47 Raw Redgill · Fishing: Professions tab (K by default)
   area Felwood "Bloodvenom Falls" lvl 51 count 1 lap 300 yield 10.0 items 13758 skill 250 at 41.0,44.9 39.6,45.8 39.0,47.9 39.6,50.0 41.0,50.9 42.4,50.0 43.0,47.9 42.4,45.8
   area Feralas "Sardor Isle" lvl 40 count 1 lap 300 yield 4.0 only Horde skill 250 at 27.3,38.6 27.0,38.8 26.8,39.3 27.0,39.7 27.3,39.9 27.6,39.7 27.7,39.3 27.6,38.8
   area Feralas "Wildwind Lake" lvl 40 count 1 lap 300 yield 4.0 only Horde skill 250 at 73.6,49.6 75.3,47.6 76.3,44.2
+  use 6530 optional lure
 
 step Buy Recipe: Filet of Redgill
   tip The next Cooking recipe.
@@ -1067,11 +1016,6 @@ step Go to a cooking fire
 step Cook 43 Filets of Redgill until Cooking 285
   craft 18241 until 285
 
-step Put Nightcrawlers on the pole
-  when !skill Fishing 300
-  tip +50 Fishing for ten minutes, so no fish get away.
-  use 6530 anywhere
-
 step Fish 18 Raw Nightfin Snapper · Fishing: Professions tab (K by default)
   tip For 18 Nightfin Soups. Fishing 264 to 272 on the way.
   collect 13759 x18 gather Fishing 255
@@ -1084,11 +1028,7 @@ step Fish 18 Raw Nightfin Snapper · Fishing: Professions tab (K by default)
   area Felwood "Bloodvenom Falls" lvl 51 count 1 lap 300 yield 2.0 items 13758 skill 250 at 41.0,44.9 39.6,45.8 39.0,47.9 39.6,50.0 41.0,50.9 42.4,50.0 43.0,47.9 42.4,45.8
   area Feralas "Sardor Isle" lvl 40 count 1 lap 300 yield 1.2 only Horde skill 250 at 27.3,38.6 27.0,38.8 26.8,39.3 27.0,39.7 27.3,39.9 27.6,39.7 27.7,39.3 27.6,38.8
   area Feralas "Wildwind Lake" lvl 40 count 1 lap 300 yield 1.2 only Horde skill 250 at 73.6,49.6 75.3,47.6 76.3,44.2
-
-step Put Nightcrawlers on the pole
-  when !skill Fishing 300
-  tip +50 Fishing for ten minutes, so no fish get away.
-  use 6530 anywhere
+  use 6530 optional lure
 
 step Fish until Fishing 300 · Fishing: Professions tab (K by default)
   tip Fishing 300 first: the guide ends with Cooking.
@@ -1101,6 +1041,7 @@ step Fish until Fishing 300 · Fishing: Professions tab (K by default)
   area Felwood "Bloodvenom Falls" lvl 51 count 1 lap 300 gain 2.2 items 13758 skill 250 at 41.0,44.9 39.6,45.8 39.0,47.9 39.6,50.0 41.0,50.9 42.4,50.0 43.0,47.9 42.4,45.8
   area Feralas "Sardor Isle" lvl 40 count 1 lap 300 gain 2.2 only Horde skill 250 at 27.3,38.6 27.0,38.8 26.8,39.3 27.0,39.7 27.3,39.9 27.6,39.7 27.7,39.3 27.6,38.8
   area Feralas "Wildwind Lake" lvl 40 count 1 lap 300 gain 2.2 only Horde skill 250 at 73.6,49.6 75.3,47.6 76.3,44.2
+  use 6530 optional lure
   skill Fishing 300
 
 step Buy Recipe: Nightfin Soup

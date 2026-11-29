@@ -81,7 +81,7 @@ otherwise, the place modifiers `@x,y`, `map`, `r`, `era` / `live`.
 | `goto <x>,<y> ["Label"]` | Walk there; for travel and places the data has no target for | `map`, `r`, `era` / `live` only |
 | `talk <npc>` | Speak to an NPC; with `quest Q.O` it is that quest objective ("Speak with …"), counted by the quest log | `gossip`, `quest`, `upto` |
 | `interact <object>` | Click a game object | `quest`, `upto` |
-| `use <item> ["Name"]` | Use an item | `quest`, `upto` |
+| `use <item> ["Name"]` | Use an item | `quest`, `upto`, `anywhere`, `lure` |
 | `sethome "<Location>"` / `sethome nearest` | Bind the hearthstone at an inn (`polestar find --kind inn`) | `npc` |
 | `hearth "<Location>"` | Use the hearthstone; done on landing there | no place modifiers |
 | `die "<Graveyard>" @x,y` | A deathskip: die and take the resurrection at that graveyard's Spirit Healer (the coordinates); done back alive there. The pack then needs Polestar 0.3.0 | `@x,y` required |
@@ -138,6 +138,7 @@ After the arguments, in any order.
 | `only <condition>, ...` | The goal is only for matching characters |
 | `nearest` | The closest vendor, trainer or drop place, picked in game |
 | `anywhere` | On `collect`: a bag count with no place; the arrow never leads to it (cloth a profession guide counts as you loot it while levelling) (Polestar 0.3.7) |
+| `lure` | On `use` (with `optional`): a fishing lure for the step's waters; the row shows only while the player is at one of them and the pole wears no lure, and comes back when the lure runs out (Polestar 0.4.4) |
 | `gather [<Profession> <rank>] [levels <min>-<max>]` | On `collect`: the item's gather way in a profession guide, beside an `auction` goal for the same item; Polestar applies one of the two per item: the player's pick on the step, else gathered when the character can. `gather Mining 1` names the profession it takes, `gather levels 15-30` the levels of the mobs it drops from (Polestar 0.4.0) |
 | `until <N>` | On `craft`: until the profession reaches N |
 | `grind <npc>` | On `level`: the mob the level is reached on; the arrow leads to its nearest spawn area, the step's goto only when the data has none (Polestar 0.3.7) |

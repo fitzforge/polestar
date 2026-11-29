@@ -112,10 +112,9 @@ function artisanSteps(ctx, { level = false } = {}) {
 		const name = itemName(ctx, f.item);
 		const zone = zoneName(ctx, f.zone);
 		const lure = f.full > artisan.minSkill ? BRIGHT_BAUBLES : null;
-		if (lure) {
-			step(`Buy 2 ${itemName(ctx, lure)}`, `Fish get away in ${zone} below ${f.full}.`, [`buy ${lure} x2 nearest`]);
-			step(`Put a ${itemName(ctx, lure).replace(/s$/, '')} on the pole`, `+${LURE_BONUS[lure]} Fishing for ten minutes.`, [`use ${lure} anywhere`]);
-		}
+		// The lure is bought here; it goes on the pole at the water (the fish step's row, shown only there while the
+		// pole wears none: a lure lasts ten minutes).
+		if (lure) step(`Buy 2 ${itemName(ctx, lure)}`, `Fish get away in ${zone} below ${f.full}.`, [`buy ${lure} x2 nearest`]);
 		const waters = FW.pickAll(ctx, { maps: [f.zone], object: f.object, minFull: 0, maxFull: 300, perZone: 3 });
 		if (!waters.length) throw new Error(`Fishing: no safe water for ${name} in ${zone}`);
 		const records = waters.map(({ w, factions }) => FW.waterRecord(ctx, w, factions, { skill: w.full - (lure ? LURE_BONUS[lure] : 0), per: 'yield', value: FW.CATCHES_A_LAP * PAGLE_SHARE, items: [f.item], nodes: null }));
@@ -123,7 +122,7 @@ function artisanSteps(ctx, { level = false } = {}) {
 		// `gather Fishing <rank>`: a catch of Fishing's in the bags (the engine picks its waters by the Fishing skill);
 		// the quest takes it from the bags at the hand-in.
 		const rank = Math.max(1, Math.min(...records.map((r) => r.skill)));
-		step(`Fish a ${name} · ${zone}`, 'It bites only here, about one catch in five.', [`collect ${f.item} x1 gather Fishing ${rank}`, ...lines]);
+		step(`Fish a ${name} · ${zone}`, 'It bites only here, about one catch in five.', [`collect ${f.item} x1 gather Fishing ${rank}`, ...lines, ...(lure ? [`use ${lure} optional lure`] : [])]);
 	}
 	step(`Hand in ${pagle.title} · ${PAGLE_ISLAND}`, null, ['zone Dustwallow Marsh', `turnin ${PAGLE}`]);
 	step('Train Artisan Fishing', 'Nat Pagle teaches it after his quest.', [...(artisan.minLevel > 1 ? [`level ${artisan.minLevel}`] : []), 'train Fishing Artisan']);

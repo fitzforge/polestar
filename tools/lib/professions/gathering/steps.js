@@ -179,14 +179,19 @@ function renderRoute(ctx, prof, route) {
 	};
 	// Fishing: each skill step's waters (fish-waters.js: subzones and shores by the stands players fished from and the
 	// zone's pools, the least character level safe at each), every one of the side's zones whose water loses no fish
-	// at the step's skill counting the lure the section puts on the pole (`poleLure`, a `use` of a lure).
+	// at the step's skill counting the lure the section puts on the pole (`poleLure`, a `use` of a lure: `lureItem`).
+	// The lure is no step of its own: each fishing step after it carries it as a row (`use <lure> optional lure`)
+	// the window shows only at the step's waters while the pole wears none (a lure lasts ten minutes: put on in town,
+	// it ran out on the way, Fitz's try12).
 	const F = P === 'Fishing' ? require('./fishing') : null;
 	const FW = P === 'Fishing' ? require('./fish-waters') : null;
 	let poleLure = 0;
+	let lureItem = null;
 
 	for (const sec of route.sections) {
 		closeVisit();
 		poleLure = 0;
+		lureItem = null;
 		out.push('', `section ${P} ${sec.from}-${sec.to}`);
 		for (const e of sec.steps) {
 			if (e.train) {
@@ -272,7 +277,7 @@ function renderRoute(ctx, prof, route) {
 					for (const { w } of waters) if (w.full - poleLure >= e.gather) errs.push(`Fishing ${skill}-${e.gather}: ${w.name} (${zoneName(ctx, w.map)}) opens only at ${w.full - poleLure}`);
 					const gain = Math.round(FW.CATCHES_A_LAP * FW.perCatch(skill, e.gather) * 10) / 10;
 					const lines = waters.map(({ w, factions, races }) => FW.waterLine(ctx, FW.waterRecord(ctx, w, factions, { skill: w.full - poleLure, value: gain, races })));
-					step('gather', `Fish lakes and coasts until ${e.gather}`, e.tip, [...(e.how ? [`  note ${e.how}`] : []), ...lines, `  skill ${pq} ${e.gather}`]);
+					step('gather', `Fish lakes and coasts until ${e.gather}`, e.tip, [...(e.how ? [`  note ${e.how}`] : []), ...lines, ...(lureItem ? [`  use ${lureItem} optional lure`] : []), `  skill ${pq} ${e.gather}`]);
 					skill = e.gather;
 				} else if (e.gather) {
 					const b = bandAt(e.gather, skill);
@@ -305,9 +310,11 @@ function renderRoute(ctx, prof, route) {
 				} else if (e.equip) {
 					step('equip', `Equip the ${itemName(e.equip)}`, e.tip, [`  equip ${e.equip}`]);
 				} else if (e.use) {
-					// A lure on the pole counts in the section's waters' skill.
-					if (F && F.LURE_BONUS[e.use]) poleLure = F.LURE_BONUS[e.use];
-					step('use', e.title || `Use ${/^[aeiou]/i.test(itemName(e.use)) ? 'an' : 'a'} ${itemName(e.use)}`, e.tip, [`  use ${e.use} anywhere`]);
+					// A lure counts in the section's waters' skill and goes on the pole at the water (the fishing steps' row).
+					if (F && F.LURE_BONUS[e.use]) {
+						poleLure = F.LURE_BONUS[e.use];
+						lureItem = e.use;
+					} else step('use', e.title || `Use ${/^[aeiou]/i.test(itemName(e.use)) ? 'an' : 'a'} ${itemName(e.use)}`, e.tip, [`  use ${e.use} anywhere`]);
 				} else if (e.level) {
 					reach(e.level, e.tip);
 				} else if (e.spell) {

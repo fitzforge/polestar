@@ -20,26 +20,24 @@ const DIR = path.join(__dirname, '..', 'guides', 'forever', 'professions');
 const skip = needs('npcs.json', 'items.json', 'zones.json', 'map-frames.json', 'objects.json');
 const LURES = { 6529: 25, 6530: 50, 6532: 75, 6533: 100 };
 
-// A guide's steps: { title, section, only, lure (the bonus of the lure the section has put on the pole by then),
-// target (skill Fishing N), collect: { item, count, skill }, waters: [{ zone, name, near, lvl, skill, only, live,
-// items, nodes, poly }] }.
+// A guide's steps: { title, section, only, lure (the bonus of the step's lure row, `use <lure> optional lure`: the
+// lure goes on the pole at the step's waters), target (skill Fishing N), collect: { item, count, skill }, waters:
+// [{ zone, name, near, lvl, skill, only, live, items, nodes, poly }] }.
 function stepsOf(file) {
 	const out = [];
-	let lure = 0;
 	let s = null;
 	for (const l of fs.readFileSync(path.join(DIR, file), 'utf8').split('\n')) {
-		if (/^section /.test(l)) lure = 0;
 		const m = /^step (.*)$/.exec(l);
 		if (m) {
-			s = { title: m[1], only: null, lure, target: null, collect: null, waters: [] };
+			s = { title: m[1], only: null, lure: 0, target: null, collect: null, waters: [] };
 			out.push(s);
 			continue;
 		}
 		if (!s) continue;
 		const only = /^ {2}only (.+)$/.exec(l);
 		if (only) s.only = only[1];
-		const use = /^ {2}use (\d+) anywhere/.exec(l);
-		if (use && LURES[use[1]]) lure = LURES[use[1]];
+		const use = /^ {2}use (\d+) optional lure\b/.exec(l);
+		if (use && LURES[use[1]]) s.lure = LURES[use[1]];
 		const sk = /^ {2}skill Fishing (\d+)/.exec(l);
 		if (sk) s.target = Number(sk[1]);
 		const c = /^ {2}collect (\d+) x(\d+)(?: quest \d+)?(?: gather Fishing (\d+))?/.exec(l);

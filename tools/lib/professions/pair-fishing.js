@@ -75,10 +75,11 @@ function bandEntry(ctx, band, entries, who, shadowed) {
 	const items = new Map();
 	for (const i of rated) for (const [item, n] of perLoop[i]) items.set(item, (items.get(item) || 0) + n / loops[i].casts / rated.length);
 	const name = (id) => (ctx.data.item(id) || {}).name || `item ${id}`;
-	// The band's lures, right before its first fishing step (pairs.js `lead`): per lure the groups take (the waters
-	// of some lose fish below `full`), buy them and put one on the pole, whose bonus the waters' `skill` counts. A
-	// variant's band (`who`) writes them for its own group (pairs.js adds the variant's `only`); the shared one
-	// names the groups when only some take a lure.
+	// The band's lures (pairs.js `lead`): per lure the groups take (the waters of some lose fish below `full`), bought
+	// once right before the band's first fishing step, and a row on each of its fishing steps (`use <lure> optional
+	// lure`: the window shows it only at the step's waters while the pole wears none; a lure lasts ten minutes),
+	// whose bonus the waters' `skill` counts. A variant's band (`who`) writes them for its own group (pairs.js adds
+	// the variant's `only`); the shared one names the groups when only some take a lure.
 	const sets = new Map();
 	for (const e of entries) {
 		if (!e.shop.lure) continue;
@@ -92,10 +93,8 @@ function bandEntry(ctx, band, entries, who, shadowed) {
 		const lure = name(shop.lure[0]);
 		return {
 			groups: es.map((e) => e.group.key),
-			steps: [
-				[`Buy ${D.crafts(shop.lures, lure)}`, [...only, ...FR.lureLines(ctx, band, shop, es.some((e) => e.loops.length > 1), true)]],
-				[`Put ${/s$/.test(lure) ? lure : `a ${lure}`} on the pole`, [...only, `when !skill Fishing ${shop.full}`, `tip +${shop.lure[1]} Fishing for ten minutes, so no fish get away.`, `use ${shop.lure[0]} anywhere`]],
-			],
+			steps: [[`Buy ${D.crafts(shop.lures, lure)}`, [...only, ...FR.lureLines(ctx, band, shop, es.some((e) => e.loops.length > 1), true)]]],
+			row: `use ${shop.lure[0]} optional lure${only.length ? ` ${only[0]}` : ''}`,
 		};
 	});
 	return {

@@ -81,7 +81,8 @@ const MODS = {
 	talk: [...COMMON, ...COORDS, 'gossip', 'quest', 'upto'],
 	interact: [...COMMON, ...COORDS, 'quest', 'upto'],
 	// `use <item> anywhere`: used where the player stands (a crate to fill, a lure, a campfire kit): no place.
-	use: [...COMMON, ...COORDS, 'quest', 'upto', 'anywhere'],
+	// `lure`: a fishing lure for the step's waters, shown only at one of them while the pole wears none.
+	use: [...COMMON, ...COORDS, 'quest', 'upto', 'anywhere', 'lure'],
 	sethome: [...COMMON, ...COORDS, 'npc'],
 	hearth: [...COMMON],
 	// `die "<Graveyard>" @x,y`: die and take the Spirit Healer's resurrection there (a deathskip).
@@ -121,7 +122,7 @@ const MODS = {
 };
 const VERBS = Object.keys(MODS);
 const MOD_LABEL = { at: '@x,y', count: 'xN', text: '"text"', until: 'until <N>', upto: 'upto <N>', criteria: 'criteria <n>', frame: 'era`/`live', xp: 'xp <N>', money: 'money <amount>', group: 'group [N]', grind: 'grind <npcId>' };
-const MOD_WORDS = ['map', 'npc', 'object', 'item', 'quest', 'r', 'lvl', 'optional', 'only', 'until', 'criteria', 'era', 'live', 'nearest', 'anywhere', 'gather', 'reward', 'choose', 'xp', 'money', 'group', 'direct', 'gossip', 'grind', 'either', 'off', 'upto'];
+const MOD_WORDS = ['map', 'npc', 'object', 'item', 'quest', 'r', 'lvl', 'optional', 'only', 'until', 'criteria', 'era', 'live', 'nearest', 'anywhere', 'gather', 'reward', 'choose', 'xp', 'money', 'group', 'direct', 'gossip', 'grind', 'either', 'off', 'upto', 'lure'];
 // A party or raid: 2 to 40 players.
 const GROUP_MIN = 2;
 const GROUP_MAX = 40;
@@ -1345,6 +1346,11 @@ function parseGoal(verb, line, lex, ln, err, warn) {
 			case 'direct':
 				if (!use('direct')) return null;
 				goal.direct = true;
+				i++;
+				continue;
+			case 'lure':
+				if (!use('lure')) return null;
+				goal.lure = true;
 				i++;
 				continue;
 			case 'upto': {
