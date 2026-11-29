@@ -3498,16 +3498,27 @@ local function pickFor(goal)
 			end
 			list = kept
 		end
-		-- One area of a name: the largest one safe for the character (the builder cuts a subzone again at a
-		-- higher level when more of it opens there).
-		local best = {}
-		for _, c in ipairs(list) do
-			local k = c.map .. "|" .. tostring(c.area) .. "|" .. tostring(c.near)
-			if not best[k] or (tonumber(c.count) or 0) > (tonumber(best[k].count) or 0) then best[k] = c end
+		-- One area of a place: of the areas of a name whose outlines hold each other's middle (the builder cuts a
+		-- subzone again at a higher level when more of it opens there), the largest one safe for the character. Two
+		-- places of one name apart both stay (Main, try12.1: a grown patch takes the name of the subzone most of its
+		-- nodes are in, so the Valley of Trials' camp area and an area north of it can share one).
+		local function samePlace(a, b)
+			if a.map ~= b.map or a.area ~= b.area or a.near ~= b.near then return false end
+			local wa, wb = Own.areaWorld(a), Own.areaWorld(b)
+			if not (wa and wb) then return true end
+			return select(4, Own.areaDistance(wa, wb.mx, wb.my)) or select(4, Own.areaDistance(wb, wa.mx, wa.my)) or false
 		end
 		local kept = {}
 		for _, c in ipairs(list) do
-			if best[c.map .. "|" .. tostring(c.area) .. "|" .. tostring(c.near)] == c then kept[#kept + 1] = c end
+			local placed = false
+			for k, o in ipairs(kept) do
+				if samePlace(c, o) then
+					if (tonumber(c.count) or 0) > (tonumber(o.count) or 0) then kept[k] = c end
+					placed = true
+					break
+				end
+			end
+			if not placed then kept[#kept + 1] = c end
 		end
 		list = kept
 	end
@@ -4035,10 +4046,17 @@ function Own.setAreaPick(goal, c)
 	if not k then return end
 	local st = ns.CharState()
 	st.areaPicks = st.areaPicks or {}
-	st.areaPicks[k] = c and { map = c.map, area = c.area, near = c.near or nil } or nil
+	st.areaPicks[k] = c and { map = c.map, area = c.area, near = c.near or nil, x = c.x, y = c.y, f = c.f } or nil
 end
+-- Whether area c is the one a pick record names: its map, name and `near`, and (two places of one name: pickFor
+-- keeps both) the picked area's middle inside c's outline; a pick saved without its middle goes by the name.
 function Own.sameArea(c, rec)
-	return rec ~= nil and c.map == rec.map and c.area == rec.area and (c.near or nil) == (rec.near or nil)
+	if not (rec ~= nil and c.map == rec.map and c.area == rec.area and (c.near or nil) == (rec.near or nil)) then return false end
+	if not rec.x or (c.x == rec.x and c.y == rec.y) then return true end
+	local w = Own.areaWorld(c)
+	local pc, px, py = Compat().MapToWorld(rec.map, rec.x, rec.y, rec.f)
+	if not (w and pc == w.c) then return true end
+	return select(4, Own.areaDistance(w, px, py)) or false
 end
 
 -- The area pickFor keeps first among the usable `list`: the player's pick while it is still usable (safe for
