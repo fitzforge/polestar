@@ -137,6 +137,27 @@ test('every train step names the profession and rank it trains', () => {
 	assert.match(annora.rest, / -- .*group/, 'her heads-up rides on the goal line, shown whole');
 });
 
+// A rank with a level gate (Forever's data: Journeyman 10, Expert 20, Artisan 35 for the crafts) is trained in a step
+// that carries the gate as a goal: the window says "Reach level 35" and the step holds, so a level-34 player is never
+// sent to a trainer who refuses (Blacksmithing's Artisan step had only a tip). Ranks from a book keep the route's level.
+test('every train step of a rank with a level gate carries it as a goal', { skip }, () => {
+	const profs = Object.values(loadData().professions).filter(Boolean);
+	let gated = 0;
+	for (const name of ROUTED.filter(exists)) {
+		for (const s of stepsOf(read(name))) {
+			for (const g of s.goals.filter((x) => x.verb === 'train')) {
+				const m = /^(.+?) (Journeyman|Expert|Artisan)\b/.exec(g.rest);
+				const rank = m && ((profs.find((p) => p.name === m[1]) || {}).ranks || []).find((r) => r.name === m[2]);
+				if (!rank || rank.book || !(rank.minLevel > 1)) continue;
+				gated++;
+				const lv = s.goals.find((x) => x.verb === 'level');
+				assert.ok(lv && Number(lv.rest) >= rank.minLevel, `${name}:${s.line} ${s.title}: its rank needs level ${rank.minLevel}`);
+			}
+		}
+	}
+	assert.ok(gated >= 20, `${gated} gated train steps checked`);
+});
+
 test('every step says what, where, how many and when it is done, on its own', () => {
 	// Goals that lead somewhere (the arrow): a smart target, a place, a loop or farm, a trainer list.
 	const placed = (g) => /^(train|buy|auction|turnin|accept|complete|vendor)$/.test(g.verb) || (g.verb === 'learn') || (g.verb === 'goto') || (g.verb === 'collect' && /\b(gather|nearest|@)/.test(g.rest)) || (g.verb === 'skill');
@@ -156,8 +177,9 @@ test('every step says what, where, how many and when it is done, on its own', ()
 			assert.ok(goals.every((g) => counted(g, s)), `${at}: a material or craft without a count`);
 			// One action: the goals of a step are one verb (a get's ways are its choice rows: collect and auction).
 			// An `either` task or kit beside the action is its other way out ("No green items left to break", a
-			// Basic Campfire Kit beside the cooking fires), not a second action.
-			const main = goals.filter((g) => !(/^(task|use)$/.test(g.verb) && /\beither\b/.test(g.rest)));
+			// Basic Campfire Kit beside the cooking fires), and a rank's level gate beside its train goal is the train's
+			// own condition: neither is a second action.
+			const main = goals.filter((g) => !(/^(task|use)$/.test(g.verb) && /\beither\b/.test(g.rest)) && !(g.verb === 'level' && goals.some((x) => x.verb === 'train')));
 			const verbs = new Set((main.length ? main : goals).map((g) => (g.verb === 'auction' || g.verb === 'collect' || g.verb === 'task' ? 'get' : g.verb === 'buy' && goals.some((x) => x.verb === 'collect') ? 'get' : g.verb)));
 			assert.ok(verbs.size === 1, `${at}: more than one action (${[...verbs].join(', ')})`);
 		}

@@ -656,6 +656,13 @@ function routeGuide(name, data, opts = {}) {
 		out.push('', `section ${pq} ${from}-${to}`);
 		blocks.push({ kind: 'section', from, to, lines: [`section ${pq} ${from}-${to}`] });
 	};
+	// The character level a rank asks: the data's (Journeyman 10, Expert 20, Artisan 35 for the crafts) or the route's
+	// where higher; a rank from a book keeps the route's (`level`: the data's is Classic's).
+	const rankLevel = (sec) => {
+		if (sec.by && sec.by.book) return sec.level || 1;
+		const r = (prof.ranks || []).find((x) => x.name === sec.rank) || {};
+		return Math.max(sec.level || 1, r.minLevel || 1);
+	};
 	const trainStep = (sec, first = null) => {
 		const ahead = () => first && learnAhead(sec, first, first.make ? skill : first.from, true);
 		if (sec.rank === 'Apprentice') {
@@ -681,7 +688,7 @@ function routeGuide(name, data, opts = {}) {
 			}
 			const needs = sec.level > level ? `Needs level ${sec.level} to read.` : null;
 			sellerSteps('buy', sec.by.book, sec.by.vendors, { tip: needs });
-			step('train', `Read ${itemName(sec.by.book)}`, { tip: `It teaches ${sec.rank} ${P} from your bags.`, lines: [`  train ${P} ${sec.rank}`] });
+			step('train', `Read ${itemName(sec.by.book)}`, { tip: `It teaches ${sec.rank} ${P} from your bags.`, lines: [...(rankLevel(sec) > 1 ? [`  level ${rankLevel(sec)}`] : []), `  train ${P} ${sec.rank}`] });
 			const seller = new Set(SIDES.flatMap((s) => sec.by.vendors[s] || []));
 			for (const b of list) {
 				const x = recipes.get(b.recipe || b.make);
@@ -744,21 +751,22 @@ function routeGuide(name, data, opts = {}) {
 			const inst = (data.instances || {})[(npc.instances || [])[0]] || {};
 			const where = typeof sec.dungeon === 'string' ? sec.dungeon : inst.name;
 			if (!where) throw new Error(`${P}: ${sec.rank}: name the dungeon ${npc.name} stands in (\`dungeon: "<name>"\`)`);
-			const needs = sec.level > level ? `Needs level ${sec.level}. ` : '';
+			// The rank's level gate as a goal of the train step itself (rankLevel): the step holds until it.
+			const gate = rankLevel(sec) > 1 ? [`  level ${rankLevel(sec)}`] : [];
 			if (sec.outside) {
 				for (const s of SIDES) {
 					const ids = sec.outside[s] || [];
 					// The rank's goal at that trainer (done once the rank is trained), as every other train step, so its row
 					// says what is trained ("Artisan Enchanting"), not only whom to see.
-					step('train', `Train ${sec.rank} ${P} · ${orList(ids.map(npcName))}`, { only: s, tip: `${needs}${npc.name} in ${where} teaches it too.`, lines: [`  train ${P} ${sec.rank} npc ${ids[0]}`] });
+					step('train', `Train ${sec.rank} ${P} · ${orList(ids.map(npcName))}`, { only: s, tip: `${npc.name} in ${where} teaches it too.`, lines: [...gate, `  train ${P} ${sec.rank} npc ${ids[0]}`] });
 				}
 			} else {
 				const door = (inst.entrances || []).slice().sort((a, b) => b.n - a.n)[0];
 				if (!door) throw new Error(`${P}: ${sec.rank}: no entrance of ${where} in instances.json`);
-				step('goto', `Go to ${where}`, { tip: `${needs}Only ${npc.name} trains ${sec.rank}, inside.`, lines: [`  goto ${door.x},${door.y} "${where}" map ${door.map}`] });
+				step('goto', `Go to ${where}`, { tip: rankLevel(sec) > level ? `Needs level ${rankLevel(sec)}. Only ${npc.name} trains ${sec.rank}.` : `Only ${npc.name} trains ${sec.rank}, inside.`, lines: [`  goto ${door.x},${door.y} "${where}" map ${door.map}`] });
 				// The heads-up rides on the goal line (` -- `), shown whole under the row; a step's tip folds to one line.
 				const heads = tipOf(sec.dungeonTip || `${where} is a dungeon: grouping up is advised.`);
-				step('train', `Train ${sec.rank} ${P} · ${npc.name}`, { lines: [`  train ${P} ${sec.rank} npc ${inside[0]} -- ${heads}`] });
+				step('train', `Train ${sec.rank} ${P} · ${npc.name}`, { lines: [...gate, `  train ${P} ${sec.rank} npc ${inside[0]} -- ${heads}`] });
 				ahead();
 			}
 		} else {
@@ -769,10 +777,12 @@ function routeGuide(name, data, opts = {}) {
 			const pins = SIDES.map((s) => sec.teachers[s] || []);
 			const pinned = pins.every((ids, i) => ids.length === 1 && ((rank.trainers || {})[SIDES[i]] || []).includes(ids[0]));
 			const lines = !pinned ? [`  train ${P} ${sec.rank}`] : pins[0][0] === pins[1][0] ? [`  train ${P} ${sec.rank} ${npcPin(pins[0][0])}`] : SIDES.map((s, i) => `  train ${P} ${sec.rank} ${npcPin(pins[i][0])} only ${s}`);
-			step('train', `Train ${sec.rank} ${P}`, { tip: sec.level > level ? `Needs level ${sec.level}.` : null, lines });
+			// The rank's level gate as a goal of the step (the window says "Reach level 35" and the step holds until
+			// then), never only a tip: a player under it is not sent to a trainer who refuses.
+			step('train', `Train ${sec.rank} ${P}`, { lines: [...(rankLevel(sec) > 1 ? [`  level ${rankLevel(sec)}`] : []), ...lines] });
 			ahead();
 		}
-		level = Math.max(level, sec.level);
+		level = Math.max(level, rankLevel(sec));
 		trained.add(sec.rank);
 	};
 	const trained = new Set();

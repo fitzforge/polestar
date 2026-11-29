@@ -276,7 +276,7 @@ step Smelt 28 Copper Bars
   craft 2657 x28
 
 step Train Journeyman Engineering
-  tip Needs level 10.
+  level 10
   train Engineering Journeyman
 
 step Learn Rough Copper Bomb
@@ -728,7 +728,7 @@ step Smelt 15 Bronze Bars
   craft 2659 x15
 
 step Train Expert Engineering
-  tip Needs level 20.
+  level 20
   train Engineering Expert npc 5174 only Alliance
   train Engineering Expert npc 11017 only Horde
 
@@ -1171,7 +1171,7 @@ step Get 21 Mageweave Cloth
   auction 4338 x21
 
 step Train Artisan Engineering
-  tip Needs level 35.
+  level 35
   train Engineering Artisan npc 8736
 
 step Learn Unstable Trigger
