@@ -549,6 +549,8 @@ local function checkGoal(goal)
 	if goal.t == "rep" and (goal.standing < 1 or goal.standing > 8) then return "standing outside 1-8" end
 	-- `either` (format 11): one of its step's set.
 	if goal.either ~= nil and goal.either ~= true then return "bad either" end
+	-- `lure` (format 11): an optional `use` of a fishing lure for its step's waters (Engine Own.lureShown).
+	if goal.lure ~= nil and not (goal.lure == true and goal.t == "use") then return "bad lure" end
 	-- Points inside a `rep` goal's standing, and a `buff` or `equip` goal's `off` (format 11).
 	if goal.points ~= nil and not (goal.t == "rep" and isNum(goal.points) and goal.points >= 1) then return "bad points" end
 	if goal.off ~= nil and not ((goal.t == "buff" or goal.t == "equip") and goal.off == true) then return "bad off" end

@@ -4016,8 +4016,33 @@ function Own.areaTick(goal, pc, px, py)
 		local e = Own.areaEntries[goal]
 		if e and (e.pc ~= pc or (px - e.px) ^ 2 + (py - e.py) ^ 2 >= Own.AREA_ENTRY_MOVE ^ 2) then again = true end
 	end
+	-- A lure row of the step (Own.lureShown) shows while the pole wears none: the lure going on or running out
+	-- changes the step's rows (one look a tick, with the rest of the area's poll).
+	local lured = inside and Compat().MainHandEnchanted() == true or false
+	if Own.areaLured[goal] ~= lured then
+		Own.areaLured[goal] = lured
+		changed = true
+	end
 	if changed then ns.Fire("AREA_CHANGED") end
 	return again or changed
+end
+
+Own.areaLured = setmetatable({}, { __mode = "k" }) -- goal -> whether the pole wore a lure at the last area tick inside
+
+-- Whether step s's lure row (`use <lure> optional lure`) shows: while the player is at one of the step's waters (an
+-- area goal's arrival, Own.areaIn, as AreaRoam reads it) and the main hand wears no temporary enchant (a lure on the
+-- pole lasts ten minutes: put on before the trip it would run out on the way).
+function Own.lureShown(s)
+	local step = guide and guide.steps[s]
+	if not step then return false end
+	local at = false
+	for _, goal in ipairs(step.goals) do
+		if Own.areaIn[goal] then
+			at = true
+			break
+		end
+	end
+	return at and Compat().MainHandEnchanted() ~= true
 end
 
 -- Whether goal's spots are exact points: every one's radius 0 (a packed
@@ -6626,6 +6651,8 @@ end
 
 local function goalStatus(s, g, goal, stepIsCurrent)
 	if not goalApplies(goal) then return "na" end
+	-- A lure row away from the step's waters, or with a lure on the pole: none of the step's rows (it holds nothing).
+	if goal.lure and not Own.lureShown(s) then return "na" end
 	local done, cur, max, label, kind = goalDone(s, g, goal)
 	if done then return "done", cur, max, label, kind end
 	if unavailableFor(goal) or Own.goalSkipped(s, g) or Own.lostGoal(goal) then return "skipped", cur, max, label, kind end

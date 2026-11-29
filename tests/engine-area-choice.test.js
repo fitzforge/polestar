@@ -349,3 +349,37 @@ emit(r)`);
 	assert.equal(out.reload.names[0], 'Skywatcher Plateau', 'a reload of the guide keeps it');
 	assert.equal(out.saved, 'Skywatcher Plateau');
 });
+
+// Fitz's try12 feedback: "Put Nightcrawlers on the pole" before the trip wasted the lure (ten minutes). A fishing
+// step's lure row (`use <lure> optional lure`) shows only at one of the step's waters (the area's arrival) while the
+// main hand wears no temporary enchant (GetWeaponEnchantInfo), hides once the lure is on, comes back when it runs
+// out, and never holds the step.
+test('a lure row shows only at the step\'s water while the pole wears no lure: travelling no, arrived yes, lured no, run out yes', () => {
+	const out = engine([RED_CLOUD], { level: 3, at: [1412, 45, 60] }, `
+Polestar.Compat.GetSkillRank = function(line) if line == 356 then return 90, 150 end end
+local lure = false
+GetWeaponEnchantInfo = function() return lure, lure and 600000 or nil, lure and 0 or nil end
+Polestar.RegisterGuide({ id = "test/fish", pack = "test", title = "Fishing 75-150", category = "Professions", minLevel = 1, maxLevel = 60,
+	sections = { { skill = "Fishing", skillLine = 356, from = 75, to = 150 } }, steps = {
+	{ title = "Fish lakes and coasts until 150", section = 1, goals = {
+		{ t = "skill", skill = "Fishing", skillLine = 356, level = 150, candidates = { ${RED_CLOUD} } },
+		{ t = "use", item = 6530, itemName = "Nightcrawlers", optional = true, lure = true },
+	} },
+	{ goals = { { t = "level", level = 60 } } },
+} })
+E.SetGuide("test/fish"); stub.advance(0.6)
+local function row() return E.GetStepView(1).goals[2].status end
+local r = {}
+stub.advance(0.6); r.away = row()
+w.moveTo(1412, 45, 84); stub.advance(0.6); stub.advance(0.6); r.at = row(); r.state = N.Sample()
+lure = true; stub.advance(0.6); r.lured = row()
+lure = false; stub.advance(0.6); r.expired = row()
+r.step = E.GetStepIndex()
+emit(r)`);
+	assert.equal(out.away, 'na', 'on the way: no lure row');
+	assert.equal(out.state, 'arrived');
+	assert.equal(out.at, 'active', 'at the water with no lure on the pole: the row');
+	assert.equal(out.lured, 'na', 'the lure on: no row');
+	assert.equal(out.expired, 'active', 'the lure run out: the row again');
+	assert.equal(out.step, 1, 'the row never moves the step on');
+});
