@@ -90,9 +90,9 @@ return {
 	["Gather {object:1623}, {item:3356} and {item:3357} and mine Iron until 175"] = "",
 	["The areas get busier as both skills rise."] = "",
 
-	-- Step 17: Gather Liferoot, Fadeleaf and Goldthorn and mine Mithril until 185
+	-- Step 17: Gather Liferoot, Fadeleaf and Goldthorn and mine Iron and Mithril until 185
 	-- {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn
-	["Gather {item:3357}, {item:3818} and {item:3821} and mine Mithril until 185"] = "",
+	["Gather {item:3357}, {item:3818} and {item:3821} and mine Iron and Mithril until 185"] = "",
 	["Mithril opens at 175."] = "",
 
 	-- Step 18: Gather Liferoot, Goldthorn and Khadgar's Whisker and mine Iron and Mithril until 200
@@ -119,15 +119,15 @@ return {
 	-- {item:3821} Goldthorn
 	["Gather {item:3821} and Khadgar's Whisker and mine Iron and Mithril until 230"] = "",
 
-	-- Step 23: Gather Sungrass and mine Mithril and Truesilver until 245
-	-- {item:8838} Sungrass
-	["Gather {item:8838} and mine Mithril and Truesilver until 245"] = "",
+	-- Step 23: Gather Firebloom, Purple Lotus and Sungrass and mine Mithril and Truesilver until 245
+	-- {item:4625} Firebloom · {item:8831} Purple Lotus · {item:8838} Sungrass
+	["Gather {item:4625}, {item:8831} and {item:8838} and mine Mithril and Truesilver until 245"] = "",
 	-- {item:8838} Sungrass
 	["{item:8838} opens at 230."] = "",
 
-	-- Step 24: Gather Purple Lotus and Sungrass and mine Mithril and Small Thorium until 260
-	-- {item:8831} Purple Lotus · {item:8838} Sungrass
-	["Gather {item:8831} and {item:8838} and mine Mithril and Small Thorium until 260"] = "",
+	-- Step 24: Gather Firebloom, Sungrass and Blindweed and mine Mithril and Small Thorium until 260
+	-- {item:4625} Firebloom · {item:8838} Sungrass · {item:8839} Blindweed
+	["Gather {item:4625}, {item:8838} and {item:8839} and mine Mithril and Small Thorium until 260"] = "",
 	["Small Thorium opens at 245."] = "",
 
 	-- Step 25: Gather Sungrass and Golden Sansam and mine Mithril and Small Thorium until 275
@@ -139,7 +139,7 @@ return {
 	["Gather {item:8846}, {item:13464} and {item:13463} and mine Small Thorium and Rich Thorium until 285"] = "",
 	["Rich Thorium opens at 275."] = "",
 
-	-- Step 27: Gather Dreamfoil, Mountain Silversage and Plaguebloom and mine Small Thorium and Rich Thorium until 300
-	-- {item:13463} Dreamfoil · {item:13465} Mountain Silversage · {item:13466} Plaguebloom
-	["Gather {item:13463}, {item:13465} and {item:13466} and mine Small Thorium and Rich Thorium until 300"] = "",
+	-- Step 27: Gather Golden Sansam, Mountain Silversage and Plaguebloom and mine Rich Thorium until 300
+	-- {item:13464} Golden Sansam · {item:13465} Mountain Silversage · {item:13466} Plaguebloom
+	["Gather {item:13464}, {item:13465} and {item:13466} and mine Rich Thorium until 300"] = "",
 }

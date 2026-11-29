@@ -110,7 +110,7 @@ return {
 	-- {item:2318} Light Leather
 	["Skin beasts for 90 {item:2318}"] = "",
 	-- {skill:393} Skinning
-	["For the crafts to 80. {skill:393} 100 to 105 on the way."] = "",
+	["For the crafts to 80. {skill:393} 100 to 104 on the way."] = "",
 
 	-- Step 23: Train Journeyman Leatherworking
 	-- {skill:165} Leatherworking

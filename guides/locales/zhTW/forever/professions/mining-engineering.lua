@@ -335,9 +335,9 @@ return {
 	-- {quest:3526} Goblin Engineering
 	["{quest:3526} at 200 asks for 5 of these."] = "",
 
-	-- Step 91: Mine Tin, Silver and Iron until Mining 175
+	-- Step 91: Mine Tin and Iron until Mining 175
 	-- {skill:186} Mining
-	["Mine Tin, Silver and Iron until {skill:186} 175"] = "",
+	["Mine Tin and Iron until {skill:186} 175"] = "",
 	-- {skill:186} Mining
 	["The next crafts need {skill:186} 175."] = "",
 
@@ -800,16 +800,15 @@ return {
 	-- {skill:202} Engineering
 	["They take {skill:202} to about 215."] = "",
 
-	-- Step 225: Mine Gold, Mithril and Truesilver until Mining 245
+	-- Step 225: Mine Gold and Mithril until Mining 245
 	-- {skill:186} Mining
-	["Mine Gold, Mithril and Truesilver until {skill:186} 245"] = "",
+	["Mine Gold and Mithril until {skill:186} 245"] = "",
 
 	-- Step 226: Mine 120 Mithril Ore
 	-- {item:3858} Mithril Ore
 	["Mine 120 {item:3858}"] = "",
-	-- {skill:186} Mining
 	-- plural, as words: Mithril Casings = {item:10561} Mithril Casing
-	["For 40 Mithril Casings. {skill:186} 245 to 274 on the way."] = "",
+	["For 40 Mithril Casings."] = "",
 
 	-- Step 229: Smelt 120 Mithril Bars · Professions tab (K by default)
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar

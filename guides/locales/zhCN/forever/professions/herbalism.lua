@@ -36,9 +36,9 @@ return {
 	-- {item:2447} Peacebloom · {item:765} Silverleaf · {item:2449} Earthroot · {item:785} Mageroyal
 	["Gather {item:2447}, {item:765}, {item:2449} and {item:785} until 70"] = "",
 
-	-- Step 7: Gather Peacebloom, Silverleaf, Earthroot and Mageroyal until 100
-	-- {item:2447} Peacebloom · {item:765} Silverleaf · {item:2449} Earthroot · {item:785} Mageroyal
-	["Gather {item:2447}, {item:765}, {item:2449} and {item:785} until 100"] = "",
+	-- Step 7: Gather Peacebloom, Silverleaf, Earthroot, Mageroyal and Briarthorn until 100
+	-- {item:2447} Peacebloom · {item:765} Silverleaf · {item:2449} Earthroot · {item:785} Mageroyal · {item:2450} Briarthorn
+	["Gather {item:2447}, {item:765}, {item:2449}, {item:785} and {item:2450} until 100"] = "",
 	["The areas get busier with herbs as the skill rises."] = "",
 
 	-- Step 8: Gather Silverleaf, Earthroot, Mageroyal, Briarthorn, Stranglekelp and Bruiseweed until 115
@@ -56,9 +56,9 @@ return {
 	["Train Expert {skill:182}"] = "",
 	["Needs skill 125; no points past 150 without it."] = "",
 
-	-- Step 11: Gather Mageroyal, Briarthorn, Stranglekelp, Bruiseweed, Wild Steelbloom and Kingsblood until 150
-	-- {item:785} Mageroyal · {item:2450} Briarthorn · {item:3820} Stranglekelp · {item:2453} Bruiseweed · {item:3356} Kingsblood
-	["Gather {item:785}, {item:2450}, {item:3820}, {item:2453}, Wild Steelbloom and {item:3356} until 150"] = "",
+	-- Step 11: Gather Mageroyal, Briarthorn, Bruiseweed, Wild Steelbloom and Kingsblood until 150
+	-- {item:785} Mageroyal · {item:2450} Briarthorn · {item:2453} Bruiseweed · {item:3356} Kingsblood
+	["Gather {item:785}, {item:2450}, {item:2453}, Wild Steelbloom and {item:3356} until 150"] = "",
 
 	-- Step 12: Gather Briarthorn, Stranglekelp, Bruiseweed, Wild Steelbloom, Kingsblood and Liferoot until 160
 	-- {item:2450} Briarthorn · {item:3820} Stranglekelp · {item:2453} Bruiseweed · {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot
@@ -97,13 +97,13 @@ return {
 	["Gather {item:3357}, {item:3818}, {item:3821}, {object:2043}, {item:8831} and {item:8838} until 260"] = "",
 	["Many herbs here grow in caves."] = "",
 
-	-- Step 20: Gather Khadgar's Whisker, Purple Lotus, Sungrass, Gromsblood, Golden Sansam, Dreamfoil and Mountain Silversage until 285
-	-- {object:2043} Khadgar's Whisker · {item:8831} Purple Lotus · {item:8838} Sungrass · {item:8846} Gromsblood · {item:13464} Golden Sansam · {item:13463} Dreamfoil · {item:13465} Mountain Silversage
-	["Gather {object:2043}, {item:8831}, {item:8838}, {item:8846}, {item:13464}, {item:13463} and {item:13465} until 285"] = "",
+	-- Step 20: Gather Khadgar's Whisker, Purple Lotus, Sungrass, Blindweed, Gromsblood, Golden Sansam, Dreamfoil and Mountain Silversage until 285
+	-- {object:2043} Khadgar's Whisker · {item:8831} Purple Lotus · {item:8838} Sungrass · {item:8839} Blindweed · {item:8846} Gromsblood · {item:13464} Golden Sansam · {item:13463} Dreamfoil · {item:13465} Mountain Silversage
+	["Gather {object:2043}, {item:8831}, {item:8838}, {item:8839}, {item:8846}, {item:13464}, {item:13463} and {item:13465} until 285"] = "",
 
-	-- Step 21: Gather Purple Lotus, Sungrass, Gromsblood, Golden Sansam, Dreamfoil, Mountain Silversage and Plaguebloom until 300
-	-- {item:8831} Purple Lotus · {item:8838} Sungrass · {item:8846} Gromsblood · {item:13464} Golden Sansam · {item:13463} Dreamfoil · {item:13465} Mountain Silversage · {item:13466} Plaguebloom
-	["Gather {item:8831}, {item:8838}, {item:8846}, {item:13464}, {item:13463}, {item:13465} and {item:13466} until 300"] = "",
+	-- Step 21: Gather Purple Lotus, Sungrass, Golden Sansam, Dreamfoil, Mountain Silversage and Plaguebloom until 300
+	-- {item:8831} Purple Lotus · {item:8838} Sungrass · {item:13464} Golden Sansam · {item:13463} Dreamfoil · {item:13465} Mountain Silversage · {item:13466} Plaguebloom
+	["Gather {item:8831}, {item:8838}, {item:13464}, {item:13463}, {item:13465} and {item:13466} until 300"] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Any {skill:182} trainer of your faction teaches Apprentice {skill:182} (character level 5); the arrow picks the nearest."] = "本阵营任何{skill:182}训练师都能传授初级{skill:182}（角色等级5）；箭头会指向最近的一位。",
