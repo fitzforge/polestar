@@ -528,6 +528,1000 @@ step Craft 36 Nightscape Pants until 235
   tip About 36 crafts. No points past 225 until Artisan is trained.
   craft 10548 until 235
 
+step Choose your specialisation
+  when !knows 10656
+  when !knows 10658
+  when !knows 10660
+  spec 10656 npc 7866 only Alliance either -- Mail armour recipes, for hunters and shamans
+  spec 10656 npc 7867 only Horde either -- Mail armour recipes, for hunters and shamans
+  spec 10658 npc 7868 only Alliance either -- Fire and nature resistance, Stormshroud set
+  spec 10658 npc 7869 only Horde either -- Fire and nature resistance, Stormshroud set
+  spec 10660 npc 7852 only Alliance either -- Leather for druids and rogues, Wolfshead Helm
+  spec 10660 npc 7854 only Horde either -- Leather for druids and rogues, Wolfshead Helm
+  task "Not now" either
+  note "Its quest makes it final; only unlearning Leatherworking undoes it."
+
+step Reach level 40
+  when spec 10656
+  when !knows 10656
+  tip The quests ask for level 40.
+  level 40
+
+step Accept Dragonscale Leatherworking
+  when spec 10656
+  when !knows 10656
+  only Alliance
+  accept 5141
+
+step Accept Dragonscale Leatherworking
+  when spec 10656
+  when !knows 10656
+  only Horde
+  accept 5145
+
+step Get 1 Pattern: Tough Scorpid Breastplate
+  when spec 10656
+  when !knows 10656
+  collect 8395 x1 nearest gather levels 41-42
+  auction 8395 x1
+
+step Get 1 Pattern: Tough Scorpid Gloves
+  when spec 10656
+  when !knows 10656
+  collect 8398 x1 nearest gather levels 40-41
+  auction 8398 x1
+
+step Get 36 Thick Leather
+  when spec 10656
+  when !knows 10656
+  collect 4304 x36 gather Skinning 200
+  loop The Hinterlands lvl 51 lap 2600 yield 110.5 r 80 at 63.7,51.0 67.2,50.9 69.5,54.7 72.0,58.6 66.0,58.2 61.9,55.3 58.7,52.2 54.1,53.1 54.7,44.6 57.4,48.1 62.1,44.3 61.1,48.6
+  loop Un'Goro Crater lvl 51 lap 1229 yield 49.6 r 80 at 60.7,73.5 62.1,66.6 64.1,61.1 63.2,53.9 69.6,56.6 67.3,60.7 66.8,66.2 66.8,71.5 67.1,78.3 64.2,77.2 61.7,79.0 58.6,79.7
+  loop Tanaris lvl 45 lap 900 yield 21.2 r 80 at 45.4,39.2 47.9,39.0 46.9,36.7 45.7,35.1 44.5,36.2 43.4,37.4 42.7,41.3 43.4,43.1 45.2,42.2 46.9,42.1
+  loop Feralas lvl 46 lap 757 yield 16.4 r 80 at 55.7,56.2 56.7,59.9 57.8,57.9 58.3,55.6 57.7,54.8 54.7,52.8 54.3,55.6 52.6,57.4
+  loop Swamp of Sorrows lvl 42 lap 3514 yield 64.7 only Alliance r 80 at 70.7,10.0 72.1,17.5 76.9,11.5 82.2,16.5 84.6,22.3 86.7,28.5 89.1,37.0 74.6,25.5 69.0,24.4 61.4,32.4 68.2,13.7 66.3,9.6
+  loop Dustwallow Marsh lvl 41 lap 1000 yield 12.0 r 80 at 32.6,65.1 34.0,71.5 34.2,69.0 35.6,66.4 35.3,61.0 36.4,58.7 39.4,58.7 38.9,53.4 37.3,51.5 34.4,49.5 35.0,55.4 34.8,58.4
+  loop Stranglethorn Vale lvl 41 lap 700 yield 7.0 r 80 at 33.1,66.3 32.3,68.4 31.3,66.9 31.7,59.9 32.4,58.0 33.7,63.3 34.7,65.5
+  loop Swamp of Sorrows lvl 42 lap 2757 yield 49.6 only Horde r 80 at 70.7,10.0 66.3,9.6 68.2,13.7 69.0,24.4 69.4,33.0 72.1,17.5 75.8,20.8 74.6,25.5 78.0,27.4 84.6,22.3 82.2,16.5 76.9,11.5
+  auction 4304 x36
+
+step Get 40 Scorpid Scales
+  when spec 10656
+  when !knows 10656
+  collect 8154 x40 gather Skinning 275
+  loop Un'Goro Crater lvl 55 lap 1371 yield 5.8 r 80 at 67.4,15.5 69.1,17.6 70.7,21.4 68.3,21.3 62.5,17.6 64.9,16.8
+  auction 8154 x40
+
+step Get 12 Silken Thread
+  when spec 10656
+  when !knows 10656
+  buy 4291 x12 nearest
+
+step Use Pattern: Tough Scorpid Breastplate
+  when spec 10656
+  when !knows 10656
+  when !knows 10525
+  use 8395
+
+step Craft 2 Tough Scorpid Breastplates
+  when spec 10656
+  when !knows 10656
+  when !has 8203 x2
+  craft 10525 x2
+
+step Use Pattern: Tough Scorpid Gloves
+  when spec 10656
+  when !knows 10656
+  when !knows 10542
+  use 8398
+
+step Craft 2 Tough Scorpid Gloves
+  when spec 10656
+  when !knows 10656
+  when !has 8204 x2
+  craft 10542 x2
+
+step Get 10 Worn Dragonscales
+  when spec 10656
+  when !knows 10656
+  auction 8165 x10
+
+step Hand in Dragonscale Leatherworking
+  when spec 10656
+  when !knows 10656
+  only Alliance
+  turnin 5141
+
+step Hand in Dragonscale Leatherworking
+  when spec 10656
+  when !knows 10656
+  only Horde
+  turnin 5145
+
+step Reach level 40
+  when spec 10658
+  when !knows 10658
+  tip The quests ask for level 40.
+  level 40
+
+step Accept Elemental Leatherworking
+  when spec 10658
+  when !knows 10658
+  only Alliance
+  accept 5144
+
+step Accept Elemental Leatherworking
+  when spec 10658
+  when !knows 10658
+  only Horde
+  accept 5146
+
+step Get 2 Hearts of Fire
+  when spec 10658
+  when !knows 10658
+  collect 7077 x2 nearest gather levels 44-55
+  auction 7077 x2
+
+step Get 2 Globes of Water
+  when spec 10658
+  when !knows 10658
+  collect 7079 x2 nearest gather levels 46-57
+  auction 7079 x2
+
+step Get 2 Cores of Earth
+  when spec 10658
+  when !knows 10658
+  collect 7075 x2 nearest gather levels 50-58
+  auction 7075 x2
+
+step Get 2 Breaths of Wind
+  when spec 10658
+  when !knows 10658
+  collect 7081 x2 nearest gather levels 55-58
+  auction 7081 x2
+
+step Hand in Elemental Leatherworking
+  when spec 10658
+  when !knows 10658
+  only Alliance
+  turnin 5144
+
+step Hand in Elemental Leatherworking
+  when spec 10658
+  when !knows 10658
+  only Horde
+  turnin 5146
+
+step Accept Wild Leather Armor
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  accept 2847
+
+step Get 10 Thick Leather
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  collect 4304 x10 gather Skinning 200
+  loop The Hinterlands lvl 51 lap 2600 yield 110.5 r 80 at 63.7,51.0 67.2,50.9 69.5,54.7 72.0,58.6 66.0,58.2 61.9,55.3 58.7,52.2 54.1,53.1 54.7,44.6 57.4,48.1 62.1,44.3 61.1,48.6
+  loop Un'Goro Crater lvl 51 lap 1229 yield 49.6 r 80 at 60.7,73.5 62.1,66.6 64.1,61.1 63.2,53.9 69.6,56.6 67.3,60.7 66.8,66.2 66.8,71.5 67.1,78.3 64.2,77.2 61.7,79.0 58.6,79.7
+  loop Tanaris lvl 45 lap 900 yield 21.2 r 80 at 45.4,39.2 47.9,39.0 46.9,36.7 45.7,35.1 44.5,36.2 43.4,37.4 42.7,41.3 43.4,43.1 45.2,42.2 46.9,42.1
+  loop Feralas lvl 46 lap 757 yield 16.4 r 80 at 55.7,56.2 56.7,59.9 57.8,57.9 58.3,55.6 57.7,54.8 54.7,52.8 54.3,55.6 52.6,57.4
+  loop Swamp of Sorrows lvl 42 lap 3514 yield 64.7 only Alliance r 80 at 70.7,10.0 72.1,17.5 76.9,11.5 82.2,16.5 84.6,22.3 86.7,28.5 89.1,37.0 74.6,25.5 69.0,24.4 61.4,32.4 68.2,13.7 66.3,9.6
+  loop Dustwallow Marsh lvl 41 lap 1000 yield 12.0 r 80 at 32.6,65.1 34.0,71.5 34.2,69.0 35.6,66.4 35.3,61.0 36.4,58.7 39.4,58.7 38.9,53.4 37.3,51.5 34.4,49.5 35.0,55.4 34.8,58.4
+  loop Stranglethorn Vale lvl 41 lap 700 yield 7.0 r 80 at 33.1,66.3 32.3,68.4 31.3,66.9 31.7,59.9 32.4,58.0 33.7,63.3 34.7,65.5
+  loop Swamp of Sorrows lvl 42 lap 2757 yield 49.6 only Horde r 80 at 70.7,10.0 66.3,9.6 68.2,13.7 69.0,24.4 69.4,33.0 72.1,17.5 75.8,20.8 74.6,25.5 78.0,27.4 84.6,22.3 82.2,16.5 76.9,11.5
+  auction 4304 x10
+
+step Hand in Wild Leather Armor
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  turnin 2847
+
+step Accept Wild Leather Shoulders
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  accept 2848
+
+step Accept Wild Leather Vest
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  accept 2849
+
+step Accept Wild Leather Helmet
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  accept 2850
+
+step Get 78 Thick Leather
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  collect 4304 x78 gather Skinning 200
+  loop The Hinterlands lvl 51 lap 2600 yield 110.5 r 80 at 63.7,51.0 67.2,50.9 69.5,54.7 72.0,58.6 66.0,58.2 61.9,55.3 58.7,52.2 54.1,53.1 54.7,44.6 57.4,48.1 62.1,44.3 61.1,48.6
+  loop Un'Goro Crater lvl 51 lap 1229 yield 49.6 r 80 at 60.7,73.5 62.1,66.6 64.1,61.1 63.2,53.9 69.6,56.6 67.3,60.7 66.8,66.2 66.8,71.5 67.1,78.3 64.2,77.2 61.7,79.0 58.6,79.7
+  loop Tanaris lvl 45 lap 900 yield 21.2 r 80 at 45.4,39.2 47.9,39.0 46.9,36.7 45.7,35.1 44.5,36.2 43.4,37.4 42.7,41.3 43.4,43.1 45.2,42.2 46.9,42.1
+  loop Feralas lvl 46 lap 757 yield 16.4 r 80 at 55.7,56.2 56.7,59.9 57.8,57.9 58.3,55.6 57.7,54.8 54.7,52.8 54.3,55.6 52.6,57.4
+  loop Swamp of Sorrows lvl 42 lap 3514 yield 64.7 only Alliance r 80 at 70.7,10.0 72.1,17.5 76.9,11.5 82.2,16.5 84.6,22.3 86.7,28.5 89.1,37.0 74.6,25.5 69.0,24.4 61.4,32.4 68.2,13.7 66.3,9.6
+  loop Dustwallow Marsh lvl 41 lap 1000 yield 12.0 r 80 at 32.6,65.1 34.0,71.5 34.2,69.0 35.6,66.4 35.3,61.0 36.4,58.7 39.4,58.7 38.9,53.4 37.3,51.5 34.4,49.5 35.0,55.4 34.8,58.4
+  loop Stranglethorn Vale lvl 41 lap 700 yield 7.0 r 80 at 33.1,66.3 32.3,68.4 31.3,66.9 31.7,59.9 32.4,58.0 33.7,63.3 34.7,65.5
+  loop Swamp of Sorrows lvl 42 lap 2757 yield 49.6 only Horde r 80 at 70.7,10.0 66.3,9.6 68.2,13.7 69.0,24.4 69.4,33.0 72.1,17.5 75.8,20.8 74.6,25.5 78.0,27.4 84.6,22.3 82.2,16.5 76.9,11.5
+  auction 4304 x78
+
+step Get 14 Silken Thread
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  buy 4291 x14 nearest
+
+step Get 4 Heavy Silken Thread
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  buy 8343 x4 nearest
+
+step Get 40 Turtle Scales
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  collect 8167 x40 gather Skinning 225
+  loop Tanaris lvl 45 lap 900 yield 3.4 r 80 at 45.4,39.2 47.9,39.0 46.9,36.7 45.7,35.1 44.5,36.2 43.4,37.4 42.7,41.3 43.4,43.1 45.2,42.2 46.9,42.1
+  auction 8167 x40
+
+step Get 3 Wildvine
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  collect 8153 x3 nearest gather levels 39-48
+  auction 8153 x3
+
+step Learn Thick Armor Kit
+  when spec 10660
+  when !knows 10660
+  when !knows 10487
+  only Alliance
+  learn 10487 npc 11097,11098
+
+step Craft 6 Thick Armor Kits
+  when spec 10660
+  when !knows 10660
+  when !has 8173 x6
+  only Alliance
+  craft 10487 x6
+
+step Learn Turtle Scale Breastplate
+  when spec 10660
+  when !knows 10660
+  when !knows 10511
+  only Alliance
+  learn 10511 npc 11097,11098
+
+step Craft 2 Turtle Scale Breastplates
+  when spec 10660
+  when !knows 10660
+  when !has 8189 x2
+  only Alliance
+  craft 10511 x2
+
+step Buy Pattern: Turtle Scale Gloves · Pratt McGrubben
+  when spec 10660
+  when !knows 10660
+  when !knows 10509
+  only Alliance
+  buy 8385 x1 npc 7852
+
+step Buy Pattern: Turtle Scale Gloves · Jangdor Swiftstrider
+  when spec 10660
+  when !knows 10660
+  when !knows 10509
+  only Horde
+  buy 8385 x1 npc 7854
+
+step Use Pattern: Turtle Scale Gloves
+  when spec 10660
+  when !knows 10660
+  when !knows 10509
+  only Alliance
+  use 8385
+
+step Craft 2 Turtle Scale Gloves
+  when spec 10660
+  when !knows 10660
+  when !has 8187 x2
+  only Alliance
+  craft 10509 x2
+
+step Learn Nightscape Tunic
+  when spec 10660
+  when !knows 10660
+  when !knows 10499
+  only Alliance
+  learn 10499 npc 11097,11098
+
+step Craft 2 Nightscape Tunics
+  when spec 10660
+  when !knows 10660
+  when !has 8175 x2
+  only Alliance
+  craft 10499 x2
+
+step Learn Nightscape Headband
+  when spec 10660
+  when !knows 10660
+  when !knows 10507
+  only Alliance
+  learn 10507 npc 11097,11098
+
+step Craft 2 Nightscape Headbands
+  when spec 10660
+  when !knows 10660
+  when !has 8176 x2
+  only Alliance
+  craft 10507 x2
+
+step Hand in Wild Leather Shoulders
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  turnin 2848
+
+step Hand in Wild Leather Vest
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  turnin 2849
+
+step Hand in Wild Leather Helmet
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  turnin 2850
+
+step Accept Wild Leather Boots
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  accept 2851
+
+step Accept Wild Leather Leggings
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  accept 2852
+
+step Get 104 Thick Leather
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  collect 4304 x104 gather Skinning 200
+  loop The Hinterlands lvl 51 lap 2600 yield 110.5 r 80 at 63.7,51.0 67.2,50.9 69.5,54.7 72.0,58.6 66.0,58.2 61.9,55.3 58.7,52.2 54.1,53.1 54.7,44.6 57.4,48.1 62.1,44.3 61.1,48.6
+  loop Un'Goro Crater lvl 51 lap 1229 yield 49.6 r 80 at 60.7,73.5 62.1,66.6 64.1,61.1 63.2,53.9 69.6,56.6 67.3,60.7 66.8,66.2 66.8,71.5 67.1,78.3 64.2,77.2 61.7,79.0 58.6,79.7
+  loop Tanaris lvl 45 lap 900 yield 21.2 r 80 at 45.4,39.2 47.9,39.0 46.9,36.7 45.7,35.1 44.5,36.2 43.4,37.4 42.7,41.3 43.4,43.1 45.2,42.2 46.9,42.1
+  loop Feralas lvl 46 lap 757 yield 16.4 r 80 at 55.7,56.2 56.7,59.9 57.8,57.9 58.3,55.6 57.7,54.8 54.7,52.8 54.3,55.6 52.6,57.4
+  loop Swamp of Sorrows lvl 42 lap 3514 yield 64.7 only Alliance r 80 at 70.7,10.0 72.1,17.5 76.9,11.5 82.2,16.5 84.6,22.3 86.7,28.5 89.1,37.0 74.6,25.5 69.0,24.4 61.4,32.4 68.2,13.7 66.3,9.6
+  loop Dustwallow Marsh lvl 41 lap 1000 yield 12.0 r 80 at 32.6,65.1 34.0,71.5 34.2,69.0 35.6,66.4 35.3,61.0 36.4,58.7 39.4,58.7 38.9,53.4 37.3,51.5 34.4,49.5 35.0,55.4 34.8,58.4
+  loop Stranglethorn Vale lvl 41 lap 700 yield 7.0 r 80 at 33.1,66.3 32.3,68.4 31.3,66.9 31.7,59.9 32.4,58.0 33.7,63.3 34.7,65.5
+  loop Swamp of Sorrows lvl 42 lap 2757 yield 49.6 only Horde r 80 at 70.7,10.0 66.3,9.6 68.2,13.7 69.0,24.4 69.4,33.0 72.1,17.5 75.8,20.8 74.6,25.5 78.0,27.4 84.6,22.3 82.2,16.5 76.9,11.5
+  auction 4304 x104
+
+step Get 8 Silken Thread
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  buy 4291 x8 nearest
+
+step Get 8 Heavy Silken Thread
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  buy 8343 x8 nearest
+
+step Get 72 Turtle Scales
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  collect 8167 x72 gather Skinning 225
+  loop Tanaris lvl 45 lap 900 yield 3.4 r 80 at 45.4,39.2 47.9,39.0 46.9,36.7 45.7,35.1 44.5,36.2 43.4,37.4 42.7,41.3 43.4,43.1 45.2,42.2 46.9,42.1
+  auction 8167 x72
+
+step Get 4 Wildvine
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  collect 8153 x4 nearest gather levels 39-48
+  auction 8153 x4
+
+step Learn Nightscape Pants
+  when spec 10660
+  when !knows 10660
+  when !knows 10548
+  only Alliance
+  learn 10548 npc 11097,11098
+
+step Craft 2 Nightscape Pants
+  when spec 10660
+  when !knows 10660
+  when !has 8193 x2
+  only Alliance
+  craft 10548 x2
+
+step Learn Nightscape Boots
+  when spec 10660
+  when !knows 10660
+  when !knows 10558
+  only Alliance
+  learn 10558 npc 11097,11098
+
+step Craft 2 Nightscape Boots
+  when spec 10660
+  when !knows 10660
+  when !has 8197 x2
+  only Alliance
+  craft 10558 x2
+
+step Learn Turtle Scale Helm
+  when spec 10660
+  when !knows 10660
+  when !knows 10552
+  only Alliance
+  learn 10552 npc 11097,11098
+
+step Craft 2 Turtle Scale Helms
+  when spec 10660
+  when !knows 10660
+  when !has 8191 x2
+  only Alliance
+  craft 10552 x2
+
+step Learn Turtle Scale Bracers
+  when spec 10660
+  when !knows 10660
+  when !knows 10518
+  only Alliance
+  learn 10518 npc 11097,11098
+
+step Craft 2 Turtle Scale Bracers
+  when spec 10660
+  when !knows 10660
+  when !has 8198 x2
+  only Alliance
+  craft 10518 x2
+
+step Hand in Wild Leather Boots
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  turnin 2851
+
+step Hand in Wild Leather Leggings
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  turnin 2852
+
+step Accept Master of the Wild Leather
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  accept 2853
+
+step Hand in Master of the Wild Leather
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  turnin 2853
+
+step Reach level 40
+  when spec 10660
+  when !knows 10660
+  tip The quests ask for level 40.
+  level 40
+
+step Accept Tribal Leatherworking
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  accept 5143
+
+step Get 22 Thick Leather
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  collect 4304 x22 gather Skinning 200
+  loop The Hinterlands lvl 51 lap 2600 yield 110.5 r 80 at 63.7,51.0 67.2,50.9 69.5,54.7 72.0,58.6 66.0,58.2 61.9,55.3 58.7,52.2 54.1,53.1 54.7,44.6 57.4,48.1 62.1,44.3 61.1,48.6
+  loop Un'Goro Crater lvl 51 lap 1229 yield 49.6 r 80 at 60.7,73.5 62.1,66.6 64.1,61.1 63.2,53.9 69.6,56.6 67.3,60.7 66.8,66.2 66.8,71.5 67.1,78.3 64.2,77.2 61.7,79.0 58.6,79.7
+  loop Tanaris lvl 45 lap 900 yield 21.2 r 80 at 45.4,39.2 47.9,39.0 46.9,36.7 45.7,35.1 44.5,36.2 43.4,37.4 42.7,41.3 43.4,43.1 45.2,42.2 46.9,42.1
+  loop Feralas lvl 46 lap 757 yield 16.4 r 80 at 55.7,56.2 56.7,59.9 57.8,57.9 58.3,55.6 57.7,54.8 54.7,52.8 54.3,55.6 52.6,57.4
+  loop Swamp of Sorrows lvl 42 lap 3514 yield 64.7 only Alliance r 80 at 70.7,10.0 72.1,17.5 76.9,11.5 82.2,16.5 84.6,22.3 86.7,28.5 89.1,37.0 74.6,25.5 69.0,24.4 61.4,32.4 68.2,13.7 66.3,9.6
+  loop Dustwallow Marsh lvl 41 lap 1000 yield 12.0 r 80 at 32.6,65.1 34.0,71.5 34.2,69.0 35.6,66.4 35.3,61.0 36.4,58.7 39.4,58.7 38.9,53.4 37.3,51.5 34.4,49.5 35.0,55.4 34.8,58.4
+  loop Stranglethorn Vale lvl 41 lap 700 yield 7.0 r 80 at 33.1,66.3 32.3,68.4 31.3,66.9 31.7,59.9 32.4,58.0 33.7,63.3 34.7,65.5
+  loop Swamp of Sorrows lvl 42 lap 2757 yield 49.6 only Horde r 80 at 70.7,10.0 66.3,9.6 68.2,13.7 69.0,24.4 69.4,33.0 72.1,17.5 75.8,20.8 74.6,25.5 78.0,27.4 84.6,22.3 82.2,16.5 76.9,11.5
+  auction 4304 x22
+
+step Get 4 Wildvine
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  collect 8153 x4 nearest gather levels 39-48
+  auction 8153 x4
+
+step Get 2 Thick Hides
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  auction 8169 x2
+
+step Get 2 Deeprock Salt
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  collect 8150 x2 nearest gather levels 37-58
+  auction 8150 x2
+
+step Learn Cured Thick Hide
+  when spec 10660
+  when !knows 10660
+  when !knows 10482
+  only Alliance
+  learn 10482 npc 11097,11098
+
+step Craft 2 Cured Thick Hides
+  when spec 10660
+  when !knows 10660
+  when !has 8172 x2
+  only Alliance
+  craft 10482 x2
+
+step Use Pattern: Wild Leather Vest
+  when spec 10660
+  when !knows 10660
+  when !knows 10544
+  only Alliance
+  use 8404
+
+step Craft 1 Wild Leather Vest
+  when spec 10660
+  when !knows 10660
+  when !has 8211 x1
+  only Alliance
+  craft 10544 x1
+
+step Use Pattern: Wild Leather Helmet
+  when spec 10660
+  when !knows 10660
+  when !knows 10546
+  only Alliance
+  use 8405
+
+step Craft 1 Wild Leather Helmet
+  when spec 10660
+  when !knows 10660
+  when !has 8214 x1
+  only Alliance
+  craft 10546 x1
+
+step Hand in Tribal Leatherworking
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  turnin 5143
+
+step Accept Wild Leather Armor
+  when spec 10660
+  when !knows 10660
+  only Horde
+  accept 2854
+
+step Get 10 Thick Leather
+  when spec 10660
+  when !knows 10660
+  only Horde
+  collect 4304 x10 gather Skinning 200
+  loop The Hinterlands lvl 51 lap 2600 yield 110.5 r 80 at 63.7,51.0 67.2,50.9 69.5,54.7 72.0,58.6 66.0,58.2 61.9,55.3 58.7,52.2 54.1,53.1 54.7,44.6 57.4,48.1 62.1,44.3 61.1,48.6
+  loop Un'Goro Crater lvl 51 lap 1229 yield 49.6 r 80 at 60.7,73.5 62.1,66.6 64.1,61.1 63.2,53.9 69.6,56.6 67.3,60.7 66.8,66.2 66.8,71.5 67.1,78.3 64.2,77.2 61.7,79.0 58.6,79.7
+  loop Tanaris lvl 45 lap 900 yield 21.2 r 80 at 45.4,39.2 47.9,39.0 46.9,36.7 45.7,35.1 44.5,36.2 43.4,37.4 42.7,41.3 43.4,43.1 45.2,42.2 46.9,42.1
+  loop Feralas lvl 46 lap 757 yield 16.4 r 80 at 55.7,56.2 56.7,59.9 57.8,57.9 58.3,55.6 57.7,54.8 54.7,52.8 54.3,55.6 52.6,57.4
+  loop Swamp of Sorrows lvl 42 lap 3514 yield 64.7 only Alliance r 80 at 70.7,10.0 72.1,17.5 76.9,11.5 82.2,16.5 84.6,22.3 86.7,28.5 89.1,37.0 74.6,25.5 69.0,24.4 61.4,32.4 68.2,13.7 66.3,9.6
+  loop Dustwallow Marsh lvl 41 lap 1000 yield 12.0 r 80 at 32.6,65.1 34.0,71.5 34.2,69.0 35.6,66.4 35.3,61.0 36.4,58.7 39.4,58.7 38.9,53.4 37.3,51.5 34.4,49.5 35.0,55.4 34.8,58.4
+  loop Stranglethorn Vale lvl 41 lap 700 yield 7.0 r 80 at 33.1,66.3 32.3,68.4 31.3,66.9 31.7,59.9 32.4,58.0 33.7,63.3 34.7,65.5
+  loop Swamp of Sorrows lvl 42 lap 2757 yield 49.6 only Horde r 80 at 70.7,10.0 66.3,9.6 68.2,13.7 69.0,24.4 69.4,33.0 72.1,17.5 75.8,20.8 74.6,25.5 78.0,27.4 84.6,22.3 82.2,16.5 76.9,11.5
+  auction 4304 x10
+
+step Hand in Wild Leather Armor
+  when spec 10660
+  when !knows 10660
+  only Horde
+  turnin 2854
+
+step Accept Wild Leather Shoulders
+  when spec 10660
+  when !knows 10660
+  only Horde
+  accept 2855
+
+step Accept Wild Leather Vest
+  when spec 10660
+  when !knows 10660
+  only Horde
+  accept 2856
+
+step Accept Wild Leather Helmet
+  when spec 10660
+  when !knows 10660
+  only Horde
+  accept 2857
+
+step Get 78 Thick Leather
+  when spec 10660
+  when !knows 10660
+  only Horde
+  collect 4304 x78 gather Skinning 200
+  loop The Hinterlands lvl 51 lap 2600 yield 110.5 r 80 at 63.7,51.0 67.2,50.9 69.5,54.7 72.0,58.6 66.0,58.2 61.9,55.3 58.7,52.2 54.1,53.1 54.7,44.6 57.4,48.1 62.1,44.3 61.1,48.6
+  loop Un'Goro Crater lvl 51 lap 1229 yield 49.6 r 80 at 60.7,73.5 62.1,66.6 64.1,61.1 63.2,53.9 69.6,56.6 67.3,60.7 66.8,66.2 66.8,71.5 67.1,78.3 64.2,77.2 61.7,79.0 58.6,79.7
+  loop Tanaris lvl 45 lap 900 yield 21.2 r 80 at 45.4,39.2 47.9,39.0 46.9,36.7 45.7,35.1 44.5,36.2 43.4,37.4 42.7,41.3 43.4,43.1 45.2,42.2 46.9,42.1
+  loop Feralas lvl 46 lap 757 yield 16.4 r 80 at 55.7,56.2 56.7,59.9 57.8,57.9 58.3,55.6 57.7,54.8 54.7,52.8 54.3,55.6 52.6,57.4
+  loop Swamp of Sorrows lvl 42 lap 3514 yield 64.7 only Alliance r 80 at 70.7,10.0 72.1,17.5 76.9,11.5 82.2,16.5 84.6,22.3 86.7,28.5 89.1,37.0 74.6,25.5 69.0,24.4 61.4,32.4 68.2,13.7 66.3,9.6
+  loop Dustwallow Marsh lvl 41 lap 1000 yield 12.0 r 80 at 32.6,65.1 34.0,71.5 34.2,69.0 35.6,66.4 35.3,61.0 36.4,58.7 39.4,58.7 38.9,53.4 37.3,51.5 34.4,49.5 35.0,55.4 34.8,58.4
+  loop Stranglethorn Vale lvl 41 lap 700 yield 7.0 r 80 at 33.1,66.3 32.3,68.4 31.3,66.9 31.7,59.9 32.4,58.0 33.7,63.3 34.7,65.5
+  loop Swamp of Sorrows lvl 42 lap 2757 yield 49.6 only Horde r 80 at 70.7,10.0 66.3,9.6 68.2,13.7 69.0,24.4 69.4,33.0 72.1,17.5 75.8,20.8 74.6,25.5 78.0,27.4 84.6,22.3 82.2,16.5 76.9,11.5
+  auction 4304 x78
+
+step Get 14 Silken Thread
+  when spec 10660
+  when !knows 10660
+  only Horde
+  buy 4291 x14 nearest
+
+step Get 4 Heavy Silken Thread
+  when spec 10660
+  when !knows 10660
+  only Horde
+  buy 8343 x4 nearest
+
+step Get 40 Turtle Scales
+  when spec 10660
+  when !knows 10660
+  only Horde
+  collect 8167 x40 gather Skinning 225
+  loop Tanaris lvl 45 lap 900 yield 3.4 r 80 at 45.4,39.2 47.9,39.0 46.9,36.7 45.7,35.1 44.5,36.2 43.4,37.4 42.7,41.3 43.4,43.1 45.2,42.2 46.9,42.1
+  auction 8167 x40
+
+step Get 3 Wildvine
+  when spec 10660
+  when !knows 10660
+  only Horde
+  collect 8153 x3 nearest gather levels 39-48
+  auction 8153 x3
+
+step Learn Thick Armor Kit
+  when spec 10660
+  when !knows 10660
+  when !knows 10487
+  only Horde
+  learn 10487 npc 11097,11098
+
+step Craft 6 Thick Armor Kits
+  when spec 10660
+  when !knows 10660
+  when !has 8173 x6
+  only Horde
+  craft 10487 x6
+
+step Learn Turtle Scale Breastplate
+  when spec 10660
+  when !knows 10660
+  when !knows 10511
+  only Horde
+  learn 10511 npc 11097,11098
+
+step Craft 2 Turtle Scale Breastplates
+  when spec 10660
+  when !knows 10660
+  when !has 8189 x2
+  only Horde
+  craft 10511 x2
+
+step Buy Pattern: Turtle Scale Gloves · Pratt McGrubben
+  when spec 10660
+  when !knows 10660
+  when !knows 10509
+  only Alliance
+  buy 8385 x1 npc 7852
+
+step Buy Pattern: Turtle Scale Gloves · Jangdor Swiftstrider
+  when spec 10660
+  when !knows 10660
+  when !knows 10509
+  only Horde
+  buy 8385 x1 npc 7854
+
+step Use Pattern: Turtle Scale Gloves
+  when spec 10660
+  when !knows 10660
+  when !knows 10509
+  only Horde
+  use 8385
+
+step Craft 2 Turtle Scale Gloves
+  when spec 10660
+  when !knows 10660
+  when !has 8187 x2
+  only Horde
+  craft 10509 x2
+
+step Learn Nightscape Tunic
+  when spec 10660
+  when !knows 10660
+  when !knows 10499
+  only Horde
+  learn 10499 npc 11097,11098
+
+step Craft 2 Nightscape Tunics
+  when spec 10660
+  when !knows 10660
+  when !has 8175 x2
+  only Horde
+  craft 10499 x2
+
+step Learn Nightscape Headband
+  when spec 10660
+  when !knows 10660
+  when !knows 10507
+  only Horde
+  learn 10507 npc 11097,11098
+
+step Craft 2 Nightscape Headbands
+  when spec 10660
+  when !knows 10660
+  when !has 8176 x2
+  only Horde
+  craft 10507 x2
+
+step Hand in Wild Leather Shoulders
+  when spec 10660
+  when !knows 10660
+  only Horde
+  turnin 2855
+
+step Hand in Wild Leather Vest
+  when spec 10660
+  when !knows 10660
+  only Horde
+  turnin 2856
+
+step Hand in Wild Leather Helmet
+  when spec 10660
+  when !knows 10660
+  only Horde
+  turnin 2857
+
+step Accept Wild Leather Boots
+  when spec 10660
+  when !knows 10660
+  only Horde
+  accept 2858
+
+step Accept Wild Leather Leggings
+  when spec 10660
+  when !knows 10660
+  only Horde
+  accept 2859
+
+step Get 104 Thick Leather
+  when spec 10660
+  when !knows 10660
+  only Horde
+  collect 4304 x104 gather Skinning 200
+  loop The Hinterlands lvl 51 lap 2600 yield 110.5 r 80 at 63.7,51.0 67.2,50.9 69.5,54.7 72.0,58.6 66.0,58.2 61.9,55.3 58.7,52.2 54.1,53.1 54.7,44.6 57.4,48.1 62.1,44.3 61.1,48.6
+  loop Un'Goro Crater lvl 51 lap 1229 yield 49.6 r 80 at 60.7,73.5 62.1,66.6 64.1,61.1 63.2,53.9 69.6,56.6 67.3,60.7 66.8,66.2 66.8,71.5 67.1,78.3 64.2,77.2 61.7,79.0 58.6,79.7
+  loop Tanaris lvl 45 lap 900 yield 21.2 r 80 at 45.4,39.2 47.9,39.0 46.9,36.7 45.7,35.1 44.5,36.2 43.4,37.4 42.7,41.3 43.4,43.1 45.2,42.2 46.9,42.1
+  loop Feralas lvl 46 lap 757 yield 16.4 r 80 at 55.7,56.2 56.7,59.9 57.8,57.9 58.3,55.6 57.7,54.8 54.7,52.8 54.3,55.6 52.6,57.4
+  loop Swamp of Sorrows lvl 42 lap 3514 yield 64.7 only Alliance r 80 at 70.7,10.0 72.1,17.5 76.9,11.5 82.2,16.5 84.6,22.3 86.7,28.5 89.1,37.0 74.6,25.5 69.0,24.4 61.4,32.4 68.2,13.7 66.3,9.6
+  loop Dustwallow Marsh lvl 41 lap 1000 yield 12.0 r 80 at 32.6,65.1 34.0,71.5 34.2,69.0 35.6,66.4 35.3,61.0 36.4,58.7 39.4,58.7 38.9,53.4 37.3,51.5 34.4,49.5 35.0,55.4 34.8,58.4
+  loop Stranglethorn Vale lvl 41 lap 700 yield 7.0 r 80 at 33.1,66.3 32.3,68.4 31.3,66.9 31.7,59.9 32.4,58.0 33.7,63.3 34.7,65.5
+  loop Swamp of Sorrows lvl 42 lap 2757 yield 49.6 only Horde r 80 at 70.7,10.0 66.3,9.6 68.2,13.7 69.0,24.4 69.4,33.0 72.1,17.5 75.8,20.8 74.6,25.5 78.0,27.4 84.6,22.3 82.2,16.5 76.9,11.5
+  auction 4304 x104
+
+step Get 8 Silken Thread
+  when spec 10660
+  when !knows 10660
+  only Horde
+  buy 4291 x8 nearest
+
+step Get 8 Heavy Silken Thread
+  when spec 10660
+  when !knows 10660
+  only Horde
+  buy 8343 x8 nearest
+
+step Get 72 Turtle Scales
+  when spec 10660
+  when !knows 10660
+  only Horde
+  collect 8167 x72 gather Skinning 225
+  loop Tanaris lvl 45 lap 900 yield 3.4 r 80 at 45.4,39.2 47.9,39.0 46.9,36.7 45.7,35.1 44.5,36.2 43.4,37.4 42.7,41.3 43.4,43.1 45.2,42.2 46.9,42.1
+  auction 8167 x72
+
+step Get 4 Wildvine
+  when spec 10660
+  when !knows 10660
+  only Horde
+  collect 8153 x4 nearest gather levels 39-48
+  auction 8153 x4
+
+step Learn Nightscape Pants
+  when spec 10660
+  when !knows 10660
+  when !knows 10548
+  only Horde
+  learn 10548 npc 11097,11098
+
+step Craft 2 Nightscape Pants
+  when spec 10660
+  when !knows 10660
+  when !has 8193 x2
+  only Horde
+  craft 10548 x2
+
+step Learn Nightscape Boots
+  when spec 10660
+  when !knows 10660
+  when !knows 10558
+  only Horde
+  learn 10558 npc 11097,11098
+
+step Craft 2 Nightscape Boots
+  when spec 10660
+  when !knows 10660
+  when !has 8197 x2
+  only Horde
+  craft 10558 x2
+
+step Learn Turtle Scale Helm
+  when spec 10660
+  when !knows 10660
+  when !knows 10552
+  only Horde
+  learn 10552 npc 11097,11098
+
+step Craft 2 Turtle Scale Helms
+  when spec 10660
+  when !knows 10660
+  when !has 8191 x2
+  only Horde
+  craft 10552 x2
+
+step Learn Turtle Scale Bracers
+  when spec 10660
+  when !knows 10660
+  when !knows 10518
+  only Horde
+  learn 10518 npc 11097,11098
+
+step Craft 2 Turtle Scale Bracers
+  when spec 10660
+  when !knows 10660
+  when !has 8198 x2
+  only Horde
+  craft 10518 x2
+
+step Hand in Wild Leather Boots
+  when spec 10660
+  when !knows 10660
+  only Horde
+  turnin 2858
+
+step Hand in Wild Leather Leggings
+  when spec 10660
+  when !knows 10660
+  only Horde
+  turnin 2859
+
+step Accept Master of the Wild Leather
+  when spec 10660
+  when !knows 10660
+  only Horde
+  accept 2860
+
+step Hand in Master of the Wild Leather
+  when spec 10660
+  when !knows 10660
+  only Horde
+  turnin 2860
+
+step Accept Tribal Leatherworking
+  when spec 10660
+  when !knows 10660
+  only Horde
+  accept 5148
+
+step Get 22 Thick Leather
+  when spec 10660
+  when !knows 10660
+  only Horde
+  collect 4304 x22 gather Skinning 200
+  loop The Hinterlands lvl 51 lap 2600 yield 110.5 r 80 at 63.7,51.0 67.2,50.9 69.5,54.7 72.0,58.6 66.0,58.2 61.9,55.3 58.7,52.2 54.1,53.1 54.7,44.6 57.4,48.1 62.1,44.3 61.1,48.6
+  loop Un'Goro Crater lvl 51 lap 1229 yield 49.6 r 80 at 60.7,73.5 62.1,66.6 64.1,61.1 63.2,53.9 69.6,56.6 67.3,60.7 66.8,66.2 66.8,71.5 67.1,78.3 64.2,77.2 61.7,79.0 58.6,79.7
+  loop Tanaris lvl 45 lap 900 yield 21.2 r 80 at 45.4,39.2 47.9,39.0 46.9,36.7 45.7,35.1 44.5,36.2 43.4,37.4 42.7,41.3 43.4,43.1 45.2,42.2 46.9,42.1
+  loop Feralas lvl 46 lap 757 yield 16.4 r 80 at 55.7,56.2 56.7,59.9 57.8,57.9 58.3,55.6 57.7,54.8 54.7,52.8 54.3,55.6 52.6,57.4
+  loop Swamp of Sorrows lvl 42 lap 3514 yield 64.7 only Alliance r 80 at 70.7,10.0 72.1,17.5 76.9,11.5 82.2,16.5 84.6,22.3 86.7,28.5 89.1,37.0 74.6,25.5 69.0,24.4 61.4,32.4 68.2,13.7 66.3,9.6
+  loop Dustwallow Marsh lvl 41 lap 1000 yield 12.0 r 80 at 32.6,65.1 34.0,71.5 34.2,69.0 35.6,66.4 35.3,61.0 36.4,58.7 39.4,58.7 38.9,53.4 37.3,51.5 34.4,49.5 35.0,55.4 34.8,58.4
+  loop Stranglethorn Vale lvl 41 lap 700 yield 7.0 r 80 at 33.1,66.3 32.3,68.4 31.3,66.9 31.7,59.9 32.4,58.0 33.7,63.3 34.7,65.5
+  loop Swamp of Sorrows lvl 42 lap 2757 yield 49.6 only Horde r 80 at 70.7,10.0 66.3,9.6 68.2,13.7 69.0,24.4 69.4,33.0 72.1,17.5 75.8,20.8 74.6,25.5 78.0,27.4 84.6,22.3 82.2,16.5 76.9,11.5
+  auction 4304 x22
+
+step Get 4 Wildvine
+  when spec 10660
+  when !knows 10660
+  only Horde
+  collect 8153 x4 nearest gather levels 39-48
+  auction 8153 x4
+
+step Get 2 Thick Hides
+  when spec 10660
+  when !knows 10660
+  only Horde
+  auction 8169 x2
+
+step Get 2 Deeprock Salt
+  when spec 10660
+  when !knows 10660
+  only Horde
+  collect 8150 x2 nearest gather levels 37-58
+  auction 8150 x2
+
+step Learn Cured Thick Hide
+  when spec 10660
+  when !knows 10660
+  when !knows 10482
+  only Horde
+  learn 10482 npc 11097,11098
+
+step Craft 2 Cured Thick Hides
+  when spec 10660
+  when !knows 10660
+  when !has 8172 x2
+  only Horde
+  craft 10482 x2
+
+step Use Pattern: Wild Leather Vest
+  when spec 10660
+  when !knows 10660
+  when !knows 10544
+  only Horde
+  use 8404
+
+step Craft 1 Wild Leather Vest
+  when spec 10660
+  when !knows 10660
+  when !has 8211 x1
+  only Horde
+  craft 10544 x1
+
+step Use Pattern: Wild Leather Helmet
+  when spec 10660
+  when !knows 10660
+  when !knows 10546
+  only Horde
+  use 8405
+
+step Craft 1 Wild Leather Helmet
+  when spec 10660
+  when !knows 10660
+  when !has 8214 x1
+  only Horde
+  craft 10546 x1
+
+step Hand in Tribal Leatherworking
+  when spec 10660
+  when !knows 10660
+  only Horde
+  turnin 5148
+
 section Leatherworking 235-265
 
 step Skin beasts of level 48-54 until Skinning 300
