@@ -800,16 +800,20 @@ do
 		for _, f in ipairs(o.extras or {}) do
 			if f:IsShown() then put(f, f:GetWidth()) end
 		end
+		local edge = Theme.Metric("legendEdge", LEGEND.EDGE)
+		local edgeY = Theme.Metric("legendEdgeY", 0)
 		local right = placed and (x - LEGEND.GAP + LEGEND.PAD - LEGEND.INSET) or 0
 		lg.RightGround:ClearAllPoints()
-		lg.RightGround:SetPoint("TOPRIGHT", lg, "RIGHT", -LEGEND.INSET, 0)
-		lg.RightGround:SetSize(max(1, right), LEGEND.EDGE)
+		lg.RightGround:SetPoint("TOPRIGHT", lg, "RIGHT", -LEGEND.INSET, edgeY)
+		lg.RightGround:SetSize(max(1, right), edge)
 		lg.RightGround:SetShown(placed)
 		-- The title gives way to the right side, cut with an ellipsis.
 		local room = width - 2 * LEGEND.INSET - 2 * LEGEND.PAD - (placed and (right + LEGEND.GAP) or 0)
 		local tw = max(1, min(math.ceil(lg.Title:GetStringWidth()), room))
 		lg.Title:SetWidth(tw)
-		lg.TitleGround:SetSize(tw + 2 * LEGEND.PAD, LEGEND.EDGE)
+		lg.TitleGround:ClearAllPoints()
+		lg.TitleGround:SetPoint("TOPLEFT", lg, "LEFT", LEGEND.INSET, edgeY)
+		lg.TitleGround:SetSize(tw + 2 * LEGEND.PAD, edge)
 		return lg
 	end
 
@@ -843,6 +847,7 @@ do
 			self.psOpts = o or {}
 			return placeLegend(self)
 		end
+		W.Painter(lg, placeLegend)
 		return lg:Set(opts)
 	end
 end

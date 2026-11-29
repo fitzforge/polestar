@@ -183,6 +183,30 @@ test('the border gaps are thin strips of the card fill, not boxes of the window 
 	}
 });
 
+test('in the WoW Forever look the Legend border gaps sit over the nine-slice top edge (#4312)', () => {
+	const [out] = run(`
+		Polestar.UI.ShowOptions()
+		local c = rowPage("rares.founder")
+		Polestar.Set("rares.founder", not Polestar.Get("rares.founder"))
+		local lg = rawget(cardNamed(c.psSection.name), "Legend")
+		local function measure()
+			local _, _, _, _, ty = lg.TitleGround:GetPoint(1)
+			local _, _, _, _, ry = lg.RightGround:GetPoint(1)
+			return { th = lg.TitleGround:GetHeight(), ty = ty, rh = lg.RightGround:GetHeight(), ry = ry }
+		end
+		local before = measure()
+		Polestar.Set("ui.skin", "forever")
+		local forever = measure()
+		Polestar.Set("ui.skin", "polestar")
+		local back = measure()
+		emit({ before = before, forever = forever, back = back })`);
+	assert.equal(out.before.th, 2);
+	assert.equal(out.before.ty, 0);
+	assert.ok(out.forever.th >= 5 && out.forever.ty > 0, `forever TitleGround ${JSON.stringify(out.forever)}`);
+	assert.ok(out.forever.rh >= 5 && out.forever.ry > 0, `forever RightGround ${JSON.stringify(out.forever)}`);
+	assert.deepEqual(out.back, out.before, 'switching back restores the 2px hairline gap');
+});
+
 test('the search on the new page shows a module that is off dimmed under the hint', () => {
 	const [out] = run(`
 		Polestar.Set("rares.enabled", false)
