@@ -100,15 +100,24 @@
 --       for each take, the quests of its chain open now (its `pre` none of the others
 --       wait on: chain = their place in the chain's line, Lookup.ChainProgress, the page
 --       quest not counted; opens: the take's quest id; goals: the quest's whole step), then
---       for each take and each carried quest not ready to hand in, its objectives done
---       only out in the world and not done yet (an NPC or object placed outside every
---       instance, an item no source inside any instance gives; an item placed nowhere
---       but made from parts: a collect of each part only the world gives, The Pariah's
---       Instructions' three Khans' gems; an item collected at its giver is that stop's, #4042). optional: none of its places in the
+--       for each take and each carried quest not ready to hand in, its work left out in
+--       the world (Dungeons.WorkLeft's goals; an item collected at its giver is that
+--       stop's, #4042). optional: none of its places in the
 --       entrance's zone and the trip there from the entrance and back over
 --       PICKUP_DETOUR minutes (each goal carries `optional` then). The pick-up guide
 --       makes each page quest's work a step of its own, after its accept, on the
 --       planned route before the way in.
+--   Dungeons.WorkLeft(rec, here) -> goals, inside, other
+--       a quest's open objectives (the log's lines; all of them when it is not in the
+--       log): goals, those done only out in the world, as Lookup's goals nearest
+--       `here` (an NPC or object placed outside every instance, an item no source
+--       inside any instance gives; a quest given or turned in inside a dungeon too:
+--       The Love Potion's Mistress Nagmara); an item placed nowhere but made from
+--       parts: a collect of each part the world gives and the bags lack; inside: the names of
+--       those whose every source is in an instance (the fourth and fifth Khans' gems);
+--       other: the names of the rest (sources inside and out, a vendor or a craft only,
+--       no place). An item a craft or a vendor gives too counts a drop out in the world
+--       only at MIN_DROP percent or more (Glacial Cloak's Bolt of Runecloth at 0.24%: none).
 --   Dungeons.MarkOpens(step, quest, opens, breadcrumb)
 --       puts OpensNote's line on the step's accept of `quest` (else its first
 --       goal) as that goal's note, before the goal's own: the guide window
@@ -1534,18 +1543,33 @@ end
 -- A Codex NPC or object placed outside every instance.
 local function placedOutside(x) return type(x) == "table" and not x.instance and type(x.spawns) == "table" and #x.spawns > 0 end
 
+-- Whether an item is also made or sold (a craft or a vendor gives it): then a
+-- drop out in the world is a place to send the player only when it gives the
+-- item MIN_DROP percent of the time or more (or of no known chance). Glacial
+-- Cloak's Bolt of Runecloth, a tailor's craft, drops from Shore Striders 0.24%
+-- of the time; a farm there is no step. An item only drops give keeps every
+-- drop (Collecting Memories' Miners' Union Card, 13%).
+local function madeOrSold(it)
+	for _, src in ipairs(it and it.sources or {}) do
+		if src.type == "craft" or src.type == "vendor" then return true end
+	end
+	return false
+end
+local function worthIt(src, made) return not made or src.chance == nil or src.chance >= MIN_DROP end
+
 -- An item's sources -> within, outside: one in an instance (the source's or
--- its NPC's or object's `instance`), one placed out in the world. Vendors and
--- crafts are neither: nothing places them.
+-- its NPC's or object's `instance`), one placed out in the world (worthIt).
+-- Vendors and crafts are neither: nothing places them.
 local function itemPlaces(itemId)
 	local C = ns.Codex
 	local it = C.Item(itemId)
+	local made = madeOrSold(it)
 	local within, outside = false, false
 	for _, src in ipairs(it and it.sources or {}) do
 		local x = (src.type == "drop" and src.npc and C.Npc(src.npc)) or (src.type == "object" and src.object and C.Object(src.object)) or nil
 		if (src.type == "drop" or src.type == "object") and (src.instance or (x and x.instance)) then
 			within = true
-		elseif placedOutside(x) then
+		elseif placedOutside(x) and worthIt(src, made) then
 			outside = true
 		end
 	end
@@ -1574,10 +1598,12 @@ local function partGoal(itemId, here)
 	local C, Lk = ns.Codex, LK()
 	local within, outside = itemPlaces(itemId)
 	if within or not outside then return nil end
+	local it = C.Item(itemId)
+	local made = madeOrSold(it)
 	local best, bestT, bestSrc
-	for _, src in ipairs(C.Item(itemId).sources or {}) do
+	for _, src in ipairs(it.sources or {}) do
 		local x = (src.type == "drop" and src.npc and C.Npc(src.npc)) or (src.type == "object" and src.object and C.Object(src.object)) or nil
-		if placedOutside(x) then
+		if placedOutside(x) and worthIt(src, made) then
 			local s, t = Lk.Nearest(x.spawns, here)
 			-- A spawn on the way in's own map before one the data has on another map of the same place (a
 			-- continent's: the Khans' spirits).
@@ -1593,33 +1619,66 @@ local function partGoal(itemId, here)
 	return g
 end
 
--- Quest rec's objectives done only out in the world and not done yet, as
--- Lookup's goals (Lookup.QuestStep's, nearest `here`), in the quest's order
--- -> { goal, ... }. An item the Codex places nowhere but makes from parts
--- (The Pariah's Instructions' Amulet of Union: three Khans' gems out in
--- Desolace's caves, two inside) gets a collect of each part the world gives.
-local function workGoals(r, here)
-	local step = LK().QuestStep(r, here)
-	local open = inLog(r.id) and ns.Compat.GetQuestObjectives(r.id) or nil
-	local out = {}
+-- Whether every source of a Codex objective is inside an instance: its NPC or
+-- object, or each place its item comes from.
+local function insideOnlyObjective(o)
+	local C = ns.Codex
+	if (o.type == "kill" or o.type == "talk") and o.id then local n = C.Npc(o.id); return n ~= nil and n.instance ~= nil end
+	if o.type == "object" and o.id then local x = C.Object(o.id); return x ~= nil and x.instance ~= nil end
+	if o.type == "item" and o.id then
+		local within, outside = itemPlaces(o.id)
+		return within and not outside
+	end
+	return false
+end
+
+function Dungeons.WorkLeft(r, here)
+	local goals, inside, other = {}, {}, {}
+	if type(r) ~= "table" then return goals, inside, other end
+	local C, K = ns.Codex, ns.Compat
+	-- `inside`: a quest given or turned in inside a dungeon (The Love Potion's Mistress Nagmara in Blackrock
+	-- Depths) still has its step, and its objectives out in the world their places.
+	local step = LK().QuestStep(r, here, { inside = Dungeons.InsideEntrance })
+	local open = inLog(r.id) and K.GetQuestObjectives(r.id) or nil
+	local function finished(oi) return open and open[oi] and open[oi].finished end
+	local function held(id) return (tonumber(K.GetItemCount(id, true)) or 0) >= 1 end
+	local function itemName(id) local it = C.Item(id); return (C.Name and C.Name("item", id)) or (it and it.name) or tostring(id) end
+	local function name(o) return (o.type == "item" and o.id and itemName(o.id)) or o.text or "" end
+	local placed = {}
 	for _, g in ipairs(step and step.goals or {}) do
 		local o = g.oi and r.objectives and r.objectives[g.oi]
-		local finished = o and open and open[g.oi] and open[g.oi].finished
-		if o and not finished and g.t ~= "accept" and g.t ~= "turnin" then
-			if outsideOnly(o) and located(g) then
-				out[#out + 1] = g
-			elseif o.type == "item" and type(o.madeFrom) == "table" and not (itemPlaces(o.id)) and not select(2, itemPlaces(o.id)) then
+		if o and not finished(g.oi) and g.t ~= "accept" and g.t ~= "turnin" and outsideOnly(o) and located(g) then
+			goals[#goals + 1] = g
+			placed[g.oi] = true
+		end
+	end
+	for oi, o in ipairs(r.objectives or {}) do
+		if not finished(oi) and not placed[oi] then
+			local within, outside = false, false
+			if o.type == "item" and o.id then within, outside = itemPlaces(o.id) end
+			if o.type == "item" and type(o.madeFrom) == "table" and not within and not outside then
+				-- A part in the bags is done.
 				for _, part in ipairs(o.madeFrom) do
-					local pg = partGoal(part, here)
-					if pg then
-						pg.title = r.title
-						out[#out + 1] = pg
+					if not held(part) then
+						local pg = partGoal(part, here)
+						if pg then
+							pg.title = r.title
+							goals[#goals + 1] = pg
+						else
+							local pIn, pOut = itemPlaces(part)
+							local list = (pIn and not pOut) and inside or other
+							list[#list + 1] = itemName(part)
+						end
 					end
 				end
+			elseif insideOnlyObjective(o) then
+				inside[#inside + 1] = name(o)
+			else
+				other[#other + 1] = name(o)
 			end
 		end
 	end
-	return out
+	return goals, inside, other
 end
 
 -- Whether the work's places put it over the pick-up detour: none in the
@@ -1646,7 +1705,7 @@ function Dungeons.OutsideWork(plan)
 	local function work(r, take, giver)
 		if not r or seen[r.id] then return end
 		seen[r.id] = true
-		local goals = workGoals(r, here)
+		local goals = Dungeons.WorkLeft(r, here)
 		if giver then
 			local there = {}
 			for _, g in ipairs(atGiver(r, giver)) do if g.item then there[g.item] = true end end
