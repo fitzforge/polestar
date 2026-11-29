@@ -245,7 +245,7 @@ local GOAL = rec({
 	-- nodes up (`count`), beasts' `levels`, `items`, the rank it asks (`skill`), the node kinds gathered there (`nodes`),
 	-- the creatures skinned there (`beasts`) and outline (`poly`), as the compiler writes them.
 	candidates = list(rec({ npc = N, npcName = S, map = N, x = N, y = N, z = N, f = S, faction = S, races = LS, classes = LS,
-		lvl = rec({ min = N, max = N }), rate = N, spawns = N, lap = N, gain = N, yield = N, spotsPacked = S,
+		lvl = rec({ min = N, max = N }), rate = N, spawns = N, lap = N, gain = N, yield = N,
 		respawn = N, starter = B, area = S, aid = N, near = B, count = N, levels = rec({ min = N, max = N }), items = S, skill = N,
 		nodes = S, beasts = S, poly = S })),
 	rewards = rec({ choices = list(REWARD_ITEM), items = list(REWARD_ITEM), xp = N, money = N }),
