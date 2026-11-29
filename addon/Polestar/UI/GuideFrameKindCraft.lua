@@ -784,13 +784,21 @@ ns.UI.GuideFrame.Part(function(GF)
 		add(short, where)
 		return out
 	end
-	-- No area safe at the character's level yet: which zone opens first, at which level, on one line (every kind
-	-- alike: "No safe veins yet  ·  Durotar from level 8"); a water the rank still keeps: from which skill.
-	local function areaSafeText(areas)
-		if areas.skillFrom then return format(L["A water opens at Fishing %d"], areas.skillFrom) end
+	-- No area safe at the character's level yet: which zone opens first, at which level (every kind alike: "No safe
+	-- veins yet  ·  Durotar from level 8"), fullest first for the row to keep the first that holds one line (psSubs:
+	-- then "Durotar from level 8", then "safe from 8"); a water the rank still keeps: from which skill.
+	local function areaSafeTexts(areas)
+		if areas.skillFrom then return { format(L["A water opens at Fishing %d"], areas.skillFrom) } end
 		local none = areas.verb == "fish" and L["No safe water yet"] or areas.verb == "herb" and L["No safe herbs yet"] or areas.verb == "skin" and L["No safe beasts yet"] or L["No safe veins yet"]
 		local from = areas.safeZone and format(L["%s from level %d"], areas.safeZone, areas.safeFrom) or format(L["from level %d"], areas.safeFrom)
-		return none .. DOT .. from
+		return { none .. DOT .. from, from, format(L["safe from %d"], areas.safeFrom) }
+	end
+	local function areaSafeText(areas)
+		return areaSafeTexts(areas)[1]
+	end
+	-- A way's sub-lines while none of its areas is safe yet (areaSafeTexts), else nil.
+	local function safeSubs(w)
+		return w.way == "gather" and w.areas and (w.areas.safeFrom or w.areas.skillFrom) and areaSafeTexts(w.areas) or nil
 	end
 	-- The area the pick left mined out: "Ox Hill is mined out for now".
 	local function areaOutText(areas)
@@ -1094,7 +1102,16 @@ ns.UI.GuideFrame.Part(function(GF)
 					h = rowButton(r, b, width - x)
 				else
 					r.psButtonRight = nil
+					if r.psSubs then UI.SetCounted(r.Sub, r.psSubs[1]) end
 					h = GF.MeasureRow(r, width - x)
+					-- A row with no button and sub-lines to pick from (the skill goal with no area safe yet): the fullest
+					-- that keeps one line.
+					for k = 2, #(r.psSubs or {}) do
+						local lh = r.Sub:GetLineHeight()
+						if not (lh and lh > 0) or r.Sub:GetStringHeight() <= lh * 1.5 then break end
+						UI.SetCounted(r.Sub, r.psSubs[k])
+						h = GF.MeasureRow(r, width - x)
+					end
 				end
 				-- An area's "Best" right after its name, which gives way first.
 				local best = r.psBest
@@ -1215,6 +1232,7 @@ ns.UI.GuideFrame.Part(function(GF)
 					if w.way ~= "gather" then sub = where and (wayText(w) .. DOT .. where) or wayText(w) end
 					UI.SetCounted(r.Sub, sub or "")
 					r.Sub:SetShown(sub ~= nil)
+					r.psSubs = safeSubs(w)
 					r.psWay, r.psItem = w, e
 					local listed = w.areas and w.current and not w.areas.safeFrom
 					W.SetButtonText(r.psButton, w.way == "buy" and searchable() and L["Buy list"] or L["Guide me"])
@@ -1250,6 +1268,7 @@ ns.UI.GuideFrame.Part(function(GF)
 						local sub = waySub(w, max(0, e.need - e.have))
 						UI.SetCounted(wr.Sub, sub or "")
 						wr.Sub:SetShown(sub ~= nil)
+						wr.psSubs = safeSubs(w)
 						wr.psWay, wr.psItem, wr.psIndent = w, e, 16
 						-- The way taken to gather in areas lists them under it, and they carry the Guide me buttons.
 						local listed = w.areas and w.current and not w.areas.safeFrom
@@ -1439,8 +1458,11 @@ ns.UI.GuideFrame.Part(function(GF)
 			local r = f.Goal
 			GF.PaintGatherRow(r, m.goal, m)
 			if areas.safeFrom or areas.skillFrom then
-				UI.SetCounted(r.Sub, areaSafeText(areas))
+				r.psSubs = areaSafeTexts(areas)
+				UI.SetCounted(r.Sub, r.psSubs[1])
 				r.Sub:Show()
+			else
+				r.psSubs = nil
 			end
 			r.psIndent = 0
 			list[1] = r
