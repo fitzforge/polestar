@@ -290,8 +290,8 @@ for _, r in ipairs(f.List) do
 				n = n + 1
 				if fs:IsTruncated() then bad[#bad + 1] = "cut: " .. plain(fs:GetText()) end
 				-- Its width plus the indent, the icon's column and the button's room fits the window.
-				if r.psButton and r.psButton:IsShown() and (r.psRightMin or 0) < r.psButton:GetWidth() then bad[#bad + 1] = "no room for the button: " .. plain(fs:GetText()) end
-				if (r.psIndent or 0) + TEXT_X + fs:GetWidth() + (r.psRightMin or 0) > width then bad[#bad + 1] = "past the edge: " .. plain(fs:GetText()) end
+				if r.psButton and r.psButton:IsShown() and (r.psButtonRight or 0) < r.psButton:GetWidth() then bad[#bad + 1] = "no room for the button: " .. plain(fs:GetText()) end
+				if (r.psIndent or 0) + TEXT_X + fs:GetWidth() + (r.psButtonRight or r.psRightMin or 0) > width then bad[#bad + 1] = "past the edge: " .. plain(fs:GetText()) end
 			end
 		end
 	end

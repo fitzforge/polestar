@@ -1214,15 +1214,26 @@ GF.Part(function(GF)
 			r.Alt:SetPoint("TOPRIGHT", r, "TOPRIGHT", -(right - 4), -2 - ROW_PAD)
 			right = right + 20
 		end
-		-- A skin that puts its own column at the edge (Atlas's count) asks
-		-- for at least that much room with r.psRightMin.
+		-- A skin that puts its own column at the edge asks for at least that much room with r.psRightMin; a region's
+		-- button at the edge (GuideFrameKindCraft's rowButton) with r.psButtonRight.
 		if r.psRightMin and r.psRightMin > right then right = r.psRightMin end
+		if r.psButtonRight and r.psButtonRight > right then right = r.psButtonRight end
+		-- The count column, left of all that: the row's own, or a skin's (r.psSkinCount, Atlas's in the row's font,
+		-- at r.psSkinCountInset from the edge where nothing stands there): never under a button.
 		local c = r.psCountCol
 		if c and c:IsShown() then
 			c:ClearAllPoints()
 			c:SetPoint("TOP", r.Text, "TOP", 0, 0)
 			c:SetPoint("RIGHT", r, "RIGHT", -(right - 4), 0)
 			right = right + math.ceil(c:GetUnboundedStringWidth()) + 8
+		end
+		local sc = r.psSkinCount
+		if sc and sc:IsShown() then
+			local inset = max(r.psSkinCountInset or 0, r.psButtonRight or 0)
+			sc:ClearAllPoints()
+			sc:SetPoint("TOP", r.Text, "TOP", 0, 0)
+			sc:SetPoint("RIGHT", r, "RIGHT", -inset, 0)
+			right = max(right, inset + math.ceil(sc:GetUnboundedStringWidth()) + 8)
 		end
 		local tw = max(40, width - TEXT_X - right)
 		r.Text:SetWidth(tw)

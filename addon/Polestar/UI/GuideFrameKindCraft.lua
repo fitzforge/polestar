@@ -182,12 +182,13 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 
 	-- A region's button at a goal row's right edge, in the middle of the row, with room above and below it (a look's
-	-- button may take the mouse a little past its edges); the row's text wraps clear of it.
+	-- button may take the mouse a little past its edges); the row's text wraps clear of it, and a count column (the
+	-- row's own or a skin's) stands left of it (GF.MeasureRow reads `psButtonRight`).
 	local function rowButton(row, b, width)
 		b:ClearAllPoints()
 		b:SetPoint("RIGHT", row, "RIGHT", -PAD, 0)
 		local shown = b:IsShown()
-		row.psRightMin = PAD + (shown and b:GetWidth() + 8 or 0)
+		row.psButtonRight = shown and (PAD + b:GetWidth() + 8) or nil
 		local h = GF.MeasureRow(row, width)
 		return shown and max(h, floor(b:GetHeight() + 16 + 0.5)) or h
 	end
@@ -896,6 +897,7 @@ ns.UI.GuideFrame.Part(function(GF)
 					h, g = fitButton(r, b, width - x, "icon-goto", b.Label:GetText(), nil, force)
 					glyph = glyph or g
 				else
+					r.psButtonRight = nil
 					h = GF.MeasureRow(r, width - x)
 				end
 				r:SetHeight(h)

@@ -580,6 +580,39 @@ emit({ get = GF.RegionFrame("get"):GetParent() == GF.parts.card, meter = GF.Regi
 	assert.deepEqual(out, { get: true, meter: true, shopping: true });
 });
 
+// A lone way is the item's own row with its count and its Guide me: the count stands left of the button in every
+// look and width, never under it (GF.MeasureRow: the region's psButtonRight before the count column, Polestar's
+// or Atlas's own).
+const COUNT_CLEAR = `
+at(2); GF.Layout(); stub.advance(1); GF.Layout()
+local function rightOf(f)
+	for i = 1, f:GetNumPoints() do local p, _, _, x = f:GetPoint(i); if p == "RIGHT" then return -x end end
+end
+local out = {}
+for _, r in ipairs(GF.RegionFrame("get").List) do
+	local b = r.psButton
+	local c = (r.psSkinCount and r.psSkinCount:IsShown() and r.psSkinCount) or (r.psCountCol and r.psCountCol:IsShown() and r.psCountCol)
+	if r:IsShown() and b and b:IsShown() and c then
+		out[#out + 1] = { count = c:GetText(), countRight = rightOf(c), buttonLeft = rightOf(b) + b:GetWidth(), atlas = c == r.psSkinCount }
+	end
+end
+emit(out)`;
+
+test('a lone way\'s row keeps its count clear of its Guide me: Polestar and Atlas, 340 and 260 px', () => {
+	const atlas = ['Polestar', { name: 'Polestar_Skins', files: ['Layouts/Atlas/Atlas.lua'] }];
+	for (const [name, setup, addons] of [
+		['Polestar 340', '', ['Polestar']],
+		['Polestar 260', 'Polestar.Set("ui.width", 260)', ['Polestar']],
+		['Atlas 340', 'Polestar.Set("ui.layout", "atlas")', atlas],
+		['Atlas 260', 'Polestar.Set("ui.layout", "atlas"); Polestar.Set("ui.width", 260)', atlas],
+	]) {
+		const out = runAddon({ stubs: ['stub_world.lua'], addons, script: script(setup, COUNT_CLEAR) }).emitted[0];
+		assert.equal(out.length, 1, `${name}: the vendor's row, its count and its button: ${JSON.stringify(out)}`);
+		assert.equal(out[0].atlas, name.startsWith('Atlas'), `${name}: the look's own count`);
+		assert.ok(out[0].countRight >= out[0].buttonLeft, `${name}: the count (${out[0].count}) ends ${out[0].countRight} from the edge, the button starts ${out[0].buttonLeft}`);
+	}
+});
+
 const REP = `{ id = "test/rep", pack = "test", title = "Darnassus Reputation", minLevel = 12, maxLevel = 60, category = "Reputation",
 	steps = {
 		{ title = "Cloth for Darnassus", goals = {
