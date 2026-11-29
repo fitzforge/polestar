@@ -516,7 +516,7 @@
 --   Southwest %s
 --   West %s
 --   Northwest %s
---   Gather %s and mine %s
+--   Gather and mine
 --   %s, %s and %d more
 --   %d herbs and veins
 --   No safe herbs or veins yet
@@ -5844,7 +5844,7 @@ L["Craft %s"] = "制作%s"
 L["Get %s"] = "获取%s"
 L["Mine %s"] = "开采%s"
 L["Gather %s"] = "采集%s"
-L["Gather %s and mine %s"] = "采集%s并开采%s"
+L["Gather and mine"] = "采集并开采"
 L["%s, %s and %d more"] = "%s、%s等另外 %d 个"
 L["Skin %s"] = "剥皮：%s"
 L["Pick one way"] = "选一种方式"

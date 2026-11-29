@@ -534,7 +534,7 @@
 --   Southwest %s
 --   West %s
 --   Northwest %s
---   Gather %s and mine %s
+--   Gather and mine
 --   %s, %s and %d more
 --   %d herbs and veins
 --   No safe herbs or veins yet
@@ -5862,7 +5862,7 @@ L["Craft %s"] = "Fabrique %s"
 L["Get %s"] = "Consiga %s"
 L["Mine %s"] = "Minere %s"
 L["Gather %s"] = "Colete %s"
-L["Gather %s and mine %s"] = "Colete %s e minere %s"
+L["Gather and mine"] = "Colete e minere"
 L["%s, %s and %d more"] = "%s, %s e mais %d"
 L["Skin %s"] = "Esfole %s"
 L["Pick one way"] = "Escolha um jeito"

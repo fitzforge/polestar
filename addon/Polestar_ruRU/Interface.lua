@@ -599,7 +599,7 @@
 --   Southwest %s
 --   West %s
 --   Northwest %s
---   Gather %s and mine %s
+--   Gather and mine
 --   %s, %s and %d more
 --   %d herbs and veins
 --   No safe herbs or veins yet
@@ -5927,7 +5927,7 @@ L["Craft %s"] = "Изготовить «%s»"
 L["Get %s"] = "Раздобыть: %s"
 L["Mine %s"] = "Добыть: %s"
 L["Gather %s"] = "Собрать: %s"
-L["Gather %s and mine %s"] = "Собрать: %s; добыть: %s"
+L["Gather and mine"] = "Собрать и добыть"
 L["%s, %s and %d more"] = "%s, %s и еще %d"
 L["Skin %s"] = "Снять шкуры: %s"
 L["Pick one way"] = "Выберите способ"

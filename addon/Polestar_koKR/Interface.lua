@@ -616,7 +616,7 @@
 --   Southwest %s
 --   West %s
 --   Northwest %s
---   Gather %s and mine %s
+--   Gather and mine
 --   %s, %s and %d more
 --   %d herbs and veins
 --   No safe herbs or veins yet
@@ -5944,7 +5944,7 @@ L["Craft %s"] = "%s 제작"
 L["Get %s"] = "%s 구하기"
 L["Mine %s"] = "%s 채광"
 L["Gather %s"] = "%s 채집"
-L["Gather %s and mine %s"] = "%s 채집 및 %s 채광"
+L["Gather and mine"] = "채집 및 채광"
 L["%s, %s and %d more"] = "%s, %s 외 %d개"
 L["Skin %s"] = "%s 무두질"
 L["Pick one way"] = "방법 하나를 고르세요"
