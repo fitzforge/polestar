@@ -27,7 +27,9 @@ const GUIDE = `{ id = "test/smith", pack = "test", title = "Blacksmithing 1-300"
 		{ title = "Everyone", section = 1, goals = { { t = "task", text = "Go on" } } },
 	} }`;
 
-const run = (body, guide = GUIDE) => runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: `
+// `atlas`: with Polestar_Skins' Atlas skin and layout loaded (tests/layout-atlas.test.js loads them the same way).
+const ATLAS = { name: 'Polestar_Skins', files: ['Skins/Atlas/Atlas.lua', 'Layouts/Atlas/Atlas.lua'] };
+const run = (body, guide = GUIDE, atlas = false) => runAddon({ stubs: ['stub_world.lua'], addons: atlas ? ['Polestar', ATLAS] : ['Polestar'], script: `
 w = stub.world
 w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
 w.moveTo(1429, 48, 42)
@@ -110,4 +112,27 @@ test('a specialisation named after its profession is said without it: the skill 
 	const out = run(`GF.Layout(); stub.advance(1)
 emit({ rows = rows() })`, guide);
 	assert.deepEqual(out.rows.filter((r) => r.spellIcon !== undefined && r.sub).map((r) => r.text), ['Dragonscale', 'Elemental']);
+});
+
+test('before a pick the choice leads the arrow nowhere on its own; a row\'s Guide me aims at its giver', () => {
+	const out = run(`GF.Layout(); stub.advance(1)
+local before = E.GetWaypoint() and true or false
+local r = GF.RegionFrame("choice").List[3]
+r.psButton:Click()
+stub.advance(0.5)
+local wp = E.GetWaypoint()
+emit({ before = before, after = wp and wp.map or false })`);
+	assert.equal(out.before, false, 'no option is the guide\'s way until the player picks one');
+	assert.equal(out.after, 1429, 'Guide me leads to Grumnus Steelshaper');
+});
+
+test('in Atlas the note is said once, under the choice: never again on the card of notes and optional goals', () => {
+	const out = run(`Polestar.Theme.SetLayout("atlas")
+GF.Layout(); if GF.Render then GF.Render() end; stub.advance(1); GF.Layout(); stub.advance(1)
+local notes = {}
+local opt = PolestarGuideFrameCards and PolestarGuideFrameCards.opt
+for _, fs in ipairs(opt and opt:IsShown() and opt.Notes or {}) do if fs:IsShown() then notes[#notes + 1] = fs:GetText() end end
+emit({ rows = rows(), notes = #notes, first = notes[1] or false })`, GUIDE, true);
+	assert.ok(out.rows.some((r) => r.line === 'Its quest makes it final; only unlearning Blacksmithing undoes it.'), 'under the choice');
+	assert.deepEqual({ notes: out.notes, first: out.first }, { notes: 0, first: false }, 'not on the card of notes');
 });

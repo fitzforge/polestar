@@ -1383,6 +1383,20 @@ function Own.specHolds(spell, group)
 	return state == "known" or state == "picked"
 end
 
+-- Whether goals (a step's) offer a specialisation choice none of whose options holds yet (none known or picked):
+-- such a step leads the arrow nowhere on its own, since no option is the guide's way; a row's Guide me aims at its
+-- giver (Engine.AimGoal).
+function Own.specOpen(goals)
+	local any = false
+	for _, goal in ipairs(goals) do
+		if goal.t == "spec" then
+			if Own.specHolds(goal.spell, goal.specs) then return false end
+			any = true
+		end
+	end
+	return any
+end
+
 function Own.predicateHolds(p)
 	local C, k, ok = Compat(), p.k, false
 	if k == "level" then
@@ -7761,6 +7775,7 @@ local function findWaypoint()
 		wp = here and waypointOf(here.g, aim, nil, here.s)
 		if wp then return wp end
 	end
+	if Own.specOpen(goals) then return nil end
 	if current == computed then
 		local wp = Own.lostAim() or Own.partyAim(current) or Own.timedAim()
 		if wp then return wp end
