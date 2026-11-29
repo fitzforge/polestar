@@ -836,7 +836,6 @@ fn the_known_flight_paths_survive_a_lost_character_save_from_the_account_wide_co
 				emit({ east = flags.taxi[2] == true, seen = flags.taxiSeen[0] == true, mirrored = m ~= nil and m.known == flags.taxi,
 					byName = PolestarFlightsDB["Testchar-Test Realm"] ~= nil })"#
 			),
-			..Default::default()
 		})
 		.remove(0)
 	};
@@ -898,7 +897,6 @@ fn a_new_character_with_a_deleted_ones_name_starts_with_none_of_its_flight_paths
 			local m = PolestarFlightsDB[stub.guid]
 			emit({ old = old, new = new, learnt = m ~= nil and m.known[2] == true })"#
 		),
-		..Default::default()
 	})
 	.remove(0);
 	assert_eq!(
