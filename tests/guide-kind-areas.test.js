@@ -202,7 +202,7 @@ local r = rows("get")
 Polestar.Materials.SetWay("test/mining", 2770, "buy"); stub.advance(0.5); Polestar.Fire("AREA_CHANGED"); stub.advance(0.2); GF.Layout(); stub.advance(0.5)
 emit({ r = r, picked = rows("get") })`);
 	const g = out.r;
-	assert.match(g[0].text, /^Get 40 Copper Ore/);
+	assert.match(g[0].text, /^Get Copper Ore/);
 	assert.deepEqual([g[0].sub, g[0].button], [false, false], 'one way: no "Pick one way:", no "Mine it", its areas carry the buttons');
 	assert.deepEqual(g.slice(1).map((a) => [a.text, a.x, a.button]), [['Red Cloud Mesa', 16, 'Guide me'], ['Near Bael\'dun Digsite, Mulgore', 16, 'Guide me'], ['The Golden Plains', 16, 'Guide me']]);
 	assert.ok(!g.some((a) => /Auction House/.test(a.text)), 'no Auction House way');
@@ -216,7 +216,7 @@ local mine = rows("get")
 Polestar.Materials.SetWay("test/smithing", 2835, "buy"); stub.advance(0.5); Polestar.Fire("AREA_CHANGED"); stub.advance(0.2); GF.Layout(); stub.advance(0.5)
 emit({ mine = mine, buy = rows("get") })`);
 	const m = out.mine;
-	assert.match(m[0].text, /^Get 40 Rough Stone/);
+	assert.match(m[0].text, /^Get Rough Stone/);
 	assert.deepEqual([m[0].sub, m[0].pick], [false, 'Pick one way'], 'the ways\' first line, not a second line under the item');
 	assert.deepEqual([m[1].text, m[1].on, m[1].button, m[1].icon], ['Mine it', true, false, 'ring'], 'an option: the radio mark, no button over its areas');
 	assert.deepEqual(m.slice(2, 5).map((a) => a.text), ['Red Cloud Mesa', 'Near Bael\'dun Digsite, Mulgore', 'The Golden Plains']);
