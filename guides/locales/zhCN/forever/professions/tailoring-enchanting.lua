@@ -103,7 +103,6 @@ return {
 	-- Step 19: Train Journeyman Tailoring
 	-- {skill:197} Tailoring
 	["Train Journeyman {skill:197}"] = "",
-	["Needs level 10."] = "",
 
 	-- Step 20: Train Journeyman Enchanting
 	-- {skill:333} Enchanting
@@ -197,7 +196,6 @@ return {
 	-- Step 40: Train Expert Tailoring
 	-- {skill:197} Tailoring
 	["Train Expert {skill:197}"] = "",
-	["Needs level 20."] = "",
 
 	-- Step 41: Learn Bolt of Mageweave
 	-- {spell:3865} Bolt of Mageweave
@@ -375,7 +373,6 @@ return {
 	-- Step 81: Train Artisan Tailoring
 	-- {skill:197} Tailoring
 	["Train Artisan {skill:197}"] = "",
-	["Needs level 35."] = "",
 
 	-- Step 82: Train Expert Enchanting
 	-- {skill:333} Enchanting
@@ -688,7 +685,7 @@ return {
 	-- {area:1517} Uldaman
 	["Go to {area:1517}"] = "",
 	-- {npc:11073} Annora
-	["Needs level 35. Only {npc:11073} trains Artisan, inside."] = "",
+	["Needs level 35. Only {npc:11073} trains Artisan."] = "",
 
 	-- Step 151: Train Artisan Enchanting · Annora
 	-- {skill:333} Enchanting · {npc:11073} Annora

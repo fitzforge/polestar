@@ -54,7 +54,6 @@ return {
 	-- Step 10: Train Journeyman Tailoring
 	-- {skill:197} Tailoring
 	["Train Journeyman {skill:197}"] = "",
-	["Needs level 10."] = "",
 
 	-- Step 11: Learn Bolt of Woolen Cloth
 	-- {spell:2964} Bolt of Woolen Cloth
@@ -144,7 +143,6 @@ return {
 	-- Step 30: Train Expert Tailoring
 	-- {skill:197} Tailoring
 	["Train Expert {skill:197}"] = "",
-	["Needs level 20."] = "",
 
 	-- Step 31: Learn Bolt of Mageweave
 	-- {spell:3865} Bolt of Mageweave
@@ -240,7 +238,6 @@ return {
 	-- Step 53: Train Artisan Tailoring
 	-- {skill:197} Tailoring
 	["Train Artisan {skill:197}"] = "",
-	["Needs level 35."] = "",
 
 	-- Step 54: Learn Black Mageweave Shoulders
 	-- {spell:12074} Black Mageweave Shoulders

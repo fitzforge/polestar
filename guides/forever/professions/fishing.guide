@@ -69,6 +69,7 @@ step Reach level 10
 
 step Train Journeyman Fishing
   tip Needs Fishing skill 50 and level 10.
+  level 10
   train Fishing Journeyman
 
 step Buy 5 Nightcrawlers
@@ -131,6 +132,7 @@ step Buy Expert Fishing - The Bass and You · Old Man Heming, Booty Bay
 
 step Read Expert Fishing - The Bass and You
   tip Teaches Expert Fishing: skill 125, level 20.
+  level 20
   train Fishing Expert "Read Expert Fishing - The Bass and You"
 
 step Buy 11 Bright Baubles
@@ -232,6 +234,7 @@ step Hand in Nat Pagle, Angler Extreme · Nat Pagle, Dustwallow Marsh
 
 step Train Artisan Fishing
   tip Nat Pagle teaches it after his quest.
+  level 35
   train Fishing Artisan
 
 step Buy 16 Bright Baubles

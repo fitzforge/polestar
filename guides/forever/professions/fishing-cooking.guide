@@ -135,6 +135,7 @@ step Cook 50 Brilliant Smallfish until Cooking 50
 step Train Journeyman Fishing
   only Human,Dwarf,Gnome,Skyborne,Tauren,Undead
   tip Needs level 10.
+  level 10
   train Fishing Journeyman
 
 step Buy 1 Shiny Bauble
@@ -206,6 +207,7 @@ step Fish until Fishing 75 · Fishing: Professions tab (K by default)
 step Train Journeyman Fishing
   only NightElf,Orc,Troll
   tip Needs level 10.
+  level 10
   train Fishing Journeyman
 
 step Fish 25 Raw Longjaw Mud Snapper · Fishing: Professions tab (K by default)
@@ -287,6 +289,7 @@ step Fish until Fishing 130 · Fishing: Professions tab (K by default)
 
 step Read Expert Fishing - The Bass and You
   tip Old Man Heming sells it; it needs level 20.
+  level 20
   train Fishing Expert "Buy and read Expert Fishing - The Bass and You (Expert Fishing)"
 
 step Buy 2 Shiny Baubles
@@ -437,6 +440,7 @@ section Cooking 150-225
 
 step Read Expert Cookbook
   tip Shandrina and Wulan sell it; it needs level 20.
+  level 20
   train Cooking Expert "Buy and read Expert Cookbook (Expert Cooking)"
 
 step Put a Shiny Bauble on the pole
@@ -662,6 +666,7 @@ step Hand in Nat Pagle, Angler Extreme · Nat Pagle, Dustwallow Marsh
 
 step Train Artisan Fishing
   tip Nat Pagle teaches it after his quest.
+  level 35
   train Fishing Artisan
 
 step Fish until Fishing 255 · Fishing: Professions tab (K by default)

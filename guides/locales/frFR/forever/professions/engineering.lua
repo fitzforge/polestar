@@ -77,7 +77,6 @@ return {
 	-- Step 15: Train Journeyman Engineering
 	-- {skill:202} Engineering
 	["Train Journeyman {skill:202}"] = "",
-	["Needs level 10."] = "",
 
 	-- Step 16: Learn Rough Copper Bomb
 	-- {spell:3923} Rough Copper Bomb
@@ -222,7 +221,6 @@ return {
 	-- Step 49: Train Expert Engineering
 	-- {skill:202} Engineering
 	["Train Expert {skill:202}"] = "",
-	["Needs level 20."] = "",
 
 	-- Step 50: Learn Bronze Framework
 	-- {spell:3953} Bronze Framework
@@ -347,7 +345,6 @@ return {
 	-- Step 78: Train Artisan Engineering
 	-- {skill:202} Engineering
 	["Train Artisan {skill:202}"] = "",
-	["Needs level 35."] = "",
 
 	-- Step 79: Learn Unstable Trigger
 	-- {spell:12591} Unstable Trigger

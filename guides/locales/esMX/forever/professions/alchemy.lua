@@ -54,7 +54,6 @@ return {
 	-- Step 11: Train Journeyman Alchemy
 	-- {skill:171} Alchemy
 	["Train Journeyman {skill:171}"] = "",
-	["Needs level 10."] = "",
 
 	-- Step 12: Learn Minor Mana Potion
 	-- {spell:2331} Minor Mana Potion
@@ -145,7 +144,6 @@ return {
 	-- Step 32: Train Expert Alchemy
 	-- {skill:171} Alchemy
 	["Train Expert {skill:171}"] = "",
-	["Needs level 20."] = "",
 
 	-- Step 33: Learn Elixir of Fire Power
 	-- {spell:7845} Elixir of Fire Power
@@ -219,7 +217,6 @@ return {
 	-- Step 49: Train Artisan Alchemy
 	-- {skill:171} Alchemy
 	["Train Artisan {skill:171}"] = "",
-	["Needs level 35."] = "",
 
 	-- Step 50: Use Recipe: Nature Protection Potion
 	["Taught at 195, earlier in the guide."] = "",

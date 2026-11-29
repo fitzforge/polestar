@@ -67,7 +67,6 @@ return {
 	-- Step 14: Train Journeyman Alchemy
 	-- {skill:171} Alchemy
 	["Train Journeyman {skill:171}"] = "",
-	["Needs level 10."] = "",
 
 	-- Step 15: Train Journeyman Herbalism
 	-- {skill:182} Herbalism
@@ -194,7 +193,6 @@ return {
 	-- Step 44: Train Expert Alchemy
 	-- {skill:171} Alchemy
 	["Train Expert {skill:171}"] = "",
-	["Needs level 20."] = "",
 
 	-- Step 45: Learn Elixir of Fire Power
 	-- {spell:7845} Elixir of Fire Power
@@ -291,7 +289,6 @@ return {
 	-- Step 66: Train Artisan Alchemy
 	-- {skill:171} Alchemy
 	["Train Artisan {skill:171}"] = "",
-	["Needs level 35."] = "",
 
 	-- Step 67: Use Recipe: Nature Protection Potion
 	["Taught at 195, earlier in the guide."] = "",

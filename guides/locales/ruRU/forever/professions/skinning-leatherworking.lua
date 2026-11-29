@@ -115,7 +115,6 @@ return {
 	-- Step 23: Train Journeyman Leatherworking
 	-- {skill:165} Leatherworking
 	["Train Journeyman {skill:165}"] = "",
-	["Needs level 10."] = "",
 
 	-- Step 24: Learn Embossed Leather Pants
 	-- {spell:3759} Embossed Leather Pants
@@ -283,7 +282,6 @@ return {
 	-- Step 59: Train Expert Leatherworking
 	-- {skill:165} Leatherworking
 	["Train Expert {skill:165}"] = "",
-	["Needs level 20."] = "",
 
 	-- Step 60: Learn Barbaric Shoulders
 	-- {spell:7151} Barbaric Shoulders
@@ -366,7 +364,6 @@ return {
 	-- Step 77: Train Artisan Leatherworking
 	-- {skill:165} Leatherworking
 	["Train Artisan {skill:165}"] = "",
-	["Needs level 35."] = "",
 
 	-- Step 78: Learn Nightscape Pants
 	-- {spell:10548} Nightscape Pants

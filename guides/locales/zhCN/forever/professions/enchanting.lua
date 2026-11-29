@@ -64,7 +64,6 @@ return {
 	-- Step 11: Train Journeyman Enchanting
 	-- {skill:333} Enchanting
 	["Train Journeyman {skill:333}"] = "",
-	["Needs level 10."] = "",
 
 	-- Step 12: Learn Enchant Bracer - Minor Stamina
 	-- {spell:7457} Enchant Bracer - Minor Stamina
@@ -180,7 +179,6 @@ return {
 	-- Step 36: Train Expert Enchanting
 	-- {skill:333} Enchanting
 	["Train Expert {skill:333}"] = "",
-	["Needs level 20."] = "",
 
 	-- Step 37: Learn Runed Golden Rod
 	-- {spell:13628} Runed Golden Rod
@@ -297,7 +295,7 @@ return {
 	-- {area:1517} Uldaman
 	["Go to {area:1517}"] = "",
 	-- {npc:11073} Annora
-	["Needs level 35. Only {npc:11073} trains Artisan, inside."] = "",
+	["Needs level 35. Only {npc:11073} trains Artisan."] = "",
 
 	-- Step 62: Train Artisan Enchanting · Annora
 	-- {skill:333} Enchanting · {npc:11073} Annora

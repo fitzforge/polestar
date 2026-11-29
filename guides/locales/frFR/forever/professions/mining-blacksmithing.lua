@@ -88,7 +88,6 @@ return {
 	-- Step 19: Train Journeyman Blacksmithing
 	-- {skill:164} Blacksmithing
 	["Train Journeyman {skill:164}"] = "",
-	["Needs level 10."] = "",
 
 	-- Step 20: Learn Smelt Gold
 	-- {spell:3308} Smelt Gold
@@ -250,7 +249,6 @@ return {
 	-- Step 66: Train Expert Blacksmithing
 	-- {skill:164} Blacksmithing
 	["Train Expert {skill:164}"] = "",
-	["Needs level 20."] = "",
 
 	-- Step 67: Learn Green Iron Bracers
 	-- {spell:3501} Green Iron Bracers
@@ -377,7 +375,6 @@ return {
 	-- Step 100: Train Artisan Blacksmithing
 	-- {skill:164} Blacksmithing
 	["Train Artisan {skill:164}"] = "",
-	["Needs level 35."] = "",
 
 	-- Step 101: Buy Plans: Mithril Spurs at the Auction House
 	-- {item:7989} Plans: Mithril Spurs
