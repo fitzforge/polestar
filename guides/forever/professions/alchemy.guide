@@ -126,7 +126,7 @@ step Get 10 Peacebloom
   auction 2447 x10
 
 step Train Journeyman Alchemy
-  tip Needs level 10.
+  level 10
   train Alchemy Journeyman
 
 step Learn Minor Mana Potion
@@ -270,7 +270,7 @@ step Get 15 Kingsblood
   auction 3356 x15
 
 step Train Expert Alchemy
-  tip Needs level 20.
+  level 20
   train Alchemy Expert
 
 step Learn Elixir of Fire Power
@@ -388,7 +388,7 @@ step Get 26 Stranglekelp
   auction 3820 x26
 
 step Train Artisan Alchemy
-  tip Needs level 35.
+  level 35
   train Alchemy Artisan
 
 step Use Recipe: Nature Protection Potion

@@ -52,7 +52,9 @@ pin lead to, or any station with the nearest pinned), how many, and what finishe
   steps and every band have their own section, so a get's count is what the bags must hold.
 - **Buy N <vendor good>**: a section's vendor goods at one stop.
 - **Train <Rank> <Profession>** after the first gets of its section (one trip trains it and learns the
-  first recipe); **Learn <recipe>** (`learn <spell> npc <the section's teachers>`, or from plans in the bags).
+  first recipe), with the rank's level gate as a goal of the step (`level N`: the data's Journeyman 10, Expert 20,
+  Artisan 35, or the route's where higher), so the step holds and says so until then; **Learn <recipe>** (`learn
+  <spell> npc <the section's teachers>`, or from plans in the bags).
   On that visit the player also learns every recipe a later band of the rank uses that the skill already
   allows (outside forks), so no recipe takes a second trip that the first could have taught.
 - A rank from a book: the section's recipes the trainers already teach at its start first (**Learn** on the

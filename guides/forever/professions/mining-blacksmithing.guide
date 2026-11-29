@@ -205,7 +205,7 @@ step Mine 120 Coarse Stone
   auction 2836 x120
 
 step Train Journeyman Blacksmithing
-  tip Needs level 10.
+  level 10
   train Blacksmithing Journeyman
 
 step Learn Smelt Gold
@@ -635,7 +635,7 @@ step Smelt 240 Iron Bars
   craft 3307 x240
 
 step Train Expert Blacksmithing
-  tip Needs level 20.
+  level 20
   train Blacksmithing Expert npc 4258 only Alliance
   train Blacksmithing Expert npc 3355 only Horde
 
@@ -1797,7 +1797,7 @@ step Hand in The Way of the Weaponsmith
 section Blacksmithing 210-225
 
 step Train Artisan Blacksmithing
-  tip Needs level 35.
+  level 35
   train Blacksmithing Artisan npc 2836
 
 step Buy Plans: Mithril Spurs at the Auction House
