@@ -301,6 +301,44 @@ function samples(poly) {
 	return out;
 }
 
+// The zone (uiMapID) of a world point's ground, as the walking maps have it (the walking grid's chunk zones,
+// nav/router.js zoneAt: the data the addon's Polestar_Nav packs carry for Nav's Danger.ZoneAt), 0 where the grid has
+// no chunk. `ctx.zoneAt` (pt -> uiMapID) stands in for it (tests). The grid is POLESTAR_GRID or data/local/nav4.
+let gridZones = null;
+function zoneAt(ctx) {
+	if (ctx.zoneAt) return ctx.zoneAt;
+	if (!gridZones) {
+		const R = require('../../nav/router');
+		if (!fs.existsSync(path.join(R.GRID_DIR, 'index.json'))) throw new Error(`gathering areas need the walking grid for the zones under their outlines: none at ${R.GRID_DIR} (set POLESTAR_GRID)`);
+		const router = R.open(R.GRID_DIR, { fingerprint: false });
+		gridZones = (pt) => router.zoneAt(pt.c, pt.wx, pt.wy) || 0;
+	}
+	return gridZones;
+}
+
+// The zones whose ground is `map`'s own: the map, and for a city under another zone's ground the zone the walking grid
+// files it under (CITY_GROUND: Ironforge inside Dun Morogh's mountain, Undercity under Tirisfal's ruins; the other
+// capitals' ground is their own, Thunder Bluff's mesa included). -> Set(uiMapID)
+const CITY_GROUND = { 1455: 1426, 1458: 1420 };
+function homeOf(map) {
+	return new Set(CITY_GROUND[map] ? [map, CITY_GROUND[map]] : [map]);
+}
+
+// The ground inside an outline on `map` (samples): `foreign`, the samples of another zone's ground (homeOf); `top`, the
+// highest level a sample asks for `faction` (loop.js pointLevels; Infinity where one is by an elite or the other
+// faction's town). -> { foreign: [{ pt }], top }
+function groundOf(ctx, map, poly, faction) {
+	const at = zoneAt(ctx);
+	const home = homeOf(map);
+	const s = samples(poly);
+	const foreign = s.filter((p) => {
+		const z = at(p.pt);
+		return z !== 0 && !home.has(z);
+	});
+	const lv = pointLevels(ctx, map, s, faction);
+	return { foreign, top: lv.reduce((t, l) => Math.max(t, l === null ? Infinity : l), 1) };
+}
+
 // The `share` quantile of `values`, each weighed by `weights`.
 function quantile(values, weights, share) {
 	const order = values.map((v, i) => [v, weights[i]]).sort((a, b) => a[0] - b[0]);
@@ -565,14 +603,19 @@ function tierAreas(ctx, prof, map, open, { faction, respawn, maxLevel, every = [
 		list = list.filter((p) => p.lv <= level);
 		if (list.length < T.minNodes) continue;
 		// Every spawn of the area's kinds inside its outline is one the player meets there (the spawn markers show
-		// them all, not only the safe nodes the outline is drawn round). One by an elite or the other faction's town
-		// (no level) trims the outline: the area's node nearest it and those within TRIM_YARDS of it go and the
-		// outline is drawn again, up to TRIM_TRIES times; the area is left out when too few nodes stay or one is
-		// still inside. Then the area asks the level LEVEL_SHARE (80%) of the spawns inside ask.
+		// them all, not only the safe nodes the outline is drawn round), and all the ground inside it is the area's
+		// own zone (the arrow leads in at its nearest edge). A spawn by an elite or the other faction's town (no
+		// level), or ground of another zone (groundOf), trims the outline: for each, the area's node nearest it and
+		// those within TRIM_YARDS of it go and the outline is drawn again, up to TRIM_TRIES times; the area is left
+		// out when too few nodes stay or one is still inside. Then the area asks the level LEVEL_SHARE (80%) of the
+		// spawns inside ask; `groundTop` is the highest level its ground asks (a starting area's own needs all of it
+		// safe: build.js).
 		let poly = outline(list);
 		let met = spawnsIn(every, poly);
-		for (let k = 0; k < TRIM_TRIES && met.some((p) => p.lv === null); k++) {
-			for (const b of met.filter((p) => p.lv === null)) {
+		let ground = groundOf(ctx, map, poly, faction);
+		const bad = () => [...met.filter((p) => p.lv === null), ...ground.foreign];
+		for (let k = 0; k < TRIM_TRIES && bad().length; k++) {
+			for (const b of bad()) {
 				let nearest = null;
 				for (const p of list) if (!nearest || dist(p.pt, b.pt) < dist(nearest.pt, b.pt)) nearest = p;
 				list = list.filter((p) => p !== nearest && dist(p.pt, b.pt) >= TRIM_YARDS);
@@ -580,8 +623,9 @@ function tierAreas(ctx, prof, map, open, { faction, respawn, maxLevel, every = [
 			if (list.length < T.minNodes) break;
 			poly = outline(list);
 			met = spawnsIn(every, poly);
+			ground = groundOf(ctx, map, poly, faction);
 		}
-		if (list.length < T.minNodes || list.reduce((s, p) => s + up(p), 0) < T.minUp || met.some((p) => p.lv === null)) continue;
+		if (list.length < T.minNodes || list.reduce((s, p) => s + up(p), 0) < T.minUp || bad().length) continue;
 		if (met.length) level = Math.max(level, quantile(met.map((p) => p.lv), met.map(() => 1), T.levelShare));
 		if (level > maxLevel) continue;
 		const nodes = list.reduce((s, p) => s + up(p), 0);
@@ -607,6 +651,7 @@ function tierAreas(ctx, prof, map, open, { faction, respawn, maxLevel, every = [
 			live,
 			poly: poly.map((q) => toMap(ctx, map, q, live)),
 			centre: centroid(list),
+			groundTop: ground.top,
 		};
 		area.score = gain / (Math.max(walk, respawn * RUN) + (prof.stopYards || 0) * nodes);
 		if (prof.skins) {
@@ -618,4 +663,4 @@ function tierAreas(ctx, prof, map, open, { faction, respawn, maxLevel, every = [
 	return out;
 }
 
-module.exports = { areasIn, rankScore, skillLevel, sweepSeconds, subzonesOf, floorOf, markedSpawns, quantile, RUN, LEVEL_DECAY, DEFAULTS };
+module.exports = { areasIn, rankScore, skillLevel, sweepSeconds, subzonesOf, floorOf, markedSpawns, samples, zoneAt, homeOf, groundOf, quantile, RUN, LEVEL_DECAY, DEFAULTS };
