@@ -578,9 +578,6 @@
 --   %d pools
 --   %d veins
 --   About %s
---   Skin %s
---   Mine %s
---   Gather %s
 --   Fish for %s
 --   %s near %s, %s
 --   %s in %s
@@ -928,9 +925,6 @@ L["%s at %s"] = "%s - %s"
 L["Buy a rune at %s"] = "%s에게서 룬 구입"
 L["Buy a rune and cast %s to save about %s"] = "룬을 사서 %s 시전, 약 %s 절약"
 L["You are out of Runes of Teleportation and this vendor sells them: buying one and teleporting beats the flight on your route."] = "순간이동의 룬이 다 떨어졌고 이 상인이 팝니다: 하나 사서 순간이동하는 편이 경로의 비행보다 빠릅니다."
-L["Skin %s"] = "%s 무두질"
-L["Mine %s"] = "%s 채광"
-L["Gather %s"] = "%s 채집"
 L["Fish for %s"] = "%s 낚시"
 L["%s near %s, %s"] = "%s, %s 근처(%s)"
 L["%s in %s"] = "%s, %s에서"

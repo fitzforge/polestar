@@ -352,9 +352,6 @@
 --   %d pools
 --   %d veins
 --   About %s
---   Skin %s
---   Mine %s
---   Gather %s
 --   Fish for %s
 --   %s near %s, %s
 --   %s in %s
@@ -713,9 +710,6 @@ L["%s at %s"] = "%s bei %s"
 L["Buy a rune at %s"] = "Rune kaufen bei %s"
 L["Buy a rune and cast %s to save about %s"] = "Kauf eine Rune und wirke %s, das spart etwa %s"
 L["You are out of Runes of Teleportation and this vendor sells them: buying one and teleporting beats the flight on your route."] = "Du hast keine Runen der Teleportation mehr und dieser Händler verkauft sie: Eine kaufen und teleportieren ist schneller als der Flug auf deiner Route."
-L["Skin %s"] = "%s häuten"
-L["Mine %s"] = "%s abbauen"
-L["Gather %s"] = "%s sammeln"
 L["Fish for %s"] = "Nach %s angeln"
 L["%s near %s, %s"] = "%s nahe %s, %s"
 L["%s in %s"] = "%s in %s"

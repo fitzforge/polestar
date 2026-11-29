@@ -578,9 +578,6 @@
 --   %d pools
 --   %d veins
 --   About %s
---   Skin %s
---   Mine %s
---   Gather %s
 --   Fish for %s
 --   %s near %s, %s
 --   %s in %s
@@ -928,9 +925,6 @@ L["%s at %s"] = "%2$s 處的 %1$s"
 L["Buy a rune at %s"] = "在%s處購買符文"
 L["Buy a rune and cast %s to save about %s"] = "購買符文並施放%s，約可節省%s"
 L["You are out of Runes of Teleportation and this vendor sells them: buying one and teleporting beats the flight on your route."] = "你的傳送符文用完了，而這位商人有販售：買一個再傳送比你路線上的飛行更快。"
-L["Skin %s"] = "剝皮：%s"
-L["Mine %s"] = "採礦：%s"
-L["Gather %s"] = "採集：%s"
 L["Fish for %s"] = "釣魚：%s"
 L["%s near %s, %s"] = "%s（%s附近，%s）"
 L["%s in %s"] = "%s（%s）"
