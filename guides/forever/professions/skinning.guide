@@ -58,14 +58,14 @@ step Skin beasts of level 1-10 until 50
   area Elwynn Forest "Forest's Edge" lvl 5 count 27 lap 686 gain 21.7 levels 4-5 only Alliance starter respawn 300 beasts 525:23,113:4 at 37.8,77.6 39.8,77.4 38.5,70.5 35.4,65.6 27.6,66.7 26.9,71.1 26.8,74.5 33.7,77.4
   area Zephras Isle "Shen'dar Highlands" lvl 7 count 418 lap 6271 gain 336.1 levels 5-7 only Skyborne,Alliance live respawn 300 beasts 251661:98,251245:93,271712:65,250868:54,250928:44,251284:33,251291:31 at 44.8,68.4 51.8,65.9 53.4,64.2 54.2,60.6 53.6,58.5 34.2,51.8 33.1,53.6 33.5,55.8 34.5,57.8 43.3,67.5
   area Zephras Isle "Shen'dar Highlands" near lvl 7 count 265 lap 4086 gain 213.1 levels 5-7 only Skyborne,Alliance live respawn 300 beasts 251661:75,251245:60,271712:54,250868:46,250928:30 at 46.7,66.3 48.4,64.8 49.6,60.7 49.0,58.2 47.6,55.4 45.6,54.6 43.5,55.8 41.4,60.2 41.6,62.2 43.6,65.9
+  area Zephras Isle "Shen'dar Highlands" near lvl 7 count 220 lap 3443 gain 176.9 levels 5-7 only Skyborne,Horde live respawn 300 beasts 251661:71,250868:50,251245:47,271712:40,250928:12 at 44.9,63.1 46.6,61.8 48.3,58.5 48.0,55.4 46.0,52.3 44.9,51.8 41.7,54.2 40.3,59.0 41.2,61.9 43.1,63.5
+  area Elwynn Forest "Goldshire" near lvl 5 count 22 lap 614 gain 17.7 levels 1-5 only Alliance starter respawn 300 beasts 525:11,113:10,299:1 at 41.2,76.5 42.1,76.5 44.4,73.1 44.9,69.9 43.4,62.0 43.2,61.7 33.5,58.4 34.0,61.7
   area Teldrassil "Dolanaar" lvl 5 count 18 lap 557 gain 14.5 levels 5-5 only Alliance starter respawn 300 beasts 2042:18 at 54.4,65.8 60.1,63.8 62.7,61.8 63.4,61.0 63.4,60.2 62.1,58.7 53.2,55.0 51.1,59.1 52.2,62.4 52.4,62.8
-  area Tirisfal Glades "Stillwater Pond" lvl 7 count 130 lap 2310 gain 104.5 levels 1-7 only Horde respawn 300 beasts 1553:46,1547:32,1548:32,1513:16,1512:4 at 41.4,66.5 48.9,59.6 49.9,54.6 48.5,44.5 44.8,39.5 37.2,37.9 31.8,56.5 32.2,58.5 35.0,63.7 36.6,65.2
+  area Tirisfal Glades "Stillwater Pond" near lvl 7 count 127 lap 2268 gain 102.1 levels 1-7 only Horde respawn 300 beasts 1553:44,1547:32,1548:31,1513:16,1512:4 at 41.4,66.5 48.9,59.6 49.9,54.5 48.5,44.5 42.7,39.6 40.1,38.7 37.6,40.6 31.8,56.5 35.0,63.7 36.6,65.2
   area Dun Morogh "Brewnall Village" near lvl 7 count 84 lap 1649 gain 67.5 levels 5-7 only Alliance respawn 300 beasts 1196:26,1127:24,1201:20,1125:6,1128:4,1131:3,1126:1 at 35.0,59.3 39.1,43.2 39.4,39.9 35.5,35.1 34.3,34.4 31.0,34.8 27.2,38.6 24.9,46.3 24.9,56.4 31.4,58.8
-  area Zephras Isle "Falaath Village" lvl 7 count 55 lap 1086 gain 44.2 levels 5-6 only Skyborne,Horde live respawn 300 beasts 251245:22,251661:18,271712:11,250868:4 at 53.4,59.3 54.2,53.7 53.8,51.7 51.2,49.8 50.5,49.4 45.9,54.1 45.5,56.4 45.5,57.0 45.6,57.6
   area Tirisfal Glades "Brill" near lvl 7 count 74 lap 1478 gain 59.5 levels 5-7 only Horde respawn 300 beasts 1553:38,1547:19,1548:17 at 55.2,66.9 65.4,62.2 67.7,56.5 66.6,49.7 63.2,47.1 51.4,47.8 50.5,50.0 49.5,61.1 50.3,63.8 52.5,65.8
   area Dun Morogh "The Tundrid Hills" lvl 7 count 45 lap 956 gain 36.2 levels 6-7 only Alliance respawn 300 beasts 1201:19,1127:18,1126:4,1196:4 at 58.5,62.1 64.4,60.9 65.5,60.3 63.0,54.8 59.2,49.1 57.7,49.6 55.9,51.6 55.6,52.1 55.1,55.6 56.1,60.6
   area Tirisfal Glades "Brill" near lvl 6 count 24 lap 693 gain 19.3 levels 5-5 only Horde respawn 300 beasts 1547:24 at 65.0,62.8 68.9,58.5 68.2,53.0 64.7,42.2 62.5,38.4 60.3,39.5 54.7,53.6
-  area Zephras Isle "Falaath Village" lvl 8 count 150 lap 2443 gain 120.6 levels 5-8 only Skyborne,Horde live respawn 300 beasts 251245:47,250928:31,271712:27,251661:23,254588:12,250868:10 at 47.4,62.8 53.6,60.5 54.3,60.0 53.4,52.9 52.8,51.9 51.5,50.5 50.4,49.7 48.9,49.1 47.5,54.7 46.8,60.6
   area Zephras Isle "Shen'dar Highlands" near lvl 8 count 151 lap 2464 gain 121.4 levels 5-6 only Skyborne,Alliance live respawn 300 beasts 251245:58,251661:48,271712:28,250868:17 at 47.3,71.7 53.1,67.6 54.2,66.8 54.8,61.0 54.1,53.1 53.6,51.3 50.7,49.5 41.5,61.0 42.6,65.9 43.0,67.3
   area Elwynn Forest "Jerod's Landing" near lvl 8 count 149 lap 2480 gain 119.8 levels 4-8 only Alliance respawn 300 beasts 524:63,822:38,525:25,1922:21,113:2 at 45.3,87.0 54.9,87.2 64.7,81.2 66.4,78.9 66.4,75.7 61.3,60.4 56.6,57.7 49.1,59.9 43.3,69.0 42.5,78.1
   area Dun Morogh "Shimmer Ridge" near lvl 7 count 44 lap 1003 gain 35.4 levels 6-7 only Alliance respawn 300 beasts 1127:17,1201:9,1126:7,1196:6,1131:5 at 45.5,44.0 46.2,42.9 44.4,29.1 44.0,29.0 41.4,28.3 34.0,29.8 33.3,30.7 30.0,35.1
@@ -77,31 +77,27 @@ step Skin beasts of level 1-10 until 50
   area Durotar "Razormane Grounds" lvl 8 count 100 lap 1955 gain 80.4 levels 6-7 only Horde respawn 300 beasts 3099:47,3126:34,3122:19 at 40.4,51.5 42.9,51.0 52.2,46.3 51.9,37.4 51.4,34.2 45.7,30.5 41.9,30.7 36.8,33.3 35.2,37.7 37.4,46.9
   area Elwynn Forest "Tower of Azora" near lvl 8 count 92 lap 1805 gain 74.0 levels 4-7 only Alliance respawn 300 beasts 1922:41,524:32,525:19 at 67.4,83.5 73.7,67.5 72.6,62.8 69.6,56.5 56.0,57.9 53.1,59.6 51.3,62.4 50.0,70.7 51.4,78.7 56.9,83.6
   area Mulgore "Thunderhorn Water Well" near lvl 8 count 86 lap 1728 gain 69.2 levels 6-7 only Horde respawn 300 beasts 2959:48,3035:35,2956:3 at 47.2,50.8 54.9,47.5 56.2,46.4 56.6,41.9 56.4,36.8 52.3,32.4 45.7,29.7 40.4,42.2 40.9,45.4 43.8,49.4
-  area Zephras Isle "Fairweather Stables" near lvl 9 count 186 lap 2957 gain 149.6 levels 8-10 only Skyborne,Horde live respawn 300 beasts 251707:96,250874:82,254588:8 at 51.9,87.2 54.5,81.8 55.0,79.5 54.6,77.0 51.9,74.1 50.1,73.8 48.1,74.5 46.8,78.9 46.8,80.1 48.1,86.5
-  area Teldrassil "Lake Al'Ameth" lvl 7 count 28 lap 814 gain 22.5 levels 5-7 only Alliance respawn 300 beasts 2042:20,2043:8 at 56.7,74.7 61.6,74.2 62.8,73.6 63.7,72.9 69.3,54.9 68.5,53.4 53.2,55.0 52.3,58.1 52.2,62.2 55.4,73.0
   area Elwynn Forest "Tower of Azora" lvl 8 count 55 lap 1200 gain 44.2 levels 7-8 only Alliance respawn 300 beasts 1922:32,822:17,524:6 at 66.7,83.7 76.4,68.6 78.0,60.1 68.9,56.1 59.6,59.2 65.4,82.5
   area Durotar "Sen'jin Village" lvl 5 count 8 lap 414 gain 6.4 levels 5-5 only Horde starter respawn 300 beasts 3125:8 at 54.7,81.1 58.7,71.7 58.8,70.3 57.6,70.2 51.7,73.7
   area Durotar "Razormane Grounds" lvl 9 count 138 lap 2353 gain 111.0 levels 6-9 only Horde respawn 300 beasts 3099:43,3126:34,3100:24,3122:17,3123:12,3127:7,3130:1 at 39.4,52.7 41.1,52.5 46.4,48.8 48.8,40.1 47.3,35.0 43.6,31.6 36.9,30.2 35.1,32.4 34.4,43.4 35.4,49.5
   area Teldrassil "Gnarlpine Hold" near lvl 7 count 19 lap 589 gain 15.3 levels 5-7 only Alliance respawn 300 beasts 2043:17,2042:2 at 50.3,79.9 51.0,79.7 54.5,72.5 51.8,61.6 51.2,60.7 39.3,69.0 42.6,74.6
   area Durotar "Razormane Grounds" lvl 7 count 22 lap 692 gain 17.7 levels 6-6 only Horde respawn 300 beasts 3099:22 at 39.9,49.7 42.6,48.5 54.1,34.8 53.9,32.4 53.6,30.9 41.7,30.8 40.0,32.2 37.6,35.7
-  area Mulgore "Winterhoof Water Well" near lvl 8 count 65 lap 1568 gain 52.3 levels 3-7 only Horde respawn 300 beasts 2959:24,2958:22,3035:11,2956:7,2966:1 at 55.0,76.1 57.9,73.9 62.3,69.8 63.0,54.2 57.6,50.7 56.2,50.6 47.1,69.4 47.8,70.2
+  area Mulgore "Bael'dun Digsite" near lvl 8 count 31 lap 743 gain 24.9 levels 5-8 only Horde respawn 300 beasts 3035:14,2959:11,2957:3,2956:2,2958:1 at 34.7,53.4 40.1,46.4 41.3,37.5 34.5,35.0 33.9,42.4
   area Tirisfal Glades "Brightwater Lake" lvl 8 count 34 lap 840 gain 27.3 levels 5-7 only Horde respawn 300 beasts 1548:31,1553:2,1547:1 at 72.9,44.6 77.4,34.9 74.5,28.0 73.1,27.7 69.6,27.5 62.7,33.7 61.6,37.1
-  area Elwynn Forest "Goldshire" lvl 5 count 6 lap 386 gain 4.8 levels 4-4 only Alliance starter respawn 300 beasts 525:6 at 35.2,64.6 36.4,63.6 37.6,60.4 33.6,58.3 34.0,63.2
   area Durotar "Skull Rock" lvl 9 count 40 lap 871 gain 32.2 levels 7-9 only Horde respawn 300 beasts 3100:21,3127:9,3123:8,3126:2 at 55.5,21.2 56.4,18.9 56.7,17.4 56.0,12.4 54.7,10.2 51.5,11.1 49.7,12.5 49.2,17.8 52.7,20.2
-  area Elwynn Forest "Goldshire" near lvl 6 count 6 lap 386 gain 4.8 levels 4-4 only Alliance respawn 300 beasts 525:6 at 35.0,63.6 36.0,62.1 31.7,54.4 31.5,55.2
   area Teldrassil "Starbreeze Village" lvl 5 count 3 lap 343 gain 2.4 levels 5-5 only Alliance starter respawn 300 beasts 2042:3 at 69.3,55.9 68.1,53.1 66.4,54.2
   area Loch Modan "Silver Stream Mine" near lvl 10 count 24 lap 652 gain 19.3 levels 10-10 only Alliance respawn 300 beasts 1190:24 at 29.6,48.4 37.9,41.2 39.0,39.0 39.4,36.9 40.6,28.9 30.3,13.8 24.7,12.5 23.4,20.4 26.4,40.2
   area Silverpine Forest "Malden's Orchard" near lvl 10 count 16 lap 529 gain 12.9 levels 10-10 only Horde respawn 300 beasts 1765:16 at 65.7,11.4 70.9,7.0 70.6,6.8 65.2,4.7 64.2,4.9 63.0,7.4
   area Elwynn Forest "Tower of Azora" lvl 7 count 4 lap 357 gain 3.2 levels 7-7 only Alliance respawn 300 beasts 1922:3,524:1 at 72.6,80.9 74.5,63.8 73.9,62.3 72.6,62.0
   area Teldrassil "Pools of Arlithrien" lvl 7 count 4 lap 357 gain 3.2 levels 7-7 only Alliance respawn 300 beasts 2043:4 at 40.7,60.3 41.4,57.1 40.5,54.7 39.9,55.1
+  area Darkshore "Auberdine" lvl 12 count 24 lap 759 gain 19.3 levels 10-10 only Alliance respawn 300 beasts 2070:24 at 44.1,56.4 44.8,56.3 46.8,54.7 46.8,41.8 39.4,37.1 37.8,36.3 37.7,50.4 42.0,55.2
   area Westfall "Saldean's Farm" near lvl 12 count 18 lap 605 gain 14.5 levels 10-10 only Alliance respawn 300 beasts 834:18 at 61.5,40.9 63.2,37.4 62.5,20.0 59.8,11.0 59.2,9.6 46.6,26.5 45.4,31.5 52.9,39.4
-  area Darkshore "Auberdine" lvl 12 count 17 lap 578 gain 13.7 levels 10-10 only Alliance respawn 300 beasts 2070:17 at 39.2,40.3 45.9,33.6 49.0,23.9 46.5,23.2 43.7,23.6 42.7,25.2 37.7,37.3
+  area Darkshore "Bashal'Aran" lvl 12 count 16 lap 595 gain 12.9 levels 10-10 only Alliance respawn 300 beasts 2070:16 at 47.4,41.5 48.1,40.7 48.5,39.4 49.0,23.8 46.3,23.1 43.5,23.6 42.4,25.3 38.8,34.6
   area Darkshore "Ameth'Aran" lvl 12 count 11 lap 457 gain 8.8 levels 10-10 only Alliance respawn 300 beasts 2070:11 at 45.5,59.4 47.0,54.2 46.8,52.2 39.7,49.6 37.6,49.7 44.7,58.8
-  area Westfall "Jangolode Mine" lvl 13 count 28 lap 876 gain 22.5 levels 10-10 only Alliance respawn 300 beasts 834:19,833:9 at 51.0,46.1 54.1,38.8 57.1,26.6 56.8,22.0 47.8,14.2 41.0,16.8 35.6,25.6 29.7,36.9 31.9,40.9 34.7,43.7
-  area Darkshore "Bashal'Aran" near lvl 12 count 10 lap 471 gain 8.0 levels 10-10 only Alliance respawn 300 beasts 2070:10 at 39.2,40.3 45.9,33.7 49.0,23.8 46.4,23.2 43.6,23.6 37.7,37.3
+  area Darkshore "Ameth'Aran" near lvl 10 count 5 lap 371 gain 4.0 levels 10-10 only Alliance respawn 300 beasts 2070:5 at 42.2,55.1 46.9,52.5 39.8,49.6 37.6,49.8
   area Westfall "Jangolode Mine" near lvl 12 count 9 lap 429 gain 7.2 levels 10-10 only Alliance respawn 300 beasts 834:9 at 51.1,46.0 44.2,29.0 39.4,19.6 35.7,25.4 36.1,26.6 41.6,36.3
   area Silverpine Forest "Olsen's Farthing" near lvl 11 count 5 lap 371 gain 4.0 levels 10-10 only Horde respawn 300 beasts 1765:5 at 42.7,53.1 46.0,51.2 48.6,47.9 46.8,44.9 43.6,47.4
-  area Darkshore "Bashal'Aran" near lvl 13 count 7 lap 400 gain 5.6 levels 10-10 only Alliance respawn 300 beasts 2070:7 at 45.6,34.0 49.1,23.9 46.4,23.1 43.3,23.7 39.7,33.7
+  area Westfall "Gold Coast Quarry" lvl 13 count 3 lap 343 gain 2.4 levels 10-10 only Alliance respawn 300 beasts 833:3 at 35.9,43.5 29.9,35.5 32.1,41.3
   skill Skinning 50
 
 step Train Journeyman Skinning
@@ -114,19 +110,21 @@ step Skin beasts of level 1-15 until 75
   area Zephras Isle "Windsong Standing Stones" near lvl 6 count 320 lap 4871 gain 53.8 levels 1-6 only Skyborne,Horde live respawn 300 beasts 251245:90,251661:90,250868:64,250873:39,250926:22,250937:15 at 46.8,44.1 47.3,43.6 50.4,39.3 50.2,37.9 47.4,25.7 46.0,24.0 41.2,24.5 38.0,27.0 37.4,29.1 39.5,40.6
   area Zephras Isle "Shen'dar Highlands" lvl 6 count 292 lap 4471 gain 49.1 levels 5-6 only Skyborne,Alliance live respawn 300 beasts 251291:85,251245:59,251284:55,251661:50,271712:25,250868:18 at 39.6,59.6 40.7,58.8 42.3,55.9 42.4,52.3 41.8,51.1 37.6,48.0 35.4,50.5 34.6,53.3 34.7,56.5 36.2,59.1
   area Zephras Isle "Shen'dar Highlands" near lvl 7 count 265 lap 4086 gain 44.5 levels 5-7 only Skyborne,Alliance live respawn 300 beasts 251661:75,251245:60,271712:54,250868:46,250928:30 at 46.7,66.3 48.4,64.8 49.6,60.7 49.0,58.2 47.6,55.4 45.6,54.6 43.5,55.8 41.4,60.2 41.6,62.2 43.6,65.9
-  area The Barrens "The Crossroads" lvl 11 count 77 lap 1788 gain 25.4 levels 11-11 only Horde respawn 300 beasts 3244:55,3415:22 at 51.1,33.3 53.1,32.7 55.1,29.8 56.2,23.8 54.3,21.7 51.1,20.8 48.9,22.4 47.5,25.5 47.5,27.7 48.9,30.9
-  area Zephras Isle "Fairweather Stables" near lvl 9 count 186 lap 2957 gain 31.2 levels 8-10 only Skyborne,Horde live respawn 300 beasts 251707:96,250874:82,254588:8 at 51.9,87.2 54.5,81.8 55.0,79.5 54.6,77.0 51.9,74.1 50.1,73.8 48.1,74.5 46.8,78.9 46.8,80.1 48.1,86.5
+  area Zephras Isle "Shen'dar Highlands" near lvl 7 count 220 lap 3443 gain 37.0 levels 5-7 only Skyborne,Horde live respawn 300 beasts 251661:71,250868:50,251245:47,271712:40,250928:12 at 44.9,63.1 46.6,61.8 48.3,58.5 48.0,55.4 46.0,52.3 44.9,51.8 41.7,54.2 40.3,59.0 41.2,61.9 43.1,63.5
+  area The Barrens "The Crossroads" lvl 11 count 73 lap 1710 gain 24.1 levels 11-11 only Horde respawn 300 beasts 3244:51,3415:22 at 51.1,33.3 53.1,32.7 55.2,29.2 54.2,22.7 52.9,21.3 51.1,20.8 48.9,22.4 47.5,25.5 47.5,27.7 48.9,31.0
   area Zephras Isle "Shen'dar Highlands" near lvl 8 count 151 lap 2464 gain 25.4 levels 5-6 only Skyborne,Alliance live respawn 300 beasts 251245:58,251661:48,271712:28,250868:17 at 47.3,71.7 53.1,67.6 54.2,66.8 54.8,61.0 54.1,53.1 53.6,51.3 50.7,49.5 41.5,61.0 42.6,65.9 43.0,67.3
   area Elwynn Forest "Jerod's Landing" near lvl 8 count 149 lap 2480 gain 25.0 levels 4-8 only Alliance respawn 300 beasts 524:63,822:38,525:25,1922:21,113:2 at 45.3,87.0 54.9,87.2 64.7,81.2 66.4,78.9 66.4,75.7 61.3,60.4 56.6,57.7 49.1,59.9 43.3,69.0 42.5,78.1
+  area The Barrens "Grol'dom Farm" near lvl 15 count 145 lap 2620 gain 109.0 levels 11-15 only Horde respawn 300 beasts 3255:50,3242:27,4127:20,3425:17,3246:12,3248:11,3234:5,3244:2,3415:1 at 56.8,23.6 61.8,18.8 61.1,14.5 57.3,9.8 54.6,8.8 50.9,13.1 50.7,15.6 50.9,16.9 52.8,19.9 55.8,23.1
   area Durotar "Razormane Grounds" lvl 9 count 138 lap 2353 gain 23.2 levels 6-9 only Horde respawn 300 beasts 3099:43,3126:34,3100:24,3122:17,3123:12,3127:7,3130:1 at 39.4,52.7 41.1,52.5 46.4,48.8 48.8,40.1 47.3,35.0 43.6,31.6 36.9,30.2 35.1,32.4 34.4,43.4 35.4,49.5
-  area The Barrens "Grol'dom Farm" lvl 15 count 109 lap 2043 gain 84.7 levels 11-15 only Horde respawn 300 beasts 3255:37,4127:18,3425:17,3242:14,3248:10,3234:5,3246:5,3244:2,3415:1 at 57.0,20.2 58.2,18.5 58.9,13.7 58.6,12.2 57.4,9.9 55.0,7.4 50.9,13.2 50.7,15.7 50.9,17.1 52.9,20.0
   area The Barrens "The Crossroads" near lvl 12 count 76 lap 1645 gain 28.7 levels 11-12 only Horde respawn 300 beasts 3244:35,3415:19,3246:17,3243:3,3254:2 at 52.9,34.7 56.3,33.4 58.0,30.0 56.0,23.6 54.0,22.6 52.9,23.2 51.1,25.9 50.4,27.7 50.1,31.2 50.9,33.2
   area Durotar "Valley of Trials" lvl 2 count 114 lap 1976 gain 19.2 levels 1-3 only Horde starter respawn 300 beasts 3098:63,3124:51 at 45.4,73.6 47.5,69.2 48.3,63.9 47.2,59.4 43.1,55.6 41.6,56.5 38.9,60.7 39.7,69.1 40.4,71.2 43.2,74.5
   area Dun Morogh "Coldridge Valley" lvl 2 count 95 lap 1687 gain 16.0 levels 1-3 only Alliance starter respawn 300 beasts 705:43,708:41,704:11 at 24.5,80.1 29.6,78.7 31.5,76.2 32.9,71.5 32.9,70.6 31.7,68.6 24.1,67.3 20.1,68.8 19.5,70.9 18.9,75.3
-  area Tirisfal Glades "Stillwater Pond" lvl 7 count 130 lap 2310 gain 21.8 levels 1-7 only Horde respawn 300 beasts 1553:46,1547:32,1548:32,1513:16,1512:4 at 41.4,66.5 48.9,59.6 49.9,54.6 48.5,44.5 44.8,39.5 37.2,37.9 31.8,56.5 32.2,58.5 35.0,63.7 36.6,65.2
+  area Tirisfal Glades "Stillwater Pond" near lvl 7 count 127 lap 2268 gain 21.3 levels 1-7 only Horde respawn 300 beasts 1553:44,1547:32,1548:31,1513:16,1512:4 at 41.4,66.5 48.9,59.6 49.9,54.5 48.5,44.5 42.7,39.6 40.1,38.7 37.6,40.6 31.8,56.5 35.0,63.7 36.6,65.2
+  area Silverpine Forest "Malden's Orchard" near lvl 11 count 58 lap 1305 gain 15.9 levels 10-11 only Horde respawn 300 beasts 1766:29,1765:20,1778:9 at 48.3,27.0 70.9,6.8 69.5,4.4 65.4,4.8 58.4,5.7 56.0,7.1 48.3,14.4 46.8,20.1 46.9,22.4 47.1,25.4
   area The Barrens "Grol'dom Farm" near lvl 14 count 109 lap 2106 gain 59.4 levels 11-14 only Horde respawn 300 beasts 3244:27,3425:17,3246:16,3255:16,3242:15,3415:12,3243:3,3254:2,3234:1 at 54.1,23.5 55.6,21.5 56.6,16.7 56.1,13.8 53.4,11.5 50.6,12.2 49.6,13.5 48.8,17.7 49.4,21.5 51.3,23.5
   area Mulgore "The Rolling Plains" near lvl 9 count 101 lap 1903 gain 17.0 levels 5-9 only Horde respawn 300 beasts 2960:34,2959:32,3035:11,2958:10,2957:9,2956:5 at 58.2,73.1 63.8,70.0 67.3,66.9 67.4,57.8 66.7,56.2 62.9,50.7 58.0,49.9 53.3,57.4 54.9,71.0 56.8,73.0
   area The Barrens "Far Watch Post" lvl 13 count 19 lap 571 gain 11.7 levels 12-13 only Horde respawn 300 beasts 3242:12,3246:7 at 58.1,26.5 59.3,21.6 58.8,20.2 58.2,19.5 57.0,18.6 55.4,21.8 55.5,22.9
+  area Silverpine Forest "The Dead Field" lvl 12 count 33 lap 771 gain 11.8 levels 11-12 only Horde respawn 300 beasts 1778:16,1766:12,1797:5 at 48.8,27.3 52.6,21.9 52.9,19.5 52.9,17.0 51.4,14.1 49.1,13.2 44.7,15.5 43.7,16.6 42.9,18.6 45.6,26.9
   area Durotar "Razormane Grounds" lvl 8 count 100 lap 1955 gain 16.8 levels 6-7 only Horde respawn 300 beasts 3099:47,3126:34,3122:19 at 40.4,51.5 42.9,51.0 52.2,46.3 51.9,37.4 51.4,34.2 45.7,30.5 41.9,30.7 36.8,33.3 35.2,37.7 37.4,46.9
   area Elwynn Forest "Tower of Azora" near lvl 8 count 92 lap 1805 gain 15.5 levels 4-7 only Alliance respawn 300 beasts 1922:41,524:32,525:19 at 67.4,83.5 73.7,67.5 72.6,62.8 69.6,56.5 56.0,57.9 53.1,59.6 51.3,62.4 50.0,70.7 51.4,78.7 56.9,83.6
   area Dun Morogh "Brewnall Village" near lvl 7 count 84 lap 1649 gain 14.1 levels 5-7 only Alliance respawn 300 beasts 1196:26,1127:24,1201:20,1125:6,1128:4,1131:3,1126:1 at 35.0,59.3 39.1,43.2 39.4,39.9 35.5,35.1 34.3,34.4 31.0,34.8 27.2,38.6 24.9,46.3 24.9,56.4 31.4,58.8
@@ -138,13 +136,10 @@ step Skin beasts of level 1-15 until 75
   area Dun Morogh "Coldridge Valley" lvl 1 count 44 lap 929 gain 7.4 levels 1-2 only Alliance starter respawn 300 beasts 705:33,704:11 at 24.3,78.7 28.0,79.0 29.4,78.8 31.5,76.0 31.9,73.7 31.3,72.5 28.2,70.8 22.6,78.0
   area Teldrassil "Shadowglen" lvl 2 count 53 lap 1121 gain 8.9 levels 1-2 only Alliance starter respawn 300 beasts 2031:20,1984:18,2032:15 at 58.1,47.5 60.6,47.1 62.5,46.2 64.9,40.3 62.8,33.6 59.1,30.6 55.0,43.6 56.6,46.2
   area Tirisfal Glades "Deathknell" lvl 3 count 59 lap 1259 gain 9.9 levels 1-3 only Horde starter respawn 300 beasts 1512:39,1513:20 at 31.3,73.5 36.0,72.3 38.5,61.7 38.2,57.3 37.2,55.7 32.4,55.2 31.4,55.3 27.1,63.5 27.2,67.8 29.0,73.3
-  area Silverpine Forest "The Dead Field" lvl 12 count 44 lap 1034 gain 14.4 levels 10-11 only Horde respawn 300 beasts 1766:33,1778:10,1765:1 at 44.0,27.5 48.4,27.1 63.8,10.6 62.7,8.0 58.9,6.0 56.7,7.0 48.4,13.9
-  area Westfall "Moonbrook" near lvl 14 count 18 lap 617 gain 15.1 levels 14-14 only Alliance respawn 300 beasts 157:18 at 34.2,80.4 56.9,63.6 54.9,58.6 34.7,57.2 31.0,79.0
+  area Westfall "Moonbrook" near lvl 14 count 15 lap 514 gain 12.6 levels 14-14 only Alliance respawn 300 beasts 157:15 at 36.6,72.8 54.7,65.0 56.9,63.8 55.0,58.7 34.6,57.5 34.4,69.9
   area Elwynn Forest "Tower of Azora" lvl 8 count 55 lap 1200 gain 9.2 levels 7-8 only Alliance respawn 300 beasts 1922:32,822:17,524:6 at 66.7,83.7 76.4,68.6 78.0,60.1 68.9,56.1 59.6,59.2 65.4,82.5
-  area Westfall "Saldean's Farm" lvl 12 count 58 lap 1483 gain 19.7 levels 10-12 only Alliance respawn 300 beasts 454:29,834:24,833:5 at 52.7,47.4 62.8,43.0 63.8,39.0 63.7,22.9 59.9,11.1 59.2,9.6 46.8,14.4 43.5,30.5 50.1,46.2
   area Darkshore "Auberdine" near lvl 13 count 109 lap 2132 gain 37.6 levels 10-12 only Alliance respawn 300 beasts 2185:30,2321:29,2163:27,2070:23 at 45.4,56.7 46.8,54.7 47.7,44.7 47.5,41.9 36.6,27.0 33.3,28.1 32.1,33.5 31.4,38.3 31.8,43.3 37.9,50.7
   area Tirisfal Glades "Deathknell" lvl 1 count 36 lap 814 gain 6.0 levels 1-1 only Horde starter respawn 300 beasts 1512:36 at 31.5,73.5 36.2,72.0 36.4,71.3 32.6,55.2 31.6,55.2 27.2,63.1 27.2,67.7 29.1,73.4
-  area Loch Modan "Silver Stream Mine" lvl 11 count 43 lap 1065 gain 10.1 levels 10-11 only Alliance respawn 300 beasts 1190:25,1186:18 at 30.5,55.5 37.6,54.4 40.8,33.6 40.6,29.0 30.4,8.8 26.8,9.0 24.7,12.5 23.4,20.4 22.8,24.7 23.8,37.2
   area Mulgore "Brambleblade Ravine" lvl 4 count 42 lap 988 gain 7.1 levels 3-4 only Horde starter respawn 300 beasts 2966:16,2954:14,2961:12 at 55.8,95.5 57.6,94.7 59.6,91.4 66.1,77.4 63.2,75.4 61.7,74.9 59.0,76.3 56.2,81.3 54.2,92.2
   area Mulgore "Palemane Rock" near lvl 7 count 62 lap 1464 gain 10.4 levels 5-5 only Horde respawn 300 beasts 2958:62 at 39.0,74.9 40.3,74.3 43.4,72.0 45.4,67.6 42.5,54.2 40.9,51.0 36.3,51.0 34.8,52.9 34.6,72.0 35.4,74.2
   area Loch Modan "The Loch" lvl 14 count 13 lap 486 gain 10.9 levels 14-14 only Alliance respawn 300 beasts 1693:13 at 54.3,43.3 57.8,39.9 59.8,36.6 55.7,32.2 50.2,34.2 52.2,40.0 53.1,41.7
@@ -155,24 +150,25 @@ step Skin beasts of level 1-15 until 75
   area Loch Modan "Ironband's Excavation Site" near lvl 13 count 11 lap 457 gain 7.5 levels 13-13 only Alliance respawn 300 beasts 1188:11 at 62.5,81.5 79.1,68.6 76.5,53.6 74.5,53.9 57.6,75.6
   area Darkshore "Ameth'Aran" near lvl 12 count 43 lap 1036 gain 11.9 levels 10-11 only Alliance respawn 300 beasts 2163:15,2070:14,2321:14 at 43.2,57.1 45.4,56.7 46.7,55.2 46.9,54.6 47.5,42.1 40.9,42.5 37.7,46.7 37.6,48.5 37.6,50.0 42.5,56.5
   area Tirisfal Glades "Brill" near lvl 6 count 24 lap 693 gain 4.0 levels 5-5 only Horde respawn 300 beasts 1547:24 at 65.0,62.8 68.9,58.5 68.2,53.0 64.7,42.2 62.5,38.4 60.3,39.5 54.7,53.6
-  area Teldrassil "Lake Al'Ameth" lvl 7 count 28 lap 814 gain 4.7 levels 5-7 only Alliance respawn 300 beasts 2042:20,2043:8 at 56.7,74.7 61.6,74.2 62.8,73.6 63.7,72.9 69.3,54.9 68.5,53.4 53.2,55.0 52.3,58.1 52.2,62.2 55.4,73.0
-  area Mulgore "Thunder Bluff" near lvl 11 count 29 lap 714 gain 5.2 levels 6-11 only Horde respawn 300 beasts 3035:12,2959:7,2957:3,2972:2,2973:2,2974:2,2956:1 at 38.2,47.8 39.2,47.7 40.0,46.7 41.3,37.7 35.5,35.5 34.6,38.7 33.9,42.9 36.0,45.8
   area Durotar "Razor Hill" lvl 6 count 18 lap 557 gain 3.0 levels 5-5 only Horde respawn 300 beasts 3125:18 at 53.5,51.4 60.2,48.6 60.3,44.1 60.1,41.4 57.8,40.6 56.1,42.5 54.7,45.4
   area Teldrassil "Gnarlpine Hold" near lvl 7 count 19 lap 589 gain 3.2 levels 5-7 only Alliance respawn 300 beasts 2043:17,2042:2 at 50.3,79.9 51.0,79.7 54.5,72.5 51.8,61.6 51.2,60.7 39.3,69.0 42.6,74.6
   area Durotar "Razormane Grounds" lvl 7 count 22 lap 692 gain 3.7 levels 6-6 only Horde respawn 300 beasts 3099:22 at 39.9,49.7 42.6,48.5 54.1,34.8 53.9,32.4 53.6,30.9 41.7,30.8 40.0,32.2 37.6,35.7
   area Silverpine Forest "Malden's Orchard" near lvl 10 count 16 lap 529 gain 2.7 levels 10-10 only Horde respawn 300 beasts 1765:16 at 65.7,11.4 70.9,7.0 70.6,6.8 65.2,4.7 64.2,4.9 63.0,7.4
-  area Silverpine Forest "The Skittering Dark" lvl 12 count 7 lap 400 gain 3.6 levels 12-12 only Horde respawn 300 beasts 1797:7 at 34.5,19.8 43.2,19.8 43.2,18.2 33.8,14.9
   area Stonetalon Mountains "Grimtotem Post" lvl 16 count 13 lap 486 gain 13.0 levels 15-15 only Horde respawn 300 beasts 4008:13 at 77.0,96.8 78.7,95.8 82.9,91.9 83.9,90.4 80.6,84.2 76.0,82.4 72.2,87.9 76.7,96.5
   area Darkshore "Bashal'Aran" near lvl 15 count 113 lap 2100 gain 41.6 levels 10-13 only Alliance respawn 300 beasts 2163:42,2321:32,2164:20,2070:18,2185:1 at 47.4,42.0 49.3,38.9 51.3,31.2 50.8,27.7 49.0,23.8 45.9,21.5 42.8,22.1 39.2,29.8 38.8,34.6 39.8,37.0
+  area Loch Modan "Silver Stream Mine" near lvl 11 count 24 lap 652 gain 4.0 levels 10-10 only Alliance respawn 300 beasts 1190:24 at 29.6,48.4 37.9,41.2 39.0,39.0 39.4,36.9 40.6,28.9 30.3,13.8 24.7,12.5 23.4,20.4 26.4,40.2
   area The Barrens "Lushwater Oasis" near lvl 14 count 11 lap 457 gain 6.6 levels 12-13 only Horde respawn 300 beasts 3242:6,3246:5 at 44.4,33.9 46.6,30.7 43.2,30.8 42.8,31.3 43.7,33.9
   area Loch Modan "Grizzlepaw Ridge" lvl 14 count 8 lap 414 gain 5.7 levels 11-14 only Alliance respawn 300 beasts 1191:4,1188:3,1186:1 at 49.9,69.6 40.4,51.1 39.8,62.5 46.1,67.8
-  area The Barrens "Grol'dom Farm" lvl 13 count 9 lap 429 gain 4.1 levels 11-12 only Horde respawn 300 beasts 3246:6,3244:3 at 52.6,22.8 57.1,22.9 58.6,20.7 57.4,20.6 53.0,22.3
   area Redridge Mountains "Lakeshire" near lvl 17 count 22 lap 744 gain 22.0 levels 15-15 only Alliance respawn 300 beasts 547:22 at 28.4,81.4 30.5,80.3 34.7,72.9 49.5,23.8 47.1,8.6 17.6,42.1 16.1,45.7 14.2,53.5 16.8,72.4 24.4,80.5
+  area Silverpine Forest "The Dead Field" lvl 11 count 5 lap 371 gain 1.7 levels 11-11 only Horde respawn 300 beasts 1766:4,1778:1 at 43.9,27.3 48.3,25.8 46.9,22.3
   area Loch Modan "Grizzlepaw Ridge" lvl 13 count 6 lap 386 gain 3.0 levels 11-13 only Alliance respawn 300 beasts 1186:3,1188:3 at 40.4,73.4 44.1,64.4 40.8,50.9 37.5,54.6
-  area Elwynn Forest "Goldshire" near lvl 6 count 6 lap 386 gain 1.0 levels 4-4 only Alliance respawn 300 beasts 525:6 at 35.0,63.6 36.0,62.1 31.7,54.4 31.5,55.2
+  area Westfall "Saldean's Farm" near lvl 12 count 18 lap 605 gain 3.0 levels 10-10 only Alliance respawn 300 beasts 834:18 at 61.5,40.9 63.2,37.4 62.5,20.0 59.8,11.0 59.2,9.6 46.6,26.5 45.4,31.5 52.9,39.4
+  area Westfall "Westfall Lighthouse" near lvl 14 count 3 lap 343 gain 2.5 levels 14-14 only Alliance respawn 300 beasts 157:3 at 35.5,80.0 35.0,77.1 30.8,78.0
+  area Darkshore "Ameth'Aran" near lvl 10 count 5 lap 371 gain 0.8 levels 10-10 only Alliance respawn 300 beasts 2070:5 at 42.2,55.1 46.9,52.5 39.8,49.6 37.6,49.8
   area Elwynn Forest "Tower of Azora" lvl 7 count 4 lap 357 gain 0.7 levels 7-7 only Alliance respawn 300 beasts 1922:3,524:1 at 72.6,80.9 74.5,63.8 73.9,62.3 72.6,62.0
-  area Darkshore "Auberdine" near lvl 12 count 8 lap 424 gain 1.3 levels 10-10 only Alliance respawn 300 beasts 2070:8 at 42.2,55.1 46.8,52.8 39.5,37.1 37.9,36.2 37.7,50.6
+  area Teldrassil "Pools of Arlithrien" lvl 7 count 4 lap 357 gain 0.7 levels 7-7 only Alliance respawn 300 beasts 2043:4 at 40.7,60.3 41.4,57.1 40.5,54.7 39.9,55.1
   area Darkshore "Bashal'Aran" near lvl 13 count 7 lap 400 gain 1.2 levels 10-10 only Alliance respawn 300 beasts 2070:7 at 45.6,34.0 49.1,23.9 46.4,23.1 43.3,23.7 39.7,33.7
+  area Darkshore "Auberdine" near lvl 12 count 3 lap 343 gain 0.5 levels 10-10 only Alliance respawn 300 beasts 2070:3 at 39.6,40.3 40.0,37.5 37.7,36.4
   area Redridge Mountains "Render's Camp" near lvl 21 count 6 lap 386 gain 6.0 levels 15-15 only Alliance respawn 300 beasts 547:6 at 49.2,27.1 46.5,8.4 40.9,16.0 44.7,22.5
   skill Skinning 75
 
@@ -209,56 +205,63 @@ step Skin beasts of level 1-17 until 100
   area Silverpine Forest "The Shining Strand" near lvl 12 count 54 lap 1223 gain 8.1 levels 10-12 only Horde respawn 300 beasts 1766:30,1778:16,1797:7,1765:1 at 48.5,27.2 60.2,16.0 60.4,9.9 60.1,8.3 59.0,6.1 56.9,7.2 41.8,18.2 41.8,19.7 45.5,26.8
   area Westfall "Demont's Place" near lvl 14 count 6 lap 386 gain 2.5 levels 14-14 only Alliance respawn 300 beasts 157:6 at 34.6,80.7 38.0,71.3 38.5,65.2 35.2,68.1 31.0,79.0
   area Westfall "Sentinel Hill" near lvl 14 count 6 lap 386 gain 2.5 levels 14-14 only Alliance respawn 300 beasts 157:6 at 53.5,66.1 56.2,65.0 61.4,46.6 50.6,60.9
-  area The Barrens "The Crossroads" lvl 11 count 77 lap 1788 gain 11.6 levels 11-11 only Horde respawn 300 beasts 3244:55,3415:22 at 51.1,33.3 53.1,32.7 55.1,29.8 56.2,23.8 54.3,21.7 51.1,20.8 48.9,22.4 47.5,25.5 47.5,27.7 48.9,30.9
   area Mulgore "Palemane Rock" near lvl 7 count 62 lap 1464 gain 9.3 levels 5-5 only Horde respawn 300 beasts 2958:62 at 39.0,74.9 40.3,74.3 43.4,72.0 45.4,67.6 42.5,54.2 40.9,51.0 36.3,51.0 34.8,52.9 34.6,72.0 35.4,74.2
   area Durotar "Razor Hill" lvl 7 count 50 lap 1189 gain 7.5 levels 5-6 only Horde respawn 300 beasts 3099:32,3125:18 at 58.2,50.0 59.6,44.8 59.6,43.2 58.9,41.4 54.5,35.0 47.9,36.1 45.7,38.8 44.7,41.1 44.5,43.5 44.9,48.9
   area Darkshore "Ameth'Aran" near lvl 12 count 43 lap 1036 gain 6.5 levels 10-11 only Alliance respawn 300 beasts 2163:15,2070:14,2321:14 at 43.2,57.1 45.4,56.7 46.7,55.2 46.9,54.6 47.5,42.1 40.9,42.5 37.7,46.7 37.6,48.5 37.6,50.0 42.5,56.5
-  area Loch Modan "Silver Stream Mine" lvl 11 count 43 lap 1065 gain 6.5 levels 10-11 only Alliance respawn 300 beasts 1190:25,1186:18 at 30.5,55.5 37.6,54.4 40.8,33.6 40.6,29.0 30.4,8.8 26.8,9.0 24.7,12.5 23.4,20.4 22.8,24.7 23.8,37.2
   area Loch Modan "Ironband's Excavation Site" near lvl 13 count 11 lap 457 gain 2.6 levels 13-13 only Alliance respawn 300 beasts 1188:11 at 62.5,81.5 79.1,68.6 76.5,53.6 74.5,53.9 57.6,75.6
   area Silverpine Forest "Olsen's Farthing" near lvl 11 count 24 lap 643 gain 3.6 levels 10-11 only Horde respawn 300 beasts 1778:19,1765:5 at 42.7,53.1 44.6,52.7 55.9,44.0 54.8,37.5 50.3,35.1 43.6,48.3
+  area Loch Modan "Silver Stream Mine" near lvl 11 count 24 lap 652 gain 3.6 levels 10-10 only Alliance respawn 300 beasts 1190:24 at 29.6,48.4 37.9,41.2 39.0,39.0 39.4,36.9 40.6,28.9 30.3,13.8 24.7,12.5 23.4,20.4 26.4,40.2
+  area The Barrens "Ratchet" near lvl 15 count 11 lap 457 gain 2.3 levels 12-14 only Horde respawn 300 beasts 3246:6,3242:2,3255:2,3425:1 at 64.0,36.3 64.6,35.0 64.1,29.8 63.6,28.1 59.8,29.4
   area Durotar "Razor Hill" lvl 6 count 18 lap 557 gain 2.7 levels 5-5 only Horde respawn 300 beasts 3125:18 at 53.5,51.4 60.2,48.6 60.3,44.1 60.1,41.4 57.8,40.6 56.1,42.5 54.7,45.4
-  area The Barrens "Lushwater Oasis" near lvl 14 count 11 lap 457 gain 2.2 levels 12-13 only Horde respawn 300 beasts 3242:6,3246:5 at 44.4,33.9 46.6,30.7 43.2,30.8 42.8,31.3 43.7,33.9
   area Durotar "Razormane Grounds" lvl 7 count 22 lap 692 gain 3.3 levels 6-6 only Horde respawn 300 beasts 3099:22 at 39.9,49.7 42.6,48.5 54.1,34.8 53.9,32.4 53.6,30.9 41.7,30.8 40.0,32.2 37.6,35.7
   area Silverpine Forest "Malden's Orchard" near lvl 10 count 16 lap 529 gain 2.4 levels 10-10 only Horde respawn 300 beasts 1765:16 at 65.7,11.4 70.9,7.0 70.6,6.8 65.2,4.7 64.2,4.9 63.0,7.4
   area Westfall "Saldean's Farm" near lvl 12 count 18 lap 605 gain 2.7 levels 10-10 only Alliance respawn 300 beasts 834:18 at 61.5,40.9 63.2,37.4 62.5,20.0 59.8,11.0 59.2,9.6 46.6,26.5 45.4,31.5 52.9,39.4
+  area The Barrens "Grol'dom Farm" near lvl 12 count 14 lap 500 gain 2.1 levels 11-12 only Horde respawn 300 beasts 3244:12,3246:1,3254:1 at 52.5,25.9 55.8,25.4 56.2,24.1 56.0,22.5 54.0,21.6 52.6,21.5
   area The Barrens "Grol'dom Farm" near lvl 13 count 10 lap 443 gain 1.5 levels 11-12 only Horde respawn 300 beasts 3246:5,3244:4,3254:1 at 55.5,25.5 57.1,22.6 57.6,20.8 57.3,20.5 56.8,20.8 54.3,23.2 54.4,23.6
+  area Darkshore "Ameth'Aran" near lvl 10 count 5 lap 371 gain 0.7 levels 10-10 only Alliance respawn 300 beasts 2070:5 at 42.2,55.1 46.9,52.5 39.8,49.6 37.6,49.8
+  area The Barrens "Lushwater Oasis" near lvl 14 count 4 lap 357 gain 0.6 levels 12-12 only Horde respawn 300 beasts 3246:4 at 44.7,34.4 45.2,32.4 45.0,31.5 43.6,31.7
   area Redridge Mountains "Render's Camp" near lvl 21 count 6 lap 386 gain 3.6 levels 15-15 only Alliance respawn 300 beasts 547:6 at 49.2,27.1 46.5,8.4 40.9,16.0 44.7,22.5
   skill Skinning 100
 
 step Skin beasts of level 10-20 until 125
-  area Ashenvale "The Shrine of Aessina" lvl 20 count 31 lap 921 gain 26.0 levels 19-19 only Alliance respawn 300 beasts 3823:31 at 34.1,60.9 35.7,58.6 32.8,50.4 30.6,47.6 16.4,45.0 15.2,45.4 18.9,58.7
+  area Ashenvale "The Shrine of Aessina" lvl 20 count 27 lap 766 gain 22.7 levels 19-19 only Alliance respawn 300 beasts 3823:27 at 18.9,58.8 30.5,57.1 31.8,50.8 31.9,49.7 30.6,47.8 16.4,45.0 15.2,45.4
   area Ashenvale "Lake Falathim" near lvl 19 count 34 lap 850 gain 23.1 levels 18-18 only Horde respawn 300 beasts 3816:34 at 18.0,39.6 19.7,39.6 21.9,39.1 23.3,34.8 23.2,29.6 16.8,20.2 15.7,23.2 14.8,30.7 16.8,39.0
-  area Ashenvale "The Shrine of Aessina" lvl 19 count 21 lap 686 gain 17.6 levels 19-19 only Alliance respawn 300 beasts 3823:21 at 34.1,60.9 32.8,50.4 30.6,47.5 21.5,46.1 17.9,47.1 17.2,50.2 18.8,54.2 22.8,56.4
+  area Ashenvale "The Shrine of Aessina" lvl 19 count 17 lap 544 gain 14.3 levels 19-19 only Alliance respawn 300 beasts 3823:17 at 22.9,56.6 30.6,55.3 31.8,50.8 31.9,49.6 30.6,47.7 21.5,46.0 17.9,47.1 17.2,50.2 18.8,54.3
   area Ashenvale "Maestra's Post" lvl 19 count 18 lap 557 gain 13.0 levels 18-19 only Horde respawn 300 beasts 3816:13,3823:5 at 25.4,21.7 30.3,20.1 31.0,19.4 29.1,14.5 26.3,14.0 24.9,15.2
   area The Barrens "Agama'gor" lvl 19 count 28 lap 718 gain 16.2 levels 15-18 only Horde respawn 300 beasts 3240:8,3463:7,4129:5,3256:4,3426:2,3248:1,4127:1 at 43.5,54.0 44.8,53.3 44.7,43.3 44.5,41.8 43.8,41.6 42.2,44.9 41.9,45.6 41.9,49.0
   area Darkshore "The Master's Glaive" near lvl 18 count 72 lap 1555 gain 34.6 levels 16-17 only Alliance respawn 300 beasts 2323:43,2237:17,2165:12 at 36.9,96.2 38.0,96.2 46.4,91.7 45.4,81.0 44.3,79.4 40.1,79.1 38.5,79.8 36.7,83.2 35.5,89.3 36.2,94.8
+  area Ashenvale "Iris Lake" near lvl 21 count 13 lap 486 gain 13.0 levels 20-20 only Horde respawn 300 beasts 3809:13 at 45.7,55.3 48.1,54.2 50.6,45.0 39.2,40.0 38.9,40.3 45.2,54.2
   area Ashenvale "Lake Falathim" near lvl 19 count 13 lap 486 gain 9.6 levels 18-19 only Alliance respawn 300 beasts 3816:8,3823:5 at 19.9,32.3 22.4,31.4 23.7,29.3 24.0,28.3 24.3,26.3 18.7,27.0 18.6,28.9
-  area Ashenvale "Thistlefur Village" lvl 21 count 17 lap 663 gain 17.0 levels 20-20 only Horde respawn 300 beasts 3809:17 at 45.8,55.2 48.1,54.2 50.6,45.1 38.2,36.9 33.3,35.4 31.0,40.5
-  area Ashenvale "The Ruins of Stardust" near lvl 21 count 15 lap 570 gain 14.5 levels 19-20 only Horde respawn 300 beasts 3809:12,3823:3 at 38.6,71.1 41.7,70.3 42.6,64.5 40.0,61.8 26.6,52.4 27.1,54.0 36.5,69.0
   area The Barrens "Bramblescar" lvl 18 count 14 lap 500 gain 9.3 levels 17-18 only Horde respawn 300 beasts 3240:7,3463:6,3426:1 at 50.5,60.4 53.0,57.0 53.6,55.7 53.8,51.9 52.0,53.1
+  area Ashenvale "Thistlefur Village" near lvl 21 count 11 lap 457 gain 11.0 levels 20-20 only Alliance respawn 300 beasts 3809:11 at 43.9,46.5 43.4,44.4 38.2,36.9 33.2,35.4 41.6,44.5
   area Ashenvale "The Zoram Strand" lvl 18 count 12 lap 471 gain 8.2 levels 18-18 only Alliance respawn 300 beasts 3816:12 at 17.1,39.1 18.4,30.3 17.0,20.1 15.9,23.1 15.0,31.5
   area Ashenvale "Maestra's Post" lvl 18 count 11 lap 457 gain 7.5 levels 18-18 only Horde respawn 300 beasts 3816:11 at 26.5,21.3 31.0,19.4 29.0,14.5 26.7,14.9 25.7,17.7 25.8,20.1
   area The Barrens "Raptor Grounds" lvl 17 count 44 lap 1037 gain 16.0 levels 15-17 only Horde respawn 300 beasts 3245:22,3256:12,3426:9,3248:1 at 57.1,54.9 58.1,54.2 58.6,52.0 58.5,50.7 55.6,46.9 55.3,46.6 53.3,47.0 52.5,47.5 52.7,51.3 54.0,52.7
+  area Ashenvale "The Ruins of Stardust" near lvl 22 count 12 lap 471 gain 12.0 levels 20-20 only Horde respawn 300 beasts 3809:12 at 38.3,71.0 41.7,70.4 42.6,64.1 39.5,61.5 38.0,62.1 36.2,68.5
   area Darkshore "Ruins of Mathystra" lvl 19 count 18 lap 557 gain 7.6 levels 14-17 only Alliance respawn 300 beasts 2323:10,2069:3,2187:3,2237:2 at 55.3,22.1 61.7,15.1 62.1,14.3 63.0,8.8 61.9,8.4 57.5,9.0 55.5,10.1 53.4,17.4 54.8,22.0
+  area Duskwood "The Hushed Bank" lvl 23 count 11 lap 457 gain 10.5 levels 19-20 only Alliance respawn 300 beasts 565:8,213:3 at 13.1,70.8 11.6,31.9 10.8,27.9 9.4,38.9 10.5,62.6
   area Darkshore "Remtravel's Excavation" lvl 18 count 10 lap 443 gain 4.1 levels 10-17 only Alliance respawn 300 beasts 2323:7,2070:1,2237:1,2321:1 at 35.1,90.4 37.3,81.1 37.5,80.0 35.9,79.3 34.8,81.7 34.1,87.4
   area Loch Modan "Mo'grosh Stronghold" near lvl 16 count 13 lap 486 gain 3.9 levels 13-16 only Alliance respawn 300 beasts 1192:11,1188:1,1693:1 at 60.8,45.1 62.4,44.9 66.3,42.8 67.4,40.3 67.2,37.9 63.3,33.5 59.5,35.1 59.0,37.3
   area Loch Modan "The Loch" lvl 16 count 19 lap 571 gain 3.7 levels 14-16 only Alliance respawn 300 beasts 1693:14,1189:4,1192:1 at 60.6,43.1 61.2,33.4 60.6,25.5 59.3,23.7 52.6,38.0 52.2,40.1 53.0,41.6 54.0,43.1
   area Loch Modan "The Farstrider Lodge" near lvl 16 count 12 lap 471 gain 3.1 levels 13-16 only Alliance respawn 300 beasts 1188:4,1192:4,1189:3,1191:1 at 73.6,56.9 75.9,56.5 78.3,46.4 76.7,40.2 74.6,40.5 73.7,43.2
   area Duskwood "The Darkened Bank" lvl 23 count 7 lap 400 gain 5.9 levels 19-19 only Alliance respawn 300 beasts 213:7 at 35.6,21.9 65.0,17.0 58.9,15.3 45.5,16.3 36.6,19.3
-  area Duskwood "The Hushed Bank" lvl 23 count 5 lap 371 gain 4.7 levels 19-20 only Alliance respawn 300 beasts 565:3,213:2 at 12.7,68.4 11.0,30.6 10.8,27.9 9.1,45.6 10.6,62.6
+  area Westfall "Moonbrook" near lvl 14 count 17 lap 543 gain 2.5 levels 14-14 only Alliance respawn 300 beasts 157:17 at 36.6,72.8 54.7,65.1 56.9,63.8 55.0,58.7 40.8,56.6 34.6,57.5 34.5,70.0
   area Darkshore "Ameth'Aran" near lvl 14 count 76 lap 1681 gain 7.8 levels 10-13 only Alliance respawn 300 beasts 2164:29,2321:19,2185:16,2070:6,2163:6 at 38.0,70.2 42.6,68.9 45.1,63.2 45.7,58.7 45.5,57.0 43.5,54.2 38.1,51.9 34.6,52.2 30.5,55.1 30.4,59.2
-  area Westfall "Moonbrook" near lvl 14 count 20 lap 651 gain 3.0 levels 14-14 only Alliance respawn 300 beasts 157:20 at 34.2,80.4 56.9,63.7 54.9,58.6 41.1,56.4 34.7,57.2 31.0,79.0
   area Redridge Mountains "Lakeshire" near lvl 17 count 22 lap 744 gain 3.3 levels 15-15 only Alliance respawn 300 beasts 547:22 at 28.4,81.4 30.5,80.3 34.7,72.9 49.5,23.8 47.1,8.6 17.6,42.1 16.1,45.7 14.2,53.5 16.8,72.4 24.4,80.5
   area Westfall "The Molsen Farm" near lvl 14 count 56 lap 1440 gain 5.9 levels 10-14 only Alliance respawn 300 beasts 157:25,454:17,834:13,833:1 at 57.6,60.3 63.5,42.4 54.5,25.5 47.3,25.2 42.2,27.2 38.6,33.2 37.0,41.0 37.2,42.6 44.3,58.1 45.3,58.6
   area Loch Modan "The Loch" lvl 14 count 13 lap 486 gain 1.9 levels 14-14 only Alliance respawn 300 beasts 1693:13 at 54.3,43.3 57.8,39.9 59.8,36.6 55.7,32.2 50.2,34.2 52.2,40.0 53.1,41.7
-  area The Barrens "The Crossroads" lvl 11 count 77 lap 1788 gain 4.6 levels 11-11 only Horde respawn 300 beasts 3244:55,3415:22 at 51.1,33.3 53.1,32.7 55.1,29.8 56.2,23.8 54.3,21.7 51.1,20.8 48.9,22.4 47.5,25.5 47.5,27.7 48.9,30.9
-  area Silverpine Forest "The Dead Field" lvl 12 count 44 lap 1034 gain 2.6 levels 10-11 only Horde respawn 300 beasts 1766:33,1778:10,1765:1 at 44.0,27.5 48.4,27.1 63.8,10.6 62.7,8.0 58.9,6.0 56.7,7.0 48.4,13.9
-  area Westfall "Saldean's Farm" lvl 12 count 58 lap 1483 gain 3.7 levels 10-12 only Alliance respawn 300 beasts 454:29,834:24,833:5 at 52.7,47.4 62.8,43.0 63.8,39.0 63.7,22.9 59.9,11.1 59.2,9.6 46.8,14.4 43.5,30.5 50.1,46.2
+  area Duskwood "The Hushed Bank" near lvl 23 count 3 lap 343 gain 2.8 levels 19-20 only Alliance respawn 300 beasts 565:2,213:1 at 12.8,68.4 9.9,44.8 10.4,62.6
+  area Silverpine Forest "The Dead Field" lvl 12 count 33 lap 771 gain 2.3 levels 11-12 only Horde respawn 300 beasts 1778:16,1766:12,1797:5 at 48.8,27.3 52.6,21.9 52.9,19.5 52.9,17.0 51.4,14.1 49.1,13.2 44.7,15.5 43.7,16.6 42.9,18.6 45.6,26.9
+  area The Barrens "The Crossroads" lvl 11 count 73 lap 1710 gain 4.4 levels 11-11 only Horde respawn 300 beasts 3244:51,3415:22 at 51.1,33.3 53.1,32.7 55.2,29.2 54.2,22.7 52.9,21.3 51.1,20.8 48.9,22.4 47.5,25.5 47.5,27.7 48.9,31.0
   area Silverpine Forest "The Skittering Dark" lvl 12 count 7 lap 400 gain 0.8 levels 12-12 only Horde respawn 300 beasts 1797:7 at 34.5,19.8 43.2,19.8 43.2,18.2 33.8,14.9
   area Silverpine Forest "The Sepulcher" near lvl 11 count 25 lap 657 gain 1.2 levels 10-11 only Horde respawn 300 beasts 1778:20,1765:5 at 42.7,53.1 44.6,52.7 55.9,44.1 54.8,37.5 48.8,31.8 43.6,48.3
+  area Silverpine Forest "Malden's Orchard" near lvl 11 count 58 lap 1305 gain 2.4 levels 10-11 only Horde respawn 300 beasts 1766:29,1765:20,1778:9 at 48.3,27.0 70.9,6.8 69.5,4.4 65.4,4.8 58.4,5.7 56.0,7.1 48.3,14.4 46.8,20.1 46.9,22.4 47.1,25.4
   area Darkshore "Ameth'Aran" near lvl 12 count 43 lap 1036 gain 1.8 levels 10-11 only Alliance respawn 300 beasts 2163:15,2070:14,2321:14 at 43.2,57.1 45.4,56.7 46.7,55.2 46.9,54.6 47.5,42.1 40.9,42.5 37.7,46.7 37.6,48.5 37.6,50.0 42.5,56.5
   area Redridge Mountains "Render's Camp" near lvl 21 count 6 lap 386 gain 0.9 levels 15-15 only Alliance respawn 300 beasts 547:6 at 49.2,27.1 46.5,8.4 40.9,16.0 44.7,22.5
-  area Loch Modan "Silver Stream Mine" lvl 11 count 43 lap 1065 gain 1.2 levels 10-11 only Alliance respawn 300 beasts 1190:25,1186:18 at 30.5,55.5 37.6,54.4 40.8,33.6 40.6,29.0 30.4,8.8 26.8,9.0 24.7,12.5 23.4,20.4 22.8,24.7 23.8,37.2
+  area Westfall "Westfall Lighthouse" near lvl 14 count 3 lap 343 gain 0.4 levels 14-14 only Alliance respawn 300 beasts 157:3 at 35.5,80.0 35.0,77.1 30.8,78.0
+  area Silverpine Forest "The Dead Field" lvl 11 count 5 lap 371 gain 0.3 levels 11-11 only Horde respawn 300 beasts 1766:4,1778:1 at 43.9,27.3 48.3,25.8 46.9,22.3
+  area Loch Modan "North Gate Pass" near lvl 11 count 9 lap 429 gain 0.3 levels 10-11 only Alliance respawn 300 beasts 1186:5,1190:4 at 23.2,26.8 31.7,16.9 31.2,9.1 27.1,8.9 24.3,13.2 23.6,22.7
+  area Westfall "The Jansen Stead" lvl 12 count 4 lap 357 gain 0.1 levels 10-12 only Alliance respawn 300 beasts 834:3,454:1 at 46.5,15.6 60.5,12.2 59.8,10.3
   area Silverpine Forest "Malden's Orchard" near lvl 10 count 16 lap 529 gain 0.1 levels 10-10 only Horde respawn 300 beasts 1765:16 at 65.7,11.4 70.9,7.0 70.6,6.8 65.2,4.7 64.2,4.9 63.0,7.4
   skill Skinning 125
 
@@ -274,17 +277,16 @@ step Skin beasts of level 13-25 until 150
   area Hillsbrad Foothills "Azurelode Mine" near lvl 25 count 37 lap 944 gain 32.8 levels 21-25 only Alliance respawn 300 beasts 2356:24,2351:13 at 29.0,67.5 35.6,65.5 39.0,63.7 29.6,30.8 28.7,28.2 18.0,42.9 18.1,49.8 19.3,53.9 21.2,57.3
   area Wetlands "Saltspray Glen" lvl 24 count 55 lap 1374 gain 45.6 levels 21-24 only Alliance respawn 300 beasts 1400:31,1016:9,1417:8,1015:6,1020:1 at 37.1,43.3 45.2,36.4 45.7,30.6 42.2,21.1 40.0,20.0 31.8,18.6 30.1,19.6 29.6,20.1 27.4,25.0 27.3,32.9
   area Wetlands "Ironbeard's Tomb" lvl 23 count 43 lap 1106 gain 34.0 levels 21-23 only Alliance respawn 300 beasts 1400:21,1417:13,1015:8,1020:1 at 36.6,43.0 51.6,37.5 52.9,36.6 53.8,30.3 50.6,27.1 41.5,20.8 39.8,20.9 33.9,28.7 33.6,31.3 34.4,36.3
-  area Ashenvale "Mystral Lake" lvl 24 count 40 lap 1071 gain 30.8 levels 19-23 only Alliance respawn 300 beasts 3824:32,3823:5,3809:3 at 65.9,87.9 67.7,78.5 67.5,77.0 62.6,69.6 58.8,65.7 57.5,64.6 53.1,70.1 53.0,70.5 54.7,77.3 63.9,86.4
+  area Hillsbrad Foothills "Darrow Hill" near lvl 23 count 29 lap 730 gain 22.0 levels 22-22 only Alliance respawn 300 beasts 2354:29 at 55.6,53.4 57.2,43.3 50.4,32.3 40.3,33.5 39.3,36.1 37.9,41.8 39.5,45.1 44.2,52.0
+  area Ashenvale "Mystral Lake" near lvl 24 count 68 lap 1692 gain 49.4 levels 19-23 only Alliance respawn 300 beasts 3824:32,3809:18,3817:16,3823:2 at 61.3,80.9 64.2,77.6 62.7,70.2 58.1,65.2 45.5,59.1 42.8,58.2 41.1,59.0 44.1,66.7 55.4,77.6 57.8,79.2
   area Ashenvale "Mystral Lake" near lvl 22 count 34 lap 786 gain 21.8 levels 20-21 only Alliance respawn 300 beasts 3809:17,3817:17 at 42.6,69.2 48.7,65.5 49.2,63.5 49.3,62.3 47.8,60.6 46.1,58.9 42.9,58.0 41.1,58.9
   area Wetlands "Saltspray Glen" lvl 23 count 16 lap 529 gain 13.0 levels 21-23 only Alliance respawn 300 beasts 1400:13,1417:3 at 35.0,38.4 34.4,26.4 32.6,24.6 27.8,24.3 21.0,25.3 19.4,27.1 23.3,30.4
-  area Hillsbrad Foothills "Darrow Hill" near lvl 23 count 23 lap 782 gain 17.5 levels 22-22 only Alliance respawn 300 beasts 2354:23 at 55.6,53.3 77.4,49.3 48.1,35.1 40.4,33.5 39.3,36.0 37.9,41.7 39.5,45.1 44.2,52.0
   area Wetlands "Grim Batol" lvl 21 count 18 lap 557 gain 12.2 levels 21-21 only Alliance respawn 300 beasts 1417:18 at 63.4,76.4 64.2,76.4 66.9,73.4 66.2,68.7 61.9,60.3 60.6,60.7 60.0,62.7 61.9,75.9
   area Hillsbrad Foothills "Tarren Mill" lvl 21 count 16 lap 529 gain 10.9 levels 21-21 only Horde respawn 300 beasts 2351:16 at 65.0,38.9 67.4,34.6 67.7,28.3 56.1,27.4 56.2,28.3 57.2,34.4 58.9,37.6
   area Hillsbrad Foothills "Southpoint Tower" lvl 21 count 13 lap 486 gain 8.8 levels 21-21 only Alliance respawn 300 beasts 2351:13 at 21.9,57.9 31.6,48.2 27.4,40.7 24.8,38.8 18.1,42.9 16.4,44.5 19.8,54.8
-  area Ashenvale "Mystral Lake" lvl 22 count 17 lap 600 gain 10.7 levels 19-21 only Alliance respawn 300 beasts 3809:8,3817:8,3823:1 at 46.1,67.1 48.6,65.6 49.2,63.6 49.3,62.4 47.8,60.7 45.9,58.8 31.9,50.2
+  area Ashenvale "Iris Lake" near lvl 22 count 13 lap 486 gain 7.8 levels 20-20 only Horde respawn 300 beasts 3809:13 at 45.7,55.3 48.1,54.2 50.6,45.0 39.2,40.0 38.9,40.3 45.2,54.2
   area Hillsbrad Foothills "Nethander Stead" lvl 25 count 7 lap 400 gain 6.3 levels 21-25 only Horde respawn 300 beasts 2356:4,2351:1,2354:1,2384:1 at 62.1,50.3 65.9,48.7 67.1,38.5 64.6,36.4 58.1,39.7
-  area Ashenvale "Thistlefur Village" lvl 22 count 17 lap 663 gain 10.2 levels 20-20 only Horde respawn 300 beasts 3809:17 at 45.8,55.2 48.1,54.2 50.6,45.1 38.2,36.9 33.3,35.4 31.0,40.5
-  area Ashenvale "The Ruins of Stardust" near lvl 22 count 15 lap 570 gain 8.5 levels 19-20 only Horde respawn 300 beasts 3809:12,3823:3 at 38.6,71.1 41.7,70.3 42.6,64.5 40.0,61.8 26.6,52.4 27.1,54.0 36.5,69.0
+  area Ashenvale "The Ruins of Stardust" near lvl 22 count 12 lap 471 gain 7.2 levels 20-20 only Horde respawn 300 beasts 3809:12 at 38.3,71.0 41.7,70.4 42.6,64.1 39.5,61.5 38.0,62.1 36.2,68.5
   area Ashenvale "Maestra's Post" lvl 19 count 18 lap 557 gain 5.2 levels 18-19 only Horde respawn 300 beasts 3816:13,3823:5 at 25.4,21.7 30.3,20.1 31.0,19.4 29.1,14.5 26.3,14.0 24.9,15.2
   area The Barrens "Raptor Grounds" near lvl 17 count 98 lap 1958 gain 12.4 levels 13-17 only Horde respawn 300 beasts 3245:26,3255:17,3426:14,3256:12,3461:11,4127:9,3248:5,3234:4 at 55.0,53.1 58.2,52.1 59.6,49.5 59.5,45.2 57.7,42.0 55.6,41.0 52.4,43.1 51.4,47.4 52.8,51.6 53.5,52.7
   area Ashenvale "The Zoram Strand" lvl 18 count 12 lap 471 gain 2.9 levels 18-18 only Alliance respawn 300 beasts 3816:12 at 17.1,39.1 18.4,30.3 17.0,20.1 15.9,23.1 15.0,31.5
@@ -314,13 +316,14 @@ step Skin beasts of level 16-30 until 175
   area Thousand Needles "The Great Lift" near lvl 26 count 20 lap 586 gain 13.1 levels 25-26 only Horde respawn 300 beasts 4248:14,4126:6 at 28.6,41.0 36.8,32.2 37.1,30.0 37.1,29.0 35.7,26.0 34.0,24.2 23.5,25.6 24.7,38.1 26.9,40.9
   area Ashenvale "Night Run" near lvl 25 count 24 lap 643 gain 14.4 levels 25-25 only Alliance respawn 300 beasts 3810:24 at 64.3,59.7 69.7,57.4 73.7,50.7 74.1,47.4 73.6,46.1 67.0,49.6 63.4,53.8 63.3,55.4 63.8,59.0
   area Desolace "Kormek's Hut" near lvl 30 count 7 lap 400 gain 7.0 levels 30-30 only Horde respawn 300 beasts 4696:7 at 63.8,38.6 66.1,36.1 63.1,30.2 60.7,28.9 59.2,33.4
-  area Ashenvale "Mystral Lake" lvl 24 count 40 lap 1071 gain 14.6 levels 19-23 only Alliance respawn 300 beasts 3824:32,3823:5,3809:3 at 65.9,87.9 67.7,78.5 67.5,77.0 62.6,69.6 58.8,65.7 57.5,64.6 53.1,70.1 53.0,70.5 54.7,77.3 63.9,86.4
   area Stonetalon Mountains "Stonetalon Peak" lvl 23 count 24 lap 680 gain 8.5 levels 21-23 only Alliance respawn 300 beasts 4067:15,4018:9 at 45.5,21.9 41.2,5.4 32.5,7.5 30.3,9.4 30.4,11.5 31.0,12.9 37.7,17.6
   area Thousand Needles "Darkcloud Pinnacle" lvl 26 count 8 lap 414 gain 5.1 levels 25-26 only Alliance respawn 300 beasts 4126:4,4248:4 at 38.7,34.5 37.1,29.0 34.9,25.5 33.2,24.1 34.3,29.9 36.3,33.0
+  area Ashenvale "Mystral Lake" near lvl 24 count 68 lap 1692 gain 20.3 levels 19-23 only Alliance respawn 300 beasts 3824:32,3809:18,3817:16,3823:2 at 61.3,80.9 64.2,77.6 62.7,70.2 58.1,65.2 45.5,59.1 42.8,58.2 41.1,59.0 44.1,66.7 55.4,77.6 57.8,79.2
   area Thousand Needles "The Screeching Canyon" lvl 26 count 7 lap 400 gain 4.8 levels 26-26 only Horde respawn 300 beasts 4248:7 at 30.2,52.1 32.6,49.8 28.5,44.5 20.9,40.1 22.2,42.1 23.8,44.7
   area Thousand Needles "Darkcloud Pinnacle" lvl 25 count 6 lap 386 gain 3.6 levels 25-25 respawn 300 beasts 4126:6 at 36.6,32.8 35.3,25.5 33.4,24.0 32.7,32.2
   area Stonetalon Mountains "The Charred Vale" lvl 25 count 8 lap 414 gain 3.7 levels 23-24 only Horde respawn 300 beasts 4042:4,4044:4 at 32.5,68.3 36.2,67.0 37.7,50.5 35.6,46.8 28.8,67.2
   area Thousand Needles "Highperch" lvl 27 count 4 lap 357 gain 3.0 levels 27-27 only Horde respawn 300 beasts 4124:4 at 16.0,36.2 15.8,15.6 14.9,18.5 14.5,27.5
+  area Ashenvale "Mystral Lake" near lvl 22 count 34 lap 786 gain 6.6 levels 20-21 only Alliance respawn 300 beasts 3809:17,3817:17 at 42.6,69.2 48.7,65.5 49.2,63.5 49.3,62.3 47.8,60.6 46.1,58.9 42.9,58.0 41.1,58.9
   area Stonetalon Mountains "Stonetalon Peak" lvl 22 count 16 lap 529 gain 3.8 levels 21-21 only Alliance respawn 300 beasts 4018:16 at 44.6,26.3 45.6,24.6 46.6,22.0 40.6,5.1 38.5,7.3 36.8,16.8
   area Stonetalon Mountains "Mirkfallon Lake" lvl 22 count 24 lap 703 gain 4.7 levels 18-21 respawn 300 beasts 4009:12,4012:12 at 59.3,48.9 60.8,45.1 50.6,32.2 49.5,32.5 47.4,34.1 44.2,45.1 45.6,48.0
   area The Barrens "Agama'gor" lvl 19 count 25 lap 657 gain 3.3 levels 16-18 only Horde respawn 300 beasts 3240:8,3463:6,4129:5,3256:4,3426:2 at 43.5,54.0 44.8,53.2 44.7,43.3 44.6,42.6 44.3,42.3 42.2,44.9 41.9,45.5 41.9,49.0
@@ -331,7 +334,8 @@ step Skin beasts of level 16-30 until 175
   area Hillsbrad Foothills "Southpoint Tower" lvl 21 count 13 lap 486 gain 3.1 levels 21-21 only Alliance respawn 300 beasts 2351:13 at 21.9,57.9 31.6,48.2 27.4,40.7 24.8,38.8 18.1,42.9 16.4,44.5 19.8,54.8
   area Hillsbrad Foothills "Southshore" near lvl 30 count 28 lap 700 gain 14.4 levels 22-29 only Alliance respawn 300 beasts 2354:10,2384:10,2408:5,2385:3 at 58.9,56.9 61.7,51.7 62.6,42.4 59.5,39.3 56.8,38.2 54.0,38.3 50.9,44.5 52.1,49.7 54.6,53.8 55.9,55.4
   area Hillsbrad Foothills "Durnholde Keep" near lvl 25 count 20 lap 586 gain 12.0 levels 25-25 only Alliance respawn 300 beasts 2356:20 at 86.0,48.9 90.8,43.9 88.0,35.8 85.4,32.4 72.8,21.6 72.9,28.9 83.6,48.2
-  area Hillsbrad Foothills "Eastern Strand" lvl 27 count 13 lap 486 gain 9.7 levels 25-27 only Alliance respawn 300 beasts 2385:12,2356:1 at 68.4,82.1 78.0,66.3 58.5,55.3 56.0,59.2 62.1,72.6
+  area Hillsbrad Foothills "Nethander Stead" near lvl 26 count 29 lap 821 gain 15.8 levels 22-25 only Alliance respawn 300 beasts 2356:23,2354:6 at 71.9,68.3 75.1,68.0 80.0,59.7 83.2,52.1 74.7,32.1 70.4,32.1 65.9,38.4 62.1,45.6 61.5,48.7 67.6,62.7
+  area Hillsbrad Foothills "Durnholde Keep" near lvl 22 count 5 lap 371 gain 1.7 levels 22-22 only Alliance respawn 300 beasts 2354:5 at 77.1,50.2 71.1,33.5 70.4,32.1 65.6,39.7
   area Duskwood "Addle's Stead" near lvl 23 count 16 lap 529 gain 6.7 levels 23-23 only Alliance respawn 300 beasts 923:16 at 21.2,79.5 23.8,79.4 44.0,70.9 41.5,64.5 33.2,61.2 31.2,61.1 28.4,61.2 16.7,64.6 17.1,72.3 19.2,78.6
   area Duskwood "Brightwood Grove" lvl 28 count 54 lap 1221 gain 35.1 levels 23-27 only Alliance respawn 300 beasts 898:26,533:14,923:9,1258:5 at 59.8,70.5 62.8,70.2 70.5,37.6 70.2,29.6 70.1,28.8 67.7,26.6 63.5,26.1 59.2,25.9 56.9,26.1 53.0,66.5
   area Duskwood "Vul'Gol Ogre Mound" near lvl 25 count 20 lap 587 gain 8.4 levels 23-23 only Alliance respawn 300 beasts 923:20 at 44.0,78.9 53.3,76.8 54.5,73.5 54.6,64.7 47.8,62.5 31.5,61.7 27.3,62.3 25.6,67.5 25.2,71.1 26.6,74.8
@@ -345,10 +349,10 @@ step Skin beasts of level 16-30 until 175
   skill Skinning 175
 
 step Skin beasts of level 18-35 until 200
-  area Stranglethorn Vale "Lake Nazferiti" lvl 35 count 53 lap 1189 gain 46.2 levels 30-35 only Alliance respawn 300 beasts 1152:23,682:15,686:7,683:6,1150:2 at 39.0,32.6 39.8,31.3 47.6,18.3 47.4,16.3 45.7,13.9 43.2,11.6 41.3,12.1 38.4,21.9 37.3,28.4 38.2,32.0
-  area Stranglethorn Vale "Lake Nazferiti" lvl 35 count 83 lap 1672 gain 64.0 levels 29-35 only Horde respawn 300 beasts 682:25,1152:15,683:14,686:8,681:7,1150:6,1108:4,689:2,736:2 at 40.7,25.3 47.6,18.8 49.6,9.3 41.2,7.4 38.9,7.2 37.4,11.9 37.4,22.0
   area Dustwallow Marsh "Witch Hill" lvl 35 count 25 lap 657 gain 25.0 levels 35-35 only Alliance respawn 300 beasts 4351:16,4341:9 at 40.1,26.9 52.5,21.7 52.8,16.7 48.6,14.3 46.3,14.8 44.0,18.1
-  area Stranglethorn Vale "Nesingwary's Expedition" near lvl 32 count 118 lap 2081 gain 78.7 levels 29-32 only Alliance respawn 300 beasts 681:31,736:29,682:26,683:9,1108:9,1150:9,688:5 at 36.9,18.9 38.0,18.8 39.1,17.2 40.3,14.6 40.7,9.9 40.7,9.8 39.6,6.0 30.6,1.8 27.3,9.4 27.8,16.9
+  area Stranglethorn Vale "Lake Nazferiti" near lvl 35 count 49 lap 1110 gain 42.2 levels 30-35 only Alliance respawn 300 beasts 1152:19,682:15,686:7,683:6,1150:2 at 40.0,30.2 47.6,18.4 47.4,16.4 45.7,13.9 43.2,11.6 41.3,12.1 40.9,13.0 38.4,22.0 37.3,28.5
+  area Stranglethorn Vale "Lake Nazferiti" near lvl 35 count 79 lap 1615 gain 60.6 levels 29-35 only Horde respawn 300 beasts 682:23,1152:15,683:14,686:8,681:7,1150:6,1108:4,736:2 at 40.7,25.4 47.6,18.7 48.5,13.5 48.0,12.7 46.2,9.5 41.2,7.4 39.0,7.2 37.4,11.9 37.4,22.0
+  area Stranglethorn Vale "Nesingwary's Expedition" near lvl 32 count 114 lap 2042 gain 75.7 levels 29-32 only Alliance respawn 300 beasts 681:31,736:27,682:25,683:9,1108:9,1150:9,688:4 at 36.9,18.9 38.0,18.8 40.3,14.6 40.7,9.9 39.6,6.0 33.7,5.7 29.0,7.6 28.0,9.0 27.7,13.7 28.4,16.1
   area Desolace "Ethel Rethor" near lvl 35 count 53 lap 1362 gain 46.0 levels 31-35 only Horde respawn 300 beasts 4726:24,4729:15,4728:7,4688:4,4697:3 at 44.7,52.4 47.1,51.6 52.4,48.7 55.1,39.5 50.3,28.7 48.8,26.7 43.5,27.1 38.1,33.5 36.9,39.4 42.3,52.3
   area Desolace "Kodo Graveyard" near lvl 35 count 21 lap 610 gain 19.2 levels 33-35 only Horde respawn 300 beasts 4726:8,4729:7,4697:5,4688:1 at 38.7,81.1 45.9,74.3 46.5,63.0 43.0,54.6 42.3,54.1 36.3,72.6 36.4,73.7 36.8,75.3
   area Stranglethorn Vale "Zuuldaia Ruins" near lvl 35 count 21 lap 600 gain 18.5 levels 30-35 only Horde respawn 300 beasts 1151:7,689:6,685:5,855:3 at 22.3,19.9 25.0,18.6 25.6,17.9 25.2,15.8 24.9,15.4 17.4,11.7
@@ -365,9 +369,8 @@ step Skin beasts of level 18-35 until 200
   area Ashenvale "Night Run" lvl 27 count 25 lap 657 gain 6.3 levels 25-27 only Horde respawn 300 beasts 3818:10,3825:9,3810:6 at 66.4,70.8 68.0,70.7 70.9,64.0 68.7,60.8 65.6,59.9 65.3,62.6 64.9,69.8
   area Stonetalon Mountains "The Charred Vale" lvl 27 count 25 lap 749 gain 5.7 levels 23-27 respawn 300 beasts 4041:11,4044:6,4042:5,4031:3 at 34.1,74.7 37.6,74.2 37.7,50.4 37.2,45.5 35.6,46.8 27.2,64.2 29.9,72.8
   area Ashenvale "Mystral Lake" near lvl 22 count 34 lap 786 gain 5.1 levels 20-21 only Alliance respawn 300 beasts 3809:17,3817:17 at 42.6,69.2 48.7,65.5 49.2,63.5 49.3,62.3 47.8,60.6 46.1,58.9 42.9,58.0 41.1,58.9
-  area Thousand Needles "Darkcloud Pinnacle" lvl 27 count 13 lap 486 gain 3.1 levels 25-27 only Horde respawn 300 beasts 4248:7,4124:3,4126:3 at 21.4,37.3 33.7,34.6 34.4,30.2 27.5,26.2 26.1,26.1 24.7,28.7
   area Ashenvale "Night Run" near lvl 25 count 37 lap 920 gain 5.6 levels 25-25 only Horde respawn 300 beasts 3810:37 at 63.0,69.0 68.6,62.2 73.6,50.5 74.0,47.3 73.6,46.0 67.4,49.4 61.2,62.5 60.6,63.9 61.9,67.5
-  area Ashenvale "Night Run" near lvl 25 count 24 lap 643 gain 3.6 levels 25-25 only Alliance respawn 300 beasts 3810:24 at 64.3,59.7 69.7,57.4 73.7,50.7 74.1,47.4 73.6,46.1 67.0,49.6 63.4,53.8 63.3,55.4 63.8,59.0
+  area Ashenvale "Mystral Lake" near lvl 24 count 68 lap 1692 gain 10.1 levels 19-23 only Alliance respawn 300 beasts 3824:32,3809:18,3817:16,3823:2 at 61.3,80.9 64.2,77.6 62.7,70.2 58.1,65.2 45.5,59.1 42.8,58.2 41.1,59.0 44.1,66.7 55.4,77.6 57.8,79.2
   area Desolace "Kodo Graveyard" near lvl 31 count 3 lap 343 gain 1.9 levels 30-31 only Horde respawn 300 beasts 4696:2,4728:1 at 58.8,64.5 64.7,63.8 57.7,63.2
   area Stonetalon Mountains "Stonetalon Peak" lvl 23 count 24 lap 680 gain 3.6 levels 21-23 only Alliance respawn 300 beasts 4067:15,4018:9 at 45.5,21.9 41.2,5.4 32.5,7.5 30.3,9.4 30.4,11.5 31.0,12.9 37.7,17.6
   area Stonetalon Mountains "Stonetalon Peak" lvl 22 count 16 lap 529 gain 2.4 levels 21-21 only Alliance respawn 300 beasts 4018:16 at 44.6,26.3 45.6,24.6 46.6,22.0 40.6,5.1 38.5,7.3 36.8,16.8
@@ -379,16 +382,15 @@ step Skin beasts of level 18-35 until 200
   area Stonetalon Mountains "The Charred Vale" lvl 25 count 8 lap 414 gain 1.2 levels 23-24 only Horde respawn 300 beasts 4042:4,4044:4 at 32.5,68.3 36.2,67.0 37.7,50.5 35.6,46.8 28.8,67.2
   area Thousand Needles "Darkcloud Pinnacle" lvl 25 count 6 lap 386 gain 0.9 levels 25-25 only Horde respawn 300 beasts 4126:6 at 36.6,32.8 35.3,25.5 33.4,24.0 32.7,32.2
   area The Barrens "Bramblescar" lvl 20 count 18 lap 557 gain 1.1 levels 18-20 only Horde respawn 300 beasts 3240:7,3463:5,3239:4,3466:1,4129:1 at 49.2,62.9 53.1,56.4 53.6,55.4 53.3,54.8 52.4,53.8 49.7,60.4
-  area The Barrens "Agama'gor" lvl 19 count 26 lap 671 gain 0.8 levels 18-18 only Horde respawn 300 beasts 3240:11,3463:8,4129:7 at 43.5,54.0 44.2,53.8 44.8,53.2 44.6,44.5 43.7,43.9 42.3,44.8 42.0,45.4 41.9,48.8
-  area The Barrens "Agama'gor" lvl 18 count 14 lap 500 gain 0.4 levels 18-18 only Horde respawn 300 beasts 3240:5,3463:5,4129:4 at 42.1,58.1 42.8,58.0 43.2,57.3 45.0,52.9 44.8,49.0 42.0,48.4
+  area The Barrens "Agama'gor" lvl 19 count 14 lap 500 gain 0.4 levels 18-18 only Horde respawn 300 beasts 3240:6,4129:6,3463:2 at 44.2,47.2 45.0,46.4 45.5,45.3 45.7,44.5 43.6,44.0 42.1,45.1 41.9,45.8 42.9,46.6
   area The Barrens "Bramblescar" lvl 18 count 13 lap 486 gain 0.4 levels 18-18 only Horde respawn 300 beasts 3240:7,3463:6 at 50.5,60.4 53.0,57.0 53.6,55.6 53.3,54.8 52.0,53.1
   area Stonetalon Mountains "Mirkfallon Lake" lvl 18 count 11 lap 457 gain 0.3 levels 18-18 only Horde respawn 300 beasts 4009:11 at 51.3,39.3 51.6,34.4 51.0,32.5 46.8,33.2 47.0,37.0
   area Hillsbrad Foothills "Nethander Stead" near lvl 27 count 37 lap 964 gain 8.4 levels 22-27 only Alliance respawn 300 beasts 2356:20,2385:16,2354:1 at 66.2,76.7 77.9,67.1 80.2,58.7 79.5,51.7 77.2,48.2 62.6,44.8 57.6,55.2 55.8,60.1 62.1,72.6
+  area Hillsbrad Foothills "Darrow Hill" near lvl 23 count 29 lap 730 gain 4.3 levels 22-22 only Alliance respawn 300 beasts 2354:29 at 55.6,53.4 57.2,43.3 50.4,32.3 40.3,33.5 39.3,36.1 37.9,41.8 39.5,45.1 44.2,52.0
   area Hillsbrad Foothills "Azurelode Mine" near lvl 25 count 37 lap 944 gain 5.6 levels 21-25 only Alliance respawn 300 beasts 2356:24,2351:13 at 29.0,67.5 35.6,65.5 39.0,63.7 29.6,30.8 28.7,28.2 18.0,42.9 18.1,49.8 19.3,53.9 21.2,57.3
-  area Hillsbrad Foothills "Durnholde Keep" near lvl 25 count 30 lap 794 gain 4.5 levels 22-25 only Alliance respawn 300 beasts 2356:25,2354:5 at 83.7,55.3 90.9,43.6 88.0,35.6 85.5,32.5 72.9,21.4 65.5,39.6 78.3,51.9
   area Duskwood "Brightwood Grove" lvl 28 count 51 lap 1122 gain 13.0 levels 23-27 only Alliance respawn 300 beasts 898:23,533:18,923:6,1258:4 at 62.5,74.1 63.4,71.9 70.4,37.3 65.9,29.7 62.1,28.6 58.0,27.7 56.9,28.9 52.9,66.4 60.0,73.8
+  area Duskwood "Addle's Stead" near lvl 23 count 20 lap 586 gain 2.9 levels 19-23 only Alliance respawn 300 beasts 923:13,565:5,213:2 at 22.2,79.9 24.9,79.5 28.5,75.4 33.6,62.1 9.3,45.1 9.6,60.5 11.9,69.7 20.1,79.4
   area Duskwood "The Yorgen Farmstead" near lvl 25 count 9 lap 429 gain 1.3 levels 23-23 only Alliance respawn 300 beasts 923:9 at 42.7,78.5 56.6,65.8 60.8,60.2 62.0,58.5 39.3,64.9
-  area Duskwood "The Hushed Bank" lvl 23 count 5 lap 371 gain 0.6 levels 19-20 only Alliance respawn 300 beasts 565:3,213:2 at 12.7,68.4 11.0,30.6 10.8,27.9 9.1,45.6 10.6,62.6
   area Hillsbrad Foothills "Darrow Hill" lvl 30 count 16 lap 529 gain 6.0 levels 22-30 only Horde respawn 300 beasts 2248:8,2384:5,2354:3 at 44.5,35.4 48.5,35.9 55.4,32.1 55.6,31.0 45.6,29.9 44.4,30.9 44.3,33.8
   area Hillsbrad Foothills "Tarren Mill" near lvl 28 count 40 lap 1055 gain 6.2 levels 21-27 only Horde respawn 300 beasts 2356:20,2351:14,2354:5,2385:1 at 72.4,54.0 81.1,35.8 73.9,21.4 66.9,18.1 58.6,36.8 60.4,52.1
   area Hillsbrad Foothills "Eastern Strand" lvl 27 count 7 lap 400 gain 2.3 levels 27-27 only Horde respawn 300 beasts 2385:7 at 62.6,72.8 65.6,70.1 65.9,66.1 59.8,57.2 60.2,66.7 61.2,70.2
@@ -428,10 +430,11 @@ step Skin beasts of level 21-40 until 225
   area Swamp of Sorrows "The Harborage" lvl 36 count 8 lap 414 gain 4.8 levels 35-35 only Alliance respawn 300 beasts 1084:8 at 25.5,54.1 35.1,31.8 31.8,32.2 24.7,34.4 22.1,46.0 23.4,52.0
   area Dustwallow Marsh "Brackenwall Village" lvl 35 count 7 lap 400 gain 4.2 levels 35-35 only Horde respawn 300 beasts 4341:7 at 38.3,30.2 38.5,28.9 37.5,24.4 35.5,25.4 35.8,27.2 36.8,29.0
   area Dustwallow Marsh "Theramore Isle" lvl 37 count 3 lap 343 gain 2.1 levels 36-37 only Alliance respawn 300 beasts 4396:2,4397:1 at 64.2,43.3 65.6,42.2 64.8,40.9
-  area Swamp of Sorrows "Stagalbog" lvl 49 count 32 lap 757 gain 29.4 levels 39-39 only Alliance respawn 300 beasts 768:32 at 70.0,82.9 71.0,72.6 70.9,67.3 70.1,64.8 61.7,62.0 60.1,62.8 60.2,65.5 69.3,82.1
-  area Hillsbrad Foothills "Nethander Stead" near lvl 27 count 37 lap 964 gain 5.5 levels 22-27 only Alliance respawn 300 beasts 2356:20,2385:16,2354:1 at 66.2,76.7 77.9,67.1 80.2,58.7 79.5,51.7 77.2,48.2 62.6,44.8 57.6,55.2 55.8,60.1 62.1,72.6
+  area Swamp of Sorrows "Stagalbog" lvl 49 count 29 lap 714 gain 26.7 levels 39-39 only Alliance respawn 300 beasts 768:29 at 69.9,82.9 71.1,72.4 70.7,66.9 69.9,64.6 67.4,64.5 64.5,66.0 65.1,70.6 69.2,82.1
+  area Hillsbrad Foothills "Nethander Stead" near lvl 27 count 39 lap 1062 gain 5.7 levels 22-27 only Alliance respawn 300 beasts 2356:20,2385:17,2354:2 at 66.2,76.7 77.9,67.1 80.2,58.8 79.5,51.8 77.3,48.3 66.4,38.1 56.8,49.2 55.8,60.1 62.1,72.6
   area Hillsbrad Foothills "Durnholde Keep" near lvl 25 count 28 lap 754 gain 3.8 levels 22-25 only Alliance respawn 300 beasts 2356:24,2354:4 at 82.0,53.8 90.9,43.7 88.0,35.6 85.5,32.6 72.9,21.5 69.6,33.2 69.2,35.3 78.3,51.9
-  area Hillsbrad Foothills "Hillsbrad Fields" lvl 25 count 65 lap 1571 gain 7.4 levels 21-25 only Alliance respawn 300 beasts 2356:42,2351:13,2354:5,2384:5 at 28.5,67.4 43.7,64.4 46.0,60.7 47.6,56.8 46.6,46.5 28.3,28.3 18.0,43.1 18.1,49.8 19.3,53.7 21.1,56.9
+  area Hillsbrad Foothills "Hillsbrad Fields" lvl 25 count 23 lap 629 gain 2.7 levels 22-25 only Alliance respawn 300 beasts 2356:13,2354:5,2384:5 at 45.7,61.3 47.5,57.3 46.5,46.1 45.3,44.9 40.4,41.2 38.4,40.6 37.3,43.4 35.2,51.0 39.5,58.0 41.6,59.7
+  area Hillsbrad Foothills "Durnholde Keep" near lvl 22 count 5 lap 371 gain 0.3 levels 22-22 only Alliance respawn 300 beasts 2354:5 at 77.1,50.2 71.1,33.5 70.4,32.1 65.6,39.7
   area Duskwood "Brightwood Grove" lvl 28 count 35 lap 885 gain 4.6 levels 23-26 only Alliance respawn 300 beasts 898:20,923:10,1258:5 at 59.8,70.5 62.8,70.2 70.5,37.5 70.2,29.5 70.0,28.8 66.4,22.4 58.2,24.0 56.9,26.1 52.9,66.5
   area Duskwood "Vul'Gol Ogre Mound" near lvl 25 count 20 lap 587 gain 1.8 levels 23-23 only Alliance respawn 300 beasts 923:20 at 44.0,78.9 53.3,76.8 54.5,73.5 54.6,64.7 47.8,62.5 31.5,61.7 27.3,62.3 25.6,67.5 25.2,71.1 26.6,74.8
   area Duskwood "Addle's Stead" near lvl 23 count 16 lap 529 gain 1.4 levels 23-23 only Alliance respawn 300 beasts 923:16 at 21.2,79.5 23.8,79.4 44.0,70.9 41.5,64.5 33.2,61.2 31.2,61.1 28.4,61.2 16.7,64.6 17.1,72.3 19.2,78.6
@@ -448,9 +451,10 @@ section Skinning 225-275
 
 step Skin beasts of level 35-45 until 250
   tip The cave yetis come back fast.
+  area Feralas "Feral Scar Vale" near lvl 44 count 98 lap 1883 gain 81.8 levels 41-44 respawn 300 beasts 5260:20,5292:15,5304:15,5300:13,5287:10,5268:9,5272:8,5295:8 at 53.9,69.4 55.6,68.9 61.7,61.9 61.3,60.1 59.0,54.0 56.2,48.9 52.1,45.3 50.5,47.4 50.3,59.4 53.5,68.6
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 94 lap 1643 gain 65.7 levels 39-42 only Alliance respawn 300 beasts 4400:43,4399:42,4398:9 at 61.8,66.2 62.3,63.8 62.5,54.9 60.9,45.6 57.1,50.5 56.6,51.2 56.4,60.7 56.9,63.1
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 gain 59.1 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
-  area Feralas "Ruins of Isildien" lvl 43 count 37 lap 829 gain 29.0 levels 41-43 respawn 300 beasts 5260:14,5300:11,5268:6,5292:6 at 56.8,64.6 61.7,61.8 61.3,60.0 56.4,55.9 55.8,55.9 55.3,56.0 54.5,60.9 54.6,61.7 55.3,63.7
+  area Feralas "Feral Scar Vale" near lvl 43 count 32 lap 757 gain 25.4 levels 41-43 respawn 300 beasts 5260:11,5300:11,5292:6,5268:4 at 56.9,64.7 58.2,63.4 60.0,60.6 60.2,60.1 58.7,57.6 56.4,55.9 55.3,55.9 54.5,61.0 54.6,61.7 55.3,63.8
   area The Hinterlands "Aerie Peak" lvl 43 count 52 lap 1225 gain 40.2 levels 41-43 only Alliance respawn 300 beasts 2924:30,2923:22 at 31.3,65.7 35.6,62.2 38.4,55.1 38.1,49.4 36.7,43.3 35.6,43.3 18.3,47.1 16.9,47.8 14.3,54.2 14.4,55.8
   area The Hinterlands "Valorwind Lake" near lvl 45 count 18 lap 557 gain 18.0 levels 45-45 only Alliance respawn 300 beasts 2925:18 at 41.1,68.3 48.7,62.2 51.2,59.1 47.1,46.8 42.4,45.1 41.3,45.1 38.9,45.0 36.7,61.5
   area Swamp of Sorrows "Fallow Sanctuary" lvl 40 count 143 lap 2357 gain 72.1 levels 38-39 only Horde respawn 300 beasts 768:134,1082:9 at 58.6,36.3 68.9,34.8 76.4,31.5 85.3,22.0 85.1,17.3 82.1,9.8 71.6,3.9 66.1,7.0 65.2,8.6 55.4,35.6
@@ -458,8 +462,7 @@ step Skin beasts of level 35-45 until 250
   area Swamp of Sorrows "Sorrowmurk" lvl 39 count 111 lap 1886 gain 56.6 levels 39-39 only Horde respawn 300 beasts 768:111 at 89.1,74.6 93.6,44.8 93.2,37.3 89.2,25.7 84.5,19.1 83.6,22.3 80.0,65.0 80.5,66.6
   area Swamp of Sorrows "Sorrowmurk" lvl 41 count 77 lap 1400 gain 39.3 levels 39-39 only Horde respawn 300 beasts 768:77 at 88.5,42.7 91.0,42.4 92.9,39.7 90.2,27.0 85.2,16.3 83.4,15.6 81.7,17.5 75.7,26.3 75.3,28.1
   area Feralas "Sardor Isle" lvl 40 count 32 lap 757 gain 19.2 levels 40-40 only Alliance respawn 300 beasts 5286:32 at 30.9,53.2 32.3,50.9 31.9,49.7 31.5,48.6 28.7,44.3 27.1,43.1 26.6,43.6 25.4,47.1
-  area Feralas "The Writhing Deep" lvl 44 count 16 lap 529 gain 13.4 levels 42-43 respawn 300 beasts 5287:15,5260:1 at 71.6,62.7 74.9,58.8 74.2,52.3 68.1,51.5 68.4,61.4 69.1,62.1
-  area Feralas "Feral Scar Vale" lvl 44 count 18 lap 557 gain 14.0 levels 41-43 only Horde respawn 300 beasts 5260:6,5292:5,5268:4,5287:3 at 54.7,56.8 58.4,56.2 58.7,55.9 59.1,54.5 57.0,46.4 54.2,48.6 53.9,55.9 54.3,56.6
+  area Feralas "The Writhing Deep" lvl 44 count 16 lap 529 gain 13.4 levels 42-43 only Horde respawn 300 beasts 5287:15,5260:1 at 71.6,62.7 74.9,58.8 74.2,52.3 68.1,51.5 68.4,61.4 69.1,62.1
   area Dustwallow Marsh "Theramore Isle" lvl 40 count 48 lap 986 gain 24.5 levels 39-39 only Alliance respawn 300 beasts 4388:48 at 67.8,60.3 68.4,60.1 71.3,58.2 72.1,57.4 73.2,55.8 74.8,45.6 74.1,44.8 70.8,45.7 66.3,56.8 66.5,58.3
   area The Hinterlands "Aerie Peak" lvl 41 count 22 lap 614 gain 15.0 levels 41-41 only Alliance respawn 300 beasts 2923:22 at 20.4,58.4 22.4,55.7 24.4,51.7 22.1,46.6 18.9,46.4 17.1,47.2 14.4,54.5 14.5,56.2
   area Dustwallow Marsh "Wyrmbog" lvl 41 count 56 lap 1417 gain 33.6 levels 40-40 respawn 300 beasts 4345:56 at 48.0,80.4 49.4,80.0 54.8,69.2 51.2,60.2 49.4,57.5 46.4,58.3 42.3,60.7 40.9,62.8 39.2,72.3 43.0,79.5
@@ -467,7 +470,6 @@ step Skin beasts of level 35-45 until 250
   area Dustwallow Marsh "Wyrmbog" lvl 42 count 15 lap 514 gain 9.0 levels 40-40 respawn 300 beasts 4345:15 at 50.1,80.7 56.1,71.7 50.7,67.9 46.2,69.4 43.2,76.1 42.9,77.3 42.7,79.1
   area Dustwallow Marsh "Theramore Isle" near lvl 39 count 11 lap 457 gain 5.6 levels 39-39 only Horde respawn 300 beasts 4398:11 at 56.2,51.2 57.6,50.4 58.7,44.3 58.7,43.7 57.2,44.3 54.9,49.6
   area Dustwallow Marsh "Theramore Isle" near lvl 37 count 36 lap 814 gain 9.6 levels 35-37 only Alliance respawn 300 beasts 4396:21,4397:13,4341:2 at 64.7,43.4 65.2,43.0 66.4,27.4 65.2,25.8 61.6,27.4 61.1,28.5 58.8,34.6 59.0,35.2
-  area Feralas "Ruins of Isildien" lvl 42 count 6 lap 386 gain 4.1 levels 41-41 respawn 300 beasts 5268:6 at 58.3,61.1 61.3,60.3 58.8,53.8 54.4,52.3 56.8,60.6
   area Feralas "Sardor Isle" lvl 40 count 6 lap 386 gain 3.6 levels 40-40 only Horde respawn 300 beasts 5286:6 at 31.0,53.1 31.2,52.2 26.5,46.0 26.2,45.6 25.4,47.0
   area Dustwallow Marsh "Wyrmbog" near lvl 40 count 5 lap 371 gain 3.0 levels 40-40 only Horde respawn 300 beasts 4345:5 at 48.5,65.3 49.2,65.5 50.8,63.7 51.0,61.6 51.2,60.1
   area Dustwallow Marsh "Witch Hill" lvl 37 count 61 lap 1505 gain 12.0 levels 35-36 only Alliance respawn 300 beasts 4396:19,4351:17,4352:13,4341:12 at 64.4,39.4 65.7,30.8 65.8,25.2 53.7,10.5 46.2,15.0 44.0,18.1 44.3,20.4 44.5,20.8 59.9,35.8
@@ -479,50 +481,48 @@ step Skin beasts of level 35-45 until 250
   skill Skinning 250
 
 step Skin beasts of level 40-50 until 275
-  area Un'Goro Crater "The Marshlands" lvl 50 count 78 lap 1659 gain 68.2 levels 48-49 respawn 300 beasts 6505:37,6506:20,6507:12,9165:7,9162:2 at 61.2,83.0 68.2,79.8 81.5,59.7 57.8,32.7 57.4,34.2 56.8,77.9 57.9,81.0 59.4,82.7
+  area Un'Goro Crater "The Marshlands" lvl 50 count 85 lap 1675 gain 77.4 levels 48-50 respawn 300 beasts 6505:30,6508:20,6507:18,6506:17 at 64.7,80.3 68.1,79.9 72.4,61.3 73.1,49.7 73.1,49.3 66.6,46.9 63.9,46.6 62.1,49.4 57.8,77.0 61.0,79.9
   area The Hinterlands "Shaol'watha" lvl 47 count 46 lap 1064 gain 35.0 levels 47-47 respawn 300 beasts 2926:46 at 72.5,64.0 78.8,52.1 77.3,48.4 62.6,41.9 58.7,48.5 57.7,51.7 57.6,54.8 66.5,61.7
   area Un'Goro Crater "The Marshlands" lvl 49 count 25 lap 657 gain 21.0 levels 48-48 respawn 300 beasts 6505:25 at 61.8,84.4 68.8,75.3 68.7,60.2 65.4,59.4 60.3,66.0 56.6,77.7 57.8,80.9
   area The Hinterlands "Shaol'watha" near lvl 49 count 19 lap 571 gain 17.5 levels 49-49 only Alliance respawn 300 beasts 2505:19 at 85.4,56.1 85.9,41.0 82.3,36.8 81.4,37.9 80.6,44.5 81.1,51.3 83.0,54.1
   area The Hinterlands "Shaol'watha" near lvl 49 count 19 lap 571 gain 17.3 levels 47-49 only Horde respawn 300 beasts 2505:18,2926:1 at 83.1,54.1 85.7,45.4 85.9,41.1 82.4,36.8 81.5,37.9 75.8,49.2
   area Azshara "Legashi Encampment" near lvl 51 count 47 lap 1166 gain 47.0 levels 50-50 respawn 300 beasts 6378:47 at 52.6,34.9 62.0,21.3 60.7,17.1 59.7,15.8 55.4,13.4 48.0,15.5 46.9,18.9 46.5,24.4
   area Azshara "Timbermaw Hold" lvl 49 count 22 lap 614 gain 18.5 levels 48-48 respawn 300 beasts 6377:22 at 35.4,44.8 40.8,42.8 48.3,34.6 41.7,26.8 34.6,44.6
-  area Azshara "Forlorn Ridge" near lvl 50 count 16 lap 529 gain 13.7 levels 48-49 only Alliance respawn 300 beasts 6377:13,8760:3 at 37.4,85.0 36.2,82.3 34.3,78.6 25.3,78.8 24.6,79.6 25.3,81.5 35.3,84.8
+  area Azshara "Forlorn Ridge" near lvl 50 count 16 lap 529 gain 13.7 levels 48-49 respawn 300 beasts 6377:13,8760:3 at 37.4,85.0 36.2,82.3 34.3,78.6 25.3,78.8 24.6,79.6 25.3,81.5 35.3,84.8
   area Un'Goro Crater "Lakkari Tar Pits" lvl 51 count 20 lap 586 gain 20.0 levels 50-50 respawn 300 beasts 9166:20 at 58.2,13.5 58.8,8.4 57.7,6.3 49.8,9.9 49.6,10.4 49.6,13.0
-  area Un'Goro Crater "The Slithering Scar" near lvl 51 count 22 lap 614 gain 20.6 levels 48-50 respawn 300 beasts 9166:12,6505:7,6506:3 at 56.7,93.5 64.2,79.5 57.9,77.3 55.5,88.9 56.0,92.7
-  area Azshara "Shadowsong Shrine" lvl 49 count 16 lap 543 gain 13.4 levels 48-48 only Horde respawn 300 beasts 6377:16 at 37.4,84.9 36.2,82.2 32.9,79.7 25.4,78.5 20.1,78.6 16.8,78.6 16.0,79.7 35.4,84.6
-  area Azshara "Forlorn Ridge" near lvl 49 count 11 lap 457 gain 9.2 levels 48-48 only Alliance respawn 300 beasts 6377:11 at 37.4,85.0 36.2,82.3 32.8,79.3 25.3,78.8 24.6,79.5 35.3,84.7
+  area Azshara "Forlorn Ridge" near lvl 49 count 11 lap 457 gain 9.2 levels 48-48 respawn 300 beasts 6377:11 at 37.4,85.0 36.2,82.3 32.8,79.3 25.3,78.8 24.6,79.5 35.3,84.7
   area The Hinterlands "Valorwind Lake" near lvl 45 count 40 lap 1019 gain 20.0 levels 43-45 only Alliance respawn 300 beasts 2924:22,2925:18 at 41.5,68.3 48.7,62.0 51.2,59.1 47.4,47.2 43.0,45.3 35.8,42.9 33.6,45.2 31.4,55.4 31.1,61.2 32.2,64.4
-  area The Hinterlands "The Creeping Ruin" lvl 47 count 14 lap 500 gain 9.4 levels 45-47 only Horde respawn 300 beasts 2925:8,2926:6 at 43.3,62.4 47.6,62.5 51.2,62.2 52.0,61.1 54.2,56.5 57.0,45.4 54.5,41.7 51.1,39.4
   area Azshara "Haldarr Encampment" near lvl 47 count 13 lap 486 gain 8.0 levels 45-46 only Horde respawn 300 beasts 8759:10,6375:3 at 19.6,71.8 21.0,70.4 23.3,60.8 17.5,61.2 17.6,62.8
+  area The Hinterlands "Valorwind Lake" near lvl 45 count 13 lap 486 gain 7.8 levels 45-45 only Horde respawn 300 beasts 2925:13 at 41.1,68.3 48.7,62.1 48.6,59.3 42.5,45.1 41.4,45.0 38.9,44.9 38.9,63.8
   area The Hinterlands "Aerie Peak" lvl 43 count 52 lap 1225 gain 17.9 levels 41-43 only Alliance respawn 300 beasts 2924:30,2923:22 at 31.3,65.7 35.6,62.2 38.4,55.1 38.1,49.4 36.7,43.3 35.6,43.3 18.3,47.1 16.9,47.8 14.3,54.2 14.4,55.8
   area Azshara "Haldarr Encampment" near lvl 46 count 10 lap 443 gain 6.0 levels 45-45 respawn 300 beasts 8759:10 at 19.5,71.7 20.9,70.4 23.2,60.7 22.8,61.0 19.9,64.7 19.0,66.9 18.7,67.8
+  area Un'Goro Crater "Lakkari Tar Pits" lvl 49 count 4 lap 357 gain 3.6 levels 48-49 respawn 300 beasts 9162:2,6507:1,9165:1 at 64.5,48.8 61.5,38.9 57.6,32.9 57.1,34.5
   area The Hinterlands "Aerie Peak" lvl 41 count 22 lap 614 gain 5.3 levels 41-41 only Alliance respawn 300 beasts 2923:22 at 20.4,58.4 22.4,55.7 24.4,51.7 22.1,46.6 18.9,46.4 17.1,47.2 14.4,54.5 14.5,56.2
   area The Hinterlands "Aerie Peak" lvl 41 count 4 lap 357 gain 1.0 levels 41-41 only Horde respawn 300 beasts 2923:4 at 19.8,58.2 22.4,54.3 21.3,54.4 19.4,57.2
   area Feralas "Sardor Isle" lvl 40 count 32 lap 757 gain 4.8 levels 40-40 only Alliance respawn 300 beasts 5286:32 at 30.9,53.2 32.3,50.9 31.9,49.7 31.5,48.6 28.7,44.3 27.1,43.1 26.6,43.6 25.4,47.1
   area Feralas "The Twin Colossals" lvl 49 count 48 lap 1349 gain 40.7 levels 46-49 only Alliance respawn 300 beasts 5262:21,5274:19,5296:8 at 49.0,38.1 55.2,33.4 55.4,32.8 42.9,9.1 42.1,8.4 39.6,18.3 41.7,23.9
-  area Feralas "Feral Scar Vale" lvl 45 count 45 lap 953 gain 21.1 levels 41-45 only Alliance respawn 300 beasts 5295:12,5293:11,5292:10,5260:6,5268:3,5272:2,5287:1 at 52.1,61.7 58.7,55.5 60.2,50.8 58.5,50.2 53.4,54.6 50.2,58.3 49.9,59.0 50.6,60.1 51.0,60.6
-  area Feralas "Frayfeather Highlands" lvl 44 count 24 lap 643 gain 10.5 levels 41-44 only Alliance respawn 300 beasts 5304:14,5260:5,5300:3,5268:2 at 53.7,69.2 55.4,68.9 62.2,64.4 62.2,63.9 61.7,61.3 61.2,59.6 54.6,64.2 53.3,65.4 53.2,67.3 53.3,68.3
-  area Feralas "Feral Scar Vale" lvl 44 count 18 lap 557 gain 6.3 levels 41-43 only Alliance respawn 300 beasts 5260:6,5292:5,5268:4,5287:3 at 54.7,56.8 58.4,56.2 58.7,55.9 59.1,54.5 57.0,46.4 54.2,48.6 53.9,55.9 54.3,56.6
+  area Feralas "Feral Scar Vale" near lvl 44 count 98 lap 1883 gain 40.5 levels 41-44 only Alliance respawn 300 beasts 5260:20,5292:15,5304:15,5300:13,5287:10,5268:9,5272:8,5295:8 at 53.9,69.4 55.6,68.9 61.7,61.9 61.3,60.1 59.0,54.0 56.2,48.9 52.1,45.3 50.5,47.4 50.3,59.4 53.5,68.6
+  area Feralas "Feral Scar Vale" near lvl 43 count 32 lap 757 gain 11.7 levels 41-43 only Alliance respawn 300 beasts 5260:11,5300:11,5292:6,5268:4 at 56.9,64.7 58.2,63.4 60.0,60.6 60.2,60.1 58.7,57.6 56.4,55.9 55.3,55.9 54.5,61.0 54.6,61.7 55.3,63.8
   area Feralas "Sardor Isle" lvl 40 count 6 lap 386 gain 0.9 levels 40-40 only Horde respawn 300 beasts 5286:6 at 31.0,53.1 31.2,52.2 26.5,46.0 26.2,45.6 25.4,47.0
   area Feralas "The Twin Colossals" lvl 49 count 48 lap 1349 gain 40.7 levels 46-49 only Horde respawn 300 beasts 5262:21,5274:19,5296:8 at 49.0,38.1 55.2,33.4 55.4,32.8 42.9,9.1 42.1,8.4 39.6,18.3 41.7,23.9
   area Feralas "Feral Scar Vale" lvl 45 count 49 lap 1055 gain 22.8 levels 41-45 only Horde respawn 300 beasts 5295:12,5293:11,5292:10,5260:6,5287:4,5268:3,5272:3 at 52.0,61.6 58.7,55.5 62.3,50.9 61.1,49.6 58.5,50.2 53.2,54.8 50.2,58.4 49.9,59.0 50.6,60.1 51.0,60.5
-  area Feralas "Frayfeather Highlands" lvl 44 count 24 lap 643 gain 10.5 levels 41-44 only Horde respawn 300 beasts 5304:14,5260:5,5300:3,5268:2 at 53.7,69.2 55.4,68.9 62.2,64.4 62.2,63.9 61.7,61.3 61.2,59.6 54.6,64.2 53.3,65.4 53.2,67.3 53.3,68.3
-  area Feralas "Feral Scar Vale" lvl 44 count 18 lap 557 gain 6.3 levels 41-43 only Horde respawn 300 beasts 5260:6,5292:5,5268:4,5287:3 at 54.7,56.8 58.4,56.2 58.7,55.9 59.1,54.5 57.0,46.4 54.2,48.6 53.9,55.9 54.3,56.6
+  area Feralas "Feral Scar Vale" near lvl 44 count 98 lap 1883 gain 40.5 levels 41-44 only Horde respawn 300 beasts 5260:20,5292:15,5304:15,5300:13,5287:10,5268:9,5272:8,5295:8 at 53.9,69.4 55.6,68.9 61.7,61.9 61.3,60.1 59.0,54.0 56.2,48.9 52.1,45.3 50.5,47.4 50.3,59.4 53.5,68.6
+  area Feralas "Feral Scar Vale" near lvl 43 count 32 lap 757 gain 11.7 levels 41-43 only Horde respawn 300 beasts 5260:11,5300:11,5292:6,5268:4 at 56.9,64.7 58.2,63.4 60.0,60.6 60.2,60.1 58.7,57.6 56.4,55.9 55.3,55.9 54.5,61.0 54.6,61.7 55.3,63.8
+  area Feralas "Feral Scar Vale" lvl 43 count 15 lap 514 gain 5.0 levels 41-43 only Horde respawn 300 beasts 5260:6,5292:5,5268:4 at 54.6,56.6 58.4,56.0 58.7,55.8 59.1,54.3 57.7,53.0 54.4,52.3 53.9,55.7 54.2,56.4
   skill Skinning 275
 
 section Skinning 275-300
 
 step Skin beasts of level 48-55 until 300
-  area Western Plaguelands "Gahrron's Withering" lvl 55 count 35 lap 818 gain 34.2 levels 53-55 respawn 300 beasts 1816:30,1817:5 at 50.6,65.1 58.4,63.1 59.4,61.9 63.3,49.7 61.0,48.6 56.5,49.7 53.9,51.1 48.3,62.4
   area Un'Goro Crater "Ironstone Plateau" near lvl 52 count 73 lap 1343 gain 49.4 levels 48-52 respawn 300 beasts 6513:24,6514:24,6516:24,9165:1 at 68.7,22.3 69.8,17.9 69.9,15.6 69.3,13.9 68.3,12.9 66.6,13.1 59.6,16.8 62.0,20.3
-  area Western Plaguelands "Northridge Lumber Camp" lvl 53 count 33 lap 810 gain 27.7 levels 53-53 respawn 300 beasts 1817:33 at 51.7,51.3 52.5,47.3 50.1,37.0 45.8,35.7 44.7,36.6 43.0,39.5 39.0,48.9 44.6,50.5
+  area Western Plaguelands "Gahrron's Withering" near lvl 55 count 22 lap 614 gain 22.0 levels 55-55 respawn 300 beasts 1816:22 at 58.4,63.1 59.4,61.9 59.6,60.3 59.4,50.8 56.5,49.7 53.9,51.1 51.9,58.8 56.7,63.1
+  area Western Plaguelands "Northridge Lumber Camp" lvl 53 count 30 lap 729 gain 25.2 levels 53-53 respawn 300 beasts 1817:30 at 51.7,51.4 52.5,47.4 50.1,37.0 45.8,35.7 44.7,36.7 42.9,39.6 42.6,47.3 45.5,49.3
   area Un'Goro Crater "Golakka Hot Springs" lvl 53 count 70 lap 1447 gain 47.6 levels 51-51 respawn 300 beasts 9167:70 at 26.2,65.8 26.6,65.6 39.4,51.0 39.8,50.1 27.3,32.6 20.7,37.8 19.6,39.2 19.9,61.6
   area Western Plaguelands "The Weeping Cave" lvl 55 count 17 lap 543 gain 16.4 levels 53-55 respawn 300 beasts 1816:13,1817:4 at 50.5,53.6 59.5,50.9 67.4,47.7 66.8,45.6 64.2,44.9 54.7,44.8 49.7,46.7
   area Winterspring "Ice Thistle Hills" lvl 56 count 25 lap 657 gain 24.6 levels 54-55 only Horde respawn 300 beasts 7458:20,7443:5 at 69.1,54.4 69.3,48.7 68.2,40.9 67.6,40.6 65.6,39.8 64.9,41.9 66.0,52.0 67.2,53.5
   area Winterspring "Timbermaw Post" near lvl 55 count 17 lap 543 gain 14.3 levels 53-53 only Horde respawn 300 beasts 7444:11,7447:6 at 48.5,47.2 48.9,45.5 48.5,42.8 42.5,33.5 41.5,35.8 43.3,44.1 45.4,46.5 46.4,47.3
   area Winterspring "Everlook" near lvl 56 count 23 lap 629 gain 21.7 levels 54-55 only Horde respawn 300 beasts 7443:16,7448:7 at 62.0,48.7 62.8,48.5 63.2,48.2 63.8,47.4 63.8,46.0 61.3,41.1 59.6,40.7 57.8,43.6 57.6,44.5 57.8,46.2
-  area Un'Goro Crater "The Slithering Scar" lvl 51 count 33 lap 804 gain 18.9 levels 48-51 respawn 300 beasts 9166:21,6505:6,9163:4,6506:2 at 42.6,93.0 57.3,93.5 62.7,82.9 58.5,71.4 57.2,69.4 42.6,90.5 42.2,91.1
-  area Un'Goro Crater "The Marshlands" lvl 50 count 78 lap 1659 gain 35.8 levels 48-49 respawn 300 beasts 6505:37,6506:20,6507:12,9165:7,9162:2 at 61.2,83.0 68.2,79.8 81.5,59.7 57.8,32.7 57.4,34.2 56.8,77.9 57.9,81.0 59.4,82.7
+  area Un'Goro Crater "The Marshlands" lvl 50 count 85 lap 1675 gain 42.5 levels 48-50 respawn 300 beasts 6505:30,6508:20,6507:18,6506:17 at 64.7,80.3 68.1,79.9 72.4,61.3 73.1,49.7 73.1,49.3 66.6,46.9 63.9,46.6 62.1,49.4 57.8,77.0 61.0,79.9
   area Winterspring "Everlook" near lvl 55 count 10 lap 443 gain 9.4 levels 53-55 only Horde respawn 300 beasts 7443:5,7458:4,7444:1 at 57.2,39.6 59.2,33.9 57.9,28.4 57.4,27.9 54.8,32.9 54.6,38.2 55.8,38.9
   area Western Plaguelands "Felstone Field" near lvl 51 count 17 lap 543 gain 11.6 levels 51-51 respawn 300 beasts 1815:17 at 36.5,69.0 37.4,67.8 38.5,66.1 40.1,62.6 39.7,62.2 34.7,57.8 32.2,56.7 30.6,59.7 31.2,61.4 32.9,66.4
   area Un'Goro Crater "The Marshlands" lvl 49 count 25 lap 657 gain 10.5 levels 48-48 respawn 300 beasts 6505:25 at 61.8,84.4 68.8,75.3 68.7,60.2 65.4,59.4 60.3,66.0 56.6,77.7 57.8,80.9

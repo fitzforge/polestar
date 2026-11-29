@@ -816,7 +816,9 @@ test('Mulgore and Durotar offer several copper areas: Red Cloud Mesa round Camp 
 	};
 	const home = mulgore.filter((l) => l.starter && holds(l.area));
 	assert.deepEqual(home.map((l) => [l.area.name, l.area.level]), [['Red Cloud Mesa', 2]], `Mulgore's starter areas: ${mulgore.map((l) => `${l.area.name} ${l.area.level}`)}`);
-	const ravine = mulgore.find((l) => l.area.name === 'Brambleblade Ravine');
+	// Brambleblade Ravine's own patch stays apart from the rim's (patches join only where their subzones agree), whatever
+	// level it opens at.
+	const ravine = of(1412).find((l) => l.area.name === 'Brambleblade Ravine');
 	assert.ok(ravine && !holds(ravine.area) && -ravine.area.centre.wy > -home[0].area.centre.wy + 200, 'Brambleblade Ravine is the area east of the camp');
 	const durotar = of(1411).filter((l) => !l.starter);
 	assert.ok(durotar.length >= 2, `Durotar beyond the Valley: ${durotar.map((l) => l.area.name)}`);

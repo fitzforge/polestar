@@ -518,7 +518,7 @@ function cleaned(ctx, map, list, faction, radius = T.patchYards) {
 // holding most of a patch, or null), so an area is a stretch worth roaming, not a pair of veins, and a subzone of
 // its own (Red Cloud Mesa) keeps its name.
 function growSmall(groups, ok, subOf) {
-	const g = groups.map((list) => ({ list, c: centroid(list), up: list.reduce((s, p) => s + up(p), 0), sub: subOf(list) }));
+	const g = groups.map((list) => ({ list, c: centroid(list), up: list.reduce((s, p) => s + up(p), 0), sub: subOf(list), plural: subOf(list, true) }));
 	const span = (a, b) => {
 		const all = [...a.list, ...b.list];
 		const xs = all.map((p) => p.pt.wx);
@@ -533,7 +533,12 @@ function growSmall(groups, ok, subOf) {
 				const a = g[i];
 				const b = g[j];
 				if (Math.min(a.up, b.up) >= T.goodUp || a.c.c !== b.c.c || refused.has(`${a.c.wx},${b.c.wx}`)) continue;
-				if (a.sub && b.sub && a.sub !== b.sub) continue;
+				// Patches join only where their subzones agree, a patch with no majority one by its plurality one: a patch
+				// on one subzone's rim never grows into another's (Mulgore's copper: Red Cloud Mesa's south rim and the
+				// Brambleblade Ravine patch made one area reaching from the ravine to the rim).
+				const sa = a.sub || a.plural;
+				const sb = b.sub || b.plural;
+				if (sa && sb && sa !== sb) continue;
 				const d = dist(a.c, b.c);
 				if (d > T.mergeYards || (best && d >= best.d) || span(a, b) > T.maxSpan) continue;
 				best = { i, j, d };
@@ -545,7 +550,7 @@ function growSmall(groups, ok, subOf) {
 			refused.add(`${g[best.i].c.wx},${g[best.j].c.wx}`);
 			continue;
 		}
-		g[best.i] = { list, c: centroid(list), up: g[best.i].up + g[best.j].up, sub: g[best.i].sub || g[best.j].sub, grown: true };
+		g[best.i] = { list, c: centroid(list), up: g[best.i].up + g[best.j].up, sub: g[best.i].sub || g[best.j].sub, plural: subOf(list, true), grown: true };
 		g.splice(best.j, 1);
 	}
 	// A grown patch keeps a subzone's name only when most of its nodes are in it, else takes the one most of them are in
