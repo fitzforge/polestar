@@ -68,6 +68,10 @@ const CP = {
 	stopYards: 35,
 	areaTuning: { patchYards: 300, minNodes: 3, minUp: 2, mergeYards: 1200, maxSpan: 2200, tierGrowth: 0.1, levelShare: 0.85, groundShare: 0.4 },
 };
+// The starting areas' own cut (all ground safe at STARTER_LEVEL): veins and herbs together spread wider than veins alone,
+// so patches of Mining's 300 yards take in ground a new character may not walk and no outline trims clean (Camp
+// Narache had none); half-size patches keep to the valley (Red Cloud Mesa: about 6 veins and 7 herbs up at level 2).
+const CP_START = { ...CP, areaTuning: { ...CP.areaTuning, patchYards: 150, mergeYards: 300, maxSpan: 600, minNodes: 2, minUp: 1 } };
 // An area of a step keeps at least this many of each kind up at once (a lone vein among herbs is no Mining area).
 const MIN_KIND_UP = 1;
 // A zone's areas per side and level (build.js ZONE_AREAS), and a starting area's own (STARTER_AREAS).
@@ -227,7 +231,7 @@ function partAreas(ctx, band, part) {
 		for (const zone of starts) {
 			const pts = partPoints(ctx, zone, band, part);
 			if (pts.length < 2) continue;
-			const low = scored([...B.areasFor(ctx, CP, zone, pts, faction, B.STARTER_LEVEL, B.STARTER_LEVEL), ...B.areasFor(ctx, CP, zone, pts, faction).filter((a) => a.level <= B.STARTER_LEVEL)]).filter((a) => B.starterSafe(zone, a));
+			const low = scored([...B.areasFor(ctx, CP_START, zone, pts, faction, B.STARTER_LEVEL, B.STARTER_LEVEL), ...B.areasFor(ctx, CP, zone, pts, faction).filter((a) => a.level <= B.STARTER_LEVEL)]).filter((a) => B.starterSafe(zone, a));
 			const pool = [];
 			for (const a of low.sort((x, y) => x.level - y.level || y.score - x.score || x.name.localeCompare(y.name))) {
 				if (pool.length >= STARTER_AREAS) break;
