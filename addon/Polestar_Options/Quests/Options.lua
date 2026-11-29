@@ -101,16 +101,16 @@ if Q then
 				{ kind = "toggle", key = "qol.questTooltipsReplace", label = L["Replace the game's quest lines"], disabled = tooltipsOff, child = true,
 					search = "duplicate, twice, double, native, blizzard",
 					help = L["On mobs and objects, leave out the game's own lines for the quests these tooltips name, so each quest shows once. In a group the game's lines stay: they show your party's progress."] },
-				-- Where the icon sits and what it shows: behind the row's cog.
+				-- Where the icon sits and what it shows: behind the row's cog, short labels under its title.
 				{ kind = "toggle", key = "qol.nameplateIcons", label = L["Nameplate icons"], disabled = dbOff, search = "nameplates, quest mobs, plates, progress",
 					help = L["Show a quest icon and your progress, like 3/10, on nameplates of mobs you still need."],
 					more = {
-						{ kind = "dropdown", key = "qol.nameplateIconSide", label = L["Nameplate icon position"], disabled = platesOff,
+						{ kind = "dropdown", key = "qol.nameplateIconSide", label = L["Position"], disabled = platesOff,
 							search = "nameplates, move icon, overlap, quest icon, counter",
 							help = L["Where the quest icon and your progress sit on a nameplate: left or right of the health bar, or above the name. Move them if another addon's icon covers them."],
 							choices = { { value = "left", label = L["Left"] }, { value = "right", label = L["Right"] }, { value = "above", label = L["Above"] } } },
 						-- At home under Map > Guide & quests > Quest markers (this tab holds 22 settings at most).
-						Ref("dropdown", "qol.nameplateShow", { disabled = platesOff }),
+						Ref("dropdown", "qol.nameplateShow", { label = L["Show"], disabled = platesOff }),
 					} },
 			},
 		},
