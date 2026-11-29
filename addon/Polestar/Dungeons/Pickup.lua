@@ -1772,9 +1772,7 @@ function Dungeons.WorkLeft(r, here)
 	return goals, inside, other
 end
 
--- The instance a quest needs to be entered again for, by our data: one of its objectives (or a part an
--- objective's item is made from) only an instance gives, or its ender placed nowhere but inside one ->
--- instance key | nil. The Fate of the Kingdom: Emperor Dagran Thaurissan, in Blackrock Depths.
+-- The instance an item comes from: a drop or an object inside one -> instance key | nil.
 local function instanceOfSource(itemId)
 	local C = ns.Codex
 	local it = C.Item(itemId)
@@ -1785,64 +1783,134 @@ local function instanceOfSource(itemId)
 	end
 	return nil
 end
-local function runOf(r)
+
+-- Where an objective is done, by our data -> the instance key when only an instance gives it (or a part
+-- its item is made from), and whether only the world gives it (or a part).
+local function objectivePlace(o)
 	local C = ns.Codex
-	for _, o in ipairs(r.objectives or {}) do
-		if insideOnlyObjective(o) then
-			if (o.type == "kill" or o.type == "talk") and o.id then return C.Npc(o.id).instance end
-			if o.type == "object" and o.id then return C.Object(o.id).instance end
-			if o.type == "item" and o.id then return instanceOfSource(o.id) end
-		end
-		local w, out = false, false
-		if o.type == "item" and o.id then w, out = itemPlaces(o.id) end
-		if not (w or out) and type(o.madeFrom) == "table" then
-			for _, part in ipairs(o.madeFrom) do
-				local within, outside = itemPlaces(part)
-				if within and not outside then return instanceOfSource(part) end
-			end
+	if insideOnlyObjective(o) then
+		if (o.type == "kill" or o.type == "talk") and o.id then return C.Npc(o.id).instance, false end
+		if o.type == "object" and o.id then return C.Object(o.id).instance, false end
+		if o.type == "item" and o.id then return instanceOfSource(o.id), false end
+	end
+	if outsideOnly(o) then return nil, true end
+	local w, out = false, false
+	if o.type == "item" and o.id then w, out = itemPlaces(o.id) end
+	local inst, world = nil, false
+	if not (w or out) and type(o.madeFrom) == "table" then
+		for _, part in ipairs(o.madeFrom) do
+			local within, outside = itemPlaces(part)
+			if within and not outside then inst = inst or instanceOfSource(part) end
+			if outside and not within then world = true end
 		end
 	end
-	local ends = r["end"] or {}
-	local key
-	for _, kind in ipairs({ "npc", "object" }) do
-		for _, id in ipairs(ends[kind] or {}) do
-			local x = kind == "npc" and C.Npc(id) or C.Object(id)
-			if not (x and x.instance) then return nil end
-			key = key or x.instance
-		end
-	end
-	return key
+	return inst, world
 end
 
--- Whether quest r is given inside instance `key` (every NPC or object that gives it is there, or the item
--- that starts it drops there).
-local function givenInside(r, key)
-	local C, st = ns.Codex, r.start or {}
-	local n = 0
+-- The instance every NPC or object of a quest's `start` or `end` stands in (an item start: where it drops)
+-- -> instance key | nil.
+local function sideInstance(r, which)
+	local C, s = ns.Codex, r[which] or {}
+	local key, n = nil, 0
 	for _, kind in ipairs({ "npc", "object" }) do
-		for _, id in ipairs(st[kind] or {}) do
+		for _, id in ipairs(s[kind] or {}) do
 			local x = kind == "npc" and C.Npc(id) or C.Object(id)
-			if not (x and x.instance == key) then return false end
-			n = n + 1
+			if not (x and x.instance) or (key and x.instance ~= key) then return nil end
+			key, n = x.instance, n + 1
 		end
 	end
-	if n > 0 then return true end
-	for _, id in ipairs(st.item or {}) do if instanceOfSource(id) == key then return true end end
+	if n > 0 or which ~= "start" then return key end
+	for _, id in ipairs(s.item or {}) do
+		local k = instanceOfSource(id)
+		if k then return k end
+	end
+	return nil
+end
+
+-- The instance a quest needs entering, by our data: where it is given, one of its objectives only an
+-- instance gives, or its ender -> instance key | nil. The Fate of the Kingdom: Emperor Dagran Thaurissan,
+-- in Blackrock Depths.
+local function runOf(r)
+	local k = sideInstance(r, "start")
+	if k then return k end
+	for _, o in ipairs(r.objectives or {}) do
+		k = objectivePlace(o)
+		if k then return k end
+	end
+	return sideInstance(r, "end")
+end
+local function uses(r, where)
+	if sideInstance(r, "start") == where or sideInstance(r, "end") == where then return true end
+	for _, o in ipairs(r.objectives or {}) do if objectivePlace(o) == where then return true end end
 	return false
 end
 
--- Dungeons.RunPlan(key[, plan]) -> { key, one = { n, xp }, more = { { title, quest, quests = { id, ... }, xp, dungeon } } } | nil
--- What one run of the dungeon does, and the chains it opens that need another run, by our data. one: the
--- quests the run completes (the plan's takes and the page quests in the log, and those given inside the
--- instance after them: Maraudon's Seed of Life) and their XP (the Codex's). more: for each follow-up given
--- out in the world that those open (Codex.FollowUps, through at most RUNPLAN_HOPS quests given outside that
--- need no instance, as the hand-in trip offers follow-ups of follow-ups), this character can take (now
--- or at a later level) and that needs an instance again (runOf: The Fate of the Kingdom after The Bearer of
--- Bad News; Hearts of Zeal, Scarlet Monastery's, after Razorfen Kraul's Going, Going, Guano!): its title
--- and id, the quests of that run (it and its follow-ups given inside that instance or needing it), their
--- XP and the instance key. The pick-up guide says it before the run; the hand-in trip's end offers the same
--- chains with the same numbers.
-local RUNPLAN_HOPS = 2
+-- When a quest is done, toward instance `where`. Phases: 0 out in the world before the first run, 1 the
+-- first run, 2 out in the world after it, 3 the second run, and so on (another instance's work counts as the
+-- world's). From `avail`, the phase what it needs is handed in (or 0 when it is in the log already: `taken`):
+-- it is taken in the first run or world phase from then as its giver stands (an item that drops inside
+-- starts it wherever the player is once looted in the first run: Healthy Dragon Scale), its work done in
+-- the first run (inside) and world phase (outside) after that (an item one can hold before the quest, sold,
+-- made or uncommon and better, any time: The Love Potion's Gromsblood), and it is handed in at the first
+-- after that as its ender stands -> the phase it is handed in, and the last run phase it needs `where` in
+-- (nil: none).
+local function nextRun(p) return p % 2 == 1 and p or p + 1 end
+local function nextOut(p) return p % 2 == 0 and p or p + 1 end
+local function holdable(itemId)
+	local it = ns.Codex.Item(itemId)
+	return type(it) == "table" and ((tonumber(it.quality) or 0) >= 2 or madeOrSold(it))
+end
+local function phases(r, avail, where, taken)
+	local st = r.start or {}
+	local byItem = #(st.npc or {}) + #(st.object or {}) == 0 and #(st.item or {}) > 0
+	local inside = sideInstance(r, "start") == where
+	local at, ran
+	if taken then
+		at = 0
+	elseif byItem and inside then
+		at, ran = math.max(avail, 1), 1
+	elseif inside then
+		at = nextRun(avail)
+		ran = at
+	else
+		at = nextOut(avail)
+	end
+	local work = at
+	for _, o in ipairs(r.objectives or {}) do
+		local inst, world = objectivePlace(o)
+		local early = o.type == "item" and o.id and holdable(o.id)
+		if inst == where and early then
+			ran = math.max(ran or 0, 1)
+		elseif inst == where then
+			work = math.max(work, nextRun(at))
+			ran = math.max(ran or 0, nextRun(at))
+		elseif (inst or world) and not early then
+			work = math.max(work, nextOut(at))
+		end
+	end
+	if sideInstance(r, "end") == where then
+		local e = nextRun(work)
+		return e, math.max(ran or 0, e)
+	end
+	return nextOut(work), ran
+end
+
+-- Dungeons.RunPlan(key[, plan]) -> { key, one = { n, xp }, more = { { title, quest, quests = { id, ... }, xp, runs, dungeon } } } | nil
+-- What one run of the dungeon does, and the chains it opens that need an instance again, by our data, the
+-- runs counted as a player who does everything at the first chance (phases). one: the quests the run and
+-- the trip after it complete (the plan's takes and the page quests in the log, and those given inside it
+-- whose prerequisites are behind by then: Maraudon's Seed of Life, Blackrock Spire's General Drakkisath's
+-- Command) and their XP (the Codex's). more: each chain those open that this character can take (now or at
+-- a later level) and that needs an instance again: a follow-up given out in the world (Codex.FollowUps,
+-- through at most RUNPLAN_HOPS quests out in the world that need no instance, as the hand-in trip offers
+-- follow-ups of follow-ups) that needs one (The Fate of the Kingdom after The Bearer of Bad News; Hearts of
+-- Zeal, Scarlet Monastery's, after Razorfen Kraul's Going, Going, Guano!), or one given inside not before a
+-- later run (Dire Maul's Libram of Rapidity). Its title and id; its quests, it and the follow-ups that lead
+-- to that instance again (through at most CHAIN_GAP quests that do not); their XP; `runs`, how many more
+-- runs of `dungeon`, the instance key, the chain needs (this one's: after the first; another's: all of
+-- them). Scholomance's Krastinov's Bag of Horrors: three more, to The Lich, Ras Frostwhisper. The pick-up
+-- guide says it before the run; the hand-in trip's end offers the same chains with the same numbers.
+local RUNPLAN_HOPS, CHAIN_GAP, CHAIN_MAX = 2, 6, 40
 function Dungeons.RunPlan(key, plan)
 	plan = plan or Dungeons.PickupPlan(key)
 	if type(plan) ~= "table" then return nil end
@@ -1854,70 +1922,136 @@ function Dungeons.RunPlan(key, plan)
 		return why == nil or why == "level"
 	end
 	local xpOf = function(r) return tonumber(r and r.xp) or 0 end
-	local inRun, order = {}, {}
-	local function add(r) if r and not inRun[r.id] then inRun[r.id] = true; order[#order + 1] = r end end
-	for _, t in ipairs(plan.take or {}) do add(t.rec or C.Quest(t.quest.id)) end
-	for _, pq in ipairs(plan.carried or {}) do add(C.Quest(pq.id)) end
-	-- Given inside after them, or given inside with what they need behind (a page quest an item that drops
-	-- inside starts: General Drakkisath's Command): done in the same run.
-	local function behind(id) return done(id) or inRun[id] ~= nil end
+	-- The phase what quest r needs is handed in, by `ph` (a prerequisite neither done nor in it: 0).
+	local function avail(r, ph)
+		local a = 0
+		for _, id in ipairs(r.pre or {}) do a = math.max(a, ph[id] or 0) end
+		local first
+		for _, id in ipairs(r.preAny or {}) do
+			local v = done(id) and 0 or ph[id]
+			if v and (not first or v < first) then first = v end
+		end
+		return math.max(a, first or 0)
+	end
+	local P, seen, order = {}, {}, {}
+	local function add(r, ph)
+		P[r.id], seen[r.id] = ph, true
+		order[#order + 1] = r
+	end
+	for _, t in ipairs(plan.take or {}) do
+		local r = t.rec or C.Quest(t.quest.id)
+		if r and not seen[r.id] then add(r, (phases(r, 0, key))) end
+	end
+	for _, pq in ipairs(plan.carried or {}) do
+		local r = C.Quest(pq.id)
+		if r and not seen[r.id] then add(r, (phases(r, 0, key, true))) end
+	end
 	local function ready(r)
-		for _, id in ipairs(r.pre or {}) do if not behind(id) then return false end end
+		for _, id in ipairs(r.pre or {}) do if not (done(id) or P[id]) then return false end end
 		if r.preAny and #r.preAny > 0 then
-			for _, id in ipairs(r.preAny) do if behind(id) then return true end end
+			for _, id in ipairs(r.preAny) do if done(id) or P[id] then return true end end
 			return false
 		end
 		return true
 	end
+	-- Given inside with what they need behind, handed in by the trip after the run; one given inside not
+	-- before a later run (late) is a chain of its own.
+	local late, lateOrder = {}, {}
 	local grew = true
 	while grew do
 		grew = false
-		local at = 0
-		while at < #order do
-			at = at + 1
-			for _, f in ipairs(C.FollowUps(order[at].id)) do
-				if not inRun[f.id] and takeable(f) and givenInside(f, key) and ready(f) then add(f); grew = true end
-			end
+		local cand = {}
+		for _, r in ipairs(order) do
+			for _, f in ipairs(C.FollowUps(r.id)) do cand[#cand + 1] = f end
 		end
-		for _, pq in ipairs(Dungeons.Quests(key) or {}) do
-			local r = not inRun[pq.id] and C.Quest(pq.id)
-			if r and takeable(r) and givenInside(r, key) and ready(r) then add(r); grew = true end
+		for _, pq in ipairs(Dungeons.Quests(key) or {}) do cand[#cand + 1] = C.Quest(pq.id) end
+		for _, f in ipairs(cand) do
+			if f and not seen[f.id] and not late[f.id] and takeable(f) and sideInstance(f, "start") == key and ready(f) then
+				local ph = phases(f, avail(f, P), key)
+				if ph <= 2 then
+					add(f, ph)
+					grew = true
+				else
+					late[f.id] = true
+					lateOrder[#lateOrder + 1] = { r = f, where = key }
+				end
+			end
 		end
 	end
 	local one = { n = #order, xp = 0 }
 	for _, r in ipairs(order) do one.xp = one.xp + xpOf(r) end
-	-- The chains opened outside that need another run.
-	local more, seen = {}, {}
-	for id in pairs(inRun) do seen[id] = true end
-	local frontier = {}
+	-- The chains: their first quests. The quests out in the world on the way to one (Thrall's errands before
+	-- The Royal Rescue) are handed in after the run's: their phases, toward this dungeon, in PH.
+	local anchors, looked = lateOrder, {}
+	for id in pairs(late) do looked[id] = true end
+	local PH = {}
+	for id, v in pairs(P) do PH[id] = v end
+	local frontier, i = {}, 0
 	for _, r in ipairs(order) do frontier[#frontier + 1] = { r = r, hops = 0 } end
-	local i = 0
 	while i < #frontier do
 		i = i + 1
 		local from = frontier[i]
 		for _, f in ipairs(C.FollowUps(from.r.id)) do
-			if not seen[f.id] and takeable(f) and not givenInside(f, key) then
-				seen[f.id] = true
+			if not (seen[f.id] or looked[f.id]) and takeable(f) then
+				looked[f.id] = true
 				local where = runOf(f)
 				if where then
-					local run = { f }
-					local xp, j = xpOf(f), 0
-					while j < #run do
-						j = j + 1
-						for _, g in ipairs(C.FollowUps(run[j].id)) do
-							if not seen[g.id] and takeable(g) and (givenInside(g, where) or runOf(g) == where) then
-								seen[g.id] = true
-								run[#run + 1] = g
-								xp = xp + xpOf(g)
-							end
-						end
-					end
-					local ids = {}
-					for k, g in ipairs(run) do ids[k] = g.id end
-					more[#more + 1] = { title = ns.Compat.GetQuestTitle(f.id) or f.title, quest = f.id, quests = ids, xp = xp, dungeon = where }
+					anchors[#anchors + 1] = { r = f, where = where }
 				elseif from.hops < RUNPLAN_HOPS then
+					PH[f.id] = phases(f, avail(f, PH), key)
 					frontier[#frontier + 1] = { r = f, hops = from.hops + 1 }
 				end
+			end
+		end
+	end
+	-- Each chain: its follow-ups as far as the last that needs the instance, and the runs they need.
+	local more, titles = {}, {}
+	for _, a in ipairs(anchors) do
+		if not seen[a.r.id] then
+			local where = a.where
+			local ph = {}
+			if where == key then for id, v in pairs(PH) do ph[id] = v end end
+			local nodes, parent, gap, keep = { a.r }, {}, { [a.r.id] = 0 }, {}
+			local last, j = 0, 0
+			while j < #nodes do
+				j = j + 1
+				local r = nodes[j]
+				local ends, ran = phases(r, avail(r, ph), where)
+				ph[r.id] = ends
+				if ran then
+					local x = r
+					while x and not keep[x.id] do
+						keep[x.id] = true
+						x = parent[x.id]
+					end
+					last = math.max(last, (ran + 1) / 2)
+				end
+				for _, g in ipairs(C.FollowUps(r.id)) do
+					if #nodes < CHAIN_MAX and not (seen[g.id] or gap[g.id]) and takeable(g) then
+						local gp = uses(g, where) and 0 or gap[r.id] + 1
+						if gp <= CHAIN_GAP then
+							gap[g.id], parent[g.id] = gp, r
+							nodes[#nodes + 1] = g
+						end
+					end
+				end
+			end
+			local runs = where == key and last - 1 or last
+			local title = ns.Compat.GetQuestTitle(a.r.id) or a.r.title
+			-- One chain a title: a quest's class variants (Dire Maul's Libram of Rapidity) are one.
+			if runs > 0 and not titles[title] then
+				titles[title] = true
+				local ids, xp = {}, 0
+				for _, r in ipairs(nodes) do
+					if keep[r.id] then
+						ids[#ids + 1] = r.id
+						xp = xp + xpOf(r)
+						seen[r.id] = true
+					end
+				end
+				local final = ids[#ids]
+				more[#more + 1] = { title = title, quest = a.r.id, final = final, finalTitle = ns.Compat.GetQuestTitle(final) or C.Quest(final).title,
+					quests = ids, xp = xp, runs = runs, dungeon = where }
 			end
 		end
 	end

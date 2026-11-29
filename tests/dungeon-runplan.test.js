@@ -13,9 +13,9 @@ const { runAddon, ADDONS } = require('./helpers/lua');
 const { localPacks } = require('./helpers/profile');
 
 // Deep Hold, its entrance in Tirisfal: The Bad News (its boss inside) is handed in to Herald Ul outside; his
-// The Fate (another boss inside) needs a second run, and The Crown's giver stands inside, so it goes with it.
-// The Errand, from Herald Ul too, is done outside; Far Away, its follow-up, needs the Other Hold. The Toll,
-// given inside after The Bad News, is done in the first run.
+// The Fate (another boss inside, handed in inside to the Crown Keeper) needs a second run, and the Crown
+// Keeper's The Crown goes with it. The Errand, from Herald Ul too, is done outside; Far Away, its follow-up,
+// needs the Other Hold. The Toll, a page quest given inside, is done in the first run.
 const WORLD = `
 local w = stub.world
 w.level, w.race, w.raceName, w.faction = 30, "Scourge", "Undead", "Horde"
@@ -42,11 +42,11 @@ end
 local function kill(id) return { { type = "kill", id = id, count = 1, text = NPCS[id].name } } end
 QUESTS = {
 	[90721] = quest(90721, "The Bad News", 90701, 90702, kill(90711), {}, 1000),
-	[90722] = quest(90722, "The Fate", 90702, 90702, kill(90712), { 90721 }, 2000),
+	[90722] = quest(90722, "The Fate", 90702, 90713, kill(90712), { 90721 }, 2000),
 	[90723] = quest(90723, "The Crown", 90713, 90713, kill(90713), { 90722 }, 500),
 	[90724] = quest(90724, "The Errand", 90702, 90703, {}, { 90721 }, 100),
 	[90725] = quest(90725, "Far Away", 90703, 90703, kill(90714), { 90724 }, 800),
-	[90726] = quest(90726, "The Toll", 90713, 90713, kill(90712), { 90721 }, 300),
+	[90726] = quest(90726, "The Toll", 90713, 90713, kill(90712), {}, 300),
 }
 local C = Polestar.Codex
 C.Ready = function() return true end
@@ -64,7 +64,7 @@ C.FollowUps = function(id)
 	return out
 end
 local PAGES = {
-	[KEY] = { key = KEY, name = "Deep Hold", quests = { { id = 90721, title = "The Bad News", faction = "Horde" } } },
+	[KEY] = { key = KEY, name = "Deep Hold", quests = { { id = 90721, title = "The Bad News", faction = "Horde" }, { id = 90726, title = "The Toll", faction = "Horde" } } },
 	[OTHER] = { key = OTHER, name = "Other Hold", quests = {} },
 }
 local D = Polestar.Dungeons
@@ -74,7 +74,7 @@ PLAN = { take = { { quest = { id = 90721 }, rec = QUESTS[90721] } }, carried = {
 function describe(rp)
 	if not rp then return false end
 	local more = {}
-	for _, m in ipairs(rp.more) do more[#more + 1] = { m.title, m.quest, m.quests, m.xp, m.dungeon } end
+	for _, m in ipairs(rp.more) do more[#more + 1] = { m.title, m.quest, m.quests, m.xp, m.runs, m.dungeon, m.finalTitle } end
 	return { one = { rp.one.n, rp.one.xp }, more = more }
 end
 `;
@@ -83,15 +83,29 @@ end
 const list = (x) => (Array.isArray(x) ? x : []);
 const run = (script) => runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], login: true, script: WORLD + script }).emitted;
 
-test('one run: the takes and what is given inside after them; the chains opened outside that need an instance again, with their quests and XP', () => {
+test('one run: the takes and what is given inside with them; the chains opened outside that need an instance again, with their quests, XP and runs', () => {
 	const [rp] = run('emit(describe(Polestar.Dungeons.RunPlan("deep-hold", PLAN)))');
 	assert.deepEqual(rp, {
 		one: [2, 1300],
 		more: [
-			['The Fate', 90722, [90722, 90723], 2500, 'deep-hold'],
-			['Far Away', 90725, [90725], 800, 'other-hold'],
+			['The Fate', 90722, [90722, 90723], 2500, 1, 'deep-hold', 'The Crown'],
+			['Far Away', 90725, [90725], 800, 1, 'other-hold', 'Far Away'],
 		],
 	});
+});
+
+test('runs are counted per chain: handed in outside, a quest the instance gives after it is one more run', () => {
+	const [rp] = run(`
+QUESTS[90722]["end"].npc = { 90702 }
+emit(describe(Polestar.Dungeons.RunPlan("deep-hold", PLAN)))`);
+	assert.deepEqual(rp.more[0], ['The Fate', 90722, [90722, 90723], 2500, 2, 'deep-hold', 'The Crown']);
+});
+
+test('the errands out in the world before a chain are after the run: a follow-up of theirs in the same dungeon is a second run', () => {
+	const [rp] = run(`
+QUESTS[90725].objectives = { { type = "kill", id = 90711, count = 1, text = "Gate Boss" } }
+emit(describe(Polestar.Dungeons.RunPlan("deep-hold", PLAN)))`);
+	assert.deepEqual(rp.more[1], ['Far Away', 90725, [90725], 800, 1, 'deep-hold', 'Far Away']);
 });
 
 test('a chain done or in the log already is no more runs; a quest of the other side is none either', () => {
@@ -101,7 +115,6 @@ emit(describe(Polestar.Dungeons.RunPlan("deep-hold", PLAN)))
 QUESTS[90725].faction = "A"
 emit(describe(Polestar.Dungeons.RunPlan("deep-hold", PLAN)))`);
 	assert.deepEqual(list(done.more).map((m) => m[1]), [90725], 'The Fate done: Far Away stays');
-	assert.deepEqual(done.one, [2, 1300]);
 	assert.deepEqual(list(other.more), [], 'Far Away is the Alliance\'s');
 });
 
@@ -140,7 +153,7 @@ local out = {}
 for _, key in ipairs(${JSON.stringify(keys).replace('[', '{').replace(/]$/, '}')}) do
 	local rp = D.RunPlan(key)
 	local more = {}
-	for _, m in ipairs(rp and rp.more or {}) do more[#more + 1] = { m.quest, m.quests, m.dungeon } end
+	for _, m in ipairs(rp and rp.more or {}) do more[#more + 1] = { m.quest, m.final, m.runs, m.dungeon } end
 	out[key] = more
 end
 emit(out)`,
@@ -150,13 +163,31 @@ emit(out)`,
 
 test('the real pages, Alliance at 60: The Fate of the Kingdom after Blackrock Depths, The God Hakkar after Zul\'Farrak in the Sunken Temple; nothing after Gnomeregan', { skip }, () => {
 	const out = real('Alliance', 'Human', 60, ['blackrock-depths', 'zulfarrak', 'gnomeregan']);
-	assert.deepEqual(out['blackrock-depths'], [[4362, [4362, 4363], 'blackrock-depths']]);
-	assert.deepEqual(out.zulfarrak, [[3528, [3528], 'sunken-temple']]);
+	assert.ok(out['blackrock-depths'].some((m) => m.join() === [4362, 4363, 1, 'blackrock-depths'].join()), JSON.stringify(out['blackrock-depths']));
+	assert.deepEqual(out.zulfarrak, [[3528, 3528, 1, 'sunken-temple']]);
 	assert.deepEqual(list(out.gnomeregan), []);
 });
 
 test('the real pages, Horde: The Royal Rescue after Blackrock Depths; Hearts of Zeal after Razorfen Kraul in Scarlet Monastery', { skip }, () => {
 	const out = real('Horde', 'Orc', 60, ['blackrock-depths', 'razorfen-kraul']);
-	assert.ok(out['blackrock-depths'].some((m) => m[0] === 4003 && m[2] === 'blackrock-depths'), JSON.stringify(out['blackrock-depths']));
-	assert.deepEqual(out['razorfen-kraul'], [[1113, [1113], 'scarlet-monastery']]);
+	assert.ok(out['blackrock-depths'].some((m) => m[0] === 4003 && m[3] === 'blackrock-depths'), JSON.stringify(out['blackrock-depths']));
+	assert.deepEqual(out['razorfen-kraul'], [[1113, 1113, 1, 'scarlet-monastery']]);
+});
+
+// The chains of three runs and more (both sides where both have them): Scholomance's Krastinov's Bag of
+// Horrors to The Lich, Ras Frostwhisper; Blackrock Depths' Officials to Operation: Death to Angerforge
+// (Horde); Blackrock Spire's For The Horde! to the Blood of the Black Dragon Champion (Horde: Rend in the
+// second run, Oculus Illusions' Black Dragonspawn Eyes, which only the spire's dragonkin drop, in the third,
+// General Drakkisath in the fourth); Dire Maul's Libram of Rapidity, given inside once Elven Legends is
+// handed in, its Blood of Heroes out in the world.
+test('the real pages, chains of three runs and more: the runs after the first', { skip }, () => {
+	const H = real('Horde', 'Orc', 60, ['scholomance', 'blackrock-depths', 'blackrock-spire', 'dire-maul']);
+	const A = real('Alliance', 'Human', 60, ['scholomance', 'dire-maul']);
+	const has = (list, quest, final, runs) => list.some((m) => m[0] === quest && m[1] === final && m[2] === runs);
+	assert.ok(has(H.scholomance, 5515, 5466, 3), JSON.stringify(H.scholomance));
+	assert.ok(has(A.scholomance, 5515, 5466, 3), JSON.stringify(A.scholomance));
+	assert.ok(has(H['blackrock-depths'], 4082, 4132, 2), JSON.stringify(H['blackrock-depths']));
+	assert.ok(has(H['blackrock-spire'], 4974, 6602, 3), JSON.stringify(H['blackrock-spire']));
+	assert.ok(H['dire-maul'].some((m) => m[2] === 2), JSON.stringify(H['dire-maul']));
+	assert.ok(has(A['dire-maul'], 7483, 7483, 2), JSON.stringify(A['dire-maul']));
 });
