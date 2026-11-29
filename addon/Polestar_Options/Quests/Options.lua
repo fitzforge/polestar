@@ -101,7 +101,6 @@ if Q then
 				{ kind = "toggle", key = "qol.questTooltipsReplace", label = L["Replace the game's quest lines"], disabled = tooltipsOff, child = true,
 					search = "duplicate, twice, double, native, blizzard",
 					help = L["On mobs and objects, leave out the game's own lines for the quests these tooltips name, so each quest shows once. In a group the game's lines stay: they show your party's progress."] },
-				-- Where the icon sits and what it shows: behind the row's cog, short labels under its title.
 				{ kind = "toggle", key = "qol.nameplateIcons", label = L["Nameplate icons"], disabled = dbOff, search = "nameplates, quest mobs, plates, progress",
 					help = L["Show a quest icon and your progress, like 3/10, on nameplates of mobs you still need."],
 					more = {
