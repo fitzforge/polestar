@@ -1238,6 +1238,24 @@
 				{ "n": 5, "action": "collect", "item": { "id": 12324 }, "fact": "Loot the Forged Seal of Ascension from the ground and take it back to Vaelan inside Lower Blackrock Spire.", "confidence": "high" }
 			],
 			"note": "Seal of Ascension (4743): the quest's own text (\"place the Unforged Seal of Ascension before the great beast ... use the Orb of Draconic Energy on his weakened form ... force the Flames of the Black Dragonflight upon the Unforged Seal\"); the game's data: Vaelan's Gift (12339) holds the Orb (12300) and the Unforged Seal (12323), whose use places an object; the forged seal (12324) is looted from object 175322. The step for its work out in the world gave only the row."
+		},
+		"4866": {
+			"kinds": [
+				{
+					"kind": "timed",
+					"confidence": "medium"
+				}
+			],
+			"steps": [
+				{
+					"n": 2,
+					"action": "turn-in",
+					"target": { "type": "npc", "id": 9563 },
+					"fact": "Go to Ragged John while the poison is still on you: the line ticks only then, and when the poison ends it webs you in place.",
+					"confidence": "high"
+				}
+			],
+			"note": "Mother's Milk (4866): the quest's own text sends the player, once Mother Smolderweb has poisoned them in Blackrock Spire, back to Ragged John (9563) to be milked; our mechanics notes say the poison must still be on at Ragged John and that it webs the player in place when it ends. So after the run the hand-in guide leads to him first: before, an Alliance player was sent to Kargath and Helendis Riverhorn first."
 		}
 	}
 }

@@ -434,6 +434,10 @@ local function decodeQuest(group, id, s)
 		elseif f == "n" then
 			-- No recording has shown it on Forever yet (the Nightmare Incursion missions).
 			rec.unseen = true
+		elseif f == "w" then
+			-- Its objective must be done before something wears off (Mother's
+			-- Milk: Mother Smolderweb's poison): the hand-in guide leads it first.
+			rec.timed = true
 		elseif f == "t" then
 			-- The kill objective before it is a beast to tame (Taming the Beast).
 			local o = rec.objectives[#rec.objectives]

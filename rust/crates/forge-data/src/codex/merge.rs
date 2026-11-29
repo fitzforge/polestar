@@ -512,6 +512,13 @@ fn public_how(public: &V, quest_id: f64) -> Option<String> {
 	(!steps.is_empty()).then(|| steps.into_iter().map(|(_, f)| f).collect::<Vec<_>>().join(" "))
 }
 
+/// Whether a quest's objective must be done before something wears off, by our public mechanics (a `timed` kind in
+/// data/mechanics-public.json: Mother's Milk, whose line ticks at Ragged John only while Mother Smolderweb's poison is
+/// still on the player): the hand-in guide leads it first after the run.
+fn public_timed(public: &V, quest_id: f64) -> bool {
+	mechanics_entry(public, quest_id).get("kinds").items().iter().any(|k| k.get("kind").as_str() == Some("timed"))
+}
+
 /// What a quest's event objectives are done with, and what that spends (#4270: Powering the Pylons' Pile of Pylon
 /// Parts, whose Repair and Recharge Pylon takes four Coalesced Mana Crystals gathered from the Unstable Mana Rifts):
 /// data/mechanics-public.json's `collect` step that names the NPC, the item and the count, followed in step order by
@@ -2355,6 +2362,9 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			if let Some(how) = public_how(&inputs.mechanics_public, idf) {
 				o.set("how", how);
 			}
+			if public_timed(&inputs.mechanics_public, idf) {
+				o.set("timed", true);
+			}
 			// One Forever hands in at one talk, never in the log (quests.json `direct`: Bloodpetal Sprouts, #2686), so
 			// the hand-in guides never take it as an accept.
 			if q.get("direct").truthy() {
@@ -2843,6 +2853,23 @@ mod tests {
 		let codex = merge_codex(&i);
 		assert_eq!(codex.quests.get("96018").get("how").as_str(), Some("Gather mana with the Mana Sieve first. Then use Repair and Recharge Pylon at each pylon."));
 		assert!(codex.quests.get("88010").get("how").is_nullish(), "private text never ships");
+	}
+
+	// Mother's Milk (4866): its line ticks at Ragged John only while Mother Smolderweb's poison is still on the player,
+	// so after the run the hand-in guide goes there first. A `timed` kind in the public mechanics marks it; one only
+	// the private layers have does not ship.
+	#[test]
+	fn a_quest_done_before_something_wears_off_is_timed_from_the_public_mechanics_only() {
+		let quests = r#"{
+			"4866": { "id": 4866, "title": "Mother's Milk", "objectives": [{ "type": "event", "count": 1, "text": "Milked" }] },
+			"88010": { "id": 88010, "title": "Private only", "objectives": [{ "type": "event", "count": 1, "text": "Done" }] }
+		}"#;
+		let private = r#"{ "quests": { "88010": { "kinds": [{ "kind": "timed", "confidence": "high" }] } } }"#;
+		let mut i = inputs(quests, private);
+		i.mechanics_public = parse_json(r#"{ "quests": { "4866": { "kinds": [{ "kind": "timed", "confidence": "medium" }] } } }"#).unwrap();
+		let codex = merge_codex(&i);
+		assert_eq!(codex.quests.get("4866").get("timed").truthy(), true);
+		assert!(codex.quests.get("88010").get("timed").is_nullish(), "the private layers' kinds never ship");
 	}
 
 	// #2831 (Dorebellious): Doctor's Orderly is done by using the Makeshift Bandages on the Wounded Soldiers, which

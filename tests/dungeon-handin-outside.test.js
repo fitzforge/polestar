@@ -61,6 +61,7 @@ NPCS = {
 	[11783] = mob(11783, "Shadowshard Rumbler", 1443, 28.0, 57.0),
 	[13742] = mob(13742, "Kolk", 1443, 29.8, 60.3),
 	[90104] = mob(90104, "Cave Creeper", 1443, 30.0, 58.0),
+	[9563] = npc(9563, "Ragged John", 1450, 60, 60),
 	[13739] = within(13739, "Maraudos"),
 	[13596] = within(13596, "Rotgrip"),
 	[12201] = within(12201, "Princess Theradras"),
@@ -92,12 +93,16 @@ QUESTS = {
 	[7028] = quest(7028, "Twisted Evils", 90103, { { type = "item", id = 17684, count = 15, text = "Theradric Crystal Carving" } }),
 	[7066] = quest(7066, "Seed of Life", 11832, {}),
 	[90401] = quest(90401, "Creeper Silk", 90103, { { type = "item", id = 90301, count = 6, text = "Creeper Silk" } }),
+	-- Done before something wears off (the Codex's timed), its event at its ender.
+	[4866] = quest(4866, "Mother's Milk", 9563, { { type = "event", count = 1, text = "Milked", map = 1450, x = 60, y = 60 } },
+		"Go to Ragged John while the poison is still on you."),
 }
+QUESTS[4866].timed = true
 local function pq(id) return { id = id, title = QUESTS[id].title, faction = "Horde", level = 45, minLevel = 38, chain = {} } end
 PAGE = {
 	key = INSIDE, name = "Maraudon", map = 2100, minLevel = 40, maxLevel = 49, floor = 30, players = 5,
 	zone = 1443, zoneName = "Desolace", entrance = { map = 1443, x = 31, y = 60.8 },
-	quests = { pq(7068), pq(7029), pq(7067), pq(7028), pq(7066), pq(90401) },
+	quests = { pq(7068), pq(7029), pq(7067), pq(7028), pq(7066), pq(90401), pq(4866) },
 }
 local C = Polestar.Codex
 C.Ready = function() return true end
@@ -191,6 +196,21 @@ emit(describe(Polestar.Dungeons.HandinGuide("maraudon")))
 	assert.deepEqual(notes(steps), ['note:Not finished yet: “Creeper Silk”']);
 });
 
+test("a quest done before something wears off (Mother's Milk's poison) is led first, its how on the step; once done it waits its turn", () => {
+	const [poisoned, milked] = run(`
+on(4866, false)
+emit(describe(Polestar.Dungeons.HandinGuide("maraudon")))
+on(4866, true)
+stub.advance(1)
+emit(describe(Polestar.Dungeons.HandinGuide("maraudon")))
+`);
+	assert.deepEqual(poisoned.slice(0, 2), [
+		{ title: 'Milked', note: 'Go to Ragged John while the poison is still on you.', goals: ['kill:4866'] },
+		{ title: 'Ragged John', note: false, goals: ['turnin:4866'] },
+	], poisoned.map((s) => s.title).join(' | '));
+	assert.equal(milked[0].title, 'Willow', 'milked: Willow by the way in first');
+});
+
 // The trip before outside work was led (origin/next 59369be43f), for this world with nothing unfinished.
 const TODAY = [
 	{ title: 'Willow', note: false, goals: ['turnin:7028'] },
@@ -268,5 +288,48 @@ for (const [faction, race, shard, vial] of [['Horde', 'Orc', 7068, 7029], ['Alli
 
 	test(`Corey's Maraudon with nothing unfinished (${faction}): the trip as before`, { skip }, () => {
 		assert.deepEqual(corey(faction, race, false), COREY_TODAY[faction]);
+	});
+}
+
+// A real page's hand-in trip from its way in: `log` the quests in the log, "123" with nothing done, "123!" finished.
+function trip(faction, race, key, log) {
+	const packs = localPacks();
+	const [out] = runAddon({
+		stubs: ['stub_world.lua', ...packs.stubs],
+		before: packs.before,
+		addons: ['Polestar'],
+		login: true,
+		script: `
+local w = stub.world
+w.level, w.race, w.raceName, w.faction = 60, "${race}", "${race}", "${faction}"
+w.class, w.className = "WARRIOR", "WARRIOR"
+local D, C = Polestar.Dungeons, Polestar.Codex
+D.Load()
+Polestar.Compat.MapToWorld = function(m, x, y) return 0, (x or 0) * 10, (y or 0) * 10 end
+for tok in string.gmatch(${JSON.stringify(log.join(','))}, "[^,]+") do
+	local id, fin = tonumber(tok:match("^%d+")), tok:sub(-1) == "!"
+	local r = C.Quest(id)
+	local objs = {}
+	for i, o in ipairs(r.objectives or {}) do objs[i] = { required = o.count or 1, fulfilled = fin and (o.count or 1) or 0, text = o.text } end
+	w.onQuest(id, #objs > 0 and objs or nil, r.title)
+end
+local e = D.Get("${key}").entrance
+w.moveTo(e.map, e.x, e.y)
+${DESCRIBE}
+emit(describe(D.HandinGuide("${key}")))`,
+	}).emitted;
+	return out;
+}
+
+// Mother's Milk (4866): after the run, still poisoned, the trip went to Kargath (Horde) or Kibler and Helendis
+// Riverhorn (Alliance) and said "Not finished yet": Ragged John first now, saying the poison must still be on.
+for (const [faction, race, done] of [['Horde', 'Orc', ['4724!', '4729!']], ['Alliance', 'Human', ['4701!', '4729!']]]) {
+	test(`Mother's Milk after Blackrock Spire (${faction}): Ragged John first, while the poison is on`, { skip }, () => {
+		const steps = trip(faction, race, 'blackrock-spire', ['4866', ...done]);
+		const titles = steps.map((s) => s.title).join(' | ');
+		assert.equal(steps[0].title, 'Milked', titles);
+		assert.match(steps[0].note, /poison is still on you/);
+		assert.deepEqual([steps[1].title, steps[1].goals[0]], ['Ragged John', 'turnin:4866'], titles);
+		assert.ok(!notes(steps).some((n) => n.includes("Mother's Milk")), notes(steps).join(' | '));
 	});
 }

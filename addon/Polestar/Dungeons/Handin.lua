@@ -507,6 +507,12 @@ local function stopsOf(plan, follow)
 			local s = stops[byKey[k] or 0] or add({ key = k, npcKey = pointKey(t), at = t, inP = t, outP = t,
 				deps = {}, talks = {}, turnins = {}, accepts = {} })
 			s.talks[#s.talks + 1] = { quest = h.quest, rec = h.rec, at = t }
+			-- One done before something wears off (the Codex's `timed`: Mother's
+			-- Milk's poison): its how on the step, and the stop is led first.
+			if h.rec and h.rec.timed then
+				s.note = s.note or (type(h.rec.how) == "string" and h.rec.how ~= "" and h.rec.how or nil)
+				s.timed = true
+			end
 			before[#before + 1] = byKey[k]
 		end
 		local k = "e" .. pointKey(h.ender)
@@ -514,6 +520,7 @@ local function stopsOf(plan, follow)
 			deps = {}, talks = {}, turnins = {}, accepts = {} })
 		s.turnins[#s.turnins + 1] = h
 		enderStop[h.quest.id] = byKey[k]
+		if h.rec and h.rec.timed and h.talks then s.timed = true end
 		for _, i in ipairs(before) do
 			local dup = false
 			for _, d in ipairs(s.deps) do dup = dup or d == i end
@@ -637,6 +644,28 @@ function Dungeons.HandinGuide(key)
 	plan.errands = placed
 	if #plan.hand == 0 and #plan.errands == 0 then return nil, "nothing" end
 	local stops = stopsOf(plan, Dungeons.HandinFollowUps(plan))
+	-- A quest done before something wears off (Mother's Milk: Ragged John
+	-- milks the player only while Mother Smolderweb's poison is on) is led
+	-- first: every other stop waits for its turn-in, but those it waits on.
+	local timed, ahead = {}, {}
+	local function mark(i)
+		if ahead[i] then return end
+		ahead[i] = true
+		for _, d in ipairs(stops[i].deps) do mark(d) end
+	end
+	for i, s in ipairs(stops) do
+		if s.timed and #s.turnins > 0 then
+			timed[#timed + 1] = i
+			mark(i)
+		end
+	end
+	if #timed > 0 then
+		for i, s in ipairs(stops) do
+			if not ahead[i] then
+				for _, t in ipairs(timed) do s.deps[#s.deps + 1] = t end
+			end
+		end
+	end
 	local order = Dungeons.OrderStops(stops, from, nil, "dungeonHandin", key)
 	local steps, lastKey = {}, nil
 	for _, i in ipairs(order) do

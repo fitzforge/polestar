@@ -1187,12 +1187,14 @@ test('Horde Triage (6622) is completed at Doctor Gregory Victor in Hammerfall (#
 });
 
 // 司徒王朗 (#4157): Mother's Milk's line "Milked" ticks when Ragged John milks a player Mother Smolderweb has poisoned;
-// typed as a talk, the Blackrock Spire hand-in guide sent players to talk to him without the poison.
-test("Mother's Milk (4866) is an event, not a talk at Ragged John (#4157)", () => {
+// typed as a talk, the Blackrock Spire hand-in guide sent players to talk to him without the poison. With no place,
+// the hand-in guide after the run only said "Not finished yet" while the player, still poisoned, went elsewhere:
+// the event is at Ragged John, the quest's own giver and ender.
+test("Mother's Milk (4866) is an event at Ragged John, not a talk (#4157)", () => {
 	const objs = corrections.quests[4866].set.objectives;
 	assert.equal(objs.length, 1, 'one objective');
 	assert.deepEqual([objs[0].type, objs[0].id, objs[0].text], ['event', null, 'Milked']);
-	assert.ok(!('map' in objs[0]), 'no place: the hand-in guide lists it as not finished');
+	assert.deepEqual([objs[0].map, objs[0].f, objs[0].x, objs[0].y], [1428, 'l', 65.06, 23.69], "Ragged John's spot at Flame Crest");
 });
 
 // Moduki (#4188): Kodo Roundup's kodos are tamed with the Kodo Kombobulator and counted at Smeed's camp; the quest
