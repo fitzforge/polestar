@@ -3333,6 +3333,8 @@ end
 -- Bag button (QoL/Space.lua)
 ---------------------------------------------------------------------------
 
+local bagTooltip
+
 local function applyBag(b)
 	local Space = QoL.Space
 	local low = ns.GuideShown() and Space and Space.Low()
@@ -3354,9 +3356,19 @@ local function applyBag(b)
 	QoL.Secure("bag", function()
 		if b.spare or b.junk then b:Show() else b:Hide() end
 	end)
+	if GameTooltip and GameTooltip:GetOwner() == b then
+		if s or j then
+			GameTooltip:ClearLines()
+			bagTooltip(b, GameTooltip)
+			if ns.Theme then ns.Theme.TipDots(GameTooltip) end
+			GameTooltip:Show()
+		else
+			GameTooltip:Hide()
+		end
+	end
 end
 
-local function bagTooltip(b, tip)
+function bagTooltip(b, tip)
 	local Space = QoL.Space
 	local j = b.junk
 	local f, t = Space.Free()
