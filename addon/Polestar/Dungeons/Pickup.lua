@@ -2191,6 +2191,9 @@ local function route(key, plan, outside)
 	-- The quests done for a portal to the entrance (plan.take's `way`), by id.
 	local ways = {}
 	for _, t in ipairs(plan.take) do if t.way then ways[t.quest.id] = t.way end end
+	-- The quests with a work step: that step's note says how they are done.
+	local worked = {}
+	for _, w in ipairs(outside or {}) do if not w.chain then worked[w.quest] = true end end
 	for _, i in ipairs(order) do
 		local s = stops[i]
 		if s.kind == "giver" then
@@ -2199,7 +2202,13 @@ local function route(key, plan, outside)
 			for _, t in ipairs(s.accepts) do
 				-- A carried quest (plan.fetch) only collects its items here.
 				local a = not t.fetch and acceptGoal(t.quest, t.rec, s.giver) or nil
-				if a then u.goals[#u.goals + 1] = a end
+				if a then
+					-- How a quest with no work step is done beyond its rows (the Codex's `how`: Data Rescue's
+					-- first punch card terminal, outside Gnomeregan), under its accept, where compact mode shows it too.
+					local how = t.rec and type(t.rec.how) == "string" and t.rec.how ~= "" and not worked[t.quest.id] and t.rec.how or nil
+					if how then a.note = a.note and (a.note .. " " .. how) or how end
+					u.goals[#u.goals + 1] = a
+				end
 				for _, g in ipairs(atGiver(t.rec, s.giver)) do u.goals[#u.goals + 1] = g end
 				-- One quest several NPCs give: the step is named after it, not after
 				-- the giver the Engine may pick another over (#3368).

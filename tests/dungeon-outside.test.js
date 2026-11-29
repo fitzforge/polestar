@@ -344,6 +344,23 @@ for _, s in ipairs(def.steps) do if s.title == "The Pariah's Instructions" then 
 	assert.equal(step.note, "Use the amulet on each Khan's spirit.", "the step's note says how");
 });
 
+test('a quest with no work step says how it is done under its accept; one with a work step says it on that step only', () => {
+	const [out] = run(CHAINS_DONE + `
+QUESTS[92401].how = "Use the white card at the terminal outside."
+QUESTS[92421].how = "Bring the limbs back."
+ITEMS[268580] = { id = 268580, name = "Intact Limbs", sources = { { type = "drop", npc = 1553, chance = 50 } } }
+local notes = {}
+for _, s in ipairs(Polestar.Dungeons.PickupGuide(INSIDE).steps) do
+	for _, g in ipairs(s.goals) do if g.t == "accept" and (g.quest == 92401 or g.quest == 92421) then notes[g.quest] = g.note or false end end
+	if s.title == "Light's Justice" then notes.work = s.note or false end
+end
+emit({ a = notes[92401], b = notes[92421], work = notes.work })
+`);
+	assert.equal(out.a, 'Use the white card at the terminal outside.');
+	assert.equal(out.b, false, "Light's Justice has a work step: no second copy under its accept");
+	assert.equal(out.work, 'Bring the limbs back.');
+});
+
 test("a quest the key's own steps take is not accepted again at its giver (Legends of Maraudon before the Scepter's portal)", () => {
 	const [out] = run(CHAINS_DONE + `
 Polestar.Dungeons.KeySteps = function()
