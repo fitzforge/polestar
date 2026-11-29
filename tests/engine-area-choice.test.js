@@ -429,6 +429,26 @@ emit(r)`);
 	assert.equal(out.back.out, false, 'a gather there takes it back');
 });
 
+// Main, try12.1: the builder names a grown area after the subzone most of its nodes are in, so two places apart can
+// share a name. Only cuts of one place (each holding the other's middle) fold into the largest; both places stay,
+// and a pick of the second keeps to it.
+test('two places of one name both stay; the cuts of one place fold into the largest; a pick keeps to its place', () => {
+	const near = withMiddle(area(1412, 'Brambleblade Ravine', 1, box(40, 78, 50, 90)));
+	const nearBig = withMiddle(area(1412, 'Brambleblade Ravine', 2, box(38, 76, 52, 92), ', count = 30'));
+	const far = withMiddle(area(1412, 'Brambleblade Ravine', 1, box(20, 30, 28, 40)));
+	const out = engine([near, nearBig, far], { level: 3, at: [1412, 45, 60] }, `
+local r = { first = choices() }
+r.counts = {}
+for k, e in ipairs(E.AreaChoices(1, 1).list) do r.counts[k] = e.i end
+E.PickArea(1, 1, 3); stub.advance(0.6)
+local v = E.AreaChoices(1, 1)
+r.pickedI = v.picked and v.list[v.picked].i or false
+emit(r)`);
+	assert.deepEqual(out.first.names, ['Brambleblade Ravine', 'Brambleblade Ravine'], 'the two places');
+	assert.deepEqual(Object.values(out.counts).sort(), [2, 3], 'the near place as its larger cut, and the far one');
+	assert.equal(out.pickedI, 3, 'the pick keeps to the far place, not the other of its name');
+});
+
 test('the player\'s pick holds over a level-up and a reload of the guide, and goes once it is no longer safe', () => {
 	const out = engine([SKYWATCH, RED_CLOUD, RIDGE], { level: 8, at: [1412, 45, 84] }, `
 local r = {}
