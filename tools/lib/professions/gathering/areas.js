@@ -326,8 +326,8 @@ function homeOf(map) {
 
 // The ground inside an outline on `map` (samples): `foreign`, the samples of another zone's ground (homeOf); `top`, the
 // highest level a sample asks for `faction` (loop.js pointLevels; Infinity where one is by an elite or the other
-// faction's town). -> { foreign: [{ pt }], top }
-function groundOf(ctx, map, poly, faction) {
+// faction's town); `over`, the samples asking more than `cap`. -> { foreign: [{ pt }], top, over: [{ pt }] }
+function groundOf(ctx, map, poly, faction, cap = Infinity) {
 	const at = zoneAt(ctx);
 	const home = homeOf(map);
 	const s = samples(poly);
@@ -336,7 +336,8 @@ function groundOf(ctx, map, poly, faction) {
 		return z !== 0 && !home.has(z);
 	});
 	const lv = pointLevels(ctx, map, s, faction);
-	return { foreign, top: lv.reduce((t, l) => Math.max(t, l === null ? Infinity : l), 1) };
+	const over = cap === Infinity ? [] : s.filter((p, i) => lv[i] === null || lv[i] > cap);
+	return { foreign, top: lv.reduce((t, l) => Math.max(t, l === null ? Infinity : l), 1), over };
 }
 
 // The `share` quantile of `values`, each weighed by `weights`.
@@ -391,9 +392,9 @@ function markedSpawns(ctx, map) {
 
 // ------------------------------------------------------------------ areas
 const memo = new WeakMap();
-function areasIn(ctx, prof, map, points, { faction = null, respawn = 300, maxLevel = 60 } = {}) {
+function areasIn(ctx, prof, map, points, { faction = null, respawn = 300, maxLevel = 60, groundCap = Infinity } = {}) {
 	if (!points.length) return [];
-	const key = `${map}|${faction}|${respawn}|${maxLevel}`;
+	const key = `${map}|${faction}|${respawn}|${maxLevel}|${groundCap}`;
 	let byKey = memo.get(points);
 	if (!byKey) memo.set(points, (byKey = new Map()));
 	if (byKey.has(key)) return byKey.get(key);
@@ -423,7 +424,7 @@ function areasIn(ctx, prof, map, points, { faction = null, respawn = 300, maxLev
 	}
 	const found = [];
 	for (const tier of tiers) {
-		for (const a of tierAreas(ctx, prof, map, all.filter((p) => p.lv <= tier), { faction, respawn, maxLevel, every })) {
+		for (const a of tierAreas(ctx, prof, map, all.filter((p) => p.lv <= tier), { faction, respawn, maxLevel, groundCap, every })) {
 			// The same area at a higher level (by its name, or by most of its nodes under another name) only when it
 			// holds TIER_GROWTH more nodes than at a lower one.
 			const lower = found.filter((b) => (b.name === a.name && b.near === a.near) || shared(a, b) >= SAME_SHARE);
@@ -551,7 +552,7 @@ function growSmall(groups, ok, subOf) {
 }
 
 // The areas over `open` (points safe at `maxLevel`, each with its level `lv`), steps 2-6 above.
-function tierAreas(ctx, prof, map, open, { faction, respawn, maxLevel, every = [] }) {
+function tierAreas(ctx, prof, map, open, { faction, respawn, maxLevel, groundCap = Infinity, every = [] }) {
 	const subs = subzonesOf(ctx, map);
 	const zone = ctx.data.zones && ctx.data.zones[String(map)];
 	const ok = (list) => clearGround(ctx, map, list, faction);
@@ -609,11 +610,12 @@ function tierAreas(ctx, prof, map, open, { faction, respawn, maxLevel, every = [
 		// those within TRIM_YARDS of it go and the outline is drawn again, up to TRIM_TRIES times; the area is left
 		// out when too few nodes stay or one is still inside. Then the area asks the level LEVEL_SHARE (80%) of the
 		// spawns inside ask; `groundTop` is the highest level its ground asks (a starting area's own needs all of it
-		// safe: build.js).
+		// safe: build.js). With `groundCap` (the starting areas' cut: STARTER_LEVEL) ground asking more than the cap
+		// trims the outline too, so a valley's own area keeps to the ground a new character may walk.
 		let poly = outline(list);
 		let met = spawnsIn(every, poly);
-		let ground = groundOf(ctx, map, poly, faction);
-		const bad = () => [...met.filter((p) => p.lv === null), ...ground.foreign];
+		let ground = groundOf(ctx, map, poly, faction, groundCap);
+		const bad = () => [...met.filter((p) => p.lv === null), ...ground.foreign, ...ground.over];
 		for (let k = 0; k < TRIM_TRIES && bad().length; k++) {
 			for (const b of bad()) {
 				let nearest = null;
@@ -623,7 +625,7 @@ function tierAreas(ctx, prof, map, open, { faction, respawn, maxLevel, every = [
 			if (list.length < T.minNodes) break;
 			poly = outline(list);
 			met = spawnsIn(every, poly);
-			ground = groundOf(ctx, map, poly, faction);
+			ground = groundOf(ctx, map, poly, faction, groundCap);
 		}
 		if (list.length < T.minNodes || list.reduce((s, p) => s + up(p), 0) < T.minUp || bad().length) continue;
 		if (met.length) level = Math.max(level, quantile(met.map((p) => p.lv), met.map(() => 1), T.levelShare));
