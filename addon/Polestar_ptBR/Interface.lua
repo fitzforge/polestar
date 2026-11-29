@@ -645,6 +645,7 @@
 --   The size of the dungeon's name and the headings against Polestar's text size.
 --   Without quests too
 --   dungeon tracker
+--   %s / %s for %s
 
 -- Machine-translated, to be reviewed (node spawn markers and fishing waters, 29 Nov 2026): translated by an AI model
 -- (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
@@ -4408,6 +4409,7 @@ L["Used in guides:"] = "Usado nos guias:"
 L["Don't sell, used in guides:"] = "Não venda, usado nos guias:"
 L["%s: step %d (%s)"] = "%s: etapa %d (%s)"
 L["%s: step %d"] = "%s: etapa %d"
+L["%s / %s for %s"] = "%s / %s para %s"
 L["Keep %s: a later step of the guide needs it."] = "Guarde %s: uma etapa posterior do guia precisa dele."
 L["Keep %s: later steps of the guide need them."] = "Guarde %s: etapas posteriores do guia precisam deles."
 
