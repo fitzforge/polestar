@@ -298,14 +298,17 @@ r.arrived = status()
 w.merchant(1257, { goods = { 17030 } })
 r.open = status()
 w.close()
+stub.advance(2.1)
 w.addItem(17030, 1)
-r.closed = status()
+r.afterGrace = status()
 w.merchant(5001) -- a vendor from the fixture that sells no Ankh
 w.addItem(17030, 1)
 r.wrong = status()
 w.close()
 w.merchant(5001, { goods = { 17030 } }) -- another vendor that sells Ankh
-w.addItem(17030, 1)
+w.close()
+stub.advance(0.5)
+w.addItem(17030, 1) -- the purchase lands after the window closed
 r.bought = status()
 w.close()
 w.removeItem(17030)
@@ -328,7 +331,7 @@ emit(r)
 		out,
 		json!({
 			"reported": ["active", "active", true], "arrived": ["done", "active", true],
-			"open": ["done", "active", true], "closed": ["done", "active", true], "wrong": ["done", "active", true],
+			"open": ["done", "active", true], "afterGrace": ["done", "active", true], "wrong": ["done", "active", true],
 			"bought": ["done", "done", false], "again": ["done", "done", false], "handwritten": "done"
 		})
 	);

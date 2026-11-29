@@ -18941,11 +18941,11 @@ end)
 -- (Own.talkAct).
 local function onNpcFrameClosed()
 	-- The count may already be visible even if BAG_UPDATE_DELAYED trails the
-	-- close event. Only a gift keeps its opening count after the frame closes.
+	-- close event. A purchase or gift can reach the bags after it, so the
+	-- opening count stays for the 2 seconds Own.recentNpc covers.
 	if openNpc then
 		if openKind == "vendor" then Own.noteMerchantGoods(Own.freshNpc) end
 		Own.checkFreshWindow(Own.freshNpc)
-		if openKind ~= "talk" then Own.freshNpc = nil end
 	end
 	if openNpc then Own.closedNpc, Own.closedAt = openNpc, GetTime() end
 	openNpc, openKind = nil, nil
