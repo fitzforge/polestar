@@ -383,3 +383,45 @@ emit(r)`);
 	assert.equal(out.expired, 'active', 'the lure run out: the row again');
 	assert.equal(out.step, 1, 'the row never moves the step on');
 });
+
+// Fitz's try12 feedback at the Orgrimmar zeppelin tower (Fishing 135): "Near Orgrimmar, Orgrimmar · you're here" first
+// and the arrow resting in the city. A capital's water comes after the outdoor ones while one is a sensible run away;
+// open shore is "here" only at the water (inside its outline, or within 40 yards of its stands and pools), never 150
+// yards off; a water named after its zone reads by the zone's name alone.
+test('fishing: a capital\'s water ranks after the outdoor ones, "here" means at the shore, no doubled zone name', () => {
+	const ORG = withMiddle(area(1454, 'Orgrimmar', 1, box(40, 40, 60, 60), ', near = true'));
+	const COAST = withMiddle(area(1411, 'Darkspear Strand', 1, box(50, 50, 55, 55)));
+	const SHORE = withMiddle(area(1411, 'Durotar', 1, box(70, 70, 72, 72), ', near = true'));
+	const org = 'w.addMap(1454, { name = "Orgrimmar", c = 1, left = -10000, right = -11000, top = 0, bottom = -1000 })';
+	const out = engine([COAST], { level: 20, at: [1411, 10, 10], race: 'Orc' }, `
+Polestar.Compat.GetSkillRank = function(line) if line == 356 then return 135, 150 end end
+Polestar.RegisterGuide({ id = "test/fish2", pack = "test", title = "Fishing 75-150", category = "Professions", minLevel = 1, maxLevel = 60,
+	sections = { { skill = "Fishing", skillLine = 356, from = 75, to = 150 } }, steps = {
+	{ title = "Fish lakes and coasts until 150", section = 1, goals = {
+		{ t = "skill", skill = "Fishing", skillLine = 356, level = 150, candidates = { ${ORG}, ${COAST}, ${SHORE} } },
+	} },
+	{ goals = { { t = "level", level = 60 } } },
+} })
+E.SetGuide("test/fish2")
+local function list()
+	local v = E.AreaChoices(1, 1)
+	local names, here = {}, {}
+	for k, e in ipairs(v and v.list or {}) do names[k], here[k] = e.name, tostring(e.here) end
+	return table.concat(names, "|") .. "/" .. table.concat(here, "|")
+end
+local r = {}
+w.moveTo(1454, 50, 50); stub.advance(0.6); stub.advance(0.6); r.city = list()
+w.moveTo(1411, 71, 66); stub.advance(0.6); stub.advance(0.6); r.off = list() -- 200 yards from the shore's outline
+w.moveTo(1411, 71, 68.5); stub.advance(0.6); stub.advance(0.6); r.near = list() -- 75 yards off, inside open ground's old 150
+w.moveTo(1411, 70.5, 69.6); stub.advance(0.6); stub.advance(0.6); r.shore = list() -- 25 yards from its corner
+emit(r)`, org);
+	const [names, here] = out.city.split('/').map((s) => s.split('|'));
+	assert.notEqual(names[0], 'Orgrimmar', `in the city, an outdoor water first: ${out.city}`);
+	assert.equal(names[names.length - 1], 'Orgrimmar', 'the city\'s water last, by its name alone');
+	assert.ok(!names.some((n) => /Orgrimmar, Orgrimmar|Durotar, Durotar/.test(n)), out.city);
+	assert.ok(names.includes('Durotar'), `the zone-named shore by the zone's name: ${out.city}`);
+	const hereOf = (s, name) => { const [n, h] = s.split('/').map((x) => x.split('|')); return h[n.indexOf(name)] === 'true'; };
+	assert.equal(hereOf(out.near, 'Durotar'), false, '75 yards from the shore: not at the water');
+	assert.equal(hereOf(out.shore, 'Durotar'), true, 'at the shore: you\'re here');
+	assert.equal(here[names.indexOf('Orgrimmar')], 'true', 'in the city\'s canal outline it still says here, ranked last');
+});

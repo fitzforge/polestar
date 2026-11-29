@@ -3388,6 +3388,19 @@ local function pickFor(goal)
 			cost[c] = line or ((here and c.map == here.map) and 0 or Own.UNMEASURED)
 		end
 	end
+	-- A capital's water (Own.CITY_WATERS) after every other water while an outdoor one is within CITY_TRIP seconds'
+	-- straight run: the Barrens coast before Orgrimmar's canals (Fitz, try12).
+	local cityLast = false
+	if areaGoal and Own.gatherLine(goal) == 356 then
+		for _, c in ipairs(list) do
+			if not Own.CITY_WATERS[c.map] and cost[c] <= Own.CITY_TRIP then cityLast = true end
+		end
+		if cityLast then
+			for _, c in ipairs(list) do
+				if Own.CITY_WATERS[c.map] then tier[c] = tier[c] + Own.CITY_TIER end
+			end
+		end
+	end
 	-- `train class`: the step's zone first, unless a trainer stands by the
 	-- player (cost: straight-line seconds here, before the planner's). A
 	-- community pack's or an imported guide's goal goes to the nearest
@@ -3485,6 +3498,8 @@ local function pickFor(goal)
 	-- for them, else the one they stand in (Own.areaKeep).
 	local best1 = list[1]
 	local on = loopGoal and Own.loopOn[goal] or areaGoal and Own.areaKeep(goal, list) or nil
+	-- The one they stand in comes first, a capital's water only by their own pick while an outdoor one ranks first.
+	if on and cityLast and Own.CITY_WATERS[on.map] and not Own.sameArea(on, Own.areaPicked(goal)) then on = nil end
 	if on and list[1] ~= on then
 		for k = 2, #list do
 			if list[k] == on then
@@ -3693,6 +3708,13 @@ Own.STARTER_BAND, Own.AREA_HOME = 5, 0.5
 Own.AREA_BORDER, Own.AREA_ENTRY_MOVE, Own.AREA_INSET, Own.AREA_NEAR = 15, 150, 8, 150
 Own.AREA_IDLE, Own.AREA_IDLE_MIN, Own.AREA_IDLE_MAX = 0.6, 150, 420
 Own.AREA_RESPAWN = { [186] = 300, [182] = 300, [393] = 300, [356] = 300 }
+-- Fishing waters (Fitz, try12: "Near Orgrimmar · you're here" on the zeppelin tower, the arrow resting in the city):
+-- open shore (`near`, or a water named after its zone) is "here" only within FISH_SHORE yards of a corner of its
+-- outline (its stands and pools drawn round) or a spawn of its pools, at the water, never AREA_NEAR yards off. A
+-- capital's water (CITY_WATERS: the canals, the lakes in the cities) comes after every other water while an
+-- outdoor one is within CITY_TRIP seconds' straight run (players level on the coasts, oases and rivers outside).
+Own.FISH_SHORE, Own.CITY_TRIP, Own.CITY_TIER = 40, 600, 8
+Own.CITY_WATERS = { [1453] = true, [1454] = true, [1455] = true, [1456] = true, [1457] = true, [1458] = true }
 -- Whether the trip to an area is safe for the character (Polestar 0.4.4: a level 3 Tauren on Red Cloud Mesa was
 -- sent to Durotar's loop across the Barrens, 10.3k yd through creatures of 10-20): every zone the straight way
 -- from the player to the area's middle crosses (Nav's walking maps, Nav.danger.ZoneAt, every TRIP_STEP
@@ -3829,14 +3851,17 @@ function Own.areaZoneNamed(c)
 end
 
 -- Whether the player (pc, px, py) is in area c of goal: in its subzone (an area with `aid`, not `near`, not named
--- after its zone), or for open ground and a zone-named area within AREA_NEAR yards of its outline; while they were
--- in it already (Own.areaIn), until AREA_BORDER yards past where they last were in it.
+-- after its zone), or for open ground and a zone-named area within AREA_NEAR yards of its outline (a water: at its
+-- shore, Own.atShore); while they were in it already (Own.areaIn), until AREA_BORDER yards past where they last were
+-- in it.
 function Own.areaInside(goal, c, pc, px, py)
 	local w = Own.areaWorld(c)
 	if not (w and pc == w.c) then return false end
 	local now
 	if c.aid and not c.near and not Own.areaZoneNamed(c) then
 		now = Own.inAreaSubzone(c)
+	elseif Own.gatherLine(goal) == 356 then
+		now = Own.atShore(c, w, pc, px, py)
 	else
 		now = Own.areaDistance(w, px, py) <= Own.AREA_NEAR
 	end
@@ -3850,6 +3875,21 @@ function Own.areaInside(goal, c, pc, px, py)
 		return true
 	end
 	return Own.areaIn[goal] == c and seen ~= nil and seen.c == c and (px - seen.px) ^ 2 + (py - seen.py) ^ 2 <= Own.AREA_BORDER ^ 2
+end
+
+-- Whether the player stands at open-shore water c (its world outline w): inside the outline (its stands and pools
+-- drawn round), or within FISH_SHORE yards of a corner of it or of a spawn of its pools (`nodes`, Nav/Nodes.lua):
+-- at the water, never the AREA_NEAR yards open ground allows (the zeppelin tower by Orgrimmar's canals).
+function Own.atShore(c, w, pc, px, py)
+	local d = Own.areaDistance(w, px, py)
+	if d == 0 then return true end
+	if d > Own.AREA_NEAR then return false end
+	local pts, r2 = w.pts, Own.FISH_SHORE * Own.FISH_SHORE
+	for i = 1, #pts, 2 do
+		if (pts[i] - px) ^ 2 + (pts[i + 1] - py) ^ 2 <= r2 then return true end
+	end
+	local N = ns.Nodes
+	return c.nodes ~= nil and N ~= nil and N.Near ~= nil and N.Near(c.nodes, pc, px, py, Own.FISH_SHORE) or false
 end
 
 -- The area a goal's pick chose (pickFor): its current area. The way into it is looked for again.
@@ -3964,12 +4004,16 @@ function Own.areaEntry(goal, c)
 	return map, x, y, f
 end
 
--- An area's name in the player's language: its subzone's (the client's), "Near <Subzone>, <Zone>" for open ground.
+-- An area's name in the player's language: its subzone's (the client's), "Near <Subzone>, <Zone>" for open ground;
+-- open ground named after its zone itself (a capital's canals) is the zone's name alone, never "Near Orgrimmar,
+-- Orgrimmar".
 function Own.areaName(c)
 	local sub = (c.aid and ns.Names and ns.Names.Area and ns.Names.Area(c.aid)) or c.area or ""
 	if not c.near then return sub end
 	local C = Compat()
-	return L["Near %s, %s"]:format(sub, (C.GetMapName and C.GetMapName(c.map)) or "")
+	local zone = (C.GetMapName and C.GetMapName(c.map)) or ""
+	if same(sub, zone) then return zone end
+	return L["Near %s, %s"]:format(sub, zone)
 end
 
 -- The arrival poll for an area goal (checkArrival): whether the player came into or left its current area (the

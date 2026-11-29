@@ -905,9 +905,13 @@ local function roamLines()
 	local what = goal and goal.t == "skill" and KC and KC.GatherObject and KC.GatherObject({ index = t.stepIndex, title = step.title }, goal, nil, 2) or nil
 	local c = roam.i and goal and goal.candidates and goal.candidates[roam.i]
 	if c and c.near and KC and KC.AreaParts then
-		local place, zone = KC.AreaParts(c)
-		roam = { name = roam.name, place = place, zone = zone, near = true, verb = roam.verb, items = roam.items, levels = roam.levels, level = roam.level,
-			beasts = roam.beasts }
+		-- Open ground named after its zone itself (a capital's canals: KC.AreaParts says not near) reads by its name,
+		-- "Orgrimmar", never "Orgrimmar, Orgrimmar".
+		local place, zone, near = KC.AreaParts(c)
+		if near then
+			roam = { name = roam.name, place = place, zone = zone, near = true, verb = roam.verb, items = roam.items, levels = roam.levels, level = roam.level,
+				beasts = roam.beasts }
+		end
 	end
 	roam.what = what
 	return Arrow.RoamLines(roam)
