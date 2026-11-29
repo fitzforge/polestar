@@ -763,25 +763,53 @@ function renderPair(ctx, pair) {
 				// way leaves (the lowest skill and skill floor, the least of each material in the bags, the recipes
 				// all of them learned), as a player may come from any of them.
 				const fork = (x) => (x ? x.split(':')[0] : null);
+				// What every way of a fork leaves, for what follows it.
+				const merged = () => {
+					const lo = ends.slice().sort((x, y) => x.g - y.g)[0];
+					const out = clone(lo);
+					out.floor = Math.min(...ends.map((s) => s.floor));
+					out.stock = new Map([...new Set(ends.flatMap((s) => [...s.stock.keys()]))].map((k) => [k, Math.min(...ends.map((s) => s.stock.get(k) || 0))]));
+					out.learned = new Set([...lo.learned].filter((x) => ends.every((s) => s.learned.has(x))));
+					return out;
+				};
+				// A specialisation's steps (route.js, `spec<N>:<option>`) are one option's errands: after them the route goes
+				// on from the state before them (a player who took another option, or none, did none of it), and their
+				// gathering is not the route's own.
+				if (way && /^spec/.test(way) && fork(b.way) !== fork(way)) {
+					st = clone(snap.st);
+					Object.assign(report, { ...snap.report, gathered: new Map(snap.report.gathered) });
+					ends = [];
+					way = null;
+				}
+				// A fork's last way followed by a specialisation's steps: the fork ends there, as before any other step,
+				// so the steps (and what comes after them) go on from what every way leaves, never from the last way's.
+				if (way && /^spec/.test(b.way || '') && fork(b.way) !== fork(way)) {
+					ends.push(clone(st));
+					st = merged();
+					ends = [];
+					way = null;
+				}
 				if (way) ends.push(clone(st));
 				if (b.way && fork(b.way) === fork(way) && snap) {
-					if (!reportA) reportA = snapReport();
+					if (!reportA && !/^spec/.test(b.way)) reportA = snapReport();
 					st = clone(snap.st);
 					Object.assign(report, { ...snap.report, gathered: new Map(snap.report.gathered) });
 				} else if (b.way) {
 					snap = { st: clone(st), report: snapReport() };
 					ends = [];
 				} else if (ends.length) {
-					const lo = ends.slice().sort((x, y) => x.g - y.g)[0];
-					st = clone(lo);
-					st.floor = Math.min(...ends.map((s) => s.floor));
-					st.stock = new Map([...new Set(ends.flatMap((s) => [...s.stock.keys()]))].map((k) => [k, Math.min(...ends.map((s) => s.stock.get(k) || 0))]));
-					st.learned = new Set([...lo.learned].filter((x) => ends.every((s) => s.learned.has(x))));
+					st = merged();
 					ends = [];
 				}
 				way = b.way || null;
 			}
 			when = b.when.length ? b.when : null;
+			// A specialisation's steps stand as the crafting guide writes them (its gets with their gathering ways): the
+			// blend's stretches, gathering ranks and catch-ups follow the route's own crafts, which every player does.
+			if (/^spec/.test(b.way || '')) {
+				out.push('', ...b.lines);
+				return;
+			}
 			if (b.kind === 'get') {
 				const it = b.items[0];
 				const raws = partner(it.item);
