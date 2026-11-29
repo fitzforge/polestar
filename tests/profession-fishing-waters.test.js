@@ -133,10 +133,12 @@ test('fishing guides: no water in a subzone that loses fish below 425 (Jademir L
 	assert.equal(FW.FULL_BY_AREA[1112], 425);
 });
 
-// Every race of each side has a water for every fishing step it takes (skill and fish steps), and every fish
-// step names the fish its waters give.
+// Every race of each side has a water for every fishing step it takes (skill and fish steps), and every water of a
+// fish step gives that fish (fish-waters.js: its catches, a pool of it, or the fish's own fishing location).
 const RACES = { Alliance: ['Human', 'Dwarf', 'Gnome', 'NightElf', 'Skyborne'], Horde: ['Orc', 'Troll', 'Tauren', 'Undead', 'Skyborne'] };
 test('fishing guides: every race of each side has a water for every fishing step it takes', { skip }, () => {
+	const FW = require('../tools/lib/professions/gathering/fish-waters');
+	const { PAGLE_FISH } = require('../tools/lib/professions/gathering/fishing');
 	const w = world();
 	const missing = [];
 	for (const [file, steps] of Object.entries(w.guides)) {
@@ -149,7 +151,12 @@ test('fishing guides: every race of each side has a water for every fishing step
 					if (!s.waters.some((x) => takes(x.only, race, faction))) missing.push(`${file}: ${race} ${faction}: ${s.title}`);
 				}
 			}
-			if (s.collect && s.collect.item) for (const x of s.waters) if (!x.items.includes(s.collect.item)) missing.push(`${file}: ${s.title}: ${x.name} does not name ${s.collect.item}`);
+			if (!s.collect || !s.collect.item || PAGLE_FISH.some((f) => f.item === s.collect.item)) continue;
+			for (const x of s.waters) {
+				const faction = (x.only || '').includes('Horde') ? 'Horde' : 'Alliance';
+				const own = FW.waters(w.ctx, w.maps.get(x.zone), faction).find((o) => o.name === x.name && o.near === x.near);
+				if (!own || !FW.bites(own, s.collect.item)) missing.push(`${file}: ${s.title}: ${x.name} (${x.zone}) gives no ${s.collect.item}`);
+			}
 		}
 	}
 	assert.deepEqual(missing, []);
@@ -159,12 +166,12 @@ test('fishing guides: every race of each side has a water for every fishing step
 // the water the nearest-first list puts first, and a zone that must not be first].
 const FROM = [
 	// Fitz's try11 report: Fishing 135, level 27, Horde, at the Falfarren River in east Ashenvale.
-	['fishing', /^Fish until Fishing 150/, 'Horde', 'Orc', 27, 135, 'Ashenvale', 62.2, 71.0, 'Ashenvale', 'Orgrimmar'],
-	['fishing', /^Fish until Fishing 150/, 'Alliance', 'Dwarf', 15, 90, 'Loch Modan', 41.3, 38.8, 'Loch Modan'],
-	['fishing', /^Fish until Fishing 75/, 'Horde', 'Orc', 60, 1, 'Orgrimmar', 69.5, 29.1, 'Durotar'],
-	['fishing', /^Fish until Fishing 75/, 'Alliance', 'Human', 60, 1, 'Stormwind City', 55.0, 69.4, 'Elwynn Forest'],
-	['fishing', /^Fish until Fishing 300/, 'Horde', 'Tauren', 50, 260, 'Feralas', 74.8, 43.0, 'Feralas'],
-	['fishing', /^Fish until Fishing 300/, 'Alliance', 'NightElf', 48, 285, 'Feralas', 30.6, 43.3, 'Feralas'],
+	['fishing', /^Fish lakes and coasts until 150\b/, 'Horde', 'Orc', 27, 135, 'Ashenvale', 62.2, 71.0, 'Ashenvale', 'Orgrimmar'],
+	['fishing', /^Fish lakes and coasts until 150\b/, 'Alliance', 'Dwarf', 15, 90, 'Loch Modan', 41.3, 38.8, 'Loch Modan'],
+	['fishing', /^Fish lakes and coasts until 75\b/, 'Horde', 'Orc', 60, 1, 'Orgrimmar', 69.5, 29.1, 'Durotar'],
+	['fishing', /^Fish lakes and coasts until 75\b/, 'Alliance', 'Human', 60, 1, 'Stormwind City', 55.0, 69.4, 'Elwynn Forest'],
+	['fishing', /^Fish lakes and coasts until 300\b/, 'Horde', 'Tauren', 50, 260, 'Feralas', 74.8, 43.0, 'Feralas'],
+	['fishing', /^Fish lakes and coasts until 300\b/, 'Alliance', 'NightElf', 48, 285, 'Feralas', 30.6, 43.3, 'Feralas'],
 	['fishing-cooking', /^Fish \d+ Raw Bristle Whisker Catfish/, 'Horde', 'Orc', 27, 135, 'Ashenvale', 62.2, 71.0, 'Ashenvale', 'Orgrimmar'],
 ];
 test('fishing guides: from where each side levels, the nearest water its skill and level reach is first (the Falfarren River report)', { skip }, () => {

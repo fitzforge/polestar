@@ -91,7 +91,6 @@ function luresFor(n) {
 // 225), the hand-in and the rank. `level`: a level step first (Fishing + Cooking; the Fishing guide has its own).
 function artisanSteps(ctx, { level = false } = {}) {
 	const FW = require('./fish-waters');
-	const B = require('./build');
 	const artisan = rankInfo(ctx, 'Fishing', 'Artisan');
 	const pagle = ctx.data.quest(PAGLE);
 	const out = [];
@@ -120,7 +119,7 @@ function artisanSteps(ctx, { level = false } = {}) {
 		const waters = FW.pickAll(ctx, { maps: [f.zone], object: f.object, minFull: 0, maxFull: 300, perZone: 3 });
 		if (!waters.length) throw new Error(`Fishing: no safe water for ${name} in ${zone}`);
 		const lines = waters.map(({ w, factions }) =>
-			B.areaLine(ctx, FW.waterRecord(ctx, w, factions, { skill: w.full - (lure ? LURE_BONUS[lure] : 0), per: 'yield', value: FW.CATCHES_A_LAP * PAGLE_SHARE, items: [f.item], nodes: null })).trim(),
+			FW.waterLine(ctx, FW.waterRecord(ctx, w, factions, { skill: w.full - (lure ? LURE_BONUS[lure] : 0), per: 'yield', value: FW.CATCHES_A_LAP * PAGLE_SHARE, items: [f.item], nodes: null })).trim(),
 		);
 		step(`Fish a ${name} · ${zone}`, 'It bites only here, about one catch in five.', [`collect ${f.item} x1 quest ${PAGLE}`, ...lines]);
 	}

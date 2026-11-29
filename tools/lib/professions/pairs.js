@@ -316,15 +316,15 @@ function renderPair(ctx, pair) {
 		for (const k of KINDS) if (new RegExp(`\\b${k}\\b`).test(tip) && !title.includes(k)) throw new Error(`${pair.file}: "${title}": the tip names ${k}, which the row does not: "${tip}"`);
 		if (gprof.skins && /\blevels? \d/.test(tip)) throw new Error(`${pair.file}: "${title}": beast levels belong in the row, not the tip: "${tip}"`);
 	};
-	// A side's band lead (Fishing + Cooking's lures: buy them, then one on the pole), once per group of characters,
-	// right before the band's first gathering step, so the lure is on when the fishing starts.
+	// A side's band lead (Fishing + Cooking's lures): bought once per group of characters right before the band's first
+	// gathering step, and one put on the pole before each of its gathering steps (a lure lasts ten minutes; the band's
+	// waters count it in the skill they are offered from).
 	const led = new Set();
 	const leadFor = (e) => {
 		for (const l of (e && e.lead) || []) {
-			const groups = l.groups.filter((g) => !led.has(`${e.key}|${g}`));
-			if (!groups.length) continue;
-			for (const g of groups) led.add(`${e.key}|${g}`);
-			for (const [title, lines] of l.steps) push([`step ${title}`, ...lines.map((x) => `  ${x}`)]);
+			const fresh = l.groups.filter((g) => !led.has(`${e.key}|${g}`));
+			for (const g of fresh) led.add(`${e.key}|${g}`);
+			for (const [title, lines] of fresh.length ? l.steps : l.steps.slice(1)) push([`step ${title}`, ...lines.map((x) => `  ${x}`)]);
 		}
 	};
 	// A skill-only step on band e's loops from skill `from` to `to` (catch-up, the end, or a floor).

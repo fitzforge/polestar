@@ -255,8 +255,7 @@ function plan(ctx) {
 // A water's `area` line for a band (build.js areaLine): offered from its `full` less the lure the band puts on
 // the pole (`lure`: its bonus), `gain` skill points or `yield` of one fish a lap.
 function waterLine(ctx, w, factions, { lure = 0, per = 'gain', value = 0, items = null } = {}) {
-	const B = require('./build');
-	return B.areaLine(ctx, FW.waterRecord(ctx, w, factions, { skill: w.full - lure, per, value, items, nodes: items ? FW.poolsFor(w, items) : FW.poolsFor(w) }));
+	return FW.waterLine(ctx, FW.waterRecord(ctx, w, factions, { skill: w.full - lure, per, value, items, nodes: items ? FW.poolsFor(w, items) : FW.poolsFor(w) }));
 }
 
 // A rank of Fishing or Cooking as steps ([title, lines]): Journeyman at a trainer, Expert from its book.

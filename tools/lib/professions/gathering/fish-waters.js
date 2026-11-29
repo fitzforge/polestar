@@ -56,6 +56,8 @@ const BITES = 0.03;
 const SEASONAL = new Set([13755, 13756]);
 // Points a stand weighs (its catches) and a pool spot (one pool is fished out in a few casts).
 const POOL_WEIGHT = 5;
+// A subzone name that is a water's own (the client names the spot by it when the player stands at that water).
+const WATER_NAME = /\b(Lake|Loch|River|Run|Falls|Strand|Coast|Shore|Beach|Bay|Cove|Harbor|Docks?|Isle|Island|Reef|Sea|Marsh|Oasis|Pools?|Pond|Springs?|Waters?|Lagoon|Rapids|Wellspring)\b/i;
 // The areas.js knobs for waters: stands lie along a shore, a few to a lake, so a water is one stand or more.
 const TUNING = { patchYards: 250, mergeYards: 700, minNodes: 1, minUp: 1, goodUp: 3, tierGrowth: 0.5, levelShare: 0.8, groundShare: 0.5, maxSpan: 1200 };
 const PROF = { file: 'fishing', areaTuning: TUNING, stopYards: 0 };
@@ -141,10 +143,16 @@ function waters(ctx, map, faction, object = null) {
 	const pts = pointsOf(ctx, map, object);
 	if (pts.length && fullOf(map)) {
 		const found = areasIn(ctx, PROF, map, pts, { faction, respawn: 0, maxLevel: 60 });
-		// One water per name: the lowest level it opens at (the most fished of that level).
+		// One water per name: the lowest level it opens at (the most fished of that level). A water keeps its subzone
+		// (the engine's "you're here" is the client's subzone text) only where the subzone is the water itself
+		// (Crystal Lake, The Loch, Misty Reed Strand); one named after a town, a farm or the zone (the city canals,
+		// the lake by Bloodhoof Village, whose shore the client calls Stonebull Lake) is open shore (`near`): the
+		// player is at it within the engine's reach of its outline, whatever the client calls the spot.
+		const zoneName = ((ctx.data.zones || {})[String(map)] || {}).name;
+		const near = (a) => a.near || a.name === zoneName || !WATER_NAME.test(a.name);
 		const byName = new Map();
 		for (const a of found) {
-			const k = `${a.name}|${a.near}`;
+			const k = `${a.name}|${near(a)}`;
 			const b = byName.get(k);
 			const catches = (x) => x.on.reduce((s, p) => s + (p.stand ? p.stand.catches : 0), 0);
 			if (!b || a.level < b.level || (a.level === b.level && catches(a) > catches(b))) byName.set(k, a);
@@ -158,7 +166,7 @@ function waters(ctx, map, faction, object = null) {
 				map,
 				name: a.name,
 				aid: a.aid,
-				near: a.near,
+				near: near(a),
 				level: a.level,
 				live: a.live,
 				poly: a.poly,
@@ -273,4 +281,18 @@ function waterRecord(ctx, w, factions, { skill, per = 'gain', value = 0, items =
 // Catches a lap of LAP_SECONDS brings.
 const CATCHES_A_LAP = LAP_SECONDS / CATCH_SECONDS;
 
-module.exports = { waters, pickWaters, pickAll, waterRecord, bites, poolsFor, fullOf, perCatch, sideOf, POOL_FISH, FULL_BY_AREA, FULL_ASSUMED, CATCHES_A_LAP, LAP_SECONDS, BITES };
+// A water's `area` line: build.js areaLine over its record, with its `skill` and its pools (`nodes`) before `at`
+// where that areaLine does not write them itself; a water has no node spots (no `dots`).
+function waterLine(ctx, rec) {
+	const { areaLine } = require('./build');
+	let line = areaLine(ctx, rec).replace(/ dots$/, '');
+	const insert = (word, before) => {
+		const i = line.lastIndexOf(before);
+		line = `${line.slice(0, i)} ${word}${line.slice(i)}`;
+	};
+	if (rec.nodes && !/ nodes "/.test(line)) insert(`nodes "${rec.nodes.join(',')}"`, ' at ');
+	if (rec.skill && !/ skill \d+ /.test(line)) insert(`skill ${rec.skill}`, rec.nodes ? ' nodes "' : ' at ');
+	return line;
+}
+
+module.exports = { waters, pickWaters, pickAll, waterRecord, waterLine, bites, poolsFor, fullOf, perCatch, sideOf, POOL_FISH, FULL_BY_AREA, FULL_ASSUMED, CATCHES_A_LAP, LAP_SECONDS, BITES };
