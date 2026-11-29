@@ -69,10 +69,11 @@ function bandEntry(ctx, band, entries, who, shadowed) {
 		line: `  ${FR.waterLine(ctx, w, FACTIONS.filter((f) => factions.has(f)), { lure, value: Math.round(casts * perCatch * 10) / 10 }).trim()}`,
 	}));
 	const perLoop = loops.map((w) => new Map(Object.entries(w.fish).filter(([item]) => FR.bitesAt(w, item)).map(([item, s]) => [Number(item), s * w.casts])));
+	// The band's rates: over the waters with recorded catches (a subzone's water from where the client put players
+	// has only the zone's loot, fish-waters.js tracks), else over all.
+	const rated = loops.some((w) => w.catches > 0) ? loops.flatMap((w, i) => (w.catches > 0 ? [i] : [])) : loops.map((w, i) => i);
 	const items = new Map();
-	loops.forEach((w, i) => {
-		for (const [item, n] of perLoop[i]) items.set(item, (items.get(item) || 0) + n / w.casts / loops.length);
-	});
+	for (const i of rated) for (const [item, n] of perLoop[i]) items.set(item, (items.get(item) || 0) + n / loops[i].casts / rated.length);
 	const name = (id) => (ctx.data.item(id) || {}).name || `item ${id}`;
 	// The band's lures, right before its first fishing step (pairs.js `lead`): per lure the groups take (the waters
 	// of some lose fish below `full`), buy them and put one on the pole, whose bonus the waters' `skill` counts. A
