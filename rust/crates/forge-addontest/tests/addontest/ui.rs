@@ -2851,17 +2851,16 @@ fn a_farm_spot_collect_goal_names_its_mobs_their_levels_and_zone_and_cycles_to_t
 	assert_eq!(out["call"], json!(["CycleCandidate", 3, 4]));
 }
 
-// A farming loop (`loop <zone> …`, #3661): the window names the loop, its zone and lap, the laps left and the
-// next choice's zone, once (not the zone again as a chosen candidate's).
+// A gathering area goal (`area <zone> "<name>" …`): its areas are the profession window's rows, so the goal's
+// detail line says nothing of the farm (no zone, no laps): the farming loops' "Mining loop · Westfall · 5 min a lap"
+// went with them (0.4.4).
 #[test]
-fn a_farming_loop_goal_names_its_loop_zone_lap_and_laps_and_the_next_zone() {
+fn a_gathering_area_goal_s_detail_says_nothing_of_its_farm() {
 	let out = run(r#"
-		local loop = { t = "skill", subject = "Mining", status = "active", map = 1436, alternatives = 2, farm = { loop = true, lap = 5, laps = 23, second = { map = 1429 } } }
-		local high = { t = "skill", subject = "Mining", status = "active", map = 1436, alternatives = 1, farm = { loop = true, lap = 6, above = 3 } }
-		emit({ loop = UI.GoalDetail(loop), high = UI.GoalDetail(high) })"#)
+		local area = { t = "skill", subject = "Mining", status = "active", map = 1436, alternatives = 2, farm = { area = true, lap = 5, laps = 23, second = { map = 1429 } } }
+		emit({ area = UI.GoalDetail(area) or false })"#)
 	.remove(0);
-	assert_eq!(out["loop"], "Mining loop  \u{b7}  Westfall  \u{b7}  5 min a lap  \u{b7}  about 23 laps  \u{b7}  or Elwynn Forest");
-	assert_eq!(out["high"], "No farm at your level: 3 levels above you  \u{b7}  Mining loop  \u{b7}  Westfall  \u{b7}  6 min a lap");
+	assert_eq!(out["area"], false);
 }
 
 #[test]
