@@ -186,14 +186,14 @@ emit(describe(Polestar.Dungeons.HandinGuide("maraudon")))
 	assert.deepEqual(notes(steps), []);
 });
 
-test('an objective the run gives too (sources inside and out) is no trip: still "Not finished yet"', () => {
+test('an objective the run gives too (sources inside and out) is no trip: "Not finished yet" says what it still needs', () => {
 	const [steps] = run(`
-on(90401, false)
+w.onQuest(90401, { { text = "Creeper Silk", type = "item", required = 6, fulfilled = 2 } }, "Creeper Silk")
 emit(describe(Polestar.Dungeons.HandinGuide("maraudon")))
 `);
 	assert.equal(at(steps, (s) => s.title === 'Creeper Silk'), -1);
 	assert.equal(at(steps, (s) => has(s, 'turnin:90401')), -1);
-	assert.deepEqual(notes(steps), ['note:Not finished yet: “Creeper Silk”']);
+	assert.deepEqual(notes(steps), ['note:Not finished yet: “Creeper Silk”. Still to do: 4 Creeper Silk']);
 });
 
 test("a quest done before something wears off (Mother's Milk's poison) is led first, its how on the step; once done it waits its turn", () => {
@@ -333,3 +333,12 @@ for (const [faction, race, done] of [['Horde', 'Orc', ['4724!', '4729!']], ['All
 		assert.ok(!notes(steps).some((n) => n.includes("Mother's Milk")), notes(steps).join(' | '));
 	});
 }
+
+// The Love Potion (4201, Blackrock Depths): Gromsblood is a herb (sources inside and out), so the trip leads none of
+// it; its note says what is still needed.
+test('The Love Potion after Blackrock Depths: "Not finished yet" names what it still needs', { skip }, () => {
+	const steps = trip('Horde', 'Orc', 'blackrock-depths', ['4201', '4123!']);
+	const love = notes(steps).filter((n) => n.includes('The Love Potion'));
+	assert.equal(love.length, 1, notes(steps).join(' | '));
+	assert.match(love[0], /^note:Not finished yet: “The Love Potion”\. Still to do: .*\d+ Gromsblood/);
+});

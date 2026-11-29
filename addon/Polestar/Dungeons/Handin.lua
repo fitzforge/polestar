@@ -60,7 +60,11 @@
 --       pick-up guide's goals, placed from the way in: Maraudon's Shadowshard Fragments) gets
 --       that work as a step of its own, with the Codex's `how` as its note, then its turn-in,
 --       as an errand; one with objectives or parts only an instance gives still open (The
---       Pariah's Instructions' fourth and fifth gems) is a note saying what is left inside
+--       Pariah's Instructions' fourth and fifth gems) is a note saying what is left inside;
+--       any other (a herb, a crafted item, one turned in inside: The Love Potion) a note
+--       naming what it still needs ("Still to do: 4 Gromsblood, ..."). A quest the Codex marks
+--       `timed` (Mother's Milk: Ragged John milks the player only while Mother Smolderweb's
+--       poison is on) with its placed event still open is led first, its `how` on the step
 --   Dungeons.HandIn(key) -> guideId | nil, reason    -- builds, registers and opens it
 --   Dungeons.HandinText(plan) -> text                -- why nothing can be handed in, one line
 --   Dungeons.HandinStale(key, guide) -> bool         -- a quest the plan hands in now that no
@@ -181,6 +185,39 @@ local function linesOf(objs, lines)
 		if not taken[k] and not lines[k].finished then return bound, true end
 	end
 	return bound, false
+end
+
+-- What unfinished quest `id` still needs, by name, for its note: Dungeons.
+-- WorkLeft's goals, then its `other` (The Love Potion's Gromsblood, a herb;
+-- The Gordok Ogre Suit's Bolt of Runecloth, made by tailors), each with what
+-- its quest-log line has left ("4 Gromsblood"; without the line, the
+-- objective's count); a part of an item made from parts by its name alone.
+local function stillNeeded(id, rec, goals, other)
+	local objs = rec.objectives or {}
+	local bound = linesOf(objs, ns.Compat.GetQuestObjectives(id))
+	local C = ns.Codex
+	local function left(oi)
+		local line = bound[oi]
+		if line and line.numRequired then return math.max(line.numRequired - (line.numFulfilled or 0), 1) end
+		return objs[oi] and objs[oi].count or 1
+	end
+	local byName = {}
+	for oi, o in ipairs(objs) do
+		local name = (o.type == "item" and o.id and C.Name and C.Name("item", o.id)) or o.text
+		if name and not byName[name] then byName[name] = oi end
+	end
+	local COUNTED = { item = true, kill = true, object = true }
+	local out, seen = {}, {}
+	local function add(name, oi)
+		if not name or name == "" or seen[name] then return end
+		seen[name] = true
+		-- An event or a talk is its line alone ("Explosives placed"), not "1 Explosives placed".
+		local counted = oi and objs[oi] and COUNTED[objs[oi].type]
+		out[#out + 1] = counted and format(L["%d %s"], left(oi), name) or name
+	end
+	for _, g in ipairs(goals) do add(g.itemName or g.target or g.npcName or g.objName, g.oi) end
+	for _, name in ipairs(other) do add(name, byName[name]) end
+	return out
 end
 
 -- The talks left before quest `id` can be handed in: its open quest-log
@@ -621,23 +658,28 @@ function Dungeons.HandinGuide(key)
 	-- world (Dungeons.WorkLeft, the pick-up guide's, placed from the way in as
 	-- there) is a step before the turn-in when it is all that is left. One
 	-- with objectives or parts only an instance gives still open (The
-	-- Pariah's Instructions' fourth and fifth gems) says what is left inside.
+	-- Pariah's Instructions' fourth and fifth gems) says what is left inside;
+	-- one with anything else open (a herb, a crafted item, an item the run
+	-- gives too: The Love Potion's Gromsblood) says what it still needs.
 	local e = d.entrance
 	local here = e and e.map and e.x and e.y and { map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil } or nil
-	local leftInside = {}
+	local left = {}
 	for _, pq in ipairs(plan.unfinished) do
-		local rec = not led[pq.id] and not (pq.finish and pq.finish.inside) and ns.Codex.Quest(pq.id) or nil
+		local rec = not led[pq.id] and ns.Codex.Quest(pq.id) or nil
 		if rec then
+			local within = pq.finish and pq.finish.inside
 			local goals, inside, other = Dungeons.WorkLeft(rec, here)
-			if #inside > 0 then
-				leftInside[pq.id] = inside
-			elseif #goals > 0 and #other == 0 then
-				local ender = Dungeons.Ender(pq, goals[#goals], rec)
+			local ender = not within and #inside == 0 and #goals > 0 and #other == 0 and Dungeons.Ender(pq, goals[#goals], rec)
+			if ender then
 				local how = type(rec.how) == "string" and rec.how ~= "" and rec.how or nil
-				if ender then
-					placed[#placed + 1] = { quest = pq, rec = rec, errand = goals, ender = ender, note = how }
-					led[pq.id] = true
-				end
+				placed[#placed + 1] = { quest = pq, rec = rec, errand = goals, ender = ender, note = how }
+				led[pq.id] = true
+			elseif #inside > 0 then
+				left[pq.id] = format(L["%s: inside %s."], concat(inside, ", "), d.name)
+			elseif #goals + #other > 0 then
+				-- Turned in inside the dungeon (The Love Potion, to Mistress
+				-- Nagmara), or anything not led open: what it still needs.
+				left[pq.id] = format(L["Still to do: %s"], concat(stillNeeded(pq.id, rec, goals, other), ", "))
 			end
 		end
 	end
@@ -717,9 +759,9 @@ function Dungeons.HandinGuide(key)
 	local function note(pattern, list)
 		for _, pq in ipairs(list) do
 			if not led[pq.id] then
-				local inside = leftInside[pq.id]
-				local text = inside and (format(L["Not finished yet: %s."], ns.Quoted(pq.title) or "") .. " "
-					.. format(L["%s: inside %s."], concat(inside, ", "), d.name)) or format(pattern, ns.Quoted(pq.title) or "")
+				local rest = left[pq.id]
+				local text = rest and (format(L["Not finished yet: %s."], ns.Quoted(pq.title) or "") .. " " .. rest)
+					or format(pattern, ns.Quoted(pq.title) or "")
 				last.goals[#last.goals + 1] = { t = "note", text = text }
 			end
 		end

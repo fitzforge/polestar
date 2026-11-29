@@ -9370,8 +9370,15 @@ way in: Maraudon's Shadowshard Fragments and Vyletongue Corruption after the
 run) gets that work as an errand too, its step's note the Codex's `how`; one
 with an objective or part only an instance gives still open (The Pariah's
 Instructions' fourth and fifth gems) gets "Not finished yet" with what is
-left inside ("…: inside Maraudon."). Nothing unfinished: the trip is as
-before.
+left inside ("…: inside Maraudon."); any other unfinished quest, one turned
+in inside the dungeon too, with what it still needs by name and count
+("Not finished yet: “The Love Potion”. Still to do: 4 Gromsblood, …"). A
+quest whose public mechanics have the `timed` kind (the Codex's `timed`, `w`
+in the pack: Mother's Milk, whose "Milked" ticks at Ragged John only while
+Mother Smolderweb's poison is on) and whose placed event is still open is led
+first: every other stop but those its turn-in waits on comes after its
+turn-in, and its `how` is the event step's note. Nothing unfinished: the trip
+is as before.
 `Dungeons.HandinGuide(key)`
 makes a stop per turn-in place (its turn-ins, then the follow-ups that same
 NPC gives), per NPC a `talks` line is at (a talk goal on that line, before
