@@ -766,6 +766,12 @@
 --   Fish here until %d
 --   Fish here
 --   A water opens at Fishing %d
+--   No safe water yet
+--   No safe herbs yet
+--   No safe beasts yet
+--   No safe veins yet
+--   %s from level %d
+--   from level %d
 -- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
 -- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
 -- and take its key off this list.
@@ -779,10 +785,6 @@
 --   Kill and skin it
 --   safe from %d
 --   you're here
---   Safe %s area from level %d
---   Safe herb area from level %d
---   Safe skinning area from level %d
---   Safe mining area from level %d
 --   %s is picked clean for now
 --   %s is hunted out for now
 --   %s is mined out for now
@@ -6306,10 +6308,6 @@ L["%d more"] = "%d개 더"
 L["Kill and skin it"] = "처치 후 무두질로 얻기"
 L["safe from %d"] = "%d레벨부터 안전"
 L["you're here"] = "현재 위치"
-L["Safe %s area from level %d"] = "%s 안전 지역: %d레벨부터"
-L["Safe herb area from level %d"] = "안전한 약초 지역: %d레벨부터"
-L["Safe skinning area from level %d"] = "안전한 무두질 지역: %d레벨부터"
-L["Safe mining area from level %d"] = "안전한 채광 지역: %d레벨부터"
 L["%s is picked clean for now"] = "%s: 당분간 약초가 없습니다"
 L["%s is hunted out for now"] = "%s: 당분간 야수가 없습니다"
 L["%s is mined out for now"] = "%s: 당분간 광맥이 없습니다"
@@ -6343,6 +6341,12 @@ L["1 herb"] = "약초 1개"
 L["1 pool"] = "물고기 떼 1개"
 L["1 vein"] = "광맥 1개"
 L["level %d-%d"] = "레벨 %d-%d"
+L["No safe water yet"] = "아직 안전한 물가 없음"
+L["No safe herbs yet"] = "아직 안전한 약초 없음"
+L["No safe beasts yet"] = "아직 안전한 야수 없음"
+L["No safe veins yet"] = "아직 안전한 광맥 없음"
+L["%s from level %d"] = "%s: 레벨 %d부터"
+L["from level %d"] = "레벨 %d부터"
 -- L["Click to pick it"] = ""
 
 -- Core/KindCraft.lua

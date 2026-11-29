@@ -10150,8 +10150,9 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
                ways = { { way = "gather"|"buy"|"vendor", current, goalIndex, verb = "mine"|"herb"|"skin"|"fish"|
                           "disenchant"|"make"|"farm", npc, map, minutes, rate, levels, copper, areas } } } } }
                -- areas (a gathering area goal: KC.Areas over Engine.AreaChoices) = { verb, list = up to 3 of
-               --   { i, name, count, levels, safeFrom, minutes, here, best, current }, safeFrom, out = { name, next, i },
-               --   what (the item, for "Safe Copper Ore area from level 6"), step, goalIndex }
+               --   { i, name, count, levels, safeFrom, minutes, here, best, current }, safeFrom, safeZone (with none
+               --   safe yet: "No safe veins yet  ·  Durotar from level 8"), out = { name, next, i }, what (the
+               --   item), step, goalIndex }
   areas    = { goal (the skill goal's view), step, goalIndex, verb, areas }   -- a skill step that gathers in areas
   disenchant = { goal (the skill goal's view), step, goalIndex, title, where, skill, level, count, items = { bag entry, ... } (up to 3),
                -- title, where: the step's action and its " · " rest (KC.GatherTitle), the head row's words: the skill

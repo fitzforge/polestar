@@ -766,6 +766,12 @@
 --   Fish here until %d
 --   Fish here
 --   A water opens at Fishing %d
+--   No safe water yet
+--   No safe herbs yet
+--   No safe beasts yet
+--   No safe veins yet
+--   %s from level %d
+--   from level %d
 -- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
 -- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
 -- and take its key off this list.
@@ -779,10 +785,6 @@
 --   Kill and skin it
 --   safe from %d
 --   you're here
---   Safe %s area from level %d
---   Safe herb area from level %d
---   Safe skinning area from level %d
---   Safe mining area from level %d
 --   %s is picked clean for now
 --   %s is hunted out for now
 --   %s is mined out for now
@@ -6306,10 +6308,6 @@ L["%d more"] = "%d más"
 L["Kill and skin it"] = "Mátalo y desuéllalo"
 L["safe from %d"] = "seguro desde %d"
 L["you're here"] = "estás aquí"
-L["Safe %s area from level %d"] = "Zona segura de %s desde el nivel %d"
-L["Safe herb area from level %d"] = "Zona segura de hierbas desde el nivel %d"
-L["Safe skinning area from level %d"] = "Zona segura para desollar desde el nivel %d"
-L["Safe mining area from level %d"] = "Zona segura de minería desde el nivel %d"
 L["%s is picked clean for now"] = "%s se ha quedado sin hierbas por ahora"
 L["%s is hunted out for now"] = "%s se ha quedado sin bestias por ahora"
 L["%s is mined out for now"] = "%s se ha quedado sin mineral por ahora"
@@ -6343,6 +6341,12 @@ L["1 herb"] = "1 hierba"
 L["1 pool"] = "1 banco"
 L["1 vein"] = "1 filón"
 L["level %d-%d"] = "nivel %d-%d"
+L["No safe water yet"] = "Aún no hay agua segura"
+L["No safe herbs yet"] = "Aún no hay hierbas seguras"
+L["No safe beasts yet"] = "Aún no hay bestias seguras"
+L["No safe veins yet"] = "Aún no hay filones seguros"
+L["%s from level %d"] = "%s desde el nivel %d"
+L["from level %d"] = "desde el nivel %d"
 -- L["Click to pick it"] = ""
 
 -- Core/KindCraft.lua

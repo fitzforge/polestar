@@ -74,7 +74,7 @@ stub.advance(0.6)
 function choices()
 	local v = E.AreaChoices(1, 1)
 	local names, maps, here, minutes = {}, {}, {}, {}
-	local out = { best = false, safeFrom = v and v.safeFrom or false, out = v and v.out or false, picked = v and v.picked or false }
+	local out = { best = false, safeFrom = v and v.safeFrom or false, safeZone = v and v.safeZone or false, out = v and v.out or false, picked = v and v.picked or false }
 	for k, e in ipairs(v and v.list or {}) do
 		names[k], maps[k], here[k], minutes[k] = e.name, tostring(e.map), tostring(e.here), tostring(e.minutes or "")
 		if e.best then out.best = k end
@@ -150,10 +150,11 @@ test('a level 26 in Durotar sees several Durotar and Barrens areas, never the Va
 	assert.equal(out.best, 1);
 });
 
-test('safe level: no area above the character; with none, the level the first opens at', () => {
+test('safe level: no area above the character; with none, the level the first opens at and its zone', () => {
 	const none = engine([SKULL, BARRENS], { level: 5, at: [1411, 44, 68], race: 'Orc' });
 	assert.deepEqual(none.names, []);
 	assert.equal(none.safeFrom, 10);
+	assert.equal(none.safeZone, 'Durotar', 'Skull Rock opens first');
 	const two = engine([RIDGE, THUNDER], { level: 8, at: [1411, 44, 68], race: 'Orc' });
 	assert.deepEqual(two.names, ['Thunder Ridge'], 'the level 6 cut of Thunder Ridge; the level 10 one is not safe yet');
 	const both = engine([RIDGE, THUNDER], { level: 12, at: [1411, 44, 68], race: 'Orc' });

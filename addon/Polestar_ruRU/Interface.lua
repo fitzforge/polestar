@@ -749,6 +749,12 @@
 --   Fish here until %d
 --   Fish here
 --   A water opens at Fishing %d
+--   No safe water yet
+--   No safe herbs yet
+--   No safe beasts yet
+--   No safe veins yet
+--   %s from level %d
+--   from level %d
 -- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
 -- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
 -- and take its key off this list.
@@ -762,10 +768,6 @@
 --   Kill and skin it
 --   safe from %d
 --   you're here
---   Safe %s area from level %d
---   Safe herb area from level %d
---   Safe skinning area from level %d
---   Safe mining area from level %d
 --   %s is picked clean for now
 --   %s is hunted out for now
 --   %s is mined out for now
@@ -6289,10 +6291,6 @@ L["%d more"] = "ещё %d"
 L["Kill and skin it"] = "Убить и снять шкуру"
 L["safe from %d"] = "безопасно с %d"
 L["you're here"] = "вы здесь"
-L["Safe %s area from level %d"] = "Безопасная зона (%s) с уровня %d"
-L["Safe herb area from level %d"] = "Безопасная зона трав с уровня %d"
-L["Safe skinning area from level %d"] = "Безопасная зона для свежевания с уровня %d"
-L["Safe mining area from level %d"] = "Безопасная зона добычи руды с уровня %d"
 L["%s is picked clean for now"] = "%s: травы пока собраны"
 L["%s is hunted out for now"] = "%s: звери пока истреблены"
 L["%s is mined out for now"] = "%s: руда пока выработана"
@@ -6326,6 +6324,12 @@ L["1 herb"] = "1 трава"
 L["1 pool"] = "1 косяк"
 L["1 vein"] = "1 жила"
 L["level %d-%d"] = "уровень %d-%d"
+L["No safe water yet"] = "Безопасной воды пока нет"
+L["No safe herbs yet"] = "Безопасных трав пока нет"
+L["No safe beasts yet"] = "Безопасных зверей пока нет"
+L["No safe veins yet"] = "Безопасных жил пока нет"
+L["%s from level %d"] = "%s — с %d-го уровня"
+L["from level %d"] = "с %d-го уровня"
 -- L["Click to pick it"] = ""
 
 -- Core/KindCraft.lua

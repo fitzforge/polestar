@@ -3387,13 +3387,13 @@ local function pickFor(goal)
 	local zoneLevels = ns.Maps and ns.Maps.GetZoneLevels
 	local list, tier, cost, extra, order, gap = {}, {}, {}, {}, {}, {}
 	local reasonable = false
-	local level, safeFrom, skillFrom = player.level or 1, nil, nil
+	local level, safeFrom, safeMap, skillFrom = player.level or 1, nil, nil, nil
 	local rank = areaGoal and Own.gatherRank(goal) or 0
 	for i, c in ipairs(goal.candidates) do
 		local usable = Guides.CandidateMatches(c, player)
 		if usable and areaGoal and Own.loopLevel(c) > level then
 			local l = Own.loopLevel(c)
-			if not safeFrom or l < safeFrom then safeFrom = l end
+			if not safeFrom or l < safeFrom then safeFrom, safeMap = l, c.map end
 			usable = false
 		end
 		-- An area asking a higher rank than the player's (a water where fish still get away) is none of theirs yet.
@@ -3536,7 +3536,7 @@ local function pickFor(goal)
 			end
 		end
 	end
-	p = { list = list, i = #list > 0 and 1 or 0, gen = contextGen, tier = tier, safeFrom = safeFrom, skillFrom = skillFrom, cost = cost, extra = extra, best = best1 }
+	p = { list = list, i = #list > 0 and 1 or 0, gen = contextGen, tier = tier, safeFrom = safeFrom, safeMap = safeMap, skillFrom = skillFrom, cost = cost, extra = extra, best = best1 }
 	picks[goal] = p
 	if areaGoal then Own.applyArea(goal, list[p.i]) end
 	return p
@@ -19864,6 +19864,7 @@ function Engine.AreaChoices(stepIndex, goalIndex)
 	if not ok then pc = nil end
 	local none = #p.list == 0
 	local view = { verb = Own.AREA_VERB[Own.gatherLine(goal) or 0] or "mine", list = {}, safeFrom = none and p.safeFrom or nil,
+		safeZone = none and p.safeFrom and p.safeMap and C.GetMapName and C.GetMapName(p.safeMap) or nil,
 		skillFrom = none and not p.safeFrom and p.skillFrom or nil }
 	for k, c in ipairs(p.list) do
 		local s = p.cost and p.cost[c]
