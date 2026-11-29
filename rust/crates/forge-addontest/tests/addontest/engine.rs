@@ -1612,6 +1612,34 @@ fn prev_walks_back_over_every_applicable_step_done_or_skipped_and_next_walks_the
 	);
 }
 
+// An imported guide's getfp without a taxi node names the town by its first words ("Chillwind"); the flight map
+// names it "Chillwind Camp, Western Plaguelands". Learnt there, the step is done (an RXP guide's step stayed); a
+// part of a word ("Chill") is not that town.
+#[test]
+fn a_getfp_naming_the_first_words_of_its_town_is_done_when_that_flight_path_is_learnt() {
+	let guide = r#"
+		Polestar.RegisterGuide({ id = "test/shortfp", pack = "test", title = "Short", minLevel = 1, maxLevel = 60, steps = {
+			{ goals = { { t = "getfp", location = "Chill" } } },
+			{ goals = { { t = "getfp", location = "Chillwind" } } },
+			{ goals = { { t = "level", level = 99 } } },
+		} })
+	"#;
+	let out = run1(Run {
+		guides: guide,
+		script: r#"
+			local w = stub.world
+			local trail = { E.GetStepIndex() }
+			E.Skip(); flush(); trail[#trail + 1] = E.GetStepIndex()
+			w.taxi(12596, "Chillwind Camp, Western Plaguelands", { "Southshore, Hillsbrad" }); w.close(); flush()
+			trail[#trail + 1] = E.GetStepIndex()
+			emit({ trail = trail, chill = E.GetStepView(1).goals[1].status })
+		"#,
+		..Default::default()
+	});
+	assert_eq!(out["trail"], json!([1, 2, 3]));
+	assert_ne!(out["chill"], json!("done"));
+}
+
 #[test]
 fn talk_sethome_getfp_fly_vendor_buy_collect_and_hearth_complete_from_interactions() {
 	let guide = r#"
