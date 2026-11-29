@@ -149,8 +149,11 @@ below).
    of it (the engine's reach), else after the nearest water-named subzone or box that close, else the zone. A
    water's `skill` is the rank from which it loses no fish (the server's base skill + 95; a subzone's own base
    where the server has one: Jaguero Isle, Jademir Lake, Azshara's coves), less the lure the guide has the
-   player put on the pole; the engine offers it only from that rank. Its `nodes` are the pools in it (their
-   markers). A zone with no base skill in the server data (Riverglades) is not offered; Zephras Isle is fished
+   player put on the pole; the engine offers it only from that rank. Its `nodes` are the pools with a spawn
+   inside its outline (their markers). The gathering areas' outline rule holds for waters too: a water with a
+   pool spawn inside (else a corner drawn halfway in) by an elite or the other faction's town goes, and its
+   level is what all but a fifth of them ask.
+   A zone with no base skill in the server data (Riverglades) is not offered; Zephras Isle is fished
    as the other starting areas (25, assumed).
 3. **Material maths.** Intermediates made for points are counted once and used later (bolts, bars, cured
    hides, powders: plan.js `later`). Gathered and dropped materials are counted for 9 players in 10;
