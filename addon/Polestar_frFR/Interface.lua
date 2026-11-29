@@ -707,6 +707,38 @@
 --   Most of it drops as you level %s
 --   A long farm: most of it drops as you level
 --   or the Auction House
+-- Machine-translated, to be reviewed (dungeon guides and the dungeon tracker, 26 Nov 2026): translated by an AI
+-- model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
+-- keep or fix its line below, and take its key off this list.
+--   Level %d: come back at %d
+--   Needs %s
+--   A guide to the key or attunement you still need, ending at the entrance.
+--   1 of this dungeon's quests is left out because you skipped it
+--   %d of this dungeon's quests are left out because you skipped them
+--   Review
+--   instances this hour: %d of %d
+--   %d / %d bosses
+--   All %d quests ready to turn in: hand them in after the run
+--   Every boss is down
+--   Its quest is ready to turn in: hand it in after the run
+--   Loot %s
+--   Next: %s · then %s
+--   Quests here
+--   for your quest
+--   from %s: it starts a quest
+--   in kill order
+--   loot it
+--   starts a quest
+--   Loot now
+--   %s · quests
+--   Also show it, with its bosses alone, in a dungeon where you hold none of its quests.
+--   Dungeon tracker
+--   Inside a dungeon or raid where you hold its quests: what is left for them, the bosses in kill order, and what to loot. It docks into the guide window when that is shown.
+--   Only the objectives still open and the next two bosses.
+--   Only what's left
+--   The size of the dungeon's name and the headings against Polestar's text size.
+--   Without quests too
+--   dungeon tracker
 
 -- Machine-translated, to be reviewed (node spawn markers and fishing waters, 29 Nov 2026): translated by an AI model
 -- (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
@@ -2224,7 +2256,6 @@ L["Dungeons are turned off (Settings > Discovery > Lookup)."] = "Les donjons son
 -- Dungeons/Pickup.lua
 L["Quest giver"] = "Donneur de quête"
 L["In your log already: %s"] = "Déjà dans votre journal : %s"
-L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] = "Après le donjon : choisissez Rendre les quêtes à la fin de ce guide ou sur la page du donjon."
 L["%s: pick up the quests"] = "%s : prendre les quêtes"
 L["Pick up the quests from level %d"] = "Prendre les quêtes à partir du niveau %d"
 L["Pick up the quests (%d now · %d at level %d)"] = "Prendre les quêtes (%d maintenant · %d au niveau %d)"
@@ -2236,7 +2267,8 @@ L["Level %d: you can take %s now. Its giver is marked on your map; pick up the q
 L["Leads to %s."] = "Mène à %s."
 L["Needed for %s."] = "Requise pour %s."
 L["%s offers one of these a week: take it if it is this week's."] = "%s propose une de ces quêtes par semaine : prenez-la si c'est celle de cette semaine."
-L["%d of this guide's %d steps are prerequisite quests (about %s)."] = "%d des %d étapes de ce guide sont des quêtes prérequises (environ %s)."
+L["After the run: Hand in the quests"] = "Après le donjon : Rendre les quêtes"
+L["Prerequisite quests first, about %s."] = "D'abord des quêtes prérequises, environ %s."
 
 -- Dungeons/Handin.lua
 L["Not finished yet: %s"] = "Pas encore terminée : %s"
@@ -2441,7 +2473,6 @@ L["Finish %s first: the guide picks up by itself then."] = "Terminez d'abord %s 
 L["Guide complete"] = "Guide terminé"
 L["Choose where to level next."] = "Choisissez où progresser ensuite."
 L["Choose your path"] = "Choisissez votre voie"
-L["After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there."] = "Après le donjon : un guide vers les lieux où rendre ses quêtes, et les suites sur place."
 L["Hand in the quests"] = "Rendre les quêtes"
 L["Up next"] = "À suivre"
 L["Continue"] = "Continuer"
@@ -2647,6 +2678,8 @@ L["Return to %s"] = "Retour à %s"
 L["the same, until %d"] = "la même chose, jusqu'à %d"
 -- L["%s · %d of %d"] = ""
 -- L["%s · %d/%d"] = ""
+L["Quests picked up"] = "Quêtes récupérées"
+L["After the run: hand them in and take the follow-ups."] = "Après le donjon : rendez-les et prenez les suites."
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "Ascenseur vers %s"
@@ -5520,6 +5553,14 @@ L["Class quest chime"] = "Carillon des quêtes de classe"
 L["The rare alert, the transport banner, the heads-up card and the class quest card: their size, look, motion, sound and time on screen."] = "L'alerte de rare, le bandeau de transport, la carte d'avertissement et la carte de quête de classe : leur taille, leur apparence, leurs animations, leur son et leur durée à l'écran."
 
 -- UI/Looks/Trackers.lua
+L["Also show it, with its bosses alone, in a dungeon where you hold none of its quests."] = "L'afficher aussi, avec ses boss seuls, dans un donjon dont vous n'avez aucune quête."
+L["Dungeon tracker"] = "Suivi de donjon"
+L["Inside a dungeon or raid where you hold its quests: what is left for them, the bosses in kill order, and what to loot. It docks into the guide window when that is shown."] = "Dans un donjon ou un raid dont vous avez des quêtes : ce qu'il leur reste, les boss dans l'ordre et quoi ramasser. Il s'intègre à la fenêtre du guide quand elle est affichée."
+L["Only the objectives still open and the next two bosses."] = "Seulement les objectifs encore ouverts et les deux boss suivants."
+L["Only what's left"] = "Seulement ce qui reste"
+L["The size of the dungeon's name and the headings against Polestar's text size."] = "La taille du nom du donjon et des titres par rapport à la taille du texte de Polestar."
+L["Without quests too"] = "Même sans quête"
+L["dungeon tracker"] = "suivi de donjon"
 L["Aelindra"] = "Aelindra"
 L["The Defias Brotherhood"] = "La Confrérie défias"
 L["Brogan"] = "Brogan"
@@ -6075,6 +6116,7 @@ L["The hand-in guide could not load. Check that the Polestar_FreeMode addon is i
 -- L["Waiting for your quest log."] = ""
 -- L["The hand-in guide could not load. Check that the Polestar_Codex addon is installed and enabled."] = ""
 -- Handins.lua
+-- Handins.lua
 L["No quests in your log are ready to hand in."] = "Aucune quête de votre journal n'est prête à être rendue."
 L["Wait until combat ends to load the quest data."] = "Attendez la fin du combat pour charger les données des quêtes."
 L["The hand-in guide could not load. Check that the Polestar_FreeMode addon is installed and enabled."] = "Le guide des quêtes à rendre n'a pas pu se charger. Vérifiez que l'addon Polestar_FreeMode est installé et activé."
@@ -6229,6 +6271,28 @@ L["Turn Free mode off on its Main page or from the guide window's menu: the arro
 -- L["Move up"] = ""
 -- L["Move down"] = ""
 
+-- UI/GuideFrameKindDungeon.lua
+L["Level %d: come back at %d"] = "Niveau %d : revenez au niveau %d"
+L["A guide to the key or attunement you still need, ending at the entrance."] = "Un guide pour la clé ou l'harmonisation qu'il vous manque encore, jusqu'à l'entrée."
+L["Review"] = "Voir"
+L["Left out: you skipped them"] = "Laissées de côté : vous les avez passées"
+
+-- UI/DungeonTracker.lua
+L["%d / %d bosses"] = "%d / %d boss"
+L["All %d quests ready to turn in: hand them in after the run"] = "Les %d quêtes sont prêtes à rendre : rendez-les après le donjon"
+L["Every boss is down"] = "Tous les boss sont vaincus"
+L["Its quest is ready to turn in: hand it in after the run"] = "Sa quête est prête à rendre : rendez-la après le donjon"
+L["Loot %s"] = "Ramassez %s"
+L["Next: %s · then %s"] = "Ensuite : %s · puis %s"
+L["Quests here"] = "Quêtes ici"
+L["for your quest"] = "pour votre quête"
+L["from %s: it starts a quest"] = "de %s : il lance une quête"
+L["in kill order"] = "dans l'ordre"
+L["loot it"] = "à ramasser"
+L["starts a quest"] = "lance une quête"
+L["Loot now"] = "À ramasser"
+L["%s · quests"] = "%s · quêtes"
+
 -- UI/GuideFrameKindCraft.lua
 L["A water opens at Fishing %d"] = "Un point d'eau s'ouvre à Pêche %d"
 L["%d made"] = "%d fabriqués"
@@ -6276,6 +6340,7 @@ L["%s to %s  \194\183  about %d turn-ins"] = "%s jusqu'à %s  \194\183  environ 
 L["+%d each"] = "+%d à chaque fois"
 L["+%d once"] = "+%d une fois"
 L["+%d reputation"] = "+%d de réputation"
+L["A long farm: bought instead"] = "Récolte longue : achetée à la place"
 L["More reputation"] = "Plus de réputation"
 L["Next turn-in: %d more %s"] = "Prochaine remise : encore %d %s"
 L["Open list"] = "Ouvrir la liste"
@@ -6337,6 +6402,17 @@ L["Herb"] = "herbes"
 L["Herb and ore"] = "herbes et minerai"
 L["Beast"] = "bêtes"
 L["%s spawns on your map"] = "Points d'apparition de %s sur votre carte"
+
+-- Layouts/Atlas/Atlas.lua
+-- L["Get ahead, if possible"] = ""
+-- L["Still open from steps you have passed"] = ""
+-- L["1 quest off-guide"] = ""
+-- L["%d quests off-guide"] = ""
+-- L["View"] = ""
+-- L["Training due"] = ""
+-- L["New spells at your class trainer"] = ""
+-- L["Optional objectives during this step"] = ""
+-- L["Class quest"] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Retour à %s"
@@ -6779,3 +6855,12 @@ L["%s spawns on your map"] = "Points d'apparition de %s sur votre carte"
 -- L["Craft %s until %d"] = "Fabriquer %s jusqu'à %d"
 -- L["Get %d %s"] = "Obtenir %d %s"
 -- L["Pick one way:"] = "Choisis une façon :"
+-- L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] = "Après le donjon : choisissez Rendre les quêtes à la fin de ce guide ou sur la page du donjon."
+-- L["%d of this guide's %d steps are prerequisite quests (about %s)."] = "%d des %d étapes de ce guide sont des quêtes prérequises (environ %s)."
+-- L["After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there."] = "Après le donjon : un guide vers les lieux où rendre ses quêtes, et les suites sur place."
+-- L["Needs %s"] = "Nécessite %s"
+-- L["1 of this dungeon's quests is left out because you skipped it"] = "1 quête de ce donjon est écartée car vous l'avez passée"
+-- L["%d of this dungeon's quests are left out because you skipped them"] = "%d quêtes de ce donjon sont écartées car vous les avez passées"
+-- L["instances this hour: %d of %d"] = "instances cette heure : %d sur %d"
+-- L["Expert"] = "Expert"
+-- L["Green"] = "Vert"

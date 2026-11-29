@@ -695,6 +695,38 @@
 --   Most of it drops as you level %s
 --   A long farm: most of it drops as you level
 --   or the Auction House
+-- Machine-translated, to be reviewed (dungeon guides and the dungeon tracker, 26 Nov 2026): translated by an AI
+-- model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
+-- keep or fix its line below, and take its key off this list.
+--   Level %d: come back at %d
+--   Needs %s
+--   A guide to the key or attunement you still need, ending at the entrance.
+--   1 of this dungeon's quests is left out because you skipped it
+--   %d of this dungeon's quests are left out because you skipped them
+--   Review
+--   instances this hour: %d of %d
+--   %d / %d bosses
+--   All %d quests ready to turn in: hand them in after the run
+--   Every boss is down
+--   Its quest is ready to turn in: hand it in after the run
+--   Loot %s
+--   Next: %s · then %s
+--   Quests here
+--   for your quest
+--   from %s: it starts a quest
+--   in kill order
+--   loot it
+--   starts a quest
+--   Loot now
+--   %s · quests
+--   Also show it, with its bosses alone, in a dungeon where you hold none of its quests.
+--   Dungeon tracker
+--   Inside a dungeon or raid where you hold its quests: what is left for them, the bosses in kill order, and what to loot. It docks into the guide window when that is shown.
+--   Only the objectives still open and the next two bosses.
+--   Only what's left
+--   The size of the dungeon's name and the headings against Polestar's text size.
+--   Without quests too
+--   dungeon tracker
 
 -- Machine-translated, to be reviewed (node spawn markers and fishing waters, 29 Nov 2026): translated by an AI model
 -- (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
@@ -2212,7 +2244,6 @@ L["Dungeons are turned off (Settings > Discovery > Lookup)."] = "던전이 꺼�
 -- Dungeons/Pickup.lua
 L["Quest giver"] = "퀘스트 제공자"
 L["In your log already: %s"] = "이미 퀘스트 목록에 있음: %s"
-L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] = "공략 후: 이 가이드의 끝이나 던전 페이지에서 '퀘스트 제출'을 선택하십시오."
 L["%s: pick up the quests"] = "%s: 퀘스트 수락"
 L["Pick up the quests from level %d"] = "레벨 %d부터 퀘스트 수락"
 L["Pick up the quests (%d now · %d at level %d)"] = "퀘스트 수락 (지금 %1$d개 · 레벨 %3$d에 %2$d개)"
@@ -2224,7 +2255,8 @@ L["Level %d: you can take %s now. Its giver is marked on your map; pick up the q
 L["Leads to %s."] = "%s(으)로 이어집니다."
 L["Needed for %s."] = "%s의 선행 퀘스트입니다."
 L["%s offers one of these a week: take it if it is this week's."] = "%s: 매주 이 중 하나를 줍니다. 이번 주 퀘스트라면 받으세요."
-L["%d of this guide's %d steps are prerequisite quests (about %s)."] = "이 가이드의 단계 중 %d개(전체 %d개)가 선행 퀘스트입니다(약 %s)."
+L["After the run: Hand in the quests"] = "던전 후: 퀘스트 제출"
+L["Prerequisite quests first, about %s."] = "먼저 선행 퀘스트, 약 %s."
 
 -- Dungeons/Handin.lua
 L["Not finished yet: %s"] = "아직 미완료: %s"
@@ -2429,7 +2461,6 @@ L["Finish %s first: the guide picks up by itself then."] = "먼저 완료: %s. �
 L["Guide complete"] = "가이드 완료"
 L["Choose where to level next."] = "다음 레벨업 장소를 고르십시오."
 L["Choose your path"] = "경로 선택"
-L["After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there."] = "공략 후: 이 던전 퀘스트의 제출 장소와 후속 퀘스트를 안내하는 가이드."
 L["Hand in the quests"] = "퀘스트 제출"
 L["Up next"] = "다음"
 L["Continue"] = "계속"
@@ -2635,6 +2666,8 @@ L["Return to %s"] = "%s(으)로 돌아가기"
 L["the same, until %d"] = "동일, %d까지"
 -- L["%s · %d of %d"] = ""
 -- L["%s · %d/%d"] = ""
+L["Quests picked up"] = "퀘스트 수락 완료"
+L["After the run: hand them in and take the follow-ups."] = "던전 후: 제출하고 후속 퀘스트를 받으세요."
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "%s행 승강기"
@@ -5508,6 +5541,14 @@ L["Class quest chime"] = "직업 퀘스트 알림음"
 L["The rare alert, the transport banner, the heads-up card and the class quest card: their size, look, motion, sound and time on screen."] = "희귀 알림, 교통수단 배너, 사전 알림 카드, 직업 퀘스트 카드: 크기, 모양, 움직임, 소리, 표시 시간."
 
 -- UI/Looks/Trackers.lua
+L["Also show it, with its bosses alone, in a dungeon where you hold none of its quests."] = "퀘스트가 없는 던전에서도 우두머리만으로 표시합니다."
+L["Dungeon tracker"] = "던전 추적기"
+L["Inside a dungeon or raid where you hold its quests: what is left for them, the bosses in kill order, and what to loot. It docks into the guide window when that is shown."] = "퀘스트가 있는 던전이나 공격대 안에서: 퀘스트에 남은 목표, 처치 순서대로의 우두머리, 획득할 아이템을 보여 줍니다. 가이드 창이 열려 있으면 그 안에 붙습니다."
+L["Only the objectives still open and the next two bosses."] = "아직 남은 목표와 다음 우두머리 둘만 표시합니다."
+L["Only what's left"] = "남은 것만"
+L["The size of the dungeon's name and the headings against Polestar's text size."] = "Polestar 글자 크기 대비 던전 이름과 제목의 크기."
+L["Without quests too"] = "퀘스트가 없어도"
+L["dungeon tracker"] = "던전 추적기"
 L["Aelindra"] = "아엘린드라"
 L["The Defias Brotherhood"] = "데피아즈단"
 L["Brogan"] = "브로건"
@@ -6063,6 +6104,7 @@ L["The hand-in guide could not load. Check that the Polestar_FreeMode addon is i
 -- L["Waiting for your quest log."] = ""
 -- L["The hand-in guide could not load. Check that the Polestar_Codex addon is installed and enabled."] = ""
 -- Handins.lua
+-- Handins.lua
 L["No quests in your log are ready to hand in."] = "퀘스트 목록에 제출할 준비가 된 퀘스트가 없습니다."
 L["Wait until combat ends to load the quest data."] = "퀘스트 데이터를 불러오려면 전투가 끝날 때까지 기다리세요."
 L["The hand-in guide could not load. Check that the Polestar_FreeMode addon is installed and enabled."] = "퀘스트 제출 가이드를 불러오지 못했습니다. Polestar_FreeMode 애드온이 설치되어 켜져 있는지 확인하세요."
@@ -6217,6 +6259,28 @@ L["Turn Free mode off on its Main page or from the guide window's menu: the arro
 -- L["Move up"] = ""
 -- L["Move down"] = ""
 
+-- UI/GuideFrameKindDungeon.lua
+L["Level %d: come back at %d"] = "레벨 %d: %d레벨에 다시 오세요"
+L["A guide to the key or attunement you still need, ending at the entrance."] = "아직 필요한 열쇠나 연동을 위한 가이드로, 입구에서 끝납니다."
+L["Review"] = "확인"
+L["Left out: you skipped them"] = "제외됨: 직접 건너뜀"
+
+-- UI/DungeonTracker.lua
+L["%d / %d bosses"] = "우두머리 %d / %d"
+L["All %d quests ready to turn in: hand them in after the run"] = "퀘스트 %d개 모두 제출 가능: 던전을 마친 뒤 제출하세요"
+L["Every boss is down"] = "모든 우두머리 처치"
+L["Its quest is ready to turn in: hand it in after the run"] = "퀘스트 제출 가능: 던전을 마친 뒤 제출하세요"
+L["Loot %s"] = "%s 획득"
+L["Next: %s · then %s"] = "다음: %s · 그다음 %s"
+L["Quests here"] = "이곳의 퀘스트"
+L["for your quest"] = "퀘스트용"
+L["from %s: it starts a quest"] = "%s에게서: 퀘스트를 시작합니다"
+L["in kill order"] = "처치 순서"
+L["loot it"] = "획득하세요"
+L["starts a quest"] = "퀘스트 시작"
+L["Loot now"] = "지금 획득"
+L["%s · quests"] = "%s · 퀘스트"
+
 -- UI/GuideFrameKindCraft.lua
 L["A water opens at Fishing %d"] = "낚시 %d부터 낚시터가 열립니다"
 L["%d made"] = "%d개 제작"
@@ -6264,6 +6328,7 @@ L["%s to %s  \194\183  about %d turn-ins"] = "%s → %s  \194\183  약 %d회 납
 L["+%d each"] = "매번 +%d"
 L["+%d once"] = "1회 +%d"
 L["+%d reputation"] = "평판 +%d"
+L["A long farm: bought instead"] = "긴 파밍: 대신 구매"
 L["More reputation"] = "추가 평판"
 L["Next turn-in: %d more %s"] = "다음 납품: %d개 더 %s"
 L["Open list"] = "목록 열기"
@@ -6325,6 +6390,17 @@ L["Herb"] = "약초"
 L["Herb and ore"] = "약초 및 광석"
 L["Beast"] = "야수"
 L["%s spawns on your map"] = "%s 생성 위치가 지도에 표시됨"
+
+-- Layouts/Atlas/Atlas.lua
+-- L["Get ahead, if possible"] = ""
+-- L["Still open from steps you have passed"] = ""
+-- L["1 quest off-guide"] = ""
+-- L["%d quests off-guide"] = ""
+-- L["View"] = ""
+-- L["Training due"] = ""
+-- L["New spells at your class trainer"] = ""
+-- L["Optional objectives during this step"] = ""
+-- L["Class quest"] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "%s(으)로 돌아가기"
@@ -6720,3 +6796,12 @@ L["%s spawns on your map"] = "%s 생성 위치가 지도에 표시됨"
 -- L["Craft %s until %d"] = "%s 제작 (%d까지)"
 -- L["Get %d %s"] = "%d개의 %s 구하기"
 -- L["Pick one way:"] = "방법 하나를 고르세요:"
+-- L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] = "공략 후: 이 가이드의 끝이나 던전 페이지에서 '퀘스트 제출'을 선택하십시오."
+-- L["%d of this guide's %d steps are prerequisite quests (about %s)."] = "이 가이드의 단계 중 %d개(전체 %d개)가 선행 퀘스트입니다(약 %s)."
+-- L["After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there."] = "공략 후: 이 던전 퀘스트의 제출 장소와 후속 퀘스트를 안내하는 가이드."
+-- L["Needs %s"] = "필요: %s"
+-- L["1 of this dungeon's quests is left out because you skipped it"] = "이 던전의 퀘스트 1개가 건너뛰어서 제외되었습니다"
+-- L["%d of this dungeon's quests are left out because you skipped them"] = "이 던전의 퀘스트 %d개가 건너뛰어서 제외되었습니다"
+-- L["instances this hour: %d of %d"] = "이번 시간 인스턴스: %d / %d"
+-- L["Expert"] = "전문가"
+-- L["Green"] = "녹색"

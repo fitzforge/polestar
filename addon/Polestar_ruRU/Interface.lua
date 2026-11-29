@@ -678,6 +678,38 @@
 --   Most of it drops as you level %s
 --   A long farm: most of it drops as you level
 --   or the Auction House
+-- Machine-translated, to be reviewed (dungeon guides and the dungeon tracker, 26 Nov 2026): translated by an AI
+-- model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
+-- keep or fix its line below, and take its key off this list.
+--   Level %d: come back at %d
+--   Needs %s
+--   A guide to the key or attunement you still need, ending at the entrance.
+--   1 of this dungeon's quests is left out because you skipped it
+--   %d of this dungeon's quests are left out because you skipped them
+--   Review
+--   instances this hour: %d of %d
+--   %d / %d bosses
+--   All %d quests ready to turn in: hand them in after the run
+--   Every boss is down
+--   Its quest is ready to turn in: hand it in after the run
+--   Loot %s
+--   Next: %s · then %s
+--   Quests here
+--   for your quest
+--   from %s: it starts a quest
+--   in kill order
+--   loot it
+--   starts a quest
+--   Loot now
+--   %s · quests
+--   Also show it, with its bosses alone, in a dungeon where you hold none of its quests.
+--   Dungeon tracker
+--   Inside a dungeon or raid where you hold its quests: what is left for them, the bosses in kill order, and what to loot. It docks into the guide window when that is shown.
+--   Only the objectives still open and the next two bosses.
+--   Only what's left
+--   The size of the dungeon's name and the headings against Polestar's text size.
+--   Without quests too
+--   dungeon tracker
 
 -- Machine-translated, to be reviewed (node spawn markers and fishing waters, 29 Nov 2026): translated by an AI model
 -- (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
@@ -2196,7 +2228,6 @@ L["Dungeons are turned off (Settings > Discovery > Lookup)."] = "Подземе�
 -- Dungeons/Pickup.lua
 L["Quest giver"] = "Дающий задание"
 L["In your log already: %s"] = "Уже в журнале: %s"
-L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] = "После прохождения: выберите «Сдать задания» в конце этого руководства или на странице подземелья."
 L["%s: pick up the quests"] = "%s: взять задания"
 L["Pick up the quests from level %d"] = "Взять задания с уровня %d"
 L["Pick up the quests (%d now · %d at level %d)"] = "Взять задания (%d сейчас · %d на уровне %d)"
@@ -2208,7 +2239,8 @@ L["Level %d: you can take %s now. Its giver is marked on your map; pick up the q
 L["Leads to %s."] = "Ведет к %s."
 L["Needed for %s."] = "Нужно для %s."
 L["%s offers one of these a week: take it if it is this week's."] = "%s выдаёт одно из этих заданий в неделю: возьмите его, если оно на этой неделе."
-L["%d of this guide's %d steps are prerequisite quests (about %s)."] = "%d из %d шагов этого руководства — предварительные задания (примерно %s)."
+L["After the run: Hand in the quests"] = "После подземелья: сдать задания"
+L["Prerequisite quests first, about %s."] = "Сначала предварительные задания, примерно %s."
 
 -- Dungeons/Handin.lua
 L["Not finished yet: %s"] = "Еще не выполнено: %s"
@@ -2413,7 +2445,6 @@ L["Finish %s first: the guide picks up by itself then."] = "Сначала за�
 L["Guide complete"] = "Гайд завершен"
 L["Choose where to level next."] = "Выберите, где качаться дальше."
 L["Choose your path"] = "Выберите путь"
-L["After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there."] = "После прохождения: гайд к местам сдачи заданий подземелья и последующим заданиям."
 L["Hand in the quests"] = "Сдать задания"
 L["Up next"] = "Далее"
 L["Continue"] = "Продолжить"
@@ -2619,6 +2650,8 @@ L["Return to %s"] = "Вернуться к %s"
 L["the same, until %d"] = "то же, до %d"
 -- L["%s · %d of %d"] = ""
 -- L["%s · %d/%d"] = ""
+L["Quests picked up"] = "Задания взяты"
+L["After the run: hand them in and take the follow-ups."] = "После подземелья: сдайте их и возьмите продолжения."
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "Подъемник до %s"
@@ -5491,6 +5524,14 @@ L["Class quest chime"] = "Звук классового задания"
 L["The rare alert, the transport banner, the heads-up card and the class quest card: their size, look, motion, sound and time on screen."] = "Оповещение о редком, баннер транспорта, карточка-напоминание и карточка классового задания: размер, вид, анимация, звук и время на экране."
 
 -- UI/Looks/Trackers.lua
+L["Also show it, with its bosses alone, in a dungeon where you hold none of its quests."] = "Показывать и в подземелье, где у вас нет его заданий, только с боссами."
+L["Dungeon tracker"] = "Трекер подземелья"
+L["Inside a dungeon or raid where you hold its quests: what is left for them, the bosses in kill order, and what to loot. It docks into the guide window when that is shown."] = "В подземелье или рейде, где у вас есть его задания: что осталось сделать, боссы по порядку и что с них забрать. Встраивается в окно гида, когда оно открыто."
+L["Only the objectives still open and the next two bosses."] = "Только ещё открытые цели и два следующих босса."
+L["Only what's left"] = "Только оставшееся"
+L["The size of the dungeon's name and the headings against Polestar's text size."] = "Размер названия подземелья и заголовков относительно размера текста Polestar."
+L["Without quests too"] = "И без заданий"
+L["dungeon tracker"] = "трекер подземелья"
 L["Aelindra"] = "Аэлиндра"
 L["The Defias Brotherhood"] = "Братство Справедливости"
 L["Brogan"] = "Броган"
@@ -6046,6 +6087,7 @@ L["The hand-in guide could not load. Check that the Polestar_FreeMode addon is i
 -- L["Waiting for your quest log."] = ""
 -- L["The hand-in guide could not load. Check that the Polestar_Codex addon is installed and enabled."] = ""
 -- Handins.lua
+-- Handins.lua
 L["No quests in your log are ready to hand in."] = "В журнале нет заданий, готовых к сдаче."
 L["Wait until combat ends to load the quest data."] = "Дождитесь конца боя, чтобы загрузить данные заданий."
 L["The hand-in guide could not load. Check that the Polestar_FreeMode addon is installed and enabled."] = "Не удалось загрузить гайд по сдаче заданий. Проверьте, что аддон Polestar_FreeMode установлен и включен."
@@ -6200,6 +6242,28 @@ L["Turn Free mode off on its Main page or from the guide window's menu: the arro
 -- L["Move up"] = ""
 -- L["Move down"] = ""
 
+-- UI/GuideFrameKindDungeon.lua
+L["Level %d: come back at %d"] = "Уровень %d: возвращайтесь на %d"
+L["A guide to the key or attunement you still need, ending at the entrance."] = "Руководство по ключу или допуску, которые вам ещё нужны, до самого входа."
+L["Review"] = "Посмотреть"
+L["Left out: you skipped them"] = "Пропущено: вы их пропустили"
+
+-- UI/DungeonTracker.lua
+L["%d / %d bosses"] = "Боссы: %d / %d"
+L["All %d quests ready to turn in: hand them in after the run"] = "Все задания (%d) можно сдать: сдайте их после забега"
+L["Every boss is down"] = "Все боссы повержены"
+L["Its quest is ready to turn in: hand it in after the run"] = "Его задание можно сдать: сдайте его после забега"
+L["Loot %s"] = "Заберите %s"
+L["Next: %s · then %s"] = "Далее: %s · затем %s"
+L["Quests here"] = "Задания здесь"
+L["for your quest"] = "для задания"
+L["from %s: it starts a quest"] = "с %s: начинает задание"
+L["in kill order"] = "по порядку"
+L["loot it"] = "заберите"
+L["starts a quest"] = "начинает задание"
+L["Loot now"] = "Заберите сейчас"
+L["%s · quests"] = "%s · задания"
+
 -- UI/GuideFrameKindCraft.lua
 L["A water opens at Fishing %d"] = "Водоём откроется при Рыбной ловле %d"
 L["%d made"] = "изготовлено: %d"
@@ -6247,6 +6311,7 @@ L["%s to %s  \194\183  about %d turn-ins"] = "%s до: %s  \194\183  приме�
 L["+%d each"] = "+%d за раз"
 L["+%d once"] = "+%d один раз"
 L["+%d reputation"] = "+%d репутации"
+L["A long farm: bought instead"] = "Долгая добыча: покупается"
 L["More reputation"] = "Еще репутация"
 L["Next turn-in: %d more %s"] = "Следующая сдача: еще %d: %s"
 L["Open list"] = "Открыть список"
@@ -6308,6 +6373,17 @@ L["Herb"] = "травы"
 L["Herb and ore"] = "травы и руда"
 L["Beast"] = "звери"
 L["%s spawns on your map"] = "Места появления: %s — на карте"
+
+-- Layouts/Atlas/Atlas.lua
+-- L["Get ahead, if possible"] = ""
+-- L["Still open from steps you have passed"] = ""
+-- L["1 quest off-guide"] = ""
+-- L["%d quests off-guide"] = ""
+-- L["View"] = ""
+-- L["Training due"] = ""
+-- L["New spells at your class trainer"] = ""
+-- L["Optional objectives during this step"] = ""
+-- L["Class quest"] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Назад к %s"
@@ -6710,3 +6786,12 @@ L["%s spawns on your map"] = "Места появления: %s — на кар�
 -- L["Craft %s until %d"] = "Изготавливать «%s» до %d"
 -- L["Get %d %s"] = "Раздобыть %d: %s"
 -- L["Pick one way:"] = "Выберите способ:"
+-- L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] = "После прохождения: выберите «Сдать задания» в конце этого руководства или на странице подземелья."
+-- L["%d of this guide's %d steps are prerequisite quests (about %s)."] = "%d из %d шагов этого руководства — предварительные задания (примерно %s)."
+-- L["After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there."] = "После прохождения: гайд к местам сдачи заданий подземелья и последующим заданиям."
+-- L["Needs %s"] = "Нужно: %s"
+-- L["1 of this dungeon's quests is left out because you skipped it"] = "1 задание этого подземелья исключено, потому что вы его пропустили"
+-- L["%d of this dungeon's quests are left out because you skipped them"] = "Заданий этого подземелья исключено: %d, потому что вы их пропустили"
+-- L["instances this hour: %d of %d"] = "подземелий за час: %d из %d"
+-- L["Expert"] = "Эксперт"
+-- L["Green"] = "Зеленый"

@@ -156,9 +156,15 @@ ns.DirectTravelCost = directTravelCost
 -- `from` nil: the player where they stand, the way the arrow would take them:
 -- flights they know from here and the Hearthstone or a teleport when it pays
 -- (Nav.EstimateTravel's own player estimate); a point never counts those.
-function ns.TravelCost(from, to)
+-- `coarse` (the player only): kept by the player's coarse position for the
+-- next ranking of the same places (Nav.EstimateTravelCoarse).
+function ns.TravelCost(from, to, coarse)
 	local nav = ns.Nav
-	if nav and nav.EstimateTravel then
+	local estimate = coarse and from == nil and nav and nav.EstimateTravelCoarse
+	if estimate then
+		local ok, s = pcall(estimate, to)
+		if ok and type(s) == "number" then return s end
+	elseif nav and nav.EstimateTravel then
 		local ok, s = pcall(nav.EstimateTravel, from, to)
 		if ok and type(s) == "number" then return s end
 	end
@@ -481,17 +487,6 @@ Own.PACKED = { __index = function(goal, k)
 	return spots
 end }
 
--- A farming loop candidate's stops (`spotsPacked`: `loop <zone> …`, docs/GUIDE_FORMAT.md "Farming
--- loops") as spawn areas, built once and shared like a goal's (Own.spotsShared). Nil for none.
-function Guides.CandidateSpots(c)
-	local s = type(c) == "table" and rawget(c, "spotsPacked")
-	if type(s) ~= "string" then return nil end
-	local lists = sharedSpots(c)
-	local spots = lists[s] or Own.unpackSpots(s)
-	if spots then lists[s] = spots end
-	return spots
-end
-
 -- Checked steps: their goals with packed spots read them through Own.PACKED.
 function Own.packedGoals(steps)
 	for _, step in ipairs(steps) do
@@ -549,6 +544,8 @@ local function checkGoal(goal)
 	if goal.t == "rep" and (goal.standing < 1 or goal.standing > 8) then return "standing outside 1-8" end
 	-- `either` (format 11): one of its step's set.
 	if goal.either ~= nil and goal.either ~= true then return "bad either" end
+	-- `lure` (format 11): an optional `use` of a fishing lure for its step's waters (Engine Own.lureShown).
+	if goal.lure ~= nil and not (goal.lure == true and goal.t == "use") then return "bad lure" end
 	-- Points inside a `rep` goal's standing, and a `buff` or `equip` goal's `off` (format 11).
 	if goal.points ~= nil and not (goal.t == "rep" and isNum(goal.points) and goal.points >= 1) then return "bad points" end
 	if goal.off ~= nil and not ((goal.t == "buff" or goal.t == "equip") and goal.off == true) then return "bad off" end
@@ -577,10 +574,6 @@ local function checkGoal(goal)
 			if type(c) ~= "table" or not (isNum(c.map) and isNum(c.x) and isNum(c.y)) then return "bad candidate " .. i end
 			if c.faction ~= nil and c.faction ~= "A" and c.faction ~= "H" and c.faction ~= "AH" then
 				return "bad candidate faction " .. i
-			end
-			-- A farming loop: its lap in seconds, what a lap gives and its stops.
-			if c.spotsPacked ~= nil and not (Own.spotsPackedOk(c.spotsPacked) and isNum(c.lap) and c.lap > 0 and (isNum(c.gain) or isNum(c.yield))) then
-				return "bad candidate loop " .. i
 			end
 		end
 	end
@@ -668,6 +661,12 @@ local function validate(def)
 	if def.kind ~= nil and not isStr(def.kind) then return "bad kind" end
 	if def.pitch ~= nil and not isStr(def.pitch) then return "bad pitch" end
 	if def.folder ~= nil and not isStr(def.folder) then return "bad folder" end
+	if def.skillLines ~= nil then
+		if type(def.skillLines) ~= "table" or #def.skillLines < 1 then return "bad skillLines" end
+		for i = 1, #def.skillLines do
+			if not isNum(def.skillLines[i]) then return "bad skillLines" end
+		end
+	end
 	if def.collects ~= nil then
 		if type(def.collects) ~= "table" then return "bad collects" end
 		for i = 1, #def.collects do
@@ -2416,11 +2415,15 @@ function GuideKinds.Lead(kind)
 	return k.lead or {}
 end
 
--- The skill line a profession guide levels: its sections' (a `section` named
--- for a profession band), else its first `skill`, `train` or `craft … until`
--- goal's, or nil.
+-- The skill lines a profession guide levels, up to two: its `skillLines` (a paired guide's: the gathering skill,
+-- then the crafting one), else the one its sections name (a `section` for a profession band), else its first
+-- `skill`, `train` or `craft … until` goal's; none when it has no skill line. -> line, second line
 function GuideKinds.SkillLine(def)
 	if type(def) ~= "table" then return nil end
+	local lines = def.skillLines
+	if type(lines) == "table" and type(lines[1]) == "number" then
+		return lines[1], type(lines[2]) == "number" and lines[2] or nil
+	end
 	for _, s in ipairs(type(def.sections) == "table" and def.sections or {}) do
 		if type(s.skillLine) == "number" then return s.skillLine end
 	end

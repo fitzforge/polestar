@@ -552,6 +552,38 @@
 --   Most of it drops as you level %s
 --   A long farm: most of it drops as you level
 --   or the Auction House
+-- Machine-translated, to be reviewed (dungeon guides and the dungeon tracker, 26 Nov 2026): translated by an AI
+-- model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
+-- keep or fix its line below, and take its key off this list.
+--   Level %d: come back at %d
+--   Needs %s
+--   A guide to the key or attunement you still need, ending at the entrance.
+--   1 of this dungeon's quests is left out because you skipped it
+--   %d of this dungeon's quests are left out because you skipped them
+--   Review
+--   instances this hour: %d of %d
+--   %d / %d bosses
+--   All %d quests ready to turn in: hand them in after the run
+--   Every boss is down
+--   Its quest is ready to turn in: hand it in after the run
+--   Loot %s
+--   Next: %s · then %s
+--   Quests here
+--   for your quest
+--   from %s: it starts a quest
+--   in kill order
+--   loot it
+--   starts a quest
+--   Loot now
+--   %s · quests
+--   Also show it, with its bosses alone, in a dungeon where you hold none of its quests.
+--   Dungeon tracker
+--   Inside a dungeon or raid where you hold its quests: what is left for them, the bosses in kill order, and what to loot. It docks into the guide window when that is shown.
+--   Only the objectives still open and the next two bosses.
+--   Only what's left
+--   The size of the dungeon's name and the headings against Polestar's text size.
+--   Without quests too
+--   dungeon tracker
 
 -- Machine-translated, to be reviewed (node spawn markers and fishing waters, 29 Nov 2026): translated by an AI model
 -- (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
@@ -2085,7 +2117,6 @@ L["Dungeons are turned off (Settings > Discovery > Lookup)."] = "地下城已关
 -- Dungeons/Pickup.lua
 L["Quest giver"] = "任务给予者"
 L["In your log already: %s"] = "已在任务日志中：%s"
-L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] = "通关后：在本指南结尾或地下城页面选择“交还任务”。"
 L["%s: pick up the quests"] = "%s：接受任务"
 L["Pick up the quests from level %d"] = "从 %d 级起接受任务"
 L["Pick up the quests (%d now · %d at level %d)"] = "接受任务（现在 %d 个 · %d 个在 %d 级）"
@@ -2097,7 +2128,8 @@ L["Level %d: you can take %s now. Its giver is marked on your map; pick up the q
 L["Leads to %s."] = "通往%s。"
 L["Needed for %s."] = "是%s的前置任务。"
 L["%s offers one of these a week: take it if it is this week's."] = "%s每周提供其中一个任务：如果是本周的就接取。"
-L["%d of this guide's %d steps are prerequisite quests (about %s)."] = "本指南有 %d 个步骤是前置任务（共 %d 个步骤，约 %s）。"
+L["After the run: Hand in the quests"] = "副本结束后：交还任务"
+L["Prerequisite quests first, about %s."] = "先做前置任务，约 %s。"
 
 -- Dungeons/Handin.lua
 L["Not finished yet: %s"] = "尚未完成：%s"
@@ -2306,7 +2338,6 @@ L["Finish %s first: the guide picks up by itself then."] = "先完成%s：指南
 L["Guide complete"] = "指南完成"
 L["Choose where to level next."] = "选择下一个练级地点。"
 L["Choose your path"] = "选择你的路线"
-L["After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there."] = "通关后：带你去交还此地下城任务及后续任务的指南。"
 L["Hand in the quests"] = "交还任务"
 L["Up next"] = "接下来"
 L["Continue"] = "继续"
@@ -2512,6 +2543,8 @@ L["Return to %s"] = "返回%s"
 L["the same, until %d"] = "同上，直到%d"
 -- L["%s · %d of %d"] = ""
 -- L["%s · %d/%d"] = ""
+L["Quests picked up"] = "任务已接取"
+L["After the run: hand them in and take the follow-ups."] = "副本结束后：交还任务并接取后续任务。"
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "乘升降梯前往%s"
@@ -5402,6 +5435,14 @@ L["Class quest chime"] = "职业任务提示音"
 L["The rare alert, the transport banner, the heads-up card and the class quest card: their size, look, motion, sound and time on screen."] = "稀有提醒、交通横幅、提醒卡片和职业任务卡片：它们的大小、外观、动效、声音和显示时长。"
 
 -- UI/Looks/Trackers.lua
+L["Also show it, with its bosses alone, in a dungeon where you hold none of its quests."] = "在没有其任务的地下城中也显示，仅列出首领。"
+L["Dungeon tracker"] = "地下城追踪器"
+L["Inside a dungeon or raid where you hold its quests: what is left for them, the bosses in kill order, and what to loot. It docks into the guide window when that is shown."] = "在你持有其任务的地下城或团队副本中：任务还差什么、按击杀顺序的首领，以及要拾取的物品。指南窗口显示时会停靠在其中。"
+L["Only the objectives still open and the next two bosses."] = "只显示仍未完成的目标和接下来的两个首领。"
+L["Only what's left"] = "只显示剩余的"
+L["The size of the dungeon's name and the headings against Polestar's text size."] = "地下城名称和标题相对于 Polestar 文字大小的大小。"
+L["Without quests too"] = "无任务时也显示"
+L["dungeon tracker"] = "地下城追踪器"
 L["Aelindra"] = "艾琳德拉"
 L["The Defias Brotherhood"] = "迪菲亚兄弟会"
 L["Brogan"] = "布罗根"
@@ -5960,6 +6001,7 @@ L["The hand-in guide could not load. Check that the Polestar_FreeMode addon is i
 -- L["Waiting for your quest log."] = ""
 -- L["The hand-in guide could not load. Check that the Polestar_Codex addon is installed and enabled."] = ""
 -- Handins.lua
+-- Handins.lua
 L["No quests in your log are ready to hand in."] = "任务日志中没有可交还的任务。"
 L["Wait until combat ends to load the quest data."] = "请等战斗结束后再加载任务数据。"
 L["The hand-in guide could not load. Check that the Polestar_FreeMode addon is installed and enabled."] = "交还任务指南无法加载。请检查插件 Polestar_FreeMode 是否已安装并启用。"
@@ -6124,6 +6166,28 @@ L["Turn Free mode off on its Main page or from the guide window's menu: the arro
 -- L["Move up"] = ""
 -- L["Move down"] = ""
 
+-- UI/GuideFrameKindDungeon.lua
+L["Level %d: come back at %d"] = "等级 %d：%d 级再来"
+L["A guide to the key or attunement you still need, ending at the entrance."] = "为你仍需要的钥匙或任务链准入提供的指引，终点是入口。"
+L["Review"] = "查看"
+L["Left out: you skipped them"] = "已略过：你跳过了它们"
+
+-- UI/DungeonTracker.lua
+L["%d / %d bosses"] = "首领 %d / %d"
+L["All %d quests ready to turn in: hand them in after the run"] = "全部 %d 个任务可交还：打完后交还"
+L["Every boss is down"] = "所有首领已击败"
+L["Its quest is ready to turn in: hand it in after the run"] = "它的任务可交还：打完后交还"
+L["Loot %s"] = "拾取 %s"
+L["Next: %s · then %s"] = "下一个：%s · 然后 %s"
+L["Quests here"] = "此处的任务"
+L["for your quest"] = "任务需要"
+L["from %s: it starts a quest"] = "来自 %s：可开始一个任务"
+L["in kill order"] = "按击杀顺序"
+L["loot it"] = "去拾取"
+L["starts a quest"] = "开始任务"
+L["Loot now"] = "立即拾取"
+L["%s · quests"] = "%s · 任务"
+
 -- UI/GuideFrameKindCraft.lua
 L["A water opens at Fishing %d"] = "钓鱼达到%d时开放水域"
 L["%d made"] = "已制作 %d"
@@ -6171,6 +6235,7 @@ L["%s to %s  \194\183  about %d turn-ins"] = "%s 至%s  \194\183  约 %d 次上�
 L["+%d each"] = "每次 +%d"
 L["+%d once"] = "一次 +%d"
 L["+%d reputation"] = "声望 +%d"
+L["A long farm: bought instead"] = "刷取太久：改为购买"
 L["More reputation"] = "更多声望"
 L["Next turn-in: %d more %s"] = "下次上交：还差 %d 个%s"
 L["Open list"] = "打开清单"
@@ -6232,6 +6297,17 @@ L["Herb"] = "草药"
 L["Herb and ore"] = "草药和矿石"
 L["Beast"] = "野兽"
 L["%s spawns on your map"] = "%s刷新点显示在地图上"
+
+-- Layouts/Atlas/Atlas.lua
+-- L["Get ahead, if possible"] = ""
+-- L["Still open from steps you have passed"] = ""
+-- L["1 quest off-guide"] = ""
+-- L["%d quests off-guide"] = ""
+-- L["View"] = ""
+-- L["Training due"] = ""
+-- L["New spells at your class trainer"] = ""
+-- L["Optional objectives during this step"] = ""
+-- L["Class quest"] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "返回%s"
@@ -6636,3 +6712,12 @@ L["%s spawns on your map"] = "%s刷新点显示在地图上"
 -- L["Craft %s until %d"] = "制作%s直到 %d"
 -- L["Get %d %s"] = "获取 %d 个%s"
 -- L["Pick one way:"] = "选一种方式："
+-- L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] = "通关后：在本指南结尾或地下城页面选择“交还任务”。"
+-- L["%d of this guide's %d steps are prerequisite quests (about %s)."] = "本指南有 %d 个步骤是前置任务（共 %d 个步骤，约 %s）。"
+-- L["After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there."] = "通关后：带你去交还此地下城任务及后续任务的指南。"
+-- L["Needs %s"] = "需要 %s"
+-- L["1 of this dungeon's quests is left out because you skipped it"] = "本副本有 1 个任务因你跳过而被排除"
+-- L["%d of this dungeon's quests are left out because you skipped them"] = "本副本有 %d 个任务因你跳过而被排除"
+-- L["instances this hour: %d of %d"] = "本小时副本：%d / %d"
+-- L["Expert"] = "专家"
+-- L["Green"] = "绿色"

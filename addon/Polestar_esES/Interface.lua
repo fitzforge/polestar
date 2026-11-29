@@ -695,6 +695,38 @@
 --   Most of it drops as you level %s
 --   A long farm: most of it drops as you level
 --   or the Auction House
+-- Machine-translated, to be reviewed (dungeon guides and the dungeon tracker, 26 Nov 2026): translated by an AI
+-- model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
+-- keep or fix its line below, and take its key off this list.
+--   Level %d: come back at %d
+--   Needs %s
+--   A guide to the key or attunement you still need, ending at the entrance.
+--   1 of this dungeon's quests is left out because you skipped it
+--   %d of this dungeon's quests are left out because you skipped them
+--   Review
+--   instances this hour: %d of %d
+--   %d / %d bosses
+--   All %d quests ready to turn in: hand them in after the run
+--   Every boss is down
+--   Its quest is ready to turn in: hand it in after the run
+--   Loot %s
+--   Next: %s · then %s
+--   Quests here
+--   for your quest
+--   from %s: it starts a quest
+--   in kill order
+--   loot it
+--   starts a quest
+--   Loot now
+--   %s · quests
+--   Also show it, with its bosses alone, in a dungeon where you hold none of its quests.
+--   Dungeon tracker
+--   Inside a dungeon or raid where you hold its quests: what is left for them, the bosses in kill order, and what to loot. It docks into the guide window when that is shown.
+--   Only the objectives still open and the next two bosses.
+--   Only what's left
+--   The size of the dungeon's name and the headings against Polestar's text size.
+--   Without quests too
+--   dungeon tracker
 
 -- Machine-translated, to be reviewed (node spawn markers and fishing waters, 29 Nov 2026): translated by an AI model
 -- (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
@@ -2212,7 +2244,6 @@ L["Dungeons are turned off (Settings > Discovery > Lookup)."] = "Las mazmorras e
 -- Dungeons/Pickup.lua
 L["Quest giver"] = "NPC de misiones"
 L["In your log already: %s"] = "Ya está en tu registro: %s"
-L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] = "Al terminar la mazmorra: elige Entregar las misiones al final de esta guía o en la página de la mazmorra."
 L["%s: pick up the quests"] = "%s: acepta las misiones"
 L["Pick up the quests from level %d"] = "Aceptar las misiones desde el nivel %d"
 L["Pick up the quests (%d now · %d at level %d)"] = "Aceptar las misiones (%d ahora · %d al nivel %d)"
@@ -2224,7 +2255,8 @@ L["Level %d: you can take %s now. Its giver is marked on your map; pick up the q
 L["Leads to %s."] = "Lleva a %s."
 L["Needed for %s."] = "Hace falta para %s."
 L["%s offers one of these a week: take it if it is this week's."] = "%s ofrece una de estas cada semana: acéptala si es la de esta semana."
-L["%d of this guide's %d steps are prerequisite quests (about %s)."] = "%d de los %d pasos de esta guía son misiones previas (unos %s)."
+L["After the run: Hand in the quests"] = "Tras la mazmorra: Entregar las misiones"
+L["Prerequisite quests first, about %s."] = "Primero misiones previas, unos %s."
 
 -- Dungeons/Handin.lua
 L["Not finished yet: %s"] = "Aún sin terminar: %s"
@@ -2429,7 +2461,6 @@ L["Finish %s first: the guide picks up by itself then."] = "Termina %s primero: 
 L["Guide complete"] = "Guía completada"
 L["Choose where to level next."] = "Elige dónde seguir leveando."
 L["Choose your path"] = "Elige tu camino"
-L["After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there."] = "Al terminar la mazmorra: una guía hasta donde se entregan sus misiones y las continuaciones de allí."
 L["Hand in the quests"] = "Entregar las misiones"
 L["Up next"] = "A continuación"
 L["Continue"] = "Continuar"
@@ -2635,6 +2666,8 @@ L["Return to %s"] = "Volver a %s"
 L["the same, until %d"] = "lo mismo, hasta %d"
 -- L["%s · %d of %d"] = ""
 -- L["%s · %d/%d"] = ""
+L["Quests picked up"] = "Misiones recogidas"
+L["After the run: hand them in and take the follow-ups."] = "Tras la mazmorra: entrégalas y acepta las siguientes."
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "Ascensor a %s"
@@ -5508,6 +5541,14 @@ L["Class quest chime"] = "Aviso sonoro de misión de clase"
 L["The rare alert, the transport banner, the heads-up card and the class quest card: their size, look, motion, sound and time on screen."] = "La alerta de raros, el aviso de transporte, la tarjeta de aviso y la tarjeta de misión de clase: su tamaño, aspecto, movimiento, sonido y tiempo en pantalla."
 
 -- UI/Looks/Trackers.lua
+L["Also show it, with its bosses alone, in a dungeon where you hold none of its quests."] = "Mostrarlo también, solo con sus jefes, en una mazmorra de la que no tienes ninguna misión."
+L["Dungeon tracker"] = "Rastreador de mazmorras"
+L["Inside a dungeon or raid where you hold its quests: what is left for them, the bosses in kill order, and what to loot. It docks into the guide window when that is shown."] = "Dentro de una mazmorra o banda de la que tienes misiones: lo que les falta, los jefes por orden y qué despojar. Se acopla a la ventana de la guía cuando está abierta."
+L["Only the objectives still open and the next two bosses."] = "Solo los objetivos aún abiertos y los dos jefes siguientes."
+L["Only what's left"] = "Solo lo que falta"
+L["The size of the dungeon's name and the headings against Polestar's text size."] = "El tamaño del nombre de la mazmorra y de los encabezados respecto al tamaño de texto de Polestar."
+L["Without quests too"] = "También sin misiones"
+L["dungeon tracker"] = "rastreador de mazmorras"
 L["Aelindra"] = "Aelindra"
 L["The Defias Brotherhood"] = "La hermandad de los Defias"
 L["Brogan"] = "Brogan"
@@ -6063,6 +6104,7 @@ L["The hand-in guide could not load. Check that the Polestar_FreeMode addon is i
 -- L["Waiting for your quest log."] = ""
 -- L["The hand-in guide could not load. Check that the Polestar_Codex addon is installed and enabled."] = ""
 -- Handins.lua
+-- Handins.lua
 L["No quests in your log are ready to hand in."] = "No hay misiones en tu registro listas para entregar."
 L["Wait until combat ends to load the quest data."] = "Espera a que termine el combate para cargar los datos de misiones."
 L["The hand-in guide could not load. Check that the Polestar_FreeMode addon is installed and enabled."] = "La guía de entregas no se pudo cargar. Comprueba que el accesorio Polestar_FreeMode está instalado y activado."
@@ -6217,6 +6259,28 @@ L["Turn Free mode off on its Main page or from the guide window's menu: the arro
 -- L["Move up"] = ""
 -- L["Move down"] = ""
 
+-- UI/GuideFrameKindDungeon.lua
+L["Level %d: come back at %d"] = "Nivel %d: vuelve a nivel %d"
+L["A guide to the key or attunement you still need, ending at the entrance."] = "Una guía para la llave o la sintonización que aún necesitas, que termina en la entrada."
+L["Review"] = "Revisar"
+L["Left out: you skipped them"] = "Omitidas: las saltaste tú"
+
+-- UI/DungeonTracker.lua
+L["%d / %d bosses"] = "%d / %d jefes"
+L["All %d quests ready to turn in: hand them in after the run"] = "Las %d misiones listas para entregar: entrégalas al salir"
+L["Every boss is down"] = "Todos los jefes derrotados"
+L["Its quest is ready to turn in: hand it in after the run"] = "Su misión está lista para entregar: entrégala al salir"
+L["Loot %s"] = "Despoja %s"
+L["Next: %s · then %s"] = "Siguiente: %s · luego %s"
+L["Quests here"] = "Misiones aquí"
+L["for your quest"] = "para tu misión"
+L["from %s: it starts a quest"] = "de %s: inicia una misión"
+L["in kill order"] = "por orden"
+L["loot it"] = "despójalo"
+L["starts a quest"] = "inicia una misión"
+L["Loot now"] = "Despojar ahora"
+L["%s · quests"] = "%s · misiones"
+
 -- UI/GuideFrameKindCraft.lua
 L["A water opens at Fishing %d"] = "Se abre un agua con Pesca %d"
 L["%d made"] = "%d fabricados"
@@ -6264,6 +6328,7 @@ L["%s to %s  \194\183  about %d turn-ins"] = "%s hasta %s  \194\183  unas %d ent
 L["+%d each"] = "+%d cada vez"
 L["+%d once"] = "+%d una vez"
 L["+%d reputation"] = "+%d de reputación"
+L["A long farm: bought instead"] = "Recolección larga: se compra"
 L["More reputation"] = "Más reputación"
 L["Next turn-in: %d more %s"] = "Próxima entrega: %d %s más"
 L["Open list"] = "Abrir lista"
@@ -6325,6 +6390,17 @@ L["Herb"] = "hierbas"
 L["Herb and ore"] = "hierbas y mineral"
 L["Beast"] = "bestias"
 L["%s spawns on your map"] = "Puntos de aparición de %s en tu mapa"
+
+-- Layouts/Atlas/Atlas.lua
+-- L["Get ahead, if possible"] = ""
+-- L["Still open from steps you have passed"] = ""
+-- L["1 quest off-guide"] = ""
+-- L["%d quests off-guide"] = ""
+-- L["View"] = ""
+-- L["Training due"] = ""
+-- L["New spells at your class trainer"] = ""
+-- L["Optional objectives during this step"] = ""
+-- L["Class quest"] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Volver a %s"
@@ -6715,3 +6791,12 @@ L["%s spawns on your map"] = "Puntos de aparición de %s en tu mapa"
 -- L["Craft %s until %d"] = "Fabrica %s hasta %d"
 -- L["Get %d %s"] = "Consigue %d %s"
 -- L["Pick one way:"] = "Elige una forma:"
+-- L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] = "Al terminar la mazmorra: elige Entregar las misiones al final de esta guía o en la página de la mazmorra."
+-- L["%d of this guide's %d steps are prerequisite quests (about %s)."] = "%d de los %d pasos de esta guía son misiones previas (unos %s)."
+-- L["After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there."] = "Al terminar la mazmorra: una guía hasta donde se entregan sus misiones y las continuaciones de allí."
+-- L["Needs %s"] = "Necesita %s"
+-- L["1 of this dungeon's quests is left out because you skipped it"] = "1 misión de esta mazmorra queda fuera porque la omitiste"
+-- L["%d of this dungeon's quests are left out because you skipped them"] = "%d misiones de esta mazmorra quedan fuera porque las omitiste"
+-- L["instances this hour: %d of %d"] = "instancias esta hora: %d de %d"
+-- L["Expert"] = "Experto"
+-- L["Green"] = "Verde"

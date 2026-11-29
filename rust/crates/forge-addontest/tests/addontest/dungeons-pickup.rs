@@ -315,15 +315,16 @@ emit({ take = take, carried = carried, title = def.title, steps = describe(def),
 	assert_eq!(out["steps"], json!(from_undercity()));
 	assert_eq!(out["note"], "In your log already: “The Book of Ur”");
 	assert_eq!(out["entrance"], json!([1421, 44.8, 67.8, "Shadowfang Keep"]), "the dungeon's name: the window reads it as Enter Shadowfang Keep");
-	assert_eq!(out["after"], "After the run: choose Hand in the quests at the end of this guide or on the dungeon's page.");
+	assert_eq!(out["after"], "After the run: Hand in the quests");
 }
 
-// The pick-up guide's last step in the real guide window (the whole addon): the entrance is its own row, "Enter
-// Shadowfang Keep" (not "Go to Enter …", and not folded into the step's heading though its text is the step's
-// title), with "Need a group? Press I for the group finder." under it; the after-the-run line names no slash
-// command. Inside the instance the finder line goes.
+// The pick-up guide's last step in the real guide window (the whole addon): a dungeon guide (kind "dungeon",
+// UI/GuideFrameKindDungeon.lua), so the way in is a goal row of the last step like any other ("Enter Shadowfang
+// Keep", never folded into the step's heading though its text is the step's title), with "Need a group? Press I
+// for the group finder." under it, gone inside the instance; the window has no entrance region, group row or range
+// chip (the Dungeons hub shows both); the after-the-run line names no slash command.
 #[test]
-fn the_last_pick_up_step_shows_the_entrance_row_enter_x_with_the_group_finder_line_under_it() {
+fn the_last_pick_up_step_shows_the_way_in_as_a_goal_row_with_the_group_finder_line_under_it() {
 	let pack = default_pack();
 	let out = run(
 		&pack,
@@ -335,32 +336,39 @@ D.PickUp("{KEY}")
 local E, GF = Polestar.Engine, Polestar.UI.GuideFrame
 E.Goto(E.GetStepCount())
 stub.advance(0.6)
+local function plain(s) return ((s or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
 local function rows()
 	local out = {}
 	for _, r in ipairs(GF.rows) do
 		if r:IsShown() then
-			local function plain(s) return ((s or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
 			out[#out + 1] = { t = r.psGoal.t, text = plain(r.Text:GetText()), sub = r.Sub:IsShown() and plain(r.Sub:GetText()) or false }
 		end
 	end
 	return out
 end
 local view = E.GetStepView(E.GetStepIndex())
+local ready, brief = GF.RegionFrame("ready"), GF.RegionFrame("brief")
 local outside = rows()
 inside = true
 GF.Render()
-emit({ step = E.GetStepIndex(), count = E.GetStepCount(), header = view.goals[2].header or false, outside = outside, inside = rows() })"#),
+emit({ step = E.GetStepIndex(), count = E.GetStepCount(), header = view.goals[2].header or false, outside = outside, inside = rows(),
+	way = GF.RegionShown("entrance"), entrance = GF.RegionFrame("entrance") ~= nil,
+	group = ready ~= nil and rawget(ready, "Group") ~= nil, chip = brief ~= nil and (rawget(brief, "Range") ~= nil or rawget(brief, "Facts") ~= nil), pickups = GF.RegionShown("pickups") })"#),
 		Opts { whole: true, ..Default::default() },
 	)
 	.remove(0);
 	assert_eq!(out["step"], out["count"], "the last step: {out}");
 	assert_eq!(out["header"], false, "the entrance is not folded into the heading: {out}");
-	let enter = out["outside"].as_array().unwrap().iter().find(|r| r["t"] == "goto").unwrap_or_else(|| panic!("no entrance row: {out}"));
-	assert_eq!(enter["text"], "Enter Shadowfang Keep", "{out}");
-	assert_eq!(enter["sub"], "Need a group? Press I for the group finder.", "{out}");
-	assert!(out["outside"].as_array().unwrap().iter().any(|r| r["text"] == "After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."), "{out}");
-	let inside = out["inside"].as_array().unwrap().iter().find(|r| r["t"] == "goto").unwrap_or_else(|| panic!("no entrance row inside: {out}"));
-	assert_eq!(inside["sub"], false, "inside the instance, no finder line: {out}");
+	let goto = |key: &str| out[key].as_array().unwrap().iter().find(|r| r["t"] == "goto").cloned();
+	let way = goto("outside").unwrap_or_else(|| panic!("the way in is a row: {out}"));
+	assert_eq!(way["sub"], "Need a group? Press I for the group finder.", "{out}");
+	assert!(goto("inside").map_or(true, |r| r["sub"] == false), "inside the instance, no finder line: {out}");
+	assert_eq!(out["way"], false, "no entrance region: {out}");
+	assert_eq!(out["entrance"], false, "{out}");
+	assert_eq!(out["group"], false, "no group row: {out}");
+	assert_eq!(out["chip"], false, "no range chip or group facts under the name: {out}");
+	assert_eq!(out["pickups"], false, "no pick-ups region: {out}");
+	assert!(out["outside"].as_array().unwrap().iter().any(|r| r["text"] == "After the run: Hand in the quests"), "{out}");
 }
 
 #[test]
@@ -765,7 +773,8 @@ fn blueleaf_pack() -> CodexPack {
 // Owner's Manual and a Snufflenose Command Stick, each taken from an object at Mebok Mizzyrix's feet in Ratchet
 // (65 people's recordings tick those lines there), and the guide only said to take the quest, so players went into
 // the dungeon without them. An item objective of a page quest whose item comes from an object at the giver (within
-// a few yards) is collected in the giver's step, right after the accept; one found inside the dungeon is not.
+// a few yards) is collected in the giver's step, right after the accept; one found inside the dungeon is not. One
+// from an object farther off out in the world is work before the way in (#4379): a step of its own after the accept.
 #[test]
 fn the_items_a_page_quest_needs_from_objects_at_its_giver_are_collected_with_the_accept_2439_blueleaf_tubers() {
 	let own = blueleaf_pack();
@@ -786,7 +795,7 @@ emit(out)"#),
 		Opts::default(),
 	)
 	.remove(0);
-	assert_eq!(out, json!(["accept:90730@60 collect:8100@60.2"]), "the crate at the giver's feet with the accept; neither the tubers inside nor the far crate");
+	assert_eq!(out, json!(["accept:90730@60 collect:8100@60.2", "collect:8101@70"]), "the crate at the giver's feet with the accept, not the tubers inside; the far crate a step of its own");
 }
 
 // #4042 (Iriael, Razorfen Kraul's pick-up guide): with Blueleaf Tubers taken long before, the guide only named it as
@@ -804,7 +813,8 @@ local function guide()
 	for _, s in ipairs(def and def.steps or {}) do
 		local verbs = {}
 		for _, g in ipairs(s.goals) do
-			if g.quest == 90730 then verbs[#verbs + 1] = g.t .. ":" .. (g.item or g.quest) end
+			-- The far crate out in the world is work of its own (#4379, pinned above), not this stop's.
+			if g.quest == 90730 and g.item ~= 8101 then verbs[#verbs + 1] = g.t .. ":" .. (g.item or g.quest) end
 		end
 		if #verbs > 0 then out[#out + 1] = s.title .. " " .. table.concat(verbs, " ") end
 	end
@@ -815,7 +825,7 @@ stub.world.addItem(8100, 1)
 emit(guide())"#);
 	let alone = run(&own, &script, Opts { done: vec![1098, 1740, 1014, 1016], log: vec![1013, 90730], ..Default::default() });
 	assert_eq!(alone[0], json!({ "why": false, "steps": "Mebok collect:8100", "fetch": 1 }), "every quest in the log: a guide to the crate");
-	assert_eq!(alone[1], json!({ "why": "nothing", "steps": "", "fetch": 0 }), "the crate in the bags: nothing left");
+	assert_eq!(alone[1], json!({ "why": false, "steps": "", "fetch": 0 }), "the crate in the bags: its stop goes (the far crate's own step stays)");
 	let with_takes = run(&own, &script, Opts { log: vec![1013, 90730], ..Default::default() });
 	assert_eq!(with_takes[0]["steps"], json!("Mebok collect:8100"), "among the quests to take: the stop, no accept");
 	assert_eq!(with_takes[1]["steps"], json!(""), "the crate in the bags: no stop");
@@ -2843,12 +2853,12 @@ emit({ steps = describe(def), notes = notes, accepts = accepts, groups = groups,
 		json!([false, false, false, false, false, "In your log already: “The Book of Ur”"]),
 		"the steps' own notes (their folded tips) keep only what they had; the entrance its own (#1591)"
 	);
-	// The count reads as the guide's makeup, never as progress: "Prerequisite quests: 7 of 10 steps" was read as
-	// "you are at step 7" (#2709).
+	// One short why, no counts: "Prerequisite quests: 7 of 10 steps" was read as "you are at step 7" (#2709), and a
+	// count inline in a line is never shown (DesignCrit045 D6).
 	let head = |v: &Value| {
 		let s = v.as_str().unwrap_or_default().to_string();
-		let rest = s.strip_prefix("3 of this guide's 6 steps are prerequisite quests (about ").unwrap_or_else(|| panic!("the count first: {s}"));
-		let (time, tail) = rest.split_once("). ").unwrap_or_else(|| panic!("then the time: {s}"));
+		let rest = s.strip_prefix("Prerequisite quests first, about ").unwrap_or_else(|| panic!("what the way starts with: {s}"));
+		let (time, tail) = rest.split_once(". ").unwrap_or_else(|| panic!("then the time: {s}"));
 		assert!(time.ends_with(" min") && time.split(' ').next().unwrap().parse::<u32>().is_ok_and(|m| m >= 5 && m % 5 == 0), "about whole 5 minutes: {s}");
 		tail.to_string()
 	};
@@ -3773,8 +3783,8 @@ stub.world.addItem(8200, 1)
 emit(lines())"#);
 	let out = run(&own, &script, Opts::default());
 	assert_eq!(out[0]["via"], "drop:8201@9080", "the page's step: the via item's drop");
-	assert_eq!(out[0]["lines"], json!(["Summoning Mallet: Use the Plain Mallet at the altar.", "After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."]));
-	assert_eq!(out[1], json!(["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."]), "carried: no line");
+	assert_eq!(out[0]["lines"], json!(["Summoning Mallet: Use the Plain Mallet at the altar.", "After the run: Hand in the quests"]));
+	assert_eq!(out[1], json!(["After the run: Hand in the quests"]), "carried: no line");
 }
 
 // #558 (Blackrock Depths' pick-up guide): Franclorn Forgewright gives Dark Iron Legacy and takes it back, and only a

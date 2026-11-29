@@ -94,3 +94,17 @@ test('`kind` beats the category; a part turned off in the settings stays off in 
 	assert.equal(run(PROFESSION(', kind = "nonsense"')).kind, 'profession', 'a kind Polestar does not know: the category');
 	assert.equal(run(LEVELING, 'Polestar.Set("guideWindow.xpLine", false)').xp, false);
 });
+
+const DUNGEON = (extra = '') => `{ id = "test/kind", pack = "test", title = "Blackfathom Deeps", minLevel = 20, maxLevel = 30, category = "Dungeons"${extra},
+	steps = { { goals = { { t = "accept", quest = 7, title = "Kobold Camp Cleanup", npc = 197, npcName = "Marshal McBride" } } } } }`;
+
+test('a dungeon guide has no hand-in row either, whatever the log holds; its menu still counts the finished quests', () => {
+	const guides = [['the Dungeons category', DUNGEON()], ['kind dungeon', DUNGEON(', kind = "dungeon"')],
+		['kind beats a leveling category', LEVELING.replace('maxLevel = 20,', 'maxLevel = 20, kind = "dungeon",')]];
+	for (const [name, guide] of guides) {
+		const out = run(guide);
+		assert.equal(out.kind, 'dungeon', name);
+		assert.deepEqual(shownLines(out).filter((t) => /ready to hand in/i.test(t)), [], `${name}: ${shownLines(out).join(' | ')}`);
+		assert.ok(out.menu.includes('Hand in finished quests (2)'), `${name}: ${out.menu.join(' | ')}`);
+	}
+});
