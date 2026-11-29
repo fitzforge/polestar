@@ -25,6 +25,7 @@ Before the first `step`. `guide`, `title`, `levels` and `zone` are required.
 | `class <Class>, ...` | Only for these classes | `class Warrior, Paladin` |
 | `category <Category>` | The guide menu category: `Leveling` (default), `Class`, `Professions`, `Reputation`, `Legacy`, `Exploration`, `Collectibles`, `Miscellaneous` or `Dungeons` | `category Professions` |
 | `kind <kind>` | What the guide window shows for the guide, when the category's is not the one you want: `leveling`, `profession`, `reputation`, `dungeon`, `class`, `collectible`, `exploration` or `misc` | `kind reputation` |
+| `skills <Profession>, ...` | The professions a profession guide levels, for the guide window's skill bars: a paired guide names both, gathering first (two-word names in quotes) | `skills Skinning, Leatherworking` |
 | `folder <text>` | The guide menu folder to list it under | `folder Mounts · Level 40` |
 | `keywords <word>, ...` | Extra words the guide menu search finds it by | `keywords wolf, meat` |
 | `collects <item>, ...` | Items the guide obtains; Lookup opens this guide for them | `collects 750` |
@@ -51,7 +52,7 @@ Before the first `step`. `guide`, `title`, `levels` and `zone` are required.
 | `skipto <label> when <predicate>` | Inside a step: if the predicate holds when the route gets there, this step and the ones up to the labelled step are skipped, for good (GUIDE_FORMAT, "Jumps"; needs Polestar 0.3.0) | `skipto camp when turnedin 783` |
 | `label <name>` | Inside a step: names it for an `along until` or `skipto` before it, or a `when done` | `label camp` |
 | `loop` | Search the step's `goto` points in order for kill, collect, interact, skill and `use <item> quest Q.O` goals without `@x,y`. With none of those, search for the NPC of its accept, turnin and talk goals. | `loop` |
-| `area <zone> "<name>" [near] lvl <n> count <n> lap <s> gain <n> … [nodes "<kind>,…"] at <x,y> <x,y> <x,y> …` | One gathering area (one line each) for a Mining, Herbalism, Skinning or Fishing step's one `skill` or `collect` goal: `<name>` the subzone it lies in (`near`: open ground named after the nearest one), `lvl` the least safe character level, `count` the nodes up at once, `lap` the seconds a sweep takes, `gain` skill points (or `yield` items) a sweep, `skill` the rank it asks (a water), `nodes` the node kinds gathered there (their spawn markers), `beasts` the creatures skinned there, `at` its outline (three corners or more). The window lists the areas for the player's level, best first, and the arrow leads into the one picked and rests in its subzone (GUIDE_FORMAT, "Spawn areas"; Polestar 0.4.4) | `area Elwynn Forest "Fargodeep Mine" lvl 6 count 4 lap 300 gain 1.0 items 2770 nodes "Copper Vein" at 38.0,79.0 41.0,79.0 40.0,83.0` |
+| `area <zone> "<name>" [near] lvl <n> count <n> lap <s> gain <n> … [nodes "<kind>,…"] [stands <x,y> …] at <x,y> <x,y> <x,y> …` | One gathering area (one line each) for a Mining, Herbalism, Skinning or Fishing step's one `skill` or `collect` goal: `<name>` the subzone it lies in (`near`: open ground named after the nearest one), `lvl` the least safe character level, `count` the nodes up at once, `lap` the seconds a sweep takes, `gain` skill points (or `yield` items) a sweep, `skill` the rank it asks (a water), `nodes` the node kinds gathered there (their spawn markers), `beasts` the creatures skinned there, `stands` a water's fishing stands (land at its edge within cast range: where the arrow leads, here within 20 yd of one), `at` its outline (three corners or more). The window lists the areas for the player's level, best first, and the arrow leads into the one picked and rests in its subzone (GUIDE_FORMAT, "Spawn areas"; Polestar 0.4.4) | `area Elwynn Forest "Fargodeep Mine" lvl 6 count 4 lap 300 gain 1.0 items 2770 nodes "Copper Vein" at 38.0,79.0 41.0,79.0 40.0,83.0` |
 | `note <text>` | A line of information; never holds the player up | `note The camp is busy at night.` |
 | `level <N>` | Reach level N, grinding if need be | `level 2` |
 | `level <N>.<fraction>` / `level <N>+<XP>` | Reach a point inside level N: 12.5 is halfway through 12, 12+2500 is 2500 XP into it (to whole percent; needs Polestar 0.2.6) | `level 12.5` |
@@ -106,10 +107,11 @@ Before the first `step`. `guide`, `title`, `levels` and `zone` are required.
 | `quest <quest>.<objective>` | Counts the goal by that quest objective, numbered as the quest log lists them (`quest <quest>` alone lets the data find it) | `interact 1617 quest 9400.1` |
 | `collect <item> ["Name"]` | Gather or loot items; without `quest`, counted in the bags | `collect 750 x8` |
 | `nearest` | On `collect`: the closest place mobs drop the item, by level and faction | `collect 4306 x10 nearest` |
-| `anywhere` | On `collect`: counted in the bags, with no place; the arrow never leads to it (0.3.7) | `collect 2589 x41 anywhere` |
+| `anywhere` | On `collect`: counted in the bags, with no place; the arrow never leads to it (0.3.7). On `use`: used where the player stands (a crate to fill, a lure) | `collect 2589 x41 anywhere` |
 | `gather` | On `collect`: the item's gather way in a profession guide, which an `auction` goal for the item buys instead when the player buys materials; `gather <Profession> <rank>` and `gather levels <min>-<max>` say what it takes (needs Polestar 0.4.0) | `collect 4306 x10 nearest gather levels 25-45` |
 | `interact <object>` | Click a game object | `interact 2843` |
 | `use <item>` | Use an item | `use 1210 @47.6,35.1` |
+| `lure` | On `use … optional`: a fishing lure, shown only at the step's waters while the pole wears none | `use 6530 optional lure` |
 
 ## People, items and errands
 

@@ -65,7 +65,7 @@
 				"Horde": [1386, 259585]
 			},
 			"route": [
-				{ "from": 225, "to": 235, "recipe": 7259, "count": 26, "mats": { "3357": 26, "3820": 26, "3372": 26 }, "note": "Green for the last 5 points: short of 235? A few more do it." },
+				{ "from": 225, "to": 235, "recipe": 7259, "count": 26, "mats": { "3357": 26, "3820": 26, "3372": 26 }, "note": "Green for the last 5 points: a few extra may be needed." },
 				{ "from": 235, "to": 250, "recipe": 11465, "count": 15, "mats": { "8839": 15, "3358": 15, "8925": 15 } },
 				{ "from": 250, "to": 260, "recipe": 17551, "count": 47, "mats": { "13422": 47, "3372": 47 }, "keep": "them all for the elixirs at 265", "note": "Each craft makes 2 oils." },
 				{ "from": 260, "to": 265, "recipe": 11465, "count": 10, "mats": { "8839": 10, "3358": 10, "8925": 10 } },
@@ -75,7 +75,7 @@
 	],
 	"recipes": {
 		"6057": { "Alliance": [5594, 2848, 8157], "Horde": [5594, 2848, 8158], "note": "It binds when picked up." },
-		"13478": { "Alliance": [5178], "Horde": [3348], "note": "Its name says Superior Defense; it teaches the Elixir of Greater Defense." }
+		"13478": { "Alliance": [5178], "Horde": [3348], "note": "Despite its name, it teaches Greater Defense." }
 	},
 	"materials": {
 		"765": ["gather", "auction"],

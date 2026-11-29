@@ -55,7 +55,7 @@
 			},
 			"route": [
 				{ "from": 150, "to": 165, "recipe": 7151, "count": 15, "mats": { "4234": 120, "4236": 15, "2321": 30 } },
-				{ "from": 165, "to": 175, "recipe": 7156, "count": 10, "mats": { "4234": 40, "4236": 10, "4291": 10 }, "note": "Orange to 185: more hides? These carry on in place of the harness." },
+				{ "from": 165, "to": 175, "recipe": 7156, "count": 10, "mats": { "4234": 40, "4236": 10, "4291": 10 }, "note": "Orange to 185: they can stand in for the harness." },
 				{ "from": 175, "to": 185, "recipe": 6661, "count": 10, "mats": { "4234": 140, "2321": 20, "7071": 10 } },
 				{ "from": 185, "to": 205, "recipe": 10507, "count": 22, "mats": { "4304": 110, "4291": 44 } }
 			]
@@ -72,7 +72,7 @@
 			"route": [
 				{ "from": 205, "to": 235, "recipe": 10548, "count": 36, "mats": { "4304": 504, "4291": 144 }, "note": "No points past 225 until Artisan is trained." },
 				{ "from": 235, "to": 265, "recipe": 19049, "count": 36, "mats": { "8170": 288, "2325": 36, "14341": 36 } },
-				{ "from": 265, "to": 300, "recipe": 19082, "count": 49, "mats": { "8170": 686, "14047": 490, "14341": 49 }, "note": "Yellow from 285, green from 295: short of 300? A few more do it." }
+				{ "from": 265, "to": 300, "recipe": 19082, "count": 49, "mats": { "8170": 686, "14047": 490, "14341": 49 }, "note": "Yellow from 285, green from 295." }
 			]
 		}
 	],

@@ -88,7 +88,7 @@ step Buy 40 Coarse Thread
   buy 2320 x40 nearest
 
 step Skin beasts of level 1-4 until Skinning 50
-  tip This loop gives part of what Light Leather needs; the next one the rest.
+  tip Part of what the next crafts need; the rest after.
   loop Zephras Isle lvl 5 lap 2171 gain 105.3 live r 80 at 41.0,27.0 43.3,26.8 45.3,28.7 45.9,26.5 47.6,25.2 46.1,23.0 45.3,20.4 44.0,22.2 36.6,24.3 35.4,25.5 38.3,27.6 39.2,30.1
   loop Durotar lvl 4 lap 1971 gain 94.1 only Horde r 80 at 44.4,64.1 46.3,66.9 45.4,69.7 43.9,72.1 41.5,71.4 40.8,67.0 40.9,62.9 41.7,60.8 42.4,57.6 43.8,60.2 46.4,61.1 47.2,64.1
   loop Dun Morogh lvl 4 lap 1786 gain 83.6 only Alliance r 80 at 29.0,74.5 30.9,74.3 31.7,70.2 27.9,71.8 25.9,69.8 23.5,68.8 21.5,70.9 20.1,74.4 21.5,78.0 23.9,78.5 26.9,76.0 28.9,77.7
@@ -99,7 +99,7 @@ step Skin beasts of level 1-4 until Skinning 50
   skill Skinning 50
 
 step Skin beasts of level 1-15 until Skinning 75
-  tip This loop gives part of what Light Leather needs; the next one the rest.
+  tip Part of what the next crafts need; the rest after.
   loop Zephras Isle lvl 8 lap 6729 gain 75.6 only Horde live r 80 at 40.5,52.7 40.0,48.4 37.9,52.0 37.6,56.5 40.1,59.2 43.3,57.5 44.8,51.7 43.7,48.6 42.3,49.7 42.3,53.4 40.4,56.3 38.9,54.8
   loop Zephras Isle lvl 8 lap 6271 gain 70.2 only Alliance live r 80 at 40.5,52.7 40.0,50.4 37.9,52.0 36.4,53.8 37.6,56.5 38.9,54.8 40.4,56.3 40.1,59.2 43.3,57.5 44.9,52.4 42.9,50.6 42.0,54.4
   loop The Barrens lvl 14 lap 843 gain 20.7 only Horde r 80 at 46.5,26.8 45.1,26.6 44.3,25.4 46.8,24.8 48.1,26.0 47.8,27.6 48.2,28.6 47.5,29.8 46.1,30.3 46.7,28.6
@@ -146,7 +146,7 @@ step Craft 10 Cured Light Hides · keep them for the pants at 70
 section Leatherworking 40-60
 
 step Skin beasts for 25 Light Leather
-  tip For 20 Embossed Leather Gloves. 35 more come from your own crafts.
+  tip For 20 Embossed Leather Gloves.
   collect 2318 x25 gather Skinning 50
   loop Loch Modan lvl 17 lap 914 yield 41.1 only Alliance r 80 at 66.9,40.3 64.9,34.5 64.4,29.5 62.3,33.9 61.3,40.2 61.9,45.4 62.4,51.5 65.3,47.6 72.9,44.7 71.8,37.6
   loop Darkshore lvl 17 lap 1214 yield 46.8 only Alliance r 80 at 39.4,68.3 38.3,69.1 38.2,72.8 38.4,74.7 40.5,70.5 43.4,70.8 43.6,68.3 44.5,66.4 43.1,64.9 41.9,66.3 38.7,60.7 39.0,65.2
@@ -162,13 +162,12 @@ step Learn Embossed Leather Gloves
   learn 3756 npc 1466,1632,3605,3967,4212,5127,5564,11081,11083,11096,11097,251993,252376,223,1385,3007,3008,3069,3365,3549,3703,4588,5811,11084,11098
 
 step Craft 20 Embossed Leather Gloves until 60
-  tip About 20 crafts.
   craft 3756 until 60
 
 section Leatherworking 60-80
 
 step Buy 84 Coarse Thread
-  tip For 10 Embossed Leather Gloves, 10 Embossed Leather Pants and 22 Fine Leather Belts.
+  tip For the crafts to 150.
   buy 2320 x84 nearest
 
 step Buy 95 Salt
@@ -176,7 +175,7 @@ step Buy 95 Salt
   buy 4289 x95 nearest
 
 step Buy 72 Fine Thread
-  tip For 20 Dark Leather Belts and 8 Hillman's Leather Gloves.
+  tip For the crafts to 150.
   buy 2321 x72 nearest
 
 step Buy 20 Gray Dye
@@ -184,7 +183,7 @@ step Buy 20 Gray Dye
   buy 4340 x20 nearest
 
 step Skin beasts of level 5-17 until Skinning 100
-  tip This loop gives part of what Embossed Leather Gloves needs; the next one the rest.
+  tip Part of what the next crafts need; the rest after.
   loop Loch Modan lvl 17 lap 914 gain 27.2 only Alliance r 80 at 66.9,40.3 64.9,34.5 64.4,29.5 62.3,33.9 61.3,40.2 61.9,45.4 62.4,51.5 65.3,47.6 72.9,44.7 71.8,37.6
   loop The Barrens lvl 18 lap 886 gain 28.4 only Horde r 80 at 44.8,14.2 43.5,14.5 44.1,16.2 45.5,16.9 47.0,14.4 46.8,12.8 45.5,15.3
   loop Darkshore lvl 17 lap 1214 gain 19.9 only Alliance r 80 at 39.4,68.3 38.3,69.1 38.2,72.8 38.4,74.7 40.5,70.5 43.4,70.8 43.6,68.3 44.5,66.4 43.1,64.9 41.9,66.3 38.7,60.7 39.0,65.2
@@ -194,7 +193,7 @@ step Skin beasts of level 5-17 until Skinning 100
   skill Skinning 100
 
 step Skin beasts for 90 Light Leather
-  tip For 10 Embossed Leather Gloves and 10 Embossed Leather Pants. Skinning 100 to 123 on the way.
+  tip For the crafts to 80. Skinning 100 to 123 on the way.
   collect 2318 x90 gather Skinning 100
   loop Ashenvale lvl 21 lap 614 yield 22.7 only Alliance r 80 at 25.5,53.2 27.6,54.2 30.1,55.8 31.4,50.8 30.1,48.0 24.5,49.1 22.4,47.1 20.1,49.0 19.3,54.1 19.2,57.4 23.2,56.0
   loop Ashenvale lvl 23 lap 686 yield 24.6 only Horde r 80 at 39.9,65.4 41.2,66.8 41.5,70.3 38.7,70.4 36.6,69.2 37.9,61.7 39.5,62.2 42.3,61.5 42.1,64.5
@@ -204,28 +203,27 @@ step Skin beasts for 90 Light Leather
   auction 2318 x90
 
 step Train Journeyman Leatherworking
-  tip Needs level 10.
+  level 10
   train Leatherworking Journeyman
 
 step Learn Embossed Leather Pants
-  tip For 70-80: taught here now, so no second trip.
+  tip For 70-80: taught now, saving a trip.
   learn 3759 npc 5564,5127,11081,3365,4588,11084
 
 step Learn Fine Leather Belt
-  tip For 95-105: taught here now, so no second trip.
+  tip For 95-105: taught now, saving a trip.
   learn 3763 npc 5564,5127,11081,3365,4588,11084
 
 step Learn Embossed Leather Gloves
   when !knows 3756
-  tip Taught at 40, before the part of the guide you started from.
+  tip Taught at 40, earlier in the guide.
   learn 3756 npc 5564,5127,11081,3365,4588,11084
 
 step Craft 10 Embossed Leather Gloves until 70
-  tip About 10 crafts.
   craft 3756 until 70
 
 step Craft 10 Embossed Leather Pants until 80
-  tip About 10 crafts. No points past 75 until Journeyman is trained.
+  tip No points past 75 until Journeyman is trained.
   craft 3759 until 80
 
 section Leatherworking 80-95
@@ -244,7 +242,7 @@ step Craft 20 Cured Medium Hides · keep them for the belts at 105
 section Leatherworking 95-105
 
 step Skin beasts of level 11-20 until Skinning 125
-  tip This loop gives part of what Fine Leather Belt needs; the next one the rest.
+  tip Part of what the next crafts need; the rest after.
   loop Ashenvale lvl 21 lap 614 gain 18.5 only Alliance r 80 at 25.5,53.2 27.6,54.2 30.1,55.8 31.4,50.8 30.1,48.0 24.5,49.1 22.4,47.1 20.1,49.0 19.3,54.1 19.2,57.4 23.2,56.0
   loop Ashenvale lvl 23 lap 686 gain 27.0 only Horde r 80 at 39.9,65.4 41.2,66.8 41.5,70.3 38.7,70.4 36.6,69.2 37.9,61.7 39.5,62.2 42.3,61.5 42.1,64.5
   loop Duskwood lvl 20 lap 471 gain 10.1 only Alliance r 80 at 33.3,24.1 36.8,20.6 28.7,26.0
@@ -253,7 +251,7 @@ step Skin beasts of level 11-20 until Skinning 125
   skill Skinning 125
 
 step Skin beasts of level 21-25 until Skinning 150
-  tip This loop gives part of what Fine Leather Belt needs; the next one the rest.
+  tip Part of what the next crafts need; the rest after.
   loop Hillsbrad Foothills lvl 24 lap 886 gain 32.8 only Alliance r 80 at 53.3,39.0 50.3,33.5 47.8,36.4 49.4,43.8 52.9,48.9 54.0,44.8 57.3,41.0
   loop Ashenvale lvl 26 lap 614 gain 22.0 only Horde r 80 at 62.1,63.1 62.7,67.6 66.3,62.8 68.5,61.5 65.2,60.0 64.3,56.9
   loop Ashenvale lvl 26 lap 586 gain 19.7 only Alliance r 80 at 62.1,63.1 62.7,67.6 65.6,63.1 65.2,60.0 64.3,56.9 63.9,53.7 58.0,57.7
@@ -273,7 +271,7 @@ step Skin beasts for 132 Light Leather
 
 step Learn Fine Leather Belt
   when !knows 3763
-  tip Taught at 60, before the part of the guide you started from.
+  tip Taught at 60, earlier in the guide.
   learn 3763 npc 5564,5127,11081,3365,4588,11084
 
 step Train Expert Skinning
@@ -290,7 +288,6 @@ step Learn Dark Leather Belt
   learn 3766 npc 5564,5127,11081,3365,4588,11084
 
 step Craft 20 Dark Leather Belts until 125
-  tip About 20 crafts.
   craft 3766 until 125
 
 section Leatherworking 125-130
@@ -314,11 +311,11 @@ step Learn Heavy Leather
   learn 20649 npc 5564,5127,11081,3365,4588,11084
 
 step Learn Cured Heavy Hide
-  tip For 130-143: taught here now, so no second trip.
+  tip For 130-143: taught now, saving a trip.
   learn 3818 npc 5564,5127,11081,3365,4588,11084
 
 step Learn Hillman's Leather Gloves
-  tip For 143-150: taught here now, so no second trip.
+  tip For 143-150: taught now, saving a trip.
   learn 3764 npc 5564,5127,11081,3365,4588,11084
 
 step Craft 8 Heavy Leather · keep it for the shoulders at 150
@@ -333,7 +330,7 @@ step Get 25 Heavy Hides
 
 step Learn Cured Heavy Hide
   when !knows 3818
-  tip Taught at 125, before the part of the guide you started from.
+  tip Taught at 125, earlier in the guide.
   learn 3818 npc 5564,5127,11081,3365,4588,11084
 
 step Craft 25 Cured Heavy Hides · keep them for the shoulders and gloves
@@ -343,7 +340,7 @@ step Craft 25 Cured Heavy Hides · keep them for the shoulders and gloves
 section Leatherworking 143-150
 
 step Skin beasts of level 27-30 until Skinning 175
-  tip This loop gives part of what Hillman's Leather Gloves needs; the next one the rest.
+  tip Part of what the next crafts need; the rest after.
   loop Wetlands lvl 30 lap 943 gain 36.4 only Alliance r 80 at 69.2,31.6 69.3,28.2 65.1,28.7 66.5,30.7 68.3,36.5 71.0,38.9
   loop Stranglethorn Vale lvl 32 lap 1071 gain 52.0 only Alliance r 80 at 41.2,13.0 43.0,13.0 42.2,10.2 41.2,8.1 39.4,7.5 35.9,7.7 31.5,8.7 33.8,10.1 34.5,13.0 37.0,11.0 39.3,11.4 38.8,14.3
   loop Stranglethorn Vale lvl 32 lap 1043 gain 50.1 only Horde r 80 at 41.2,13.0 43.0,13.0 42.2,10.2 40.2,8.1 37.3,8.3 35.9,7.7 31.5,8.7 33.8,10.1 34.5,13.0 37.0,11.0 39.3,11.4 38.8,14.3
@@ -353,7 +350,7 @@ step Skin beasts of level 27-30 until Skinning 175
   skill Skinning 175
 
 step Skin beasts of level 25-35 until Skinning 200
-  tip This loop gives part of what Hillman's Leather Gloves needs; the next one the rest.
+  tip Part of what the next crafts need; the rest after.
   loop Alterac Mountains lvl 36 lap 1843 gain 78.0 only Alliance r 80 at 40.1,90.9 40.5,95.9 36.1,85.1 30.1,87.4 32.3,82.5 30.0,73.6 30.5,62.2 32.9,67.1 35.5,70.5 39.7,70.4 41.7,64.9 44.1,78.4
   loop Stranglethorn Vale lvl 34 lap 1614 gain 64.8 r 80 at 30.0,10.0 29.9,7.8 32.0,9.2 33.8,10.1 36.0,7.6 34.8,13.6 30.4,12.5 30.2,15.1 28.4,16.6 26.8,17.0 28.4,14.6 28.3,10.5
   loop Desolace lvl 35 lap 786 gain 29.4 r 80 at 70.3,59.5 72.3,55.2 74.0,58.9 72.0,63.7 69.3,65.6 66.9,69.5 65.8,61.0 64.1,57.7 66.1,56.5 65.6,52.8 68.5,54.2 68.1,57.2
@@ -373,7 +370,7 @@ step Skin beasts for 112 Medium Leather
 
 step Learn Hillman's Leather Gloves
   when !knows 3764
-  tip Taught at 125, before the part of the guide you started from.
+  tip Taught at 125, earlier in the guide.
   learn 3764 npc 5564,5127,11081,3365,4588,11084
 
 step Train Artisan Skinning
@@ -381,7 +378,6 @@ step Train Artisan Skinning
   train Skinning Artisan
 
 step Craft 8 Hillman's Leather Gloves until 150
-  tip About 8 crafts.
   craft 3764 until 150
 
 section Leatherworking 150-175
@@ -395,7 +391,7 @@ step Buy 54 Silken Thread
   buy 4291 x54 nearest
 
 step Skin beasts of level 38-40 until Skinning 225
-  tip This loop gives part of what Barbaric Shoulders needs; the next one the rest.
+  tip Part of what the next crafts need; the rest after.
   loop Swamp of Sorrows lvl 42 lap 3514 gain 206.4 only Alliance r 80 at 70.7,10.0 72.1,17.5 76.9,11.5 82.2,16.5 84.6,22.3 86.7,28.5 89.1,37.0 74.6,25.5 69.0,24.4 61.4,32.4 68.2,13.7 66.3,9.6
   loop Dustwallow Marsh lvl 41 lap 1000 gain 44.0 r 80 at 32.6,65.1 34.0,71.5 34.2,69.0 35.6,66.4 35.3,61.0 36.4,58.7 39.4,58.7 38.9,53.4 37.3,51.5 34.4,49.5 35.0,55.4 34.8,58.4
   loop Swamp of Sorrows lvl 42 lap 2757 gain 157.9 only Horde r 80 at 70.7,10.0 66.3,9.6 68.2,13.7 69.0,24.4 69.4,33.0 72.1,17.5 75.8,20.8 74.6,25.5 78.0,27.4 84.6,22.3 82.2,16.5 76.9,11.5
@@ -403,7 +399,7 @@ step Skin beasts of level 38-40 until Skinning 225
   skill Skinning 225
 
 step Skin beasts of level 41-45 until Skinning 250
-  tip This loop gives part of what Barbaric Shoulders needs; the next one the rest.
+  tip Part of what the next crafts need; the rest after.
   loop The Hinterlands lvl 46 lap 871 gain 36.2 only Horde r 80 at 39.8,46.0 38.4,49.5 40.0,52.4 40.3,56.4 37.7,54.7 36.1,59.5 38.1,61.3 44.4,59.7 43.4,55.8 45.9,54.2 42.3,45.0 38.6,43.3
   loop The Hinterlands lvl 46 lap 957 gain 39.3 only Alliance r 80 at 35.9,51.0 38.6,51.9 41.0,52.3 40.3,56.4 37.3,57.3 34.0,54.6 30.9,54.1 35.9,45.3 38.6,43.3 39.8,46.0
   loop Tanaris lvl 45 lap 900 gain 33.2 r 80 at 45.4,39.2 47.9,39.0 46.9,36.7 45.7,35.1 44.5,36.2 43.4,37.4 42.7,41.3 43.4,43.1 45.2,42.2 46.9,42.1
@@ -412,7 +408,7 @@ step Skin beasts of level 41-45 until Skinning 250
   skill Skinning 250
 
 step Skin beasts for 152 Heavy Leather
-  tip For 15 Barbaric Shoulders and 10 Guardian Gloves. 8 more come from your own crafts.
+  tip For 15 Barbaric Shoulders and 10 Guardian Gloves.
   collect 4234 x152 gather Skinning 200
   loop Swamp of Sorrows lvl 42 lap 3514 yield 151.3 only Alliance r 80 at 70.7,10.0 72.1,17.5 76.9,11.5 82.2,16.5 84.6,22.3 86.7,28.5 89.1,37.0 74.6,25.5 69.0,24.4 61.4,32.4 68.2,13.7 66.3,9.6
   loop Dustwallow Marsh lvl 41 lap 1000 yield 35.1 r 80 at 32.6,65.1 34.0,71.5 34.2,69.0 35.6,66.4 35.3,61.0 36.4,58.7 39.4,58.7 38.9,53.4 37.3,51.5 34.4,49.5 35.0,55.4 34.8,58.4
@@ -421,7 +417,7 @@ step Skin beasts for 152 Heavy Leather
   auction 4234 x152
 
 step Train Expert Leatherworking
-  tip Needs level 20.
+  level 20
   train Leatherworking Expert npc 4212 only Alliance
   train Leatherworking Expert npc 3007 only Horde
 
@@ -429,18 +425,17 @@ step Learn Barbaric Shoulders
   learn 7151 npc 4212,3007
 
 step Craft 15 Barbaric Shoulders until 165
-  tip About 15 crafts.
   craft 7151 until 165
 
 step Learn Guardian Gloves
   learn 7156 npc 4212,3007
 
 step Learn Barbaric Harness
-  tip For 175-185: taught here now, so no second trip.
+  tip For 175-185: taught now, saving a trip.
   learn 6661 npc 4212,3007
 
 step Craft 10 Guardian Gloves until 175
-  tip About 10 crafts. Orange to 185: more hides? These carry on in place of the harness.
+  tip Orange to 185: they can stand in for the harness.
   craft 7156 until 175
 
 section Leatherworking 175-185
@@ -460,11 +455,10 @@ step Get 10 Iron Buckles
 
 step Learn Barbaric Harness
   when !knows 6661
-  tip Taught at 165, before the part of the guide you started from.
+  tip Taught at 165, earlier in the guide.
   learn 6661 npc 4212,3007
 
 step Craft 10 Barbaric Harness until 185
-  tip About 10 crafts.
   craft 6661 until 185
 
 section Leatherworking 185-205
@@ -486,7 +480,6 @@ step Learn Nightscape Headband
   learn 10507 npc 4212,3007
 
 step Craft 22 Nightscape Headbands until 205
-  tip About 22 crafts.
   craft 10507 until 205
 
 section Leatherworking 205-235
@@ -500,11 +493,11 @@ step Buy 36 Black Dye
   buy 2325 x36 nearest
 
 step Buy 85 Rune Thread
-  tip For 36 Wicked Leather Gauntlets and 49 Runic Leather Headbands.
+  tip For the crafts to 300.
   buy 14341 x85 nearest
 
 step Skin beasts of level 46-49 until Skinning 275
-  tip This loop gives part of what Nightscape Pants needs; the next one the rest.
+  tip Part of what the next crafts need; the rest after.
   loop Un'Goro Crater lvl 51 lap 1229 gain 56.8 r 80 at 60.7,73.5 62.1,66.6 64.1,61.1 63.2,53.9 69.6,56.6 67.3,60.7 66.8,66.2 66.8,71.5 67.1,78.3 64.2,77.2 61.7,79.0 58.6,79.7
   loop The Hinterlands lvl 51 lap 2600 gain 112.8 r 80 at 63.7,51.0 67.2,50.9 69.5,54.7 72.0,58.6 66.0,58.2 61.9,55.3 58.7,52.2 54.1,53.1 54.7,44.6 57.4,48.1 62.1,44.3 61.1,48.6
   skill Skinning 275
@@ -517,7 +510,7 @@ step Skin beasts for 504 Thick Leather
   auction 4304 x504
 
 step Train Artisan Leatherworking
-  tip Needs level 35.
+  level 35
   train Leatherworking Artisan npc 11097 map 1425 only Alliance
   train Leatherworking Artisan npc 11098 only Horde
 
@@ -525,7 +518,7 @@ step Learn Nightscape Pants
   learn 10548 npc 11097,11098
 
 step Craft 36 Nightscape Pants until 235
-  tip About 36 crafts. No points past 225 until Artisan is trained.
+  tip No points past 225 until Artisan is trained.
   craft 10548 until 235
 
 step Choose your specialisation
@@ -1549,7 +1542,7 @@ step Hand in Tribal Leatherworking
 section Leatherworking 235-265
 
 step Skin beasts of level 48-54 until Skinning 300
-  tip This loop gives part of what Wicked Leather Gauntlets needs; the next one the rest.
+  tip Part of what the next crafts need; the rest after.
   loop Silithus lvl 56 lap 700 gain 25.8 r 80 at 60.1,25.8 56.5,32.2 55.3,23.4 59.8,19.7 63.5,17.0 62.8,24.1 65.5,27.8 64.2,31.3
   loop Un'Goro Crater lvl 55 lap 1371 gain 50.3 r 80 at 67.4,15.5 69.1,17.6 70.7,21.4 68.3,21.3 62.5,17.6 64.9,16.8
   loop Western Plaguelands lvl 54 lap 700 gain 23.5 r 80 at 45.7,44.0 46.8,39.8 45.4,37.2 43.5,40.2 43.1,46.8 44.9,49.5 46.6,47.3 51.1,47.0
@@ -1577,12 +1570,12 @@ step Buy Pattern: Wicked Leather Gauntlets · Werg Thickblade
   tip It binds when picked up.
   buy 15725 x1 npc 12943 map 1420
 
-step Learn Wicked Leather Gauntlets
-  tip From the pattern in your bags.
-  learn 19049
+step Use Pattern: Wicked Leather Gauntlets
+  when !knows 19049
+  tip It teaches Wicked Leather Gauntlets.
+  use 15725
 
 step Craft 36 Wicked Leather Gauntlets until 265
-  tip About 36 crafts.
   craft 19049 until 265
 
 section Leatherworking 265-300
@@ -1606,10 +1599,11 @@ step Buy Pattern: Runic Leather Headband · Jase Farlane
   tip At Light's Hope Chapel. It binds when picked up.
   buy 15756 x1 npc 12941
 
-step Learn Runic Leather Headband
-  tip From the pattern in your bags.
-  learn 19082
+step Use Pattern: Runic Leather Headband
+  when !knows 19082
+  tip It teaches Runic Leather Headband.
+  use 15756
 
 step Craft 49 Runic Leather Headbands until 300
-  tip About 49 crafts. Yellow from 285, green from 295: short of 300? A few more do it.
+  tip Yellow from 285, green from 295.
   craft 19082 until 300

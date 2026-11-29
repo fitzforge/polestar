@@ -24,9 +24,9 @@ const skip = needs('professions.json', 'items.json');
 // A pair whose crafting guide is built from a route file (route.js) is written in single steps: a step may hold
 // several `when` lines (a fork way and its plans), and the way a step is on shows in its whole `when` set.
 const { loadRoute } = require('../tools/lib/professions/route');
-// A pair built on a routed crafting guide (one action a step). Fishing + Cooking is not, though Cooking has a route
-// file: its cooking is its fishing bands' own (pair-fishing.js over gathering/fish-rounds.js).
-const routed = (craft) => craft !== 'Cooking' && !!loadRoute(craft);
+// A pair written one action a step: on a routed crafting guide, and Fishing + Cooking (Cooking has a route file;
+// the pair's cooking is its fishing bands' own, pair-fishing.js, written the same way).
+const routed = (craft) => !!loadRoute(craft);
 
 const read = (name) => fs.readFileSync(path.join(GUIDES, `${name}.guide`), 'utf8');
 const json = (name) => JSON.parse(fs.readFileSync(path.join(DATA, `${name}.json`), 'utf8'));
@@ -219,7 +219,7 @@ test('before each crafting step, the gathering steps of its section hold what th
 
 test('every gathering step leads with its count and what it is for', { skip }, () => {
 	for (const [file, g, c] of PAIRS.filter((p) => p[1] !== 'Tailoring')) {
-		const verb = { Herbalism: 'Pick', Mining: 'Mine', Skinning: 'Skin', Fishing: 'Fish' }[g];
+		const verb = { Herbalism: 'Gather', Mining: 'Mine', Skinning: 'Skin', Fishing: 'Fish' }[g];
 		const gathers = steps(read(file)).filter((s) => s.title.startsWith(`${verb} `) && !/ until /.test(s.title));
 		assert.ok(gathers.length >= 5, `${file}: ${gathers.length} gathering steps`);
 		for (const s of gathers) {
@@ -234,10 +234,10 @@ test('every gathering step leads with its count and what it is for', { skip }, (
 	}
 });
 
-test('Tailoring + Enchanting counts what disenchanting its own crafts gives, per bracket', { skip }, () => {
+test('Tailoring + Enchanting counts what disenchanting its own crafts gives', { skip }, () => {
 	const t = read('tailoring-enchanting');
-	const counted = new Set([...t.matchAll(/Your Tailoring greens of (\d+-\d+) give about \d+ when disenchanted\./g)].map((m) => m[1]));
-	assert.ok(counted.size >= 3, `${counted.size} brackets count Tailoring's greens`);
+	const counted = [...t.matchAll(/^ {2}tip .*Your greens give about \d+\.$/gm)].length;
+	assert.ok(counted >= 3, `${counted} dust and essence gets count Tailoring's greens`);
 	// One trip: Learn Enchanting straight after Learn Tailoring; Journeyman Enchanting straight after Journeyman Tailoring.
 	const titles = steps(t).map((s) => s.title);
 	assert.equal(titles[titles.indexOf('Learn Tailoring') + 1], 'Learn Enchanting');

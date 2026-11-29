@@ -85,13 +85,12 @@ step Learn Linen Belt
   learn 8776 npc 1103,1300,1346,1703,2627,4159,4193,5153,5567,11050,11052,251972,251991,252380,2399,2855,3004,3363,3484,3523,3704,4576,11048,11049,11051
 
 step Craft 28 Linen Belts until 55
-  tip About 28 crafts.
   craft 8776 until 55
 
 section Tailoring 55-80
 
 step Buy 82 Fine Thread
-  tip For 22 Woolen Capes, 5 Double-stitched Woolen Shoulders, 5 Azure Silk Hoods and 15 Small Silk Packs.
+  tip For the crafts to 140.
   buy 2321 x82 nearest
 
 step Buy 10 Blue Dye
@@ -104,36 +103,35 @@ step Get 111 Wool Cloth
   auction 2592 x111
 
 step Train Journeyman Tailoring
-  tip Needs level 10.
+  level 10
   train Tailoring Journeyman
 
 step Learn Bolt of Woolen Cloth
   learn 2964 npc 5567,5153,4159,3363,11049,3004
 
 step Learn Woolen Cape
-  tip For 80-95: taught here now, so no second trip.
+  tip For 80-95: taught now, saving a trip.
   learn 2402 npc 5567,5153,4159,3363,11049,3004
 
 step Craft 37 Bolts of Woolen Cloth · keep them for the capes and shoulders
-  tip They take Tailoring to about 80. No points past 75 until Journeyman.
+  tip No points past 75 until Journeyman.
   craft 2964 x37
 
 section Tailoring 80-100
 
 step Learn Woolen Cape
   when !knows 2402
-  tip Taught at 55, before the part of the guide you started from.
+  tip Taught at 55, earlier in the guide.
   learn 2402 npc 5567,5153,4159,3363,11049,3004
 
 step Craft 22 Woolen Capes until 95
-  tip About 22 crafts. Past 80 already from the bolts? These carry on from where you are.
+  tip These carry on from wherever the bolts left you.
   craft 2402 until 95
 
 step Learn Double-stitched Woolen Shoulders
   learn 3848 npc 5567,5153,4159,3363,11049,3004
 
 step Craft 5 Double-stitched Woolen Shoulders until 100
-  tip About 5 crafts.
   craft 3848 until 100
 
 section Tailoring 100-120
@@ -156,7 +154,6 @@ step Learn Azure Silk Hood
   learn 8760 npc 5567,5153,4159,3363,11049,3004
 
 step Craft 5 Azure Silk Hoods until 125
-  tip About 5 crafts.
   craft 8760 until 125
 
 section Tailoring 125-140
@@ -180,7 +177,6 @@ step Learn Small Silk Pack
   learn 3813 npc 5567,5153,4159,3363,11049,3004
 
 step Craft 15 Small Silk Packs until 140
-  tip About 15 crafts.
   craft 3813 until 140
 
 section Tailoring 140-150
@@ -190,11 +186,11 @@ step Buy 40 Fine Thread
   buy 2321 x40 nearest
 
 step Buy 74 Red Dye
-  tip For 20 Crimson Silk Vests and 17 Crimson Silk Pantaloons.
+  tip For the crafts to 200.
   buy 2604 x74 nearest
 
 step Buy 100 Silken Thread
-  tip For 17 Crimson Silk Pantaloons and 22 Black Mageweave Leggings.
+  tip For the crafts to 200.
   buy 4291 x100 nearest
 
 step Get 115 Mageweave Cloth
@@ -203,7 +199,7 @@ step Get 115 Mageweave Cloth
   auction 4338 x115
 
 step Train Expert Tailoring
-  tip Needs level 20.
+  level 20
   train Tailoring Expert npc 1346 only Alliance
   train Tailoring Expert npc 4576 only Horde
 
@@ -223,7 +219,7 @@ step Get 320 Silk Cloth
 
 step Learn Bolt of Silk Cloth
   when !knows 3839
-  tip Taught at 100, before the part of the guide you started from.
+  tip Taught at 100, earlier in the guide.
   learn 3839 npc 1346,4576
 
 step Craft 80 Bolts of Silk Cloth
@@ -234,7 +230,6 @@ step Learn Crimson Silk Vest
   learn 8791 npc 1346,4576
 
 step Craft 20 Crimson Silk Vests until 170
-  tip About 20 crafts.
   craft 8791 until 170
 
 section Tailoring 170-185
@@ -246,7 +241,7 @@ step Get 272 Silk Cloth
 
 step Learn Bolt of Silk Cloth
   when !knows 3839
-  tip Taught at 100, before the part of the guide you started from.
+  tip Taught at 100, earlier in the guide.
   learn 3839 npc 1346,4576
 
 step Craft 68 Bolts of Silk Cloth
@@ -257,11 +252,10 @@ step Learn Crimson Silk Pantaloons
   learn 8799 npc 1346,4576
 
 step Learn Black Mageweave Leggings
-  tip For 185-200: taught here now, so no second trip.
+  tip For 185-200: taught now, saving a trip.
   learn 12049 npc 1346,4576
 
 step Craft 17 Crimson Silk Pantaloons until 185
-  tip About 17 crafts.
   craft 8799 until 185
 
 section Tailoring 185-200
@@ -273,7 +267,7 @@ step Get 105 Mageweave Cloth
 
 step Learn Bolt of Mageweave
   when !knows 3865
-  tip Taught at 140, before the part of the guide you started from.
+  tip Taught at 140, earlier in the guide.
   learn 3865 npc 1346,4576
 
 step Craft 21 Bolts of Mageweave
@@ -282,17 +276,17 @@ step Craft 21 Bolts of Mageweave
 
 step Learn Black Mageweave Leggings
   when !knows 12049
-  tip Taught at 170, before the part of the guide you started from.
+  tip Taught at 170, earlier in the guide.
   learn 12049 npc 1346,4576
 
 step Craft 22 Black Mageweave Leggings until 200
-  tip About 22 crafts. Yellow all the way: short of 200? A few more do it.
+  tip Yellow all the way: short of 200? A few more do it.
   craft 12049 until 200
 
 section Tailoring 200-205
 
 step Buy 44 Heavy Silken Thread
-  tip For 5 Black Mageweave Shoulders and 17 Red Mageweave Bags.
+  tip For the crafts to 280.
   buy 8343 x44 nearest
 
 step Buy 34 Red Dye
@@ -300,7 +294,7 @@ step Buy 34 Red Dye
   buy 2604 x34 nearest
 
 step Buy 74 Rune Thread
-  tip For 24 Runecloth Belts, 11 Runecloth Gloves and 39 Runecloth Cuffs.
+  tip For the crafts to 280.
   buy 14341 x74 nearest
 
 step Get 75 Mageweave Cloth
@@ -309,21 +303,21 @@ step Get 75 Mageweave Cloth
   auction 4338 x75
 
 step Train Artisan Tailoring
-  tip Needs level 35.
+  level 35
   train Tailoring Artisan npc 11052 only Alliance
   train Tailoring Artisan npc 2399 only Horde
 
 step Learn Black Mageweave Shoulders
-  tip For 200-205: taught here now, so no second trip.
+  tip For 200-205: taught now, saving a trip.
   learn 12074 npc 11052,2399
 
 step Learn Red Mageweave Bag
-  tip For 215-225: taught here now, so no second trip.
+  tip For 215-225: taught now, saving a trip.
   learn 12079 npc 11052,2399
 
 step Learn Bolt of Mageweave
   when !knows 3865
-  tip Taught at 140, before the part of the guide you started from.
+  tip Taught at 140, earlier in the guide.
   learn 3865 npc 11052,2399
 
 step Craft 15 Bolts of Mageweave
@@ -331,7 +325,6 @@ step Craft 15 Bolts of Mageweave
   craft 3865 x15
 
 step Craft 5 Black Mageweave Shoulders until 205
-  tip About 5 crafts.
   craft 12074 until 205
 
 section Tailoring 205-215
@@ -357,7 +350,7 @@ step Get 340 Mageweave Cloth
 
 step Learn Bolt of Mageweave
   when !knows 3865
-  tip Taught at 140, before the part of the guide you started from.
+  tip Taught at 140, earlier in the guide.
   learn 3865 npc 11052,2399
 
 step Craft 68 Bolts of Mageweave
@@ -366,11 +359,11 @@ step Craft 68 Bolts of Mageweave
 
 step Learn Red Mageweave Bag
   when !knows 12079
-  tip Taught at 200, before the part of the guide you started from.
+  tip Taught at 200, earlier in the guide.
   learn 12079 npc 11052,2399
 
 step Craft 17 Red Mageweave Bags until 225
-  tip About 17 crafts. Yellow all the way: short of 225? The belts next carry on.
+  tip Yellow all the way; the belts next carry on.
   craft 12079 until 225
 
 section Tailoring 225-240
@@ -382,7 +375,7 @@ step Get 245 Runecloths
 
 step Learn Bolt of Runecloth
   when !knows 18401
-  tip Taught at 205, before the part of the guide you started from.
+  tip Taught at 205, earlier in the guide.
   learn 18401 npc 11052,2399
 
 step Craft 49 Bolts of Runecloth
@@ -393,7 +386,7 @@ step Learn Runecloth Belt
   learn 18402 npc 11052,2399
 
 step Craft 24 Runecloth Belts until 240
-  tip About 24 crafts. No points past 225 until Artisan is trained.
+  tip No points past 225 until Artisan is trained.
   craft 18402 until 240
 
 section Tailoring 240-250
@@ -415,7 +408,7 @@ step Get 44 Rugged Leather
 
 step Learn Bolt of Runecloth
   when !knows 18401
-  tip Taught at 205, before the part of the guide you started from.
+  tip Taught at 205, earlier in the guide.
   learn 18401 npc 11052,2399
 
 step Craft 44 Bolts of Runecloth
@@ -427,12 +420,12 @@ step Buy Pattern: Runecloth Gloves · Qia
   tip In the Everlook bank building, Winterspring.
   buy 14481 x1 npc 11189
 
-step Learn Runecloth Gloves
-  tip From the pattern in your bags.
-  learn 18417
+step Use Pattern: Runecloth Gloves
+  when !knows 18417
+  tip It teaches Runecloth Gloves.
+  use 14481
 
 step Craft 11 Runecloth Gloves until 250
-  tip About 11 crafts.
   craft 18417 until 250
 
 section Tailoring 250-280
@@ -449,7 +442,7 @@ step Get 39 Ironweb Spider Silk
 
 step Learn Bolt of Runecloth
   when !knows 18401
-  tip Taught at 205, before the part of the guide you started from.
+  tip Taught at 205, earlier in the guide.
   learn 18401 npc 11052,2399
 
 step Craft 195 Bolts of Runecloth
@@ -461,12 +454,12 @@ step Buy Pattern: Runecloth Cuffs · Pexmit
   tip Pexmit roams Mount Hyjal. It binds when picked up.
   buy 254124 x1 npc 266901
 
-step Learn Runecloth Cuffs
-  tip From the pattern in your bags.
-  learn 1257487
+step Use Pattern: Runecloth Cuffs
+  when !knows 1257487
+  tip It teaches Runecloth Cuffs.
+  use 254124
 
 step Craft 39 Runecloth Cuffs until 280
-  tip About 39 crafts.
   craft 1257487 until 280
 
 section Tailoring 280-300
@@ -481,15 +474,17 @@ step Buy Pattern: Wizardweave Turban at the Auction House
   auction 14505 x1 either
   task "None listed, or too dear" either
 
-step Learn Runecloth Shoulders
+step Use Pattern: Runecloth Shoulders
   when has 14504
-  tip From the pattern in your bags.
-  learn 18449
+  when !knows 18449
+  tip It teaches Runecloth Shoulders.
+  use 14504
 
-step Learn Wizardweave Turban
+step Use Pattern: Wizardweave Turban
   when has 14505
-  tip From the pattern in your bags.
-  learn 18450
+  when !knows 18450
+  tip It teaches Wizardweave Turban.
+  use 14505
 
 step Buy 58 Rune Thread
   when knows 18449
@@ -522,7 +517,7 @@ step Get 116 Ironweb Spider Silk
 step Learn Bolt of Runecloth
   when knows 18449
   when !knows 18401
-  tip Taught at 205, before the part of the guide you started from.
+  tip Taught at 205, earlier in the guide.
   learn 18401 npc 11052,2399
 
 step Craft 406 Bolts of Runecloth
@@ -532,7 +527,6 @@ step Craft 406 Bolts of Runecloth
 
 step Craft 58 Runecloth Shoulders until 300
   when knows 18449
-  tip About 58 crafts.
   craft 18449 until 300
 
 section Tailoring 280-300
@@ -567,7 +561,7 @@ step Learn Bolt of Runecloth
   when !knows 18449
   when knows 18450
   when !knows 18401
-  tip Taught at 205, before the part of the guide you started from.
+  tip Taught at 205, earlier in the guide.
   learn 18401 npc 11052,2399
 
 step Craft 348 Bolts of Runecloth
@@ -576,17 +570,9 @@ step Craft 348 Bolts of Runecloth
   tip Parts for the turbans; no skill points from these.
   craft 18401 x348
 
-step Learn Wizardweave Turban
-  when !knows 18449
-  when knows 18450
-  when !knows 18450
-  tip Taught at 280, before the part of the guide you started from.
-  learn 18450
-
 step Craft 58 Wizardweave Turbans until 300
   when !knows 18449
   when knows 18450
-  tip About 58 crafts.
   craft 18450 until 300
 
 section Tailoring 280-290
@@ -615,7 +601,7 @@ step Learn Bolt of Runecloth
   when !knows 18449
   when !knows 18450
   when !knows 18401
-  tip Taught at 205, before the part of the guide you started from.
+  tip Taught at 205, earlier in the guide.
   learn 18401 npc 11052,2399
 
 step Craft 155 Bolts of Runecloth
@@ -624,15 +610,15 @@ step Craft 155 Bolts of Runecloth
   tip Parts for the last cuffs; no skill points from these.
   craft 18401 x155
 
-step Learn Runecloth Cuffs
+step Use Pattern: Runecloth Cuffs
   when !knows 18449
   when !knows 18450
   when !knows 1257487
-  tip Taught at 250, before the part of the guide you started from.
-  learn 1257487
+  tip Taught at 250, earlier in the guide.
+  use 254124
 
 step Craft 31 Runecloth Cuffs until 290
   when !knows 18449
   when !knows 18450
-  tip About 31 crafts. Green now. Past 290 a point is rare: only the two Auction House patterns reach 300.
+  tip Then only the two Auction House patterns reach 300.
   craft 1257487 until 290

@@ -55,22 +55,23 @@ step Buy 1 Copper Rod
   buy 6217 x1 nearest
 
 step Buy 19 Motes of Magic
-  tip For 1 Runed Copper Rod and 18 Enchant Bracer - Inferior Stamina.
+  tip For the crafts to 70.
   buy 247786 x19 nearest
 
 step Craft 1 Runed Copper Rod
-  tip It takes Enchanting to about 2. A tool: it stays in your bags, and every enchant needs it.
+  tip A tool: it stays in your bags; every enchant needs it.
   craft 7421 x1
 
 section Enchanting 2-20
 
-step Disenchant your green items until 20
-  tip Disenchant is in the Enchanting window, not the spellbook. Nearly every item gives a point below 20.
-  skill Enchanting 20 either
-  task "No green items left to break" either
+step Disenchant green items until 20
+  tip Nearly every item gives a point below 20.
+  skill Enchanting 20 "Disenchant greens you have" either -- from quests and mobs
+  task "Buy cheap greens" either -- Auction House · item level 5-15
+  task "Skip to the bracer enchants" either -- They get you to 20
 
 step Craft 18 Enchant Bracer - Inferior Stamina until 20
-  tip Only if disenchanting didn't get you to 20. Any bracer you wear or carry takes them all, one over the last.
+  tip Only if disenchanting didn't get you to 20.
   craft 7418 until 20
 
 section Enchanting 20-70
@@ -84,43 +85,41 @@ step Learn Enchant Chest - Inferior Stamina
   learn 7420 npc 11068,11065,11070,3606,1317,5157,4213,257004,257020,11066,11067,11071,266881,5695,3345,4616,3011
 
 step Craft 50 Enchant Chest - Inferior Stamina until 70
-  tip About 50 crafts. Any chest piece you wear or carry takes them all.
+  tip Any chest piece you wear or carry takes them all.
   craft 7420 until 70
 
 section Enchanting 70-109
 
 step Get 69 Strange Dust
-  tip For 21 Enchant Chest - Inferior Stamina, 15 Enchant Bracer - Minor Stamina and 9 Enchant Cloak - Minor Protection.
+  tip For the crafts to 109.
   collect 10940 x69 anywhere gather Enchanting 1 levels 1-20
   auction 10940 x69
 
 step Train Journeyman Enchanting
-  tip Needs level 10.
+  level 10
   train Enchanting Journeyman
 
 step Learn Enchant Bracer - Minor Stamina
-  tip For 85-100: taught here now, so no second trip.
+  tip For 85-100: taught now, saving a trip.
   learn 7457 npc 1317,5157,4213,3345,4616,3011
 
 step Learn Enchant Cloak - Minor Protection
-  tip For 100-109: taught here now, so no second trip.
+  tip For 100-109: taught now, saving a trip.
   learn 7771 npc 1317,5157,4213,3345,4616,3011
 
 step Learn Enchant Chest - Inferior Stamina
   when !knows 7420
-  tip Taught at 20, before the part of the guide you started from.
+  tip Taught at 20, earlier in the guide.
   learn 7420 npc 1317,5157,4213,3345,4616,3011
 
 step Craft 21 Enchant Chest - Inferior Stamina until 85
-  tip About 21 crafts.
   craft 7420 until 85
 
 step Craft 15 Enchant Bracer - Minor Stamina until 100
-  tip About 15 crafts.
   craft 7457 until 100
 
 step Craft 9 Enchant Cloak - Minor Protection until 109
-  tip About 9 crafts. Any cloak you wear or carry takes them all.
+  tip Any cloak you wear or carry takes them all.
   craft 7771 until 109
 
 section Enchanting 109-110
@@ -147,30 +146,30 @@ step Learn Runed Silver Rod
   learn 7795 npc 1317,5157,4213,3345,4616,3011
 
 step Craft 1 Runed Silver Rod
-  tip It takes Enchanting to about 110. A tool: the enchants from 130 need this rod in your bags.
+  tip A tool: the enchants from 130 need it in your bags.
   craft 7795 x1
 
 section Enchanting 110-150
 
 step Get 138 Strange Dust
-  tip For 29 Enchant Cloak - Minor Protection and 20 Enchant Boots - Minor Stamina.
+  tip For the crafts to 150.
   collect 10940 x138 anywhere gather Enchanting 1 levels 1-20
   auction 10940 x138
 
 step Learn Enchant Cloak - Minor Protection
   when !knows 7771
-  tip Taught at 70, before the part of the guide you started from.
+  tip Taught at 70, earlier in the guide.
   learn 7771 npc 1317,5157,4213,3345,4616,3011
 
 step Craft 29 Enchant Cloak - Minor Protection until 130
-  tip About 29 crafts. Short of 130 after these? The boots next carry on from where you are.
+  tip Short of 130? The boots next carry on from there.
   craft 7771 until 130
 
 step Learn Enchant Boots - Minor Stamina
   learn 7863 npc 1317,5157,4213,3345,4616,3011
 
 step Craft 20 Enchant Boots - Minor Stamina until 150
-  tip About 20 crafts. Any boots you wear or carry take them all.
+  tip Any boots you wear or carry take them all.
   craft 7863 until 150
 
 section Enchanting 150-151
@@ -206,7 +205,7 @@ step Get 1 Golden Rod
   auction 11128 x1
 
 step Train Expert Enchanting
-  tip Needs level 20.
+  level 20
   train Enchanting Expert npc 11072 only Alliance
   train Enchanting Expert npc 11074 only Horde
 
@@ -214,13 +213,13 @@ step Learn Runed Golden Rod
   learn 13628 npc 11072,11074
 
 step Craft 1 Runed Golden Rod
-  tip It takes Enchanting to about 151. A tool: the enchants from 160 need this rod in your bags.
+  tip A tool: the enchants from 160 need it in your bags.
   craft 13628 x1
 
 section Enchanting 151-200
 
 step Get 60 Soul Dust
-  tip For 16 Minor Mana Oils and 44 Enchant Boots - Lesser Agility.
+  tip For the crafts to 200.
   collect 11083 x60 anywhere gather Enchanting 1 levels 21-30
   auction 11083 x60
 
@@ -234,19 +233,19 @@ step Buy Formula: Minor Mana Oil · Kithas, Nata Dawnstrider, Thaddeus Webb, Lil
   only Horde
   buy 20752 x1 nearest
 
-step Learn Minor Mana Oil
-  tip From the formula in your bags.
-  learn 25125
+step Use Formula: Minor Mana Oil
+  when !knows 25125
+  tip It teaches Minor Mana Oil.
+  use 20752
 
 step Craft 16 Minor Mana Oils until 165
-  tip About 16 crafts.
   craft 25125 until 165
 
 step Learn Enchant Boots - Lesser Agility
   learn 13637 npc 11072,11074
 
 step Craft 44 Enchant Boots - Lesser Agility until 200
-  tip About 44 crafts. Yellow from 180: short of 200? A few more do it.
+  tip Yellow from 180: short of 200? A few more do it.
   craft 13637 until 200
 
 section Enchanting 200-201
@@ -273,13 +272,13 @@ step Learn Runed Truesilver Rod
   learn 13702 npc 11072,11074
 
 step Craft 1 Runed Truesilver Rod
-  tip It takes Enchanting to about 201. A tool: the enchants from 205 need this rod in your bags.
+  tip A tool: the enchants from 205 need it in your bags.
   craft 13702 x1
 
 section Enchanting 201-225
 
 step Get 30 Vision Dust
-  tip For 25 Lesser Wizard Oils and 5 Enchant Cloak - Greater Defense.
+  tip For the crafts to 225.
   collect 11137 x30 anywhere gather Enchanting 1 levels 31-40
   auction 11137 x30
 
@@ -293,19 +292,18 @@ step Buy Formula: Lesser Wizard Oil · Kithas, Nata Dawnstrider, Thaddeus Webb, 
   only Horde
   buy 20753 x1 nearest
 
-step Learn Lesser Wizard Oil
-  tip From the formula in your bags.
-  learn 25126
+step Use Formula: Lesser Wizard Oil
+  when !knows 25126
+  tip It teaches Lesser Wizard Oil.
+  use 20753
 
 step Craft 25 Lesser Wizard Oils until 220
-  tip About 25 crafts.
   craft 25126 until 220
 
 step Learn Enchant Cloak - Greater Defense
   learn 13746 npc 11072,11074
 
 step Craft 5 Enchant Cloak - Greater Defense until 225
-  tip About 5 crafts.
   craft 13746 until 225
 
 section Enchanting 225-250
@@ -320,18 +318,18 @@ step Get 34 Vision Dust
   auction 11137 x34
 
 step Go to Uldaman
-  tip Needs level 35. Annora, the only Artisan trainer, is inside this dungeon.
+  tip Needs level 35. Only Annora trains Artisan.
   goto 67.76,44.35 "Uldaman" map 1418
 
 step Train Artisan Enchanting · Annora
-  tip She appears only once every creature in her room is dead: a group is advised.
-  train 11073
+  level 35
+  train Enchanting Artisan npc 11073 -- She appears once her room is cleared: a group helps.
 
 step Learn Enchant Gloves - Agility
   learn 13815 npc 11073
 
 step Craft 34 Enchant Gloves - Agility until 250
-  tip About 34 crafts. Yellow from 230: short of 250? A few more do it.
+  tip Yellow from 230: short of 250? A few more do it.
   craft 13815 until 250
 
 section Enchanting 250-270
@@ -355,12 +353,12 @@ step Buy Formula: Lesser Mana Oil · Kania
   when !knows 25127
   buy 20754 x1 npc 15419
 
-step Learn Lesser Mana Oil
-  tip From the formula in your bags.
-  learn 25127
+step Use Formula: Lesser Mana Oil
+  when !knows 25127
+  tip It teaches Lesser Mana Oil.
+  use 20754
 
 step Craft 26 Lesser Mana Oils until 270
-  tip About 26 crafts.
   craft 25127 until 270
 
 section Enchanting 270-275
@@ -380,12 +378,13 @@ step Buy Formula: Enchant Shield - Greater Stamina · Daniel Bartlett
   only Horde
   buy 16217 x1 npc 4561
 
-step Learn Enchant Shield - Greater Stamina
-  tip From the formula in your bags.
-  learn 20017
+step Use Formula: Enchant Shield - Greater Stamina
+  when !knows 20017
+  tip It teaches Enchant Shield - Greater Stamina.
+  use 16217
 
 step Craft 5 Enchant Shield - Greater Stamina until 275
-  tip About 5 crafts. Any shield you carry takes them all; they come back at 295.
+  tip Any shield takes them all; they come back at 295.
   craft 20017 until 275
 
 section Enchanting 275-295
@@ -406,12 +405,12 @@ step Buy Formula: Wizard Oil · Kania
   when !knows 25128
   buy 20755 x1 npc 15419
 
-step Learn Wizard Oil
-  tip From the formula in your bags.
-  learn 25128
+step Use Formula: Wizard Oil
+  when !knows 25128
+  tip It teaches Wizard Oil.
+  use 20755
 
 step Craft 26 Wizard Oils until 295
-  tip About 26 crafts.
   craft 25128 until 295
 
 section Enchanting 295-299
@@ -421,13 +420,13 @@ step Get 48 Dream Dust
   collect 11176 x48 anywhere gather Enchanting 1 levels 41-50
   auction 11176 x48
 
-step Learn Enchant Shield - Greater Stamina
+step Use Formula: Enchant Shield - Greater Stamina
   when !knows 20017
-  tip Taught at 270, before the part of the guide you started from.
-  learn 20017
+  tip Taught at 270, earlier in the guide.
+  use 16217
 
 step Craft 8 Enchant Shield - Greater Stamina until 299
-  tip About 8 crafts. No use for the rod yet? One more shield gives the last point.
+  tip No use for the rod yet? One more shield does it.
   craft 20017 until 299
 
 section Enchanting 299-300
@@ -464,9 +463,10 @@ step Buy Formula: Runed Arcanite Rod · Lorelae Wintersong
   when !knows 20051
   buy 16243 x1 npc 12022
 
-step Learn Runed Arcanite Rod
-  tip From the formula in your bags.
-  learn 20051
+step Use Formula: Runed Arcanite Rod
+  when !knows 20051
+  tip It teaches Runed Arcanite Rod.
+  use 16243
 
 step Craft 1 Runed Arcanite Rod until 300
   tip A tool: many enchants at 300 need this rod.

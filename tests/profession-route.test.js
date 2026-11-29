@@ -17,6 +17,7 @@ const ROOT = path.join(__dirname, '..');
 const DATA = path.join(ROOT, 'data', 'forever');
 const skip = !fs.existsSync(path.join(DATA, 'professions.json')) && 'needs data/forever';
 const { loadRoute, checkRoute, TIP_MAX, IMPERATIVE } = require('../tools/lib/professions/route');
+const { INSTRUCTION } = require('../tools/lib/professions/tips');
 
 // The guides a route builds: the crafting guide and the paired guide on top of it.
 const ROUTED = ['blacksmithing', 'mining-blacksmithing', 'alchemy', 'herbalism-alchemy', 'tailoring', 'leatherworking', 'skinning-leatherworking', 'tailoring-enchanting', 'enchanting', 'engineering', 'mining-engineering', 'first-aid', 'cooking'];
@@ -50,15 +51,111 @@ const loadData = () => {
 	if (!data) data = require('../tools/lib/professions/guide').draftData(DATA);
 	return data;
 };
+// Every profession's recipe items (patterns, recipes, manuals); none without the data.
+let items = null;
+const recipeItems = () => {
+	if (!items) items = new Set(skip ? [] : Object.values(loadData().professions).flatMap((p) => ((p && p.recipes) || []).map((r) => r.recipeItem).filter(Boolean)));
+	return items;
+};
 
-test('tips are one short line, never an instruction', () => {
+// The feeder errands of the quest ranks (Triage, Clamlette Surprise; Nat Pagle for Fishing) are dropped in
+// forever-db's corrections, from players' recordings: with them applied, the rank's steps go straight to the
+// doctor or Dirge, with no capital trainer's errand first.
+test('a quest rank whose feeder the corrections drop goes straight to the quest giver', { skip }, () => {
+	const { loadCorrections } = require('../tools/lib/data/corrections');
+	const { routeGuide } = require('../tools/lib/professions/route');
+	const fixes = loadCorrections({ privateFile: false }).quests;
+	for (const q of [6622, 6624, 6610, 6607]) assert.deepEqual((fixes[q] || {}).set && fixes[q].set.pre, [], `quest ${q}: its feeder is dropped`);
+	const d = loadData();
+	const quests = { ...d.quests };
+	for (const [id, f] of Object.entries(fixes)) if (quests[id] && f.set && f.set.pre) quests[id] = { ...quests[id], pre: f.set.pre };
+	const fixed = { ...d, quests };
+	for (const [name, feeders] of [['First Aid', [6623, 6625]], ['Cooking', [6611, 6612]]]) {
+		const text = routeGuide(name, fixed).text;
+		for (const f of feeders) assert.doesNotMatch(text, new RegExp(`^ {2}(accept|turnin) ${f}\\b`, 'm'), `${name}: no step for feeder ${f}`);
+	}
+	assert.match(routeGuide('First Aid', fixed).text, /^ {2}accept 6624\b/m, 'First Aid still takes Triage');
+});
+
+// A tip fits one line of the window (TIP_MAX), says why rather than what to do, and never counts crafts (the craft
+// row counts them live from the skill now, so a fixed "About 30 crafts." disagrees with it on screen).
+test('tips are one short line, never an instruction, never a count of crafts', () => {
 	for (const name of ROUTED.filter(exists)) {
 		for (const s of stepsOf(read(name))) {
 			if (!s.tip) continue;
 			assert.ok(s.tip.length <= TIP_MAX, `${name}:${s.line} ${s.title}: a tip of ${s.tip.length} characters (at most ${TIP_MAX}): ${s.tip}`);
 			assert.doesNotMatch(s.tip, IMPERATIVE, `${name}:${s.line} ${s.title}: the tip tells the player to do something; make it a step: ${s.tip}`);
+			assert.doesNotMatch(s.tip, INSTRUCTION, `${name}:${s.line} ${s.title}: a sentence of the tip opens with an action; make it a step: ${s.tip}`);
+			assert.doesNotMatch(s.tip, /\bAbout \d+ crafts\b/, `${name}:${s.line} ${s.title}: the row counts the crafts: ${s.tip}`);
 		}
 	}
+});
+
+// A choice row's label is the action, with no parenthesis or colon; its one fact goes on the line under it (` -- `).
+test('choice labels carry no parenthesis or colon', () => {
+	for (const name of ROUTED.filter(exists)) {
+		for (const s of stepsOf(read(name))) {
+			for (const g of s.goals) {
+				const label = /^(?:\S+ )*?"([^"]*)"[^"]*\beither\b/.exec(g.rest);
+				if (label) assert.doesNotMatch(label[1], /[():]/, `${name}:${s.line} ${s.title}: "${label[1]}"`);
+			}
+		}
+	}
+});
+
+// Herbs are gathered, as the window's own "Gather it" row says: every herb step of the pair and its tip say so, never
+// "Pick" (the Herbalism guide's own steps are the gathering builder's, tested with it).
+test('herb steps say Gather, never Pick', () => {
+	for (const name of ['herbalism-alchemy'].filter(exists)) {
+		const steps = stepsOf(read(name));
+		assert.ok(steps.some((s) => /^Gather /.test(s.title)), `${name}: its herb steps start with Gather`);
+		for (const s of steps) {
+			assert.doesNotMatch(s.title, /^Pick /, `${name}:${s.line} ${s.title}`);
+			if (s.tip) assert.doesNotMatch(s.tip, /^Pick /, `${name}:${s.line} ${s.tip}`);
+		}
+	}
+});
+
+// A step that holds on a condition and its opposite (a fork way kept for players who know Mithril Spurs, repeating
+// its plans for those who don't) is never shown: dead weight, and a sign the way's gates are wrong.
+test('no step holds on a condition and its opposite', () => {
+	for (const name of ROUTED.filter(exists)) {
+		for (const s of stepsOf(read(name))) assert.ok(!s.when.some((w) => s.when.includes(`!${w}`)), `${name}:${s.line} ${s.title}: ${s.when.join(', ')}`);
+	}
+});
+
+// Every train step trains its rank (`train <Profession> <Rank>`, with `npc <id>` where one trainer is meant), Annora
+// inside Uldaman too: a bare `train <npc>` row says only whom to see, never "Artisan Enchanting".
+test('every train step names the profession and rank it trains', () => {
+	for (const name of ROUTED.filter(exists)) {
+		for (const s of stepsOf(read(name))) {
+			for (const g of s.goals.filter((x) => x.verb === 'train')) assert.doesNotMatch(g.rest, /^\d+\b/, `${name}:${s.line} ${s.title}: train ${g.rest}`);
+		}
+	}
+	const annora = stepsOf(read('enchanting')).flatMap((s) => s.goals).find((g) => g.verb === 'train' && g.rest.startsWith('Enchanting Artisan npc 11073'));
+	assert.ok(annora, 'Annora trains Artisan Enchanting');
+	assert.match(annora.rest, / -- .*group/, 'her heads-up rides on the goal line, shown whole');
+});
+
+// A rank with a level gate (Forever's data: Journeyman 10, Expert 20, Artisan 35 for the crafts) is trained in a step
+// that carries the gate as a goal: the window says "Reach level 35" and the step holds, so a level-34 player is never
+// sent to a trainer who refuses (Blacksmithing's Artisan step had only a tip). Ranks from a book keep the route's level.
+test('every train step of a rank with a level gate carries it as a goal', { skip }, () => {
+	const profs = Object.values(loadData().professions).filter(Boolean);
+	let gated = 0;
+	for (const name of ROUTED.filter(exists)) {
+		for (const s of stepsOf(read(name))) {
+			for (const g of s.goals.filter((x) => x.verb === 'train')) {
+				const m = /^(.+?) (Journeyman|Expert|Artisan)\b/.exec(g.rest);
+				const rank = m && ((profs.find((p) => p.name === m[1]) || {}).ranks || []).find((r) => r.name === m[2]);
+				if (!rank || rank.book || !(rank.minLevel > 1)) continue;
+				gated++;
+				const lv = s.goals.find((x) => x.verb === 'level');
+				assert.ok(lv && Number(lv.rest) >= rank.minLevel, `${name}:${s.line} ${s.title}: its rank needs level ${rank.minLevel}`);
+			}
+		}
+	}
+	assert.ok(gated >= 20, `${gated} gated train steps checked`);
 });
 
 test('every step says what, where, how many and when it is done, on its own', () => {
@@ -66,10 +163,12 @@ test('every step says what, where, how many and when it is done, on its own', ()
 	// A specialisation's row leads to its giver (`spec … npc`).
 	const placed = (g) => /^(train|buy|auction|turnin|accept|complete|vendor|spec)$/.test(g.verb) || (g.verb === 'learn') || (g.verb === 'goto') || (g.verb === 'collect' && /\b(gather|nearest|@)/.test(g.rest)) || (g.verb === 'skill');
 	// Goals that may sit anywhere: a craft (its station step comes before when it needs one), a level, a task.
-	// A quest's item used from the bags (a Pledge of Secrecy) needs no place either.
-	const anywhere = (g) => /^(craft|level|task|skill)$/.test(g.verb) || (g.verb === 'use' && /\beither\b/.test(g.rest)) || (g.verb === 'use' && /\bquest \d+/.test(g.rest));
-	// A craft until a skill says its count in the title ("Craft 30 Rough Sharpening Stones until 25").
-	const counted = (g, s) => (g.verb === 'craft' && /\buntil \d+/.test(g.rest) ? /^Craft \d+ /.test(s.title) : !/^(buy|auction|collect|craft)$/.test(g.verb) || /\bx\d+\b/.test(g.rest));
+	// A recipe item used from the bags ("Use Recipe: X") needs no place: the buy step before it led to the seller; nor
+	// does a quest's item used from the bags (a Pledge of Secrecy).
+	const anywhere = (g) => /^(craft|level|task|skill)$/.test(g.verb) || (g.verb === 'use' && (/\beither\b/.test(g.rest) || /\bquest \d+/.test(g.rest) || recipeItems().has(Number(g.rest.split(' ')[0]))));
+	// A craft until a skill says its count in the title ("Craft 30 Rough Sharpening Stones until 25", "Cook 55 Brilliant
+	// Smallfish until 50").
+	const counted = (g, s) => (g.verb === 'craft' && /\buntil \d+/.test(g.rest) ? /^(Craft|Cook) \d+ /.test(s.title) : !/^(buy|auction|collect|craft)$/.test(g.verb) || /\bx\d+\b/.test(g.rest));
 	for (const name of ROUTED.filter(exists)) {
 		for (const s of stepsOf(read(name))) {
 			const at = `${name}:${s.line} ${s.title}`;
@@ -80,8 +179,9 @@ test('every step says what, where, how many and when it is done, on its own', ()
 			assert.ok(goals.every((g) => counted(g, s)), `${at}: a material or craft without a count`);
 			// One action: the goals of a step are one verb (a get's ways are its choice rows: collect and auction).
 			// An `either` task or kit beside the action is its other way out ("No green items left to break", a
-			// Basic Campfire Kit beside the cooking fires), not a second action.
-			const main = goals.filter((g) => !(/^(task|use)$/.test(g.verb) && /\beither\b/.test(g.rest)));
+			// Basic Campfire Kit beside the cooking fires), and a rank's level gate beside its train goal is the train's
+			// own condition: neither is a second action.
+			const main = goals.filter((g) => !(/^(task|use)$/.test(g.verb) && /\beither\b/.test(g.rest)) && !(g.verb === 'level' && goals.some((x) => x.verb === 'train')));
 			const verbs = new Set((main.length ? main : goals).map((g) => (g.verb === 'auction' || g.verb === 'collect' || g.verb === 'task' ? 'get' : g.verb === 'buy' && goals.some((x) => x.verb === 'collect') ? 'get' : g.verb)));
 			assert.ok(verbs.size === 1, `${at}: more than one action (${[...verbs].join(', ')})`);
 		}
@@ -107,6 +207,8 @@ test('the route rules: recipe learnable, materials got, tools and stations befor
 			for (const g of s.goals) {
 				const id = Number(g.rest.split(' ')[0]);
 				if (g.verb === 'learn') known.add(id);
+				// A recipe item used from the bags ("Use Recipe: Brilliant Smallfish") teaches its recipe.
+				if (g.verb === 'use') for (const r of prof.recipes) if (r.recipeItem === id) known.add(r.spell);
 				if (g.verb === 'turnin' && d.quests[id] && d.quests[id].rewardSpell) for (const sp of byQuest) known.add(sp);
 				if (g.verb === 'collect' || g.verb === 'auction' || g.verb === 'buy') {
 					got.add(id);
@@ -115,7 +217,12 @@ test('the route rules: recipe learnable, materials got, tools and stations befor
 				if (g.verb === 'goto' && / nearest\b/.test(g.rest)) station = /"([^"]+)"/.exec(g.rest)[1];
 				if (g.verb === 'craft') {
 					const r = recipes.get(id);
-					if (!r) continue; // the other profession of a pair
+					if (!r) {
+						// The other profession of a pair: what it makes is got (Mining's smelts make the bars).
+						const other = Object.values(d.professions).flatMap((p) => (p && p.recipes) || []).find((x) => x.spell === id);
+						if (other && other.item) got.add(other.item);
+						continue;
+					}
 					assert.ok(known.has(id), `${at}: crafts ${r.name} before any step learns it`);
 					for (const rg of r.reagents) {
 						const part = prof.recipes.some((x) => x.item === rg.item);
@@ -241,8 +348,8 @@ test('what to keep is in the craft\'s row ("· keep them for the belts"), never 
 
 test('pair gathering rows name what is gathered: the herbs, ore or beasts of the loops', () => {
 	const rows = (name) => stepsOf(read(name)).map((s) => s.title);
-	const herb = rows('herbalism-alchemy').filter((t) => /^Pick .* until Herbalism \d+$/.test(t));
-	assert.ok(herb.length && herb.every((t) => !/^Pick until/.test(t)), 'Herbalism rows name the herbs');
+	const herb = rows('herbalism-alchemy').filter((t) => /^Gather .* until Herbalism \d+$/.test(t));
+	assert.ok(herb.length && herb.every((t) => !/^Gather until/.test(t)), 'Herbalism rows name the herbs');
 	const skin = rows('skinning-leatherworking');
 	assert.ok(skin.filter((t) => / until Skinning \d+$/.test(t)).every((t) => /^Skin beasts of level \d+-\d+ until Skinning \d+$/.test(t)), 'Skinning rows give the beasts\' levels');
 	assert.ok(skin.some((t) => /^Skin beasts for \d+ Ruined Leather Scraps$/.test(t)), 'Skin beasts for N Ruined Leather Scraps');
