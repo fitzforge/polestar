@@ -1397,6 +1397,15 @@ function Compat.IsItemEquipped(itemID)
 	return worn and true or false
 end
 
+-- Whether the main hand wears a temporary enchant (a fishing lure on the pole, a poison, a sharpening stone):
+-- GetWeaponEnchantInfo's first return; nil when the client cannot say.
+function Compat.MainHandEnchanted()
+	if not GetWeaponEnchantInfo then return nil end
+	local ok, has = pcall(GetWeaponEnchantInfo)
+	if not ok then return nil end
+	return has and true or false
+end
+
 local function learnedRank(info)
 	if not info or info.isHeader then return nil end
 	local rank, maxRank = tonumber(info.rank) or 0, tonumber(info.maxRank) or 0

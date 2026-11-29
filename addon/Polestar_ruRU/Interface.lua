@@ -1124,6 +1124,7 @@ L["South %s"] = "%s, юг"
 L["Southwest %s"] = "%s, юго-запад"
 L["West %s"] = "%s, запад"
 L["Northwest %s"] = "%s, северо-запад"
+L["Put %s on the pole"] = "Прикрепите %s к удочке"
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "Выберите награду, чтобы сдать задание."

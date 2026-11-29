@@ -486,6 +486,127 @@ emit(r)`);
 	assert.equal(out.saved, 'Skywatcher Plateau');
 });
 
+// Fitz's try12 feedback: "Put Nightcrawlers on the pole" before the trip wasted the lure (ten minutes). A fishing
+// step's lure row (`use <lure> optional lure`) shows only at one of the step's waters (the area's arrival) while the
+// main hand wears no temporary enchant (GetWeaponEnchantInfo), hides once the lure is on, comes back when it runs
+// out, and never holds the step.
+test('a lure row shows only at the step\'s water while the pole wears no lure: travelling no, arrived yes, lured no, run out yes', () => {
+	const out = engine([RED_CLOUD], { level: 3, at: [1412, 45, 60] }, `
+Polestar.Compat.GetSkillRank = function(line) if line == 356 then return 90, 150 end end
+local lure = false
+GetWeaponEnchantInfo = function() return lure, lure and 600000 or nil, lure and 0 or nil end
+Polestar.RegisterGuide({ id = "test/fish", pack = "test", title = "Fishing 75-150", category = "Professions", minLevel = 1, maxLevel = 60,
+	sections = { { skill = "Fishing", skillLine = 356, from = 75, to = 150 } }, steps = {
+	{ title = "Fish lakes and coasts until 150", section = 1, goals = {
+		{ t = "skill", skill = "Fishing", skillLine = 356, level = 150, candidates = { ${RED_CLOUD} } },
+		{ t = "use", item = 6530, itemName = "Nightcrawlers", optional = true, lure = true },
+	} },
+	{ goals = { { t = "level", level = 60 } } },
+} })
+E.SetGuide("test/fish"); stub.advance(0.6)
+local function row() return E.GetStepView(1).goals[2].status end
+local r = {}
+stub.advance(0.6); r.away = row()
+w.moveTo(1412, 45, 84); stub.advance(0.6); stub.advance(0.6); r.at = row(); r.state = N.Sample()
+local v = E.GetStepView(1).goals[2]
+r.text, r.lureView = v.text, v.lure or false
+r.line = Polestar.UI.GoalLine and Polestar.UI.GoalLine(v) or false
+w.items = w.items or {}; w.items[6530] = 5
+r.button = Polestar.QoL.Buttons.ChooseQuestItem() or false
+lure = true; stub.advance(0.6); r.lured = row()
+lure = false; stub.advance(0.6); r.expired = row()
+r.step = E.GetStepIndex()
+emit(r)`);
+	assert.equal(out.away, 'na', 'on the way: no lure row');
+	assert.equal(out.state, 'arrived');
+	assert.equal(out.at, 'active', 'at the water with no lure on the pole: the row');
+	assert.equal(out.lured, 'na', 'the lure on: no row');
+	assert.equal(out.expired, 'active', 'the lure run out: the row again');
+	assert.equal(out.step, 1, 'the row never moves the step on');
+	assert.equal(out.text, 'Put Nightcrawlers on the pole', 'the row says the action');
+	assert.equal(out.lureView, true);
+	assert.match(out.line, /Put .*Nightcrawlers.* on the pole/);
+	assert.doesNotMatch(out.line, /optional/, 'no "optional" tag on a lure row');
+	assert.equal(out.button, 6530, 'the quest item button carries the lure at the water');
+});
+
+// Fitz's try12 feedback at the Orgrimmar zeppelin tower (Fishing 135): "Near Orgrimmar, Orgrimmar · you're here" first
+// and the arrow resting in the city. A capital's water comes after the outdoor ones while one is a sensible run away;
+// open shore is "here" only at the water (inside its outline, or within 40 yards of its stands and pools), never 150
+// yards off; a water named after its zone reads by the zone's name alone.
+test('fishing: a capital\'s water ranks after the outdoor ones, "here" means at the shore, no doubled zone name', () => {
+	const ORG = withMiddle(area(1454, 'Orgrimmar', 1, box(40, 40, 60, 60), ', near = true'));
+	const COAST = withMiddle(area(1411, 'Darkspear Strand', 1, box(50, 50, 55, 55)));
+	const SHORE = withMiddle(area(1411, 'Durotar', 1, box(70, 70, 72, 72), ', near = true'));
+	const org = 'w.addMap(1454, { name = "Orgrimmar", c = 1, left = -10000, right = -11000, top = 0, bottom = -1000 })';
+	const out = engine([COAST], { level: 20, at: [1411, 10, 10], race: 'Orc' }, `
+Polestar.Compat.GetSkillRank = function(line) if line == 356 then return 135, 150 end end
+Polestar.RegisterGuide({ id = "test/fish2", pack = "test", title = "Fishing 75-150", category = "Professions", minLevel = 1, maxLevel = 60,
+	sections = { { skill = "Fishing", skillLine = 356, from = 75, to = 150 } }, steps = {
+	{ title = "Fish lakes and coasts until 150", section = 1, goals = {
+		{ t = "skill", skill = "Fishing", skillLine = 356, level = 150, candidates = { ${ORG}, ${COAST}, ${SHORE} } },
+	} },
+	{ goals = { { t = "level", level = 60 } } },
+} })
+E.SetGuide("test/fish2")
+local function list()
+	local v = E.AreaChoices(1, 1)
+	local names, here = {}, {}
+	for k, e in ipairs(v and v.list or {}) do names[k], here[k] = e.name, tostring(e.here) end
+	return table.concat(names, "|") .. "/" .. table.concat(here, "|")
+end
+local r = {}
+w.moveTo(1454, 50, 50); stub.advance(0.6); stub.advance(0.6); r.city = list()
+w.moveTo(1411, 71, 66); stub.advance(0.6); stub.advance(0.6); r.off = list() -- 200 yards from the shore's outline
+w.moveTo(1411, 71, 68.5); stub.advance(0.6); stub.advance(0.6); r.near = list() -- 75 yards off, inside open ground's old 150
+w.moveTo(1411, 70.5, 69.6); stub.advance(0.6); stub.advance(0.6); r.shore = list() -- 25 yards from its corner
+emit(r)`, org);
+	const [names, here] = out.city.split('/').map((s) => s.split('|'));
+	assert.notEqual(names[0], 'Orgrimmar', `in the city, an outdoor water first: ${out.city}`);
+	assert.equal(names[names.length - 1], 'Orgrimmar', 'the city\'s water last, by its name alone');
+	assert.ok(!names.some((n) => /Orgrimmar, Orgrimmar|Durotar, Durotar/.test(n)), out.city);
+	assert.ok(names.includes('Durotar'), `the zone-named shore by the zone's name: ${out.city}`);
+	const hereOf = (s, name) => { const [n, h] = s.split('/').map((x) => x.split('|')); return h[n.indexOf(name)] === 'true'; };
+	assert.equal(hereOf(out.near, 'Durotar'), false, '75 yards from the shore: not at the water');
+	assert.equal(hereOf(out.shore, 'Durotar'), true, 'at the shore: you\'re here');
+	assert.equal(here[names.indexOf('Orgrimmar')], 'true', 'in the city\'s canal outline it still says here, ranked last');
+});
+
+// Fitz (try12): the arrow points at a fishing stand, a land point at the water's edge in cast range, never the middle
+// of the lake; "you're here" within 20 yards of a stand. A water's minutes are its best stand's planner cost.
+test('fishing stands: the arrow leads to the planner\'s best stand, rests at the nearest inside; here within 20 yards of one', () => {
+	const LAKE = withMiddle(area(1412, 'Red Cloud Mesa', 1, box(40, 78, 50, 90), ', aid = 404, stands = "40,80;50,88"'));
+	const out = engine([LAKE], { level: 10, at: [1412, 45, 60] }, `
+Polestar.Compat.GetSkillRank = function(line) if line == 356 then return 112, 150 end end
+Polestar.Nav.EstimateTravel = function(from, to)
+	if math.abs(to.x - 50) < 0.2 and math.abs(to.y - 88) < 0.2 then return 120 end -- a road to the far stand
+	return 600
+end
+Polestar.RegisterGuide({ id = "test/stands", pack = "test", title = "Fishing 75-150", category = "Professions", minLevel = 1, maxLevel = 60,
+	sections = { { skill = "Fishing", skillLine = 356, from = 75, to = 150 } }, steps = {
+	{ title = "Fish lakes and coasts until 150", section = 1, goals = {
+		{ t = "skill", skill = "Fishing", skillLine = 356, level = 150, candidates = { ${LAKE} } },
+	} },
+	{ goals = { { t = "level", level = 60 } } },
+} })
+E.SetGuide("test/stands"); stub.advance(0.6)
+local function at()
+	local g = E.GetStepView(1).goals[1]
+	local v = E.AreaChoices(1, 1)
+	return { x = g.x or false, y = g.y or false, here = v and v.list[1] and v.list[1].here or false, minutes = v and v.list[1] and v.list[1].minutes or false }
+end
+local r = {}
+r.away = at()
+w.moveTo(1412, 45, 84); stub.advance(0.6); stub.advance(0.6); r.middle = at() -- in the subzone, 100 yards from a stand
+w.moveTo(1412, 40.2, 80.2); stub.advance(0.6); stub.advance(0.6); r.stand = at() -- at the first stand
+emit(r)`);
+	assert.deepEqual([out.away.x, out.away.y], [50, 88], 'outside: the stand the planner reaches first');
+	assert.equal(out.away.minutes, 2, 'its minutes are that stand\'s planner cost');
+	assert.equal(out.middle.here, false, 'in the subzone but away from the water\'s edge: not here');
+	assert.equal(out.stand.here, true, 'at a stand: here');
+	assert.deepEqual([out.stand.x, out.stand.y], [40, 80], 'inside: the nearest stand');
+});
+
 // Main, 0.4.4: the area the player stands in stays first while its gathering time is within 10% of the best one's
 // (travel plus gathering), marked Best too; once first it stays until it falls 25% behind (no flip mid-sweep); then
 // it takes 10% again to come back. A pick of theirs always comes first. The arrow follows the first row.

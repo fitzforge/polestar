@@ -1053,6 +1053,7 @@ L["South %s"] = "%s, sur"
 L["Southwest %s"] = "%s, suroeste"
 L["West %s"] = "%s, oeste"
 L["Northwest %s"] = "%s, noroeste"
+L["Put %s on the pole"] = "Pon %s en la caña"
 
 -- Core/Guides.lua
 L["Needs Polestar %s or newer."] = "Requiere Polestar %s o posterior."

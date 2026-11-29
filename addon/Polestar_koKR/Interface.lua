@@ -1141,6 +1141,7 @@ L["South %s"] = "남쪽 %s"
 L["Southwest %s"] = "남서쪽 %s"
 L["West %s"] = "서쪽 %s"
 L["Northwest %s"] = "북서쪽 %s"
+L["Put %s on the pole"] = "낚싯대에 %s 달기"
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "보상을 선택해 제출을 마치십시오."

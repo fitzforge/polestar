@@ -1141,6 +1141,7 @@ L["South %s"] = "%s, sur"
 L["Southwest %s"] = "%s, suroeste"
 L["West %s"] = "%s, oeste"
 L["Northwest %s"] = "%s, noroeste"
+L["Put %s on the pole"] = "Pon %s en la caña"
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "Elige una recompensa para entregar la misión."

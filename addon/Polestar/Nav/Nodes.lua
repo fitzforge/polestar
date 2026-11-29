@@ -20,6 +20,8 @@
 --   Nodes.GuideOn(id), GuideSet(id, on)  a guide's own switch (CharState `gatherSpawns`: only the guides turned off)
 --   Nodes.KindsOf(want)               -> kind indexes (NodeData.kinds) a want (Engine's Own.nodeWant) shows
 --   Nodes.Selected()                  -> the kind indexes shown now (sorted), for the tests
+--   Nodes.Near(names, c, wx, wy, yd)  -> whether a spawn of the kinds named ("Sagefish School,Floating Debris": a
+--                                        water's `nodes`) lies within yd yards of the world point (Engine's shore rule)
 --   Nodes.stats                       { mmDraws, mmVisited, mmShown, worldDraws, worldShown, redraws } (tests, diagnostics)
 
 local ADDON, ns = ...
@@ -246,6 +248,30 @@ local function storeOf(key)
 		end
 	end
 	return s
+end
+
+local NONE = {}
+function Nodes.Near(names, c, wx, wy, yards)
+	kindList()
+	local r2 = yards * yards
+	for name in tostring(names or ""):gmatch("[^,]+") do
+		local i = byName[name]
+		local s = i and storeOf(i)
+		local gc = s and s.grid[c]
+		if gc then
+			for gx = floor((wx - yards) / CELL), floor((wx + yards) / CELL) do
+				local col = gc[gx]
+				if col then
+					for gy = floor((wy - yards) / CELL), floor((wy + yards) / CELL) do
+						for _, n in ipairs(col[gy] or NONE) do
+							if (s.x[n] - wx) ^ 2 + (s.y[n] - wy) ^ 2 <= r2 then return true end
+						end
+					end
+				end
+			end
+		end
+	end
+	return false
 end
 
 ---------------------------------------------------------------------------

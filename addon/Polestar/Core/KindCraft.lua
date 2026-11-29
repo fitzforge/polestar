@@ -736,14 +736,15 @@ end
 -- An area's name parts from its candidate (docs/GUIDE_FORMAT.md "Gathering areas"), for the sentences that carry an
 -- open ground's name mid-line ("Roam near Razor Hill, Durotar, for Copper Ore"): its subzone in the player's language
 -- (ns.Names.Area by its AreaTable id, else the guide's English), its zone, and whether it is open ground named after
--- that subzone (`near`). The name a line starts with is the Engine's own (AreaChoices' `name`: "Near Razor Hill,
--- Durotar", "Red Cloud Mesa"). -> place, zone, near
+-- that subzone (`near`; not when the subzone is the zone itself: "Orgrimmar", never "Near Orgrimmar, Orgrimmar"). The
+-- name a line starts with is the Engine's own (AreaChoices' `name`: "Near Razor Hill, Durotar", "Red Cloud Mesa").
+-- -> place, zone, near
 function KC.AreaParts(c)
 	if type(c) ~= "table" then return nil end
 	local N = ns.Names
 	local place = (Engine.AreaPlace and Engine.AreaPlace(c)) or (c.aid and N and N.Area and N.Area(c.aid)) or c.area or ""
 	local zone = c.map and C().GetMapName and C().GetMapName(c.map) or ""
-	return place, zone, c.near and true or false
+	return place, zone, (c.near and place:lower() ~= zone:lower()) and true or false
 end
 
 -- A gathering area goal's choices for the window (Engine.AreaChoices, docs/GUIDE_FORMAT.md "Gathering areas"): the
