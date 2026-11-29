@@ -780,9 +780,6 @@ L["Kept for %s"] = "留给 %s"
 L["Hand in %s to %s, who walks around here: look inside the circle on the map"] = "把 %s 交还给 %s，此人在附近走动：在地图上的圆圈里找"
 L["A quest you carry that the route does not work here: its work is nearby."] = "你身上的一个任务，路线不在这里做：它的目标就在附近。"
 L["%s at %s"] = "%2$s 处的 %1$s"
--- L["Buy a rune at %s"] = ""
--- L["Buy a rune and cast %s to save about %s"] = ""
--- L["You are out of Runes of Teleportation and this vendor sells them: buying one and teleporting beats the flight on your route."] = ""
 L["Buy a rune at %s"] = "在%s处购买符文"
 L["Buy a rune and cast %s to save about %s"] = "购买符文并施放%s，约可节省%s"
 L["You are out of Runes of Teleportation and this vendor sells them: buying one and teleporting beats the flight on your route."] = "你的传送符文用完了，而这位商人有售：买一个再传送比你路线上的飞行更快。"
@@ -1874,7 +1871,6 @@ L["Dungeons are turned off (Settings > Discovery > Lookup)."] = "地下城已关
 -- Dungeons/Pickup.lua
 L["Quest giver"] = "任务给予者"
 L["In your log already: %s"] = "已在任务日志中：%s"
-L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] = "通关后：在本指南结尾或地下城页面选择“交还任务”。"
 L["%s: pick up the quests"] = "%s：接受任务"
 L["Pick up the quests from level %d"] = "从 %d 级起接受任务"
 L["Pick up the quests (%d now · %d at level %d)"] = "接受任务（现在 %d 个 · %d 个在 %d 级）"
@@ -1886,7 +1882,8 @@ L["Level %d: you can take %s now. Its giver is marked on your map; pick up the q
 L["Leads to %s."] = "通往%s。"
 L["Needed for %s."] = "是%s的前置任务。"
 L["%s offers one of these a week: take it if it is this week's."] = "%s每周提供其中一个任务：如果是本周的就接取。"
-L["%d of this guide's %d steps are prerequisite quests (about %s)."] = "本指南有 %d 个步骤是前置任务（共 %d 个步骤，约 %s）。"
+L["After the run: Hand in the quests"] = "副本结束后：交还任务"
+L["Prerequisite quests first, about %s."] = "先做前置任务，约 %s。"
 
 -- Dungeons/Handin.lua
 L["Not finished yet: %s"] = "尚未完成：%s"
@@ -2089,7 +2086,6 @@ L["Finish %s first: the guide picks up by itself then."] = "先完成%s：指南
 L["Guide complete"] = "指南完成"
 L["Choose where to level next."] = "选择下一个练级地点。"
 L["Choose your path"] = "选择你的路线"
-L["After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there."] = "通关后：带你去交还此地下城任务及后续任务的指南。"
 L["Hand in the quests"] = "交还任务"
 L["Up next"] = "接下来"
 L["Continue"] = "继续"
@@ -2292,6 +2288,8 @@ L["Or follow your own quests: Free mode"] = "或者跟随你自己的任务：�
 L["No quests to lead to"] = "没有可前往的任务"
 L["Pick up quests and Free mode leads you to them."] = "接取任务，自由模式会带你前往。"
 L["Return to %s"] = "返回%s"
+L["Quests picked up"] = "任务已接取"
+L["After the run: hand them in and take the follow-ups."] = "副本结束后：交还任务并接取后续任务。"
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "乘升降梯前往%s"
@@ -2414,7 +2412,6 @@ L["Suggested"] = "推荐"
 L["The guides window only. Click to pick a size; right-click to reset."] = "仅限指南窗口。点击选择大小；右键点击重置。"
 L["Quests in"] = "任务地区"
 L["Passes through"] = "途经"
--- L["%s: optional class quests"] = ""
 L["%s: optional class quests"] = "%s：可选职业任务"
 
 -- UI/Lookup.lua
@@ -3276,7 +3273,6 @@ L["The language Polestar shows."] = "Polestar 显示的语言。"
 L["Routes may start with a Teleport spell you know when it is faster: a mage's city teleports, a druid's Moonglade, or a shaman's Astral Recall (like a second Hearthstone). A city teleport needs a Rune of Teleportation in your bags, unless a talent does away with it (Reagent Economy)."] = "如果更快，路线可以从你会的传送法术开始：法师的城市传送、德鲁伊的月光林地，或萨满的星界传送（相当于第二块炉石）。城市传送需要背包里有传送符文，除非有天赋免除它（材料节约）。"
 L["Say when I've outlevelled a guide"] = "我的等级超过指南时提醒"
 L["A notice in the guide window, once per guide each session, when your level is past the guide's, with a guide that fits your level. Off: no notice; the guide stays as it is."] = "当你的等级超过指南的等级时，在指南窗口显示提醒，每个指南每次登录一次，并附上适合你等级的指南。关闭：不提醒；指南保持不变。"
--- L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one, when buying it and teleporting beats the route."] = ""
 L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one, when buying it and teleporting beats the route."] = "对于没有传送符文的法师，当购买并传送比路线更快时，也显示附近出售符文的商人。"
 
 -- Rares/Rares.lua
@@ -4185,8 +4181,6 @@ L["Every quest in your log is part of your route."] = "任务日志中的所有�
 L["No guide of your route takes, works or hands these in. Keep the ones you want; Abandon asks in the game's own window first."] = "路线中没有任何指南会接取、完成或交还这些任务。保留你想要的；“放弃”会先在游戏自身的窗口中确认。"
 L["Finished: no guide of your route hands it in"] = "已完成：路线中没有指南会交还它"
 L["Not in any guide of your route"] = "不在你路线中的任何指南里"
--- L["Guide me opens a travel order for all finished quests in your log, including those kept for a later guide."] = ""
--- L["Every finished quest in your log, including those on your route. Guide me estimates a travel order; quests with unknown locations stay listed for manual hand-in. A grey one gives almost no XP any more."] = ""
 L["Guide me opens a travel order for all finished quests in your log, including those kept for a later guide."] = "“指引我”会为任务日志中所有已完成的任务打开路线顺序，包括留给之后指南的任务。"
 L["Every finished quest in your log, including those on your route. Guide me estimates a travel order; quests with unknown locations stay listed for manual hand-in. A grey one gives almost no XP any more."] = "任务日志中每个已完成的任务，包括你路线上的任务。“指引我”会估算路线顺序；位置未知的任务仍留在列表中供手动交还。灰色任务几乎不再给经验。"
 
@@ -5088,8 +5082,6 @@ L["On the window's edge"] = "窗口边缘"
 L["Rows under the step for quests you still have to finish or hand in off the route: ones a guide update left behind you, and finished quests no guide ahead takes in. Off, the guide window's menu still lists the finished ones under Hand in finished quests."] = "在步骤下方为路线之外仍需完成或交还的任务显示行：指南更新后落在你身后的任务，以及之后没有指南会交还的已完成任务。关闭后，指南窗口菜单仍会在“交还已完成的任务”下列出已完成的任务。"
 L["XP line"] = "经验行"
 L["The line under the steps: XP per hour, time to level and your pace. Boosted Rest keeps its own line."] = "步骤下方的一行：每小时经验、升级时间和你的节奏。强化休息保留自己的一行。"
--- L["Quest log notices"] = ""
--- L["The lines about your quest log: quests that aren't part of your route, on the step and when a guide is complete, and finished quests no guide ahead takes in. Off, the guide window's menu still has Clean up quest log and Hand in finished quests."] = ""
 L["Quest log notices"] = "任务日志提示"
 L["The lines about your quest log: quests that aren't part of your route, on the step and when a guide is complete, and finished quests no guide ahead takes in. Off, the guide window's menu still has Clean up quest log and Hand in finished quests."] = "关于任务日志的提示行：不在你路线上的任务（在步骤中以及指南完成时），以及之后没有指南会接收的已完成任务。关闭后，指南窗口的菜单中仍有“清理任务日志”和“交还已完成的任务”。"
 
@@ -5745,22 +5737,7 @@ L["kept for %s"] = "留给 %s"
 L["kept"] = "保留"
 L["Kept for %s: the route hands it in there."] = "留给 %s：路线会在那里交还。"
 
--- Lookup/Handins.lua
--- L["No quests in your log are ready to hand in."] = ""
--- L["Wait until combat ends to load the quest data."] = ""
--- L["The hand-in guide could not load. Check that the Polestar_Handins addon is installed and enabled."] = ""
-
--- UI/QuestLinks.lua
--- L["Start quest guide"] = ""
--- L["Click to show quest guide actions."] = ""
-
 -- Handins.lua
--- L["Travel time to this hand-in is unknown. Its location is still shown."] = ""
--- L["Hand-ins without a known location"] = ""
--- L["Refining the travel order. Travel times are estimates."] = ""
--- L["Travel estimates are incomplete. The order uses the estimates available and approximate distances."] = ""
--- L["Waiting for your quest log."] = ""
--- L["The hand-in guide could not load. Check that the Polestar_Codex addon is installed and enabled."] = ""
 L["No quests in your log are ready to hand in."] = "任务日志中没有可交还的任务。"
 L["Wait until combat ends to load the quest data."] = "请等战斗结束后再加载任务数据。"
 L["The hand-in guide could not load. Check that the Polestar_FreeMode addon is installed and enabled."] = "交还任务指南无法加载。请检查插件 Polestar_FreeMode 是否已安装并启用。"
@@ -5802,12 +5779,9 @@ L["Free mode stops listing this quest. The menu's Bring back left-out quests lis
 
 -- UI/GuideFrameKindDungeon.lua
 L["Level %d: come back at %d"] = "等级 %d：%d 级再来"
-L["Needs %s"] = "需要 %s"
 L["A guide to the key or attunement you still need, ending at the entrance."] = "为你仍需要的钥匙或任务链准入提供的指引，终点是入口。"
-L["1 of this dungeon's quests is left out because you skipped it"] = "本副本有 1 个任务因你跳过而被排除"
-L["%d of this dungeon's quests are left out because you skipped them"] = "本副本有 %d 个任务因你跳过而被排除"
 L["Review"] = "查看"
-L["instances this hour: %d of %d"] = "本小时副本：%d / %d"
+L["Left out: you skipped them"] = "已略过：你跳过了它们"
 
 -- UI/DungeonTracker.lua
 L["%d / %d bosses"] = "首领 %d / %d"
@@ -5824,6 +5798,7 @@ L["loot it"] = "去拾取"
 L["starts a quest"] = "开始任务"
 L["Loot now"] = "立即拾取"
 L["%s · quests"] = "%s · 任务"
+
 -- UI/GuideFrameKindCraft.lua
 L["%d made"] = "已制作 %d"
 L["%d ready"] = "%d 份就绪"
@@ -5860,8 +5835,6 @@ L["+%d each"] = "每次 +%d"
 L["+%d once"] = "一次 +%d"
 L["+%d reputation"] = "声望 +%d"
 L["A long farm: bought instead"] = "刷取太久：改为购买"
-L["Expert"] = "专家"
-L["Green"] = "绿色"
 L["More reputation"] = "更多声望"
 L["Next turn-in: %d more %s"] = "下次上交：还差 %d 个%s"
 L["Open list"] = "打开清单"
@@ -5870,6 +5843,18 @@ L["Turn in %d now"] = "现在上交 %d 次"
 L["once"] = "一次"
 L["repeats"] = "可重复"
 L["%d more"] = "还差 %d"
+-- L["%d / %d"] = ""
+
+-- Layouts/Atlas/Atlas.lua
+-- L["Get ahead, if possible"] = ""
+-- L["Still open from steps you have passed"] = ""
+-- L["1 quest off-guide"] = ""
+-- L["%d quests off-guide"] = ""
+-- L["View"] = ""
+-- L["Training due"] = ""
+-- L["New spells at your class trainer"] = ""
+-- L["Optional objectives during this step"] = ""
+-- L["Class quest"] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Set Polestar up again, a page at a time. Each choice works at once."] = "逐页重新设置 Polestar。每项选择立即生效。"
@@ -6148,3 +6133,12 @@ L["%d more"] = "还差 %d"
 -- L["Max height"] = "最大高度"
 -- L["%s: on this step"] = "%s：在此步骤"
 -- L["Your own quests as a guide, in a tab of its own: the arrow leads to the nearest one, then the next (/polestar free)."] = "把你自己的任务当作指南，在单独的标签页中：箭头指向最近的任务，然后是下一个（/polestar free）。"
+-- L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] = "通关后：在本指南结尾或地下城页面选择“交还任务”。"
+-- L["%d of this guide's %d steps are prerequisite quests (about %s)."] = "本指南有 %d 个步骤是前置任务（共 %d 个步骤，约 %s）。"
+-- L["After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there."] = "通关后：带你去交还此地下城任务及后续任务的指南。"
+-- L["Needs %s"] = "需要 %s"
+-- L["1 of this dungeon's quests is left out because you skipped it"] = "本副本有 1 个任务因你跳过而被排除"
+-- L["%d of this dungeon's quests are left out because you skipped them"] = "本副本有 %d 个任务因你跳过而被排除"
+-- L["instances this hour: %d of %d"] = "本小时副本：%d / %d"
+-- L["Expert"] = "专家"
+-- L["Green"] = "绿色"

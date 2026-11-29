@@ -892,9 +892,6 @@ L["Kept for %s"] = "Gardée pour %s"
 L["Hand in %s to %s, who walks around here: look inside the circle on the map"] = "Rendez %s à %s, qui se promène par ici : cherchez dans le cercle sur la carte"
 L["A quest you carry that the route does not work here: its work is nearby."] = "Une quête que vous avez et que l'itinéraire ne fait pas ici : son objectif est tout près."
 L["%s at %s"] = "%s à %s"
--- L["Buy a rune at %s"] = ""
--- L["Buy a rune and cast %s to save about %s"] = ""
--- L["You are out of Runes of Teleportation and this vendor sells them: buying one and teleporting beats the flight on your route."] = ""
 L["Buy a rune at %s"] = "Acheter une rune auprès de %s"
 L["Buy a rune and cast %s to save about %s"] = "Achetez une rune et lancez %s pour gagner environ %s"
 L["You are out of Runes of Teleportation and this vendor sells them: buying one and teleporting beats the flight on your route."] = "Vous n'avez plus de Runes de téléportation et ce marchand en vend : en acheter une et vous téléporter bat le vol de votre itinéraire."
@@ -1985,7 +1982,6 @@ L["Dungeons are turned off (Settings > Discovery > Lookup)."] = "Les donjons son
 -- Dungeons/Pickup.lua
 L["Quest giver"] = "Donneur de quête"
 L["In your log already: %s"] = "Déjà dans votre journal : %s"
-L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] = "Après le donjon : choisissez Rendre les quêtes à la fin de ce guide ou sur la page du donjon."
 L["%s: pick up the quests"] = "%s : prendre les quêtes"
 L["Pick up the quests from level %d"] = "Prendre les quêtes à partir du niveau %d"
 L["Pick up the quests (%d now · %d at level %d)"] = "Prendre les quêtes (%d maintenant · %d au niveau %d)"
@@ -1997,7 +1993,8 @@ L["Level %d: you can take %s now. Its giver is marked on your map; pick up the q
 L["Leads to %s."] = "Mène à %s."
 L["Needed for %s."] = "Requise pour %s."
 L["%s offers one of these a week: take it if it is this week's."] = "%s propose une de ces quêtes par semaine : prenez-la si c'est celle de cette semaine."
-L["%d of this guide's %d steps are prerequisite quests (about %s)."] = "%d des %d étapes de ce guide sont des quêtes prérequises (environ %s)."
+L["After the run: Hand in the quests"] = "Après le donjon : Rendre les quêtes"
+L["Prerequisite quests first, about %s."] = "D'abord des quêtes prérequises, environ %s."
 
 -- Dungeons/Handin.lua
 L["Not finished yet: %s"] = "Pas encore terminée : %s"
@@ -2200,7 +2197,6 @@ L["Finish %s first: the guide picks up by itself then."] = "Terminez d'abord %s 
 L["Guide complete"] = "Guide terminé"
 L["Choose where to level next."] = "Choisissez où progresser ensuite."
 L["Choose your path"] = "Choisissez votre voie"
-L["After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there."] = "Après le donjon : un guide vers les lieux où rendre ses quêtes, et les suites sur place."
 L["Hand in the quests"] = "Rendre les quêtes"
 L["Up next"] = "À suivre"
 L["Continue"] = "Continuer"
@@ -2403,6 +2399,8 @@ L["Or follow your own quests: Free mode"] = "Ou suivez vos propres quêtes : mod
 L["No quests to lead to"] = "Aucune quête où vous mener"
 L["Pick up quests and Free mode leads you to them."] = "Prenez des quêtes et le mode libre vous y mène."
 L["Return to %s"] = "Retour à %s"
+L["Quests picked up"] = "Quêtes récupérées"
+L["After the run: hand them in and take the follow-ups."] = "Après le donjon : rendez-les et prenez les suites."
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "Ascenseur vers %s"
@@ -2525,7 +2523,6 @@ L["Suggested"] = "Suggéré"
 L["The guides window only. Click to pick a size; right-click to reset."] = "La fenêtre des guides seulement. Cliquez pour choisir une taille ; clic droit pour réinitialiser."
 L["Quests in"] = "Quêtes dans"
 L["Passes through"] = "Traverse"
--- L["%s: optional class quests"] = ""
 L["%s: optional class quests"] = "%s : quêtes de classe facultatives"
 
 -- UI/Lookup.lua
@@ -3387,7 +3384,6 @@ L["General"] = "Général"
 L["The language Polestar shows."] = "La langue qu'affiche Polestar."
 L["Say when I've outlevelled a guide"] = "Signaler quand j'ai dépassé le niveau d'un guide"
 L["A notice in the guide window, once per guide each session, when your level is past the guide's, with a guide that fits your level. Off: no notice; the guide stays as it is."] = "Un avis dans la fenêtre du guide, une fois par guide à chaque session, quand votre niveau dépasse celui du guide, avec un guide adapté à votre niveau. Désactivé : pas d'avis ; le guide reste tel quel."
--- L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one, when buying it and teleporting beats the route."] = ""
 L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one, when buying it and teleporting beats the route."] = "Pour un mage sans Rune de téléportation, aussi un marchand proche qui en vend, quand l'acheter et se téléporter bat l'itinéraire."
 
 -- Rares/Rares.lua
@@ -4296,8 +4292,6 @@ L["Every quest in your log is part of your route."] = "Chaque quête de votre jo
 L["No guide of your route takes, works or hands these in. Keep the ones you want; Abandon asks in the game's own window first."] = "Aucun guide de votre itinéraire ne les prend, ne les fait ni ne les rend. Gardez celles que vous voulez ; Abandonner demande d'abord dans la fenêtre du jeu."
 L["Finished: no guide of your route hands it in"] = "Terminée : aucun guide de votre itinéraire ne la rend"
 L["Not in any guide of your route"] = "Dans aucun guide de votre itinéraire"
--- L["Guide me opens a travel order for all finished quests in your log, including those kept for a later guide."] = ""
--- L["Every finished quest in your log, including those on your route. Guide me estimates a travel order; quests with unknown locations stay listed for manual hand-in. A grey one gives almost no XP any more."] = ""
 L["Guide me opens a travel order for all finished quests in your log, including those kept for a later guide."] = "« Me guider » ouvre un ordre de trajet pour toutes les quêtes terminées de votre journal, y compris celles gardées pour un guide ultérieur."
 L["Every finished quest in your log, including those on your route. Guide me estimates a travel order; quests with unknown locations stay listed for manual hand-in. A grey one gives almost no XP any more."] = "Chaque quête terminée de votre journal, y compris celles de votre itinéraire. « Me guider » estime un ordre de trajet ; les quêtes sans emplacement connu restent listées pour être rendues à la main. Une quête grise ne rapporte presque plus de XP."
 
@@ -5199,8 +5193,6 @@ L["On the window's edge"] = "Sur le bord de la fenêtre"
 L["Rows under the step for quests you still have to finish or hand in off the route: ones a guide update left behind you, and finished quests no guide ahead takes in. Off, the guide window's menu still lists the finished ones under Hand in finished quests."] = "Des lignes sous l'étape pour les quêtes qu'il vous reste à terminer ou à rendre hors de l'itinéraire : celles qu'une mise à jour du guide a laissées derrière vous, et les quêtes terminées qu'aucun guide à venir ne rend. Désactivé, le menu de la fenêtre du guide liste toujours les terminées sous Rendre les quêtes terminées."
 L["XP line"] = "Ligne d'XP"
 L["The line under the steps: XP per hour, time to level and your pace. Boosted Rest keeps its own line."] = "La ligne sous les étapes : XP par heure, temps avant le niveau et votre rythme. Repos amplifié garde sa propre ligne."
--- L["Quest log notices"] = ""
--- L["The lines about your quest log: quests that aren't part of your route, on the step and when a guide is complete, and finished quests no guide ahead takes in. Off, the guide window's menu still has Clean up quest log and Hand in finished quests."] = ""
 L["Quest log notices"] = "Notes du journal de quêtes"
 L["The lines about your quest log: quests that aren't part of your route, on the step and when a guide is complete, and finished quests no guide ahead takes in. Off, the guide window's menu still has Clean up quest log and Hand in finished quests."] = "Les lignes sur votre journal de quêtes : les quêtes hors de votre itinéraire, sur l'étape et quand un guide est terminé, et les quêtes terminées qu'aucun guide à venir ne reprend. Désactivé, le menu de la fenêtre du guide garde Nettoyer le journal des quêtes et Rendre les quêtes terminées."
 
@@ -5857,22 +5849,7 @@ L["kept for %s"] = "gardée pour %s"
 L["kept"] = "gardée"
 L["Kept for %s: the route hands it in there."] = "Gardée pour %s : l'itinéraire la rend là-bas."
 
--- Lookup/Handins.lua
--- L["No quests in your log are ready to hand in."] = ""
--- L["Wait until combat ends to load the quest data."] = ""
--- L["The hand-in guide could not load. Check that the Polestar_Handins addon is installed and enabled."] = ""
-
--- UI/QuestLinks.lua
--- L["Start quest guide"] = ""
--- L["Click to show quest guide actions."] = ""
-
 -- Handins.lua
--- L["Travel time to this hand-in is unknown. Its location is still shown."] = ""
--- L["Hand-ins without a known location"] = ""
--- L["Refining the travel order. Travel times are estimates."] = ""
--- L["Travel estimates are incomplete. The order uses the estimates available and approximate distances."] = ""
--- L["Waiting for your quest log."] = ""
--- L["The hand-in guide could not load. Check that the Polestar_Codex addon is installed and enabled."] = ""
 L["No quests in your log are ready to hand in."] = "Aucune quête de votre journal n'est prête à être rendue."
 L["Wait until combat ends to load the quest data."] = "Attendez la fin du combat pour charger les données des quêtes."
 L["The hand-in guide could not load. Check that the Polestar_FreeMode addon is installed and enabled."] = "Le guide des quêtes à rendre n'a pas pu se charger. Vérifiez que l'addon Polestar_FreeMode est installé et activé."
@@ -5914,12 +5891,9 @@ L["Free mode stops listing this quest. The menu's Bring back left-out quests lis
 
 -- UI/GuideFrameKindDungeon.lua
 L["Level %d: come back at %d"] = "Niveau %d : revenez au niveau %d"
-L["Needs %s"] = "Nécessite %s"
 L["A guide to the key or attunement you still need, ending at the entrance."] = "Un guide pour la clé ou l'harmonisation qu'il vous manque encore, jusqu'à l'entrée."
-L["1 of this dungeon's quests is left out because you skipped it"] = "1 quête de ce donjon est écartée car vous l'avez passée"
-L["%d of this dungeon's quests are left out because you skipped them"] = "%d quêtes de ce donjon sont écartées car vous les avez passées"
 L["Review"] = "Voir"
-L["instances this hour: %d of %d"] = "instances cette heure : %d sur %d"
+L["Left out: you skipped them"] = "Laissées de côté : vous les avez passées"
 
 -- UI/DungeonTracker.lua
 L["%d / %d bosses"] = "%d / %d boss"
@@ -5936,6 +5910,7 @@ L["loot it"] = "à ramasser"
 L["starts a quest"] = "lance une quête"
 L["Loot now"] = "À ramasser"
 L["%s · quests"] = "%s · quêtes"
+
 -- UI/GuideFrameKindCraft.lua
 L["%d made"] = "%d fabriqués"
 L["%d ready"] = "%d prêtes"
@@ -5972,8 +5947,6 @@ L["+%d each"] = "+%d à chaque fois"
 L["+%d once"] = "+%d une fois"
 L["+%d reputation"] = "+%d de réputation"
 L["A long farm: bought instead"] = "Récolte longue : achetée à la place"
-L["Expert"] = "Expert"
-L["Green"] = "Vert"
 L["More reputation"] = "Plus de réputation"
 L["Next turn-in: %d more %s"] = "Prochaine remise : encore %d %s"
 L["Open list"] = "Ouvrir la liste"
@@ -5982,6 +5955,18 @@ L["Turn in %d now"] = "Rendre %d maintenant"
 L["once"] = "une fois"
 L["repeats"] = "répétable"
 L["%d more"] = "%d de plus"
+-- L["%d / %d"] = ""
+
+-- Layouts/Atlas/Atlas.lua
+-- L["Get ahead, if possible"] = ""
+-- L["Still open from steps you have passed"] = ""
+-- L["1 quest off-guide"] = ""
+-- L["%d quests off-guide"] = ""
+-- L["View"] = ""
+-- L["Training due"] = ""
+-- L["New spells at your class trainer"] = ""
+-- L["Optional objectives during this step"] = ""
+-- L["Class quest"] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Set Polestar up again, a page at a time. Each choice works at once."] = "Reconfigurer Polestar, une page à la fois. Chaque choix s'applique tout de suite."
@@ -6298,3 +6283,12 @@ L["%d more"] = "%d de plus"
 -- L["Max height"] = "Hauteur max."
 -- L["%s: on this step"] = "%s : à cette étape"
 -- L["Your own quests as a guide, in a tab of its own: the arrow leads to the nearest one, then the next (/polestar free)."] = "Vos propres quêtes comme guide, dans un onglet à part : la flèche mène à la plus proche, puis à la suivante (/polestar free)."
+-- L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] = "Après le donjon : choisissez Rendre les quêtes à la fin de ce guide ou sur la page du donjon."
+-- L["%d of this guide's %d steps are prerequisite quests (about %s)."] = "%d des %d étapes de ce guide sont des quêtes prérequises (environ %s)."
+-- L["After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there."] = "Après le donjon : un guide vers les lieux où rendre ses quêtes, et les suites sur place."
+-- L["Needs %s"] = "Nécessite %s"
+-- L["1 of this dungeon's quests is left out because you skipped it"] = "1 quête de ce donjon est écartée car vous l'avez passée"
+-- L["%d of this dungeon's quests are left out because you skipped them"] = "%d quêtes de ce donjon sont écartées car vous les avez passées"
+-- L["instances this hour: %d of %d"] = "instances cette heure : %d sur %d"
+-- L["Expert"] = "Expert"
+-- L["Green"] = "Vert"

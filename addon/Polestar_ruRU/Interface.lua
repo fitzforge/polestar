@@ -863,9 +863,6 @@ L["Kept for %s"] = "Оставлено для «%s»"
 L["Hand in %s to %s, who walks around here: look inside the circle on the map"] = "Сдайте «%s»: %s ходит поблизости, ищите внутри круга на карте"
 L["A quest you carry that the route does not work here: its work is nearby."] = "Задание из вашего журнала, которое маршрут здесь не выполняет: его цель рядом."
 L["%s at %s"] = "%s у %s"
--- L["Buy a rune at %s"] = ""
--- L["Buy a rune and cast %s to save about %s"] = ""
--- L["You are out of Runes of Teleportation and this vendor sells them: buying one and teleporting beats the flight on your route."] = ""
 L["Buy a rune at %s"] = "Купить руну у %s"
 L["Buy a rune and cast %s to save about %s"] = "Купите руну и примените %s — это сэкономит около %s"
 L["You are out of Runes of Teleportation and this vendor sells them: buying one and teleporting beats the flight on your route."] = "У вас закончились Руны телепортации, а этот торговец их продает: купить одну и телепортироваться быстрее, чем перелет по маршруту."
@@ -1957,7 +1954,6 @@ L["Dungeons are turned off (Settings > Discovery > Lookup)."] = "Подземе�
 -- Dungeons/Pickup.lua
 L["Quest giver"] = "Дающий задание"
 L["In your log already: %s"] = "Уже в журнале: %s"
-L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] = "После прохождения: выберите «Сдать задания» в конце этого руководства или на странице подземелья."
 L["%s: pick up the quests"] = "%s: взять задания"
 L["Pick up the quests from level %d"] = "Взять задания с уровня %d"
 L["Pick up the quests (%d now · %d at level %d)"] = "Взять задания (%d сейчас · %d на уровне %d)"
@@ -1969,7 +1965,8 @@ L["Level %d: you can take %s now. Its giver is marked on your map; pick up the q
 L["Leads to %s."] = "Ведет к %s."
 L["Needed for %s."] = "Нужно для %s."
 L["%s offers one of these a week: take it if it is this week's."] = "%s выдаёт одно из этих заданий в неделю: возьмите его, если оно на этой неделе."
-L["%d of this guide's %d steps are prerequisite quests (about %s)."] = "%d из %d шагов этого руководства — предварительные задания (примерно %s)."
+L["After the run: Hand in the quests"] = "После подземелья: сдать задания"
+L["Prerequisite quests first, about %s."] = "Сначала предварительные задания, примерно %s."
 
 -- Dungeons/Handin.lua
 L["Not finished yet: %s"] = "Еще не выполнено: %s"
@@ -2172,7 +2169,6 @@ L["Finish %s first: the guide picks up by itself then."] = "Сначала за�
 L["Guide complete"] = "Гайд завершен"
 L["Choose where to level next."] = "Выберите, где качаться дальше."
 L["Choose your path"] = "Выберите путь"
-L["After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there."] = "После прохождения: гайд к местам сдачи заданий подземелья и последующим заданиям."
 L["Hand in the quests"] = "Сдать задания"
 L["Up next"] = "Далее"
 L["Continue"] = "Продолжить"
@@ -2375,6 +2371,8 @@ L["Or follow your own quests: Free mode"] = "Или следуйте своим 
 L["No quests to lead to"] = "Нет заданий, к которым вести"
 L["Pick up quests and Free mode leads you to them."] = "Возьмите задания, и свободный режим проведет вас к ним."
 L["Return to %s"] = "Вернуться к %s"
+L["Quests picked up"] = "Задания взяты"
+L["After the run: hand them in and take the follow-ups."] = "После подземелья: сдайте их и возьмите продолжения."
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "Подъемник до %s"
@@ -2497,7 +2495,6 @@ L["Suggested"] = "Рекомендуемый"
 L["The guides window only. Click to pick a size; right-click to reset."] = "Только окно гайдов. Нажмите, чтобы выбрать размер; правый клик — сброс."
 L["Quests in"] = "Задания в"
 L["Passes through"] = "Проходит через"
--- L["%s: optional class quests"] = ""
 L["%s: optional class quests"] = "%s: необязательные классовые задания"
 
 -- UI/Lookup.lua
@@ -3359,7 +3356,6 @@ L["General"] = "Общие"
 L["The language Polestar shows."] = "Язык, который показывает Polestar."
 L["Say when I've outlevelled a guide"] = "Сообщать, когда я перерос гайд"
 L["A notice in the guide window, once per guide each session, when your level is past the guide's, with a guide that fits your level. Off: no notice; the guide stays as it is."] = "Уведомление в окне гайда, раз за сессию для каждого гайда, когда ваш уровень выше уровня гайда, с гайдом под ваш уровень. Выкл.: без уведомления; гайд остается как есть."
--- L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one, when buying it and teleporting beats the route."] = ""
 L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one, when buying it and teleporting beats the route."] = "Для мага без Руны телепортации — еще и ближайший торговец, который ее продает, когда купить ее и телепортироваться быстрее маршрута."
 
 -- Rares/Rares.lua
@@ -4268,8 +4264,6 @@ L["Every quest in your log is part of your route."] = "Все задания в 
 L["No guide of your route takes, works or hands these in. Keep the ones you want; Abandon asks in the game's own window first."] = "Ни один гайд вашего маршрута их не берет, не выполняет и не сдает. Оставьте нужные; «Отказаться» сначала спросит в окне самой игры."
 L["Finished: no guide of your route hands it in"] = "Выполнено: ни один гайд вашего маршрута его не сдает"
 L["Not in any guide of your route"] = "Нет ни в одном гайде вашего маршрута"
--- L["Guide me opens a travel order for all finished quests in your log, including those kept for a later guide."] = ""
--- L["Every finished quest in your log, including those on your route. Guide me estimates a travel order; quests with unknown locations stay listed for manual hand-in. A grey one gives almost no XP any more."] = ""
 L["Guide me opens a travel order for all finished quests in your log, including those kept for a later guide."] = "«Вести меня» открывает порядок пути для всех выполненных заданий в журнале, включая отложенные для следующего гайда."
 L["Every finished quest in your log, including those on your route. Guide me estimates a travel order; quests with unknown locations stay listed for manual hand-in. A grey one gives almost no XP any more."] = "Каждое выполненное задание в журнале, включая задания на вашем маршруте. «Вести меня» оценивает порядок пути; задания без известного места остаются в списке для сдачи вручную. Серое задание почти не дает опыта."
 
@@ -5171,8 +5165,6 @@ L["On the window's edge"] = "У края окна"
 L["Rows under the step for quests you still have to finish or hand in off the route: ones a guide update left behind you, and finished quests no guide ahead takes in. Off, the guide window's menu still lists the finished ones under Hand in finished quests."] = "Строки под шагом для заданий, которые вам еще нужно выполнить или сдать вне маршрута: оставленных позади обновлением гайда и выполненных, которые не сдает ни один следующий гайд. Выкл.: меню окна гайда по-прежнему перечисляет выполненные в пункте Сдать выполненные задания."
 L["XP line"] = "Строка опыта"
 L["The line under the steps: XP per hour, time to level and your pace. Boosted Rest keeps its own line."] = "Строка под шагами: опыт в час, время до уровня и ваш темп. У Улучшенного отдыха своя строка."
--- L["Quest log notices"] = ""
--- L["The lines about your quest log: quests that aren't part of your route, on the step and when a guide is complete, and finished quests no guide ahead takes in. Off, the guide window's menu still has Clean up quest log and Hand in finished quests."] = ""
 L["Quest log notices"] = "Заметки о журнале заданий"
 L["The lines about your quest log: quests that aren't part of your route, on the step and when a guide is complete, and finished quests no guide ahead takes in. Off, the guide window's menu still has Clean up quest log and Hand in finished quests."] = "Строки о журнале заданий: задания вне вашего маршрута — на шаге и когда гайд завершен, — и выполненные задания, которые не примет ни один следующий гайд. Если выключено, в меню окна гайда остаются «Очистить журнал заданий» и «Сдать выполненные задания»."
 
@@ -5828,22 +5820,7 @@ L["kept for %s"] = "оставлено для «%s»"
 L["kept"] = "оставлено"
 L["Kept for %s: the route hands it in there."] = "Оставлено для «%s»: маршрут сдает его там."
 
--- Lookup/Handins.lua
--- L["No quests in your log are ready to hand in."] = ""
--- L["Wait until combat ends to load the quest data."] = ""
--- L["The hand-in guide could not load. Check that the Polestar_Handins addon is installed and enabled."] = ""
-
--- UI/QuestLinks.lua
--- L["Start quest guide"] = ""
--- L["Click to show quest guide actions."] = ""
-
 -- Handins.lua
--- L["Travel time to this hand-in is unknown. Its location is still shown."] = ""
--- L["Hand-ins without a known location"] = ""
--- L["Refining the travel order. Travel times are estimates."] = ""
--- L["Travel estimates are incomplete. The order uses the estimates available and approximate distances."] = ""
--- L["Waiting for your quest log."] = ""
--- L["The hand-in guide could not load. Check that the Polestar_Codex addon is installed and enabled."] = ""
 L["No quests in your log are ready to hand in."] = "В журнале нет заданий, готовых к сдаче."
 L["Wait until combat ends to load the quest data."] = "Дождитесь конца боя, чтобы загрузить данные заданий."
 L["The hand-in guide could not load. Check that the Polestar_FreeMode addon is installed and enabled."] = "Не удалось загрузить гайд по сдаче заданий. Проверьте, что аддон Polestar_FreeMode установлен и включен."
@@ -5885,12 +5862,9 @@ L["Free mode stops listing this quest. The menu's Bring back left-out quests lis
 
 -- UI/GuideFrameKindDungeon.lua
 L["Level %d: come back at %d"] = "Уровень %d: возвращайтесь на %d"
-L["Needs %s"] = "Нужно: %s"
 L["A guide to the key or attunement you still need, ending at the entrance."] = "Руководство по ключу или допуску, которые вам ещё нужны, до самого входа."
-L["1 of this dungeon's quests is left out because you skipped it"] = "1 задание этого подземелья исключено, потому что вы его пропустили"
-L["%d of this dungeon's quests are left out because you skipped them"] = "Заданий этого подземелья исключено: %d, потому что вы их пропустили"
 L["Review"] = "Посмотреть"
-L["instances this hour: %d of %d"] = "подземелий за час: %d из %d"
+L["Left out: you skipped them"] = "Пропущено: вы их пропустили"
 
 -- UI/DungeonTracker.lua
 L["%d / %d bosses"] = "Боссы: %d / %d"
@@ -5907,6 +5881,7 @@ L["loot it"] = "заберите"
 L["starts a quest"] = "начинает задание"
 L["Loot now"] = "Заберите сейчас"
 L["%s · quests"] = "%s · задания"
+
 -- UI/GuideFrameKindCraft.lua
 L["%d made"] = "изготовлено: %d"
 L["%d ready"] = "готово: %d"
@@ -5943,8 +5918,6 @@ L["+%d each"] = "+%d за раз"
 L["+%d once"] = "+%d один раз"
 L["+%d reputation"] = "+%d репутации"
 L["A long farm: bought instead"] = "Долгая добыча: покупается"
-L["Expert"] = "Эксперт"
-L["Green"] = "Зеленый"
 L["More reputation"] = "Еще репутация"
 L["Next turn-in: %d more %s"] = "Следующая сдача: еще %d: %s"
 L["Open list"] = "Открыть список"
@@ -5953,6 +5926,18 @@ L["Turn in %d now"] = "Сдать %d сейчас"
 L["once"] = "один раз"
 L["repeats"] = "повторяется"
 L["%d more"] = "ещё %d"
+-- L["%d / %d"] = ""
+
+-- Layouts/Atlas/Atlas.lua
+-- L["Get ahead, if possible"] = ""
+-- L["Still open from steps you have passed"] = ""
+-- L["1 quest off-guide"] = ""
+-- L["%d quests off-guide"] = ""
+-- L["View"] = ""
+-- L["Training due"] = ""
+-- L["New spells at your class trainer"] = ""
+-- L["Optional objectives during this step"] = ""
+-- L["Class quest"] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Set Polestar up again, a page at a time. Each choice works at once."] = "Заново настроить Polestar, страница за страницей. Каждый выбор действует сразу."
@@ -6229,3 +6214,12 @@ L["%d more"] = "ещё %d"
 -- L["Max height"] = "Макс. высота"
 -- L["%s: on this step"] = "%s: на этом шаге"
 -- L["Your own quests as a guide, in a tab of its own: the arrow leads to the nearest one, then the next (/polestar free)."] = "Ваши собственные задания как гайд, на отдельной вкладке: стрелка ведет к ближайшему, затем к следующему (/polestar free)."
+-- L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] = "После прохождения: выберите «Сдать задания» в конце этого руководства или на странице подземелья."
+-- L["%d of this guide's %d steps are prerequisite quests (about %s)."] = "%d из %d шагов этого руководства — предварительные задания (примерно %s)."
+-- L["After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there."] = "После прохождения: гайд к местам сдачи заданий подземелья и последующим заданиям."
+-- L["Needs %s"] = "Нужно: %s"
+-- L["1 of this dungeon's quests is left out because you skipped it"] = "1 задание этого подземелья исключено, потому что вы его пропустили"
+-- L["%d of this dungeon's quests are left out because you skipped them"] = "Заданий этого подземелья исключено: %d, потому что вы их пропустили"
+-- L["instances this hour: %d of %d"] = "подземелий за час: %d из %d"
+-- L["Expert"] = "Эксперт"
+-- L["Green"] = "Зеленый"
