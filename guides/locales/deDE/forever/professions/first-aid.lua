@@ -146,7 +146,7 @@ return {
 	["For the crafts to 260."] = "",
 
 	-- Step 31: Reach level 35
-	["Reach level 35"] = "",
+	["Reach level 35"] = "Erreiche Stufe 35",
 	-- {quest:6622} Triage
 	["{quest:6622} asks for level 35."] = "",
 
