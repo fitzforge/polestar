@@ -3899,13 +3899,24 @@ Own.areaOut = setmetatable({}, { __mode = "k" }) -- goal -> the area it found mi
 Own.areaEntries = setmetatable({}, { __mode = "k" }) -- goal -> the way into its area, where from
 Own.areaSeen = setmetatable({}, { __mode = "k" }) -- goal -> { c, px, py }: where the player was last in that area
 
--- Whether the client puts the player in area c's subzone (its `aid`, in the player's language).
-function Own.inAreaSubzone(c)
+-- Whether the client puts the player in area c's subzone (its `aid`, in the player's language), or in a smaller
+-- subzone lying in it: standing inside its outline (the spread of its own nodes) while the client names a subzone
+-- that is none of the goal's other areas (Fitz, try12: in Camp Narache, inside Red Cloud Mesa, the arrow asked for 45
+-- yards more). The AreaTable cannot say which subzone lies in which: Camp Narache, Northshire Abbey and Burning
+-- Blade Coven are the zone's children as Red Cloud Mesa, Northshire Valley and the Valley of Trials are.
+function Own.inAreaSubzone(goal, c, px, py)
 	local C = Compat()
 	local place = c.aid and C.GetAreaName and C.GetAreaName(c.aid)
 	if not place then return false end
 	local _, sub = C.GetZoneText()
-	return same(sub, place)
+	if same(sub, place) then return true end
+	local w = px and Own.areaWorld(c)
+	if not (w and select(4, Own.areaDistance(w, px, py))) then return false end
+	for _, o in ipairs(goal and goal.candidates or {}) do
+		local name = o ~= c and o.aid and C.GetAreaName(o.aid)
+		if name and same(sub, name) then return false end
+	end
+	return true
 end
 
 -- Whether area c is named after its zone itself (no subzone under its nodes: open zones, the capitals): the client
@@ -3917,15 +3928,16 @@ function Own.areaZoneNamed(c)
 	return place ~= nil and zone ~= nil and same(place, zone)
 end
 
--- Whether the player (pc, px, py) is in area c of goal: in its subzone (an area with `aid`, not `near`, not named
--- after its zone), or for open ground and a zone-named area within AREA_NEAR yards of its outline; while they were
--- in it already (Own.areaIn), until AREA_BORDER yards past where they last were in it.
+-- Whether the player (pc, px, py) is in area c of goal: in its subzone or one lying in it (an area with `aid`, not
+-- `near`, not named after its zone: Own.inAreaSubzone), or for open ground and a zone-named area within AREA_NEAR
+-- yards of its outline; while they were in it already (Own.areaIn), until AREA_BORDER yards past where they last
+-- were in it.
 function Own.areaInside(goal, c, pc, px, py)
 	local w = Own.areaWorld(c)
 	if not (w and pc == w.c) then return false end
 	local now
 	if c.aid and not c.near and not Own.areaZoneNamed(c) then
-		now = Own.inAreaSubzone(c)
+		now = Own.inAreaSubzone(goal, c, px, py)
 	else
 		now = Own.areaDistance(w, px, py) <= Own.AREA_NEAR
 	end

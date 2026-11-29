@@ -197,6 +197,51 @@ test('trip safety: an area only reached through zones well above the character i
 	assert.deepEqual(later.names, ['Valley of Trials'], 'at 9 the Barrens (from 10) are within reach');
 });
 
+// Fitz's try12: a Tauren in Camp Narache, which lies inside Red Cloud Mesa, was asked to walk 45 yards before the
+// arrow rested. A smaller subzone inside an area's outline arrives; a sibling subzone outside it does not, nor one
+// that is another of the step's areas.
+test('a smaller subzone lying in the area arrives (Camp Narache, Northshire Abbey, Burning Blade Coven); a sibling subzone does not', () => {
+	const subzones = (list) => `
+C_Map.GetAreaInfo = function(id) return ({ [404] = "Red Cloud Mesa", [9] = "Northshire Valley", [363] = "Valley of Trials", [222] = "Bloodhoof Village" })[id] end
+function GetSubZoneText()
+	for _, s in ipairs(${list}) do
+		if w.map == s[1] and w.x >= s[2] and w.x <= s[4] and w.y >= s[3] and w.y <= s[5] then return s[6] end
+	end
+	return ""
+end`;
+	const arrived = (cands, opts, list, path) => engine(cands, opts, `
+local r = {}
+for i, p in ipairs({ ${path.map(([m, x, y]) => `{ ${m}, ${x}, ${y} }`).join(', ')} }) do
+	w.moveTo(p[1], p[2], p[3]); stub.advance(0.6)
+	r[i] = arrow().state
+end
+emit(r)`, subzones(list));
+	// Camp Narache in the middle of Red Cloud Mesa's outline (40-50, 78-90); Bloodhoof Village west of it.
+	const mesa = arrived([RED_CLOUD], { level: 3, at: [1412, 45, 60] },
+		'{ { 1412, 43, 82, 47, 86, "Camp Narache" }, { 1412, 30, 78, 39, 90, "Bloodhoof Village" } }', [[1412, 45, 84], [1412, 35, 84]]);
+	assert.equal(mesa[0], 'arrived', 'in Camp Narache: in Red Cloud Mesa');
+	assert.notEqual(mesa[1], 'arrived', 'in Bloodhoof Village, outside the outline: not arrived');
+	const valley = withMiddle(area(1411, 'Valley of Trials', 2, box(40, 60, 50, 75), ', starter = true, aid = 363'));
+	const trials = arrived([valley], { level: 3, at: [1411, 45, 50], race: 'Orc' },
+		'{ { 1411, 43, 64, 47, 70, "Burning Blade Coven" } }', [[1411, 45, 67], [1411, 45, 50]]);
+	assert.equal(trials[0], 'arrived', 'in Burning Blade Coven: in the Valley of Trials');
+	assert.notEqual(trials[1], 'arrived', 'north of the Valley: not arrived');
+	// Northshire Abbey inside Northshire Valley, on a map of its own continent; Bloodhoof Village, another of the step's
+	// areas, overlapping the outline: in it is not in Northshire Valley.
+	const ELWYNN = 'w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 0, right = -5000, top = 0, bottom = -5000 })';
+	const northshire = withMiddle(area(1429, 'Northshire Valley', 1, box(40, 30, 55, 45), ', starter = true, aid = 9'));
+	const other = withMiddle(area(1429, 'Bloodhoof Village', 1, box(52, 30, 60, 45), ', aid = 222'));
+	const abbey = engine([northshire, other], { level: 3, at: [1429, 47, 20], race: 'Human' }, `
+local r = {}
+for i, p in ipairs({ { 1429, 47, 37 }, { 1429, 53.5, 37 } }) do
+	w.moveTo(p[1], p[2], p[3]); stub.advance(0.6)
+	r[i] = arrow().state
+end
+emit(r)`, `${ELWYNN}\n${subzones('{ { 1429, 45, 35, 50, 40, "Northshire Abbey" }, { 1429, 53, 30, 60, 45, "Bloodhoof Village" } }')}`);
+	assert.equal(abbey[0], 'arrived', 'in Northshire Abbey: in Northshire Valley');
+	assert.notEqual(abbey[1], 'arrived', 'in another of the step\'s areas, though inside the outline: not arrived');
+});
+
 test('Guide me leads to the area\'s nearest edge; inside, the arrow rests with the area\'s line', () => {
 	const out = engine([RED_CLOUD], { level: 3, at: [1412, 45, 60] }, `
 local r = { outside = arrow() }
