@@ -261,7 +261,9 @@ local WHEN = rec({ k = S, neg = B, op = S, n = N, frac = N, q = NL, item = N, sp
 -- A step's picture: read so a string carries the guide as its addon does, but
 -- an imported guide has no addon folder holding the file, so it shows none.
 local IMAGE = rec({ file = S, w = N, h = N })
-local STEP = rec({ title = S, note = S, image = IMAGE, label = S, only = ONLY, when = list(WHEN), along = BS, skipto = list(rec({ to = S, when = WHEN })), section = N, goals = list(GOAL) })
+-- `via` (a leveling step of places only, a hidden hint on the way to the next step) and `keep` (one kept a step, its
+-- kind), as the compiler writes them (#4467).
+local STEP = rec({ title = S, note = S, image = IMAGE, label = S, only = ONLY, when = list(WHEN), along = BS, skipto = list(rec({ to = S, when = WHEN })), via = B, keep = S, section = N, goals = list(GOAL) })
 local LEVELS = rec({ min = N, max = N })
 local GUIDE = rec({
 	id = S, title = S, faction = S, races = LS, classes = LS, minLevel = N, maxLevel = N, factionLevels = rec({ Alliance = LEVELS, Horde = LEVELS }), category = S, kind = S, skillLines = LN, folder = S, keywords = LS,
