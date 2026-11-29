@@ -305,7 +305,7 @@ test('every profession glyph a tab can ask for is drawn and shipped (tools/media
 	assert.deepEqual(pairs, []);
 });
 
-test('Browse lists profession guides under Gathering, Crafting, Secondary, then Paired guides, by title within each', () => {
+test('Browse lists profession guides under Gathering, Crafting, Secondary, then Paired guides, by title within each; one naming no profession stays in the Professions folder, first', () => {
 	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: `
 Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
 local function reg(id, title, sec, pair)
@@ -317,6 +317,10 @@ reg("tailoring", "Tailoring 1-300", 197); reg("herbalism", "Herbalism 1-300", 18
 reg("mining", "Mining 1-300", 186)
 reg("cooking", "Cooking 1-300", 185); reg("lockpicking", "Lockpicking 1-300", 633); reg("first-aid", "First Aid 1-300", 129)
 reg("mb", "Mining + Blacksmithing 1-300", 186, { 186, 164 }); reg("fc", "Fishing + Cooking 1-300", 356, { 356, 185 })
+-- A guide pack's profession guide with no skill line, and Camping (none either, known by what it makes).
+reg("packs", "Joe's Tailoring")
+Polestar.RegisterGuide({ id = "test/camping", pack = "test", title = "Camping 1-300", minLevel = 1, maxLevel = 60, category = "Professions",
+	zone = 947, zoneName = "Azeroth", collects = { 279981 }, steps = { { title = "Do it", goals = { { t = "note", text = "x" } } } } })
 stub.login()
 local out = {}
 for _, e in ipairs((Polestar.UI.Picker.Entries("", "All"))) do
@@ -324,9 +328,10 @@ for _, e in ipairs((Polestar.UI.Picker.Entries("", "All"))) do
 end
 emit(out)` }).emitted[0];
 	assert.deepEqual(out, [
+		'# Professions', 'Joe\'s Tailoring',
 		'# Gathering', 'Herbalism 1-300', 'Mining 1-300',
 		'# Crafting', 'Alchemy 1-300', 'Tailoring 1-300',
-		'# Secondary', 'Cooking 1-300', 'First Aid 1-300', 'Lockpicking 1-300',
+		'# Secondary', 'Camping 1-300', 'Cooking 1-300', 'First Aid 1-300', 'Lockpicking 1-300',
 		'# Paired guides', 'Fishing + Cooking 1-300', 'Mining + Blacksmithing 1-300',
 	]);
 });
