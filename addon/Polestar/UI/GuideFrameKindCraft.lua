@@ -722,7 +722,8 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- bank and the mail), where (a vendor). A gathering area way: with no area safe yet, from which level one is
 	-- ("Safe Copper Ore area from level 6"); not the way taken, its best area and how far (taken, its rows say it).
 	-- `toGet`: what the bags still lack.
-	local function waySub(w, toGet)
+	-- `lone`: the way folded into the item's row, whose count column says what is left: its price alone.
+	local function waySub(w, toGet, lone)
 		local areas = w.areas
 		if areas then
 			if areas.safeFrom then return areaSafeText(areas) end
@@ -734,7 +735,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		local parts = {}
 		if w.way == "buy" then
 			local n = w.toGet or toGet
-			if n > 0 then
+			if lone then
+				parts[1] = n > 0 and w.copper and format(L["about %s at your last search"], ns.MoneyText(w.copper)) or nil
+			elseif n > 0 then
 				parts[1] = w.copper and format(L["%s more, about %s at your last search"], ns.Thousands(n), ns.MoneyText(w.copper))
 					or format(L["%s more"], ns.Thousands(n))
 			end
@@ -1011,7 +1014,7 @@ ns.UI.GuideFrame.Part(function(GF)
 					-- It hovers as its item (the goal row's tooltip), not as a way among others.
 					r.psTipFn = nil
 					local w = lone
-					local where = waySub(w, max(0, e.need - e.have))
+					local where = waySub(w, max(0, e.need - e.have), true)
 					local sub = where
 					if w.way ~= "gather" then sub = where and (wayText(w) .. DOT .. where) or wayText(w) end
 					UI.SetCounted(r.Sub, sub or "")

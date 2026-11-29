@@ -401,6 +401,7 @@
 --   %d to buy
 --   Step %s
 --   needs level %d
+--   about %s at your last search
 --   %s more
 --   %s more, about %s at your last search
 --   Buy it at the Auction House
@@ -5648,6 +5649,7 @@ L["All bought"] = "Alles gekauft"
 L["%d to buy"] = "%d zu kaufen"
 L["Step %s"] = "Schritt %s"
 L["needs level %d"] = "erfordert Stufe %d"
+L["about %s at your last search"] = "etwa %s bei deiner letzten Suche"
 L["%s more"] = "noch %s"
 L["%s more, about %s at your last search"] = "noch %s, etwa %s bei deiner letzten Suche"
 L["Buy it at the Auction House"] = "Im Auktionshaus kaufen"

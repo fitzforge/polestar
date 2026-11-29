@@ -627,6 +627,7 @@
 --   %d to buy
 --   Step %s
 --   needs level %d
+--   about %s at your last search
 --   %s more
 --   %s more, about %s at your last search
 --   Buy it at the Auction House
@@ -5878,6 +5879,7 @@ L["All bought"] = "모두 구매함"
 L["%d to buy"] = "%d개 구매 필요"
 L["Step %s"] = "단계 %s"
 L["needs level %d"] = "레벨 %d 필요"
+L["about %s at your last search"] = "마지막 검색 기준 약 %s"
 L["%s more"] = "%s개 더"
 L["%s more, about %s at your last search"] = "%s개 더, 마지막 검색 기준 약 %s"
 L["Buy it at the Auction House"] = "경매장에서 구매"

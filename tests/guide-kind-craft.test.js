@@ -297,6 +297,14 @@ emit({ rows = getRows(), person = GF.parts.person:IsShown() })`);
 	assert.equal(vendor.person, false);
 });
 
+test('a lone Auction House way folded into the item\'s row says the way, never what is left again (the count column says it)', () => {
+	const out = run('', `${GET_ROWS}
+at(6); GF.Layout(); stub.advance(1)
+emit({ rows = getRows() })`);
+	assert.equal(out.rows.length, 1, 'no Enchanting: the Auction House is the one way');
+	assert.deepEqual([out.rows[0].text, out.rows[0].sub, out.rows[0].way], ['Get Strange Dust', 'Buy it at the Auction House', 'buy']);
+});
+
 // (The stub measures a colour code as text: "Buy it from Rachel" needs a 480 px window here, and at 340 its sub-line
 // would wrap beside "Guide me" while the row's text keeps to two lines.)
 test('a row\'s Guide me gives way to its glyph where its label would wrap the sub-line under the row onto a second line', () => {
