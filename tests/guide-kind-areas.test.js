@@ -157,13 +157,14 @@ emit(rows("areas"))`)[0].sub;
 	assert.equal(sub('mine'), 'No safe veins yet  ·  from level 8', 'no zone: the level alone');
 });
 
-test('none safe yet at the narrowest window: the line keeps to one line, giving up its lead, then the zone', () => {
+test('none safe yet at the narrowest window: the line keeps to one line and its lead, giving up the zone (left to the tooltip), then the level', () => {
 	const out = run('w.setLevel(2); AREAS = { verb = "fish", list = {}, safeFrom = 38, safeZone = "Stranglethorn Vale" }', `GF.frame:SetWidth(Polestar.UI.MIN_WIDTH)
 at(1)
 local r = GF.RegionFrame("areas").List[1]
-emit({ sub = plain(r.Sub:GetText()), one = r.Sub:GetStringHeight() <= r.Sub:GetLineHeight() * 1.5 })`);
+emit({ sub = plain(r.Sub:GetText()), one = r.Sub:GetStringHeight() <= r.Sub:GetLineHeight() * 1.5, tip = r.psSubTip })`);
 	assert.ok(out.one, `one line: ${out.sub}`);
-	assert.ok(['Stranglethorn Vale from level 38', 'safe from 38'].includes(out.sub), out.sub);
+	assert.ok(['No safe water yet  ·  from level 38', 'No safe water yet'].includes(out.sub), out.sub);
+	assert.equal(out.tip, 'No safe water yet  ·  Stranglethorn Vale from level 38', 'the whole line in the row\'s tooltip');
 });
 
 test('mined out: "Try <Area> next" first, saying the pick is mined out; its Guide me picks the next; open ground reads "Try near X, Zone, next"', () => {

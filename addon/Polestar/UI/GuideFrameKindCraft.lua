@@ -784,14 +784,16 @@ ns.UI.GuideFrame.Part(function(GF)
 		add(short, where)
 		return out
 	end
-	-- No area safe at the character's level yet: which zone opens first, at which level (every kind alike: "No safe
-	-- veins yet  ·  Durotar from level 8"), fullest first for the row to keep the first that holds one line (psSubs:
-	-- then "Durotar from level 8", then "safe from 8"); a water the rank still keeps: from which skill.
+	-- No area safe at the character's level yet: that there is none, and which zone opens first at which level (every
+	-- kind alike: "No safe veins yet  ·  Durotar from level 8"), fullest first for the row to keep the first that holds
+	-- one line (psSubs: then "No safe veins yet  ·  from level 8", the zone left to the tooltip, then "No safe veins
+	-- yet"); a water the rank still keeps: from which skill.
 	local function areaSafeTexts(areas)
 		if areas.skillFrom then return { format(L["A water opens at Fishing %d"], areas.skillFrom) } end
 		local none = areas.verb == "fish" and L["No safe water yet"] or areas.verb == "herb" and L["No safe herbs yet"] or areas.verb == "skin" and L["No safe beasts yet"] or L["No safe veins yet"]
-		local from = areas.safeZone and format(L["%s from level %d"], areas.safeZone, areas.safeFrom) or format(L["from level %d"], areas.safeFrom)
-		return { none .. DOT .. from, from, format(L["safe from %d"], areas.safeFrom) }
+		local level = none .. DOT .. format(L["from level %d"], areas.safeFrom)
+		if not areas.safeZone then return { level, none } end
+		return { none .. DOT .. format(L["%s from level %d"], areas.safeZone, areas.safeFrom), level, none }
 	end
 	local function areaSafeText(areas)
 		return areaSafeTexts(areas)[1]
@@ -1233,6 +1235,7 @@ ns.UI.GuideFrame.Part(function(GF)
 					UI.SetCounted(r.Sub, sub or "")
 					r.Sub:SetShown(sub ~= nil)
 					r.psSubs = safeSubs(w)
+					r.psSubTip = r.psSubs and r.psSubs[1] or nil
 					r.psWay, r.psItem = w, e
 					local listed = w.areas and w.current and not w.areas.safeFrom
 					W.SetButtonText(r.psButton, w.way == "buy" and searchable() and L["Buy list"] or L["Guide me"])
@@ -1241,6 +1244,7 @@ ns.UI.GuideFrame.Part(function(GF)
 				else
 					local choices = open and #e.ways > 1
 					r.Sub:SetText("")
+					r.psSubs, r.psSubTip = nil, nil
 					r.Sub:Hide()
 					if choices then
 						np = np + 1
@@ -1464,6 +1468,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			else
 				r.psSubs = nil
 			end
+			-- The whole line in its tooltip, whatever part of it the row keeps.
+			r.psSubTip = r.psSubs and r.psSubs[1] or nil
 			r.psIndent = 0
 			list[1] = r
 			local na = paintAreas(f, 0, areas, 16, mode == "compact")
