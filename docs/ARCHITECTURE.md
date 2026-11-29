@@ -2006,7 +2006,10 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   step goal's map pin (Nav/Layers) aims the arrow at that goal (`AimGoal`)
   rather than setting a point by hand (#1653): `Nav.NextSpot`, a click on the
   arrow, only moves the Engine's waypoint on, so a point by hand held the
-  arrow on one spot. An Along the way goal's pin still sets a point.
+  arrow on one spot. An Along the way goal's pin still sets a point. A
+  hand-in (`t = "turnin"`, every guide kind) gets no pin, nor does a While you're
+  here hand-in line: the game marks a finished quest's NPC on the map itself.
+  The arrow still leads to a hand-in, and its target marker stays.
   Cycling a goal of the current step (spots or candidates) aims the arrow at
   that goal (`AimGoal`), whichever goal it pointed at before, and the window
   releases any point picked by hand (`Nav.ReleaseTarget`), so the arrow moves
@@ -2595,7 +2598,7 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   (`behavior.whileHereSound`, `Media/Sounds/while-here.ogg`, our own
   synthesized file, `tools/sounds/while-here-chime.py`, on the SFX channel, at least 5 s apart so several at once chime once; a line already up never chimes again). Nav/Layers
   draws each line's mark and spawn areas in the accent on both surfaces (layers
-  `nav.here`, an edge layer, and `nav.hereAreas`) until the arrow leads
+  `nav.here`, an edge layer, and `nav.hereAreas`; a hand-in line none) until the arrow leads
   there; each mark carries its line's `appeared` as its Pins `ping`, so it
   pings once on the minimap as the line appears. The quest item button falls back to its item
   (QoL/Buttons `ChooseQuestItem`). The target button names the lines' kill
@@ -3638,10 +3641,10 @@ Polestar.Engine.GetTabs([counts]) -> { { guideId, title, category, stepIndex, st
                                      -- done, total only with counts (the done rules over each tab's steps: the tab tooltip, the guide menu)
 Polestar.Engine.OpenTab(guideId [, activate])  -> index   -- already open: just activates it (when activate ~= false)
 Polestar.Engine.CloseTab(index [, quiet])                  -- the last tab may be closed (no guide); quiet: Polestar's own close
+Polestar.Engine.ReloadTab(guideId) -> index | nil          -- the guide registered anew under its open tab's id takes that tab in place: placed afresh, one evaluation
 Polestar.Engine.ClosedTabs() -> { { guideId, title, at }, ... }   -- newest first, registered and not open
 Polestar.Engine.ReopenClosedTab([guideId]) -> index | nil -- the last closed (or guideId's), at its old place, active
 Polestar.Engine.SelectTab(index)
-Polestar.Engine.ReloadTab(guideId) -> index | nil          -- the guide registered anew under its open tab's id takes that tab in place: placed afresh, one evaluation
 Polestar.Engine.MoveTab(from, to)
 ```
 
