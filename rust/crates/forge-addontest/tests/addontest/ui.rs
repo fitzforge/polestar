@@ -285,6 +285,34 @@ fn with_expand_step_tips_off_the_tip_is_one_line_until_clicked() {
 	assert_eq!(out["reset"], out["closed"], "a new step starts with the tip collapsed");
 }
 
+// A note of several lines (a where line, then "Careful: …") folded showed every line in the one line the tip makes
+// room for, drawn over "Next step" under it. Folded, the tip shows its first line; opened, all of it; either way
+// the text fits its tip, and the next part starts under the tip.
+#[test]
+fn a_tip_of_several_lines_folds_to_its_first_line_and_never_runs_past_its_room_folded_or_opened() {
+	let out = run(r#"
+		Polestar.Set("ui.width", 300)
+		Polestar.Set("ui.notesOpen", false)
+		uistub.guides[uistub.elwynn].steps[3].note = "Kobolds by the mine.\nCareful: they come in pairs.\nCareful: the foreman hits hard."
+		uistub.setGuide(uistub.elwynn, 3)
+		local tip = GF.parts.tip
+		local function state()
+			return { text = tip.Text:GetText(), textH = tip.Text:GetStringHeight(), h = tip:GetHeight(), open = tip.psOpen }
+		end
+		local folded = state()
+		tip:Click()
+		local opened = state()
+		emit({ folded = folded, opened = opened })"#)
+	.remove(0);
+	let pads = 12.0; // GF.Space "tipPad", above and below the text
+	assert_eq!(out["folded"]["open"], false);
+	assert_eq!(text(&out["folded"]["text"]), "Kobolds by the mine.", "folded: the first line only");
+	assert!(f(&out["folded"]["textH"]) + pads <= f(&out["folded"]["h"]) + 0.5, "folded: the text fits its tip: {}", out["folded"]);
+	assert_eq!(out["opened"]["open"], true);
+	assert_eq!(text(&out["opened"]["text"]), "Kobolds by the mine.\nCareful: they come in pairs.\nCareful: the foreman hits hard.", "opened: all of it");
+	assert!(f(&out["opened"]["textH"]) + pads <= f(&out["opened"]["h"]) + 0.5, "opened: the text fits its tip: {}", out["opened"]);
+}
+
 #[test]
 fn step_tips_start_on_one_line_by_default_with_expand_step_tips_on_in_full() {
 	let out = run(r#"

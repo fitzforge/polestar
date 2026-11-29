@@ -3204,6 +3204,8 @@ GF.Part(function(GF)
 		if pic and not card.Tip.Image:SetTexture(pic.texture) then pic = nil end
 		if not pic then card.Tip.Image:SetTexture(nil) end
 		card.Tip.psImage = pic
+		-- The note in full; the layout shows its first line while the tip is folded (GuideFrameLayout).
+		card.Tip.psNote = note
 		card.Tip.Text:SetText(note or (pic and L["Picture of this spot"]) or "")
 		card.Tip:SetShown(note ~= nil or pic ~= nil)
 		W.SetIcon(card.Tip.Toggle, tipOpen and "chevron-up" or "chevron-down")

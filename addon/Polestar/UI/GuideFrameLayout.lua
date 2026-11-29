@@ -178,6 +178,11 @@ ns.UI.GuideFrame.Part(function(GF)
 		local tip = card.Tip
 		if tip:IsShown() then
 			tip.Text:SetWidth(cw - 18)
+			-- Folded, the tip is one line: a note of several lines ("…\nCareful: …") shows its first, as a
+			-- line break would draw the rest past the one line the tip makes room for, over the rows under
+			-- it ("Next step"). Opened, all of it.
+			local note = tip.psNote
+			if note then tip.Text:SetText(tipOpen and note or note:match("^[^\n]*")) end
 			tip.Text:SetWordWrap(tipOpen)
 			tip.psOpen = tipOpen
 			local th = tipOpen and tip.Text:GetStringHeight() or min(tip.Text:GetStringHeight(), tip.Text:GetLineHeight())
