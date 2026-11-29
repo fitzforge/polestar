@@ -615,6 +615,8 @@ GF.Part(function(GF)
 		local id = "  |c" .. Theme.Hex("textMuted") .. "#"
 		local detail = UI.GoalDetail(goal)
 		if detail then lines[#lines + 1] = detail end
+		-- A craft row's skill-up arrow, what its colour means ("Orange: every craft gives a point"), under its words.
+		if goal.colourNote then lines[#lines + 1] = goal.colourNote end
 		if goal.quest then
 			local title = UI.QuestTitle(goal.quest) or (goal.subjectKind == "quest" and goal.subject) or nil
 			lines[#lines + 1] = { left = L["Quest"], right = title and (title .. id .. goal.quest .. "|r") or ("#" .. goal.quest) }

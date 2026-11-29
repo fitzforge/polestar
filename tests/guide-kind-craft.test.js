@@ -350,6 +350,30 @@ GetTradeSkillInfo = function(i) return "Woolen Cape", "trivial" end`, CRAFT_TEXT
 	assert.doesNotMatch(grey.text, /\|A:|\|T/, 'the trade skill window says grey: no arrow');
 });
 
+// What the arrow means: a line of the row's tooltip under the row's words, in the arrow's colour; none without an arrow.
+const COLOUR_TIP = `
+at(4); GF.Layout(); stub.advance(1)
+local r = GF.RegionFrame("stretch").Row
+r:GetScript("OnEnter")(r)
+local note = false
+for _, l in ipairs(GameTooltip.lines or {}) do if l:find("craft") and l:find("point") then note = l end end
+emit({ note = note, shown = GameTooltip:IsShown() and GameTooltip:GetOwner() == r })`;
+
+test('the arrow says what its colour means on hover: every craft, most crafts or few crafts give a point', () => {
+	const orange = run(ATLAS_ART, COLOUR_TIP);
+	assert.deepEqual(orange, { note: 'Orange: every craft gives a point', shown: true });
+	const yellow = run(`${ATLAS_ART}; C.GetSkillRank = function(line) if line == 197 or line == "Tailoring" then return 105, 150 end return nil end`, COLOUR_TIP);
+	assert.equal(yellow.note, 'Yellow: most crafts give a point');
+	const green = run(`${ATLAS_ART}; C.GetSkillRank = function(line) if line == 197 or line == "Tailoring" then return 114, 150 end return nil end`, COLOUR_TIP);
+	assert.equal(green.note, 'Green: few crafts give a point');
+	const grey = run(`${ATLAS_ART}
+GetSpellInfo = function(id) if id == 2402 then return "Woolen Cape" end end
+C_Spell = nil
+GetNumTradeSkills = function() return 1 end
+GetTradeSkillInfo = function(i) return "Woolen Cape", "trivial" end`, COLOUR_TIP);
+	assert.equal(grey.note, false, 'no arrow, no line');
+});
+
 test('Open Tailoring: the click is a secure spell button outside the guide window, over the row\'s button', () => {
 	const out = run('', `
 at(4); GF.Layout(); stub.advance(1)

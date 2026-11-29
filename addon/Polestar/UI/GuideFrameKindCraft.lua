@@ -381,6 +381,14 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 	GF.KindSkillUp = skillUpMarkup
 
+	-- What the arrow means, a line of the craft row's tooltip in the arrow's colour (goalTooltip's `colourNote`): the
+	-- row hovers as its recipe, the arrow with it. A literal key each (the translations' check finds only those).
+	local function colourNote(colour)
+		local text = colour == "orange" and L["Orange: every craft gives a point"] or colour == "yellow" and L["Yellow: most crafts give a point"]
+			or colour == "green" and L["Green: few crafts give a point"] or nil
+		return text and { text, Theme.Color(COLOUR_TOKEN[colour]) } or nil
+	end
+
 	-- Open <Profession>. What shows on the row is an ordinary button (`row.psOpen`, painted and laid out with the
 	-- row); the click is a secure spell button's (the window's only one) that lives outside the window's frame tree,
 	-- as the name targets' do (UI/NameTargets.lua): under a holder the client hides in combat, placed over the row's
@@ -560,6 +568,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			-- the text never says "until 25" too. The caret: the recipe's difficulty now (the client's skill-up colour).
 			local mark = not m.done and skillUpMarkup(m.colour) or ""
 			g.text = format(L["Craft %s"], m.name) .. (mark ~= "" and "  " .. mark or "")
+			g.colourNote = mark ~= "" and colourNote(m.colour) or nil
 			g.countText = m.moveOn and format("%d/%d", min(m.rank or 0, m.moveOn), m.moveOn) or nil
 			g.countFull = m.done or (m.moveOn and (m.rank or 0) >= m.moveOn) or nil
 			-- The row wears the recipe's icon (its item's, else its spell's) and hovers as it: GF.GoalIcon, GF.RecipeSpell.
