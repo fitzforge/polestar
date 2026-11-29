@@ -198,6 +198,10 @@ test('the route rules: recipe learnable, materials got, tools and stations befor
 		const got = new Set();
 		const tools = new Set();
 		let station = null;
+		// A specialisation's recipes its quests teach (`make … learn quest`): known from the hand-in of a quest whose
+		// reward is a spell (Trenton Lighthammer's three teach the Ornate Mithril Helm, Boots and Breastplate).
+		const route = loadRoute(prof.name);
+		const byQuest = new Set(((route && route.specs) || []).flatMap((b) => b.options.flatMap((o) => o.steps.filter((e) => e.learn === 'quest').map((e) => e.make))));
 		for (const s of steps) {
 			const at = `${name}:${s.line} ${s.title}`;
 			for (const g of s.goals) {
@@ -205,6 +209,7 @@ test('the route rules: recipe learnable, materials got, tools and stations befor
 				if (g.verb === 'learn') known.add(id);
 				// A recipe item used from the bags ("Use Recipe: Brilliant Smallfish") teaches its recipe.
 				if (g.verb === 'use') for (const r of prof.recipes) if (r.recipeItem === id) known.add(r.spell);
+				if (g.verb === 'turnin' && d.quests[id] && d.quests[id].rewardSpell) for (const sp of byQuest) known.add(sp);
 				if (g.verb === 'collect' || g.verb === 'auction' || g.verb === 'buy') {
 					got.add(id);
 					tools.add(id);

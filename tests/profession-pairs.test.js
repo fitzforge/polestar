@@ -116,9 +116,13 @@ test('a gathering step never asks more gathering skill than the steps before it 
 	for (const [file, g] of PAIRS.filter((p) => p[1] !== 'Tailoring')) {
 		const bad = [];
 		const all = steps(read(file));
-		for (const w of paths(all)) {
+		// A specialisation's steps (`when spec …`) are no way of their own: a player on any way may pick one, so they
+		// ride along each way and ask no more than its steps brought.
+		const spec = (w) => /\bwhen spec /.test(w || '');
+		const ways = paths(all).filter((w) => !spec(w));
+		for (const w of ways.length ? ways : [null]) {
 			let have = 1;
-			for (const s of all.filter((x) => x.when === null || x.when === w)) {
+			for (const s of all.filter((x) => x.when === null || x.when === w || spec(x.when))) {
 				for (const l of s.lines) {
 					const ask = new RegExp(`^collect \\d+ x\\d+ (?:anywhere )?gather ${g} (\\d+)`).exec(l);
 					// A loop target asks the skill of its loops; a bag count beside it (a smelt's skill) is the trainer's.

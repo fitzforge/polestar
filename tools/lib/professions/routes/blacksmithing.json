@@ -153,10 +153,10 @@
 			"title": "Choose your specialisation",
 			"at": 200,
 			"skip": "Not now",
-			"note": "Its quest makes it final; only unlearning Blacksmithing undoes it.",
+			"note": "Its quest makes it final; unlearning Blacksmithing undoes it.",
 			"options": [
 				{
-					"spell": 9788, "gives": "Plate armour recipes, best for tanks", "npc": {"Alliance": 5164, "Horde": 11177},
+					"spell": 9788, "gives": "Plate armour, best for tanks", "npc": {"Alliance": 5164, "Horde": 11177},
 					"steps": [
 						{"accept": 5283, "only": "Alliance"},
 						{"accept": 2758, "only": "Alliance"},
@@ -230,7 +230,7 @@
 					]
 				},
 				{
-					"spell": 9787, "gives": "Weapon recipes, then axe, hammer or sword", "npc": {"Alliance": 11146, "Horde": 11178},
+					"spell": 9787, "gives": "Weapon recipes, then a master", "npc": {"Alliance": 11146, "Horde": 11178},
 					"steps": [
 						{"accept": 5284, "only": "Alliance"},
 						{"accept": 5302, "only": "Horde"},
@@ -268,7 +268,7 @@
 			"note": "Each is one dungeon quest; the hand-in makes it final.",
 			"options": [
 				{
-					"spell": 17041, "gives": "Axe recipes, from a Blackrock Spire quest", "npc": {"Alliance": 11192, "Horde": 11192},
+					"spell": 17041, "gives": "Axes, after Blackrock Spire", "npc": {"Alliance": 11192, "Horde": 11192},
 					"steps": [
 						{"level": 50},
 						{"accept": 5306},
@@ -277,7 +277,7 @@
 					]
 				},
 				{
-					"spell": 17040, "gives": "Hammer recipes, from a Stratholme quest", "npc": {"Alliance": 11191, "Horde": 11191},
+					"spell": 17040, "gives": "Hammers, after Stratholme", "npc": {"Alliance": 11191, "Horde": 11191},
 					"steps": [
 						{"level": 50},
 						{"accept": 5305},
@@ -286,7 +286,7 @@
 					]
 				},
 				{
-					"spell": 17039, "gives": "Sword recipes, from a Stratholme quest", "npc": {"Alliance": 11193, "Horde": 11193},
+					"spell": 17039, "gives": "Swords, after Stratholme", "npc": {"Alliance": 11193, "Horde": 11193},
 					"steps": [
 						{"level": 50},
 						{"accept": 5307},
