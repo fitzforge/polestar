@@ -1203,6 +1203,12 @@ GF.Part(function(GF)
 		-- Right edge, outside in: the tick, an optional goal's Skip, "Other".
 		local right = PAD
 		if r.Check:IsShown() then right = right + CHECK + 4 + CHECK_IN end
+		-- A skin's own count column at the edge (r.psSkinCount, Atlas's) comes before Skip and Share, so they sit left
+		-- of it, never on it (a region's button there moves the count left of itself, below).
+		local sc = r.psSkinCount
+		if sc and sc:IsShown() and (r.Skip:IsShown() or r.Share:IsShown()) then
+			right = max(right, max(r.psSkinCountInset or 0, r.psButtonRight or 0) + math.ceil(sc:GetUnboundedStringWidth()) + 8)
+		end
 		if r.Skip:IsShown() then
 			r.Skip:ClearAllPoints()
 			r.Skip:SetPoint("TOPRIGHT", r, "TOPRIGHT", -(right - 4), -3 - ROW_PAD)
@@ -1231,7 +1237,6 @@ GF.Part(function(GF)
 			c:SetPoint("RIGHT", r, "RIGHT", -(right - 4), 0)
 			right = right + math.ceil(c:GetUnboundedStringWidth()) + 8
 		end
-		local sc = r.psSkinCount
 		if sc and sc:IsShown() then
 			local inset = max(r.psSkinCountInset or 0, r.psButtonRight or 0)
 			sc:ClearAllPoints()
