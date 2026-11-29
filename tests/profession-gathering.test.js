@@ -895,21 +895,38 @@ test('every starting area has a starter area of level 5 or less in the first ban
 
 // Mulgore's copper (about 29 nodes up at once safe by level 3) and Durotar's (about 27) are several areas for a low
 // level, not one small patch; a level 26 in Durotar has areas there beyond the Valley of Trials.
-test('Mulgore and Durotar offer several copper areas: the Red Cloud Mesa starting ground first for a new Tauren, more than the Valley in Durotar', { skip: hasData ? false : 'data/forever not built' }, () => {
+test('Mulgore and Durotar offer several copper areas: Red Cloud Mesa round Camp Narache for a new Tauren, more than the Valley in Durotar', { skip: hasData ? false : 'data/forever not built' }, () => {
 	const { context } = require('../tools/lib/professions/gathering/common');
 	const { plan } = require('../tools/lib/professions/gathering/build');
 	const { SPECS } = require('../tools/lib/professions/gathering/specs');
-	const first = plan(context(DATA), SPECS.find((p) => p.file === 'mining')).find((e) => e.kind === 'band' && e.band.scope === 'start');
+	const ctx = context(DATA);
+	const first = plan(ctx, SPECS.find((p) => p.file === 'mining')).find((e) => e.kind === 'band' && e.band.scope === 'start');
 	const of = (zone) => first.areas.filter((l) => l.zone === zone && l.factions.includes('Horde'));
 	const mulgore = of(1412).filter((l) => l.area.level <= 3);
 	assert.ok(mulgore.length >= 2, `Mulgore at 3: ${mulgore.map((l) => l.area.name)}`);
 	// A zone's nodes up at once are the server's pool: the merged spawn sources add points but keep that number
-	// (nodes.js), so it spreads over Mulgore's 253 known Copper Vein spawns. The level-3 areas hold about 12 up
-	// together (14 when 132 spawns carried the same number): still more than one small cluster.
+	// (nodes.js), so it spreads over Mulgore's 253 known Copper Vein spawns. The level-3 areas hold about 14 up
+	// together: more than one small cluster.
 	assert.ok(mulgore.reduce((s, l) => s + l.area.up, 0) >= 9, 'more than one small cluster');
-	// The starting area's veins line Red Cloud Mesa's rim and Brambleblade Ravine, around Camp Narache (the area takes
-	// the name of the ground at its centre).
-	assert.ok(mulgore.some((l) => l.starter && ['Red Cloud Mesa', 'Brambleblade Ravine'].includes(l.area.name)), `Mulgore's starter areas: ${mulgore.map((l) => l.area.name)}`);
+	// The veins line Red Cloud Mesa's rim round Camp Narache, and Brambleblade Ravine east of it. The area holding the
+	// camp (a new Tauren is in it from the start) is Red Cloud Mesa, by the subzone most of its veins are in: it grew
+	// from a small patch in Brambleblade Ravine and once kept that name, two areas of one name, the camp's left out.
+	const world = (map, q, f) => ctx.project.point(map, q.x, q.y, f);
+	const camp = ctx.project.point(1412, 44.5, 77, 'l');
+	const holds = (a) => {
+		const poly = a.poly.map((q) => world(1412, q, a.live ? 'l' : 'e'));
+		let c = false;
+		for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+			const p = poly[i];
+			const r = poly[j];
+			if (p.wy > camp.wy !== r.wy > camp.wy && camp.wx < ((r.wx - p.wx) * (camp.wy - p.wy)) / (r.wy - p.wy) + p.wx) c = !c;
+		}
+		return c;
+	};
+	const home = mulgore.filter((l) => l.starter && holds(l.area));
+	assert.deepEqual(home.map((l) => [l.area.name, l.area.level]), [['Red Cloud Mesa', 2]], `Mulgore's starter areas: ${mulgore.map((l) => `${l.area.name} ${l.area.level}`)}`);
+	const ravine = mulgore.find((l) => l.area.name === 'Brambleblade Ravine');
+	assert.ok(ravine && !holds(ravine.area) && -ravine.area.centre.wy > -home[0].area.centre.wy + 200, 'Brambleblade Ravine is the area east of the camp');
 	const durotar = of(1411).filter((l) => !l.starter);
 	assert.ok(durotar.length >= 2, `Durotar beyond the Valley: ${durotar.map((l) => l.area.name)}`);
 });

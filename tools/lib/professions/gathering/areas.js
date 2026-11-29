@@ -545,9 +545,13 @@ function growSmall(groups, ok, subOf) {
 			refused.add(`${g[best.i].c.wx},${g[best.j].c.wx}`);
 			continue;
 		}
-		g[best.i] = { list, c: centroid(list), up: g[best.i].up + g[best.j].up, sub: g[best.i].sub || g[best.j].sub };
+		g[best.i] = { list, c: centroid(list), up: g[best.i].up + g[best.j].up, sub: g[best.i].sub || g[best.j].sub, grown: true };
 		g.splice(best.j, 1);
 	}
+	// A grown patch keeps a subzone's name only when most of its nodes are in it, else takes the one most of them are in
+	// (Mulgore's copper round Camp Narache grew from a small patch in Brambleblade Ravine and took its name: two areas of
+	// one name, the camp's left out). One that grew from patches with no subzone keeps none (its name says "near").
+	for (const x of g) if (x.grown && x.sub) x.sub = subOf(x.list) || subOf(x.list, true) || x.sub;
 	return g.sort((a, b) => b.up - a.up);
 }
 
@@ -557,7 +561,7 @@ function tierAreas(ctx, prof, map, open, { faction, respawn, maxLevel, groundCap
 	const zone = ctx.data.zones && ctx.data.zones[String(map)];
 	const ok = (list) => clearGround(ctx, map, list, faction);
 	// The subzone holding at least half of a patch's nodes (by how often each is up), or null.
-	const subOf = (list) => {
+	const subOf = (list, plural = false) => {
 		const by = new Map();
 		for (const p of list) {
 			const s = subzoneAt(subs, p.pt);
@@ -566,7 +570,7 @@ function tierAreas(ctx, prof, map, open, { faction, respawn, maxLevel, groundCap
 		const total = list.reduce((s, p) => s + up(p), 0);
 		let best = null;
 		for (const [s, w] of by) if (!best || w > by.get(best)) best = s;
-		return best && by.get(best) >= total / 2 ? best : null;
+		return best && (plural || by.get(best) >= total / 2) ? best : null;
 	};
 	const clean = patches(open, T.patchYards).flatMap((list) => cleaned(ctx, map, list, faction));
 	const named = growSmall(clean, ok, subOf).map(({ list, sub }) => {
