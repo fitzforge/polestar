@@ -82,8 +82,8 @@ return {
 	-- Step 17: The pool by Sandsorrow Watch
 	-- {area:979} Sandsorrow Watch
 	["The pool by {area:979}"] = "{area:979}旁的水池",
-	-- {area:979} Sandsorrow Watch · {item:8584} Untapped Dowsing Widget
-	["Ride north-west to the Sandfury troll camp at {area:979}. Use the {item:8584} at the edge of its pool to tap it; the trolls stand close, so pull the nearest first.\nCareful: tapping the pool brings Scarabs (level 44-47) out of the sand to attack you: tap it, then step away from the trolls and fight the Scarabs one by one."] = "向西北骑到{area:979}的沙怒巨魔营地。在水池边缘使用{item:8584}汲水；巨魔站得很近，先拉最近的。\n小心：汲水会让圣甲虫（44-47级）从沙子里钻出来攻击你：汲完水后离开巨魔，逐个对付圣甲虫。",
+	-- {area:979} Sandsorrow Watch · {area:976} Gadgetzan
+	["The pool is in the Sandfury troll camp at {area:979}, north-west of {area:976}; the trolls stand close, so pull the nearest first.\nCareful: tapping the pool brings Scarabs (level 44-47) out of the sand to attack you: tap it, then step away from the trolls and fight the Scarabs one by one."] = "",
 	-- {item:8585} Tapped Dowsing Widget
 	["Gives the {item:8585}"] = "获得{item:8585}",
 	-- {area:979} Sandsorrow Watch
@@ -238,6 +238,7 @@ return {
 	-- ["Ride back west toward {area:976}. The Wastewander bandits and thieves hold the dunes on the way; any of them can carry a water pouch."] = "向西骑回{area:976}。废土强盗和废土窃贼占据着沿途的沙丘；任何一个都可能带着废土水袋。",
 	-- ["Ride north-west to the Centipaar hive in the dunes. Any Centipaar can drop insect parts."] = "向西北骑到沙丘中的森提帕尔虫巢腐化之巢。任何森提帕尔都可能掉落昆虫部件。",
 	-- ["Ride north-west to the Centipaar hive in the dunes. Any Centipaar can drop insect parts.\nCareful: Centipaar Swarmers cast {npc:4196} both in and out of combat, which brings small adds that interrupt you."] = "向西北骑行前往沙丘中的森提帕尔虫巢，所有森提帕尔异种虫都有几率掉落昆虫肢体。\n注意：森提帕尔群居蝎在战斗内外都会施放{npc:4196}，召来会打断你的幼虫。",
+	-- ["Ride north-west to the Sandfury troll camp at {area:979}. Use the {item:8584} at the edge of its pool to tap it; the trolls stand close, so pull the nearest first.\nCareful: tapping the pool brings Scarabs (level 44-47) out of the sand to attack you: tap it, then step away from the trolls and fight the Scarabs one by one."] = "向西北骑到{area:979}的沙怒巨魔营地。在水池边缘使用{item:8584}汲水；巨魔站得很近，先拉最近的。\n小心：汲水会让圣甲虫（44-47级）从沙子里钻出来攻击你：汲完水后离开巨魔，逐个对付圣甲虫。",
 	-- ["Ride north-west to the Sandfury troll camp at {area:979}. Use the {item:8584} at the edge of its pool; the trolls stand close, so pull the nearest first."] = "向西北骑到{area:979}的沙怒巨魔营地。在水池边缘使用{item:8584}；巨魔站得很近，先拉最近的。",
 	-- ["Ride south into {quest:3362}. The Dew Collectors drop the glands; only some are full, so keep the Laden one. Gnarled Thistleshrubs and Rootshapers share the valley. The Thistleshrubs are 48-50, above you: pull one at a time."] = "向南骑进{quest:3362}。灌木露水收集者掉落腺体；只有部分是饱满的，留下饱满的露水腺。{npc:5490}和灌木塑根者也在山谷里。灌木怪是48-50级，比你高：一次拉一个。",
 	-- ["Ride south into {quest:3362}. The Dew Collectors drop the glands; only some are full, so keep the Laden one. Gnarled Thistleshrubs and Rootshapers share the valley. The Thistleshrubs are 48-50, above you: pull one at a time.\nCareful: The other thistleshrub mobs in the area are level 49-50 and wander a lot, so you can easily pull extra mobs."] = "向南骑行进入{quest:3362}。露水收集者会掉落腺体，但只有部分是装满的，保留充满的那种。长瘤的灌木兽和根须挖掘者也在山谷内。灌木兽为 48–50 级，高于你当前等级，逐个拉怪。\n注意：附近其他灌木兽为 49–50 级，而且经常走动，容易额外引怪。",

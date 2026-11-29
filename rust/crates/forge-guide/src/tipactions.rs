@@ -22,7 +22,8 @@ use crate::re;
 pub struct Finding {
 	/// 1-based line of the tip.
 	pub line: usize,
-	/// The action's kind: use, click, equip, talk, emote or board.
+	/// The action's kind: use, click, equip, talk, emote or board; `repeat` for a use the step's use row
+	/// already does (the tip says the action twice).
 	pub verb: &'static str,
 	/// The sentence that says it.
 	pub sentence: String,
@@ -205,7 +206,7 @@ fn sentences(tip: &str) -> Vec<&str> {
 /// The kinds of action an order in `sentence` names (empty when it gives none).
 pub fn actions(sentence: &str) -> Vec<&'static str> {
 	let lead = re!(
-		r"(?i)^(?:(?:then|now|first|next|finally|there|here|inside|outside|afterwards|again|also|meanwhile)\b,?\s*|(?:if|when|once|after|before|at|on|in|from|with|by|back|up|down|near|beside|while|as soon as|whenever|should)\b[^,]{{0,80}},\s*)+"
+		r"(?i)^(?:(?:then|now|first|next|finally|there|here|inside|outside|afterwards|again|also|meanwhile)\b,?\s*|(?:if|when|once|after|before|at|on|in|from|with|by|back|up|down|near|beside|while|as soon as|whenever|should|(?:north|south)(?:-?(?:east|west))?|east|west)\b[^,]{{0,80}},\s*)+"
 	);
 	let s = lead.replace(sentence.trim(), "");
 	let Some(first) = re!(r"[A-Za-z][A-Za-z'-]*|/[a-z]+").find(&s) else { return Vec::new() };
@@ -275,6 +276,11 @@ pub fn findings_with(text: &str, also: &dyn Fn(&str, &str) -> Option<&'static st
 					}
 					if !ok {
 						out.push(Finding { line: k + 1, verb: kind, sentence: s.to_string() });
+					} else if kind == "use" && !uses.is_empty() {
+						// The step's use row does it: the tip saying it too is the action twice (Tanaris's water
+						// survey, "use the Untapped Dowsing Widget" over the row that uses it). The tip keeps the where
+						// and the why.
+						out.push(Finding { line: k + 1, verb: "repeat", sentence: s.to_string() });
 					}
 				}
 			}
@@ -318,11 +324,18 @@ pub fn check(sources: &[Source], data: &crate::data::Data, pending_list: &V, dia
 	};
 	for s in sources {
 		for f in findings_with(&s.text, &also) {
-			let msg = format!("the tip says to {} (\"{}\") but no goal row of the step does it", f.verb, f.sentence);
-			let hint = Some(
-				"give the action its own row (`use <item>`, `interact <object>`, `equip <item>`, `talk <npc>`, `task \"<what>\"`), with a guide-fixes `rows` record for a generated guide, and keep only the why in the tip; a real false positive takes `# tip-ok: <why>` on the line above"
-					.to_string(),
-			);
+			let (msg, hint) = if f.verb == "repeat" {
+				(
+					format!("the tip says to use an item (\"{}\") that the step's use row already uses: the action twice", f.sentence),
+					"keep only where it is and why in the tip (the row holds the action), in the guide and its seed copy, or the guide-fixes tip record that sets it; a real false positive takes `# tip-ok: <why>` on the line above",
+				)
+			} else {
+				(
+					format!("the tip says to {} (\"{}\") but no goal row of the step does it", f.verb, f.sentence),
+					"give the action its own row (`use <item>`, `interact <object>`, `equip <item>`, `talk <npc>`, `task \"<what>\"`), with a guide-fixes `rows` record for a generated guide, and keep only the why in the tip; a real false positive takes `# tip-ok: <why>` on the line above",
+				)
+			};
+			let hint = Some(hint.to_string());
 			if pending(pending_list, &s.source, &f) {
 				diag.warn(&s.file, f.line as f64, msg, hint);
 			} else {
@@ -359,9 +372,14 @@ mod tests {
 		let after =
 			"step Tanaris Field Sampling\n  tip A sample can fail: keep going until you have eight of each.\n  accept 654\n  collect 9439\n  use 9439 quest 654.2\n  collect 9441 quest 654.2\n";
 		assert!(findings(after).is_empty());
-		// The use row covers it even with the old tip.
+		// The use row does it: the tip saying it too is the action twice.
 		let covered = "step S\n  tip Use the jar on the remains.\n  kill 1\n  use 5 quest 9.1\n";
-		assert!(findings(covered).is_empty());
+		assert_eq!(findings(covered).iter().map(|f| (f.line, f.verb)).collect::<Vec<_>>(), [(2, "repeat")]);
+		// Tanaris's water survey: the where stays in the tip, the use is the row's.
+		let survey = "step Sandsorrow Watch\n  tip West of Gadgetzan, use the Untapped Dowsing Widget beside the water hole in the troll camp.\n  use 8584 quest 992.1\n  collect 8585 quest 992.1\n";
+		assert_eq!(findings(survey).iter().map(|f| f.verb).collect::<Vec<_>>(), ["repeat"]);
+		let fixed = "step Sandsorrow Watch\n  tip The water hole is in the Sandfury troll camp west of Gadgetzan.\n  use 8584 quest 992.1\n  collect 8585 quest 992.1\n";
+		assert!(findings(fixed).is_empty());
 		// An item token needs its own use row.
 		let token = "step S\n  tip Use {item:7} on the remains.\n  use 5 quest 9.1\n";
 		assert_eq!(findings(token).len(), 1);

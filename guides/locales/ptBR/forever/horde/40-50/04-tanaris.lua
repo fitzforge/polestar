@@ -34,8 +34,8 @@ return {
 	["For your {area:978} run, after {area:979}: {npc:7407}, by the water tower, wants his {quest:2768} back; {quest:2864} his scarab shells and Trenton Lighthammer Troll Temper, if you have not taken those yet."] = "Para a masmorra {area:978}, depois de {area:979}: {npc:7407}, junto à torre d'água, quer a {quest:2768} dele de volta; {quest:2864}, as carapaças de escaravelho, e Trenton Lighthammer, Troll Temper, se você ainda não pegou essas missões.",
 
 	-- Step 7: Sandsorrow Watch
-	-- {item:8584} Untapped Dowsing Widget
-	["West of Gadgetzan, use the {item:8584} beside the water hole in the troll camp."] = "A oeste de Geringontzan, use o {item:8584} junto ao poço d'água no acampamento troll.",
+	-- {area:976} Gadgetzan
+	["The water hole is in the Sandfury troll camp west of {area:976}."] = "",
 
 	-- Step 8: Zul'Farrak
 	-- {area:978} Zul'Farrak · {quest:3042} Troll Temper · {npc:7604} Sergeant Bly · {quest:2768} Divino-matic Rod
@@ -267,6 +267,7 @@ return {
 	-- ["Use the {item:8524}"] = "Use a {item:8524}",
 	-- ["Velarok Windblade"] = "Velarok Windblade",
 	-- ["Velarok stands alone south of {area:1446}, at the edge of the Cauldron. Listen to his story."] = "Velarok fica sozinho ao sul de {area:1446}, na borda d'O Caldeirão. Ouça a história dele.",
+	-- ["West of Gadgetzan, use the {item:8584} beside the water hole in the troll camp."] = "A oeste de Geringontzan, use o {item:8584} junto ao poço d'água no acampamento troll.",
 	-- ["West of the compound the cactus creatures fill the valley; only the Dew Collectors (47-48) carry a dew gland. Most mobs in {zone:1446} can drop OOX-17/TN's distress beacon, rarely: keep it if you see one.\nCareful: The other thistleshrub mobs in the area are level 48-50 and wander a lot, so you can easily pull extra mobs: take the Dew Collectors at the valley's edge, and leave {quest:2864}'s Gnarled Thistleshrubs and Rootshapers for the {area:1938} ride into Un'Goro at about 51."] = "A oeste do complexo, as criaturas-cacto lotam o vale; só os Coletores de Orvalho (47-48) têm a glândula de orvalho. A maioria dos monstros de {zone:1446} pode deixar cair, raramente, o sinalizador de socorro do OOX-17/TN: guarde se aparecer um.\nCuidado: os outros Moitagulhas da área são nível 48-50 e andam muito, então é fácil puxar monstro a mais: pegue os Coletores de Orvalho na borda do vale e deixe os Moitagulhas Rotos e os Moldarraízes de {quest:2864} para a ida a {area:1938} rumo a Un'Goro, por volta do nível 51.",
 	-- ["West of the compound the cactus creatures fill the valley; only the Dew Collectors carry a dew gland. Most mobs in {zone:1446} can drop OOX-17/TN's distress beacon, rarely: keep it if you see one."] = "A oeste do complexo, as criaturas-cacto enchem o vale; só os Coletores de Orvalho levam uma glândula de orvalho. A maioria das criaturas de {zone:1446} pode deixar cair o transmissor de emergência de OOX-17/TN, raramente: guarde-o se aparecer.",
 	-- ["West of the compound the cactus creatures fill the valley; only the Dew Collectors carry a dew gland. Most mobs in {zone:1446} can drop OOX-17/TN's distress beacon, rarely: keep it if you see one.\nCareful: The other thistleshrub mobs in the area are level 49-50 and wander a lot, so you can easily pull extra mobs."] = "A oeste do complexo, as criaturas-cacto lotam o vale; só os Coletores de Orvalho têm a glândula de orvalho. A maioria dos monstros de {zone:1446} pode deixar cair, raramente, o sinalizador de socorro do OOX-17/TN: guarde se aparecer um.\nCuidado: os outros Moitagulhas da área são nível 49-50 e andam muito, então é fácil puxar monstro a mais.",

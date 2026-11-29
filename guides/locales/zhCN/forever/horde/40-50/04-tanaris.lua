@@ -34,8 +34,8 @@ return {
 	["For your {area:978} run, after {area:979}: {npc:7407}, by the water tower, wants his {quest:2768} back; {quest:2864} his scarab shells and Trenton Lighthammer Troll Temper, if you have not taken those yet."] = "为{area:979}之后的{area:978}之行做准备：水塔旁的{npc:7407}要回他的{quest:2768}；{quest:2864}要他的圣甲虫壳，特伦顿·轻锤要巨魔淬火剂，如果你还没接这些任务的话。",
 
 	-- Step 7: Sandsorrow Watch
-	-- {item:8584} Untapped Dowsing Widget
-	["West of Gadgetzan, use the {item:8584} beside the water hole in the troll camp."] = "在加基森西边，在巨魔营地的水坑旁使用{item:8584}。",
+	-- {area:976} Gadgetzan
+	["The water hole is in the Sandfury troll camp west of {area:976}."] = "",
 
 	-- Step 8: Zul'Farrak
 	-- {area:978} Zul'Farrak · {quest:3042} Troll Temper · {npc:7604} Sergeant Bly · {quest:2768} Divino-matic Rod
@@ -265,6 +265,7 @@ return {
 	-- ["Use the {item:8524}"] = "使用{item:8524}",
 	-- ["Velarok Windblade"] = "Velarok Windblade",
 	-- ["Velarok stands alone south of {area:1446}, at the edge of the Cauldron. Listen to his story."] = "Velarok独自站在{area:1446}南边的大熔炉边缘。听他讲述故事。",
+	-- ["West of Gadgetzan, use the {item:8584} beside the water hole in the troll camp."] = "在加基森西边，在巨魔营地的水坑旁使用{item:8584}。",
 	-- ["West of the compound the cactus creatures fill the valley; only the Dew Collectors (47-48) carry a dew gland. Most mobs in {zone:1446} can drop OOX-17/TN's distress beacon, rarely: keep it if you see one.\nCareful: The other thistleshrub mobs in the area are level 48-50 and wander a lot, so you can easily pull extra mobs: take the Dew Collectors at the valley's edge, and leave {quest:2864}'s Gnarled Thistleshrubs and Rootshapers for the {area:1938} ride into Un'Goro at about 51."] = "营地西侧的山谷遍布仙人掌般的生物；只有露水收集者（47-48级）携带露腺。{zone:1446}的大多数怪物都有极低概率掉落OOX-17/TN的求救信标：看见就留着。\n小心：此地其他灌木怪为48-50级，四处游荡，很容易额外引怪：在山谷边缘打露水收集者，{quest:2864}要的长瘤的灌木兽和塑根者留到约51级经{area:1938}前往安戈洛时再打。",
 	-- ["West of the compound the cactus creatures fill the valley; only the Dew Collectors carry a dew gland. Most mobs in {zone:1446} can drop OOX-17/TN's distress beacon, rarely: keep it if you see one."] = "在营地西边，仙人掌生物占满了山谷；只有灌木露水收集者携带露水腺。{zone:1446}的大多数怪物都可能掉落OOX-17/TN定位器，但很少见：如果看到就留着。",
 	-- ["West of the compound the cactus creatures fill the valley; only the Dew Collectors carry a dew gland. Most mobs in {zone:1446} can drop OOX-17/TN's distress beacon, rarely: keep it if you see one.\nCareful: The other thistleshrub mobs in the area are level 49-50 and wander a lot, so you can easily pull extra mobs."] = "营地西侧的山谷遍布仙人掌般的生物；只有露水收集者携带露腺。{zone:1446} 的大多数怪物都有极低概率掉落 OOX-17/TN 的求救信标：看见就留着。\n小心：此地其他灌木怪为 49-50 级，四处游荡，很容易额外引怪。",

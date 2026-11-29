@@ -82,8 +82,8 @@ return {
 	-- Step 17: The pool by Sandsorrow Watch
 	-- {area:979} Sandsorrow Watch
 	["The pool by {area:979}"] = "{area:979} 옆 웅덩이",
-	-- {area:979} Sandsorrow Watch · {item:8584} Untapped Dowsing Widget
-	["Ride north-west to the Sandfury troll camp at {area:979}. Use the {item:8584} at the edge of its pool to tap it; the trolls stand close, so pull the nearest first.\nCareful: tapping the pool brings Scarabs (level 44-47) out of the sand to attack you: tap it, then step away from the trolls and fight the Scarabs one by one."] = "북서쪽 {area:979}의 성난모래부족 트롤 야영지로 가십시오. 웅덩이 가장자리에서 {item:8584}을(를) 사용해 추출하십시오. 트롤들이 가까이 있으니 가장 가까운 것부터 끌어내십시오.\n주의: 웅덩이를 추출하면 모래에서 풍뎅이(44-47레벨)가 나와 공격합니다. 추출한 뒤 트롤에게서 떨어져 풍뎅이를 하나씩 처치하십시오.",
+	-- {area:979} Sandsorrow Watch · {area:976} Gadgetzan
+	["The pool is in the Sandfury troll camp at {area:979}, north-west of {area:976}; the trolls stand close, so pull the nearest first.\nCareful: tapping the pool brings Scarabs (level 44-47) out of the sand to attack you: tap it, then step away from the trolls and fight the Scarabs one by one."] = "",
 	-- {item:8585} Tapped Dowsing Widget
 	["Gives the {item:8585}"] = "{item:8585}을(를) 줍니다",
 	-- {area:979} Sandsorrow Watch
@@ -234,6 +234,7 @@ return {
 	-- ["Hearth to {area:976}."] = "귀환석으로 {area:976}에 가십시오.",
 	-- ["Ride back west to {area:976}."] = "서쪽 {area:976}(으)로 돌아가십시오.",
 	-- ["Ride north-west to the Centipaar hive in the dunes. Any Centipaar can drop insect parts."] = "북서쪽 모래언덕의 센티파르 둥지(맹독의 둥지)로 가십시오. 어느 센티파르든 센티파르 곤충 기관을 떨어뜨릴 수 있습니다.",
+	-- ["Ride north-west to the Sandfury troll camp at {area:979}. Use the {item:8584} at the edge of its pool to tap it; the trolls stand close, so pull the nearest first.\nCareful: tapping the pool brings Scarabs (level 44-47) out of the sand to attack you: tap it, then step away from the trolls and fight the Scarabs one by one."] = "북서쪽 {area:979}의 성난모래부족 트롤 야영지로 가십시오. 웅덩이 가장자리에서 {item:8584}을(를) 사용해 추출하십시오. 트롤들이 가까이 있으니 가장 가까운 것부터 끌어내십시오.\n주의: 웅덩이를 추출하면 모래에서 풍뎅이(44-47레벨)가 나와 공격합니다. 추출한 뒤 트롤에게서 떨어져 풍뎅이를 하나씩 처치하십시오.",
 	-- ["Ride north-west to the Sandfury troll camp at {area:979}. Use the {item:8584} at the edge of its pool; the trolls stand close, so pull the nearest first."] = "북서쪽 {area:979}의 성난모래부족 트롤 야영지로 가십시오. 웅덩이 가장자리에서 {item:8584}을(를) 사용하십시오. 트롤들이 가까이 있으니 가장 가까운 것부터 끌어내십시오.",
 	-- ["Ride south into {quest:3362}. The Dew Collectors drop the glands; only some are full, so keep the Laden one. Gnarled Thistleshrubs and Rootshapers share the valley. The Thistleshrubs are 48-50, above you: pull one at a time.\nCareful: The other thistleshrub mobs in the area are level 49-50 and wander a lot, so you can easily pull extra mobs."] = "남쪽 {quest:3362}(으)로 가십시오. 이슬먹는 덤불나무괴물이 이슬샘을 떨어뜨리는데 일부만 가득 차 있으니 가득 찬 이슬샘을 챙기십시오. 옹이진 덤불나무괴물과 억센뿌리 덤불나무괴물도 골짜기에 있습니다. 덤불나무괴물은 48-50레벨로 당신보다 높으니 하나씩 끌어내십시오.\n주의: 이 지역의 다른 덤불나무괴물은 49-50레벨이며 많이 돌아다니므로 몹을 더 끌어오기 쉽습니다.",
 	-- ["Ride south past the {area:1938} to the {area:981}, the Hazzali tunnels; Scrimshank's gear lies deep inside.\nCareful: One bug guards the gear. Many bugs patrol the tunnels, some of them level 50, so fights often pull extra adds."] = "남쪽으로 {area:1938}을(를) 지나 하잘리 굴인 {area:981}으로 가십시오. 슈섕크의 측량 장비는 깊숙한 곳에 있습니다.\n주의: 벌레 하나가 장비를 지킵니다. 많은 벌레가 굴을 순찰하며 일부는 50레벨이라, 싸우면 몹이 추가로 끌려오는 경우가 많습니다.",
