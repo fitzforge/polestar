@@ -129,6 +129,32 @@ emit(lines)`);
 	assert.deepEqual(out, ['Gather Peacebloom and Silverleaf · Mine Copper · until 50']);
 });
 
+test('the step list: a later paired step, none of whose areas are the character\'s yet, names its own kinds the same way', () => {
+	const LATER = `{ map = 1412, x = 44, y = 80, area = "Red Cloud Mesa", items = "2771,2450", nodes = "Tin Vein,Briarthorn,Bruiseweed", lvl = { min = 30, max = 30 }, lap = 300, gain = 4, count = 12, ${POLY} }`;
+	const out = run([23, 31], `LATER = { ${LATER} }
+Polestar.RegisterGuide({ id = "test/hm3", pack = "test", title = "Herbalism + Mining 1-300", minLevel = 1, maxLevel = 60,
+	category = "Professions", kind = "profession", skillLines = { 182, 186 },
+	sections = { { skill = "Herbalism", skillLine = 182, from = 1, to = 125 } },
+	steps = {
+		{ title = "Gather Peacebloom and Silverleaf and mine Copper until 50", section = 1, goals = {
+			{ t = "skill", skill = "Herbalism", skillLine = 182, level = 50, candidates = PAIR },
+			{ t = "skill", skill = "Mining", skillLine = 186, level = 50, candidates = PAIR } } },
+		{ title = "Gather Briarthorn and Bruiseweed and mine Tin until 125", section = 1, goals = {
+			{ t = "skill", skill = "Herbalism", skillLine = 182, level = 125, candidates = LATER },
+			{ t = "skill", skill = "Mining", skillLine = 186, level = 125, candidates = LATER } } },
+	} })
+E.SetGuide("test/hm3")
+stub.advance(1)
+at(1)
+local SL = Polestar.UI.StepList
+SL.Toggle(true)
+stub.advance(0.5)
+local card
+for i = 1, SL.n or 0 do if SL.rows[i].psIndex == 2 then card = SL.rows[i] end end
+emit(card and plain(card.G[1].Text:GetText()) or false)`);
+	assert.equal(out, 'Gather Briarthorn and Bruiseweed · Mine Tin · until 125', 'not the title\'s one sentence');
+});
+
 test('each row wears the first kind it names: Peacebloom\'s icon on the herbs\' row, Copper Ore\'s on the ore\'s', () => {
 	const item = (nodes) => run([23, 31], `${nodes ? `for _, c in ipairs(PAIR) do c.nodes = "${nodes}" end` : ''}
 at(1)

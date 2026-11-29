@@ -360,14 +360,30 @@ end
 -- and trip filtered; Nodes.KindsOf a set of NodeData indexes), variants folded into their base kind, in NodeData's
 -- order (skill line, skill, name: "Copper, Tin and Silver"), in the client's words, the first three: never the
 -- title's, which names one race's start ("Chunk of Amber" is Teldrassil's). Only skill line `line`'s kinds: a paired
--- gathering step's areas name both the veins and the herbs. -> { name } (maybe empty), { NodeData index } beside it
-local function nodeKinds(view, line)
+-- gathering step's areas name both the veins and the herbs. `whole` (a paired step none of whose areas the character
+-- may roam yet: a later step in the step list): every area of the step and every kind they hold, whatever the rank,
+-- so its line names its kinds as the current step's does rather than the title's one sentence. -> { name } (maybe
+-- empty), { NodeData index } beside it
+local function nodeKinds(view, line, whole)
 	local N = ns.Nodes
 	local wants = view and Engine.StepNodeWants and Engine.StepNodeWants(view.index)
+	if whole then
+		local G = access().guide()
+		local step = G and view and G.steps[view.index]
+		local kinds, seen = {}, {}
+		for _, g in ipairs(step and step.goals or {}) do
+			for _, c in ipairs(g.t == "skill" and g.candidates or {}) do
+				for name in tostring(c.nodes or ""):gmatch("[^,]+") do
+					if not seen[name] then seen[name], kinds[#kinds + 1] = true, name end
+				end
+			end
+		end
+		wants = { { line = line, kinds = kinds } }
+	end
 	if type(wants) ~= "table" or not (N and N.KindsOf and N.KindName) then return {} end
 	local all = N.Kinds and N.Kinds() or {}
 	-- The character's rank: a kind it cannot gather yet is not named (Tin Veins at Mining 23); not learned yet: all.
-	local rank = C().GetSkillRank and C().GetSkillRank(line) or nil
+	local rank = not whole and C().GetSkillRank and C().GetSkillRank(line) or nil
 	if rank == 0 then rank = nil end
 	local set, list = {}, {}
 	for _, w in ipairs(wants) do
@@ -466,6 +482,8 @@ function KC.GatherObject(view, goal, areas, most, alone, bare)
 		names = KC.Beasts(view, goal, areas)
 	elseif line == 186 or line == 182 then
 		names = nodeKinds(view, line)
+		-- A paired step's row words (`bare`) for a step none of whose areas are the character's yet: its own kinds.
+		if #names == 0 and bare then names = nodeKinds(view, line, true) end
 	end
 	if not names or #names == 0 then return nil end
 	-- `most` 0: the first name alone, nothing counted (a paired step's roam line counts both skills' rest itself).
@@ -537,6 +555,7 @@ end
 -- `alone` 2): "Gather Peacebloom and Silverleaf" wears Peacebloom, "Mine Copper" the Copper Vein's ore. -> item | nil
 local function namedKindItem(view, line)
 	local _, ids = nodeKinds(view, line)
+	if #ids == 0 then ids = select(2, nodeKinds(view, line, true)) end
 	local all = ns.Nodes and ns.Nodes.Kinds and ns.Nodes.Kinds() or {}
 	local kind = all[ids[math.max(1, #ids - 1)] or 0]
 	return kind and kind.icon or nil
