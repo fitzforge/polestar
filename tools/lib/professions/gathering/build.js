@@ -24,7 +24,7 @@ const path = require('node:path');
 const { ZONES, RANKS, color, bandWeight } = require('./tables');
 const { RACE_GROUPS, REGIONS, SIDE, maxZoneLevel, raceCondition } = require('./groups');
 const N = require('./nodes');
-const { areasIn, rankScore, skillLevel, sweepSeconds, markedSpawns, quantile, DEFAULTS } = require('./areas');
+const { areasIn, rankScore, skillLevel, sweepSeconds, markedSpawns, groundOf, quantile, DEFAULTS } = require('./areas');
 const { pointLevels } = require('./loop');
 const { OUT_DIR, GUIDE_HEADER, FACTIONS, fmt, money, zoneName, rankInfo } = require('./common');
 const { byBanners } = require('../sections');
@@ -241,6 +241,12 @@ const STARTER_LEVEL = 5;
 const ZONE_AREAS = 3;
 const STARTER_AREAS = 3;
 const START_MAPS = new Set(Object.values(RACE_GROUPS).flatMap((gs) => gs.map((x) => x.start[0])));
+// Whether an area may be offered: one a starting area's own would be (a starting zone's, of STARTER_LEVEL or less)
+// only when all the ground inside its outline is safe at STARTER_LEVEL (areas.js groundTop), not most of it: a new
+// character walks all of it (Mulgore's two Thunder Bluff veins, an outline over the ground west of the mesa).
+function starterSafe(zone, a) {
+	return !(START_MAPS.has(zone) && a.level <= STARTER_LEVEL) || a.groundTop <= STARTER_LEVEL;
+}
 // `all`: every area of the picked zones (the part's pool, for the get steps of one material: the Barrens' tin areas
 // beside the copper ones the skill ranks first), not each zone's best few.
 function partAreas(ctx, prof, picks, part, all = false) {
@@ -265,7 +271,7 @@ function partAreas(ctx, prof, picks, part, all = false) {
 			// own slots go to the rest (Durotar's Razormane Grounds, Skull Rock, Sen'jin beside the Valley of Trials).
 			// An area whose nodes or beasts give no skill in the part (Darkshore's level 10 beasts past Skinning 75)
 			// is none for it: its line would read `gain 0.0`.
-			const list = areasFor(ctx, prof, zone, pts, faction).filter((a) => a.gain >= 0.05);
+			const list = areasFor(ctx, prof, zone, pts, faction).filter((a) => a.gain >= 0.05 && starterSafe(zone, a));
 			const rest = part.band.scope === 'start' && START_MAPS.has(zone) ? list.filter((a) => a.level > STARTER_LEVEL) : list;
 			const starter = (a) => START_MAPS.has(zone) && a.level <= STARTER_LEVEL;
 			for (const a of all ? list : zoneAreas(rest.length ? rest : list, partLevels(prof, part), !!prof.spanLevels, starter)) add(zone, a, faction, false);
@@ -343,7 +349,7 @@ function starterAreas(ctx, prof, part, gaps = null) {
 			const zone = g.start[0];
 			const pts = partPoints(pointsOf(ctx, prof, zone, part.band.from, part.band.to), part.from, part.to);
 			const low = pts.length >= 2 ? [...areasFor(ctx, prof, zone, pts, faction, STARTER_LEVEL), ...areasFor(ctx, prof, zone, pts, faction).filter((a) => a.level <= STARTER_LEVEL)] : [];
-			const list = starterPool(low.filter((a) => a.gain >= 0.05));
+			const list = starterPool(low.filter((a) => a.gain >= 0.05 && starterSafe(zone, a)));
 			for (const area of list) out.push({ zone, faction, area, key: g.key });
 			if (!list.length && gaps) gaps.push({ key: g.key, zone, faction, points: pts.length });
 		}
@@ -488,8 +494,8 @@ function distinctRecords(recs) {
 // An area as its markers show it (0.4.4): every spawn of the node kinds (`nodes`) or beasts (`beasts`) its line names
 // inside its outline as written is one the player meets there, not only the nodes the outline was drawn round. The
 // level LEVEL_SHARE of them ask for each side it is for (areas.js quantile), at least its own; null when one is by an
-// elite or the other faction's town (areas.js trims the outline for those it sees: this catches the rest), or none
-// lies inside.
+// elite or the other faction's town, or another zone's ground lies inside the outline as written (areas.js trims the
+// outline for those it sees: this catches the rest, rounding to a tenth of a percent included), or none lies inside.
 const levelCache = new WeakMap();
 function markedLevel(ctx, prof, l, rec) {
 	const names = rec.beasts ? [...new Set(l.area.on.filter((p) => p.id).map((p) => p.name))] : rec.nodes || [];
@@ -511,6 +517,10 @@ function markedLevel(ctx, prof, l, rec) {
 	const pts = [];
 	for (const k of names) for (const s of spawns.get(k) || []) if (inside(s.x, s.y)) pts.push({ pt: s.pt });
 	let level = pts.length ? rec.lvl : null;
+	if (level !== null) {
+		const world = poly.map((q) => ctx.project.point(rec.map, q.x, q.y, rec.live ? 'l' : 'e'));
+		if (groundOf(ctx, rec.map, world, l.factions[0]).foreign.length) level = null;
+	}
 	const share = (prof.areaTuning && prof.areaTuning.levelShare) || DEFAULTS.levelShare;
 	for (const side of level === null ? [] : l.factions) {
 		const lv = pointLevels(ctx, rec.map, pts, side);
@@ -775,4 +785,4 @@ function buildAll(ctx, notes = []) {
 	return out;
 }
 
-module.exports = { START_MAPS, zoneAreas, partLevels, areaOnly, plan, render, buildAll, gatherAreas, zonePicks, partAreas, starterAreas, partPoints, pointsOf, areasFor, rareKinds, startParts, bandYield, coversTop, areaLine, areaRecord, distinctRecords, nodeSummary, continentOf, STARTER_LEVEL, OUT_DIR };
+module.exports = { START_MAPS, zoneAreas, partLevels, areaOnly, plan, render, buildAll, gatherAreas, zonePicks, partAreas, starterAreas, partPoints, pointsOf, areasFor, rareKinds, startParts, bandYield, coversTop, areaLine, areaRecord, distinctRecords, starterSafe, nodeSummary, continentOf, STARTER_LEVEL, OUT_DIR };
