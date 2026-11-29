@@ -81,7 +81,7 @@ emit({ rows = rows("areas"), shown = f:IsShown(), spawns = f.psSpawns and f.psSp
 	only = K.GatheringOnly(G), glyph = Polestar.UI.ProfessionGlyph(G), group = select(2, Polestar.UI.ProfessionGroup(G)) })`);
 	assert.equal(out.shown, true);
 	const r = out.rows;
-	assert.equal(r[0].text, 'Mine Copper Veins and gather Peacebloom and Silverleaf', 'both skills\' kinds, the veins first, no "until 50"');
+	assert.equal(r[0].text, 'Mine Copper and gather Peacebloom and Silverleaf', 'both skills\' kinds, the ore first by its metal as the step titles say it, no "until 50"');
 	assert.equal(r[0].count, '23/50\n31/50', 'Mining\'s count over Herbalism\'s, in the count column, as the skill lines stand');
 	assert.deepEqual(r.slice(1).map((a) => [a.text, a.sub]), [
 		['Red Cloud Mesa', '30 veins and herbs  ·  you\'re here'],
@@ -98,7 +98,7 @@ test('one skill met: the row stays until both are, the met count in the success 
 	const out = run([52, 31], `at(1)
 local r = GF.RegionFrame("areas").List[1]
 emit({ text = plain(r.Text:GetText()), count = r.psCountText })`);
-	assert.equal(out.text, 'Mine Copper Veins and gather Peacebloom and Silverleaf', 'still both: Mining keeps rising there');
+	assert.equal(out.text, 'Mine Copper and gather Peacebloom and Silverleaf', 'still both: Mining keeps rising there');
 	assert.match(out.count, /^\|c[0-9a-f]{8}50\/50\|r\n31\/50$/, 'Mining met, Herbalism to go');
 });
 
@@ -107,7 +107,7 @@ test('the row names a kind of its own (no starting-area variant) and leaves out 
 	const out = run([23, 31], `for _, c in ipairs(PAIR) do c.nodes = "Copper Vein,Iron Deposit,Earthroot,Briarthorn" end
 at(1)
 emit(plain(GF.RegionFrame("areas").List[1].Text:GetText()))`);
-	assert.equal(out, 'Mine Copper Veins and gather Earthroot');
+	assert.equal(out, 'Mine Copper and gather Earthroot');
 });
 
 test('the step list: a paired step is one line naming both kinds with its target, never a second line for the other skill', () => {
@@ -120,7 +120,7 @@ for i = 1, SL.n or 0 do if SL.rows[i].psIndex == 1 then card = SL.rows[i] end en
 local lines = {}
 for j = 1, card.psN do lines[j] = plain(card.G[j].Text:GetText()) end
 emit(lines)`);
-	assert.deepEqual(out, ['Mine Copper Veins and gather Peacebloom and Silverleaf until 50']);
+	assert.deepEqual(out, ['Mine Copper and gather Peacebloom and Silverleaf until 50']);
 });
 
 test('the Engine: one pick for both goals, the points both still need, and the section never passes the step', () => {

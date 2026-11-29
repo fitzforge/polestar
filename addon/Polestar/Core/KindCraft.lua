@@ -424,14 +424,16 @@ end
 -- object the highest of each with `most` ("Iron Deposits and Kingsblood", "Iron Deposits, Kingsblood and 2 more":
 -- the roam line's), else all of them. `alone` (a number): this skill's last `alone` names only (the highest skill
 -- first asks: NodeData's order). -> the words, the skill line (the lead's) and the parts, or nil
-function KC.GatherObject(view, goal, areas, most, alone)
+-- `bare` (a paired step's row, the English client's): ores by their metal alone ("Mine Iron and gather Wild Steelbloom
+-- and Kingsblood"), as the guide's step titles say them: the row keeps to two lines beside both counts.
+function KC.GatherObject(view, goal, areas, most, alone, bare)
 	local L = ns.L
 	if not L then return nil end
 	local mates = not alone and KC.Mates(view, goal)
 	if mates then
 		local parts, firsts, rest = {}, {}, 0
 		for _, g in ipairs(mates) do
-			local words = KC.GatherObject(view, g, areas, nil, 2)
+			local words = KC.GatherObject(view, g, areas, nil, 2, true)
 			if words then
 				parts[#parts + 1] = { words = words, line = g.skillLine }
 				local n = g.skillLine == 393 and KC.Beasts(view, g, areas) or nodeKinds(view, g.skillLine)
@@ -467,7 +469,9 @@ function KC.GatherObject(view, goal, areas, most, alone)
 		names = keep
 	end
 	local words
-	if line == 186 and (not GetLocale or GetLocale():sub(1, 2) == "en") then
+	if line == 186 and (not GetLocale or GetLocale():sub(1, 2) == "en") and bare then
+		for i, n in ipairs(names) do names[i] = n:match("^(.-) Vein$") or n:match("^(.-) Deposit$") or plural(n) end
+	elseif line == 186 and (not GetLocale or GetLocale():sub(1, 2) == "en") then
 		-- Veins share the word: "Copper, Tin and Silver Veins" (the English client's; another's names each whole).
 		local stems, veins = {}, true
 		for i, n in ipairs(names) do
@@ -488,7 +492,7 @@ end
 -- A gathering skill step's row words: GatherTitle's action, or what the step's areas offer the character where
 -- known (KC.GatherObject): "Mine Copper and Tin Veins", "Gather Peacebloom, Silverleaf and Earthroot", "Skin Durotar
 -- Tigers and Mottled Boars" (never "Skin beasts of level 1-10"); a paired gathering step's both, its veins first:
--- "Mine Copper Veins and gather Peacebloom and Silverleaf".
+-- "Mine Iron and gather Wild Steelbloom and Kingsblood".
 function KC.GatherAction(view, goal, areas)
 	local _, _, action = KC.GatherTitle(view)
 	local words, line, parts = KC.GatherObject(view, goal, areas)
