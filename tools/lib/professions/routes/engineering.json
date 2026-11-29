@@ -110,6 +110,85 @@
 			]
 		}
 	],
+	"specs": [
+		{
+			"title": "Choose your specialisation",
+			"at": 200,
+			"skip": "Not now",
+			"note": "Its quest makes it final; switching means unlearning Engineering.",
+			"options": [
+				{
+					"spell": 20219, "gives": "Gnomish gadgets and a Gadgetzan teleporter", "npc": {"Alliance": 5174, "Horde": 3494},
+					"steps": [
+						{"accept": 3632, "only": "Alliance"},
+						{"turnin": 3632, "only": "Alliance"},
+						{"accept": 3640, "only": "Alliance"},
+						{"use": 10793, "quest": 3640, "only": "Alliance"},
+						{"turnin": 3640, "only": "Alliance"},
+						{"accept": 3641, "only": "Alliance"},
+						{"accept": 3637, "only": "Horde"},
+						{"turnin": 3637, "only": "Horde"},
+						{"accept": 3642, "only": "Horde"},
+						{"use": 10794, "quest": 3642, "only": "Horde"},
+						{"turnin": 3642, "only": "Horde"},
+						{"accept": 3643, "only": "Horde"},
+						{"get": 3860, "count": 18, "unless": [10559, 6]},
+						{"make": 12589, "count": 6},
+						{"get": 2841, "count": 6},
+						{"get": 2880, "count": 1},
+						{"get": 1529, "count": 1},
+						{"get": 3864, "count": 1},
+						{"get": 3575, "count": 6},
+						{"get": 3577, "count": 1},
+						{"get": 2319, "count": 2},
+						{"get": 2592, "count": 2},
+						{"get": 4234, "count": 8},
+						{"make": 3938, "count": 1},
+						{"make": 3979, "count": 1, "learn": "item"},
+						{"make": 3958, "count": 2},
+						{"make": 3953, "count": 2},
+						{"make": 12584, "count": 2},
+						{"make": 3961, "count": 2},
+						{"make": 3965, "count": 2},
+						{"turnin": 3641, "only": "Alliance"},
+						{"turnin": 3643, "only": "Horde"}
+					]
+				},
+				{
+					"spell": 20222, "gives": "Bombs, sapper charges and an Everlook teleporter", "npc": {"Alliance": 5174, "Horde": 3494},
+					"steps": [
+						{"accept": 4181, "only": "Alliance"},
+						{"accept": 3633, "only": "Horde"},
+						{"turnin": 4181, "only": "Alliance"},
+						{"turnin": 3633, "only": "Horde"},
+						{"accept": 3638},
+						{"use": 10792, "quest": 3638},
+						{"turnin": 3638},
+						{"accept": 3639},
+						{"get": 3575, "count": 30},
+						{"get": 2838, "count": 30},
+						{"get": 2842, "count": 2},
+						{"get": 7912, "count": 20},
+						{"get": 4306, "count": 10},
+						{"make": 3945, "count": 30},
+						{"make": 3973, "count": 10},
+						{"make": 3967, "count": 20},
+						{"make": 12585, "count": 10},
+						{"make": 12586, "count": 20},
+						{"get": 2838, "count": 10, "unless": [4384, 5]},
+						{"get": 2841, "count": 20, "unless": [4384, 5]},
+						{"get": 2319, "count": 5, "unless": [4384, 5]},
+						{"get": 2592, "count": 20, "unless": [4384, 5]},
+						{"make": 3945, "count": 10, "unless": [4384, 5]},
+						{"make": 3953, "count": 5, "unless": [4384, 5]},
+						{"make": 3942, "count": 5, "unless": [4384, 5]},
+						{"make": 3955, "count": 5},
+						{"turnin": 3639}
+					]
+				}
+			]
+		}
+	],
 	"materials": {
 		"2835": ["gather", "auction"],
 		"2840": ["gather", "auction"],
@@ -133,7 +212,11 @@
 		"818": ["auction"],
 		"1206": ["auction"],
 		"2880": ["vendor"],
-		"3857": ["vendor"]
+		"3857": ["vendor"],
+		"1529": ["auction"],
+		"3864": ["auction"],
+		"3577": ["gather", "auction"],
+		"4234": ["gather", "auction"]
 	},
 	"vendors": {
 		"2880": { "Alliance": [5175, 1690, 5512, 4259], "Horde": [3413, 3356, 4597, 2999] },
@@ -144,6 +227,7 @@
 	},
 	"recipes": {
 		"16042": { "Alliance": [5175], "Horde": [3413] },
-		"16047": { "Alliance": [11185, 260565], "Horde": [11185] }
+		"16047": { "Alliance": [11185, 260565], "Horde": [11185] },
+		"13310": { "Alliance": [2685], "Horde": [2685] }
 	}
 }

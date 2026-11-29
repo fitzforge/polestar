@@ -677,9 +677,18 @@ function renderPair(ctx, pair) {
 				// way leaves (the lowest skill and skill floor, the least of each material in the bags, the recipes
 				// all of them learned), as a player may come from any of them.
 				const fork = (x) => (x ? x.split(':')[0] : null);
+				// A specialisation's steps (route.js, `spec<N>:<option>`) are one option's errands: after them the route goes
+				// on from the state before them (a player who took another option, or none, did none of it), and their
+				// gathering is not the route's own.
+				if (way && /^spec/.test(way) && fork(b.way) !== fork(way)) {
+					st = clone(snap.st);
+					Object.assign(report, { ...snap.report, gathered: new Map(snap.report.gathered) });
+					ends = [];
+					way = null;
+				}
 				if (way) ends.push(clone(st));
 				if (b.way && fork(b.way) === fork(way) && snap) {
-					if (!reportA) reportA = snapReport();
+					if (!reportA && !/^spec/.test(b.way)) reportA = snapReport();
 					st = clone(snap.st);
 					Object.assign(report, { ...snap.report, gathered: new Map(snap.report.gathered) });
 				} else if (b.way) {
@@ -696,7 +705,9 @@ function renderPair(ctx, pair) {
 				way = b.way || null;
 			}
 			when = b.when.length ? b.when : null;
-			if (b.kind === 'get') {
+			// A specialisation's get stays its own step (its gathering ways as the crafting guide writes them): the blend's
+			// stretches size the route's own crafts.
+			if (b.kind === 'get' && !/^spec/.test(b.way || '')) {
 				const it = b.items[0];
 				const raws = partner(it.item);
 				if (raws) {
