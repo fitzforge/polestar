@@ -104,8 +104,8 @@ function itemAreas(data, item, per = 1) {
 		}
 	}
 	if (!picked.size) return null;
-	const { areaOnly } = require('./gathering/build');
-	const lines = [...picked.values()].map(({ l, sides }) => line({ ...l.rec, value: l.rec.value * per, only: areaOnly(l.rec.map, [...sides]) }));
+	const { areaOnly, distinctRecords } = require('./gathering/build');
+	const lines = distinctRecords([...picked.values()].map(({ l, sides }) => ({ ...l.rec, value: l.rec.value * per, only: areaOnly(l.rec.map, [...sides]) }))).map(line);
 	return { lines, skill: Math.min(...[...picked.values()].map(({ l }) => l.skill[0])) };
 }
 

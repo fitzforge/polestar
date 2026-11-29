@@ -482,14 +482,17 @@ test('generated profession guides are up to date and compile', { skip: hasData ?
 // Every gathering area of every profession guide (`area <zone> "<name>" lvl <n> … at …`) holds no node by an
 // elite or a town of the other faction, and most of its nodes (areas.js levelShare) are safe at its `lvl`
 // (loop.js pointLevels), for every faction it is for: the engine offers no area above the player. Its nodes: the
-// spawn points of the kinds it names (`nodes`, gathering-nodes.json) inside its outline; an area naming none
-// (Skinning's beasts) is checked at its outline's corners drawn halfway to its middle.
+// spawns its markers show inside its outline: those of the kinds it names (`nodes`, gathering-nodes.json), or of
+// every creature of the names of the beasts it names (`beasts`, Skinning: spawns.js beastsOf); an area naming
+// neither (a water with no pools) is checked at its outline's corners drawn halfway to its middle.
 test('every gathering area names a level its nodes are safe at and holds none by an elite or the other faction\'s town', { skip: hasData ? false : 'data/forever not built' }, () => {
 	const { context, zoneName } = require('../tools/lib/professions/gathering/common');
 	const { pointLevels } = require('../tools/lib/professions/gathering/loop');
 	const { DEFAULTS } = require('../tools/lib/professions/gathering/areas');
 	const N = require('../tools/lib/professions/gathering/nodes');
+	const { beastsOf } = require('../tools/lib/professions/gathering/spawns');
 	const ctx = context(DATA);
+	const beasts = beastsOf(ctx);
 	const table = N.load();
 	const byName = {};
 	for (const id of Object.keys(ctx.data.zones || {})) byName[zoneName(ctx, Number(id))] = Number(id);
@@ -516,8 +519,9 @@ test('every gathering area names a level its nodes are safe at and holds none by
 			const live = / live /.test(` ${m[5]} `);
 			const only = (m[5].match(/ ?only (\S+)/) || [])[1] || '';
 			const kinds = ((m[5].match(/ ?nodes "([^"]+)"/) || [])[1] || '').split(',').filter(Boolean);
+			const named = new Set(((m[5].match(/ ?beasts (\S+)/) || [])[1] || '').split(',').filter(Boolean).map((b) => ctx.data.npcs[b.split(':')[0]].name));
 			const poly = m[6].split(' ').map((p) => p.split(',').map(Number));
-			let pts = [];
+			const pts = [];
 			const z = table.maps[zone];
 			for (const k of kinds) {
 				const spawns = z && z.kinds[k] ? z.kinds[k].pts.split(' ').map((s) => s.split(',').map(Number)) : [];
@@ -527,13 +531,17 @@ test('every gathering area names a level its nodes are safe at and holds none by
 					if (inside(poly, own[0], own[1])) pts.push({ pt });
 				}
 			}
-			if (!kinds.length) {
+			for (const b of beasts) {
+				if (!named.has(b.name)) continue;
+				for (const s of b.maps) if (s.map === zone) for (const [x, y] of s.pts) if (inside(poly, x, y)) pts.push({ pt: ctx.project.point(zone, x, y, s.f) });
+			}
+			if (!kinds.length && !named.size) {
 				const mx = poly.reduce((s, p) => s + p[0], 0) / poly.length;
 				const my = poly.reduce((s, p) => s + p[1], 0) / poly.length;
-				pts = poly.map(([x, y]) => ({ pt: ctx.project.point(zone, (x + mx) / 2, (y + my) / 2, live ? 'l' : 'e') }));
+				for (const [x, y] of poly) pts.push({ pt: ctx.project.point(zone, (x + mx) / 2, (y + my) / 2, live ? 'l' : 'e') });
 			}
 			if (!pts.length) {
-				bad.push(`${file} ${m[1]} "${m[2]}": none of its nodes (${kinds.join(', ')}) inside its outline`);
+				bad.push(`${file} ${m[1]} "${m[2]}": none of its nodes (${kinds.join(', ') || [...named].join(', ')}) inside its outline`);
 				continue;
 			}
 			const sides = (only.match(/\b(Alliance|Horde)\b/g) || []).filter((s, i, a) => a.indexOf(s) === i);

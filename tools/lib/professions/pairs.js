@@ -78,11 +78,13 @@ function gatherTrack(ctx, gprof) {
 		let up = 0;
 		const items = new Map();
 		const perLoop = [];
-		const loops = e.areas.map((l) => ({ ...l, line: B.areaLine(ctx, B.areaRecord(ctx, gprof, l)) }));
+		const all = e.areas.map((l) => ({ ...l, rec: B.areaRecord(ctx, gprof, l) }));
+		const kept = new Set(B.distinctRecords(all.map((l) => l.rec)));
+		const loops = all.filter((l) => kept.has(l.rec)).map((l) => ({ ...l, line: B.areaLine(ctx, l.rec) }));
 		for (const l of loops) {
 			const a = l.area;
 			gain += a.gain / a.up;
-			lap += B.areaRecord(ctx, gprof, l).lap;
+			lap += l.rec.lap;
 			up += a.up;
 			const y = new Map(B.bandYield(ctx, gprof, a.on, a.up).map((x) => [x.item, x.count]));
 			perLoop.push(y);
