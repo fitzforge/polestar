@@ -297,6 +297,14 @@ emit({ rows = getRows(), person = GF.parts.person:IsShown() })`);
 	assert.equal(vendor.person, false);
 });
 
+test('a lone Auction House way folded into the item\'s row says the way, never what is left again (the count column says it)', () => {
+	const out = run('', `${GET_ROWS}
+at(6); GF.Layout(); stub.advance(1)
+emit({ rows = getRows() })`);
+	assert.equal(out.rows.length, 1, 'no Enchanting: the Auction House is the one way');
+	assert.deepEqual([out.rows[0].text, out.rows[0].sub, out.rows[0].way], ['Get Strange Dust', 'Buy it at the Auction House', 'buy']);
+});
+
 // (The stub measures a colour code as text: "Buy it from Rachel" needs a 480 px window here, and at 340 its sub-line
 // would wrap beside "Guide me" while the row's text keeps to two lines.)
 test('a row\'s Guide me gives way to its glyph where its label would wrap the sub-line under the row onto a second line', () => {
@@ -446,14 +454,14 @@ emit({ person = person:IsShown() or false, trainLine = trainLine, tipShown = tip
 	assert.match(String(out.tooltip), /^Wool Cloth drops from humanoids of level 15-30\. The arrow/);
 });
 
-test('a train step shows its own header and rows in the step\'s place', () => {
+test('a train step is its one row in the step\'s place, in the step\'s words (the level it needs met)', () => {
 	const out = run('', `
 at(5); GF.Layout(); stub.advance(1)
 local texts = {}
 for _, f in ipairs(GF.CardItems()) do if f:IsShown() and f.Text and f.psGoal then texts[#texts + 1] = plain(f.Text:GetText()) end end
 emit({ person = GF.parts.person:IsShown(), texts = texts })`);
-	assert.equal(out.person, true);
-	assert.ok(out.texts.some((t) => /^Learn Expert Tailoring/.test(t)), out.texts.join(' | '));
+	assert.equal(out.person, false, 'no header over it');
+	assert.deepEqual(out.texts, ['Expert Tailoring']);
 });
 
 test('the shopping list: one folded row; opened, the section\'s materials and Buy the whole list', () => {
@@ -538,13 +546,14 @@ for _, n in ipairs({ 1, 2 }) do
 	out[n] = { shown = p:IsShown(), name = plain(p.Name:GetText()), where = p.Where:IsShown() and plain(p.Where:GetText()) or false,
 		nameCut = p.Name:IsTruncated() or p.Name:GetWidth() + 0.5 < p.Name:GetUnboundedStringWidth(),
 		whereCut = p.Where:IsShown() and (p.Where:IsTruncated() or p.Where:GetWidth() + 0.5 < p.Where:GetUnboundedStringWidth()) or false }
-	-- One action, one row (the step's only goal): the row says the title, the where-line under it.
+	-- One action, one row (the step's only goal): the row says the title; where its spell is, its tooltip.
 	local r = GF.rows[1]
-	out[n].row = r:IsShown() and { text = plain(r.Text:GetText()), sub = r.Sub:IsShown() and plain(r.Sub:GetText()) or false, cut = r.Text:IsTruncated() or r.Sub:IsTruncated() } or false
+	out[n].row = r:IsShown() and { text = plain(r.Text:GetText()), sub = r.Sub:IsShown() and plain(r.Sub:GetText()) or false, cut = r.Text:IsTruncated() or r.Sub:IsTruncated(), tip = r.psWhereTip or false } or false
+	out[n].headerTip = p.psWhereTip or false
 end
 emit(out)`;
 
-test('a profession step\'s title keeps whole: where its spell is goes on the line under it, in every mode and in Atlas', () => {
+test('a profession step\'s title keeps whole: where its spell is goes into the tooltip, never on a line under it, in every mode and in Atlas', () => {
 	const atlas = ['Polestar', { name: 'Polestar_Skins', files: ['Layouts/Atlas/Atlas.lua'] }];
 	for (const [name, setup, addons] of [
 		['standard', '', undefined],
@@ -553,9 +562,9 @@ test('a profession step\'s title keeps whole: where its spell is goes on the lin
 		['Atlas compact', 'Polestar.Set("ui.layout", "atlas"); Polestar.Set("ui.compact", true)', atlas],
 	]) {
 		const out = runAddon({ stubs: ['stub_world.lua'], addons: addons || ['Polestar'], script: script(setup, SPELL_HEADER, SPELL_STEPS, 'test/spells') }).emitted[0];
-		assert.deepEqual([out[0].shown, out[0].name, out[0].where, out[0].nameCut, out[0].whereCut], [true, 'Disenchant your green items until 20', 'Disenchant: Professions tab (K by default)', false, false], name);
+		assert.deepEqual([out[0].shown, out[0].name, out[0].where, out[0].nameCut, out[0].headerTip], [true, 'Disenchant your green items until 20', false, false, 'Disenchant: Professions tab (K by default)'], name);
 		assert.equal(out[1].shown, false, `${name}: one action, one row: no header over it`);
-		assert.deepEqual(out[1].row, { text: 'Turn on Find Minerals', sub: 'Professions tab (K by default)', cut: false }, name);
+		assert.deepEqual(out[1].row, { text: 'Turn on Find Minerals', sub: false, cut: false, tip: 'Professions tab (K by default)' }, name);
 	}
 });
 
@@ -779,6 +788,39 @@ local f = GF.RegionFrame("meter")
 emit({ pair = m.pair or false, shown = f:IsShown(), single = f.Name:IsShown(), rows = f.PairRows[1]:IsShown(), xp = GF.xp.psHas and GF.xp.Text:GetText() or false })`);
 	assert.deepEqual([out.pair, out.shown, out.single, out.rows], [false, true, true, false]);
 	assert.ok(!out.xp || !String(out.xp).includes('Tailoring'));
+});
+
+// A lone way is the item's own row with its count and its Guide me: the count stands left of the button in every
+// look and width, never under it (GF.MeasureRow: the region's psButtonRight before the count column, Polestar's
+// or Atlas's own).
+const COUNT_CLEAR = `
+at(2); GF.Layout(); stub.advance(1); GF.Layout()
+local function rightOf(f)
+	for i = 1, f:GetNumPoints() do local p, _, _, x = f:GetPoint(i); if p == "RIGHT" then return -x end end
+end
+local out = {}
+for _, r in ipairs(GF.RegionFrame("get").List) do
+	local b = r.psButton
+	local c = (r.psSkinCount and r.psSkinCount:IsShown() and r.psSkinCount) or (r.psCountCol and r.psCountCol:IsShown() and r.psCountCol)
+	if r:IsShown() and b and b:IsShown() and c then
+		out[#out + 1] = { count = c:GetText(), countRight = rightOf(c), buttonLeft = rightOf(b) + b:GetWidth(), atlas = c == r.psSkinCount }
+	end
+end
+emit(out)`;
+
+test('a lone way\'s row keeps its count clear of its Guide me: Polestar and Atlas, 340 and 260 px', () => {
+	const atlas = ['Polestar', { name: 'Polestar_Skins', files: ['Layouts/Atlas/Atlas.lua'] }];
+	for (const [name, setup, addons] of [
+		['Polestar 340', '', ['Polestar']],
+		['Polestar 260', 'Polestar.Set("ui.width", 260)', ['Polestar']],
+		['Atlas 340', 'Polestar.Set("ui.layout", "atlas")', atlas],
+		['Atlas 260', 'Polestar.Set("ui.layout", "atlas"); Polestar.Set("ui.width", 260)', atlas],
+	]) {
+		const out = runAddon({ stubs: ['stub_world.lua'], addons, script: script(setup, COUNT_CLEAR) }).emitted[0];
+		assert.equal(out.length, 1, `${name}: the vendor's row, its count and its button: ${JSON.stringify(out)}`);
+		assert.equal(out[0].atlas, name.startsWith('Atlas'), `${name}: the look's own count`);
+		assert.ok(out[0].countRight >= out[0].buttonLeft, `${name}: the count (${out[0].count}) ends ${out[0].countRight} from the edge, the button starts ${out[0].buttonLeft}`);
+	}
 });
 
 const REP = `{ id = "test/rep", pack = "test", title = "Darnassus Reputation", minLevel = 12, maxLevel = 60, category = "Reputation",
