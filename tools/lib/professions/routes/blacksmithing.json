@@ -64,7 +64,7 @@
 				{ "from": 175, "to": 180, "recipe": 9920, "count": 8, "mats": { "7912": 32 }, "keep": "them for 210" },
 				{ "from": 180, "to": 185, "recipe": 9918, "count": 28, "mats": { "7912": 28 }, "note": "Green from 180: short of 185? A few more do it." },
 				{ "from": 185, "to": 195, "recipe": 7223, "count": 15, "mats": { "3859": 75, "3486": 30 }, "note": "Alliance Armorsmiths: keep 6 for the quest." },
-				{ "from": 195, "to": 210, "recipe": 9931, "count": 17, "mats": { "3860": 204 }, "note": "Armorsmith or Weaponsmith opens at 200 and level 40; optional." }
+				{ "from": 195, "to": 210, "recipe": 9931, "count": 17, "mats": { "3860": 204 } }
 			]
 		},
 		{
