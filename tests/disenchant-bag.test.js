@@ -280,6 +280,29 @@ emit({ step = E.GetStepIndex() })`);
 	assert.equal(out[1].step, 2, 'the skip ticks its task: the step is done');
 });
 
+test('no greens: the default Skip waits; a click on it moves on to the bracer enchants, and a green found later does not reopen it', () => {
+	const out = windowRun('fill(106, 107)', `
+GF.Layout(); stub.advance(1)
+local f = GF.RegionFrame("disenchant")
+local DB = Polestar.QoL.DisenchantBag
+emit({ way = DB.Way("test/enchanting", #DB.Scan()), step = E.GetStepIndex() })
+-- The default leaves the step where it is, whatever time passes.
+stub.advance(5)
+emit({ step = E.GetStepIndex() })
+-- The player clicks the way out (the default one): the step is done.
+f.Ways[3]:GetScript("OnClick")(f.Ways[3]); stub.advance(1)
+local view = E.GetStepView(E.GetStepIndex())
+emit({ step = E.GetStepIndex(), title = view and view.title, done = E.GoalDone(1, 3) })
+-- Greens come in afterwards: the skipped step stays done.
+fill(102, 101, 103); stub.advance(1)
+emit({ step = E.GetStepIndex(), done = E.GoalDone(1, 3), way = DB.Way("test/enchanting", #DB.Scan()) })`);
+	assert.deepEqual(out[0], { way: 'skip', step: 1 });
+	assert.equal(out[1].step, 1, 'a default way is no click: the step waits');
+	assert.deepEqual([out[2].step, out[2].done], [2, true]);
+	assert.match(out[2].title, /^Craft 18 Enchant Bracer/);
+	assert.deepEqual(out[3], { step: 2, done: true, way: 'skip' }, 'a green found later does not reopen it');
+});
+
 test('away from a disenchanting step the bag and gear events wake nothing: no scan, no DISENCHANT_BAG_CHANGED', () => {
 	const out = qol(`
 local fired = 0
