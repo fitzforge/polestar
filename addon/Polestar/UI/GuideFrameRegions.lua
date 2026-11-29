@@ -92,7 +92,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		local list = view and GF.RegionsFor(view, kind) or EMPTY
 		if next(covered) then wipe(covered) end
 		coveredView = view
-		local hadMeter = GF.RegionShown("meter")
+		local hadRow = GF.SkillInRow()
 		active.n = 0
 		local n, m = 0, mode()
 		local after = false
@@ -114,8 +114,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		for i = n + 1, #active do active[i] = nil end
 		active.n = n
-		-- The XP row leaves the skill out while the meter shows (UI/GuideFrameStatus.lua).
-		if hadMeter ~= GF.RegionShown("meter") and GF.UpdateXP then GF.UpdateXP() end
+		-- The XP row takes the skill over from the meter, and gives it back (UI/GuideFrameStatus.lua).
+		if hadRow ~= GF.SkillInRow() and GF.UpdateXP then GF.UpdateXP() end
 		for id, f in pairs(frames) do
 			if not GF.RegionShown(id) then f:Hide() end
 		end
@@ -142,6 +142,13 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		return nil
 	end
+
+	-- Whether the XP row says the skill: no meter shows (a paired guide's two skills stand in the meter, as a single
+	-- guide's one, in every layout).
+	function GF.SkillInRow()
+		return GF.RegionModel("meter") == nil
+	end
+
 	function GF.RegionFrame(id) return frames[id] end
 	function GF.RegionsActive() return active.n > 0 end
 

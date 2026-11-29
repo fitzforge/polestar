@@ -1496,6 +1496,39 @@ E.KindModel = function(region, view)
 end
 uistub.update()`;
 }
+// A paired profession guide (Skinning + Leatherworking): its two skill lines and a get step whose gathering way is
+// Skinning's. Models as Core/KindCraft.lua hands them; the numbers are the guide's own first Light Leather stretch, the
+// character at Skinning 58 and Leatherworking 31. Every layout and mode stacks the two lines in the window, as a
+// single guide's one.
+function kindPair() {
+	return `${KIND_MAPS}
+${TABS}
+uistub.setGuide(uistub.tailoring, 2)
+local function covers(view) local c = {} for i in ipairs(view and view.goals or {}) do c[#c + 1] = i end return c end
+local models = {
+	meter = { kind = "skill", pair = {
+		{ kind = "skill", name = "Skinning", nameKind = "skill", value = 58, max = 75, frac = 58 / 75, learned = true },
+		{ kind = "skill", name = "Leatherworking", nameKind = "skill", value = 31, max = 75, frac = 31 / 75, learned = true },
+	} },
+	get = { items = { { item = 2318, name = "Light Leather", need = 34, have = 12, goalIndex = 1, done = false, ways = {
+		{ way = "gather", verb = "skin", npc = "Mottled Raptor", map = 1433, minutes = 17, rate = 78, current = true, goalIndex = 1 },
+		{ way = "buy", toGet = 22, copper = 22 * 26, current = false, goalIndex = 2 } } } } },
+	shopping = { met = 0, rows = { { item = 2318, name = "Light Leather", have = 12, need = 34, toGet = 22, way = "gather" } }, buy = {} },
+}
+local E = Polestar.Engine
+E.GuideKind = function() return "profession" end
+E.SkillBar = function() return { line = 393, rank = 58, max = 75, next = 75 }, { line = 165, rank = 31, max = 75, next = 51 } end
+local names = { [393] = "Skinning", [165] = "Leatherworking" }
+Polestar.Compat.GetSkillLineName = function(line) return names[line] end
+E.KindModel = function(region, view)
+	local m = models[region]
+	if type(m) == "table" and region ~= "shopping" then m.covers = covers(view) end
+	return m
+end
+uistub.update()
+-- The XP row says nothing for a profession guide whose meter shows (GF.SkillInRow): drawn as the live window has it.
+Polestar.UI.GuideFrame.UpdateXP()`;
+}
 const ATLAS = [{ name: 'Polestar_Skins', files: ['Layouts/Atlas/Atlas.lua'] }];
 const GUIDE_CARDS = ['PolestarGuideFrame', 'PolestarGuideFrameCards'];
 // The farm spots' and towns' names (the preview's maps have none of their own).
@@ -1906,6 +1939,16 @@ Polestar.Dungeons.AttuneGuide = function() return nil, "nothing" end`, { step: '
 			{ roots: GUIDE, script: kindRep('ready') },
 			{ roots: GUIDE, script: `Polestar.Set("ui.compact", true); ${kindRep('short')}` },
 			{ roots: GUIDE_CARDS, addons: ATLAS, script: `Polestar.Set("ui.layout", "atlas"); ${kindRep('short')}` },
+		],
+	},
+	{
+		file: 'guide-kind-pair.svg',
+		title: 'A paired profession guide (Skinning + Leatherworking): two skill lines over a get step whose gathering way is Skinning\'s; compact; the Atlas layout, standard and compact: the two lines in the window, as a single guide\'s one',
+		panels: [
+			{ roots: GUIDE, script: kindPair() },
+			{ roots: GUIDE, script: `Polestar.Set("ui.compact", true); ${kindPair()}` },
+			{ roots: GUIDE_CARDS, addons: ATLAS, script: `Polestar.Set("ui.layout", "atlas"); ${kindPair()}` },
+			{ roots: GUIDE_CARDS, addons: ATLAS, script: `Polestar.Set("ui.layout", "atlas"); Polestar.Set("ui.compact", true); ${kindPair()}` },
 		],
 	},
 	{
