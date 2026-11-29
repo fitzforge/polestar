@@ -1134,6 +1134,7 @@ L["You are out of Runes of Teleportation and this vendor sells them: buying one 
 L["Fish for %s"] = "%s 낚시"
 L["%s near %s, %s"] = "%s, %s 근처(%s)"
 L["%s in %s"] = "%s, %s에서"
+L["Put %s on the pole"] = "낚싯대에 %s 달기"
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "보상을 선택해 제출을 마치십시오."

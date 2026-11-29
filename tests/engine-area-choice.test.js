@@ -419,6 +419,11 @@ local function row() return E.GetStepView(1).goals[2].status end
 local r = {}
 stub.advance(0.6); r.away = row()
 w.moveTo(1412, 45, 84); stub.advance(0.6); stub.advance(0.6); r.at = row(); r.state = N.Sample()
+local v = E.GetStepView(1).goals[2]
+r.text, r.lureView = v.text, v.lure or false
+r.line = Polestar.UI.GoalLine and Polestar.UI.GoalLine(v) or false
+w.items = w.items or {}; w.items[6530] = 5
+r.button = Polestar.QoL.Buttons.ChooseQuestItem() or false
 lure = true; stub.advance(0.6); r.lured = row()
 lure = false; stub.advance(0.6); r.expired = row()
 r.step = E.GetStepIndex()
@@ -429,6 +434,11 @@ emit(r)`);
 	assert.equal(out.lured, 'na', 'the lure on: no row');
 	assert.equal(out.expired, 'active', 'the lure run out: the row again');
 	assert.equal(out.step, 1, 'the row never moves the step on');
+	assert.equal(out.text, 'Put Nightcrawlers on the pole', 'the row says the action');
+	assert.equal(out.lureView, true);
+	assert.match(out.line, /Put .*Nightcrawlers.* on the pole/);
+	assert.doesNotMatch(out.line, /optional/, 'no "optional" tag on a lure row');
+	assert.equal(out.button, 6530, 'the quest item button carries the lure at the water');
 });
 
 // Fitz's try12 feedback at the Orgrimmar zeppelin tower (Fishing 135): "Near Orgrimmar, Orgrimmar · you're here" first
