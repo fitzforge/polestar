@@ -1247,6 +1247,7 @@ test("The Pariah's Instructions and Vyletongue Corruption say how they are done,
 	assert.match(how(2930), /3005-A.*outside the instance.*Inside Gnomeregan/);
 	assert.match(how(4201), /Nagmara's Vial.*Golakka Crater/);
 	assert.match(how(4743), /Unforged Seal.*Orb of Draconic Energy/);
+	assert.match(how(2926), /Irradiated Invader.*outside Gnomeregan's door/);
 });
 
 // #4454's sweep: the Horde's Alcaz Prison chain has the same kind of quest. Right Place, Wrong Time's one line,

@@ -406,6 +406,42 @@ emit({ giver = Polestar.Dungeons.Giver(BY_ID[4903], nil, QUESTS[4903]) ~= nil })
 	assert.equal(out.giver, false, 'an item that drops starts it: no giver');
 });
 
+// Gnogaine (Gnomeregan, Alliance): its phial is filled on the Irradiated Invaders at the door (they stand inside
+// too) and handed in to Ozzie Togglevolt, who then gives The Only Cure is More Green Glow, whose fallout only the
+// instance gives.
+const OZZIE = (ender) => `
+NPCS[1268] = npc(1268, "Ozzie Togglevolt", 1420, 60, 60)
+NPCS[1269] = npc(1269, "Someone Else", 1420, 62, 60)
+NPCS[6213] = mob(6213, "Irradiated Invader", 1420, 70, 70)
+NPCS[6329] = { id = 6329, name = "Irradiated Pillager", instance = INSIDE, spawns = {} }
+NPCS[6220] = { id = 6220, name = "Irradiated Horror", instance = INSIDE, spawns = {} }
+ITEMS[9284] = { id = 9284, name = "Full Leaden Collection Phial", sources = { { type = "drop", npc = 6213, chance = 100 }, { type = "drop", npc = 6329, chance = 100 } } }
+ITEMS[9365] = { id = 9365, name = "High Potency Radioactive Fallout", sources = { { type = "drop", npc = 6220, chance = 100 } } }
+QUESTS[2926] = quest(2926, "Gnogaine", 1268, { { type = "item", id = 9284, count = 1, text = "Full Leaden Collection Phial" } })
+QUESTS[2926]["end"].npc = { ${ender} }
+QUESTS[2962] = quest(2962, "The Only Cure is More Green Glow", 1268, { { type = "item", id = 9365, count = 1, text = "High Potency Radioactive Fallout" } }, { 2926 })
+PAGE.quests = { pq(2926, "Gnogaine"), pq(2962, "The Only Cure is More Green Glow", { 2926 }) }
+index()
+local out = {}
+for _, s in ipairs(Polestar.Dungeons.PickupGuide(INSIDE).steps) do
+	for _, g in ipairs(s.goals) do if g.quest and (g.t == "accept" or g.t == "turnin") then out[#out + 1] = g.t .. ":" .. g.quest end end
+end
+emit(out)
+`;
+
+test('a page quest done out in the world and handed in to the NPC who gives the next one comes before the way in, so the next is taken too (Gnogaine)', () => {
+	const [out] = run(OZZIE(1268));
+	const at = (x) => out.indexOf(x);
+	assert.ok(at('turnin:2926') >= 0, `Gnogaine handed in before the way in: ${out.join(' ')}`);
+	assert.ok(at('accept:2962') > at('turnin:2926'), `The Only Cure is More Green Glow taken after it: ${out.join(' ')}`);
+});
+
+test('handed in to someone else than the next quest\'s giver: the next quest stays for after the run', () => {
+	const [out] = run(OZZIE(1269));
+	assert.equal(out.indexOf('accept:2962'), -1, out.join(' '));
+	assert.equal(out.indexOf('turnin:2926'), -1, 'Gnogaine is the run\'s, handed in after it');
+});
+
 test("a quest the key's own steps take is not accepted again at its giver (Legends of Maraudon before the Scepter's portal)", () => {
 	const [out] = run(CHAINS_DONE + `
 Polestar.Dungeons.KeySteps = function()

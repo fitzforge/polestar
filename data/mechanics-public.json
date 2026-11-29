@@ -1239,6 +1239,13 @@
 			],
 			"note": "Seal of Ascension (4743): the quest's own text (\"place the Unforged Seal of Ascension before the great beast ... use the Orb of Draconic Energy on his weakened form ... force the Flames of the Black Dragonflight upon the Unforged Seal\"); the game's data: Vaelan's Gift (12339) holds the Orb (12300) and the Unforged Seal (12323), whose use places an object; the forged seal (12324) is looted from object 175322. The step for its work out in the world gave only the row."
 		},
+		"2926": {
+			"steps": [
+				{ "n": 1, "action": "use-item", "target": { "type": "npc", "id": 6213 }, "item": { "id": 9283 }, "fact": "Use the Empty Leaden Collection Phial Ozzie gives you on a living Irradiated Invader: the troggs stand outside Gnomeregan's door as well as inside. It becomes the Full Leaden Collection Phial.", "confidence": "high" },
+				{ "n": 2, "action": "turnin", "target": { "type": "npc", "id": 1268 }, "fact": "Bring it to Ozzie Togglevolt in Kharanos, who then gives The Only Cure is More Green Glow, done inside.", "confidence": "high" }
+			],
+			"note": "Gnogaine (2926): the game's data (the Empty Leaden Collection Phial, 9283, is used on an Irradiated Invader, 6213, or Pillager, 6329, and becomes the Full Leaden Collection Phial, 9284); our data places Irradiated Invaders outside Gnomeregan's entrance (1426, three spawns) and Ozzie Togglevolt (1268) in Kharanos, who gives and takes Gnogaine and The Only Cure is More Green Glow (2962). The pick-up guide now has it done before the way in, so 2962 is taken in time for the same run."
+		},
 		"4866": {
 			"kinds": [
 				{

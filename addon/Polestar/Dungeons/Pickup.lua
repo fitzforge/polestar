@@ -435,6 +435,53 @@ local function errand(r, from, p)
 	return (e and e.spawn and not e.hostile) and true or false
 end
 
+-- Whether a chain quest of this page is done on the way, before the way in, like an errand: every one of
+-- its objectives can be done out in the world (an NPC or object placed outside every instance, an item a
+-- mob or object placed out there gives, whatever the run gives too), it is given and turned in outside by
+-- an NPC or object this character may use, on the entrance's map or within PICKUP_DETOUR minutes of it
+-- there and back (`e`), and the NPC it is turned in to gives `nextRec`, the next quest of the chain (the
+-- caller checks that one needs the instance). Gnogaine's phial is filled on the Irradiated Invaders at
+-- Gnomeregan's door and handed in to Ozzie Togglevolt in Kharanos, who then gives The Only Cure is More
+-- Green Glow, whose fallout only the instance gives: done the other way round (Gnogaine left to the run),
+-- the follow-up took a second run. Uldaman's Necklace Recovery is handed in in Orgrimmar: too far.
+local function placedOut(x) return x and not x.instance and type(x.spawns) == "table" and #x.spawns > 0 end
+local function outsideFirst(r, nextRec, from, p, e)
+	local objs = r.objectives or {}
+	if #objs == 0 or not nextRec then return false end
+	local C = ns.Codex
+	for _, o in ipairs(objs) do
+		local ok = false
+		if (o.type == "kill" or o.type == "talk") and o.id then ok = placedOut(C.Npc(o.id))
+		elseif o.type == "object" and o.id then ok = placedOut(C.Object(o.id))
+		elseif o.type == "item" and o.id then
+			local it = C.Item(o.id)
+			for _, src in ipairs(it and it.sources or {}) do
+				local x = (src.type == "drop" and src.npc and C.Npc(src.npc)) or (src.type == "object" and src.object and C.Object(src.object)) or nil
+				if not src.instance and placedOut(x) then ok = true end
+			end
+		end
+		if not ok then return false end
+	end
+	local ends, starts = r["end"] or {}, nextRec.start or {}
+	local same = false
+	for _, kind in ipairs({ "npc", "object" }) do
+		for _, a in ipairs(ends[kind] or {}) do
+			for _, b in ipairs(starts[kind] or {}) do if a == b then same = true end end
+		end
+	end
+	if not same then return false end
+	local Lk = LK()
+	local g = Lk.QuestEnd(r.start, from, p)
+	if not (g and g.spawn and not g.hostile) then return false end
+	local en = Lk.QuestEnd(ends, g.spawn, p)
+	if not (en and en.spawn and not en.hostile) then return false end
+	if not (e and e.map and e.x and e.y) then return false end
+	if en.spawn.map == e.map then return true end
+	local there = { map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil }
+	local a, b = Lk.Travel(there, en.spawn), Lk.Travel(en.spawn, there)
+	return a ~= nil and b ~= nil and a + b <= Dungeons.PICKUP_DETOUR * 60
+end
+
 -- Whether the pick-up guide can start chain quest r out here, as its step
 -- (Lookup.QuestStep) would: a turn-in with a place, and a giver with one or
 -- the item that starts it, in the bags or given by a quest before it in the
@@ -1029,9 +1076,11 @@ function Dungeons.PickupPlan(key, offer)
 						local r = chain[i]
 						-- A follow-up of another quest here is taken after the
 						-- run, unless it is an errand (or a delivery of an item
-						-- that drops outside) done on the way; a prerequisite
-						-- this character can never take blocks it.
-						if (onPage[r.id] and not (errand(r, from, p) or dropErrand(key, r, from, p))) or NOT_YOURS[Lk.QuestBlock(r, p)] then ok = false end
+						-- that drops outside, or one done out in the world at the
+						-- NPC who gives the next: outsideFirst) done on the way; a
+						-- prerequisite this character can never take blocks it.
+						local outFirst = chain[i + 1] and insideOnly(chain[i + 1]) and outsideFirst(r, chain[i + 1], from, p, d.entrance)
+						if (onPage[r.id] and not (errand(r, from, p) or dropErrand(key, r, from, p) or outFirst)) or NOT_YOURS[Lk.QuestBlock(r, p)] then ok = false end
 						-- One it is too low for, now and by the dungeon's
 						-- lowest level, puts it off as its own level would: Fury
 						-- in the Depths (22) waits on The Dark Iron War (25), #1076.
