@@ -944,7 +944,8 @@ function routeGuide(name, data, opts = {}) {
 			const crafts = Math.ceil(e.count / (r.itemCount || 1));
 			const learn = e.learn || 'trainer';
 			const unknown = [...also, `!knows ${r.spell}`];
-			// A trainer or a plans seller takes the player away from the station; plans from the bags do not.
+			// A learn step comes between (a trainer, a plans seller, plans from the bags): the station step follows it, as
+			// the route's own crafts have it.
 			let away = false;
 			if (learn === 'trainer') {
 				step('learn', `Learn ${r.name}`, { also: unknown, only: only(), lines: [`  learn ${r.spell} npc ${teacherIds(curSec).join(',')}`] });
@@ -953,7 +954,7 @@ function routeGuide(name, data, opts = {}) {
 				const by = !e.inBags && (route.recipes || {})[r.recipeItem];
 				if (by) sellerSteps('recipe', r.recipeItem, by, { also: unknown, tip: by.note || null });
 				step('learn', `Use ${itemName(r.recipeItem)}`, { also: unknown, only: only(), lines: [`  use ${r.recipeItem}`] });
-				away = !!by;
+				away = true;
 			}
 			const here = `${r.focus}|${e.only || ''}`;
 			if (r.focus && (away || wasAt !== here)) step('station', `Go to ${article(r.focus)} ${r.focus.toLowerCase()}`, { also, only: only(), lines: stationLines(r.focus) });

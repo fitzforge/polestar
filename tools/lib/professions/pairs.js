@@ -705,9 +705,13 @@ function renderPair(ctx, pair) {
 				way = b.way || null;
 			}
 			when = b.when.length ? b.when : null;
-			// A specialisation's get stays its own step (its gathering ways as the crafting guide writes them): the blend's
-			// stretches size the route's own crafts.
-			if (b.kind === 'get' && !/^spec/.test(b.way || '')) {
+			// A specialisation's steps stand as the crafting guide writes them (its gets with their gathering ways): the
+			// blend's stretches, gathering ranks and catch-ups follow the route's own crafts, which every player does.
+			if (/^spec/.test(b.way || '')) {
+				out.push('', ...b.lines);
+				return;
+			}
+			if (b.kind === 'get') {
 				const it = b.items[0];
 				const raws = partner(it.item);
 				if (raws) {
