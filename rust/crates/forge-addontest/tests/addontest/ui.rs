@@ -285,6 +285,40 @@ fn with_expand_step_tips_off_the_tip_is_one_line_until_clicked() {
 	assert_eq!(out["reset"], out["closed"], "a new step starts with the tip collapsed");
 }
 
+// A note of several lines (a where line, then "Careful: …") folded showed every line in the one line the tip makes
+// room for, drawn over "Next step" under it. Folded, the tip shows its first line and its caution lines (a safety
+// line is never folded away), each with its room; opened, all of it; either way the text fits its tip.
+#[test]
+fn a_tip_of_several_lines_folds_to_its_first_and_caution_lines_and_never_runs_past_its_room_folded_or_opened() {
+	let out = run(r#"
+		Polestar.Set("ui.width", 300)
+		Polestar.Set("ui.notesOpen", false)
+		uistub.guides[uistub.elwynn].steps[3].note = "Kobolds by the mine.\nThe foreman waits inside.\nCareful: they come in pairs."
+		uistub.setGuide(uistub.elwynn, 3)
+		local tip = GF.parts.tip
+		local function state()
+			return { text = tip.Text:GetText(), textH = tip.Text:GetStringHeight(), h = tip:GetHeight(), open = tip.psOpen }
+		end
+		local folded = state()
+		tip:Click()
+		local opened = state()
+		tip:Click()
+		uistub.guides[uistub.elwynn].steps[3].note = "Kobolds by the mine.\nThe foreman waits inside."
+		uistub.setStep(4)
+		uistub.setStep(3)
+		emit({ folded = folded, opened = opened, plain = state() })"#)
+	.remove(0);
+	let pads = 12.0; // GF.Space "tipPad", above and below the text
+	assert_eq!(out["folded"]["open"], false);
+	assert_eq!(text(&out["folded"]["text"]), "Kobolds by the mine.\nCareful: they come in pairs.", "folded: the first line and the caution line");
+	assert!(f(&out["folded"]["textH"]) + pads <= f(&out["folded"]["h"]) + 0.5, "folded: the text fits its tip: {}", out["folded"]);
+	assert_eq!(out["opened"]["open"], true);
+	assert_eq!(text(&out["opened"]["text"]), "Kobolds by the mine.\nThe foreman waits inside.\nCareful: they come in pairs.", "opened: all of it");
+	assert!(f(&out["opened"]["textH"]) + pads <= f(&out["opened"]["h"]) + 0.5, "opened: the text fits its tip: {}", out["opened"]);
+	assert_eq!(text(&out["plain"]["text"]), "Kobolds by the mine.", "no caution line: the first line alone");
+	assert!(f(&out["plain"]["textH"]) + pads <= f(&out["plain"]["h"]) + 0.5, "{}", out["plain"]);
+}
+
 #[test]
 fn step_tips_start_on_one_line_by_default_with_expand_step_tips_on_in_full() {
 	let out = run(r#"
@@ -1135,7 +1169,8 @@ fn tab_strip_one_tab_per_open_guide_select_close_move_and_opens_the_picker_for_a
 			closed = closed, pickerNewTab = pickerNewTab })"#)
 	.remove(0);
 	assert_eq!(out["titles"], json!(["Elwynn Forest", "Tailoring 1-300", "Stormwind Reputation"]));
-	assert_eq!(out["ranges"], json!(["(1–13)", "(5–60)", "(12–60)"]), "each tab names its levels after the title, as the guide menu rows do");
+	// A profession guide's tab carries no character-level range (its skill range is in its title).
+	assert_eq!(out["ranges"], json!(["(1–13)", "", "(12–60)"]), "each tab names its levels after the title, as the guide menu rows do");
 	assert!(f(&out["widths"][0]) > f(&out["widths"][1]), "the active tab gets the room to read its title");
 	assert_eq!(out["activeBar"], json!([true, false]));
 	assert_eq!(out["titleInNav"], false, "the tab names the guide; the navigator does not repeat it");
@@ -1236,10 +1271,11 @@ fn compact_mode_with_six_tabs_truncates_the_titles_before_the_close_and_new_tab(
 #[test]
 fn outside_compact_mode_the_strip_is_unchanged_full_height_with_ranges_close_and_new_tab() {
 	let out = run(r#"
-		-- Wide enough for the range beside a few letters of the title (a narrower tab drops the range first).
+		-- Wide enough for the range beside a few letters of the title (a narrower tab drops the range first). The
+		-- third tab: a reputation guide's, with its levels (a profession guide's tab has none).
 		Polestar.Set("ui.width", 450)
 		uistub.openTabs(TABS, 1)
-		local strip, b = GF.parts.strip, shownTabs()[2]
+		local strip, b = GF.parts.strip, shownTabs()[3]
 		emit({ h = strip:GetHeight(), full = GF.Metrics().tabH, range = b.Range:IsShown(), add = strip.Add:IsShown(), rest = b.Close:GetAlpha() })"#)
 	.remove(0);
 	assert_eq!(out["h"], out["full"]);
@@ -1282,7 +1318,7 @@ fn the_menu_lists_the_open_tabs_on_a_page_of_its_own_the_active_one_checked_a_cl
 		json!([
 			{ "text": "Back", "checked": false },
 			{ "text": "Elwynn Forest  (1–13)", "checked": true },
-			{ "text": "Tailoring 1-300  (5–60)", "checked": false },
+			{ "text": "Tailoring 1-300", "checked": false },
 			{ "text": "Stormwind Reputation  (12–60)", "checked": false },
 			{ "text": "Open in new tab", "checked": false }
 		])
@@ -2756,6 +2792,25 @@ fn an_unavailable_quest_stays_readable_but_muted_says_why_and_drops_its_counters
 	assert_eq!(out["fallback"], "Not offered");
 }
 
+// Tanaris Field Sampling before Slake That Thirst: its accept, use and collect rows each said "Requires “Slake That
+// Thirst” first" under the other. The reason a quest can't be done yet reads once per card, on its first row.
+#[test]
+fn an_unavailable_quest_s_reason_reads_once_per_card_not_under_each_of_its_rows() {
+	let out = run(r#"
+		uistub.setGuide(uistub.elwynn, 3)
+		local kill, collect = uistub.goal(3, 3), uistub.goal(3, 4)
+		collect.quest = kill.quest
+		for _, g in ipairs({ kill, collect }) do
+			g.status, g.unavailable, g.unavailableText = "skipped", "pre", "Needs The Demon Seed first"
+		end
+		uistub.update()
+		local first, second = rowFor("Kobold Vermin"), rowFor("Tough Wolf Meat")
+		emit({ first = first.Sub:IsShown() and first.Sub:GetText() or false, second = second.Sub:IsShown() and second.Sub:GetText() or false })"#)
+	.remove(0);
+	assert_eq!(out["first"], "Needs The Demon Seed first", "the first row of the quest says why");
+	assert_eq!(out["second"], false, "its next row doesn't say it again");
+}
+
 #[test]
 fn a_grey_accept_skip_grey_quests_keeps_says_which_quest_it_opens_on_its_row_and_in_its_tooltip() {
 	let out = run(r#"
@@ -2794,6 +2849,18 @@ fn a_farm_spot_collect_goal_names_its_mobs_their_levels_and_zone_and_cycles_to_t
 	assert_eq!(out["before"], json!({ "detail": "from Young Wolf (lvl 2\u{2013}4)", "alt": true, "progress": "3/8" }), "the zone is already named above the goals");
 	assert_eq!(out["elsewhere"], "from Young Wolf (lvl 2\u{2013}4)  \u{b7}  Elwynn Forest", "a spot in another zone names it");
 	assert_eq!(out["call"], json!(["CycleCandidate", 3, 4]));
+}
+
+// A gathering area goal (`area <zone> "<name>" …`): its areas are the profession window's rows, so the goal's
+// detail line says nothing of the farm (no zone, no laps): the farming loops' "Mining loop · Westfall · 5 min a lap"
+// went with them (0.4.4).
+#[test]
+fn a_gathering_area_goal_s_detail_says_nothing_of_its_farm() {
+	let out = run(r#"
+		local area = { t = "skill", subject = "Mining", status = "active", map = 1436, alternatives = 2, farm = { area = true, lap = 5, laps = 23, second = { map = 1429 } } }
+		emit({ area = UI.GoalDetail(area) or false })"#)
+	.remove(0);
+	assert_eq!(out["area"], false);
 }
 
 #[test]

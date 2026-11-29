@@ -13,6 +13,15 @@
   "name": "Shadowgem",
   "vendors": []
  },
+ "6530": {
+  "drops": {
+   "npc": {},
+   "object": {}
+  },
+  "id": 6530,
+  "name": "Nightcrawlers",
+  "vendors": []
+ },
  "1251": {
   "drops": {
    "npc": {},

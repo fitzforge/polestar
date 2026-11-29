@@ -35,7 +35,9 @@ end
 local TILE = 1600 / 3
 local SNAP = 6 -- cells searched around an off-grid endpoint
 local ZTOL = 10 -- an endpoint stands on a surface within this height (yd)
-local CHECK = 64 -- expansions between clock reads
+-- Expansions between clock reads. Several loops tick once per 16-24 visits, so 64 ticks let a slice run on 1,000-1,500
+-- visits past its deadline (0.4.4 probes: slices of 12-15 ms against 3-6 ms budgets); a clock read is cheap.
+local CHECK = 16
 local EDGE1, EDGE2 = 7, 14 -- symbols in a graph edge record of format 1 and format 2 (edges)
 
 local byte, floor, sqrt, huge, max, abs = string.byte, math.floor, math.sqrt, math.huge, math.max, math.abs

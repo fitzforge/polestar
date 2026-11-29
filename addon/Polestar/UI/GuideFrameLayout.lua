@@ -53,6 +53,30 @@ ns.UI.GuideFrame.Part(function(GF)
 		if frame:GetParent() ~= home then frame:SetParent(home) end
 		return false
 	end
+	GF.Claimed = claimed
+
+	-- A note's caution lines, by the word that opens them in each language the guides are translated into
+	-- (the English "Careful:"; the guide translations' own words, which aren't always the interface's).
+	local CAUTION = { Careful = true, Vorsicht = true, Cuidado = true, Attention = true, Prudence = true,
+		["Осторожно"] = true, ["주의"] = true, ["注意"] = true, ["小心"] = true }
+	local function caution(line)
+		local ascii, wide = line:match("^%s*(.-)%s*:"), line:match("^%s*(.-)：")
+		return (ascii ~= nil and CAUTION[ascii] == true) or (wide ~= nil and CAUTION[wide] == true)
+	end
+	-- A folded tip: the note's first line and every caution line after it (a safety line is never folded
+	-- away), each on a line of its own -> the text, how many lines.
+	local fold = {}
+	local function foldNote(note)
+		local n = 0
+		for line in (note .. "\n"):gmatch("([^\n]*)\n") do
+			if n == 0 or caution(line) then
+				n = n + 1
+				fold[n] = line
+			end
+		end
+		for i = #fold, n + 1, -1 do fold[i] = nil end
+		return table.concat(fold, "\n"), n
+	end
 
 	-- Measure and place the card's parts; the goals area's own height is left
 	-- to fitGoals (its contents, within the cap). -> the card's height without
@@ -121,6 +145,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			end
 			y = y + n * rowH
 		end
+		-- The guide kind's regions (UI/GuideFrameRegions.lua) where the header sits.
+		y = GF.LayoutRegions(width, y)
 		if person:IsShown() then
 			local nameW = cw - ICON - 10
 			person.Name:SetWidth(nameW)
@@ -175,12 +201,27 @@ ns.UI.GuideFrame.Part(function(GF)
 			f:SetPoint("TOPRIGHT", prev, edge .. "RIGHT", 0, 0)
 			prev = f
 		end
-		local tip = card.Tip
+		local tip, below = card.Tip, goals
 		if tip:IsShown() then
+			-- A profession guide's tip stays one line (its tooltip holds the rest: UI/GuideFrame.lua).
+			local open = tipOpen and not tip.psLine
 			tip.Text:SetWidth(cw - 18)
-			tip.Text:SetWordWrap(tipOpen)
-			tip.psOpen = tipOpen
-			local th = tipOpen and tip.Text:GetStringHeight() or min(tip.Text:GetStringHeight(), tip.Text:GetLineHeight())
+			-- Folded, the note's first line and its caution lines ("Careful: …"), each one line, with the
+			-- room they take: a line break used to draw lines past the one line the tip made room for, over
+			-- the rows under it ("Next step"). Opened, all of it. A profession guide's one-line tip keeps its
+			-- text as UI/GuideFrame.lua set it.
+			local note = tip.psNote
+			local lines = 1
+			if note and not tip.psLine then
+				local text
+				if open then text = note else text, lines = foldNote(note) end
+				tip.Text:SetText(text)
+			end
+			tip.Text:SetWordWrap(open)
+			tip.psOpen = open
+			local lh = tip.Text:GetLineHeight()
+			local th = open and tip.Text:GetStringHeight()
+				or min(tip.Text:GetStringHeight(), lines * lh + (lines - 1) * (tip.Text.GetSpacing and tip.Text:GetSpacing() or 0))
 			-- Its room above and below the text, and its gap under the goals
 			-- (GF.Space "tipPad", "tipGap").
 			local pad, gap = GF.Space("tipPad", 6), GF.Space("tipGap", 2)
@@ -190,7 +231,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			local h = floor(pad + th + pad + 0.5)
 			-- The step's picture, under the opened tip: as wide as the text
 			-- column, its aspect kept, no taller than PICTURE_MAX_H.
-			local pic = tipOpen and tip.psImage or nil
+			local pic = open and tip.psImage or nil
 			if pic then
 				local aspect = (pic.w and pic.h) and pic.w / pic.h or PICTURE_ASPECT
 				local iw = max(1, width - TEXT_X - PAD)
@@ -211,8 +252,11 @@ ns.UI.GuideFrame.Part(function(GF)
 				tip:SetPoint("TOPLEFT", goals, "BOTTOMLEFT", 0, -gap)
 				tip:SetPoint("TOPRIGHT", goals, "BOTTOMRIGHT", 0, -gap)
 				y = y + gap + h
+				below = tip
 			end
 		end
+		-- The guide kind's regions after the step's own rows (GF.REGIONS' "step").
+		y = GF.LayoutRegionsAfter(width, y, below)
 		return y + 6
 	end
 
@@ -616,12 +660,31 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- The guide's title sits in the navigator only when no tab names it.
 		local steps = nav.Steps:IsShown()
 
-		-- Skip and every header button shown (nav.psButtons) take their room.
-		local buttonsW = nav.Skip:IsShown() and nav.Skip:GetWidth() + 4 or 0
+		-- Skip shows its label while the row has room for it; where a long label (a language's own) would run
+		-- into the step count, only its glyph stays (its tooltip names it).
+		local skipShown = nav.Skip:IsShown()
+		-- Every header button shown (nav.psButtons) takes its room; Skip is measured on its own below.
+		local buttonsW = 0
 		for _, b in ipairs(nav.psButtons) do
 			if b:IsShown() then buttonsW = buttonsW + b:GetWidth() end
 		end
-		local titleW = width - PAD - (steps and nav.Steps:GetWidth() + 12 or 0) - 24 - 8 - 8 - (nav.Close:IsShown() and 18 or 0) - buttonsW
+		local function titleRoom(skipW)
+			return width - PAD - (steps and nav.Steps:GetWidth() + 12 or 0) - 24 - 8 - 8 - (nav.Close:IsShown() and 18 or 0) - skipW - buttonsW
+		end
+		local skip = nav.Skip
+		-- Its width with the label: the look's own, or what the label asks once it has been taken off.
+		local labelW = skip.psGlyphOnly and floor(7 + 11 + 5 + skip.Label:GetStringWidth() + 8 + 0.5) or skip:GetWidth()
+		if skipShown and titleRoom(labelW + 4) < 0 then
+			skip.psGlyphOnly = true
+			skip.Label:Hide()
+			skip:SetWidth(7 + 11 + 7)
+		elseif skip.psGlyphOnly then
+			skip.psGlyphOnly = nil
+			skip.Label:Show()
+			skip:SetWidth(labelW)
+		end
+		local skipW = skipShown and skip:GetWidth() + 4 or 0
+		local titleW = titleRoom(skipW)
 		-- At the minimum width the controls take the row; the title must not sit
 		-- behind Skip (notably in compact mode with one guide, where no strip shows).
 		-- A layout that sets the row out itself (nav.psFitTitle) sizes and hides the title.
@@ -785,6 +848,7 @@ ns.UI.GuideFrame.Part(function(GF)
 				return cardTop - (y or 0)
 			end
 			if person:IsShown() then add("person", person, inCard(person), person:GetHeight()) end
+			for _, r in ipairs(GF.PlacedRegions()) do add(r[1], r[2], inCard(r[2]), r[2]:GetHeight()) end
 			local goalsTop, scroll = inCard(goals), goals:GetVerticalScroll() or 0
 			for _, f in ipairs(GF.CardItems()) do
 				local y = GF.ItemTop(f)

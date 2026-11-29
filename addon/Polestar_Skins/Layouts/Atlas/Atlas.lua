@@ -316,7 +316,7 @@ local function stepsMode(nav, own, mode)
 		count:SetPoint("LEFT", nav.Steps, "LEFT", 0, 0)
 	end
 	local full = own.countFull
-	if full then count:SetText(mode >= 2 and (full:match("^%s*(%S+)") or full) or full) end
+	if full then count:SetText(mode >= 2 and (full:match("(%d+/%d+)$") or full:match("^%s*(%S+)") or full) or full) end
 end
 
 local function navBack(nav)
@@ -382,13 +382,16 @@ end)
 -- Right to left from the menu: Report and Nearby where the player shows
 -- them, Skip (its glyph alone), then the step count.
 local SKIP_W = 7 + 11 + 7
--- The room the row has, shrinking in this order: the title is cut short
--- ("...") down to TITLE_MIN, then the step count loses its arrows, then it
--- shows the number alone, and only then does the title go.
+-- The room the row has, shrinking in this order: the step count loses its arrows, then it shows the number alone
+-- (a profession guide's "75-150 · 3/12", Polestar's short form of "Tailoring 75-150 · 3 of 12", to its "3/12"),
+-- while that keeps the title whole (up to 200 wide: "Mining + Blacksmithing 1-300", never "Mining + Blac…"); past
+-- that the title is cut short ("...") down to TITLE_MIN with the count as roomy as it can be, and only then does the
+-- title go. (One local: the main chunk is at Lua's limit.)
 local TITLE_MIN = 80
 local function fitRow(nav, own, prev)
 	local title, steps, count = nav.Title, nav.Steps, nav.Steps.Count
 	local text = count:GetText()
+	if text ~= nil and text == nav.psCountFull then text = nav.psCountShort end
 	if type(text) == "string" and text:find("/", 1, true) then own.countFull = text end
 	local full = own.countFull
 	local navW = nav:GetWidth() or 0
@@ -409,13 +412,19 @@ local function fitRow(nav, own, prev)
 	end
 	local keep = text
 	local fullW = width(full or keep or "")
-	local shortW = full and width(full:match("^%s*(%S+)") or full) or fullW
+	local shortW = full and width(full:match("(%d+/%d+)$") or full:match("^%s*(%S+)") or full) or fullW
 	count:SetText(keep)
 	local mode = 3
 	if full then
 		local need = { fullW + 48, fullW, shortW }
+		local whole = math.max(TITLE_MIN, math.min(200, math.ceil(title:GetUnboundedStringWidth()) + 1))
 		for m = 0, 2 do
-			if room - need[m + 1] >= TITLE_MIN then mode = m break end
+			if room - need[m + 1] >= whole then mode = m break end
+		end
+		if mode == 3 then
+			for m = 0, 2 do
+				if room - need[m + 1] >= TITLE_MIN then mode = m break end
+			end
 		end
 	else
 		mode = 0
@@ -472,9 +481,14 @@ local function header(parts)
 		-- On the menu button, so it fades with the bars (a transparent
 		-- window's chrome shows only under the pointer; ui.barShown keeps it).
 		own.emblem = nav.Menu:CreateTexture(nil, "ARTWORK")
-		own.emblem:SetTexture(Theme.Media("emblem"))
 		own.emblem:SetSize(16, 16)
 	end
+	-- The guide's own glyph where it has one (Free mode's running figure,
+	-- UI.GuideGlyph), in the title's colour; else the emblem.
+	local u = ui()
+	local glyph = u and u.GuideGlyph and u.GuideGlyph()
+	own.emblem:SetTexture(Theme.Media(glyph or "emblem"))
+	if glyph then own.emblem:SetVertexColor(Theme.Color("textDim")) else own.emblem:SetVertexColor(1, 1, 1) end
 	own.emblem:ClearAllPoints()
 	own.emblem:SetPoint("LEFT", nav, "LEFT", 10, 0)
 	own.emblem:Show()
@@ -1722,8 +1736,11 @@ local function fillOptional(view, parts)
 	opt[window] = o
 	o.goals, o.notes, o.step = {}, {}, view and view.index or nil
 	local sig = {}
+	-- A goal a guide kind's region stands for (a specialisation choice's note under its rows) is said there, once.
+	local G = frame()
+	local covers = G and G.RegionCovers
 	for _, goal in ipairs(view and view.goals or {}) do
-		if goal.status ~= "na" and not goal.folded and takesOut(goal) then
+		if goal.status ~= "na" and not goal.folded and takesOut(goal) and not (covers and covers(view, goal.index)) then
 			local list = goal.t == "note" and o.notes or o.goals
 			list[#list + 1] = goal
 			sig[#sig + 1] = goal.index .. (goal.status or "") .. (goal.dismissed and "d" or "")
@@ -1907,14 +1924,19 @@ on("guidePlace", function(name, part, width, height)
 		local style = journeyStyle()
 		journeyFrames[part] = true
 		journeyRowsLook(style == "rail", part)
-		-- Inside and on the rail: Polestar stacks it under the step.
-		if style == "inside" or style == "rail" then return nil end
+		-- Inside and on the rail: Polestar stacks it under the step. Clear any
+		-- folded-card header left by "folded" before returning control.
+		if style == "inside" or style == "rail" then
+			foldedHead(false, part)
+			return nil
+		end
 		-- In the foot: the chips stand for it (layoutBottom); the panel waits hidden.
 		if style == "foot" then
 			part:Hide()
 			slots.journey, slots.journeyFoot = part, true
 			return true
 		end
+		part:Show()
 		part:SetHeight(height)
 		slots.journey = part
 		return true
@@ -1952,6 +1974,35 @@ on("guidePlace", function(name, part, width, height)
 		slots.party = part
 		return true
 	end
+end)
+
+-- The guide kinds' regions (Skin API: guidePlace by the region's id) that
+-- Atlas sets above the window as cards: a reputation guide's turn-in.
+-- The region keeps its own content; its heading takes Atlas's caps. A
+-- dungeon guide's regions and a profession guide's steps stay rows in the
+-- window, as a leveling guide's.
+local REGION_CARDS = { turnin = true }
+local function regionHead(part)
+	local head = rawget(part, "Head")
+	if type(head) ~= "table" or not head.GetText then return end
+	capsLabel(head)
+	local text = head:GetText() or ""
+	if part.psAtlasHead ~= text then
+		part.psAtlasHead = Core.upper(text)
+		head:SetText(part.psAtlasHead)
+	end
+end
+function Core.regionCard(name, part, width, height)
+	slots.regions = slots.regions or {}
+	local list = slots.regions
+	part:SetHeight(height)
+	regionHead(part)
+	list[#list + 1] = { name = name, part = part, h = height }
+	return true
+end
+on("guidePlace", function(name, part, width, height)
+	if not REGION_CARDS[name] then return nil end
+	return Core.regionCard(name, part, width, height)
 end)
 
 -- The arrow's target on While you're here's and Along the way's rows (their
@@ -2048,6 +2099,10 @@ local function layoutStack(parts)
 	if optional then
 		local o = opt[window]
 		fold("opt", optional, function() closedOn.opt = step relay() end, optional.Label, o and #o.goals or 0)
+	end
+	-- The guide kinds' cards (Core.regionCard).
+	for _, r in ipairs(s.regions or {}) do
+		if isUnder(r.part, window) then add(r.part, nil) end
 	end
 	if s.train and isUnder(s.train, window) then
 		add(fillTrain(trainCard(stack), window:GetWidth() or 300), Core.laterNotice)
@@ -2199,13 +2254,14 @@ end
 -- over the last part's foot: Atlas leaves 14 under it, not Polestar's
 -- progress bar, so the grip takes the mouse over the corner 13 a side (its
 -- glyph, 10, is drawn as it was); back to its own when Atlas leaves.
-local GRIP_IN = 3
 local gripWas
 local function gripFits(on)
 	local G = P.UI and P.UI.GuideFrame
 	local grip = G and G.grip
 	if not (grip and grip.SetHitRectInsets) then return end
 	if on then
+		-- 3 in from each side: the corner's 13 of the grip's 16.
+		local GRIP_IN = 3
 		if not gripWas then gripWas = { grip:GetHitRectInsets() } end
 		grip:SetHitRectInsets(GRIP_IN, 0, GRIP_IN, 0)
 	elseif gripWas then
@@ -2318,16 +2374,28 @@ local function stepHeader(person, width)
 	local top = full and Core.gap("stepSpace", AIR_TOP) or TITLE_PAD
 	local under = full and Core.gap("titleSpace", AIR_UNDER) + AIR_LINE or 8
 	own.titleTop, own.lift = top, full and AIR_LINE or 0
-	local whereW = 0
+	-- The area sits on the title's row, at the right edge, when both keep whole there (the area up to 45% of the
+	-- row); else it is a line under the title (a profession step's "Disenchant: Professions tab (K by default)").
+	local whereW, below = 0, false
 	if person.Where:IsShown() then
-		whereW = math.min(person.Where:GetUnboundedStringWidth() + 1, math.floor(width * 0.45))
-		person.Where:SetWidth(whereW)
-		person.Where:SetJustifyH("RIGHT")
+		local whereFull = math.ceil(person.Where:GetUnboundedStringWidth() + 1)
+		local nameFull = math.ceil(person.Name:GetUnboundedStringWidth() + 1)
+		if whereFull <= math.floor(width * 0.45) and nameFull + 10 + whereFull <= width then
+			whereW = whereFull
+			person.Where:SetWidth(whereW)
+			person.Where:SetJustifyH("RIGHT")
+		else
+			-- Under the title, in the window's own small type for a line under a title (Polestar's where line).
+			below = true
+			Theme.Font(person.Where, "small")
+			person.Where:SetTextColor(Theme.Color("textMuted"))
+			person.Where:SetWidth(width)
+			person.Where:SetJustifyH("LEFT")
+		end
 	end
 	person.Name:ClearAllPoints()
 	person.Name:SetPoint("TOPLEFT", person, "TOPLEFT", pad, -top)
 	person.Name:SetWidth(width - (whereW > 0 and whereW + 10 or 0))
-	-- The area sits on the title's row, at the right edge.
 	if whereW > 0 then
 		person.Where:ClearAllPoints()
 		person.Where:SetPoint("TOP", person.Name, "TOP", 0, 0)
@@ -2335,10 +2403,17 @@ local function stepHeader(person, width)
 		person.Where:SetPoint("BOTTOM", person.Name, "BOTTOM", 0, 0)
 	end
 	local h = top + person.Name:GetStringHeight()
+	local above = person.Name
+	if below then
+		person.Where:ClearAllPoints()
+		person.Where:SetPoint("TOPLEFT", person.Name, "BOTTOMLEFT", 0, -3)
+		h = h + 3 + person.Where:GetStringHeight()
+		above = person.Where
+	end
 	if person.Why:IsShown() then
 		person.Why:SetWidth(width)
 		person.Why:ClearAllPoints()
-		person.Why:SetPoint("TOPLEFT", person.Name, "BOTTOMLEFT", 0, -3)
+		person.Why:SetPoint("TOPLEFT", above, "BOTTOMLEFT", 0, -3)
 		h = h + 3 + person.Why:GetStringHeight()
 	end
 	if own.under then own.under:SetPoint("BOTTOMLEFT", person, "BOTTOMLEFT", 12, own.lift) end
@@ -2382,7 +2457,7 @@ local function rowBack(row)
 		own._font, own._set = nil, nil
 	end
 	if own.count then own.count:Hide() end
-	row.psLevelWidth, row.psRightMin = nil, nil
+	row.psLevelWidth, row.psRightMin, row.psSkinCount, row.psSkinCountInset = nil, nil, nil, nil
 	if own._single then
 		row.Text:SetWordWrap(true)
 		row.Text:SetMaxLines(2)
@@ -2493,7 +2568,9 @@ local function countColumn(row, goal, info)
 		if text == row.Text:GetText() then text = text:gsub("%s+%d+/%d+%s*$", "", 1) end
 		row.Text:SetText(text)
 	else
-		count = oneCount(goal, info)
+		-- A row whose count Polestar keeps out of its text (r.psCountText: a profession guide's counted rows): this one.
+		count = (not info.skipped and row.psCountText) or oneCount(goal, info)
+		if row.psCountText and row.psCountCol then row.psCountCol:Hide() end
 		if not count then return end
 	end
 	if not own.count then
@@ -2503,19 +2580,18 @@ local function countColumn(row, goal, info)
 	local path, size, flags = row.Text:GetFont()
 	own.count:SetFont(path, size, flags)
 	own.count:SetText(count)
-	if info.current and not info.done and not info.skipped then
-		own.count:SetTextColor(Theme.Accent())
-	else
-		own.count:SetTextColor(Theme.Color(info.done and "textMuted" or "textDim"))
-	end
-	-- On the text's first line.
+	-- textDim while open, success once met (the accent is the one pick's alone, never a count's).
+	local cur, max = count:match("^(%d+)/(%d+)$")
+	local met = not info.skipped and (info.done or (cur and tonumber(cur) >= tonumber(max)))
+	own.count:SetTextColor(Theme.Color(met and "success" or (info.skipped and "textMuted" or "textDim")))
+	-- On the text's first line, at the edge; Polestar's row layout (GF.MeasureRow) moves it left of a region's
+	-- button there (Guide me, Buy list) and wraps the text clear of it.
 	local right = 14
 	own.count:ClearAllPoints()
 	own.count:SetPoint("TOP", row.Text, "TOP", 0, 0)
 	own.count:SetPoint("RIGHT", row, "RIGHT", -right, 0)
 	own.count:Show()
-	-- The text wraps clear of the count.
-	row.psRightMin = right + math.ceil(own.count:GetUnboundedStringWidth()) + 8
+	row.psSkinCount, row.psSkinCountInset = own.count, right
 end
 
 on("guideRow", function(row, goal, info)
@@ -2796,8 +2872,12 @@ local function lastLines(last, person)
 	-- Out of compact mode they stand LAST_DOWN lower, into the room over the
 	-- title: their text as clear of the bars as of the title.
 	local up = compact() and 0 or -LAST_DOWN
-	last:SetPoint("BOTTOMLEFT", person, "TOPLEFT", -(CARD_X - UP_X), up)
-	last:SetPoint("BOTTOMRIGHT", person, "TOPRIGHT", 0, up)
+	-- A guide kind's regions stand over the step's header (UI/GuideFrameRegions.lua): the rows go over the first.
+	local G = frame()
+	local placed = G and G.PlacedRegions and G.PlacedRegions()
+	local top = placed and placed[1] and placed[1][2] or person
+	last:SetPoint("BOTTOMLEFT", top, "TOPLEFT", -(CARD_X - UP_X), up)
+	last:SetPoint("BOTTOMRIGHT", top, "TOPRIGHT", 0, up)
 	local w = last:GetWidth()
 	for _, r in ipairs(rows) do
 		local text = stepLine(r.psView)
@@ -3261,11 +3341,30 @@ on("guidePlace", function(name, part)
 	end
 end)
 
+-- Atlas's parts in files of their own (Layouts/Atlas/AtlasDungeon.lua, loaded
+-- before this file): each adds its hooks through the same `on`, `onLeave` and
+-- Core reads.
+local _, S = ...
+-- What those files dress their own frames with: Atlas's caps heading, and a
+-- card's ground as the cards above the window wear it (the window's own
+-- transparency and border copied from `window`).
+Core.capsLabel = capsLabel
+function Core.cardDress(card, window)
+	if not card.psAtlasCard then
+		card.psAtlasCard = true
+		card.psGuide, card.psNoShadow = true, true
+		Theme.Skin(card, "window")
+	end
+	if window then dress(card, window) end
+end
+for _, add in ipairs(S and S.atlasParts or {}) do add(on, onLeave, Core) end
+
 ---------------------------------------------------------------------------
 -- Registration
 ---------------------------------------------------------------------------
 
-local FIRST = { guidePlace = true, guideTakes = true, guideInset = true, guidePerson = true, guideAnchor = true, guideSpace = true }
+local FIRST = { guidePlace = true, guideTakes = true, guideInset = true, guidePerson = true, guideAnchor = true, guideSpace = true,
+	trackerPlace = true }
 
 local function join(name, list)
 	if name == "guideShows" then
@@ -3304,11 +3403,14 @@ local LAYOUT_HOOKS = { guideLayout = true, guideRender = true, guidePlace = true
 local LATER_HOOKS = { guideTitle = true, guideRow = true, guideProgress = true }
 -- The gaps came later still: a Polestar without them keeps its own.
 local SPACE = Theme.HasCapability("surfaces.guideSpace")
+-- The guide kinds' hooks (the regions' rows and meter, the dungeon tracker's
+-- cards) came with the kinds: offered only where this Polestar has them.
+local KIND_HOOKS = { guideKindRow = true, guideMeter = true, trackerPlace = true }
 
 local function hooksOf(withLater)
 	local hooks = {}
 	for _, name in ipairs(order) do
-		if (LAYOUT_HOOKS[name] or (withLater and LATER_HOOKS[name]) or (name == "guideSpace" and SPACE)) and has(name) then
+		if (LAYOUT_HOOKS[name] or (withLater and LATER_HOOKS[name]) or (name == "guideSpace" and SPACE) or KIND_HOOKS[name]) and has(name) then
 			hooks[name] = join(name, chains[name])
 		end
 	end

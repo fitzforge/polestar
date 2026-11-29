@@ -12,6 +12,7 @@
 --               map + minimap)
 --   nav.goalAreas  the regions the step's other open goals spawn in, fainter, in the
 --               goals' colour (world map); a goal of exact points marks each point instead
+-- the node spawn markers of every open gathering guide's step (Nav/Nodes.lua, on the same surfaces),
 -- and the trail (Pins.SetTrail): dots from the player along the travel route's lines (each
 -- leg's start where the mode changes, and its end), broken at a Hearthstone (a jump, not a
 -- path) and across continents; without a route, straight to the target (both surfaces).
@@ -76,9 +77,10 @@ local function updateTarget(world, minimap)
 		return
 	end
 	-- A guide goal's spawn areas are its regions (nav.areas), which cover the
-	-- spot the target sits in; any other area target shows its own disc.
+	-- spot the target sits in; a gathering area's arrow leads into a subzone
+	-- (no disc); any other area target shows its own disc.
 	local goal = target.area and goalOf(target)
-	local area = not (goal and goal.spots) and target.area or nil
+	local area = not (goal and goal.spots) and not target.areaCand and target.area or nil
 	local glow, pulse, grow, scale = Layers.TargetLook()
 	-- The target wears the arrow's colour (Theme "arrow": the accent unless
 	-- the player picked their own), so map and arrow agree.
@@ -519,9 +521,12 @@ local function surfaces()
 	return ns.Get("nav.worldPins") and true or false, ns.Get("nav.minimapPins") and true or false
 end
 
+-- An update put off for combat: false, "state" (the layers but the node spawn markers) or true (all of them).
 local pendingCombatUpdate = false
 
-function Layers.Update()
+-- nodes: the node spawn markers too (Nav/Nodes.lua); an AREA_CHANGED for the player's standing in an area alone
+-- ("state": inside or out, mined out) leaves them, as the kinds shown stay the same.
+local function update(nodes)
 	pendingCombatUpdate = false
 	local world, minimap = surfaces()
 	-- Paused with "Hide the step's map pins while paused" (pause.map): the
@@ -538,9 +543,13 @@ function Layers.Update()
 	updateGoals(steps and world, index, view)
 	updateSpots(world, minimap)
 	updateAreas(steps and world, steps and minimap, index, view)
+	local N = Nav.nodes
+	if nodes and N and N.Update then N.Update(steps and world, steps and minimap) end
 	updateHere(steps and world, steps and minimap)
 	updateTrail(world, minimap)
 end
+
+function Layers.Update() update(true) end
 
 -- The route moved on to its next leg: its stops and trail start there.
 local function onAdvanced()
@@ -553,23 +562,23 @@ Layers.OnTarget = Layers.Update
 Layers.OnSettings = Layers.Update
 Layers.OnTheme = Layers.Update
 
-local function onCombatDeferrableUpdate()
+local function deferrable(nodes)
 	local C = ns.Compat
 	if C and C.InCombat and C.InCombat() then
-		pendingCombatUpdate = true
+		pendingCombatUpdate = (pendingCombatUpdate == true or nodes) and true or "state"
 		return
 	end
-	Layers.Update()
+	if nodes then Layers.Update() else update(false) end
 end
+local function onCombatDeferrableUpdate() deferrable(true) end
 
 ns.On("STEP_UPDATED", onCombatDeferrableUpdate)
 ns.On("ROUTE_CHANGED", onCombatDeferrableUpdate)
 ns.On("WHILE_HERE_CHANGED", onCombatDeferrableUpdate)
+ns.On("AREA_CHANGED", function(what) deferrable(what ~= "state") end)
 ns.RegisterEvent("PLAYER_REGEN_ENABLED", function()
-	if pendingCombatUpdate then
-		pendingCombatUpdate = false
-		Layers.Update()
-	end
+	-- A full update through Layers.Update (what other code wraps and counts); a "state" one without the markers.
+	if pendingCombatUpdate == true then Layers.Update() elseif pendingCombatUpdate then update(false) end
 end)
 ns.On("POLESTAR_PAUSED", Layers.Update)
 ns.On("SETTING_CHANGED", function(path)

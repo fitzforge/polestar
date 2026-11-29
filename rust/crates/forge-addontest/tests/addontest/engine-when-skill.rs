@@ -151,6 +151,51 @@ fn a_profession_learned_after_the_route_passed_its_camping_101_offers_the_pick_u
 	assert_eq!(out[2]["rows"], "", "taken: the line goes, {}", out[2]);
 }
 
+// #4613 (Bagslap), #4296 (TheLombaxLegend): an Adventurer offers Camping 101 no more once its camp item is known
+// (Fish Bowl from a Fishing trainer), and the step says so (`when !knows`), but a pick-up opened behind the player
+// kept its While you're here line whatever the step's `when` said since: the quest she won't give. The line holds
+// only while the step's `when` holds now.
+#[test]
+fn an_opened_camping_101_goes_from_while_you_re_here_once_its_camp_item_is_known_4613() {
+	let camp = CAMP.replace(
+		r#"when = { { k = "skill", name = "Mining", skillLine = 186, n = 1 } }"#,
+		r#"when = { { k = "skill", name = "Mining", skillLine = 186, n = 1 }, { k = "knows", neg = true, spell = 1230161 } }"#,
+	);
+	assert_ne!(camp, CAMP, "the step's when takes the camp item");
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: format!("{WORLD}stub.world.titles[97923] = \"Camping 101: Mining\"\n"),
+		addons: vec![core()],
+		saved: vec![("Polestar".into(), r#"PolestarCharDB = { schema = 1, guide = "test/camp" }"#.into())],
+		script: [
+			TEST_PACK,
+			TEST_SOURCE,
+			&camp,
+			HELPERS,
+			"stub.login()",
+			r#"stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.6)"#,
+			r#"
+			local function rows()
+				local t = {}
+				for _, v in ipairs(E.GetWhileHereList()) do t[#t + 1] = v.hereText end
+				return table.concat(t, " | ")
+			end
+			stub.advance(2)
+			stub.world.learnSkill(186, "Mining", 1, 75)
+			stub.advance(2)
+			emit(rows())
+			stub.world.learnRecipe(1230161)
+			stub.advance(2)
+			emit(rows())
+			"#,
+		]
+		.join("\n"),
+		..Default::default()
+	});
+	assert_eq!(out[0], "\u{201c}Camping 101: Mining\u{201d} at Sam Sarsaparilla", "Mining learned, no camp item: offered");
+	assert_eq!(out[1], "", "the camp item known: the Adventurer won't give it, so no line");
+}
+
 #[test]
 fn guides_validate_takes_a_skill_predicate_with_a_name_and_rank_and_refuses_one_without() {
 	let out = emitted(&RunAddon {

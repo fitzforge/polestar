@@ -83,7 +83,7 @@ step Gadgetzan
   accept 992                            -- Senior Surveyor Fizzledowser
 
 step Sandsorrow Watch
-  tip West of Gadgetzan, use the Untapped Dowsing Widget beside the water hole in the troll camp.
+  tip The water hole is in the Sandfury troll camp west of Gadgetzan.
   collect 8585 quest 992.1 @39.0,29.2
 
 step Gadgetzan

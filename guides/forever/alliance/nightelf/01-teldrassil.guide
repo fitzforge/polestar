@@ -40,7 +40,7 @@ step The grells west of the tree
   collect 3297 quest 459.1
 
 step Back at Aldrassil
-  tip Shanda's quest, The Goddess Provides, asks for your two night elf racial spells: open your spellbook (P), cast Elune's Light and Shadowmeld once each, then hand it back to her.
+  tip Shanda's quest, The Goddess Provides, asks for the two night elf racial spells, Elune's Light and Shadowmeld, once each; both are in the spellbook (P).
   turnin 459                                  -- Tarindrella
   turnin 97977
   turnin 456                                  -- Conservator Ilthalaine
@@ -52,6 +52,8 @@ step Back at Aldrassil
   accept 3120 only Druid                      -- Conservator Ilthalaine: Verdant Sigil
   accept 916                                  -- Gilshalan Windwalker, on the tree's ramp
   accept 97979                                -- Shanda: in at the tree's front entrance and up the ramp; upstairs
+  cast 1259799 "Elune's Light"
+  cast 20580 "Shadowmeld"
   complete 97979
   note "The Goddess Provides: cast Elune's Light and Shadowmeld, then hand it back to Shanda"
   turnin 97979
@@ -88,6 +90,7 @@ step Webwood Egg and the antidote
 # onto the cave's indoor floor in the client's geometry (the navigation grid,
 # z 1338.6). A Classic comment's 57,32 is 29 yards south-east of it (#328).
 step Shadowthread Cave
+  keep door the work is inside the cave: its mouth first
   goto 56.69,31.29 "Shadowthread Cave"
 
 step Shadowglen
@@ -315,6 +318,7 @@ step Dolanaar
 # is 30 yards west, on the hill, where the walking maps reach nothing, so the
 # arrow went straight at the hillside (#328).
 step Fel Rock's mouth
+  keep door the work is inside the cave: its mouth first
   goto 54.59,52.12 "Fel Rock"
 
 step Fel Rock
@@ -358,6 +362,7 @@ step Darnassus
 # Players' recordings: the barrow's mouth near 44.3,57.9, on its north-east side (18 people walked
 # in there); the walking maps have no way into the barrow, so the arrow would cross the hill (#1336).
 step Ban'ethil Barrow Den's entrance
+  keep door the walking maps have no way into the barrow: its mouth first (#1336)
   zone Teldrassil
   goto 44.3,57.9 live "Ban'ethil Barrow Den"
 
@@ -530,13 +535,16 @@ step Dolanaar again
 
 step Taming the Beast
   only Hunter
-  tip Each of Dazalar's quests hands you a Taming Rod: use it on the beast he names, then bring the rod back to him in Dolanaar. Webwood Lurkers creep around the village, Nightsaber Stalkers and Strigid Screechers roam the woods south of it.
+  tip Each of Dazalar's quests comes with a Taming Rod for the beast he names, and the rod goes back to him in Dolanaar. Webwood Lurkers creep around the village, Nightsaber Stalkers and Strigid Screechers roam the woods south of it.
+  use 15921 quest 6063.1
   kill 1998 quest 6063.1 "Tame Webwood Lurker" -- Webwood Lurker: tame it with the Taming Rod
   turnin 6063                                 -- Dazalar
   accept 6101
+  use 15922 quest 6101.1
   kill 2043 quest 6101.1 "Tame Nightsaber Stalker" -- Nightsaber Stalker: tame it with the Taming Rod
   turnin 6101
   accept 6102
+  use 15923 quest 6102.1
   kill 1996 quest 6102.1 "Tame Strigid Screecher" -- Strigid Screecher: tame it with the Taming Rod
   turnin 6102                                 -- Tame Beast
   accept 6103                                 -- Jocaste in Darnassus takes it
@@ -597,6 +605,7 @@ step Warrior trainer
 # Before each of them, a goto at the building's door on its south side, 35.8,11.6 (players'
 # recordings walk in there), makes the arrow point straight at him from there.
 step Cenarion Enclave
+  keep door the walking maps have no way up inside the druids' building: its south door first (#1338)
   zone Darnassus
   goto 35.8,11.6 "Cenarion Enclave"
 
@@ -620,6 +629,7 @@ step Cenarion Enclave trainers
 
 step Cenarion Enclave
   only Druid
+  keep door the walking maps have no way up inside the druids' building: its south door first (#1338)
   zone Darnassus
   goto 35.8,11.6 "Cenarion Enclave"
 
@@ -762,6 +772,7 @@ step Back to Darnassus
 
 step Cenarion Enclave
   only Druid
+  keep door the walking maps have no way up inside the druids' building: its south door first (#1338)
   zone Darnassus
   goto 35.8,11.6 "Cenarion Enclave"
 
@@ -780,9 +791,10 @@ step Rut'theran Village flight master
 step The Moonkin Stone
   only Druid
   zone Darkshore
-  tip Go back down to Rut'theran Village and fly to Auberdine. The Moonkin Stone stands in the hills just east of the village: use the Cenarion Moondust there, defeat Lunaclaw and speak to the Lunaclaw Spirit.
+  tip The Moonkin Stone stands in the hills just east of Auberdine. The Cenarion Moondust calls Lunaclaw there, and her spirit appears once she is defeated.
   fly "Auberdine"
   use 15208 @43.5,46.0                        -- Cenarion Moondust
+  talk 12144 quest 6001.1
   complete 6001
 
 step Auberdine flight master
