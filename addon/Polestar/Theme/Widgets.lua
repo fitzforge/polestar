@@ -5171,10 +5171,9 @@ end
 -- Section rail buttons: the icon over its 11px label; the active one gets
 -- the selection wash, a 2px accent bar at the window's edge and the accent
 -- icon. A row is RAIL_ROW tall while every section fits; shorter, the icon
--- and label stay centred in it, and under RAIL_LABEL_MIN the icon stands
--- alone (its tooltip names it).
-local RAIL_ROW, RAIL_LABEL_MIN = 56, 40
-local RAIL_ICON, RAIL_GAP, RAIL_LABEL = 18, 6, 12 -- the icon, the gap under it, the label's line
+-- and label stay centred in it, and under a floor the icon stands alone (its
+-- tooltip names it; W.ShellRail).
+local RAIL_ROW = 56
 
 local function railButton(f, i)
 	local b = f.railButtons[i]
@@ -5245,6 +5244,8 @@ end
 -- line and the foot. -> the number of top items (all of them).
 function W.ShellRail(f, items, bottom, active, onSelect)
 	if not rawget(f, "Rail") then return 0 end
+	-- The row under which the label goes, the icon, the gap under it, the label's line.
+	local LABEL_MIN, ICON, GAP, LABEL = 40, 18, 6, 12
 	fitRail(f, items, bottom)
 	local function place(item, i, y, fromBottom, h)
 		local b = railButton(f, i)
@@ -5258,9 +5259,9 @@ function W.ShellRail(f, items, bottom, active, onSelect)
 		W.Color(b.Icon, on and "accent" or "textDim")
 		W.Color(b.Label, on and "text" or "textDim")
 		b:SetHeight(h)
-		local labelled = h >= RAIL_LABEL_MIN
+		local labelled = h >= LABEL_MIN
 		b.Label:SetShown(labelled)
-		local block = labelled and (RAIL_ICON + RAIL_GAP + RAIL_LABEL) or RAIL_ICON
+		local block = labelled and (ICON + GAP + LABEL) or ICON
 		b.Icon:SetPoint("TOP", b, "TOP", 0, -floor((h - block) / 2))
 		b:ClearAllPoints()
 		if fromBottom then
