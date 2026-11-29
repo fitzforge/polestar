@@ -298,7 +298,7 @@ for _, r in ipairs(f.List) do
 end
 emit({ bad = bad, n = n })`);
 	assert.deepEqual(Object.values(out.bad), [], 'Lua\'s empty table reads as {}');
-	assert.equal(out.n, 8, 'the action row\'s text and its where-line, three areas with their lines');
+	assert.equal(out.n, 7, 'the action row\'s text (where its spell is: its tooltip), three areas with their lines');
 });
 
 // The map (Nav/Layers.lua): the active area's outline on zone maps only, its node dots as a dense layer.

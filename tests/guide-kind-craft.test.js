@@ -446,14 +446,14 @@ emit({ person = person:IsShown() or false, trainLine = trainLine, tipShown = tip
 	assert.match(String(out.tooltip), /^Wool Cloth drops from humanoids of level 15-30\. The arrow/);
 });
 
-test('a train step shows its own header and rows in the step\'s place', () => {
+test('a train step is its one row in the step\'s place, in the step\'s words (the level it needs met)', () => {
 	const out = run('', `
 at(5); GF.Layout(); stub.advance(1)
 local texts = {}
 for _, f in ipairs(GF.CardItems()) do if f:IsShown() and f.Text and f.psGoal then texts[#texts + 1] = plain(f.Text:GetText()) end end
 emit({ person = GF.parts.person:IsShown(), texts = texts })`);
-	assert.equal(out.person, true);
-	assert.ok(out.texts.some((t) => /^Learn Expert Tailoring/.test(t)), out.texts.join(' | '));
+	assert.equal(out.person, false, 'no header over it');
+	assert.deepEqual(out.texts, ['Expert Tailoring']);
 });
 
 test('the shopping list: one folded row; opened, the section\'s materials and Buy the whole list', () => {

@@ -187,12 +187,18 @@ local function state()
 		tip = GF.parts.card.Tip:IsShown() and plain(GF.parts.card.Tip.Text:GetText()) or false }
 end
 local before = state()
-C.GetSkillRank = function(line) if line == 164 or line == "Blacksmithing" then return 75, 150 end return nil end
 C.GetSkillLineName = function(line) return line == 164 and "Blacksmithing" or nil end
+C.GetSkillRank = function(line) if line == 164 or line == "Blacksmithing" then return 60, 75 end return nil end
+stub.world.setLevel(31)
 stub.fire("SKILL_LINES_CHANGED"); stub.advance(0.5)
-emit({ before = before, after = state() })`);
+local ready = state()
+C.GetSkillRank = function(line) if line == 164 or line == "Blacksmithing" then return 75, 150 end return nil end
+stub.fire("SKILL_LINES_CHANGED"); stub.advance(0.5)
+emit({ before = before, ready = ready, after = state() })`);
 	assert.deepEqual(out.before, { person: false, text: 'Train Journeyman Blacksmithing', sub: 'Elwynn Forest · needs level 30', tip: false });
+	assert.deepEqual(out.ready, { person: false, text: 'Train Journeyman Blacksmithing', sub: 'Elwynn Forest', tip: false }, 'old enough: the step\'s words, never its trainer\'s name');
 	assert.equal(out.after.sub, 'Elwynn Forest', 'trained: the place alone');
+	assert.equal(out.after.text, 'Train Journeyman Blacksmithing');
 	assert.equal(out.after.tip, false);
 });
 

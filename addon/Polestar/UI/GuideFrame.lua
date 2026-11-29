@@ -3444,32 +3444,35 @@ GF.Part(function(GF)
 		-- A train step folds the same way, whatever its goal's state ("Train Journeyman Blacksmithing · Orgrimmar" over
 		-- "Learn Journeyman Blacksmithing ✓", "Needs level 10."): one row in the title's words, the place and what it
 		-- waits for under it.
-		-- Not old enough yet, the step shows its "Reach level 10" row and the trainer's line under it: the train's
-		-- one row stands for both (the level it needs goes beside the place, below).
+		-- A train step (its trainer, and maybe the level it needs) is the train's one row whatever the card would show
+		-- for it: "Reach level 10" over the trainer's line, the level's "✓ 1 done" beside the trainer, or the trainer
+		-- alone (the level it needs goes beside the place, below).
 		local profession = E.GuideKind and E.GuideKind() == "profession"
 		local trainGoal, others = nil, 0
 		for _, gv in ipairs(view.goals) do
 			if gv.t == "train" then trainGoal = gv elseif gv.t ~= "level" and gv.t ~= "note" then others = others + 1 end
 		end
-		local gated = profession and not titled and trainGoal and others == 0 and n >= 1 and rows[1].psGoal
-			and rows[1].psGoal.t == "level" and person:IsShown()
-		if gated then
-			GF.PaintGoalRow(rows[1], trainGoal, true)
+		local trainStep = profession and not titled and trainGoal and others == 0 and n >= 1 and rows[1].psGoal and person:IsShown()
+		if trainStep then
+			if rows[1].psGoal.t ~= "train" then GF.PaintGoalRow(rows[1], trainGoal, true) end
 			n, m = 1, 0
 		end
 		local train = rows[1] and rows[1].psGoal and rows[1].psGoal.t == "train"
 		local foldedTrain = false
-		if not titled and n == 1 and m == 0 and (#groups <= 1 or gated) and ((open == 1 and g.kind == "here") or train) and person:IsShown()
+		if not titled and n == 1 and m == 0 and (#groups <= 1 or trainStep) and ((open == 1 and g.kind == "here") or train) and person:IsShown()
 			and profession then
 			local r = rows[1]
 			local goal = r.psGoal
+			-- A train step's row says the step ("Train Artisan Blacksmithing"), never its trainer's name the header
+			-- would show over it.
 			local head = person.psLabel
+			if train and type(view.title) == "string" and view.title ~= "" then head = view.title:match("^(.-) \194\183 ") or view.title end
 			if goal and (train or (goal.status ~= "done" and goal.status ~= "skipped")) and type(head) == "string" and head ~= "" then
 				-- With its count in the column, the title's number goes ("Smelt Copper Bars  11/140").
 				local verb, rest = head:match("^(%S+) %d+ (.+)$")
 				if r.psCountText and verb then head = verb .. " " .. rest end
 				UI.SetCounted(r.Text, UI.GoalLine(setmetatable({ text = head, subjectKind = false }, { __index = goal }), nil, nil, r.psCountText ~= nil))
-				local where = person.Where:IsShown() and person.Where:GetText() or (gated and goal.map and UI.MapName(goal.map)) or nil
+				local where = person.Where:IsShown() and person.Where:GetText() or (trainStep and goal.map and UI.MapName(goal.map)) or nil
 				local sub = r.Sub:IsShown() and r.Sub:GetText() or nil
 				local line = where and sub and (sub:find(where, 1, true) and sub or (where .. " \194\183 " .. sub)) or where or sub
 				-- A train step the character is not old enough for says so beside the place ("Orgrimmar · needs level
