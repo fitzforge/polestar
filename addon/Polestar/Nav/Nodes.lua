@@ -5,18 +5,23 @@
 --               world map included): the kind's own item icon, cut round, on a soft shadow (no rim: the picture is
 --               the marker). Never on a continent or the world (a dense layer, #4520), nor on any view zoomed out
 --               so far that one unit on screen spans more than MAX_VIEW_YARDS (no carpet of dots);
---   the minimap: a thin hollow ring in the kind's colour, so the game's own tracking blip shows through it where a
+--   the minimap: a thin hollow ring, neutral light grey, so the game's own tracking blip shows through it where a
 --               node is up. Drawn under the pins' frames; local only (the cells around the player), at most
 --               MAX_MINIMAP rings (the nearest), placed again only when the minimap's view changes
 --               (Pins.WatchMinimapView) or the markers do.
--- The data: Core/NodeData.lua (`profession gathering spawns`). The setting: nav.gatherNodes (Settings, and the
--- guide window's line under a gathering step's areas: Nodes.StepLine). The surfaces follow nav.worldPins and
--- nav.minimapPins and pause with the step's pins (Nav/Layers.lua passes them in Nodes.Update).
+-- The data: Core/NodeData.lua (`profession gathering spawns`). The switches: each guide's own (the guide window's line
+-- under a gathering step's areas: Nodes.StepLine, Nodes.GuideOn / GuideSet; kept per character), and nav.gatherNodes
+-- in Settings, the master over them all (off: no spawns anywhere) and a guide's switch while it has never been
+-- touched. The surfaces follow nav.worldPins and nav.minimapPins and pause with the step's pins (Nav/Layers.lua passes
+-- them in Nodes.Update).
 --
 --   Nodes.Update(world, minimap)      the surfaces Nav's layers draw on now; wants read again
---   Nodes.StepLine(stepIndex)         -> { on, kind, category, texts = { … } } for the active guide's step, or nil
+--   Nodes.StepLine(stepIndex)         -> { on, master, kind, category, texts = { … } } for the active guide's step, or nil
+--   Nodes.GuideOn(id), GuideSet(id, on)  a guide's own switch (CharState `gatherSpawns`: only the guides turned off)
 --   Nodes.KindsOf(want)               -> kind indexes (NodeData.kinds) a want (Engine's Own.nodeWant) shows
 --   Nodes.Selected()                  -> the kind indexes shown now (sorted), for the tests
+--   Nodes.Near(names, c, wx, wy, yd)  -> whether a spawn of the kinds named ("Sagefish School,Floating Debris": a
+--                                        water's `nodes`) lies within yd yards of the world point (Engine's shore rule)
 --   Nodes.stats                       { mmDraws, mmVisited, mmShown, worldDraws, worldShown } (tests, diagnostics)
 
 local ADDON, ns = ...
@@ -39,6 +44,10 @@ local WORLD_PX, WORLD_PX_ZOOMED = 16, 20 -- an icon's size on screen, the map zo
 local ICON_ZOOM = 0.12 -- an item icon's edge cut away on each side: its art (the ore, the herb) fills the disc, never the icon's frame
 local SHADOW_SCALE = 1.25 -- Media/Nav/node-shadow's size to the icon's (its soft edge past the icon's)
 local MINIMAP_PX = 18 -- a ring's size (Media/Nav/node-ring: its hole about 9 px, the tracking blip's dot inside)
+-- The minimap's rings and beast dots are neutral, a light grey over the texture's faint dark outline, a little
+-- see-through: the game's yellow tracking dot (Find Minerals, Find Herbs) reads inside them (Fitz, try12: orange
+-- rings made it hard to see). The zone map keeps each kind's item art.
+local MINIMAP_RGB, MINIMAP_ALPHA = { 0.9, 0.9, 0.88 }, 0.75
 local MAX_VIEW_YARDS = 22 -- the most yards one unit on screen may span for markers to show
 local ZONE_TYPE = 3 -- Enum.UIMapType.Zone
 local ARROW_R, ARROW_FADE = 9, 0.35 -- a ring over the player's arrow on the minimap fades (as Pins' marks do)
@@ -241,6 +250,30 @@ local function storeOf(key)
 	return s
 end
 
+local NONE = {}
+function Nodes.Near(names, c, wx, wy, yards)
+	kindList()
+	local r2 = yards * yards
+	for name in tostring(names or ""):gmatch("[^,]+") do
+		local i = byName[name]
+		local s = i and storeOf(i)
+		local gc = s and s.grid[c]
+		if gc then
+			for gx = floor((wx - yards) / CELL), floor((wx + yards) / CELL) do
+				local col = gc[gx]
+				if col then
+					for gy = floor((wy - yards) / CELL), floor((wy + yards) / CELL) do
+						for _, n in ipairs(col[gy] or NONE) do
+							if (s.x[n] - wx) ^ 2 + (s.y[n] - wy) ^ 2 <= r2 then return true end
+						end
+					end
+				end
+			end
+		end
+	end
+	return false
+end
+
 ---------------------------------------------------------------------------
 -- What shows: every gathering tab's step (Engine.TabNodeWants), the setting, the surfaces
 ---------------------------------------------------------------------------
@@ -252,6 +285,14 @@ local function enabled()
 	return ns.Get("nav.gatherNodes") ~= false and not ns.Hidden()
 end
 
+-- Whether guide `id`'s spawns show: the master setting on and the guide's own switch not turned off (Fitz, try12: Mining
+-- off must leave Herbalism's herbs).
+function Nodes.GuideOn(id)
+	if ns.Get("nav.gatherNodes") == false then return false end
+	local off = id and ns.CharState().gatherSpawns
+	return not (off and off[id] == false)
+end
+
 -- Read the wants again; swap the stores shown when the keys changed (or one waits for its maps). -> true when it did.
 local function refresh()
 	local want = {}
@@ -259,7 +300,9 @@ local function refresh()
 	if enabled() and E and E.TabNodeWants then
 		local ok, tabs = pcall(E.TabNodeWants)
 		for _, t in ipairs(ok and tabs or {}) do
-			for _, w in ipairs(t.wants or {}) do Nodes.KindsOf(w, want) end
+			if Nodes.GuideOn(t.guideId) then
+				for _, w in ipairs(t.wants or {}) do Nodes.KindsOf(w, want) end
+			end
 		end
 	end
 	local same, waiting = true, false
@@ -289,6 +332,48 @@ function Nodes.Selected()
 	local keys = {}
 	for i, s in ipairs(active) do keys[i] = s.key end
 	return keys
+end
+
+-- The spawn points of `want` (Nodes.KindsOf) inside an outline in world yards ({ c, pts = { x1, y1, x2, y2, … } }:
+-- Engine's Own.areaWorld), the ones the markers draw there: { n, x = {}, y = {} }. A kind decoded once is read as it is
+-- (a map of another continent still without its frame leaves this one's points as they are); nil while none of the
+-- kinds has a point there yet (ask again later). Engine counts an area's spawns and tracks which the player has passed.
+function Nodes.SpawnsIn(want, w)
+	local pts = w and w.pts
+	if not (pts and #pts >= 6) then return nil end
+	local x0, x1, y0, y1 = math.huge, -math.huge, math.huge, -math.huge
+	for i = 1, #pts, 2 do
+		x0, x1 = min(x0, pts[i]), math.max(x1, pts[i])
+		y0, y1 = min(y0, pts[i + 1]), math.max(y1, pts[i + 1])
+	end
+	local n = #pts
+	local function inside(px, py)
+		local inn, j = false, n - 1
+		for i = 1, n, 2 do
+			local ax, ay, qx, qy = pts[i], pts[i + 1], pts[j], pts[j + 1]
+			if (ay > py) ~= (qy > py) and px < (qx - ax) * (py - ay) / (qy - ay) + ax then inn = not inn end
+			j = i
+		end
+		return inn
+	end
+	local out = { n = 0, x = {}, y = {} }
+	for key in pairs(Nodes.KindsOf(want)) do
+		local s = store[key] or storeOf(key)
+		local gc = s.grid[w.c]
+		for gx = floor(x0 / CELL), floor(x1 / CELL) do
+			local col = gc and gc[gx]
+			for gy = floor(y0 / CELL), floor(y1 / CELL) do
+				for _, i in ipairs(col and col[gy] or {}) do
+					local px, py = s.x[i], s.y[i]
+					if px >= x0 and px <= x1 and py >= y0 and py <= y1 and inside(px, py) then
+						local k = out.n + 1
+						out.n, out.x[k], out.y[k] = k, px, py
+					end
+				end
+			end
+		end
+	end
+	return out.n > 0 and out or nil
 end
 
 function Nodes.Update(world, minimap)
@@ -373,7 +458,9 @@ function Nodes.StepLine(stepIndex)
 	end
 	category = category or kind
 	if not category then return nil end
-	local on = ns.Get("nav.gatherNodes") ~= false
+	local master = ns.Get("nav.gatherNodes") ~= false
+	local G = E.GetGuide and E.GetGuide()
+	local on = Nodes.GuideOn(G and G.id)
 	local texts, format = {}, string.format
 	local function add(s)
 		if s ~= texts[#texts] then texts[#texts + 1] = s end
@@ -386,7 +473,7 @@ function Nodes.StepLine(stepIndex)
 		if kind then add(format(L["%s spawns hidden"], kind)) end
 		add(format(L["%s spawns hidden"], category))
 	end
-	return { on = on, kind = kind, category = category, texts = texts }
+	return { on = on, master = master, kind = kind, category = category, texts = texts }
 end
 
 ---------------------------------------------------------------------------
@@ -474,14 +561,11 @@ local function drawMinimap(c0, x0, y0, radius, facing, square)
 		for k = 1, MAX_MINIMAP do near[k], nearS[k], nearX[k], nearY[k] = keepI[k], keepS[k], keepX[k], keepY[k] end
 		shown = MAX_MINIMAP
 	end
-	local list = kindList()
 	local alpha = tonumber(ns.Get("nav.minimapPinAlpha")) or 1
 	for k = 1, shown do
 		local t = mmRings[k] or ring(k)
 		local key = nearS[k].key
 		local beast = key < 0
-		local kind = not beast and list[key] or nil
-		local c = beast and BEAST_COLOR or kind and kind.color or LINE_COLOR[186]
 		-- A beast: a small filled dot, unlike a node's ring (Skinning's markers are the creatures themselves).
 		local style = beast and "beast" or "node"
 		if t.style ~= style then
@@ -489,11 +573,10 @@ local function drawMinimap(c0, x0, y0, radius, facing, square)
 			t:SetTexture(MEDIA .. (beast and "pin-fill" or "node-ring"))
 		end
 		t:SetSize(beast and size * 0.75 or size, beast and size * 0.75 or size)
-		-- The kind's own colour: the ring's dark outline keeps it legible on snow and sand.
-		t:SetVertexColor(c[1], c[2], c[3], 1)
+		t:SetVertexColor(MINIMAP_RGB[1], MINIMAP_RGB[2], MINIMAP_RGB[3], 1)
 		local x, y = nearX[k], nearY[k]
 		local r = ARROW_R + size / 2
-		t:SetAlpha((x * x + y * y < r * r and ARROW_FADE or 1) * alpha)
+		t:SetAlpha((x * x + y * y < r * r and ARROW_FADE or 1) * alpha * MINIMAP_ALPHA)
 		t:SetPoint("CENTER", Minimap, "CENTER", x, y)
 		t:Show()
 	end
@@ -856,6 +939,20 @@ ns.On("SETTING_CHANGED", function(path)
 		redrawWorld()
 	end
 end)
+
+-- Turns guide `id`'s own spawns on or off (kept per character; on is the default, so only an off is stored).
+function Nodes.GuideSet(id, on)
+	if not id then return end
+	local st = ns.CharState()
+	if on then
+		if st.gatherSpawns then st.gatherSpawns[id] = nil end
+	else
+		st.gatherSpawns = st.gatherSpawns or {}
+		st.gatherSpawns[id] = false
+	end
+	again()
+	ns.Fire("STEP_UPDATED")
+end
 
 ns.OnLogin(function()
 	if WorldMapFrame then watch(WorldMapFrame) end

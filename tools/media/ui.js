@@ -67,6 +67,12 @@ function star(cx, cy, r, inner = 0.45) {
 	return poly(pts);
 }
 
+// A leaf, upright, centred at (cx, cy): the lens of two circles, 2hl long and 2hw wide, pointed at both ends.
+function leaf(cx, cy, hl, hw) {
+	const r = (hl * hl + hw * hw) / (2 * hw);
+	return sdf.intersect(dot(cx - (r - hw), cy, r), dot(cx + (r - hw), cy, r));
+}
+
 // A bird in flight: two shallow wing arcs meeting at the body.
 const bird = (cx, cy, s = 1) =>
 	union(arc(cx - 4.6 * s, cy + 1.5 * s, 4.6 * s, -160, -20, 2.4), arc(cx + 4.6 * s, cy + 1.5 * s, 4.6 * s, -160, -20, 2.4));
@@ -276,16 +282,18 @@ const GLYPHS = {
 		poly([[1.2, 13.2], [3.6, 6.8], [12, 2.8], [20.4, 6.8], [22.8, 13.2], [17.2, 9.8], [12, 8.8], [6.8, 9.8]]),
 		box(12, 14.6, 1.9, 7.8, 0.6),
 	),
-	// Herbalism: an upright leaf, its midrib cut up from the stem.
-	'prof-herbalism': subtract(
-		union(sdf.intersect(dot(6.8, 10, 9.8), dot(17.2, 10, 9.8)), box(12, 19.8, 1.7, 3.2, 0.6)),
-		box(12, 12.8, 1, 5.2),
+	// Herbalism: a sprig, one stem and three leaves, one at its top and one out to each side (a lone leaf reads as a
+	// flame or a bean at the tab's size).
+	'prof-herbalism': union(
+		line(12, 22, 12, 9, 2.6),
+		leaf(12, 5.8, 5.4, 3.4),
+		rotate(leaf(7.4, 12.6, 4.8, 3), -50, 7.4, 12.6),
+		rotate(leaf(16.6, 14.2, 4.8, 3), 50, 16.6, 14.2),
 	),
-	// Skinning: a skinning knife lying flat, the spine straight, the broad edge sweeping up to the point, the grip to
-	// the left past a gap.
-	'prof-skinning': union(
-		poly([[10.4, 7.4], [23.4, 7.4], [21.4, 11.6], [17.6, 15], [13, 16.8], [10.4, 16.8]]),
-		box(4.6, 10.4, 3.8, 3, 1.4),
+	// Skinning: a curved skinning knife on the diagonal, its edge sweeping up to the point, a clear gap to the grip.
+	'prof-skinning': rotate(
+		union(sdf.intersect(box(15.4, 12, 7.4, 4.2), dot(13, 2.6, 13.4)), box(3.6, 9.6, 3.6, 2.2, 1.2)),
+		-35,
 	),
 	// Fishing: a fish, its body and forked tail.
 	'prof-fishing': subtract(
@@ -343,10 +351,10 @@ const GLYPHS = {
 		subtract(arc(12, 8.6, 5, 180, 360, 3.2), box(12, 12, 9, 1)),
 		line(7, 8.6, 7, 9.6, 3.2), line(17, 8.6, 17, 9.6, 3.2),
 	),
-	// Camping: a flame over crossed logs.
+	// Camping: a tent, its door open, the ridge pole's tip above it (a campfire's flame and logs run together small).
 	'prof-camping': union(
-		union(dot(12, 11.2, 5.4), poly([[6.8, 10], [17.2, 10], [13.6, 1.4], [12, 4.8], [10.2, 2.4]])),
-		line(3.6, 21.2, 20.4, 16.6, 3.2), line(3.6, 16.6, 20.4, 21.2, 3.2),
+		subtract(poly([[1.6, 21], [12, 4.6], [22.4, 21]]), poly([[12, 11.4], [8.4, 21.4], [15.6, 21.4]])),
+		line(12, 2.4, 12, 6, 2.4),
 	),
 
 	check: polyline([[5, 12.6], [10, 17.4], [19.2, 7]], 3),

@@ -772,6 +772,8 @@
 --   No safe veins yet
 --   %s from level %d
 --   from level %d
+--   Off in Settings
+--   Show this guide's node spawns
 -- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
 -- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
 -- and take its key off this list.
@@ -6348,6 +6350,8 @@ L["No safe veins yet"] = "暫無安全礦脈"
 L["%s from level %d"] = "%s：%d級起"
 L["from level %d"] = "%d級起"
 -- L["Click to pick it"] = ""
+L["Off in Settings"] = "已在設定中關閉"
+L["Show this guide's node spawns"] = "顯示此指南的重生點"
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "%2$s，%1$s附近"

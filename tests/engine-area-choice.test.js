@@ -33,7 +33,7 @@ const THUNDER = withMiddle(area(1411, 'Thunder Ridge', 10, box(35, 15, 45, 30)))
 const RIDGE = withMiddle(area(1411, 'Thunder Ridge', 6, box(36, 16, 42, 24)));
 const BARRENS = withMiddle(area(1413, 'The Forgotten Pools', 12, box(45, 30, 55, 40)));
 
-function engine(cands, { level, at, race = 'Tauren' }, script = 'emit(choices())', before = '') {
+function engine(cands, { level, at, race = 'Tauren', spawns = true }, script = 'emit(choices())', before = '') {
 	return lists(runAddon({
 		stubs: ['stub_world.lua'],
 		before: `
@@ -66,6 +66,7 @@ Polestar.RegisterGuide({ id = "test/areas", pack = "test", title = "Mining", cat
 } })
 E = Polestar.Engine
 N = Polestar.Nav
+${spawns ? '' : '-- No spawn data: the builder\'s count and the idle time alone.\nN.nodes.SpawnsIn = function() return nil end'}
 local w = stub.world
 stub.login()
 E.SetGuide("test/areas")
@@ -110,6 +111,21 @@ test('a level 3 Tauren on Red Cloud Mesa gets Red Cloud Mesa first, and no Durot
 	assert.ok(!out.maps.includes(1411), `no Durotar area: ${out.names}`);
 	assert.ok(!out.maps.includes(1413), 'nor the Barrens (level 12)');
 	assert.deepEqual(out.names, ['Red Cloud Mesa', 'Skywatcher Plateau']);
+});
+
+test('another race\'s starting area is never offered, even standing in it and on a safe trip; its own races get it', () => {
+	// Main, try12.1: a level 3 Tauren at Red Cloud Mesa was offered the Valley of Trials.
+	const at = { level: 3, at: [1411, 45, 67] }; // inside the Valley of Trials, on Durotar
+	const tauren = engine([VALLEY, RED_CLOUD], { ...at, race: 'Tauren' });
+	const undead = engine([VALLEY], { ...at, race: 'Scourge' });
+	const orc = engine([VALLEY], { ...at, race: 'Orc' });
+	const troll = engine([VALLEY], { ...at, race: 'Troll' });
+	assert.ok(!tauren.names.includes('Valley of Trials'), `a Tauren never gets the Orcs' and Trolls' Valley: ${tauren.names}`);
+	assert.deepEqual(undead.names, [], 'nor a Forsaken');
+	assert.deepEqual(orc.names, ['Valley of Trials'], 'an Orc does');
+	assert.deepEqual(troll.names, ['Valley of Trials'], 'and a Troll');
+	const home = engine([RED_CLOUD], { level: 3, at: [1412, 45, 84], race: 'Orc' });
+	assert.deepEqual(home.names, [], 'an Orc never gets the Tauren\'s Red Cloud Mesa');
 });
 
 test('a level 3 Tauren is never offered another continent\'s starting area (Deathknell by zeppelin), only its other areas', () => {
@@ -162,9 +178,10 @@ test('safe level: no area above the character; with none, the level the first op
 });
 
 test('trip safety: an area only reached through zones well above the character is none of theirs', () => {
-	const low = engine([VALLEY], { level: 3, at: [1412, 45, 84] });
+	// An Orc in Mulgore: the Valley of Trials is theirs, the trip decides.
+	const low = engine([VALLEY], { level: 3, at: [1412, 45, 84], race: 'Orc' });
 	assert.deepEqual(low.names, [], 'the Valley lies 10k yards across creatures of 10 and more');
-	const later = engine([VALLEY], { level: 9, at: [1412, 45, 84] });
+	const later = engine([VALLEY], { level: 9, at: [1412, 45, 84], race: 'Orc' });
 	assert.deepEqual(later.names, ['Valley of Trials'], 'at 9 the Barrens (from 10) are within reach');
 });
 
@@ -182,6 +199,23 @@ emit(r)`);
 	assert.equal(out.inside.state, 'arrived', 'the arrow rests');
 	assert.equal(out.inside.roam, 'Red Cloud Mesa');
 	assert.equal(out.inside.items, 2770, 'the line names what the area gives');
+});
+
+// Fitz's try12: at rest in Red Cloud Mesa the dial showed a keyhole: the Mining glyph over the arrival ring's core.
+test('at rest in an area the dial wears the gathering profession\'s tab glyph on the ring alone', () => {
+	const out = engine([RED_CLOUD], { level: 3, at: [1412, 45, 84] }, `
+local A = N.arrow
+local function dialOf()
+	stub.advance(1.5)
+	return { glyph = tostring(A.legIcon:GetTexture() or ""):match("([^\\\\/]+)$") or false, shown = A.legIcon:IsShown(),
+		ring = tostring(A.ring:GetTexture() or ""):match("([^\\\\/]+)$") or false, check = A.skinCheck and A.skinCheck:IsShown() or false }
+end
+local r = { house = dialOf(), tab = Polestar.UI.PROFESSION_GLYPH[186] }
+emit(r)`);
+	assert.equal(out.house.glyph, `prof-${out.tab}`, 'the Mining tab\'s glyph (UI.PROFESSION_GLYPH)');
+	assert.equal(out.house.shown, true);
+	assert.equal(out.house.ring, 'arrived-ring', 'the ring without its core');
+	assert.equal(out.house.check, false);
 });
 
 test('the arrow\'s label for an area says what to do there and where, in the action words; the journey\'s last walk names the place', () => {
@@ -313,7 +347,8 @@ emit(arrow())`);
 });
 
 test('mined out: nothing gathered inside for a while offers the next area once, and it never flips back by itself', () => {
-	const out = engine([SKYWATCH, RED_CLOUD], { level: 3, at: [1412, 45, 84] }, `
+	// Without spawn data the idle time alone decides (nav-nodes.test.js: with it, every spawn passed too).
+	const out = engine([SKYWATCH, RED_CLOUD], { level: 3, at: [1412, 45, 84], spawns: false }, `
 local r = { first = choices() }
 w.addItem(2770, 2); stub.advance(0.6) -- mining
 stub.advance(120); r.busy = choices()
@@ -348,4 +383,80 @@ emit(r)`);
 	assert.equal(out.level.names[0], 'Skywatcher Plateau', 'a level-up keeps it');
 	assert.equal(out.reload.names[0], 'Skywatcher Plateau', 'a reload of the guide keeps it');
 	assert.equal(out.saved, 'Skywatcher Plateau');
+});
+
+// Fitz's try12 feedback: "Put Nightcrawlers on the pole" before the trip wasted the lure (ten minutes). A fishing
+// step's lure row (`use <lure> optional lure`) shows only at one of the step's waters (the area's arrival) while the
+// main hand wears no temporary enchant (GetWeaponEnchantInfo), hides once the lure is on, comes back when it runs
+// out, and never holds the step.
+test('a lure row shows only at the step\'s water while the pole wears no lure: travelling no, arrived yes, lured no, run out yes', () => {
+	const out = engine([RED_CLOUD], { level: 3, at: [1412, 45, 60] }, `
+Polestar.Compat.GetSkillRank = function(line) if line == 356 then return 90, 150 end end
+local lure = false
+GetWeaponEnchantInfo = function() return lure, lure and 600000 or nil, lure and 0 or nil end
+Polestar.RegisterGuide({ id = "test/fish", pack = "test", title = "Fishing 75-150", category = "Professions", minLevel = 1, maxLevel = 60,
+	sections = { { skill = "Fishing", skillLine = 356, from = 75, to = 150 } }, steps = {
+	{ title = "Fish lakes and coasts until 150", section = 1, goals = {
+		{ t = "skill", skill = "Fishing", skillLine = 356, level = 150, candidates = { ${RED_CLOUD} } },
+		{ t = "use", item = 6530, itemName = "Nightcrawlers", optional = true, lure = true },
+	} },
+	{ goals = { { t = "level", level = 60 } } },
+} })
+E.SetGuide("test/fish"); stub.advance(0.6)
+local function row() return E.GetStepView(1).goals[2].status end
+local r = {}
+stub.advance(0.6); r.away = row()
+w.moveTo(1412, 45, 84); stub.advance(0.6); stub.advance(0.6); r.at = row(); r.state = N.Sample()
+lure = true; stub.advance(0.6); r.lured = row()
+lure = false; stub.advance(0.6); r.expired = row()
+r.step = E.GetStepIndex()
+emit(r)`);
+	assert.equal(out.away, 'na', 'on the way: no lure row');
+	assert.equal(out.state, 'arrived');
+	assert.equal(out.at, 'active', 'at the water with no lure on the pole: the row');
+	assert.equal(out.lured, 'na', 'the lure on: no row');
+	assert.equal(out.expired, 'active', 'the lure run out: the row again');
+	assert.equal(out.step, 1, 'the row never moves the step on');
+});
+
+// Fitz's try12 feedback at the Orgrimmar zeppelin tower (Fishing 135): "Near Orgrimmar, Orgrimmar · you're here" first
+// and the arrow resting in the city. A capital's water comes after the outdoor ones while one is a sensible run away;
+// open shore is "here" only at the water (inside its outline, or within 40 yards of its stands and pools), never 150
+// yards off; a water named after its zone reads by the zone's name alone.
+test('fishing: a capital\'s water ranks after the outdoor ones, "here" means at the shore, no doubled zone name', () => {
+	const ORG = withMiddle(area(1454, 'Orgrimmar', 1, box(40, 40, 60, 60), ', near = true'));
+	const COAST = withMiddle(area(1411, 'Darkspear Strand', 1, box(50, 50, 55, 55)));
+	const SHORE = withMiddle(area(1411, 'Durotar', 1, box(70, 70, 72, 72), ', near = true'));
+	const org = 'w.addMap(1454, { name = "Orgrimmar", c = 1, left = -10000, right = -11000, top = 0, bottom = -1000 })';
+	const out = engine([COAST], { level: 20, at: [1411, 10, 10], race: 'Orc' }, `
+Polestar.Compat.GetSkillRank = function(line) if line == 356 then return 135, 150 end end
+Polestar.RegisterGuide({ id = "test/fish2", pack = "test", title = "Fishing 75-150", category = "Professions", minLevel = 1, maxLevel = 60,
+	sections = { { skill = "Fishing", skillLine = 356, from = 75, to = 150 } }, steps = {
+	{ title = "Fish lakes and coasts until 150", section = 1, goals = {
+		{ t = "skill", skill = "Fishing", skillLine = 356, level = 150, candidates = { ${ORG}, ${COAST}, ${SHORE} } },
+	} },
+	{ goals = { { t = "level", level = 60 } } },
+} })
+E.SetGuide("test/fish2")
+local function list()
+	local v = E.AreaChoices(1, 1)
+	local names, here = {}, {}
+	for k, e in ipairs(v and v.list or {}) do names[k], here[k] = e.name, tostring(e.here) end
+	return table.concat(names, "|") .. "/" .. table.concat(here, "|")
+end
+local r = {}
+w.moveTo(1454, 50, 50); stub.advance(0.6); stub.advance(0.6); r.city = list()
+w.moveTo(1411, 71, 66); stub.advance(0.6); stub.advance(0.6); r.off = list() -- 200 yards from the shore's outline
+w.moveTo(1411, 71, 68.5); stub.advance(0.6); stub.advance(0.6); r.near = list() -- 75 yards off, inside open ground's old 150
+w.moveTo(1411, 70.5, 69.6); stub.advance(0.6); stub.advance(0.6); r.shore = list() -- 25 yards from its corner
+emit(r)`, org);
+	const [names, here] = out.city.split('/').map((s) => s.split('|'));
+	assert.notEqual(names[0], 'Orgrimmar', `in the city, an outdoor water first: ${out.city}`);
+	assert.equal(names[names.length - 1], 'Orgrimmar', 'the city\'s water last, by its name alone');
+	assert.ok(!names.some((n) => /Orgrimmar, Orgrimmar|Durotar, Durotar/.test(n)), out.city);
+	assert.ok(names.includes('Durotar'), `the zone-named shore by the zone's name: ${out.city}`);
+	const hereOf = (s, name) => { const [n, h] = s.split('/').map((x) => x.split('|')); return h[n.indexOf(name)] === 'true'; };
+	assert.equal(hereOf(out.near, 'Durotar'), false, '75 yards from the shore: not at the water');
+	assert.equal(hereOf(out.shore, 'Durotar'), true, 'at the shore: you\'re here');
+	assert.equal(here[names.indexOf('Orgrimmar')], 'true', 'in the city\'s canal outline it still says here, ranked last');
 });

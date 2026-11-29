@@ -1409,19 +1409,26 @@ function kindAreas(state = 'mine') {
 Polestar.Compat.SpellIcon = function(id) return SPELL[id] end
 Polestar.Compat.ItemIcon = function(id) return ITEM[id] end
 ` : '';
-	return `${icons}local MAPS = { [1412] = "Mulgore", [1411] = "Durotar" }
+	return `${icons}local MAPS = { [1412] = "Mulgore", [1411] = "Durotar", [1440] = "Ashenvale" }
 local mapName = Polestar.Compat.GetMapName
 Polestar.Compat.GetMapName = function(id) return MAPS[id] or (mapName and mapName(id)) end
 local S = ${JSON.stringify(state)}
 local smith = S == "smith" or S == "smithBuy"
-local line = ({ herb = "Herbalism", skin = "Skinning" })[S] or (smith and "Blacksmithing") or "Mining"
-local title = ({ herb = "Peacebloom and Silverleaf (1-15)", skin = "Beasts of level 1-6 (1-50)", get = "Get Copper Ore", smith = "Get Rough Stone", smithBuy = "Get Rough Stone" })[S] or "Copper (1-50)"
-local skillGoal = { t = "skill", index = 1, verb = "Raise", subject = line, subjectKind = "skill", text = "Raise " .. line .. " to " .. (S == "herb" and 15 or 50),
-	progress = { cur = S == "safe" and 1 or S == "herb" and 8 or 23, max = S == "herb" and 15 or 50, kind = "count" }, status = "active" }
+-- Fishing 75-150 with its lure row (\`use <lure> optional lure\`): on the way (no row), at the water with no lure on the
+-- pole (the row), the lure on (no row).
+-- At Orgrimmar's zeppelin tower (fishZeppelin: the outdoor waters, the city's canals last and out of the three) and at
+-- the Ratchet shore (fishShore: "you're here" only there).
+local city = S == "fishZeppelin" or S == "fishShore"
+local fish = S == "fishTravel" or S == "fishAt" or S == "fishLured" or city
+local line = ({ herb = "Herbalism", skin = "Skinning" })[S] or (smith and "Blacksmithing") or (fish and "Fishing") or "Mining"
+local title = ({ herb = "Peacebloom and Silverleaf (1-15)", skin = "Beasts of level 1-6 (1-50)", get = "Get Copper Ore", smith = "Get Rough Stone", smithBuy = "Get Rough Stone" })[S] or (fish and "Fish lakes and coasts until 150") or "Copper (1-50)"
+local skillGoal = { t = "skill", index = 1, verb = "Raise", subject = line, subjectKind = "skill", text = "Raise " .. line .. " to " .. (S == "herb" and 15 or fish and 150 or 50),
+	progress = { cur = S == "safe" and 1 or S == "herb" and 8 or fish and 112 or 23, max = S == "herb" and 15 or fish and 150 or 50, kind = "count" }, status = "active" }
 local G = { id = "preview/gathering", pack = "guides", title = line .. " 1-300", category = "Professions", minLevel = 1, maxLevel = 60, zone = 1412, zoneName = "Mulgore",
 	author = "Polestar", version = 1, steps = {
 	{ title = "Learn " .. line, goals = { { t = "train", verb = "Train", subject = "Apprentice " .. line, subjectKind = "skill", status = "done" } } },
-	{ title = title, goals = { skillGoal } },
+	{ title = title, goals = { skillGoal, fish and { t = "use", index = 2, verb = "Use", subject = "Nightcrawlers", subjectKind = "item", text = "Use Nightcrawlers", item = 6530,
+		optional = true, tickable = true, status = S == "fishAt" and "active" or "na" } or nil } },
 } }
 uistub.guides[G.id] = G; table.insert(uistub.order, G.id)
 uistub.openTabs({ { uistub.elwynn, 3 }, { G.id, 2 }, { uistub.stormwindRep, 2 } }, 2)
@@ -1438,6 +1445,16 @@ elseif S == "skin" then
 		A(2, "Red Cloud Mesa", 18, 3, 2, { levels = { min = 2, max = 6 } }), A(3, "The Golden Plains", 15, 6, 5, { levels = { min = 4, max = 8 } }) } }
 elseif S == "safe" then
 	areas = { verb = "mine", list = {}, safeFrom = 6, what = "Copper Ore" }
+elseif city then
+	local at = S == "fishShore"
+	areas = { verb = "fish", list = { at and A(3, "Near Ratchet, The Barrens", 4, 10, 0, { here = true, best = true, current = true, zone = "The Barrens", map = 1413 })
+		or A(1, "Falfarren River", 1, 25, 4, { best = true, current = true, zone = "Ashenvale", map = 1440 }),
+		at and A(4, "The Merchant Coast", 3, 10, 2, { zone = "The Barrens", map = 1413 }) or A(2, "Night Run", 1, 26, 5, { zone = "Ashenvale", map = 1440 }),
+		at and A(5, "The Stagnant Oasis", 10, 15, 4, { zone = "The Barrens", map = 1413 }) or A(3, "Near Ratchet, The Barrens", 4, 10, 5, { zone = "The Barrens", map = 1413 }) } }
+elseif fish then
+	local at = S ~= "fishTravel"
+	areas = { verb = "fish", list = { A(1, "Falfarren River", 1, 25, at and 0 or 6, { here = at, best = true, current = true, zone = "Ashenvale", map = 1440 }),
+		A(2, "Night Run", 1, 26, at and 1 or 7, { zone = "Ashenvale", map = 1440 }), A(3, "Mystral Lake", 1, 18, at and 3 or 4, { zone = "Ashenvale", map = 1440 }) } }
 else
 	areas = { verb = "mine", list = { A(3, "Red Cloud Mesa", 12, 1, 0, { here = S ~= "out", best = true, current = true }),
 		A(1, "Near Bael'dun Digsite, Mulgore", 9, 8, 4), A(2, "The Venture Co. Mine", 14, 9, 7) } }
@@ -1445,7 +1462,8 @@ else
 end
 areas.step, areas.goalIndex = 2, 1
 local models = {
-	meter = { kind = "skill", name = line, nameKind = "skill", value = S == "safe" and 1 or 23, max = 75, frac = (S == "safe" and 1 or 23) / 75, learned = true },
+	meter = fish and { kind = "skill", name = line, nameKind = "skill", value = 112, max = 150, frac = 112 / 150, learned = true }
+		or { kind = "skill", name = line, nameKind = "skill", value = S == "safe" and 1 or 23, max = 75, frac = (S == "safe" and 1 or 23) / 75, learned = true },
 }
 if S == "get" then
 	G.steps[2].goals = { { t = "collect", index = 1, status = "active" } }
@@ -1959,6 +1977,16 @@ Polestar.Dungeons.AttuneGuide = function() return nil, "nothing" end`, { step: '
 			{ roots: GUIDE, script: `Polestar.Set("ui.compact", true); ${kindAreas('mine')}` },
 			...['get', 'smith', 'smithBuy', 'safe', 'out', 'herb', 'skin'].map((s) => ({ roots: GUIDE, script: kindAreas(s) })),
 		],
+	},
+	{
+		file: 'guide-kind-areas-lure.svg',
+		title: 'Fishing 75-150 and its lure: on the way to the water (no lure row), at the water with no lure on the pole (Use Nightcrawlers), the lure on (no row)',
+		panels: ['fishTravel', 'fishAt', 'fishLured'].map((s) => ({ roots: GUIDE, script: kindAreas(s) })),
+	},
+	{
+		file: 'guide-kind-areas-city.svg',
+		title: 'Fishing 75-150 from Orgrimmar\'s zeppelin tower (Fishing 135): outdoor waters first, the city\'s canals last (out of the three), no "you\'re here" off the water; at the Ratchet shore "you\'re here"',
+		panels: ['fishZeppelin', 'fishShore'].map((s) => ({ roots: GUIDE, script: kindAreas(s) })),
 	},
 	{
 		file: 'guide-kind-areas-atlas.svg',

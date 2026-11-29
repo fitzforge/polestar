@@ -4464,11 +4464,13 @@ areas' `nodes`, Skinning's `beasts`, else a collect's item; Fishing every pool; 
 every known spawn of those kinds shows: on zone maps (the world map and `MapCanvas.Add` maps; a stitched world map
 through its own canvas projection, as Maps/RouteLines.lua reads it) the kind's item icon, zoomed past its frame and cut round on a soft shadow (no rim), 16-20 px on screen, a
 tooltip with its name; never on a continent or the world, nor on a view zoomed out past 22 yd a unit on screen; on
-the minimap an 18 px hollow ring in the kind's colour with a dark outline (the game's tracking dot shows through its 9 px hole; beasts a small dot),
+the minimap an 18 px hollow ring, neutral light grey at 75% over a faint dark outline, the same for every kind (the game's yellow tracking dot shows through its 9 px hole; beasts a small neutral dot),
 under Pins' frames, at most 80, the nearest. Each kind's points and 200 yd grid are decoded once and kept; a step
 change swaps which kinds show. The minimap redraws on `Pins.WatchMinimapView` only; the zone map on MapCanvas'
-view events. `nav.gatherNodes` (default on; Settings > Map pins and the window's line under the areas) hides them
-for every tab; `nav.worldPins` / `nav.minimapPins` and the step-pins pause apply as to Nav's other layers. The
+view events. The window's line under the areas switches that guide's own spawns (`Nodes.GuideSet`, CharState
+`gatherSpawns`: only the guides turned off; the markers are the union of the open tabs whose switch is on);
+`nav.gatherNodes` (default on; Settings > Map pins) is the master over them all, the line's switch greyed while it is
+off; `nav.worldPins` / `nav.minimapPins` and the step-pins pause apply as to Nav's other layers. The
 window's line (`Nodes.StepLine`) is one measured line with no glyph and the switch in the count column: the kinds by
 name ("Copper spawns on your map and minimap"), else their category ("Ore spawns …"), else "Ore spawns on your map".
 
