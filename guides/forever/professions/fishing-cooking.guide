@@ -537,8 +537,7 @@ step Cook 52 Bristle Whisker Catfish until Cooking 150
 section Cooking 150-225
 
 step Read Expert Cookbook
-  tip Shandrina and Wulan sell it; it needs level 20.
-  level 20
+  tip Shandrina and Wulan sell it.
   train Cooking Expert "Buy and read Expert Cookbook (Expert Cooking)"
 
 step Put a Shiny Bauble on the pole

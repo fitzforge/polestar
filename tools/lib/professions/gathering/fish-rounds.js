@@ -279,8 +279,7 @@ function rankSteps(ctx, skill, rank, single = false) {
 	const same = book.vendors.Alliance[0] === book.vendors.Horde[0];
 	if (single) {
 		const who = same ? `${sellers[0].name} sells it` : `${named(sellers.map((s) => s.name))} sell it`;
-		// The book's own level, as the standalone guides have it: Forever's client asks level 20 of Expert Fishing -
-		// The Bass and You and none of the Expert Cookbook (ItemSparse RequiredLevel; the data's Cooking 20 is Classic's).
+		// Forever's Expert Cookbook asks no level (ItemSparse RequiredLevel 0); Expert Fishing asks 20.
 		const lv = skill === 'Fishing' ? info.minLevel : 1;
 		return [[`Read ${name}`, [lv > 1 ? `tip ${who}; it needs level ${lv}.` : `tip ${who}.`, ...(lv > 1 ? [`level ${lv}`] : []), `train ${skill} Expert "Buy and read ${name} (Expert ${skill})"`]]];
 	}
