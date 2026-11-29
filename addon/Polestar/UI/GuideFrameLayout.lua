@@ -813,6 +813,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		GF.PaintProgress(false)
 		if GF.live and UI.NameTargets then UI.NameTargets.Refresh() end
 		GF.PaintShades()
+		-- The heads-up card onto the skin's edge, should it have changed (ClassToast.Refit).
+		if GF.live and UI.ClassToast and UI.ClassToast.Refit then UI.ClassToast.Refit() end
 	end
 
 	-- Where the window's parts sit, for a host that shows only some of it (the
