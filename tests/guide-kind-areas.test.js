@@ -146,13 +146,13 @@ test('none safe yet: the action row says which zone opens first and at which lev
 	const out = run('w.setLevel(2); AREAS = { verb = "mine", list = {}, safeFrom = 6, safeZone = "Durotar" }', `at(1)
 emit(rows("areas"))`);
 	assert.equal(out.length, 1);
-	assert.deepEqual([out[0].text, out[0].sub, out[0].button], ['Mine Copper Veins', 'No safe veins yet  ·  Durotar opens at level 6', false]);
+	assert.deepEqual([out[0].text, out[0].sub, out[0].button], ['Mine Copper Veins', 'No safe veins yet  ·  Durotar from level 6', false]);
 	const sub = (verb, zone) => run(`w.setLevel(2); AREAS = { verb = "${verb}", list = {}, safeFrom = 8${zone ? `, safeZone = "${zone}"` : ''} }`, `at(1)
 emit(rows("areas"))`)[0].sub;
-	assert.equal(sub('fish', 'Zephras Isle'), 'No safe water yet  ·  Zephras Isle opens at level 8');
-	assert.equal(sub('herb', 'Mulgore'), 'No safe herbs yet  ·  Mulgore opens at level 8');
-	assert.equal(sub('skin', 'Durotar'), 'No safe beasts yet  ·  Durotar opens at level 8');
-	assert.equal(sub('mine'), 'No safe veins yet  ·  opens at level 8', 'no zone: the level alone');
+	assert.equal(sub('fish', 'Zephras Isle'), 'No safe water yet  ·  Zephras Isle from level 8');
+	assert.equal(sub('herb', 'Mulgore'), 'No safe herbs yet  ·  Mulgore from level 8');
+	assert.equal(sub('skin', 'Durotar'), 'No safe beasts yet  ·  Durotar from level 8');
+	assert.equal(sub('mine'), 'No safe veins yet  ·  from level 8', 'no zone: the level alone');
 });
 
 test('mined out: "Try <Area> next" first, saying the pick is mined out; its Guide me picks the next; open ground reads "Try near X, Zone, next"', () => {

@@ -378,8 +378,8 @@
 --   No safe herbs yet
 --   No safe beasts yet
 --   No safe veins yet
---   %s opens at level %d
---   opens at level %d
+--   %s from level %d
+--   from level %d
 -- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
 -- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
 -- and take its key off this list.
@@ -5759,8 +5759,8 @@ L["No safe water yet"] = "Noch kein sicheres Gewässer"
 L["No safe herbs yet"] = "Noch keine sicheren Kräuter"
 L["No safe beasts yet"] = "Noch keine sicheren Wildtiere"
 L["No safe veins yet"] = "Noch keine sicheren Vorkommen"
-L["%s opens at level %d"] = "%s ab Stufe %d"
-L["opens at level %d"] = "ab Stufe %d"
+L["%s from level %d"] = "%s ab Stufe %d"
+L["from level %d"] = "ab Stufe %d"
 -- L["Click to pick it"] = ""
 
 -- Core/KindCraft.lua

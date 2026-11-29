@@ -558,7 +558,7 @@ end
 -- A gathering area goal's choices for the window (Engine.AreaChoices, docs/GUIDE_FORMAT.md "Gathering areas"): the
 -- ranked list cut to AREA_ROWS, best first (the arrow's area kept among them when it ranks lower); the level the
 -- first area opens at while none is safe yet (`safeFrom`, list empty) and its zone (`safeZone`), for "No safe veins
--- yet · Durotar opens at level 8"; the area left mined out (`out`: { name, fromC, next, nextC (their candidates, for
+-- yet · Durotar from level 8"; the area left mined out (`out`: { name, fromC, next, nextC (their candidates, for
 -- the open ground's sentences), i }); and `what`: the item its nodes give most (the step's item, else the first
 -- area's). nil for a goal that is no area goal.
 KC.AREA_ROWS = 3
