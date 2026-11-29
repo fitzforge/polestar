@@ -99,7 +99,7 @@ otherwise, the place modifiers `@x,y`, `map`, `r`, `era` / `live`.
 | `note <text>` | A line of information; never holds the step. With `only`, quote the text | no `"text"`, no `group`, no `either` |
 | `skill <Profession> <N>` | Reach skill N (`"First Aid"` quoted). With `nearest`, the step's `goto` points (two or more) are the places to do it and the arrow takes the nearest | `nearest` |
 | `learn <spell> ["Name"]` | Learn a recipe or spell | `npc`, `item`, `nearest` |
-| `spec <spell> ["Name"]` | Pick a profession specialisation (a row the player clicks, kept per character; done once known or picked) | `npc`, `either` |
+| `spec <spell> ["Name"]` | Pick a profession specialisation (a row the player clicks, kept per character; done once known or picked) | `npc`, `either`, no `group` |
 | `cast <spellId> ["Name"]` | Cast that spell while the goal is open (Polestar 0.3.0); name it unless it is a recipe in the data | coordinates |
 | `buff <spellId> ["Name"]` | Have that aura (a buff or a debuff) on the character; kept once the step had it. With `off`: done while it is gone. Name it unless the client's spell tables know it (Polestar 0.4.1) | `off` |
 | `equip <item> ["Name"]` | Wear an item; kept once the step had it. With `off`: done while it is not worn (Polestar 0.4.1) | `off`, no `group` |
