@@ -373,6 +373,21 @@ function pickAll(ctx, opts) {
 	return [...byKey.values()];
 }
 
+// A step's home waters past the first band: each race's own starting area's waters (RACE_GROUPS `start`: Tirisfal's
+// for the Undead, Elwynn's for Humans) at any level, for that race only (another race's starting area never: the
+// engine's rule for areas). A catch raises the skill at the same rate in any water that loses no fish, so the lake by
+// a capital is as good as the coast farther off. -> pickAll's entries with `races`; none for the first band.
+function homeWaters(ctx, { minFull = 0, maxLevel = 60 }) {
+	const out = [];
+	if (minFull <= 0) return out;
+	for (const faction of FACTIONS) {
+		for (const g of RACE_GROUPS[faction]) {
+			for (const w of pickWaters(ctx, { faction, maps: g.start, maxFull: minFull - 1, maxLevel })) out.push({ w, factions: [faction], races: g.races });
+		}
+	}
+	return out;
+}
+
 // A new character keeps to its starting area: a race group whose own starting area's waters ask a higher level than
 // another starting area's (Zephras Isle's from 8, Mulgore's from 1) takes the other's from that level only, so a level
 // 5 Skyborne's window says Zephras' opens at 8 instead of sending it off the island. `entries`: pickAll's; a water
@@ -456,4 +471,4 @@ function waterLine(ctx, rec) {
 	return line;
 }
 
-module.exports = { waters, pickWaters, pickAll, startGuard, waterRecord, waterLine, bites, poolsFor, fullOf, perCatch, sideOf, POOL_FISH, FULL_BY_AREA, FULL_ASSUMED, CATCHES_A_LAP, LAP_SECONDS, BITES };
+module.exports = { waters, pickWaters, pickAll, startGuard, homeWaters, waterRecord, waterLine, bites, poolsFor, fullOf, perCatch, sideOf, POOL_FISH, FULL_BY_AREA, FULL_ASSUMED, CATCHES_A_LAP, LAP_SECONDS, BITES };

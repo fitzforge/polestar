@@ -167,6 +167,33 @@ step Fish lakes and coasts until 150 · Fishing: Professions tab (K by default)
   area Thunder Bluff "Thunder Bluff" near lvl 1 count 3 lap 300 gain 8.1 items 6289,6308 only Horde skill 25 at 41.8,65.1 43.4,54.7 36.0,61.4
   area Thunder Bluff "The Pools of Vision" lvl 1 count 1 lap 300 gain 8.1 items 6289,6308 only Horde skill 25 at 31.8,34.7 32.0,20.6 27.8,12.7 25.5,11.1 21.1,11.2 20.0,14.1 20.7,20.8 29.6,33.0
   area Undercity "Undercity" near lvl 1 count 3 lap 300 gain 8.1 items 6289 only Horde skill 25 at 63.2,50.8 83.8,30.0 61.8,41.7
+  area Elwynn Forest "Crystal Lake" lvl 1 count 9 lap 300 gain 8.1 items 6291,6289 only Human,Alliance skill 1 at 47.1,66.8 49.8,65.4 49.6,63.0 48.9,61.8 39.0,64.4 38.8,65.8
+  area Elwynn Forest "Stone Cairn Lake" lvl 9 count 1 lap 300 gain 8.1 items 6291,6289 only Human,Alliance skill 1 at 73.0,61.8 77.5,61.0 84.9,56.2 82.1,51.2 69.9,48.5 66.4,57.6 72.1,61.4
+  area Elwynn Forest "Mirror Lake" lvl 5 count 1 lap 300 gain 8.1 items 6291,6289 only Human,Alliance skill 1 at 34.3,64.5 34.7,59.9 34.2,58.9 31.2,59.0 30.7,60.6 30.7,61.5
+  area Elwynn Forest "Elwynn Forest" near lvl 1 count 1 lap 300 gain 8.1 items 6291,6289 only Human,Alliance skill 1 nodes "School of Fish" at 53.9,14.6 53.3,14.9 53.0,15.9 53.3,16.8 53.9,17.2 54.5,16.8 54.8,15.9 54.5,14.9
+  area Dun Morogh "Iceflow Lake" lvl 1 count 2 lap 300 gain 8.1 items 6291,6289 only Dwarf,Gnome,Alliance skill 1 at 35.5,39.1 34.9,39.4 34.6,40.3 34.9,41.2 35.5,41.5 36.0,41.2 36.3,40.3 36.0,39.4
+  area Dun Morogh "Helm's Bed Lake" lvl 9 count 1 lap 300 gain 8.1 items 6291,6289 only Dwarf,Gnome,Alliance skill 1 at 74.8,56.3 79.1,51.9 73.7,49.7 72.8,54.0 72.9,54.2 73.7,55.7
+  area Teldrassil "Rut'theran Village" near lvl 1 count 2 lap 300 gain 8.1 items 6303 only NightElf,Alliance skill 1 at 55.3,92.5 53.8,93.4 53.2,95.5 53.8,97.7 55.3,98.6 56.7,97.7 57.3,95.5 56.7,93.4
+  area Teldrassil "The Veiled Sea" lvl 1 count 1 lap 300 gain 8.1 items 6303 only NightElf,Alliance skill 1 at 65.1,99.7 58.8,95.4 51.5,97.7
+  area Teldrassil "Pools of Arlithrien" lvl 7 count 1 lap 300 gain 8.1 items 6303 only NightElf,Alliance skill 1 at 42.8,67.8 42.8,67.7 40.2,58.6 38.7,65.4
+  area Teldrassil "Wellspring River" lvl 10 count 1 lap 300 gain 8.1 items 6303 only NightElf,Alliance skill 1 at 41.8,38.6 42.8,36.5 44.5,28.4 42.8,27.6
+  area Teldrassil "Wellspring Lake" lvl 8 count 1 lap 300 gain 8.1 items 6303 only NightElf,Alliance skill 1 at 42.8,44.5 40.7,39.6 40.8,40.3
+  area Zephras Isle "Shen'dar Village" near lvl 8 count 2 lap 300 gain 8.1 items 6291,6289 only Skyborne,Alliance live skill 1 at 46.4,47.1 45.7,47.6 45.4,48.7 45.7,49.7 46.4,50.2 47.1,49.7 47.4,48.7 47.1,47.6
+  area Zephras Isle "Windsong Lake" lvl 8 count 2 lap 300 gain 8.1 items 6291,6289 only Skyborne,Alliance live skill 1 at 44.9,53.6 55.3,48.6 50.8,43.4 45.4,48.9
+  area Durotar "Darkspear Strand" lvl 5 count 1 lap 300 gain 8.1 items 6303 only Orc,Troll,Horde skill 1 at 53.1,83.9 53.5,83.8 54.7,81.7 58.6,73.9
+  area Durotar "The Great Sea" lvl 1 count 1 lap 300 gain 8.1 items 6303 only Orc,Troll,Horde skill 1 at 69.5,13.5 69.6,13.5 68.9,12.9 67.0,12.6 66.4,12.7 66.7,13.0 66.9,13.1
+  area Durotar "Scuttle Coast" lvl 6 count 1 lap 300 gain 8.1 items 6303 only Orc,Troll,Horde skill 1 at 62.9,40.1 60.3,41.7 59.2,45.6 60.3,49.6 62.9,51.2 65.5,49.6 66.6,45.6 65.5,41.7
+  area Mulgore "Stonebull Lake" lvl 1 count 2 lap 300 gain 8.1 items 6291,6289 only Tauren,Horde skill 1 at 47.0,65.6 55.8,55.0 50.4,49.3 44.9,52.9 41.9,60.4
+  area Mulgore "Winterhoof Water Well" lvl 1 count 1 lap 300 gain 8.1 items 6291,6289 only Tauren,Horde skill 1 at 55.9,64.9 55.1,63.3 52.5,64.4
+  area Mulgore "Wildmane Water Well" lvl 8 count 1 lap 300 gain 8.1 items 6291,6289 only Tauren,Horde skill 1 at 43.8,17.1 41.9,11.8 40.5,14.4
+  area Mulgore "Thunderhorn Water Well" lvl 7 count 1 lap 300 gain 8.1 items 6291,6289 only Tauren,Horde skill 1 at 45.6,48.7 43.7,42.6 44.1,48.8
+  area Tirisfal Glades "Balnir Farmstead" near lvl 6 count 5 lap 300 gain 8.1 items 6291,6289 only Undead,Horde skill 1 at 69.3,54.0 66.1,47.8 65.5,47.8 66.3,50.9 67.5,52.2
+  area Tirisfal Glades "Brightwater Lake" lvl 1 count 3 lap 300 gain 8.1 items 6291,6289 only Undead,Horde skill 1 at 67.2,51.4 66.4,47.6 65.5,47.8
+  area Tirisfal Glades "Whispering Shore" lvl 1 count 1 lap 300 gain 8.1 items 6291,6289 only Undead,Horde skill 1 at 34.1,40.2 29.7,29.8 29.0,28.4 29.4,29.3 29.8,30.6 30.7,35.0 32.3,36.9 33.3,38.9
+  area Tirisfal Glades "Stillwater Pond" lvl 6 count 1 lap 300 gain 8.1 items 6291,6289 only Undead,Horde skill 1 at 50.7,56.5 52.0,54.6 52.8,51.6 52.9,45.2 51.9,44.4 49.6,43.6 46.2,47.4 44.4,51.2 46.4,54.7
+  area Tirisfal Glades "The North Coast" lvl 8 count 1 lap 300 gain 8.1 items 6291,6289 only Undead,Horde skill 1 at 61.7,32.3 61.9,24.8 59.3,30.5
+  area Zephras Isle "Shen'dar Village" near lvl 8 count 2 lap 300 gain 8.1 items 6291,6289 only Skyborne,Horde live skill 1 at 46.4,47.1 45.7,47.6 45.4,48.7 45.7,49.7 46.4,50.2 47.1,49.7 47.4,48.7 47.1,47.6
+  area Zephras Isle "Windsong Lake" lvl 8 count 2 lap 300 gain 8.1 items 6291,6289 only Skyborne,Horde live skill 1 at 44.9,53.6 55.3,48.6 50.8,43.4 45.4,48.9
   use 6530 optional lure
   skill Fishing 150
 
@@ -252,6 +279,33 @@ step Fish lakes and coasts until 225 · Fishing: Professions tab (K by default)
   area Desolace "The Veiled Sea" lvl 33 count 1 lap 300 gain 3.6 items 8365,6308 only Horde skill 150 at 19.7,73.3 13.5,77.2 10.9,86.6 13.5,96.0 19.7,99.9 26.0,96.0 28.6,86.6 26.0,77.2
   area Dustwallow Marsh "Brackenwall Village" near lvl 35 count 1 lap 300 gain 3.6 items 8365,6308 only Horde skill 150 at 37.7,29.7 37.2,29.9 37.1,30.5 37.2,31.2 37.7,31.4 38.1,31.2 38.2,30.5 38.1,29.9
   area Dustwallow Marsh "Dreadmurk Shore" lvl 37 count 5 lap 300 gain 3.6 items 6362,6358 only Horde skill 150 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 62.3,35.1 64.9,32.3 59.9,3.9 58.9,4.2 54.1,13.7 54.5,15.7
+  area Elwynn Forest "Crystal Lake" lvl 1 count 9 lap 300 gain 3.6 items 6291,6289 only Human,Alliance skill 1 at 47.1,66.8 49.8,65.4 49.6,63.0 48.9,61.8 39.0,64.4 38.8,65.8
+  area Elwynn Forest "Stone Cairn Lake" lvl 9 count 1 lap 300 gain 3.6 items 6291,6289 only Human,Alliance skill 1 at 73.0,61.8 77.5,61.0 84.9,56.2 82.1,51.2 69.9,48.5 66.4,57.6 72.1,61.4
+  area Elwynn Forest "Mirror Lake" lvl 5 count 1 lap 300 gain 3.6 items 6291,6289 only Human,Alliance skill 1 at 34.3,64.5 34.7,59.9 34.2,58.9 31.2,59.0 30.7,60.6 30.7,61.5
+  area Elwynn Forest "Elwynn Forest" near lvl 1 count 1 lap 300 gain 3.6 items 6291,6289 only Human,Alliance skill 1 nodes "School of Fish" at 53.9,14.6 53.3,14.9 53.0,15.9 53.3,16.8 53.9,17.2 54.5,16.8 54.8,15.9 54.5,14.9
+  area Dun Morogh "Iceflow Lake" lvl 1 count 2 lap 300 gain 3.6 items 6291,6289 only Dwarf,Gnome,Alliance skill 1 at 35.5,39.1 34.9,39.4 34.6,40.3 34.9,41.2 35.5,41.5 36.0,41.2 36.3,40.3 36.0,39.4
+  area Dun Morogh "Helm's Bed Lake" lvl 9 count 1 lap 300 gain 3.6 items 6291,6289 only Dwarf,Gnome,Alliance skill 1 at 74.8,56.3 79.1,51.9 73.7,49.7 72.8,54.0 72.9,54.2 73.7,55.7
+  area Teldrassil "Rut'theran Village" near lvl 1 count 2 lap 300 gain 3.6 items 6303 only NightElf,Alliance skill 1 at 55.3,92.5 53.8,93.4 53.2,95.5 53.8,97.7 55.3,98.6 56.7,97.7 57.3,95.5 56.7,93.4
+  area Teldrassil "The Veiled Sea" lvl 1 count 1 lap 300 gain 3.6 items 6303 only NightElf,Alliance skill 1 at 65.1,99.7 58.8,95.4 51.5,97.7
+  area Teldrassil "Pools of Arlithrien" lvl 7 count 1 lap 300 gain 3.6 items 6303 only NightElf,Alliance skill 1 at 42.8,67.8 42.8,67.7 40.2,58.6 38.7,65.4
+  area Teldrassil "Wellspring River" lvl 10 count 1 lap 300 gain 3.6 items 6303 only NightElf,Alliance skill 1 at 41.8,38.6 42.8,36.5 44.5,28.4 42.8,27.6
+  area Teldrassil "Wellspring Lake" lvl 8 count 1 lap 300 gain 3.6 items 6303 only NightElf,Alliance skill 1 at 42.8,44.5 40.7,39.6 40.8,40.3
+  area Zephras Isle "Shen'dar Village" near lvl 8 count 2 lap 300 gain 3.6 items 6291,6289 only Skyborne,Alliance live skill 1 at 46.4,47.1 45.7,47.6 45.4,48.7 45.7,49.7 46.4,50.2 47.1,49.7 47.4,48.7 47.1,47.6
+  area Zephras Isle "Windsong Lake" lvl 8 count 2 lap 300 gain 3.6 items 6291,6289 only Skyborne,Alliance live skill 1 at 44.9,53.6 55.3,48.6 50.8,43.4 45.4,48.9
+  area Durotar "Darkspear Strand" lvl 5 count 1 lap 300 gain 3.6 items 6303 only Orc,Troll,Horde skill 1 at 53.1,83.9 53.5,83.8 54.7,81.7 58.6,73.9
+  area Durotar "The Great Sea" lvl 1 count 1 lap 300 gain 3.6 items 6303 only Orc,Troll,Horde skill 1 at 69.5,13.5 69.6,13.5 68.9,12.9 67.0,12.6 66.4,12.7 66.7,13.0 66.9,13.1
+  area Durotar "Scuttle Coast" lvl 6 count 1 lap 300 gain 3.6 items 6303 only Orc,Troll,Horde skill 1 at 62.9,40.1 60.3,41.7 59.2,45.6 60.3,49.6 62.9,51.2 65.5,49.6 66.6,45.6 65.5,41.7
+  area Mulgore "Stonebull Lake" lvl 1 count 2 lap 300 gain 3.6 items 6291,6289 only Tauren,Horde skill 1 at 47.0,65.6 55.8,55.0 50.4,49.3 44.9,52.9 41.9,60.4
+  area Mulgore "Winterhoof Water Well" lvl 1 count 1 lap 300 gain 3.6 items 6291,6289 only Tauren,Horde skill 1 at 55.9,64.9 55.1,63.3 52.5,64.4
+  area Mulgore "Wildmane Water Well" lvl 8 count 1 lap 300 gain 3.6 items 6291,6289 only Tauren,Horde skill 1 at 43.8,17.1 41.9,11.8 40.5,14.4
+  area Mulgore "Thunderhorn Water Well" lvl 7 count 1 lap 300 gain 3.6 items 6291,6289 only Tauren,Horde skill 1 at 45.6,48.7 43.7,42.6 44.1,48.8
+  area Tirisfal Glades "Balnir Farmstead" near lvl 6 count 5 lap 300 gain 3.6 items 6291,6289 only Undead,Horde skill 1 at 69.3,54.0 66.1,47.8 65.5,47.8 66.3,50.9 67.5,52.2
+  area Tirisfal Glades "Brightwater Lake" lvl 1 count 3 lap 300 gain 3.6 items 6291,6289 only Undead,Horde skill 1 at 67.2,51.4 66.4,47.6 65.5,47.8
+  area Tirisfal Glades "Whispering Shore" lvl 1 count 1 lap 300 gain 3.6 items 6291,6289 only Undead,Horde skill 1 at 34.1,40.2 29.7,29.8 29.0,28.4 29.4,29.3 29.8,30.6 30.7,35.0 32.3,36.9 33.3,38.9
+  area Tirisfal Glades "Stillwater Pond" lvl 6 count 1 lap 300 gain 3.6 items 6291,6289 only Undead,Horde skill 1 at 50.7,56.5 52.0,54.6 52.8,51.6 52.9,45.2 51.9,44.4 49.6,43.6 46.2,47.4 44.4,51.2 46.4,54.7
+  area Tirisfal Glades "The North Coast" lvl 8 count 1 lap 300 gain 3.6 items 6291,6289 only Undead,Horde skill 1 at 61.7,32.3 61.9,24.8 59.3,30.5
+  area Zephras Isle "Shen'dar Village" near lvl 8 count 2 lap 300 gain 3.6 items 6291,6289 only Skyborne,Horde live skill 1 at 46.4,47.1 45.7,47.6 45.4,48.7 45.7,49.7 46.4,50.2 47.1,49.7 47.4,48.7 47.1,47.6
+  area Zephras Isle "Windsong Lake" lvl 8 count 2 lap 300 gain 3.6 items 6291,6289 only Skyborne,Horde live skill 1 at 44.9,53.6 55.3,48.6 50.8,43.4 45.4,48.9
   use 6532 optional lure
   skill Fishing 225
 
@@ -359,5 +413,32 @@ step Fish lakes and coasts until 300 · Fishing: Professions tab (K by default)
   area Feralas "Wildwind Lake" lvl 40 count 1 lap 300 gain 2.4 only Horde skill 225 at 73.6,49.6 75.3,47.6 76.3,44.2
   area Dustwallow Marsh "Brackenwall Village" near lvl 35 count 1 lap 300 gain 2.4 items 8365,6308 only Horde skill 150 at 37.7,29.7 37.2,29.9 37.1,30.5 37.2,31.2 37.7,31.4 38.1,31.2 38.2,30.5 38.1,29.9
   area Dustwallow Marsh "Dreadmurk Shore" lvl 37 count 5 lap 300 gain 2.4 items 6362,6358 only Horde skill 150 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 62.3,35.1 64.9,32.3 59.9,3.9 58.9,4.2 54.1,13.7 54.5,15.7
+  area Elwynn Forest "Crystal Lake" lvl 1 count 9 lap 300 gain 2.4 items 6291,6289 only Human,Alliance skill 1 at 47.1,66.8 49.8,65.4 49.6,63.0 48.9,61.8 39.0,64.4 38.8,65.8
+  area Elwynn Forest "Stone Cairn Lake" lvl 9 count 1 lap 300 gain 2.4 items 6291,6289 only Human,Alliance skill 1 at 73.0,61.8 77.5,61.0 84.9,56.2 82.1,51.2 69.9,48.5 66.4,57.6 72.1,61.4
+  area Elwynn Forest "Mirror Lake" lvl 5 count 1 lap 300 gain 2.4 items 6291,6289 only Human,Alliance skill 1 at 34.3,64.5 34.7,59.9 34.2,58.9 31.2,59.0 30.7,60.6 30.7,61.5
+  area Elwynn Forest "Elwynn Forest" near lvl 1 count 1 lap 300 gain 2.4 items 6291,6289 only Human,Alliance skill 1 nodes "School of Fish" at 53.9,14.6 53.3,14.9 53.0,15.9 53.3,16.8 53.9,17.2 54.5,16.8 54.8,15.9 54.5,14.9
+  area Dun Morogh "Iceflow Lake" lvl 1 count 2 lap 300 gain 2.4 items 6291,6289 only Dwarf,Gnome,Alliance skill 1 at 35.5,39.1 34.9,39.4 34.6,40.3 34.9,41.2 35.5,41.5 36.0,41.2 36.3,40.3 36.0,39.4
+  area Dun Morogh "Helm's Bed Lake" lvl 9 count 1 lap 300 gain 2.4 items 6291,6289 only Dwarf,Gnome,Alliance skill 1 at 74.8,56.3 79.1,51.9 73.7,49.7 72.8,54.0 72.9,54.2 73.7,55.7
+  area Teldrassil "Rut'theran Village" near lvl 1 count 2 lap 300 gain 2.4 items 6303 only NightElf,Alliance skill 1 at 55.3,92.5 53.8,93.4 53.2,95.5 53.8,97.7 55.3,98.6 56.7,97.7 57.3,95.5 56.7,93.4
+  area Teldrassil "The Veiled Sea" lvl 1 count 1 lap 300 gain 2.4 items 6303 only NightElf,Alliance skill 1 at 65.1,99.7 58.8,95.4 51.5,97.7
+  area Teldrassil "Pools of Arlithrien" lvl 7 count 1 lap 300 gain 2.4 items 6303 only NightElf,Alliance skill 1 at 42.8,67.8 42.8,67.7 40.2,58.6 38.7,65.4
+  area Teldrassil "Wellspring River" lvl 10 count 1 lap 300 gain 2.4 items 6303 only NightElf,Alliance skill 1 at 41.8,38.6 42.8,36.5 44.5,28.4 42.8,27.6
+  area Teldrassil "Wellspring Lake" lvl 8 count 1 lap 300 gain 2.4 items 6303 only NightElf,Alliance skill 1 at 42.8,44.5 40.7,39.6 40.8,40.3
+  area Zephras Isle "Shen'dar Village" near lvl 8 count 2 lap 300 gain 2.4 items 6291,6289 only Skyborne,Alliance live skill 1 at 46.4,47.1 45.7,47.6 45.4,48.7 45.7,49.7 46.4,50.2 47.1,49.7 47.4,48.7 47.1,47.6
+  area Zephras Isle "Windsong Lake" lvl 8 count 2 lap 300 gain 2.4 items 6291,6289 only Skyborne,Alliance live skill 1 at 44.9,53.6 55.3,48.6 50.8,43.4 45.4,48.9
+  area Durotar "Darkspear Strand" lvl 5 count 1 lap 300 gain 2.4 items 6303 only Orc,Troll,Horde skill 1 at 53.1,83.9 53.5,83.8 54.7,81.7 58.6,73.9
+  area Durotar "The Great Sea" lvl 1 count 1 lap 300 gain 2.4 items 6303 only Orc,Troll,Horde skill 1 at 69.5,13.5 69.6,13.5 68.9,12.9 67.0,12.6 66.4,12.7 66.7,13.0 66.9,13.1
+  area Durotar "Scuttle Coast" lvl 6 count 1 lap 300 gain 2.4 items 6303 only Orc,Troll,Horde skill 1 at 62.9,40.1 60.3,41.7 59.2,45.6 60.3,49.6 62.9,51.2 65.5,49.6 66.6,45.6 65.5,41.7
+  area Mulgore "Stonebull Lake" lvl 1 count 2 lap 300 gain 2.4 items 6291,6289 only Tauren,Horde skill 1 at 47.0,65.6 55.8,55.0 50.4,49.3 44.9,52.9 41.9,60.4
+  area Mulgore "Winterhoof Water Well" lvl 1 count 1 lap 300 gain 2.4 items 6291,6289 only Tauren,Horde skill 1 at 55.9,64.9 55.1,63.3 52.5,64.4
+  area Mulgore "Wildmane Water Well" lvl 8 count 1 lap 300 gain 2.4 items 6291,6289 only Tauren,Horde skill 1 at 43.8,17.1 41.9,11.8 40.5,14.4
+  area Mulgore "Thunderhorn Water Well" lvl 7 count 1 lap 300 gain 2.4 items 6291,6289 only Tauren,Horde skill 1 at 45.6,48.7 43.7,42.6 44.1,48.8
+  area Tirisfal Glades "Balnir Farmstead" near lvl 6 count 5 lap 300 gain 2.4 items 6291,6289 only Undead,Horde skill 1 at 69.3,54.0 66.1,47.8 65.5,47.8 66.3,50.9 67.5,52.2
+  area Tirisfal Glades "Brightwater Lake" lvl 1 count 3 lap 300 gain 2.4 items 6291,6289 only Undead,Horde skill 1 at 67.2,51.4 66.4,47.6 65.5,47.8
+  area Tirisfal Glades "Whispering Shore" lvl 1 count 1 lap 300 gain 2.4 items 6291,6289 only Undead,Horde skill 1 at 34.1,40.2 29.7,29.8 29.0,28.4 29.4,29.3 29.8,30.6 30.7,35.0 32.3,36.9 33.3,38.9
+  area Tirisfal Glades "Stillwater Pond" lvl 6 count 1 lap 300 gain 2.4 items 6291,6289 only Undead,Horde skill 1 at 50.7,56.5 52.0,54.6 52.8,51.6 52.9,45.2 51.9,44.4 49.6,43.6 46.2,47.4 44.4,51.2 46.4,54.7
+  area Tirisfal Glades "The North Coast" lvl 8 count 1 lap 300 gain 2.4 items 6291,6289 only Undead,Horde skill 1 at 61.7,32.3 61.9,24.8 59.3,30.5
+  area Zephras Isle "Shen'dar Village" near lvl 8 count 2 lap 300 gain 2.4 items 6291,6289 only Skyborne,Horde live skill 1 at 46.4,47.1 45.7,47.6 45.4,48.7 45.7,49.7 46.4,50.2 47.1,49.7 47.4,48.7 47.1,47.6
+  area Zephras Isle "Windsong Lake" lvl 8 count 2 lap 300 gain 2.4 items 6291,6289 only Skyborne,Horde live skill 1 at 44.9,53.6 55.3,48.6 50.8,43.4 45.4,48.9
   use 6532 optional lure
   skill Fishing 300
