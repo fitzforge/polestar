@@ -65,7 +65,7 @@ test('a water names its fishing stands (`stands <x,y> …`, land at its shore): 
 	assert.match(errors, /`stands` in `area` needs one point or more/);
 });
 
-test('a loop line no longer takes `starter` or `respawn`: those are an area\'s', () => {
+test('a farming loop line is an error that names the area line to write instead', () => {
 	const errors = compile(guideText(['step S', '  loop Elwynn Forest lvl 2 lap 300 gain 2.5 starter at 40,40 45,45', '  skill Mining 50'])).errors.join('\n');
-	assert.match(errors, /unexpected "starter" in `loop`/);
+	assert.match(errors, /farming loops are gone: write the places as gathering areas \(`area <zone> "<name>" …`\)/);
 });
