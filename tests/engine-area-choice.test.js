@@ -115,7 +115,7 @@ test('a level 3 Tauren on Red Cloud Mesa gets Red Cloud Mesa first, and no Durot
 });
 
 test('another race\'s starting area is never offered, even standing in it and on a safe trip; its own races get it', () => {
-	// Main, try12.1: a level 3 Tauren at Red Cloud Mesa was offered the Valley of Trials.
+	// A level 3 Tauren at Red Cloud Mesa must never be offered the Valley of Trials.
 	const at = { level: 3, at: [1411, 45, 67] }; // inside the Valley of Trials, on Durotar
 	const tauren = engine([VALLEY, RED_CLOUD], { ...at, race: 'Tauren' });
 	const undead = engine([VALLEY], { ...at, race: 'Scourge' });
@@ -130,7 +130,7 @@ test('another race\'s starting area is never offered, even standing in it and on
 });
 
 test('a Skyborne gets the Tauren\'s Red Cloud Mesa only once in Mulgore: on Zephras Isle, its own areas or none', () => {
-	// Main, try12.1: a low Skyborne is never sent across the sea to its second home's starting areas.
+	// A low Skyborne is never sent across the sea to its second home's starting areas.
 	const ZEPHRAS = `w.addMap(2521, { name = "Zephras Isle", c = 1, left = 20000, right = 15000, top = 20000, bottom = 15000 })`;
 	const SHRINE = withMiddle(area(2521, 'Shrine of Akir', 1, box(40, 40, 60, 60), ', starter = true'));
 	const isle = engine([RED_CLOUD], { level: 5, at: [1412, 45, 84], race: 'Skyborne' }, 'emit(choices())', `${ZEPHRAS}\nw.moveTo(2521, 50, 50)`);
@@ -198,7 +198,7 @@ test('trip safety: an area only reached through zones well above the character i
 	assert.deepEqual(later.names, ['Valley of Trials'], 'at 9 the Barrens (from 10) are within reach');
 });
 
-// Fitz's try12: a Tauren in Camp Narache, which lies inside Red Cloud Mesa, was asked to walk 45 yards before the
+// A Tauren in Camp Narache, which lies inside Red Cloud Mesa, was asked to walk 45 yards before the
 // arrow rested. A smaller subzone inside an area's outline arrives; a sibling subzone outside it does not, nor one
 // that is another of the step's areas.
 test('a smaller subzone lying in the area arrives (Camp Narache, Northshire Abbey, Burning Blade Coven); a sibling subzone does not', () => {
@@ -265,7 +265,7 @@ emit(r)`);
 	assert.equal(out.inside.items, 2770, 'the line names what the area gives');
 });
 
-// Fitz's try12: at rest in Red Cloud Mesa the dial showed a keyhole: the Mining glyph over the arrival ring's core.
+// At rest in Red Cloud Mesa the dial once showed a keyhole: the Mining glyph over the arrival ring's core.
 test('at rest in an area the dial wears the gathering profession\'s tab glyph on the ring alone', () => {
 	const out = engine([RED_CLOUD], { level: 3, at: [1412, 45, 84] }, `
 local A = N.arrow
@@ -340,7 +340,7 @@ emit(r)`);
 	assert.equal(out.inside.state, 'arrived');
 });
 
-test('standing in Red Cloud Mesa outside the area\'s outline (try11): the arrow rests and the row says here', () => {
+test('standing in Red Cloud Mesa outside the area\'s outline: the arrow rests and the row says here', () => {
 	const out = engine([SKYWATCH, RED_CLOUD], { level: 3, at: [1412, 45, 60] }, `
 local r = { away = choices() }
 w.moveTo(1412, 45, 72); stub.advance(0.6) -- in the subzone, 300 yards north of the outline
@@ -432,7 +432,7 @@ emit(r)`);
 	assert.equal(out.back.out, false, 'a gather there takes it back');
 });
 
-// Main, try12.1: the builder names a grown area after the subzone most of its nodes are in, so two places apart can
+// The builder names a grown area after the subzone most of its nodes are in, so two places apart can
 // share a name. Only cuts of one place (each holding the other's middle) fold into the largest; both places stay,
 // and a pick of the second keeps to it.
 test('two places of one name both stay; the cuts of one place fold into the largest; a pick keeps to its place', () => {
@@ -486,7 +486,7 @@ emit(r)`);
 	assert.equal(out.saved, 'Skywatcher Plateau');
 });
 
-// Fitz's try12 feedback: "Put Nightcrawlers on the pole" before the trip wasted the lure (ten minutes). A fishing
+// "Put Nightcrawlers on the pole" before the trip wasted the lure (ten minutes). A fishing
 // step's lure row (`use <lure> optional lure`) shows only at one of the step's waters (the area's arrival) while the
 // main hand wears no temporary enchant (GetWeaponEnchantInfo), hides once the lure is on, comes back when it runs
 // out, and never holds the step.
@@ -530,7 +530,7 @@ emit(r)`);
 	assert.equal(out.button, 6530, 'the quest item button carries the lure at the water');
 });
 
-// Fitz's try12 feedback at the Orgrimmar zeppelin tower (Fishing 135): "Near Orgrimmar, Orgrimmar · you're here" first
+// At the Orgrimmar zeppelin tower (Fishing 135): "Near Orgrimmar, Orgrimmar · you're here" first
 // and the arrow resting in the city. A capital's water comes after the outdoor ones while one is a sensible run away;
 // open shore is "here" only at the water (inside its outline, or within 40 yards of its stands and pools), never 150
 // yards off; a water named after its zone reads by the zone's name alone.
@@ -572,7 +572,7 @@ emit(r)`, org);
 	assert.equal(here[names.indexOf('Orgrimmar')], 'true', 'in the city\'s canal outline it still says here, ranked last');
 });
 
-// Fitz (try12): the arrow points at a fishing stand, a land point at the water's edge in cast range, never the middle
+// The arrow points at a fishing stand, a land point at the water's edge in cast range, never the middle
 // of the lake; "you're here" within 20 yards of a stand. A water's minutes are its best stand's planner cost.
 test('fishing stands: the arrow leads to the planner\'s best stand, rests at the nearest inside; here within 20 yards of one', () => {
 	const LAKE = withMiddle(area(1412, 'Red Cloud Mesa', 1, box(40, 78, 50, 90), ', aid = 404, stands = "40,80;50,88"'));
@@ -607,7 +607,7 @@ emit(r)`);
 	assert.deepEqual([out.stand.x, out.stand.y], [40, 80], 'inside: the nearest stand');
 });
 
-// Main, 0.4.4: the area the player stands in stays first while its gathering time is within 10% of the best one's
+// The area the player stands in stays first while its gathering time is within 10% of the best one's
 // (travel plus gathering), marked Best too; once first it stays until it falls 25% behind (no flip mid-sweep); then
 // it takes 10% again to come back. A pick of theirs always comes first. The arrow follows the first row.
 test('you\'re here vs Best: the area stood in leads within 10% of the best, keeps the lead until 25% behind, and a pick always wins', () => {

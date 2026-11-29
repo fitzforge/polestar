@@ -298,7 +298,7 @@ emit({ wide = wide, narrow = look(), n = #texts })`);
 	assert.ok(out.wide.h < 40, `a one-line row, not a button's: ${out.wide.h}`);
 });
 
-// Fitz's try12 probe: every AREA_CHANGED rebuilt the markers (Layers.Update -> Nodes.Update: the tabs' wants read
+// Every AREA_CHANGED once rebuilt the markers (Layers.Update -> Nodes.Update: the tabs' wants read
 // again, both maps redrawn), 3-6 ms and 0.5 MB each. Stepping into or out of the area, or its turning mined out,
 // changes no kind shown: those events ("state") skip the markers, and a layers update that changes no kind draws
 // nothing again; a step change still swaps them.
@@ -339,10 +339,10 @@ emit({ gathered = gathered, bought = bought, line = Nodes.StepLine(1) or false }
 	assert.equal(out.line, false, 'no spawns line for a material bought');
 });
 
-// Fitz's try12 (a Tauren at Red Cloud Mesa, 12/140 Copper Ore): the area read "13 veins" over a carpet of spawn markers,
+// A Tauren at Red Cloud Mesa (12/140 Copper Ore): the area once read "13 veins" over a carpet of spawn markers,
 // and "mined out" after a while of standing still. An area counts the spawns its markers show inside its outline
 // (Nav/Nodes.lua SpawnsIn over the merged spawn data); it is mined out once 70% of them were passed within the
-// minimap's tracking reach (Main, try12.1) and nothing was gathered there for 3 minutes.
+// minimap's tracking reach and nothing was gathered there for 3 minutes.
 const decoded = (v) => (Math.round((v / 100) * 3599) / 3599) * 100;
 const gridPts = (n, x0, y0, x1, y1) => {
 	const side = Math.ceil(Math.sqrt(n));
@@ -403,7 +403,7 @@ emit(r)`);
 	assert.equal(late.expired, false, 'the passes older than the area\'s respawn count no more: not mined out');
 });
 
-// HerbMine045's personas (Main, try12.1): Jangolode Mine and Jaguero Isle take longer to sweep than a node's respawn, so
+// Jangolode Mine and Jaguero Isle take longer to sweep than a node's respawn, so
 // 70% was never passed inside one respawn time. A pass counts for the area's own sweep (`lap`) when that is longer.
 test('mined out in a big area: a pass counts for the area\'s sweep time when that is longer than its respawn', () => {
 	const guide = (lap) => `{ id = "test/big", pack = "test", title = "Mining", minLevel = 1, maxLevel = 60, category = "Professions",

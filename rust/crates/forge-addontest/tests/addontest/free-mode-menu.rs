@@ -155,7 +155,7 @@ emit({ keys = keys, rail = rail, icon = icon, label = label, section = P.Section
 	assert_eq!(text(&o["section"]), "FreeMode");
 	assert!(truthy(&o["page"]), "the page loads with its folder");
 	assert_eq!(text(&o["title"]), "Free mode");
-	assert_eq!(text(&o["subtitle"]), "Your own quests, planned for you.", "whole, no ellipsis (try4 cut it off)");
+	assert_eq!(text(&o["subtitle"]), "Your own quests, planned for you.", "whole, no ellipsis");
 	assert_eq!(strs(&o["nav"]), ["main", "quests", "about"], "the sidebar holds the section's three pages, not a lone Free mode row");
 	assert_eq!(strs(&o["labels"]), ["Main page", "Your quests", "About Free mode"]);
 	assert_eq!(text(&o["shown"]), "main", "it opens on the Main page");
@@ -350,7 +350,7 @@ emit(out)
 	assert_eq!(o["after"], json!(["test/route", false, "main", "Activate Free mode"]), "Turn off hands the arrow back; the page is the intro again");
 }
 
-// Fitz, try7: "The Gnoll Bounty star should be centred, inline with everything else on the page." The hero's trail
+// Fitz: "The Gnoll Bounty star should be centred, inline with everything else on the page." The hero's trail
 // stands on the page's centre axis, the axis of the tagline, the state line and the button: three quests' middle star
 // on it, two quests' midpoint, a lone quest's star; the emblem and the path's end two steps either side, so the trail
 // is even about the axis; "and N more" inside the content's right edge with room to spare. At the hub's least width and
@@ -509,7 +509,7 @@ emit(got)
 	assert_eq!(o["after"], json!([true, "quests", "Free mode is on"]), "Activate turns it on in place");
 }
 
-// try4: "most XP for the trip" stood on all five rows and "ready to hand in" beside Ready. A why line says only what
+// Once "most XP for the trip" stood on all five rows and "ready to hand in" beside Ready. A why line says only what
 // tells its row from the others: a reason every shown row has goes (the first row keeps its strongest), a Ready row
 // never repeats it, two reasons at most; the tooltip keeps them all.
 #[test]
@@ -559,7 +559,7 @@ emit({ rows = rows, all = all, tip = GameTooltip.lines })
 	assert!(tip.iter().any(|l| shared.iter().any(|t| l.contains(t.as_str()))), "the tooltip keeps every reason: {tip:?}");
 }
 
-// Fitz, try6 (1244 px hub): the progress column cut "Ready" to "Rea…". The count's width is its longest text's, measured
+// Fitz (1244 px hub): the progress column cut "Ready" to "Rea…". The count's width is its longest text's, measured
 // in the look's number font at every draw: "Ready" (in any language), "888/888", never cut, whatever the look.
 #[test]
 fn a_row_s_progress_column_is_as_wide_as_its_longest_text_whatever_the_hub_s_width_look_or_language() {
@@ -813,7 +813,7 @@ emit({ hover = hover, gone = gone, pad = pad, padGone = P.Shown().tip or false }
 }
 
 // The sidebar's three entries are pages, not places on one page: each click shows its own page from its top, on and
-// off, with the entry marked. Your quests works while Free mode is off (try7: its click did nothing).
+// off, with the entry marked. Your quests works while Free mode is off (its click once did nothing).
 #[test]
 fn every_sidebar_entry_shows_its_own_page_on_and_off_and_your_quests_works_off() {
 	let out = run(r#"

@@ -1,6 +1,6 @@
 'use strict';
 // Fishing stands from the walking grid (fishing-waters.json `shores`): per zone map, walkable land within cast range
-// of fishable water, where the fishing guides' arrow leads (Fitz, try12: "the arrow must point at a fishing stand,
+// of fishable water, where the fishing guides' arrow leads (Fitz: "the arrow must point at a fishing stand,
 // never the middle of the lake").
 //
 // Around each seed (a recorded stand, a fishing pool's spawn, a water-named subzone's track point) the grid is

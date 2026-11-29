@@ -3428,7 +3428,7 @@ local function pickFor(goal)
 	local rank = areaGoal and Own.gatherRank(goal) or 0
 	for i, c in ipairs(goal.candidates) do
 		local usable = Guides.CandidateMatches(c, player)
-		-- Another race's starting area is never theirs (Main, try12.1: a level 3 Tauren was offered the Valley of Trials).
+		-- Another race's starting area is never theirs (a level 3 Tauren must never be offered the Valley of Trials).
 		if usable and areaGoal and not Own.starterHome(c, here, hc, hx, hy) then usable = false end
 		if usable and areaGoal and Own.loopLevel(c) > level then
 			local l = Own.loopLevel(c)
@@ -3471,7 +3471,7 @@ local function pickFor(goal)
 		end
 	end
 	-- A capital's water (Own.CITY_WATERS) after every other water while an outdoor one is within CITY_TRIP seconds'
-	-- straight run: the Barrens coast before Orgrimmar's canals (Fitz, try12).
+	-- straight run: the Barrens coast before Orgrimmar's canals.
 	local cityLast = false
 	if areaGoal and Own.gatherLine(goal) == 356 then
 		for _, c in ipairs(list) do
@@ -3537,7 +3537,7 @@ local function pickFor(goal)
 		end
 		-- One area of a place: of the areas of a name whose outlines hold each other's middle (the builder cuts a
 		-- subzone again at a higher level when more of it opens there), the largest one safe for the character. Two
-		-- places of one name apart both stay (Main, try12.1: a grown patch takes the name of the subzone most of its
+		-- places of one name apart both stay (a grown patch takes the name of the subzone most of its
 		-- nodes are in, so the Valley of Trials' camp area and an area north of it can share one).
 		local function samePlace(a, b)
 			if a.map ~= b.map or a.area ~= b.area or a.near ~= b.near then return false end
@@ -3780,14 +3780,14 @@ local Spots = {
 -- (Own.areaEntry), looked for again each AREA_ENTRY_MOVE yards the player moves; inside it rests. Mined out: with
 -- the spawns its markers show inside it (Own.areaSpawnsOf: the merged spawn data, ns.NodeData), AREA_COVER of them
 -- passed within the minimap's tracking reach since its respawn time (Own.areaChecked) and nothing gathered there for
--- AREA_QUIET seconds (Main, try12.1: "every spawn passed" was out of reach on a carpet of 140); without spawn data,
+-- AREA_QUIET seconds ("every spawn passed" was out of reach on a carpet of 140); without spawn data,
 -- nothing gathered for the area's respawn times AREA_IDLE seconds (AREA_IDLE_MIN to AREA_IDLE_MAX; the builder's
 -- `respawn`, else AREA_RESPAWN's). The window offers the next area; that holds until something is gathered there
 -- again or another area is picked.
 Own.STARTER_BAND, Own.AREA_HOME = 5, 0.5
 -- The area the player stands in ("you're here") comes first while its time (the gathering alone: they are in it) is
 -- within AREA_HERE_LEAD of the best one's (travel plus gathering), and once first it stays first until it falls
--- AREA_HERE_KEEP behind (Main, 0.4.4: no flipping mid-sweep as the skill rises). A pick of the player's own always
+-- AREA_HERE_KEEP behind (no flipping mid-sweep as the skill rises). A pick of the player's own always
 -- comes first (Own.areaKeep), and so does the water a fisher stands at (the current water first).
 Own.AREA_HERE_LEAD, Own.AREA_HERE_KEEP = 0.10, 0.25
 Own.areaLead = setmetatable({}, { __mode = "k" }) -- goal -> the area it stands in that leads its list
@@ -3795,7 +3795,7 @@ Own.areaLead = setmetatable({}, { __mode = "k" }) -- goal -> the area it stands 
 -- whatever their faction's `only` says (the builder marks every area of a starting zone `starter`). Skyborne leave
 -- Zephras Isle for the Night Elves' and the Tauren's homes (classrewards' `starts`), their side's `only` picking one:
 -- a second home ("second"), its starter areas theirs only once they are in that zone or within SECOND_HOME yards of
--- the area on its continent (Main, try12.1: a low Skyborne is never sent across the sea; Zephras Isle's own areas,
+-- the area on its continent (a low Skyborne is never sent across the sea; Zephras Isle's own areas,
 -- else the "No safe … yet" line). A starting zone not listed keeps its `only`.
 Own.STARTER_ZONES = {
 	[1429] = { human = true }, [1426] = { dwarf = true, gnome = true }, [1438] = { nightelf = true, skyborne = "second" },
@@ -3817,7 +3817,7 @@ Own.AREA_BORDER, Own.AREA_ENTRY_MOVE, Own.AREA_INSET, Own.AREA_NEAR = 15, 150, 8
 Own.AREA_IDLE, Own.AREA_IDLE_MIN, Own.AREA_IDLE_MAX = 0.6, 150, 420
 Own.AREA_COVER, Own.AREA_QUIET, Own.AREA_TRACK = 0.7, 180, 200
 Own.AREA_RESPAWN = { [186] = 300, [182] = 300, [393] = 300, [356] = 300 }
--- Fishing waters (Fitz, try12: "Near Orgrimmar · you're here" on the zeppelin tower, the arrow resting in the city):
+-- Fishing waters (never "Near Orgrimmar · you're here" on the zeppelin tower with the arrow resting in the city):
 -- open shore (`near`, or a water named after its zone) is "here" only within FISH_SHORE yards of a corner of its
 -- outline (its stands and pools drawn round) or a spawn of its pools, at the water, never AREA_NEAR yards off. A
 -- capital's water (CITY_WATERS: the canals, the lakes in the cities) comes after every other water while an
@@ -3978,7 +3978,7 @@ end
 
 -- Marks area c's spawns within the tracking reach of the player (pc, px, py) as passed now, and says whether the
 -- player has looked over the area: AREA_COVER of its spawns passed within the reach in the last respawn time, or the
--- area's own sweep (`lap`) when that is longer (a pass older counts no more: the node may be up again; Main, try12.1:
+-- area's own sweep (`lap`) when that is longer (a pass older counts no more: the node may be up again:
 -- Jangolode Mine and Jaguero Isle take 15-20 minutes to sweep, longer than a node's respawn). The reach is the
 -- minimap's own (Pins.MinimapView, where Find Minerals and Find Herbs show their dots), else AREA_TRACK yards. True
 -- without spawn data (the idle time alone decides then).
@@ -4010,7 +4010,7 @@ Own.areaSeen = setmetatable({}, { __mode = "k" }) -- goal -> { c, px, py }: wher
 
 -- Whether the client puts the player in area c's subzone (its `aid`, in the player's language), or in a smaller
 -- subzone lying in it: standing inside its outline (the spread of its own nodes) while the client names a subzone
--- that is none of the goal's other areas (Fitz, try12: in Camp Narache, inside Red Cloud Mesa, the arrow asked for 45
+-- that is none of the goal's other areas (in Camp Narache, inside Red Cloud Mesa, the arrow asked for 45
 -- yards more). The AreaTable cannot say which subzone lies in which: Camp Narache, Northshire Abbey and Burning
 -- Blade Coven are the zone's children as Red Cloud Mesa, Northshire Valley and the Valley of Trials are.
 function Own.inAreaSubzone(goal, c, px, py)
@@ -4297,7 +4297,7 @@ function Own.areaName(c)
 	return L["Near %s, %s"]:format(sub, zone)
 end
 
--- Names in one list are unique (Main, try12.1): areas the step offers that share a name (two places apart: pickFor
+-- Names in one list are unique: areas the step offers that share a name (two places apart: pickFor
 -- keeps both) each take a compass word for where its middle lies, two by each other's, three or more by their
 -- middles' centre ("North Brambleblade Ravine", "South Brambleblade Ravine"); the window, the arrow and the journey
 -- say that name. Read again with the list (pickFor).
@@ -8130,7 +8130,7 @@ local function waypointOf(g, goal, at, s, held)
 	s = s or current
 	local map, x, y, f, area, z
 	local walk
-	-- A gathering area goal leads into its area (Own.areaEntry) even in a group with a place of its own (try11:
+	-- A gathering area goal leads into its area (Own.areaEntry) even in a group with a place of its own (not
 	-- "141 yd Collect Copper Ore" at a group's point while the player stood in Red Cloud Mesa).
 	if at and goal.candidates and Own.isAreaGoal(goal) then at = nil end
 	if at then
@@ -8333,7 +8333,7 @@ end
 -- The placed field goal (collect, kill, interact) of step s that counts the
 -- same quest objective as its use goal g, or nil: the use is done when that
 -- objective is, so the arrow leads by the field goal's spots and the use has
--- no place of its own (ArrowCheck10: Gloomrise's toxin samples). A field goal
+-- no place of its own (Gloomrise's toxin samples). A field goal
 -- the player skipped or that does not apply leaves the use its own place, and
 -- so does a use with a search loop of its own (Own.isSearch: the Temporal
 -- Displacer walked over the rifts before its parasites), which leads as it is.

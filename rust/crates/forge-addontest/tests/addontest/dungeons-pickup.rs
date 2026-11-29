@@ -2854,7 +2854,7 @@ emit({ steps = describe(def), notes = notes, accepts = accepts, groups = groups,
 		"the steps' own notes (their folded tips) keep only what they had; the entrance its own (#1591)"
 	);
 	// One short why, no counts: "Prerequisite quests: 7 of 10 steps" was read as "you are at step 7" (#2709), and a
-	// count inline in a line is never shown (DesignCrit045 D6).
+	// count inline in a line is never shown.
 	let head = |v: &Value| {
 		let s = v.as_str().unwrap_or_default().to_string();
 		let rest = s.strip_prefix("Prerequisite quests first, about ").unwrap_or_else(|| panic!("what the way starts with: {s}"));

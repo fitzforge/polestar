@@ -1043,7 +1043,7 @@ local function setMode(m)
 	if done then
 		pulse = 0
 		-- The arrival ring with its core; at rest in a gathering area the ring alone (arrived-ring), the profession's
-		-- glyph in the core's place (the core under it read as a keyhole: Fitz, try12).
+		-- glyph in the core's place (the core under it read as a keyhole).
 		ring:SetTexture(MEDIA .. "arrived")
 		D.noCheck = nil
 		distText:SetTextColor(Nav.RGB("arrowNearText"))

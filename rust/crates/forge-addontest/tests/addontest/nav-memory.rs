@@ -68,7 +68,7 @@ use forge_addontest::{emitted, Addon, RunAddon};
 /// idle 31,928 / 39,046. Each budget is the higher continent's figure plus 3 % (docs/CI.md, "Memory budgets").
 /// 0.4.4 (Fitz's pick, question 7): Path.restSeconds 60 -> 300. The decoded clusters, the decoder's scratch and the
 /// kept endpoint trees stay five minutes after the last search instead of one, so in play the router holds about
-/// +3.5 to +8 MB for those minutes (harness sessions on try12: crafting in Thunder Bluff +7.0 MB, gathering at Red
+/// +3.5 to +8 MB for those minutes (harness sessions: crafting in Thunder Bluff +7.0 MB, gathering at Red
 /// Cloud Mesa +3.5 MB; bounded by Path.cacheKB and the graph's rest size), and makes 19-29% less garbage. The figures
 /// here are taken at the same points of the run (live, rest just after the searches, idle after Path.restSeconds), so
 /// the budgets are unchanged.

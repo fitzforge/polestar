@@ -228,7 +228,7 @@ function waters(ctx, map, faction, object = null) {
 	return safe;
 }
 
-// A water's fishing stands, where the arrow leads (Fitz, try12: a walkable land point at the shore within cast range,
+// A water's fishing stands, where the arrow leads (Fitz: a walkable land point at the shore within cast range,
 // never the middle of the lake): its recorded stands (where players stood while they caught fish), then the shore
 // points of the walking grid (fishing-waters.json `shores`, shores.js) by each of its pools (the stand nearest it) and
 // along it (within STAND_REACH yards of its stands, pools and track points), one per STAND_SPACING yards, at most

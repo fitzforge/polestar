@@ -260,7 +260,7 @@ emit({ rows = getRows() })`);
 	assert.equal(dust.rows[2].text, 'Buy it at the Auction House');
 });
 
-// A gather way needs its profession (Main, from a first-timer's read of Mining + Blacksmithing's "Get 24 Heavy Leather",
+// A gather way needs its profession (from a first-timer's read of Mining + Blacksmithing's "Get 24 Heavy Leather",
 // which offered "Kill and skin it" to a character without Skinning): without Enchanting the dust's only way is the
 // Auction House, it is the way taken, and an old pick to gather it no longer holds. With Enchanting both ways show.
 test('a gather way is offered only to a character with its profession', () => {

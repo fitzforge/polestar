@@ -165,7 +165,7 @@ test('fishing guides: every race of each side has a water for every fishing step
 // From where a side levels: [guide, the step's row, faction, race, level, Fishing skill, zone, x, y (Era), the zone of
 // the water the nearest-first list puts first, and a zone that must not be first].
 const FROM = [
-	// Fitz's try11 report: Fishing 135, level 27, Horde, at the Falfarren River in east Ashenvale.
+	// Fitz's report: Fishing 135, level 27, Horde, at the Falfarren River in east Ashenvale.
 	['fishing', /^Fish lakes and coasts until 150\b/, 'Horde', 'Orc', 27, 135, 'Ashenvale', 62.2, 71.0, 'Ashenvale', 'Orgrimmar'],
 	['fishing', /^Fish lakes and coasts until 150\b/, 'Alliance', 'Dwarf', 15, 90, 'Loch Modan', 41.3, 38.8, 'Loch Modan'],
 	['fishing', /^Fish lakes and coasts until 75\b/, 'Horde', 'Orc', 60, 1, 'Orgrimmar', 69.5, 29.1, 'Durotar'],

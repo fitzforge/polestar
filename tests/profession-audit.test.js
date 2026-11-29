@@ -55,7 +55,7 @@ test('no gathering area asks a level under its zone\'s own (no "lvl 2" among lev
 	const { ZONES } = require('../tools/lib/professions/gathering/tables');
 	const byName = new Map(Object.values(ZONES).map((z) => [z.name, z.min]));
 	const bad = [];
-	// Fishing + Cooking gates its bands on town and dock water by the band's rank instead (FishCook044's design).
+	// Fishing + Cooking gates its bands on town and dock water by the band's rank instead.
 	for (const file of fs.readdirSync(GUIDES).filter((f) => f.endsWith('.guide') && f !== 'fishing-cooking.guide')) {
 		fs.readFileSync(path.join(GUIDES, file), 'utf8')
 			.split('\n')
@@ -240,7 +240,7 @@ test('a fork: each way\'s steps carry their when, and each way reaches 300 or sa
 	assert.ok(last && last.lines.some((l) => /^tip .*Auction House/.test(l)), 'no pattern: the last step says what is left');
 });
 
-// Fitz, 0.4.4 try 4: "624 Wool Cloth to get from 75-150 is absurd". The bolts a later stretch needs anyway are
+// Fitz: "624 Wool Cloth to get from 75-150 is absurd". The bolts a later stretch needs anyway are
 // made while they still give points: Bolt of Silk Cloth carries 100-120 and the bolts go into the hoods (120-125)
 // and packs (routes/tailoring.json).
 test('Tailoring 75-150 levels on the bolts the later stretches use: under 300 Wool Cloth, no Stylish Red Shirt grind', { skip }, () => {

@@ -344,7 +344,7 @@ emit({ line = line(), steps = steps(), skipped = { E.IsQuestSkipped(356), E.IsQu
 	assert.equal(none.line.shown, false, 'no skips: no line');
 	assert.ok(none.steps.includes('Rear Guard Patrol'), none.steps.join(' | '));
 	assert.equal(skipped.line.shown, true);
-	// One short line; how many in the count column, never inline (DesignCrit045 D4).
+	// One short line; how many in the count column, never inline.
 	assert.equal(skipped.line.text, 'Left out: you skipped them');
 	assert.equal(skipped.line.count, '2');
 	assert.equal(skipped.line.review, 'Review');

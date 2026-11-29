@@ -2884,7 +2884,7 @@ fn a_reached_way_in_keeps_the_straight_line_only_while_nothing_blocks_it_3488() 
 	assert_eq!(out, json!({ "clear": true, "wall": false, "stays": false, "grind": true, "noFloor": true }));
 }
 
-// The Sapphires of Aku'Mai (Fitz, 0.4.4-try3): the way in, a cave's mouth 80 yd from the target, had been reached,
+// The Sapphires of Aku'Mai (Fitz's in-game check): the way in, a cave's mouth 80 yd from the target, had been reached,
 // and the player walked off 700 yd: the arrow stayed a straight line from wherever they stood, over the ground above
 // the cave. A reached way in counts only while the player is no farther from the target than it is, plus 100 yd.
 #[test]

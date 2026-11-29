@@ -1,6 +1,6 @@
 'use strict';
 // The Free mode section's Your quests page at the main window's narrowest (860 wide, a screen too narrow for its
-// default size): a row's title never runs under its progress (try11: "Gnoll TroReady"); the zone column gives way and
+// default size): a row's title never runs under its progress (never "Gnoll TroReady"); the zone column gives way and
 // the zone ends the why line, so the row still says where. And a why line never repeats the reason the row right
 // above shows (Gnoll Trouble and Gnoll Bounty, two hand-ins at one stop: said once).
 

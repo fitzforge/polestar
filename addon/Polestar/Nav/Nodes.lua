@@ -45,7 +45,7 @@ local ICON_ZOOM = 0.12 -- an item icon's edge cut away on each side: its art (th
 local SHADOW_SCALE = 1.25 -- Media/Nav/node-shadow's size to the icon's (its soft edge past the icon's)
 local MINIMAP_PX = 18 -- a ring's size (Media/Nav/node-ring: its hole about 9 px, the tracking blip's dot inside)
 -- The minimap's rings and beast dots are neutral, a light grey over the texture's faint dark outline, a little
--- see-through: the game's yellow tracking dot (Find Minerals, Find Herbs) reads inside them (Fitz, try12: orange
+-- see-through: the game's yellow tracking dot (Find Minerals, Find Herbs) reads inside them (orange
 -- rings made it hard to see). The zone map keeps each kind's item art.
 local MINIMAP_RGB, MINIMAP_ALPHA = { 0.9, 0.9, 0.88 }, 0.75
 local MAX_VIEW_YARDS = 22 -- the most yards one unit on screen may span for markers to show
@@ -286,7 +286,7 @@ local function enabled()
 	return ns.Get("nav.gatherNodes") ~= false and not ns.Hidden()
 end
 
--- Whether guide `id`'s spawns show: the master setting on and the guide's own switch not turned off (Fitz, try12: Mining
+-- Whether guide `id`'s spawns show: the master setting on and the guide's own switch not turned off (Mining
 -- off must leave Herbalism's herbs).
 function Nodes.GuideOn(id)
 	if ns.Get("nav.gatherNodes") == false then return false end
@@ -378,7 +378,7 @@ function Nodes.SpawnsIn(want, w)
 end
 
 -- Nav's layers (Nav/Layers.lua) after a step, route, target or setting change: the wants read again, and both maps
--- drawn again only when the kinds shown or the surfaces changed (Fitz's try12 probe: each call redrew both, 3-6 ms
+-- drawn again only when the kinds shown or the surfaces changed (each call used to redraw both, 3-6 ms
 -- and 0.5 MB). A setting the markers' look reads redraws on its own (SETTING_CHANGED below).
 function Nodes.Update(world, minimap)
 	world, minimap = world and true or false, minimap and true or false

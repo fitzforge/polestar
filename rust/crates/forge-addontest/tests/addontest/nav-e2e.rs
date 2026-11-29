@@ -5046,7 +5046,7 @@ fn t_4186_walking_timbermaw_hold_s_tunnel_to_winterspring_the_route_never_leads_
 	assert_eq!(f(&out["backs"]), 0.0, "inside the tunnel, no route leads back to the Felwood mouth: {out}");
 }
 
-/// The Sapphires of Aku'Mai (quest 6563; Fitz's in-game check on 0.4.4-try3): the crystals grow in the tunnels under
+/// The Sapphires of Aku'Mai (quest 6563; Fitz's in-game check): the crystals grow in the tunnels under
 /// the Zoram Strand, below the sunken ruins at its north end, which players reach by the stairs into the ruins' pit and
 /// a swim under a wall. The guide's way in, a goto at the top of those stairs (14.5,14.2), had been reached earlier,
 /// so from Zoram'gar, 700 yd off, the arrow and the route line went straight north over the strand at the crystal and

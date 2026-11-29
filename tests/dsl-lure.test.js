@@ -1,6 +1,6 @@
 'use strict';
 // A fishing step's lure row (`use <lure> optional lure`, docs/GUIDE_FORMAT.md `use`): the engine shows it only at
-// the step's waters while the pole wears no lure (Fitz, try12: a lure put on before the trip ran out on the way).
+// the step's waters while the pole wears no lure (a lure put on before the trip ran out on the way).
 // It compiles to the goal's `lure`; without `optional` it is an error (it never holds its step); on another verb
 // `lure` does not apply.
 

@@ -499,7 +499,7 @@ fn in_gamepad_mode_a_search_is_only_the_game_s_browse_query_by_name_3700() {
 }
 
 // A gather way whose profession (and rank) the guide itself trains or raises in an earlier step is one the character
-// will have when the guide gets there: a guide shown ahead of its own train step (Fitz's try6, Skinning +
+// will have when the guide gets there: a guide shown ahead of its own train step (Skinning +
 // Leatherworking: the window said "Buy Ruined Leather Scraps 0/57" at step 1, before Skinning was trained) gathers
 // it. A guide that never trains it keeps "skill", and a gather pick does not hold there: without the profession the
 // gather way is not offered (Core/KindCraft.lua M.get, KC.NoSkill), so the Auction House stays the way.

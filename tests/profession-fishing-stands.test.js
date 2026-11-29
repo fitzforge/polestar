@@ -1,5 +1,5 @@
 'use strict';
-// Fishing stands (Fitz, try12: "the arrow must point at a fishing stand: a walkable land point at the edge of the lake
+// Fishing stands (Fitz: "the arrow must point at a fishing stand: a walkable land point at the edge of the lake
 // or coast, within cast range of the water"). Every water of both fishing guides carries `stands`; with the walking
 // grid on disk (POLESTAR_GRID or data/local/nav4) every stand is walkable land (no swim surface under it) with water
 // within CAST_RANGE yards.

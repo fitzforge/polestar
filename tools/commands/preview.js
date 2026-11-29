@@ -1762,7 +1762,7 @@ ITEMS[17758] = { id = 17758, name = "Amulet of Union", sources = {} }
 QUESTS[7067] = quest(7067, "The Pariah's Instructions", 13717, { { type = "item", id = 17758, count = 1, text = "Amulet of Union", madeFrom = { 17761, 17762, 17763, 17764, 17765, 17757 } } }, {}, 48)
 usePage({ key = K, name = "Maraudon", map = 349, minLevel = 46, maxLevel = 55, floor = 48, players = 5, zone = 1443, zoneName = "Desolace",
 	entrance = { map = 1443, x = 31, y = 60.8 }, quests = { pq(7067, "The Pariah's Instructions") } })`;
-// Blackfathom Deeps for a level 27 Tauren (Fitz's try8 check; game names, the places roughly, the chains' mobs and items
+// Blackfathom Deeps for a level 27 Tauren (Fitz's check; game names, the places roughly, the chains' mobs and items
 // sample ones): over the floor of 24, so no ready line; the picture and name, the stop's quests, the way in.
 const BFD = `${OUTSIDE_WORLD}
 uistub.player.level = 27; UnitLevel = function() return 27 end

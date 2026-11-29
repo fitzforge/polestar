@@ -540,7 +540,7 @@ assert(g == 2 or g == 3)
 	);
 }
 
-// ArrowCheck10 (try9, suspect 3): Gloomrise's step got `use 273015 quest 96241.1` (the Toxin Extractor) before
+// Gloomrise's step got `use 273015 quest 96241.1` (the Toxin Extractor) before
 // `collect 273001 quest 96241.1` (the samples from the Gnawed Corpses). The use is no field goal, so it ended the tour
 // as a barrier and the arrow sat on its one point until all five samples were in. A use whose objective a placed
 // collect, kill or click of the step counts is neither a stop nor a barrier: the arrow tours that goal's spots.

@@ -182,7 +182,7 @@ function renderRoute(ctx, prof, route) {
 	// at the step's skill counting the lure the section puts on the pole (`poleLure`, a `use` of a lure: `lureItem`).
 	// The lure is no step of its own: each fishing step after it carries it as a row (`use <lure> optional lure`)
 	// the window shows only at the step's waters while the pole wears none (a lure lasts ten minutes: put on in town,
-	// it ran out on the way, Fitz's try12).
+	// it ran out on the way).
 	const F = P === 'Fishing' ? require('./fishing') : null;
 	const FW = P === 'Fishing' ? require('./fish-waters') : null;
 	let poleLure = 0;

@@ -1,5 +1,5 @@
 'use strict';
-// Gathering areas' trips (Main, try12.1; Fitz: the travel planner owns every trip, no hand-written "Go to X"): an
+// Gathering areas' trips (Fitz: the travel planner owns every trip, no hand-written "Go to X"): an
 // area's "N min" in the window and its Guide me both come from the full travel planner (Nav.EstimateTravel: walks,
 // flights, boats, zeppelins, portals, the Hearthstone, teleports), never a straight line. One case per transport, on
 // the real travel data (Nav/TravelData.lua) and the real map frames (data/forever/map-frames.json), the walking maps

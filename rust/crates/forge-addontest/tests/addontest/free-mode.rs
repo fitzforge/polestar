@@ -373,7 +373,7 @@ emit({ guide = E.GetGuide().id, tabs = tabs, label = label(), on = F.IsOn() })
 	assert!(!truthy(&out[1]["on"]));
 }
 
-// try4: started from the hand-in route's tab, the way back read "Return to Hand in your finished quests". The way
+// Started from the hand-in route's tab, the way back once read "Return to Hand in your finished quests". The way
 // back is the last guide of a pack the player had in front; a tab Polestar builds (the hand-in route, a dungeon's
 // pick-up run, a Lookup guide) is never one. With only those open there is no guide to go back to: the menu's Turn
 // off Free mode says so in its tooltip.
