@@ -2430,7 +2430,8 @@ GF.Part(function(GF)
 	-- steps before the first band under the first band's profession), its short form "75-150 · 3/12" for Atlas and
 	-- compact. Steps hidden from the character count in neither. -> full, short, plain ("11 / 199")
 	function GF.StepCount(guide, index, E)
-		local count = UI.StepTotal(E)
+		-- A content without a step total (a copy over a stand-in engine) counts 0, as the navigator always did.
+		local count = UI.StepTotal(E) or 0
 		local plain = string.format("%d / %d", index and UI.StepNo(index, E) or count, count)
 		local secs = guide.sections
 		local step = index and guide.steps and guide.steps[index]
@@ -2449,11 +2450,12 @@ GF.Part(function(GF)
 		k = max(1, k)
 		local sec = secs[n]
 		local KC = ns.KindCraft
-		local function skill(s) return (s.skillLine and KC and KC.SkillName(s.skillLine)) or s.skill end
+		local function skill(s) return (s.skillLine and KC and KC.SkillName(s.skillLine)) or s.skill or "" end
 		if not sec then
 			return string.format(L["%s · %d of %d"], skill(secs[1]), k, of), string.format("%d/%d", k, of), plain
 		end
-		local band = sec.from .. "-" .. sec.to
+		local band = (sec.from and sec.to) and (sec.from .. "-" .. sec.to) or nil
+		if not band then return string.format(L["%s · %d of %d"], skill(sec), k, of), string.format("%d/%d", k, of), plain end
 		return string.format(L["%s · %d of %d"], skill(sec) .. " " .. band, k, of),
 			string.format(L["%s · %d/%d"], band, k, of), plain
 	end
