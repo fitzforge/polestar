@@ -61,14 +61,16 @@ function arrowGlow(size) {
 }
 
 // Arrival marker: a ring around a solid core, with a soft halo behind.
-function arrived(size) {
+function arrived(size, core = true) {
 	const c = new Canvas(size, size);
 	const m = size / 2;
 	const k = size / 128;
 	c.fill(sdf.ring(m, m, 40 * k, 12 * k), [...BLACK, 0.5], { feather: 2 });
 	c.fill(sdf.ring(m, m, 40 * k, 7 * k), [...WHITE, 1]);
-	c.fill(sdf.circle(m, m, 16 * k), [...BLACK, 0.5], { feather: 2 });
-	c.fill(sdf.circle(m, m, 13 * k), [...WHITE, 1]);
+	if (core) {
+		c.fill(sdf.circle(m, m, 16 * k), [...BLACK, 0.5], { feather: 2 });
+		c.fill(sdf.circle(m, m, 13 * k), [...WHITE, 1]);
+	}
 	return c;
 }
 
@@ -213,6 +215,8 @@ const TEXTURES = [
 	['arrow3d', () => arrow3d.sheets().body],
 	['arrow3d-spec', () => arrow3d.sheets().spec],
 	['arrived', () => arrived(128)],
+	// The arrow's dial at rest in a gathering area: the ring alone, the profession's glyph in its middle.
+	['arrived-ring', () => arrived(128, false)],
 	['glow', () => glow(64)],
 	['pin', () => pin(64)],
 	['pin-fill', () => pinFill(64)],

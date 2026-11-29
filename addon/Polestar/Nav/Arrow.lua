@@ -539,7 +539,7 @@ end
 -- skins' check comes after the ring.
 local function dialPulse(d, t)
 	if isSkin(d.style) then
-		if t >= SKIN_CHECK_AFTER and not d.skinCheck:IsShown() then d.skinCheck:Show() end
+		if t >= SKIN_CHECK_AFTER and not d.noCheck and not d.skinCheck:IsShown() then d.skinCheck:Show() end
 		return
 	end
 	local s = 1 + 0.06 * sin(t * 4)
@@ -986,6 +986,10 @@ local function setMode(m)
 	end
 	if done then
 		pulse = 0
+		-- The arrival ring with its core; at rest in a gathering area the ring alone (arrived-ring), the profession's
+		-- glyph in the core's place (the core under it read as a keyhole: Fitz, try12).
+		ring:SetTexture(MEDIA .. "arrived")
+		D.noCheck = nil
 		distText:SetTextColor(Nav.RGB("arrowNearText"))
 		-- An area objective is never done by standing somewhere: look around,
 		-- then move on (a click on the arrow, or the next spot comes up by itself).
@@ -1009,12 +1013,15 @@ local function setMode(m)
 			local roam = E and E.AreaRoam and E.AreaRoam()
 			local glyph = Arrow.RoamGlyph(roam and roam.verb)
 			if glyph then
+				ring:SetTexture(MEDIA .. "arrived-ring")
 				legIcon:SetTexture(UI_MEDIA .. glyph)
 				legIcon:SetTexCoord(0, 1, 0, 1)
 				legIcon:SetVertexColor(Nav.RGB("arrowNear"))
 				legIcon:SetAlpha(1)
 				legIcon:Show()
+				-- A skin's arrival check would stand on the glyph: none at rest in an area.
 				skinCheck:Hide()
+				D.noCheck = true
 				Arrow.roamT = 0
 			end
 		end

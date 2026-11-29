@@ -184,6 +184,23 @@ emit(r)`);
 	assert.equal(out.inside.items, 2770, 'the line names what the area gives');
 });
 
+// Fitz's try12: at rest in Red Cloud Mesa the dial showed a keyhole: the Mining glyph over the arrival ring's core.
+test('at rest in an area the dial wears the gathering profession\'s tab glyph on the ring alone', () => {
+	const out = engine([RED_CLOUD], { level: 3, at: [1412, 45, 84] }, `
+local A = N.arrow
+local function dialOf()
+	stub.advance(1.5)
+	return { glyph = tostring(A.legIcon:GetTexture() or ""):match("([^\\\\/]+)$") or false, shown = A.legIcon:IsShown(),
+		ring = tostring(A.ring:GetTexture() or ""):match("([^\\\\/]+)$") or false, check = A.skinCheck and A.skinCheck:IsShown() or false }
+end
+local r = { house = dialOf(), tab = Polestar.UI.PROFESSION_GLYPH[186] }
+emit(r)`);
+	assert.equal(out.house.glyph, `prof-${out.tab}`, 'the Mining tab\'s glyph (UI.PROFESSION_GLYPH)');
+	assert.equal(out.house.shown, true);
+	assert.equal(out.house.ring, 'arrived-ring', 'the ring without its core');
+	assert.equal(out.house.check, false);
+});
+
 test('the arrow\'s label for an area says what to do there and where, in the action words; the journey\'s last walk names the place', () => {
 	const out = engine([RED_CLOUD], { level: 3, at: [1412, 45, 60] }, `
 local t = N.GetTarget()
