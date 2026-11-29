@@ -130,7 +130,7 @@ function clamletteSteps(ctx, eggNote = '') {
 		},
 		{
 			title: 'Get 10 Zesty Clam Meat',
-			raw: ['zone Dustwallow Marsh', 'tip Muckshell crabs south-west of Theramore drop Big-mouth Clams; each holds one.', `collect 7974 x10 @${fmt(muckshells.x)},${fmt(muckshells.y)}`],
+			raw: ['zone Dustwallow Marsh', 'tip Big-mouth Clams from Muckshell crabs by Theramore.', `collect 7974 x10 @${fmt(muckshells.x)},${fmt(muckshells.y)}`],
 		},
 		{
 			title: 'Accept Clamlette Surprise',

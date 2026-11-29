@@ -108,7 +108,7 @@ test('areas: the densest ground a character of the band\'s level can roam, never
 	assert.ok(horde.some((a) => holds(a, 22, 31, 50)), 'the Horde may work by its own town');
 	const high = ally.find((a) => holds(a, 70, 70, 50));
 	assert.ok(high && high.level === 29, `at level 29 the dense ground opens: ${high && high.level}`);
-	assert.ok(high.up >= 30 && high.walk > 0 && high.poly.length >= 3 && high.on.length > 0 && high.dots === undefined);
+	assert.ok(high.up >= 30 && high.walk > 0 && high.poly.length >= 3 && high.dots.length > 0);
 });
 
 test('loop safety: no creature that can reach a place more than a level above you, and no elite near it', () => {
@@ -481,166 +481,35 @@ test('generated profession guides are up to date and compile', { skip: hasData ?
 	}
 });
 
-test("the Fishing guide names each band's cooking recipes with their sellers, buys one only by the water, and says what Darkshore Grouper and Oily Blackmouth are for (#1883)", { skip: hasData ? false : 'data/forever not built' }, () => {
-	const { context, money } = require('../tools/lib/professions/gathering/common');
-	const fishing = require('../tools/lib/professions/gathering/fishing');
-	const ctx = context(DATA);
-	const text = fishing.render(ctx);
-	const cook = ctx.data.professionNamed('Cooking');
-	const recipes = [6325, 6326, 6328, 6368, 6330, 6369];
-	for (const item of recipes) {
-		const m = cook.materials[item];
-		assert.ok(text.includes(`${m.name} for the `), `${m.name} is named`);
-		assert.ok(text.includes(`, ${money(m.buy)}: `), `${m.name}'s price, ${money(m.buy)}`);
-	}
-	// A recipe is bought only where a seller of it stands by a band's water: an optional goal on that fishing step.
-	let buys = 0;
-	for (const s of text.split('\nstep ').slice(1)) {
-		for (const [, item, npc, optional] of s.matchAll(/\n {2}buy (\d+) x1 npc (\d+)( optional)?/g)) {
-			if (!recipes.includes(Number(item))) continue;
-			buys++;
-			const title = s.split('\n')[0];
-			assert.ok(optional, `${title}: the recipe is an optional buy`);
-			assert.ok(title.startsWith('Fishing: '), `${title}: a band's fishing step`);
-			const v = cook.materials[item].vendors;
-			assert.ok([...(v.Alliance || []), ...(v.Horde || [])].includes(Number(npc)), `${title}: ${npc} sells ${item}`);
-		}
-	}
-	assert.ok(buys > 0, 'some band fishes beside a recipe seller');
-	assert.match(text, /Darkshore Grouper bites only here: eat it as it is\. Gubber Blump \(Darkshore\) takes 6 for The Family and the Fishing Pole, which gives the Blump Family Fishing Pole\./);
-	assert.match(text, /Oily Blackmouth from the schools here is no food: alchemists make Blackmouth Oil from it \(Alchemy 80\); keep it to sell or trade\./);
-});
-
-// Hotline (#3759): the Undead's "Hillsbrad coast" pin lay on the lake south of Tarren Mill, the pool cluster nearest the
-// flight master. A coast spot takes its pools from the sea's schools; Sagefish Schools are lake and river water.
-test('the Fishing guide\'s coast spots lie by sea pools, never a lake\'s Sagefish Schools (#3759)', { skip: hasData ? false : 'data/forever not built' }, () => {
-	const { context } = require('../tools/lib/professions/gathering/common');
-	const fishing = require('../tools/lib/professions/gathering/fishing');
-	const ctx = context(DATA);
-	const text = fishing.render(ctx);
-	const coasts = [];
-	for (const s of text.split('\nstep ').slice(1)) {
-		const zone = (s.match(/\n {2}zone (.+)/) || [])[1];
-		for (const [, x, y, label] of s.matchAll(/\n {2}goto ([\d.]+),([\d.]+) "([^"]* coast)"/g)) coasts.push({ zone, x: Number(x), y: Number(y), label });
-	}
-	const hillsbrad = coasts.find((c) => c.label === 'Hillsbrad coast');
-	assert.ok(hillsbrad, 'the Hillsbrad coast spot is in the guide');
-	const zoneId = { 'Hillsbrad Foothills': 1424, Westfall: 1436, Darkshore: 1439, Wetlands: 1437, 'Stranglethorn Vale': 1434 };
-	for (const c of coasts) {
-		const map = zoneId[c.zone];
-		if (!map) continue;
-		let nearest = null;
-		for (const o of Object.values(ctx.data.objects)) {
-			if (!o.roles || !o.roles.includes('fishing')) continue;
-			const s = o.spawns && o.spawns[String(map)];
-			for (const [x, y] of (s && s.pts) || []) {
-				const d = Math.hypot(x - c.x, y - c.y);
-				if (!nearest || d < nearest.d) nearest = { d, name: o.name };
-			}
-		}
-		assert.ok(nearest, `${c.label}: pools on the map`);
-		assert.doesNotMatch(nearest.name, /Sagefish School/, `${c.label} (${c.x},${c.y}) lies by ${nearest.name}`);
-	}
-});
-
-// Every farming loop of every profession guide (`loop <zone> lvl <n> … at …`: Fishing's rounds of stands) names
-// the least character level safe along its whole walk (`lvl`; loop.js roundLevel: no creature that can reach it
-// more than a level above the player, no elite by it; the engine takes no loop above the player) and never passes a
-// town of the other faction, for every faction it is for. Catches a hand edit or a generator change that sends a
-// player at creatures 2+ levels above them.
-test('every farming loop names the least level safe along its walk and keeps clear of elites and the other faction\'s towns', { skip: hasData ? false : 'data/forever not built' }, () => {
-	const { context, zoneName } = require('../tools/lib/professions/gathering/common');
-	const { roundLevel } = require('../tools/lib/professions/gathering/loop');
-	const ctx = context(DATA);
-	const byName = {};
-	for (const id of Object.keys(ctx.data.zones || {})) byName[zoneName(ctx, Number(id))] = Number(id);
-	for (const id of Object.keys(T.ZONES)) byName[zoneName(ctx, Number(id))] = Number(id);
-	const bad = [];
-	let loops = 0;
-	const dir = path.join(ROOT, 'guides', 'forever', 'professions');
-	for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.guide'))) {
-		for (const line of fs.readFileSync(path.join(dir, file), 'utf8').split('\n')) {
-			const m = line.match(/^ {2}loop (.+?) lvl (\d+) (.*?) r \d+ at (.+)$/);
-			if (!m) continue;
-			loops++;
-			const zone = byName[m[1]];
-			assert.ok(zone, `${file}: unknown zone in ${line}`);
-			const live = /(^| )live( |$)/.test(m[3]);
-			const only = (m[3].match(/ only (\S+)/) || [])[1] || '';
-			const stops = m[4].split(' ').map((p) => ({ pt: ctx.project.point(zone, ...p.split(',').map(Number), live ? 'l' : 'e') }));
-			const sides = (only.match(/\b(Alliance|Horde)\b/g) || []).filter((s, i, a) => a.indexOf(s) === i);
-			for (const f of sides.length ? sides : ['Alliance', 'Horde']) {
-				const need = roundLevel(ctx, zone, stops, f);
-				if (need === null || need > Number(m[2])) bad.push(`${file} ${m[1]} (${f}): lvl ${m[2]}, the walk ${need === null ? 'passes an elite or a town of the other faction' : `asks ${need}`}`);
-			}
-		}
-	}
-	assert.ok(loops > 80, `${loops} loops`);
-	assert.deepEqual(bad, []);
-});
-
-// Every gathering area of every profession guide (`area <zone> "<name>" lvl <n> … at …`) holds no node by an
+// Every gathering area of every profession guide (`area <zone> "<name>" lvl <n> … dots …`) holds no node by an
 // elite or a town of the other faction, and most of its nodes (areas.js levelShare) are safe at its `lvl`
-// (loop.js pointLevels), for every faction it is for: the engine offers no area above the player. Its nodes: the
-// spawn points of the kinds it names (`nodes`, gathering-nodes.json) inside its outline; an area naming none
-// (Skinning's beasts) is checked at its outline's corners drawn halfway to its middle.
+// (loop.js pointLevels), for every faction it is for: the engine offers no area above the player.
 test('every gathering area names a level its nodes are safe at and holds none by an elite or the other faction\'s town', { skip: hasData ? false : 'data/forever not built' }, () => {
 	const { context, zoneName } = require('../tools/lib/professions/gathering/common');
 	const { pointLevels } = require('../tools/lib/professions/gathering/loop');
 	const { DEFAULTS } = require('../tools/lib/professions/gathering/areas');
-	const N = require('../tools/lib/professions/gathering/nodes');
 	const ctx = context(DATA);
-	const table = N.load();
 	const byName = {};
 	for (const id of Object.keys(ctx.data.zones || {})) byName[zoneName(ctx, Number(id))] = Number(id);
 	for (const id of Object.keys(T.ZONES)) byName[zoneName(ctx, Number(id))] = Number(id);
-	const inside = (poly, x, y) => {
-		let c = false;
-		for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-			const [ax, ay] = poly[i];
-			const [bx, by] = poly[j];
-			if (ay > y !== by > y && x < ((bx - ax) * (y - ay)) / (by - ay) + ax) c = !c;
-		}
-		return c;
-	};
 	const bad = [];
 	let areas = 0;
 	const dir = path.join(ROOT, 'guides', 'forever', 'professions');
 	for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.guide'))) {
 		for (const line of fs.readFileSync(path.join(dir, file), 'utf8').split('\n')) {
-			const m = line.match(/^ {2}area (.+?) "([^"]+)"(.*?) lvl (\d+) (.*?) at (.+)$/);
+			const m = line.match(/^ {2}area (.+?) "([^"]+)"(.*?) lvl (\d+) (.*?) at (.+?) dots (.+)$/);
 			if (!m) continue;
 			areas++;
 			const zone = byName[m[1]];
 			assert.ok(zone, `${file}: unknown zone in ${line}`);
 			const live = / live /.test(` ${m[5]} `);
 			const only = (m[5].match(/ ?only (\S+)/) || [])[1] || '';
-			const kinds = ((m[5].match(/ ?nodes "([^"]+)"/) || [])[1] || '').split(',').filter(Boolean);
-			const poly = m[6].split(' ').map((p) => p.split(',').map(Number));
-			let pts = [];
-			const z = table.maps[zone];
-			for (const k of kinds) {
-				const spawns = z && z.kinds[k] ? z.kinds[k].pts.split(' ').map((s) => s.split(',').map(Number)) : [];
-				for (const [x, y] of spawns) {
-					const pt = ctx.project.point(zone, x, y, z.f || 'e');
-					const own = live ? [x, y] : [pt.x, pt.y];
-					if (inside(poly, own[0], own[1])) pts.push({ pt });
-				}
-			}
-			if (!kinds.length) {
-				const mx = poly.reduce((s, p) => s + p[0], 0) / poly.length;
-				const my = poly.reduce((s, p) => s + p[1], 0) / poly.length;
-				pts = poly.map(([x, y]) => ({ pt: ctx.project.point(zone, (x + mx) / 2, (y + my) / 2, live ? 'l' : 'e') }));
-			}
-			if (!pts.length) {
-				bad.push(`${file} ${m[1]} "${m[2]}": none of its nodes (${kinds.join(', ')}) inside its outline`);
-				continue;
-			}
+			const dots = m[7].split(' ').map((p) => ({ pt: ctx.project.point(zone, ...p.split(',').map(Number), live ? 'l' : 'e') }));
 			const sides = (only.match(/\b(Alliance|Horde)\b/g) || []).filter((s, i, a) => a.indexOf(s) === i);
 			for (const f of sides.length ? sides : ['Alliance', 'Horde']) {
-				const lv = pointLevels(ctx, zone, pts, f);
+				const lv = pointLevels(ctx, zone, dots, f);
 				const over = lv.filter((l) => l === null || l > Number(m[4])).length;
-				if (lv.includes(null) || over > pts.length * (1 - DEFAULTS.levelShare) + 1) bad.push(`${file} ${m[1]} "${m[2]}" (${f}): lvl ${m[4]}, nodes ${lv.join(',')}`);
+				if (lv.includes(null) || over > dots.length * (1 - DEFAULTS.levelShare) + 1) bad.push(`${file} ${m[1]} "${m[2]}" (${f}): lvl ${m[4]}, nodes ${lv.join(',')}`);
 			}
 		}
 	}

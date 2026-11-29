@@ -1,11 +1,14 @@
 'use strict';
-// Fishing + Cooking's waters (guides/forever/professions/fishing-cooking.guide, tools/lib/professions/
-// pair-fishing.js over gathering/fish-rounds.js): every stand of every loop is safe for the side the loop is
-// offered to (never within reach of the other faction's towns and guards, its level at least what the
-// hostile creatures by its stands ask, an elite counting three levels higher), and from where each faction
-// levels in a band, the one water the arrow picks (the engine's rule: travel from where the player is plus
-// the laps left times the lap, never a loop two or more levels above the player while another is not) is
-// the nearby water of that faction. They read the committed guide and data/forever.
+// The fishing guides' waters (guides/forever/professions/fishing.guide and fishing-cooking.guide, written by
+// tools/lib/professions/gathering/steps.js and pair-fishing.js over gathering/fish-waters.js): each water is an
+// `area` line with `skill`, the Fishing rank it is offered from. Fitz's rules for them (2026-11-28):
+//   1. a water is offered only from the skill at which it loses no fish (the server's base skill + 95, a subzone's
+//      own where it has one), counting a lure only where the guide has the player put one on the pole;
+//   2. it is safe for the side and level it names (the builder's own derivation agrees with the line);
+//   3. nearest first: from where a side levels, the nearest water its skill and level reach is that side's, never a
+//      capital far off while a nearer one qualifies (the Falfarren River report: Fishing 135, level 27, Horde, east
+//      Ashenvale was sent to Orgrimmar).
+// They read the committed guides and data/forever.
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
@@ -13,30 +16,39 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { DATA, needs } = require('./helpers/data');
 
-const GUIDE = path.join(__dirname, '..', 'guides', 'forever', 'professions', 'fishing-cooking.guide');
-const skip = needs('npcs.json', 'items.json', 'zones.json', 'map-frames.json');
-const RUN = 7;
-const CROSS_SECONDS = 3600; // another continent: a boat or zeppelin and the rides around it
+const DIR = path.join(__dirname, '..', 'guides', 'forever', 'professions');
+const skip = needs('npcs.json', 'items.json', 'zones.json', 'map-frames.json', 'objects.json');
+const LURES = { 6529: 25, 6530: 50, 6532: 75, 6533: 100 };
 
-// The guide's steps with their loops: { title, only, count, skill, stand, loops: [{ zone, lvl, lap, per, only,
-// live, pts }] }. `skill`: the Fishing skill a fish step's collect asks; `stand`: it goes to one stand (`goto`).
-function fishingSteps() {
+// A guide's steps: { title, section, only, lure (the bonus of the lure the section has put on the pole by then),
+// target (skill Fishing N), collect: { item, count, skill }, waters: [{ zone, name, near, lvl, skill, only, live,
+// items, nodes, poly }] }.
+function stepsOf(file) {
 	const out = [];
-	for (const l of fs.readFileSync(GUIDE, 'utf8').split('\n')) {
+	let lure = 0;
+	let s = null;
+	for (const l of fs.readFileSync(path.join(DIR, file), 'utf8').split('\n')) {
+		if (/^section /.test(l)) lure = 0;
 		const m = /^step (.*)$/.exec(l);
-		if (m) out.push({ title: m[1], only: null, count: null, skill: null, stand: false, loops: [] });
-		const s = out[out.length - 1];
+		if (m) {
+			s = { title: m[1], only: null, lure, target: null, collect: null, waters: [] };
+			out.push(s);
+			continue;
+		}
 		if (!s) continue;
 		const only = /^ {2}only (.+)$/.exec(l);
 		if (only) s.only = only[1];
-		const c = /^ {2}collect \d+ x(\d+) .*?gather Fishing (\d+)/.exec(l);
-		if (c && s.count === null) {
-			s.count = Number(c[1]);
-			s.skill = Number(c[2]);
+		const use = /^ {2}use (\d+) anywhere/.exec(l);
+		if (use && LURES[use[1]]) lure = LURES[use[1]];
+		const sk = /^ {2}skill Fishing (\d+)/.exec(l);
+		if (sk) s.target = Number(sk[1]);
+		const c = /^ {2}collect (\d+) x(\d+)(?: quest \d+)?(?: gather Fishing (\d+))?/.exec(l);
+		if (c && !s.collect) s.collect = { item: Number(c[1]), count: Number(c[2]), skill: Number(c[3] || 0) };
+		const a = /^ {2}area (.+?) "([^"]+)"( near)? lvl (\d+) .*?(?:items ([\d,]+) )?(?:only (\S+) )?(live )?(?:respawn \d+ )?skill (\d+)(?: nodes "([^"]+)")? at (.+)$/.exec(l);
+		if (/^ {2}area /.test(l)) {
+			assert.ok(a, `${file}: ${s.title}: unreadable area line ${l.slice(0, 100)}`);
+			s.waters.push({ zone: a[1], name: a[2], near: !!a[3], lvl: Number(a[4]), items: (a[5] || '').split(',').filter(Boolean).map(Number), only: a[6] || null, live: !!a[7], skill: Number(a[8]), nodes: a[9] ? a[9].split(',') : [], poly: a[10].split(' ').map((p) => p.split(',').map(Number)) });
 		}
-		if (/^ {2}goto /.test(l)) s.stand = true;
-		const loop = /^ {2}loop (.+?) lvl (\d+) lap (\d+) (?:gain|yield) ([\d.]+) only (\S+)( live)? r \d+ at (.+)$/.exec(l);
-		if (loop) s.loops.push({ zone: loop[1], lvl: Number(loop[2]), lap: Number(loop[3]), per: Number(loop[4]), only: loop[5], live: !!loop[6], pts: loop[7].split(' ').map((p) => p.split(',').map(Number)) });
 	}
 	return out;
 }
@@ -55,107 +67,130 @@ function world() {
 	if (cache) return cache;
 	const { context } = require('../tools/lib/professions/gathering/common');
 	const ctx = context(DATA);
-	const maps = new Map(Object.values(ctx.data.zones).map((z) => [z.name, z.id]));
-	cache = { ctx, maps, steps: fishingSteps() };
+	const maps = new Map(Object.values(ctx.data.zones).filter((z) => !z.system).map((z) => [z.name, z.id]));
+	cache = { ctx, maps, guides: { fishing: stepsOf('fishing.guide'), 'fishing-cooking': stepsOf('fishing-cooking.guide') } };
 	return cache;
 }
+const centre = (w, water) => {
+	const map = w.maps.get(water.zone);
+	const x = water.poly.reduce((s, p) => s + p[0], 0) / water.poly.length;
+	const y = water.poly.reduce((s, p) => s + p[1], 0) / water.poly.length;
+	return w.ctx.project.point(map, x, y, water.live ? 'l' : 'e');
+};
 
-const stopsOf = (w, loop) => loop.pts.map(([x, y]) => ({ pt: w.ctx.project.point(w.maps.get(loop.zone), x, y, loop.live ? 'l' : 'e') }));
+test('fishing guides: every water is offered from its no-getaway skill less the lure on the pole, never lower, and opens before its step ends', { skip }, () => {
+	const FW = require('../tools/lib/professions/gathering/fish-waters');
+	const w = world();
+	const bad = [];
+	let seen = 0;
+	for (const [file, steps] of Object.entries(w.guides)) {
+		for (const s of steps) {
+			for (const water of s.waters) {
+				seen++;
+				const map = w.maps.get(water.zone);
+				assert.ok(map, `${file}: unknown zone ${water.zone}`);
+				const zoneFull = FW.fullOf(map);
+				if (!zoneFull) bad.push(`${file}: ${s.title}: ${water.name} (${water.zone}) has no known fishing level`);
+				// Its skill is at least the zone's level less the lure the section put on the pole (a subzone of its own may ask more).
+				else if (water.skill < Math.max(1, zoneFull - s.lure)) bad.push(`${file}: ${s.title}: ${water.name} (${water.zone}) offered from ${water.skill}; it loses fish below ${zoneFull}${s.lure ? ` (${zoneFull - s.lure} with the lure)` : ''}`);
+				if (s.target && water.skill >= s.target) bad.push(`${file}: ${s.title}: ${water.name} opens only at ${water.skill}`);
+			}
+		}
+	}
+	assert.ok(seen > 100, `${seen} waters`);
+	assert.deepEqual(bad, []);
+});
 
-test('every stand of every fishing loop is safe for the side it is offered to', { skip }, () => {
-	const { pointLevels } = require('../tools/lib/professions/gathering/loop');
+test('fishing guides: every water is the builder\'s own (fish-waters.js) for each side it names, at the level it says: safe there', { skip }, () => {
+	const FW = require('../tools/lib/professions/gathering/fish-waters');
 	const w = world();
 	const bad = [];
 	const seen = new Set();
-	for (const s of w.steps) {
-		for (const loop of s.loops) {
-			const key = `${loop.zone}|${loop.only}|${loop.pts.join(' ')}`;
-			if (seen.has(key)) continue;
-			seen.add(key);
-			assert.ok(w.maps.has(loop.zone), `unknown zone ${loop.zone}`);
-			for (const faction of ['Alliance', 'Horde'].filter((f) => loop.only.split(',').includes(f))) {
-				pointLevels(w.ctx, w.maps.get(loop.zone), stopsOf(w, loop), faction, { strict: true }).forEach((lv, i) => {
-					if (lv === null) bad.push(`${s.title}: ${loop.zone} ${loop.pts[i]} is within reach of the ${faction === 'Alliance' ? 'Horde' : 'Alliance'}'s town or guards`);
-					else if (lv > loop.lvl) bad.push(`${s.title}: ${loop.zone} ${loop.pts[i]} asks level ${lv}, the loop says ${loop.lvl}`);
-				});
+	for (const [file, steps] of Object.entries(w.guides)) {
+		for (const s of steps) {
+			for (const water of s.waters) {
+				const map = w.maps.get(water.zone);
+				for (const faction of ['Alliance', 'Horde'].filter((f) => takes(water.only, 'Human', f) || takes(water.only, 'Orc', f) || takes(water.only, 'Skyborne', f))) {
+					const key = `${map}|${water.name}|${water.near}|${faction}|${water.lvl}`;
+					if (seen.has(key)) continue;
+					seen.add(key);
+					const pagle = (require('../tools/lib/professions/gathering/fishing').PAGLE_FISH.find((f) => water.items.length === 1 && f.item === water.items[0]) || {}).object || null;
+					const own = FW.waters(w.ctx, map, faction, pagle).find((x) => x.name === water.name && x.near === water.near);
+					if (!own) bad.push(`${file}: ${s.title}: ${water.zone} "${water.name}" is no water of the ${faction}'s`);
+					else if (own.level > water.lvl) bad.push(`${file}: ${s.title}: ${water.zone} "${water.name}" asks level ${own.level} for the ${faction}, the line says ${water.lvl}`);
+				}
 			}
 		}
 	}
 	assert.deepEqual(bad, []);
 });
 
-// From where each side levels in a band: [the fish step ("<fish>@<the Fishing skill it asks>"), faction, race,
-// level, zone, x, y (Era), the water picked].
-const FROM = [
-	['Raw Longjaw Mud Snapper@75', 'Alliance', 'Human', 12, 'Elwynn Forest', 42, 65, 'Stormwind City'],
-	['Raw Longjaw Mud Snapper@75', 'Alliance', 'Dwarf', 12, 'Loch Modan', 35, 45, 'Loch Modan'],
-	['Raw Longjaw Mud Snapper@75', 'Alliance', 'NightElf', 12, 'Darkshore', 37, 44, 'Darnassus'],
-	['Raw Longjaw Mud Snapper@75', 'Horde', 'Orc', 12, 'Durotar', 52, 42, 'Orgrimmar'],
-	['Raw Longjaw Mud Snapper@75', 'Horde', 'Undead', 12, 'Tirisfal Glades', 60, 52, 'Silverpine Forest'],
-	['Raw Longjaw Mud Snapper@75', 'Horde', 'Tauren', 12, 'Mulgore', 47, 58, 'Thunder Bluff'],
-	['Raw Bristle Whisker Catfish@130', 'Alliance', 'Human', 22, 'Redridge Mountains', 30, 45, 'Redridge Mountains'],
-	// From the Barrens: Stonetalon's lake by Sun Rock Retreat, the band's catfish water, a short ride west.
-	['Raw Bristle Whisker Catfish@130', 'Horde', 'Orc', 22, 'The Barrens', 52, 30, 'Stonetalon Mountains'],
-	['Raw Mithril Head Trout@205', 'Horde', 'Orc', 32, 'Desolace', 25, 72, 'Desolace'],
-	// Feralas to 300: Redgill and Nightfin Snapper water by Feathermoon and by Camp Mojache.
-	['Raw Redgill@255', 'Alliance', 'Human', 45, 'Feralas', 31, 45, 'Feralas'],
-	['Raw Redgill@255', 'Horde', 'Orc', 45, 'Feralas', 75, 44, 'Feralas'],
-];
-
-// The fish step ("Fish 25 Raw Longjaw Mud Snapper", `collect … gather Fishing 75`) of a fish and skill.
-const isFishStep = (st, key) => {
-	const [fish, skill] = key.split('@');
-	// The row may end in where the spell is (" · Fishing: Professions tab …", describe.js withSpellWhere).
-	return new RegExp(`^Fish \\d+ ${fish}( · |$)`).test(st.title) && st.skill === Number(skill);
-};
-
-// Every race of each side, and each fish step a character of it takes: it has a water (a loop the race may take,
-// or the one stand the step goes to). The steps a race cannot take (another starting area's) are passed over.
-const RACES = { Alliance: ['Human', 'Dwarf', 'Gnome', 'NightElf', 'Skyborne'], Horde: ['Orc', 'Troll', 'Tauren', 'Undead', 'Skyborne'] };
-test('every race of each side has a safe water for every fish step it takes', { skip }, () => {
+// Subzones with a base skill of their own (Jademir Lake, Azshara's Bay of Storms...: 425) are never offered.
+test('fishing guides: no water in a subzone that loses fish below 425 (Jademir Lake, Azshara\'s coves)', { skip }, () => {
+	const FW = require('../tools/lib/professions/gathering/fish-waters');
 	const w = world();
-	const fishSteps = w.steps.filter((s) => /^Fish \d+ /.test(s.title) && s.skill !== null);
-	assert.ok(fishSteps.length >= 8, `${fishSteps.length} fish steps`);
+	for (const [file, steps] of Object.entries(w.guides)) for (const s of steps) for (const water of s.waters) assert.ok(!['Jademir Lake', "Hetaera's Clutch", 'Bay of Storms', "Scalebeard's Cave"].includes(water.name), `${file}: ${s.title}: ${water.name}`);
+	assert.equal(FW.FULL_BY_AREA[1112], 425);
+});
+
+// Every race of each side has a water for every fishing step it takes (skill and fish steps), and every water of a
+// fish step gives that fish (fish-waters.js: its catches, a pool of it, or the fish's own fishing location).
+const RACES = { Alliance: ['Human', 'Dwarf', 'Gnome', 'NightElf', 'Skyborne'], Horde: ['Orc', 'Troll', 'Tauren', 'Undead', 'Skyborne'] };
+test('fishing guides: every race of each side has a water for every fishing step it takes', { skip }, () => {
+	const FW = require('../tools/lib/professions/gathering/fish-waters');
+	const { PAGLE_FISH } = require('../tools/lib/professions/gathering/fishing');
+	const w = world();
 	const missing = [];
-	for (const [faction, races] of Object.entries(RACES)) {
-		for (const race of races) {
-			const bands = new Set();
-			for (const s of fishSteps.filter((x) => takes(x.only, race, faction))) {
-				bands.add(s.skill);
-				if (!s.stand && !s.loops.some((l) => takes(l.only, race, faction))) missing.push(`${race} ${faction}: ${s.title} (Fishing ${s.skill})`);
+	for (const [file, steps] of Object.entries(w.guides)) {
+		const fishSteps = steps.filter((s) => s.waters.length || /^Fish /.test(s.title));
+		assert.ok(fishSteps.length >= 5, `${file}: ${fishSteps.length} fishing steps`);
+		for (const s of fishSteps) {
+			for (const [faction, races] of Object.entries(RACES)) {
+				for (const race of races) {
+					if (!takes(s.only, race, faction)) continue;
+					if (!s.waters.some((x) => takes(x.only, race, faction))) missing.push(`${file}: ${race} ${faction}: ${s.title}`);
+				}
 			}
-			// Each band of the guide (the start, the capitals, catfish, trout, Feralas) has a fish step for the race.
-			for (const b of [1, 75, 130, 205, 255]) if (![...bands].some((x) => x === b)) missing.push(`${race} ${faction}: no fish step at Fishing ${b}`);
+			if (!s.collect || !s.collect.item || PAGLE_FISH.some((f) => f.item === s.collect.item)) continue;
+			for (const x of s.waters) {
+				const faction = (x.only || '').includes('Horde') ? 'Horde' : 'Alliance';
+				const own = FW.waters(w.ctx, w.maps.get(x.zone), faction).find((o) => o.name === x.name && o.near === x.near);
+				if (!own || !FW.bites(own, s.collect.item)) missing.push(`${file}: ${s.title}: ${x.name} (${x.zone}) gives no ${s.collect.item}`);
+			}
 		}
 	}
 	assert.deepEqual(missing, []);
 });
 
-test('from where each side levels in a band, the arrow picks the nearby water of that side, safe at the player\'s level', { skip }, () => {
+// From where a side levels: [guide, the step's row, faction, race, level, Fishing skill, zone, x, y (Era), the zone of
+// the water the nearest-first list puts first, and a zone that must not be first].
+const FROM = [
+	// Fitz's try11 report: Fishing 135, level 27, Horde, at the Falfarren River in east Ashenvale.
+	['fishing', /^Fish lakes and coasts until 150\b/, 'Horde', 'Orc', 27, 135, 'Ashenvale', 62.2, 71.0, 'Ashenvale', 'Orgrimmar'],
+	['fishing', /^Fish lakes and coasts until 150\b/, 'Alliance', 'Dwarf', 15, 90, 'Loch Modan', 41.3, 38.8, 'Loch Modan'],
+	['fishing', /^Fish lakes and coasts until 75\b/, 'Horde', 'Orc', 60, 1, 'Orgrimmar', 69.5, 29.1, 'Durotar'],
+	['fishing', /^Fish lakes and coasts until 75\b/, 'Alliance', 'Human', 60, 1, 'Stormwind City', 55.0, 69.4, 'Elwynn Forest'],
+	['fishing', /^Fish lakes and coasts until 300\b/, 'Horde', 'Tauren', 50, 260, 'Feralas', 74.8, 43.0, 'Feralas'],
+	['fishing', /^Fish lakes and coasts until 300\b/, 'Alliance', 'NightElf', 48, 285, 'Feralas', 30.6, 43.3, 'Feralas'],
+	['fishing-cooking', /^Fish \d+ Raw Bristle Whisker Catfish/, 'Horde', 'Orc', 27, 135, 'Ashenvale', 62.2, 71.0, 'Ashenvale', 'Orgrimmar'],
+];
+test('fishing guides: from where each side levels, the nearest water its skill and level reach is first (the Falfarren River report)', { skip }, () => {
 	const { dist } = require('../tools/lib/route/geo');
 	const w = world();
-	const got = [];
-	for (const [prefix, faction, race, level, zone, x, y, want] of FROM) {
-		const s = w.steps.find((st) => isFishStep(st, prefix) && takes(st.only, race, faction));
-		assert.ok(s, `${prefix} for ${race} ${faction}`);
-		const at = w.ctx.project.point(w.maps.get(zone), x, y, 'e');
-		const open = s.loops.filter((l) => takes(l.only, race, faction));
-		assert.ok(open.length, `${s.title}: no water for ${race} ${faction}`);
-		// Never a loop two or more levels above the player while another is not (the engine's rule).
-		const fit = open.filter((l) => l.lvl <= level);
-		const pool = fit.length ? fit : open;
-		const seconds = (l) => {
-			const first = stopsOf(w, l)[0].pt;
-			const travel = first.c === at.c ? dist(at, first) / RUN : CROSS_SECONDS;
-			return travel + (s.count / l.per) * l.lap;
-		};
-		const pick = pool.slice().sort((a, b) => seconds(a) - seconds(b))[0];
-		assert.ok(pick.lvl <= level, `${s.title} from ${zone}: ${pick.zone} asks level ${pick.lvl}`);
-		// A water of the player's level on their own continent wins over any across the sea.
-		const first = stopsOf(w, pick)[0].pt;
-		if (fit.some((l) => stopsOf(w, l)[0].pt.c === at.c)) assert.equal(first.c, at.c, `${s.title} from ${zone}: ${pick.zone} is on another continent`);
-		got.push([prefix, race, zone, pick.zone]);
-		if (want) assert.equal(pick.zone, want, `${s.title} from ${zone} (${race})`);
+	for (const [file, row, faction, race, level, skill, zone, x, y, want, not] of FROM) {
+		const s = w.guides[file].find((st) => row.test(st.title) && takes(st.only, race, faction) && st.waters.length);
+		assert.ok(s, `${file}: ${row} for ${race} ${faction}`);
+		const map = w.maps.get(zone);
+		const live = map >= 1453 && map <= 1458;
+		const at = w.ctx.project.point(map, x, y, live ? 'l' : 'e');
+		const open = s.waters.filter((x) => takes(x.only, race, faction) && x.lvl <= level && x.skill <= skill);
+		assert.ok(open.length, `${s.title}: no water for ${race} ${faction} at level ${level}, skill ${skill}`);
+		const near = open
+			.map((x) => ({ x, c: centre(w, x) }))
+			.filter((o) => o.c.c === at.c)
+			.sort((a, b) => dist(at, a.c) - dist(at, b.c));
+		assert.ok(near.length, `${s.title}: no water on ${zone}'s continent`);
+		assert.equal(near[0].x.zone, want, `${s.title} from ${zone}: first ${near[0].x.zone} "${near[0].x.name}"`);
+		if (not) assert.notEqual(near[0].x.zone, not);
 	}
-	assert.equal(got.length, FROM.length);
 });

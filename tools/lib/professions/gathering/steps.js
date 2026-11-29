@@ -40,8 +40,8 @@ const GET_AREAS = 3;
 
 // The header's last paragraph: how a gathering step's areas are chosen (build.js, areas.js).
 const AREAS_NOTE = 'Each gathering step offers areas to roam with the most of what the skill can gather (the server\'s own spawns, how often each is up, and what players\' recorded gathers gave): the window lists those for your level, best first, the arrow leads to the one you pick and rests once you are in it, never among creatures two or more levels above you, and away from the other faction\'s towns and guards. Waypoints are Era-frame; a map without one (Zephras Isle) compiles live.';
-// Fishing's: how its rounds of stands are chosen (fish-rounds.js).
-const LOOPS_NOTE = 'Each gathering step offers farming loops through the densest ground of what the skill can gather (the server\'s own spawns, how often each is up, and what players\' recorded gathers gave): the arrow takes the one that gets you there soonest from where you are, never among creatures two or more levels above you, and away from the other faction\'s towns and guards. Waypoints are Era-frame; a map without one (Zephras Isle) compiles live.';
+// Fishing's: how its waters are chosen (fish-waters.js).
+const WATERS_NOTE = "Each fishing step offers waters: the subzones and shores where players' recorded catches and the zone's fishing pools are, each with the Fishing skill from which no fish get away there (the server's base skill + 95, counting the lure the stretch puts on the pole). The window lists those your skill and level reach, nearest first and the water you stand in first; the arrow leads to the one you pick and rests once you are in it, never among creatures two or more levels above you, and away from the other faction's towns and guards. Waypoints are Era-frame; a map without one (Zephras Isle) compiles live.";
 
 function comment(text) {
 	const out = [''];
@@ -176,82 +176,16 @@ function renderRoute(ctx, prof, route) {
 		step('level', `Reach level ${n}`, tip, [`  level ${n}`]);
 		charLevel = n;
 	};
-	// Fishing: each route water's round (fish-rounds.js: the stands players fished from, kept away from hostile
-	// creatures above the band, the other faction's towns and guards, and boat docks) as a farming loop.
-	const FR = P === 'Fishing' ? require('./fish-rounds') : null;
+	// Fishing: each skill step's waters (fish-waters.js: subzones and shores by the stands players fished from and the
+	// zone's pools, the least character level safe at each), every one of the side's zones whose water loses no fish
+	// at the step's skill counting the lure the section puts on the pole (`poleLure`, a `use` of a lure).
 	const F = P === 'Fishing' ? require('./fishing') : null;
-	const fishWatersAt = new Map();
-	const fishWaters = (from, e) => {
-		if (fishWatersAt.has(e)) return fishWatersAt.get(e);
-		// A round asks at least the route's level and the zone's own (its creatures' lowest: a level-21 round in
-		// Desolace, whose creatures start at 30, would undersell it). Its stands are weighed by the fish of the
-		// Fishing + Cooking band the skill is in (fish-rounds.js BANDS), as the paired guide weighs them.
-		const pair = FR.BANDS.find((b) => b.from <= from && from < b.to) || {};
-		const bandIn = (map) => ({ from, to: e.gather, level: Math.max(e.level || 1, (ZONES[map] || {}).min || 1), want: pair.want || [] });
-		const out = [];
-		for (const side of FACTIONS) {
-			for (const name of (e.zones || {})[side] || []) {
-				const map = zoneId(ctx, name, true);
-				const band = bandIn(map);
-				let w = null;
-				let why = 'its round has fewer than two stops';
-				try {
-					w = FR.asLoop(ctx, band, side, FR.roundAt(ctx, map, side, band));
-					if (!w) why = 'its walk passes the other faction\'s towns';
-				} catch (err) {
-					why = err.message;
-					w = null;
-				}
-				if (!w || w.stops.length < 2) {
-					notes.push(`Fishing ${from}-${e.gather}: ${name} has no safe round for the ${side} (${why})`);
-					continue;
-				}
-				// One loop per side: each keeps its own `only` (Zephras Isle's: Skyborne of that side).
-				out.push(w);
-			}
-		}
-		fishWatersAt.set(e, out);
-		return out;
-	};
-	const CATCH_SECONDS = 15;
-	const LURE_SECONDS = 600;
-	// Artisan Fishing: the fishing trainer's errand to Nat Pagle when the data makes it his quest's prerequisite,
-	// Nat Pagle's quest, his four fish (each at its fishing location, fishing.js), the hand-in. With no prerequisite
-	// in the data (Forever: he offers it from level 35, players' recordings) the route goes straight to him.
-	const pagleSteps = (e) => {
-		const pagle = ctx.data.quest(6607);
-		const firsts = { Alliance: 6609, Horde: 6608 };
-		const placeOf = (npc) => {
-			const n = ctx.data.npc(npc);
-			const map = Object.keys(n.spawns || {})[0];
-			return `${n.name}, ${zoneName(ctx, Number(map))}`;
-		};
-		const pre = new Set([...(pagle.pre || []), ...(pagle.preAny || []), ...(pagle.preAll || [])].map(Number));
-		const errand = FACTIONS.filter((side) => pre.has(firsts[side]));
-		for (const side of errand) {
-			const q = ctx.data.quest(firsts[side]);
-			step('quest', `Accept ${q.title} · ${placeOf(q.start.npc[0])}`, 'The fishing trainer sends you to Nat Pagle, who teaches Artisan.', [`  only ${side}`, `  accept ${q.id}`]);
-		}
-		for (const side of errand) step('quest', `Hand in ${ctx.data.quest(firsts[side]).title} · Nat Pagle, island off Dustwallow Marsh`, 'His island lies off the east coast, south of Theramore.', [`  only ${side}`, `  turnin ${firsts[side]}`]);
-		step('quest', `Accept ${pagle.title} · Nat Pagle, island off Dustwallow Marsh`, errand.length ? 'Four fish, each from its own water; about one catch in five brings it up there.' : 'His island lies off the east coast, south of Theramore. Four fish, each from its own water.', [`  accept 6607`]);
-		for (const f of F.PAGLE_FISH) {
-			const item = itemName(f.item);
-			const w = (e.where || {})[f.item] || {};
-			if (f.full > 225) step('buy', `Buy 2 ${itemName(F.BRIGHT_BAUBLES)}`, `Fish get away in ${zoneName(ctx, f.zone)} below skill ${f.full}; a lure adds 75 for ten minutes.`, [`  buy ${F.BRIGHT_BAUBLES} x2 nearest`]);
-			const per = FACTIONS.map((side) => ({ side, c: F.spot(ctx, f, F.anchorFor(ctx, f, side), side) }));
-			if (per.some((p) => !p.c)) errs.push(`no ${item} spot in ${zoneName(ctx, f.zone)}`);
-			else {
-				const same = Math.hypot(per[0].c.pt.x - per[1].c.pt.x, per[0].c.pt.y - per[1].c.pt.y) < 1;
-				for (const p of same ? [per[0]] : per) step('collect', `Catch a ${item} · ${w[p.side] || w.row || zoneName(ctx, f.zone)}`, w.tip, [...(same ? [] : [`  only ${p.side}`]), `  zone ${zoneName(ctx, f.zone)}`, `  collect ${f.item} x1 quest 6607 @${fmt(p.c.pt.x)},${fmt(p.c.pt.y)}`]);
-			}
-		}
-		step('quest', `Hand in ${pagle.title}`, null, ['  zone Dustwallow Marsh', '  turnin 6607']);
-		const art = (pd.ranks || []).find((x) => x.name === 'Artisan');
-		step('train', `Train Artisan ${P}`, `Nat Pagle teaches it once his quest is done: needs ${P} skill ${art.minSkill} and level ${art.minLevel}.`, [`  train ${pq} Artisan`]);
-	};
+	const FW = P === 'Fishing' ? require('./fish-waters') : null;
+	let poleLure = 0;
 
 	for (const sec of route.sections) {
 		closeVisit();
+		poleLure = 0;
 		out.push('', `section ${P} ${sec.from}-${sec.to}`);
 		for (const e of sec.steps) {
 			if (e.train) {
@@ -326,39 +260,17 @@ function renderRoute(ctx, prof, route) {
 					if (r.focus && lastKind !== 'smelt' && lastKind !== 'station') step('station', `Go to ${/^[aeiou]/i.test(r.focus) ? 'an' : 'a'} ${r.focus.toLowerCase()}`, null, stationLines(r.focus));
 					step('smelt', `Smelt ${e.count} ${itemName(r.item)}s${e.row ? ` · ${e.row}` : ''}`, e.tip, [`  craft ${r.spell} x${e.count}`]);
 					if (e.to) skill = Math.max(skill, e.to);
-				} else if (e.gather && P === 'Fishing' && e.shores) {
-					// Below 75 every catch raises the skill and every starting area's shore loses no fish from 25: one step
-					// per faction whose places are all of its starting areas' shores, the nearest taken (#2529, #976);
-					// Zephras Isle's shore for Skyborne only.
-					if (rank && e.gather > CAP[rank]) errs.push(`${e.gather} is past the ${rank} cap (${CAP[rank]})`);
-					const { RACE_GROUPS, TWO_SIDED, raceCondition } = require('./groups');
-					for (const side of FACTIONS) {
-						const byKey = new Map();
-						for (const g of RACE_GROUPS[side]) {
-							const def = F.START_SPOTS[g.key];
-							const key = `${def.zone}|${def.label}`;
-							if (!byKey.has(key)) byKey.set(key, { def, races: [] });
-							byKey.get(key).races.push(...g.races);
-						}
-						const lines = [];
-						for (const { def, races } of byKey.values()) {
-							const c = F.spot(ctx, def, F.anchorFor(ctx, def, side), side);
-							if (!c) {
-								errs.push(`Fishing: no shore in ${zoneName(ctx, def.zone)}`);
-								continue;
-							}
-							const only = races.every((r) => TWO_SIDED.has(r)) ? ` only ${raceCondition(races, [side])}` : '';
-							lines.push(`  goto ${fmt(c.pt.x)},${fmt(c.pt.y)}${c.pt.f === 'l' ? ' live' : ''} map ${def.zone} "${def.label}"${only}`);
-						}
-						step('gather', `Fish ${e.title || 'here'} until ${e.gather}`, e.tip, [`  only ${side}`, ...(e.how ? [`  note ${e.how}`] : []), ...lines, `  skill ${pq} ${e.gather} nearest`]);
-					}
-					skill = e.gather;
 				} else if (e.gather && P === 'Fishing') {
+					// Every water of the side whose skill (no fish lost, less the lure on the pole) the step reaches, safe at
+					// the step's character levels (`waters`: { minFull, maxFull, maxLevel }); the window offers those the
+					// player's skill and level reach, nearest first.
 					if (rank && e.gather > CAP[rank]) errs.push(`${e.gather} is past the ${rank} cap (${CAP[rank]})`);
-					const waters = fishWaters(skill, e);
-					fishWatersAt.set(e, waters);
-					if (!waters.length) errs.push(`Fishing ${skill}-${e.gather}: no water with a safe round`);
-					step('gather', `Fish ${e.title || 'here'} until ${e.gather}`, e.tip, [...(e.how ? [`  note ${e.how}`] : []), ...waters.map((w) => `  ${FR.loopLine(ctx, w)}`), `  skill ${pq} ${e.gather}`]);
+					const waters = FW.pickAll(ctx, e.waters || {});
+					for (const side of FACTIONS) if (!waters.some((x) => x.factions.includes(side))) errs.push(`Fishing ${skill}-${e.gather}: no safe water for the ${side}`);
+					for (const { w } of waters) if (w.full - poleLure >= e.gather) errs.push(`Fishing ${skill}-${e.gather}: ${w.name} (${zoneName(ctx, w.map)}) opens only at ${w.full - poleLure}`);
+					const gain = Math.round(FW.CATCHES_A_LAP * FW.perCatch(skill, e.gather) * 10) / 10;
+					const lines = waters.map(({ w, factions }) => FW.waterLine(ctx, FW.waterRecord(ctx, w, factions, { skill: w.full - poleLure, value: gain })));
+					step('gather', `Fish lakes and coasts until ${e.gather}`, e.tip, [...(e.how ? [`  note ${e.how}`] : []), ...lines, `  skill ${pq} ${e.gather}`]);
 					skill = e.gather;
 				} else if (e.gather) {
 					const b = bandAt(e.gather, skill);
@@ -380,18 +292,17 @@ function renderRoute(ctx, prof, route) {
 				} else if (e.buy) {
 					step('buy', `Buy ${e.count} ${e.plural || itemName(e.buy)}`, e.tip, [`  buy ${e.buy} x${e.count} nearest`]);
 				} else if (e.lure) {
-					// Enough lures for the next fishing step's catches below its waters' no-getaway skill (ten minutes each).
-					const next = sec.steps[sec.steps.indexOf(e) + 1];
-					const waters = next && next.gather ? fishWaters(skill, next) : [];
-					fishWatersAt.set(next, waters);
-					const full = Math.max(0, ...waters.map((w) => w.full || 0));
-					const to = Math.min(full, next ? next.gather : skill);
-					if (to <= skill) errs.push(`lure ${e.lure} before ${skill}: no water ahead loses fish`);
-					const n = Math.max(1, Math.ceil((F.catches(skill, to) * CATCH_SECONDS) / LURE_SECONDS));
-					step('buy', `Buy ${n} ${e.plural || itemName(e.lure)}`, e.tip || `For the water that loses fish below ${full}: ten minutes each, about ${n} to ${to}.`, [`  buy ${e.lure} x${n} nearest`]);
+					// Enough lures for the section's fishing step: every catch to its end, ten minutes each.
+					const next = sec.steps.slice(sec.steps.indexOf(e) + 1).find((x) => x.gather);
+					if (!next) errs.push(`lure ${e.lure}: no fishing step after it in the section`);
+					if (F.lureSkill(ctx, e.lure) > skill) errs.push(`lure ${e.lure} asks Fishing ${F.lureSkill(ctx, e.lure)}; the route is at ${skill}`);
+					const n = F.luresFor(F.catches(skill, next ? next.gather : skill));
+					step('buy', `Buy ${n} ${n > 1 ? e.plural || itemName(e.lure) : itemName(e.lure)}`, e.tip || `A lure: +${F.LURE_BONUS[e.lure]} Fishing for ten minutes.`, [`  buy ${e.lure} x${n} nearest`]);
 				} else if (e.equip) {
 					step('equip', `Equip the ${itemName(e.equip)}`, e.tip, [`  equip ${e.equip}`]);
 				} else if (e.use) {
+					// A lure on the pole counts in the section's waters' skill.
+					if (F && F.LURE_BONUS[e.use]) poleLure = F.LURE_BONUS[e.use];
 					step('use', e.title || `Use ${/^[aeiou]/i.test(itemName(e.use)) ? 'an' : 'a'} ${itemName(e.use)}`, e.tip, [`  use ${e.use} anywhere`]);
 				} else if (e.level) {
 					reach(e.level, e.tip);
@@ -437,10 +348,10 @@ function renderRoute(ctx, prof, route) {
 					}
 					if (r.minSkill > skill) errs.push(`${r.name} needs skill ${r.minSkill}; the route is at ${skill}`);
 					step('buy', `Buy ${itemName(e.book)}${e.row ? ` · ${e.row}` : ''}`, e.tip, [`  buy ${e.book} x1 nearest`, `  auction ${e.book} x1`]);
-					step('train', `Read ${itemName(e.book)}`, `It teaches ${r.name} ${P}: needs ${P} skill ${r.minSkill} and level ${r.minLevel}.`, [`  train ${pq} ${r.name} "Read ${itemName(e.book)}"`]);
+					step('train', `Read ${itemName(e.book)}`, `Teaches ${r.name} ${P}: skill ${r.minSkill}, level ${r.minLevel}.`, [`  train ${pq} ${r.name} "Read ${itemName(e.book)}"`]);
 					rank = r.name;
 				} else if (e.pagle) {
-					pagleSteps(e);
+					for (const s of F.artisanSteps(ctx)) step('quest', s.title, s.tip, s.lines.map((l) => `  ${l}`));
 					rank = 'Artisan';
 				} else errs.push(`unknown route step ${JSON.stringify(e)}`);
 			}
@@ -452,7 +363,7 @@ function renderRoute(ctx, prof, route) {
 	const L = [header('guide', 'profession gathering build', `tools/lib/professions/routes/${prof.file}.json and data/forever`), `guide forever/professions/${prof.file}`, `title ${route.title || prof.title}`, 'category Professions', ...(route.class ? [`class ${route.class}`] : []), 'coords era', `levels ${route.levels || prof.levels}`, `zone ${route.zone || prof.headerZone}`, ''];
 	for (const para of route.intro || []) L.push(...comment(para), '#');
 	if (VERB[P]) L.push(...comment(AREAS_NOTE));
-	else if (P === 'Fishing') L.push(...comment(LOOPS_NOTE));
+	else if (P === 'Fishing') L.push(...comment(WATERS_NOTE));
 	return { text: `${[...L, ...out].join('\n').replace(/\n+$/, '')}\n`, notes };
 }
 
