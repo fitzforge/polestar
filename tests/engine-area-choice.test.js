@@ -221,6 +221,12 @@ emit(r)`, subzones(list));
 		'{ { 1412, 43, 82, 47, 86, "Camp Narache" }, { 1412, 30, 78, 39, 90, "Bloodhoof Village" } }', [[1412, 45, 84], [1412, 35, 84]]);
 	assert.equal(mesa[0], 'arrived', 'in Camp Narache: in Red Cloud Mesa');
 	assert.notEqual(mesa[1], 'arrived', 'in Bloodhoof Village, outside the outline: not arrived');
+	// The Herbalism guide's Red Cloud Mesa (Gather Peacebloom and Silverleaf until 15, after the starter trim) and Fitz's
+	// camp: its middle (44.5,77) and the corners of where the recordings' 233 zone records put players into Camp Narache.
+	const herbMesa = withMiddle(area(1412, 'Red Cloud Mesa', 1, '49.8,89.5;47.3,73.4;46.3,72.3;36.6,65.7;34.6,73.9;33.6,81.0', ', starter = true, aid = 404'));
+	const camp = arrived([herbMesa], { level: 1, at: [1412, 45, 60] }, '{ { 1412, 43.5, 76.4, 45.1, 78.6, "Camp Narache" } }',
+		[[1412, 44.5, 77], [1412, 43.5, 76.46], [1412, 45.08, 78.55], [1412, 43.5, 78.55], [1412, 45.08, 76.46]]);
+	assert.deepEqual(Object.values(camp), ['arrived', 'arrived', 'arrived', 'arrived', 'arrived'], 'every spot of Camp Narache lies in the trimmed outline');
 	const valley = withMiddle(area(1411, 'Valley of Trials', 2, box(40, 60, 50, 75), ', starter = true, aid = 363'));
 	const trials = arrived([valley], { level: 3, at: [1411, 45, 50], race: 'Orc' },
 		'{ { 1411, 43, 64, 47, 70, "Burning Blade Coven" } }', [[1411, 45, 67], [1411, 45, 50]]);
