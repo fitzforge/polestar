@@ -6329,6 +6329,10 @@ L["%s spawns on your map"] = "Pontos de surgimento de %s no seu mapa"
 -- L["Class quest"] = ""
 -- UI/GuideFrameKindCraft.lua
 
+-- QoL/Disenchant.lua
+L["%s (or %s)"] = "%s (ou %s)"
+L["Disenchants into: %s"] = "Desencanta em: %s"
+
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Voltar para %s"
 -- L["Your own quests as a guide, in a tab of its own: the arrow takes them in the order that gets the most done for the walk, or nearest first, or the most XP a minute (/polestar free). Press again to go back to your guide."] = "Suas próprias missões como guia, em uma aba própria: a seta as leva na ordem que mais rende pelo caminho, ou a mais próxima primeiro, ou mais EXP por minuto (/polestar free). Pressione de novo para voltar ao seu guia."

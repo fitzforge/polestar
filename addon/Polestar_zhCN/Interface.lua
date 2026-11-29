@@ -6317,6 +6317,9 @@ L["%s spawns on your map"] = "%s刷新点显示在地图上"
 -- L["Optional objectives during this step"] = ""
 -- L["Class quest"] = ""
 -- UI/GuideFrameKindCraft.lua
+-- QoL/Disenchant.lua
+L["%s (or %s)"] = "%s（或%s）"
+L["Disenchants into: %s"] = "分解为：%s"
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "返回%s"
