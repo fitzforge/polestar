@@ -299,9 +299,10 @@ function KC.GatherTitle(view)
 	return head, rest, (action and action ~= "") and action or head
 end
 
--- The beasts a Skinning step's areas offer the character, the most first (NodeMap's Engine.StepNodeWants, summed
--- over the areas offered; else the shown areas' candidates' `beasts = "npc:count,…"`), up to three, by name: the
--- English client's in the plural ("Durotar Tigers"), another's as the game names them. -> { name } (maybe empty)
+-- The beasts a Skinning step's areas offer the character, the most first: the areas the window lists (KC.Areas, their
+-- candidates' `beasts = "npc:count,…"`: what the row names is what the player sees offered, never a far zone's), else
+-- every area offered (NodeMap's Engine.StepNodeWants), up to three, by name: the English client's in the plural
+-- ("Durotar Tigers"), another's as the game names them. -> { name } (maybe empty)
 local function plural(name)
 	-- "Chunk of Amber": the head noun takes the plural ("Chunks of Amber").
 	local head, tail = name:match("^(.-)( of .+)$")
@@ -319,17 +320,28 @@ function KC.Beasts(view, goal, areas)
 		if not sum[npc] then order[#order + 1] = npc end
 		sum[npc] = (sum[npc] or 0) + n
 	end
-	local wants = view and Engine.StepNodeWants and Engine.StepNodeWants(view.index)
-	for _, w in ipairs(type(wants) == "table" and wants or {}) do
-		for _, b in ipairs(type(w.beasts) == "table" and w.beasts or {}) do add(b.npc, b.count) end
+	if not areas and view and goal then
+		local a = access()
+		local G = a and a.guide()
+		local step = G and G.steps[view.index]
+		for gi, g in ipairs(step and step.goals or {}) do
+			if g == goal then
+				areas = KC.Areas(view.index, gi, goal)
+				break
+			end
+		end
+	end
+	local cands = goal and goal.candidates or {}
+	for _, ar in ipairs(areas and areas.list or {}) do
+		local c = cands[ar.i]
+		if c and type(c.beasts) == "string" then
+			for npc, n in c.beasts:gmatch("(%d+):(%d+)") do add(npc, n) end
+		end
 	end
 	if #order == 0 then
-		local cands = goal and goal.candidates or {}
-		for _, a in ipairs(areas and areas.list or {}) do
-			local c = cands[a.i]
-			if c and type(c.beasts) == "string" then
-				for npc, n in c.beasts:gmatch("(%d+):(%d+)") do add(npc, n) end
-			end
+		local wants = view and Engine.StepNodeWants and Engine.StepNodeWants(view.index)
+		for _, w in ipairs(type(wants) == "table" and wants or {}) do
+			for _, b in ipairs(type(w.beasts) == "table" and w.beasts or {}) do add(b.npc, b.count) end
 		end
 	end
 	table.sort(order, function(a, b) if sum[a] ~= sum[b] then return sum[a] > sum[b] end return a < b end)

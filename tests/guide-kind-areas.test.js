@@ -198,6 +198,21 @@ emit({ herbs = herbs, skins = rows("areas") })`);
 	], 'an area that names its beasts says them, two at most; one that does not counts them');
 });
 
+test('a Skinning row names the beasts of the areas it lists, never a far area\'s the step also offers', () => {
+	const out = run('', `local goal = E.GetGuide().steps[1].goals[1]
+goal.skill, goal.skillLine = "Skinning", 393
+local cs = goal.candidates
+cs[3].beasts, cs[1].beasts = "2956:30,2959:20", "2959:12"
+local beasts = { [2956] = "Adult Plainstrider", [2959] = "Prairie Stalker", [1513] = "Mangy Duskbat" }
+Polestar.Names.Npc = function(id) return beasts[id] end
+-- Every area offered (the markers' wants) counts a far zone's bats most.
+E.StepNodeWants = function() return { { line = 393, beasts = { { npc = 1513, count = 500 }, { npc = 2956, count = 30 } } } } end
+AREAS.verb = "skin"
+at(1)
+emit({ row = rows("areas")[1].text })`);
+	assert.equal(out.row, 'Skin Prairie Stalkers and Adult Plainstriders', 'the listed areas\' beasts, the most first (32 and 30), no bats');
+});
+
 test('a gathering guide\'s get step: the item\'s row and its areas right under it, no way row, no Auction House way even with one in the data', () => {
 	const out = run('', `at(2)
 local r = rows("get")
