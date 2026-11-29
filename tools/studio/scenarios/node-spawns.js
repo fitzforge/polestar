@@ -57,6 +57,8 @@ const CASES = {
 	'smith-get': OPEN({ guide: 'forever/professions/blacksmithing', title: 'Get', t: 'collect', at: [1412, 45.5, 80.5, 'Mulgore', 'Red Cloud Mesa'],
 		skills: [[BLACKSMITHING, 'Blacksmithing', 1], [MINING, 'Mining', 20]],
 		extra: 'Polestar.Materials.SetWay("forever/professions/blacksmithing", 2835, "gather")' }),
+	fishing: OPEN({ guide: 'forever/professions/fishing', title: 'Fish', at: [1412, 44.0, 63.0, 'Mulgore', 'Stonebull Lake'],
+		skills: [[356, 'Fishing', 1]] }),
 };
 
 const SCALE = (s) => `UIParent:SetScale(${s})
@@ -132,7 +134,7 @@ stub.advance(0.5)`;
 const shots = {};
 const look = skins.pick('polestar', null);
 // Where the minimap shots stand: among the step's spawns (the window's and the map's shots stand in the area).
-const MM_AT = { 'mulgore-copper': [1412, 52.0, 86.0], 'durotar-herbs': [1411, 44.0, 62.0], skinning: [1412, 48.0, 64.0], 'smith-get': [1412, 52.0, 86.0] };
+const MM_AT = { 'mulgore-copper': [1412, 52.0, 86.0], 'durotar-herbs': [1411, 44.0, 62.0], skinning: [1412, 48.0, 64.0], 'smith-get': [1412, 52.0, 86.0], fishing: [1412, 44.0, 63.0] };
 const MOVE = ([map, x, y]) => `stub.world.moveTo(${map}, ${x}, ${y})
 stub.advance(0.5)
 Polestar.Nav.layers.Update()

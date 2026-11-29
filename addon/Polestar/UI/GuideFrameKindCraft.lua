@@ -957,11 +957,13 @@ ns.UI.GuideFrame.Part(function(GF)
 		if type(g) ~= "table" or g.psKind ~= "spawns" then g = { psKind = "spawns" } end
 		g.t, g.index, g.status, g.text = "note", 0, "active", line.text
 		GF.PaintGoalRow(r, g, false)
-		-- Its mark: the minimap's ring, in the text's colour (bright on, dim off).
+		-- A note under the areas (small, muted: it fits one line at the default width); its mark the minimap's ring,
+		-- bright on, dim off.
 		r.Icon:SetTexture(SPAWN_RING)
 		r.Icon:SetTexCoord(0, 1, 0, 1)
-		W.Color(r.Icon, line.on and "text" or "textDim")
-		W.Color(r.Text, line.on and "text" or "textDim")
+		W.Color(r.Icon, line.on and "textDim" or "textMuted")
+		Theme.Font(r.Text, "small")
+		W.Color(r.Text, "textMuted")
 		r.Sub:SetShown(false)
 		r.psIndent = x
 		r.psButton:Refresh()

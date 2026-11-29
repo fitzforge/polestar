@@ -180,7 +180,7 @@ local active, count = {}, 0 -- the stores shown, in key order; their points in a
 local selected = {} -- key -> true, the keys shown
 
 local function decodeInto(s, C, map, frame, digits)
-	local c0, x0, y0 = s.c, s.x, s.y
+	local c0, x0, y0, m0 = s.c, s.x, s.y, s.m
 	for i = 1, #digits - 3, 4 do
 		local a, b, c2, d = digits:byte(i, i + 3)
 		local x = (value[a] * 60 + value[b]) / STEPS * 100
@@ -189,7 +189,7 @@ local function decodeInto(s, C, map, frame, digits)
 		if c then
 			local n = s.n + 1
 			s.n = n
-			c0[n], x0[n], y0[n] = c, wx, wy
+			c0[n], x0[n], y0[n], m0[n] = c, wx, wy, map
 			local gc = s.grid[c]
 			if not gc then
 				gc = {}
@@ -217,7 +217,7 @@ local function storeOf(key)
 	local s = store[key]
 	if s and not s.unresolved then return s end
 	local D, C = ns.NodeData, ns.Compat
-	s = { key = key, n = 0, c = {}, x = {}, y = {}, grid = {} }
+	s = { key = key, n = 0, c = {}, x = {}, y = {}, m = {}, grid = {} }
 	store[key] = s
 	if not (D and C and C.MapToWorld) then
 		s.unresolved = true
@@ -628,9 +628,12 @@ local function drawView(v)
 	local alpha = tonumber(ns.Get("nav.worldPinAlpha")) or 1
 	local C = ns.Compat
 	local n = 0
+	-- A zone map shows its own spawns only (not the neighbours' under its painted edges); the stitched world map all.
+	local own = b and v.mapID or nil
 	-- One point of store s: placed when it falls in the view. -> false once MAX_WORLD are placed.
 	local function place(s, i)
 		if n >= MAX_WORLD then return false end
+		if own and s.m[i] ~= own then return true end
 		local u, w = project(s.c[i], s.x[i], s.y[i])
 		if not (u and u >= u0 and u <= u1 and w >= w0 and w <= w1) then return true end
 		n = n + 1
