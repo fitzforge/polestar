@@ -25,20 +25,20 @@ return {
 	-- {item:6325} Recipe: Brilliant Smallfish · {npc:3029} Sewa Mistrunner · {npc:4574} Lizbeth Cromwell · {npc:5940} Harn Longcast · {npc:3550} Martine Tramblay
 	["Buy {item:6325} · {npc:3029}, {npc:4574}, {npc:5940} or {npc:3550}"] = "",
 
-	-- Step 5: Learn Brilliant Smallfish
-	-- {spell:7751} Brilliant Smallfish
-	["Learn {spell:7751}"] = "",
-	["From the recipe in your bags."] = "",
+	-- Step 5: Use Recipe: Brilliant Smallfish
+	-- {item:6325} Recipe: Brilliant Smallfish
+	["Use {item:6325}"] = "",
+	-- {item:6290} Brilliant Smallfish
+	["It teaches {item:6290}."] = "",
 
 	-- Step 6: Go to a cooking fire
 	["Go to a cooking fire"] = "",
 	-- {item:279981} Basic Campfire Kit
 	["A {item:279981} placed from your bags counts too."] = "",
 
-	-- Step 7: Craft 55 Brilliant Smallfish until 50
+	-- Step 7: Cook 55 Brilliant Smallfish until 50
 	-- {item:6290} Brilliant Smallfish
-	["Craft 55 {item:6290} until 50"] = "",
-	["About 55 crafts."] = "",
+	["Cook 55 {item:6290} until 50"] = "",
 
 	-- Step 8: Get 55 Raw Longjaw Mud Snapper
 	-- {item:6289} Raw Longjaw Mud Snapper
@@ -58,13 +58,15 @@ return {
 	-- {item:6328} Recipe: Longjaw Mud Snapper · {npc:3027} Naal Mistrunner · {npc:4574} Lizbeth Cromwell · {npc:5940} Harn Longcast · {npc:5748} Killian Sanatha · {npc:257006} Nyalah Brightfire
 	["Buy {item:6328} · {npc:3027}, {npc:4574}, {npc:5940}, {npc:5748} or {npc:257006}"] = "",
 
-	-- Step 12: Learn Longjaw Mud Snapper
-	-- {spell:7753} Longjaw Mud Snapper
-	["Learn {spell:7753}"] = "",
-
-	-- Step 14: Craft 55 Longjaw Mud Snapper until 100
+	-- Step 12: Use Recipe: Longjaw Mud Snapper
+	-- {item:6328} Recipe: Longjaw Mud Snapper
+	["Use {item:6328}"] = "",
 	-- {item:4592} Longjaw Mud Snapper
-	["Craft 55 {item:4592} until 100"] = "",
+	["It teaches {item:4592}."] = "",
+
+	-- Step 14: Cook 55 Longjaw Mud Snapper until 100
+	-- {item:4592} Longjaw Mud Snapper
+	["Cook 55 {item:4592} until 100"] = "",
 
 	-- Step 15: Get 53 Raw Bristle Whisker Catfish
 	-- {item:6308} Raw Bristle Whisker Catfish
@@ -80,14 +82,15 @@ return {
 	-- {item:6330} Recipe: Bristle Whisker Catfish · {npc:3027} Naal Mistrunner · {npc:4553} Ronald Burch · {npc:2397} Derak Nightfall · {npc:3029} Sewa Mistrunner · {npc:3497} Kilxx · {npc:260487} Gritta Chumwater
 	["Buy {item:6330} · {npc:3027}, {npc:4553}, {npc:2397}, {npc:3029}, {npc:3497} or {npc:260487}"] = "",
 
-	-- Step 18: Learn Bristle Whisker Catfish
-	-- {spell:7755} Bristle Whisker Catfish
-	["Learn {spell:7755}"] = "",
-
-	-- Step 20: Craft 53 Bristle Whisker Catfish until 150
+	-- Step 18: Use Recipe: Bristle Whisker Catfish
+	-- {item:6330} Recipe: Bristle Whisker Catfish
+	["Use {item:6330}"] = "",
 	-- {item:4593} Bristle Whisker Catfish
-	["Craft 53 {item:4593} until 150"] = "",
-	["About 53 crafts."] = "",
+	["It teaches {item:4593}."] = "",
+
+	-- Step 20: Cook 53 Bristle Whisker Catfish until 150
+	-- {item:4593} Bristle Whisker Catfish
+	["Cook 53 {item:4593} until 150"] = "",
 
 	-- Step 21: Buy 83 Hot Spices
 	-- {item:2692} Hot Spices
@@ -105,7 +108,7 @@ return {
 	-- Step 23: Learn Goblin Deviled Clams
 	-- {spell:6500} Goblin Deviled Clams
 	["Learn {spell:6500}"] = "",
-	["For 150-175: the trainers teach it, not the book's seller."] = "",
+	["The trainers teach it, not the book's seller."] = "",
 
 	-- Step 24: Buy Expert Cookbook · Shandrina
 	-- {item:16072} Expert Cookbook · {npc:3955} Shandrina
@@ -121,10 +124,9 @@ return {
 	-- {skill:185} Cooking
 	["It teaches Expert {skill:185} from your bags."] = "",
 
-	-- Step 28: Craft 28 Goblin Deviled Clams until 175
+	-- Step 28: Cook 28 Goblin Deviled Clams until 175
 	-- {item:5527} Goblin Deviled Clams
-	["Craft 28 {item:5527} until 175"] = "",
-	["About 28 crafts."] = "",
+	["Cook 28 {item:5527} until 175"] = "",
 
 	-- Step 29: Get 55 Raptor Fleshes
 	["Get 55 Raptor Fleshes"] = "",
@@ -139,13 +141,15 @@ return {
 	-- {item:12228} Recipe: Roast Raptor · {npc:2821} Keena · {npc:4879} Ogg'marr · {npc:1148} Nerrist · {npc:12245} Vendor-Tron 1000
 	["Buy {item:12228} · {npc:2821}, {npc:4879}, {npc:1148} or {npc:12245}"] = "",
 
-	-- Step 32: Learn Roast Raptor
-	-- {spell:15855} Roast Raptor
-	["Learn {spell:15855}"] = "",
+	-- Step 32: Use Recipe: Roast Raptor
+	-- {item:12228} Recipe: Roast Raptor
+	["Use {item:12228}"] = "",
+	-- {item:12210} Roast Raptor
+	["It teaches {item:12210}."] = "",
 
-	-- Step 34: Craft 55 Roast Raptors until 225
+	-- Step 34: Cook 55 Roast Raptors until 225
 	-- plural, as words: Roast Raptors = {item:12210} Roast Raptor
-	["Craft 55 Roast Raptors until 225"] = "",
+	["Cook 55 Roast Raptors until 225"] = "",
 
 	-- Step 35: Buy 18 Refreshing Spring Water
 	-- {item:159} Refreshing Spring Water
@@ -178,61 +182,47 @@ return {
 	-- {quest:6610} Clamlette Surprise
 	["{quest:6610} asks for level 35."] = "",
 
-	-- Step 41: Accept I Know A Guy...
-	-- {quest:6612} I Know A Guy...
-	["Accept {quest:6612}"] = "",
-
-	-- Step 42: Hand in I Know A Guy...
-	-- {quest:6612} I Know A Guy...
-	["Hand in {quest:6612}"] = "",
-
-	-- Step 43: Accept To Gadgetzan You Go!
-	-- {quest:6611} To Gadgetzan You Go!
-	["Accept {quest:6611}"] = "",
-
-	-- Step 44: Hand in To Gadgetzan You Go!
-	-- {quest:6611} To Gadgetzan You Go!
-	["Hand in {quest:6611}"] = "",
-
-	-- Step 45: Accept Clamlette Surprise
+	-- Step 41: Accept Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise
 	["Accept {quest:6610}"] = "",
 
-	-- Step 46: Hand in Clamlette Surprise
+	-- Step 42: Hand in Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise
 	["Hand in {quest:6610}"] = "",
 	-- {skill:185} Cooking
 	["It teaches Artisan {skill:185}."] = "",
 
-	-- Step 47: Buy Recipe: Spotted Yellowtail · Gikkix
+	-- Step 43: Buy Recipe: Spotted Yellowtail · Gikkix
 	-- {item:13939} Recipe: Spotted Yellowtail · {npc:8137} Gikkix
 	["Buy {item:13939} · {npc:8137}"] = "",
 
-	-- Step 48: Learn Spotted Yellowtail
-	-- {spell:18238} Spotted Yellowtail
-	["Learn {spell:18238}"] = "",
-
-	-- Step 50: Craft 72 Spotted Yellowtail until 285
+	-- Step 44: Use Recipe: Spotted Yellowtail
+	-- {item:13939} Recipe: Spotted Yellowtail
+	["Use {item:13939}"] = "",
 	-- {item:6887} Spotted Yellowtail
-	["Craft 72 {item:6887} until 285"] = "",
-	["About 72 crafts."] = "",
+	["It teaches {item:6887}."] = "",
 
-	-- Step 51: Get 18 Raw Nightfin Snapper
+	-- Step 46: Cook 72 Spotted Yellowtail until 285
+	-- {item:6887} Spotted Yellowtail
+	["Cook 72 {item:6887} until 285"] = "",
+
+	-- Step 47: Get 18 Raw Nightfin Snapper
 	-- {item:13759} Raw Nightfin Snapper
 	["Get 18 {item:13759}"] = "",
 
-	-- Step 52: Buy Recipe: Nightfin Soup · Gikkix
+	-- Step 48: Buy Recipe: Nightfin Soup · Gikkix
 	-- {item:13945} Recipe: Nightfin Soup · {npc:8137} Gikkix
 	["Buy {item:13945} · {npc:8137}"] = "",
 
-	-- Step 53: Learn Nightfin Soup
-	-- {spell:18243} Nightfin Soup
-	["Learn {spell:18243}"] = "",
+	-- Step 49: Use Recipe: Nightfin Soup
+	-- {item:13945} Recipe: Nightfin Soup
+	["Use {item:13945}"] = "",
+	-- {item:13931} Nightfin Soup
+	["It teaches {item:13931}."] = "",
 
-	-- Step 55: Craft 18 Nightfin Soups until 300
+	-- Step 51: Cook 18 Nightfin Soups until 300
 	-- plural, as words: Nightfin Soups = {item:13931} Nightfin Soup
-	["Craft 18 Nightfin Soups until 300"] = "",
-	["About 18 crafts."] = "",
+	["Cook 18 Nightfin Soups until 300"] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Any {skill:185} trainer of your faction teaches Apprentice {skill:185} (any character level, 1s); the arrow picks the nearest. Forever: every cook knows {object:29784}. Craft a {item:279981} from one {item:4470} (38c) with {item:4471} (1s 35c, kept in your bags), then place the kit to light a cooking fire anywhere; make a few in advance (one use every 5 minutes). The first kits also raise {skill:185} to about 5. The Camping 101: {skill:185} quest at your starting area's camp sends you to this trainer."] = "Cualquier instructor de {skill:185} de tu facción enseña Aprendiz de {skill:185} (cualquier nivel de personaje, 1s); la flecha elige el más cercano. En Forever, todo cocinero conoce {object:29784}. Fabrica una {item:279981} con una {item:4470} (38c) y {item:4471} (1s 35c, se queda en tus bolsas), y luego coloca el kit para encender un fuego de cocina en cualquier lugar; haz unos cuantos por adelantado (un uso cada 5 minutos). Los primeros kits también suben {skill:185} hasta 5 aproximadamente. La misión “Campamento básico: {skill:185}” del campamento de tu zona inicial te envía a este instructor.",

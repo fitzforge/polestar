@@ -14,8 +14,8 @@ return {
 	-- Step 1: Learn Cooking
 	-- {skill:185} Cooking
 	["Learn {skill:185}"] = "",
-	-- {item:279981} Basic Campfire Kit · {skill:185} Cooking
-	["The {item:279981} comes with {skill:185} at skill 1. No character level needed."] = "",
+	-- {skill:185} Cooking · {item:279981} Basic Campfire Kit
+	["{skill:185} 1 teaches the {item:279981}, at any level."] = "",
 
 	-- Step 2: Buy 5 Simple Wood
 	-- {item:4470} Simple Wood
@@ -26,7 +26,7 @@ return {
 	-- Step 3: Craft 5 Basic Campfire Kits
 	-- plural, as words: Basic Campfire Kits = {item:279981} Basic Campfire Kit
 	["Craft 5 Basic Campfire Kits"] = "",
-	["Kits stack in one bag slot, and friends can use the spares."] = "",
+	["Kits stack in one slot; friends can use the spares."] = "",
 
 	-- Step 4: Learn Mana Well
 	-- {spell:1230564} Mana Well
@@ -37,7 +37,7 @@ return {
 	-- Step 5: Get 1 Peacebloom
 	-- {item:2447} Peacebloom
 	["Get 1 {item:2447}"] = "",
-	["Gathered or made by players; the Auction House sells it."] = "",
+	["Players gather or make it; the Auction House sells it."] = "",
 
 	-- Step 6: Buy 1 Empty Vial
 	-- {item:3371} Empty Vial
@@ -215,7 +215,7 @@ return {
 	-- Step 48: Place your Mana Well by the campfire
 	-- {item:279956} Mana Well
 	["Place your {item:279956} by the campfire"] = "",
-	["One camp item a player; placing it starts an hour before the next."] = "",
+	["One camp item a player, then an hour before the next."] = "",
 
 	-- Step 49: Place your Sharpening Wheel by the campfire
 	-- {item:279944} Sharpening Wheel
@@ -260,5 +260,5 @@ return {
 	-- Step 59: Sit by the campfire until Camp Benefits starts
 	-- {spell:1229741} Camp Benefits
 	["Sit by the campfire until {spell:1229741} starts"] = "",
-	["After about a minute of /sit beside the fire: one buff for an hour with what each camp item there gives."] = "",
+	["A minute sitting there: an hour's buff from its items."] = "",
 }

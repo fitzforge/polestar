@@ -20,148 +20,119 @@ return {
 	-- plural, as words: Shiny Baubles = {item:6529} Shiny Bauble
 	["Buy 2 Shiny Baubles"] = "",
 	-- {skill:356} Fishing
-	["A lure: +25 {skill:356} for ten minutes, so fewer fish get away."] = "",
+	["A lure: +25 {skill:356} for ten minutes."] = "",
 
 	-- Step 4: Equip the Fishing Pole
 	-- {item:6256} Fishing Pole
 	["Equip the {item:6256}"] = "",
 	-- {skill:356} Fishing
-	["{skill:356} needs the pole in your hands; your weapon goes back on after."] = "",
+	["{skill:356} needs the pole in your hands."] = "",
 
-	-- Step 5: Put a Shiny Bauble on the pole
-	-- {item:6529} Shiny Bauble
-	["Put a {item:6529} on the pole"] = "",
-	["It lasts ten minutes."] = "",
-
-	-- Step 6: Fish near your starting area until 75 · Fishing: Professions tab (K by default)
+	-- Step 5: Fish lakes and coasts until 75 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
-	["Fish near your starting area until 75 · {skill:356}: Professions tab (K by default)"] = "",
-	["Every catch gives a point."] = "",
+	["Fish lakes and coasts until 75 · {skill:356}: Professions tab (K by default)"] = "",
+	["Every catch gives a point below 75."] = "",
 	["Cast, then right-click the bobber when it splashes."] = "",
 
-	-- Step 8: Reach level 10
+	-- Step 6: Reach level 10
 	["Reach level 10"] = "",
 	-- {skill:356} Fishing
 	["Journeyman {skill:356} needs level 10."] = "",
 
-	-- Step 9: Train Journeyman Fishing
+	-- Step 7: Train Journeyman Fishing
 	-- {skill:356} Fishing
 	["Train Journeyman {skill:356}"] = "",
 	-- {skill:356} Fishing
 	["Needs {skill:356} skill 50 and level 10."] = "",
 
-	-- Step 10: Fish in a capital or a nearby lake until 150 · Fishing: Professions tab (K by default)
-	-- {skill:356} Fishing
-	["Fish in a capital or a nearby lake until 150 · {skill:356}: Professions tab (K by default)"] = "",
+	-- Step 8: Buy 5 Nightcrawlers
 	-- {item:6530} Nightcrawlers
-	["{item:6530} on the pole help when fish keep getting away."] = "",
+	["Buy 5 {item:6530}"] = "",
+	-- {skill:356} Fishing
+	["A lure: +50 {skill:356} for ten minutes."] = "",
 
-	-- Step 11: Reach level 20
+	-- Step 9: Fish lakes and coasts until 150 · Fishing: Professions tab (K by default)
+	-- {skill:356} Fishing
+	["Fish lakes and coasts until 150 · {skill:356}: Professions tab (K by default)"] = "",
+	["With the lure on, these waters lose no fish."] = "",
+
+	-- Step 10: Reach level 20
 	["Reach level 20"] = "",
 	-- {skill:356} Fishing
 	["Expert {skill:356} needs level 20."] = "",
 
-	-- Step 12: Buy Expert Fishing - The Bass and You · Old Man Heming, Booty Bay
+	-- Step 11: Buy Expert Fishing - The Bass and You · Old Man Heming, Booty Bay
 	-- {item:16083} Expert Fishing - The Bass and You · {npc:2626} Old Man Heming · {area:35} Booty Bay
 	["Buy {item:16083} · {npc:2626}, {area:35}"] = "",
 	["Sold there only, or at the Auction House."] = "",
 
-	-- Step 13: Read Expert Fishing - The Bass and You
+	-- Step 12: Read Expert Fishing - The Bass and You
 	-- {item:16083} Expert Fishing - The Bass and You
 	-- was: ["Buy and read {item:16083} (Expert {skill:356})"] = "购买并阅读{item:16083}（高级{skill:356}）"
 	["Read {item:16083}"] = "",
 	-- {skill:356} Fishing
-	["It teaches Expert {skill:356}: needs {skill:356} skill 125 and level 20."] = "",
+	["Teaches Expert {skill:356}: skill 125, level 20."] = "",
 
-	-- Step 14: Buy 11 Bright Baubles
+	-- Step 13: Buy 11 Bright Baubles
 	-- {item:6532} Bright Baubles
 	["Buy 11 {item:6532}"] = "",
-	["For the water that loses fish below 225: ten minutes each, about 11 to 225."] = "",
-
-	-- Step 15: Fish in the mid-level waters until 225 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
-	["Fish in the mid-level waters until 225 · {skill:356}: Professions tab (K by default)"] = "",
-	-- {npc:12919} Nat Pagle · {zone:1445} Dustwallow Marsh
-	["{npc:12919}, who teaches Artisan, fishes in {zone:1445}."] = "",
+	["A lure: +75 {skill:356} for ten minutes."] = "",
 
-	-- Step 16: Reach level 35
+	-- Step 14: Fish lakes and coasts until 225 · Fishing: Professions tab (K by default)
+	-- {skill:356} Fishing
+	["Fish lakes and coasts until 225 · {skill:356}: Professions tab (K by default)"] = "",
+
+	-- Step 15: Reach level 35
 	["Reach level 35"] = "",
 	-- {npc:12919} Nat Pagle
-	["{npc:12919}'s quests need level 35."] = "",
+	["{npc:12919}'s quest needs level 35."] = "",
 
-	-- Step 17: Accept I Got Nothin' Left! · Grimnur Stonebrand, Ironforge
-	-- {quest:6609} I Got Nothin' Left! · {npc:5161} Grimnur Stonebrand · {zone:1455} Ironforge
-	["Accept {quest:6609} · {npc:5161}, {zone:1455}"] = "",
-	-- {npc:12919} Nat Pagle
-	["The fishing trainer sends you to {npc:12919}, who teaches Artisan."] = "",
+	-- Step 16: Accept Nat Pagle, Angler Extreme · Nat Pagle, Dustwallow Marsh
+	-- {quest:6607} Nat Pagle, Angler Extreme · {npc:12919} Nat Pagle · {zone:1445} Dustwallow Marsh
+	["Accept {quest:6607} · {npc:12919}, {zone:1445}"] = "",
+	["His island lies off the coast south of Theramore."] = "",
 
-	-- Step 18: Accept You Too Good. · Lumak, Orgrimmar
-	-- {quest:6608} You Too Good. · {npc:3332} Lumak · {zone:1454} Orgrimmar
-	["Accept {quest:6608} · {npc:3332}, {zone:1454}"] = "",
-
-	-- Step 19: Hand in I Got Nothin' Left! · Nat Pagle, island off Dustwallow Marsh
-	-- {quest:6609} I Got Nothin' Left! · {npc:12919} Nat Pagle · {zone:1445} Dustwallow Marsh
-	["Hand in {quest:6609} · {npc:12919}, island off {zone:1445}"] = "",
-	["His island lies off the east coast, south of Theramore."] = "",
-
-	-- Step 20: Hand in You Too Good. · Nat Pagle, island off Dustwallow Marsh
-	-- {quest:6608} You Too Good. · {npc:12919} Nat Pagle · {zone:1445} Dustwallow Marsh
-	["Hand in {quest:6608} · {npc:12919}, island off {zone:1445}"] = "",
-
-	-- Step 21: Accept Nat Pagle, Angler Extreme · Nat Pagle
-	-- {quest:6607} Nat Pagle, Angler Extreme · {npc:12919} Nat Pagle
-	["Accept {quest:6607} · {npc:12919}"] = "",
-	["Four fish, each from its own water; about one catch in five brings it up there."] = "",
-
-	-- Step 22: Catch a Sar'theris Striker · Desolace's northern coast, by the tower · Fishing: Professions tab (K by default)
+	-- Step 17: Fish a Sar'theris Striker · Desolace · Fishing: Professions tab (K by default)
 	-- {item:16968} Sar'theris Striker · {zone:1443} Desolace · {skill:356} Fishing
-	["Catch a {item:16968} · {zone:1443}'s northern coast, by the tower · {skill:356}: Professions tab (K by default)"] = "",
-	["It bites nowhere else."] = "",
+	["Fish a {item:16968} · {zone:1443} · {skill:356}: Professions tab (K by default)"] = "",
+	["It bites only here, about one catch in five."] = "",
 
-	-- Step 23: Catch a Sar'theris Striker · Desolace coast by Shadowprey Village · Fishing: Professions tab (K by default)
-	-- {item:16968} Sar'theris Striker · {zone:1443} Desolace · {area:2408} Shadowprey Village · {skill:356} Fishing
-	["Catch a {item:16968} · {zone:1443} coast by {area:2408} · {skill:356}: Professions tab (K by default)"] = "",
-
-	-- Step 24: Buy 2 Bright Baubles
+	-- Step 18: Buy 2 Bright Baubles
 	-- {item:6532} Bright Baubles
 	["Buy 2 {item:6532}"] = "",
 	-- {zone:1444} Feralas
-	["Fish get away in {zone:1444} below skill 300; a lure adds 75 for ten minutes."] = "",
+	["Fish get away in {zone:1444} below 300."] = "",
 
-	-- Step 25: Catch a Feralas Ahi · Verdantis River, west of the road bridge · Fishing: Professions tab (K by default)
-	-- {item:16967} Feralas Ahi · {area:2521} Verdantis River · {skill:356} Fishing
-	["Catch a {item:16967} · {area:2521}, west of the road bridge · {skill:356}: Professions tab (K by default)"] = "",
+	-- Step 19: Fish a Feralas Ahi · Feralas · Fishing: Professions tab (K by default)
+	-- {item:16967} Feralas Ahi · {zone:1444} Feralas · {skill:356} Fishing
+	["Fish a {item:16967} · {zone:1444} · {skill:356}: Professions tab (K by default)"] = "",
 
-	-- Step 26: Catch a Savage Coast Blue Sailfin · Savage Coast, Stranglethorn Vale · Fishing: Professions tab (K by default)
-	-- {item:16969} Savage Coast Blue Sailfin · {area:301} Savage Coast · {zone:1434} Stranglethorn Vale · {skill:356} Fishing
-	["Catch a {item:16969} · {area:301}, {zone:1434} · {skill:356}: Professions tab (K by default)"] = "",
-	-- {item:8364} Mithril Head Trout
-	["Only {item:8364} and Catfish biting means another spot."] = "",
+	-- Step 20: Fish a Savage Coast Blue Sailfin · Stranglethorn Vale · Fishing: Professions tab (K by default)
+	-- {item:16969} Savage Coast Blue Sailfin · {zone:1434} Stranglethorn Vale · {skill:356} Fishing
+	["Fish a {item:16969} · {zone:1434} · {skill:356}: Professions tab (K by default)"] = "",
 
-	-- Step 28: Catch a Misty Reed Mahi Mahi · Misty Reed Strand, Swamp of Sorrows · Fishing: Professions tab (K by default)
-	-- {item:16970} Misty Reed Mahi Mahi · {area:300} Misty Reed Strand · {zone:1435} Swamp of Sorrows · {skill:356} Fishing
-	["Catch a {item:16970} · {area:300}, {zone:1435} · {skill:356}: Professions tab (K by default)"] = "",
-	["The small islands keep you clear of the murlocs."] = "",
+	-- Step 21: Fish a Misty Reed Mahi Mahi · Swamp of Sorrows · Fishing: Professions tab (K by default)
+	-- {item:16970} Misty Reed Mahi Mahi · {zone:1435} Swamp of Sorrows · {skill:356} Fishing
+	["Fish a {item:16970} · {zone:1435} · {skill:356}: Professions tab (K by default)"] = "",
 
-	-- Step 29: Hand in Nat Pagle, Angler Extreme
-	-- {quest:6607} Nat Pagle, Angler Extreme
-	["Hand in {quest:6607}"] = "",
+	-- Step 22: Hand in Nat Pagle, Angler Extreme · Nat Pagle, Dustwallow Marsh
+	-- {quest:6607} Nat Pagle, Angler Extreme · {npc:12919} Nat Pagle · {zone:1445} Dustwallow Marsh
+	["Hand in {quest:6607} · {npc:12919}, {zone:1445}"] = "",
 
-	-- Step 30: Train Artisan Fishing
+	-- Step 23: Train Artisan Fishing
 	-- {skill:356} Fishing
 	["Train Artisan {skill:356}"] = "",
-	-- {npc:12919} Nat Pagle · {skill:356} Fishing
-	["{npc:12919} teaches it once his quest is done: needs {skill:356} skill 225 and level 35."] = "",
+	-- {npc:12919} Nat Pagle
+	["{npc:12919} teaches it after his quest."] = "",
 
-	-- Step 31: Buy 16 Bright Baubles
+	-- Step 24: Buy 16 Bright Baubles
 	-- {item:6532} Bright Baubles
 	["Buy 16 {item:6532}"] = "",
-	["For the water that loses fish below 300: ten minutes each, about 16 to 300."] = "",
 
-	-- Step 32: Fish in the high-level waters until 300 · Fishing: Professions tab (K by default)
+	-- Step 25: Fish lakes and coasts until 300 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
-	["Fish in the high-level waters until 300 · {skill:356}: Professions tab (K by default)"] = "",
-	["Fish get away here without a lure."] = "",
+	["Fish lakes and coasts until 300 · {skill:356}: Professions tab (K by default)"] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Any {skill:356} trainer of your faction teaches Apprentice {skill:356} (character level 5); the arrow picks the nearest. Buy a {item:6256} from a trade goods or fishing vendor and equip it."] = "本阵营任何{skill:356}训练师都能传授初级{skill:356}（角色等级5）；箭头会指向最近的一位。从商品商人或钓鱼商人处购买一根{item:6256}并装备。",

@@ -9,8 +9,8 @@ return {
 	-- Step 1: Learn Mining
 	-- {skill:186} Mining
 	["Learn {skill:186}"] = "{skill:186} 배우기",
-	-- {zone:2521} Zephras Isle · {item:247840} Mining for Dummies
-	["No character level needed. On {zone:2521}, {item:247840} from Harvesting Windstones teaches it too."] = "",
+	-- {zone:2521} Zephras Isle
+	["No level needed; a {zone:2521} book teaches it too."] = "",
 
 	-- Step 2: Buy a Mining Pick
 	-- {item:2901} Mining Pick
@@ -20,13 +20,13 @@ return {
 	-- Step 3: Turn on Find Minerals · Professions tab (K by default)
 	-- {spell:2580} Find Minerals
 	["Turn on {spell:2580} · Professions tab (K by default)"] = "",
-	["Veins show on the minimap. Dying turns it off, and only one kind of tracking is on at a time."] = "",
+	["Veins show on the minimap; dying turns it off."] = "",
 
 	-- Step 4: Mine 140 Copper Ore
 	-- {item:2770} Copper Ore
 	["Mine 140 {item:2770}"] = "",
 	-- {skill:186} Mining
-	["{skill:186} it raises your skill too; enough to smelt your way to 65."] = "",
+	["{skill:186} it raises your skill; smelting takes you to 65."] = "",
 
 	-- Step 5: Go to a forge
 	["Go to a forge"] = "",
@@ -35,8 +35,8 @@ return {
 	-- Step 6: Smelt 140 Copper Bars · keep 70 for Bronze · Professions tab (K by default)
 	-- plural, as words: Copper Bars = {item:2840} Copper Bar
 	["Smelt 140 Copper Bars · keep 70 for Bronze · Professions tab (K by default)"] = "",
-	-- {spell:2659} Smelt Bronze · {item:2840} Copper Bar
-	["Every bar gives a point up to 25; {spell:2659} takes a {item:2840} each."] = "",
+	-- {item:2840} Copper Bar
+	["A point a bar to 25; Bronze takes a {item:2840} each."] = "",
 
 	-- Step 7: Mine Chunk of Amber and Copper until 65
 	["Mine Chunk of Amber and Copper until 65"] = "",
@@ -45,8 +45,7 @@ return {
 	-- Step 8: Train Journeyman Mining
 	-- {skill:186} Mining
 	["Train Journeyman {skill:186}"] = "",
-	-- {skill:186} Mining
-	["Needs {skill:186} skill 50. The trainers in the starting areas teach only up to 75."] = "",
+	["Needs skill 50; starting-area trainers stop at 75."] = "",
 
 	-- Step 9: Learn Smelt Tin
 	-- {spell:3304} Smelt Tin
@@ -66,7 +65,7 @@ return {
 	-- Step 13: Smelt 70 Tin Bars · Professions tab (K by default)
 	-- plural, as words: Tin Bars = {item:3576} Tin Bar
 	["Smelt 70 Tin Bars · Professions tab (K by default)"] = "",
-	["Tin stops giving points at 75, but Bronze needs all 70 bars."] = "",
+	["Tin stops giving points at 75; Bronze needs all 70."] = "",
 
 	-- Step 14: Smelt 70 Bronze Bars · Professions tab (K by default)
 	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
@@ -76,7 +75,7 @@ return {
 
 	-- Step 15: Mine Copper and Tin until 125
 	["Mine Copper and Tin until 125"] = "",
-	["Cave mobs respawn fast: worth it only well above their level."] = "",
+	["Cave mobs respawn fast: best well above their level."] = "",
 
 	-- Step 16: Train Expert Mining
 	-- {skill:186} Mining
@@ -98,7 +97,7 @@ return {
 	-- Step 20: Smelt 20 Iron Bars · Professions tab (K by default)
 	-- plural, as words: Iron Bars = {item:3575} Iron Bar
 	["Smelt 20 Iron Bars · Professions tab (K by default)"] = "",
-	["Iron gives a point every time up to 130; you end up near 138."] = "",
+	["A point every time up to 130; you end near 138."] = "",
 
 	-- Step 21: Mine Tin, Silver and Iron until 155
 	["Mine Tin, Silver and Iron until 155"] = "",
@@ -117,8 +116,7 @@ return {
 	-- Step 24: Train Artisan Mining
 	-- {skill:186} Mining
 	["Train Artisan {skill:186}"] = "",
-	-- {skill:186} Mining
-	["Needs {skill:186} skill 200; past 225 nothing gives points without it."] = "",
+	["Needs skill 200; no points past 225 without it."] = "",
 
 	-- Step 25: Mine Iron, Gold and Mithril until 230
 	["Mine Iron, Gold and Mithril until 230"] = "",
@@ -129,8 +127,8 @@ return {
 	-- plural, as words: Truesilver Deposits = {object:2047} Truesilver Deposit
 	["Truesilver Deposits need {skill:186} skill 230."] = "",
 
-	-- Step 27: Mine Mithril and Small Thorium until 275
-	["Mine Mithril and Small Thorium until 275"] = "",
+	-- Step 27: Mine Mithril, Truesilver and Small Thorium until 275
+	["Mine Mithril, Truesilver and Small Thorium until 275"] = "",
 	-- {skill:186} Mining
 	-- plural, as words: Small Thorium Veins = {object:324} Small Thorium Vein
 	["Small Thorium Veins need {skill:186} skill 245."] = "",
