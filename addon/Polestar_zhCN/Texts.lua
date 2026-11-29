@@ -9162,6 +9162,8 @@ t.guides["forever/professions/alchemy"] = (function() return {
 		["Learn {skill:171}"] = "学习{skill:171}",
 } end)()
 t.guides["forever/professions/blacksmithing"] = (function() return {
+		["Final once you finish its dungeon quest."] = "完成其地下城任务后即为最终选择。",
+		["Final once you finish its quest. Unlearning {skill:164} resets it."] = "完成其任务后即为最终选择。遗忘{skill:164}可将其重置。",
 		["Learn {skill:164}"] = "学习{skill:164}",
 } end)()
 t.guides["forever/professions/cooking"] = (function() return {
@@ -9171,6 +9173,7 @@ t.guides["forever/professions/enchanting"] = (function() return {
 		["Learn {skill:333}"] = "学习{skill:333}",
 } end)()
 t.guides["forever/professions/engineering"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:202} resets it."] = "完成其任务后即为最终选择。遗忘{skill:202}可将其重置。",
 		["Learn {skill:202}"] = "学习{skill:202}",
 } end)()
 t.guides["forever/professions/first-aid"] = (function() return {
@@ -9210,24 +9213,15 @@ t.guides["forever/professions/fishing"] = (function() return {
 } end)()
 t.guides["forever/professions/fishing-cooking"] = (function() return {
 		["Artisan {skill:185}"] = "专家级{skill:185}",
-		["Artisan {skill:185} comes from {npc:8125} in {area:976} ({zone:1446}). The cooking trainer in {zone:1454} sends you; it needs skill 225 and level 35."] = "专家级{skill:185}由{area:976}（{zone:1446}）的{npc:8125}教授。{zone:1454}的烹饪训练师会指引你前往；需要技能225和等级35级。",
-		["Artisan {skill:185} comes from {npc:8125} in {area:976} ({zone:1446}). The cooking trainer in {zone:1455} sends you; it needs skill 225 and level 35."] = "专家级{skill:185}由{area:976}（{zone:1446}）的{npc:8125}教授。{zone:1455}的烹饪训练师会指引你前往；需要技能225和等级35级。",
 		["Artisan {skill:356}"] = "专家级{skill:356}",
 		["Artisan {skill:356} (cap 300) comes from {npc:12919} in {zone:1445}. The fishing trainer in {zone:1454} sends you to him; the quest needs skill 225 and level 35."] = "专家级{skill:356}（上限300）由{zone:1445}的{npc:12919}传授。{zone:1454}的钓鱼训练师会让你去找他；任务需要技能225和35级。",
 		["Artisan {skill:356} (cap 300) comes from {npc:12919} in {zone:1445}. The fishing trainer in {zone:1455} sends you to him; the quest needs skill 225 and level 35."] = "专家级{skill:356}（上限300）由{zone:1445}的{npc:12919}传授。{zone:1455}的钓鱼训练师会让你去找他；任务需要技能225和35级。",
 		["Buy and read {item:16072} (Expert {skill:185})"] = "购买并阅读{item:16072}（高级{skill:185}）",
 		["Buy and read {item:16083} (Expert {skill:356})"] = "购买并阅读{item:16083}（高级{skill:356}）",
-		["Expert {skill:185}"] = "高级{skill:185}",
-		["Expert {skill:356}"] = "高级{skill:356}",
 		["Fish along the coast of {zone:1443} ({area:598} in the north-west, or the shore west of {area:2408}) until you catch a {item:16968}: about one catch in five there brings it up, and it bites nowhere else. At skill 225 nothing gets away here."] = "沿 {zone:1443} 海岸钓鱼（西北面的 {area:598}，或 {area:2408} 西面的海岸），直到钓到 {item:16968}：那里每次上钩约有五分之一概率是它，其他地方钓不到。技能225时，这里不会有鱼逃脱。",
 		["Fish along the {area:2521} in {zone:1444} (south-east of {area:2577}) until you catch a {item:16967}: about one catch in five there brings it up, and it bites nowhere else. This water loses fish below skill 300: at 225 most get away, so put {item:6532} (+75) on the pole first."] = "在 {zone:1444} 的 {area:2521} 沿岸垂钓（{area:2577} 东南方），直到钓到一条 {item:16967}：那里约每五次收获有一次能钓到，其他水域都钓不到。技能低于300时，这片水域的鱼会逃脱：225点时大多数都会跑掉，因此先给鱼竿装上 {item:6532}（+75）。",
 		["Fish along the {area:300} (the east shore of {zone:1435}) until you catch a {item:16970}: about one catch in five there brings it up, and it bites nowhere else. At skill 225 nothing gets away here."] = "沿{area:300}（{zone:1435}东海岸）钓鱼，直到钓起一个{item:16970}：在这里约每五次能钓起一个，其他地方则钓不到。技能225时，这里的鱼都不会逃脱。",
 		["Fish along {zone:1434}'s {area:301} (the west shore) until you catch a {item:16969}: about one catch in five there brings it up, and it bites nowhere else. At skill 225 nothing gets away here."] = "沿 {zone:1434} 的 {area:301}（西海岸）钓鱼，直到钓到 {item:16969}：那里每次上钩约有五分之一概率是它，其他地方钓不到。技能225时，这里不会有鱼逃脱。",
-		["Giant Eggs"] = "巨蛋",
-		["Innkeepers and food vendors sell {item:8932}; the arrow picks the nearest."] = "旅店老板和食物商人出售 {item:8932}；箭头会选择最近的一位。",
-		["Journeyman {skill:185}"] = "中级{skill:185}",
-		["Journeyman {skill:356}"] = "中级{skill:356}",
-		["{item:7974} comes from Big-mouth Clams: open each one, every clam holds one. The Muckshell crabs on the {zone:1445} coast south-west of Theramore drop a clam about seven kills in ten, so ten clams take about fifteen kills, on your way to {zone:1446}. The Steeljaw Snappers on {zone:1446}'s east coast drop them about one kill in three."] = "{item:7974} 来自巨型蚌壳：逐个打开，每个里面都有一个。{zone:1445} 海岸、塞拉摩西南的泥壳蟹约每十次击杀有七次掉落蚌壳，所以在前往 {zone:1446} 的途中，杀约十五只就能获得十个蚌壳。{zone:1446} 东海岸的钢腭钳嘴龟掉率约为三分之一。",
 		["{npc:12919} fishes from the shore of a small island off the east coast, south of Theramore; swim over from the coast."] = "{npc:12919}在东海岸外、塞拉摩南面的一座小岛岸边钓鱼；从海岸游过去。",
 } end)()
 t.guides["forever/professions/herbalism"] = (function() return {
@@ -9241,6 +9235,7 @@ t.guides["forever/professions/herbalism"] = (function() return {
 		["Learn {skill:182}"] = "学习{skill:182}",
 } end)()
 t.guides["forever/professions/leatherworking"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:165} resets it."] = "完成其任务后即为最终选择。遗忘{skill:165}可将其重置。",
 		["Learn {skill:165}"] = "学习{skill:165}",
 } end)()
 t.guides["forever/professions/mining"] = (function() return {
@@ -9254,6 +9249,13 @@ t.guides["forever/professions/mining"] = (function() return {
 		["Journeyman {skill:186} raises the cap to 150; it needs skill 50 and no character level, and costs 5s: train it as soon as you reach 50. The arrow picks the nearest {skill:186} trainer of your faction. {spell:1230161}, Forever's camping item for {skill:186}, is taught from skill 20 (1s, or free from Camping 101: {skill:186}): a {item:2835} and a {item:2840} each, it gives points until 25; placed beside a campfire it gives everyone at the camp a buff for an hour."] = "中级 {skill:186} 将上限提高到 150；要求技能 50，无角色等级要求，费用 5 银币：一到 50 就去学。箭头会选择本阵营最近的 {skill:186} 训练师。无限的 {skill:186} 露营物品 {spell:1230161} 在技能 20 起可学（1 银币，或通过露营 101: {skill:186} 免费学习）：每次需要一个 {item:2835} 和一个 {item:2840}，制作可涨技能至 25；放在营火旁，会给予营地内所有人持续一小时的增益。",
 		["Learn {skill:186}"] = "学习{skill:186}",
 } end)()
+t.guides["forever/professions/mining-blacksmithing"] = (function() return {
+		["Final once you finish its dungeon quest."] = "完成其地下城任务后即为最终选择。",
+		["Final once you finish its quest. Unlearning {skill:164} resets it."] = "完成其任务后即为最终选择。遗忘{skill:164}可将其重置。",
+} end)()
+t.guides["forever/professions/mining-engineering"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:202} resets it."] = "完成其任务后即为最终选择。遗忘{skill:202}可将其重置。",
+} end)()
 t.guides["forever/professions/skinning"] = (function() return {
 		["Any {skill:393} trainer of your faction teaches Apprentice {skill:393} at any level (10c), and so does the Junior Skinning Trainer in each starting area; the arrow picks the nearest. Buy a {item:7005} from a trade goods or general vendor: keep it in your bags, you cannot skin without it. The first-hour quest of each starting area (Rascally Rodents, Coldridge Valley Mail Delivery, The Woodland Protector, Galgar's {item:11584}, A Humble Task, Marla's Last Wish) offers {item:247846} as a reward: reading it gives 2 skill, up to 15. Trade goods vendors and the junior trainers sell the {item:277114}, a four-slot bag for leather and hides (25c). If you sat at your starting area's campfire for The Great Outdoors, the camping guide there also offers Camping 101: {skill:393}: hand it in to the skinning trainer it names once you reach skill 20, for the {spell:1229517} recipe."] = "任意本阵营 {skill:393} 训练师都可在任意等级教授初级 {skill:393}（10 铜），各起始地区的初级剥皮训练师也可以；箭头会选择最近的一位。向贸易货物商人或杂货商购买 {item:7005}：留在背包中，没有它就不能剥皮。各起始地区最初一小时内的任务（“鼠辈泛滥”、“寒脊山谷的送信任务”、“森林守护者”、高戈尔的 {item:11584}、“一件琐事”、“玛拉的遗愿”）会提供 {item:247846} 作为奖励：阅读可提升 2 点技能，最多提升至 15。贸易货物商人和初级训练师出售 {item:277114}，这是一个装皮革和毛皮的四格包（25 铜）。如果你为“广阔天地”在起始地区的营火旁坐过，当地露营向导还会提供露营 101: {skill:393}：技能达到 20 后，向任务指定的剥皮训练师交还，即可取得 {spell:1229517} 配方。",
 		["Artisan {skill:393}"] = "专家级{skill:393}",
@@ -9263,6 +9265,9 @@ t.guides["forever/professions/skinning"] = (function() return {
 		["Journeyman {skill:393}"] = "中级{skill:393}",
 		["Journeyman {skill:393} raises the cap to 150; it needs skill 50 and no character level, and costs 5s: train it as soon as you reach 50. The arrow picks the nearest {skill:393} trainer of your faction. {spell:1229517}, Forever's camping item for {skill:393}, is taught from skill 20 (1s, or free from Camping 101: {skill:393}): three {item:2318} and two {item:4470} each, it gives points until 25; placed beside a campfire it gives everyone at the camp a buff for an hour."] = "中级 {skill:393} 将上限提高到 150；要求技能 50，无角色等级要求，费用 5 银币：一到 50 就去学。箭头会选择本阵营最近的 {skill:393} 训练师。无限的 {skill:393} 露营物品 {spell:1229517} 在技能 20 起可学（1 银币，或通过露营 101: {skill:393} 免费学习）：每次需要三个 {item:2318} 和两个 {item:4470}，制作可涨技能至 25；放在营火旁，会给予营地内所有人持续一小时的增益。",
 		["Learn {skill:393}"] = "学习{skill:393}",
+} end)()
+t.guides["forever/professions/skinning-leatherworking"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:165} resets it."] = "完成其任务后即为最终选择。遗忘{skill:165}可将其重置。",
 } end)()
 t.guides["forever/professions/tailoring"] = (function() return {
 		["Learn {skill:197}"] = "学习{skill:197}",

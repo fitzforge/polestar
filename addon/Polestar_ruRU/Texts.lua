@@ -7138,6 +7138,8 @@ t.guides["forever/professions/alchemy"] = (function() return {
 		["Learn {skill:171}"] = "Изучите: {skill:171}",
 } end)()
 t.guides["forever/professions/blacksmithing"] = (function() return {
+		["Final once you finish its dungeon quest."] = "Выбор окончателен после задания в подземелье.",
+		["Final once you finish its quest. Unlearning {skill:164} resets it."] = "Выбор окончателен после выполнения задания. Забыв {skill:164}, вы сбросите его.",
 		["Learn {skill:164}"] = "Изучите: {skill:164}",
 } end)()
 t.guides["forever/professions/cooking"] = (function() return {
@@ -7147,6 +7149,7 @@ t.guides["forever/professions/enchanting"] = (function() return {
 		["Learn {skill:333}"] = "Изучите: {skill:333}",
 } end)()
 t.guides["forever/professions/engineering"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:202} resets it."] = "Выбор окончателен после выполнения задания. Забыв {skill:202}, вы сбросите его.",
 		["Learn {skill:202}"] = "Изучите: {skill:202}",
 } end)()
 t.guides["forever/professions/first-aid"] = (function() return {
@@ -7177,18 +7180,11 @@ t.guides["forever/professions/fishing"] = (function() return {
 } end)()
 t.guides["forever/professions/fishing-cooking"] = (function() return {
 		["Artisan {skill:185}"] = "{skill:185}: Искусник",
-		["Artisan {skill:185} comes from {npc:8125} in {area:976} ({zone:1446}). The cooking trainer in {zone:1454} sends you; it needs skill 225 and level 35."] = "{skill:185}, ранг «Искусник»: {npc:8125} – {area:976} ({zone:1446}). Туда направляет учитель кулинарии (город {zone:1454}); нужен навык 225 и уровень 35.",
-		["Artisan {skill:185} comes from {npc:8125} in {area:976} ({zone:1446}). The cooking trainer in {zone:1455} sends you; it needs skill 225 and level 35."] = "{skill:185}, ранг «Искусник»: {npc:8125} – {area:976} ({zone:1446}). Туда направляет учитель кулинарии (город {zone:1455}); нужен навык 225 и уровень 35.",
 		["Artisan {skill:356}"] = "{skill:356}: Искусник",
 		["Artisan {skill:356} (cap 300) comes from {npc:12919} in {zone:1445}. The fishing trainer in {zone:1454} sends you to him; the quest needs skill 225 and level 35."] = "{skill:356}, ранг «Искусник» (предел 300): {npc:12919} – {zone:1445}. К нему направляет учитель рыбной ловли (город {zone:1454}); для задания нужен навык 225 и уровень 35.",
 		["Artisan {skill:356} (cap 300) comes from {npc:12919} in {zone:1445}. The fishing trainer in {zone:1455} sends you to him; the quest needs skill 225 and level 35."] = "{skill:356}, ранг «Искусник» (предел 300): {npc:12919} – {zone:1445}. К нему направляет учитель рыбной ловли (город {zone:1455}); для задания нужен навык 225 и уровень 35.",
 		["Buy and read {item:16072} (Expert {skill:185})"] = "Купите и прочитайте: {item:16072} ({skill:185}, «Умелец»)",
 		["Buy and read {item:16083} (Expert {skill:356})"] = "Купите и прочитайте: {item:16083} ({skill:356}, «Умелец»)",
-		["Expert {skill:185}"] = "{skill:185}: Умелец",
-		["Expert {skill:356}"] = "{skill:356}: Умелец",
-		["Giant Eggs"] = "Гигантские яйца ({item:12207})",
-		["Journeyman {skill:185}"] = "{skill:185}: Подмастерье",
-		["Journeyman {skill:356}"] = "{skill:356}: Подмастерье",
 		["{npc:12919} fishes from the shore of a small island off the east coast, south of Theramore; swim over from the coast."] = "{npc:12919} рыбачит с берега небольшого острова у восточного побережья, к югу от Терамора; доплывите туда с берега.",
 } end)()
 t.guides["forever/professions/herbalism"] = (function() return {
@@ -7202,6 +7198,7 @@ t.guides["forever/professions/herbalism"] = (function() return {
 		["Learn {skill:182}"] = "Изучите: {skill:182}",
 } end)()
 t.guides["forever/professions/leatherworking"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:165} resets it."] = "Выбор окончателен после выполнения задания. Забыв {skill:165}, вы сбросите его.",
 		["Learn {skill:165}"] = "Изучите: {skill:165}",
 } end)()
 t.guides["forever/professions/mining"] = (function() return {
@@ -7213,6 +7210,13 @@ t.guides["forever/professions/mining"] = (function() return {
 		["Journeyman {skill:186} raises the cap to 150; it needs skill 50 and no character level, and costs 5s: train it as soon as you reach 50. The arrow picks the nearest {skill:186} trainer of your faction. {spell:1230161}, Forever's camping item for {skill:186}, is taught from skill 20 (1s, or free from Camping 101: {skill:186}): a {item:2835} and a {item:2840} each, it gives points until 25; placed beside a campfire it gives everyone at the camp a buff for an hour."] = "Подмастерье {skill:186} поднимает предел до 150; требуется 50 навыка и любой уровень персонажа, стоит 5s: учите, как только достигнете 50. Стрелка укажет ближайшего наставника {skill:186} вашей фракции. {spell:1230161}, кемпинговый предмет Forever для {skill:186}, изучается с 20 навыка (1s, или бесплатно через Camping 101: {skill:186}): по одному {item:2835} и {item:2840}, даёт очки до 25; поставленный у костра, он даёт всем в лагере усиление на час.",
 		["Learn {skill:186}"] = "Изучите: {skill:186}",
 } end)()
+t.guides["forever/professions/mining-blacksmithing"] = (function() return {
+		["Final once you finish its dungeon quest."] = "Выбор окончателен после задания в подземелье.",
+		["Final once you finish its quest. Unlearning {skill:164} resets it."] = "Выбор окончателен после выполнения задания. Забыв {skill:164}, вы сбросите его.",
+} end)()
+t.guides["forever/professions/mining-engineering"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:202} resets it."] = "Выбор окончателен после выполнения задания. Забыв {skill:202}, вы сбросите его.",
+} end)()
 t.guides["forever/professions/skinning"] = (function() return {
 		["Artisan {skill:393}"] = "{skill:393}: Искусник",
 		["Artisan {skill:393} raises the cap to 300; it needs skill 200 and no character level, and costs 5g: train it as soon as you reach 200. The arrow picks the nearest {skill:393} trainer of your faction."] = "{skill:393}, ранг «Искусник»: предел 300; нужен навык 200, уровень персонажа не важен, стоит 5 з: обучитесь, как только достигнете 200. Стрелка ведет к ближайшему учителю вашей фракции ({skill:393}).",
@@ -7221,6 +7225,9 @@ t.guides["forever/professions/skinning"] = (function() return {
 		["Journeyman {skill:393}"] = "{skill:393}: Подмастерье",
 		["Journeyman {skill:393} raises the cap to 150; it needs skill 50 and no character level, and costs 5s: train it as soon as you reach 50. The arrow picks the nearest {skill:393} trainer of your faction. {spell:1229517}, Forever's camping item for {skill:393}, is taught from skill 20 (1s, or free from Camping 101: {skill:393}): three {item:2318} and two {item:4470} each, it gives points until 25; placed beside a campfire it gives everyone at the camp a buff for an hour."] = "Подмастерье {skill:393} поднимает предел до 150; требуется 50 навыка и любой уровень персонажа, стоит 5s: учите, как только достигнете 50. Стрелка укажет ближайшего наставника {skill:393} вашей фракции. {spell:1229517}, кемпинговый предмет Forever для {skill:393}, изучается с 20 навыка (1s, или бесплатно через Camping 101: {skill:393}): три {item:2318} и два {item:4470}, даёт очки до 25; поставленный у костра, он даёт всем в лагере усиление на час.",
 		["Learn {skill:393}"] = "Изучите: {skill:393}",
+} end)()
+t.guides["forever/professions/skinning-leatherworking"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:165} resets it."] = "Выбор окончателен после выполнения задания. Забыв {skill:165}, вы сбросите его.",
 } end)()
 t.guides["forever/professions/tailoring"] = (function() return {
 		["Learn {skill:197}"] = "Изучите: {skill:197}",

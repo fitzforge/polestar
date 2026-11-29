@@ -9096,6 +9096,8 @@ t.guides["forever/professions/alchemy"] = (function() return {
 		["Learn {skill:171}"] = "Aprende {skill:171}",
 } end)()
 t.guides["forever/professions/blacksmithing"] = (function() return {
+		["Final once you finish its dungeon quest."] = "Definitiva al completar su misión de mazmorra.",
+		["Final once you finish its quest. Unlearning {skill:164} resets it."] = "Definitiva al completar su misión. Desaprender {skill:164} la reinicia.",
 		["Learn {skill:164}"] = "Aprende {skill:164}",
 } end)()
 t.guides["forever/professions/cooking"] = (function() return {
@@ -9105,6 +9107,7 @@ t.guides["forever/professions/enchanting"] = (function() return {
 		["Learn {skill:333}"] = "Aprende {skill:333}",
 } end)()
 t.guides["forever/professions/engineering"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:202} resets it."] = "Definitiva al completar su misión. Desaprender {skill:202} la reinicia.",
 		["Learn {skill:202}"] = "Aprende {skill:202}",
 } end)()
 t.guides["forever/professions/first-aid"] = (function() return {
@@ -9135,20 +9138,11 @@ t.guides["forever/professions/fishing"] = (function() return {
 } end)()
 t.guides["forever/professions/fishing-cooking"] = (function() return {
 		["Artisan {skill:185}"] = "{skill:185} de artesano",
-		["Artisan {skill:185} comes from {npc:8125} in {area:976} ({zone:1446}). The cooking trainer in {zone:1454} sends you; it needs skill 225 and level 35."] = "{skill:185} de artesano lo enseña {npc:8125} en {area:976} ({zone:1446}). El instructor de cocina de {zone:1454} te envía allí; requiere habilidad 225 y nivel 35.",
-		["Artisan {skill:185} comes from {npc:8125} in {area:976} ({zone:1446}). The cooking trainer in {zone:1455} sends you; it needs skill 225 and level 35."] = "{skill:185} de artesano lo enseña {npc:8125} en {area:976} ({zone:1446}). El instructor de cocina de {zone:1455} te envía allí; requiere habilidad 225 y nivel 35.",
 		["Artisan {skill:356}"] = "{skill:356} de artesano",
 		["Artisan {skill:356} (cap 300) comes from {npc:12919} in {zone:1445}. The fishing trainer in {zone:1454} sends you to him; the quest needs skill 225 and level 35."] = "{skill:356} de artesano (límite 300) se consigue con {npc:12919} en {zone:1445}. El instructor de pesca de {zone:1454} te envía con él; la misión requiere 225 de habilidad y nivel 35.",
 		["Artisan {skill:356} (cap 300) comes from {npc:12919} in {zone:1445}. The fishing trainer in {zone:1455} sends you to him; the quest needs skill 225 and level 35."] = "{skill:356} de artesano (límite 300) se consigue con {npc:12919} en {zone:1445}. El instructor de pesca de {zone:1455} te envía con él; la misión requiere 225 de habilidad y nivel 35.",
 		["Buy and read {item:16072} (Expert {skill:185})"] = "Compra y lee {item:16072} ({skill:185} de experto)",
 		["Buy and read {item:16083} (Expert {skill:356})"] = "Compra y lee {item:16083} ({skill:356} de experto)",
-		["Expert {skill:185}"] = "{skill:185} de experto",
-		["Expert {skill:356}"] = "{skill:356} de experto",
-		["Giant Eggs"] = "Huevos gigantes",
-		["Innkeepers and food vendors sell {item:8932}; the arrow picks the nearest."] = "Los posaderos y los mercaderes de comida venden {item:8932}; la flecha elige el más cercano.",
-		["Journeyman {skill:185}"] = "{skill:185} de oficial",
-		["Journeyman {skill:356}"] = "{skill:356} de oficial",
-		["{item:7974} comes from Big-mouth Clams: open each one, every clam holds one. The Muckshell crabs on the {zone:1445} coast south-west of Theramore drop a clam about seven kills in ten, so ten clams take about fifteen kills, on your way to {zone:1446}. The Steeljaw Snappers on {zone:1446}'s east coast drop them about one kill in three."] = "{item:7974} sale de las almejas de boca grande: abre cada una, todas tienen una. Los cangrejos Caparazón de Lodo de la costa de {zone:1445}, al suroeste de Theramore, sueltan una almeja más o menos siete de cada diez muertes, así que diez almejas son unas quince muertes, de camino a {zone:1446}. Las sacudidores Mandiacero de la costa este de {zone:1446} las sueltan más o menos una de cada tres muertes.",
 		["{npc:12919} fishes from the shore of a small island off the east coast, south of Theramore; swim over from the coast."] = "{npc:12919} pesca desde la orilla de un islote frente a la costa este, al sur de Isla de Theramore; cruza a nado desde la costa.",
 } end)()
 t.guides["forever/professions/herbalism"] = (function() return {
@@ -9160,6 +9154,7 @@ t.guides["forever/professions/herbalism"] = (function() return {
 		["Learn {skill:182}"] = "Aprende {skill:182}",
 } end)()
 t.guides["forever/professions/leatherworking"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:165} resets it."] = "Definitiva al completar su misión. Desaprender {skill:165} la reinicia.",
 		["Learn {skill:165}"] = "Aprende {skill:165}",
 } end)()
 t.guides["forever/professions/mining"] = (function() return {
@@ -9173,6 +9168,13 @@ t.guides["forever/professions/mining"] = (function() return {
 		["Journeyman {skill:186} raises the cap to 150; it needs skill 50 and no character level, and costs 5s: train it as soon as you reach 50. The arrow picks the nearest {skill:186} trainer of your faction. {spell:1230161}, Forever's camping item for {skill:186}, is taught from skill 20 (1s, or free from Camping 101: {skill:186}): a {item:2835} and a {item:2840} each, it gives points until 25; placed beside a campfire it gives everyone at the camp a buff for an hour."] = "Oficial de {skill:186} sube el límite a 150; requiere habilidad 50 y ningún nivel de personaje, y cuesta 5s: apréndelo en cuanto llegues a 50. La flecha elige el instructor de {skill:186} más cercano de tu facción. {spell:1230161}, el objeto de campamento de Forever para {skill:186}, se enseña desde habilidad 20 (1s, o gratis con “Campamento 101: {skill:186}”): lleva un {item:2835} y un {item:2840} cada uno, da puntos hasta 25; colocado junto a una hoguera, da a todos en el campamento un beneficio durante una hora.",
 		["Learn {skill:186}"] = "Aprende {skill:186}",
 } end)()
+t.guides["forever/professions/mining-blacksmithing"] = (function() return {
+		["Final once you finish its dungeon quest."] = "Definitiva al completar su misión de mazmorra.",
+		["Final once you finish its quest. Unlearning {skill:164} resets it."] = "Definitiva al completar su misión. Desaprender {skill:164} la reinicia.",
+} end)()
+t.guides["forever/professions/mining-engineering"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:202} resets it."] = "Definitiva al completar su misión. Desaprender {skill:202} la reinicia.",
+} end)()
 t.guides["forever/professions/skinning"] = (function() return {
 		["Any {skill:393} trainer of your faction teaches Apprentice {skill:393} at any level (10c), and so does the Junior Skinning Trainer in each starting area; the arrow picks the nearest. Buy a {item:7005} from a trade goods or general vendor: keep it in your bags, you cannot skin without it. The first-hour quest of each starting area (Rascally Rodents, Coldridge Valley Mail Delivery, The Woodland Protector, Galgar's {item:11584}, A Humble Task, Marla's Last Wish) offers {item:247846} as a reward: reading it gives 2 skill, up to 15. Trade goods vendors and the junior trainers sell the {item:277114}, a four-slot bag for leather and hides (25c). If you sat at your starting area's campfire for The Great Outdoors, the camping guide there also offers Camping 101: {skill:393}: hand it in to the skinning trainer it names once you reach skill 20, for the {spell:1229517} recipe."] = "Cualquier instructor de {skill:393} de tu facción enseña Aprendiz de {skill:393} a cualquier nivel (10c), y también el instructor novato de desuello de cada zona inicial; la flecha elige el más cercano. Compra un {item:7005} a un mercader de artículos de comercio o general: guárdalo en tus bolsas, no puedes despellejar sin él. La misión de la primera hora de cada zona inicial (Roedores bribones, Entrega de correo del valle de Crestanevada, El protector del bosque, {item:11584} de Galgar, Una tarea humilde, El último deseo de Marla) ofrece {item:247846} como recompensa: leerlo da 2 puntos de habilidad, hasta 15. Los mercaderes de artículos de comercio y los instructores novatos venden {item:277114}, una bolsa de cuatro casillas para cuero y pellejos (25c). Si te sentaste junto a la hoguera de tu zona inicial para “Bendita naturaleza”, el guía de campamento de allí también ofrece “Campamento 101: {skill:393}”: entrégala al instructor de desuello que te indica cuando llegues a habilidad 20, a cambio de la receta {spell:1229517}.",
 		["Artisan {skill:393}"] = "{skill:393} de artesano",
@@ -9182,6 +9184,9 @@ t.guides["forever/professions/skinning"] = (function() return {
 		["Journeyman {skill:393}"] = "{skill:393} de oficial",
 		["Journeyman {skill:393} raises the cap to 150; it needs skill 50 and no character level, and costs 5s: train it as soon as you reach 50. The arrow picks the nearest {skill:393} trainer of your faction. {spell:1229517}, Forever's camping item for {skill:393}, is taught from skill 20 (1s, or free from Camping 101: {skill:393}): three {item:2318} and two {item:4470} each, it gives points until 25; placed beside a campfire it gives everyone at the camp a buff for an hour."] = "Oficial de {skill:393} sube el límite a 150; requiere habilidad 50 y ningún nivel de personaje, y cuesta 5s: apréndelo en cuanto llegues a 50. La flecha elige el instructor de {skill:393} más cercano de tu facción. {spell:1229517}, el objeto de campamento de Forever para {skill:393}, se enseña desde habilidad 20 (1s, o gratis con “Campamento 101: {skill:393}”): lleva tres {item:2318} y dos {item:4470} cada uno, da puntos hasta 25; colocado junto a una hoguera, da a todos en el campamento un beneficio durante una hora.",
 		["Learn {skill:393}"] = "Aprende {skill:393}",
+} end)()
+t.guides["forever/professions/skinning-leatherworking"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:165} resets it."] = "Definitiva al completar su misión. Desaprender {skill:165} la reinicia.",
 } end)()
 t.guides["forever/professions/tailoring"] = (function() return {
 		["Learn {skill:197}"] = "Aprende {skill:197}",

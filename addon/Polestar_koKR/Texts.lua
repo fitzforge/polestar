@@ -7313,6 +7313,8 @@ t.guides["forever/professions/alchemy"] = (function() return {
 		["Learn {skill:171}"] = "{skill:171} 배우기",
 } end)()
 t.guides["forever/professions/blacksmithing"] = (function() return {
+		["Final once you finish its dungeon quest."] = "던전 퀘스트를 완료하면 확정됩니다.",
+		["Final once you finish its quest. Unlearning {skill:164} resets it."] = "퀘스트를 완료하면 확정됩니다. {skill:164} 기술을 잊으면 초기화됩니다.",
 		["Learn {skill:164}"] = "{skill:164} 배우기",
 } end)()
 t.guides["forever/professions/cooking"] = (function() return {
@@ -7322,6 +7324,7 @@ t.guides["forever/professions/enchanting"] = (function() return {
 		["Learn {skill:333}"] = "{skill:333} 배우기",
 } end)()
 t.guides["forever/professions/engineering"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:202} resets it."] = "퀘스트를 완료하면 확정됩니다. {skill:202} 기술을 잊으면 초기화됩니다.",
 		["Learn {skill:202}"] = "{skill:202} 배우기",
 } end)()
 t.guides["forever/professions/first-aid"] = (function() return {
@@ -7361,24 +7364,15 @@ t.guides["forever/professions/fishing"] = (function() return {
 } end)()
 t.guides["forever/professions/fishing-cooking"] = (function() return {
 		["Artisan {skill:185}"] = "전문 {skill:185}",
-		["Artisan {skill:185} comes from {npc:8125} in {area:976} ({zone:1446}). The cooking trainer in {zone:1454} sends you; it needs skill 225 and level 35."] = "전문 {skill:185}은(는) {area:976}({zone:1446})의 {npc:8125}에게 배웁니다. {zone:1454}의 요리 상급자가 보내 줍니다. 숙련도 225, 레벨 35가 필요합니다.",
-		["Artisan {skill:185} comes from {npc:8125} in {area:976} ({zone:1446}). The cooking trainer in {zone:1455} sends you; it needs skill 225 and level 35."] = "전문 {skill:185}은(는) {area:976}({zone:1446})의 {npc:8125}에게 배웁니다. {zone:1455}의 요리 상급자가 보내 줍니다. 숙련도 225, 레벨 35가 필요합니다.",
 		["Artisan {skill:356}"] = "전문 {skill:356}",
 		["Artisan {skill:356} (cap 300) comes from {npc:12919} in {zone:1445}. The fishing trainer in {zone:1454} sends you to him; the quest needs skill 225 and level 35."] = "전문 {skill:356}(최대 300)은(는) {zone:1445}의 {npc:12919}에게서 배웁니다. {zone:1454}의 낚시 상급자가 그에게 보내 줍니다. 퀘스트에는 숙련도 225, 레벨 35가 필요합니다.",
 		["Artisan {skill:356} (cap 300) comes from {npc:12919} in {zone:1445}. The fishing trainer in {zone:1455} sends you to him; the quest needs skill 225 and level 35."] = "전문 {skill:356}(최대 300)은(는) {zone:1445}의 {npc:12919}에게서 배웁니다. {zone:1455}의 낚시 상급자가 그에게 보내 줍니다. 퀘스트에는 숙련도 225, 레벨 35가 필요합니다.",
 		["Buy and read {item:16072} (Expert {skill:185})"] = "{item:16072} 사서 읽기 (숙련 {skill:185})",
 		["Buy and read {item:16083} (Expert {skill:356})"] = "{item:16083} 사서 읽기 (숙련 {skill:356})",
-		["Expert {skill:185}"] = "숙련 {skill:185}",
-		["Expert {skill:356}"] = "숙련 {skill:356}",
 		["Fish along the coast of {zone:1443} ({area:598} in the north-west, or the shore west of {area:2408}) until you catch a {item:16968}: about one catch in five there brings it up, and it bites nowhere else. At skill 225 nothing gets away here."] = "{zone:1443} 해안을 따라 낚아 {item:16968}을(를) 낚을 때까지 하세요({area:598}는 북서쪽, 또는 {area:2408} 서쪽 해안). 여기서는 다섯 마리 중 한 마리에서 숙련도가 오르고, 다른 곳에서는 물지 않습니다. 숙련도 225에서는 여기서 아무것도 도망가지 않습니다.",
 		["Fish along the {area:2521} in {zone:1444} (south-east of {area:2577}) until you catch a {item:16967}: about one catch in five there brings it up, and it bites nowhere else. This water loses fish below skill 300: at 225 most get away, so put {item:6532} (+75) on the pole first."] = "{zone:1444}의 {area:2521}({area:2577} 남동쪽)을 따라 낚아 {item:16967}을(를) 낚을 때까지 하세요. 여기서는 다섯 마리 중 한 마리에서 숙련도가 오르고, 다른 곳에서는 물지 않습니다. 이 물은 숙련도 300 아래에서 물고기를 잃습니다. 225에서는 대부분 도망가니 먼저 {item:6532}(+75)를(을) 낚싯대에 달세요.",
 		["Fish along the {area:300} (the east shore of {zone:1435}) until you catch a {item:16970}: about one catch in five there brings it up, and it bites nowhere else. At skill 225 nothing gets away here."] = "{area:300}({zone:1435}의 동쪽 해안)을 따라 낚아 {item:16970}을(를) 낚을 때까지 하세요. 여기서는 다섯 마리 중 한 마리에서 숙련도가 오르고, 다른 곳에서는 물지 않습니다. 숙련도 225에서는 여기서 아무것도 도망가지 않습니다.",
 		["Fish along {zone:1434}'s {area:301} (the west shore) until you catch a {item:16969}: about one catch in five there brings it up, and it bites nowhere else. At skill 225 nothing gets away here."] = "{zone:1434}의 {area:301}(서쪽 해안)을 따라 낚아 {item:16969}을(를) 낚을 때까지 하세요. 여기서는 다섯 마리 중 한 마리에서 숙련도가 오르고, 다른 곳에서는 물지 않습니다. 숙련도 225에서는 여기서 아무것도 도망가지 않습니다.",
-		["Giant Eggs"] = "거대한 알",
-		["Innkeepers and food vendors sell {item:8932}; the arrow picks the nearest."] = "여관주인과 음식 상인이 {item:8932}을(를) 팝니다. 화살표가 가장 가까운 이를 가리킵니다.",
-		["Journeyman {skill:185}"] = "수습 {skill:185}",
-		["Journeyman {skill:356}"] = "수습 {skill:356}",
-		["{item:7974} comes from Big-mouth Clams: open each one, every clam holds one. The Muckshell crabs on the {zone:1445} coast south-west of Theramore drop a clam about seven kills in ten, so ten clams take about fifteen kills, on your way to {zone:1446}. The Steeljaw Snappers on {zone:1446}'s east coast drop them about one kill in three."] = "{item:7974}은(는) 큰입조개에게서 나옵니다. 하나씩 열으세요. 모든 조개가 하나씩 담고 있습니다. 테라모어 남서쪽 {zone:1445} 해안의 먹물집게는 열 마리 중 일곱 마리에서 조개를 떨어뜨리니 열 개는 약 열다섯 마리를 잡는 것으로, {zone:1446}에 가는 길에 하세요. {zone:1446} 동쪽 해안의 강철 무쇠턱거북은 세 마리 중 한 마리에서 떨어뜨립니다.",
 		["{npc:12919} fishes from the shore of a small island off the east coast, south of Theramore; swim over from the coast."] = "{npc:12919}은(는) 테라모어 섬 남쪽, 동쪽 해안 앞바다의 작은 섬 물가에서 낚시하고 있습니다. 해안에서 헤엄쳐 건너가세요.",
 } end)()
 t.guides["forever/professions/herbalism"] = (function() return {
@@ -7392,6 +7386,7 @@ t.guides["forever/professions/herbalism"] = (function() return {
 		["Learn {skill:182}"] = "{skill:182} 배우기",
 } end)()
 t.guides["forever/professions/leatherworking"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:165} resets it."] = "퀘스트를 완료하면 확정됩니다. {skill:165} 기술을 잊으면 초기화됩니다.",
 		["Learn {skill:165}"] = "{skill:165} 배우기",
 } end)()
 t.guides["forever/professions/mining"] = (function() return {
@@ -7405,6 +7400,13 @@ t.guides["forever/professions/mining"] = (function() return {
 		["Journeyman {skill:186} raises the cap to 150; it needs skill 50 and no character level, and costs 5s: train it as soon as you reach 50. The arrow picks the nearest {skill:186} trainer of your faction. {spell:1230161}, Forever's camping item for {skill:186}, is taught from skill 20 (1s, or free from Camping 101: {skill:186}): a {item:2835} and a {item:2840} each, it gives points until 25; placed beside a campfire it gives everyone at the camp a buff for an hour."] = "{skill:186} 수습 단계는 150으로 상한을 올립니다. 숙련도 50과 캐릭터 레벨 제한이 없고 5실버입니다. 50에 도달하면 바로 배우세요. 화살표가 당신 진영의 가장 가까운 {skill:186} 상급자를 가리킵니다. {spell:1230161}, Forever의 {skill:186} 야영 아이템은 숙련도 20부터 배웁니다(1실버, 야영 기초 101: {skill:186}에서 무료). {item:2835} 하나와(과) {item:2840} 하나가 들고 25까지 포인트를 주며, 모닥불 옆에 설치하면 한 시간 동안 야영지의 모두에게 강화 효과를 줍니다.",
 		["Learn {skill:186}"] = "{skill:186} 배우기",
 } end)()
+t.guides["forever/professions/mining-blacksmithing"] = (function() return {
+		["Final once you finish its dungeon quest."] = "던전 퀘스트를 완료하면 확정됩니다.",
+		["Final once you finish its quest. Unlearning {skill:164} resets it."] = "퀘스트를 완료하면 확정됩니다. {skill:164} 기술을 잊으면 초기화됩니다.",
+} end)()
+t.guides["forever/professions/mining-engineering"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:202} resets it."] = "퀘스트를 완료하면 확정됩니다. {skill:202} 기술을 잊으면 초기화됩니다.",
+} end)()
 t.guides["forever/professions/skinning"] = (function() return {
 		["Any {skill:393} trainer of your faction teaches Apprentice {skill:393} at any level (10c), and so does the Junior Skinning Trainer in each starting area; the arrow picks the nearest. Buy a {item:7005} from a trade goods or general vendor: keep it in your bags, you cannot skin without it. The first-hour quest of each starting area (Rascally Rodents, Coldridge Valley Mail Delivery, The Woodland Protector, Galgar's {item:11584}, A Humble Task, Marla's Last Wish) offers {item:247846} as a reward: reading it gives 2 skill, up to 15. Trade goods vendors and the junior trainers sell the {item:277114}, a four-slot bag for leather and hides (25c). If you sat at your starting area's campfire for The Great Outdoors, the camping guide there also offers Camping 101: {skill:393}: hand it in to the skinning trainer it names once you reach skill 20, for the {spell:1229517} recipe."] = "당신 진영의 어떤 {skill:393} 상급자든 초급 {skill:393}을(를) 어떤 레벨에서나 가르치며(10코퍼), 각 시작 지역의 견습 무두질 상급자도 가르칩니다. 화살표가 가장 가까운 이를 가리킵니다. 무역 용품이나 일반 상인에게 {item:7005}을(를) 사세요. 가방에 두세요. 없이는 무두질할 수 없습니다. 각 시작 지역의 첫 한 시간 퀘스트(건방진 설치류, 콜드리지 계곡 우편 배달, 숲의 수호자, 갈가르의 {item:11584}, 겸손한 부탁, 말라의 마지막 소원)가 보상으로 {item:247846}을(를) 주며, 읽으면 숙련도 2가 오르고 15까지 오릅니다. 무역 용품 상인과 견습 상급자가 가죽과 가죽가죽을 담는 4칸 가방 {item:277114}(25코퍼)을 팝니다. 시작 지역 모닥불에서 위대한 야외를 했다면, 그곳의 야영 가이드도 야영 기초 101: {skill:393}을(를) 줍니다. 숙련도 20에 도달하면 그 가이드가 적어준 무두질 상급자에게 제출해 {spell:1229517} 제조법을 받으세요.",
 		["Artisan {skill:393}"] = "전문 {skill:393}",
@@ -7414,6 +7416,9 @@ t.guides["forever/professions/skinning"] = (function() return {
 		["Journeyman {skill:393}"] = "수습 {skill:393}",
 		["Journeyman {skill:393} raises the cap to 150; it needs skill 50 and no character level, and costs 5s: train it as soon as you reach 50. The arrow picks the nearest {skill:393} trainer of your faction. {spell:1229517}, Forever's camping item for {skill:393}, is taught from skill 20 (1s, or free from Camping 101: {skill:393}): three {item:2318} and two {item:4470} each, it gives points until 25; placed beside a campfire it gives everyone at the camp a buff for an hour."] = "{skill:393} 수습 단계는 150으로 상한을 올립니다. 숙련도 50과 캐릭터 레벨 제한이 없고 5실버입니다. 50에 도달하면 바로 배우세요. 화살표가 당신 진영의 가장 가까운 {skill:393} 상급자를 가리킵니다. {spell:1229517}, Forever의 {skill:393} 야영 아이템은 숙련도 20부터 배웁니다(1실버, 야영 기초 101: {skill:393}에서 무료). {item:2318} 세 개와(과) {item:4470} 두 개가 들고 25까지 포인트를 주며, 모닥불 옆에 설치하면 한 시간 동안 야영지의 모두에게 강화 효과를 줍니다.",
 		["Learn {skill:393}"] = "{skill:393} 배우기",
+} end)()
+t.guides["forever/professions/skinning-leatherworking"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:165} resets it."] = "퀘스트를 완료하면 확정됩니다. {skill:165} 기술을 잊으면 초기화됩니다.",
 } end)()
 t.guides["forever/professions/tailoring"] = (function() return {
 		["Learn {skill:197}"] = "{skill:197} 배우기",
