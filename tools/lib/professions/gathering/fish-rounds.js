@@ -262,8 +262,9 @@ function waterLine(ctx, w, factions, { lure = 0, per = 'gain', value = 0, items 
 function rankSteps(ctx, skill, rank, single = false) {
 	const info = rankInfo(ctx, skill, rank);
 	if (rank === 'Journeyman') {
-		// `single`: one action a step, one short line of why (Fishing + Cooking).
-		if (single) return [[`Train Journeyman ${skill}`, [...(info.minLevel > 1 ? [`tip Needs level ${info.minLevel}.`] : []), `train ${skill} Journeyman`]]];
+		// `single`: one action a step, one short line of why (Fishing + Cooking); the rank's level gate a goal of the
+		// step (the step holds until it), never only a tip.
+		if (single) return [[`Train Journeyman ${skill}`, [...(info.minLevel > 1 ? [`tip Needs level ${info.minLevel}.`, `level ${info.minLevel}`] : []), `train ${skill} Journeyman`]]];
 		const gate = info.minLevel > 1 ? ` and character level ${info.minLevel} (Forever's trainer lists ask for that level)` : ' and no character level';
 		return [[`Journeyman ${skill}`, [`tip Journeyman ${skill} raises the cap to ${info.max}; it needs skill ${info.minSkill}${gate}, and costs ${money(info.cost)}. The arrow picks the nearest ${skill} trainer of your faction.`, ...(info.minLevel > 1 ? [`level ${info.minLevel}`] : []), `train ${skill} Journeyman`]]];
 	}
@@ -275,7 +276,7 @@ function rankSteps(ctx, skill, rank, single = false) {
 	const same = book.vendors.Alliance[0] === book.vendors.Horde[0];
 	if (single) {
 		const who = same ? `${sellers[0].name} sells it` : `${named(sellers.map((s) => s.name))} sell it`;
-		return [[`Read ${name}`, [`tip ${who}; it needs level ${info.minLevel}.`, `train ${skill} Expert "Buy and read ${name} (Expert ${skill})"`]]];
+		return [[`Read ${name}`, [`tip ${who}; it needs level ${info.minLevel}.`, ...(info.minLevel > 1 ? [`level ${info.minLevel}`] : []), `train ${skill} Expert "Buy and read ${name} (Expert ${skill})"`]]];
 	}
 	const sold = same ? `${sellers[0].name} (${zoneName(ctx, sellers[0].map)}) sells it to both factions` : `sold by ${named(sellers.map((s, i) => `${s.name} (${zoneName(ctx, s.map)}) for the ${FACTIONS[i]}`))}`;
 	let tip = `Expert ${skill} (cap ${info.max}) is a book, not a trainer rank: ${name}${cost ? ` (${money(cost)})` : ''}, ${sold}. Buy it and read it; it needs skill ${info.minSkill} and level ${info.minLevel}.`;
