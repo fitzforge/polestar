@@ -1803,8 +1803,14 @@ local function planBody(p, S)
 					leg.label = ride and (Travel.RIDE_TO[d.kind] or Travel.RIDE_TO.boat) or (WALK_TO[d.kind] or WALK_TO.boat)
 				end
 			elseif k == TARGET then
-				leg.label = tg.label
-				if tg.kind == "goto" then leg.step = "goto" end
+				-- A gathering area: the walk names its place ("Walk to Red Cloud Mesa"); the journey's header says what to
+				-- do there ("To Mine Copper Veins in Red Cloud Mesa"), never twice.
+				if tg.place then
+					leg.label = format(ride and L["Ride to %s"] or L["Walk to %s"], tg.place)
+				else
+					leg.label = tg.label
+					if tg.kind == "goto" then leg.step = "goto" end
+				end
 			else
 				-- A point on the way (a path node): nothing to do there.
 				leg.label = L["Walk"]
@@ -2681,7 +2687,7 @@ local function plan(target, held)
 	end
 	local plan = {
 		c = pc, wx = px, wy = py, map = playerMap(), z = pz, clientZ = Travel.ObservedFloor(pc), floors = pfloors, place = Travel.Inside(pc, px, py),
-		target = { c = tc, wx = twx, wy = twy, z = tz, label = target.label, map = target.map, x = target.x, y = target.y, f = target.f, kind = target.kind },
+		target = { c = tc, wx = twx, wy = twy, z = tz, label = target.label, place = target.place, map = target.map, x = target.x, y = target.y, f = target.f, kind = target.kind },
 		liveLeft = W and W.LiveLeft and W.LiveLeft(tc, twx, twy) or nil,
 		liveTaxi = true,
 		liftFloor = Travel.ObservedFloor,

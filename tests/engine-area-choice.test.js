@@ -1,12 +1,14 @@
 'use strict';
-// Gathering areas (Core/Engine.lua pickFor, Own.areaEntry, Own.areaTick, Engine.AreaChoices / PickArea / AreaRoam;
-// Nav/Nav.lua's arrival inside an outline; docs/GUIDE_FORMAT.md "Gathering areas"; Polestar 0.4.4, Fitz: "areas,
-// not circuits"). Which areas a character is offered (safe for their level, a safe trip, a starting area's own only
-// while they are new, their own map first), where the arrow leads (the fastest way in: the nearest edge, or a
-// flight master or dock inside it), that it rests anywhere inside however the player got there and leaves only a
-// little past the edge, the mined-out line (no flip-flop), and the pick kept per character and step.
+// Gathering areas (Core/Engine.lua pickFor, Own.areaEntry, Own.areaInside, Own.areaTick, Engine.AreaChoices /
+// PickArea / AreaRoam / InArea; Nav/Nav.lua's rest in an area; docs/GUIDE_FORMAT.md "Gathering areas"; Polestar 0.4.4,
+// Fitz: "areas, not circuits"). Which areas a character is offered (safe for their level and rank, a safe trip, a
+// starting area's own only while they are new, their own map first, the one they stand in first), where the arrow
+// leads (the fastest way in: the nearest edge, or a flight master or dock inside it), that it rests anywhere in the
+// area's subzone however the player got there (open ground: near its nodes) and leaves only a little past where they
+// last were in it, the mined-out line (no flip-flop), and the pick kept per character and step.
 // Stub world: Mulgore (west), the Barrens (between, 10-25) and Durotar (east) on one continent, 5000 yd each
-// (a map percent is 50 yards).
+// (a map percent is 50 yards). Red Cloud Mesa's subzone (AreaTable 404) is wider than its area's outline:
+// SUBZONE, 38-52 by 70-92 of Mulgore.
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
@@ -23,7 +25,7 @@ const withMiddle = (s) => {
 	const ys = pts.map((p) => p[1]);
 	return s.replace('x = 0, y = 0', `x = ${(Math.min(...xs) + Math.max(...xs)) / 2}, y = ${(Math.min(...ys) + Math.max(...ys)) / 2}`);
 };
-const RED_CLOUD = withMiddle(area(1412, 'Red Cloud Mesa', 1, box(40, 78, 50, 90), ', starter = true, items = "2770"'));
+const RED_CLOUD = withMiddle(area(1412, 'Red Cloud Mesa', 1, box(40, 78, 50, 90), ', starter = true, items = "2770", aid = 404'));
 const SKYWATCH = withMiddle(area(1412, 'Skywatcher Plateau', 1, box(20, 30, 28, 40)));
 const VALLEY = withMiddle(area(1411, 'Valley of Trials', 2, box(40, 60, 50, 75), ', starter = true'));
 const SKULL = withMiddle(area(1411, 'Skull Rock', 10, box(50, 10, 60, 20)));
@@ -42,6 +44,12 @@ w.addMap(1411, { name = "Durotar", c = 1, left = -10000, right = -15000, top = 0
 w.race, w.raceName, w.faction = "${race}", "${race}", "Horde"
 w.level = ${level}
 w.moveTo(${at[0]}, ${at[1]}, ${at[2]})
+-- The client's subzone: Red Cloud Mesa inside SUBZONE, none elsewhere.
+function GetSubZoneText()
+	if w.map == 1412 and w.x >= 38 and w.x <= 52 and w.y >= 70 and w.y <= 92 then return "Red Cloud Mesa" end
+	return ""
+end
+C_Map.GetAreaInfo = function(id) if id == 404 then return "Red Cloud Mesa" end end
 ${before}
 `,
 		addons: ['Polestar'],
@@ -175,25 +183,88 @@ emit(r)`);
 	assert.equal(out.inside.items, 2770, 'the line names what the area gives');
 });
 
-test('border hysteresis: out of the area only a little past its edge, in again only inside it', () => {
+test('the arrow\'s label for an area says what to do there and where, in the action words; the journey\'s last walk names the place', () => {
+	const out = engine([RED_CLOUD], { level: 3, at: [1412, 45, 60] }, `
+local t = N.GetTarget()
+emit({ label = t and t.label or false, place = t and t.place or false })`);
+	assert.equal(out.label, 'Mine Copper Ore in Red Cloud Mesa', 'never the goal\'s "Collect 140 Copper Ore": the item its row names, under the way picked');
+	assert.equal(out.place, 'Red Cloud Mesa');
+});
+
+test('a skill step is named one way: the arrow\'s label takes its action row\'s words, never its title\'s', () => {
+	const skill = RED_CLOUD.replace('aid = 404', 'aid = 404, nodes = "Copper Vein,Chunk of Amber"');
+	const out = engine([RED_CLOUD], { level: 3, at: [1412, 45, 60] }, `
+Polestar.Compat.GetSkillRank = function(line) if line == 186 then return 20, 75 end end
+Polestar.RegisterGuide({ id = "test/skill", pack = "test", title = "Mining 1-75", category = "Professions", minLevel = 1, maxLevel = 60,
+	sections = { { skill = "Mining", skillLine = 186, from = 1, to = 75 } }, steps = {
+	{ title = "Mine Chunk of Amber and Copper until 65", section = 1, goals = { { t = "skill", skill = "Mining", skillLine = 186, level = 65, candidates = { ${skill} } } } },
+} })
+E.SetGuide("test/skill"); stub.advance(0.6)
+local row = Polestar.KindCraft.GatherAction(E.GetStepView(1), E.GetGuide().steps[1].goals[1])
+local t = N.GetTarget()
+emit({ row = row, label = t and t.label or false })`);
+	assert.match(out.row, /^Mine (Copper Veins|Chunks of Amber and Copper Veins|Copper Veins and Chunks of Amber)$/, `the row: what the areas offer, ${out.row}`);
+	assert.equal(out.label, `${out.row} in Red Cloud Mesa`, 'the arrow says the row\'s words, not "Mine Chunk of Amber and Copper"');
+});
+
+test('border hysteresis: out of the subzone only a little past where the player last was in it, in again only inside', () => {
 	const out = engine([RED_CLOUD], { level: 3, at: [1412, 45, 84] }, `
 local r = {}
 stub.advance(0.6)
-w.moveTo(1412, 45, 77.8); stub.advance(0.6) -- 10 yards north of the edge
+w.moveTo(1412, 45, 70.1); stub.advance(0.6) -- walking north, the subzone's last yards
+w.moveTo(1412, 45, 69.9); stub.advance(0.6) -- 5 yards past its edge
 r.near = arrow()
-w.moveTo(1412, 45, 77.0); stub.advance(0.6) -- 50 yards out
+w.moveTo(1412, 45, 69.0); stub.advance(0.6) -- 55 yards out
 r.out = arrow()
-w.moveTo(1412, 45, 77.8); stub.advance(0.6) -- back to 10 yards out: still out
+w.moveTo(1412, 45, 69.9); stub.advance(0.6) -- back to 5 yards out: still out
 r.back = arrow()
-w.moveTo(1412, 45, 78.4); stub.advance(0.6) -- inside again
+w.moveTo(1412, 45, 70.4); stub.advance(0.6) -- in the subzone again
 r.inside = arrow()
 emit(r)`);
-	assert.equal(out.near.state, 'arrived', '10 yards past the edge: still in it');
+	assert.equal(out.near.state, 'arrived', '5 yards past the subzone: still in it');
 	assert.equal(out.near.roam, 'Red Cloud Mesa');
 	assert.notEqual(out.out.state, 'arrived');
 	assert.equal(out.out.roam, false);
-	assert.notEqual(out.back.state, 'arrived', 'coming back, the edge itself is the way in');
+	assert.notEqual(out.back.state, 'arrived', 'coming back, the subzone itself is the way in');
 	assert.equal(out.inside.state, 'arrived');
+});
+
+test('standing in Red Cloud Mesa outside the area\'s outline (try11): the arrow rests and the row says here', () => {
+	const out = engine([SKYWATCH, RED_CLOUD], { level: 3, at: [1412, 45, 60] }, `
+local r = { away = choices() }
+w.moveTo(1412, 45, 72); stub.advance(0.6) -- in the subzone, 300 yards north of the outline
+r.choices, r.arrow = choices(), arrow()
+emit(r)`);
+	assert.equal(out.arrow.state, 'arrived', 'the arrow rests: no "141 yd Collect Copper Ore"');
+	assert.equal(out.arrow.roam, 'Red Cloud Mesa');
+	assert.equal(out.choices.names[0], 'Red Cloud Mesa', 'the area they stand in first');
+	assert.equal(out.choices.here[0], true, 'you\'re here');
+	assert.equal(out.choices.minutes[0], 0);
+});
+
+test('open ground (no subzone of its own): in it near its nodes, within 150 yards of its outline', () => {
+	const NEAR = withMiddle(area(1412, 'Bael\'dun Digsite', 1, box(20, 30, 28, 40), ', near = true, aid = 405'));
+	const out = engine([NEAR], { level: 3, at: [1412, 24, 42] }, `
+local r = { near = arrow() } -- 100 yards south of its outline
+w.moveTo(1412, 24, 45); stub.advance(0.6) -- 250 yards
+r.far = arrow()
+emit(r)`);
+	assert.equal(out.near.state, 'arrived');
+	assert.notEqual(out.far.state, 'arrived');
+});
+
+test('an area named after its zone (no subzone under its nodes: open zones, capitals) is entered as open ground: within 150 yards of its outline', () => {
+	// AreaTable 215 is Mulgore itself: the client never reports it as a subzone.
+	const ZONED = withMiddle(area(1412, 'Mulgore', 1, box(20, 30, 28, 40), ', aid = 215'));
+	const out = engine([ZONED], { level: 3, at: [1412, 24, 42] }, `
+local r = { near = arrow(), choices = choices() } -- 100 yards south of its outline, no subzone
+w.moveTo(1412, 24, 45); stub.advance(0.6) -- 250 yards
+r.far = arrow()
+emit(r)`, 'local area = C_Map.GetAreaInfo\nC_Map.GetAreaInfo = function(id) if id == 215 then return "Mulgore" end return area(id) end');
+	assert.equal(out.near.state, 'arrived', 'the arrow rests though no subzone is "Mulgore"');
+	assert.equal(out.near.roam, 'Mulgore');
+	assert.equal(out.choices.here[0], true, 'you\'re here');
+	assert.notEqual(out.far.state, 'arrived');
 });
 
 test('already inside when Guide me is pressed, or landed inside by a zeppelin: the arrow rests at once', () => {

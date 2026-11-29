@@ -563,6 +563,43 @@
 --   A long farm: most of it drops as you level
 --   or the Auction House
 
+-- Machine-translated, to be reviewed (node spawn markers and fishing waters, 29 Nov 2026): translated by an AI model
+-- (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
+-- its line below, and take its key off this list.
+--   %s spawns on your map and minimap
+--   1 beast, level %d-%d
+--   1 beast, level %d
+--   1 beast
+--   1 herb
+--   1 pool
+--   1 vein
+--   Ore
+--   Herb
+--   Beast
+--   %s spawns on your map
+--   level %d-%d
+--   Herbs show on your minimap
+--   Veins show on your minimap
+--   %s, level %d-%d
+--   %s, level %d
+--   %d beasts, level %d-%d
+--   %d beasts, level %d
+--   %d beasts
+--   %d herbs
+--   %d pools
+--   %d veins
+--   About %s
+--   Fish for %s
+--   %s near %s, %s
+--   %s in %s
+--   %s spawns hidden
+--   Fishing pool
+--   Spawn point
+--   Show node spawns for my gathering guides
+--   While a gathering guide is open, its step's ore veins, herbs, fishing pools or beasts show where they spawn: their icons on zone maps, thin rings on the minimap (the game's tracking shows through them where one is up).
+--   Fish here until %d
+--   Fish here
+--   A water opens at Fishing %d
 -- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
 -- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
 -- and take its key off this list.
@@ -572,18 +609,10 @@
 --   Loot, then skin them
 --   Roam %s for %s
 --   Roam %s for herbs
---   Find Herbs shows them on your minimap
 --   Roam %s for ore
---   Find Minerals shows them on your minimap
 --   Kill and skin it
---   ~%d beasts (level %d-%d)
---   ~%d beasts (level %d)
---   ~%d beasts
---   ~%d herbs
---   ~%d veins
 --   safe from %d
 --   you're here
---   under a minute away
 --   Safe %s area from level %d
 --   Safe herb area from level %d
 --   Safe skinning area from level %d
@@ -907,6 +936,9 @@ L["%s at %s"] = "%2$s 處的 %1$s"
 L["Buy a rune at %s"] = "在%s處購買符文"
 L["Buy a rune and cast %s to save about %s"] = "購買符文並施放%s，約可節省%s"
 L["You are out of Runes of Teleportation and this vendor sells them: buying one and teleporting beats the flight on your route."] = "你的傳送符文用完了，而這位商人有販售：買一個再傳送比你路線上的飛行更快。"
+L["Fish for %s"] = "釣魚：%s"
+L["%s near %s, %s"] = "%s（%s附近，%s）"
+L["%s in %s"] = "%s（%s）"
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "選擇一項獎勵以完成繳交。"
@@ -1037,6 +1069,8 @@ L["Polestar is hidden, the arrow with it: \"Keep the arrow when hidden\" in the 
 L["Polestar is paused: the arrow follows the guide again once you leave the dungeon alive, or after /polestar resume."] = "Polestar 已暫停：當你活著離開地城，或輸入 /polestar resume 後，箭頭會重新跟隨指南。"
 
 -- Nav/Arrow.lua
+L["Fish here until %d"] = "在此釣魚直到%d"
+L["Fish here"] = "在此釣魚"
 L["The last steps here aren't mapped"] = "這裡最後幾步沒有地圖"
 L["Search here"] = "在此搜尋"
 L["Arrived"] = "已抵達"
@@ -1059,17 +1093,20 @@ L["Roam %s for beasts"] = "在%s四處尋找野獸"
 L["Loot, then skin them"] = "拾取後剝皮"
 L["Roam %s for %s"] = "在%s四處尋找%s"
 L["Roam %s for herbs"] = "在%s四處尋找草藥"
-L["Find Herbs shows them on your minimap"] = "尋找草藥會在小地圖上顯示它們"
 L["Roam %s for ore"] = "在%s四處尋找礦石"
-L["Find Minerals shows them on your minimap"] = "尋找礦物會在小地圖上顯示它們"
 L["Roam near %s, %s, for beasts (level %d-%d)"] = "在%2$s，%1$s附近四處尋找野獸（%3$d-%4$d級）"
 L["Roam near %s, %s, for beasts (level %d)"] = "在%2$s，%1$s附近四處尋找野獸（%3$d級）"
 L["Roam near %s, %s, for beasts"] = "在%2$s，%1$s附近四處尋找野獸"
 L["Roam near %s, %s, for %s"] = "在%2$s，%1$s附近四處尋找%3$s"
 L["Roam near %s, %s, for herbs"] = "在%2$s，%1$s附近四處尋找草藥"
 L["Roam near %s, %s, for ore"] = "在%2$s，%1$s附近四處尋找礦石"
+L["Herbs show on your minimap"] = "草藥會顯示在小地圖上"
+L["Veins show on your minimap"] = "礦脈會顯示在小地圖上"
 
 -- Nav/Layers.lua
+L["%s spawns hidden"] = "%s重生點已隱藏"
+L["Fishing pool"] = "魚群"
+L["Spawn point"] = "重生點"
 L["Spot %d of %d"] = "第 %d/%d 處"
 L["It also spawns here"] = "這裡也會重生"
 L["Click to search here next"] = "點擊以接著搜尋此處"
@@ -2428,6 +2465,8 @@ L["Or follow your own quests: Free mode"] = "或者跟隨你自己的任務：�
 L["No quests to lead to"] = "沒有可前往的任務"
 L["Pick up quests and Free mode leads you to them."] = "接取任務，自由模式會帶你前往。"
 L["Return to %s"] = "返回%s"
+-- L["%s · %d of %d"] = ""
+-- L["%s · %d/%d"] = ""
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "前往 %s 的升降梯"
@@ -4688,6 +4727,8 @@ L["The goal's name or the route's next leg. Right-click to go back to the skin's
 L["The estimated time under the distance, and the arrow's last line, against the skin's size. The switch shows or hides the time."] = "距離下方的預估時間與箭頭的最後一行，相對於皮膚的大小。開關可顯示或隱藏時間。"
 
 -- Nav/PinsOptions.lua
+L["Show node spawns for my gathering guides"] = "為我的採集指南顯示重生點"
+L["While a gathering guide is open, its step's ore veins, herbs, fishing pools or beasts show where they spawn: their icons on zone maps, thin rings on the minimap (the game's tracking shows through them where one is up)."] = "採集指南開啟時，其目前步驟的礦脈、草藥、魚群或野獸會顯示重生點：區域地圖上為圖示，小地圖上為細圓環（有資源時遊戲的追蹤標記會透過圓環顯示）。"
 L["Map pins"] = "地圖標記"
 L["%.1f s"] = "%.1f 秒"
 L["World map"] = "世界地圖"
@@ -5861,6 +5902,7 @@ L["Leave out of Free mode"] = "從自由模式中排除"
 L["Free mode stops listing this quest. The menu's Bring back left-out quests lists it again."] = "自由模式不再列出此任務。選單中的「恢復被排除的任務」會重新列出它。"
 
 -- UI/GuideFrameKindCraft.lua
+L["A water opens at Fishing %d"] = "釣魚達到%d時開放水域"
 L["%d made"] = "已製作 %d"
 L["%d ready"] = "%d 份就緒"
 L["%s a turn-in"] = "每次上繳 %s"
@@ -5887,16 +5929,13 @@ L["Buy it from %s"] = "向%s購買"
 L["Buy it from a vendor"] = "向商人購買"
 L["Buy list"] = "購物清單"
 L["Buy the whole list"] = "購買整張清單"
-L["Craft %s until %d"] = "製作%s直到 %d"
 L["Disenchant green armour"] = "分解綠色護甲"
 L["Farm it"] = "自己刷"
 L["Fish it"] = "釣魚獲得"
-L["Get %d %s"] = "取得 %d 個%s"
 L["Make it"] = "自己製作"
 L["Mine it"] = "採礦獲得"
 L["Not learned yet"] = "尚未學習"
 L["Gather it"] = "採集獲得"
-L["Pick one way:"] = "選一種方式："
 L["Requires Level %d-%d"] = "需要等級 %d-%d"
 L["Shopping list"] = "採購清單"
 L["about %d an hour"] = "每小時約 %d"
@@ -5917,14 +5956,8 @@ L["repeats"] = "可重複"
 L["%d more"] = "還差 %d"
 -- L["%d / %d"] = ""
 L["Kill and skin it"] = "擊殺並剝皮獲得"
-L["~%d beasts (level %d-%d)"] = "約%d隻野獸（%d-%d級）"
-L["~%d beasts (level %d)"] = "約%d隻野獸（%d級）"
-L["~%d beasts"] = "約%d隻野獸"
-L["~%d herbs"] = "約%d株草藥"
-L["~%d veins"] = "約%d處礦脈"
 L["safe from %d"] = "%d級起安全"
 L["you're here"] = "你在這裡"
-L["under a minute away"] = "不到1分鐘路程"
 L["Safe %s area from level %d"] = "%s安全區域：%d級起"
 L["Safe herb area from level %d"] = "草藥安全區域：%d級起"
 L["Safe skinning area from level %d"] = "剝皮安全區域：%d級起"
@@ -5938,9 +5971,34 @@ L["Near %s, %s, is picked clean for now"] = "%2$s，%1$s附近的草藥暫時採
 L["Near %s, %s, is hunted out for now"] = "%2$s，%1$s附近的野獸暫時獵完了"
 L["Near %s, %s, is mined out for now"] = "%2$s，%1$s附近的礦脈暫時採完了"
 L["Try near %s, %s, next"] = "接下來試試%2$s，%1$s附近"
+L["%s, level %d-%d"] = "%s，%d-%d級"
+L["%s, level %d"] = "%s，%d級"
+L["%d beasts, level %d-%d"] = "%d隻野獸，%d-%d級"
+L["%d beasts, level %d"] = "%d隻野獸，%d級"
+L["%d beasts"] = "%d隻野獸"
+L["%d herbs"] = "%d株草藥"
+L["%d pools"] = "%d處魚群"
+L["%d veins"] = "%d處礦脈"
+L["About %s"] = "約%s"
+L["1 beast, level %d-%d"] = "1隻野獸，%d-%d級"
+L["1 beast, level %d"] = "1隻野獸，%d級"
+L["1 beast"] = "1隻野獸"
+L["1 herb"] = "1株草藥"
+L["1 pool"] = "1處魚群"
+L["1 vein"] = "1處礦脈"
+L["level %d-%d"] = "等級 %d-%d"
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "%2$s，%1$s附近"
+-- L["until"] = ""
+-- L["%s, %s and %s"] = ""
+
+-- Nav/Nodes.lua
+L["%s spawns on your map and minimap"] = "%s重生點顯示在地圖與小地圖上"
+L["Ore"] = "礦石"
+L["Herb"] = "草藥"
+L["Beast"] = "野獸"
+L["%s spawns on your map"] = "%s重生點顯示在地圖上"
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Set Polestar up again, a page at a time. Each choice works at once."] = "逐頁重新設定 Polestar。每項選擇立即生效。"
@@ -6263,3 +6321,6 @@ L["Near %s, %s"] = "%2$s，%1$s附近"
 -- L["Green"] = "綠色"
 -- L["%s loop on your map"] = "地圖上的%s路線"
 -- L["Skin it"] = "剝皮獲得"
+-- L["Craft %s until %d"] = "製作%s直到 %d"
+-- L["Get %d %s"] = "取得 %d 個%s"
+-- L["Pick one way:"] = "選一種方式："

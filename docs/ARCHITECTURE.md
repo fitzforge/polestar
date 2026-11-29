@@ -4326,15 +4326,31 @@ layers are set again only when what they show changed (step, open goals, the
 arrow's goal, colours, surfaces), so route and progress updates redraw
 nothing.
 
-A gathering area goal (docs/GUIDE_FORMAT.md "Gathering areas"; `Engine.IsAreaGoal`) has no spots: the area the
-arrow leads to (`Engine.AreaShape(step, goal)`: its outline and node spots) is `nav.areaShape`, one `hull` pin
-(`areaOnly`) in the arrow's colour on zone maps and narrower only (`minMapType` 3; never on a continent or the
-minimap), and `nav.areaNodes`, a dot per node spot (`map:pin-small`, no medallion) on zone maps and the minimap
-(`dense`). Only the active area's; set again on `AREA_CHANGED` or when the area, its frame, the colour or the
-surfaces change. Resting inside it (Nav's `target.roam`, `Nav.Sample()` "arrived") the arrow shows the roam line
-(`Arrow.RoamLines(Engine.AreaRoam())`, mode "roam") in place of "Arrived": "Roam Red Cloud Mesa for Copper Ore"
-over "Find Minerals shows them on your minimap" (Find Herbs; beasts: "Roam … for beasts (level 1-6)" over "Loot,
-then skin them"), both wrapped at the arrow's width.
+A gathering area goal (docs/GUIDE_FORMAT.md "Gathering areas"; `Engine.IsAreaGoal`) has no spots and no shape on the
+maps. The Engine's waypoint carries the area it leads into (`areaCand`); `Engine.InArea(target, pc, px, py)` says
+whether the player is in it: the client's subzone (`aid`, `C.GetZoneText`), or for open ground within 150 yd of its
+outline, and out again 15 yd past where they last were in it. Resting there (Nav's `target.roam`, `Nav.Sample()`
+"arrived") the arrow's dial wears the profession's glyph (`Arrow.RoamGlyph`, Media/UI prof-*, a gentle alpha swell
+unless `ui.reduceMotion`) and the roam line (`Arrow.RoamLines(Engine.AreaRoam())`, mode "roam") in place of
+"Arrived": "Roam Red Cloud Mesa for Copper Veins" over "Veins show on your minimap" ("Herbs show …"; beasts: "Roam …
+for Durotar Tigers and Scorpids", two names at most, then "and 2 more", over "Loot, then skin them"; a water: "Fish here until 150" over its name),
+both wrapped at the arrow's width. A step is named one way wherever it is said: the arrow's and the journey's label
+on the way ("Mine Copper Veins in Red Cloud Mesa", `Own.areaLabel`) and the roam line take the action row's words
+(`KindCraft.GatherAction` / `GatherObject`: the kinds or beasts the step's areas offer the character).
+
+Node spawn markers (`Nav/Nodes.lua`, data `Core/NodeData.lua` from `profession gathering spawns`): while any
+gathering guide's tab is open, active or not, `Engine.TabNodeWants()` gives each tab's current step's wants (its
+areas' `nodes`, Skinning's `beasts`, else a collect's item; Fishing every pool; none for a material bought) and
+every known spawn of those kinds shows: on zone maps (the world map and `MapCanvas.Add` maps; a stitched world map
+through its own canvas projection, as Maps/RouteLines.lua reads it) the kind's item icon, zoomed past its frame and cut round on a soft shadow (no rim), 16-20 px on screen, a
+tooltip with its name; never on a continent or the world, nor on a view zoomed out past 22 yd a unit on screen; on
+the minimap an 18 px hollow ring in the kind's colour with a dark outline (the game's tracking dot shows through its 9 px hole; beasts a small dot),
+under Pins' frames, at most 80, the nearest. Each kind's points and 200 yd grid are decoded once and kept; a step
+change swaps which kinds show. The minimap redraws on `Pins.WatchMinimapView` only; the zone map on MapCanvas'
+view events. `nav.gatherNodes` (default on; Settings > Map pins and the window's line under the areas) hides them
+for every tab; `nav.worldPins` / `nav.minimapPins` and the step-pins pause apply as to Nav's other layers. The
+window's line (`Nodes.StepLine`) is one measured line with no glyph and the switch in the count column: the kinds by
+name ("Copper spawns on your map and minimap"), else their category ("Ore spawns …"), else "Ore spawns on your map".
 
 While a `SetTarget` override is active the Engine keeps announcing its own
 waypoint; `Nav.GetTarget()` is the point actually being guided to. Nav fires
@@ -10722,7 +10738,10 @@ Forever's journey tracker with Cillian Berragan's permission) shows the
 travel route's steps in the guide window, right under the focus they lead
 to and above "Then:": a header ("Journey", the remaining time and distance,
 a chevron; a click collapses it, `nav.journeyOpen`), "To <destination>"
-(the target's label, in the place colour), then one row per leg from the
+(the target's label, in the place colour; a gathering area's is what to do
+there and where, `Own.areaLabel`: "To Mine Copper Veins in Red Cloud Mesa",
+and its last walk names the place, the target's `place`: "Walk to Red Cloud
+Mesa", never the goal twice), then one row per leg from the
 current one on (at most eight, then "3 more steps"): the leg's number in
 the route, its glyph (by `leg.kind`, or `leg.step` for a walk's chokepoint:
 lift, gate, bridge, cave, pass), its caption (`leg.label`; without one the

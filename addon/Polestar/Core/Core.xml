@@ -22,6 +22,7 @@
 	<Script file="KindCraft.lua"/>
 	<Script file="Gather.lua"/>
 	<Script file="GatherData.lua"/>
+	<Script file="NodeData.lua"/>
 	<Script file="RoutePlan.lua"/>
 	<Script file="ClassTrainers.lua"/>
 	<Script file="ClassQuestList.lua"/>
