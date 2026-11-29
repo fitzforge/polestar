@@ -79,7 +79,7 @@ step Learn Engineering
   train Engineering Apprentice
 
 step Buy a Blacksmith Hammer
-  tip A tool: it stays in your bags, and most recipes need it.
+  tip A tool: it stays in your bags; most recipes need it.
   buy 5956 x1 nearest
 
 step Learn Mining
@@ -91,7 +91,7 @@ step Buy a Mining Pick
   buy 2901 x1 nearest
 
 step Mine Chunk of Amber and Copper until Mining 50
-  tip This loop gives part of what Rough Blasting Powder needs; the next one the rest.
+  tip Part of what the next crafts need; the rest after.
   loop Zephras Isle lvl 5 lap 310 gain 29.8 live r 60 at 37.6,25.4 35.7,23.1 36.7,22.7 37.8,23.9 39.5,26.7 40.6,27.8 38.6,28.4 37.2,30.2
   loop Teldrassil lvl 6 lap 500 gain 32.2 only Alliance r 60 at 56.9,26.3 56.0,25.0 56.2,28.8 53.5,48.5 54.0,51.3 56.8,31.9 57.7,29.1 58.2,27.2
   loop Dun Morogh lvl 5 lap 333 gain 12.9 only Alliance r 60 at 27.3,80.1 28.7,83.0 30.1,80.5 29.6,75.7 27.1,63.9 26.7,66.0 26.4,67.8 19.7,75.4 22.0,79.3
@@ -119,9 +119,9 @@ step Craft 56 Rough Blasting Powder · keep them for the bombs at 56
 
 section Engineering 35-56
 
-step Mine and smelt 34 Copper Bars
+step Mine 34 Copper Ore
   tip For 28 Handfuls of Copper Bolts and 1 Arclight Spanner.
-  collect 2840 x34 gather Mining 1
+  collect 2770 x34 gather Mining 1
   loop Zephras Isle lvl 5 lap 310 yield 36.4 live r 60 at 37.6,25.4 35.7,23.1 36.7,22.7 37.8,23.9 39.5,26.7 40.6,27.8 38.6,28.4 37.2,30.2
   loop Teldrassil lvl 11 lap 569 yield 42.5 only Alliance r 60 at 56.9,26.3 56.0,25.0 56.2,28.8 51.4,49.1 52.3,51.7 54.5,51.9 52.9,49.3 56.8,31.9 57.7,29.1 58.2,27.2
   loop Dun Morogh lvl 5 lap 333 yield 15.8 only Alliance r 60 at 27.3,80.1 28.7,83.0 30.1,80.5 29.6,75.7 27.1,63.9 26.7,66.0 26.4,67.8 19.7,75.4 22.0,79.3
@@ -129,7 +129,23 @@ step Mine and smelt 34 Copper Bars
   loop Durotar lvl 8 lap 399 yield 15.7 only Horde r 60 at 45.6,70.8 44.6,69.6 43.0,71.6 40.3,70.7 40.2,68.6 40.0,65.9 41.6,66.2 41.1,61.4 45.4,50.0 48.3,49.2 43.5,61.6 45.8,66.6
   loop Tirisfal Glades lvl 11 lap 379 yield 13.8 only Horde r 60 at 23.8,59.5 24.0,57.9 28.1,47.0 29.7,42.5 30.8,45.5 33.5,52.8 32.2,55.8 33.4,69.7 30.8,72.6 29.3,63.8 25.2,60.2
   loop Mulgore lvl 8 lap 540 yield 11.8 only Horde r 60 at 41.8,79.8 33.5,58.2 31.6,60.9 34.0,66.5 33.2,70.1 34.1,72.7 32.9,76.2 33.7,81.2 34.6,79.8 41.2,82.0 49.0,92.8 49.2,87.7
-  auction 2840 x34
+  auction 2770 x34
+
+step Go to a forge
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 34 Copper Bars
+  craft 2657 x34
 
 step Learn Handful of Copper Bolts
   learn 3922 npc 11026,11028,1702,11037,251684,5518,11029,1676,2857,4586,11025,10993,11017,11031
@@ -217,7 +233,7 @@ step Go to an anvil
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
 
 step Craft 1 Arclight Spanner
-  tip It takes Engineering to about 56. A tool: it stays in your bags, and many recipes need it.
+  tip A tool: it stays in your bags; many recipes need it.
   craft 7430 x1
 
 section Engineering 56-75
@@ -231,9 +247,9 @@ step Get 28 Linen Cloth
   collect 2589 x28 nearest gather levels 5-20
   auction 2589 x28
 
-step Mine and smelt 28 Copper Bars
+step Mine 28 Copper Ore
   tip For 28 Rough Copper Bombs.
-  collect 2840 x28 gather Mining 50
+  collect 2770 x28 gather Mining 50
   loop Zephras Isle lvl 5 lap 310 yield 36.4 live r 60 at 37.6,25.4 35.7,23.1 36.7,22.7 37.8,23.9 39.5,26.7 40.6,27.8 38.6,28.4 37.2,30.2
   loop Teldrassil lvl 11 lap 569 yield 42.5 only Alliance r 60 at 56.9,26.3 56.0,25.0 56.2,28.8 51.4,49.1 52.3,51.7 54.5,51.9 52.9,49.3 56.8,31.9 57.7,29.1 58.2,27.2
   loop Dun Morogh lvl 5 lap 333 yield 15.8 only Alliance r 60 at 27.3,80.1 28.7,83.0 30.1,80.5 29.6,75.7 27.1,63.9 26.7,66.0 26.4,67.8 19.7,75.4 22.0,79.3
@@ -241,7 +257,23 @@ step Mine and smelt 28 Copper Bars
   loop Tirisfal Glades lvl 11 lap 379 yield 13.8 only Horde r 60 at 23.8,59.5 24.0,57.9 28.1,47.0 29.7,42.5 30.8,45.5 33.5,52.8 32.2,55.8 33.4,69.7 30.8,72.6 29.3,63.8 25.2,60.2
   loop Elwynn Forest lvl 10 lap 564 yield 16.3 only Alliance r 60 at 61.1,50.5 60.3,64.5 59.6,78.1 56.6,79.7 50.7,85.2 38.0,50.8 42.8,49.6 44.9,43.0 45.1,33.8 49.0,28.1 50.6,26.9 55.6,35.4
   loop Mulgore lvl 8 lap 540 yield 11.8 only Horde r 60 at 41.8,79.8 33.5,58.2 31.6,60.9 34.0,66.5 33.2,70.1 34.1,72.7 32.9,76.2 33.7,81.2 34.6,79.8 41.2,82.0 49.0,92.8 49.2,87.7
-  auction 2840 x28
+  auction 2770 x28
+
+step Go to a forge
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 28 Copper Bars
+  craft 2657 x28
 
 step Train Journeyman Engineering
   tip Needs level 10.
@@ -287,13 +319,12 @@ step Go to an anvil
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
 
 step Craft 28 Rough Copper Bombs until 75
-  tip About 28 crafts.
   craft 3923 until 75
 
 section Engineering 75-90
 
 step Mine Chunk of Amber and Copper until Mining 65
-  tip What Coarse Blasting Powder needs comes from Mining 65.
+  tip The next crafts need Mining 65.
   loop Zephras Isle lvl 5 lap 310 gain 6.7 live r 60 at 37.6,25.4 35.7,23.1 36.7,22.7 37.8,23.9 39.5,26.7 40.6,27.8 38.6,28.4 37.2,30.2
   loop Teldrassil lvl 11 lap 569 gain 9.5 only Alliance r 60 at 56.9,26.3 56.0,25.0 56.2,28.8 51.4,49.1 52.3,51.7 54.5,51.9 52.9,49.3 56.8,31.9 57.7,29.1 58.2,27.2
   loop Dun Morogh lvl 5 lap 333 gain 2.9 only Alliance r 60 at 27.3,80.1 28.7,83.0 30.1,80.5 29.6,75.7 27.1,63.9 26.7,66.0 26.4,67.8 19.7,75.4 22.0,79.3
@@ -304,7 +335,7 @@ step Mine Chunk of Amber and Copper until Mining 65
   skill Mining 65
 
 step Mine Copper, Incendicite and Tin until Mining 125
-  tip This loop gives part of what Coarse Blasting Powder needs; the next one the rest.
+  tip Part of what the next crafts need; the rest after.
   loop Loch Modan lvl 15 lap 465 gain 1.6 only Alliance r 60 at 25.7,45.5 26.0,50.9 26.7,57.4 29.3,72.4 35.1,57.1 45.8,61.5 36.2,23.3 36.0,16.8 23.1,24.5 22.7,31.5 26.0,31.3 23.7,36.7
   loop The Barrens lvl 14 lap 371 gain 0.7 only Horde r 60 at 45.0,23.0 43.7,22.7 43.0,21.1 44.8,21.3 45.3,22.3 46.2,20.7 47.2,22.7 44.9,25.1
   loop Darkshore lvl 18 lap 405 gain 2.2 only Alliance r 60 at 56.0,34.3 55.7,36.3 54.6,37.0 52.4,36.3 49.1,37.9 47.8,32.8 48.2,29.1 51.3,30.3 51.7,28.1 50.7,26.2 52.1,26.1 53.7,26.0
@@ -331,7 +362,7 @@ step Learn Smelt Iron
   learn 3307
 
 step Mine 51 Coarse Stone
-  tip For 51 Coarse Blasting Powder. Mining 125 to 135 on the way.
+  tip For 51 Coarse Blasting Powder.
   collect 2836 x51 gather Mining 125
   loop Thousand Needles lvl 28 lap 626 yield 1.3 only Horde r 60 at 42.7,33.7 44.6,39.3 40.2,50.8 37.0,54.3 35.8,50.7 34.4,53.4 33.0,51.2 30.1,45.9 23.7,44.8 23.9,23.4 28.1,28.1 34.6,26.7
   loop Duskwood lvl 25 lap 611 yield 0.7 only Alliance r 60 at 86.1,48.7 85.5,54.0 84.1,58.3 82.7,53.0 79.5,40.5 82.9,35.9
@@ -345,7 +376,7 @@ step Learn Coarse Blasting Powder
   learn 3929 npc 5518,11029,1676,11017,11031
 
 step Learn Coarse Dynamite
-  tip For 90-100: taught here now, so no second trip.
+  tip For 90-100: taught now, saving a trip.
   learn 3931 npc 5518,11029,1676,11017,11031
 
 step Craft 51 Coarse Blasting Powder · keep them for the dynamite at 90
@@ -361,11 +392,11 @@ step Get 17 Linen Cloth
 
 step Learn Coarse Dynamite
   when !knows 3931
-  tip Taught at 75, before the part of the guide you started from.
+  tip Taught at 75, earlier in the guide.
   learn 3931 npc 5518,11029,1676,11017,11031
 
 step Craft 17 Coarse Dynamites until 100
-  tip About 17 crafts. Green from 97: short of 100? The Silver Contacts next carry on.
+  tip Green from 97; the Silver Contacts next carry on.
   craft 3931 until 100
 
 section Engineering 100-105
@@ -378,14 +409,13 @@ step Learn Silver Contact
   learn 3973 npc 5518,11029,1676,11017,11031
 
 step Craft 5 Silver Contacts until 105
-  tip About 5 crafts.
   craft 3973 until 105
 
 section Engineering 105-125
 
-step Mine and smelt 50 Bronze Bars
+step Mine 25 Copper Ore and 25 Tin Ore
   tip For 25 Bronze Tubes.
-  collect 2841 x50 gather Mining 65
+  collect 2770 x25 gather Mining 65
   loop Zephras Isle lvl 5 lap 310 yield 72.8 live r 60 at 37.6,25.4 35.7,23.1 36.7,22.7 37.8,23.9 39.5,26.7 40.6,27.8 38.6,28.4 37.2,30.2
   loop Teldrassil lvl 11 lap 569 yield 85.0 only Alliance r 60 at 56.9,26.3 56.0,25.0 56.2,28.8 51.4,49.1 52.3,51.7 54.5,51.9 52.9,49.3 56.8,31.9 57.7,29.1 58.2,27.2
   loop Dun Morogh lvl 5 lap 333 yield 31.6 only Alliance r 60 at 27.3,80.1 28.7,83.0 30.1,80.5 29.6,75.7 27.1,63.9 26.7,66.0 26.4,67.8 19.7,75.4 22.0,79.3
@@ -393,7 +423,41 @@ step Mine and smelt 50 Bronze Bars
   loop Durotar lvl 8 lap 399 yield 31.4 only Horde r 60 at 45.6,70.8 44.6,69.6 43.0,71.6 40.3,70.7 40.2,68.6 40.0,65.9 41.6,66.2 41.1,61.4 45.4,50.0 48.3,49.2 43.5,61.6 45.8,66.6
   loop Tirisfal Glades lvl 11 lap 379 yield 27.6 only Horde r 60 at 23.8,59.5 24.0,57.9 28.1,47.0 29.7,42.5 30.8,45.5 33.5,52.8 32.2,55.8 33.4,69.7 30.8,72.6 29.3,63.8 25.2,60.2
   loop Mulgore lvl 8 lap 540 yield 23.6 only Horde r 60 at 41.8,79.8 33.5,58.2 31.6,60.9 34.0,66.5 33.2,70.1 34.1,72.7 32.9,76.2 33.7,81.2 34.6,79.8 41.2,82.0 49.0,92.8 49.2,87.7
-  auction 2841 x50
+  collect 2771 x25 anywhere gather Mining 65
+  auction 2770 x25
+  auction 2771 x25
+
+step Learn Smelt Tin
+  when !knows 3304
+  tip Taught at Mining 65, earlier in the guide.
+  learn 3304
+
+step Learn Smelt Bronze
+  when !knows 2659
+  tip Taught at Mining 65, earlier in the guide.
+  learn 2659
+
+step Go to a forge
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 25 Copper Bars
+  craft 2657 x25
+
+step Smelt 25 Tin Bars
+  craft 3304 x25
+
+step Smelt 25 Bronze Bars
+  craft 2659 x25
 
 step Learn Bronze Tube
   learn 3938 npc 5518,11029,1676,11017,11031
@@ -448,21 +512,20 @@ step Learn Standard Scope
   learn 3978 npc 5518,11029,1676,11017,11031
 
 step Learn Heavy Blasting Powder
-  tip For the 40 Heavy Blasting Powder later: taught here now, so no second trip.
+  tip For parts later: taught now, saving a trip.
   learn 3945 npc 5518,11029,1676,11017,11031
 
 step Learn Whirring Bronze Gizmo
-  tip For 135-150: taught here now, so no second trip.
+  tip For 135-150: taught now, saving a trip.
   learn 3942 npc 5518,11029,1676,11017,11031
 
 step Craft 10 Standard Scopes until 135
-  tip About 10 crafts.
   craft 3978 until 135
 
 section Engineering 135-150
 
 step Mine Tin and Iron until Mining 155
-  tip This loop gives part of what Whirring Bronze Gizmo needs; the next one the rest.
+  tip Part of what the next crafts need; the rest after.
   loop Thousand Needles lvl 28 lap 626 gain 3.0 only Horde r 60 at 42.7,33.7 44.6,39.3 40.2,50.8 37.0,54.3 35.8,50.7 34.4,53.4 33.0,51.2 30.1,45.9 23.7,44.8 23.9,23.4 28.1,28.1 34.6,26.7
   loop Duskwood lvl 25 lap 611 gain 1.1 only Alliance r 60 at 86.1,48.7 85.5,54.0 84.1,58.3 82.7,53.0 79.5,40.5 82.9,35.9
   loop Thousand Needles lvl 30 lap 621 gain 3.0 only Alliance r 60 at 26.9,52.6 16.6,40.9 21.8,41.2 23.7,44.8 26.4,47.0 28.8,49.0 30.1,45.9 33.0,51.2 35.8,50.7 38.2,51.5 37.0,54.3 34.4,53.4
@@ -474,7 +537,7 @@ step Mine Tin and Iron until Mining 155
   skill Mining 155
 
 step Mine 40 Heavy Stone
-  tip For 40 Heavy Blasting Powder. Mining 155 to 171 on the way.
+  tip For 40 Heavy Blasting Powder.
   collect 2838 x40 gather Mining 155
   loop Thousand Needles lvl 31 lap 715 yield 4.4 only Horde r 60 at 26.9,53.2 26.3,55.7 11.1,38.5 10.1,36.0 10.9,32.2 23.9,23.4 34.6,26.9 42.6,33.4 44.7,39.2 53.9,45.6 55.6,49.6 35.9,50.7
   loop Wetlands lvl 32 lap 619 yield 2.4 only Alliance r 60 at 69.5,28.9 63.0,25.2 61.5,24.0 53.2,52.1 49.4,52.2 48.6,50.3 41.9,46.2 38.1,45.4 46.7,62.8 50.6,61.9 69.6,33.2 67.9,31.6
@@ -492,9 +555,9 @@ step Get 15 Wool Cloth
   collect 2592 x15 nearest gather levels 15-30
   auction 2592 x15
 
-step Mine and smelt 30 Bronze Bars
+step Mine 15 Copper Ore and 15 Tin Ore
   tip For 15 Whirring Bronze Gizmos.
-  collect 2841 x30 gather Mining 65
+  collect 2770 x15 gather Mining 65
   loop Zephras Isle lvl 5 lap 310 yield 72.8 live r 60 at 37.6,25.4 35.7,23.1 36.7,22.7 37.8,23.9 39.5,26.7 40.6,27.8 38.6,28.4 37.2,30.2
   loop Teldrassil lvl 11 lap 569 yield 85.0 only Alliance r 60 at 56.9,26.3 56.0,25.0 56.2,28.8 51.4,49.1 52.3,51.7 54.5,51.9 52.9,49.3 56.8,31.9 57.7,29.1 58.2,27.2
   loop Dun Morogh lvl 5 lap 333 yield 31.6 only Alliance r 60 at 27.3,80.1 28.7,83.0 30.1,80.5 29.6,75.7 27.1,63.9 26.7,66.0 26.4,67.8 19.7,75.4 22.0,79.3
@@ -502,11 +565,45 @@ step Mine and smelt 30 Bronze Bars
   loop Durotar lvl 8 lap 399 yield 31.4 only Horde r 60 at 45.6,70.8 44.6,69.6 43.0,71.6 40.3,70.7 40.2,68.6 40.0,65.9 41.6,66.2 41.1,61.4 45.4,50.0 48.3,49.2 43.5,61.6 45.8,66.6
   loop Tirisfal Glades lvl 11 lap 379 yield 27.6 only Horde r 60 at 23.8,59.5 24.0,57.9 28.1,47.0 29.7,42.5 30.8,45.5 33.5,52.8 32.2,55.8 33.4,69.7 30.8,72.6 29.3,63.8 25.2,60.2
   loop Mulgore lvl 8 lap 540 yield 23.6 only Horde r 60 at 41.8,79.8 33.5,58.2 31.6,60.9 34.0,66.5 33.2,70.1 34.1,72.7 32.9,76.2 33.7,81.2 34.6,79.8 41.2,82.0 49.0,92.8 49.2,87.7
-  auction 2841 x30
+  collect 2771 x15 anywhere gather Mining 65
+  auction 2770 x15
+  auction 2771 x15
+
+step Learn Smelt Tin
+  when !knows 3304
+  tip Taught at Mining 65, earlier in the guide.
+  learn 3304
+
+step Learn Smelt Bronze
+  when !knows 2659
+  tip Taught at Mining 65, earlier in the guide.
+  learn 2659
+
+step Go to a forge
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 15 Copper Bars
+  craft 2657 x15
+
+step Smelt 15 Tin Bars
+  craft 3304 x15
+
+step Smelt 15 Bronze Bars
+  craft 2659 x15
 
 step Learn Heavy Blasting Powder
   when !knows 3945
-  tip Taught at 125, before the part of the guide you started from.
+  tip Taught at 125, earlier in the guide.
   learn 3945 npc 5518,11029,1676,11017,11031
 
 step Learn Smelt Gold
@@ -519,7 +616,7 @@ step Craft 40 Heavy Blasting Powder · keep them for the sheep and grenades
 
 step Learn Whirring Bronze Gizmo
   when !knows 3942
-  tip Taught at 125, before the part of the guide you started from.
+  tip Taught at 125, earlier in the guide.
   learn 3942 npc 5518,11029,1676,11017,11031
 
 step Go to an anvil
@@ -584,9 +681,9 @@ step Get 15 Wool Cloth
   collect 2592 x15 nearest gather levels 15-30
   auction 2592 x15
 
-step Mine and smelt 30 Bronze Bars
+step Mine 15 Copper Ore and 15 Tin Ore
   tip For 15 Bronze Frameworks.
-  collect 2841 x30 gather Mining 65
+  collect 2770 x15 gather Mining 65
   loop Zephras Isle lvl 5 lap 310 yield 72.8 live r 60 at 37.6,25.4 35.7,23.1 36.7,22.7 37.8,23.9 39.5,26.7 40.6,27.8 38.6,28.4 37.2,30.2
   loop Teldrassil lvl 11 lap 569 yield 85.0 only Alliance r 60 at 56.9,26.3 56.0,25.0 56.2,28.8 51.4,49.1 52.3,51.7 54.5,51.9 52.9,49.3 56.8,31.9 57.7,29.1 58.2,27.2
   loop Dun Morogh lvl 5 lap 333 yield 31.6 only Alliance r 60 at 27.3,80.1 28.7,83.0 30.1,80.5 29.6,75.7 27.1,63.9 26.7,66.0 26.4,67.8 19.7,75.4 22.0,79.3
@@ -594,7 +691,41 @@ step Mine and smelt 30 Bronze Bars
   loop Durotar lvl 8 lap 399 yield 31.4 only Horde r 60 at 45.6,70.8 44.6,69.6 43.0,71.6 40.3,70.7 40.2,68.6 40.0,65.9 41.6,66.2 41.1,61.4 45.4,50.0 48.3,49.2 43.5,61.6 45.8,66.6
   loop Tirisfal Glades lvl 11 lap 379 yield 27.6 only Horde r 60 at 23.8,59.5 24.0,57.9 28.1,47.0 29.7,42.5 30.8,45.5 33.5,52.8 32.2,55.8 33.4,69.7 30.8,72.6 29.3,63.8 25.2,60.2
   loop Mulgore lvl 8 lap 540 yield 23.6 only Horde r 60 at 41.8,79.8 33.5,58.2 31.6,60.9 34.0,66.5 33.2,70.1 34.1,72.7 32.9,76.2 33.7,81.2 34.6,79.8 41.2,82.0 49.0,92.8 49.2,87.7
-  auction 2841 x30
+  collect 2771 x15 anywhere gather Mining 65
+  auction 2770 x15
+  auction 2771 x15
+
+step Learn Smelt Tin
+  when !knows 3304
+  tip Taught at Mining 65, earlier in the guide.
+  learn 3304
+
+step Learn Smelt Bronze
+  when !knows 2659
+  tip Taught at Mining 65, earlier in the guide.
+  learn 2659
+
+step Go to a forge
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 15 Copper Bars
+  craft 2657 x15
+
+step Smelt 15 Tin Bars
+  craft 3304 x15
+
+step Smelt 15 Bronze Bars
+  craft 2659 x15
 
 step Train Expert Engineering
   tip Needs level 20.
@@ -605,7 +736,7 @@ step Learn Bronze Framework
   learn 3953 npc 5174,11017
 
 step Learn Explosive Sheep
-  tip For 160-175: taught here now, so no second trip.
+  tip For 160-175: taught now, saving a trip.
   learn 3955 npc 5174,11017
 
 step Craft 15 Bronze Frameworks · keep them for the sheep next
@@ -621,7 +752,7 @@ step Get 30 Wool Cloth
 
 step Learn Explosive Sheep
   when !knows 3955
-  tip Taught at 150, before the part of the guide you started from.
+  tip Taught at 150, earlier in the guide.
   learn 3955 npc 5174,11017
 
 step Go to an anvil
@@ -661,13 +792,13 @@ step Go to an anvil
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
 
 step Craft 15 Explosive Sheeps until 175
-  tip About 15 crafts. Goblin Engineering at 200 asks for 5 of these.
+  tip Goblin Engineering at 200 asks for 5 of these.
   craft 3955 until 175
 
 section Engineering 175-193
 
 step Mine Incendicite, Tin, Silver and Iron until Mining 175
-  tip What Solid Blasting Powder needs comes from Mining 175.
+  tip The next crafts need Mining 175.
   loop Thousand Needles lvl 31 lap 715 gain 4.0 only Horde r 60 at 26.9,53.2 26.3,55.7 11.1,38.5 10.1,36.0 10.9,32.2 23.9,23.4 34.6,26.9 42.6,33.4 44.7,39.2 53.9,45.6 55.6,49.6 35.9,50.7
   loop Wetlands lvl 32 lap 619 gain 2.7 only Alliance r 60 at 69.5,28.9 63.0,25.2 61.5,24.0 53.2,52.1 49.4,52.2 48.6,50.3 41.9,46.2 38.1,45.4 46.7,62.8 50.6,61.9 69.6,33.2 67.9,31.6
   loop Thousand Needles lvl 31 lap 624 gain 2.5 only Alliance r 60 at 26.9,53.2 26.3,55.7 16.6,40.9 21.8,41.2 23.7,44.8 26.4,47.0 28.8,49.0 30.1,45.9 33.0,51.2 35.9,50.7 37.0,54.3 34.4,53.4
@@ -680,7 +811,7 @@ step Mine Incendicite, Tin, Silver and Iron until Mining 175
   skill Mining 175
 
 step Mine Iron, Gold and Mithril until Mining 200
-  tip This loop gives part of what Solid Blasting Powder needs; the next one the rest.
+  tip Part of what the next crafts need; the rest after.
   loop Alterac Mountains lvl 36 lap 647 gain 5.7 only Alliance r 60 at 50.9,44.2 53.2,48.4 37.0,73.7 32.3,65.0 30.8,56.5 33.3,43.9 35.6,39.7 37.9,32.5 42.8,34.7 45.4,39.8 48.0,33.1 52.7,36.8
   loop Alterac Mountains lvl 36 lap 632 gain 3.7 only Horde r 60 at 50.9,44.2 49.1,45.2 45.4,39.8 48.0,33.1 52.7,36.8 55.1,40.6 54.1,45.6 53.2,48.4 51.2,47.3
   loop Stonetalon Mountains lvl 28 lap 616 gain 2.6 r 60 at 37.7,69.6 36.4,76.2 33.6,75.7 29.0,73.7 25.9,70.8 26.8,67.0 29.8,66.3 27.1,63.2 30.1,59.8 32.6,58.9 35.9,61.4 34.9,66.7
@@ -691,7 +822,7 @@ step Train Artisan Mining
   train Mining Artisan
 
 step Mine Iron, Gold and Mithril until Mining 230
-  tip This loop gives part of what Solid Blasting Powder needs; the next one the rest.
+  tip Part of what the next crafts need; the rest after.
   loop Alterac Mountains lvl 37 lap 648 gain 3.1 only Alliance r 60 at 50.9,44.2 53.2,48.4 37.0,73.7 32.3,65.0 30.8,56.5 33.3,43.9 35.6,39.7 37.9,32.5 42.8,34.7 45.4,39.8 48.0,33.1 52.7,36.8
   loop Alterac Mountains lvl 38 lap 641 gain 2.7 only Horde r 60 at 50.9,44.2 53.2,48.4 54.1,45.6 55.1,40.6 52.7,36.8 48.0,33.1 42.8,34.7 37.9,32.5 35.6,39.7 33.3,43.9 39.5,38.0 45.4,39.8
   loop Badlands lvl 42 lap 637 gain 2.3 r 60 at 15.6,35.0 12.1,35.1 14.3,39.8 23.9,66.4 15.1,81.7 20.8,82.2 42.2,79.6 44.3,75.3 45.4,84.6 64.3,70.4 62.4,63.8 34.4,23.3
@@ -699,7 +830,7 @@ step Mine Iron, Gold and Mithril until Mining 230
   skill Mining 230
 
 step Mine Gold, Mithril, Dark Iron and Truesilver until Mining 245
-  tip This loop gives part of what Solid Blasting Powder needs; the next one the rest.
+  tip Part of what the next crafts need; the rest after.
   loop Badlands lvl 45 lap 633 gain 1.2 r 60 at 8.6,90.3 7.5,95.6 15.1,92.1 15.7,87.0 42.2,80.0 34.4,23.3 15.6,35.2 12.1,35.1 14.3,39.8 7.6,73.3 6.1,77.3 4.0,80.4
   loop Alterac Mountains lvl 37 lap 628 gain 1.1 only Alliance r 60 at 50.9,44.2 53.6,48.5 37.0,73.7 32.3,65.0 30.8,56.5 33.3,43.9 35.6,39.7 37.9,32.5 42.8,34.7 45.6,40.6 48.1,33.1 52.7,36.8
   loop Desolace lvl 43 lap 627 gain 1.1 r 60 at 29.3,57.8 27.1,58.2 29.3,61.8 30.7,60.4 31.6,65.6 34.5,67.2 54.9,79.6 55.4,73.8 36.4,60.2 33.1,61.7 33.0,53.0 31.2,52.2
@@ -721,11 +852,11 @@ step Learn Solid Blasting Powder
   learn 12585 npc 5174,11017
 
 step Learn Gyromatic Micro-Adjustor
-  tip For 193-194: taught here now, so no second trip.
+  tip For 193-194: taught now, saving a trip.
   learn 12590 npc 5174,11017
 
 step Learn Iron Grenade
-  tip For 194-195: taught here now, so no second trip.
+  tip For 194-195: taught now, saving a trip.
   learn 3962 npc 5174,11017
 
 step Craft 61 Solid Blasting Powder · keep them for the triggers and bombs
@@ -743,9 +874,9 @@ step Learn Smelt Steel
   tip The bars next are smelted from what you mine.
   learn 3569
 
-step Mine and smelt 4 Steel Bars
+step Mine 4 Iron Ore
   tip For 1 Gyromatic Micro-Adjustor.
-  collect 3859 x4 gather Mining 165
+  collect 2772 x4 gather Mining 165
   loop Alterac Mountains lvl 37 lap 631 yield 5.2 only Alliance r 60 at 52.4,46.3 52.9,49.8 37.6,67.0 33.7,55.3 31.8,53.6 33.2,47.2 32.9,39.9 39.5,38.0 40.2,30.7 47.9,33.2 45.2,39.2 49.8,44.0
   loop Thousand Needles lvl 31 lap 624 yield 3.7 only Alliance r 60 at 26.9,53.2 26.3,55.7 16.6,40.9 21.8,41.2 23.7,44.8 26.4,47.0 28.8,49.0 30.1,45.9 33.0,51.2 35.9,50.7 37.0,54.3 34.4,53.4
   loop Badlands lvl 42 lap 637 yield 3.6 only Alliance r 60 at 15.6,35.0 12.1,35.1 14.3,39.8 23.9,66.4 15.1,81.7 20.8,82.2 42.2,79.6 44.3,75.3 45.4,84.6 64.3,70.4 62.4,63.8 34.4,23.3
@@ -756,11 +887,40 @@ step Mine and smelt 4 Steel Bars
   loop Thousand Needles lvl 31 lap 715 yield 5.5 only Horde r 60 at 26.9,53.2 26.3,55.7 11.1,38.5 10.1,36.0 10.9,32.2 23.9,23.4 34.6,26.9 42.6,33.4 44.7,39.2 53.9,45.6 55.6,49.6 35.9,50.7
   loop Riverglades lvl 39 lap 310 yield 2.0 only Horde live r 60 at 69.3,61.7 71.3,60.1 72.6,58.5 69.9,54.1 70.1,48.8 64.2,48.8 64.4,66.6 65.7,71.9 66.7,68.3 67.8,65.1
   loop Alterac Mountains lvl 38 lap 641 yield 3.6 only Horde r 60 at 50.9,44.2 53.2,48.4 54.1,45.6 55.1,40.6 52.7,36.8 48.0,33.1 42.8,34.7 37.9,32.5 35.6,39.7 33.3,43.9 39.5,38.0 45.4,39.8
-  auction 3859 x4
+  auction 2772 x4
+
+step Learn Smelt Iron
+  when !knows 3307
+  tip Taught at Mining 125, earlier in the guide.
+  learn 3307
+
+step Learn Smelt Steel
+  when !knows 3569
+  tip Taught at Mining 165, earlier in the guide.
+  learn 3569
+
+step Go to a forge
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 4 Iron Bars
+  craft 3307 x4
+
+step Smelt 4 Steel Bars
+  craft 3569 x4
 
 step Learn Gyromatic Micro-Adjustor
   when !knows 12590
-  tip Taught at 175, before the part of the guide you started from.
+  tip Taught at 175, earlier in the guide.
   learn 12590 npc 5174,11017
 
 step Go to an anvil
@@ -805,9 +965,9 @@ step Craft 1 Gyromatic Micro-Adjustor until 194
 
 section Engineering 194-195
 
-step Mine and smelt 3 Iron Bars
+step Mine 3 Iron Ore
   tip For 3 Iron Grenades.
-  collect 3575 x3 gather Mining 125
+  collect 2772 x3 gather Mining 125
   loop Alterac Mountains lvl 37 lap 631 yield 5.2 only Alliance r 60 at 52.4,46.3 52.9,49.8 37.6,67.0 33.7,55.3 31.8,53.6 33.2,47.2 32.9,39.9 39.5,38.0 40.2,30.7 47.9,33.2 45.2,39.2 49.8,44.0
   loop Thousand Needles lvl 31 lap 624 yield 3.7 only Alliance r 60 at 26.9,53.2 26.3,55.7 16.6,40.9 21.8,41.2 23.7,44.8 26.4,47.0 28.8,49.0 30.1,45.9 33.0,51.2 35.9,50.7 37.0,54.3 34.4,53.4
   loop Badlands lvl 42 lap 637 yield 3.6 only Alliance r 60 at 15.6,35.0 12.1,35.1 14.3,39.8 23.9,66.4 15.1,81.7 20.8,82.2 42.2,79.6 44.3,75.3 45.4,84.6 64.3,70.4 62.4,63.8 34.4,23.3
@@ -818,7 +978,28 @@ step Mine and smelt 3 Iron Bars
   loop Thousand Needles lvl 31 lap 715 yield 5.5 only Horde r 60 at 26.9,53.2 26.3,55.7 11.1,38.5 10.1,36.0 10.9,32.2 23.9,23.4 34.6,26.9 42.6,33.4 44.7,39.2 53.9,45.6 55.6,49.6 35.9,50.7
   loop Riverglades lvl 39 lap 310 yield 2.0 only Horde live r 60 at 69.3,61.7 71.3,60.1 72.6,58.5 69.9,54.1 70.1,48.8 64.2,48.8 64.4,66.6 65.7,71.9 66.7,68.3 67.8,65.1
   loop Alterac Mountains lvl 38 lap 641 yield 3.6 only Horde r 60 at 50.9,44.2 53.2,48.4 54.1,45.6 55.1,40.6 52.7,36.8 48.0,33.1 42.8,34.7 37.9,32.5 35.6,39.7 33.3,43.9 39.5,38.0 45.4,39.8
-  auction 3575 x3
+  auction 2772 x3
+
+step Learn Smelt Iron
+  when !knows 3307
+  tip Taught at Mining 125, earlier in the guide.
+  learn 3307
+
+step Go to a forge
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 3 Iron Bars
+  craft 3307 x3
 
 step Get 3 Silk Cloth
   tip For 3 Iron Grenades.
@@ -827,7 +1008,7 @@ step Get 3 Silk Cloth
 
 step Learn Iron Grenade
   when !knows 3962
-  tip Taught at 175, before the part of the guide you started from.
+  tip Taught at 175, earlier in the guide.
   learn 3962 npc 5174,11017
 
 step Go to an anvil
@@ -867,7 +1048,6 @@ step Go to an anvil
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
 
 step Craft 3 Iron Grenades until 195
-  tip About 3 crafts.
   craft 3962 until 195
 
 section Engineering 195-200
@@ -876,16 +1056,37 @@ step Learn Smelt Mithril
   tip The bars next are smelted from what you mine.
   learn 10097
 
-step Mine and smelt 18 Mithril Bars
+step Mine 18 Mithril Ore
   tip For 6 Mithril Tubes.
-  collect 3860 x18 gather Mining 175
+  collect 3858 x18 gather Mining 175
   loop Badlands lvl 45 lap 633 yield 5.9 r 60 at 8.6,90.3 7.5,95.6 15.1,92.1 15.7,87.0 42.2,80.0 34.4,23.3 15.6,35.2 12.1,35.1 14.3,39.8 7.6,73.3 6.1,77.3 4.0,80.4
   loop Desolace lvl 43 lap 627 yield 4.7 r 60 at 29.3,57.8 27.1,58.2 29.3,61.8 30.7,60.4 31.6,65.6 34.5,67.2 54.9,79.6 55.4,73.8 36.4,60.2 33.1,61.7 33.0,53.0 31.2,52.2
   loop Alterac Mountains lvl 37 lap 628 yield 4.7 only Alliance r 60 at 50.9,44.2 53.6,48.5 37.0,73.7 32.3,65.0 30.8,56.5 33.3,43.9 35.6,39.7 37.9,32.5 42.8,34.7 45.6,40.6 48.1,33.1 52.7,36.8
   loop The Hinterlands lvl 51 lap 718 yield 4.3 r 60 at 54.9,67.3 52.1,65.4 33.7,65.0 37.1,67.5 57.9,84.2 72.6,61.9 65.5,41.2 59.1,41.5 57.0,43.1 66.8,52.4 64.4,64.2 56.6,68.6
   loop Stonetalon Mountains lvl 28 lap 616 yield 2.3 r 60 at 37.7,69.6 36.4,76.2 33.6,75.7 29.0,73.7 25.9,70.8 26.8,67.0 29.8,66.3 27.1,63.2 30.1,59.8 32.6,58.9 35.9,61.4 34.9,66.7
   loop Alterac Mountains lvl 38 lap 641 yield 4.1 only Horde r 60 at 50.9,44.2 53.2,48.4 54.1,45.6 55.1,40.6 52.7,36.8 48.0,33.1 42.8,34.7 37.9,32.5 35.6,39.7 33.3,43.9 39.5,38.0 45.4,39.8
-  auction 3860 x18
+  auction 3858 x18
+
+step Learn Smelt Mithril
+  when !knows 10097
+  tip Taught at Mining 175, earlier in the guide.
+  learn 10097
+
+step Go to a forge
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 18 Mithril Bars
+  craft 10097 x18
 
 step Learn Mithril Tube
   learn 12589 npc 5174,11017
@@ -927,21 +1128,42 @@ step Go to an anvil
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
 
 step Craft 6 Mithril Tubes until 200
-  tip About 6 crafts. Gnomish Engineering at 200 asks for 6 of these.
+  tip Gnomish Engineering at 200 asks for 6 of these.
   craft 12589 until 200
 
 section Engineering 200-215
 
-step Mine and smelt 21 Mithril Bars
+step Mine 21 Mithril Ore
   tip For 21 Unstable Triggers.
-  collect 3860 x21 gather Mining 175
+  collect 3858 x21 gather Mining 175
   loop Badlands lvl 45 lap 633 yield 5.9 r 60 at 8.6,90.3 7.5,95.6 15.1,92.1 15.7,87.0 42.2,80.0 34.4,23.3 15.6,35.2 12.1,35.1 14.3,39.8 7.6,73.3 6.1,77.3 4.0,80.4
   loop Desolace lvl 43 lap 627 yield 4.7 r 60 at 29.3,57.8 27.1,58.2 29.3,61.8 30.7,60.4 31.6,65.6 34.5,67.2 54.9,79.6 55.4,73.8 36.4,60.2 33.1,61.7 33.0,53.0 31.2,52.2
   loop Alterac Mountains lvl 37 lap 628 yield 4.7 only Alliance r 60 at 50.9,44.2 53.6,48.5 37.0,73.7 32.3,65.0 30.8,56.5 33.3,43.9 35.6,39.7 37.9,32.5 42.8,34.7 45.6,40.6 48.1,33.1 52.7,36.8
   loop The Hinterlands lvl 51 lap 718 yield 4.3 r 60 at 54.9,67.3 52.1,65.4 33.7,65.0 37.1,67.5 57.9,84.2 72.6,61.9 65.5,41.2 59.1,41.5 57.0,43.1 66.8,52.4 64.4,64.2 56.6,68.6
   loop Stonetalon Mountains lvl 28 lap 616 yield 2.3 r 60 at 37.7,69.6 36.4,76.2 33.6,75.7 29.0,73.7 25.9,70.8 26.8,67.0 29.8,66.3 27.1,63.2 30.1,59.8 32.6,58.9 35.9,61.4 34.9,66.7
   loop Alterac Mountains lvl 38 lap 641 yield 4.1 only Horde r 60 at 50.9,44.2 53.2,48.4 54.1,45.6 55.1,40.6 52.7,36.8 48.0,33.1 42.8,34.7 37.9,32.5 35.6,39.7 33.3,43.9 39.5,38.0 45.4,39.8
-  auction 3860 x21
+  auction 3858 x21
+
+step Learn Smelt Mithril
+  when !knows 10097
+  tip Taught at Mining 175, earlier in the guide.
+  learn 10097
+
+step Go to a forge
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 21 Mithril Bars
+  craft 10097 x21
 
 step Get 21 Mageweave Cloth
   tip For 21 Unstable Triggers.
@@ -997,15 +1219,36 @@ step Craft 21 Unstable Triggers · keep 20 for the bombs at 238
 
 section Engineering 215-238
 
-step Mine and smelt 120 Mithril Bars
+step Mine 120 Mithril Ore
   tip For 40 Mithril Casings.
-  collect 3860 x120 gather Mining 230
+  collect 3858 x120 gather Mining 230
   loop Badlands lvl 45 lap 633 yield 5.9 r 60 at 8.6,90.3 7.5,95.6 15.1,92.1 15.7,87.0 42.2,80.0 34.4,23.3 15.6,35.2 12.1,35.1 14.3,39.8 7.6,73.3 6.1,77.3 4.0,80.4
   loop Alterac Mountains lvl 37 lap 628 yield 4.7 only Alliance r 60 at 50.9,44.2 53.6,48.5 37.0,73.7 32.3,65.0 30.8,56.5 33.3,43.9 35.6,39.7 37.9,32.5 42.8,34.7 45.6,40.6 48.1,33.1 52.7,36.8
   loop Desolace lvl 43 lap 627 yield 4.7 r 60 at 29.3,57.8 27.1,58.2 29.3,61.8 30.7,60.4 31.6,65.6 34.5,67.2 54.9,79.6 55.4,73.8 36.4,60.2 33.1,61.7 33.0,53.0 31.2,52.2
   loop Burning Steppes lvl 53 lap 617 yield 2.3 r 60 at 80.3,44.7 76.7,47.4 77.3,42.9 81.5,40.0 80.2,35.4 86.0,37.1 83.2,42.0 83.7,46.1 84.8,48.8 80.9,48.5
   loop Searing Gorge lvl 57 lap 616 yield 2.3 r 60 at 64.1,61.6 57.5,68.4 57.1,81.6 49.5,75.9 48.7,51.7 52.0,49.5 55.0,51.2 61.1,42.8 56.9,41.2 56.0,30.6 67.9,32.3 73.2,73.0
-  auction 3860 x120
+  auction 3858 x120
+
+step Learn Smelt Mithril
+  when !knows 10097
+  tip Taught at Mining 175, earlier in the guide.
+  learn 10097
+
+step Go to a forge
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 120 Mithril Bars
+  craft 10097 x120
 
 step Learn Mithril Casing
   learn 12599 npc 8736
@@ -1092,13 +1335,12 @@ step Go to an anvil
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
 
 step Craft 20 Hi-Explosive Bombs until 250
-  tip About 20 crafts.
   craft 12619 until 250
 
 section Engineering 250-260
 
 step Mine Mithril, Truesilver and Small Thorium until Mining 275
-  tip This loop gives part of what Dense Blasting Powder needs; the next one the rest.
+  tip Part of what the next crafts need; the rest after.
   loop Tanaris lvl 50 lap 965 gain 3.1 r 60 at 57.2,68.7 56.5,73.2 55.4,73.0 29.7,68.4 29.4,64.8 31.0,63.8 33.4,46.1 35.1,46.8 62.7,48.5 64.4,47.1 65.5,52.3 64.0,53.3
   loop The Hinterlands lvl 51 lap 718 gain 3.0 r 60 at 54.9,67.3 52.1,65.4 33.7,65.0 37.1,67.5 57.9,84.2 72.6,61.9 65.5,41.2 59.1,41.5 57.0,43.1 66.8,52.4 64.4,64.2 56.6,68.6
   loop Burning Steppes lvl 53 lap 627 gain 2.9 r 60 at 80.3,44.7 80.9,48.5 84.8,48.8 83.7,46.1 82.8,42.4 82.3,40.2 86.0,37.1 80.2,35.4 80.3,40.7 77.4,42.9 76.7,47.4
@@ -1110,7 +1352,7 @@ step Mine Mithril, Truesilver and Small Thorium until Mining 275
   skill Mining 275
 
 step Mine Dark Iron, Truesilver, Small Thorium and Rich Thorium until Mining 300
-  tip This loop gives part of what Dense Blasting Powder needs; the next one the rest.
+  tip Part of what the next crafts need; the rest after.
   loop Un'Goro Crater lvl 56 lap 621 gain 2.6 r 60 at 68.5,16.1 66.4,14.2 50.1,13.3 39.1,15.4 37.8,35.3 46.0,53.0 53.9,51.9 54.0,46.6 51.4,48.1 46.6,44.9 45.4,35.2 52.2,32.0
   loop Azshara lvl 55 lap 688 gain 2.5 r 60 at 65.3,78.2 59.8,73.9 58.2,57.8 49.3,67.0 53.1,90.6 67.0,91.8 69.2,94.2 72.1,97.9 77.7,92.8 73.4,86.4 68.9,82.2 64.1,85.9
   loop Winterspring lvl 58 lap 621 gain 2.8 r 60 at 70.5,40.2 69.6,42.0 69.1,39.8 67.7,38.6 66.5,37.5 64.6,34.6 64.6,29.7 63.6,25.6 66.7,28.2 68.0,35.6 68.8,37.3 70.9,37.4
@@ -1130,7 +1372,7 @@ step Learn Dense Blasting Powder
   learn 19788 npc 8736
 
 step Craft 44 Dense Blasting Powder until 260
-  tip About 44 crafts. The Thorium Shells at 286 use 14 of these, if you get those plans.
+  tip The Thorium Shells at 286 use 14, with those plans.
   craft 19788 until 260
 
 section Engineering 260-286
@@ -1139,9 +1381,9 @@ step Learn Smelt Thorium
   tip The bars next are smelted from what you mine.
   learn 16153
 
-step Mine and smelt 84 Thorium Bars
+step Mine 84 Thorium Ore
   tip For 28 Thorium Widgets.
-  collect 12359 x84 gather Mining 250
+  collect 10620 x84 gather Mining 250
   loop Winterspring lvl 59 lap 705 yield 4.9 only Alliance r 60 at 70.4,40.3 69.1,39.8 56.3,25.6 57.3,32.8 56.0,49.0 55.5,50.7 54.1,50.4 56.0,53.8 57.8,61.1 56.9,50.4 58.4,46.6 69.4,41.9
   loop Un'Goro Crater lvl 56 lap 621 yield 4.0 r 60 at 68.5,16.1 66.4,14.2 50.1,13.3 39.1,15.4 37.8,35.3 46.0,53.0 53.9,51.9 54.0,46.6 51.4,48.1 46.6,44.9 45.4,35.2 52.2,32.0
   loop Felwood lvl 54 lap 811 yield 3.5 only Alliance r 60 at 57.6,17.3 59.2,19.4 61.3,21.3 58.7,22.8 43.8,62.1 38.9,55.1 43.2,46.7 43.4,41.2 38.1,32.2 39.8,22.3 46.2,13.5 48.6,23.8
@@ -1151,7 +1393,28 @@ step Mine and smelt 84 Thorium Bars
   loop The Hinterlands lvl 51 lap 718 yield 2.2 only Horde r 60 at 54.9,67.3 52.1,65.4 33.7,65.0 37.1,67.5 57.9,84.2 72.6,61.9 65.5,41.2 59.1,41.5 57.0,43.1 66.8,52.4 64.4,64.2 56.6,68.6
   loop Felwood lvl 52 lap 616 yield 1.8 only Horde r 60 at 36.2,68.9 37.9,68.0 38.3,70.6 40.1,74.1 42.1,78.4 39.7,81.0 42.8,84.1 44.9,85.5 47.3,76.1 45.2,66.6 43.8,62.1 36.6,62.7
   loop Tanaris lvl 50 lap 965 yield 2.7 only Horde r 60 at 57.2,68.7 56.5,73.2 55.4,73.0 29.7,68.4 29.4,64.8 31.0,63.8 33.4,46.1 35.1,46.8 62.7,48.5 64.4,47.1 65.5,52.3 64.0,53.3
-  auction 12359 x84
+  auction 10620 x84
+
+step Learn Smelt Thorium
+  when !knows 16153
+  tip Taught at Mining 250, earlier in the guide.
+  learn 16153
+
+step Go to a forge
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 84 Thorium Bars
+  craft 16153 x84
 
 step Get 28 Runecloths
   tip For 28 Thorium Widgets.
@@ -1168,9 +1431,10 @@ step Buy Schematic: Thorium Widget · Sovik
   only Horde
   buy 16042 x1 npc 3413
 
-step Learn Thorium Widget
-  tip From the schematic in your bags.
-  learn 19791
+step Use Schematic: Thorium Widget
+  when !knows 19791
+  tip It teaches Thorium Widget.
+  use 16042
 
 step Go to an anvil
   goto 51.8,40.8 "Anvil" map 1411 nearest only Horde
@@ -1209,30 +1473,54 @@ step Go to an anvil
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
 
 step Craft 28 Thorium Widgets until 286
-  tip About 28 crafts.
   craft 19791 until 286
 
 section Engineering 286-300
 
 step Buy Schematic: Thorium Shells at the Auction House
-  tip Saves 62 Thorium Bars; each craft makes 200 shells to sell.
+  tip Saves 62 Thorium Bars; each craft makes 200 shells.
   auction 16051 x1 either
   task "None listed, or too dear" either
 
-step Learn Thorium Shells
+step Use Schematic: Thorium Shells
   when has 16051
-  tip From the schematic in your bags.
-  learn 19800
+  when !knows 19800
+  tip It teaches Thorium Shells.
+  use 16051
 
-step Mine and smelt 28 Thorium Bars
+step Mine 28 Thorium Ore
   when knows 19800
   tip For 14 Thorium Shells.
-  collect 12359 x28 gather Mining 275
+  collect 10620 x28 gather Mining 275
   loop Un'Goro Crater lvl 56 lap 621 yield 4.0 r 60 at 68.5,16.1 66.4,14.2 50.1,13.3 39.1,15.4 37.8,35.3 46.0,53.0 53.9,51.9 54.0,46.6 51.4,48.1 46.6,44.9 45.4,35.2 52.2,32.0
   loop Azshara lvl 55 lap 688 yield 2.5 r 60 at 65.3,78.2 59.8,73.9 58.2,57.8 49.3,67.0 53.1,90.6 67.0,91.8 69.2,94.2 72.1,97.9 77.7,92.8 73.4,86.4 68.9,82.2 64.1,85.9
   loop Winterspring lvl 58 lap 621 yield 4.0 r 60 at 70.5,40.2 69.6,42.0 69.1,39.8 67.7,38.6 66.5,37.5 64.6,34.6 64.6,29.7 63.6,25.6 66.7,28.2 68.0,35.6 68.8,37.3 70.9,37.4
   loop Burning Steppes lvl 53 lap 615 yield 1.9 r 60 at 80.4,44.7 76.7,47.4 77.5,42.8 81.0,40.2 80.2,35.4 86.0,37.1 83.2,41.3 83.7,46.1 84.8,48.8 80.9,48.5
-  auction 12359 x28
+  auction 10620 x28
+
+step Learn Smelt Thorium
+  when knows 19800
+  when !knows 16153
+  tip Taught at Mining 250, earlier in the guide.
+  learn 16153
+
+step Go to a forge
+  when knows 19800
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 28 Thorium Bars
+  when knows 19800
+  craft 16153 x28
 
 step Go to an anvil
   when knows 19800
@@ -1273,20 +1561,43 @@ step Go to an anvil
 
 step Craft 14 Thorium Shells until 300
   when knows 19800
-  tip About 14 crafts.
   craft 19800 until 300
 
 section Engineering 286-300
 
-step Mine and smelt 90 Thorium Bars
+step Mine 90 Thorium Ore
   when !knows 19800
   tip For 15 Thorium Tubes.
-  collect 12359 x90 gather Mining 275
+  collect 10620 x90 gather Mining 275
   loop Un'Goro Crater lvl 56 lap 621 yield 4.0 r 60 at 68.5,16.1 66.4,14.2 50.1,13.3 39.1,15.4 37.8,35.3 46.0,53.0 53.9,51.9 54.0,46.6 51.4,48.1 46.6,44.9 45.4,35.2 52.2,32.0
   loop Azshara lvl 55 lap 688 yield 2.5 r 60 at 65.3,78.2 59.8,73.9 58.2,57.8 49.3,67.0 53.1,90.6 67.0,91.8 69.2,94.2 72.1,97.9 77.7,92.8 73.4,86.4 68.9,82.2 64.1,85.9
   loop Winterspring lvl 58 lap 621 yield 4.0 r 60 at 70.5,40.2 69.6,42.0 69.1,39.8 67.7,38.6 66.5,37.5 64.6,34.6 64.6,29.7 63.6,25.6 66.7,28.2 68.0,35.6 68.8,37.3 70.9,37.4
   loop Burning Steppes lvl 53 lap 615 yield 1.9 r 60 at 80.4,44.7 76.7,47.4 77.5,42.8 81.0,40.2 80.2,35.4 86.0,37.1 83.2,41.3 83.7,46.1 84.8,48.8 80.9,48.5
-  auction 12359 x90
+  auction 10620 x90
+
+step Learn Smelt Thorium
+  when !knows 19800
+  when !knows 16153
+  tip Taught at Mining 250, earlier in the guide.
+  learn 16153
+
+step Go to a forge
+  when !knows 19800
+  tip Smelting needs a forge.
+  goto 51.9,40.7 "Forge" map 1411 nearest only Horde
+  goto 73.8,48.8 "Forge" map 1431 nearest only Alliance
+  goto 34.3,46.4 "Forge" map 1432 nearest only Alliance
+  goto 38.3,41 "Forge" map 1439 nearest only Alliance
+  goto 51.4,28.8 "Forge" map 1446 nearest
+  goto 62.7,36.6 "Forge" map 1453 live nearest only Alliance
+  goto 71.8,27 "Forge" map 1454 nearest only Horde
+  goto 51,36.7 "Forge" map 1455 nearest only Alliance
+  goto 39.5,56.1 "Forge" map 1456 nearest only Horde
+  goto 60.4,28.7 "Forge" map 1458 nearest only Horde
+
+step Smelt 90 Thorium Bars
+  when !knows 19800
+  craft 16153 x90
 
 step Buy Schematic: Thorium Tube · Xizzer Fizzbolt or Kor'gar
   when !knows 19800
@@ -1300,10 +1611,11 @@ step Buy Schematic: Thorium Tube · Xizzer Fizzbolt
   only Horde
   buy 16047 x1 npc 11185
 
-step Learn Thorium Tube
+step Use Schematic: Thorium Tube
   when !knows 19800
-  tip From the schematic in your bags.
-  learn 19795
+  when !knows 19795
+  tip It teaches Thorium Tube.
+  use 16047
 
 step Go to an anvil
   when !knows 19800
@@ -1344,5 +1656,5 @@ step Go to an anvil
 
 step Craft 15 Thorium Tubes until 300
   when !knows 19800
-  tip About 15 crafts. Yellow from 295: short of 300? A few more do it.
+  tip Yellow from 295: short of 300? A few more do it.
   craft 19795 until 300

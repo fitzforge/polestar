@@ -14,6 +14,10 @@ zone Azeroth
 # Bengus Deepforge or Saru Steelfury; Artisan from level 35 at Brikk Keencraft in Booty Bay, for
 # both factions.
 #
+# From 245 (240 without the Mithril Spurs plans) every way to 300 runs through Derotain Mudsipper's
+# Imperial Plate quests in Tanaris, which ask for level 50: a smith levelling with the character
+# waits there.
+#
 # Specialisation (optional, not needed for 300) opens at 200 and level 40: Armorsmith or
 # Weaponsmith.
 #
@@ -68,11 +72,11 @@ step Learn Blacksmithing
   train Blacksmithing Apprentice
 
 step Buy a Blacksmith Hammer
-  tip A tool: it stays in your bags, and most recipes need it.
+  tip A tool: it stays in your bags; most recipes need it.
   buy 5956 x1 nearest
 
 step Get 198 Rough Stone
-  tip For 30 Rough Sharpening Stones and 84 Rough Grinding Stones.
+  tip For the crafts to 75.
   collect 2835 x198 gather Mining 1
   loop Zephras Isle lvl 5 lap 310 yield 31.5 live r 60 at 37.6,25.4 35.7,23.1 36.7,22.7 37.8,23.9 39.5,26.7 40.6,27.8 38.6,28.4 37.2,30.2
   loop Teldrassil lvl 11 lap 569 yield 45.4 only Alliance r 60 at 56.9,26.3 56.0,25.0 56.2,28.8 51.4,49.1 52.3,51.7 54.5,51.9 52.9,49.3 56.8,31.9 57.7,29.1 58.2,27.2
@@ -84,14 +88,12 @@ step Get 198 Rough Stone
   auction 2835 x198
 
 step Craft 30 Rough Sharpening Stones until 25
-  tip About 30 crafts.
   craft 2660 until 25
 
 step Learn Rough Grinding Stone
   learn 3320 npc 957,10277,514,1241,6299,252479,251913,10266,4605,10278,3174,276067
 
 step Craft 84 Rough Grinding Stones until 75
-  tip About 84 crafts.
   craft 3320 until 75
 
 section Blacksmithing 75-84
@@ -123,7 +125,7 @@ step Craft 60 Coarse Grinding Stones · keep them for the bracers and gauntlets
 section Blacksmithing 84-100
 
 step Get 91 Bronze Bars
-  tip For 11 Rough Bronze Leggings and 5 Patterned Bronze Bracers. No Mining? The bars, not the ore.
+  tip For the crafts to 100. The bars, not the ore.
   collect 2841 x91 gather Mining 65
   loop Zephras Isle lvl 5 lap 310 yield 72.8 live r 60 at 37.6,25.4 35.7,23.1 36.7,22.7 37.8,23.9 39.5,26.7 40.6,27.8 38.6,28.4 37.2,30.2
   loop Teldrassil lvl 11 lap 569 yield 85.0 only Alliance r 60 at 56.9,26.3 56.0,25.0 56.2,28.8 51.4,49.1 52.3,51.7 54.5,51.9 52.9,49.3 56.8,31.9 57.7,29.1 58.2,27.2
@@ -174,7 +176,7 @@ step Go to an anvil
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
 
 step Craft 11 Rough Bronze Leggings until 95
-  tip About 11 crafts. Short of 84 after the stones? These leggings carry on from where you are.
+  tip These carry on from wherever the stones left you.
   craft 2668 until 95
 
 step Learn Patterned Bronze Bracers
@@ -217,7 +219,6 @@ step Go to an anvil
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
 
 step Craft 5 Patterned Bronze Bracers until 100
-  tip About 5 crafts.
   craft 2672 until 100
 
 section Blacksmithing 100-115
@@ -247,7 +248,7 @@ step Craft 30 Heavy Grinding Stones · keep them for the bracers at 185
 section Blacksmithing 115-125
 
 step Get 50 Bronze Bars
-  tip For 10 Patterned Bronze Bracers. No Mining? The bars, not the ore.
+  tip For 10 Patterned Bronze Bracers. The bars, not the ore.
   collect 2841 x50 gather Mining 65
   loop Zephras Isle lvl 5 lap 310 yield 72.8 live r 60 at 37.6,25.4 35.7,23.1 36.7,22.7 37.8,23.9 39.5,26.7 40.6,27.8 38.6,28.4 37.2,30.2
   loop Teldrassil lvl 11 lap 569 yield 85.0 only Alliance r 60 at 56.9,26.3 56.0,25.0 56.2,28.8 51.4,49.1 52.3,51.7 54.5,51.9 52.9,49.3 56.8,31.9 57.7,29.1 58.2,27.2
@@ -260,7 +261,7 @@ step Get 50 Bronze Bars
 
 step Learn Patterned Bronze Bracers
   when !knows 2672
-  tip Taught at 95, before the part of the guide you started from.
+  tip Taught at 95, earlier in the guide.
   learn 2672 npc 5511,10276,252479,1383,4596,2998,276067
 
 step Go to an anvil
@@ -300,13 +301,12 @@ step Go to an anvil
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
 
 step Craft 10 Patterned Bronze Bracers until 125
-  tip About 10 crafts.
   craft 2672 until 125
 
 section Blacksmithing 125-140
 
 step Get 120 Bronze Bars
-  tip For 15 Silvered Bronze Gauntlets. No Mining? The bars, not the ore.
+  tip For 15 Silvered Bronze Gauntlets.
   collect 2841 x120 gather Mining 65
   loop Zephras Isle lvl 5 lap 310 yield 72.8 live r 60 at 37.6,25.4 35.7,23.1 36.7,22.7 37.8,23.9 39.5,26.7 40.6,27.8 38.6,28.4 37.2,30.2
   loop Teldrassil lvl 11 lap 569 yield 85.0 only Alliance r 60 at 56.9,26.3 56.0,25.0 56.2,28.8 51.4,49.1 52.3,51.7 54.5,51.9 52.9,49.3 56.8,31.9 57.7,29.1 58.2,27.2
@@ -361,7 +361,7 @@ step Go to an anvil
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
 
 step Craft 15 Silvered Bronze Gauntlets until 140
-  tip About 15 crafts. Silver Bar dear? 15 Bronze Warhammers reach 140 too.
+  tip Silver Bar dear? 15 Bronze Warhammers reach 140 too.
   craft 3333 until 140
 
 section Blacksmithing 140-175
@@ -371,7 +371,7 @@ step Buy 40 Green Dye
   buy 2605 x40 nearest
 
 step Get 240 Iron Bars
-  tip For 40 Green Iron Bracers. No Mining? The bars, not the ore.
+  tip For 40 Green Iron Bracers. The bars, not the ore.
   collect 3575 x240 gather Mining 125
   loop Alterac Mountains lvl 37 lap 631 yield 5.2 only Alliance r 60 at 52.4,46.3 52.9,49.8 37.6,67.0 33.7,55.3 31.8,53.6 33.2,47.2 32.9,39.9 39.5,38.0 40.2,30.7 47.9,33.2 45.2,39.2 49.8,44.0
   loop Thousand Needles lvl 31 lap 624 yield 3.7 only Alliance r 60 at 26.9,53.2 26.3,55.7 16.6,40.9 21.8,41.2 23.7,44.8 26.4,47.0 28.8,49.0 30.1,45.9 33.0,51.2 35.9,50.7 37.0,54.3 34.4,53.4
@@ -430,13 +430,12 @@ step Go to an anvil
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
 
 step Craft 40 Green Iron Bracers until 175
-  tip About 40 crafts.
   craft 3501 until 175
 
 section Blacksmithing 175-185
 
 step Get 60 Solid Stone
-  tip For 8 Solid Grinding Stones and 28 Solid Sharpening Stones.
+  tip For the crafts to 185.
   collect 7912 x60 gather Mining 175
   loop Badlands lvl 45 lap 633 yield 5.7 r 60 at 8.6,90.3 7.5,95.6 15.1,92.1 15.7,87.0 42.2,80.0 34.4,23.3 15.6,35.2 12.1,35.1 14.3,39.8 7.6,73.3 6.1,77.3 4.0,80.4
   loop Desolace lvl 43 lap 627 yield 4.5 r 60 at 29.3,57.8 27.1,58.2 29.3,61.8 30.7,60.4 31.6,65.6 34.5,67.2 54.9,79.6 55.4,73.8 36.4,60.2 33.1,61.7 33.0,53.0 31.2,52.2
@@ -450,11 +449,11 @@ step Learn Solid Grinding Stone
   learn 9920 npc 4258,3355
 
 step Learn Solid Sharpening Stone
-  tip For 180-185: taught here now, so no second trip.
+  tip For 180-185: taught now, saving a trip.
   learn 9918 npc 4258,3355
 
 step Learn Golden Scale Bracers
-  tip For 185-195: taught here now, so no second trip.
+  tip For 185-195: taught now, saving a trip.
   learn 7223 npc 4258,3355
 
 step Craft 8 Solid Grinding Stones · keep them for 210
@@ -462,7 +461,7 @@ step Craft 8 Solid Grinding Stones · keep them for 210
   craft 9920 x8
 
 step Craft 28 Solid Sharpening Stones until 185
-  tip About 28 crafts. Green from 180: short of 185? A few more do it.
+  tip Green from 180: short of 185? A few more do it.
   craft 9918 until 185
 
 section Blacksmithing 185-195
@@ -473,7 +472,7 @@ step Buy 75 Coal
   buy 3857 x75 nearest
 
 step Get 75 Steel Bars
-  tip For 15 Golden Scale Bracers. No Mining? The bars, not the ore.
+  tip For 15 Golden Scale Bracers. The bars, not the ore.
   collect 3859 x75 gather Mining 165
   loop Alterac Mountains lvl 37 lap 631 yield 5.2 only Alliance r 60 at 52.4,46.3 52.9,49.8 37.6,67.0 33.7,55.3 31.8,53.6 33.2,47.2 32.9,39.9 39.5,38.0 40.2,30.7 47.9,33.2 45.2,39.2 49.8,44.0
   loop Thousand Needles lvl 31 lap 624 yield 3.7 only Alliance r 60 at 26.9,53.2 26.3,55.7 16.6,40.9 21.8,41.2 23.7,44.8 26.4,47.0 28.8,49.0 30.1,45.9 33.0,51.2 35.9,50.7 37.0,54.3 34.4,53.4
@@ -489,7 +488,7 @@ step Get 75 Steel Bars
 
 step Learn Golden Scale Bracers
   when !knows 7223
-  tip Taught at 175, before the part of the guide you started from.
+  tip Taught at 175, earlier in the guide.
   learn 7223 npc 4258,3355
 
 step Go to an anvil
@@ -529,13 +528,13 @@ step Go to an anvil
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
 
 step Craft 15 Golden Scale Bracers until 195
-  tip About 15 crafts. The Alliance Armorsmithing quest asks for 6 of these.
+  tip The Alliance Armorsmithing quest asks for 6 of these.
   craft 7223 until 195
 
 section Blacksmithing 195-210
 
 step Get 204 Mithril Bars
-  tip For 17 Mithril Plate Pants. No Mining? The bars, not the ore.
+  tip For 17 Mithril Plate Pants. The bars, not the ore.
   collect 3860 x204 gather Mining 175
   loop Badlands lvl 45 lap 633 yield 5.9 r 60 at 8.6,90.3 7.5,95.6 15.1,92.1 15.7,87.0 42.2,80.0 34.4,23.3 15.6,35.2 12.1,35.1 14.3,39.8 7.6,73.3 6.1,77.3 4.0,80.4
   loop Desolace lvl 43 lap 627 yield 4.7 r 60 at 29.3,57.8 27.1,58.2 29.3,61.8 30.7,60.4 31.6,65.6 34.5,67.2 54.9,79.6 55.4,73.8 36.4,60.2 33.1,61.7 33.0,53.0 31.2,52.2
@@ -585,7 +584,7 @@ step Go to an anvil
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
 
 step Craft 17 Mithril Plate Pants until 210
-  tip About 17 crafts. Armorsmith or Weaponsmith opens at 200 and level 40; optional.
+  tip Armorsmith or Weaponsmith opens at 200 and level 40.
   craft 9931 until 210
 
 section Blacksmithing 210-225
@@ -599,10 +598,11 @@ step Buy Plans: Mithril Spurs at the Auction House
   auction 7989 x1 either
   task "None listed, or too dear" either
 
-step Learn Mithril Spurs
+step Use Plans: Mithril Spurs
   when has 7989
-  tip From the plans in your bags.
-  learn 9964
+  when !knows 9964
+  tip It teaches Mithril Spurs.
+  use 7989
 
 step Get 148 Solid Stone
   when knows 9964
@@ -618,7 +618,7 @@ step Get 148 Solid Stone
 
 step Get 60 Mithril Bars
   when knows 9964
-  tip For 15 Mithril Spurs. No Mining? The bars, not the ore.
+  tip For 15 Mithril Spurs. The bars, not the ore.
   collect 3860 x60 gather Mining 175
   loop Badlands lvl 45 lap 633 yield 5.9 r 60 at 8.6,90.3 7.5,95.6 15.1,92.1 15.7,87.0 42.2,80.0 34.4,23.3 15.6,35.2 12.1,35.1 14.3,39.8 7.6,73.3 6.1,77.3 4.0,80.4
   loop Desolace lvl 43 lap 627 yield 4.7 r 60 at 29.3,57.8 27.1,58.2 29.3,61.8 30.7,60.4 31.6,65.6 34.5,67.2 54.9,79.6 55.4,73.8 36.4,60.2 33.1,61.7 33.0,53.0 31.2,52.2
@@ -631,7 +631,7 @@ step Get 60 Mithril Bars
 step Learn Solid Grinding Stone
   when knows 9964
   when !knows 9920
-  tip Taught at 175, before the part of the guide you started from.
+  tip Taught at 175, earlier in the guide.
   learn 9920 npc 2836
 
 step Craft 37 Solid Grinding Stones
@@ -678,7 +678,6 @@ step Go to an anvil
 
 step Craft 15 Mithril Spurs until 225
   when knows 9964
-  tip About 15 crafts.
   craft 9964 until 225
 
 section Blacksmithing 225-235
@@ -701,7 +700,6 @@ step Learn Dense Sharpening Stone
 
 step Craft 16 Dense Sharpening Stones until 235
   when knows 9964
-  tip About 16 crafts.
   craft 16641 until 235
 
 section Blacksmithing 235-245
@@ -720,7 +718,7 @@ step Get 336 Solid Stone
 
 step Get 112 Mithril Bars
   when knows 9964
-  tip For 28 Mithril Spurs. No Mining? The bars, not the ore.
+  tip For 28 Mithril Spurs. The bars, not the ore.
   collect 3860 x112 gather Mining 175
   loop Badlands lvl 45 lap 633 yield 5.9 r 60 at 8.6,90.3 7.5,95.6 15.1,92.1 15.7,87.0 42.2,80.0 34.4,23.3 15.6,35.2 12.1,35.1 14.3,39.8 7.6,73.3 6.1,77.3 4.0,80.4
   loop Desolace lvl 43 lap 627 yield 4.7 r 60 at 29.3,57.8 27.1,58.2 29.3,61.8 30.7,60.4 31.6,65.6 34.5,67.2 54.9,79.6 55.4,73.8 36.4,60.2 33.1,61.7 33.0,53.0 31.2,52.2
@@ -733,19 +731,13 @@ step Get 112 Mithril Bars
 step Learn Solid Grinding Stone
   when knows 9964
   when !knows 9920
-  tip Taught at 175, before the part of the guide you started from.
+  tip Taught at 175, earlier in the guide.
   learn 9920 npc 2836
 
 step Craft 84 Solid Grinding Stones
   when knows 9964
   tip Parts for the spurs; no skill points from these.
   craft 9920 x84
-
-step Learn Mithril Spurs
-  when knows 9964
-  when !knows 9964
-  tip Taught at 210, before the part of the guide you started from.
-  learn 9964
 
 step Go to an anvil
   when knows 9964
@@ -786,14 +778,13 @@ step Go to an anvil
 
 step Craft 28 Mithril Spurs until 245
   when knows 9964
-  tip About 28 crafts.
   craft 9964 until 245
 
 section Blacksmithing 210-215
 
 step Get 72 Mithril Bars
   when !knows 9964
-  tip For 6 Heavy Mithril Axes. No Mining? The bars, not the ore.
+  tip For 6 Heavy Mithril Axes. The bars, not the ore.
   collect 3860 x72 gather Mining 175
   loop Badlands lvl 45 lap 633 yield 5.9 r 60 at 8.6,90.3 7.5,95.6 15.1,92.1 15.7,87.0 42.2,80.0 34.4,23.3 15.6,35.2 12.1,35.1 14.3,39.8 7.6,73.3 6.1,77.3 4.0,80.4
   loop Desolace lvl 43 lap 627 yield 4.7 r 60 at 29.3,57.8 27.1,58.2 29.3,61.8 30.7,60.4 31.6,65.6 34.5,67.2 54.9,79.6 55.4,73.8 36.4,60.2 33.1,61.7 33.0,53.0 31.2,52.2
@@ -867,14 +858,14 @@ step Go to an anvil
 
 step Craft 6 Heavy Mithril Axes until 215
   when !knows 9964
-  tip About 6 crafts. The Weaponsmithing quest asks for 2 of these.
+  tip The Weaponsmithing quest asks for 2 of these.
   craft 9993 until 215
 
 section Blacksmithing 215-225
 
 step Get 100 Mithril Bars
   when !knows 9964
-  tip For 10 Mithril Coifs. No Mining? The bars, not the ore.
+  tip For 10 Mithril Coifs. The bars, not the ore.
   collect 3860 x100 gather Mining 175
   loop Badlands lvl 45 lap 633 yield 5.9 r 60 at 8.6,90.3 7.5,95.6 15.1,92.1 15.7,87.0 42.2,80.0 34.4,23.3 15.6,35.2 12.1,35.1 14.3,39.8 7.6,73.3 6.1,77.3 4.0,80.4
   loop Desolace lvl 43 lap 627 yield 4.7 r 60 at 29.3,57.8 27.1,58.2 29.3,61.8 30.7,60.4 31.6,65.6 34.5,67.2 54.9,79.6 55.4,73.8 36.4,60.2 33.1,61.7 33.0,53.0 31.2,52.2
@@ -933,7 +924,7 @@ step Go to an anvil
 
 step Craft 10 Mithril Coifs until 225
   when !knows 9964
-  tip About 10 crafts. The Armorsmithing quest asks for 2 of these.
+  tip The Armorsmithing quest asks for 2 of these.
   craft 9961 until 225
 
 section Blacksmithing 225-235
@@ -956,14 +947,13 @@ step Learn Dense Sharpening Stone
 
 step Craft 16 Dense Sharpening Stones until 235
   when !knows 9964
-  tip About 16 crafts.
   craft 16641 until 235
 
 section Blacksmithing 235-240
 
 step Get 154 Mithril Bars
   when !knows 9964
-  tip For 11 Heavy Mithril Boots. No Mining? The bars, not the ore.
+  tip For 11 Heavy Mithril Boots. The bars, not the ore.
   collect 3860 x154 gather Mining 175
   loop Badlands lvl 45 lap 633 yield 5.9 r 60 at 8.6,90.3 7.5,95.6 15.1,92.1 15.7,87.0 42.2,80.0 34.4,23.3 15.6,35.2 12.1,35.1 14.3,39.8 7.6,73.3 6.1,77.3 4.0,80.4
   loop Desolace lvl 43 lap 627 yield 4.7 r 60 at 29.3,57.8 27.1,58.2 29.3,61.8 30.7,60.4 31.6,65.6 34.5,67.2 54.9,79.6 55.4,73.8 36.4,60.2 33.1,61.7 33.0,53.0 31.2,52.2
@@ -1030,7 +1020,7 @@ step Go to an anvil
 
 step Craft 11 Heavy Mithril Boots until 240
   when !knows 9964
-  tip About 11 crafts. The Armorsmithing quest asks for 2 of these.
+  tip The Armorsmithing quest asks for 2 of these.
   craft 9968 until 240
 
 section Blacksmithing 240-245
@@ -1053,7 +1043,7 @@ step Get 30 Rugged Leather
 
 step Get 150 Thorium Bars
   when !knows 9964
-  tip For 5 Imperial Plate Belts and the plans. No Mining? The bars, not the ore.
+  tip For 5 Imperial Plate Belts and the plans.
   collect 12359 x150 gather Mining 250
   loop Winterspring lvl 59 lap 705 yield 4.9 only Alliance r 60 at 70.4,40.3 69.1,39.8 56.3,25.6 57.3,32.8 56.0,49.0 55.5,50.7 54.1,50.4 56.0,53.8 57.8,61.1 56.9,50.4 58.4,46.6 69.4,41.9
   loop Un'Goro Crater lvl 56 lap 621 yield 4.0 r 60 at 68.5,16.1 66.4,14.2 50.1,13.3 39.1,15.4 37.8,35.3 46.0,53.0 53.9,51.9 54.0,46.6 51.4,48.1 46.6,44.9 45.4,35.2 52.2,32.0
@@ -1085,10 +1075,11 @@ step Hand in Imperial Plate Bracer
   when has 12359 x20
   turnin 7655 direct
 
-step Learn Imperial Plate Belt
+step Use Plans: Imperial Plate Belt
   when !knows 9964
-  tip From the plans in your bags.
-  learn 16647
+  when !knows 16647
+  tip It teaches Imperial Plate Belt.
+  use 12688
 
 step Go to an anvil
   when !knows 9964
@@ -1129,7 +1120,6 @@ step Go to an anvil
 
 step Craft 5 Imperial Plate Belts until 245
   when !knows 9964
-  tip About 5 crafts.
   craft 16647 until 245
 
 section Blacksmithing 245-270
@@ -1139,7 +1129,7 @@ step Get 27 Star Ruby
   auction 7910 x27
 
 step Get 560 Thorium Bars
-  tip For 27 Imperial Plate Bracers and the plans. No Mining? The bars, not the ore.
+  tip For 27 Imperial Plate Bracers and the plans.
   collect 12359 x560 gather Mining 250
   loop Winterspring lvl 59 lap 705 yield 4.9 only Alliance r 60 at 70.4,40.3 69.1,39.8 56.3,25.6 57.3,32.8 56.0,49.0 55.5,50.7 54.1,50.4 56.0,53.8 57.8,61.1 56.9,50.4 58.4,46.6 69.4,41.9
   loop Un'Goro Crater lvl 56 lap 621 yield 4.0 r 60 at 68.5,16.1 66.4,14.2 50.1,13.3 39.1,15.4 37.8,35.3 46.0,53.0 53.9,51.9 54.0,46.6 51.4,48.1 46.6,44.9 45.4,35.2 52.2,32.0
@@ -1163,9 +1153,10 @@ step Hand in Imperial Plate Bracer
   when has 12359 x20
   turnin 7655 direct
 
-step Learn Imperial Plate Bracers
-  tip From the plans in your bags.
-  learn 16649
+step Use Plans: Imperial Plate Bracers
+  when !knows 16649
+  tip It teaches Imperial Plate Bracers.
+  use 12690
 
 step Go to an anvil
   goto 51.8,40.8 "Anvil" map 1411 nearest only Horde
@@ -1204,7 +1195,6 @@ step Go to an anvil
   goto 49.3,82.5 "Anvil" map 1459 nearest only Horde
 
 step Craft 27 Imperial Plate Bracers until 270
-  tip About 27 crafts.
   craft 16649 until 270
 
 section Blacksmithing 270-290
@@ -1224,10 +1214,11 @@ step Buy Plans: Thorium Leggings at the Auction House
   auction 12704 x1 either
   task "None listed, or too dear" either
 
-step Learn Radiant Boots
+step Use Plans: Radiant Boots
   when has 12697
-  tip From the plans in your bags.
-  learn 16656
+  when !knows 16656
+  tip It teaches Radiant Boots.
+  use 12697
 
 step Get 88 Hearts of Fire
   when knows 16656
@@ -1239,7 +1230,7 @@ step Get 88 Hearts of Fire
 step Get 308 Thorium Bars
   when knows 16656
   when has 12713
-  tip For 22 Radiant Boots. No Mining? The bars, not the ore.
+  tip For 22 Radiant Boots. The bars, not the ore.
   collect 12359 x308 gather Mining 250
   loop Winterspring lvl 59 lap 705 yield 4.9 only Alliance r 60 at 70.4,40.3 69.1,39.8 56.3,25.6 57.3,32.8 56.0,49.0 55.5,50.7 54.1,50.4 56.0,53.8 57.8,61.1 56.9,50.4 58.4,46.6 69.4,41.9
   loop Un'Goro Crater lvl 56 lap 621 yield 4.0 r 60 at 68.5,16.1 66.4,14.2 50.1,13.3 39.1,15.4 37.8,35.3 46.0,53.0 53.9,51.9 54.0,46.6 51.4,48.1 46.6,44.9 45.4,35.2 52.2,32.0
@@ -1293,7 +1284,6 @@ step Go to an anvil
 step Craft 22 Radiant Boots until 290
   when knows 16656
   when has 12713
-  tip About 22 crafts.
   craft 16656 until 290
 
 section Blacksmithing 290-300
@@ -1308,7 +1298,7 @@ step Get 40 Hearts of Fire
 step Get 200 Thorium Bars
   when knows 16656
   when has 12713
-  tip For 10 Radiant Leggings. No Mining? The bars, not the ore.
+  tip For 10 Radiant Leggings. The bars, not the ore.
   collect 12359 x200 gather Mining 250
   loop Winterspring lvl 59 lap 705 yield 4.9 only Alliance r 60 at 70.4,40.3 69.1,39.8 56.3,25.6 57.3,32.8 56.0,49.0 55.5,50.7 54.1,50.4 56.0,53.8 57.8,61.1 56.9,50.4 58.4,46.6 69.4,41.9
   loop Un'Goro Crater lvl 56 lap 621 yield 4.0 r 60 at 68.5,16.1 66.4,14.2 50.1,13.3 39.1,15.4 37.8,35.3 46.0,53.0 53.9,51.9 54.0,46.6 51.4,48.1 46.6,44.9 45.4,35.2 52.2,32.0
@@ -1321,11 +1311,12 @@ step Get 200 Thorium Bars
   loop Tanaris lvl 50 lap 965 yield 2.7 only Horde r 60 at 57.2,68.7 56.5,73.2 55.4,73.0 29.7,68.4 29.4,64.8 31.0,63.8 33.4,46.1 35.1,46.8 62.7,48.5 64.4,47.1 65.5,52.3 64.0,53.3
   auction 12359 x200
 
-step Learn Radiant Leggings
+step Use Plans: Radiant Leggings
   when knows 16656
   when has 12713
-  tip From the plans in your bags.
-  learn 16725
+  when !knows 16725
+  tip It teaches Radiant Leggings.
+  use 12713
 
 step Go to an anvil
   when knows 16656
@@ -1368,7 +1359,6 @@ step Go to an anvil
 step Craft 10 Radiant Leggings until 300
   when knows 16656
   when knows 16725
-  tip About 10 crafts.
   craft 16725 until 300
 
 section Blacksmithing 270-290
@@ -1385,7 +1375,7 @@ step Get 308 Thorium Bars
   when !has 12713
   when !knows 16725
   when knows 16656
-  tip For 22 Radiant Boots. No Mining? The bars, not the ore.
+  tip For 22 Radiant Boots. The bars, not the ore.
   collect 12359 x308 gather Mining 250
   loop Winterspring lvl 59 lap 705 yield 4.9 only Alliance r 60 at 70.4,40.3 69.1,39.8 56.3,25.6 57.3,32.8 56.0,49.0 55.5,50.7 54.1,50.4 56.0,53.8 57.8,61.1 56.9,50.4 58.4,46.6 69.4,41.9
   loop Un'Goro Crater lvl 56 lap 621 yield 4.0 r 60 at 68.5,16.1 66.4,14.2 50.1,13.3 39.1,15.4 37.8,35.3 46.0,53.0 53.9,51.9 54.0,46.6 51.4,48.1 46.6,44.9 45.4,35.2 52.2,32.0
@@ -1397,14 +1387,6 @@ step Get 308 Thorium Bars
   loop Felwood lvl 52 lap 616 yield 1.8 only Horde r 60 at 36.2,68.9 37.9,68.0 38.3,70.6 40.1,74.1 42.1,78.4 39.7,81.0 42.8,84.1 44.9,85.5 47.3,76.1 45.2,66.6 43.8,62.1 36.6,62.7
   loop Tanaris lvl 50 lap 965 yield 2.7 only Horde r 60 at 57.2,68.7 56.5,73.2 55.4,73.0 29.7,68.4 29.4,64.8 31.0,63.8 33.4,46.1 35.1,46.8 62.7,48.5 64.4,47.1 65.5,52.3 64.0,53.3
   auction 12359 x308
-
-step Learn Radiant Boots
-  when !has 12713
-  when !knows 16725
-  when knows 16656
-  when !knows 16656
-  tip Taught at 270, before the part of the guide you started from.
-  learn 16656
 
 step Go to an anvil
   when !has 12713
@@ -1449,7 +1431,6 @@ step Craft 22 Radiant Boots until 290
   when !has 12713
   when !knows 16725
   when knows 16656
-  tip About 22 crafts.
   craft 16656 until 290
 
 section Blacksmithing 290-300
@@ -1465,7 +1446,7 @@ step Get 500 Thorium Bars
   when !has 12713
   when !knows 16725
   when knows 16656
-  tip For 10 Imperial Plate Leggings and the plans. No Mining? The bars, not the ore.
+  tip For 10 Imperial Plate Leggings and the plans.
   collect 12359 x500 gather Mining 250
   loop Winterspring lvl 59 lap 705 yield 4.9 only Alliance r 60 at 70.4,40.3 69.1,39.8 56.3,25.6 57.3,32.8 56.0,49.0 55.5,50.7 54.1,50.4 56.0,53.8 57.8,61.1 56.9,50.4 58.4,46.6 69.4,41.9
   loop Un'Goro Crater lvl 56 lap 621 yield 4.0 r 60 at 68.5,16.1 66.4,14.2 50.1,13.3 39.1,15.4 37.8,35.3 46.0,53.0 53.9,51.9 54.0,46.6 51.4,48.1 46.6,44.9 45.4,35.2 52.2,32.0
@@ -1485,12 +1466,13 @@ step Hand in Imperial Plate Leggings
   when has 12359 x60
   turnin 7658 direct
 
-step Learn Imperial Plate Leggings
+step Use Plans: Imperial Plate Leggings
   when !has 12713
   when !knows 16725
   when knows 16656
-  tip From the plans in your bags.
-  learn 16730
+  when !knows 16730
+  tip It teaches Imperial Plate Leggings.
+  use 12715
 
 step Go to an anvil
   when !has 12713
@@ -1535,7 +1517,6 @@ step Craft 10 Imperial Plate Leggings until 300
   when !has 12713
   when !knows 16725
   when knows 16656
-  tip About 10 crafts.
   craft 16730 until 300
 
 section Blacksmithing 270-275
@@ -1549,7 +1530,7 @@ step Get 11 Star Ruby
 step Get 220 Thorium Bars
   when !knows 16656
   when has 12704
-  tip For 11 Imperial Plate Bracers. No Mining? The bars, not the ore.
+  tip For 11 Imperial Plate Bracers. The bars, not the ore.
   collect 12359 x220 gather Mining 250
   loop Winterspring lvl 59 lap 705 yield 4.9 only Alliance r 60 at 70.4,40.3 69.1,39.8 56.3,25.6 57.3,32.8 56.0,49.0 55.5,50.7 54.1,50.4 56.0,53.8 57.8,61.1 56.9,50.4 58.4,46.6 69.4,41.9
   loop Un'Goro Crater lvl 56 lap 621 yield 4.0 r 60 at 68.5,16.1 66.4,14.2 50.1,13.3 39.1,15.4 37.8,35.3 46.0,53.0 53.9,51.9 54.0,46.6 51.4,48.1 46.6,44.9 45.4,35.2 52.2,32.0
@@ -1562,12 +1543,12 @@ step Get 220 Thorium Bars
   loop Tanaris lvl 50 lap 965 yield 2.7 only Horde r 60 at 57.2,68.7 56.5,73.2 55.4,73.0 29.7,68.4 29.4,64.8 31.0,63.8 33.4,46.1 35.1,46.8 62.7,48.5 64.4,47.1 65.5,52.3 64.0,53.3
   auction 12359 x220
 
-step Learn Imperial Plate Bracers
+step Use Plans: Imperial Plate Bracers
   when !knows 16656
   when has 12704
   when !knows 16649
-  tip Taught at 245, before the part of the guide you started from.
-  learn 16649
+  tip Taught at 245, earlier in the guide.
+  use 12690
 
 step Go to an anvil
   when !knows 16656
@@ -1610,7 +1591,6 @@ step Go to an anvil
 step Craft 11 Imperial Plate Bracers until 275
   when !knows 16656
   when has 12704
-  tip About 11 crafts.
   craft 16649 until 275
 
 section Blacksmithing 275-300
@@ -1624,7 +1604,7 @@ step Get 108 Red Power Crystals
 step Get 702 Thorium Bars
   when !knows 16656
   when has 12704
-  tip For 27 Thorium Leggings. No Mining? The bars, not the ore.
+  tip For 27 Thorium Leggings. The bars, not the ore.
   collect 12359 x702 gather Mining 250
   loop Winterspring lvl 59 lap 705 yield 4.9 only Alliance r 60 at 70.4,40.3 69.1,39.8 56.3,25.6 57.3,32.8 56.0,49.0 55.5,50.7 54.1,50.4 56.0,53.8 57.8,61.1 56.9,50.4 58.4,46.6 69.4,41.9
   loop Un'Goro Crater lvl 56 lap 621 yield 4.0 r 60 at 68.5,16.1 66.4,14.2 50.1,13.3 39.1,15.4 37.8,35.3 46.0,53.0 53.9,51.9 54.0,46.6 51.4,48.1 46.6,44.9 45.4,35.2 52.2,32.0
@@ -1637,11 +1617,12 @@ step Get 702 Thorium Bars
   loop Tanaris lvl 50 lap 965 yield 2.7 only Horde r 60 at 57.2,68.7 56.5,73.2 55.4,73.0 29.7,68.4 29.4,64.8 31.0,63.8 33.4,46.1 35.1,46.8 62.7,48.5 64.4,47.1 65.5,52.3 64.0,53.3
   auction 12359 x702
 
-step Learn Thorium Leggings
+step Use Plans: Thorium Leggings
   when !knows 16656
   when has 12704
-  tip From the plans in your bags.
-  learn 16662
+  when !knows 16662
+  tip It teaches Thorium Leggings.
+  use 12704
 
 step Go to an anvil
   when !knows 16656
@@ -1684,7 +1665,6 @@ step Go to an anvil
 step Craft 27 Thorium Leggings until 300
   when !knows 16656
   when knows 16662
-  tip About 27 crafts.
   craft 16662 until 300
 
 section Blacksmithing 270-290
@@ -1707,7 +1687,7 @@ step Get 720 Thorium Bars
   when !knows 16656
   when !has 12704
   when !knows 16662
-  tip For 20 Imperial Plate Boots and the plans. No Mining? The bars, not the ore.
+  tip For 20 Imperial Plate Boots and the plans.
   collect 12359 x720 gather Mining 250
   loop Winterspring lvl 59 lap 705 yield 4.9 only Alliance r 60 at 70.4,40.3 69.1,39.8 56.3,25.6 57.3,32.8 56.0,49.0 55.5,50.7 54.1,50.4 56.0,53.8 57.8,61.1 56.9,50.4 58.4,46.6 69.4,41.9
   loop Un'Goro Crater lvl 56 lap 621 yield 4.0 r 60 at 68.5,16.1 66.4,14.2 50.1,13.3 39.1,15.4 37.8,35.3 46.0,53.0 53.9,51.9 54.0,46.6 51.4,48.1 46.6,44.9 45.4,35.2 52.2,32.0
@@ -1727,12 +1707,13 @@ step Hand in Imperial Plate Boots
   when has 12359 x40
   turnin 7654 direct
 
-step Learn Imperial Plate Boots
+step Use Plans: Imperial Plate Boots
   when !knows 16656
   when !has 12704
   when !knows 16662
-  tip From the plans in your bags.
-  learn 16657
+  when !knows 16657
+  tip It teaches Imperial Plate Boots.
+  use 12700
 
 step Go to an anvil
   when !knows 16656
@@ -1777,7 +1758,6 @@ step Craft 20 Imperial Plate Boots until 290
   when !knows 16656
   when !has 12704
   when !knows 16662
-  tip About 20 crafts.
   craft 16657 until 290
 
 section Blacksmithing 290-300
@@ -1793,7 +1773,7 @@ step Get 500 Thorium Bars
   when !knows 16656
   when !has 12704
   when !knows 16662
-  tip For 10 Imperial Plate Leggings and the plans. No Mining? The bars, not the ore.
+  tip For 10 Imperial Plate Leggings and the plans.
   collect 12359 x500 gather Mining 250
   loop Winterspring lvl 59 lap 705 yield 4.9 only Alliance r 60 at 70.4,40.3 69.1,39.8 56.3,25.6 57.3,32.8 56.0,49.0 55.5,50.7 54.1,50.4 56.0,53.8 57.8,61.1 56.9,50.4 58.4,46.6 69.4,41.9
   loop Un'Goro Crater lvl 56 lap 621 yield 4.0 r 60 at 68.5,16.1 66.4,14.2 50.1,13.3 39.1,15.4 37.8,35.3 46.0,53.0 53.9,51.9 54.0,46.6 51.4,48.1 46.6,44.9 45.4,35.2 52.2,32.0
@@ -1813,12 +1793,13 @@ step Hand in Imperial Plate Leggings
   when has 12359 x60
   turnin 7658 direct
 
-step Learn Imperial Plate Leggings
+step Use Plans: Imperial Plate Leggings
   when !knows 16656
   when !has 12704
   when !knows 16662
-  tip From the plans in your bags.
-  learn 16730
+  when !knows 16730
+  tip It teaches Imperial Plate Leggings.
+  use 12715
 
 step Go to an anvil
   when !knows 16656
@@ -1863,5 +1844,4 @@ step Craft 10 Imperial Plate Leggings until 300
   when !knows 16656
   when !has 12704
   when !knows 16662
-  tip About 10 crafts.
   craft 16730 until 300

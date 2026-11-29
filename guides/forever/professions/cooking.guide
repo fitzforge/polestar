@@ -51,9 +51,10 @@ step Buy Recipe: Brilliant Smallfish · Sewa Mistrunner, Lizbeth Cromwell, Harn 
   only Horde
   buy 6325 x1 nearest
 
-step Learn Brilliant Smallfish
-  tip From the recipe in your bags.
-  learn 7751
+step Use Recipe: Brilliant Smallfish
+  when !knows 7751
+  tip It teaches Brilliant Smallfish.
+  use 6325
 
 step Go to a cooking fire
   tip A Basic Campfire Kit placed from your bags counts too.
@@ -74,8 +75,7 @@ step Go to a cooking fire
   goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
   use 279981 either
 
-step Craft 55 Brilliant Smallfish until 50
-  tip About 55 crafts.
+step Cook 55 Brilliant Smallfish until 50
   craft 7751 until 50
 
 section Cooking 50-100
@@ -97,9 +97,10 @@ step Buy Recipe: Longjaw Mud Snapper · Naal Mistrunner, Lizbeth Cromwell, Harn 
   only Horde
   buy 6328 x1 nearest
 
-step Learn Longjaw Mud Snapper
-  tip From the recipe in your bags.
-  learn 7753
+step Use Recipe: Longjaw Mud Snapper
+  when !knows 7753
+  tip It teaches Longjaw Mud Snapper.
+  use 6328
 
 step Go to a cooking fire
   tip A Basic Campfire Kit placed from your bags counts too.
@@ -120,8 +121,7 @@ step Go to a cooking fire
   goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
   use 279981 either
 
-step Craft 55 Longjaw Mud Snapper until 100
-  tip About 55 crafts.
+step Cook 55 Longjaw Mud Snapper until 100
   craft 7753 until 100
 
 section Cooking 100-150
@@ -140,9 +140,10 @@ step Buy Recipe: Bristle Whisker Catfish · Naal Mistrunner, Ronald Burch, Derak
   only Horde
   buy 6330 x1 nearest
 
-step Learn Bristle Whisker Catfish
-  tip From the recipe in your bags.
-  learn 7755
+step Use Recipe: Bristle Whisker Catfish
+  when !knows 7755
+  tip It teaches Bristle Whisker Catfish.
+  use 6330
 
 step Go to a cooking fire
   tip A Basic Campfire Kit placed from your bags counts too.
@@ -163,8 +164,7 @@ step Go to a cooking fire
   goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
   use 279981 either
 
-step Craft 53 Bristle Whisker Catfish until 150
-  tip About 53 crafts.
+step Cook 53 Bristle Whisker Catfish until 150
   craft 7755 until 150
 
 section Cooking 150-175
@@ -179,7 +179,7 @@ step Get 28 Tangy Clam Meat
   auction 5504 x28
 
 step Learn Goblin Deviled Clams
-  tip For 150-175: the trainers teach it, not the book's seller.
+  tip The trainers teach it, not the book's seller.
   learn 6500 npc 5482,5159,4210,1430,1699,1355,6286,251905,257006,3399,4552,3026,3191,3067,265944
 
 step Buy Expert Cookbook · Shandrina
@@ -213,8 +213,7 @@ step Go to a cooking fire
   goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
   use 279981 either
 
-step Craft 28 Goblin Deviled Clams until 175
-  tip About 28 crafts.
+step Cook 28 Goblin Deviled Clams until 175
   craft 6500 until 175
 
 section Cooking 175-225
@@ -234,9 +233,10 @@ step Buy Recipe: Roast Raptor · Keena, Ogg'marr, Nerrist or Vendor-Tron 1000
   only Horde
   buy 12228 x1 nearest
 
-step Learn Roast Raptor
-  tip From the recipe in your bags.
-  learn 15855
+step Use Recipe: Roast Raptor
+  when !knows 15855
+  tip It teaches Roast Raptor.
+  use 12228
 
 step Go to a cooking fire
   tip A Basic Campfire Kit placed from your bags counts too.
@@ -257,8 +257,7 @@ step Go to a cooking fire
   goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
   use 279981 either
 
-step Craft 55 Roast Raptors until 225
-  tip About 55 crafts.
+step Cook 55 Roast Raptors until 225
   craft 15855 until 225
 
 section Cooking 225-285
@@ -315,9 +314,10 @@ step Buy Recipe: Spotted Yellowtail · Gikkix
   when !knows 18238
   buy 13939 x1 npc 8137
 
-step Learn Spotted Yellowtail
-  tip From the recipe in your bags.
-  learn 18238
+step Use Recipe: Spotted Yellowtail
+  when !knows 18238
+  tip It teaches Spotted Yellowtail.
+  use 13939
 
 step Go to a cooking fire
   tip A Basic Campfire Kit placed from your bags counts too.
@@ -338,8 +338,7 @@ step Go to a cooking fire
   goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
   use 279981 either
 
-step Craft 72 Spotted Yellowtail until 285
-  tip About 72 crafts.
+step Cook 72 Spotted Yellowtail until 285
   craft 18238 until 285
 
 section Cooking 285-300
@@ -352,9 +351,10 @@ step Buy Recipe: Nightfin Soup · Gikkix
   when !knows 18243
   buy 13945 x1 npc 8137
 
-step Learn Nightfin Soup
-  tip From the recipe in your bags.
-  learn 18243
+step Use Recipe: Nightfin Soup
+  when !knows 18243
+  tip It teaches Nightfin Soup.
+  use 13945
 
 step Go to a cooking fire
   tip A Basic Campfire Kit placed from your bags counts too.
@@ -375,6 +375,5 @@ step Go to a cooking fire
   goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
   use 279981 either
 
-step Craft 18 Nightfin Soups until 300
-  tip About 18 crafts.
+step Cook 18 Nightfin Soups until 300
   craft 18243 until 300

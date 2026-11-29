@@ -33,13 +33,11 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const D = require('./describe');
-const { INSTRUCTION } = require('./tips');
+const { INSTRUCTION, TIP_MAX } = require('./tips');
 
 const DIR = path.join(__dirname, 'routes');
 const SIDES = ['Alliance', 'Horde'];
 const RANKS = ['Apprentice', 'Journeyman', 'Expert', 'Artisan'];
-// A tip is one short line (docs/forge/professions.md, rule 8); longer ones fail the build.
-const TIP_MAX = 120;
 // Words that make a tip an instruction (an action belongs in a step or a goal; what to keep, in the craft's row).
 const IMPERATIVE = /\b(buy|go to|learn|talk to|train|travel to|head to|visit|pick up|open|keep)\b/i;
 // A station within this many yards of a trainer of the profession or a seller of its tool is the town's.
@@ -458,7 +456,7 @@ function routeGuide(name, data, opts = {}) {
 				const item = r.recipeItem && !taught(r);
 				const lines = item ? first.lines : [`  learn ${r.spell} npc ${[...new Set(SIDES.flatMap((s) => sec.teachers[s] || []))].join(',')}`];
 				// Shown only to a player who does not know it: one who does never sees or counts the step.
-				step('learn', item ? `Use ${itemName(r.recipeItem)}` : `Learn ${r.name}`, { tip: `Taught at ${first.skill}, before the part of the guide you started from.`, lines, also: [`!knows ${r.spell}`] });
+				step('learn', item ? `Use ${itemName(r.recipeItem)}` : `Learn ${r.name}`, { tip: `Taught at ${first.skill}, earlier in the guide.`, lines, also: [`!knows ${r.spell}`] });
 			}
 			return;
 		}
@@ -487,10 +485,10 @@ function routeGuide(name, data, opts = {}) {
 			const x = recipes.get(b.recipe || b.make);
 			if (!x || learned.has(x.spell) || (x.recipeItem && !taught(x)) || Number(x.learnedAt) > now) continue;
 			learned.add(x.spell);
-			const use = b.make ? `For the ${D.crafts(b.count, x.name)} later` : `For ${b.from}-${b.to}`;
+			const use = b.make ? 'For parts later' : `For ${b.from}-${b.to}`;
 			const xl = [`  learn ${x.spell} npc ${teacherIds(sec).join(',')}`];
 			taughtAt.set(x.spell, { sec: sectionNo(), skill: now, lines: xl });
-			step('learn', `Learn ${x.name}`, { tip: b === band ? null : `${use}: taught here now, so no second trip.`, lines: xl });
+			step('learn', `Learn ${x.name}`, { tip: b === band ? null : `${use}: taught now, saving a trip.`, lines: xl });
 		}
 	};
 	const craftStep = (band, sec) => {
@@ -513,15 +511,16 @@ function routeGuide(name, data, opts = {}) {
 			stock.set(Number(k), Math.max(0, have - n));
 		}
 		// The row says what to keep (` · keep them for the belts`); a kept craft is done on its count, since later
-		// steps use what it makes, and its tip says the skill it takes the player to. Otherwise the tip is the count
-		// ("about N crafts") and the band's heads-up when both fit. A craft to the skill a disenchanting step just
-		// aimed at is only for those it left short.
+		// steps use what it makes, and its tip says the skill it takes the player to. Otherwise the tip is the band's
+		// heads-up: never a count of crafts, which the window's row counts live from the skill now. A craft to the skill
+		// a disenchanting step just aimed at is only for those it left short.
 		const tool = (route.tools || []).some((t) => t.at === 'craft' && t.item === r.item) && !tools.has(r.item);
 		const fit = (a, b) => (a && b ? (`${a} ${b}`.length <= TIP_MAX ? `${a} ${b}` : b) : a || b);
-		const own = band.note || (tool ? 'A tool: it stays in your bags, and later recipes need it.' : band.make ? `Parts for ${band.for}; no skill points from these.` : null);
+		const parts = band.make && [`Parts for ${band.for}; no skill points from these.`, `Parts for ${band.for}.`].find((t) => t.length <= TIP_MAX);
+		const own = band.note || (tool ? 'A tool: it stays in your bags for later recipes.' : band.make ? parts || 'Parts for later; no skill points from these.' : null);
 		const shortOf = !band.make && disenchantTo === band.to ? `Only if disenchanting didn't get you to ${band.to}.` : null;
 		const counted = !band.make && (band.keep || tool);
-		const lead = band.make ? null : counted ? `${band.count === 1 ? 'It takes' : 'They take'} ${P} to about ${band.to}.` : shortOf || (band.count < 2 ? null : `About ${band.count} crafts.`);
+		const lead = band.make ? null : counted ? `${band.count === 1 ? 'It takes' : 'They take'} ${P} to about ${band.to}.` : shortOf;
 		const tip = shortOf ? (own && `${shortOf} ${own}`.length <= TIP_MAX ? `${shortOf} ${own}` : shortOf) : fit(lead, own);
 		const keep = band.keep ? ` · keep ${band.keep}` : '';
 		// Food is cooked, as the paired Fishing + Cooking guide says it ("Cook 50 Brilliant Smallfish until 50").
@@ -599,7 +598,7 @@ function routeGuide(name, data, opts = {}) {
 		const quest = group.some((b) => (b.quests || []).some((q) => (quests[q].objectives || []).some((o) => o.id === item)));
 		let text = `For ${D.list([...uses, ...(quest ? ['the plans'] : [])])}.`;
 		if (text.length > TIP_MAX) text = `For the crafts to ${group[group.length - 1].to}.`;
-		const extra = bar ? ' No Mining? The bars, not the ore.' : '';
+		const extra = bar ? ' The bars, not the ore.' : '';
 		return text.length + extra.length <= TIP_MAX ? text + extra : text;
 	};
 	// A list's vendor goods, bought at one stop before its first craft.
@@ -620,8 +619,8 @@ function routeGuide(name, data, opts = {}) {
 			tip: `Nearly every item gives a point below ${b.to}.`,
 			lines: [
 				`  skill ${pq} ${b.to} "Disenchant greens you have" either -- from quests and mobs`,
-				'  task "Buy cheap greens at the Auction House (level 5-15)" either -- Cheap low-level greens are usually worth it for the dust too.',
-				`  task "${b.skip || `Skip: the crafts next get you to ${b.to}`}" either`,
+				'  task "Buy cheap greens" either -- Auction House · item level 5-15',
+				`  task "${b.skip || 'Skip to the next crafts'}" either -- They get you to ${b.to}`,
 			],
 		});
 	};
@@ -666,7 +665,7 @@ function routeGuide(name, data, opts = {}) {
 			for (const t of route.tools || []) {
 				if (t.at !== 'learn' || tools.has(t.item)) continue;
 				tools.add(t.item);
-				step('tool', `Buy ${article(itemName(t.item))} ${itemName(t.item)}`, { tip: 'A tool: it stays in your bags, and most recipes need it.', lines: [`  buy ${t.item} x1 nearest`] });
+				step('tool', `Buy ${article(itemName(t.item))} ${itemName(t.item)}`, { tip: 'A tool: it stays in your bags; most recipes need it.', lines: [`  buy ${t.item} x1 nearest`] });
 			}
 		} else if (sec.by && sec.by.book) {
 			// A rank from a book: bought from its sellers, then read (the rank is learned from the bags). The
@@ -678,7 +677,7 @@ function routeGuide(name, data, opts = {}) {
 				const x = recipes.get(b.recipe || b.make);
 				if (!x || learned.has(x.spell) || (x.recipeItem && !taught(x)) || Number(x.learnedAt) > sec.from) continue;
 				learned.add(x.spell);
-				step('learn', `Learn ${x.name}`, { tip: `For ${b.from}-${b.to}: the trainers teach it, not the book's seller.`, lines: [`  learn ${x.spell} npc ${ids.join(',')}`] });
+				step('learn', `Learn ${x.name}`, { tip: "The trainers teach it, not the book's seller.", lines: [`  learn ${x.spell} npc ${ids.join(',')}`] });
 			}
 			const needs = sec.level > level ? `Needs level ${sec.level} to read.` : null;
 			sellerSteps('buy', sec.by.book, sec.by.vendors, { tip: needs });
@@ -751,12 +750,12 @@ function routeGuide(name, data, opts = {}) {
 					const ids = sec.outside[s] || [];
 					// The rank's goal at that trainer (done once the rank is trained), as every other train step, so its row
 					// says what is trained ("Artisan Enchanting"), not only whom to see.
-					step('train', `Train ${sec.rank} ${P} · ${orList(ids.map(npcName))}`, { only: s, tip: `${needs}${npc.name} teaches it too, inside ${where}.`, lines: [`  train ${P} ${sec.rank} npc ${ids[0]}`] });
+					step('train', `Train ${sec.rank} ${P} · ${orList(ids.map(npcName))}`, { only: s, tip: `${needs}${npc.name} in ${where} teaches it too.`, lines: [`  train ${P} ${sec.rank} npc ${ids[0]}`] });
 				}
 			} else {
 				const door = (inst.entrances || []).slice().sort((a, b) => b.n - a.n)[0];
 				if (!door) throw new Error(`${P}: ${sec.rank}: no entrance of ${where} in instances.json`);
-				step('goto', `Go to ${where}`, { tip: `${needs}${npc.name}, the only ${sec.rank} trainer, is inside this dungeon.`, lines: [`  goto ${door.x},${door.y} "${where}" map ${door.map}`] });
+				step('goto', `Go to ${where}`, { tip: `${needs}Only ${npc.name} trains ${sec.rank}, inside.`, lines: [`  goto ${door.x},${door.y} "${where}" map ${door.map}`] });
 				// The heads-up rides on the goal line (` -- `), shown whole under the row; a step's tip folds to one line.
 				const heads = tipOf(sec.dungeonTip || `${where} is a dungeon: grouping up is advised.`);
 				step('train', `Train ${sec.rank} ${P} · ${npc.name}`, { lines: [`  train ${P} ${sec.rank} npc ${inside[0]} -- ${heads}`] });

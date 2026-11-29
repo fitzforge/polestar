@@ -48,7 +48,7 @@ step Learn Alchemy
   train Alchemy Apprentice
 
 step Buy 54 Empty Vials
-  tip For 9 Elixirs of Minor Force and 45 Elixirs of Minor Defense.
+  tip For the crafts to 55.
   buy 3371 x54 nearest
 
 step Get 9 Silverleaf
@@ -64,7 +64,6 @@ step Get 9 Silverleaf
   auction 765 x9
 
 step Craft 9 Elixirs of Minor Force until 10
-  tip About 9 crafts.
   craft 1245250 until 10
 
 section Alchemy 10-55
@@ -94,13 +93,12 @@ step Get 45 Peacebloom
   auction 2447 x45
 
 step Craft 45 Elixirs of Minor Defense until 55
-  tip About 45 crafts.
   craft 7183 until 55
 
 section Alchemy 55-65
 
 step Buy 98 Empty Vials
-  tip For 10 Minor Mana Potions, 28 Elixirs of Minor Fortitude, 30 Elixirs of Wisdom, 10 Lesser Mana Potions and 20 Fire Oils.
+  tip For the crafts to 150.
   buy 3371 x98 nearest
 
 step Get 10 Mageroyal
@@ -135,11 +133,10 @@ step Learn Minor Mana Potion
   learn 2331 npc 5499,5177,11042,3347,4609,3009
 
 step Learn Elixir of Minor Fortitude
-  tip For 65-90: taught here now, so no second trip.
+  tip For 65-90: taught now, saving a trip.
   learn 2334 npc 5499,5177,11042,3347,4609,3009
 
 step Craft 10 Minor Mana Potions until 65
-  tip About 10 crafts.
   craft 2331 until 65
 
 section Alchemy 65-90
@@ -171,11 +168,11 @@ step Get 56 Earthroot
 
 step Learn Elixir of Minor Fortitude
   when !knows 2334
-  tip Taught at 55, before the part of the guide you started from.
+  tip Taught at 55, earlier in the guide.
   learn 2334 npc 5499,5177,11042,3347,4609,3009
 
 step Craft 28 Elixirs of Minor Fortitude until 90
-  tip About 28 crafts. No points past 75 until Journeyman is trained.
+  tip No points past 75 until Journeyman is trained.
   craft 2334 until 90
 
 section Alchemy 90-120
@@ -209,7 +206,6 @@ step Learn Elixir of Wisdom
   learn 3171 npc 5499,5177,11042,3347,4609,3009
 
 step Craft 30 Elixirs of Wisdom until 120
-  tip About 30 crafts.
   craft 3171 until 120
 
 section Alchemy 120-130
@@ -239,7 +235,6 @@ step Learn Lesser Mana Potion
   learn 3173 npc 5499,5177,11042,3347,4609,3009
 
 step Craft 10 Lesser Mana Potions until 130
-  tip About 10 crafts.
   craft 3173 until 130
 
 section Alchemy 130-150
@@ -252,13 +247,13 @@ step Learn Fire Oil
   learn 7837 npc 5499,5177,11042,3347,4609,3009
 
 step Craft 20 Fire Oils · keep 30 for the Elixirs of Fire Power
-  tip They take Alchemy to about 150. Each craft makes 2 oils.
+  tip Each craft makes 2 oils.
   craft 7837 x20
 
 section Alchemy 150-165
 
 step Buy 87 Leaded Vials
-  tip For 15 Elixirs of Fire Power, 36 Mana Potions and 36 Nature Protection Potions.
+  tip For the crafts to 225.
   buy 3372 x87 nearest
 
 step Get 15 Kingsblood
@@ -282,7 +277,6 @@ step Learn Elixir of Fire Power
   learn 7845 npc 4160,259585,4611
 
 step Craft 15 Elixirs of Fire Power until 165
-  tip About 15 crafts.
   craft 7845 until 165
 
 section Alchemy 165-195
@@ -313,7 +307,6 @@ step Learn Mana Potion
   learn 3452 npc 4160,259585,4611
 
 step Craft 36 Mana Potions until 195
-  tip About 36 crafts.
   craft 3452 until 195
 
 section Alchemy 195-225
@@ -353,22 +346,22 @@ step Buy Recipe: Nature Protection Potion · Alchemist Pestlezugg, Glyx Brewrigh
   tip It binds when picked up.
   buy 6057 x1 nearest
 
-step Learn Nature Protection Potion
-  tip From the recipe in your bags.
-  learn 7259
+step Use Recipe: Nature Protection Potion
+  when !knows 7259
+  tip It teaches Nature Protection Potion.
+  use 6057
 
 step Craft 36 Nature Protection Potions until 225
-  tip About 36 crafts.
   craft 7259 until 225
 
 section Alchemy 225-235
 
 step Buy 73 Leaded Vials
-  tip For 26 Nature Protection Potions and 47 Stonescale Oils.
+  tip For the crafts to 300.
   buy 3372 x73 nearest
 
 step Buy 69 Crystal Vials
-  tip For 25 Elixirs of Greater Intellect and 44 Elixirs of Greater Defense.
+  tip For the crafts to 300.
   buy 8925 x69 nearest
 
 step Get 26 Liferoot
@@ -398,13 +391,13 @@ step Train Artisan Alchemy
   tip Needs level 35.
   train Alchemy Artisan
 
-step Learn Nature Protection Potion
+step Use Recipe: Nature Protection Potion
   when !knows 7259
-  tip Taught at 195, before the part of the guide you started from.
-  learn 7259
+  tip Taught at 195, earlier in the guide.
+  use 6057
 
 step Craft 26 Nature Protection Potions until 235
-  tip About 26 crafts. Green for the last 5 points: short of 235? A few more do it.
+  tip Green for the last 5 points: a few extra may be needed.
   craft 7259 until 235
 
 section Alchemy 235-250
@@ -431,7 +424,6 @@ step Learn Elixir of Greater Intellect
   learn 11465 npc 7948,259585,1386
 
 step Craft 15 Elixirs of Greater Intellect until 250
-  tip About 15 crafts.
   craft 11465 until 250
 
 section Alchemy 250-260
@@ -444,7 +436,7 @@ step Learn Stonescale Oil
   learn 17551 npc 7948,259585,1386
 
 step Craft 47 Stonescale Oils · keep them all for the elixirs at 265
-  tip They take Alchemy to about 260. Each craft makes 2 oils.
+  tip Each craft makes 2 oils.
   craft 17551 x47
 
 section Alchemy 260-265
@@ -469,11 +461,10 @@ step Get 10 Blindweed
 
 step Learn Elixir of Greater Intellect
   when !knows 11465
-  tip Taught at 235, before the part of the guide you started from.
+  tip Taught at 235, earlier in the guide.
   learn 11465 npc 7948,259585,1386
 
 step Craft 10 Elixirs of Greater Intellect until 265
-  tip About 10 crafts.
   craft 11465 until 265
 
 section Alchemy 265-300
@@ -492,19 +483,20 @@ step Get 44 Sungrass
 step Buy Recipe: Elixir of Superior Defense · Soolie Berryfizz
   when !knows 17554
   only Alliance
-  tip Its name says Superior Defense; it teaches the Elixir of Greater Defense.
+  tip Despite its name, it teaches Greater Defense.
   buy 13478 x1 npc 5178
 
 step Buy Recipe: Elixir of Superior Defense · Kor'geld
   when !knows 17554
   only Horde
-  tip Its name says Superior Defense; it teaches the Elixir of Greater Defense.
+  tip Despite its name, it teaches Greater Defense.
   buy 13478 x1 npc 3348
 
-step Learn Elixir of Greater Defense
-  tip From the recipe in your bags.
-  learn 17554
+step Use Recipe: Elixir of Superior Defense
+  when !knows 17554
+  tip It teaches Elixir of Greater Defense.
+  use 13478
 
 step Craft 44 Elixirs of Greater Defense until 300
-  tip About 44 crafts. Yellow from 280: short of 300? A few more do it.
+  tip Yellow from 280: short of 300? A few more do it.
   craft 17554 until 300

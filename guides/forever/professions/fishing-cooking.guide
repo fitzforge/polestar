@@ -60,21 +60,29 @@ zone Azeroth
 # ---------------------------------------------------------------- Apprentice (1-75)
 section Cooking 1-75
 
-step Learn Fishing and Cooking
-  tip Any Cooking trainer of your faction teaches Apprentice Cooking (1s) at any character level; the arrow picks the nearest, and every starting area has one. Forever: every cook knows Basic Campfire: a Basic Campfire Kit from one Simple Wood with Flint and Tinder lights a cooking fire anywhere, so you can cook beside the water. If you sat at your starting area's campfire for The Great Outdoors, its camping guide also offers Camping 101: Fishing (handed in at Fishing 20 for the Fish Bowl recipe) and Camping 101: Cooking. Learn Apprentice Fishing on the same trip: any Fishing trainer of your faction teaches it at any level, and the arrow picks the nearest. Buy a Fishing Pole (23c) and equip it: you can only fish with a pole in your hands.
+step Learn Cooking
+  tip No character level needed.
   train Cooking Apprentice
-  train Fishing Apprentice
-  buy 6256 x1 nearest
-  skill Cooking 1
 
-step Lures for Fishing 1-75
-  when !skill Fishing 25
-  tip Some of these waters lose fish below Fishing 25: a lure on the pole adds to your skill for ten minutes. Shiny Bauble (+25, 50c each) closes the gap from 1: about 1 sees you to 25 (6 minutes of fishing).
+step Learn Fishing
+  tip No character level needed.
+  train Fishing Apprentice
+
+step Buy a Fishing Pole
+  tip A tool: you fish with it in your hands.
+  buy 6256 x1 nearest
+
+step Equip the Fishing Pole
+  tip Fishing needs the pole in your hands.
+  equip 6256
+
+step Buy 1 Shiny Bauble
+  tip Some waters here lose fish below Fishing 25; a lure adds +25 for ten minutes.
   buy 6529 x1 nearest
 
-step Fish Raw Brilliant Smallfish (Fishing 1-75)
+step Fish 50 Raw Brilliant Smallfish
   only Human,Dwarf,Gnome,Skyborne,Tauren,Undead
-  tip 50 Raw Brilliant Smallfish for Cooking 1-50: 50 Brilliant Smallfish. Fish 50 Raw Brilliant Smallfish (Fishing 1 to 75), then craft 50 Brilliant Smallfish (Cooking 1 to 50). The arrow takes the Fishing loop that gets you them soonest from where you are and walks it until your bags hold them; the window names the loop, its lap and the laps left. At the water it leads stand to stand: stay while you catch fish (casting holds the arrow there), walk on when a pool is fished out or the spot is busy. Or buy them at the Auction House.
+  tip For 50 Brilliant Smallfish. Fishing 1 to 75 on the way.
   collect 6291 x50 gather Fishing 1
   loop Elwynn Forest lvl 2 lap 338 yield 15.3 only Alliance r 15 at 47.1,64.0 47.5,63.2 48.8,63.3 48.9,65.1 46.5,64.6
   loop Dun Morogh lvl 2 lap 126 yield 6.2 only Alliance r 15 at 35.5,40.6 35.4,40.0
@@ -84,89 +92,158 @@ step Fish Raw Brilliant Smallfish (Fishing 1-75)
   loop Zephras Isle lvl 6 lap 175 yield 6.1 only Skyborne,Horde live r 15 at 46.9,48.5 46.0,48.8
   auction 6291 x50
 
-step Cooking recipes at 1
+step Buy Recipe: Brilliant Smallfish
   only Human,Dwarf,Gnome,Skyborne,Tauren,Undead
-  tip Recipe: Brilliant Smallfish teaches Brilliant Smallfish (Cooking 1, 40c). Sold by Alliance: Tharynn Bouden (Elwynn Forest), Khara Deepwater (Loch Modan) and Nyoma (Teldrassil); Horde: Sewa Mistrunner (Thunder Bluff), Martine Tramblay (Tirisfal Glades) and Lizbeth Cromwell (Undercity). The arrow picks the nearest seller of your faction.
+  tip It teaches Brilliant Smallfish.
   buy 6325 x1 nearest
 
-step Brilliant Smallfish to 50
+step Use Recipe: Brilliant Smallfish
   only Human,Dwarf,Gnome,Skyborne,Tauren,Undead
-  tip Brilliant Smallfish is orange at 1 (yellow 45, green 65, grey 85): about 50 crafts to 50. Each takes 1 Raw Brilliant Smallfish. Cook at any fire: a town hearth or your own Basic Campfire.
-  learn 7751 -- from the recipe in your bags
+  tip It teaches Brilliant Smallfish.
+  use 6325
+
+step Go to a cooking fire
+  only Human,Dwarf,Gnome,Skyborne,Tauren,Undead
+  tip A Basic Campfire Kit placed from your bags counts too.
+  goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
+  goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
+  goto 59.4,52.5 "Cooking Fire" map 1420 nearest only Horde either
+  goto 47.3,52.6 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 68.4,54.4 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 43.5,65.5 "Cooking Fire" map 1429 nearest only Alliance either
+  goto 16,45.6 "Cooking Fire" map 1433 live nearest only Alliance either
+  goto 31,28.3 "Cooking Fire" map 1434 nearest only Horde either
+  goto 57.1,61.2 "Cooking Fire" map 1438 nearest only Alliance either
+  goto 78.5,52.5 "Cooking Fire" map 1453 live nearest only Alliance either
+  goto 49.1,52.8 "Cooking Fire" map 1454 nearest only Horde either
+  goto 48,29.3 "Cooking Fire" map 1455 nearest only Alliance either
+  goto 43.1,44 "Cooking Fire" map 1456 nearest only Horde either
+  goto 48.5,20.9 "Cooking Fire" map 1457 nearest only Alliance either
+  goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
+  use 279981 either
+
+step Cook 50 Brilliant Smallfish until Cooking 50
+  only Human,Dwarf,Gnome,Skyborne,Tauren,Undead
+  tip About 50 crafts.
   craft 7751 until 50
 
-step Journeyman Fishing
+step Train Journeyman Fishing
   only Human,Dwarf,Gnome,Skyborne,Tauren,Undead
-  tip Journeyman Fishing raises the cap to 150; it needs skill 50 and character level 10 (Forever's trainer lists ask for that level), and costs 5s. The arrow picks the nearest Fishing trainer of your faction.
-  level 10
+  tip Needs level 10.
   train Fishing Journeyman
 
-step Fish Raw Slitherskin Mackerel (Fishing 1-53)
+step Fish 50 Raw Slitherskin Mackerel
   only NightElf
-  tip 50 Raw Slitherskin Mackerel for Cooking 1-50: 50 Slitherskin Mackerel. Fish 50 Raw Slitherskin Mackerel (Fishing 1 to 53), then craft 50 Slitherskin Mackerel (Cooking 1 to 50). The arrow leads to the stand players fish them at in Teldrassil: stay there until your bags hold them. Or buy them at the Auction House.
+  tip For 50 Slitherskin Mackerel.
   zone Teldrassil
   goto 55.7,93.5 r 15
   collect 6303 x50 anywhere gather Fishing 1
   auction 6303 x50
 
-step Cooking recipes at 1
+step Buy Recipe: Slitherskin Mackerel
   only NightElf
-  tip Recipe: Slitherskin Mackerel teaches Slitherskin Mackerel (Cooking 1, 40c). Sold by Kriggon Talsone (Westfall), Tansy Puddlefizz (Ironforge) and Nessa Shadowsong (Teldrassil). The arrow picks the nearest seller of your faction.
+  tip It teaches Slitherskin Mackerel.
   buy 6326 x1 nearest
 
-step Slitherskin Mackerel to 50
+step Use Recipe: Slitherskin Mackerel
   only NightElf
-  tip Slitherskin Mackerel is orange at 1 (yellow 45, green 65, grey 85): about 50 crafts to 50. Each takes 1 Raw Slitherskin Mackerel. Cook at any fire: a town hearth or your own Basic Campfire.
-  learn 7752 -- from the recipe in your bags
+  tip It teaches Slitherskin Mackerel.
+  use 6326
+
+step Go to a cooking fire
+  only NightElf
+  tip A Basic Campfire Kit placed from your bags counts too.
+  goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
+  goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
+  goto 59.4,52.5 "Cooking Fire" map 1420 nearest only Horde either
+  goto 47.3,52.6 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 68.4,54.4 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 43.5,65.5 "Cooking Fire" map 1429 nearest only Alliance either
+  goto 16,45.6 "Cooking Fire" map 1433 live nearest only Alliance either
+  goto 31,28.3 "Cooking Fire" map 1434 nearest only Horde either
+  goto 57.1,61.2 "Cooking Fire" map 1438 nearest only Alliance either
+  goto 78.5,52.5 "Cooking Fire" map 1453 live nearest only Alliance either
+  goto 49.1,52.8 "Cooking Fire" map 1454 nearest only Horde either
+  goto 48,29.3 "Cooking Fire" map 1455 nearest only Alliance either
+  goto 43.1,44 "Cooking Fire" map 1456 nearest only Horde either
+  goto 48.5,20.9 "Cooking Fire" map 1457 nearest only Alliance either
+  goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
+  use 279981 either
+
+step Cook 50 Slitherskin Mackerel until Cooking 50
+  only NightElf
+  tip About 50 crafts.
   craft 7752 until 50
 
-step Fishing 53-75: Teldrassil's water
+step Fish until Fishing 75
   only NightElf
-  tip Fishing 53 to 75 where you are: the next Cooking stretches' fish come from waters that ask Fishing 75. The loop also gives about 20 Raw Slitherskin Mackerel: keep them, the next stretches use them. The arrow leads to the stand players fish at in Teldrassil: stay there while you catch fish.
+  tip Fishing 75 first: the next loops need it.
   zone Teldrassil
   goto 55.7,93.5 r 15
   skill Fishing 75
 
-step Journeyman Fishing
+step Train Journeyman Fishing
   only NightElf
-  tip Journeyman Fishing raises the cap to 150; it needs skill 50 and character level 10 (Forever's trainer lists ask for that level), and costs 5s. The arrow picks the nearest Fishing trainer of your faction.
-  level 10
+  tip Needs level 10.
   train Fishing Journeyman
 
-step Fish Raw Slitherskin Mackerel (Fishing 1-51)
+step Fish 50 Raw Slitherskin Mackerel
   only Orc,Troll
-  tip 50 Raw Slitherskin Mackerel for Cooking 1-50: 50 Slitherskin Mackerel. Fish 50 Raw Slitherskin Mackerel (Fishing 1 to 51), then craft 50 Slitherskin Mackerel (Cooking 1 to 50). The arrow leads to the stand players fish them at in Durotar: stay there until your bags hold them. Or buy them at the Auction House.
+  tip For 50 Slitherskin Mackerel.
   zone Durotar
   goto 53.5,83.3 r 15
   collect 6303 x50 anywhere gather Fishing 1
   auction 6303 x50
 
-step Cooking recipes at 1
+step Buy Recipe: Slitherskin Mackerel
   only Orc,Troll
-  tip Recipe: Slitherskin Mackerel teaches Slitherskin Mackerel (Cooking 1, 40c). Sold by Martine Tramblay (Tirisfal Glades), Zansoa (Durotar) and Nyalah Brightfire (Zephras Isle). The arrow picks the nearest seller of your faction.
+  tip It teaches Slitherskin Mackerel.
   buy 6326 x1 nearest
 
-step Slitherskin Mackerel to 50
+step Use Recipe: Slitherskin Mackerel
   only Orc,Troll
-  tip Slitherskin Mackerel is orange at 1 (yellow 45, green 65, grey 85): about 50 crafts to 50. Each takes 1 Raw Slitherskin Mackerel. Cook at any fire: a town hearth or your own Basic Campfire.
-  learn 7752 -- from the recipe in your bags
+  tip It teaches Slitherskin Mackerel.
+  use 6326
+
+step Go to a cooking fire
+  only Orc,Troll
+  tip A Basic Campfire Kit placed from your bags counts too.
+  goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
+  goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
+  goto 59.4,52.5 "Cooking Fire" map 1420 nearest only Horde either
+  goto 47.3,52.6 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 68.4,54.4 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 43.5,65.5 "Cooking Fire" map 1429 nearest only Alliance either
+  goto 16,45.6 "Cooking Fire" map 1433 live nearest only Alliance either
+  goto 31,28.3 "Cooking Fire" map 1434 nearest only Horde either
+  goto 57.1,61.2 "Cooking Fire" map 1438 nearest only Alliance either
+  goto 78.5,52.5 "Cooking Fire" map 1453 live nearest only Alliance either
+  goto 49.1,52.8 "Cooking Fire" map 1454 nearest only Horde either
+  goto 48,29.3 "Cooking Fire" map 1455 nearest only Alliance either
+  goto 43.1,44 "Cooking Fire" map 1456 nearest only Horde either
+  goto 48.5,20.9 "Cooking Fire" map 1457 nearest only Alliance either
+  goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
+  use 279981 either
+
+step Cook 50 Slitherskin Mackerel until Cooking 50
+  only Orc,Troll
+  tip About 50 crafts.
   craft 7752 until 50
 
-step Fishing 51-75: Durotar's water
+step Fish until Fishing 75
   only Orc,Troll
-  tip Fishing 51 to 75 where you are: the next Cooking stretches' fish come from waters that ask Fishing 75. The loop also gives about 25 Raw Slitherskin Mackerel: keep them, the next stretches use them. The arrow leads to the stand players fish at in Durotar: stay there while you catch fish.
+  tip Fishing 75 first: the next loops need it.
   zone Durotar
   goto 53.5,83.3 r 15
   skill Fishing 75
 
-step Journeyman Fishing
+step Train Journeyman Fishing
   only Orc,Troll
-  tip Journeyman Fishing raises the cap to 150; it needs skill 50 and character level 10 (Forever's trainer lists ask for that level), and costs 5s. The arrow picks the nearest Fishing trainer of your faction.
-  level 10
+  tip Needs level 10.
   train Fishing Journeyman
 
-step Fish Raw Longjaw Mud Snapper (Fishing 75-98)
-  tip 25 Raw Longjaw Mud Snapper for Cooking 50-75: 25 Longjaw Mud Snapper. Fish 25 Raw Longjaw Mud Snapper (Fishing 75 to 98), then craft 25 Longjaw Mud Snapper (Cooking 50 to 75). The arrow takes the Fishing loop that gets you them soonest from where you are and walks it until your bags hold them; the window names the loop, its lap and the laps left. At the water it leads stand to stand: stay while you catch fish (casting holds the arrow there), walk on when a pool is fished out or the spot is busy. Or buy them at the Auction House.
+step Fish 25 Raw Longjaw Mud Snapper
+  tip For 25 Longjaw Mud Snapper.
   collect 6289 x25 gather Fishing 75
   loop Stormwind City lvl 11 lap 496 yield 17.8 only Alliance r 15 at 61.7,50.8 47.4,60.5 45.9,58.5 44.5,60.8 47.5,63.8 63.7,87.6
   loop Loch Modan lvl 11 lap 198 yield 5.8 only Alliance r 15 at 41.3,38.8 41.1,37.0 41.2,35.4
@@ -177,24 +254,45 @@ step Fish Raw Longjaw Mud Snapper (Fishing 75-98)
   loop The Barrens lvl 14 lap 267 yield 5.1 only Horde r 15 at 46.4,37.4 46.4,37.8 45.9,37.7
   auction 6289 x25
 
-step Cooking recipes at 50
-  tip Recipe: Longjaw Mud Snapper teaches Longjaw Mud Snapper (Cooking 50, 4s). Sold by Alliance: Tharynn Bouden (Elwynn Forest), Khara Deepwater (Loch Modan) and Nyoma (Teldrassil); Horde: Naal Mistrunner (Thunder Bluff), Lizbeth Cromwell (Undercity) and Killian Sanatha (Silverpine Forest). The arrow picks the nearest seller of your faction.
+step Buy Recipe: Longjaw Mud Snapper
+  tip It teaches Longjaw Mud Snapper.
   buy 6328 x1 nearest
 
-step Longjaw Mud Snapper to 75
-  tip Longjaw Mud Snapper is orange at 50 (yellow 90, green 110, grey 130): about 25 crafts to 75, a point every craft. Each takes 1 Raw Longjaw Mud Snapper. Cook at any fire: a town hearth or your own Basic Campfire. From level 7, Gilbert Gray at the Stormwind harbor gives Fishin' Time: bring 1 Shiny Bauble and 3 Nightcrawlers for cooked fish.
-  learn 7753 -- from the recipe in your bags
+step Use Recipe: Longjaw Mud Snapper
+  tip It teaches Longjaw Mud Snapper.
+  use 6328
+
+step Go to a cooking fire
+  tip A Basic Campfire Kit placed from your bags counts too.
+  goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
+  goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
+  goto 59.4,52.5 "Cooking Fire" map 1420 nearest only Horde either
+  goto 47.3,52.6 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 68.4,54.4 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 43.5,65.5 "Cooking Fire" map 1429 nearest only Alliance either
+  goto 16,45.6 "Cooking Fire" map 1433 live nearest only Alliance either
+  goto 31,28.3 "Cooking Fire" map 1434 nearest only Horde either
+  goto 57.1,61.2 "Cooking Fire" map 1438 nearest only Alliance either
+  goto 78.5,52.5 "Cooking Fire" map 1453 live nearest only Alliance either
+  goto 49.1,52.8 "Cooking Fire" map 1454 nearest only Horde either
+  goto 48,29.3 "Cooking Fire" map 1455 nearest only Alliance either
+  goto 43.1,44 "Cooking Fire" map 1456 nearest only Horde either
+  goto 48.5,20.9 "Cooking Fire" map 1457 nearest only Alliance either
+  goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
+  use 279981 either
+
+step Cook 25 Longjaw Mud Snapper until Cooking 75
+  tip About 25 crafts, a point every craft.
   craft 7753 until 75
 
 # ---------------------------------------------------------------- Journeyman (75-150)
 section Cooking 75-150
 
-step Journeyman Cooking
-  tip Journeyman Cooking raises the cap to 150; it needs skill 50 and no character level, and costs 5s. The arrow picks the nearest Cooking trainer of your faction.
+step Train Journeyman Cooking
   train Cooking Journeyman
 
-step Fish Raw Longjaw Mud Snapper (Fishing 98-125)
-  tip 28 Raw Longjaw Mud Snapper for Cooking 75-100: 28 Longjaw Mud Snapper. Fish 28 Raw Longjaw Mud Snapper (Fishing 98 to 125), then craft 27 Longjaw Mud Snapper (Cooking 75 to 100). The arrow takes the Fishing loop that gets you them soonest from where you are and walks it until your bags hold them; the window names the loop, its lap and the laps left. At the water it leads stand to stand: stay while you catch fish (casting holds the arrow there), walk on when a pool is fished out or the spot is busy. Or buy them at the Auction House.
+step Fish 28 Raw Longjaw Mud Snapper
+  tip For 28 Longjaw Mud Snapper.
   collect 6289 x28 gather Fishing 75
   loop Stormwind City lvl 11 lap 496 yield 17.8 only Alliance r 15 at 61.7,50.8 47.4,60.5 45.9,58.5 44.5,60.8 47.5,63.8 63.7,87.6
   loop Loch Modan lvl 11 lap 198 yield 5.8 only Alliance r 15 at 41.3,38.8 41.1,37.0 41.2,35.4
@@ -205,18 +303,39 @@ step Fish Raw Longjaw Mud Snapper (Fishing 98-125)
   loop The Barrens lvl 14 lap 267 yield 5.1 only Horde r 15 at 46.4,37.4 46.4,37.8 45.9,37.7
   auction 6289 x28
 
-step Longjaw Mud Snapper to 100
-  tip Longjaw Mud Snapper is orange at 75 (yellow 90, green 110, grey 130): about 27 crafts to 100, up to 28 for 9 players in 10 (the fish above count that many). Each takes 1 Raw Longjaw Mud Snapper. Cook at any fire: a town hearth or your own Basic Campfire. If you got here without learning Longjaw Mud Snapper, learn it now: an earlier step teaches it.
-  learn 7753 -- from the recipe in your bags
+step Use Recipe: Longjaw Mud Snapper
+  tip It teaches Longjaw Mud Snapper.
+  use 6328
+
+step Go to a cooking fire
+  tip A Basic Campfire Kit placed from your bags counts too.
+  goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
+  goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
+  goto 59.4,52.5 "Cooking Fire" map 1420 nearest only Horde either
+  goto 47.3,52.6 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 68.4,54.4 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 43.5,65.5 "Cooking Fire" map 1429 nearest only Alliance either
+  goto 16,45.6 "Cooking Fire" map 1433 live nearest only Alliance either
+  goto 31,28.3 "Cooking Fire" map 1434 nearest only Horde either
+  goto 57.1,61.2 "Cooking Fire" map 1438 nearest only Alliance either
+  goto 78.5,52.5 "Cooking Fire" map 1453 live nearest only Alliance either
+  goto 49.1,52.8 "Cooking Fire" map 1454 nearest only Horde either
+  goto 48,29.3 "Cooking Fire" map 1455 nearest only Alliance either
+  goto 43.1,44 "Cooking Fire" map 1456 nearest only Horde either
+  goto 48.5,20.9 "Cooking Fire" map 1457 nearest only Alliance either
+  goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
+  use 279981 either
+
+step Cook 27 Longjaw Mud Snapper until Cooking 100
+  tip About 27 crafts.
   craft 7753 until 100
 
-step Lures for Fishing 130-205
-  when !skill Fishing 150
-  tip Some of these waters lose fish below Fishing 150: a lure on the pole adds to your skill for ten minutes. Shiny Bauble (+25, 50c each) closes the gap from 130: about 2 see you to 150 (18 minutes of fishing).
+step Buy 2 Shiny Baubles
+  tip Some waters here lose fish below Fishing 150; a lure adds +25 for ten minutes.
   buy 6529 x2 nearest
 
-step Fishing 125-130: Raw Longjaw Mud Snapper and Raw Bristle Whisker Catfish water
-  tip Fish from Fishing 125 to 130 for Bristle Whisker Catfish: this loop gives Raw Bristle Whisker Catfish, and the next one the rest from Fishing 130. The arrow takes the loop that gets you there soonest from where you are and walks it; each loop keeps to creatures no more than a level above you and away from the other faction's towns, and the window names it and its lap.
+step Fish until Fishing 130
+  tip Part of what the next crafts need; the rest after.
   loop Stormwind City lvl 11 lap 496 gain 14.4 only Alliance r 15 at 61.7,50.8 47.4,60.5 45.9,58.5 44.5,60.8 47.5,63.8 63.7,87.6
   loop Loch Modan lvl 11 lap 198 gain 7.2 only Alliance r 15 at 41.3,38.8 41.1,37.0 41.2,35.4
   loop Darnassus lvl 11 lap 137 gain 4.8 only Alliance r 15 at 46.4,56.0 52.0,56.4
@@ -226,13 +345,12 @@ step Fishing 125-130: Raw Longjaw Mud Snapper and Raw Bristle Whisker Catfish wa
   loop The Barrens lvl 14 lap 267 gain 7.2 only Horde r 15 at 46.4,37.4 46.4,37.8 45.9,37.7
   skill Fishing 130
 
-step Expert Fishing
-  tip Expert Fishing (cap 225) is a book, not a trainer rank: Expert Fishing - The Bass and You (1g), Old Man Heming (Stranglethorn Vale) sells it to both factions. Buy it and read it; it needs skill 125 and level 20. At level 20 the safe way to Booty Bay is the boat from Ratchet in The Barrens. Old Man Heming also sells Bright Baubles (+75 from skill 100, 2s 50c each), the lure for harder water. Forever's Fishing Rack (a camping item, from Fishing 140) is a blueprint that drops from Gelihast in Blackfathom Deeps.
-  level 20
+step Read Expert Fishing - The Bass and You
+  tip Old Man Heming (Stranglethorn Vale) sells it; it needs level 20.
   train Fishing Expert "Buy and read Expert Fishing - The Bass and You (Expert Fishing)"
 
-step Fish Raw Bristle Whisker Catfish (Fishing 130-149)
-  tip 53 Raw Bristle Whisker Catfish for Cooking 100-150: 53 Bristle Whisker Catfish; from your fishing on the way: 20 of 53 Raw Bristle Whisker Catfish. Fish 33 Raw Bristle Whisker Catfish (Fishing 130 to 149), then craft 52 Bristle Whisker Catfish (Cooking 100 to 150). The arrow takes the Fishing loop that gets you them soonest from where you are and walks it until your bags hold them; the window names the loop, its lap and the laps left. At the water it leads stand to stand: stay while you catch fish (casting holds the arrow there), walk on when a pool is fished out or the spot is busy. Or buy them at the Auction House.
+step Fish 53 Raw Bristle Whisker Catfish
+  tip For 53 Bristle Whisker Catfish.
   collect 6308 x53 gather Fishing 130
   loop Ashenvale lvl 27 lap 289 yield 4.2 only Alliance r 15 at 44.5,70.2 48.8,68.3
   loop Stormwind City lvl 21 lap 496 yield 6.8 only Alliance r 15 at 61.7,50.8 47.4,60.5 45.9,58.5 44.5,60.8 47.5,63.8 63.7,87.6
@@ -246,25 +364,46 @@ step Fish Raw Bristle Whisker Catfish (Fishing 130-149)
   loop The Barrens lvl 21 lap 132 yield 1.7 only Horde r 15 at 46.4,37.4 46.4,37.8
   auction 6308 x53
 
-step Cooking recipes at 100
-  tip Recipe: Bristle Whisker Catfish teaches Bristle Whisker Catfish (Cooking 100, 12s). Sold by Alliance: Lindea Rabonne (Hillsbrad Foothills), Kilxx (The Barrens) and Catherine Leland (Stormwind City); Horde: Derak Nightfall (Hillsbrad Foothills), Naal Mistrunner (Thunder Bluff) and Sewa Mistrunner (Thunder Bluff). The arrow picks the nearest seller of your faction.
+step Buy Recipe: Bristle Whisker Catfish
+  tip It teaches Bristle Whisker Catfish.
   buy 6330 x1 nearest
 
-step Bristle Whisker Catfish to 150
-  tip Bristle Whisker Catfish is orange at 100 (yellow 140, green 160, grey 180): about 52 crafts to 150, up to 53 for 9 players in 10 (the fish above count that many). Each takes 1 Raw Bristle Whisker Catfish. Cook at any fire: a town hearth or your own Basic Campfire. From level 7, Gilbert Gray at the Stormwind harbor gives Fishin' Time: bring 1 Shiny Bauble and 3 Nightcrawlers for cooked fish.
-  learn 7755 -- from the recipe in your bags
+step Use Recipe: Bristle Whisker Catfish
+  tip It teaches Bristle Whisker Catfish.
+  use 6330
+
+step Go to a cooking fire
+  tip A Basic Campfire Kit placed from your bags counts too.
+  goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
+  goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
+  goto 59.4,52.5 "Cooking Fire" map 1420 nearest only Horde either
+  goto 47.3,52.6 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 68.4,54.4 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 43.5,65.5 "Cooking Fire" map 1429 nearest only Alliance either
+  goto 16,45.6 "Cooking Fire" map 1433 live nearest only Alliance either
+  goto 31,28.3 "Cooking Fire" map 1434 nearest only Horde either
+  goto 57.1,61.2 "Cooking Fire" map 1438 nearest only Alliance either
+  goto 78.5,52.5 "Cooking Fire" map 1453 live nearest only Alliance either
+  goto 49.1,52.8 "Cooking Fire" map 1454 nearest only Horde either
+  goto 48,29.3 "Cooking Fire" map 1455 nearest only Alliance either
+  goto 43.1,44 "Cooking Fire" map 1456 nearest only Horde either
+  goto 48.5,20.9 "Cooking Fire" map 1457 nearest only Alliance either
+  goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
+  use 279981 either
+
+step Cook 52 Bristle Whisker Catfish until Cooking 150
+  tip About 52 crafts.
   craft 7755 until 150
 
 # ---------------------------------------------------------------- Expert (150-225)
 section Cooking 150-225
 
-step Expert Cooking
-  tip Expert Cooking (cap 225) is a book, not a trainer rank: Expert Cookbook (1g), sold by Shandrina (Ashenvale) for the Alliance and Wulan (Desolace) for the Horde. Buy it and read it; it needs skill 125 and level 20.
-  level 20
+step Read Expert Cookbook
+  tip Shandrina (Ashenvale) and Wulan (Desolace) sell it; it needs level 20.
   train Cooking Expert "Buy and read Expert Cookbook (Expert Cooking)"
 
-step Fish Raw Bristle Whisker Catfish (Fishing 149-202)
-  tip 86 Raw Bristle Whisker Catfish for Cooking 150-175: 86 Bristle Whisker Catfish. Fish 86 Raw Bristle Whisker Catfish (Fishing 149 to 202), then craft 69 Bristle Whisker Catfish (Cooking 150 to 175). The arrow takes the Fishing loop that gets you them soonest from where you are and walks it until your bags hold them; the window names the loop, its lap and the laps left. At the water it leads stand to stand: stay while you catch fish (casting holds the arrow there), walk on when a pool is fished out or the spot is busy. Or buy them at the Auction House.
+step Fish 86 Raw Bristle Whisker Catfish
+  tip For 86 Bristle Whisker Catfish.
   collect 6308 x86 gather Fishing 130
   loop Ashenvale lvl 27 lap 289 yield 4.2 only Alliance r 15 at 44.5,70.2 48.8,68.3
   loop Stormwind City lvl 21 lap 496 yield 6.8 only Alliance r 15 at 61.7,50.8 47.4,60.5 45.9,58.5 44.5,60.8 47.5,63.8 63.7,87.6
@@ -278,13 +417,35 @@ step Fish Raw Bristle Whisker Catfish (Fishing 149-202)
   loop The Barrens lvl 21 lap 132 yield 1.7 only Horde r 15 at 46.4,37.4 46.4,37.8
   auction 6308 x86
 
-step Bristle Whisker Catfish to 175
-  tip Bristle Whisker Catfish is yellow at 150 (yellow 140, green 160, grey 180): about 69 crafts to 175, up to 86 for 9 players in 10 (the fish above count that many). Each takes 1 Raw Bristle Whisker Catfish. Cook at any fire: a town hearth or your own Basic Campfire. If you got here without learning Bristle Whisker Catfish, learn it now: an earlier step teaches it.
-  learn 7755 -- from the recipe in your bags
+step Use Recipe: Bristle Whisker Catfish
+  tip It teaches Bristle Whisker Catfish.
+  use 6330
+
+step Go to a cooking fire
+  tip A Basic Campfire Kit placed from your bags counts too.
+  goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
+  goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
+  goto 59.4,52.5 "Cooking Fire" map 1420 nearest only Horde either
+  goto 47.3,52.6 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 68.4,54.4 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 43.5,65.5 "Cooking Fire" map 1429 nearest only Alliance either
+  goto 16,45.6 "Cooking Fire" map 1433 live nearest only Alliance either
+  goto 31,28.3 "Cooking Fire" map 1434 nearest only Horde either
+  goto 57.1,61.2 "Cooking Fire" map 1438 nearest only Alliance either
+  goto 78.5,52.5 "Cooking Fire" map 1453 live nearest only Alliance either
+  goto 49.1,52.8 "Cooking Fire" map 1454 nearest only Horde either
+  goto 48,29.3 "Cooking Fire" map 1455 nearest only Alliance either
+  goto 43.1,44 "Cooking Fire" map 1456 nearest only Horde either
+  goto 48.5,20.9 "Cooking Fire" map 1457 nearest only Alliance either
+  goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
+  use 279981 either
+
+step Cook 69 Bristle Whisker Catfish until Cooking 175
+  tip About 69 crafts.
   craft 7755 until 175
 
-step Fishing 202-205: Raw Bristle Whisker Catfish water
-  tip Fishing 202 to 205 before Mithril Headed Trout: its Raw Mithril Head Trout come from Fishing 205. The loop also gives about 5 Raw Longjaw Mud Snapper and 5 Raw Bristle Whisker Catfish: keep them, the next stretches use them. The arrow takes the loop that gets you there soonest from where you are and walks it; each loop keeps to creatures no more than a level above you and away from the other faction's towns, and the window names it and its lap.
+step Fish until Fishing 205
+  tip Fishing 205 first: the next loops need it.
   loop Ashenvale lvl 27 lap 289 gain 2.1 only Alliance r 15 at 44.5,70.2 48.8,68.3
   loop Stormwind City lvl 21 lap 496 gain 6.4 only Alliance r 15 at 61.7,50.8 47.4,60.5 45.9,58.5 44.5,60.8 47.5,63.8 63.7,87.6
   loop Stonetalon Mountains lvl 21 lap 392 gain 5.3 only Alliance r 15 at 47.4,38.0 47.9,40.1 47.3,40.1 46.6,41.9 49.6,37.7
@@ -297,8 +458,8 @@ step Fishing 202-205: Raw Bristle Whisker Catfish water
   loop The Barrens lvl 21 lap 132 gain 2.1 only Horde r 15 at 46.4,37.4 46.4,37.8
   skill Fishing 205
 
-step Fish Raw Mithril Head Trout (Fishing 205-221)
-  tip 53 Raw Mithril Head Trout for Cooking 175-225: 53 Mithril Headed Trout. Fish 53 Raw Mithril Head Trout (Fishing 205 to 221), then craft 52 Mithril Headed Trout (Cooking 175 to 225). The arrow takes the Fishing loop that gets you them soonest from where you are and walks it until your bags hold them; the window names the loop, its lap and the laps left. At the water it leads stand to stand: stay while you catch fish (casting holds the arrow there), walk on when a pool is fished out or the spot is busy. Or buy them at the Auction House.
+step Fish 53 Raw Mithril Head Trout
+  tip For 53 Mithril Headed Trout.
   collect 8365 x53 gather Fishing 205
   loop Stranglethorn Vale lvl 31 lap 1319 yield 9.4 only Alliance r 15 at 37.1,10.3 35.6,9.9 34.1,9.0 35.3,10.4
   loop Desolace lvl 33 lap 221 yield 3.9 only Alliance r 15 at 36.0,28.3 36.0,30.2
@@ -310,39 +471,60 @@ step Fish Raw Mithril Head Trout (Fishing 205-221)
   loop Arathi Highlands lvl 41 lap 484 yield 6.0 only Horde r 15 at 32.9,81.1 29.8,83.2
   auction 8365 x53
 
-step Cooking recipes at 175
-  tip Recipe: Mithril Head Trout teaches Mithril Headed Trout (Cooking 175, 22s). Sold by Alliance: Lindea Rabonne (Hillsbrad Foothills), Kelsey Yance (Stranglethorn Vale) and Stuart Fleming (Wetlands); Horde: Kelsey Yance (Stranglethorn Vale), Shankys (Orgrimmar) and Lizbeth Cromwell (Undercity). The arrow picks the nearest seller of your faction.
+step Buy Recipe: Mithril Head Trout
+  tip It teaches Mithril Headed Trout.
   buy 17062 x1 nearest
 
-step Mithril Headed Trout to 225
-  tip Mithril Headed Trout is orange at 175 (yellow 215, green 235, grey 255): about 52 crafts to 225, up to 53 for 9 players in 10 (the fish above count that many). Each takes 1 Raw Mithril Head Trout. Cook at any fire: a town hearth or your own Basic Campfire.
-  learn 20916 -- from the recipe in your bags
+step Use Recipe: Mithril Head Trout
+  tip It teaches Mithril Headed Trout.
+  use 17062
+
+step Go to a cooking fire
+  tip A Basic Campfire Kit placed from your bags counts too.
+  goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
+  goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
+  goto 59.4,52.5 "Cooking Fire" map 1420 nearest only Horde either
+  goto 47.3,52.6 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 68.4,54.4 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 43.5,65.5 "Cooking Fire" map 1429 nearest only Alliance either
+  goto 16,45.6 "Cooking Fire" map 1433 live nearest only Alliance either
+  goto 31,28.3 "Cooking Fire" map 1434 nearest only Horde either
+  goto 57.1,61.2 "Cooking Fire" map 1438 nearest only Alliance either
+  goto 78.5,52.5 "Cooking Fire" map 1453 live nearest only Alliance either
+  goto 49.1,52.8 "Cooking Fire" map 1454 nearest only Horde either
+  goto 48,29.3 "Cooking Fire" map 1455 nearest only Alliance either
+  goto 43.1,44 "Cooking Fire" map 1456 nearest only Horde either
+  goto 48.5,20.9 "Cooking Fire" map 1457 nearest only Alliance either
+  goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
+  use 279981 either
+
+step Cook 52 Mithril Headed Trout until Cooking 225
+  tip About 52 crafts.
   craft 20916 until 225
 
 # ---------------------------------------------------------------- Artisan (225-300)
 section Cooking 225-300
 
-step Giant Eggs
+step Get 12 Giant Eggs
   zone The Hinterlands
-  tip Clamlette Surprise asks for 12 Giant Eggs, 10 Zesty Clam Meat and 20 Alterac Swiss: bring all three before you go to Tanaris, so you make the trip once. Giant Eggs drop from the owlbeasts of The Hinterlands: Savage Owlbeast (54%).
+  tip Savage Owlbeast (54%) in The Hinterlands drop them.
   collect 12207 x12
 
-step Alterac Swiss
-  tip Innkeepers and food vendors sell Alterac Swiss; the arrow picks the nearest.
+step Buy 20 Alterac Swiss
+  tip For Clamlette Surprise, which teaches Artisan Cooking.
   buy 8932 x20 nearest
 
-step Zesty Clam Meat
+step Get 10 Zesty Clam Meat
   zone Dustwallow Marsh
-  tip Zesty Clam Meat comes from Big-mouth Clams: open each one, every clam holds one. The Muckshell crabs on the Dustwallow Marsh coast south-west of Theramore drop a clam about seven kills in ten, so ten clams take about fifteen kills, on your way to Tanaris. The Steeljaw Snappers on Tanaris's east coast drop them about one kill in three.
+  tip Muckshell crabs south-west of Theramore drop Big-mouth Clams; each holds one.
   collect 7974 x10 @55.6,63.5
 
-step Lures for Fishing 255-300
-  when !skill Fishing 300
-  tip This water loses fish below Fishing 300: a lure on the pole adds to your skill for ten minutes. Nightcrawlers (+50 from skill 50, 1s each) closes the gap from 255: about 11 see you to 300 (102 minutes of fishing).
+step Buy 11 Nightcrawlers
+  tip This water loses fish below Fishing 300; a lure adds +50 for ten minutes.
   buy 6530 x11 nearest
 
-step Fish Raw Mithril Head Trout (Fishing 221-225)
-  tip 86 Raw Mithril Head Trout for Cooking 225-250: 86 Mithril Headed Trout. Fish 86 Raw Mithril Head Trout (Fishing 221 to 225), then craft 69 Mithril Headed Trout (Cooking 225 to 250). The arrow takes the Fishing loop that gets you them soonest from where you are and walks it until your bags hold them; the window names the loop, its lap and the laps left. At the water it leads stand to stand: stay while you catch fish (casting holds the arrow there), walk on when a pool is fished out or the spot is busy. Or buy them at the Auction House.
+step Fish 86 Raw Mithril Head Trout
+  tip For 86 Mithril Headed Trout.
   collect 8365 x86 gather Fishing 205
   loop Stranglethorn Vale lvl 31 lap 1319 yield 9.4 only Alliance r 15 at 37.1,10.3 35.6,9.9 34.1,9.0 35.3,10.4
   loop Desolace lvl 33 lap 221 yield 3.9 only Alliance r 15 at 36.0,28.3 36.0,30.2
@@ -354,32 +536,58 @@ step Fish Raw Mithril Head Trout (Fishing 221-225)
   loop Arathi Highlands lvl 41 lap 484 yield 6.0 only Horde r 15 at 32.9,81.1 29.8,83.2
   auction 8365 x86
 
-step Dirge Quikcleave
+step Accept I Know A Guy...
   only Alliance
   zone Ironforge
-  tip Artisan Cooking comes from Dirge Quikcleave in Gadgetzan (Tanaris). The cooking trainer in Ironforge sends you; it needs skill 225 and level 35.
+  tip Needs Cooking skill 225 and level 35; it sends you to Dirge Quikcleave in Gadgetzan.
   skill Cooking 225
   level 35
   accept 6612                             -- Daryl Riknussun, Ironforge
 
-step Dirge Quikcleave
+step Accept To Gadgetzan You Go!
   only Horde
   zone Orgrimmar
-  tip Artisan Cooking comes from Dirge Quikcleave in Gadgetzan (Tanaris). The cooking trainer in Orgrimmar sends you; it needs skill 225 and level 35.
+  tip Needs Cooking skill 225 and level 35; it sends you to Dirge Quikcleave in Gadgetzan.
   skill Cooking 225
   level 35
   accept 6611                             -- Zamja, Orgrimmar
 
-step Clamlette Surprise
+step Accept Clamlette Surprise
   zone Tanaris
   turnin 6612 only Alliance
   turnin 6611 only Horde
   accept 6610
+
+step Hand in Clamlette Surprise
+  zone Tanaris
+  tip It teaches Artisan Cooking.
   turnin 6610                             -- Artisan Cooking
 
-step Mithril Headed Trout to 250
-  tip Mithril Headed Trout is yellow at 225 (yellow 215, green 235, grey 255): about 69 crafts to 250, up to 86 for 9 players in 10 (the fish above count that many). Each takes 1 Raw Mithril Head Trout. Cook at any fire: a town hearth or your own Basic Campfire. If you got here without learning Mithril Headed Trout, learn it now: an earlier step teaches it.
-  learn 20916 -- from the recipe in your bags
+step Use Recipe: Mithril Head Trout
+  tip It teaches Mithril Headed Trout.
+  use 17062
+
+step Go to a cooking fire
+  tip A Basic Campfire Kit placed from your bags counts too.
+  goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
+  goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
+  goto 59.4,52.5 "Cooking Fire" map 1420 nearest only Horde either
+  goto 47.3,52.6 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 68.4,54.4 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 43.5,65.5 "Cooking Fire" map 1429 nearest only Alliance either
+  goto 16,45.6 "Cooking Fire" map 1433 live nearest only Alliance either
+  goto 31,28.3 "Cooking Fire" map 1434 nearest only Horde either
+  goto 57.1,61.2 "Cooking Fire" map 1438 nearest only Alliance either
+  goto 78.5,52.5 "Cooking Fire" map 1453 live nearest only Alliance either
+  goto 49.1,52.8 "Cooking Fire" map 1454 nearest only Horde either
+  goto 48,29.3 "Cooking Fire" map 1455 nearest only Alliance either
+  goto 43.1,44 "Cooking Fire" map 1456 nearest only Horde either
+  goto 48.5,20.9 "Cooking Fire" map 1457 nearest only Alliance either
+  goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
+  use 279981 either
+
+step Cook 69 Mithril Headed Trout until Cooking 250
+  tip About 69 crafts.
   craft 20916 until 250
 
 step Nat Pagle, Angler Extreme
@@ -444,8 +652,8 @@ step Nat Pagle
   zone Dustwallow Marsh
   turnin 6607                             -- Artisan Fishing
 
-step Fishing 225-255: Raw Mithril Head Trout water
-  tip Fishing 225 to 255 before Filet of Redgill: its Raw Redgill come from Fishing 255. The loop also gives about 5 Stranglekelp, 60 Raw Bristle Whisker Catfish, 110 Raw Mithril Head Trout and 5 Iron Bound Trunk: keep them, the next stretches use them. The arrow takes the loop that gets you there soonest from where you are and walks it; each loop keeps to creatures no more than a level above you and away from the other faction's towns, and the window names it and its lap.
+step Fish until Fishing 255
+  tip Fishing 255 first: the next loops need it.
   loop Stranglethorn Vale lvl 36 lap 1601 gain 4.0 only Alliance r 15 at 40.0,15.2 37.1,10.3 35.6,9.9 34.1,9.0 30.6,6.7 35.3,10.4
   loop Desolace lvl 36 lap 434 gain 2.6 only Alliance r 15 at 37.5,25.1 36.2,26.9 36.0,28.3 36.0,30.2
   loop Alterac Mountains lvl 36 lap 646 gain 1.3 only Alliance r 15 at 36.0,24.1 23.7,45.3
@@ -456,42 +664,88 @@ step Fishing 225-255: Raw Mithril Head Trout water
   loop Arathi Highlands lvl 41 lap 484 gain 1.3 only Horde r 15 at 32.9,81.1 29.8,83.2
   skill Fishing 255
 
-step Fish Raw Redgill (Fishing 255-264)
-  tip 47 Raw Redgill for Cooking 250-285: 47 Filets of Redgill. Fish 47 Raw Redgill (Fishing 255 to 264), then craft 43 Filets of Redgill (Cooking 250 to 285). The arrow takes the Fishing loop that gets you them soonest from where you are and walks it until your bags hold them; the window names the loop, its lap and the laps left. At the water it leads stand to stand: stay while you catch fish (casting holds the arrow there), walk on when a pool is fished out or the spot is busy. Or buy them at the Auction House.
+step Fish 47 Raw Redgill
+  tip For 47 Filets of Redgill.
   collect 13758 x47 gather Fishing 255
   loop Feralas lvl 36 lap 344 yield 13.9 only Alliance r 15 at 63.4,53.6 62.8,52.5 62.3,52.4 62.7,51.2 63.1,51.5
   loop Feralas lvl 36 lap 344 yield 13.9 only Horde r 15 at 63.1,51.5 62.7,51.2 62.3,52.4 62.8,52.5 63.4,53.6
   auction 13758 x47
 
-step Cooking recipes at 250
-  tip Recipe: Filet of Redgill teaches Filet of Redgill (Cooking 225, 1g 60s). Sold by Alliance: Kelsey Yance (Stranglethorn Vale); Horde: Kelsey Yance (Stranglethorn Vale). The arrow picks the nearest seller of your faction.
+step Buy Recipe: Filet of Redgill
+  tip It teaches Filet of Redgill.
   buy 13941 x1 nearest
 
-step Filet of Redgill to 285
-  tip Filet of Redgill is orange at 250 (yellow 265, green 285, grey 305): about 43 crafts to 285, up to 47 for 9 players in 10 (the fish above count that many). Each takes 1 Raw Redgill. Cook at any fire: a town hearth or your own Basic Campfire.
-  learn 18241 -- from the recipe in your bags
+step Use Recipe: Filet of Redgill
+  tip It teaches Filet of Redgill.
+  use 13941
+
+step Go to a cooking fire
+  tip A Basic Campfire Kit placed from your bags counts too.
+  goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
+  goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
+  goto 59.4,52.5 "Cooking Fire" map 1420 nearest only Horde either
+  goto 47.3,52.6 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 68.4,54.4 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 43.5,65.5 "Cooking Fire" map 1429 nearest only Alliance either
+  goto 16,45.6 "Cooking Fire" map 1433 live nearest only Alliance either
+  goto 31,28.3 "Cooking Fire" map 1434 nearest only Horde either
+  goto 57.1,61.2 "Cooking Fire" map 1438 nearest only Alliance either
+  goto 78.5,52.5 "Cooking Fire" map 1453 live nearest only Alliance either
+  goto 49.1,52.8 "Cooking Fire" map 1454 nearest only Horde either
+  goto 48,29.3 "Cooking Fire" map 1455 nearest only Alliance either
+  goto 43.1,44 "Cooking Fire" map 1456 nearest only Horde either
+  goto 48.5,20.9 "Cooking Fire" map 1457 nearest only Alliance either
+  goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
+  use 279981 either
+
+step Cook 43 Filets of Redgill until Cooking 285
+  tip About 43 crafts.
   craft 18241 until 285
 
-step Fish Raw Nightfin Snapper (Fishing 264-272)
-  tip 18 Raw Nightfin Snapper for Cooking 285-300: 18 Nightfin Soups; from your fishing on the way: 10 of 18 Raw Nightfin Snapper. Fish 9 Raw Nightfin Snapper (Fishing 264 to 272), then craft 17 Nightfin Soups (Cooking 285 to 300). The arrow takes the Fishing loop that gets you them soonest from where you are and walks it until your bags hold them; the window names the loop, its lap and the laps left. At the water it leads stand to stand: stay while you catch fish (casting holds the arrow there), walk on when a pool is fished out or the spot is busy. Or buy them at the Auction House.
+step Fish 18 Raw Nightfin Snapper
+  tip For 18 Nightfin Soups. Fishing 264 to 272 on the way.
   collect 13759 x18 gather Fishing 255
   loop Feralas lvl 36 lap 344 yield 2.8 only Alliance r 15 at 63.4,53.6 62.8,52.5 62.3,52.4 62.7,51.2 63.1,51.5
   loop Feralas lvl 36 lap 344 yield 2.8 only Horde r 15 at 63.1,51.5 62.7,51.2 62.3,52.4 62.8,52.5 63.4,53.6
   auction 13759 x18
 
-step Fishing 272-300: Raw Redgill and Raw Nightfin Snapper water
-  tip Fishing 272 to 300 before the last stretch: the guide ends with Cooking, so finish Fishing here. The loop also gives about 25 Oily Blackmouth, 30 Raw Mithril Head Trout, 140 Raw Redgill and 30 Raw Nightfin Snapper: keep them, the next stretches use them. The arrow takes the loop that gets you there soonest from where you are and walks it; each loop keeps to creatures no more than a level above you and away from the other faction's towns, and the window names it and its lap.
+step Fish until Fishing 300
+  tip Fishing 300 first: the guide ends with Cooking.
   loop Feralas lvl 36 lap 344 gain 2.8 only Alliance r 15 at 63.4,53.6 62.8,52.5 62.3,52.4 62.7,51.2 63.1,51.5
   loop Feralas lvl 36 lap 344 gain 2.8 only Horde r 15 at 63.1,51.5 62.7,51.2 62.3,52.4 62.8,52.5 63.4,53.6
   skill Fishing 300
 
-step Cooking recipes at 285
-  tip Recipe: Nightfin Soup teaches Nightfin Soup (Cooking 250, 2g); 17 Refreshing Spring Water for the crafts. Sold by Alliance: Gikkix (Tanaris); Horde: Gikkix (Tanaris). The arrow picks the nearest seller of your faction.
+step Buy Recipe: Nightfin Soup
+  tip It teaches Nightfin Soup.
   buy 13945 x1 nearest
+
+step Use Recipe: Nightfin Soup
+  tip It teaches Nightfin Soup.
+  use 13945
+
+step Buy 17 Refreshing Spring Water
+  tip For 17 Nightfin Soups.
   buy 159 x17 nearest
 
-step Nightfin Soup to 300
-  tip Nightfin Soup is orange at 285 (yellow 290, green 310, grey 330): about 17 crafts to 300, up to 18 for 9 players in 10 (the fish above count that many). Each takes 1 Raw Nightfin Snapper and 1 Refreshing Spring Water. Cook at any fire: a town hearth or your own Basic Campfire.
-  learn 18243 -- from the recipe in your bags
+step Go to a cooking fire
+  tip A Basic Campfire Kit placed from your bags counts too.
+  goto 51.1,42.3 "Cooking Fire" map 1411 nearest only Horde either
+  goto 44.9,61.9 "Cooking Fire" map 1412 live nearest only Horde either
+  goto 59.4,52.5 "Cooking Fire" map 1420 nearest only Horde either
+  goto 47.3,52.6 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 68.4,54.4 "Cooking Fire" map 1426 nearest only Alliance either
+  goto 43.5,65.5 "Cooking Fire" map 1429 nearest only Alliance either
+  goto 16,45.6 "Cooking Fire" map 1433 live nearest only Alliance either
+  goto 31,28.3 "Cooking Fire" map 1434 nearest only Horde either
+  goto 57.1,61.2 "Cooking Fire" map 1438 nearest only Alliance either
+  goto 78.5,52.5 "Cooking Fire" map 1453 live nearest only Alliance either
+  goto 49.1,52.8 "Cooking Fire" map 1454 nearest only Horde either
+  goto 48,29.3 "Cooking Fire" map 1455 nearest only Alliance either
+  goto 43.1,44 "Cooking Fire" map 1456 nearest only Horde either
+  goto 48.5,20.9 "Cooking Fire" map 1457 nearest only Alliance either
+  goto 62.4,45 "Cooking Fire" map 1458 nearest only Horde either
+  use 279981 either
+
+step Cook 17 Nightfin Soups until Cooking 300
+  tip About 17 crafts.
   craft 18243 until 300
-  skill Cooking 300

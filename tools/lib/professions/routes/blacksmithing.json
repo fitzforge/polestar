@@ -43,7 +43,7 @@
 			},
 			"route": [
 				{ "from": 75, "to": 84, "recipe": 3326, "count": 60, "mats": { "2836": 120 }, "keep": "them for the bracers and gauntlets" },
-				{ "from": 84, "to": 95, "recipe": 2668, "count": 11, "mats": { "2841": 66 }, "note": "Short of 84 after the stones? These leggings carry on from where you are." },
+				{ "from": 84, "to": 95, "recipe": 2668, "count": 11, "mats": { "2841": 66 }, "note": "These carry on from wherever the stones left you." },
 				{ "from": 95, "to": 100, "recipe": 2672, "count": 5, "mats": { "2841": 25, "3478": 10 } },
 				{ "from": 100, "to": 115, "recipe": 3337, "count": 30, "mats": { "2838": 90 }, "keep": "them for the bracers at 185" },
 				{ "from": 115, "to": 125, "recipe": 2672, "count": 10, "mats": { "2841": 50, "3478": 20 } },
@@ -65,7 +65,7 @@
 				{ "from": 175, "to": 180, "recipe": 9920, "count": 8, "mats": { "7912": 32 }, "keep": "them for 210" },
 				{ "from": 180, "to": 185, "recipe": 9918, "count": 28, "mats": { "7912": 28 }, "note": "Green from 180: short of 185? A few more do it." },
 				{ "from": 185, "to": 195, "recipe": 7223, "count": 15, "mats": { "3859": 75, "3486": 30 }, "note": "The Alliance Armorsmithing quest asks for 6 of these." },
-				{ "from": 195, "to": 210, "recipe": 9931, "count": 17, "mats": { "3860": 204 }, "note": "Armorsmith or Weaponsmith opens at 200 and level 40; optional." }
+				{ "from": 195, "to": 210, "recipe": 9931, "count": 17, "mats": { "3860": 204 }, "note": "Armorsmith or Weaponsmith opens at 200 and level 40." }
 			]
 		},
 		{
@@ -121,7 +121,7 @@
 						{
 							"name": "Radiant Boots",
 							"plans": [12697],
-							"why": "Boots plans but no leggings plans: the boots to 290, then the Imperial Plate Leggings quest.",
+							"why": "Boots plans only: boots to 290, then Imperial Leggings.",
 							"route": [
 								{ "from": 270, "to": 290, "recipe": 16656, "count": 22, "mats": { "12359": 308, "7077": 88 } },
 								{ "from": 290, "to": 300, "recipe": 16730, "count": 10, "mats": { "12359": 440, "7910": 20 }, "quests": [7658] }

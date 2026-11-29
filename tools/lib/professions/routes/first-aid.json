@@ -56,13 +56,13 @@
 			"from": 225,
 			"to": 300,
 			"level": 35,
-			"by": { "quest": { "Alliance": 6624, "Horde": 6622 }, "tip": "His Triage Bandages, not your own: 15 saved completes it and 6 deaths fail it, and the worst wounds die first." },
+			"by": { "quest": { "Alliance": 6624, "Horde": 6622 }, "tip": "His bandages, not yours: 15 saved wins, 6 deaths fail." },
 			"teachers": {
 				"Alliance": [12939],
 				"Horde": [12920]
 			},
 			"route": [
-				{ "from": 225, "to": 240, "recipe": 10840, "count": 26, "mats": { "4338": 26 }, "note": "The doctor teaches the next bandages at 240, 260 and 290: crafting beside him saves trips." },
+				{ "from": 225, "to": 240, "recipe": 10840, "count": 26, "mats": { "4338": 26 }, "note": "The doctor teaches the next ones at 240, 260 and 290." },
 				{ "from": 240, "to": 260, "recipe": 10841, "count": 30, "mats": { "4338": 60 } },
 				{ "from": 260, "to": 290, "recipe": 18629, "count": 47, "mats": { "14047": 47 } },
 				{ "from": 290, "to": 300, "recipe": 18630, "count": 12, "mats": { "14047": 24 } }

@@ -75,17 +75,22 @@ pin lead to, or any station with the nearest pinned), how many, and what finishe
   there; the engine finishes it on arrival at any of them. A cooking fire's step is also finished by placing a
   Basic Campfire Kit (`use 279981 either` beside the fires, each `either`).
 - **Disenchant green items until N**, one way of three (each `either`): **Disenchant greens you have** (`skill …
-  "Disenchant greens you have"`, a note: from quests and mobs), **Buy cheap greens at the Auction House (level
-  5-15)** (a `task`), or the band's `skip` ("Skip: the bracer enchants next get you to 20", a `task`).
-- **Craft N <recipe> until <skill>**; **Craft N <part>** for parts, and for a tool the profession makes.
+  "Disenchant greens you have"`, its note "from quests and mobs"), **Buy cheap greens** (a `task`, its note "Auction
+  House · item level 5-15"), or the band's `skip` ("Skip to the bracer enchants", a `task`, its note "They get you
+  to 20").
+- **Craft N <recipe> until <skill>** (Cooking: **Cook …**); **Craft N <part>** for parts, and for a tool the
+  profession makes.
 - **Buy <plans> at the Auction House** (`auction … either` beside a "none listed" task; plans two ways share
   are bought once), **Hand in <quest>**. A fork way holds while all its plans are known (or, learned later,
   in the bags) and no earlier way does; a way whose plans are a subset of an earlier way's (Radiant Boots
   without the Radiant Leggings) comes after it.
 
-Tips are at most one short line (120 characters) of why or a heads-up ("Keep all 60: the bracers at 95 and
-115 use them"), never an instruction: an action is a step or a goal, and no sentence of a tip opens with one
-("Loot each beast, then skin it": `tools/lib/professions/tips.js`). Costs and totals go in the header.
+Tips are at most one short line of why or a heads-up (55 characters, one line of the window at its default
+width: `TIP_MAX` in `tools/lib/professions/tips.js`; "Any bracer you wear or carry takes them all"), never an
+instruction: an action is a step or a goal, and no sentence of a tip opens with one ("Loot each beast, then skin
+it"). A tip never counts crafts: the window's craft row counts them live from the skill now. A choice row's
+label is the action, with no parenthesis or colon, and its line under it the one fact ("Buy cheap greens" /
+"Auction House · item level 5-15"). Costs and totals go in the header.
 
 ## Profession guide rules
 
@@ -157,9 +162,10 @@ professions' ranks trained on one visit when both are due.
   their steps are; each rank bracket runs Tailoring's steps, then Enchanting's. Learn Enchanting comes with
   Learn Tailoring, an Enchanting rank with the Tailoring rank of the same bracket (one trip; Annora's keeps its
   own), Enchanting's disenchanting step stays after its rod, and Tailoring's last fork comes after
-  Enchanting 225-300 (a way may stop short of 300). Each Enchanting get of a dust or essence says how much the
-  bracket's own Tailoring greens give when disenchanted (`data/disenchant.json`: the client's disenchant bands
-  with the server's loot; `tailoring-item-levels.json`: the client's item levels); the rest is looted or bought.
+  Enchanting 225-300 (a way may stop short of 300). Each Enchanting get of a dust or essence says, when it fits
+  the tip, how much the bracket's own Tailoring greens give when disenchanted ("Your greens give about 26":
+  `data/disenchant.json`: the client's disenchant bands with the server's loot; `tailoring-item-levels.json`: the
+  client's item levels); the rest is looted or bought.
 - **Fishing + Cooking** (`pair-fishing.js`) is blended the same way. Its track is the Fishing bands
   (`gathering/fish-rounds.js`): per band and faction, every water of the side that gives the band's fish
   as a farming loop of its stands (where players stood when they caught fish, `fishing-waters.json`), a

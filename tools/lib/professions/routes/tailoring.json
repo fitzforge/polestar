@@ -33,7 +33,7 @@
 			},
 			"route": [
 				{ "from": 55, "to": 80, "recipe": 2964, "count": 37, "mats": { "2592": 111 }, "keep": "them for the capes and shoulders", "note": "No points past 75 until Journeyman." },
-				{ "from": 80, "to": 95, "recipe": 2402, "count": 22, "mats": { "2997": 22, "2321": 22 }, "note": "Past 80 already from the bolts? These carry on from where you are." },
+				{ "from": 80, "to": 95, "recipe": 2402, "count": 22, "mats": { "2997": 22, "2321": 22 }, "note": "These carry on from wherever the bolts left you." },
 				{ "from": 95, "to": 100, "recipe": 3848, "count": 5, "mats": { "2997": 15, "2321": 10 } },
 				{ "from": 100, "to": 120, "recipe": 3839, "count": 55, "mats": { "4306": 220 }, "keep": "them for the hoods and packs" },
 				{ "from": 120, "to": 125, "recipe": 8760, "count": 5, "mats": { "4305": 10, "6260": 10, "2321": 5 } },
@@ -74,7 +74,7 @@
 				{ "from": 200, "to": 205, "recipe": 12074, "count": 5, "mats": { "4339": 15, "8343": 10 } },
 				{ "from": 205, "to": 215, "recipe": 18401, "count": 23, "mats": { "14047": 115 }, "keep": "them for the belts at 225" },
 				{ "make": 3865, "count": 68, "mats": { "4338": 340 }, "for": "the bags" },
-				{ "from": 215, "to": 225, "recipe": 12079, "count": 17, "mats": { "4339": 68, "2604": 34, "8343": 34 }, "note": "Yellow all the way: short of 225? The belts next carry on." },
+				{ "from": 215, "to": 225, "recipe": 12079, "count": 17, "mats": { "4339": 68, "2604": 34, "8343": 34 }, "note": "Yellow all the way; the belts next carry on." },
 				{ "make": 18401, "count": 49, "mats": { "14047": 245 }, "for": "the belts" },
 				{ "from": 225, "to": 240, "recipe": 18402, "count": 24, "mats": { "14048": 72, "14341": 24 }, "note": "No points past 225 until Artisan is trained." },
 				{ "make": 18401, "count": 44, "mats": { "14047": 220 }, "for": "the gloves" },
@@ -106,7 +106,7 @@
 							"name": "Runecloth Cuffs",
 							"route": [
 								{ "make": 18401, "count": 155, "mats": { "14047": 775 }, "for": "the last cuffs" },
-								{ "from": 280, "to": 290, "recipe": 1257487, "count": 31, "mats": { "14048": 155, "14227": 31, "14341": 31 }, "note": "Green now. Past 290 a point is rare: only the two Auction House patterns reach 300." }
+								{ "from": 280, "to": 290, "recipe": 1257487, "count": 31, "mats": { "14048": 155, "14227": 31, "14341": 31 }, "note": "Then only the two Auction House patterns reach 300." }
 							]
 						}
 					]

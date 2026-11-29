@@ -230,10 +230,10 @@ test('every gathering step leads with its count and what it is for', { skip }, (
 	}
 });
 
-test('Tailoring + Enchanting counts what disenchanting its own crafts gives, per bracket', { skip }, () => {
+test('Tailoring + Enchanting counts what disenchanting its own crafts gives', { skip }, () => {
 	const t = read('tailoring-enchanting');
-	const counted = new Set([...t.matchAll(/Your Tailoring greens of (\d+-\d+) give about \d+ when disenchanted\./g)].map((m) => m[1]));
-	assert.ok(counted.size >= 3, `${counted.size} brackets count Tailoring's greens`);
+	const counted = [...t.matchAll(/^ {2}tip .*Your greens give about \d+\.$/gm)].length;
+	assert.ok(counted >= 3, `${counted} dust and essence gets count Tailoring's greens`);
 	// One trip: Learn Enchanting straight after Learn Tailoring; Journeyman Enchanting straight after Journeyman Tailoring.
 	const titles = steps(t).map((s) => s.title);
 	assert.equal(titles[titles.indexOf('Learn Tailoring') + 1], 'Learn Enchanting');

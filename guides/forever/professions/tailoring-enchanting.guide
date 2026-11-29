@@ -143,7 +143,6 @@ step Learn Linen Belt
   learn 8776 npc 1103,1300,1346,1703,2627,4159,4193,5153,5567,11050,11052,251972,251991,252380,2399,2855,3004,3363,3484,3523,3704,4576,11048,11049,11051
 
 step Craft 28 Linen Belts until 55
-  tip About 28 crafts.
   craft 8776 until 55
 
 section Enchanting 1-2
@@ -153,22 +152,23 @@ step Buy 1 Copper Rod
   buy 6217 x1 nearest
 
 step Buy 19 Motes of Magic
-  tip For 1 Runed Copper Rod and 18 Enchant Bracer - Inferior Stamina.
+  tip For the crafts to 70.
   buy 247786 x19 nearest
 
 step Craft 1 Runed Copper Rod
-  tip It takes Enchanting to about 2. A tool: it stays in your bags, and every enchant needs it.
+  tip A tool: it stays in your bags; every enchant needs it.
   craft 7421 x1
 
 section Enchanting 2-20
 
-step Disenchant your green items until 20
-  tip Disenchant is in the Enchanting window, not the spellbook. Nearly every item gives a point below 20.
-  skill Enchanting 20 either
-  task "No green items left to break" either
+step Disenchant green items until 20
+  tip Nearly every item gives a point below 20.
+  skill Enchanting 20 "Disenchant greens you have" either -- from quests and mobs
+  task "Buy cheap greens" either -- Auction House · item level 5-15
+  task "Skip to the bracer enchants" either -- They get you to 20
 
 step Craft 18 Enchant Bracer - Inferior Stamina until 20
-  tip Only if disenchanting didn't get you to 20. Any bracer you wear or carry takes them all, one over the last.
+  tip Only if disenchanting didn't get you to 20.
   craft 7418 until 20
 
 section Enchanting 20-70
@@ -182,13 +182,13 @@ step Learn Enchant Chest - Inferior Stamina
   learn 7420 npc 11068,11065,11070,3606,1317,5157,4213,257004,257020,11066,11067,11071,266881,5695,3345,4616,3011
 
 step Craft 50 Enchant Chest - Inferior Stamina until 70
-  tip About 50 crafts. Any chest piece you wear or carry takes them all.
+  tip Any chest piece you wear or carry takes them all.
   craft 7420 until 70
 
 section Tailoring 55-80
 
 step Buy 82 Fine Thread
-  tip For 22 Woolen Capes, 5 Double-stitched Woolen Shoulders, 5 Azure Silk Hoods and 15 Small Silk Packs.
+  tip For the crafts to 140.
   buy 2321 x82 nearest
 
 step Buy 10 Blue Dye
@@ -212,29 +212,28 @@ step Learn Bolt of Woolen Cloth
   learn 2964 npc 5567,5153,4159,3363,11049,3004
 
 step Learn Woolen Cape
-  tip For 80-95: taught here now, so no second trip.
+  tip For 80-95: taught now, saving a trip.
   learn 2402 npc 5567,5153,4159,3363,11049,3004
 
 step Craft 37 Bolts of Woolen Cloth · keep them for the capes and shoulders
-  tip They take Tailoring to about 80. No points past 75 until Journeyman.
+  tip No points past 75 until Journeyman.
   craft 2964 x37
 
 section Tailoring 80-100
 
 step Learn Woolen Cape
   when !knows 2402
-  tip Taught at 55, before the part of the guide you started from.
+  tip Taught at 55, earlier in the guide.
   learn 2402 npc 5567,5153,4159,3363,11049,3004
 
 step Craft 22 Woolen Capes until 95
-  tip About 22 crafts. Past 80 already from the bolts? These carry on from where you are.
+  tip These carry on from wherever the bolts left you.
   craft 2402 until 95
 
 step Learn Double-stitched Woolen Shoulders
   learn 3848 npc 5567,5153,4159,3363,11049,3004
 
 step Craft 5 Double-stitched Woolen Shoulders until 100
-  tip About 5 crafts.
   craft 3848 until 100
 
 section Tailoring 100-120
@@ -257,7 +256,6 @@ step Learn Azure Silk Hood
   learn 8760 npc 5567,5153,4159,3363,11049,3004
 
 step Craft 5 Azure Silk Hoods until 125
-  tip About 5 crafts.
   craft 8760 until 125
 
 section Tailoring 125-140
@@ -281,7 +279,6 @@ step Learn Small Silk Pack
   learn 3813 npc 5567,5153,4159,3363,11049,3004
 
 step Craft 15 Small Silk Packs until 140
-  tip About 15 crafts.
   craft 3813 until 140
 
 section Tailoring 140-150
@@ -291,11 +288,11 @@ step Buy 40 Fine Thread
   buy 2321 x40 nearest
 
 step Buy 74 Red Dye
-  tip For 20 Crimson Silk Vests and 17 Crimson Silk Pantaloons.
+  tip For the crafts to 200.
   buy 2604 x74 nearest
 
 step Buy 100 Silken Thread
-  tip For 17 Crimson Silk Pantaloons and 22 Black Mageweave Leggings.
+  tip For the crafts to 200.
   buy 4291 x100 nearest
 
 step Get 115 Mageweave Cloth
@@ -318,33 +315,31 @@ step Craft 23 Bolts of Mageweave · keep them for the leggings at 185
 section Enchanting 70-109
 
 step Get 69 Strange Dust
-  tip For 21 Enchant Chest - Inferior Stamina, 15 Enchant Bracer - Minor Stamina and 9 Enchant Cloak - Minor Protection.
+  tip For the crafts to 109. Your greens give about 60.
   collect 10940 x69 anywhere gather Enchanting 1 levels 1-20
   auction 10940 x69
 
 step Learn Enchant Bracer - Minor Stamina
-  tip For 85-100: taught here now, so no second trip.
+  tip For 85-100: taught now, saving a trip.
   learn 7457 npc 1317,5157,4213,3345,4616,3011
 
 step Learn Enchant Cloak - Minor Protection
-  tip For 100-109: taught here now, so no second trip.
+  tip For 100-109: taught now, saving a trip.
   learn 7771 npc 1317,5157,4213,3345,4616,3011
 
 step Learn Enchant Chest - Inferior Stamina
   when !knows 7420
-  tip Taught at 20, before the part of the guide you started from.
+  tip Taught at 20, earlier in the guide.
   learn 7420 npc 1317,5157,4213,3345,4616,3011
 
 step Craft 21 Enchant Chest - Inferior Stamina until 85
-  tip About 21 crafts.
   craft 7420 until 85
 
 step Craft 15 Enchant Bracer - Minor Stamina until 100
-  tip About 15 crafts.
   craft 7457 until 100
 
 step Craft 9 Enchant Cloak - Minor Protection until 109
-  tip About 9 crafts. Any cloak you wear or carry takes them all.
+  tip Any cloak you wear or carry takes them all.
   craft 7771 until 109
 
 section Enchanting 109-110
@@ -363,7 +358,7 @@ step Get 4 Lesser Magic Essences
   auction 10938 x4
 
 step Get 3 Strange Dust
-  tip For 1 Runed Silver Rod. Your Tailoring greens of 75-150 give about 3 when disenchanted.
+  tip For 1 Runed Silver Rod. Your greens give about 3.
   collect 10940 x3 anywhere gather Enchanting 1 levels 1-20
   auction 10940 x3
 
@@ -371,30 +366,30 @@ step Learn Runed Silver Rod
   learn 7795 npc 1317,5157,4213,3345,4616,3011
 
 step Craft 1 Runed Silver Rod
-  tip It takes Enchanting to about 110. A tool: the enchants from 130 need this rod in your bags.
+  tip A tool: the enchants from 130 need it in your bags.
   craft 7795 x1
 
 section Enchanting 110-150
 
 step Get 138 Strange Dust
-  tip For 29 Enchant Cloak - Minor Protection and 20 Enchant Boots - Minor Stamina.
+  tip For the crafts to 150. Your greens give about 60.
   collect 10940 x138 anywhere gather Enchanting 1 levels 1-20
   auction 10940 x138
 
 step Learn Enchant Cloak - Minor Protection
   when !knows 7771
-  tip Taught at 70, before the part of the guide you started from.
+  tip Taught at 70, earlier in the guide.
   learn 7771 npc 1317,5157,4213,3345,4616,3011
 
 step Craft 29 Enchant Cloak - Minor Protection until 130
-  tip About 29 crafts. Short of 130 after these? The boots next carry on from where you are.
+  tip Short of 130? The boots next carry on from there.
   craft 7771 until 130
 
 step Learn Enchant Boots - Minor Stamina
   learn 7863 npc 1317,5157,4213,3345,4616,3011
 
 step Craft 20 Enchant Boots - Minor Stamina until 150
-  tip About 20 crafts. Any boots you wear or carry take them all.
+  tip Any boots you wear or carry take them all.
   craft 7863 until 150
 
 section Tailoring 150-170
@@ -406,7 +401,7 @@ step Get 320 Silk Cloth
 
 step Learn Bolt of Silk Cloth
   when !knows 3839
-  tip Taught at 100, before the part of the guide you started from.
+  tip Taught at 100, earlier in the guide.
   learn 3839 npc 1346,4576
 
 step Craft 80 Bolts of Silk Cloth
@@ -417,7 +412,6 @@ step Learn Crimson Silk Vest
   learn 8791 npc 1346,4576
 
 step Craft 20 Crimson Silk Vests until 170
-  tip About 20 crafts.
   craft 8791 until 170
 
 section Tailoring 170-185
@@ -429,7 +423,7 @@ step Get 272 Silk Cloth
 
 step Learn Bolt of Silk Cloth
   when !knows 3839
-  tip Taught at 100, before the part of the guide you started from.
+  tip Taught at 100, earlier in the guide.
   learn 3839 npc 1346,4576
 
 step Craft 68 Bolts of Silk Cloth
@@ -440,11 +434,10 @@ step Learn Crimson Silk Pantaloons
   learn 8799 npc 1346,4576
 
 step Learn Black Mageweave Leggings
-  tip For 185-200: taught here now, so no second trip.
+  tip For 185-200: taught now, saving a trip.
   learn 12049 npc 1346,4576
 
 step Craft 17 Crimson Silk Pantaloons until 185
-  tip About 17 crafts.
   craft 8799 until 185
 
 section Tailoring 185-200
@@ -456,7 +449,7 @@ step Get 105 Mageweave Cloth
 
 step Learn Bolt of Mageweave
   when !knows 3865
-  tip Taught at 140, before the part of the guide you started from.
+  tip Taught at 140, earlier in the guide.
   learn 3865 npc 1346,4576
 
 step Craft 21 Bolts of Mageweave
@@ -465,17 +458,17 @@ step Craft 21 Bolts of Mageweave
 
 step Learn Black Mageweave Leggings
   when !knows 12049
-  tip Taught at 170, before the part of the guide you started from.
+  tip Taught at 170, earlier in the guide.
   learn 12049 npc 1346,4576
 
 step Craft 22 Black Mageweave Leggings until 200
-  tip About 22 crafts. Yellow all the way: short of 200? A few more do it.
+  tip Yellow all the way: short of 200? A few more do it.
   craft 12049 until 200
 
 section Tailoring 200-205
 
 step Buy 44 Heavy Silken Thread
-  tip For 5 Black Mageweave Shoulders and 17 Red Mageweave Bags.
+  tip For the crafts to 280.
   buy 8343 x44 nearest
 
 step Buy 34 Red Dye
@@ -483,7 +476,7 @@ step Buy 34 Red Dye
   buy 2604 x34 nearest
 
 step Buy 74 Rune Thread
-  tip For 24 Runecloth Belts, 11 Runecloth Gloves and 39 Runecloth Cuffs.
+  tip For the crafts to 280.
   buy 14341 x74 nearest
 
 step Get 75 Mageweave Cloth
@@ -502,16 +495,16 @@ step Train Expert Enchanting
   train Enchanting Expert npc 11074 only Horde
 
 step Learn Black Mageweave Shoulders
-  tip For 200-205: taught here now, so no second trip.
+  tip For 200-205: taught now, saving a trip.
   learn 12074 npc 11052,2399
 
 step Learn Red Mageweave Bag
-  tip For 215-225: taught here now, so no second trip.
+  tip For 215-225: taught now, saving a trip.
   learn 12079 npc 11052,2399
 
 step Learn Bolt of Mageweave
   when !knows 3865
-  tip Taught at 140, before the part of the guide you started from.
+  tip Taught at 140, earlier in the guide.
   learn 3865 npc 11052,2399
 
 step Craft 15 Bolts of Mageweave
@@ -519,7 +512,6 @@ step Craft 15 Bolts of Mageweave
   craft 3865 x15
 
 step Craft 5 Black Mageweave Shoulders until 205
-  tip About 5 crafts.
   craft 12074 until 205
 
 section Tailoring 205-215
@@ -545,7 +537,7 @@ step Get 340 Mageweave Cloth
 
 step Learn Bolt of Mageweave
   when !knows 3865
-  tip Taught at 140, before the part of the guide you started from.
+  tip Taught at 140, earlier in the guide.
   learn 3865 npc 11052,2399
 
 step Craft 68 Bolts of Mageweave
@@ -554,11 +546,11 @@ step Craft 68 Bolts of Mageweave
 
 step Learn Red Mageweave Bag
   when !knows 12079
-  tip Taught at 200, before the part of the guide you started from.
+  tip Taught at 200, earlier in the guide.
   learn 12079 npc 11052,2399
 
 step Craft 17 Red Mageweave Bags until 225
-  tip About 17 crafts. Yellow all the way: short of 225? The belts next carry on.
+  tip Yellow all the way; the belts next carry on.
   craft 12079 until 225
 
 section Enchanting 150-151
@@ -597,13 +589,13 @@ step Learn Runed Golden Rod
   learn 13628 npc 11072,11074
 
 step Craft 1 Runed Golden Rod
-  tip It takes Enchanting to about 151. A tool: the enchants from 160 need this rod in your bags.
+  tip A tool: the enchants from 160 need it in your bags.
   craft 13628 x1
 
 section Enchanting 151-200
 
 step Get 60 Soul Dust
-  tip For 16 Minor Mana Oils and 44 Enchant Boots - Lesser Agility.
+  tip For the crafts to 200.
   collect 11083 x60 anywhere gather Enchanting 1 levels 21-30
   auction 11083 x60
 
@@ -617,19 +609,19 @@ step Buy Formula: Minor Mana Oil · Kithas, Nata Dawnstrider, Thaddeus Webb, Lil
   only Horde
   buy 20752 x1 nearest
 
-step Learn Minor Mana Oil
-  tip From the formula in your bags.
-  learn 25125
+step Use Formula: Minor Mana Oil
+  when !knows 25125
+  tip It teaches Minor Mana Oil.
+  use 20752
 
 step Craft 16 Minor Mana Oils until 165
-  tip About 16 crafts.
   craft 25125 until 165
 
 step Learn Enchant Boots - Lesser Agility
   learn 13637 npc 11072,11074
 
 step Craft 44 Enchant Boots - Lesser Agility until 200
-  tip About 44 crafts. Yellow from 180: short of 200? A few more do it.
+  tip Yellow from 180: short of 200? A few more do it.
   craft 13637 until 200
 
 section Enchanting 200-201
@@ -639,12 +631,12 @@ step Get 1 Black Pearl
   auction 7971 x1
 
 step Get 1 Greater Mystic Essence
-  tip For 1 Runed Truesilver Rod. Your Tailoring greens of 150-225 give about 1 when disenchanted.
+  tip For 1 Runed Truesilver Rod. Your greens give about 1.
   collect 11135 x1 anywhere gather Enchanting 1 levels 31-35
   auction 11135 x1
 
 step Get 1 Vision Dust
-  tip For 1 Runed Truesilver Rod. Your Tailoring greens of 150-225 give about 1 when disenchanted.
+  tip For 1 Runed Truesilver Rod. Your greens give about 1.
   collect 11137 x1 anywhere gather Enchanting 1 levels 31-40
   auction 11137 x1
 
@@ -656,13 +648,13 @@ step Learn Runed Truesilver Rod
   learn 13702 npc 11072,11074
 
 step Craft 1 Runed Truesilver Rod
-  tip It takes Enchanting to about 201. A tool: the enchants from 205 need this rod in your bags.
+  tip A tool: the enchants from 205 need it in your bags.
   craft 13702 x1
 
 section Enchanting 201-225
 
 step Get 30 Vision Dust
-  tip For 25 Lesser Wizard Oils and 5 Enchant Cloak - Greater Defense.
+  tip For the crafts to 225. Your greens give about 30.
   collect 11137 x30 anywhere gather Enchanting 1 levels 31-40
   auction 11137 x30
 
@@ -676,19 +668,18 @@ step Buy Formula: Lesser Wizard Oil · Kithas, Nata Dawnstrider, Thaddeus Webb, 
   only Horde
   buy 20753 x1 nearest
 
-step Learn Lesser Wizard Oil
-  tip From the formula in your bags.
-  learn 25126
+step Use Formula: Lesser Wizard Oil
+  when !knows 25126
+  tip It teaches Lesser Wizard Oil.
+  use 20753
 
 step Craft 25 Lesser Wizard Oils until 220
-  tip About 25 crafts.
   craft 25126 until 220
 
 step Learn Enchant Cloak - Greater Defense
   learn 13746 npc 11072,11074
 
 step Craft 5 Enchant Cloak - Greater Defense until 225
-  tip About 5 crafts.
   craft 13746 until 225
 
 section Tailoring 225-240
@@ -700,7 +691,7 @@ step Get 245 Runecloths
 
 step Learn Bolt of Runecloth
   when !knows 18401
-  tip Taught at 205, before the part of the guide you started from.
+  tip Taught at 205, earlier in the guide.
   learn 18401 npc 11052,2399
 
 step Craft 49 Bolts of Runecloth
@@ -711,7 +702,7 @@ step Learn Runecloth Belt
   learn 18402 npc 11052,2399
 
 step Craft 24 Runecloth Belts until 240
-  tip About 24 crafts. No points past 225 until Artisan is trained.
+  tip No points past 225 until Artisan is trained.
   craft 18402 until 240
 
 section Tailoring 240-250
@@ -733,7 +724,7 @@ step Get 44 Rugged Leather
 
 step Learn Bolt of Runecloth
   when !knows 18401
-  tip Taught at 205, before the part of the guide you started from.
+  tip Taught at 205, earlier in the guide.
   learn 18401 npc 11052,2399
 
 step Craft 44 Bolts of Runecloth
@@ -745,12 +736,12 @@ step Buy Pattern: Runecloth Gloves · Qia
   tip In the Everlook bank building, Winterspring.
   buy 14481 x1 npc 11189
 
-step Learn Runecloth Gloves
-  tip From the pattern in your bags.
-  learn 18417
+step Use Pattern: Runecloth Gloves
+  when !knows 18417
+  tip It teaches Runecloth Gloves.
+  use 14481
 
 step Craft 11 Runecloth Gloves until 250
-  tip About 11 crafts.
   craft 18417 until 250
 
 section Tailoring 250-280
@@ -767,7 +758,7 @@ step Get 39 Ironweb Spider Silk
 
 step Learn Bolt of Runecloth
   when !knows 18401
-  tip Taught at 205, before the part of the guide you started from.
+  tip Taught at 205, earlier in the guide.
   learn 18401 npc 11052,2399
 
 step Craft 195 Bolts of Runecloth
@@ -779,12 +770,12 @@ step Buy Pattern: Runecloth Cuffs · Pexmit
   tip Pexmit roams Mount Hyjal. It binds when picked up.
   buy 254124 x1 npc 266901
 
-step Learn Runecloth Cuffs
-  tip From the pattern in your bags.
-  learn 1257487
+step Use Pattern: Runecloth Cuffs
+  when !knows 1257487
+  tip It teaches Runecloth Cuffs.
+  use 254124
 
 step Craft 39 Runecloth Cuffs until 280
-  tip About 39 crafts.
   craft 1257487 until 280
 
 section Tailoring 280-300
@@ -799,15 +790,17 @@ step Buy Pattern: Wizardweave Turban at the Auction House
   auction 14505 x1 either
   task "None listed, or too dear" either
 
-step Learn Runecloth Shoulders
+step Use Pattern: Runecloth Shoulders
   when has 14504
-  tip From the pattern in your bags.
-  learn 18449
+  when !knows 18449
+  tip It teaches Runecloth Shoulders.
+  use 14504
 
-step Learn Wizardweave Turban
+step Use Pattern: Wizardweave Turban
   when has 14505
-  tip From the pattern in your bags.
-  learn 18450
+  when !knows 18450
+  tip It teaches Wizardweave Turban.
+  use 14505
 
 section Enchanting 225-250
 
@@ -821,18 +814,17 @@ step Get 34 Vision Dust
   auction 11137 x34
 
 step Go to Uldaman
-  tip Needs level 35. Annora, the only Artisan trainer, is inside this dungeon.
+  tip Needs level 35. Only Annora trains Artisan, inside.
   goto 67.76,44.35 "Uldaman" map 1418
 
 step Train Artisan Enchanting · Annora
-  tip She appears only once every creature in her room is dead: a group is advised.
-  train 11073
+  train Enchanting Artisan npc 11073 -- She appears once her room is cleared: a group helps.
 
 step Learn Enchant Gloves - Agility
   learn 13815 npc 11073
 
 step Craft 34 Enchant Gloves - Agility until 250
-  tip About 34 crafts. Yellow from 230: short of 250? A few more do it.
+  tip Yellow from 230: short of 250? A few more do it.
   craft 13815 until 250
 
 section Enchanting 250-270
@@ -848,7 +840,7 @@ step Get 26 Purple Lotus
   auction 8831 x26
 
 step Get 26 Dream Dust
-  tip For 26 Lesser Mana Oils. Your Tailoring greens of 225-300 give about 26 when disenchanted.
+  tip For 26 Lesser Mana Oils. Your greens give about 26.
   collect 11176 x26 anywhere gather Enchanting 1 levels 41-50
   auction 11176 x26
 
@@ -856,18 +848,18 @@ step Buy Formula: Lesser Mana Oil · Kania
   when !knows 25127
   buy 20754 x1 npc 15419
 
-step Learn Lesser Mana Oil
-  tip From the formula in your bags.
-  learn 25127
+step Use Formula: Lesser Mana Oil
+  when !knows 25127
+  tip It teaches Lesser Mana Oil.
+  use 20754
 
 step Craft 26 Lesser Mana Oils until 270
-  tip About 26 crafts.
   craft 25127 until 270
 
 section Enchanting 270-275
 
 step Get 30 Dream Dust
-  tip For 5 Enchant Shield - Greater Stamina. Your Tailoring greens of 225-300 give about 30 when disenchanted.
+  tip For 5 Enchant Shield - Greater Stamina.
   collect 11176 x30 anywhere gather Enchanting 1 levels 41-50
   auction 11176 x30
 
@@ -881,12 +873,13 @@ step Buy Formula: Enchant Shield - Greater Stamina · Daniel Bartlett
   only Horde
   buy 16217 x1 npc 4561
 
-step Learn Enchant Shield - Greater Stamina
-  tip From the formula in your bags.
-  learn 20017
+step Use Formula: Enchant Shield - Greater Stamina
+  when !knows 20017
+  tip It teaches Enchant Shield - Greater Stamina.
+  use 16217
 
 step Craft 5 Enchant Shield - Greater Stamina until 275
-  tip About 5 crafts. Any shield you carry takes them all; they come back at 295.
+  tip Any shield takes them all; they come back at 295.
   craft 20017 until 275
 
 section Enchanting 275-295
@@ -899,7 +892,7 @@ step Get 52 Firebloom
   auction 4625 x52
 
 step Get 78 Illusion Dust
-  tip For 26 Wizard Oils. Your Tailoring greens of 225-300 give about 44 when disenchanted.
+  tip For 26 Wizard Oils. Your greens give about 44.
   collect 16204 x78 anywhere gather Enchanting 1 levels 51-60
   auction 16204 x78
 
@@ -907,28 +900,28 @@ step Buy Formula: Wizard Oil · Kania
   when !knows 25128
   buy 20755 x1 npc 15419
 
-step Learn Wizard Oil
-  tip From the formula in your bags.
-  learn 25128
+step Use Formula: Wizard Oil
+  when !knows 25128
+  tip It teaches Wizard Oil.
+  use 20755
 
 step Craft 26 Wizard Oils until 295
-  tip About 26 crafts.
   craft 25128 until 295
 
 section Enchanting 295-299
 
 step Get 48 Dream Dust
-  tip For 8 Enchant Shield - Greater Stamina. Your Tailoring greens of 225-300 give about 48 when disenchanted.
+  tip For 8 Enchant Shield - Greater Stamina.
   collect 11176 x48 anywhere gather Enchanting 1 levels 41-50
   auction 11176 x48
 
-step Learn Enchant Shield - Greater Stamina
+step Use Formula: Enchant Shield - Greater Stamina
   when !knows 20017
-  tip Taught at 270, before the part of the guide you started from.
-  learn 20017
+  tip Taught at 270, earlier in the guide.
+  use 16217
 
 step Craft 8 Enchant Shield - Greater Stamina until 299
-  tip About 8 crafts. No use for the rod yet? One more shield gives the last point.
+  tip No use for the rod yet? One more shield does it.
   craft 20017 until 299
 
 section Enchanting 299-300
@@ -938,22 +931,22 @@ step Get 1 Golden Pearl
   auction 13926 x1
 
 step Get 4 Small Brilliant Shards
-  tip For 1 Runed Arcanite Rod. Your Tailoring greens of 225-300 give about 2 when disenchanted.
+  tip For 1 Runed Arcanite Rod. Your greens give about 2.
   collect 14343 x4 anywhere gather Enchanting 1 levels 46-50
   auction 14343 x4
 
 step Get 2 Large Brilliant Shards
-  tip For 1 Runed Arcanite Rod. Your Tailoring greens of 225-300 give about 2 when disenchanted.
+  tip For 1 Runed Arcanite Rod. Your greens give about 2.
   collect 14344 x2 anywhere gather Enchanting 1 levels 51-60
   auction 14344 x2
 
 step Get 4 Greater Eternal Essences
-  tip For 1 Runed Arcanite Rod. Your Tailoring greens of 225-300 give about 4 when disenchanted.
+  tip For 1 Runed Arcanite Rod. Your greens give about 4.
   collect 16203 x4 anywhere gather Enchanting 1 levels 51-60
   auction 16203 x4
 
 step Get 10 Illusion Dust
-  tip For 1 Runed Arcanite Rod. Your Tailoring greens of 225-300 give about 10 when disenchanted.
+  tip For 1 Runed Arcanite Rod. Your greens give about 10.
   collect 16204 x10 anywhere gather Enchanting 1 levels 51-60
   auction 16204 x10
 
@@ -965,9 +958,10 @@ step Buy Formula: Runed Arcanite Rod · Lorelae Wintersong
   when !knows 20051
   buy 16243 x1 npc 12022
 
-step Learn Runed Arcanite Rod
-  tip From the formula in your bags.
-  learn 20051
+step Use Formula: Runed Arcanite Rod
+  when !knows 20051
+  tip It teaches Runed Arcanite Rod.
+  use 16243
 
 step Craft 1 Runed Arcanite Rod until 300
   tip A tool: many enchants at 300 need this rod.
@@ -1004,7 +998,7 @@ step Get 116 Ironweb Spider Silk
 step Learn Bolt of Runecloth
   when knows 18449
   when !knows 18401
-  tip Taught at 205, before the part of the guide you started from.
+  tip Taught at 205, earlier in the guide.
   learn 18401 npc 11052,2399
 
 step Craft 406 Bolts of Runecloth
@@ -1014,7 +1008,6 @@ step Craft 406 Bolts of Runecloth
 
 step Craft 58 Runecloth Shoulders until 300
   when knows 18449
-  tip About 58 crafts.
   craft 18449 until 300
 
 section Tailoring 280-300
@@ -1049,7 +1042,7 @@ step Learn Bolt of Runecloth
   when !knows 18449
   when knows 18450
   when !knows 18401
-  tip Taught at 205, before the part of the guide you started from.
+  tip Taught at 205, earlier in the guide.
   learn 18401 npc 11052,2399
 
 step Craft 348 Bolts of Runecloth
@@ -1058,17 +1051,9 @@ step Craft 348 Bolts of Runecloth
   tip Parts for the turbans; no skill points from these.
   craft 18401 x348
 
-step Learn Wizardweave Turban
-  when !knows 18449
-  when knows 18450
-  when !knows 18450
-  tip Taught at 280, before the part of the guide you started from.
-  learn 18450
-
 step Craft 58 Wizardweave Turbans until 300
   when !knows 18449
   when knows 18450
-  tip About 58 crafts.
   craft 18450 until 300
 
 section Tailoring 280-290
@@ -1097,7 +1082,7 @@ step Learn Bolt of Runecloth
   when !knows 18449
   when !knows 18450
   when !knows 18401
-  tip Taught at 205, before the part of the guide you started from.
+  tip Taught at 205, earlier in the guide.
   learn 18401 npc 11052,2399
 
 step Craft 155 Bolts of Runecloth
@@ -1106,15 +1091,15 @@ step Craft 155 Bolts of Runecloth
   tip Parts for the last cuffs; no skill points from these.
   craft 18401 x155
 
-step Learn Runecloth Cuffs
+step Use Pattern: Runecloth Cuffs
   when !knows 18449
   when !knows 18450
   when !knows 1257487
-  tip Taught at 250, before the part of the guide you started from.
-  learn 1257487
+  tip Taught at 250, earlier in the guide.
+  use 254124
 
 step Craft 31 Runecloth Cuffs until 290
   when !knows 18449
   when !knows 18450
-  tip About 31 crafts. Green now. Past 290 a point is rare: only the two Auction House patterns reach 300.
+  tip Then only the two Auction House patterns reach 300.
   craft 1257487 until 290

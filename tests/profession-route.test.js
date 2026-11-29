@@ -77,20 +77,36 @@ test('a quest rank whose feeder the corrections drop goes straight to the quest 
 	assert.match(routeGuide('First Aid', fixed).text, /^ {2}accept 6624\b/m, 'First Aid still takes Triage');
 });
 
-test('tips are one short line, never an instruction', () => {
+// A tip fits one line of the window (TIP_MAX), says why rather than what to do, and never counts crafts (the craft
+// row counts them live from the skill now, so a fixed "About 30 crafts." disagrees with it on screen).
+test('tips are one short line, never an instruction, never a count of crafts', () => {
 	for (const name of ROUTED.filter(exists)) {
 		for (const s of stepsOf(read(name))) {
 			if (!s.tip) continue;
 			assert.ok(s.tip.length <= TIP_MAX, `${name}:${s.line} ${s.title}: a tip of ${s.tip.length} characters (at most ${TIP_MAX}): ${s.tip}`);
 			assert.doesNotMatch(s.tip, IMPERATIVE, `${name}:${s.line} ${s.title}: the tip tells the player to do something; make it a step: ${s.tip}`);
 			assert.doesNotMatch(s.tip, INSTRUCTION, `${name}:${s.line} ${s.title}: a sentence of the tip opens with an action; make it a step: ${s.tip}`);
+			assert.doesNotMatch(s.tip, /\bAbout \d+ crafts\b/, `${name}:${s.line} ${s.title}: the row counts the crafts: ${s.tip}`);
 		}
 	}
 });
 
-// Herbs are gathered, as the window's own "Gather it" row says: every herb step and its tip say so, never "Pick".
+// A choice row's label is the action, with no parenthesis or colon; its one fact goes on the line under it (` -- `).
+test('choice labels carry no parenthesis or colon', () => {
+	for (const name of ROUTED.filter(exists)) {
+		for (const s of stepsOf(read(name))) {
+			for (const g of s.goals) {
+				const label = /^(?:\S+ )*?"([^"]*)"[^"]*\beither\b/.exec(g.rest);
+				if (label) assert.doesNotMatch(label[1], /[():]/, `${name}:${s.line} ${s.title}: "${label[1]}"`);
+			}
+		}
+	}
+});
+
+// Herbs are gathered, as the window's own "Gather it" row says: every herb step of the pair and its tip say so, never
+// "Pick" (the Herbalism guide's own steps are the gathering builder's, tested with it).
 test('herb steps say Gather, never Pick', () => {
-	for (const name of ['herbalism', 'herbalism-alchemy'].filter(exists)) {
+	for (const name of ['herbalism-alchemy'].filter(exists)) {
 		const steps = stepsOf(read(name));
 		assert.ok(steps.some((s) => /^Gather /.test(s.title)), `${name}: its herb steps start with Gather`);
 		for (const s of steps) {
@@ -303,8 +319,8 @@ test('what to keep is in the craft\'s row ("· keep them for the belts"), never 
 
 test('pair gathering rows name what is gathered: the herbs, ore or beasts of the loops', () => {
 	const rows = (name) => stepsOf(read(name)).map((s) => s.title);
-	const herb = rows('herbalism-alchemy').filter((t) => /^Pick .* until Herbalism \d+$/.test(t));
-	assert.ok(herb.length && herb.every((t) => !/^Pick until/.test(t)), 'Herbalism rows name the herbs');
+	const herb = rows('herbalism-alchemy').filter((t) => /^Gather .* until Herbalism \d+$/.test(t));
+	assert.ok(herb.length && herb.every((t) => !/^Gather until/.test(t)), 'Herbalism rows name the herbs');
 	const skin = rows('skinning-leatherworking');
 	assert.ok(skin.filter((t) => / until Skinning \d+$/.test(t)).every((t) => /^Skin beasts of level \d+-\d+ until Skinning \d+$/.test(t)), 'Skinning rows give the beasts\' levels');
 	assert.ok(skin.some((t) => /^Skin beasts for \d+ Ruined Leather Scraps$/.test(t)), 'Skin beasts for N Ruined Leather Scraps');

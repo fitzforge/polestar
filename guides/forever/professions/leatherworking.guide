@@ -90,7 +90,7 @@ step Craft 10 Cured Light Hides · keep them for the pants at 70
 section Leatherworking 40-60
 
 step Get 25 Light Leather
-  tip For 20 Embossed Leather Gloves. 35 more come from your own crafts.
+  tip For 20 Embossed Leather Gloves.
   collect 2318 x25 gather Skinning 50
   loop Loch Modan lvl 17 lap 914 yield 41.1 only Alliance r 80 at 66.9,40.3 64.9,34.5 64.4,29.5 62.3,33.9 61.3,40.2 61.9,45.4 62.4,51.5 65.3,47.6 72.9,44.7 71.8,37.6
   loop Darkshore lvl 17 lap 1214 yield 46.8 only Alliance r 80 at 39.4,68.3 38.3,69.1 38.2,72.8 38.4,74.7 40.5,70.5 43.4,70.8 43.6,68.3 44.5,66.4 43.1,64.9 41.9,66.3 38.7,60.7 39.0,65.2
@@ -106,13 +106,12 @@ step Learn Embossed Leather Gloves
   learn 3756 npc 1466,1632,3605,3967,4212,5127,5564,11081,11083,11096,11097,251993,252376,223,1385,3007,3008,3069,3365,3549,3703,4588,5811,11084,11098
 
 step Craft 20 Embossed Leather Gloves until 60
-  tip About 20 crafts.
   craft 3756 until 60
 
 section Leatherworking 60-80
 
 step Buy 84 Coarse Thread
-  tip For 10 Embossed Leather Gloves, 10 Embossed Leather Pants and 22 Fine Leather Belts.
+  tip For the crafts to 150.
   buy 2320 x84 nearest
 
 step Buy 95 Salt
@@ -120,7 +119,7 @@ step Buy 95 Salt
   buy 4289 x95 nearest
 
 step Buy 72 Fine Thread
-  tip For 20 Dark Leather Belts and 8 Hillman's Leather Gloves.
+  tip For the crafts to 150.
   buy 2321 x72 nearest
 
 step Buy 20 Gray Dye
@@ -128,7 +127,7 @@ step Buy 20 Gray Dye
   buy 4340 x20 nearest
 
 step Get 90 Light Leather
-  tip For 10 Embossed Leather Gloves and 10 Embossed Leather Pants.
+  tip For the crafts to 80.
   collect 2318 x90 gather Skinning 50
   loop Loch Modan lvl 17 lap 914 yield 41.1 only Alliance r 80 at 66.9,40.3 64.9,34.5 64.4,29.5 62.3,33.9 61.3,40.2 61.9,45.4 62.4,51.5 65.3,47.6 72.9,44.7 71.8,37.6
   loop Darkshore lvl 17 lap 1214 yield 46.8 only Alliance r 80 at 39.4,68.3 38.3,69.1 38.2,72.8 38.4,74.7 40.5,70.5 43.4,70.8 43.6,68.3 44.5,66.4 43.1,64.9 41.9,66.3 38.7,60.7 39.0,65.2
@@ -145,24 +144,23 @@ step Train Journeyman Leatherworking
   train Leatherworking Journeyman
 
 step Learn Embossed Leather Pants
-  tip For 70-80: taught here now, so no second trip.
+  tip For 70-80: taught now, saving a trip.
   learn 3759 npc 5564,5127,11081,3365,4588,11084
 
 step Learn Fine Leather Belt
-  tip For 95-105: taught here now, so no second trip.
+  tip For 95-105: taught now, saving a trip.
   learn 3763 npc 5564,5127,11081,3365,4588,11084
 
 step Learn Embossed Leather Gloves
   when !knows 3756
-  tip Taught at 40, before the part of the guide you started from.
+  tip Taught at 40, earlier in the guide.
   learn 3756 npc 5564,5127,11081,3365,4588,11084
 
 step Craft 10 Embossed Leather Gloves until 70
-  tip About 10 crafts.
   craft 3756 until 70
 
 step Craft 10 Embossed Leather Pants until 80
-  tip About 10 crafts. No points past 75 until Journeyman is trained.
+  tip No points past 75 until Journeyman is trained.
   craft 3759 until 80
 
 section Leatherworking 80-95
@@ -195,7 +193,7 @@ step Get 132 Light Leather
 
 step Learn Fine Leather Belt
   when !knows 3763
-  tip Taught at 60, before the part of the guide you started from.
+  tip Taught at 60, earlier in the guide.
   learn 3763 npc 5564,5127,11081,3365,4588,11084
 
 step Craft 22 Fine Leather Belts · keep 20 for the Dark Leather Belts
@@ -208,7 +206,6 @@ step Learn Dark Leather Belt
   learn 3766 npc 5564,5127,11081,3365,4588,11084
 
 step Craft 20 Dark Leather Belts until 125
-  tip About 20 crafts.
   craft 3766 until 125
 
 section Leatherworking 125-130
@@ -232,11 +229,11 @@ step Learn Heavy Leather
   learn 20649 npc 5564,5127,11081,3365,4588,11084
 
 step Learn Cured Heavy Hide
-  tip For 130-143: taught here now, so no second trip.
+  tip For 130-143: taught now, saving a trip.
   learn 3818 npc 5564,5127,11081,3365,4588,11084
 
 step Learn Hillman's Leather Gloves
-  tip For 143-150: taught here now, so no second trip.
+  tip For 143-150: taught now, saving a trip.
   learn 3764 npc 5564,5127,11081,3365,4588,11084
 
 step Craft 8 Heavy Leather · keep it for the shoulders at 150
@@ -251,7 +248,7 @@ step Get 25 Heavy Hides
 
 step Learn Cured Heavy Hide
   when !knows 3818
-  tip Taught at 125, before the part of the guide you started from.
+  tip Taught at 125, earlier in the guide.
   learn 3818 npc 5564,5127,11081,3365,4588,11084
 
 step Craft 25 Cured Heavy Hides · keep them for the shoulders and gloves
@@ -277,11 +274,10 @@ step Get 112 Medium Leather
 
 step Learn Hillman's Leather Gloves
   when !knows 3764
-  tip Taught at 125, before the part of the guide you started from.
+  tip Taught at 125, earlier in the guide.
   learn 3764 npc 5564,5127,11081,3365,4588,11084
 
 step Craft 8 Hillman's Leather Gloves until 150
-  tip About 8 crafts.
   craft 3764 until 150
 
 section Leatherworking 150-175
@@ -295,7 +291,7 @@ step Buy 54 Silken Thread
   buy 4291 x54 nearest
 
 step Get 152 Heavy Leather
-  tip For 15 Barbaric Shoulders and 10 Guardian Gloves. 8 more come from your own crafts.
+  tip For 15 Barbaric Shoulders and 10 Guardian Gloves.
   collect 4234 x152 gather Skinning 150
   loop Swamp of Sorrows lvl 42 lap 3514 yield 151.3 only Alliance r 80 at 70.7,10.0 72.1,17.5 76.9,11.5 82.2,16.5 84.6,22.3 86.7,28.5 89.1,37.0 74.6,25.5 69.0,24.4 61.4,32.4 68.2,13.7 66.3,9.6
   loop Dustwallow Marsh lvl 41 lap 1000 yield 35.1 r 80 at 32.6,65.1 34.0,71.5 34.2,69.0 35.6,66.4 35.3,61.0 36.4,58.7 39.4,58.7 38.9,53.4 37.3,51.5 34.4,49.5 35.0,55.4 34.8,58.4
@@ -318,18 +314,17 @@ step Learn Barbaric Shoulders
   learn 7151 npc 4212,3007
 
 step Craft 15 Barbaric Shoulders until 165
-  tip About 15 crafts.
   craft 7151 until 165
 
 step Learn Guardian Gloves
   learn 7156 npc 4212,3007
 
 step Learn Barbaric Harness
-  tip For 175-185: taught here now, so no second trip.
+  tip For 175-185: taught now, saving a trip.
   learn 6661 npc 4212,3007
 
 step Craft 10 Guardian Gloves until 175
-  tip About 10 crafts. Orange to 185: more hides? These carry on in place of the harness.
+  tip Orange to 185: they can stand in for the harness.
   craft 7156 until 175
 
 section Leatherworking 175-185
@@ -355,11 +350,10 @@ step Get 10 Iron Buckles
 
 step Learn Barbaric Harness
   when !knows 6661
-  tip Taught at 165, before the part of the guide you started from.
+  tip Taught at 165, earlier in the guide.
   learn 6661 npc 4212,3007
 
 step Craft 10 Barbaric Harness until 185
-  tip About 10 crafts.
   craft 6661 until 185
 
 section Leatherworking 185-205
@@ -381,7 +375,6 @@ step Learn Nightscape Headband
   learn 10507 npc 4212,3007
 
 step Craft 22 Nightscape Headbands until 205
-  tip About 22 crafts.
   craft 10507 until 205
 
 section Leatherworking 205-235
@@ -395,7 +388,7 @@ step Buy 36 Black Dye
   buy 2325 x36 nearest
 
 step Buy 85 Rune Thread
-  tip For 36 Wicked Leather Gauntlets and 49 Runic Leather Headbands.
+  tip For the crafts to 300.
   buy 14341 x85 nearest
 
 step Get 504 Thick Leather
@@ -420,7 +413,7 @@ step Learn Nightscape Pants
   learn 10548 npc 11097,11098
 
 step Craft 36 Nightscape Pants until 235
-  tip About 36 crafts. No points past 225 until Artisan is trained.
+  tip No points past 225 until Artisan is trained.
   craft 10548 until 235
 
 section Leatherworking 235-265
@@ -447,12 +440,12 @@ step Buy Pattern: Wicked Leather Gauntlets · Werg Thickblade
   tip It binds when picked up.
   buy 15725 x1 npc 12943 map 1420
 
-step Learn Wicked Leather Gauntlets
-  tip From the pattern in your bags.
-  learn 19049
+step Use Pattern: Wicked Leather Gauntlets
+  when !knows 19049
+  tip It teaches Wicked Leather Gauntlets.
+  use 15725
 
 step Craft 36 Wicked Leather Gauntlets until 265
-  tip About 36 crafts.
   craft 19049 until 265
 
 section Leatherworking 265-300
@@ -477,10 +470,11 @@ step Buy Pattern: Runic Leather Headband · Jase Farlane
   tip At Light's Hope Chapel. It binds when picked up.
   buy 15756 x1 npc 12941
 
-step Learn Runic Leather Headband
-  tip From the pattern in your bags.
-  learn 19082
+step Use Pattern: Runic Leather Headband
+  when !knows 19082
+  tip It teaches Runic Leather Headband.
+  use 15756
 
 step Craft 49 Runic Leather Headbands until 300
-  tip About 49 crafts. Yellow from 285, green from 295: short of 300? A few more do it.
+  tip Yellow from 285, green from 295.
   craft 19082 until 300
