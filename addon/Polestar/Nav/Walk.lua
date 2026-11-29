@@ -2138,7 +2138,10 @@ end
 -- The walk from (c, wx, wy) to the measure's target (the player's walk when
 -- start): its cost (chooses) and its yards (times it; FindMany's job.yards[i],
 -- the cost itself from a router without them), false when the engine found
--- no walk from there, or nil when the route has no measure from this pose.
+-- no walk from there, or nil when the route has no measure from this pose. A
+-- place the batch left at a floor (e.floors[i], Routing/Path.lua Safe.many: its
+-- walk costs more than the player's own) is priced at that floor, which no
+-- route ending in that walk can beat the player's walk with.
 local function measuredCost(e, c, wx, wy, start, z)
 	if c ~= e.c or (e.goalZ and e.z ~= e.goalZ) then return nil end
 	local costs, yards = e.costs, e.yards
@@ -2154,6 +2157,7 @@ local function measuredCost(e, c, wx, wy, start, z)
 	end
 	local m = i and costs[i]
 	if m == false then return false, nil, true end
+	if m == nil and i and e.floors and e.floors[i] and e.checked then return e.floors[i], e.floors[i], e.o end
 	if type(m) ~= "number" then return nil end
 	local y = yards and yards[i]
 	if type(y) ~= "number" then y = m end
@@ -2191,7 +2195,7 @@ end
 local function batch(P, mine, z)
 	local pts, water = mine.pts, mine.water
 	mine.z, mine.o = z, mine.o or opts(water, mine.c, nil, nil, mine.x, mine.y, mine.sx, mine.sy)
-	mine.partial, mine.firstPriced, mine.unjoined, mine.capped, mine.pruned = nil, false, nil, nil, nil
+	mine.partial, mine.firstPriced, mine.unjoined, mine.capped, mine.pruned, mine.floors = nil, false, nil, nil, nil, nil
 	local inCity = z ~= nil and mine.city
 	local first
 	for i = 1, #pts do
@@ -2217,8 +2221,9 @@ local function batch(P, mine, z)
 		mine.checked = type(answer) == "table" and answer.walkChecked == true
 		mine.unjoined, mine.capped = type(answer) == "table" and answer.unjoined or nil, type(answer) == "table" and answer.capped or nil
 		-- Places left unpriced because their walk can't beat the player's (answer.pruned): mine.bound is the player's
-		-- cost they were compared with (remeasureStart).
+		-- cost they were compared with (remeasureStart); answer.floors, those a search found dearer than it.
 		mine.pruned = type(answer) == "table" and answer.pruned or nil
+		mine.floors = mine.pruned and answer.floors or nil
 		mine.bound = mine.pruned and mine.si and type(costs[mine.si]) == "number" and costs[mine.si] or nil
 		local found, refused = false, false
 		for i = 1, #pts do
@@ -2285,7 +2290,7 @@ local function remeasureStart(P, e, c, x, y, water, p)
 	pts[si], costs[si] = pt, nil
 	if yards then yards[si] = nil end
 	local mine = { c = c, x = x, y = y, water = water, pts = pts, si = si, sx = pt.x, sy = pt.y, z = e.z, goalZ = e.goalZ, o = o, costs = costs, yards = yards, city = e.city,
-		pruned = e.pruned, bound = e.bound }
+		pruned = e.pruned, bound = e.bound, floors = e.floors }
 	measuring = mine
 	local ok, handle = pcall(P.FindMany, c, { x = x, y = y, z = e.z, reach = e.z and city.GOAL or nil }, { pt }, function(got, _, answer)
 		if measuring ~= mine then return end

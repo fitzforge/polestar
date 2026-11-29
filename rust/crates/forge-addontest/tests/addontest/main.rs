@@ -419,6 +419,8 @@ mod pause;
 mod perf_guide_switch;
 #[path = "perf-pick-memo.rs"]
 mod perf_pick_memo;
+#[path = "perf-measure-ceiling.rs"]
+mod perf_measure_ceiling;
 #[path = "perf-probe.rs"]
 mod perf_probe;
 #[path = "perf-router.rs"]
