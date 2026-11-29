@@ -574,6 +574,16 @@
 --   When to use it
 --   Your own quests as a guide, in a tab of its own: the arrow takes them in the order that gets the most done for the walk, or nearest first, or the most XP a minute. Turn it on and off on its Main page, from the guide window's menu or with /polestar free.
 --   Your quests in Free mode's order, which quest first and the quests left out.
+-- Machine-translated, to be reviewed (guide kinds and the long farm line, 26 Nov 2026): translated by an AI
+-- model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
+-- keep or fix its line below, and take its key off this list.
+--   next stretch to %d
+--   step %d needs level %d (%s)
+--   step %d needs level %d
+--   Nearest %s trainer
+--   Most of it drops as you level %s
+--   A long farm: most of it drops as you level
+--   or the Auction House
 
 local ns = Polestar
 if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "esMX") then return end
@@ -2222,6 +2232,10 @@ L["Quest log full: this step takes %d, and there is room for %d."] = "Registro d
 L["Room to make: %s"] = "Para liberar espacio: %s"
 L["Make room"] = "Hacer espacio"
 L["On pace for level %s by step %d"] = "Vas al ritmo para el nivel %s en el paso %d"
+L["next stretch to %d"] = "siguiente tramo hasta %d"
+L["step %d needs level %d (%s)"] = "el paso %d requiere nivel %d (%s)"
+L["step %d needs level %d"] = "el paso %d requiere nivel %d"
+L["Nearest %s trainer"] = "Instructor de %s más cercano"
 L["Your class quest is done. Back to %s."] = "Tu misión de clase está hecha. Vuelve a %s."
 L["Close and return"] = "Cerrar y volver"
 L["The guide has no class training ahead."] = "La guía no tiene más entrenamiento de clase por delante."
@@ -3130,6 +3144,9 @@ L["1 level above you: careful"] = "1 nivel por encima: cuidado"
 L["about %d kills, %d min"] = "unas %d muertes, %d min"
 L["about %d kills"] = "unas %d muertes"
 L["or %s (%s)"] = "o %s (%s)"
+L["Most of it drops as you level %s"] = "La mayor parte cae mientras subes los niveles %s"
+L["A long farm: most of it drops as you level"] = "Farmeo largo: la mayor parte cae mientras subes de nivel"
+L["or the Auction House"] = "o la casa de subastas"
 L["or %s"] = "o %s"
 L["Optional: buy at the auction house (/polestar ah)"] = "Opcional: compra en la casa de subastas (/polestar ah)"
 -- L["%s loop"] = ""
