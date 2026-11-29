@@ -194,9 +194,10 @@ function checkRoute(route, prof, data) {
 	if (errs.length) throw new Error(`${prof.name} route (tools/lib/professions/routes/${slug(prof.name)}.json):\n  ${errs.join('\n  ')}`);
 }
 
-// A choice's words: one short line (DesignCrit rule: tips and sub-lines fit one line at the window's default width), no
-// colon or parenthesis (a sub-line is a fact, never a second label).
-const SPEC_LINE_MAX = 55;
+// A choice's words: one short line, no colon or parenthesis (a sub-line is a fact, never a second label). 32
+// characters keep a row's line on one line beside its Guide me at the window's default width (340 px); the note
+// under the choice keeps to two.
+const SPEC_LINE_MAX = 32;
 // The kinds of a specialisation's step entries (docs/forge/professions.md, "Specialisations").
 const SPEC_ENTRY = ['accept', 'turnin', 'complete', 'use', 'get', 'make', 'level'];
 
@@ -947,7 +948,22 @@ function routeGuide(name, data, opts = {}) {
 			route.materials[e.get] = e.ways || saved;
 			const lines = getLines(e.get, e.count);
 			route.materials[e.get] = saved;
-			step('get', `Get ${countOf(e.count, e.get)}`, opt(null, { lines, extra: { items: [{ item: e.get, count: e.count }], bands: [{ from: skill, to: skill, count: e.count }] } }));
+			// Its tip says what it is for, as the route's own gets do: the option's next craft or hand-in on its side
+			// that takes it ("For 4 Steel Breastplates.", "For The Old Ways.").
+			let tip = e.tip || null;
+			for (const x of o.steps.slice(o.steps.indexOf(e) + 1)) {
+				if (tip) break;
+				if (e.only && x.only && x.only !== e.only) continue;
+				if (x.make !== undefined) {
+					const r = recipes.get(x.make);
+					if (r && r.reagents.some((g) => g.item === e.get)) tip = `For ${D.crafts(Math.ceil(x.count / (r.itemCount || 1)), r.name)}.`;
+				} else if (x.turnin !== undefined) {
+					const quest = q(x.turnin);
+					if ((quest.objectives || []).some((ob) => ob.type === 'item' && ob.id === e.get)) tip = `For ${quest.title}.`;
+				}
+			}
+			if (tip && tip.length > TIP_MAX) tip = null;
+			step('get', `Get ${countOf(e.count, e.get)}`, { ...opt(null, { lines, extra: { items: [{ item: e.get, count: e.count }], bands: [{ from: skill, to: skill, count: e.count }] } }), tip });
 		} else if (e.make !== undefined) {
 			const r = recipes.get(e.make);
 			const crafts = Math.ceil(e.count / (r.itemCount || 1));

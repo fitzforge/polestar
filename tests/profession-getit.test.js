@@ -238,7 +238,8 @@ test('Light and Medium Leather: one Get it step whose Skinning loops each say th
 test('Iron Bar: one Get it step whose Mining loops give Iron Ore in zones of each faction\'s side or contested ones, smelted; the Auction House last', { skip }, () => {
 	const { ZONES } = require('../tools/lib/professions/gathering/tables');
 	const { data } = world();
-	const iron = getIts(draft('Blacksmithing'), 'Iron Bar');
+	// The route's own Iron Bar steps (a specialisation's quest asks for bars too, its tip naming that quest).
+	const iron = getIts(draft('Blacksmithing'), 'Iron Bar').filter((g) => !g.lines.some((l) => l.startsWith('  when spec ')));
 	assert.ok(iron.length >= 1);
 	for (const g of iron) {
 		assert.match(g.lines.join('\n'), /\n {2}tip For \d+ Green Iron Bracers\. No Mining\? The bars, not the ore\./);
