@@ -1043,9 +1043,13 @@ local function checkPick(i, g, r)
 			if v and v.safeFrom then return end
 			return bad("no usable area for " .. w.faction)
 		end
-		-- The waypoint lies in the area or at its edge (within AREA_NEAR map percent of its outline).
+		-- The waypoint lies in the area or at its edge (within AREA_NEAR map percent of its outline), or at one of a
+		-- water's fishing stands (its stands: the arrow leads there, on the shore the outline may leave out).
 		local function atArea(c)
 			if g.map ~= c.map or type(c.poly) ~= "string" then return false end
+			for x, y in tostring(c.stands or ""):gmatch("(-?[%d%.]+),(-?[%d%.]+)") do
+				if math.abs(g.x - tonumber(x)) < 0.02 and math.abs(g.y - tonumber(y)) < 0.02 then return true end
+			end
 			local pts = {}
 			for x, y in c.poly:gmatch("(-?[%d%.]+),(-?[%d%.]+)") do pts[#pts + 1] = { x = tonumber(x), y = tonumber(y) } end
 			local inside, near = false, false
