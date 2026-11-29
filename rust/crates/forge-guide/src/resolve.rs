@@ -1721,7 +1721,11 @@ fn apply_area_candidates(step: &V, s: &V, faction: &V, r: &mut R) {
 		lines.iter().enumerate().all(|(i, l)| !lines[..i].contains(l))
 	};
 	if targets.len() != 1 && !shared {
-		return r.err(&first_line, "gathering areas (`area <zone> \"<name>\" …`) need exactly one unpinned `skill` or `collect` goal in their step, or `skill` goals of different professions", Some("the areas pick the place of that one goal (or of every profession's skill goal in a paired gathering step)"));
+		return r.err(
+			&first_line,
+			"gathering areas (`area <zone> \"<name>\" …`) need exactly one unpinned `skill` or `collect` goal in their step, or `skill` goals of different professions",
+			Some("the areas pick the place of that one goal (or of every profession's skill goal in a paired gathering step)"),
+		);
 	}
 	if goals.iter().any(|g| g.get("t").as_str() == Some("goto")) {
 		return r.err(&first_line, "gathering areas (`area <zone> \"<name>\" …`) carry their own outline: drop the step's `goto` lines", None);
