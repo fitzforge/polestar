@@ -596,7 +596,7 @@ end
 function KC.AreaParts(c)
 	if type(c) ~= "table" then return nil end
 	local N = ns.Names
-	local place = (c.aid and N and N.Area and N.Area(c.aid)) or c.area or ""
+	local place = (Engine.AreaPlace and Engine.AreaPlace(c)) or (c.aid and N and N.Area and N.Area(c.aid)) or c.area or ""
 	local zone = c.map and C().GetMapName and C().GetMapName(c.map) or ""
 	return place, zone, (c.near and place:lower() ~= zone:lower()) and true or false
 end

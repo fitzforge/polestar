@@ -774,6 +774,14 @@
 --   from level %d
 --   Off in Settings
 --   Show this guide's node spawns
+--   North %s
+--   Northeast %s
+--   East %s
+--   Southeast %s
+--   South %s
+--   Southwest %s
+--   West %s
+--   Northwest %s
 -- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
 -- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
 -- and take its key off this list.
@@ -1135,6 +1143,14 @@ L["Fish for %s"] = "Pescar %s"
 L["%s near %s, %s"] = "%s cerca de %s, %s"
 L["%s in %s"] = "%s en %s"
 L["Put %s on the pole"] = "Pon %s en la caña"
+L["North %s"] = "%s (norte)"
+L["Northeast %s"] = "%s (noreste)"
+L["East %s"] = "%s (este)"
+L["Southeast %s"] = "%s (sureste)"
+L["South %s"] = "%s (sur)"
+L["Southwest %s"] = "%s (suroeste)"
+L["West %s"] = "%s (oeste)"
+L["Northwest %s"] = "%s (noroeste)"
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "Elige una recompensa para entregar la misión."

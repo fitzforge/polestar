@@ -548,6 +548,14 @@
 --   from level %d
 --   Off in Settings
 --   Show this guide's node spawns
+--   North %s
+--   Northeast %s
+--   East %s
+--   Southeast %s
+--   South %s
+--   Southwest %s
+--   West %s
+--   Northwest %s
 -- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
 -- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
 -- and take its key off this list.
@@ -921,6 +929,14 @@ L["Fish for %s"] = "Nach %s angeln"
 L["%s near %s, %s"] = "%s nahe %s, %s"
 L["%s in %s"] = "%s in %s"
 L["Put %s on the pole"] = "Befestige %s an der Angel"
+L["North %s"] = "%s (Nord)"
+L["Northeast %s"] = "%s (Nordost)"
+L["East %s"] = "%s (Ost)"
+L["Southeast %s"] = "%s (Südost)"
+L["South %s"] = "%s (Süd)"
+L["Southwest %s"] = "%s (Südwest)"
+L["West %s"] = "%s (West)"
+L["Northwest %s"] = "%s (Nordwest)"
 
 -- Core/Guides.lua
 L["Needs Polestar %s or newer."] = "Benötigt Polestar %s oder neuer."
