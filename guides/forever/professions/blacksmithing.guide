@@ -596,7 +596,7 @@ step Choose your specialisation
   spec 9787 npc 11146 only Alliance either -- Weapon recipes, then a master
   spec 9787 npc 11178 only Horde either -- Weapon recipes, then a master
   task "Not now" either
-  note "Its quest makes it final; unlearning Blacksmithing undoes it."
+  note "Its quest makes it final; only unlearning undoes it."
 
 step Reach level 40
   when spec 9788
@@ -2668,7 +2668,7 @@ step Choose your weapon mastery
   spec 17039 npc 11193 only Alliance either -- Swords, after Stratholme
   spec 17039 npc 11193 only Horde either -- Swords, after Stratholme
   task "Not now" either
-  note "Each is one dungeon quest; the hand-in makes it final."
+  note "One dungeon quest each; its hand-in makes it final."
 
 step Accept Snakestone of the Shadow Huntress
   when spec 17041
