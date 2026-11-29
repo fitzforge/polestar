@@ -1056,6 +1056,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		r.Icon:Hide()
 		Theme.Font(r.Text, "small")
 		W.Color(r.Text, "textMuted")
+		r.Text:SetAlpha(master and 1 or 0.5)
 		r.Sub:SetShown(false)
 		r.psIndent = x
 		r.psButton:SetEnabled(master)
