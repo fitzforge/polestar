@@ -419,6 +419,27 @@ emit({ shown = slot:IsShown(), text = slot.Label:GetText(), secure = b ~= nil, u
 	assert.deepEqual(out, { shown: true, text: 'Open Tailoring', secure: true, under: false, spell: 'Tailoring' });
 });
 
+test('Open Tailoring\'s secure button goes when Polestar hides, and after a fight that kept it from moving', () => {
+	const out = run('', `
+at(4); GF.Layout(); stub.advance(1)
+local slot = GF.RegionFrame("stretch").Row.psOpen
+slot:GetScript("OnUpdate")(slot, 1)
+local b = _G.PolestarOpenProfession
+local before = b:IsShown()
+Polestar.SetHidden(true); stub.advance(0.5)
+local hidden = b:IsShown()
+Polestar.SetHidden(false); stub.advance(0.5); GF.Layout(); slot:GetScript("OnUpdate")(slot, 1)
+local back = b:IsShown()
+-- In a fight the button cannot move: the window closes, the button stays until the fight ends.
+InCombatLockdown = function() return true end
+Polestar.Set("ui.shown", false); stub.advance(0.5)
+local inFight = b:IsShown()
+InCombatLockdown = function() return false end
+stub.fire("PLAYER_REGEN_ENABLED"); stub.advance(0.5)
+emit({ before = before, hidden = hidden, back = back, inFight = inFight, after = b:IsShown() })`);
+	assert.deepEqual(out, { before: true, hidden: false, back: true, inFight: true, after: false });
+});
+
 test('a skill not learned yet: "Not learned yet" on the skill line; the craft row says to learn it first, no Open button', () => {
 	const out = run('C.GetSkillRank = function() return nil end', `
 GF.Layout(); stub.advance(1)
