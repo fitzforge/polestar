@@ -212,23 +212,25 @@ function writeNodes(ctx, tdb, recordingsDir, report) {
 	console.error(`wrote ${path.relative(process.cwd(), N.FILE)}: ${Object.keys(table.maps).length} zones, ${spawns} spawns, ${Object.keys(table.yields).length} node kinds and ${Object.keys(table.skins).length} beast levels with yields`);
 	if (report) {
 		const zone = (m) => (ctx.data.zones && ctx.data.zones[m] && ctx.data.zones[m].name) || (ctx.zoneName ? ctx.zoneName(m) : m);
-		const row = (f) => [(f.db || 0) + (f.objects || 0), f.import || 0, f.recorded || 0, (f.db || 0) + (f.objects || 0) + (f.import || 0) + (f.recorded || 0)];
+		const drop = (f) => f.dropped || {};
+		const row = (f) => [f.import || 0, f.db || 0, f.objects || 0, f.recorded || 0, (f.matched || 0) + (f.onImport || 0), drop(f).db || 0, drop(f).objects || 0, drop(f).recorded || 0, (f.import || 0) + (f.db || 0) + (f.objects || 0) + (f.recorded || 0)];
 		const byKind = new Map();
 		const zoneRows = [];
 		for (const [map, kinds] of Object.entries(table.stats)) {
 			for (const [name, f] of Object.entries(kinds)) {
 				const r = row(f);
-				const k = byKind.get(name) || [0, 0, 0, 0, 0];
-				for (let i = 0; i < 4; i++) k[i] += r[i];
-				k[4]++;
+				const k = byKind.get(name) || [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+				for (let i = 0; i < 9; i++) k[i] += r[i];
+				k[9]++;
 				byKind.set(name, k);
 				zoneRows.push([zone(map), map, name, ...r]);
 			}
 		}
 		const line = (k) => (table.kinds.get(k) || {}).line || 0;
-		const L = ['# Node spawn points: before and after the merge', '', `${spawns} points on ${Object.keys(table.maps).length} maps. "ours" = the world database and objects.json; "+import" and "+recorded" = the new points each source added (points within 10 yd of one already taken left out).`, '', '## Per kind', '', '| kind | line | zones | ours | +import | +recorded | merged |', '|---|---|---|---|---|---|---|'];
-		for (const [name, k] of [...byKind].sort((a, b) => line(a[0]) - line(b[0]) || a[0].localeCompare(b[0]))) L.push(`| ${name} | ${line(name)} | ${k[4]} | ${k[0]} | ${k[1]} | ${k[2]} | ${k[3]} |`);
-		L.push('', '## Per zone and kind', '', '| zone | map | kind | ours | +import | +recorded | merged |', '|---|---|---|---|---|---|---|');
+		const cols = '| import | +db | +objects | +recorded | on import points | dropped db | dropped objects | dropped recorded | merged |';
+		const L = ['# Node spawn points: the merge', '', `${spawns} points on ${Object.keys(table.maps).length} maps. "import" = node-import.json's points (the authority for each map and kind it lists, each in the frame the other sources confirm); "+db", "+objects", "+recorded" = the world database's, objects.json's and players' recorded points kept beside them (more than 10 yd from the import's points of their kind's family; on a map and kind the import lists only when confirmed); "on import points" = database and objects.json spawns an import point of their family stands on; "dropped" = points left out as unconfirmed.`, '', '## Per kind', '', `| kind | line | zones ${cols}`, '|---|---|---|---|---|---|---|---|---|---|---|---|'];
+		for (const [name, k] of [...byKind].sort((a, b) => line(a[0]) - line(b[0]) || a[0].localeCompare(b[0]))) L.push(`| ${name} | ${line(name)} | ${k[9]} | ${k.slice(0, 9).join(' | ')} |`);
+		L.push('', '## Per zone and kind', '', `| zone | map | kind ${cols}`, '|---|---|---|---|---|---|---|---|---|---|---|---|');
 		for (const r of zoneRows.sort((a, b) => String(a[0]).localeCompare(String(b[0])) || a[2].localeCompare(b[2]))) L.push(`| ${r.join(' | ')} |`);
 		fs.writeFileSync(report, `${L.join('\n')}\n`);
 		console.error(`wrote ${report}`);

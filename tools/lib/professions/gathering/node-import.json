@@ -1,5 +1,5 @@
 {
-	"about": "Herb, ore and fishing pool spawn points per zone map and kind (\"x,y ...\": map percent, the map's Era frame where it has one, else its Forever frame) and each kind's skill line and skill. MIT-licensed third-party data: see THIRD_PARTY.md, \"node spawn points\". Written by `node tools/polestar.js profession gathering import` (tools/lib/professions/gathering/import.js); read by `profession gathering nodes` (nodes.js), which merges the points into gathering-nodes.json.",
+	"about": "Herb, ore and fishing pool spawn points per zone map and kind (\"x,y ...\": map percent as the table gives them: a map's Era frame or its only one, both mixed on a map whose two frames differ, which `profession gathering nodes` tells apart) and each kind's skill line and skill. MIT-licensed third-party data: see THIRD_PARTY.md, \"node spawn points\". Written by `node tools/polestar.js profession gathering import` (tools/lib/professions/gathering/import.js); read by `profession gathering nodes` (nodes.js), which merges the points into gathering-nodes.json.",
 	"kinds": {
 		"Arthas' Tears": {"line":182,"skill":220},
 		"Black Lotus": {"line":182,"skill":300},
