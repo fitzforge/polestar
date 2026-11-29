@@ -979,12 +979,14 @@ step Johun "Punchy" Dillas
   only Alliance
   turnin 92593
 
+# Bethra'zel: players' recordings have 37 of his 38 kills (33 people) at 57.96-59.01, 31.94-33.24, median
+# 58.58,32.30; the data's first spawn point, 57.41,36.26, stands outside his corner, where the marker was (#4540).
 step Bethra'zel
   when onquest 96003
   tip Bethra'zel and Mazzogore are level 60 elites until Bethra'zel is drained. Doomguard Xarkul, a level 61 elite, patrols this corner of Dae'gun.
   tip Legion Hulks (level 60 rare elites) roam Dae'gun's camps.
   use 271879 quest 96003.1 @58.6,32.3 map 2482 live
-  kill 263394 quest 96003.1             -- Bethra'zel
+  kill 263394 quest 96003.1 @58.6,32.3  -- Bethra'zel
 
 step Maerion Thaelemaches
   when onquest 97009

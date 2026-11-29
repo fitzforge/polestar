@@ -8,12 +8,12 @@
 return {
 	-- Step 1: Learn Alchemy
 	-- {skill:171} Alchemy
-	["Learn {skill:171}"] = "",
+	["Learn {skill:171}"] = "{skill:171} 배우기",
 	["No character level needed."] = "",
 
 	-- Step 2: Learn Herbalism
 	-- {skill:182} Herbalism
-	["Learn {skill:182}"] = "",
+	["Learn {skill:182}"] = "{skill:182} 배우기",
 
 	-- Step 3: Buy 54 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial

@@ -8,12 +8,12 @@
 return {
 	-- Step 1: Learn Cooking
 	-- {skill:185} Cooking
-	["Learn {skill:185}"] = "",
+	["Learn {skill:185}"] = "{skill:185} 배우기",
 	["No character level needed."] = "",
 
 	-- Step 2: Learn Fishing
 	-- {skill:356} Fishing
-	["Learn {skill:356}"] = "",
+	["Learn {skill:356}"] = "{skill:356} 배우기",
 
 	-- Step 3: Buy a Fishing Pole
 	-- {item:6256} Fishing Pole

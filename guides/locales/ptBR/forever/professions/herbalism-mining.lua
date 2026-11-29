@@ -8,13 +8,13 @@
 return {
 	-- Step 1: Learn Herbalism
 	-- {skill:182} Herbalism
-	["Learn {skill:182}"] = "",
+	["Learn {skill:182}"] = "Aprenda {skill:182}",
 	-- {zone:2521} Zephras Isle
 	["No level needed; a {zone:2521} book teaches it too."] = "",
 
 	-- Step 2: Learn Mining
 	-- {skill:186} Mining
-	["Learn {skill:186}"] = "",
+	["Learn {skill:186}"] = "Aprenda {skill:186}",
 
 	-- Step 3: Buy a Mining Pick
 	-- {item:2901} Mining Pick

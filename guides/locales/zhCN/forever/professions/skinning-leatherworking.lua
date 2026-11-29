@@ -8,12 +8,12 @@
 return {
 	-- Step 1: Learn Leatherworking
 	-- {skill:165} Leatherworking
-	["Learn {skill:165}"] = "",
+	["Learn {skill:165}"] = "学习{skill:165}",
 	["No character level needed."] = "",
 
 	-- Step 2: Learn Skinning
 	-- {skill:393} Skinning
-	["Learn {skill:393}"] = "",
+	["Learn {skill:393}"] = "学习{skill:393}",
 
 	-- Step 3: Buy a Skinning Knife
 	-- {item:7005} Skinning Knife

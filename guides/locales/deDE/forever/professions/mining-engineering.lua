@@ -8,7 +8,7 @@
 return {
 	-- Step 1: Learn Engineering
 	-- {skill:202} Engineering
-	["Learn {skill:202}"] = "",
+	["Learn {skill:202}"] = "{skill:202} lernen",
 	["No character level needed."] = "",
 
 	-- Step 2: Buy a Blacksmith Hammer
@@ -18,7 +18,7 @@ return {
 
 	-- Step 3: Learn Mining
 	-- {skill:186} Mining
-	["Learn {skill:186}"] = "",
+	["Learn {skill:186}"] = "{skill:186} erlernen",
 
 	-- Step 4: Buy a Mining Pick
 	-- {item:2901} Mining Pick

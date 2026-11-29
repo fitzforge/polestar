@@ -13,7 +13,7 @@ return {
 
 	-- Step 1: Learn Cooking
 	-- {skill:185} Cooking
-	["Learn {skill:185}"] = "",
+	["Learn {skill:185}"] = "Изучите: {skill:185}",
 	-- {skill:185} Cooking · {item:279981} Basic Campfire Kit
 	["{skill:185} 1 teaches the {item:279981}, at any level."] = "",
 

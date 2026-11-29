@@ -8,12 +8,12 @@
 return {
 	-- Step 1: Learn Tailoring
 	-- {skill:197} Tailoring
-	["Learn {skill:197}"] = "",
+	["Learn {skill:197}"] = "Изучите: {skill:197}",
 	["No character level needed."] = "",
 
 	-- Step 2: Learn Enchanting
 	-- {skill:333} Enchanting
-	["Learn {skill:333}"] = "",
+	["Learn {skill:333}"] = "Изучите: {skill:333}",
 
 	-- Step 3: Buy 28 Coarse Thread
 	-- {item:2320} Coarse Thread
