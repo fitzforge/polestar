@@ -72,6 +72,9 @@ const CP = {
 // so patches of Mining's 300 yards take in ground a new character may not walk and no outline trims clean (Camp
 // Narache had none); half-size patches keep to the valley (Red Cloud Mesa: about 6 veins and 7 herbs up at level 2).
 const CP_START = { ...CP, areaTuning: { ...CP.areaTuning, patchYards: 150, mergeYards: 300, maxSpan: 600, minNodes: 2, minUp: 1 } };
+// Where that cut leaves a character below STARTER_LEVEL nothing, patches a fifth smaller: Shadowglen's herbs and its
+// amber lie apart, so 150-yard patches hold one kind each and only Dolanaar (level 5) kept both.
+const CP_START_SMALL = { ...CP, areaTuning: { ...CP_START.areaTuning, patchYards: 120, mergeYards: 240, maxSpan: 480 } };
 // An area of a step keeps at least this many of each kind up at once (a lone vein among herbs is no Mining area).
 const MIN_KIND_UP = 1;
 // A zone's areas per side and level (build.js ZONE_AREAS), and a starting area's own (STARTER_AREAS).
@@ -231,7 +234,9 @@ function partAreas(ctx, band, part) {
 		for (const zone of starts) {
 			const pts = partPoints(ctx, zone, band, part);
 			if (pts.length < 2) continue;
-			const low = scored([...B.areasFor(ctx, CP_START, zone, pts, faction, B.STARTER_LEVEL, B.STARTER_LEVEL), ...B.areasFor(ctx, CP, zone, pts, faction).filter((a) => a.level <= B.STARTER_LEVEL)]).filter((a) => B.starterSafe(zone, a));
+			let low = scored([...B.areasFor(ctx, CP_START, zone, pts, faction, B.STARTER_LEVEL, B.STARTER_LEVEL), ...B.areasFor(ctx, CP, zone, pts, faction).filter((a) => a.level <= B.STARTER_LEVEL)]).filter((a) => B.starterSafe(zone, a));
+			// Fresh copies of the points: a cut marks the points it hands out, and the cuts above took them.
+			if (!low.some((a) => a.level < B.STARTER_LEVEL)) low = low.concat(scored(B.areasFor(ctx, CP_START_SMALL, zone, pts.map((p) => ({ ...p })), faction, B.STARTER_LEVEL, B.STARTER_LEVEL)).filter((a) => B.starterSafe(zone, a)));
 			const pool = [];
 			for (const a of low.sort((x, y) => x.level - y.level || y.score - x.score || x.name.localeCompare(y.name))) {
 				if (pool.length >= STARTER_AREAS) break;

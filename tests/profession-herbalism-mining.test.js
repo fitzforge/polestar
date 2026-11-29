@@ -73,6 +73,14 @@ test('every step has a place for both factions, and every area holds both veins 
 	}
 });
 
+test('the first step offers every starting zone an area of its own a character below level 5 may roam (Shadowglen for a level 4 Night Elf)', () => {
+	const first = gathers()[0];
+	for (const zone of ['Elwynn Forest', 'Dun Morogh', 'Teldrassil', 'Durotar', 'Mulgore', 'Tirisfal Glades']) {
+		const own = first.lines.filter((l) => l.startsWith(`area ${zone} "`) && / starter( |$)/.test(l)).map((l) => Number(l.match(/ lvl (\d+)/)[1]));
+		assert.ok(own.some((lvl) => lvl < 5), `${zone}: a starting area's own below level 5 (levels ${own.join(', ') || 'none'})`);
+	}
+});
+
 test('both professions\' ranks: trained once both skills reach them, on one visit each time, never past a cap', () => {
 	const all = steps();
 	const at = { Mining: 1, Herbalism: 1 };
