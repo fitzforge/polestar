@@ -4042,7 +4042,7 @@ fn the_goblin_transponder_quest_is_done_whole_before_the_way_in_its_errand_first
 
 	// The Transponder's quest done (the item in the bags): no unlock steps.
 	let done = run(&pack, &k(&format!("{PAD}\n{PAD_SCRIPT}")), Opts { done: vec![1098, 90830, 90833], ..Default::default() }).remove(0);
-	assert_eq!(done["rows"], json!([]), "{}", serde_json::to_string(&done).unwrap());
+	assert!(strs(&done["rows"]).is_empty(), "no unlock steps: {}", serde_json::to_string(&done).unwrap());
 }
 
 fn strs(v: &Value) -> Vec<String> {
