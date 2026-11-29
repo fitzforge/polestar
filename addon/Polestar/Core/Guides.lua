@@ -156,9 +156,15 @@ ns.DirectTravelCost = directTravelCost
 -- `from` nil: the player where they stand, the way the arrow would take them:
 -- flights they know from here and the Hearthstone or a teleport when it pays
 -- (Nav.EstimateTravel's own player estimate); a point never counts those.
-function ns.TravelCost(from, to)
+-- `coarse` (the player only): kept by the player's coarse position for the
+-- next ranking of the same places (Nav.EstimateTravelCoarse).
+function ns.TravelCost(from, to, coarse)
 	local nav = ns.Nav
-	if nav and nav.EstimateTravel then
+	local estimate = coarse and from == nil and nav and nav.EstimateTravelCoarse
+	if estimate then
+		local ok, s = pcall(estimate, to)
+		if ok and type(s) == "number" then return s end
+	elseif nav and nav.EstimateTravel then
 		local ok, s = pcall(nav.EstimateTravel, from, to)
 		if ok and type(s) == "number" then return s end
 	end

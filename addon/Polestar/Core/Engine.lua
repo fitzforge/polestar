@@ -3461,7 +3461,8 @@ local function pickFor(goal)
 	if here then
 		for k = 1, math.min(Own.PLANNED, #list) do
 			local c = list[k]
-			local s = ns.TravelCost(nil, c) -- from where the player stands: flights, the Hearthstone
+			-- From where the player stands: flights, the Hearthstone; kept for the next step that ranks the same places.
+			local s = ns.TravelCost(nil, c, true)
 			if s then cost[c] = s end
 		end
 		table.sort(list, better)

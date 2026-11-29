@@ -150,6 +150,14 @@ end
 local function timed(fn, kind, where, ...)
 	-- ns.SafeCall's callers pass functions made anywhere (a module's method, a
 	-- follower): noted where they are called from, once each ("call ?" before).
+	-- A button's click (Theme/Widgets.lua W.Button, through SafeCall) goes by its label: "call click Search".
+	if kind == 4 and sites[fn] == nil then
+		local b = ...
+		if type(b) == "table" and rawget(b, "psClick") then
+			local label = b.Label and b.Label.GetText and b.Label:GetText()
+			sites[fn] = "click " .. ((type(label) == "string" and label ~= "") and label or "a button")
+		end
+	end
 	if kind == 4 and sites[fn] == nil and not ns.MadeAt(fn) then noteSite(fn) end
 	if kind == 3 and sites[fn] == nil and not ns.MadeAt(fn) then nameByFrame(fn, (...)) end
 	local d = depth + 1
