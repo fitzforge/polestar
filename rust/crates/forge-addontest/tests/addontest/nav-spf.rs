@@ -1025,6 +1025,31 @@ fn straying_more_than_25_yards_from_the_path_asks_again_at_most_every_2_seconds_
 	heads(&out["after"], (60.0, -200.0), (60.0, -600.0), "along the new path");
 }
 
+// 0.4.4 perf: a walk whose path starts away from the player (the maps snapped the start elsewhere: in a building, on a
+// ledge) left them "off the path" where they stood, and the same search was asked again every 2 seconds for as long as
+// they stayed. Standing where the last ask started, nothing is asked again; a few yards' walk asks at once.
+#[test]
+fn standing_where_the_last_search_started_asks_nothing_again_however_far_off_its_path() {
+	let out = run(r#"
+		local r = {}
+		nav.place(60, -200)
+		target(0, -600)
+		N.Sample()
+		-- The answer starts 60 yd away from the player: off the path from the first sample.
+		fake.resolve(0, -200, 0, -400, 0, -600)
+		for _ = 1, 10 do stub.advance(1); aim() end
+		r.still = calls()
+		nav.place(70, -200)
+		aim()
+		r.moved = calls()
+		local job = fake.last()
+		r.from = { floor(job.from.x), floor(job.from.y) }
+		emit(r)"#);
+	assert_eq!(out["still"], 1, "ten seconds standing where it was asked from: no search again");
+	assert_eq!(out["moved"], 2, "10 yards on: asked again at once");
+	assert_eq!(out["from"], json!([70, -200]));
+}
+
 // 0.3.5: on a walk of more than 2,000 yd a stray asks again at most every 10 seconds (each ask searches the whole walk;
 // a mounted player cutting corners re-asked every 2 s, ~1 MB of garbage a second); a stray long after the last ask
 // still asks at once, and a shorter walk keeps the 2 seconds (above).

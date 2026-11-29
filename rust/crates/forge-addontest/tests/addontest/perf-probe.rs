@@ -215,6 +215,54 @@ emit({ report = P.ReportText(), lines = P.ReportLines() })
 	assert!(lines.iter().any(|l| l.starts_with("  profiler: Polestar avg 0.25") && l.contains("most >10ms: OtherAddon 12")), "{lines:?}");
 }
 
+// Fitz's 0.4.4 probes: "timer ?" at 14 s in 35 minutes, the minimap route lines' driver, an OnUpdate script made after
+// login while the probe was off (no made-at name). Such a script goes by the frame it runs on, or that frame's nearest
+// named ancestor.
+#[test]
+fn an_onupdate_made_after_login_goes_by_its_frame_s_name() {
+	let out = run(
+		"",
+		r#"
+local host = CreateFrame("Frame", "PolestarTestHost")
+local child = CreateFrame("Frame", nil, host)
+child:SetScript("OnUpdate", Polestar.Safe(slow(3)))
+local own = CreateFrame("Frame", "PolestarTestOwn")
+own:SetScript("OnUpdate", Polestar.Safe(slow(2)))
+SlashCmdList.POLESTAR("perf")
+stub.advance(0.2)
+emit({ report = P.ReportText() })
+"#,
+	);
+	let report = out[0]["report"].as_str().unwrap();
+	assert!(report.contains("timer OnUpdate under PolestarTestHost"), "named by its nearest named ancestor: {report}");
+	assert!(report.contains("timer OnUpdate on PolestarTestOwn"), "named by its own frame: {report}");
+	assert!(!report.contains("timer ?"), "{report}");
+}
+
+// The game's addon profiler leaves clicks out; a button made with W.Button clicks through SafeCall, and the probe names
+// the click by the button's label.
+#[test]
+fn a_button_s_click_goes_by_its_label() {
+	let out = run(
+		"",
+		r#"
+local b = CreateFrame("Button")
+b.Label = b:CreateFontString()
+b.Label:SetText("Search")
+b.psClick = true
+local click = slow(4)
+b:SetScript("OnClick", function(self, ...) Polestar.SafeCall(click, self, ...) end)
+SlashCmdList.POLESTAR("perf")
+stub.RunScript(b, "OnClick", "LeftButton")
+stub.advance(0.1)
+emit({ report = P.ReportText() })
+"#,
+	);
+	let report = out[0]["report"].as_str().unwrap();
+	assert!(report.contains("call click Search"), "the click by its label: {report}");
+	assert!(!report.contains("call ?"), "{report}");
+}
+
 // #3640 (Fitz's 0.4.2.2 report): "timer ?" x3 and "call ?" with a 126.8 ms max, and a 416 ms frame with no name. The
 // OnUpdate scripts and tickers made as the addon loads (before anyone turns the probe on) and every ticker go by
 // where they were made; a SafeCall'd function by where it was called; a slow frame no handler accounts for says what
@@ -245,7 +293,7 @@ debugstack = at("UI/NameTargets.lua", 183)
 local f = CreateFrame("Frame")
 f:SetScript("OnUpdate", Polestar.Safe(slow(2.5)))
 stub.login()
--- After login: a ticker (named), and a plain ns.Safe made while the probe is off (gone soon, not noted).
+-- After login: a ticker (named), and a plain ns.Safe made while the probe is off (not noted: it goes by its frame).
 debugstack = at("Nav/Nav.lua", 322)
 Polestar.NewTicker(0.05, slow(2.4))
 debugstack = at("QoL/Breath.lua", 98)
@@ -275,8 +323,8 @@ emit({ report = P.ReportText() })
 	assert!(report.contains("timer Nav/Nav.lua:322 2.4 ms"), "a ticker by its line: {report}");
 	assert!(report.contains("call Nav/Nav.lua:211 2.8 ms"), "a SafeCall'd function by the line that called it: {report}");
 	assert!(report.contains("ms outside the handlers; loaded Polestar_Nav_EK"), "a slow frame outside the handlers says what loaded: {report}");
-	let unnamed = report.lines().filter(|l| l.contains(" ? ")).collect::<Vec<_>>();
-	assert!(!unnamed.is_empty() && unnamed.iter().all(|l| l.contains("timer ? 2.1")), "only the plain ns.Safe made after login with the probe off is unnamed: {unnamed:?}");
+	assert!(report.contains("timer OnUpdate on an unnamed frame 2.1"), "the plain ns.Safe made after login with the probe off goes by its frame: {report}");
+	assert!(!report.lines().any(|l| l.contains(" ? ")), "nothing unnamed: {report}");
 }
 
 #[test]

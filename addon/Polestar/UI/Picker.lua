@@ -2896,6 +2896,8 @@ function P.Redraw()
 end
 
 function P.Render()
+	-- Any draw makes one queued for the next frame (GUIDE_CHANGED, below) unneeded.
+	if win then win.psDrawQueued = nil end
 	shownSugg = nil
 	P.Redraw()
 end
@@ -3164,9 +3166,20 @@ function P.ShowQuest(id)
 	return true
 end
 
+-- A tab switch brings GUIDE_CHANGED and then, in the same frame,
+-- TABS_CHANGED: with the menu open, GUIDE_CHANGED's draw waits for the next
+-- frame, and TABS_CHANGED's, drawn at once, makes it unneeded (each draw
+-- redraws every card; two a switch were 30-60 ms each). With the menu closed
+-- P.Render draws nothing, so it runs at once. (The flag on the window: the
+-- main chunk is at its locals' limit.)
 ns.On("GUIDE_CHANGED", function(id)
 	remember(id)
-	P.Render()
+	if not (win and win:IsShown()) then return P.Render() end
+	if win.psDrawQueued then return end
+	win.psDrawQueued = true
+	ns.After(0, function()
+		if win.psDrawQueued then P.Render() end
+	end)
 end)
 ns.On("SETTING_CHANGED", function(path)
 	if path == "ui.pickerCollapsed" or path == "" or path == "ui" then P.Render() end
