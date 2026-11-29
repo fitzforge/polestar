@@ -48,8 +48,8 @@ zone Azeroth
 # book below level 20. Waypoints are Era-frame (`coords era`); the engine converts them where
 # Forever changed a map frame, and a map without an Era frame (Zephras Isle) compiles live.
 # About 6 hours of fishing in 9 gathering stretches; it gathers about 220 Raw Redgill, 210 Raw
-# Bristle Whisker Catfish, 200 Raw Longjaw Mud Snapper, 190 Raw Mithril Head Trout, 130 Raw
-# Rockscale Cod and 120 Oily Blackmouth.
+# Bristle Whisker Catfish, 200 Raw Longjaw Mud Snapper, 190 Raw Mithril Head Trout, 120 Oily
+# Blackmouth and 110 Raw Rockscale Cod.
 #
 # Cooking turns the fish into food: each recipe here is a vendor recipe whose fish the band you fish
 # then gives, the one with the best chance of a skill-up at each point (orange first, the one already
@@ -97,27 +97,21 @@ step Fish 50 Raw Brilliant Smallfish · Fishing: Professions tab (K by default)
   area Elwynn Forest "Stone Cairn Lake" lvl 9 count 1 lap 300 yield 12.0 items 6291,6289 only Alliance skill 1 at 73.0,61.8 77.5,61.0 84.9,56.2 82.1,51.2 69.9,48.5 66.4,57.6 72.1,61.4
   area Elwynn Forest "Mirror Lake" lvl 5 count 1 lap 300 yield 12.0 items 6291,6289 only Alliance skill 1 at 34.3,64.5 34.7,59.9 34.2,58.9 31.2,59.0 30.7,60.6 30.7,61.5
   area Elwynn Forest "Elwynn Forest" near lvl 1 count 1 lap 300 yield 12.0 items 6291,6289 only Alliance skill 1 nodes "School of Fish" at 53.9,14.6 53.3,14.9 53.0,15.9 53.3,16.8 53.9,17.2 54.5,16.8 54.8,15.9 54.5,14.9
-  area Teldrassil "Lake Al'Ameth" lvl 5 count 1 lap 300 yield 3.1 items 6303 only Alliance skill 1 at 51.2,76.1 60.1,72.9 60.7,72.1 61.6,70.3 61.7,67.7 61.3,65.8 60.2,64.6 51.4,73.1
   area Teldrassil "The Veiled Sea" lvl 1 count 1 lap 300 yield 3.1 items 6303 only Alliance skill 1 at 65.1,99.7 58.8,95.4 51.5,97.7
   area Teldrassil "Pools of Arlithrien" lvl 7 count 1 lap 300 yield 3.1 items 6303 only Alliance skill 1 at 42.8,67.8 42.8,67.7 40.2,58.6 38.7,65.4
   area Teldrassil "Wellspring River" lvl 10 count 1 lap 300 yield 3.1 items 6303 only Alliance skill 1 at 41.8,38.6 42.8,36.5 44.5,28.4 42.8,27.6
-  area Teldrassil "Wellspring Lake" lvl 1 count 1 lap 300 yield 3.1 items 6303 only Alliance skill 1 at 42.8,44.5 40.7,39.6 40.8,40.3
+  area Teldrassil "Wellspring Lake" lvl 8 count 1 lap 300 yield 3.1 items 6303 only Alliance skill 1 at 42.8,44.5 40.7,39.6 40.8,40.3
   area Zephras Isle "Shen'dar Village" near lvl 8 count 2 lap 300 yield 12.1 items 6291,6289 only Skyborne live skill 1 at 46.4,47.1 45.7,47.6 45.4,48.7 45.7,49.7 46.4,50.2 47.1,49.7 47.4,48.7 47.1,47.6
   area Zephras Isle "Windsong Lake" lvl 8 count 2 lap 300 yield 12.1 items 6291,6289 only Skyborne live skill 1 at 44.9,53.6 55.3,48.6 50.8,43.4 45.4,48.9
   area Dun Morogh "Iceflow Lake" lvl 8 count 2 lap 300 yield 12.4 items 6291,6289 only Alliance skill 1 at 35.5,39.1 34.9,39.4 34.6,40.3 34.9,41.2 35.5,41.5 36.0,41.2 36.3,40.3 36.0,39.4
   area Elwynn Forest "Crystal Lake" lvl 8 count 9 lap 300 yield 12.2 items 6291,6289 only Alliance skill 1 at 47.1,66.8 49.8,65.4 49.6,63.0 48.9,61.8 39.0,64.4 38.8,65.8
   area Elwynn Forest "Mirror Lake" lvl 8 count 1 lap 300 yield 12.0 items 6291,6289 only Alliance skill 1 at 34.3,64.5 34.7,59.9 34.2,58.9 31.2,59.0 30.7,60.6 30.7,61.5
   area Elwynn Forest "Elwynn Forest" near lvl 8 count 1 lap 300 yield 12.0 items 6291,6289 only Alliance skill 1 nodes "School of Fish" at 53.9,14.6 53.3,14.9 53.0,15.9 53.3,16.8 53.9,17.2 54.5,16.8 54.8,15.9 54.5,14.9
-  area Teldrassil "Lake Al'Ameth" lvl 8 count 1 lap 300 yield 3.1 items 6303 only Alliance skill 1 at 51.2,76.1 60.1,72.9 60.7,72.1 61.6,70.3 61.7,67.7 61.3,65.8 60.2,64.6 51.4,73.1
   area Teldrassil "The Veiled Sea" lvl 8 count 1 lap 300 yield 3.1 items 6303 only Alliance skill 1 at 65.1,99.7 58.8,95.4 51.5,97.7
   area Teldrassil "Pools of Arlithrien" lvl 8 count 1 lap 300 yield 3.1 items 6303 only Alliance skill 1 at 42.8,67.8 42.8,67.7 40.2,58.6 38.7,65.4
-  area Teldrassil "Wellspring Lake" lvl 8 count 1 lap 300 yield 3.1 items 6303 only Alliance skill 1 at 42.8,44.5 40.7,39.6 40.8,40.3
   area Mulgore "Stonebull Lake" lvl 1 count 2 lap 300 yield 12.2 items 6291,6289 only Horde skill 1 at 47.0,65.6 55.8,55.0 50.4,49.3 44.9,52.9 41.9,60.4
-  area Durotar "Southfury River" lvl 9 count 1 lap 300 yield 2.5 items 6303 only Horde skill 1 at 38.8,73.9 37.3,16.9 36.4,3.1 36.1,2.3 34.6,28.1 33.9,43.1 34.0,49.8 36.0,60.8 38.0,69.8
-  area Durotar "Darkspear Strand" lvl 1 count 1 lap 300 yield 2.5 items 6303 only Horde skill 1 at 50.4,92.8 58.7,74.1 44.9,82.8 44.9,84.4 45.0,84.9 47.9,89.8
-  area Durotar "Bladefist Bay" lvl 1 count 1 lap 300 yield 2.5 items 6303 only Horde skill 1 at 63.6,19.8 67.3,12.5 66.7,12.5 61.8,12.3 59.9,13.1 59.4,13.6 60.7,19.3
   area Durotar "The Great Sea" lvl 1 count 1 lap 300 yield 2.5 items 6303 only Horde skill 1 at 69.5,13.5 69.6,13.5 68.9,12.9 67.0,12.6 66.4,12.7 66.7,13.0 66.9,13.1
-  area Durotar "Scuttle Coast" lvl 5 count 1 lap 300 yield 2.5 items 6303 only Horde skill 1 at 62.9,40.1 60.3,41.7 59.2,45.6 60.3,49.6 62.9,51.2 65.5,49.6 66.6,45.6 65.5,41.7
+  area Durotar "Scuttle Coast" lvl 6 count 1 lap 300 yield 2.5 items 6303 only Horde skill 1 at 62.9,40.1 60.3,41.7 59.2,45.6 60.3,49.6 62.9,51.2 65.5,49.6 66.6,45.6 65.5,41.7
   area Mulgore "Winterhoof Water Well" lvl 1 count 1 lap 300 yield 12.0 items 6291,6289 only Horde skill 1 at 55.9,64.9 55.1,63.3 52.5,64.4
   area Mulgore "Wildmane Water Well" lvl 8 count 1 lap 300 yield 12.0 items 6291,6289 only Horde skill 1 at 43.8,17.1 41.9,11.8 40.5,14.4
   area Mulgore "Thunderhorn Water Well" lvl 7 count 1 lap 300 yield 12.0 items 6291,6289 only Horde skill 1 at 45.6,48.7 43.7,42.6 44.1,48.8
@@ -126,8 +120,6 @@ step Fish 50 Raw Brilliant Smallfish · Fishing: Professions tab (K by default)
   area Tirisfal Glades "Whispering Shore" lvl 1 count 1 lap 300 yield 8.4 items 6291,6289 only Horde skill 1 at 34.1,40.2 29.7,29.8 29.0,28.4 29.4,29.3 29.8,30.6 30.7,35.0 32.3,36.9 33.3,38.9
   area Tirisfal Glades "Stillwater Pond" lvl 6 count 1 lap 300 yield 8.4 items 6291,6289 only Horde skill 1 at 50.7,56.5 52.0,54.6 52.8,51.6 52.9,45.2 51.9,44.4 49.6,43.6 46.2,47.4 44.4,51.2 46.4,54.7
   area Tirisfal Glades "The North Coast" lvl 8 count 1 lap 300 yield 8.4 items 6291,6289 only Horde skill 1 at 61.7,32.3 61.9,24.8 59.3,30.5
-  area Durotar "Darkspear Strand" lvl 8 count 1 lap 300 yield 2.5 items 6303 only Horde skill 1 at 50.4,92.8 58.7,74.1 44.9,82.8 44.9,84.4 45.0,84.9 47.9,89.8
-  area Durotar "Bladefist Bay" lvl 8 count 1 lap 300 yield 2.5 items 6303 only Horde skill 1 at 63.6,19.8 67.3,12.5 66.7,12.5 61.8,12.3 59.9,13.1 59.4,13.6 60.7,19.3
   area Durotar "The Great Sea" lvl 8 count 1 lap 300 yield 2.5 items 6303 only Horde skill 1 at 69.5,13.5 69.6,13.5 68.9,12.9 67.0,12.6 66.4,12.7 66.7,13.0 66.9,13.1
   area Durotar "Scuttle Coast" lvl 8 count 1 lap 300 yield 2.5 items 6303 only Horde skill 1 at 62.9,40.1 60.3,41.7 59.2,45.6 60.3,49.6 62.9,51.2 65.5,49.6 66.6,45.6 65.5,41.7
   area Mulgore "Stonebull Lake" lvl 8 count 2 lap 300 yield 12.2 items 6291,6289 only Horde skill 1 at 47.0,65.6 55.8,55.0 50.4,49.3 44.9,52.9 41.9,60.4
@@ -187,27 +179,21 @@ step Fish until Fishing 50 · Fishing: Professions tab (K by default)
   area Elwynn Forest "Stone Cairn Lake" lvl 9 count 1 lap 300 gain 20.0 items 6291,6289 only Alliance skill 1 at 73.0,61.8 77.5,61.0 84.9,56.2 82.1,51.2 69.9,48.5 66.4,57.6 72.1,61.4
   area Elwynn Forest "Mirror Lake" lvl 5 count 1 lap 300 gain 20.0 items 6291,6289 only Alliance skill 1 at 34.3,64.5 34.7,59.9 34.2,58.9 31.2,59.0 30.7,60.6 30.7,61.5
   area Elwynn Forest "Elwynn Forest" near lvl 1 count 1 lap 300 gain 20.0 items 6291,6289 only Alliance skill 1 nodes "School of Fish" at 53.9,14.6 53.3,14.9 53.0,15.9 53.3,16.8 53.9,17.2 54.5,16.8 54.8,15.9 54.5,14.9
-  area Teldrassil "Lake Al'Ameth" lvl 5 count 1 lap 300 gain 20.0 items 6303 only Alliance skill 1 at 51.2,76.1 60.1,72.9 60.7,72.1 61.6,70.3 61.7,67.7 61.3,65.8 60.2,64.6 51.4,73.1
   area Teldrassil "The Veiled Sea" lvl 1 count 1 lap 300 gain 20.0 items 6303 only Alliance skill 1 at 65.1,99.7 58.8,95.4 51.5,97.7
   area Teldrassil "Pools of Arlithrien" lvl 7 count 1 lap 300 gain 20.0 items 6303 only Alliance skill 1 at 42.8,67.8 42.8,67.7 40.2,58.6 38.7,65.4
   area Teldrassil "Wellspring River" lvl 10 count 1 lap 300 gain 20.0 items 6303 only Alliance skill 1 at 41.8,38.6 42.8,36.5 44.5,28.4 42.8,27.6
-  area Teldrassil "Wellspring Lake" lvl 1 count 1 lap 300 gain 20.0 items 6303 only Alliance skill 1 at 42.8,44.5 40.7,39.6 40.8,40.3
+  area Teldrassil "Wellspring Lake" lvl 8 count 1 lap 300 gain 20.0 items 6303 only Alliance skill 1 at 42.8,44.5 40.7,39.6 40.8,40.3
   area Zephras Isle "Shen'dar Village" near lvl 8 count 2 lap 300 gain 20.0 items 6291,6289 only Skyborne live skill 1 at 46.4,47.1 45.7,47.6 45.4,48.7 45.7,49.7 46.4,50.2 47.1,49.7 47.4,48.7 47.1,47.6
   area Zephras Isle "Windsong Lake" lvl 8 count 2 lap 300 gain 20.0 items 6291,6289 only Skyborne live skill 1 at 44.9,53.6 55.3,48.6 50.8,43.4 45.4,48.9
   area Dun Morogh "Iceflow Lake" lvl 8 count 2 lap 300 gain 20.0 items 6291,6289 only Alliance skill 1 at 35.5,39.1 34.9,39.4 34.6,40.3 34.9,41.2 35.5,41.5 36.0,41.2 36.3,40.3 36.0,39.4
   area Elwynn Forest "Crystal Lake" lvl 8 count 9 lap 300 gain 20.0 items 6291,6289 only Alliance skill 1 at 47.1,66.8 49.8,65.4 49.6,63.0 48.9,61.8 39.0,64.4 38.8,65.8
   area Elwynn Forest "Mirror Lake" lvl 8 count 1 lap 300 gain 20.0 items 6291,6289 only Alliance skill 1 at 34.3,64.5 34.7,59.9 34.2,58.9 31.2,59.0 30.7,60.6 30.7,61.5
   area Elwynn Forest "Elwynn Forest" near lvl 8 count 1 lap 300 gain 20.0 items 6291,6289 only Alliance skill 1 nodes "School of Fish" at 53.9,14.6 53.3,14.9 53.0,15.9 53.3,16.8 53.9,17.2 54.5,16.8 54.8,15.9 54.5,14.9
-  area Teldrassil "Lake Al'Ameth" lvl 8 count 1 lap 300 gain 20.0 items 6303 only Alliance skill 1 at 51.2,76.1 60.1,72.9 60.7,72.1 61.6,70.3 61.7,67.7 61.3,65.8 60.2,64.6 51.4,73.1
   area Teldrassil "The Veiled Sea" lvl 8 count 1 lap 300 gain 20.0 items 6303 only Alliance skill 1 at 65.1,99.7 58.8,95.4 51.5,97.7
   area Teldrassil "Pools of Arlithrien" lvl 8 count 1 lap 300 gain 20.0 items 6303 only Alliance skill 1 at 42.8,67.8 42.8,67.7 40.2,58.6 38.7,65.4
-  area Teldrassil "Wellspring Lake" lvl 8 count 1 lap 300 gain 20.0 items 6303 only Alliance skill 1 at 42.8,44.5 40.7,39.6 40.8,40.3
   area Mulgore "Stonebull Lake" lvl 1 count 2 lap 300 gain 20.0 items 6291,6289 only Horde skill 1 at 47.0,65.6 55.8,55.0 50.4,49.3 44.9,52.9 41.9,60.4
-  area Durotar "Southfury River" lvl 9 count 1 lap 300 gain 20.0 items 6303 only Horde skill 1 at 38.8,73.9 37.3,16.9 36.4,3.1 36.1,2.3 34.6,28.1 33.9,43.1 34.0,49.8 36.0,60.8 38.0,69.8
-  area Durotar "Darkspear Strand" lvl 1 count 1 lap 300 gain 20.0 items 6303 only Horde skill 1 at 50.4,92.8 58.7,74.1 44.9,82.8 44.9,84.4 45.0,84.9 47.9,89.8
-  area Durotar "Bladefist Bay" lvl 1 count 1 lap 300 gain 20.0 items 6303 only Horde skill 1 at 63.6,19.8 67.3,12.5 66.7,12.5 61.8,12.3 59.9,13.1 59.4,13.6 60.7,19.3
   area Durotar "The Great Sea" lvl 1 count 1 lap 300 gain 20.0 items 6303 only Horde skill 1 at 69.5,13.5 69.6,13.5 68.9,12.9 67.0,12.6 66.4,12.7 66.7,13.0 66.9,13.1
-  area Durotar "Scuttle Coast" lvl 5 count 1 lap 300 gain 20.0 items 6303 only Horde skill 1 at 62.9,40.1 60.3,41.7 59.2,45.6 60.3,49.6 62.9,51.2 65.5,49.6 66.6,45.6 65.5,41.7
+  area Durotar "Scuttle Coast" lvl 6 count 1 lap 300 gain 20.0 items 6303 only Horde skill 1 at 62.9,40.1 60.3,41.7 59.2,45.6 60.3,49.6 62.9,51.2 65.5,49.6 66.6,45.6 65.5,41.7
   area Mulgore "Winterhoof Water Well" lvl 1 count 1 lap 300 gain 20.0 items 6291,6289 only Horde skill 1 at 55.9,64.9 55.1,63.3 52.5,64.4
   area Mulgore "Wildmane Water Well" lvl 8 count 1 lap 300 gain 20.0 items 6291,6289 only Horde skill 1 at 43.8,17.1 41.9,11.8 40.5,14.4
   area Mulgore "Thunderhorn Water Well" lvl 7 count 1 lap 300 gain 20.0 items 6291,6289 only Horde skill 1 at 45.6,48.7 43.7,42.6 44.1,48.8
@@ -216,8 +202,6 @@ step Fish until Fishing 50 · Fishing: Professions tab (K by default)
   area Tirisfal Glades "Whispering Shore" lvl 1 count 1 lap 300 gain 20.0 items 6291,6289 only Horde skill 1 at 34.1,40.2 29.7,29.8 29.0,28.4 29.4,29.3 29.8,30.6 30.7,35.0 32.3,36.9 33.3,38.9
   area Tirisfal Glades "Stillwater Pond" lvl 6 count 1 lap 300 gain 20.0 items 6291,6289 only Horde skill 1 at 50.7,56.5 52.0,54.6 52.8,51.6 52.9,45.2 51.9,44.4 49.6,43.6 46.2,47.4 44.4,51.2 46.4,54.7
   area Tirisfal Glades "The North Coast" lvl 8 count 1 lap 300 gain 20.0 items 6291,6289 only Horde skill 1 at 61.7,32.3 61.9,24.8 59.3,30.5
-  area Durotar "Darkspear Strand" lvl 8 count 1 lap 300 gain 20.0 items 6303 only Horde skill 1 at 50.4,92.8 58.7,74.1 44.9,82.8 44.9,84.4 45.0,84.9 47.9,89.8
-  area Durotar "Bladefist Bay" lvl 8 count 1 lap 300 gain 20.0 items 6303 only Horde skill 1 at 63.6,19.8 67.3,12.5 66.7,12.5 61.8,12.3 59.9,13.1 59.4,13.6 60.7,19.3
   area Durotar "The Great Sea" lvl 8 count 1 lap 300 gain 20.0 items 6303 only Horde skill 1 at 69.5,13.5 69.6,13.5 68.9,12.9 67.0,12.6 66.4,12.7 66.7,13.0 66.9,13.1
   area Durotar "Scuttle Coast" lvl 8 count 1 lap 300 gain 20.0 items 6303 only Horde skill 1 at 62.9,40.1 60.3,41.7 59.2,45.6 60.3,49.6 62.9,51.2 65.5,49.6 66.6,45.6 65.5,41.7
   area Mulgore "Stonebull Lake" lvl 8 count 2 lap 300 gain 20.0 items 6291,6289 only Horde skill 1 at 47.0,65.6 55.8,55.0 50.4,49.3 44.9,52.9 41.9,60.4
@@ -252,17 +236,13 @@ step Fish 50 Raw Slitherskin Mackerel · Fishing: Professions tab (K by default)
   tip For 50 Slitherskin Mackerel.
   collect 6303 x50 gather Fishing 1
   area Teldrassil "Rut'theran Village" near lvl 1 count 2 lap 300 yield 19.2 items 6303 only Alliance skill 1 at 55.3,92.5 53.8,93.4 53.2,95.5 53.8,97.7 55.3,98.6 56.7,97.7 57.3,95.5 56.7,93.4
-  area Teldrassil "Lake Al'Ameth" lvl 5 count 1 lap 300 yield 14.5 items 6303 only Alliance skill 1 at 51.2,76.1 60.1,72.9 60.7,72.1 61.6,70.3 61.7,67.7 61.3,65.8 60.2,64.6 51.4,73.1
   area Teldrassil "The Veiled Sea" lvl 1 count 1 lap 300 yield 14.5 items 6303 only Alliance skill 1 at 65.1,99.7 58.8,95.4 51.5,97.7
   area Teldrassil "Pools of Arlithrien" lvl 7 count 1 lap 300 yield 14.5 items 6303 only Alliance skill 1 at 42.8,67.8 42.8,67.7 40.2,58.6 38.7,65.4
   area Teldrassil "Wellspring River" lvl 10 count 1 lap 300 yield 14.5 items 6303 only Alliance skill 1 at 41.8,38.6 42.8,36.5 44.5,28.4 42.8,27.6
-  area Teldrassil "Wellspring Lake" lvl 1 count 1 lap 300 yield 14.5 items 6303 only Alliance skill 1 at 42.8,44.5 40.7,39.6 40.8,40.3
-  area Durotar "Kolkar Crag" near lvl 5 count 1 lap 300 yield 19.7 items 6303 only Horde skill 1 at 53.5,82.4 53.1,82.6 52.9,83.3 53.1,83.9 53.5,84.1 53.9,83.9 54.0,83.3 53.9,82.6
-  area Durotar "Southfury River" lvl 9 count 1 lap 300 yield 15.3 items 6303 only Horde skill 1 at 38.8,73.9 37.3,16.9 36.4,3.1 36.1,2.3 34.6,28.1 33.9,43.1 34.0,49.8 36.0,60.8 38.0,69.8
-  area Durotar "Darkspear Strand" lvl 1 count 1 lap 300 yield 15.3 items 6303 only Horde skill 1 at 50.4,92.8 58.7,74.1 44.9,82.8 44.9,84.4 45.0,84.9 47.9,89.8
-  area Durotar "Bladefist Bay" lvl 1 count 1 lap 300 yield 15.3 items 6303 only Horde skill 1 at 63.6,19.8 67.3,12.5 66.7,12.5 61.8,12.3 59.9,13.1 59.4,13.6 60.7,19.3
+  area Teldrassil "Wellspring Lake" lvl 8 count 1 lap 300 yield 14.5 items 6303 only Alliance skill 1 at 42.8,44.5 40.7,39.6 40.8,40.3
+  area Durotar "Darkspear Strand" lvl 5 count 1 lap 300 yield 19.7 items 6303 only Horde skill 1 at 53.1,83.9 53.5,83.8 54.7,81.7 58.6,73.9
   area Durotar "The Great Sea" lvl 1 count 1 lap 300 yield 15.3 items 6303 only Horde skill 1 at 69.5,13.5 69.6,13.5 68.9,12.9 67.0,12.6 66.4,12.7 66.7,13.0 66.9,13.1
-  area Durotar "Scuttle Coast" lvl 5 count 1 lap 300 yield 15.3 items 6303 only Horde skill 1 at 62.9,40.1 60.3,41.7 59.2,45.6 60.3,49.6 62.9,51.2 65.5,49.6 66.6,45.6 65.5,41.7
+  area Durotar "Scuttle Coast" lvl 6 count 1 lap 300 yield 15.3 items 6303 only Horde skill 1 at 62.9,40.1 60.3,41.7 59.2,45.6 60.3,49.6 62.9,51.2 65.5,49.6 66.6,45.6 65.5,41.7
   area Tirisfal Glades "Whispering Shore" lvl 1 count 1 lap 300 yield 2.2 items 6291,6289 only Horde skill 1 at 34.1,40.2 29.7,29.8 29.0,28.4 29.4,29.3 29.8,30.6 30.7,35.0 32.3,36.9 33.3,38.9
   area Tirisfal Glades "Stillwater Pond" lvl 6 count 1 lap 300 yield 2.2 items 6291,6289 only Horde skill 1 at 50.7,56.5 52.0,54.6 52.8,51.6 52.9,45.2 51.9,44.4 49.6,43.6 46.2,47.4 44.4,51.2 46.4,54.7
   area Tirisfal Glades "The North Coast" lvl 8 count 1 lap 300 yield 2.2 items 6291,6289 only Horde skill 1 at 61.7,32.3 61.9,24.8 59.3,30.5
@@ -311,17 +291,13 @@ step Fish until Fishing 75 · Fishing: Professions tab (K by default)
   only NightElf,Orc,Troll
   tip Fishing 75 first: the next waters need it.
   area Teldrassil "Rut'theran Village" near lvl 1 count 2 lap 300 gain 20.0 items 6303 only Alliance skill 1 at 55.3,92.5 53.8,93.4 53.2,95.5 53.8,97.7 55.3,98.6 56.7,97.7 57.3,95.5 56.7,93.4
-  area Teldrassil "Lake Al'Ameth" lvl 5 count 1 lap 300 gain 20.0 items 6303 only Alliance skill 1 at 51.2,76.1 60.1,72.9 60.7,72.1 61.6,70.3 61.7,67.7 61.3,65.8 60.2,64.6 51.4,73.1
   area Teldrassil "The Veiled Sea" lvl 1 count 1 lap 300 gain 20.0 items 6303 only Alliance skill 1 at 65.1,99.7 58.8,95.4 51.5,97.7
   area Teldrassil "Pools of Arlithrien" lvl 7 count 1 lap 300 gain 20.0 items 6303 only Alliance skill 1 at 42.8,67.8 42.8,67.7 40.2,58.6 38.7,65.4
   area Teldrassil "Wellspring River" lvl 10 count 1 lap 300 gain 20.0 items 6303 only Alliance skill 1 at 41.8,38.6 42.8,36.5 44.5,28.4 42.8,27.6
-  area Teldrassil "Wellspring Lake" lvl 1 count 1 lap 300 gain 20.0 items 6303 only Alliance skill 1 at 42.8,44.5 40.7,39.6 40.8,40.3
-  area Durotar "Kolkar Crag" near lvl 5 count 1 lap 300 gain 20.0 items 6303 only Horde skill 1 at 53.5,82.4 53.1,82.6 52.9,83.3 53.1,83.9 53.5,84.1 53.9,83.9 54.0,83.3 53.9,82.6
-  area Durotar "Southfury River" lvl 9 count 1 lap 300 gain 20.0 items 6303 only Horde skill 1 at 38.8,73.9 37.3,16.9 36.4,3.1 36.1,2.3 34.6,28.1 33.9,43.1 34.0,49.8 36.0,60.8 38.0,69.8
-  area Durotar "Darkspear Strand" lvl 1 count 1 lap 300 gain 20.0 items 6303 only Horde skill 1 at 50.4,92.8 58.7,74.1 44.9,82.8 44.9,84.4 45.0,84.9 47.9,89.8
-  area Durotar "Bladefist Bay" lvl 1 count 1 lap 300 gain 20.0 items 6303 only Horde skill 1 at 63.6,19.8 67.3,12.5 66.7,12.5 61.8,12.3 59.9,13.1 59.4,13.6 60.7,19.3
+  area Teldrassil "Wellspring Lake" lvl 8 count 1 lap 300 gain 20.0 items 6303 only Alliance skill 1 at 42.8,44.5 40.7,39.6 40.8,40.3
+  area Durotar "Darkspear Strand" lvl 5 count 1 lap 300 gain 20.0 items 6303 only Horde skill 1 at 53.1,83.9 53.5,83.8 54.7,81.7 58.6,73.9
   area Durotar "The Great Sea" lvl 1 count 1 lap 300 gain 20.0 items 6303 only Horde skill 1 at 69.5,13.5 69.6,13.5 68.9,12.9 67.0,12.6 66.4,12.7 66.7,13.0 66.9,13.1
-  area Durotar "Scuttle Coast" lvl 5 count 1 lap 300 gain 20.0 items 6303 only Horde skill 1 at 62.9,40.1 60.3,41.7 59.2,45.6 60.3,49.6 62.9,51.2 65.5,49.6 66.6,45.6 65.5,41.7
+  area Durotar "Scuttle Coast" lvl 6 count 1 lap 300 gain 20.0 items 6303 only Horde skill 1 at 62.9,40.1 60.3,41.7 59.2,45.6 60.3,49.6 62.9,51.2 65.5,49.6 66.6,45.6 65.5,41.7
   area Tirisfal Glades "Whispering Shore" lvl 1 count 1 lap 300 gain 20.0 items 6291,6289 only Horde skill 1 at 34.1,40.2 29.7,29.8 29.0,28.4 29.4,29.3 29.8,30.6 30.7,35.0 32.3,36.9 33.3,38.9
   area Tirisfal Glades "Stillwater Pond" lvl 6 count 1 lap 300 gain 20.0 items 6291,6289 only Horde skill 1 at 50.7,56.5 52.0,54.6 52.8,51.6 52.9,45.2 51.9,44.4 49.6,43.6 46.2,47.4 44.4,51.2 46.4,54.7
   area Tirisfal Glades "The North Coast" lvl 8 count 1 lap 300 gain 20.0 items 6291,6289 only Horde skill 1 at 61.7,32.3 61.9,24.8 59.3,30.5
@@ -350,9 +326,7 @@ step Fish 25 Raw Longjaw Mud Snapper · Fishing: Professions tab (K by default)
   area The Barrens "The Forgotten Pools" lvl 10 count 4 lap 300 yield 7.8 items 6522,6289 only Horde skill 75 nodes "School of Deviate Fish" at 45.1,24.1 45.2,23.6 45.1,21.5 45.0,21.7
   area The Barrens "Lushwater Oasis" lvl 12 count 2 lap 300 yield 5.2 items 6522,6289 only Horde skill 75 nodes "School of Deviate Fish" at 46.4,37.2 46.1,37.3 46.0,37.7 46.1,38.1 46.4,38.2 46.6,38.1 46.7,37.7 46.6,37.3
   area The Barrens "The Merchant Coast" lvl 10 count 3 lap 300 yield 4.9 items 6522,6289 only Horde skill 75 at 63.0,50.9 65.0,47.3 63.1,50.2
-  area The Barrens "Southfury River" lvl 10 count 1 lap 300 yield 4.9 items 6522,6289 only Horde skill 75 at 64.1,29.9 64.4,6.9 64.4,5.3 63.8,1.4 62.4,20.5 63.1,25.9 63.4,27.4
-  area The Barrens "The Great Sea" lvl 10 count 1 lap 300 yield 4.9 items 6522,6289 only Horde skill 75 at 74.6,55.8 74.7,55.7 74.4,52.6 74.2,51.7 73.6,49.4 73.1,48.7 72.7,48.1 72.1,47.2 71.8,46.8
-  area Silverpine Forest "Lordamere Lake" lvl 15 count 7 lap 300 yield 10.5 items 6289,21071 only Horde skill 75 nodes "Floating Debris,Sagefish School" at 69.5,43.8 75.8,29.6 76.4,14.4 76.3,12.8 75.1,11.1 72.8,9.8 72.6,9.7 67.4,12.6 58.3,34.4 58.4,35.6
+  area Silverpine Forest "Lordamere Lake" lvl 15 count 7 lap 300 yield 10.5 items 6289,21071 only Horde skill 75 nodes "Floating Debris,Sagefish School" at 59.3,36.2 71.5,24.3 68.0,13.3 58.3,34.5 58.4,35.4 58.5,35.7
   area Silverpine Forest "Fenris Isle" lvl 15 count 10 lap 300 yield 9.4 items 6289,21071 only Horde skill 75 nodes "Floating Debris,Sagefish School" at 69.3,46.1 67.5,38.2 65.1,34.2 64.0,32.8 57.1,30.5 58.3,34.7 59.6,36.6
   area Silverpine Forest "The Shining Strand" lvl 13 count 7 lap 300 yield 4.5 items 21071,6289 only Horde skill 75 nodes "Floating Debris,Sagefish School" at 56.4,27.2 61.2,16.8 62.4,13.6 62.0,13.4 56.1,18.8
   area Silverpine Forest "North Tide's Run" lvl 10 count 3 lap 300 yield 4.5 items 6358,6289 only Horde skill 75 nodes "Floating Debris,Oily Blackmouth School" at 31.9,19.2 33.4,18.7 33.7,16.0 32.2,15.0
@@ -413,9 +387,7 @@ step Fish until Fishing 130 · Fishing: Professions tab (K by default)
   area The Barrens "The Forgotten Pools" lvl 10 count 4 lap 300 gain 9.6 items 6522,6289 only Horde skill 75 nodes "School of Deviate Fish" at 45.1,24.1 45.2,23.6 45.1,21.5 45.0,21.7
   area The Barrens "Lushwater Oasis" lvl 12 count 2 lap 300 gain 9.6 items 6522,6289 only Horde skill 75 nodes "School of Deviate Fish" at 46.4,37.2 46.1,37.3 46.0,37.7 46.1,38.1 46.4,38.2 46.6,38.1 46.7,37.7 46.6,37.3
   area The Barrens "The Merchant Coast" lvl 10 count 3 lap 300 gain 9.6 items 6522,6289 only Horde skill 75 at 63.0,50.9 65.0,47.3 63.1,50.2
-  area The Barrens "Southfury River" lvl 10 count 1 lap 300 gain 9.6 items 6522,6289 only Horde skill 75 at 64.1,29.9 64.4,6.9 64.4,5.3 63.8,1.4 62.4,20.5 63.1,25.9 63.4,27.4
-  area The Barrens "The Great Sea" lvl 10 count 1 lap 300 gain 9.6 items 6522,6289 only Horde skill 75 at 74.6,55.8 74.7,55.7 74.4,52.6 74.2,51.7 73.6,49.4 73.1,48.7 72.7,48.1 72.1,47.2 71.8,46.8
-  area Silverpine Forest "Lordamere Lake" lvl 15 count 7 lap 300 gain 9.6 items 6289,21071 only Horde skill 75 nodes "Floating Debris,Sagefish School" at 69.5,43.8 75.8,29.6 76.4,14.4 76.3,12.8 75.1,11.1 72.8,9.8 72.6,9.7 67.4,12.6 58.3,34.4 58.4,35.6
+  area Silverpine Forest "Lordamere Lake" lvl 15 count 7 lap 300 gain 9.6 items 6289,21071 only Horde skill 75 nodes "Floating Debris,Sagefish School" at 59.3,36.2 71.5,24.3 68.0,13.3 58.3,34.5 58.4,35.4 58.5,35.7
   area Silverpine Forest "Fenris Isle" lvl 15 count 10 lap 300 gain 9.6 items 6289,21071 only Horde skill 75 nodes "Floating Debris,Sagefish School" at 69.3,46.1 67.5,38.2 65.1,34.2 64.0,32.8 57.1,30.5 58.3,34.7 59.6,36.6
   area Silverpine Forest "The Shining Strand" lvl 13 count 7 lap 300 gain 9.6 items 21071,6289 only Horde skill 75 nodes "Floating Debris,Sagefish School" at 56.4,27.2 61.2,16.8 62.4,13.6 62.0,13.4 56.1,18.8
   area Silverpine Forest "North Tide's Run" lvl 10 count 3 lap 300 gain 9.6 items 6358,6289 only Horde skill 75 nodes "Floating Debris,Oily Blackmouth School" at 31.9,19.2 33.4,18.7 33.7,16.0 32.2,15.0
@@ -457,10 +429,10 @@ step Fish 28 Raw Longjaw Mud Snapper · Fishing: Professions tab (K by default)
   area Darkshore "Cliffspring River" lvl 10 count 5 lap 300 yield 4.0 items 12238,6289 only Alliance skill 50 nodes "Floating Debris,Oily Blackmouth School" at 53.6,33.2 51.3,20.7 49.8,19.9 47.3,19.6
   area Darkshore "Wildbend River" lvl 10 count 1 lap 300 yield 5.4 items 12238,6289 only Alliance skill 50 at 41.1,74.5 41.3,71.6 40.1,73.9 40.2,74.2
   area Ashenvale "Mystral Lake" lvl 24 count 4 lap 300 yield 4.5 items 21071,6308 only Alliance skill 125 nodes "Sagefish School" at 53.3,71.9 49.0,67.5 48.8,67.5 43.9,70.3
-  area Ashenvale "The Zoram Strand" lvl 20 count 1 lap 300 yield 4.5 items 6308,6289 only Alliance skill 125 at 13.5,29.3 15.0,27.2 15.3,24.2 15.3,23.0 10.9,10.0 10.2,9.8 5.7,10.1 4.8,12.3 4.2,14.2 6.9,20.8
-  area Ashenvale "Southfury River" lvl 18 count 1 lap 300 yield 4.5 items 6308,6289 only Alliance skill 125 at 94.4,49.6 95.0,49.2 97.0,46.8 98.2,45.5 99.3,41.1 100.0,38.5
-  area Ashenvale "Fallen Sky Lake" lvl 18 count 1 lap 300 yield 4.5 items 6308,6289 only Alliance skill 125 at 65.2,89.1 68.0,86.6 67.6,86.4 66.0,87.2
+  area Ashenvale "The Zoram Strand" lvl 19 count 1 lap 300 yield 4.5 items 6308,6289 only Alliance skill 125 at 11.1,15.4 8.0,17.3 6.7,22.1 8.0,26.8 11.1,28.8 14.3,26.8 15.6,22.1 14.3,17.3
+  area Ashenvale "Fallen Sky Lake" lvl 26 count 1 lap 300 yield 4.5 items 6308,6289 only Alliance skill 125 at 65.7,89.4 66.1,79.5 63.2,76.8
   area Ashenvale "Night Run" lvl 26 count 1 lap 300 yield 4.5 items 6308,6289 skill 125 at 66.5,57.3 67.6,56.9 69.8,54.0 71.8,49.6 65.8,46.8 65.2,50.0 64.9,55.8
+  area Ashenvale "Falfarren River" lvl 18 count 1 lap 300 yield 4.5 items 21071,6308 only Alliance skill 125 nodes "Sagefish School" at 60.5,75.8 63.6,69.9 64.3,68.4 63.4,69.2
   area Stonetalon Mountains "Mirkfallon Lake" lvl 15 count 8 lap 300 yield 4.7 items 6308,21071 skill 125 nodes "Floating Wreckage,Sagefish School" at 46.1,42.4 50.8,41.5 50.6,41.0 47.8,37.4
   area Stonetalon Mountains "Blackwolf River" lvl 19 count 16 lap 300 yield 1.7 items 6359 skill 125 nodes "Floating Wreckage,Oil Spill" at 73.1,58.1 73.9,56.8 73.8,56.0 72.2,50.4 68.0,50.3 63.2,51.3 63.6,52.3 64.8,53.4
   area Stormwind City "Stormwind City" near lvl 1 count 15 lap 300 yield 10.6 items 6289 only Alliance skill 50 at 65.3,89.9 73.8,81.0 63.8,50.2 6.3,27.9 0.0,40.0
@@ -471,9 +443,7 @@ step Fish 28 Raw Longjaw Mud Snapper · Fishing: Professions tab (K by default)
   area The Barrens "The Forgotten Pools" lvl 10 count 4 lap 300 yield 7.8 items 6522,6289 only Horde skill 50 nodes "School of Deviate Fish" at 45.1,24.1 45.2,23.6 45.1,21.5 45.0,21.7
   area The Barrens "Lushwater Oasis" lvl 12 count 2 lap 300 yield 5.2 items 6522,6289 only Horde skill 50 nodes "School of Deviate Fish" at 46.4,37.2 46.1,37.3 46.0,37.7 46.1,38.1 46.4,38.2 46.6,38.1 46.7,37.7 46.6,37.3
   area The Barrens "The Merchant Coast" lvl 10 count 3 lap 300 yield 4.9 items 6522,6289 only Horde skill 50 at 63.0,50.9 65.0,47.3 63.1,50.2
-  area The Barrens "Southfury River" lvl 10 count 1 lap 300 yield 4.9 items 6522,6289 only Horde skill 50 at 64.1,29.9 64.4,6.9 64.4,5.3 63.8,1.4 62.4,20.5 63.1,25.9 63.4,27.4
-  area The Barrens "The Great Sea" lvl 10 count 1 lap 300 yield 4.9 items 6522,6289 only Horde skill 50 at 74.6,55.8 74.7,55.7 74.4,52.6 74.2,51.7 73.6,49.4 73.1,48.7 72.7,48.1 72.1,47.2 71.8,46.8
-  area Silverpine Forest "Lordamere Lake" lvl 15 count 7 lap 300 yield 10.5 items 6289,21071 only Horde skill 50 nodes "Floating Debris,Sagefish School" at 69.5,43.8 75.8,29.6 76.4,14.4 76.3,12.8 75.1,11.1 72.8,9.8 72.6,9.7 67.4,12.6 58.3,34.4 58.4,35.6
+  area Silverpine Forest "Lordamere Lake" lvl 15 count 7 lap 300 yield 10.5 items 6289,21071 only Horde skill 50 nodes "Floating Debris,Sagefish School" at 59.3,36.2 71.5,24.3 68.0,13.3 58.3,34.5 58.4,35.4 58.5,35.7
   area Silverpine Forest "Fenris Isle" lvl 15 count 10 lap 300 yield 9.4 items 6289,21071 only Horde skill 50 nodes "Floating Debris,Sagefish School" at 69.3,46.1 67.5,38.2 65.1,34.2 64.0,32.8 57.1,30.5 58.3,34.7 59.6,36.6
   area Silverpine Forest "The Shining Strand" lvl 13 count 7 lap 300 yield 4.5 items 21071,6289 only Horde skill 50 nodes "Floating Debris,Sagefish School" at 56.4,27.2 61.2,16.8 62.4,13.6 62.0,13.4 56.1,18.8
   area Silverpine Forest "North Tide's Run" lvl 10 count 3 lap 300 yield 4.5 items 6358,6289 only Horde skill 50 nodes "Floating Debris,Oily Blackmouth School" at 31.9,19.2 33.4,18.7 33.7,16.0 32.2,15.0
@@ -483,9 +453,9 @@ step Fish 28 Raw Longjaw Mud Snapper · Fishing: Professions tab (K by default)
   area Hillsbrad Foothills "Eastern Strand" lvl 29 count 2 lap 300 yield 3.0 items 6308,6358 only Horde skill 125 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 60.5,72.8 58.8,73.9 58.1,76.5 58.8,79.1 60.5,80.2 62.3,79.1 63.0,76.5 62.3,73.9
   area Ashenvale "Mystral Lake" lvl 18 count 1 lap 300 yield 4.5 items 6308,6289 only Horde skill 125 at 44.5,69.4 44.1,69.7 43.9,70.2 44.1,70.8 44.5,71.0 44.8,70.8 45.0,70.2 44.8,69.7
   area Ashenvale "The Zoram Strand" lvl 20 count 1 lap 300 yield 4.5 items 6308,6289 only Horde skill 125 at 10.8,32.6 10.4,32.8 10.3,33.4 10.4,33.9 10.8,34.2 11.2,33.9 11.3,33.4 11.2,32.8
-  area Ashenvale "Southfury River" lvl 18 count 1 lap 300 yield 4.5 items 6308,6289 only Horde skill 125 at 94.8,78.2 99.9,38.4 94.8,48.3 92.1,62.3 92.3,67.6 92.9,71.2
-  area Ashenvale "Fallen Sky Lake" lvl 18 count 1 lap 300 yield 4.5 items 6308,6289 only Horde skill 125 at 65.2,89.1 68.5,87.1 67.7,82.4
   area Ashenvale "Falfarren River" lvl 25 count 1 lap 300 yield 4.5 items 21071,6308 only Horde skill 125 nodes "Sagefish School" at 62.9,70.5 63.7,69.7 69.7,61.3 70.9,57.4 72.4,50.7 69.8,53.3
+  area Ashenvale "Lake Falathim" lvl 18 count 1 lap 300 yield 4.5 items 6308,6289 only Horde skill 125 at 22.8,42.0 22.2,37.9 19.1,33.6 19.4,34.9
+  area Ashenvale "Iris Lake" lvl 20 count 1 lap 300 yield 4.5 items 6308,6289 only Horde skill 125 at 41.9,46.3 45.1,46.1 41.5,45.3
   area Orgrimmar "Orgrimmar" near lvl 1 count 8 lap 300 yield 12.0 items 6289,6308 only Horde skill 50 at 34.8,86.3 72.9,32.8 72.3,26.2 69.4,26.8 67.4,28.4
   area Thunder Bluff "Thunder Bluff" near lvl 1 count 3 lap 300 yield 11.3 items 6289,6308 only Horde skill 50 at 41.8,65.1 43.4,54.7 36.0,61.4
   area Thunder Bluff "The Pools of Vision" lvl 1 count 1 lap 300 yield 12.0 items 6289,6308 only Horde skill 50 at 31.8,34.7 32.0,20.6 27.8,12.7 25.5,11.1 21.1,11.2 20.0,14.1 20.7,20.8 29.6,33.0
@@ -540,15 +510,15 @@ step Fish 53 Raw Bristle Whisker Catfish · Fishing: Professions tab (K by defau
   area Wetlands "Bluegill Marsh" lvl 21 count 10 lap 300 yield 0.6 items 6361,6358 only Alliance skill 125 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 14.7,45.2 15.2,27.0 12.2,35.0 11.6,37.9 11.5,41.0 12.0,45.1
   area Wetlands "Sundown Marsh" lvl 24 count 2 lap 300 yield 0.6 items 6361,6358 only Alliance skill 125 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 16.8,19.1 14.3,20.6 13.3,24.4 14.3,28.1 16.8,29.7 19.3,28.1 20.3,24.4 19.3,20.6
   area Wetlands "Black Channel Marsh" lvl 20 count 3 lap 300 yield 0.6 items 6361,6358 only Alliance skill 125 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 15.1,44.4 14.9,43.6 11.5,44.0
-  area Wetlands "The Great Sea" lvl 20 count 1 lap 300 yield 0.6 items 6361,6358 only Alliance skill 125 at 2.4,20.7 11.7,18.6 13.2,17.1 23.5,2.7 16.8,0.8 5.1,0.0 0.8,4.0
+  area Wetlands "The Great Sea" lvl 20 count 1 lap 300 yield 0.6 items 6361,6358 only Alliance skill 125 at 2.3,20.3 12.0,18.2 13.4,16.5 13.5,16.3 4.9,7.6
   area Wetlands "Menethil Bay" lvl 28 count 1 lap 300 yield 0.6 items 6361,6358 only Alliance skill 125 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 11.2,68.2 12.5,67.8 14.4,65.9 20.0,57.5 13.1,49.1 11.9,50.5 11.8,50.7 10.2,63.6
   area Darkshore "Cliffspring River" lvl 10 count 5 lap 300 yield 1.0 items 12238,6289 only Alliance skill 50 nodes "Floating Debris,Oily Blackmouth School" at 53.6,33.2 51.3,20.7 49.8,19.9 47.3,19.6
   area Darkshore "Wildbend River" lvl 10 count 1 lap 300 yield 2.2 items 12238,6289 only Alliance skill 50 at 41.1,74.5 41.3,71.6 40.1,73.9 40.2,74.2
   area Ashenvale "Mystral Lake" lvl 24 count 4 lap 300 yield 8.5 items 21071,6308 only Alliance skill 125 nodes "Sagefish School" at 53.3,71.9 49.0,67.5 48.8,67.5 43.9,70.3
-  area Ashenvale "The Zoram Strand" lvl 20 count 1 lap 300 yield 8.5 items 6308,6289 only Alliance skill 125 at 13.5,29.3 15.0,27.2 15.3,24.2 15.3,23.0 10.9,10.0 10.2,9.8 5.7,10.1 4.8,12.3 4.2,14.2 6.9,20.8
-  area Ashenvale "Southfury River" lvl 18 count 1 lap 300 yield 8.5 items 6308,6289 only Alliance skill 125 at 94.4,49.6 95.0,49.2 97.0,46.8 98.2,45.5 99.3,41.1 100.0,38.5
-  area Ashenvale "Fallen Sky Lake" lvl 18 count 1 lap 300 yield 8.5 items 6308,6289 only Alliance skill 125 at 65.2,89.1 68.0,86.6 67.6,86.4 66.0,87.2
+  area Ashenvale "The Zoram Strand" lvl 19 count 1 lap 300 yield 8.5 items 6308,6289 only Alliance skill 125 at 11.1,15.4 8.0,17.3 6.7,22.1 8.0,26.8 11.1,28.8 14.3,26.8 15.6,22.1 14.3,17.3
+  area Ashenvale "Fallen Sky Lake" lvl 26 count 1 lap 300 yield 8.5 items 6308,6289 only Alliance skill 125 at 65.7,89.4 66.1,79.5 63.2,76.8
   area Ashenvale "Night Run" lvl 26 count 1 lap 300 yield 8.5 items 6308,6289 skill 125 at 66.5,57.3 67.6,56.9 69.8,54.0 71.8,49.6 65.8,46.8 65.2,50.0 64.9,55.8
+  area Ashenvale "Falfarren River" lvl 18 count 1 lap 300 yield 8.5 items 21071,6308 only Alliance skill 125 nodes "Sagefish School" at 60.5,75.8 63.6,69.9 64.3,68.4 63.4,69.2
   area Stonetalon Mountains "Mirkfallon Lake" lvl 15 count 8 lap 300 yield 8.5 items 6308,21071 skill 125 nodes "Floating Wreckage,Sagefish School" at 46.1,42.4 50.8,41.5 50.6,41.0 47.8,37.4
   area Stonetalon Mountains "Blackwolf River" lvl 19 count 16 lap 300 yield 2.0 items 6359 skill 125 nodes "Floating Wreckage,Oil Spill" at 73.1,58.1 73.9,56.8 73.8,56.0 72.2,50.4 68.0,50.3 63.2,51.3 63.6,52.3 64.8,53.4
   area Stormwind City "Stormwind City" near lvl 1 count 15 lap 300 yield 3.8 items 6289 only Alliance skill 50 at 65.3,89.9 73.8,81.0 63.8,50.2 6.3,27.9 0.0,40.0
@@ -559,9 +529,7 @@ step Fish 53 Raw Bristle Whisker Catfish · Fishing: Professions tab (K by defau
   area The Barrens "The Forgotten Pools" lvl 10 count 4 lap 300 yield 3.0 items 6522,6289 only Horde skill 50 nodes "School of Deviate Fish" at 45.1,24.1 45.2,23.6 45.1,21.5 45.0,21.7
   area The Barrens "Lushwater Oasis" lvl 12 count 2 lap 300 yield 3.3 items 6522,6289 only Horde skill 50 nodes "School of Deviate Fish" at 46.4,37.2 46.1,37.3 46.0,37.7 46.1,38.1 46.4,38.2 46.6,38.1 46.7,37.7 46.6,37.3
   area The Barrens "The Merchant Coast" lvl 10 count 3 lap 300 yield 1.8 items 6522,6289 only Horde skill 50 at 63.0,50.9 65.0,47.3 63.1,50.2
-  area The Barrens "Southfury River" lvl 10 count 1 lap 300 yield 1.8 items 6522,6289 only Horde skill 50 at 64.1,29.9 64.4,6.9 64.4,5.3 63.8,1.4 62.4,20.5 63.1,25.9 63.4,27.4
-  area The Barrens "The Great Sea" lvl 10 count 1 lap 300 yield 1.8 items 6522,6289 only Horde skill 50 at 74.6,55.8 74.7,55.7 74.4,52.6 74.2,51.7 73.6,49.4 73.1,48.7 72.7,48.1 72.1,47.2 71.8,46.8
-  area Silverpine Forest "Lordamere Lake" lvl 15 count 7 lap 300 yield 4.8 items 6289,21071 only Horde skill 50 nodes "Floating Debris,Sagefish School" at 69.5,43.8 75.8,29.6 76.4,14.4 76.3,12.8 75.1,11.1 72.8,9.8 72.6,9.7 67.4,12.6 58.3,34.4 58.4,35.6
+  area Silverpine Forest "Lordamere Lake" lvl 15 count 7 lap 300 yield 4.8 items 6289,21071 only Horde skill 50 nodes "Floating Debris,Sagefish School" at 59.3,36.2 71.5,24.3 68.0,13.3 58.3,34.5 58.4,35.4 58.5,35.7
   area Silverpine Forest "Fenris Isle" lvl 15 count 10 lap 300 yield 3.7 items 6289,21071 only Horde skill 50 nodes "Floating Debris,Sagefish School" at 69.3,46.1 67.5,38.2 65.1,34.2 64.0,32.8 57.1,30.5 58.3,34.7 59.6,36.6
   area Silverpine Forest "The Shining Strand" lvl 13 count 7 lap 300 yield 1.7 items 21071,6289 only Horde skill 50 nodes "Floating Debris,Sagefish School" at 56.4,27.2 61.2,16.8 62.4,13.6 62.0,13.4 56.1,18.8
   area Silverpine Forest "North Tide's Run" lvl 10 count 3 lap 300 yield 1.7 items 6358,6289 only Horde skill 50 nodes "Floating Debris,Oily Blackmouth School" at 31.9,19.2 33.4,18.7 33.7,16.0 32.2,15.0
@@ -571,9 +539,9 @@ step Fish 53 Raw Bristle Whisker Catfish · Fishing: Professions tab (K by defau
   area Hillsbrad Foothills "Eastern Strand" lvl 29 count 2 lap 300 yield 16.9 items 6308,6358 only Horde skill 125 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 60.5,72.8 58.8,73.9 58.1,76.5 58.8,79.1 60.5,80.2 62.3,79.1 63.0,76.5 62.3,73.9
   area Ashenvale "Mystral Lake" lvl 18 count 1 lap 300 yield 8.5 items 6308,6289 only Horde skill 125 at 44.5,69.4 44.1,69.7 43.9,70.2 44.1,70.8 44.5,71.0 44.8,70.8 45.0,70.2 44.8,69.7
   area Ashenvale "The Zoram Strand" lvl 20 count 1 lap 300 yield 8.5 items 6308,6289 only Horde skill 125 at 10.8,32.6 10.4,32.8 10.3,33.4 10.4,33.9 10.8,34.2 11.2,33.9 11.3,33.4 11.2,32.8
-  area Ashenvale "Southfury River" lvl 18 count 1 lap 300 yield 8.5 items 6308,6289 only Horde skill 125 at 94.8,78.2 99.9,38.4 94.8,48.3 92.1,62.3 92.3,67.6 92.9,71.2
-  area Ashenvale "Fallen Sky Lake" lvl 18 count 1 lap 300 yield 8.5 items 6308,6289 only Horde skill 125 at 65.2,89.1 68.5,87.1 67.7,82.4
   area Ashenvale "Falfarren River" lvl 25 count 1 lap 300 yield 8.5 items 21071,6308 only Horde skill 125 nodes "Sagefish School" at 62.9,70.5 63.7,69.7 69.7,61.3 70.9,57.4 72.4,50.7 69.8,53.3
+  area Ashenvale "Lake Falathim" lvl 18 count 1 lap 300 yield 8.5 items 6308,6289 only Horde skill 125 at 22.8,42.0 22.2,37.9 19.1,33.6 19.4,34.9
+  area Ashenvale "Iris Lake" lvl 20 count 1 lap 300 yield 8.5 items 6308,6289 only Horde skill 125 at 41.9,46.3 45.1,46.1 41.5,45.3
   area Orgrimmar "Orgrimmar" near lvl 1 count 8 lap 300 yield 4.3 items 6289,6308 only Horde skill 50 at 34.8,86.3 72.9,32.8 72.3,26.2 69.4,26.8 67.4,28.4
   area Thunder Bluff "Thunder Bluff" near lvl 1 count 3 lap 300 yield 4.8 items 6289,6308 only Horde skill 50 at 41.8,65.1 43.4,54.7 36.0,61.4
   area Thunder Bluff "The Pools of Vision" lvl 1 count 1 lap 300 yield 4.4 items 6289,6308 only Horde skill 50 at 31.8,34.7 32.0,20.6 27.8,12.7 25.5,11.1 21.1,11.2 20.0,14.1 20.7,20.8 29.6,33.0
@@ -638,15 +606,15 @@ step Fish until Fishing 205 · Fishing: Professions tab (K by default)
   area Wetlands "Bluegill Marsh" lvl 21 count 10 lap 300 gain 4.3 items 6361,6358 only Alliance skill 125 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 14.7,45.2 15.2,27.0 12.2,35.0 11.6,37.9 11.5,41.0 12.0,45.1
   area Wetlands "Sundown Marsh" lvl 24 count 2 lap 300 gain 4.3 items 6361,6358 only Alliance skill 125 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 16.8,19.1 14.3,20.6 13.3,24.4 14.3,28.1 16.8,29.7 19.3,28.1 20.3,24.4 19.3,20.6
   area Wetlands "Black Channel Marsh" lvl 20 count 3 lap 300 gain 4.3 items 6361,6358 only Alliance skill 125 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 15.1,44.4 14.9,43.6 11.5,44.0
-  area Wetlands "The Great Sea" lvl 20 count 1 lap 300 gain 4.3 items 6361,6358 only Alliance skill 125 at 2.4,20.7 11.7,18.6 13.2,17.1 23.5,2.7 16.8,0.8 5.1,0.0 0.8,4.0
+  area Wetlands "The Great Sea" lvl 20 count 1 lap 300 gain 4.3 items 6361,6358 only Alliance skill 125 at 2.3,20.3 12.0,18.2 13.4,16.5 13.5,16.3 4.9,7.6
   area Wetlands "Menethil Bay" lvl 28 count 1 lap 300 gain 4.3 items 6361,6358 only Alliance skill 125 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 11.2,68.2 12.5,67.8 14.4,65.9 20.0,57.5 13.1,49.1 11.9,50.5 11.8,50.7 10.2,63.6
   area Darkshore "Cliffspring River" lvl 10 count 5 lap 300 gain 4.3 items 12238,6289 only Alliance skill 50 nodes "Floating Debris,Oily Blackmouth School" at 53.6,33.2 51.3,20.7 49.8,19.9 47.3,19.6
   area Darkshore "Wildbend River" lvl 10 count 1 lap 300 gain 4.3 items 12238,6289 only Alliance skill 50 at 41.1,74.5 41.3,71.6 40.1,73.9 40.2,74.2
   area Ashenvale "Mystral Lake" lvl 24 count 4 lap 300 gain 4.3 items 21071,6308 only Alliance skill 125 nodes "Sagefish School" at 53.3,71.9 49.0,67.5 48.8,67.5 43.9,70.3
-  area Ashenvale "The Zoram Strand" lvl 20 count 1 lap 300 gain 4.3 items 6308,6289 only Alliance skill 125 at 13.5,29.3 15.0,27.2 15.3,24.2 15.3,23.0 10.9,10.0 10.2,9.8 5.7,10.1 4.8,12.3 4.2,14.2 6.9,20.8
-  area Ashenvale "Southfury River" lvl 18 count 1 lap 300 gain 4.3 items 6308,6289 only Alliance skill 125 at 94.4,49.6 95.0,49.2 97.0,46.8 98.2,45.5 99.3,41.1 100.0,38.5
-  area Ashenvale "Fallen Sky Lake" lvl 18 count 1 lap 300 gain 4.3 items 6308,6289 only Alliance skill 125 at 65.2,89.1 68.0,86.6 67.6,86.4 66.0,87.2
+  area Ashenvale "The Zoram Strand" lvl 19 count 1 lap 300 gain 4.3 items 6308,6289 only Alliance skill 125 at 11.1,15.4 8.0,17.3 6.7,22.1 8.0,26.8 11.1,28.8 14.3,26.8 15.6,22.1 14.3,17.3
+  area Ashenvale "Fallen Sky Lake" lvl 26 count 1 lap 300 gain 4.3 items 6308,6289 only Alliance skill 125 at 65.7,89.4 66.1,79.5 63.2,76.8
   area Ashenvale "Night Run" lvl 26 count 1 lap 300 gain 4.3 items 6308,6289 skill 125 at 66.5,57.3 67.6,56.9 69.8,54.0 71.8,49.6 65.8,46.8 65.2,50.0 64.9,55.8
+  area Ashenvale "Falfarren River" lvl 18 count 1 lap 300 gain 4.3 items 21071,6308 only Alliance skill 125 nodes "Sagefish School" at 60.5,75.8 63.6,69.9 64.3,68.4 63.4,69.2
   area Stonetalon Mountains "Mirkfallon Lake" lvl 15 count 8 lap 300 gain 4.3 items 6308,21071 skill 125 nodes "Floating Wreckage,Sagefish School" at 46.1,42.4 50.8,41.5 50.6,41.0 47.8,37.4
   area Stonetalon Mountains "Blackwolf River" lvl 19 count 16 lap 300 gain 4.3 items 6359 skill 125 nodes "Floating Wreckage,Oil Spill" at 73.1,58.1 73.9,56.8 73.8,56.0 72.2,50.4 68.0,50.3 63.2,51.3 63.6,52.3 64.8,53.4
   area Stormwind City "Stormwind City" near lvl 1 count 15 lap 300 gain 4.3 items 6289 only Alliance skill 50 at 65.3,89.9 73.8,81.0 63.8,50.2 6.3,27.9 0.0,40.0
@@ -657,9 +625,7 @@ step Fish until Fishing 205 · Fishing: Professions tab (K by default)
   area The Barrens "The Forgotten Pools" lvl 10 count 4 lap 300 gain 4.3 items 6522,6289 only Horde skill 50 nodes "School of Deviate Fish" at 45.1,24.1 45.2,23.6 45.1,21.5 45.0,21.7
   area The Barrens "Lushwater Oasis" lvl 12 count 2 lap 300 gain 4.3 items 6522,6289 only Horde skill 50 nodes "School of Deviate Fish" at 46.4,37.2 46.1,37.3 46.0,37.7 46.1,38.1 46.4,38.2 46.6,38.1 46.7,37.7 46.6,37.3
   area The Barrens "The Merchant Coast" lvl 10 count 3 lap 300 gain 4.3 items 6522,6289 only Horde skill 50 at 63.0,50.9 65.0,47.3 63.1,50.2
-  area The Barrens "Southfury River" lvl 10 count 1 lap 300 gain 4.3 items 6522,6289 only Horde skill 50 at 64.1,29.9 64.4,6.9 64.4,5.3 63.8,1.4 62.4,20.5 63.1,25.9 63.4,27.4
-  area The Barrens "The Great Sea" lvl 10 count 1 lap 300 gain 4.3 items 6522,6289 only Horde skill 50 at 74.6,55.8 74.7,55.7 74.4,52.6 74.2,51.7 73.6,49.4 73.1,48.7 72.7,48.1 72.1,47.2 71.8,46.8
-  area Silverpine Forest "Lordamere Lake" lvl 15 count 7 lap 300 gain 4.3 items 6289,21071 only Horde skill 50 nodes "Floating Debris,Sagefish School" at 69.5,43.8 75.8,29.6 76.4,14.4 76.3,12.8 75.1,11.1 72.8,9.8 72.6,9.7 67.4,12.6 58.3,34.4 58.4,35.6
+  area Silverpine Forest "Lordamere Lake" lvl 15 count 7 lap 300 gain 4.3 items 6289,21071 only Horde skill 50 nodes "Floating Debris,Sagefish School" at 59.3,36.2 71.5,24.3 68.0,13.3 58.3,34.5 58.4,35.4 58.5,35.7
   area Silverpine Forest "Fenris Isle" lvl 15 count 10 lap 300 gain 4.3 items 6289,21071 only Horde skill 50 nodes "Floating Debris,Sagefish School" at 69.3,46.1 67.5,38.2 65.1,34.2 64.0,32.8 57.1,30.5 58.3,34.7 59.6,36.6
   area Silverpine Forest "The Shining Strand" lvl 13 count 7 lap 300 gain 4.3 items 21071,6289 only Horde skill 50 nodes "Floating Debris,Sagefish School" at 56.4,27.2 61.2,16.8 62.4,13.6 62.0,13.4 56.1,18.8
   area Silverpine Forest "North Tide's Run" lvl 10 count 3 lap 300 gain 4.3 items 6358,6289 only Horde skill 50 nodes "Floating Debris,Oily Blackmouth School" at 31.9,19.2 33.4,18.7 33.7,16.0 32.2,15.0
@@ -669,9 +635,9 @@ step Fish until Fishing 205 · Fishing: Professions tab (K by default)
   area Hillsbrad Foothills "Eastern Strand" lvl 29 count 2 lap 300 gain 4.3 items 6308,6358 only Horde skill 125 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 60.5,72.8 58.8,73.9 58.1,76.5 58.8,79.1 60.5,80.2 62.3,79.1 63.0,76.5 62.3,73.9
   area Ashenvale "Mystral Lake" lvl 18 count 1 lap 300 gain 4.3 items 6308,6289 only Horde skill 125 at 44.5,69.4 44.1,69.7 43.9,70.2 44.1,70.8 44.5,71.0 44.8,70.8 45.0,70.2 44.8,69.7
   area Ashenvale "The Zoram Strand" lvl 20 count 1 lap 300 gain 4.3 items 6308,6289 only Horde skill 125 at 10.8,32.6 10.4,32.8 10.3,33.4 10.4,33.9 10.8,34.2 11.2,33.9 11.3,33.4 11.2,32.8
-  area Ashenvale "Southfury River" lvl 18 count 1 lap 300 gain 4.3 items 6308,6289 only Horde skill 125 at 94.8,78.2 99.9,38.4 94.8,48.3 92.1,62.3 92.3,67.6 92.9,71.2
-  area Ashenvale "Fallen Sky Lake" lvl 18 count 1 lap 300 gain 4.3 items 6308,6289 only Horde skill 125 at 65.2,89.1 68.5,87.1 67.7,82.4
   area Ashenvale "Falfarren River" lvl 25 count 1 lap 300 gain 4.3 items 21071,6308 only Horde skill 125 nodes "Sagefish School" at 62.9,70.5 63.7,69.7 69.7,61.3 70.9,57.4 72.4,50.7 69.8,53.3
+  area Ashenvale "Lake Falathim" lvl 18 count 1 lap 300 gain 4.3 items 6308,6289 only Horde skill 125 at 22.8,42.0 22.2,37.9 19.1,33.6 19.4,34.9
+  area Ashenvale "Iris Lake" lvl 20 count 1 lap 300 gain 4.3 items 6308,6289 only Horde skill 125 at 41.9,46.3 45.1,46.1 41.5,45.3
   area Orgrimmar "Orgrimmar" near lvl 1 count 8 lap 300 gain 4.3 items 6289,6308 only Horde skill 50 at 34.8,86.3 72.9,32.8 72.3,26.2 69.4,26.8 67.4,28.4
   area Thunder Bluff "Thunder Bluff" near lvl 1 count 3 lap 300 gain 4.3 items 6289,6308 only Horde skill 50 at 41.8,65.1 43.4,54.7 36.0,61.4
   area Thunder Bluff "The Pools of Vision" lvl 1 count 1 lap 300 gain 4.3 items 6289,6308 only Horde skill 50 at 31.8,34.7 32.0,20.6 27.8,12.7 25.5,11.1 21.1,11.2 20.0,14.1 20.7,20.8 29.6,33.0
@@ -701,15 +667,15 @@ step Fish 86 Raw Bristle Whisker Catfish · Fishing: Professions tab (K by defau
   area Wetlands "Bluegill Marsh" lvl 21 count 10 lap 300 yield 0.6 items 6361,6358 only Alliance skill 125 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 14.7,45.2 15.2,27.0 12.2,35.0 11.6,37.9 11.5,41.0 12.0,45.1
   area Wetlands "Sundown Marsh" lvl 24 count 2 lap 300 yield 0.6 items 6361,6358 only Alliance skill 125 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 16.8,19.1 14.3,20.6 13.3,24.4 14.3,28.1 16.8,29.7 19.3,28.1 20.3,24.4 19.3,20.6
   area Wetlands "Black Channel Marsh" lvl 20 count 3 lap 300 yield 0.6 items 6361,6358 only Alliance skill 125 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 15.1,44.4 14.9,43.6 11.5,44.0
-  area Wetlands "The Great Sea" lvl 20 count 1 lap 300 yield 0.6 items 6361,6358 only Alliance skill 125 at 2.4,20.7 11.7,18.6 13.2,17.1 23.5,2.7 16.8,0.8 5.1,0.0 0.8,4.0
+  area Wetlands "The Great Sea" lvl 20 count 1 lap 300 yield 0.6 items 6361,6358 only Alliance skill 125 at 2.3,20.3 12.0,18.2 13.4,16.5 13.5,16.3 4.9,7.6
   area Wetlands "Menethil Bay" lvl 28 count 1 lap 300 yield 0.6 items 6361,6358 only Alliance skill 125 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 11.2,68.2 12.5,67.8 14.4,65.9 20.0,57.5 13.1,49.1 11.9,50.5 11.8,50.7 10.2,63.6
   area Darkshore "Cliffspring River" lvl 10 count 5 lap 300 yield 1.0 items 12238,6289 only Alliance skill 50 nodes "Floating Debris,Oily Blackmouth School" at 53.6,33.2 51.3,20.7 49.8,19.9 47.3,19.6
   area Darkshore "Wildbend River" lvl 10 count 1 lap 300 yield 2.2 items 12238,6289 only Alliance skill 50 at 41.1,74.5 41.3,71.6 40.1,73.9 40.2,74.2
   area Ashenvale "Mystral Lake" lvl 24 count 4 lap 300 yield 8.5 items 21071,6308 only Alliance skill 125 nodes "Sagefish School" at 53.3,71.9 49.0,67.5 48.8,67.5 43.9,70.3
-  area Ashenvale "The Zoram Strand" lvl 20 count 1 lap 300 yield 8.5 items 6308,6289 only Alliance skill 125 at 13.5,29.3 15.0,27.2 15.3,24.2 15.3,23.0 10.9,10.0 10.2,9.8 5.7,10.1 4.8,12.3 4.2,14.2 6.9,20.8
-  area Ashenvale "Southfury River" lvl 18 count 1 lap 300 yield 8.5 items 6308,6289 only Alliance skill 125 at 94.4,49.6 95.0,49.2 97.0,46.8 98.2,45.5 99.3,41.1 100.0,38.5
-  area Ashenvale "Fallen Sky Lake" lvl 18 count 1 lap 300 yield 8.5 items 6308,6289 only Alliance skill 125 at 65.2,89.1 68.0,86.6 67.6,86.4 66.0,87.2
+  area Ashenvale "The Zoram Strand" lvl 19 count 1 lap 300 yield 8.5 items 6308,6289 only Alliance skill 125 at 11.1,15.4 8.0,17.3 6.7,22.1 8.0,26.8 11.1,28.8 14.3,26.8 15.6,22.1 14.3,17.3
+  area Ashenvale "Fallen Sky Lake" lvl 26 count 1 lap 300 yield 8.5 items 6308,6289 only Alliance skill 125 at 65.7,89.4 66.1,79.5 63.2,76.8
   area Ashenvale "Night Run" lvl 26 count 1 lap 300 yield 8.5 items 6308,6289 skill 125 at 66.5,57.3 67.6,56.9 69.8,54.0 71.8,49.6 65.8,46.8 65.2,50.0 64.9,55.8
+  area Ashenvale "Falfarren River" lvl 18 count 1 lap 300 yield 8.5 items 21071,6308 only Alliance skill 125 nodes "Sagefish School" at 60.5,75.8 63.6,69.9 64.3,68.4 63.4,69.2
   area Stonetalon Mountains "Mirkfallon Lake" lvl 15 count 8 lap 300 yield 8.5 items 6308,21071 skill 125 nodes "Floating Wreckage,Sagefish School" at 46.1,42.4 50.8,41.5 50.6,41.0 47.8,37.4
   area Stonetalon Mountains "Blackwolf River" lvl 19 count 16 lap 300 yield 2.0 items 6359 skill 125 nodes "Floating Wreckage,Oil Spill" at 73.1,58.1 73.9,56.8 73.8,56.0 72.2,50.4 68.0,50.3 63.2,51.3 63.6,52.3 64.8,53.4
   area Stormwind City "Stormwind City" near lvl 1 count 15 lap 300 yield 3.8 items 6289 only Alliance skill 50 at 65.3,89.9 73.8,81.0 63.8,50.2 6.3,27.9 0.0,40.0
@@ -720,9 +686,7 @@ step Fish 86 Raw Bristle Whisker Catfish · Fishing: Professions tab (K by defau
   area The Barrens "The Forgotten Pools" lvl 10 count 4 lap 300 yield 3.0 items 6522,6289 only Horde skill 50 nodes "School of Deviate Fish" at 45.1,24.1 45.2,23.6 45.1,21.5 45.0,21.7
   area The Barrens "Lushwater Oasis" lvl 12 count 2 lap 300 yield 3.3 items 6522,6289 only Horde skill 50 nodes "School of Deviate Fish" at 46.4,37.2 46.1,37.3 46.0,37.7 46.1,38.1 46.4,38.2 46.6,38.1 46.7,37.7 46.6,37.3
   area The Barrens "The Merchant Coast" lvl 10 count 3 lap 300 yield 1.8 items 6522,6289 only Horde skill 50 at 63.0,50.9 65.0,47.3 63.1,50.2
-  area The Barrens "Southfury River" lvl 10 count 1 lap 300 yield 1.8 items 6522,6289 only Horde skill 50 at 64.1,29.9 64.4,6.9 64.4,5.3 63.8,1.4 62.4,20.5 63.1,25.9 63.4,27.4
-  area The Barrens "The Great Sea" lvl 10 count 1 lap 300 yield 1.8 items 6522,6289 only Horde skill 50 at 74.6,55.8 74.7,55.7 74.4,52.6 74.2,51.7 73.6,49.4 73.1,48.7 72.7,48.1 72.1,47.2 71.8,46.8
-  area Silverpine Forest "Lordamere Lake" lvl 15 count 7 lap 300 yield 4.8 items 6289,21071 only Horde skill 50 nodes "Floating Debris,Sagefish School" at 69.5,43.8 75.8,29.6 76.4,14.4 76.3,12.8 75.1,11.1 72.8,9.8 72.6,9.7 67.4,12.6 58.3,34.4 58.4,35.6
+  area Silverpine Forest "Lordamere Lake" lvl 15 count 7 lap 300 yield 4.8 items 6289,21071 only Horde skill 50 nodes "Floating Debris,Sagefish School" at 59.3,36.2 71.5,24.3 68.0,13.3 58.3,34.5 58.4,35.4 58.5,35.7
   area Silverpine Forest "Fenris Isle" lvl 15 count 10 lap 300 yield 3.7 items 6289,21071 only Horde skill 50 nodes "Floating Debris,Sagefish School" at 69.3,46.1 67.5,38.2 65.1,34.2 64.0,32.8 57.1,30.5 58.3,34.7 59.6,36.6
   area Silverpine Forest "The Shining Strand" lvl 13 count 7 lap 300 yield 1.7 items 21071,6289 only Horde skill 50 nodes "Floating Debris,Sagefish School" at 56.4,27.2 61.2,16.8 62.4,13.6 62.0,13.4 56.1,18.8
   area Silverpine Forest "North Tide's Run" lvl 10 count 3 lap 300 yield 1.7 items 6358,6289 only Horde skill 50 nodes "Floating Debris,Oily Blackmouth School" at 31.9,19.2 33.4,18.7 33.7,16.0 32.2,15.0
@@ -732,9 +696,9 @@ step Fish 86 Raw Bristle Whisker Catfish · Fishing: Professions tab (K by defau
   area Hillsbrad Foothills "Eastern Strand" lvl 29 count 2 lap 300 yield 16.9 items 6308,6358 only Horde skill 125 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 60.5,72.8 58.8,73.9 58.1,76.5 58.8,79.1 60.5,80.2 62.3,79.1 63.0,76.5 62.3,73.9
   area Ashenvale "Mystral Lake" lvl 18 count 1 lap 300 yield 8.5 items 6308,6289 only Horde skill 125 at 44.5,69.4 44.1,69.7 43.9,70.2 44.1,70.8 44.5,71.0 44.8,70.8 45.0,70.2 44.8,69.7
   area Ashenvale "The Zoram Strand" lvl 20 count 1 lap 300 yield 8.5 items 6308,6289 only Horde skill 125 at 10.8,32.6 10.4,32.8 10.3,33.4 10.4,33.9 10.8,34.2 11.2,33.9 11.3,33.4 11.2,32.8
-  area Ashenvale "Southfury River" lvl 18 count 1 lap 300 yield 8.5 items 6308,6289 only Horde skill 125 at 94.8,78.2 99.9,38.4 94.8,48.3 92.1,62.3 92.3,67.6 92.9,71.2
-  area Ashenvale "Fallen Sky Lake" lvl 18 count 1 lap 300 yield 8.5 items 6308,6289 only Horde skill 125 at 65.2,89.1 68.5,87.1 67.7,82.4
   area Ashenvale "Falfarren River" lvl 25 count 1 lap 300 yield 8.5 items 21071,6308 only Horde skill 125 nodes "Sagefish School" at 62.9,70.5 63.7,69.7 69.7,61.3 70.9,57.4 72.4,50.7 69.8,53.3
+  area Ashenvale "Lake Falathim" lvl 18 count 1 lap 300 yield 8.5 items 6308,6289 only Horde skill 125 at 22.8,42.0 22.2,37.9 19.1,33.6 19.4,34.9
+  area Ashenvale "Iris Lake" lvl 20 count 1 lap 300 yield 8.5 items 6308,6289 only Horde skill 125 at 41.9,46.3 45.1,46.1 41.5,45.3
   area Orgrimmar "Orgrimmar" near lvl 1 count 8 lap 300 yield 4.3 items 6289,6308 only Horde skill 50 at 34.8,86.3 72.9,32.8 72.3,26.2 69.4,26.8 67.4,28.4
   area Thunder Bluff "Thunder Bluff" near lvl 1 count 3 lap 300 yield 4.8 items 6289,6308 only Horde skill 50 at 41.8,65.1 43.4,54.7 36.0,61.4
   area Thunder Bluff "The Pools of Vision" lvl 1 count 1 lap 300 yield 4.4 items 6289,6308 only Horde skill 50 at 31.8,34.7 32.0,20.6 27.8,12.7 25.5,11.1 21.1,11.2 20.0,14.1 20.7,20.8 29.6,33.0
@@ -783,15 +747,12 @@ step Fish 53 Raw Mithril Head Trout · Fishing: Professions tab (K by default)
   area Alterac Mountains "Dandred's Fold" near lvl 35 count 10 lap 300 yield 5.3 items 21153,8365 skill 200 nodes "Floating Wreckage,Greater Sagefish School" at 34.2,29.6 36.3,25.6 38.2,19.6 35.4,12.0 33.7,8.1 32.7,8.2 33.8,28.7
   area Alterac Mountains "Dalaran" near lvl 30 count 1 lap 300 yield 5.9 items 21153,8365 only Alliance skill 200 at 13.7,69.3 12.9,69.7 12.6,70.9 12.9,72.0 13.7,72.5 14.5,72.0 14.8,70.9 14.5,69.7
   area Alterac Mountains "Misty Shore" lvl 35 count 7 lap 300 yield 5.9 items 21153,8365 skill 200 nodes "Floating Wreckage,Greater Sagefish School" at 27.4,42.7 31.7,34.7 31.6,31.5 31.4,30.5 27.1,41.8
-  area Alterac Mountains "Lordamere Lake" lvl 30 count 1 lap 300 yield 5.9 items 21153,8365 only Alliance skill 200 at 26.9,33.5 21.9,17.6 17.8,13.9 24.9,30.2
-  area Arathi Highlands "The Drowned Reef" lvl 30 count 3 lap 300 yield 12.0 items 8365,6308 skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 23.9,99.3 25.3,97.8 28.6,93.3 29.4,89.8 24.0,81.3 13.4,72.7 11.4,75.5 11.6,95.0 19.5,98.4
-  area Arathi Highlands "Arathi Highlands" near lvl 30 count 1 lap 300 yield 12.0 items 8365,6308 skill 200 at 6.4,54.7 5.8,55.0 5.6,55.9 5.8,56.8 6.4,57.2 7.0,56.8 7.2,55.9 7.0,55.0
-  area Arathi Highlands "Faldir's Cove" lvl 30 count 4 lap 300 yield 12.0 items 8365,6308 skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 23.0,99.2 24.3,98.0 29.2,88.9 27.6,86.0
+  area Arathi Highlands "Faldir's Cove" lvl 40 count 2 lap 300 yield 12.0 items 8365,6308 skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 32.9,79.3 32.2,79.8 31.9,80.9 32.2,81.9 32.9,82.4 33.6,81.9 33.9,80.9 33.6,79.8
   area Stranglethorn Vale "Ruins of Aboraz" near lvl 30 count 7 lap 300 yield 3.0 items 19807,13422 skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School,School of Tastyfish,Stonescale Eel Swarm" at 36.9,65.5 41.5,60.3 41.5,60.2 41.3,60.0 40.5,59.8 38.5,60.6
   area Stranglethorn Vale "The Vile Reef" lvl 30 count 4 lap 300 yield 0.8 items 6362,6358 skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School,School of Tastyfish" at 26.6,21.2 27.3,20.2 24.2,19.2
   area Stranglethorn Vale "Lake Nazferiti" lvl 30 count 8 lap 300 yield 0.8 items 6362,21153 skill 200 nodes "Floating Wreckage,Greater Sagefish School" at 41.9,16.6 33.3,6.9 30.4,6.2 30.2,6.4 31.3,7.4 40.7,15.7
   area Stranglethorn Vale "Nek'mani Wellspring" lvl 30 count 6 lap 300 yield 0.8 items 6362 skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School,School of Tastyfish,Stonescale Eel Swarm" at 26.6,70.4 26.3,57.6 26.0,57.5 23.4,65.5 23.5,65.8
-  area Stranglethorn Vale "The Savage Coast" lvl 37 count 6 lap 300 yield 0.8 items 6362 only Alliance skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School,School of Tastyfish" at 22.1,30.8 22.7,30.7 23.6,18.3 23.6,18.1 18.3,14.9 12.3,12.0 11.5,12.4 10.5,13.7 13.9,27.6
+  area Stranglethorn Vale "The Savage Coast" lvl 37 count 6 lap 300 yield 0.8 items 6362 only Alliance skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School,School of Tastyfish" at 22.0,30.8 22.7,30.7 23.5,18.1 23.5,17.9 23.3,17.8 19.9,20.4 13.8,27.5
   area Swamp of Sorrows "Misty Reed Strand" lvl 42 count 1 lap 300 yield 2.9 items 6362 only Alliance skill 200 at 90.1,71.3 89.2,71.9 88.8,73.3 89.2,74.7 90.1,75.3 91.0,74.7 91.4,73.3 91.0,71.9
   area Swamp of Sorrows "Fallow Sanctuary" near lvl 40 count 1 lap 300 yield 2.9 items 6362 skill 200 at 74.6,1.9 73.7,2.5 73.3,3.9 73.7,5.3 74.6,5.9 75.5,5.3 75.9,3.9 75.5,2.5
   area Swamp of Sorrows "Pool of Tears" lvl 35 count 1 lap 300 yield 2.9 items 6362 skill 200 at 72.0,58.2 73.4,54.1 68.9,46.8 62.5,48.4 68.6,57.9
@@ -800,19 +761,17 @@ step Fish 53 Raw Mithril Head Trout · Fishing: Professions tab (K by default)
   area Desolace "The Veiled Sea" lvl 30 count 1 lap 300 yield 8.3 items 8365,6308 only Alliance skill 200 at 21.8,97.5 21.3,97.8 21.1,98.5 21.3,99.2 21.8,99.5 22.3,99.2 22.5,98.5 22.3,97.8
   area Desolace "Ranazjar Isle" lvl 36 count 1 lap 300 yield 8.3 items 8365,6308 skill 200 at 28.7,4.2 27.2,5.1 26.6,7.4 27.2,9.6 28.7,10.6 30.2,9.6 30.8,7.4 30.2,5.1
   area Dustwallow Marsh "Dreadmurk Shore" near lvl 37 count 13 lap 300 yield 11.9 items 8365,6308 only Alliance skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 65.0,44.1 65.3,42.1 65.5,40.6 61.9,30.0 61.6,29.8 58.9,36.6
-  area Dustwallow Marsh "Dreadmurk Shore" lvl 37 count 16 lap 300 yield 1.0 items 6362,6358 only Alliance skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 65.0,44.1 65.2,42.2 65.0,32.3 59.9,3.9 58.9,4.2 55.4,6.7 53.1,9.8 54.6,15.5 64.2,42.3 64.8,43.7
+  area Dustwallow Marsh "Dreadmurk Shore" lvl 37 count 12 lap 300 yield 1.0 items 6362,6358 only Alliance skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 65.0,44.1 65.2,42.2 65.2,31.7 64.1,26.8 62.2,23.0 55.2,14.0 54.3,13.4 54.7,15.3 64.2,42.3 64.8,43.7
   area Dustwallow Marsh "Dustwallow Bay" lvl 42 count 1 lap 300 yield 1.0 items 6362 skill 200 at 59.0,48.6 61.4,47.0 58.5,42.0 54.9,38.1 49.4,44.0 56.6,48.2
   area Dustwallow Marsh "Theramore Isle" lvl 36 count 1 lap 300 yield 1.0 items 6362,6358 only Alliance skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 64.8,42.4 64.4,42.7 64.2,43.3 64.4,43.9 64.8,44.2 65.2,43.9 65.4,43.3 65.2,42.7
   area Desolace "Shadowprey Village" near lvl 30 count 13 lap 300 yield 11.8 items 8365,6308 only Horde skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 26.4,79.0 24.7,73.4 24.5,72.8 21.9,70.6 20.4,74.3 26.2,78.9
-  area Alterac Mountains "Lordamere Lake" lvl 35 count 1 lap 300 yield 5.9 items 21153,8365 only Horde skill 200 nodes "Floating Wreckage,Greater Sagefish School" at 24.3,42.9 28.2,41.9 27.1,33.3 20.7,9.1 18.0,10.9 17.9,13.8
-  area Alterac Mountains "Alterac Mountains" near lvl 30 count 9 lap 300 yield 5.9 items 21071,21153 only Horde skill 200 nodes "Sagefish School" at 67.4,100.0 71.8,69.0 58.2,94.3 57.8,96.3 58.7,99.1
   area Stranglethorn Vale "The Savage Coast" near lvl 30 count 7 lap 300 yield 2.0 items 6362 only Horde skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School,School of Tastyfish,Stonescale Eel Swarm" at 34.6,37.0 30.5,28.9 31.9,37.1
   area Swamp of Sorrows "Misty Reed Strand" lvl 43 count 2 lap 300 yield 2.9 items 6362 only Horde skill 200 at 84.7,68.6 77.5,73.1 74.5,84.0 77.5,94.9 84.7,99.4 92.0,94.9 95.0,84.0 92.0,73.1
   area Swamp of Sorrows "The Forbidding Sea" lvl 43 count 1 lap 300 yield 2.9 items 6362 only Horde skill 200 at 89.4,96.6 81.6,0.4 80.0,0.0
   area Desolace "The Veiled Sea" lvl 33 count 1 lap 300 yield 8.3 items 8365,6308 only Horde skill 200 at 19.7,73.3 13.5,77.2 10.9,86.6 13.5,96.0 19.7,99.9 26.0,96.0 28.6,86.6 26.0,77.2
   area Dustwallow Marsh "Witch Hill" near lvl 35 count 1 lap 300 yield 13.0 items 8365,6308 only Horde skill 200 at 59.5,35.7 59.1,36.0 58.9,36.6 59.1,37.2 59.5,37.4 59.9,37.2 60.1,36.6 59.9,36.0
   area Dustwallow Marsh "Brackenwall Village" near lvl 35 count 1 lap 300 yield 11.9 items 8365,6308 only Horde skill 200 at 37.7,29.7 37.2,29.9 37.1,30.5 37.2,31.2 37.7,31.4 38.1,31.2 38.2,30.5 38.1,29.9
-  area Dustwallow Marsh "Dreadmurk Shore" lvl 37 count 10 lap 300 yield 1.0 items 6362,6358 only Horde skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 63.8,39.2 64.3,39.0 65.0,32.3 59.9,3.9 58.9,4.2 54.1,11.1 54.2,13.5 54.5,15.5
+  area Dustwallow Marsh "Dreadmurk Shore" lvl 37 count 5 lap 300 yield 1.0 items 6362,6358 only Horde skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 62.3,35.1 64.9,32.3 59.9,3.9 58.9,4.2 54.1,13.7 54.5,15.7
 
 step Buy Recipe: Mithril Head Trout
   tip The next Cooking recipe.
@@ -872,15 +831,12 @@ step Fish until Fishing 225 · Fishing: Professions tab (K by default)
   area Alterac Mountains "Dandred's Fold" near lvl 35 count 10 lap 300 gain 3.0 items 21153,8365 skill 200 nodes "Floating Wreckage,Greater Sagefish School" at 34.2,29.6 36.3,25.6 38.2,19.6 35.4,12.0 33.7,8.1 32.7,8.2 33.8,28.7
   area Alterac Mountains "Dalaran" near lvl 30 count 1 lap 300 gain 3.0 items 21153,8365 only Alliance skill 200 at 13.7,69.3 12.9,69.7 12.6,70.9 12.9,72.0 13.7,72.5 14.5,72.0 14.8,70.9 14.5,69.7
   area Alterac Mountains "Misty Shore" lvl 35 count 7 lap 300 gain 3.0 items 21153,8365 skill 200 nodes "Floating Wreckage,Greater Sagefish School" at 27.4,42.7 31.7,34.7 31.6,31.5 31.4,30.5 27.1,41.8
-  area Alterac Mountains "Lordamere Lake" lvl 30 count 1 lap 300 gain 3.0 items 21153,8365 only Alliance skill 200 at 26.9,33.5 21.9,17.6 17.8,13.9 24.9,30.2
-  area Arathi Highlands "The Drowned Reef" lvl 30 count 3 lap 300 gain 3.0 items 8365,6308 skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 23.9,99.3 25.3,97.8 28.6,93.3 29.4,89.8 24.0,81.3 13.4,72.7 11.4,75.5 11.6,95.0 19.5,98.4
-  area Arathi Highlands "Arathi Highlands" near lvl 30 count 1 lap 300 gain 3.0 items 8365,6308 skill 200 at 6.4,54.7 5.8,55.0 5.6,55.9 5.8,56.8 6.4,57.2 7.0,56.8 7.2,55.9 7.0,55.0
-  area Arathi Highlands "Faldir's Cove" lvl 30 count 4 lap 300 gain 3.0 items 8365,6308 skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 23.0,99.2 24.3,98.0 29.2,88.9 27.6,86.0
+  area Arathi Highlands "Faldir's Cove" lvl 40 count 2 lap 300 gain 3.0 items 8365,6308 skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 32.9,79.3 32.2,79.8 31.9,80.9 32.2,81.9 32.9,82.4 33.6,81.9 33.9,80.9 33.6,79.8
   area Stranglethorn Vale "Ruins of Aboraz" near lvl 30 count 7 lap 300 gain 3.0 items 19807,13422 skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School,School of Tastyfish,Stonescale Eel Swarm" at 36.9,65.5 41.5,60.3 41.5,60.2 41.3,60.0 40.5,59.8 38.5,60.6
   area Stranglethorn Vale "The Vile Reef" lvl 30 count 4 lap 300 gain 3.0 items 6362,6358 skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School,School of Tastyfish" at 26.6,21.2 27.3,20.2 24.2,19.2
   area Stranglethorn Vale "Lake Nazferiti" lvl 30 count 8 lap 300 gain 3.0 items 6362,21153 skill 200 nodes "Floating Wreckage,Greater Sagefish School" at 41.9,16.6 33.3,6.9 30.4,6.2 30.2,6.4 31.3,7.4 40.7,15.7
   area Stranglethorn Vale "Nek'mani Wellspring" lvl 30 count 6 lap 300 gain 3.0 items 6362 skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School,School of Tastyfish,Stonescale Eel Swarm" at 26.6,70.4 26.3,57.6 26.0,57.5 23.4,65.5 23.5,65.8
-  area Stranglethorn Vale "The Savage Coast" lvl 37 count 6 lap 300 gain 3.0 items 6362 only Alliance skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School,School of Tastyfish" at 22.1,30.8 22.7,30.7 23.6,18.3 23.6,18.1 18.3,14.9 12.3,12.0 11.5,12.4 10.5,13.7 13.9,27.6
+  area Stranglethorn Vale "The Savage Coast" lvl 37 count 6 lap 300 gain 3.0 items 6362 only Alliance skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School,School of Tastyfish" at 22.0,30.8 22.7,30.7 23.5,18.1 23.5,17.9 23.3,17.8 19.9,20.4 13.8,27.5
   area Swamp of Sorrows "Misty Reed Strand" lvl 42 count 1 lap 300 gain 3.0 items 6362 only Alliance skill 200 at 90.1,71.3 89.2,71.9 88.8,73.3 89.2,74.7 90.1,75.3 91.0,74.7 91.4,73.3 91.0,71.9
   area Swamp of Sorrows "Fallow Sanctuary" near lvl 40 count 1 lap 300 gain 3.0 items 6362 skill 200 at 74.6,1.9 73.7,2.5 73.3,3.9 73.7,5.3 74.6,5.9 75.5,5.3 75.9,3.9 75.5,2.5
   area Swamp of Sorrows "Pool of Tears" lvl 35 count 1 lap 300 gain 3.0 items 6362 skill 200 at 72.0,58.2 73.4,54.1 68.9,46.8 62.5,48.4 68.6,57.9
@@ -889,19 +845,17 @@ step Fish until Fishing 225 · Fishing: Professions tab (K by default)
   area Desolace "The Veiled Sea" lvl 30 count 1 lap 300 gain 3.0 items 8365,6308 only Alliance skill 200 at 21.8,97.5 21.3,97.8 21.1,98.5 21.3,99.2 21.8,99.5 22.3,99.2 22.5,98.5 22.3,97.8
   area Desolace "Ranazjar Isle" lvl 36 count 1 lap 300 gain 3.0 items 8365,6308 skill 200 at 28.7,4.2 27.2,5.1 26.6,7.4 27.2,9.6 28.7,10.6 30.2,9.6 30.8,7.4 30.2,5.1
   area Dustwallow Marsh "Dreadmurk Shore" near lvl 37 count 13 lap 300 gain 3.0 items 8365,6308 only Alliance skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 65.0,44.1 65.3,42.1 65.5,40.6 61.9,30.0 61.6,29.8 58.9,36.6
-  area Dustwallow Marsh "Dreadmurk Shore" lvl 37 count 16 lap 300 gain 3.0 items 6362,6358 only Alliance skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 65.0,44.1 65.2,42.2 65.0,32.3 59.9,3.9 58.9,4.2 55.4,6.7 53.1,9.8 54.6,15.5 64.2,42.3 64.8,43.7
+  area Dustwallow Marsh "Dreadmurk Shore" lvl 37 count 12 lap 300 gain 3.0 items 6362,6358 only Alliance skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 65.0,44.1 65.2,42.2 65.2,31.7 64.1,26.8 62.2,23.0 55.2,14.0 54.3,13.4 54.7,15.3 64.2,42.3 64.8,43.7
   area Dustwallow Marsh "Dustwallow Bay" lvl 42 count 1 lap 300 gain 3.0 items 6362 skill 200 at 59.0,48.6 61.4,47.0 58.5,42.0 54.9,38.1 49.4,44.0 56.6,48.2
   area Dustwallow Marsh "Theramore Isle" lvl 36 count 1 lap 300 gain 3.0 items 6362,6358 only Alliance skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 64.8,42.4 64.4,42.7 64.2,43.3 64.4,43.9 64.8,44.2 65.2,43.9 65.4,43.3 65.2,42.7
   area Desolace "Shadowprey Village" near lvl 30 count 13 lap 300 gain 3.0 items 8365,6308 only Horde skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 26.4,79.0 24.7,73.4 24.5,72.8 21.9,70.6 20.4,74.3 26.2,78.9
-  area Alterac Mountains "Lordamere Lake" lvl 35 count 1 lap 300 gain 3.0 items 21153,8365 only Horde skill 200 nodes "Floating Wreckage,Greater Sagefish School" at 24.3,42.9 28.2,41.9 27.1,33.3 20.7,9.1 18.0,10.9 17.9,13.8
-  area Alterac Mountains "Alterac Mountains" near lvl 30 count 9 lap 300 gain 3.0 items 21071,21153 only Horde skill 200 nodes "Sagefish School" at 67.4,100.0 71.8,69.0 58.2,94.3 57.8,96.3 58.7,99.1
   area Stranglethorn Vale "The Savage Coast" near lvl 30 count 7 lap 300 gain 3.0 items 6362 only Horde skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School,School of Tastyfish,Stonescale Eel Swarm" at 34.6,37.0 30.5,28.9 31.9,37.1
   area Swamp of Sorrows "Misty Reed Strand" lvl 43 count 2 lap 300 gain 3.0 items 6362 only Horde skill 200 at 84.7,68.6 77.5,73.1 74.5,84.0 77.5,94.9 84.7,99.4 92.0,94.9 95.0,84.0 92.0,73.1
   area Swamp of Sorrows "The Forbidding Sea" lvl 43 count 1 lap 300 gain 3.0 items 6362 only Horde skill 200 at 89.4,96.6 81.6,0.4 80.0,0.0
   area Desolace "The Veiled Sea" lvl 33 count 1 lap 300 gain 3.0 items 8365,6308 only Horde skill 200 at 19.7,73.3 13.5,77.2 10.9,86.6 13.5,96.0 19.7,99.9 26.0,96.0 28.6,86.6 26.0,77.2
   area Dustwallow Marsh "Witch Hill" near lvl 35 count 1 lap 300 gain 3.0 items 8365,6308 only Horde skill 200 at 59.5,35.7 59.1,36.0 58.9,36.6 59.1,37.2 59.5,37.4 59.9,37.2 60.1,36.6 59.9,36.0
   area Dustwallow Marsh "Brackenwall Village" near lvl 35 count 1 lap 300 gain 3.0 items 8365,6308 only Horde skill 200 at 37.7,29.7 37.2,29.9 37.1,30.5 37.2,31.2 37.7,31.4 38.1,31.2 38.2,30.5 38.1,29.9
-  area Dustwallow Marsh "Dreadmurk Shore" lvl 37 count 10 lap 300 gain 3.0 items 6362,6358 only Horde skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 63.8,39.2 64.3,39.0 65.0,32.3 59.9,3.9 58.9,4.2 54.1,11.1 54.2,13.5 54.5,15.5
+  area Dustwallow Marsh "Dreadmurk Shore" lvl 37 count 5 lap 300 gain 3.0 items 6362,6358 only Horde skill 200 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 62.3,35.1 64.9,32.3 59.9,3.9 58.9,4.2 54.1,13.7 54.5,15.7
   skill Fishing 225
 
 step Reach level 35
@@ -961,15 +915,12 @@ step Fish until Fishing 255 · Fishing: Professions tab (K by default)
   area Alterac Mountains "Dandred's Fold" near lvl 35 count 10 lap 300 gain 2.6 items 21153,8365 skill 225 nodes "Floating Wreckage,Greater Sagefish School" at 34.2,29.6 36.3,25.6 38.2,19.6 35.4,12.0 33.7,8.1 32.7,8.2 33.8,28.7
   area Alterac Mountains "Dalaran" near lvl 30 count 1 lap 300 gain 2.6 items 21153,8365 only Alliance skill 225 at 13.7,69.3 12.9,69.7 12.6,70.9 12.9,72.0 13.7,72.5 14.5,72.0 14.8,70.9 14.5,69.7
   area Alterac Mountains "Misty Shore" lvl 35 count 7 lap 300 gain 2.6 items 21153,8365 skill 225 nodes "Floating Wreckage,Greater Sagefish School" at 27.4,42.7 31.7,34.7 31.6,31.5 31.4,30.5 27.1,41.8
-  area Alterac Mountains "Lordamere Lake" lvl 30 count 1 lap 300 gain 2.6 items 21153,8365 only Alliance skill 225 at 26.9,33.5 21.9,17.6 17.8,13.9 24.9,30.2
-  area Arathi Highlands "The Drowned Reef" lvl 30 count 3 lap 300 gain 2.6 items 8365,6308 skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 23.9,99.3 25.3,97.8 28.6,93.3 29.4,89.8 24.0,81.3 13.4,72.7 11.4,75.5 11.6,95.0 19.5,98.4
-  area Arathi Highlands "Arathi Highlands" near lvl 30 count 1 lap 300 gain 2.6 items 8365,6308 skill 225 at 6.4,54.7 5.8,55.0 5.6,55.9 5.8,56.8 6.4,57.2 7.0,56.8 7.2,55.9 7.0,55.0
-  area Arathi Highlands "Faldir's Cove" lvl 30 count 4 lap 300 gain 2.6 items 8365,6308 skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 23.0,99.2 24.3,98.0 29.2,88.9 27.6,86.0
+  area Arathi Highlands "Faldir's Cove" lvl 40 count 2 lap 300 gain 2.6 items 8365,6308 skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 32.9,79.3 32.2,79.8 31.9,80.9 32.2,81.9 32.9,82.4 33.6,81.9 33.9,80.9 33.6,79.8
   area Stranglethorn Vale "Ruins of Aboraz" near lvl 30 count 7 lap 300 gain 2.6 items 19807,13422 skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School,School of Tastyfish,Stonescale Eel Swarm" at 36.9,65.5 41.5,60.3 41.5,60.2 41.3,60.0 40.5,59.8 38.5,60.6
   area Stranglethorn Vale "The Vile Reef" lvl 30 count 4 lap 300 gain 2.6 items 6362,6358 skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School,School of Tastyfish" at 26.6,21.2 27.3,20.2 24.2,19.2
   area Stranglethorn Vale "Lake Nazferiti" lvl 30 count 8 lap 300 gain 2.6 items 6362,21153 skill 225 nodes "Floating Wreckage,Greater Sagefish School" at 41.9,16.6 33.3,6.9 30.4,6.2 30.2,6.4 31.3,7.4 40.7,15.7
   area Stranglethorn Vale "Nek'mani Wellspring" lvl 30 count 6 lap 300 gain 2.6 items 6362 skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School,School of Tastyfish,Stonescale Eel Swarm" at 26.6,70.4 26.3,57.6 26.0,57.5 23.4,65.5 23.5,65.8
-  area Stranglethorn Vale "The Savage Coast" lvl 37 count 6 lap 300 gain 2.6 items 6362 only Alliance skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School,School of Tastyfish" at 22.1,30.8 22.7,30.7 23.6,18.3 23.6,18.1 18.3,14.9 12.3,12.0 11.5,12.4 10.5,13.7 13.9,27.6
+  area Stranglethorn Vale "The Savage Coast" lvl 37 count 6 lap 300 gain 2.6 items 6362 only Alliance skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School,School of Tastyfish" at 22.0,30.8 22.7,30.7 23.5,18.1 23.5,17.9 23.3,17.8 19.9,20.4 13.8,27.5
   area Swamp of Sorrows "Misty Reed Strand" lvl 42 count 1 lap 300 gain 2.6 items 6362 only Alliance skill 225 at 90.1,71.3 89.2,71.9 88.8,73.3 89.2,74.7 90.1,75.3 91.0,74.7 91.4,73.3 91.0,71.9
   area Swamp of Sorrows "Fallow Sanctuary" near lvl 40 count 1 lap 300 gain 2.6 items 6362 skill 225 at 74.6,1.9 73.7,2.5 73.3,3.9 73.7,5.3 74.6,5.9 75.5,5.3 75.9,3.9 75.5,2.5
   area Swamp of Sorrows "Pool of Tears" lvl 35 count 1 lap 300 gain 2.6 items 6362 skill 225 at 72.0,58.2 73.4,54.1 68.9,46.8 62.5,48.4 68.6,57.9
@@ -978,19 +929,17 @@ step Fish until Fishing 255 · Fishing: Professions tab (K by default)
   area Desolace "The Veiled Sea" lvl 30 count 1 lap 300 gain 2.6 items 8365,6308 only Alliance skill 225 at 21.8,97.5 21.3,97.8 21.1,98.5 21.3,99.2 21.8,99.5 22.3,99.2 22.5,98.5 22.3,97.8
   area Desolace "Ranazjar Isle" lvl 36 count 1 lap 300 gain 2.6 items 8365,6308 skill 225 at 28.7,4.2 27.2,5.1 26.6,7.4 27.2,9.6 28.7,10.6 30.2,9.6 30.8,7.4 30.2,5.1
   area Dustwallow Marsh "Dreadmurk Shore" near lvl 37 count 13 lap 300 gain 2.6 items 8365,6308 only Alliance skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 65.0,44.1 65.3,42.1 65.5,40.6 61.9,30.0 61.6,29.8 58.9,36.6
-  area Dustwallow Marsh "Dreadmurk Shore" lvl 37 count 16 lap 300 gain 2.6 items 6362,6358 only Alliance skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 65.0,44.1 65.2,42.2 65.0,32.3 59.9,3.9 58.9,4.2 55.4,6.7 53.1,9.8 54.6,15.5 64.2,42.3 64.8,43.7
+  area Dustwallow Marsh "Dreadmurk Shore" lvl 37 count 12 lap 300 gain 2.6 items 6362,6358 only Alliance skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 65.0,44.1 65.2,42.2 65.2,31.7 64.1,26.8 62.2,23.0 55.2,14.0 54.3,13.4 54.7,15.3 64.2,42.3 64.8,43.7
   area Dustwallow Marsh "Dustwallow Bay" lvl 42 count 1 lap 300 gain 2.6 items 6362 skill 225 at 59.0,48.6 61.4,47.0 58.5,42.0 54.9,38.1 49.4,44.0 56.6,48.2
   area Dustwallow Marsh "Theramore Isle" lvl 36 count 1 lap 300 gain 2.6 items 6362,6358 only Alliance skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 64.8,42.4 64.4,42.7 64.2,43.3 64.4,43.9 64.8,44.2 65.2,43.9 65.4,43.3 65.2,42.7
   area Desolace "Shadowprey Village" near lvl 30 count 13 lap 300 gain 2.6 items 8365,6308 only Horde skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 26.4,79.0 24.7,73.4 24.5,72.8 21.9,70.6 20.4,74.3 26.2,78.9
-  area Alterac Mountains "Lordamere Lake" lvl 35 count 1 lap 300 gain 2.6 items 21153,8365 only Horde skill 225 nodes "Floating Wreckage,Greater Sagefish School" at 24.3,42.9 28.2,41.9 27.1,33.3 20.7,9.1 18.0,10.9 17.9,13.8
-  area Alterac Mountains "Alterac Mountains" near lvl 30 count 9 lap 300 gain 2.6 items 21071,21153 only Horde skill 225 nodes "Sagefish School" at 67.4,100.0 71.8,69.0 58.2,94.3 57.8,96.3 58.7,99.1
   area Stranglethorn Vale "The Savage Coast" near lvl 30 count 7 lap 300 gain 2.6 items 6362 only Horde skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School,School of Tastyfish,Stonescale Eel Swarm" at 34.6,37.0 30.5,28.9 31.9,37.1
   area Swamp of Sorrows "Misty Reed Strand" lvl 43 count 2 lap 300 gain 2.6 items 6362 only Horde skill 225 at 84.7,68.6 77.5,73.1 74.5,84.0 77.5,94.9 84.7,99.4 92.0,94.9 95.0,84.0 92.0,73.1
   area Swamp of Sorrows "The Forbidding Sea" lvl 43 count 1 lap 300 gain 2.6 items 6362 only Horde skill 225 at 89.4,96.6 81.6,0.4 80.0,0.0
   area Desolace "The Veiled Sea" lvl 33 count 1 lap 300 gain 2.6 items 8365,6308 only Horde skill 225 at 19.7,73.3 13.5,77.2 10.9,86.6 13.5,96.0 19.7,99.9 26.0,96.0 28.6,86.6 26.0,77.2
   area Dustwallow Marsh "Witch Hill" near lvl 35 count 1 lap 300 gain 2.6 items 8365,6308 only Horde skill 225 at 59.5,35.7 59.1,36.0 58.9,36.6 59.1,37.2 59.5,37.4 59.9,37.2 60.1,36.6 59.9,36.0
   area Dustwallow Marsh "Brackenwall Village" near lvl 35 count 1 lap 300 gain 2.6 items 8365,6308 only Horde skill 225 at 37.7,29.7 37.2,29.9 37.1,30.5 37.2,31.2 37.7,31.4 38.1,31.2 38.2,30.5 38.1,29.9
-  area Dustwallow Marsh "Dreadmurk Shore" lvl 37 count 10 lap 300 gain 2.6 items 6362,6358 only Horde skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 63.8,39.2 64.3,39.0 65.0,32.3 59.9,3.9 58.9,4.2 54.1,11.1 54.2,13.5 54.5,15.5
+  area Dustwallow Marsh "Dreadmurk Shore" lvl 37 count 5 lap 300 gain 2.6 items 6362,6358 only Horde skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 62.3,35.1 64.9,32.3 59.9,3.9 58.9,4.2 54.1,13.7 54.5,15.7
   skill Fishing 255
 
 step Fish 86 Raw Mithril Head Trout · Fishing: Professions tab (K by default)
@@ -1000,15 +949,12 @@ step Fish 86 Raw Mithril Head Trout · Fishing: Professions tab (K by default)
   area Alterac Mountains "Dandred's Fold" near lvl 35 count 10 lap 300 yield 5.3 items 21153,8365 skill 225 nodes "Floating Wreckage,Greater Sagefish School" at 34.2,29.6 36.3,25.6 38.2,19.6 35.4,12.0 33.7,8.1 32.7,8.2 33.8,28.7
   area Alterac Mountains "Dalaran" near lvl 30 count 1 lap 300 yield 5.9 items 21153,8365 only Alliance skill 225 at 13.7,69.3 12.9,69.7 12.6,70.9 12.9,72.0 13.7,72.5 14.5,72.0 14.8,70.9 14.5,69.7
   area Alterac Mountains "Misty Shore" lvl 35 count 7 lap 300 yield 5.9 items 21153,8365 skill 225 nodes "Floating Wreckage,Greater Sagefish School" at 27.4,42.7 31.7,34.7 31.6,31.5 31.4,30.5 27.1,41.8
-  area Alterac Mountains "Lordamere Lake" lvl 30 count 1 lap 300 yield 5.9 items 21153,8365 only Alliance skill 225 at 26.9,33.5 21.9,17.6 17.8,13.9 24.9,30.2
-  area Arathi Highlands "The Drowned Reef" lvl 30 count 3 lap 300 yield 12.0 items 8365,6308 skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 23.9,99.3 25.3,97.8 28.6,93.3 29.4,89.8 24.0,81.3 13.4,72.7 11.4,75.5 11.6,95.0 19.5,98.4
-  area Arathi Highlands "Arathi Highlands" near lvl 30 count 1 lap 300 yield 12.0 items 8365,6308 skill 225 at 6.4,54.7 5.8,55.0 5.6,55.9 5.8,56.8 6.4,57.2 7.0,56.8 7.2,55.9 7.0,55.0
-  area Arathi Highlands "Faldir's Cove" lvl 30 count 4 lap 300 yield 12.0 items 8365,6308 skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 23.0,99.2 24.3,98.0 29.2,88.9 27.6,86.0
+  area Arathi Highlands "Faldir's Cove" lvl 40 count 2 lap 300 yield 12.0 items 8365,6308 skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 32.9,79.3 32.2,79.8 31.9,80.9 32.2,81.9 32.9,82.4 33.6,81.9 33.9,80.9 33.6,79.8
   area Stranglethorn Vale "Ruins of Aboraz" near lvl 30 count 7 lap 300 yield 3.0 items 19807,13422 skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School,School of Tastyfish,Stonescale Eel Swarm" at 36.9,65.5 41.5,60.3 41.5,60.2 41.3,60.0 40.5,59.8 38.5,60.6
   area Stranglethorn Vale "The Vile Reef" lvl 30 count 4 lap 300 yield 0.8 items 6362,6358 skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School,School of Tastyfish" at 26.6,21.2 27.3,20.2 24.2,19.2
   area Stranglethorn Vale "Lake Nazferiti" lvl 30 count 8 lap 300 yield 0.8 items 6362,21153 skill 225 nodes "Floating Wreckage,Greater Sagefish School" at 41.9,16.6 33.3,6.9 30.4,6.2 30.2,6.4 31.3,7.4 40.7,15.7
   area Stranglethorn Vale "Nek'mani Wellspring" lvl 30 count 6 lap 300 yield 0.8 items 6362 skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School,School of Tastyfish,Stonescale Eel Swarm" at 26.6,70.4 26.3,57.6 26.0,57.5 23.4,65.5 23.5,65.8
-  area Stranglethorn Vale "The Savage Coast" lvl 37 count 6 lap 300 yield 0.8 items 6362 only Alliance skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School,School of Tastyfish" at 22.1,30.8 22.7,30.7 23.6,18.3 23.6,18.1 18.3,14.9 12.3,12.0 11.5,12.4 10.5,13.7 13.9,27.6
+  area Stranglethorn Vale "The Savage Coast" lvl 37 count 6 lap 300 yield 0.8 items 6362 only Alliance skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School,School of Tastyfish" at 22.0,30.8 22.7,30.7 23.5,18.1 23.5,17.9 23.3,17.8 19.9,20.4 13.8,27.5
   area Swamp of Sorrows "Misty Reed Strand" lvl 42 count 1 lap 300 yield 2.9 items 6362 only Alliance skill 225 at 90.1,71.3 89.2,71.9 88.8,73.3 89.2,74.7 90.1,75.3 91.0,74.7 91.4,73.3 91.0,71.9
   area Swamp of Sorrows "Fallow Sanctuary" near lvl 40 count 1 lap 300 yield 2.9 items 6362 skill 225 at 74.6,1.9 73.7,2.5 73.3,3.9 73.7,5.3 74.6,5.9 75.5,5.3 75.9,3.9 75.5,2.5
   area Swamp of Sorrows "Pool of Tears" lvl 35 count 1 lap 300 yield 2.9 items 6362 skill 225 at 72.0,58.2 73.4,54.1 68.9,46.8 62.5,48.4 68.6,57.9
@@ -1017,19 +963,17 @@ step Fish 86 Raw Mithril Head Trout · Fishing: Professions tab (K by default)
   area Desolace "The Veiled Sea" lvl 30 count 1 lap 300 yield 8.3 items 8365,6308 only Alliance skill 225 at 21.8,97.5 21.3,97.8 21.1,98.5 21.3,99.2 21.8,99.5 22.3,99.2 22.5,98.5 22.3,97.8
   area Desolace "Ranazjar Isle" lvl 36 count 1 lap 300 yield 8.3 items 8365,6308 skill 225 at 28.7,4.2 27.2,5.1 26.6,7.4 27.2,9.6 28.7,10.6 30.2,9.6 30.8,7.4 30.2,5.1
   area Dustwallow Marsh "Dreadmurk Shore" near lvl 37 count 13 lap 300 yield 11.9 items 8365,6308 only Alliance skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 65.0,44.1 65.3,42.1 65.5,40.6 61.9,30.0 61.6,29.8 58.9,36.6
-  area Dustwallow Marsh "Dreadmurk Shore" lvl 37 count 16 lap 300 yield 1.0 items 6362,6358 only Alliance skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 65.0,44.1 65.2,42.2 65.0,32.3 59.9,3.9 58.9,4.2 55.4,6.7 53.1,9.8 54.6,15.5 64.2,42.3 64.8,43.7
+  area Dustwallow Marsh "Dreadmurk Shore" lvl 37 count 12 lap 300 yield 1.0 items 6362,6358 only Alliance skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 65.0,44.1 65.2,42.2 65.2,31.7 64.1,26.8 62.2,23.0 55.2,14.0 54.3,13.4 54.7,15.3 64.2,42.3 64.8,43.7
   area Dustwallow Marsh "Dustwallow Bay" lvl 42 count 1 lap 300 yield 1.0 items 6362 skill 225 at 59.0,48.6 61.4,47.0 58.5,42.0 54.9,38.1 49.4,44.0 56.6,48.2
   area Dustwallow Marsh "Theramore Isle" lvl 36 count 1 lap 300 yield 1.0 items 6362,6358 only Alliance skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 64.8,42.4 64.4,42.7 64.2,43.3 64.4,43.9 64.8,44.2 65.2,43.9 65.4,43.3 65.2,42.7
   area Desolace "Shadowprey Village" near lvl 30 count 13 lap 300 yield 11.8 items 8365,6308 only Horde skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 26.4,79.0 24.7,73.4 24.5,72.8 21.9,70.6 20.4,74.3 26.2,78.9
-  area Alterac Mountains "Lordamere Lake" lvl 35 count 1 lap 300 yield 5.9 items 21153,8365 only Horde skill 225 nodes "Floating Wreckage,Greater Sagefish School" at 24.3,42.9 28.2,41.9 27.1,33.3 20.7,9.1 18.0,10.9 17.9,13.8
-  area Alterac Mountains "Alterac Mountains" near lvl 30 count 9 lap 300 yield 5.9 items 21071,21153 only Horde skill 225 nodes "Sagefish School" at 67.4,100.0 71.8,69.0 58.2,94.3 57.8,96.3 58.7,99.1
   area Stranglethorn Vale "The Savage Coast" near lvl 30 count 7 lap 300 yield 2.0 items 6362 only Horde skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School,School of Tastyfish,Stonescale Eel Swarm" at 34.6,37.0 30.5,28.9 31.9,37.1
   area Swamp of Sorrows "Misty Reed Strand" lvl 43 count 2 lap 300 yield 2.9 items 6362 only Horde skill 225 at 84.7,68.6 77.5,73.1 74.5,84.0 77.5,94.9 84.7,99.4 92.0,94.9 95.0,84.0 92.0,73.1
   area Swamp of Sorrows "The Forbidding Sea" lvl 43 count 1 lap 300 yield 2.9 items 6362 only Horde skill 225 at 89.4,96.6 81.6,0.4 80.0,0.0
   area Desolace "The Veiled Sea" lvl 33 count 1 lap 300 yield 8.3 items 8365,6308 only Horde skill 225 at 19.7,73.3 13.5,77.2 10.9,86.6 13.5,96.0 19.7,99.9 26.0,96.0 28.6,86.6 26.0,77.2
   area Dustwallow Marsh "Witch Hill" near lvl 35 count 1 lap 300 yield 13.0 items 8365,6308 only Horde skill 225 at 59.5,35.7 59.1,36.0 58.9,36.6 59.1,37.2 59.5,37.4 59.9,37.2 60.1,36.6 59.9,36.0
   area Dustwallow Marsh "Brackenwall Village" near lvl 35 count 1 lap 300 yield 11.9 items 8365,6308 only Horde skill 225 at 37.7,29.7 37.2,29.9 37.1,30.5 37.2,31.2 37.7,31.4 38.1,31.2 38.2,30.5 38.1,29.9
-  area Dustwallow Marsh "Dreadmurk Shore" lvl 37 count 10 lap 300 yield 1.0 items 6362,6358 only Horde skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 63.8,39.2 64.3,39.0 65.0,32.3 59.9,3.9 58.9,4.2 54.1,11.1 54.2,13.5 54.5,15.5
+  area Dustwallow Marsh "Dreadmurk Shore" lvl 37 count 5 lap 300 yield 1.0 items 6362,6358 only Horde skill 225 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 62.3,35.1 64.9,32.3 59.9,3.9 58.9,4.2 54.1,13.7 54.5,15.7
 
 step Accept Clamlette Surprise
   zone Tanaris
@@ -1083,7 +1027,7 @@ step Fish 47 Raw Redgill · Fishing: Professions tab (K by default)
   tip For 47 Filets of Redgill.
   collect 13758 x47 gather Fishing 255
   area Feralas "Verdantis River" lvl 40 count 5 lap 300 yield 11.0 items 13758 skill 250 at 62.2,53.1 62.9,53.1 64.0,51.8 62.6,49.4 61.5,52.6
-  area Western Plaguelands "Thondroril River" lvl 51 count 1 lap 300 yield 9.8 items 13758 skill 250 at 70.3,51.5 70.5,45.0 70.2,39.4 66.7,33.9 66.0,32.8 64.5,30.5 70.1,51.5
+  area Western Plaguelands "Darrowmere Lake" lvl 51 count 1 lap 300 yield 9.8 items 13758 skill 250 at 60.5,83.7 62.2,81.1 59.6,76.0
   area The Hinterlands "Valorwind Lake" lvl 45 count 1 lap 300 yield 3.1 items 4603 skill 250 at 42.0,55.9 39.7,57.3 38.7,60.8 39.7,64.2 42.0,65.6 44.3,64.2 45.2,60.8 44.3,57.3
   area Feralas "Verdantis River" near lvl 40 count 6 lap 300 yield 11.0 items 13758 skill 250 at 63.6,54.2 63.4,51.0 62.6,49.5 62.0,52.8
   area Feralas "Sardor Isle" lvl 41 count 1 lap 300 yield 4.0 only Alliance skill 250 at 32.8,55.5 33.8,38.9 26.9,38.8
@@ -1131,7 +1075,7 @@ step Fish 18 Raw Nightfin Snapper · Fishing: Professions tab (K by default)
   tip For 18 Nightfin Soups. Fishing 264 to 272 on the way.
   collect 13759 x18 gather Fishing 255
   area Feralas "Verdantis River" lvl 40 count 5 lap 300 yield 2.3 items 13758 skill 250 at 62.2,53.1 62.9,53.1 64.0,51.8 62.6,49.4 61.5,52.6
-  area Western Plaguelands "Thondroril River" lvl 51 count 1 lap 300 yield 2.3 items 13758 skill 250 at 70.3,51.5 70.5,45.0 70.2,39.4 66.7,33.9 66.0,32.8 64.5,30.5 70.1,51.5
+  area Western Plaguelands "Darrowmere Lake" lvl 51 count 1 lap 300 yield 2.3 items 13758 skill 250 at 60.5,83.7 62.2,81.1 59.6,76.0
   area The Hinterlands "Valorwind Lake" lvl 45 count 1 lap 300 yield 0.8 items 4603 skill 250 at 42.0,55.9 39.7,57.3 38.7,60.8 39.7,64.2 42.0,65.6 44.3,64.2 45.2,60.8 44.3,57.3
   area Feralas "Verdantis River" near lvl 40 count 6 lap 300 yield 2.3 items 13758 skill 250 at 63.6,54.2 63.4,51.0 62.6,49.5 62.0,52.8
   area Feralas "Sardor Isle" lvl 41 count 1 lap 300 yield 1.2 only Alliance skill 250 at 32.8,55.5 33.8,38.9 26.9,38.8
@@ -1148,7 +1092,7 @@ step Put Nightcrawlers on the pole
 step Fish until Fishing 300 · Fishing: Professions tab (K by default)
   tip Fishing 300 first: the next waters need it.
   area Feralas "Verdantis River" lvl 40 count 5 lap 300 gain 2.2 items 13758 skill 250 at 62.2,53.1 62.9,53.1 64.0,51.8 62.6,49.4 61.5,52.6
-  area Western Plaguelands "Thondroril River" lvl 51 count 1 lap 300 gain 2.2 items 13758 skill 250 at 70.3,51.5 70.5,45.0 70.2,39.4 66.7,33.9 66.0,32.8 64.5,30.5 70.1,51.5
+  area Western Plaguelands "Darrowmere Lake" lvl 51 count 1 lap 300 gain 2.2 items 13758 skill 250 at 60.5,83.7 62.2,81.1 59.6,76.0
   area The Hinterlands "Valorwind Lake" lvl 45 count 1 lap 300 gain 2.2 items 4603 skill 250 at 42.0,55.9 39.7,57.3 38.7,60.8 39.7,64.2 42.0,65.6 44.3,64.2 45.2,60.8 44.3,57.3
   area Feralas "Verdantis River" near lvl 40 count 6 lap 300 gain 2.2 items 13758 skill 250 at 63.6,54.2 63.4,51.0 62.6,49.5 62.0,52.8
   area Feralas "Sardor Isle" lvl 41 count 1 lap 300 gain 2.2 only Alliance skill 250 at 32.8,55.5 33.8,38.9 26.9,38.8
