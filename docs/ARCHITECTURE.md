@@ -3641,6 +3641,7 @@ Polestar.Engine.CloseTab(index [, quiet])                  -- the last tab may b
 Polestar.Engine.ClosedTabs() -> { { guideId, title, at }, ... }   -- newest first, registered and not open
 Polestar.Engine.ReopenClosedTab([guideId]) -> index | nil -- the last closed (or guideId's), at its old place, active
 Polestar.Engine.SelectTab(index)
+Polestar.Engine.ReloadTab(guideId) -> index | nil          -- the guide registered anew under its open tab's id takes that tab in place: placed afresh, one evaluation
 Polestar.Engine.MoveTab(from, to)
 ```
 
@@ -9065,10 +9066,12 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   lines, the pin, the quests left out, the rule, the level and the map; it
   runs 0.3 s after a quest-log event, a level-up or a zone change when any of
   them moved (never per kill count), and at once on a pin, a leave-out or a
-  `free.*` setting. It builds the guide again and reopens it in its tab, at its
-  place and active as it was (`Engine.CloseTab(i, true)`, `OpenTab`,
-  `MoveTab`), as Lookup's generated guides reopen: placed from the quest log,
-  the first open quest live. While no Free mode tab is open the quest log's
+  `free.*` setting. It builds the guide again; a build that holds what the
+  guide in the tab holds (the same quests in the same order, the same lines) is
+  left there, and any other takes the tab in place (`Engine.ReloadTab`: one
+  evaluation, the tab where it was and active as it was), as Lookup's
+  generated guides reopen: placed from the quest log, the first open quest
+  live. While no Free mode tab is open the quest log's
   events cost one flag test (`TABS_CHANGED` keeps it).
 - **The window.** The guide menu's "Turn on Free mode" row starts it; while it
   is on the menu holds "Free mode page" (the page's Your quests), "Turn off

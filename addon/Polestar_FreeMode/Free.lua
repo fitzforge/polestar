@@ -555,6 +555,27 @@ function Free.Steps(from)
 	return steps, info
 end
 
+-- What a built guide holds, as one string: every field of its steps and their
+-- goals (a goal's own tables one level down: its rewards, a group's), keys
+-- sorted. Two builds with the same string are the same guide.
+local function fieldsOf(t, depth)
+	local out = {}
+	for k, v in pairs(t) do
+		local tv = type(v)
+		if tv == "table" then
+			if depth < 5 then out[#out + 1] = tostring(k) .. "{" .. fieldsOf(v, depth + 1) .. "}" end
+		elseif tv ~= "function" then
+			out[#out + 1] = tostring(k) .. "=" .. tostring(v)
+		end
+	end
+	sort(out)
+	return concat(out, ";")
+end
+
+-- Each guide Free.Build made -> what it held as built (fieldsOf: registering
+-- it escapes its texts in place).
+local builtAs = setmetatable({}, { __mode = "k" })
+
 -- The planner's build (the door registers the kind and loads this first).
 function Free.Build()
 	local C = Codex()
@@ -562,7 +583,9 @@ function Free.Build()
 	local steps, info = Free.Steps()
 	lastFirst, lastWhy = info.first, info.why
 	lastRows, lastInfo = info.rows, info
-	return { title = L["Free mode"], steps = steps, category = "Lookup" }
+	local def = { title = L["Free mode"], steps = steps, category = "Lookup" }
+	builtAs[def] = fieldsOf(steps, 1)
+	return def
 end
 
 -- Why the last plan's first quest is first: "Why <quest> first: <reasons>",
@@ -664,24 +687,25 @@ end
 
 local planned -- the signature of the guide as built last
 
--- Builds the guide anew and opens it in its tab, at its place, active as it
--- was (Lookup's generated guides reopen rebuilt the same way: placed from
--- the quest log, its first open quest live).
+-- Builds the guide anew and gives it its tab in place (Engine.ReloadTab:
+-- placed from the quest log, its first open quest live, as Lookup's generated
+-- guides reopen). A build that holds what the guide in the tab holds already
+-- (the same quests in the same order, the same lines) is left there: the
+-- Engine follows the quest log on its own.
 local function rebuild()
 	local E = Engine()
-	local i, active = tabIndex()
-	if not i then return false end
+	if not tabIndex() then return false end
 	local def = Lookup.BuildGuide(KIND, ID)
 	if not def then return false end
+	local held = ns.Guides.Get(GID)
+	if held and builtAs[held] ~= nil and builtAs[held] == builtAs[def] then
+		planned = signature()
+		return true
+	end
 	local ok = ns.RegisterGuide(def)
 	if not ok then return false end
 	planned = signature()
-	local wasActive = i == active
-	E.CloseTab(i, true)
-	local j = E.OpenTab(GID, wasActive)
-	-- MoveTab keeps whichever tab is active where it is.
-	if j and j ~= i then E.MoveTab(j, i) end
-	return true
+	return E.ReloadTab(GID) ~= nil
 end
 
 -- Plans again when what a plan reads moved (force: whatever it reads).

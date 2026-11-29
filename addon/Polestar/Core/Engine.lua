@@ -12845,6 +12845,32 @@ function Engine.OpenTab(id, activate, auto)
 	return index
 end
 
+-- Guide `id`, registered anew while open in a tab (a generated guide rebuilt:
+-- Free mode's plan), takes that tab's place: the start closing the tab and
+-- opening it again gives (placed afresh from the quest log, at the live step),
+-- with one evaluation and no other tab made active in between. -> index | nil
+-- (not open).
+function Engine.ReloadTab(id)
+	local index = id and tabIndexOf(id)
+	if not index then return nil end
+	Own.withFeeders(id, true)
+	local g = Guides.Get(id)
+	if not g then return nil end
+	if g == tabs[index].guide then return index end
+	tabs[index] = { guide = g, passedUpTo = 0, autoChain = false, sawIncomplete = false, placing = GetTime() + PLACE_SECONDS }
+	completedFired[id] = nil
+	Own.opened[id] = true
+	Own.endOpen[id], Own.lastOpen[id], Own.leftTold[id] = nil, nil, nil
+	-- The old tab's state goes with it: nothing of it is written back.
+	loaded = nil
+	useActive()
+	tabsDirty = true
+	persist()
+	if index == activeIndex then ns.Fire("GUIDE_CHANGED", id) end
+	evaluate()
+	return index
+end
+
 function Engine.SelectTab(index)
 	if type(index) ~= "number" or not tabs[index] or index == activeIndex then return end
 	activeIndex = index
