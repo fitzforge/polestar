@@ -362,11 +362,12 @@ local function strip(c, x, y, width)
 	return y
 end
 
--- The previewed quests in Page.Shown() (its array part), as the rows were.
+-- The previewed quests in Page.Shown() (its array part), as the rows were; by place, so the hero laid twice in
+-- one draw (Page.lua centres it on the page) records them once.
 local function record(c, upto)
 	for i = 1, min(upto, #c.route) do
 		local s = c.route[i]
-		c.shown[#c.shown + 1] = { n = s.n, quest = s.quest, title = s.title, why = s.why, ready = s.ready, xp = s.xp, zone = s.zone }
+		c.shown[i] = { n = s.n, quest = s.quest, title = s.title, why = s.why, ready = s.ready, xp = s.xp, zone = s.zone }
 	end
 end
 

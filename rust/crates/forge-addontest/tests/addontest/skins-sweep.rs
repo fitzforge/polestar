@@ -435,7 +435,7 @@ for _, key in ipairs(T.SKIN_ORDER) do
 	s.num = same(rgb(A.Beats[1].Num:GetTextColor()), accent)
 	s.beat = same(rgb(A.Beats[4].Title:GetTextColor()), rgb(T.Color("text")))
 	s.line = same(rgb(A.Beats[2].Text:GetTextColor()), rgb(T.Color("textDim")))
-	s.when = same(rgb(A.When[2].Icon:GetVertexColor()), accent)
+	s.when = same(rgb(A.When[2].Icon:GetVertexColor()), rgb(T.Color("textDim")))
 	s.back = same(rgb(A.BackText:GetTextColor()), rgb(T.Color("textDim")))
 	s.beats = #(P.Shown().beats or {})
 	out[key] = s
