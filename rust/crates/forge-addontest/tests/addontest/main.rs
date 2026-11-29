@@ -403,6 +403,8 @@ mod pause;
 mod perf_guide_switch;
 #[path = "perf-probe.rs"]
 mod perf_probe;
+#[path = "perf-router.rs"]
+mod perf_router;
 mod placeholders;
 mod profiles;
 mod qol;
