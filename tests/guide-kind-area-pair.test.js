@@ -135,6 +135,26 @@ emit({ what = what or false, a = a or false, b = b or false })`);
 	assert.equal(out.b, 'Herbs and veins show on your minimap');
 });
 
+test('"Next step:" after a paired step whose next step gathers the same: "the same, until 70", never the row again', () => {
+	const out = run([23, 31], `Polestar.RegisterGuide({ id = "test/hm2", pack = "test", title = "Herbalism + Mining 1-300", minLevel = 1, maxLevel = 60,
+	category = "Professions", kind = "profession", skillLines = { 182, 186 },
+	sections = { { skill = "Herbalism", skillLine = 182, from = 1, to = 70 } },
+	steps = {
+		{ title = "Gather Peacebloom and Silverleaf and mine Copper until 50", section = 1, goals = {
+			{ t = "skill", skill = "Herbalism", skillLine = 182, level = 50, candidates = PAIR },
+			{ t = "skill", skill = "Mining", skillLine = 186, level = 50, candidates = PAIR } } },
+		{ title = "Gather Peacebloom and Silverleaf and mine Copper until 70", section = 1, goals = {
+			{ t = "skill", skill = "Herbalism", skillLine = 182, level = 70, candidates = PAIR },
+			{ t = "skill", skill = "Mining", skillLine = 186, level = 70, candidates = PAIR } } },
+	} })
+E.SetGuide("test/hm2")
+stub.advance(1)
+at(1)
+emit({ row = plain(GF.RegionFrame("areas").List[1].Text:GetText()), after = plain(GF.parts.after.Text:GetText()) })`);
+	assert.equal(out.row, 'Gather Peacebloom and Silverleaf and mine Copper');
+	assert.equal(out.after, 'Next step: the same, until 70');
+});
+
 test('the Engine: one pick for both goals, the points both still need, and the section never passes the step', () => {
 	const out = runAddon({
 		stubs: ['stub_world.lua'],

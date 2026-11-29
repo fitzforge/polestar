@@ -2730,7 +2730,9 @@ GF.Part(function(GF)
 				-- A profession guide's next step is named by what it does ("Next step: Learn Smelt Tin"), its title
 				-- before the " · " where-part: its trainer's or vendor's name alone says nothing to a first-timer. Its
 				-- action alone, as its row says it: no "until 25", no count ("Next step: Craft Rough Sharpening
-				-- Stones", "Next step: Mine Tin Veins": KindCraft's GatherAction for a gathering step).
+				-- Stones", "Next step: Mine Tin Veins": KindCraft's GatherAction for a gathering step). A gathering
+				-- step whose action is the current row's word for word (a rank's sweep going on past a pick, in every
+				-- gathering guide, single or paired) says only where it goes on to: "Next step: the same, until 75".
 				local title = v.title
 				if type(title) == "string" and title ~= "" and E.GuideKind and E.GuideKind() == "profession" then
 					local KC = ns.KindCraft
@@ -2738,7 +2740,13 @@ GF.Part(function(GF)
 						if gv.t == "skill" and KC and KC.GatherAction then
 							local G = E.GetGuide and E.GetGuide()
 							local st = G and G.steps and G.steps[s]
-							return KC.GatherAction(v, st and st.goals and st.goals[gi]), "here", true
+							local goal = st and st.goals and st.goals[gi]
+							local action = KC.GatherAction(v, goal)
+							local level = tonumber(goal and goal.level)
+							if action and level and KC.RowAction and KC.RowAction(E.GetStepView(index, true)) == action then
+								return string.format(L["the same, until %d"], level), "here", true
+							end
+							return action, "here", true
 						end
 					end
 					local action

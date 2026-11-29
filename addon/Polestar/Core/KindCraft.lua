@@ -572,6 +572,15 @@ local function skillRow(view)
 		covers = { gi } }
 end
 
+-- The words of a gathering skill step's action row as the window draws it (its areas' row, else its skill row):
+-- "Gather Peacebloom and Silverleaf and mine Copper". The Next line says "the same" when a later step's would be
+-- these word for word (UI/GuideFrame.lua nextOf). -> the words | nil for a step with no such row
+function KC.RowAction(view)
+	if not view then return nil end
+	local m = (M.areas and M.areas(view, "profession")) or skillRow(view)
+	return m and m.title or nil
+end
+
 -- The craft step's row: its `craft … until` goal ("Craft Woolen Cape until 100"), the recipe's colour now, about how
 -- many crafts the skill still takes and the casts counted. Shown on the step that holds the goal, standing for it
 -- and for what is done of the step; the step's other crafts (the bolts first) stay its own rows. A skill-only step's

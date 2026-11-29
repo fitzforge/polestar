@@ -250,6 +250,25 @@ emit({ gather = gather, craft = plain(GF.parts.after.Text:GetText()) })`);
 	assert.equal(out.craft, 'Next step: Smelt Bronze');
 });
 
+test('"Next step:" never says the row again: a next gathering step in the same words is "the same, until N"', () => {
+	const [out] = run(`
+Polestar.RegisterGuide({ id = "test/sweep", pack = "test", title = "Mining 1-300", minLevel = 1, maxLevel = 60, category = "Professions",
+	zone = 947, zoneName = "Azeroth", sections = { { skill = "Mining", skillLine = 186, from = 1, to = 125 } },
+	steps = {
+		{ title = "Mine Copper Veins until 50", section = 1, goals = { { t = "skill", skill = "Mining", skillLine = 186, level = 50 } } },
+		{ title = "Mine Copper Veins until 65", section = 1, goals = { { t = "skill", skill = "Mining", skillLine = 186, level = 65 } } },
+		{ title = "Mine Tin Veins until 125", section = 1, goals = { { t = "skill", skill = "Mining", skillLine = 186, level = 125 } } },
+	} })
+E.SetGuide("test/sweep")
+stub.advance(1)
+at(1)
+local first = plain(GF.parts.after.Text:GetText())
+at(2)
+emit({ first = first, second = plain(GF.parts.after.Text:GetText()) })`);
+	assert.equal(out.first, 'Next step: the same, until 65', 'the row says "Mine Copper Veins"; the next step would say it again');
+	assert.equal(out.second, 'Next step: Mine Tin Veins', 'other words: the next step\'s own');
+});
+
 test('a step whose goals are all left out for the character keeps its title', () => {
 	const [out] = run(`
 at(9)
