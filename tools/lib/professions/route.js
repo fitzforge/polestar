@@ -196,8 +196,9 @@ function checkRoute(route, prof, data) {
 
 // A choice's words: one short line, no colon or parenthesis (a sub-line is a fact, never a second label). 32
 // characters keep a row's line on one line beside its Guide me at the window's default width (340 px); the note
-// under the choice keeps to two.
+// under the choice (its own text column, no button) keeps to two lines there at SPEC_NOTE_MAX.
 const SPEC_LINE_MAX = 32;
+const SPEC_NOTE_MAX = 72;
 // The kinds of a specialisation's step entries (docs/forge/professions.md, "Specialisations").
 const SPEC_ENTRY = ['accept', 'turnin', 'complete', 'use', 'get', 'make', 'level'];
 
@@ -220,7 +221,7 @@ function checkSpecs(route, prof, data, errs) {
 		if (!b.title) errs.push(`${at}: no title`);
 		if (!Number.isFinite(b.at)) errs.push(`${at}: \`at\` is the skill the choice comes at`);
 		line(`${at} skip`, b.skip);
-		if (b.note && b.note.length > 2 * SPEC_LINE_MAX) errs.push(`${at} note: over ${2 * SPEC_LINE_MAX} characters`);
+		if (b.note && b.note.length > SPEC_NOTE_MAX) errs.push(`${at} note: over ${SPEC_NOTE_MAX} characters`);
 		if (b.requires && !spells.has(b.requires)) errs.push(`${at}: requires ${b.requires}, no option of this route`);
 		const opts = b.options || [];
 		if (opts.length < 2) errs.push(`${at}: a choice of two options or more`);
