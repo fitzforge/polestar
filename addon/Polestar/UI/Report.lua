@@ -624,7 +624,7 @@ for _, k in ipairs({ "ui.skin", "ui.scheme", "ui.style", "ui.accent", "ui.bright
 	"nav.arrowLabelLines", "nav.arrowNearRange", "nav.arrowGlow", "nav.arrowPulse", "nav.targetGlow", "nav.targetPulse",
 	"nav.pulseSeconds", "nav.stepFadeTo", "nav.stepColorMode", "nav.routeChevrons", "nav.flightDash", "nav.drawIn",
 	"nav.walkedFade", "nav.minimapArrowFade", "nav.journeyOpen", "maps.minimapButtonAngle", "qol.buttonTextSide",
-	"qol.nameplateIconSide" }) do
+	"qol.nameplateIconSide", "qol.nameplateShow" }) do
 	LOOK_KEYS[k] = true
 end
 
