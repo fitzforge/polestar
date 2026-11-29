@@ -5,6 +5,8 @@ mod alts;
 mod api;
 #[path = "auction-buys.rs"]
 mod auction_buys;
+#[path = "auction-search.rs"]
+mod auction_search;
 mod automation;
 #[path = "automation-accept-off.rs"]
 mod automation_accept_off;
