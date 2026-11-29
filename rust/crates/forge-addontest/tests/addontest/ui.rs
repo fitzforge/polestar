@@ -2756,6 +2756,25 @@ fn an_unavailable_quest_stays_readable_but_muted_says_why_and_drops_its_counters
 	assert_eq!(out["fallback"], "Not offered");
 }
 
+// Tanaris Field Sampling before Slake That Thirst: its accept, use and collect rows each said "Requires “Slake That
+// Thirst” first" under the other. The reason a quest can't be done yet reads once per card, on its first row.
+#[test]
+fn an_unavailable_quest_s_reason_reads_once_per_card_not_under_each_of_its_rows() {
+	let out = run(r#"
+		uistub.setGuide(uistub.elwynn, 3)
+		local kill, collect = uistub.goal(3, 3), uistub.goal(3, 4)
+		collect.quest = kill.quest
+		for _, g in ipairs({ kill, collect }) do
+			g.status, g.unavailable, g.unavailableText = "skipped", "pre", "Needs The Demon Seed first"
+		end
+		uistub.update()
+		local first, second = rowFor("Kobold Vermin"), rowFor("Tough Wolf Meat")
+		emit({ first = first.Sub:IsShown() and first.Sub:GetText() or false, second = second.Sub:IsShown() and second.Sub:GetText() or false })"#)
+	.remove(0);
+	assert_eq!(out["first"], "Needs The Demon Seed first", "the first row of the quest says why");
+	assert_eq!(out["second"], false, "its next row doesn't say it again");
+}
+
 #[test]
 fn a_grey_accept_skip_grey_quests_keeps_says_which_quest_it_opens_on_its_row_and_in_its_tooltip() {
 	let out = run(r#"
