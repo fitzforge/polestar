@@ -176,15 +176,15 @@ function ring(size) {
 }
 
 // Node spawn markers (Nav/Nodes.lua). On the minimap a hollow ring, so the game's own tracking blip (Find Minerals,
-// Find Herbs) shows through it where a node is up: a white core (tinted with the kind's colour) between dark edges,
-// so it reads on snow and sand as on dark grass. Drawn 18 px across (64 texels: 3.56 a pixel): a 1 px dark outline,
-// a 2.5 px core (1.6 physical pixels at UI scale 0.64), a 0.7 px dark inner edge, its hole about 9.3 px (the blip's
-// 10 px icon, its dot inside).
+// Find Herbs) shows through it where a node is up: a white core (drawn a neutral light grey, a little see-through)
+// within a faint dark edge, so it reads on snow and sand as on dark grass and the yellow blip stands out inside it.
+// Drawn 18 px across (64 texels: 3.56 a pixel): a 1 px dark outline, a 2.5 px core (1.6 physical pixels at UI scale
+// 0.64), a 0.7 px dark inner edge, its hole about 9.3 px (the blip's 10 px icon, its dot inside).
 function nodeRing(size) {
 	const c = new Canvas(size, size);
 	const m = size / 2;
 	const k = size / 64;
-	c.fill(sdf.ring(m, m, 24 * k, 15 * k), [...BLACK, 0.85], { feather: 1 * k });
+	c.fill(sdf.ring(m, m, 24 * k, 15 * k), [...BLACK, 0.55], { feather: 1 * k });
 	c.fill(sdf.ring(m, m, 23.5 * k, 8.9 * k), [...WHITE, 1], { feather: 1 * k });
 	return c;
 }

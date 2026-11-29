@@ -39,6 +39,10 @@ local WORLD_PX, WORLD_PX_ZOOMED = 16, 20 -- an icon's size on screen, the map zo
 local ICON_ZOOM = 0.12 -- an item icon's edge cut away on each side: its art (the ore, the herb) fills the disc, never the icon's frame
 local SHADOW_SCALE = 1.25 -- Media/Nav/node-shadow's size to the icon's (its soft edge past the icon's)
 local MINIMAP_PX = 18 -- a ring's size (Media/Nav/node-ring: its hole about 9 px, the tracking blip's dot inside)
+-- The minimap's rings and beast dots are neutral, a light grey over the texture's faint dark outline, a little
+-- see-through: the game's yellow tracking dot (Find Minerals, Find Herbs) reads inside them (Fitz, try12: orange
+-- rings made it hard to see). The zone map keeps each kind's item art.
+local MINIMAP_RGB, MINIMAP_ALPHA = { 0.9, 0.9, 0.88 }, 0.75
 local MAX_VIEW_YARDS = 22 -- the most yards one unit on screen may span for markers to show
 local ZONE_TYPE = 3 -- Enum.UIMapType.Zone
 local ARROW_R, ARROW_FADE = 9, 0.35 -- a ring over the player's arrow on the minimap fades (as Pins' marks do)
@@ -516,14 +520,11 @@ local function drawMinimap(c0, x0, y0, radius, facing, square)
 		for k = 1, MAX_MINIMAP do near[k], nearS[k], nearX[k], nearY[k] = keepI[k], keepS[k], keepX[k], keepY[k] end
 		shown = MAX_MINIMAP
 	end
-	local list = kindList()
 	local alpha = tonumber(ns.Get("nav.minimapPinAlpha")) or 1
 	for k = 1, shown do
 		local t = mmRings[k] or ring(k)
 		local key = nearS[k].key
 		local beast = key < 0
-		local kind = not beast and list[key] or nil
-		local c = beast and BEAST_COLOR or kind and kind.color or LINE_COLOR[186]
 		-- A beast: a small filled dot, unlike a node's ring (Skinning's markers are the creatures themselves).
 		local style = beast and "beast" or "node"
 		if t.style ~= style then
@@ -531,11 +532,10 @@ local function drawMinimap(c0, x0, y0, radius, facing, square)
 			t:SetTexture(MEDIA .. (beast and "pin-fill" or "node-ring"))
 		end
 		t:SetSize(beast and size * 0.75 or size, beast and size * 0.75 or size)
-		-- The kind's own colour: the ring's dark outline keeps it legible on snow and sand.
-		t:SetVertexColor(c[1], c[2], c[3], 1)
+		t:SetVertexColor(MINIMAP_RGB[1], MINIMAP_RGB[2], MINIMAP_RGB[3], 1)
 		local x, y = nearX[k], nearY[k]
 		local r = ARROW_R + size / 2
-		t:SetAlpha((x * x + y * y < r * r and ARROW_FADE or 1) * alpha)
+		t:SetAlpha((x * x + y * y < r * r and ARROW_FADE or 1) * alpha * MINIMAP_ALPHA)
 		t:SetPoint("CENTER", Minimap, "CENTER", x, y)
 		t:Show()
 	end
