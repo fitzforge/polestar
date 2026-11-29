@@ -33,14 +33,15 @@ function stepsOf(text) {
 	let cur = null;
 	text.split('\n').forEach((l, i) => {
 		if (l.startsWith('step ')) {
-			cur = { title: l.slice(5), when: [], tip: null, goals: [], line: i + 1 };
+			cur = { title: l.slice(5), when: [], tip: null, goals: [], areas: 0, line: i + 1 };
 			out.push(cur);
 		} else if (/^\S/.test(l)) cur = null;
 		else if (cur && /^ {2}\S/.test(l)) {
 			const [, verb, rest = ''] = /^ {2}(\S+)\s*(.*)$/.exec(l);
 			if (verb === 'when') cur.when.push(rest);
 			else if (verb === 'tip') cur.tip = rest;
-			else if (verb !== 'loop' && verb !== 'area' && verb !== 'zone' && verb !== 'only') cur.goals.push({ verb, rest });
+			else if (verb === 'area' || verb === 'loop') cur.areas++;
+			else if (verb !== 'zone' && verb !== 'only') cur.goals.push({ verb, rest });
 		}
 	});
 	return out;
@@ -102,7 +103,9 @@ test('every step says what, where, how many and when it is done, on its own', ()
 			const goals = s.goals.filter((g) => g.verb !== 'note');
 			assert.ok(goals.length, `${at}: no goal (what is done?)`);
 			assert.ok(goals.some((g) => !/\boptional\b/.test(g.rest)), `${at}: only optional goals (nothing finishes the step)`);
-			assert.ok(goals.every((g) => placed(g) || anywhere(g)), `${at}: a goal with no place: ${goals.map((g) => g.verb).join(', ')}`);
+			// A collect with the step's `area` lines is placed: the areas are where the arrow leads (Nat Pagle's fish,
+			// caught at the waters of their fishing location).
+			assert.ok(goals.every((g) => placed(g) || anywhere(g) || (g.verb === 'collect' && s.areas > 0)), `${at}: a goal with no place: ${goals.map((g) => g.verb).join(', ')}`);
 			assert.ok(goals.every((g) => counted(g, s)), `${at}: a material or craft without a count`);
 			// One action: the goals of a step are one verb (a get's ways are its choice rows: collect, a vendor and
 			// the Auction House). An `either` task or kit beside the action is its other way out ("No green items left
