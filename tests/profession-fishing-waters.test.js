@@ -110,7 +110,8 @@ test('fishing guides: every water is the builder\'s own (fish-waters.js) for eac
 		for (const s of steps) {
 			for (const water of s.waters) {
 				const map = w.maps.get(water.zone);
-				for (const faction of ['Alliance', 'Horde'].filter((f) => takes(water.only, 'Human', f) || takes(water.only, 'Orc', f) || takes(water.only, 'Skyborne', f))) {
+				const RACES = { Alliance: ['Human', 'Dwarf', 'Gnome', 'NightElf', 'Skyborne'], Horde: ['Orc', 'Troll', 'Tauren', 'Undead', 'Skyborne'] };
+				for (const faction of ['Alliance', 'Horde'].filter((f) => RACES[f].some((r) => takes(water.only, r, f)))) {
 					const key = `${map}|${water.name}|${water.near}|${faction}|${water.lvl}`;
 					if (seen.has(key)) continue;
 					seen.add(key);
