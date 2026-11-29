@@ -1542,7 +1542,8 @@ local function newTools()
 	B.Reload = W.IconButton(w.Header, "reload", 24, L["Reload UI"], function() if ReloadUI then ReloadUI() end end, W.HEAD_GLYPH)
 	B.Menu = W.HeaderMenu(w.Header, function() return G.MenuItems() end)
 	B.Size = W.SizeButton(w.Header, 24, W.HEAD_GLYPH, w, "ui.menuScale", L["Settings scale"],
-		L["The settings window only; applies when you let go. Right-click to reset."], "ui.menuTextSize", L["Text size"])
+		L["The settings window only; applies when you let go. Right-click to reset."], "ui.menuTextSize", L["Text size"],
+		L["The settings window's text: it multiplies Polestar's general text size."])
 	w.HeaderMenu, w.ReloadButton, w.SizeButton = B.Menu, B.Reload, B.Size
 	w.psHeadTools = w.psHeadTools or {}
 	table.insert(w.psHeadTools, 1, B.Menu)

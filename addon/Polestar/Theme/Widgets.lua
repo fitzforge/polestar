@@ -4760,7 +4760,7 @@ end
 -- close button comes back). -> the button (control:Place() after the close
 -- button comes or goes)
 -- The size button's panel (no main-chunk locals here: the file is at its limit).
-function W.SizePopover(t, path, label, textPath, textLabel)
+function W.SizePopover(t, path, label, textPath, textLabel, textTip)
 	local SIZE_POP_W = 300
 	-- Named so Escape closes it (ns.CloseOnEscape).
 	W.psSizePops = (rawget(W, "psSizePops") or 0) + 1
@@ -4782,7 +4782,7 @@ function W.SizePopover(t, path, label, textPath, textLabel)
 	end
 	add("scale", W.Slider(pop, label or L["Scale"], path, SCALE_LO, SCALE_HI, SCALE_STEP, scaleText, nil, nil, { release = true }))
 	if textPath then
-		add("text", W.Slider(pop, textLabel or L["Text size"], textPath, 0.5, 1.5, 0.05, scaleText))
+		add("text", W.Slider(pop, textLabel or L["Text size"], textPath, 0.5, 1.5, 0.05, scaleText, textTip))
 	end
 	pop:SetSize(SIZE_POP_W, y + 6)
 	-- A click anywhere else closes it.
@@ -4802,8 +4802,8 @@ end
 
 -- The size button itself (W.HeaderScaleButton's, the settings window's in its
 -- header tools): `box` and `glyph` its sizes, `f` the window it goes with
--- (its panel hides with it). -> the button
-function W.SizeButton(parent, box, glyph, f, path, label, tip, textPath, textLabel)
+-- (its panel hides with it), `textTip` its text size slider's tooltip. -> the button
+function W.SizeButton(parent, box, glyph, f, path, label, tip, textPath, textLabel, textTip)
 	local function set(v) ns.Set(path, math.abs(v - 1) < 0.001 and nil or v) end
 	local t = W.IconButton(parent, "window", box, label, nil, glyph)
 	t:RegisterForClicks("LeftButtonUp", "RightButtonUp")
@@ -4817,7 +4817,7 @@ function W.SizeButton(parent, box, glyph, f, path, label, tip, textPath, textLab
 		if button == "RightButton" then return ns.Set(path, nil) end
 		local pop = rawget(self, "Sizes")
 		if not pop then
-			pop = W.SizePopover(self, path, label, textPath, textLabel)
+			pop = W.SizePopover(self, path, label, textPath, textLabel, textTip)
 			self.Sizes = pop
 		end
 		if pop:IsShown() then return pop:Hide() end

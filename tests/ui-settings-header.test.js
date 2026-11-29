@@ -175,6 +175,8 @@ test('the settings header\'s size button opens the scale and text size; it close
 		local s = pop.rows.scale
 		res.scaleRange = { s.Slider:GetMinMaxValues() }
 		res.textRange = { pop.rows.text.Slider:GetMinMaxValues() }
+		local tip = pop.rows.text.psTipFn and pop.rows.text.psTipFn(pop.rows.text)
+		res.textTip = tip and tip[1] or false
 		-- Its text: the general size times its own.
 		local T = Polestar.Theme
 		Polestar.Set("ui.textSize", 1.2)
@@ -206,6 +208,7 @@ test('the settings header\'s size button opens the scale and text size; it close
 	assert.deepEqual(out.rows, [true, true], 'the scale and the text size');
 	assert.deepEqual(out.scaleRange, [0.7, 1.4]);
 	assert.deepEqual(out.textRange, [0.5, 1.5]);
+	assert.equal(out.textTip, "The settings window's text: it multiplies Polestar's general text size.", 'its tooltip says it multiplies the general size');
 	assert.ok(Math.abs(out.k - 1.32) < 1e-6, `on the general size: ${out.k}`);
 	assert.equal(out.capped, 1.5, 'held at 150 % together');
 	assert.equal(out.outside, true, 'a click outside closes it');
