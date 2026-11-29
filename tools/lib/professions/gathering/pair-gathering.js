@@ -367,24 +367,23 @@ function renderPairGathering(ctx, { lax = false } = {}) {
 			const until = part.m[1] === part.h[1] ? `${part.m[1]}` : `Mining ${part.m[1]} and Herbalism ${part.h[1]}`;
 			const title = `Mine ${listed(veins)} and gather ${listed(herbs)} until ${until}`;
 			// The areas' `nodes`: the kinds the row names (their spawn markers), Forever's starter variants with them
-			// (Teldrassil's Chunks of Amber are its Copper). An area holding none of the named kinds of one profession
-			// (a starting area's own) marks its own leading kind of it, so every area shows both skills' spawns.
+			// (Teldrassil's Chunks of Amber are its Copper). An area holding none of the named kinds of one profession is
+			// none of the step's: the window names what the areas offer, so a Tin-only area in an Iron step would put Tin
+			// on the row, which the step is not about.
 			const want = new Set([...kinds.mine, ...kinds.herb]);
 			if (want.has('Copper Vein')) want.add('Chunk of Amber');
 			for (const k of [...Object.keys(MINING_NODES), ...Object.keys(HERB_NODES)]) if (want.has(baseKind(k))) want.add(k);
-			const kindsOf = (a) => {
-				const out = new Set(want);
-				for (const line of [MINE, HERB]) {
-					const own = a.on.filter((p) => p.line === line);
-					if (own.some((p) => want.has(p.name))) continue;
-					const by = new Map();
-					for (const p of own) by.set(baseKind(p.name), (by.get(baseKind(p.name)) || 0) + p.w);
-					const top = [...by].sort((x, y) => y[1] - x[1])[0];
-					if (top) for (const p of own) if (baseKind(p.name) === top[0]) out.add(p.name);
-				}
-				return [...out];
-			};
-			const recs = B.distinctRecords(areas.map((l) => B.areaRecord(ctx, CP, l, 'gain', Math.round(l.area.gain * 100) / 100, { kinds: kindsOf(l.area) })));
+			const named = areas.filter((l) => [MINE, HERB].every((line) => l.area.on.some((p) => p.line === line && want.has(p.name))));
+			// Each area's `items`: what its veins give most, then what its herbs give most (the arrow's roam line and the
+			// row's icon), never a share cut that can leave a mixed area with none.
+			const itemsOf = (a) => [MINE, HERB].map((line) => (B.bandYield(ctx, CP, a.on.filter((p) => p.line === line), 1)[0] || {}).item).filter(Boolean);
+			const recs = B.distinctRecords(
+				named.map((l) => {
+					const r = B.areaRecord(ctx, CP, l, 'gain', Math.round(l.area.gain * 100) / 100, { kinds: [...want] });
+					if (r) r.items = itemsOf(l.area);
+					return r;
+				}),
+			);
 			if (!recs.length) errs.push(`${title}: no area is safe at its markers`);
 			for (const side of FACTIONS) if (!recs.some((r) => !r.only || String(r.only).split(',').includes(side))) errs.push(`${title}: no area line for the ${side}`);
 			// The band's tip on its first step, its `more` on the second only: a tip is never said twice in a row.
