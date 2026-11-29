@@ -211,6 +211,29 @@ emit(describe(Polestar.Dungeons.HandinGuide("maraudon")))
 	assert.equal(milked[0].title, 'Willow', 'milked: Willow by the way in first');
 });
 
+// A follow-up the trip accepts after the run whose objectives only the dungeon gives needs another run: its accept
+// says so. One with its work out in the world gets no such note.
+const ACCEPT_NOTES = `
+function acceptNotes(def)
+	local out = {}
+	for _, s in ipairs(def and def.steps or {}) do
+		for _, g in ipairs(s.goals) do if g.t == "accept" then out[#out + 1] = { g.quest, g.note or false } end end
+	end
+	return out
+end
+QUESTS[90501] = quest(90501, "Twisted Again", 90103, { { type = "item", id = 17684, count = 5, text = "Theradric Crystal Carving" } })
+QUESTS[90502] = quest(90502, "Shards Again", 90103, { { type = "item", id = 17756, count = 5, text = "Shadowshard Fragment" } })
+QUESTS[90501].pre, QUESTS[90502].pre = { 7028 }, { 7028 }
+Polestar.Codex.FollowUps = function(id) return id == 7028 and { QUESTS[90501], QUESTS[90502] } or {} end
+`;
+
+test('a follow-up taken after the run that needs another run says what is inside where; one done outside says nothing', () => {
+	const [accepts] = run(`${ACCEPT_NOTES}
+emit(acceptNotes(Polestar.Dungeons.HandinGuide("maraudon")))
+`);
+	assert.deepEqual(accepts, [[90501, 'Theradric Crystal Carving: inside Maraudon.'], [90502, false]]);
+});
+
 // The trip before outside work was led (origin/next 59369be43f), for this world with nothing unfinished.
 const TODAY = [
 	{ title: 'Willow', note: false, goals: ['turnin:7028'] },
@@ -292,7 +315,7 @@ for (const [faction, race, shard, vial] of [['Horde', 'Orc', 7068, 7029], ['Alli
 }
 
 // A real page's hand-in trip from its way in: `log` the quests in the log, "123" with nothing done, "123!" finished.
-function trip(faction, race, key, log) {
+function trip(faction, race, key, log, accepts) {
 	const packs = localPacks();
 	const [out] = runAddon({
 		stubs: ['stub_world.lua', ...packs.stubs],
@@ -316,7 +339,12 @@ end
 local e = D.Get("${key}").entrance
 w.moveTo(e.map, e.x, e.y)
 ${DESCRIBE}
-emit(describe(D.HandinGuide("${key}")))`,
+local def = D.HandinGuide("${key}")
+local notes = {}
+for _, s in ipairs(def and def.steps or {}) do
+	for _, g in ipairs(s.goals) do if g.t == "accept" then notes[#notes + 1] = { g.quest, g.note or false } end end
+end
+emit(${accepts ? 'notes' : 'describe(def)'})`,
 	}).emitted;
 	return out;
 }
@@ -342,3 +370,16 @@ test('The Love Potion after Blackrock Depths: "Not finished yet" names what it s
 	assert.equal(love.length, 1, notes(steps).join(' | '));
 	assert.match(love[0], /^note:Not finished yet: “The Love Potion”\. Still to do: .*\d+ Gromsblood/);
 });
+
+// Two runs (a quest the trip takes after the run that needs a run again): The Fate of the Kingdom after The Bearer of
+// Bad News in Blackrock Depths; Hearts of Zeal, opened on Razorfen Kraul's Horde trip, in Scarlet Monastery.
+for (const [faction, race, key, log, id, re] of [
+	['Alliance', 'Human', 'blackrock-depths', ['4361!'], 4362, /: inside Blackrock Depths\.$/],
+	['Horde', 'Orc', 'razorfen-kraul', ['1109!'], 1113, /^Heart of Zeal: inside Scarlet Monastery\.$/],
+]) {
+	test(`the trip's accept of quest ${id} (${key}, ${faction}) says which run it needs`, { skip }, () => {
+		const notes = Object.fromEntries(trip(faction, race, key, log, true));
+		assert.ok(id in notes, JSON.stringify(notes));
+		assert.match(String(notes[id]), re);
+	});
+}

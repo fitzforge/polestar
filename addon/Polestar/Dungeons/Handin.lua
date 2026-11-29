@@ -64,7 +64,9 @@
 --       any other (a herb, a crafted item, one turned in inside: The Love Potion) a note
 --       naming what it still needs ("Still to do: 4 Gromsblood, ..."). A quest the Codex marks
 --       `timed` (Mother's Milk: Ragged John milks the player only while Mother Smolderweb's
---       poison is on) with its placed event still open is led first, its `how` on the step
+--       poison is on) with its placed event still open is led first, its `how` on the step.
+--       A follow-up's accept whose objectives (or parts) only an instance gives says which
+--       ("Emperor Dagran Thaurissan: inside Blackrock Depths."): it needs another run
 --   Dungeons.HandIn(key) -> guideId | nil, reason    -- builds, registers and opens it
 --   Dungeons.HandinText(plan) -> text                -- why nothing can be handed in, one line
 --   Dungeons.HandinStale(key, guide) -> bool         -- a quest the plan hands in now that no
@@ -218,6 +220,63 @@ local function stillNeeded(id, rec, goals, other)
 	for _, g in ipairs(goals) do add(g.itemName or g.target or g.npcName or g.objName, g.oi) end
 	for _, name in ipairs(other) do add(name, byName[name]) end
 	return out
+end
+
+-- The instance an NPC, object or item comes from (the Codex's instance key):
+-- the NPC's or object's own, or that of an item's first source in one.
+local function instanceOf(kind, id)
+	local C = ns.Codex
+	if kind == "item" then
+		local it = C.Item(id)
+		for _, src in ipairs(it and it.sources or {}) do
+			local x = (src.npc and C.Npc(src.npc)) or (src.object and C.Object(src.object)) or nil
+			local key = src.instance or (x and x.instance)
+			if key then return key end
+		end
+		return nil
+	end
+	local x = (kind == "object" and C.Object(id)) or (kind ~= "object" and C.Npc(id)) or nil
+	return x and x.instance
+end
+
+-- A follow-up the trip accepts whose objectives (or their parts) only an
+-- instance gives (Dungeons.WorkLeft's `inside`: The Fate of the Kingdom's
+-- Emperor Dagran Thaurissan after The Bearer of Bad News; Hearts of Zeal's
+-- hearts in Scarlet Monastery): what, and in which instance, another run
+-- ("Emperor Dagran Thaurissan: inside Blackrock Depths."), else nil.
+local function runNote(rec, here)
+	local _, inside = Dungeons.WorkLeft(rec, here)
+	if #inside == 0 then return nil end
+	local C, of = ns.Codex, {}
+	local KIND = { kill = "npc", talk = "npc", object = "object", item = "item" }
+	for _, o in ipairs(rec.objectives or {}) do
+		local kind = KIND[o.type]
+		if kind and o.id then
+			local name = (o.type == "item" and C.Name and C.Name("item", o.id)) or o.text
+			if name then of[name] = of[name] or { kind, o.id } end
+			for _, part in ipairs(type(o.madeFrom) == "table" and o.madeFrom or {}) do
+				local pn = C.Name and C.Name("item", part)
+				if pn then of[pn] = of[pn] or { "item", part } end
+			end
+		end
+	end
+	local by, order = {}, {}
+	for _, name in ipairs(inside) do
+		local src = of[name]
+		local key = src and instanceOf(src[1], src[2])
+		local d = key and Dungeons.Get(key)
+		local where = d and d.name or key
+		if where then
+			if not by[where] then
+				by[where] = {}
+				order[#order + 1] = where
+			end
+			by[where][#by[where] + 1] = name
+		end
+	end
+	local lines = {}
+	for i, where in ipairs(order) do lines[i] = format(L["%s: inside %s."], concat(by[where], ", "), where) end
+	return #lines > 0 and concat(lines, " ") or nil
 end
 
 -- The talks left before quest `id` can be handed in: its open quest-log
@@ -750,6 +809,9 @@ function Dungeons.HandinGuide(key)
 			-- leaves it "Requires ... first", not a giver who refuses it.
 			local goal = LK().AcceptPre(questGoal("accept", f.rec.id, f.rec.title, s.at), f.rec)
 			goal.minLevel = f.rec.minLevel
+			-- One that needs another run (its objectives inside an instance) says where.
+			local run = runNote(f.rec, here)
+			if run then goal.note = goal.note and (goal.note .. " " .. run) or run end
 			step.goals[#step.goals + 1] = goal
 		end
 		lastKey = s.npcKey
