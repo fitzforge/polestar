@@ -3,7 +3,7 @@
 		"The public-text rule (CONTRIBUTING.md, \"Commits and pull requests\"): what is never written in the repository, commit messages, branch names or pull request titles and descriptions.",
 		"hashed: names kept as the SHA-256 of each lower-case alphanumeric token, so nothing here spells them (other guide products, private material). A phrase matches whole consecutive tokens: the game's \"rested XP\" is two tokens, not a product's name. `node tools/public-text.js --hash <phrase>` prints a phrase's entry.",
 		"rules: case-insensitive regular expressions. A \"tree\" rule holds for every tracked file (tests/wording.test.js) and every message; a \"prose\" rule for the guides (guides/, Forge's seed forge/seed/guides/, experimental/guides/), the fix records' own words (why, reason, note, tip, text, fact and source ref strings in data/route-fixes.json, data/guide-fixes.json, data/mechanics-public.json, data/places.json and forever-db/corrections/) and every message, since no guide or record has a plain use for its words; a \"message\" rule only for commit messages, branch names and pull request text, since the words have plain uses in code, data and the game's own terms a guide's tip may use.",
-		"allow: the one credit the rules let through (the profession routes' author and his site): `phrase` (the site's name, as every locale's credit line spells it) passes the named `rules` only in the files matching `files` (the About page's credits, the locale files carrying them, the README and the changelog); the same name stays a hit in guides, code comments, other files and every message.",
+		"allow: the credits the rules let through: `phrase` passes the named `rules` only in the files matching `files`; the same name stays a hit in guides, code comments, other files and every message. profession-credit: the profession routes' author's site (as every locale's credit line spells it), in the About page's credits, the locale files carrying them, the README and the changelog. node-source-credit: the node spawn points' MIT sources, named in THIRD_PARTY.md and the notice shipped beside the data (addon/Polestar/LICENSE-NODES.txt) only.",
 		"match and pass: examples each rule must and must not match (tests/wording.test.js, tests/public-text.test.js). This file is the only one the wording test does not read."
 	],
 	"hashed": [
@@ -102,6 +102,22 @@
 					"71b4f3a3748cd6843c01e293e701fce769f52381821e21daf2ff4fe9ea57a6f3"
 				]
 			]
+		},
+		{
+			"id": "node-source-name",
+			"scope": "tree",
+			"phrases": [
+				[
+					"2070f725ff1c765b73c498de52bc419377979691f6100de3ed99794aeb40d988",
+					"45978ecb2996bf78f07eed5be1b452a1dd2f2a93eda3aedb66f39ee36ccb2a79"
+				],
+				[
+					"032f97cbe0b6b58481573e27d79c78f7792311229cefc33ef47426ee76804257"
+				],
+				[
+					"01ce6d2c6d58acc9e6a4c2169ea41b45ef44b14c40897aa491e12526c520eda2"
+				]
+			]
 		}
 	],
 	"allow": [
@@ -116,6 +132,18 @@
 				"^CHANGELOG\\.md$",
 				"^changes/[^/]+\\.md$"
 			]
+		},
+		{
+			"id": "node-source-credit",
+			"rules": ["node-source-name"],
+			"phrase": "Forever Nodes",
+			"files": ["^THIRD_PARTY\\.md$", "^addon/Polestar/LICENSE-NODES\\.txt$"]
+		},
+		{
+			"id": "node-source-credit-2",
+			"rules": ["node-source-name"],
+			"phrase": "GatherLite",
+			"files": ["^THIRD_PARTY\\.md$", "^addon/Polestar/LICENSE-NODES\\.txt$"]
 		}
 	],
 	"rules": [

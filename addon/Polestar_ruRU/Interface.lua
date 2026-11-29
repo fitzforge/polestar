@@ -712,6 +712,35 @@
 --   dungeon tracker
 --   %s / %s for %s
 
+-- Machine-translated, to be reviewed (node spawn markers and fishing waters, 29 Nov 2026): translated by an AI model
+-- (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
+-- its line below, and take its key off this list.
+--   %s spawns on your map and minimap
+--   Herbs show on your minimap
+--   Veins show on your minimap
+--   %s, level %d-%d
+--   %s, level %d
+--   %d beasts, level %d-%d
+--   %d beasts, level %d
+--   %d beasts
+--   %d herbs
+--   %d pools
+--   %d veins
+--   About %s
+--   Skin %s
+--   Mine %s
+--   Gather %s
+--   Fish for %s
+--   %s near %s, %s
+--   %s in %s
+--   %s spawns hidden
+--   Fishing pool
+--   Spawn point
+--   Show node spawns for my gathering guides
+--   While a gathering guide is open, its step's ore veins, herbs, fishing pools or beasts show where they spawn: their icons on zone maps, thin rings on the minimap (the game's tracking shows through them where one is up).
+--   Fish here until %d
+--   Fish here
+--   A water opens at Fishing %d
 -- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
 -- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
 -- and take its key off this list.
@@ -721,18 +750,10 @@
 --   Loot, then skin them
 --   Roam %s for %s
 --   Roam %s for herbs
---   Find Herbs shows them on your minimap
 --   Roam %s for ore
---   Find Minerals shows them on your minimap
 --   Kill and skin it
---   ~%d beasts (level %d-%d)
---   ~%d beasts (level %d)
---   ~%d beasts
---   ~%d herbs
---   ~%d veins
 --   safe from %d
 --   you're here
---   under a minute away
 --   Safe %s area from level %d
 --   Safe herb area from level %d
 --   Safe skinning area from level %d
@@ -1070,6 +1091,12 @@ L["You are out of Runes of Teleportation and this vendor sells them: buying one 
 -- L["Buy a rune at %s"] = ""
 -- L["Buy a rune and cast %s to save about %s"] = ""
 -- L["You are out of Runes of Teleportation and this vendor sells them: buying one and teleporting beats the flight on your route."] = ""
+L["Skin %s"] = "Снять шкуры: %s"
+L["Mine %s"] = "Добыть: %s"
+L["Gather %s"] = "Собрать: %s"
+L["Fish for %s"] = "Ловить: %s"
+L["%s near %s, %s"] = "%s у %s, %s"
+L["%s in %s"] = "%s — %s"
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "Выберите награду, чтобы сдать задание."
@@ -1201,6 +1228,9 @@ L["Polestar is hidden, the arrow with it: \"Keep the arrow when hidden\" in the 
 L["Polestar is paused: the arrow follows the guide again once you leave the dungeon alive, or after /polestar resume."] = "Polestar на паузе: стрелка снова последует за гайдом, когда вы живым выйдете из подземелья, или после /polestar resume."
 
 -- Nav/Arrow.lua
+L["Fish here until %d"] = "Рыбачьте здесь до %d"
+L["Fish here"] = "Рыбачьте здесь"
+L["The last steps here aren't mapped"] = "Последние шаги здесь не нанесены на карту"
 L["Search here"] = "Ищите здесь"
 L["Arrived"] = "На месте"
 L["Click the arrow for the next spot"] = "Щелкните стрелку для следующей точки"
@@ -1222,17 +1252,20 @@ L["Roam %s for beasts"] = "Обходите %s в поисках зверей"
 L["Loot, then skin them"] = "Обыщите, затем снимите шкуру"
 L["Roam %s for %s"] = "Обходите %s в поисках: %s"
 L["Roam %s for herbs"] = "Обходите %s в поисках трав"
-L["Find Herbs shows them on your minimap"] = "Поиск трав показывает их на миникарте"
 L["Roam %s for ore"] = "Обходите %s в поисках руды"
-L["Find Minerals shows them on your minimap"] = "Поиск минералов показывает их на миникарте"
 L["Roam near %s, %s, for beasts (level %d-%d)"] = "Обходите местность рядом с %s, %s, в поисках зверей (уровень %d-%d)"
 L["Roam near %s, %s, for beasts (level %d)"] = "Обходите местность рядом с %s, %s, в поисках зверей (уровень %d)"
 L["Roam near %s, %s, for beasts"] = "Обходите местность рядом с %s, %s, в поисках зверей"
 L["Roam near %s, %s, for %s"] = "Обходите местность рядом с %s, %s, в поисках: %s"
 L["Roam near %s, %s, for herbs"] = "Обходите местность рядом с %s, %s, в поисках трав"
 L["Roam near %s, %s, for ore"] = "Обходите местность рядом с %s, %s, в поисках руды"
+L["Herbs show on your minimap"] = "Травы видны на миникарте"
+L["Veins show on your minimap"] = "Жилы видны на миникарте"
 
 -- Nav/Layers.lua
+L["%s spawns hidden"] = "Места появления: %s — скрыты"
+L["Fishing pool"] = "Косяк рыбы"
+L["Spawn point"] = "Место появления"
 L["Spot %d of %d"] = "Точка %d из %d"
 L["It also spawns here"] = "Также появляется здесь"
 L["Click to search here next"] = "Щелкните, чтобы искать здесь дальше"
@@ -4865,6 +4898,8 @@ L["The goal's name or the route's next leg. Right-click to go back to the skin's
 L["The estimated time under the distance, and the arrow's last line, against the skin's size. The switch shows or hides the time."] = "Расчетное время под расстоянием и последняя строка стрелки относительно размера оформления. Переключатель показывает или скрывает время."
 
 -- Nav/PinsOptions.lua
+L["Show node spawns for my gathering guides"] = "Показывать места появления для моих гайдов сбора"
+L["While a gathering guide is open, its step's ore veins, herbs, fishing pools or beasts show where they spawn: their icons on zone maps, thin rings on the minimap (the game's tracking shows through them where one is up)."] = "Пока открыт гайд сбора, жилы, травы, косяки рыбы или звери его шага показывают, где появляются: значки на картах зон и тонкие кольца на миникарте (поиск игры виден сквозь кольцо, где что-то есть)."
 L["Map pins"] = "Метки на карте"
 L["%.1f s"] = "%.1f с"
 L["World map"] = "Карта мира"
@@ -6191,6 +6226,7 @@ L["Loot now"] = "Заберите сейчас"
 L["%s · quests"] = "%s · задания"
 
 -- UI/GuideFrameKindCraft.lua
+L["A water opens at Fishing %d"] = "Водоём откроется при Рыбной ловле %d"
 L["%d made"] = "изготовлено: %d"
 L["%d ready"] = "готово: %d"
 L["%s a turn-in"] = "%s за сдачу"
@@ -6234,14 +6270,8 @@ L["repeats"] = "повторяется"
 L["%d more"] = "ещё %d"
 -- L["%d / %d"] = ""
 L["Kill and skin it"] = "Убить и снять шкуру"
-L["~%d beasts (level %d-%d)"] = "~%d зверей (уровень %d-%d)"
-L["~%d beasts (level %d)"] = "~%d зверей (уровень %d)"
-L["~%d beasts"] = "~%d зверей"
-L["~%d herbs"] = "~%d трав"
-L["~%d veins"] = "~%d жил"
 L["safe from %d"] = "безопасно с %d"
 L["you're here"] = "вы здесь"
-L["under a minute away"] = "меньше минуты пути"
 L["Safe %s area from level %d"] = "Безопасная зона (%s) с уровня %d"
 L["Safe herb area from level %d"] = "Безопасная зона трав с уровня %d"
 L["Safe skinning area from level %d"] = "Безопасная зона для свежевания с уровня %d"
@@ -6263,6 +6293,15 @@ L["Try near %s, %s, next"] = "Попробуйте дальше: рядом с %
 -- L["Guide me leads the arrow to the nearest auctioneer."] = ""
 -- L["Click to skip the step."] = ""
 -- L["Next \194\183 click its icon on your screen"] = ""
+L["%s, level %d-%d"] = "%s, уровень %d-%d"
+L["%s, level %d"] = "%s, уровень %d"
+L["%d beasts, level %d-%d"] = "%d зверей, уровень %d-%d"
+L["%d beasts, level %d"] = "%d зверей, уровень %d"
+L["%d beasts"] = "%d зверей"
+L["%d herbs"] = "%d трав"
+L["%d pools"] = "%d косяков"
+L["%d veins"] = "%d жил"
+L["About %s"] = "Около %s"
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "Рядом с %s, %s"
@@ -6295,6 +6334,8 @@ L["Disenchants into: %s"] = "Распыление даёт: %s"
 -- L["New spells at your class trainer"] = ""
 -- L["Optional objectives during this step"] = ""
 -- L["Class quest"] = ""
+-- Nav/Nodes.lua
+L["%s spawns on your map and minimap"] = "Места появления: %s — на карте и миникарте"
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Назад к %s"

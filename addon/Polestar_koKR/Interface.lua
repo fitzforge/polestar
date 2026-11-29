@@ -729,6 +729,35 @@
 --   dungeon tracker
 --   %s / %s for %s
 
+-- Machine-translated, to be reviewed (node spawn markers and fishing waters, 29 Nov 2026): translated by an AI model
+-- (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
+-- its line below, and take its key off this list.
+--   %s spawns on your map and minimap
+--   Herbs show on your minimap
+--   Veins show on your minimap
+--   %s, level %d-%d
+--   %s, level %d
+--   %d beasts, level %d-%d
+--   %d beasts, level %d
+--   %d beasts
+--   %d herbs
+--   %d pools
+--   %d veins
+--   About %s
+--   Skin %s
+--   Mine %s
+--   Gather %s
+--   Fish for %s
+--   %s near %s, %s
+--   %s in %s
+--   %s spawns hidden
+--   Fishing pool
+--   Spawn point
+--   Show node spawns for my gathering guides
+--   While a gathering guide is open, its step's ore veins, herbs, fishing pools or beasts show where they spawn: their icons on zone maps, thin rings on the minimap (the game's tracking shows through them where one is up).
+--   Fish here until %d
+--   Fish here
+--   A water opens at Fishing %d
 -- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
 -- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
 -- and take its key off this list.
@@ -738,18 +767,10 @@
 --   Loot, then skin them
 --   Roam %s for %s
 --   Roam %s for herbs
---   Find Herbs shows them on your minimap
 --   Roam %s for ore
---   Find Minerals shows them on your minimap
 --   Kill and skin it
---   ~%d beasts (level %d-%d)
---   ~%d beasts (level %d)
---   ~%d beasts
---   ~%d herbs
---   ~%d veins
 --   safe from %d
 --   you're here
---   under a minute away
 --   Safe %s area from level %d
 --   Safe herb area from level %d
 --   Safe skinning area from level %d
@@ -1087,6 +1108,12 @@ L["You are out of Runes of Teleportation and this vendor sells them: buying one 
 -- L["Buy a rune at %s"] = ""
 -- L["Buy a rune and cast %s to save about %s"] = ""
 -- L["You are out of Runes of Teleportation and this vendor sells them: buying one and teleporting beats the flight on your route."] = ""
+L["Skin %s"] = "%s 무두질"
+L["Mine %s"] = "%s 채광"
+L["Gather %s"] = "%s 채집"
+L["Fish for %s"] = "%s 낚시"
+L["%s near %s, %s"] = "%s, %s 근처(%s)"
+L["%s in %s"] = "%s, %s에서"
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "보상을 선택해 제출을 마치십시오."
@@ -1218,6 +1245,9 @@ L["Polestar is hidden, the arrow with it: \"Keep the arrow when hidden\" in the 
 L["Polestar is paused: the arrow follows the guide again once you leave the dungeon alive, or after /polestar resume."] = "Polestar가 일시 정지되었습니다: 던전에서 살아서 나오거나 /polestar resume을 입력하면 화살표가 다시 가이드를 따릅니다."
 
 -- Nav/Arrow.lua
+L["Fish here until %d"] = "%d까지 여기서 낚시"
+L["Fish here"] = "여기서 낚시"
+L["The last steps here aren't mapped"] = "이곳의 마지막 몇 걸음은 지도에 없습니다"
 L["Search here"] = "여기서 찾기"
 L["Arrived"] = "도착"
 L["Click the arrow for the next spot"] = "화살표를 클릭하면 다음 지점"
@@ -1239,17 +1269,20 @@ L["Roam %s for beasts"] = "%s 지역을 돌며 야수를 찾으십시오"
 L["Loot, then skin them"] = "전리품을 획득한 뒤 무두질하십시오"
 L["Roam %s for %s"] = "%s 지역을 돌며 찾을 것: %s"
 L["Roam %s for herbs"] = "%s 지역을 돌며 약초를 찾으십시오"
-L["Find Herbs shows them on your minimap"] = "약초 찾기를 켜면 미니맵에 표시됩니다"
 L["Roam %s for ore"] = "%s 지역을 돌며 광석을 찾으십시오"
-L["Find Minerals shows them on your minimap"] = "광석 찾기를 켜면 미니맵에 표시됩니다"
 L["Roam near %s, %s, for beasts (level %d-%d)"] = "%2$s, %1$s 근처를 돌며 야수를 찾으십시오 (레벨 %3$d-%4$d)"
 L["Roam near %s, %s, for beasts (level %d)"] = "%2$s, %1$s 근처를 돌며 야수를 찾으십시오 (레벨 %3$d)"
 L["Roam near %s, %s, for beasts"] = "%2$s, %1$s 근처를 돌며 야수를 찾으십시오"
 L["Roam near %s, %s, for %s"] = "%2$s, %1$s 근처를 돌며 찾을 것: %3$s"
 L["Roam near %s, %s, for herbs"] = "%2$s, %1$s 근처를 돌며 약초를 찾으십시오"
 L["Roam near %s, %s, for ore"] = "%2$s, %1$s 근처를 돌며 광석을 찾으십시오"
+L["Herbs show on your minimap"] = "약초가 미니맵에 표시됩니다"
+L["Veins show on your minimap"] = "광맥이 미니맵에 표시됩니다"
 
 -- Nav/Layers.lua
+L["%s spawns hidden"] = "%s 생성 위치 숨김"
+L["Fishing pool"] = "물고기 떼"
+L["Spawn point"] = "생성 위치"
 L["Spot %d of %d"] = "지점 %d/%d"
 L["It also spawns here"] = "여기서도 등장합니다"
 L["Click to search here next"] = "클릭하면 다음에 여기서 찾기"
@@ -4881,6 +4914,8 @@ L["The goal's name or the route's next leg. Right-click to go back to the skin's
 L["The estimated time under the distance, and the arrow's last line, against the skin's size. The switch shows or hides the time."] = "거리 아래의 예상 시간과 화살표 마지막 줄의 크기(스킨 크기 대비). 스위치로 시간을 표시하거나 숨깁니다."
 
 -- Nav/PinsOptions.lua
+L["Show node spawns for my gathering guides"] = "채집 가이드의 생성 위치 표시"
+L["While a gathering guide is open, its step's ore veins, herbs, fishing pools or beasts show where they spawn: their icons on zone maps, thin rings on the minimap (the game's tracking shows through them where one is up)."] = "채집 가이드가 열려 있는 동안 해당 단계의 광맥, 약초, 물고기 떼, 야수의 생성 위치가 표시됩니다: 지역 지도에는 아이콘, 미니맵에는 얇은 고리(현재 있는 곳은 게임의 추적 표시가 고리 안에 보입니다)."
 L["Map pins"] = "지도 핀"
 L["%.1f s"] = "%.1f초"
 L["World map"] = "지도"
@@ -6208,6 +6243,7 @@ L["Loot now"] = "지금 획득"
 L["%s · quests"] = "%s · 퀘스트"
 
 -- UI/GuideFrameKindCraft.lua
+L["A water opens at Fishing %d"] = "낚시 %d부터 낚시터가 열립니다"
 L["%d made"] = "%d개 제작"
 L["%d ready"] = "%d개 준비"
 L["%s a turn-in"] = "납품당 %s"
@@ -6251,14 +6287,8 @@ L["repeats"] = "반복"
 L["%d more"] = "%d개 더"
 -- L["%d / %d"] = ""
 L["Kill and skin it"] = "처치 후 무두질로 얻기"
-L["~%d beasts (level %d-%d)"] = "야수 약 %d마리 (레벨 %d-%d)"
-L["~%d beasts (level %d)"] = "야수 약 %d마리 (레벨 %d)"
-L["~%d beasts"] = "야수 약 %d마리"
-L["~%d herbs"] = "약초 약 %d개"
-L["~%d veins"] = "광맥 약 %d개"
 L["safe from %d"] = "%d레벨부터 안전"
 L["you're here"] = "현재 위치"
-L["under a minute away"] = "1분 이내 거리"
 L["Safe %s area from level %d"] = "%s 안전 지역: %d레벨부터"
 L["Safe herb area from level %d"] = "안전한 약초 지역: %d레벨부터"
 L["Safe skinning area from level %d"] = "안전한 무두질 지역: %d레벨부터"
@@ -6280,6 +6310,15 @@ L["Try near %s, %s, next"] = "다음 추천: %2$s, %1$s 근처"
 -- L["Guide me leads the arrow to the nearest auctioneer."] = ""
 -- L["Click to skip the step."] = ""
 -- L["Next \194\183 click its icon on your screen"] = ""
+L["%s, level %d-%d"] = "%s, 레벨 %d-%d"
+L["%s, level %d"] = "%s, 레벨 %d"
+L["%d beasts, level %d-%d"] = "야수 %d마리, 레벨 %d-%d"
+L["%d beasts, level %d"] = "야수 %d마리, 레벨 %d"
+L["%d beasts"] = "야수 %d마리"
+L["%d herbs"] = "약초 %d개"
+L["%d pools"] = "물고기 떼 %d개"
+L["%d veins"] = "광맥 %d개"
+L["About %s"] = "약 %s"
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "%2$s, %1$s 근처"
@@ -6312,6 +6351,8 @@ L["Disenchants into: %s"] = "마력 추출 결과: %s"
 -- L["New spells at your class trainer"] = ""
 -- L["Optional objectives during this step"] = ""
 -- L["Class quest"] = ""
+-- Nav/Nodes.lua
+L["%s spawns on your map and minimap"] = "%s 생성 위치가 지도와 미니맵에 표시됨"
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "%s(으)로 돌아가기"

@@ -10,16 +10,17 @@
 -- character's side: a longer label cut the way's own words) and
 -- a short line ("Wool Cloth from Blackrock Grunt  ·  about 25 min for the rest", "136 more, about 14s at your last
 -- search"). A way that gathers in areas (Mine it, Gather it, Kill and skin it), taken, lists up to three of them under
--- it, best first and marked: the area's name, "~12 veins  ·  safe from 8  ·  4 min away" and Guide me (the player's
--- pick, kept by the Engine); with none safe yet "Safe Copper Ore area from level 6"; with the pick mined out "Try
--- Bael'dun Digsite next" first. A gathering step that levels the skill ("areas") shows its skill goal's row and the
--- same rows under its way;
+-- it, best first and marked: the area's name ("Best" after it), "12 veins  ·  safe from 8  ·  4 min" and a small
+-- Guide me (the player's pick, kept by the Engine); with none safe yet "Safe Copper Ore area from level 6"; with the
+-- pick mined out "Try Bael'dun Digsite next" first. A gathering step that levels the skill ("areas") shows its skill
+-- goal's row and the same rows under its way; under the areas, which kinds' spawns the maps show and their switch;
 -- a craft step is "Craft Rough Sharpening Stone until 35" with the recipe's icon, the client's skill-up arrow,
 -- "about 42 to go" and Open <Profession> (the window's one secure button). Under it one folded row, the shopping
 -- list: the section's materials, have / need, and "Buy the whole list". Reputation: the standing meter, the turn-in
 -- card, More reputation.
 --
--- Compact mode: the skill line, the step's rows without the ways' rows, no shopping list. Every colour is a Theme
+-- Compact mode: the skill line, the step's rows without the ways' rows (a gathering row: one line, its area's pin,
+-- name and minutes), no shopping list. Every colour is a Theme
 -- token; the rows are the goals area's own, so each look paints them its own way; the shopping list's rows go to
 -- the skin's guideKindRow hook and the meter to guideMeter. Nothing here builds a string while the window is being
 -- resized: `paint` writes the text on a render, `layout` measures and anchors.
@@ -702,34 +703,61 @@ ns.UI.GuideFrame.Part(function(GF)
 		return L["Farm it"]
 	end
 
-	-- Gathering areas (Core/KindCraft.lua KC.Areas; docs/GUIDE_FORMAT.md "Gathering areas"). An area's line: about how
-	-- many nodes are up at once (beasts: and their levels), the level it is safe from, how far it is ("4 min away",
-	-- "you're here"). A literal key each.
-	local function areaCount(verb, a)
+	-- Gathering areas (Core/KindCraft.lua KC.Areas; docs/GUIDE_FORMAT.md "Gathering areas"). An area's line, one line at
+	-- the default width: how many nodes are up at once (beasts: the creatures by name, two at most, and their levels),
+	-- the level it is safe from, how far it is ("12 veins · safe from 8 · 4 min", "Durotar Tigers and Scorpids, level
+	-- 6-9 · safe from 9 · 4 min", "you're here"); `long` (its tooltip) counts the beasts too: "About 138 beasts, level
+	-- 6-9 · … · 4 min away". A literal key each.
+	local function beastNames(a)
+		local N, names = ns.Names, {}
+		for _, npc in ipairs(type(a.beasts) == "table" and a.beasts or {}) do
+			local s = N and N.Npc and N.Npc(npc)
+			if s and s ~= "" then names[#names + 1] = s end
+		end
+		if #names == 0 then return nil end
+		if #names == 1 then return names[1] end
+		if #names == 2 then return format(L["%s and %s"], names[1], names[2]) end
+		return format(L["%s and %d more"], names[1], #names - 1)
+	end
+	local function areaCount(verb, a, long)
 		local n = tonumber(a.count)
-		if not n then return nil end
 		if verb == "skin" then
 			local lv = a.levels
-			if lv and lv.min and lv.max and lv.max > lv.min then return format(L["~%d beasts (level %d-%d)"], n, lv.min, lv.max) end
-			if lv and lv.min then return format(L["~%d beasts (level %d)"], n, lv.min) end
-			return format(L["~%d beasts"], n)
+			local names = not long and beastNames(a)
+			if names then
+				if lv and lv.min and lv.max and lv.max > lv.min then return format(L["%s, level %d-%d"], names, lv.min, lv.max) end
+				if lv and lv.min then return format(L["%s, level %d"], names, lv.min) end
+				return names
+			end
+			if not n then return nil end
+			n = floor(n + 0.5)
+			if lv and lv.min and lv.max and lv.max > lv.min then return format(L["%d beasts, level %d-%d"], n, lv.min, lv.max) end
+			if lv and lv.min then return format(L["%d beasts, level %d"], n, lv.min) end
+			return format(L["%d beasts"], n)
 		end
-		if verb == "herb" then return format(L["~%d herbs"], n) end
-		return format(L["~%d veins"], n)
+		if not n then return nil end
+		n = floor(n + 0.5)
+		if verb == "herb" then return format(L["%d herbs"], n) end
+		if verb == "fish" then return format(L["%d pools"], n) end
+		return format(L["%d veins"], n)
 	end
-	local function areaSub(verb, a)
+	local function areaWhere(a, long)
+		if a.here then return L["you're here"] end
+		if not a.minutes then return nil end
+		if a.minutes < 1 then return L["under a minute"] end
+		return format(long and L["%d min away"] or L["%d min"], floor(a.minutes + 0.5))
+	end
+	local function areaSub(verb, a, long)
 		local parts = {}
-		parts[#parts + 1] = areaCount(verb, a)
+		local count = areaCount(verb, a, long)
+		if count then parts[1] = long and format(L["About %s"], count) or count end
 		if a.safeFrom and a.safeFrom > 1 then parts[#parts + 1] = format(L["safe from %d"], a.safeFrom) end
-		if a.here then
-			parts[#parts + 1] = L["you're here"]
-		elseif a.minutes then
-			parts[#parts + 1] = a.minutes < 1 and L["under a minute away"] or format(L["%d min away"], floor(a.minutes + 0.5))
-		end
+		parts[#parts + 1] = areaWhere(a, long)
 		return parts[1] and table.concat(parts, DOT) or nil
 	end
 	-- No area safe at the character's level yet: from which level the first one is.
 	local function areaSafeText(areas)
+		if areas.skillFrom then return format(L["A water opens at Fishing %d"], areas.skillFrom) end
 		if areas.what then return format(L["Safe %s area from level %d"], areas.what, areas.safeFrom) end
 		if areas.verb == "herb" then return format(L["Safe herb area from level %d"], areas.safeFrom) end
 		if areas.verb == "skin" then return format(L["Safe skinning area from level %d"], areas.safeFrom) end
@@ -757,7 +785,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	local function waySub(w, toGet)
 		local areas = w.areas
 		if areas then
-			if areas.safeFrom then return areaSafeText(areas) end
+			if areas.safeFrom or areas.skillFrom then return areaSafeText(areas) end
 			local best = not w.current and areas.list[1]
 			if not best then return nil end
 			local where = areaSub(nil, { here = best.here, minutes = best.minutes })
@@ -832,7 +860,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		if not (areas and a) then return end
 		local lines = {}
 		if areas.what then lines[#lines + 1] = { left = L["Item"], right = hexed("item", areas.what) } end
-		local sub = a.out and areaOutText(areas) or areaSub(areas.verb, a)
+		local sub = a.out and areaOutText(areas) or areaSub(areas.verb, a, true)
 		if sub then lines[#lines + 1] = { sub, Theme.Color("textDim") } end
 		if r.psArea then lines[#lines + 1] = { L["Click to point the arrow here"], Theme.Accent() } end
 		W.Tooltip(r, tipAnchor(), r.psAreaName or a.name or "", lines)
@@ -865,17 +893,24 @@ ns.UI.GuideFrame.Part(function(GF)
 		r:SetScript("OnClick", pickArea)
 		r.psPadLabel = L["Guide me"]
 		r.psTipFn = areaTip
-		r.psButton = W.Button(r, L["Guide me"], function() pickArea(r) end, { height = 22 })
+		-- The small borderless button: every row keeps one, and the column steps back behind the rows' text.
+		r.psButton = W.Button(r, L["Guide me"], function() pickArea(r) end, { height = 20, ghost = true })
+		-- One line: the name gives way ("…") before "Best", which never wraps alone (layoutList).
+		r.Text:SetWordWrap(false)
+		r.psBest = W.Text(r, "small", "accent")
+		r.psBest:SetText(L["Best"])
+		r.psBest:Hide()
 		f.Areas[i] = r
 		return r
 	end
 	-- The rows of a gathering area goal's choices onto f.List, from f.Areas[n + 1], indented `x`: the mined-out line
 	-- first ("Try Bael'dun Digsite next", its Guide me the pick of that one), then up to three areas, best first and
-	-- marked, each with the location pin (the arrow's own filled); `only`: just the arrow's area (compact). `way`,
-	-- `item`: a get step's way. -> n
+	-- marked, each with the location pin (the arrow's own filled). `only` (compact): one line, the arrow's area's pin,
+	-- name and how far ("Red Cloud Mesa · 4 min"), no button (the row's click guides). `way`, `item`: a get step's
+	-- way. -> n
 	local function paintAreas(f, n, areas, x, only, way, item)
 		local list, t = f.List, way and "collect" or "skill"
-		-- `entry`: the area the row stands for (its tooltip), `name` its name without the Best mark.
+		-- `entry`: the area the row stands for (its tooltip), `name` its name.
 		local function row(text, sub, i, entry, name)
 			n = n + 1
 			local r = areaRow(f, n)
@@ -888,9 +923,23 @@ ns.UI.GuideFrame.Part(function(GF)
 			r.psAreas, r.psArea, r.psWay, r.psItem, r.psIndent = areas, i, way, item, x
 			r.psAreaEntry, r.psAreaName = entry, name
 			W.SetButtonText(r.psButton, L["Guide me"])
-			r.psButton:SetShown(i ~= nil)
+			r.psButton:SetShown(i ~= nil and not only)
+			r.psBest:Hide()
 			list[#list + 1] = r
 			return r
+		end
+		if only then
+			local a
+			for _, e in ipairs(areas.list) do
+				if e.current then a = e break end
+			end
+			a = a or areas.list[1]
+			if not a then return n end
+			local where = areaWhere(a)
+			local r = row(where and (a.name or "") .. DOT .. where or (a.name or ""), nil, a.i, a, a.name)
+			pin(r, true)
+			W.Color(r.Text, "text")
+			return n
 		end
 		local out = areas.out
 		if out and out.next then
@@ -903,22 +952,65 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		local marked = #areas.list > 1
 		for _, a in ipairs(areas.list) do
-			if not only or a.current then
-				local text = a.name or ""
-				if a.best and marked then text = text .. "  " .. hexed("accent", L["Best"]) end
-				local r = row(text, areaSub(areas.verb, a), a.i, a, a.name)
-				pin(r, a.current and true or false)
-				W.Color(r.Text, a.current and "text" or "textDim")
-			end
+			local r = row(a.name or "", areaSub(areas.verb, a), a.i, a, a.name)
+			r.psBest:SetShown(a.best and marked and true or false)
+			pin(r, a.current and true or false)
+			W.Color(r.Text, a.current and "text" or "textDim")
 		end
 		return n
 	end
+	-- The node spawn markers' line under a gathering step's areas (Nav/Nodes.lua, Nodes.StepLine): which kinds' spawns
+	-- the map and the minimap show ("Copper spawns on your map and minimap"; off: "Copper spawns hidden") with
+	-- the house switch at its right: nav.gatherNodes, the one setting Settings shows too, for every gathering tab.
+	-- Indented `x`; none in compact mode. -> whether it was listed (f.psSpawns hides otherwise).
+	local SPAWN_RING = "Interface\\AddOns\\" .. ADDON .. "\\Media\\Nav\\node-ring"
+	local function setSpawns(on) ns.Set("nav.gatherNodes", on and true or false) end
+	local function getSpawns() return ns.Get("nav.gatherNodes") ~= false end
+	local function paintSpawns(f, x, compact)
+		local N = ns.Nodes
+		local line = not compact and N and N.StepLine and N.StepLine(stepShown()) or nil
+		local r = f.psSpawns
+		if not line then
+			if r then r:Hide() end
+			return false
+		end
+		if not r then
+			r = regionRow(f)
+			r.psButton = W.Switch(r, getSpawns, setSpawns, L["Show node spawns for my gathering guides"])
+			-- One line: at the narrowest window its words give way ("…"), the switch stays.
+			r.Text:SetWordWrap(false)
+			f.psSpawns = r
+		end
+		local g = r.psGoal
+		if type(g) ~= "table" or g.psKind ~= "spawns" then g = { psKind = "spawns" } end
+		g.t, g.index, g.status, g.text = "note", 0, "active", line.text
+		GF.PaintGoalRow(r, g, false)
+		-- Its mark: the minimap's ring, in the text's colour (bright on, dim off).
+		r.Icon:SetTexture(SPAWN_RING)
+		r.Icon:SetTexCoord(0, 1, 0, 1)
+		W.Color(r.Icon, line.on and "text" or "textDim")
+		W.Color(r.Text, line.on and "text" or "textDim")
+		r.Sub:SetShown(false)
+		r.psIndent = x
+		r.psButton:Refresh()
+		f.List[#f.List + 1] = r
+		return true
+	end
+
 	-- A region's rows, each under the one before, indented by its psIndent; a row with a button wraps clear of it.
 	local function layoutList(f, width)
 		local y = 0
 		for _, r in ipairs(f.List) do
 			local x = r.psIndent or 0
 			local h = r.psMeasure and r:psMeasure(width - x) or r.psButton and rowButton(r, r.psButton, width - x) or GF.MeasureRow(r, width - x)
+			-- An area's "Best" right after its name, which gives way first.
+			local best = r.psBest
+			if best and best:IsShown() then
+				local bw = ceil(best:GetUnboundedStringWidth())
+				r.Text:SetWidth(min(ceil(r.Text:GetUnboundedStringWidth()) + 1, max(24, r.Text:GetWidth() - bw - 6)))
+				best:ClearAllPoints()
+				best:SetPoint("LEFT", r.Text, "RIGHT", 6, 0)
+			end
 			r:SetHeight(h)
 			r:ClearAllPoints()
 			r:SetPoint("TOPLEFT", f, "TOPLEFT", x, -y)
@@ -1069,7 +1161,18 @@ ns.UI.GuideFrame.Part(function(GF)
 						if listed then na = paintAreas(f, na, w.areas, 32, false, w, e) end
 					end
 				end
+				-- Compact: the gathering way picked shows its area's one line under the item (no way rows).
+				if compact and not e.done then
+					for _, w in ipairs(e.ways) do
+						if w.areas and (w.current or #e.ways == 1) and not (w.areas.safeFrom or w.areas.skillFrom) then
+							na = paintAreas(f, na, w.areas, 16, true, w, e)
+							break
+						end
+					end
+				end
 			end
+			-- The gathering way taken: its spawn markers' line and switch under the areas (none for a material bought).
+			paintSpawns(f, 16, compact)
 			for i = ni + 1, #f.Items do f.Items[i]:Hide() end
 			for i = nw + 1, #f.Ways do f.Ways[i]:Hide() end
 			for i = na + 1, #f.Areas do f.Areas[i]:Hide() end
@@ -1099,13 +1202,14 @@ ns.UI.GuideFrame.Part(function(GF)
 			for i = #list, 1, -1 do list[i] = nil end
 			local r = f.Goal
 			GF.PaintGatherRow(r, m.goal, m)
-			if areas.safeFrom then
+			if areas.safeFrom or areas.skillFrom then
 				UI.SetCounted(r.Sub, areaSafeText(areas))
 				r.Sub:Show()
 			end
 			r.psIndent = 0
 			list[1] = r
 			local na = paintAreas(f, 0, areas, 16, mode == "compact")
+			paintSpawns(f, 16, mode == "compact")
 			for i = na + 1, #f.Areas do f.Areas[i]:Hide() end
 		end,
 		layout = function(f, _, width) return layoutList(f, width) end,

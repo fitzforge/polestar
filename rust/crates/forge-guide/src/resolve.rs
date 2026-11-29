@@ -1691,8 +1691,9 @@ fn apply_loop_candidates(step: &V, s: &V, faction: &V, r: &mut R) {
 /// areas the step's `skill` goal (with `gain`) or unpinned `collect` goal (with `yield`) picks from at runtime, the
 /// Engine's farm ranking (pickFor): one `candidates` entry per area, { map, x, y, f, faction, races, classes,
 /// lvl = { min, max }, lap, gain | yield, respawn?, starter?, area (its name), aid (its AreaTable id: the client
-/// names it in the player's language), near?, count, levels? = { min, max }, poly = "x,y;…" (its outline), dots =
-/// "x,y;…" (its node spots) }, x, y the middle of its outline. The goal's own place is the first area's until the
+/// names it in the player's language), near?, count, levels? = { min, max }, items?, skill? (the rank it asks), nodes?
+/// = "<kind>,<kind>" (the node kinds the step gathers there), poly = "x,y;…" (its outline) }, x, y the middle of its
+/// outline. The goal's own place is the first area's until the
 /// Engine picks; an area goal has no spawn areas.
 fn apply_area_candidates(step: &V, s: &V, faction: &V, r: &mut R) {
 	let areas = s.get("areas").items();
@@ -1788,10 +1789,14 @@ fn apply_area_candidates(step: &V, s: &V, faction: &V, r: &mut R) {
 		if !items.is_empty() {
 			c.set("items", items.iter().map(|v| v.to_js_string()).collect::<Vec<String>>().join(","));
 		}
-		c.set("poly", pack(&a.get("poly")));
-		if !a.get("dots").items().is_empty() {
-			c.set("dots", pack(&a.get("dots")));
+		if a.get("skill").truthy() {
+			c.set("skill", a.get("skill"));
 		}
+		let nodes = a.get("nodes").items();
+		if !nodes.is_empty() {
+			c.set("nodes", nodes.iter().map(|v| v.to_js_string()).collect::<Vec<String>>().join(","));
+		}
+		c.set("poly", pack(&a.get("poly")));
 		candidates.push(c);
 	}
 	let Some(c0) = candidates.first().cloned() else { return };

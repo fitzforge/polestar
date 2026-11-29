@@ -1053,7 +1053,7 @@ pub struct Timetables {
 pub fn build_timetables(
 	taxi_path_nodes: &Rows,
 	area_triggers: &Rows,
-	forever_nodes: Option<&Rows>,
+	forever_path_nodes: Option<&Rows>,
 	transit: Option<&super::sources::Loaded>,
 	db: Option<&V>,
 	transports: &mut [Transport],
@@ -1065,7 +1065,7 @@ pub fn build_timetables(
 	let mut routes: IndexMap<String, Route> = IndexMap::new();
 	let mut services: IndexMap<String, Service> = IndexMap::new();
 	let era = path_nodes(taxi_path_nodes);
-	let forever = forever_nodes.map(path_nodes);
+	let forever = forever_path_nodes.map(path_nodes);
 	let mut ratios = Vec::new();
 	for &(path, reference) in &REFERENCE_PERIODS {
 		let Some(n) = era.get(&path).filter(|n| n.len() > 2) else { continue };
