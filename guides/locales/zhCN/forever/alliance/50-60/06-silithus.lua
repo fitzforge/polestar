@@ -75,7 +75,6 @@ return {
 	["{area:2742}: kill these as you meet them"] = "{area:2742}：沿途击杀以下目标",
 	-- {item:20404} Encrypted Twilight Text · {npc:15306} Bor Wildmane · {npc:15194} Hermit Ortell · {area:2742} Hive'Ashi · {quest:8308} Brann Bronzebeard's Lost Letter
 	-- plural, as words: Dust Stormers = {npc:11744} Dust Stormer · Desert Rumblers = {npc:11746} Desert Rumbler · Twilight Avengers = {npc:11880} Twilight Avenger · Twilight Flamereavers = {npc:15201} Twilight Flamereaver
-	-- was: ["The Twilight's Hammer dig fills the north-west corner: tablet fragments lie on the ground and the Dust Stormers and Desert Rumblers carry them too. Every cultist can drop an {item:20404}: keep twenty, ten for {npc:15306} and ten for {npc:15194} later.\nCareful: take the texts from the Twilight Avengers and Geolords; leave the Twilight Flamereavers (60) and stay out of the hive's mouth, where the {area:2742} elites (59-60) wait."] = "暮光之锤的挖掘场占据西北角：石板碎片散落在地上，灰尘风暴和沙漠奔行者也携带碎片。每个信徒都可能掉落{item:20404}：留二十个，十个给{npc:15306}，十个稍后给{npc:15194}。\n注意：从暮光复仇者和地卜师身上获取密文；别碰暮光烈焰掠夺者（60级），也别靠近虫巢入口，{area:2742}的精英（59-60级）守在那里。"
 	["The Twilight's Hammer dig fills the north-west corner: tablet fragments lie on the ground and the Dust Stormers and Desert Rumblers carry them too. Every cultist can drop an {item:20404}: keep twenty, ten for {npc:15306} and ten for {npc:15194} later.\nCareful: take the texts from the Twilight Avengers and Geolords; leave the Twilight Flamereavers (60) and stay out of the hive's mouth, where the {area:2742} elites (59-60) wait.\nThe {area:2742} silithids sometimes drop {quest:8308}: keep it for Bronzebeard's Encampment in the south."] = "暮光之锤的挖掘场在西北角。地上有石板碎片，灰尘风暴和沙漠奔行者身上也有。每个信徒都可能掉落{item:20404}，留二十份，十份给{npc:15306}，另外十份稍后给{npc:15194}。\n注意：打暮光复仇者和暮光地王收集密文，避开暮光烈焰掠夺者（60级）和虫巢入口。入口处有{area:2742}的精英（59–60级）。\n{area:2742}的异种虫有时会掉落{quest:8308}，留着去南边的铜须营地时交。",
 	["Twilight's Hammer cultists"] = "暮光之锤信徒",
 	-- plural, as words: Twilight Tablet Fragments = {item:20378} Twilight Tablet Fragment
@@ -118,7 +117,6 @@ return {
 	-- {area:3098} Twilight Post
 	["The {area:3098}"] = "{area:3098}",
 	-- {npc:11803} Twilight Keeper Exeter
-	-- was: ["Careful: the Twilight Keepers are level 60, a level or two over you: clear the cultists around each one first and fight the keeper at full health.\n{npc:11803} holds the cultists' camp in the far south-west."] = "注意：暮光守护者是60级，比你高一两级：先清掉每个守护者周围的信徒，满血再打守护者。\n{npc:11803}占据西南角远处的信徒营地。"
 	["Careful: the Twilight Keepers are level 60: clear the cultists around each one first and fight the keeper at full health.\n{npc:11803} holds the cultists' camp in the far south-west."] = "注意：暮光守护者是60级。先清掉每名守护者周围的信徒，再满血开打。\n{npc:11803}驻守在最西南边的信徒营地。",
 
 	-- Step 25: Twilight Keeper Mayna
