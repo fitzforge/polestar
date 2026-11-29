@@ -2144,6 +2144,9 @@ L["Needed for %s."] = "是%s的前置任务。"
 L["%s offers one of these a week: take it if it is this week's."] = "%s每周提供其中一个任务：如果是本周的就接取。"
 L["After the run: Hand in the quests"] = "副本结束后：交还任务"
 L["Prerequisite quests first, about %s."] = "先做前置任务，约 %s。"
+-- L["Get the %s for the pad to %s"] = ""
+-- L["Unlocks a teleport to %s from %s"] = ""
+-- L["Unlocks a teleport to %s from %s. Saves about %d min."] = ""
 
 -- Dungeons/Handin.lua
 L["Not finished yet: %s"] = "尚未完成：%s"
