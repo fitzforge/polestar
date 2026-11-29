@@ -31,8 +31,10 @@
 -- frames (Pins.WatchMinimapView) from its own sampling, so the line reads
 -- nothing more and sleeps with the pins' driver. A route, setting or theme
 -- change draws it at once. Its own driver runs only while the line moves on
--- its own: 20 Hz for flowing dots, 30 Hz for sparkles and the draw-in; a still
--- line on a still minimap costs no per-frame work. No draw allocates.
+-- its own: 20 Hz for flowing dots, 30 Hz for sparkles and the draw-in, from
+-- the view Pins last handed over (no read); a flow tick moves the dots along
+-- the kept layout (Strokes.Flow) and projects nothing. A still line on a
+-- still minimap costs no per-frame work. No draw allocates.
 --
 -- nav.routeLines turns the lines on; nav.worldPins and nav.minimapPins pick
 -- the surfaces, as for Nav's pins, and nav.minimapRoute takes the line (not
@@ -494,6 +496,16 @@ end
 -- reapply their appearance even if the theme returned the same RGB values.
 local themeRevision = 0
 
+-- A pooled line's ends, set only when they moved (a flow tick moves the
+-- dots; the strokes around them hold still).
+local function place(region, owner, x1, y1, x2, y2)
+	if x1 ~= region.psRouteX1 or y1 ~= region.psRouteY1 or x2 ~= region.psRouteX2 or y2 ~= region.psRouteY2 then
+		region.psRouteX1, region.psRouteY1, region.psRouteX2, region.psRouteY2 = x1, y1, x2, y2
+		region:SetStartPoint("TOPLEFT", owner, x1, y1)
+		region:SetEndPoint("TOPLEFT", owner, x2, y2)
+	end
+end
+
 -- owner.opacity (nav.worldRouteAlpha, nav.minimapRouteAlpha) fades every
 -- stroke; nav.lineOutline sets how strongly the outline (or the line's soft
 -- shadow) shows under it, none at 0. count: the strokes to show (default:
@@ -525,8 +537,7 @@ local function paint(owner, strokes, count)
 		if thickness > 0 and outlineK > 0 then
 			local k = (soft and SOFT_ALPHA or UNDER_ALPHA) * outlineK
 			strokeLook(outline, under, alpha * (k < 1 and k or 1), thickness, true)
-			outline:SetStartPoint("TOPLEFT", owner, x1 - ux, y1 - uy)
-			outline:SetEndPoint("TOPLEFT", owner, x2 + ux, y2 + uy)
+			place(outline, owner, x1 - ux, y1 - uy, x2 + ux, y2 + uy)
 			if not outline.psRouteVisible then
 				outline:Show()
 				outline.psRouteVisible = true
@@ -537,8 +548,7 @@ local function paint(owner, strokes, count)
 			outline.psRouteVisible = false
 		end
 		strokeLook(line, strokes.color[index], alpha, strokes.width[index], false)
-		line:SetStartPoint("TOPLEFT", owner, x1, y1)
-		line:SetEndPoint("TOPLEFT", owner, x2, y2)
+		place(line, owner, x1, y1, x2, y2)
 		if themeChanged or index > owner.used then line:Show() end
 	end
 	for index = n + 1, owner.used do
@@ -1101,6 +1111,10 @@ local function trailPhase()
 	return (sparkleClock() * trailPace / dotSpacing) % 1
 end
 
+-- The minimap's view as last read or handed over (Pins.WatchMinimapView
+-- hands over every change): the driver's ticks draw from it and read nothing.
+local seen = { ok = false }
+
 -- given: pc .. square come from Pins' sampling of the view (WatchMinimapView).
 local function drawMinimap(force, given, pc, px, py, radius, facing, square)
 	local C = ns.Compat
@@ -1108,6 +1122,7 @@ local function drawMinimap(force, given, pc, px, py, radius, facing, square)
 		if C and C.GetPlayerWorldPosition then pc, px, py = C.GetPlayerWorldPosition() end
 		radius, facing, square = ns.Pins.MinimapView()
 	end
+	seen.ok, seen.c, seen.x, seen.y, seen.radius, seen.facing, seen.square = pc ~= nil, pc, px, py, radius, facing, square
 	-- An unreadable (secret) position or facing hides the line, with no error (NAV_QA C5).
 	local secret = C and C.IsSecret
 	if secret and (secret(pc) or secret(px) or secret(py) or secret(radius) or secret(facing)) then
@@ -1153,7 +1168,8 @@ local function drawMinimap(force, given, pc, px, py, radius, facing, square)
 	v.width, v.height = width, height
 	mm.opacity = look(v, "minimap", scale)
 	v.goalC, v.goalX, v.goalY, v.goalRadius = not sparkling and goalC or nil, goalX, goalY, MINIMAP_GOAL
-	v.phase = phase
+	-- The flowing dots: their segments kept, so a flow tick only moves them (Strokes.Flow).
+	v.phase, v.record = phase, crawling()
 	v.from, v.fromIndex, v.fromC, v.fromX, v.fromY = live ~= nil and (not sparkling or guesses[1] == paths[1]), live, liveC, liveX, liveY
 	Strokes.Minimap(minimapStrokes, sparkling and guesses or paths, v)
 	paint(mm, minimapStrokes, sparkling and minimapStrokes.n or nil)
@@ -1180,8 +1196,18 @@ local function tick(_, elapsed)
 			progressAt = now
 			sparkleProgress()
 		end
+	elseif not growing and crawling() and last.revision == revision then
+		-- Nothing but the flow changed since the layout (a change to the view, the
+		-- route or a setting lays it out at once): the dots move along it.
+		local phase = trailPhase()
+		if phase == last.phase then return end
+		if Strokes.Flow(minimapStrokes, phase) then
+			last.phase = phase
+			paint(mm, minimapStrokes)
+			return
+		end
 	end
-	drawMinimap(false)
+	drawMinimap(false, seen.ok, seen.c, seen.x, seen.y, seen.radius, seen.facing, seen.square)
 	if growing and mm:IsShown() then paint(mm, minimapStrokes) end
 	-- The draw-in over (or the style changed under it): the driver sleeps.
 	if not animating() then driver:Hide() end
