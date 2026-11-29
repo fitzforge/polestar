@@ -614,6 +614,9 @@
 --   %s a turn-in
 --   about %d to go
 --   Learn %s first
+--   Orange: every craft gives a point
+--   Yellow: most crafts give a point
+--   Green: few crafts give a point
 --   %s more
 --   %s more, about %s at your last search
 --   Buy it at the Auction House
@@ -5858,6 +5861,9 @@ L["%d ready"] = "%d 份就緒"
 L["%s a turn-in"] = "每次上繳 %s"
 L["about %d to go"] = "還差約 %d"
 L["Learn %s first"] = "先學習%s"
+L["Orange: every craft gives a point"] = "橘色：每次製作都加一點"
+L["Yellow: most crafts give a point"] = "黃色：多數製作會加一點"
+L["Green: few crafts give a point"] = "綠色：少數製作會加一點"
 L["%s more"] = "還差 %s"
 L["%s more, about %s at your last search"] = "還差 %s，依你上次搜尋約 %s"
 L["Buy it at the Auction House"] = "在拍賣場購買"

@@ -503,6 +503,9 @@
 --   %s a turn-in
 --   about %d to go
 --   Learn %s first
+--   Orange: every craft gives a point
+--   Yellow: most crafts give a point
+--   Green: few crafts give a point
 --   %s more
 --   %s more, about %s at your last search
 --   Buy it at the Auction House
@@ -5747,6 +5750,9 @@ L["%d ready"] = "%d listas"
 L["%s a turn-in"] = "%s por entrega"
 L["about %d to go"] = "faltan unos %d"
 L["Learn %s first"] = "Aprende %s primero"
+L["Orange: every craft gives a point"] = "Naranja: cada fabricación da un punto"
+L["Yellow: most crafts give a point"] = "Amarillo: la mayoría de las fabricaciones dan un punto"
+L["Green: few crafts give a point"] = "Verde: pocas fabricaciones dan un punto"
 L["%s more"] = "%s más"
 L["%s more, about %s at your last search"] = "%s más, unos %s según tu última búsqueda"
 L["Buy it at the Auction House"] = "Cómpralo en la casa de subastas"

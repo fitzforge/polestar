@@ -112,7 +112,7 @@ emit({ regions = { meter = shown("meter"), stretch = shown("stretch"), get = sho
 	assert.equal(out.person, false, 'the get rows stand for every goal of the step');
 	assert.deepEqual(out.meter, { name: 'Tailoring', value: '87', max: '/150', h: 26 }, 'one slim line, N/M');
 	assert.equal(out.rows.length, 3);
-	assert.match(out.rows[0].text, /^Get 265 Wool Cloth$/, 'the count in its column, not the text');
+	assert.match(out.rows[0].text, /^Get Wool Cloth$/, 'the number once: in its column, not the text');
 	assert.deepEqual([out.rows[0].sub, out.rows[0].pick], [false, 'Pick one way']);
 	assert.deepEqual(out.rows[1], { text: 'Farm it', sub: 'Blackrock Grunt  ·  Elwynn Forest  ·  about 62 an hour', way: 'gather', on: false, button: 'Guide me' });
 	assert.deepEqual(out.rows[2], { text: 'Buy it at the Auction House', sub: '197 more', way: 'buy', on: true, button: 'Guide me' },
@@ -255,7 +255,7 @@ emit({ rows = getRows() })`);
 	const dust = run(ENCHANTER, `${GET_ROWS}
 at(6); GF.Layout(); stub.advance(1)
 emit({ rows = getRows() })`);
-	assert.match(dust.rows[0].text, /^Get 25 Strange Dust/);
+	assert.match(dust.rows[0].text, /^Get Strange Dust/);
 	assert.deepEqual([dust.rows[1].text, dust.rows[1].sub, dust.rows[1].button], ['Disenchant green armour', 'Requires Level 1-20', false]);
 	assert.equal(dust.rows[2].text, 'Buy it at the Auction House');
 });
@@ -290,22 +290,48 @@ emit({ rows = getRows() })`);
 at(2); GF.Layout(); stub.advance(1)
 emit({ rows = getRows(), person = GF.parts.person:IsShown() })`);
 	assert.equal(vendor.rows.length, 1);
-	assert.match(vendor.rows[0].text, /^Get 48 Coarse Thread$/, 'the thread the crafts made to 87 used is left out');
+	assert.match(vendor.rows[0].text, /^Get Coarse Thread$/, 'the thread the crafts made to 87 used is left out');
 	assert.match(vendor.rows[0].sub, /^Buy it from Rachel/);
 	assert.equal(vendor.rows[0].way, 'vendor');
 	assert.equal(vendor.rows[0].button, 'Guide me');
 	assert.equal(vendor.person, false);
 });
 
-test('a craft step: one row, the recipe\'s icon, "Craft Woolen Cape until 115", the crafts to go and Open Tailoring', () => {
+// (The stub measures a colour code as text: "Buy it from Rachel" needs a 480 px window here, and at 340 its sub-line
+// would wrap beside "Guide me" while the row's text keeps to two lines.)
+test('a row\'s Guide me gives way to its glyph where its label would wrap the sub-line under the row onto a second line', () => {
+	const out = run('', `
+local function vendorRow()
+	for _, r in ipairs(GF.RegionFrame("get").List) do if r:IsShown() and r.psWay and r.psWay.way == "vendor" then return r end end
+end
+local function state()
+	local r = vendorRow()
+	return { label = r.psButton.Label:IsShown(), subLines = r.Sub:GetNumLines(), textLines = r.Text:GetNumLines() }
+end
+Polestar.Set("ui.width", 480); stub.advance(0.5)
+at(2); GF.Layout(); stub.advance(1)
+local wide = state()
+Polestar.Set("ui.width", 340); stub.advance(0.5); GF.Layout(); stub.advance(1)
+local narrow = state()
+Polestar.Set("ui.width", 480); stub.advance(0.5); GF.Layout(); stub.advance(1)
+emit({ wide = wide, narrow = narrow, back = state() })`);
+	assert.deepEqual(out.wide, { label: true, subLines: 1, textLines: 1 }, '"Guide me" with room for "Buy it from Rachel" on one line');
+	assert.equal(out.narrow.label, false, 'the glyph alone where the label would wrap the sub-line');
+	assert.deepEqual([out.narrow.subLines, out.narrow.textLines <= 2], [1, true], 'the sub-line on one line; the row\'s text within its two: the sub-line made the call');
+	assert.deepEqual(out.back, out.wide, 'the label comes back with the room');
+});
+
+test('a craft step: one row, the recipe\'s icon, "Craft Woolen Cape" with the skill toward 115 in the count column, the crafts to go and Open Tailoring', () => {
 	const out = run('', `
 at(4); GF.Layout(); stub.advance(1)
 local f = GF.RegionFrame("stretch")
 local r = f.Row
 emit({ shown = f:IsShown(), text = plain(r.Text:GetText()), sub = plain(r.Sub:GetText()), open = r.psOpen:IsShown() and r.psOpen.Label:GetText() or false,
+	count = r.psCountCol and r.psCountCol:IsShown() and r.psCountCol:GetText() or false,
 	person = GF.parts.person:IsShown(), get = GF.RegionFrame("get") and GF.RegionFrame("get"):IsShown() or false })`);
 	assert.equal(out.shown, true);
-	assert.match(out.text, /^Craft Woolen Cape until 115/);
+	assert.match(out.text, /^Craft Woolen Cape(  \S+)?$/, 'no "until 115": the count says it');
+	assert.equal(out.count, '87/115');
 	assert.equal(out.sub, 'about 36 to go');
 	assert.equal(out.open, 'Open Tailoring');
 	assert.equal(out.person, false, 'the craft row stands for the step');
@@ -346,6 +372,30 @@ C_Spell = nil
 GetNumTradeSkills = function() return 1 end
 GetTradeSkillInfo = function(i) return "Woolen Cape", "trivial" end`, CRAFT_TEXT);
 	assert.doesNotMatch(grey.text, /\|A:|\|T/, 'the trade skill window says grey: no arrow');
+});
+
+// What the arrow means: a line of the row's tooltip under the row's words, in the arrow's colour; none without an arrow.
+const COLOUR_TIP = `
+at(4); GF.Layout(); stub.advance(1)
+local r = GF.RegionFrame("stretch").Row
+r:GetScript("OnEnter")(r)
+local note = false
+for _, l in ipairs(GameTooltip.lines or {}) do if l:find("craft") and l:find("point") then note = l end end
+emit({ note = note, shown = GameTooltip:IsShown() and GameTooltip:GetOwner() == r })`;
+
+test('the arrow says what its colour means on hover: every craft, most crafts or few crafts give a point', () => {
+	const orange = run(ATLAS_ART, COLOUR_TIP);
+	assert.deepEqual(orange, { note: 'Orange: every craft gives a point', shown: true });
+	const yellow = run(`${ATLAS_ART}; C.GetSkillRank = function(line) if line == 197 or line == "Tailoring" then return 105, 150 end return nil end`, COLOUR_TIP);
+	assert.equal(yellow.note, 'Yellow: most crafts give a point');
+	const green = run(`${ATLAS_ART}; C.GetSkillRank = function(line) if line == 197 or line == "Tailoring" then return 114, 150 end return nil end`, COLOUR_TIP);
+	assert.equal(green.note, 'Green: few crafts give a point');
+	const grey = run(`${ATLAS_ART}
+GetSpellInfo = function(id) if id == 2402 then return "Woolen Cape" end end
+C_Spell = nil
+GetNumTradeSkills = function() return 1 end
+GetTradeSkillInfo = function(i) return "Woolen Cape", "trivial" end`, COLOUR_TIP);
+	assert.equal(grey.note, false, 'no arrow, no line');
 });
 
 test('Open Tailoring: the click is a secure spell button outside the guide window, over the row\'s button', () => {
@@ -914,7 +964,7 @@ test('an enchant craft row wears its spell\'s icon and hovers as the recipe (the
 at(4); GF.Layout(); stub.advance(1)
 local r = GF.RegionFrame("stretch").Row
 emit({ text = plain(r.Text:GetText()), icon = r.Icon:GetTexture(), coord = r.Icon.texCoord, tip = hover(r) })`);
-	assert.match(out.text, /^Craft Enchant Bracer - Inferior Stamina until 25/);
+	assert.match(out.text, /^Craft Enchant Bracer - Inferior Stamina(  \S+)?$/);
 	assert.equal(out.icon, 135913, 'the spell\'s texture, not the anvil');
 	assert.deepEqual(out.coord, [0.08, 0.92, 0.08, 0.92]);
 	assert.deepEqual(out.tip, { link: 'enchant:7418', spell: false, owner: true, shown: true });
@@ -998,7 +1048,7 @@ test('a material\'s row (Get N Mote of Magic) wears the item\'s icon and the ite
 at(2); GF.Layout(); stub.advance(1)
 local r = GF.RegionFrame("get").List[1]
 emit({ text = plain(r.Text:GetText()), icon = r.Icon:GetTexture(), tip = hover(r) })`);
-	assert.match(out.text, /^Get \d+ Mote of Magic/);
+	assert.match(out.text, /^Get Mote of Magic/);
 	assert.equal(out.icon, 133003);
 	assert.deepEqual(out.tip, { link: 'item:247786', spell: false, owner: true, shown: true });
 });
