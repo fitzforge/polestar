@@ -303,6 +303,9 @@ end
 -- over the areas offered; else the shown areas' candidates' `beasts = "npc:count,…"`), up to three, by name: the
 -- English client's in the plural ("Durotar Tigers"), another's as the game names them. -> { name } (maybe empty)
 local function plural(name)
+	-- "Chunk of Amber": the head noun takes the plural ("Chunks of Amber").
+	local head, tail = name:match("^(.-)( of .+)$")
+	if head and head ~= "" then return plural(head) .. tail end
 	if name:find("[sx]$") or name:find("[cs]h$") then return name .. "es" end
 	if name:find("[^aeiou]y$") then return name:sub(1, -2) .. "ies" end
 	if name:find("wolf$") or name:find("Wolf$") then return name:sub(1, -2) .. "ves" end

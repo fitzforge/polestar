@@ -335,3 +335,13 @@ emit(out)` }).emitted[0];
 		'# Paired guides', 'Fishing + Cooking 1-300', 'Mining + Blacksmithing 1-300',
 	]);
 });
+
+// English plurals of what a step names (KC.Beasts, KC.GatherAction): "X of Y" takes the plural on its head noun.
+test('an English plural of "Chunk of Amber" is "Chunks of Amber"; a plain name takes its ending', () => {
+	const [out] = run(`
+E.StepNodeWants = function() return { { beasts = { { npc = 1, count = 9 }, { npc = 2, count = 3 } } } } end
+Polestar.Names = Polestar.Names or {}
+Polestar.Names.Npc = function(id) return id == 1 and "Chunk of Amber" or "Durotar Tiger" end
+emit(Polestar.KindCraft.Beasts({ index = 7 }))`);
+	assert.deepEqual(out, ['Chunks of Amber', 'Durotar Tigers']);
+});
