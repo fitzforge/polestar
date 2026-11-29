@@ -74,3 +74,32 @@ UI.StepList.Toggle(false)`) }).emitted[0];
 	assert.equal(out.left, 0, 'yes brings them back');
 	assert.equal(out.gone, false, 'nothing skipped: no button');
 });
+
+// A step the route passed for this character (its `when` failed, #4158) is
+// "Not for you" in the step browser, not a skip of the player's: Unskip all
+// neither counts nor shows for it.
+test('a when step the route passed is not counted as skipped; a hand skip still is', () => {
+	const run = (handSkip) => runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: `
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide({ id = "test/passed", pack = "test", title = "Passed", minLevel = 1, maxLevel = 20, steps = {
+	{ goals = { { t = "accept", quest = 101, title = "One" } } },
+	{ when = { { k = "zone", name = "Durotar" } }, goals = { { t = "accept", quest = 102, title = "Two" } } },
+	{ goals = { { t = "accept", quest = 103, title = "Three" } } },
+} })
+stub.login()
+stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.6)
+local E = Polestar.Engine
+E.SetGuide("test/passed")
+stub.advance(0.5)
+${handSkip ? 'E.Skip()' : 'stub.world.accept(101); stub.fire("QUEST_LOG_UPDATE")'}
+stub.advance(0.6)
+local wp = Polestar.CharState().whenPassed["test/passed"]
+emit({ live = E.GetLiveStep(), passed = wp and wp[2] == true or false, list = E.SkippedSteps(), n = #E.SkippedSteps() })` }).emitted[0];
+	const routed = run(false);
+	assert.equal(routed.live, 3);
+	assert.equal(routed.passed, true, 'the route passed step 2');
+	assert.equal(routed.n, 0, 'nothing the player skipped');
+	const hand = run(true);
+	assert.equal(hand.live, 3);
+	assert.deepEqual(hand.list, [1], 'the hand skip only');
+});

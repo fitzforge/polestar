@@ -20009,15 +20009,17 @@ function Engine.Unskip(i)
 	return true
 end
 
--- The steps of the loaded guide saved as skipped (the window's "You skipped
--- this step": a skip, or a `when` outcome stored as one; not a `skipto` jump),
--- ascending. -> { step, ... }
+-- The steps of the loaded guide the player skipped (the window's "You
+-- skipped this step"; not a `skipto` jump, nor a `when` step the route passed:
+-- Own.passedBy), ascending. -> { step, ... }
 function Engine.SkippedSteps()
 	local out = {}
 	local sk = guide and skippedFor(guide.id)
 	if not sk then return out end
+	-- A step the route passed for the character (Own.passedBy, #4158) is the step browser's "Not for you", not a
+	-- skip of the player's.
 	for s in ipairs(guide.steps) do
-		if sk[s] == true then out[#out + 1] = s end
+		if sk[s] == true and not Own.passedBy(s) then out[#out + 1] = s end
 	end
 	return out
 end
