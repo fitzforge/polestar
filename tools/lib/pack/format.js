@@ -40,6 +40,9 @@ const UPTO_FORMAT = 11;
 // Format 12, read by Polestar 0.4.4: a `goto` goal with `candidates` (`goto … nearest`: a profession guide's
 // "Go to an anvil"). An older Polestar would wait at a goto with no place of its own.
 const GOTO_NEAREST_FORMAT = 12;
+// Format 12 also: the `spec` goal and when predicate (a profession specialisation the player picks). An older
+// Polestar refuses the pack as too new instead of refusing each guide with "unknown verb" or "bad when".
+const SPEC_FORMAT = 12;
 
 // A step with `label` or `along` (an older Polestar would stop at an along step).
 const usesAlong = (s) => s.label !== undefined || s.along !== undefined;
@@ -90,8 +93,14 @@ const usesDepositEquip = (g) => (g.steps || []).some((s) =>
 	(s.goals || []).some((goal) => DEPOSIT_EQUIP_VERBS.has(goal.t)) || needsWorn(s.when) ||
 	(Array.isArray(s.skipto) && s.skipto.some((k) => needsWorn([k.when])))) ||
 	Object.values(g.nextWhen || {}).some(needsWorn);
+// A `spec` goal, or a `spec` predicate on a step, a `skipto` or a `next` option, needs format 12 (SPEC_FORMAT).
+const isSpec = (p) => !!p && p.k === 'spec';
+const usesSpec = (g) => (g.steps || []).some((s) =>
+	(s.goals || []).some((goal) => goal.t === 'spec') || (s.when || []).some(isSpec) || (s.skipto || []).some((k) => isSpec(k.when))) ||
+	Object.values(g.nextWhen || {}).some((list) => (list || []).some(isSpec));
 
-// The format a pack's compiled guides need: format 11 (EITHER_FORMAT, UPTO_FORMAT, BUFF_REP_FORMAT,
+// The format a pack's compiled guides need: format 12 (SPEC_FORMAT) when a guide uses a `spec` goal or predicate,
+// format 11 (EITHER_FORMAT, UPTO_FORMAT, BUFF_REP_FORMAT,
 // DEPOSIT_EQUIP_FORMAT) when a goal is one of an `either` set or has `upto`, or a guide uses a `buff`, `deposit` or
 // `equip` goal, a `rep` goal's points or a `rep`, `buff`, `equipped` or `indoors` predicate, format 10
 // (TAXI_FORMAT, MATERIALS_FORMAT) when a guide has a `taxi` predicate, an `auction` goal or a `gather` collect,
@@ -103,6 +112,7 @@ const usesDepositEquip = (g) => (g.steps || []).some((s) =>
 // LEGS_FORMAT (project.js buildPackFiles).
 function formatFor(guides) {
 	if ((guides || []).some(usesGotoNearest)) return GOTO_NEAREST_FORMAT;
+	if ((guides || []).some(usesSpec)) return SPEC_FORMAT;
 	if ((guides || []).some(usesEither)) return EITHER_FORMAT;
 	if ((guides || []).some(usesUpto)) return UPTO_FORMAT;
 	if ((guides || []).some(usesBuffRep)) return BUFF_REP_FORMAT;
@@ -172,4 +182,4 @@ function placeholderLicense(license) {
 	return `Licensed under ${license}: ${LICENSE_PLACEHOLDER}.\n`;
 }
 
-module.exports = { FORMAT, WHEN_FORMAT, MONEY_TASK_FORMAT, LEGS_FORMAT, TAXI_FORMAT, MATERIALS_FORMAT, EITHER_FORMAT, BUFF_REP_FORMAT, DEPOSIT_EQUIP_FORMAT, UPTO_FORMAT, GOTO_NEAREST_FORMAT, NEEDS, formatFor, PACK_ID_RE, FOLDER_RE, RESERVED_IDS, OWN_EXTRAS, GENERATED_MARKER, LEGACY_GENERATED_MARKER, isGenerated, TOC_MARKER, TOC_TITLE_PREFIX, LEGACY_TOC_TITLE_PREFIX, LICENSE_PLACEHOLDER, ownsGuideId, defaultFolder, placeholderLicense };
+module.exports = { FORMAT, WHEN_FORMAT, MONEY_TASK_FORMAT, LEGS_FORMAT, TAXI_FORMAT, MATERIALS_FORMAT, EITHER_FORMAT, BUFF_REP_FORMAT, DEPOSIT_EQUIP_FORMAT, UPTO_FORMAT, GOTO_NEAREST_FORMAT, SPEC_FORMAT, NEEDS, formatFor, PACK_ID_RE, FOLDER_RE, RESERVED_IDS, OWN_EXTRAS, GENERATED_MARKER, LEGACY_GENERATED_MARKER, isGenerated, TOC_MARKER, TOC_TITLE_PREFIX, LEGACY_TOC_TITLE_PREFIX, LICENSE_PLACEHOLDER, ownsGuideId, defaultFolder, placeholderLicense };

@@ -1736,8 +1736,11 @@ local function fillOptional(view, parts)
 	opt[window] = o
 	o.goals, o.notes, o.step = {}, {}, view and view.index or nil
 	local sig = {}
+	-- A goal a guide kind's region stands for (a specialisation choice's note under its rows) is said there, once.
+	local G = frame()
+	local covers = G and G.RegionCovers
 	for _, goal in ipairs(view and view.goals or {}) do
-		if goal.status ~= "na" and not goal.folded and takesOut(goal) then
+		if goal.status ~= "na" and not goal.folded and takesOut(goal) and not (covers and covers(view, goal.index)) then
 			local list = goal.t == "note" and o.notes or o.goals
 			list[#list + 1] = goal
 			sig[#sig + 1] = goal.index .. (goal.status or "") .. (goal.dismissed and "d" or "")
