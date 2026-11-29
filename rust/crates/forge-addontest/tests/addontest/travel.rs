@@ -878,10 +878,7 @@ fn a_new_character_with_a_deleted_ones_name_starts_with_none_of_its_flight_paths
 		stubs: vec!["stub_nav.lua"],
 		before: GUID.into(),
 		addons: vec![nav()],
-		saved: vec![(
-			"Polestar".into(),
-			r#"PolestarCharDB = { schema = 1, flags = { taxi = { [1] = true }, taxiSeen = { [0] = true }, fp = { ["East Hold, Testshire"] = true } } }"#.into(),
-		)],
+		saved: vec![("Polestar".into(), r#"PolestarCharDB = { schema = 1, flags = { taxi = { [1] = true }, taxiSeen = { [0] = true }, fp = { ["East Hold, Testshire"] = true } } }"#.into())],
 		login: true,
 		script: format!(
 			"{PRELUDE}\nnav.faction = \"Alliance\"\nnav.useTravelWorld(nil)\n{}",
