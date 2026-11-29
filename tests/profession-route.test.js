@@ -380,12 +380,14 @@ test('no skinning loop targets a creature that cannot be skinned (#4504)', { ski
 	const can = S.skinnable();
 	for (const owl of [2927, 2928, 2929]) assert.ok(!can.has(owl), `owlbeast ${owl} is no beast and has no skinning loot on Forever`);
 	const route = loadRoute('skinning');
-	const lists = Object.entries(S.BEASTS).map(([map, names]) => [Number(map), names]);
+	// The zone lists are creature ids (#4557), every one skinnable; a route's own beasts (`mobs`, by name) pick from them.
+	const bad = [];
+	for (const [map, ids] of Object.entries(S.BEASTS)) for (const id of ids) if (!can.has(id)) bad.push(`${map} ${id}`);
+	const lists = Object.keys(S.BEASTS).map((map) => [Number(map), null]);
 	for (const sec of route.sections) for (const e of sec.steps) for (const [zone, names] of Object.entries(e.mobs || {})) {
 		const map = Object.keys(ctx.data.zones).find((z) => (ctx.data.zone(Number(z)) || {}).name === zone);
 		lists.push([Number(map), names]);
 	}
-	const bad = [];
 	for (const [map, names] of lists) for (const p of S.SKINNING_POINTS(ctx, map, 1, 300, names)) if (!can.has(p.id)) bad.push(`${map} ${p.name} (${p.id})`);
 	assert.deepEqual([...new Set(bad)], []);
 	const owlsOut = S.SKINNING_POINTS(ctx, 1425, 1, 300, ['Vicious Owlbeast', 'Primitive Owlbeast', 'Savage Owlbeast']);
