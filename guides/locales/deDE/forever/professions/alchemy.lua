@@ -39,7 +39,7 @@ return {
 	-- Step 8: Buy 98 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
 	["Buy 98 Empty Vials"] = "",
-	["For the crafts to 150."] = "",
+	["For the crafts to 150."] = "Für die Herstellungen bis 150.",
 
 	-- Step 9: Get 10 Mageroyal
 	-- {item:785} Mageroyal
@@ -82,7 +82,7 @@ return {
 
 	-- Step 18: Craft 28 Elixirs of Minor Fortitude until 90
 	["Craft 28 Elixirs of Minor Fortitude until 90"] = "",
-	["No points past 75 until Journeyman is trained."] = "",
+	["No points past 75 until Journeyman is trained."] = "Nach 75 gibt es keine Punkte mehr, bis du die Ausbildung zum Gesellen abgeschlossen hast.",
 
 	-- Step 19: Get 30 Mageroyal
 	-- {item:785} Mageroyal
@@ -179,7 +179,7 @@ return {
 	-- Step 41: Buy Recipe: Nature Protection Potion · Alchemist Pestlezugg, Glyx Brewright or Logannas
 	-- {item:6057} Recipe: Nature Protection Potion · {npc:5594} Alchemist Pestlezugg · {npc:2848} Glyx Brewright · {npc:8157} Logannas
 	["Buy {item:6057} · {npc:5594}, {npc:2848} or {npc:8157}"] = "",
-	["It binds when picked up."] = "",
+	["It binds when picked up."] = "Es ist gebunden, sobald du es aufnimmst.",
 
 	-- Step 42: Buy Recipe: Nature Protection Potion · Alchemist Pestlezugg, Glyx Brewright or Bronk
 	-- {item:6057} Recipe: Nature Protection Potion · {npc:5594} Alchemist Pestlezugg · {npc:2848} Glyx Brewright · {npc:8158} Bronk
@@ -198,7 +198,7 @@ return {
 	-- Step 45: Buy 73 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
 	["Buy 73 Leaded Vials"] = "",
-	["For the crafts to 300."] = "",
+	["For the crafts to 300."] = "Für die Herstellungen bis 300.",
 
 	-- Step 46: Buy 69 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial

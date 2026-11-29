@@ -14,7 +14,7 @@ return {
 
 	-- Step 2: Buy a Skinning Knife
 	-- {item:7005} Skinning Knife
-	["Buy a {item:7005}"] = "",
+	["Buy a {item:7005}"] = "Kaufe ein {item:7005}",
 	["A tool: it stays in your bags; every corpse needs it."] = "",
 
 	-- Step 3: Skin beasts of level 1-10 until 50
@@ -23,7 +23,7 @@ return {
 
 	-- Step 4: Train Journeyman Skinning
 	-- {skill:393} Skinning
-	["Train Journeyman {skill:393}"] = "",
+	["Train Journeyman {skill:393}"] = "Ausbildung zum Gesellen: {skill:393}",
 	["Needs skill 50; starting-area trainers stop at 75."] = "",
 
 	-- Step 5: Skin beasts of level 1-15 until 75
@@ -38,7 +38,7 @@ return {
 
 	-- Step 8: Train Expert Skinning
 	-- {skill:393} Skinning
-	["Train Expert {skill:393}"] = "",
+	["Train Expert {skill:393}"] = "Ausbildung zum Experten: {skill:393}",
 	["Needs skill 125; no points past 150 without it."] = "",
 
 	-- Step 9: Skin beasts of level 13-25 until 150
@@ -54,7 +54,7 @@ return {
 
 	-- Step 12: Train Artisan Skinning
 	-- {skill:393} Skinning
-	["Train Artisan {skill:393}"] = "",
+	["Train Artisan {skill:393}"] = "Ausbildung zum Fachmann: {skill:393}",
 	["Needs skill 200; no points past 225 without it."] = "",
 
 	-- Step 13: Skin beasts of level 21-40 until 225
