@@ -19137,6 +19137,17 @@
 				{ "kind": "in-game-check", "ref": "#4435 (foggel, 0.4.3.1): handing in Tabetha's Task in Dustwallow Marsh made Hadoken offer Stinglasher; #4487 (Akuma) and #4491 (ArcticWildWolf): the accept was not offered" }
 			],
 			"issue": 4487
+		},
+		{
+			"id": "4436-ravencrest-monument-flare-gun-gate",
+			"faction": "Alliance",
+			"at": { "quest": 3449, "goal": "turnin", "guide": "forever/alliance/50-60/01-burning-steppes" },
+			"when": "has 10444",
+			"note": "#4436: Pilot Xiggs Fuselighter at Ravencrest Monument only lands to take Arcane Runes (3449) when signalled with the Standard Issue Flare Gun (10444, from Signal for Pickup 3451 in Ironforge on the Searing Gorge guide). A player who missed that Ironforge stop was sent swimming to the island and stranded without the flare gun. The hand-in step shows only while carrying 10444.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4436 (Feeshy, 0.4.3.1): sent to Ravencrest Monument to turn in Arcane Runes (3449) without the Standard Issue Flare Gun (10444)" }
+			],
+			"issue": 4436
 		}
 	]
 }
