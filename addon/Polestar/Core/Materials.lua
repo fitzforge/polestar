@@ -254,8 +254,10 @@ function Materials.Way(guide, item, player, farmMinutes)
 	local g = firstFor(e.gather, player)
 	if not g then return "buy", "noGather" end
 	local pick = Materials.Pick(guide.id, item)
-	if pick then return pick, "picked" end
 	local can, why = Materials.CanGather(g, player)
+	-- A gather pick holds only while the character has the profession: without it the gather way is not offered
+	-- (Core/KindCraft.lua M.get), so an old pick would leave the step with no way shown.
+	if pick and not (pick == "gather" and why == "skill") then return pick, "picked" end
 	if pairedGather(guide, g) then
 		-- The gathering is the guide's own: only a missing profession or rank buys it.
 		if why == "skill" then return "buy", "skill" end
