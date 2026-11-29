@@ -2941,6 +2941,40 @@ function Nav.EstimateTravelCooperative(from, to, work)
 	return Nav.EstimateTravel(from, to, false, false, work)
 end
 
+-- The Engine's candidate ranking (pickFor: the trainers, vendors, anvils a goal may use) prices up to Own.PLANNED
+-- candidates with a full plan each, and consecutive steps of a profession guide rank the same candidates: a step
+-- change planned them all again (8 plans, 20-30 ms). These estimates are kept by the player's coarse position
+-- (Travel.coarse.CELL yards on the continent, the floor to 10 yd) and everything else the plan reads (EstimateKey's
+-- part after the start), the flight paths known, the continents whose flight map has opened, the bind location,
+-- the class teleports and whether the Hearthstone is ready, for Travel.coarse.SECONDS: the same candidates from the
+-- same spot plan nothing again; a flight path learned, a new bind, another continent or cell plans afresh. An
+-- estimate that can't be keyed (a flight master's map open, an end not placed) is the plain one.
+-- -> seconds | nil
+Travel.coarse = { CELL = 50, SECONDS = 60, cache = {}, order = {} }
+function Nav.EstimateTravelCoarse(to)
+	local key, fc, fwx, fwy, _, _, _, _, _, fz = Travel.EstimateKey(nil, to)
+	if not key then return Nav.EstimateTravel(nil, to) end
+	local K = Travel.coarse
+	local known, seen = 0, 0
+	for _ in pairs(knownNodes()) do known = known + 1 end
+	for _ in pairs(seenSet()) do seen = seen + 1 end
+	local C = ns.Compat
+	local wait = hearthWait()
+	local cell = format("%d:%d:%d:%s%s|%d:%d:%s:%d:%s", fc, floor(fwx / K.CELL), floor(fwy / K.CELL), fz and floor(fz / 10) or "?",
+		key:match(">.*$") or key, known, seen, tostring(C and C.GetBindLocation and C.GetBindLocation()), #(teleportList() or {}),
+		wait == nil and "-" or wait > 0 and "w" or "r")
+	local now = GetTime()
+	local hit = K.cache[cell]
+	if hit and now - hit.at < K.SECONDS then return hit.seconds end
+	local seconds = Nav.EstimateTravel(nil, to)
+	if not hit then
+		if #K.order >= CACHE_MAX then K.cache[table.remove(K.order, 1)] = nil end
+		K.order[#K.order + 1] = cell
+	end
+	K.cache[cell] = { at = now, seconds = seconds }
+	return seconds
+end
+
 -- Whether the planner, starting at `from` with teleport t castable, would cast it on the way to `to`: its own rule
 -- (TELEPORT_MARGIN and TELEPORT_SHARE, in its weighted cost), for a stop that offers the reagent (Nav/RuneStop.lua).
 function Nav.WouldCastTeleport(from, to, t)

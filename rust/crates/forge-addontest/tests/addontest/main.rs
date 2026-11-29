@@ -401,6 +401,8 @@ mod party_sync;
 mod pause;
 #[path = "perf-guide-switch.rs"]
 mod perf_guide_switch;
+#[path = "perf-pick-memo.rs"]
+mod perf_pick_memo;
 #[path = "perf-probe.rs"]
 mod perf_probe;
 #[path = "perf-router.rs"]
