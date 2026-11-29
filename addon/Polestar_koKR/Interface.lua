@@ -567,6 +567,16 @@
 -- (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
 -- its line below, and take its key off this list.
 --   %s spawns on your map and minimap
+--   1 beast, level %d-%d
+--   1 beast, level %d
+--   1 beast
+--   1 herb
+--   1 pool
+--   1 vein
+--   Ore
+--   Herb
+--   Beast
+--   %s spawns on your map
 --   Herbs show on your minimap
 --   Veins show on your minimap
 --   %s, level %d-%d
@@ -2456,7 +2466,6 @@ L["Pick up quests and Free mode leads you to them."] = "퀘스트를 받으면 �
 L["Return to %s"] = "%s(으)로 돌아가기"
 -- L["%s · %d of %d"] = ""
 -- L["%s · %d/%d"] = ""
--- L["Step %s"] = ""
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "%s행 승강기"
@@ -5970,11 +5979,12 @@ L["%d herbs"] = "약초 %d개"
 L["%d pools"] = "물고기 떼 %d개"
 L["%d veins"] = "광맥 %d개"
 L["About %s"] = "약 %s"
--- L["Craft %s"] = ""
--- L["Get %s"] = ""
--- L["Pick one way"] = ""
--- L["%d to buy"] = ""
--- L["All bought"] = ""
+L["1 beast, level %d-%d"] = "야수 1마리, 레벨 %d-%d"
+L["1 beast, level %d"] = "야수 1마리, 레벨 %d"
+L["1 beast"] = "야수 1마리"
+L["1 herb"] = "약초 1개"
+L["1 pool"] = "물고기 떼 1개"
+L["1 vein"] = "광맥 1개"
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "%2$s, %1$s 근처"
@@ -5983,6 +5993,10 @@ L["Near %s, %s"] = "%2$s, %1$s 근처"
 
 -- Nav/Nodes.lua
 L["%s spawns on your map and minimap"] = "%s 생성 위치가 지도와 미니맵에 표시됨"
+L["Ore"] = "광석"
+L["Herb"] = "약초"
+L["Beast"] = "야수"
+L["%s spawns on your map"] = "%s 생성 위치가 지도에 표시됨"
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Set Polestar up again, a page at a time. Each choice works at once."] = "Polestar를 한 페이지씩 다시 설정합니다. 선택은 바로 적용됩니다."

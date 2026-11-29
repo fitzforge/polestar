@@ -579,6 +579,16 @@
 -- (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
 -- its line below, and take its key off this list.
 --   %s spawns on your map and minimap
+--   1 beast, level %d-%d
+--   1 beast, level %d
+--   1 beast
+--   1 herb
+--   1 pool
+--   1 vein
+--   Ore
+--   Herb
+--   Beast
+--   %s spawns on your map
 --   Herbs show on your minimap
 --   Veins show on your minimap
 --   %s, level %d-%d
@@ -2468,7 +2478,6 @@ L["Pick up quests and Free mode leads you to them."] = "Prenez des quêtes et le
 L["Return to %s"] = "Retour à %s"
 -- L["%s · %d of %d"] = ""
 -- L["%s · %d/%d"] = ""
--- L["Step %s"] = ""
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "Ascenseur vers %s"
@@ -5982,11 +5991,12 @@ L["%d herbs"] = "%d herbes"
 L["%d pools"] = "%d bancs"
 L["%d veins"] = "%d filons"
 L["About %s"] = "Environ %s"
--- L["Craft %s"] = ""
--- L["Get %s"] = ""
--- L["Pick one way"] = ""
--- L["%d to buy"] = ""
--- L["All bought"] = ""
+L["1 beast, level %d-%d"] = "1 bête, niveau %d-%d"
+L["1 beast, level %d"] = "1 bête, niveau %d"
+L["1 beast"] = "1 bête"
+L["1 herb"] = "1 herbe"
+L["1 pool"] = "1 banc"
+L["1 vein"] = "1 filon"
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "Près de %s, %s"
@@ -5995,6 +6005,10 @@ L["Near %s, %s"] = "Près de %s, %s"
 
 -- Nav/Nodes.lua
 L["%s spawns on your map and minimap"] = "Points d'apparition de %s sur votre carte et votre minicarte"
+L["Ore"] = "minerai"
+L["Herb"] = "herbes"
+L["Beast"] = "bêtes"
+L["%s spawns on your map"] = "Points d'apparition de %s sur votre carte"
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Set Polestar up again, a page at a time. Each choice works at once."] = "Reconfigurer Polestar, une page à la fois. Chaque choix s'applique tout de suite."

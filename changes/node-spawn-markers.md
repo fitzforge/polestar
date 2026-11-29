@@ -15,5 +15,7 @@ section: players
 - In a gathering area, the arrow rests as soon as the game says you are in its
   subzone (no more pointing at a spot while you stand in Red Cloud Mesa).
 - On the way to a gathering area the arrow and the journey say what you will do
-  there ("Mine Copper Veins in Red Cloud Mesa"), and the journey's last walk
-  names the place, not the goal again. Skinning areas name their beasts.
+  there in the step's own words ("Mine Copper Veins in Red Cloud Mesa"), and
+  the journey's last walk names the place, not the goal again. Inside it the
+  arrow says what to roam for ("Roam Red Cloud Mesa for Copper Veins"), once.
+  Skinning areas name their beasts; an area with one node says "1 vein".

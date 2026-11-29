@@ -335,8 +335,21 @@ emit({ hulls = hulls, area = area, shape = E.AreaShape ~= nil })`);
 	assert.equal(out.shape, false, 'the Engine has no area shape to draw');
 });
 
+test('an area of one node or beast says it in the singular: "1 vein", "1 herb", "1 pool", "1 beast"', () => {
+	const out = run('', `local subs = {}
+for _, verb in ipairs({ "mine", "herb", "fish", "skin" }) do
+	AREAS.verb = verb
+	AREAS.list[1].count = 1
+	at(1)
+	local r = rows("areas")[2]
+	subs[verb] = r and r.sub or false
+end
+emit(subs)`);
+	assert.deepEqual([out.mine, out.herb, out.fish, out.skin].map((s) => String(s).split('  ·  ')[0]), ['1 vein', '1 herb', '1 pool', '1 beast']);
+});
+
 // The arrow (Nav/Arrow.lua): resting inside the area, the roam line in the needle's place.
-test('the roam line per profession: Mining, Herbalism, Skinning', () => {
+test('the roam line per profession: Mining, Herbalism, Skinning; a skill step\'s in its row\'s words', () => {
 	const out = run('', `local A = Polestar.Nav.arrow
 local beasts = { [3099] = "Durotar Tiger", [3125] = "Scorpid Worker", [3100] = "Elder Mottled Boar" }
 Polestar.Names.Npc = function(id) return beasts[id] end
@@ -353,7 +366,14 @@ emit({
 	near = two({ name = "Near Razor Hill, Durotar", near = true, place = "Razor Hill", zone = "Durotar", verb = "mine", items = { 2770, 2835 } }),
 	nearHerb = two({ name = "Near Razor Hill, Durotar", near = true, place = "Razor Hill", zone = "Durotar", verb = "herb" }),
 	nearSkin = two({ name = "Near Bloodhoof Village, Mulgore", near = true, place = "Bloodhoof Village", zone = "Mulgore", verb = "skin", levels = { min = 1, max = 3 } }),
+	-- A skill step's: what its action row names (KC.GatherObject), over the area's items or beasts.
+	rowMine = two({ name = "Palemane Rock", verb = "mine", items = { 2770, 2835 }, what = "Copper Veins" }),
+	rowNear = two({ name = "Near Razor Hill, Durotar", near = true, place = "Razor Hill", zone = "Durotar", verb = "mine", items = { 2770 }, what = "Copper Veins" }),
+	rowSkin = two({ name = "Razormane Grounds", verb = "skin", beasts = { 3099, 3125, 3100 }, what = "Durotar Tigers and Mottled Boars" }),
 })`);
+	assert.deepEqual(out.rowMine, ['Roam Palemane Rock for Copper Veins', 'Veins show on your minimap']);
+	assert.deepEqual(out.rowNear, ['Roam near Razor Hill, Durotar, for Copper Veins', 'Veins show on your minimap']);
+	assert.deepEqual(out.rowSkin, ['Roam Razormane Grounds for Durotar Tigers and Mottled Boars', 'Loot, then skin them']);
 	assert.deepEqual(out.near, ['Roam near Razor Hill, Durotar, for Copper Ore and Rough Stone', 'Veins show on your minimap']);
 	assert.deepEqual(out.nearHerb, ['Roam near Razor Hill, Durotar, for herbs', 'Herbs show on your minimap']);
 	assert.deepEqual(out.nearSkin, ['Roam near Bloodhoof Village, Mulgore, for beasts (level 1-3)', 'Loot, then skin them']);
@@ -367,7 +387,7 @@ emit({
 	assert.deepEqual(out.skin3, ['Roam Razormane Grounds for Durotar Tiger and 2 more', 'Loot, then skin them'], 'two names at most');
 });
 
-test('the arrow inside the area: the roam line where "Arrived" would be, wrapped at the label\'s width; written again on AREA_CHANGED', () => {
+test('the arrow inside the area: the roam line where "Arrived" would be, wrapped at the label\'s width, the label on the way giving way; written again on AREA_CHANGED', () => {
 	const out = run('', `local N = Polestar.Nav
 local A = N.arrow
 E.AreaRoam = function() return { name = "Red Cloud Mesa", verb = "mine", items = { 2770 } } end
@@ -382,14 +402,16 @@ N.Sample = function(...)
 end
 A:Refresh(); stub.advance(0.3)
 local p = A.skinParts
-local first = { mode = A.GetMode(), dist = p.distance:GetText(), eta = p.eta:IsShown() and p.eta:GetText() or false, w = p.distance:GetWidth() > 0 }
+local first = { mode = A.GetMode(), dist = p.distance:GetText(), eta = p.eta:IsShown() and p.eta:GetText() or false, w = p.distance:GetWidth() > 0, label = p.label:IsShown() }
 E.AreaRoam = function() return { name = "The Golden Plains", verb = "mine", items = { 2770 } } end
 Polestar.Fire("AREA_CHANGED"); stub.advance(0.3)
 local second = p.distance:GetText()
 roam = false
 A:Refresh(); stub.advance(0.3)
-emit({ first = first, second = second, plain = p.distance:GetText(), mode = A.GetMode() })`);
-	assert.deepEqual(out.first, { mode: 'roam', dist: 'Roam Red Cloud Mesa for Copper Ore', eta: 'Veins show on your minimap', w: true });
+emit({ first = first, second = second, plain = p.distance:GetText(), mode = A.GetMode(), label = p.label:IsShown() })`);
+	assert.deepEqual(out.first, { mode: 'roam', dist: 'Roam Red Cloud Mesa for Copper Ore', eta: 'Veins show on your minimap', w: true, label: false },
+		'the label ("Red Cloud Mesa") would say the place again');
+	assert.equal(out.label, true, 'outside the roam state the label is back');
 	assert.equal(out.second, 'Roam The Golden Plains for Copper Ore');
 	assert.deepEqual([out.mode, out.plain], ['arrived', 'Arrived'], 'outside the roam state: Arrived again');
 });

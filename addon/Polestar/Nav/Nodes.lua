@@ -14,7 +14,7 @@
 -- nav.minimapPins and pause with the step's pins (Nav/Layers.lua passes them in Nodes.Update).
 --
 --   Nodes.Update(world, minimap)      the surfaces Nav's layers draw on now; wants read again
---   Nodes.StepLine(stepIndex)         -> { text, on, kinds = { name, … } } for the active guide's step, or nil
+--   Nodes.StepLine(stepIndex)         -> { on, kind, category, texts = { … } } for the active guide's step, or nil
 --   Nodes.KindsOf(want)               -> kind indexes (NodeData.kinds) a want (Engine's Own.nodeWant) shows
 --   Nodes.Selected()                  -> the kind indexes shown now (sorted), for the tests
 --   Nodes.stats                       { mmDraws, mmVisited, mmShown, worldDraws, worldShown } (tests, diagnostics)
@@ -35,7 +35,8 @@ local floor, sqrt, abs, min = math.floor, math.sqrt, math.abs, math.min
 local CELL = 200 -- yards a grid square of the point index
 local MAX_MINIMAP = 80
 local MAX_WORLD = 2000
-local WORLD_PX, WORLD_PX_ZOOMED = 13, 17 -- an icon's size on screen, the map zoomed out and in
+local WORLD_PX, WORLD_PX_ZOOMED = 16, 20 -- an icon's size on screen, the map zoomed out and in
+local ICON_ZOOM = 0.15 -- an item icon's edge cut away on each side: its art (the ore, the herb) fills the disc, never the icon's frame
 local MINIMAP_PX = 18 -- a ring's size (Media/Nav/node-ring: its hole about 9 px, the tracking blip's dot inside)
 local MAX_VIEW_YARDS = 22 -- the most yards one unit on screen may span for markers to show
 local ZONE_TYPE = 3 -- Enum.UIMapType.Zone
@@ -296,9 +297,12 @@ function Nodes.Update(world, minimap)
 	redrawMinimap()
 end
 
--- The guide window's line under a gathering step's areas: which kinds' spawns the maps show and whether they do
--- ("Copper spawns on your map and minimap", "Copper and Tin spawns …", "Fishing pool spawns hidden"; Skinning's
--- creatures two names at most: "Durotar Tiger and 2 more spawns …"). nil for a step that gathers nothing.
+-- The guide window's line under a gathering step's areas: which spawns the maps show and whether they do. Its words,
+-- longest first, for the window to keep the first that fits one line (UI/GuideFrameKindCraft.lua paintSpawns): the
+-- kinds by name, two at most ("Copper spawns on your map and minimap", "Copper and Tin spawns …"), then their category
+-- ("Ore spawns on your map and minimap": Ore, Herb, Beast, Fishing pool), then the short form ("Ore spawns on your
+-- map"); off: "Copper spawns hidden", "Ore spawns hidden". Never a list cut with "and N more": past two kinds the
+-- category says it. nil for a step that gathers nothing.
 -- English node names drop the node's noun the line says anyway ("Copper Vein" -> "Copper"), else names sharing their
 -- last word read it once ("Copper and Tin Vein").
 local NODE_NOUN = { Vein = true, Deposit = true, School = true, Swarm = true }
@@ -323,17 +327,27 @@ local function joined(names)
 	return string.format(L["%s and %s"], s, names[#names])
 end
 
+-- A literal key each (the locale sync reads them), looked up when said (the player's language loads after this file).
+local function categoryOf(line)
+	if line == 186 then return L["Ore"] end
+	if line == 182 then return L["Herb"] end
+	if line == 393 then return L["Beast"] end
+	if line == 356 then return L["Fishing pool"] end
+	return nil
+end
 function Nodes.StepLine(stepIndex)
 	local E = ns.Engine
 	local wants = E and E.StepNodeWants and E.StepNodeWants(stepIndex)
 	if type(wants) ~= "table" or not wants[1] then return nil end
-	local set, pools = {}, false
+	local set, pools, category = {}, false, nil
 	local list, names, seen = kindList(), {}, {}
 	for _, w in ipairs(wants) do
 		Nodes.KindsOf(w, set)
 		if w.line == 356 and not (w.kinds and w.kinds[1]) then pools = true end
-		-- Skinning: the creatures by name, most common first; two named at most, the rest counted.
-		for _, b in ipairs(type(w.beasts) == "table" and w.beasts or {}) do
+		local beasts = type(w.beasts) == "table" and w.beasts or {}
+		category = category or categoryOf(beasts[1] and 393 or w.line)
+		-- Skinning: the creatures by name, most common first.
+		for _, b in ipairs(beasts) do
 			local name = Nodes.KindName(-b.npc)
 			if name and not seen[name] then
 				seen[name] = true
@@ -350,17 +364,28 @@ function Nodes.StepLine(stepIndex)
 			end
 		end
 	end
-	local subject
+	local kind
 	if pools then
-		subject = L["Fishing pool"]
-	elseif #names > 2 then
-		subject = string.format(L["%s and %d more"], names[1], #names - 1)
-	else
-		subject = joined(names)
+		kind = L["Fishing pool"]
+	elseif #names <= 2 then
+		kind = joined(names)
 	end
-	if not subject then return nil end
+	category = category or kind
+	if not category then return nil end
 	local on = ns.Get("nav.gatherNodes") ~= false
-	return { text = string.format(on and L["%s spawns on your map and minimap"] or L["%s spawns hidden"], subject), on = on, names = names }
+	local texts, format = {}, string.format
+	local function add(s)
+		if s ~= texts[#texts] then texts[#texts + 1] = s end
+	end
+	if on then
+		if kind then add(format(L["%s spawns on your map and minimap"], kind)) end
+		add(format(L["%s spawns on your map and minimap"], category))
+		add(format(L["%s spawns on your map"], category))
+	else
+		if kind then add(format(L["%s spawns hidden"], kind)) end
+		add(format(L["%s spawns hidden"], category))
+	end
+	return { on = on, kind = kind, category = category, texts = texts }
 end
 
 ---------------------------------------------------------------------------
@@ -541,8 +566,6 @@ local function marker(rec, i)
 		m.mask:SetTexture(MEDIA .. "node-mask", "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
 		m.mask:SetAllPoints(m.icon)
 		m.icon:AddMaskTexture(m.mask)
-	else
-		m.icon:SetTexCoord(0.1, 0.9, 0.1, 0.9)
 	end
 	rec.icons[i] = m
 	return m
@@ -644,10 +667,16 @@ local function drawView(v)
 		local c = beast and BEAST_COLOR or kind and kind.color or LINE_COLOR[186]
 		if m.kind ~= key then
 			m.kind = key
-			-- A node: its item's icon; a beast: the kill glyph in the beasts' colour.
+			-- A node: its item's icon, zoomed past its frame; a beast: the kill glyph in the beasts' colour.
 			local icon = kind and kind.icon and C.ItemIcon and C.ItemIcon(kind.icon)
 			m.icon:SetTexture(icon or (beast and MAP_MEDIA .. "icon-kill") or (MEDIA .. "pin-fill"))
-			if icon then m.icon:SetVertexColor(1, 1, 1, 1) else m.icon:SetVertexColor(c[1], c[2], c[3], 1) end
+			if icon then
+				m.icon:SetTexCoord(ICON_ZOOM, 1 - ICON_ZOOM, ICON_ZOOM, 1 - ICON_ZOOM)
+				m.icon:SetVertexColor(1, 1, 1, 1)
+			else
+				m.icon:SetTexCoord(0, 1, 0, 1)
+				m.icon:SetVertexColor(c[1], c[2], c[3], 1)
+			end
 			m.rim:SetVertexColor(c[1], c[2], c[3], 1)
 		end
 		m.icon:SetSize(size, size)

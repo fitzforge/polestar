@@ -187,8 +187,24 @@ test('the arrow\'s label for an area says what to do there and where, in the act
 	const out = engine([RED_CLOUD], { level: 3, at: [1412, 45, 60] }, `
 local t = N.GetTarget()
 emit({ label = t and t.label or false, place = t and t.place or false })`);
-	assert.equal(out.label, 'Mine Copper Ore in Red Cloud Mesa', 'never the goal\'s "Collect 140 Copper Ore"');
+	assert.equal(out.label, 'Mine Copper Ore in Red Cloud Mesa', 'never the goal\'s "Collect 140 Copper Ore": the item its row names, under the way picked');
 	assert.equal(out.place, 'Red Cloud Mesa');
+});
+
+test('a skill step is named one way: the arrow\'s label takes its action row\'s words, never its title\'s', () => {
+	const skill = RED_CLOUD.replace('aid = 404', 'aid = 404, nodes = "Copper Vein,Chunk of Amber"');
+	const out = engine([RED_CLOUD], { level: 3, at: [1412, 45, 60] }, `
+Polestar.Compat.GetSkillRank = function(line) if line == 186 then return 20, 75 end end
+Polestar.RegisterGuide({ id = "test/skill", pack = "test", title = "Mining 1-75", category = "Professions", minLevel = 1, maxLevel = 60,
+	sections = { { skill = "Mining", skillLine = 186, from = 1, to = 75 } }, steps = {
+	{ title = "Mine Chunk of Amber and Copper until 65", section = 1, goals = { { t = "skill", skill = "Mining", skillLine = 186, level = 65, candidates = { ${skill} } } } },
+} })
+E.SetGuide("test/skill"); stub.advance(0.6)
+local row = Polestar.KindCraft.GatherAction(E.GetStepView(1), E.GetGuide().steps[1].goals[1])
+local t = N.GetTarget()
+emit({ row = row, label = t and t.label or false })`);
+	assert.match(out.row, /^Mine (Copper Veins|Chunks of Amber and Copper Veins|Copper Veins and Chunks of Amber)$/, `the row: what the areas offer, ${out.row}`);
+	assert.equal(out.label, `${out.row} in Red Cloud Mesa`, 'the arrow says the row\'s words, not "Mine Chunk of Amber and Copper"');
 });
 
 test('border hysteresis: out of the subzone only a little past where the player last was in it, in again only inside', () => {
