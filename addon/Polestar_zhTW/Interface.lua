@@ -577,6 +577,7 @@
 --   Herb
 --   Beast
 --   %s spawns on your map
+--   level %d-%d
 --   Herbs show on your minimap
 --   Veins show on your minimap
 --   %s, level %d-%d
@@ -5985,6 +5986,7 @@ L["1 beast"] = "1隻野獸"
 L["1 herb"] = "1株草藥"
 L["1 pool"] = "1處魚群"
 L["1 vein"] = "1處礦脈"
+L["level %d-%d"] = "等級 %d-%d"
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "%2$s，%1$s附近"

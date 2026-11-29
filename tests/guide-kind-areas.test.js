@@ -181,6 +181,8 @@ Polestar.KindCraft.AREA_ROWS = 4
 cs[1].area, cs[1].map, cs[1].near = "The Golden Plains", 1412, nil
 cs[2].area, cs[2].map, cs[2].near = "Red Cloud Mesa", 1412, nil
 cs[3].area, cs[3].map, cs[3].near = "Bloodhoof Village", 1412, true
+-- A wide window: every line whole (at the default width a long one gives way to a shorter form, a test of its own).
+GF.frame:SetWidth(900)
 Polestar.Fire("AREA_CHANGED"); stub.advance(0.5); GF.Layout(); stub.advance(0.5)
 emit({ herbs = herbs, skins = rows("areas") })`);
 	assert.equal(out.herbs[0].text, 'Mine Copper Veins', 'the action row: what the areas offer');
@@ -346,6 +348,36 @@ for _, verb in ipairs({ "mine", "herb", "fish", "skin" }) do
 end
 emit(subs)`);
 	assert.deepEqual([out.mine, out.herb, out.fish, out.skin].map((s) => String(s).split('  ·  ')[0]), ['1 vein', '1 herb', '1 pool', '1 beast']);
+});
+
+test('a Skinning area\'s line keeps one line at the default width (its beasts\' names, else its levels alone, else without "safe from"), two at most at the narrowest', () => {
+	const out = run('', `local beasts = { [3099] = "Durotar Tiger", [3125] = "Scorpid Worker", [3100] = "Elder Mottled Boar" }
+Polestar.Names.Npc = function(id) return beasts[id] end
+AREAS.verb = "skin"
+for _, a in ipairs(AREAS.list) do
+	a.beasts, a.levels, a.here, a.minutes, a.safeFrom = { 3099, 3125, 3100 }, { min = 6, max = 9 }, nil, 12, 8
+end
+AREAS.list[1].count = 138
+local function look()
+	at(1)
+	local out = {}
+	for _, r in ipairs(GF.RegionFrame("areas").List) do
+		if r:IsShown() and r.psArea and r.Sub:IsShown() then
+			local all = {}
+			for i, s in ipairs(r.psSubs or {}) do all[i] = plain(s) end
+			out[#out + 1] = { sub = plain(r.Sub:GetText()), lines = math.floor(r.Sub:GetStringHeight() / r.Sub:GetLineHeight() + 0.5), all = all }
+		end
+	end
+	return out
+end
+local wide = look()
+GF.frame:SetWidth(Polestar.UI.MIN_WIDTH)
+emit({ wide = wide, narrow = look() })`);
+	assert.deepEqual(out.wide[0].all, ['Durotar Tiger and 2 more, level 6-9  ·  safe from 8  ·  12 min', 'level 6-9  ·  safe from 8  ·  12 min', 'level 6-9  ·  12 min'],
+		'the names, then the levels alone, then without "safe from"');
+	for (const r of out.wide) assert.equal(r.lines, 1, `one line at the default width: ${r.sub}`);
+	for (const r of out.narrow) assert.ok(r.lines <= 2, `two lines at most at the narrowest: ${r.sub}`);
+	for (const side of [out.wide, out.narrow]) for (const r of side) assert.ok(r.all.includes(r.sub), `one of its own forms: ${r.sub}`);
 });
 
 // The arrow (Nav/Arrow.lua): resting inside the area, the roam line in the needle's place.

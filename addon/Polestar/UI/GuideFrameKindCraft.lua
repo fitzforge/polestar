@@ -193,18 +193,36 @@ ns.UI.GuideFrame.Part(function(GF)
 		local h = GF.MeasureRow(row, width)
 		return shown and max(h, floor(b:GetHeight() + 16 + 0.5)) or h
 	end
+	-- A button that gave way to its glyph (fitButton) back to its label.
+	local function unfit(b)
+		if not b.psFitIcon then return end
+		b.psFitIcon, b.psTip = nil, nil
+		b.Label:Show()
+		if b.psFitGlyph then b.psFitGlyph:Hide() end
+		W.SetButtonText(b, b.Label:GetText())
+	end
+	-- An area row's sub-line (r.psSubs, fullest first): the first that keeps one line beside the row's button as it is
+	-- now, else the first that keeps two, else the last (its words wrap).
+	local function pickSub(row, b, width)
+		local subs = row.psSubs
+		if not (subs and subs[1] and row.Sub:IsShown()) then return end
+		local two
+		for _, s in ipairs(subs) do
+			UI.SetCounted(row.Sub, s)
+			rowButton(row, b, width)
+			local lh, h = row.Sub:GetLineHeight(), row.Sub:GetStringHeight()
+			if not (lh and lh > 0) or h <= lh * 1.5 then return end
+			if not two and h <= lh * 2.5 then two = s end
+		end
+		UI.SetCounted(row.Sub, two or subs[#subs])
+	end
 	-- rowButton for a labelled button that gives way: where its label would push the row's text past two lines, its
 	-- sub-line past its own lines (one, or one per line it was given), or cut a one-line text (`oneLine`), it shows
 	-- the glyph `icon` alone (a Media/UI name) with `tip` as its tooltip; `force`: the glyph alone whatever the room
 	-- (a list whose other row gave way: its buttons stay alike). Measured, never by mode.
 	-- GF.FitButton(row, b, width, icon, tip, oneLine, force) -> the row's height, and true when it shows the glyph.
 	local function fitButton(row, b, width, icon, tip, oneLine, force)
-		if b.psFitIcon then
-			b.psFitIcon, b.psTip = nil, nil
-			b.Label:Show()
-			if b.psFitGlyph then b.psFitGlyph:Hide() end
-			W.SetButtonText(b, b.Label:GetText())
-		end
+		unfit(b)
 		local h = rowButton(row, b, width)
 		if not b:IsShown() then return h, false end
 		local over = force
@@ -677,9 +695,10 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- 6-9 · safe from 9 · 4 min", "you're here"); `long` (its tooltip) counts the beasts too: "About 138 beasts, level
 	-- 6-9 · … · 4 min away". A literal key each.
 	local function beastNames(a)
-		local N, names = ns.Names, {}
+		local N, names = ns.Nodes, {}
 		for _, npc in ipairs(type(a.beasts) == "table" and a.beasts or {}) do
-			local s = N and N.Npc and N.Npc(npc)
+			-- Names first, else (an English client) the spawn data's name (Nodes.KindName).
+			local s = N and N.KindName and N.KindName(-npc)
 			if s and s ~= "" then names[#names + 1] = s end
 		end
 		if #names == 0 then return nil end
@@ -725,6 +744,35 @@ ns.UI.GuideFrame.Part(function(GF)
 		if a.safeFrom and a.safeFrom > 1 then parts[#parts + 1] = format(L["safe from %d"], a.safeFrom) end
 		parts[#parts + 1] = areaWhere(a, long)
 		return parts[1] and table.concat(parts, DOT) or nil
+	end
+	-- An area row's sub-lines, fullest first, for the row to keep the first that fits (pickSub): the line as said
+	-- (areaSub); then without the count or the beasts' names (a Skinning area keeps its levels: "level 6-9 · safe from
+	-- 8 · 2 min"); then without "safe from" too ("level 6-9 · 2 min", "12 veins · 4 min").
+	local function areaSubs(verb, a)
+		local full = areaSub(verb, a)
+		if not full then return nil end
+		local out = { full }
+		local function add(...)
+			local parts = {}
+			for i = 1, select("#", ...) do
+				local p = select(i, ...)
+				if p then parts[#parts + 1] = p end
+			end
+			local s = parts[1] and table.concat(parts, DOT) or nil
+			if s and s ~= out[#out] then out[#out + 1] = s end
+		end
+		local safe = a.safeFrom and a.safeFrom > 1 and format(L["safe from %d"], a.safeFrom) or nil
+		local where = areaWhere(a)
+		local short = areaCount(verb, a)
+		if verb == "skin" then
+			local lv = a.levels
+			short = nil
+			if lv and lv.min and lv.max and lv.max > lv.min then short = format(L["level %d-%d"], lv.min, lv.max)
+			elseif lv and lv.min then short = format(L["level %d"], lv.min) end
+			add(short, safe, where)
+		end
+		add(short, where)
+		return out
 	end
 	-- No area safe at the character's level yet: from which level the first one is.
 	local function areaSafeText(areas)
@@ -895,7 +943,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			UI.SetCounted(r.Sub, sub or "")
 			r.Sub:SetShown(sub ~= nil)
 			r.psAreas, r.psArea, r.psWay, r.psItem, r.psIndent = areas, i, way, item, x
-			r.psAreaEntry, r.psAreaName = entry, name
+			r.psAreaEntry, r.psAreaName, r.psSubs = entry, name, nil
 			W.SetButtonText(r.psButton, L["Guide me"])
 			r.psButton:SetShown(i ~= nil and not only)
 			r.psBest:Hide()
@@ -926,7 +974,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		local marked = #areas.list > 1
 		for _, a in ipairs(areas.list) do
-			local r = row(a.name or "", areaSub(areas.verb, a), a.i, a, a.name)
+			local subs = areaSubs(areas.verb, a)
+			local r = row(a.name or "", subs and subs[1], a.i, a, a.name)
+			r.psSubs = subs
 			r.psBest:SetShown(a.best and marked and true or false)
 			pin(r, a.current and true or false)
 			W.Color(r.Text, a.current and "text" or "textDim")
@@ -1014,7 +1064,17 @@ ns.UI.GuideFrame.Part(function(GF)
 					h = r:psMeasure(width - x)
 				elseif b and not r.psSwitch and b.Label then
 					local g
+					-- An area's sub-line: the fullest that fits beside its labelled button (pickSub), then the button
+					-- gives way only if none does, and the sub-line is picked again for the room the glyph leaves.
+					if r.psSubs then
+						unfit(b)
+						pickSub(r, b, width - x)
+					end
 					h, g = fitButton(r, b, width - x, "icon-goto", b.Label:GetText(), r.psBest ~= nil, force)
+					if g and r.psSubs then
+						pickSub(r, b, width - x)
+						h = rowButton(r, b, width - x)
+					end
 					glyph = glyph or g
 				elseif b and r.psSwitch then
 					h = layoutSpawns(f, r, width - x)

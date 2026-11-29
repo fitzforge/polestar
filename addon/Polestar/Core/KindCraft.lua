@@ -336,7 +336,8 @@ function KC.Beasts(view, goal, areas)
 	local english = not GetLocale or GetLocale():sub(1, 2) == "en"
 	local out = {}
 	for _, npc in ipairs(order) do
-		local name = ns.Names and ns.Names.Npc and ns.Names.Npc(npc)
+		-- The client's or the names pack's name, else (an English client: Names answers nil) the spawn data's.
+		local name = ns.Nodes and ns.Nodes.KindName and ns.Nodes.KindName(-npc)
 		if name then out[#out + 1] = english and plural(name) or name end
 		if #out == 3 then break end
 	end

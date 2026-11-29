@@ -188,22 +188,21 @@ function nodeRing(size) {
 }
 
 // On zone maps the kind's item icon, zoomed past its frame (Nodes.lua ICON_ZOOM) and cut round (node-mask: a disc the
-// icon's mask texture takes), inside node-rim: a dark outer edge for contrast on any map art and a thin inner line
-// tinted with the kind's colour. At 16 px (4 texels a pixel) the art is about 13 px across, the line and the edge
-// under a pixel each: the picture is the marker, the rim only frames it.
+// icon's mask texture takes), on node-shadow: a soft dark disc a little below and right of it, so the picture stands
+// off any map art with no rim of its own (the picture is the marker). At 16 px the art is about 15 px across.
 function nodeMask(size) {
 	const c = new Canvas(size, size);
 	const m = size / 2;
-	c.fill(sdf.circle(m, m, (size / 64) * 28.5), [...WHITE, 1], { feather: (size / 64) * 1.2 });
+	c.fill(sdf.circle(m, m, (size / 64) * 31), [...WHITE, 1], { feather: (size / 64) * 1.2 });
 	return c;
 }
 
-function nodeRim(size) {
+// Drawn 1.25 times the icon's size (Nodes.lua SHADOW_SCALE): its disc the icon's, its edge soft past it.
+function nodeShadow(size) {
 	const c = new Canvas(size, size);
 	const m = size / 2;
 	const k = size / 64;
-	c.fill(sdf.ring(m, m, 30.4 * k, 3.25 * k), [...BLACK, 0.9], { feather: 1 * k });
-	c.fill(sdf.ring(m, m, 27.75 * k, 3 * k), [...WHITE, 1], { feather: 0.8 * k });
+	c.fill(sdf.circle(m, m, 24.8 * k), [...BLACK, 0.6], { feather: 6 * k });
 	return c;
 }
 
@@ -222,7 +221,7 @@ const TEXTURES = [
 	['ring', () => ring(64)],
 	['node-ring', () => nodeRing(64)],
 	['node-mask', () => nodeMask(64)],
-	['node-rim', () => nodeRim(64)],
+	['node-shadow', () => nodeShadow(64)],
 	['sparkle', () => sparkle(64)],
 	['line-soft', () => lineSoft(32)],
 ];

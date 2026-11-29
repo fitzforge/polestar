@@ -4342,7 +4342,7 @@ Node spawn markers (`Nav/Nodes.lua`, data `Core/NodeData.lua` from `profession g
 gathering guide's tab is open, active or not, `Engine.TabNodeWants()` gives each tab's current step's wants (its
 areas' `nodes`, Skinning's `beasts`, else a collect's item; Fishing every pool; none for a material bought) and
 every known spawn of those kinds shows: on zone maps (the world map and `MapCanvas.Add` maps; a stitched world map
-through its own canvas projection, as Maps/RouteLines.lua reads it) the kind's item icon, zoomed past its frame and cut round in a dark rim, 16-20 px on screen, a
+through its own canvas projection, as Maps/RouteLines.lua reads it) the kind's item icon, zoomed past its frame and cut round on a soft shadow (no rim), 16-20 px on screen, a
 tooltip with its name; never on a continent or the world, nor on a view zoomed out past 22 yd a unit on screen; on
 the minimap an 18 px hollow ring in the kind's colour with a dark outline (the game's tracking dot shows through its 9 px hole; beasts a small dot),
 under Pins' frames, at most 80, the nearest. Each kind's points and 200 yd grid are decoded once and kept; a step

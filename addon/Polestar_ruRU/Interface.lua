@@ -560,6 +560,7 @@
 --   Herb
 --   Beast
 --   %s spawns on your map
+--   level %d-%d
 --   Herbs show on your minimap
 --   Veins show on your minimap
 --   %s, level %d-%d
@@ -5968,6 +5969,7 @@ L["1 beast"] = "1 зверь"
 L["1 herb"] = "1 трава"
 L["1 pool"] = "1 косяк"
 L["1 vein"] = "1 жила"
+L["level %d-%d"] = "уровень %d-%d"
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "Рядом с %s, %s"

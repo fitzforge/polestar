@@ -854,9 +854,9 @@ function Arrow.RoamLines(roam)
 		local lv = type(roam.levels) == "table" and roam.levels or nil
 		local first
 		-- The area's creatures by name ("Roam Razormane Grounds for Durotar Tigers and Scorpids"), when it says.
-		local N, names = ns.Names, {}
+		local N, names = ns.Nodes, {}
 		for _, npc in ipairs(type(roam.beasts) == "table" and roam.beasts or {}) do
-			local n = N and N.Npc and N.Npc(npc)
+			local n = N and N.KindName and N.KindName(-npc)
 			if n and n ~= "" then names[#names + 1] = n end
 		end
 		if names[1] then

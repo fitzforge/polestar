@@ -7607,9 +7607,9 @@ function Own.areaLabel(goal, s, c, subject)
 	end
 	local ids = not what and line == 393 and Own.areaBeastIds(c) or nil
 	if ids then
-		local N, names = ns.Names, {}
+		local N, names = ns.Nodes, {}
 		for _, id in ipairs(ids) do
-			local n = N and N.Npc and N.Npc(id)
+			local n = N and N.KindName and N.KindName(-id)
 			if n and n ~= "" then names[#names + 1] = n end
 		end
 		local who = names[1]

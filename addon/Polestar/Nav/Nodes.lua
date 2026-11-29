@@ -2,8 +2,8 @@
 -- spawned on my map. I run around collecting and mine. Simple."). While a gathering guide's tab is open, active or
 -- not, every known spawn point of the node kinds its current step gathers (Engine.TabNodeWants) shows:
 --   zone maps (the world map's zone views, and the maps other addons register through MapCanvas.Add, a stitched
---               world map included): the kind's own item icon, cut round, in a dark rim with a thin line in the
---               kind's colour. Never on a continent or the world (a dense layer, #4520), nor on any view zoomed out
+--               world map included): the kind's own item icon, cut round, on a soft shadow (no rim: the picture is
+--               the marker). Never on a continent or the world (a dense layer, #4520), nor on any view zoomed out
 --               so far that one unit on screen spans more than MAX_VIEW_YARDS (no carpet of dots);
 --   the minimap: a thin hollow ring in the kind's colour, so the game's own tracking blip shows through it where a
 --               node is up. Drawn under the pins' frames; local only (the cells around the player), at most
@@ -36,7 +36,8 @@ local CELL = 200 -- yards a grid square of the point index
 local MAX_MINIMAP = 80
 local MAX_WORLD = 2000
 local WORLD_PX, WORLD_PX_ZOOMED = 16, 20 -- an icon's size on screen, the map zoomed out and in
-local ICON_ZOOM = 0.15 -- an item icon's edge cut away on each side: its art (the ore, the herb) fills the disc, never the icon's frame
+local ICON_ZOOM = 0.12 -- an item icon's edge cut away on each side: its art (the ore, the herb) fills the disc, never the icon's frame
+local SHADOW_SCALE = 1.25 -- Media/Nav/node-shadow's size to the icon's (its soft edge past the icon's)
 local MINIMAP_PX = 18 -- a ring's size (Media/Nav/node-ring: its hole about 9 px, the tracking blip's dot inside)
 local MAX_VIEW_YARDS = 22 -- the most yards one unit on screen may span for markers to show
 local ZONE_TYPE = 3 -- Enum.UIMapType.Zone
@@ -529,7 +530,7 @@ end
 -- Zone maps: icons on one frame per map view (MapCanvas), under every pin
 ---------------------------------------------------------------------------
 
-local views = {} -- view -> { host, icons = { { icon, mask, rim }, … }, n, xs, ys, ks }
+local views = {} -- view -> { host, icons = { { icon, mask, shadow }, … }, n, xs, ys, ks }
 local bounds = {} -- uiMapID -> { c, left, top, kx, ky } | false
 
 local function boundsOf(mapID)
@@ -559,8 +560,8 @@ local function marker(rec, i)
 	local m = rec.icons[i]
 	if m then return m end
 	local host = rec.host
-	m = { icon = host:CreateTexture(nil, "ARTWORK"), rim = host:CreateTexture(nil, "OVERLAY") }
-	m.rim:SetTexture(MEDIA .. "node-rim")
+	m = { icon = host:CreateTexture(nil, "ARTWORK"), shadow = host:CreateTexture(nil, "BORDER") }
+	m.shadow:SetTexture(MEDIA .. "node-shadow")
 	if host.CreateMaskTexture and m.icon.AddMaskTexture then
 		m.mask = host:CreateMaskTexture()
 		m.mask:SetTexture(MEDIA .. "node-mask", "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
@@ -575,7 +576,7 @@ local function hideFrom(rec, from)
 	for i = from, rec.n or 0 do
 		local m = rec.icons[i]
 		m.icon:Hide()
-		m.rim:Hide()
+		m.shadow:Hide()
 	end
 end
 
@@ -677,16 +678,16 @@ local function drawView(v)
 				m.icon:SetTexCoord(0, 1, 0, 1)
 				m.icon:SetVertexColor(c[1], c[2], c[3], 1)
 			end
-			m.rim:SetVertexColor(c[1], c[2], c[3], 1)
 		end
 		m.icon:SetSize(size, size)
-		m.rim:SetSize(size, size)
+		m.shadow:SetSize(size * SHADOW_SCALE, size * SHADOW_SCALE)
 		m.icon:SetPoint("CENTER", host, "TOPLEFT", u * v.width, -w * v.height)
-		m.rim:SetPoint("CENTER", m.icon, "CENTER")
+		-- The shadow a little below and right of the icon, as from a light above left.
+		m.shadow:SetPoint("CENTER", m.icon, "CENTER", size * 0.04, -size * 0.06)
 		m.icon:SetAlpha(alpha)
-		m.rim:SetAlpha(alpha)
+		m.shadow:SetAlpha(alpha)
 		m.icon:Show()
-		m.rim:Show()
+		m.shadow:Show()
 		rec.xs[n], rec.ys[n], rec.ks[n] = u * v.width, w * v.height, key
 		return n < MAX_WORLD
 	end

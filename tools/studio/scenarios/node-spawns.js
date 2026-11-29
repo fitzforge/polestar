@@ -216,8 +216,9 @@ module.exports = {
 	window: [1440, 690],
 	stubs: skins.stubs,
 	art: skins.art,
-	// The kinds' items (their icons mark the zone maps): ores, herbs, leathers, the Barrens' pools' fish.
-	data: { items: [2770, 2771, 2835, 2447, 765, 785, 2449, 2318, 2934, 6359, 6256, 6358, 21071, 6522] },
+	// The kinds' items (their icons mark the zone maps): ores, herbs, leathers, the Barrens' pools' fish; Fishing's row
+	// item (Raw Brilliant Smallfish). The professions' spells: the skill lines wear their icons (UI.ProfessionIcon).
+	data: { spells: [2575, 2366, 8613, 7620, 2018], items: [2770, 2771, 2835, 2447, 765, 785, 2449, 2318, 2934, 6359, 6256, 6358, 21071, 6522, 6291] },
 	capture: ['PolestarGuideFrame'],
 	shots,
 };
