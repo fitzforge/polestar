@@ -115,7 +115,7 @@
 			"title": "Choose your specialisation",
 			"at": 200,
 			"skip": "Not now",
-			"note": "Its quest makes it final; only unlearning undoes it.",
+			"note": "Final once you finish its quest. Unlearning Engineering resets it.",
 			"options": [
 				{
 					"spell": 20219, "gives": "Gadgets, Gadgetzan teleporter", "npc": {"Alliance": 5174, "Horde": 3494},

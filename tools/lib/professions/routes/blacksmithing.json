@@ -152,7 +152,7 @@
 			"title": "Choose your specialisation",
 			"at": 200,
 			"skip": "Not now",
-			"note": "Its quest makes it final; only unlearning undoes it.",
+			"note": "Final once you finish its quest. Unlearning Blacksmithing resets it.",
 			"options": [
 				{
 					"spell": 9788, "gives": "Plate armour, best for tanks", "npc": {"Alliance": 5164, "Horde": 11177},
@@ -264,7 +264,7 @@
 			"at": 250,
 			"requires": 9787,
 			"skip": "Not now",
-			"note": "One dungeon quest each; its hand-in makes it final.",
+			"note": "Final once you finish its dungeon quest.",
 			"options": [
 				{
 					"spell": 17041, "gives": "Axes, after Blackrock Spire", "npc": {"Alliance": 11192, "Horde": 11192},
