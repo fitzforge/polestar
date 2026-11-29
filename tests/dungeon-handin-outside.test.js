@@ -351,8 +351,12 @@ emit(${accepts ? 'notes' : 'describe(def)'})`,
 
 // Mother's Milk (4866): after the run, still poisoned, the trip went to Kargath (Horde) or Kibler and Helendis
 // Riverhorn (Alliance) and said "Not finished yet": Ragged John first now, saying the poison must still be on.
+// Its place comes from forever-db/corrections (a data build, then the Codex): a Codex built from older data has none.
+const codexDir = path.join(ADDONS, 'Polestar_Codex');
+const milkSkip = skip || (!fs.readdirSync(codexDir).some((f) => /^Quests\d*\.lua$/.test(f) && fs.readFileSync(path.join(codexDir, f), 'utf8').includes('e,1,Milked;p1428'))
+	&& 'the Codex predates the Mother\'s Milk place (forge data build, then forge data codex)');
 for (const [faction, race, done] of [['Horde', 'Orc', ['4724!', '4729!']], ['Alliance', 'Human', ['4701!', '4729!']]]) {
-	test(`Mother's Milk after Blackrock Spire (${faction}): Ragged John first, while the poison is on`, { skip }, () => {
+	test(`Mother's Milk after Blackrock Spire (${faction}): Ragged John first, while the poison is on`, { skip: milkSkip }, () => {
 		const steps = trip(faction, race, 'blackrock-spire', ['4866', ...done]);
 		const titles = steps.map((s) => s.title).join(' | ');
 		assert.equal(steps[0].title, 'Milked', titles);
