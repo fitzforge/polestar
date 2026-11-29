@@ -108,7 +108,7 @@ test('areas: the densest ground a character of the band\'s level can roam, never
 	assert.ok(horde.some((a) => holds(a, 22, 31, 50)), 'the Horde may work by its own town');
 	const high = ally.find((a) => holds(a, 70, 70, 50));
 	assert.ok(high && high.level === 29, `at level 29 the dense ground opens: ${high && high.level}`);
-	assert.ok(high.up >= 30 && high.walk > 0 && high.poly.length >= 3 && high.dots.length > 0);
+	assert.ok(high.up >= 30 && high.walk > 0 && high.poly.length >= 3 && high.on.length > 0 && high.dots === undefined);
 });
 
 test('loop safety: no creature that can reach a place more than a level above you, and no elite near it', () => {
@@ -155,6 +155,27 @@ test('a range\'s loops take only what its starting skill can skin, mine or pick:
 	assert.deepEqual(partPoints(pts, 100, 125).map((p) => p.req), [20, 1], 'not yet skinnable (105, 110) left out');
 	assert.deepEqual(partPoints(pts, 105, 125).map((p) => p.req), [105, 105, 20], 'from 105 the bears; the level-5 beast is grey');
 	assert.equal(partPoints(pts, 105, 125), partPoints(pts, 105, 125), 'one array per part: the loops are memoised on it');
+});
+
+// Mulgore's Skinning 50-75 (0.4.4 personas): Red Cloud Mesa's starter tiers and two larger, higher cuts took the
+// zone's three slots, so a character of 8 had no area in Mulgore. The lowest usable area comes first.
+test('a zone offers its lowest-level area that is no starting area\'s own first, then its best up to three', () => {
+	const { zoneAreas } = require('../tools/lib/professions/gathering/build');
+	const a = (name, level, score) => ({ name, near: false, level, score });
+	const mesa = a('Red Cloud Mesa', 2, 9);
+	const mesa1 = a('Red Cloud Mesa', 1, 5);
+	const plains = a('The Rolling Plains', 9, 8);
+	const bluff = a('Thunder Bluff', 11, 8);
+	const palemane = a('Palemane Rock', 7, 1);
+	const well = a('Thunderhorn Water Well', 8, 2);
+	const list = [mesa, plains, bluff, mesa1, well, palemane];
+	const starter = (x) => x.level <= 5;
+	const got = zoneAreas(list, [10], true, starter);
+	assert.equal(got[0], palemane, 'the lowest area a character past the starting levels may take');
+	assert.deepEqual(got.slice(1), [mesa, plains, bluff, mesa1], 'then the best three for the part\'s level, with the tiers of a chosen one');
+	const coast = a('Merchant Coast', 10, 1);
+	const high = zoneAreas([coast, a('A', 30, 5), a('B', 31, 4), a('C', 32, 3)], [34]);
+	assert.deepEqual(high.map((x) => x.name), ['A', 'B', 'C'], 'a lowest area more than LOW_SPAN levels under the part\'s is not kept first');
 });
 
 test('a range offers the areas of several zones for both factions, one area once when both sides share it', () => {
@@ -294,6 +315,50 @@ test('node points are the server\'s spawns, each counting for the chance its poo
 	assert.deepEqual(N.nodePoints(project, { table: T.MINING_NODES, map: 1, from: 300, to: 301, nodes }), [], 'grey for the band: nothing');
 	assert.equal(N.respawnOf(1, 'Iron Deposit', nodes), 600);
 	assert.equal(N.respawnOf(2, 'Iron Deposit', nodes), null);
+});
+
+test('the spawn merge: the import\'s and recorded points join the database\'s, those within 10 yards of one of their kind dropped; a zone keeps its number up', () => {
+	const N = require('../tools/lib/professions/gathering/nodes');
+	// A 1000-yard square map: one map percent is 10 yards.
+	const frames = { era: { 1412: { c: 1, left: 0, right: -1000, top: 0, bottom: -1000 } } };
+	const project = makeProjector(frames);
+	const maps = { 1412: { kinds: { 'Copper Vein': { respawn: 300, pts: '10,10,0.4 50,50,0.4' } } } };
+	const stats = N.merge(maps, [
+		{ src: 'import', points: [
+			{ map: '1412', name: 'Copper Vein', x: 10.5, y: 10.5, f: 'e' }, // 7 yards from 10,10: the same vein
+			{ map: '1412', name: 'Copper Vein', x: 30, y: 30, f: 'e' },
+			{ map: '1412', name: 'Tin Vein', x: 10.5, y: 10.5, f: 'e' }, // another kind: kept
+		] },
+		{ src: 'recorded', points: [{ map: '1412', name: 'Copper Vein', x: 30.2, y: 30.3, f: 'e' }, { map: '1412', name: 'Copper Vein', x: 70, y: 70, f: 'e' }] },
+	], project, frames);
+	const copper = maps[1412].kinds['Copper Vein'].pts.split(' ').map((s) => s.split(',').map(Number));
+	assert.deepEqual(copper.map(([x, y]) => [x, y]), [[10, 10], [30, 30], [50, 50], [70, 70]]);
+	assert.equal(Math.round(copper.reduce((s, p) => s + p[2], 0) * 100) / 100, 0.8, 'the zone\'s Copper still about 0.8 up at once, spread over four points');
+	assert.equal(maps[1412].kinds['Copper Vein'].respawn, 300);
+	assert.deepEqual(stats[1412]['Copper Vein'], { db: 2, import: 1, recorded: 1 });
+	assert.deepEqual(stats[1412]['Tin Vein'], { import: 1 });
+	assert.equal(maps[1412].kinds['Tin Vein'].pts, '10.5,10.5,0.3', 'a kind only the import knows: the default share up');
+});
+
+test('the import reads a node table\'s kinds and points as map percent', () => {
+	const IM = require('../tools/lib/professions/gathering/import');
+	const text = `local _, T = ...
+T.nodes = {
+    { key = "copper_vein", kind = "ore", name = "Copper Vein", icon = "Ore\\\\copper", skill = 1 },
+    { key = "firefin", kind = "fish", name = "Firefin Snapper School", icon = "Fish\\\\x", skill = 0 },
+}
+T.points = {
+    copper_vein = {
+        [1412]={0.304,0.216,0.317,0.256},
+    },
+    firefin = {
+        [1413]={0.5,0.5},
+    },
+}`;
+	const t = IM.parse(text);
+	assert.deepEqual(t.kinds, { 'Copper Vein': { line: 186, skill: 1 }, 'Firefin Snapper School': { line: 356, skill: 1 } });
+	assert.deepEqual(t.maps, { 1412: { 'Copper Vein': [[30.4, 21.6], [31.7, 25.6]] }, 1413: { 'Firefin Snapper School': [[50, 50]] } });
+	assert.match(IM.render(t), /"1412": \{\n\t\t\t"Copper Vein": "30.4,21.6 31.7,25.6"/);
 });
 
 test('a kind the world database lacks in a zone takes its objects.json spawns once three players gathered it there: Teldrassil\'s Amber', () => {
@@ -437,35 +502,76 @@ test('generated profession guides are up to date and compile', { skip: hasData ?
 	}
 });
 
-// Every gathering area of every profession guide (`area <zone> "<name>" lvl <n> … dots …`) holds no node by an
+// Every gathering area of every profession guide (`area <zone> "<name>" lvl <n> … at …`) holds no node by an
 // elite or a town of the other faction, and most of its nodes (areas.js levelShare) are safe at its `lvl`
-// (loop.js pointLevels), for every faction it is for: the engine offers no area above the player.
+// (loop.js pointLevels), for every faction it is for: the engine offers no area above the player. Its nodes: the
+// spawns its markers show inside its outline: those of the kinds it names (`nodes`, gathering-nodes.json), or of
+// every creature of the names of the beasts it names (`beasts`, Skinning: spawns.js beastsOf); an area naming
+// neither (a water with no pools) is checked at its outline's corners drawn halfway to its middle.
 test('every gathering area names a level its nodes are safe at and holds none by an elite or the other faction\'s town', { skip: hasData ? false : 'data/forever not built' }, () => {
 	const { context, zoneName } = require('../tools/lib/professions/gathering/common');
 	const { pointLevels } = require('../tools/lib/professions/gathering/loop');
 	const { DEFAULTS } = require('../tools/lib/professions/gathering/areas');
+	const N = require('../tools/lib/professions/gathering/nodes');
+	const { beastsOf } = require('../tools/lib/professions/gathering/spawns');
 	const ctx = context(DATA);
+	const beasts = beastsOf(ctx);
+	const table = N.load();
 	const byName = {};
 	for (const id of Object.keys(ctx.data.zones || {})) byName[zoneName(ctx, Number(id))] = Number(id);
 	for (const id of Object.keys(T.ZONES)) byName[zoneName(ctx, Number(id))] = Number(id);
+	const inside = (poly, x, y) => {
+		let c = false;
+		for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+			const [ax, ay] = poly[i];
+			const [bx, by] = poly[j];
+			if (ay > y !== by > y && x < ((bx - ax) * (y - ay)) / (by - ay) + ax) c = !c;
+		}
+		return c;
+	};
 	const bad = [];
 	let areas = 0;
 	const dir = path.join(ROOT, 'guides', 'forever', 'professions');
 	for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.guide'))) {
 		for (const line of fs.readFileSync(path.join(dir, file), 'utf8').split('\n')) {
-			const m = line.match(/^ {2}area (.+?) "([^"]+)"(.*?) lvl (\d+) (.*?) at (.+?) dots (.+)$/);
+			const m = line.match(/^ {2}area (.+?) "([^"]+)"(.*?) lvl (\d+) (.*?) at (.+)$/);
 			if (!m) continue;
 			areas++;
 			const zone = byName[m[1]];
 			assert.ok(zone, `${file}: unknown zone in ${line}`);
 			const live = / live /.test(` ${m[5]} `);
 			const only = (m[5].match(/ ?only (\S+)/) || [])[1] || '';
-			const dots = m[7].split(' ').map((p) => ({ pt: ctx.project.point(zone, ...p.split(',').map(Number), live ? 'l' : 'e') }));
+			const kinds = ((m[5].match(/ ?nodes "([^"]+)"/) || [])[1] || '').split(',').filter(Boolean);
+			const named = new Set(((m[5].match(/ ?beasts (\S+)/) || [])[1] || '').split(',').filter(Boolean).map((b) => ctx.data.npcs[b.split(':')[0]].name));
+			const poly = m[6].split(' ').map((p) => p.split(',').map(Number));
+			const pts = [];
+			const z = table.maps[zone];
+			for (const k of kinds) {
+				const spawns = z && z.kinds[k] ? z.kinds[k].pts.split(' ').map((s) => s.split(',').map(Number)) : [];
+				for (const [x, y] of spawns) {
+					const pt = ctx.project.point(zone, x, y, z.f || 'e');
+					const own = live ? [x, y] : [pt.x, pt.y];
+					if (inside(poly, own[0], own[1])) pts.push({ pt });
+				}
+			}
+			for (const b of beasts) {
+				if (!named.has(b.name)) continue;
+				for (const s of b.maps) if (s.map === zone) for (const [x, y] of s.pts) if (inside(poly, x, y)) pts.push({ pt: ctx.project.point(zone, x, y, s.f) });
+			}
+			if (!kinds.length && !named.size) {
+				const mx = poly.reduce((s, p) => s + p[0], 0) / poly.length;
+				const my = poly.reduce((s, p) => s + p[1], 0) / poly.length;
+				for (const [x, y] of poly) pts.push({ pt: ctx.project.point(zone, (x + mx) / 2, (y + my) / 2, live ? 'l' : 'e') });
+			}
+			if (!pts.length) {
+				bad.push(`${file} ${m[1]} "${m[2]}": none of its nodes (${kinds.join(', ') || [...named].join(', ')}) inside its outline`);
+				continue;
+			}
 			const sides = (only.match(/\b(Alliance|Horde)\b/g) || []).filter((s, i, a) => a.indexOf(s) === i);
 			for (const f of sides.length ? sides : ['Alliance', 'Horde']) {
-				const lv = pointLevels(ctx, zone, dots, f);
+				const lv = pointLevels(ctx, zone, pts, f);
 				const over = lv.filter((l) => l === null || l > Number(m[4])).length;
-				if (lv.includes(null) || over > dots.length * (1 - DEFAULTS.levelShare) + 1) bad.push(`${file} ${m[1]} "${m[2]}" (${f}): lvl ${m[4]}, nodes ${lv.join(',')}`);
+				if (lv.includes(null) || over > pts.length * (1 - DEFAULTS.levelShare) + 1) bad.push(`${file} ${m[1]} "${m[2]}" (${f}): lvl ${m[4]}, nodes ${lv.join(',')}`);
 			}
 		}
 	}
@@ -508,7 +614,10 @@ test('Mulgore and Durotar offer several copper areas: Red Cloud Mesa first for a
 	const of = (zone) => first.areas.filter((l) => l.zone === zone && l.factions.includes('Horde'));
 	const mulgore = of(1412).filter((l) => l.area.level <= 3);
 	assert.ok(mulgore.length >= 2, `Mulgore at 3: ${mulgore.map((l) => l.area.name)}`);
-	assert.ok(mulgore.reduce((s, l) => s + l.area.up, 0) >= 12, 'more than one small cluster');
+	// A zone's nodes up at once are the server's pool: the merged spawn sources add points but keep that number
+	// (nodes.js), so it spreads over Mulgore's 323 known Copper Vein spawns. The level-3 areas hold about 10 up
+	// together (14 when 132 spawns carried the same number): still more than one small cluster.
+	assert.ok(mulgore.reduce((s, l) => s + l.area.up, 0) >= 9, 'more than one small cluster');
 	assert.ok(mulgore.some((l) => l.area.name === 'Red Cloud Mesa'));
 	const durotar = of(1411).filter((l) => !l.starter);
 	assert.ok(durotar.length >= 2, `Durotar beyond the Valley: ${durotar.map((l) => l.area.name)}`);

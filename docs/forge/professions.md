@@ -83,8 +83,45 @@ pin lead to, or any station with the nearest pinned), how many, and what finishe
   in the bags) and no earlier way does; a way whose plans are a subset of an earlier way's (Radiant Boots
   without the Radiant Leggings) comes after it.
 
-Tips are at most one short line (120 characters) of why or a heads-up ("Keep all 60: the bracers at 95 and
-115 use them"), never an instruction: an action is a step or a goal. Costs and totals go in the header.
+Tips are at most one short line of why or a heads-up (55 characters, one line of the window at its default
+width: `TIP_MAX` in `tools/lib/professions/tips.js`; "Any bracer you wear or carry takes them all"), never an
+instruction: an action is a step or a goal, and no sentence of a tip opens with one ("Loot each beast, then skin
+it"). A tip never counts crafts: the window's craft row counts them live from the skill now. A choice row's
+label is the action, with no parenthesis or colon, and its line under it the one fact ("Buy cheap greens" /
+"Auction House · item level 5-15"). Costs and totals go in the header.
+
+## Gathering route files
+
+A gathering profession's route (`"kind": "gathering"` in its route file) says what a first-timer does, in
+order; its bands are zones and areas, not recipes. `gathering/steps.js` writes the guide. The gathering areas
+are the gathering planner's (`build.js` plan over `areas.js`: per band, the subzones and stretches of open
+ground with the most nodes up per yard of a sweep at a safe level, the same areas the paired guides and the
+crafting guides' Get steps use); a zone the route names adds its areas built the same way, or is reported by
+the build (`note: … has no safe area`) when none is safe. Fishing keeps its rounds of stands (`loop` lines).
+
+| Field | What it holds |
+|---|---|
+| `profession`, `kind`, `intro` | The profession, `"gathering"`, the header's paragraphs; `title`, `levels`, `zone`, `class` where no spec gives them |
+| `starter` | `{ quest, item }`: a starting-area quest whose reward choice teaches the profession (checked) |
+| `tools` | `{ item, vendors }`: the tool and the sellers by its trainers (checked: they sell it and serve the side) |
+| `levelCap` | The skill stops at this many times the character level (Lockpicking: 5); a level step comes first where a target asks it |
+| `sections` | `{ from, to, steps }`; each step is one of the entries below |
+
+| Entry | Step |
+|---|---|
+| `{ train: <Rank> }` | **Learn <Profession>** / **Train <Rank> <Profession>** (checked against the rank's skill; the rank sets the cap the next targets must stay under), with the rank's level gate from the data as a `level` goal of the step (Fishing's 10, 20, 35; a book's read step and Nat Pagle's train step too) |
+| `{ learn: <spell> }` | **Learn <recipe>** on the same trainer visit; the build fails when a recipe that gives points was learnable on that visit and is missing, or when one is learned on a later visit than it could have been |
+| `{ tool: <item> }`, `{ buy: <item>, count }` | **Buy a <tool>** / **Buy N <item>** (`buy … nearest`) |
+| `{ track: <spell>, name }` | **Turn on <tracking>** (`cast`) |
+| `{ get: <ore>, count, rank }` | **Get N <ore>**: `collect … gather` on the areas that give it, and `auction` |
+| `{ smelt: <spell>, count, to, row? }` | **Go to a forge** (once before a run of smelts) and **Smelt N <bars>** (`row`: what to keep, "keep 70 for Bronze"); the ore must be in the bags from a get before it |
+| `{ gather: N, zones?, mobs?, title?, how? }` | **Mine / Gather / Skin … until N** (`skill` on the areas of the planner's band ending at N; `zones` per side add areas, `mobs` per zone puts Skinning areas on those beasts). The row names every kind the areas still gather (rare ones aside), or for Skinning the beasts' levels; the build fails on a tip that names a herb or ore the row leaves out, or gives beast levels. Skinning areas take only creatures the world database lets a player skin (`skinnable.json`, `profession gathering skinnable`: type Beast, or skinning loot; #4504). Fishing: **Fish … until N** on the rounds of the named waters (`fish-rounds.js`), with the band's `level` (never under the zone's own) and `how` as a note line |
+| `{ lure: <item> }` | **Buy N <lures>**: enough for the next fishing step's catches below its waters' no-getaway skill |
+| `{ equip: <item> }`, `{ use: <item> }`, `{ level: N }` | **Equip the <item>**, a use (a lure on the pole), **Reach level N** |
+| `{ book: <item>, row? }` | **Buy <book> · <row>** and **Read <book>**, the rank the book teaches (professions.json rank `book`) |
+| `{ pagle: true, where }` | Artisan Fishing: the fishing trainer's quest, Nat Pagle's, a step per fish, the hand-in and the rank |
+| `{ spell, name, minLevel }` | **Learn <class spell>** at the class trainer, skipped once known (Pick Lock) |
+| `{ pick: N, at: [{ object, map, boxes, place, only?, tip? }] }` | **Pick the <boxes> until N · <place>** at the boxes' spawns on that map; one step per side where the sides' boxes differ |
 
 ## Gathering route files
 

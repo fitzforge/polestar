@@ -17,6 +17,7 @@ const ROOT = path.join(__dirname, '..');
 const DATA = path.join(ROOT, 'data', 'forever');
 const skip = !fs.existsSync(path.join(DATA, 'professions.json')) && 'needs data/forever';
 const { loadRoute, checkRoute, TIP_MAX, IMPERATIVE } = require('../tools/lib/professions/route');
+const { INSTRUCTION } = require('../tools/lib/professions/tips');
 
 // The guides a route builds: the crafting guide and the paired guide on top of it, and the gathering guides
 // (routes/<profession>.json with `"kind": "gathering"`, gathering/steps.js).
@@ -84,8 +85,57 @@ test('tips are one short line, never an instruction', () => {
 			if (!s.tip) continue;
 			assert.ok(s.tip.length <= TIP_MAX, `${name}:${s.line} ${s.title}: a tip of ${s.tip.length} characters (at most ${TIP_MAX}): ${s.tip}`);
 			assert.doesNotMatch(s.tip, IMPERATIVE, `${name}:${s.line} ${s.title}: the tip tells the player to do something; make it a step: ${s.tip}`);
+			assert.doesNotMatch(s.tip, INSTRUCTION, `${name}:${s.line} ${s.title}: a sentence of the tip opens with an action; make it a step: ${s.tip}`);
 		}
 	}
+});
+
+// Herbs are gathered, as the window's own "Gather it" row says: every herb step and its tip say so, never "Pick".
+test('herb steps say Gather, never Pick', () => {
+	for (const name of ['herbalism', 'herbalism-alchemy'].filter(exists)) {
+		const steps = stepsOf(read(name));
+		assert.ok(steps.some((s) => /^Gather /.test(s.title)), `${name}: its herb steps start with Gather`);
+		for (const s of steps) {
+			assert.doesNotMatch(s.title, /^Pick /, `${name}:${s.line} ${s.title}`);
+			if (s.tip) assert.doesNotMatch(s.tip, /^Pick /, `${name}:${s.line} ${s.tip}`);
+		}
+	}
+});
+
+// The gathering guides' and Camping's tips fit one line of the window (tips.js TIP_MAX: the window folds a longer one
+// mid-word) and never count crafts (the craft row counts them live). Fishing's join once its rounds' rework lands.
+test('gathering and Camping tips fit one line of the window', () => {
+	const { TIP_MAX: LINE } = require('../tools/lib/professions/tips');
+	for (const name of ['mining', 'herbalism', 'skinning', 'lockpicking', 'camping'].filter(exists)) {
+		for (const s of stepsOf(read(name))) {
+			if (!s.tip) continue;
+			assert.ok(s.tip.length <= LINE, `${name}:${s.line} ${s.title}: a tip of ${s.tip.length} characters (at most ${LINE}): ${s.tip}`);
+			assert.doesNotMatch(s.tip, /\bAbout \d+ crafts\b/, `${name}:${s.line} ${s.title}: ${s.tip}`);
+			assert.doesNotMatch(s.tip, INSTRUCTION, `${name}:${s.line} ${s.title}: ${s.tip}`);
+		}
+	}
+});
+
+// A rank with a level gate in Forever's data (Fishing: Journeyman 10, Expert 20, Artisan 35; the other gathering skills
+// have none) is trained in a step that carries the gate as a goal: the window says "Reach level 10" and the step
+// holds, so no one is sent to a trainer who refuses. Pick Lock's step carries its class level too.
+test('every gathering train step of a rank with a level gate carries it as a goal', { skip }, () => {
+	const profs = Object.values(loadData().professions).filter(Boolean);
+	let gated = 0;
+	for (const name of ['mining', 'herbalism', 'skinning', 'fishing', 'lockpicking'].filter(exists)) {
+		for (const s of stepsOf(read(name))) {
+			for (const g of s.goals.filter((x) => x.verb === 'train')) {
+				const m = /^(.+?) (Journeyman|Expert|Artisan)\b/.exec(g.rest);
+				const rank = m && ((profs.find((p) => p.name === m[1]) || {}).ranks || []).find((r) => r.name === m[2]);
+				const need = rank ? rank.minLevel : g.rest === 'class' && name === 'lockpicking' ? 16 : 0;
+				if (!(need > 1)) continue;
+				gated++;
+				const lv = s.goals.find((x) => x.verb === 'level');
+				assert.ok(lv && Number(lv.rest) >= need, `${name}:${s.line} ${s.title}: needs level ${need}`);
+			}
+		}
+	}
+	assert.ok(gated >= 3, `${gated} gated train steps checked`);
 });
 
 test('every step says what, where, how many and when it is done, on its own', () => {
@@ -110,9 +160,10 @@ test('every step says what, where, how many and when it is done, on its own', ()
 			// One action: the goals of a step are one verb (a get's ways are its choice rows: collect, a vendor and
 			// the Auction House). An `either` task or kit beside the action is its other way out ("No green items left
 			// to break", a Basic Campfire Kit beside the cooking fires), not a second action. A skill step's gotos are
-			// where the skill is earned (Lockpicking's boxes), not a second action.
+			// where the skill is earned (Lockpicking's boxes), not a second action, nor is a rank's level gate beside
+			// its train goal.
 			const main = goals.filter((g) => !(/^(task|use)$/.test(g.verb) && /\beither\b/.test(g.rest)));
-			const verbs = new Set((main.length ? main : goals).map((g) => (g.verb === 'auction' || g.verb === 'collect' || g.verb === 'task' ? 'get' : g.verb === 'buy' && goals.some((x) => x.verb === 'collect' || x.verb === 'auction') ? 'get' : g.verb === 'goto' && goals.some((x) => x.verb === 'skill') ? 'skill' : g.verb)));
+			const verbs = new Set((main.length ? main : goals).map((g) => (g.verb === 'auction' || g.verb === 'collect' || g.verb === 'task' ? 'get' : g.verb === 'buy' && goals.some((x) => x.verb === 'collect' || x.verb === 'auction') ? 'get' : g.verb === 'goto' && goals.some((x) => x.verb === 'skill') ? 'skill' : g.verb === 'level' && goals.some((x) => x.verb === 'train') ? 'train' : g.verb)));
 			assert.ok(verbs.size === 1, `${at}: more than one action (${[...verbs].join(', ')})`);
 		}
 	}

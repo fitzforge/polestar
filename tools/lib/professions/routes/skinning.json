@@ -17,10 +17,10 @@
 			"to": 75,
 			"steps": [
 				{ "train": "Apprentice",
-					"tip": "No character level needed. On Zephras Isle, Pelt Collecting for Beginners from Harvesting Windstones teaches it too."
+					"tip": "No level needed; a Zephras Isle book teaches it too."
 				},
 				{ "tool": 7005,
-					"tip": "A tool: it stays in your bags, and every corpse needs it."
+					"tip": "A tool: it stays in your bags; every corpse needs it."
 				},
 				{ "gather": 50,
 					"zones": {
@@ -31,10 +31,10 @@
 							"Elwynn Forest"
 						]
 					},
-					"tip": "Loot each beast, then skin it. Starting-area beasts give points all the way to 75."
+					"tip": "Starting-area beasts give points all the way to 75."
 				},
 				{ "train": "Journeyman",
-					"tip": "Needs Skinning skill 50. The trainers in the starting areas teach only up to 75."
+					"tip": "Needs skill 50; starting-area trainers stop at 75."
 				},
 				{ "gather": 75,
 					"zones": {
@@ -61,7 +61,7 @@
 							"Loch Modan"
 						]
 					},
-					"tip": "Higher-level beasts become skinnable as the skill rises."
+					"tip": "Higher beasts become skinnable as the skill rises."
 				},
 				{ "gather": 125,
 					"zones": {
@@ -74,7 +74,7 @@
 					}
 				},
 				{ "train": "Expert",
-					"tip": "Needs Skinning skill 125; past 150 nothing gives points without it."
+					"tip": "Needs skill 125; no points past 150 without it."
 				},
 				{ "gather": 150,
 					"zones": {
@@ -119,7 +119,7 @@
 					}
 				},
 				{ "train": "Artisan",
-					"tip": "Needs Skinning skill 200; past 225 nothing gives points without it."
+					"tip": "Needs skill 200; no points past 225 without it."
 				},
 				{ "gather": 225,
 					"zones": {

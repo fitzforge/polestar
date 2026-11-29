@@ -17,11 +17,11 @@
 			"to": 70,
 			"steps": [
 				{ "train": "Apprentice",
-					"tip": "No character level needed. On Zephras Isle, Wild Harvest from Harvesting Windstones teaches it too."
+					"tip": "No level needed; a Zephras Isle book teaches it too."
 				},
 				{ "track": 2383,
 					"name": "Find Herbs",
-					"tip": "Herbs show on the minimap. Dying turns it off, and only one kind of tracking is on at a time."
+					"tip": "Herbs show on the minimap; dying turns it off."
 				},
 				{ "gather": 15,
 					"zones": {
@@ -38,7 +38,7 @@
 							"Zephras Isle"
 						]
 					},
-					"tip": "Herbs grow everywhere in the starting areas and come back fast."
+					"tip": "Starting-area herbs are everywhere and come back fast."
 				},
 				{ "gather": 50,
 					"zones": {
@@ -58,7 +58,7 @@
 					"tip": "Herbs come back fast here."
 				},
 				{ "train": "Journeyman",
-					"tip": "Needs Herbalism skill 50. The trainers in the starting areas teach only up to 75."
+					"tip": "Needs skill 50; starting-area trainers stop at 75."
 				},
 				{ "gather": 70,
 					"zones": {
@@ -122,7 +122,7 @@
 					}
 				},
 				{ "train": "Expert",
-					"tip": "Needs Herbalism skill 125; past 150 nothing gives points without it."
+					"tip": "Needs skill 125; no points past 150 without it."
 				},
 				{ "gather": 150,
 					"zones": {
@@ -221,10 +221,10 @@
 					}
 				},
 				{ "train": "Artisan",
-					"tip": "Needs Herbalism skill 200. Tanaris and Searing Gorge have no Herbalism trainer."
+					"tip": "Needs 200; Tanaris and Searing Gorge have no trainer."
 				},
 				{ "gather": 210,
-					"tip": "Tanaris comes next, at 210, once the areas there suit your level.",
+					"tip": "Tanaris comes at 210, once its areas suit your level.",
 					"zones": {
 						"Horde": [
 							"Desolace",

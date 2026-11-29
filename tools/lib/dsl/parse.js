@@ -566,15 +566,18 @@ function parseLoopCandidate(lex, ln, err) {
 }
 
 // The words of an `area <zone> "<name>" …` line after its name.
-const AREA_WORDS = new Set(['near', 'lvl', 'count', 'lap', 'gain', 'yield', 'levels', 'items', 'only', 'live', 'starter', 'respawn', 'at', 'dots']);
+const AREA_WORDS = new Set(['near', 'lvl', 'count', 'lap', 'gain', 'yield', 'levels', 'items', 'only', 'live', 'starter', 'respawn', 'skill', 'nodes', 'beasts', 'at']);
 const AREA_USAGE =
-	'usage: area <zone> "<name>" [near] lvl <level> count <nodes> lap <seconds> gain|yield <per sweep> [levels <min>-<max>] [items <id,id>] [only <conditions>] [live] [starter] [respawn <seconds>] at <x,y> <x,y> <x,y> … [dots <x,y> …]';
+	'usage: area <zone> "<name>" [near] lvl <level> count <nodes> lap <seconds> gain|yield <per sweep> [levels <min>-<max>] [items <id,id>] [only <conditions>] [live] [starter] [respawn <seconds>] [skill <rank>] [nodes "<kind>,<kind>"] [beasts <npc>:<count>,…] at <x,y> <x,y> <x,y> …';
 
 // `area <zone or map <uiMapID>> "<name>" [near] lvl <level> count <nodes> lap <seconds> gain|yield <per sweep>
-// [levels <min>-<max>] [items <id,id>] [only <conditions>] [live] [starter] [respawn <seconds>] at <x,y> <x,y> <x,y> … [dots <x,y>
-// …]`: a gathering area a `skill` or `collect` goal of its step may pick at runtime (docs/GUIDE_FORMAT.md,
-// "Gathering areas"; parse.rs parse_area_candidate). `near`: the name is the subzone nearest open ground;
-// `at`: its outline (three corners or more), `dots`: its node spots; points in the Era frame unless `live`.
+// [levels <min>-<max>] [items <id,id>] [only <conditions>] [live] [starter] [respawn <seconds>] [skill <rank>]
+// [nodes "<kind>,<kind>"] [beasts <npc>:<count>,…] at <x,y> <x,y> <x,y> …`: a gathering area a `skill` or `collect`
+// goal of its step may pick at runtime (docs/GUIDE_FORMAT.md, "Gathering areas"; parse.rs parse_area_candidate).
+// `near`: the name is the subzone nearest open ground; `skill`: the profession rank it asks (a water's, where no fish
+// get away); `nodes`: the node kinds the step gathers there (their spawn markers); `beasts`: the creatures it skins
+// there, how many of each, most first; `at`: its outline (three corners or more); points in the Era frame unless
+// `live`.
 function parseAreaCandidate(lex, ln, err) {
 	const toks = lex.tokens;
 	const word = (t) => !t.quoted && AREA_WORDS.has(t.text.toLowerCase());
@@ -626,10 +629,27 @@ function parseAreaCandidate(lex, ln, err) {
 		}
 		if (w === 'near' || w === 'live' || w === 'starter') {
 			out[w] = true;
-		} else if (w === 'at' || w === 'dots') {
+		} else if (w === 'at') {
 			const pts = points(w);
 			if (!pts) return null;
 			out[key] = pts;
+		} else if (w === 'nodes') {
+			const t = toks[i];
+			const names = t && t.quoted ? t.text.split(',').map((n) => n.trim()) : [];
+			if (!names.length || names.some((n) => !n)) {
+				err(ln, '`nodes` in `area` needs the node kinds in quotes: nodes "<kind>,<kind>"', AREA_USAGE);
+				return null;
+			}
+			out.nodes = names;
+			i++;
+		} else if (w === 'beasts') {
+			const parts = toks[i] && !toks[i].quoted ? toks[i].text.split(',') : [];
+			if (!parts.length || parts.some((p) => !/^\d+:\d+$/.test(p) || Number(p.split(':')[0]) <= 0)) {
+				err(ln, '`beasts` in `area` needs <npc>:<count>[,<npc>:<count>…]', AREA_USAGE);
+				return null;
+			}
+			out.beasts = parts.join(',');
+			i++;
 		} else if (w === 'items') {
 			const ids = toks[i] && !toks[i].quoted ? toks[i].text.split(',') : [];
 			if (!ids.length || ids.some((x) => !INT_RE.test(x) || Number(x) <= 0)) {

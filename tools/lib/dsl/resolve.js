@@ -928,8 +928,10 @@ function applyLoopCandidates(step, s, err, faction, resolveZone) {
 // areas the step's `skill` goal (with `gain`) or unpinned `collect` goal (with `yield`) picks from at runtime,
 // the Engine's farm ranking (pickFor): one `candidates` entry per area, { map, x, y, f, faction, races, classes,
 // lvl: { min, max }, lap, gain | yield, respawn?, starter?, area: its name, aid: its AreaTable id (the client
-// names it in the player's language), near?, count, levels?: { min, max }, poly: "x,y;x,y;…" (its outline),
-// dots: "x,y;…" (its node spots) }, x, y the middle of its outline. The goal's own place is the first area's
+// names it in the player's language), near?, count, levels?: { min, max }, items?, skill? (the rank it asks),
+// nodes?: "<kind>,<kind>" (the node kinds the step gathers there), beasts?: "<npc>:<count>,…" (the creatures it skins
+// there), poly: "x,y;x,y;…" (its outline) }, x, y the
+// middle of its outline. The goal's own place is the first area's
 // until the Engine picks; an area goal has no spawn areas.
 function applyAreaCandidates(step, s, err, faction, resolveZone, data) {
 	const { luaNumber } = require('./emit');
@@ -982,8 +984,10 @@ function applyAreaCandidates(step, s, err, faction, resolveZone, data) {
 		c.count = a.count;
 		if (a.levels) c.levels = { min: a.levels[0], max: a.levels[1] };
 		if (a.items) c.items = a.items.join(',');
+		if (a.skill) c.skill = a.skill;
+		if (a.nodes) c.nodes = a.nodes.join(',');
+		if (a.beasts) c.beasts = a.beasts;
 		c.poly = pack(a.poly);
-		if (a.dots && a.dots.length) c.dots = pack(a.dots);
 		out.push(c);
 	}
 	if (!out.length) return;

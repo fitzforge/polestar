@@ -13,14 +13,16 @@
 //   3. Each patch is named after the subzone that holds most of its nodes (the client's map overlays:
 //      WorldMapOverlay hit rects and AreaTable names), else after the subzone nearest it (`near`: "Durotar: near
 //      Razor Hill"); patches of one name within MERGE_YARDS are one area.
-//   4. An area asks the level that LEVEL_SHARE of its nodes (by how often each is up) ask, and of the ground
+//   4. An area asks the level that LEVEL_SHARE (80%) of its nodes (by how often each is up) ask, and of the ground
 //      inside it (a SAMPLE_YARDS grid): its nodes above that are left out, so one camp of higher creatures does
 //      not lift the whole area. Never below the zone's own level (tables.js ZONES min). An elite or a town of the
 //      other faction within reach of its sweep (the walks between its nodes, REACH_YARDS either side) rules the
 //      area out; one inside its outline but off the sweep (the Stegodons on Un'Goro's crater floor, inside the ring
-//      of Thorium on its walls) does not.
-//   5. Its shape: the convex hull of its nodes, PAD_YARDS out, at most MAX_CORNERS corners; its spots: up to
-//      MAX_DOTS nodes, the most often up first.
+//      of Thorium on its walls) does not, unless a spawn the markers show stands by it: every spawn of its kinds
+//      inside its outline counts (markedSpawns), one by an elite or the other faction's town trims the outline
+//      (TRIM_YARDS, TRIM_TRIES) or leaves the area out, and the area asks at least the level 80% of them ask.
+//   5. Its shape: the convex hull of its nodes, PAD_YARDS out, at most MAX_CORNERS corners (where the arrow leads
+//      in from: Engine's Own.areaEntry; a player is in the area in its subzone, or for open ground near its nodes).
 //   6. Its worth (rankScore): skill-ups (or nodes) up at once per yard of a sweep through its nodes, where a
 //      sweep costs its walk (never under the walk of the nodes' respawn) plus `prof.stopYards` per node.
 // skillLevel(skill): the character level a band is planned for, a fifth of the skill and at least 5
@@ -32,6 +34,7 @@ const { dist } = require('../../route/geo');
 const { planTour, pathLength } = require('../../route/tour');
 const { pointLevels } = require('./loop');
 const { ZONES } = require('./tables');
+const N = require('./nodes');
 const { SOURCES } = require('../../paths');
 
 // The knobs a profession may set in its spec (`areaTuning`: { patchYards, … }, specs.js); areasIn reads them into T
@@ -44,8 +47,11 @@ let T = DEFAULTS;
 const SAMPLE_YARDS = 30;
 const MAX_SAMPLES = 600;
 const PAD_YARDS = 30;
+// An area's outline holds no spawn by an elite or the other faction's town: its nodes nearest one go (the one
+// nearest, and those within TRIM_YARDS of it), the outline drawn again, up to TRIM_TRIES times.
+const TRIM_YARDS = 60;
+const TRIM_TRIES = 4;
 const MAX_CORNERS = 10;
-const MAX_DOTS = 40;
 // A sweep through more nodes than this follows the heaviest ones (the rest lie on its way).
 const MAX_TOUR = 60;
 // tierGrowth: a level cuts its own areas when this much more of the nodes (by how often each is up) open there than
@@ -268,6 +274,11 @@ function outline(list) {
 	return h.map((q) => ({ c: c.c, wx: q.wx, wy: q.wy }));
 }
 
+// The spawns of `every` ({ pt, lv }) inside an outline.
+function spawnsIn(every, poly) {
+	return every.filter((p) => p.pt.c === poly[0].c && inside(poly, p.pt.wx, p.pt.wy));
+}
+
 function inside(poly, wx, wy) {
 	let inn = false;
 	for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
@@ -313,6 +324,33 @@ function sweepSeconds(prof, a) {
 	return (Math.max(a.walk, a.respawn * RUN) + (prof.stopYards || 0) * a.up) / RUN;
 }
 
+// The spawn markers' points on `map` (spawns.js writes them to NodeData.lua for Nav/Nodes.lua): each node kind's
+// (gathering-nodes.json) and each Skinning beast's (every creature of its name), as { x, y, pt }: x, y the map point an
+// area's outline is read in, pt the world point. -> Map(kind or beast name -> [point])
+const markCache = new WeakMap();
+function markedSpawns(ctx, map) {
+	if (!markCache.has(ctx)) markCache.set(ctx, { beasts: require('./spawns').beastsOf(ctx), maps: new Map() });
+	const c = markCache.get(ctx);
+	if (!c.maps.has(map)) {
+		const out = new Map();
+		const add = (k, x, y, pt) => {
+			if (!out.has(k)) out.set(k, []);
+			out.get(k).push({ x, y, pt });
+		};
+		const z = N.load().maps[String(map)];
+		for (const [k, v] of Object.entries((z && z.kinds) || {})) {
+			for (const s of v.pts ? v.pts.split(' ') : []) {
+				const [x, y] = s.split(',').map(Number);
+				const pt = ctx.project.point(map, x, y, z.f || 'e');
+				add(k, pt.f === 'l' ? x : pt.x, pt.f === 'l' ? y : pt.y, pt);
+			}
+		}
+		for (const b of c.beasts) for (const m of b.maps) if (m.map === map) for (const [x, y] of m.pts) add(b.name, x, y, ctx.project.point(map, x, y, m.f));
+		c.maps.set(map, out);
+	}
+	return c.maps.get(map);
+}
+
 // ------------------------------------------------------------------ areas
 const memo = new WeakMap();
 function areasIn(ctx, prof, map, points, { faction = null, respawn = 300, maxLevel = 60 } = {}) {
@@ -323,6 +361,12 @@ function areasIn(ctx, prof, map, points, { faction = null, respawn = 300, maxLev
 	if (byKey.has(key)) return byKey.get(key);
 	T = { ...DEFAULTS, ...(prof.areaTuning || {}) };
 	const lv = pointLevels(ctx, map, points, faction);
+	// Every spawn the markers show of the kinds (or beasts) among the points, with the level it asks (null: by an
+	// elite or a town), for the outlines' check (tierAreas): the outline is trimmed round those the player meets.
+	const marks = markedSpawns(ctx, map);
+	const shown = [...new Set(points.map((p) => p.name))].flatMap((k) => marks.get(k) || []);
+	const shownLv = pointLevels(ctx, map, shown, faction);
+	const every = shown.map((p, i) => ({ pt: p.pt, lv: shownLv[i] }));
 	const all = [];
 	points.forEach((p, i) => {
 		if (lv[i] !== null && lv[i] <= maxLevel) all.push({ ...p, lv: lv[i] });
@@ -341,7 +385,7 @@ function areasIn(ctx, prof, map, points, { faction = null, respawn = 300, maxLev
 	}
 	const found = [];
 	for (const tier of tiers) {
-		for (const a of tierAreas(ctx, prof, map, all.filter((p) => p.lv <= tier), { faction, respawn, maxLevel })) {
+		for (const a of tierAreas(ctx, prof, map, all.filter((p) => p.lv <= tier), { faction, respawn, maxLevel, every })) {
 			// The same area at a higher level (by its name, or by most of its nodes under another name) only when it
 			// holds TIER_GROWTH more nodes than at a lower one.
 			const lower = found.filter((b) => (b.name === a.name && b.near === a.near) || shared(a, b) >= SAME_SHARE);
@@ -469,7 +513,7 @@ function growSmall(groups, ok, subOf) {
 }
 
 // The areas over `open` (points safe at `maxLevel`, each with its level `lv`), steps 2-6 above.
-function tierAreas(ctx, prof, map, open, { faction, respawn, maxLevel }) {
+function tierAreas(ctx, prof, map, open, { faction, respawn, maxLevel, every = [] }) {
 	const subs = subzonesOf(ctx, map);
 	const zone = ctx.data.zones && ctx.data.zones[String(map)];
 	const ok = (list) => clearGround(ctx, map, list, faction);
@@ -520,7 +564,26 @@ function tierAreas(ctx, prof, map, open, { faction, respawn, maxLevel }) {
 		if (level > maxLevel) continue;
 		list = list.filter((p) => p.lv <= level);
 		if (list.length < T.minNodes) continue;
-		const poly = outline(list);
+		// Every spawn of the area's kinds inside its outline is one the player meets there (the spawn markers show
+		// them all, not only the safe nodes the outline is drawn round). One by an elite or the other faction's town
+		// (no level) trims the outline: the area's node nearest it and those within TRIM_YARDS of it go and the
+		// outline is drawn again, up to TRIM_TRIES times; the area is left out when too few nodes stay or one is
+		// still inside. Then the area asks the level LEVEL_SHARE (80%) of the spawns inside ask.
+		let poly = outline(list);
+		let met = spawnsIn(every, poly);
+		for (let k = 0; k < TRIM_TRIES && met.some((p) => p.lv === null); k++) {
+			for (const b of met.filter((p) => p.lv === null)) {
+				let nearest = null;
+				for (const p of list) if (!nearest || dist(p.pt, b.pt) < dist(nearest.pt, b.pt)) nearest = p;
+				list = list.filter((p) => p !== nearest && dist(p.pt, b.pt) >= TRIM_YARDS);
+			}
+			if (list.length < T.minNodes) break;
+			poly = outline(list);
+			met = spawnsIn(every, poly);
+		}
+		if (list.length < T.minNodes || list.reduce((s, p) => s + up(p), 0) < T.minUp || met.some((p) => p.lv === null)) continue;
+		if (met.length) level = Math.max(level, quantile(met.map((p) => p.lv), met.map(() => 1), T.levelShare));
+		if (level > maxLevel) continue;
 		const nodes = list.reduce((s, p) => s + up(p), 0);
 		const gain = list.reduce((s, p) => s + p.w, 0);
 		const heavy = list
@@ -543,7 +606,6 @@ function tierAreas(ctx, prof, map, open, { faction, respawn, maxLevel }) {
 			respawn,
 			live,
 			poly: poly.map((q) => toMap(ctx, map, q, live)),
-			dots: heavy.slice(0, MAX_DOTS).map((p) => ({ x: p.pt.x, y: p.pt.y })),
 			centre: centroid(list),
 		};
 		area.score = gain / (Math.max(walk, respawn * RUN) + (prof.stopYards || 0) * nodes);
@@ -556,4 +618,4 @@ function tierAreas(ctx, prof, map, open, { faction, respawn, maxLevel }) {
 	return out;
 }
 
-module.exports = { areasIn, rankScore, skillLevel, sweepSeconds, subzonesOf, floorOf, RUN, LEVEL_DECAY, DEFAULTS };
+module.exports = { areasIn, rankScore, skillLevel, sweepSeconds, subzonesOf, floorOf, markedSpawns, quantile, RUN, LEVEL_DECAY, DEFAULTS };

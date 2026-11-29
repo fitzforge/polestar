@@ -24,7 +24,8 @@ const path = require('node:path');
 const { ZONES, RANKS, color, bandWeight } = require('./tables');
 const { RACE_GROUPS, REGIONS, SIDE, maxZoneLevel, raceCondition } = require('./groups');
 const N = require('./nodes');
-const { areasIn, rankScore, skillLevel, sweepSeconds } = require('./areas');
+const { areasIn, rankScore, skillLevel, sweepSeconds, markedSpawns, quantile, DEFAULTS } = require('./areas');
+const { pointLevels } = require('./loop');
 const { OUT_DIR, GUIDE_HEADER, FACTIONS, fmt, money, zoneName, rankInfo } = require('./common');
 const { byBanners } = require('../sections');
 
@@ -266,7 +267,8 @@ function partAreas(ctx, prof, picks, part, all = false) {
 			// is none for it: its line would read `gain 0.0`.
 			const list = areasFor(ctx, prof, zone, pts, faction).filter((a) => a.gain >= 0.05);
 			const rest = part.band.scope === 'start' && START_MAPS.has(zone) ? list.filter((a) => a.level > STARTER_LEVEL) : list;
-			for (const a of all ? list : zoneAreas(rest.length ? rest : list, partLevels(prof, part), !!prof.spanLevels)) add(zone, a, faction, false);
+			const starter = (a) => START_MAPS.has(zone) && a.level <= STARTER_LEVEL;
+			for (const a of all ? list : zoneAreas(rest.length ? rest : list, partLevels(prof, part), !!prof.spanLevels, starter)) add(zone, a, faction, false);
 		}
 	}
 	for (const s of starterAreas(ctx, prof, part)) add(s.zone, s.area, s.faction, true);
@@ -274,15 +276,21 @@ function partAreas(ctx, prof, picks, part, all = false) {
 	return out.sort((a, b) => rankScore(b.area, level) - rankScore(a.area, level) || a.zone - b.zone || a.area.name.localeCompare(b.area.name));
 }
 
-// A zone's areas a step offers: its best ZONE_AREAS for a character at each of `levels`, and its lowest-level one
-// unless that asks more than LOW_SPAN levels under the part's (the Barrens' Merchant Coast, level 10, is no place for
-// Herbalism 170). With `tiers` (a profession's `spanLevels`) every tier of a chosen area comes too (the same place
-// cut at a lower level: the engine offers the largest one safe for the character, so a character below the larger's
-// level gets the lower one).
+// A zone's areas a step offers: first its lowest-level usable one (not a starting area's own, which the engine offers
+// new characters only), so every level the step covers has a place in the zone (Mulgore's Palemane Rock at 7 for a
+// character of 8 in Skinning 50-75, beside Red Cloud Mesa's starter tiers), unless that asks more than LOW_SPAN levels
+// under the part's (the Barrens' Merchant Coast, level 10, is no place for Herbalism 170); then, as before, the best
+// ZONE_AREAS by rankScore for a character at each of `levels`. With `tiers` (a profession's `spanLevels`) every
+// tier of a chosen area comes too (the same place cut at a lower level: the engine offers the largest one safe for the
+// character, so a character below the larger's level gets the lower one). `starter(area)`: whether the area is a
+// starting area's own.
 const LOW_SPAN = 10;
-function zoneAreas(list, levels, tiers = false) {
+function zoneAreas(list, levels, tiers = false, starter = () => false) {
 	const best = [];
-	for (const level of [].concat(levels)) {
+	const lv = [].concat(levels);
+	const low = list.filter((a) => !starter(a)).reduce((a, b) => (!a || b.level < a.level || (b.level === a.level && b.score > a.score) ? b : a), null);
+	if (low && low.level >= Math.min(...lv) - LOW_SPAN) best.push(low);
+	for (const level of lv) {
 		for (const a of list
 			.slice()
 			.sort((x, y) => rankScore(y, level) - rankScore(x, level))
@@ -291,8 +299,6 @@ function zoneAreas(list, levels, tiers = false) {
 		}
 	}
 	if (tiers) for (const a of list) if (!best.includes(a) && best.some((b) => b.name === a.name && b.near === a.near)) best.push(a);
-	const low = list.reduce((a, b) => (!a || b.level < a.level || (b.level === a.level && b.score > a.score) ? b : a), null);
-	if (low && !best.includes(low) && low.level >= Math.min(...[].concat(levels)) - LOW_SPAN) best.push(low);
 	return best;
 }
 
@@ -430,15 +436,21 @@ function areaOnly(zone, factions) {
 const SKYBORNE_ISLE = 2521;
 
 // A band's area (partAreas: { zone, area, factions, starter }) as the plain record areaLine writes, with
-// `per`: 'gain' (skill points a sweep) or 'yield' and its `value`.
-function areaRecord(ctx, prof, l, per = 'gain', value = l.area.gain) {
+// `per`: 'gain' (skill points a sweep) or 'yield' and its `value`. `want`: what the step gathers there, for the
+// area's `nodes` (the node kinds its markers show): { kinds } (the kinds a skill step's row names) or { item } (the
+// item a get collects: the kinds whose node gives a quarter of one or more); neither: the kinds giving the area's
+// `items`. Its `lvl` is at least what its markers ask (markedLevel), and it stays a starting area's own (`starter`)
+// only while that is STARTER_LEVEL or less; null when one of them is by an elite or the other faction's town, or none
+// lies inside it: no line for it.
+const NODE_SHARE = 0.25;
+function areaRecord(ctx, prof, l, per = 'gain', value = l.area.gain, want = {}) {
 	const a = l.area;
 	// What its nodes give, most first: the items at least a fifth of a sweep's yield, at most two (the arrow's line
 	// names them: "Roam Red Cloud Mesa for Copper Ore").
 	const sweep = ctx && !prof.skins ? bandYield(ctx, prof, a.on, a.up) : [];
 	const total = sweep.reduce((s, x) => s + x.count, 0);
 	const items = sweep.filter((x) => x.count >= total / 5).slice(0, 2).map((x) => x.item);
-	return {
+	const rec = {
 		map: l.zone,
 		name: a.name,
 		near: a.near,
@@ -453,16 +465,101 @@ function areaRecord(ctx, prof, l, per = 'gain', value = l.area.gain) {
 		live: a.live,
 		starter: !!l.starter,
 		respawn: Math.round(a.respawn),
+		nodes: prof.skins ? null : areaKinds(a.on, want.kinds || null, want.item ? [want.item] : items),
+		beasts: prof.skins ? areaBeasts(a.on) : null,
 		poly: a.poly,
-		dots: a.dots,
 	};
+	const lvl = markedLevel(ctx, prof, l, rec);
+	if (lvl === null) return null;
+	rec.lvl = lvl;
+	rec.starter = rec.starter && lvl <= STARTER_LEVEL;
+	return rec;
+}
+
+// A step's area records with one line per area the compiler tells apart (zone, name, near, level and `only`): two cuts
+// of one place whose markers ask the same level are one line, the one with the most nodes up; first-come order.
+function distinctRecords(recs) {
+	const key = (r) => `${r.map}|${r.name}|${r.near ? 1 : 0}|${r.lvl}|${r.only || ''}`;
+	const by = new Map();
+	for (const r of recs) if (r && (!by.has(key(r)) || r.count > by.get(key(r)).count)) by.set(key(r), r);
+	return recs.filter((r) => r && by.get(key(r)) === r);
+}
+
+// An area as its markers show it (0.4.4): every spawn of the node kinds (`nodes`) or beasts (`beasts`) its line names
+// inside its outline as written is one the player meets there, not only the nodes the outline was drawn round. The
+// level LEVEL_SHARE of them ask for each side it is for (areas.js quantile), at least its own; null when one is by an
+// elite or the other faction's town (areas.js trims the outline for those it sees: this catches the rest), or none
+// lies inside.
+const levelCache = new WeakMap();
+function markedLevel(ctx, prof, l, rec) {
+	const names = rec.beasts ? [...new Set(l.area.on.filter((p) => p.id).map((p) => p.name))] : rec.nodes || [];
+	const key = `${names.join(',')}|${l.factions.join(',')}|${rec.lvl}`;
+	if (!levelCache.has(l.area)) levelCache.set(l.area, new Map());
+	const memo = levelCache.get(l.area);
+	if (memo.has(key)) return memo.get(key);
+	const poly = rec.poly.map((q) => ({ x: Number(fmt(q.x)), y: Number(fmt(q.y)) }));
+	const inside = (x, y) => {
+		let inn = false;
+		for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+			const p = poly[i];
+			const q = poly[j];
+			if (p.y > y !== q.y > y && x < ((q.x - p.x) * (y - p.y)) / (q.y - p.y) + p.x) inn = !inn;
+		}
+		return inn;
+	};
+	const spawns = markedSpawns(ctx, rec.map);
+	const pts = [];
+	for (const k of names) for (const s of spawns.get(k) || []) if (inside(s.x, s.y)) pts.push({ pt: s.pt });
+	let level = pts.length ? rec.lvl : null;
+	const share = (prof.areaTuning && prof.areaTuning.levelShare) || DEFAULTS.levelShare;
+	for (const side of level === null ? [] : l.factions) {
+		const lv = pointLevels(ctx, rec.map, pts, side);
+		if (lv.includes(null)) {
+			level = null;
+			break;
+		}
+		level = Math.max(level, quantile(lv, lv.map(() => 1), share));
+	}
+	memo.set(key, level);
+	return level;
+}
+
+// The node kinds of an area's points `on` that the step gathers: those of `kinds`, else those whose node gives one
+// of `items` (players' gathers, NODE_SHARE of a node or more). Sorted by name; null for none.
+function areaKinds(on, kinds, items) {
+	const yields = N.load().yields;
+	const want = kinds ? new Set(kinds) : null;
+	const out = new Set();
+	for (const p of on) {
+		if (out.has(p.name)) continue;
+		const y = yields[p.name];
+		if (want ? want.has(p.name) : y && items.some((i) => (y.items[i] || 0) >= NODE_SHARE)) out.add(p.name);
+	}
+	return out.size ? [...out].sort() : null;
+}
+
+// A skinning area's creatures: [{ npc (the lowest id of a name), count (its spawn points there) }], most first, then
+// by id; null for none.
+function areaBeasts(on) {
+	const by = new Map();
+	for (const p of on) {
+		if (!p.id) continue;
+		const e = by.get(p.name) || { npc: p.id, count: 0 };
+		e.npc = Math.min(e.npc, p.id);
+		e.count++;
+		by.set(p.name, e);
+	}
+	const out = [...by.values()].sort((a, b) => b.count - a.count || a.npc - b.npc);
+	return out.length ? out : null;
 }
 
 // One gathering area line: `area <zone> "<name>" [near] lvl <the least character level safe in it> count <nodes
 // (beasts) up at once> lap <seconds a sweep of its nodes takes> gain|yield <per sweep> [levels <min>-<max>]
-// [only <conditions>] [live] [starter] respawn <seconds> at <x,y> … dots <x,y> …` (docs/GUIDE_FORMAT.md,
-// "Gathering areas"): `near` for open ground named after the subzone nearest it, `levels` the beasts' levels
-// (Skinning), `starter` for a starting area's own, `at` its outline, `dots` its node spots.
+// [only <conditions>] [live] [starter] respawn <seconds> [skill <rank>] [nodes "<kind>,<kind>"] [beasts <npc>:<n>,…]
+// at <x,y> …` (docs/GUIDE_FORMAT.md, "Gathering areas"): `near` for open ground named after the subzone nearest it,
+// `levels` the beasts' levels (Skinning), `starter` for a starting area's own, `skill` the rank it asks (a water's),
+// `nodes` the node kinds the step gathers there (their spawn markers), `beasts` the creatures it skins there, `at` its
+// outline.
 function areaLine(ctx, rec) {
 	const pt = (p) => `${fmt(p.x)},${fmt(p.y)}`;
 	const words = [`  area ${zoneName(ctx, rec.map)}`, `"${rec.name}"`];
@@ -474,7 +571,10 @@ function areaLine(ctx, rec) {
 	if (rec.live) words.push('live');
 	if (rec.starter) words.push('starter');
 	if (rec.respawn) words.push(`respawn ${rec.respawn}`);
-	words.push('at', ...rec.poly.map(pt), 'dots', ...rec.dots.map(pt));
+	if (rec.skill) words.push(`skill ${rec.skill}`);
+	if (rec.nodes) words.push(`nodes "${rec.nodes.join(',')}"`);
+	if (rec.beasts) words.push(`beasts ${rec.beasts.map((b) => `${b.npc}:${b.count}`).join(',')}`);
+	words.push('at', ...rec.poly.map(pt));
 	return words.join(' ');
 }
 
@@ -541,7 +641,7 @@ function render(ctx, prof) {
 			}
 			for (const r of e.soon || []) tip += ` ${recipeLine(r)} is taught from ${r.learnedAt}: learn it if you pass a ${prof.skill} trainer, it is not worth a trip of its own.`;
 			L.push(`  tip ${tip}`);
-			for (const l of e.areas) L.push(areaLine(ctx, areaRecord(ctx, prof, l)));
+			for (const rec of distinctRecords(e.areas.map((l) => areaRecord(ctx, prof, l)))) L.push(areaLine(ctx, rec));
 			L.push(`  skill ${prof.skill} ${e.to}`);
 		}
 	}
@@ -635,7 +735,8 @@ function gatherAreas(ctx) {
 				const all = sweep.reduce((s, x) => s + x.count, 0);
 				for (const x of sweep) {
 					if (x.count < all / 20) continue;
-					out.push({ item: x.item, kind: KIND[prof.file], skill: [e.from, e.to], factions: l.factions, picked: own.has(l.area), rec: areaRecord(ctx, prof, l, 'yield', Math.round(x.count * 10) / 10) });
+					const rec = areaRecord(ctx, prof, l, 'yield', Math.round(x.count * 10) / 10, { item: x.item });
+					if (rec) out.push({ item: x.item, kind: KIND[prof.file], skill: [e.from, e.to], factions: l.factions, picked: own.has(l.area), rec });
 				}
 			}
 		}
@@ -674,4 +775,4 @@ function buildAll(ctx, notes = []) {
 	return out;
 }
 
-module.exports = { START_MAPS, zoneAreas, partLevels, areaOnly, plan, render, buildAll, gatherAreas, zonePicks, partAreas, starterAreas, partPoints, pointsOf, areasFor, rareKinds, startParts, bandYield, coversTop, areaLine, areaRecord, nodeSummary, continentOf, STARTER_LEVEL, OUT_DIR };
+module.exports = { START_MAPS, zoneAreas, partLevels, areaOnly, plan, render, buildAll, gatherAreas, zonePicks, partAreas, starterAreas, partPoints, pointsOf, areasFor, rareKinds, startParts, bandYield, coversTop, areaLine, areaRecord, distinctRecords, nodeSummary, continentOf, STARTER_LEVEL, OUT_DIR };
