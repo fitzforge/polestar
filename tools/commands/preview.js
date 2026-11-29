@@ -1365,8 +1365,8 @@ local skillGoal = { t = "skill", index = 1, verb = "Raise", subject = line, subj
 local G = { id = "preview/gathering", pack = "guides", title = line .. " 1-300", category = "Professions", minLevel = 1, maxLevel = 60, zone = 1412, zoneName = "Mulgore",
 	author = "Polestar", version = 1, steps = {
 	{ title = "Learn " .. line, goals = { { t = "train", verb = "Train", subject = "Apprentice " .. line, subjectKind = "skill", status = "done" } } },
-	{ title = title, goals = { skillGoal, fish and { t = "use", index = 2, verb = "Use", subject = "Nightcrawlers", subjectKind = "item", text = "Use Nightcrawlers", item = 6530,
-		optional = true, tickable = true, status = S == "fishAt" and "active" or "na" } or nil } },
+	{ title = title, goals = { skillGoal, fish and { t = "use", index = 2, verb = "Use", subject = "Nightcrawlers", subjectKind = "item", text = "Put Nightcrawlers on the pole", item = 6530,
+		optional = true, lure = true, tickable = true, status = S == "fishAt" and "active" or "na" } or nil } },
 } }
 uistub.guides[G.id] = G; table.insert(uistub.order, G.id)
 uistub.openTabs({ { uistub.elwynn, 3 }, { G.id, 2 }, { uistub.stormwindRep, 2 } }, 2)
@@ -1626,7 +1626,7 @@ const SCENES = [
 	},
 	{
 		file: 'guide-kind-areas-lure.svg',
-		title: 'Fishing 75-150 and its lure: on the way to the water (no lure row), at the water with no lure on the pole (Use Nightcrawlers), the lure on (no row)',
+		title: 'Fishing 75-150 and its lure: on the way to the water (no lure row), at the water with no lure on the pole (Put Nightcrawlers on the pole), the lure on (no row)',
 		panels: ['fishTravel', 'fishAt', 'fishLured'].map((s) => ({ roots: GUIDE, script: kindAreas(s) })),
 	},
 	{

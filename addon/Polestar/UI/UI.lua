@@ -578,7 +578,7 @@ function UI.GoalDetail(goal)
 	local farm = farmSpot(goal)
 	if farm then parts[#parts + 1] = farm end
 	local d = goal.detail
-	if goal.optional then d = d and (d .. " \194\183 " .. L["optional"]) or L["Optional"] end
+	if goal.optional and not goal.lure then d = d and (d .. " \194\183 " .. L["optional"]) or L["Optional"] end
 	if d then parts[#parts + 1] = d end
 	local chosen = farm or (type(goal.alternatives) == "number" and goal.alternatives > 0 and not (type(goal.farm) == "table" and goal.farm.loop))
 	if chosen and goal.map then
@@ -1055,7 +1055,7 @@ function UI.GoalLine(goal, questHex, dungeon, noCount)
 	if timer then text = text .. "  " .. timer end
 	if goal.dismissed then
 		text = text .. "  |c" .. Theme.Hex("textMuted") .. L["skipped"] .. "|r"
-	elseif goal.optional and not plain and goal.t ~= "note" then
+	elseif goal.optional and not goal.lure and not plain and goal.t ~= "note" then
 		text = text .. "  |c" .. Theme.Hex("warning") .. L["optional"] .. "|r"
 	end
 	return text

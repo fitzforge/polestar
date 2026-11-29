@@ -943,6 +943,7 @@ L["You are out of Runes of Teleportation and this vendor sells them: buying one 
 L["Fish for %s"] = "釣魚：%s"
 L["%s near %s, %s"] = "%s（%s附近，%s）"
 L["%s in %s"] = "%s（%s）"
+L["Put %s on the pole"] = "給魚竿裝上%s"
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "選擇一項獎勵以完成繳交。"

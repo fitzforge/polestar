@@ -955,6 +955,7 @@ L["You are out of Runes of Teleportation and this vendor sells them: buying one 
 L["Fish for %s"] = "Pêcher : %s"
 L["%s near %s, %s"] = "%s près de %s, %s"
 L["%s in %s"] = "%s à %s"
+L["Put %s on the pole"] = "Mettez %s sur la canne"
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "Choisissez une récompense pour rendre la quête."

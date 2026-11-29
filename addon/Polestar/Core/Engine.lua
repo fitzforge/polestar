@@ -7312,6 +7312,8 @@ local function goalText(goal, verb, subject, detail, kind, noBar)
 			or (goal.fromFaction == "H" and player and player.faction == "Horde")),
 	} or nil
 	if goal.text and not Own.TEXT_IS_PLACE[goal.t] then return goal.text, src end
+	-- A fishing step's lure row says the action: "Put Nightcrawlers on the pole".
+	if goal.lure and subject then return fmt(L["Put %s on the pole"], subject), src end
 	if kind == "quest" then subject = ns.Quoted(subject) end
 	if verb == "" then return subject, src end
 	if goal.t == "skill" then return verb .. " " .. tostring(subject) .. " " .. detail, src end
@@ -7492,6 +7494,8 @@ local function goalView(s, g, goal, stepStatus, group)
 		ticked = checked(s, g),
 		dismissed = Own.goalSkipped(s, g) or nil,
 		optional = goal.optional and true or false,
+		-- A lure row (shown only where it helps): no "optional" tag, a quiet Skip (UI.GoalLine).
+		lure = goal.lure or nil,
 		-- A vendor check-off beside other work: it does not hold the step
 		-- (Own.sideVendor).
 		side = Own.sideVendor(s, goal) or nil,
