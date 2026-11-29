@@ -1908,6 +1908,7 @@ L["Targets the first name in the list that is close. Click a name to target that
 L["Dragging the Polestar mark in combat places the buttons after the fight."] = "Если перетащить метку Polestar в бою, кнопки будут размещены после боя."
 L["Press to equip"] = "Нажмите, чтобы надеть"
 L["Press to equip it."] = "Нажмите, чтобы надеть это."
+-- L["Click to disenchant it."] = ""
 
 -- QoL/XP.lua
 L["Level %d"] = "Уровень %d"
@@ -6431,6 +6432,14 @@ L["from level %d"] = "с %d-го уровня"
 -- L["Click to pick it"] = ""
 L["Off in Settings"] = "Выключено в настройках"
 L["Show this guide's node spawns"] = "Показывать места появления этого руководства"
+-- L["Disenchant greens you have"] = ""
+-- L["Buy cheap greens at the Auction House"] = ""
+-- L["%d in your bags"] = ""
+-- L["None in your bags"] = ""
+-- L["Your item button and step key disenchant the first one."] = ""
+-- L["Guide me leads the arrow to the nearest auctioneer."] = ""
+-- L["Click to skip the step."] = ""
+-- L["Next \194\183 click its icon on your screen"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "Рядом с %s, %s"

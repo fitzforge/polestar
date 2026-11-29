@@ -973,6 +973,16 @@ function Compat.SpellIcon(spellID)
 	return nil
 end
 
+-- A spell's name in the client's language from its id, or nil when the client does not know it.
+function Compat.SpellName(spellID)
+	if type(spellID) ~= "number" then return nil end
+	local fn = (C_Spell and C_Spell.GetSpellName) or (GetSpellInfo and function(id) return (GetSpellInfo(id)) end)
+	if not fn then return nil end
+	local ok, name = pcall(fn, spellID)
+	if ok and type(name) == "string" and name ~= "" and not isSecret(name) then return name end
+	return nil
+end
+
 -- An item's link ("|cff...|Hitem:...|h[Name]|h|r"), or nil while the item
 -- is not cached (C_Item.GetItemInfo answers only from the cache).
 function Compat.ItemLink(itemID)

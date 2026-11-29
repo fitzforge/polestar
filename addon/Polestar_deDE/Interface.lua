@@ -3873,6 +3873,7 @@ L["Targets the first name in the list that is close. Click a name to target that
 L["Dragging the Polestar mark in combat places the buttons after the fight."] = "Ziehst du die Polestar-Marke im Kampf, werden die Buttons nach dem Kampf platziert."
 L["Press to equip"] = "Drücken zum Anlegen"
 L["Press to equip it."] = "Drücken, um es anzulegen."
+-- L["Click to disenchant it."] = ""
 
 -- Core/Import.lua
 L["Imported"] = "Importiert"
@@ -6218,6 +6219,14 @@ L["from level %d"] = "ab Stufe %d"
 -- L["Click to pick it"] = ""
 L["Off in Settings"] = "In den Einstellungen aus"
 L["Show this guide's node spawns"] = "Fundorte dieses Guides zeigen"
+-- L["Disenchant greens you have"] = ""
+-- L["Buy cheap greens at the Auction House"] = ""
+-- L["%d in your bags"] = ""
+-- L["None in your bags"] = ""
+-- L["Your item button and step key disenchant the first one."] = ""
+-- L["Guide me leads the arrow to the nearest auctioneer."] = ""
+-- L["Click to skip the step."] = ""
+-- L["Next \194\183 click its icon on your screen"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "Nahe %s, %s"
