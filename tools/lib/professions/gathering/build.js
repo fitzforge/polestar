@@ -24,7 +24,8 @@ const path = require('node:path');
 const { ZONES, RANKS, color, bandWeight } = require('./tables');
 const { RACE_GROUPS, REGIONS, SIDE, maxZoneLevel, raceCondition } = require('./groups');
 const N = require('./nodes');
-const { areasIn, rankScore, skillLevel, sweepSeconds } = require('./areas');
+const { areasIn, rankScore, skillLevel, sweepSeconds, markedSpawns, quantile, DEFAULTS } = require('./areas');
+const { pointLevels } = require('./loop');
 const { OUT_DIR, GUIDE_HEADER, FACTIONS, fmt, money, zoneName, rankInfo } = require('./common');
 const { byBanners } = require('../sections');
 
@@ -433,7 +434,9 @@ const SKYBORNE_ISLE = 2521;
 // `per`: 'gain' (skill points a sweep) or 'yield' and its `value`. `want`: what the step gathers there, for the
 // area's `nodes` (the node kinds its markers show): { kinds } (the kinds a skill step's row names) or { item } (the
 // item a get collects: the kinds whose node gives a quarter of one or more); neither: the kinds giving the area's
-// `items`.
+// `items`. Its `lvl` is at least what its markers ask (markedLevel), and it stays a starting area's own (`starter`)
+// only while that is STARTER_LEVEL or less; null when one of them is by an elite or the other faction's town, or none
+// lies inside it: no line for it.
 const NODE_SHARE = 0.25;
 function areaRecord(ctx, prof, l, per = 'gain', value = l.area.gain, want = {}) {
 	const a = l.area;
@@ -442,7 +445,7 @@ function areaRecord(ctx, prof, l, per = 'gain', value = l.area.gain, want = {}) 
 	const sweep = ctx && !prof.skins ? bandYield(ctx, prof, a.on, a.up) : [];
 	const total = sweep.reduce((s, x) => s + x.count, 0);
 	const items = sweep.filter((x) => x.count >= total / 5).slice(0, 2).map((x) => x.item);
-	return {
+	const rec = {
 		map: l.zone,
 		name: a.name,
 		near: a.near,
@@ -461,6 +464,59 @@ function areaRecord(ctx, prof, l, per = 'gain', value = l.area.gain, want = {}) 
 		beasts: prof.skins ? areaBeasts(a.on) : null,
 		poly: a.poly,
 	};
+	const lvl = markedLevel(ctx, prof, l, rec);
+	if (lvl === null) return null;
+	rec.lvl = lvl;
+	rec.starter = rec.starter && lvl <= STARTER_LEVEL;
+	return rec;
+}
+
+// A step's area records with one line per area the compiler tells apart (zone, name, near, level and `only`): two cuts
+// of one place whose markers ask the same level are one line, the one with the most nodes up; first-come order.
+function distinctRecords(recs) {
+	const key = (r) => `${r.map}|${r.name}|${r.near ? 1 : 0}|${r.lvl}|${r.only || ''}`;
+	const by = new Map();
+	for (const r of recs) if (r && (!by.has(key(r)) || r.count > by.get(key(r)).count)) by.set(key(r), r);
+	return recs.filter((r) => r && by.get(key(r)) === r);
+}
+
+// An area as its markers show it (0.4.4): every spawn of the node kinds (`nodes`) or beasts (`beasts`) its line names
+// inside its outline as written is one the player meets there, not only the nodes the outline was drawn round. The
+// level LEVEL_SHARE of them ask for each side it is for (areas.js quantile), at least its own; null when one is by an
+// elite or the other faction's town (areas.js trims the outline for those it sees: this catches the rest), or none
+// lies inside.
+const levelCache = new WeakMap();
+function markedLevel(ctx, prof, l, rec) {
+	const names = rec.beasts ? [...new Set(l.area.on.filter((p) => p.id).map((p) => p.name))] : rec.nodes || [];
+	const key = `${names.join(',')}|${l.factions.join(',')}|${rec.lvl}`;
+	if (!levelCache.has(l.area)) levelCache.set(l.area, new Map());
+	const memo = levelCache.get(l.area);
+	if (memo.has(key)) return memo.get(key);
+	const poly = rec.poly.map((q) => ({ x: Number(fmt(q.x)), y: Number(fmt(q.y)) }));
+	const inside = (x, y) => {
+		let inn = false;
+		for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+			const p = poly[i];
+			const q = poly[j];
+			if (p.y > y !== q.y > y && x < ((q.x - p.x) * (y - p.y)) / (q.y - p.y) + p.x) inn = !inn;
+		}
+		return inn;
+	};
+	const spawns = markedSpawns(ctx, rec.map);
+	const pts = [];
+	for (const k of names) for (const s of spawns.get(k) || []) if (inside(s.x, s.y)) pts.push({ pt: s.pt });
+	let level = pts.length ? rec.lvl : null;
+	const share = (prof.areaTuning && prof.areaTuning.levelShare) || DEFAULTS.levelShare;
+	for (const side of level === null ? [] : l.factions) {
+		const lv = pointLevels(ctx, rec.map, pts, side);
+		if (lv.includes(null)) {
+			level = null;
+			break;
+		}
+		level = Math.max(level, quantile(lv, lv.map(() => 1), share));
+	}
+	memo.set(key, level);
+	return level;
 }
 
 // The node kinds of an area's points `on` that the step gathers: those of `kinds`, else those whose node gives one
@@ -580,7 +636,7 @@ function render(ctx, prof) {
 			}
 			for (const r of e.soon || []) tip += ` ${recipeLine(r)} is taught from ${r.learnedAt}: learn it if you pass a ${prof.skill} trainer, it is not worth a trip of its own.`;
 			L.push(`  tip ${tip}`);
-			for (const l of e.areas) L.push(areaLine(ctx, areaRecord(ctx, prof, l)));
+			for (const rec of distinctRecords(e.areas.map((l) => areaRecord(ctx, prof, l)))) L.push(areaLine(ctx, rec));
 			L.push(`  skill ${prof.skill} ${e.to}`);
 		}
 	}
@@ -674,7 +730,8 @@ function gatherAreas(ctx) {
 				const all = sweep.reduce((s, x) => s + x.count, 0);
 				for (const x of sweep) {
 					if (x.count < all / 20) continue;
-					out.push({ item: x.item, kind: KIND[prof.file], skill: [e.from, e.to], factions: l.factions, picked: own.has(l.area), rec: areaRecord(ctx, prof, l, 'yield', Math.round(x.count * 10) / 10, { item: x.item }) });
+					const rec = areaRecord(ctx, prof, l, 'yield', Math.round(x.count * 10) / 10, { item: x.item });
+					if (rec) out.push({ item: x.item, kind: KIND[prof.file], skill: [e.from, e.to], factions: l.factions, picked: own.has(l.area), rec });
 				}
 			}
 		}
@@ -713,4 +770,4 @@ function buildAll(ctx, notes = []) {
 	return out;
 }
 
-module.exports = { START_MAPS, zoneAreas, partLevels, areaOnly, plan, render, buildAll, gatherAreas, zonePicks, partAreas, starterAreas, partPoints, pointsOf, areasFor, rareKinds, startParts, bandYield, coversTop, areaLine, areaRecord, nodeSummary, continentOf, STARTER_LEVEL, OUT_DIR };
+module.exports = { START_MAPS, zoneAreas, partLevels, areaOnly, plan, render, buildAll, gatherAreas, zonePicks, partAreas, starterAreas, partPoints, pointsOf, areasFor, rareKinds, startParts, bandYield, coversTop, areaLine, areaRecord, distinctRecords, nodeSummary, continentOf, STARTER_LEVEL, OUT_DIR };

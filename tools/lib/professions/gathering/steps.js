@@ -305,7 +305,7 @@ function renderRoute(ctx, prof, route) {
 						if (low && !best.includes(low)) best.push(low);
 						got.push(...best);
 					}
-					const lines = got.sort((x, y) => y.rate - x.rate).map((c) => B.areaLine(ctx, B.areaRecord(ctx, prof, c.l, 'yield', c.count, { item: e.get })));
+					const lines = B.distinctRecords(got.sort((x, y) => y.rate - x.rate).map((c) => B.areaRecord(ctx, prof, c.l, 'yield', c.count, { item: e.get }))).map((rec) => B.areaLine(ctx, rec));
 					if (!lines.length) errs.push(`no ${P} area at ${skill} gives ${itemName(e.get)}`);
 					stock.set(e.get, (stock.get(e.get) || 0) + e.count);
 					// The guide's own material is gathered, never bought: no Auction House row, so the Materials setting
@@ -376,7 +376,9 @@ function renderRoute(ctx, prof, route) {
 					const what = e.title || (prof.skins ? `beasts of level ${Math.min(...lv)}-${Math.max(...lv)}` : listed(kinds));
 					// Each area's `nodes`: the kinds the row names (their spawn markers), none of the rare ones it leaves out.
 					const want = { kinds: named.map((n) => n.name) };
-					step('gather', `${VERB[P]} ${what} until ${e.gather}`, e.tip, [...areas.map((l) => B.areaLine(ctx, B.areaRecord(ctx, prof, l, 'gain', l.area.gain, want))), `  skill ${pq} ${e.gather}`]);
+					const lines = B.distinctRecords(areas.map((l) => B.areaRecord(ctx, prof, l, 'gain', l.area.gain, want))).map((rec) => B.areaLine(ctx, rec));
+					if (!lines.length) errs.push(`no ${P} area at ${skill}-${e.gather} is safe at its markers`);
+					step('gather', `${VERB[P]} ${what} until ${e.gather}`, e.tip, [...lines, `  skill ${pq} ${e.gather}`]);
 					skill = e.gather;
 				} else if (e.buy) {
 					step('buy', `Buy ${e.count} ${e.plural || itemName(e.buy)}`, e.tip, [`  buy ${e.buy} x${e.count} nearest`]);
