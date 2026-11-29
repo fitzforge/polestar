@@ -31,7 +31,8 @@
 --       its ender (one it cannot place stays a note). No follow-up search and
 --       no placing: the Dungeons page asks for the plan on every render.
 --   Dungeons.HandinFollowUps(plan) -> { { rec, giver, after = { questId, ... }, ender, errand, direct } }
---       the quests the `hand` quests open (Codex.FollowUps: every `pre`
+--       the quests the `hand` quests open, then those the follow-ups handed
+--       in on the way open, and so on (Codex.FollowUps: every `pre`
 --       done or handed in here, and one of `preAny` when it has any) that
 --       this character can take (Lookup.QuestBlock: faction, race, class,
 --       level), not done or in the log, from a giver (NPC or object) that is
@@ -515,8 +516,18 @@ function Dungeons.HandinFollowUps(plan)
 	end
 	local function behind(id) return done(id) or handed[id] ~= nil end
 	local seen = {}
-	for _, h in ipairs(plan.hand) do
-		for _, f in ipairs(C.FollowUps(h.quest.id)) do
+	-- The quests handed in on the route whose follow-ups are looked for: the
+	-- plan's, then each follow-up handed in on the way too (its `ender` set),
+	-- whose own follow-ups are offered at the same rules (Ragefire Chasm: the
+	-- one Neeru Fireblade gives once the quest Thrall sends to him is handed
+	-- in; the Ruins of Lordaeron's Unending Torment after the Abomination).
+	local sources = {}
+	for _, h in ipairs(plan.hand) do sources[#sources + 1] = { id = h.quest.id, ender = h.ender } end
+	local at = 0
+	while at < #sources do
+		at = at + 1
+		local h = sources[at]
+		for _, f in ipairs(C.FollowUps(h.id)) do
 			if not seen[f.id] then
 				seen[f.id] = true
 				local open = not (done(f.id) or inLog(f.id) or Lk.QuestBlock(f, p))
@@ -572,6 +583,10 @@ function Dungeons.HandinFollowUps(plan)
 					-- log): no accept to take, so only with its hand-in.
 					if not (f.direct and not ender) then
 						out[#out + 1] = { rec = f, giver = giver, after = after, ender = ender, errand = errand, direct = f.direct or nil }
+						if ender then
+							handed[f.id] = { ender = ender }
+							sources[#sources + 1] = { id = f.id, ender = ender }
+						end
 					end
 				end
 			end
@@ -651,7 +666,7 @@ local function stopsOf(plan, follow)
 		local deps, set = {}, {}
 		for _, id in ipairs(f.after) do
 			local i = enderStop[id]
-			if not set[i] then
+			if i and not set[i] then
 				set[i] = true
 				deps[#deps + 1] = i
 			end
@@ -676,6 +691,7 @@ local function stopsOf(plan, follow)
 			local d = stops[byKey[k] or 0] or add({ key = k, npcKey = pointKey(f.ender), at = f.ender, inP = f.ender, outP = f.ender,
 				deps = need, talks = {}, turnins = {}, accepts = {} })
 			d.turnins[#d.turnins + 1] = { quest = f.rec, rec = f.rec, direct = true }
+			enderStop[f.rec.id] = byKey[d.key]
 		else
 			local gk = pointKey(f.giver)
 			local s
@@ -704,6 +720,8 @@ local function stopsOf(plan, follow)
 				local d = stops[byKey[k] or 0] or add({ key = k, npcKey = pointKey(f.ender), at = f.ender, inP = f.ender, outP = f.ender,
 					deps = { byKey[before.key] }, talks = {}, turnins = {}, accepts = {} })
 				d.turnins[#d.turnins + 1] = { quest = f.rec, rec = f.rec }
+				-- What it opens there in turn waits on this hand-in (HandinFollowUps' later levels).
+				enderStop[f.rec.id] = byKey[d.key]
 			end
 		end
 	end

@@ -234,6 +234,23 @@ emit(acceptNotes(Polestar.Dungeons.HandinGuide("maraudon")))
 	assert.deepEqual(accepts, [[90501, 'Theradric Crystal Carving: inside Maraudon.'], [90502, false]]);
 });
 
+test('a follow-up handed in on the trip opens the next at its ender; one whose ender is only inside says so on its accept', () => {
+	const [accepts, titles] = run(`${ACCEPT_NOTES}
+QUESTS[90601] = quest(90601, "Willow's Word", 90103, {})
+QUESTS[90602] = quest(90602, "Willow's Next", 90103, {})
+QUESTS[90601].pre, QUESTS[90602].pre = { 7028 }, { 90601 }
+QUESTS[90602]["end"] = { npc = { 13596 }, object = {} }
+Polestar.Codex.FollowUps = function(id)
+	return (id == 7028 and { QUESTS[90601] }) or (id == 90601 and { QUESTS[90602] }) or {}
+end
+local def = Polestar.Dungeons.HandinGuide("maraudon")
+emit(acceptNotes(def))
+emit(describe(def)[1])
+`);
+	assert.deepEqual(accepts, [[90601, false], [90602, 'Rotgrip: inside Maraudon.']]);
+	assert.deepEqual(titles, { title: 'Willow', note: false, goals: ['turnin:7028', 'accept:90601', 'turnin:90601', 'accept:90602'] });
+});
+
 // The trip before outside work was led (origin/next 59369be43f), for this world with nothing unfinished.
 const TODAY = [
 	{ title: 'Willow', note: false, goals: ['turnin:7028'] },
@@ -282,14 +299,16 @@ emit(describe(D.HandinGuide("maraudon")))`,
 	return out;
 }
 
-// The trips before outside work was led (origin/next 59369be43f), Corey's state without the three quests.
+// The trips before outside work was led (origin/next 59369be43f), Corey's state without the three quests; but for
+// Agamaggan's Blood (93604), which Kog'thug gives once Passing the Blame, a follow-up this trip hands in, is in:
+// the trip now offers the follow-ups of the follow-ups it hands in.
 const step = (title, ...goals) => ({ title, note: false, goals });
 const COREY_TODAY = {
 	Horde: [step('Selendra', 'turnin:7064'), step('Woodwyrd extinguished', 'kill:93404'), step('Woodwyrd', 'turnin:93404', 'accept:93601'),
-		step("Kog'thug the Brave", 'turnin:93601'), step('Willow', 'turnin:7028'), step('Keeper Remulos', 'turnin:7066'),
+		step("Kog'thug the Brave", 'turnin:93601', 'accept:93604'), step('Willow', 'turnin:7028'), step('Keeper Remulos', 'turnin:7066'),
 		step('Olana Brighthoof', 'turnin:96776')],
 	Alliance: [step('Keeper Marandis', 'turnin:7065'), step('Woodwyrd extinguished', 'kill:93404'), step('Woodwyrd', 'turnin:93404', 'accept:93601'),
-		step("Kog'thug the Brave", 'turnin:93601'), step('Willow', 'turnin:7028'), step('Keeper Remulos', 'turnin:7066')],
+		step("Kog'thug the Brave", 'turnin:93601', 'accept:93604'), step('Willow', 'turnin:7028'), step('Keeper Remulos', 'turnin:7066')],
 };
 
 for (const [faction, race, shard, vial] of [['Horde', 'Orc', 7068, 7029], ['Alliance', 'Human', 7070, 7041]]) {
@@ -377,15 +396,29 @@ test('The Love Potion after Blackrock Depths: "Not finished yet" names what it s
 
 // Two runs (a quest the trip takes after the run that needs a run again): The Fate of the Kingdom after The Bearer of
 // Bad News in Blackrock Depths; Hearts of Zeal, opened on Razorfen Kraul's Horde trip, in Scarlet Monastery.
+// The Royal Rescue (4003), Blackrock Depths' Horde trip: offered after 4002, which the trip itself hands in at Thrall.
 // Necklace Recovery, Take 2 (2284), Uldaman's Horde trip: no objectives, its ender (Remains of a Paladin) inside.
 for (const [faction, race, key, log, id, re] of [
 	['Alliance', 'Human', 'blackrock-depths', ['4361!'], 4362, /: inside Blackrock Depths\.$/],
 	['Horde', 'Orc', 'razorfen-kraul', ['1109!'], 1113, /^Heart of Zeal: inside Scarlet Monastery\.$/],
+	['Horde', 'Orc', 'blackrock-depths', ['4001!'], 4003, /^Emperor Dagran Thaurissan, Princess Moira Bronzebeard: inside Blackrock Depths\.$/],
 	['Horde', 'Orc', 'uldaman', ['2283!'], 2284, /^Remains of a Paladin: inside Uldaman\.$/],
 ]) {
 	test(`the trip's accept of quest ${id} (${key}, ${faction}) says which run it needs`, { skip }, () => {
 		const notes = Object.fromEntries(trip(faction, race, key, log, true));
 		assert.ok(id in notes, JSON.stringify(notes));
 		assert.match(String(notes[id]), re);
+	});
+}
+
+// A follow-up handed in on the trip opens the next one at its ender (the trip used to stop after one level): Ragefire
+// Chasm's 5730 at Neeru Fireblade; the Ruins of Lordaeron's Unending Torment chain; Krol'dok's Curios of Curiosity.
+for (const [faction, race, key, log, want] of [
+	['Horde', 'Orc', 'ragefire-chasm', ['5728!'], [5729, 5730]],
+	['Horde', 'Orc', 'ruins-of-lordaeron', ['97288!'], [97289, 97290, 97291, 97292]],
+	['Alliance', 'Human', 'kroldok-stronghold', ['94983!'], [94997, 94998]],
+]) {
+	test(`the trip offers the follow-ups of follow-ups it hands in (${key}, ${faction})`, { skip }, () => {
+		assert.deepEqual(trip(faction, race, key, log, true).map(([id]) => id), want);
 	});
 }

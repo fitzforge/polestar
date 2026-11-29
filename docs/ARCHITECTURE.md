@@ -9347,7 +9347,10 @@ in inside the dungeon) and `unplaced`, and a page quest handed in at one talk
 would take it (`Lookup.QuestBlock`, `Dungeons.PreDone`), its turn-in goal
 `direct` (#2241); it searches no follow-ups, so the
 page can ask for it on every render. `Dungeons.HandinFollowUps(plan)` adds
-the quests the `hand` quests open (`Codex.FollowUps(id)`: the quests whose
+the quests the `hand` quests open, then those that each follow-up handed in
+on the way opens, level after level (Ragefire Chasm's Horde trip: Thrall's
+quest to Neeru Fireblade, then Neeru's back to Thrall; the Ruins of
+Lordaeron's Unending Torment chain) (`Codex.FollowUps(id)`: the quests whose
 `pre` or `preAny` name
 it, one scan of the quest records per id, kept until the quest chunks
 change): every `pre` done or handed in here and one of `preAny` likewise,
