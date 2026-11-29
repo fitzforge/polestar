@@ -142,6 +142,11 @@ below).
    **Fishing waters** (`fish-waters.js`): the subzones and shores where players' recorded catches
    (`fishing-waters.json` stands, three people or more) and the zone's fishing pools are, grouped by areas.js
    as areas are (named after their subzone, `near` for open shore), each at the least level safe at it. A
+   water-named subzone the stands and pools give no water of its own (a river no map overlay draws: the
+   Falfarren River) is one where the client put players in it (`fishing-waters.json` tracks, from the
+   Recorder's zone records, two people or more, AreaTable names only), with the stands and pools along it;
+   its "you're here" is the client's subzone text. Open shore is named after a subzone only within 150 yards
+   of it (the engine's reach), else after the nearest water-named subzone or box that close, else the zone. A
    water's `skill` is the rank from which it loses no fish (the server's base skill + 95; a subzone's own base
    where the server has one: Jaguero Isle, Jademir Lake, Azshara's coves), less the lure the guide has the
    player put on the pole; the engine offers it only from that rank. Its `nodes` are the pools in it (their

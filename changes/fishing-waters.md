@@ -8,3 +8,7 @@ section: players
   the guide has you put on the pole), and only where no creature two or more
   levels above you is near; Nat Pagle's four fish lead to the waters where each
   one bites.
+- Rivers and lakes the map draws no outline for, such as the Falfarren River in
+  Ashenvale, are waters of their own: standing on one shows "you're here" and
+  the arrow rests there. A shore is called "near" a place only when that place
+  is within reach.

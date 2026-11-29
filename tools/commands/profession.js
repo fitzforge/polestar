@@ -185,7 +185,7 @@ function writeWaters(ctx, tdb, recordingsDir) {
 	if (!fs.existsSync(tdb)) return fail(`${path.relative(process.cwd(), tdb)} missing`);
 	if (!fs.existsSync(recordingsDir)) return fail(`${recordingsDir} missing`);
 	const Wt = require('../lib/professions/gathering/waters');
-	const table = Wt.derive({ tdbFile: tdb, recordingsDir, zones: ctx.data.zones, project: ctx.project });
+	const table = Wt.derive({ tdbFile: tdb, recordingsDir, zones: ctx.data.zones, project: ctx.project, areas: ctx.data.areas });
 	fs.writeFileSync(Wt.FILE, Wt.render(table));
 	const maps = Object.values(table.maps);
 	console.error(`wrote ${path.relative(process.cwd(), Wt.FILE)}: ${maps.length} zones, ${maps.reduce((s, z) => s + (z.stands || []).length, 0)} stands`);
