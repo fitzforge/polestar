@@ -5828,9 +5828,8 @@ L["Ready"] = "Pronta"
 L["About %s, 1 stop"] = "Cerca de %s, 1 parada"
 L["About %s, %d stops"] = "Cerca de %s, %d paradas"
 L["Hand in to %s"] = "Entregar a %s"
-L["Free mode is on · following 1 quest"] = "O modo livre está ativo · seguindo 1 missão"
-L["Free mode is on · following %d quests"] = "O modo livre está ativo · seguindo %d missões"
 L["About Free mode"] = "Sobre o modo livre"
+L["Free mode is on"] = "O modo livre está ativo"
 
 -- UI/FreeMode.lua
 L["Your own quests, planned for you."] = "Suas próprias missões, planejadas para você."
@@ -6221,3 +6220,5 @@ L["Turn Free mode off on its Main page or from the guide window's menu: the arro
 -- L["With your %d quests, Free mode starts with %s."] = "Com suas %d missões, o modo livre começa por %s."
 -- L["You pick up quests"] = "Você pega as missões"
 -- L["Polestar plans the order"] = "O Polestar planeja a ordem"
+-- L["Free mode is on · following 1 quest"] = "O modo livre está ativo · seguindo 1 missão"
+-- L["Free mode is on · following %d quests"] = "O modo livre está ativo · seguindo %d missões"

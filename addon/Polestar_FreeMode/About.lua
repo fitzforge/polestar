@@ -90,7 +90,8 @@ local function build(body)
 	parts.When = {}
 	for i, c in ipairs(WHEN) do
 		local f = CreateFrame("Frame", nil, body)
-		f.Icon = W.Tex(f, "ARTWORK", c.icon, "accent")
+		-- Idle glyphs sit in textDim (the One Accent Rule: the accent marks what can be acted on).
+		f.Icon = W.Tex(f, "ARTWORK", c.icon, "textDim")
 		f.Icon:SetSize(16, 16)
 		f.Icon:SetPoint("TOPLEFT", f, "TOPLEFT", 0, -1)
 		f.Title = W.Text(f, "body", "text")

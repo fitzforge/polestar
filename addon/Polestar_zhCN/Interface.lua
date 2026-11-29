@@ -5810,9 +5810,8 @@ L["Ready"] = "已完成"
 L["About %s, 1 stop"] = "约 %s，1 个地点"
 L["About %s, %d stops"] = "约 %s，%d 个地点"
 L["Hand in to %s"] = "交还给%s"
-L["Free mode is on · following 1 quest"] = "自由模式已开启 · 正在跟随 1 个任务"
-L["Free mode is on · following %d quests"] = "自由模式已开启 · 正在跟随 %d 个任务"
 L["About Free mode"] = "关于自由模式"
+L["Free mode is on"] = "自由模式已开启"
 
 -- UI/FreeMode.lua
 L["Your own quests, planned for you."] = "为你规划的你自己的任务。"
@@ -6198,3 +6197,5 @@ L["Turn Free mode off on its Main page or from the guide window's menu: the arro
 -- L["With your %d quests, Free mode starts with %s."] = "你有 %d 个任务，自由模式将从%s开始。"
 -- L["You pick up quests"] = "你来接任务"
 -- L["Polestar plans the order"] = "Polestar 规划顺序"
+-- L["Free mode is on · following 1 quest"] = "自由模式已开启 · 正在跟随 1 个任务"
+-- L["Free mode is on · following %d quests"] = "自由模式已开启 · 正在跟随 %d 个任务"

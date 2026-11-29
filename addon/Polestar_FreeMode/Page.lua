@@ -59,6 +59,7 @@ local PREVIEW_ROWS = 3 -- the quests the intro shows
 local QUIET = 0.55 -- a row's tick and flag at rest
 local ZONE_W, XP_W, WALK_W, TRACK_W, CTRL_W = 124, 72, 52, 40, 60
 local COUNT_GAP = 8 -- between a row's progress count and its line
+local MIN_TITLE = 150 -- the least a row's title keeps beside the columns (narrower: the zone column goes)
 
 local root, hub, scroll, body
 local parts = {}
@@ -227,9 +228,7 @@ local function newRow(q)
 	r.Num = W.Text(r, "number", "textMuted")
 	r.Num:SetJustifyH("RIGHT")
 	r.Num:SetWidth(GUTTER - 8)
-	r.Num:SetPoint("TOPLEFT", r, "TOPLEFT", 0, -10)
 	r.Title = oneLine(W.Text(r, "body", "quest"))
-	r.Title:SetPoint("TOPLEFT", r, "TOPLEFT", GUTTER, -9)
 	r.Why = oneLine(W.Text(r, "small", "textDim"))
 	r.Why:SetPoint("TOPLEFT", r.Title, "BOTTOMLEFT", 0, -5)
 	r.Count = W.Text(r, "number", "text")
@@ -357,6 +356,9 @@ function P.Build(parent, shell)
 	h.Route = oneLine(W.Text(h, "label", "accent"))
 	h.Route:SetPoint("RIGHT", h.Chevron, "LEFT", -6, 0)
 	h.Route:SetText(L["Route"])
+	-- The finished quests' count, in the card's count column left of Route (never inline in the title).
+	h.Count = oneLine(W.Text(h, "number", "text"))
+	h.Count:SetPoint("RIGHT", h.Route, "LEFT", -24, 0)
 	h:SetScript("OnClick", function() if UI.GuideCarried then UI.GuideCarried() end end)
 	h:SetScript("OnEnter", W.SimpleTip)
 	h:SetScript("OnLeave", W.HideTip)
@@ -400,6 +402,9 @@ end
 local function paintSegment(b, on)
 	b.Bar:SetShown(on)
 	W.Color(b.Label, on and "text" or "textDim")
+	-- The game's looks draw every button as the same red button (their painter keeps the label's colour):
+	-- the ones not picked step back, so the pick reads at a glance.
+	b:SetAlpha((on or not Theme.GameSkin()) and 1 or 0.6)
 end
 
 -- A route row from its entry: the number, the title over its why line, the
@@ -416,7 +421,19 @@ local function paintRow(r, e, width)
 	W.Uncolor(r.Title)
 	local cr, cg, cb = UI.QuestDifficulty(e.level, e.plevel)
 	r.Title:SetTextColor(cr, cg, cb, 1)
-	r.Why:SetText(e.why or "")
+	-- A narrow window (the least is 860 wide) has no room for the zone column beside the title: the zone
+	-- ends the why line instead, so the row still says where and nothing draws over the title.
+	local columns = XP_W + 8 + WALK_W + 12 + countW + COUNT_GAP + TRACK_W
+	local zoned = e.zone ~= nil and width - CTRL_W - ZONE_W - 12 - columns - GUTTER - 12 >= MIN_TITLE
+	local why = e.why
+	if e.zone and not zoned then why = why and (why .. " \194\183 " .. e.zone) or e.zone end
+	r.Why:SetText(why or "")
+	-- A row with no why line (its reason is the row above's) sits its one line in the middle of the row.
+	local dy = why and 0 or 8
+	r.Num:ClearAllPoints()
+	r.Num:SetPoint("TOPLEFT", r, "TOPLEFT", 0, -10 - dy)
+	r.Title:ClearAllPoints()
+	r.Title:SetPoint("TOPLEFT", r, "TOPLEFT", GUTTER, -9 - dy)
 	r.Check:ClearAllPoints()
 	r.Check:SetPoint("RIGHT", r, "RIGHT", -12, 0)
 	r.Check:SetChecked(true)
@@ -433,21 +450,21 @@ local function paintRow(r, e, width)
 	r.Check.psTipLines = { L["In Free mode. Click to leave it out."] }
 	local right = width - CTRL_W
 	r.Zone:ClearAllPoints()
-	r.Zone:SetPoint("TOPRIGHT", r, "TOPLEFT", right, -11)
+	r.Zone:SetPoint("TOPRIGHT", r, "TOPLEFT", right, -11 - dy)
 	r.Zone:SetText(e.zone or "")
-	r.Zone:Show()
-	right = right - ZONE_W - 12
+	r.Zone:SetShown(zoned)
+	if zoned then right = right - ZONE_W - 12 end
 	r.XP:ClearAllPoints()
-	r.XP:SetPoint("TOPRIGHT", r, "TOPLEFT", right, -10)
+	r.XP:SetPoint("TOPRIGHT", r, "TOPLEFT", right, -10 - dy)
 	r.XP:SetText(e.xp and format(L["%s XP"], ns.Thousands(e.xp)) or "")
 	right = right - XP_W - 8
 	r.Walk:ClearAllPoints()
-	r.Walk:SetPoint("TOPRIGHT", r, "TOPLEFT", right, -10)
+	r.Walk:SetPoint("TOPRIGHT", r, "TOPLEFT", right, -10 - dy)
 	r.Walk:SetText(e.travel and minutes(e.travel) or "")
 	r.Walk:Show()
 	right = right - WALK_W - 12
 	r.Track:ClearAllPoints()
-	r.Track:SetPoint("TOPRIGHT", r, "TOPLEFT", right, -17)
+	r.Track:SetPoint("TOPRIGHT", r, "TOPLEFT", right, -17 - dy)
 	r.Count:ClearAllPoints()
 	r.Count:SetWidth(countW)
 	r.Count:SetPoint("TOPRIGHT", r.Track, "TOPLEFT", -COUNT_GAP, 7)
@@ -474,8 +491,9 @@ end
 
 -- The why lines of the rows shown (the first `visible`): only what tells a
 -- row from its neighbours. A reason every shown row has goes (the first row
--- keeps its strongest), "ready to hand in" never stands on a row whose
--- progress already says Ready, and two at most.
+-- keeps its strongest), so does one the row right above already shows (two
+-- hand-ins at one stop are said once), "ready to hand in" never stands on a
+-- row whose progress already says Ready, and two at most.
 local MAX_WHY = 2
 local function whyLines(list, visible)
 	local per, seen = {}, {}
@@ -489,13 +507,17 @@ local function whyLines(list, visible)
 		end
 		per[i] = l
 	end
-	local out = {}
+	local out, above = {}, {}
 	for i = 1, visible do
-		local keep = {}
+		local keep, said = {}, {}
 		for k, text in ipairs(per[i]) do
 			local everywhere = visible > 1 and seen[text] == visible
-			if (not everywhere or (i == 1 and k == 1)) and #keep < MAX_WHY then keep[#keep + 1] = text end
+			if (not everywhere or (i == 1 and k == 1)) and not above[text] and #keep < MAX_WHY then
+				keep[#keep + 1] = text
+				said[text] = true
+			end
 		end
+		above = said
 		out[i] = #keep > 0 and table.concat(keep, " \194\183 ") or nil
 	end
 	return out
@@ -559,14 +581,15 @@ local function layHandin(x, y, width, ready)
 	local h = parts.Handin
 	h:SetWidth(width)
 	at(h, x, y)
-	h.Text:SetText(format(L["Hand in finished quests (%d)"], #ready))
+	h.Text:SetText(L["Hand in finished quests"])
+	h.Count:SetText(tostring(#ready))
 	local secs, stops = Free.HandinTrip()
 	local sub = secs and (stops == 1 and format(L["About %s, 1 stop"], minutes(secs)) or format(L["About %s, %d stops"], minutes(secs), stops)) or ""
 	h.Sub:SetText(sub)
 	h.Text:ClearAllPoints()
 	h.Text:SetPoint(sub ~= "" and "TOPLEFT" or "LEFT", h, sub ~= "" and "TOPLEFT" or "LEFT", 48, sub ~= "" and -13 or 0)
 	h.Sub:SetShown(sub ~= "")
-	shown.handin = { count = #ready, text = h.Text:GetText(), sub = sub, shown = true }
+	shown.handin = { count = #ready, text = h.Text:GetText(), number = h.Count:GetText(), sub = sub, shown = true }
 	return y + CARD_H + 24
 end
 
@@ -675,16 +698,12 @@ local function measureCount()
 	countW = ceil(w) + 2
 end
 
-local function statusText(n)
-	return n == 1 and L["Free mode is on \194\183 following 1 quest"] or format(L["Free mode is on \194\183 following %d quests"], n)
-end
-
 -- Main: the hero (Hero.lua), its button Activate off and Turn off on -> the y under it.
 local function layMain(on, route, y, width)
 	local c = { body = body, x = PAD, y = y, width = width, route = route, on = on, shown = shown }
 	if on then
 		local back = Free.ReturnTitle()
-		c.button, c.label, c.status = parts.Stop, L["Turn off Free mode"], statusText(#route)
+		c.button, c.label, c.status = parts.Stop, L["Turn off Free mode"], L["Free mode is on"]
 		c.note = back and format(L["Takes you back to %s"], back) or L["Leaves you with no guide open: pick one under Guides."]
 	else
 		c.button, c.label = parts.Start, L["Activate Free mode"]
@@ -705,7 +724,8 @@ local function layQuests(on, route, quests, ready, y, width)
 		room = room - b:GetWidth() - 16
 		shown.start = L["Activate Free mode"]
 	end
-	parts.Status:SetText(on and statusText(#route) or L["Free mode is off \194\183 the order it would take"])
+	-- The state alone: the sidebar's Your quests and the section header say how many.
+	parts.Status:SetText(on and L["Free mode is on"] or L["Free mode is off \194\183 the order it would take"])
 	parts.Status:SetWidth(room)
 	parts.Status:ClearAllPoints()
 	parts.Status:SetPoint("LEFT", body, "TOPLEFT", PAD + GUTTER, -(y + 14))
@@ -755,7 +775,15 @@ function P.Render()
 	local route = entries(list, byQuest, on, info, page == "quests" and #list or PREVIEW_ROWS)
 	shown.count = #route
 	if page == "main" then
-		y = layMain(on, route, y, width)
+		local top = y
+		y = layMain(on, route, top, width)
+		-- The hero stands in the page it has to itself, not at its top over an empty lower third: laid
+		-- again lower by 40% of the room it leaves (the optical centre, a little above the middle).
+		local room = scroll and scroll:GetHeight() or 0
+		-- Before the window is laid out, the hub's height under its header band.
+		if room <= 0 and hub then room = hub:GetHeight() - SH.header end
+		local spare = floor((room - (y + 24)) * 0.4)
+		if spare > 0 then y = layMain(on, route, top + spare, width) end
 	else
 		y = layQuests(on, route, quests, ns.Handins and ns.Handins.Ready() or {}, y, width)
 	end

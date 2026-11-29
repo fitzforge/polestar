@@ -5910,9 +5910,8 @@ L["Ready"] = "준비됨"
 L["About %s, 1 stop"] = "약 %s, 1곳"
 L["About %s, %d stops"] = "약 %s, %d곳"
 L["Hand in to %s"] = "%s에게 제출"
-L["Free mode is on · following 1 quest"] = "자유 모드 켜짐 · 퀘스트 1개 진행 중"
-L["Free mode is on · following %d quests"] = "자유 모드 켜짐 · 퀘스트 %d개 진행 중"
 L["About Free mode"] = "자유 모드 소개"
+L["Free mode is on"] = "자유 모드 켜짐"
 
 -- UI/FreeMode.lua
 L["Your own quests, planned for you."] = "내 퀘스트를 나에게 맞게 계획합니다."
@@ -6289,3 +6288,5 @@ L["Turn Free mode off on its Main page or from the guide window's menu: the arro
 -- L["With your %d quests, Free mode starts with %s."] = "퀘스트 %d개로 자유 모드는 %s부터 시작합니다."
 -- L["You pick up quests"] = "퀘스트는 직접 받습니다"
 -- L["Polestar plans the order"] = "Polestar가 순서를 계획합니다"
+-- L["Free mode is on · following 1 quest"] = "자유 모드 켜짐 · 퀘스트 1개 진행 중"
+-- L["Free mode is on · following %d quests"] = "자유 모드 켜짐 · 퀘스트 %d개 진행 중"
