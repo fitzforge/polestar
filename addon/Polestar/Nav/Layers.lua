@@ -521,9 +521,12 @@ local function surfaces()
 	return ns.Get("nav.worldPins") and true or false, ns.Get("nav.minimapPins") and true or false
 end
 
+-- An update put off for combat: false, "state" (the layers but the node spawn markers) or true (all of them).
 local pendingCombatUpdate = false
 
-function Layers.Update()
+-- nodes: the node spawn markers too (Nav/Nodes.lua); an AREA_CHANGED for the player's standing in an area alone
+-- ("state": inside or out, mined out) leaves them, as the kinds shown stay the same.
+local function update(nodes)
 	pendingCombatUpdate = false
 	local world, minimap = surfaces()
 	-- Paused with "Hide the step's map pins while paused" (pause.map): the
@@ -541,10 +544,12 @@ function Layers.Update()
 	updateSpots(world, minimap)
 	updateAreas(steps and world, steps and minimap, index, view)
 	local N = Nav.nodes
-	if N and N.Update then N.Update(steps and world, steps and minimap) end
+	if nodes and N and N.Update then N.Update(steps and world, steps and minimap) end
 	updateHere(steps and world, steps and minimap)
 	updateTrail(world, minimap)
 end
+
+function Layers.Update() update(true) end
 
 -- The route moved on to its next leg: its stops and trail start there.
 local function onAdvanced()
@@ -557,24 +562,22 @@ Layers.OnTarget = Layers.Update
 Layers.OnSettings = Layers.Update
 Layers.OnTheme = Layers.Update
 
-local function onCombatDeferrableUpdate()
+local function deferrable(nodes)
 	local C = ns.Compat
 	if C and C.InCombat and C.InCombat() then
-		pendingCombatUpdate = true
+		pendingCombatUpdate = (pendingCombatUpdate == true or nodes) and true or "state"
 		return
 	end
-	Layers.Update()
+	update(nodes)
 end
+local function onCombatDeferrableUpdate() deferrable(true) end
 
 ns.On("STEP_UPDATED", onCombatDeferrableUpdate)
 ns.On("ROUTE_CHANGED", onCombatDeferrableUpdate)
 ns.On("WHILE_HERE_CHANGED", onCombatDeferrableUpdate)
-ns.On("AREA_CHANGED", onCombatDeferrableUpdate)
+ns.On("AREA_CHANGED", function(what) deferrable(what ~= "state") end)
 ns.RegisterEvent("PLAYER_REGEN_ENABLED", function()
-	if pendingCombatUpdate then
-		pendingCombatUpdate = false
-		Layers.Update()
-	end
+	if pendingCombatUpdate then update(pendingCombatUpdate == true) end
 end)
 ns.On("POLESTAR_PAUSED", Layers.Update)
 ns.On("SETTING_CHANGED", function(path)

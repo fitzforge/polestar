@@ -298,6 +298,36 @@ emit({ wide = wide, narrow = look(), n = #texts })`);
 	assert.ok(out.wide.h < 40, `a one-line row, not a button's: ${out.wide.h}`);
 });
 
+// Fitz's try12 probe: every AREA_CHANGED rebuilt the markers (Layers.Update -> Nodes.Update: the tabs' wants read
+// again, both maps redrawn), 3-6 ms and 0.5 MB each. Stepping into or out of the area, or its turning mined out,
+// changes no kind shown: those events ("state") skip the markers, and a layers update that changes no kind draws
+// nothing again; a step change still swaps them.
+test('walking into or out of the area leaves the markers as they are; a step change still swaps them', () => {
+	const out = run(`open({ "test/mining" }, "test/mining")
+-- The markers drawn again from what they show (a minimap redraw for the player's own move is the view's, not this).
+local function draws() return Nodes.stats.redraws end
+local d0 = draws()
+local function step(map, x, y, sub) w.moveTo(map, x, y); w.setZone("Mulgore", sub); stub.advance(1.2) end
+local r = { inside = E.AreaChoices(1, 1).list[1].here }
+local fired = {}
+Polestar.On("AREA_CHANGED", function(what) fired[#fired + 1] = what or "area" end)
+step(1412, 44, 50, "")
+r.outside = E.AreaChoices(1, 1).list[1].here
+step(1412, 44, 82, "Red Cloud Mesa")
+r.back = E.AreaChoices(1, 1).list[1].here
+r.fired = table.concat(fired, ",")
+r.draws = draws() - d0
+E.Goto(2); stub.advance(0.6)
+r.stepped = draws() - d0
+r.shown = shown()
+emit(r)`);
+	assert.deepEqual([out.inside, out.outside, out.back], [true, false, true], 'out of the area and back in');
+	assert.match(out.fired, /^state(,state)*$/, `the area events say only the player's standing changed: ${out.fired}`);
+	assert.equal(out.draws, 0, 'no marker drawn again for walking out of the area and back in');
+	assert.ok(out.stepped > 0, 'the step change draws them again');
+	assert.ok(out.shown.includes('Tin Vein'), `the next step's kinds: ${out.shown}`);
+});
+
 test('a crafting guide\'s material: its spawns while it is gathered, none while it is bought', () => {
 	const out = run(`open({ "test/smithing" }, "test/smithing")
 local gathered = shown()
