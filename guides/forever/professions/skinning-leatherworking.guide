@@ -532,7 +532,7 @@ step Choose your specialisation
   spec 10660 npc 7852 only Alliance either -- Druid leather, Wolfshead Helm
   spec 10660 npc 7854 only Horde either -- Druid leather, Wolfshead Helm
   task "Not now" either
-  note "Its quest makes it final; unlearning Leatherworking undoes it."
+  note "Its quest makes it final; only unlearning undoes it."
 
 step Reach level 40
   when spec 10656

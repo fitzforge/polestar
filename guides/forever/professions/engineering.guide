@@ -793,7 +793,7 @@ step Choose your specialisation
   spec 20222 npc 5174 only Alliance either -- Bombs, Everlook teleporter
   spec 20222 npc 3494 only Horde either -- Bombs, Everlook teleporter
   task "Not now" either
-  note "Its quest makes it final; unlearning Engineering undoes it."
+  note "Its quest makes it final; only unlearning undoes it."
 
 step Reach level 30
   when spec 20219
