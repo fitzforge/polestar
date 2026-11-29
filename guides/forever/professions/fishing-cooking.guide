@@ -837,6 +837,7 @@ step Hand in Nat Pagle, Angler Extreme · Nat Pagle, Dustwallow Marsh
 
 step Train Artisan Fishing
   tip Nat Pagle teaches it after his quest.
+  level 35
   train Fishing Artisan
 
 step Fish until Fishing 255 · Fishing: Professions tab (K by default)
@@ -1038,7 +1039,7 @@ step Put Nightcrawlers on the pole
   use 6530 anywhere
 
 step Fish until Fishing 300 · Fishing: Professions tab (K by default)
-  tip Fishing 300 first: the next waters need it.
+  tip Fishing 300 first: the guide ends with Cooking.
   area Feralas "Verdantis River" lvl 40 count 5 lap 300 gain 2.2 items 13758 skill 250 at 62.2,53.1 62.9,53.1 64.0,51.8 62.6,49.4 61.5,52.6
   area Western Plaguelands "Darrowmere Lake" lvl 51 count 1 lap 300 gain 2.2 items 13758 skill 250 at 65.3,90.4 81.3,68.7 81.7,66.5 81.7,65.6 74.9,57.2 65.0,67.2 59.2,77.4 59.9,83.2
   area Western Plaguelands "Thondroril River" lvl 51 count 1 lap 300 gain 2.2 items 13758 skill 250 at 70.3,51.5 70.5,45.0 70.2,39.4 66.7,33.9 66.0,32.8 64.5,30.5 70.1,51.5

@@ -9516,6 +9516,8 @@ t.guides["forever/professions/alchemy"] = (function() return {
 		["Learn {skill:171}"] = "學習{skill:171}",
 } end)()
 t.guides["forever/professions/blacksmithing"] = (function() return {
+		["Final once you finish its dungeon quest."] = "完成其地城任務後即為最終選擇。",
+		["Final once you finish its quest. Unlearning {skill:164} resets it."] = "完成其任務後即為最終選擇。遺忘{skill:164}可將其重置。",
 		["Learn {skill:164}"] = "學習{skill:164}",
 } end)()
 t.guides["forever/professions/cooking"] = (function() return {
@@ -9525,6 +9527,7 @@ t.guides["forever/professions/enchanting"] = (function() return {
 		["Learn {skill:333}"] = "學習{skill:333}",
 } end)()
 t.guides["forever/professions/engineering"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:202} resets it."] = "完成其任務後即為最終選擇。遺忘{skill:202}可將其重置。",
 		["Learn {skill:202}"] = "學習{skill:202}",
 } end)()
 t.guides["forever/professions/first-aid"] = (function() return {
@@ -9542,13 +9545,24 @@ t.guides["forever/professions/herbalism"] = (function() return {
 		["Learn {skill:182}"] = "學習{skill:182}",
 } end)()
 t.guides["forever/professions/leatherworking"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:165} resets it."] = "完成其任務後即為最終選擇。遺忘{skill:165}可將其重置。",
 		["Learn {skill:165}"] = "學習{skill:165}",
 } end)()
 t.guides["forever/professions/mining"] = (function() return {
 		["Learn {skill:186}"] = "學習{skill:186}",
 } end)()
+t.guides["forever/professions/mining-blacksmithing"] = (function() return {
+		["Final once you finish its dungeon quest."] = "完成其地城任務後即為最終選擇。",
+		["Final once you finish its quest. Unlearning {skill:164} resets it."] = "完成其任務後即為最終選擇。遺忘{skill:164}可將其重置。",
+} end)()
+t.guides["forever/professions/mining-engineering"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:202} resets it."] = "完成其任務後即為最終選擇。遺忘{skill:202}可將其重置。",
+} end)()
 t.guides["forever/professions/skinning"] = (function() return {
 		["Learn {skill:393}"] = "學習{skill:393}",
+} end)()
+t.guides["forever/professions/skinning-leatherworking"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:165} resets it."] = "完成其任務後即為最終選擇。遺忘{skill:165}可將其重置。",
 } end)()
 t.guides["forever/professions/tailoring"] = (function() return {
 		["Learn {skill:197}"] = "學習{skill:197}",

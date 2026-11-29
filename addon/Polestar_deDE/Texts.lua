@@ -10766,6 +10766,8 @@ t.guides["forever/professions/alchemy"] = (function() return {
 		["Learn {skill:171}"] = "{skill:171} lernen",
 } end)()
 t.guides["forever/professions/blacksmithing"] = (function() return {
+		["Final once you finish its dungeon quest."] = "Endgültig, sobald du ihre Dungeonquest abschließt.",
+		["Final once you finish its quest. Unlearning {skill:164} resets it."] = "Endgültig, sobald du ihre Quest abschließt. {skill:164} zu verlernen setzt es zurück.",
 		["Learn {skill:164}"] = "{skill:164} lernen",
 } end)()
 t.guides["forever/professions/cooking"] = (function() return {
@@ -10775,6 +10777,7 @@ t.guides["forever/professions/enchanting"] = (function() return {
 		["Learn {skill:333}"] = "{skill:333} lernen",
 } end)()
 t.guides["forever/professions/engineering"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:202} resets it."] = "Endgültig, sobald du ihre Quest abschließt. {skill:202} zu verlernen setzt es zurück.",
 		["Learn {skill:202}"] = "{skill:202} lernen",
 } end)()
 t.guides["forever/professions/first-aid"] = (function() return {
@@ -10792,13 +10795,24 @@ t.guides["forever/professions/herbalism"] = (function() return {
 		["Learn {skill:182}"] = "{skill:182} erlernen",
 } end)()
 t.guides["forever/professions/leatherworking"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:165} resets it."] = "Endgültig, sobald du ihre Quest abschließt. {skill:165} zu verlernen setzt es zurück.",
 		["Learn {skill:165}"] = "Lerne {skill:165}",
 } end)()
 t.guides["forever/professions/mining"] = (function() return {
 		["Learn {skill:186}"] = "{skill:186} erlernen",
 } end)()
+t.guides["forever/professions/mining-blacksmithing"] = (function() return {
+		["Final once you finish its dungeon quest."] = "Endgültig, sobald du ihre Dungeonquest abschließt.",
+		["Final once you finish its quest. Unlearning {skill:164} resets it."] = "Endgültig, sobald du ihre Quest abschließt. {skill:164} zu verlernen setzt es zurück.",
+} end)()
+t.guides["forever/professions/mining-engineering"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:202} resets it."] = "Endgültig, sobald du ihre Quest abschließt. {skill:202} zu verlernen setzt es zurück.",
+} end)()
 t.guides["forever/professions/skinning"] = (function() return {
 		["Learn {skill:393}"] = "Lerne {skill:393}",
+} end)()
+t.guides["forever/professions/skinning-leatherworking"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:165} resets it."] = "Endgültig, sobald du ihre Quest abschließt. {skill:165} zu verlernen setzt es zurück.",
 } end)()
 t.guides["forever/professions/tailoring"] = (function() return {
 		["Learn {skill:197}"] = "Lerne {skill:197}",

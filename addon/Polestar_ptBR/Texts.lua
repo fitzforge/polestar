@@ -9514,6 +9514,8 @@ t.guides["forever/professions/alchemy"] = (function() return {
 		["Learn {skill:171}"] = "Aprender {skill:171}",
 } end)()
 t.guides["forever/professions/blacksmithing"] = (function() return {
+		["Final once you finish its dungeon quest."] = "Definitiva ao concluir a missão de masmorra.",
+		["Final once you finish its quest. Unlearning {skill:164} resets it."] = "Definitiva ao concluir a missão. Desaprender {skill:164} a reinicia.",
 		["Learn {skill:164}"] = "Aprender {skill:164}",
 } end)()
 t.guides["forever/professions/cooking"] = (function() return {
@@ -9523,6 +9525,7 @@ t.guides["forever/professions/enchanting"] = (function() return {
 		["Learn {skill:333}"] = "Aprender {skill:333}",
 } end)()
 t.guides["forever/professions/engineering"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:202} resets it."] = "Definitiva ao concluir a missão. Desaprender {skill:202} a reinicia.",
 		["Learn {skill:202}"] = "Aprender {skill:202}",
 } end)()
 t.guides["forever/professions/first-aid"] = (function() return {
@@ -9540,13 +9543,24 @@ t.guides["forever/professions/herbalism"] = (function() return {
 		["Learn {skill:182}"] = "Aprenda {skill:182}",
 } end)()
 t.guides["forever/professions/leatherworking"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:165} resets it."] = "Definitiva ao concluir a missão. Desaprender {skill:165} a reinicia.",
 		["Learn {skill:165}"] = "Aprender {skill:165}",
 } end)()
 t.guides["forever/professions/mining"] = (function() return {
 		["Learn {skill:186}"] = "Aprenda {skill:186}",
 } end)()
+t.guides["forever/professions/mining-blacksmithing"] = (function() return {
+		["Final once you finish its dungeon quest."] = "Definitiva ao concluir a missão de masmorra.",
+		["Final once you finish its quest. Unlearning {skill:164} resets it."] = "Definitiva ao concluir a missão. Desaprender {skill:164} a reinicia.",
+} end)()
+t.guides["forever/professions/mining-engineering"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:202} resets it."] = "Definitiva ao concluir a missão. Desaprender {skill:202} a reinicia.",
+} end)()
 t.guides["forever/professions/skinning"] = (function() return {
 		["Learn {skill:393}"] = "Aprender {skill:393}",
+} end)()
+t.guides["forever/professions/skinning-leatherworking"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:165} resets it."] = "Definitiva ao concluir a missão. Desaprender {skill:165} a reinicia.",
 } end)()
 t.guides["forever/professions/tailoring"] = (function() return {
 		["Learn {skill:197}"] = "Aprender {skill:197}",

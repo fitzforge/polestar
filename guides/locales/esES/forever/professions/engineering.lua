@@ -251,7 +251,6 @@ return {
 	["Craft 15 Explosive Sheeps until 175"] = "",
 	-- {quest:3526} Goblin Engineering
 	["{quest:3526} at 200 asks for 5 of these."] = "",
-	["Goblin {skill:202} at 200 asks for 5 of these."] = "",
 
 	-- Step 57: Get 122 Solid Stone
 	-- {item:7912} Solid Stone

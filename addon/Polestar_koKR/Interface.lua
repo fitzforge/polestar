@@ -6348,6 +6348,7 @@ L["1 herb"] = "약초 1개"
 L["1 pool"] = "물고기 떼 1개"
 L["1 vein"] = "광맥 1개"
 L["level %d-%d"] = "레벨 %d-%d"
+-- L["Click to pick it"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "%2$s, %1$s 근처"

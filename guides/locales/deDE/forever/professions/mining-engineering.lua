@@ -53,9 +53,8 @@ return {
 	["Smelting needs a forge."] = "",
 	["Forge"] = "",
 
-	-- Step 10: Smelt 34 Copper Bars
+	-- Step 10: Smelt 34 Copper Bars · Professions tab (K by default)
 	-- plural, as words: Copper Bars = {item:2840} Copper Bar
-	["Smelt 34 Copper Bars"] = "",
 	["Smelt 34 Copper Bars · Professions tab (K by default)"] = "",
 
 	-- Step 11: Learn Handful of Copper Bolts
@@ -100,9 +99,8 @@ return {
 	-- {item:2770} Copper Ore
 	["Mine 28 {item:2770}"] = "",
 
-	-- Step 22: Smelt 28 Copper Bars
+	-- Step 22: Smelt 28 Copper Bars · Professions tab (K by default)
 	-- plural, as words: Copper Bars = {item:2840} Copper Bar
-	["Smelt 28 Copper Bars"] = "",
 	["Smelt 28 Copper Bars · Professions tab (K by default)"] = "",
 
 	-- Step 23: Train Journeyman Engineering
@@ -123,11 +121,10 @@ return {
 	-- {skill:186} Mining
 	["The next crafts need {skill:186} 65."] = "",
 
-	-- Step 28: Mine Copper, Incendicite and Tin until Mining 125
+	-- Step 28: Mine Copper and Tin until Mining 125
 	-- {skill:186} Mining
-	["Mine Copper, Incendicite and Tin until {skill:186} 125"] = "",
-
 	["Mine Copper and Tin until {skill:186} 125"] = "",
+
 	-- Step 29: Learn Smelt Bronze
 	-- {spell:2659} Smelt Bronze
 	["Learn {spell:2659}"] = "",
@@ -202,19 +199,16 @@ return {
 	-- {skill:186} Mining
 	["Taught at {skill:186} 65, earlier in the guide."] = "",
 
-	-- Step 47: Smelt 25 Copper Bars
+	-- Step 47: Smelt 25 Copper Bars · Professions tab (K by default)
 	-- plural, as words: Copper Bars = {item:2840} Copper Bar
-	["Smelt 25 Copper Bars"] = "",
-
-	-- Step 48: Smelt 25 Tin Bars
-	-- plural, as words: Tin Bars = {item:3576} Tin Bar
-	["Smelt 25 Tin Bars"] = "",
-
-	-- Step 49: Smelt 25 Bronze Bars
-	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
-	["Smelt 25 Bronze Bars"] = "",
 	["Smelt 25 Copper Bars · Professions tab (K by default)"] = "",
+
+	-- Step 48: Smelt 25 Tin Bars · Professions tab (K by default)
+	-- plural, as words: Tin Bars = {item:3576} Tin Bar
 	["Smelt 25 Tin Bars · Professions tab (K by default)"] = "",
+
+	-- Step 49: Smelt 25 Bronze Bars · Professions tab (K by default)
+	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
 	["Smelt 25 Bronze Bars · Professions tab (K by default)"] = "",
 
 	-- Step 50: Learn Bronze Tube
@@ -251,9 +245,8 @@ return {
 	-- plural, as words: Standard Scopes = {spell:3978} Standard Scope
 	["Craft 10 Standard Scopes until 135"] = "",
 
-	-- Step 58: Mine Tin and Iron until Mining 155
+	-- Step 58: Mine Tin, Silver and Iron until Mining 155
 	-- {skill:186} Mining
-	["Mine Tin and Iron until {skill:186} 155"] = "",
 	["Mine Tin, Silver and Iron until {skill:186} 155"] = "",
 
 	-- Step 59: Mine 40 Heavy Stone
@@ -272,19 +265,16 @@ return {
 	-- {item:2770} Copper Ore · {item:2771} Tin Ore
 	["Mine 15 {item:2770} and 15 {item:2771}"] = "",
 
-	-- Step 65: Smelt 15 Copper Bars
+	-- Step 65: Smelt 15 Copper Bars · Professions tab (K by default)
 	-- plural, as words: Copper Bars = {item:2840} Copper Bar
-	["Smelt 15 Copper Bars"] = "",
-
-	-- Step 66: Smelt 15 Tin Bars
-	-- plural, as words: Tin Bars = {item:3576} Tin Bar
-	["Smelt 15 Tin Bars"] = "",
-
-	-- Step 67: Smelt 15 Bronze Bars
-	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
-	["Smelt 15 Bronze Bars"] = "",
 	["Smelt 15 Copper Bars · Professions tab (K by default)"] = "",
+
+	-- Step 66: Smelt 15 Tin Bars · Professions tab (K by default)
+	-- plural, as words: Tin Bars = {item:3576} Tin Bar
 	["Smelt 15 Tin Bars · Professions tab (K by default)"] = "",
+
+	-- Step 67: Smelt 15 Bronze Bars · Professions tab (K by default)
+	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
 	["Smelt 15 Bronze Bars · Professions tab (K by default)"] = "",
 
 	-- Step 68: Learn Heavy Blasting Powder
@@ -345,10 +335,8 @@ return {
 	-- {quest:3526} Goblin Engineering
 	["{quest:3526} at 200 asks for 5 of these."] = "",
 
-	-- Step 91: Mine Incendicite, Tin, Silver and Iron until Mining 175
+	-- Step 91: Mine Tin, Silver and Iron until Mining 175
 	-- {skill:186} Mining
-	["Mine Incendicite, Tin, Silver and Iron until {skill:186} 175"] = "",
-	["Goblin {skill:202} at 200 asks for 5 of these."] = "",
 	["Mine Tin, Silver and Iron until {skill:186} 175"] = "",
 	-- {skill:186} Mining
 	["The next crafts need {skill:186} 175."] = "",
@@ -419,14 +407,12 @@ return {
 	-- {skill:186} Mining
 	["Taught at {skill:186} 165, earlier in the guide."] = "",
 
-	-- Step 107: Smelt 4 Iron Bars
+	-- Step 107: Smelt 4 Iron Bars · Professions tab (K by default)
 	-- plural, as words: Iron Bars = {item:3575} Iron Bar
-	["Smelt 4 Iron Bars"] = "",
-
-	-- Step 108: Smelt 4 Steel Bars
-	-- plural, as words: Steel Bars = {item:3859} Steel Bar
-	["Smelt 4 Steel Bars"] = "",
 	["Smelt 4 Iron Bars · Professions tab (K by default)"] = "",
+
+	-- Step 108: Smelt 4 Steel Bars · Professions tab (K by default)
+	-- plural, as words: Steel Bars = {item:3859} Steel Bar
 	["Smelt 4 Steel Bars · Professions tab (K by default)"] = "",
 
 	-- Step 109: Learn Gyromatic Micro-Adjustor
@@ -444,9 +430,8 @@ return {
 	-- plural, as words: Iron Grenades = {spell:3962} Iron Grenade
 	["For 3 Iron Grenades."] = "",
 
-	-- Step 115: Smelt 3 Iron Bars
+	-- Step 115: Smelt 3 Iron Bars · Professions tab (K by default)
 	-- plural, as words: Iron Bars = {item:3575} Iron Bar
-	["Smelt 3 Iron Bars"] = "",
 	["Smelt 3 Iron Bars · Professions tab (K by default)"] = "",
 
 	-- Step 116: Get 3 Silk Cloth
@@ -471,9 +456,8 @@ return {
 	-- {skill:186} Mining
 	["Taught at {skill:186} 175, earlier in the guide."] = "",
 
-	-- Step 124: Smelt 18 Mithril Bars
+	-- Step 124: Smelt 18 Mithril Bars · Professions tab (K by default)
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
-	["Smelt 18 Mithril Bars"] = "",
 	["Smelt 18 Mithril Bars · Professions tab (K by default)"] = "",
 
 	-- Step 125: Learn Mithril Tube
@@ -798,9 +782,9 @@ return {
 	-- plural, as words: Unstable Triggers = {item:10560} Unstable Trigger
 	["For 21 Unstable Triggers."] = "",
 
-	-- Step 220: Smelt 21 Mithril Bars
+	-- Step 220: Smelt 21 Mithril Bars · Professions tab (K by default)
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
-	["Smelt 21 Mithril Bars"] = "",
+	["Smelt 21 Mithril Bars · Professions tab (K by default)"] = "",
 
 	-- Step 221: Get 21 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
@@ -815,53 +799,48 @@ return {
 	["Learn {spell:12591}"] = "",
 
 	-- Step 225: Craft 21 Unstable Triggers · keep 20 for the bombs at 238
-	["Mine 21 {item:3858}"] = "",
-	["Smelt 21 Mithril Bars · Professions tab (K by default)"] = "",
 	-- plural, as words: Unstable Triggers = {item:10560} Unstable Trigger
 	["Craft 21 Unstable Triggers · keep 20 for the bombs at 238"] = "",
 	-- {skill:202} Engineering
 	["They take {skill:202} to about 215."] = "",
 
-	-- Step 226: Mine 120 Mithril Ore
+	-- Step 226: Mine Mithril, Dark Iron, Truesilver and Small Thorium until Mining 275
+	-- {object:147516} Dark Iron · {skill:186} Mining
 	["Mine Mithril, {object:147516}, Truesilver and Small Thorium until {skill:186} 275"] = "",
+
+	-- Step 227: Mine 120 Mithril Ore
 	-- {item:3858} Mithril Ore
 	["Mine 120 {item:3858}"] = "",
 	-- plural, as words: Mithril Casings = {item:10561} Mithril Casing
 	["For 40 Mithril Casings."] = "",
 
-	-- Step 229: Smelt 120 Mithril Bars
+	-- Step 230: Smelt 120 Mithril Bars · Professions tab (K by default)
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
-	["Smelt 120 Mithril Bars"] = "",
+	["Smelt 120 Mithril Bars · Professions tab (K by default)"] = "",
 
-	-- Step 230: Learn Mithril Casing
+	-- Step 231: Learn Mithril Casing
 	-- {spell:12599} Mithril Casing
 	["Learn {spell:12599}"] = "",
 
-	-- Step 232: Craft 40 Mithril Casings · keep them for the bombs at 238
-	["Smelt 120 Mithril Bars · Professions tab (K by default)"] = "",
+	-- Step 233: Craft 40 Mithril Casings · keep them for the bombs at 238
 	-- plural, as words: Mithril Casings = {item:10561} Mithril Casing
 	["Craft 40 Mithril Casings · keep them for the bombs at 238"] = "",
 	-- {skill:202} Engineering
 	["They take {skill:202} to about 238."] = "",
 
-	-- Step 233: Learn Hi-Explosive Bomb
+	-- Step 234: Learn Hi-Explosive Bomb
 	-- {spell:12619} Hi-Explosive Bomb
 	["Learn {spell:12619}"] = "",
 
-	-- Step 235: Craft 20 Hi-Explosive Bombs until 250
+	-- Step 236: Craft 20 Hi-Explosive Bombs until 250
 	-- plural, as words: Hi-Explosive Bombs = {item:10562} Hi-Explosive Bomb
 	["Craft 20 Hi-Explosive Bombs until 250"] = "",
 
-	-- Step 236: Mine Mithril, Truesilver and Small Thorium until Mining 275
+	-- Step 237: Mine Truesilver, Small Thorium and Rich Thorium until Mining 300
 	-- {skill:186} Mining
-	["Mine Mithril, Truesilver and Small Thorium until {skill:186} 275"] = "",
-
-	-- Step 237: Mine Dark Iron, Truesilver, Small Thorium and Rich Thorium until Mining 300
-	-- {object:147516} Dark Iron · {skill:186} Mining
-	["Mine {object:147516}, Truesilver, Small Thorium and Rich Thorium until {skill:186} 300"] = "",
+	["Mine Truesilver, Small Thorium and Rich Thorium until {skill:186} 300"] = "",
 
 	-- Step 238: Mine 88 Dense Stone
-	["Mine Truesilver, Small Thorium and Rich Thorium until {skill:186} 300"] = "",
 	-- {item:12365} Dense Stone
 	["Mine 88 {item:12365}"] = "",
 	-- {item:15992} Dense Blasting Powder
@@ -891,9 +870,9 @@ return {
 	-- {skill:186} Mining
 	["Taught at {skill:186} 250, earlier in the guide."] = "",
 
-	-- Step 245: Smelt 84 Thorium Bars
+	-- Step 245: Smelt 84 Thorium Bars · Professions tab (K by default)
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
-	["Smelt 84 Thorium Bars"] = "",
+	["Smelt 84 Thorium Bars · Professions tab (K by default)"] = "",
 
 	-- Step 246: Get 28 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
@@ -908,7 +887,6 @@ return {
 	["Buy {item:16042} · {npc:3413}"] = "",
 
 	-- Step 249: Use Schematic: Thorium Widget
-	["Smelt 84 Thorium Bars · Professions tab (K by default)"] = "",
 	-- {item:16042} Schematic: Thorium Widget
 	["Use {item:16042}"] = "",
 	-- {item:15994} Thorium Widget
@@ -937,24 +915,23 @@ return {
 	-- {item:15997} Thorium Shells
 	["For 14 {item:15997}."] = "",
 
-	-- Step 257: Smelt 28 Thorium Bars
+	-- Step 257: Smelt 28 Thorium Bars · Professions tab (K by default)
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
-	["Smelt 28 Thorium Bars"] = "",
+	["Smelt 28 Thorium Bars · Professions tab (K by default)"] = "",
 
 	-- Step 259: Craft 14 Thorium Shells until 300
 	-- {item:15997} Thorium Shells
 	["Craft 14 {item:15997} until 300"] = "",
 
 	-- Step 260: Mine 90 Thorium Ore
-	["Smelt 28 Thorium Bars · Professions tab (K by default)"] = "",
 	-- {item:10620} Thorium Ore
 	["Mine 90 {item:10620}"] = "",
 	-- plural, as words: Thorium Tubes = {item:16000} Thorium Tube
 	["For 15 Thorium Tubes."] = "",
 
-	-- Step 263: Smelt 90 Thorium Bars
+	-- Step 263: Smelt 90 Thorium Bars · Professions tab (K by default)
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
-	["Smelt 90 Thorium Bars"] = "",
+	["Smelt 90 Thorium Bars · Professions tab (K by default)"] = "",
 
 	-- Step 264: Buy Schematic: Thorium Tube · Xizzer Fizzbolt or Kor'gar
 	-- {item:16047} Schematic: Thorium Tube · {npc:11185} Xizzer Fizzbolt · {npc:260565} Kor'gar
@@ -965,7 +942,6 @@ return {
 	["Buy {item:16047} · {npc:11185}"] = "",
 
 	-- Step 266: Use Schematic: Thorium Tube
-	["Smelt 90 Thorium Bars · Professions tab (K by default)"] = "",
 	-- {item:16047} Schematic: Thorium Tube
 	["Use {item:16047}"] = "",
 	-- {item:16000} Thorium Tube

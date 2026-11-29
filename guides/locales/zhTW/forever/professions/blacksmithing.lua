@@ -215,7 +215,6 @@ return {
 	-- Step 50: Craft 17 Mithril Plate Pants until 210
 	-- {item:7920} Mithril Plate Pants
 	["Craft 17 {item:7920} until 210"] = "",
-	["Armorsmith or Weaponsmith opens at 200 and level 40."] = "",
 
 	-- Step 51: Choose your specialisation
 	["Choose your specialisation"] = "",
@@ -611,7 +610,6 @@ return {
 	["Get 24 {item:4234}"] = "",
 
 	-- Step 163: Craft 6 Heavy Mithril Axes until 215
-	["Learn {spell:9993}"] = "",
 	-- plural, as words: Heavy Mithril Axes = {item:7941} Heavy Mithril Axe
 	["Craft 6 Heavy Mithril Axes until 215"] = "",
 	["The Weaponsmithing quest asks for 2 of these."] = "",

@@ -926,12 +926,16 @@ step Get 18 Mithril Bars
   when !has 10559 x6
   tip For 6 Mithril Tubes.
   collect 3860 x18 gather Mining 175
-  loop Badlands lvl 45 lap 633 yield 5.9 r 60 at 8.6,90.3 7.5,95.6 15.1,92.1 15.7,87.0 42.2,80.0 34.4,23.3 15.6,35.2 12.1,35.1 14.3,39.8 7.6,73.3 6.1,77.3 4.0,80.4
-  loop Desolace lvl 43 lap 627 yield 4.7 r 60 at 29.3,57.8 27.1,58.2 29.3,61.8 30.7,60.4 31.6,65.6 34.5,67.2 54.9,79.6 55.4,73.8 36.4,60.2 33.1,61.7 33.0,53.0 31.2,52.2
-  loop Alterac Mountains lvl 37 lap 628 yield 4.7 only Alliance r 60 at 50.9,44.2 53.6,48.5 37.0,73.7 32.3,65.0 30.8,56.5 33.3,43.9 35.6,39.7 37.9,32.5 42.8,34.7 45.6,40.6 48.1,33.1 52.7,36.8
-  loop The Hinterlands lvl 51 lap 718 yield 4.3 r 60 at 54.9,67.3 52.1,65.4 33.7,65.0 37.1,67.5 57.9,84.2 72.6,61.9 65.5,41.2 59.1,41.5 57.0,43.1 66.8,52.4 64.4,64.2 56.6,68.6
-  loop Stonetalon Mountains lvl 28 lap 616 yield 2.3 r 60 at 37.7,69.6 36.4,76.2 33.6,75.7 29.0,73.7 25.9,70.8 26.8,67.0 29.8,66.3 27.1,63.2 30.1,59.8 32.6,58.9 35.9,61.4 34.9,66.7
-  loop Alterac Mountains lvl 38 lap 641 yield 4.1 only Horde r 60 at 50.9,44.2 53.2,48.4 54.1,45.6 55.1,40.6 52.7,36.8 48.0,33.1 42.8,34.7 37.9,32.5 35.6,39.7 33.3,43.9 39.5,38.0 45.4,39.8
+  area The Hinterlands "Skulk Rock" lvl 50 count 7 lap 710 yield 6.1 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 73.0,67.6 74.8,67.2 80.3,64.3 83.8,50.5 81.5,42.2 69.1,33.6 60.4,33.3 56.1,34.8 49.2,48.2 53.6,54.9
+  area Feralas "The Writhing Deep" lvl 45 count 4 lap 623 yield 4.1 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 76.9,67.2 79.6,65.7 79.3,63.0 76.1,55.3 71.9,52.4 64.5,51.7 58.5,55.7 61.0,57.9 72.7,65.1
+  area Badlands "Camp Cagg" lvl 44 count 4 lap 622 yield 3.9 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.2,93.2 26.4,77.5 23.6,72.2 18.7,68.8 7.2,71.6 3.0,79.4 6.0,96.9
+  area Alterac Mountains "Crushridge Hold" lvl 35 count 7 lap 635 yield 3.1 items 2772,7912 only Alliance respawn 600 nodes "Mithril Deposit" at 25.9,56.6 54.3,51.9 67.4,41.4 65.4,34.6 45.1,27.0 39.4,29.7 37.0,31.7 31.8,39.8 25.2,52.2
+  area Alterac Mountains "The Uplands" lvl 34 count 5 lap 625 yield 2.3 items 2772,7912 only Alliance respawn 600 nodes "Mithril Deposit" at 26.0,56.7 54.1,52.0 67.4,41.7 65.5,34.9 59.5,23.1 50.6,16.8 44.1,13.7 26.1,51.8
+  area Stonetalon Mountains "The Charred Vale" lvl 23 count 2 lap 610 yield 1.6 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 36.8,76.9 38.4,69.3 38.6,64.9 36.3,60.7 29.9,58.9 26.6,62.7 25.3,71.0 28.6,74.4 31.8,76.0
+  area Badlands "Camp Cagg" lvl 44 count 5 lap 623 yield 4.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.1,93.3 26.4,77.6 23.6,72.3 18.7,68.8 9.0,63.6 3.0,79.5 6.1,96.9
+  area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 631 yield 3.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9
+  area Tanaris "The Gaping Chasm" lvl 49 count 4 lap 621 yield 2.9 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 50.4,79.8 55.7,78.4 58.8,75.6 58.4,68.5 57.1,67.1 52.0,63.2 49.1,66.5 48.4,70.9 47.4,78.8
+  area Alterac Mountains "Crushridge Hold" near lvl 30 count 1 lap 605 yield 0.5 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 61.2,57.5 64.4,55.7 45.0,41.0 48.1,44.9 53.6,52.2
   auction 3860 x18
 
 step Learn Mithril Tube
@@ -989,13 +993,17 @@ step Get 6 Bronze Bars
   when !knows 20219
   tip For 1 Bronze Tube.
   collect 2841 x6 gather Mining 65
-  loop Zephras Isle lvl 5 lap 310 yield 72.8 live r 60 at 37.6,25.4 35.7,23.1 36.7,22.7 37.8,23.9 39.5,26.7 40.6,27.8 38.6,28.4 37.2,30.2
-  loop Teldrassil lvl 11 lap 569 yield 85.0 only Alliance r 60 at 56.9,26.3 56.0,25.0 56.2,28.8 51.4,49.1 52.3,51.7 54.5,51.9 52.9,49.3 56.8,31.9 57.7,29.1 58.2,27.2
-  loop Dun Morogh lvl 5 lap 333 yield 31.6 only Alliance r 60 at 27.3,80.1 28.7,83.0 30.1,80.5 29.6,75.7 27.1,63.9 26.7,66.0 26.4,67.8 19.7,75.4 22.0,79.3
-  loop Elwynn Forest lvl 10 lap 564 yield 32.6 only Alliance r 60 at 61.1,50.5 60.3,64.5 59.6,78.1 56.6,79.7 50.7,85.2 38.0,50.8 42.8,49.6 44.9,43.0 45.1,33.8 49.0,28.1 50.6,26.9 55.6,35.4
-  loop Durotar lvl 8 lap 399 yield 31.4 only Horde r 60 at 45.6,70.8 44.6,69.6 43.0,71.6 40.3,70.7 40.2,68.6 40.0,65.9 41.6,66.2 41.1,61.4 45.4,50.0 48.3,49.2 43.5,61.6 45.8,66.6
-  loop Tirisfal Glades lvl 11 lap 379 yield 27.6 only Horde r 60 at 23.8,59.5 24.0,57.9 28.1,47.0 29.7,42.5 30.8,45.5 33.5,52.8 32.2,55.8 33.4,69.7 30.8,72.6 29.3,63.8 25.2,60.2
-  loop Mulgore lvl 8 lap 540 yield 23.6 only Horde r 60 at 41.8,79.8 33.5,58.2 31.6,60.9 34.0,66.5 33.2,70.1 34.1,72.7 32.9,76.2 33.7,81.2 34.6,79.8 41.2,82.0 49.0,92.8 49.2,87.7
+  area Zephras Isle "Thendal Grove" lvl 3 count 54 lap 694 yield 107.0 items 2770,2835 only Skyborne live starter respawn 120 nodes "Copper Vein,Poor Copper Vein" at 38.7,41.5 46.4,30.6 45.1,23.3 36.4,22.1 35.1,22.2 34.9,22.9 34.5,33.8
+  area Teldrassil "Dolanaar" near lvl 7 count 31 lap 453 yield 55.0 items 2770,2835 only Alliance respawn 300 nodes "Large Chunk of Amber" at 55.3,53.4 55.4,51.7 55.3,51.4 53.9,47.9 51.8,47.6 45.6,51.2 45.5,52.4
+  area Dun Morogh "Coldridge Valley" lvl 3 count 23 lap 471 yield 46.2 items 2770,2835 only Alliance starter respawn 246 nodes "Copper Vein,Poor Copper Vein" at 28.9,83.9 30.9,82.8 31.0,81.8 28.7,58.0 24.8,56.1 19.2,73.2 19.1,75.4 19.7,77.8 21.6,79.9 23.0,81.1
+  area Elwynn Forest "Northshire Valley" lvl 3 count 12 lap 408 yield 22.8 items 2770,2835 only Alliance starter respawn 276 nodes "Copper Vein,Poor Copper Vein" at 57.8,57.8 58.0,39.5 56.6,34.9 54.6,32.4 47.1,30.8 43.6,33.4 36.5,51.4
+  area Elwynn Forest "Northshire Valley" lvl 1 count 9 lap 349 yield 17.6 items 2770,2835 only Alliance starter respawn 276 nodes "Copper Vein,Poor Copper Vein" at 37.9,51.6 49.0,51.0 57.9,46.7 56.7,35.1 54.8,32.6 50.4,30.1 44.5,32.8 43.5,33.5 36.6,51.5
+  area Teldrassil "Lake Al'Ameth" lvl 1 count 10 lap 351 yield 18.4 items 2770,2835 only Alliance starter respawn 300 nodes "Large Chunk of Amber" at 65.4,73.5 71.8,65.4 72.3,59.7 71.7,50.9 71.5,50.7 71.2,50.7 64.7,72.8
+  area Tirisfal Glades "Deathknell" lvl 3 count 18 lap 513 yield 36.0 items 2770,2835 only Horde starter respawn 245 nodes "Copper Vein,Poor Copper Vein" at 30.2,74.0 36.8,72.0 42.0,69.8 42.7,66.4 39.1,52.7 38.0,52.1 22.9,58.8 23.0,60.1 29.1,72.5
+  area Durotar "Razormane Grounds" lvl 3 count 22 lap 670 yield 43.6 items 2770,2835 only Horde starter respawn 260 nodes "Copper Vein,Poor Copper Vein" at 39.6,67.1 45.5,66.9 46.3,66.7 47.7,63.9 50.0,50.6 48.8,48.3 39.3,39.4 35.7,43.6 38.8,63.6
+  area Mulgore "Red Cloud Mesa" lvl 3 count 16 lap 642 yield 32.4 items 2770,2835 only Horde starter respawn 278 nodes "Copper Vein,Poor Copper Vein" at 57.3,95.0 60.2,90.0 61.7,82.0 60.8,77.3 56.4,74.1 50.6,72.9 43.4,72.1 32.3,75.9 33.1,81.1 42.9,94.4
+  area Durotar "Valley of Trials" lvl 1 count 9 lap 543 yield 18.0 items 2770,2835 only Horde starter respawn 260 nodes "Copper Vein,Poor Copper Vein" at 54.4,80.2 56.3,66.9 47.3,58.4 40.8,58.0 39.8,60.1 41.0,73.2
+  area Tirisfal Glades "Deathknell" lvl 1 count 10 lap 367 yield 19.6 items 2770,2835 only Horde starter respawn 245 nodes "Copper Vein,Poor Copper Vein" at 30.0,73.9 36.8,71.9 40.7,62.2 39.0,52.6 37.9,51.9 33.6,51.8 28.3,60.0 28.3,69.2 28.6,71.4 28.9,72.3
   auction 2841 x6
 
 step Get 1 Weak Flux
@@ -1021,24 +1029,30 @@ step Get 6 Iron Bars
   when !knows 20219
   tip For 2 Iron Struts.
   collect 3575 x6 gather Mining 125
-  loop Alterac Mountains lvl 37 lap 631 yield 5.2 only Alliance r 60 at 52.4,46.3 52.9,49.8 37.6,67.0 33.7,55.3 31.8,53.6 33.2,47.2 32.9,39.9 39.5,38.0 40.2,30.7 47.9,33.2 45.2,39.2 49.8,44.0
-  loop Thousand Needles lvl 31 lap 624 yield 3.7 only Alliance r 60 at 26.9,53.2 26.3,55.7 16.6,40.9 21.8,41.2 23.7,44.8 26.4,47.0 28.8,49.0 30.1,45.9 33.0,51.2 35.9,50.7 37.0,54.3 34.4,53.4
-  loop Badlands lvl 42 lap 637 yield 3.6 only Alliance r 60 at 15.6,35.0 12.1,35.1 14.3,39.8 23.9,66.4 15.1,81.7 20.8,82.2 42.2,79.6 44.3,75.3 45.4,84.6 64.3,70.4 62.4,63.8 34.4,23.3
-  loop Wetlands lvl 32 lap 619 yield 3.1 only Alliance r 60 at 69.5,28.9 63.0,25.2 61.5,24.0 53.2,52.1 49.4,52.2 48.6,50.3 41.9,46.2 38.1,45.4 46.7,62.8 50.6,61.9 69.6,33.2 67.9,31.6
-  loop Stranglethorn Vale lvl 35 lap 617 yield 2.2 only Alliance r 60 at 46.2,7.4 30.5,7.6 27.0,10.1 27.4,13.6 25.7,15.4 26.3,18.0 27.6,18.0 30.0,17.7 29.3,15.3 31.3,13.8 29.8,12.1 31.3,9.5
-  loop Duskwood lvl 25 lap 611 yield 1.0 only Alliance r 60 at 86.1,48.7 85.5,54.0 84.1,58.3 82.7,53.0 79.5,40.5 82.9,35.9
-  loop Badlands lvl 42 lap 628 yield 5.0 only Horde r 60 at 15.6,34.9 14.8,48.6 15.0,54.5 20.2,63.0 23.7,61.3 34.9,53.0 42.2,78.9 22.6,73.3 18.5,74.8 18.0,70.3 12.9,58.9 10.8,55.3
-  loop Thousand Needles lvl 31 lap 715 yield 5.5 only Horde r 60 at 26.9,53.2 26.3,55.7 11.1,38.5 10.1,36.0 10.9,32.2 23.9,23.4 34.6,26.9 42.6,33.4 44.7,39.2 53.9,45.6 55.6,49.6 35.9,50.7
-  loop Riverglades lvl 39 lap 310 yield 2.0 only Horde live r 60 at 69.3,61.7 71.3,60.1 72.6,58.5 69.9,54.1 70.1,48.8 64.2,48.8 64.4,66.6 65.7,71.9 66.7,68.3 67.8,65.1
-  loop Alterac Mountains lvl 38 lap 641 yield 3.6 only Horde r 60 at 50.9,44.2 53.2,48.4 54.1,45.6 55.1,40.6 52.7,36.8 48.0,33.1 42.8,34.7 37.9,32.5 35.6,39.7 33.3,43.9 39.5,38.0 45.4,39.8
+  area Badlands "Valley of Fangs" lvl 40 count 7 lap 634 yield 6.0 items 2772,2838 only Alliance respawn 600 nodes "Iron Deposit" at 20.3,83.9 42.5,66.3 50.6,58.3 52.7,52.8 53.3,45.8 36.2,37.5 15.1,31.4 11.2,33.9 8.0,66.0
+  area Arathi Highlands "Boulderfist Hall" lvl 36 count 7 lap 693 yield 6.0 items 2772,2838 only Alliance respawn 562 nodes "Iron Deposit" at 66.9,83.1 68.3,80.0 71.7,71.5 73.4,66.8 74.6,63.4 74.5,46.6 58.3,33.1 47.5,64.2 52.8,81.1 53.6,81.5
+  area Duskwood "Brightwood Grove" lvl 30 count 11 lap 951 yield 5.4 items 2772,2771 only Alliance respawn 600 nodes "Iron Deposit" at 62.9,86.0 74.4,81.8 80.7,77.3 83.6,71.8 89.2,51.4 85.9,31.3 81.8,27.3 56.4,30.2 45.5,60.3 49.0,80.5
+  area Alterac Mountains "Crushridge Hold" lvl 35 count 7 lap 635 yield 3.5 items 2772,7912 only Alliance respawn 600 nodes "Iron Deposit" at 25.9,56.6 54.3,51.9 67.4,41.4 65.4,34.6 45.1,27.0 39.4,29.7 37.0,31.7 31.8,39.8 25.2,52.2
+  area Duskwood "Brightwood Grove" lvl 18 count 3 lap 613 yield 1.4 items 2772,2838 only Alliance respawn 600 nodes "Iron Deposit" at 58.3,83.0 71.2,79.0 87.8,47.2 86.1,31.5 57.6,36.9 51.5,55.9 56.0,78.1
+  area Stonetalon Mountains "The Charred Vale" lvl 23 count 2 lap 610 yield 0.3 items 7912,3858 only Alliance respawn 600 nodes "Iron Deposit" at 36.8,76.9 38.4,69.3 38.6,64.9 36.3,60.7 29.9,58.9 26.6,62.7 25.3,71.0 28.6,74.4 31.8,76.0
+  area Badlands "Valley of Fangs" lvl 40 count 7 lap 633 yield 6.2 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 25.1,80.0 42.5,66.3 50.6,58.3 53.3,45.8 15.8,33.0 14.1,33.3 9.6,55.3 17.8,76.3
+  area Arathi Highlands "Boulderfist Hall" lvl 36 count 7 lap 624 yield 6.0 items 2772,2838 only Horde respawn 562 nodes "Iron Deposit" at 66.9,83.0 68.3,80.0 71.7,71.4 73.4,66.7 74.6,63.3 74.5,46.6 71.2,48.4 47.5,64.1 52.7,81.0 53.6,81.4
+  area Stranglethorn Vale "Bloodsail Compound" lvl 40 count 4 lap 618 yield 3.2 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 34.4,67.3 37.2,64.3 39.0,61.3 41.3,57.0 40.0,48.9 38.4,48.5 24.8,52.2 24.2,55.1 24.7,61.9 31.2,65.9
+  area Thousand Needles "Highperch" lvl 28 count 3 lap 617 yield 2.9 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 10.0,42.0 16.9,41.8 21.4,38.1 21.8,33.4 14.6,24.5 12.4,24.3 9.8,30.2 9.5,32.5
+  area Ashenvale "Felfire Hill" lvl 18 count 1 lap 607 yield 0.7 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 89.3,79.8 91.3,68.0 79.6,66.6 81.1,78.2 83.7,79.6
+  area Hillsbrad Foothills "Nethander Stead" lvl 20 count 7 lap 731 yield 1.0 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.4,58.5 91.4,39.8 89.6,31.2 67.2,3.0 66.5,2.3 52.5,12.6 48.0,26.5 64.0,56.6
   auction 3575 x6
 
 step Get 1 Gold Bar
   when spec 20219
   when !knows 20219
   tip For 1 Gold Power Core.
-  collect 3577 x1 gather Mining 230 only Alliance
-  loop Alterac Mountains lvl 37 lap 628 yield 0.6 only Alliance r 60 at 50.9,44.2 53.6,48.5 37.0,73.7 32.3,65.0 30.8,56.5 33.3,43.9 35.6,39.7 37.9,32.5 42.8,34.7 45.6,40.6 48.1,33.1 52.7,36.8
+  collect 3577 x1 gather Mining 155
+  area Badlands "Camp Cagg" lvl 44 count 1 lap 605 yield 0.2 items 2772,2838 respawn 600 nodes "Gold Vein" at 8.3,97.7 16.4,92.4 17.4,87.8 16.0,80.5 7.5,71.5 3.3,78.9 6.2,97.1
+  area Badlands "Camp Boff" lvl 38 count 1 lap 606 yield 0.1 items 2772,2838 only Alliance respawn 600 nodes "Gold Vein" at 56.5,77.5 61.8,75.4 65.0,73.7 72.7,68.2 74.0,61.5 59.4,22.9
+  area Alterac Mountains "Crushridge Hold" lvl 35 count 4 lap 618 yield 0.4 items 2772,2838 only Horde respawn 600 nodes "Gold Vein" at 51.9,52.3 54.5,49.9 56.2,40.8 50.8,25.4 41.3,23.5 36.9,31.9
+  area Stranglethorn Vale "Gurubashi Arena" lvl 43 count 4 lap 619 yield 0.3 items 2772,2838 only Horde respawn 600 nodes "Gold Vein" at 44.1,50.0 44.6,49.5 47.1,45.2 47.2,42.9 45.3,37.9 41.9,36.3 30.9,37.8 28.2,40.6 43.4,50.0
+  area Alterac Mountains "The Uplands" lvl 34 count 2 lap 612 yield 0.3 items 2772,2838 only Horde respawn 600 nodes "Gold Vein" at 51.7,52.4 54.2,50.1 65.5,35.3 59.6,23.3 50.5,16.8 43.9,13.8 36.8,32.6
   auction 3577 x1
 
 step Get 2 Medium Leather
@@ -1046,16 +1060,21 @@ step Get 2 Medium Leather
   when !knows 20219
   tip For 2 Bronze Frameworks.
   collect 2319 x2 gather Skinning 50
-  loop Stranglethorn Vale lvl 32 lap 1071 yield 39.1 only Alliance r 80 at 41.2,13.0 43.0,13.0 42.2,10.2 41.2,8.1 39.4,7.5 35.9,7.7 31.5,8.7 33.8,10.1 34.5,13.0 37.0,11.0 39.3,11.4 38.8,14.3
-  loop Wetlands lvl 30 lap 943 yield 32.8 only Alliance r 80 at 69.2,31.6 69.3,28.2 65.1,28.7 66.5,30.7 68.3,36.5 71.0,38.9
-  loop Alterac Mountains lvl 36 lap 1843 yield 52.6 only Alliance r 80 at 40.1,90.9 40.5,95.9 36.1,85.1 30.1,87.4 32.3,82.5 30.0,73.6 30.5,62.2 32.9,67.1 35.5,70.5 39.7,70.4 41.7,64.9 44.1,78.4
-  loop Thousand Needles lvl 32 lap 629 yield 16.6 r 80 at 76.1,56.3 76.9,53.4 73.3,56.2 70.8,55.1 74.7,61.6 77.6,59.8
-  loop Redridge Mountains lvl 18 lap 714 yield 2.1 only Alliance r 80 at 15.4,65.1 18.7,71.9 27.7,79.5 31.5,71.2 33.9,61.1 25.4,60.5 18.5,43.6 17.1,52.5
-  loop Stranglethorn Vale lvl 32 lap 1043 yield 37.7 only Horde r 80 at 41.2,13.0 43.0,13.0 42.2,10.2 40.2,8.1 37.3,8.3 35.9,7.7 31.5,8.7 33.8,10.1 34.5,13.0 37.0,11.0 39.3,11.4 38.8,14.3
-  loop Arathi Highlands lvl 33 lap 643 yield 17.3 only Horde r 80 at 65.3,42.3 62.9,45.8 64.0,50.5 67.1,56.3 70.6,51.0 74.0,48.3 69.1,38.5 69.9,31.0 67.2,34.1 65.7,37.2
-  loop Alterac Mountains lvl 31 lap 543 yield 12.4 only Horde r 80 at 80.0,58.9 76.8,63.7 73.5,67.0 84.3,51.6 90.0,46.5
-  loop The Barrens lvl 18 lap 886 yield 6.0 only Horde r 80 at 44.8,14.2 43.5,14.5 44.1,16.2 45.5,16.9 47.0,14.4 46.8,12.8 45.5,15.3
-  loop Silverpine Forest lvl 17 lap 400 yield 1.5 only Horde r 80 at 51.7,77.7 52.5,81.9 55.0,80.3
+  area Stranglethorn Vale "Rebel Camp" near lvl 30 count 55 lap 1238 yield 39.9 levels 29-30 only Alliance respawn 300 beasts 681:26,683:17,1150:12 at 35.9,15.9 38.8,15.9 43.3,13.8 43.5,12.4 43.4,10.4 41.7,7.7 39.4,5.8 30.9,8.2 31.1,9.8 33.4,13.4
+  area Ashenvale "The Howling Vale" lvl 27 count 52 lap 1206 yield 37.9 levels 26-27 only Alliance respawn 300 beasts 3818:47,3825:5 at 62.5,48.2 64.3,44.5 58.0,30.2 56.8,28.7 54.8,29.5 53.8,31.0 53.1,34.8 53.6,41.0 60.9,47.7
+  area Thousand Needles "The Screeching Canyon" lvl 27 count 32 lap 792 yield 23.3 levels 26-27 only Alliance respawn 300 beasts 4248:25,4124:7 at 36.2,55.7 37.8,51.4 37.7,46.9 28.5,39.1 24.8,36.6 20.8,40.2 20.9,41.5 24.5,46.8 29.6,52.4 34.5,55.0
+  area Wetlands "Black Channel Marsh" lvl 24 count 75 lap 1537 yield 39.2 levels 21-24 only Alliance respawn 300 beasts 1020:25,1417:23,1021:16,1400:11 at 23.7,61.5 32.1,41.6 29.1,32.8 26.9,31.4 15.1,46.1 14.4,47.6 12.7,55.1 13.9,60.6
+  area Darkshore "Remtravel's Excavation" near lvl 18 count 95 lap 1916 yield 9.5 levels 10-17 only Alliance respawn 300 beasts 2323:32,2237:16,2165:15,2187:13,2164:8,2322:5,2069:4,2070:1,2321:1 at 37.5,92.6 40.6,91.4 42.6,90.2 44.3,83.2 44.5,81.2 40.8,75.3 37.7,73.3 30.7,72.4 29.8,74.1 29.6,89.0
+  area Loch Modan "The Loch" near lvl 16 count 14 lap 500 yield 2.4 levels 13-16 only Alliance respawn 300 beasts 1192:11,1693:2,1188:1 at 60.8,45.1 62.5,44.9 66.3,42.7 67.4,40.2 67.2,37.9 63.4,33.5 59.6,35.1 59.0,37.2 59.0,42.5
+  area Redridge Mountains "Lakeshire" near lvl 16 count 22 lap 744 yield 2.6 levels 15-15 only Alliance respawn 300 beasts 547:22 at 28.4,81.4 30.5,80.3 34.7,72.9 49.5,23.8 47.1,8.6 17.6,42.1 16.1,45.7 14.2,53.5 16.8,72.4 24.4,80.5
+  area Darkshore "Remtravel's Excavation" near lvl 17 count 12 lap 471 yield 2.6 levels 16-16 only Alliance respawn 300 beasts 2187:12 at 29.9,89.4 30.6,88.9 33.3,86.6 31.0,72.2 30.1,73.8
+  area Stranglethorn Vale "Nesingwary's Expedition" near lvl 30 count 49 lap 1126 yield 35.5 levels 29-30 only Horde respawn 300 beasts 681:24,683:13,1150:12 at 35.9,15.9 38.8,15.9 43.3,13.8 43.5,12.4 43.4,10.4 41.7,7.7 34.2,7.7 31.0,8.2 31.1,9.8 33.3,13.4
+  area Ashenvale "The Howling Vale" lvl 27 count 42 lap 1010 yield 30.6 levels 26-27 only Horde respawn 300 beasts 3818:39,3825:3 at 63.5,45.8 64.3,44.5 58.1,30.2 56.9,28.7 54.8,29.5 53.8,31.0 53.1,34.9 53.6,41.2 58.3,44.5
+  area Thousand Needles "The Screeching Canyon" lvl 27 count 40 lap 988 yield 28.6 levels 25-27 only Horde respawn 300 beasts 4248:29,4124:8,4126:3 at 40.7,56.7 42.3,52.7 37.7,46.8 28.4,39.1 24.8,36.6 21.8,37.4 20.9,41.5 24.5,46.8 29.4,52.3 36.2,55.7
+  area Desolace "Sargeron" near lvl 30 count 22 lap 614 yield 15.8 levels 30-30 only Horde respawn 300 beasts 4696:22 at 80.4,36.5 79.0,33.1 70.6,23.0 67.3,25.0 68.0,35.3
+  area Stonetalon Mountains "Grimtotem Post" lvl 16 count 13 lap 486 yield 1.6 levels 15-15 only Horde respawn 300 beasts 4008:13 at 77.0,96.8 78.7,95.8 82.9,91.9 83.9,90.4 80.6,84.2 76.0,82.4 72.2,87.9 76.7,96.5
+  area The Barrens "Honor's Stand" lvl 15 count 10 lap 443 yield 1.0 levels 13-15 only Horde respawn 300 beasts 4127:5,3248:3,3255:2 at 41.2,32.8 42.4,31.1 42.4,30.5 40.5,28.1 39.3,31.6
+  area Hillsbrad Foothills "Tarren Mill" lvl 21 count 29 lap 724 yield 15.1 levels 21-21 only Horde respawn 300 beasts 2351:29 at 64.6,39.2 67.0,35.4 69.2,8.3 63.2,5.0 54.7,15.1 56.0,28.6 56.2,29.5 57.5,35.2 59.1,37.8
   auction 2319 x2
 
 step Get 2 Wool Cloth
@@ -1070,16 +1089,23 @@ step Get 8 Heavy Leather
   when !knows 20219
   tip For 2 Advanced Target Dummies.
   collect 4234 x8 gather Skinning 150
-  loop Swamp of Sorrows lvl 42 lap 3514 yield 151.3 only Alliance r 80 at 70.7,10.0 72.1,17.5 76.9,11.5 82.2,16.5 84.6,22.3 86.7,28.5 89.1,37.0 74.6,25.5 69.0,24.4 61.4,32.4 68.2,13.7 66.3,9.6
-  loop Dustwallow Marsh lvl 41 lap 1000 yield 35.1 r 80 at 32.6,65.1 34.0,71.5 34.2,69.0 35.6,66.4 35.3,61.0 36.4,58.7 39.4,58.7 38.9,53.4 37.3,51.5 34.4,49.5 35.0,55.4 34.8,58.4
-  loop Stranglethorn Vale lvl 41 lap 700 yield 19.9 r 80 at 33.1,66.3 32.3,68.4 31.3,66.9 31.7,59.9 32.4,58.0 33.7,63.3 34.7,65.5
-  loop Alterac Mountains lvl 36 lap 1843 yield 47.3 only Alliance r 80 at 40.1,90.9 40.5,95.9 36.1,85.1 30.1,87.4 32.3,82.5 30.0,73.6 30.5,62.2 32.9,67.1 35.5,70.5 39.7,70.4 41.7,64.9 44.1,78.4
-  loop Wetlands lvl 30 lap 943 yield 8.6 only Alliance r 80 at 69.2,31.6 69.3,28.2 65.1,28.7 66.5,30.7 68.3,36.5 71.0,38.9
-  loop Thousand Needles lvl 32 lap 629 yield 4.8 r 80 at 76.1,56.3 76.9,53.4 73.3,56.2 70.8,55.1 74.7,61.6 77.6,59.8
-  loop Swamp of Sorrows lvl 42 lap 2757 yield 115.5 only Horde r 80 at 70.7,10.0 66.3,9.6 68.2,13.7 69.0,24.4 69.4,33.0 72.1,17.5 75.8,20.8 74.6,25.5 78.0,27.4 84.6,22.3 82.2,16.5 76.9,11.5
-  loop Desolace lvl 35 lap 786 yield 17.9 only Horde r 80 at 70.3,59.5 72.3,55.2 74.0,58.9 72.0,63.7 69.3,65.6 66.9,69.5 65.8,61.0 64.1,57.7 66.1,56.5 65.6,52.8 68.5,54.2 68.1,57.2
-  loop Arathi Highlands lvl 33 lap 643 yield 5.0 only Horde r 80 at 65.3,42.3 62.9,45.8 64.0,50.5 67.1,56.3 70.6,51.0 74.0,48.3 69.1,38.5 69.9,31.0 67.2,34.1 65.7,37.2
-  loop Alterac Mountains lvl 31 lap 543 yield 3.2 only Horde r 80 at 80.0,58.9 76.8,63.7 73.5,67.0 84.3,51.6 90.0,46.5
+  area Swamp of Sorrows "Sorrowmurk" lvl 39 count 118 lap 1986 yield 74.3 levels 39-39 only Alliance respawn 300 beasts 768:118 at 86.4,67.6 89.1,65.1 93.4,45.4 93.3,38.3 89.4,25.7 85.2,16.3 83.5,15.5 75.9,25.4 75.5,27.2 80.9,59.8
+  area Dustwallow Marsh "The Quagmire" lvl 39 count 145 lap 2740 yield 101.0 levels 35-39 only Alliance respawn 300 beasts 4398:56,4344:53,4343:34,4341:2 at 38.4,60.7 43.2,59.3 56.9,50.6 58.0,49.8 59.8,42.3 59.9,34.2 48.8,30.4 33.6,40.5 32.8,42.5 34.8,58.0
+  area Feralas "Sardor Isle" lvl 40 count 32 lap 757 yield 22.4 levels 40-40 only Alliance respawn 300 beasts 5286:32 at 30.9,53.2 32.3,50.9 31.9,49.7 31.5,48.6 28.7,44.3 27.1,43.1 26.6,43.6 25.4,47.1
+  area Stranglethorn Vale "Nesingwary's Expedition" near lvl 32 count 118 lap 2081 yield 44.1 levels 29-32 only Alliance respawn 300 beasts 681:31,736:29,682:26,683:9,1108:9,1150:9,688:5 at 36.9,18.9 38.0,18.8 39.1,17.2 40.3,14.6 40.7,9.9 40.7,9.8 39.6,6.0 30.6,1.8 27.3,9.4 27.8,16.9
+  area Ashenvale "The Howling Vale" lvl 27 count 52 lap 1206 yield 11.8 levels 26-27 only Alliance respawn 300 beasts 3818:47,3825:5 at 62.5,48.2 64.3,44.5 58.0,30.2 56.8,28.7 54.8,29.5 53.8,31.0 53.1,34.8 53.6,41.0 60.9,47.7
+  area Thousand Needles "The Screeching Canyon" lvl 27 count 32 lap 792 yield 7.2 levels 26-27 only Alliance respawn 300 beasts 4248:25,4124:7 at 36.2,55.7 37.8,51.4 37.7,46.9 28.5,39.1 24.8,36.6 20.8,40.2 20.9,41.5 24.5,46.8 29.6,52.4 34.5,55.0
+  area Stranglethorn Vale "Rebel Camp" near lvl 30 count 55 lap 1238 yield 11.0 levels 29-30 only Alliance respawn 300 beasts 681:26,683:17,1150:12 at 35.9,15.9 38.8,15.9 43.3,13.8 43.5,12.4 43.4,10.4 41.7,7.7 39.4,5.8 30.9,8.2 31.1,9.8 33.4,13.4
+  area Thousand Needles "The Screeching Canyon" lvl 26 count 20 lap 590 yield 4.6 levels 26-26 only Alliance respawn 300 beasts 4248:20 at 36.2,55.7 38.6,53.2 37.9,50.4 36.0,45.9 24.8,36.6 20.8,40.2 22.1,42.2 23.9,44.6 29.4,52.3
+  area Swamp of Sorrows "Fallow Sanctuary" lvl 40 count 143 lap 2357 yield 91.1 levels 38-39 only Horde respawn 300 beasts 768:134,1082:9 at 58.6,36.3 68.9,34.8 76.4,31.5 85.3,22.0 85.1,17.3 82.1,9.8 71.6,3.9 66.1,7.0 65.2,8.6 55.4,35.6
+  area Dustwallow Marsh "The Quagmire" lvl 39 count 138 lap 2640 yield 96.1 levels 35-39 only Horde respawn 300 beasts 4344:53,4398:53,4343:30,4341:2 at 38.4,60.7 43.2,59.3 57.0,50.6 58.0,49.8 59.8,42.3 59.9,34.2 48.8,30.4 34.2,40.9 32.8,42.5 34.8,58.0
+  area Feralas "Lower Wilds" lvl 41 count 65 lap 1459 yield 38.1 levels 40-41 only Horde respawn 300 beasts 5286:34,5268:31 at 80.0,47.1 86.0,46.4 89.6,40.1 90.0,39.2 88.9,37.3 86.0,36.6 78.6,36.6 77.2,38.2 76.8,41.2 78.5,46.6
+  area Stranglethorn Vale "Nesingwary's Expedition" near lvl 32 count 112 lap 2005 yield 42.6 levels 29-32 only Horde respawn 300 beasts 736:29,681:28,682:24,1108:11,1150:9,683:7,688:4 at 37.0,18.9 39.1,18.7 40.3,14.6 40.4,11.4 37.7,7.9 35.9,6.2 33.7,5.7 29.4,7.3 28.0,8.9 27.8,16.9
+  area Ashenvale "The Howling Vale" lvl 27 count 42 lap 1010 yield 9.6 levels 26-27 only Horde respawn 300 beasts 3818:39,3825:3 at 63.5,45.8 64.3,44.5 58.1,30.2 56.9,28.7 54.8,29.5 53.8,31.0 53.1,34.9 53.6,41.2 58.3,44.5
+  area Thousand Needles "The Screeching Canyon" lvl 27 count 40 lap 988 yield 8.3 levels 25-27 only Horde respawn 300 beasts 4248:29,4124:8,4126:3 at 40.7,56.7 42.3,52.7 37.7,46.8 28.4,39.1 24.8,36.6 21.8,37.4 20.9,41.5 24.5,46.8 29.4,52.3 36.2,55.7
+  area Desolace "Sargeron" near lvl 30 count 22 lap 614 yield 4.6 levels 30-30 only Horde respawn 300 beasts 4696:22 at 80.4,36.5 79.0,33.1 70.6,23.0 67.3,25.0 68.0,35.3
+  area Thousand Needles "The Screeching Canyon" lvl 26 count 24 lap 711 yield 4.8 levels 25-26 only Horde respawn 300 beasts 4248:21,4126:3 at 40.7,56.7 42.4,52.6 35.9,45.6 24.7,36.6 20.8,40.2 22.1,42.2 23.9,44.6 29.2,51.9 36.2,55.7
+  area Stranglethorn Vale "Nesingwary's Expedition" near lvl 30 count 49 lap 1126 yield 9.8 levels 29-30 only Horde respawn 300 beasts 681:24,683:13,1150:12 at 35.9,15.9 38.8,15.9 43.3,13.8 43.5,12.4 43.4,10.4 41.7,7.7 34.2,7.7 31.0,8.2 31.1,9.8 33.3,13.4
   auction 4234 x8
 
 step Learn Bronze Tube
@@ -1429,16 +1455,18 @@ step Get 30 Iron Bars
   when !knows 20222
   tip For 10 Big Iron Bombs.
   collect 3575 x30 gather Mining 125
-  loop Alterac Mountains lvl 37 lap 631 yield 5.2 only Alliance r 60 at 52.4,46.3 52.9,49.8 37.6,67.0 33.7,55.3 31.8,53.6 33.2,47.2 32.9,39.9 39.5,38.0 40.2,30.7 47.9,33.2 45.2,39.2 49.8,44.0
-  loop Thousand Needles lvl 31 lap 624 yield 3.7 only Alliance r 60 at 26.9,53.2 26.3,55.7 16.6,40.9 21.8,41.2 23.7,44.8 26.4,47.0 28.8,49.0 30.1,45.9 33.0,51.2 35.9,50.7 37.0,54.3 34.4,53.4
-  loop Badlands lvl 42 lap 637 yield 3.6 only Alliance r 60 at 15.6,35.0 12.1,35.1 14.3,39.8 23.9,66.4 15.1,81.7 20.8,82.2 42.2,79.6 44.3,75.3 45.4,84.6 64.3,70.4 62.4,63.8 34.4,23.3
-  loop Wetlands lvl 32 lap 619 yield 3.1 only Alliance r 60 at 69.5,28.9 63.0,25.2 61.5,24.0 53.2,52.1 49.4,52.2 48.6,50.3 41.9,46.2 38.1,45.4 46.7,62.8 50.6,61.9 69.6,33.2 67.9,31.6
-  loop Stranglethorn Vale lvl 35 lap 617 yield 2.2 only Alliance r 60 at 46.2,7.4 30.5,7.6 27.0,10.1 27.4,13.6 25.7,15.4 26.3,18.0 27.6,18.0 30.0,17.7 29.3,15.3 31.3,13.8 29.8,12.1 31.3,9.5
-  loop Duskwood lvl 25 lap 611 yield 1.0 only Alliance r 60 at 86.1,48.7 85.5,54.0 84.1,58.3 82.7,53.0 79.5,40.5 82.9,35.9
-  loop Badlands lvl 42 lap 628 yield 5.0 only Horde r 60 at 15.6,34.9 14.8,48.6 15.0,54.5 20.2,63.0 23.7,61.3 34.9,53.0 42.2,78.9 22.6,73.3 18.5,74.8 18.0,70.3 12.9,58.9 10.8,55.3
-  loop Thousand Needles lvl 31 lap 715 yield 5.5 only Horde r 60 at 26.9,53.2 26.3,55.7 11.1,38.5 10.1,36.0 10.9,32.2 23.9,23.4 34.6,26.9 42.6,33.4 44.7,39.2 53.9,45.6 55.6,49.6 35.9,50.7
-  loop Riverglades lvl 39 lap 310 yield 2.0 only Horde live r 60 at 69.3,61.7 71.3,60.1 72.6,58.5 69.9,54.1 70.1,48.8 64.2,48.8 64.4,66.6 65.7,71.9 66.7,68.3 67.8,65.1
-  loop Alterac Mountains lvl 38 lap 641 yield 3.6 only Horde r 60 at 50.9,44.2 53.2,48.4 54.1,45.6 55.1,40.6 52.7,36.8 48.0,33.1 42.8,34.7 37.9,32.5 35.6,39.7 33.3,43.9 39.5,38.0 45.4,39.8
+  area Badlands "Valley of Fangs" lvl 40 count 7 lap 634 yield 6.0 items 2772,2838 only Alliance respawn 600 nodes "Iron Deposit" at 20.3,83.9 42.5,66.3 50.6,58.3 52.7,52.8 53.3,45.8 36.2,37.5 15.1,31.4 11.2,33.9 8.0,66.0
+  area Arathi Highlands "Boulderfist Hall" lvl 36 count 7 lap 693 yield 6.0 items 2772,2838 only Alliance respawn 562 nodes "Iron Deposit" at 66.9,83.1 68.3,80.0 71.7,71.5 73.4,66.8 74.6,63.4 74.5,46.6 58.3,33.1 47.5,64.2 52.8,81.1 53.6,81.5
+  area Duskwood "Brightwood Grove" lvl 30 count 11 lap 951 yield 5.4 items 2772,2771 only Alliance respawn 600 nodes "Iron Deposit" at 62.9,86.0 74.4,81.8 80.7,77.3 83.6,71.8 89.2,51.4 85.9,31.3 81.8,27.3 56.4,30.2 45.5,60.3 49.0,80.5
+  area Alterac Mountains "Crushridge Hold" lvl 35 count 7 lap 635 yield 3.5 items 2772,7912 only Alliance respawn 600 nodes "Iron Deposit" at 25.9,56.6 54.3,51.9 67.4,41.4 65.4,34.6 45.1,27.0 39.4,29.7 37.0,31.7 31.8,39.8 25.2,52.2
+  area Duskwood "Brightwood Grove" lvl 18 count 3 lap 613 yield 1.4 items 2772,2838 only Alliance respawn 600 nodes "Iron Deposit" at 58.3,83.0 71.2,79.0 87.8,47.2 86.1,31.5 57.6,36.9 51.5,55.9 56.0,78.1
+  area Stonetalon Mountains "The Charred Vale" lvl 23 count 2 lap 610 yield 0.3 items 7912,3858 only Alliance respawn 600 nodes "Iron Deposit" at 36.8,76.9 38.4,69.3 38.6,64.9 36.3,60.7 29.9,58.9 26.6,62.7 25.3,71.0 28.6,74.4 31.8,76.0
+  area Badlands "Valley of Fangs" lvl 40 count 7 lap 633 yield 6.2 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 25.1,80.0 42.5,66.3 50.6,58.3 53.3,45.8 15.8,33.0 14.1,33.3 9.6,55.3 17.8,76.3
+  area Arathi Highlands "Boulderfist Hall" lvl 36 count 7 lap 624 yield 6.0 items 2772,2838 only Horde respawn 562 nodes "Iron Deposit" at 66.9,83.0 68.3,80.0 71.7,71.4 73.4,66.7 74.6,63.3 74.5,46.6 71.2,48.4 47.5,64.1 52.7,81.0 53.6,81.4
+  area Stranglethorn Vale "Bloodsail Compound" lvl 40 count 4 lap 618 yield 3.2 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 34.4,67.3 37.2,64.3 39.0,61.3 41.3,57.0 40.0,48.9 38.4,48.5 24.8,52.2 24.2,55.1 24.7,61.9 31.2,65.9
+  area Thousand Needles "Highperch" lvl 28 count 3 lap 617 yield 2.9 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 10.0,42.0 16.9,41.8 21.4,38.1 21.8,33.4 14.6,24.5 12.4,24.3 9.8,30.2 9.5,32.5
+  area Ashenvale "Felfire Hill" lvl 18 count 1 lap 607 yield 0.7 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 89.3,79.8 91.3,68.0 79.6,66.6 81.1,78.2 83.7,79.6
+  area Hillsbrad Foothills "Nethander Stead" lvl 20 count 7 lap 731 yield 1.0 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.4,58.5 91.4,39.8 89.6,31.2 67.2,3.0 66.5,2.3 52.5,12.6 48.0,26.5 64.0,56.6
   auction 3575 x30
 
 step Get 30 Heavy Stone
@@ -1446,16 +1474,18 @@ step Get 30 Heavy Stone
   when !knows 20222
   tip For 30 Heavy Blasting Powder.
   collect 2838 x30 gather Mining 125
-  loop Alterac Mountains lvl 37 lap 631 yield 4.1 only Alliance r 60 at 52.4,46.3 52.9,49.8 37.6,67.0 33.7,55.3 31.8,53.6 33.2,47.2 32.9,39.9 39.5,38.0 40.2,30.7 47.9,33.2 45.2,39.2 49.8,44.0
-  loop Thousand Needles lvl 31 lap 624 yield 2.9 only Alliance r 60 at 26.9,53.2 26.3,55.7 16.6,40.9 21.8,41.2 23.7,44.8 26.4,47.0 28.8,49.0 30.1,45.9 33.0,51.2 35.9,50.7 37.0,54.3 34.4,53.4
-  loop Badlands lvl 42 lap 637 yield 2.8 only Alliance r 60 at 15.6,35.0 12.1,35.1 14.3,39.8 23.9,66.4 15.1,81.7 20.8,82.2 42.2,79.6 44.3,75.3 45.4,84.6 64.3,70.4 62.4,63.8 34.4,23.3
-  loop Wetlands lvl 32 lap 619 yield 2.4 only Alliance r 60 at 69.5,28.9 63.0,25.2 61.5,24.0 53.2,52.1 49.4,52.2 48.6,50.3 41.9,46.2 38.1,45.4 46.7,62.8 50.6,61.9 69.6,33.2 67.9,31.6
-  loop Stranglethorn Vale lvl 35 lap 617 yield 1.7 only Alliance r 60 at 46.2,7.4 30.5,7.6 27.0,10.1 27.4,13.6 25.7,15.4 26.3,18.0 27.6,18.0 30.0,17.7 29.3,15.3 31.3,13.8 29.8,12.1 31.3,9.5
-  loop Duskwood lvl 25 lap 611 yield 0.8 only Alliance r 60 at 86.1,48.7 85.5,54.0 84.1,58.3 82.7,53.0 79.5,40.5 82.9,35.9
-  loop Badlands lvl 42 lap 628 yield 3.9 only Horde r 60 at 15.6,34.9 14.8,48.6 15.0,54.5 20.2,63.0 23.7,61.3 34.9,53.0 42.2,78.9 22.6,73.3 18.5,74.8 18.0,70.3 12.9,58.9 10.8,55.3
-  loop Thousand Needles lvl 31 lap 715 yield 4.4 only Horde r 60 at 26.9,53.2 26.3,55.7 11.1,38.5 10.1,36.0 10.9,32.2 23.9,23.4 34.6,26.9 42.6,33.4 44.7,39.2 53.9,45.6 55.6,49.6 35.9,50.7
-  loop Riverglades lvl 39 lap 310 yield 1.5 only Horde live r 60 at 69.3,61.7 71.3,60.1 72.6,58.5 69.9,54.1 70.1,48.8 64.2,48.8 64.4,66.6 65.7,71.9 66.7,68.3 67.8,65.1
-  loop Alterac Mountains lvl 38 lap 641 yield 2.8 only Horde r 60 at 50.9,44.2 53.2,48.4 54.1,45.6 55.1,40.6 52.7,36.8 48.0,33.1 42.8,34.7 37.9,32.5 35.6,39.7 33.3,43.9 39.5,38.0 45.4,39.8
+  area Badlands "Valley of Fangs" lvl 40 count 7 lap 634 yield 4.8 items 2772,2838 only Alliance respawn 600 nodes "Iron Deposit" at 20.3,83.9 42.5,66.3 50.6,58.3 52.7,52.8 53.3,45.8 36.2,37.5 15.1,31.4 11.2,33.9 8.0,66.0
+  area Arathi Highlands "Boulderfist Hall" lvl 36 count 7 lap 693 yield 4.8 items 2772,2838 only Alliance respawn 562 nodes "Iron Deposit" at 66.9,83.1 68.3,80.0 71.7,71.5 73.4,66.8 74.6,63.4 74.5,46.6 58.3,33.1 47.5,64.2 52.8,81.1 53.6,81.5
+  area Duskwood "Brightwood Grove" lvl 30 count 11 lap 951 yield 4.3 items 2772,2771 only Alliance respawn 600 nodes "Iron Deposit" at 62.9,86.0 74.4,81.8 80.7,77.3 83.6,71.8 89.2,51.4 85.9,31.3 81.8,27.3 56.4,30.2 45.5,60.3 49.0,80.5
+  area Alterac Mountains "Crushridge Hold" lvl 35 count 7 lap 635 yield 2.8 items 2772,7912 only Alliance respawn 600 nodes "Iron Deposit" at 25.9,56.6 54.3,51.9 67.4,41.4 65.4,34.6 45.1,27.0 39.4,29.7 37.0,31.7 31.8,39.8 25.2,52.2
+  area Duskwood "Brightwood Grove" lvl 18 count 3 lap 613 yield 1.2 items 2772,2838 only Alliance respawn 600 nodes "Iron Deposit" at 58.3,83.0 71.2,79.0 87.8,47.2 86.1,31.5 57.6,36.9 51.5,55.9 56.0,78.1
+  area Stonetalon Mountains "The Charred Vale" lvl 23 count 2 lap 610 yield 0.2 items 7912,3858 only Alliance respawn 600 nodes "Iron Deposit" at 36.8,76.9 38.4,69.3 38.6,64.9 36.3,60.7 29.9,58.9 26.6,62.7 25.3,71.0 28.6,74.4 31.8,76.0
+  area Badlands "Valley of Fangs" lvl 40 count 7 lap 633 yield 5.0 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 25.1,80.0 42.5,66.3 50.6,58.3 53.3,45.8 15.8,33.0 14.1,33.3 9.6,55.3 17.8,76.3
+  area Arathi Highlands "Boulderfist Hall" lvl 36 count 7 lap 624 yield 4.8 items 2772,2838 only Horde respawn 562 nodes "Iron Deposit" at 66.9,83.0 68.3,80.0 71.7,71.4 73.4,66.7 74.6,63.3 74.5,46.6 71.2,48.4 47.5,64.1 52.7,81.0 53.6,81.4
+  area Stranglethorn Vale "Gurubashi Arena" lvl 43 count 4 lap 619 yield 2.6 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 44.1,50.0 44.6,49.5 47.1,45.2 47.2,42.9 45.3,37.9 41.9,36.3 30.9,37.8 28.2,40.6 43.4,50.0
+  area Thousand Needles "Highperch" lvl 28 count 3 lap 617 yield 2.3 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 10.0,42.0 16.9,41.8 21.4,38.1 21.8,33.4 14.6,24.5 12.4,24.3 9.8,30.2 9.5,32.5
+  area Ashenvale "Felfire Hill" lvl 18 count 1 lap 607 yield 0.6 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 89.3,79.8 91.3,68.0 79.6,66.6 81.1,78.2 83.7,79.6
+  area Hillsbrad Foothills "Nethander Stead" lvl 20 count 7 lap 731 yield 0.8 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.4,58.5 91.4,39.8 89.6,31.2 67.2,3.0 66.5,2.3 52.5,12.6 48.0,26.5 64.0,56.6
   auction 2838 x30
 
 step Get 2 Silver Bars
@@ -1469,12 +1499,16 @@ step Get 20 Solid Stone
   when !knows 20222
   tip For 10 Solid Blasting Powder.
   collect 7912 x20 gather Mining 175
-  loop Badlands lvl 45 lap 633 yield 5.7 r 60 at 8.6,90.3 7.5,95.6 15.1,92.1 15.7,87.0 42.2,80.0 34.4,23.3 15.6,35.2 12.1,35.1 14.3,39.8 7.6,73.3 6.1,77.3 4.0,80.4
-  loop Desolace lvl 43 lap 627 yield 4.5 r 60 at 29.3,57.8 27.1,58.2 29.3,61.8 30.7,60.4 31.6,65.6 34.5,67.2 54.9,79.6 55.4,73.8 36.4,60.2 33.1,61.7 33.0,53.0 31.2,52.2
-  loop Alterac Mountains lvl 37 lap 628 yield 4.5 only Alliance r 60 at 50.9,44.2 53.6,48.5 37.0,73.7 32.3,65.0 30.8,56.5 33.3,43.9 35.6,39.7 37.9,32.5 42.8,34.7 45.6,40.6 48.1,33.1 52.7,36.8
-  loop The Hinterlands lvl 51 lap 718 yield 4.2 r 60 at 54.9,67.3 52.1,65.4 33.7,65.0 37.1,67.5 57.9,84.2 72.6,61.9 65.5,41.2 59.1,41.5 57.0,43.1 66.8,52.4 64.4,64.2 56.6,68.6
-  loop Stonetalon Mountains lvl 28 lap 616 yield 2.3 r 60 at 37.7,69.6 36.4,76.2 33.6,75.7 29.0,73.7 25.9,70.8 26.8,67.0 29.8,66.3 27.1,63.2 30.1,59.8 32.6,58.9 35.9,61.4 34.9,66.7
-  loop Alterac Mountains lvl 38 lap 641 yield 4.0 only Horde r 60 at 50.9,44.2 53.2,48.4 54.1,45.6 55.1,40.6 52.7,36.8 48.0,33.1 42.8,34.7 37.9,32.5 35.6,39.7 33.3,43.9 39.5,38.0 45.4,39.8
+  area The Hinterlands "Skulk Rock" lvl 50 count 7 lap 710 yield 6.2 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 73.0,67.6 74.8,67.2 80.3,64.3 83.8,50.5 81.5,42.2 69.1,33.6 60.4,33.3 56.1,34.8 49.2,48.2 53.6,54.9
+  area Feralas "The Writhing Deep" lvl 45 count 4 lap 623 yield 4.1 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 76.9,67.2 79.6,65.7 79.3,63.0 76.1,55.3 71.9,52.4 64.5,51.7 58.5,55.7 61.0,57.9 72.7,65.1
+  area Badlands "Camp Cagg" lvl 44 count 4 lap 622 yield 4.0 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.2,93.2 26.4,77.5 23.6,72.2 18.7,68.8 7.2,71.6 3.0,79.4 6.0,96.9
+  area Alterac Mountains "Crushridge Hold" lvl 35 count 7 lap 635 yield 3.1 items 2772,7912 only Alliance respawn 600 nodes "Mithril Deposit" at 25.9,56.6 54.3,51.9 67.4,41.4 65.4,34.6 45.1,27.0 39.4,29.7 37.0,31.7 31.8,39.8 25.2,52.2
+  area Alterac Mountains "The Uplands" lvl 34 count 5 lap 625 yield 2.3 items 2772,7912 only Alliance respawn 600 nodes "Mithril Deposit" at 26.0,56.7 54.1,52.0 67.4,41.7 65.5,34.9 59.5,23.1 50.6,16.8 44.1,13.7 26.1,51.8
+  area Stonetalon Mountains "The Charred Vale" lvl 23 count 2 lap 610 yield 1.6 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 36.8,76.9 38.4,69.3 38.6,64.9 36.3,60.7 29.9,58.9 26.6,62.7 25.3,71.0 28.6,74.4 31.8,76.0
+  area Badlands "Camp Cagg" lvl 44 count 5 lap 623 yield 4.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.1,93.3 26.4,77.6 23.6,72.3 18.7,68.8 9.0,63.6 3.0,79.5 6.1,96.9
+  area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 631 yield 3.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9
+  area Tanaris "The Gaping Chasm" lvl 49 count 4 lap 621 yield 2.9 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 50.4,79.8 55.7,78.4 58.8,75.6 58.4,68.5 57.1,67.1 52.0,63.2 49.1,66.5 48.4,70.9 47.4,78.8
+  area Alterac Mountains "Crushridge Hold" near lvl 30 count 1 lap 605 yield 0.5 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 61.2,57.5 64.4,55.7 45.0,41.0 48.1,44.9 53.6,52.2
   auction 7912 x20
 
 step Get 10 Silk Cloth
@@ -1588,16 +1622,18 @@ step Get 10 Heavy Stone
   when !has 4384 x5
   tip For 10 Heavy Blasting Powder.
   collect 2838 x10 gather Mining 125
-  loop Alterac Mountains lvl 37 lap 631 yield 4.1 only Alliance r 60 at 52.4,46.3 52.9,49.8 37.6,67.0 33.7,55.3 31.8,53.6 33.2,47.2 32.9,39.9 39.5,38.0 40.2,30.7 47.9,33.2 45.2,39.2 49.8,44.0
-  loop Thousand Needles lvl 31 lap 624 yield 2.9 only Alliance r 60 at 26.9,53.2 26.3,55.7 16.6,40.9 21.8,41.2 23.7,44.8 26.4,47.0 28.8,49.0 30.1,45.9 33.0,51.2 35.9,50.7 37.0,54.3 34.4,53.4
-  loop Badlands lvl 42 lap 637 yield 2.8 only Alliance r 60 at 15.6,35.0 12.1,35.1 14.3,39.8 23.9,66.4 15.1,81.7 20.8,82.2 42.2,79.6 44.3,75.3 45.4,84.6 64.3,70.4 62.4,63.8 34.4,23.3
-  loop Wetlands lvl 32 lap 619 yield 2.4 only Alliance r 60 at 69.5,28.9 63.0,25.2 61.5,24.0 53.2,52.1 49.4,52.2 48.6,50.3 41.9,46.2 38.1,45.4 46.7,62.8 50.6,61.9 69.6,33.2 67.9,31.6
-  loop Stranglethorn Vale lvl 35 lap 617 yield 1.7 only Alliance r 60 at 46.2,7.4 30.5,7.6 27.0,10.1 27.4,13.6 25.7,15.4 26.3,18.0 27.6,18.0 30.0,17.7 29.3,15.3 31.3,13.8 29.8,12.1 31.3,9.5
-  loop Duskwood lvl 25 lap 611 yield 0.8 only Alliance r 60 at 86.1,48.7 85.5,54.0 84.1,58.3 82.7,53.0 79.5,40.5 82.9,35.9
-  loop Badlands lvl 42 lap 628 yield 3.9 only Horde r 60 at 15.6,34.9 14.8,48.6 15.0,54.5 20.2,63.0 23.7,61.3 34.9,53.0 42.2,78.9 22.6,73.3 18.5,74.8 18.0,70.3 12.9,58.9 10.8,55.3
-  loop Thousand Needles lvl 31 lap 715 yield 4.4 only Horde r 60 at 26.9,53.2 26.3,55.7 11.1,38.5 10.1,36.0 10.9,32.2 23.9,23.4 34.6,26.9 42.6,33.4 44.7,39.2 53.9,45.6 55.6,49.6 35.9,50.7
-  loop Riverglades lvl 39 lap 310 yield 1.5 only Horde live r 60 at 69.3,61.7 71.3,60.1 72.6,58.5 69.9,54.1 70.1,48.8 64.2,48.8 64.4,66.6 65.7,71.9 66.7,68.3 67.8,65.1
-  loop Alterac Mountains lvl 38 lap 641 yield 2.8 only Horde r 60 at 50.9,44.2 53.2,48.4 54.1,45.6 55.1,40.6 52.7,36.8 48.0,33.1 42.8,34.7 37.9,32.5 35.6,39.7 33.3,43.9 39.5,38.0 45.4,39.8
+  area Badlands "Valley of Fangs" lvl 40 count 7 lap 634 yield 4.8 items 2772,2838 only Alliance respawn 600 nodes "Iron Deposit" at 20.3,83.9 42.5,66.3 50.6,58.3 52.7,52.8 53.3,45.8 36.2,37.5 15.1,31.4 11.2,33.9 8.0,66.0
+  area Arathi Highlands "Boulderfist Hall" lvl 36 count 7 lap 693 yield 4.8 items 2772,2838 only Alliance respawn 562 nodes "Iron Deposit" at 66.9,83.1 68.3,80.0 71.7,71.5 73.4,66.8 74.6,63.4 74.5,46.6 58.3,33.1 47.5,64.2 52.8,81.1 53.6,81.5
+  area Duskwood "Brightwood Grove" lvl 30 count 11 lap 951 yield 4.3 items 2772,2771 only Alliance respawn 600 nodes "Iron Deposit" at 62.9,86.0 74.4,81.8 80.7,77.3 83.6,71.8 89.2,51.4 85.9,31.3 81.8,27.3 56.4,30.2 45.5,60.3 49.0,80.5
+  area Alterac Mountains "Crushridge Hold" lvl 35 count 7 lap 635 yield 2.8 items 2772,7912 only Alliance respawn 600 nodes "Iron Deposit" at 25.9,56.6 54.3,51.9 67.4,41.4 65.4,34.6 45.1,27.0 39.4,29.7 37.0,31.7 31.8,39.8 25.2,52.2
+  area Duskwood "Brightwood Grove" lvl 18 count 3 lap 613 yield 1.2 items 2772,2838 only Alliance respawn 600 nodes "Iron Deposit" at 58.3,83.0 71.2,79.0 87.8,47.2 86.1,31.5 57.6,36.9 51.5,55.9 56.0,78.1
+  area Stonetalon Mountains "The Charred Vale" lvl 23 count 2 lap 610 yield 0.2 items 7912,3858 only Alliance respawn 600 nodes "Iron Deposit" at 36.8,76.9 38.4,69.3 38.6,64.9 36.3,60.7 29.9,58.9 26.6,62.7 25.3,71.0 28.6,74.4 31.8,76.0
+  area Badlands "Valley of Fangs" lvl 40 count 7 lap 633 yield 5.0 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 25.1,80.0 42.5,66.3 50.6,58.3 53.3,45.8 15.8,33.0 14.1,33.3 9.6,55.3 17.8,76.3
+  area Arathi Highlands "Boulderfist Hall" lvl 36 count 7 lap 624 yield 4.8 items 2772,2838 only Horde respawn 562 nodes "Iron Deposit" at 66.9,83.0 68.3,80.0 71.7,71.4 73.4,66.7 74.6,63.3 74.5,46.6 71.2,48.4 47.5,64.1 52.7,81.0 53.6,81.4
+  area Stranglethorn Vale "Gurubashi Arena" lvl 43 count 4 lap 619 yield 2.6 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 44.1,50.0 44.6,49.5 47.1,45.2 47.2,42.9 45.3,37.9 41.9,36.3 30.9,37.8 28.2,40.6 43.4,50.0
+  area Thousand Needles "Highperch" lvl 28 count 3 lap 617 yield 2.3 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 10.0,42.0 16.9,41.8 21.4,38.1 21.8,33.4 14.6,24.5 12.4,24.3 9.8,30.2 9.5,32.5
+  area Ashenvale "Felfire Hill" lvl 18 count 1 lap 607 yield 0.6 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 89.3,79.8 91.3,68.0 79.6,66.6 81.1,78.2 83.7,79.6
+  area Hillsbrad Foothills "Nethander Stead" lvl 20 count 7 lap 731 yield 0.8 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.4,58.5 91.4,39.8 89.6,31.2 67.2,3.0 66.5,2.3 52.5,12.6 48.0,26.5 64.0,56.6
   auction 2838 x10
 
 step Get 20 Bronze Bars
@@ -1606,13 +1642,17 @@ step Get 20 Bronze Bars
   when !has 4384 x5
   tip For 5 Bronze Frameworks.
   collect 2841 x20 gather Mining 65
-  loop Zephras Isle lvl 5 lap 310 yield 72.8 live r 60 at 37.6,25.4 35.7,23.1 36.7,22.7 37.8,23.9 39.5,26.7 40.6,27.8 38.6,28.4 37.2,30.2
-  loop Teldrassil lvl 11 lap 569 yield 85.0 only Alliance r 60 at 56.9,26.3 56.0,25.0 56.2,28.8 51.4,49.1 52.3,51.7 54.5,51.9 52.9,49.3 56.8,31.9 57.7,29.1 58.2,27.2
-  loop Dun Morogh lvl 5 lap 333 yield 31.6 only Alliance r 60 at 27.3,80.1 28.7,83.0 30.1,80.5 29.6,75.7 27.1,63.9 26.7,66.0 26.4,67.8 19.7,75.4 22.0,79.3
-  loop Elwynn Forest lvl 10 lap 564 yield 32.6 only Alliance r 60 at 61.1,50.5 60.3,64.5 59.6,78.1 56.6,79.7 50.7,85.2 38.0,50.8 42.8,49.6 44.9,43.0 45.1,33.8 49.0,28.1 50.6,26.9 55.6,35.4
-  loop Durotar lvl 8 lap 399 yield 31.4 only Horde r 60 at 45.6,70.8 44.6,69.6 43.0,71.6 40.3,70.7 40.2,68.6 40.0,65.9 41.6,66.2 41.1,61.4 45.4,50.0 48.3,49.2 43.5,61.6 45.8,66.6
-  loop Tirisfal Glades lvl 11 lap 379 yield 27.6 only Horde r 60 at 23.8,59.5 24.0,57.9 28.1,47.0 29.7,42.5 30.8,45.5 33.5,52.8 32.2,55.8 33.4,69.7 30.8,72.6 29.3,63.8 25.2,60.2
-  loop Mulgore lvl 8 lap 540 yield 23.6 only Horde r 60 at 41.8,79.8 33.5,58.2 31.6,60.9 34.0,66.5 33.2,70.1 34.1,72.7 32.9,76.2 33.7,81.2 34.6,79.8 41.2,82.0 49.0,92.8 49.2,87.7
+  area Zephras Isle "Thendal Grove" lvl 3 count 54 lap 694 yield 107.0 items 2770,2835 only Skyborne live starter respawn 120 nodes "Copper Vein,Poor Copper Vein" at 38.7,41.5 46.4,30.6 45.1,23.3 36.4,22.1 35.1,22.2 34.9,22.9 34.5,33.8
+  area Teldrassil "Dolanaar" near lvl 7 count 31 lap 453 yield 55.0 items 2770,2835 only Alliance respawn 300 nodes "Large Chunk of Amber" at 55.3,53.4 55.4,51.7 55.3,51.4 53.9,47.9 51.8,47.6 45.6,51.2 45.5,52.4
+  area Dun Morogh "Coldridge Valley" lvl 3 count 23 lap 471 yield 46.2 items 2770,2835 only Alliance starter respawn 246 nodes "Copper Vein,Poor Copper Vein" at 28.9,83.9 30.9,82.8 31.0,81.8 28.7,58.0 24.8,56.1 19.2,73.2 19.1,75.4 19.7,77.8 21.6,79.9 23.0,81.1
+  area Elwynn Forest "Northshire Valley" lvl 3 count 12 lap 408 yield 22.8 items 2770,2835 only Alliance starter respawn 276 nodes "Copper Vein,Poor Copper Vein" at 57.8,57.8 58.0,39.5 56.6,34.9 54.6,32.4 47.1,30.8 43.6,33.4 36.5,51.4
+  area Elwynn Forest "Northshire Valley" lvl 1 count 9 lap 349 yield 17.6 items 2770,2835 only Alliance starter respawn 276 nodes "Copper Vein,Poor Copper Vein" at 37.9,51.6 49.0,51.0 57.9,46.7 56.7,35.1 54.8,32.6 50.4,30.1 44.5,32.8 43.5,33.5 36.6,51.5
+  area Teldrassil "Lake Al'Ameth" lvl 1 count 10 lap 351 yield 18.4 items 2770,2835 only Alliance starter respawn 300 nodes "Large Chunk of Amber" at 65.4,73.5 71.8,65.4 72.3,59.7 71.7,50.9 71.5,50.7 71.2,50.7 64.7,72.8
+  area Tirisfal Glades "Deathknell" lvl 3 count 18 lap 513 yield 36.0 items 2770,2835 only Horde starter respawn 245 nodes "Copper Vein,Poor Copper Vein" at 30.2,74.0 36.8,72.0 42.0,69.8 42.7,66.4 39.1,52.7 38.0,52.1 22.9,58.8 23.0,60.1 29.1,72.5
+  area Durotar "Razormane Grounds" lvl 3 count 22 lap 670 yield 43.6 items 2770,2835 only Horde starter respawn 260 nodes "Copper Vein,Poor Copper Vein" at 39.6,67.1 45.5,66.9 46.3,66.7 47.7,63.9 50.0,50.6 48.8,48.3 39.3,39.4 35.7,43.6 38.8,63.6
+  area Mulgore "Red Cloud Mesa" lvl 3 count 16 lap 642 yield 32.4 items 2770,2835 only Horde starter respawn 278 nodes "Copper Vein,Poor Copper Vein" at 57.3,95.0 60.2,90.0 61.7,82.0 60.8,77.3 56.4,74.1 50.6,72.9 43.4,72.1 32.3,75.9 33.1,81.1 42.9,94.4
+  area Durotar "Valley of Trials" lvl 1 count 9 lap 543 yield 18.0 items 2770,2835 only Horde starter respawn 260 nodes "Copper Vein,Poor Copper Vein" at 54.4,80.2 56.3,66.9 47.3,58.4 40.8,58.0 39.8,60.1 41.0,73.2
+  area Tirisfal Glades "Deathknell" lvl 1 count 10 lap 367 yield 19.6 items 2770,2835 only Horde starter respawn 245 nodes "Copper Vein,Poor Copper Vein" at 30.0,73.9 36.8,71.9 40.7,62.2 39.0,52.6 37.9,51.9 33.6,51.8 28.3,60.0 28.3,69.2 28.6,71.4 28.9,72.3
   auction 2841 x20
 
 step Get 5 Medium Leather
@@ -1621,16 +1661,21 @@ step Get 5 Medium Leather
   when !has 4384 x5
   tip For 5 Bronze Frameworks.
   collect 2319 x5 gather Skinning 50
-  loop Stranglethorn Vale lvl 32 lap 1071 yield 39.1 only Alliance r 80 at 41.2,13.0 43.0,13.0 42.2,10.2 41.2,8.1 39.4,7.5 35.9,7.7 31.5,8.7 33.8,10.1 34.5,13.0 37.0,11.0 39.3,11.4 38.8,14.3
-  loop Wetlands lvl 30 lap 943 yield 32.8 only Alliance r 80 at 69.2,31.6 69.3,28.2 65.1,28.7 66.5,30.7 68.3,36.5 71.0,38.9
-  loop Alterac Mountains lvl 36 lap 1843 yield 52.6 only Alliance r 80 at 40.1,90.9 40.5,95.9 36.1,85.1 30.1,87.4 32.3,82.5 30.0,73.6 30.5,62.2 32.9,67.1 35.5,70.5 39.7,70.4 41.7,64.9 44.1,78.4
-  loop Thousand Needles lvl 32 lap 629 yield 16.6 r 80 at 76.1,56.3 76.9,53.4 73.3,56.2 70.8,55.1 74.7,61.6 77.6,59.8
-  loop Redridge Mountains lvl 18 lap 714 yield 2.1 only Alliance r 80 at 15.4,65.1 18.7,71.9 27.7,79.5 31.5,71.2 33.9,61.1 25.4,60.5 18.5,43.6 17.1,52.5
-  loop Stranglethorn Vale lvl 32 lap 1043 yield 37.7 only Horde r 80 at 41.2,13.0 43.0,13.0 42.2,10.2 40.2,8.1 37.3,8.3 35.9,7.7 31.5,8.7 33.8,10.1 34.5,13.0 37.0,11.0 39.3,11.4 38.8,14.3
-  loop Arathi Highlands lvl 33 lap 643 yield 17.3 only Horde r 80 at 65.3,42.3 62.9,45.8 64.0,50.5 67.1,56.3 70.6,51.0 74.0,48.3 69.1,38.5 69.9,31.0 67.2,34.1 65.7,37.2
-  loop Alterac Mountains lvl 31 lap 543 yield 12.4 only Horde r 80 at 80.0,58.9 76.8,63.7 73.5,67.0 84.3,51.6 90.0,46.5
-  loop The Barrens lvl 18 lap 886 yield 6.0 only Horde r 80 at 44.8,14.2 43.5,14.5 44.1,16.2 45.5,16.9 47.0,14.4 46.8,12.8 45.5,15.3
-  loop Silverpine Forest lvl 17 lap 400 yield 1.5 only Horde r 80 at 51.7,77.7 52.5,81.9 55.0,80.3
+  area Stranglethorn Vale "Rebel Camp" near lvl 30 count 55 lap 1238 yield 39.9 levels 29-30 only Alliance respawn 300 beasts 681:26,683:17,1150:12 at 35.9,15.9 38.8,15.9 43.3,13.8 43.5,12.4 43.4,10.4 41.7,7.7 39.4,5.8 30.9,8.2 31.1,9.8 33.4,13.4
+  area Ashenvale "The Howling Vale" lvl 27 count 52 lap 1206 yield 37.9 levels 26-27 only Alliance respawn 300 beasts 3818:47,3825:5 at 62.5,48.2 64.3,44.5 58.0,30.2 56.8,28.7 54.8,29.5 53.8,31.0 53.1,34.8 53.6,41.0 60.9,47.7
+  area Thousand Needles "The Screeching Canyon" lvl 27 count 32 lap 792 yield 23.3 levels 26-27 only Alliance respawn 300 beasts 4248:25,4124:7 at 36.2,55.7 37.8,51.4 37.7,46.9 28.5,39.1 24.8,36.6 20.8,40.2 20.9,41.5 24.5,46.8 29.6,52.4 34.5,55.0
+  area Wetlands "Black Channel Marsh" lvl 24 count 75 lap 1537 yield 39.2 levels 21-24 only Alliance respawn 300 beasts 1020:25,1417:23,1021:16,1400:11 at 23.7,61.5 32.1,41.6 29.1,32.8 26.9,31.4 15.1,46.1 14.4,47.6 12.7,55.1 13.9,60.6
+  area Darkshore "Remtravel's Excavation" near lvl 18 count 95 lap 1916 yield 9.5 levels 10-17 only Alliance respawn 300 beasts 2323:32,2237:16,2165:15,2187:13,2164:8,2322:5,2069:4,2070:1,2321:1 at 37.5,92.6 40.6,91.4 42.6,90.2 44.3,83.2 44.5,81.2 40.8,75.3 37.7,73.3 30.7,72.4 29.8,74.1 29.6,89.0
+  area Loch Modan "The Loch" near lvl 16 count 14 lap 500 yield 2.4 levels 13-16 only Alliance respawn 300 beasts 1192:11,1693:2,1188:1 at 60.8,45.1 62.5,44.9 66.3,42.7 67.4,40.2 67.2,37.9 63.4,33.5 59.6,35.1 59.0,37.2 59.0,42.5
+  area Redridge Mountains "Lakeshire" near lvl 16 count 22 lap 744 yield 2.6 levels 15-15 only Alliance respawn 300 beasts 547:22 at 28.4,81.4 30.5,80.3 34.7,72.9 49.5,23.8 47.1,8.6 17.6,42.1 16.1,45.7 14.2,53.5 16.8,72.4 24.4,80.5
+  area Darkshore "Remtravel's Excavation" near lvl 17 count 12 lap 471 yield 2.6 levels 16-16 only Alliance respawn 300 beasts 2187:12 at 29.9,89.4 30.6,88.9 33.3,86.6 31.0,72.2 30.1,73.8
+  area Stranglethorn Vale "Nesingwary's Expedition" near lvl 30 count 49 lap 1126 yield 35.5 levels 29-30 only Horde respawn 300 beasts 681:24,683:13,1150:12 at 35.9,15.9 38.8,15.9 43.3,13.8 43.5,12.4 43.4,10.4 41.7,7.7 34.2,7.7 31.0,8.2 31.1,9.8 33.3,13.4
+  area Ashenvale "The Howling Vale" lvl 27 count 42 lap 1010 yield 30.6 levels 26-27 only Horde respawn 300 beasts 3818:39,3825:3 at 63.5,45.8 64.3,44.5 58.1,30.2 56.9,28.7 54.8,29.5 53.8,31.0 53.1,34.9 53.6,41.2 58.3,44.5
+  area Thousand Needles "The Screeching Canyon" lvl 27 count 40 lap 988 yield 28.6 levels 25-27 only Horde respawn 300 beasts 4248:29,4124:8,4126:3 at 40.7,56.7 42.3,52.7 37.7,46.8 28.4,39.1 24.8,36.6 21.8,37.4 20.9,41.5 24.5,46.8 29.4,52.3 36.2,55.7
+  area Desolace "Sargeron" near lvl 30 count 22 lap 614 yield 15.8 levels 30-30 only Horde respawn 300 beasts 4696:22 at 80.4,36.5 79.0,33.1 70.6,23.0 67.3,25.0 68.0,35.3
+  area Stonetalon Mountains "Grimtotem Post" lvl 16 count 13 lap 486 yield 1.6 levels 15-15 only Horde respawn 300 beasts 4008:13 at 77.0,96.8 78.7,95.8 82.9,91.9 83.9,90.4 80.6,84.2 76.0,82.4 72.2,87.9 76.7,96.5
+  area The Barrens "Honor's Stand" lvl 15 count 10 lap 443 yield 1.0 levels 13-15 only Horde respawn 300 beasts 4127:5,3248:3,3255:2 at 41.2,32.8 42.4,31.1 42.4,30.5 40.5,28.1 39.3,31.6
+  area Hillsbrad Foothills "Tarren Mill" lvl 21 count 29 lap 724 yield 15.1 levels 21-21 only Horde respawn 300 beasts 2351:29 at 64.6,39.2 67.0,35.4 69.2,8.3 63.2,5.0 54.7,15.1 56.0,28.6 56.2,29.5 57.5,35.2 59.1,37.8
   auction 2319 x5
 
 step Get 20 Wool Cloth

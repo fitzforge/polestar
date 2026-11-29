@@ -69,10 +69,6 @@ return {
 	["Train Journeyman {skill:356}"] = "",
 	["Needs level 10."] = "",
 
-	-- Step 13: Buy 1 Shiny Bauble
-	-- {skill:356} Fishing
-	["This water loses fish below {skill:356} 25."] = "",
-
 	-- Step 15: Fish 50 Raw Slitherskin Mackerel · Fishing: Professions tab (K by default)
 	-- {item:6303} Raw Slitherskin Mackerel · {skill:356} Fishing
 	["Fish 50 {item:6303} · {skill:356}: Professions tab (K by default)"] = "",
@@ -172,7 +168,7 @@ return {
 	-- {item:16072} Expert Cookbook
 	["Read {item:16072}"] = "",
 	-- {npc:3955} Shandrina · {npc:12033} Wulan
-	["{npc:3955} and {npc:12033} sell it; it needs level 20."] = "",
+	["{npc:3955} and {npc:12033} sell it."] = "",
 	-- {item:16072} Expert Cookbook · {skill:185} Cooking
 	["Buy and read {item:16072} (Expert {skill:185})"] = "购买并阅读{item:16072}（高级{skill:185}）",
 
@@ -182,21 +178,21 @@ return {
 	-- {skill:356} Fishing
 	["{skill:356} 205 first: the next waters need it."] = "",
 
-	-- Step 46: Buy 4 Shiny Baubles
-	-- plural, as words: Shiny Baubles = {item:6529} Shiny Bauble
-	["Buy 4 Shiny Baubles"] = "",
-	-- {skill:356} Fishing
-	["Some waters here lose fish below {skill:356} 225."] = "",
-
-	-- Step 48: Fish 86 Raw Bristle Whisker Catfish · Fishing: Professions tab (K by default)
+	-- Step 47: Fish 86 Raw Bristle Whisker Catfish · Fishing: Professions tab (K by default)
 	-- {item:6308} Raw Bristle Whisker Catfish · {skill:356} Fishing
 	["Fish 86 {item:6308} · {skill:356}: Professions tab (K by default)"] = "",
 	-- {item:4593} Bristle Whisker Catfish
 	["For 86 {item:4593}."] = "",
 
-	-- Step 51: Cook 69 Bristle Whisker Catfish until Cooking 175
+	-- Step 50: Cook 69 Bristle Whisker Catfish until Cooking 175
 	-- {item:4593} Bristle Whisker Catfish · {skill:185} Cooking
 	["Cook 69 {item:4593} until {skill:185} 175"] = "",
+
+	-- Step 51: Buy 4 Shiny Baubles
+	-- plural, as words: Shiny Baubles = {item:6529} Shiny Bauble
+	["Buy 4 Shiny Baubles"] = "",
+	-- {skill:356} Fishing
+	["Some waters here lose fish below {skill:356} 225."] = "",
 
 	-- Step 53: Fish 53 Raw Mithril Head Trout · Fishing: Professions tab (K by default)
 	-- {item:8365} Raw Mithril Head Trout · {skill:356} Fishing
@@ -316,7 +312,7 @@ return {
 	-- {item:6530} Nightcrawlers
 	["Buy 11 {item:6530}"] = "",
 	-- {skill:356} Fishing
-	["This water loses fish below {skill:356} 300."] = "",
+	["Some waters here lose fish below {skill:356} 300."] = "",
 
 	-- Step 79: Put Nightcrawlers on the pole
 	-- {item:6530} Nightcrawlers

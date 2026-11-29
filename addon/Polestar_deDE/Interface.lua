@@ -6118,6 +6118,7 @@ L["1 herb"] = "1 Kraut"
 L["1 pool"] = "1 Schwarm"
 L["1 vein"] = "1 Vorkommen"
 L["level %d-%d"] = "Stufe %d-%d"
+-- L["Click to pick it"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "Nahe %s, %s"

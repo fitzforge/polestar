@@ -33,7 +33,6 @@ return {
 
 	-- Step 6: Skin beasts of level 1-10 until Skinning 50
 	-- {skill:393} Skinning
-	["Skin beasts of level 1-4 until {skill:393} 50"] = "",
 	["Skin beasts of level 1-10 until {skill:393} 50"] = "",
 	["Part of what the next crafts need; the rest after."] = "",
 
@@ -105,14 +104,12 @@ return {
 
 	-- Step 21: Skin beasts of level 1-17 until Skinning 100
 	-- {skill:393} Skinning
-	["Skin beasts of level 5-17 until {skill:393} 100"] = "",
 	["Skin beasts of level 1-17 until {skill:393} 100"] = "",
 
 	-- Step 22: Skin beasts for 90 Light Leather
 	-- {item:2318} Light Leather
 	["Skin beasts for 90 {item:2318}"] = "",
 	-- {skill:393} Skinning
-	["For the crafts to 80. {skill:393} 100 to 123 on the way."] = "",
 	["For the crafts to 80. {skill:393} 100 to 106 on the way."] = "",
 
 	-- Step 23: Train Journeyman Leatherworking
@@ -159,7 +156,6 @@ return {
 
 	-- Step 32: Skin beasts of level 8-20 until Skinning 125
 	-- {skill:393} Skinning
-	["Skin beasts of level 11-20 until {skill:393} 125"] = "",
 	["Skin beasts of level 8-20 until {skill:393} 125"] = "",
 
 	-- Step 33: Skin beasts of level 13-25 until Skinning 150
@@ -236,7 +232,6 @@ return {
 
 	-- Step 48: Skin beasts of level 16-30 until Skinning 175
 	-- {skill:393} Skinning
-	["Skin beasts of level 27-30 until {skill:393} 175"] = "",
 	["Skin beasts of level 16-30 until {skill:393} 175"] = "",
 
 	-- Step 49: Skin beasts of level 18-35 until Skinning 200
@@ -272,7 +267,6 @@ return {
 
 	-- Step 56: Skin beasts of level 35-40 until Skinning 225
 	-- {skill:393} Skinning
-	["Skin beasts of level 38-40 until {skill:393} 225"] = "",
 	["Skin beasts of level 35-40 until {skill:393} 225"] = "",
 
 	-- Step 57: Skin beasts of level 35-45 until Skinning 250
@@ -361,7 +355,6 @@ return {
 
 	-- Step 75: Skin beasts of level 41-50 until Skinning 275
 	-- {skill:393} Skinning
-	["Skin beasts of level 46-49 until {skill:393} 275"] = "",
 	["Skin beasts of level 41-50 until {skill:393} 275"] = "",
 
 	-- Step 76: Skin beasts for 504 Thick Leather
@@ -785,9 +778,8 @@ return {
 	-- {quest:5148} Tribal Leatherworking
 	["Hand in {quest:5148}"] = "",
 
-	-- Step 220: Skin beasts of level 48-54 until Skinning 300
+	-- Step 220: Skin beasts of level 48-55 until Skinning 300
 	-- {skill:393} Skinning
-	["Skin beasts of level 48-54 until {skill:393} 300"] = "",
 	["Skin beasts of level 48-55 until {skill:393} 300"] = "",
 
 	-- Step 221: Skin beasts for 288 Rugged Leather
