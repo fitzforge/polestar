@@ -20,7 +20,7 @@
 --   Nodes.GuideOn(id), GuideSet(id, on)  a guide's own switch (CharState `gatherSpawns`: only the guides turned off)
 --   Nodes.KindsOf(want)               -> kind indexes (NodeData.kinds) a want (Engine's Own.nodeWant) shows
 --   Nodes.Selected()                  -> the kind indexes shown now (sorted), for the tests
---   Nodes.stats                       { mmDraws, mmVisited, mmShown, worldDraws, worldShown } (tests, diagnostics)
+--   Nodes.stats                       { mmDraws, mmVisited, mmShown, worldDraws, worldShown, redraws } (tests, diagnostics)
 
 local ADDON, ns = ...
 local Nav = ns.Nav
@@ -52,7 +52,7 @@ local ARROW_R, ARROW_FADE = 9, 0.35 -- a ring over the player's arrow on the min
 local DIGITS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWYabcdefghijklmnopqrstuvwy+/"
 local STEPS = 3599
 
-Nodes.stats = { mmDraws = 0, mmVisited = 0, mmShown = 0, worldDraws = 0, worldShown = 0 }
+Nodes.stats = { mmDraws = 0, mmVisited = 0, mmShown = 0, worldDraws = 0, worldShown = 0, redraws = 0 }
 local stats = Nodes.stats
 
 -- A kind's colour: the metal's, the herb's, the water's; a variant (Poor Copper Vein) its kind's.
@@ -253,6 +253,7 @@ end
 ---------------------------------------------------------------------------
 
 local worldOn, minimapOn = false, false
+local drawnOnce = false -- Nodes.Update has drawn both maps once
 local redrawWorld, redrawMinimap -- forward
 
 local function enabled()
@@ -350,11 +351,19 @@ function Nodes.SpawnsIn(want, w)
 	return out.n > 0 and out or nil
 end
 
+-- Nav's layers (Nav/Layers.lua) after a step, route, target or setting change: the wants read again, and both maps
+-- drawn again only when the kinds shown or the surfaces changed (Fitz's try12 probe: each call redrew both, 3-6 ms
+-- and 0.5 MB). A setting the markers' look reads redraws on its own (SETTING_CHANGED below).
 function Nodes.Update(world, minimap)
-	worldOn, minimapOn = world and true or false, minimap and true or false
-	refresh()
-	redrawWorld()
-	redrawMinimap()
+	world, minimap = world and true or false, minimap and true or false
+	local surfaces = world ~= worldOn or minimap ~= minimapOn
+	worldOn, minimapOn = world, minimap
+	if refresh() or surfaces or not drawnOnce then
+		drawnOnce = true
+		stats.redraws = stats.redraws + 1
+		redrawWorld()
+		redrawMinimap()
+	end
 end
 
 -- The guide window's line under a gathering step's areas: which spawns the maps show and whether they do. Its words,
@@ -868,6 +877,7 @@ local pending = false
 local function flush()
 	pending = false
 	if refresh() then
+		stats.redraws = stats.redraws + 1
 		redrawWorld()
 		redrawMinimap()
 	end
@@ -896,7 +906,8 @@ end
 
 ns.On("TABS_CHANGED", tabsChanged)
 ns.On("MATERIALS_CHANGED", again)
-ns.On("AREA_CHANGED", again)
+-- The player's standing in an area alone ("state": inside or out, mined out) changes no kind shown.
+ns.On("AREA_CHANGED", function(what) if what ~= "state" then again() end end)
 ns.On("STEP_CHANGED", again)
 ns.On("POLESTAR_HIDDEN", function()
 	refresh()

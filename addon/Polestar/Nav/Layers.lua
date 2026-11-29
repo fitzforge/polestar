@@ -518,7 +518,9 @@ local function surfaces()
 	return ns.Get("nav.worldPins") and true or false, ns.Get("nav.minimapPins") and true or false
 end
 
-function Layers.Update()
+-- nodes: the node spawn markers too (Nav/Nodes.lua); an AREA_CHANGED for the player's standing in an area alone
+-- ("state": inside or out, mined out) leaves them, as the kinds shown stay the same.
+local function update(nodes)
 	local world, minimap = surfaces()
 	-- Paused with "Hide the step's map pins while paused" (pause.map): the
 	-- step's goals, their areas and the while-here pins go; the target's pin
@@ -535,10 +537,12 @@ function Layers.Update()
 	updateSpots(world, minimap)
 	updateAreas(steps and world, steps and minimap, index, view)
 	local N = Nav.nodes
-	if N and N.Update then N.Update(steps and world, steps and minimap) end
+	if nodes and N and N.Update then N.Update(steps and world, steps and minimap) end
 	updateHere(steps and world, steps and minimap)
 	updateTrail(world, minimap)
 end
+
+function Layers.Update() update(true) end
 
 -- The route moved on to its next leg: its stops and trail start there.
 local function onAdvanced()
@@ -554,7 +558,7 @@ Layers.OnTheme = Layers.Update
 ns.On("STEP_UPDATED", Layers.Update)
 ns.On("ROUTE_CHANGED", Layers.Update)
 ns.On("WHILE_HERE_CHANGED", Layers.Update)
-ns.On("AREA_CHANGED", Layers.Update)
+ns.On("AREA_CHANGED", function(what) update(what ~= "state") end)
 ns.On("POLESTAR_PAUSED", Layers.Update)
 ns.On("SETTING_CHANGED", function(path)
 	if path == "pause.map" or path == "pause" then Layers.Update() end

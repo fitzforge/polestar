@@ -4091,11 +4091,13 @@ end
 -- AREA_BORDER hysteresis), what they gathered there (the goal's need going down while inside), whether it is mined
 -- out (Own.areaIdle), and whether they moved far enough for the way in to be looked for again. Standing in another
 -- area the step offers while no pick of theirs holds, the pick is made again (that area comes first: Own.areaKeep).
--- Fires AREA_CHANGED when what the window or the arrow shows changes. -> true when the waypoint needs another look.
+-- Fires AREA_CHANGED when what the window or the arrow shows changes: with "state" when only the player's standing
+-- in it changed (inside or out, mined out or not), which areas are offered staying the same (the spawn markers skip
+-- those: Nav/Nodes.lua). -> true when the waypoint needs another look.
 function Own.areaTick(goal, pc, px, py)
 	local c = chosen(goal)
 	if not c then return false end
-	local now, changed, again = GetTime(), false, false
+	local now, changed, again, state = GetTime(), false, false, true
 	local inside = Own.areaInside(goal, c, pc, px, py)
 	if not inside and not Own.areaPicked(goal) then
 		local p = picks[goal]
@@ -4104,7 +4106,7 @@ function Own.areaTick(goal, pc, px, py)
 			contextGen = contextGen + 1
 			c = chosen(goal)
 			inside = c == h
-			changed, again = true, true
+			changed, again, state = true, true, false
 		end
 	end
 	if inside ~= (Own.areaIn[goal] == c) then
@@ -4133,7 +4135,7 @@ function Own.areaTick(goal, pc, px, py)
 		local e = Own.areaEntries[goal]
 		if e and (e.pc ~= pc or (px - e.px) ^ 2 + (py - e.py) ^ 2 >= Own.AREA_ENTRY_MOVE ^ 2) then again = true end
 	end
-	if changed then ns.Fire("AREA_CHANGED") end
+	if changed then ns.Fire("AREA_CHANGED", state and "state" or nil) end
 	return again or changed
 end
 
