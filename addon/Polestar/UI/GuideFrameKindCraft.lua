@@ -1165,7 +1165,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- A specialisation choice (KindCraft's `choice`): the step's title, then the ways group: "Pick one way" (its first
 	-- line, GF.PickLabel), a row per specialisation (its own spell icon, its name, what it gives on the one line under
 	-- it) with a small ghost Guide me to its giver (giving way to its glyph as every list's: layoutList), the way of
-	-- not choosing yet (a radio mark), and the step's note once under the group (how lasting the pick is). A click on
+	-- not choosing yet (the Skip glyph), and the step's note once under the group (how lasting the pick is). A click on
 	-- a row picks it (Engine.ToggleGoal: kept per character, for every guide of the profession, until one is learned;
 	-- clicked again, taken back): the pick wears the accent dot and the others step back. A learned one keeps its mark
 	-- and the rows no longer change it. Compact: the title and the rows, without the sub-lines, buttons or note.
@@ -1283,9 +1283,12 @@ ns.UI.GuideFrame.Part(function(GF)
 				if type(g) ~= "table" or g.psKind ~= "skip" then g = { psKind = "skip" } end
 				g.t, g.text = "task", m.skip.text or ""
 				local r = row(g, nil, m.skip.on, m.skip.goalIndex)
-				radio(r, m.skip.on)
-				r.psDot:ClearAllPoints()
-				r.psDot:SetPoint("CENTER", r.Icon, "CENTER", 0, 0)
+				-- Not choosing yet is a choice like the others: the header Skip's glyph where they wear their icons,
+				-- muted (the accent once it is the pick), no radio mark.
+				noRadio(r)
+				r.Icon:SetTexture(Theme.Media("skip"))
+				r.Icon:SetTexCoord(0, 1, 0, 1)
+				W.Color(r.Icon, m.skip.on and "accent" or "textMuted")
 				r.Icon:SetAlpha(1)
 				r.psOption, r.psTipFn = nil, nil
 				r.psButton:Hide()
