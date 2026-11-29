@@ -83,8 +83,8 @@ const DE_STEP = `do
 	local G = Polestar.Guides.Get("forever/professions/enchanting")
 	G.steps[3] = { title = "Disenchant green items until 20 · Disenchant: Professions tab (K by default)", section = G.steps[3].section, note = "Nearly every item gives a point below 20.", goals = {
 		{ t = "skill", skill = "Enchanting", skillLine = 333, level = 20, either = true, text = "Disenchant greens you have", note = "from quests and mobs" },
-		{ t = "task", text = "Buy cheap greens at the Auction House (level 5-15)", either = true, note = "Cheap low-level greens are usually worth it for the dust too." },
-		{ t = "task", text = "Skip: the bracer enchants next get you to 20", either = true } } }
+		{ t = "task", text = "Buy cheap greens", either = true, note = "Auction House \\194\\183 item level 5-15" },
+		{ t = "task", text = "Skip to the bracer enchants", either = true, note = "They get you to 20" } } }
 end
 Polestar.Set("gear.enabled", false)
 ITEM_QUALITY_COLORS = ITEM_QUALITY_COLORS or { [0] = { r = 0.62, g = 0.62, b = 0.62 }, [1] = { r = 1, g = 1, b = 1 },

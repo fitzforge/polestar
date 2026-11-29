@@ -11,8 +11,8 @@ const { runAddon } = require('./helpers/lua');
 // The step as the professions route writes it (skill goal with its words, the Auction House's task, the way out).
 const STEP_GOALS = `{
 	{ t = "skill", skill = "Enchanting", skillLine = 333, level = 20, either = true, text = "Disenchant greens you have", note = "from quests and mobs" },
-	{ t = "task", text = "Buy cheap greens at the Auction House (level 5-15)", either = true, note = "Cheap low-level greens are usually worth it for the dust too." },
-	{ t = "task", text = "Skip: the bracer enchants next get you to 20", either = true } }`;
+	{ t = "task", text = "Buy cheap greens", either = true, note = "Auction House \\194\\183 item level 5-15" },
+	{ t = "task", text = "Skip to the bracer enchants", either = true, note = "They get you to 20" } }`;
 
 // Items: three greens that count (a weapon of item level 8, gloves of 12, a cloak of 18), and every kind that does
 // not (a blue among them: the step breaks greens only).
@@ -210,7 +210,7 @@ local function plain(s) return s and (s:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r"
 local function rows()
 	local f, out = GF.RegionFrame("disenchant"), {}
 	for _, r in ipairs(f and f:IsShown() and f.List or {}) do
-		if r:IsShown() then
+		if r:IsShown() and not r.psMeasure then
 			out[#out + 1] = { text = plain(r.Text:GetText()), sub = r.Sub:IsShown() and plain(r.Sub:GetText()) or false,
 				on = r.psDot and r.psDot:IsShown() or false, button = r.psButton and r.psButton:IsShown() and r.psButton.Label:GetText() or false }
 		end
@@ -225,22 +225,26 @@ test('the window: three greens in the bags pick Disenchant greens you have, with
 GF.Layout(); stub.advance(1)
 local view = E.GetStepView(E.GetStepIndex())
 local m = E.KindModel("disenchant", view, "profession")
-local head = GF.RegionFrame("disenchant").Goal
-emit({ count = m.count, more = m.more, current = m.current, covers = m.covers, rows = rows(), person = GF.parts.person:IsShown(), bar = head.psBar and head.psBar:IsShown() or false })`);
+local f = GF.RegionFrame("disenchant")
+local head = f.Goal
+emit({ count = m.count, more = m.more, current = m.current, covers = m.covers, rows = rows(), person = GF.parts.person:IsShown(), bar = head.psBar and head.psBar:IsShown() or false,
+	countCol = head.psCountText or false, pick = f.Picks and f.Picks[1] and f.Picks[1]:IsShown() and f.Picks[1].Text:GetText() or false })`);
 	assert.deepEqual([out[0].count, out[0].more, out[0].current], [3, 0, 'disenchant']);
 	assert.deepEqual(out[0].covers, [1, 2, 3]);
 	assert.equal(out[0].person, false, 'the region stands for every goal of the step');
 	// The step's action, not the skill again (the skill line above says it): the title's words, the count, no bar.
-	assert.match(out[0].rows[0].text, /^Disenchant green items until 20  4\/20/);
-	assert.equal(out[0].rows[0].sub, 'Disenchant: Professions tab (K by default)\nPick one way:');
+	assert.equal(out[0].rows[0].text, 'Disenchant green items');
+	assert.equal(out[0].countCol, '4/20', 'the count in its column');
+	assert.equal(out[0].rows[0].sub, 'Disenchant: Professions tab (K by default)');
+	assert.equal(out[0].pick, 'Pick one way');
 	assert.equal(out[0].bar, false);
 	assert.deepEqual(out[0].rows.slice(1), [
 		{ text: 'Disenchant greens you have', sub: '3 in your bags', on: true, button: false },
-		{ text: 'Ironwood Club', sub: 'Next: your item button or step key', on: false, button: false },
+		{ text: 'Ironwood Club', sub: 'Next · click its icon on your screen', on: false, button: false },
 		{ text: 'Bright Gloves', sub: false, on: false, button: false },
 		{ text: 'Azure Cloak', sub: false, on: false, button: false },
-		{ text: 'Buy cheap greens at the Auction House (level 5-15)', sub: 'Cheap low-level greens are usually worth it for the dust too.', on: false, button: 'Guide me' },
-		{ text: 'Skip: the bracer enchants next get you to 20', sub: false, on: false, button: false },
+		{ text: 'Buy cheap greens', sub: 'Auction House · item level 5-15', on: false, button: 'Guide me' },
+		{ text: 'Skip to the bracer enchants', sub: 'They get you to 20', on: false, button: false },
 	]);
 });
 
@@ -256,8 +260,8 @@ emit({ current = E.KindModel("disenchant", view, "profession").current or false,
 	assert.equal(none[0].current, false);
 	assert.deepEqual(none[0].rows.slice(1).map((r) => [r.text, r.sub, r.on]), [
 		['Disenchant greens you have', 'None in your bags  ·  from quests and mobs', false],
-		['Buy cheap greens at the Auction House (level 5-15)', 'Cheap low-level greens are usually worth it for the dust too.', false],
-		['Skip: the bracer enchants next get you to 20', false, false],
+		['Buy cheap greens', 'Auction House · item level 5-15', false],
+		['Skip to the bracer enchants', 'They get you to 20', false],
 	]);
 });
 
