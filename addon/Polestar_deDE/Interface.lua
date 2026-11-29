@@ -374,6 +374,14 @@
 --   Fish here until %d
 --   Fish here
 --   A water opens at Fishing %d
+--   No safe water yet
+--   No safe herbs yet
+--   No safe beasts yet
+--   No safe veins yet
+--   %s from level %d
+--   from level %d
+--   Off in Settings
+--   Show this guide's node spawns
 -- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
 -- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
 -- and take its key off this list.
@@ -387,10 +395,6 @@
 --   Kill and skin it
 --   safe from %d
 --   you're here
---   Safe %s area from level %d
---   Safe herb area from level %d
---   Safe skinning area from level %d
---   Safe mining area from level %d
 --   %s is picked clean for now
 --   %s is hunted out for now
 --   %s is mined out for now
@@ -5734,10 +5738,6 @@ L["%d more"] = "noch %d"
 L["Kill and skin it"] = "Töten und kürschnern"
 L["safe from %d"] = "sicher ab %d"
 L["you're here"] = "du bist hier"
-L["Safe %s area from level %d"] = "Sicheres Gebiet für %s ab Stufe %d"
-L["Safe herb area from level %d"] = "Sicheres Kräutergebiet ab Stufe %d"
-L["Safe skinning area from level %d"] = "Sicheres Kürschnergebiet ab Stufe %d"
-L["Safe mining area from level %d"] = "Sicheres Bergbaugebiet ab Stufe %d"
 L["%s is picked clean for now"] = "%s ist vorerst abgeerntet"
 L["%s is hunted out for now"] = "%s ist vorerst leergejagt"
 L["%s is mined out for now"] = "%s ist vorerst abgebaut"
@@ -5763,6 +5763,15 @@ L["1 herb"] = "1 Kraut"
 L["1 pool"] = "1 Schwarm"
 L["1 vein"] = "1 Vorkommen"
 L["level %d-%d"] = "Stufe %d-%d"
+L["No safe water yet"] = "Noch kein sicheres Gewässer"
+L["No safe herbs yet"] = "Noch keine sicheren Kräuter"
+L["No safe beasts yet"] = "Noch keine sicheren Wildtiere"
+L["No safe veins yet"] = "Noch keine sicheren Vorkommen"
+L["%s from level %d"] = "%s ab Stufe %d"
+L["from level %d"] = "ab Stufe %d"
+-- L["Click to pick it"] = ""
+L["Off in Settings"] = "In den Einstellungen aus"
+L["Show this guide's node spawns"] = "Fundorte dieses Guides zeigen"
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "Nahe %s, %s"

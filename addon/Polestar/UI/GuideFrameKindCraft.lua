@@ -11,9 +11,10 @@
 -- a short line ("Wool Cloth from Blackrock Grunt  ·  about 25 min for the rest", "136 more, about 14s at your last
 -- search"). A way that gathers in areas (Mine it, Gather it, Kill and skin it), taken, lists up to three of them under
 -- it, best first and marked: the area's name ("Best" after it), "12 veins  ·  safe from 8  ·  4 min" and a small
--- Guide me (the player's pick, kept by the Engine); with none safe yet "Safe Copper Ore area from level 6"; with the
--- pick mined out "Try Bael'dun Digsite next" first. A gathering step that levels the skill ("areas") shows its skill
--- goal's row and the same rows under its way; under the areas, which kinds' spawns the maps show and their switch;
+-- Guide me (the player's pick, kept by the Engine); with none safe yet "No safe veins yet  ·  Durotar from level 8";
+-- with the pick mined out "Try Bael'dun Digsite next" first. A gathering step that levels the skill ("areas")
+-- shows its skill goal's row and the same rows under its way; under the areas, which kinds' spawns the maps show
+-- and their switch;
 -- a craft step is "Craft Rough Sharpening Stone until 35" with the recipe's icon, the client's skill-up arrow,
 -- "about 42 to go" and Open <Profession> (the window's one secure button). Under it one folded row, the shopping
 -- list: the section's materials, have / need, and "Buy the whole list". Reputation: the standing meter, the turn-in
@@ -873,13 +874,23 @@ ns.UI.GuideFrame.Part(function(GF)
 		add(short, where)
 		return out
 	end
-	-- No area safe at the character's level yet: from which level the first one is.
+	-- No area safe at the character's level yet: that there is none, and which zone opens first at which level (every
+	-- kind alike: "No safe veins yet  ·  Durotar from level 8"), fullest first for the row to keep the first that holds
+	-- one line (psSubs: then "No safe veins yet  ·  from level 8", the zone left to the tooltip, then "No safe veins
+	-- yet"); a water the rank still keeps: from which skill.
+	local function areaSafeTexts(areas)
+		if areas.skillFrom then return { format(L["A water opens at Fishing %d"], areas.skillFrom) } end
+		local none = areas.verb == "fish" and L["No safe water yet"] or areas.verb == "herb" and L["No safe herbs yet"] or areas.verb == "skin" and L["No safe beasts yet"] or L["No safe veins yet"]
+		local level = none .. DOT .. format(L["from level %d"], areas.safeFrom)
+		if not areas.safeZone then return { level, none } end
+		return { none .. DOT .. format(L["%s from level %d"], areas.safeZone, areas.safeFrom), level, none }
+	end
 	local function areaSafeText(areas)
-		if areas.skillFrom then return format(L["A water opens at Fishing %d"], areas.skillFrom) end
-		if areas.what then return format(L["Safe %s area from level %d"], areas.what, areas.safeFrom) end
-		if areas.verb == "herb" then return format(L["Safe herb area from level %d"], areas.safeFrom) end
-		if areas.verb == "skin" then return format(L["Safe skinning area from level %d"], areas.safeFrom) end
-		return format(L["Safe mining area from level %d"], areas.safeFrom)
+		return areaSafeTexts(areas)[1]
+	end
+	-- A way's sub-lines while none of its areas is safe yet (areaSafeTexts), else nil.
+	local function safeSubs(w)
+		return w.way == "gather" and w.areas and (w.areas.safeFrom or w.areas.skillFrom) and areaSafeTexts(w.areas) or nil
 	end
 	-- The area the pick left mined out: "Ox Hill is mined out for now".
 	local function areaOutText(areas)
@@ -897,8 +908,9 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 
 	-- A way's short line: where and how long (a farm), what is left and its price (the Auction House, counting the
-	-- bank and the mail), where (a vendor). A gathering area way: with no area safe yet, from which level one is
-	-- ("Safe Copper Ore area from level 6"); not the way taken, its best area and how far (taken, its rows say it).
+	-- bank and the mail), where (a vendor). A gathering area way: with no area safe yet, which zone opens first and at
+	-- which level ("No safe veins yet  ·  Durotar from level 8"); not the way taken, its best area and how far
+	-- (taken, its rows say it).
 	-- `toGet`: what the bags still lack.
 	-- `lone`: the way folded into the item's row, whose count column says what is left: its price alone.
 	local function waySub(w, toGet, lone)
@@ -1085,11 +1097,27 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- The node spawn markers' line under a gathering step's areas (Nav/Nodes.lua, Nodes.StepLine): which spawns the
 	-- map and the minimap show, in the first of its words that fits one line (layoutList: "Copper spawns on your map
 	-- and minimap", else "Ore spawns on your map and minimap", else "Ore spawns on your map"; off: "Copper spawns
-	-- hidden"), on the rows' text column with no glyph, and the house switch in the count column: nav.gatherNodes, the
-	-- one setting Settings shows too, for every gathering tab. Indented `x`; none in compact mode. -> whether it was
-	-- listed (f.psSpawns hides otherwise).
-	local function setSpawns(on) ns.Set("nav.gatherNodes", on and true or false) end
-	local function getSpawns() return ns.Get("nav.gatherNodes") ~= false end
+	-- hidden"), on the rows' text column with no glyph, and the house switch in the count column: this guide's own
+	-- spawns (Nodes.GuideSet, kept per character: Mining off leaves Herbalism's herbs). With nav.gatherNodes off in
+	-- Settings, the master, the switch shows its state greyed and says so on hover. Indented `x`; none in compact mode.
+	-- -> whether it was listed (f.psSpawns hides otherwise).
+	local function shownId()
+		local e = E()
+		local G = e and e.GetGuide and e.GetGuide()
+		return G and G.id or nil
+	end
+	local function setSpawns(on)
+		local N = ns.Nodes
+		if N and N.GuideSet and ns.Get("nav.gatherNodes") ~= false then N.GuideSet(shownId(), on) end
+	end
+	local function getSpawns()
+		local N = ns.Nodes
+		return N and N.GuideOn and N.GuideOn(shownId()) or false
+	end
+	-- The master's own words under it: the setting to turn back on.
+	local function offInSettings(row)
+		W.Tooltip(row, tipAnchor(), L["Off in Settings"], { { L["Show node spawns for my gathering guides"], Theme.Color("textDim") } })
+	end
 	local function paintSpawns(f, x, compact)
 		local N = ns.Nodes
 		local line = not compact and N and N.StepLine and N.StepLine(stepShown()) or nil
@@ -1100,7 +1128,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		if not r then
 			r = regionRow(f)
-			r.psButton = W.Switch(r, getSpawns, setSpawns, L["Show node spawns for my gathering guides"])
+			r.psButton = W.Switch(r, getSpawns, setSpawns, L["Show this guide's node spawns"])
 			r.psSwitch = true
 			-- One line: at the narrowest window its shortest words give way ("…"), the switch stays.
 			r.Text:SetWordWrap(false)
@@ -1109,6 +1137,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		local g = r.psGoal
 		if type(g) ~= "table" or g.psKind ~= "spawns" then g = { psKind = "spawns" } end
 		g.t, g.index, g.status, g.text = "note", 0, "active", line.texts[1]
+		-- The master off in Settings: the switch greyed, the row says why on hover.
+		local master = line.master ~= false
+		r.psTipFn = not master and offInSettings or nil
 		GF.PaintGoalRow(r, g, false)
 		r.psTexts = line.texts
 		-- A note under the areas (small, muted), its words where the rows' words start: no mark of its own.
@@ -1117,6 +1148,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		W.Color(r.Text, "textMuted")
 		r.Sub:SetShown(false)
 		r.psIndent = x
+		r.psButton:SetEnabled(master)
+		r.psButton:SetAlpha(master and 1 or 0.45)
+		r.psButton.psTip = master and L["Show this guide's node spawns"] or L["Off in Settings"]
 		r.psButton:Refresh()
 		f.List[#f.List + 1] = r
 		return true
@@ -1182,7 +1216,16 @@ ns.UI.GuideFrame.Part(function(GF)
 					h = rowButton(r, b, width - x)
 				else
 					r.psButtonRight = nil
+					if r.psSubs then UI.SetCounted(r.Sub, r.psSubs[1]) end
 					h = GF.MeasureRow(r, width - x)
+					-- A row with no button and sub-lines to pick from (the skill goal with no area safe yet): the fullest
+					-- that keeps one line.
+					for k = 2, #(r.psSubs or {}) do
+						local lh = r.Sub:GetLineHeight()
+						if not (lh and lh > 0) or r.Sub:GetStringHeight() <= lh * 1.5 then break end
+						UI.SetCounted(r.Sub, r.psSubs[k])
+						h = GF.MeasureRow(r, width - x)
+					end
 				end
 				-- An area's "Best" right after its name, which gives way first.
 				local best = r.psBest
@@ -1303,6 +1346,8 @@ ns.UI.GuideFrame.Part(function(GF)
 					if w.way ~= "gather" then sub = where and (wayText(w) .. DOT .. where) or wayText(w) end
 					UI.SetCounted(r.Sub, sub or "")
 					r.Sub:SetShown(sub ~= nil)
+					r.psSubs = safeSubs(w)
+					r.psSubTip = r.psSubs and r.psSubs[1] or nil
 					r.psWay, r.psItem = w, e
 					local listed = w.areas and w.current and not w.areas.safeFrom
 					W.SetButtonText(r.psButton, w.way == "buy" and searchable() and L["Buy list"] or L["Guide me"])
@@ -1311,6 +1356,7 @@ ns.UI.GuideFrame.Part(function(GF)
 				else
 					local choices = open and #e.ways > 1
 					r.Sub:SetText("")
+					r.psSubs, r.psSubTip = nil, nil
 					r.Sub:Hide()
 					if choices then
 						np = np + 1
@@ -1338,6 +1384,7 @@ ns.UI.GuideFrame.Part(function(GF)
 						local sub = waySub(w, max(0, e.need - e.have))
 						UI.SetCounted(wr.Sub, sub or "")
 						wr.Sub:SetShown(sub ~= nil)
+						wr.psSubs = safeSubs(w)
 						wr.psWay, wr.psItem, wr.psIndent = w, e, 16
 						-- The way taken to gather in areas lists them under it, and they carry the Guide me buttons.
 						local listed = w.areas and w.current and not w.areas.safeFrom
@@ -1527,9 +1574,14 @@ ns.UI.GuideFrame.Part(function(GF)
 			local r = f.Goal
 			GF.PaintGatherRow(r, m.goal, m)
 			if areas.safeFrom or areas.skillFrom then
-				UI.SetCounted(r.Sub, areaSafeText(areas))
+				r.psSubs = areaSafeTexts(areas)
+				UI.SetCounted(r.Sub, r.psSubs[1])
 				r.Sub:Show()
+			else
+				r.psSubs = nil
 			end
+			-- The whole line in its tooltip, whatever part of it the row keeps.
+			r.psSubTip = r.psSubs and r.psSubs[1] or nil
 			r.psIndent = 0
 			list[1] = r
 			local na = paintAreas(f, 0, areas, 16, mode == "compact")

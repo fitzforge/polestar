@@ -142,11 +142,29 @@ emit({ picks = picks, aims = aims, after = { after[2].on, after[3].on } })`);
 	assert.deepEqual(out.after, [false, true], 'the picked area wears the dot');
 });
 
-test('none safe yet: the action row says from which level ("Safe Copper Ore area from level 6"), no areas, no Guide me', () => {
-	const out = run('w.setLevel(2); AREAS = { verb = "mine", list = {}, safeFrom = 6 }', `at(1)
+test('none safe yet: the action row says which zone opens first and at which level, for every kind; no areas, no Guide me', () => {
+	const out = run('w.setLevel(2); AREAS = { verb = "mine", list = {}, safeFrom = 6, safeZone = "Durotar" }', `GF.frame:SetWidth(900)
+at(1)
 emit(rows("areas"))`);
 	assert.equal(out.length, 1);
-	assert.deepEqual([out[0].text, out[0].sub, out[0].button], ['Mine Copper Veins', 'Safe Copper Ore area from level 6', false]);
+	assert.deepEqual([out[0].text, out[0].sub, out[0].button], ['Mine Copper Veins', 'No safe veins yet  ·  Durotar from level 6', false]);
+	const sub = (verb, zone) => run(`w.setLevel(2); AREAS = { verb = "${verb}", list = {}, safeFrom = 8${zone ? `, safeZone = "${zone}"` : ''} }`, `GF.frame:SetWidth(900)
+at(1)
+emit(rows("areas"))`)[0].sub;
+	assert.equal(sub('fish', 'Zephras Isle'), 'No safe water yet  ·  Zephras Isle from level 8');
+	assert.equal(sub('herb', 'Mulgore'), 'No safe herbs yet  ·  Mulgore from level 8');
+	assert.equal(sub('skin', 'Durotar'), 'No safe beasts yet  ·  Durotar from level 8');
+	assert.equal(sub('mine'), 'No safe veins yet  ·  from level 8', 'no zone: the level alone');
+});
+
+test('none safe yet at the narrowest window: the line keeps to one line and its lead, giving up the zone (left to the tooltip), then the level', () => {
+	const out = run('w.setLevel(2); AREAS = { verb = "fish", list = {}, safeFrom = 38, safeZone = "Stranglethorn Vale" }', `GF.frame:SetWidth(Polestar.UI.MIN_WIDTH)
+at(1)
+local r = GF.RegionFrame("areas").List[1]
+emit({ sub = plain(r.Sub:GetText()), one = r.Sub:GetStringHeight() <= r.Sub:GetLineHeight() * 1.5, tip = r.psSubTip })`);
+	assert.ok(out.one, `one line: ${out.sub}`);
+	assert.ok(['No safe water yet  ·  from level 38', 'No safe water yet'].includes(out.sub), out.sub);
+	assert.equal(out.tip, 'No safe water yet  ·  Stranglethorn Vale from level 38', 'the whole line in the row\'s tooltip');
 });
 
 test('mined out: "Try <Area> next" first, saying the pick is mined out; its Guide me picks the next; open ground reads "Try near X, Zone, next"', () => {

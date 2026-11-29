@@ -646,6 +646,9 @@ GF.Part(function(GF)
 		if goal.colourNote then lines[#lines + 1] = goal.colourNote end
 		-- Where the row's spell is ("Professions tab (K by default)"): its tooltip's, never its sub-line's (GF.SpellWhere).
 		if row.psWhereTip then lines[#lines + 1] = { row.psWhereTip, Theme.Color("textDim") } end
+		-- A region row's whole sub-line, which the row may cut short to keep one line (a gathering step with no area
+		-- safe yet: "No safe water yet  ·  Zephras Isle from level 8").
+		if row.psSubTip then lines[#lines + 1] = { row.psSubTip, Theme.Color("textDim") } end
 		if goal.quest then
 			local title = UI.QuestTitle(goal.quest) or (goal.subjectKind == "quest" and goal.subject) or nil
 			lines[#lines + 1] = { left = L["Quest"], right = title and (title .. id .. goal.quest .. "|r") or ("#" .. goal.quest) }

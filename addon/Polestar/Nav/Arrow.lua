@@ -539,7 +539,7 @@ end
 -- skins' check comes after the ring.
 local function dialPulse(d, t)
 	if isSkin(d.style) then
-		if t >= SKIN_CHECK_AFTER and not d.skinCheck:IsShown() then d.skinCheck:Show() end
+		if t >= SKIN_CHECK_AFTER and not d.noCheck and not d.skinCheck:IsShown() then d.skinCheck:Show() end
 		return
 	end
 	local s = 1 + 0.06 * sin(t * 4)
@@ -886,11 +886,14 @@ function Arrow.RoamLines(roam)
 	end
 	return first, roam.verb == "herb" and L["Herbs show on your minimap"] or L["Veins show on your minimap"]
 end
--- The profession's glyph the dial wears while the arrow rests in a gathering area (Media/UI prof-*), by the roam's verb.
-Arrow.ROAM_GLYPH = { mine = "prof-mining", herb = "prof-herbalism", skin = "prof-skinning", fish = "prof-fishing" }
+-- The profession's glyph the dial wears while the arrow rests in a gathering area, by the roam's verb: its tab's own
+-- (UI.PROFESSION_GLYPH, the house glyphs on the guide tabs), so a redrawn tab glyph is the rest glyph too.
+Arrow.ROAM_LINE = { mine = 186, herb = 182, skin = 393, fish = 356 }
 Arrow.ROAM_BREATH = math.pi -- radians a second: one swell every two seconds
 function Arrow.RoamGlyph(verb)
-	return verb and Arrow.ROAM_GLYPH[verb] or nil
+	local UI = ns.UI
+	local name = verb and UI and UI.PROFESSION_GLYPH and UI.PROFESSION_GLYPH[Arrow.ROAM_LINE[verb] or 0]
+	return name and ("prof-" .. name) or nil
 end
 -- The roam of the arrow's area, open ground with its name parts from its candidate (the Engine's `i`; Core/
 -- KindCraft.lua KC.AreaParts), naming what its step's row names (KC.GatherObject).
@@ -986,6 +989,10 @@ local function setMode(m)
 	end
 	if done then
 		pulse = 0
+		-- The arrival ring with its core; at rest in a gathering area the ring alone (arrived-ring), the profession's
+		-- glyph in the core's place (the core under it read as a keyhole: Fitz, try12).
+		ring:SetTexture(MEDIA .. "arrived")
+		D.noCheck = nil
 		distText:SetTextColor(Nav.RGB("arrowNearText"))
 		-- An area objective is never done by standing somewhere: look around,
 		-- then move on (a click on the arrow, or the next spot comes up by itself).
@@ -1009,12 +1016,15 @@ local function setMode(m)
 			local roam = E and E.AreaRoam and E.AreaRoam()
 			local glyph = Arrow.RoamGlyph(roam and roam.verb)
 			if glyph then
+				ring:SetTexture(MEDIA .. "arrived-ring")
 				legIcon:SetTexture(UI_MEDIA .. glyph)
 				legIcon:SetTexCoord(0, 1, 0, 1)
 				legIcon:SetVertexColor(Nav.RGB("arrowNear"))
 				legIcon:SetAlpha(1)
 				legIcon:Show()
+				-- A skin's arrival check would stand on the glyph: none at rest in an area.
 				skinCheck:Hide()
+				D.noCheck = true
 				Arrow.roamT = 0
 			end
 		end

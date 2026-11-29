@@ -74,7 +74,7 @@ stub.advance(0.6)
 function choices()
 	local v = E.AreaChoices(1, 1)
 	local names, maps, here, minutes = {}, {}, {}, {}
-	local out = { best = false, safeFrom = v and v.safeFrom or false, out = v and v.out or false, picked = v and v.picked or false }
+	local out = { best = false, safeFrom = v and v.safeFrom or false, safeZone = v and v.safeZone or false, out = v and v.out or false, picked = v and v.picked or false }
 	for k, e in ipairs(v and v.list or {}) do
 		names[k], maps[k], here[k], minutes[k] = e.name, tostring(e.map), tostring(e.here), tostring(e.minutes or "")
 		if e.best then out.best = k end
@@ -150,10 +150,11 @@ test('a level 26 in Durotar sees several Durotar and Barrens areas, never the Va
 	assert.equal(out.best, 1);
 });
 
-test('safe level: no area above the character; with none, the level the first opens at', () => {
+test('safe level: no area above the character; with none, the level the first opens at and its zone', () => {
 	const none = engine([SKULL, BARRENS], { level: 5, at: [1411, 44, 68], race: 'Orc' });
 	assert.deepEqual(none.names, []);
 	assert.equal(none.safeFrom, 10);
+	assert.equal(none.safeZone, 'Durotar', 'Skull Rock opens first');
 	const two = engine([RIDGE, THUNDER], { level: 8, at: [1411, 44, 68], race: 'Orc' });
 	assert.deepEqual(two.names, ['Thunder Ridge'], 'the level 6 cut of Thunder Ridge; the level 10 one is not safe yet');
 	const both = engine([RIDGE, THUNDER], { level: 12, at: [1411, 44, 68], race: 'Orc' });
@@ -181,6 +182,23 @@ emit(r)`);
 	assert.equal(out.inside.state, 'arrived', 'the arrow rests');
 	assert.equal(out.inside.roam, 'Red Cloud Mesa');
 	assert.equal(out.inside.items, 2770, 'the line names what the area gives');
+});
+
+// Fitz's try12: at rest in Red Cloud Mesa the dial showed a keyhole: the Mining glyph over the arrival ring's core.
+test('at rest in an area the dial wears the gathering profession\'s tab glyph on the ring alone', () => {
+	const out = engine([RED_CLOUD], { level: 3, at: [1412, 45, 84] }, `
+local A = N.arrow
+local function dialOf()
+	stub.advance(1.5)
+	return { glyph = tostring(A.legIcon:GetTexture() or ""):match("([^\\\\/]+)$") or false, shown = A.legIcon:IsShown(),
+		ring = tostring(A.ring:GetTexture() or ""):match("([^\\\\/]+)$") or false, check = A.skinCheck and A.skinCheck:IsShown() or false }
+end
+local r = { house = dialOf(), tab = Polestar.UI.PROFESSION_GLYPH[186] }
+emit(r)`);
+	assert.equal(out.house.glyph, `prof-${out.tab}`, 'the Mining tab\'s glyph (UI.PROFESSION_GLYPH)');
+	assert.equal(out.house.shown, true);
+	assert.equal(out.house.ring, 'arrived-ring', 'the ring without its core');
+	assert.equal(out.house.check, false);
 });
 
 test('the arrow\'s label for an area says what to do there and where, in the action words; the journey\'s last walk names the place', () => {

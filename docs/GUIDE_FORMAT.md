@@ -1228,11 +1228,14 @@ gets no `spots`, except an NPC who walks around:
   `<name>` is the subzone the area lies in, as the client's area table names it
   (shown in the player's language); `near` marks open ground named after the
   subzone nearest it ("Durotar: near Razor Hill"). `lvl` is the least character
-  level safe in it (no creature that can reach its nodes or most of its ground
-  more than a level above the player, no elite and no town of the other faction
-  in it), `count` the nodes it keeps up at once (Skinning: its beasts, `levels`
-  their levels), `lap` the seconds a sweep through its nodes takes, `items` what
-  its nodes give, most first, `respawn` its nodes' grow-back seconds, `starter`
+  level safe in it: 80% of the spawns inside its outline of the node kinds or
+  beasts it names (every one its spawn markers show there) and most of its
+  ground have no creature that can reach them more than a level above the
+  player, and no such spawn stands by an elite or a town of the other faction
+  (the builder trims the outline round one, or leaves the area out). `count` the
+  nodes it keeps up at once (Skinning: its beasts, `levels` their levels), `lap`
+  the seconds a sweep through its nodes takes, `items` what its nodes give, most
+  first, `respawn` its nodes' grow-back seconds, `starter`
   a starting area's own, `skill` the profession rank it asks (a water: where no
   fish get away; offered once the player has it), `nodes "<kind>,<kind>"` the
   node kinds the step gathers there (their names as the game's objects have
