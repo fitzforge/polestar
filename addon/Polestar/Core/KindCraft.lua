@@ -366,11 +366,17 @@ local function nodeKinds(view, line)
 	local wants = view and Engine.StepNodeWants and Engine.StepNodeWants(view.index)
 	if type(wants) ~= "table" or not (N and N.KindsOf and N.KindName) then return {} end
 	local all = N.Kinds and N.Kinds() or {}
+	-- The character's rank: a kind it cannot gather yet is not named (Tin Veins at Mining 23); not learned yet: all.
+	local rank = C().GetSkillRank and C().GetSkillRank(line) or nil
+	if rank == 0 then rank = nil end
 	local set, list = {}, {}
 	for _, w in ipairs(wants) do
 		for i in pairs((w.line == nil or w.line == line) and N.KindsOf(w, {}) or {}) do
 			if all[i] and all[i].line and all[i].line ~= line then i = nil end
-			local base = i and (all[i] and all[i].base or i)
+			if i and rank and all[i] and tonumber(all[i].skill) and all[i].skill > rank then i = nil end
+			-- A variant folds into its base kind; NodeData's `base` is 0 for a kind of its own (Nodes.KindsOf's `base > 0`).
+			local k = i and all[i]
+			local base = i and (k and k.base and k.base > 0 and k.base or i)
 			if base and not set[base] then
 				set[base] = true
 				list[#list + 1] = base
@@ -432,8 +438,8 @@ function KC.GatherObject(view, goal, areas, most, alone)
 				rest = rest + math.max(0, #n - 1)
 			end
 		end
-		if #parts == 0 then return nil end
-		if #parts == 1 then return parts[1].words, parts[1].line, parts end
+		-- Both skills' words or none: the step's own title (which names both) rather than a row naming one skill only.
+		if #parts < #mates then return nil end
 		local words
 		if most then
 			words = rest > 0 and string.format(L["%s, %s and %d more"], firsts[1], firsts[2], rest) or string.format(L["%s and %s"], firsts[1], firsts[2])

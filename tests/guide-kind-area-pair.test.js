@@ -102,6 +102,14 @@ emit({ text = plain(r.Text:GetText()), count = r.psCountText })`);
 	assert.match(out.count, /^\|c[0-9a-f]{8}50\/50\|r · 31\/50$/, 'Mining met, Herbalism to go');
 });
 
+test('the row names a kind of its own (no starting-area variant) and leaves out one the rank cannot gather yet', () => {
+	// Earthroot has no Forever variant (NodeData `base` 0); Iron Deposits ask Mining 125, Briarthorn Herbalism 70.
+	const out = run([23, 31], `for _, c in ipairs(PAIR) do c.nodes = "Copper Vein,Iron Deposit,Earthroot,Briarthorn" end
+at(1)
+emit(plain(GF.RegionFrame("areas").List[1].Text:GetText()))`);
+	assert.equal(out, 'Mine Copper Veins and gather Earthroot');
+});
+
 test('the step list: a paired step is one line naming both kinds with its target, never a second line for the other skill', () => {
 	const out = run([23, 31], `at(1)
 local SL = Polestar.UI.StepList
