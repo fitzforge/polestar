@@ -507,6 +507,17 @@
 -- (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
 -- its line below, and take its key off this list.
 --   %s spawns on your map and minimap
+--   1 beast, level %d-%d
+--   1 beast, level %d
+--   1 beast
+--   1 herb
+--   1 pool
+--   1 vein
+--   Ore
+--   Herb
+--   Beast
+--   %s spawns on your map
+--   level %d-%d
 --   Herbs show on your minimap
 --   Veins show on your minimap
 --   %s, level %d-%d
@@ -6103,6 +6114,13 @@ L["%d herbs"] = "%d Kräuter"
 L["%d pools"] = "%d Schwärme"
 L["%d veins"] = "%d Vorkommen"
 L["About %s"] = "Etwa %s"
+L["1 beast, level %d-%d"] = "1 Wildtier, Stufe %d-%d"
+L["1 beast, level %d"] = "1 Wildtier, Stufe %d"
+L["1 beast"] = "1 Wildtier"
+L["1 herb"] = "1 Kraut"
+L["1 pool"] = "1 Schwarm"
+L["1 vein"] = "1 Vorkommen"
+L["level %d-%d"] = "Stufe %d-%d"
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "Nahe %s, %s"
@@ -6121,6 +6139,10 @@ L["Disenchants into: %s"] = "Entzaubert zu: %s"
 
 -- Nav/Nodes.lua
 L["%s spawns on your map and minimap"] = "%s-Fundorte auf deiner Karte und Minikarte"
+L["Ore"] = "Erz"
+L["Herb"] = "Kräuter"
+L["Beast"] = "Wildtier"
+L["%s spawns on your map"] = "%s-Fundorte auf deiner Karte"
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Zurück zu %s"

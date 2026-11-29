@@ -716,6 +716,17 @@
 -- (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
 -- its line below, and take its key off this list.
 --   %s spawns on your map and minimap
+--   1 beast, level %d-%d
+--   1 beast, level %d
+--   1 beast
+--   1 herb
+--   1 pool
+--   1 vein
+--   Ore
+--   Herb
+--   Beast
+--   %s spawns on your map
+--   level %d-%d
 --   Herbs show on your minimap
 --   Veins show on your minimap
 --   %s, level %d-%d
@@ -6316,6 +6327,13 @@ L["%d herbs"] = "%d трав"
 L["%d pools"] = "%d косяков"
 L["%d veins"] = "%d жил"
 L["About %s"] = "Около %s"
+L["1 beast, level %d-%d"] = "1 зверь, уровень %d-%d"
+L["1 beast, level %d"] = "1 зверь, уровень %d"
+L["1 beast"] = "1 зверь"
+L["1 herb"] = "1 трава"
+L["1 pool"] = "1 косяк"
+L["1 vein"] = "1 жила"
+L["level %d-%d"] = "уровень %d-%d"
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "Рядом с %s, %s"
@@ -6334,6 +6352,10 @@ L["Disenchants into: %s"] = "Распыление даёт: %s"
 
 -- Nav/Nodes.lua
 L["%s spawns on your map and minimap"] = "Места появления: %s — на карте и миникарте"
+L["Ore"] = "руда"
+L["Herb"] = "травы"
+L["Beast"] = "звери"
+L["%s spawns on your map"] = "Места появления: %s — на карте"
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Назад к %s"

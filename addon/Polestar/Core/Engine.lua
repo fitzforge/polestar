@@ -7744,19 +7744,26 @@ function Own.areaPlace(c)
 	return (c.aid and ns.Names and ns.Names.Area and ns.Names.Area(c.aid)) or c.area or nil
 end
 
--- The arrow's (and the journey's) label for a gathering area goal: what to do there, in the action words, and where
--- ("Mine Copper Veins in Red Cloud Mesa", "Mine Rough Stone near Bael'dun Digsite, Mulgore", "Skin Durotar Tiger and
--- Scorpid Worker in Razormane Grounds"), never the goal's "Raise Mining to 65". A skill goal: its step's title before
--- the " · " where-part, without its "until N" (the count column says it); Skinning names the area's beasts (two at
--- most); a collect (a crafting guide's material gathered): the line's verb and the item. nil: no words for it.
+-- The arrow's (and the journey's) label for a gathering area goal: what to do there, in the step's action row's words,
+-- and where ("Mine Copper Veins in Drygulch Ravine", "Mine Rough Stone near Bael'dun Digsite, Mulgore", "Skin Durotar
+-- Tigers and Mottled Boars in Razormane Grounds"), never the goal's "Raise Mining to 65": one name for the step
+-- wherever it is said. A skill goal: KindCraft's GatherAction, the kinds or beasts the step's areas offer (else the
+-- area's beasts, two at most, else its step's title before the " · " where-part, without its "until N": the count
+-- column says it); a collect (a crafting guide's material gathered): the line's verb and the item, as its row names
+-- the item under the way picked. nil: no words for it.
 function Own.areaLabel(goal, s, c, subject)
 	local line = Own.gatherLine(goal)
 	local what
-	local ids = line == 393 and Own.areaBeastIds(c) or nil
+	local KC = ns.KindCraft
+	if goal.t == "skill" and KC and KC.GatherObject then
+		local view = { index = s, title = guide and guide.steps[s] and guide.steps[s].title }
+		if KC.GatherObject(view, goal) then what = KC.GatherAction(view, goal) end
+	end
+	local ids = not what and line == 393 and Own.areaBeastIds(c) or nil
 	if ids then
-		local N, names = ns.Names, {}
+		local N, names = ns.Nodes, {}
 		for _, id in ipairs(ids) do
-			local n = N and N.Npc and N.Npc(id)
+			local n = N and N.KindName and N.KindName(-id)
 			if n and n ~= "" then names[#names + 1] = n end
 		end
 		local who = names[1]
