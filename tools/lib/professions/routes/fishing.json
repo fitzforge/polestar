@@ -59,10 +59,7 @@
 				{ "equip": 6256,
 					"tip": "Fishing needs the pole in your hands."
 				},
-				{ "use": 6529,
-					"title": "Put a Shiny Bauble on the pole",
-					"tip": "+25 Fishing for ten minutes, so no fish get away."
-				},
+				{ "use": 6529 },
 				{ "gather": 75,
 					"waters": { "minFull": 0, "maxFull": 25, "maxLevel": 12 },
 					"tip": "Every catch gives a point below 75.",
@@ -82,10 +79,7 @@
 				{ "lure": 6530,
 					"plural": "Nightcrawlers"
 				},
-				{ "use": 6530,
-					"title": "Put Nightcrawlers on the pole",
-					"tip": "+50 Fishing for ten minutes, so no fish get away."
-				},
+				{ "use": 6530 },
 				{ "gather": 150,
 					"waters": { "minFull": 75, "maxFull": 150, "maxLevel": 32 },
 					"tip": "With the lure on, these waters lose no fish."
@@ -106,10 +100,7 @@
 				{ "lure": 6532,
 					"plural": "Bright Baubles"
 				},
-				{ "use": 6532,
-					"title": "Put a Bright Bauble on the pole",
-					"tip": "+75 Fishing for ten minutes, so no fish get away."
-				},
+				{ "use": 6532 },
 				{ "gather": 225,
 					"waters": { "minFull": 150, "maxFull": 225, "maxLevel": 45 },
 					"tip": "With the lure on, these waters lose no fish."
@@ -128,10 +119,7 @@
 				{ "lure": 6532,
 					"plural": "Bright Baubles"
 				},
-				{ "use": 6532,
-					"title": "Put a Bright Bauble on the pole",
-					"tip": "+75 Fishing for ten minutes, so no fish get away."
-				},
+				{ "use": 6532 },
 				{ "gather": 300,
 					"waters": { "minFull": 225, "maxFull": 300, "maxLevel": 58 },
 					"tip": "With the lure on, these waters lose no fish."

@@ -108,6 +108,7 @@ Before the first `step`. `guide`, `title`, `levels` and `zone` are required.
 | `gather` | On `collect`: the item's gather way in a profession guide, which an `auction` goal for the item buys instead when the player buys materials; `gather <Profession> <rank>` and `gather levels <min>-<max>` say what it takes (needs Polestar 0.4.0) | `collect 4306 x10 nearest gather levels 25-45` |
 | `interact <object>` | Click a game object | `interact 2843` |
 | `use <item>` | Use an item | `use 1210 @47.6,35.1` |
+| `lure` | On `use … optional`: a fishing lure, shown only at the step's waters while the pole wears none | `use 6530 optional lure` |
 
 ## People, items and errands
 

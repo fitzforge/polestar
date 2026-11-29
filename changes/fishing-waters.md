@@ -12,3 +12,7 @@ section: players
   Ashenvale, are waters of their own: standing on one shows "you're here" and
   the arrow rests there. A shore is called "near" a place only when that place
   is within reach.
+- A lure goes on the pole once you are at the water, not before the trip: the
+  fishing step shows "Use Nightcrawlers" (or the step's lure) only while you
+  stand at one of its waters with no lure on the pole, and again when the lure
+  runs out. Buying the lures stays a step in town.

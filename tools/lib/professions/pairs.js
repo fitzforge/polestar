@@ -323,16 +323,18 @@ function renderPair(ctx, pair) {
 		if (gprof.skins && /\blevels? \d/.test(tip)) throw new Error(`${pair.file}: "${title}": beast levels belong in the row, not the tip: "${tip}"`);
 	};
 	// A side's band lead (Fishing + Cooking's lures): bought once per group of characters right before the band's first
-	// gathering step, and one put on the pole before each of its gathering steps (a lure lasts ten minutes; the band's
-	// waters count it in the skill they are offered from).
+	// gathering step; each of its gathering steps carries the lure as a row (`row`: `use <lure> optional lure`, shown
+	// only at the step's waters while the pole wears none; a lure lasts ten minutes; the band's waters count it in the
+	// skill they are offered from).
 	const led = new Set();
 	const leadFor = (e) => {
 		for (const l of (e && e.lead) || []) {
 			const fresh = l.groups.filter((g) => !led.has(`${e.key}|${g}`));
 			for (const g of fresh) led.add(`${e.key}|${g}`);
-			for (const [title, lines] of fresh.length ? l.steps : l.steps.slice(1)) push([`step ${title}`, ...lines.map((x) => `  ${x}`)]);
+			if (fresh.length) for (const [title, lines] of l.steps) push([`step ${title}`, ...lines.map((x) => `  ${x}`)]);
 		}
 	};
+	const lureRows = (e) => ((e && e.lead) || []).filter((l) => l.row).map((l) => `  ${l.row}`);
 	// A skill-only step on band e's loops from skill `from` to `to` (catch-up, the end, or a floor).
 	const skillStep = (e, from, to, tip) => {
 		leadFor(e);
@@ -342,7 +344,7 @@ function renderPair(ctx, pair) {
 		const what = single && !side ? whatOf(e) : null;
 		const row = single ? `${pair.verb}${what ? ` ${what}` : ''} until ${G} ${to}` : null;
 		if (row && !side) checkRow(row, short);
-		push([single ? `step ${row}` : `step ${G} ${from}-${to}: ${title}`, `  tip ${short}`, ...loopsGain(e), `  skill ${G} ${to}`]);
+		push([single ? `step ${row}` : `step ${G} ${from}-${to}: ${title}`, `  tip ${short}`, ...loopsGain(e), ...lureRows(e), `  skill ${G} ${to}`]);
 		st.floor = Math.max(st.floor, to);
 		st.sinceTrainer = true;
 	};
@@ -470,6 +472,8 @@ function renderPair(ctx, pair) {
 		const main = counts.slice().sort((a, b) => weight(b) - weight(a) || a.item - b.item)[0];
 		const where = main.raws.map((r) => src.get(r.raw)).find(Boolean) || null;
 		let loops = where ? loopsYield(where.e, main.raws) : [];
+		// The band's own waters carry its lure row (their skill counts the lure); the gathering guides' areas do not.
+		const lures = loops.length ? lureRows(where.e) : [];
 		let skillAsk = where ? where.e.from : 1;
 		if (!loops.length) {
 			// Nothing gathered for it here (the bags hold it): the gathering guides' best areas for it.
@@ -528,7 +532,7 @@ function renderPair(ctx, pair) {
 				const row = gprof.skins ? `${pair.verb} beasts for ${count}` : `${pair.verb} ${count}`;
 				if (!side) checkRow(row, tip);
 				leadFor(where && where.e);
-				push([`step ${row}`, `  tip ${tip}`, `  collect ${main.item} x${main.total} gather ${G} ${ask(main)}${onlySide}`, ...loops]);
+				push([`step ${row}`, `  tip ${tip}`, `  collect ${main.item} x${main.total} gather ${G} ${ask(main)}${onlySide}`, ...loops, ...lures]);
 			} else {
 				// A bar is two actions: the ore mined (its loops), then smelted at a forge, a smelt each.
 				const ores = main.raws.map((r) => ({ raw: r.raw, n: Math.ceil(main.total / r.per) })).sort((a, b) => b.n - a.n || a.raw - b.raw);

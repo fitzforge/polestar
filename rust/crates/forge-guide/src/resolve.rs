@@ -4431,6 +4431,14 @@ fn resolve_goal(g: &V, zone_map: &V, prev: &V, r: &mut R, ctx: &Ctx) -> V {
 	if g.get("either").truthy() {
 		goal.set("either", true);
 	}
+	// `use <lure> optional lure`: a fishing lure for the step's waters (the engine shows the row only at one of them
+	// while the pole wears no lure); it never holds its step.
+	if g.get("lure").truthy() {
+		if !g.get("optional").truthy() {
+			r.err(&ln, "`lure` is a row the player may take or leave: the goal needs `optional`", Some("write `use <lure> optional lure`"));
+		}
+		goal.set("lure", true);
+	}
 	if !g.get("gossip").is_undef() {
 		goal.set("gossip", g.get("gossip"));
 	}

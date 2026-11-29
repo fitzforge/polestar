@@ -86,7 +86,7 @@ pub const WHEN_KEYS: [&str; 22] =
 // where no other goal has a value, so adding them left older output unchanged.
 // `z` (heights.js) follows y, `node` and `area` (places.js) precede map: a
 // goal without them is emitted as before.
-pub const GOAL_KEYS: [&str; 93] = [
+pub const GOAL_KEYS: [&str; 94] = [
 	"t",
 	"class",
 	// `train class`: its step's zone (uiMapID), whose trainers the Engine ranks first (#1357).
@@ -168,6 +168,8 @@ pub const GOAL_KEYS: [&str; 93] = [
 	"optional",
 	// One of its step's `either` set (format 11).
 	"either",
+	// A fishing lure's row: shown only at the step's waters while the pole wears none.
+	"lure",
 	"only",
 	"profLine",
 	"profName",
