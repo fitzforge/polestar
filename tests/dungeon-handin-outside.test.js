@@ -251,6 +251,31 @@ emit(describe(def)[1])
 	assert.deepEqual(titles, { title: 'Willow', note: false, goals: ['turnin:7028', 'accept:90601', 'turnin:90601', 'accept:90602'] });
 });
 
+test('a follow-up whose turn-in is a long detour is only taken, its accept saying where it goes; one on the way is handed in', () => {
+	const [accepts, titles] = run(`${ACCEPT_NOTES}
+QUESTS[90603] = quest(90603, "Word to Uthel'nay", 90103, {})
+QUESTS[90603]["end"] = { npc = { 90101 }, object = {} }
+QUESTS[90604] = quest(90604, "Word to Remulos", 90103, {})
+QUESTS[90604]["end"] = { npc = { 11832 }, object = {} }
+QUESTS[90605] = quest(90605, "Uthel'nay's Reply", 90101, {})
+QUESTS[90603].pre, QUESTS[90604].pre, QUESTS[90605].pre = { 7028 }, { 7028 }, { 90603 }
+Polestar.Codex.FollowUps = function(id)
+	return (id == 7028 and { QUESTS[90603], QUESTS[90604] }) or (id == 90603 and { QUESTS[90605] }) or {}
+end
+local def = Polestar.Dungeons.HandinGuide("maraudon")
+emit(acceptNotes(def))
+local t = {}
+for _, s in ipairs(describe(def)) do t[#t + 1] = s.title .. ": " .. table.concat(s.goals, " ") end
+emit(t)
+`);
+	// Orgrimmar is 20 minutes from Desolace and no other stop of the trip; Moonglade is where Seed of Life goes anyway.
+	assert.deepEqual(accepts, [
+		[90603, "Hand in “Word to Uthel'nay” to Uthel'nay, Orgrimmar. Leads to “Uthel'nay's Reply”."],
+		[90604, false],
+	]);
+	assert.deepEqual(titles, ['Willow: turnin:7028 accept:90603 accept:90604', 'Keeper Remulos: turnin:7066 turnin:90604']);
+});
+
 // The trip before outside work was led (origin/next 59369be43f), for this world with nothing unfinished.
 const TODAY = [
 	{ title: 'Willow', note: false, goals: ['turnin:7028'] },
@@ -403,6 +428,10 @@ for (const [faction, race, key, log, id, re] of [
 	['Horde', 'Orc', 'razorfen-kraul', ['1109!'], 1113, /^Heart of Zeal: inside Scarlet Monastery\.$/],
 	['Horde', 'Orc', 'blackrock-depths', ['4001!'], 4003, /^Emperor Dagran Thaurissan, Princess Moira Bronzebeard: inside Blackrock Depths\.$/],
 	['Horde', 'Orc', 'uldaman', ['2283!'], 2284, /^Remains of a Paladin: inside Uldaman\.$/],
+	// Eitrigg's Wisdom, taken from Warlord Goretooth in Kargath, is handed in to Thrall in Orgrimmar (across the sea):
+	// its accept says where, and what comes after.
+	['Horde', 'Orc', 'blackrock-spire', ['4903!'], 4941,
+		/^Hand in “Eitrigg's Wisdom” to Thrall, Orgrimmar\. Leads to “For The Horde!”\. Head of Rend Blackhand: inside Blackrock Spire\.$/],
 ]) {
 	test(`the trip's accept of quest ${id} (${key}, ${faction}) says which run it needs`, { skip }, () => {
 		const notes = Object.fromEntries(trip(faction, race, key, log, true));

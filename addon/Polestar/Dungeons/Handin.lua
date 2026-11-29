@@ -30,7 +30,7 @@
 --       (below); HandinGuide places each as HandinFollowUps' `errand`, then
 --       its ender (one it cannot place stays a note). No follow-up search and
 --       no placing: the Dungeons page asks for the plan on every render.
---   Dungeons.HandinFollowUps(plan) -> { { rec, giver, after = { questId, ... }, ender, errand, direct } }
+--   Dungeons.HandinFollowUps(plan) -> { { rec, giver, after = { questId, ... }, ender, errand, direct, detour, turnin } }
 --       the quests the `hand` quests open, then those the follow-ups handed
 --       in on the way open, and so on (Codex.FollowUps: every `pre`
 --       done or handed in here, and one of `preAny` when it has any) that
@@ -54,7 +54,13 @@
 --       objective is anything else or has no place. direct: one handed in at
 --       one talk, never in the log (the Codex's `direct`: Bloodpetal Sprouts
 --       for Muigin, #2686), listed only with its ender, its errand placed
---       too though the page does not list it; it has no accept
+--       too though the page does not list it; it has no accept. ender and errand
+--       only when they add no more than Dungeons.DETOUR seconds to the trip
+--       (`detour`: on from the giver through the errand to the ender and to the
+--       place the trip goes next, less the way there straight; Uldaman's Horde
+--       trip takes Seeing What Happens at Nara Wildmane but not to the Uldum
+--       Pedestal in Tanaris); turnin: for one only accepted, its ender when it is
+--       another NPC than its giver (Eitrigg's Wisdom: Thrall, from Kargath)
 --   Dungeons.HandinGuide(key) -> def | nil, reason   -- "nothing" when no quest can be handed in
 --       nor any unfinished one's work out in the world led: an unfinished quest turned in
 --       outside whose open objectives are all work out in the world (Dungeons.WorkLeft, the
@@ -294,6 +300,31 @@ local function runNote(rec, here)
 	return #lines > 0 and concat(lines, " ") or nil
 end
 
+-- A follow-up the trip accepts but whose turn-in it does not take (HandinFollowUps'
+-- `turnin`: over the detour, or across the sea: Eitrigg's Wisdom, taken from
+-- Warlord Goretooth in Kargath for Thrall in Orgrimmar): where it is handed
+-- in ("Hand in “Eitrigg's Wisdom” to Thrall, Orgrimmar."), then the quests it
+-- leads to that this character can take ("Leads to “For The Horde!”."), with
+-- what of theirs is inside where (runNote), else nil.
+local function farNote(f, here)
+	local t = f.turnin
+	if not t then return nil end
+	local Lk, C = LK(), ns.Codex
+	local zone = ns.Compat.MapName(t.map)
+	local who = zone and format(L["%s, %s"], t.name or "", zone) or t.name or ""
+	local parts = { format(L["Hand in %s to %s"], ns.Quoted(f.rec.title) or "", who) .. "." }
+	local p, titles, runs = Lk.PlayerInfo(), {}, {}
+	for _, n in ipairs(C.FollowUps and C.FollowUps(f.rec.id) or {}) do
+		if not (done(n.id) or inLog(n.id) or Lk.QuestBlock(n, p)) then
+			titles[#titles + 1] = ns.Quoted(n.title) or ""
+			runs[#runs + 1] = runNote(n, here)
+		end
+	end
+	if #titles > 0 then parts[#parts + 1] = format(L["Leads to %s."], concat(titles, ", ")) end
+	for _, r in ipairs(runs) do parts[#parts + 1] = r end
+	return concat(parts, " ")
+end
+
 -- The talks left before quest `id` can be handed in: its open quest-log
 -- lines when each is a talk objective of the Codex quest at an NPC with a
 -- place this character may speak to (Lookup.QuestEnd), or an event the Codex
@@ -516,6 +547,39 @@ function Dungeons.HandinFollowUps(plan)
 	end
 	local function behind(id) return done(id) or handed[id] ~= nil end
 	local seen = {}
+	-- The places the trip goes anyway (its turn-ins, talk lines and errands,
+	-- then each follow-up's turn-in it takes on), for a follow-up's detour.
+	local places = {}
+	for _, h in ipairs(plan.hand) do
+		places[#places + 1] = h.ender
+		for _, t in ipairs(h.talks or {}) do places[#places + 1] = t end
+	end
+	for _, x in ipairs(plan.errands or {}) do
+		for _, g in ipairs(x.errand or {}) do places[#places + 1] = g end
+		if x.ender then places[#places + 1] = x.ender end
+	end
+	-- What a follow-up's turn-in (its errand, then its ender) adds to the trip,
+	-- in seconds, from its giver: on to the place the trip goes next, less
+	-- the way there straight (the pick-up guide's breadcrumb rule,
+	-- Dungeons.DETOUR); nil when travel is not known.
+	local function detour(giver, errand, ender)
+		local T = Lk.Travel
+		local leg, at = 0, giver
+		for _, g in ipairs(errand or {}) do
+			local t = T(at, g)
+			if not t then return nil end
+			leg, at = leg + t, g
+		end
+		local t = T(at, ender)
+		if not t then return nil end
+		leg = leg + t
+		local best = T(ender, giver)
+		for _, b in ipairs(places) do
+			local back, straight = T(ender, b), T(giver, b)
+			if back and straight and (not best or back - straight < best) then best = back - straight end
+		end
+		return best and math.max(0, leg + best) or nil
+	end
 	-- The quests handed in on the route whose follow-ups are looked for: the
 	-- plan's, then each follow-up handed in on the way too (its `ender` set),
 	-- whose own follow-ups are offered at the same rules (Ragefire Chasm: the
@@ -578,14 +642,28 @@ function Dungeons.HandinFollowUps(plan)
 						if continentOf(g) ~= continentOf(giver) then errand = nil break end
 					end
 					if errand and not ender then errand = nil end
+					-- Its turn-in only when it adds no more than a breadcrumb may
+					-- (Dungeons.DETOUR): a dungeon's hand-in trip grows no long
+					-- detour for a follow-up (Uldaman's Horde trip to the Uldum
+					-- Pedestal in Tanaris). Over it, it is only accepted.
+					local cost = ender and detour(giver, errand, ender) or nil
+					if cost and cost > Dungeons.DETOUR then ender, errand = nil, nil end
 					-- One handed in at one talk (Bloodpetal Sprouts, #2686:
 					-- Muigin takes the three sprouts and never puts it in the
 					-- log): no accept to take, so only with its hand-in.
 					if not (f.direct and not ender) then
-						out[#out + 1] = { rec = f, giver = giver, after = after, ender = ender, errand = errand, direct = f.direct or nil }
+						-- Its turn-in not taken on the trip (over the detour, across the sea,
+						-- or objectives left), at another NPC than its giver: where it is turned
+						-- in, for its accept's note (Eitrigg's Wisdom from Kargath to Thrall).
+						local te = not ender and Lk.QuestEnd(f["end"], giver, p) or nil
+						local far = te and not te.hostile and endPoint(te) or nil
+						if far and pointKey(far) == pointKey(giver) then far = nil end
+						out[#out + 1] = { rec = f, giver = giver, after = after, ender = ender, errand = errand, direct = f.direct or nil,
+							detour = ender and cost or nil, turnin = far }
 						if ender then
 							handed[f.id] = { ender = ender }
 							sources[#sources + 1] = { id = f.id, ender = ender }
+							places[#places + 1] = ender
 						end
 					end
 				end
@@ -841,9 +919,10 @@ function Dungeons.HandinGuide(key)
 			-- leaves it "Requires ... first", not a giver who refuses it.
 			local goal = LK().AcceptPre(questGoal("accept", f.rec.id, f.rec.title, s.at), f.rec)
 			goal.minLevel = f.rec.minLevel
-			-- One that needs another run (its objectives inside an instance) says where.
-			local run = runNote(f.rec, here)
-			if run then goal.note = goal.note and (goal.note .. " " .. run) or run end
+			-- One that needs another run (its objectives inside an instance) says where; else one
+			-- whose turn-in the trip does not take says where it is handed in and what it leads to.
+			local n = runNote(f.rec, here) or farNote(f, here)
+			if n then goal.note = goal.note and (goal.note .. " " .. n) or n end
 			step.goals[#step.goals + 1] = goal
 		end
 		lastKey = s.npcKey

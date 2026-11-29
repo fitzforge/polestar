@@ -726,7 +726,9 @@ end
 -- besides Castpipe's Task: A Troubled Spirit (Orgrimmar to Stonard, 185 s),
 -- Tran'rek from the Undercity (Booty Bay to Gadgetzan, 243 s). 150 s sits
 -- between.
-local DETOUR = 300
+-- The hand-in guide holds a follow-up's turn-in to the same limit (Dungeons/Handin.lua).
+Dungeons.DETOUR = 300
+local DETOUR = Dungeons.DETOUR
 local NEAR = 150
 
 local function continentOf(pt)
