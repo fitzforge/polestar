@@ -535,14 +535,16 @@ ns.UI.GuideFrame.Part(function(GF)
 		return g
 	end
 	-- A gathering step's action row (KindCraft's `title`, `where`, `item`): the step's action in its title's words, the
-	-- count, what it yields as its icon (the profession's own icon is the skill line's alone), the title's where-part
-	-- on the line under it ("Fishing: Professions tab (K by default)"): the card's header, which would say it all
-	-- again, steps aside (GuideFrame.lua).
+	-- count, what it yields as its icon (the profession's own icon is the skill line's alone), the title's facts on the
+	-- line under it and where its spell is ("Fishing: Professions tab (K by default)") in its tooltip (GF.SpellWhere):
+	-- the card's header, which would say it all again, steps aside (GuideFrame.lua).
 	function GF.PaintGatherRow(r, gv, m)
 		local icon = m.item and C().ItemIcon and C().ItemIcon(m.item) or nil
 		GF.PaintGoalRow(r, GF.SkillRowGoal(r, gv, icon, m.title), true)
-		if m.where and not r.Sub:IsShown() then
-			UI.SetCounted(r.Sub, m.where)
+		local facts, hint = GF.SpellWhere(m.where)
+		r.psWhereTip = hint
+		if facts and not r.Sub:IsShown() then
+			UI.SetCounted(r.Sub, facts)
 			r.Sub:Show()
 		end
 	end
