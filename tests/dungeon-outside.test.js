@@ -344,6 +344,20 @@ for _, s in ipairs(def.steps) do if s.title == "The Pariah's Instructions" then 
 	assert.equal(step.note, "Use the amulet on each Khan's spirit.", "the step's note says how");
 });
 
+test("a quest the key's own steps take is not accepted again at its giver (Legends of Maraudon before the Scepter's portal)", () => {
+	const [out] = run(CHAINS_DONE + `
+Polestar.Dungeons.KeySteps = function()
+	return { { title = "A Frightened Request", goals = { { t = "accept", quest = 92401, title = "A Frightened Request", npc = 250686, npcName = "Tabitha Heartweaver", map = 1421, x = 44.5, y = 42.9 } } } }
+end
+local n = 0
+for _, s in ipairs(Polestar.Dungeons.PickupGuide(INSIDE).steps) do
+	for _, g in ipairs(s.goals) do if g.t == "accept" and g.quest == 92401 then n = n + 1 end end
+end
+emit({ n = n })
+`);
+	assert.equal(out.n, 1, "one accept of A Frightened Request: the key's step");
+});
+
 const ACCEPTS = `
 local function accepts(def)
 	local out = {}

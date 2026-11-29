@@ -2349,10 +2349,21 @@ end
 function Dungeons.PickupGuide(key)
 	local plan, err = Dungeons.PickupPlan(key)
 	if not plan then return nil, err end
+	-- A quest the key's own steps take (Legends of Maraudon, done whole on the way to the Scepter of
+	-- Celebras' portal) is theirs: no second accept of it at its giver.
+	local keys = Dungeons.KeySteps(key)
+	local keyed = {}
+	for _, s in ipairs(keys) do
+		for _, g in ipairs(s.goals or {}) do if g.t == "accept" and g.quest then keyed[g.quest] = true end end
+	end
+	if next(keyed) then
+		local take = {}
+		for _, t in ipairs(plan.take) do if not keyed[t.quest.id] then take[#take + 1] = t end end
+		plan.take = take
+	end
 	local outside = Dungeons.OutsideWork(plan)
 	local work = 0
 	for _, w in ipairs(outside) do if not w.chain then work = work + 1 end end
-	local keys = Dungeons.KeySteps(key)
 	if #plan.take == 0 and #plan.fetch == 0 and work == 0 and #plan.skipped == 0 and #keys == 0 then return nil, "nothing" end
 	local d = plan.dungeon
 	local steps, pre = route(key, plan, outside)
