@@ -399,6 +399,8 @@ mod party_pair;
 #[path = "party-sync.rs"]
 mod party_sync;
 mod pause;
+#[path = "perf-measure-ceiling.rs"]
+mod perf_measure_ceiling;
 #[path = "perf-probe.rs"]
 mod perf_probe;
 mod placeholders;
