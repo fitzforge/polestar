@@ -580,6 +580,7 @@ test('the action row over its areas has no "Choose another" button: the area row
 	const out = run('', `at(1)
 local r = GF.RegionFrame("areas").List[1]
 emit({ alt = r.Alt:IsShown(), text = plain(r.Text:GetText()) })`);
-	assert.match(out.text, /^Mine Copper and Tin until 50/);
+	// The row names the kinds of the step's areas the character's rank gathers (Tin Veins only from Mining 65).
+	assert.match(out.text, /^Mine Copper Veins/);
 	assert.equal(out.alt, false, 'one control per choice: no ↻ beside the rows that pick the area');
 });
