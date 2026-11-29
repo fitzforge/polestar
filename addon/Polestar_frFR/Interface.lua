@@ -629,6 +629,16 @@
 --   Orange: every craft gives a point
 --   Yellow: most crafts give a point
 --   Green: few crafts give a point
+--   Craft %s
+--   Get %s
+--   Mine %s
+--   Gather %s
+--   Skin %s
+--   Pick one way
+--   All bought
+--   %d to buy
+--   Step %s
+--   needs level %d
 --   %s more
 --   %s more, about %s at your last search
 --   Buy it at the Auction House
@@ -5870,6 +5880,16 @@ L["Learn %s first"] = "Apprends d'abord %s"
 L["Orange: every craft gives a point"] = "Orange : chaque fabrication donne un point"
 L["Yellow: most crafts give a point"] = "Jaune : la plupart des fabrications donnent un point"
 L["Green: few crafts give a point"] = "Vert : peu de fabrications donnent un point"
+L["Craft %s"] = "Fabriquer %s"
+L["Get %s"] = "Obtenir %s"
+L["Mine %s"] = "Miner %s"
+L["Gather %s"] = "Cueillir %s"
+L["Skin %s"] = "Dépecer %s"
+L["Pick one way"] = "Choisis une façon"
+L["All bought"] = "Tout est acheté"
+L["%d to buy"] = "%d à acheter"
+L["Step %s"] = "Étape %s"
+L["needs level %d"] = "niveau %d requis"
 L["%s more"] = "encore %s"
 L["%s more, about %s at your last search"] = "encore %s, environ %s à ta dernière recherche"
 L["Buy it at the Auction House"] = "L'acheter à l'hôtel des ventes"
