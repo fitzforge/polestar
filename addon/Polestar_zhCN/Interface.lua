@@ -426,6 +426,17 @@
 --   Click to show quest guide actions.
 --   A guide to the items 1 quest in your log needs from where it is given, ending at the entrance.
 --   A guide to the items %d quests in your log need from where they are given, ending at the entrance.
+--   Profession routes: based on the guides by Peter at WoW-Professions.com.
+-- Machine-translated, to be reviewed (#2576 auction house prices, 27 Nov 2026): translated by an AI model (Claude Opus 5.5)
+-- and waiting for a native speaker's check. Reviewing one: keep or fix its line below, and take its key off this list.
+--   Optional: buy at the auction house (/polestar ah)
+--   Auctionator estimate: %s
+--   %s (%d still unpriced)
+--   The auction house is unavailable to Self-Found characters.
+--   No cached price
+--   No cached prices for the remaining quest items.
+--   Partial estimate for remaining quest items: %s
+--   Estimated total for remaining quest items: %s
 
 local ns = Polestar
 if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "zhCN") then return end
@@ -485,6 +496,17 @@ L["Zones"] = "地区"
 L["Treasures"] = "宝藏"
 
 -- Core/Engine.lua
+L["needs %s handed in"] = "需要先交还%s"
+L["needs %s ready to hand in"] = "等%s可以交还"
+L["needs %s in your quest log"] = "任务日志里需要有%s"
+L["only before %s is handed in"] = "交还%s前才适用"
+L["only without %s in your quest log"] = "任务日志中没有%s时才适用"
+L["%s (%s guide)"] = "%s（%s指南）"
+L["Not for you: %s"] = "当前不适用：%s"
+L["Passed by the guide: its condition did not hold when you got there"] = "到达时未满足条件，指南已跳过"
+L["For %s (levels %s), to carry until then"] = "%s（%s级）的任务，可先接取"
+L["It opens a quest for %s: take it as you pass, and the dungeon's quest is ready when you get there."] = "这是%s的前置任务，路过时接取，到地下城时就能接后续任务。"
+L["A quest for %s: take it as you pass, and it is in your log when you get there."] = "这是%s的地下城任务，路过时可以先接。"
 L["Quest"] = "任务"
 L["No longer offered: you took %s"] = "不再提供：你已接受 %s"
 L["Requires level %d"] = "需要等级 %d"
@@ -1039,6 +1061,8 @@ L["Starts a quest"] = "开始任务"
 L["%d/%d (not accepted)"] = "%d/%d（未接受）"
 
 -- Quests/Options.lua
+L["Guides for each quest"] = "任务对应指南"
+L["Name the Polestar guides that pick up, work or hand in a quest: on its tooltips, under its details, and as a mark after its title in the quest log, the tracker and quest givers' lists."] = "在任务提示和详情中列出包含该任务接取、目标或交还步骤的 Polestar 指南，并在任务日志、追踪器和任务给予者列表中的任务名后加标记。"
 L["Any level"] = "任意等级"
 L["Your level"] = "你的等级"
 L["Questing"] = "做任务"
@@ -1475,6 +1499,7 @@ L["Declined a duel from %s."] = "已拒绝%s的决斗。"
 L["Declined a duel."] = "已拒绝决斗。"
 
 -- QoL/Options.lua
+L["Clicking an objective row, an NPC heading or a While you're here line also targets its mob or NPC outside combat, using the Target button's marking settings. This replaces your current target. A failed search clears it."] = "脱战时，点击目标行、NPC 标题或顺路提示也会选中对应的怪物或 NPC，并按目标按钮的设置标记。原目标会被替换，找不到时会清除当前目标。"
 L["Off by default: %s does this too."] = "默认关闭：%s 也有此功能。"
 L["Buttons"] = "按钮"
 L["Action buttons"] = "动作按钮"
@@ -1592,7 +1617,6 @@ L["Pick what the step asks for"] = "选择步骤要求的选项"
 L["At the step's NPC, picks the chat option the guide names, or opens the goods or training the step needs. Only on the step the guide is at. Hold Shift to choose yourself."] = "在步骤的NPC处，选择指南指定的对话选项，或打开步骤所需的商品或训练界面。仅在指南当前所在的步骤生效。按住 Shift 可自行选择。"
 L["Picks the only option of NPCs without quests. Hold Shift to read it. Off, the game still skips some itself, Pick what the step asks for still picks the step's option, and flight masters follow Open the flight map."] = "自动选择无任务 NPC 的唯一选项。按住 Shift 阅读。关闭时，游戏本身仍会跳过部分对话，“选择步骤要求的选项”仍会选择步骤的选项，飞行管理员则遵循“打开飞行地图”。"
 L["Click objectives to target"] = "点击任务目标以选中"
-L["Clicking an objective row or NPC heading also targets its NPC outside combat, using the same marking settings as the Target button. This replaces your current target; a failed search clears it."] = "在战斗外点击任务目标行或 NPC 标题时，也会选中该 NPC，并使用与目标按钮相同的标记设置。这会替换你当前的目标；搜索失败时会清除目标。"
 L["The target button and the step key put a raid icon on the mob and the NPC they target; out of combat, a press that finds neither clears your target. Pressing again never takes an icon off. In a party you don't lead, only a unit with no icon gets one; in a raid, only when you lead or assist."] = "目标按钮和步骤快捷键会给选中的怪物或 NPC 加上团队标记；非战斗状态下，若按下后未找到目标，则清除当前目标。再次按下不会移除标记。在你不是队长的小队中，只给尚无标记的单位加标记；在团队中，仅当你是团长或助理时才会标记。"
 L["Ping what they target"] = "对所选目标发送信号"
 L["Show quest-starting loot"] = "显示开始任务的战利品"
@@ -1648,6 +1672,7 @@ L["Equip a spare bag first"] = "先装备备用背包"
 L["When your bags are nearly full and a bag sits in them while a bag slot is empty, the bag button and the guide window offer to put it on before any junk. Nothing happens until you press."] = "背包快满时，如果还有空的背包栏位，且背包里有备用背包，背包按钮和指南窗口会优先提示装备备用背包。按下按钮才会装备。"
 L["Step errands"] = "步骤杂务"
 L["Level pace"] = "升级节奏"
+-- L["Clicking an objective row, an NPC heading or a While you're here line also targets its mob or NPC outside combat, using the Target button's marking settings. This replaces your current target. A failed search clears it."] = ""
 
 -- Lookup/Sources.lua
 L["Alliance only"] = "仅限联盟"
@@ -1891,8 +1916,13 @@ L["about %d kills, %d min"] = "约%d次击杀，%d分钟"
 L["about %d kills"] = "约%d次击杀"
 L["or %s (%s)"] = "或%s（%s）"
 L["or %s"] = "或%s"
+L["Optional: buy at the auction house (/polestar ah)"] = "可选：在拍卖行购买（/polestar ah）"
 
 -- UI/GuideFrame.lua
+L["Left out: %s"] = "此处略过：%s"
+L["+1 more step left out"] = "另略过1个步骤"
+L["+%d more steps left out"] = "另略过%d个步骤"
+L["Points the arrow at every quest ready to hand in."] = "箭头会指向所有可交还的任务。"
 L["Location"] = "位置"
 L["Reward"] = "奖励"
 L["Skill"] = "技能"
@@ -2762,6 +2792,10 @@ L["Polestar Guides is turned off in the AddOns list, so Polestar has no guides t
 L["Part of Polestar is turned off in the AddOns list (%s), so its settings cannot open. Turn it on for all your characters and reload?"] = "插件列表中停用了部分 Polestar 组件（%s），无法打开对应设置。要为所有角色启用这些组件并重载界面吗？"
 
 -- UI/Options.lua
+L["Dungeon quests you pass"] = "顺路接地下城任务"
+L["Also a dungeon's quest, or the first quest of its chain, when you walk by its giver: for a dungeon up to 10 levels ahead, while your quest log has 5 free slots. Taken now, it is in your log when you get there."] = "路过任务给予者时，顺手接取地下城任务或任务链的第一步。地下城等级最多比你高10级，且任务日志至少要空出5格。"
+L["Hide the pins with the guide"] = "随指南隐藏地图标记"
+L["When the guide window is hidden, hide the guide's pins and route lines on the world map and the minimap too."] = "隐藏指南窗口时，也隐藏世界地图和小地图上的指南标记及路线。"
 L["A setting under it is changed: turn it on to see it."] = "其下有设置已更改：开启后即可看到。"
 L["Recorder"] = "记录器"
 L["About"] = "关于"
@@ -2921,6 +2955,7 @@ L["Quest and map data includes pfQuest by shagu (MIT License)."] = "任务和地
 L["Discord and its logo are trademarks of Discord Inc.; the logo marks the link to the Polestar Discord."] = "Discord 及其标志是 Discord Inc. 的商标；该标志用于标示 Polestar Discord 的链接。"
 L["With EllesmereUI installed, Polestar can follow its accent, font and panel colour through its public skinning API."] = "安装 EllesmereUI 后，Polestar 可通过其公开的皮肤 API 跟随其强调色、字体和面板颜色。"
 L["Gear scores from Forever Leveling BiS by Timearc when it is installed, through its public API."] = "安装 Forever Leveling BiS（作者 Timearc）后，通过其公开 API 获取装备评分。"
+L["Profession routes: based on the guides by Peter at WoW-Professions.com."] = "专业技能路线：基于 WoW-Professions.com 的 Peter 的指南。"
 L["Maintenance"] = "维护"
 L["Reset all settings"] = "重置所有设置"
 L["Every Polestar setting back to default. Progress is kept."] = "所有 Polestar 设置恢复默认。进度保留。"
@@ -3211,9 +3246,9 @@ L["Your target"] = "你的目标"
 L["Targeting a rare."] = "选中稀有为目标。"
 L["Under the cursor"] = "鼠标指向"
 L["Pointing at a rare in the world."] = "鼠标指向世界中的稀有。"
-L["Rares on the world map"] = "地图上的稀有"
+L["Rares on zone maps"] = "区域地图上的稀有"
 L["Every known spawn point. Click one to see it in Rares; Shift-click for a waypoint."] = "所有已知刷新点。点击在稀有中查看；Shift-点击设置路径点。"
-L["Treasures on the world map"] = "地图上的宝藏"
+L["Treasures on zone maps"] = "区域地图上的宝藏"
 L["Every known treasure spot."] = "所有已知宝藏位置。"
 L["Rares on the minimap"] = "微缩地图上的稀有"
 L["Loads the Codex at login."] = "登录时加载Codex。"
@@ -4023,6 +4058,7 @@ L["Restock: %s forgotten"] = "补货：已移除 %s 的补货设置"
 L["Amounts to restock at merchants: drink, food, ammo or an item"] = "在商人处补货的数量：饮料、食物、弹药或某个物品"
 
 -- UI/QuestRoom.lua
+L["Click to open its dungeon page."] = "点击打开该地下城页面。"
 L["The route passed its hand-in"] = "路线已经过了它的交还步骤"
 L["You skipped its hand-in"] = "你跳过了它的交还步骤"
 L["Not handed in on this route"] = "本路线不会交还此任务"
@@ -4465,7 +4501,7 @@ L["One breath of the pulse: shorter is faster."] = "脉动一次的时长：越�
 L["On the minimap"] = "在微缩地图上"
 L["The opacity of the soft tint over the places mobs and objects spawn, on the world map and the minimap, their outlines with it. The swatch gives every area one colour."] = "地图和微缩地图上怪物和物体刷新地点的柔和着色及其轮廓的不透明度。色块为所有区域设置同一种颜色。"
 L["Spawn spots"] = "刷新地点"
-L["Small marks on the world map where the target also spawns, each numbered in its tooltip. Click one to search there next."] = "世界地图上目标也会刷新之处的小标记，每个在提示中带有编号。点击一个即接着去那里搜索。"
+L["Small marks on zone maps where the target also spawns, each numbered in its tooltip. Click one to search there next."] = "区域地图上目标也会刷新之处的小标记，每个在提示中带有编号。点击一个即接着去那里搜索。"
 L["Moving dots from you to the target on both maps while route lines are off; the slider is their size. They wear the arrow's colour; their opacity is in the cog."] = "路线线条关闭时，在两张地图上显示从你移向目标的圆点；滑块设置其大小。圆点使用箭头的颜色；不透明度设置在齿轮中。"
 L["The trail's dots on both maps."] = "两张地图上轨迹的圆点。"
 L["The numbered pins on the world map and the minimap. Bigger pins also grow past the usual limit on screen. Their rim colour is in the cog."] = "地图和微缩地图上的编号图钉。较大的图钉还能超出屏幕上的常规上限。边框颜色设置在齿轮中。"
@@ -4498,8 +4534,8 @@ L["Each step ahead in its own colour, none fainter, so the route reads at a glan
 L["Icons and target"] = "图标和目标"
 L["Spawn markers"] = "刷新点标记"
 L["Spawn markers for your quests"] = "任务的刷新点标记"
-L["A skull on the world map and the minimap at every spawn of the mobs your quests need, one colour per quest and a ring per mob; the things you pick up or use get the pickup bag. Their size and opacity are on the Icons tab."] = "在地图和微缩地图上，于你的任务所需怪物的每个刷新点显示骷髅，每个任务一种颜色，每种怪物一个圆环；需要拾取或使用的东西显示拾取袋。大小和不透明度在“图标”标签页。"
-L["Off: the spawn markers show on the world map only."] = "关闭：刷新点标记只显示在地图上。"
+L["A skull on zone maps and the minimap at every spawn of the mobs your quests need, one colour per quest and a ring per mob; the things you pick up or use get the pickup bag. Their size and opacity are on the Icons tab."] = "在区域地图和微缩地图上，于你的任务所需怪物的每个刷新点显示骷髅，每个任务一种颜色，每种怪物一个圆环；需要拾取或使用的东西显示拾取袋。大小和不透明度在“图标”标签页。"
+L["Off: the spawn markers show on zone maps only."] = "关闭：刷新点标记只显示在区域地图上。"
 L["Legend on the world map"] = "地图图例"
 L["Lists the quests and mobs on the shown map. Hover a row to highlight its markers, click it to turn them off or on."] = "列出当前地图上的任务和怪物。鼠标悬停在某行上以高亮其标记，点击以关闭或开启它们。"
 L["Only the current step's quests"] = "仅当前步骤的任务"
@@ -4830,6 +4866,19 @@ L["Polestar looks"] = "Polestar 皮肤"
 L["The size of Polestar's text, apart from the window scale. The guide window has its own, on its page. Changes at once. Right-click to reset."] = "调整 Polestar 的通用文字大小，与窗口缩放分开设置。指南窗口可在自己的设置页单独调整。修改立即生效，右键重置。"
 
 -- UI/Looks/GuideWindow.lua
+L["The game's looks keep their own bar."] = "游戏原生风格使用自带的进度条。"
+L["A button in the step bar that opens every step of the guide in one list. Off, the guide menu has it; the step number opens it too."] = "在步骤栏添加按钮，可打开完整步骤列表。关闭后仍可通过指南菜单或步骤编号打开。"
+L["The search button in the step bar. Off, the guide menu has it."] = "在步骤栏显示搜索按钮。关闭后仍可从指南菜单打开搜索。"
+L["The Nearby services button in the step bar. Off, the guide menu has it."] = "在步骤栏显示附近服务按钮。关闭后仍可从指南菜单打开附近服务。"
+L["A Settings button in the step bar. Off, the guide menu has it."] = "在步骤栏显示设置按钮。关闭后仍可从指南菜单打开设置。"
+L["A Quick settings button in the step bar. Off, the guide menu has it."] = "在步骤栏显示快速设置按钮。关闭后仍可从指南菜单打开快速设置。"
+L["A Hand in button in the step bar. Off, the guide menu has it."] = "在步骤栏显示交还任务按钮。关闭后仍可从指南菜单使用。"
+L["A Choose guide button in the step bar. Off, the guide menu has it."] = "在步骤栏显示选择指南按钮。关闭后仍可从指南菜单选择指南。"
+L["Fold finished goals"] = "折叠已完成目标"
+L["Polestar's layout always folds finished goals into one line. Pick a layout that keeps them, such as Atlas, in Presets."] = "Polestar 布局始终把已完成的目标折叠成一行。想让目标留在原位，可在预设中选择 Atlas 等布局。"
+L["Finished goals fold into one \"✓ N done\" line, as in compact mode, instead of staying in place."] = "和紧凑模式一样，把已完成的目标折叠成一行「✓ 已完成 N 项」。"
+L["Count dungeon quests"] = "计入地下城任务"
+L["Dungeon quests, and the quests that lead to them, count among the quests that aren't part of your route. Off, they are left out of that line and its list: kept for a later run."] = "把地下城任务及其前置任务计入未纳入路线的任务。关闭后，这些任务会从统计和列表中隐藏，留到以后打地下城时再做。"
 L["Marshal Dughan"] = "治安官杜汉"
 L["Kobolds drop Gold Dust too: keep what you loot on the way."] = "狗头人也会掉落金砂：路上拾取的留着。"
 L["Kobold Camp Cleanup"] = "剿灭狗头人"
@@ -5326,6 +5375,13 @@ L["MATERIALS FOR %s"] = "%s 的材料"
 L["%s held"] = "已有 %s 个"
 L["Tracking is on"] = "追踪已开启"
 L["Tracking is on: your minimap shows the ones that are up."] = "追踪已开启：你的微缩地图会显示已刷新的目标。"
+L["Auctionator estimate: %s"] = "Auctionator 估价：%s"
+L["%s (%d still unpriced)"] = "%s（%d 件尚无价格）"
+L["The auction house is unavailable to Self-Found characters."] = "自强角色无法使用拍卖行。"
+L["No cached price"] = "没有缓存价格"
+L["No cached prices for the remaining quest items."] = "剩余任务物品没有缓存价格。"
+L["Partial estimate for remaining quest items: %s"] = "剩余任务物品的部分估价：%s"
+L["Estimated total for remaining quest items: %s"] = "剩余任务物品的估计总价：%s"
 
 -- UI/Materials.lua
 L["Your choice"] = "你的选择"
@@ -5470,6 +5526,9 @@ L["OFF"] = "关"
 L["%d changed"] = "%d 项已更改"
 
 -- UI/Grouped.lua
+L["Add-ons"] = "插件"
+L["Language, profiles and gamepad."] = "语言、配置方案和手柄。"
+L["Other addons, community guides and the recorder."] = "其他插件、社区指南和记录器。"
 L["What Polestar does for you while you level: suggestions, quests, rewards, buttons, rares."] = "升级时 Polestar 为你做的事：建议、任务、奖励、按钮、稀有怪。"
 L["The arrow, its routes, and what Polestar draws on the world map and the minimap."] = "箭头、它的路线，以及 Polestar 在世界地图和小地图上绘制的内容。"
 L["The theme every Polestar window wears, the action buttons, the alert cards and the trackers."] = "每个 Polestar 窗口使用的主题、动作按钮、提醒卡片和追踪器。"
@@ -5647,6 +5706,16 @@ L["Training due"] = "职业训练"
 L["New spells at your class trainer"] = "职业训练师处有新法术可学"
 L["Optional objectives during this step"] = "本步可选目标"
 L["Class quest"] = "职业任务"
+
+-- Quests/QuestGuides.lua
+L["picks up"] = "接取"
+L["works"] = "做任务"
+L["hands in"] = "交还"
+L["Polestar guides"] = "Polestar 指南"
+
+-- UI/GuideFrameTabs.lua
+L["Move up"] = "上移"
+L["Move down"] = "下移"
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Set Polestar up again, a page at a time. Each choice works at once."] = "逐页重新设置 Polestar。每项选择立即生效。"
@@ -5925,6 +5994,7 @@ L["Class quest"] = "职业任务"
 -- L["Max height"] = "最大高度"
 -- L["%s: on this step"] = "%s：在此步骤"
 -- L["Your own quests as a guide, in a tab of its own: the arrow leads to the nearest one, then the next (/polestar free)."] = "把你自己的任务当作指南，在单独的标签页中：箭头指向最近的任务，然后是下一个（/polestar free）。"
+-- L["Clicking an objective row or NPC heading also targets its NPC outside combat, using the same marking settings as the Target button. This replaces your current target; a failed search clears it."] = "在战斗外点击任务目标行或 NPC 标题时，也会选中该 NPC，并使用与目标按钮相同的标记设置。这会替换你当前的目标；搜索失败时会清除目标。"
 -- L["The last steps here aren't mapped"] = "这里最后几步没有地图"
 -- L["None of these has a known place to hand it in."] = "这些任务都没有已知的交还地点。"
 -- L["Travel time to this hand-in is unknown. Its location is still shown."] = "前往此交任务处的路程时间未知。仍会显示它的位置。"

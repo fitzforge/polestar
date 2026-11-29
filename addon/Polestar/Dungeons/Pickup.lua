@@ -452,7 +452,12 @@ local function ledSide(key, pq)
 		if s == "AH" or (side and s and s ~= side) then side = false end
 		if side ~= false and s then side = s end
 	end
-	for _, id in ipairs(type(pq.closedBy) == "table" and pq.closedBy or {}) do by(id) end
+	-- Only the page's own quests: `closedBy` also names quests exclusive with
+	-- it elsewhere, which say nothing of its side (Tabetha's Task, closed once
+	-- the Horde's Stinglasher is taken, #4508, is still the Alliance's too).
+	for _, id in ipairs(type(pq.closedBy) == "table" and pq.closedBy or {}) do
+		if Dungeons.Quest(key, id) then by(id) end
+	end
 	for _, q in ipairs(Dungeons.Quests(key)) do
 		for _, id in ipairs(q.chain or {}) do
 			if id == pq.id then by(q.id) end

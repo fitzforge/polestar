@@ -19978,3 +19978,61 @@ test("forever/alliance/50-60/03-winterspring.guide: nepyanbin's report: Eridan's
 	assert.ok(note, "the note on Eridan's next task is in the guide");
 	assert.match(note.goal.text, /next task, \{quest:4261\},/, note.goal.text);
 });
+
+// #4430 (Oscure3, 0.4.3.1): the Cracked Silithid Carapace that starts Parts of the Swarm (1148) drops only for a player
+// on The Swarm Grows (1147): in players' recordings all 96 accepts of 1148 came with 1147 in the log. The dig site's
+// step asked a player without 1147 to kill silithid for a carapace that never dropped; it shows only with 1147 now
+// (guide-fixes 4430-parts-of-the-swarm-carapace-gate).
+test("forever/horde/30-40/02-thousand-needles.guide: Oscure3's report: the carapace for Parts of the Swarm is asked only on The Swarm Grows (#4430)", { skip }, () => {
+	const list = goals('forever/horde/30-40/02-thousand-needles.guide');
+	const carapace = list[at(list, 'collect 5877 (Cracked Silithid Carapace)', (g) => g.t === 'collect' && g.item === 5877)];
+	const take = list[at(list, 'accept 1148 (Parts of the Swarm)', is('accept', 1148))];
+	for (const { step } of [carapace, take]) assert.ok(holdsQuest(step, 1147), `${step.title}: only with The Swarm Grows (1147) in the log`);
+});
+
+// #4439 (Meta, 0.4.3.1): the Veteran of the Third War (255009), who gives Anywhere But Here (92100), was not at the
+// guide's one spot. Players' recordings open his window at 30 places across Mourning's Rest, from 19.9,59.6 to
+// 25.1,51.5 (30 people); the step says so instead of "where the recording met him".
+test("forever/50-60/mount-hyjal.guide: Meta's report: the step says where in Mourning's Rest the Veteran can be (#4439)", { skip }, () => {
+	const list = goals('forever/50-60/mount-hyjal.guide');
+	const { step } = list[at(list, 'accept 92100 (Anywhere But Here)', is('accept', 92100))];
+	const tip = [step.tip, step.note].flat().filter(Boolean).join(' ');
+	assert.doesNotMatch(tip, /where the recording met him/, tip);
+	assert.match(tip, /\(20,60\).*25,51/, tip);
+});
+
+// #4435 (foggel), #4487 (Akuma), #4491 (ArcticWildWolf), 0.4.3.1: Hadoken Swiftstrider doesn't offer Stinglasher (7731)
+// while Tabetha's Task (2861) is in the quest log; once it is handed in or abandoned he does (players' recordings: of
+// the 34 people offered Zukk'ash Infestation, the 31 without 2861 in the log were offered Stinglasher with it, the 3
+// with it were not). The route never takes Tabetha's Task, so the accept's step says what to do (guide-fixes
+// 4487-stinglasher-tabethas-task-tip).
+test("forever/horde/40-50/02-feralas.guide: Stinglasher's step says to hand in or abandon Tabetha's Task first (#4435, #4487, #4491)", { skip }, () => {
+	const list = goals('forever/horde/40-50/02-feralas.guide');
+	const take = list[at(list, 'accept 7731 (Stinglasher)', is('accept', 7731))];
+	const text = [take.step.note, take.step.tip].flat().filter(Boolean).join(' ');
+	assert.match(text, /Tabetha's Task/, 'the step names Tabetha\'s Task');
+	assert.match(text, /hand it in to Tabetha in Dustwallow Marsh or abandon it/, 'and what to do with it');
+});
+
+// #4540 (Meta, 0.4.3.1): Bethra'zel's marker stood outside his corner of Dae'gun, at the first of the data's spawn
+// points (57.41,36.26). Players' recordings have 37 of his 38 kills (33 people) at 57.96-59.01, 31.94-33.24, median
+// 58.58,32.30; the step's kill line carries that point.
+test("forever/50-60/mount-hyjal.guide: Meta's report: Bethra'zel's marker is where players kill him (#4540)", { skip }, () => {
+	const list = goals('forever/50-60/mount-hyjal.guide');
+	const { goal } = list[at(list, 'kill 263394 (Bethra\'zel the Feeble)', (g) => g.t === 'kill' && g.npc === 263394)];
+	assert.equal(goal.map, 2482);
+	assert.ok(Math.abs(goal.x - 58.6) < 0.5 && Math.abs(goal.y - 32.3) < 0.5, `Bethra'zel at ${goal.x},${goal.y}`);
+});
+
+// #4551 (Scarylucky, 0.4.3.1): the Shadow Hold cultists drop Corrupted Soul Shards only while the player carries a
+// Cenarion Beacon, which Maybess Riverbreeze gives on asking once Cleansing Felwood is done. A Final Blow held a player
+// without one at its six shards; the shard line is optional (as on the Alliance side) and the tip says where the
+// beacon comes from (guide-fixes audit-5242-soul-shards-need-the-beacon).
+test("forever/horde/50-60/05-eastern-plaguelands.guide: Scarylucky's report: A Final Blow doesn't wait for shards without a beacon (#4551)", { skip }, () => {
+	const list = goals('forever/horde/50-60/05-eastern-plaguelands.guide');
+	const shards = list[at(list, 'collect 11515 (Corrupted Soul Shard)', (g) => g.t === 'collect' && g.item === 11515)];
+	assert.equal(shards.goal.optional, true, 'the shards never hold the step');
+	assert.ok(shards.step.goals.some((g) => g.quest === 5242), 'on A Final Blow\'s step');
+	const tip = [shards.step.tip, shards.step.note].flat().filter(Boolean).join(' ');
+	assert.match(tip, /Cenarion Beacon, which Maybess Riverbreeze hands out on request once Cleansing Felwood is done/, tip);
+});

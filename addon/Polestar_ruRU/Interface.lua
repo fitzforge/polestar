@@ -552,6 +552,17 @@
 --   Click to show quest guide actions.
 --   A guide to the items 1 quest in your log needs from where it is given, ending at the entrance.
 --   A guide to the items %d quests in your log need from where they are given, ending at the entrance.
+--   Profession routes: based on the guides by Peter at WoW-Professions.com.
+-- Machine-translated, to be reviewed (#2576 auction house prices, 27 Nov 2026): translated by an AI model (Claude Opus 5.5)
+-- and waiting for a native speaker's check. Reviewing one: keep or fix its line below, and take its key off this list.
+--   Optional: buy at the auction house (/polestar ah)
+--   Auctionator estimate: %s
+--   %s (%d still unpriced)
+--   The auction house is unavailable to Self-Found characters.
+--   No cached price
+--   No cached prices for the remaining quest items.
+--   Partial estimate for remaining quest items: %s
+--   Estimated total for remaining quest items: %s
 
 local ns = Polestar
 if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "ruRU") then return end
@@ -1718,7 +1729,6 @@ L["Pick what the step asks for"] = "Выбирать то, что требует
 L["At the step's NPC, picks the chat option the guide names, or opens the goods or training the step needs. Only on the step the guide is at. Hold Shift to choose yourself."] = "У NPC шага выбирает вариант диалога, указанный в гайде, или открывает нужные шагу товары или обучение. Только на текущем шаге гайда. Удерживайте Shift, чтобы выбрать самому."
 L["Picks the only option of NPCs without quests. Hold Shift to read it. Off, the game still skips some itself, Pick what the step asks for still picks the step's option, and flight masters follow Open the flight map."] = "Выбирает единственный вариант у NPC без заданий. Удерживайте Shift, чтобы прочитать. Если выключено, игра все равно пропускает некоторые сама, «Выбирать то, что требует шаг» все равно выбирает вариант шага, а распорядители полетов следуют настройке «Открывать карту полетов»."
 L["Click objectives to target"] = "Выбор цели щелчком по задачам"
-L["Clicking an objective row or NPC heading also targets its NPC outside combat, using the same marking settings as the Target button. This replaces your current target; a failed search clears it."] = "Щелчок по строке задачи или заголовку NPC вне боя также выбирает этого NPC целью, с теми же настройками меток, что и у кнопки цели. Текущая цель при этом заменяется; неудачный поиск сбрасывает её."
 L["The target button and the step key put a raid icon on the mob and the NPC they target; out of combat, a press that finds neither clears your target. Pressing again never takes an icon off. In a party you don't lead, only a unit with no icon gets one; in a raid, only when you lead or assist."] = "Кнопка цели и клавиша шага ставят рейдовую метку на противника или НИП, которых выбирают целью; вне боя нажатие, не нашедшее ни того ни другого, сбрасывает вашу цель. Повторное нажатие никогда не снимает метку. В группе, где вы не лидер, метку получает только цель без метки; в рейде — только если вы лидер или помощник."
 L["Ping what they target"] = "Отмечать пингом выбранную цель"
 L["Show quest-starting loot"] = "Показывать добычу, начинающую задания"
@@ -1774,6 +1784,7 @@ L["Equip a spare bag first"] = "Сначала надеть запасную с�
 L["When your bags are nearly full and a bag sits in them while a bag slot is empty, the bag button and the guide window offer to put it on before any junk. Nothing happens until you press."] = "Когда сумки почти полны, а в них лежит сумка при пустой ячейке для сумки, кнопка сумок и окно гайда предлагают надеть ее, прежде чем удалять хлам. Ничего не происходит, пока вы не нажмете."
 L["Step errands"] = "Поручения шага"
 L["Level pace"] = "Темп уровней"
+-- L["Clicking an objective row, an NPC heading or a While you're here line also targets its mob or NPC outside combat, using the Target button's marking settings. This replaces your current target. A failed search clears it."] = ""
 
 -- Lookup/Sources.lua
 L["Alliance only"] = "Только Альянс"
@@ -2017,6 +2028,7 @@ L["about %d kills, %d min"] = "около %d убийств, %d мин"
 L["about %d kills"] = "около %d убийств"
 L["or %s (%s)"] = "или %s (%s)"
 L["or %s"] = "или %s"
+L["Optional: buy at the auction house (/polestar ah)"] = "Необязательно: купить на аукционе (/polestar ah)"
 
 -- UI/GuideFrame.lua
 L["Location"] = "Место"
@@ -3047,6 +3059,7 @@ L["Quest and map data includes pfQuest by shagu (MIT License)."] = "Данные
 L["Discord and its logo are trademarks of Discord Inc.; the logo marks the link to the Polestar Discord."] = "Discord и его логотип — товарные знаки Discord Inc.; логотип обозначает ссылку на Discord Polestar."
 L["With EllesmereUI installed, Polestar can follow its accent, font and panel colour through its public skinning API."] = "С установленным EllesmereUI Polestar может следовать его акценту, шрифту и цвету панели через открытый API оформления."
 L["Gear scores from Forever Leveling BiS by Timearc when it is installed, through its public API."] = "Оценки экипировки из Forever Leveling BiS от Timearc, если он установлен, через его открытый API."
+L["Profession routes: based on the guides by Peter at WoW-Professions.com."] = "Маршруты профессий: по руководствам Peter с WoW-Professions.com."
 L["Maintenance"] = "Обслуживание"
 L["Reset all settings"] = "Сбросить все настройки"
 L["Every Polestar setting back to default. Progress is kept."] = "Все настройки Polestar по умолчанию. Прогресс сохраняется."
@@ -3337,9 +3350,9 @@ L["Your target"] = "Ваша цель"
 L["Targeting a rare."] = "Редкий взят в цель."
 L["Under the cursor"] = "Под курсором"
 L["Pointing at a rare in the world."] = "Курсор наведен на редкого в мире."
-L["Rares on the world map"] = "Редкие на карте"
+L["Rares on zone maps"] = "Редкие на картах зон"
 L["Every known spawn point. Click one to see it in Rares; Shift-click for a waypoint."] = "Все известные места появления. Щелчок — показать в «Редких», Shift-щелчок — путевая точка."
-L["Treasures on the world map"] = "Сокровища на карте"
+L["Treasures on zone maps"] = "Сокровища на картах зон"
 L["Every known treasure spot."] = "Все известные места сокровищ."
 L["Rares on the minimap"] = "Редкие на мини-карте"
 L["Loads the Codex at login."] = "Загружает Codex при входе."
@@ -4591,7 +4604,7 @@ L["One breath of the pulse: shorter is faster."] = "Один цикл пульс
 L["On the minimap"] = "На мини-карте"
 L["The opacity of the soft tint over the places mobs and objects spawn, on the world map and the minimap, their outlines with it. The swatch gives every area one colour."] = "Непрозрачность мягкой заливки мест появления мобов и объектов на карте мира и мини-карте вместе с их контурами. Образец цвета задает всем областям один цвет."
 L["Spawn spots"] = "Точки появления"
-L["Small marks on the world map where the target also spawns, each numbered in its tooltip. Click one to search there next."] = "Небольшие метки на карте мира там, где цель тоже появляется, каждая с номером в подсказке. Нажмите на метку, чтобы искать там следующей."
+L["Small marks on zone maps where the target also spawns, each numbered in its tooltip. Click one to search there next."] = "Небольшие метки на картах зон там, где цель тоже появляется, каждая с номером в подсказке. Нажмите на метку, чтобы искать там следующей."
 L["Moving dots from you to the target on both maps while route lines are off; the slider is their size. They wear the arrow's colour; their opacity is in the cog."] = "Движущиеся точки от вас к цели на обеих картах, когда линии маршрута выключены; ползунок задает их размер. Они цвета стрелки; непрозрачность в шестерёнке."
 L["The trail's dots on both maps."] = "Точки следа на обеих картах."
 L["The numbered pins on the world map and the minimap. Bigger pins also grow past the usual limit on screen. Their rim colour is in the cog."] = "Нумерованные метки на карте мира и мини-карте. Крупные метки могут превышать обычный предел размера на экране. Цвет ободка в шестерёнке."
@@ -4624,8 +4637,8 @@ L["Each step ahead in its own colour, none fainter, so the route reads at a glan
 L["Icons and target"] = "Значки и цель"
 L["Spawn markers"] = "Метки появления"
 L["Spawn markers for your quests"] = "Метки появления для ваших заданий"
-L["A skull on the world map and the minimap at every spawn of the mobs your quests need, one colour per quest and a ring per mob; the things you pick up or use get the pickup bag. Their size and opacity are on the Icons tab."] = "Череп на карте и мини-карте на каждом месте появления мобов, нужных вашим заданиям, один цвет на задание и одно кольцо на моба; то, что вы подбираете или используете, отмечено сумкой. Их размер и непрозрачность — на вкладке Значки."
-L["Off: the spawn markers show on the world map only."] = "Выкл.: метки появления видны только на карте."
+L["A skull on zone maps and the minimap at every spawn of the mobs your quests need, one colour per quest and a ring per mob; the things you pick up or use get the pickup bag. Their size and opacity are on the Icons tab."] = "Череп на картах зон и мини-карте на каждом месте появления мобов, нужных вашим заданиям, один цвет на задание и одно кольцо на моба; то, что вы подбираете или используете, отмечено сумкой. Их размер и непрозрачность — на вкладке Значки."
+L["Off: the spawn markers show on zone maps only."] = "Выкл.: метки появления видны только на картах зон."
 L["Legend on the world map"] = "Легенда на карте"
 L["Lists the quests and mobs on the shown map. Hover a row to highlight its markers, click it to turn them off or on."] = "Перечисляет задания и мобов на показанной карте. Наведите на строку, чтобы подсветить ее метки, нажмите, чтобы скрыть или показать их."
 L["Only the current step's quests"] = "Только задания текущего шага"
@@ -5452,6 +5465,13 @@ L["MATERIALS FOR %s"] = "МАТЕРИАЛЫ: %s"
 L["%s held"] = "есть: %s"
 L["Tracking is on"] = "Поиск включен"
 L["Tracking is on: your minimap shows the ones that are up."] = "Поиск включен: мини-карта показывает те, что сейчас на месте."
+L["Auctionator estimate: %s"] = "Оценка Auctionator: %s"
+L["%s (%d still unpriced)"] = "%s (%d ещё без цены)"
+L["The auction house is unavailable to Self-Found characters."] = "Самодостаточным персонажам аукцион недоступен."
+L["No cached price"] = "Нет сохранённой цены"
+L["No cached prices for the remaining quest items."] = "Нет сохранённых цен на оставшиеся предметы заданий."
+L["Partial estimate for remaining quest items: %s"] = "Частичная оценка оставшихся предметов заданий: %s"
+L["Estimated total for remaining quest items: %s"] = "Примерная сумма за оставшиеся предметы заданий: %s"
 
 -- UI/Materials.lua
 L["Your choice"] = "Ваш выбор"
@@ -6049,6 +6069,7 @@ L["Click to show quest guide actions."] = "Нажмите, чтобы показ
 -- L["Max height"] = "Макс. высота"
 -- L["%s: on this step"] = "%s: на этом шаге"
 -- L["Your own quests as a guide, in a tab of its own: the arrow leads to the nearest one, then the next (/polestar free)."] = "Ваши собственные задания как гайд, на отдельной вкладке: стрелка ведет к ближайшему, затем к следующему (/polestar free)."
+-- L["Clicking an objective row or NPC heading also targets its NPC outside combat, using the same marking settings as the Target button. This replaces your current target; a failed search clears it."] = "Щелчок по строке задачи или заголовку NPC вне боя также выбирает этого NPC целью, с теми же настройками меток, что и у кнопки цели. Текущая цель при этом заменяется; неудачный поиск сбрасывает её."
 -- L["The last steps here aren't mapped"] = "Последние шаги здесь не нанесены на карту"
 -- L["None of these has a known place to hand it in."] = "Ни для одного из них неизвестно, где его сдать."
 -- L["Travel time to this hand-in is unknown. Its location is still shown."] = "Время пути до места сдачи неизвестно. Его местоположение по-прежнему показано."

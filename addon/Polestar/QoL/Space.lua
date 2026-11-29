@@ -46,8 +46,7 @@ local ARM = 5 -- seconds the first press keeps an item armed
 local free, total = 0, 0
 local junk         -- { bag, slot, id, count, value, link }: the cheapest junk, or nil
 local spare        -- { bag, slot, id, link, into }: a bag to equip, or nil
-local armed
-local pendingPrices = {}
+local armed        -- { bag, slot, id, at }
 local dismissed = false
 local sig
 
@@ -74,8 +73,9 @@ local function candidate(info, bag, slot)
 end
 
 -- The cheapest junk in the bags: { bag, slot, id, count, value, link } or nil.
-function Space.Cheapest(pending)
-	local best, bestQuality
+function Space.Cheapest()
+	local best, bestValue
+	local bestQuality
 	for bag = 0, Client.NumBags() do
 		for slot = 1, Client.NumSlots(bag) do
 			local info = Client.SlotInfo(bag, slot)
@@ -85,14 +85,13 @@ function Space.Cheapest(pending)
 				if info.hasNoValue then
 					value = 0
 				else
-					local price = Client.SlotSellPrice(bag, slot, info.hyperlink or info.itemID, count)
-					if price == nil and pending then pending[info.itemID] = true end
+					local price = Client.SlotSellPrice(bag, slot, info.itemID, count)
 					value = price and price * count or huge
 				end
 				local quality = info.quality
-				if not best or quality < bestQuality or (quality == bestQuality and value < best.value) then
+				if not best or quality < bestQuality or (quality == bestQuality and value < bestValue) then
 					best = { bag = bag, slot = slot, id = info.itemID, count = count, value = value, link = info.hyperlink }
-					bestQuality = quality
+					bestValue, bestQuality = value, quality
 				end
 			end
 		end
@@ -143,12 +142,11 @@ function Space.Spare() return spare end
 -- The armed item is the cheapest junk still.
 function Space.Armed()
 	return armed ~= nil and junk ~= nil and armed.bag == junk.bag and armed.slot == junk.slot and armed.id == junk.id
-		and armed.count == junk.count and armed.value == junk.value
 end
 
 local function signature()
 	local j, b = junk, spare
-	return free .. ":" .. total .. ":" .. (j and (j.bag .. "/" .. j.slot .. "/" .. j.id .. "/" .. j.count .. "/" .. j.value) or "-")
+	return free .. ":" .. total .. ":" .. (j and (j.bag .. "/" .. j.slot .. "/" .. j.id .. "/" .. j.count) or "-")
 		.. ":" .. (b and (b.bag .. "/" .. b.slot .. "/" .. b.id .. ">" .. b.into) or "-")
 		.. ":" .. (Space.Armed() and "armed" or "") .. ":" .. (Space.Low() and "low" or "") .. ":" .. (dismissed and "d" or "")
 end
@@ -157,8 +155,7 @@ end
 function Space.Refresh()
 	free, total = Space.Count()
 	spare = Space.Low() and QoL.On("spareBag") and Space.SpareBag() or nil
-	pendingPrices = {}
-	junk = Space.Low() and Space.Cheapest(pendingPrices) or nil
+	junk = Space.Low() and Space.Cheapest() or nil
 	if not Space.Low() then dismissed = false end
 	local s = signature()
 	if s ~= sig then
@@ -215,7 +212,7 @@ function Space.Press()
 		Space.Refresh()
 		return result
 	end
-	local this = { bag = j.bag, slot = j.slot, id = j.id, count = j.count, value = j.value, at = now }
+	local this = { bag = j.bag, slot = j.slot, id = j.id, at = now }
 	armed = this
 	if C_Timer and C_Timer.After then
 		ns.After(ARM, function()
@@ -254,11 +251,6 @@ end
 
 ns.OnLogin(Space.Refresh)
 ns.RegisterEvent("BAG_UPDATE_DELAYED", refreshSoon)
-ns.RegisterEvent("GET_ITEM_INFO_RECEIVED", function(_, id, success)
-	if success == false or not pendingPrices[id] then return end
-	pendingPrices[id] = nil
-	refreshSoon()
-end)
 ns.On("ITEM_MARKS", refreshSoon)
 ns.On("SETTING_CHANGED", function(path)
 	if path == "" or path == "qol" or path == "qol.bagSpace" or path == "qol.bagsLow" or path == "qol.spareBag" then refreshSoon() end

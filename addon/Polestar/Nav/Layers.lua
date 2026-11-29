@@ -4,7 +4,8 @@
 --   nav.route   where the travel route changes mode: flight masters, docks, the inn (world map)
 --   nav.goals   the current step's other open goals; click one to point the arrow there (world map)
 --   nav.spots   the target's other spawn places, small marks (other places it spawns fainter);
---               click one to search there next (world map); nav.spawnSpots off hides them. A target of exact points
+--               click one to search there next (zone maps; a continent shows the target and its regions, not
+--               every spot); nav.spawnSpots off hides them. A target of exact points
 --               (Engine.SpotsExact: an object's spawns, a mob at a few fixed places, #1944)
 --               marks every point on the minimap too, those checked lately fainter
 --   nav.areas   the regions the target's goal spawns in, in the arrow's colour (world
@@ -124,7 +125,7 @@ local function updateSpots(world, minimap)
 			}
 		end
 	end
-	Pins.SetLayer(SPOTS, pins, { world = world, minimap = minimap })
+	Pins.SetLayer(SPOTS, pins, { world = world, minimap = minimap, dense = true })
 end
 
 -- A leg that ends at a chokepoint (leg.choke = { kind, name }, Travel.lua)
@@ -518,7 +519,10 @@ local function surfaces()
 	return ns.Get("nav.worldPins") and true or false, ns.Get("nav.minimapPins") and true or false
 end
 
+local pendingCombatUpdate = false
+
 function Layers.Update()
+	pendingCombatUpdate = false
 	local world, minimap = surfaces()
 	-- Paused with "Hide the step's map pins while paused" (pause.map): the
 	-- step's goals, their areas and the while-here pins go; the target's pin
@@ -549,9 +553,24 @@ Layers.OnTarget = Layers.Update
 Layers.OnSettings = Layers.Update
 Layers.OnTheme = Layers.Update
 
-ns.On("STEP_UPDATED", Layers.Update)
-ns.On("ROUTE_CHANGED", Layers.Update)
-ns.On("WHILE_HERE_CHANGED", Layers.Update)
+local function onCombatDeferrableUpdate()
+	local C = ns.Compat
+	if C and C.InCombat and C.InCombat() then
+		pendingCombatUpdate = true
+		return
+	end
+	Layers.Update()
+end
+
+ns.On("STEP_UPDATED", onCombatDeferrableUpdate)
+ns.On("ROUTE_CHANGED", onCombatDeferrableUpdate)
+ns.On("WHILE_HERE_CHANGED", onCombatDeferrableUpdate)
+ns.RegisterEvent("PLAYER_REGEN_ENABLED", function()
+	if pendingCombatUpdate then
+		pendingCombatUpdate = false
+		Layers.Update()
+	end
+end)
 ns.On("POLESTAR_PAUSED", Layers.Update)
 ns.On("SETTING_CHANGED", function(path)
 	if path == "pause.map" or path == "pause" then Layers.Update()

@@ -105,29 +105,23 @@ fn bag_space_prefers_grey_junk_and_compares_the_value_of_each_whole_stack() {
 }
 
 #[test]
-fn bag_button_tooltip_refreshes_with_coin_icons_when_the_stack_price_loads() {
+fn bag_button_tooltip_shows_coin_icons_for_the_whole_stack() {
 	let out = run(&[
 		BAGS,
 		r#"
 		local b = QoL.Buttons.bag
-		q.items[1].price, q.items[1].uncached = 5117, true
+		q.items[1].price = 5117
 		fill(0)
 		QoL.Marks.Set(2, "keep")
 		bagsChanged()
 		stub.RunScript(b, "OnEnter")
 		emit(GameTooltip.lines[4])
-
-		q.items[1].uncached = false
-		stub.fire("GET_ITEM_INFO_RECEIVED", 1, true)
-		stub.advance(0.1)
-		emit(GameTooltip.lines[4])
 	"#,
 	]
 	.concat());
-	assert_eq!(out[0], "Vendor price | ?", "the vendor price is unknown while item info loads");
 	assert_eq!(
-		out[1], r"Vendor price | 1 |TInterface\MoneyFrame\UI-GoldIcon:12:12|t 2 |TInterface\MoneyFrame\UI-SilverIcon:12:12|t 34 |TInterface\MoneyFrame\UI-CopperIcon:12:12|t",
-		"the open tooltip shows the value of both fangs after the event"
+		out[0], r"Vendor price | 1 |TInterface\MoneyFrame\UI-GoldIcon:12:12|t 2 |TInterface\MoneyFrame\UI-SilverIcon:12:12|t 34 |TInterface\MoneyFrame\UI-CopperIcon:12:12|t",
+		"the tooltip shows the value of both fangs"
 	);
 }
 
