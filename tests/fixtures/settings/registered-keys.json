@@ -216,6 +216,7 @@
 	"nav.flightColor",
 	"nav.flightDash",
 	"nav.followTomTom",
+	"nav.gatherNodes",
 	"nav.hideArrowWithGuide",
 	"nav.journeySteps",
 	"nav.laterAlpha",
