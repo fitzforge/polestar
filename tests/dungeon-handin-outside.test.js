@@ -377,9 +377,11 @@ test('The Love Potion after Blackrock Depths: "Not finished yet" names what it s
 
 // Two runs (a quest the trip takes after the run that needs a run again): The Fate of the Kingdom after The Bearer of
 // Bad News in Blackrock Depths; Hearts of Zeal, opened on Razorfen Kraul's Horde trip, in Scarlet Monastery.
+// Necklace Recovery, Take 2 (2284), Uldaman's Horde trip: no objectives, its ender (Remains of a Paladin) inside.
 for (const [faction, race, key, log, id, re] of [
 	['Alliance', 'Human', 'blackrock-depths', ['4361!'], 4362, /: inside Blackrock Depths\.$/],
 	['Horde', 'Orc', 'razorfen-kraul', ['1109!'], 1113, /^Heart of Zeal: inside Scarlet Monastery\.$/],
+	['Horde', 'Orc', 'uldaman', ['2283!'], 2284, /^Remains of a Paladin: inside Uldaman\.$/],
 ]) {
 	test(`the trip's accept of quest ${id} (${key}, ${faction}) says which run it needs`, { skip }, () => {
 		const notes = Object.fromEntries(trip(faction, race, key, log, true));

@@ -9378,11 +9378,12 @@ in the pack: Mother's Milk, whose "Milked" ticks at Ragged John only while
 Mother Smolderweb's poison is on) and whose placed event is still open is led
 first: every other stop but those its turn-in waits on comes after its
 turn-in, and its `how` is the event step's note. A follow-up the trip accepts
-whose objectives (or their parts) only an instance gives needs another run:
-its accept's note says what and where, in Lookup's words ("Emperor Dagran
-Thaurissan: inside Blackrock Depths."; Hearts of Zeal on Razorfen Kraul's
-trip: "Heart of Zeal: inside Scarlet Monastery."). Nothing unfinished: the
-trip is as before.
+whose objectives (or their parts) only an instance gives, or whose ender has
+no place but inside one, needs another run: its accept's note says what and
+where, in Lookup's words ("Emperor Dagran Thaurissan: inside Blackrock
+Depths."; Hearts of Zeal on Razorfen Kraul's trip: "Heart of Zeal: inside
+Scarlet Monastery."; Necklace Recovery, Take 2: "Remains of a Paladin:
+inside Uldaman."). Nothing unfinished: the trip is as before.
 `Dungeons.HandinGuide(key)`
 makes a stop per turn-in place (its turn-ins, then the follow-ups that same
 NPC gives), per NPC a `talks` line is at (a talk goal on that line, before

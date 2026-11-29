@@ -242,11 +242,12 @@ end
 -- A follow-up the trip accepts whose objectives (or their parts) only an
 -- instance gives (Dungeons.WorkLeft's `inside`: The Fate of the Kingdom's
 -- Emperor Dagran Thaurissan after The Bearer of Bad News; Hearts of Zeal's
--- hearts in Scarlet Monastery): what, and in which instance, another run
--- ("Emperor Dagran Thaurissan: inside Blackrock Depths."), else nil.
+-- hearts in Scarlet Monastery), or whose ender has no place but inside one
+-- (Necklace Recovery, Take 2's Remains of a Paladin in Uldaman): what, and
+-- in which instance, another run ("Emperor Dagran Thaurissan: inside
+-- Blackrock Depths."), else nil.
 local function runNote(rec, here)
 	local _, inside = Dungeons.WorkLeft(rec, here)
-	if #inside == 0 then return nil end
 	local C, of = ns.Codex, {}
 	local KIND = { kill = "npc", talk = "npc", object = "object", item = "item" }
 	for _, o in ipairs(rec.objectives or {}) do
@@ -261,17 +262,30 @@ local function runNote(rec, here)
 		end
 	end
 	local by, order = {}, {}
-	for _, name in ipairs(inside) do
-		local src = of[name]
-		local key = src and instanceOf(src[1], src[2])
+	local function put(key, name)
 		local d = key and Dungeons.Get(key)
 		local where = d and d.name or key
-		if where then
-			if not by[where] then
-				by[where] = {}
-				order[#order + 1] = where
+		if not where then return end
+		if not by[where] then
+			by[where] = {}
+			order[#order + 1] = where
+		end
+		for _, n in ipairs(by[where]) do if n == name then return end end
+		by[where][#by[where] + 1] = name
+	end
+	for _, name in ipairs(inside) do
+		local src = of[name]
+		put(src and instanceOf(src[1], src[2]), name)
+	end
+	-- Its ender placed nowhere outside, inside an instance.
+	local ends = rec["end"]
+	local e = type(ends) == "table" and LK().QuestEnd(ends, here)
+	if type(ends) == "table" and not (e and e.spawn) then
+		for _, kind in ipairs({ "npc", "object" }) do
+			for _, id in ipairs(ends[kind] or {}) do
+				local key = instanceOf(kind, id)
+				if key then put(key, (C.Name and C.Name(kind, id)) or tostring(id)) end
 			end
-			by[where][#by[where] + 1] = name
 		end
 	end
 	local lines = {}
