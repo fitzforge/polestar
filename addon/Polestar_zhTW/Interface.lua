@@ -622,6 +622,7 @@
 --   No safe herbs or veins yet
 --   Herb and ore
 --   Herbs and veins show on your minimap
+--   the same, until %d
 -- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
 -- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
 -- and take its key off this list.
@@ -2492,6 +2493,7 @@ L["Or follow your own quests: Free mode"] = "或者跟隨你自己的任務：�
 L["No quests to lead to"] = "沒有可前往的任務"
 L["Pick up quests and Free mode leads you to them."] = "接取任務，自由模式會帶你前往。"
 L["Return to %s"] = "返回%s"
+L["the same, until %d"] = "同上，直到%d"
 -- L["%s · %d of %d"] = ""
 -- L["%s · %d/%d"] = ""
 

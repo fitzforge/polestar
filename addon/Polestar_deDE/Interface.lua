@@ -396,6 +396,7 @@
 --   No safe herbs or veins yet
 --   Herb and ore
 --   Herbs and veins show on your minimap
+--   the same, until %d
 -- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
 -- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
 -- and take its key off this list.
@@ -1276,6 +1277,7 @@ L["Or follow your own quests: Free mode"] = "Oder folge deinen eigenen Quests: F
 L["No quests to lead to"] = "Keine Quests, zu denen es geht"
 L["Pick up quests and Free mode leads you to them."] = "Nimm Quests an, und der Freimodus führt dich zu ihnen."
 L["Return to %s"] = "Zurück zu %s"
+L["the same, until %d"] = "dasselbe, bis %d"
 -- L["%s · %d of %d"] = ""
 -- L["%s · %d/%d"] = ""
 

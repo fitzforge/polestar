@@ -622,6 +622,7 @@
 --   No safe herbs or veins yet
 --   Herb and ore
 --   Herbs and veins show on your minimap
+--   the same, until %d
 -- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
 -- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
 -- and take its key off this list.
@@ -2492,6 +2493,7 @@ L["Or follow your own quests: Free mode"] = "또는 내가 받은 퀘스트를 �
 L["No quests to lead to"] = "안내할 퀘스트가 없습니다"
 L["Pick up quests and Free mode leads you to them."] = "퀘스트를 받으면 자유 모드가 그곳으로 안내합니다."
 L["Return to %s"] = "%s(으)로 돌아가기"
+L["the same, until %d"] = "동일, %d까지"
 -- L["%s · %d of %d"] = ""
 -- L["%s · %d/%d"] = ""
 
