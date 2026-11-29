@@ -1239,9 +1239,13 @@ ns.UI.GuideFrame.Part(function(GF)
 			head.psIndent = 0
 			list[1] = head
 			local np = 0
+			-- A line of the group on the ways' text column: "Pick one way", and the note under the group, whole on up to
+			-- two lines (the row rule's two).
 			local function label(text)
 				np = np + 1
 				local l = pickLabel(f, np)
+				l.Text:SetWordWrap(true)
+				if l.Text.SetMaxLines then l.Text:SetMaxLines(2) end
 				l.Text:SetText(text)
 				l.psIndent = 16
 				list[#list + 1] = l
