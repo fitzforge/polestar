@@ -1555,7 +1555,6 @@ step Get 18 Mithril Bars
   area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 631 yield 3.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9
   area Tanaris "The Gaping Chasm" lvl 49 count 4 lap 621 yield 2.9 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 50.4,79.8 55.7,78.4 58.8,75.6 58.4,68.5 57.1,67.1 52.0,63.2 49.1,66.5 48.4,70.9 47.4,78.8
   area Alterac Mountains "Crushridge Hold" near lvl 30 count 1 lap 605 yield 0.5 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 61.2,57.5 64.4,55.7 45.0,41.0 48.1,44.9 53.6,52.2
-  auction 3860 x18
 
 step Learn Mithril Tube
   when spec 20219
@@ -1623,7 +1622,6 @@ step Get 6 Bronze Bars
   area Mulgore "Red Cloud Mesa" lvl 3 count 16 lap 642 yield 32.4 items 2770,2835 only Horde starter respawn 278 nodes "Copper Vein,Poor Copper Vein" at 57.3,95.0 60.2,90.0 61.7,82.0 60.8,77.3 56.4,74.1 50.6,72.9 43.4,72.1 32.3,75.9 33.1,81.1 42.9,94.4
   area Durotar "Valley of Trials" lvl 1 count 9 lap 543 yield 18.0 items 2770,2835 only Horde starter respawn 260 nodes "Copper Vein,Poor Copper Vein" at 54.4,80.2 56.3,66.9 47.3,58.4 40.8,58.0 39.8,60.1 41.0,73.2
   area Tirisfal Glades "Deathknell" lvl 1 count 10 lap 367 yield 19.6 items 2770,2835 only Horde starter respawn 245 nodes "Copper Vein,Poor Copper Vein" at 30.0,73.9 36.8,71.9 40.7,62.2 39.0,52.6 37.9,51.9 33.6,51.8 28.3,60.0 28.3,69.2 28.6,71.4 28.9,72.3
-  auction 2841 x6
 
 step Get 1 Weak Flux
   when spec 20219
@@ -1660,7 +1658,6 @@ step Get 6 Iron Bars
   area Thousand Needles "Highperch" lvl 28 count 3 lap 617 yield 2.9 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 10.0,42.0 16.9,41.8 21.4,38.1 21.8,33.4 14.6,24.5 12.4,24.3 9.8,30.2 9.5,32.5
   area Ashenvale "Felfire Hill" lvl 18 count 1 lap 607 yield 0.7 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 89.3,79.8 91.3,68.0 79.6,66.6 81.1,78.2 83.7,79.6
   area Hillsbrad Foothills "Nethander Stead" lvl 20 count 7 lap 731 yield 1.0 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.4,58.5 91.4,39.8 89.6,31.2 67.2,3.0 66.5,2.3 52.5,12.6 48.0,26.5 64.0,56.6
-  auction 3575 x6
 
 step Get 1 Gold Bar
   when spec 20219
@@ -1672,7 +1669,6 @@ step Get 1 Gold Bar
   area Alterac Mountains "Crushridge Hold" lvl 35 count 4 lap 618 yield 0.4 items 2772,2838 only Horde respawn 600 nodes "Gold Vein" at 51.9,52.3 54.5,49.9 56.2,40.8 50.8,25.4 41.3,23.5 36.9,31.9
   area Stranglethorn Vale "Gurubashi Arena" lvl 43 count 4 lap 619 yield 0.3 items 2772,2838 only Horde respawn 600 nodes "Gold Vein" at 44.1,50.0 44.6,49.5 47.1,45.2 47.2,42.9 45.3,37.9 41.9,36.3 30.9,37.8 28.2,40.6 43.4,50.0
   area Alterac Mountains "The Uplands" lvl 34 count 2 lap 612 yield 0.3 items 2772,2838 only Horde respawn 600 nodes "Gold Vein" at 51.7,52.4 54.2,50.1 65.5,35.3 59.6,23.3 50.5,16.8 43.9,13.8 36.8,32.6
-  auction 3577 x1
 
 step Get 2 Medium Leather
   when spec 20219
@@ -2086,7 +2082,6 @@ step Get 30 Iron Bars
   area Thousand Needles "Highperch" lvl 28 count 3 lap 617 yield 2.9 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 10.0,42.0 16.9,41.8 21.4,38.1 21.8,33.4 14.6,24.5 12.4,24.3 9.8,30.2 9.5,32.5
   area Ashenvale "Felfire Hill" lvl 18 count 1 lap 607 yield 0.7 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 89.3,79.8 91.3,68.0 79.6,66.6 81.1,78.2 83.7,79.6
   area Hillsbrad Foothills "Nethander Stead" lvl 20 count 7 lap 731 yield 1.0 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.4,58.5 91.4,39.8 89.6,31.2 67.2,3.0 66.5,2.3 52.5,12.6 48.0,26.5 64.0,56.6
-  auction 3575 x30
 
 step Get 30 Heavy Stone
   when spec 20222
@@ -2105,7 +2100,6 @@ step Get 30 Heavy Stone
   area Thousand Needles "Highperch" lvl 28 count 3 lap 617 yield 2.3 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 10.0,42.0 16.9,41.8 21.4,38.1 21.8,33.4 14.6,24.5 12.4,24.3 9.8,30.2 9.5,32.5
   area Ashenvale "Felfire Hill" lvl 18 count 1 lap 607 yield 0.6 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 89.3,79.8 91.3,68.0 79.6,66.6 81.1,78.2 83.7,79.6
   area Hillsbrad Foothills "Nethander Stead" lvl 20 count 7 lap 731 yield 0.8 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.4,58.5 91.4,39.8 89.6,31.2 67.2,3.0 66.5,2.3 52.5,12.6 48.0,26.5 64.0,56.6
-  auction 2838 x30
 
 step Get 2 Silver Bars
   when spec 20222
@@ -2128,7 +2122,6 @@ step Get 20 Solid Stone
   area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 631 yield 3.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9
   area Tanaris "The Gaping Chasm" lvl 49 count 4 lap 621 yield 2.9 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 50.4,79.8 55.7,78.4 58.8,75.6 58.4,68.5 57.1,67.1 52.0,63.2 49.1,66.5 48.4,70.9 47.4,78.8
   area Alterac Mountains "Crushridge Hold" near lvl 30 count 1 lap 605 yield 0.5 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 61.2,57.5 64.4,55.7 45.0,41.0 48.1,44.9 53.6,52.2
-  auction 7912 x20
 
 step Get 10 Silk Cloth
   when spec 20222
@@ -2253,7 +2246,6 @@ step Get 10 Heavy Stone
   area Thousand Needles "Highperch" lvl 28 count 3 lap 617 yield 2.3 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 10.0,42.0 16.9,41.8 21.4,38.1 21.8,33.4 14.6,24.5 12.4,24.3 9.8,30.2 9.5,32.5
   area Ashenvale "Felfire Hill" lvl 18 count 1 lap 607 yield 0.6 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 89.3,79.8 91.3,68.0 79.6,66.6 81.1,78.2 83.7,79.6
   area Hillsbrad Foothills "Nethander Stead" lvl 20 count 7 lap 731 yield 0.8 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.4,58.5 91.4,39.8 89.6,31.2 67.2,3.0 66.5,2.3 52.5,12.6 48.0,26.5 64.0,56.6
-  auction 2838 x10
 
 step Get 20 Bronze Bars
   when spec 20222
@@ -2272,7 +2264,6 @@ step Get 20 Bronze Bars
   area Mulgore "Red Cloud Mesa" lvl 3 count 16 lap 642 yield 32.4 items 2770,2835 only Horde starter respawn 278 nodes "Copper Vein,Poor Copper Vein" at 57.3,95.0 60.2,90.0 61.7,82.0 60.8,77.3 56.4,74.1 50.6,72.9 43.4,72.1 32.3,75.9 33.1,81.1 42.9,94.4
   area Durotar "Valley of Trials" lvl 1 count 9 lap 543 yield 18.0 items 2770,2835 only Horde starter respawn 260 nodes "Copper Vein,Poor Copper Vein" at 54.4,80.2 56.3,66.9 47.3,58.4 40.8,58.0 39.8,60.1 41.0,73.2
   area Tirisfal Glades "Deathknell" lvl 1 count 10 lap 367 yield 19.6 items 2770,2835 only Horde starter respawn 245 nodes "Copper Vein,Poor Copper Vein" at 30.0,73.9 36.8,71.9 40.7,62.2 39.0,52.6 37.9,51.9 33.6,51.8 28.3,60.0 28.3,69.2 28.6,71.4 28.9,72.3
-  auction 2841 x20
 
 step Get 5 Medium Leather
   when spec 20222

@@ -1113,7 +1113,6 @@ step Get 36 Thick Leather
   area Swamp of Sorrows "Misty Reed Strand" lvl 39 count 120 lap 2014 yield 39.6 levels 39-39 only Horde respawn 300 beasts 768:120 at 82.2,83.5 86.7,80.0 89.6,74.3 95.3,43.4 92.2,37.3 80.5,56.6 79.3,62.9 79.1,70.6 79.3,79.8 80.0,83.4
   area Dustwallow Marsh "Witch Hill" lvl 37 count 99 lap 1958 yield 21.3 levels 35-37 only Horde respawn 300 beasts 4396:47,4397:31,4351:9,4352:7,4341:5 at 64.2,39.6 66.3,31.1 66.6,28.5 64.9,18.5 63.8,16.1 57.9,5.5 48.6,15.5 48.5,17.5 48.9,20.3 59.6,36.0
   area Swamp of Sorrows "The Harborage" near lvl 36 count 62 lap 1464 yield 11.8 levels 35-36 only Horde respawn 300 beasts 767:42,1084:20 at 26.6,65.8 56.8,45.3 58.2,43.8 54.5,38.1 40.8,29.7 31.5,27.5 25.5,32.9 13.3,46.3 15.7,61.2
-  auction 4304 x36
 
 step Get 40 Scorpid Scales
   when spec 10656
@@ -1123,7 +1122,6 @@ step Get 40 Scorpid Scales
   area Azshara "Legashi Encampment" near lvl 51 count 47 lap 1166 yield 6.6 levels 50-50 respawn 300 beasts 6378:47 at 52.6,34.9 62.0,21.3 60.7,17.1 59.7,15.8 55.4,13.4 48.0,15.5 46.9,18.9 46.5,24.4
   area Un'Goro Crater "Lakkari Tar Pits" lvl 51 count 20 lap 586 yield 2.8 levels 50-50 respawn 300 beasts 9166:20 at 58.2,13.5 58.8,8.4 57.7,6.3 49.8,9.9 49.6,10.4 49.6,13.0
   area Azshara "Jagged Reef" lvl 49 count 7 lap 400 yield 1.0 levels 50-50 respawn 300 beasts 6369:7 at 87.9,17.2 88.1,15.1 84.7,10.0 81.8,8.3 84.3,13.1
-  auction 8154 x40
 
 step Get 12 Silken Thread
   when spec 10656
@@ -1254,7 +1252,6 @@ step Get 10 Thick Leather
   area Swamp of Sorrows "Misty Reed Strand" lvl 39 count 120 lap 2014 yield 39.6 levels 39-39 only Horde respawn 300 beasts 768:120 at 82.2,83.5 86.7,80.0 89.6,74.3 95.3,43.4 92.2,37.3 80.5,56.6 79.3,62.9 79.1,70.6 79.3,79.8 80.0,83.4
   area Dustwallow Marsh "Witch Hill" lvl 37 count 99 lap 1958 yield 21.3 levels 35-37 only Horde respawn 300 beasts 4396:47,4397:31,4351:9,4352:7,4341:5 at 64.2,39.6 66.3,31.1 66.6,28.5 64.9,18.5 63.8,16.1 57.9,5.5 48.6,15.5 48.5,17.5 48.9,20.3 59.6,36.0
   area Swamp of Sorrows "The Harborage" near lvl 36 count 62 lap 1464 yield 11.8 levels 35-36 only Horde respawn 300 beasts 767:42,1084:20 at 26.6,65.8 56.8,45.3 58.2,43.8 54.5,38.1 40.8,29.7 31.5,27.5 25.5,32.9 13.3,46.3 15.7,61.2
-  auction 4304 x10
 
 step Hand in Wild Leather Armor
   when spec 10660
@@ -1297,7 +1294,6 @@ step Get 78 Thick Leather
   area Swamp of Sorrows "Misty Reed Strand" lvl 39 count 120 lap 2014 yield 39.6 levels 39-39 only Horde respawn 300 beasts 768:120 at 82.2,83.5 86.7,80.0 89.6,74.3 95.3,43.4 92.2,37.3 80.5,56.6 79.3,62.9 79.1,70.6 79.3,79.8 80.0,83.4
   area Dustwallow Marsh "Witch Hill" lvl 37 count 99 lap 1958 yield 21.3 levels 35-37 only Horde respawn 300 beasts 4396:47,4397:31,4351:9,4352:7,4341:5 at 64.2,39.6 66.3,31.1 66.6,28.5 64.9,18.5 63.8,16.1 57.9,5.5 48.6,15.5 48.5,17.5 48.9,20.3 59.6,36.0
   area Swamp of Sorrows "The Harborage" near lvl 36 count 62 lap 1464 yield 11.8 levels 35-36 only Horde respawn 300 beasts 767:42,1084:20 at 26.6,65.8 56.8,45.3 58.2,43.8 54.5,38.1 40.8,29.7 31.5,27.5 25.5,32.9 13.3,46.3 15.7,61.2
-  auction 4304 x78
 
 step Get 14 Silken Thread
   when spec 10660
@@ -1325,7 +1321,6 @@ step Get 40 Turtle Scales
   area Feralas "Ruins of Isildien" lvl 43 count 37 lap 829 yield 2.4 levels 41-43 respawn 300 beasts 5260:14,5300:11,5268:6,5292:6 at 56.8,64.6 61.7,61.8 61.3,60.0 56.4,55.9 55.8,55.9 55.3,56.0 54.5,60.9 54.6,61.7 55.3,63.7
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 6.8 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
   area The Hinterlands "The Overlook Cliffs" lvl 49 count 32 lap 843 yield 3.5 levels 49-49 only Horde respawn 300 beasts 2505:32 at 77.2,87.6 86.7,61.3 85.6,54.1 82.0,51.8 81.6,51.9 73.9,68.6 74.1,71.6 75.9,85.1
-  auction 8167 x40
 
 step Get 3 Wildvine
   when spec 10660
@@ -1466,7 +1461,6 @@ step Get 104 Thick Leather
   area Swamp of Sorrows "Misty Reed Strand" lvl 39 count 120 lap 2014 yield 39.6 levels 39-39 only Horde respawn 300 beasts 768:120 at 82.2,83.5 86.7,80.0 89.6,74.3 95.3,43.4 92.2,37.3 80.5,56.6 79.3,62.9 79.1,70.6 79.3,79.8 80.0,83.4
   area Dustwallow Marsh "Witch Hill" lvl 37 count 99 lap 1958 yield 21.3 levels 35-37 only Horde respawn 300 beasts 4396:47,4397:31,4351:9,4352:7,4341:5 at 64.2,39.6 66.3,31.1 66.6,28.5 64.9,18.5 63.8,16.1 57.9,5.5 48.6,15.5 48.5,17.5 48.9,20.3 59.6,36.0
   area Swamp of Sorrows "The Harborage" near lvl 36 count 62 lap 1464 yield 11.8 levels 35-36 only Horde respawn 300 beasts 767:42,1084:20 at 26.6,65.8 56.8,45.3 58.2,43.8 54.5,38.1 40.8,29.7 31.5,27.5 25.5,32.9 13.3,46.3 15.7,61.2
-  auction 4304 x104
 
 step Get 8 Silken Thread
   when spec 10660
@@ -1494,7 +1488,6 @@ step Get 72 Turtle Scales
   area Feralas "Ruins of Isildien" lvl 43 count 37 lap 829 yield 2.4 levels 41-43 respawn 300 beasts 5260:14,5300:11,5268:6,5292:6 at 56.8,64.6 61.7,61.8 61.3,60.0 56.4,55.9 55.8,55.9 55.3,56.0 54.5,60.9 54.6,61.7 55.3,63.7
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 6.8 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
   area The Hinterlands "The Overlook Cliffs" lvl 49 count 32 lap 843 yield 3.5 levels 49-49 only Horde respawn 300 beasts 2505:32 at 77.2,87.6 86.7,61.3 85.6,54.1 82.0,51.8 81.6,51.9 73.9,68.6 74.1,71.6 75.9,85.1
-  auction 8167 x72
 
 step Get 4 Wildvine
   when spec 10660
@@ -1613,7 +1606,6 @@ step Get 22 Thick Leather
   area Swamp of Sorrows "Misty Reed Strand" lvl 39 count 120 lap 2014 yield 39.6 levels 39-39 only Horde respawn 300 beasts 768:120 at 82.2,83.5 86.7,80.0 89.6,74.3 95.3,43.4 92.2,37.3 80.5,56.6 79.3,62.9 79.1,70.6 79.3,79.8 80.0,83.4
   area Dustwallow Marsh "Witch Hill" lvl 37 count 99 lap 1958 yield 21.3 levels 35-37 only Horde respawn 300 beasts 4396:47,4397:31,4351:9,4352:7,4341:5 at 64.2,39.6 66.3,31.1 66.6,28.5 64.9,18.5 63.8,16.1 57.9,5.5 48.6,15.5 48.5,17.5 48.9,20.3 59.6,36.0
   area Swamp of Sorrows "The Harborage" near lvl 36 count 62 lap 1464 yield 11.8 levels 35-36 only Horde respawn 300 beasts 767:42,1084:20 at 26.6,65.8 56.8,45.3 58.2,43.8 54.5,38.1 40.8,29.7 31.5,27.5 25.5,32.9 13.3,46.3 15.7,61.2
-  auction 4304 x22
 
 step Get 4 Wildvine
   when spec 10660
@@ -1709,7 +1701,6 @@ step Get 10 Thick Leather
   area Swamp of Sorrows "Misty Reed Strand" lvl 39 count 120 lap 2014 yield 39.6 levels 39-39 only Horde respawn 300 beasts 768:120 at 82.2,83.5 86.7,80.0 89.6,74.3 95.3,43.4 92.2,37.3 80.5,56.6 79.3,62.9 79.1,70.6 79.3,79.8 80.0,83.4
   area Dustwallow Marsh "Witch Hill" lvl 37 count 99 lap 1958 yield 21.3 levels 35-37 only Horde respawn 300 beasts 4396:47,4397:31,4351:9,4352:7,4341:5 at 64.2,39.6 66.3,31.1 66.6,28.5 64.9,18.5 63.8,16.1 57.9,5.5 48.6,15.5 48.5,17.5 48.9,20.3 59.6,36.0
   area Swamp of Sorrows "The Harborage" near lvl 36 count 62 lap 1464 yield 11.8 levels 35-36 only Horde respawn 300 beasts 767:42,1084:20 at 26.6,65.8 56.8,45.3 58.2,43.8 54.5,38.1 40.8,29.7 31.5,27.5 25.5,32.9 13.3,46.3 15.7,61.2
-  auction 4304 x10
 
 step Hand in Wild Leather Armor
   when spec 10660
@@ -1752,7 +1743,6 @@ step Get 78 Thick Leather
   area Swamp of Sorrows "Misty Reed Strand" lvl 39 count 120 lap 2014 yield 39.6 levels 39-39 only Horde respawn 300 beasts 768:120 at 82.2,83.5 86.7,80.0 89.6,74.3 95.3,43.4 92.2,37.3 80.5,56.6 79.3,62.9 79.1,70.6 79.3,79.8 80.0,83.4
   area Dustwallow Marsh "Witch Hill" lvl 37 count 99 lap 1958 yield 21.3 levels 35-37 only Horde respawn 300 beasts 4396:47,4397:31,4351:9,4352:7,4341:5 at 64.2,39.6 66.3,31.1 66.6,28.5 64.9,18.5 63.8,16.1 57.9,5.5 48.6,15.5 48.5,17.5 48.9,20.3 59.6,36.0
   area Swamp of Sorrows "The Harborage" near lvl 36 count 62 lap 1464 yield 11.8 levels 35-36 only Horde respawn 300 beasts 767:42,1084:20 at 26.6,65.8 56.8,45.3 58.2,43.8 54.5,38.1 40.8,29.7 31.5,27.5 25.5,32.9 13.3,46.3 15.7,61.2
-  auction 4304 x78
 
 step Get 14 Silken Thread
   when spec 10660
@@ -1780,7 +1770,6 @@ step Get 40 Turtle Scales
   area Feralas "Ruins of Isildien" lvl 43 count 37 lap 829 yield 2.4 levels 41-43 respawn 300 beasts 5260:14,5300:11,5268:6,5292:6 at 56.8,64.6 61.7,61.8 61.3,60.0 56.4,55.9 55.8,55.9 55.3,56.0 54.5,60.9 54.6,61.7 55.3,63.7
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 6.8 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
   area The Hinterlands "The Overlook Cliffs" lvl 49 count 32 lap 843 yield 3.5 levels 49-49 only Horde respawn 300 beasts 2505:32 at 77.2,87.6 86.7,61.3 85.6,54.1 82.0,51.8 81.6,51.9 73.9,68.6 74.1,71.6 75.9,85.1
-  auction 8167 x40
 
 step Get 3 Wildvine
   when spec 10660
@@ -1921,7 +1910,6 @@ step Get 104 Thick Leather
   area Swamp of Sorrows "Misty Reed Strand" lvl 39 count 120 lap 2014 yield 39.6 levels 39-39 only Horde respawn 300 beasts 768:120 at 82.2,83.5 86.7,80.0 89.6,74.3 95.3,43.4 92.2,37.3 80.5,56.6 79.3,62.9 79.1,70.6 79.3,79.8 80.0,83.4
   area Dustwallow Marsh "Witch Hill" lvl 37 count 99 lap 1958 yield 21.3 levels 35-37 only Horde respawn 300 beasts 4396:47,4397:31,4351:9,4352:7,4341:5 at 64.2,39.6 66.3,31.1 66.6,28.5 64.9,18.5 63.8,16.1 57.9,5.5 48.6,15.5 48.5,17.5 48.9,20.3 59.6,36.0
   area Swamp of Sorrows "The Harborage" near lvl 36 count 62 lap 1464 yield 11.8 levels 35-36 only Horde respawn 300 beasts 767:42,1084:20 at 26.6,65.8 56.8,45.3 58.2,43.8 54.5,38.1 40.8,29.7 31.5,27.5 25.5,32.9 13.3,46.3 15.7,61.2
-  auction 4304 x104
 
 step Get 8 Silken Thread
   when spec 10660
@@ -1949,7 +1937,6 @@ step Get 72 Turtle Scales
   area Feralas "Ruins of Isildien" lvl 43 count 37 lap 829 yield 2.4 levels 41-43 respawn 300 beasts 5260:14,5300:11,5268:6,5292:6 at 56.8,64.6 61.7,61.8 61.3,60.0 56.4,55.9 55.8,55.9 55.3,56.0 54.5,60.9 54.6,61.7 55.3,63.7
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 6.8 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
   area The Hinterlands "The Overlook Cliffs" lvl 49 count 32 lap 843 yield 3.5 levels 49-49 only Horde respawn 300 beasts 2505:32 at 77.2,87.6 86.7,61.3 85.6,54.1 82.0,51.8 81.6,51.9 73.9,68.6 74.1,71.6 75.9,85.1
-  auction 8167 x72
 
 step Get 4 Wildvine
   when spec 10660
@@ -2062,7 +2049,6 @@ step Get 22 Thick Leather
   area Swamp of Sorrows "Misty Reed Strand" lvl 39 count 120 lap 2014 yield 39.6 levels 39-39 only Horde respawn 300 beasts 768:120 at 82.2,83.5 86.7,80.0 89.6,74.3 95.3,43.4 92.2,37.3 80.5,56.6 79.3,62.9 79.1,70.6 79.3,79.8 80.0,83.4
   area Dustwallow Marsh "Witch Hill" lvl 37 count 99 lap 1958 yield 21.3 levels 35-37 only Horde respawn 300 beasts 4396:47,4397:31,4351:9,4352:7,4341:5 at 64.2,39.6 66.3,31.1 66.6,28.5 64.9,18.5 63.8,16.1 57.9,5.5 48.6,15.5 48.5,17.5 48.9,20.3 59.6,36.0
   area Swamp of Sorrows "The Harborage" near lvl 36 count 62 lap 1464 yield 11.8 levels 35-36 only Horde respawn 300 beasts 767:42,1084:20 at 26.6,65.8 56.8,45.3 58.2,43.8 54.5,38.1 40.8,29.7 31.5,27.5 25.5,32.9 13.3,46.3 15.7,61.2
-  auction 4304 x22
 
 step Get 4 Wildvine
   when spec 10660

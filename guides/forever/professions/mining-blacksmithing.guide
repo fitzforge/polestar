@@ -1327,7 +1327,6 @@ step Get 30 Steel Bars
   area Thousand Needles "Highperch" lvl 28 count 3 lap 617 yield 2.9 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 10.0,42.0 16.9,41.8 21.4,38.1 21.8,33.4 14.6,24.5 12.4,24.3 9.8,30.2 9.5,32.5
   area Ashenvale "Felfire Hill" lvl 18 count 1 lap 607 yield 0.7 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 89.3,79.8 91.3,68.0 79.6,66.6 81.1,78.2 83.7,79.6
   area Hillsbrad Foothills "Nethander Stead" lvl 20 count 7 lap 731 yield 1.0 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.4,58.5 91.4,39.8 89.6,31.2 67.2,3.0 66.5,2.3 52.5,12.6 48.0,26.5 64.0,56.6
-  auction 3859 x30
 
 step Get 36 Heavy Stone
   when spec 9788
@@ -1348,7 +1347,6 @@ step Get 36 Heavy Stone
   area Thousand Needles "Highperch" lvl 28 count 3 lap 617 yield 2.3 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 10.0,42.0 16.9,41.8 21.4,38.1 21.8,33.4 14.6,24.5 12.4,24.3 9.8,30.2 9.5,32.5
   area Ashenvale "Felfire Hill" lvl 18 count 1 lap 607 yield 0.6 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 89.3,79.8 91.3,68.0 79.6,66.6 81.1,78.2 83.7,79.6
   area Hillsbrad Foothills "Nethander Stead" lvl 20 count 7 lap 731 yield 0.8 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.4,58.5 91.4,39.8 89.6,31.2 67.2,3.0 66.5,2.3 52.5,12.6 48.0,26.5 64.0,56.6
-  auction 2838 x36
 
 step Learn Heavy Grinding Stone
   when spec 9788
@@ -1474,7 +1472,6 @@ step Get 120 Steel Bars
   area Thousand Needles "Highperch" lvl 28 count 3 lap 617 yield 2.9 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 10.0,42.0 16.9,41.8 21.4,38.1 21.8,33.4 14.6,24.5 12.4,24.3 9.8,30.2 9.5,32.5
   area Ashenvale "Felfire Hill" lvl 18 count 1 lap 607 yield 0.7 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 89.3,79.8 91.3,68.0 79.6,66.6 81.1,78.2 83.7,79.6
   area Hillsbrad Foothills "Nethander Stead" lvl 20 count 7 lap 731 yield 1.0 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.4,58.5 91.4,39.8 89.6,31.2 67.2,3.0 66.5,2.3 52.5,12.6 48.0,26.5 64.0,56.6
-  auction 3859 x120
 
 step Get 36 Heavy Stone
   when spec 9788
@@ -1494,7 +1491,6 @@ step Get 36 Heavy Stone
   area Thousand Needles "Highperch" lvl 28 count 3 lap 617 yield 2.3 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 10.0,42.0 16.9,41.8 21.4,38.1 21.8,33.4 14.6,24.5 12.4,24.3 9.8,30.2 9.5,32.5
   area Ashenvale "Felfire Hill" lvl 18 count 1 lap 607 yield 0.6 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 89.3,79.8 91.3,68.0 79.6,66.6 81.1,78.2 83.7,79.6
   area Hillsbrad Foothills "Nethander Stead" lvl 20 count 7 lap 731 yield 0.8 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.4,58.5 91.4,39.8 89.6,31.2 67.2,3.0 66.5,2.3 52.5,12.6 48.0,26.5 64.0,56.6
-  auction 2838 x36
 
 step Get 16 Solid Stone
   when spec 9788
@@ -1512,7 +1508,6 @@ step Get 16 Solid Stone
   area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 631 yield 3.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9
   area Tanaris "The Gaping Chasm" lvl 49 count 4 lap 621 yield 2.9 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 50.4,79.8 55.7,78.4 58.8,75.6 58.4,68.5 57.1,67.1 52.0,63.2 49.1,66.5 48.4,70.9 47.4,78.8
   area Alterac Mountains "Crushridge Hold" near lvl 30 count 1 lap 605 yield 0.5 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 61.2,57.5 64.4,55.7 45.0,41.0 48.1,44.9 53.6,52.2
-  auction 7912 x16
 
 step Learn Heavy Grinding Stone
   when spec 9788
@@ -1708,7 +1703,6 @@ step Get 40 Iron Bars
   area Thousand Needles "Highperch" lvl 28 count 3 lap 617 yield 2.9 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 10.0,42.0 16.9,41.8 21.4,38.1 21.8,33.4 14.6,24.5 12.4,24.3 9.8,30.2 9.5,32.5
   area Ashenvale "Felfire Hill" lvl 18 count 1 lap 607 yield 0.7 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 89.3,79.8 91.3,68.0 79.6,66.6 81.1,78.2 83.7,79.6
   area Hillsbrad Foothills "Nethander Stead" lvl 20 count 7 lap 731 yield 1.0 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.4,58.5 91.4,39.8 89.6,31.2 67.2,3.0 66.5,2.3 52.5,12.6 48.0,26.5 64.0,56.6
-  auction 3575 x40
 
 step Get 120 Mithril Bars
   when spec 9788
@@ -1725,7 +1719,6 @@ step Get 120 Mithril Bars
   area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 631 yield 3.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9
   area Tanaris "The Gaping Chasm" lvl 49 count 4 lap 621 yield 2.9 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 50.4,79.8 55.7,78.4 58.8,75.6 58.4,68.5 57.1,67.1 52.0,63.2 49.1,66.5 48.4,70.9 47.4,78.8
   area Alterac Mountains "Crushridge Hold" near lvl 30 count 1 lap 605 yield 0.5 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 61.2,57.5 64.4,55.7 45.0,41.0 48.1,44.9 53.6,52.2
-  auction 3860 x120
 
 step Get 5 Truesilver Bars
   when spec 9788
@@ -1820,7 +1813,6 @@ step Get 32 Steel Bars
   area Thousand Needles "Highperch" lvl 28 count 3 lap 617 yield 2.9 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 10.0,42.0 16.9,41.8 21.4,38.1 21.8,33.4 14.6,24.5 12.4,24.3 9.8,30.2 9.5,32.5
   area Ashenvale "Felfire Hill" lvl 18 count 1 lap 607 yield 0.7 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 89.3,79.8 91.3,68.0 79.6,66.6 81.1,78.2 83.7,79.6
   area Hillsbrad Foothills "Nethander Stead" lvl 20 count 7 lap 731 yield 1.0 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.4,58.5 91.4,39.8 89.6,31.2 67.2,3.0 66.5,2.3 52.5,12.6 48.0,26.5 64.0,56.6
-  auction 3859 x32
 
 step Get 48 Heavy Stone
   when spec 9787
@@ -1839,7 +1831,6 @@ step Get 48 Heavy Stone
   area Thousand Needles "Highperch" lvl 28 count 3 lap 617 yield 2.3 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 10.0,42.0 16.9,41.8 21.4,38.1 21.8,33.4 14.6,24.5 12.4,24.3 9.8,30.2 9.5,32.5
   area Ashenvale "Felfire Hill" lvl 18 count 1 lap 607 yield 0.6 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 89.3,79.8 91.3,68.0 79.6,66.6 81.1,78.2 83.7,79.6
   area Hillsbrad Foothills "Nethander Stead" lvl 20 count 7 lap 731 yield 0.8 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.4,58.5 91.4,39.8 89.6,31.2 67.2,3.0 66.5,2.3 52.5,12.6 48.0,26.5 64.0,56.6
-  auction 2838 x48
 
 step Get 12 Lesser Moonstone
   when spec 9787
@@ -1888,7 +1879,6 @@ step Get 56 Iron Bars
   area Thousand Needles "Highperch" lvl 28 count 3 lap 617 yield 2.9 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 10.0,42.0 16.9,41.8 21.4,38.1 21.8,33.4 14.6,24.5 12.4,24.3 9.8,30.2 9.5,32.5
   area Ashenvale "Felfire Hill" lvl 18 count 1 lap 607 yield 0.7 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 89.3,79.8 91.3,68.0 79.6,66.6 81.1,78.2 83.7,79.6
   area Hillsbrad Foothills "Nethander Stead" lvl 20 count 7 lap 731 yield 1.0 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.4,58.5 91.4,39.8 89.6,31.2 67.2,3.0 66.5,2.3 52.5,12.6 48.0,26.5 64.0,56.6
-  auction 3575 x56
 
 step Get 16 Gold Bars
   when spec 9787
@@ -1900,7 +1890,6 @@ step Get 16 Gold Bars
   area Alterac Mountains "Crushridge Hold" lvl 35 count 4 lap 618 yield 0.4 items 2772,2838 only Horde respawn 600 nodes "Gold Vein" at 51.9,52.3 54.5,49.9 56.2,40.8 50.8,25.4 41.3,23.5 36.9,31.9
   area Stranglethorn Vale "Gurubashi Arena" lvl 43 count 4 lap 619 yield 0.3 items 2772,2838 only Horde respawn 600 nodes "Gold Vein" at 44.1,50.0 44.6,49.5 47.1,45.2 47.2,42.9 45.3,37.9 41.9,36.3 30.9,37.8 28.2,40.6 43.4,50.0
   area Alterac Mountains "The Uplands" lvl 34 count 2 lap 612 yield 0.3 items 2772,2838 only Horde respawn 600 nodes "Gold Vein" at 51.7,52.4 54.2,50.1 65.5,35.3 59.6,23.3 50.5,16.8 43.9,13.8 36.8,32.6
-  auction 3577 x16
 
 step Get 56 Mithril Bars
   when spec 9787
@@ -1917,7 +1906,6 @@ step Get 56 Mithril Bars
   area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 631 yield 3.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9
   area Tanaris "The Gaping Chasm" lvl 49 count 4 lap 621 yield 2.9 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 50.4,79.8 55.7,78.4 58.8,75.6 58.4,68.5 57.1,67.1 52.0,63.2 49.1,66.5 48.4,70.9 47.4,78.8
   area Alterac Mountains "Crushridge Hold" near lvl 30 count 1 lap 605 yield 0.5 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 61.2,57.5 64.4,55.7 45.0,41.0 48.1,44.9 53.6,52.2
-  auction 3860 x56
 
 step Get 4 Citrine
   when spec 9787
@@ -1940,7 +1928,6 @@ step Get 16 Solid Stone
   area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 631 yield 3.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9
   area Tanaris "The Gaping Chasm" lvl 49 count 4 lap 621 yield 2.9 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 50.4,79.8 55.7,78.4 58.8,75.6 58.4,68.5 57.1,67.1 52.0,63.2 49.1,66.5 48.4,70.9 47.4,78.8
   area Alterac Mountains "Crushridge Hold" near lvl 30 count 1 lap 605 yield 0.5 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 61.2,57.5 64.4,55.7 45.0,41.0 48.1,44.9 53.6,52.2
-  auction 7912 x16
 
 step Get 2 Black Pearls
   when spec 9787
@@ -3035,7 +3022,6 @@ step Get 114 Mithril Bars
   area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 631 yield 3.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9
   area Tanaris "The Gaping Chasm" lvl 49 count 4 lap 621 yield 2.9 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 50.4,79.8 55.7,78.4 58.8,75.6 58.4,68.5 57.1,67.1 52.0,63.2 49.1,66.5 48.4,70.9 47.4,78.8
   area Alterac Mountains "Crushridge Hold" near lvl 30 count 1 lap 605 yield 0.5 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 61.2,57.5 64.4,55.7 45.0,41.0 48.1,44.9 53.6,52.2
-  auction 3860 x114
 
 step Get 18 Mageweave Cloth
   when spec 9788
@@ -3089,7 +3075,6 @@ step Get 8 Solid Stone
   area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 631 yield 3.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9
   area Tanaris "The Gaping Chasm" lvl 49 count 4 lap 621 yield 2.9 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 50.4,79.8 55.7,78.4 58.8,75.6 58.4,68.5 57.1,67.1 52.0,63.2 49.1,66.5 48.4,70.9 47.4,78.8
   area Alterac Mountains "Crushridge Hold" near lvl 30 count 1 lap 605 yield 0.5 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 61.2,57.5 64.4,55.7 45.0,41.0 48.1,44.9 53.6,52.2
-  auction 7912 x8
 
 step Learn Solid Grinding Stone
   when spec 9788
@@ -3433,7 +3418,6 @@ step Get 108 Mithril Bars
   area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 631 yield 3.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9
   area Tanaris "The Gaping Chasm" lvl 49 count 4 lap 621 yield 2.9 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 50.4,79.8 55.7,78.4 58.8,75.6 58.4,68.5 57.1,67.1 52.0,63.2 49.1,66.5 48.4,70.9 47.4,78.8
   area Alterac Mountains "Crushridge Hold" near lvl 30 count 1 lap 605 yield 0.5 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 61.2,57.5 64.4,55.7 45.0,41.0 48.1,44.9 53.6,52.2
-  auction 3860 x108
 
 step Get 18 Truesilver Bars
   when spec 9788
@@ -3493,7 +3477,6 @@ step Get 28 Solid Stone
   area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 631 yield 3.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9
   area Tanaris "The Gaping Chasm" lvl 49 count 4 lap 621 yield 2.9 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 50.4,79.8 55.7,78.4 58.8,75.6 58.4,68.5 57.1,67.1 52.0,63.2 49.1,66.5 48.4,70.9 47.4,78.8
   area Alterac Mountains "Crushridge Hold" near lvl 30 count 1 lap 605 yield 0.5 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 61.2,57.5 64.4,55.7 45.0,41.0 48.1,44.9 53.6,52.2
-  auction 7912 x28
 
 step Learn Solid Grinding Stone
   when spec 9788
@@ -3720,7 +3703,7 @@ step Complete Snakestone of the Shadow Huntress
   when !knows 17041
   when spec 9787
   tip A boss in Lower Blackrock Spire; a group of five.
-  complete 5306
+  complete 5306 @28.44,18.92 map 1428
 
 step Hand in Snakestone of the Shadow Huntress
   when spec 17041
@@ -3739,7 +3722,7 @@ step Complete Sweet Serenity
   when !knows 17040
   when spec 9787
   tip A boss in Stratholme; a group of five.
-  complete 5305
+  complete 5305 @26.29,18.3 map 1423
 
 step Hand in Sweet Serenity
   when spec 17040
@@ -3758,7 +3741,7 @@ step Complete Corruption
   when !knows 17039
   when spec 9787
   tip A boss in Stratholme; a group of five.
-  complete 5307
+  complete 5307 @26.29,18.3 map 1423
 
 step Hand in Corruption
   when spec 17039

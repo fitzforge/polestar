@@ -216,7 +216,7 @@ step Fish lakes and coasts until 225 · Fishing: Professions tab (K by default)
   area Alterac Mountains "Misty Shore" lvl 35 count 7 lap 300 gain 3.6 items 21153,8365 skill 150 nodes "Floating Wreckage,Greater Sagefish School" at 27.4,42.7 31.7,34.7 31.6,31.5 31.4,30.5 27.1,41.8
   area Alterac Mountains "Lordamere Lake" lvl 30 count 1 lap 300 gain 3.6 items 21153,8365 only Alliance skill 150 at 26.9,33.5 21.9,17.6 17.8,13.9 24.9,30.2
   area Arathi Highlands "The Drowned Reef" lvl 30 count 3 lap 300 gain 3.6 items 8365,6308 skill 150 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 23.9,99.3 25.3,97.8 28.6,93.3 29.4,89.8 24.0,81.3 13.4,72.7 11.4,75.5 11.6,95.0 19.5,98.4
-  area Arathi Highlands "Arathi Highlands" near lvl 30 count 1 lap 300 gain 3.6 items 8365,6308 skill 150 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 6.4,54.7 5.8,55.0 5.6,55.9 5.8,56.8 6.4,57.2 7.0,56.8 7.2,55.9 7.0,55.0
+  area Arathi Highlands "Arathi Highlands" near lvl 30 count 1 lap 300 gain 3.6 items 8365,6308 skill 150 at 6.4,54.7 5.8,55.0 5.6,55.9 5.8,56.8 6.4,57.2 7.0,56.8 7.2,55.9 7.0,55.0
   area Arathi Highlands "Faldir's Cove" lvl 30 count 4 lap 300 gain 3.6 items 8365,6308 skill 150 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 23.0,99.2 24.3,98.0 29.2,88.9 27.6,86.0
   area Hillsbrad Foothills "Nethander Stead" near lvl 27 count 5 lap 300 gain 3.6 items 6308,21071 only Alliance skill 75 nodes "Sagefish School" at 56.8,49.4 66.3,38.8 65.6,37.9
   area Hillsbrad Foothills "Western Strand" lvl 29 count 5 lap 300 gain 3.6 items 6308,6358 only Alliance skill 75 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 28.2,75.3 35.3,70.1 35.0,69.6 22.0,64.3 23.4,68.1
@@ -347,7 +347,7 @@ step Fish lakes and coasts until 300 · Fishing: Professions tab (K by default)
   area Alterac Mountains "Misty Shore" lvl 35 count 7 lap 300 gain 2.4 items 21153,8365 skill 150 nodes "Floating Wreckage,Greater Sagefish School" at 27.4,42.7 31.7,34.7 31.6,31.5 31.4,30.5 27.1,41.8
   area Alterac Mountains "Lordamere Lake" lvl 30 count 1 lap 300 gain 2.4 items 21153,8365 only Alliance skill 150 at 26.9,33.5 21.9,17.6 17.8,13.9 24.9,30.2
   area Arathi Highlands "The Drowned Reef" lvl 30 count 3 lap 300 gain 2.4 items 8365,6308 skill 150 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 23.9,99.3 25.3,97.8 28.6,93.3 29.4,89.8 24.0,81.3 13.4,72.7 11.4,75.5 11.6,95.0 19.5,98.4
-  area Arathi Highlands "Arathi Highlands" near lvl 30 count 1 lap 300 gain 2.4 items 8365,6308 skill 150 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 6.4,54.7 5.8,55.0 5.6,55.9 5.8,56.8 6.4,57.2 7.0,56.8 7.2,55.9 7.0,55.0
+  area Arathi Highlands "Arathi Highlands" near lvl 30 count 1 lap 300 gain 2.4 items 8365,6308 skill 150 at 6.4,54.7 5.8,55.0 5.6,55.9 5.8,56.8 6.4,57.2 7.0,56.8 7.2,55.9 7.0,55.0
   area Arathi Highlands "Faldir's Cove" lvl 30 count 4 lap 300 gain 2.4 items 8365,6308 skill 150 nodes "Firefin Snapper School,Floating Wreckage,Oily Blackmouth School" at 23.0,99.2 24.3,98.0 29.2,88.9 27.6,86.0
   area Western Plaguelands "Thondroril River" lvl 51 count 1 lap 300 gain 2.4 items 13758 skill 225 at 70.3,51.5 70.5,45.0 70.2,39.4 66.7,33.9 66.0,32.8 64.5,30.5 70.1,51.5
   area The Hinterlands "Valorwind Lake" lvl 45 count 1 lap 300 gain 2.4 items 4603 skill 225 at 42.0,55.9 39.7,57.3 38.7,60.8 39.7,64.2 42.0,65.6 44.3,64.2 45.2,60.8 44.3,57.3
