@@ -2,8 +2,8 @@
 -- spawned on my map. I run around collecting and mine. Simple."). While a gathering guide's tab is open, active or
 -- not, every known spawn point of the node kinds its current step gathers (Engine.TabNodeWants) shows:
 --   zone maps (the world map's zone views, and the maps other addons register through MapCanvas.Add, a stitched
---               world map included): the kind's own item icon, cut round, in a dark rim with a thin line in the
---               kind's colour. Never on a continent or the world (a dense layer, #4520), nor on any view zoomed out
+--               world map included): the kind's own item icon, cut round, on a soft shadow (no rim: the picture is
+--               the marker). Never on a continent or the world (a dense layer, #4520), nor on any view zoomed out
 --               so far that one unit on screen spans more than MAX_VIEW_YARDS (no carpet of dots);
 --   the minimap: a thin hollow ring in the kind's colour, so the game's own tracking blip shows through it where a
 --               node is up. Drawn under the pins' frames; local only (the cells around the player), at most
@@ -14,7 +14,7 @@
 -- nav.minimapPins and pause with the step's pins (Nav/Layers.lua passes them in Nodes.Update).
 --
 --   Nodes.Update(world, minimap)      the surfaces Nav's layers draw on now; wants read again
---   Nodes.StepLine(stepIndex)         -> { text, on, kinds = { name, … } } for the active guide's step, or nil
+--   Nodes.StepLine(stepIndex)         -> { on, kind, category, texts = { … } } for the active guide's step, or nil
 --   Nodes.KindsOf(want)               -> kind indexes (NodeData.kinds) a want (Engine's Own.nodeWant) shows
 --   Nodes.Selected()                  -> the kind indexes shown now (sorted), for the tests
 --   Nodes.stats                       { mmDraws, mmVisited, mmShown, worldDraws, worldShown } (tests, diagnostics)
@@ -35,7 +35,9 @@ local floor, sqrt, abs, min = math.floor, math.sqrt, math.abs, math.min
 local CELL = 200 -- yards a grid square of the point index
 local MAX_MINIMAP = 80
 local MAX_WORLD = 2000
-local WORLD_PX, WORLD_PX_ZOOMED = 13, 17 -- an icon's size on screen, the map zoomed out and in
+local WORLD_PX, WORLD_PX_ZOOMED = 16, 20 -- an icon's size on screen, the map zoomed out and in
+local ICON_ZOOM = 0.12 -- an item icon's edge cut away on each side: its art (the ore, the herb) fills the disc, never the icon's frame
+local SHADOW_SCALE = 1.25 -- Media/Nav/node-shadow's size to the icon's (its soft edge past the icon's)
 local MINIMAP_PX = 18 -- a ring's size (Media/Nav/node-ring: its hole about 9 px, the tracking blip's dot inside)
 local MAX_VIEW_YARDS = 22 -- the most yards one unit on screen may span for markers to show
 local ZONE_TYPE = 3 -- Enum.UIMapType.Zone
@@ -180,7 +182,7 @@ local active, count = {}, 0 -- the stores shown, in key order; their points in a
 local selected = {} -- key -> true, the keys shown
 
 local function decodeInto(s, C, map, frame, digits)
-	local c0, x0, y0 = s.c, s.x, s.y
+	local c0, x0, y0, m0 = s.c, s.x, s.y, s.m
 	for i = 1, #digits - 3, 4 do
 		local a, b, c2, d = digits:byte(i, i + 3)
 		local x = (value[a] * 60 + value[b]) / STEPS * 100
@@ -189,7 +191,7 @@ local function decodeInto(s, C, map, frame, digits)
 		if c then
 			local n = s.n + 1
 			s.n = n
-			c0[n], x0[n], y0[n] = c, wx, wy
+			c0[n], x0[n], y0[n], m0[n] = c, wx, wy, map
 			local gc = s.grid[c]
 			if not gc then
 				gc = {}
@@ -217,7 +219,7 @@ local function storeOf(key)
 	local s = store[key]
 	if s and not s.unresolved then return s end
 	local D, C = ns.NodeData, ns.Compat
-	s = { key = key, n = 0, c = {}, x = {}, y = {}, grid = {} }
+	s = { key = key, n = 0, c = {}, x = {}, y = {}, m = {}, grid = {} }
 	store[key] = s
 	if not (D and C and C.MapToWorld) then
 		s.unresolved = true
@@ -296,9 +298,12 @@ function Nodes.Update(world, minimap)
 	redrawMinimap()
 end
 
--- The guide window's line under a gathering step's areas: which kinds' spawns the maps show and whether they do
--- ("Copper spawns on your map and minimap", "Copper and Tin spawns …", "Fishing pool spawns hidden"; Skinning's
--- creatures two names at most: "Durotar Tiger and 2 more spawns …"). nil for a step that gathers nothing.
+-- The guide window's line under a gathering step's areas: which spawns the maps show and whether they do. Its words,
+-- longest first, for the window to keep the first that fits one line (UI/GuideFrameKindCraft.lua paintSpawns): the
+-- kinds by name, two at most ("Copper spawns on your map and minimap", "Copper and Tin spawns …"), then their category
+-- ("Ore spawns on your map and minimap": Ore, Herb, Beast, Fishing pool), then the short form ("Ore spawns on your
+-- map"); off: "Copper spawns hidden", "Ore spawns hidden". Never a list cut with "and N more": past two kinds the
+-- category says it. nil for a step that gathers nothing.
 -- English node names drop the node's noun the line says anyway ("Copper Vein" -> "Copper"), else names sharing their
 -- last word read it once ("Copper and Tin Vein").
 local NODE_NOUN = { Vein = true, Deposit = true, School = true, Swarm = true }
@@ -323,17 +328,27 @@ local function joined(names)
 	return string.format(L["%s and %s"], s, names[#names])
 end
 
+-- A literal key each (the locale sync reads them), looked up when said (the player's language loads after this file).
+local function categoryOf(line)
+	if line == 186 then return L["Ore"] end
+	if line == 182 then return L["Herb"] end
+	if line == 393 then return L["Beast"] end
+	if line == 356 then return L["Fishing pool"] end
+	return nil
+end
 function Nodes.StepLine(stepIndex)
 	local E = ns.Engine
 	local wants = E and E.StepNodeWants and E.StepNodeWants(stepIndex)
 	if type(wants) ~= "table" or not wants[1] then return nil end
-	local set, pools = {}, false
+	local set, pools, category = {}, false, nil
 	local list, names, seen = kindList(), {}, {}
 	for _, w in ipairs(wants) do
 		Nodes.KindsOf(w, set)
 		if w.line == 356 and not (w.kinds and w.kinds[1]) then pools = true end
-		-- Skinning: the creatures by name, most common first; two named at most, the rest counted.
-		for _, b in ipairs(type(w.beasts) == "table" and w.beasts or {}) do
+		local beasts = type(w.beasts) == "table" and w.beasts or {}
+		category = category or categoryOf(beasts[1] and 393 or w.line)
+		-- Skinning: the creatures by name, most common first.
+		for _, b in ipairs(beasts) do
 			local name = Nodes.KindName(-b.npc)
 			if name and not seen[name] then
 				seen[name] = true
@@ -350,17 +365,28 @@ function Nodes.StepLine(stepIndex)
 			end
 		end
 	end
-	local subject
+	local kind
 	if pools then
-		subject = L["Fishing pool"]
-	elseif #names > 2 then
-		subject = string.format(L["%s and %d more"], names[1], #names - 1)
-	else
-		subject = joined(names)
+		kind = L["Fishing pool"]
+	elseif #names <= 2 then
+		kind = joined(names)
 	end
-	if not subject then return nil end
+	category = category or kind
+	if not category then return nil end
 	local on = ns.Get("nav.gatherNodes") ~= false
-	return { text = string.format(on and L["%s spawns on your map and minimap"] or L["%s spawns hidden"], subject), on = on, names = names }
+	local texts, format = {}, string.format
+	local function add(s)
+		if s ~= texts[#texts] then texts[#texts + 1] = s end
+	end
+	if on then
+		if kind then add(format(L["%s spawns on your map and minimap"], kind)) end
+		add(format(L["%s spawns on your map and minimap"], category))
+		add(format(L["%s spawns on your map"], category))
+	else
+		if kind then add(format(L["%s spawns hidden"], kind)) end
+		add(format(L["%s spawns hidden"], category))
+	end
+	return { on = on, kind = kind, category = category, texts = texts }
 end
 
 ---------------------------------------------------------------------------
@@ -504,7 +530,7 @@ end
 -- Zone maps: icons on one frame per map view (MapCanvas), under every pin
 ---------------------------------------------------------------------------
 
-local views = {} -- view -> { host, icons = { { icon, mask, rim }, … }, n, xs, ys, ks }
+local views = {} -- view -> { host, icons = { { icon, mask, shadow }, … }, n, xs, ys, ks }
 local bounds = {} -- uiMapID -> { c, left, top, kx, ky } | false
 
 local function boundsOf(mapID)
@@ -534,15 +560,13 @@ local function marker(rec, i)
 	local m = rec.icons[i]
 	if m then return m end
 	local host = rec.host
-	m = { icon = host:CreateTexture(nil, "ARTWORK"), rim = host:CreateTexture(nil, "OVERLAY") }
-	m.rim:SetTexture(MEDIA .. "node-rim")
+	m = { icon = host:CreateTexture(nil, "ARTWORK"), shadow = host:CreateTexture(nil, "BORDER") }
+	m.shadow:SetTexture(MEDIA .. "node-shadow")
 	if host.CreateMaskTexture and m.icon.AddMaskTexture then
 		m.mask = host:CreateMaskTexture()
 		m.mask:SetTexture(MEDIA .. "node-mask", "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
 		m.mask:SetAllPoints(m.icon)
 		m.icon:AddMaskTexture(m.mask)
-	else
-		m.icon:SetTexCoord(0.1, 0.9, 0.1, 0.9)
 	end
 	rec.icons[i] = m
 	return m
@@ -552,7 +576,7 @@ local function hideFrom(rec, from)
 	for i = from, rec.n or 0 do
 		local m = rec.icons[i]
 		m.icon:Hide()
-		m.rim:Hide()
+		m.shadow:Hide()
 	end
 end
 
@@ -618,7 +642,13 @@ local function drawView(v)
 		stats.worldShown = 0
 		return
 	end
+	-- The view's frame is made the first time it has markers to hold: a map shown with none costs no frame.
 	local host = rec.host
+	if not host then
+		host = ns.CreateFrameUnder("Frame", nil, v.frame)
+		host:SetPoint("TOPLEFT", v.canvas, "TOPLEFT")
+		rec.host = host
+	end
 	host:SetSize(v.width, v.height)
 	host:SetFrameLevel(v:Level("PIN_FRAME_LEVEL_QUEST_BLOB"))
 	local u0, w0, u1, w1 = 0, 0, 1, 1
@@ -628,9 +658,12 @@ local function drawView(v)
 	local alpha = tonumber(ns.Get("nav.worldPinAlpha")) or 1
 	local C = ns.Compat
 	local n = 0
+	-- A zone map shows its own spawns only (not the neighbours' under its painted edges); the stitched world map all.
+	local own = b and v.mapID or nil
 	-- One point of store s: placed when it falls in the view. -> false once MAX_WORLD are placed.
 	local function place(s, i)
 		if n >= MAX_WORLD then return false end
+		if own and s.m[i] ~= own then return true end
 		local u, w = project(s.c[i], s.x[i], s.y[i])
 		if not (u and u >= u0 and u <= u1 and w >= w0 and w <= w1) then return true end
 		n = n + 1
@@ -641,20 +674,26 @@ local function drawView(v)
 		local c = beast and BEAST_COLOR or kind and kind.color or LINE_COLOR[186]
 		if m.kind ~= key then
 			m.kind = key
-			-- A node: its item's icon; a beast: the kill glyph in the beasts' colour.
+			-- A node: its item's icon, zoomed past its frame; a beast: the kill glyph in the beasts' colour.
 			local icon = kind and kind.icon and C.ItemIcon and C.ItemIcon(kind.icon)
 			m.icon:SetTexture(icon or (beast and MAP_MEDIA .. "icon-kill") or (MEDIA .. "pin-fill"))
-			if icon then m.icon:SetVertexColor(1, 1, 1, 1) else m.icon:SetVertexColor(c[1], c[2], c[3], 1) end
-			m.rim:SetVertexColor(c[1], c[2], c[3], 1)
+			if icon then
+				m.icon:SetTexCoord(ICON_ZOOM, 1 - ICON_ZOOM, ICON_ZOOM, 1 - ICON_ZOOM)
+				m.icon:SetVertexColor(1, 1, 1, 1)
+			else
+				m.icon:SetTexCoord(0, 1, 0, 1)
+				m.icon:SetVertexColor(c[1], c[2], c[3], 1)
+			end
 		end
 		m.icon:SetSize(size, size)
-		m.rim:SetSize(size, size)
+		m.shadow:SetSize(size * SHADOW_SCALE, size * SHADOW_SCALE)
 		m.icon:SetPoint("CENTER", host, "TOPLEFT", u * v.width, -w * v.height)
-		m.rim:SetPoint("CENTER", m.icon, "CENTER")
+		-- The shadow a little below and right of the icon, as from a light above left.
+		m.shadow:SetPoint("CENTER", m.icon, "CENTER", size * 0.04, -size * 0.06)
 		m.icon:SetAlpha(alpha)
-		m.rim:SetAlpha(alpha)
+		m.shadow:SetAlpha(alpha)
 		m.icon:Show()
-		m.rim:Show()
+		m.shadow:Show()
 		rec.xs[n], rec.ys[n], rec.ks[n] = u * v.width, w * v.height, key
 		return n < MAX_WORLD
 	end
@@ -734,9 +773,7 @@ end
 local function onView(v, what, elapsed)
 	local rec = views[v]
 	if not rec then
-		local host = ns.CreateFrameUnder("Frame", nil, v.frame)
-		host:SetPoint("TOPLEFT", v.canvas, "TOPLEFT")
-		rec = { host = host, icons = {}, n = 0, xs = {}, ys = {}, ks = {}, dirty = true }
+		rec = { icons = {}, n = 0, xs = {}, ys = {}, ks = {}, dirty = true }
 		views[v] = rec
 	end
 	if what == "hide" then

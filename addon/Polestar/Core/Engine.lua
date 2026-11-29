@@ -1356,6 +1356,55 @@ function Own.dungeonPending(step)
 	return nil
 end
 
+-- Profession specialisations (the `spec` goal and predicate, format 12): `specs` lists the spells of which a character
+-- learns one (Armorsmith or Weaponsmith; Gnomish or Goblin Engineer; ...), as the compiler writes it on the goal or
+-- predicate. The spell of the list the character knows decides; before that, the player's pick in the guide window
+-- (a `spec` goal's row, clicked: Engine.ToggleGoal), kept per character and list in CharState().specPicks, so every
+-- guide of the profession (its single and paired guides) follows the same pick.
+function Own.specKey(group, spell)
+	if type(group) ~= "table" or #group == 0 then return tostring(spell) end
+	return table.concat(group, ",")
+end
+
+-- The spell of `group` the character knows, or nil.
+function Own.specKnown(group)
+	local C = Compat()
+	for _, s in ipairs(type(group) == "table" and group or NONE) do
+		if C.IsSpellKnown(s) or C.IsPlayerSpell(s) == true then return s end
+	end
+	return nil
+end
+
+-- "known" (the character knows `spell`), "picked" (knows none of its group and picked it), "other" (knows or picked
+-- another spell of the group), or nil (nothing known or picked yet).
+function Own.specState(spell, group)
+	local known = Own.specKnown(group)
+	if known then return known == spell and "known" or "other" end
+	local picks = ns.CharState().specPicks
+	local pick = type(picks) == "table" and picks[Own.specKey(group, spell)] or nil
+	if pick == nil then return nil end
+	return pick == spell and "picked" or "other"
+end
+
+function Own.specHolds(spell, group)
+	local state = Own.specState(spell, group)
+	return state == "known" or state == "picked"
+end
+
+-- Whether goals (a step's) offer a specialisation choice none of whose options holds yet (none known or picked):
+-- such a step leads the arrow nowhere on its own, since no option is the guide's way; a row's Guide me aims at its
+-- giver (Engine.AimGoal).
+function Own.specOpen(goals)
+	local any = false
+	for _, goal in ipairs(goals) do
+		if goal.t == "spec" then
+			if Own.specHolds(goal.spell, goal.specs) then return false end
+			any = true
+		end
+	end
+	return any
+end
+
 function Own.predicateHolds(p)
 	local C, k, ok = Compat(), p.k, false
 	if k == "level" then
@@ -1408,6 +1457,8 @@ function Own.predicateHolds(p)
 	elseif k == "knows" then
 		-- IsPlayerSpell too: Forever's spellbook check says no for weapon skills.
 		ok = C.IsSpellKnown(p.spell) or C.IsPlayerSpell(p.spell) == true
+	elseif k == "spec" then
+		ok = Own.specHolds(p.spell, p.specs)
 	elseif k == "rep" then
 		ok = Own.standingAtLeast(p.faction, p.standing, p.points)
 	elseif k == "buff" then
@@ -5556,6 +5607,9 @@ function Own.goalDoneLive(s, g, goal)
 	elseif t == "learn" then
 		if isManual(goal) then return false end
 		return C.IsSpellKnown(goal.spell)
+	elseif t == "spec" then
+		-- Known, or picked in the guide window before it is learned (Own.specState).
+		return Own.specHolds(goal.spell, goal.specs)
 	elseif t == "craft" then
 		local mode = craftMode(goal)
 		if mode == "skill" then return skillState(goal, goal.untilSkill) end
@@ -6666,7 +6720,7 @@ end
 
 Own.WHO_VERBS = {
 	accept = true, turnin = true, talk = true, train = true, vendor = true, sethome = true,
-	getfp = true, learn = true, buy = true, auction = true, interact = true,
+	getfp = true, learn = true, buy = true, auction = true, interact = true, spec = true,
 }
 
 -- kind ("npc" | "object" | "here"), id and name of whom a goal is done with.
@@ -7136,6 +7190,10 @@ local function describe(goal, s)
 	elseif t == "learn" then
 		local _, npcName = npcOf(goal)
 		return L["Learn"], N.Spell(goal.spell) or goal.spellName, "spell", fmt(L["from %s"], npcName)
+	elseif t == "spec" then
+		-- A specialisation to pick: its name, the one who starts it beside it.
+		local _, npcName = npcOf(goal)
+		return "", N.Spell(goal.spell) or goal.spellName, "spell", npcName
 	elseif t == "craft" then
 		local detail
 		if goal.untilSkill then
@@ -7435,6 +7493,8 @@ local function goalView(s, g, goal, stepStatus, group)
 		readyXp = goal.t == "level" and s >= 1 and (status == "active" or status == "pending") and Own.levelCover(s, goal) or nil,
 		handInFirst = goal.t == "level" and s >= 1 and status == "done" and not Own.levelReached(goal.level, goal.frac) and select(2, Own.levelCover(s, goal)) or nil,
 		skillLine = goal.skillLine, spell = goal.spell, faction = goal.faction,
+		-- A `spec` goal: "known", "picked", "other" (another of its group known or picked) or nil (Own.specState).
+		specState = goal.t == "spec" and Own.specState(goal.spell, goal.specs) or nil,
 		standing = goal.standing, standingName = goal.standing and standingName(goal.standing) or nil,
 		achievement = goal.achievement, criteria = goal.criteria,
 		rewards = goal.rewards,
@@ -7698,19 +7758,40 @@ function Own.areaPlace(c)
 	return (c.aid and ns.Names and ns.Names.Area and ns.Names.Area(c.aid)) or c.area or nil
 end
 
--- The arrow's (and the journey's) label for a gathering area goal: what to do there, in the action words, and where
--- ("Mine Copper Veins in Red Cloud Mesa", "Mine Rough Stone near Bael'dun Digsite, Mulgore", "Skin Durotar Tiger and
--- Scorpid Worker in Razormane Grounds"), never the goal's "Raise Mining to 65". A skill goal: its step's title before
--- the " · " where-part, without its "until N" (the count column says it); Skinning names the area's beasts (two at
--- most); a collect (a crafting guide's material gathered): the line's verb and the item. nil: no words for it.
+-- The arrow's (and the journey's) label for a gathering area goal: what to do there, in the step's action row's words,
+-- and where ("Mine Copper Veins in Drygulch Ravine", "Mine Rough Stone near Bael'dun Digsite, Mulgore", "Skin Durotar
+-- Tigers and Mottled Boars in Razormane Grounds"), never the goal's "Raise Mining to 65": one name for the step
+-- wherever it is said. A skill goal: KindCraft's GatherAction, the kinds or beasts the step's areas offer (else the
+-- area's beasts, two at most, else its step's title before the " · " where-part, without its "until N": the count
+-- column says it); a collect (a crafting guide's material gathered): the line's verb and the item, as its row names
+-- the item under the way picked. nil: no words for it. Kept per goal for its step, area and subject while the picks'
+-- context holds (contextGen, as pickFor keeps the areas it reads): the waypoint is built on every evaluation (a bag
+-- update at a vendor, every few tenths of a second), the words only when what they say can change.
+Own.areaLabels = setmetatable({}, { __mode = "k" }) -- goal -> { s, c, subject, gen, label }
 function Own.areaLabel(goal, s, c, subject)
+	local m = Own.areaLabels[goal]
+	if m and m.s == s and m.c == c and m.subject == subject and m.gen == contextGen then return m.label end
+	local label = Own.areaLabelNow(goal, s, c, subject)
+	if not m then
+		m = {}
+		Own.areaLabels[goal] = m
+	end
+	m.s, m.c, m.subject, m.gen, m.label = s, c, subject, contextGen, label
+	return label
+end
+function Own.areaLabelNow(goal, s, c, subject)
 	local line = Own.gatherLine(goal)
 	local what
-	local ids = line == 393 and Own.areaBeastIds(c) or nil
+	local KC = ns.KindCraft
+	if goal.t == "skill" and KC and KC.GatherObject then
+		local view = { index = s, title = guide and guide.steps[s] and guide.steps[s].title }
+		if KC.GatherObject(view, goal) then what = KC.GatherAction(view, goal) end
+	end
+	local ids = not what and line == 393 and Own.areaBeastIds(c) or nil
 	if ids then
-		local N, names = ns.Names, {}
+		local N, names = ns.Nodes, {}
 		for _, id in ipairs(ids) do
-			local n = N and N.Npc and N.Npc(id)
+			local n = N and N.KindName and N.KindName(-id)
 			if n and n ~= "" then names[#names + 1] = n end
 		end
 		local who = names[1]
@@ -7995,6 +8076,7 @@ function Own.workWaypoint()
 		wp = here and waypointOf(here.g, aim, nil, here.s)
 		if wp then return wp end
 	end
+	if Own.specOpen(goals) then return nil end
 	if current == computed then
 		local wp = Own.lostAim() or Own.partyAim(current) or Own.timedAim()
 		if wp then return wp end
@@ -12246,15 +12328,22 @@ requestUpdate = function()
 end
 Engine.RequestUpdate = requestUpdate
 
--- The active tab changed: announce its guide, step and waypoint.
+-- The active tab changed: announce its guide, step and waypoint. With a
+-- guide, STEP_CHANGED follows GUIDE_CHANGED at once: while GUIDE_CHANGED is
+-- handed out, Engine.StepChangeFollows() says so, and a reader that redraws
+-- the same way for both (the guide window) draws once, for STEP_CHANGED.
 local function announceActive()
 	generation = generation + 1
 	if not player then refreshPlayer() end
+	local was = Own.stepFollows
+	Own.stepFollows = guide ~= nil
 	ns.Fire("GUIDE_CHANGED", guide and guide.id or nil)
+	Own.stepFollows = was
 	if guide then ns.Fire("STEP_CHANGED", current) end
 	waypoint = findWaypoint()
 	ns.Fire("WAYPOINT_CHANGED", waypoint)
 end
+function Engine.StepChangeFollows() return Own.stepFollows == true end
 
 ---------------------------------------------------------------------------
 -- Tab API
@@ -19471,6 +19560,19 @@ function Engine.ToggleGoal(stepIndex, goalIndex)
 	local goal = step and step.goals[goalIndex]
 	if not goal or goal.t == "note" then return false end
 	refreshPlayer()
+	-- A `spec` goal is the player's pick of a specialisation (Own.specState), kept per character for its group:
+	-- picked, or, picked already, cleared; never once the character knows a spell of the group.
+	if goal.t == "spec" then
+		if Own.specKnown(goal.specs) then return false end
+		local st = ns.CharState()
+		local picks = type(st.specPicks) == "table" and st.specPicks or {}
+		local pk = Own.specKey(goal.specs, goal.spell)
+		if picks[pk] == goal.spell then picks[pk] = nil else picks[pk] = goal.spell end
+		st.specPicks = next(picks) and picks or nil
+		placing, Own.hereDirty = nil, true
+		evaluate()
+		return true
+	end
 	local m = manualFor(guide.id, true)
 	local key = stepIndex .. ":" .. goalIndex
 	if checked(stepIndex, goalIndex) then

@@ -7814,6 +7814,8 @@ t.guides["forever/professions/alchemy"] = (function() return {
 		["Learn {skill:171}"] = "{skill:171} 배우기",
 } end)()
 t.guides["forever/professions/blacksmithing"] = (function() return {
+		["Final once you finish its dungeon quest."] = "던전 퀘스트를 완료하면 확정됩니다.",
+		["Final once you finish its quest. Unlearning {skill:164} resets it."] = "퀘스트를 완료하면 확정됩니다. {skill:164} 기술을 잊으면 초기화됩니다.",
 		["Learn {skill:164}"] = "{skill:164} 배우기",
 } end)()
 t.guides["forever/professions/cooking"] = (function() return {
@@ -7823,6 +7825,7 @@ t.guides["forever/professions/enchanting"] = (function() return {
 		["Learn {skill:333}"] = "{skill:333} 배우기",
 } end)()
 t.guides["forever/professions/engineering"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:202} resets it."] = "퀘스트를 완료하면 확정됩니다. {skill:202} 기술을 잊으면 초기화됩니다.",
 		["Learn {skill:202}"] = "{skill:202} 배우기",
 } end)()
 t.guides["forever/professions/first-aid"] = (function() return {
@@ -7840,13 +7843,24 @@ t.guides["forever/professions/herbalism"] = (function() return {
 		["Learn {skill:182}"] = "{skill:182} 배우기",
 } end)()
 t.guides["forever/professions/leatherworking"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:165} resets it."] = "퀘스트를 완료하면 확정됩니다. {skill:165} 기술을 잊으면 초기화됩니다.",
 		["Learn {skill:165}"] = "{skill:165} 배우기",
 } end)()
 t.guides["forever/professions/mining"] = (function() return {
 		["Learn {skill:186}"] = "{skill:186} 배우기",
 } end)()
+t.guides["forever/professions/mining-blacksmithing"] = (function() return {
+		["Final once you finish its dungeon quest."] = "던전 퀘스트를 완료하면 확정됩니다.",
+		["Final once you finish its quest. Unlearning {skill:164} resets it."] = "퀘스트를 완료하면 확정됩니다. {skill:164} 기술을 잊으면 초기화됩니다.",
+} end)()
+t.guides["forever/professions/mining-engineering"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:202} resets it."] = "퀘스트를 완료하면 확정됩니다. {skill:202} 기술을 잊으면 초기화됩니다.",
+} end)()
 t.guides["forever/professions/skinning"] = (function() return {
 		["Learn {skill:393}"] = "{skill:393} 배우기",
+} end)()
+t.guides["forever/professions/skinning-leatherworking"] = (function() return {
+		["Final once you finish its quest. Unlearning {skill:165} resets it."] = "퀘스트를 완료하면 확정됩니다. {skill:165} 기술을 잊으면 초기화됩니다.",
 } end)()
 t.guides["forever/professions/tailoring"] = (function() return {
 		["Learn {skill:197}"] = "{skill:197} 배우기",

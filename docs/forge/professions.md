@@ -84,6 +84,21 @@ pin lead to, or any station with the nearest pinned), how many, and what finishe
   are bought once), **Hand in <quest>**. A fork way holds while all its plans are known (or, learned later,
   in the bags) and no earlier way does; a way whose plans are a subset of an earlier way's (Radiant Boots
   without the Radiant Leggings) comes after it.
+- **Choose your specialisation** (`specs`, Blacksmithing, Engineering and Leatherworking): one step where the
+  route's skill first reaches the choice's `at`, between the route's groups and never inside a fork way: a
+  `spec` goal per option and side (its `gives` as the row's line, its first giver as `npc`), a `task` for not
+  choosing yet (`skip`), and the choice's `note` once (how lasting the pick is); it carries `when !knows` of
+  every option, so a character with a specialisation never sees it. A choice with `requires` (the weapon
+  masters) comes only for that specialisation. Each option's `steps` come where the skill reaches their `at`
+  (the choice's by default), every one `when spec <its spell>` and `when !knows <its spell>`: **Accept**,
+  **Get N <item>** (`get`, its `ways` or the route's
+  `materials`), **Learn**/**Use <plans>**/**Buy <plans>** and **Craft N <item>** (`make`, `learn` trainer, item
+  or quest; `!has` the items, so a player who kept them passes), **Use <item>** for a quest's item (`use`),
+  **Complete**, **Hand in**, **Reach level N**. `unless` [item, count] passes an entry for a player who holds
+  them, `when` adds conditions, `only` keeps it to a side. The build checks every quest, NPC and item, the
+  option's spells against the format's list, and that every craft's reagents and every hand-in's items were
+  got or made by the option's steps before it, per side. For pairs.js each run of an option's steps is a way
+  of its own (`spec<N>:<option>`): the gathering for it is reported apart.
 
 Tips are at most one short line of why or a heads-up (55 characters, one line of the window at its default
 width: `TIP_MAX` in `tools/lib/professions/tips.js`; "Any bracer you wear or carry takes them all"), never an
@@ -181,6 +196,11 @@ below).
    **Fishing waters** (`fish-waters.js`): the subzones and shores where players' recorded catches
    (`fishing-waters.json` stands, three people or more) and the zone's fishing pools are, grouped by areas.js
    as areas are (named after their subzone, `near` for open shore), each at the least level safe at it. A
+   water-named subzone the stands and pools give no water of its own (a river no map overlay draws: the
+   Falfarren River) is one where the client put players in it (`fishing-waters.json` tracks, from the
+   Recorder's zone records, two people or more, AreaTable names only), with the stands and pools along it;
+   its "you're here" is the client's subzone text. Open shore is named after a subzone only within 150 yards
+   of it (the engine's reach), else after the nearest water-named subzone or box that close, else the zone. A
    water's `skill` is the rank from which it loses no fish (the server's base skill + 95; a subzone's own base
    where the server has one: Jaguero Isle, Jademir Lake, Azshara's coves), less the lure the guide has the
    player put on the pole; the engine offers it only from that rank. Its `nodes` are the pools in it (their

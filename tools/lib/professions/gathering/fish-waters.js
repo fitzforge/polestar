@@ -26,6 +26,7 @@ const { areasIn, subzonesOf } = require('./areas');
 const { ZONES } = require('./tables');
 const { SIDE } = require('./groups');
 const { dist } = require('../../route/geo');
+const { areaNamed } = require('../../data/areas');
 const { FACTIONS } = require('./common');
 
 // Subzones with a base skill of their own in the server data (skill_fishing_base_level by area, + 95): Jaguero Isle
@@ -57,10 +58,16 @@ const SEASONAL = new Set([13755, 13756]);
 // Points a stand weighs (its catches) and a pool spot (one pool is fished out in a few casts).
 const POOL_WEIGHT = 5;
 // A subzone name that is a water's own (the client names the spot by it when the player stands at that water).
-const WATER_NAME = /\b(Lake|Loch|River|Run|Falls|Strand|Coast|Shore|Beach|Bay|Cove|Harbor|Docks?|Isle|Island|Reef|Sea|Marsh|Oasis|Pools?|Pond|Springs?|Waters?|Lagoon|Rapids|Wellspring)\b/i;
+const { WATER_NAME } = W;
 // The areas.js knobs for waters: stands lie along a shore, a few to a lake, so a water is one stand or more.
 const TUNING = { patchYards: 250, mergeYards: 700, minNodes: 1, minUp: 1, goodUp: 3, tierGrowth: 0.5, levelShare: 0.8, groundShare: 0.5, maxSpan: 1200 };
 const PROF = { file: 'fishing', areaTuning: TUNING, stopYards: 0 };
+// A subzone's track (where the client put players in it) is one water along its length; the zone's stands and pools
+// within TRACK_REACH yards of it are its own.
+const TRACK_PROF = { file: 'fishing', areaTuning: { ...TUNING, patchYards: 800, mergeYards: 4000, maxSpan: 6000, goodUp: 1000 }, stopYards: 0 };
+const TRACK_REACH = 60;
+// Open shore named after a subzone is at most this far from it (the engine's AREA_NEAR: "near" means within reach).
+const NAME_YARDS = 150;
 // Two waters of one zone in a step only this far apart (the other end of a long zone: east and west Ashenvale).
 const APART_YARDS = 900;
 // A lap of a water as the window counts it: five minutes of casting.
@@ -141,8 +148,8 @@ function waters(ctx, map, faction, object = null) {
 	if (byKey.has(key)) return byKey.get(key);
 	const out = [];
 	const pts = pointsOf(ctx, map, object);
-	if (pts.length && fullOf(map)) {
-		const found = areasIn(ctx, PROF, map, pts, { faction, respawn: 0, maxLevel: 60 });
+	if (fullOf(map)) {
+		const found = pts.length ? areasIn(ctx, PROF, map, pts, { faction, respawn: 0, maxLevel: 60 }) : [];
 		// One water per name: the lowest level it opens at (the most fished of that level). A water keeps its subzone
 		// (the engine's "you're here" is the client's subzone text) only where the subzone is the water itself
 		// (Crystal Lake, The Loch, Misty Reed Strand); one named after a town, a farm or the zone (the city canals,
@@ -158,33 +165,89 @@ function waters(ctx, map, faction, object = null) {
 			if (!b || a.level < b.level || (a.level === b.level && catches(a) > catches(b))) byName.set(k, a);
 		}
 		const subs = subzonesOf(ctx, map);
+		const onOf = new Map();
 		for (const a of byName.values()) {
-			const stands = a.on.filter((p) => p.stand).map((p) => p.stand);
-			const pools = new Map();
-			for (const p of a.on) for (const n of p.pools || []) pools.set(n, (pools.get(n) || 0) + 1);
-			out.push({
-				map,
-				name: a.name,
-				aid: a.aid,
-				near: near(a),
-				level: a.level,
-				live: a.live,
-				poly: a.poly,
-				centre: a.centre,
-				count: a.on.length,
-				stands: stands.length,
-				catches: stands.reduce((s, x) => s + x.catches, 0),
-				people: stands.reduce((s, x) => s + x.people, 0),
-				deaths: stands.reduce((s, x) => s + (x.deaths || 0), 0),
-				pools,
-				fish: fishOf(map, a.on),
-				full: Math.max(fullOf(map, a.aid), ...a.on.map((p) => fullOf(map, inSubzone(subs, p.pt)))),
-			});
+			const w = asWater(map, a, a.name, near(a), subs);
+			onOf.set(w, a.on);
+			out.push(w);
+		}
+		// A water-named subzone with no water of its own from the stands and pools (a river no map overlay draws, the
+		// Falfarren River; a lake in a zone with no recorded catches), where the client put players in it
+		// (fishing-waters.json `tracks`): a water of its own name, which the engine's "you're here" finds by the
+		// client's subzone text, with the zone's stands and pools along it. Open shore it takes in whole, or named after
+		// it, goes (a pool on the river was "near Fallen Sky Lake", the subzone box nearest).
+		if (!object) {
+			for (const [sub, t] of Object.entries((W.load()[map] || {}).tracks || {})) {
+				if (out.some((w) => w.name === sub && !w.near)) continue;
+				const along = t.pts.map(([x, y]) => ({ name: 'track', w: 1, up: 1, pt: ctx.project.point(map, x, y, t.f || 'e') }));
+				const by = pts.filter((p) => along.some((q) => dist(p.pt, q.pt) <= TRACK_REACH));
+				const cut = areasIn(ctx, TRACK_PROF, map, [...along, ...by], { faction, respawn: 0, maxLevel: 60 });
+				const tracked = (a) => a.on.filter((p) => p.name === 'track').length;
+				const a = cut.slice().sort((x, y) => tracked(y) - tracked(x) || x.level - y.level)[0];
+				if (!a) continue;
+				const taken = new Set(a.on);
+				for (let i = out.length - 1; i >= 0; i--) {
+					const w = out[i];
+					if (w.near && (w.name === sub || onOf.get(w).every((p) => taken.has(p)))) out.splice(i, 1);
+				}
+				// The subzone's own base skill counts (Jademir Lake: 425, never offered at 300).
+				const own = areaNamed(ctx.data.areas, sub, ((ctx.data.zones || {})[String(map)] || {}).areaId);
+				const w = asWater(map, a, sub, false, subs);
+				out.push({ ...w, aid: null, people: t.people, full: Math.max(w.full, own ? fullOf(map, own.id) : 0) });
+			}
+		}
+		// Open shore keeps its subzone's name only within NAME_YARDS of that subzone's box (the engine's reach): one
+		// farther off (a pool on the coast "near Fenris Isle", 270 yd from the isle) is named after the water-named
+		// subzone the client puts players in nearest it, else the nearest box, within NAME_YARDS; else the zone.
+		const tracks = (W.load()[map] || {}).tracks || {};
+		const edge = (s, c) => Math.hypot(Math.max(s.ax - c.wx, 0, c.wx - s.bx), Math.max(s.ay - c.wy, 0, c.wy - s.by));
+		for (const w of out) {
+			if (!w.near || w.name === zoneName) continue;
+			const c = w.centre;
+			const own = subs.filter((s) => s.c === c.c && s.name === w.name);
+			if (own.some((s) => edge(s, c) <= NAME_YARDS)) continue;
+			let best = null;
+			for (const [sub, t] of Object.entries(tracks))
+				for (const [x, y] of t.pts) {
+					const d = dist(ctx.project.point(map, x, y, t.f || 'e'), c);
+					if (d <= NAME_YARDS && (!best || d < best.d)) best = { name: sub, d };
+				}
+			if (!best) for (const s of subs) if (s.c === c.c && edge(s, c) <= NAME_YARDS && (!best || edge(s, c) < best.d)) best = { name: s.name, d: edge(s, c) };
+			w.name = best ? best.name : zoneName;
+			w.aid = null;
+			// Shore by a subzone with a base skill of its own (the Bay of Storms: 425) loses fish below it too.
+			const named = best && areaNamed(ctx.data.areas, best.name, ((ctx.data.zones || {})[String(map)] || {}).areaId);
+			if (named) w.full = Math.max(w.full, fullOf(map, named.id));
 		}
 	}
-	out.sort((a, b) => b.catches - a.catches || a.level - b.level || a.name.localeCompare(b.name));
+	out.sort((a, b) => b.catches - a.catches || b.people - a.people || a.level - b.level || a.name.localeCompare(b.name));
 	byKey.set(key, out);
 	return out;
+}
+
+// A water from an areas.js area `a` of `map`, under `name` (`near`: open shore named after the nearest subzone).
+function asWater(map, a, name, near, subs) {
+	const stands = a.on.filter((p) => p.stand).map((p) => p.stand);
+	const pools = new Map();
+	for (const p of a.on) for (const n of p.pools || []) pools.set(n, (pools.get(n) || 0) + 1);
+	return {
+		map,
+		name,
+		aid: a.aid,
+		near,
+		level: a.level,
+		live: a.live,
+		poly: a.poly,
+		centre: a.centre,
+		count: a.on.filter((p) => p.name !== 'track').length || 1,
+		stands: stands.length,
+		catches: stands.reduce((s, x) => s + x.catches, 0),
+		people: stands.reduce((s, x) => s + x.people, 0),
+		deaths: stands.reduce((s, x) => s + (x.deaths || 0), 0),
+		pools,
+		fish: fishOf(map, a.on.filter((p) => p.name !== 'track')),
+		full: Math.max(fullOf(map, a.aid), ...a.on.map((p) => fullOf(map, inSubzone(subs, p.pt)))),
+	};
 }
 
 // The subzone a world point lies in (the smallest overlay box holding it), its area id or null.
@@ -207,17 +270,19 @@ function poolsFor(w, items = null) {
 
 // The waters a step offers one side: see the top. With `object`: the waters of that fishing-location object's spots
 // on `maps` (Nat Pagle's fish), whoever's zone it is.
-function pickWaters(ctx, { faction, minFull = 0, maxFull = 300, maxLevel = 60, want = null, perZone = 3, maps = null, object = null }) {
+function pickWaters(ctx, { faction, minFull = 0, maxFull = 300, maxLevel = 60, want = null, perZone = 6, maps = null, object = null }) {
 	const out = [];
 	for (const key of object ? maps.map(String) : Object.keys(W.load())) {
 		const map = Number(key);
 		if (maps && !maps.includes(map)) continue;
 		if (!object && !sideOf(map).includes(SIDE[faction])) continue;
 		const list = waters(ctx, map, faction, object).filter((w) => w.full && w.full >= minFull && w.full <= maxFull && w.level <= maxLevel && (!want || want.every((i) => bites(w, i))));
+		// A subzone's own water is always one of its own ("you're here" is its subzone); open shore too near a water
+		// kept already adds nothing.
 		const kept = [];
 		for (const w of list) {
 			if (kept.length >= perZone) break;
-			if (kept.some((k) => k.poly && dist(k.centre, w.centre) < APART_YARDS)) continue;
+			if (w.near && kept.some((k) => dist(k.centre, w.centre) < APART_YARDS)) continue;
 			kept.push(w);
 		}
 		out.push(...kept);

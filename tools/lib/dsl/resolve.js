@@ -24,8 +24,16 @@ const { escortOf } = require('./escort');
 const { goalHeight, spotHeight, gotoHeights } = require('./heights');
 const { goalArea, goalNode, goalInnkeeper, goalFlightMaster } = require('./places');
 const { areaNamed } = require('../data/areas');
-const { levelRange } = require('./when');
+const { levelRange, SPECS, specList } = require('./when');
 const { taughtSpellName } = require('./tokens');
+// The spells of the specialisation choice `spell` is one of (when.js SPECS), ascending: what a `spec` goal or
+// predicate carries as `specs`, the engine's key for the player's pick. null for a spell that is none.
+const specSpells = (spell) => {
+	const list = specList(spell);
+	return list ? list.map(([s]) => s).sort((a, b) => a - b) : null;
+};
+// "9788 (Armorsmith), 9787 (Weaponsmith), ...": every specialisation spell, for the error on any other.
+const specChoices = () => SPECS.flat().map(([s, n]) => `${s} (${n})`).join(', ');
 
 // A collect's sources are named only for an item that few creatures or
 // objects drop (at 2% or more, with spawns); past this it drops everywhere.
@@ -1605,6 +1613,13 @@ function resolveWhen(list, zoneId, levels, data, warn, sides, err) {
 			case 'knows':
 				w.spell = p.spell;
 				break;
+			case 'spec': {
+				w.spell = p.spell;
+				const list = specSpells(p.spell);
+				if (list) w.specs = list;
+				else err(p.line, `spell ${p.spell} is no profession specialisation; \`spec\` takes ${specChoices()}`);
+				break;
+			}
 			case 'buff':
 				w.spell = p.spell;
 				break;
@@ -1679,7 +1694,7 @@ function resolveWhen(list, zoneId, levels, data, warn, sides, err) {
 	const key = (p) => JSON.stringify({ ...p, neg: undefined, line: undefined });
 	for (const p of list) {
 		if (p.k !== 'level' && list.some((o) => o !== p && !!o.neg !== !!p.neg && key(o) === key(p))) {
-			warn(p.line, `the step asks for \`${p.k}\` and \`!${p.k}\` of the same ${p.k === 'has' || p.k === 'upgrade' ? 'item' : p.k === 'onquest' || p.k === 'complete' || p.k === 'turnedin' || p.k === 'available' || p.k === 'group' ? 'quest' : p.k === 'dungeon' ? 'dungeon' : p.k === 'done' ? 'step' : p.k === 'skill' ? 'profession and rank' : p.k === 'cooldown' ? (p.item ? 'item' : 'spell') : p.k === 'knows' ? 'spell' : p.k === 'taxi' ? 'flight path' : 'place'}: no character sees it`);
+			warn(p.line, `the step asks for \`${p.k}\` and \`!${p.k}\` of the same ${p.k === 'has' || p.k === 'upgrade' ? 'item' : p.k === 'onquest' || p.k === 'complete' || p.k === 'turnedin' || p.k === 'available' || p.k === 'group' ? 'quest' : p.k === 'dungeon' ? 'dungeon' : p.k === 'done' ? 'step' : p.k === 'skill' ? 'profession and rank' : p.k === 'cooldown' ? (p.item ? 'item' : 'spell') : p.k === 'knows' ? 'spell' : p.k === 'spec' ? 'specialisation' : p.k === 'taxi' ? 'flight path' : 'place'}: no character sees it`);
 			break;
 		}
 	}
@@ -2289,6 +2304,23 @@ function resolveGoal(g, zoneMap, prev, data, err, warn, ctx = { sides: ['Allianc
 			if (!name) err(ln, `spell ${g.spell} is not in data; give its name: \`cast ${g.spell} "Name"\``);
 			goal.spell = g.spell;
 			goal.spellName = name || undefined;
+			break;
+		}
+		case 'spec': {
+			// A specialisation to pick: one of when.js SPECS, named as the client names it; `npc` who starts it (the
+			// row's Guide me).
+			goal.spell = g.spell;
+			const found = (specList(g.spell) || []).find(([s]) => s === g.spell);
+			if (found) {
+				goal.spellName = g.spellName || found[1];
+				goal.specs = specSpells(g.spell);
+			} else err(ln, `spell ${g.spell} is no profession specialisation; \`spec\` takes ${specChoices()}`);
+			if (g.npc !== undefined) {
+				goal.npc = g.npc;
+				setIf(goal, 'npcName', optionalName('npc', g.npc));
+				candidates = [{ kind: 'npc', id: g.npc }];
+				checkKinds = candidates;
+			}
 			break;
 		}
 		case 'learn':

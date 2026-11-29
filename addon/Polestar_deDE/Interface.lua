@@ -507,6 +507,17 @@
 -- (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
 -- its line below, and take its key off this list.
 --   %s spawns on your map and minimap
+--   1 beast, level %d-%d
+--   1 beast, level %d
+--   1 beast
+--   1 herb
+--   1 pool
+--   1 vein
+--   Ore
+--   Herb
+--   Beast
+--   %s spawns on your map
+--   level %d-%d
 --   Herbs show on your minimap
 --   Veins show on your minimap
 --   %s, level %d-%d
@@ -902,9 +913,6 @@ L["You are out of Runes of Teleportation and this vendor sells them: buying one 
 -- L["For %s (levels %s), to carry until then"] = ""
 -- L["It opens a quest for %s: take it as you pass, and the dungeon's quest is ready when you get there."] = ""
 -- L["A quest for %s: take it as you pass, and it is in your log when you get there."] = ""
-L["Skin %s"] = "%s häuten"
-L["Mine %s"] = "%s abbauen"
-L["Gather %s"] = "%s sammeln"
 L["Fish for %s"] = "Nach %s angeln"
 L["%s near %s, %s"] = "%s nahe %s, %s"
 L["%s in %s"] = "%s in %s"
@@ -6098,6 +6106,14 @@ L["%d herbs"] = "%d Kräuter"
 L["%d pools"] = "%d Schwärme"
 L["%d veins"] = "%d Vorkommen"
 L["About %s"] = "Etwa %s"
+L["1 beast, level %d-%d"] = "1 Wildtier, Stufe %d-%d"
+L["1 beast, level %d"] = "1 Wildtier, Stufe %d"
+L["1 beast"] = "1 Wildtier"
+L["1 herb"] = "1 Kraut"
+L["1 pool"] = "1 Schwarm"
+L["1 vein"] = "1 Vorkommen"
+L["level %d-%d"] = "Stufe %d-%d"
+-- L["Click to pick it"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "Nahe %s, %s"
@@ -6116,6 +6132,10 @@ L["Disenchants into: %s"] = "Entzaubert zu: %s"
 
 -- Nav/Nodes.lua
 L["%s spawns on your map and minimap"] = "%s-Fundorte auf deiner Karte und Minikarte"
+L["Ore"] = "Erz"
+L["Herb"] = "Kräuter"
+L["Beast"] = "Wildtier"
+L["%s spawns on your map"] = "%s-Fundorte auf deiner Karte"
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Zurück zu %s"

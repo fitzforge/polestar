@@ -590,6 +590,17 @@
 -- (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
 -- its line below, and take its key off this list.
 --   %s spawns on your map and minimap
+--   1 beast, level %d-%d
+--   1 beast, level %d
+--   1 beast
+--   1 herb
+--   1 pool
+--   1 vein
+--   Ore
+--   Herb
+--   Beast
+--   %s spawns on your map
+--   level %d-%d
 --   Herbs show on your minimap
 --   Veins show on your minimap
 --   %s, level %d-%d
@@ -973,9 +984,6 @@ L["You are out of Runes of Teleportation and this vendor sells them: buying one 
 -- L["%s, then take the portal to %s"] = ""
 -- L["%s, then ride to %s"] = ""
 -- L["%s, then walk to %s"] = ""
-L["Skin %s"] = "剥皮：%s"
-L["Mine %s"] = "采矿：%s"
-L["Gather %s"] = "采集：%s"
 L["Fish for %s"] = "钓鱼：%s"
 L["%s near %s, %s"] = "%s（%s附近，%s）"
 L["%s in %s"] = "%s（%s）"
@@ -6181,6 +6189,14 @@ L["%d herbs"] = "%d株草药"
 L["%d pools"] = "%d处鱼群"
 L["%d veins"] = "%d处矿脉"
 L["About %s"] = "约%s"
+L["1 beast, level %d-%d"] = "1只野兽，%d-%d级"
+L["1 beast, level %d"] = "1只野兽，%d级"
+L["1 beast"] = "1只野兽"
+L["1 herb"] = "1株草药"
+L["1 pool"] = "1处鱼群"
+L["1 vein"] = "1处矿脉"
+L["level %d-%d"] = "%d-%d级"
+-- L["Click to pick it"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "%2$s，%1$s附近"
@@ -6203,6 +6219,10 @@ L["Move down"] = "下移"
 
 -- Nav/Nodes.lua
 L["%s spawns on your map and minimap"] = "%s刷新点显示在地图和小地图上"
+L["Ore"] = "矿石"
+L["Herb"] = "草药"
+L["Beast"] = "野兽"
+L["%s spawns on your map"] = "%s刷新点显示在地图上"
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "返回%s"

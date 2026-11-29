@@ -311,52 +311,456 @@ return {
 	["Craft 36 {item:8193} until 235"] = "",
 	["No points past 225 until Artisan is trained."] = "",
 
-	-- Step 65: Get 288 Rugged Leather
+	-- Step 65: Choose your specialisation
+	["Choose your specialisation"] = "",
+	["Mail for hunters and shamans"] = "",
+	["Fire and nature resistance"] = "",
+	-- {item:8345} Wolfshead Helm
+	["Druid leather, {item:8345}"] = "",
+	["Not now"] = "",
+	-- {skill:165} Leatherworking
+	["Final once you finish its quest. Unlearning {skill:165} resets it."] = "完成其任務後即為最終選擇。遺忘{skill:165}可將其重置。",
+
+	-- Step 66: Reach level 40
+	["Reach level 40"] = "",
+	["The quests ask for level 40."] = "",
+
+	-- Step 67: Accept Dragonscale Leatherworking
+	-- {quest:5141} Dragonscale Leatherworking
+	["Accept {quest:5141}"] = "",
+
+	-- Step 68: Accept Dragonscale Leatherworking
+	-- {quest:5145} Dragonscale Leatherworking
+	["Accept {quest:5145}"] = "",
+
+	-- Step 69: Get 1 Pattern: Tough Scorpid Breastplate
+	-- {item:8395} Pattern: Tough Scorpid Breastplate
+	["Get 1 {item:8395}"] = "",
+
+	-- Step 70: Get 1 Pattern: Tough Scorpid Gloves
+	-- {item:8398} Pattern: Tough Scorpid Gloves
+	["Get 1 {item:8398}"] = "",
+
+	-- Step 71: Get 36 Thick Leather
+	-- {item:4304} Thick Leather
+	["Get 36 {item:4304}"] = "",
+	-- plural, as words: Tough Scorpid Breastplates = {item:8203} Tough Scorpid Breastplate
+	["For 2 Tough Scorpid Breastplates."] = "",
+
+	-- Step 72: Get 40 Scorpid Scales
+	-- plural, as words: Scorpid Scales = {item:8154} Scorpid Scale
+	["Get 40 Scorpid Scales"] = "",
+
+	-- Step 73: Get 12 Silken Thread
+	-- {item:4291} Silken Thread
+	["Get 12 {item:4291}"] = "",
+
+	-- Step 74: Use Pattern: Tough Scorpid Breastplate
+	-- {item:8395} Pattern: Tough Scorpid Breastplate
+	["Use {item:8395}"] = "",
+
+	-- Step 75: Craft 2 Tough Scorpid Breastplates
+	-- plural, as words: Tough Scorpid Breastplates = {item:8203} Tough Scorpid Breastplate
+	["Craft 2 Tough Scorpid Breastplates"] = "",
+
+	-- Step 76: Use Pattern: Tough Scorpid Gloves
+	-- {item:8398} Pattern: Tough Scorpid Gloves
+	["Use {item:8398}"] = "",
+
+	-- Step 77: Craft 2 Tough Scorpid Gloves
+	-- {item:8204} Tough Scorpid Gloves
+	["Craft 2 {item:8204}"] = "",
+
+	-- Step 78: Get 10 Worn Dragonscales
+	-- plural, as words: Worn Dragonscales = {item:8165} Worn Dragonscale
+	["Get 10 Worn Dragonscales"] = "",
+	-- {quest:5141} Dragonscale Leatherworking
+	["For {quest:5141}."] = "",
+
+	-- Step 79: Hand in Dragonscale Leatherworking
+	-- {quest:5141} Dragonscale Leatherworking
+	["Hand in {quest:5141}"] = "",
+
+	-- Step 80: Hand in Dragonscale Leatherworking
+	-- {quest:5145} Dragonscale Leatherworking
+	["Hand in {quest:5145}"] = "",
+
+	-- Step 82: Accept Elemental Leatherworking
+	-- {quest:5144} Elemental Leatherworking
+	["Accept {quest:5144}"] = "",
+
+	-- Step 83: Accept Elemental Leatherworking
+	-- {quest:5146} Elemental Leatherworking
+	["Accept {quest:5146}"] = "",
+
+	-- Step 84: Get 2 Hearts of Fire
+	["Get 2 Hearts of Fire"] = "",
+	-- {quest:5144} Elemental Leatherworking
+	["For {quest:5144}."] = "",
+
+	-- Step 85: Get 2 Globes of Water
+	["Get 2 Globes of Water"] = "",
+
+	-- Step 86: Get 2 Cores of Earth
+	["Get 2 Cores of Earth"] = "",
+
+	-- Step 87: Get 2 Breaths of Wind
+	["Get 2 Breaths of Wind"] = "",
+
+	-- Step 88: Hand in Elemental Leatherworking
+	-- {quest:5144} Elemental Leatherworking
+	["Hand in {quest:5144}"] = "",
+
+	-- Step 89: Hand in Elemental Leatherworking
+	-- {quest:5146} Elemental Leatherworking
+	["Hand in {quest:5146}"] = "",
+
+	-- Step 90: Accept Wild Leather Armor
+	-- {quest:2847} Wild Leather Armor
+	["Accept {quest:2847}"] = "",
+
+	-- Step 91: Get 10 Thick Leather
+	-- {item:4304} Thick Leather
+	["Get 10 {item:4304}"] = "",
+	-- {quest:2847} Wild Leather Armor
+	["For {quest:2847}."] = "",
+
+	-- Step 92: Hand in Wild Leather Armor
+	-- {quest:2847} Wild Leather Armor
+	["Hand in {quest:2847}"] = "",
+
+	-- Step 93: Accept Wild Leather Shoulders
+	-- {quest:2848} Wild Leather Shoulders
+	["Accept {quest:2848}"] = "",
+
+	-- Step 94: Accept Wild Leather Vest
+	-- {quest:2849} Wild Leather Vest
+	["Accept {quest:2849}"] = "",
+
+	-- Step 95: Accept Wild Leather Helmet
+	-- {quest:2850} Wild Leather Helmet
+	["Accept {quest:2850}"] = "",
+
+	-- Step 96: Get 78 Thick Leather
+	-- {item:4304} Thick Leather
+	["Get 78 {item:4304}"] = "",
+	-- plural, as words: Thick Armor Kits = {item:8173} Thick Armor Kit
+	["For 6 Thick Armor Kits."] = "",
+
+	-- Step 97: Get 14 Silken Thread
+	-- {item:4291} Silken Thread
+	["Get 14 {item:4291}"] = "",
+
+	-- Step 98: Get 4 Heavy Silken Thread
+	-- {item:8343} Heavy Silken Thread
+	["Get 4 {item:8343}"] = "",
+	-- plural, as words: Turtle Scale Breastplates = {item:8189} Turtle Scale Breastplate
+	["For 2 Turtle Scale Breastplates."] = "",
+
+	-- Step 99: Get 40 Turtle Scales
+	-- plural, as words: Turtle Scales = {item:8167} Turtle Scale
+	["Get 40 Turtle Scales"] = "",
+
+	-- Step 100: Get 3 Wildvine
+	-- {item:8153} Wildvine
+	["Get 3 {item:8153}"] = "",
+	-- {quest:2848} Wild Leather Shoulders
+	["For {quest:2848}."] = "",
+
+	-- Step 101: Learn Thick Armor Kit
+	-- {spell:10487} Thick Armor Kit
+	["Learn {spell:10487}"] = "",
+
+	-- Step 102: Craft 6 Thick Armor Kits
+	-- plural, as words: Thick Armor Kits = {item:8173} Thick Armor Kit
+	["Craft 6 Thick Armor Kits"] = "",
+
+	-- Step 103: Learn Turtle Scale Breastplate
+	-- {spell:10511} Turtle Scale Breastplate
+	["Learn {spell:10511}"] = "",
+
+	-- Step 104: Craft 2 Turtle Scale Breastplates
+	-- plural, as words: Turtle Scale Breastplates = {item:8189} Turtle Scale Breastplate
+	["Craft 2 Turtle Scale Breastplates"] = "",
+
+	-- Step 105: Buy Pattern: Turtle Scale Gloves · Pratt McGrubben
+	-- {item:8385} Pattern: Turtle Scale Gloves · {npc:7852} Pratt McGrubben
+	["Buy {item:8385} · {npc:7852}"] = "",
+
+	-- Step 106: Buy Pattern: Turtle Scale Gloves · Jangdor Swiftstrider
+	-- {item:8385} Pattern: Turtle Scale Gloves · {npc:7854} Jangdor Swiftstrider
+	["Buy {item:8385} · {npc:7854}"] = "",
+
+	-- Step 107: Use Pattern: Turtle Scale Gloves
+	-- {item:8385} Pattern: Turtle Scale Gloves
+	["Use {item:8385}"] = "",
+
+	-- Step 108: Craft 2 Turtle Scale Gloves
+	-- {item:8187} Turtle Scale Gloves
+	["Craft 2 {item:8187}"] = "",
+
+	-- Step 109: Learn Nightscape Tunic
+	-- {spell:10499} Nightscape Tunic
+	["Learn {spell:10499}"] = "",
+
+	-- Step 110: Craft 2 Nightscape Tunics
+	-- plural, as words: Nightscape Tunics = {item:8175} Nightscape Tunic
+	["Craft 2 Nightscape Tunics"] = "",
+
+	-- Step 112: Craft 2 Nightscape Headbands
+	-- plural, as words: Nightscape Headbands = {item:8176} Nightscape Headband
+	["Craft 2 Nightscape Headbands"] = "",
+
+	-- Step 113: Hand in Wild Leather Shoulders
+	-- {quest:2848} Wild Leather Shoulders
+	["Hand in {quest:2848}"] = "",
+
+	-- Step 114: Hand in Wild Leather Vest
+	-- {quest:2849} Wild Leather Vest
+	["Hand in {quest:2849}"] = "",
+
+	-- Step 115: Hand in Wild Leather Helmet
+	-- {quest:2850} Wild Leather Helmet
+	["Hand in {quest:2850}"] = "",
+
+	-- Step 116: Accept Wild Leather Boots
+	-- {quest:2851} Wild Leather Boots
+	["Accept {quest:2851}"] = "",
+
+	-- Step 117: Accept Wild Leather Leggings
+	-- {quest:2852} Wild Leather Leggings
+	["Accept {quest:2852}"] = "",
+
+	-- Step 118: Get 104 Thick Leather
+	-- {item:4304} Thick Leather
+	["Get 104 {item:4304}"] = "",
+	-- {item:8193} Nightscape Pants
+	["For 2 {item:8193}."] = "",
+
+	-- Step 119: Get 8 Silken Thread
+	-- {item:4291} Silken Thread
+	["Get 8 {item:4291}"] = "",
+
+	-- Step 120: Get 8 Heavy Silken Thread
+	-- {item:8343} Heavy Silken Thread
+	["Get 8 {item:8343}"] = "",
+	-- {item:8197} Nightscape Boots
+	["For 2 {item:8197}."] = "",
+
+	-- Step 121: Get 72 Turtle Scales
+	-- plural, as words: Turtle Scales = {item:8167} Turtle Scale
+	["Get 72 Turtle Scales"] = "",
+	-- plural, as words: Turtle Scale Helms = {item:8191} Turtle Scale Helm
+	["For 2 Turtle Scale Helms."] = "",
+
+	-- Step 122: Get 4 Wildvine
+	-- {item:8153} Wildvine
+	["Get 4 {item:8153}"] = "",
+	-- {quest:2851} Wild Leather Boots
+	["For {quest:2851}."] = "",
+
+	-- Step 124: Craft 2 Nightscape Pants
+	-- {item:8193} Nightscape Pants
+	["Craft 2 {item:8193}"] = "",
+
+	-- Step 125: Learn Nightscape Boots
+	-- {spell:10558} Nightscape Boots
+	["Learn {spell:10558}"] = "",
+
+	-- Step 126: Craft 2 Nightscape Boots
+	-- {item:8197} Nightscape Boots
+	["Craft 2 {item:8197}"] = "",
+
+	-- Step 127: Learn Turtle Scale Helm
+	-- {spell:10552} Turtle Scale Helm
+	["Learn {spell:10552}"] = "",
+
+	-- Step 128: Craft 2 Turtle Scale Helms
+	-- plural, as words: Turtle Scale Helms = {item:8191} Turtle Scale Helm
+	["Craft 2 Turtle Scale Helms"] = "",
+
+	-- Step 129: Learn Turtle Scale Bracers
+	-- {spell:10518} Turtle Scale Bracers
+	["Learn {spell:10518}"] = "",
+
+	-- Step 130: Craft 2 Turtle Scale Bracers
+	-- {item:8198} Turtle Scale Bracers
+	["Craft 2 {item:8198}"] = "",
+
+	-- Step 131: Hand in Wild Leather Boots
+	-- {quest:2851} Wild Leather Boots
+	["Hand in {quest:2851}"] = "",
+
+	-- Step 132: Hand in Wild Leather Leggings
+	-- {quest:2852} Wild Leather Leggings
+	["Hand in {quest:2852}"] = "",
+
+	-- Step 133: Accept Master of the Wild Leather
+	-- {quest:2853} Master of the Wild Leather
+	["Accept {quest:2853}"] = "",
+
+	-- Step 134: Hand in Master of the Wild Leather
+	-- {quest:2853} Master of the Wild Leather
+	["Hand in {quest:2853}"] = "",
+
+	-- Step 136: Accept Tribal Leatherworking
+	-- {quest:5143} Tribal Leatherworking
+	["Accept {quest:5143}"] = "",
+
+	-- Step 137: Get 22 Thick Leather
+	-- {item:4304} Thick Leather
+	["Get 22 {item:4304}"] = "",
+	-- {quest:2849} Wild Leather Vest
+	["For 1 {quest:2849}."] = "",
+
+	-- Step 139: Get 2 Thick Hides
+	-- plural, as words: Thick Hides = {item:8169} Thick Hide
+	["Get 2 Thick Hides"] = "",
+	-- plural, as words: Cured Thick Hides = {item:8172} Cured Thick Hide
+	["For 2 Cured Thick Hides."] = "",
+
+	-- Step 140: Get 2 Deeprock Salt
+	-- {item:8150} Deeprock Salt
+	["Get 2 {item:8150}"] = "",
+
+	-- Step 141: Learn Cured Thick Hide
+	-- {spell:10482} Cured Thick Hide
+	["Learn {spell:10482}"] = "",
+
+	-- Step 142: Craft 2 Cured Thick Hides
+	-- plural, as words: Cured Thick Hides = {item:8172} Cured Thick Hide
+	["Craft 2 Cured Thick Hides"] = "",
+
+	-- Step 143: Use Pattern: Wild Leather Vest
+	-- {item:8404} Pattern: Wild Leather Vest
+	["Use {item:8404}"] = "",
+
+	-- Step 144: Craft 1 Wild Leather Vest
+	-- {item:8211} Wild Leather Vest
+	["Craft 1 {item:8211}"] = "",
+
+	-- Step 145: Use Pattern: Wild Leather Helmet
+	-- {item:8405} Pattern: Wild Leather Helmet
+	["Use {item:8405}"] = "",
+
+	-- Step 146: Craft 1 Wild Leather Helmet
+	-- {item:8214} Wild Leather Helmet
+	["Craft 1 {item:8214}"] = "",
+
+	-- Step 147: Hand in Tribal Leatherworking
+	-- {quest:5143} Tribal Leatherworking
+	["Hand in {quest:5143}"] = "",
+
+	-- Step 148: Accept Wild Leather Armor
+	-- {quest:2854} Wild Leather Armor
+	["Accept {quest:2854}"] = "",
+
+	-- Step 150: Hand in Wild Leather Armor
+	-- {quest:2854} Wild Leather Armor
+	["Hand in {quest:2854}"] = "",
+
+	-- Step 151: Accept Wild Leather Shoulders
+	-- {quest:2855} Wild Leather Shoulders
+	["Accept {quest:2855}"] = "",
+
+	-- Step 152: Accept Wild Leather Vest
+	-- {quest:2856} Wild Leather Vest
+	["Accept {quest:2856}"] = "",
+
+	-- Step 153: Accept Wild Leather Helmet
+	-- {quest:2857} Wild Leather Helmet
+	["Accept {quest:2857}"] = "",
+
+	-- Step 171: Hand in Wild Leather Shoulders
+	-- {quest:2855} Wild Leather Shoulders
+	["Hand in {quest:2855}"] = "",
+
+	-- Step 172: Hand in Wild Leather Vest
+	-- {quest:2856} Wild Leather Vest
+	["Hand in {quest:2856}"] = "",
+
+	-- Step 173: Hand in Wild Leather Helmet
+	-- {quest:2857} Wild Leather Helmet
+	["Hand in {quest:2857}"] = "",
+
+	-- Step 174: Accept Wild Leather Boots
+	-- {quest:2858} Wild Leather Boots
+	["Accept {quest:2858}"] = "",
+
+	-- Step 175: Accept Wild Leather Leggings
+	-- {quest:2859} Wild Leather Leggings
+	["Accept {quest:2859}"] = "",
+
+	-- Step 189: Hand in Wild Leather Boots
+	-- {quest:2858} Wild Leather Boots
+	["Hand in {quest:2858}"] = "",
+
+	-- Step 190: Hand in Wild Leather Leggings
+	-- {quest:2859} Wild Leather Leggings
+	["Hand in {quest:2859}"] = "",
+
+	-- Step 191: Accept Master of the Wild Leather
+	-- {quest:2860} Master of the Wild Leather
+	["Accept {quest:2860}"] = "",
+
+	-- Step 192: Hand in Master of the Wild Leather
+	-- {quest:2860} Master of the Wild Leather
+	["Hand in {quest:2860}"] = "",
+
+	-- Step 193: Accept Tribal Leatherworking
+	-- {quest:5148} Tribal Leatherworking
+	["Accept {quest:5148}"] = "",
+
+	-- Step 204: Hand in Tribal Leatherworking
+	-- {quest:5148} Tribal Leatherworking
+	["Hand in {quest:5148}"] = "",
+
+	-- Step 205: Get 288 Rugged Leather
 	-- {item:8170} Rugged Leather
 	["Get 288 {item:8170}"] = "",
 
-	-- Step 66: Buy Pattern: Wicked Leather Gauntlets · Leonard Porter
+	-- Step 206: Buy Pattern: Wicked Leather Gauntlets · Leonard Porter
 	-- {item:15725} Pattern: Wicked Leather Gauntlets · {npc:12942} Leonard Porter
 	["Buy {item:15725} · {npc:12942}"] = "",
 	["It binds when picked up."] = "",
 
-	-- Step 67: Buy Pattern: Wicked Leather Gauntlets · Werg Thickblade
+	-- Step 207: Buy Pattern: Wicked Leather Gauntlets · Werg Thickblade
 	-- {item:15725} Pattern: Wicked Leather Gauntlets · {npc:12943} Werg Thickblade
 	["Buy {item:15725} · {npc:12943}"] = "",
 
-	-- Step 68: Use Pattern: Wicked Leather Gauntlets
+	-- Step 208: Use Pattern: Wicked Leather Gauntlets
 	-- {item:15725} Pattern: Wicked Leather Gauntlets
 	["Use {item:15725}"] = "",
 	-- {item:15083} Wicked Leather Gauntlets
 	["It teaches {item:15083}."] = "",
 
-	-- Step 69: Craft 36 Wicked Leather Gauntlets until 265
+	-- Step 209: Craft 36 Wicked Leather Gauntlets until 265
 	-- {item:15083} Wicked Leather Gauntlets
 	["Craft 36 {item:15083} until 265"] = "",
 
-	-- Step 70: Get 686 Rugged Leather
+	-- Step 210: Get 686 Rugged Leather
 	-- {item:8170} Rugged Leather
 	["Get 686 {item:8170}"] = "",
 	-- plural, as words: Runic Leather Headbands = {item:15094} Runic Leather Headband
 	["For 49 Runic Leather Headbands."] = "",
 
-	-- Step 71: Get 490 Runecloths
+	-- Step 211: Get 490 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
 	["Get 490 Runecloths"] = "",
 
-	-- Step 72: Buy Pattern: Runic Leather Headband · Jase Farlane
+	-- Step 212: Buy Pattern: Runic Leather Headband · Jase Farlane
 	-- {item:15756} Pattern: Runic Leather Headband · {npc:12941} Jase Farlane
 	["Buy {item:15756} · {npc:12941}"] = "",
 	-- {area:2268} Light's Hope Chapel
 	["At {area:2268}. It binds when picked up."] = "",
 
-	-- Step 73: Use Pattern: Runic Leather Headband
+	-- Step 213: Use Pattern: Runic Leather Headband
 	-- {item:15756} Pattern: Runic Leather Headband
 	["Use {item:15756}"] = "",
 	-- {item:15094} Runic Leather Headband
 	["It teaches {item:15094}."] = "",
 
-	-- Step 74: Craft 49 Runic Leather Headbands until 300
+	-- Step 214: Craft 49 Runic Leather Headbands until 300
 	-- plural, as words: Runic Leather Headbands = {item:15094} Runic Leather Headband
 	["Craft 49 Runic Leather Headbands until 300"] = "",
 	["Yellow from 285, green from 295."] = "",

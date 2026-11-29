@@ -186,6 +186,14 @@ end
 
 local function isNum(v) return type(v) == "number" end
 local function isStr(v) return type(v) == "string" and v ~= "" end
+-- A specialisation's list of spells (the `spec` goal and predicate, format 12): two or more spell ids.
+local function isSpecs(v)
+	if type(v) ~= "table" or #v < 2 then return false end
+	for i = 1, #v do
+		if not isNum(v[i]) then return false end
+	end
+	return true
+end
 
 -- verb -> { field = checker }
 local REQUIRED = {
@@ -219,6 +227,8 @@ local REQUIRED = {
 	note = { text = isStr },
 	skill = { skill = isStr, level = isNum },
 	learn = { spell = isNum, spellName = isStr },
+	-- A specialisation to pick (format 12): the spell, and every spell of which a character learns one (`specs`).
+	spec = { spell = isNum, spellName = isStr, specs = isSpecs },
 	cast = { spell = isNum, spellName = isStr },
 	buff = { spell = isNum, spellName = isStr },
 	craft = { spell = isNum, spellName = isStr },
@@ -309,6 +319,9 @@ local function checkWhen(list)
 		elseif k == "knows" then
 			-- A spell id (format 5).
 			if not isNum(p.spell) then return false end
+		elseif k == "spec" then
+			-- A specialisation's spell and its list (format 12).
+			if not (isNum(p.spell) and isSpecs(p.specs)) then return false end
 		elseif k == "taxi" then
 			-- A flight point by name, with its taxi node when the compiler knew it (format 10).
 			if not (isStr(p.name) and (p.node == nil or isNum(p.node))) then return false end

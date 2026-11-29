@@ -116,9 +116,13 @@ test('a gathering step never asks more gathering skill than the steps before it 
 	for (const [file, g] of PAIRS.filter((p) => p[1] !== 'Tailoring')) {
 		const bad = [];
 		const all = steps(read(file));
-		for (const w of paths(all)) {
+		// A specialisation's choice and steps (a `spec` row, `when spec …`) are no way of their own: a player on any way
+		// may pick one, so they ride along each way and ask no more than its steps brought.
+		const spec = (s) => s.lines.some((l) => /^(spec \d|when spec )/.test(l));
+		const ways = paths(all.filter((s) => !spec(s))).filter(Boolean);
+		for (const w of ways.length ? ways : [null]) {
 			let have = 1;
-			for (const s of all.filter((x) => x.when === null || x.when === w)) {
+			for (const s of all.filter((x) => x.when === null || x.when === w || spec(x))) {
 				for (const l of s.lines) {
 					const ask = new RegExp(`^collect \\d+ x\\d+ (?:anywhere )?gather ${g} (\\d+)`).exec(l);
 					// A loop target asks the skill of its loops; a bag count beside it (a smelt's skill) is the trainer's.
@@ -216,7 +220,9 @@ test('before each crafting step, the gathering steps of its section hold what th
 test('every gathering step leads with its count and what it is for', { skip }, () => {
 	for (const [file, g, c] of PAIRS.filter((p) => p[1] !== 'Tailoring')) {
 		const verb = { Herbalism: 'Gather', Mining: 'Mine', Skinning: 'Skin', Fishing: 'Fish' }[g];
-		const gathers = steps(read(file)).filter((s) => s.title.startsWith(`${verb} `) && !/ until /.test(s.title));
+		// Nat Pagle's quest fish ("Fish a Feralas Ahi · Feralas") are one catch each for his quest, not material for the
+		// crafting side: their article is the count and the quest is what they are for.
+		const gathers = steps(read(file)).filter((s) => s.title.startsWith(`${verb} `) && !/ until /.test(s.title) && !/^Fish an? /.test(s.title));
 		assert.ok(gathers.length >= 5, `${file}: ${gathers.length} gathering steps`);
 		for (const s of gathers) {
 			const tip = s.lines.find((l) => /^tip /.test(l)) || '';

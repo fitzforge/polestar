@@ -8,7 +8,9 @@
 //!     kept across a switch between the same open guides: rebuilding them walked every guide of both tabs' chains on
 //!     each switch (17-24 ms of a switch here);
 //!   - with the guide menu open, its cards are drawn once for a switch, not once for GUIDE_CHANGED and again for
-//!     TABS_CHANGED in the same frame (each draw redraws every card), and they show the tab switched to.
+//!     TABS_CHANGED in the same frame (each draw redraws every card), and they show the tab switched to;
+//!   - the guide window is drawn once for a switch, for its STEP_CHANGED, not for GUIDE_CHANGED as well (the first
+//!     draw was thrown away at once: about 120 KiB of a switch on the 0.4.4 try tree), and it shows the tab's step.
 //!
 //! Addon time is CPU time (os.clock) of the switch's own call and every handler, OnUpdate script and timer of the
 //! frame after it; allocations are what the Lua state allocated with the collector stopped. The milliseconds are
@@ -163,4 +165,31 @@ emit(out)
 	assert_eq!(out["sameFrame"], 1, "one draw in the switch's own frame, for GUIDE_CHANGED and TABS_CHANGED together: {out}");
 	assert_eq!(out["nextFrame"], 1, "none left for the next frame: {out}");
 	assert_eq!(out["active"], 2, "{out}");
+}
+
+#[test]
+fn a_tab_switch_draws_the_guide_window_once_on_the_tab_switched_to() {
+	let out = run(
+		r#"
+local E, GF = Polestar.Engine, Polestar.UI.GuideFrame
+local draws = 0
+local hook = GF.Hook
+GF.Hook = function(surface, ...)
+	if surface == "guideRender" then draws = draws + 1 end
+	return hook(surface, ...)
+end
+local out = {}
+E.SelectTab(2)
+out.toProfession, out.professionStep = draws, GF.ShownStep() == E.GetStepIndex()
+draws = 0
+stub.advance(1)
+E.SelectTab(1)
+out.toLeveling, out.levelingStep = draws, GF.ShownStep() == E.GetStepIndex()
+emit(out)
+"#,
+	);
+	assert_eq!(out["toProfession"], 1, "one draw of the guide window for a switch: {out}");
+	assert_eq!(out["toLeveling"], 1, "{out}");
+	assert_eq!(out["professionStep"], true, "it shows the step of the tab switched to: {out}");
+	assert_eq!(out["levelingStep"], true, "{out}");
 }

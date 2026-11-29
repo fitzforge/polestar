@@ -496,6 +496,1087 @@ step Craft 36 Nightscape Pants until 235
   tip No points past 225 until Artisan is trained.
   craft 10548 until 235
 
+step Choose your specialisation
+  when !knows 10656
+  when !knows 10658
+  when !knows 10660
+  spec 10656 npc 7866 only Alliance either -- Mail for hunters and shamans
+  spec 10656 npc 7867 only Horde either -- Mail for hunters and shamans
+  spec 10658 npc 7868 only Alliance either -- Fire and nature resistance
+  spec 10658 npc 7869 only Horde either -- Fire and nature resistance
+  spec 10660 npc 7852 only Alliance either -- Druid leather, Wolfshead Helm
+  spec 10660 npc 7854 only Horde either -- Druid leather, Wolfshead Helm
+  task "Not now" either
+  note "Final once you finish its quest. Unlearning Leatherworking resets it."
+
+step Reach level 40
+  when spec 10656
+  when !knows 10656
+  tip The quests ask for level 40.
+  level 40
+
+step Accept Dragonscale Leatherworking
+  when spec 10656
+  when !knows 10656
+  only Alliance
+  accept 5141
+
+step Accept Dragonscale Leatherworking
+  when spec 10656
+  when !knows 10656
+  only Horde
+  accept 5145
+
+step Get 1 Pattern: Tough Scorpid Breastplate
+  when spec 10656
+  when !knows 10656
+  collect 8395 x1 nearest gather levels 41-42
+  auction 8395 x1
+
+step Get 1 Pattern: Tough Scorpid Gloves
+  when spec 10656
+  when !knows 10656
+  collect 8398 x1 nearest gather levels 40-41
+  auction 8398 x1
+
+step Get 36 Thick Leather
+  when spec 10656
+  when !knows 10656
+  tip For 2 Tough Scorpid Breastplates.
+  collect 4304 x36 gather Skinning 200
+  area Un'Goro Crater "The Marshlands" lvl 50 count 85 lap 1675 yield 60.3 levels 48-50 respawn 300 beasts 6505:30,6508:20,6507:18,6506:17 at 64.7,80.3 68.1,79.9 72.4,61.3 73.1,49.7 73.1,49.3 66.6,46.9 63.9,46.6 62.1,49.4 57.8,77.0 61.0,79.9
+  area The Hinterlands "Shaol'watha" lvl 47 count 46 lap 1064 yield 36.8 levels 47-47 respawn 300 beasts 2926:46 at 72.5,64.0 78.8,52.1 77.3,48.4 62.6,41.9 58.7,48.5 57.7,51.7 57.6,54.8 66.5,61.7
+  area Dustwallow Marsh "Theramore Isle" near lvl 42 count 94 lap 1643 yield 46.8 levels 39-42 only Alliance respawn 300 beasts 4400:43,4399:42,4398:9 at 61.8,66.2 62.3,63.8 62.5,54.9 60.9,45.6 57.1,50.5 56.6,51.2 56.4,60.7 56.9,63.1
+  area Azshara "Timbermaw Hold" lvl 49 count 22 lap 614 yield 16.9 levels 48-48 respawn 300 beasts 6377:22 at 35.4,44.8 40.8,42.8 48.3,34.6 41.7,26.8 34.6,44.6
+  area Swamp of Sorrows "Sorrowmurk" lvl 39 count 118 lap 1986 yield 38.9 levels 39-39 only Alliance respawn 300 beasts 768:118 at 86.4,67.6 89.1,65.1 93.4,45.4 93.3,38.3 89.4,25.7 85.2,16.3 83.5,15.5 75.9,25.4 75.5,27.2 80.9,59.8
+  area Swamp of Sorrows "The Harborage" lvl 36 count 27 lap 686 yield 4.8 levels 35-36 only Alliance respawn 300 beasts 767:17,1084:10 at 15.9,61.7 23.2,62.0 34.5,34.5 35.1,31.8 35.7,29.0 32.4,27.8 26.6,32.4 13.3,46.5 11.0,60.7
+  area Dustwallow Marsh "Witch Hill" lvl 36 count 61 lap 1505 yield 9.0 levels 35-36 only Alliance respawn 300 beasts 4396:19,4351:17,4352:13,4341:12 at 64.4,39.4 65.7,30.8 65.8,25.2 53.7,10.5 46.2,15.0 44.0,18.1 44.3,20.4 44.5,20.8 59.9,35.8
+  area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 42.2 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
+  area Swamp of Sorrows "Misty Reed Strand" lvl 39 count 120 lap 2014 yield 39.6 levels 39-39 only Horde respawn 300 beasts 768:120 at 82.2,83.5 86.7,80.0 89.6,74.3 95.3,43.4 92.2,37.3 80.5,56.6 79.3,62.9 79.1,70.6 79.3,79.8 80.0,83.4
+  area Dustwallow Marsh "Witch Hill" lvl 37 count 99 lap 1958 yield 21.3 levels 35-37 only Horde respawn 300 beasts 4396:47,4397:31,4351:9,4352:7,4341:5 at 64.2,39.6 66.3,31.1 66.6,28.5 64.9,18.5 63.8,16.1 57.9,5.5 48.6,15.5 48.5,17.5 48.9,20.3 59.6,36.0
+  area Swamp of Sorrows "The Harborage" near lvl 36 count 62 lap 1464 yield 11.8 levels 35-36 only Horde respawn 300 beasts 767:42,1084:20 at 26.6,65.8 56.8,45.3 58.2,43.8 54.5,38.1 40.8,29.7 31.5,27.5 25.5,32.9 13.3,46.3 15.7,61.2
+  auction 4304 x36
+
+step Get 40 Scorpid Scales
+  when spec 10656
+  when !knows 10656
+  tip For 2 Tough Scorpid Breastplates.
+  collect 8154 x40 gather Skinning 250
+  area Azshara "Legashi Encampment" near lvl 51 count 47 lap 1166 yield 6.6 levels 50-50 respawn 300 beasts 6378:47 at 52.6,34.9 62.0,21.3 60.7,17.1 59.7,15.8 55.4,13.4 48.0,15.5 46.9,18.9 46.5,24.4
+  area Un'Goro Crater "Lakkari Tar Pits" lvl 51 count 20 lap 586 yield 2.8 levels 50-50 respawn 300 beasts 9166:20 at 58.2,13.5 58.8,8.4 57.7,6.3 49.8,9.9 49.6,10.4 49.6,13.0
+  area Azshara "Jagged Reef" lvl 49 count 7 lap 400 yield 1.0 levels 50-50 respawn 300 beasts 6369:7 at 87.9,17.2 88.1,15.1 84.7,10.0 81.8,8.3 84.3,13.1
+  auction 8154 x40
+
+step Get 12 Silken Thread
+  when spec 10656
+  when !knows 10656
+  tip For 2 Tough Scorpid Breastplates.
+  buy 4291 x12 nearest
+
+step Use Pattern: Tough Scorpid Breastplate
+  when spec 10656
+  when !knows 10656
+  when !knows 10525
+  use 8395
+
+step Craft 2 Tough Scorpid Breastplates
+  when spec 10656
+  when !knows 10656
+  when !has 8203 x2
+  craft 10525 x2
+
+step Use Pattern: Tough Scorpid Gloves
+  when spec 10656
+  when !knows 10656
+  when !knows 10542
+  use 8398
+
+step Craft 2 Tough Scorpid Gloves
+  when spec 10656
+  when !knows 10656
+  when !has 8204 x2
+  craft 10542 x2
+
+step Get 10 Worn Dragonscales
+  when spec 10656
+  when !knows 10656
+  tip For Dragonscale Leatherworking.
+  auction 8165 x10
+
+step Hand in Dragonscale Leatherworking
+  when spec 10656
+  when !knows 10656
+  only Alliance
+  turnin 5141
+
+step Hand in Dragonscale Leatherworking
+  when spec 10656
+  when !knows 10656
+  only Horde
+  turnin 5145
+
+step Reach level 40
+  when spec 10658
+  when !knows 10658
+  tip The quests ask for level 40.
+  level 40
+
+step Accept Elemental Leatherworking
+  when spec 10658
+  when !knows 10658
+  only Alliance
+  accept 5144
+
+step Accept Elemental Leatherworking
+  when spec 10658
+  when !knows 10658
+  only Horde
+  accept 5146
+
+step Get 2 Hearts of Fire
+  when spec 10658
+  when !knows 10658
+  tip For Elemental Leatherworking.
+  collect 7077 x2 nearest gather levels 44-55
+  auction 7077 x2
+
+step Get 2 Globes of Water
+  when spec 10658
+  when !knows 10658
+  tip For Elemental Leatherworking.
+  collect 7079 x2 nearest gather levels 46-57
+  auction 7079 x2
+
+step Get 2 Cores of Earth
+  when spec 10658
+  when !knows 10658
+  tip For Elemental Leatherworking.
+  collect 7075 x2 nearest gather levels 50-58
+  auction 7075 x2
+
+step Get 2 Breaths of Wind
+  when spec 10658
+  when !knows 10658
+  tip For Elemental Leatherworking.
+  collect 7081 x2 nearest gather levels 55-58
+  auction 7081 x2
+
+step Hand in Elemental Leatherworking
+  when spec 10658
+  when !knows 10658
+  only Alliance
+  turnin 5144
+
+step Hand in Elemental Leatherworking
+  when spec 10658
+  when !knows 10658
+  only Horde
+  turnin 5146
+
+step Accept Wild Leather Armor
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  accept 2847
+
+step Get 10 Thick Leather
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  tip For Wild Leather Armor.
+  collect 4304 x10 gather Skinning 200
+  area Un'Goro Crater "The Marshlands" lvl 50 count 85 lap 1675 yield 60.3 levels 48-50 respawn 300 beasts 6505:30,6508:20,6507:18,6506:17 at 64.7,80.3 68.1,79.9 72.4,61.3 73.1,49.7 73.1,49.3 66.6,46.9 63.9,46.6 62.1,49.4 57.8,77.0 61.0,79.9
+  area The Hinterlands "Shaol'watha" lvl 47 count 46 lap 1064 yield 36.8 levels 47-47 respawn 300 beasts 2926:46 at 72.5,64.0 78.8,52.1 77.3,48.4 62.6,41.9 58.7,48.5 57.7,51.7 57.6,54.8 66.5,61.7
+  area Dustwallow Marsh "Theramore Isle" near lvl 42 count 94 lap 1643 yield 46.8 levels 39-42 only Alliance respawn 300 beasts 4400:43,4399:42,4398:9 at 61.8,66.2 62.3,63.8 62.5,54.9 60.9,45.6 57.1,50.5 56.6,51.2 56.4,60.7 56.9,63.1
+  area Azshara "Timbermaw Hold" lvl 49 count 22 lap 614 yield 16.9 levels 48-48 respawn 300 beasts 6377:22 at 35.4,44.8 40.8,42.8 48.3,34.6 41.7,26.8 34.6,44.6
+  area Swamp of Sorrows "Sorrowmurk" lvl 39 count 118 lap 1986 yield 38.9 levels 39-39 only Alliance respawn 300 beasts 768:118 at 86.4,67.6 89.1,65.1 93.4,45.4 93.3,38.3 89.4,25.7 85.2,16.3 83.5,15.5 75.9,25.4 75.5,27.2 80.9,59.8
+  area Swamp of Sorrows "The Harborage" lvl 36 count 27 lap 686 yield 4.8 levels 35-36 only Alliance respawn 300 beasts 767:17,1084:10 at 15.9,61.7 23.2,62.0 34.5,34.5 35.1,31.8 35.7,29.0 32.4,27.8 26.6,32.4 13.3,46.5 11.0,60.7
+  area Dustwallow Marsh "Witch Hill" lvl 36 count 61 lap 1505 yield 9.0 levels 35-36 only Alliance respawn 300 beasts 4396:19,4351:17,4352:13,4341:12 at 64.4,39.4 65.7,30.8 65.8,25.2 53.7,10.5 46.2,15.0 44.0,18.1 44.3,20.4 44.5,20.8 59.9,35.8
+  area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 42.2 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
+  area Swamp of Sorrows "Misty Reed Strand" lvl 39 count 120 lap 2014 yield 39.6 levels 39-39 only Horde respawn 300 beasts 768:120 at 82.2,83.5 86.7,80.0 89.6,74.3 95.3,43.4 92.2,37.3 80.5,56.6 79.3,62.9 79.1,70.6 79.3,79.8 80.0,83.4
+  area Dustwallow Marsh "Witch Hill" lvl 37 count 99 lap 1958 yield 21.3 levels 35-37 only Horde respawn 300 beasts 4396:47,4397:31,4351:9,4352:7,4341:5 at 64.2,39.6 66.3,31.1 66.6,28.5 64.9,18.5 63.8,16.1 57.9,5.5 48.6,15.5 48.5,17.5 48.9,20.3 59.6,36.0
+  area Swamp of Sorrows "The Harborage" near lvl 36 count 62 lap 1464 yield 11.8 levels 35-36 only Horde respawn 300 beasts 767:42,1084:20 at 26.6,65.8 56.8,45.3 58.2,43.8 54.5,38.1 40.8,29.7 31.5,27.5 25.5,32.9 13.3,46.3 15.7,61.2
+  auction 4304 x10
+
+step Hand in Wild Leather Armor
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  turnin 2847
+
+step Accept Wild Leather Shoulders
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  accept 2848
+
+step Accept Wild Leather Vest
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  accept 2849
+
+step Accept Wild Leather Helmet
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  accept 2850
+
+step Get 78 Thick Leather
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  tip For 6 Thick Armor Kits.
+  collect 4304 x78 gather Skinning 200
+  area Un'Goro Crater "The Marshlands" lvl 50 count 85 lap 1675 yield 60.3 levels 48-50 respawn 300 beasts 6505:30,6508:20,6507:18,6506:17 at 64.7,80.3 68.1,79.9 72.4,61.3 73.1,49.7 73.1,49.3 66.6,46.9 63.9,46.6 62.1,49.4 57.8,77.0 61.0,79.9
+  area The Hinterlands "Shaol'watha" lvl 47 count 46 lap 1064 yield 36.8 levels 47-47 respawn 300 beasts 2926:46 at 72.5,64.0 78.8,52.1 77.3,48.4 62.6,41.9 58.7,48.5 57.7,51.7 57.6,54.8 66.5,61.7
+  area Dustwallow Marsh "Theramore Isle" near lvl 42 count 94 lap 1643 yield 46.8 levels 39-42 only Alliance respawn 300 beasts 4400:43,4399:42,4398:9 at 61.8,66.2 62.3,63.8 62.5,54.9 60.9,45.6 57.1,50.5 56.6,51.2 56.4,60.7 56.9,63.1
+  area Azshara "Timbermaw Hold" lvl 49 count 22 lap 614 yield 16.9 levels 48-48 respawn 300 beasts 6377:22 at 35.4,44.8 40.8,42.8 48.3,34.6 41.7,26.8 34.6,44.6
+  area Swamp of Sorrows "Sorrowmurk" lvl 39 count 118 lap 1986 yield 38.9 levels 39-39 only Alliance respawn 300 beasts 768:118 at 86.4,67.6 89.1,65.1 93.4,45.4 93.3,38.3 89.4,25.7 85.2,16.3 83.5,15.5 75.9,25.4 75.5,27.2 80.9,59.8
+  area Swamp of Sorrows "The Harborage" lvl 36 count 27 lap 686 yield 4.8 levels 35-36 only Alliance respawn 300 beasts 767:17,1084:10 at 15.9,61.7 23.2,62.0 34.5,34.5 35.1,31.8 35.7,29.0 32.4,27.8 26.6,32.4 13.3,46.5 11.0,60.7
+  area Dustwallow Marsh "Witch Hill" lvl 36 count 61 lap 1505 yield 9.0 levels 35-36 only Alliance respawn 300 beasts 4396:19,4351:17,4352:13,4341:12 at 64.4,39.4 65.7,30.8 65.8,25.2 53.7,10.5 46.2,15.0 44.0,18.1 44.3,20.4 44.5,20.8 59.9,35.8
+  area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 42.2 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
+  area Swamp of Sorrows "Misty Reed Strand" lvl 39 count 120 lap 2014 yield 39.6 levels 39-39 only Horde respawn 300 beasts 768:120 at 82.2,83.5 86.7,80.0 89.6,74.3 95.3,43.4 92.2,37.3 80.5,56.6 79.3,62.9 79.1,70.6 79.3,79.8 80.0,83.4
+  area Dustwallow Marsh "Witch Hill" lvl 37 count 99 lap 1958 yield 21.3 levels 35-37 only Horde respawn 300 beasts 4396:47,4397:31,4351:9,4352:7,4341:5 at 64.2,39.6 66.3,31.1 66.6,28.5 64.9,18.5 63.8,16.1 57.9,5.5 48.6,15.5 48.5,17.5 48.9,20.3 59.6,36.0
+  area Swamp of Sorrows "The Harborage" near lvl 36 count 62 lap 1464 yield 11.8 levels 35-36 only Horde respawn 300 beasts 767:42,1084:20 at 26.6,65.8 56.8,45.3 58.2,43.8 54.5,38.1 40.8,29.7 31.5,27.5 25.5,32.9 13.3,46.3 15.7,61.2
+  auction 4304 x78
+
+step Get 14 Silken Thread
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  tip For 6 Thick Armor Kits.
+  buy 4291 x14 nearest
+
+step Get 4 Heavy Silken Thread
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  tip For 2 Turtle Scale Breastplates.
+  buy 8343 x4 nearest
+
+step Get 40 Turtle Scales
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  tip For 2 Turtle Scale Breastplates.
+  collect 8167 x40 gather Skinning 225
+  area Dustwallow Marsh "Theramore Isle" near lvl 42 count 94 lap 1643 yield 7.1 levels 39-42 only Alliance respawn 300 beasts 4400:43,4399:42,4398:9 at 61.8,66.2 62.3,63.8 62.5,54.9 60.9,45.6 57.1,50.5 56.6,51.2 56.4,60.7 56.9,63.1
+  area The Hinterlands "Shaol'watha" near lvl 49 count 19 lap 571 yield 2.1 levels 49-49 only Alliance respawn 300 beasts 2505:19 at 85.4,56.1 85.9,41.0 82.3,36.8 81.4,37.9 80.6,44.5 81.1,51.3 83.0,54.1
+  area Un'Goro Crater "The Marshlands" lvl 49 count 67 lap 1406 yield 4.4 levels 48-49 respawn 300 beasts 6505:37,6506:20,6507:10 at 61.2,83.0 68.4,79.7 71.1,57.9 70.1,55.1 66.6,50.6 63.5,50.8 62.6,53.6 56.7,77.9 57.8,80.9 59.4,82.7
+  area Feralas "Ruins of Isildien" lvl 43 count 37 lap 829 yield 2.4 levels 41-43 respawn 300 beasts 5260:14,5300:11,5268:6,5292:6 at 56.8,64.6 61.7,61.8 61.3,60.0 56.4,55.9 55.8,55.9 55.3,56.0 54.5,60.9 54.6,61.7 55.3,63.7
+  area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 6.8 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
+  area The Hinterlands "The Overlook Cliffs" lvl 49 count 32 lap 843 yield 3.5 levels 49-49 only Horde respawn 300 beasts 2505:32 at 77.2,87.6 86.7,61.3 85.6,54.1 82.0,51.8 81.6,51.9 73.9,68.6 74.1,71.6 75.9,85.1
+  auction 8167 x40
+
+step Get 3 Wildvine
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  tip For Wild Leather Shoulders.
+  collect 8153 x3 nearest gather levels 39-48
+  auction 8153 x3
+
+step Learn Thick Armor Kit
+  when spec 10660
+  when !knows 10660
+  when !knows 10487
+  only Alliance
+  learn 10487 npc 11097,11098
+
+step Craft 6 Thick Armor Kits
+  when spec 10660
+  when !knows 10660
+  when !has 8173 x6
+  only Alliance
+  craft 10487 x6
+
+step Learn Turtle Scale Breastplate
+  when spec 10660
+  when !knows 10660
+  when !knows 10511
+  only Alliance
+  learn 10511 npc 11097,11098
+
+step Craft 2 Turtle Scale Breastplates
+  when spec 10660
+  when !knows 10660
+  when !has 8189 x2
+  only Alliance
+  craft 10511 x2
+
+step Buy Pattern: Turtle Scale Gloves · Pratt McGrubben
+  when spec 10660
+  when !knows 10660
+  when !knows 10509
+  only Alliance
+  buy 8385 x1 npc 7852
+
+step Buy Pattern: Turtle Scale Gloves · Jangdor Swiftstrider
+  when spec 10660
+  when !knows 10660
+  when !knows 10509
+  only Horde
+  buy 8385 x1 npc 7854
+
+step Use Pattern: Turtle Scale Gloves
+  when spec 10660
+  when !knows 10660
+  when !knows 10509
+  only Alliance
+  use 8385
+
+step Craft 2 Turtle Scale Gloves
+  when spec 10660
+  when !knows 10660
+  when !has 8187 x2
+  only Alliance
+  craft 10509 x2
+
+step Learn Nightscape Tunic
+  when spec 10660
+  when !knows 10660
+  when !knows 10499
+  only Alliance
+  learn 10499 npc 11097,11098
+
+step Craft 2 Nightscape Tunics
+  when spec 10660
+  when !knows 10660
+  when !has 8175 x2
+  only Alliance
+  craft 10499 x2
+
+step Learn Nightscape Headband
+  when spec 10660
+  when !knows 10660
+  when !knows 10507
+  only Alliance
+  learn 10507 npc 11097,11098
+
+step Craft 2 Nightscape Headbands
+  when spec 10660
+  when !knows 10660
+  when !has 8176 x2
+  only Alliance
+  craft 10507 x2
+
+step Hand in Wild Leather Shoulders
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  turnin 2848
+
+step Hand in Wild Leather Vest
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  turnin 2849
+
+step Hand in Wild Leather Helmet
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  turnin 2850
+
+step Accept Wild Leather Boots
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  accept 2851
+
+step Accept Wild Leather Leggings
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  accept 2852
+
+step Get 104 Thick Leather
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  tip For 2 Nightscape Pants.
+  collect 4304 x104 gather Skinning 200
+  area Un'Goro Crater "The Marshlands" lvl 50 count 85 lap 1675 yield 60.3 levels 48-50 respawn 300 beasts 6505:30,6508:20,6507:18,6506:17 at 64.7,80.3 68.1,79.9 72.4,61.3 73.1,49.7 73.1,49.3 66.6,46.9 63.9,46.6 62.1,49.4 57.8,77.0 61.0,79.9
+  area The Hinterlands "Shaol'watha" lvl 47 count 46 lap 1064 yield 36.8 levels 47-47 respawn 300 beasts 2926:46 at 72.5,64.0 78.8,52.1 77.3,48.4 62.6,41.9 58.7,48.5 57.7,51.7 57.6,54.8 66.5,61.7
+  area Dustwallow Marsh "Theramore Isle" near lvl 42 count 94 lap 1643 yield 46.8 levels 39-42 only Alliance respawn 300 beasts 4400:43,4399:42,4398:9 at 61.8,66.2 62.3,63.8 62.5,54.9 60.9,45.6 57.1,50.5 56.6,51.2 56.4,60.7 56.9,63.1
+  area Azshara "Timbermaw Hold" lvl 49 count 22 lap 614 yield 16.9 levels 48-48 respawn 300 beasts 6377:22 at 35.4,44.8 40.8,42.8 48.3,34.6 41.7,26.8 34.6,44.6
+  area Swamp of Sorrows "Sorrowmurk" lvl 39 count 118 lap 1986 yield 38.9 levels 39-39 only Alliance respawn 300 beasts 768:118 at 86.4,67.6 89.1,65.1 93.4,45.4 93.3,38.3 89.4,25.7 85.2,16.3 83.5,15.5 75.9,25.4 75.5,27.2 80.9,59.8
+  area Swamp of Sorrows "The Harborage" lvl 36 count 27 lap 686 yield 4.8 levels 35-36 only Alliance respawn 300 beasts 767:17,1084:10 at 15.9,61.7 23.2,62.0 34.5,34.5 35.1,31.8 35.7,29.0 32.4,27.8 26.6,32.4 13.3,46.5 11.0,60.7
+  area Dustwallow Marsh "Witch Hill" lvl 36 count 61 lap 1505 yield 9.0 levels 35-36 only Alliance respawn 300 beasts 4396:19,4351:17,4352:13,4341:12 at 64.4,39.4 65.7,30.8 65.8,25.2 53.7,10.5 46.2,15.0 44.0,18.1 44.3,20.4 44.5,20.8 59.9,35.8
+  area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 42.2 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
+  area Swamp of Sorrows "Misty Reed Strand" lvl 39 count 120 lap 2014 yield 39.6 levels 39-39 only Horde respawn 300 beasts 768:120 at 82.2,83.5 86.7,80.0 89.6,74.3 95.3,43.4 92.2,37.3 80.5,56.6 79.3,62.9 79.1,70.6 79.3,79.8 80.0,83.4
+  area Dustwallow Marsh "Witch Hill" lvl 37 count 99 lap 1958 yield 21.3 levels 35-37 only Horde respawn 300 beasts 4396:47,4397:31,4351:9,4352:7,4341:5 at 64.2,39.6 66.3,31.1 66.6,28.5 64.9,18.5 63.8,16.1 57.9,5.5 48.6,15.5 48.5,17.5 48.9,20.3 59.6,36.0
+  area Swamp of Sorrows "The Harborage" near lvl 36 count 62 lap 1464 yield 11.8 levels 35-36 only Horde respawn 300 beasts 767:42,1084:20 at 26.6,65.8 56.8,45.3 58.2,43.8 54.5,38.1 40.8,29.7 31.5,27.5 25.5,32.9 13.3,46.3 15.7,61.2
+  auction 4304 x104
+
+step Get 8 Silken Thread
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  tip For 2 Nightscape Pants.
+  buy 4291 x8 nearest
+
+step Get 8 Heavy Silken Thread
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  tip For 2 Nightscape Boots.
+  buy 8343 x8 nearest
+
+step Get 72 Turtle Scales
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  tip For 2 Turtle Scale Helms.
+  collect 8167 x72 gather Skinning 225
+  area Dustwallow Marsh "Theramore Isle" near lvl 42 count 94 lap 1643 yield 7.1 levels 39-42 only Alliance respawn 300 beasts 4400:43,4399:42,4398:9 at 61.8,66.2 62.3,63.8 62.5,54.9 60.9,45.6 57.1,50.5 56.6,51.2 56.4,60.7 56.9,63.1
+  area The Hinterlands "Shaol'watha" near lvl 49 count 19 lap 571 yield 2.1 levels 49-49 only Alliance respawn 300 beasts 2505:19 at 85.4,56.1 85.9,41.0 82.3,36.8 81.4,37.9 80.6,44.5 81.1,51.3 83.0,54.1
+  area Un'Goro Crater "The Marshlands" lvl 49 count 67 lap 1406 yield 4.4 levels 48-49 respawn 300 beasts 6505:37,6506:20,6507:10 at 61.2,83.0 68.4,79.7 71.1,57.9 70.1,55.1 66.6,50.6 63.5,50.8 62.6,53.6 56.7,77.9 57.8,80.9 59.4,82.7
+  area Feralas "Ruins of Isildien" lvl 43 count 37 lap 829 yield 2.4 levels 41-43 respawn 300 beasts 5260:14,5300:11,5268:6,5292:6 at 56.8,64.6 61.7,61.8 61.3,60.0 56.4,55.9 55.8,55.9 55.3,56.0 54.5,60.9 54.6,61.7 55.3,63.7
+  area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 6.8 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
+  area The Hinterlands "The Overlook Cliffs" lvl 49 count 32 lap 843 yield 3.5 levels 49-49 only Horde respawn 300 beasts 2505:32 at 77.2,87.6 86.7,61.3 85.6,54.1 82.0,51.8 81.6,51.9 73.9,68.6 74.1,71.6 75.9,85.1
+  auction 8167 x72
+
+step Get 4 Wildvine
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  tip For Wild Leather Boots.
+  collect 8153 x4 nearest gather levels 39-48
+  auction 8153 x4
+
+step Learn Nightscape Pants
+  when spec 10660
+  when !knows 10660
+  when !knows 10548
+  only Alliance
+  learn 10548 npc 11097,11098
+
+step Craft 2 Nightscape Pants
+  when spec 10660
+  when !knows 10660
+  when !has 8193 x2
+  only Alliance
+  craft 10548 x2
+
+step Learn Nightscape Boots
+  when spec 10660
+  when !knows 10660
+  when !knows 10558
+  only Alliance
+  learn 10558 npc 11097,11098
+
+step Craft 2 Nightscape Boots
+  when spec 10660
+  when !knows 10660
+  when !has 8197 x2
+  only Alliance
+  craft 10558 x2
+
+step Learn Turtle Scale Helm
+  when spec 10660
+  when !knows 10660
+  when !knows 10552
+  only Alliance
+  learn 10552 npc 11097,11098
+
+step Craft 2 Turtle Scale Helms
+  when spec 10660
+  when !knows 10660
+  when !has 8191 x2
+  only Alliance
+  craft 10552 x2
+
+step Learn Turtle Scale Bracers
+  when spec 10660
+  when !knows 10660
+  when !knows 10518
+  only Alliance
+  learn 10518 npc 11097,11098
+
+step Craft 2 Turtle Scale Bracers
+  when spec 10660
+  when !knows 10660
+  when !has 8198 x2
+  only Alliance
+  craft 10518 x2
+
+step Hand in Wild Leather Boots
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  turnin 2851
+
+step Hand in Wild Leather Leggings
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  turnin 2852
+
+step Accept Master of the Wild Leather
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  accept 2853
+
+step Hand in Master of the Wild Leather
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  turnin 2853
+
+step Reach level 40
+  when spec 10660
+  when !knows 10660
+  tip The quests ask for level 40.
+  level 40
+
+step Accept Tribal Leatherworking
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  accept 5143
+
+step Get 22 Thick Leather
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  tip For 1 Wild Leather Vest.
+  collect 4304 x22 gather Skinning 200
+  area Un'Goro Crater "The Marshlands" lvl 50 count 85 lap 1675 yield 60.3 levels 48-50 respawn 300 beasts 6505:30,6508:20,6507:18,6506:17 at 64.7,80.3 68.1,79.9 72.4,61.3 73.1,49.7 73.1,49.3 66.6,46.9 63.9,46.6 62.1,49.4 57.8,77.0 61.0,79.9
+  area The Hinterlands "Shaol'watha" lvl 47 count 46 lap 1064 yield 36.8 levels 47-47 respawn 300 beasts 2926:46 at 72.5,64.0 78.8,52.1 77.3,48.4 62.6,41.9 58.7,48.5 57.7,51.7 57.6,54.8 66.5,61.7
+  area Dustwallow Marsh "Theramore Isle" near lvl 42 count 94 lap 1643 yield 46.8 levels 39-42 only Alliance respawn 300 beasts 4400:43,4399:42,4398:9 at 61.8,66.2 62.3,63.8 62.5,54.9 60.9,45.6 57.1,50.5 56.6,51.2 56.4,60.7 56.9,63.1
+  area Azshara "Timbermaw Hold" lvl 49 count 22 lap 614 yield 16.9 levels 48-48 respawn 300 beasts 6377:22 at 35.4,44.8 40.8,42.8 48.3,34.6 41.7,26.8 34.6,44.6
+  area Swamp of Sorrows "Sorrowmurk" lvl 39 count 118 lap 1986 yield 38.9 levels 39-39 only Alliance respawn 300 beasts 768:118 at 86.4,67.6 89.1,65.1 93.4,45.4 93.3,38.3 89.4,25.7 85.2,16.3 83.5,15.5 75.9,25.4 75.5,27.2 80.9,59.8
+  area Swamp of Sorrows "The Harborage" lvl 36 count 27 lap 686 yield 4.8 levels 35-36 only Alliance respawn 300 beasts 767:17,1084:10 at 15.9,61.7 23.2,62.0 34.5,34.5 35.1,31.8 35.7,29.0 32.4,27.8 26.6,32.4 13.3,46.5 11.0,60.7
+  area Dustwallow Marsh "Witch Hill" lvl 36 count 61 lap 1505 yield 9.0 levels 35-36 only Alliance respawn 300 beasts 4396:19,4351:17,4352:13,4341:12 at 64.4,39.4 65.7,30.8 65.8,25.2 53.7,10.5 46.2,15.0 44.0,18.1 44.3,20.4 44.5,20.8 59.9,35.8
+  area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 42.2 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
+  area Swamp of Sorrows "Misty Reed Strand" lvl 39 count 120 lap 2014 yield 39.6 levels 39-39 only Horde respawn 300 beasts 768:120 at 82.2,83.5 86.7,80.0 89.6,74.3 95.3,43.4 92.2,37.3 80.5,56.6 79.3,62.9 79.1,70.6 79.3,79.8 80.0,83.4
+  area Dustwallow Marsh "Witch Hill" lvl 37 count 99 lap 1958 yield 21.3 levels 35-37 only Horde respawn 300 beasts 4396:47,4397:31,4351:9,4352:7,4341:5 at 64.2,39.6 66.3,31.1 66.6,28.5 64.9,18.5 63.8,16.1 57.9,5.5 48.6,15.5 48.5,17.5 48.9,20.3 59.6,36.0
+  area Swamp of Sorrows "The Harborage" near lvl 36 count 62 lap 1464 yield 11.8 levels 35-36 only Horde respawn 300 beasts 767:42,1084:20 at 26.6,65.8 56.8,45.3 58.2,43.8 54.5,38.1 40.8,29.7 31.5,27.5 25.5,32.9 13.3,46.3 15.7,61.2
+  auction 4304 x22
+
+step Get 4 Wildvine
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  tip For 1 Wild Leather Vest.
+  collect 8153 x4 nearest gather levels 39-48
+  auction 8153 x4
+
+step Get 2 Thick Hides
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  tip For 2 Cured Thick Hides.
+  auction 8169 x2
+
+step Get 2 Deeprock Salt
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  tip For 2 Cured Thick Hides.
+  collect 8150 x2 nearest gather levels 37-58
+  auction 8150 x2
+
+step Learn Cured Thick Hide
+  when spec 10660
+  when !knows 10660
+  when !knows 10482
+  only Alliance
+  learn 10482 npc 11097,11098
+
+step Craft 2 Cured Thick Hides
+  when spec 10660
+  when !knows 10660
+  when !has 8172 x2
+  only Alliance
+  craft 10482 x2
+
+step Use Pattern: Wild Leather Vest
+  when spec 10660
+  when !knows 10660
+  when !knows 10544
+  only Alliance
+  use 8404
+
+step Craft 1 Wild Leather Vest
+  when spec 10660
+  when !knows 10660
+  when !has 8211 x1
+  only Alliance
+  craft 10544 x1
+
+step Use Pattern: Wild Leather Helmet
+  when spec 10660
+  when !knows 10660
+  when !knows 10546
+  only Alliance
+  use 8405
+
+step Craft 1 Wild Leather Helmet
+  when spec 10660
+  when !knows 10660
+  when !has 8214 x1
+  only Alliance
+  craft 10546 x1
+
+step Hand in Tribal Leatherworking
+  when spec 10660
+  when !knows 10660
+  only Alliance
+  turnin 5143
+
+step Accept Wild Leather Armor
+  when spec 10660
+  when !knows 10660
+  only Horde
+  accept 2854
+
+step Get 10 Thick Leather
+  when spec 10660
+  when !knows 10660
+  only Horde
+  tip For Wild Leather Armor.
+  collect 4304 x10 gather Skinning 200
+  area Un'Goro Crater "The Marshlands" lvl 50 count 85 lap 1675 yield 60.3 levels 48-50 respawn 300 beasts 6505:30,6508:20,6507:18,6506:17 at 64.7,80.3 68.1,79.9 72.4,61.3 73.1,49.7 73.1,49.3 66.6,46.9 63.9,46.6 62.1,49.4 57.8,77.0 61.0,79.9
+  area The Hinterlands "Shaol'watha" lvl 47 count 46 lap 1064 yield 36.8 levels 47-47 respawn 300 beasts 2926:46 at 72.5,64.0 78.8,52.1 77.3,48.4 62.6,41.9 58.7,48.5 57.7,51.7 57.6,54.8 66.5,61.7
+  area Dustwallow Marsh "Theramore Isle" near lvl 42 count 94 lap 1643 yield 46.8 levels 39-42 only Alliance respawn 300 beasts 4400:43,4399:42,4398:9 at 61.8,66.2 62.3,63.8 62.5,54.9 60.9,45.6 57.1,50.5 56.6,51.2 56.4,60.7 56.9,63.1
+  area Azshara "Timbermaw Hold" lvl 49 count 22 lap 614 yield 16.9 levels 48-48 respawn 300 beasts 6377:22 at 35.4,44.8 40.8,42.8 48.3,34.6 41.7,26.8 34.6,44.6
+  area Swamp of Sorrows "Sorrowmurk" lvl 39 count 118 lap 1986 yield 38.9 levels 39-39 only Alliance respawn 300 beasts 768:118 at 86.4,67.6 89.1,65.1 93.4,45.4 93.3,38.3 89.4,25.7 85.2,16.3 83.5,15.5 75.9,25.4 75.5,27.2 80.9,59.8
+  area Swamp of Sorrows "The Harborage" lvl 36 count 27 lap 686 yield 4.8 levels 35-36 only Alliance respawn 300 beasts 767:17,1084:10 at 15.9,61.7 23.2,62.0 34.5,34.5 35.1,31.8 35.7,29.0 32.4,27.8 26.6,32.4 13.3,46.5 11.0,60.7
+  area Dustwallow Marsh "Witch Hill" lvl 36 count 61 lap 1505 yield 9.0 levels 35-36 only Alliance respawn 300 beasts 4396:19,4351:17,4352:13,4341:12 at 64.4,39.4 65.7,30.8 65.8,25.2 53.7,10.5 46.2,15.0 44.0,18.1 44.3,20.4 44.5,20.8 59.9,35.8
+  area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 42.2 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
+  area Swamp of Sorrows "Misty Reed Strand" lvl 39 count 120 lap 2014 yield 39.6 levels 39-39 only Horde respawn 300 beasts 768:120 at 82.2,83.5 86.7,80.0 89.6,74.3 95.3,43.4 92.2,37.3 80.5,56.6 79.3,62.9 79.1,70.6 79.3,79.8 80.0,83.4
+  area Dustwallow Marsh "Witch Hill" lvl 37 count 99 lap 1958 yield 21.3 levels 35-37 only Horde respawn 300 beasts 4396:47,4397:31,4351:9,4352:7,4341:5 at 64.2,39.6 66.3,31.1 66.6,28.5 64.9,18.5 63.8,16.1 57.9,5.5 48.6,15.5 48.5,17.5 48.9,20.3 59.6,36.0
+  area Swamp of Sorrows "The Harborage" near lvl 36 count 62 lap 1464 yield 11.8 levels 35-36 only Horde respawn 300 beasts 767:42,1084:20 at 26.6,65.8 56.8,45.3 58.2,43.8 54.5,38.1 40.8,29.7 31.5,27.5 25.5,32.9 13.3,46.3 15.7,61.2
+  auction 4304 x10
+
+step Hand in Wild Leather Armor
+  when spec 10660
+  when !knows 10660
+  only Horde
+  turnin 2854
+
+step Accept Wild Leather Shoulders
+  when spec 10660
+  when !knows 10660
+  only Horde
+  accept 2855
+
+step Accept Wild Leather Vest
+  when spec 10660
+  when !knows 10660
+  only Horde
+  accept 2856
+
+step Accept Wild Leather Helmet
+  when spec 10660
+  when !knows 10660
+  only Horde
+  accept 2857
+
+step Get 78 Thick Leather
+  when spec 10660
+  when !knows 10660
+  only Horde
+  tip For 6 Thick Armor Kits.
+  collect 4304 x78 gather Skinning 200
+  area Un'Goro Crater "The Marshlands" lvl 50 count 85 lap 1675 yield 60.3 levels 48-50 respawn 300 beasts 6505:30,6508:20,6507:18,6506:17 at 64.7,80.3 68.1,79.9 72.4,61.3 73.1,49.7 73.1,49.3 66.6,46.9 63.9,46.6 62.1,49.4 57.8,77.0 61.0,79.9
+  area The Hinterlands "Shaol'watha" lvl 47 count 46 lap 1064 yield 36.8 levels 47-47 respawn 300 beasts 2926:46 at 72.5,64.0 78.8,52.1 77.3,48.4 62.6,41.9 58.7,48.5 57.7,51.7 57.6,54.8 66.5,61.7
+  area Dustwallow Marsh "Theramore Isle" near lvl 42 count 94 lap 1643 yield 46.8 levels 39-42 only Alliance respawn 300 beasts 4400:43,4399:42,4398:9 at 61.8,66.2 62.3,63.8 62.5,54.9 60.9,45.6 57.1,50.5 56.6,51.2 56.4,60.7 56.9,63.1
+  area Azshara "Timbermaw Hold" lvl 49 count 22 lap 614 yield 16.9 levels 48-48 respawn 300 beasts 6377:22 at 35.4,44.8 40.8,42.8 48.3,34.6 41.7,26.8 34.6,44.6
+  area Swamp of Sorrows "Sorrowmurk" lvl 39 count 118 lap 1986 yield 38.9 levels 39-39 only Alliance respawn 300 beasts 768:118 at 86.4,67.6 89.1,65.1 93.4,45.4 93.3,38.3 89.4,25.7 85.2,16.3 83.5,15.5 75.9,25.4 75.5,27.2 80.9,59.8
+  area Swamp of Sorrows "The Harborage" lvl 36 count 27 lap 686 yield 4.8 levels 35-36 only Alliance respawn 300 beasts 767:17,1084:10 at 15.9,61.7 23.2,62.0 34.5,34.5 35.1,31.8 35.7,29.0 32.4,27.8 26.6,32.4 13.3,46.5 11.0,60.7
+  area Dustwallow Marsh "Witch Hill" lvl 36 count 61 lap 1505 yield 9.0 levels 35-36 only Alliance respawn 300 beasts 4396:19,4351:17,4352:13,4341:12 at 64.4,39.4 65.7,30.8 65.8,25.2 53.7,10.5 46.2,15.0 44.0,18.1 44.3,20.4 44.5,20.8 59.9,35.8
+  area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 42.2 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
+  area Swamp of Sorrows "Misty Reed Strand" lvl 39 count 120 lap 2014 yield 39.6 levels 39-39 only Horde respawn 300 beasts 768:120 at 82.2,83.5 86.7,80.0 89.6,74.3 95.3,43.4 92.2,37.3 80.5,56.6 79.3,62.9 79.1,70.6 79.3,79.8 80.0,83.4
+  area Dustwallow Marsh "Witch Hill" lvl 37 count 99 lap 1958 yield 21.3 levels 35-37 only Horde respawn 300 beasts 4396:47,4397:31,4351:9,4352:7,4341:5 at 64.2,39.6 66.3,31.1 66.6,28.5 64.9,18.5 63.8,16.1 57.9,5.5 48.6,15.5 48.5,17.5 48.9,20.3 59.6,36.0
+  area Swamp of Sorrows "The Harborage" near lvl 36 count 62 lap 1464 yield 11.8 levels 35-36 only Horde respawn 300 beasts 767:42,1084:20 at 26.6,65.8 56.8,45.3 58.2,43.8 54.5,38.1 40.8,29.7 31.5,27.5 25.5,32.9 13.3,46.3 15.7,61.2
+  auction 4304 x78
+
+step Get 14 Silken Thread
+  when spec 10660
+  when !knows 10660
+  only Horde
+  tip For 6 Thick Armor Kits.
+  buy 4291 x14 nearest
+
+step Get 4 Heavy Silken Thread
+  when spec 10660
+  when !knows 10660
+  only Horde
+  tip For 2 Turtle Scale Breastplates.
+  buy 8343 x4 nearest
+
+step Get 40 Turtle Scales
+  when spec 10660
+  when !knows 10660
+  only Horde
+  tip For 2 Turtle Scale Breastplates.
+  collect 8167 x40 gather Skinning 225
+  area Dustwallow Marsh "Theramore Isle" near lvl 42 count 94 lap 1643 yield 7.1 levels 39-42 only Alliance respawn 300 beasts 4400:43,4399:42,4398:9 at 61.8,66.2 62.3,63.8 62.5,54.9 60.9,45.6 57.1,50.5 56.6,51.2 56.4,60.7 56.9,63.1
+  area The Hinterlands "Shaol'watha" near lvl 49 count 19 lap 571 yield 2.1 levels 49-49 only Alliance respawn 300 beasts 2505:19 at 85.4,56.1 85.9,41.0 82.3,36.8 81.4,37.9 80.6,44.5 81.1,51.3 83.0,54.1
+  area Un'Goro Crater "The Marshlands" lvl 49 count 67 lap 1406 yield 4.4 levels 48-49 respawn 300 beasts 6505:37,6506:20,6507:10 at 61.2,83.0 68.4,79.7 71.1,57.9 70.1,55.1 66.6,50.6 63.5,50.8 62.6,53.6 56.7,77.9 57.8,80.9 59.4,82.7
+  area Feralas "Ruins of Isildien" lvl 43 count 37 lap 829 yield 2.4 levels 41-43 respawn 300 beasts 5260:14,5300:11,5268:6,5292:6 at 56.8,64.6 61.7,61.8 61.3,60.0 56.4,55.9 55.8,55.9 55.3,56.0 54.5,60.9 54.6,61.7 55.3,63.7
+  area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 6.8 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
+  area The Hinterlands "The Overlook Cliffs" lvl 49 count 32 lap 843 yield 3.5 levels 49-49 only Horde respawn 300 beasts 2505:32 at 77.2,87.6 86.7,61.3 85.6,54.1 82.0,51.8 81.6,51.9 73.9,68.6 74.1,71.6 75.9,85.1
+  auction 8167 x40
+
+step Get 3 Wildvine
+  when spec 10660
+  when !knows 10660
+  only Horde
+  tip For Wild Leather Shoulders.
+  collect 8153 x3 nearest gather levels 39-48
+  auction 8153 x3
+
+step Learn Thick Armor Kit
+  when spec 10660
+  when !knows 10660
+  when !knows 10487
+  only Horde
+  learn 10487 npc 11097,11098
+
+step Craft 6 Thick Armor Kits
+  when spec 10660
+  when !knows 10660
+  when !has 8173 x6
+  only Horde
+  craft 10487 x6
+
+step Learn Turtle Scale Breastplate
+  when spec 10660
+  when !knows 10660
+  when !knows 10511
+  only Horde
+  learn 10511 npc 11097,11098
+
+step Craft 2 Turtle Scale Breastplates
+  when spec 10660
+  when !knows 10660
+  when !has 8189 x2
+  only Horde
+  craft 10511 x2
+
+step Buy Pattern: Turtle Scale Gloves · Pratt McGrubben
+  when spec 10660
+  when !knows 10660
+  when !knows 10509
+  only Alliance
+  buy 8385 x1 npc 7852
+
+step Buy Pattern: Turtle Scale Gloves · Jangdor Swiftstrider
+  when spec 10660
+  when !knows 10660
+  when !knows 10509
+  only Horde
+  buy 8385 x1 npc 7854
+
+step Use Pattern: Turtle Scale Gloves
+  when spec 10660
+  when !knows 10660
+  when !knows 10509
+  only Horde
+  use 8385
+
+step Craft 2 Turtle Scale Gloves
+  when spec 10660
+  when !knows 10660
+  when !has 8187 x2
+  only Horde
+  craft 10509 x2
+
+step Learn Nightscape Tunic
+  when spec 10660
+  when !knows 10660
+  when !knows 10499
+  only Horde
+  learn 10499 npc 11097,11098
+
+step Craft 2 Nightscape Tunics
+  when spec 10660
+  when !knows 10660
+  when !has 8175 x2
+  only Horde
+  craft 10499 x2
+
+step Learn Nightscape Headband
+  when spec 10660
+  when !knows 10660
+  when !knows 10507
+  only Horde
+  learn 10507 npc 11097,11098
+
+step Craft 2 Nightscape Headbands
+  when spec 10660
+  when !knows 10660
+  when !has 8176 x2
+  only Horde
+  craft 10507 x2
+
+step Hand in Wild Leather Shoulders
+  when spec 10660
+  when !knows 10660
+  only Horde
+  turnin 2855
+
+step Hand in Wild Leather Vest
+  when spec 10660
+  when !knows 10660
+  only Horde
+  turnin 2856
+
+step Hand in Wild Leather Helmet
+  when spec 10660
+  when !knows 10660
+  only Horde
+  turnin 2857
+
+step Accept Wild Leather Boots
+  when spec 10660
+  when !knows 10660
+  only Horde
+  accept 2858
+
+step Accept Wild Leather Leggings
+  when spec 10660
+  when !knows 10660
+  only Horde
+  accept 2859
+
+step Get 104 Thick Leather
+  when spec 10660
+  when !knows 10660
+  only Horde
+  tip For 2 Nightscape Pants.
+  collect 4304 x104 gather Skinning 200
+  area Un'Goro Crater "The Marshlands" lvl 50 count 85 lap 1675 yield 60.3 levels 48-50 respawn 300 beasts 6505:30,6508:20,6507:18,6506:17 at 64.7,80.3 68.1,79.9 72.4,61.3 73.1,49.7 73.1,49.3 66.6,46.9 63.9,46.6 62.1,49.4 57.8,77.0 61.0,79.9
+  area The Hinterlands "Shaol'watha" lvl 47 count 46 lap 1064 yield 36.8 levels 47-47 respawn 300 beasts 2926:46 at 72.5,64.0 78.8,52.1 77.3,48.4 62.6,41.9 58.7,48.5 57.7,51.7 57.6,54.8 66.5,61.7
+  area Dustwallow Marsh "Theramore Isle" near lvl 42 count 94 lap 1643 yield 46.8 levels 39-42 only Alliance respawn 300 beasts 4400:43,4399:42,4398:9 at 61.8,66.2 62.3,63.8 62.5,54.9 60.9,45.6 57.1,50.5 56.6,51.2 56.4,60.7 56.9,63.1
+  area Azshara "Timbermaw Hold" lvl 49 count 22 lap 614 yield 16.9 levels 48-48 respawn 300 beasts 6377:22 at 35.4,44.8 40.8,42.8 48.3,34.6 41.7,26.8 34.6,44.6
+  area Swamp of Sorrows "Sorrowmurk" lvl 39 count 118 lap 1986 yield 38.9 levels 39-39 only Alliance respawn 300 beasts 768:118 at 86.4,67.6 89.1,65.1 93.4,45.4 93.3,38.3 89.4,25.7 85.2,16.3 83.5,15.5 75.9,25.4 75.5,27.2 80.9,59.8
+  area Swamp of Sorrows "The Harborage" lvl 36 count 27 lap 686 yield 4.8 levels 35-36 only Alliance respawn 300 beasts 767:17,1084:10 at 15.9,61.7 23.2,62.0 34.5,34.5 35.1,31.8 35.7,29.0 32.4,27.8 26.6,32.4 13.3,46.5 11.0,60.7
+  area Dustwallow Marsh "Witch Hill" lvl 36 count 61 lap 1505 yield 9.0 levels 35-36 only Alliance respawn 300 beasts 4396:19,4351:17,4352:13,4341:12 at 64.4,39.4 65.7,30.8 65.8,25.2 53.7,10.5 46.2,15.0 44.0,18.1 44.3,20.4 44.5,20.8 59.9,35.8
+  area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 42.2 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
+  area Swamp of Sorrows "Misty Reed Strand" lvl 39 count 120 lap 2014 yield 39.6 levels 39-39 only Horde respawn 300 beasts 768:120 at 82.2,83.5 86.7,80.0 89.6,74.3 95.3,43.4 92.2,37.3 80.5,56.6 79.3,62.9 79.1,70.6 79.3,79.8 80.0,83.4
+  area Dustwallow Marsh "Witch Hill" lvl 37 count 99 lap 1958 yield 21.3 levels 35-37 only Horde respawn 300 beasts 4396:47,4397:31,4351:9,4352:7,4341:5 at 64.2,39.6 66.3,31.1 66.6,28.5 64.9,18.5 63.8,16.1 57.9,5.5 48.6,15.5 48.5,17.5 48.9,20.3 59.6,36.0
+  area Swamp of Sorrows "The Harborage" near lvl 36 count 62 lap 1464 yield 11.8 levels 35-36 only Horde respawn 300 beasts 767:42,1084:20 at 26.6,65.8 56.8,45.3 58.2,43.8 54.5,38.1 40.8,29.7 31.5,27.5 25.5,32.9 13.3,46.3 15.7,61.2
+  auction 4304 x104
+
+step Get 8 Silken Thread
+  when spec 10660
+  when !knows 10660
+  only Horde
+  tip For 2 Nightscape Pants.
+  buy 4291 x8 nearest
+
+step Get 8 Heavy Silken Thread
+  when spec 10660
+  when !knows 10660
+  only Horde
+  tip For 2 Nightscape Boots.
+  buy 8343 x8 nearest
+
+step Get 72 Turtle Scales
+  when spec 10660
+  when !knows 10660
+  only Horde
+  tip For 2 Turtle Scale Helms.
+  collect 8167 x72 gather Skinning 225
+  area Dustwallow Marsh "Theramore Isle" near lvl 42 count 94 lap 1643 yield 7.1 levels 39-42 only Alliance respawn 300 beasts 4400:43,4399:42,4398:9 at 61.8,66.2 62.3,63.8 62.5,54.9 60.9,45.6 57.1,50.5 56.6,51.2 56.4,60.7 56.9,63.1
+  area The Hinterlands "Shaol'watha" near lvl 49 count 19 lap 571 yield 2.1 levels 49-49 only Alliance respawn 300 beasts 2505:19 at 85.4,56.1 85.9,41.0 82.3,36.8 81.4,37.9 80.6,44.5 81.1,51.3 83.0,54.1
+  area Un'Goro Crater "The Marshlands" lvl 49 count 67 lap 1406 yield 4.4 levels 48-49 respawn 300 beasts 6505:37,6506:20,6507:10 at 61.2,83.0 68.4,79.7 71.1,57.9 70.1,55.1 66.6,50.6 63.5,50.8 62.6,53.6 56.7,77.9 57.8,80.9 59.4,82.7
+  area Feralas "Ruins of Isildien" lvl 43 count 37 lap 829 yield 2.4 levels 41-43 respawn 300 beasts 5260:14,5300:11,5268:6,5292:6 at 56.8,64.6 61.7,61.8 61.3,60.0 56.4,55.9 55.8,55.9 55.3,56.0 54.5,60.9 54.6,61.7 55.3,63.7
+  area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 6.8 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
+  area The Hinterlands "The Overlook Cliffs" lvl 49 count 32 lap 843 yield 3.5 levels 49-49 only Horde respawn 300 beasts 2505:32 at 77.2,87.6 86.7,61.3 85.6,54.1 82.0,51.8 81.6,51.9 73.9,68.6 74.1,71.6 75.9,85.1
+  auction 8167 x72
+
+step Get 4 Wildvine
+  when spec 10660
+  when !knows 10660
+  only Horde
+  tip For Wild Leather Boots.
+  collect 8153 x4 nearest gather levels 39-48
+  auction 8153 x4
+
+step Learn Nightscape Pants
+  when spec 10660
+  when !knows 10660
+  when !knows 10548
+  only Horde
+  learn 10548 npc 11097,11098
+
+step Craft 2 Nightscape Pants
+  when spec 10660
+  when !knows 10660
+  when !has 8193 x2
+  only Horde
+  craft 10548 x2
+
+step Learn Nightscape Boots
+  when spec 10660
+  when !knows 10660
+  when !knows 10558
+  only Horde
+  learn 10558 npc 11097,11098
+
+step Craft 2 Nightscape Boots
+  when spec 10660
+  when !knows 10660
+  when !has 8197 x2
+  only Horde
+  craft 10558 x2
+
+step Learn Turtle Scale Helm
+  when spec 10660
+  when !knows 10660
+  when !knows 10552
+  only Horde
+  learn 10552 npc 11097,11098
+
+step Craft 2 Turtle Scale Helms
+  when spec 10660
+  when !knows 10660
+  when !has 8191 x2
+  only Horde
+  craft 10552 x2
+
+step Learn Turtle Scale Bracers
+  when spec 10660
+  when !knows 10660
+  when !knows 10518
+  only Horde
+  learn 10518 npc 11097,11098
+
+step Craft 2 Turtle Scale Bracers
+  when spec 10660
+  when !knows 10660
+  when !has 8198 x2
+  only Horde
+  craft 10518 x2
+
+step Hand in Wild Leather Boots
+  when spec 10660
+  when !knows 10660
+  only Horde
+  turnin 2858
+
+step Hand in Wild Leather Leggings
+  when spec 10660
+  when !knows 10660
+  only Horde
+  turnin 2859
+
+step Accept Master of the Wild Leather
+  when spec 10660
+  when !knows 10660
+  only Horde
+  accept 2860
+
+step Hand in Master of the Wild Leather
+  when spec 10660
+  when !knows 10660
+  only Horde
+  turnin 2860
+
+step Accept Tribal Leatherworking
+  when spec 10660
+  when !knows 10660
+  only Horde
+  accept 5148
+
+step Get 22 Thick Leather
+  when spec 10660
+  when !knows 10660
+  only Horde
+  tip For 1 Wild Leather Vest.
+  collect 4304 x22 gather Skinning 200
+  area Un'Goro Crater "The Marshlands" lvl 50 count 85 lap 1675 yield 60.3 levels 48-50 respawn 300 beasts 6505:30,6508:20,6507:18,6506:17 at 64.7,80.3 68.1,79.9 72.4,61.3 73.1,49.7 73.1,49.3 66.6,46.9 63.9,46.6 62.1,49.4 57.8,77.0 61.0,79.9
+  area The Hinterlands "Shaol'watha" lvl 47 count 46 lap 1064 yield 36.8 levels 47-47 respawn 300 beasts 2926:46 at 72.5,64.0 78.8,52.1 77.3,48.4 62.6,41.9 58.7,48.5 57.7,51.7 57.6,54.8 66.5,61.7
+  area Dustwallow Marsh "Theramore Isle" near lvl 42 count 94 lap 1643 yield 46.8 levels 39-42 only Alliance respawn 300 beasts 4400:43,4399:42,4398:9 at 61.8,66.2 62.3,63.8 62.5,54.9 60.9,45.6 57.1,50.5 56.6,51.2 56.4,60.7 56.9,63.1
+  area Azshara "Timbermaw Hold" lvl 49 count 22 lap 614 yield 16.9 levels 48-48 respawn 300 beasts 6377:22 at 35.4,44.8 40.8,42.8 48.3,34.6 41.7,26.8 34.6,44.6
+  area Swamp of Sorrows "Sorrowmurk" lvl 39 count 118 lap 1986 yield 38.9 levels 39-39 only Alliance respawn 300 beasts 768:118 at 86.4,67.6 89.1,65.1 93.4,45.4 93.3,38.3 89.4,25.7 85.2,16.3 83.5,15.5 75.9,25.4 75.5,27.2 80.9,59.8
+  area Swamp of Sorrows "The Harborage" lvl 36 count 27 lap 686 yield 4.8 levels 35-36 only Alliance respawn 300 beasts 767:17,1084:10 at 15.9,61.7 23.2,62.0 34.5,34.5 35.1,31.8 35.7,29.0 32.4,27.8 26.6,32.4 13.3,46.5 11.0,60.7
+  area Dustwallow Marsh "Witch Hill" lvl 36 count 61 lap 1505 yield 9.0 levels 35-36 only Alliance respawn 300 beasts 4396:19,4351:17,4352:13,4341:12 at 64.4,39.4 65.7,30.8 65.8,25.2 53.7,10.5 46.2,15.0 44.0,18.1 44.3,20.4 44.5,20.8 59.9,35.8
+  area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 42.2 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
+  area Swamp of Sorrows "Misty Reed Strand" lvl 39 count 120 lap 2014 yield 39.6 levels 39-39 only Horde respawn 300 beasts 768:120 at 82.2,83.5 86.7,80.0 89.6,74.3 95.3,43.4 92.2,37.3 80.5,56.6 79.3,62.9 79.1,70.6 79.3,79.8 80.0,83.4
+  area Dustwallow Marsh "Witch Hill" lvl 37 count 99 lap 1958 yield 21.3 levels 35-37 only Horde respawn 300 beasts 4396:47,4397:31,4351:9,4352:7,4341:5 at 64.2,39.6 66.3,31.1 66.6,28.5 64.9,18.5 63.8,16.1 57.9,5.5 48.6,15.5 48.5,17.5 48.9,20.3 59.6,36.0
+  area Swamp of Sorrows "The Harborage" near lvl 36 count 62 lap 1464 yield 11.8 levels 35-36 only Horde respawn 300 beasts 767:42,1084:20 at 26.6,65.8 56.8,45.3 58.2,43.8 54.5,38.1 40.8,29.7 31.5,27.5 25.5,32.9 13.3,46.3 15.7,61.2
+  auction 4304 x22
+
+step Get 4 Wildvine
+  when spec 10660
+  when !knows 10660
+  only Horde
+  tip For 1 Wild Leather Vest.
+  collect 8153 x4 nearest gather levels 39-48
+  auction 8153 x4
+
+step Get 2 Thick Hides
+  when spec 10660
+  when !knows 10660
+  only Horde
+  tip For 2 Cured Thick Hides.
+  auction 8169 x2
+
+step Get 2 Deeprock Salt
+  when spec 10660
+  when !knows 10660
+  only Horde
+  tip For 2 Cured Thick Hides.
+  collect 8150 x2 nearest gather levels 37-58
+  auction 8150 x2
+
+step Learn Cured Thick Hide
+  when spec 10660
+  when !knows 10660
+  when !knows 10482
+  only Horde
+  learn 10482 npc 11097,11098
+
+step Craft 2 Cured Thick Hides
+  when spec 10660
+  when !knows 10660
+  when !has 8172 x2
+  only Horde
+  craft 10482 x2
+
+step Use Pattern: Wild Leather Vest
+  when spec 10660
+  when !knows 10660
+  when !knows 10544
+  only Horde
+  use 8404
+
+step Craft 1 Wild Leather Vest
+  when spec 10660
+  when !knows 10660
+  when !has 8211 x1
+  only Horde
+  craft 10544 x1
+
+step Use Pattern: Wild Leather Helmet
+  when spec 10660
+  when !knows 10660
+  when !knows 10546
+  only Horde
+  use 8405
+
+step Craft 1 Wild Leather Helmet
+  when spec 10660
+  when !knows 10660
+  when !has 8214 x1
+  only Horde
+  craft 10546 x1
+
+step Hand in Tribal Leatherworking
+  when spec 10660
+  when !knows 10660
+  only Horde
+  turnin 5148
+
 section Leatherworking 235-265
 
 step Get 288 Rugged Leather

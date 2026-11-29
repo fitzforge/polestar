@@ -5,10 +5,14 @@
 //   <case>-mm-<scale>    the minimap at UI scale 1 and 0.64: the hollow rings over the zone's painting (a stand-in for
 //                        the minimap's ground: the studio has no minimap tiles), some with a tracking blip inside
 //                        (gold dots, simulated: the game draws them)
-//   <case>-window        the guide window on the step (polestar look), and -compact
-//   arrow-rest           the arrow resting in Red Cloud Mesa: the profession's glyph and the roam line
+//   <case>-window        the guide window on the step (polestar look) at 340 px, -window-260 at its narrowest,
+//                        -atlas and -atlas-260 the same in Atlas, and -compact
+//   arrow-approach       the arrow on the way to the Mining step's picked area: the step's row's words and the place
+//   arrow-rest           the arrow resting inside that area: the profession's glyph and the roam line
+//   journey              the guide window's journey to that area from Thunder Bluff: its header in the row's words
 // Cases: mulgore-copper (Mining's Copper step), durotar-herbs (Herbalism's first step, in Durotar), skinning (the
-// Skinning guide's first step), smith-get (Blacksmithing's Rough Stone with the Mine it way picked).
+// Skinning guide's first step), smith-get (Blacksmithing's Rough Stone with the Mine it way picked), fishing (the
+// Fishing guide's first water).
 // Studio shot names: node-spawns/<case>-<shot>.
 
 const skins = require('./skins');
@@ -57,6 +61,8 @@ const CASES = {
 	'smith-get': OPEN({ guide: 'forever/professions/blacksmithing', title: 'Get', t: 'collect', at: [1412, 45.5, 80.5, 'Mulgore', 'Red Cloud Mesa'],
 		skills: [[BLACKSMITHING, 'Blacksmithing', 1], [MINING, 'Mining', 20]],
 		extra: 'Polestar.Materials.SetWay("forever/professions/blacksmithing", 2835, "gather")' }),
+	fishing: OPEN({ guide: 'forever/professions/fishing', title: 'Fish', at: [1412, 44.0, 63.0, 'Mulgore', 'Stonebull Lake'],
+		skills: [[356, 'Fishing', 1]] }),
 };
 
 const SCALE = (s) => `UIParent:SetScale(${s})
@@ -132,7 +138,7 @@ stub.advance(0.5)`;
 const shots = {};
 const look = skins.pick('polestar', null);
 // Where the minimap shots stand: among the step's spawns (the window's and the map's shots stand in the area).
-const MM_AT = { 'mulgore-copper': [1412, 52.0, 86.0], 'durotar-herbs': [1411, 44.0, 62.0], skinning: [1412, 48.0, 64.0], 'smith-get': [1412, 52.0, 86.0] };
+const MM_AT = { 'mulgore-copper': [1412, 52.0, 86.0], 'durotar-herbs': [1411, 44.0, 62.0], skinning: [1412, 48.0, 64.0], 'smith-get': [1412, 52.0, 86.0], fishing: [1412, 44.0, 63.0] };
 const MOVE = ([map, x, y]) => `stub.world.moveTo(${map}, ${x}, ${y})
 stub.advance(0.5)
 Polestar.Nav.layers.Update()
@@ -140,23 +146,66 @@ stub.advance(0.5)`;
 for (const [name, lua] of Object.entries(CASES)) {
 	const map = name === 'durotar-herbs' ? 1411 : 1412;
 	shots[`${name}-map`] = { title: `${name}: the world map, every spawn of the step's kinds`, capture: ['WorldMapFrame'], lua: `${look}\n${lua}\n${MAP(map)}` };
+	// Fishing's pools: Mulgore has none, the Barrens' coast and oases many.
+	if (name === 'fishing') shots[`${name}-map-barrens`] = { title: 'fishing: the Barrens map, every pool', capture: ['WorldMapFrame'], lua: `${look}\n${lua}\n${MAP(1413)}` };
 	for (const [tag, s] of [['100', 1], ['064', 0.64]]) {
 		shots[`${name}-mm-${tag}`] = {
 			title: `${name}: the minimap at UI scale ${s}, the rings over the zone's painting, simulated blips`,
 			capture: ['Minimap'], pad: 12, lua: `${look}\n${lua}\n${MOVE(MM_AT[name])}\n${SCALE(s)}\n${GROUND}`,
 		};
 	}
-	shots[`${name}-window`] = { title: `${name}: the guide window on the step`, capture: ['PolestarGuideFrame'], lua: `${look}\n${lua}` };
+	// The window at its default width (340) and its narrowest (260), polestar and Atlas: the spawns line keeps one line.
+	const ATLAS = `${skins.loadSkin('Polestar_Skins')}\nPolestar.Set("ui.layout", "atlas")\nstub.advance(0.5)`;
+	const WIDTH = (w) => `Polestar.Set("ui.width", ${w})\nstub.advance(0.5)\nPolestar.UI.GuideFrame.Layout()\nstub.advance(0.5)`;
+	for (const [tag, w] of [['', 340], ['-260', 'Polestar.UI.MIN_WIDTH']]) {
+		shots[`${name}-window${tag}`] = { title: `${name}: the guide window on the step (${tag ? 'narrowest' : 'default width'})`, capture: ['PolestarGuideFrame'], lua: `${look}\n${lua}\n${WIDTH(w)}` };
+		shots[`${name}-atlas${tag}`] = {
+			title: `${name}: the guide window on the step, Atlas (${tag ? 'narrowest' : 'default width'})`, capture: ['PolestarGuideFrame', 'PolestarGuideFrameCards'],
+			lua: `${look}\n${ATLAS}\n${lua}\n${WIDTH(w)}`,
+		};
+	}
 	shots[`${name}-compact`] = {
 		title: `${name}: the guide window on the step, compact`, capture: ['PolestarGuideFrame'],
 		lua: `${look}\n${lua}\nPolestar.Set("ui.compact", true)\nstub.advance(0.5)\nPolestar.UI.GuideFrame.Layout()\nstub.advance(0.5)`,
 	};
 }
-// The arrow resting in Red Cloud Mesa (its subzone): the Mining glyph and the roam line.
-shots['arrow-rest'] = {
-	title: 'The arrow resting in Red Cloud Mesa: the profession\'s glyph, "Roam Red Cloud Mesa for …", "Veins show on your minimap"',
+// The arrow on the way to the Mining step's picked area: "Mine Copper Veins in <area>", the step's row's words.
+shots['arrow-approach'] = {
+	title: 'The arrow on the way to the picked area: the action row\'s words and the place',
 	capture: ['PolestarNavArrow'], pad: 30,
 	lua: `${look}\n${CASES['mulgore-copper']}\nPolestar.Set("ui.reduceMotion", true)\nstub.advance(2)`,
+};
+// The arrow resting inside that area (the player in its subzone): the Mining glyph in the dial (Reduce Motion holds
+// its swell still) and the roam line, "Roam <area> for Copper Veins" over "Veins show on your minimap".
+shots['arrow-rest'] = {
+	title: 'The arrow resting in the picked area: the profession\'s glyph, "Roam <area> for …", "Veins show on your minimap"',
+	capture: ['PolestarNavArrow'], pad: 30,
+	lua: `${look}\n${CASES['mulgore-copper']}\nPolestar.Set("ui.reduceMotion", true)
+do
+	local t = Polestar.Nav.GetTarget()
+	local c = assert(t and t.areaCand, "no area target")
+	local w = stub.world
+	-- The studio's client has no AreaTable names (C_Map.GetAreaInfo): the area's subzone is named as the game names it.
+	local areaInfo = C_Map.GetAreaInfo
+	C_Map.GetAreaInfo = function(id) if id == c.aid then return t.place end return areaInfo and areaInfo(id) end
+	w.moveTo(c.map, c.x, c.y); play.syncZone()
+	w.subzone = t.place or c.area or ""
+	stub.advance(1)
+	Polestar.Fire("AREA_CHANGED")
+	stub.advance(2)
+end`,
+};
+// The journey on the way to the Mining step's picked area from Thunder Bluff: its header names the step in its row's
+// words and the place ("To Mine Copper Veins in <area>"), its legs the walks.
+shots.journey = {
+	title: 'The journey to the picked area from Thunder Bluff: "To Mine Copper Veins in <area>" over its legs',
+	capture: ['PolestarGuideFrame'],
+	lua: `${look}\n${CASES['mulgore-copper']}
+stub.world.moveTo(1456, 37.0, 60.0); play.syncZone()
+stub.world.zone, stub.world.subzone = "Thunder Bluff", ""
+stub.advance(3)
+Polestar.UI.GuideFrame.Layout()
+stub.advance(1)`,
 };
 
 module.exports = {
@@ -167,7 +216,9 @@ module.exports = {
 	window: [1440, 690],
 	stubs: skins.stubs,
 	art: skins.art,
-	data: { items: [2770, 2771, 2835, 2447, 765, 785, 2449, 2318, 2934] },
+	// The kinds' items (their icons mark the zone maps): ores, herbs, leathers, the Barrens' pools' fish; Fishing's row
+	// item (Raw Brilliant Smallfish). The professions' spells: the skill lines wear their icons (UI.ProfessionIcon).
+	data: { spells: [2575, 2366, 8613, 7620, 2018], items: [2770, 2771, 2835, 2447, 765, 785, 2449, 2318, 2934, 6359, 6256, 6358, 21071, 6522, 6291] },
 	capture: ['PolestarGuideFrame'],
 	shots,
 };

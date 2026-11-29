@@ -619,7 +619,8 @@ GF.Part(function(GF)
 		if item and (t == "collect" or t == "buy" or t == "auction" or t == "use" or t == "equip") then
 			return C.ItemIcon and C.ItemIcon(item) or nil
 		end
-		if (t == "cast" or t == "buff") and type(goal.spell) == "number" then return C.SpellIcon and C.SpellIcon(goal.spell) or nil end
+		-- A cast, an aura, or a specialisation to pick: the spell's own icon.
+		if (t == "cast" or t == "buff" or t == "spec") and type(goal.spell) == "number" then return C.SpellIcon and C.SpellIcon(goal.spell) or nil end
 		-- A rank row ("Learn Journeyman Mining") wears the trainer glyph (the verb's): the profession's icon is the
 		-- skill line's alone.
 		if t == "goto" then return GF.StationArt(goal) end
@@ -1240,6 +1241,12 @@ GF.Part(function(GF)
 		-- A skin's own column at the edge (r.psRightMin, Atlas's count) comes
 		-- before Skip and Share, so they sit left of it, not on it.
 		if r.psRightMin and r.psRightMin > right and (r.Skip:IsShown() or r.Share:IsShown()) then right = r.psRightMin end
+		-- A skin's own count column at the edge (r.psSkinCount, Atlas's) comes before Skip and Share, so they sit left
+		-- of it, never on it (a region's button there moves the count left of itself, below).
+		local sc = r.psSkinCount
+		if sc and sc:IsShown() and (r.Skip:IsShown() or r.Share:IsShown()) then
+			right = max(right, max(r.psSkinCountInset or 0, r.psButtonRight or 0) + math.ceil(sc:GetUnboundedStringWidth()) + 8)
+		end
 		if r.Skip:IsShown() then
 			r.Skip:ClearAllPoints()
 			r.Skip:SetPoint("TOPRIGHT", r, "TOPRIGHT", -(right - 4), -3 - ROW_PAD)
@@ -1268,7 +1275,6 @@ GF.Part(function(GF)
 			c:SetPoint("RIGHT", r, "RIGHT", -(right - 4), 0)
 			right = right + math.ceil(c:GetUnboundedStringWidth()) + 8
 		end
-		local sc = r.psSkinCount
 		if sc and sc:IsShown() then
 			local inset = max(r.psSkinCountInset or 0, r.psButtonRight or 0)
 			sc:ClearAllPoints()
@@ -4563,7 +4569,14 @@ GF.Part(function(GF)
 			GF.ApplyAll()
 		end)
 
-		ns.On("GUIDE_CHANGED", whenReady(GF.Render))
+		-- A tab switch's GUIDE_CHANGED has its STEP_CHANGED right after it
+		-- (Engine.StepChangeFollows): one draw, for that (the first drew the
+		-- whole window for nothing: about 120 KiB a switch).
+		ns.On("GUIDE_CHANGED", whenReady(function()
+			local E = Engine()
+			if E and E.StepChangeFollows and E.StepChangeFollows() then return end
+			GF.Render()
+		end))
 		ns.On("STEP_CHANGED", whenReady(GF.Render))
 		ns.On("STEP_UPDATED", whenReady(GF.Update))
 		ns.On("AUCTION_BUYS_CHANGED", whenReady(GF.Refill))

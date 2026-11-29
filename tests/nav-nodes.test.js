@@ -220,29 +220,73 @@ local line = Nodes.StepLine(E.GetStepIndex())
 local f = GF.RegionFrame("get") or GF.RegionFrame("areas")
 local row = f and f.psSpawns
 local listed = row and row:IsShown() and row.Text:GetText() or false
+local glyph = row.Icon:IsShown()
 row.psButton:Click(); stub.advance(0.3)
 local off = Nodes.StepLine(E.GetStepIndex())
-emit({ line = line.text, listed = listed, offText = off.text, shownOff = #Nodes.Selected(), zone = mapOn(1412, 1), saved = "PolestarDB = " .. dump(PolestarDB) })`);
-	assert.equal(first.line, 'Copper spawns on your map and minimap', 'the English node noun dropped: the line says "spawns"');
-	assert.equal(first.listed, 'Copper spawns on your map and minimap', 'under the areas, with its switch');
-	assert.equal(first.offText, 'Copper spawns hidden');
+emit({ line = line.texts, listed = listed, glyph = glyph, offText = off.texts, shownOff = #Nodes.Selected(), zone = mapOn(1412, 1), saved = "PolestarDB = " .. dump(PolestarDB) })`);
+	assert.deepEqual(first.line, ['Copper spawns on your map and minimap', 'Ore spawns on your map and minimap', 'Ore spawns on your map'],
+		'the English node noun dropped ("spawns" says it), then the category, then the short form');
+	assert.equal(first.listed, 'Copper spawns on your map and minimap', 'under the areas, with its switch: the kind fits at the default width');
+	assert.equal(first.glyph, false, 'no mark of its own: its words on the rows\' text column');
+	assert.deepEqual(first.offText, ['Copper spawns hidden', 'Ore spawns hidden']);
 	assert.equal(first.shownOff, 0, 'no markers for either gathering tab');
 	assert.equal(first.zone, 0);
 	const second = run(`open({ "test/mining" }, "test/mining")
-emit({ on = Polestar.Get("nav.gatherNodes"), n = #Nodes.Selected(), text = Nodes.StepLine(E.GetStepIndex()).text })`, first.saved);
+emit({ on = Polestar.Get("nav.gatherNodes"), n = #Nodes.Selected(), text = Nodes.StepLine(E.GetStepIndex()).texts[1] })`, first.saved);
 	assert.equal(second.on, false, 'kept over a reload');
 	assert.equal(second.n, 0);
 	assert.equal(second.text, 'Copper spawns hidden');
 });
 
-test('several kinds read once in English: "Copper and Tin spawns"; Fishing "Fishing pool spawns"', () => {
+test('several kinds read once in English: "Copper and Tin spawns"; past two the category, never "and N more"; Fishing "Fishing pool spawns"; Skinning "Beast spawns"', () => {
 	const out = run(`open({ "test/mining" }, "test/mining")
 E.Goto(2); stub.advance(0.6)
-local tin = Nodes.StepLine(2).text
+local tin = Nodes.StepLine(2).texts
+E.Goto(3); stub.advance(0.6)
+local three = Nodes.StepLine(3).texts
 open({ "test/fishing" }, "test/fishing")
-emit({ tin = tin, fish = Nodes.StepLine(1).text })`);
-	assert.equal(out.tin, 'Copper and Tin spawns on your map and minimap');
-	assert.equal(out.fish, 'Fishing pool spawns on your map and minimap');
+local fish = Nodes.StepLine(1).texts
+open({ "test/skinning" }, "test/skinning")
+emit({ tin = tin, three = three, fish = fish, skin = Nodes.StepLine(1).texts })`);
+	assert.deepEqual(out.tin, ['Copper and Tin spawns on your map and minimap', 'Ore spawns on your map and minimap', 'Ore spawns on your map']);
+	assert.deepEqual(out.three, ['Ore spawns on your map and minimap', 'Ore spawns on your map']);
+	assert.deepEqual(out.fish, ['Fishing pool spawns on your map and minimap', 'Fishing pool spawns on your map']);
+	assert.deepEqual(out.skin, ['Prairie Stalker spawns on your map and minimap', 'Beast spawns on your map and minimap', 'Beast spawns on your map']);
+});
+
+test('the line keeps one line at the narrowest window: the first words that fit beside the switch, which stands in the count column', () => {
+	const out = run(`open({ "test/mining" }, "test/mining")
+local GF = Polestar.UI.GuideFrame
+Polestar.Set("ui.shown", true); stub.advance(0.5)
+-- Mining 30: the Copper and Tin step (2) open.
+Polestar.Compat.GetSkillRank = function(line) if line == 186 then return 30, 300 end return 20, 300 end
+E.Goto(2); stub.advance(0.6); Polestar.Fire("AREA_CHANGED"); stub.advance(0.2)
+local texts = Nodes.StepLine(2).texts
+-- The window's row now: its words, which of its forms they are, the first form that fits its text column.
+local function look()
+	GF.Layout(); stub.advance(0.5)
+	local f = GF.RegionFrame("areas")
+	local row = f and f.psSpawns
+	local b = row.psButton
+	local _, _, _, bx = b:GetPoint(1)
+	local text, at, first = row.Text:GetText(), nil, nil
+	for i, s in ipairs(texts) do
+		if s == text then at = i end
+		row.Text:SetText(s)
+		if not first and math.ceil(row.Text:GetUnboundedStringWidth()) <= row.Text:GetWidth() then first = i end
+	end
+	row.Text:SetText(text)
+	return { at = at or false, first = first or #texts, wraps = row.Text:GetWordWrap(), edge = -bx, h = row:GetHeight(), w = row.Text:GetWidth() }
+end
+local wide = look()
+GF.frame:SetWidth(Polestar.UI.MIN_WIDTH)
+emit({ wide = wide, narrow = look(), n = #texts })`);
+	assert.equal(out.wide.at, out.wide.first, 'the first of its words that fits');
+	assert.equal(out.narrow.at, out.narrow.first, 'the first that fits at the narrowest window too, the last giving way when none does');
+	assert.ok(out.narrow.w < out.wide.w && out.narrow.at >= out.wide.at, 'narrower words for a narrower column');
+	assert.equal(out.narrow.wraps, false, 'one line');
+	assert.equal(out.wide.edge, 10, 'the switch\'s right edge where a row\'s count ends (the count column)');
+	assert.ok(out.wide.h < 40, `a one-line row, not a button's: ${out.wide.h}`);
 });
 
 test('a crafting guide\'s material: its spawns while it is gathered, none while it is bought', () => {

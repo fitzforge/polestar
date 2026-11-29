@@ -181,6 +181,8 @@ Polestar.KindCraft.AREA_ROWS = 4
 cs[1].area, cs[1].map, cs[1].near = "The Golden Plains", 1412, nil
 cs[2].area, cs[2].map, cs[2].near = "Red Cloud Mesa", 1412, nil
 cs[3].area, cs[3].map, cs[3].near = "Bloodhoof Village", 1412, true
+-- A wide window: every line whole (at the default width a long one gives way to a shorter form, a test of its own).
+GF.frame:SetWidth(900)
 Polestar.Fire("AREA_CHANGED"); stub.advance(0.5); GF.Layout(); stub.advance(0.5)
 emit({ herbs = herbs, skins = rows("areas") })`);
 	assert.equal(out.herbs[0].text, 'Mine Copper Veins', 'the action row: what the areas offer');
@@ -194,6 +196,21 @@ emit({ herbs = herbs, skins = rows("areas") })`);
 		['Bloodhoof Village', false, 'Adult Plainstrider and 2 more, level 3-5  ·  safe from 5  ·  3 min'],
 		['Thunder Bluff', false, 'Adult Plainstrider and Prairie Stalker, level 4-5  ·  safe from 5  ·  5 min'],
 	], 'an area that names its beasts says them, two at most; one that does not counts them');
+});
+
+test('a Skinning row names the beasts of the areas it lists, never a far area\'s the step also offers', () => {
+	const out = run('', `local goal = E.GetGuide().steps[1].goals[1]
+goal.skill, goal.skillLine = "Skinning", 393
+local cs = goal.candidates
+cs[3].beasts, cs[1].beasts = "2956:30,2959:20", "2959:12"
+local beasts = { [2956] = "Adult Plainstrider", [2959] = "Prairie Stalker", [1513] = "Mangy Duskbat" }
+Polestar.Names.Npc = function(id) return beasts[id] end
+-- Every area offered (the markers' wants) counts a far zone's bats most.
+E.StepNodeWants = function() return { { line = 393, beasts = { { npc = 1513, count = 500 }, { npc = 2956, count = 30 } } } } end
+AREAS.verb = "skin"
+at(1)
+emit({ row = rows("areas")[1].text })`);
+	assert.equal(out.row, 'Skin Prairie Stalkers and Adult Plainstriders', 'the listed areas\' beasts, the most first (32 and 30), no bats');
 });
 
 test('a gathering guide\'s get step: the item\'s row and its areas right under it, no way row, no Auction House way even with one in the data', () => {
@@ -335,8 +352,51 @@ emit({ hulls = hulls, area = area, shape = E.AreaShape ~= nil })`);
 	assert.equal(out.shape, false, 'the Engine has no area shape to draw');
 });
 
+test('an area of one node or beast says it in the singular: "1 vein", "1 herb", "1 pool", "1 beast"', () => {
+	const out = run('', `local subs = {}
+for _, verb in ipairs({ "mine", "herb", "fish", "skin" }) do
+	AREAS.verb = verb
+	AREAS.list[1].count = 1
+	at(1)
+	local r = rows("areas")[2]
+	subs[verb] = r and r.sub or false
+end
+emit(subs)`);
+	assert.deepEqual([out.mine, out.herb, out.fish, out.skin].map((s) => String(s).split('  ·  ')[0]), ['1 vein', '1 herb', '1 pool', '1 beast']);
+});
+
+test('a Skinning area\'s line keeps one line at the default width (its beasts\' names, else its levels alone, else without "safe from"), two at most at the narrowest', () => {
+	const out = run('', `local beasts = { [3099] = "Durotar Tiger", [3125] = "Scorpid Worker", [3100] = "Elder Mottled Boar" }
+Polestar.Names.Npc = function(id) return beasts[id] end
+AREAS.verb = "skin"
+for _, a in ipairs(AREAS.list) do
+	a.beasts, a.levels, a.here, a.minutes, a.safeFrom = { 3099, 3125, 3100 }, { min = 6, max = 9 }, nil, 12, 8
+end
+AREAS.list[1].count = 138
+local function look()
+	at(1)
+	local out = {}
+	for _, r in ipairs(GF.RegionFrame("areas").List) do
+		if r:IsShown() and r.psArea and r.Sub:IsShown() then
+			local all = {}
+			for i, s in ipairs(r.psSubs or {}) do all[i] = plain(s) end
+			out[#out + 1] = { sub = plain(r.Sub:GetText()), lines = math.floor(r.Sub:GetStringHeight() / r.Sub:GetLineHeight() + 0.5), all = all }
+		end
+	end
+	return out
+end
+local wide = look()
+GF.frame:SetWidth(Polestar.UI.MIN_WIDTH)
+emit({ wide = wide, narrow = look() })`);
+	assert.deepEqual(out.wide[0].all, ['Durotar Tiger and 2 more, level 6-9  ·  safe from 8  ·  12 min', 'level 6-9  ·  safe from 8  ·  12 min', 'level 6-9  ·  12 min'],
+		'the names, then the levels alone, then without "safe from"');
+	for (const r of out.wide) assert.equal(r.lines, 1, `one line at the default width: ${r.sub}`);
+	for (const r of out.narrow) assert.ok(r.lines <= 2, `two lines at most at the narrowest: ${r.sub}`);
+	for (const side of [out.wide, out.narrow]) for (const r of side) assert.ok(r.all.includes(r.sub), `one of its own forms: ${r.sub}`);
+});
+
 // The arrow (Nav/Arrow.lua): resting inside the area, the roam line in the needle's place.
-test('the roam line per profession: Mining, Herbalism, Skinning', () => {
+test('the roam line per profession: Mining, Herbalism, Skinning; a skill step\'s in its row\'s words', () => {
 	const out = run('', `local A = Polestar.Nav.arrow
 local beasts = { [3099] = "Durotar Tiger", [3125] = "Scorpid Worker", [3100] = "Elder Mottled Boar" }
 Polestar.Names.Npc = function(id) return beasts[id] end
@@ -353,7 +413,14 @@ emit({
 	near = two({ name = "Near Razor Hill, Durotar", near = true, place = "Razor Hill", zone = "Durotar", verb = "mine", items = { 2770, 2835 } }),
 	nearHerb = two({ name = "Near Razor Hill, Durotar", near = true, place = "Razor Hill", zone = "Durotar", verb = "herb" }),
 	nearSkin = two({ name = "Near Bloodhoof Village, Mulgore", near = true, place = "Bloodhoof Village", zone = "Mulgore", verb = "skin", levels = { min = 1, max = 3 } }),
+	-- A skill step's: what its action row names (KC.GatherObject), over the area's items or beasts.
+	rowMine = two({ name = "Palemane Rock", verb = "mine", items = { 2770, 2835 }, what = "Copper Veins" }),
+	rowNear = two({ name = "Near Razor Hill, Durotar", near = true, place = "Razor Hill", zone = "Durotar", verb = "mine", items = { 2770 }, what = "Copper Veins" }),
+	rowSkin = two({ name = "Razormane Grounds", verb = "skin", beasts = { 3099, 3125, 3100 }, what = "Durotar Tigers and Mottled Boars" }),
 })`);
+	assert.deepEqual(out.rowMine, ['Roam Palemane Rock for Copper Veins', 'Veins show on your minimap']);
+	assert.deepEqual(out.rowNear, ['Roam near Razor Hill, Durotar, for Copper Veins', 'Veins show on your minimap']);
+	assert.deepEqual(out.rowSkin, ['Roam Razormane Grounds for Durotar Tigers and Mottled Boars', 'Loot, then skin them']);
 	assert.deepEqual(out.near, ['Roam near Razor Hill, Durotar, for Copper Ore and Rough Stone', 'Veins show on your minimap']);
 	assert.deepEqual(out.nearHerb, ['Roam near Razor Hill, Durotar, for herbs', 'Herbs show on your minimap']);
 	assert.deepEqual(out.nearSkin, ['Roam near Bloodhoof Village, Mulgore, for beasts (level 1-3)', 'Loot, then skin them']);
@@ -367,7 +434,7 @@ emit({
 	assert.deepEqual(out.skin3, ['Roam Razormane Grounds for Durotar Tiger and 2 more', 'Loot, then skin them'], 'two names at most');
 });
 
-test('the arrow inside the area: the roam line where "Arrived" would be, wrapped at the label\'s width; written again on AREA_CHANGED', () => {
+test('the arrow inside the area: the roam line where "Arrived" would be, wrapped at the label\'s width, the label on the way giving way; written again on AREA_CHANGED', () => {
 	const out = run('', `local N = Polestar.Nav
 local A = N.arrow
 E.AreaRoam = function() return { name = "Red Cloud Mesa", verb = "mine", items = { 2770 } } end
@@ -382,14 +449,16 @@ N.Sample = function(...)
 end
 A:Refresh(); stub.advance(0.3)
 local p = A.skinParts
-local first = { mode = A.GetMode(), dist = p.distance:GetText(), eta = p.eta:IsShown() and p.eta:GetText() or false, w = p.distance:GetWidth() > 0 }
+local first = { mode = A.GetMode(), dist = p.distance:GetText(), eta = p.eta:IsShown() and p.eta:GetText() or false, w = p.distance:GetWidth() > 0, label = p.label:IsShown() }
 E.AreaRoam = function() return { name = "The Golden Plains", verb = "mine", items = { 2770 } } end
 Polestar.Fire("AREA_CHANGED"); stub.advance(0.3)
 local second = p.distance:GetText()
 roam = false
 A:Refresh(); stub.advance(0.3)
-emit({ first = first, second = second, plain = p.distance:GetText(), mode = A.GetMode() })`);
-	assert.deepEqual(out.first, { mode: 'roam', dist: 'Roam Red Cloud Mesa for Copper Ore', eta: 'Veins show on your minimap', w: true });
+emit({ first = first, second = second, plain = p.distance:GetText(), mode = A.GetMode(), label = p.label:IsShown() })`);
+	assert.deepEqual(out.first, { mode: 'roam', dist: 'Roam Red Cloud Mesa for Copper Ore', eta: 'Veins show on your minimap', w: true, label: false },
+		'the label ("Red Cloud Mesa") would say the place again');
+	assert.equal(out.label, true, 'outside the roam state the label is back');
 	assert.equal(out.second, 'Roam The Golden Plains for Copper Ore');
 	assert.deepEqual([out.mode, out.plain], ['arrived', 'Arrived'], 'outside the roam state: Arrived again');
 });
