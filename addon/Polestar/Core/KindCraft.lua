@@ -709,9 +709,10 @@ M.disenchant = function(view, kind)
 	way("disenchant", st.skill)
 	way("auction", st.auction)
 	way("skip", st.skip)
-	-- The step's action in its title's words ("Disenchant green items until 20") and where its spell is (the " · "
-	-- rest), as a gathering step's action row (KC.GatherTitle); the skill line above already says the skill.
-	local title, where = KC.GatherTitle(view)
+	-- The step's action in its title's words without its "until N" ("Disenchant green items": the count column says
+	-- 4/20) and where its spell is (the " · " rest), as a gathering step's action row (KC.GatherTitle); the skill line
+	-- above already says the skill.
+	local _, where, title = KC.GatherTitle(view)
 	local sg = step.goals[st.skill]
 	return { goal = gv, step = view.index, goalIndex = st.skill, title = title, where = where,
 		skill = KC.SkillName(sg.skillLine) or sg.skill, level = sg.level, count = count, items = items, more = count - #items,

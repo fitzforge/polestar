@@ -1026,7 +1026,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	---------------------------------------------------------------------------
 
 	-- KindCraft's `disenchant` (QoL/DisenchantBag.lua): the step's action, "Disenchant green items until 20  4/20" (no bar:
-	-- the skill line above says the skill), "Pick one way:" after where its spell is, then a row per
+	-- the skill line above says the skill; 4/20 in the count column), where its spell is under it, "Pick one way", then a row per
 	-- way, picked like an option (a radio mark): Disenchant greens you have ("3 in your bags", none: "None in your
 	-- bags" with the goal's note on where greens come from), and while it is the way taken, the first few of them
 	-- (the item's icon and name in its quality's colour, the first marked as the one the quest item button and the
@@ -1109,7 +1109,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			local f = CreateFrame("Frame", nil, parent)
 			f.Goal = regionRow(f)
 			f.Goal:SetScript("OnClick", function() local m = f.psModel; if m then guideTo(m.step, m.goalIndex) end end)
-			f.Ways, f.Items, f.List = {}, {}, {}
+			f.Ways, f.Items, f.Picks, f.List = {}, {}, {}, {}
 			return f
 		end,
 		model = function(view, kind)
@@ -1122,20 +1122,29 @@ ns.UI.GuideFrame.Part(function(GF)
 			for i = #list, 1, -1 do list[i] = nil end
 			local compact = mode == "compact"
 			local r = f.Goal
-			-- The step's action, "Disenchant green items until 20  4/20" (KindCraft's `title`), no bar: the skill line
-			-- above says the skill (GF.SkillRowGoal's `text`, as a gathering step's action row). Untitled: the skill goal.
+			-- The step's action, "Disenchant green items" with 4/20 in the count column (KindCraft's `title`), no bar: the
+			-- skill line above says the skill (GF.SkillRowGoal's `text`, as a gathering step's action row). Untitled: the
+			-- skill goal.
 			local text = m.title or (L["Raise"] .. " " .. tostring(m.skill) .. " " .. format(L["to %d"], m.level))
 			GF.PaintGoalRow(r, GF.SkillRowGoal(r, m.goal, C().SpellIcon and C().SpellIcon(DE_SPELL), text), true)
 			local choices = not compact and #m.ways > 1
-			-- Where the spell is (the title's " · " rest) on its own line, the choice's lead-in under it, so it is not lost with the header.
-			local lead = choices and L["Pick one way:"] or nil
-			local sub = compact and deCount(m) or (lead and m.where and (m.where .. "\n" .. lead)) or lead or (not compact and m.where) or nil
+			-- Where the spell is (the title's " · " rest) on the line under it, so it is not lost with the header; compact:
+			-- how many greens the bags hold.
+			local sub = compact and deCount(m) or m.where or nil
 			UI.SetCounted(r.Sub, sub or "")
 			r.Sub:SetShown(sub ~= nil)
 			r.psIndent = 0
 			list[1] = r
-			local nw, ni = 0, 0
+			local nw, ni, np = 0, 0, 0
 			if not compact then
+				-- "Pick one way": the first line of the ways, on their text column (GF.PickLabel, as a get step's).
+				if choices then
+					np = 1
+					local l = GF.PickLabel(f, 1)
+					l.Text:SetText(L["Pick one way"])
+					l.psIndent = 16
+					list[#list + 1] = l
+				end
 				for _, w in ipairs(m.ways) do
 					nw = nw + 1
 					local wr = deWayRow(f, nw)
@@ -1189,6 +1198,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			end
 			for i = nw + 1, #f.Ways do f.Ways[i]:Hide() end
 			for i = ni + 1, #f.Items do f.Items[i]:Hide() end
+			for i = np + 1, #f.Picks do f.Picks[i]:Hide() end
 		end,
 		layout = function(f, _, width) return layoutList(f, width) end,
 	})
