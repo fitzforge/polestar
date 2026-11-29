@@ -147,7 +147,9 @@ end
 local out = {}
 for verb, rules in pairs(G.VERBS) do
 	local filled = { t = verb }
-	for field, check in pairs(rules) do filled[field] = check(1) and 1 or "x" end
+	-- Each field filled with a value its check takes (a number, a string, or a list of numbers: a spec's `specs`), so
+	-- a goal missing one field is refused for that field alone.
+	for field, check in pairs(rules) do filled[field] = check(1) and 1 or check("x") and "x" or { 1, 2 } end
 	local own = reasonOf(filled)
 	if own then out[#out + 1] = own end
 	for field in pairs(rules) do
