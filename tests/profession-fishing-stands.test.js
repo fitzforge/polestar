@@ -37,7 +37,7 @@ test('every water of both fishing guides carries one fishing stand or more', () 
 	assert.deepEqual(list.filter((w) => !w.stands.length).map((w) => `${w.file} ${w.zone} "${w.name}"`), []);
 });
 
-test('every fishing stand is walkable land within cast range of water (the walking grid)', { skip: hasData && hasGrid ? false : 'no data or walking grid' }, () => {
+test('every fishing stand is walkable land within cast range of water, never on an islet (the walking grid)', { skip: hasData && hasGrid ? false : 'no data or walking grid' }, () => {
 	const { context, zoneName } = require('../tools/lib/professions/gathering/common');
 	const { FLAG } = require('../tools/lib/nav/grid/format');
 	const T = require('../tools/lib/professions/gathering/tables');
@@ -72,6 +72,19 @@ test('every fishing stand is walkable land within cast range of water (the walki
 			let wet = false;
 			for (let r = 2; r <= CAST_RANGE && !wet; r += 2) for (let a = 0; a < 16 && !wet; a++) wet = kind(p.c, p.wx + r * Math.cos((a * Math.PI) / 8), p.wy + r * Math.sin((a * Math.PI) / 8)) === 'water';
 			if (!wet) bad.push(`${w.zone} "${w.name}" ${x},${y}: no water within ${CAST_RANGE} yards`);
+			// Its land reaches past an islet's size (2,400 square yards in 4-yard steps): a player walks there.
+			const seenLand = new Set(['0|0']);
+			const queue = [[0, 0]];
+			for (let q = 0; q < queue.length && seenLand.size < 150; q++) {
+				const [i, j] = queue[q];
+				for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+					const key = `${i + di}|${j + dj}`;
+					if (seenLand.has(key) || kind(p.c, p.wx + (i + di) * 4, p.wy + (j + dj) * 4) !== 'land') continue;
+					seenLand.add(key);
+					queue.push([i + di, j + dj]);
+				}
+			}
+			if (seenLand.size < 150) bad.push(`${w.zone} "${w.name}" ${x},${y}: on an islet (${seenLand.size * 16} square yards)`);
 		}
 	}
 	assert.ok(seen.size > 200, `${seen.size} stands`);

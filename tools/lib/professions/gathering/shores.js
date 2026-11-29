@@ -7,14 +7,17 @@
 // sampled every CELL yards out to SEED_RADIUS: a sample is water where the grid's surface there is a swim surface
 // (nav grid FLAG.SWIM), land where it is walkable and not swum. A land sample with water within CAST yards is a shore
 // point. Each map's shore points are thinned to one per SPACING yards. Seeds far from any water (a track point on the
-// road) give none.
+// road) give none, nor does an islet (land of fewer than ISLET cells, all round by water: the Scuttle Coast's rock
+// 250 yards out at sea), which no player walks to.
 
 const { FLAG } = require('../../nav/grid/format');
 
 const CELL = 4;
 const SEED_RADIUS = 48;
 const CAST = 12;
+const SPACING = 20;
 const SNAP = 2.5;
+const ISLET = 150;
 
 // World point -> map percent in the frame `project.point` uses for map (Era where the map has Era bounds, else live).
 function toMap(project, map, wx, wy) {
@@ -37,6 +40,31 @@ function shores(seeds, project, nav) {
 		kind.set(k, v);
 		return v;
 	};
+	// Whether land cell (gx, gy) lies on an islet: its land (8 ways round) holds fewer than ISLET cells. Every cell a
+	// search reaches shares its answer.
+	const islet = new Map(); // `${c}|${gx}|${gy}` -> true islet, false mainland
+	const onIslet = (c, gx, gy) => {
+		const k0 = `${c}|${gx}|${gy}`;
+		if (islet.has(k0)) return islet.get(k0);
+		const seen = new Set([k0]);
+		const queue = [[gx, gy]];
+		let big = false;
+		for (let q = 0; q < queue.length && !big; q++) {
+			const [x, y] = queue[q];
+			for (let ex = -1; ex <= 1 && !big; ex++) {
+				for (let ey = -1; ey <= 1 && !big; ey++) {
+					const k = `${c}|${x + ex}|${y + ey}`;
+					if (seen.has(k) || classify(c, x + ex, y + ey) !== 1) continue;
+					if (islet.has(k)) big = !islet.get(k);
+					seen.add(k);
+					queue.push([x + ex, y + ey]);
+					if (seen.size >= ISLET) big = true;
+				}
+			}
+		}
+		for (const k of seen) islet.set(k, !big);
+		return !big;
+	};
 	const R = Math.ceil(SEED_RADIUS / CELL);
 	const r = Math.ceil(CAST / CELL);
 	const out = {};
@@ -57,7 +85,7 @@ function shores(seeds, project, nav) {
 					for (let ex = -1; ex <= 1 && solid; ex++) for (let ey = -1; ey <= 1 && solid; ey++) if (classify(p.c, gx + ex, gy + ey) === 2) solid = false;
 					let wet = false;
 					if (solid) for (let ex = -r; ex <= r && !wet; ex++) for (let ey = -r; ey <= r && !wet; ey++) if (ex * ex + ey * ey <= r * r && classify(p.c, gx + ex, gy + ey) === 2) wet = true;
-					found.set(k, wet ? { c: p.c, wx: (gx + 0.5) * CELL, wy: (gy + 0.5) * CELL } : null);
+					found.set(k, wet && !onIslet(p.c, gx, gy) ? { c: p.c, wx: (gx + 0.5) * CELL, wy: (gy + 0.5) * CELL } : null);
 				}
 			}
 		};
