@@ -156,7 +156,8 @@
 --       (Dungeons.DropPoint)
 --   Dungeons.Giver(pq, from, rec?) -> point | nil
 --       a page quest's giver for this character: nil when an item starts it
---       or it starts inside. The page keeps one giver; a quest several NPCs
+--       (not one no source gives, on a quest an NPC or object also starts:
+--       Warlord's Command) or it starts inside. The page keeps one giver; a quest several NPCs
 --       give (Tabetha's Task: the mage trainers of both sides) goes to the
 --       one of the character's side nearest `from` (Lookup.QuestEnd), never
 --       to one of the other side; the page's place when it is the only one.
@@ -256,13 +257,35 @@ local function sideOK(pt, p)
 	return not npc or LK().SideOK(npc.faction, p)
 end
 
+-- The item that starts a quest, in our data: a Codex start's item (`st`), or the page's startItem with its
+-- `start` (`pq`). One no source gives (nothing drops, holds or sells it) on a quest an NPC or object also
+-- starts is not one: that NPC gives the quest. Warlord's Command is given by Warlord Goretooth in Kargath
+-- once Blood and Thunder is handed in, and the data also names Warlord Goretooth's Command, an item nothing
+-- gives; read as an item start, the pick-up guide never took it and the hand-in trip sent players back into
+-- Blackrock Spire for it.
+local function sourced(id)
+	local it = id and ns.Codex and ns.Codex.Item(id)
+	return type(it) == "table" and type(it.sources) == "table" and #it.sources > 0
+end
+local function codexStartItem(st)
+	local id = st and st.item and st.item[1]
+	if id and (#(st.npc or {}) + #(st.object or {})) > 0 and not sourced(id) then return nil end
+	return id
+end
+local function pageStartItem(pq)
+	local id = type(pq.startItem) == "table" and pq.startItem.id or nil
+	local s = pq.start
+	if id and s and (s.kind == "npc" or s.kind == "object") and s.id and not sourced(id) then return nil end
+	return id
+end
+
 function Dungeons.Giver(pq, from, rec)
 	local s = pq.start
-	if pq.startItem or pq.inside or (s and (s.kind == "item" or s.inside)) then return nil end
+	if pageStartItem(pq) or pq.inside or (s and (s.kind == "item" or s.inside)) then return nil end
 	local Lk = LK()
 	rec = rec or (ns.Codex and ns.Codex.Quest(pq.id))
 	local st = rec and rec.start
-	if st and st.item and st.item[1] then return nil end
+	if codexStartItem(st) then return nil end
 	local p = Lk.PlayerInfo()
 	local page = s and (s.kind == "npc" or s.kind == "object") and s.id and located(s) and sideOK(s, p)
 		and { kind = s.kind, id = s.id, name = s.name, map = s.map, x = s.x, y = s.y, f = s.f } or nil
@@ -291,11 +314,11 @@ end
 
 -- The item that starts a page quest -> item id | nil.
 local function startItemOf(pq, rec)
-	if type(pq.startItem) == "table" and pq.startItem.id then return pq.startItem.id end
+	local own = pageStartItem(pq)
+	if own then return own end
 	local s = pq.start
 	if s and s.kind == "item" and s.id then return s.id end
-	local st = rec and rec.start
-	return st and st.item and st.item[1] or nil
+	return codexStartItem(rec and rec.start)
 end
 
 local function byChance(a, b) return (a.chance or 0) > (b.chance or 0) end
@@ -404,7 +427,7 @@ local function errand(r, from, p)
 		return false
 	end
 	local st = r.start
-	if not st or (st.item and st.item[1]) then return false end
+	if not st or codexStartItem(st) then return false end
 	local Lk = LK()
 	local g = Lk.QuestEnd(st, from, p)
 	if not (g and g.spawn and not g.hostile) then return false end

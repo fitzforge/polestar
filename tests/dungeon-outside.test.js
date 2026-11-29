@@ -361,6 +361,51 @@ emit({ a = notes[92401], b = notes[92421], work = notes.work })
 	assert.equal(out.work, 'Bring the limbs back.');
 });
 
+// Warlord's Command (Blackrock Spire, Horde): Warlord Goretooth gives it once Blood and Thunder, a talk with him,
+// is handed in; the data also names Warlord Goretooth's Command as its start item, an item nothing gives.
+const WARLORD = `
+NPCS[9077] = npc(9077, "Warlord Goretooth", 1420, 60, 60)
+NPCS[9568] = { id = 9568, name = "Overlord Wyrmthalak", instance = INSIDE, spawns = {} }
+ITEMS[12563] = { id = 12563, name = "Warlord Goretooth's Command", sources = {} }
+QUESTS[98325] = quest(98325, "Blood and Thunder", 9077, {})
+QUESTS[4903] = quest(4903, "Warlord's Command", 9077, { { type = "kill", id = 9568, count = 1, text = "Overlord Wyrmthalak" } }, { 98325 })
+QUESTS[4903].start.item = { 12563 }
+QUESTS[4974] = quest(4974, "For The Horde!", 9077, { { type = "kill", id = 9568, count = 1, text = "Overlord Wyrmthalak" } }, { 4903 })
+local function wq(id, title, chain)
+	local q = pq(id, title, chain)
+	q.start = { kind = "npc", id = 9077, name = "Warlord Goretooth", map = 1420, x = 60, y = 60 }
+	return q
+end
+local cmd = wq(4903, "Warlord's Command", { 98325 })
+cmd.startItem = { id = 12563, name = "Warlord Goretooth's Command" }
+PAGE.quests = { wq(98325, "Blood and Thunder"), cmd, wq(4974, "For The Horde!", { 98325, 4903 }) }
+index()
+function walk()
+	local out = {}
+	for _, s in ipairs(Polestar.Dungeons.PickupGuide(INSIDE).steps) do
+		for _, g in ipairs(s.goals) do if g.quest and (g.t == "accept" or g.t == "turnin") then out[#out + 1] = g.t .. ":" .. g.quest end end
+	end
+	return out
+end
+`;
+
+test("a start item nothing gives, on a quest an NPC also starts, is no item start: Warlord's Command is taken from Goretooth before the way in", () => {
+	const [out] = run(WARLORD + 'emit(walk())\n');
+	const at = (x) => out.indexOf(x);
+	assert.ok(at('accept:4903') >= 0, `Warlord's Command taken before the way in: ${out.join(' ')}`);
+	assert.ok(at('turnin:98325') >= 0 && at('turnin:98325') < at('accept:4903'), `Blood and Thunder handed in first: ${out.join(' ')}`);
+	assert.equal(at('accept:4974'), -1, 'For The Horde! comes after the run: Warlord\'s Command is done inside');
+});
+
+test('a start item a source gives stays the start: the guide goes for the item, not to the NPC', () => {
+	const [out] = run(WARLORD + `
+NPCS[9100] = mob(9100, "Courier", 1420, 70, 70)
+ITEMS[12563].sources = { { type = "drop", npc = 9100, chance = 100 } }
+emit({ giver = Polestar.Dungeons.Giver(BY_ID[4903], nil, QUESTS[4903]) ~= nil })
+`);
+	assert.equal(out.giver, false, 'an item that drops starts it: no giver');
+});
+
 test("a quest the key's own steps take is not accepted again at its giver (Legends of Maraudon before the Scepter's portal)", () => {
 	const [out] = run(CHAINS_DONE + `
 Polestar.Dungeons.KeySteps = function()
