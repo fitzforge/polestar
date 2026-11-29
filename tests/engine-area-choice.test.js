@@ -470,3 +470,38 @@ emit(r)`, org);
 	assert.equal(hereOf(out.shore, 'Durotar'), true, 'at the shore: you\'re here');
 	assert.equal(here[names.indexOf('Orgrimmar')], 'true', 'in the city\'s canal outline it still says here, ranked last');
 });
+
+// Fitz (try12): the arrow points at a fishing stand, a land point at the water's edge in cast range, never the middle
+// of the lake; "you're here" within 20 yards of a stand. A water's minutes are its best stand's planner cost.
+test('fishing stands: the arrow leads to the planner\'s best stand, rests at the nearest inside; here within 20 yards of one', () => {
+	const LAKE = withMiddle(area(1412, 'Red Cloud Mesa', 1, box(40, 78, 50, 90), ', aid = 404, stands = "40,80;50,88"'));
+	const out = engine([LAKE], { level: 10, at: [1412, 45, 60] }, `
+Polestar.Compat.GetSkillRank = function(line) if line == 356 then return 112, 150 end end
+Polestar.Nav.EstimateTravel = function(from, to)
+	if math.abs(to.x - 50) < 0.2 and math.abs(to.y - 88) < 0.2 then return 120 end -- a road to the far stand
+	return 600
+end
+Polestar.RegisterGuide({ id = "test/stands", pack = "test", title = "Fishing 75-150", category = "Professions", minLevel = 1, maxLevel = 60,
+	sections = { { skill = "Fishing", skillLine = 356, from = 75, to = 150 } }, steps = {
+	{ title = "Fish lakes and coasts until 150", section = 1, goals = {
+		{ t = "skill", skill = "Fishing", skillLine = 356, level = 150, candidates = { ${LAKE} } },
+	} },
+	{ goals = { { t = "level", level = 60 } } },
+} })
+E.SetGuide("test/stands"); stub.advance(0.6)
+local function at()
+	local g = E.GetStepView(1).goals[1]
+	local v = E.AreaChoices(1, 1)
+	return { x = g.x or false, y = g.y or false, here = v and v.list[1] and v.list[1].here or false, minutes = v and v.list[1] and v.list[1].minutes or false }
+end
+local r = {}
+r.away = at()
+w.moveTo(1412, 45, 84); stub.advance(0.6); stub.advance(0.6); r.middle = at() -- in the subzone, 100 yards from a stand
+w.moveTo(1412, 40.2, 80.2); stub.advance(0.6); stub.advance(0.6); r.stand = at() -- at the first stand
+emit(r)`);
+	assert.deepEqual([out.away.x, out.away.y], [50, 88], 'outside: the stand the planner reaches first');
+	assert.equal(out.away.minutes, 2, 'its minutes are that stand\'s planner cost');
+	assert.equal(out.middle.here, false, 'in the subzone but away from the water\'s edge: not here');
+	assert.equal(out.stand.here, true, 'at a stand: here');
+	assert.deepEqual([out.stand.x, out.stand.y], [40, 80], 'inside: the nearest stand');
+});

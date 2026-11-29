@@ -3477,7 +3477,9 @@ local function pickFor(goal)
 	if here then
 		for k = 1, math.min(Own.PLANNED, #list) do
 			local c = list[k]
-			local s = ns.TravelCost(nil, c) -- from where the player stands: flights, the Hearthstone
+			-- From where the player stands: flights, the Hearthstone. A water to its best stand (Own.standFor), the
+			-- point the arrow leads to, so its minutes and its Guide me agree.
+			local s = ns.TravelCost(nil, c.stands and Own.standFor(c, true) or c)
 			if s then cost[c] = s end
 		end
 		table.sort(list, better)
@@ -3733,6 +3735,9 @@ Own.AREA_RESPAWN = { [186] = 300, [182] = 300, [393] = 300, [356] = 300 }
 -- capital's water (CITY_WATERS: the canals, the lakes in the cities) comes after every other water while an
 -- outdoor one is within CITY_TRIP seconds' straight run (players level on the coasts, oases and rivers outside).
 Own.FISH_SHORE, Own.CITY_TRIP, Own.CITY_TIER = 40, 600, 8
+-- A water with fishing stands (the builder's `stands`): the player is at it within FISH_STAND yards of one; the arrow
+-- leads to the one of the STAND_PLANNED nearest that the planner reaches first.
+Own.FISH_STAND, Own.STAND_PLANNED = 20, 4
 Own.CITY_WATERS = { [1453] = true, [1454] = true, [1455] = true, [1456] = true, [1457] = true, [1458] = true }
 -- Whether the trip to an area is safe for the character (Polestar 0.4.4: a level 3 Tauren on Red Cloud Mesa was
 -- sent to Durotar's loop across the Barrens, 10.3k yd through creatures of 10-20): every zone the straight way
@@ -3938,7 +3943,10 @@ function Own.areaInside(goal, c, pc, px, py)
 	local w = Own.areaWorld(c)
 	if not (w and pc == w.c) then return false end
 	local now
-	if c.aid and not c.near and not Own.areaZoneNamed(c) then
+	-- A water with fishing stands: at it only at a stand (the water's edge), whatever the client calls the spot.
+	if c.stands then
+		now = Own.atStand(c, pc, px, py)
+	elseif c.aid and not c.near and not Own.areaZoneNamed(c) then
 		now = Own.inAreaSubzone(c)
 	elseif Own.gatherLine(goal) == 356 then
 		now = Own.atShore(c, w, pc, px, py)
@@ -3970,6 +3978,62 @@ function Own.atShore(c, w, pc, px, py)
 	end
 	local N = ns.Nodes
 	return c.nodes ~= nil and N ~= nil and N.Near ~= nil and N.Near(c.nodes, pc, px, py, Own.FISH_SHORE) or false
+end
+
+-- A water's fishing stands (its `stands`: land at its shore within cast range, the builder's), as world points
+-- { c, wx, wy, map, x, y, f }; nil while the client cannot place them yet.
+Own.areaStandPts = setmetatable({}, { __mode = "k" })
+function Own.areaStands(c)
+	local s = Own.areaStandPts[c]
+	if s ~= nil then return s or nil end
+	if type(c.stands) ~= "string" then return nil end
+	local C = Compat()
+	s = {}
+	for x, y in c.stands:gmatch("(-?[%d%.]+),(-?[%d%.]+)") do
+		local wc, wx, wy = C.MapToWorld(c.map, tonumber(x), tonumber(y), c.f)
+		if not wc then return nil end
+		s[#s + 1] = { c = wc, wx = wx, wy = wy, map = c.map, x = tonumber(x), y = tonumber(y), f = c.f }
+	end
+	Own.areaStandPts[c] = s[1] and s or false
+	return s[1] and s or nil
+end
+
+-- Whether the player stands at one of water c's fishing stands (within FISH_STAND yards): at the water's edge, where
+-- the line reaches the fish.
+function Own.atStand(c, pc, px, py)
+	local r2 = Own.FISH_STAND * Own.FISH_STAND
+	for _, s in ipairs(Own.areaStands(c) or {}) do
+		if s.c == pc and (s.wx - px) ^ 2 + (s.wy - py) ^ 2 <= r2 then return true end
+	end
+	return false
+end
+
+-- The stand of water c the arrow leads to: of the STAND_PLANNED nearest the player in a straight line, the one the
+-- travel planner reaches first (`planned`: ns.TravelCost) or the nearest. Kept per water while the player moves less
+-- than AREA_ENTRY_MOVE yards. -> the stand (map, x, y, f), or nil
+Own.standPick = setmetatable({}, { __mode = "k" })
+function Own.standFor(c, planned)
+	local list = Own.areaStands(c)
+	if not list then return nil end
+	local ok, pc, px, py = pcall(Compat().GetPlayerWorldPosition)
+	if not (ok and pc) then return list[1] end
+	local k = Own.standPick[c]
+	if k and k.pc == pc and k.planned == (planned and true or false) and (px - k.px) ^ 2 + (py - k.py) ^ 2 < Own.AREA_ENTRY_MOVE ^ 2 then return k.s end
+	local near = {}
+	for _, s in ipairs(list) do
+		near[#near + 1] = { s = s, d = s.c == pc and (s.wx - px) ^ 2 + (s.wy - py) ^ 2 or math.huge }
+	end
+	table.sort(near, function(a, b) return a.d < b.d end)
+	local best, cost = near[1].s, nil
+	if planned then
+		for i = 1, math.min(Own.STAND_PLANNED, #near) do
+			local q = near[i].s
+			local t = ns.TravelCost(nil, q)
+			if t and (not cost or t < cost) then best, cost = q, t end
+		end
+	end
+	Own.standPick[c] = { pc = pc, px = px, py = py, planned = planned and true or false, s = best }
+	return best
 end
 
 -- The area a goal's pick chose (pickFor): its current area. The way into it is looked for again.
@@ -4060,8 +4124,15 @@ function Own.areaEntry(goal, c)
 	if not (w and pc) then return c.map, c.x, c.y, c.f end
 	local inside = pc == w.c and Own.areaInside(goal, c, pc, px, py)
 	local e = Own.areaEntries[goal]
-	if e and e.c == c and e.pc == pc and e.inside == inside and (inside or (px - e.px) ^ 2 + (py - e.py) ^ 2 < Own.AREA_ENTRY_MOVE ^ 2) then return e.map, e.x, e.y, e.f end
+	if e and e.c == c and e.pc == pc and e.inside == inside and ((inside and not c.stands) or (px - e.px) ^ 2 + (py - e.py) ^ 2 < Own.AREA_ENTRY_MOVE ^ 2) then return e.map, e.x, e.y, e.f end
 	local map, x, y, f = c.map, c.x, c.y, c.f
+	-- A water with fishing stands: the arrow leads to a stand (the planner's best outside, the nearest inside), never
+	-- the outline's middle or edge.
+	local stand = c.stands and Own.standFor(c, not inside)
+	if stand then
+		Own.areaEntries[goal] = { c = c, pc = pc, px = px, py = py, inside = inside, map = stand.map, x = stand.x, y = stand.y, f = stand.f }
+		return stand.map, stand.x, stand.y, stand.f
+	end
 	if pc == w.c and not inside then
 		local _, bx, by = Own.areaDistance(w, px, py)
 		local dx, dy = w.mx - bx, w.my - by
