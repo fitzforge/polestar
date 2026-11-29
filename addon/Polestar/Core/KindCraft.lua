@@ -661,19 +661,28 @@ end
 -- step's title, one option per `spec` goal for the character, in the step's order ({ goalIndex, spell, name, note:
 -- what it gives, npc, npcName, map: its giver and where, state: the Engine's "picked" | "known" | "other" | nil }),
 -- the step's `either` task, the way of not choosing yet ({ goalIndex, text, on: the player ticked it }), and the
--- step's `note` goal, said once under the options (how lasting the pick is). nil for any other step.
+-- step's `note` goal, said once under the options (how lasting the pick is). nil for any other step. A name that
+-- ends in its profession's ("Dragonscale Leatherworking" under the Leatherworking line) is said without it
+-- ("Dragonscale"): the skill line names the profession once.
 M.choice = function(view, kind)
 	if kind ~= "profession" then return nil end
 	local a = access()
 	local G = a.guide()
 	local step = view and G and G.steps[view.index]
 	if not step then return nil end
+	local sec = G.sections and step.section and G.sections[step.section]
+	local prof = sec and ((sec.skillLine and KC.SkillName(sec.skillLine)) or sec.skill)
+	local function short(name)
+		if type(name) ~= "string" or type(prof) ~= "string" or prof == "" then return name end
+		local s = (name:gsub("%s+" .. prof:gsub("%p", "%%%0") .. "$", ""))
+		return s ~= "" and s or name
+	end
 	local options, covers, skip, note = {}, {}, nil, nil
 	for gi, goal in ipairs(step.goals or {}) do
 		local gv = view.goals and view.goals[gi]
 		if gv and gv.status ~= "na" then
 			if goal.t == "spec" then
-				options[#options + 1] = { goalIndex = gi, spell = goal.spell, name = gv.subject or goal.spellName, note = goal.note, npc = gv.npc,
+				options[#options + 1] = { goalIndex = gi, spell = goal.spell, name = short(gv.subject or goal.spellName), note = goal.note, npc = gv.npc,
 					npcName = gv.npcName, map = gv.map, state = gv.specState }
 				covers[#covers + 1] = gi
 			elseif goal.t == "task" and goal.either then

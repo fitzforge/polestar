@@ -27,19 +27,19 @@ const GUIDE = `{ id = "test/smith", pack = "test", title = "Blacksmithing 1-300"
 		{ title = "Everyone", section = 1, goals = { { t = "task", text = "Go on" } } },
 	} }`;
 
-const run = (body) => runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: `
+const run = (body, guide = GUIDE) => runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: `
 w = stub.world
 w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
 w.moveTo(1429, 48, 42)
 w.setLevel(40)
 Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 12, title = "Test", author = "Test", version = "1", license = "MIT" })
-Polestar.RegisterGuide(${GUIDE})
+Polestar.RegisterGuide(${guide})
 stub.login()
 stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.6)
 Polestar.Set("ui.shown", true)
 local C = Polestar.Compat
 C.SpellIcon = function(id) return "Interface/Icons/spell_" .. tostring(id) end
-C.GetSkillRank = function(line) if line == 164 or line == "Blacksmithing" then return 210, 300 end return nil end
+C.GetSkillRank = function(line) if line == 164 or line == "Blacksmithing" or line == 165 or line == "Leatherworking" then return 210, 300 end return nil end
 local E = Polestar.Engine
 E.SetGuide("test/smith")
 stub.advance(1)
@@ -99,4 +99,15 @@ emit({ live = live, state = state, weapon = weapon, rows = rows() })`);
 	assert.deepEqual({ state: out.state, live: out.live, weapon: out.weapon }, { state: 'picked', live: 3, weapon: true },
 		'Weaponsmith picked: the armorsmith\'s step passes, the weaponsmith\'s is next');
 	assert.equal(out.rows[3].on, true, 'the pick wears the dot');
+});
+
+test('a specialisation named after its profession is said without it: the skill line names Leatherworking once', () => {
+	const LW = '{ 10656, 10658, 10660 }';
+	const guide = GUIDE.replace(/Blacksmithing/g, 'Leatherworking').replace('skillLine = 164', 'skillLine = 165').replace(/\{ 9787, 9788 \}/g, LW)
+		.replace(/spell = 9788, spellName = "Armorsmith"/, 'spell = 10656, spellName = "Dragonscale Leatherworking"')
+		.replace(/spell = 9787, spellName = "Weaponsmith"/, 'spell = 10658, spellName = "Elemental Leatherworking"')
+		.replace(/spell = 9788/g, 'spell = 10656').replace(/spell = 9787/g, 'spell = 10658');
+	const out = run(`GF.Layout(); stub.advance(1)
+emit({ rows = rows() })`, guide);
+	assert.deepEqual(out.rows.filter((r) => r.spellIcon !== undefined && r.sub).map((r) => r.text), ['Dragonscale', 'Elemental']);
 });
