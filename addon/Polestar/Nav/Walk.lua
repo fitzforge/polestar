@@ -1377,6 +1377,7 @@ local function ask(P, pc, px, py, flat, terminal)
 	if X and X.Carried and X.Carried() then return end
 	wanted = false
 	askedAt, failed = GetTime(), false
+	Walk.askX, Walk.askY = px, py
 	cancel()
 	walked.Use(P, pc)
 	if P.Available and not P.Available(pc) then
@@ -1872,8 +1873,13 @@ function Walk.Aim(pc, px, py, goalC, goalX, goalY, handmade, goalZ, stop, checke
 	-- Asked again from where the player stands, his own steps open (walked.Use). (0.4.3 asked again too when a wall
 	-- stood between him and the aim within STRAY; that kept Oben Rageclaw's way out of Ban'ethil Barrow Den from
 	-- leading out, #3449, and is left out until it can tell a barrow's levels apart.)
+	-- Not while the player stands where the last ask started (within FAIL_MOVED yards): the same start and goal
+	-- give the same walk, so a path that begins away from them (a start the maps snap elsewhere: in a building, on
+	-- a ledge) was searched again every ASK_EVERY seconds for as long as they stood there.
 	local every = lastLeft > ASK_FAR and ASK_FAR_EVERY or ASK_EVERY
-	if fstate.off > STRAY and not fstate.sighted and token == nil and not wanted and GetTime() - askedAt >= every then ask(P, pc, px, py) end
+	local ax0, ay0 = Walk.askX, Walk.askY
+	local moved = not ax0 or (px - ax0) * (px - ax0) + (py - ay0) * (py - ay0) > FAIL_MOVED * FAIL_MOVED
+	if moved and fstate.off > STRAY and not fstate.sighted and token == nil and not wanted and GetTime() - askedAt >= every then ask(P, pc, px, py) end
 	return pc, ax, ay, lastLeft
 end
 
