@@ -9537,7 +9537,6 @@ t.guides["forever/professions/fishing"] = (function() return {
 } end)()
 t.guides["forever/professions/fishing-cooking"] = (function() return {
 		["Artisan {skill:185}"] = "{skill:185} de artesano",
-		["Artisan {skill:356}"] = "{skill:356} de artesano",
 		["Buy and read {item:16072} (Expert {skill:185})"] = "Compra y lee {item:16072} ({skill:185} de experto)",
 		["Buy and read {item:16083} (Expert {skill:356})"] = "Compra y lee {item:16083} ({skill:356} de experto)",
 } end)()

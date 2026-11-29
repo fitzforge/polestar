@@ -51,8 +51,6 @@ return {
 	-- Step 9: Get 25 Light Leather
 	-- {item:2318} Light Leather
 	["Get 25 {item:2318}"] = "",
-	-- {spell:3756} Embossed Leather Gloves
-	["For 20 {spell:3756}. 35 more come from your own crafts."] = "",
 
 	-- Step 10: Learn Embossed Leather Gloves
 	-- {spell:3756} Embossed Leather Gloves
@@ -61,14 +59,11 @@ return {
 	-- Step 11: Craft 20 Embossed Leather Gloves until 60
 	-- {spell:3756} Embossed Leather Gloves
 	["Craft 20 {spell:3756} until 60"] = "",
-	["About 20 crafts."] = "",
 
 	-- Step 12: Buy 84 Coarse Thread
 	-- {item:2320} Coarse Thread
 	["Buy 84 {item:2320}"] = "",
-	-- {spell:3756} Embossed Leather Gloves · {spell:3759} Embossed Leather Pants
-	-- plural, as words: Fine Leather Belts = {spell:3763} Fine Leather Belt
-	["For 10 {spell:3756}, 10 {spell:3759} and 22 Fine Leather Belts."] = "",
+	["For the crafts to 150."] = "",
 
 	-- Step 13: Buy 95 Salt
 	["Buy 95 Salt"] = "",
@@ -78,9 +73,6 @@ return {
 	-- Step 14: Buy 72 Fine Thread
 	-- {item:2321} Fine Thread
 	["Buy 72 {item:2321}"] = "",
-	-- {spell:3764} Hillman's Leather Gloves
-	-- plural, as words: Dark Leather Belts = {spell:3766} Dark Leather Belt
-	["For 20 Dark Leather Belts and 8 {spell:3764}."] = "",
 
 	-- Step 15: Buy 20 Gray Dye
 	-- {item:4340} Gray Dye
@@ -91,8 +83,7 @@ return {
 	-- Step 16: Get 90 Light Leather
 	-- {item:2318} Light Leather
 	["Get 90 {item:2318}"] = "",
-	-- {spell:3756} Embossed Leather Gloves · {spell:3759} Embossed Leather Pants
-	["For 10 {spell:3756} and 10 {spell:3759}."] = "",
+	["For the crafts to 80."] = "",
 
 	-- Step 17: Train Journeyman Leatherworking
 	-- {skill:165} Leatherworking
@@ -102,25 +93,24 @@ return {
 	-- Step 18: Learn Embossed Leather Pants
 	-- {spell:3759} Embossed Leather Pants
 	["Learn {spell:3759}"] = "",
-	["For 70-80: taught here now, so no second trip."] = "",
+	["For 70-80: taught now, saving a trip."] = "",
 
 	-- Step 19: Learn Fine Leather Belt
 	-- {spell:3763} Fine Leather Belt
 	["Learn {spell:3763}"] = "",
-	["For 95-105: taught here now, so no second trip."] = "",
+	["For 95-105: taught now, saving a trip."] = "",
 
 	-- Step 20: Learn Embossed Leather Gloves
-	["Taught at 40, before the part of the guide you started from."] = "",
+	["Taught at 40, earlier in the guide."] = "",
 
 	-- Step 21: Craft 10 Embossed Leather Gloves until 70
 	-- {spell:3756} Embossed Leather Gloves
 	["Craft 10 {spell:3756} until 70"] = "",
-	["About 10 crafts."] = "",
 
 	-- Step 22: Craft 10 Embossed Leather Pants until 80
 	-- {spell:3759} Embossed Leather Pants
 	["Craft 10 {spell:3759} until 80"] = "",
-	["About 10 crafts. No points past 75 until Journeyman is trained."] = "",
+	["No points past 75 until Journeyman is trained."] = "",
 
 	-- Step 23: Get 20 Medium Hides
 	-- plural, as words: Medium Hides = {item:4232} Medium Hide
@@ -145,7 +135,7 @@ return {
 	["For 22 Fine Leather Belts."] = "",
 
 	-- Step 27: Learn Fine Leather Belt
-	["Taught at 60, before the part of the guide you started from."] = "",
+	["Taught at 60, earlier in the guide."] = "",
 
 	-- Step 28: Craft 22 Fine Leather Belts · keep 20 for the Dark Leather Belts
 	-- plural, as words: Fine Leather Belts = {spell:3763} Fine Leather Belt · Dark Leather Belts = {spell:3766} Dark Leather Belt
@@ -174,12 +164,12 @@ return {
 	-- Step 33: Learn Cured Heavy Hide
 	-- {spell:3818} Cured Heavy Hide
 	["Learn {spell:3818}"] = "",
-	["For 130-143: taught here now, so no second trip."] = "",
+	["For 130-143: taught now, saving a trip."] = "",
 
 	-- Step 34: Learn Hillman's Leather Gloves
 	-- {spell:3764} Hillman's Leather Gloves
 	["Learn {spell:3764}"] = "",
-	["For 143-150: taught here now, so no second trip."] = "",
+	["For 143-150: taught now, saving a trip."] = "",
 
 	-- Step 35: Craft 8 Heavy Leather · keep it for the shoulders at 150
 	-- {item:4234} Heavy Leather
@@ -194,7 +184,7 @@ return {
 	["For 25 Cured Heavy Hides."] = "",
 
 	-- Step 37: Learn Cured Heavy Hide
-	["Taught at 125, before the part of the guide you started from."] = "",
+	["Taught at 125, earlier in the guide."] = "",
 
 	-- Step 38: Craft 25 Cured Heavy Hides · keep them for the shoulders and gloves
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
@@ -211,7 +201,6 @@ return {
 	-- Step 41: Craft 8 Hillman's Leather Gloves until 150
 	-- {spell:3764} Hillman's Leather Gloves
 	["Craft 8 {spell:3764} until 150"] = "",
-	["About 8 crafts."] = "",
 
 	-- Step 42: Buy 50 Fine Thread
 	-- {item:2321} Fine Thread
@@ -230,7 +219,7 @@ return {
 	-- {item:4234} Heavy Leather
 	["Get 152 {item:4234}"] = "",
 	-- {item:5964} Barbaric Shoulders · {item:5966} Guardian Gloves
-	["For 15 {item:5964} and 10 {item:5966}. 8 more come from your own crafts."] = "",
+	["For 15 {item:5964} and 10 {item:5966}."] = "",
 
 	-- Step 45: Train Expert Leatherworking
 	-- {skill:165} Leatherworking
@@ -244,7 +233,6 @@ return {
 	-- Step 47: Craft 15 Barbaric Shoulders until 165
 	-- {item:5964} Barbaric Shoulders
 	["Craft 15 {item:5964} until 165"] = "",
-	["About 15 crafts."] = "",
 
 	-- Step 48: Learn Guardian Gloves
 	-- {spell:7156} Guardian Gloves
@@ -253,12 +241,12 @@ return {
 	-- Step 49: Learn Barbaric Harness
 	-- {spell:6661} Barbaric Harness
 	["Learn {spell:6661}"] = "",
-	["For 175-185: taught here now, so no second trip."] = "",
+	["For 175-185: taught now, saving a trip."] = "",
 
 	-- Step 50: Craft 10 Guardian Gloves until 175
 	-- {item:5966} Guardian Gloves
 	["Craft 10 {item:5966} until 175"] = "",
-	["About 10 crafts. Orange to 185: more hides? These carry on in place of the harness."] = "",
+	["Orange to 185: they can stand in for the harness."] = "",
 
 	-- Step 51: Get 140 Heavy Leather
 	-- {item:4234} Heavy Leather
@@ -271,7 +259,7 @@ return {
 	["Get 10 Iron Buckles"] = "",
 
 	-- Step 53: Learn Barbaric Harness
-	["Taught at 165, before the part of the guide you started from."] = "",
+	["Taught at 165, earlier in the guide."] = "",
 
 	-- Step 54: Craft 10 Barbaric Harness until 185
 	-- {item:5739} Barbaric Harness
@@ -290,7 +278,6 @@ return {
 	-- Step 57: Craft 22 Nightscape Headbands until 205
 	-- plural, as words: Nightscape Headbands = {item:8176} Nightscape Headband
 	["Craft 22 Nightscape Headbands until 205"] = "",
-	["About 22 crafts."] = "",
 
 	-- Step 58: Buy 144 Silken Thread
 	-- {item:4291} Silken Thread
@@ -307,9 +294,7 @@ return {
 	-- Step 60: Buy 85 Rune Thread
 	-- {item:14341} Rune Thread
 	["Buy 85 {item:14341}"] = "",
-	-- {item:15083} Wicked Leather Gauntlets
-	-- plural, as words: Runic Leather Headbands = {item:15094} Runic Leather Headband
-	["For 36 {item:15083} and 49 Runic Leather Headbands."] = "",
+	["For the crafts to 300."] = "",
 
 	-- Step 61: Get 504 Thick Leather
 	-- {item:4304} Thick Leather
@@ -327,7 +312,7 @@ return {
 	-- Step 64: Craft 36 Nightscape Pants until 235
 	-- {item:8193} Nightscape Pants
 	["Craft 36 {item:8193} until 235"] = "",
-	["About 36 crafts. No points past 225 until Artisan is trained."] = "",
+	["No points past 225 until Artisan is trained."] = "",
 
 	-- Step 65: Get 288 Rugged Leather
 	-- {item:8170} Rugged Leather
@@ -351,7 +336,6 @@ return {
 	-- Step 69: Craft 36 Wicked Leather Gauntlets until 265
 	-- {item:15083} Wicked Leather Gauntlets
 	["Craft 36 {item:15083} until 265"] = "",
-	["About 36 crafts."] = "",
 
 	-- Step 70: Get 686 Rugged Leather
 	-- {item:8170} Rugged Leather
@@ -378,7 +362,7 @@ return {
 	-- Step 74: Craft 49 Runic Leather Headbands until 300
 	-- plural, as words: Runic Leather Headbands = {item:15094} Runic Leather Headband
 	["Craft 49 Runic Leather Headbands until 300"] = "",
-	["About 49 crafts. Yellow from 285, green from 295: short of 300? A few more do it."] = "",
+	["Yellow from 285, green from 295."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["1029 {item:8170} for {item:15564}, {item:15083} and {item:15094}: {skill:393}: beasts of level 48-60. Skin {npc:6369}, {npc:8760}, {npc:6380}, {npc:6379}, {npc:6378} and {npc:6377} here (level 48-60); the {skill:393} guide routes this."] = "1029 {item:8170} для {item:15564}, {item:15083} и {item:15094}: {skill:393}: звери 48-60 уровня. Снимайте шкуры здесь: {npc:6369}, {npc:8760}, {npc:6380}, {npc:6379}, {npc:6378} и {npc:6377} (уровень 48-60); маршрут – в гайде {skill:393}.",

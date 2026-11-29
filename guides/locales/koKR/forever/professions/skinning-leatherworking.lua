@@ -34,8 +34,7 @@ return {
 	-- Step 6: Skin beasts of level 1-10 until Skinning 50
 	-- {skill:393} Skinning
 	["Skin beasts of level 1-10 until {skill:393} 50"] = "",
-	-- {item:2318} Light Leather
-	["This area gives part of what {item:2318} needs; the next one the rest."] = "",
+	["Part of what the next crafts need; the rest after."] = "",
 
 	-- Step 7: Skin beasts of level 1-15 until Skinning 75
 	-- {skill:393} Skinning
@@ -57,216 +56,202 @@ return {
 	-- {skill:165} Leatherworking
 	["They take {skill:165} to about 30."] = "",
 
-	-- Step 11: Skin beasts of level 1-17 until Skinning 100
-	-- {skill:393} Skinning
-	["Skin beasts of level 1-17 until {skill:393} 100"] = "",
-	-- {spell:3816} Cured Light Hide
-	["This area gives part of what {spell:3816} needs; the next one the rest."] = "",
+	-- Step 11: Get 10 Light Hides
+	-- plural, as words: Light Hides = {item:783} Light Hide
+	["Get 10 Light Hides"] = "",
 
-	-- Step 12: Skin beasts of level 8-20 until Skinning 125
-	-- {skill:393} Skinning
-	["Skin beasts of level 8-20 until {skill:393} 125"] = "",
-
-	-- Step 13: Skin beasts of level 13-25 until Skinning 150
-	-- {skill:393} Skinning
-	["Skin beasts of level 13-25 until {skill:393} 150"] = "",
-
-	-- Step 14: Skin beasts for 10 Light Hide
-	-- {item:783} Light Hide
-	["Skin beasts for 10 {item:783}"] = "",
-
-	-- Step 15: Learn Cured Light Hide
+	-- Step 12: Learn Cured Light Hide
 	-- {spell:3816} Cured Light Hide
 	["Learn {spell:3816}"] = "",
 
-	-- Step 16: Train Expert Skinning
-	-- {skill:393} Skinning
-	["Train Expert {skill:393}"] = "",
-
-	-- Step 17: Craft 10 Cured Light Hides · keep them for the pants at 70
+	-- Step 13: Craft 10 Cured Light Hides · keep them for the pants at 70
 	-- plural, as words: Cured Light Hides = {spell:3816} Cured Light Hide
 	["Craft 10 Cured Light Hides · keep them for the pants at 70"] = "",
 	-- {skill:165} Leatherworking
 	["They take {skill:165} to about 40."] = "",
 
-	-- Step 18: Skin beasts for 25 Light Leather
+	-- Step 14: Skin beasts for 25 Light Leather
 	-- {item:2318} Light Leather
 	["Skin beasts for 25 {item:2318}"] = "",
-	-- {spell:3756} Embossed Leather Gloves
-	["For 20 {spell:3756}. 35 more come from your own crafts."] = "",
 
-	-- Step 19: Learn Embossed Leather Gloves
+	-- Step 15: Learn Embossed Leather Gloves
 	-- {spell:3756} Embossed Leather Gloves
 	["Learn {spell:3756}"] = "",
 
-	-- Step 20: Craft 20 Embossed Leather Gloves until 60
+	-- Step 16: Craft 20 Embossed Leather Gloves until 60
 	-- {spell:3756} Embossed Leather Gloves
 	["Craft 20 {spell:3756} until 60"] = "",
-	["About 20 crafts."] = "",
 
-	-- Step 21: Buy 84 Coarse Thread
+	-- Step 17: Buy 84 Coarse Thread
 	-- {item:2320} Coarse Thread
 	["Buy 84 {item:2320}"] = "",
-	-- {spell:3756} Embossed Leather Gloves · {spell:3759} Embossed Leather Pants
-	-- plural, as words: Fine Leather Belts = {spell:3763} Fine Leather Belt
-	["For 10 {spell:3756}, 10 {spell:3759} and 22 Fine Leather Belts."] = "",
+	["For the crafts to 150."] = "",
 
-	-- Step 22: Buy 95 Salt
+	-- Step 18: Buy 95 Salt
 	["Buy 95 Salt"] = "",
 	-- plural, as words: Cured Medium Hides = {spell:3817} Cured Medium Hide · Cured Heavy Hides = {spell:3818} Cured Heavy Hide
 	["For 20 Cured Medium Hides and 25 Cured Heavy Hides."] = "",
 
-	-- Step 23: Buy 72 Fine Thread
+	-- Step 19: Buy 72 Fine Thread
 	-- {item:2321} Fine Thread
 	["Buy 72 {item:2321}"] = "",
-	-- {spell:3764} Hillman's Leather Gloves
-	-- plural, as words: Dark Leather Belts = {spell:3766} Dark Leather Belt
-	["For 20 Dark Leather Belts and 8 {spell:3764}."] = "",
 
-	-- Step 24: Buy 20 Gray Dye
+	-- Step 20: Buy 20 Gray Dye
 	-- {item:4340} Gray Dye
 	["Buy 20 {item:4340}"] = "",
 	-- plural, as words: Dark Leather Belts = {spell:3766} Dark Leather Belt
 	["For 20 Dark Leather Belts."] = "",
 
-	-- Step 25: Skin beasts for 90 Light Leather
+	-- Step 21: Skin beasts of level 1-17 until Skinning 100
+	-- {skill:393} Skinning
+	["Skin beasts of level 1-17 until {skill:393} 100"] = "",
+
+	-- Step 22: Skin beasts for 90 Light Leather
 	-- {item:2318} Light Leather
 	["Skin beasts for 90 {item:2318}"] = "",
-	-- {spell:3756} Embossed Leather Gloves · {spell:3759} Embossed Leather Pants
-	["For 10 {spell:3756} and 10 {spell:3759}."] = "",
+	-- {skill:393} Skinning
+	["For the crafts to 80. {skill:393} 100 to 106 on the way."] = "",
 
-	-- Step 26: Train Journeyman Leatherworking
+	-- Step 23: Train Journeyman Leatherworking
 	-- {skill:165} Leatherworking
 	["Train Journeyman {skill:165}"] = "",
 	["Needs level 10."] = "",
 
-	-- Step 27: Learn Embossed Leather Pants
+	-- Step 24: Learn Embossed Leather Pants
 	-- {spell:3759} Embossed Leather Pants
 	["Learn {spell:3759}"] = "",
-	["For 70-80: taught here now, so no second trip."] = "",
+	["For 70-80: taught now, saving a trip."] = "",
 
-	-- Step 28: Learn Fine Leather Belt
+	-- Step 25: Learn Fine Leather Belt
 	-- {spell:3763} Fine Leather Belt
 	["Learn {spell:3763}"] = "",
-	["For 95-105: taught here now, so no second trip."] = "",
+	["For 95-105: taught now, saving a trip."] = "",
 
-	-- Step 29: Learn Embossed Leather Gloves
-	["Taught at 40, before the part of the guide you started from."] = "",
+	-- Step 26: Learn Embossed Leather Gloves
+	["Taught at 40, earlier in the guide."] = "",
 
-	-- Step 30: Craft 10 Embossed Leather Gloves until 70
+	-- Step 27: Craft 10 Embossed Leather Gloves until 70
 	-- {spell:3756} Embossed Leather Gloves
 	["Craft 10 {spell:3756} until 70"] = "",
-	["About 10 crafts."] = "",
 
-	-- Step 31: Craft 10 Embossed Leather Pants until 80
+	-- Step 28: Craft 10 Embossed Leather Pants until 80
 	-- {spell:3759} Embossed Leather Pants
 	["Craft 10 {spell:3759} until 80"] = "",
-	["About 10 crafts. No points past 75 until Journeyman is trained."] = "",
+	["No points past 75 until Journeyman is trained."] = "",
 
-	-- Step 32: Skin beasts of level 16-30 until Skinning 175
-	-- {skill:393} Skinning
-	["Skin beasts of level 16-30 until {skill:393} 175"] = "",
-	-- {spell:3817} Cured Medium Hide
-	["This area gives part of what {spell:3817} needs; the next one the rest."] = "",
-
-	-- Step 33: Skin beasts of level 18-35 until Skinning 200
-	-- {skill:393} Skinning
-	["Skin beasts of level 18-35 until {skill:393} 200"] = "",
-
-	-- Step 34: Skin beasts for 20 Medium Hide
-	-- {item:4232} Medium Hide
-	["Skin beasts for 20 {item:4232}"] = "",
+	-- Step 29: Get 20 Medium Hides
+	-- plural, as words: Medium Hides = {item:4232} Medium Hide
+	["Get 20 Medium Hides"] = "",
 	-- plural, as words: Cured Medium Hides = {spell:3817} Cured Medium Hide
 	["For 20 Cured Medium Hides."] = "",
 
-	-- Step 35: Learn Cured Medium Hide
+	-- Step 30: Learn Cured Medium Hide
 	-- {spell:3817} Cured Medium Hide
 	["Learn {spell:3817}"] = "",
 
-	-- Step 36: Train Artisan Skinning
-	-- {skill:393} Skinning
-	["Train Artisan {skill:393}"] = "",
-
-	-- Step 37: Craft 20 Cured Medium Hides · keep them for the belts at 105
+	-- Step 31: Craft 20 Cured Medium Hides · keep them for the belts at 105
 	-- plural, as words: Cured Medium Hides = {spell:3817} Cured Medium Hide
 	["Craft 20 Cured Medium Hides · keep them for the belts at 105"] = "",
 	-- {skill:165} Leatherworking
 	["They take {skill:165} to about 95."] = "",
 
-	-- Step 38: Skin beasts for 132 Light Leather
+	-- Step 32: Skin beasts of level 8-20 until Skinning 125
+	-- {skill:393} Skinning
+	["Skin beasts of level 8-20 until {skill:393} 125"] = "",
+
+	-- Step 33: Skin beasts of level 13-25 until Skinning 150
+	-- {skill:393} Skinning
+	["Skin beasts of level 13-25 until {skill:393} 150"] = "",
+
+	-- Step 34: Skin beasts for 132 Light Leather
 	-- {item:2318} Light Leather
 	["Skin beasts for 132 {item:2318}"] = "",
 	-- plural, as words: Fine Leather Belts = {spell:3763} Fine Leather Belt
 	["For 22 Fine Leather Belts."] = "",
 
-	-- Step 39: Learn Fine Leather Belt
-	["Taught at 60, before the part of the guide you started from."] = "",
+	-- Step 35: Learn Fine Leather Belt
+	["Taught at 60, earlier in the guide."] = "",
 
-	-- Step 40: Craft 22 Fine Leather Belts · keep 20 for the Dark Leather Belts
+	-- Step 36: Train Expert Skinning
+	-- {skill:393} Skinning
+	["Train Expert {skill:393}"] = "",
+
+	-- Step 37: Craft 22 Fine Leather Belts · keep 20 for the Dark Leather Belts
 	-- plural, as words: Fine Leather Belts = {spell:3763} Fine Leather Belt · Dark Leather Belts = {spell:3766} Dark Leather Belt
 	["Craft 22 Fine Leather Belts · keep 20 for the Dark Leather Belts"] = "",
 	-- {skill:165} Leatherworking
 	["They take {skill:165} to about 105."] = "",
 
-	-- Step 41: Learn Dark Leather Belt
+	-- Step 38: Learn Dark Leather Belt
 	-- {spell:3766} Dark Leather Belt
 	["Learn {spell:3766}"] = "",
 
-	-- Step 42: Craft 20 Dark Leather Belts until 125
+	-- Step 39: Craft 20 Dark Leather Belts until 125
 	-- plural, as words: Dark Leather Belts = {spell:3766} Dark Leather Belt
 	["Craft 20 Dark Leather Belts until 125"] = "",
 
-	-- Step 43: Skin beasts for 40 Medium Leather
+	-- Step 40: Skin beasts for 40 Medium Leather
 	-- {item:2319} Medium Leather
 	["Skin beasts for 40 {item:2319}"] = "",
 	-- {item:4234} Heavy Leather
 	["For 8 {item:4234}."] = "",
 
-	-- Step 44: Learn Heavy Leather
+	-- Step 41: Learn Heavy Leather
 	-- {spell:20649} Heavy Leather
 	["Learn {spell:20649}"] = "",
 
-	-- Step 45: Learn Cured Heavy Hide
+	-- Step 42: Learn Cured Heavy Hide
 	-- {spell:3818} Cured Heavy Hide
 	["Learn {spell:3818}"] = "",
-	["For 130-143: taught here now, so no second trip."] = "",
+	["For 130-143: taught now, saving a trip."] = "",
 
-	-- Step 46: Learn Hillman's Leather Gloves
+	-- Step 43: Learn Hillman's Leather Gloves
 	-- {spell:3764} Hillman's Leather Gloves
 	["Learn {spell:3764}"] = "",
-	["For 143-150: taught here now, so no second trip."] = "",
+	["For 143-150: taught now, saving a trip."] = "",
 
-	-- Step 47: Craft 8 Heavy Leather · keep it for the shoulders at 150
+	-- Step 44: Craft 8 Heavy Leather · keep it for the shoulders at 150
 	-- {item:4234} Heavy Leather
 	["Craft 8 {item:4234} · keep it for the shoulders at 150"] = "",
 	-- {skill:165} Leatherworking
 	["They take {skill:165} to about 130."] = "",
 
-	-- Step 48: Get 25 Heavy Hides
+	-- Step 45: Get 25 Heavy Hides
 	-- plural, as words: Heavy Hides = {item:4235} Heavy Hide
 	["Get 25 Heavy Hides"] = "",
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
 	["For 25 Cured Heavy Hides."] = "",
 
-	-- Step 49: Learn Cured Heavy Hide
-	["Taught at 125, before the part of the guide you started from."] = "",
+	-- Step 46: Learn Cured Heavy Hide
+	["Taught at 125, earlier in the guide."] = "",
 
-	-- Step 50: Craft 25 Cured Heavy Hides · keep them for the shoulders and gloves
+	-- Step 47: Craft 25 Cured Heavy Hides · keep them for the shoulders and gloves
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
 	["Craft 25 Cured Heavy Hides · keep them for the shoulders and gloves"] = "",
 	-- {skill:165} Leatherworking
 	["They take {skill:165} to about 143."] = "",
 
-	-- Step 51: Skin beasts for 112 Medium Leather
+	-- Step 48: Skin beasts of level 16-30 until Skinning 175
+	-- {skill:393} Skinning
+	["Skin beasts of level 16-30 until {skill:393} 175"] = "",
+
+	-- Step 49: Skin beasts of level 18-35 until Skinning 200
+	-- {skill:393} Skinning
+	["Skin beasts of level 18-35 until {skill:393} 200"] = "",
+
+	-- Step 50: Skin beasts for 112 Medium Leather
 	-- {item:2319} Medium Leather
 	["Skin beasts for 112 {item:2319}"] = "",
 	-- {spell:3764} Hillman's Leather Gloves
 	["For 8 {spell:3764}."] = "",
 
+	-- Step 52: Train Artisan Skinning
+	-- {skill:393} Skinning
+	["Train Artisan {skill:393}"] = "",
+
 	-- Step 53: Craft 8 Hillman's Leather Gloves until 150
 	-- {spell:3764} Hillman's Leather Gloves
 	["Craft 8 {spell:3764} until 150"] = "",
-	["About 8 crafts."] = "",
 
 	-- Step 54: Buy 50 Fine Thread
 	-- {item:2321} Fine Thread
@@ -284,8 +269,6 @@ return {
 	-- Step 56: Skin beasts of level 35-40 until Skinning 225
 	-- {skill:393} Skinning
 	["Skin beasts of level 35-40 until {skill:393} 225"] = "",
-	-- {item:5964} Barbaric Shoulders
-	["This area gives part of what {item:5964} needs; the next one the rest."] = "",
 
 	-- Step 57: Skin beasts of level 35-45 until Skinning 250
 	-- {skill:393} Skinning
@@ -295,7 +278,7 @@ return {
 	-- {item:4234} Heavy Leather
 	["Skin beasts for 152 {item:4234}"] = "",
 	-- {item:5964} Barbaric Shoulders · {item:5966} Guardian Gloves
-	["For 15 {item:5964} and 10 {item:5966}. 8 more come from your own crafts."] = "",
+	["For 15 {item:5964} and 10 {item:5966}."] = "",
 
 	-- Step 59: Train Expert Leatherworking
 	-- {skill:165} Leatherworking
@@ -309,7 +292,6 @@ return {
 	-- Step 61: Craft 15 Barbaric Shoulders until 165
 	-- {item:5964} Barbaric Shoulders
 	["Craft 15 {item:5964} until 165"] = "",
-	["About 15 crafts."] = "",
 
 	-- Step 62: Learn Guardian Gloves
 	-- {spell:7156} Guardian Gloves
@@ -318,12 +300,12 @@ return {
 	-- Step 63: Learn Barbaric Harness
 	-- {spell:6661} Barbaric Harness
 	["Learn {spell:6661}"] = "",
-	["For 175-185: taught here now, so no second trip."] = "",
+	["For 175-185: taught now, saving a trip."] = "",
 
 	-- Step 64: Craft 10 Guardian Gloves until 175
 	-- {item:5966} Guardian Gloves
 	["Craft 10 {item:5966} until 175"] = "",
-	["About 10 crafts. Orange to 185: more hides? These carry on in place of the harness."] = "",
+	["Orange to 185: they can stand in for the harness."] = "",
 
 	-- Step 65: Skin beasts for 140 Heavy Leather
 	-- {item:4234} Heavy Leather
@@ -336,51 +318,46 @@ return {
 	["Get 10 Iron Buckles"] = "",
 
 	-- Step 67: Learn Barbaric Harness
-	["Taught at 165, before the part of the guide you started from."] = "",
+	["Taught at 165, earlier in the guide."] = "",
 
 	-- Step 68: Craft 10 Barbaric Harness until 185
 	-- {item:5739} Barbaric Harness
 	["Craft 10 {item:5739} until 185"] = "",
 
-	-- Step 69: Skin beasts of level 41-50 until Skinning 275
-	-- {skill:393} Skinning
-	["Skin beasts of level 41-50 until {skill:393} 275"] = "",
-	-- {item:8176} Nightscape Headband
-	["This area gives part of what {item:8176} needs; the next one the rest."] = "",
-
-	-- Step 70: Skin beasts for 110 Thick Leather
+	-- Step 69: Skin beasts for 110 Thick Leather
 	-- {item:4304} Thick Leather
 	["Skin beasts for 110 {item:4304}"] = "",
 	-- plural, as words: Nightscape Headbands = {item:8176} Nightscape Headband
 	["For 22 Nightscape Headbands."] = "",
 
-	-- Step 71: Learn Nightscape Headband
+	-- Step 70: Learn Nightscape Headband
 	-- {spell:10507} Nightscape Headband
 	["Learn {spell:10507}"] = "",
 
-	-- Step 72: Craft 22 Nightscape Headbands until 205
+	-- Step 71: Craft 22 Nightscape Headbands until 205
 	-- plural, as words: Nightscape Headbands = {item:8176} Nightscape Headband
 	["Craft 22 Nightscape Headbands until 205"] = "",
-	["About 22 crafts."] = "",
 
-	-- Step 73: Buy 144 Silken Thread
+	-- Step 72: Buy 144 Silken Thread
 	-- {item:4291} Silken Thread
 	["Buy 144 {item:4291}"] = "",
 	-- {item:8193} Nightscape Pants
 	["For 36 {item:8193}."] = "",
 
-	-- Step 74: Buy 36 Black Dye
+	-- Step 73: Buy 36 Black Dye
 	-- {item:2325} Black Dye
 	["Buy 36 {item:2325}"] = "",
 	-- {item:15083} Wicked Leather Gauntlets
 	["For 36 {item:15083}."] = "",
 
-	-- Step 75: Buy 85 Rune Thread
+	-- Step 74: Buy 85 Rune Thread
 	-- {item:14341} Rune Thread
 	["Buy 85 {item:14341}"] = "",
-	-- {item:15083} Wicked Leather Gauntlets
-	-- plural, as words: Runic Leather Headbands = {item:15094} Runic Leather Headband
-	["For 36 {item:15083} and 49 Runic Leather Headbands."] = "",
+	["For the crafts to 300."] = "",
+
+	-- Step 75: Skin beasts of level 41-50 until Skinning 275
+	-- {skill:393} Skinning
+	["Skin beasts of level 41-50 until {skill:393} 275"] = "",
 
 	-- Step 76: Skin beasts for 504 Thick Leather
 	-- {item:4304} Thick Leather
@@ -398,13 +375,11 @@ return {
 	-- Step 79: Craft 36 Nightscape Pants until 235
 	-- {item:8193} Nightscape Pants
 	["Craft 36 {item:8193} until 235"] = "",
-	["About 36 crafts. No points past 225 until Artisan is trained."] = "",
+	["No points past 225 until Artisan is trained."] = "",
 
 	-- Step 80: Skin beasts of level 48-55 until Skinning 300
 	-- {skill:393} Skinning
 	["Skin beasts of level 48-55 until {skill:393} 300"] = "",
-	-- {item:15083} Wicked Leather Gauntlets
-	["This area gives part of what {item:15083} needs; the next one the rest."] = "",
 
 	-- Step 81: Skin beasts for 288 Rugged Leather
 	-- {item:8170} Rugged Leather
@@ -428,7 +403,6 @@ return {
 	-- Step 85: Craft 36 Wicked Leather Gauntlets until 265
 	-- {item:15083} Wicked Leather Gauntlets
 	["Craft 36 {item:15083} until 265"] = "",
-	["About 36 crafts."] = "",
 
 	-- Step 86: Skin beasts for 686 Rugged Leather
 	-- {item:8170} Rugged Leather
@@ -455,5 +429,5 @@ return {
 	-- Step 90: Craft 49 Runic Leather Headbands until 300
 	-- plural, as words: Runic Leather Headbands = {item:15094} Runic Leather Headband
 	["Craft 49 Runic Leather Headbands until 300"] = "",
-	["About 49 crafts. Yellow from 285, green from 295: short of 300? A few more do it."] = "",
+	["Yellow from 285, green from 295."] = "",
 }

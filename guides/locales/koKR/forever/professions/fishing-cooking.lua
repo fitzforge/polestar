@@ -30,232 +30,277 @@ return {
 	-- {item:6529} Shiny Bauble
 	["Buy 1 {item:6529}"] = "",
 	-- {skill:356} Fishing
-	["Some waters here lose fish below {skill:356} 25; a lure adds +25 for ten minutes."] = "",
+	["Some waters here lose fish below {skill:356} 25."] = "",
 
-	-- Step 6: Fish 50 Raw Brilliant Smallfish · Fishing: Professions tab (K by default)
+	-- Step 6: Put a Shiny Bauble on the pole
+	-- {item:6529} Shiny Bauble
+	["Put a {item:6529} on the pole"] = "",
+	-- {skill:356} Fishing
+	["+25 {skill:356} for ten minutes, so no fish get away."] = "",
+
+	-- Step 7: Fish 50 Raw Brilliant Smallfish · Fishing: Professions tab (K by default)
 	-- {item:6291} Raw Brilliant Smallfish · {skill:356} Fishing
 	["Fish 50 {item:6291} · {skill:356}: Professions tab (K by default)"] = "",
 	-- {item:6290} Brilliant Smallfish · {skill:356} Fishing
 	["For 50 {item:6290}. {skill:356} 1 to 75 on the way."] = "",
 
-	-- Step 7: Buy Recipe: Brilliant Smallfish
+	-- Step 8: Buy Recipe: Brilliant Smallfish
 	-- {item:6325} Recipe: Brilliant Smallfish
 	["Buy {item:6325}"] = "",
-	-- {item:6290} Brilliant Smallfish
-	["It teaches {item:6290}."] = "",
+	-- {skill:185} Cooking
+	["The next {skill:185} recipe."] = "",
 
-	-- Step 8: Use Recipe: Brilliant Smallfish
+	-- Step 9: Use Recipe: Brilliant Smallfish
 	-- {item:6325} Recipe: Brilliant Smallfish
 	["Use {item:6325}"] = "",
+	["Using it teaches the recipe."] = "",
 
-	-- Step 9: Go to a cooking fire
+	-- Step 10: Go to a cooking fire
 	["Go to a cooking fire"] = "",
-	-- {item:279981} Basic Campfire Kit
-	["A {item:279981} placed from your bags counts too."] = "",
+	-- {skill:185} Cooking · {item:279981} Basic Campfire Kit
+	["{skill:185} needs a fire or a {item:279981}."] = "",
 
-	-- Step 10: Cook 50 Brilliant Smallfish until Cooking 50
+	-- Step 11: Cook 50 Brilliant Smallfish until Cooking 50
 	-- {item:6290} Brilliant Smallfish · {skill:185} Cooking
 	["Cook 50 {item:6290} until {skill:185} 50"] = "",
-	["About 50 crafts."] = "",
 
-	-- Step 11: Train Journeyman Fishing
+	-- Step 12: Train Journeyman Fishing
 	-- {skill:356} Fishing
 	["Train Journeyman {skill:356}"] = "",
 	["Needs level 10."] = "",
 
-	-- Step 18: Fish 50 Raw Slitherskin Mackerel · Fishing: Professions tab (K by default)
+	-- Step 13: Buy 1 Shiny Bauble
+	-- {skill:356} Fishing
+	["This water loses fish below {skill:356} 25."] = "",
+
+	-- Step 15: Fish 50 Raw Slitherskin Mackerel · Fishing: Professions tab (K by default)
 	-- {item:6303} Raw Slitherskin Mackerel · {skill:356} Fishing
 	["Fish 50 {item:6303} · {skill:356}: Professions tab (K by default)"] = "",
-	-- {item:787} Slitherskin Mackerel · {skill:356} Fishing
-	["For 50 {item:787}. {skill:356} 1 to 53 on the way."] = "",
+	-- {item:787} Slitherskin Mackerel
+	["For 50 {item:787}."] = "",
 
-	-- Step 19: Buy Recipe: Slitherskin Mackerel
+	-- Step 16: Buy Recipe: Slitherskin Mackerel
 	-- {item:6326} Recipe: Slitherskin Mackerel
 	["Buy {item:6326}"] = "",
-	-- {item:787} Slitherskin Mackerel
-	["It teaches {item:787}."] = "",
 
-	-- Step 20: Use Recipe: Slitherskin Mackerel
+	-- Step 17: Use Recipe: Slitherskin Mackerel
 	-- {item:6326} Recipe: Slitherskin Mackerel
 	["Use {item:6326}"] = "",
 
-	-- Step 22: Cook 50 Slitherskin Mackerel until Cooking 50
+	-- Step 19: Cook 50 Slitherskin Mackerel until Cooking 50
 	-- {item:787} Slitherskin Mackerel · {skill:185} Cooking
 	["Cook 50 {item:787} until {skill:185} 50"] = "",
 
-	-- Step 23: Fish until Fishing 75 · Fishing: Professions tab (K by default)
+	-- Step 21: Fish until Fishing 75 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
 	["Fish until {skill:356} 75 · {skill:356}: Professions tab (K by default)"] = "",
-	-- {skill:356} Fishing · {skill:185} Cooking
-	["{skill:356} 53 to 75 where you are: the next {skill:185} stretches' fish come from waters that ask {skill:356} 75."] = "",
+	-- {skill:356} Fishing
+	["{skill:356} 75 first: the next waters need it."] = "",
 
-	-- Step 25: Fish 50 Raw Slitherskin Mackerel · Fishing: Professions tab (K by default)
-	-- {item:787} Slitherskin Mackerel · {skill:356} Fishing
-	["For 50 {item:787}. {skill:356} 1 to 51 on the way."] = "",
-
-	-- Step 30: Fish until Fishing 75 · Fishing: Professions tab (K by default)
-	-- {skill:356} Fishing · {skill:185} Cooking
-	["{skill:356} 51 to 75 where you are: the next {skill:185} stretches' fish come from waters that ask {skill:356} 75."] = "",
-
-	-- Step 32: Fish 25 Raw Longjaw Mud Snapper · Fishing: Professions tab (K by default)
+	-- Step 23: Fish 25 Raw Longjaw Mud Snapper · Fishing: Professions tab (K by default)
 	-- {item:6289} Raw Longjaw Mud Snapper · {skill:356} Fishing
 	["Fish 25 {item:6289} · {skill:356}: Professions tab (K by default)"] = "",
-	-- {item:4592} Longjaw Mud Snapper · {skill:356} Fishing
-	["For 25 {item:4592}. {skill:356} 75 to 98 on the way."] = "",
+	-- {item:4592} Longjaw Mud Snapper
+	["For 25 {item:4592}."] = "",
 
-	-- Step 33: Buy Recipe: Longjaw Mud Snapper
+	-- Step 24: Buy Recipe: Longjaw Mud Snapper
 	-- {item:6328} Recipe: Longjaw Mud Snapper
 	["Buy {item:6328}"] = "",
-	-- {item:4592} Longjaw Mud Snapper
-	["It teaches {item:4592}."] = "",
 
-	-- Step 34: Use Recipe: Longjaw Mud Snapper
+	-- Step 25: Use Recipe: Longjaw Mud Snapper
 	-- {item:6328} Recipe: Longjaw Mud Snapper
 	["Use {item:6328}"] = "",
 
-	-- Step 36: Cook 25 Longjaw Mud Snapper until Cooking 75
+	-- Step 27: Cook 25 Longjaw Mud Snapper until Cooking 75
 	-- {item:4592} Longjaw Mud Snapper · {skill:185} Cooking
 	["Cook 25 {item:4592} until {skill:185} 75"] = "",
-	["About 25 crafts, a point every craft."] = "",
+	["Orange: a point every craft."] = "",
 
-	-- Step 37: Train Journeyman Cooking
+	-- Step 28: Train Journeyman Cooking
 	-- {skill:185} Cooking
 	["Train Journeyman {skill:185}"] = "",
 
-	-- Step 38: Fish 28 Raw Longjaw Mud Snapper · Fishing: Professions tab (K by default)
-	-- {item:6289} Raw Longjaw Mud Snapper · {skill:356} Fishing
-	["Fish 28 {item:6289} · {skill:356}: Professions tab (K by default)"] = "",
-	-- {item:4592} Longjaw Mud Snapper · {skill:356} Fishing
-	["For 28 {item:4592}. {skill:356} 98 to 125 on the way."] = "",
-
-	-- Step 41: Cook 27 Longjaw Mud Snapper until Cooking 100
-	-- {item:4592} Longjaw Mud Snapper · {skill:185} Cooking
-	["Cook 27 {item:4592} until {skill:185} 100"] = "",
-	["About 27 crafts."] = "",
-
-	-- Step 42: Buy 2 Shiny Baubles
-	-- plural, as words: Shiny Baubles = {item:6529} Shiny Bauble
-	["Buy 2 Shiny Baubles"] = "",
-	-- {skill:356} Fishing
-	["Some waters here lose fish below {skill:356} 150; a lure adds +25 for ten minutes."] = "",
-
-	-- Step 43: Fish until Fishing 130 · Fishing: Professions tab (K by default)
+	-- Step 29: Fish until Fishing 130 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
 	["Fish until {skill:356} 130 · {skill:356}: Professions tab (K by default)"] = "",
-	-- {item:4593} Bristle Whisker Catfish
-	["This loop gives part of what {item:4593} needs; the next one the rest."] = "",
+	-- {skill:356} Fishing
+	["{skill:356} 130 first: the next waters need it."] = "",
 
-	-- Step 44: Read Expert Fishing - The Bass and You
+	-- Step 30: Read Expert Fishing - The Bass and You
 	-- {item:16083} Expert Fishing - The Bass and You
 	["Read {item:16083}"] = "",
-	-- {npc:2626} Old Man Heming · {zone:1434} Stranglethorn Vale
-	["{npc:2626} ({zone:1434}) sells it; it needs level 20."] = "",
+	-- {npc:2626} Old Man Heming
+	["{npc:2626} sells it; it needs level 20."] = "",
 	-- {item:16083} Expert Fishing - The Bass and You · {skill:356} Fishing
 	["Buy and read {item:16083} (Expert {skill:356})"] = "{item:16083} 사서 읽기 (숙련 {skill:356})",
 
-	-- Step 45: Fish 53 Raw Bristle Whisker Catfish · Fishing: Professions tab (K by default)
+	-- Step 31: Buy 2 Shiny Baubles
+	-- plural, as words: Shiny Baubles = {item:6529} Shiny Bauble
+	["Buy 2 Shiny Baubles"] = "",
+	-- {skill:356} Fishing
+	["Some waters here lose fish below {skill:356} 150."] = "",
+
+	-- Step 33: Fish 28 Raw Longjaw Mud Snapper · Fishing: Professions tab (K by default)
+	-- {item:6289} Raw Longjaw Mud Snapper · {skill:356} Fishing
+	["Fish 28 {item:6289} · {skill:356}: Professions tab (K by default)"] = "",
+	-- {item:4592} Longjaw Mud Snapper
+	["For 28 {item:4592}."] = "",
+
+	-- Step 36: Cook 27 Longjaw Mud Snapper until Cooking 100
+	-- {item:4592} Longjaw Mud Snapper · {skill:185} Cooking
+	["Cook 27 {item:4592} until {skill:185} 100"] = "",
+
+	-- Step 38: Fish 53 Raw Bristle Whisker Catfish · Fishing: Professions tab (K by default)
 	-- {item:6308} Raw Bristle Whisker Catfish · {skill:356} Fishing
 	["Fish 53 {item:6308} · {skill:356}: Professions tab (K by default)"] = "",
-	-- {item:4593} Bristle Whisker Catfish · {skill:356} Fishing
-	["For 53 {item:4593}. {skill:356} 130 to 149 on the way."] = "",
+	-- {item:4593} Bristle Whisker Catfish
+	["For 53 {item:4593}."] = "",
 
-	-- Step 46: Buy Recipe: Bristle Whisker Catfish
+	-- Step 39: Buy Recipe: Bristle Whisker Catfish
 	-- {item:6330} Recipe: Bristle Whisker Catfish
 	["Buy {item:6330}"] = "",
-	-- {item:4593} Bristle Whisker Catfish
-	["It teaches {item:4593}."] = "",
 
-	-- Step 47: Use Recipe: Bristle Whisker Catfish
+	-- Step 40: Use Recipe: Bristle Whisker Catfish
 	-- {item:6330} Recipe: Bristle Whisker Catfish
 	["Use {item:6330}"] = "",
 
-	-- Step 49: Cook 52 Bristle Whisker Catfish until Cooking 150
+	-- Step 42: Cook 52 Bristle Whisker Catfish until Cooking 150
 	-- {item:4593} Bristle Whisker Catfish · {skill:185} Cooking
 	["Cook 52 {item:4593} until {skill:185} 150"] = "",
-	["About 52 crafts."] = "",
 
-	-- Step 50: Read Expert Cookbook
+	-- Step 43: Read Expert Cookbook
 	-- {item:16072} Expert Cookbook
 	["Read {item:16072}"] = "",
-	-- {npc:3955} Shandrina · {zone:1440} Ashenvale · {npc:12033} Wulan · {zone:1443} Desolace
-	["{npc:3955} ({zone:1440}) and {npc:12033} ({zone:1443}) sell it; it needs level 20."] = "",
+	-- {npc:3955} Shandrina · {npc:12033} Wulan
+	["{npc:3955} and {npc:12033} sell it; it needs level 20."] = "",
 	-- {item:16072} Expert Cookbook · {skill:185} Cooking
 	["Buy and read {item:16072} (Expert {skill:185})"] = "{item:16072} 사서 읽기 (숙련 {skill:185})",
 
-	-- Step 51: Fish 86 Raw Bristle Whisker Catfish · Fishing: Professions tab (K by default)
-	-- {item:6308} Raw Bristle Whisker Catfish · {skill:356} Fishing
-	["Fish 86 {item:6308} · {skill:356}: Professions tab (K by default)"] = "",
-	-- {item:4593} Bristle Whisker Catfish · {skill:356} Fishing
-	["For 86 {item:4593}. {skill:356} 149 to 202 on the way."] = "",
-
-	-- Step 54: Cook 69 Bristle Whisker Catfish until Cooking 175
-	-- {item:4593} Bristle Whisker Catfish · {skill:185} Cooking
-	["Cook 69 {item:4593} until {skill:185} 175"] = "",
-	["About 69 crafts."] = "",
-
-	-- Step 55: Fish until Fishing 205 · Fishing: Professions tab (K by default)
+	-- Step 45: Fish until Fishing 205 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
 	["Fish until {skill:356} 205 · {skill:356}: Professions tab (K by default)"] = "",
-	-- {skill:356} Fishing · {spell:20916} Mithril Headed Trout · {item:8365} Raw Mithril Head Trout
-	["{skill:356} 202 to 205 before {spell:20916}: its {item:8365} come from {skill:356} 205."] = "",
+	-- {skill:356} Fishing
+	["{skill:356} 205 first: the next waters need it."] = "",
 
-	-- Step 56: Fish 53 Raw Mithril Head Trout · Fishing: Professions tab (K by default)
+	-- Step 46: Buy 4 Shiny Baubles
+	-- plural, as words: Shiny Baubles = {item:6529} Shiny Bauble
+	["Buy 4 Shiny Baubles"] = "",
+	-- {skill:356} Fishing
+	["Some waters here lose fish below {skill:356} 225."] = "",
+
+	-- Step 48: Fish 86 Raw Bristle Whisker Catfish · Fishing: Professions tab (K by default)
+	-- {item:6308} Raw Bristle Whisker Catfish · {skill:356} Fishing
+	["Fish 86 {item:6308} · {skill:356}: Professions tab (K by default)"] = "",
+	-- {item:4593} Bristle Whisker Catfish
+	["For 86 {item:4593}."] = "",
+
+	-- Step 51: Cook 69 Bristle Whisker Catfish until Cooking 175
+	-- {item:4593} Bristle Whisker Catfish · {skill:185} Cooking
+	["Cook 69 {item:4593} until {skill:185} 175"] = "",
+
+	-- Step 53: Fish 53 Raw Mithril Head Trout · Fishing: Professions tab (K by default)
 	-- {item:8365} Raw Mithril Head Trout · {skill:356} Fishing
 	["Fish 53 {item:8365} · {skill:356}: Professions tab (K by default)"] = "",
-	-- {spell:20916} Mithril Headed Trout · {skill:356} Fishing
-	["For 53 {spell:20916}. {skill:356} 205 to 221 on the way."] = "",
+	-- {spell:20916} Mithril Headed Trout
+	["For 53 {spell:20916}."] = "",
 
-	-- Step 57: Buy Recipe: Mithril Head Trout
+	-- Step 54: Buy Recipe: Mithril Head Trout
 	-- {item:17062} Recipe: Mithril Head Trout
 	["Buy {item:17062}"] = "",
-	-- {spell:20916} Mithril Headed Trout
-	["It teaches {spell:20916}."] = "",
 
-	-- Step 58: Use Recipe: Mithril Head Trout
+	-- Step 55: Use Recipe: Mithril Head Trout
 	-- {item:17062} Recipe: Mithril Head Trout
 	["Use {item:17062}"] = "",
 
-	-- Step 60: Cook 52 Mithril Headed Trout until Cooking 225
+	-- Step 57: Cook 52 Mithril Headed Trout until Cooking 225
 	-- {spell:20916} Mithril Headed Trout · {skill:185} Cooking
 	["Cook 52 {spell:20916} until {skill:185} 225"] = "",
 
-	-- Step 61: Get 12 Giant Eggs
+	-- Step 58: Get 12 Giant Eggs
 	-- plural, as words: Giant Eggs = {item:12207} Giant Egg
 	["Get 12 Giant Eggs"] = "",
 	-- {npc:2929} Savage Owlbeast · {zone:1425} The Hinterlands
 	["{npc:2929} (54%) in {zone:1425} drop them."] = "",
 
-	-- Step 62: Buy 20 Alterac Swiss
+	-- Step 59: Buy 20 Alterac Swiss
 	-- {item:8932} Alterac Swiss
 	["Buy 20 {item:8932}"] = "",
 	-- {quest:6610} Clamlette Surprise · {skill:185} Cooking
 	["For {quest:6610}, which teaches Artisan {skill:185}."] = "",
 
-	-- Step 63: Get 10 Zesty Clam Meat
+	-- Step 60: Get 10 Zesty Clam Meat
 	-- {item:7974} Zesty Clam Meat
 	["Get 10 {item:7974}"] = "",
 	-- plural, as words: Big-mouth Clams = {item:7973} Big-mouth Clam
-	["Muckshell crabs south-west of Theramore drop Big-mouth Clams; each holds one."] = "",
+	["Big-mouth Clams from Muckshell crabs by Theramore."] = "",
 
-	-- Step 64: Buy 11 Nightcrawlers
-	-- {item:6530} Nightcrawlers
-	["Buy 11 {item:6530}"] = "",
+	-- Step 61: Reach level 35
+	["Reach level 35"] = "",
+	-- {npc:12919} Nat Pagle
+	["{npc:12919}'s quest needs level 35."] = "",
+
+	-- Step 62: Accept Nat Pagle, Angler Extreme · Nat Pagle, Dustwallow Marsh
+	-- {quest:6607} Nat Pagle, Angler Extreme · {npc:12919} Nat Pagle · {zone:1445} Dustwallow Marsh
+	["Accept {quest:6607} · {npc:12919}, {zone:1445}"] = "",
+	["His island lies off the coast south of Theramore."] = "",
+
+	-- Step 63: Fish a Sar'theris Striker · Desolace · Fishing: Professions tab (K by default)
+	-- {item:16968} Sar'theris Striker · {zone:1443} Desolace · {skill:356} Fishing
+	["Fish a {item:16968} · {zone:1443} · {skill:356}: Professions tab (K by default)"] = "",
+	["It bites only here, about one catch in five."] = "",
+
+	-- Step 64: Buy 2 Bright Baubles
+	-- {item:6532} Bright Baubles
+	["Buy 2 {item:6532}"] = "",
+	-- {zone:1444} Feralas
+	["Fish get away in {zone:1444} below 300."] = "",
+
+	-- Step 65: Put a Bright Bauble on the pole
+	["Put a Bright Bauble on the pole"] = "",
 	-- {skill:356} Fishing
-	["This water loses fish below {skill:356} 300; a lure adds +50 for ten minutes."] = "",
+	["+75 {skill:356} for ten minutes."] = "",
 
-	-- Step 65: Fish 86 Raw Mithril Head Trout · Fishing: Professions tab (K by default)
+	-- Step 66: Fish a Feralas Ahi · Feralas · Fishing: Professions tab (K by default)
+	-- {item:16967} Feralas Ahi · {zone:1444} Feralas · {skill:356} Fishing
+	["Fish a {item:16967} · {zone:1444} · {skill:356}: Professions tab (K by default)"] = "",
+
+	-- Step 67: Fish a Savage Coast Blue Sailfin · Stranglethorn Vale · Fishing: Professions tab (K by default)
+	-- {item:16969} Savage Coast Blue Sailfin · {zone:1434} Stranglethorn Vale · {skill:356} Fishing
+	["Fish a {item:16969} · {zone:1434} · {skill:356}: Professions tab (K by default)"] = "",
+
+	-- Step 68: Fish a Misty Reed Mahi Mahi · Swamp of Sorrows · Fishing: Professions tab (K by default)
+	-- {item:16970} Misty Reed Mahi Mahi · {zone:1435} Swamp of Sorrows · {skill:356} Fishing
+	["Fish a {item:16970} · {zone:1435} · {skill:356}: Professions tab (K by default)"] = "",
+
+	-- Step 69: Hand in Nat Pagle, Angler Extreme · Nat Pagle, Dustwallow Marsh
+	-- {quest:6607} Nat Pagle, Angler Extreme · {npc:12919} Nat Pagle · {zone:1445} Dustwallow Marsh
+	["Hand in {quest:6607} · {npc:12919}, {zone:1445}"] = "",
+
+	-- Step 70: Train Artisan Fishing
+	-- {skill:356} Fishing
+	["Train Artisan {skill:356}"] = "",
+	-- {npc:12919} Nat Pagle
+	["{npc:12919} teaches it after his quest."] = "",
+
+	-- Step 71: Fish until Fishing 255 · Fishing: Professions tab (K by default)
+	-- {skill:356} Fishing
+	["Fish until {skill:356} 255 · {skill:356}: Professions tab (K by default)"] = "",
+	-- {skill:356} Fishing
+	["{skill:356} 255 first: the next waters need it."] = "",
+
+	-- Step 72: Fish 86 Raw Mithril Head Trout · Fishing: Professions tab (K by default)
 	-- {item:8365} Raw Mithril Head Trout · {skill:356} Fishing
 	["Fish 86 {item:8365} · {skill:356}: Professions tab (K by default)"] = "",
-	-- {spell:20916} Mithril Headed Trout · {skill:356} Fishing
-	["For 86 {spell:20916}. {skill:356} 221 to 225 on the way."] = "",
+	-- {spell:20916} Mithril Headed Trout
+	["For 86 {spell:20916}."] = "",
 
-	-- Step 66: Accept Clamlette Surprise
+	-- Step 73: Accept Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise
 	["Accept {quest:6610}"] = "",
 	-- {skill:185} Cooking
 	["Needs {skill:185} skill 225 and level 35."] = "",
 
-	-- Step 67: Hand in Clamlette Surprise
+	-- Step 74: Hand in Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise
 	["Hand in {quest:6610}"] = "",
 	-- {skill:185} Cooking
@@ -263,53 +308,30 @@ return {
 	-- {skill:185} Cooking
 	["Artisan {skill:185}"] = "전문 {skill:185}",
 
-	-- Step 70: Cook 69 Mithril Headed Trout until Cooking 250
+	-- Step 77: Cook 69 Mithril Headed Trout until Cooking 250
 	-- {spell:20916} Mithril Headed Trout · {skill:185} Cooking
 	["Cook 69 {spell:20916} until {skill:185} 250"] = "",
 
-	-- Step 71: Nat Pagle · Fishing: Professions tab (K by default)
-	-- {npc:12919} Nat Pagle · {skill:356} Fishing
-	["{npc:12919} · {skill:356}: Professions tab (K by default)"] = "",
-	-- {skill:356} Fishing · {npc:12919} Nat Pagle
-	["Artisan {skill:356} (cap 300) comes from {npc:12919}'s quest (skill 225, level 35). He fishes from a small island off the east coast, south of Theramore; swim over."] = "",
-
-	-- Step 72: Sar'theris Striker
-	-- {zone:1443} Desolace · {area:598} Sar'theris Strand · {area:2408} Shadowprey Village · {item:16968} Sar'theris Striker
-	["Fish along the coast of {zone:1443} ({area:598} in the north-west, or the shore west of {area:2408}) until you catch a {item:16968}: about one catch in five there brings it up, and it bites nowhere else. At skill 225 nothing gets away here."] = "{zone:1443} 해안을 따라 낚아 {item:16968}을(를) 낚을 때까지 하세요({area:598}는 북서쪽, 또는 {area:2408} 서쪽 해안). 여기서는 다섯 마리 중 한 마리에서 숙련도가 오르고, 다른 곳에서는 물지 않습니다. 숙련도 225에서는 여기서 아무것도 도망가지 않습니다.",
-
-	-- Step 74: Feralas Ahi
-	-- {area:2521} Verdantis River · {zone:1444} Feralas · {area:2577} Dire Maul · {item:16967} Feralas Ahi · {item:6532} Bright Baubles
-	["Fish along the {area:2521} in {zone:1444} (south-east of {area:2577}) until you catch a {item:16967}: about one catch in five there brings it up, and it bites nowhere else. This water loses fish below skill 300: at 225 most get away, so put {item:6532} (+75) on the pole first."] = "{zone:1444}의 {area:2521}({area:2577} 남동쪽)을 따라 낚아 {item:16967}을(를) 낚을 때까지 하세요. 여기서는 다섯 마리 중 한 마리에서 숙련도가 오르고, 다른 곳에서는 물지 않습니다. 이 물은 숙련도 300 아래에서 물고기를 잃습니다. 225에서는 대부분 도망가니 먼저 {item:6532}(+75)를(을) 낚싯대에 달세요.",
-
-	-- Step 75: Savage Coast Blue Sailfin
-	-- {zone:1434} Stranglethorn Vale · {area:301} Savage Coast · {item:16969} Savage Coast Blue Sailfin
-	["Fish along {zone:1434}'s {area:301} (the west shore) until you catch a {item:16969}: about one catch in five there brings it up, and it bites nowhere else. At skill 225 nothing gets away here."] = "{zone:1434}의 {area:301}(서쪽 해안)을 따라 낚아 {item:16969}을(를) 낚을 때까지 하세요. 여기서는 다섯 마리 중 한 마리에서 숙련도가 오르고, 다른 곳에서는 물지 않습니다. 숙련도 225에서는 여기서 아무것도 도망가지 않습니다.",
-
-	-- Step 77: Misty Reed Mahi Mahi
-	-- {area:300} Misty Reed Strand · {zone:1435} Swamp of Sorrows · {item:16970} Misty Reed Mahi Mahi
-	["Fish along the {area:300} (the east shore of {zone:1435}) until you catch a {item:16970}: about one catch in five there brings it up, and it bites nowhere else. At skill 225 nothing gets away here."] = "{area:300}({zone:1435}의 동쪽 해안)을 따라 낚아 {item:16970}을(를) 낚을 때까지 하세요. 여기서는 다섯 마리 중 한 마리에서 숙련도가 오르고, 다른 곳에서는 물지 않습니다. 숙련도 225에서는 여기서 아무것도 도망가지 않습니다.",
-
-	-- Step 78: Nat Pagle
+	-- Step 78: Buy 11 Nightcrawlers
+	-- {item:6530} Nightcrawlers
+	["Buy 11 {item:6530}"] = "",
 	-- {skill:356} Fishing
-	["Artisan {skill:356}"] = "전문 {skill:356}",
+	["This water loses fish below {skill:356} 300."] = "",
 
-	-- Step 79: Fish until Fishing 255 · Fishing: Professions tab (K by default)
+	-- Step 79: Put Nightcrawlers on the pole
+	-- {item:6530} Nightcrawlers
+	["Put {item:6530} on the pole"] = "",
 	-- {skill:356} Fishing
-	["Fish until {skill:356} 255 · {skill:356}: Professions tab (K by default)"] = "",
-	-- {skill:356} Fishing · {item:13930} Filet of Redgill · {item:13758} Raw Redgill
-	["{skill:356} 225 to 255 before {item:13930}: its {item:13758} come from {skill:356} 255."] = "",
+	["+50 {skill:356} for ten minutes, so no fish get away."] = "",
 
 	-- Step 80: Fish 47 Raw Redgill · Fishing: Professions tab (K by default)
 	-- {item:13758} Raw Redgill · {skill:356} Fishing
 	["Fish 47 {item:13758} · {skill:356}: Professions tab (K by default)"] = "",
-	-- {skill:356} Fishing
-	["For 47 Filets of Redgill. {skill:356} 255 to 264 on the way."] = "",
+	["For 47 Filets of Redgill."] = "",
 
 	-- Step 81: Buy Recipe: Filet of Redgill
 	-- {item:13941} Recipe: Filet of Redgill
 	["Buy {item:13941}"] = "",
-	-- {item:13930} Filet of Redgill
-	["It teaches {item:13930}."] = "",
 
 	-- Step 82: Use Recipe: Filet of Redgill
 	-- {item:13941} Recipe: Filet of Redgill
@@ -318,50 +340,51 @@ return {
 	-- Step 84: Cook 43 Filets of Redgill until Cooking 285
 	-- {skill:185} Cooking
 	["Cook 43 Filets of Redgill until {skill:185} 285"] = "",
-	["About 43 crafts."] = "",
 
-	-- Step 85: Fish 18 Raw Nightfin Snapper · Fishing: Professions tab (K by default)
+	-- Step 86: Fish 18 Raw Nightfin Snapper · Fishing: Professions tab (K by default)
 	-- {item:13759} Raw Nightfin Snapper · {skill:356} Fishing
 	["Fish 18 {item:13759} · {skill:356}: Professions tab (K by default)"] = "",
 	-- {skill:356} Fishing
 	-- plural, as words: Nightfin Soups = {item:13931} Nightfin Soup
 	["For 18 Nightfin Soups. {skill:356} 264 to 272 on the way."] = "",
 
-	-- Step 86: Fish until Fishing 300 · Fishing: Professions tab (K by default)
+	-- Step 88: Fish until Fishing 300 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
 	["Fish until {skill:356} 300 · {skill:356}: Professions tab (K by default)"] = "",
 	-- {skill:356} Fishing · {skill:185} Cooking
-	["{skill:356} 272 to 300 before the last stretch: the guide ends with {skill:185}, so finish {skill:356} here."] = "",
+	["{skill:356} 300 first: the guide ends with {skill:185}."] = "",
 
-	-- Step 87: Buy Recipe: Nightfin Soup
+	-- Step 89: Buy Recipe: Nightfin Soup
 	-- {item:13945} Recipe: Nightfin Soup
 	["Buy {item:13945}"] = "",
-	-- {item:13931} Nightfin Soup
-	["It teaches {item:13931}."] = "",
 
-	-- Step 88: Use Recipe: Nightfin Soup
+	-- Step 90: Use Recipe: Nightfin Soup
 	-- {item:13945} Recipe: Nightfin Soup
 	["Use {item:13945}"] = "",
 
-	-- Step 89: Buy 17 Refreshing Spring Water
+	-- Step 91: Buy 17 Refreshing Spring Water
 	-- {item:159} Refreshing Spring Water
 	["Buy 17 {item:159}"] = "",
 	-- plural, as words: Nightfin Soups = {item:13931} Nightfin Soup
 	["For 17 Nightfin Soups."] = "",
 
-	-- Step 91: Cook 17 Nightfin Soups until Cooking 300
+	-- Step 93: Cook 17 Nightfin Soups until Cooking 300
 	-- {skill:185} Cooking
 	-- plural, as words: Nightfin Soups = {item:13931} Nightfin Soup
 	["Cook 17 Nightfin Soups until {skill:185} 300"] = "",
-	["About 17 crafts."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Artisan {skill:185} comes from {npc:8125} in {area:976} ({zone:1446}). The cooking trainer in {zone:1454} sends you; it needs skill 225 and level 35."] = "전문 {skill:185}은(는) {area:976}({zone:1446})의 {npc:8125}에게 배웁니다. {zone:1454}의 요리 상급자가 보내 줍니다. 숙련도 225, 레벨 35가 필요합니다.",
 	-- ["Artisan {skill:185} comes from {npc:8125} in {area:976} ({zone:1446}). The cooking trainer in {zone:1455} sends you; it needs skill 225 and level 35."] = "전문 {skill:185}은(는) {area:976}({zone:1446})의 {npc:8125}에게 배웁니다. {zone:1455}의 요리 상급자가 보내 줍니다. 숙련도 225, 레벨 35가 필요합니다.",
+	-- ["Artisan {skill:356}"] = "전문 {skill:356}",
 	-- ["Artisan {skill:356} (cap 300) comes from {npc:12919} in {zone:1445}. The fishing trainer in {zone:1454} sends you to him; the quest needs skill 225 and level 35."] = "전문 {skill:356}(최대 300)은(는) {zone:1445}의 {npc:12919}에게서 배웁니다. {zone:1454}의 낚시 상급자가 그에게 보내 줍니다. 퀘스트에는 숙련도 225, 레벨 35가 필요합니다.",
 	-- ["Artisan {skill:356} (cap 300) comes from {npc:12919} in {zone:1445}. The fishing trainer in {zone:1455} sends you to him; the quest needs skill 225 and level 35."] = "전문 {skill:356}(최대 300)은(는) {zone:1445}의 {npc:12919}에게서 배웁니다. {zone:1455}의 낚시 상급자가 그에게 보내 줍니다. 퀘스트에는 숙련도 225, 레벨 35가 필요합니다.",
 	-- ["Expert {skill:185}"] = "숙련 {skill:185}",
 	-- ["Expert {skill:356}"] = "숙련 {skill:356}",
+	-- ["Fish along the coast of {zone:1443} ({area:598} in the north-west, or the shore west of {area:2408}) until you catch a {item:16968}: about one catch in five there brings it up, and it bites nowhere else. At skill 225 nothing gets away here."] = "{zone:1443} 해안을 따라 낚아 {item:16968}을(를) 낚을 때까지 하세요({area:598}는 북서쪽, 또는 {area:2408} 서쪽 해안). 여기서는 다섯 마리 중 한 마리에서 숙련도가 오르고, 다른 곳에서는 물지 않습니다. 숙련도 225에서는 여기서 아무것도 도망가지 않습니다.",
+	-- ["Fish along the {area:2521} in {zone:1444} (south-east of {area:2577}) until you catch a {item:16967}: about one catch in five there brings it up, and it bites nowhere else. This water loses fish below skill 300: at 225 most get away, so put {item:6532} (+75) on the pole first."] = "{zone:1444}의 {area:2521}({area:2577} 남동쪽)을 따라 낚아 {item:16967}을(를) 낚을 때까지 하세요. 여기서는 다섯 마리 중 한 마리에서 숙련도가 오르고, 다른 곳에서는 물지 않습니다. 이 물은 숙련도 300 아래에서 물고기를 잃습니다. 225에서는 대부분 도망가니 먼저 {item:6532}(+75)를(을) 낚싯대에 달세요.",
+	-- ["Fish along the {area:300} (the east shore of {zone:1435}) until you catch a {item:16970}: about one catch in five there brings it up, and it bites nowhere else. At skill 225 nothing gets away here."] = "{area:300}({zone:1435}의 동쪽 해안)을 따라 낚아 {item:16970}을(를) 낚을 때까지 하세요. 여기서는 다섯 마리 중 한 마리에서 숙련도가 오르고, 다른 곳에서는 물지 않습니다. 숙련도 225에서는 여기서 아무것도 도망가지 않습니다.",
+	-- ["Fish along {zone:1434}'s {area:301} (the west shore) until you catch a {item:16969}: about one catch in five there brings it up, and it bites nowhere else. At skill 225 nothing gets away here."] = "{zone:1434}의 {area:301}(서쪽 해안)을 따라 낚아 {item:16969}을(를) 낚을 때까지 하세요. 여기서는 다섯 마리 중 한 마리에서 숙련도가 오르고, 다른 곳에서는 물지 않습니다. 숙련도 225에서는 여기서 아무것도 도망가지 않습니다.",
 	-- ["Giant Eggs"] = "거대한 알",
 	-- ["Innkeepers and food vendors sell {item:8932}; the arrow picks the nearest."] = "여관주인과 음식 상인이 {item:8932}을(를) 팝니다. 화살표가 가장 가까운 이를 가리킵니다.",
 	-- ["Journeyman {skill:185}"] = "수습 {skill:185}",

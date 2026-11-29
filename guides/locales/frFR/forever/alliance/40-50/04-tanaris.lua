@@ -83,6 +83,7 @@ return {
 	-- {area:979} Sandsorrow Watch
 	["The pool by {area:979}"] = "Le bassin près de {area:979}",
 	-- {area:979} Sandsorrow Watch · {area:976} Gadgetzan
+	-- was: ["Ride north-west to the Sandfury troll camp at {area:979}. Use the {item:8584} at the edge of its pool to tap it; the trolls stand close, so pull the nearest first.\nCareful: tapping the pool brings Scarabs (level 44-47) out of the sand to attack you: tap it, then step away from the trolls and fight the Scarabs one by one."] = "Chevauchez au nord-ouest jusqu'au camp des trolls Furie-des-sables à {area:979}. Utilisez la {item:8584} au bord de son bassin pour y puiser ; les trolls sont proches, attirez d'abord le plus près.\nAttention : puiser dans le bassin fait surgir du sable des Scarabées (niveau 44-47) qui vous attaquent : puisez, puis éloignez-vous des trolls et combattez les Scarabées un par un."
 	["The pool is in the Sandfury troll camp at {area:979}, north-west of {area:976}; the trolls stand close, so pull the nearest first.\nCareful: tapping the pool brings Scarabs (level 44-47) out of the sand to attack you: tap it, then step away from the trolls and fight the Scarabs one by one."] = "",
 	-- {item:8585} Tapped Dowsing Widget
 	["Gives the {item:8585}"] = "Donne le {item:8585}",

@@ -20,7 +20,6 @@ return {
 	-- Step 3: Craft 50 Linen Bandages until 40
 	-- plural, as words: Linen Bandages = {item:1251} Linen Bandage
 	["Craft 50 Linen Bandages until 40"] = "",
-	["About 50 crafts."] = "",
 
 	-- Step 4: Learn Heavy Linen Bandage
 	-- {spell:3276} Heavy Linen Bandage
@@ -29,7 +28,6 @@ return {
 	-- Step 5: Craft 47 Heavy Linen Bandages until 75
 	-- plural, as words: Heavy Linen Bandages = {item:2581} Heavy Linen Bandage
 	["Craft 47 Heavy Linen Bandages until 75"] = "",
-	["About 47 crafts."] = "",
 
 	-- Step 6: Get 26 Linen Cloth
 	-- {item:2589} Linen Cloth
@@ -43,12 +41,11 @@ return {
 	["Train Journeyman {skill:129}"] = "",
 
 	-- Step 8: Learn Heavy Linen Bandage
-	["Taught at 40, before the part of the guide you started from."] = "",
+	["Taught at 40, earlier in the guide."] = "",
 
 	-- Step 9: Craft 13 Heavy Linen Bandages until 80
 	-- plural, as words: Heavy Linen Bandages = {item:2581} Heavy Linen Bandage
 	["Craft 13 Heavy Linen Bandages until 80"] = "",
-	["About 13 crafts."] = "",
 
 	-- Step 10: Get 154 Wool Cloth
 	-- {item:2592} Wool Cloth
@@ -63,7 +60,6 @@ return {
 	-- Step 12: Craft 52 Wool Bandages until 115
 	-- plural, as words: Wool Bandages = {spell:3277} Wool Bandage
 	["Craft 52 Wool Bandages until 115"] = "",
-	["About 52 crafts."] = "",
 
 	-- Step 13: Learn Heavy Wool Bandage
 	-- {spell:3278} Heavy Wool Bandage
@@ -72,7 +68,6 @@ return {
 	-- Step 14: Craft 51 Heavy Wool Bandages until 150
 	-- plural, as words: Heavy Wool Bandages = {spell:3278} Heavy Wool Bandage
 	["Craft 51 Heavy Wool Bandages until 150"] = "",
-	["About 51 crafts."] = "",
 
 	-- Step 15: Get 132 Silk Cloth
 	-- {item:4306} Silk Cloth
@@ -83,7 +78,7 @@ return {
 	-- Step 16: Learn Silk Bandage
 	-- {spell:7928} Silk Bandage
 	["Learn {spell:7928}"] = "",
-	["For 150-180: the trainers teach it, not the book's seller."] = "",
+	["The trainers teach it, not the book's seller."] = "",
 
 	-- Step 17: Buy Expert First Aid - Under Wraps · Deneb Walker
 	-- {item:16084} Expert First Aid - Under Wraps · {npc:2805} Deneb Walker
@@ -118,7 +113,6 @@ return {
 	-- Step 24: Craft 44 Silk Bandages until 180
 	-- plural, as words: Silk Bandages = {item:6450} Silk Bandage
 	["Craft 44 Silk Bandages until 180"] = "",
-	["About 44 crafts."] = "",
 
 	-- Step 25: Use Manual: Heavy Silk Bandage
 	-- {item:16112} Manual: Heavy Silk Bandage
@@ -145,13 +139,11 @@ return {
 	-- Step 29: Craft 19 Mageweave Bandages until 225
 	-- plural, as words: Mageweave Bandages = {item:8544} Mageweave Bandage
 	["Craft 19 Mageweave Bandages until 225"] = "",
-	["About 19 crafts."] = "",
 
 	-- Step 30: Get 86 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
 	["Get 86 {item:4338}"] = "",
-	-- plural, as words: Mageweave Bandages = {item:8544} Mageweave Bandage · Heavy Mageweave Bandages = {item:8545} Heavy Mageweave Bandage
-	["For 26 Mageweave Bandages and 30 Heavy Mageweave Bandages."] = "",
+	["For the crafts to 260."] = "",
 
 	-- Step 31: Reach level 35
 	["Reach level 35"] = "",
@@ -165,8 +157,7 @@ return {
 	-- Step 33: Complete Triage
 	-- {quest:6624} Triage
 	["Complete {quest:6624}"] = "",
-	-- plural, as words: Triage Bandages = {item:16991} Triage Bandage
-	["Use his Triage Bandages, the worst wounds first: 15 saved completes it, and 6 deaths fail it."] = "",
+	["His bandages, not yours: 15 saved wins, 6 deaths fail."] = "",
 
 	-- Step 34: Hand in Triage
 	-- {quest:6624} Triage
@@ -187,12 +178,12 @@ return {
 	["Hand in {quest:6622}"] = "",
 
 	-- Step 38: Use Manual: Mageweave Bandage
-	["Taught at 210, before the part of the guide you started from."] = "",
+	["Taught at 210, earlier in the guide."] = "",
 
 	-- Step 39: Craft 26 Mageweave Bandages until 240
 	-- plural, as words: Mageweave Bandages = {item:8544} Mageweave Bandage
 	["Craft 26 Mageweave Bandages until 240"] = "",
-	["About 26 crafts. The doctor teaches the next bandages at 240, 260 and 290: crafting beside him saves trips."] = "",
+	["The doctor teaches the next ones at 240, 260 and 290."] = "",
 
 	-- Step 40: Learn Heavy Mageweave Bandage
 	-- {spell:10841} Heavy Mageweave Bandage
@@ -201,13 +192,11 @@ return {
 	-- Step 41: Craft 30 Heavy Mageweave Bandages until 260
 	-- plural, as words: Heavy Mageweave Bandages = {item:8545} Heavy Mageweave Bandage
 	["Craft 30 Heavy Mageweave Bandages until 260"] = "",
-	["About 30 crafts."] = "",
 
 	-- Step 42: Get 71 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
 	["Get 71 Runecloths"] = "",
-	-- plural, as words: Runecloth Bandages = {item:14529} Runecloth Bandage · Heavy Runecloth Bandages = {item:14530} Heavy Runecloth Bandage
-	["For 47 Runecloth Bandages and 12 Heavy Runecloth Bandages."] = "",
+	["For the crafts to 300."] = "",
 
 	-- Step 43: Learn Runecloth Bandage
 	-- {spell:18629} Runecloth Bandage
@@ -224,7 +213,6 @@ return {
 	-- Step 46: Craft 12 Heavy Runecloth Bandages until 300
 	-- plural, as words: Heavy Runecloth Bandages = {item:14530} Heavy Runecloth Bandage
 	["Craft 12 Heavy Runecloth Bandages until 300"] = "",
-	["About 12 crafts."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Any {skill:129} trainer of your faction teaches Apprentice {skill:129} (any character level, 1s); the arrow picks the nearest. Forever teaches {item:118} with it: {item:2447}, {item:2678} and an {item:3371}, orange to 55. With {skill:182} it can replace the Linen Bandages below."] = "Jeder {skill:129}-Lehrer deiner Fraktion lehrt Lehrling in {skill:129} (jede Charakterstufe, 1s); der Pfeil wählt den nächsten. Forever lehrt dazu {item:118}: {item:2447}, {item:2678} und {item:3371}, orange bis 55. Mit {skill:182} kann es die Leinenverbände unten ersetzen.",

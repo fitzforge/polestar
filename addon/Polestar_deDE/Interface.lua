@@ -902,9 +902,6 @@ L["You are out of Runes of Teleportation and this vendor sells them: buying one 
 -- L["For %s (levels %s), to carry until then"] = ""
 -- L["It opens a quest for %s: take it as you pass, and the dungeon's quest is ready when you get there."] = ""
 -- L["A quest for %s: take it as you pass, and it is in your log when you get there."] = ""
--- L["Buy a rune at %s"] = ""
--- L["Buy a rune and cast %s to save about %s"] = ""
--- L["You are out of Runes of Teleportation and this vendor sells them: buying one and teleporting beats the flight on your route."] = ""
 L["Skin %s"] = "%s häuten"
 L["Mine %s"] = "%s abbauen"
 L["Gather %s"] = "%s sammeln"
@@ -994,7 +991,6 @@ L["From %s"] = "Von %s"
 -- Nav/Arrow.lua
 L["Fish here until %d"] = "Hier angeln bis %d"
 L["Fish here"] = "Hier angeln"
-L["The last steps here aren't mapped"] = "Die letzten Schritte hier sind nicht kartiert"
 L["Search here"] = "Hier suchen"
 L["Arrived"] = "Angekommen"
 L["Click the arrow for the next spot"] = "Klick auf den Pfeil für den nächsten Punkt"
@@ -1442,12 +1438,10 @@ L["Pick up quests and Free mode leads you to them."] = "Nimm Quests an, und der 
 -- L["+1 more step left out"] = ""
 -- L["+%d more steps left out"] = ""
 -- L["Points the arrow at every quest ready to hand in."] = ""
-L["Return to %s"] = "Zurück zu %s"
 L["Quests picked up"] = "Quests angenommen"
 L["After the run: hand them in and take the follow-ups."] = "Nach dem Durchlauf: abgeben und die Folgequests annehmen."
 -- L["%s · %d of %d"] = ""
 -- L["%s · %d/%d"] = ""
--- L["Step %s"] = ""
 
 -- UI/Lookup.lua
 L["Both factions"] = "Beide Fraktionen"
@@ -1551,7 +1545,6 @@ L["Passes through"] = "Durchquert"
 L["Tools"] = "Werkzeuge"
 L["%s: optional class quests"] = "%s: optionale Klassenquests"
 L["Import a guide"] = "Guide importieren"
--- L["%s: optional class quests"] = ""
 
 -- UI/Report.lua
 L["skipped"] = "übersprungen"
@@ -2350,7 +2343,6 @@ L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one,
 -- L["Also a dungeon's quest, or the first quest of its chain, when you walk by its giver: for a dungeon up to 10 levels ahead, while your quest log has 5 free slots. Taken now, it is in your log when you get there."] = ""
 -- L["Hide the pins with the guide"] = ""
 -- L["When the guide window is hidden, hide the guide's pins and route lines on the world map and the minimap too."] = ""
--- L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one, when buying it and teleporting beats the route."] = ""
 
 -- UI/Dungeons.lua
 L["Ready to turn in"] = "Bereit zur Abgabe"
@@ -4295,8 +4287,6 @@ L["Not in any guide of your route"] = "In keinem Guide deiner Route"
 L["Guide me opens a travel order for all finished quests in your log, including those kept for a later guide."] = "„Führe mich“ öffnet eine Reisereihenfolge für alle erledigten Quests in deinem Log, auch die für einen späteren Guide behaltenen."
 L["Every finished quest in your log, including those on your route. Guide me estimates a travel order; quests with unknown locations stay listed for manual hand-in. A grey one gives almost no XP any more."] = "Jede erledigte Quest in deinem Log, auch die auf deiner Route. „Führe mich“ schätzt eine Reisereihenfolge; Quests mit unbekanntem Ort bleiben zur Abgabe von Hand aufgelistet. Eine graue bringt kaum noch EP."
 -- L["Click to open its dungeon page."] = ""
--- L["Guide me opens a travel order for all finished quests in your log, including those kept for a later guide."] = ""
--- L["Every finished quest in your log, including those on your route. Guide me estimates a travel order; quests with unknown locations stay listed for manual hand-in. A grey one gives almost no XP any more."] = ""
 
 -- UI/ClassCard.lua
 L["NEW ABILITY"] = "NEUE FÄHIGKEIT"
@@ -5231,8 +5221,6 @@ L["The lines about your quest log: quests that aren't part of your route, on the
 -- L["Finished goals fold into one \"✓ N done\" line, as in compact mode, instead of staying in place."] = ""
 -- L["Count dungeon quests"] = ""
 -- L["Dungeon quests, and the quests that lead to them, count among the quests that aren't part of your route. Off, they are left out of that line and its list: kept for a later run."] = ""
--- L["Quest log notices"] = ""
--- L["The lines about your quest log: quests that aren't part of your route, on the step and when a guide is complete, and finished quests no guide ahead takes in. Off, the guide window's menu still has Clean up quest log and Hand in finished quests."] = ""
 
 -- UI/Looks/Toasts.lua
 L["Alert line"] = "Alarmreihe"
@@ -5623,6 +5611,8 @@ L["No cached price"] = "Kein gespeicherter Preis"
 L["No cached prices for the remaining quest items."] = "Keine gespeicherten Preise für die restlichen Questgegenstände."
 L["Partial estimate for remaining quest items: %s"] = "Teilschätzung für die restlichen Questgegenstände: %s"
 L["Estimated total for remaining quest items: %s"] = "Geschätzte Summe für die restlichen Questgegenstände: %s"
+-- L["Auction House busy, try again"] = ""
+-- L["Wait…"] = ""
 
 -- UI/Materials.lua
 L["Open %s"] = "%s öffnen"
@@ -6071,7 +6061,6 @@ L["%s to %s  \194\183  about %d turn-ins"] = "%s bis %s  \194\183  etwa %d Abgab
 L["+%d each"] = "+%d je Abgabe"
 L["+%d once"] = "+%d einmalig"
 L["+%d reputation"] = "+%d Ruf"
-L["A long farm: bought instead"] = "Lange Farm: wird stattdessen gekauft"
 L["More reputation"] = "Mehr Ruf"
 L["Next turn-in: %d more %s"] = "Nächste Abgabe: noch %d %s"
 L["Open list"] = "Liste öffnen"
@@ -6114,11 +6103,6 @@ L["%d herbs"] = "%d Kräuter"
 L["%d pools"] = "%d Schwärme"
 L["%d veins"] = "%d Vorkommen"
 L["About %s"] = "Etwa %s"
--- L["Craft %s"] = ""
--- L["Get %s"] = ""
--- L["Pick one way"] = ""
--- L["%d to buy"] = ""
--- L["All bought"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "Nahe %s, %s"
@@ -6134,25 +6118,7 @@ L["Disenchants into: %s"] = "Entzaubert zu: %s"
 -- L["works"] = ""
 -- L["hands in"] = ""
 -- L["Polestar guides"] = ""
--- Lookup/Handins.lua
--- L["No quests in your log are ready to hand in."] = ""
--- L["Wait until combat ends to load the quest data."] = ""
--- L["The hand-in guide could not load. Check that the Polestar_Handins addon is installed and enabled."] = ""
 
--- UI/QuestLinks.lua
--- L["Start quest guide"] = ""
--- L["Click to show quest guide actions."] = ""
-
--- Layouts/Atlas/Atlas.lua
--- L["Get ahead, if possible"] = ""
--- L["Still open from steps you have passed"] = ""
--- L["1 quest off-guide"] = ""
--- L["%d quests off-guide"] = ""
--- L["View"] = ""
--- L["Training due"] = ""
--- L["New spells at your class trainer"] = ""
--- L["Optional objectives during this step"] = ""
--- L["Class quest"] = ""
 -- Nav/Nodes.lua
 L["%s spawns on your map and minimap"] = "%s-Fundorte auf deiner Karte und Minikarte"
 
@@ -6660,3 +6626,6 @@ L["%s spawns on your map and minimap"] = "%s-Fundorte auf deiner Karte und Minik
 -- L["Craft %s until %d"] = "%s herstellen bis %d"
 -- L["Get %d %s"] = "%d %s besorgen"
 -- L["Pick one way:"] = "Wähle einen Weg:"
+-- L["The last steps here aren't mapped"] = "Die letzten Schritte hier sind nicht kartiert"
+-- L["Return to %s"] = "Zurück zu %s"
+-- L["A long farm: bought instead"] = "Lange Farm: wird stattdessen gekauft"

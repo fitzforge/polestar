@@ -14,7 +14,7 @@ return {
 	-- Step 2: Buy a Blacksmith Hammer
 	-- {item:5956} Blacksmith Hammer
 	["Buy a {item:5956}"] = "",
-	["A tool: it stays in your bags, and most recipes need it."] = "",
+	["A tool: it stays in your bags; most recipes need it."] = "",
 
 	-- Step 3: Learn Mining
 	-- {skill:186} Mining
@@ -28,14 +28,13 @@ return {
 	-- Step 5: Mine Chunk of Amber and Copper until Mining 50
 	-- {skill:186} Mining
 	["Mine Chunk of Amber and Copper until {skill:186} 50"] = "",
-	-- {spell:3918} Rough Blasting Powder
-	["This area gives part of what {spell:3918} needs; the next one the rest."] = "",
+	["Part of what the next crafts need; the rest after."] = "",
 
 	-- Step 6: Mine 56 Rough Stone
 	-- {item:2835} Rough Stone
 	["Mine 56 {item:2835}"] = "",
-	-- {spell:3918} Rough Blasting Powder · {skill:186} Mining
-	["For 56 {spell:3918}. {skill:186} 50 to 53 on the way."] = "",
+	-- {spell:3918} Rough Blasting Powder
+	["For 56 {spell:3918}."] = "",
 
 	-- Step 7: Craft 56 Rough Blasting Powder · keep them for the bombs at 56
 	-- {spell:3918} Rough Blasting Powder
@@ -82,8 +81,7 @@ return {
 	-- Step 17: Craft 1 Arclight Spanner
 	-- {item:6219} Arclight Spanner
 	["Craft 1 {item:6219}"] = "",
-	-- {skill:202} Engineering
-	["It takes {skill:202} to about 56. A tool: it stays in your bags, and many recipes need it."] = "",
+	["A tool: it stays in your bags; many recipes need it."] = "",
 
 	-- Step 18: Buy 25 Weak Flux
 	-- {item:2880} Weak Flux
@@ -117,19 +115,16 @@ return {
 	-- Step 26: Craft 28 Rough Copper Bombs until 75
 	-- plural, as words: Rough Copper Bombs = {spell:3923} Rough Copper Bomb
 	["Craft 28 Rough Copper Bombs until 75"] = "",
-	["About 28 crafts."] = "",
 
 	-- Step 27: Mine Chunk of Amber and Copper until Mining 65
 	-- {skill:186} Mining
 	["Mine Chunk of Amber and Copper until {skill:186} 65"] = "",
-	-- {spell:3929} Coarse Blasting Powder · {skill:186} Mining
-	["What {spell:3929} needs comes from {skill:186} 65."] = "",
+	-- {skill:186} Mining
+	["The next crafts need {skill:186} 65."] = "",
 
 	-- Step 28: Mine Copper and Tin until Mining 125
 	-- {skill:186} Mining
 	["Mine Copper and Tin until {skill:186} 125"] = "",
-	-- {spell:3929} Coarse Blasting Powder
-	["This area gives part of what {spell:3929} needs; the next one the rest."] = "",
 
 	-- Step 29: Learn Smelt Bronze
 	-- {spell:2659} Smelt Bronze
@@ -150,8 +145,8 @@ return {
 	-- Step 33: Mine 51 Coarse Stone
 	-- {item:2836} Coarse Stone
 	["Mine 51 {item:2836}"] = "",
-	-- {spell:3929} Coarse Blasting Powder · {skill:186} Mining
-	["For 51 {spell:3929}. {skill:186} 125 to 146 on the way."] = "",
+	-- {spell:3929} Coarse Blasting Powder
+	["For 51 {spell:3929}."] = "",
 
 	-- Step 34: Learn Coarse Blasting Powder
 	-- {spell:3929} Coarse Blasting Powder
@@ -160,7 +155,7 @@ return {
 	-- Step 35: Learn Coarse Dynamite
 	-- {spell:3931} Coarse Dynamite
 	["Learn {spell:3931}"] = "",
-	["For 90-100: taught here now, so no second trip."] = "",
+	["For 90-100: taught now, saving a trip."] = "",
 
 	-- Step 36: Craft 51 Coarse Blasting Powder · keep them for the dynamite at 90
 	-- {spell:3929} Coarse Blasting Powder
@@ -175,13 +170,13 @@ return {
 	["For 17 Coarse Dynamites."] = "",
 
 	-- Step 38: Learn Coarse Dynamite
-	["Taught at 75, before the part of the guide you started from."] = "",
+	["Taught at 75, earlier in the guide."] = "",
 
 	-- Step 39: Craft 17 Coarse Dynamites until 100
 	-- plural, as words: Coarse Dynamites = {spell:3931} Coarse Dynamite
 	["Craft 17 Coarse Dynamites until 100"] = "",
 	-- plural, as words: Silver Contacts = {spell:3973} Silver Contact
-	["About 17 crafts. Green from 97: short of 100? The Silver Contacts next carry on."] = "",
+	["Green from 97; the Silver Contacts next carry on."] = "",
 
 	-- Step 40: Get 5 Silver Bars
 	-- plural, as words: Silver Bars = {item:2842} Silver Bar
@@ -196,7 +191,6 @@ return {
 	-- Step 42: Craft 5 Silver Contacts until 105
 	-- plural, as words: Silver Contacts = {spell:3973} Silver Contact
 	["Craft 5 Silver Contacts until 105"] = "",
-	["About 5 crafts."] = "",
 
 	-- Step 43: Mine 25 Copper Ore and 25 Tin Ore
 	-- {item:2770} Copper Ore · {item:2771} Tin Ore
@@ -204,7 +198,7 @@ return {
 
 	-- Step 44: Learn Smelt Tin
 	-- {skill:186} Mining
-	["Taught at {skill:186} 65, before the part of the guide you started from."] = "",
+	["Taught at {skill:186} 65, earlier in the guide."] = "",
 
 	-- Step 47: Smelt 25 Copper Bars · Professions tab (K by default)
 	-- plural, as words: Copper Bars = {item:2840} Copper Bar
@@ -241,30 +235,26 @@ return {
 	-- Step 55: Learn Heavy Blasting Powder
 	-- {spell:3945} Heavy Blasting Powder
 	["Learn {spell:3945}"] = "",
-	-- {spell:3945} Heavy Blasting Powder
-	["For the 40 {spell:3945} later: taught here now, so no second trip."] = "",
+	["For parts later: taught now, saving a trip."] = "",
 
 	-- Step 56: Learn Whirring Bronze Gizmo
 	-- {spell:3942} Whirring Bronze Gizmo
 	["Learn {spell:3942}"] = "",
-	["For 135-150: taught here now, so no second trip."] = "",
+	["For 135-150: taught now, saving a trip."] = "",
 
 	-- Step 57: Craft 10 Standard Scopes until 135
 	-- plural, as words: Standard Scopes = {spell:3978} Standard Scope
 	["Craft 10 Standard Scopes until 135"] = "",
-	["About 10 crafts."] = "",
 
 	-- Step 58: Mine Tin, Silver and Iron until Mining 155
 	-- {skill:186} Mining
 	["Mine Tin, Silver and Iron until {skill:186} 155"] = "",
-	-- {spell:3942} Whirring Bronze Gizmo
-	["This area gives part of what {spell:3942} needs; the next one the rest."] = "",
 
 	-- Step 59: Mine 40 Heavy Stone
 	-- {item:2838} Heavy Stone
 	["Mine 40 {item:2838}"] = "",
-	-- {spell:3945} Heavy Blasting Powder · {skill:186} Mining
-	["For 40 {spell:3945}. {skill:186} 155 to 169 on the way."] = "",
+	-- {spell:3945} Heavy Blasting Powder
+	["For 40 {spell:3945}."] = "",
 
 	-- Step 60: Get 15 Wool Cloth
 	-- {item:2592} Wool Cloth
@@ -289,7 +279,7 @@ return {
 	["Smelt 15 Bronze Bars · Professions tab (K by default)"] = "",
 
 	-- Step 68: Learn Heavy Blasting Powder
-	["Taught at 125, before the part of the guide you started from."] = "",
+	["Taught at 125, earlier in the guide."] = "",
 
 	-- Step 69: Learn Smelt Gold
 	-- {spell:3308} Smelt Gold
@@ -324,7 +314,7 @@ return {
 	-- Step 85: Learn Explosive Sheep
 	-- {spell:3955} Explosive Sheep
 	["Learn {spell:3955}"] = "",
-	["For 160-175: taught here now, so no second trip."] = "",
+	["For 160-175: taught now, saving a trip."] = "",
 
 	-- Step 86: Craft 15 Bronze Frameworks · keep them for the sheep next
 	-- plural, as words: Bronze Frameworks = {spell:3953} Bronze Framework
@@ -339,25 +329,23 @@ return {
 	["For 15 Explosive Sheeps."] = "",
 
 	-- Step 88: Learn Explosive Sheep
-	["Taught at 150, before the part of the guide you started from."] = "",
+	["Taught at 150, earlier in the guide."] = "",
 
 	-- Step 90: Craft 15 Explosive Sheeps until 175
 	-- plural, as words: Explosive Sheeps = {spell:3955} Explosive Sheep
 	["Craft 15 Explosive Sheeps until 175"] = "",
 	-- {skill:202} Engineering
-	["About 15 crafts. Goblin {skill:202} at 200 asks for 5 of these."] = "",
+	["Goblin {skill:202} at 200 asks for 5 of these."] = "",
 
 	-- Step 91: Mine Tin, Silver and Iron until Mining 175
 	-- {skill:186} Mining
 	["Mine Tin, Silver and Iron until {skill:186} 175"] = "",
-	-- {item:10505} Solid Blasting Powder · {skill:186} Mining
-	["What {item:10505} needs comes from {skill:186} 175."] = "",
+	-- {skill:186} Mining
+	["The next crafts need {skill:186} 175."] = "",
 
 	-- Step 92: Mine Iron, Gold and Mithril until Mining 200
 	-- {skill:186} Mining
 	["Mine Iron, Gold and Mithril until {skill:186} 200"] = "",
-	-- {item:10505} Solid Blasting Powder
-	["This area gives part of what {item:10505} needs; the next one the rest."] = "",
 
 	-- Step 93: Train Artisan Mining
 	-- {skill:186} Mining
@@ -374,8 +362,8 @@ return {
 	-- Step 96: Mine 122 Solid Stone
 	-- {item:7912} Solid Stone
 	["Mine 122 {item:7912}"] = "",
-	-- {item:10505} Solid Blasting Powder · {skill:186} Mining
-	["For 61 {item:10505}. {skill:186} 245 to 256 on the way."] = "",
+	-- {item:10505} Solid Blasting Powder
+	["For 61 {item:10505}."] = "",
 
 	-- Step 97: Learn Solid Blasting Powder
 	-- {spell:12585} Solid Blasting Powder
@@ -384,12 +372,12 @@ return {
 	-- Step 98: Learn Gyromatic Micro-Adjustor
 	-- {spell:12590} Gyromatic Micro-Adjustor
 	["Learn {spell:12590}"] = "",
-	["For 193-194: taught here now, so no second trip."] = "",
+	["For 193-194: taught now, saving a trip."] = "",
 
 	-- Step 99: Learn Iron Grenade
 	-- {spell:3962} Iron Grenade
 	["Learn {spell:3962}"] = "",
-	["For 194-195: taught here now, so no second trip."] = "",
+	["For 194-195: taught now, saving a trip."] = "",
 
 	-- Step 100: Craft 61 Solid Blasting Powder · keep them for the triggers and bombs
 	-- {item:10505} Solid Blasting Powder
@@ -415,11 +403,11 @@ return {
 
 	-- Step 104: Learn Smelt Iron
 	-- {skill:186} Mining
-	["Taught at {skill:186} 125, before the part of the guide you started from."] = "",
+	["Taught at {skill:186} 125, earlier in the guide."] = "",
 
 	-- Step 105: Learn Smelt Steel
 	-- {skill:186} Mining
-	["Taught at {skill:186} 165, before the part of the guide you started from."] = "",
+	["Taught at {skill:186} 165, earlier in the guide."] = "",
 
 	-- Step 107: Smelt 4 Iron Bars · Professions tab (K by default)
 	-- plural, as words: Iron Bars = {item:3575} Iron Bar
@@ -430,7 +418,7 @@ return {
 	["Smelt 4 Steel Bars · Professions tab (K by default)"] = "",
 
 	-- Step 109: Learn Gyromatic Micro-Adjustor
-	["Taught at 175, before the part of the guide you started from."] = "",
+	["Taught at 175, earlier in the guide."] = "",
 
 	-- Step 111: Craft 1 Gyromatic Micro-Adjustor until 194
 	-- {item:10498} Gyromatic Micro-Adjustor
@@ -455,7 +443,6 @@ return {
 	-- Step 119: Craft 3 Iron Grenades until 195
 	-- plural, as words: Iron Grenades = {spell:3962} Iron Grenade
 	["Craft 3 Iron Grenades until 195"] = "",
-	["About 3 crafts."] = "",
 
 	-- Step 120: Learn Smelt Mithril
 	-- {spell:10097} Smelt Mithril
@@ -469,7 +456,7 @@ return {
 
 	-- Step 122: Learn Smelt Mithril
 	-- {skill:186} Mining
-	["Taught at {skill:186} 175, before the part of the guide you started from."] = "",
+	["Taught at {skill:186} 175, earlier in the guide."] = "",
 
 	-- Step 124: Smelt 18 Mithril Bars · Professions tab (K by default)
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
@@ -483,7 +470,7 @@ return {
 	-- plural, as words: Mithril Tubes = {item:10559} Mithril Tube
 	["Craft 6 Mithril Tubes until 200"] = "",
 	-- {spell:20220} Gnomish Engineering
-	["About 6 crafts. {spell:20220} at 200 asks for 6 of these."] = "",
+	["{spell:20220} at 200 asks for 6 of these."] = "",
 
 	-- Step 128: Mine 21 Mithril Ore
 	-- {item:3858} Mithril Ore
@@ -517,8 +504,6 @@ return {
 	-- Step 137: Mine Mithril, Dark Iron, Truesilver and Small Thorium until Mining 275
 	-- {object:147516} Dark Iron (no name in this language: may be words) · {skill:186} Mining
 	["Mine Mithril, {object:147516}, Truesilver and Small Thorium until {skill:186} 275"] = "",
-	-- {item:10561} Mithril Casing
-	["This area gives part of what {item:10561} needs; the next one the rest."] = "",
 
 	-- Step 138: Mine 120 Mithril Ore
 	-- {item:3858} Mithril Ore
@@ -547,13 +532,10 @@ return {
 	-- Step 147: Craft 20 Hi-Explosive Bombs until 250
 	-- plural, as words: Hi-Explosive Bombs = {item:10562} Hi-Explosive Bomb
 	["Craft 20 Hi-Explosive Bombs until 250"] = "",
-	["About 20 crafts."] = "",
 
 	-- Step 148: Mine Truesilver, Small Thorium and Rich Thorium until Mining 300
 	-- {skill:186} Mining
 	["Mine Truesilver, Small Thorium and Rich Thorium until {skill:186} 300"] = "",
-	-- {item:15992} Dense Blasting Powder
-	["This area gives part of what {item:15992} needs; the next one the rest."] = "",
 
 	-- Step 149: Mine 88 Dense Stone
 	-- {item:12365} Dense Stone
@@ -569,7 +551,7 @@ return {
 	-- {item:15992} Dense Blasting Powder
 	["Craft 44 {item:15992} until 260"] = "",
 	-- {item:15997} Thorium Shells
-	["About 44 crafts. The {item:15997} at 286 use 14 of these, if you get those plans."] = "",
+	["The {item:15997} at 286 use 14, with those plans."] = "",
 
 	-- Step 152: Learn Smelt Thorium
 	-- {spell:16153} Smelt Thorium
@@ -583,7 +565,7 @@ return {
 
 	-- Step 154: Learn Smelt Thorium
 	-- {skill:186} Mining
-	["Taught at {skill:186} 250, before the part of the guide you started from."] = "",
+	["Taught at {skill:186} 250, earlier in the guide."] = "",
 
 	-- Step 156: Smelt 84 Thorium Bars · Professions tab (K by default)
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
@@ -615,7 +597,7 @@ return {
 	-- {item:16051} Schematic: Thorium Shells
 	["Buy {item:16051} at the Auction House"] = "",
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
-	["Saves 62 Thorium Bars; each craft makes 200 shells to sell."] = "",
+	["Saves 62 Thorium Bars; each craft makes 200 shells."] = "",
 	["None listed, or too dear"] = "",
 
 	-- Step 164: Use Schematic: Thorium Shells
@@ -637,7 +619,6 @@ return {
 	-- Step 170: Craft 14 Thorium Shells until 300
 	-- {item:15997} Thorium Shells
 	["Craft 14 {item:15997} until 300"] = "",
-	["About 14 crafts."] = "",
 
 	-- Step 171: Mine 90 Thorium Ore
 	-- {item:10620} Thorium Ore
@@ -666,5 +647,5 @@ return {
 	-- Step 179: Craft 15 Thorium Tubes until 300
 	-- plural, as words: Thorium Tubes = {item:16000} Thorium Tube
 	["Craft 15 Thorium Tubes until 300"] = "",
-	["About 15 crafts. Yellow from 295: short of 300? A few more do it."] = "",
+	["Yellow from 295: short of 300? A few more do it."] = "",
 }

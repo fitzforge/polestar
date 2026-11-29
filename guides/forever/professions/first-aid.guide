@@ -44,14 +44,12 @@ step Get 144 Linen Cloth
   auction 2589 x144
 
 step Craft 50 Linen Bandages until 40
-  tip About 50 crafts.
   craft 3275 until 40
 
 step Learn Heavy Linen Bandage
   learn 3276 npc 2327,5150,4211,2329,2326,6094,3181,257007,257018,3373,4591,2798,5943,5939,5759
 
 step Craft 47 Heavy Linen Bandages until 75
-  tip About 47 crafts.
   craft 3276 until 75
 
 section "First Aid" 75-80
@@ -66,11 +64,10 @@ step Train Journeyman First Aid
 
 step Learn Heavy Linen Bandage
   when !knows 3276
-  tip Taught at 40, before the part of the guide you started from.
+  tip Taught at 40, earlier in the guide.
   learn 3276 npc 2327,5150,4211,2329,2326,6094,3181,257007,257018,3373,4591,2798,5943,5939,5759
 
 step Craft 13 Heavy Linen Bandages until 80
-  tip About 13 crafts.
   craft 3276 until 80
 
 section "First Aid" 80-150
@@ -84,14 +81,12 @@ step Learn Wool Bandage
   learn 3277 npc 2327,5150,4211,2329,2326,6094,3181,257007,257018,3373,4591,2798,5943,5939,5759
 
 step Craft 52 Wool Bandages until 115
-  tip About 52 crafts.
   craft 3277 until 115
 
 step Learn Heavy Wool Bandage
   learn 3278 npc 2327,5150,4211,2329,2326,6094,3181,257007,257018,3373,4591,2798,5943,5939,5759
 
 step Craft 51 Heavy Wool Bandages until 150
-  tip About 51 crafts.
   craft 3278 until 150
 
 section "First Aid" 150-210
@@ -102,7 +97,7 @@ step Get 132 Silk Cloth
   auction 4306 x132
 
 step Learn Silk Bandage
-  tip For 150-180: the trainers teach it, not the book's seller.
+  tip The trainers teach it, not the book's seller.
   learn 7928 npc 2327,5150,4211,2329,2326,6094,3181,257007,257018,3373,4591,2798,5943,5939,5759
 
 step Buy Expert First Aid - Under Wraps · Deneb Walker
@@ -138,7 +133,6 @@ step Buy Manual: Mageweave Bandage · Balai Lok'Wein
   buy 16113 x1 npc 13476 map 1445
 
 step Craft 44 Silk Bandages until 180
-  tip About 44 crafts.
   craft 7928 until 180
 
 step Use Manual: Heavy Silk Bandage
@@ -147,7 +141,6 @@ step Use Manual: Heavy Silk Bandage
   use 16112
 
 step Craft 44 Heavy Silk Bandages until 210
-  tip About 44 crafts.
   craft 7929 until 210
 
 section "First Aid" 210-225
@@ -163,13 +156,12 @@ step Use Manual: Mageweave Bandage
   use 16113
 
 step Craft 19 Mageweave Bandages until 225
-  tip About 19 crafts.
   craft 10840 until 225
 
 section "First Aid" 225-260
 
 step Get 86 Mageweave Cloth
-  tip For 26 Mageweave Bandages and 30 Heavy Mageweave Bandages.
+  tip For the crafts to 260.
   collect 4338 x86 nearest gather levels 35-50
   auction 4338 x86
 
@@ -183,7 +175,7 @@ step Accept Triage
 
 step Complete Triage
   only Alliance
-  tip Use his Triage Bandages, the worst wounds first: 15 saved completes it, and 6 deaths fail it.
+  tip His bandages, not yours: 15 saved wins, 6 deaths fail.
   complete 6624 @67.79,49.06 era map 1445
 
 step Hand in Triage
@@ -197,7 +189,7 @@ step Accept Triage
 
 step Complete Triage
   only Horde
-  tip Use his Triage Bandages, the worst wounds first: 15 saved completes it, and 6 deaths fail it.
+  tip His bandages, not yours: 15 saved wins, 6 deaths fail.
   complete 6622 @73.4,36.8 era map 1417
 
 step Hand in Triage
@@ -207,24 +199,23 @@ step Hand in Triage
 
 step Use Manual: Mageweave Bandage
   when !knows 10840
-  tip Taught at 210, before the part of the guide you started from.
+  tip Taught at 210, earlier in the guide.
   use 16113
 
 step Craft 26 Mageweave Bandages until 240
-  tip About 26 crafts. The doctor teaches the next bandages at 240, 260 and 290: crafting beside him saves trips.
+  tip The doctor teaches the next ones at 240, 260 and 290.
   craft 10840 until 240
 
 step Learn Heavy Mageweave Bandage
   learn 10841 npc 12939,12920
 
 step Craft 30 Heavy Mageweave Bandages until 260
-  tip About 30 crafts.
   craft 10841 until 260
 
 section "First Aid" 260-300
 
 step Get 71 Runecloths
-  tip For 47 Runecloth Bandages and 12 Heavy Runecloth Bandages.
+  tip For the crafts to 300.
   collect 14047 x71 nearest gather levels 45-60
   auction 14047 x71
 
@@ -232,12 +223,10 @@ step Learn Runecloth Bandage
   learn 18629 npc 12939,12920
 
 step Craft 47 Runecloth Bandages until 290
-  tip About 47 crafts.
   craft 18629 until 290
 
 step Learn Heavy Runecloth Bandage
   learn 18630 npc 12939,12920
 
 step Craft 12 Heavy Runecloth Bandages until 300
-  tip About 12 crafts.
   craft 18630 until 300

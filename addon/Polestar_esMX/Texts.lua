@@ -10795,13 +10795,8 @@ t.guides["forever/professions/fishing"] = (function() return {
 } end)()
 t.guides["forever/professions/fishing-cooking"] = (function() return {
 		["Artisan {skill:185}"] = "Artesano de {skill:185}",
-		["Artisan {skill:356}"] = "Artesano de {skill:356}",
 		["Buy and read {item:16072} (Expert {skill:185})"] = "Compra y lee {item:16072} (Experto de {skill:185})",
 		["Buy and read {item:16083} (Expert {skill:356})"] = "Compra y lee {item:16083} (Experto de {skill:356})",
-		["Fish along the coast of {zone:1443} ({area:598} in the north-west, or the shore west of {area:2408}) until you catch a {item:16968}: about one catch in five there brings it up, and it bites nowhere else. At skill 225 nothing gets away here."] = "Pesca a lo largo de la costa de {zone:1443} ({area:598} en el noroeste, o la orilla al oeste de {area:2408}) hasta sacar {item:16968}: más o menos una de cada cinco capturas allí lo trae, y no pica en ningún otro lugar. Con habilidad 225 aquí no se escapa nada.",
-		["Fish along the {area:2521} in {zone:1444} (south-east of {area:2577}) until you catch a {item:16967}: about one catch in five there brings it up, and it bites nowhere else. This water loses fish below skill 300: at 225 most get away, so put {item:6532} (+75) on the pole first."] = "Pesca a lo largo de {area:2521} en {zone:1444} (al sureste de {area:2577}) hasta sacar {item:16967}: más o menos una de cada cinco capturas allí lo trae, y no pica en ningún otro lugar. En esta agua se escapan peces por debajo de habilidad 300: a 225 se escapan la mayoría, así que pon primero {item:6532} (+75) en la caña.",
-		["Fish along the {area:300} (the east shore of {zone:1435}) until you catch a {item:16970}: about one catch in five there brings it up, and it bites nowhere else. At skill 225 nothing gets away here."] = "Pesca a lo largo de {area:300} (la orilla este de {zone:1435}) hasta sacar {item:16970}: más o menos una de cada cinco capturas allí lo trae, y no pica en ningún otro lugar. Con habilidad 225 aquí no se escapa nada.",
-		["Fish along {zone:1434}'s {area:301} (the west shore) until you catch a {item:16969}: about one catch in five there brings it up, and it bites nowhere else. At skill 225 nothing gets away here."] = "Pesca a lo largo de {area:301} de {zone:1434} (la orilla oeste) hasta sacar {item:16969}: más o menos una de cada cinco capturas allí lo trae, y no pica en ningún otro lugar. Con habilidad 225 aquí no se escapa nada.",
 } end)()
 t.guides["forever/professions/herbalism"] = (function() return {
 		["Learn {skill:182}"] = "Aprende {skill:182}",

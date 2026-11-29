@@ -1116,9 +1116,6 @@ L["You are out of Runes of Teleportation and this vendor sells them: buying one 
 -- L["For %s (levels %s), to carry until then"] = ""
 -- L["It opens a quest for %s: take it as you pass, and the dungeon's quest is ready when you get there."] = ""
 -- L["A quest for %s: take it as you pass, and it is in your log when you get there."] = ""
--- L["Buy a rune at %s"] = ""
--- L["Buy a rune and cast %s to save about %s"] = ""
--- L["You are out of Runes of Teleportation and this vendor sells them: buying one and teleporting beats the flight on your route."] = ""
 L["Skin %s"] = "剝皮：%s"
 L["Mine %s"] = "採礦：%s"
 L["Gather %s"] = "採集：%s"
@@ -1258,7 +1255,6 @@ L["Polestar is paused: the arrow follows the guide again once you leave the dung
 -- Nav/Arrow.lua
 L["Fish here until %d"] = "在此釣魚直到%d"
 L["Fish here"] = "在此釣魚"
-L["The last steps here aren't mapped"] = "這裡最後幾步沒有地圖"
 L["Search here"] = "在此搜尋"
 L["Arrived"] = "已抵達"
 L["Click the arrow for the next spot"] = "點擊箭頭前往下一處"
@@ -2662,12 +2658,10 @@ L["Pick up quests and Free mode leads you to them."] = "接取任務，自由模
 -- L["+1 more step left out"] = ""
 -- L["+%d more steps left out"] = ""
 -- L["Points the arrow at every quest ready to hand in."] = ""
-L["Return to %s"] = "返回%s"
 L["Quests picked up"] = "任務已接取"
 L["After the run: hand them in and take the follow-ups."] = "副本結束後：繳交任務並接取後續任務。"
 -- L["%s · %d of %d"] = ""
 -- L["%s · %d/%d"] = ""
--- L["Step %s"] = ""
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "前往 %s 的升降梯"
@@ -2793,7 +2787,6 @@ L["Passes through"] = "途經"
 L["Tools"] = "工具"
 L["%s: optional class quests"] = "%s：選擇性職業任務"
 L["Import a guide"] = "匯入指南"
--- L["%s: optional class quests"] = ""
 
 -- UI/Lookup.lua
 L["Companion"] = "小寵物"
@@ -3656,7 +3649,6 @@ L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one,
 -- L["Also a dungeon's quest, or the first quest of its chain, when you walk by its giver: for a dungeon up to 10 levels ahead, while your quest log has 5 free slots. Taken now, it is in your log when you get there."] = ""
 -- L["Hide the pins with the guide"] = ""
 -- L["When the guide window is hidden, hide the guide's pins and route lines on the world map and the minimap too."] = ""
--- L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one, when buying it and teleporting beats the route."] = ""
 
 -- Rares/Rares.lua
 L["Raid warning"] = "團隊警告"
@@ -4557,8 +4549,6 @@ L["Not in any guide of your route"] = "不在你路線中的任何指南裡"
 L["Guide me opens a travel order for all finished quests in your log, including those kept for a later guide."] = "「指引我」會為任務日誌中所有已完成的任務開啟路線順序，包括留給之後指南的任務。"
 L["Every finished quest in your log, including those on your route. Guide me estimates a travel order; quests with unknown locations stay listed for manual hand-in. A grey one gives almost no XP any more."] = "任務日誌中每個已完成的任務，包括你路線上的任務。「指引我」會估算路線順序；位置未知的任務仍留在列表中供手動繳交。灰色任務幾乎不再給經驗。"
 -- L["Click to open its dungeon page."] = ""
--- L["Guide me opens a travel order for all finished quests in your log, including those kept for a later guide."] = ""
--- L["Every finished quest in your log, including those on your route. Guide me estimates a travel order; quests with unknown locations stay listed for manual hand-in. A grey one gives almost no XP any more."] = ""
 
 -- UI/ClassCard.lua
 L["NEW ABILITY"] = "新技能"
@@ -5473,8 +5463,6 @@ L["The lines about your quest log: quests that aren't part of your route, on the
 -- L["Finished goals fold into one \"✓ N done\" line, as in compact mode, instead of staying in place."] = ""
 -- L["Count dungeon quests"] = ""
 -- L["Dungeon quests, and the quests that lead to them, count among the quests that aren't part of your route. Off, they are left out of that line and its list: kept for a later run."] = ""
--- L["Quest log notices"] = ""
--- L["The lines about your quest log: quests that aren't part of your route, on the step and when a guide is complete, and finished quests no guide ahead takes in. Off, the guide window's menu still has Clean up quest log and Hand in finished quests."] = ""
 
 -- UI/Looks/Toasts.lua
 L["Alert line"] = "警示列"
@@ -5862,6 +5850,8 @@ L["No cached price"] = "沒有快取價格"
 L["No cached prices for the remaining quest items."] = "剩餘任務物品沒有快取價格。"
 L["Partial estimate for remaining quest items: %s"] = "剩餘任務物品的部分估價：%s"
 L["Estimated total for remaining quest items: %s"] = "剩餘任務物品的估計總價：%s"
+-- L["Auction House busy, try again"] = ""
+-- L["Wait…"] = ""
 
 -- UI/Materials.lua
 L["Open %s"] = "開啟 %s"
@@ -6301,7 +6291,6 @@ L["%s to %s  \194\183  about %d turn-ins"] = "%s 至%s  \194\183  約 %d 次上�
 L["+%d each"] = "每次 +%d"
 L["+%d once"] = "一次 +%d"
 L["+%d reputation"] = "聲望 +%d"
-L["A long farm: bought instead"] = "刷取太久：改為購買"
 L["More reputation"] = "更多聲望"
 L["Next turn-in: %d more %s"] = "下次上繳：還差 %d 個%s"
 L["Open list"] = "開啟清單"
@@ -6344,11 +6333,6 @@ L["%d herbs"] = "%d株草藥"
 L["%d pools"] = "%d處魚群"
 L["%d veins"] = "%d處礦脈"
 L["About %s"] = "約%s"
--- L["Craft %s"] = ""
--- L["Get %s"] = ""
--- L["Pick one way"] = ""
--- L["%d to buy"] = ""
--- L["All bought"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "%2$s，%1$s附近"
@@ -6364,25 +6348,7 @@ L["Disenchants into: %s"] = "分解為：%s"
 -- L["works"] = ""
 -- L["hands in"] = ""
 -- L["Polestar guides"] = ""
--- Lookup/Handins.lua
--- L["No quests in your log are ready to hand in."] = ""
--- L["Wait until combat ends to load the quest data."] = ""
--- L["The hand-in guide could not load. Check that the Polestar_Handins addon is installed and enabled."] = ""
 
--- UI/QuestLinks.lua
--- L["Start quest guide"] = ""
--- L["Click to show quest guide actions."] = ""
-
--- Layouts/Atlas/Atlas.lua
--- L["Get ahead, if possible"] = ""
--- L["Still open from steps you have passed"] = ""
--- L["1 quest off-guide"] = ""
--- L["%d quests off-guide"] = ""
--- L["View"] = ""
--- L["Training due"] = ""
--- L["New spells at your class trainer"] = ""
--- L["Optional objectives during this step"] = ""
--- L["Class quest"] = ""
 -- Nav/Nodes.lua
 L["%s spawns on your map and minimap"] = "%s重生點顯示在地圖與小地圖上"
 
@@ -6842,3 +6808,6 @@ L["%s spawns on your map and minimap"] = "%s重生點顯示在地圖與小地圖
 -- L["Craft %s until %d"] = "製作%s直到 %d"
 -- L["Get %d %s"] = "取得 %d 個%s"
 -- L["Pick one way:"] = "選一種方式："
+-- L["The last steps here aren't mapped"] = "這裡最後幾步沒有地圖"
+-- L["Return to %s"] = "返回%s"
+-- L["A long farm: bought instead"] = "刷取太久：改為購買"

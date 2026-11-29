@@ -38,7 +38,6 @@ return {
 	-- Step 7: Craft 28 Linen Belts until 55
 	-- plural, as words: Linen Belts = {item:7026} Linen Belt
 	["Craft 28 Linen Belts until 55"] = "",
-	["About 28 crafts."] = "",
 
 	-- Step 8: Buy 1 Copper Rod
 	-- {item:6217} Copper Rod
@@ -48,28 +47,27 @@ return {
 
 	-- Step 9: Buy 19 Motes of Magic
 	["Buy 19 Motes of Magic"] = "",
-	-- {item:6218} Runed Copper Rod · {spell:7418} Enchant Bracer - Inferior Stamina
-	["For 1 {item:6218} and 18 {spell:7418}."] = "",
+	["For the crafts to 70."] = "",
 
 	-- Step 10: Craft 1 Runed Copper Rod
 	-- {item:6218} Runed Copper Rod
 	["Craft 1 {item:6218}"] = "",
-	-- {skill:333} Enchanting
-	["It takes {skill:333} to about 2. A tool: it stays in your bags, and every enchant needs it."] = "",
+	["A tool: it stays in your bags; every enchant needs it."] = "",
 
 	-- Step 11: Disenchant green items until 20 · Disenchant: Professions tab (K by default)
 	["Disenchant green items until 20 · Disenchant: Professions tab (K by default)"] = "",
 	["Nearly every item gives a point below 20."] = "",
 	["from quests and mobs"] = "",
 	["Disenchant greens you have"] = "",
-	["Cheap low-level greens are usually worth it for the dust too."] = "",
-	["Buy cheap greens at the Auction House (level 5-15)"] = "",
-	["Skip: the bracer enchants next get you to 20"] = "",
+	["Auction House · item level 5-15"] = "",
+	["Buy cheap greens"] = "",
+	["They get you to 20"] = "",
+	["Skip to the bracer enchants"] = "",
 
 	-- Step 12: Craft 18 Enchant Bracer - Inferior Stamina until 20
 	-- {spell:7418} Enchant Bracer - Inferior Stamina
 	["Craft 18 {spell:7418} until 20"] = "",
-	["Only if disenchanting didn't get you to 20. Any bracer you wear or carry takes them all, one over the last."] = "",
+	["Only if disenchanting didn't get you to 20."] = "",
 
 	-- Step 13: Get 50 Strange Dust · Disenchant: Professions tab (K by default)
 	-- {item:10940} Strange Dust
@@ -84,14 +82,12 @@ return {
 	-- Step 15: Craft 50 Enchant Chest - Inferior Stamina until 70
 	-- {spell:7420} Enchant Chest - Inferior Stamina
 	["Craft 50 {spell:7420} until 70"] = "",
-	["About 50 crafts. Any chest piece you wear or carry takes them all."] = "",
+	["Any chest piece you wear or carry takes them all."] = "",
 
 	-- Step 16: Buy 82 Fine Thread
 	-- {item:2321} Fine Thread
 	["Buy 82 {item:2321}"] = "",
-	-- {spell:3848} Double-stitched Woolen Shoulders
-	-- plural, as words: Woolen Capes = {spell:2402} Woolen Cape · Azure Silk Hoods = {item:7048} Azure Silk Hood · Small Silk Packs = {spell:3813} Small Silk Pack
-	["For 22 Woolen Capes, 5 {spell:3848}, 5 Azure Silk Hoods and 15 Small Silk Packs."] = "",
+	["For the crafts to 140."] = "",
 
 	-- Step 17: Buy 10 Blue Dye
 	-- {item:6260} Blue Dye
@@ -120,20 +116,19 @@ return {
 	-- Step 22: Learn Woolen Cape
 	-- {spell:2402} Woolen Cape
 	["Learn {spell:2402}"] = "",
-	["For 80-95: taught here now, so no second trip."] = "",
+	["For 80-95: taught now, saving a trip."] = "",
 
 	-- Step 23: Craft 37 Bolts of Woolen Cloth · keep them for the capes and shoulders
 	["Craft 37 Bolts of Woolen Cloth · keep them for the capes and shoulders"] = "",
-	-- {skill:197} Tailoring
-	["They take {skill:197} to about 80. No points past 75 until Journeyman."] = "",
+	["No points past 75 until Journeyman."] = "",
 
 	-- Step 24: Learn Woolen Cape
-	["Taught at 55, before the part of the guide you started from."] = "",
+	["Taught at 55, earlier in the guide."] = "",
 
 	-- Step 25: Craft 22 Woolen Capes until 95
 	-- plural, as words: Woolen Capes = {spell:2402} Woolen Cape
 	["Craft 22 Woolen Capes until 95"] = "",
-	["About 22 crafts. Past 80 already from the bolts? These carry on from where you are."] = "",
+	["These carry on from wherever the bolts left you."] = "",
 
 	-- Step 26: Learn Double-stitched Woolen Shoulders
 	-- {spell:3848} Double-stitched Woolen Shoulders
@@ -142,7 +137,6 @@ return {
 	-- Step 27: Craft 5 Double-stitched Woolen Shoulders until 100
 	-- {spell:3848} Double-stitched Woolen Shoulders
 	["Craft 5 {spell:3848} until 100"] = "",
-	["About 5 crafts."] = "",
 
 	-- Step 28: Get 220 Silk Cloth
 	-- {item:4306} Silk Cloth
@@ -179,7 +173,6 @@ return {
 	-- Step 35: Craft 15 Small Silk Packs until 140
 	-- plural, as words: Small Silk Packs = {spell:3813} Small Silk Pack
 	["Craft 15 Small Silk Packs until 140"] = "",
-	["About 15 crafts."] = "",
 
 	-- Step 36: Buy 40 Fine Thread
 	-- {item:2321} Fine Thread
@@ -190,15 +183,11 @@ return {
 	-- Step 37: Buy 74 Red Dye
 	-- {item:2604} Red Dye
 	["Buy 74 {item:2604}"] = "",
-	-- {item:7062} Crimson Silk Pantaloons
-	-- plural, as words: Crimson Silk Vests = {item:7058} Crimson Silk Vest
-	["For 20 Crimson Silk Vests and 17 {item:7062}."] = "",
+	["For the crafts to 200."] = "",
 
 	-- Step 38: Buy 100 Silken Thread
 	-- {item:4291} Silken Thread
 	["Buy 100 {item:4291}"] = "",
-	-- {item:7062} Crimson Silk Pantaloons · {item:9999} Black Mageweave Leggings
-	["For 17 {item:7062} and 22 {item:9999}."] = "",
 
 	-- Step 39: Get 115 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
@@ -222,26 +211,24 @@ return {
 	-- Step 43: Get 69 Strange Dust · Disenchant: Professions tab (K by default)
 	-- {item:10940} Strange Dust
 	["Get 69 {item:10940} · Disenchant: Professions tab (K by default)"] = "",
-	-- {spell:7420} Enchant Chest - Inferior Stamina · {spell:7457} Enchant Bracer - Minor Stamina · {spell:7771} Enchant Cloak - Minor Protection
-	["For 21 {spell:7420}, 15 {spell:7457} and 9 {spell:7771}."] = "",
+	["For the crafts to 109. Your greens give about 60."] = "",
 
 	-- Step 44: Learn Enchant Bracer - Minor Stamina
 	-- {spell:7457} Enchant Bracer - Minor Stamina
 	["Learn {spell:7457}"] = "",
-	["For 85-100: taught here now, so no second trip."] = "",
+	["For 85-100: taught now, saving a trip."] = "",
 
 	-- Step 45: Learn Enchant Cloak - Minor Protection
 	-- {spell:7771} Enchant Cloak - Minor Protection
 	["Learn {spell:7771}"] = "",
-	["For 100-109: taught here now, so no second trip."] = "",
+	["For 100-109: taught now, saving a trip."] = "",
 
 	-- Step 46: Learn Enchant Chest - Inferior Stamina
-	["Taught at 20, before the part of the guide you started from."] = "",
+	["Taught at 20, earlier in the guide."] = "",
 
 	-- Step 47: Craft 21 Enchant Chest - Inferior Stamina until 85
 	-- {spell:7420} Enchant Chest - Inferior Stamina
 	["Craft 21 {spell:7420} until 85"] = "",
-	["About 21 crafts."] = "",
 
 	-- Step 48: Craft 15 Enchant Bracer - Minor Stamina until 100
 	-- {spell:7457} Enchant Bracer - Minor Stamina
@@ -250,7 +237,7 @@ return {
 	-- Step 49: Craft 9 Enchant Cloak - Minor Protection until 109
 	-- {spell:7771} Enchant Cloak - Minor Protection
 	["Craft 9 {spell:7771} until 109"] = "",
-	["About 9 crafts. Any cloak you wear or carry takes them all."] = "",
+	["Any cloak you wear or carry takes them all."] = "",
 
 	-- Step 50: Get 1 Shadowgem
 	-- {item:1210} Shadowgem
@@ -269,8 +256,8 @@ return {
 	-- Step 53: Get 3 Strange Dust · Disenchant: Professions tab (K by default)
 	-- {item:10940} Strange Dust
 	["Get 3 {item:10940} · Disenchant: Professions tab (K by default)"] = "",
-	-- {item:6339} Runed Silver Rod · {skill:197} Tailoring
-	["For 1 {item:6339}. Your {skill:197} greens of 75-150 give about 3 when disenchanted."] = "",
+	-- {item:6339} Runed Silver Rod
+	["For 1 {item:6339}. Your greens give about 3."] = "",
 
 	-- Step 54: Learn Runed Silver Rod
 	-- {spell:7795} Runed Silver Rod
@@ -279,22 +266,20 @@ return {
 	-- Step 55: Craft 1 Runed Silver Rod
 	-- {item:6339} Runed Silver Rod
 	["Craft 1 {item:6339}"] = "",
-	-- {skill:333} Enchanting
-	["It takes {skill:333} to about 110. A tool: the enchants from 130 need this rod in your bags."] = "",
+	["A tool: the enchants from 130 need it in your bags."] = "",
 
 	-- Step 56: Get 138 Strange Dust · Disenchant: Professions tab (K by default)
 	-- {item:10940} Strange Dust
 	["Get 138 {item:10940} · Disenchant: Professions tab (K by default)"] = "",
-	-- {spell:7771} Enchant Cloak - Minor Protection · {spell:7863} Enchant Boots - Minor Stamina
-	["For 29 {spell:7771} and 20 {spell:7863}."] = "",
+	["For the crafts to 150. Your greens give about 60."] = "",
 
 	-- Step 57: Learn Enchant Cloak - Minor Protection
-	["Taught at 70, before the part of the guide you started from."] = "",
+	["Taught at 70, earlier in the guide."] = "",
 
 	-- Step 58: Craft 29 Enchant Cloak - Minor Protection until 130
 	-- {spell:7771} Enchant Cloak - Minor Protection
 	["Craft 29 {spell:7771} until 130"] = "",
-	["About 29 crafts. Short of 130 after these? The boots next carry on from where you are."] = "",
+	["Short of 130? The boots next carry on from there."] = "",
 
 	-- Step 59: Learn Enchant Boots - Minor Stamina
 	-- {spell:7863} Enchant Boots - Minor Stamina
@@ -303,7 +288,7 @@ return {
 	-- Step 60: Craft 20 Enchant Boots - Minor Stamina until 150
 	-- {spell:7863} Enchant Boots - Minor Stamina
 	["Craft 20 {spell:7863} until 150"] = "",
-	["About 20 crafts. Any boots you wear or carry take them all."] = "",
+	["Any boots you wear or carry take them all."] = "",
 
 	-- Step 61: Get 320 Silk Cloth
 	-- {item:4306} Silk Cloth
@@ -311,7 +296,7 @@ return {
 	["For 80 Bolts of Silk Cloth."] = "",
 
 	-- Step 62: Learn Bolt of Silk Cloth
-	["Taught at 100, before the part of the guide you started from."] = "",
+	["Taught at 100, earlier in the guide."] = "",
 
 	-- Step 63: Craft 80 Bolts of Silk Cloth
 	["Craft 80 Bolts of Silk Cloth"] = "",
@@ -324,7 +309,6 @@ return {
 	-- Step 65: Craft 20 Crimson Silk Vests until 170
 	-- plural, as words: Crimson Silk Vests = {item:7058} Crimson Silk Vest
 	["Craft 20 Crimson Silk Vests until 170"] = "",
-	["About 20 crafts."] = "",
 
 	-- Step 66: Get 272 Silk Cloth
 	-- {item:4306} Silk Cloth
@@ -342,12 +326,11 @@ return {
 	-- Step 70: Learn Black Mageweave Leggings
 	-- {spell:12049} Black Mageweave Leggings
 	["Learn {spell:12049}"] = "",
-	["For 185-200: taught here now, so no second trip."] = "",
+	["For 185-200: taught now, saving a trip."] = "",
 
 	-- Step 71: Craft 17 Crimson Silk Pantaloons until 185
 	-- {item:7062} Crimson Silk Pantaloons
 	["Craft 17 {item:7062} until 185"] = "",
-	["About 17 crafts."] = "",
 
 	-- Step 72: Get 105 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
@@ -355,26 +338,24 @@ return {
 	["For 21 Bolts of Mageweave."] = "",
 
 	-- Step 73: Learn Bolt of Mageweave
-	["Taught at 140, before the part of the guide you started from."] = "",
+	["Taught at 140, earlier in the guide."] = "",
 
 	-- Step 74: Craft 21 Bolts of Mageweave
 	["Craft 21 Bolts of Mageweave"] = "",
 	["Parts for the leggings; no skill points from these."] = "",
 
 	-- Step 75: Learn Black Mageweave Leggings
-	["Taught at 170, before the part of the guide you started from."] = "",
+	["Taught at 170, earlier in the guide."] = "",
 
 	-- Step 76: Craft 22 Black Mageweave Leggings until 200
 	-- {item:9999} Black Mageweave Leggings
 	["Craft 22 {item:9999} until 200"] = "",
-	["About 22 crafts. Yellow all the way: short of 200? A few more do it."] = "",
+	["Yellow all the way: short of 200? A few more do it."] = "",
 
 	-- Step 77: Buy 44 Heavy Silken Thread
 	-- {item:8343} Heavy Silken Thread
 	["Buy 44 {item:8343}"] = "",
-	-- {item:10027} Black Mageweave Shoulders
-	-- plural, as words: Red Mageweave Bags = {item:10051} Red Mageweave Bag
-	["For 5 {item:10027} and 17 Red Mageweave Bags."] = "",
+	["For the crafts to 280."] = "",
 
 	-- Step 78: Buy 34 Red Dye
 	-- {item:2604} Red Dye
@@ -385,9 +366,6 @@ return {
 	-- Step 79: Buy 74 Rune Thread
 	-- {item:14341} Rune Thread
 	["Buy 74 {item:14341}"] = "",
-	-- {item:13863} Runecloth Gloves · {item:254123} Runecloth Cuffs
-	-- plural, as words: Runecloth Belts = {item:13856} Runecloth Belt
-	["For 24 Runecloth Belts, 11 {item:13863} and 39 {item:254123}."] = "",
 
 	-- Step 80: Get 75 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
@@ -406,12 +384,12 @@ return {
 	-- Step 83: Learn Black Mageweave Shoulders
 	-- {spell:12074} Black Mageweave Shoulders
 	["Learn {spell:12074}"] = "",
-	["For 200-205: taught here now, so no second trip."] = "",
+	["For 200-205: taught now, saving a trip."] = "",
 
 	-- Step 84: Learn Red Mageweave Bag
 	-- {spell:12079} Red Mageweave Bag
 	["Learn {spell:12079}"] = "",
-	["For 215-225: taught here now, so no second trip."] = "",
+	["For 215-225: taught now, saving a trip."] = "",
 
 	-- Step 86: Craft 15 Bolts of Mageweave
 	["Craft 15 Bolts of Mageweave"] = "",
@@ -445,12 +423,12 @@ return {
 	["Parts for the bags; no skill points from these."] = "",
 
 	-- Step 94: Learn Red Mageweave Bag
-	["Taught at 200, before the part of the guide you started from."] = "",
+	["Taught at 200, earlier in the guide."] = "",
 
 	-- Step 95: Craft 17 Red Mageweave Bags until 225
 	-- plural, as words: Red Mageweave Bags = {item:10051} Red Mageweave Bag
 	["Craft 17 Red Mageweave Bags until 225"] = "",
-	["About 17 crafts. Yellow all the way: short of 225? The belts next carry on."] = "",
+	["Yellow all the way; the belts next carry on."] = "",
 
 	-- Step 96: Buy 41 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
@@ -495,15 +473,11 @@ return {
 	-- Step 104: Craft 1 Runed Golden Rod
 	-- {item:11130} Runed Golden Rod
 	["Craft 1 {item:11130}"] = "",
-	-- {skill:333} Enchanting
-	["It takes {skill:333} to about 151. A tool: the enchants from 160 need this rod in your bags."] = "",
+	["A tool: the enchants from 160 need it in your bags."] = "",
 
 	-- Step 105: Get 60 Soul Dust · Disenchant: Professions tab (K by default)
 	-- {item:11083} Soul Dust
 	["Get 60 {item:11083} · Disenchant: Professions tab (K by default)"] = "",
-	-- {spell:13637} Enchant Boots - Lesser Agility
-	-- plural, as words: Minor Mana Oils = {item:20745} Minor Mana Oil
-	["For 16 Minor Mana Oils and 44 {spell:13637}."] = "",
 
 	-- Step 106: Buy Formula: Minor Mana Oil · Jessara Cordell, Vaean, Tilli Thistlefuzz, Kania or Nasalanna Windsinger
 	-- {item:20752} Formula: Minor Mana Oil · {npc:1318} Jessara Cordell · {npc:4228} Vaean · {npc:5158} Tilli Thistlefuzz · {npc:15419} Kania · {npc:257020} Nasalanna Windsinger
@@ -522,7 +496,6 @@ return {
 	-- Step 109: Craft 16 Minor Mana Oils until 165
 	-- plural, as words: Minor Mana Oils = {item:20745} Minor Mana Oil
 	["Craft 16 Minor Mana Oils until 165"] = "",
-	["About 16 crafts."] = "",
 
 	-- Step 110: Learn Enchant Boots - Lesser Agility
 	-- {spell:13637} Enchant Boots - Lesser Agility
@@ -531,7 +504,7 @@ return {
 	-- Step 111: Craft 44 Enchant Boots - Lesser Agility until 200
 	-- {spell:13637} Enchant Boots - Lesser Agility
 	["Craft 44 {spell:13637} until 200"] = "",
-	["About 44 crafts. Yellow from 180: short of 200? A few more do it."] = "",
+	["Yellow from 180: short of 200? A few more do it."] = "",
 
 	-- Step 112: Get 1 Black Pearl
 	-- {item:7971} Black Pearl
@@ -542,8 +515,8 @@ return {
 	-- Step 113: Get 1 Greater Mystic Essence · Disenchant: Professions tab (K by default)
 	-- {item:11135} Greater Mystic Essence
 	["Get 1 {item:11135} · Disenchant: Professions tab (K by default)"] = "",
-	-- {item:11145} Runed Truesilver Rod · {skill:197} Tailoring
-	["For 1 {item:11145}. Your {skill:197} greens of 150-225 give about 1 when disenchanted."] = "",
+	-- {item:11145} Runed Truesilver Rod
+	["For 1 {item:11145}. Your greens give about 1."] = "",
 
 	-- Step 114: Get 1 Vision Dust · Disenchant: Professions tab (K by default)
 	-- {item:11137} Vision Dust
@@ -560,15 +533,12 @@ return {
 	-- Step 117: Craft 1 Runed Truesilver Rod
 	-- {item:11145} Runed Truesilver Rod
 	["Craft 1 {item:11145}"] = "",
-	-- {skill:333} Enchanting
-	["It takes {skill:333} to about 201. A tool: the enchants from 205 need this rod in your bags."] = "",
+	["A tool: the enchants from 205 need it in your bags."] = "",
 
 	-- Step 118: Get 30 Vision Dust · Disenchant: Professions tab (K by default)
 	-- {item:11137} Vision Dust
 	["Get 30 {item:11137} · Disenchant: Professions tab (K by default)"] = "",
-	-- {spell:13746} Enchant Cloak - Greater Defense
-	-- plural, as words: Lesser Wizard Oils = {item:20746} Lesser Wizard Oil
-	["For 25 Lesser Wizard Oils and 5 {spell:13746}."] = "",
+	["For the crafts to 225. Your greens give about 30."] = "",
 
 	-- Step 119: Buy Formula: Lesser Wizard Oil · Jessara Cordell, Vaean, Tilli Thistlefuzz, Kania or Nasalanna Windsinger
 	-- {item:20753} Formula: Lesser Wizard Oil · {npc:1318} Jessara Cordell · {npc:4228} Vaean · {npc:5158} Tilli Thistlefuzz · {npc:15419} Kania · {npc:257020} Nasalanna Windsinger
@@ -587,7 +557,6 @@ return {
 	-- Step 122: Craft 25 Lesser Wizard Oils until 220
 	-- plural, as words: Lesser Wizard Oils = {item:20746} Lesser Wizard Oil
 	["Craft 25 Lesser Wizard Oils until 220"] = "",
-	["About 25 crafts."] = "",
 
 	-- Step 123: Learn Enchant Cloak - Greater Defense
 	-- {spell:13746} Enchant Cloak - Greater Defense
@@ -603,7 +572,7 @@ return {
 	["For 49 Bolts of Runecloth."] = "",
 
 	-- Step 126: Learn Bolt of Runecloth
-	["Taught at 205, before the part of the guide you started from."] = "",
+	["Taught at 205, earlier in the guide."] = "",
 
 	-- Step 127: Craft 49 Bolts of Runecloth
 	["Craft 49 Bolts of Runecloth"] = "",
@@ -616,7 +585,7 @@ return {
 	-- Step 129: Craft 24 Runecloth Belts until 240
 	-- plural, as words: Runecloth Belts = {item:13856} Runecloth Belt
 	["Craft 24 Runecloth Belts until 240"] = "",
-	["About 24 crafts. No points past 225 until Artisan is trained."] = "",
+	["No points past 225 until Artisan is trained."] = "",
 
 	-- Step 130: Get 220 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
@@ -648,7 +617,6 @@ return {
 	-- Step 136: Craft 11 Runecloth Gloves until 250
 	-- {item:13863} Runecloth Gloves
 	["Craft 11 {item:13863} until 250"] = "",
-	["About 11 crafts."] = "",
 
 	-- Step 137: Get 975 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
@@ -680,7 +648,6 @@ return {
 	-- Step 143: Craft 39 Runecloth Cuffs until 280
 	-- {item:254123} Runecloth Cuffs
 	["Craft 39 {item:254123} until 280"] = "",
-	["About 39 crafts."] = "",
 
 	-- Step 144: Buy Pattern: Runecloth Shoulders at the Auction House
 	-- {item:14504} Pattern: Runecloth Shoulders
@@ -721,12 +688,12 @@ return {
 	-- {area:1517} Uldaman
 	["Go to {area:1517}"] = "",
 	-- {npc:11073} Annora
-	["Needs level 35. {npc:11073}, the only Artisan trainer, is inside this dungeon."] = "",
+	["Needs level 35. Only {npc:11073} trains Artisan, inside."] = "",
 
 	-- Step 151: Train Artisan Enchanting · Annora
 	-- {skill:333} Enchanting · {npc:11073} Annora
 	["Train Artisan {skill:333} · {npc:11073}"] = "",
-	["She appears only once every creature in her room is dead: a group is advised."] = "",
+	["She appears once her room is cleared: a group helps."] = "",
 
 	-- Step 152: Learn Enchant Gloves - Agility
 	-- {spell:13815} Enchant Gloves - Agility
@@ -735,7 +702,7 @@ return {
 	-- Step 153: Craft 34 Enchant Gloves - Agility until 250
 	-- {spell:13815} Enchant Gloves - Agility
 	["Craft 34 {spell:13815} until 250"] = "",
-	["About 34 crafts. Yellow from 230: short of 250? A few more do it."] = "",
+	["Yellow from 230: short of 250? A few more do it."] = "",
 
 	-- Step 154: Get 26 Purple Lotus
 	-- {item:8831} Purple Lotus
@@ -746,9 +713,8 @@ return {
 	-- Step 155: Get 26 Dream Dust · Disenchant: Professions tab (K by default)
 	-- {item:11176} Dream Dust
 	["Get 26 {item:11176} · Disenchant: Professions tab (K by default)"] = "",
-	-- {skill:197} Tailoring
 	-- plural, as words: Lesser Mana Oils = {item:20747} Lesser Mana Oil
-	["For 26 Lesser Mana Oils. Your {skill:197} greens of 225-300 give about 26 when disenchanted."] = "",
+	["For 26 Lesser Mana Oils. Your greens give about 26."] = "",
 
 	-- Step 156: Buy Formula: Lesser Mana Oil · Kania
 	-- {item:20754} Formula: Lesser Mana Oil · {npc:15419} Kania
@@ -763,13 +729,12 @@ return {
 	-- Step 158: Craft 26 Lesser Mana Oils until 270
 	-- plural, as words: Lesser Mana Oils = {item:20747} Lesser Mana Oil
 	["Craft 26 Lesser Mana Oils until 270"] = "",
-	["About 26 crafts."] = "",
 
 	-- Step 159: Get 30 Dream Dust · Disenchant: Professions tab (K by default)
 	-- {item:11176} Dream Dust
 	["Get 30 {item:11176} · Disenchant: Professions tab (K by default)"] = "",
-	-- {spell:20017} Enchant Shield - Greater Stamina · {skill:197} Tailoring
-	["For 5 {spell:20017}. Your {skill:197} greens of 225-300 give about 30 when disenchanted."] = "",
+	-- {spell:20017} Enchant Shield - Greater Stamina
+	["For 5 {spell:20017}."] = "",
 
 	-- Step 160: Buy Formula: Enchant Shield - Greater Stamina · Mythrin'dir
 	-- {item:16217} Formula: Enchant Shield - Greater Stamina · {npc:4229} Mythrin'dir
@@ -788,7 +753,7 @@ return {
 	-- Step 163: Craft 5 Enchant Shield - Greater Stamina until 275
 	-- {spell:20017} Enchant Shield - Greater Stamina
 	["Craft 5 {spell:20017} until 275"] = "",
-	["About 5 crafts. Any shield you carry takes them all; they come back at 295."] = "",
+	["Any shield takes them all; they come back at 295."] = "",
 
 	-- Step 164: Get 52 Firebloom
 	-- {object:2866} Firebloom
@@ -799,9 +764,8 @@ return {
 	-- Step 165: Get 78 Illusion Dust · Disenchant: Professions tab (K by default)
 	-- {item:16204} Illusion Dust
 	["Get 78 {item:16204} · Disenchant: Professions tab (K by default)"] = "",
-	-- {skill:197} Tailoring
 	-- plural, as words: Wizard Oils = {item:20750} Wizard Oil
-	["For 26 Wizard Oils. Your {skill:197} greens of 225-300 give about 44 when disenchanted."] = "",
+	["For 26 Wizard Oils. Your greens give about 44."] = "",
 
 	-- Step 166: Buy Formula: Wizard Oil · Kania
 	-- {item:20755} Formula: Wizard Oil · {npc:15419} Kania
@@ -820,16 +784,16 @@ return {
 	-- Step 169: Get 48 Dream Dust · Disenchant: Professions tab (K by default)
 	-- {item:11176} Dream Dust
 	["Get 48 {item:11176} · Disenchant: Professions tab (K by default)"] = "",
-	-- {spell:20017} Enchant Shield - Greater Stamina · {skill:197} Tailoring
-	["For 8 {spell:20017}. Your {skill:197} greens of 225-300 give about 48 when disenchanted."] = "",
+	-- {spell:20017} Enchant Shield - Greater Stamina
+	["For 8 {spell:20017}."] = "",
 
 	-- Step 170: Use Formula: Enchant Shield - Greater Stamina
-	["Taught at 270, before the part of the guide you started from."] = "",
+	["Taught at 270, earlier in the guide."] = "",
 
 	-- Step 171: Craft 8 Enchant Shield - Greater Stamina until 299
 	-- {spell:20017} Enchant Shield - Greater Stamina
 	["Craft 8 {spell:20017} until 299"] = "",
-	["About 8 crafts. No use for the rod yet? One more shield gives the last point."] = "",
+	["No use for the rod yet? One more shield does it."] = "",
 
 	-- Step 172: Get 1 Golden Pearl
 	-- {item:13926} Golden Pearl
@@ -840,8 +804,8 @@ return {
 	-- Step 173: Get 4 Small Brilliant Shards · Disenchant: Professions tab (K by default)
 	-- plural, as words: Small Brilliant Shards = {item:14343} Small Brilliant Shard
 	["Get 4 Small Brilliant Shards · Disenchant: Professions tab (K by default)"] = "",
-	-- {item:16207} Runed Arcanite Rod · {skill:197} Tailoring
-	["For 1 {item:16207}. Your {skill:197} greens of 225-300 give about 2 when disenchanted."] = "",
+	-- {item:16207} Runed Arcanite Rod
+	["For 1 {item:16207}. Your greens give about 2."] = "",
 
 	-- Step 174: Get 2 Large Brilliant Shards · Disenchant: Professions tab (K by default)
 	-- plural, as words: Large Brilliant Shards = {item:14344} Large Brilliant Shard
@@ -850,14 +814,14 @@ return {
 	-- Step 175: Get 4 Greater Eternal Essences · Disenchant: Professions tab (K by default)
 	-- plural, as words: Greater Eternal Essences = {item:16203} Greater Eternal Essence
 	["Get 4 Greater Eternal Essences · Disenchant: Professions tab (K by default)"] = "",
-	-- {item:16207} Runed Arcanite Rod · {skill:197} Tailoring
-	["For 1 {item:16207}. Your {skill:197} greens of 225-300 give about 4 when disenchanted."] = "",
+	-- {item:16207} Runed Arcanite Rod
+	["For 1 {item:16207}. Your greens give about 4."] = "",
 
 	-- Step 176: Get 10 Illusion Dust · Disenchant: Professions tab (K by default)
 	-- {item:16204} Illusion Dust
 	["Get 10 {item:16204} · Disenchant: Professions tab (K by default)"] = "",
-	-- {item:16207} Runed Arcanite Rod · {skill:197} Tailoring
-	["For 1 {item:16207}. Your {skill:197} greens of 225-300 give about 10 when disenchanted."] = "",
+	-- {item:16207} Runed Arcanite Rod
+	["For 1 {item:16207}. Your greens give about 10."] = "",
 
 	-- Step 177: Get 1 Arcanite Rod
 	-- {item:16206} Arcanite Rod
@@ -903,7 +867,6 @@ return {
 	-- Step 187: Craft 58 Runecloth Shoulders until 300
 	-- {item:13867} Runecloth Shoulders
 	["Craft 58 {item:13867} until 300"] = "",
-	["About 58 crafts."] = "",
 
 	-- Step 188: Buy 58 Rune Thread
 	-- plural, as words: Wizardweave Turbans = {item:14130} Wizardweave Turban
@@ -926,37 +889,34 @@ return {
 	["Craft 348 Bolts of Runecloth"] = "",
 	["Parts for the turbans; no skill points from these."] = "",
 
-	-- Step 194: Use Pattern: Wizardweave Turban
-	["Taught at 280, before the part of the guide you started from."] = "",
-
-	-- Step 195: Craft 58 Wizardweave Turbans until 300
+	-- Step 194: Craft 58 Wizardweave Turbans until 300
 	-- plural, as words: Wizardweave Turbans = {item:14130} Wizardweave Turban
 	["Craft 58 Wizardweave Turbans until 300"] = "",
 
-	-- Step 196: Buy 31 Rune Thread
+	-- Step 195: Buy 31 Rune Thread
 	-- {item:14341} Rune Thread
 	["Buy 31 {item:14341}"] = "",
 	-- {item:254123} Runecloth Cuffs
 	["For 31 {item:254123}."] = "",
 
-	-- Step 197: Get 775 Runecloths
+	-- Step 196: Get 775 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
 	["Get 775 Runecloths"] = "",
 	["For 155 Bolts of Runecloth."] = "",
 
-	-- Step 198: Get 31 Ironweb Spider Silk
+	-- Step 197: Get 31 Ironweb Spider Silk
 	-- {item:14227} Ironweb Spider Silk
 	["Get 31 {item:14227}"] = "",
 
-	-- Step 200: Craft 155 Bolts of Runecloth
+	-- Step 199: Craft 155 Bolts of Runecloth
 	["Craft 155 Bolts of Runecloth"] = "",
 	["Parts for the last cuffs; no skill points from these."] = "",
 
-	-- Step 201: Use Pattern: Runecloth Cuffs
-	["Taught at 250, before the part of the guide you started from."] = "",
+	-- Step 200: Use Pattern: Runecloth Cuffs
+	["Taught at 250, earlier in the guide."] = "",
 
-	-- Step 202: Craft 31 Runecloth Cuffs until 290
+	-- Step 201: Craft 31 Runecloth Cuffs until 290
 	-- {item:254123} Runecloth Cuffs
 	["Craft 31 {item:254123} until 290"] = "",
-	["About 31 crafts. Green now. Past 290 a point is rare: only the two Auction House patterns reach 300."] = "",
+	["Then only the two Auction House patterns reach 300."] = "",
 }

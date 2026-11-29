@@ -36,10 +36,9 @@ return {
 	-- {item:279981} Basic Campfire Kit
 	["A {item:279981} placed from your bags counts too."] = "",
 
-	-- Step 7: Craft 55 Brilliant Smallfish until 50
+	-- Step 7: Cook 55 Brilliant Smallfish until 50
 	-- {item:6290} Brilliant Smallfish
-	["Craft 55 {item:6290} until 50"] = "",
-	["About 55 crafts."] = "",
+	["Cook 55 {item:6290} until 50"] = "",
 
 	-- Step 8: Get 55 Raw Longjaw Mud Snapper
 	-- {item:6289} Raw Longjaw Mud Snapper
@@ -65,9 +64,9 @@ return {
 	-- {item:4592} Longjaw Mud Snapper
 	["It teaches {item:4592}."] = "",
 
-	-- Step 14: Craft 55 Longjaw Mud Snapper until 100
+	-- Step 14: Cook 55 Longjaw Mud Snapper until 100
 	-- {item:4592} Longjaw Mud Snapper
-	["Craft 55 {item:4592} until 100"] = "",
+	["Cook 55 {item:4592} until 100"] = "",
 
 	-- Step 15: Get 53 Raw Bristle Whisker Catfish
 	-- {item:6308} Raw Bristle Whisker Catfish
@@ -89,10 +88,9 @@ return {
 	-- {item:4593} Bristle Whisker Catfish
 	["It teaches {item:4593}."] = "",
 
-	-- Step 20: Craft 53 Bristle Whisker Catfish until 150
+	-- Step 20: Cook 53 Bristle Whisker Catfish until 150
 	-- {item:4593} Bristle Whisker Catfish
-	["Craft 53 {item:4593} until 150"] = "",
-	["About 53 crafts."] = "",
+	["Cook 53 {item:4593} until 150"] = "",
 
 	-- Step 21: Buy 83 Hot Spices
 	-- {item:2692} Hot Spices
@@ -110,7 +108,7 @@ return {
 	-- Step 23: Learn Goblin Deviled Clams
 	-- {spell:6500} Goblin Deviled Clams
 	["Learn {spell:6500}"] = "",
-	["For 150-175: the trainers teach it, not the book's seller."] = "",
+	["The trainers teach it, not the book's seller."] = "",
 
 	-- Step 24: Buy Expert Cookbook · Shandrina
 	-- {item:16072} Expert Cookbook · {npc:3955} Shandrina
@@ -126,10 +124,9 @@ return {
 	-- {skill:185} Cooking
 	["It teaches Expert {skill:185} from your bags."] = "",
 
-	-- Step 28: Craft 28 Goblin Deviled Clams until 175
+	-- Step 28: Cook 28 Goblin Deviled Clams until 175
 	-- {item:5527} Goblin Deviled Clams
-	["Craft 28 {item:5527} until 175"] = "",
-	["About 28 crafts."] = "",
+	["Cook 28 {item:5527} until 175"] = "",
 
 	-- Step 29: Get 55 Raptor Fleshes
 	["Get 55 Raptor Fleshes"] = "",
@@ -150,9 +147,9 @@ return {
 	-- {item:12210} Roast Raptor
 	["It teaches {item:12210}."] = "",
 
-	-- Step 34: Craft 55 Roast Raptors until 225
+	-- Step 34: Cook 55 Roast Raptors until 225
 	-- plural, as words: Roast Raptors = {item:12210} Roast Raptor
-	["Craft 55 Roast Raptors until 225"] = "",
+	["Cook 55 Roast Raptors until 225"] = "",
 
 	-- Step 35: Buy 18 Refreshing Spring Water
 	-- {item:159} Refreshing Spring Water
@@ -205,10 +202,9 @@ return {
 	-- {item:6887} Spotted Yellowtail
 	["It teaches {item:6887}."] = "",
 
-	-- Step 46: Craft 72 Spotted Yellowtail until 285
+	-- Step 46: Cook 72 Spotted Yellowtail until 285
 	-- {item:6887} Spotted Yellowtail
-	["Craft 72 {item:6887} until 285"] = "",
-	["About 72 crafts."] = "",
+	["Cook 72 {item:6887} until 285"] = "",
 
 	-- Step 47: Get 18 Raw Nightfin Snapper
 	-- {item:13759} Raw Nightfin Snapper
@@ -224,10 +220,9 @@ return {
 	-- {item:13931} Nightfin Soup
 	["It teaches {item:13931}."] = "",
 
-	-- Step 51: Craft 18 Nightfin Soups until 300
+	-- Step 51: Cook 18 Nightfin Soups until 300
 	-- plural, as words: Nightfin Soups = {item:13931} Nightfin Soup
-	["Craft 18 Nightfin Soups until 300"] = "",
-	["About 18 crafts."] = "",
+	["Cook 18 Nightfin Soups until 300"] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Any {skill:185} trainer of your faction teaches Apprentice {skill:185} (any character level, 1s); the arrow picks the nearest. Forever: every cook knows {object:29784}. Craft a {item:279981} from one {item:4470} (38c) with {item:4471} (1s 35c, kept in your bags), then place the kit to light a cooking fire anywhere; make a few in advance (one use every 5 minutes). The first kits also raise {skill:185} to about 5. The Camping 101: {skill:185} quest at your starting area's camp sends you to this trainer."] = "Cualquier instructor de {skill:185} de tu facción enseña Aprendiz de {skill:185} (cualquier nivel de personaje, 1s); la flecha elige el más cercano. En Forever, todo cocinero conoce {object:29784}. Fabrica una {item:279981} con una {item:4470} (38c) y {item:4471} (1s 35c, se queda en tus bolsas), y luego coloca el kit para encender un fuego de cocina en cualquier lugar; haz unos cuantos por adelantado (un uso cada 5 minutos). Los primeros kits también suben {skill:185} hasta 5 aproximadamente. La misión “Campamento básico: {skill:185}” del campamento de tu zona inicial te envía a este instructor.",

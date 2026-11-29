@@ -9,103 +9,101 @@ return {
 	-- Step 1: Learn Herbalism
 	-- {skill:182} Herbalism
 	["Learn {skill:182}"] = "Apprenez {skill:182}",
-	-- {zone:2521} Zephras Isle · {item:247841} Wild Harvest
-	["No character level needed. On {zone:2521}, {item:247841} from Harvesting Windstones teaches it too."] = "",
+	-- {zone:2521} Zephras Isle
+	["No level needed; a {zone:2521} book teaches it too."] = "",
 
 	-- Step 2: Turn on Find Herbs · Professions tab (K by default)
 	-- {spell:2383} Find Herbs
 	["Turn on {spell:2383} · Professions tab (K by default)"] = "",
-	["Herbs show on the minimap. Dying turns it off, and only one kind of tracking is on at a time."] = "",
+	["Herbs show on the minimap; dying turns it off."] = "",
 
-	-- Step 3: Pick Peacebloom and Silverleaf until 15
+	-- Step 3: Gather Peacebloom and Silverleaf until 15
 	-- {item:2447} Peacebloom · {item:765} Silverleaf
-	["Pick {item:2447} and {item:765} until 15"] = "",
-	["Herbs grow everywhere in the starting areas and come back fast."] = "",
+	["Gather {item:2447} and {item:765} until 15"] = "",
+	["Starting-area herbs are everywhere and come back fast."] = "",
 
-	-- Step 4: Pick Peacebloom, Silverleaf and Earthroot until 50
+	-- Step 4: Gather Peacebloom, Silverleaf and Earthroot until 50
 	-- {item:2447} Peacebloom · {item:765} Silverleaf · {item:2449} Earthroot
-	["Pick {item:2447}, {item:765} and {item:2449} until 50"] = "",
+	["Gather {item:2447}, {item:765} and {item:2449} until 50"] = "",
 	["Herbs come back fast here."] = "",
 
 	-- Step 5: Train Journeyman Herbalism
 	-- {skill:182} Herbalism
 	["Train Journeyman {skill:182}"] = "",
-	-- {skill:182} Herbalism
-	["Needs {skill:182} skill 50. The trainers in the starting areas teach only up to 75."] = "",
+	["Needs skill 50; starting-area trainers stop at 75."] = "",
 
-	-- Step 6: Pick Peacebloom, Silverleaf and Earthroot until 70
+	-- Step 6: Gather Peacebloom, Silverleaf and Earthroot until 70
 	-- {item:2447} Peacebloom · {item:765} Silverleaf · {item:2449} Earthroot
-	["Pick {item:2447}, {item:765} and {item:2449} until 70"] = "",
+	["Gather {item:2447}, {item:765} and {item:2449} until 70"] = "",
 
-	-- Step 7: Pick Peacebloom, Silverleaf and Earthroot until 100
+	-- Step 7: Gather Peacebloom, Silverleaf and Earthroot until 100
 	-- {item:2447} Peacebloom · {item:765} Silverleaf · {item:2449} Earthroot
-	["Pick {item:2447}, {item:765} and {item:2449} until 100"] = "",
+	["Gather {item:2447}, {item:765} and {item:2449} until 100"] = "",
 	["The areas get busier with herbs as the skill rises."] = "",
 
-	-- Step 8: Pick Peacebloom, Silverleaf, Earthroot, Mageroyal, Briarthorn, Stranglekelp and Bruiseweed until 115
+	-- Step 8: Gather Peacebloom, Silverleaf, Earthroot, Mageroyal, Briarthorn, Stranglekelp and Bruiseweed until 115
 	-- {item:2447} Peacebloom · {item:765} Silverleaf · {item:2449} Earthroot · {item:785} Mageroyal · {item:2450} Briarthorn · {item:3820} Stranglekelp · {item:2453} Bruiseweed
-	["Pick {item:2447}, {item:765}, {item:2449}, {item:785}, {item:2450}, {item:3820} and {item:2453} until 115"] = "",
+	["Gather {item:2447}, {item:765}, {item:2449}, {item:785}, {item:2450}, {item:3820} and {item:2453} until 115"] = "",
 	-- {item:3820} Stranglekelp
 	["{item:3820} grows underwater along the shore."] = "",
 
-	-- Step 9: Pick Mageroyal, Briarthorn, Stranglekelp, Bruiseweed and Wild Steelbloom until 125
+	-- Step 9: Gather Mageroyal, Briarthorn, Stranglekelp, Bruiseweed and Wild Steelbloom until 125
 	-- {item:785} Mageroyal · {item:2450} Briarthorn · {item:3820} Stranglekelp · {item:2453} Bruiseweed
-	["Pick {item:785}, {item:2450}, {item:3820}, {item:2453} and Wild Steelbloom until 125"] = "",
+	["Gather {item:785}, {item:2450}, {item:3820}, {item:2453} and Wild Steelbloom until 125"] = "",
 
 	-- Step 10: Train Expert Herbalism
 	-- {skill:182} Herbalism
 	["Train Expert {skill:182}"] = "",
-	-- {skill:182} Herbalism
-	["Needs {skill:182} skill 125; past 150 nothing gives points without it."] = "",
+	["Needs skill 125; no points past 150 without it."] = "",
 
-	-- Step 11: Pick Mageroyal, Briarthorn, Stranglekelp, Bruiseweed, Wild Steelbloom and Kingsblood until 150
-	-- {item:785} Mageroyal · {item:2450} Briarthorn · {item:3820} Stranglekelp · {item:2453} Bruiseweed · {item:3356} Kingsblood
-	["Pick {item:785}, {item:2450}, {item:3820}, {item:2453}, Wild Steelbloom and {item:3356} until 150"] = "",
+	-- Step 11: Gather Mageroyal, Briarthorn, Bruiseweed, Wild Steelbloom and Kingsblood until 150
+	-- {item:785} Mageroyal · {item:2450} Briarthorn · {item:2453} Bruiseweed · {item:3356} Kingsblood
+	["Gather {item:785}, {item:2450}, {item:2453}, Wild Steelbloom and {item:3356} until 150"] = "",
 
-	-- Step 12: Pick Briarthorn, Bruiseweed, Wild Steelbloom, Kingsblood and Liferoot until 160
+	-- Step 12: Gather Briarthorn, Bruiseweed, Wild Steelbloom, Kingsblood and Liferoot until 160
 	-- {item:2450} Briarthorn · {item:2453} Bruiseweed · {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot
-	["Pick {item:2450}, {item:2453}, {object:1623}, {item:3356} and {item:3357} until 160"] = "",
+	["Gather {item:2450}, {item:2453}, {object:1623}, {item:3356} and {item:3357} until 160"] = "",
 
-	-- Step 13: Pick Briarthorn, Stranglekelp, Bruiseweed, Wild Steelbloom, Kingsblood and Liferoot until 170
+	-- Step 13: Gather Briarthorn, Stranglekelp, Bruiseweed, Wild Steelbloom, Kingsblood and Liferoot until 170
 	-- {item:2450} Briarthorn · {item:3820} Stranglekelp · {item:2453} Bruiseweed · {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot
-	["Pick {item:2450}, {item:3820}, {item:2453}, {object:1623}, {item:3356} and {item:3357} until 170"] = "",
+	["Gather {item:2450}, {item:3820}, {item:2453}, {object:1623}, {item:3356} and {item:3357} until 170"] = "",
 
-	-- Step 14: Pick Stranglekelp, Bruiseweed, Wild Steelbloom, Kingsblood, Liferoot, Fadeleaf and Goldthorn until 185
+	-- Step 14: Gather Stranglekelp, Bruiseweed, Wild Steelbloom, Kingsblood, Liferoot, Fadeleaf and Goldthorn until 185
 	-- {item:3820} Stranglekelp · {item:2453} Bruiseweed · {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn
-	["Pick {item:3820}, {item:2453}, {object:1623}, {item:3356}, {item:3357}, {item:3818} and {item:3821} until 185"] = "",
+	["Gather {item:3820}, {item:2453}, {object:1623}, {item:3356}, {item:3357}, {item:3818} and {item:3821} until 185"] = "",
 
-	-- Step 15: Pick Bruiseweed, Wild Steelbloom, Kingsblood, Liferoot, Fadeleaf, Goldthorn and Khadgar's Whisker until 200
+	-- Step 15: Gather Bruiseweed, Wild Steelbloom, Kingsblood, Liferoot, Fadeleaf, Goldthorn and Khadgar's Whisker until 200
 	-- {item:2453} Bruiseweed · {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn
-	["Pick {item:2453}, {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821} and Khadgar's Whisker until 200"] = "",
+	["Gather {item:2453}, {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821} and Khadgar's Whisker until 200"] = "",
 
 	-- Step 16: Train Artisan Herbalism
 	-- {skill:182} Herbalism
 	["Train Artisan {skill:182}"] = "",
-	-- {skill:182} Herbalism · {zone:1446} Tanaris · {zone:1427} Searing Gorge
-	["Needs {skill:182} skill 200. {zone:1446} and {zone:1427} have no {skill:182} trainer."] = "",
+	-- {zone:1446} Tanaris · {zone:1427} Searing Gorge
+	["Needs 200; {zone:1446} and {zone:1427} have no trainer."] = "",
 
-	-- Step 17: Pick Wild Steelbloom, Kingsblood, Liferoot, Fadeleaf, Goldthorn and Khadgar's Whisker until 210
+	-- Step 17: Gather Wild Steelbloom, Kingsblood, Liferoot, Fadeleaf, Goldthorn and Khadgar's Whisker until 210
 	-- {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn
-	["Pick {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821} and Khadgar's Whisker until 210"] = "",
+	["Gather {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821} and Khadgar's Whisker until 210"] = "",
 	-- {zone:1446} Tanaris
-	["{zone:1446} comes next, at 210, once the areas there suit your level."] = "",
+	["{zone:1446} comes at 210, once its areas suit your level."] = "",
 
-	-- Step 18: Pick Kingsblood, Liferoot, Fadeleaf, Goldthorn, Khadgar's Whisker and Purple Lotus until 230
+	-- Step 18: Gather Kingsblood, Liferoot, Fadeleaf, Goldthorn, Khadgar's Whisker and Purple Lotus until 230
 	-- {item:3356} Kingsblood · {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn · {item:8831} Purple Lotus
-	["Pick {item:3356}, {item:3357}, {item:3818}, {item:3821}, Khadgar's Whisker and {item:8831} until 230"] = "",
+	["Gather {item:3356}, {item:3357}, {item:3818}, {item:3821}, Khadgar's Whisker and {item:8831} until 230"] = "",
 
-	-- Step 19: Pick Liferoot, Fadeleaf, Goldthorn, Khadgar's Whisker, Purple Lotus and Sungrass until 260
+	-- Step 19: Gather Liferoot, Fadeleaf, Goldthorn, Khadgar's Whisker, Purple Lotus and Sungrass until 260
 	-- {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn · {object:2043} Khadgar's Whisker · {item:8831} Purple Lotus · {item:8838} Sungrass
-	["Pick {item:3357}, {item:3818}, {item:3821}, {object:2043}, {item:8831} and {item:8838} until 260"] = "",
+	["Gather {item:3357}, {item:3818}, {item:3821}, {object:2043}, {item:8831} and {item:8838} until 260"] = "",
 	["Many herbs here grow in caves."] = "",
 
-	-- Step 20: Pick Khadgar's Whisker, Purple Lotus, Sungrass, Golden Sansam, Dreamfoil and Mountain Silversage until 285
-	-- {object:2043} Khadgar's Whisker · {item:8831} Purple Lotus · {item:8838} Sungrass · {item:13464} Golden Sansam · {item:13463} Dreamfoil · {item:13465} Mountain Silversage
-	["Pick {object:2043}, {item:8831}, {item:8838}, {item:13464}, {item:13463} and {item:13465} until 285"] = "",
+	-- Step 20: Gather Khadgar's Whisker, Purple Lotus, Sungrass, Gromsblood, Golden Sansam, Dreamfoil and Mountain Silversage until 285
+	-- {object:2043} Khadgar's Whisker · {item:8831} Purple Lotus · {item:8838} Sungrass · {item:8846} Gromsblood · {item:13464} Golden Sansam · {item:13463} Dreamfoil · {item:13465} Mountain Silversage
+	["Gather {object:2043}, {item:8831}, {item:8838}, {item:8846}, {item:13464}, {item:13463} and {item:13465} until 285"] = "",
 
-	-- Step 21: Pick Purple Lotus, Sungrass, Golden Sansam, Dreamfoil, Mountain Silversage and Plaguebloom until 300
-	-- {item:8831} Purple Lotus · {item:8838} Sungrass · {item:13464} Golden Sansam · {item:13463} Dreamfoil · {item:13465} Mountain Silversage · {item:13466} Plaguebloom
-	["Pick {item:8831}, {item:8838}, {item:13464}, {item:13463}, {item:13465} and {item:13466} until 300"] = "",
+	-- Step 21: Gather Purple Lotus, Arthas' Tears, Sungrass, Golden Sansam, Dreamfoil, Mountain Silversage and Plaguebloom until 300
+	-- {item:8831} Purple Lotus · {item:8836} Arthas' Tears · {item:8838} Sungrass · {item:13464} Golden Sansam · {item:13463} Dreamfoil · {item:13465} Mountain Silversage · {item:13466} Plaguebloom
+	["Gather {item:8831}, {item:8836}, {item:8838}, {item:13464}, {item:13463}, {item:13465} and {item:13466} until 300"] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Any {skill:182} trainer of your faction teaches Apprentice {skill:182} (character level 5); the arrow picks the nearest."] = "Tout maître en {skill:182} de votre faction enseigne {skill:182} (Apprenti) (personnage niveau 5) ; la flèche choisit le plus proche.",

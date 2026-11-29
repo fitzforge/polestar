@@ -9,30 +9,29 @@ return {
 	-- Step 1: Learn Skinning
 	-- {skill:393} Skinning
 	["Learn {skill:393}"] = "{skill:393} 배우기",
-	-- {zone:2521} Zephras Isle · {item:247846} Pelt Collecting for Beginners
-	["No character level needed. On {zone:2521}, {item:247846} from Harvesting Windstones teaches it too."] = "",
+	-- {zone:2521} Zephras Isle
+	["No level needed; a {zone:2521} book teaches it too."] = "",
 
 	-- Step 2: Buy a Skinning Knife
 	-- {item:7005} Skinning Knife
 	["Buy a {item:7005}"] = "",
-	["A tool: it stays in your bags, and every corpse needs it."] = "",
+	["A tool: it stays in your bags; every corpse needs it."] = "",
 
 	-- Step 3: Skin beasts of level 1-10 until 50
 	["Skin beasts of level 1-10 until 50"] = "",
-	["Loot each beast, then skin it. Starting-area beasts give points all the way to 75."] = "",
+	["Starting-area beasts give points all the way to 75."] = "",
 
 	-- Step 4: Train Journeyman Skinning
 	-- {skill:393} Skinning
 	["Train Journeyman {skill:393}"] = "",
-	-- {skill:393} Skinning
-	["Needs {skill:393} skill 50. The trainers in the starting areas teach only up to 75."] = "",
+	["Needs skill 50; starting-area trainers stop at 75."] = "",
 
 	-- Step 5: Skin beasts of level 1-15 until 75
 	["Skin beasts of level 1-15 until 75"] = "",
 
 	-- Step 6: Skin beasts of level 1-17 until 100
 	["Skin beasts of level 1-17 until 100"] = "",
-	["Higher-level beasts become skinnable as the skill rises."] = "",
+	["Higher beasts become skinnable as the skill rises."] = "",
 
 	-- Step 7: Skin beasts of level 8-20 until 125
 	["Skin beasts of level 8-20 until 125"] = "",
@@ -40,8 +39,7 @@ return {
 	-- Step 8: Train Expert Skinning
 	-- {skill:393} Skinning
 	["Train Expert {skill:393}"] = "",
-	-- {skill:393} Skinning
-	["Needs {skill:393} skill 125; past 150 nothing gives points without it."] = "",
+	["Needs skill 125; no points past 150 without it."] = "",
 
 	-- Step 9: Skin beasts of level 13-25 until 150
 	["Skin beasts of level 13-25 until 150"] = "",
@@ -57,8 +55,7 @@ return {
 	-- Step 12: Train Artisan Skinning
 	-- {skill:393} Skinning
 	["Train Artisan {skill:393}"] = "",
-	-- {skill:393} Skinning
-	["Needs {skill:393} skill 200; past 225 nothing gives points without it."] = "",
+	["Needs skill 200; no points past 225 without it."] = "",
 
 	-- Step 13: Skin beasts of level 21-40 until 225
 	["Skin beasts of level 21-40 until 225"] = "",

@@ -143,7 +143,6 @@ step Learn Linen Belt
   learn 8776 npc 1103,1300,1346,1703,2627,4159,4193,5153,5567,11050,11052,251972,251991,252380,2399,2855,3004,3363,3484,3523,3704,4576,11048,11049,11051
 
 step Craft 28 Linen Belts until 55
-  tip About 28 crafts.
   craft 8776 until 55
 
 section Enchanting 1-2
@@ -153,11 +152,11 @@ step Buy 1 Copper Rod
   buy 6217 x1 nearest
 
 step Buy 19 Motes of Magic
-  tip For 1 Runed Copper Rod and 18 Enchant Bracer - Inferior Stamina.
+  tip For the crafts to 70.
   buy 247786 x19 nearest
 
 step Craft 1 Runed Copper Rod
-  tip It takes Enchanting to about 2. A tool: it stays in your bags, and every enchant needs it.
+  tip A tool: it stays in your bags; every enchant needs it.
   craft 7421 x1
 
 section Enchanting 2-20
@@ -165,11 +164,11 @@ section Enchanting 2-20
 step Disenchant green items until 20 · Disenchant: Professions tab (K by default)
   tip Nearly every item gives a point below 20.
   skill Enchanting 20 "Disenchant greens you have" either -- from quests and mobs
-  task "Buy cheap greens at the Auction House (level 5-15)" either -- Cheap low-level greens are usually worth it for the dust too.
-  task "Skip: the bracer enchants next get you to 20" either
+  task "Buy cheap greens" either -- Auction House · item level 5-15
+  task "Skip to the bracer enchants" either -- They get you to 20
 
 step Craft 18 Enchant Bracer - Inferior Stamina until 20
-  tip Only if disenchanting didn't get you to 20. Any bracer you wear or carry takes them all, one over the last.
+  tip Only if disenchanting didn't get you to 20.
   craft 7418 until 20
 
 section Enchanting 20-70
@@ -183,13 +182,13 @@ step Learn Enchant Chest - Inferior Stamina
   learn 7420 npc 11068,11065,11070,3606,1317,5157,4213,257004,257020,11066,11067,11071,266881,5695,3345,4616,3011
 
 step Craft 50 Enchant Chest - Inferior Stamina until 70
-  tip About 50 crafts. Any chest piece you wear or carry takes them all.
+  tip Any chest piece you wear or carry takes them all.
   craft 7420 until 70
 
 section Tailoring 55-80
 
 step Buy 82 Fine Thread
-  tip For 22 Woolen Capes, 5 Double-stitched Woolen Shoulders, 5 Azure Silk Hoods and 15 Small Silk Packs.
+  tip For the crafts to 140.
   buy 2321 x82 nearest
 
 step Buy 10 Blue Dye
@@ -213,29 +212,28 @@ step Learn Bolt of Woolen Cloth
   learn 2964 npc 5567,5153,4159,3363,11049,3004
 
 step Learn Woolen Cape
-  tip For 80-95: taught here now, so no second trip.
+  tip For 80-95: taught now, saving a trip.
   learn 2402 npc 5567,5153,4159,3363,11049,3004
 
 step Craft 37 Bolts of Woolen Cloth · keep them for the capes and shoulders
-  tip They take Tailoring to about 80. No points past 75 until Journeyman.
+  tip No points past 75 until Journeyman.
   craft 2964 x37
 
 section Tailoring 80-100
 
 step Learn Woolen Cape
   when !knows 2402
-  tip Taught at 55, before the part of the guide you started from.
+  tip Taught at 55, earlier in the guide.
   learn 2402 npc 5567,5153,4159,3363,11049,3004
 
 step Craft 22 Woolen Capes until 95
-  tip About 22 crafts. Past 80 already from the bolts? These carry on from where you are.
+  tip These carry on from wherever the bolts left you.
   craft 2402 until 95
 
 step Learn Double-stitched Woolen Shoulders
   learn 3848 npc 5567,5153,4159,3363,11049,3004
 
 step Craft 5 Double-stitched Woolen Shoulders until 100
-  tip About 5 crafts.
   craft 3848 until 100
 
 section Tailoring 100-120
@@ -258,7 +256,6 @@ step Learn Azure Silk Hood
   learn 8760 npc 5567,5153,4159,3363,11049,3004
 
 step Craft 5 Azure Silk Hoods until 125
-  tip About 5 crafts.
   craft 8760 until 125
 
 section Tailoring 125-140
@@ -266,30 +263,29 @@ section Tailoring 125-140
 step Get 30 Heavy Leather
   tip For 15 Small Silk Packs.
   collect 4234 x30 gather Skinning 150
-  area Swamp of Sorrows "Sorrowmurk" lvl 39 count 118 lap 1986 yield 79.1 levels 39-39 only Alliance respawn 300 at 86.4,67.6 89.1,65.1 93.4,45.4 93.3,38.3 89.4,25.7 85.2,16.3 83.5,15.5 75.9,25.4 75.5,27.2 80.9,59.8 dots 86.4,65.6 88.0,64.2 88.4,63.4 89.0,63.2 86.4,61.0 85.4,61.0 83.4,60.8 88.2,60.6 86.4,60.4 84.6,60.4 83.4,59.8 83.8,59.6 89.4,59.4 84.6,59.0 84.0,59.0 83.4,59.0 84.4,58.4 84.8,58.2 83.4,58.0 81.4,58.0 84.0,57.2 89.4,55.0 91.4,51.8 90.4,50.6 90.4,49.8 91.6,49.6 90.8,49.6 90.4,49.0 91.8,48.8 91.8,48.4 90.8,48.4 90.4,48.4 91.8,46.8 91.4,46.6 92.2,45.6 91.4,45.6 91.4,45.0 92.2,44.6 92.4,44.2 91.4,44.0
-  area Dustwallow Marsh "The Quagmire" lvl 39 count 145 lap 2740 yield 102.9 levels 35-39 only Alliance respawn 300 at 38.4,60.7 43.2,59.3 56.9,50.6 58.0,49.8 59.8,42.3 59.9,34.2 48.8,30.4 33.6,40.5 32.8,42.5 34.8,58.0 dots 38.8,60.0 37.9,59.6 36.4,58.8 39.6,58.7 43.3,58.5 40.5,58.5 43.9,58.1 36.0,58.1 37.6,57.8 41.4,57.8 38.6,57.5 35.3,57.5 43.4,56.6 43.0,56.3 41.7,56.0 35.0,55.4 42.0,54.9 40.8,54.8 38.4,54.6 37.7,53.8 42.6,53.8 39.0,53.5 39.6,53.1 40.0,52.1 45.1,51.7 37.3,51.5 44.7,51.2 39.7,51.2 43.3,50.8 56.4,50.4 40.2,50.3 39.3,50.2 37.6,50.1 42.4,49.8 43.7,49.6 57.4,49.6 44.6,49.6 34.4,49.5 45.8,49.5 56.4,49.4
-  area Feralas "Sardor Isle" lvl 40 count 32 lap 757 yield 22.7 levels 40-40 only Alliance respawn 300 at 30.9,53.2 32.3,50.9 31.9,49.7 31.5,48.6 28.7,44.3 27.1,43.1 26.6,43.6 25.4,47.1 dots 30.7,52.6 30.9,51.8 31.0,51.5 31.0,50.9 31.9,50.5 30.6,50.1 30.1,50.0 28.7,49.6 29.2,49.5 29.8,49.5 31.5,49.5 30.8,49.4 28.2,48.6 31.0,48.5 29.7,48.4 27.6,48.3 26.7,47.4 27.6,47.3 29.2,47.2 25.8,47.2 28.3,47.1 27.3,46.7 28.8,46.6 26.8,46.5 27.4,46.2 26.5,46.1 28.3,45.6 27.1,45.2 27.4,45.2 28.7,44.9 26.9,44.1 27.3,43.6
-  area Stranglethorn Vale "Nesingwary's Expedition" near lvl 32 count 118 lap 2081 yield 44.1 levels 29-32 only Alliance respawn 300 at 36.9,18.9 38.0,18.8 39.1,17.2 40.3,14.6 40.7,9.9 40.7,9.8 39.6,6.0 30.6,1.8 27.3,9.4 27.8,16.9 dots 36.7,18.3 37.7,18.3 37.2,17.8 38.0,17.6 34.7,17.5 34.6,17.4 38.7,16.8 37.5,16.8 36.6,16.8 28.6,16.6 28.2,16.6 35.1,16.5 37.3,16.2 29.8,16.1 29.4,16.0 29.8,15.8 29.8,15.8 28.8,15.8 38.3,15.7 36.1,15.3 38.6,15.2 35.1,15.1 35.4,15.0 29.2,15.0 28.8,14.6 28.4,14.6 39.2,14.5 39.9,14.4 37.8,14.4 37.2,14.2 35.0,14.2 35.0,14.2 34.5,14.0 36.4,13.8 36.6,13.8 38.8,13.6 36.4,13.6 34.6,13.6 29.2,13.6 28.2,13.6
-  area Ashenvale "The Howling Vale" lvl 27 count 52 lap 1206 yield 12.2 levels 26-27 only Alliance respawn 300 at 62.5,48.2 64.3,44.5 58.0,30.2 56.8,28.7 54.8,29.5 53.8,31.0 53.1,34.8 53.6,41.0 60.9,47.7 dots 62.2,47.5 60.7,47.0 61.4,46.5 60.6,45.9 61.2,45.8 63.1,45.3 60.3,44.9 62.9,44.7 63.9,44.1 62.0,44.0 59.4,43.8 58.2,43.7 61.0,43.2 59.4,43.0 61.5,42.8 61.0,42.2 58.1,42.2 57.2,42.1 62.1,41.7 58.3,41.7 58.9,41.6 55.8,41.3 58.7,41.1 56.5,41.1 54.1,40.8 55.8,39.7 61.9,39.6 54.5,39.5 57.9,38.9 59.3,38.2 60.6,38.0 57.1,37.9 58.7,37.0 59.1,35.9 58.7,35.5 55.4,35.3 53.6,35.2 54.5,34.9 57.0,34.5 58.1,34.5
-  area Thousand Needles "The Screeching Canyon" lvl 27 count 32 lap 792 yield 7.3 levels 26-27 only Alliance respawn 300 at 36.2,55.7 37.8,51.4 37.7,46.9 28.5,39.1 24.8,36.6 20.8,40.2 20.9,41.5 24.5,46.8 29.6,52.4 34.5,55.0 dots 35.8,54.9 34.1,54.1 33.8,52.8 31.8,52.2 34.9,51.7 32.9,51.6 29.8,51.4 37.2,51.0 32.2,50.7 35.5,50.7 37.2,50.1 36.1,49.5 31.9,49.4 36.3,47.8 31.0,47.3 31.6,47.1 37.0,46.9 36.4,46.9 25.2,46.9 35.3,46.2 24.5,44.9 27.8,44.7 24.4,43.7 27.9,42.9 24.8,42.8 22.8,42.6 21.5,41.9 28.2,41.8 21.4,40.7 28.8,40.0 27.2,40.0 25.2,37.4
-  area Stranglethorn Vale "Rebel Camp" near lvl 30 count 55 lap 1238 yield 11.0 levels 29-30 only Alliance respawn 300 at 35.9,15.9 38.8,15.9 43.3,13.8 43.5,12.4 43.4,10.4 41.7,7.7 39.4,5.8 30.9,8.2 31.1,9.8 33.4,13.4 dots 36.1,15.3 38.6,15.2 39.2,14.5 39.9,14.4 37.8,14.4 37.2,14.2 41.2,14.1 34.5,14.0 41.0,13.7 38.8,13.6 42.9,13.6 34.6,13.6 38.3,13.5 41.3,13.4 42.3,13.2 33.8,13.2 41.8,13.0 41.4,12.8 35.4,12.4 33.8,12.4 43.1,12.3 40.4,12.3 35.7,12.1 35.1,12.1 39.9,11.5 40.5,11.4 37.2,11.4 34.1,11.3 38.7,11.3 33.6,11.2 33.4,10.6 36.9,10.5 42.9,10.5 41.4,10.5 34.6,10.5 42.1,10.1 33.4,9.9 31.5,9.9 33.0,9.8 34.0,9.6
-  area Thousand Needles "The Screeching Canyon" lvl 26 count 20 lap 590 yield 4.8 levels 26-26 only Alliance respawn 300 at 36.2,55.7 38.6,53.2 37.9,50.4 36.0,45.9 24.8,36.6 20.8,40.2 22.1,42.2 23.9,44.6 29.4,52.3 dots 35.8,54.9 38.0,52.7 31.8,52.2 34.9,51.7 32.9,51.6 29.8,51.4 37.2,51.0 32.2,50.7 35.5,50.7 37.2,50.1 36.1,49.5 31.9,49.4 35.3,46.2 24.5,44.9 27.8,44.7 24.4,43.7 22.8,42.6 21.4,40.7 27.2,40.0 25.2,37.4
-  area Swamp of Sorrows "Fallow Sanctuary" lvl 40 count 143 lap 2357 yield 96.4 levels 38-39 only Horde respawn 300 at 58.6,36.3 68.9,34.8 76.4,31.5 85.3,22.0 85.1,17.3 82.1,9.8 71.6,3.9 66.1,7.0 65.2,8.6 55.4,35.6 dots 59.6,35.1 56.5,34.6 69.4,33.0 60.5,32.2 63.3,32.0 62.3,30.3 75.4,29.8 76.0,29.6 76.4,29.2 74.4,29.0 75.2,28.6 76.6,28.2 71.8,27.8 70.4,27.8 75.8,27.6 69.2,27.6 75.4,27.4 75.8,26.8 68.4,26.8 77.0,26.6 70.6,26.6 69.8,26.6 69.0,26.6 75.4,26.4 69.6,26.2 73.2,25.8 68.2,25.8 74.0,25.6 66.2,25.6 75.8,25.4 73.4,25.2 68.4,25.2 69.6,25.0 76.6,24.8 74.6,24.6 74.2,24.6 73.4,24.2 69.4,24.2 74.8,24.0 71.8,24.0
-  area Dustwallow Marsh "The Quagmire" lvl 39 count 138 lap 2640 yield 98.0 levels 35-39 only Horde respawn 300 at 38.4,60.7 43.2,59.3 57.0,50.6 58.0,49.8 59.8,42.3 59.9,34.2 48.8,30.4 34.2,40.9 32.8,42.5 34.8,58.0 dots 38.8,60.0 37.9,59.6 36.4,58.8 39.6,58.7 43.3,58.5 40.5,58.5 43.9,58.1 36.0,58.1 37.6,57.8 41.4,57.8 38.6,57.5 35.3,57.5 43.4,56.6 43.0,56.3 41.7,56.0 35.0,55.4 42.0,54.9 40.8,54.8 38.4,54.6 37.7,53.8 42.6,53.8 39.0,53.5 39.6,53.1 40.0,52.1 45.1,51.7 37.3,51.5 44.7,51.2 39.7,51.2 43.3,50.8 56.4,50.4 40.2,50.3 39.3,50.2 37.6,50.1 42.4,49.8 43.7,49.6 57.4,49.6 44.6,49.6 34.4,49.5 45.8,49.5 56.4,49.4
-  area Feralas "Lower Wilds" lvl 41 count 65 lap 1459 yield 38.1 levels 40-41 only Horde respawn 300 at 80.0,47.1 86.0,46.4 89.6,40.1 90.0,39.2 88.9,37.3 86.0,36.6 78.6,36.6 77.2,38.2 76.8,41.2 78.5,46.6 dots 79.7,46.6 80.3,46.6 80.1,46.6 78.9,46.2 81.2,46.1 83.4,46.1 85.7,46.0 83.5,45.9 81.6,45.9 84.4,45.9 79.5,45.9 80.6,45.8 85.2,45.8 84.7,45.7 80.1,45.3 82.1,45.2 80.4,44.9 82.8,44.8 78.4,44.7 82.8,44.3 82.9,44.2 79.9,43.6 85.8,42.8 83.3,42.5 86.5,42.0 77.3,41.3 79.2,41.2 83.4,40.6 86.7,40.6 82.8,40.5 85.0,40.4 79.6,40.2 89.2,40.2 77.4,39.8 86.9,39.7 84.3,39.6 89.6,39.3 87.7,39.3 80.6,39.2 89.0,39.2
-  area Stranglethorn Vale "Nesingwary's Expedition" near lvl 32 count 112 lap 2005 yield 42.6 levels 29-32 only Horde respawn 300 at 37.0,18.9 39.1,18.7 40.3,14.6 40.4,11.4 37.7,7.9 35.9,6.2 33.7,5.7 29.4,7.3 28.0,8.9 27.8,16.9 dots 36.7,18.3 37.7,18.3 38.8,18.3 37.2,17.8 39.2,17.7 38.0,17.6 34.7,17.5 34.6,17.4 38.7,16.8 37.5,16.8 36.6,16.8 28.6,16.6 28.2,16.6 35.1,16.5 37.3,16.2 29.8,16.1 29.4,16.0 29.8,15.8 29.8,15.8 28.8,15.8 38.3,15.7 36.1,15.3 38.6,15.2 35.1,15.1 35.4,15.0 29.2,15.0 28.8,14.6 28.4,14.6 39.2,14.5 39.9,14.4 37.8,14.4 37.2,14.2 35.0,14.2 35.0,14.2 34.5,14.0 36.4,13.8 36.6,13.8 38.8,13.6 36.4,13.6 34.6,13.6
-  area Ashenvale "The Howling Vale" lvl 27 count 42 lap 1010 yield 9.9 levels 26-27 only Horde respawn 300 at 63.5,45.8 64.3,44.5 58.1,30.2 56.9,28.7 54.8,29.5 53.8,31.0 53.1,34.9 53.6,41.2 58.3,44.5 dots 63.1,45.3 63.9,44.1 58.2,43.7 59.4,43.0 61.5,42.8 61.0,42.2 58.1,42.2 57.2,42.1 62.1,41.7 58.3,41.7 58.9,41.6 55.8,41.3 58.7,41.1 56.5,41.1 54.1,40.8 55.8,39.7 61.9,39.6 54.5,39.5 57.9,38.9 59.3,38.2 60.6,38.0 57.1,37.9 58.7,37.0 59.1,35.9 58.7,35.5 55.4,35.3 53.6,35.2 54.5,34.9 57.0,34.5 58.1,34.5 57.3,34.2 55.2,33.9 58.4,33.5 56.3,33.3 54.9,32.9 57.5,32.4 54.1,31.6 58.1,31.0 57.0,31.0 55.0,30.2
-  area Thousand Needles "The Screeching Canyon" lvl 27 count 40 lap 988 yield 8.5 levels 25-27 only Horde respawn 300 at 40.7,56.7 42.3,52.7 37.7,46.8 28.4,39.1 24.8,36.6 21.8,37.4 20.9,41.5 24.5,46.8 29.4,52.3 36.2,55.7 dots 40.1,56.2 40.0,55.8 35.8,54.9 34.1,54.1 33.8,52.8 38.0,52.7 41.7,52.4 31.8,52.2 34.9,51.7 40.4,51.7 32.9,51.6 29.8,51.4 37.2,51.0 32.2,50.7 35.5,50.7 38.9,50.5 37.2,50.1 36.1,49.5 31.9,49.4 36.3,47.8 31.0,47.3 31.6,47.1 37.0,46.9 25.2,46.9 35.3,46.2 24.5,44.9 27.8,44.7 24.4,43.7 27.9,42.9 24.8,42.8 22.8,42.6 21.5,41.9 28.2,41.8 21.4,40.7 28.8,40.0 27.2,40.0 22.3,38.2 22.4,38.0 22.9,37.8 25.2,37.4
-  area Desolace "Sargeron" near lvl 30 count 22 lap 614 yield 4.6 levels 30-30 only Horde respawn 300 at 80.4,36.5 79.0,33.1 70.6,23.0 67.3,25.0 68.0,35.3 dots 79.8,36.1 78.2,35.6 68.6,34.8 76.0,34.7 71.1,34.4 75.3,33.5 68.6,33.5 71.1,33.2 73.5,33.2 71.6,33.2 78.3,32.9 72.8,32.5 68.8,31.8 73.9,31.4 74.4,30.2 72.7,30.0 71.9,29.9 70.8,29.2 72.4,26.6 69.9,25.7 67.8,25.6 70.8,23.9
-  area Thousand Needles "The Screeching Canyon" lvl 26 count 24 lap 711 yield 5.0 levels 25-26 only Horde respawn 300 at 40.7,56.7 42.4,52.6 35.9,45.6 24.7,36.6 20.8,40.2 22.1,42.2 23.9,44.6 29.2,51.9 36.2,55.7 dots 40.1,56.2 40.0,55.8 35.8,54.9 38.0,52.7 41.7,52.4 31.8,52.2 34.9,51.7 40.4,51.7 32.9,51.6 29.8,51.4 37.2,51.0 32.2,50.7 35.5,50.7 37.2,50.1 36.1,49.5 31.9,49.4 35.3,46.2 24.5,44.9 27.8,44.7 24.4,43.7 22.8,42.6 21.4,40.7 27.2,40.0 25.2,37.4
-  area Stranglethorn Vale "Nesingwary's Expedition" near lvl 30 count 49 lap 1126 yield 9.8 levels 29-30 only Horde respawn 300 at 35.9,15.9 38.8,15.9 43.3,13.8 43.5,12.4 43.4,10.4 41.7,7.7 34.2,7.7 31.0,8.2 31.1,9.8 33.3,13.4 dots 36.1,15.3 38.6,15.2 39.2,14.5 39.9,14.4 37.8,14.4 37.2,14.2 41.2,14.1 34.5,14.0 41.0,13.7 38.8,13.6 42.9,13.6 34.6,13.6 38.3,13.5 41.3,13.4 42.3,13.2 33.8,13.2 41.8,13.0 41.4,12.8 35.4,12.4 33.8,12.4 43.1,12.3 40.4,12.3 35.7,12.1 35.1,12.1 39.9,11.5 40.5,11.4 37.2,11.4 34.1,11.3 38.7,11.3 33.6,11.2 33.4,10.6 36.9,10.5 42.9,10.5 41.4,10.5 34.6,10.5 42.1,10.1 33.4,9.9 31.5,9.9 33.0,9.8 34.0,9.6
+  area Swamp of Sorrows "Sorrowmurk" lvl 39 count 118 lap 1986 yield 74.3 levels 39-39 only Alliance respawn 300 beasts 768:118 at 86.4,67.6 89.1,65.1 93.4,45.4 93.3,38.3 89.4,25.7 85.2,16.3 83.5,15.5 75.9,25.4 75.5,27.2 80.9,59.8
+  area Dustwallow Marsh "The Quagmire" lvl 39 count 145 lap 2740 yield 101.0 levels 35-39 only Alliance respawn 300 beasts 4398:56,4344:53,4343:34,4341:2 at 38.4,60.7 43.2,59.3 56.9,50.6 58.0,49.8 59.8,42.3 59.9,34.2 48.8,30.4 33.6,40.5 32.8,42.5 34.8,58.0
+  area Feralas "Sardor Isle" lvl 40 count 32 lap 757 yield 22.4 levels 40-40 only Alliance respawn 300 beasts 5286:32 at 30.9,53.2 32.3,50.9 31.9,49.7 31.5,48.6 28.7,44.3 27.1,43.1 26.6,43.6 25.4,47.1
+  area Stranglethorn Vale "Nesingwary's Expedition" near lvl 32 count 118 lap 2081 yield 44.1 levels 29-32 only Alliance respawn 300 beasts 681:31,736:29,682:26,683:9,1108:9,1150:9,688:5 at 36.9,18.9 38.0,18.8 39.1,17.2 40.3,14.6 40.7,9.9 40.7,9.8 39.6,6.0 30.6,1.8 27.3,9.4 27.8,16.9
+  area Ashenvale "The Howling Vale" lvl 27 count 52 lap 1206 yield 11.8 levels 26-27 only Alliance respawn 300 beasts 3818:47,3825:5 at 62.5,48.2 64.3,44.5 58.0,30.2 56.8,28.7 54.8,29.5 53.8,31.0 53.1,34.8 53.6,41.0 60.9,47.7
+  area Thousand Needles "The Screeching Canyon" lvl 27 count 32 lap 792 yield 7.2 levels 26-27 only Alliance respawn 300 beasts 4248:25,4124:7 at 36.2,55.7 37.8,51.4 37.7,46.9 28.5,39.1 24.8,36.6 20.8,40.2 20.9,41.5 24.5,46.8 29.6,52.4 34.5,55.0
+  area Stranglethorn Vale "Rebel Camp" near lvl 30 count 55 lap 1238 yield 11.0 levels 29-30 only Alliance respawn 300 beasts 681:26,683:17,1150:12 at 35.9,15.9 38.8,15.9 43.3,13.8 43.5,12.4 43.4,10.4 41.7,7.7 39.4,5.8 30.9,8.2 31.1,9.8 33.4,13.4
+  area Thousand Needles "The Screeching Canyon" lvl 26 count 20 lap 590 yield 4.6 levels 26-26 only Alliance respawn 300 beasts 4248:20 at 36.2,55.7 38.6,53.2 37.9,50.4 36.0,45.9 24.8,36.6 20.8,40.2 22.1,42.2 23.9,44.6 29.4,52.3
+  area Swamp of Sorrows "Fallow Sanctuary" lvl 40 count 143 lap 2357 yield 91.1 levels 38-39 only Horde respawn 300 beasts 768:134,1082:9 at 58.6,36.3 68.9,34.8 76.4,31.5 85.3,22.0 85.1,17.3 82.1,9.8 71.6,3.9 66.1,7.0 65.2,8.6 55.4,35.6
+  area Dustwallow Marsh "The Quagmire" lvl 39 count 138 lap 2640 yield 96.1 levels 35-39 only Horde respawn 300 beasts 4344:53,4398:53,4343:30,4341:2 at 38.4,60.7 43.2,59.3 57.0,50.6 58.0,49.8 59.8,42.3 59.9,34.2 48.8,30.4 34.2,40.9 32.8,42.5 34.8,58.0
+  area Feralas "Lower Wilds" lvl 41 count 65 lap 1459 yield 38.1 levels 40-41 only Horde respawn 300 beasts 5286:34,5268:31 at 80.0,47.1 86.0,46.4 89.6,40.1 90.0,39.2 88.9,37.3 86.0,36.6 78.6,36.6 77.2,38.2 76.8,41.2 78.5,46.6
+  area Stranglethorn Vale "Nesingwary's Expedition" near lvl 32 count 112 lap 2005 yield 42.6 levels 29-32 only Horde respawn 300 beasts 736:29,681:28,682:24,1108:11,1150:9,683:7,688:4 at 37.0,18.9 39.1,18.7 40.3,14.6 40.4,11.4 37.7,7.9 35.9,6.2 33.7,5.7 29.4,7.3 28.0,8.9 27.8,16.9
+  area Ashenvale "The Howling Vale" lvl 27 count 42 lap 1010 yield 9.6 levels 26-27 only Horde respawn 300 beasts 3818:39,3825:3 at 63.5,45.8 64.3,44.5 58.1,30.2 56.9,28.7 54.8,29.5 53.8,31.0 53.1,34.9 53.6,41.2 58.3,44.5
+  area Thousand Needles "The Screeching Canyon" lvl 27 count 40 lap 988 yield 8.3 levels 25-27 only Horde respawn 300 beasts 4248:29,4124:8,4126:3 at 40.7,56.7 42.3,52.7 37.7,46.8 28.4,39.1 24.8,36.6 21.8,37.4 20.9,41.5 24.5,46.8 29.4,52.3 36.2,55.7
+  area Desolace "Sargeron" near lvl 30 count 22 lap 614 yield 4.6 levels 30-30 only Horde respawn 300 beasts 4696:22 at 80.4,36.5 79.0,33.1 70.6,23.0 67.3,25.0 68.0,35.3
+  area Thousand Needles "The Screeching Canyon" lvl 26 count 24 lap 711 yield 4.8 levels 25-26 only Horde respawn 300 beasts 4248:21,4126:3 at 40.7,56.7 42.4,52.6 35.9,45.6 24.7,36.6 20.8,40.2 22.1,42.2 23.9,44.6 29.2,51.9 36.2,55.7
+  area Stranglethorn Vale "Nesingwary's Expedition" near lvl 30 count 49 lap 1126 yield 9.8 levels 29-30 only Horde respawn 300 beasts 681:24,683:13,1150:12 at 35.9,15.9 38.8,15.9 43.3,13.8 43.5,12.4 43.4,10.4 41.7,7.7 34.2,7.7 31.0,8.2 31.1,9.8 33.3,13.4
   auction 4234 x30
 
 step Learn Small Silk Pack
   learn 3813 npc 5567,5153,4159,3363,11049,3004
 
 step Craft 15 Small Silk Packs until 140
-  tip About 15 crafts.
   craft 3813 until 140
 
 section Tailoring 140-150
@@ -299,11 +295,11 @@ step Buy 40 Fine Thread
   buy 2321 x40 nearest
 
 step Buy 74 Red Dye
-  tip For 20 Crimson Silk Vests and 17 Crimson Silk Pantaloons.
+  tip For the crafts to 200.
   buy 2604 x74 nearest
 
 step Buy 100 Silken Thread
-  tip For 17 Crimson Silk Pantaloons and 22 Black Mageweave Leggings.
+  tip For the crafts to 200.
   buy 4291 x100 nearest
 
 step Get 115 Mageweave Cloth
@@ -326,33 +322,31 @@ step Craft 23 Bolts of Mageweave · keep them for the leggings at 185
 section Enchanting 70-109
 
 step Get 69 Strange Dust · Disenchant: Professions tab (K by default)
-  tip For 21 Enchant Chest - Inferior Stamina, 15 Enchant Bracer - Minor Stamina and 9 Enchant Cloak - Minor Protection.
+  tip For the crafts to 109. Your greens give about 60.
   collect 10940 x69 anywhere gather Enchanting 1 levels 1-20
   auction 10940 x69
 
 step Learn Enchant Bracer - Minor Stamina
-  tip For 85-100: taught here now, so no second trip.
+  tip For 85-100: taught now, saving a trip.
   learn 7457 npc 1317,5157,4213,3345,4616,3011
 
 step Learn Enchant Cloak - Minor Protection
-  tip For 100-109: taught here now, so no second trip.
+  tip For 100-109: taught now, saving a trip.
   learn 7771 npc 1317,5157,4213,3345,4616,3011
 
 step Learn Enchant Chest - Inferior Stamina
   when !knows 7420
-  tip Taught at 20, before the part of the guide you started from.
+  tip Taught at 20, earlier in the guide.
   learn 7420 npc 1317,5157,4213,3345,4616,3011
 
 step Craft 21 Enchant Chest - Inferior Stamina until 85
-  tip About 21 crafts.
   craft 7420 until 85
 
 step Craft 15 Enchant Bracer - Minor Stamina until 100
-  tip About 15 crafts.
   craft 7457 until 100
 
 step Craft 9 Enchant Cloak - Minor Protection until 109
-  tip About 9 crafts. Any cloak you wear or carry takes them all.
+  tip Any cloak you wear or carry takes them all.
   craft 7771 until 109
 
 section Enchanting 109-110
@@ -371,7 +365,7 @@ step Get 4 Lesser Magic Essences · Disenchant: Professions tab (K by default)
   auction 10938 x4
 
 step Get 3 Strange Dust · Disenchant: Professions tab (K by default)
-  tip For 1 Runed Silver Rod. Your Tailoring greens of 75-150 give about 3 when disenchanted.
+  tip For 1 Runed Silver Rod. Your greens give about 3.
   collect 10940 x3 anywhere gather Enchanting 1 levels 1-20
   auction 10940 x3
 
@@ -379,30 +373,30 @@ step Learn Runed Silver Rod
   learn 7795 npc 1317,5157,4213,3345,4616,3011
 
 step Craft 1 Runed Silver Rod
-  tip It takes Enchanting to about 110. A tool: the enchants from 130 need this rod in your bags.
+  tip A tool: the enchants from 130 need it in your bags.
   craft 7795 x1
 
 section Enchanting 110-150
 
 step Get 138 Strange Dust · Disenchant: Professions tab (K by default)
-  tip For 29 Enchant Cloak - Minor Protection and 20 Enchant Boots - Minor Stamina.
+  tip For the crafts to 150. Your greens give about 60.
   collect 10940 x138 anywhere gather Enchanting 1 levels 1-20
   auction 10940 x138
 
 step Learn Enchant Cloak - Minor Protection
   when !knows 7771
-  tip Taught at 70, before the part of the guide you started from.
+  tip Taught at 70, earlier in the guide.
   learn 7771 npc 1317,5157,4213,3345,4616,3011
 
 step Craft 29 Enchant Cloak - Minor Protection until 130
-  tip About 29 crafts. Short of 130 after these? The boots next carry on from where you are.
+  tip Short of 130? The boots next carry on from there.
   craft 7771 until 130
 
 step Learn Enchant Boots - Minor Stamina
   learn 7863 npc 1317,5157,4213,3345,4616,3011
 
 step Craft 20 Enchant Boots - Minor Stamina until 150
-  tip About 20 crafts. Any boots you wear or carry take them all.
+  tip Any boots you wear or carry take them all.
   craft 7863 until 150
 
 section Tailoring 150-170
@@ -414,7 +408,7 @@ step Get 320 Silk Cloth
 
 step Learn Bolt of Silk Cloth
   when !knows 3839
-  tip Taught at 100, before the part of the guide you started from.
+  tip Taught at 100, earlier in the guide.
   learn 3839 npc 1346,4576
 
 step Craft 80 Bolts of Silk Cloth
@@ -425,7 +419,6 @@ step Learn Crimson Silk Vest
   learn 8791 npc 1346,4576
 
 step Craft 20 Crimson Silk Vests until 170
-  tip About 20 crafts.
   craft 8791 until 170
 
 section Tailoring 170-185
@@ -437,7 +430,7 @@ step Get 272 Silk Cloth
 
 step Learn Bolt of Silk Cloth
   when !knows 3839
-  tip Taught at 100, before the part of the guide you started from.
+  tip Taught at 100, earlier in the guide.
   learn 3839 npc 1346,4576
 
 step Craft 68 Bolts of Silk Cloth
@@ -448,11 +441,10 @@ step Learn Crimson Silk Pantaloons
   learn 8799 npc 1346,4576
 
 step Learn Black Mageweave Leggings
-  tip For 185-200: taught here now, so no second trip.
+  tip For 185-200: taught now, saving a trip.
   learn 12049 npc 1346,4576
 
 step Craft 17 Crimson Silk Pantaloons until 185
-  tip About 17 crafts.
   craft 8799 until 185
 
 section Tailoring 185-200
@@ -464,7 +456,7 @@ step Get 105 Mageweave Cloth
 
 step Learn Bolt of Mageweave
   when !knows 3865
-  tip Taught at 140, before the part of the guide you started from.
+  tip Taught at 140, earlier in the guide.
   learn 3865 npc 1346,4576
 
 step Craft 21 Bolts of Mageweave
@@ -473,17 +465,17 @@ step Craft 21 Bolts of Mageweave
 
 step Learn Black Mageweave Leggings
   when !knows 12049
-  tip Taught at 170, before the part of the guide you started from.
+  tip Taught at 170, earlier in the guide.
   learn 12049 npc 1346,4576
 
 step Craft 22 Black Mageweave Leggings until 200
-  tip About 22 crafts. Yellow all the way: short of 200? A few more do it.
+  tip Yellow all the way: short of 200? A few more do it.
   craft 12049 until 200
 
 section Tailoring 200-205
 
 step Buy 44 Heavy Silken Thread
-  tip For 5 Black Mageweave Shoulders and 17 Red Mageweave Bags.
+  tip For the crafts to 280.
   buy 8343 x44 nearest
 
 step Buy 34 Red Dye
@@ -491,7 +483,7 @@ step Buy 34 Red Dye
   buy 2604 x34 nearest
 
 step Buy 74 Rune Thread
-  tip For 24 Runecloth Belts, 11 Runecloth Gloves and 39 Runecloth Cuffs.
+  tip For the crafts to 280.
   buy 14341 x74 nearest
 
 step Get 75 Mageweave Cloth
@@ -510,16 +502,16 @@ step Train Expert Enchanting
   train Enchanting Expert npc 11074 only Horde
 
 step Learn Black Mageweave Shoulders
-  tip For 200-205: taught here now, so no second trip.
+  tip For 200-205: taught now, saving a trip.
   learn 12074 npc 11052,2399
 
 step Learn Red Mageweave Bag
-  tip For 215-225: taught here now, so no second trip.
+  tip For 215-225: taught now, saving a trip.
   learn 12079 npc 11052,2399
 
 step Learn Bolt of Mageweave
   when !knows 3865
-  tip Taught at 140, before the part of the guide you started from.
+  tip Taught at 140, earlier in the guide.
   learn 3865 npc 11052,2399
 
 step Craft 15 Bolts of Mageweave
@@ -527,7 +519,6 @@ step Craft 15 Bolts of Mageweave
   craft 3865 x15
 
 step Craft 5 Black Mageweave Shoulders until 205
-  tip About 5 crafts.
   craft 12074 until 205
 
 section Tailoring 205-215
@@ -553,7 +544,7 @@ step Get 340 Mageweave Cloth
 
 step Learn Bolt of Mageweave
   when !knows 3865
-  tip Taught at 140, before the part of the guide you started from.
+  tip Taught at 140, earlier in the guide.
   learn 3865 npc 11052,2399
 
 step Craft 68 Bolts of Mageweave
@@ -562,11 +553,11 @@ step Craft 68 Bolts of Mageweave
 
 step Learn Red Mageweave Bag
   when !knows 12079
-  tip Taught at 200, before the part of the guide you started from.
+  tip Taught at 200, earlier in the guide.
   learn 12079 npc 11052,2399
 
 step Craft 17 Red Mageweave Bags until 225
-  tip About 17 crafts. Yellow all the way: short of 225? The belts next carry on.
+  tip Yellow all the way; the belts next carry on.
   craft 12079 until 225
 
 section Enchanting 150-151
@@ -605,13 +596,13 @@ step Learn Runed Golden Rod
   learn 13628 npc 11072,11074
 
 step Craft 1 Runed Golden Rod
-  tip It takes Enchanting to about 151. A tool: the enchants from 160 need this rod in your bags.
+  tip A tool: the enchants from 160 need it in your bags.
   craft 13628 x1
 
 section Enchanting 151-200
 
 step Get 60 Soul Dust · Disenchant: Professions tab (K by default)
-  tip For 16 Minor Mana Oils and 44 Enchant Boots - Lesser Agility.
+  tip For the crafts to 200.
   collect 11083 x60 anywhere gather Enchanting 1 levels 21-30
   auction 11083 x60
 
@@ -631,14 +622,13 @@ step Use Formula: Minor Mana Oil
   use 20752
 
 step Craft 16 Minor Mana Oils until 165
-  tip About 16 crafts.
   craft 25125 until 165
 
 step Learn Enchant Boots - Lesser Agility
   learn 13637 npc 11072,11074
 
 step Craft 44 Enchant Boots - Lesser Agility until 200
-  tip About 44 crafts. Yellow from 180: short of 200? A few more do it.
+  tip Yellow from 180: short of 200? A few more do it.
   craft 13637 until 200
 
 section Enchanting 200-201
@@ -648,12 +638,12 @@ step Get 1 Black Pearl
   auction 7971 x1
 
 step Get 1 Greater Mystic Essence · Disenchant: Professions tab (K by default)
-  tip For 1 Runed Truesilver Rod. Your Tailoring greens of 150-225 give about 1 when disenchanted.
+  tip For 1 Runed Truesilver Rod. Your greens give about 1.
   collect 11135 x1 anywhere gather Enchanting 1 levels 31-35
   auction 11135 x1
 
 step Get 1 Vision Dust · Disenchant: Professions tab (K by default)
-  tip For 1 Runed Truesilver Rod. Your Tailoring greens of 150-225 give about 1 when disenchanted.
+  tip For 1 Runed Truesilver Rod. Your greens give about 1.
   collect 11137 x1 anywhere gather Enchanting 1 levels 31-40
   auction 11137 x1
 
@@ -665,13 +655,13 @@ step Learn Runed Truesilver Rod
   learn 13702 npc 11072,11074
 
 step Craft 1 Runed Truesilver Rod
-  tip It takes Enchanting to about 201. A tool: the enchants from 205 need this rod in your bags.
+  tip A tool: the enchants from 205 need it in your bags.
   craft 13702 x1
 
 section Enchanting 201-225
 
 step Get 30 Vision Dust · Disenchant: Professions tab (K by default)
-  tip For 25 Lesser Wizard Oils and 5 Enchant Cloak - Greater Defense.
+  tip For the crafts to 225. Your greens give about 30.
   collect 11137 x30 anywhere gather Enchanting 1 levels 31-40
   auction 11137 x30
 
@@ -691,14 +681,12 @@ step Use Formula: Lesser Wizard Oil
   use 20753
 
 step Craft 25 Lesser Wizard Oils until 220
-  tip About 25 crafts.
   craft 25126 until 220
 
 step Learn Enchant Cloak - Greater Defense
   learn 13746 npc 11072,11074
 
 step Craft 5 Enchant Cloak - Greater Defense until 225
-  tip About 5 crafts.
   craft 13746 until 225
 
 section Tailoring 225-240
@@ -710,7 +698,7 @@ step Get 245 Runecloths
 
 step Learn Bolt of Runecloth
   when !knows 18401
-  tip Taught at 205, before the part of the guide you started from.
+  tip Taught at 205, earlier in the guide.
   learn 18401 npc 11052,2399
 
 step Craft 49 Bolts of Runecloth
@@ -721,7 +709,7 @@ step Learn Runecloth Belt
   learn 18402 npc 11052,2399
 
 step Craft 24 Runecloth Belts until 240
-  tip About 24 crafts. No points past 225 until Artisan is trained.
+  tip No points past 225 until Artisan is trained.
   craft 18402 until 240
 
 section Tailoring 240-250
@@ -734,20 +722,20 @@ step Get 220 Runecloths
 step Get 44 Rugged Leather
   tip For 11 Runecloth Gloves.
   collect 8170 x44 gather Skinning 225
-  area Un'Goro Crater "Golakka Hot Springs" lvl 53 count 76 lap 1519 yield 38.8 levels 51-51 only Alliance respawn 300 at 26.1,65.8 26.6,65.6 39.4,51.0 41.0,48.8 41.0,48.2 27.2,32.6 20.7,37.9 19.6,39.2 19.9,61.6 dots 26.2,64.6 26.6,64.4 26.2,64.2 26.2,63.4 24.8,61.6 24.4,61.4 21.8,61.0 21.4,61.0 20.4,60.6 21.0,60.4 20.4,60.2 23.8,60.0 22.0,60.0 23.4,59.8 22.4,59.4 23.8,59.0 21.0,58.8 22.8,58.4 21.0,58.4 23.6,58.2 27.6,54.8 27.4,54.4 27.8,54.2 38.6,50.8 23.4,50.6 38.4,50.4 39.0,50.0 23.6,50.0 23.0,50.0 39.0,49.4 23.4,49.4 40.2,48.8 40.2,48.2 29.0,47.6 28.8,47.2 30.8,46.0 27.8,46.0 27.4,45.6 34.6,45.6 27.4,45.2
-  area Western Plaguelands "The Writhing Haunt" lvl 55 count 27 lap 686 yield 15.1 levels 53-55 respawn 300 at 50.6,65.1 58.6,63.0 59.5,61.6 59.7,60.0 59.5,50.8 56.7,49.7 54.2,50.9 48.3,62.4 dots 51.1,64.4 50.3,63.5 58.2,62.1 56.7,62.1 48.9,61.9 59.0,61.0 52.0,61.0 55.9,61.0 51.5,60.5 58.1,60.1 56.6,60.0 59.1,59.6 55.8,58.6 57.7,58.4 52.5,58.4 56.6,57.5 55.7,54.0 58.9,53.9 57.1,53.5 56.0,53.4 55.4,53.0 57.9,53.0 54.4,51.9 59.0,51.6 56.0,51.4 57.1,51.0 56.6,50.7
-  area Azshara "Legashi Encampment" near lvl 51 count 47 lap 1166 yield 12.2 levels 50-50 respawn 300 at 52.6,34.9 62.0,21.3 60.7,17.1 59.7,15.8 55.4,13.4 48.0,15.5 46.9,18.9 46.5,24.4 dots 52.7,34.0 53.2,32.7 51.3,29.5 52.0,28.8 50.6,28.7 49.4,28.1 51.7,27.9 53.5,27.3 51.2,26.4 48.2,25.6 58.3,24.5 50.1,24.4 47.1,24.2 53.9,24.1 50.6,23.9 54.3,23.8 58.6,23.1 47.4,22.9 57.2,22.7 48.1,22.5 55.3,22.2 58.0,22.2 48.2,21.7 55.3,21.5 58.8,21.5 61.4,21.4 59.3,20.6 60.8,20.3 56.7,20.2 58.0,20.2 47.4,19.7 60.1,19.5 48.1,19.4 57.1,19.3 47.4,19.1 48.3,18.8 58.0,18.5 59.5,18.5 60.1,17.5 56.1,17.4
-  area The Hinterlands "Shaol'watha" lvl 47 count 46 lap 1064 yield 10.6 levels 47-47 only Alliance respawn 300 at 72.5,64.0 78.8,52.1 77.3,48.4 62.6,41.9 58.7,48.5 57.7,51.7 57.6,54.8 66.5,61.7 dots 72.1,63.1 71.3,61.5 66.6,60.6 68.7,60.3 71.6,59.5 72.0,59.3 70.5,58.0 73.4,57.9 72.9,57.8 66.8,57.8 70.1,57.1 62.7,56.6 72.4,56.4 69.8,56.4 73.5,56.1 74.0,55.9 61.2,55.8 60.2,55.3 75.5,55.2 64.0,55.1 69.6,54.9 71.5,54.8 58.3,54.7 59.7,54.2 60.7,54.0 69.2,53.9 76.4,53.5 65.4,53.3 68.0,52.9 68.6,52.8 63.1,52.4 78.1,52.2 58.4,51.9 67.4,51.5 59.6,50.8 67.0,50.4 62.5,50.3 63.6,49.3 63.2,49.1 59.5,49.0
-  area The Hinterlands "Valorwind Lake" near lvl 45 count 18 lap 557 yield 2.7 levels 45-45 only Alliance respawn 300 at 41.1,68.3 48.7,62.2 51.2,59.1 47.1,46.8 42.4,45.1 41.3,45.1 38.9,45.0 36.7,61.5 dots 41.3,67.1 40.6,64.2 39.4,62.9 42.7,62.7 44.0,61.8 48.0,61.5 37.4,61.0 46.8,59.5 47.8,59.0 50.5,58.9 49.8,57.6 41.0,55.1 43.1,53.7 39.9,50.6 46.8,47.8 42.5,46.3 41.5,46.2 39.3,46.0
-  area Azshara "Haldarr Encampment" near lvl 46 count 10 lap 443 yield 1.5 levels 45-45 respawn 300 at 19.5,71.7 20.9,70.4 23.2,60.7 22.8,61.0 19.9,64.7 19.0,66.9 18.7,67.8 dots 19.7,70.9 20.9,69.5 20.7,68.5 19.2,67.4 19.5,66.6 20.4,65.2 22.1,64.1 22.5,62.7 22.5,61.8 22.9,61.5
-  area Winterspring "Ice Thistle Hills" lvl 55 count 25 lap 657 yield 13.4 levels 54-55 only Horde respawn 300 at 69.1,54.4 69.3,48.7 68.2,40.9 67.6,40.6 65.6,39.8 64.9,41.9 66.0,52.0 67.2,53.5 dots 69.0,53.8 67.2,52.9 66.1,51.4 68.1,50.2 69.0,48.3 65.8,46.2 66.8,46.2 67.0,45.6 66.4,45.6 67.6,45.0 65.9,44.6 67.0,44.2 67.7,44.1 66.3,43.9 67.1,43.4 66.6,43.3 67.7,42.9 66.1,42.6 65.2,42.4 67.5,41.8 65.9,41.7 68.0,41.5 67.5,41.2 66.2,41.1 65.7,40.4
-  area Un'Goro Crater "The Marshlands" lvl 50 count 85 lap 1675 yield 18.3 levels 48-50 only Horde respawn 300 at 64.7,80.3 68.1,79.9 72.4,61.3 73.1,49.7 73.1,49.3 66.6,46.9 63.9,46.6 62.1,49.4 57.8,77.0 61.0,79.9 dots 64.8,79.1 61.3,78.8 67.9,78.7 60.6,78.1 63.4,78.1 66.3,77.8 64.0,77.5 62.5,76.8 62.7,76.3 58.3,76.1 59.9,75.9 61.4,75.8 60.7,75.3 64.6,75.2 68.1,75.0 59.2,74.7 64.2,74.3 60.0,73.7 67.5,73.6 60.9,73.4 67.6,72.9 61.5,72.7 67.7,72.1 64.1,72.1 62.6,72.0 66.8,71.1 65.1,71.1 59.7,71.0 61.6,70.9 60.7,69.7 66.3,68.1 68.1,67.5 60.7,67.0 62.9,66.7 61.7,66.3 63.1,66.3 67.2,65.7 65.2,65.4 64.5,64.0 67.0,62.9
-  area The Hinterlands "Valorwind Lake" near lvl 45 count 13 lap 486 yield 1.9 levels 45-45 only Horde respawn 300 at 41.1,68.3 48.7,62.1 48.6,59.3 42.5,45.1 41.4,45.0 38.9,44.9 38.9,63.8 dots 41.3,67.1 40.6,64.2 39.4,62.9 42.7,62.7 44.0,61.8 48.0,61.5 46.8,59.5 47.8,59.0 41.0,55.1 43.1,53.7 42.5,46.3 41.5,46.2 39.3,46.0
+  area Un'Goro Crater "Golakka Hot Springs" lvl 53 count 76 lap 1519 yield 38.0 levels 51-51 only Alliance respawn 300 beasts 9167:76 at 26.1,65.8 26.6,65.6 39.4,51.0 41.0,48.8 41.0,48.2 27.2,32.6 20.7,37.9 19.6,39.2 19.9,61.6
+  area Western Plaguelands "Northridge Lumber Camp" lvl 53 count 33 lap 810 yield 17.2 levels 53-53 respawn 300 beasts 1817:33 at 51.7,51.3 52.5,47.3 50.1,37.0 45.8,35.7 44.7,36.6 43.0,39.5 39.0,48.9 44.6,50.5
+  area Azshara "Legashi Encampment" near lvl 51 count 47 lap 1166 yield 13.2 levels 50-50 respawn 300 beasts 6378:47 at 52.6,34.9 62.0,21.3 60.7,17.1 59.7,15.8 55.4,13.4 48.0,15.5 46.9,18.9 46.5,24.4
+  area The Hinterlands "Shaol'watha" lvl 47 count 46 lap 1064 yield 10.1 levels 47-47 only Alliance respawn 300 beasts 2926:46 at 72.5,64.0 78.8,52.1 77.3,48.4 62.6,41.9 58.7,48.5 57.7,51.7 57.6,54.8 66.5,61.7
+  area The Hinterlands "Valorwind Lake" near lvl 45 count 18 lap 557 yield 2.3 levels 45-45 only Alliance respawn 300 beasts 2925:18 at 41.1,68.3 48.7,62.2 51.2,59.1 47.1,46.8 42.4,45.1 41.3,45.1 38.9,45.0 36.7,61.5
+  area Azshara "Haldarr Encampment" near lvl 46 count 10 lap 443 yield 1.3 levels 45-45 respawn 300 beasts 8759:10 at 19.5,71.7 20.9,70.4 23.2,60.7 22.8,61.0 19.9,64.7 19.0,66.9 18.7,67.8
+  area Winterspring "Ice Thistle Hills" lvl 55 count 25 lap 657 yield 12.8 levels 54-55 only Horde respawn 300 beasts 7458:20,7443:5 at 69.1,54.4 69.3,48.7 68.2,40.9 67.6,40.6 65.6,39.8 64.9,41.9 66.0,52.0 67.2,53.5
+  area Un'Goro Crater "The Marshlands" lvl 50 count 85 lap 1675 yield 19.4 levels 48-50 only Horde respawn 300 beasts 6505:30,6508:20,6507:18,6506:17 at 64.7,80.3 68.1,79.9 72.4,61.3 73.1,49.7 73.1,49.3 66.6,46.9 63.9,46.6 62.1,49.4 57.8,77.0 61.0,79.9
+  area The Hinterlands "Valorwind Lake" near lvl 45 count 13 lap 486 yield 1.7 levels 45-45 only Horde respawn 300 beasts 2925:13 at 41.1,68.3 48.7,62.1 48.6,59.3 42.5,45.1 41.4,45.0 38.9,44.9 38.9,63.8
   auction 8170 x44
 
 step Learn Bolt of Runecloth
   when !knows 18401
-  tip Taught at 205, before the part of the guide you started from.
+  tip Taught at 205, earlier in the guide.
   learn 18401 npc 11052,2399
 
 step Craft 44 Bolts of Runecloth
@@ -765,7 +753,6 @@ step Use Pattern: Runecloth Gloves
   use 14481
 
 step Craft 11 Runecloth Gloves until 250
-  tip About 11 crafts.
   craft 18417 until 250
 
 section Tailoring 250-280
@@ -782,7 +769,7 @@ step Get 39 Ironweb Spider Silk
 
 step Learn Bolt of Runecloth
   when !knows 18401
-  tip Taught at 205, before the part of the guide you started from.
+  tip Taught at 205, earlier in the guide.
   learn 18401 npc 11052,2399
 
 step Craft 195 Bolts of Runecloth
@@ -800,7 +787,6 @@ step Use Pattern: Runecloth Cuffs
   use 254124
 
 step Craft 39 Runecloth Cuffs until 280
-  tip About 39 crafts.
   craft 1257487 until 280
 
 section Tailoring 280-300
@@ -839,18 +825,17 @@ step Get 34 Vision Dust · Disenchant: Professions tab (K by default)
   auction 11137 x34
 
 step Go to Uldaman
-  tip Needs level 35. Annora, the only Artisan trainer, is inside this dungeon.
+  tip Needs level 35. Only Annora trains Artisan, inside.
   goto 67.76,44.35 "Uldaman" map 1418
 
 step Train Artisan Enchanting · Annora
-  tip She appears only once every creature in her room is dead: a group is advised.
-  train 11073
+  train Enchanting Artisan npc 11073 -- She appears once her room is cleared: a group helps.
 
 step Learn Enchant Gloves - Agility
   learn 13815 npc 11073
 
 step Craft 34 Enchant Gloves - Agility until 250
-  tip About 34 crafts. Yellow from 230: short of 250? A few more do it.
+  tip Yellow from 230: short of 250? A few more do it.
   craft 13815 until 250
 
 section Enchanting 250-270
@@ -858,19 +843,19 @@ section Enchanting 250-270
 step Get 26 Purple Lotus
   tip For 26 Lesser Mana Oils.
   collect 8831 x26 gather Herbalism 210
-  area Azshara "Ruins of Eldarath" lvl 51 count 8 lap 638 yield 12.8 items 8831 only Alliance respawn 300 at 37.1,63.7 40.5,61.7 41.8,57.2 42.4,51.2 40.5,45.3 39.2,43.6 36.1,40.5 31.8,44.2 23.3,59.6 25.6,61.5 dots 36.9,62.9 30.9,58.2 32.0,45.0 36.0,41.4 35.3,61.5 40.0,61.1 26.1,61.1 29.9,60.7 33.2,59.9 23.9,59.3 39.4,58.7 36.6,58.6 35.3,58.4 32.0,58.2 31.8,57.4 41.2,57.0 26.0,56.4 35.5,56.1 31.1,55.5 38.2,54.9 29.4,53.0 34.8,52.5 35.7,52.1 32.0,51.7 41.8,51.4 39.4,50.8 38.4,49.9 34.6,49.3 36.3,48.8 40.1,45.9 37.0,45.7 38.9,44.3
-  area The Hinterlands "Hiri'watha" near lvl 42 count 5 lap 363 yield 4.6 items 8831,3821 only Alliance respawn 300 at 31.1,68.1 43.1,59.2 30.2,42.4 21.9,57.4 23.2,59.3 26.6,64.0 dots 31.0,66.9 24.0,59.2 31.2,58.5 32.8,58.0 22.7,57.5 33.8,63.9 29.1,58.5 35.7,57.7 42.3,59.2 30.2,43.6 27.2,63.2 26.0,54.3
-  area Feralas "Ruins of Isildien" lvl 45 count 10 lap 681 yield 8.5 items 8831,3821 only Alliance respawn 300 at 61.0,76.2 63.4,73.8 63.5,73.6 61.7,53.7 55.4,56.9 54.2,60.9 53.7,73.6 56.6,75.8 dots 58.2,73.8 59.3,73.5 57.0,72.5 59.5,70.1 57.5,70.0 60.4,69.4 56.7,68.9 60.5,68.5 58.2,68.3 59.9,67.2 59.2,66.5 60.4,64.6 60.1,62.3 59.6,57.4 61.0,56.9 61.1,55.0 61.6,54.3 63.1,73.3 63.2,73.1 55.2,72.8 62.3,64.2 60.0,63.8 54.8,63.6 54.6,61.2 57.7,59.4 59.9,58.4 55.6,58.3 55.6,57.4 59.8,56.4 60.9,75.6 56.7,75.2 59.2,74.4 54.0,73.1 56.2,69.6 62.4,68.6 61.3,65.9 62.0,59.5 61.6,59.4 57.5,59.1 56.8,59.0
-  area Tanaris "Noonshade Ruins" lvl 40 count 3 lap 317 yield 3.2 items 8831,4625 respawn 300 at 60.8,37.7 66.1,35.0 61.9,23.5 60.8,22.0 60.2,22.1 59.7,22.3 56.6,24.6 dots 59.9,24.2 60.0,23.5 60.4,23.4 59.3,23.3 59.9,22.9 60.8,22.7 60.3,22.7 60.8,37.0 63.3,35.0 65.8,34.5 64.2,32.2 61.7,29.8 57.0,24.8 61.7,24.1
-  area Stranglethorn Vale "Nesingwary's Expedition" lvl 33 count 3 lap 316 yield 0.7 items 3358,3356 only Alliance respawn 300 at 34.7,17.3 36.8,11.9 34.1,8.8 31.6,7.4 29.5,9.1 29.8,10.3 31.0,13.2 33.8,17.0 34.1,17.4 dots 35.3,12.2 33.7,11.4 34.2,11.3 30.2,10.6 33.9,9.4 31.8,8.0 34.0,16.7 31.1,9.2 34.5,16.7 33.7,14.7 32.3,14.1 31.5,13.0 33.6,12.6 31.2,12.1 36.3,12.0 31.5,11.2 29.9,9.5 33.7,16.3 33.4,15.8 34.1,15.1 34.0,15.7
-  area Azshara "Ruins of Eldarath" lvl 51 count 7 lap 552 yield 11.4 items 8831 only Horde respawn 300 at 37.0,63.8 40.4,61.8 41.8,57.3 42.4,51.2 40.5,45.2 39.2,43.5 36.0,40.5 31.7,44.2 28.8,52.9 29.4,61.3 dots 36.9,62.9 30.9,58.2 32.0,45.0 36.0,41.4 35.3,61.5 40.0,61.1 29.9,60.7 33.2,59.9 39.4,58.7 36.6,58.6 35.3,58.4 32.0,58.2 31.8,57.4 41.2,57.0 35.5,56.1 31.1,55.5 38.2,54.9 29.4,53.0 34.8,52.5 35.7,52.1 32.0,51.7 41.8,51.4 39.4,50.8 38.4,49.9 34.6,49.3 36.3,48.8 40.1,45.9 37.0,45.7 38.9,44.3
-  area The Hinterlands "Hiri'watha" near lvl 42 count 4 lap 321 yield 4.6 items 8831,3821 only Horde respawn 300 at 31.0,68.1 43.1,59.1 36.4,57.3 21.9,57.3 23.2,59.1 26.5,63.8 dots 31.0,66.9 24.0,59.2 31.2,58.5 32.8,58.0 22.7,57.5 33.8,63.9 29.1,58.5 35.7,57.7 42.3,59.2 27.2,63.2
-  area Feralas "Ruins of Isildien" lvl 45 count 11 lap 732 yield 8.5 items 8838,8831 only Horde respawn 300 at 55.5,74.6 58.2,74.4 60.0,74.0 62.7,70.3 62.7,64.1 61.8,53.7 58.4,55.0 55.8,58.9 52.6,67.9 54.0,72.0 dots 57.8,64.1 60.7,63.7 58.2,73.8 59.3,73.5 57.0,72.5 59.5,70.1 57.5,70.0 60.4,69.4 56.7,68.9 60.5,68.5 58.2,68.3 59.9,67.2 59.2,66.5 60.4,64.6 60.1,62.3 59.6,57.4 61.0,56.9 61.1,55.0 61.6,54.3 55.2,72.8 53.0,67.7 62.3,64.2 60.0,63.8 54.8,63.6 57.7,59.4 59.9,58.4 59.8,56.4 55.7,74.0 55.7,73.8 59.9,73.4 54.3,71.5 55.4,70.2 62.4,69.9 54.0,69.6 55.4,67.3 54.1,66.9 54.1,66.5 56.9,65.3 57.0,65.0 57.9,62.4
-  area Stranglethorn Vale "Ruins of Zul'Kunda" lvl 34 count 6 lap 618 yield 1.5 items 3358,3357 only Horde respawn 300 at 33.5,21.9 34.9,16.9 34.3,9.0 31.0,6.3 21.2,8.6 18.4,11.3 23.2,16.0 29.8,20.7 dots 33.2,21.4 33.3,20.4 18.9,11.4 33.9,9.4 25.7,8.7 25.0,8.7 31.8,8.0 30.8,7.0 30.6,20.3 32.3,18.5 30.2,18.3 34.5,16.7 23.7,15.8 27.8,15.1 27.1,14.9 33.7,14.7 32.3,14.1 24.8,13.6 23.4,13.4 26.4,13.3 31.5,13.0 33.6,12.6 31.2,12.1 24.7,12.0 22.6,11.8 27.8,11.7 31.5,11.2 29.9,9.5 21.6,8.9 33.7,16.3 33.4,15.8 34.1,15.1 24.3,13.0 26.5,12.2 23.5,12.2 23.6,11.8 32.6,20.3 29.7,20.0 30.0,19.7 31.9,16.5
+  area Azshara "Ruins of Eldarath" lvl 51 count 7 lap 649 yield 11.5 items 8831 only Alliance respawn 300 nodes "Purple Lotus" at 37.1,63.7 40.5,61.7 41.8,57.2 42.4,51.2 40.5,45.3 36.1,40.5 31.8,44.2 23.1,58.3 23.3,59.6 25.6,61.5
+  area Feralas "Sardor Isle" lvl 42 count 3 lap 324 yield 4.6 items 8831,3358 respawn 300 nodes "Purple Lotus" at 26.7,63.4 31.2,54.4 29.4,49.0 27.9,48.0 25.6,47.2 25.0,51.7 24.9,54.2 24.9,55.3
+  area The Hinterlands "Hiri'watha" near lvl 42 count 6 lap 332 yield 3.9 items 8838,8831 only Alliance respawn 300 nodes "Purple Lotus" at 27.7,68.8 31.5,67.8 37.6,58.7 30.8,52.4 21.4,51.8 17.7,53.9
+  area Tanaris "Noonshade Ruins" lvl 41 count 3 lap 356 yield 4.0 items 8831,4625 respawn 300 nodes "Purple Lotus" at 60.8,37.7 66.1,35.0 66.0,29.5 60.7,22.1 60.2,22.1 59.7,22.3 56.6,24.6
+  area Stranglethorn Vale "Nesingwary's Expedition" lvl 33 count 3 lap 315 yield 0.6 items 3358,3356 only Alliance respawn 300 nodes "Purple Lotus" at 34.7,17.3 36.8,12.0 34.1,8.8 31.6,7.4 29.5,9.1 29.8,10.3 31.0,13.2 33.8,17.0 34.1,17.4
+  area Tanaris "Noonshade Ruins" lvl 40 count 3 lap 315 yield 2.8 items 8831,4625 respawn 300 nodes "Purple Lotus" at 60.8,37.7 66.1,35.0 61.9,23.5 60.8,22.0 60.2,22.1 59.7,22.3 56.6,24.6
+  area Azshara "Ruins of Eldarath" lvl 51 count 6 lap 574 yield 10.3 items 8831 only Horde respawn 300 nodes "Purple Lotus" at 37.0,63.8 40.4,61.8 41.7,57.3 42.4,51.2 40.5,45.2 39.2,43.5 36.0,40.5 31.7,44.3 28.8,52.9 29.4,61.3
+  area The Hinterlands "Hiri'watha" near lvl 42 count 4 lap 320 yield 3.9 items 8831,3821 only Horde respawn 300 nodes "Purple Lotus" at 40.9,67.8 43.1,59.1 36.4,57.1 21.9,57.2 23.2,59.0 26.5,63.6 30.8,68.0
+  area Stranglethorn Vale "Ruins of Zul'Kunda" lvl 34 count 2 lap 312 yield 1.0 items 3357,3818 only Horde respawn 300 nodes "Purple Lotus" at 23.6,16.5 27.5,15.4 28.3,11.7 25.9,7.9 21.2,8.5 18.4,11.4
   auction 8831 x26
 
 step Get 26 Dream Dust · Disenchant: Professions tab (K by default)
-  tip For 26 Lesser Mana Oils. Your Tailoring greens of 225-300 give about 26 when disenchanted.
+  tip For 26 Lesser Mana Oils. Your greens give about 26.
   collect 11176 x26 anywhere gather Enchanting 1 levels 41-50
   auction 11176 x26
 
@@ -884,13 +869,12 @@ step Use Formula: Lesser Mana Oil
   use 20754
 
 step Craft 26 Lesser Mana Oils until 270
-  tip About 26 crafts.
   craft 25127 until 270
 
 section Enchanting 270-275
 
 step Get 30 Dream Dust · Disenchant: Professions tab (K by default)
-  tip For 5 Enchant Shield - Greater Stamina. Your Tailoring greens of 225-300 give about 30 when disenchanted.
+  tip For 5 Enchant Shield - Greater Stamina.
   collect 11176 x30 anywhere gather Enchanting 1 levels 41-50
   auction 11176 x30
 
@@ -910,7 +894,7 @@ step Use Formula: Enchant Shield - Greater Stamina
   use 16217
 
 step Craft 5 Enchant Shield - Greater Stamina until 275
-  tip About 5 crafts. Any shield you carry takes them all; they come back at 295.
+  tip Any shield takes them all; they come back at 295.
   craft 20017 until 275
 
 section Enchanting 275-295
@@ -918,12 +902,12 @@ section Enchanting 275-295
 step Get 52 Firebloom
   tip For 26 Wizard Oils.
   collect 4625 x52 gather Herbalism 210
-  area Tanaris "Sandsorrow Watch" near lvl 42 count 2 lap 369 yield 4.1 items 4625 respawn 300 at 41.9,43.6 47.7,32.1 47.1,26.6 44.5,24.2 41.4,25.6 38.9,43.4 dots 42.0,43.0 39.1,42.9 40.0,39.3 44.0,36.5 42.0,36.2 44.0,34.5 47.3,32.3 44.8,29.9 46.8,27.1 41.5,26.2 44.4,24.8
-  area Tanaris "Noonshade Ruins" lvl 40 count 3 lap 317 yield 2.6 items 8831,4625 respawn 300 at 60.8,37.7 66.1,35.0 61.9,23.5 60.8,22.0 60.2,22.1 59.7,22.3 56.6,24.6 dots 59.9,24.2 60.0,23.5 60.4,23.4 59.3,23.3 59.9,22.9 60.8,22.7 60.3,22.7 60.8,37.0 63.3,35.0 65.8,34.5 64.2,32.2 61.7,29.8 57.0,24.8 61.7,24.1
+  area Tanaris "Sandsorrow Watch" near lvl 43 count 2 lap 388 yield 3.7 items 4625 respawn 300 nodes "Firebloom" at 42.0,43.7 44.3,37.0 47.1,26.6 44.5,24.2 41.4,25.6 37.2,32.7 38.9,43.5
+  area Tanaris "Noonshade Ruins" lvl 40 count 3 lap 315 yield 2.2 items 8831,4625 respawn 300 nodes "Firebloom" at 60.8,37.7 66.1,35.0 61.9,23.5 60.8,22.0 60.2,22.1 59.7,22.3 56.6,24.6
   auction 4625 x52
 
 step Get 78 Illusion Dust · Disenchant: Professions tab (K by default)
-  tip For 26 Wizard Oils. Your Tailoring greens of 225-300 give about 44 when disenchanted.
+  tip For 26 Wizard Oils. Your greens give about 44.
   collect 16204 x78 anywhere gather Enchanting 1 levels 51-60
   auction 16204 x78
 
@@ -937,23 +921,22 @@ step Use Formula: Wizard Oil
   use 20755
 
 step Craft 26 Wizard Oils until 295
-  tip About 26 crafts.
   craft 25128 until 295
 
 section Enchanting 295-299
 
 step Get 48 Dream Dust · Disenchant: Professions tab (K by default)
-  tip For 8 Enchant Shield - Greater Stamina. Your Tailoring greens of 225-300 give about 48 when disenchanted.
+  tip For 8 Enchant Shield - Greater Stamina.
   collect 11176 x48 anywhere gather Enchanting 1 levels 41-50
   auction 11176 x48
 
 step Use Formula: Enchant Shield - Greater Stamina
   when !knows 20017
-  tip Taught at 270, before the part of the guide you started from.
+  tip Taught at 270, earlier in the guide.
   use 16217
 
 step Craft 8 Enchant Shield - Greater Stamina until 299
-  tip About 8 crafts. No use for the rod yet? One more shield gives the last point.
+  tip No use for the rod yet? One more shield does it.
   craft 20017 until 299
 
 section Enchanting 299-300
@@ -963,22 +946,22 @@ step Get 1 Golden Pearl
   auction 13926 x1
 
 step Get 4 Small Brilliant Shards · Disenchant: Professions tab (K by default)
-  tip For 1 Runed Arcanite Rod. Your Tailoring greens of 225-300 give about 2 when disenchanted.
+  tip For 1 Runed Arcanite Rod. Your greens give about 2.
   collect 14343 x4 anywhere gather Enchanting 1 levels 46-50
   auction 14343 x4
 
 step Get 2 Large Brilliant Shards · Disenchant: Professions tab (K by default)
-  tip For 1 Runed Arcanite Rod. Your Tailoring greens of 225-300 give about 2 when disenchanted.
+  tip For 1 Runed Arcanite Rod. Your greens give about 2.
   collect 14344 x2 anywhere gather Enchanting 1 levels 51-60
   auction 14344 x2
 
 step Get 4 Greater Eternal Essences · Disenchant: Professions tab (K by default)
-  tip For 1 Runed Arcanite Rod. Your Tailoring greens of 225-300 give about 4 when disenchanted.
+  tip For 1 Runed Arcanite Rod. Your greens give about 4.
   collect 16203 x4 anywhere gather Enchanting 1 levels 51-60
   auction 16203 x4
 
 step Get 10 Illusion Dust · Disenchant: Professions tab (K by default)
-  tip For 1 Runed Arcanite Rod. Your Tailoring greens of 225-300 give about 10 when disenchanted.
+  tip For 1 Runed Arcanite Rod. Your greens give about 10.
   collect 16204 x10 anywhere gather Enchanting 1 levels 51-60
   auction 16204 x10
 
@@ -1014,15 +997,15 @@ step Get 232 Rugged Leather
   when knows 18449
   tip For 58 Runecloth Shoulders.
   collect 8170 x232 gather Skinning 225
-  area Un'Goro Crater "Golakka Hot Springs" lvl 53 count 76 lap 1519 yield 38.8 levels 51-51 only Alliance respawn 300 at 26.1,65.8 26.6,65.6 39.4,51.0 41.0,48.8 41.0,48.2 27.2,32.6 20.7,37.9 19.6,39.2 19.9,61.6 dots 26.2,64.6 26.6,64.4 26.2,64.2 26.2,63.4 24.8,61.6 24.4,61.4 21.8,61.0 21.4,61.0 20.4,60.6 21.0,60.4 20.4,60.2 23.8,60.0 22.0,60.0 23.4,59.8 22.4,59.4 23.8,59.0 21.0,58.8 22.8,58.4 21.0,58.4 23.6,58.2 27.6,54.8 27.4,54.4 27.8,54.2 38.6,50.8 23.4,50.6 38.4,50.4 39.0,50.0 23.6,50.0 23.0,50.0 39.0,49.4 23.4,49.4 40.2,48.8 40.2,48.2 29.0,47.6 28.8,47.2 30.8,46.0 27.8,46.0 27.4,45.6 34.6,45.6 27.4,45.2
-  area Western Plaguelands "The Writhing Haunt" lvl 55 count 27 lap 686 yield 15.1 levels 53-55 respawn 300 at 50.6,65.1 58.6,63.0 59.5,61.6 59.7,60.0 59.5,50.8 56.7,49.7 54.2,50.9 48.3,62.4 dots 51.1,64.4 50.3,63.5 58.2,62.1 56.7,62.1 48.9,61.9 59.0,61.0 52.0,61.0 55.9,61.0 51.5,60.5 58.1,60.1 56.6,60.0 59.1,59.6 55.8,58.6 57.7,58.4 52.5,58.4 56.6,57.5 55.7,54.0 58.9,53.9 57.1,53.5 56.0,53.4 55.4,53.0 57.9,53.0 54.4,51.9 59.0,51.6 56.0,51.4 57.1,51.0 56.6,50.7
-  area Azshara "Legashi Encampment" near lvl 51 count 47 lap 1166 yield 12.2 levels 50-50 respawn 300 at 52.6,34.9 62.0,21.3 60.7,17.1 59.7,15.8 55.4,13.4 48.0,15.5 46.9,18.9 46.5,24.4 dots 52.7,34.0 53.2,32.7 51.3,29.5 52.0,28.8 50.6,28.7 49.4,28.1 51.7,27.9 53.5,27.3 51.2,26.4 48.2,25.6 58.3,24.5 50.1,24.4 47.1,24.2 53.9,24.1 50.6,23.9 54.3,23.8 58.6,23.1 47.4,22.9 57.2,22.7 48.1,22.5 55.3,22.2 58.0,22.2 48.2,21.7 55.3,21.5 58.8,21.5 61.4,21.4 59.3,20.6 60.8,20.3 56.7,20.2 58.0,20.2 47.4,19.7 60.1,19.5 48.1,19.4 57.1,19.3 47.4,19.1 48.3,18.8 58.0,18.5 59.5,18.5 60.1,17.5 56.1,17.4
-  area The Hinterlands "Shaol'watha" lvl 47 count 46 lap 1064 yield 10.6 levels 47-47 only Alliance respawn 300 at 72.5,64.0 78.8,52.1 77.3,48.4 62.6,41.9 58.7,48.5 57.7,51.7 57.6,54.8 66.5,61.7 dots 72.1,63.1 71.3,61.5 66.6,60.6 68.7,60.3 71.6,59.5 72.0,59.3 70.5,58.0 73.4,57.9 72.9,57.8 66.8,57.8 70.1,57.1 62.7,56.6 72.4,56.4 69.8,56.4 73.5,56.1 74.0,55.9 61.2,55.8 60.2,55.3 75.5,55.2 64.0,55.1 69.6,54.9 71.5,54.8 58.3,54.7 59.7,54.2 60.7,54.0 69.2,53.9 76.4,53.5 65.4,53.3 68.0,52.9 68.6,52.8 63.1,52.4 78.1,52.2 58.4,51.9 67.4,51.5 59.6,50.8 67.0,50.4 62.5,50.3 63.6,49.3 63.2,49.1 59.5,49.0
-  area The Hinterlands "Valorwind Lake" near lvl 45 count 18 lap 557 yield 2.7 levels 45-45 only Alliance respawn 300 at 41.1,68.3 48.7,62.2 51.2,59.1 47.1,46.8 42.4,45.1 41.3,45.1 38.9,45.0 36.7,61.5 dots 41.3,67.1 40.6,64.2 39.4,62.9 42.7,62.7 44.0,61.8 48.0,61.5 37.4,61.0 46.8,59.5 47.8,59.0 50.5,58.9 49.8,57.6 41.0,55.1 43.1,53.7 39.9,50.6 46.8,47.8 42.5,46.3 41.5,46.2 39.3,46.0
-  area Azshara "Haldarr Encampment" near lvl 46 count 10 lap 443 yield 1.5 levels 45-45 respawn 300 at 19.5,71.7 20.9,70.4 23.2,60.7 22.8,61.0 19.9,64.7 19.0,66.9 18.7,67.8 dots 19.7,70.9 20.9,69.5 20.7,68.5 19.2,67.4 19.5,66.6 20.4,65.2 22.1,64.1 22.5,62.7 22.5,61.8 22.9,61.5
-  area Winterspring "Ice Thistle Hills" lvl 55 count 25 lap 657 yield 13.4 levels 54-55 only Horde respawn 300 at 69.1,54.4 69.3,48.7 68.2,40.9 67.6,40.6 65.6,39.8 64.9,41.9 66.0,52.0 67.2,53.5 dots 69.0,53.8 67.2,52.9 66.1,51.4 68.1,50.2 69.0,48.3 65.8,46.2 66.8,46.2 67.0,45.6 66.4,45.6 67.6,45.0 65.9,44.6 67.0,44.2 67.7,44.1 66.3,43.9 67.1,43.4 66.6,43.3 67.7,42.9 66.1,42.6 65.2,42.4 67.5,41.8 65.9,41.7 68.0,41.5 67.5,41.2 66.2,41.1 65.7,40.4
-  area Un'Goro Crater "The Marshlands" lvl 50 count 85 lap 1675 yield 18.3 levels 48-50 only Horde respawn 300 at 64.7,80.3 68.1,79.9 72.4,61.3 73.1,49.7 73.1,49.3 66.6,46.9 63.9,46.6 62.1,49.4 57.8,77.0 61.0,79.9 dots 64.8,79.1 61.3,78.8 67.9,78.7 60.6,78.1 63.4,78.1 66.3,77.8 64.0,77.5 62.5,76.8 62.7,76.3 58.3,76.1 59.9,75.9 61.4,75.8 60.7,75.3 64.6,75.2 68.1,75.0 59.2,74.7 64.2,74.3 60.0,73.7 67.5,73.6 60.9,73.4 67.6,72.9 61.5,72.7 67.7,72.1 64.1,72.1 62.6,72.0 66.8,71.1 65.1,71.1 59.7,71.0 61.6,70.9 60.7,69.7 66.3,68.1 68.1,67.5 60.7,67.0 62.9,66.7 61.7,66.3 63.1,66.3 67.2,65.7 65.2,65.4 64.5,64.0 67.0,62.9
-  area The Hinterlands "Valorwind Lake" near lvl 45 count 13 lap 486 yield 1.9 levels 45-45 only Horde respawn 300 at 41.1,68.3 48.7,62.1 48.6,59.3 42.5,45.1 41.4,45.0 38.9,44.9 38.9,63.8 dots 41.3,67.1 40.6,64.2 39.4,62.9 42.7,62.7 44.0,61.8 48.0,61.5 46.8,59.5 47.8,59.0 41.0,55.1 43.1,53.7 42.5,46.3 41.5,46.2 39.3,46.0
+  area Un'Goro Crater "Golakka Hot Springs" lvl 53 count 76 lap 1519 yield 38.0 levels 51-51 only Alliance respawn 300 beasts 9167:76 at 26.1,65.8 26.6,65.6 39.4,51.0 41.0,48.8 41.0,48.2 27.2,32.6 20.7,37.9 19.6,39.2 19.9,61.6
+  area Western Plaguelands "Northridge Lumber Camp" lvl 53 count 33 lap 810 yield 17.2 levels 53-53 respawn 300 beasts 1817:33 at 51.7,51.3 52.5,47.3 50.1,37.0 45.8,35.7 44.7,36.6 43.0,39.5 39.0,48.9 44.6,50.5
+  area Azshara "Legashi Encampment" near lvl 51 count 47 lap 1166 yield 13.2 levels 50-50 respawn 300 beasts 6378:47 at 52.6,34.9 62.0,21.3 60.7,17.1 59.7,15.8 55.4,13.4 48.0,15.5 46.9,18.9 46.5,24.4
+  area The Hinterlands "Shaol'watha" lvl 47 count 46 lap 1064 yield 10.1 levels 47-47 only Alliance respawn 300 beasts 2926:46 at 72.5,64.0 78.8,52.1 77.3,48.4 62.6,41.9 58.7,48.5 57.7,51.7 57.6,54.8 66.5,61.7
+  area The Hinterlands "Valorwind Lake" near lvl 45 count 18 lap 557 yield 2.3 levels 45-45 only Alliance respawn 300 beasts 2925:18 at 41.1,68.3 48.7,62.2 51.2,59.1 47.1,46.8 42.4,45.1 41.3,45.1 38.9,45.0 36.7,61.5
+  area Azshara "Haldarr Encampment" near lvl 46 count 10 lap 443 yield 1.3 levels 45-45 respawn 300 beasts 8759:10 at 19.5,71.7 20.9,70.4 23.2,60.7 22.8,61.0 19.9,64.7 19.0,66.9 18.7,67.8
+  area Winterspring "Ice Thistle Hills" lvl 55 count 25 lap 657 yield 12.8 levels 54-55 only Horde respawn 300 beasts 7458:20,7443:5 at 69.1,54.4 69.3,48.7 68.2,40.9 67.6,40.6 65.6,39.8 64.9,41.9 66.0,52.0 67.2,53.5
+  area Un'Goro Crater "The Marshlands" lvl 50 count 85 lap 1675 yield 19.4 levels 48-50 only Horde respawn 300 beasts 6505:30,6508:20,6507:18,6506:17 at 64.7,80.3 68.1,79.9 72.4,61.3 73.1,49.7 73.1,49.3 66.6,46.9 63.9,46.6 62.1,49.4 57.8,77.0 61.0,79.9
+  area The Hinterlands "Valorwind Lake" near lvl 45 count 13 lap 486 yield 1.7 levels 45-45 only Horde respawn 300 beasts 2925:13 at 41.1,68.3 48.7,62.1 48.6,59.3 42.5,45.1 41.4,45.0 38.9,44.9 38.9,63.8
   auction 8170 x232
 
 step Get 116 Ironweb Spider Silk
@@ -1034,7 +1017,7 @@ step Get 116 Ironweb Spider Silk
 step Learn Bolt of Runecloth
   when knows 18449
   when !knows 18401
-  tip Taught at 205, before the part of the guide you started from.
+  tip Taught at 205, earlier in the guide.
   learn 18401 npc 11052,2399
 
 step Craft 406 Bolts of Runecloth
@@ -1044,7 +1027,6 @@ step Craft 406 Bolts of Runecloth
 
 step Craft 58 Runecloth Shoulders until 300
   when knows 18449
-  tip About 58 crafts.
   craft 18449 until 300
 
 section Tailoring 280-300
@@ -1079,7 +1061,7 @@ step Learn Bolt of Runecloth
   when !knows 18449
   when knows 18450
   when !knows 18401
-  tip Taught at 205, before the part of the guide you started from.
+  tip Taught at 205, earlier in the guide.
   learn 18401 npc 11052,2399
 
 step Craft 348 Bolts of Runecloth
@@ -1088,17 +1070,9 @@ step Craft 348 Bolts of Runecloth
   tip Parts for the turbans; no skill points from these.
   craft 18401 x348
 
-step Use Pattern: Wizardweave Turban
-  when !knows 18449
-  when knows 18450
-  when !knows 18450
-  tip Taught at 280, before the part of the guide you started from.
-  use 14505
-
 step Craft 58 Wizardweave Turbans until 300
   when !knows 18449
   when knows 18450
-  tip About 58 crafts.
   craft 18450 until 300
 
 section Tailoring 280-290
@@ -1127,7 +1101,7 @@ step Learn Bolt of Runecloth
   when !knows 18449
   when !knows 18450
   when !knows 18401
-  tip Taught at 205, before the part of the guide you started from.
+  tip Taught at 205, earlier in the guide.
   learn 18401 npc 11052,2399
 
 step Craft 155 Bolts of Runecloth
@@ -1140,11 +1114,11 @@ step Use Pattern: Runecloth Cuffs
   when !knows 18449
   when !knows 18450
   when !knows 1257487
-  tip Taught at 250, before the part of the guide you started from.
+  tip Taught at 250, earlier in the guide.
   use 254124
 
 step Craft 31 Runecloth Cuffs until 290
   when !knows 18449
   when !knows 18450
-  tip About 31 crafts. Green now. Past 290 a point is rare: only the two Auction House patterns reach 300.
+  tip Then only the two Auction House patterns reach 300.
   craft 1257487 until 290
