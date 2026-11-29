@@ -890,6 +890,7 @@ end
 -- (UI.PROFESSION_GLYPH, the house glyphs on the guide tabs), so a redrawn tab glyph is the rest glyph too.
 Arrow.ROAM_LINE = { mine = 186, herb = 182, skin = 393, fish = 356 }
 Arrow.ROAM_BREATH = math.pi -- radians a second: one swell every two seconds
+Arrow.ROAM_GLYPH = 0.44 -- of the dial: the glyph clear of the ring all round (a leg's icon is 0.6)
 function Arrow.RoamGlyph(verb)
 	local UI = ns.UI
 	local name = verb and UI and UI.PROFESSION_GLYPH and UI.PROFESSION_GLYPH[Arrow.ROAM_LINE[verb] or 0]
@@ -1018,6 +1019,7 @@ local function setMode(m)
 			if glyph then
 				ring:SetTexture(MEDIA .. "arrived-ring")
 				legIcon:SetTexture(UI_MEDIA .. glyph)
+				legIcon:SetSize(DIAL * Arrow.ROAM_GLYPH, DIAL * Arrow.ROAM_GLYPH)
 				legIcon:SetTexCoord(0, 1, 0, 1)
 				legIcon:SetVertexColor(Nav.RGB("arrowNear"))
 				legIcon:SetAlpha(1)
@@ -1055,6 +1057,7 @@ local function setMode(m)
 		local T = Nav.travel
 		local leg = T and T.CurrentLeg and T.CurrentLeg()
 		legIcon:SetTexture(UI_MEDIA .. (leg and LEG_ICON[leg.kind] or "icon-goto"))
+		legIcon:SetSize(DIAL * 0.6, DIAL * 0.6)
 		local r, g, b = Nav.RGB("arrow")
 		legIcon:SetVertexColor(r, g, b, 1)
 		local hr, hg, hb = glowRGB(r, g, b)
