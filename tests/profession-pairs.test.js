@@ -199,7 +199,7 @@ test('before each crafting step, the gathering steps of its section hold what th
 
 test('every gathering step leads with its count and what it is for', { skip }, () => {
 	for (const [file, g, c] of PAIRS.filter((p) => p[1] !== 'Tailoring')) {
-		const verb = { Herbalism: 'Pick', Mining: 'Mine', Skinning: 'Skin', Fishing: 'Fish' }[g];
+		const verb = { Herbalism: 'Gather', Mining: 'Mine', Skinning: 'Skin', Fishing: 'Fish' }[g];
 		const gathers = steps(read(file)).filter((s) => s.title.startsWith(`${verb} `) && !/ until /.test(s.title));
 		assert.ok(gathers.length >= 5, `${file}: ${gathers.length} gathering steps`);
 		for (const s of gathers) {

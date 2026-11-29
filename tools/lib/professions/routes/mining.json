@@ -51,24 +51,24 @@
 			"to": 65,
 			"steps": [
 				{ "train": "Apprentice",
-					"tip": "No character level needed. On Zephras Isle, Mining for Dummies from Harvesting Windstones teaches it too."
+					"tip": "No level needed; a Zephras Isle book teaches it too."
 				},
 				{ "tool": 2901,
 					"tip": "A tool: it stays in your bags, and every vein needs it."
 				},
 				{ "track": 2580,
 					"name": "Find Minerals",
-					"tip": "Veins show on the minimap. Dying turns it off, and only one kind of tracking is on at a time."
+					"tip": "Veins show on the minimap; dying turns it off."
 				},
 				{ "get": 2770,
 					"count": 140,
 					"rank": 1,
-					"tip": "Mining it raises your skill too; enough to smelt your way to 65."
+					"tip": "Mining it raises your skill; smelting takes you to 65."
 				},
 				{ "smelt": 2657,
 					"count": 140,
 					"to": 65,
-					"tip": "Every bar gives a point up to 25; Smelt Bronze takes a Copper Bar each.",
+					"tip": "A point a bar to 25; Bronze takes a Copper Bar each.",
 					"row": "keep 70 for Bronze"
 				},
 				{ "gather": 65,
@@ -81,7 +81,7 @@
 			"to": 125,
 			"steps": [
 				{ "train": "Journeyman",
-					"tip": "Needs Mining skill 50. The trainers in the starting areas teach only up to 75."
+					"tip": "Needs skill 50; starting-area trainers stop at 75."
 				},
 				{ "learn": 3304
 				},
@@ -95,7 +95,7 @@
 				{ "smelt": 3304,
 					"count": 70,
 					"to": 75,
-					"tip": "Tin stops giving points at 75, but Bronze needs all 70 bars."
+					"tip": "Tin stops giving points at 75; Bronze needs all 70."
 				},
 				{ "smelt": 2659,
 					"count": 70,
@@ -116,7 +116,7 @@
 							"Stonetalon Mountains"
 						]
 					},
-					"tip": "Cave mobs respawn fast: worth it only well above their level."
+					"tip": "Cave mobs respawn fast: best well above their level."
 				}
 			]
 		},
@@ -137,7 +137,7 @@
 				{ "smelt": 3307,
 					"count": 20,
 					"to": 138,
-					"tip": "Iron gives a point every time up to 130; you end up near 138."
+					"tip": "A point every time up to 130; you end near 138."
 				},
 				{ "gather": 155,
 					"zones": {
@@ -191,7 +191,7 @@
 					"tip": "Mithril Deposits need Mining skill 175."
 				},
 				{ "train": "Artisan",
-					"tip": "Needs Mining skill 200; past 225 nothing gives points without it."
+					"tip": "Needs skill 200; no points past 225 without it."
 				},
 				{ "gather": 230,
 					"zones": {

@@ -34,7 +34,7 @@ next forever/miscellaneous/cozy-sleeping-bag
 
 
 step Learn Cooking
-  tip The Basic Campfire Kit comes with Cooking at skill 1. No character level needed.
+  tip Cooking 1 teaches the Basic Campfire Kit, at any level.
   train Cooking Apprentice
 
 step Buy 5 Simple Wood
@@ -42,7 +42,7 @@ step Buy 5 Simple Wood
   buy 4470 x5 nearest
 
 step Craft 5 Basic Campfire Kits
-  tip Kits stack in one bag slot, and friends can use the spares.
+  tip Kits stack in one slot; friends can use the spares.
   craft 1229737 x5
 
 step Learn Mana Well
@@ -52,7 +52,7 @@ step Learn Mana Well
   learn 1230564
 
 step Get 1 Peacebloom
-  tip Gathered or made by players; the Auction House sells it.
+  tip Players gather or make it; the Auction House sells it.
   when skill Alchemy 20
   collect 2447 x1 anywhere
   auction 2447 x1
@@ -72,13 +72,13 @@ step Learn Sharpening Wheel
   learn 1230171
 
 step Get 1 Rough Stone
-  tip Gathered or made by players; the Auction House sells it.
+  tip Players gather or make it; the Auction House sells it.
   when skill Blacksmithing 20
   collect 2835 x1 anywhere
   auction 2835 x1
 
 step Get 1 Copper Bar
-  tip Gathered or made by players; the Auction House sells it.
+  tip Players gather or make it; the Auction House sells it.
   when skill Blacksmithing 20
   collect 2840 x1 anywhere
   auction 2840 x1
@@ -112,7 +112,7 @@ step Learn Reagent Bot
   learn 1230656
 
 step Get 1 Handful of Copper Bolts
-  tip Gathered or made by players; the Auction House sells it.
+  tip Players gather or make it; the Auction House sells it.
   when skill Engineering 20
   collect 4359 x1 anywhere
   auction 4359 x1
@@ -132,7 +132,7 @@ step Learn Camp Tent
   learn 1229432
 
 step Get 5 Light Leathers
-  tip Gathered or made by players; the Auction House sells it.
+  tip Players gather or make it; the Auction House sells it.
   when skill Leatherworking 20
   collect 2318 x5 anywhere
   auction 2318 x5
@@ -148,7 +148,7 @@ step Learn Faction Banner
   learn 1229504
 
 step Get 1 Bolt of Linen Cloth
-  tip Gathered or made by players; the Auction House sells it.
+  tip Players gather or make it; the Auction House sells it.
   when skill Tailoring 20
   collect 2996 x1 anywhere
   auction 2996 x1
@@ -168,13 +168,13 @@ step Learn Incense Candle
   learn 1229705
 
 step Get 1 Peacebloom
-  tip Gathered or made by players; the Auction House sells it.
+  tip Players gather or make it; the Auction House sells it.
   when skill Herbalism 20
   collect 2447 x1 anywhere
   auction 2447 x1
 
 step Get 1 Silverleaf
-  tip Gathered or made by players; the Auction House sells it.
+  tip Players gather or make it; the Auction House sells it.
   when skill Herbalism 20
   collect 765 x1 anywhere
   auction 765 x1
@@ -190,13 +190,13 @@ step Learn Lodestone
   learn 1230161
 
 step Get 1 Rough Stone
-  tip Gathered or made by players; the Auction House sells it.
+  tip Players gather or make it; the Auction House sells it.
   when skill Mining 20
   collect 2835 x1 anywhere
   auction 2835 x1
 
 step Get 1 Copper Bar
-  tip Gathered or made by players; the Auction House sells it.
+  tip Players gather or make it; the Auction House sells it.
   when skill Mining 20
   collect 2840 x1 anywhere
   auction 2840 x1
@@ -212,7 +212,7 @@ step Learn Camp Chair
   learn 1229517
 
 step Get 3 Light Leathers
-  tip Gathered or made by players; the Auction House sells it.
+  tip Players gather or make it; the Auction House sells it.
   when skill Skinning 20
   collect 2318 x3 anywhere
   auction 2318 x3
@@ -232,7 +232,7 @@ step Learn First Aid Kit
   learn 1230117
 
 step Get 3 Linen Bandages
-  tip Gathered or made by players; the Auction House sells it.
+  tip Players gather or make it; the Auction House sells it.
   when skill "First Aid" 20
   collect 1251 x3 anywhere
   auction 1251 x3
@@ -252,7 +252,7 @@ step Learn Fish Bowl
   learn 1229745
 
 step Get 1 Raw Brilliant Smallfish
-  tip Gathered or made by players; the Auction House sells it.
+  tip Players gather or make it; the Auction House sells it.
   when skill Fishing 20
   collect 6291 x1 anywhere
   auction 6291 x1
@@ -270,60 +270,60 @@ step Place a Basic Campfire
   use 279981 anywhere
 
 step Place your Mana Well by the campfire
-  tip One camp item a player; placing it starts an hour before the next.
+  tip One camp item a player, then an hour before the next.
   when skill Alchemy 20
   use 279956 anywhere
 
 step Place your Sharpening Wheel by the campfire
-  tip One camp item a player; placing it starts an hour before the next.
+  tip One camp item a player, then an hour before the next.
   when skill Blacksmithing 20
   use 279944 anywhere
 
 step Place your Enchanted Lute by the campfire
-  tip One camp item a player; placing it starts an hour before the next.
+  tip One camp item a player, then an hour before the next.
   when skill Enchanting 20
   use 279976 anywhere
 
 step Place your Reagent Bot by the campfire
-  tip One camp item a player; placing it starts an hour before the next.
+  tip One camp item a player, then an hour before the next.
   when skill Engineering 20
   use 279950 anywhere
 
 step Place your Camp Tent by the campfire
-  tip One camp item a player; placing it starts an hour before the next.
+  tip One camp item a player, then an hour before the next.
   when skill Leatherworking 20
   use 279978 anywhere
 
 step Place your Faction Banner by the campfire
-  tip One camp item a player; placing it starts an hour before the next.
+  tip One camp item a player, then an hour before the next.
   when skill Tailoring 20
   use 279972 anywhere
 
 step Place your Incense Candle by the campfire
-  tip One camp item a player; placing it starts an hour before the next.
+  tip One camp item a player, then an hour before the next.
   when skill Herbalism 20
   use 279962 anywhere
 
 step Place your Lodestone by the campfire
-  tip One camp item a player; placing it starts an hour before the next.
+  tip One camp item a player, then an hour before the next.
   when skill Mining 20
   use 279960 anywhere
 
 step Place your Camp Chair by the campfire
-  tip One camp item a player; placing it starts an hour before the next.
+  tip One camp item a player, then an hour before the next.
   when skill Skinning 20
   use 279979 anywhere
 
 step Place your First Aid Kit by the campfire
-  tip One camp item a player; placing it starts an hour before the next.
+  tip One camp item a player, then an hour before the next.
   when skill "First Aid" 20
   use 279968 anywhere
 
 step Place your Fish Bowl by the campfire
-  tip One camp item a player; placing it starts an hour before the next.
+  tip One camp item a player, then an hour before the next.
   when skill Fishing 20
   use 279967 anywhere
 
 step Sit by the campfire until Camp Benefits starts
-  tip After about a minute of /sit beside the fire: one buff for an hour with what each camp item there gives.
+  tip A minute sitting there: an hour's buff from its items.
   buff 1229741 "Camp Benefits"

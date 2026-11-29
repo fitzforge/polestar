@@ -36,7 +36,7 @@ const { fishingSide } = require('./pair-fishing');
 
 // The pairs: gathering first (the `skills` header order).
 const PAIRS = [
-	{ file: 'herbalism-alchemy', gather: 'Herbalism', craft: 'Alchemy', verb: 'Pick', doing: 'herbalism', zone: 'Orgrimmar' },
+	{ file: 'herbalism-alchemy', gather: 'Herbalism', craft: 'Alchemy', verb: 'Gather', doing: 'herbalism', zone: 'Orgrimmar' },
 	{ file: 'mining-blacksmithing', gather: 'Mining', craft: 'Blacksmithing', verb: 'Mine', doing: 'mining', zone: 'Ironforge' },
 	{ file: 'mining-engineering', gather: 'Mining', craft: 'Engineering', verb: 'Mine', doing: 'mining', zone: 'Ironforge' },
 	{ file: 'skinning-leatherworking', gather: 'Skinning', craft: 'Leatherworking', verb: 'Skin', doing: 'skinning', zone: 'Orgrimmar' },

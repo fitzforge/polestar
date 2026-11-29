@@ -71,8 +71,12 @@ pin lead to, or any station with the nearest pinned), how many, and what finishe
   in the bags) and no earlier way does; a way whose plans are a subset of an earlier way's (Radiant Boots
   without the Radiant Leggings) comes after it.
 
-Tips are at most one short line (120 characters) of why or a heads-up ("Keep all 60: the bracers at 95 and
-115 use them"), never an instruction: an action is a step or a goal. Costs and totals go in the header.
+Tips are at most one short line of why or a heads-up (55 characters, one line of the window at its default
+width: `TIP_MAX` in `tools/lib/professions/tips.js`; "Any bracer you wear or carry takes them all"), never an
+instruction: an action is a step or a goal, and no sentence of a tip opens with one ("Loot each beast, then skin
+it"). A tip never counts crafts: the window's craft row counts them live from the skill now. A choice row's
+label is the action, with no parenthesis or colon, and its line under it the one fact ("Buy cheap greens" /
+"Auction House · item level 5-15"). Costs and totals go in the header.
 
 ## Gathering route files
 
@@ -99,7 +103,7 @@ the build (`note: … has no safe area`) when none is safe. Fishing keeps its ro
 | `{ track: <spell>, name }` | **Turn on <tracking>** (`cast`) |
 | `{ get: <ore>, count, rank }` | **Get N <ore>**: `collect … gather` on the areas that give it, and `auction` |
 | `{ smelt: <spell>, count, to, row? }` | **Go to a forge** (once before a run of smelts) and **Smelt N <bars>** (`row`: what to keep, "keep 70 for Bronze"); the ore must be in the bags from a get before it |
-| `{ gather: N, zones?, mobs?, title?, how? }` | **Mine / Pick / Skin … until N** (`skill` on the areas of the planner's band ending at N; `zones` per side add areas, `mobs` per zone puts Skinning areas on those beasts). The row names every kind the areas still gather (rare ones aside), or for Skinning the beasts' levels; the build fails on a tip that names a herb or ore the row leaves out, or gives beast levels. Skinning areas take only creatures the world database lets a player skin (`skinnable.json`, `profession gathering skinnable`: type Beast, or skinning loot; #4504). Fishing: **Fish … until N** on the rounds of the named waters (`fish-rounds.js`), with the band's `level` (never under the zone's own) and `how` as a note line |
+| `{ gather: N, zones?, mobs?, title?, how? }` | **Mine / Gather / Skin … until N** (`skill` on the areas of the planner's band ending at N; `zones` per side add areas, `mobs` per zone puts Skinning areas on those beasts). The row names every kind the areas still gather (rare ones aside), or for Skinning the beasts' levels; the build fails on a tip that names a herb or ore the row leaves out, or gives beast levels. Skinning areas take only creatures the world database lets a player skin (`skinnable.json`, `profession gathering skinnable`: type Beast, or skinning loot; #4504). Fishing: **Fish … until N** on the rounds of the named waters (`fish-rounds.js`), with the band's `level` (never under the zone's own) and `how` as a note line |
 | `{ lure: <item> }` | **Buy N <lures>**: enough for the next fishing step's catches below its waters' no-getaway skill |
 | `{ equip: <item> }`, `{ use: <item> }`, `{ level: N }` | **Equip the <item>**, a use (a lure on the pole), **Reach level N** |
 | `{ book: <item>, row? }` | **Buy <book> · <row>** and **Read <book>**, the rank the book teaches (professions.json rank `book`) |
