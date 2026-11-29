@@ -3489,8 +3489,9 @@ check("layout atlas", ok, message)
 -- only Atlas draws, and the step card's air it sets, in a dialog from Quick
 -- settings and the guide menu while Atlas is the layout in use. They
 -- stay in the settings window too. A row whose setting this Polestar lacks
--- (Cards, before it has it) is left out.
-do
+-- (Cards, before it has it) is left out. In a function of its own, so its
+-- locals stay out of the main chunk's (syntax.rs: 190 at most).
+;(function()
 	local QS = P and P.UI and P.UI.QuickSettings
 	if QS and QS.RegisterPanel then
 		local function px(v) return tostring(math.floor((tonumber(v) or 0) + 0.5)) .. " px" end
@@ -3532,4 +3533,4 @@ do
 			},
 		})
 	end
-end
+end)()
