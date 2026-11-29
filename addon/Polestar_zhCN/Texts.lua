@@ -5696,6 +5696,7 @@ t.guides["forever/class/rogue/the-azure-key"] = (function() return {
 		["At 50 {npc:3328} in the {object:172960} has it; so does {npc:4583} in the {zone:1458}'s {object:36073}."] = "50级时，{object:172960}的{npc:3328}提供此任务；{zone:1458}{object:36073}的{npc:4583}也提供。",
 		["At 50 {npc:918} in {zone:1453}'s {object:2100} has it; so do Syurna in {zone:1457} and {npc:5165} in {zone:1455}."] = "50级时，{zone:1453} 的 {object:2100} 中的 {npc:918} 会提供此任务；{zone:1457} 的塞尤娜和 {zone:1455} 的 {npc:5165} 也会提供。",
 		["Back to Xylem"] = "回到克希雷姆处",
+		["Back to {npc:8395} and up to the tower."] = "回到{npc:8395}那里，再上塔。",
 		["Look at the reward window before you hand in: Classic offered the {item:19982}, the {item:19984} or the {item:20255}, and Forever's notes say the choice may be gone."] = "交还前先查看奖励窗口：经典版可选{item:19982}、{item:19984}或{item:20255}，而无限服的说明称这个选择可能已移除。",
 		["Lord Ravenholdt"] = "拉文霍德公爵",
 		["Morphaz in the {area:1417}"] = "{area:1417}中的摩弗拉斯",

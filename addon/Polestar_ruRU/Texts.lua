@@ -3951,6 +3951,7 @@ t.guides["forever/class/rogue/the-azure-key"] = (function() return {
 		["At 50 {npc:3328} in the {object:172960} has it; so does {npc:4583} in the {zone:1458}'s {object:36073}."] = "На 50-м уровне его дает {npc:3328} ({object:172960}); а также {npc:4583} ({zone:1458}, {object:36073}).",
 		["At 50 {npc:918} in {zone:1453}'s {object:2100} has it; so do Syurna in {zone:1457} and {npc:5165} in {zone:1455}."] = "На 50-м уровне его дает {npc:918} ({zone:1453}, {object:2100}); а также Сиарна ({zone:1457}) и {npc:5165} ({zone:1455}).",
 		["Back to Xylem"] = "Назад к Ксилему",
+		["Back to {npc:8395} and up to the tower."] = "Вернитесь: {npc:8395}, затем наверх в башню.",
 		["Lord Ravenholdt"] = "Лорд Черный Ворон",
 		["Morphaz in the {area:1417}"] = "Морфаз: {area:1417}",
 		["Ravenholdt reputation"] = "Репутация у Черного Ворона",

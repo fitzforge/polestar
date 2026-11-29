@@ -4886,6 +4886,7 @@ t.guides["forever/class/rogue/the-azure-key"] = (function() return {
 		["At 50 {npc:3328} in the {object:172960} has it; so does {npc:4583} in the {zone:1458}'s {object:36073}."] = "No nível 50, {npc:3328} na {object:172960} a tem; assim como {npc:4583} no {object:36073} de {zone:1458}.",
 		["At 50 {npc:918} in {zone:1453}'s {object:2100} has it; so do Syurna in {zone:1457} and {npc:5165} in {zone:1455}."] = "No nível 50, {npc:918}, em {object:2100}, em {zone:1453}, tem esta; Syurna, em {zone:1457}, e {npc:5165}, em {zone:1455}, também.",
 		["Back to Xylem"] = "De volta a Tauriel",
+		["Back to {npc:8395} and up to the tower."] = "Volte a {npc:8395} e suba à torre.",
 		["Look at the reward window before you hand in: Classic offered the {item:19982}, the {item:19984} or the {item:20255}, and Forever's notes say the choice may be gone."] = "Olhe a janela de recompensa antes de entregar: o Classic oferecia {item:19982}, {item:19984} ou {item:20255}, e as notas do Forever dizem que a escolha pode ter sumido.",
 		["Lord Ravenholdt"] = "Lorde Ravenholdt",
 		["Morphaz in the {area:1417}"] = "Morphaz no {area:1417}",
