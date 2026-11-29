@@ -628,6 +628,42 @@ for _, r in ipairs(GF.RegionFrame("get").List) do
 end
 emit(out)`;
 
+const LEVELING_ONE = `{ id = "test/level1", pack = "test", title = "Elwynn Forest", minLevel = 1, maxLevel = 10, zone = 1429, zoneName = "Elwynn Forest",
+	steps = { { title = "Murlocs", goals = { { t = "note", text = "x" } } }, { title = "Next", goals = { { t = "note", text = "y" } } } } }`;
+// An optional goal's Skip (and Share) stands left of Atlas's count column, never on it (GF.MeasureRow reserves a
+// skin's count, r.psSkinCount, before it places them).
+test('under Atlas an optional goal\'s Skip stands left of its count column', () => {
+	const atlas = ['Polestar', { name: 'Polestar_Skins', files: ['Layouts/Atlas/Atlas.lua'] }];
+	const out = runAddon({ stubs: ['stub_world.lua'], addons: atlas, script: script('Polestar.Set("ui.layout", "atlas")', `
+local T = Polestar.Theme
+local hookValue = T.SkinHookValue
+T.SkinHookValue = function(name, ...) if name == "guideTakes" then return false end return hookValue(name, ...) end
+local view = E.GetStepView
+E.GetStepView = function(index, ...)
+	local v = view(index, ...)
+	if not v or v.index ~= E.GetStepIndex() then return v end
+	local copy = {}
+	for k, x in pairs(v) do copy[k] = x end
+	copy.goals = { { index = 1, optional = true, status = "active", t = "loot", text = "Collect Murloc Fin |cffffffff3/10|r", progress = { cur = 3, max = 10 } } }
+	return copy
+end
+at(1); GF.Layout(); GF.Render(); stub.advance(1); GF.Layout(); stub.advance(1)
+local out = false
+for _, row in ipairs(T.GuideParts().rows or {}) do
+	if row:IsShown() and (row.Text:GetText() or ""):find("Murloc Fin", 1, true) then
+		local c = row.psSkinCount
+		local _, _, _, sx = row.Skip:GetPoint(1)
+		local cx
+		for i = 1, c and c:GetNumPoints() or 0 do local p, _, _, x = c:GetPoint(i); if p == "RIGHT" then cx = x end end
+		out = { skip = row.Skip:IsShown(), count = c ~= nil and c:IsShown() and c:GetText() or false, skipRight = -sx,
+			countLeft = cx and (-cx + c:GetUnboundedStringWidth()) or false }
+	end
+end
+emit(out)`, LEVELING_ONE, 'test/level1') }).emitted[0];
+	assert.ok(out && out.skip && out.count === '3/10', JSON.stringify(out));
+	assert.ok(out.skipRight >= out.countLeft, `Skip ends at ${out.skipRight} from the edge, left of the count at ${out.countLeft}`);
+});
+
 test('a lone way\'s row keeps its count clear of its Guide me: Polestar and Atlas, 340 and 260 px', () => {
 	const atlas = ['Polestar', { name: 'Polestar_Skins', files: ['Layouts/Atlas/Atlas.lua'] }];
 	for (const [name, setup, addons] of [
