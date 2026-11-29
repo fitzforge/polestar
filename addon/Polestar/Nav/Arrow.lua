@@ -886,11 +886,14 @@ function Arrow.RoamLines(roam)
 	end
 	return first, roam.verb == "herb" and L["Herbs show on your minimap"] or L["Veins show on your minimap"]
 end
--- The profession's glyph the dial wears while the arrow rests in a gathering area (Media/UI prof-*), by the roam's verb.
-Arrow.ROAM_GLYPH = { mine = "prof-mining", herb = "prof-herbalism", skin = "prof-skinning", fish = "prof-fishing" }
+-- The profession's glyph the dial wears while the arrow rests in a gathering area, by the roam's verb: its tab's own
+-- (UI.PROFESSION_GLYPH, the house glyphs on the guide tabs), so a redrawn tab glyph is the rest glyph too.
+Arrow.ROAM_LINE = { mine = 186, herb = 182, skin = 393, fish = 356 }
 Arrow.ROAM_BREATH = math.pi -- radians a second: one swell every two seconds
 function Arrow.RoamGlyph(verb)
-	return verb and Arrow.ROAM_GLYPH[verb] or nil
+	local UI = ns.UI
+	local name = verb and UI and UI.PROFESSION_GLYPH and UI.PROFESSION_GLYPH[Arrow.ROAM_LINE[verb] or 0]
+	return name and ("prof-" .. name) or nil
 end
 -- The roam of the arrow's area, open ground with its name parts from its candidate (the Engine's `i`; Core/
 -- KindCraft.lua KC.AreaParts), naming what its step's row names (KC.GatherObject).
