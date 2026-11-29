@@ -12,8 +12,8 @@ section: players
   flight there, never another continent's starting area, and a starting
   area's own only while you are new.
   The arrow leads into the area the fastest way (walking to its edge, or a
-  flight or boat landing in it) and rests once you are inside, saying what to
-  look for; the map shades the area and marks its nodes. When an area has
+  flight or boat landing in it) and rests once you are in its subzone,
+  wearing the profession's mark and saying what to look for. When an area has
   given nothing for a while, the window offers the next one. Your pick is
   remembered. The herb, ore and leather steps of the crafting and paired
   guides use the same areas. Night Elves mine Teldrassil's Amber from the

@@ -563,6 +563,43 @@
 --   A long farm: most of it drops as you level
 --   or the Auction House
 
+-- Machine-translated, to be reviewed (node spawn markers and fishing waters, 29 Nov 2026): translated by an AI model
+-- (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
+-- its line below, and take its key off this list.
+--   %s spawns on your map and minimap
+--   1 beast, level %d-%d
+--   1 beast, level %d
+--   1 beast
+--   1 herb
+--   1 pool
+--   1 vein
+--   Ore
+--   Herb
+--   Beast
+--   %s spawns on your map
+--   level %d-%d
+--   Herbs show on your minimap
+--   Veins show on your minimap
+--   %s, level %d-%d
+--   %s, level %d
+--   %d beasts, level %d-%d
+--   %d beasts, level %d
+--   %d beasts
+--   %d herbs
+--   %d pools
+--   %d veins
+--   About %s
+--   Fish for %s
+--   %s near %s, %s
+--   %s in %s
+--   %s spawns hidden
+--   Fishing pool
+--   Spawn point
+--   Show node spawns for my gathering guides
+--   While a gathering guide is open, its step's ore veins, herbs, fishing pools or beasts show where they spawn: their icons on zone maps, thin rings on the minimap (the game's tracking shows through them where one is up).
+--   Fish here until %d
+--   Fish here
+--   A water opens at Fishing %d
 -- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
 -- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
 -- and take its key off this list.
@@ -572,18 +609,10 @@
 --   Loot, then skin them
 --   Roam %s for %s
 --   Roam %s for herbs
---   Find Herbs shows them on your minimap
 --   Roam %s for ore
---   Find Minerals shows them on your minimap
 --   Kill and skin it
---   ~%d beasts (level %d-%d)
---   ~%d beasts (level %d)
---   ~%d beasts
---   ~%d herbs
---   ~%d veins
 --   safe from %d
 --   you're here
---   under a minute away
 --   Safe %s area from level %d
 --   Safe herb area from level %d
 --   Safe skinning area from level %d
@@ -913,6 +942,9 @@ L["%s at %s"] = "%s en %s"
 L["Buy a rune at %s"] = "Comprar una runa a %s"
 L["Buy a rune and cast %s to save about %s"] = "Compra una runa y lanza %s para ahorrar unos %s"
 L["You are out of Runes of Teleportation and this vendor sells them: buying one and teleporting beats the flight on your route."] = "No te quedan Runas de Teletransporte y este vendedor las vende: comprar una y teletransportarte es más rápido que el vuelo de tu ruta."
+L["Fish for %s"] = "Pescar %s"
+L["%s near %s, %s"] = "%s cerca de %s, %s"
+L["%s in %s"] = "%s en %s"
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "Elige una recompensa para entregar la misión."
@@ -1043,6 +1075,8 @@ L["Polestar is hidden, the arrow with it: \"Keep the arrow when hidden\" in the 
 L["Polestar is paused: the arrow follows the guide again once you leave the dungeon alive, or after /polestar resume."] = "Polestar está en pausa: la flecha vuelve a seguir la guía en cuanto salgas vivo de la mazmorra, o tras /polestar resume."
 
 -- Nav/Arrow.lua
+L["Fish here until %d"] = "Pesca aquí hasta %d"
+L["Fish here"] = "Pesca aquí"
 L["The last steps here aren't mapped"] = "Los últimos pasos aquí no están en el mapa"
 L["Search here"] = "Busca aquí"
 L["Arrived"] = "Has llegado"
@@ -1065,17 +1099,20 @@ L["Roam %s for beasts"] = "Recorre %s en busca de bestias"
 L["Loot, then skin them"] = "Despójalas y luego desuéllalas"
 L["Roam %s for %s"] = "Recorre %s en busca de %s"
 L["Roam %s for herbs"] = "Recorre %s en busca de hierbas"
-L["Find Herbs shows them on your minimap"] = "Encontrar hierbas las muestra en tu minimapa"
 L["Roam %s for ore"] = "Recorre %s en busca de mineral"
-L["Find Minerals shows them on your minimap"] = "Encontrar minerales los muestra en tu minimapa"
 L["Roam near %s, %s, for beasts (level %d-%d)"] = "Recorre cerca de %s, %s, en busca de bestias (nivel %d-%d)"
 L["Roam near %s, %s, for beasts (level %d)"] = "Recorre cerca de %s, %s, en busca de bestias (nivel %d)"
 L["Roam near %s, %s, for beasts"] = "Recorre cerca de %s, %s, en busca de bestias"
 L["Roam near %s, %s, for %s"] = "Recorre cerca de %s, %s, en busca de %s"
 L["Roam near %s, %s, for herbs"] = "Recorre cerca de %s, %s, en busca de hierbas"
 L["Roam near %s, %s, for ore"] = "Recorre cerca de %s, %s, en busca de mineral"
+L["Herbs show on your minimap"] = "Las hierbas aparecen en tu minimapa"
+L["Veins show on your minimap"] = "Los filones aparecen en tu minimapa"
 
 -- Nav/Layers.lua
+L["%s spawns hidden"] = "Puntos de aparición de %s ocultos"
+L["Fishing pool"] = "Banco de peces"
+L["Spawn point"] = "Punto de aparición"
 L["Spot %d of %d"] = "Punto %d de %d"
 L["It also spawns here"] = "También aparece aquí"
 L["Click to search here next"] = "Haz clic para buscar aquí después"
@@ -2434,6 +2471,8 @@ L["Or follow your own quests: Free mode"] = "O sigue tus propias misiones: modo 
 L["No quests to lead to"] = "No hay misiones a las que guiar"
 L["Pick up quests and Free mode leads you to them."] = "Acepta misiones y el modo libre te guiará hasta ellas."
 L["Return to %s"] = "Volver a %s"
+-- L["%s · %d of %d"] = ""
+-- L["%s · %d/%d"] = ""
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "Ascensor a %s"
@@ -4694,6 +4733,8 @@ L["The goal's name or the route's next leg. Right-click to go back to the skin's
 L["The estimated time under the distance, and the arrow's last line, against the skin's size. The switch shows or hides the time."] = "El tiempo estimado bajo la distancia y la última línea de la flecha, respecto al tamaño del tema. El interruptor muestra u oculta el tiempo."
 
 -- Nav/PinsOptions.lua
+L["Show node spawns for my gathering guides"] = "Mostrar puntos de aparición para mis guías de recolección"
+L["While a gathering guide is open, its step's ore veins, herbs, fishing pools or beasts show where they spawn: their icons on zone maps, thin rings on the minimap (the game's tracking shows through them where one is up)."] = "Mientras una guía de recolección está abierta, las vetas, hierbas, bancos de peces o bestias de su paso muestran dónde aparecen: sus iconos en los mapas de zona y anillos finos en el minimapa (el rastreo del juego se ve a través de ellos donde hay uno)."
 L["Map pins"] = "Marcadores del mapa"
 L["%.1f s"] = "%.1f s"
 L["World map"] = "Mapa del mundo"
@@ -5867,6 +5908,7 @@ L["Leave out of Free mode"] = "Omitir del modo libre"
 L["Free mode stops listing this quest. The menu's Bring back left-out quests lists it again."] = "El modo libre deja de mostrar esta misión. «Recuperar misiones omitidas» en el menú la vuelve a mostrar."
 
 -- UI/GuideFrameKindCraft.lua
+L["A water opens at Fishing %d"] = "Se abre un agua con Pesca %d"
 L["%d made"] = "%d fabricados"
 L["%d ready"] = "%d listas"
 L["%s a turn-in"] = "%s por entrega"
@@ -5893,16 +5935,13 @@ L["Buy it from %s"] = "Cómpralo a %s"
 L["Buy it from a vendor"] = "Cómpralo a un vendedor"
 L["Buy list"] = "Lista de subasta"
 L["Buy the whole list"] = "Comprar toda la lista"
-L["Craft %s until %d"] = "Fabrica %s hasta %d"
 L["Disenchant green armour"] = "Desencanta armaduras verdes"
 L["Farm it"] = "Consíguelo tú"
 L["Fish it"] = "Péscalo"
-L["Get %d %s"] = "Consigue %d %s"
 L["Make it"] = "Fabrícalo"
 L["Mine it"] = "Extráelo"
 L["Not learned yet"] = "Aún sin aprender"
 L["Gather it"] = "Recoléctalo"
-L["Pick one way:"] = "Elige una forma:"
 L["Requires Level %d-%d"] = "Requiere nivel %d-%d"
 L["Shopping list"] = "Lista de la compra"
 L["about %d an hour"] = "unos %d por hora"
@@ -5923,14 +5962,8 @@ L["repeats"] = "repetible"
 L["%d more"] = "%d más"
 -- L["%d / %d"] = ""
 L["Kill and skin it"] = "Mátalo y desuéllalo"
-L["~%d beasts (level %d-%d)"] = "~%d bestias (nivel %d-%d)"
-L["~%d beasts (level %d)"] = "~%d bestias (nivel %d)"
-L["~%d beasts"] = "~%d bestias"
-L["~%d herbs"] = "~%d hierbas"
-L["~%d veins"] = "~%d filones"
 L["safe from %d"] = "seguro desde %d"
 L["you're here"] = "estás aquí"
-L["under a minute away"] = "a menos de un minuto"
 L["Safe %s area from level %d"] = "Zona segura de %s desde el nivel %d"
 L["Safe herb area from level %d"] = "Zona segura de hierbas desde el nivel %d"
 L["Safe skinning area from level %d"] = "Zona segura para desollar desde el nivel %d"
@@ -5944,9 +5977,34 @@ L["Near %s, %s, is picked clean for now"] = "Cerca de %s, %s, se ha quedado sin 
 L["Near %s, %s, is hunted out for now"] = "Cerca de %s, %s, se ha quedado sin bestias por ahora"
 L["Near %s, %s, is mined out for now"] = "Cerca de %s, %s, se ha quedado sin mineral por ahora"
 L["Try near %s, %s, next"] = "Prueba cerca de %s, %s, después"
+L["%s, level %d-%d"] = "%s, nivel %d-%d"
+L["%s, level %d"] = "%s, nivel %d"
+L["%d beasts, level %d-%d"] = "%d bestias, nivel %d-%d"
+L["%d beasts, level %d"] = "%d bestias, nivel %d"
+L["%d beasts"] = "%d bestias"
+L["%d herbs"] = "%d hierbas"
+L["%d pools"] = "%d bancos"
+L["%d veins"] = "%d filones"
+L["About %s"] = "Unos %s"
+L["1 beast, level %d-%d"] = "1 bestia, nivel %d-%d"
+L["1 beast, level %d"] = "1 bestia, nivel %d"
+L["1 beast"] = "1 bestia"
+L["1 herb"] = "1 hierba"
+L["1 pool"] = "1 banco"
+L["1 vein"] = "1 filón"
+L["level %d-%d"] = "nivel %d-%d"
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "Cerca de %s, %s"
+-- L["until"] = ""
+-- L["%s, %s and %s"] = ""
+
+-- Nav/Nodes.lua
+L["%s spawns on your map and minimap"] = "Puntos de aparición de %s en tu mapa y minimapa"
+L["Ore"] = "mineral"
+L["Herb"] = "hierbas"
+L["Beast"] = "bestias"
+L["%s spawns on your map"] = "Puntos de aparición de %s en tu mapa"
 
 -- UI/GuideFrameKindCraft.lua
 
@@ -6266,3 +6324,6 @@ L["Near %s, %s"] = "Cerca de %s, %s"
 -- L["Green"] = "Verde"
 -- L["%s loop on your map"] = "ruta de %s en tu mapa"
 -- L["Skin it"] = "Despéllalo"
+-- L["Craft %s until %d"] = "Fabrica %s hasta %d"
+-- L["Get %d %s"] = "Consigue %d %s"
+-- L["Pick one way:"] = "Elige una forma:"
