@@ -1007,11 +1007,27 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- The node spawn markers' line under a gathering step's areas (Nav/Nodes.lua, Nodes.StepLine): which spawns the
 	-- map and the minimap show, in the first of its words that fits one line (layoutList: "Copper spawns on your map
 	-- and minimap", else "Ore spawns on your map and minimap", else "Ore spawns on your map"; off: "Copper spawns
-	-- hidden"), on the rows' text column with no glyph, and the house switch in the count column: nav.gatherNodes, the
-	-- one setting Settings shows too, for every gathering tab. Indented `x`; none in compact mode. -> whether it was
-	-- listed (f.psSpawns hides otherwise).
-	local function setSpawns(on) ns.Set("nav.gatherNodes", on and true or false) end
-	local function getSpawns() return ns.Get("nav.gatherNodes") ~= false end
+	-- hidden"), on the rows' text column with no glyph, and the house switch in the count column: this guide's own
+	-- spawns (Nodes.GuideSet, kept per character: Mining off leaves Herbalism's herbs). With nav.gatherNodes off in
+	-- Settings, the master, the switch shows its state greyed and says so on hover. Indented `x`; none in compact mode.
+	-- -> whether it was listed (f.psSpawns hides otherwise).
+	local function shownId()
+		local e = E()
+		local G = e and e.GetGuide and e.GetGuide()
+		return G and G.id or nil
+	end
+	local function setSpawns(on)
+		local N = ns.Nodes
+		if N and N.GuideSet and ns.Get("nav.gatherNodes") ~= false then N.GuideSet(shownId(), on) end
+	end
+	local function getSpawns()
+		local N = ns.Nodes
+		return N and N.GuideOn and N.GuideOn(shownId()) or false
+	end
+	-- The master's own words under it: the setting to turn back on.
+	local function offInSettings(row)
+		W.Tooltip(row, tipAnchor(), L["Off in Settings"], { { L["Show node spawns for my gathering guides"], Theme.Color("textDim") } })
+	end
 	local function paintSpawns(f, x, compact)
 		local N = ns.Nodes
 		local line = not compact and N and N.StepLine and N.StepLine(stepShown()) or nil
@@ -1022,7 +1038,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		if not r then
 			r = regionRow(f)
-			r.psButton = W.Switch(r, getSpawns, setSpawns, L["Show node spawns for my gathering guides"])
+			r.psButton = W.Switch(r, getSpawns, setSpawns, L["Show this guide's node spawns"])
 			r.psSwitch = true
 			-- One line: at the narrowest window its shortest words give way ("…"), the switch stays.
 			r.Text:SetWordWrap(false)
@@ -1031,14 +1047,21 @@ ns.UI.GuideFrame.Part(function(GF)
 		local g = r.psGoal
 		if type(g) ~= "table" or g.psKind ~= "spawns" then g = { psKind = "spawns" } end
 		g.t, g.index, g.status, g.text = "note", 0, "active", line.texts[1]
+		-- The master off in Settings: the switch greyed, the row says why on hover.
+		local master = line.master ~= false
+		r.psTipFn = not master and offInSettings or nil
 		GF.PaintGoalRow(r, g, false)
 		r.psTexts = line.texts
 		-- A note under the areas (small, muted), its words where the rows' words start: no mark of its own.
 		r.Icon:Hide()
 		Theme.Font(r.Text, "small")
 		W.Color(r.Text, "textMuted")
+		r.Text:SetAlpha(master and 1 or 0.5)
 		r.Sub:SetShown(false)
 		r.psIndent = x
+		r.psButton:SetEnabled(master)
+		r.psButton:SetAlpha(master and 1 or 0.45)
+		r.psButton.psTip = master and L["Show this guide's node spawns"] or L["Off in Settings"]
 		r.psButton:Refresh()
 		f.List[#f.List + 1] = r
 		return true

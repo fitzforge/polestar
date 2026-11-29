@@ -33,7 +33,7 @@ const THUNDER = withMiddle(area(1411, 'Thunder Ridge', 10, box(35, 15, 45, 30)))
 const RIDGE = withMiddle(area(1411, 'Thunder Ridge', 6, box(36, 16, 42, 24)));
 const BARRENS = withMiddle(area(1413, 'The Forgotten Pools', 12, box(45, 30, 55, 40)));
 
-function engine(cands, { level, at, race = 'Tauren' }, script = 'emit(choices())', before = '') {
+function engine(cands, { level, at, race = 'Tauren', spawns = true }, script = 'emit(choices())', before = '') {
 	return lists(runAddon({
 		stubs: ['stub_world.lua'],
 		before: `
@@ -66,6 +66,7 @@ Polestar.RegisterGuide({ id = "test/areas", pack = "test", title = "Mining", cat
 } })
 E = Polestar.Engine
 N = Polestar.Nav
+${spawns ? '' : '-- No spawn data: the builder\'s count and the idle time alone.\nN.nodes.SpawnsIn = function() return nil end'}
 local w = stub.world
 stub.login()
 E.SetGuide("test/areas")
@@ -110,6 +111,21 @@ test('a level 3 Tauren on Red Cloud Mesa gets Red Cloud Mesa first, and no Durot
 	assert.ok(!out.maps.includes(1411), `no Durotar area: ${out.names}`);
 	assert.ok(!out.maps.includes(1413), 'nor the Barrens (level 12)');
 	assert.deepEqual(out.names, ['Red Cloud Mesa', 'Skywatcher Plateau']);
+});
+
+test('another race\'s starting area is never offered, even standing in it and on a safe trip; its own races get it', () => {
+	// Main, try12.1: a level 3 Tauren at Red Cloud Mesa was offered the Valley of Trials.
+	const at = { level: 3, at: [1411, 45, 67] }; // inside the Valley of Trials, on Durotar
+	const tauren = engine([VALLEY, RED_CLOUD], { ...at, race: 'Tauren' });
+	const undead = engine([VALLEY], { ...at, race: 'Scourge' });
+	const orc = engine([VALLEY], { ...at, race: 'Orc' });
+	const troll = engine([VALLEY], { ...at, race: 'Troll' });
+	assert.ok(!tauren.names.includes('Valley of Trials'), `a Tauren never gets the Orcs' and Trolls' Valley: ${tauren.names}`);
+	assert.deepEqual(undead.names, [], 'nor a Forsaken');
+	assert.deepEqual(orc.names, ['Valley of Trials'], 'an Orc does');
+	assert.deepEqual(troll.names, ['Valley of Trials'], 'and a Troll');
+	const home = engine([RED_CLOUD], { level: 3, at: [1412, 45, 84], race: 'Orc' });
+	assert.deepEqual(home.names, [], 'an Orc never gets the Tauren\'s Red Cloud Mesa');
 });
 
 test('a level 3 Tauren is never offered another continent\'s starting area (Deathknell by zeppelin), only its other areas', () => {
@@ -162,9 +178,10 @@ test('safe level: no area above the character; with none, the level the first op
 });
 
 test('trip safety: an area only reached through zones well above the character is none of theirs', () => {
-	const low = engine([VALLEY], { level: 3, at: [1412, 45, 84] });
+	// An Orc in Mulgore: the Valley of Trials is theirs, the trip decides.
+	const low = engine([VALLEY], { level: 3, at: [1412, 45, 84], race: 'Orc' });
 	assert.deepEqual(low.names, [], 'the Valley lies 10k yards across creatures of 10 and more');
-	const later = engine([VALLEY], { level: 9, at: [1412, 45, 84] });
+	const later = engine([VALLEY], { level: 9, at: [1412, 45, 84], race: 'Orc' });
 	assert.deepEqual(later.names, ['Valley of Trials'], 'at 9 the Barrens (from 10) are within reach');
 });
 
@@ -182,6 +199,23 @@ emit(r)`);
 	assert.equal(out.inside.state, 'arrived', 'the arrow rests');
 	assert.equal(out.inside.roam, 'Red Cloud Mesa');
 	assert.equal(out.inside.items, 2770, 'the line names what the area gives');
+});
+
+// Fitz's try12: at rest in Red Cloud Mesa the dial showed a keyhole: the Mining glyph over the arrival ring's core.
+test('at rest in an area the dial wears the gathering profession\'s tab glyph on the ring alone', () => {
+	const out = engine([RED_CLOUD], { level: 3, at: [1412, 45, 84] }, `
+local A = N.arrow
+local function dialOf()
+	stub.advance(1.5)
+	return { glyph = tostring(A.legIcon:GetTexture() or ""):match("([^\\\\/]+)$") or false, shown = A.legIcon:IsShown(),
+		ring = tostring(A.ring:GetTexture() or ""):match("([^\\\\/]+)$") or false, check = A.skinCheck and A.skinCheck:IsShown() or false }
+end
+local r = { house = dialOf(), tab = Polestar.UI.PROFESSION_GLYPH[186] }
+emit(r)`);
+	assert.equal(out.house.glyph, `prof-${out.tab}`, 'the Mining tab\'s glyph (UI.PROFESSION_GLYPH)');
+	assert.equal(out.house.shown, true);
+	assert.equal(out.house.ring, 'arrived-ring', 'the ring without its core');
+	assert.equal(out.house.check, false);
 });
 
 test('the arrow\'s label for an area says what to do there and where, in the action words; the journey\'s last walk names the place', () => {
@@ -313,7 +347,8 @@ emit(arrow())`);
 });
 
 test('mined out: nothing gathered inside for a while offers the next area once, and it never flips back by itself', () => {
-	const out = engine([SKYWATCH, RED_CLOUD], { level: 3, at: [1412, 45, 84] }, `
+	// Without spawn data the idle time alone decides (nav-nodes.test.js: with it, every spawn passed too).
+	const out = engine([SKYWATCH, RED_CLOUD], { level: 3, at: [1412, 45, 84], spawns: false }, `
 local r = { first = choices() }
 w.addItem(2770, 2); stub.advance(0.6) -- mining
 stub.advance(120); r.busy = choices()
