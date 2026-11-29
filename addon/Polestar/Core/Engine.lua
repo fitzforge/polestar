@@ -4712,7 +4712,9 @@ function Own.useHolds(s, g)
 	return true
 end
 
--- Whether a later goal of step s uses the item untied collect goal g gathers
+-- Whether a later goal of step s (or of a later applying step, #4356:
+-- Thunderhorn Water Well's Tender Strider Meat used on Kyle in Bloodhoof
+-- Village on the next step) uses the item untied collect goal g gathers
 -- (`use <item>`) and is done: the collect is then done too, so a quest whose
 -- work was the use, done before (Trial of the Lake's Shrine Bauble for a
 -- Druid who did the chain, #2099), never leaves the collect holding the step
@@ -4721,14 +4723,25 @@ end
 -- Powering the Pylons' pylons, the Pile of Pylon Parts' repair using them up,
 -- #4270) goes with the first use of that item after it.
 function Own.usedLaterDone(s, g, goal)
-	local goals = guide.steps[s].goals
 	local item = goal.spentBy or goal.item
-	for j = g + 1, #goals do
-		local later = goals[j]
-		if later.t == "use" and later.item == item and goalApplies(later) then
-			return goalDone(s, j, later) and true or false
+	local steps = guide.steps
+	local prev = Own.asking[s]
+	Own.asking[s] = true
+	for k = s, #steps do
+		local step = steps[k]
+		if k == s or stepApplies(step) then
+			local goals = step.goals
+			for j = k == s and g + 1 or 1, #goals do
+				local later = goals[j]
+				if later.t == "use" and later.item == item and goalApplies(later) then
+					local done = goalDone(k, j, later) and true or false
+					Own.asking[s] = prev
+					return done
+				end
+			end
 		end
 	end
+	Own.asking[s] = prev
 	return false
 end
 
