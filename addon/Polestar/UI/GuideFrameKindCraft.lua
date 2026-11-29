@@ -148,7 +148,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		bar.Fill:SetPoint("TOPLEFT", bar, "TOPLEFT", 0, 0)
 		bar.Fill:SetPoint("BOTTOMLEFT", bar, "BOTTOMLEFT", 0, 0)
 		bar.Fill:SetWidth(fw)
-		bar.Fill:SetShown((frac or 0) > 0)
+		-- Under 2% the fill would be a lone dot beside the name ("Mining •———" at rank 1), read as a bullet: none.
+		bar.Fill:SetShown((frac or 0) >= 0.02)
 		W.Color(bar.Fill, done and "success" or "accent")
 		local a, b = seg and seg[1] or 0, seg and seg[2] or 0
 		bar.Seg:ClearAllPoints()
@@ -240,7 +241,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			else
 				f.Name:SetText(m.name or "")
 				f.Value:SetText(tostring(m.value))
-				f.Max:SetText("/ " .. tostring(m.max))
+				-- "N/M" as every count (its current number larger), never "1 / 75".
+				f.Max:SetText("/" .. tostring(m.max))
 			end
 			f.Rank:SetText(m.kind == "rep" and m.rank or "")
 			local ln = m.line or {}
@@ -279,7 +281,7 @@ ns.UI.GuideFrame.Part(function(GF)
 				f.Glyph:SetPoint("LEFT", f, "TOPLEFT", x, -h / 2)
 				f.Name:SetPoint("LEFT", f, "TOPLEFT", textX, -h / 2)
 				f.Max:SetPoint("RIGHT", f, "TOPRIGHT", -PAD, -h / 2 - 1)
-				f.Value:SetPoint("RIGHT", f.Max, "LEFT", -3, 1)
+				f.Value:SetPoint("RIGHT", f.Max, "LEFT", m.kind == "skill" and 0 or -3, 1)
 				-- The name and the bar share what the numbers leave (a gap of 10 after each).
 				local shared = width - PAD - maxW - valW - 3 - 10 - textX - 10
 				local nameW, bw = nameAndBar(f.Name, shared, shared + 12)
@@ -461,22 +463,24 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 	end
 
-	-- A skill goal's row in a profession guide ("Raise Mining to 65  1/65"): the count in its text, no bar of its own
-	-- under the skill line's (one bar for one skill). The row's own view (r.psSkillGoal), reading the goal's fields.
-	-- `art`: an icon a region gives it (GF.GoalIcon). -> the view to paint
+	-- A skill goal's row in a profession guide: `text` the step's action ("Mine Copper and Tin", KindCraft's
+	-- GatherTitle with no "until 125": the count says it), its count ("20/125") in the row's count column (paintRow's
+	-- goal.countText), never inline where a wrapped line could split it from its words; no bar of its own under the
+	-- skill line's. The row's own view (r.psSkillGoal), reading the goal's fields. `art`: an icon a region gives it
+	-- (GF.GoalIcon). -> the view to paint
 	function GF.SkillRowGoal(r, gv, art, text)
 		local g = r.psSkillGoal
 		if not g then
-			g = { psMeta = {}, psCount = { kind = "count" } }
+			g = { psMeta = {} }
 			r.psSkillGoal = g
 		end
 		g.psMeta.__index = gv
 		setmetatable(g, g.psMeta)
-		local p, c = gv.progress, g.psCount
-		if p then c.cur, c.max = p.cur, p.max end
-		g.progress = p and c or nil
+		local p = gv.progress
+		g.progress = false
+		g.countText = p and p.max and format("%d/%d", min(p.cur or 0, p.max), p.max) or nil
+		g.countFull = p and p.max and (p.cur or 0) >= p.max or nil
 		g.art = art
-		-- A gathering step's action in its own words ("Mine Copper and Tin until 125"), its names in the title's colours.
 		g.text = text
 		if text then g.subjectKind = false else g.subjectKind = nil end
 		return g
@@ -541,8 +545,16 @@ ns.UI.GuideFrame.Part(function(GF)
 		end,
 		layout = function(f, m, width, mode)
 			local r = f.Row
-			setOpen(r.psOpen, m.spell, r.psOpenOn, mode == "compact" or narrow(width))
+			local iconOnly = mode == "compact" or narrow(width)
+			setOpen(r.psOpen, m.spell, r.psOpenOn, iconOnly)
 			local h = rowButton(r, r.psOpen, width)
+			-- The button's label never pushes the row's text past two lines ("Craft Rough / Sharpening Stone / until
+			-- 25" beside "Open Blacksmithing"): measured, it gives way to the profession's icon alone.
+			local lh = r.Text:GetLineHeight()
+			if not iconOnly and r.psOpenOn and lh and lh > 0 and r.Text:GetStringHeight() > lh * 2.5 then
+				setOpen(r.psOpen, m.spell, r.psOpenOn, true)
+				h = rowButton(r, r.psOpen, width)
+			end
 			r:SetHeight(h)
 			r:ClearAllPoints()
 			r:SetPoint("TOPLEFT", f, "TOPLEFT", 0, 0)
@@ -900,7 +912,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		local y = 0
 		for _, r in ipairs(f.List) do
 			local x = r.psIndent or 0
-			local h = r.psButton and rowButton(r, r.psButton, width - x) or GF.MeasureRow(r, width - x)
+			local h = r.psMeasure and r:psMeasure(width - x) or r.psButton and rowButton(r, r.psButton, width - x) or GF.MeasureRow(r, width - x)
 			-- An area's "Best" right after its name, which gives way first.
 			local best = r.psBest
 			if best and best:IsShown() then
@@ -924,6 +936,25 @@ ns.UI.GuideFrame.Part(function(GF)
 		f.Items[i] = f.Items[i] or regionRow(f)
 		return f.Items[i]
 	end
+	-- "Pick one way": the first line of an item's ways, on their text column, over the first way (never a second
+	-- line under the item's row). GF.PickLabel(f, i): region f's i-th (f.Picks), laid out by a list that reads
+	-- psMeasure (layoutList); its text set by the caller.
+	local function pickLabel(f, i)
+		f.Picks = f.Picks or {}
+		local l = f.Picks[i]
+		if l then return l end
+		l = CreateFrame("Frame", nil, f)
+		l.Text = W.Text(l, "small", "textMuted")
+		l.psMeasure = function(self, w)
+			self.Text:ClearAllPoints()
+			self.Text:SetPoint("TOPLEFT", self, "TOPLEFT", TEXT_X, -6)
+			self.Text:SetWidth(max(40, w - TEXT_X - PAD))
+			return floor(6 + self.Text:GetStringHeight() + 0.5)
+		end
+		f.Picks[i] = l
+		return l
+	end
+	GF.PickLabel = pickLabel
 	-- A way's row: a click picks it; its button leads the arrow there ("Guide me") or puts it on the buy list: the
 	-- search at an open Auction House, else ("Guide me") the arrow to the nearest auctioneer.
 	local function wayRow(f, i)
@@ -950,7 +981,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	GF.RegisterRegion("get", {
 		build = function(parent)
 			local f = CreateFrame("Frame", nil, parent)
-			f.Items, f.Ways, f.Areas, f.List = {}, {}, {}, {}
+			f.Items, f.Ways, f.Areas, f.Picks, f.List = {}, {}, {}, {}, {}
 			return f
 		end,
 		model = function(view, kind)
@@ -960,7 +991,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		paint = function(f, m, mode)
 			local list = f.List
 			for i = #list, 1, -1 do list[i] = nil end
-			local ni, nw, na = 0, 0, 0
+			local ni, nw, na, np = 0, 0, 0, 0
 			local compact = mode == "compact"
 			for _, e in ipairs(m.items) do
 				local open = not compact and not e.done
@@ -1003,8 +1034,15 @@ ns.UI.GuideFrame.Part(function(GF)
 					if listed then na = paintAreas(f, na, w.areas, 16, false, w, e) end
 				else
 					local choices = open and #e.ways > 1
-					UI.SetCounted(r.Sub, choices and L["Pick one way:"] or "")
-					r.Sub:SetShown(choices and true or false)
+					r.Sub:SetText("")
+					r.Sub:Hide()
+					if choices then
+						np = np + 1
+						local l = pickLabel(f, np)
+						l.Text:SetText(L["Pick one way"])
+						l.psIndent = 16
+						list[#list + 1] = l
+					end
 				end
 				-- A row per way, picked like an option (a radio mark); each leads the arrow there.
 				if open and not lone then
@@ -1048,6 +1086,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			for i = ni + 1, #f.Items do f.Items[i]:Hide() end
 			for i = nw + 1, #f.Ways do f.Ways[i]:Hide() end
 			for i = na + 1, #f.Areas do f.Areas[i]:Hide() end
+			for i = np + 1, #f.Picks do f.Picks[i]:Hide() end
 		end,
 		layout = function(f, _, width) return layoutList(f, width) end,
 	})
@@ -1162,9 +1201,11 @@ ns.UI.GuideFrame.Part(function(GF)
 			local open = openOf[guideId() or ""] and true or false
 			f.psOpen = open
 			f.Head.Text:SetText(L["Shopping list"])
-			f.Head.Right:SetText(format("%d / %d", m.met, #m.rows))
-			-- Everything got: the count in the success colour, as each met row's count.
-			W.Color(f.Head.Right, m.met >= #m.rows and "success" or "textDim")
+			-- What is left to get, in words ("2 to buy"), then "All bought" in the success colour: a bare "0 / 2"
+			-- says nothing before a row is read.
+			local left = #m.rows - m.met
+			f.Head.Right:SetText(left > 0 and format(L["%d to buy"], left) or L["All bought"])
+			W.Color(f.Head.Right, left > 0 and "textDim" or "success")
 			f.Head.Chev:SetTexture(Theme.Media(open and "chevron-up" or "chevron-down"))
 			local n = 0
 			if open then
@@ -1176,8 +1217,8 @@ ns.UI.GuideFrame.Part(function(GF)
 					-- A met row steps back: its name out of its item colour into textMuted, its count in success.
 					row.Name:SetText(met and r.name or itemHex(r.item, r.name))
 					W.Color(row.Name, met and "textMuted" or "item")
-					row.Count:SetText(format("%s / %s", ns.Thousands(r.have), ns.Thousands(r.need)))
-					W.Color(row.Count, met and "success" or "text")
+					row.Count:SetText(format("%s/%s", ns.Thousands(r.have), ns.Thousands(r.need)))
+					W.Color(row.Count, met and "success" or "textDim")
 					row.psItem, row.psCount = r.item, row.Count:GetText()
 					GF.Hook("guideKindRow", row, r.item, { kind = "supply", done = met, current = false, way = r.way })
 				end

@@ -184,9 +184,8 @@ function UI.GuideArt(g)
 end
 
 -- A guide's glyph on its tab (chrome: the house style, Media/UI's prof-* glyphs drawn by tools/media/ui.js), or nil
--- (its category's): a profession's own; a paired guide's one square glyph, the crafting profession's (Tailoring's
--- beside Enchanting) with the other's as a small badge in its corner (prof-<first>-<second>); Camping's campfire.
--- -> media name
+-- (its category's): a profession's own; a paired guide's its crafting profession's alone (the second of its
+-- `skillLines`; Tailoring's beside Enchanting), the tab's title naming both; Camping's campfire. -> media name
 UI.PROFESSION_GLYPH = {
 	[186] = "mining", [182] = "herbalism", [393] = "skinning", [197] = "tailoring", [164] = "blacksmithing", [171] = "alchemy",
 	[202] = "engineering", [129] = "first-aid", [185] = "cooking", [356] = "fishing", [333] = "enchanting", [165] = "leatherworking",
@@ -195,11 +194,25 @@ UI.PROFESSION_GLYPH = {
 local GUIDE_ITEM_GLYPH = { [279981] = "prof-camping" } -- Camping's Basic Campfire Kit
 function UI.ProfessionGlyph(g)
 	local a, b = guideLines(g)
-	local na, nb = UI.PROFESSION_GLYPH[a or 0], UI.PROFESSION_GLYPH[b or 0]
-	if na and nb then return "prof-" .. na .. "-" .. nb end
-	if na then return "prof-" .. na end
+	local name = UI.PROFESSION_GLYPH[((b and b ~= 333) and b or a) or 0]
+	if name then return "prof-" .. name end
 	local item = type(g) == "table" and UI.Category(g) == "Professions" and type(g.collects) == "table" and g.collects[1]
 	return item and GUIDE_ITEM_GLYPH[item] or nil
+end
+
+-- Where a profession guide is listed among them (the Professions folders in Browse): 1 "Gathering" (Mining,
+-- Herbalism, Skinning, Fishing), 2 "Crafting", 3 "Secondary" (Cooking, First Aid, Lockpicking, Camping and any
+-- other), 4 "Paired guides" (two professions). -> rank, label (English: L[] it) | nil for another kind of guide
+local PROFESSION_GROUP = {
+	[186] = 1, [182] = 1, [393] = 1, [356] = 1,
+	[171] = 2, [164] = 2, [333] = 2, [202] = 2, [165] = 2, [197] = 2,
+}
+local PROFESSION_GROUPS = { "Gathering", "Crafting", "Secondary", "Paired guides" }
+function UI.ProfessionGroup(g)
+	if type(g) ~= "table" or UI.Category(g) ~= "Professions" then return nil end
+	local a, b = guideLines(g)
+	local rank = b and 4 or PROFESSION_GROUP[a or 0] or 3
+	return rank, PROFESSION_GROUPS[rank]
 end
 
 -- Texture t wears `art` (the client's, in its own colours, the rim cropped) or else glyph `glyph` (a Media/UI name) in
@@ -1019,13 +1032,14 @@ end
 -- the dungeon mark after the quest's name too (Dungeons/Mark.lua: the goal
 -- rows and While you're here rows, not the "Then:" lines, along-the-way rows
 -- or step list). A `complete` goal: a line per objective, each with its own
--- counter (objectiveText).
-function UI.GoalLine(goal, questHex, dungeon)
+-- counter (objectiveText). `noCount`: the count left off (a row that shows it in
+-- its own column: a profession guide's).
+function UI.GoalLine(goal, questHex, dungeon, noCount)
 	local plain = goal.status == "done" or goal.status == "skipped"
 	local text = objectiveText(goal, goal.status ~= "skipped")
 	if not text then
 		text = plain and UI.MarkQuestName(goal, UI.PlainGoalText(goal), dungeon) or UI.GoalText(goal, questHex, dungeon)
-		local count = UI.GoalProgress(goal)
+		local count = not noCount and UI.GoalProgress(goal)
 		if count and goal.status ~= "skipped" then
 			local p = goal.progress
 			local full = goal.status == "done" or (p.cur or 0) >= p.max

@@ -97,7 +97,7 @@ E.SetGuide("test/level"); stub.advance(1); at(1)
 local level = rows()[1] and rows()[1].icon
 emit({ icons = icons, meter = tostring(meter), level = level })`);
 	const has = (s) => assert.ok(out.icons.includes(s), `${s} in ${out.icons.join(' | ')}`);
-	has('1 train spell2575'); // Learn Mining: Mining's own icon
+	has('1 train Interface\\AddOns\\Polestar\\Media\\UI\\icon-train'); // Learn Mining: the trainer glyph (the profession's icon is the skill line's alone)
 	has('2 cast spell2580'); // Find Minerals' icon
 	has('3 use item6057'); // the recipe scroll
 	has('3 equip item6256'); // the Fishing Pole
@@ -109,14 +109,18 @@ emit({ icons = icons, meter = tostring(meter), level = level })`);
 	assert.match(out.level, /icon-use$/, 'a leveling guide\'s cast keeps its glyph');
 });
 
-test('a gathering skill step is one action row: the step\'s own words with the count, what it yields as its icon (never the profession\'s), no bar, no separate title', () => {
+test('a gathering skill step is one action row: the step\'s words without "until 65", the count in the count column on its first line, what it yields as its icon (never the profession\'s), no bar, no separate title', () => {
 	const [out] = run(`
 at(7)
 local r = GF.RegionFrame("stretch").Row
-emit({ rows = rows(), person = GF.parts.person:IsShown(), bar = r.psBar ~= nil and r.psBar:IsShown() })`);
+local c = r.psCountCol
+emit({ rows = rows(), person = GF.parts.person:IsShown(), bar = r.psBar ~= nil and r.psBar:IsShown(),
+	count = c:IsShown() and c:GetText() or false, countTop = select(2, c:GetPoint(1)) == r.Text })`);
 	const row = out.rows.find((r) => r.region === 'stretch');
 	assert.ok(row, `a row in the stretch region: ${JSON.stringify(out.rows)}`);
-	assert.equal(row.text, 'Mine Chunk of Amber and Copper until 65  20/65');
+	assert.equal(row.text, 'Mine Chunk of Amber and Copper');
+	assert.equal(out.count, '20/65', 'the count in its own column, never inline where a wrap could split it');
+	assert.equal(out.countTop, true, 'on the text\'s first line');
 	assert.equal(row.icon, 'item2770', 'Copper Ore, what the band yields; the pickaxe is the skill line\'s');
 	assert.equal(out.bar, false, 'one bar for one skill: the skill line\'s');
 	assert.equal(out.person, false, 'no title over it, as an area step');
@@ -189,7 +193,7 @@ local lines = {}
 for j = 1, card.psN do lines[j] = { text = plain(card.G[j].Text:GetText()), icon = tostring(card.G[j].Icon:GetTexture()) } end
 emit({ tab = plain(card.Tab:GetText()), lines = lines })`);
 	assert.equal(out.tab, '7');
-	assert.deepEqual(out.lines, [{ text: 'Mine Chunk of Amber and Copper until 65  20/65', icon: 'item2770' }]);
+	assert.deepEqual(out.lines, [{ text: 'Mine Chunk of Amber and Copper until 65', icon: 'item2770' }], 'no count column in the list: the line keeps its target');
 });
 
 test('"Next step:" names the next step itself in a profession guide', () => {
@@ -218,14 +222,35 @@ local row = f.Rows[1]
 emit({ shown = f:IsShown(), right = f.Head.Right:GetText(), success = same(f.Head.Right, "success"), name = row.Name:GetText(),
 	muted = same(row.Name, "textMuted"), tip = hover(row) })`);
 	assert.equal(out.shown, true);
-	assert.equal(out.right, '1 / 1');
+	assert.equal(out.right, 'All bought');
 	assert.equal(out.success, true);
 	assert.equal(out.name, 'Mining Pick', 'no item colour over the muted name');
 	assert.equal(out.muted, true);
-	assert.match(out.tip, /1 \/ 1/);
+	assert.match(out.tip, /1\/1/);
 });
 
-test('the tab wears the house glyph (a paired guide one square glyph with a corner badge), the guide list the game\'s icons (a pair\'s two); no level range; Lookup says Professions', () => {
+test('the navigator counts a profession step in its skill band ("Mining 65-125 · 2 of 5", compact "65-125 · 2/5"), the guide\'s count on hover; a leveling guide keeps "1 / 1"', () => {
+	const [out] = run(`
+local g = Polestar.Guides.Get("test/mining")
+g.sections[2] = { skill = "Mining", skillLine = 186, from = 65, to = 125 }
+for i = 7, 11 do g.steps[i].section = 2 end
+g.steps[1].section, g.steps[2].section = nil, nil
+local nav = GF.parts.nav
+local function count() return plain(nav.Steps.Count:GetText()) end
+at(8); local band, guideCount = count(), nav.psCountPlain
+at(2); local before = count()
+Polestar.Set("ui.compact", true); at(8); local short = count()
+Polestar.Set("ui.compact", false)
+E.SetGuide("test/level"); stub.advance(1); GF.Render(); GF.Layout()
+emit({ band = band, guideCount = guideCount, before = before, short = short, level = count() })`);
+	assert.equal(out.band, 'Mining 65-125 · 2 of 5');
+	assert.equal(out.guideCount, '8 / 11', 'the guide\'s own count, for the hover');
+	assert.equal(out.before, 'Mining · 2 of 2', 'the steps before the first band under its profession');
+	assert.equal(out.short, '65-125 · 2/5');
+	assert.equal(out.level, '1 / 1');
+});
+
+test('the tab wears the house glyph (a paired guide its crafting profession\'s alone), the guide list the game\'s icons (a pair\'s two); no level range; Lookup says Professions', () => {
 	const [out] = run(`
 local b = {}
 GF.TabFacts(b, { guideId = "test/mining" })
@@ -243,11 +268,11 @@ emit({ range = b.psRange or false, icon = b.psIcon, levelRange = l.psRange or fa
 	assert.equal(out.levelRange, '(1–10)');
 	assert.equal(out.levelIcon, 'icon-level', 'a leveling tab keeps its category glyph');
 	assert.equal(out.listArt, 'spell2575', 'the guide list keeps the game\'s icon');
-	assert.deepEqual(out.pair, ['prof-mining-blacksmithing', 'spell2575', 'spell2018']);
+	assert.deepEqual(out.pair, ['prof-blacksmithing', 'spell2575', 'spell2018']);
 	assert.equal(out.sub, 'Professions · 1-60');
 });
 
-test('every profession glyph a tab can ask for is drawn and shipped (tools/media/ui.js -> Media/UI), every shipped pair among them', () => {
+test('every profession glyph a tab can ask for is drawn and shipped (tools/media/ui.js -> Media/UI), square; no paired texture', () => {
 	const fs = require('node:fs');
 	const path = require('node:path');
 	const ROOT = path.join(__dirname, '..');
@@ -258,16 +283,38 @@ test('every profession glyph a tab can ask for is drawn and shipped (tools/media
 	assert.equal(Object.keys(map).length, 13, 'every profession and Lockpicking');
 	const names = ['prof-camping', ...Object.values(map).map((n) => `prof-${n}`)];
 	for (const [l, n] of Object.entries(map)) assert.ok(ui.GLYPHS[`prof-${n}`], `skill line ${l}: prof-${n} drawn`);
-	const guides = fs.readFileSync(path.join(ROOT, 'addon/Polestar_Guides/Guides.lua'), 'utf8');
-	for (const m of guides.matchAll(/skillLines = \{ (\d+), (\d+) \}/g)) {
-		const pair = `prof-${map[m[1]]}-${map[m[2]]}`;
-		assert.ok(ui.PROF_PAIRS.some(([a, b]) => `prof-${a}-${b}` === pair), `${pair} drawn`);
-		names.push(pair);
-	}
 	for (const n of names) assert.ok(fs.existsSync(path.join(ROOT, 'addon/Polestar/Media/UI', `${n}.tga`)), `${n}.tga shipped`);
-	// Every tab glyph is square, a paired guide's too (its second profession a corner badge, never a wider texture).
 	for (const n of names) {
 		const tga = fs.readFileSync(path.join(ROOT, 'addon/Polestar/Media/UI', `${n}.tga`));
 		assert.deepEqual([tga.readUInt16LE(12), tga.readUInt16LE(14)], [32, 32], `${n}.tga is 32 x 32`);
 	}
+	// A paired guide wears its crafting profession's glyph: no two-profession texture is drawn or shipped.
+	const pairs = fs.readdirSync(path.join(ROOT, 'addon/Polestar/Media/UI')).filter((f) => /^prof-[a-z]+-[a-z]+\.tga$/.test(f) && f !== 'prof-first-aid.tga');
+	assert.deepEqual(pairs, []);
+});
+
+test('Browse lists profession guides under Gathering, Crafting, Secondary, then Paired guides, by title within each', () => {
+	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: `
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+local function reg(id, title, sec, pair)
+	Polestar.RegisterGuide({ id = "test/" .. id, pack = "test", title = title, minLevel = id == "lockpicking" and 16 or 1, maxLevel = 60, category = "Professions",
+		zone = 947, zoneName = "Azeroth", skillLines = pair, sections = sec and { { skill = title, skillLine = sec, from = 1, to = 300 } } or nil,
+		steps = { { title = "Do it", goals = { { t = "note", text = "x" } } } } })
+end
+reg("tailoring", "Tailoring 1-300", 197); reg("herbalism", "Herbalism 1-300", 182); reg("alchemy", "Alchemy 1-300", 171)
+reg("mining", "Mining 1-300", 186)
+reg("cooking", "Cooking 1-300", 185); reg("lockpicking", "Lockpicking 1-300", 633); reg("first-aid", "First Aid 1-300", 129)
+reg("mb", "Mining + Blacksmithing 1-300", 186, { 186, 164 }); reg("fc", "Fishing + Cooking 1-300", 356, { 356, 185 })
+stub.login()
+local out = {}
+for _, e in ipairs((Polestar.UI.Picker.Entries("", "All"))) do
+	out[#out + 1] = e.kind == "folder" and ("# " .. e.text) or e.guide.title
+end
+emit(out)` }).emitted[0];
+	assert.deepEqual(out, [
+		'# Gathering', 'Herbalism 1-300', 'Mining 1-300',
+		'# Crafting', 'Alchemy 1-300', 'Tailoring 1-300',
+		'# Secondary', 'Cooking 1-300', 'First Aid 1-300', 'Lockpicking 1-300',
+		'# Paired guides', 'Fishing + Cooking 1-300', 'Mining + Blacksmithing 1-300',
+	]);
 });
