@@ -111,8 +111,8 @@ test('areas: the densest ground a character of the band\'s level can roam, never
 	assert.ok(high.up >= 30 && high.walk > 0 && high.poly.length >= 3 && high.on.length > 0 && high.dots === undefined);
 });
 
-test('loop safety: no creature that can reach a place more than a level above you, and no elite near it', () => {
-	const { pointLevels, roundLevel } = require('../tools/lib/professions/gathering/loop');
+test('safety: no creature that can reach a place more than a level above you, and no elite near it', () => {
+	const { pointLevels } = require('../tools/lib/professions/gathering/loop');
 	// A level-5 boar at 10,10; a level-30 ogre 35 yards east of 50,50 (aggro reach 20 yards plus one a
 	// level above the player); an elite at 80,80.
 	const ctx = stubCtx([[100, 'Boar', 5, null, 10, 10], [101, 'Ogre', 30, null, 53.5, 50], [102, 'Elite', 3, null, 80, 80]]);
@@ -123,8 +123,6 @@ test('loop safety: no creature that can reach a place more than a level above yo
 	assert.equal(ogre, 15, 'the level-30 ogre 35 yards off reaches a player below 15');
 	assert.equal(elite, null, 'an elite within 30 yards: never safe');
 	assert.equal(clear, 1);
-	assert.equal(roundLevel(ctx, 1, [at(70, 80), at(90, 80)]), null, 'a walk past the elite is never safe');
-	assert.equal(roundLevel(ctx, 1, [at(20, 20), at(30, 30)]), 1);
 });
 
 test('a zone\'s rare kind (under a twentieth of the nodes) opens no part of a range and is left out of its title', () => {
@@ -147,14 +145,14 @@ test('a zone whose nodes all turn grey inside a band is never picked for it: Tel
 	assert.equal(coversTop([{ name: 'Iron Deposit', req: 125 }], { from: 65, to: 125 }), false, 'nor a zone of nodes the band cannot reach yet');
 });
 
-test('a range\'s loops take only what its starting skill can skin, mine or pick: no beast that needs 105 at Skinning 100 (#3355)', () => {
+test('a range\'s areas take only what its starting skill can skin, mine or pick: no beast that needs 105 at Skinning 100 (#3355)', () => {
 	const { partPoints } = require('../tools/lib/professions/gathering/build');
 	// Gray Bear (21) needs 105, Vicious Gray Bear (22) 110; a level-12 beast (20) is green at 100, a level-5 one
 	// (1) green too, grey from 101.
 	const pts = [105, 105, 110, 20, 1].map((req, i) => ({ name: `beast ${req}`, req, up: 1, w: 1, pt: { c: 0, wx: i * 30, wy: 0 } }));
 	assert.deepEqual(partPoints(pts, 100, 125).map((p) => p.req), [20, 1], 'not yet skinnable (105, 110) left out');
 	assert.deepEqual(partPoints(pts, 105, 125).map((p) => p.req), [105, 105, 20], 'from 105 the bears; the level-5 beast is grey');
-	assert.equal(partPoints(pts, 105, 125), partPoints(pts, 105, 125), 'one array per part: the loops are memoised on it');
+	assert.equal(partPoints(pts, 105, 125), partPoints(pts, 105, 125), 'one array per part: the areas are memoised on it');
 });
 
 test('a range offers the areas of several zones for both factions, one area once when both sides share it', () => {
@@ -252,7 +250,7 @@ test('a band also offers its densest zones for a character past every zone\'s le
 	assert.ok(band.areas.some((l) => l.area.level >= 45), String(band.areas.map((l) => `${l.zone}:${l.area.level}`)));
 });
 
-test('live-frame spawns come out in the Era frame, so loops on redrawn maps match `coords era`', () => {
+test('live-frame spawns come out in the Era frame, so areas on redrawn maps match `coords era`', () => {
 	// A map Forever redrew: its live frame is offset from the Era frame and
 	// covers 800 yards instead of 1000.
 	const frames = {

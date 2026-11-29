@@ -1,6 +1,6 @@
 'use strict';
 // Gathering routes: the projector of the reference data's map frames and weighted density clusters
-// of spawn points (the stops of the farming loops: loop.js, farm.js).
+// of spawn points (secondary.js: where a material's droppers stand thickest).
 
 const { makeProjector, dist } = require('../../route/geo');
 

@@ -1,6 +1,6 @@
 'use strict';
 // Guards over every generated profession guide for the classes of bug the 0.4.4 profession audit found:
-// a farming loop that asks a level far under its zone's creatures ("The Hinterlands lvl 2", "Ashenvale lvl
+// a gathering area that asks a level far under its zone's creatures ("The Hinterlands lvl 2", "Ashenvale lvl
 // 9999"); a buy, learn or train step pinned to an NPC that cannot fulfil it (a lure bought below the skill
 // it asks, a recipe seller of the other faction, a trainer who does not teach the recipe); a band whose
 // recipe greys before the band ends; materials counted at the expected crafts rather than for 9 players
@@ -51,7 +51,7 @@ function steps(text) {
 	return out;
 }
 
-test('no farming loop or gathering area asks a level under its zone\'s own (no "lvl 2" among level 15-55 creatures, no 9999 placeholder)', { skip }, () => {
+test('no gathering area asks a level under its zone\'s own (no "lvl 2" among level 15-55 creatures, no 9999 placeholder)', { skip }, () => {
 	const { ZONES } = require('../tools/lib/professions/gathering/tables');
 	const byName = new Map(Object.values(ZONES).map((z) => [z.name, z.min]));
 	const bad = [];
@@ -60,7 +60,7 @@ test('no farming loop or gathering area asks a level under its zone\'s own (no "
 		fs.readFileSync(path.join(GUIDES, file), 'utf8')
 			.split('\n')
 			.forEach((l, i) => {
-				const m = /^\s*(?:loop|area) (.+?)(?: "[^"]+"(?: near)?)? lvl (\d+) /.exec(l);
+				const m = /^\s*area (.+?)(?: "[^"]+"(?: near)?)? lvl (\d+) /.exec(l);
 				if (!m) return;
 				const lvl = Number(m[2]);
 				const min = byName.get(m[1]);
