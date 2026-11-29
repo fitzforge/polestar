@@ -340,10 +340,10 @@ fn a_drop_go_to_the_mob_kill_it_loot_the_item() {
 	assert_plays(&c, "item", 8004, json!([{ "title": "Bristle Boar", "goals": "goto kill collect" }]), "");
 }
 
-#[test]
-fn held_drop_lookup_waits_for_an_increase_while_looting() {
+// Plays `script` on the drop Lookup guide for 8004 with one copy already held; `done()` reads its collect goal.
+fn held_drop_run(script: &str) -> Value {
 	let c = ctx();
-	let out = emitted(&RunAddon {
+	emitted(&RunAddon {
 		stubs: vec!["stub_world.lua"],
 		before: world(&c, &format!("w.moveTo({}, 50, 50)\nw.items[8004] = 1", c.home)),
 		addons: vec!["Polestar".into()],
@@ -355,25 +355,63 @@ local function done()
 	stub.advance(0.6)
 	return E.GetStepView(1).goals[3].status == "done"
 end
+"#
+		.to_string()
+			+ script,
+		..Default::default()
+	})
+	.remove(0)
+}
+
+#[test]
+fn held_drop_lookup_waits_for_an_increase_while_looting() {
+	let out = held_drop_run(
+		r#"
 local r = { held = done() }
 w.addItem(8004, 1)
 r.outside = done()
 stub.fire("LOOT_OPENED")
 r.open = done()
 stub.fire("LOOT_CLOSED")
+stub.advance(2.1)
 w.addItem(8004, 1)
-r.closed = done()
+r.afterGrace = done()
 stub.fire("LOOT_OPENED")
 w.addItem(8004, 1)
 stub.fire("LOOT_CLOSED")
 r.looted = done()
 emit(r)
-"#
-		.into(),
-		..Default::default()
-	})
-	.remove(0);
-	assert_eq!(out, json!({ "held": false, "outside": false, "open": false, "closed": false, "looted": true }));
+"#,
+	);
+	assert_eq!(out, json!({ "held": false, "outside": false, "open": false, "afterGrace": false, "looted": true }));
+}
+
+#[test]
+fn held_drop_lookup_counts_loot_that_lands_after_the_window_closes() {
+	let out = held_drop_run(
+		r#"
+stub.fire("LOOT_OPENED")
+stub.fire("LOOT_CLOSED")
+stub.advance(0.5)
+w.addItem(8004, 1)
+emit({ trailing = done() })
+"#,
+	);
+	assert_eq!(out, json!({ "trailing": true }));
+}
+
+#[test]
+fn held_drop_lookup_counts_fast_loot_taken_before_the_window_opens() {
+	let out = held_drop_run(
+		r#"
+stub.fire("LOOT_READY", true)
+w.addItem(8004, 1)
+stub.fire("LOOT_OPENED")
+stub.fire("LOOT_CLOSED")
+emit({ fastLoot = done() })
+"#,
+	);
+	assert_eq!(out, json!({ "fastLoot": true }));
 }
 
 #[test]

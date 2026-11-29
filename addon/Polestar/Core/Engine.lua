@@ -18956,17 +18956,27 @@ ns.RegisterEvent("TRAINER_CLOSED", onNpcFrameClosed)
 ns.RegisterEvent("MERCHANT_CLOSED", onNpcFrameClosed)
 ns.RegisterEvent("TAXIMAP_CLOSED", onNpcFrameClosed)
 
-ns.RegisterEvent("LOOT_OPENED", function()
-	Own.freshLoot = Own.startFreshWindow("loot")
-end)
+-- The loot window counts from LOOT_READY: fast loot (QoL Toggles) takes the
+-- slots there, before LOOT_OPENED. The looted items can reach the bags after
+-- LOOT_CLOSED, so like an NPC's window it still counts for 2 seconds; a window
+-- opened in that time keeps the earlier count.
+function Own.recentLoot()
+	return Own.lootOpen or (Own.lootClosedAt and GetTime() - Own.lootClosedAt < 2)
+end
+function Own.onLootOpen()
+	if not (Own.freshLoot and Own.recentLoot()) then Own.freshLoot = Own.startFreshWindow("loot") end
+	Own.lootOpen = true
+end
+ns.RegisterEvent("LOOT_READY", Own.onLootOpen)
+ns.RegisterEvent("LOOT_OPENED", Own.onLootOpen)
 ns.RegisterEvent("LOOT_CLOSED", function()
 	Own.checkFreshWindow(Own.freshLoot)
-	Own.freshLoot = nil
+	Own.lootOpen, Own.lootClosedAt = false, GetTime()
 end)
 ns.RegisterEvent("BAG_UPDATE_DELAYED", function()
 	if openKind == "vendor" then Own.noteMerchantGoods(Own.freshNpc) end
 	if Own.recentNpc() then Own.checkFreshWindow(Own.freshNpc) else Own.freshNpc = nil end
-	Own.checkFreshWindow(Own.freshLoot)
+	if Own.recentLoot() then Own.checkFreshWindow(Own.freshLoot) else Own.freshLoot = nil end
 	if Own.freshCast then Own.checkFreshWindow(Own.freshCast.items, true) end
 end)
 
