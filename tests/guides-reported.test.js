@@ -13358,7 +13358,7 @@ test("forever/miscellaneous/cozy-sleeping-bag.guide: Arche's report: bound at Ta
 	const cart = at(list, 'the fallen cart', (g) => g.t === 'goto' && /cart/i.test(g.text || ''));
 	const river = [...new Map(list.slice(dam + 1, cart).filter(({ goal }) => goal.map === 1437).map((e) => [e.s, e.step])).values()];
 	const whens = river.map((step) => (step.when || []).map((w) => `${w.neg ? '!' : ''}${w.k} ${w.name ?? w.item}`).join(', '));
-	assert.deepEqual(whens, ['!bound Tarren Mill', 'bound Tarren Mill, cooldown item 6948']);
+	assert.deepEqual(whens, ['!bound Tarren Mill', 'bound Tarren Mill, cooldown 6948']);
 });
 
 // Schenkee (#1994): a Horde player walks east through Hillsbrad to the Stonewrought Dam, and the chain ends at
