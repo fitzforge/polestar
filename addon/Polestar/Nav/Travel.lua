@@ -4030,10 +4030,10 @@ end
 -- not after a flight that came down within LEARN_FP yards of it: one that never got away), a ride's boat, zeppelin,
 -- tram or portal once it has arrived (Travel.Aim). From Stormwind the route flew to Sentinel Hill, and on landing it
 -- planned the flight back, and there the flight to Sentinel Hill again (#1890). Another target may use them again. A
--- flight master left behind counts again once the player is back at it: landed there (Travel.Landed), or standing
--- within LEARN_FP yards of it (planBody); from there, flying from it goes nowhere it has been. From Southshore a flight
--- to Menethil Harbor and back left Southshore out, and the route rode round into the Hinterlands instead of flying to
--- Aerie Peak (#4227).
+-- flight master left behind counts again once the player is back at it: landed there (Travel.Landed, and with it
+-- every flight master the trip left behind, #4651), or standing within LEARN_FP yards of it (planBody: from there,
+-- flying from it goes nowhere it has been). From Southshore a flight to Menethil Harbor and back left Southshore out,
+-- and the route rode round into the Hinterlands instead of flying to Aerie Peak (#4227).
 -- (Fields, not locals: the file's main chunk keeps clear of Lua 5.1's 200.)
 function Travel.Behind(node, transport)
 	local target = Nav.GetTarget()
@@ -4068,11 +4068,18 @@ function Travel.Landed()
 	if C and C.GetPlayerWorldPosition then pc, px, py = C.GetPlayerWorldPosition() end
 	-- A flight lands at a flight master the character has: known, whatever the saved data said (#3632).
 	Travel.LearnAt(pc, px, py)
-	-- Landed back at a flight master left behind for this target: it counts again (#4227).
+	-- Landed back at a flight master left behind for this target: the player has come back to where the trip flew
+	-- from, and the trip starts again from there. Nothing it flew from stays left out, the flight just taken included:
+	-- the route never flew back itself, so it can't be going round in circles. Until 0.4.4 only the flight master
+	-- landed at counted again (#4227), and after Freewind Post to Gadgetzan and back the route left Gadgetzan out and
+	-- rode through Tanaris to Un'Goro Crater instead of flying there again (#4651).
 	if pc and skipFor == Nav.GetTarget() then
 		for id in pairs(skipped.behind) do
 			local t = taxi[id]
-			if t and yards(pc, px, py, t.c, t.wx, t.wy) <= LEARN_FP then skipped.behind[id] = nil end
+			if t and yards(pc, px, py, t.c, t.wx, t.wy) <= LEARN_FP then
+				skipped.behind = {}
+				return
+			end
 		end
 	end
 	if not (node and target == Nav.GetTarget()) then return end
@@ -4689,16 +4696,37 @@ ns.RegisterEvent("PLAYER_LEAVING_WORLD", function() Travel.taxiOffer = nil end)
 ns.RegisterEvent("UI_INFO_MESSAGE", onInfoMessage)
 
 -- The known flight paths and the continents a flight map has shown, kept a second time account-wide by character
--- (PolestarFlightsDB["Name-Realm"]: its own saved file, which neither a profile reset nor a lost or reset
+-- (PolestarFlightsDB[<the character's GUID>]: its own saved file, which neither a profile reset nor a lost or reset
 -- PolestarCharDB touches): on login each side gains what the other has (a node known in either is known), and from
 -- then on both name the same tables. Players' recordings could rebuild it on the server later; not here.
+-- Both copies belong to one character, by its GUID. The client gives a character made with a deleted one's name the
+-- old one's per-character saved file, and until 0.4.4 the second copy was kept by "Name-Realm", so the new character
+-- started out knowing the old one's flight paths and the route flew where it couldn't (#4647: "Fly to Booty Bay"
+-- from Stormwind for a level 14 who had neither). The character's own flight data stamped with another GUID
+-- (flags.taxiGuid) is dropped; a copy under the "Name-Realm" key, from before, is taken as this character's, once,
+-- and moved to its GUID.
+function Travel.PlayerGuid()
+	local guid = UnitGUID and UnitGUID("player")
+	local C = ns.Compat
+	if C and C.Readable then guid = C.Readable(guid) end
+	if type(guid) == "string" and guid ~= "" then return guid end
+end
 function Travel.Mirror()
-	local name = UnitName and UnitName("player")
-	local realm = GetRealmName and GetRealmName()
-	if not (name and realm) then return end
+	local guid = Travel.PlayerGuid()
+	if not guid then return end
 	if type(PolestarFlightsDB) ~= "table" then PolestarFlightsDB = {} end
-	local key = name .. "-" .. realm
-	local m = PolestarFlightsDB[key]
+	local flags = ns.CharState().flags
+	if flags.taxiGuid ~= nil and flags.taxiGuid ~= guid then
+		flags.taxi, flags.taxiSeen, flags.fp, flags.taxiMapAsked = {}, {}, {}, nil
+	end
+	flags.taxiGuid = guid
+	local m = PolestarFlightsDB[guid]
+	local name, realm = UnitName and UnitName("player"), GetRealmName and GetRealmName()
+	local byName = name and realm and (name .. "-" .. realm)
+	if byName and PolestarFlightsDB[byName] ~= nil then
+		if m == nil then m = PolestarFlightsDB[byName] end
+		PolestarFlightsDB[byName] = nil
+	end
 	local known, seen = knownSet(), seenSet()
 	if type(m) == "table" then
 		for id, v in pairs(type(m.known) == "table" and m.known or {}) do
@@ -4708,7 +4736,7 @@ function Travel.Mirror()
 			if v and not seen[c] then seen[c] = true end
 		end
 	end
-	PolestarFlightsDB[key] = { known = known, seen = seen }
+	PolestarFlightsDB[guid] = { known = known, seen = seen }
 end
 
 -- A long walk that a flight would beat if the character had a flight path Polestar doesn't know it has (a flight
@@ -4771,8 +4799,8 @@ end
 function Nav.ResetKnownTaxi()
 	local flags = ns.CharState().flags
 	flags.taxi, flags.taxiSeen = {}, {}
-	local name, realm = UnitName and UnitName("player"), GetRealmName and GetRealmName()
-	if type(PolestarFlightsDB) == "table" and name and realm then PolestarFlightsDB[name .. "-" .. realm] = nil end
+	local guid = Travel.PlayerGuid()
+	if type(PolestarFlightsDB) == "table" and guid then PolestarFlightsDB[guid] = nil end
 	Travel.Mirror()
 	Travel.Replan()
 end
