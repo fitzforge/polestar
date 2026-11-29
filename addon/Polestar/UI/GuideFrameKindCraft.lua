@@ -1032,6 +1032,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		if not r then
 			r = regionRow(f)
 			r.psButton = W.Switch(r, getSpawns, setSpawns, L["Show node spawns for my gathering guides"])
+			r.psSwitch = true
 			-- One line: at the narrowest window its words give way ("…"), the switch stays.
 			r.Text:SetWordWrap(false)
 			f.psSpawns = r
@@ -1055,7 +1056,8 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- A region's rows, each under the one before, indented by its psIndent; a row with a button wraps clear of it.
 	local function layoutList(f, width)
 		-- A row's Guide me (or Buy list) gives way to its glyph before the row passes two lines or its sub-line its
-		-- one (fitButton); where one row's does, every row's does, so the list's buttons stay alike.
+		-- one (fitButton; an area's name, one line, before it is cut); where one row's does, every row's does, so
+		-- the list's buttons stay alike. The spawns line keeps its switch: its words give way.
 		local force = false
 		for _ = 1, 2 do
 			local y, glyph = 0, false
@@ -1065,9 +1067,11 @@ ns.UI.GuideFrame.Part(function(GF)
 				local h
 				if r.psMeasure then
 					h = r:psMeasure(width - x)
+				elseif b and r.psSwitch then
+					h = rowButton(r, b, width - x)
 				elseif b then
 					local g
-					h, g = fitButton(r, b, width - x, "icon-goto", b.Label:GetText(), nil, force)
+					h, g = fitButton(r, b, width - x, "icon-goto", b.Label:GetText(), r.psBest ~= nil, force)
 					glyph = glyph or g
 				else
 					h = GF.MeasureRow(r, width - x)
