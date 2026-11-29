@@ -557,10 +557,10 @@ end
 
 -- A gathering area goal's choices for the window (Engine.AreaChoices, docs/GUIDE_FORMAT.md "Gathering areas"): the
 -- ranked list cut to AREA_ROWS, best first (the arrow's area kept among them when it ranks lower); the level the
--- first area opens at while none is safe yet (`safeFrom`, list empty); the area left mined out (`out`: { name, fromC,
--- next, nextC (their candidates, for the open ground's sentences), i }); and `what`: the item its nodes give most
--- (the step's item, else the first area's), for "Safe Copper Ore area from level 6". nil for a goal that is no area
--- goal.
+-- first area opens at while none is safe yet (`safeFrom`, list empty) and its zone (`safeZone`), for "No safe veins
+-- yet · Durotar opens at level 8"; the area left mined out (`out`: { name, fromC, next, nextC (their candidates, for
+-- the open ground's sentences), i }); and `what`: the item its nodes give most (the step's item, else the first
+-- area's). nil for a goal that is no area goal.
 KC.AREA_ROWS = 3
 function KC.Areas(s, gi, goal)
 	if not (s and goal and Engine.IsAreaGoal and Engine.AreaChoices and Engine.IsAreaGoal(goal)) then return nil end
@@ -590,7 +590,7 @@ function KC.Areas(s, gi, goal)
 		local line = goal.skillLine or (type(goal.gather) == "table" and goal.gather.skillLine)
 		verb = GATHER_LINE[line or 0] or KC.GatherVerb(goal)
 	end
-	return { verb = verb, list = list, safeFrom = #list == 0 and v.safeFrom or nil, out = out, what = item and itemName(item) or nil,
+	return { verb = verb, list = list, safeFrom = #list == 0 and v.safeFrom or nil, safeZone = #list == 0 and v.safeZone or nil, out = out, what = item and itemName(item) or nil,
 		step = s, goalIndex = gi }
 end
 

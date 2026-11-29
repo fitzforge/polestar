@@ -612,6 +612,12 @@
 --   Fish here until %d
 --   Fish here
 --   A water opens at Fishing %d
+--   No safe water yet
+--   No safe herbs yet
+--   No safe beasts yet
+--   No safe veins yet
+--   %s opens at level %d
+--   opens at level %d
 -- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
 -- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
 -- and take its key off this list.
@@ -625,10 +631,6 @@
 --   Kill and skin it
 --   safe from %d
 --   you're here
---   Safe %s area from level %d
---   Safe herb area from level %d
---   Safe skinning area from level %d
---   Safe mining area from level %d
 --   %s is picked clean for now
 --   %s is hunted out for now
 --   %s is mined out for now
@@ -5970,10 +5972,6 @@ L["%d more"] = "%d de plus"
 L["Kill and skin it"] = "Le tuer et le dépecer"
 L["safe from %d"] = "sûr dès le niveau %d"
 L["you're here"] = "vous y êtes"
-L["Safe %s area from level %d"] = "Zone sûre pour %s dès le niveau %d"
-L["Safe herb area from level %d"] = "Zone d'herbes sûre dès le niveau %d"
-L["Safe skinning area from level %d"] = "Zone de dépeçage sûre dès le niveau %d"
-L["Safe mining area from level %d"] = "Zone de minage sûre dès le niveau %d"
 L["%s is picked clean for now"] = "%s est épuisé en herbes pour l'instant"
 L["%s is hunted out for now"] = "%s est vidé de ses bêtes pour l'instant"
 L["%s is mined out for now"] = "%s est épuisé en minerai pour l'instant"
@@ -5999,6 +5997,13 @@ L["1 herb"] = "1 herbe"
 L["1 pool"] = "1 banc"
 L["1 vein"] = "1 filon"
 L["level %d-%d"] = "niveau %d-%d"
+L["No safe water yet"] = "Pas encore d'eau sûre"
+L["No safe herbs yet"] = "Pas encore d'herbes sûres"
+L["No safe beasts yet"] = "Pas encore de bêtes sûres"
+L["No safe veins yet"] = "Pas encore de filons sûrs"
+L["%s opens at level %d"] = "%s dès le niveau %d"
+L["opens at level %d"] = "dès le niveau %d"
+-- L["Click to pick it"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "Près de %s, %s"

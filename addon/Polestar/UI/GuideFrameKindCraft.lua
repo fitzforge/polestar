@@ -10,9 +10,10 @@
 -- a short line ("Wool Cloth from Blackrock Grunt  ·  about 25 min for the rest", "136 more, about 14s at your last
 -- search"). A way that gathers in areas (Mine it, Gather it, Kill and skin it), taken, lists up to three of them under
 -- it, best first and marked: the area's name ("Best" after it), "12 veins  ·  safe from 8  ·  4 min" and a small
--- Guide me (the player's pick, kept by the Engine); with none safe yet "Safe Copper Ore area from level 6"; with the
--- pick mined out "Try Bael'dun Digsite next" first. A gathering step that levels the skill ("areas") shows its skill
--- goal's row and the same rows under its way; under the areas, which kinds' spawns the maps show and their switch;
+-- Guide me (the player's pick, kept by the Engine); with none safe yet "No safe veins yet  ·  Durotar opens at level
+-- 8"; with the pick mined out "Try Bael'dun Digsite next" first. A gathering step that levels the skill ("areas")
+-- shows its skill goal's row and the same rows under its way; under the areas, which kinds' spawns the maps show
+-- and their switch;
 -- a craft step is "Craft Rough Sharpening Stone until 35" with the recipe's icon, the client's skill-up arrow,
 -- "about 42 to go" and Open <Profession> (the window's one secure button). Under it one folded row, the shopping
 -- list: the section's materials, have / need, and "Buy the whole list". Reputation: the standing meter, the turn-in
@@ -783,13 +784,13 @@ ns.UI.GuideFrame.Part(function(GF)
 		add(short, where)
 		return out
 	end
-	-- No area safe at the character's level yet: from which level the first one is.
+	-- No area safe at the character's level yet: which zone opens first, at which level (every kind alike: "No safe
+	-- veins yet  ·  Durotar opens at level 8"); a water the rank still keeps: from which skill.
 	local function areaSafeText(areas)
 		if areas.skillFrom then return format(L["A water opens at Fishing %d"], areas.skillFrom) end
-		if areas.what then return format(L["Safe %s area from level %d"], areas.what, areas.safeFrom) end
-		if areas.verb == "herb" then return format(L["Safe herb area from level %d"], areas.safeFrom) end
-		if areas.verb == "skin" then return format(L["Safe skinning area from level %d"], areas.safeFrom) end
-		return format(L["Safe mining area from level %d"], areas.safeFrom)
+		local none = areas.verb == "fish" and L["No safe water yet"] or areas.verb == "herb" and L["No safe herbs yet"] or areas.verb == "skin" and L["No safe beasts yet"] or L["No safe veins yet"]
+		local from = areas.safeZone and format(L["%s opens at level %d"], areas.safeZone, areas.safeFrom) or format(L["opens at level %d"], areas.safeFrom)
+		return none .. DOT .. from
 	end
 	-- The area the pick left mined out: "Ox Hill is mined out for now".
 	local function areaOutText(areas)
@@ -807,8 +808,9 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 
 	-- A way's short line: where and how long (a farm), what is left and its price (the Auction House, counting the
-	-- bank and the mail), where (a vendor). A gathering area way: with no area safe yet, from which level one is
-	-- ("Safe Copper Ore area from level 6"); not the way taken, its best area and how far (taken, its rows say it).
+	-- bank and the mail), where (a vendor). A gathering area way: with no area safe yet, which zone opens first and at
+	-- which level ("No safe veins yet  ·  Durotar opens at level 8"); not the way taken, its best area and how far
+	-- (taken, its rows say it).
 	-- `toGet`: what the bags still lack.
 	-- `lone`: the way folded into the item's row, whose count column says what is left: its price alone.
 	local function waySub(w, toGet, lone)

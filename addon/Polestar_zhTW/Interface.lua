@@ -600,6 +600,12 @@
 --   Fish here until %d
 --   Fish here
 --   A water opens at Fishing %d
+--   No safe water yet
+--   No safe herbs yet
+--   No safe beasts yet
+--   No safe veins yet
+--   %s opens at level %d
+--   opens at level %d
 -- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
 -- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
 -- and take its key off this list.
@@ -613,10 +619,6 @@
 --   Kill and skin it
 --   safe from %d
 --   you're here
---   Safe %s area from level %d
---   Safe herb area from level %d
---   Safe skinning area from level %d
---   Safe mining area from level %d
 --   %s is picked clean for now
 --   %s is hunted out for now
 --   %s is mined out for now
@@ -5958,10 +5960,6 @@ L["%d more"] = "還差 %d"
 L["Kill and skin it"] = "擊殺並剝皮獲得"
 L["safe from %d"] = "%d級起安全"
 L["you're here"] = "你在這裡"
-L["Safe %s area from level %d"] = "%s安全區域：%d級起"
-L["Safe herb area from level %d"] = "草藥安全區域：%d級起"
-L["Safe skinning area from level %d"] = "剝皮安全區域：%d級起"
-L["Safe mining area from level %d"] = "採礦安全區域：%d級起"
 L["%s is picked clean for now"] = "%s的草藥暫時採完了"
 L["%s is hunted out for now"] = "%s的野獸暫時獵完了"
 L["%s is mined out for now"] = "%s的礦脈暫時採完了"
@@ -5987,6 +5985,13 @@ L["1 herb"] = "1株草藥"
 L["1 pool"] = "1處魚群"
 L["1 vein"] = "1處礦脈"
 L["level %d-%d"] = "等級 %d-%d"
+L["No safe water yet"] = "暫無安全水域"
+L["No safe herbs yet"] = "暫無安全草藥"
+L["No safe beasts yet"] = "暫無安全野獸"
+L["No safe veins yet"] = "暫無安全礦脈"
+L["%s opens at level %d"] = "%s：%d級開放"
+L["opens at level %d"] = "%d級開放"
+-- L["Click to pick it"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "%2$s，%1$s附近"
