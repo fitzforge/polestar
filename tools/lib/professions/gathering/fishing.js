@@ -124,7 +124,7 @@ function artisanSteps(ctx, { level = false } = {}) {
 		step(`Fish a ${name} · ${zone}`, 'It bites only here, about one catch in five.', [`collect ${f.item} x1 quest ${PAGLE}`, ...lines]);
 	}
 	step(`Hand in ${pagle.title} · ${PAGLE_ISLAND}`, null, ['zone Dustwallow Marsh', `turnin ${PAGLE}`]);
-	step('Train Artisan Fishing', 'Nat Pagle teaches it after his quest.', ['train Fishing Artisan']);
+	step('Train Artisan Fishing', 'Nat Pagle teaches it after his quest.', [...(artisan.minLevel > 1 ? [`level ${artisan.minLevel}`] : []), 'train Fishing Artisan']);
 	return out;
 }
 

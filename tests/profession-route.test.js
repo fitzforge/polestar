@@ -172,6 +172,28 @@ test('every train step of a rank with a level gate carries it as a goal', { skip
 	assert.ok(gated >= 20, `${gated} gated train steps checked`);
 });
 
+// A rank with a level gate in Forever's data (Fishing: Journeyman 10, Expert 20, Artisan 35; the other gathering skills
+// have none) is trained in a step that carries the gate as a goal: the window says "Reach level 10" and the step
+// holds, so no one is sent to a trainer who refuses. Pick Lock's step carries its class level too.
+test('every gathering train step of a rank with a level gate carries it as a goal', { skip }, () => {
+	const profs = Object.values(loadData().professions).filter(Boolean);
+	let gated = 0;
+	for (const name of ['mining', 'herbalism', 'skinning', 'fishing', 'lockpicking'].filter(exists)) {
+		for (const s of stepsOf(read(name))) {
+			for (const g of s.goals.filter((x) => x.verb === 'train')) {
+				const m = /^(.+?) (Journeyman|Expert|Artisan)\b/.exec(g.rest);
+				const rank = m && ((profs.find((p) => p.name === m[1]) || {}).ranks || []).find((r) => r.name === m[2]);
+				const need = rank ? rank.minLevel : g.rest === 'class' && name === 'lockpicking' ? 16 : 0;
+				if (!(need > 1)) continue;
+				gated++;
+				const lv = s.goals.find((x) => x.verb === 'level');
+				assert.ok(lv && Number(lv.rest) >= need, `${name}:${s.line} ${s.title}: needs level ${need}`);
+			}
+		}
+	}
+	assert.ok(gated >= 3, `${gated} gated train steps checked`);
+});
+
 test('every step says what, where, how many and when it is done, on its own', () => {
 	// Goals that lead somewhere (the arrow): a smart target, a place, a loop or farm, a trainer list.
 	const placed = (g) => /^(train|buy|auction|turnin|accept|complete|vendor)$/.test(g.verb) || (g.verb === 'learn') || (g.verb === 'goto') || (g.verb === 'collect' && /\b(gather|nearest)\b|@/.test(g.rest)) || (g.verb === 'skill');
