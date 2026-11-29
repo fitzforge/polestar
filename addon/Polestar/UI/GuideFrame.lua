@@ -598,6 +598,30 @@ GF.Part(function(GF)
 		return nil
 	end
 
+	-- What a profession skill goal's row wears where the step names nothing it yields (never the skill line's own icon,
+	-- nor the verb's bar-chart glyph): the ore, herb or leather of its skill band (KindCraft's KC.TierItem), else its
+	-- profession's tool or work (Fishing: the Fishing Pole; First Aid: Linen Bandage; Lockpicking: Thieves' Tools;
+	-- Cooking: Basic Campfire's fire), else the item the guide is about (Camping's Basic Campfire Kit). -> art | nil
+	GF.SKILL_ART = { [356] = { item = 6256 }, [129] = { item = 1251 }, [633] = { item = 5060 }, [185] = { spell = 818 } }
+	function GF.SkillArt(goal)
+		local C, KC = ns.Compat, ns.KindCraft
+		if not goal then return nil end
+		local line = goal.skillLine
+		local p = type(goal.progress) == "table" and goal.progress or nil
+		local tier = KC and KC.TierItem and KC.TierItem(line, goal.level or (p and p.max))
+		local icon = tier and C.ItemIcon and C.ItemIcon(tier)
+		if icon then return icon end
+		local a = GF.SKILL_ART[line or 0]
+		if a then
+			icon = (a.item and C.ItemIcon and C.ItemIcon(a.item)) or (a.spell and C.SpellIcon and C.SpellIcon(a.spell))
+			if icon then return icon end
+		end
+		local E = Engine()
+		local g = E and E.GetGuide and E.GetGuide()
+		local item = g and type(g.collects) == "table" and g.collects[1]
+		return type(item) == "number" and C.ItemIcon and C.ItemIcon(item) or nil
+	end
+
 	-- The icon a goal row wears in place of its verb's glyph (the game's own art), or nil for the glyph: a craft's or
 	-- learn step's recipe item, or, with none, its recipe's spell; in a profession guide also its materials (collect,
 	-- buy, the Auction House), the item a use or equip step uses, the spell a cast or buff step casts, the profession's
@@ -624,6 +648,8 @@ GF.Part(function(GF)
 		-- A rank row ("Learn Journeyman Mining") wears the trainer glyph (the verb's): the profession's icon is the
 		-- skill line's alone.
 		if t == "goto" then return GF.StationArt(goal) end
+		-- A skill goal wears what it yields or its profession's tool (GF.SkillArt), never the bar chart.
+		if t == "skill" then return GF.SkillArt(goal) end
 		return nil
 	end
 
