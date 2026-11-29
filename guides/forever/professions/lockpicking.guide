@@ -27,11 +27,11 @@ step Learn Pick Lock
   train class
 
 step Buy Thieves' Tools
-  tip A tool: Pick Lock does not work without it in your bags.
+  tip A tool: Pick Lock needs it in your bags.
   buy 5060 x1 nearest
 
 step Pick the Buccaneer's Strongboxes until 80 · the pirate ship near Ratchet · Pick Lock: Spellbook (P by default)
-  tip They come back within seconds. The Jewel of the Southsea in the hold spawns a deadly mob.
+  tip Back in seconds; the hold's Jewel spawns a deadly mob.
   only Horde
   goto 65.0,45.4 "the pirate ship near Ratchet" map 1413 r 30
   skill Lockpicking 80
@@ -43,7 +43,7 @@ step Pick the Practice Lockboxes until 80 · north of Lake Everstill, Redridge �
   skill Lockpicking 80
 
 step Reach level 20
-  tip Lockpicking stops at 5 times your level: 100 needs level 20.
+  tip Needs level 20: the skill stops at 5 times it.
   level 20
 
 step Pick the Buccaneer's Strongboxes until 100 · the pirate ship near Ratchet · Pick Lock: Spellbook (P by default)
@@ -59,7 +59,7 @@ step Pick the Practice Lockboxes until 100 · north of Lake Everstill, Redridge 
 section Lockpicking 100-150
 
 step Reach level 30
-  tip Lockpicking stops at 5 times your level: 150 needs level 30.
+  tip Needs level 30: the skill stops at 5 times it.
   level 30
 
 step Pick the Waterlogged Footlockers until 150 · Zoram Strand shore, Ashenvale · Pick Lock: Spellbook (P by default)
@@ -70,22 +70,22 @@ step Pick the Waterlogged Footlockers until 150 · Zoram Strand shore, Ashenvale
 section Lockpicking 150-225
 
 step Reach level 45
-  tip Lockpicking stops at 5 times your level: 225 needs level 45.
+  tip Needs level 45: the skill stops at 5 times it.
   level 45
 
 step Pick the Battered Footlockers until 225 · Angor Fortress, Badlands · Pick Lock: Spellbook (P by default)
-  tip From 175 the Dented ones count too: a point every time up to 215.
+  tip From 175 Dented ones count too, a point each to 215.
   goto 41.5,28.1 "Angor Fortress, Badlands" map 1418 r 30
   skill Lockpicking 225
 
 section Lockpicking 225-300
 
 step Reach level 60
-  tip Lockpicking stops at 5 times your level: 300 needs level 60.
+  tip Needs level 60: the skill stops at 5 times it.
   level 60
 
 step Pick the Dented Footlockers until 300 · The Slag Pit, Searing Gorge or Lost Rigger Cove, Tanaris · Pick Lock: Spellbook (P by default)
-  tip Points all the way to 300; past 290 a point comes less often.
+  tip Points to 300; past 290 they come less often.
   goto 45.3,32.0 "The Slag Pit, Searing Gorge" map 1427 r 30
   goto 73.5,46.6 "Lost Rigger Cove, Tanaris" map 1446 r 30
   skill Lockpicking 300 nearest

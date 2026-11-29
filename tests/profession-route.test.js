@@ -17,6 +17,7 @@ const ROOT = path.join(__dirname, '..');
 const DATA = path.join(ROOT, 'data', 'forever');
 const skip = !fs.existsSync(path.join(DATA, 'professions.json')) && 'needs data/forever';
 const { loadRoute, checkRoute, TIP_MAX, IMPERATIVE } = require('../tools/lib/professions/route');
+const { INSTRUCTION } = require('../tools/lib/professions/tips');
 
 // The guides a route builds: the crafting guide and the paired guide on top of it, and the gathering guides
 // (routes/<profession>.json with `"kind": "gathering"`, gathering/steps.js).
@@ -83,6 +84,33 @@ test('tips are one short line, never an instruction', () => {
 			if (!s.tip) continue;
 			assert.ok(s.tip.length <= TIP_MAX, `${name}:${s.line} ${s.title}: a tip of ${s.tip.length} characters (at most ${TIP_MAX}): ${s.tip}`);
 			assert.doesNotMatch(s.tip, IMPERATIVE, `${name}:${s.line} ${s.title}: the tip tells the player to do something; make it a step: ${s.tip}`);
+			assert.doesNotMatch(s.tip, INSTRUCTION, `${name}:${s.line} ${s.title}: a sentence of the tip opens with an action; make it a step: ${s.tip}`);
+		}
+	}
+});
+
+// Herbs are gathered, as the window's own "Gather it" row says: every herb step and its tip say so, never "Pick".
+test('herb steps say Gather, never Pick', () => {
+	for (const name of ['herbalism', 'herbalism-alchemy'].filter(exists)) {
+		const steps = stepsOf(read(name));
+		assert.ok(steps.some((s) => /^Gather /.test(s.title)), `${name}: its herb steps start with Gather`);
+		for (const s of steps) {
+			assert.doesNotMatch(s.title, /^Pick /, `${name}:${s.line} ${s.title}`);
+			if (s.tip) assert.doesNotMatch(s.tip, /^Pick /, `${name}:${s.line} ${s.tip}`);
+		}
+	}
+});
+
+// The gathering guides' and Camping's tips fit one line of the window (tips.js TIP_MAX: the window folds a longer one
+// mid-word) and never count crafts (the craft row counts them live). Fishing's join once its rounds' rework lands.
+test('gathering and Camping tips fit one line of the window', () => {
+	const { TIP_MAX: LINE } = require('../tools/lib/professions/tips');
+	for (const name of ['mining', 'herbalism', 'skinning', 'lockpicking', 'camping'].filter(exists)) {
+		for (const s of stepsOf(read(name))) {
+			if (!s.tip) continue;
+			assert.ok(s.tip.length <= LINE, `${name}:${s.line} ${s.title}: a tip of ${s.tip.length} characters (at most ${LINE}): ${s.tip}`);
+			assert.doesNotMatch(s.tip, /\bAbout \d+ crafts\b/, `${name}:${s.line} ${s.title}: ${s.tip}`);
+			assert.doesNotMatch(s.tip, INSTRUCTION, `${name}:${s.line} ${s.title}: ${s.tip}`);
 		}
 	}
 });

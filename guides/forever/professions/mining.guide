@@ -33,7 +33,7 @@ zone Azeroth
 section Mining 1-65
 
 step Learn Mining
-  tip No character level needed. On Zephras Isle, Mining for Dummies from Harvesting Windstones teaches it too.
+  tip No level needed; a Zephras Isle book teaches it too.
   train Mining Apprentice
 
 step Buy a Mining Pick
@@ -41,11 +41,11 @@ step Buy a Mining Pick
   buy 2901 x1 nearest
 
 step Turn on Find Minerals · Professions tab (K by default)
-  tip Veins show on the minimap. Dying turns it off, and only one kind of tracking is on at a time.
+  tip Veins show on the minimap; dying turns it off.
   cast 2580 "Find Minerals"
 
 step Mine 140 Copper Ore
-  tip Mining it raises your skill too; enough to smelt your way to 65.
+  tip Mining it raises your skill; smelting takes you to 65.
   collect 2770 x140 gather Mining 1
   area Zephras Isle "Thendal Grove" lvl 3 count 58 lap 665 yield 57.0 items 2770,2835 only Skyborne live starter respawn 120 at 38.8,36.1 46.4,30.6 45.1,23.3 36.4,22.1 35.2,22.2 34.9,22.9 34.5,33.8 37.5,36.1 dots 38.9,35.3 37.7,35.3 36.6,34.3 36.6,34.2 34.9,33.3 34.9,33.3 40.0,32.2 39.3,31.6 37.3,30.6 37.3,30.5 45.9,30.4 45.9,30.4 36.4,30.4 36.4,30.4 38.3,30.2 44.1,29.7 42.8,29.5 45.4,29.3 38.9,29.3 37.0,29.3 37.0,29.3 45.6,29.2 43.1,29.2 38.3,29.2 44.5,29.0 39.1,28.5 40.2,28.0 40.2,28.0 40.9,27.8 40.8,27.8 40.6,27.8 40.6,27.8 38.3,27.8 40.7,27.5 40.7,27.4 38.5,27.2 39.5,26.7 37.2,26.5 38.1,26.1 38.1,26.1
   area Zephras Isle "Thendal Grove" lvl 2 count 35 lap 493 yield 34.3 items 2770,2835 only Skyborne live starter respawn 120 at 38.5,35.8 46.7,32.9 49.4,29.2 50.0,23.3 50.0,23.2 49.0,19.8 46.6,16.8 43.6,19.9 dots 38.9,35.3 40.0,32.2 46.6,32.1 45.9,30.4 45.9,30.4 44.1,29.7 42.8,29.5 45.4,29.3 45.6,29.2 43.1,29.2 44.5,29.0 48.9,28.8 48.9,28.1 47.7,26.7 47.7,26.7 48.9,26.1 48.9,26.1 47.8,26.0 47.8,26.0 44.1,25.8 44.2,25.6 44.6,25.1 44.6,25.0 44.6,23.7 44.6,23.7 49.5,23.6 49.5,23.5 43.9,20.7 43.9,20.6 48.7,20.4 48.7,20.4 45.4,20.4 45.4,20.4 46.5,17.6 46.5,17.6
@@ -138,7 +138,7 @@ step Go to a forge
   goto 49.4,82.7 "Forge" map 1459 nearest only Horde
 
 step Smelt 140 Copper Bars · keep 70 for Bronze · Professions tab (K by default)
-  tip Every bar gives a point up to 25; Smelt Bronze takes a Copper Bar each.
+  tip A point a bar to 25; Bronze takes a Copper Bar each.
   craft 2657 x140
 
 step Mine Chunk of Amber and Copper until 65
@@ -214,7 +214,7 @@ step Mine Chunk of Amber and Copper until 65
 section Mining 65-125
 
 step Train Journeyman Mining
-  tip Needs Mining skill 50. The trainers in the starting areas teach only up to 75.
+  tip Needs skill 50; starting-area trainers stop at 75.
   train Mining Journeyman
 
 step Learn Smelt Tin
@@ -298,7 +298,7 @@ step Go to a forge
   goto 49.4,82.7 "Forge" map 1459 nearest only Horde
 
 step Smelt 70 Tin Bars · Professions tab (K by default)
-  tip Tin stops giving points at 75, but Bronze needs all 70 bars.
+  tip Tin stops giving points at 75; Bronze needs all 70.
   craft 3304 x70
 
 step Smelt 70 Bronze Bars · Professions tab (K by default)
@@ -306,7 +306,7 @@ step Smelt 70 Bronze Bars · Professions tab (K by default)
   craft 2659 x70
 
 step Mine Copper and Tin until 125
-  tip Cave mobs respawn fast: worth it only well above their level.
+  tip Cave mobs respawn fast: best well above their level.
   area Westfall "Gold Coast Quarry" lvl 14 count 7 lap 397 gain 2.2 items 2770,2835 only Alliance respawn 362 at 28.6,56.0 39.4,41.7 37.3,28.5 34.5,14.3 28.6,40.4 28.4,52.1 dots 28.9,54.8 31.5,46.8 30.5,43.3 34.7,42.9 30.7,38.2 36.8,29.6 35.0,24.3 34.4,15.6 28.8,50.9 29.8,50.7 30.8,48.6 30.2,47.2 30.7,46.6 30.0,46.5 29.7,46.5 30.7,45.6 29.2,45.6 33.0,45.5 31.5,45.1 30.4,45.1 38.5,41.8 31.9,41.8 29.4,40.9 32.0,30.9 29.3,51.2 30.5,49.6 30.8,48.4 30.5,48.2 30.4,47.9 30.1,47.8 29.7,47.4 29.4,47.1 29.2,46.2 30.4,46.1 30.0,46.1 30.4,45.5 31.0,44.8 31.0,44.2
   area Westfall "Gold Coast Quarry" lvl 15 count 8 lap 418 gain 2.5 items 2770,2835 only Alliance respawn 362 at 28.7,56.0 39.4,41.9 36.6,19.7 34.5,14.3 27.4,31.9 dots 28.9,54.8 31.5,46.8 30.5,43.3 34.7,42.9 30.7,38.2 36.8,29.6 32.9,26.1 35.0,24.3 36.3,20.9 34.4,15.6 28.8,50.9 29.8,50.7 30.8,48.6 29.0,48.4 30.2,47.2 30.7,46.6 30.0,46.5 29.7,46.5 30.7,45.6 29.2,45.6 33.0,45.5 31.5,45.1 30.4,45.1 38.5,41.8 31.9,41.8 29.4,40.9 27.9,33.0 32.0,30.9 29.3,51.2 28.7,49.8 29.6,49.7 30.5,49.6 29.2,49.0 30.8,48.4 30.5,48.2 30.4,47.9 30.1,47.8 29.7,47.4 29.4,47.1 29.2,46.2
   area Loch Modan "Mo'grosh Stronghold" lvl 13 count 5 lap 426 gain 1.4 items 2770,2835 only Alliance respawn 375 at 66.8,78.5 70.0,78.3 80.8,75.0 85.3,57.0 78.2,31.2 61.4,67.7 63.0,75.7 dots 67.3,77.1 63.8,74.6 62.4,67.1 76.6,60.8 84.2,57.3 73.3,57.2 78.6,56.3 77.9,53.8 73.7,48.3 77.7,38.1 78.0,32.8 80.2,73.6 63.3,71.5 77.5,67.7 76.3,65.4 70.3,76.8 72.9,73.7 77.5,70.6 72.5,53.4 78.9,46.8
@@ -428,7 +428,7 @@ step Go to a forge
   goto 49.4,82.7 "Forge" map 1459 nearest only Horde
 
 step Smelt 20 Iron Bars · Professions tab (K by default)
-  tip Iron gives a point every time up to 130; you end up near 138.
+  tip A point every time up to 130; you end near 138.
   craft 3307 x20
 
 step Mine Tin, Silver and Iron until 155
@@ -540,7 +540,7 @@ step Mine Iron, Gold and Mithril until 200
   skill Mining 200
 
 step Train Artisan Mining
-  tip Needs Mining skill 200; past 225 nothing gives points without it.
+  tip Needs skill 200; no points past 225 without it.
   train Mining Artisan
 
 step Mine Iron, Gold and Mithril until 230

@@ -22,7 +22,7 @@
 					"tip": "Any Rogue trainer teaches it; it starts Lockpicking."
 				},
 				{ "tool": 5060,
-					"tip": "A tool: Pick Lock does not work without it in your bags."
+					"tip": "A tool: Pick Lock needs it in your bags."
 				},
 				{
 					"pick": 80,
@@ -33,7 +33,7 @@
 							"boxes": "Buccaneer's Strongboxes",
 							"place": "the pirate ship near Ratchet",
 							"only": "Horde",
-							"tip": "They come back within seconds. The Jewel of the Southsea in the hold spawns a deadly mob."
+							"tip": "Back in seconds; the hold's Jewel spawns a deadly mob."
 						},
 						{
 							"object": 178245,
@@ -98,7 +98,7 @@
 							"place": "Angor Fortress, Badlands"
 						}
 					],
-					"tip": "From 175 the Dented ones count too: a point every time up to 215."
+					"tip": "From 175 Dented ones count too, a point each to 215."
 				}
 			]
 		},
@@ -122,7 +122,7 @@
 							"place": "Lost Rigger Cove, Tanaris"
 						}
 					],
-					"tip": "Points all the way to 300; past 290 a point comes less often."
+					"tip": "Points to 300; past 290 they come less often."
 				}
 			]
 		}

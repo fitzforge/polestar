@@ -19,8 +19,8 @@
 //      other faction within reach of its sweep (the walks between its nodes, REACH_YARDS either side) rules the
 //      area out; one inside its outline but off the sweep (the Stegodons on Un'Goro's crater floor, inside the ring
 //      of Thorium on its walls) does not.
-//   5. Its shape: the convex hull of its nodes, PAD_YARDS out, at most MAX_CORNERS corners; its spots: up to
-//      MAX_DOTS nodes, the most often up first.
+//   5. Its shape: the convex hull of its nodes, PAD_YARDS out, at most MAX_CORNERS corners (where the arrow leads
+//      in from: Engine's Own.areaEntry; a player is in the area in its subzone, or for open ground near its nodes).
 //   6. Its worth (rankScore): skill-ups (or nodes) up at once per yard of a sweep through its nodes, where a
 //      sweep costs its walk (never under the walk of the nodes' respawn) plus `prof.stopYards` per node.
 // skillLevel(skill): the character level a band is planned for, a fifth of the skill and at least 5
@@ -45,7 +45,6 @@ const SAMPLE_YARDS = 30;
 const MAX_SAMPLES = 600;
 const PAD_YARDS = 30;
 const MAX_CORNERS = 10;
-const MAX_DOTS = 40;
 // A sweep through more nodes than this follows the heaviest ones (the rest lie on its way).
 const MAX_TOUR = 60;
 // tierGrowth: a level cuts its own areas when this much more of the nodes (by how often each is up) open there than
@@ -543,7 +542,6 @@ function tierAreas(ctx, prof, map, open, { faction, respawn, maxLevel }) {
 			respawn,
 			live,
 			poly: poly.map((q) => toMap(ctx, map, q, live)),
-			dots: heavy.slice(0, MAX_DOTS).map((p) => ({ x: p.pt.x, y: p.pt.y })),
 			centre: centroid(list),
 		};
 		area.score = gain / (Math.max(walk, respawn * RUN) + (prof.stopYards || 0) * nodes);

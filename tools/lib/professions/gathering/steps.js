@@ -14,7 +14,7 @@
 //   Get N <ore>                      collect … gather with the band's areas, auction { "get": <item>, "count" }
 //   Go to a forge                    goto … nearest over the forges by trainers     (before a smelt)
 //   Smelt N <bars>                   craft <spell> xN                              { "smelt": <spell>, "count", "to" }
-//   Mine/Pick/Skin … until N         skill <Profession> N in the band's areas      { "gather": N, "zones"?, "mobs"? }
+//   Mine/Gather/Skin … until N       skill <Profession> N in the band's areas      { "gather": N, "zones"?, "mobs"? }
 // Checked when built (the build stops): a rank before its skill or past the cap, a recipe learned before its
 // skill or not learned on the first visit that could teach it, a trainer recipe that gives points left out of
 // a visit, a smelt without its ore in the bags, a gather target that is no band end, a tool vendor who does not
@@ -23,6 +23,7 @@
 const { FACTIONS, zoneName, fmt } = require('./common');
 const { header } = require('../../generated');
 const { ZONES, HERB_NODES, MINING_NODES } = require('./tables');
+const { INSTRUCTION, TIP_MAX } = require('../tips');
 
 // A node kind as a row names it: the vein or deposit word dropped, Forever's starter kinds (Wilted Peacebloom,
 // Poor Copper Vein, Large Chunk of Amber) under the kind they share.
@@ -30,7 +31,8 @@ const shortNode = (n) => n.replace(/ (Mineral Vein|Vein|Deposit)$/, '').replace(
 const listed = (names) => (names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0] || '');
 
 const CAP = { Apprentice: 75, Journeyman: 150, Expert: 225, Artisan: 300 };
-const VERB = { Mining: 'Mine', Herbalism: 'Pick', Skinning: 'Skin' };
+// Herbs are gathered (the word the window's own rows use: "Gather it"), never "picked".
+const VERB = { Mining: 'Mine', Herbalism: 'Gather', Skinning: 'Skin' };
 // A get's areas: those that give the item at least this share of their sweep's yield.
 const MIN_SHARE = 0.05;
 // ...and of those, per zone and side, this many by the item a second (and the zone's lowest-level one).
@@ -61,7 +63,7 @@ function zoneId(ctx, name) {
 // -> { text, notes }: the guide and the route zones without a safe area (for the build's report).
 function renderRoute(ctx, prof, route) {
 	const B = require('./build');
-	const { TIP_MAX, IMPERATIVE, stationPlaces } = require('../route');
+	const { IMPERATIVE, stationPlaces } = require('../route');
 	const P = prof.skill;
 	const pq = /\s/.test(P) ? `"${P}"` : P;
 	const pd = ctx.data.professionNamed(P);
@@ -90,10 +92,12 @@ function renderRoute(ctx, prof, route) {
 
 	// ------------------------------------------------------------- steps
 	const out = [];
+	// Fishing's tips keep the old one-line limit of 120 until its rounds' rework shortens them.
+	const max = P === 'Fishing' ? 120 : TIP_MAX;
 	const tipOf = (text) => {
 		if (!text) return null;
-		if (text.length > TIP_MAX) errs.push(`a tip over ${TIP_MAX} characters: "${text}"`);
-		if (IMPERATIVE.test(text)) errs.push(`a tip that tells the player to do something (make it a step): "${text}"`);
+		if (text.length > max) errs.push(`a tip over ${max} characters: "${text}"`);
+		if (IMPERATIVE.test(text) || INSTRUCTION.test(text)) errs.push(`a tip that tells the player to do something (make it a step): "${text}"`);
 		return text;
 	};
 	let lastKind = null;
@@ -300,7 +304,7 @@ function renderRoute(ctx, prof, route) {
 						if (low && !best.includes(low)) best.push(low);
 						got.push(...best);
 					}
-					const lines = got.sort((x, y) => y.rate - x.rate).map((c) => B.areaLine(ctx, B.areaRecord(ctx, prof, c.l, 'yield', c.count)));
+					const lines = got.sort((x, y) => y.rate - x.rate).map((c) => B.areaLine(ctx, B.areaRecord(ctx, prof, c.l, 'yield', c.count, { item: e.get })));
 					if (!lines.length) errs.push(`no ${P} area at ${skill} gives ${itemName(e.get)}`);
 					stock.set(e.get, (stock.get(e.get) || 0) + e.count);
 					// The guide's own material is gathered, never bought: no Auction House row, so the Materials setting
@@ -366,9 +370,12 @@ function renderRoute(ctx, prof, route) {
 					// for Skinning the levels of the beasts the areas hold.
 					const live = nodes.filter((n) => n.color && n.color !== 'grey' && n.gain > 0);
 					const lv = live.map((n) => n.level);
-					const kinds = [...new Set((live.some((n) => !n.rare) ? live.filter((n) => !n.rare) : live).map((n) => ({ req: n.req, name: shortNode(n.name) })).sort((a, b) => a.req - b.req || a.name.localeCompare(b.name)).map((n) => n.name))];
+					const named = live.some((n) => !n.rare) ? live.filter((n) => !n.rare) : live;
+					const kinds = [...new Set(named.map((n) => ({ req: n.req, name: shortNode(n.name) })).sort((a, b) => a.req - b.req || a.name.localeCompare(b.name)).map((n) => n.name))];
 					const what = e.title || (prof.skins ? `beasts of level ${Math.min(...lv)}-${Math.max(...lv)}` : listed(kinds));
-					step('gather', `${VERB[P]} ${what} until ${e.gather}`, e.tip, [...areas.map((l) => B.areaLine(ctx, B.areaRecord(ctx, prof, l))), `  skill ${pq} ${e.gather}`]);
+					// Each area's `nodes`: the kinds the row names (their spawn markers), none of the rare ones it leaves out.
+					const want = { kinds: named.map((n) => n.name) };
+					step('gather', `${VERB[P]} ${what} until ${e.gather}`, e.tip, [...areas.map((l) => B.areaLine(ctx, B.areaRecord(ctx, prof, l, 'gain', l.area.gain, want))), `  skill ${pq} ${e.gather}`]);
 					skill = e.gather;
 				} else if (e.buy) {
 					step('buy', `Buy ${e.count} ${e.plural || itemName(e.buy)}`, e.tip, [`  buy ${e.buy} x${e.count} nearest`]);
@@ -395,7 +402,7 @@ function renderRoute(ctx, prof, route) {
 				} else if (e.pick) {
 					// Lockpicking: boxes to pick at their places (each object's spawns on its map, from the data); the skill
 					// stops at `levelCap` times the character level, so a level step comes first where the target asks it.
-					if (route.levelCap) reach(Math.ceil(e.pick / route.levelCap), `${P} stops at ${route.levelCap} times your level: ${e.pick} needs level ${Math.ceil(e.pick / route.levelCap)}.`);
+					if (route.levelCap) reach(Math.ceil(e.pick / route.levelCap), `Needs level ${Math.ceil(e.pick / route.levelCap)}: the skill stops at ${route.levelCap} times it.`);
 					// One step per side where the sides pick different boxes (each `at` with its `only`): the row names the
 					// boxes and the place.
 					const groups = new Map();

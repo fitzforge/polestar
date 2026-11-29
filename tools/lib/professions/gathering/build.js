@@ -430,8 +430,12 @@ function areaOnly(zone, factions) {
 const SKYBORNE_ISLE = 2521;
 
 // A band's area (partAreas: { zone, area, factions, starter }) as the plain record areaLine writes, with
-// `per`: 'gain' (skill points a sweep) or 'yield' and its `value`.
-function areaRecord(ctx, prof, l, per = 'gain', value = l.area.gain) {
+// `per`: 'gain' (skill points a sweep) or 'yield' and its `value`. `want`: what the step gathers there, for the
+// area's `nodes` (the node kinds its markers show): { kinds } (the kinds a skill step's row names) or { item } (the
+// item a get collects: the kinds whose node gives a quarter of one or more); neither: the kinds giving the area's
+// `items`.
+const NODE_SHARE = 0.25;
+function areaRecord(ctx, prof, l, per = 'gain', value = l.area.gain, want = {}) {
 	const a = l.area;
 	// What its nodes give, most first: the items at least a fifth of a sweep's yield, at most two (the arrow's line
 	// names them: "Roam Red Cloud Mesa for Copper Ore").
@@ -453,16 +457,48 @@ function areaRecord(ctx, prof, l, per = 'gain', value = l.area.gain) {
 		live: a.live,
 		starter: !!l.starter,
 		respawn: Math.round(a.respawn),
+		nodes: prof.skins ? null : areaKinds(a.on, want.kinds || null, want.item ? [want.item] : items),
+		beasts: prof.skins ? areaBeasts(a.on) : null,
 		poly: a.poly,
-		dots: a.dots,
 	};
+}
+
+// The node kinds of an area's points `on` that the step gathers: those of `kinds`, else those whose node gives one
+// of `items` (players' gathers, NODE_SHARE of a node or more). Sorted by name; null for none.
+function areaKinds(on, kinds, items) {
+	const yields = N.load().yields;
+	const want = kinds ? new Set(kinds) : null;
+	const out = new Set();
+	for (const p of on) {
+		if (out.has(p.name)) continue;
+		const y = yields[p.name];
+		if (want ? want.has(p.name) : y && items.some((i) => (y.items[i] || 0) >= NODE_SHARE)) out.add(p.name);
+	}
+	return out.size ? [...out].sort() : null;
+}
+
+// A skinning area's creatures: [{ npc (the lowest id of a name), count (its spawn points there) }], most first, then
+// by id; null for none.
+function areaBeasts(on) {
+	const by = new Map();
+	for (const p of on) {
+		if (!p.id) continue;
+		const e = by.get(p.name) || { npc: p.id, count: 0 };
+		e.npc = Math.min(e.npc, p.id);
+		e.count++;
+		by.set(p.name, e);
+	}
+	const out = [...by.values()].sort((a, b) => b.count - a.count || a.npc - b.npc);
+	return out.length ? out : null;
 }
 
 // One gathering area line: `area <zone> "<name>" [near] lvl <the least character level safe in it> count <nodes
 // (beasts) up at once> lap <seconds a sweep of its nodes takes> gain|yield <per sweep> [levels <min>-<max>]
-// [only <conditions>] [live] [starter] respawn <seconds> at <x,y> … dots <x,y> …` (docs/GUIDE_FORMAT.md,
-// "Gathering areas"): `near` for open ground named after the subzone nearest it, `levels` the beasts' levels
-// (Skinning), `starter` for a starting area's own, `at` its outline, `dots` its node spots.
+// [only <conditions>] [live] [starter] respawn <seconds> [skill <rank>] [nodes "<kind>,<kind>"] [beasts <npc>:<n>,…]
+// at <x,y> …` (docs/GUIDE_FORMAT.md, "Gathering areas"): `near` for open ground named after the subzone nearest it,
+// `levels` the beasts' levels (Skinning), `starter` for a starting area's own, `skill` the rank it asks (a water's),
+// `nodes` the node kinds the step gathers there (their spawn markers), `beasts` the creatures it skins there, `at` its
+// outline.
 function areaLine(ctx, rec) {
 	const pt = (p) => `${fmt(p.x)},${fmt(p.y)}`;
 	const words = [`  area ${zoneName(ctx, rec.map)}`, `"${rec.name}"`];
@@ -474,7 +510,10 @@ function areaLine(ctx, rec) {
 	if (rec.live) words.push('live');
 	if (rec.starter) words.push('starter');
 	if (rec.respawn) words.push(`respawn ${rec.respawn}`);
-	words.push('at', ...rec.poly.map(pt), 'dots', ...rec.dots.map(pt));
+	if (rec.skill) words.push(`skill ${rec.skill}`);
+	if (rec.nodes) words.push(`nodes "${rec.nodes.join(',')}"`);
+	if (rec.beasts) words.push(`beasts ${rec.beasts.map((b) => `${b.npc}:${b.count}`).join(',')}`);
+	words.push('at', ...rec.poly.map(pt));
 	return words.join(' ');
 }
 
@@ -635,7 +674,7 @@ function gatherAreas(ctx) {
 				const all = sweep.reduce((s, x) => s + x.count, 0);
 				for (const x of sweep) {
 					if (x.count < all / 20) continue;
-					out.push({ item: x.item, kind: KIND[prof.file], skill: [e.from, e.to], factions: l.factions, picked: own.has(l.area), rec: areaRecord(ctx, prof, l, 'yield', Math.round(x.count * 10) / 10) });
+					out.push({ item: x.item, kind: KIND[prof.file], skill: [e.from, e.to], factions: l.factions, picked: own.has(l.area), rec: areaRecord(ctx, prof, l, 'yield', Math.round(x.count * 10) / 10, { item: x.item }) });
 				}
 			}
 		}

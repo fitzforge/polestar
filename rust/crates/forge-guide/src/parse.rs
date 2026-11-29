@@ -857,16 +857,17 @@ fn parse_loop_candidate(lex: &Lex, ln: f64, cx: &mut Cx) -> Option<V> {
 }
 
 /// The words of an `area <zone> "<name>" …` line after its name.
-const AREA_WORDS: [&str; 15] = ["near", "lvl", "count", "lap", "gain", "yield", "levels", "items", "only", "live", "starter", "respawn", "skill", "nodes", "at"];
-const AREA_USAGE: &str = "usage: area <zone> \"<name>\" [near] lvl <level> count <nodes> lap <seconds> gain|yield <per sweep> [levels <min>-<max>] [items <id,id>] [only <conditions>] [live] [starter] [respawn <seconds>] [skill <rank>] [nodes \"<kind>,<kind>\"] at <x,y> <x,y> <x,y> …";
+const AREA_WORDS: [&str; 16] = ["near", "lvl", "count", "lap", "gain", "yield", "levels", "items", "only", "live", "starter", "respawn", "skill", "nodes", "beasts", "at"];
+const AREA_USAGE: &str = "usage: area <zone> \"<name>\" [near] lvl <level> count <nodes> lap <seconds> gain|yield <per sweep> [levels <min>-<max>] [items <id,id>] [only <conditions>] [live] [starter] [respawn <seconds>] [skill <rank>] [nodes \"<kind>,<kind>\"] [beasts <npc>:<count>,…] at <x,y> <x,y> <x,y> …";
 
 /// `area <zone or map <uiMapID>> "<name>" [near] lvl <level> count <nodes> lap <seconds> gain|yield <per sweep>
 /// [levels <min>-<max>] [items <id,id>] [only <conditions>] [live] [starter] [respawn <seconds>] [skill <rank>]
-/// [nodes "<kind>,<kind>"] at <x,y> <x,y> <x,y> …`: a gathering area a `skill` or `collect` goal of its step may pick
-/// at runtime (docs/GUIDE_FORMAT.md, "Gathering areas"; parse.js parseAreaCandidate). `near`: the name is the
-/// subzone nearest open ground; `skill`: the profession rank it asks (a water's, where no fish get away); `nodes`: the
-/// node kinds the step gathers there (their spawn markers); `at`: its outline (three corners or more); points in the
-/// Era frame unless `live`.
+/// [nodes "<kind>,<kind>"] [beasts <npc>:<count>,…] at <x,y> <x,y> <x,y> …`: a gathering area a `skill` or `collect`
+/// goal of its step may pick at runtime (docs/GUIDE_FORMAT.md, "Gathering areas"; parse.js parseAreaCandidate).
+/// `near`: the name is the subzone nearest open ground; `skill`: the profession rank it asks (a water's, where no fish
+/// get away); `nodes`: the node kinds the step gathers there (their spawn markers); `beasts`: the creatures it skins
+/// there, how many of each, most first; `at`: its outline (three corners or more); points in the Era frame unless
+/// `live`.
 fn parse_area_candidate(lex: &Lex, ln: f64, cx: &mut Cx) -> Option<V> {
 	let toks = &lex.tokens;
 	let usage = Some(AREA_USAGE);
@@ -937,6 +938,16 @@ fn parse_area_candidate(lex: &Lex, ln: f64, cx: &mut Cx) -> Option<V> {
 					return None;
 				};
 				out.set("levels", arr![str_to_num(a), str_to_num(b)]);
+				i += 1;
+			}
+			"beasts" => {
+				let parts: Vec<&str> = toks.get(i).filter(|t| !t.quoted).map(|t| t.text.split(',').collect()).unwrap_or_default();
+				let ok = |p: &&str| p.split_once(':').is_some_and(|(a, b)| is_int(a) && is_int(b) && str_to_num(a) > 0.0);
+				if parts.is_empty() || !parts.iter().all(ok) {
+					cx.err(ln, "`beasts` in `area` needs <npc>:<count>[,<npc>:<count>…]", usage);
+					return None;
+				}
+				out.set("beasts", parts.join(","));
 				i += 1;
 			}
 			"items" => {

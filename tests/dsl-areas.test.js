@@ -49,6 +49,14 @@ test('`nodes` takes the kinds in quotes; `dots` is no word of an area line', () 
 	assert.match(errors(['  area Elwynn Forest "X" lvl 3 count 1 lap 3 gain 1 skill 0 at 1,1 2,2 3,3', '  skill Mining 50']), /`skill` in `area` needs a positive number/);
 });
 
+test('a skinning area names its creatures (`beasts <npc>:<count>,…`, most first) for the window and the markers', () => {
+	const r = compile(guideText(['step Skin', '  area Durotar "Razormane Grounds" lvl 6 count 138 lap 300 gain 3 levels 6-9 beasts 3121:62,3099:40 at 40,40 50,40 45,50', '  skill Skinning 50']));
+	assert.deepEqual(r.errors, [], r.text);
+	assert.equal(goalsOf(r)[0].candidates[0].beasts, '3121:62,3099:40');
+	const errors = compile(guideText(['step S', '  area Durotar "X" lvl 3 count 1 lap 3 gain 1 beasts tigers at 1,1 2,2 3,3', '  skill Skinning 50'])).errors.join('\n');
+	assert.match(errors, /`beasts` in `area` needs <npc>:<count>/);
+});
+
 test('a loop line no longer takes `starter` or `respawn`: those are an area\'s', () => {
 	const errors = compile(guideText(['step S', '  loop Elwynn Forest lvl 2 lap 300 gain 2.5 starter at 40,40 45,45', '  skill Mining 50'])).errors.join('\n');
 	assert.match(errors, /unexpected "starter" in `loop`/);
