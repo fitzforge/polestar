@@ -311,7 +311,8 @@ emit({ gathered = gathered, bought = bought, line = Nodes.StepLine(1) or false }
 
 // Fitz's try12 (a Tauren at Red Cloud Mesa, 12/140 Copper Ore): the area read "13 veins" over a carpet of spawn markers,
 // and "mined out" after a while of standing still. An area counts the spawns its markers show inside its outline
-// (Nav/Nodes.lua SpawnsIn over the merged spawn data), and it is mined out only once every one of them was passed.
+// (Nav/Nodes.lua SpawnsIn over the merged spawn data); it is mined out once 70% of them were passed within the
+// minimap's tracking reach (Main, try12.1) and nothing was gathered there for 3 minutes.
 const decoded = (v) => (Math.round((v / 100) * 3599) / 3599) * 100;
 const gridPts = (n, x0, y0, x1, y1) => {
 	const side = Math.ceil(Math.sqrt(n));
@@ -330,24 +331,44 @@ emit({ count = v and v.list[1] and v.list[1].count or false })`);
 	assert.equal(out.count, want, 'the Copper and Poor Copper spawns inside Red Cloud Mesa\'s outline (its line says count 3)');
 });
 
-test('mined out: never while spawns inside the area are unchecked; once every one was passed and nothing gathered, it offers the next area', () => {
+test('mined out: 70% of the area\'s spawns passed within the minimap\'s reach and nothing gathered for 3 minutes; a pass counts for one respawn time', () => {
 	// Red Cloud Mesa and a second, smaller area to offer next.
 	const two = `{ id = "test/mining2", pack = "test", title = "Mining", minLevel = 1, maxLevel = 60, category = "Professions",
 	sections = { { skill = "Mining", skillLine = 186, from = 1, to = 300 } },
 	steps = { { title = "Mine 140 Copper Ore", section = 1, goals = {
 		{ t = "collect", item = 2770, itemName = "Copper Ore", count = 140, gather = { rank = 1, skill = "Mining", skillLine = 186 },
-			candidates = { ${area('Red Cloud Mesa', 'yield = 9, items = "2770,2835", nodes = "Copper Vein,Poor Copper Vein"')},
+			candidates = { ${area('Red Cloud Mesa', 'yield = 9, items = "2770,2835", nodes = "Copper Vein,Poor Copper Vein", respawn = 300')},
 				{ map = 1412, x = 30, y = 30, faction = "AH", lvl = { min = 1, max = 1 }, lap = 300, count = 2, area = "Thunder Bluff", yield = 1, items = "2770", nodes = "Copper Vein", poly = "29,29;31,29;31,31;29,31" } } } } } } }`;
-	const out = run(`Polestar.RegisterGuide(${two})
+	// Zoomed in (133 yd across), the minimap shows a corner of the 410 x 274 yd area at a time.
+	const setup = `Polestar.RegisterGuide(${two})
+stub.minimapZoom = 5
 open({ "test/mining2" }, "test/mining2")
 local r = {}
-stub.advance(600); r.still = E.AreaChoices(1, 1).out or false -- standing at 44,82 for ten minutes
-for y = 78.5, 85.5, 1.5 do
-	for x = 40.5, 47.5, 1 do w.moveTo(1412, x, y); stub.advance(0.6) end
+local function out() return E.AreaChoices(1, 1).out or false end
+local function sweep(x1)
+	for y = 78.5, 85.5, 1.5 do
+		for x = 40.5, x1, 1 do w.moveTo(1412, x, y); stub.advance(0.6) end
+	end
+	w.moveTo(1412, 44, 82); stub.advance(0.6)
 end
-w.moveTo(1412, 44, 82); stub.advance(0.6)
-r.swept = E.AreaChoices(1, 1).out or false
+`;
+	const out = run(`${setup}
+stub.advance(600); r.still = out() -- standing at 44,82 for ten minutes
+sweep(43.5) -- the western half
+stub.advance(240); r.half = out()
+w.addItem(2770, 1); stub.advance(0.6) -- a vein
+sweep(47.5)
+stub.advance(120); r.soon = out()
+stub.advance(70); r.quiet = out()
 emit(r)`);
-	assert.equal(out.still, false, 'ten minutes standing still, most spawns unchecked: not mined out');
-	assert.ok(out.swept && out.swept.name === 'Red Cloud Mesa', `every spawn passed, nothing gathered: ${JSON.stringify(out.swept)}`);
+	assert.equal(out.still, false, 'ten minutes standing still, most spawns out of the minimap\'s reach: not mined out');
+	assert.equal(out.half, false, 'half the area looked over: not mined out');
+	assert.equal(out.soon, false, 'all looked over, but two and a half minutes since the last gather: not yet');
+	assert.ok(out.quiet && out.quiet.name === 'Red Cloud Mesa', `all looked over, nothing gathered for 3 minutes: ${JSON.stringify(out.quiet)}`);
+	const late = run(`${setup}
+sweep(47.5)
+stub.advance(200); w.addItem(2770, 1); stub.advance(0.6) -- a vein after all, more than three minutes after the sweep
+stub.advance(250); r.expired = out() -- quiet for 4 minutes, but the sweep is older than the respawn time now
+emit(r)`);
+	assert.equal(late.expired, false, 'the passes older than the area\'s respawn count no more: not mined out');
 });

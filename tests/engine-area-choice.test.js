@@ -113,6 +113,21 @@ test('a level 3 Tauren on Red Cloud Mesa gets Red Cloud Mesa first, and no Durot
 	assert.deepEqual(out.names, ['Red Cloud Mesa', 'Skywatcher Plateau']);
 });
 
+test('another race\'s starting area is never offered, even standing in it and on a safe trip; its own races get it', () => {
+	// Main, try12.1: a level 3 Tauren at Red Cloud Mesa was offered the Valley of Trials.
+	const at = { level: 3, at: [1411, 45, 67] }; // inside the Valley of Trials, on Durotar
+	const tauren = engine([VALLEY, RED_CLOUD], { ...at, race: 'Tauren' });
+	const undead = engine([VALLEY], { ...at, race: 'Scourge' });
+	const orc = engine([VALLEY], { ...at, race: 'Orc' });
+	const troll = engine([VALLEY], { ...at, race: 'Troll' });
+	assert.ok(!tauren.names.includes('Valley of Trials'), `a Tauren never gets the Orcs' and Trolls' Valley: ${tauren.names}`);
+	assert.deepEqual(undead.names, [], 'nor a Forsaken');
+	assert.deepEqual(orc.names, ['Valley of Trials'], 'an Orc does');
+	assert.deepEqual(troll.names, ['Valley of Trials'], 'and a Troll');
+	const home = engine([RED_CLOUD], { level: 3, at: [1412, 45, 84], race: 'Orc' });
+	assert.deepEqual(home.names, [], 'an Orc never gets the Tauren\'s Red Cloud Mesa');
+});
+
 test('a level 3 Tauren is never offered another continent\'s starting area (Deathknell by zeppelin), only its other areas', () => {
 	const DEATHKNELL = withMiddle(area(1420, 'Deathknell', 1, box(30, 60, 40, 70), ', starter = true'));
 	const BRILL = withMiddle(area(1420, 'Brill', 1, box(55, 50, 65, 60)));
@@ -163,9 +178,10 @@ test('safe level: no area above the character; with none, the level the first op
 });
 
 test('trip safety: an area only reached through zones well above the character is none of theirs', () => {
-	const low = engine([VALLEY], { level: 3, at: [1412, 45, 84] });
+	// An Orc in Mulgore: the Valley of Trials is theirs, the trip decides.
+	const low = engine([VALLEY], { level: 3, at: [1412, 45, 84], race: 'Orc' });
 	assert.deepEqual(low.names, [], 'the Valley lies 10k yards across creatures of 10 and more');
-	const later = engine([VALLEY], { level: 9, at: [1412, 45, 84] });
+	const later = engine([VALLEY], { level: 9, at: [1412, 45, 84], race: 'Orc' });
 	assert.deepEqual(later.names, ['Valley of Trials'], 'at 9 the Barrens (from 10) are within reach');
 });
 

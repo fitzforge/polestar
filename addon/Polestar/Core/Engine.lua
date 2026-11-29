@@ -3348,6 +3348,8 @@ local function pickFor(goal)
 	local rank = areaGoal and Own.gatherRank(goal) or 0
 	for i, c in ipairs(goal.candidates) do
 		local usable = Guides.CandidateMatches(c, player)
+		-- Another race's starting area is never theirs (Main, try12.1: a level 3 Tauren was offered the Valley of Trials).
+		if usable and areaGoal and not Own.starterHome(c) then usable = false end
 		if usable and (loopGoal or areaGoal) and Own.loopLevel(c) > level then
 			local l = Own.loopLevel(c)
 			if not safeFrom or l < safeFrom then safeFrom, safeMap = l, c.map end
@@ -3685,16 +3687,30 @@ Own.LOOP_KEEP = 0.5
 -- subzone (its `aid`: Fitz, 0.4.4, "the region IS the game's subzone"), or for open ground (`near`, or an area with
 -- no subzone) within AREA_NEAR yards of its outline (the spread of its nodes); out of it again only AREA_BORDER yards
 -- past where they last were in it (no flapping at the border). Outside, the arrow leads into it the fastest way
--- (Own.areaEntry), looked for again each AREA_ENTRY_MOVE yards the player moves; inside it rests. Mined out:
--- inside it with nothing gathered for the area's respawn times AREA_IDLE seconds (AREA_IDLE_MIN to AREA_IDLE_MAX;
--- the builder's `respawn`, else AREA_RESPAWN's), and every spawn its markers show inside it (Own.areaSpawnsOf: the
--- merged spawn data, ns.NodeData) passed within AREA_CHECK yards (the minimap's reach zoomed in: Find Minerals would
--- show one up there) since its respawn time: a carpet of spawns is never "mined out" while some lie unchecked
--- (Fitz, try12: Red Cloud Mesa "mined out" at 12/140, a 2-vein Thunder Bluff offered next). The window offers the
--- next area; that holds until something is gathered there again or another area is picked.
+-- (Own.areaEntry), looked for again each AREA_ENTRY_MOVE yards the player moves; inside it rests. Mined out: with
+-- the spawns its markers show inside it (Own.areaSpawnsOf: the merged spawn data, ns.NodeData), AREA_COVER of them
+-- passed within the minimap's tracking reach since its respawn time (Own.areaChecked) and nothing gathered there for
+-- AREA_QUIET seconds (Main, try12.1: "every spawn passed" was out of reach on a carpet of 140); without spawn data,
+-- nothing gathered for the area's respawn times AREA_IDLE seconds (AREA_IDLE_MIN to AREA_IDLE_MAX; the builder's
+-- `respawn`, else AREA_RESPAWN's). The window offers the next area; that holds until something is gathered there
+-- again or another area is picked.
 Own.STARTER_BAND, Own.AREA_HOME = 5, 0.5
+-- The starting zones by race (UnitRace's race file, Guides.NormRace): a `starter` area there is only for its races,
+-- whatever their faction's `only` says (the builder marks every area of a starting zone `starter`). Skyborne leave
+-- Zephras Isle for the Night Elves' and the Tauren's homes (classrewards' `starts`), their side's `only` picking one.
+-- A starting zone not listed keeps its `only`.
+Own.STARTER_ZONES = {
+	[1429] = { human = true }, [1426] = { dwarf = true, gnome = true }, [1438] = { nightelf = true, skyborne = true },
+	[1411] = { orc = true, troll = true }, [1412] = { tauren = true, skyborne = true }, [1420] = { undead = true },
+	[2521] = { skyborne = true },
+}
+function Own.starterHome(c)
+	local races = c.starter and Own.STARTER_ZONES[c.map]
+	return not races or races[Guides.NormRace(player.race)] == true
+end
 Own.AREA_BORDER, Own.AREA_ENTRY_MOVE, Own.AREA_INSET, Own.AREA_NEAR = 15, 150, 8, 150
-Own.AREA_IDLE, Own.AREA_IDLE_MIN, Own.AREA_IDLE_MAX, Own.AREA_CHECK = 0.6, 150, 420, 80
+Own.AREA_IDLE, Own.AREA_IDLE_MIN, Own.AREA_IDLE_MAX = 0.6, 150, 420
+Own.AREA_COVER, Own.AREA_QUIET, Own.AREA_TRACK = 0.7, 180, 200
 Own.AREA_RESPAWN = { [186] = 300, [182] = 300, [393] = 300, [356] = 300 }
 -- Whether the trip to an area is safe for the character (Polestar 0.4.4: a level 3 Tauren on Red Cloud Mesa was
 -- sent to Durotar's loop across the Barrens, 10.3k yd through creatures of 10-20): every zone the straight way
@@ -3825,7 +3841,7 @@ function Own.areaWant(goal, c)
 end
 
 -- The spawns the markers show inside area c's outline (Nav.nodes.SpawnsIn over the merged spawn data): { n, x, y,
--- seen = { [i] = GetTime() the player last passed within AREA_CHECK yards } }, read once per area; nil while the data
+-- seen = { [i] = GetTime() the player last passed within the tracking reach } }, read once per area; nil while the data
 -- or its maps' frames are not there yet (the builder's `count` stands in, Own.areaCount).
 Own.areaSpawns = setmetatable({}, { __mode = "k" })
 function Own.areaSpawnsOf(goal, c)
@@ -3845,20 +3861,24 @@ function Own.areaCount(goal, c)
 	return s and s.n or tonumber(c.count)
 end
 
--- Marks area c's spawns within AREA_CHECK yards of the player (pc, px, py) as passed now, and says whether any is
--- still unchecked: never passed, or passed longer ago than the area's respawn (it may be up again). True without spawn
--- data (the idle time alone decides then).
+-- Marks area c's spawns within the tracking reach of the player (pc, px, py) as passed now, and says whether the
+-- player has looked over the area: AREA_COVER of its spawns passed within the reach since its respawn time (a pass
+-- older than that counts no more: the node may be up again). The reach is the minimap's own (Pins.MinimapView, where
+-- Find Minerals and Find Herbs show their dots), else AREA_TRACK yards. True without spawn data (the idle time alone
+-- decides then).
 function Own.areaChecked(goal, c, pc, px, py, now)
 	local s = Own.areaSpawnsOf(goal, c)
 	local w = Own.areaWorld(c)
 	if not (s and w) then return true end
-	local r2, back, all = Own.AREA_CHECK ^ 2, tonumber(c.respawn) or Own.AREA_RESPAWN[Own.gatherLine(goal) or 0] or 300, true
+	local P = ns.Pins
+	local reach = P and P.MinimapView and P.MinimapView() or Own.AREA_TRACK
+	local r2, back, passed = reach ^ 2, tonumber(c.respawn) or Own.AREA_RESPAWN[Own.gatherLine(goal) or 0] or 300, 0
 	for i = 1, s.n do
 		if pc == w.c and (s.x[i] - px) ^ 2 + (s.y[i] - py) ^ 2 <= r2 then s.seen[i] = now end
 		local t = s.seen[i]
-		if not t or now - t > back then all = false end
+		if t and now - t <= back then passed = passed + 1 end
 	end
-	return all
+	return passed >= s.n * Own.AREA_COVER
 end
 
 Own.areaOn = setmetatable({}, { __mode = "k" }) -- goal -> its current area
@@ -4069,7 +4089,8 @@ function Own.areaTick(goal, pc, px, py)
 		end
 		local since = math.max(Own.areaGather[goal] or 0, Own.areaEnter[goal] or 0)
 		local checked = Own.areaChecked(goal, c, pc, px, py, now)
-		if Own.areaOut[goal] ~= c and checked and now - since >= Own.areaIdle(goal, c) then
+		local quiet = Own.areaSpawnsOf(goal, c) and Own.AREA_QUIET or Own.areaIdle(goal, c)
+		if Own.areaOut[goal] ~= c and checked and now - since >= quiet then
 			Own.areaOut[goal] = c
 			changed = true
 		end
