@@ -8059,14 +8059,16 @@ test("Fitz's report (#1149): a goto before a kill or collect in a written guide 
 });
 
 // #1149 (Corin's Crossing): the step's goto pointed at Nathanos's camp (26.5,74.7), far west of the town where
-// Living Rot drops. The town's point lives in the seed now, so every Forge build writes it.
+// Living Rot drops. The town's point lives in the seed now, so every Forge build writes it; it counts within 150 yd,
+// the town's edge, where the tip sends players to fight (#4645).
 test("Fitz's report (#1149): Eastern Plaguelands' Corin's Crossing step leads to the town, in the guide and its seed", () => {
 	const rel = 'forever/horde/50-60/05-eastern-plaguelands.guide';
 	for (const file of [path.join(OFFICIAL_DIR, rel), path.join(__dirname, '..', 'forge', 'seed', 'guides', rel)]) {
 		const text = fs.readFileSync(file, 'utf8');
 		const step = text.split(/\n(?=step )/).find((s) => s.startsWith("step Corin's Crossing\n"));
 		assert.ok(step, `${file}: a Corin's Crossing step`);
-		assert.match(step, /\n\s+goto 52\.3,58\.2 "Corin's Crossing" live\n/, `${file}: the goto is the town`);
+		assert.match(step, /\n\s+goto 52\.3,58\.2 r 150 "Corin's Crossing" live\n/, `${file}: the goto is the town, reached at its edge`);
+		assert.match(step, /\n\s+kill 8530 quest 5211 optional /, `${file}: the spirit kills carry Defenders of Darrowshire (#4644)`);
 		assert.doesNotMatch(step, /goto 26\.5,74\.7/, `${file}: not Nathanos's camp`);
 	}
 });
