@@ -228,14 +228,15 @@ local m = E.KindModel("disenchant", view, "profession")
 local f = GF.RegionFrame("disenchant")
 local head = f.Goal
 emit({ count = m.count, more = m.more, current = m.current, covers = m.covers, rows = rows(), person = GF.parts.person:IsShown(), bar = head.psBar and head.psBar:IsShown() or false,
-	countCol = head.psCountText or false, pick = f.Picks and f.Picks[1] and f.Picks[1]:IsShown() and f.Picks[1].Text:GetText() or false })`);
+	countCol = head.psCountText or false, pick = f.Picks and f.Picks[1] and f.Picks[1]:IsShown() and f.Picks[1].Text:GetText() or false, whereTip = head.psWhereTip or false })`);
 	assert.deepEqual([out[0].count, out[0].more, out[0].current], [3, 0, 'disenchant']);
 	assert.deepEqual(out[0].covers, [1, 2, 3]);
 	assert.equal(out[0].person, false, 'the region stands for every goal of the step');
 	// The step's action, not the skill again (the skill line above says it): the title's words, the count, no bar.
 	assert.equal(out[0].rows[0].text, 'Disenchant green items');
 	assert.equal(out[0].countCol, '4/20', 'the count in its column');
-	assert.equal(out[0].rows[0].sub, 'Disenchant: Professions tab (K by default)');
+	assert.equal(out[0].rows[0].sub, false, 'where the spell is goes in the tooltip');
+	assert.equal(out[0].whereTip, 'Disenchant: Professions tab (K by default)');
 	assert.equal(out[0].pick, 'Pick one way');
 	assert.equal(out[0].bar, false);
 	assert.deepEqual(out[0].rows.slice(1), [
