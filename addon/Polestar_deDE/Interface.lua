@@ -390,12 +390,12 @@
 --   Southwest %s
 --   West %s
 --   Northwest %s
---   Mine %s and gather %s
+--   Gather %s and mine %s
 --   %s, %s and %d more
---   %d veins and herbs
---   No safe veins or herbs yet
---   Ore and herb
---   Veins and herbs show on your minimap
+--   %d herbs and veins
+--   No safe herbs or veins yet
+--   Herb and ore
+--   Herbs and veins show on your minimap
 -- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
 -- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
 -- and take its key off this list.
@@ -863,7 +863,7 @@ L["Roam near %s, %s, for herbs"] = "Streif nahe %s, %s, nach Kräutern"
 L["Roam near %s, %s, for ore"] = "Streif nahe %s, %s, nach Erz"
 L["Herbs show on your minimap"] = "Kräuter zeigen sich auf deiner Minikarte"
 L["Veins show on your minimap"] = "Vorkommen zeigen sich auf deiner Minikarte"
-L["Veins and herbs show on your minimap"] = "Vorkommen und Kräuter zeigen sich auf deiner Minikarte"
+L["Herbs and veins show on your minimap"] = "Kräuter und Vorkommen zeigen sich auf deiner Minikarte"
 
 -- Nav/Layers.lua
 L["%s spawns hidden"] = "%s-Fundorte ausgeblendet"
@@ -5712,7 +5712,7 @@ L["Craft %s"] = "%s herstellen"
 L["Get %s"] = "%s besorgen"
 L["Mine %s"] = "%s abbauen"
 L["Gather %s"] = "%s sammeln"
-L["Mine %s and gather %s"] = "%s abbauen und %s sammeln"
+L["Gather %s and mine %s"] = "%s sammeln und %s abbauen"
 L["%s, %s and %d more"] = "%s, %s und %d weitere"
 L["Skin %s"] = "%s häuten"
 L["Pick one way"] = "Wähle einen Weg"
@@ -5774,7 +5774,7 @@ L["%d beasts"] = "%d Wildtiere"
 L["%d herbs"] = "%d Kräuter"
 L["%d pools"] = "%d Schwärme"
 L["%d veins"] = "%d Vorkommen"
-L["%d veins and herbs"] = "%d Vorkommen und Kräuter"
+L["%d herbs and veins"] = "%d Kräuter und Vorkommen"
 L["About %s"] = "Etwa %s"
 L["1 beast, level %d-%d"] = "1 Wildtier, Stufe %d-%d"
 L["1 beast, level %d"] = "1 Wildtier, Stufe %d"
@@ -5787,7 +5787,7 @@ L["No safe water yet"] = "Noch kein sicheres Gewässer"
 L["No safe herbs yet"] = "Noch keine sicheren Kräuter"
 L["No safe beasts yet"] = "Noch keine sicheren Wildtiere"
 L["No safe veins yet"] = "Noch keine sicheren Vorkommen"
-L["No safe veins or herbs yet"] = "Noch keine sicheren Vorkommen oder Kräuter"
+L["No safe herbs or veins yet"] = "Noch keine sicheren Kräuter oder Vorkommen"
 L["%s from level %d"] = "%s ab Stufe %d"
 L["from level %d"] = "ab Stufe %d"
 -- L["Click to pick it"] = ""
@@ -5803,7 +5803,7 @@ L["Near %s, %s"] = "Nahe %s, %s"
 L["%s spawns on your map and minimap"] = "%s-Fundorte auf deiner Karte und Minikarte"
 L["Ore"] = "Erz"
 L["Herb"] = "Kräuter"
-L["Ore and herb"] = "Erz und Kräuter"
+L["Herb and ore"] = "Kräuter und Erz"
 L["Beast"] = "Wildtier"
 L["%s spawns on your map"] = "%s-Fundorte auf deiner Karte"
 

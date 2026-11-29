@@ -616,12 +616,12 @@
 --   Southwest %s
 --   West %s
 --   Northwest %s
---   Mine %s and gather %s
+--   Gather %s and mine %s
 --   %s, %s and %d more
---   %d veins and herbs
---   No safe veins or herbs yet
---   Ore and herb
---   Veins and herbs show on your minimap
+--   %d herbs and veins
+--   No safe herbs or veins yet
+--   Herb and ore
+--   Herbs and veins show on your minimap
 -- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
 -- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
 -- and take its key off this list.
@@ -1128,7 +1128,7 @@ L["Roam near %s, %s, for herbs"] = "%2$s, %1$s 근처를 돌며 약초를 찾으
 L["Roam near %s, %s, for ore"] = "%2$s, %1$s 근처를 돌며 광석을 찾으십시오"
 L["Herbs show on your minimap"] = "약초가 미니맵에 표시됩니다"
 L["Veins show on your minimap"] = "광맥이 미니맵에 표시됩니다"
-L["Veins and herbs show on your minimap"] = "광맥과 약초가 미니맵에 표시됩니다"
+L["Herbs and veins show on your minimap"] = "약초와 광맥이 미니맵에 표시됩니다"
 
 -- Nav/Layers.lua
 L["%s spawns hidden"] = "%s 생성 위치 숨김"
@@ -5942,7 +5942,7 @@ L["Craft %s"] = "%s 제작"
 L["Get %s"] = "%s 구하기"
 L["Mine %s"] = "%s 채광"
 L["Gather %s"] = "%s 채집"
-L["Mine %s and gather %s"] = "%s 채광 및 %s 채집"
+L["Gather %s and mine %s"] = "%s 채집 및 %s 채광"
 L["%s, %s and %d more"] = "%s, %s 외 %d개"
 L["Skin %s"] = "%s 무두질"
 L["Pick one way"] = "방법 하나를 고르세요"
@@ -6004,7 +6004,7 @@ L["%d beasts"] = "야수 %d마리"
 L["%d herbs"] = "약초 %d개"
 L["%d pools"] = "물고기 떼 %d개"
 L["%d veins"] = "광맥 %d개"
-L["%d veins and herbs"] = "광맥 및 약초 %d개"
+L["%d herbs and veins"] = "약초 및 광맥 %d개"
 L["About %s"] = "약 %s"
 L["1 beast, level %d-%d"] = "야수 1마리, 레벨 %d-%d"
 L["1 beast, level %d"] = "야수 1마리, 레벨 %d"
@@ -6017,7 +6017,7 @@ L["No safe water yet"] = "아직 안전한 물가 없음"
 L["No safe herbs yet"] = "아직 안전한 약초 없음"
 L["No safe beasts yet"] = "아직 안전한 야수 없음"
 L["No safe veins yet"] = "아직 안전한 광맥 없음"
-L["No safe veins or herbs yet"] = "아직 안전한 광맥이나 약초 없음"
+L["No safe herbs or veins yet"] = "아직 안전한 약초나 광맥 없음"
 L["%s from level %d"] = "%s: 레벨 %d부터"
 L["from level %d"] = "레벨 %d부터"
 -- L["Click to pick it"] = ""
@@ -6033,7 +6033,7 @@ L["Near %s, %s"] = "%2$s, %1$s 근처"
 L["%s spawns on your map and minimap"] = "%s 생성 위치가 지도와 미니맵에 표시됨"
 L["Ore"] = "광석"
 L["Herb"] = "약초"
-L["Ore and herb"] = "광석 및 약초"
+L["Herb and ore"] = "약초 및 광석"
 L["Beast"] = "야수"
 L["%s spawns on your map"] = "%s 생성 위치가 지도에 표시됨"
 

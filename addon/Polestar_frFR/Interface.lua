@@ -628,12 +628,12 @@
 --   Southwest %s
 --   West %s
 --   Northwest %s
---   Mine %s and gather %s
+--   Gather %s and mine %s
 --   %s, %s and %d more
---   %d veins and herbs
---   No safe veins or herbs yet
---   Ore and herb
---   Veins and herbs show on your minimap
+--   %d herbs and veins
+--   No safe herbs or veins yet
+--   Herb and ore
+--   Herbs and veins show on your minimap
 -- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
 -- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
 -- and take its key off this list.
@@ -1140,7 +1140,7 @@ L["Roam near %s, %s, for herbs"] = "Parcourez les environs de %s, %s, à la rech
 L["Roam near %s, %s, for ore"] = "Parcourez les environs de %s, %s, à la recherche de minerai"
 L["Herbs show on your minimap"] = "Les herbes apparaissent sur votre minicarte"
 L["Veins show on your minimap"] = "Les filons apparaissent sur votre minicarte"
-L["Veins and herbs show on your minimap"] = "Les filons et les herbes apparaissent sur votre minicarte"
+L["Herbs and veins show on your minimap"] = "Les herbes et les filons apparaissent sur votre minicarte"
 
 -- Nav/Layers.lua
 L["%s spawns hidden"] = "Points d'apparition de %s masqués"
@@ -5954,7 +5954,7 @@ L["Craft %s"] = "Fabriquer %s"
 L["Get %s"] = "Obtenir %s"
 L["Mine %s"] = "Miner %s"
 L["Gather %s"] = "Cueillir %s"
-L["Mine %s and gather %s"] = "Miner %s et cueillir %s"
+L["Gather %s and mine %s"] = "Cueillir %s et miner %s"
 L["%s, %s and %d more"] = "%s, %s et %d de plus"
 L["Skin %s"] = "Dépecer %s"
 L["Pick one way"] = "Choisis une façon"
@@ -6016,7 +6016,7 @@ L["%d beasts"] = "%d bêtes"
 L["%d herbs"] = "%d herbes"
 L["%d pools"] = "%d bancs"
 L["%d veins"] = "%d filons"
-L["%d veins and herbs"] = "%d filons et herbes"
+L["%d herbs and veins"] = "%d herbes et filons"
 L["About %s"] = "Environ %s"
 L["1 beast, level %d-%d"] = "1 bête, niveau %d-%d"
 L["1 beast, level %d"] = "1 bête, niveau %d"
@@ -6029,7 +6029,7 @@ L["No safe water yet"] = "Pas encore d'eau sûre"
 L["No safe herbs yet"] = "Pas encore d'herbes sûres"
 L["No safe beasts yet"] = "Pas encore de bêtes sûres"
 L["No safe veins yet"] = "Pas encore de filons sûrs"
-L["No safe veins or herbs yet"] = "Pas encore de filons ni d'herbes sûrs"
+L["No safe herbs or veins yet"] = "Pas encore d'herbes ni de filons sûrs"
 L["%s from level %d"] = "%s dès le niveau %d"
 L["from level %d"] = "dès le niveau %d"
 -- L["Click to pick it"] = ""
@@ -6045,7 +6045,7 @@ L["Near %s, %s"] = "Près de %s, %s"
 L["%s spawns on your map and minimap"] = "Points d'apparition de %s sur votre carte et votre minicarte"
 L["Ore"] = "minerai"
 L["Herb"] = "herbes"
-L["Ore and herb"] = "minerai et herbes"
+L["Herb and ore"] = "herbes et minerai"
 L["Beast"] = "bêtes"
 L["%s spawns on your map"] = "Points d'apparition de %s sur votre carte"
 
