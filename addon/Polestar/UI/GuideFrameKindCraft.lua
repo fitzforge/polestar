@@ -477,6 +477,15 @@ ns.UI.GuideFrame.Part(function(GF)
 		if b:GetFrameLevel() ~= level then b:SetFrameLevel(level) end
 		if not b:IsShown() then b:Show() end
 	end
+	-- Its row gone (Polestar hidden, the window closed, the step changed) while a fight kept it from moving: it goes
+	-- once it can, never waiting over nothing. Hiding Polestar out of combat hides it at once (the row's OnHide).
+	if GF.live then
+		local function settle()
+			if secure and secure:IsShown() and not locked() and not (secure.psSlot and secure.psSlot:IsVisible()) then secure:Hide() end
+		end
+		ns.On("POLESTAR_HIDDEN", settle)
+		ns.RegisterEvent("PLAYER_REGEN_ENABLED", settle)
+	end
 	-- The row's button: built with the row; its text, its spell, shown or not.
 	local function openSlot(parent)
 		local b = CreateFrame("Button", nil, parent)
