@@ -11,8 +11,8 @@ const { runAddon } = require('./helpers/lua');
 // The step as the professions route writes it (skill goal with its words, the Auction House's task, the way out).
 const STEP_GOALS = `{
 	{ t = "skill", skill = "Enchanting", skillLine = 333, level = 20, either = true, text = "Disenchant greens you have", note = "from quests and mobs" },
-	{ t = "task", text = "Buy cheap greens at the Auction House (level 5-15)", either = true, note = "Cheap low-level greens are usually worth it for the dust too." },
-	{ t = "task", text = "Skip: the bracer enchants next get you to 20", either = true } }`;
+	{ t = "task", text = "Buy cheap greens", either = true, note = "Auction House \\194\\183 item level 5-15" },
+	{ t = "task", text = "Skip to the bracer enchants", either = true, note = "They get you to 20" } }`;
 
 // Items: three greens that count (a weapon of item level 8, gloves of 12, a cloak of 18), and every kind that does
 // not (a blue among them: the step breaks greens only).
@@ -240,11 +240,11 @@ emit({ count = m.count, more = m.more, current = m.current, covers = m.covers, r
 	assert.equal(out[0].bar, false);
 	assert.deepEqual(out[0].rows.slice(1), [
 		{ text: 'Disenchant greens you have', sub: '3 in your bags', on: true, button: false },
-		{ text: 'Ironwood Club', sub: 'Next: your item button or step key', on: false, button: false },
+		{ text: 'Ironwood Club', sub: 'Next · click its icon on your screen', on: false, button: false },
 		{ text: 'Bright Gloves', sub: false, on: false, button: false },
 		{ text: 'Azure Cloak', sub: false, on: false, button: false },
-		{ text: 'Buy cheap greens at the Auction House (level 5-15)', sub: 'Cheap low-level greens are usually worth it for the dust too.', on: false, button: 'Guide me' },
-		{ text: 'Skip: the bracer enchants next get you to 20', sub: false, on: false, button: false },
+		{ text: 'Buy cheap greens', sub: 'Auction House · item level 5-15', on: false, button: 'Guide me' },
+		{ text: 'Skip to the bracer enchants', sub: 'They get you to 20', on: false, button: false },
 	]);
 });
 
@@ -260,8 +260,8 @@ emit({ current = E.KindModel("disenchant", view, "profession").current or false,
 	assert.equal(none[0].current, false);
 	assert.deepEqual(none[0].rows.slice(1).map((r) => [r.text, r.sub, r.on]), [
 		['Disenchant greens you have', 'None in your bags  ·  from quests and mobs', false],
-		['Buy cheap greens at the Auction House (level 5-15)', 'Cheap low-level greens are usually worth it for the dust too.', false],
-		['Skip: the bracer enchants next get you to 20', false, false],
+		['Buy cheap greens', 'Auction House · item level 5-15', false],
+		['Skip to the bracer enchants', 'They get you to 20', false],
 	]);
 });
 

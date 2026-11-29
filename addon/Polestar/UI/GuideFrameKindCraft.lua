@@ -1173,7 +1173,7 @@ ns.UI.GuideFrame.Part(function(GF)
 							ig.art = e.icon or (C().ItemIcon and C().ItemIcon(e.item))
 							GF.PaintGoalRow(ir, ig, false)
 							noRadio(ir)
-							local is = k == 1 and L["Next: your item button or step key"] or nil
+							local is = k == 1 and L["Next \194\183 click its icon on your screen"] or nil
 							UI.SetCounted(ir.Sub, is or "")
 							ir.Sub:SetShown(is ~= nil)
 							ir.psEntry, ir.psIndent = e, 32

@@ -5930,7 +5930,7 @@ L["Try near %s, %s, next"] = "Essayez ensuite les environs de %s, %s"
 -- L["Your item button and step key disenchant the first one."] = ""
 -- L["Guide me leads the arrow to the nearest auctioneer."] = ""
 -- L["Click to skip the step."] = ""
--- L["Next: your item button or step key"] = ""
+-- L["Next \194\183 click its icon on your screen"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "Près de %s, %s"
