@@ -577,7 +577,6 @@ step Get 36 Thick Leather
   loop Dustwallow Marsh lvl 41 lap 1000 yield 12.0 r 80 at 32.6,65.1 34.0,71.5 34.2,69.0 35.6,66.4 35.3,61.0 36.4,58.7 39.4,58.7 38.9,53.4 37.3,51.5 34.4,49.5 35.0,55.4 34.8,58.4
   loop Stranglethorn Vale lvl 41 lap 700 yield 7.0 r 80 at 33.1,66.3 32.3,68.4 31.3,66.9 31.7,59.9 32.4,58.0 33.7,63.3 34.7,65.5
   loop Swamp of Sorrows lvl 42 lap 2757 yield 49.6 only Horde r 80 at 70.7,10.0 66.3,9.6 68.2,13.7 69.0,24.4 69.4,33.0 72.1,17.5 75.8,20.8 74.6,25.5 78.0,27.4 84.6,22.3 82.2,16.5 76.9,11.5
-  auction 4304 x36
 
 step Get 40 Scorpid Scales
   when spec 10656
@@ -585,7 +584,6 @@ step Get 40 Scorpid Scales
   tip For 2 Tough Scorpid Breastplates.
   collect 8154 x40 gather Skinning 275
   loop Un'Goro Crater lvl 55 lap 1371 yield 5.8 r 80 at 67.4,15.5 69.1,17.6 70.7,21.4 68.3,21.3 62.5,17.6 64.9,16.8
-  auction 8154 x40
 
 step Get 12 Silken Thread
   when spec 10656
@@ -713,7 +711,6 @@ step Get 10 Thick Leather
   loop Dustwallow Marsh lvl 41 lap 1000 yield 12.0 r 80 at 32.6,65.1 34.0,71.5 34.2,69.0 35.6,66.4 35.3,61.0 36.4,58.7 39.4,58.7 38.9,53.4 37.3,51.5 34.4,49.5 35.0,55.4 34.8,58.4
   loop Stranglethorn Vale lvl 41 lap 700 yield 7.0 r 80 at 33.1,66.3 32.3,68.4 31.3,66.9 31.7,59.9 32.4,58.0 33.7,63.3 34.7,65.5
   loop Swamp of Sorrows lvl 42 lap 2757 yield 49.6 only Horde r 80 at 70.7,10.0 66.3,9.6 68.2,13.7 69.0,24.4 69.4,33.0 72.1,17.5 75.8,20.8 74.6,25.5 78.0,27.4 84.6,22.3 82.2,16.5 76.9,11.5
-  auction 4304 x10
 
 step Hand in Wild Leather Armor
   when spec 10660
@@ -753,7 +750,6 @@ step Get 78 Thick Leather
   loop Dustwallow Marsh lvl 41 lap 1000 yield 12.0 r 80 at 32.6,65.1 34.0,71.5 34.2,69.0 35.6,66.4 35.3,61.0 36.4,58.7 39.4,58.7 38.9,53.4 37.3,51.5 34.4,49.5 35.0,55.4 34.8,58.4
   loop Stranglethorn Vale lvl 41 lap 700 yield 7.0 r 80 at 33.1,66.3 32.3,68.4 31.3,66.9 31.7,59.9 32.4,58.0 33.7,63.3 34.7,65.5
   loop Swamp of Sorrows lvl 42 lap 2757 yield 49.6 only Horde r 80 at 70.7,10.0 66.3,9.6 68.2,13.7 69.0,24.4 69.4,33.0 72.1,17.5 75.8,20.8 74.6,25.5 78.0,27.4 84.6,22.3 82.2,16.5 76.9,11.5
-  auction 4304 x78
 
 step Get 14 Silken Thread
   when spec 10660
@@ -776,7 +772,6 @@ step Get 40 Turtle Scales
   tip For 2 Turtle Scale Breastplates.
   collect 8167 x40 gather Skinning 225
   loop Tanaris lvl 45 lap 900 yield 3.4 r 80 at 45.4,39.2 47.9,39.0 46.9,36.7 45.7,35.1 44.5,36.2 43.4,37.4 42.7,41.3 43.4,43.1 45.2,42.2 46.9,42.1
-  auction 8167 x40
 
 step Get 3 Wildvine
   when spec 10660
@@ -914,7 +909,6 @@ step Get 104 Thick Leather
   loop Dustwallow Marsh lvl 41 lap 1000 yield 12.0 r 80 at 32.6,65.1 34.0,71.5 34.2,69.0 35.6,66.4 35.3,61.0 36.4,58.7 39.4,58.7 38.9,53.4 37.3,51.5 34.4,49.5 35.0,55.4 34.8,58.4
   loop Stranglethorn Vale lvl 41 lap 700 yield 7.0 r 80 at 33.1,66.3 32.3,68.4 31.3,66.9 31.7,59.9 32.4,58.0 33.7,63.3 34.7,65.5
   loop Swamp of Sorrows lvl 42 lap 2757 yield 49.6 only Horde r 80 at 70.7,10.0 66.3,9.6 68.2,13.7 69.0,24.4 69.4,33.0 72.1,17.5 75.8,20.8 74.6,25.5 78.0,27.4 84.6,22.3 82.2,16.5 76.9,11.5
-  auction 4304 x104
 
 step Get 8 Silken Thread
   when spec 10660
@@ -937,7 +931,6 @@ step Get 72 Turtle Scales
   tip For 2 Turtle Scale Helms.
   collect 8167 x72 gather Skinning 225
   loop Tanaris lvl 45 lap 900 yield 3.4 r 80 at 45.4,39.2 47.9,39.0 46.9,36.7 45.7,35.1 44.5,36.2 43.4,37.4 42.7,41.3 43.4,43.1 45.2,42.2 46.9,42.1
-  auction 8167 x72
 
 step Get 4 Wildvine
   when spec 10660
@@ -1053,7 +1046,6 @@ step Get 22 Thick Leather
   loop Dustwallow Marsh lvl 41 lap 1000 yield 12.0 r 80 at 32.6,65.1 34.0,71.5 34.2,69.0 35.6,66.4 35.3,61.0 36.4,58.7 39.4,58.7 38.9,53.4 37.3,51.5 34.4,49.5 35.0,55.4 34.8,58.4
   loop Stranglethorn Vale lvl 41 lap 700 yield 7.0 r 80 at 33.1,66.3 32.3,68.4 31.3,66.9 31.7,59.9 32.4,58.0 33.7,63.3 34.7,65.5
   loop Swamp of Sorrows lvl 42 lap 2757 yield 49.6 only Horde r 80 at 70.7,10.0 66.3,9.6 68.2,13.7 69.0,24.4 69.4,33.0 72.1,17.5 75.8,20.8 74.6,25.5 78.0,27.4 84.6,22.3 82.2,16.5 76.9,11.5
-  auction 4304 x22
 
 step Get 4 Wildvine
   when spec 10660
@@ -1146,7 +1138,6 @@ step Get 10 Thick Leather
   loop Dustwallow Marsh lvl 41 lap 1000 yield 12.0 r 80 at 32.6,65.1 34.0,71.5 34.2,69.0 35.6,66.4 35.3,61.0 36.4,58.7 39.4,58.7 38.9,53.4 37.3,51.5 34.4,49.5 35.0,55.4 34.8,58.4
   loop Stranglethorn Vale lvl 41 lap 700 yield 7.0 r 80 at 33.1,66.3 32.3,68.4 31.3,66.9 31.7,59.9 32.4,58.0 33.7,63.3 34.7,65.5
   loop Swamp of Sorrows lvl 42 lap 2757 yield 49.6 only Horde r 80 at 70.7,10.0 66.3,9.6 68.2,13.7 69.0,24.4 69.4,33.0 72.1,17.5 75.8,20.8 74.6,25.5 78.0,27.4 84.6,22.3 82.2,16.5 76.9,11.5
-  auction 4304 x10
 
 step Hand in Wild Leather Armor
   when spec 10660
@@ -1186,7 +1177,6 @@ step Get 78 Thick Leather
   loop Dustwallow Marsh lvl 41 lap 1000 yield 12.0 r 80 at 32.6,65.1 34.0,71.5 34.2,69.0 35.6,66.4 35.3,61.0 36.4,58.7 39.4,58.7 38.9,53.4 37.3,51.5 34.4,49.5 35.0,55.4 34.8,58.4
   loop Stranglethorn Vale lvl 41 lap 700 yield 7.0 r 80 at 33.1,66.3 32.3,68.4 31.3,66.9 31.7,59.9 32.4,58.0 33.7,63.3 34.7,65.5
   loop Swamp of Sorrows lvl 42 lap 2757 yield 49.6 only Horde r 80 at 70.7,10.0 66.3,9.6 68.2,13.7 69.0,24.4 69.4,33.0 72.1,17.5 75.8,20.8 74.6,25.5 78.0,27.4 84.6,22.3 82.2,16.5 76.9,11.5
-  auction 4304 x78
 
 step Get 14 Silken Thread
   when spec 10660
@@ -1209,7 +1199,6 @@ step Get 40 Turtle Scales
   tip For 2 Turtle Scale Breastplates.
   collect 8167 x40 gather Skinning 225
   loop Tanaris lvl 45 lap 900 yield 3.4 r 80 at 45.4,39.2 47.9,39.0 46.9,36.7 45.7,35.1 44.5,36.2 43.4,37.4 42.7,41.3 43.4,43.1 45.2,42.2 46.9,42.1
-  auction 8167 x40
 
 step Get 3 Wildvine
   when spec 10660
@@ -1347,7 +1336,6 @@ step Get 104 Thick Leather
   loop Dustwallow Marsh lvl 41 lap 1000 yield 12.0 r 80 at 32.6,65.1 34.0,71.5 34.2,69.0 35.6,66.4 35.3,61.0 36.4,58.7 39.4,58.7 38.9,53.4 37.3,51.5 34.4,49.5 35.0,55.4 34.8,58.4
   loop Stranglethorn Vale lvl 41 lap 700 yield 7.0 r 80 at 33.1,66.3 32.3,68.4 31.3,66.9 31.7,59.9 32.4,58.0 33.7,63.3 34.7,65.5
   loop Swamp of Sorrows lvl 42 lap 2757 yield 49.6 only Horde r 80 at 70.7,10.0 66.3,9.6 68.2,13.7 69.0,24.4 69.4,33.0 72.1,17.5 75.8,20.8 74.6,25.5 78.0,27.4 84.6,22.3 82.2,16.5 76.9,11.5
-  auction 4304 x104
 
 step Get 8 Silken Thread
   when spec 10660
@@ -1370,7 +1358,6 @@ step Get 72 Turtle Scales
   tip For 2 Turtle Scale Helms.
   collect 8167 x72 gather Skinning 225
   loop Tanaris lvl 45 lap 900 yield 3.4 r 80 at 45.4,39.2 47.9,39.0 46.9,36.7 45.7,35.1 44.5,36.2 43.4,37.4 42.7,41.3 43.4,43.1 45.2,42.2 46.9,42.1
-  auction 8167 x72
 
 step Get 4 Wildvine
   when spec 10660
@@ -1480,7 +1467,6 @@ step Get 22 Thick Leather
   loop Dustwallow Marsh lvl 41 lap 1000 yield 12.0 r 80 at 32.6,65.1 34.0,71.5 34.2,69.0 35.6,66.4 35.3,61.0 36.4,58.7 39.4,58.7 38.9,53.4 37.3,51.5 34.4,49.5 35.0,55.4 34.8,58.4
   loop Stranglethorn Vale lvl 41 lap 700 yield 7.0 r 80 at 33.1,66.3 32.3,68.4 31.3,66.9 31.7,59.9 32.4,58.0 33.7,63.3 34.7,65.5
   loop Swamp of Sorrows lvl 42 lap 2757 yield 49.6 only Horde r 80 at 70.7,10.0 66.3,9.6 68.2,13.7 69.0,24.4 69.4,33.0 72.1,17.5 75.8,20.8 74.6,25.5 78.0,27.4 84.6,22.3 82.2,16.5 76.9,11.5
-  auction 4304 x22
 
 step Get 4 Wildvine
   when spec 10660

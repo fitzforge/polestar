@@ -2670,7 +2670,7 @@ step Complete Snakestone of the Shadow Huntress
   when !knows 17041
   when spec 9787
   tip A boss in Lower Blackrock Spire; a group of five.
-  complete 5306
+  complete 5306 @28.44,18.92 map 1428
 
 step Hand in Snakestone of the Shadow Huntress
   when spec 17041
@@ -2689,7 +2689,7 @@ step Complete Sweet Serenity
   when !knows 17040
   when spec 9787
   tip A boss in Stratholme; a group of five.
-  complete 5305
+  complete 5305 @26.29,18.3 map 1423
 
 step Hand in Sweet Serenity
   when spec 17040
@@ -2708,7 +2708,7 @@ step Complete Corruption
   when !knows 17039
   when spec 9787
   tip A boss in Stratholme; a group of five.
-  complete 5307
+  complete 5307 @26.29,18.3 map 1423
 
 step Hand in Corruption
   when spec 17039
