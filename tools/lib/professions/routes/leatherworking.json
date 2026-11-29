@@ -81,10 +81,10 @@
 			"title": "Choose your specialisation",
 			"at": 225,
 			"skip": "Not now",
-			"note": "Its quest makes it final; only unlearning Leatherworking undoes it.",
+			"note": "Its quest makes it final; unlearning Leatherworking undoes it.",
 			"options": [
 				{
-					"spell": 10656, "gives": "Mail armour recipes, for hunters and shamans", "npc": {"Alliance": 7866, "Horde": 7867},
+					"spell": 10656, "gives": "Mail for hunters and shamans", "npc": {"Alliance": 7866, "Horde": 7867},
 					"steps": [
 						{"accept": 5141, "only": "Alliance"},
 						{"accept": 5145, "only": "Horde"},
@@ -101,7 +101,7 @@
 					]
 				},
 				{
-					"spell": 10658, "gives": "Fire and nature resistance, Stormshroud set", "npc": {"Alliance": 7868, "Horde": 7869},
+					"spell": 10658, "gives": "Fire and nature resistance", "npc": {"Alliance": 7868, "Horde": 7869},
 					"steps": [
 						{"accept": 5144, "only": "Alliance"},
 						{"accept": 5146, "only": "Horde"},
@@ -114,7 +114,7 @@
 					]
 				},
 				{
-					"spell": 10660, "gives": "Leather for druids and rogues, Wolfshead Helm", "npc": {"Alliance": 7852, "Horde": 7854},
+					"spell": 10660, "gives": "Druid leather, Wolfshead Helm", "npc": {"Alliance": 7852, "Horde": 7854},
 					"steps": [
 						{"accept": 2847, "only": "Alliance"},
 						{"get": 4304, "count": 10, "only": "Alliance"},
