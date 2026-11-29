@@ -1310,11 +1310,13 @@ gets no `spots`, except an NPC who walks around:
   areas with one name the largest safe one. Each row has the area's nodes, the
   level it is safe from, the travel time ("here" in it) and a Guide me; the
   player's pick is kept (per character, guide and step) while it stays safe for
-  them. The arrow leads into the area the fastest way: to the nearest point of
-  its edge, or by a flight, boat or zeppelin landing inside it. The player is in
-  the area while the game puts them in its subzone (open ground: within 150
-  yards of its outline), and out of it again 15 yards past where they last were
-  in it; in it the arrow rests with the profession's glyph and one line ("Roam
+  them. The arrow leads into the area the fastest way: to the nearest cluster of
+  its own veins (without spawn data, the nearest point of its edge), or by a
+  flight, boat or zeppelin landing inside it. The player is in the area while
+  the game puts them in its subzone or they stand within 60 yards of its veins
+  (open ground: within 150 yards of its outline), and out of it again 15 yards
+  past where they last were in it; in it the arrow rests with the profession's
+  glyph and one line ("Roam
   Red Cloud Mesa for Copper Ore · Veins show on your minimap";
   a water: "Fish here until 150"). While any gathering guide is open, its step's
   `nodes` (Skinning: `beasts`) show every known spawn on zone maps and the

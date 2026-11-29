@@ -4,8 +4,9 @@
 // Fitz: "areas, not circuits"). Which areas a character is offered (safe for their level and rank, a safe trip, a
 // starting area's own only while they are new, their own map first, the one they stand in first while it is close to
 // the best), where the arrow
-// leads (the fastest way in: the nearest edge, or a flight master or dock inside it), that it rests anywhere in the
-// area's subzone however the player got there (open ground: near its nodes) and leaves only a little past where they
+// leads (the fastest way in: the nearest cluster of its veins, without spawn data the nearest edge, or a flight master
+// or dock inside it), that it rests anywhere in the area's subzone or by its veins however the player got there (open
+// ground: near its nodes) and leaves only a little past where they
 // last were in it, the mined-out line (no flip-flop), and the pick kept per character and step.
 // Stub world: Mulgore (west), the Barrens (between, 10-25) and Durotar (east) on one continent, 5000 yd each
 // (a map percent is 50 yards). Red Cloud Mesa's subzone (AreaTable 404) is wider than its area's outline:
@@ -249,8 +250,9 @@ emit(r)`, `${ELWYNN}\n${subzones('{ { 1429, 45, 35, 50, 40, "Northshire Abbey" }
 	assert.notEqual(abbey[1], 'arrived', 'in another of the step\'s areas, though inside the outline: not arrived');
 });
 
-test('Guide me leads to the area\'s nearest edge; inside, the arrow rests with the area\'s line', () => {
-	const out = engine([RED_CLOUD], { level: 3, at: [1412, 45, 60] }, `
+test('without spawn data Guide me leads to the area\'s nearest edge; inside, the arrow rests with the area\'s line', () => {
+	// With the spawns, to the nearest cluster of the area's veins (nav-nodes.test.js).
+	const out = engine([RED_CLOUD], { level: 3, at: [1412, 45, 60], spawns: false }, `
 local r = { outside = arrow() }
 w.moveTo(1412, 45, 84); stub.advance(0.6)
 r.inside = arrow()

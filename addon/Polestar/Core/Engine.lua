@@ -3574,7 +3574,7 @@ local function pickFor(goal)
 			-- (Own.areaWay): the point the arrow leads to, so its minutes and its Guide me agree.
 			local s
 			if c.stands then s = ns.TravelCost(nil, Own.standFor(c, true) or c)
-			elseif areaGoal and hc then s = select(5, Own.areaWay(c, hc, hx, hy))
+			elseif areaGoal and hc then s = select(5, Own.areaWay(goal, c, hc, hx, hy))
 			else s = ns.TravelCost(nil, c, true) end
 			if s then cost[c] = s end
 		end
@@ -3971,6 +3971,49 @@ function Own.areaSpawnsOf(goal, c)
 end
 
 -- How many spawns area c shows (its markers inside its outline), else the builder's `count`.
+-- Where an area's veins are: its spawns (Own.areaSpawnsOf) with AREA_CLUSTER others within AREA_CLUSTER_YARDS yards,
+-- else (a thin area) every spawn, as { wx1, wy1, wx2, wy2, … }; nil without spawn data. Read once per area.
+Own.AREA_CLUSTER, Own.AREA_CLUSTER_YARDS = 3, 60
+function Own.areaClusters(goal, c)
+	local s = Own.areaSpawnsOf(goal, c)
+	if not s then return nil end
+	if s.dense then return s.dense end
+	local r2, out = Own.AREA_CLUSTER_YARDS ^ 2, {}
+	for i = 1, s.n do
+		local n = 0
+		for j = 1, s.n do
+			if j ~= i and (s.x[j] - s.x[i]) ^ 2 + (s.y[j] - s.y[i]) ^ 2 <= r2 then
+				n = n + 1
+				if n >= Own.AREA_CLUSTER then break end
+			end
+		end
+		if n >= Own.AREA_CLUSTER then
+			out[#out + 1] = s.x[i]
+			out[#out + 1] = s.y[i]
+		end
+	end
+	if #out == 0 then
+		for i = 1, s.n do
+			out[#out + 1] = s.x[i]
+			out[#out + 1] = s.y[i]
+		end
+	end
+	s.dense = out
+	return out
+end
+
+-- Whether the player (px, py) is within AREA_CLUSTER_YARDS of one of area c's spawns (its veins, inside its outline):
+-- there they gather, whatever subzone the client names (an area may reach into another's subzone).
+function Own.atAreaVeins(goal, c, px, py)
+	local s = Own.areaSpawnsOf(goal, c)
+	if not s then return false end
+	local r2 = Own.AREA_CLUSTER_YARDS ^ 2
+	for i = 1, s.n do
+		if (s.x[i] - px) ^ 2 + (s.y[i] - py) ^ 2 <= r2 then return true end
+	end
+	return false
+end
+
 function Own.areaCount(goal, c)
 	local s = Own.areaSpawnsOf(goal, c)
 	return s and s.n or tonumber(c.count)
@@ -4049,7 +4092,7 @@ function Own.areaInside(goal, c, pc, px, py)
 	if c.stands then
 		now = Own.atStand(c, pc, px, py)
 	elseif c.aid and not c.near and not Own.areaZoneNamed(c) then
-		now = Own.inAreaSubzone(goal, c, px, py)
+		now = Own.inAreaSubzone(goal, c, px, py) or (Own.gatherLine(goal) ~= 356 and Own.atAreaVeins(goal, c, px, py))
 	elseif Own.gatherLine(goal) == 356 then
 		now = Own.atShore(c, w, pc, px, py)
 	else
@@ -4252,24 +4295,23 @@ function Own.areaEntry(goal, c)
 		Own.areaEntries[goal] = { c = c, pc = pc, px = px, py = py, inside = inside, map = stand.map, x = stand.x, y = stand.y, f = stand.f }
 		return stand.map, stand.x, stand.y, stand.f
 	end
-	if not inside then map, x, y, f = Own.areaWay(c, pc, px, py) end
+	if not inside then map, x, y, f = Own.areaWay(goal, c, pc, px, py) end
 	Own.areaEntries[goal] = { c = c, pc = pc, px = px, py = py, inside = inside, map = map, x = x, y = y, f = f }
 	return map, x, y, f
 end
 
--- The way into area c from the player (pc, px, py) by the travel planner (ns.TravelCost: walks, flights, boats,
--- zeppelins, portals, the Hearthstone and teleports), and its seconds: on their continent the cheaper of the nearest
--- point of its edge (AREA_INSET yards in) and its landings (Nav.AreaLandings); on another, its middle. Guide me leads
--- there (Own.areaEntry) and the window's minutes are its seconds (pickFor), so the two never disagree.
--- -> map, x, y, f, seconds (nil when the planner cannot say)
-function Own.areaWay(c, pc, px, py)
+-- The way into area c of goal from the player (pc, px, py) by the travel planner (ns.TravelCost: walks, flights,
+-- boats, zeppelins, portals, the Hearthstone and teleports), and its seconds: on their continent the cheapest of the
+-- AREA_WAYS nearest clusters of the area's own spawns (Own.areaClusters: where its veins are) and its landings
+-- (Nav.AreaLandings); without spawn data, the nearest point of its edge (AREA_INSET yards in); on another continent,
+-- its middle. Guide me leads there (Own.areaEntry) and the window's minutes are its seconds (pickFor), so the two never
+-- disagree. An outline's edge can lie in empty ground (an area grown from patches apart): the arrow never leads there
+-- while the area's spawns are known. -> map, x, y, f, seconds (nil when the planner cannot say)
+Own.AREA_WAYS = 3
+function Own.areaWay(goal, c, pc, px, py)
 	local C = Compat()
 	local w = Own.areaWorld(c)
 	if not (w and pc == w.c) then return c.map, c.x, c.y, c.f, ns.TravelCost(nil, c) end
-	local _, bx, by = Own.areaDistance(w, px, py)
-	local dx, dy = w.mx - bx, w.my - by
-	local l = (dx * dx + dy * dy) ^ 0.5
-	if l > 0 then bx, by = bx + dx / l * math.min(Own.AREA_INSET, l), by + dy / l * math.min(Own.AREA_INSET, l) end
 	local best, cost
 	local function try(wx, wy)
 		local mx, my = C.WorldToMap(w.c, wx, wy, c.map)
@@ -4278,7 +4320,28 @@ function Own.areaWay(c, pc, px, py)
 		local s = ns.TravelCost(nil, q)
 		if s and (not cost or s < cost) then best, cost = q, s end
 	end
-	try(bx, by)
+	local spots = Own.gatherLine(goal) ~= 356 and Own.areaClusters(goal, c) or nil
+	if spots then
+		-- The nearest few by the straight line, priced by the planner.
+		local near = {}
+		for i = 1, #spots, 2 do
+			local d = (spots[i] - px) ^ 2 + (spots[i + 1] - py) ^ 2
+			local k = #near + 1
+			while k > 1 and near[k - 1].d > d do
+				near[k] = near[k - 1]
+				k = k - 1
+			end
+			near[k] = { d = d, x = spots[i], y = spots[i + 1] }
+			near[Own.AREA_WAYS + 1] = nil
+		end
+		for _, q in ipairs(near) do try(q.x, q.y) end
+	else
+		local _, bx, by = Own.areaDistance(w, px, py)
+		local dx, dy = w.mx - bx, w.my - by
+		local l = (dx * dx + dy * dy) ^ 0.5
+		if l > 0 then bx, by = bx + dx / l * math.min(Own.AREA_INSET, l), by + dy / l * math.min(Own.AREA_INSET, l) end
+		try(bx, by)
+	end
 	local landings = ns.Nav and ns.Nav.AreaLandings and ns.Nav.AreaLandings(w)
 	for _, p in ipairs(landings or {}) do try(p.wx, p.wy) end
 	if not best then return c.map, c.x, c.y, c.f, ns.TravelCost(nil, c) end
