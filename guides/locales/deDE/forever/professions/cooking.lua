@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn Cooking
 	-- {skill:185} Cooking
 	["Learn {skill:185}"] = "Lerne {skill:185}",
-	["No character level needed."] = "",
+	["No character level needed."] = "Es ist keine Charakterstufe erforderlich.",
 
 	-- Step 2: Get 55 Raw Brilliant Smallfish
 	-- {item:6291} Raw Brilliant Smallfish

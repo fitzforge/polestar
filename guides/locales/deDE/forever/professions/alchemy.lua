@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn Alchemy
 	-- {skill:171} Alchemy
 	["Learn {skill:171}"] = "{skill:171} lernen",
-	["No character level needed."] = "",
+	["No character level needed."] = "Es ist keine Charakterstufe erforderlich.",
 
 	-- Step 2: Buy 54 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial

@@ -18,7 +18,7 @@ return {
 
 	-- Step 3: Buy a Mining Pick
 	-- {item:2901} Mining Pick
-	["Buy a {item:2901}"] = "",
+	["Buy a {item:2901}"] = "Kaufe eine {item:2901}",
 	["A tool: it stays in your bags, and every vein needs it."] = "",
 
 	-- Step 4: Turn on Find Minerals · Professions tab (K by default)
@@ -44,7 +44,7 @@ return {
 
 	-- Step 8: Train Journeyman Mining
 	-- {skill:186} Mining
-	["Train Journeyman {skill:186}"] = "",
+	["Train Journeyman {skill:186}"] = "Ausbildung zum Gesellen: {skill:186}",
 	-- {skill:182} Herbalism
 	["Needs skill 50, as {skill:182} did."] = "",
 
@@ -75,7 +75,7 @@ return {
 
 	-- Step 14: Train Expert Mining
 	-- {skill:186} Mining
-	["Train Expert {skill:186}"] = "",
+	["Train Expert {skill:186}"] = "Ausbildung zum Experten: {skill:186}",
 	-- {skill:182} Herbalism
 	["Needs skill 125, as {skill:182} did."] = "",
 
@@ -106,7 +106,7 @@ return {
 
 	-- Step 20: Train Artisan Mining
 	-- {skill:186} Mining
-	["Train Artisan {skill:186}"] = "",
+	["Train Artisan {skill:186}"] = "Ausbildung zum Fachmann: {skill:186}",
 	-- {skill:182} Herbalism
 	["Needs skill 200, as {skill:182} did."] = "",
 
