@@ -969,6 +969,8 @@ fn current_lists_the_open_tabs_tab_and_progress_check_when_finished_recent_keeps
 		r.count, r.first, r.second, r.unique = #list, list[1], list[2], true
 		local seen = {}
 		for _, id in ipairs(list) do if seen[id] then r.unique = false end; seen[id] = true end
+		-- GUIDE_CHANGED alone (no TABS_CHANGED after it) draws on the next frame.
+		stub.advance(0.05)
 		r.rows = #rows()
 		emit(r)"#);
 	assert_eq!(out["view"], "current");

@@ -399,6 +399,8 @@ mod party_pair;
 #[path = "party-sync.rs"]
 mod party_sync;
 mod pause;
+#[path = "perf-guide-switch.rs"]
+mod perf_guide_switch;
 #[path = "perf-probe.rs"]
 mod perf_probe;
 mod placeholders;
