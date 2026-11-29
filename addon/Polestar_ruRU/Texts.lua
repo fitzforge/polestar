@@ -7649,6 +7649,9 @@ t.guides["forever/professions/blacksmithing"] = (function() return {
 		["Final once you finish its quest. Unlearning {skill:164} resets it."] = "Выбор окончателен после выполнения задания. Забыв {skill:164}, вы сбросите его.",
 		["Learn {skill:164}"] = "Изучите: {skill:164}",
 } end)()
+t.guides["forever/professions/camping"] = (function() return {
+		["Learn {skill:185}"] = "Изучите: {skill:185}",
+} end)()
 t.guides["forever/professions/cooking"] = (function() return {
 		["Learn {skill:185}"] = "Изучите: {skill:185}",
 } end)()
@@ -7669,9 +7672,19 @@ t.guides["forever/professions/fishing-cooking"] = (function() return {
 		["Artisan {skill:185}"] = "{skill:185}: Искусник",
 		["Buy and read {item:16072} (Expert {skill:185})"] = "Купите и прочитайте: {item:16072} ({skill:185}, «Умелец»)",
 		["Buy and read {item:16083} (Expert {skill:356})"] = "Купите и прочитайте: {item:16083} ({skill:356}, «Умелец»)",
+		["Learn {skill:185}"] = "Изучите: {skill:185}",
+		["Learn {skill:356}"] = "Изучите: {skill:356}",
 } end)()
 t.guides["forever/professions/herbalism"] = (function() return {
 		["Learn {skill:182}"] = "Изучите: {skill:182}",
+} end)()
+t.guides["forever/professions/herbalism-alchemy"] = (function() return {
+		["Learn {skill:171}"] = "Изучите: {skill:171}",
+		["Learn {skill:182}"] = "Изучите: {skill:182}",
+} end)()
+t.guides["forever/professions/herbalism-mining"] = (function() return {
+		["Learn {skill:182}"] = "Изучите: {skill:182}",
+		["Learn {skill:186}"] = "Изучите: {skill:186}",
 } end)()
 t.guides["forever/professions/leatherworking"] = (function() return {
 		["Final once you finish its quest. Unlearning {skill:165} resets it."] = "Выбор окончателен после выполнения задания. Забыв {skill:165}, вы сбросите его.",
@@ -7683,18 +7696,28 @@ t.guides["forever/professions/mining"] = (function() return {
 t.guides["forever/professions/mining-blacksmithing"] = (function() return {
 		["Final once you finish its dungeon quest."] = "Выбор окончателен после задания в подземелье.",
 		["Final once you finish its quest. Unlearning {skill:164} resets it."] = "Выбор окончателен после выполнения задания. Забыв {skill:164}, вы сбросите его.",
+		["Learn {skill:164}"] = "Изучите: {skill:164}",
+		["Learn {skill:186}"] = "Изучите: {skill:186}",
 } end)()
 t.guides["forever/professions/mining-engineering"] = (function() return {
 		["Final once you finish its quest. Unlearning {skill:202} resets it."] = "Выбор окончателен после выполнения задания. Забыв {skill:202}, вы сбросите его.",
+		["Learn {skill:186}"] = "Изучите: {skill:186}",
+		["Learn {skill:202}"] = "Изучите: {skill:202}",
 } end)()
 t.guides["forever/professions/skinning"] = (function() return {
 		["Learn {skill:393}"] = "Изучите: {skill:393}",
 } end)()
 t.guides["forever/professions/skinning-leatherworking"] = (function() return {
 		["Final once you finish its quest. Unlearning {skill:165} resets it."] = "Выбор окончателен после выполнения задания. Забыв {skill:165}, вы сбросите его.",
+		["Learn {skill:165}"] = "Изучите: {skill:165}",
+		["Learn {skill:393}"] = "Изучите: {skill:393}",
 } end)()
 t.guides["forever/professions/tailoring"] = (function() return {
 		["Learn {skill:197}"] = "Изучите: {skill:197}",
+} end)()
+t.guides["forever/professions/tailoring-enchanting"] = (function() return {
+		["Learn {skill:197}"] = "Изучите: {skill:197}",
+		["Learn {skill:333}"] = "Изучите: {skill:333}",
 } end)()
 t.guides["forever/reputation/alterac-valley"] = (function() return {
 		["Alterac Valley Marks of Honor: play games"] = "Знаки почёта Долины Альтерак: играйте матчи",

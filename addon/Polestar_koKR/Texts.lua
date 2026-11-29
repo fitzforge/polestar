@@ -7134,6 +7134,7 @@ t.guides["forever/horde/skyborne/01-zephras-isle"] = (function() return {
 		["Cast {spell:1259686} near the {object:460001}"] = "{object:460001} 근처에서 {spell:1259686}을(를) 시전하세요",
 		["Class trainer"] = "직업 전문가",
 		["Find {npc:258130}"] = "{npc:258130}을(를) 찾으세요",
+		["Fly to {area:1637}"] = "{area:1637}(으)로 날아가기",
 		["Follow the road south to {area:16624}, in the middle of the isle. {npc:251523} stands on its east side, {npc:251902} in the middle, {npc:254089} just north-west of her, {npc:263664} by the campfire on the west side. With a profession learned, {npc:263664} also offers its Camping 101: its trainer stands in the village. {quest:93159} has his own for engineers."] = "길을 따라 남쪽, 섬 한가운데의 {area:16624}(으)로 가십시오. {npc:251523}은(는) 동쪽에, {npc:251902}은(는) 가운데에, {npc:254089}은(는) 그녀의 바로 북서쪽에, {npc:263664}은(는) 서쪽 모닥불 옆에 서 있습니다. 전문 기술을 배웠다면 {npc:263664}도 해당 야영 101을 줍니다: 그 상급자는 마을에 있습니다. {quest:93159}에게는 기계공학자를 위한 퀘스트가 따로 있습니다.",
 		["Head north into {area:16631}; {npc:257944} camps at its southern edge."] = "북쪽 {area:16631}(으)로 가세요. {npc:257944}이(가) 숲 남쪽 끝에서 야영합니다.",
 		["Head north-east to the {area:17675}. The Al'Aketh camp is just west of it, with {npc:252666} at its north end. Every cultist can drop a windstone charm."] = "북동쪽 {area:17675}(으)로 가세요. 알아케스 야영지는 그 바로 서쪽에 있으며, {npc:252666}은(는) 야영지 북쪽 끝에 있습니다. 신도는 모두 알아케스 바람석 부적을 떨어뜨릴 수 있습니다.",
@@ -7817,6 +7818,9 @@ t.guides["forever/professions/blacksmithing"] = (function() return {
 		["Final once you finish its quest. Unlearning {skill:164} resets it."] = "퀘스트를 완료하면 확정됩니다. {skill:164} 기술을 잊으면 초기화됩니다.",
 		["Learn {skill:164}"] = "{skill:164} 배우기",
 } end)()
+t.guides["forever/professions/camping"] = (function() return {
+		["Learn {skill:185}"] = "{skill:185} 배우기",
+} end)()
 t.guides["forever/professions/cooking"] = (function() return {
 		["Learn {skill:185}"] = "{skill:185} 배우기",
 } end)()
@@ -7837,9 +7841,19 @@ t.guides["forever/professions/fishing-cooking"] = (function() return {
 		["Artisan {skill:185}"] = "전문 {skill:185}",
 		["Buy and read {item:16072} (Expert {skill:185})"] = "{item:16072} 사서 읽기 (숙련 {skill:185})",
 		["Buy and read {item:16083} (Expert {skill:356})"] = "{item:16083} 사서 읽기 (숙련 {skill:356})",
+		["Learn {skill:185}"] = "{skill:185} 배우기",
+		["Learn {skill:356}"] = "{skill:356} 배우기",
 } end)()
 t.guides["forever/professions/herbalism"] = (function() return {
 		["Learn {skill:182}"] = "{skill:182} 배우기",
+} end)()
+t.guides["forever/professions/herbalism-alchemy"] = (function() return {
+		["Learn {skill:171}"] = "{skill:171} 배우기",
+		["Learn {skill:182}"] = "{skill:182} 배우기",
+} end)()
+t.guides["forever/professions/herbalism-mining"] = (function() return {
+		["Learn {skill:182}"] = "{skill:182} 배우기",
+		["Learn {skill:186}"] = "{skill:186} 배우기",
 } end)()
 t.guides["forever/professions/leatherworking"] = (function() return {
 		["Final once you finish its quest. Unlearning {skill:165} resets it."] = "퀘스트를 완료하면 확정됩니다. {skill:165} 기술을 잊으면 초기화됩니다.",
@@ -7851,18 +7865,28 @@ t.guides["forever/professions/mining"] = (function() return {
 t.guides["forever/professions/mining-blacksmithing"] = (function() return {
 		["Final once you finish its dungeon quest."] = "던전 퀘스트를 완료하면 확정됩니다.",
 		["Final once you finish its quest. Unlearning {skill:164} resets it."] = "퀘스트를 완료하면 확정됩니다. {skill:164} 기술을 잊으면 초기화됩니다.",
+		["Learn {skill:164}"] = "{skill:164} 배우기",
+		["Learn {skill:186}"] = "{skill:186} 배우기",
 } end)()
 t.guides["forever/professions/mining-engineering"] = (function() return {
 		["Final once you finish its quest. Unlearning {skill:202} resets it."] = "퀘스트를 완료하면 확정됩니다. {skill:202} 기술을 잊으면 초기화됩니다.",
+		["Learn {skill:186}"] = "{skill:186} 배우기",
+		["Learn {skill:202}"] = "{skill:202} 배우기",
 } end)()
 t.guides["forever/professions/skinning"] = (function() return {
 		["Learn {skill:393}"] = "{skill:393} 배우기",
 } end)()
 t.guides["forever/professions/skinning-leatherworking"] = (function() return {
 		["Final once you finish its quest. Unlearning {skill:165} resets it."] = "퀘스트를 완료하면 확정됩니다. {skill:165} 기술을 잊으면 초기화됩니다.",
+		["Learn {skill:165}"] = "{skill:165} 배우기",
+		["Learn {skill:393}"] = "{skill:393} 배우기",
 } end)()
 t.guides["forever/professions/tailoring"] = (function() return {
 		["Learn {skill:197}"] = "{skill:197} 배우기",
+} end)()
+t.guides["forever/professions/tailoring-enchanting"] = (function() return {
+		["Learn {skill:197}"] = "{skill:197} 배우기",
+		["Learn {skill:333}"] = "{skill:333} 배우기",
 } end)()
 t.guides["forever/reputation/alterac-valley"] = (function() return {
 		["Alterac Valley Marks of Honor: play games"] = "알터랙 계곡 명예 훈장: 게임을 하세요",

@@ -8750,6 +8750,7 @@ t.guides["forever/horde/skyborne/01-zephras-isle"] = (function() return {
 		["Cast {spell:1259686} near the {object:460001}"] = "Lanza {spell:1259686} cerca de {object:460001}",
 		["Class trainer"] = "Instructor de clase",
 		["Find {npc:258130}"] = "Encuentra a {npc:258130}",
+		["Fly to {area:1637}"] = "Vuela a {area:1637}",
 		["Follow the road south to {area:16624}, in the middle of the isle. {npc:251523} stands on its east side, {npc:251902} in the middle, {npc:254089} just north-west of her, {npc:263664} by the campfire on the west side. With a profession learned, {npc:263664} also offers its Camping 101: its trainer stands in the village. {quest:93159} has his own for engineers."] = "Sigue el camino al sur hasta {area:16624}, en el centro de la isla. {npc:251523} está en su lado este, {npc:251902} en el centro, {npc:254089} justo al noroeste de ella, {npc:263664} junto a la hoguera del lado oeste. Con una profesión aprendida, {npc:263664} también ofrece su Campamento 101: su instructor está en el poblado. {quest:93159} tiene el suyo para ingenieros.",
 		["Head north into {area:16631}; {npc:257944} camps at its southern edge."] = "Ve al norte hacia {area:16631}; {npc:257944} acampa en su borde sur.",
 		["Head north-east to the {area:17675}. The Al'Aketh camp is just west of it, with {npc:252666} at its north end. Every cultist can drop a windstone charm."] = "Ve al noreste hasta {area:17675}. El campamento Al'Aketh está justo al oeste, con {npc:252666} en su extremo norte. Cualquier cultista puede soltar un Talismán de piedra de viento de Al'Aketh.",
@@ -9522,6 +9523,9 @@ t.guides["forever/professions/blacksmithing"] = (function() return {
 		["Final once you finish its quest. Unlearning {skill:164} resets it."] = "Definitiva al completar su misión. Desaprender {skill:164} la reinicia.",
 		["Learn {skill:164}"] = "Aprende {skill:164}",
 } end)()
+t.guides["forever/professions/camping"] = (function() return {
+		["Learn {skill:185}"] = "Aprende {skill:185}",
+} end)()
 t.guides["forever/professions/cooking"] = (function() return {
 		["Learn {skill:185}"] = "Aprende {skill:185}",
 } end)()
@@ -9542,9 +9546,19 @@ t.guides["forever/professions/fishing-cooking"] = (function() return {
 		["Artisan {skill:185}"] = "{skill:185} de artesano",
 		["Buy and read {item:16072} (Expert {skill:185})"] = "Compra y lee {item:16072} ({skill:185} de experto)",
 		["Buy and read {item:16083} (Expert {skill:356})"] = "Compra y lee {item:16083} ({skill:356} de experto)",
+		["Learn {skill:185}"] = "Aprende {skill:185}",
+		["Learn {skill:356}"] = "Aprende {skill:356}",
 } end)()
 t.guides["forever/professions/herbalism"] = (function() return {
 		["Learn {skill:182}"] = "Aprende {skill:182}",
+} end)()
+t.guides["forever/professions/herbalism-alchemy"] = (function() return {
+		["Learn {skill:171}"] = "Aprende {skill:171}",
+		["Learn {skill:182}"] = "Aprende {skill:182}",
+} end)()
+t.guides["forever/professions/herbalism-mining"] = (function() return {
+		["Learn {skill:182}"] = "Aprende {skill:182}",
+		["Learn {skill:186}"] = "Aprende {skill:186}",
 } end)()
 t.guides["forever/professions/leatherworking"] = (function() return {
 		["Final once you finish its quest. Unlearning {skill:165} resets it."] = "Definitiva al completar su misión. Desaprender {skill:165} la reinicia.",
@@ -9556,18 +9570,28 @@ t.guides["forever/professions/mining"] = (function() return {
 t.guides["forever/professions/mining-blacksmithing"] = (function() return {
 		["Final once you finish its dungeon quest."] = "Definitiva al completar su misión de mazmorra.",
 		["Final once you finish its quest. Unlearning {skill:164} resets it."] = "Definitiva al completar su misión. Desaprender {skill:164} la reinicia.",
+		["Learn {skill:164}"] = "Aprende {skill:164}",
+		["Learn {skill:186}"] = "Aprende {skill:186}",
 } end)()
 t.guides["forever/professions/mining-engineering"] = (function() return {
 		["Final once you finish its quest. Unlearning {skill:202} resets it."] = "Definitiva al completar su misión. Desaprender {skill:202} la reinicia.",
+		["Learn {skill:186}"] = "Aprende {skill:186}",
+		["Learn {skill:202}"] = "Aprende {skill:202}",
 } end)()
 t.guides["forever/professions/skinning"] = (function() return {
 		["Learn {skill:393}"] = "Aprende {skill:393}",
 } end)()
 t.guides["forever/professions/skinning-leatherworking"] = (function() return {
 		["Final once you finish its quest. Unlearning {skill:165} resets it."] = "Definitiva al completar su misión. Desaprender {skill:165} la reinicia.",
+		["Learn {skill:165}"] = "Aprende {skill:165}",
+		["Learn {skill:393}"] = "Aprende {skill:393}",
 } end)()
 t.guides["forever/professions/tailoring"] = (function() return {
 		["Learn {skill:197}"] = "Aprende {skill:197}",
+} end)()
+t.guides["forever/professions/tailoring-enchanting"] = (function() return {
+		["Learn {skill:197}"] = "Aprende {skill:197}",
+		["Learn {skill:333}"] = "Aprende {skill:333}",
 } end)()
 t.guides["forever/reputation/alterac-valley"] = (function() return {
 		["Alterac Valley Marks of Honor: play games"] = "Marcas de Honor del Valle de Alterac: juega partidas",

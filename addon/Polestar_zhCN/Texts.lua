@@ -9971,6 +9971,7 @@ t.guides["forever/horde/skyborne/01-zephras-isle"] = (function() return {
 		["Cast {spell:1259686} near the {object:460001}"] = "在元素汇聚处附近施放{spell:1259686}",
 		["Class trainer"] = "职业训练师",
 		["Find {npc:258130}"] = "找到{npc:258130}",
+		["Fly to {area:1637}"] = "飞往{area:1637}",
 		["Follow the road south to {area:16624}, in the middle of the isle. {npc:251523} stands on its east side, {npc:251902} in the middle, {npc:254089} just north-west of her, {npc:263664} by the campfire on the west side. With a profession learned, {npc:263664} also offers its Camping 101: its trainer stands in the village. {quest:93159} has his own for engineers."] = "沿路向南前往岛屿中央的{area:16624}。{npc:251523}站在东侧，{npc:251902}在中间，{npc:254089}在她西北边不远处，{npc:263664}在西侧的营火旁。学会一项专业后，{npc:263664}还会提供该专业的露营 101：其训练师就在村子里。{quest:93159}为工程师准备了自己的任务。",
 		["Head north into {area:16631}; {npc:257944} camps at its southern edge."] = "向北进入{area:16631}；{npc:257944}在森林南缘扎营。",
 		["Head north-east to the {area:17675}. The Al'Aketh camp is just west of it, with {npc:252666} at its north end. Every cultist can drop a windstone charm."] = "向东北前往{area:17675}，奥拉凯斯营地就在它西侧，{npc:252666}位于营地北端。所有信徒均有几率掉落风石护符。",
@@ -10778,6 +10779,9 @@ t.guides["forever/professions/blacksmithing"] = (function() return {
 		["Final once you finish its quest. Unlearning {skill:164} resets it."] = "完成其任务后即为最终选择。遗忘{skill:164}可将其重置。",
 		["Learn {skill:164}"] = "学习{skill:164}",
 } end)()
+t.guides["forever/professions/camping"] = (function() return {
+		["Learn {skill:185}"] = "学习{skill:185}",
+} end)()
 t.guides["forever/professions/cooking"] = (function() return {
 		["Learn {skill:185}"] = "学习{skill:185}",
 } end)()
@@ -10798,9 +10802,19 @@ t.guides["forever/professions/fishing-cooking"] = (function() return {
 		["Artisan {skill:185}"] = "专家级{skill:185}",
 		["Buy and read {item:16072} (Expert {skill:185})"] = "购买并阅读{item:16072}（高级{skill:185}）",
 		["Buy and read {item:16083} (Expert {skill:356})"] = "购买并阅读{item:16083}（高级{skill:356}）",
+		["Learn {skill:185}"] = "学习{skill:185}",
+		["Learn {skill:356}"] = "学习{skill:356}",
 } end)()
 t.guides["forever/professions/herbalism"] = (function() return {
 		["Learn {skill:182}"] = "学习{skill:182}",
+} end)()
+t.guides["forever/professions/herbalism-alchemy"] = (function() return {
+		["Learn {skill:171}"] = "学习{skill:171}",
+		["Learn {skill:182}"] = "学习{skill:182}",
+} end)()
+t.guides["forever/professions/herbalism-mining"] = (function() return {
+		["Learn {skill:182}"] = "学习{skill:182}",
+		["Learn {skill:186}"] = "学习{skill:186}",
 } end)()
 t.guides["forever/professions/leatherworking"] = (function() return {
 		["Final once you finish its quest. Unlearning {skill:165} resets it."] = "完成其任务后即为最终选择。遗忘{skill:165}可将其重置。",
@@ -10812,18 +10826,28 @@ t.guides["forever/professions/mining"] = (function() return {
 t.guides["forever/professions/mining-blacksmithing"] = (function() return {
 		["Final once you finish its dungeon quest."] = "完成其地下城任务后即为最终选择。",
 		["Final once you finish its quest. Unlearning {skill:164} resets it."] = "完成其任务后即为最终选择。遗忘{skill:164}可将其重置。",
+		["Learn {skill:164}"] = "学习{skill:164}",
+		["Learn {skill:186}"] = "学习{skill:186}",
 } end)()
 t.guides["forever/professions/mining-engineering"] = (function() return {
 		["Final once you finish its quest. Unlearning {skill:202} resets it."] = "完成其任务后即为最终选择。遗忘{skill:202}可将其重置。",
+		["Learn {skill:186}"] = "学习{skill:186}",
+		["Learn {skill:202}"] = "学习{skill:202}",
 } end)()
 t.guides["forever/professions/skinning"] = (function() return {
 		["Learn {skill:393}"] = "学习{skill:393}",
 } end)()
 t.guides["forever/professions/skinning-leatherworking"] = (function() return {
 		["Final once you finish its quest. Unlearning {skill:165} resets it."] = "完成其任务后即为最终选择。遗忘{skill:165}可将其重置。",
+		["Learn {skill:165}"] = "学习{skill:165}",
+		["Learn {skill:393}"] = "学习{skill:393}",
 } end)()
 t.guides["forever/professions/tailoring"] = (function() return {
 		["Learn {skill:197}"] = "学习{skill:197}",
+} end)()
+t.guides["forever/professions/tailoring-enchanting"] = (function() return {
+		["Learn {skill:197}"] = "学习{skill:197}",
+		["Learn {skill:333}"] = "学习{skill:333}",
 } end)()
 t.guides["forever/reputation/alterac-valley"] = (function() return {
 		["Alterac Valley Marks of Honor: play games"] = "奥特兰克山谷荣誉奖章：参加战场",

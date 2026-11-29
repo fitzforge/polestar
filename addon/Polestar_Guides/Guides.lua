@@ -1487,7 +1487,7 @@ do
 					when = { { k = "onquest", q = { 96003 } } },
 					goals = {
 						{ t = "use", quest = 96003, title = "Drawing Down the Malevolent", item = 271879, itemName = "Eye of Endless Influence", oi = 1, map = 2482, x = 58.6, y = 32.3 },
-						{ t = "kill", quest = 96003, title = "Drawing Down the Malevolent", target = "Bethra'zel the Feeble", npc = 263394, count = 1, oi = 1, map = 2482, x = 58.59, y = 32.08, spotsPacked = "58.6,32.44,,21,5;57.9,35.7,,24,2", lvl = 60, note = "{npc:263394}", group = { kind = "elite", lvl = 60, rank = 1 } },
+						{ t = "kill", quest = 96003, title = "Drawing Down the Malevolent", target = "Bethra'zel the Feeble", npc = 263394, count = 1, oi = 1, map = 2482, x = 58.6, y = 32.3, spotsPacked = "58.6,32.44,,21,5;57.9,35.7,,24,2,1", lvl = 60, note = "{npc:263394}", group = { kind = "elite", lvl = 60, rank = 1 } },
 					},
 				},
 				{

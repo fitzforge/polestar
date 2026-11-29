@@ -9707,6 +9707,9 @@ t.guides["forever/professions/blacksmithing"] = (function() return {
 		["Final once you finish its quest. Unlearning {skill:164} resets it."] = "Définitive une fois sa quête terminée. Désapprendre {skill:164} la réinitialise.",
 		["Learn {skill:164}"] = "Apprendre {skill:164}",
 } end)()
+t.guides["forever/professions/camping"] = (function() return {
+		["Learn {skill:185}"] = "Apprendre {skill:185}",
+} end)()
 t.guides["forever/professions/cooking"] = (function() return {
 		["Learn {skill:185}"] = "Apprendre {skill:185}",
 } end)()
@@ -9727,9 +9730,19 @@ t.guides["forever/professions/fishing-cooking"] = (function() return {
 		["Artisan {skill:185}"] = "{skill:185} (Artisan)",
 		["Buy and read {item:16072} (Expert {skill:185})"] = "Achetez et lisez {item:16072} ({skill:185} Expert)",
 		["Buy and read {item:16083} (Expert {skill:356})"] = "Achetez et lisez {item:16083} ({skill:356} Expert)",
+		["Learn {skill:185}"] = "Apprendre {skill:185}",
+		["Learn {skill:356}"] = "Apprenez {skill:356}",
 } end)()
 t.guides["forever/professions/herbalism"] = (function() return {
 		["Learn {skill:182}"] = "Apprenez {skill:182}",
+} end)()
+t.guides["forever/professions/herbalism-alchemy"] = (function() return {
+		["Learn {skill:171}"] = "Apprendre {skill:171}",
+		["Learn {skill:182}"] = "Apprenez {skill:182}",
+} end)()
+t.guides["forever/professions/herbalism-mining"] = (function() return {
+		["Learn {skill:182}"] = "Apprenez {skill:182}",
+		["Learn {skill:186}"] = "Apprendre {skill:186}",
 } end)()
 t.guides["forever/professions/leatherworking"] = (function() return {
 		["Final once you finish its quest. Unlearning {skill:165} resets it."] = "Définitive une fois sa quête terminée. Désapprendre {skill:165} la réinitialise.",
@@ -9741,18 +9754,28 @@ t.guides["forever/professions/mining"] = (function() return {
 t.guides["forever/professions/mining-blacksmithing"] = (function() return {
 		["Final once you finish its dungeon quest."] = "Définitive une fois sa quête de donjon terminée.",
 		["Final once you finish its quest. Unlearning {skill:164} resets it."] = "Définitive une fois sa quête terminée. Désapprendre {skill:164} la réinitialise.",
+		["Learn {skill:164}"] = "Apprendre {skill:164}",
+		["Learn {skill:186}"] = "Apprendre {skill:186}",
 } end)()
 t.guides["forever/professions/mining-engineering"] = (function() return {
 		["Final once you finish its quest. Unlearning {skill:202} resets it."] = "Définitive une fois sa quête terminée. Désapprendre {skill:202} la réinitialise.",
+		["Learn {skill:186}"] = "Apprendre {skill:186}",
+		["Learn {skill:202}"] = "Apprendre {skill:202}",
 } end)()
 t.guides["forever/professions/skinning"] = (function() return {
 		["Learn {skill:393}"] = "Apprendre {skill:393}",
 } end)()
 t.guides["forever/professions/skinning-leatherworking"] = (function() return {
 		["Final once you finish its quest. Unlearning {skill:165} resets it."] = "Définitive une fois sa quête terminée. Désapprendre {skill:165} la réinitialise.",
+		["Learn {skill:165}"] = "Apprendre {skill:165}",
+		["Learn {skill:393}"] = "Apprendre {skill:393}",
 } end)()
 t.guides["forever/professions/tailoring"] = (function() return {
 		["Learn {skill:197}"] = "Apprendre {skill:197}",
+} end)()
+t.guides["forever/professions/tailoring-enchanting"] = (function() return {
+		["Learn {skill:197}"] = "Apprendre {skill:197}",
+		["Learn {skill:333}"] = "Apprendre {skill:333}",
 } end)()
 t.guides["forever/reputation/alterac-valley"] = (function() return {
 		["Alterac Valley Marks of Honor: play games"] = "Marques d'honneur de la vallée d'Alterac : jouez des parties",
