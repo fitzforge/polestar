@@ -1354,7 +1354,10 @@ local S = ${JSON.stringify(state)}
 local smith = S == "smith" or S == "smithBuy"
 -- Fishing 75-150 with its lure row (\`use <lure> optional lure\`): on the way (no row), at the water with no lure on the
 -- pole (the row), the lure on (no row).
-local fish = S == "fishTravel" or S == "fishAt" or S == "fishLured"
+-- At Orgrimmar's zeppelin tower (fishZeppelin: the outdoor waters, the city's canals last and out of the three) and at
+-- the Ratchet shore (fishShore: "you're here" only there).
+local city = S == "fishZeppelin" or S == "fishShore"
+local fish = S == "fishTravel" or S == "fishAt" or S == "fishLured" or city
 local line = ({ herb = "Herbalism", skin = "Skinning" })[S] or (smith and "Blacksmithing") or (fish and "Fishing") or "Mining"
 local title = ({ herb = "Peacebloom and Silverleaf (1-15)", skin = "Beasts of level 1-6 (1-50)", get = "Get Copper Ore", smith = "Get Rough Stone", smithBuy = "Get Rough Stone" })[S] or (fish and "Fish lakes and coasts until 150") or "Copper (1-50)"
 local skillGoal = { t = "skill", index = 1, verb = "Raise", subject = line, subjectKind = "skill", text = "Raise " .. line .. " to " .. (S == "herb" and 15 or fish and 150 or 50),
@@ -1380,6 +1383,12 @@ elseif S == "skin" then
 		A(2, "Red Cloud Mesa", 18, 3, 2, { levels = { min = 2, max = 6 } }), A(3, "The Golden Plains", 15, 6, 5, { levels = { min = 4, max = 8 } }) } }
 elseif S == "safe" then
 	areas = { verb = "mine", list = {}, safeFrom = 6, what = "Copper Ore" }
+elseif city then
+	local at = S == "fishShore"
+	areas = { verb = "fish", list = { at and A(3, "Near Ratchet, The Barrens", 4, 10, 0, { here = true, best = true, current = true, zone = "The Barrens", map = 1413 })
+		or A(1, "Falfarren River", 1, 25, 4, { best = true, current = true, zone = "Ashenvale", map = 1440 }),
+		at and A(4, "The Merchant Coast", 3, 10, 2, { zone = "The Barrens", map = 1413 }) or A(2, "Night Run", 1, 26, 5, { zone = "Ashenvale", map = 1440 }),
+		at and A(5, "The Stagnant Oasis", 10, 15, 4, { zone = "The Barrens", map = 1413 }) or A(3, "Near Ratchet, The Barrens", 4, 10, 5, { zone = "The Barrens", map = 1413 }) } }
 elseif fish then
 	local at = S ~= "fishTravel"
 	areas = { verb = "fish", list = { A(1, "Falfarren River", 1, 25, at and 0 or 6, { here = at, best = true, current = true, zone = "Ashenvale", map = 1440 }),
@@ -1619,6 +1628,11 @@ const SCENES = [
 		file: 'guide-kind-areas-lure.svg',
 		title: 'Fishing 75-150 and its lure: on the way to the water (no lure row), at the water with no lure on the pole (Use Nightcrawlers), the lure on (no row)',
 		panels: ['fishTravel', 'fishAt', 'fishLured'].map((s) => ({ roots: GUIDE, script: kindAreas(s) })),
+	},
+	{
+		file: 'guide-kind-areas-city.svg',
+		title: 'Fishing 75-150 from Orgrimmar\'s zeppelin tower (Fishing 135): outdoor waters first, the city\'s canals last (out of the three), no "you\'re here" off the water; at the Ratchet shore "you\'re here"',
+		panels: ['fishZeppelin', 'fishShore'].map((s) => ({ roots: GUIDE, script: kindAreas(s) })),
 	},
 	{
 		file: 'guide-kind-areas-atlas.svg',
