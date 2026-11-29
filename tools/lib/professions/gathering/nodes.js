@@ -7,8 +7,7 @@
 //
 // - `maps`: per zone map and node kind (every herb, ore and pool kind: nodeKinds), every spawn point
 //   as "x,y,u" (map percent in the Era frame, or Forever's own frame on a map without an Era frame:
-//   `f: "l"`; `u` the chance it is up) and the kind's respawn time in seconds. The points merge
-//   (merge(), each source's points within MERGE_YARDS of one already taken left out):
+//   `f: "l"`; `u` the chance it is up) and the kind's respawn time in seconds. The sources:
 //   1. the Forever TrinityCore world database's `gameobject` spawns, `u` from the spawn pools
 //      (abundance.js poolOdds). A spawn that comes back only after a day or more (an event or one-off
 //      node) is left out: an area cannot count on it. Each spawn counts for the zone of the nearest
@@ -18,10 +17,18 @@
 //      spawns, each up as one of the kinds listed at its point (`src: "objects"`, no respawn);
 //   3. the spawn points of node-import.json (import.js; MIT, THIRD_PARTY.md "node spawn points");
 //   4. where players gathered a node (the recordings' herb and mine `drop` records).
-//   A zone's kind the database or objects.json already had keeps its number up (the sum of `u`): its
-//   new points take the median `u` of its old ones, then every point's share is scaled to that sum, so
-//   more points spread the same nodes rather than add to them. A zone's kind only steps 3 and 4 know
-//   takes the kind's median `u` elsewhere (else UP_DEFAULT) and its median respawn.
+//   They merge (merge()) with the import as the authority for each map and kind it lists: all its points
+//   are kept where it puts them (each in the frame importFrames() finds for it), and another source's
+//   point of that map and kind stays only when it is more than MERGE_YARDS from the import's points of
+//   its kind's family and confirmed: by a source that agrees with the import on that map (DB_AGREE of
+//   its spawns there within MERGE_YARDS of one), or by players: a spawn with a recorded gather beside
+//   it, a gather that another player recorded within MERGE_YARDS too. A map or kind the import has no
+//   point of keeps every source's points (one on an import point of its family left out).
+//   A zone's kind the database or objects.json already had keeps its number up (the sum of `u`): an
+//   import point takes the `u` of the spawn it stands on, other new points the median `u` of the old
+//   ones, then every point's share is scaled to that sum, so more points spread the same nodes rather
+//   than add to them. A zone's kind only steps 3 and 4 know takes the kind's median `u` elsewhere (else
+//   UP_DEFAULT) and its median respawn.
 // - `yields`: per node kind, what one node gives (items per node), from players' gathers in the
 //   recordings archive (Polestar_Recorder `drop` records with `gather` herb or mine). A vein is mined
 //   in several loot windows: the windows of one session at one node (same kind, within NODE_YARDS and
@@ -38,7 +45,7 @@ const { dist } = require('../../route/geo');
 const IM = require('./import');
 
 const FILE = path.join(__dirname, 'gathering-nodes.json');
-const ABOUT = 'Herb, ore and fishing pool nodes per zone map and kind: every spawn point as "x,y,u" (map percent, Era frame unless f is "l"; u = the chance it is up), merged from the Forever TrinityCore world database (u from its spawn pools), objects.json, node-import.json and players\' recorded gathers, points within 10 yards of one already taken left out, and the kind\'s respawn in seconds (spawns that return only after a day or more are left out); yields: items one node gives, and skins: items one skinning gives per beast level, from players\' gathers in Polestar_Recorder sessions. Written by `node tools/polestar.js profession gathering nodes` (tools/lib/professions/gathering/nodes.js); read by the gathering guides\' areas and the node spawn markers (spawns.js).';
+const ABOUT = 'Herb, ore and fishing pool nodes per zone map and kind: every spawn point as "x,y,u" (map percent, Era frame unless f is "l"; u = the chance it is up), merged from node-import.json (the authority for each map and kind it lists: all its points, each in the frame the other sources confirm), the Forever TrinityCore world database (u from its spawn pools), objects.json and players\' recorded gathers (on a map and kind node-import.json lists, only points more than 10 yards from its points and confirmed: by a source that agrees with it on the map, a recorded gather beside a spawn, or a gather two players recorded), points within 10 yards of one already taken left out, and the kind\'s respawn in seconds (spawns that return only after a day or more are left out); yields: items one node gives, and skins: items one skinning gives per beast level, from players\' gathers in Polestar_Recorder sessions. Written by `node tools/polestar.js profession gathering nodes` (tools/lib/professions/gathering/nodes.js); read by the gathering guides\' areas and the node spawn markers (spawns.js).';
 const DAY = 86400;
 const NODE_YARDS = 10;
 const NODE_SECONDS = 120;
@@ -46,6 +53,11 @@ const MIN_NODES = 20;
 const MIN_PEOPLE = 3;
 const MIN_ITEM = 0.02;
 const MERGE_YARDS = 10;
+// Two of the import's points of one kind this close are one spawn it lists twice (once per map frame).
+const TWIN_YARDS = 3;
+// The share of a map's world database spawns (of the kinds the import lists there) within MERGE_YARDS of
+// an import point for the database's other spawns there to count as confirmed.
+const DB_AGREE = 0.5;
 const UP_DEFAULT = 0.3;
 const LINES = { herb: 182, mine: 186, fishing: 356 };
 
@@ -249,37 +261,130 @@ function fill(maps, records, objects, project, frames) {
 	return out;
 }
 
-// Merge more spawn points into `maps` (spawnTable and fill's shape, changed in place): `sources` = [{ src, points:
-// [{ map, name, x, y, f }] }], in order; a point within MERGE_YARDS of one of its kind already on its map is left
-// out. A map's kind that was there keeps its sum of `u` (its new points start at its old points' median), one only
-// the sources bring takes the kind's median `u` and respawn elsewhere (UP_DEFAULT, no respawn without one). Returns
-// the count of points per map, kind and source: { map: { name: { db, objects, import, recorded } } } (`db` and
-// `objects` the points there before).
-function merge(maps, sources, project, frames) {
+// The kind a variant shares, for telling one spawn from another: "Poor Copper Vein" -> "Copper Vein", an ooze-covered
+// vein -> its vein ("Small Thorium Vein" for "Ooze Covered Thorium Vein"), "Large Chunk of Amber" -> "Chunk of
+// Amber" when `names` has that kind; else the kind itself.
+function familyOf(name, names) {
+	for (const t of [name.replace(/^Ooze Covered /, ''), name.replace(/^(Poor|Wilted|Stunted|Large) /, '')]) {
+		if (t === name) continue;
+		if (names.has(t)) return t;
+		if (names.has(`Small ${t}`)) return `Small ${t}`;
+	}
+	return name;
+}
+
+// Points in world yards ({ c, wx, wy, … }), found by distance: add(p); near(p, yards, keep) -> the nearest within
+// `yards` that `keep` (optional) accepts, or null.
+function worldGrid() {
+	const cells = new Map();
+	const key = (c, gx, gy) => `${c}|${gx}|${gy}`;
+	return {
+		add(p) {
+			const k = key(p.c, Math.floor(p.wx / MERGE_YARDS), Math.floor(p.wy / MERGE_YARDS));
+			if (!cells.has(k)) cells.set(k, []);
+			cells.get(k).push(p);
+		},
+		near(p, yards, keep = null) {
+			const gx = Math.floor(p.wx / MERGE_YARDS);
+			const gy = Math.floor(p.wy / MERGE_YARDS);
+			const r = Math.ceil(yards / MERGE_YARDS);
+			let best = null;
+			let bestD = Infinity;
+			for (let dx = -r; dx <= r; dx++) {
+				for (let dy = -r; dy <= r; dy++) {
+					for (const q of cells.get(key(p.c, gx + dx, gy + dy)) || []) {
+						const d = dist(p, q);
+						if (d <= yards && d < bestD && (!keep || keep(q))) {
+							best = q;
+							bestD = d;
+						}
+					}
+				}
+			}
+			return best;
+		},
+	};
+}
+
+// The frame of each of the import's points ("e" Era, "l" Forever's), in order. On a map whose two frames differ the
+// table mixes them (Mulgore, Redridge Mountains: some spawns in one, some in the other, a few in both): a point is in
+// the frame that puts it within MERGE_YARDS of a spawn or a recorded gather of its kind's family (`evidence(map,
+// family)`: a worldGrid, or null) when only one of the two does; one that neither or both put there is in the frame
+// most of the map's points are found in. A map with one frame, or two alike, is in that one.
+function importFrames(points, project, frames, evidence, family) {
+	const era = frames.era || {};
+	const forever = frames.forever || {};
+	const differ = (map) => era[map] && forever[map] && ['left', 'right', 'top', 'bottom'].some((k) => era[map][k] !== forever[map][k]);
+	const out = new Array(points.length);
+	const byMap = new Map();
+	points.forEach((p, i) => {
+		const map = String(p.map);
+		if (!byMap.has(map)) byMap.set(map, []);
+		byMap.get(map).push(i);
+	});
+	for (const [map, idx] of byMap) {
+		if (!differ(map)) {
+			for (const i of idx) out[i] = era[map] ? 'e' : 'l';
+			continue;
+		}
+		const found = idx.map((i) => {
+			const p = points[i];
+			const ev = evidence(map, family(p.name));
+			const at = (f) => Boolean(ev && ev.near(project.point(Number(map), p.x, p.y, f), MERGE_YARDS));
+			const e = at('e');
+			return e === at('l') ? null : e ? 'e' : 'l';
+		});
+		const most = found.filter((f) => f === 'l').length > found.filter((f) => f === 'e').length ? 'l' : 'e';
+		idx.forEach((i, j) => {
+			out[i] = found[j] || most;
+		});
+	}
+	return out;
+}
+
+// Merge the import's and the recorded points into `maps` (spawnTable and fill's shape, changed in place: the world
+// database's and objects.json's points): `fn` = [{ map, name, x, y }] (node-import.json's points, in the frames
+// importFrames finds), `recorded` = [{ map, name, x, y, f, person }]. The import is the authority for each map and kind
+// it lists (the file's header). Returns per map and kind the points kept by source (`import`, `db`, `objects`,
+// `recorded`), `twin` the import's points it lists twice, `matched` the database's or objects.json's spawns an import
+// point of their kind stands on, `onImport` their others on an import point of their family (a second spawn, a
+// variant), and `dropped` the points left out as unconfirmed: { map: { name: { import, db, …, dropped: { db, objects,
+// recorded } } } } (zero counts left out).
+function merge(maps, { fn = [], recorded = [] }, project, frames) {
+	const names = new Set([...fn.map((p) => p.name), ...recorded.map((p) => p.name)]);
+	for (const z of Object.values(maps)) for (const name of Object.keys(z.kinds)) names.add(name);
+	const family = (name) => familyOf(name, names);
 	const upOf = new Map();
 	const respawnOf = new Map();
-	const lists = new Map(); // "map|name" -> { map, name, old: sum u | null, pts: [{ x, y, u, wx, wy }], cells }
+	const lists = new Map(); // "map|name" -> { map, name, olds, oldGrid, old: sum u | null, pts, taken, from, covered }
 	const stats = {};
-	const cellKey = (p) => `${Math.floor(p.wx / MERGE_YARDS)},${Math.floor(p.wy / MERGE_YARDS)}`;
 	const listOf = (map, name) => {
 		const key = `${map}|${name}`;
 		let l = lists.get(key);
 		if (!l) {
-			l = { map: String(map), name, old: null, pts: [], cells: new Map(), from: {} };
+			l = { map: String(map), name, olds: [], oldGrid: worldGrid(), old: null, pts: [], taken: worldGrid(), from: {}, covered: false };
 			lists.set(key, l);
 			((stats[map] = stats[map] || {})[name] = l.from);
 		}
 		return l;
 	};
+	const count = (o, key) => {
+		o[key] = (o[key] || 0) + 1;
+	};
 	const place = (l, p) => {
-		const cx = Math.floor(p.wx / MERGE_YARDS);
-		const cy = Math.floor(p.wy / MERGE_YARDS);
-		if (!p.old) for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (const q of l.cells.get(`${cx + dx},${cy + dy}`) || []) if (dist(p, q) <= MERGE_YARDS) return false;
-		const k = cellKey(p);
-		if (!l.cells.has(k)) l.cells.set(k, []);
-		l.cells.get(k).push(p);
+		l.taken.add(p);
 		l.pts.push(p);
-		return true;
+		count(l.from, p.src);
+	};
+	const drop = (l, src) => count((l.from.dropped = l.from.dropped || {}), src);
+	// "map|family" -> worldGrid: every source's points (the import's frames), the import's points, the recorded ones.
+	const evidence = new Map();
+	const imported = new Map();
+	const gathered = new Map();
+	const groupOf = (store, map, name) => {
+		const key = `${map}|${family(name)}`;
+		if (!store.has(key)) store.set(key, worldGrid());
+		return store.get(key);
 	};
 	for (const [map, z] of Object.entries(maps)) {
 		for (const [name, k] of Object.entries(z.kinds)) {
@@ -289,12 +394,14 @@ function merge(maps, sources, project, frames) {
 			for (const s of k.pts ? k.pts.split(' ') : []) {
 				const [x, y, u] = s.split(',').map(Number);
 				const pt = project.point(Number(map), x, y, z.f || 'e');
-				place(l, { x, y, u, c: pt.c, wx: pt.wx, wy: pt.wy, old: true });
+				const p = { x, y, u, c: pt.c, wx: pt.wx, wy: pt.wy, src };
+				l.olds.push(p);
+				l.oldGrid.add(p);
+				groupOf(evidence, map, name).add(p);
 				sum += u;
 				if (!upOf.has(name)) upOf.set(name, []);
 				upOf.get(name).push(u);
 			}
-			l.from[src] = l.pts.length;
 			l.old = sum;
 			if (k.respawn) {
 				if (!respawnOf.has(name)) respawnOf.set(name, []);
@@ -302,21 +409,92 @@ function merge(maps, sources, project, frames) {
 			}
 		}
 	}
-	for (const { src, points } of sources) {
-		for (const p of points) {
-			const live = !(frames.era && frames.era[String(p.map)]);
-			const pt = project.point(Number(p.map), p.x, p.y, p.f || (live ? 'l' : 'e'));
-			if (!(pt.c >= 0)) continue;
-			const l = listOf(p.map, p.name);
-			if (place(l, { x: round(pt.x, 1), y: round(pt.y, 1), u: null, c: pt.c, wx: pt.wx, wy: pt.wy })) l.from[src] = (l.from[src] || 0) + 1;
+	const gathers = [];
+	for (const p of recorded) {
+		const live = !(frames.era && frames.era[String(p.map)]);
+		const pt = project.point(Number(p.map), p.x, p.y, p.f || (live ? 'l' : 'e'));
+		if (!(pt.c >= 0)) continue;
+		const r = { map: String(p.map), name: p.name, person: p.person, x: round(pt.x, 2), y: round(pt.y, 2), u: null, c: pt.c, wx: pt.wx, wy: pt.wy, src: 'recorded' };
+		gathers.push(r);
+		groupOf(evidence, r.map, r.name).add(r);
+		groupOf(gathered, r.map, r.name).add(r);
+	}
+	// The import's points, each where its frame puts it (two decimals: the markers' precision); a spawn it lists twice
+	// once. Each takes the `u` of its kind's spawn it stands on.
+	const fnFrames = importFrames(fn, project, frames, (map, fam) => evidence.get(`${map}|${fam}`) || null, family);
+	fn.forEach((p, i) => {
+		const pt = project.point(Number(p.map), p.x, p.y, fnFrames[i]);
+		if (!(pt.c >= 0)) return;
+		const l = listOf(p.map, p.name);
+		l.covered = true;
+		const q = { x: round(pt.x, 2), y: round(pt.y, 2), u: null, c: pt.c, wx: pt.wx, wy: pt.wy, src: 'import' };
+		if (l.taken.near(q, TWIN_YARDS)) return count(l.from, 'twin');
+		const on = l.oldGrid.near(q, MERGE_YARDS, (o) => !o.used);
+		if (on) {
+			on.used = true;
+			q.u = on.u;
+		}
+		place(l, q);
+		groupOf(imported, l.map, l.name).add(q);
+	});
+	const fnNear = (map, name, p) => {
+		const g = imported.get(`${map}|${family(name)}`);
+		return Boolean(g && g.near(p, MERGE_YARDS));
+	};
+	// Where a source agrees with the import: DB_AGREE of its spawns of the import's kinds on a map within MERGE_YARDS of
+	// one ("map|src" -> { n, on }).
+	const agree = new Map();
+	for (const l of lists.values()) {
+		if (!l.covered) continue;
+		for (const o of l.olds) {
+			const key = `${l.map}|${o.src}`;
+			const a = agree.get(key) || { n: 0, on: 0 };
+			a.n++;
+			if (o.used || fnNear(l.map, l.name, o)) a.on++;
+			agree.set(key, a);
 		}
 	}
+	const agrees = (map, src) => {
+		const a = agree.get(`${map}|${src}`);
+		return Boolean(a && a.n && a.on / a.n >= DB_AGREE);
+	};
+	const gatheredNear = (map, name, p, keep = null) => {
+		const g = gathered.get(`${map}|${family(name)}`);
+		return Boolean(g && g.near(p, MERGE_YARDS, keep));
+	};
+	// The other sources' points: one on an import point of its family is that spawn; on a map and kind the import lists,
+	// the rest stay only when confirmed: by a source that agrees with the import on the map, or by players' gathers there
+	// (a database or objects.json spawn with one recorded beside it, a gather that two players recorded).
 	for (const l of lists.values()) {
-		const olds = l.pts.filter((p) => p.old).map((p) => p.u);
+		for (const o of l.olds) {
+			if (o.used) {
+				count(l.from, 'matched');
+				continue;
+			}
+			if (fnNear(l.map, l.name, o)) {
+				count(l.from, 'onImport');
+				continue;
+			}
+			if (!l.covered || agrees(l.map, o.src) || gatheredNear(l.map, l.name, o)) place(l, o);
+			else drop(l, o.src);
+		}
+	}
+	for (const r of gathers) {
+		const l = listOf(r.map, r.name);
+		if (fnNear(r.map, r.name, r) || l.taken.near(r, MERGE_YARDS)) continue;
+		if (l.covered && !gatheredNear(r.map, r.name, r, (q) => q.person !== r.person)) drop(l, 'recorded');
+		else place(l, r);
+	}
+	for (const l of lists.values()) {
 		const z = (maps[l.map] = maps[l.map] || (frames.era && frames.era[l.map] ? { kinds: {} } : { f: 'l', kinds: {} }));
+		if (!l.pts.length) {
+			delete z.kinds[l.name];
+			continue;
+		}
 		const k = (z.kinds[l.name] = z.kinds[l.name] || {});
-		if (olds.length) {
-			const start = median(olds);
+		delete k.src;
+		if (l.olds.length) {
+			const start = median(l.olds.map((p) => p.u));
 			for (const p of l.pts) if (p.u === null) p.u = start;
 			const sum = l.pts.reduce((a, p) => a + p.u, 0);
 			const scale = sum > 0 ? l.old / sum : 1;
@@ -326,12 +504,13 @@ function merge(maps, sources, project, frames) {
 			for (const p of l.pts) p.u = u;
 			if (respawnOf.has(l.name)) k.respawn = median(respawnOf.get(l.name));
 		}
+		if (l.pts.every((p) => p.src === 'objects')) k.src = 'objects';
 		const pts = l.pts.map((p) => [p.x, p.y, p.u]).sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]);
 		k.pts = pts.map((p) => p.join(',')).join(' ');
 	}
 	for (const z of Object.values(maps)) z.kinds = Object.fromEntries(Object.entries(z.kinds).sort(([a], [b]) => a.localeCompare(b)));
 	const out = {};
-	for (const map of Object.keys(maps).sort((a, b) => a - b)) out[map] = maps[map];
+	for (const map of Object.keys(maps).sort((a, b) => a - b)) if (Object.keys(maps[map].kinds).length) out[map] = maps[map];
 	for (const key of Object.keys(maps)) delete maps[key];
 	Object.assign(maps, out);
 	return stats;
@@ -340,13 +519,13 @@ function merge(maps, sources, project, frames) {
 // The import's points of `kinds` (nodeKinds) as merge() points.
 function importPoints(imported, kinds) {
 	const out = [];
-	for (const [map, z] of Object.entries(imported.maps)) for (const [name, pts] of Object.entries(z)) if (kinds.has(name)) for (const [x, y] of pts) out.push({ map, name, x, y, f: 'e' });
+	for (const [map, z] of Object.entries(imported.maps)) for (const [name, pts] of Object.entries(z)) if (kinds.has(name)) for (const [x, y] of pts) out.push({ map, name, x, y });
 	return out;
 }
 
 // The recorded herb and ore gathers of `kinds` as merge() points.
 function recordedPoints(records, kinds) {
-	return records.filter((r) => r.at && kinds.has(r.name)).map((r) => ({ map: String(r.map), name: r.name, x: r.at.x, y: r.at.y, f: r.at.f }));
+	return records.filter((r) => r.at && kinds.has(r.name)).map((r) => ({ map: String(r.map), name: r.name, x: r.at.x, y: r.at.y, f: r.at.f, person: r.person }));
 }
 
 // The table: { maps, yields, skins } and, for the report, `stats` (merge()'s counts).
@@ -362,7 +541,7 @@ function derive({ tdbFile, recordingsDir, objects, npcs, project, frames, import
 	}
 	const records = readGathers(recordingsDir, objects, npcs, project);
 	maps = fill(maps, records, objects, project, frames);
-	const stats = merge(maps, [{ src: 'import', points: importPoints(imported, kinds) }, { src: 'recorded', points: recordedPoints(records, kinds) }], project, frames);
+	const stats = merge(maps, { fn: importPoints(imported, kinds), recorded: recordedPoints(records, kinds) }, project, frames);
 	return { maps, yields: perNode(records.filter((r) => r.kind !== 'skin')), skins: perNode(records.filter((r) => r.kind === 'skin')), stats, kinds };
 }
 

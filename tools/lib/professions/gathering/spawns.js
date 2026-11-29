@@ -125,15 +125,47 @@ function kindsOf(table, objects, items, kinds) {
 	return list;
 }
 
+// The frame a map's points are written in, `kinds` = [{ pts: [[x, y], …] }] changed in place: four digits hold 0-100 only,
+// so a map whose points leave its Era frame (Forever's Mulgore reaches farther north) is written in Forever's frame when
+// that holds them all; a point no frame holds is left out (it would show on the map's edge).
+function encodable(ctx, map, f, kinds) {
+	const inside = ([x, y]) => x >= 0 && x <= 100 && y >= 0 && y <= 100;
+	if (kinds.every((k) => k.pts.every(inside))) return f;
+	const frames = ctx.data.mapFrames || ctx.data['map-frames'] || {};
+	const eb = frames.era && frames.era[map];
+	const lb = frames.forever && frames.forever[map];
+	if (f === 'e' && eb && lb && eb.c === lb.c) {
+		const live = kinds.map((k) =>
+			k.pts.map(([x, y]) => {
+				const wx = eb.top + ((eb.bottom - eb.top) * y) / 100;
+				const wy = eb.left + ((eb.right - eb.left) * x) / 100;
+				return [((wy - lb.left) / (lb.right - lb.left)) * 100, ((wx - lb.top) / (lb.bottom - lb.top)) * 100];
+			}),
+		);
+		if (live.every((pts) => pts.every(inside))) {
+			kinds.forEach((k, j) => {
+				k.pts = live[j];
+			});
+			return 'l';
+		}
+	}
+	for (const k of kinds) k.pts = k.pts.filter(inside);
+	return f;
+}
+
 // The file's text.
 function render(ctx, table = N.load(), kinds = N.nodeKinds(ctx.data.objects || {})) {
 	const beasts = beastsOf(ctx);
 	let beastPoints = 0;
 	const beastLines = beasts.map((b) => {
-		const parts = b.maps.map((m) => {
-			beastPoints += m.pts.length;
-			return `${m.map}${m.f}:${m.pts.map(([x, y]) => enc(x) + enc(y)).join('')}`;
-		});
+		const parts = [];
+		for (const m of b.maps) {
+			const rows = [{ pts: m.pts }];
+			const f = encodable(ctx, String(m.map), m.f, rows);
+			if (!rows[0].pts.length) continue;
+			beastPoints += rows[0].pts.length;
+			parts.push(`${m.map}${f}:${rows[0].pts.map(([x, y]) => enc(x) + enc(y)).join('')}`);
+		}
 		const level = Array.isArray(b.level) ? b.level[0] : Number(b.level) || 0;
 		return `\t\t[${b.id}] = { ${JSON.stringify(b.name)}, ${level}, "${parts.join(';')}" },`;
 	});
@@ -143,15 +175,19 @@ function render(ctx, table = N.load(), kinds = N.nodeKinds(ctx.data.objects || {
 	let points = 0;
 	for (const map of Object.keys(table.maps).sort((a, b) => a - b)) {
 		const z = table.maps[map];
-		const parts = [];
+		const rows = [];
 		for (const [name, k] of Object.entries(z.kinds)) {
 			const i = index.get(name);
-			if (!i || !k.pts) continue;
-			const pts = k.pts.split(' ').map((s) => s.split(',').map(Number));
+			if (i && k.pts) rows.push({ i, pts: k.pts.split(' ').map((s) => s.split(',').map(Number)) });
+		}
+		const f = encodable(ctx, map, z.f === 'l' ? 'l' : 'e', rows);
+		const parts = [];
+		for (const { i, pts } of rows) {
+			if (!pts.length) continue;
 			points += pts.length;
 			parts.push({ i, text: `${i}:${pts.map(([x, y]) => enc(x) + enc(y)).join('')}` });
 		}
-		if (parts.length) maps.push(`\t\t[${map}] = "${z.f === 'l' ? 'l' : 'e'};${parts.sort((a, b) => a.i - b.i).map((p) => p.text).join(';')}",`);
+		if (parts.length) maps.push(`\t\t[${map}] = "${f};${parts.sort((a, b) => a.i - b.i).map((p) => p.text).join(';')}",`);
 	}
 	const L = [
 		header('lua', 'profession gathering spawns', 'tools/lib/professions/gathering/gathering-nodes.json (the world database\'s spawns merged with node-import.json\'s and players\' recorded gathers; MIT parts: LICENSE-NODES.txt) and data/forever'),

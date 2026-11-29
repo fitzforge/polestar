@@ -5,15 +5,17 @@
 //   node tools/polestar.js profession gathering import --from <Data.lua>
 //
 // The table lists its kinds (`{ key = "...", kind = "herb"|"ore"|"fish", name = "...", skill = N }`) and, per kind and
-// uiMapID, the spawn points as normalised map coordinates (`[map]={x,y,x,y,...}`, 0-1, the maps' Era frame where they
-// have one). node-import.json keeps them as map percent with one decimal (the table's own precision), per map and kind
-// name, and each kind's skill line and skill.
+// uiMapID, the spawn points as normalised map coordinates (`[map]={x,y,x,y,...}`, 0-1). Most maps are in one frame (a
+// map's Era frame, or its only one); where a map's two frames differ, the table mixes them (Mulgore and Redridge
+// Mountains list some spawns in the Era frame, some in Forever's, a few in both), and the merge tells them apart
+// (nodes.js importFrames). node-import.json keeps them as map percent with one decimal (the table's own precision),
+// per map and kind name, and each kind's skill line and skill.
 
 const fs = require('node:fs');
 const path = require('node:path');
 
 const FILE = path.join(__dirname, 'node-import.json');
-const ABOUT = 'Herb, ore and fishing pool spawn points per zone map and kind ("x,y ...": map percent, the map\'s Era frame where it has one, else its Forever frame) and each kind\'s skill line and skill. MIT-licensed third-party data: see THIRD_PARTY.md, "node spawn points". Written by `node tools/polestar.js profession gathering import` (tools/lib/professions/gathering/import.js); read by `profession gathering nodes` (nodes.js), which merges the points into gathering-nodes.json.';
+const ABOUT = 'Herb, ore and fishing pool spawn points per zone map and kind ("x,y ...": map percent as the table gives them: a map\'s Era frame or its only one, both mixed on a map whose two frames differ, which `profession gathering nodes` tells apart) and each kind\'s skill line and skill. MIT-licensed third-party data: see THIRD_PARTY.md, "node spawn points". Written by `node tools/polestar.js profession gathering import` (tools/lib/professions/gathering/import.js); read by `profession gathering nodes` (nodes.js), which merges the points into gathering-nodes.json.';
 const LINES = { herb: 182, ore: 186, fish: 356 };
 
 const round1 = (v) => Math.round(v * 10) / 10;

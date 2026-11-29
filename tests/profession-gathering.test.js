@@ -359,27 +359,154 @@ test('node points are the server\'s spawns, each counting for the chance its poo
 	assert.equal(N.respawnOf(2, 'Iron Deposit', nodes), null);
 });
 
-test('the spawn merge: the import\'s and recorded points join the database\'s, those within 10 yards of one of their kind dropped; a zone keeps its number up', () => {
+test('the spawn merge: the import is the authority for its maps and kinds; a spawn it lists twice is one; other sources add only confirmed points; a zone keeps its number up', () => {
 	const N = require('../tools/lib/professions/gathering/nodes');
 	// A 1000-yard square map: one map percent is 10 yards.
 	const frames = { era: { 1412: { c: 1, left: 0, right: -1000, top: 0, bottom: -1000 } } };
 	const project = makeProjector(frames);
 	const maps = { 1412: { kinds: { 'Copper Vein': { respawn: 300, pts: '10,10,0.4 50,50,0.4' } } } };
-	const stats = N.merge(maps, [
-		{ src: 'import', points: [
-			{ map: '1412', name: 'Copper Vein', x: 10.5, y: 10.5, f: 'e' }, // 7 yards from 10,10: the same vein
-			{ map: '1412', name: 'Copper Vein', x: 30, y: 30, f: 'e' },
-			{ map: '1412', name: 'Tin Vein', x: 10.5, y: 10.5, f: 'e' }, // another kind: kept
-		] },
-		{ src: 'recorded', points: [{ map: '1412', name: 'Copper Vein', x: 30.2, y: 30.3, f: 'e' }, { map: '1412', name: 'Copper Vein', x: 70, y: 70, f: 'e' }] },
-	], project, frames);
+	const stats = N.merge(maps, {
+		fn: [
+			{ map: '1412', name: 'Copper Vein', x: 10.5, y: 10.5 }, // 7 yards from 10,10: that spawn, where the import puts it
+			{ map: '1412', name: 'Copper Vein', x: 30, y: 30 },
+			{ map: '1412', name: 'Copper Vein', x: 30.2, y: 30.1 }, // 2 yards from 30,30: listed twice
+			{ map: '1412', name: 'Tin Vein', x: 10.5, y: 10.5 }, // another kind: kept
+		],
+		recorded: [
+			{ map: '1412', name: 'Copper Vein', x: 70, y: 70, f: 'e', person: 'a' },
+			{ map: '1412', name: 'Copper Vein', x: 70.5, y: 70, f: 'e', person: 'b' }, // a second player 5 yards away: confirmed, one spawn
+			{ map: '1412', name: 'Copper Vein', x: 90, y: 90, f: 'e', person: 'a' }, // one player only: left out
+			{ map: '1412', name: 'Copper Vein', x: 30.3, y: 30.3, f: 'e', person: 'a' }, // on an import point
+		],
+	}, project, frames);
 	const copper = maps[1412].kinds['Copper Vein'].pts.split(' ').map((s) => s.split(',').map(Number));
-	assert.deepEqual(copper.map(([x, y]) => [x, y]), [[10, 10], [30, 30], [50, 50], [70, 70]]);
+	// 50,50: the database agrees with the import here (one of its two spawns on an import point), so its other spawn stays.
+	assert.deepEqual(copper.map(([x, y]) => [x, y]), [[10.5, 10.5], [30, 30], [50, 50], [70, 70]]);
 	assert.equal(Math.round(copper.reduce((s, p) => s + p[2], 0) * 100) / 100, 0.8, 'the zone\'s Copper still about 0.8 up at once, spread over four points');
 	assert.equal(maps[1412].kinds['Copper Vein'].respawn, 300);
-	assert.deepEqual(stats[1412]['Copper Vein'], { db: 2, import: 1, recorded: 1 });
+	assert.deepEqual(stats[1412]['Copper Vein'], { import: 2, twin: 1, matched: 1, db: 1, recorded: 1, dropped: { recorded: 1 } });
 	assert.deepEqual(stats[1412]['Tin Vein'], { import: 1 });
 	assert.equal(maps[1412].kinds['Tin Vein'].pts, '10.5,10.5,0.3', 'a kind only the import knows: the default share up');
+});
+
+test('the spawn merge: other spawns stay beside the import\'s where their source agrees with it or a player gathered there; a variant on an import point of its kind is that spawn; a kind the import lacks keeps its points', () => {
+	const N = require('../tools/lib/professions/gathering/nodes');
+	const frames = { era: { 1412: { c: 1, left: 0, right: -1000, top: 0, bottom: -1000 } } };
+	const project = makeProjector(frames);
+	const maps = {
+		1412: {
+			kinds: {
+				'Copper Vein': { respawn: 300, pts: '20,20,0.5 60,60,0.5 80,80,0.5' },
+				'Poor Copper Vein': { src: 'objects', pts: '20.5,20.5,0.5 40,40,0.5' },
+				'Tin Vein': { src: 'objects', pts: '30,30,0.5 70,70,0.5 85,85,0.5' },
+			},
+		},
+	};
+	const stats = N.merge(maps, {
+		fn: [
+			{ map: '1412', name: 'Copper Vein', x: 20.5, y: 20 },
+			{ map: '1412', name: 'Tin Vein', x: 30.5, y: 30 },
+		],
+		recorded: [
+			{ map: '1412', name: 'Poor Copper Vein', x: 40.3, y: 40, f: 'e', person: 'a' },
+			{ map: '1412', name: 'Poor Copper Vein', x: 90, y: 10, f: 'e', person: 'a' }, // the import has no Poor Copper: kept
+			{ map: '1412', name: 'Tin Vein', x: 70.4, y: 70, f: 'e', person: 'a' }, // beside objects.json's 70,70: confirms it
+		],
+	}, project, frames);
+	const xy = (name) => maps[1412].kinds[name].pts.split(' ').map((s) => s.split(',').slice(0, 2).map(Number));
+	// One of the database's three Copper spawns on an import point: it does not agree, and no one gathered at the other two.
+	assert.deepEqual(xy('Copper Vein'), [[20.5, 20]]);
+	assert.deepEqual(stats[1412]['Copper Vein'], { import: 1, matched: 1, dropped: { db: 2 } });
+	assert.deepEqual(xy('Tin Vein'), [[30.5, 30], [70, 70]]);
+	assert.deepEqual(stats[1412]['Tin Vein'], { import: 1, matched: 1, objects: 1, dropped: { objects: 1 } });
+	// 20.5,20.5 is the import's Copper Vein at 20.5,20 (5 yards): one spawn, not two markers.
+	assert.deepEqual(maps[1412].kinds['Poor Copper Vein'], { pts: '40,40,0.5 90,10,0.5' });
+	assert.deepEqual(stats[1412]['Poor Copper Vein'], { onImport: 1, objects: 1, recorded: 1 });
+});
+
+test('the spawn merge: on a map whose two frames differ, each import point is in the frame the other sources find it in, else in the one most of the map\'s are', () => {
+	const N = require('../tools/lib/professions/gathering/nodes');
+	// Era: 1000 yards square; Forever: 1200 yards square, 100 yards farther north and west. 50,50 is the same spot in both.
+	const frames = {
+		era: { 1412: { c: 1, left: 0, right: -1000, top: 0, bottom: -1000 } },
+		forever: { 1412: { c: 1, left: 100, right: -1100, top: 100, bottom: -1100 } },
+	};
+	const project = makeProjector(frames);
+	// The database's spawns: 10,10 in the Era frame; 80,20 and 20,80 in Forever's are 86,14 and 14,86 in the Era frame.
+	const maps = { 1412: { kinds: { 'Copper Vein': { respawn: 300, pts: '10,10,0.3 86,14,0.3 14,86,0.3' } } } };
+	const stats = N.merge(maps, {
+		fn: [
+			{ map: '1412', name: 'Copper Vein', x: 10, y: 10 },
+			{ map: '1412', name: 'Copper Vein', x: 80, y: 20 },
+			{ map: '1412', name: 'Copper Vein', x: 20, y: 80 },
+			{ map: '1412', name: 'Copper Vein', x: 90, y: 90 }, // found in neither: Forever's frame, as two of the three are
+		],
+	}, project, frames);
+	assert.deepEqual(maps[1412].kinds['Copper Vein'].pts.split(' ').map((s) => s.split(',').slice(0, 2).map(Number)), [[10, 10], [14, 86], [86, 14], [98, 98]]);
+	assert.deepEqual(stats[1412]['Copper Vein'], { import: 4, matched: 3 });
+});
+
+// The spawn markers' points (addon/Polestar/Core/NodeData.lua) in world yards, as the addon draws them: Era-frame maps
+// through their Era bounds, the rest through Forever's (the client's own).
+function markerPoints(frames, map, name) {
+	const { DIGITS } = require('../tools/lib/professions/gathering/spots');
+	const text = fs.readFileSync(path.join(ROOT, 'addon', 'Polestar', 'Core', 'NodeData.lua'), 'utf8');
+	const kinds = [...text.slice(text.indexOf('kinds = {'), text.indexOf('maps = {')).matchAll(/^\t\t\{ "([^"]+)", /gm)].map((m) => m[1]);
+	const index = new Set(kinds.map((k, i) => (k === name || k.replace(/^(Poor|Wilted|Stunted|Large|Ooze Covered) /, '') === name ? i + 1 : 0)).filter(Boolean));
+	const line = text.match(new RegExp(`^\\t\\t\\[${map}\\] = "([el]);([^"]*)",$`, 'm'));
+	if (!line) return [];
+	const b = (line[1] === 'e' ? frames.era : frames.forever)[map];
+	const out = [];
+	for (const part of line[2].split(';')) {
+		const [i, digits] = part.split(':');
+		if (!index.has(Number(i))) continue;
+		for (let j = 0; j < digits.length; j += 4) {
+			const v = (k) => DIGITS.indexOf(digits[j + k]) * 60 + DIGITS.indexOf(digits[j + k + 1]);
+			out.push({ wx: b.top + ((b.bottom - b.top) * v(2)) / 3599, wy: b.left + ((b.right - b.left) * v(0)) / 3599 });
+		}
+	}
+	return out;
+}
+
+test('every node-import point has a spawn marker on its spot; on Mulgore and Redridge each in the frame its spawn is found in', { skip: hasData ? false : 'data/forever not built' }, () => {
+	const IM = require('../tools/lib/professions/gathering/import');
+	const frames = JSON.parse(fs.readFileSync(path.join(DATA, 'map-frames.json'), 'utf8'));
+	const world = (map, x, y, f) => {
+		const b = (f === 'e' && frames.era[map]) || frames.forever[map];
+		return { wx: b.top + ((b.bottom - b.top) * y) / 100, wy: b.left + ((b.right - b.left) * x) / 100 };
+	};
+	const nearest = (list, p) => Math.min(...list.map((q) => Math.hypot(q.wx - p.wx, q.wy - p.wy)));
+	const { maps } = IM.load();
+	// Durotar, Elwynn Forest: one frame. Eastern Plaguelands: the Era frame only. Mulgore, Redridge Mountains: both mixed.
+	for (const map of ['1411', '1429', '1423', '1412', '1433']) {
+		let n = 0;
+		let close = 0;
+		for (const [name, pts] of Object.entries(maps[map])) {
+			const markers = markerPoints(frames, map, name);
+			for (const [x, y] of pts) {
+				const d = Math.min(nearest(markers, world(map, x, y, 'e')), nearest(markers, world(map, x, y, 'l')));
+				// A spawn the table lists twice (once per frame, each rounded to its own tenth of a percent) keeps one marker,
+				// up to 3.3 yards from the other copy's spot, plus the marker's own rounding.
+				assert.ok(d <= 4, `${name} at ${x},${y} on ${map}: nearest marker ${d.toFixed(1)} yd`);
+				n++;
+				if (d <= 2) close++;
+			}
+		}
+		assert.ok(close / n >= 0.9, `map ${map}: ${close} of ${n} points within 2 yards of a marker`);
+	}
+	// Where the frames disagree by far, the marker stands where the world database and players' gathers found the spawn,
+	// and none on the other reading (Red Cloud Mesa's veins in Forever's frame were drawn 124 yards off, on the grass).
+	for (const [map, name, x, y, f] of [
+		['1412', 'Copper Vein', 55.6, 88.5, 'l'], // Red Cloud Mesa
+		['1412', 'Copper Vein', 28, 26.1, 'e'],
+		['1433', 'Copper Vein', 3.4, 77.2, 'l'],
+		['1433', 'Copper Vein', 8.4, 77.4, 'e'],
+		['1423', "Arthas' Tears", 20.4, 86.3, 'e'],
+	]) {
+		const markers = markerPoints(frames, map, name);
+		assert.ok(nearest(markers, world(map, x, y, f)) <= 2, `${name} ${x},${y} on ${map}: a marker on its ${f} spot`);
+		assert.ok(nearest(markers, world(map, x, y, f === 'e' ? 'l' : 'e')) > 10, `${name} ${x},${y} on ${map}: no marker on its other reading`);
+	}
 });
 
 test('the import reads a node table\'s kinds and points as map percent', () => {
@@ -516,6 +643,7 @@ test('generated profession guides are up to date and compile', { skip: hasData ?
 		'fishing-cooking.guide',
 		'fishing.guide',
 		'herbalism-alchemy.guide',
+		'herbalism-mining.guide',
 		'herbalism.guide',
 		'lockpicking.guide',
 		'mining-blacksmithing.guide',
@@ -539,6 +667,8 @@ test('generated profession guides are up to date and compile', { skip: hasData ?
 		['fishing-cooking', [356, 185]],
 		['skinning-leatherworking', [393, 165]],
 		['mining-blacksmithing', [186, 164]],
+		// Herbalism + Mining: Herbalism first, as its title (its sections, its glyph on the tab).
+		['herbalism-mining', [182, 186]],
 	]) {
 		assert.deepEqual(lines[`forever/professions/${file}`], ['profession', skillLines], file);
 	}
@@ -658,19 +788,38 @@ test('every starting area has a starter area of level 5 or less in the first ban
 
 // Mulgore's copper (about 29 nodes up at once safe by level 3) and Durotar's (about 27) are several areas for a low
 // level, not one small patch; a level 26 in Durotar has areas there beyond the Valley of Trials.
-test('Mulgore and Durotar offer several copper areas: Red Cloud Mesa first for a new Tauren, more than the Valley in Durotar', { skip: hasData ? false : 'data/forever not built' }, () => {
+test('Mulgore and Durotar offer several copper areas: Red Cloud Mesa round Camp Narache for a new Tauren, more than the Valley in Durotar', { skip: hasData ? false : 'data/forever not built' }, () => {
 	const { context } = require('../tools/lib/professions/gathering/common');
 	const { plan } = require('../tools/lib/professions/gathering/build');
 	const { SPECS } = require('../tools/lib/professions/gathering/specs');
-	const first = plan(context(DATA), SPECS.find((p) => p.file === 'mining')).find((e) => e.kind === 'band' && e.band.scope === 'start');
+	const ctx = context(DATA);
+	const first = plan(ctx, SPECS.find((p) => p.file === 'mining')).find((e) => e.kind === 'band' && e.band.scope === 'start');
 	const of = (zone) => first.areas.filter((l) => l.zone === zone && l.factions.includes('Horde'));
 	const mulgore = of(1412).filter((l) => l.area.level <= 3);
 	assert.ok(mulgore.length >= 2, `Mulgore at 3: ${mulgore.map((l) => l.area.name)}`);
 	// A zone's nodes up at once are the server's pool: the merged spawn sources add points but keep that number
-	// (nodes.js), so it spreads over Mulgore's 323 known Copper Vein spawns. The level-3 areas hold about 10 up
-	// together (14 when 132 spawns carried the same number): still more than one small cluster.
+	// (nodes.js), so it spreads over Mulgore's 253 known Copper Vein spawns. The level-3 areas hold about 14 up
+	// together: more than one small cluster.
 	assert.ok(mulgore.reduce((s, l) => s + l.area.up, 0) >= 9, 'more than one small cluster');
-	assert.ok(mulgore.some((l) => l.area.name === 'Red Cloud Mesa'));
+	// The veins line Red Cloud Mesa's rim round Camp Narache, and Brambleblade Ravine east of it. The area holding the
+	// camp (a new Tauren is in it from the start) is Red Cloud Mesa, by the subzone most of its veins are in: it grew
+	// from a small patch in Brambleblade Ravine and once kept that name, two areas of one name, the camp's left out.
+	const world = (map, q, f) => ctx.project.point(map, q.x, q.y, f);
+	const camp = ctx.project.point(1412, 44.5, 77, 'l');
+	const holds = (a) => {
+		const poly = a.poly.map((q) => world(1412, q, a.live ? 'l' : 'e'));
+		let c = false;
+		for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+			const p = poly[i];
+			const r = poly[j];
+			if (p.wy > camp.wy !== r.wy > camp.wy && camp.wx < ((r.wx - p.wx) * (camp.wy - p.wy)) / (r.wy - p.wy) + p.wx) c = !c;
+		}
+		return c;
+	};
+	const home = mulgore.filter((l) => l.starter && holds(l.area));
+	assert.deepEqual(home.map((l) => [l.area.name, l.area.level]), [['Red Cloud Mesa', 2]], `Mulgore's starter areas: ${mulgore.map((l) => `${l.area.name} ${l.area.level}`)}`);
+	const ravine = mulgore.find((l) => l.area.name === 'Brambleblade Ravine');
+	assert.ok(ravine && !holds(ravine.area) && -ravine.area.centre.wy > -home[0].area.centre.wy + 200, 'Brambleblade Ravine is the area east of the camp');
 	const durotar = of(1411).filter((l) => !l.starter);
 	assert.ok(durotar.length >= 2, `Durotar beyond the Valley: ${durotar.map((l) => l.area.name)}`);
 });
