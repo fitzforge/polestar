@@ -243,14 +243,15 @@ local GOAL = rec({
 	fromNpcs = list(rec({ npc = N, npcName = S })), fromNpcsAt = S,
 	-- A gathering area (`area <zone> "<name>" …`, Polestar 0.4.4): its respawn, starter flag, name (`area`, `aid`, `near`),
 	-- nodes up (`count`), beasts' `levels`, `items`, the rank it asks (`skill`), the node kinds gathered there (`nodes`),
-	-- the creatures skinned there (`beasts`) and outline (`poly`), as the compiler writes them.
+	-- the creatures skinned there (`beasts`), outline (`poly`) and a water's fishing `stands`, as the compiler writes them.
 	candidates = list(rec({ npc = N, npcName = S, map = N, x = N, y = N, z = N, f = S, faction = S, races = LS, classes = LS,
 		lvl = rec({ min = N, max = N }), rate = N, spawns = N, lap = N, gain = N, yield = N,
 		respawn = N, starter = B, area = S, aid = N, near = B, count = N, levels = rec({ min = N, max = N }), items = S, skill = N,
-		nodes = S, beasts = S, poly = S })),
+		nodes = S, beasts = S, poly = S, stands = S })),
 	rewards = rec({ choices = list(REWARD_ITEM), items = list(REWARD_ITEM), xp = N, money = N }),
 	group = rec({ kind = S, rank = N, name = S, size = N, map = N, lvl = N }),
-	direct = B, repeatable = B, escort = B, escortSecs = N, escortFail = N, gossip = N, seconds = N, either = B, off = B, points = N, upto = N,
+	-- `lure`: a `use <lure> optional lure` goal, the fishing lure the engine shows only at the step's waters.
+	direct = B, repeatable = B, escort = B, escortSecs = N, escortFail = N, gossip = N, seconds = N, either = B, lure = B, off = B, points = N, upto = N,
 	-- A `spec` goal's spells, of which a character learns one (format 12).
 	specs = LN,
 	objs = list(rec({ text = S, count = N })), startItem = N, startItemName = S, carriedTo = S,
