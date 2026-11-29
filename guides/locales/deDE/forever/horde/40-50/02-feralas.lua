@@ -409,7 +409,7 @@ return {
 
 	-- Step 98: Camp Mojache
 	-- {npc:7875} Hadoken Swiftstrider · {quest:7731} Stinglasher · {zone:1445} Dustwallow Marsh
-	["Carrying Tabetha's Task? {npc:7875} doesn't offer {quest:7731} while it is in your quest log: hand it in to Tabetha in {zone:1445} or abandon it first."] = "",
+	["Carrying Tabetha's Task? {npc:7875} doesn't offer {quest:7731} while it is in your quest log: hand it in to Tabetha in {zone:1445} or abandon it first."] = "Hast du noch Tabethas Aufgabe? {npc:7875} bietet {quest:7731} nicht an, solange sie in deinem Questlog ist: Gib sie bei Tabetha in {zone:1445} ab oder brich sie zuerst ab.",
 	-- {zone:1454} Orgrimmar
 	["for {zone:1454}, around level 47"] = "für {zone:1454}, etwa ab Stufe 47",
 
