@@ -191,6 +191,38 @@ ns.UI.GuideFrame.Part(function(GF)
 		local h = GF.MeasureRow(row, width)
 		return shown and max(h, floor(b:GetHeight() + 16 + 0.5)) or h
 	end
+	-- rowButton for a labelled button that gives way: where its label would push the row's text past two lines (or
+	-- cut a one-line text, `oneLine`), it shows the glyph `icon` alone (a Media/UI name) with `tip` as its tooltip.
+	-- Measured, never by mode. GF.FitButton(row, b, width, icon, tip, oneLine) -> the row's height.
+	local function fitButton(row, b, width, icon, tip, oneLine)
+		if b.psFitIcon then
+			b.psFitIcon, b.psTip = nil, nil
+			b.Label:Show()
+			if b.psFitGlyph then b.psFitGlyph:Hide() end
+			W.SetButtonText(b, b.Label:GetText())
+		end
+		local h = rowButton(row, b, width)
+		if not b:IsShown() then return h end
+		local lh = row.Text:GetLineHeight()
+		local over = (lh and lh > 0 and row.Text:GetStringHeight() > lh * 2.5)
+			or (oneLine and row.Text:IsTruncated())
+		if not over then return h end
+		local g = b.psFitGlyph
+		if not g then
+			g = b:CreateTexture(nil, "OVERLAY")
+			g:SetSize(14, 14)
+			g:SetPoint("CENTER", b, "CENTER", 0, 0)
+			b.psFitGlyph = g
+		end
+		g:SetTexture(Theme.Media(icon))
+		W.Color(g, "buttonText")
+		g:Show()
+		b.Label:Hide()
+		b.psFitIcon, b.psTip = true, tip
+		b:SetWidth(30)
+		return rowButton(row, b, width)
+	end
+	GF.FitButton = fitButton
 
 	---------------------------------------------------------------------------
 	-- Meter: the skill (one slim line) or the standing
@@ -524,8 +556,12 @@ ns.UI.GuideFrame.Part(function(GF)
 			r.psCraft = g
 			g.t, g.index, g.status = "craft", m.goalIndex, m.done and "done" or "active"
 			g.subject, g.subjectKind, g.item, g.spell = m.name, m.item and "item" or "spell", m.item, m.recipe
+			-- "Craft Rough Sharpening Stone  ^" with the skill toward the stretch's end ("1/25") in the count column:
+			-- the text never says "until 25" too. The caret: the recipe's difficulty now (the client's skill-up colour).
 			local mark = not m.done and skillUpMarkup(m.colour) or ""
-			g.text = format(L["Craft %s until %d"], m.name, m.moveOn) .. (mark ~= "" and "  " .. mark or "")
+			g.text = format(L["Craft %s"], m.name) .. (mark ~= "" and "  " .. mark or "")
+			g.countText = m.moveOn and format("%d/%d", min(m.rank or 0, m.moveOn), m.moveOn) or nil
+			g.countFull = m.done or (m.moveOn and (m.rank or 0) >= m.moveOn) or nil
 			-- The row wears the recipe's icon (its item's, else its spell's) and hovers as it: GF.GoalIcon, GF.RecipeSpell.
 			GF.PaintGoalRow(r, g, not m.done)
 			-- About how many crafts the skill still takes to the move-on (whatever made its points so far), then
@@ -828,7 +864,11 @@ ns.UI.GuideFrame.Part(function(GF)
 		local y = 0
 		for _, r in ipairs(f.List) do
 			local x = r.psIndent or 0
-			local h = r.psMeasure and r:psMeasure(width - x) or r.psButton and rowButton(r, r.psButton, width - x) or GF.MeasureRow(r, width - x)
+			-- A row's Guide me (or Buy list) gives way to its glyph before the row passes two lines (fitButton).
+			local b = r.psButton
+			local h = r.psMeasure and r:psMeasure(width - x)
+				or b and fitButton(r, b, width - x, "icon-goto", b.psFitIcon and b.psTip or b.Label:GetText())
+				or GF.MeasureRow(r, width - x)
 			r:SetHeight(h)
 			r:ClearAllPoints()
 			r:SetPoint("TOPLEFT", f, "TOPLEFT", x, -y)
@@ -919,7 +959,8 @@ ns.UI.GuideFrame.Part(function(GF)
 				local g = r.psGoal
 				if type(g) ~= "table" or g.psKind ~= "get" then g = { psKind = "get" } end
 				g.t, g.index, g.status = "collect", e.goalIndex, e.done and "done" or "active"
-				g.text = format(L["Get %d %s"], e.need, e.name)
+				-- "Get Rough Stone" with "0/198" in the count column: the number once.
+				g.text = format(L["Get %s"], e.name)
 				g.subject, g.subjectKind, g.item = e.name, "item", e.item
 				g.progress = { cur = e.have, max = e.need, kind = "count" }
 				GF.PaintGoalRow(r, g, not e.done)

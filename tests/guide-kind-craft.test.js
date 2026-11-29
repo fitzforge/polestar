@@ -112,7 +112,7 @@ emit({ regions = { meter = shown("meter"), stretch = shown("stretch"), get = sho
 	assert.equal(out.person, false, 'the get rows stand for every goal of the step');
 	assert.deepEqual(out.meter, { name: 'Tailoring', value: '87', max: '/150', h: 26 }, 'one slim line, N/M');
 	assert.equal(out.rows.length, 3);
-	assert.match(out.rows[0].text, /^Get 265 Wool Cloth$/, 'the count in its column, not the text');
+	assert.match(out.rows[0].text, /^Get Wool Cloth$/, 'the number once: in its column, not the text');
 	assert.deepEqual([out.rows[0].sub, out.rows[0].pick], [false, 'Pick one way']);
 	assert.deepEqual(out.rows[1], { text: 'Farm it', sub: 'Blackrock Grunt  ·  Elwynn Forest  ·  about 62 an hour', way: 'gather', on: false, button: 'Guide me' });
 	assert.deepEqual(out.rows[2], { text: 'Buy it at the Auction House', sub: '197 more', way: 'buy', on: true, button: 'Guide me' },
@@ -255,7 +255,7 @@ emit({ rows = getRows() })`);
 	const dust = run(ENCHANTER, `${GET_ROWS}
 at(6); GF.Layout(); stub.advance(1)
 emit({ rows = getRows() })`);
-	assert.match(dust.rows[0].text, /^Get 25 Strange Dust/);
+	assert.match(dust.rows[0].text, /^Get Strange Dust/);
 	assert.deepEqual([dust.rows[1].text, dust.rows[1].sub, dust.rows[1].button], ['Disenchant green armour', 'Requires Level 1-20', false]);
 	assert.equal(dust.rows[2].text, 'Buy it at the Auction House');
 });
@@ -290,22 +290,24 @@ emit({ rows = getRows() })`);
 at(2); GF.Layout(); stub.advance(1)
 emit({ rows = getRows(), person = GF.parts.person:IsShown() })`);
 	assert.equal(vendor.rows.length, 1);
-	assert.match(vendor.rows[0].text, /^Get 48 Coarse Thread$/, 'the thread the crafts made to 87 used is left out');
+	assert.match(vendor.rows[0].text, /^Get Coarse Thread$/, 'the thread the crafts made to 87 used is left out');
 	assert.match(vendor.rows[0].sub, /^Buy it from Rachel/);
 	assert.equal(vendor.rows[0].way, 'vendor');
 	assert.equal(vendor.rows[0].button, 'Guide me');
 	assert.equal(vendor.person, false);
 });
 
-test('a craft step: one row, the recipe\'s icon, "Craft Woolen Cape until 115", the crafts to go and Open Tailoring', () => {
+test('a craft step: one row, the recipe\'s icon, "Craft Woolen Cape" with the skill toward 115 in the count column, the crafts to go and Open Tailoring', () => {
 	const out = run('', `
 at(4); GF.Layout(); stub.advance(1)
 local f = GF.RegionFrame("stretch")
 local r = f.Row
 emit({ shown = f:IsShown(), text = plain(r.Text:GetText()), sub = plain(r.Sub:GetText()), open = r.psOpen:IsShown() and r.psOpen.Label:GetText() or false,
+	count = r.psCountCol and r.psCountCol:IsShown() and r.psCountCol:GetText() or false,
 	person = GF.parts.person:IsShown(), get = GF.RegionFrame("get") and GF.RegionFrame("get"):IsShown() or false })`);
 	assert.equal(out.shown, true);
-	assert.match(out.text, /^Craft Woolen Cape until 115/);
+	assert.match(out.text, /^Craft Woolen Cape(  \S+)?$/, 'no "until 115": the count says it');
+	assert.equal(out.count, '87/115');
 	assert.equal(out.sub, 'about 36 to go');
 	assert.equal(out.open, 'Open Tailoring');
 	assert.equal(out.person, false, 'the craft row stands for the step');
@@ -713,7 +715,7 @@ test('an enchant craft row wears its spell\'s icon and hovers as the recipe (the
 at(4); GF.Layout(); stub.advance(1)
 local r = GF.RegionFrame("stretch").Row
 emit({ text = plain(r.Text:GetText()), icon = r.Icon:GetTexture(), coord = r.Icon.texCoord, tip = hover(r) })`);
-	assert.match(out.text, /^Craft Enchant Bracer - Inferior Stamina until 25/);
+	assert.match(out.text, /^Craft Enchant Bracer - Inferior Stamina(  \S+)?$/);
 	assert.equal(out.icon, 135913, 'the spell\'s texture, not the anvil');
 	assert.deepEqual(out.coord, [0.08, 0.92, 0.08, 0.92]);
 	assert.deepEqual(out.tip, { link: 'enchant:7418', spell: false, owner: true, shown: true });
@@ -797,7 +799,7 @@ test('a material\'s row (Get N Mote of Magic) wears the item\'s icon and the ite
 at(2); GF.Layout(); stub.advance(1)
 local r = GF.RegionFrame("get").List[1]
 emit({ text = plain(r.Text:GetText()), icon = r.Icon:GetTexture(), tip = hover(r) })`);
-	assert.match(out.text, /^Get \d+ Mote of Magic/);
+	assert.match(out.text, /^Get Mote of Magic/);
 	assert.equal(out.icon, 133003);
 	assert.deepEqual(out.tip, { link: 'item:247786', spell: false, owner: true, shown: true });
 });

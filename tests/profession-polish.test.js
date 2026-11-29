@@ -175,7 +175,7 @@ for _, r in ipairs(f.List) do
 end
 emit(rs)`);
 	assert.equal(out.length, 1, JSON.stringify(out));
-	assert.match(out[0].text, /^Get 1 Mining Pick/);
+	assert.match(out[0].text, /^Get Mining Pick/);
 	assert.match(out[0].sub, /^Buy it from Rachel/);
 	assert.equal(out[0].button, 'Guide me');
 	assert.equal(out[0].icon, 'item2901');
