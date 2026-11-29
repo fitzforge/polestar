@@ -217,355 +217,853 @@ return {
 	["Craft 17 {item:7920} until 210"] = "",
 	["Armorsmith or Weaponsmith opens at 200 and level 40."] = "",
 
-	-- Step 51: Train Artisan Blacksmithing
+	-- Step 51: Choose your specialisation
+	["Choose your specialisation"] = "",
+	["Plate armour, best for tanks"] = "",
+	["Weapon recipes, then a master"] = "",
+	["Not now"] = "",
+	-- {skill:164} Blacksmithing
+	["Final once you finish its quest. Unlearning {skill:164} resets it."] = "完成其任務後即為最終選擇。遺忘{skill:164}可將其重置。",
+
+	-- Step 52: Reach level 40
+	["Reach level 40"] = "",
+	["The quests ask for level 40."] = "",
+
+	-- Step 53: Accept The Art of the Armorsmith
+	-- {quest:5283} The Art of the Armorsmith
+	["Accept {quest:5283}"] = "",
+
+	-- Step 54: Accept The Origins of Smithing
+	-- {quest:2758} The Origins of Smithing
+	["Accept {quest:2758}"] = "",
+
+	-- Step 55: Get 30 Coal
+	["Get 30 Coal"] = "",
+
+	-- Step 56: Get 30 Steel Bars
+	-- plural, as words: Steel Bars = {item:3859} Steel Bar
+	["Get 30 Steel Bars"] = "",
+	-- {item:6040} Golden Scale Bracers
+	["For 6 {item:6040}."] = "",
+
+	-- Step 57: Get 36 Heavy Stone
+	-- {item:2838} Heavy Stone
+	["Get 36 {item:2838}"] = "",
+	-- plural, as words: Heavy Grinding Stones = {spell:3337} Heavy Grinding Stone
+	["For 12 Heavy Grinding Stones."] = "",
+
+	-- Step 59: Craft 12 Heavy Grinding Stones
+	-- plural, as words: Heavy Grinding Stones = {spell:3337} Heavy Grinding Stone
+	["Craft 12 Heavy Grinding Stones"] = "",
+
+	-- Step 62: Craft 6 Golden Scale Bracers
+	-- {item:6040} Golden Scale Bracers
+	["Craft 6 {item:6040}"] = "",
+
+	-- Step 63: Hand in The Origins of Smithing
+	-- {quest:2758} The Origins of Smithing
+	["Hand in {quest:2758}"] = "",
+
+	-- Step 64: Accept In Search of Galvan
+	-- {quest:2759} In Search of Galvan
+	["Accept {quest:2759}"] = "",
+
+	-- Step 65: Hand in In Search of Galvan
+	-- {quest:2759} In Search of Galvan
+	["Hand in {quest:2759}"] = "",
+
+	-- Step 66: Accept The Art of the Armorsmith
+	-- {quest:5301} The Art of the Armorsmith
+	["Accept {quest:5301}"] = "",
+
+	-- Step 67: Accept The Old Ways
+	-- {quest:2756} The Old Ways
+	["Accept {quest:2756}"] = "",
+
+	-- Step 68: Get 120 Coal
+	["Get 120 Coal"] = "",
+
+	-- Step 69: Get 120 Steel Bars
+	-- plural, as words: Steel Bars = {item:3859} Steel Bar
+	["Get 120 Steel Bars"] = "",
+	-- plural, as words: Steel Breastplates = {item:7963} Steel Breastplate
+	["For 4 Steel Breastplates."] = "",
+
+	-- Step 71: Get 16 Solid Stone
+	-- {item:7912} Solid Stone
+	["Get 16 {item:7912}"] = "",
+	-- plural, as words: Solid Grinding Stones = {item:7966} Solid Grinding Stone
+	["For 4 Solid Grinding Stones."] = "",
+
+	-- Step 75: Craft 4 Solid Grinding Stones
+	-- plural, as words: Solid Grinding Stones = {item:7966} Solid Grinding Stone
+	["Craft 4 Solid Grinding Stones"] = "",
+
+	-- Step 76: Learn Steel Breastplate
+	-- {spell:9916} Steel Breastplate
+	["Learn {spell:9916}"] = "",
+
+	-- Step 78: Craft 4 Steel Breastplates
+	-- plural, as words: Steel Breastplates = {item:7963} Steel Breastplate
+	["Craft 4 Steel Breastplates"] = "",
+
+	-- Step 79: Learn Steel Plate Helm
+	-- {spell:9935} Steel Plate Helm
+	["Learn {spell:9935}"] = "",
+
+	-- Step 81: Craft 4 Steel Plate Helms
+	-- plural, as words: Steel Plate Helms = {item:7922} Steel Plate Helm
+	["Craft 4 Steel Plate Helms"] = "",
+
+	-- Step 82: Hand in The Old Ways
+	-- {quest:2756} The Old Ways
+	["Hand in {quest:2756}"] = "",
+
+	-- Step 83: Accept Booty Bay or Bust!
+	-- {quest:2757} Booty Bay or Bust!
+	["Accept {quest:2757}"] = "",
+
+	-- Step 84: Hand in Booty Bay or Bust!
+	-- {quest:2757} Booty Bay or Bust!
+	["Hand in {quest:2757}"] = "",
+
+	-- Step 85: Accept The Mithril Order
+	-- {quest:2760} The Mithril Order
+	["Accept {quest:2760}"] = "",
+
+	-- Step 86: Hand in The Mithril Order
+	-- {quest:2760} The Mithril Order
+	["Hand in {quest:2760}"] = "",
+
+	-- Step 87: Accept Smelt On, Smelt Off
+	-- {quest:2761} Smelt On, Smelt Off
+	["Accept {quest:2761}"] = "",
+
+	-- Step 88: Accept The Great Silver Deceiver
+	-- {quest:2762} The Great Silver Deceiver
+	["Accept {quest:2762}"] = "",
+
+	-- Step 89: Accept The Art of the Imbue
+	-- {quest:2763} The Art of the Imbue
+	["Accept {quest:2763}"] = "",
+
+	-- Step 90: Get 40 Iron Bars
+	-- plural, as words: Iron Bars = {item:3575} Iron Bar
+	["Get 40 Iron Bars"] = "",
+	-- {quest:2761} Smelt On, Smelt Off
+	["For {quest:2761}."] = "",
+
+	-- Step 91: Get 120 Mithril Bars
+	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
+	["Get 120 Mithril Bars"] = "",
+
+	-- Step 92: Get 5 Truesilver Bars
+	-- plural, as words: Truesilver Bars = {item:6037} Truesilver Bar
+	["Get 5 Truesilver Bars"] = "",
+	-- {quest:2762} The Great Silver Deceiver
+	["For {quest:2762}."] = "",
+
+	-- Step 93: Get 4 Citrine
+	-- {item:3864} Citrine
+	["Get 4 {item:3864}"] = "",
+	-- {quest:2763} The Art of the Imbue
+	["For {quest:2763}."] = "",
+
+	-- Step 94: Hand in Smelt On, Smelt Off
+	-- {quest:2761} Smelt On, Smelt Off
+	["Hand in {quest:2761}"] = "",
+
+	-- Step 95: Hand in The Great Silver Deceiver
+	-- {quest:2762} The Great Silver Deceiver
+	["Hand in {quest:2762}"] = "",
+
+	-- Step 96: Hand in The Art of the Imbue
+	-- {quest:2763} The Art of the Imbue
+	["Hand in {quest:2763}"] = "",
+
+	-- Step 97: Accept Galvan's Finest Pupil
+	-- {quest:2764} Galvan's Finest Pupil
+	["Accept {quest:2764}"] = "",
+
+	-- Step 98: Hand in Galvan's Finest Pupil
+	-- {quest:2764} Galvan's Finest Pupil
+	["Hand in {quest:2764}"] = "",
+
+	-- Step 99: Accept A Good Head On Your Shoulders
+	-- {quest:2771} A Good Head On Your Shoulders
+	["Accept {quest:2771}"] = "",
+
+	-- Step 100: Accept The World At Your Feet
+	-- {quest:2772} The World At Your Feet
+	["Accept {quest:2772}"] = "",
+
+	-- Step 101: Accept The Mithril Kid
+	-- {quest:2773} The Mithril Kid
+	["Accept {quest:2773}"] = "",
+
+	-- Step 103: Accept The Way of the Weaponsmith
+	-- {quest:5284} The Way of the Weaponsmith
+	["Accept {quest:5284}"] = "",
+
+	-- Step 104: Accept The Way of the Weaponsmith
+	-- {quest:5302} The Way of the Weaponsmith
+	["Accept {quest:5302}"] = "",
+
+	-- Step 105: Get 32 Coal
+	["Get 32 Coal"] = "",
+
+	-- Step 106: Get 32 Steel Bars
+	-- plural, as words: Steel Bars = {item:3859} Steel Bar
+	["Get 32 Steel Bars"] = "",
+	-- plural, as words: Moonsteel Broadswords = {spell:3496} Moonsteel Broadsword
+	["For 4 Moonsteel Broadswords."] = "",
+
+	-- Step 107: Get 48 Heavy Stone
+	-- {item:2838} Heavy Stone
+	["Get 48 {item:2838}"] = "",
+	-- plural, as words: Heavy Grinding Stones = {spell:3337} Heavy Grinding Stone
+	["For 16 Heavy Grinding Stones."] = "",
+
+	-- Step 108: Get 12 Lesser Moonstone
+	-- {item:1705} Lesser Moonstone
+	["Get 12 {item:1705}"] = "",
+
+	-- Step 109: Get 28 Heavy Leather
+	-- {item:4234} Heavy Leather
+	["Get 28 {item:4234}"] = "",
+
+	-- Step 110: Get 56 Iron Bars
+	-- plural, as words: Iron Bars = {item:3575} Iron Bar
+	["Get 56 Iron Bars"] = "",
+	-- plural, as words: Massive Iron Axes = {spell:3498} Massive Iron Axe
+	["For 4 Massive Iron Axes."] = "",
+
+	-- Step 111: Get 16 Gold Bars
+	-- plural, as words: Gold Bars = {item:3577} Gold Bar
+	["Get 16 Gold Bars"] = "",
+
+	-- Step 112: Get 56 Mithril Bars
+	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
+	["Get 56 Mithril Bars"] = "",
+	-- plural, as words: Heavy Mithril Axes = {item:7941} Heavy Mithril Axe
+	["For 2 Heavy Mithril Axes."] = "",
+
+	-- Step 115: Get 2 Black Pearls
+	-- plural, as words: Black Pearls = {item:7971} Black Pearl
+	["Get 2 Black Pearls"] = "",
+	-- plural, as words: Big Black Maces = {item:7945} Big Black Mace
+	["For 2 Big Black Maces."] = "",
+
+	-- Step 116: Get 8 Shadowgem
+	-- {item:1210} Shadowgem
+	["Get 8 {item:1210}"] = "",
+
+	-- Step 117: Get 4 Thick Leather
+	-- {item:4304} Thick Leather
+	["Get 4 {item:4304}"] = "",
+
+	-- Step 118: Get 16 Strong Flux
+	-- {item:3466} Strong Flux
+	["Get 16 {item:3466}"] = "",
+
+	-- Step 120: Craft 16 Heavy Grinding Stones
+	-- plural, as words: Heavy Grinding Stones = {spell:3337} Heavy Grinding Stone
+	["Craft 16 Heavy Grinding Stones"] = "",
+
+	-- Step 123: Buy Plans: Moonsteel Broadsword · Zarena Cromwind
+	-- {item:12163} Plans: Moonsteel Broadsword · {npc:2482} Zarena Cromwind
+	["Buy {item:12163} · {npc:2482}"] = "",
+
+	-- Step 124: Use Plans: Moonsteel Broadsword
+	-- {item:12163} Plans: Moonsteel Broadsword
+	["Use {item:12163}"] = "",
+
+	-- Step 126: Craft 4 Moonsteel Broadswords
+	-- plural, as words: Moonsteel Broadswords = {spell:3496} Moonsteel Broadsword
+	["Craft 4 Moonsteel Broadswords"] = "",
+
+	-- Step 127: Buy Plans: Massive Iron Axe · Jaquilina Dramet
+	-- {item:12164} Plans: Massive Iron Axe · {npc:2483} Jaquilina Dramet
+	["Buy {item:12164} · {npc:2483}"] = "",
+
+	-- Step 128: Buy Plans: Massive Iron Axe · Vharr or Jaquilina Dramet
+	-- {item:12164} Plans: Massive Iron Axe · {npc:1146} Vharr · {npc:2483} Jaquilina Dramet
+	["Buy {item:12164} · {npc:1146} or {npc:2483}"] = "",
+
+	-- Step 129: Use Plans: Massive Iron Axe
+	-- {item:12164} Plans: Massive Iron Axe
+	["Use {item:12164}"] = "",
+
+	-- Step 131: Craft 4 Massive Iron Axes
+	-- plural, as words: Massive Iron Axes = {spell:3498} Massive Iron Axe
+	["Craft 4 Massive Iron Axes"] = "",
+
+	-- Step 132: Learn Heavy Mithril Axe
+	-- {spell:9993} Heavy Mithril Axe
+	["Learn {spell:9993}"] = "",
+
+	-- Step 134: Craft 2 Heavy Mithril Axes
+	-- plural, as words: Heavy Mithril Axes = {item:7941} Heavy Mithril Axe
+	["Craft 2 Heavy Mithril Axes"] = "",
+
+	-- Step 135: Learn Big Black Mace
+	-- {spell:10001} Big Black Mace
+	["Learn {spell:10001}"] = "",
+
+	-- Step 137: Craft 2 Big Black Maces
+	-- plural, as words: Big Black Maces = {item:7945} Big Black Mace
+	["Craft 2 Big Black Maces"] = "",
+
+	-- Step 138: Hand in The Way of the Weaponsmith
+	-- {quest:5284} The Way of the Weaponsmith
+	["Hand in {quest:5284}"] = "",
+
+	-- Step 139: Hand in The Way of the Weaponsmith
+	-- {quest:5302} The Way of the Weaponsmith
+	["Hand in {quest:5302}"] = "",
+
+	-- Step 140: Train Artisan Blacksmithing
 	-- {skill:164} Blacksmithing
 	["Train Artisan {skill:164}"] = "",
 
-	-- Step 52: Buy Plans: Mithril Spurs at the Auction House
+	-- Step 141: Buy Plans: Mithril Spurs at the Auction House
 	-- {item:7989} Plans: Mithril Spurs
 	["Buy {item:7989} at the Auction House"] = "",
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
 	["Saves about 130 Thorium and 150 Mithril Bars."] = "",
 	["None listed, or too dear"] = "",
 
-	-- Step 53: Use Plans: Mithril Spurs
+	-- Step 142: Use Plans: Mithril Spurs
 	-- {item:7989} Plans: Mithril Spurs
 	["Use {item:7989}"] = "",
 	-- {item:7969} Mithril Spurs
 	["It teaches {item:7969}."] = "",
 
-	-- Step 54: Get 148 Solid Stone
+	-- Step 143: Get 148 Solid Stone
 	-- {item:7912} Solid Stone
 	["Get 148 {item:7912}"] = "",
 	-- plural, as words: Solid Grinding Stones = {item:7966} Solid Grinding Stone
 	["For 37 Solid Grinding Stones."] = "",
 
-	-- Step 55: Get 60 Mithril Bars
+	-- Step 144: Get 60 Mithril Bars
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
 	["Get 60 Mithril Bars"] = "",
 	-- {item:7969} Mithril Spurs
 	["For 15 {item:7969}. The bars, not the ore."] = "",
 
-	-- Step 57: Craft 37 Solid Grinding Stones
+	-- Step 146: Craft 37 Solid Grinding Stones
 	-- plural, as words: Solid Grinding Stones = {item:7966} Solid Grinding Stone
 	["Craft 37 Solid Grinding Stones"] = "",
 	["Parts for the spurs; no skill points from these."] = "",
 
-	-- Step 59: Craft 15 Mithril Spurs until 225
+	-- Step 148: Craft 15 Mithril Spurs until 225
 	-- {item:7969} Mithril Spurs
 	["Craft 15 {item:7969} until 225"] = "",
 
-	-- Step 60: Get 16 Dense Stone
+	-- Step 149: Get 16 Dense Stone
 	-- {item:12365} Dense Stone
 	["Get 16 {item:12365}"] = "",
 	-- plural, as words: Dense Sharpening Stones = {item:12404} Dense Sharpening Stone
 	["For 16 Dense Sharpening Stones."] = "",
 
-	-- Step 61: Learn Dense Sharpening Stone
+	-- Step 150: Learn Dense Sharpening Stone
 	-- {spell:16641} Dense Sharpening Stone
 	["Learn {spell:16641}"] = "",
 
-	-- Step 62: Craft 16 Dense Sharpening Stones until 235
+	-- Step 151: Craft 16 Dense Sharpening Stones until 235
 	-- plural, as words: Dense Sharpening Stones = {item:12404} Dense Sharpening Stone
 	["Craft 16 Dense Sharpening Stones until 235"] = "",
 
-	-- Step 63: Get 336 Solid Stone
+	-- Step 152: Get 336 Solid Stone
 	-- {item:7912} Solid Stone
 	["Get 336 {item:7912}"] = "",
 	-- plural, as words: Solid Grinding Stones = {item:7966} Solid Grinding Stone
 	["For 84 Solid Grinding Stones."] = "",
 
-	-- Step 64: Get 112 Mithril Bars
+	-- Step 153: Get 112 Mithril Bars
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
 	["Get 112 Mithril Bars"] = "",
 	-- {item:7969} Mithril Spurs
 	["For 28 {item:7969}. The bars, not the ore."] = "",
 
-	-- Step 66: Craft 84 Solid Grinding Stones
+	-- Step 155: Craft 84 Solid Grinding Stones
 	-- plural, as words: Solid Grinding Stones = {item:7966} Solid Grinding Stone
 	["Craft 84 Solid Grinding Stones"] = "",
 
-	-- Step 68: Craft 28 Mithril Spurs until 245
+	-- Step 157: Craft 28 Mithril Spurs until 245
 	-- {item:7969} Mithril Spurs
 	["Craft 28 {item:7969} until 245"] = "",
 
-	-- Step 69: Get 72 Mithril Bars
+	-- Step 158: Get 72 Mithril Bars
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
 	["Get 72 Mithril Bars"] = "",
 	-- plural, as words: Heavy Mithril Axes = {item:7941} Heavy Mithril Axe
 	["For 6 Heavy Mithril Axes. The bars, not the ore."] = "",
 
-	-- Step 70: Get 12 Citrine
+	-- Step 159: Get 12 Citrine
 	-- {item:3864} Citrine
 	["Get 12 {item:3864}"] = "",
 	-- plural, as words: Heavy Mithril Axes = {item:7941} Heavy Mithril Axe
 	["For 6 Heavy Mithril Axes."] = "",
 
-	-- Step 71: Get 24 Heavy Leather
+	-- Step 160: Get 24 Heavy Leather
 	-- {item:4234} Heavy Leather
 	["Get 24 {item:4234}"] = "",
 
-	-- Step 72: Learn Heavy Mithril Axe
-	-- {spell:9993} Heavy Mithril Axe
+	-- Step 163: Craft 6 Heavy Mithril Axes until 215
 	["Learn {spell:9993}"] = "",
-
-	-- Step 74: Craft 6 Heavy Mithril Axes until 215
 	-- plural, as words: Heavy Mithril Axes = {item:7941} Heavy Mithril Axe
 	["Craft 6 Heavy Mithril Axes until 215"] = "",
 	["The Weaponsmithing quest asks for 2 of these."] = "",
 
-	-- Step 75: Get 100 Mithril Bars
+	-- Step 164: Get 100 Mithril Bars
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
 	["Get 100 Mithril Bars"] = "",
 	-- plural, as words: Mithril Coifs = {item:7931} Mithril Coif
 	["For 10 Mithril Coifs. The bars, not the ore."] = "",
 
-	-- Step 76: Get 60 Mageweave Cloth
+	-- Step 165: Get 60 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
 	["Get 60 {item:4338}"] = "",
 	-- plural, as words: Mithril Coifs = {item:7931} Mithril Coif
 	["For 10 Mithril Coifs."] = "",
 
-	-- Step 77: Learn Mithril Coif
+	-- Step 166: Learn Mithril Coif
 	-- {spell:9961} Mithril Coif
 	["Learn {spell:9961}"] = "",
 
-	-- Step 79: Craft 10 Mithril Coifs until 225
+	-- Step 168: Craft 10 Mithril Coifs until 225
 	-- plural, as words: Mithril Coifs = {item:7931} Mithril Coif
 	["Craft 10 Mithril Coifs until 225"] = "",
 	["The Armorsmithing quest asks for 2 of these."] = "",
 
-	-- Step 83: Get 154 Mithril Bars
+	-- Step 172: Get 154 Mithril Bars
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
 	["Get 154 Mithril Bars"] = "",
 	-- {item:7933} Heavy Mithril Boots
 	["For 11 {item:7933}. The bars, not the ore."] = "",
 
-	-- Step 84: Get 44 Thick Leather
+	-- Step 173: Get 44 Thick Leather
 	-- {item:4304} Thick Leather
 	["Get 44 {item:4304}"] = "",
 	-- {item:7933} Heavy Mithril Boots
 	["For 11 {item:7933}."] = "",
 
-	-- Step 85: Learn Heavy Mithril Boots
+	-- Step 174: Learn Heavy Mithril Boots
 	-- {spell:9968} Heavy Mithril Boots
 	["Learn {spell:9968}"] = "",
 
-	-- Step 87: Craft 11 Heavy Mithril Boots until 240
+	-- Step 176: Craft 11 Heavy Mithril Boots until 240
 	-- {item:7933} Heavy Mithril Boots
 	["Craft 11 {item:7933} until 240"] = "",
 
-	-- Step 88: Get 5 Aquamarine
+	-- Step 177: Get 5 Aquamarine
 	-- {item:7909} Aquamarine
 	["Get 5 {item:7909}"] = "",
 	-- plural, as words: Imperial Plate Belts = {quest:7653} Imperial Plate Belt
 	["For 5 Imperial Plate Belts."] = "",
 
-	-- Step 89: Get 30 Rugged Leather
+	-- Step 178: Get 30 Rugged Leather
 	-- {item:8170} Rugged Leather
 	["Get 30 {item:8170}"] = "",
 
-	-- Step 90: Get 150 Thorium Bars
+	-- Step 179: Get 150 Thorium Bars
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
 	["Get 150 Thorium Bars"] = "",
 	-- plural, as words: Imperial Plate Belts = {quest:7653} Imperial Plate Belt
 	["For 5 Imperial Plate Belts and the plans."] = "",
 
-	-- Step 91: Reach level 50
+	-- Step 180: Reach level 50
 	["Reach level 50"] = "",
 	-- {quest:7652} A Blue Light Bargain
 	["{quest:7652} asks for level 50."] = "",
 
-	-- Step 92: Hand in A Blue Light Bargain
+	-- Step 181: Hand in A Blue Light Bargain
 	-- {quest:7652} A Blue Light Bargain
 	["Hand in {quest:7652}"] = "",
 
-	-- Step 93: Hand in Imperial Plate Belt
+	-- Step 182: Hand in Imperial Plate Belt
 	-- {quest:7653} Imperial Plate Belt
 	["Hand in {quest:7653}"] = "",
 
-	-- Step 94: Hand in Imperial Plate Bracer
+	-- Step 183: Hand in Imperial Plate Bracer
 	-- {quest:7655} Imperial Plate Bracer
 	["Hand in {quest:7655}"] = "",
 
-	-- Step 95: Use Plans: Imperial Plate Belt
+	-- Step 184: Use Plans: Imperial Plate Belt
 	-- {item:12688} Plans: Imperial Plate Belt
 	["Use {item:12688}"] = "",
 	-- {quest:7653} Imperial Plate Belt
 	["It teaches {quest:7653}."] = "",
 
-	-- Step 97: Craft 5 Imperial Plate Belts until 245
+	-- Step 186: Craft 5 Imperial Plate Belts until 245
 	-- plural, as words: Imperial Plate Belts = {item:12424} Imperial Plate Belt
 	["Craft 5 Imperial Plate Belts until 245"] = "",
 
-	-- Step 98: Get 27 Star Ruby
+	-- Step 187: Get 114 Mithril Bars
+	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
+	["Get 114 Mithril Bars"] = "",
+	-- plural, as words: Mithril Coifs = {item:7931} Mithril Coif
+	["For 2 Mithril Coifs."] = "",
+
+	-- Step 188: Get 18 Mageweave Cloth
+	-- {item:4338} Mageweave Cloth
+	["Get 18 {item:4338}"] = "",
+
+	-- Step 189: Get 14 Thick Leather
+	-- {item:4304} Thick Leather
+	["Get 14 {item:4304}"] = "",
+	-- {item:7933} Heavy Mithril Boots
+	["For 2 {item:7933}."] = "",
+
+	-- Step 190: Get 3 Truesilver Bars
+	-- plural, as words: Truesilver Bars = {item:6037} Truesilver Bar
+	["Get 3 Truesilver Bars"] = "",
+	-- {item:7928} Ornate Mithril Shoulders
+	["For 1 {item:7928}."] = "",
+
+	-- Step 191: Get 1 Aquamarine
+	-- {item:7909} Aquamarine
+	["Get 1 {item:7909}"] = "",
+	-- {item:7926} Ornate Mithril Pants
+	["For 1 {item:7926}."] = "",
+
+	-- Step 192: Get 8 Solid Stone
+	-- {item:7912} Solid Stone
+	["Get 8 {item:7912}"] = "",
+	-- plural, as words: Solid Grinding Stones = {item:7966} Solid Grinding Stone
+	["For 2 Solid Grinding Stones."] = "",
+
+	-- Step 194: Craft 2 Solid Grinding Stones
+	-- plural, as words: Solid Grinding Stones = {item:7966} Solid Grinding Stone
+	["Craft 2 Solid Grinding Stones"] = "",
+
+	-- Step 197: Craft 2 Mithril Coifs
+	-- plural, as words: Mithril Coifs = {item:7931} Mithril Coif
+	["Craft 2 Mithril Coifs"] = "",
+
+	-- Step 200: Craft 2 Heavy Mithril Boots
+	-- {item:7933} Heavy Mithril Boots
+	["Craft 2 {item:7933}"] = "",
+
+	-- Step 201: Learn Heavy Mithril Breastplate
+	-- {spell:9959} Heavy Mithril Breastplate
+	["Learn {spell:9959}"] = "",
+
+	-- Step 203: Craft 2 Heavy Mithril Breastplates
+	-- plural, as words: Heavy Mithril Breastplates = {item:7930} Heavy Mithril Breastplate
+	["Craft 2 Heavy Mithril Breastplates"] = "",
+
+	-- Step 204: Use Plans: Ornate Mithril Shoulders
+	-- {item:7985} Plans: Ornate Mithril Shoulders
+	["Use {item:7985}"] = "",
+
+	-- Step 206: Craft 1 Ornate Mithril Shoulders
+	-- {item:7928} Ornate Mithril Shoulders
+	["Craft 1 {item:7928}"] = "",
+
+	-- Step 207: Use Plans: Ornate Mithril Pants
+	-- {item:7983} Plans: Ornate Mithril Pants
+	["Use {item:7983}"] = "",
+
+	-- Step 209: Craft 1 Ornate Mithril Pants
+	-- {item:7926} Ornate Mithril Pants
+	["Craft 1 {item:7926}"] = "",
+
+	-- Step 210: Use Plans: Ornate Mithril Gloves
+	-- {item:7984} Plans: Ornate Mithril Gloves
+	["Use {item:7984}"] = "",
+
+	-- Step 212: Craft 1 Ornate Mithril Gloves
+	-- {item:7927} Ornate Mithril Gloves
+	["Craft 1 {item:7927}"] = "",
+
+	-- Step 213: Hand in A Good Head On Your Shoulders
+	-- {quest:2771} A Good Head On Your Shoulders
+	["Hand in {quest:2771}"] = "",
+
+	-- Step 214: Hand in The World At Your Feet
+	-- {quest:2772} The World At Your Feet
+	["Hand in {quest:2772}"] = "",
+
+	-- Step 215: Hand in The Mithril Kid
+	-- {quest:2773} The Mithril Kid
+	["Hand in {quest:2773}"] = "",
+
+	-- Step 216: Get 108 Mithril Bars
+	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
+	["Get 108 Mithril Bars"] = "",
+	-- plural, as words: Ornate Mithril Helms = {item:7937} Ornate Mithril Helm
+	["For 4 Ornate Mithril Helms."] = "",
+
+	-- Step 217: Get 18 Truesilver Bars
+	-- plural, as words: Truesilver Bars = {item:6037} Truesilver Bar
+	["Get 18 Truesilver Bars"] = "",
+
+	-- Step 218: Get 4 Black Pearls
+	-- plural, as words: Black Pearls = {item:7971} Black Pearl
+	["Get 4 Black Pearls"] = "",
+
+	-- Step 219: Get 8 Thick Leather
+	-- {item:4304} Thick Leather
+	["Get 8 {item:4304}"] = "",
+	-- {item:7936} Ornate Mithril Boots
+	["For 2 {item:7936}."] = "",
+
+	-- Step 220: Get 2 Aquamarine
+	-- {item:7909} Aquamarine
+	["Get 2 {item:7909}"] = "",
+
+	-- Step 221: Get 1 Heart of Fire
+	-- {item:7077} Heart of Fire
+	["Get 1 {item:7077}"] = "",
+	-- {item:7935} Ornate Mithril Breastplate
+	["For 1 {item:7935}."] = "",
+
+	-- Step 222: Get 28 Solid Stone
+	-- {item:7912} Solid Stone
+	["Get 28 {item:7912}"] = "",
+	-- plural, as words: Solid Grinding Stones = {item:7966} Solid Grinding Stone
+	["For 7 Solid Grinding Stones."] = "",
+
+	-- Step 224: Craft 7 Solid Grinding Stones
+	-- plural, as words: Solid Grinding Stones = {item:7966} Solid Grinding Stone
+	["Craft 7 Solid Grinding Stones"] = "",
+
+	-- Step 226: Craft 4 Ornate Mithril Helms
+	-- plural, as words: Ornate Mithril Helms = {item:7937} Ornate Mithril Helm
+	["Craft 4 Ornate Mithril Helms"] = "",
+
+	-- Step 227: Craft 2 Ornate Mithril Boots
+	-- {item:7936} Ornate Mithril Boots
+	["Craft 2 {item:7936}"] = "",
+
+	-- Step 228: Craft 1 Ornate Mithril Breastplate
+	-- {item:7935} Ornate Mithril Breastplate
+	["Craft 1 {item:7935}"] = "",
+
+	-- Step 229: Hand in The Art of the Armorsmith
+	-- {quest:5283} The Art of the Armorsmith
+	["Hand in {quest:5283}"] = "",
+
+	-- Step 230: Hand in The Art of the Armorsmith
+	-- {quest:5301} The Art of the Armorsmith
+	["Hand in {quest:5301}"] = "",
+
+	-- Step 231: Get 27 Star Ruby
 	-- {item:7910} Star Ruby
 	["Get 27 {item:7910}"] = "",
 	-- {item:12425} Imperial Plate Bracers
 	["For 27 {item:12425}."] = "",
 
-	-- Step 99: Get 560 Thorium Bars
+	-- Step 232: Get 560 Thorium Bars
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
 	["Get 560 Thorium Bars"] = "",
 	-- {item:12425} Imperial Plate Bracers
 	["For 27 {item:12425} and the plans."] = "",
 
-	-- Step 103: Use Plans: Imperial Plate Bracers
+	-- Step 236: Use Plans: Imperial Plate Bracers
 	-- {item:12690} Plans: Imperial Plate Bracers
 	["Use {item:12690}"] = "",
 	-- {item:12425} Imperial Plate Bracers
 	["It teaches {item:12425}."] = "",
 
-	-- Step 105: Craft 27 Imperial Plate Bracers until 270
+	-- Step 238: Craft 27 Imperial Plate Bracers until 270
 	-- {item:12425} Imperial Plate Bracers
 	["Craft 27 {item:12425} until 270"] = "",
 
-	-- Step 106: Buy Plans: Radiant Boots at the Auction House
+	-- Step 239: Choose your weapon mastery
+	["Choose your weapon mastery"] = "",
+	-- {area:1583} Blackrock Spire
+	["Axes, after {area:1583}"] = "",
+	-- {area:2279} Stratholme
+	["Hammers, after {area:2279}"] = "",
+	-- {area:2279} Stratholme
+	["Swords, after {area:2279}"] = "",
+	["Final once you finish its dungeon quest."] = "完成其地城任務後即為最終選擇。",
+
+	-- Step 240: Accept Snakestone of the Shadow Huntress
+	-- {quest:5306} Snakestone of the Shadow Huntress
+	["Accept {quest:5306}"] = "",
+
+	-- Step 241: Complete Snakestone of the Shadow Huntress
+	-- {quest:5306} Snakestone of the Shadow Huntress
+	["Complete {quest:5306}"] = "",
+	["A boss in Lower Blackrock Spire; a group of five."] = "",
+
+	-- Step 242: Hand in Snakestone of the Shadow Huntress
+	-- {quest:5306} Snakestone of the Shadow Huntress
+	["Hand in {quest:5306}"] = "",
+
+	-- Step 243: Accept Sweet Serenity
+	-- {quest:5305} Sweet Serenity
+	["Accept {quest:5305}"] = "",
+
+	-- Step 244: Complete Sweet Serenity
+	-- {quest:5305} Sweet Serenity
+	["Complete {quest:5305}"] = "",
+	-- {area:2279} Stratholme
+	["A boss in {area:2279}; a group of five."] = "",
+
+	-- Step 245: Hand in Sweet Serenity
+	-- {quest:5305} Sweet Serenity
+	["Hand in {quest:5305}"] = "",
+
+	-- Step 246: Accept Corruption
+	["Accept Corruption"] = "",
+
+	-- Step 247: Complete Corruption
+	["Complete Corruption"] = "",
+
+	-- Step 248: Hand in Corruption
+	["Hand in Corruption"] = "",
+
+	-- Step 249: Buy Plans: Radiant Boots at the Auction House
 	-- {item:12697} Plans: Radiant Boots
 	["Buy {item:12697} at the Auction House"] = "",
 	["The cheapest way to 300 when both plans are listed."] = "",
 
-	-- Step 107: Buy Plans: Radiant Leggings at the Auction House
+	-- Step 250: Buy Plans: Radiant Leggings at the Auction House
 	-- {item:12713} Plans: Radiant Leggings
 	["Buy {item:12713} at the Auction House"] = "",
 
-	-- Step 108: Buy Plans: Thorium Leggings at the Auction House
+	-- Step 251: Buy Plans: Thorium Leggings at the Auction House
 	-- {item:12704} Plans: Thorium Leggings
 	["Buy {item:12704} at the Auction House"] = "",
 	["Next cheapest; the plans are learned at 275."] = "",
 
-	-- Step 109: Use Plans: Radiant Boots
+	-- Step 252: Use Plans: Radiant Boots
 	-- {item:12697} Plans: Radiant Boots
 	["Use {item:12697}"] = "",
 	-- {item:12419} Radiant Boots
 	["It teaches {item:12419}."] = "",
 
-	-- Step 110: Get 88 Hearts of Fire
+	-- Step 253: Get 88 Hearts of Fire
 	["Get 88 Hearts of Fire"] = "",
 	-- {item:12419} Radiant Boots
 	["For 22 {item:12419}."] = "",
 
-	-- Step 111: Get 308 Thorium Bars
+	-- Step 254: Get 308 Thorium Bars
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
 	["Get 308 Thorium Bars"] = "",
 	-- {item:12419} Radiant Boots
 	["For 22 {item:12419}. The bars, not the ore."] = "",
 
-	-- Step 113: Craft 22 Radiant Boots until 290
+	-- Step 256: Craft 22 Radiant Boots until 290
 	-- {item:12419} Radiant Boots
 	["Craft 22 {item:12419} until 290"] = "",
 
-	-- Step 114: Get 40 Hearts of Fire
+	-- Step 257: Get 40 Hearts of Fire
 	["Get 40 Hearts of Fire"] = "",
 	-- {item:12420} Radiant Leggings
 	["For 10 {item:12420}."] = "",
 
-	-- Step 115: Get 200 Thorium Bars
+	-- Step 258: Get 200 Thorium Bars
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
 	["Get 200 Thorium Bars"] = "",
 	-- {item:12420} Radiant Leggings
 	["For 10 {item:12420}. The bars, not the ore."] = "",
 
-	-- Step 116: Use Plans: Radiant Leggings
+	-- Step 259: Use Plans: Radiant Leggings
 	-- {item:12713} Plans: Radiant Leggings
 	["Use {item:12713}"] = "",
 	-- {item:12420} Radiant Leggings
 	["It teaches {item:12420}."] = "",
 
-	-- Step 118: Craft 10 Radiant Leggings until 300
+	-- Step 261: Craft 10 Radiant Leggings until 300
 	-- {item:12420} Radiant Leggings
 	["Craft 10 {item:12420} until 300"] = "",
 
-	-- Step 123: Get 20 Star Ruby
+	-- Step 266: Get 20 Star Ruby
 	-- {item:7910} Star Ruby
 	["Get 20 {item:7910}"] = "",
 	-- {quest:7658} Imperial Plate Leggings
 	["For 10 {quest:7658}."] = "",
 
-	-- Step 124: Get 500 Thorium Bars
+	-- Step 267: Get 500 Thorium Bars
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
 	["Get 500 Thorium Bars"] = "",
 	-- {quest:7658} Imperial Plate Leggings
 	["For 10 {quest:7658} and the plans."] = "",
 
-	-- Step 125: Hand in Imperial Plate Leggings
+	-- Step 268: Hand in Imperial Plate Leggings
 	-- {quest:7658} Imperial Plate Leggings
 	["Hand in {quest:7658}"] = "",
 
-	-- Step 126: Use Plans: Imperial Plate Leggings
+	-- Step 269: Use Plans: Imperial Plate Leggings
 	-- {item:12715} Plans: Imperial Plate Leggings
 	["Use {item:12715}"] = "",
 	-- {quest:7658} Imperial Plate Leggings
 	["It teaches {quest:7658}."] = "",
 
-	-- Step 128: Craft 10 Imperial Plate Leggings until 300
+	-- Step 271: Craft 10 Imperial Plate Leggings until 300
 	-- {item:12429} Imperial Plate Leggings
 	["Craft 10 {item:12429} until 300"] = "",
 
-	-- Step 129: Get 11 Star Ruby
+	-- Step 272: Get 11 Star Ruby
 	-- {item:7910} Star Ruby
 	["Get 11 {item:7910}"] = "",
 	-- {item:12425} Imperial Plate Bracers
 	["For 11 {item:12425}."] = "",
 
-	-- Step 130: Get 220 Thorium Bars
+	-- Step 273: Get 220 Thorium Bars
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
 	["Get 220 Thorium Bars"] = "",
 	-- {item:12425} Imperial Plate Bracers
 	["For 11 {item:12425}. The bars, not the ore."] = "",
 
-	-- Step 131: Use Plans: Imperial Plate Bracers
+	-- Step 274: Use Plans: Imperial Plate Bracers
 	["Taught at 245, earlier in the guide."] = "",
 
-	-- Step 133: Craft 11 Imperial Plate Bracers until 275
+	-- Step 276: Craft 11 Imperial Plate Bracers until 275
 	-- {item:12425} Imperial Plate Bracers
 	["Craft 11 {item:12425} until 275"] = "",
 
-	-- Step 134: Get 108 Red Power Crystals
+	-- Step 277: Get 108 Red Power Crystals
 	-- plural, as words: Red Power Crystals = {item:11186} Red Power Crystal
 	["Get 108 Red Power Crystals"] = "",
 	-- {item:12414} Thorium Leggings
 	["For 27 {item:12414}."] = "",
 
-	-- Step 135: Get 702 Thorium Bars
+	-- Step 278: Get 702 Thorium Bars
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
 	["Get 702 Thorium Bars"] = "",
 	-- {item:12414} Thorium Leggings
 	["For 27 {item:12414}. The bars, not the ore."] = "",
 
-	-- Step 136: Use Plans: Thorium Leggings
+	-- Step 279: Use Plans: Thorium Leggings
 	-- {item:12704} Plans: Thorium Leggings
 	["Use {item:12704}"] = "",
 	-- {item:12414} Thorium Leggings
 	["It teaches {item:12414}."] = "",
 
-	-- Step 138: Craft 27 Thorium Leggings until 300
+	-- Step 281: Craft 27 Thorium Leggings until 300
 	-- {item:12414} Thorium Leggings
 	["Craft 27 {item:12414} until 300"] = "",
 
-	-- Step 139: Get 20 Aquamarine
+	-- Step 282: Get 20 Aquamarine
 	-- {item:7909} Aquamarine
 	["Get 20 {item:7909}"] = "",
 	-- {quest:7654} Imperial Plate Boots
 	["For 20 {quest:7654}."] = "",
 
-	-- Step 141: Get 720 Thorium Bars
+	-- Step 284: Get 720 Thorium Bars
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
 	["Get 720 Thorium Bars"] = "",
 	-- {quest:7654} Imperial Plate Boots
 	["For 20 {quest:7654} and the plans."] = "",
 
-	-- Step 142: Hand in Imperial Plate Boots
+	-- Step 285: Hand in Imperial Plate Boots
 	-- {quest:7654} Imperial Plate Boots
 	["Hand in {quest:7654}"] = "",
 
-	-- Step 143: Use Plans: Imperial Plate Boots
+	-- Step 286: Use Plans: Imperial Plate Boots
 	-- {item:12700} Plans: Imperial Plate Boots
 	["Use {item:12700}"] = "",
 	-- {quest:7654} Imperial Plate Boots
 	["It teaches {quest:7654}."] = "",
 
-	-- Step 145: Craft 20 Imperial Plate Boots until 290
+	-- Step 288: Craft 20 Imperial Plate Boots until 290
 	-- {item:12426} Imperial Plate Boots
 	["Craft 20 {item:12426} until 290"] = "",
 
