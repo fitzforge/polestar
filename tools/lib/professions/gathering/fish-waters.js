@@ -22,7 +22,7 @@
 
 const W = require('./waters');
 const R = require('./route');
-const { areasIn, subzonesOf, DEFAULTS } = require('./areas');
+const { areasIn, subzonesOf, groundOf, DEFAULTS } = require('./areas');
 const { pointLevels } = require('./loop');
 const { ZONES } = require('./tables');
 const { SIDE, RACE_GROUPS } = require('./groups');
@@ -262,6 +262,16 @@ function outlineSafe(ctx, w, faction) {
 	const spare = Math.floor(pts.length * (1 - DEFAULTS.levelShare) + 1);
 	const sorted = lv.slice().sort((a, b) => a - b);
 	if (sorted.length > spare) w.level = Math.max(w.level, sorted[sorted.length - 1 - spare]);
+	// The ground under the outline (areas.js groundOf, its SAMPLE_YARDS grid): none of another zone's (a shore drawn
+	// over the next zone's land leads the arrow through that zone's creatures), and a starting area's water asked at
+	// starter level is safe at that level all over (build.js starterSafe), else it asks the level its ground does.
+	const { starterSafe } = require('./build');
+	const ground = groundOf(ctx, w.map, poly.map(([x, y]) => ctx.project.point(w.map, x, y, w.live ? 'l' : 'e')), faction);
+	if (ground.foreign.length) return false;
+	if (!starterSafe(w.map, { level: w.level, groundTop: ground.top })) {
+		if (ground.top === Infinity) return false;
+		w.level = ground.top;
+	}
 	return true;
 }
 

@@ -218,11 +218,11 @@ test('every step says what, where, how many and when it is done, on its own', ()
 			assert.ok(goals.every((g) => counted(g, s)), `${at}: a material or craft without a count`);
 			// One action: the goals of a step are one verb (a get's ways are its choice rows: collect, a vendor and
 			// the Auction House). An `either` task or kit beside the action is its other way out ("No green items left
-			// to break", a Basic Campfire Kit beside the cooking fires), and a rank's level gate beside its train goal is
-			// the train's own condition: neither is a second action. A skill step's gotos are where the skill is earned
-			// (Lockpicking's boxes), not a second action.
-			const main = goals.filter((g) => !(/^(task|use)$/.test(g.verb) && /\beither\b/.test(g.rest)) && !(g.verb === 'level' && goals.some((x) => x.verb === 'train')));
-			const verbs = new Set((main.length ? main : goals).map((g) => (g.verb === 'auction' || g.verb === 'collect' || g.verb === 'task' ? 'get' : g.verb === 'buy' && goals.some((x) => x.verb === 'collect' || x.verb === 'auction') ? 'get' : g.verb === 'goto' && goals.some((x) => x.verb === 'skill') ? 'skill' : g.verb)));
+			// to break", a Basic Campfire Kit beside the cooking fires), not a second action. A skill step's gotos are
+			// where the skill is earned (Lockpicking's boxes), not a second action, nor is a rank's level gate beside
+			// its train goal.
+			const main = goals.filter((g) => !(/^(task|use)$/.test(g.verb) && /\beither\b/.test(g.rest)));
+			const verbs = new Set((main.length ? main : goals).map((g) => (g.verb === 'auction' || g.verb === 'collect' || g.verb === 'task' ? 'get' : g.verb === 'buy' && goals.some((x) => x.verb === 'collect' || x.verb === 'auction') ? 'get' : g.verb === 'goto' && goals.some((x) => x.verb === 'skill') ? 'skill' : g.verb === 'level' && goals.some((x) => x.verb === 'train') ? 'train' : g.verb)));
 			assert.ok(verbs.size === 1, `${at}: more than one action (${[...verbs].join(', ')})`);
 		}
 	}
