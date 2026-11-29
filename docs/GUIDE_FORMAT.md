@@ -138,7 +138,6 @@ Step directives:
 | `image <path> [<w>x<h>]` | A picture shown in the guide window under the step's tip, while the tip is open, scaled to the window's width (at most 160 high): a screenshot of a spot that is hard to find, such as a cave mouth. `<path>` is the file's place in the pack folder, `/` between folders (`media/fargodeep-mine.tga`), a `.tga` or `.blp` file; without the extension the `.tga`, else the `.blp`. The file ships in the pack's addon folder at that path. `<w>x<h>` is the size it is drawn at (only the ratio counts: `512x256` is twice as wide as high); without it the compiler reads the file's own. One per step; a step with no `tip` reads "Picture of this spot" above it. See "Pictures" in the Cookbook. |
 | `loop` | The step's `goto` points, in order, are the places to search for its kill, collect, interact, skill and `use … quest Q.O` goals (or, with none of those, for the NPC of its accept, turnin and talk goals) instead of a path to walk: see "Spawn areas", Loop. |
 | `keep <kind> <reason>` | A leveling guide's step of places only stays a step of its own instead of a hidden via, for the reason given: `door`, `instance`, `boarding`, `phasing` or `safety`. See "Steps of places only". |
-| `loop <zone> lvl <n> lap <s> gain\|yield <n> [only <conditions>] [live] [r <yards>] at <x,y> …` | One of several farming loops (Fishing's rounds of stands) the step's `skill` or `collect` goal picks from where the player is: see "Spawn areas", Farming loops. |
 | `area <zone> "<name>" [near] lvl <n> count <n> lap <s> gain\|yield <n> [levels <a>-<b>] [items <id,…>] [only <conditions>] [live] [starter] [respawn <s>] [skill <rank>] [nodes "<kind>,…"] [beasts <npc>:<n>,…] at <x,y> <x,y> <x,y> …` | One of several gathering areas (Mining, Herbalism, Skinning, Fishing) the step's `skill` or `collect` goal picks from: see "Spawn areas", Gathering areas. |
 
 A step must contain at least one goal.
@@ -1232,30 +1231,6 @@ gets no `spots`, except an NPC who walks around:
     goto 49.0,32.4 r 20
     goto 52.3,26.8
     kill 6 x10 quest 7.1
-  ```
-- **Farming loops** (`loop <zone> …` lines, one per loop; a step holds no bare
-  `loop` and no `goto` beside them; the Fishing guides' rounds of stands): the
-  step's one unpinned `skill` goal (each loop with `gain`: the skill points a
-  lap gives) or `collect` goal (`yield`: the goal's items a lap gives) gets one
-  candidate per loop, and the Engine picks one when the step comes up, again on
-  a zone change, a level-up and from the window's "Other": travel there from
-  where the player is plus the laps left times `lap` (seconds a lap takes), as
-  for farm spots (`collect … nearest`), among the loops whose `lvl` is at most
-  the player's level. `lvl` is the least character level safe along the loop:
-  no creature that can reach its walk or its stands is more than a level above
-  the player, and no elite stands by it (the profession builder works it out
-  from the creature spawns). A loop above the player is never taken; with none
-  at their level the goal has no place, and the window says from which level
-  one is safe. The picked loop's points, in order, each `r` yards wide (default
-  30), are the goal's spawn areas, as in a Loop step; `only` limits a loop to
-  some characters (the other faction's towns differ). Points are Era-frame
-  unless `live`. The window names the loop, its zone, its lap and the laps
-  left, and the next choice.
-
-  ```
-  step Fish here until 75
-    loop Loch Modan lvl 10 lap 198 gain 6.0 only Alliance r 15 at 41.3,38.8 41.1,37.0 41.2,35.4
-    skill Fishing 75
   ```
 - **Gathering areas** (`area <zone> "<name>" …` lines, one per area; no `goto`
   or `loop` beside them; the Mining, Herbalism, Skinning and Fishing guides,

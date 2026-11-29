@@ -3244,36 +3244,30 @@ Own.trainerTop = {} -- class trainer npc -> the highest level it teaches, below 
 -- (2 or more: too high, the route rule "never send a solo player at mobs 2+
 -- levels above them"; Polestar 0.4.4, #3661).
 Own.TOO_HIGH = 2
--- Farming loops (`loop <zone> …`, docs/GUIDE_FORMAT.md "Farming loops";
--- #3661: Fishing's rounds of stands) and gathering areas (`area <zone> "<name>"
--- …`, "Gathering areas": Mining, Herbalism, Skinning): candidates with `lap`
--- (the seconds a lap or a sweep takes) and `gain` (skill points, a `skill`
--- goal) or `yield` (the goal's items, a `collect` goal); `lvl` is the least
--- character level safe there (the builder's rule: no creature that can reach
--- it more than a level above the player, no elite by it). A goal whose
--- candidates are loops or areas ranks them as farm spots, and never takes one
--- whose `lvl` is above the character's level, whatever else is left
--- (Polestar 0.4.4: a level 3 Tauren was sent on Mulgore's level 8 loop): with
--- none at their level it has no place, and the window says from which level
--- one is safe (Own.farmView `safeFrom`). An area candidate has `poly` (its
--- outline); a loop's places are its stops.
-function Own.isLoopGoal(goal)
-	local c = goal.candidates and goal.candidates[1]
-	return c ~= nil and c.lap ~= nil and c.poly == nil
-end
+-- Gathering areas (`area <zone> "<name>" …`, docs/GUIDE_FORMAT.md "Gathering
+-- areas": Mining, Herbalism, Skinning, Fishing's waters): candidates with `lap`
+-- (the seconds a sweep takes) and `gain` (skill points, a `skill` goal) or
+-- `yield` (the goal's items, a `collect` goal); `lvl` is the least character
+-- level safe there (the builder's rule: no creature that can reach it more
+-- than a level above the player, no elite by it). A goal whose candidates are
+-- areas ranks them as farm spots, and never takes one whose `lvl` is above the
+-- character's level, whatever else is left (Polestar 0.4.4: a level 3 Tauren
+-- was sent on Mulgore's level 8 farming loop): with none at their level it has
+-- no place, and the window says from which level one is safe (Own.farmView
+-- `safeFrom`). An area candidate has `poly` (its outline).
 function Own.isAreaGoal(goal)
 	local c = goal.candidates and goal.candidates[1]
 	return c ~= nil and c.poly ~= nil
 end
 
--- A loop or area candidate's `lvl`: the least character level safe there.
+-- An area candidate's `lvl`: the least character level safe there.
 function Own.loopLevel(c)
 	local l = c.lvl
 	if type(l) == "table" then l = l[1] or l.min end
 	return tonumber(l) or 1
 end
 
--- What a loop or area goal still needs: skill points to its `skill` target, or items.
+-- What an area goal still needs: skill points to its `skill` target, or items.
 function Own.loopNeed(goal)
 	local C = Compat()
 	if goal.t == "skill" then
@@ -3337,9 +3331,8 @@ local function pickFor(goal)
 	local hereCont = here and C.GetContinentMap and C.GetContinentMap(here.map)
 	local hc, hx, hy
 	if here then hc, hx, hy = C.MapToWorld(here.map, here.x, here.y, here.f) end
-	local loopGoal = Own.isLoopGoal(goal)
 	local areaGoal = Own.isAreaGoal(goal)
-	local farm = (goal.t == "collect" and not goal.quest) or loopGoal or areaGoal
+	local farm = (goal.t == "collect" and not goal.quest) or areaGoal
 	local zoneLevels = ns.Maps and ns.Maps.GetZoneLevels
 	local list, tier, cost, extra, order, gap = {}, {}, {}, {}, {}, {}
 	local reasonable = false
@@ -3347,7 +3340,7 @@ local function pickFor(goal)
 	local rank = areaGoal and Own.gatherRank(goal) or 0
 	for i, c in ipairs(goal.candidates) do
 		local usable = Guides.CandidateMatches(c, player)
-		if usable and (loopGoal or areaGoal) and Own.loopLevel(c) > level then
+		if usable and areaGoal and Own.loopLevel(c) > level then
 			local l = Own.loopLevel(c)
 			if not safeFrom or l < safeFrom then safeFrom = l end
 			usable = false
@@ -3480,26 +3473,21 @@ local function pickFor(goal)
 			end
 		end
 	end
-	-- The loop being walked stays (Own.LOOP_KEEP): a zone or subzone change, a landing or a level-up never swaps
-	-- it for another that is only a little faster on paper. An area: the player's pick while it is still safe
-	-- for them, else the one they stand in (Own.areaKeep).
+	-- An area: the player's pick while it is still safe for them, else the one they stand in (Own.areaKeep).
 	local best1 = list[1]
-	local on = loopGoal and Own.loopOn[goal] or areaGoal and Own.areaKeep(goal, list) or nil
+	local on = areaGoal and Own.areaKeep(goal, list) or nil
 	if on and list[1] ~= on then
 		for k = 2, #list do
 			if list[k] == on then
-				local best = list[1]
-				if areaGoal or (tier[on] <= tier[best] and cost[on] + extra[on] <= (cost[best] + extra[best]) * (1 + Own.LOOP_KEEP)) then
-					table.remove(list, k)
-					table.insert(list, 1, on)
-				end
+				table.remove(list, k)
+				table.insert(list, 1, on)
 				break
 			end
 		end
 	end
 	p = { list = list, i = #list > 0 and 1 or 0, gen = contextGen, tier = tier, safeFrom = safeFrom, skillFrom = skillFrom, cost = cost, extra = extra, best = best1 }
 	picks[goal] = p
-	if areaGoal then Own.applyArea(goal, list[p.i]) else Own.applyLoop(goal, list[p.i]) end
+	if areaGoal then Own.applyArea(goal, list[p.i]) end
 	return p
 end
 
@@ -3514,23 +3502,22 @@ end
 -- the items still missing take at the chosen spot (`rate`: items a looted
 -- kill yields), how many levels its weakest mobs are above the player (nil at
 -- or below), and the second choice: the next spot of the ranking on another
--- map, else the next one. A farming loop or a gathering area instead: `loop`
--- (or `area`: the window lists the areas, Engine.AreaChoices), its lap in
--- minutes, the laps and minutes left; with none safe at the character's level,
--- `safeFrom`: the level the first one opens at (pickFor). Nil for no farm
--- goal, no usable spot, or nothing left to farm.
+-- map, else the next one. A gathering area instead: `area` (the window lists
+-- the areas, Engine.AreaChoices), its sweep in minutes, the sweeps and minutes
+-- left; with none safe at the character's level, `safeFrom`: the level the
+-- first one opens at (pickFor). Nil for no farm goal, no usable spot, or
+-- nothing left to farm.
 function Own.farmView(goal)
 	if not goal.candidates then return nil end
 	local area = Own.isAreaGoal(goal) or nil
-	local loop = Own.isLoopGoal(goal) or area
-	if not loop and (goal.t ~= "collect" or goal.quest) then return nil end
+	if not area and (goal.t ~= "collect" or goal.quest) then return nil end
 	local p = pickFor(goal)
 	local c = p.list[p.i]
 	if not c then
-		if loop and p.safeFrom and Own.loopNeed(goal) >= 1 then return { loop = true, area = area, safeFrom = p.safeFrom } end
+		if area and p.safeFrom and Own.loopNeed(goal) >= 1 then return { area = true, safeFrom = p.safeFrom } end
 		return nil
 	end
-	local need = loop and Own.loopNeed(goal) or Own.needOf(goal) - (goal.item and Compat().GetItemCount(goal.item) or 0)
+	local need = area and Own.loopNeed(goal) or Own.needOf(goal) - (goal.item and Compat().GetItemCount(goal.item) or 0)
 	if need < 1 then return nil end
 	local secs, gap = farmSeconds(goal, c)
 	local rate = tonumber(c.rate) or 1
@@ -3545,11 +3532,10 @@ function Own.farmView(goal)
 		end
 	end
 	second = second or after
-	if loop then
+	if area then
 		local per = tonumber(goal.t == "skill" and c.gain or c.yield) or 0
 		return {
-			loop = true,
-			area = area,
+			area = true,
 			lap = math.max(1, math.floor(c.lap / 60 + 0.5)),
 			laps = per > 0 and math.ceil(need / per) or nil,
 			minutes = secs < Own.UNMEASURED and math.max(1, math.floor(secs / 60 + 0.5)) or nil,
@@ -3647,38 +3633,6 @@ local Spots = {
 	points = setmetatable({}, { __mode = "k" }), -- spot list -> whether its spots are exact points (Spots.exact)
 }
 
--- The farming loop a goal's pick chose (`loop <zone> …`, pickFor): its stops
--- become the goal's spawn areas and its first stop the goal's point, so the
--- arrow walks that loop as a `loop` step's (Spots). A new loop starts with no
--- spot chosen. No-op for another candidate or the loop already on. None
--- (no loop safe at the character's level): the goal's own spawn areas (the
--- compiler's copy of its first loop's) go, so nothing leads to or marks a loop
--- above the player.
-Own.loopOn = setmetatable({}, { __mode = "k" }) -- goal -> its candidate on (false: none safe)
-function Own.applyLoop(goal, c)
-	if not c then
-		if Own.loopOn[goal] ~= false and Own.isLoopGoal(goal) then
-			rawset(goal, "spotsPacked", nil)
-			rawset(goal, "spots", nil)
-			goal.spread = nil
-			Spots.chosen[goal], Spots.pinned[goal], Spots.stay[goal] = nil, nil, nil
-			Own.loopOn[goal] = false
-		end
-		return
-	end
-	if not c.lap or Own.loopOn[goal] == c then return end
-	local spots = Guides.CandidateSpots(c)
-	if not spots then return end
-	goal.map, goal.x, goal.y, goal.f = c.map, c.x, c.y, c.f
-	rawset(goal, "spots", spots)
-	goal.spread = true
-	Spots.chosen[goal], Spots.pinned[goal], Spots.stay[goal] = nil, nil, nil
-	Own.loopOn[goal] = c
-end
-
--- A re-pick (pickFor) keeps the loop being walked while it is still safe for the character, unless another would
--- take less than 1 / (1 + LOOP_KEEP) of its time (travel there plus the laps left: a third saved).
-Own.LOOP_KEEP = 0.5
 -- Gathering areas (Polestar 0.4.4, Fitz: "areas, not circuits"). A starting area's own (`starter`) is offered up
 -- to its safe level plus STARTER_BAND (pickFor). An area on the player's own map comes first while it takes at
 -- most 1 + AREA_HOME times the best one's minutes. The player is in an area while the client says they are in its
@@ -4286,11 +4240,11 @@ local function posOf(goal)
 	local shop = Own.recipeVendor(goal)
 	if shop then return posOf(shop) end
 	local c = chosen(goal)
-	-- A farming loop's place is its spawn areas (Own.applyLoop), below; a gathering area's the way into it
-	-- (Own.areaEntry). With none safe at the character's level, it has none.
+	-- A gathering area's place is the way into it (Own.areaEntry). With none safe at the character's level, it has
+	-- none.
 	if c and c.poly then return Own.areaEntry(goal, c) end
 	if c and not c.lap then return c.map, c.x, c.y, c.f, nil, c.z end
-	if not c and goal.candidates and (Own.isLoopGoal(goal) or Own.isAreaGoal(goal)) then return nil end
+	if not c and goal.candidates and Own.isAreaGoal(goal) then return nil end
 	local s = goal.spots and Spots.get(goal)
 	if s and Own.onePlace(goal) then
 		if #goal.spots == 1 and goal.x then return goal.map, goal.x, goal.y, goal.f, nil, goal.z end
@@ -8207,9 +8161,8 @@ function Own.isGrind(goal)
 end
 
 function Own.isField(goal)
-	-- A farming loop (Own.applyLoop) is fought over like any spawn areas; other candidates (a gathering area
-	-- among them: the arrow rests inside it) are one place each.
-	return (Own.FIELD[goal.t] == true or Own.isGrind(goal)) and (not goal.candidates or Own.isLoopGoal(goal)) and (goal.spots ~= nil or (goal.map ~= nil and goal.x ~= nil and goal.y ~= nil))
+	-- Candidates (a gathering area among them: the arrow rests inside it) are one place each.
+	return (Own.FIELD[goal.t] == true or Own.isGrind(goal)) and not goal.candidates and (goal.spots ~= nil or (goal.map ~= nil and goal.x ~= nil and goal.y ~= nil))
 end
 
 -- A search goal follows its loop points without being a field goal: gathering
@@ -19765,8 +19718,6 @@ function Engine.CycleCandidate(stepIndex, goalIndex)
 	if Own.isAreaGoal(goal) then
 		Own.setAreaPick(goal, p.list[p.i])
 		Own.applyArea(goal, p.list[p.i])
-	else
-		Own.applyLoop(goal, p.list[p.i])
 	end
 	if stepIndex == current then aim = goal else ns.Fire("STEP_UPDATED", current) end
 	evaluate()
