@@ -39,7 +39,7 @@ pub fn header(lang: &str, command: &str, sources: &str) -> String {
 
 // ------------------------------------------------------------ emit.js
 
-pub const GUIDE_KEYS: [&str; 32] = [
+pub const GUIDE_KEYS: [&str; 33] = [
 	"id",
 	"pack",
 	"title",
@@ -51,6 +51,7 @@ pub const GUIDE_KEYS: [&str; 32] = [
 	"factionLevels",
 	"category",
 	"kind",
+	"skillLines",
 	"folder",
 	"keywords",
 	"collects",
@@ -87,7 +88,7 @@ pub const WHEN_KEYS: [&str; 23] =
 // where no other goal has a value, so adding them left older output unchanged.
 // `z` (heights.js) follows y, `node` and `area` (places.js) precede map: a
 // goal without them is emitted as before.
-pub const GOAL_KEYS: [&str; 95] = [
+pub const GOAL_KEYS: [&str; 96] = [
 	"t",
 	"class",
 	// `train class`: its step's zone (uiMapID), whose trainers the Engine ranks first (#1357).
@@ -173,6 +174,8 @@ pub const GOAL_KEYS: [&str; 95] = [
 	"optional",
 	// One of its step's `either` set (format 11).
 	"either",
+	// A fishing lure's row: shown only at the step's waters while the pole wears none.
+	"lure",
 	"only",
 	"profLine",
 	"profName",
@@ -212,13 +215,13 @@ pub const GOAL_KEYS: [&str; 95] = [
 const REAGENT_KEYS: [&str; 3] = ["item", "itemName", "count"];
 /// A `complete` goal's `objs`: each objective's text and count.
 const OBJ_KEYS: [&str; 2] = ["text", "count"];
-/// `z` (heights.js) follows y in candidates and spawn areas as in goals. A farming loop (`loop <zone> …`) adds
-/// `lap` (seconds), `gain` (skill points) or `yield` (items) a lap, and its stops as `spotsPacked`; a gathering area
-/// (`area <zone> "<name>" …`) its `respawn`, `starter`, name (`area`, `aid`, `near`), `count`, beasts' `levels`,
-/// `items`, the rank it asks (`skill`), the node kinds gathered there (`nodes`) and outline (`poly`).
-pub const CANDIDATE_KEYS: [&str; 28] = [
-	"npc", "npcName", "map", "x", "y", "z", "f", "faction", "races", "classes", "lvl", "rate", "spawns", "lap", "gain", "yield", "spotsPacked", "respawn", "starter", "area", "aid", "near", "count",
-	"levels", "items", "skill", "nodes", "poly",
+/// `z` (heights.js) follows y in candidates and spawn areas as in goals. A gathering area (`area <zone> "<name>" …`)
+/// adds `lap` (seconds a sweep), `gain` (skill points) or `yield` (items) a sweep, its `respawn`, `starter`, name
+/// (`area`, `aid`, `near`), `count`, beasts' `levels`, `items`, the rank it asks (`skill`), the node kinds gathered
+/// there (`nodes`), the creatures skinned there (`beasts`), outline (`poly`) and a water's fishing `stands`.
+pub const CANDIDATE_KEYS: [&str; 29] = [
+	"npc", "npcName", "map", "x", "y", "z", "f", "faction", "races", "classes", "lvl", "rate", "spawns", "lap", "gain", "yield", "respawn", "starter", "area", "aid", "near", "count",
+	"levels", "items", "skill", "nodes", "beasts", "poly", "stands",
 ];
 /// A collect's `fromNpcs`: the creatures its point and spawn areas belong to.
 const SOURCE_NPC_KEYS: [&str; 2] = ["npc", "npcName"];
