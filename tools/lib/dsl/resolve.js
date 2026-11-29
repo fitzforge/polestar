@@ -877,61 +877,6 @@ function applyGotoNearest(step, s, err, faction) {
 	step.goals = step.goals.filter((g) => !drop.has(g));
 }
 
-// `loop <zone> … at …` lines (parse.js parseLoopCandidate; resolve.rs apply_loop_candidates): farming loops
-// the step's `skill` goal (with `gain`) or unpinned `collect` goal (with `yield`) picks from at runtime, the
-// Engine's farm ranking (pickFor): one `candidates` entry per loop, { map, x, y, f, faction, races, classes,
-// lvl: [n, n], lap, gain | yield, spotsPacked } with its stops as packed spawn areas (emit.rs pack_spots). The
-// goal's own place and spawn areas are the first loop's until the Engine picks.
-function applyLoopCandidates(step, s, err, faction, resolveZone) {
-	const { luaNumber } = require('./emit');
-	const firstLine = s.loops[0].line;
-	const targets = [];
-	step.goals.forEach((g, i) => {
-		const free = !s.goals[i].explicitCoords && !s.goals[i].anywhere && !g.candidates;
-		if (free && g.t === 'skill') targets.push([g, 'gain']);
-		else if (free && g.t === 'collect') targets.push([g, 'yield']);
-	});
-	if (targets.length !== 1) return err(firstLine, 'farming loops (`loop <zone> …`) need exactly one unpinned `skill` or `collect` goal in their step', 'the loops pick the place of that one goal');
-	if (step.goals.some((g) => g.t === 'goto')) return err(firstLine, 'farming loops (`loop <zone> …`) carry their own points: drop the step\'s `goto` lines');
-	const [goal, per] = targets[0];
-	const out = [];
-	for (const l of s.loops) {
-		if (!l[per]) {
-			err(l.line, `a loop for a \`${goal.t}\` goal takes \`${per}\`, not \`${per === 'gain' ? 'yield' : 'gain'}\``);
-			continue;
-		}
-		const zone = resolveZone(l.zone);
-		if (!zone) continue;
-		const r = l.r || LOOP_RADIUS;
-		const spots = l.pts.map(([x, y]) => ({ x, y, r }));
-		const c = { map: zone.id, x: spots[0].x, y: spots[0].y };
-		// A compiled point is Era-frame with `f: 'e'`, Forever's own frame without `f`.
-		if (!l.live) c.f = 'e';
-		const o = l.only || {};
-		const sides = o.factions || (faction ? [faction] : null);
-		c.faction = sides && sides.length === 1 ? SIDE_TAG[sides[0]] : 'AH';
-		if (o.races) c.races = o.races;
-		if (o.classes) c.classes = o.classes;
-		c.lvl = { min: l.lvl, max: l.lvl };
-		c.lap = l.lap;
-		c[per] = l[per];
-		c.spotsPacked = spots.map((p) => [p.x, p.y, '', p.r].map((v) => (v === '' ? v : luaNumber(v, 2))).join(',')).join(';');
-		out.push({ c, spots });
-	}
-	if (!out.length) return;
-	const { c: c0, spots: spots0 } = out[0];
-	goal.map = c0.map;
-	goal.x = c0.x;
-	goal.y = c0.y;
-	if (c0.f) goal.f = c0.f;
-	else delete goal.f;
-	goal.spots = spots0;
-	goal.spread = true;
-	delete goal.lvl;
-	delete goal.z;
-	goal.candidates = out.map((e) => e.c);
-}
-
 // `area <zone> "<name>" … at …` lines (parse.js parseAreaCandidate; resolve.rs apply_area_candidates): gathering
 // areas the step's `skill` goal (with `gain`) or unpinned `collect` goal (with `yield`) picks from at runtime,
 // the Engine's farm ranking (pickFor): one `candidates` entry per area, { map, x, y, f, faction, races, classes,
@@ -944,7 +889,7 @@ function applyLoopCandidates(step, s, err, faction, resolveZone) {
 function applyAreaCandidates(step, s, err, faction, resolveZone, data) {
 	const { luaNumber } = require('./emit');
 	const firstLine = s.areas[0].line;
-	if (s.loops || s.loop) return err(firstLine, 'gathering areas (`area <zone> "<name>" …`) and `loop` lines are two kinds of place: use one kind in a step');
+	if (s.loop) return err(firstLine, 'gathering areas (`area <zone> "<name>" …`) and a bare `loop` are two kinds of place: use one kind in a step');
 	const targets = [];
 	step.goals.forEach((g, i) => {
 		const free = !s.goals[i].explicitCoords && !s.goals[i].anywhere && !g.candidates;
@@ -1295,7 +1240,7 @@ function resolveGuide(ast, data, diag, opts = {}) {
 				prof: profProgress,
 				zoneId,
 				loop: !!s.loop,
-				loops: !!(s.loops || s.areas),
+				areas: !!s.areas,
 			};
 			const goal = resolveGoal(g, zoneId, at.prev, data, err, warn, ctx);
 			hidden(goal, '_line', g.line);
@@ -1358,7 +1303,6 @@ function resolveGuide(ast, data, diag, opts = {}) {
 			const last = step.goals.findLast((goal) => goal.x !== undefined);
 			if (last) for (const c of moves) c.prev = { map: last.map, x: last.x, y: last.y };
 		}
-		if (s.loops) applyLoopCandidates(step, s, err, guide.faction, resolveZone);
 		if (s.areas) applyAreaCandidates(step, s, err, guide.faction, resolveZone, data);
 		applyNearest(step, s, err, guide.faction);
 		applyGotoNearest(step, s, err, guide.faction);
@@ -2761,7 +2705,7 @@ function resolveGoal(g, zoneMap, prev, data, err, warn, ctx = { sides: ['Allianc
 	setIf(goal, 'node', goalNode(data, goal, smartSides(ctx.sides, applicable(ctx.layers || []))));
 
 	// An authored search will place its targets after all its gotos are resolved.
-	if ((v === 'kill' || v === 'collect' || v === 'interact' || v === 'use') && goal.x === undefined && !goal.candidates && !g.nearest && !g.anywhere && !(ctx.loop && loopTarget(goal)) && !(ctx.loops && v === 'collect')) {
+	if ((v === 'kill' || v === 'collect' || v === 'interact' || v === 'use') && goal.x === undefined && !goal.candidates && !g.nearest && !g.anywhere && !(ctx.loop && loopTarget(goal)) && !(ctx.areas && v === 'collect')) {
 		warn(ln, `\`${v}\` has no coordinates (no known spawns; add @x,y)`, 'add @x,y where the player finds the target (the map coordinates the game shows), so the arrow can lead there');
 	}
 	if (goal.grind !== undefined && goal.x === undefined) warn(ln, `\`grind ${goal.grind}\` has no known spawns here: the arrow keeps the step's goto`);

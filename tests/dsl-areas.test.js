@@ -30,7 +30,7 @@ test('a collect goal\'s areas take `yield`', () => {
 	assert.equal(goalsOf(r)[0].candidates[0].yield, 6);
 });
 
-test('an area line without its name, numbers or outline, beside gotos or loop lines, or twice, is an error', () => {
+test('an area line without its name, numbers or outline, beside gotos, or twice, is an error; a farming loop beside it is the gone loop\'s error', () => {
 	const errors = (lines) => compile(guideText(['step S', ...lines])).errors.join('\n');
 	assert.match(errors(['  area Elwynn Forest lvl 3 count 2 lap 3 gain 1 at 1,1 2,2 3,3', '  skill Mining 50']), /needs its name in quotes/);
 	assert.match(errors(['  area Elwynn Forest "X" lvl 3 lap 3 gain 1 at 1,1 2,2 3,3', '  skill Mining 50']), /`area` needs `count`/);
@@ -38,7 +38,7 @@ test('an area line without its name, numbers or outline, beside gotos or loop li
 	assert.match(errors(['  area Elwynn Forest "X" lvl 3 count 1 lap 3 gain 1 levels 5-2 at 1,1 2,2 3,3', '  skill Mining 50']), /`levels` in `area` needs <min>-<max>/);
 	assert.match(errors(['  area Elwynn Forest "X" lvl 3 count 1 lap 3 yield 1 at 1,1 2,2 3,3', '  skill Mining 50']), /takes `gain`, not `yield`/);
 	assert.match(errors(['  goto 40,40', '  area Elwynn Forest "X" lvl 3 count 1 lap 3 gain 1 at 1,1 2,2 3,3', '  skill Mining 50']), /drop the step's `goto` lines/);
-	assert.match(errors(['  loop Elwynn Forest lvl 6 lap 300 gain 2.5 at 40,40 45,45', '  area Elwynn Forest "X" lvl 3 count 1 lap 3 gain 1 at 1,1 2,2 3,3', '  skill Mining 50']), /two kinds of place/);
+	assert.match(errors(['  loop Elwynn Forest lvl 6 lap 300 gain 2.5 at 40,40 45,45', '  area Elwynn Forest "X" lvl 3 count 1 lap 3 gain 1 at 1,1 2,2 3,3', '  skill Mining 50']), /farming loops are gone: write the places as gathering areas/);
 	assert.match(errors(['  area Elwynn Forest "X" lvl 3 count 1 lap 3 gain 1 at 1,1 2,2 3,3', '  area Elwynn Forest "X" lvl 3 count 2 lap 3 gain 1 at 1,1 2,2 3,3', '  skill Mining 50']), /listed twice/);
 });
 
@@ -55,9 +55,4 @@ test('a skinning area names its creatures (`beasts <npc>:<count>,…`, most firs
 	assert.equal(goalsOf(r)[0].candidates[0].beasts, '3121:62,3099:40');
 	const errors = compile(guideText(['step S', '  area Durotar "X" lvl 3 count 1 lap 3 gain 1 beasts tigers at 1,1 2,2 3,3', '  skill Skinning 50'])).errors.join('\n');
 	assert.match(errors, /`beasts` in `area` needs <npc>:<count>/);
-});
-
-test('a loop line no longer takes `starter` or `respawn`: those are an area\'s', () => {
-	const errors = compile(guideText(['step S', '  loop Elwynn Forest lvl 2 lap 300 gain 2.5 starter at 40,40 45,45', '  skill Mining 50'])).errors.join('\n');
-	assert.match(errors, /unexpected "starter" in `loop`/);
 });

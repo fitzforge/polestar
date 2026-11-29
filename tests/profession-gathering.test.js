@@ -108,11 +108,11 @@ test('areas: the densest ground a character of the band\'s level can roam, never
 	assert.ok(horde.some((a) => holds(a, 22, 31, 50)), 'the Horde may work by its own town');
 	const high = ally.find((a) => holds(a, 70, 70, 50));
 	assert.ok(high && high.level === 29, `at level 29 the dense ground opens: ${high && high.level}`);
-	assert.ok(high.up >= 30 && high.walk > 0 && high.poly.length >= 3 && high.dots.length > 0);
+	assert.ok(high.up >= 30 && high.walk > 0 && high.poly.length >= 3 && high.on.length > 0 && high.dots === undefined);
 });
 
-test('loop safety: no creature that can reach a place more than a level above you, and no elite near it', () => {
-	const { pointLevels, roundLevel } = require('../tools/lib/professions/gathering/loop');
+test('safety: no creature that can reach a place more than a level above you, and no elite near it', () => {
+	const { pointLevels } = require('../tools/lib/professions/gathering/loop');
 	// A level-5 boar at 10,10; a level-30 ogre 35 yards east of 50,50 (aggro reach 20 yards plus one a
 	// level above the player); an elite at 80,80.
 	const ctx = stubCtx([[100, 'Boar', 5, null, 10, 10], [101, 'Ogre', 30, null, 53.5, 50], [102, 'Elite', 3, null, 80, 80]]);
@@ -123,8 +123,6 @@ test('loop safety: no creature that can reach a place more than a level above yo
 	assert.equal(ogre, 15, 'the level-30 ogre 35 yards off reaches a player below 15');
 	assert.equal(elite, null, 'an elite within 30 yards: never safe');
 	assert.equal(clear, 1);
-	assert.equal(roundLevel(ctx, 1, [at(70, 80), at(90, 80)]), null, 'a walk past the elite is never safe');
-	assert.equal(roundLevel(ctx, 1, [at(20, 20), at(30, 30)]), 1);
 });
 
 test('a zone\'s rare kind (under a twentieth of the nodes) opens no part of a range and is left out of its title', () => {
@@ -147,14 +145,14 @@ test('a zone whose nodes all turn grey inside a band is never picked for it: Tel
 	assert.equal(coversTop([{ name: 'Iron Deposit', req: 125 }], { from: 65, to: 125 }), false, 'nor a zone of nodes the band cannot reach yet');
 });
 
-test('a range\'s loops take only what its starting skill can skin, mine or pick: no beast that needs 105 at Skinning 100 (#3355)', () => {
+test('a range\'s areas take only what its starting skill can skin, mine or pick: no beast that needs 105 at Skinning 100 (#3355)', () => {
 	const { partPoints } = require('../tools/lib/professions/gathering/build');
 	// Gray Bear (21) needs 105, Vicious Gray Bear (22) 110; a level-12 beast (20) is green at 100, a level-5 one
 	// (1) green too, grey from 101.
 	const pts = [105, 105, 110, 20, 1].map((req, i) => ({ name: `beast ${req}`, req, up: 1, w: 1, pt: { c: 0, wx: i * 30, wy: 0 } }));
 	assert.deepEqual(partPoints(pts, 100, 125).map((p) => p.req), [20, 1], 'not yet skinnable (105, 110) left out');
 	assert.deepEqual(partPoints(pts, 105, 125).map((p) => p.req), [105, 105, 20], 'from 105 the bears; the level-5 beast is grey');
-	assert.equal(partPoints(pts, 105, 125), partPoints(pts, 105, 125), 'one array per part: the loops are memoised on it');
+	assert.equal(partPoints(pts, 105, 125), partPoints(pts, 105, 125), 'one array per part: the areas are memoised on it');
 });
 
 test('a range offers the areas of several zones for both factions, one area once when both sides share it', () => {
@@ -252,7 +250,7 @@ test('a band also offers its densest zones for a character past every zone\'s le
 	assert.ok(band.areas.some((l) => l.area.level >= 45), String(band.areas.map((l) => `${l.zone}:${l.area.level}`)));
 });
 
-test('live-frame spawns come out in the Era frame, so loops on redrawn maps match `coords era`', () => {
+test('live-frame spawns come out in the Era frame, so areas on redrawn maps match `coords era`', () => {
 	// A map Forever redrew: its live frame is offset from the Era frame and
 	// covers 800 yards instead of 1000.
 	const frames = {
@@ -481,35 +479,68 @@ test('generated profession guides are up to date and compile', { skip: hasData ?
 	}
 });
 
-// Every gathering area of every profession guide (`area <zone> "<name>" lvl <n> … dots …`) holds no node by an
+// Every gathering area of every profession guide (`area <zone> "<name>" lvl <n> … at …`) holds no node by an
 // elite or a town of the other faction, and most of its nodes (areas.js levelShare) are safe at its `lvl`
-// (loop.js pointLevels), for every faction it is for: the engine offers no area above the player.
+// (loop.js pointLevels), for every faction it is for: the engine offers no area above the player. Its nodes: the
+// spawn points of the kinds it names (`nodes`, gathering-nodes.json) inside its outline; an area naming none
+// (Skinning's beasts) is checked at its outline's corners drawn halfway to its middle.
 test('every gathering area names a level its nodes are safe at and holds none by an elite or the other faction\'s town', { skip: hasData ? false : 'data/forever not built' }, () => {
 	const { context, zoneName } = require('../tools/lib/professions/gathering/common');
 	const { pointLevels } = require('../tools/lib/professions/gathering/loop');
 	const { DEFAULTS } = require('../tools/lib/professions/gathering/areas');
+	const N = require('../tools/lib/professions/gathering/nodes');
 	const ctx = context(DATA);
+	const table = N.load();
 	const byName = {};
 	for (const id of Object.keys(ctx.data.zones || {})) byName[zoneName(ctx, Number(id))] = Number(id);
 	for (const id of Object.keys(T.ZONES)) byName[zoneName(ctx, Number(id))] = Number(id);
+	const inside = (poly, x, y) => {
+		let c = false;
+		for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+			const [ax, ay] = poly[i];
+			const [bx, by] = poly[j];
+			if (ay > y !== by > y && x < ((bx - ax) * (y - ay)) / (by - ay) + ax) c = !c;
+		}
+		return c;
+	};
 	const bad = [];
 	let areas = 0;
 	const dir = path.join(ROOT, 'guides', 'forever', 'professions');
 	for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.guide'))) {
 		for (const line of fs.readFileSync(path.join(dir, file), 'utf8').split('\n')) {
-			const m = line.match(/^ {2}area (.+?) "([^"]+)"(.*?) lvl (\d+) (.*?) at (.+?) dots (.+)$/);
+			const m = line.match(/^ {2}area (.+?) "([^"]+)"(.*?) lvl (\d+) (.*?) at (.+)$/);
 			if (!m) continue;
 			areas++;
 			const zone = byName[m[1]];
 			assert.ok(zone, `${file}: unknown zone in ${line}`);
 			const live = / live /.test(` ${m[5]} `);
 			const only = (m[5].match(/ ?only (\S+)/) || [])[1] || '';
-			const dots = m[7].split(' ').map((p) => ({ pt: ctx.project.point(zone, ...p.split(',').map(Number), live ? 'l' : 'e') }));
+			const kinds = ((m[5].match(/ ?nodes "([^"]+)"/) || [])[1] || '').split(',').filter(Boolean);
+			const poly = m[6].split(' ').map((p) => p.split(',').map(Number));
+			let pts = [];
+			const z = table.maps[zone];
+			for (const k of kinds) {
+				const spawns = z && z.kinds[k] ? z.kinds[k].pts.split(' ').map((s) => s.split(',').map(Number)) : [];
+				for (const [x, y] of spawns) {
+					const pt = ctx.project.point(zone, x, y, z.f || 'e');
+					const own = live ? [x, y] : [pt.x, pt.y];
+					if (inside(poly, own[0], own[1])) pts.push({ pt });
+				}
+			}
+			if (!kinds.length) {
+				const mx = poly.reduce((s, p) => s + p[0], 0) / poly.length;
+				const my = poly.reduce((s, p) => s + p[1], 0) / poly.length;
+				pts = poly.map(([x, y]) => ({ pt: ctx.project.point(zone, (x + mx) / 2, (y + my) / 2, live ? 'l' : 'e') }));
+			}
+			if (!pts.length) {
+				bad.push(`${file} ${m[1]} "${m[2]}": none of its nodes (${kinds.join(', ')}) inside its outline`);
+				continue;
+			}
 			const sides = (only.match(/\b(Alliance|Horde)\b/g) || []).filter((s, i, a) => a.indexOf(s) === i);
 			for (const f of sides.length ? sides : ['Alliance', 'Horde']) {
-				const lv = pointLevels(ctx, zone, dots, f);
+				const lv = pointLevels(ctx, zone, pts, f);
 				const over = lv.filter((l) => l === null || l > Number(m[4])).length;
-				if (lv.includes(null) || over > dots.length * (1 - DEFAULTS.levelShare) + 1) bad.push(`${file} ${m[1]} "${m[2]}" (${f}): lvl ${m[4]}, nodes ${lv.join(',')}`);
+				if (lv.includes(null) || over > pts.length * (1 - DEFAULTS.levelShare) + 1) bad.push(`${file} ${m[1]} "${m[2]}" (${f}): lvl ${m[4]}, nodes ${lv.join(',')}`);
 			}
 		}
 	}
