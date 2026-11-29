@@ -862,6 +862,7 @@ local function hover(v, rec, elapsed)
 	else
 		GameTooltip:AddLine(L["Spawn point"], 1, 1, 1)
 	end
+	if ns.Theme then ns.Theme.TipDots(GameTooltip) end
 	GameTooltip:Show()
 end
 
