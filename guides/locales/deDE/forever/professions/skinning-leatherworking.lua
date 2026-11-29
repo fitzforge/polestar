@@ -48,7 +48,7 @@ return {
 	-- {item:2934} Ruined Leather Scraps
 	["Skin beasts for 105 {item:2934}"] = "",
 	-- {item:2318} Light Leather · {skill:393} Skinning
-	["For 35 {item:2318}. {skill:393} 75 to 86 on the way."] = "",
+	["For 35 {item:2318}. {skill:393} 75 to 88 on the way."] = "",
 
 	-- Step 10: Craft 35 Light Leather · keep it for the gloves
 	-- {item:2318} Light Leather
@@ -110,7 +110,7 @@ return {
 	-- {item:2318} Light Leather
 	["Skin beasts for 90 {item:2318}"] = "",
 	-- {skill:393} Skinning
-	["For the crafts to 80. {skill:393} 100 to 107 on the way."] = "",
+	["For the crafts to 80. {skill:393} 100 to 104 on the way."] = "",
 
 	-- Step 23: Train Journeyman Leatherworking
 	-- {skill:165} Leatherworking
@@ -154,9 +154,9 @@ return {
 	-- {skill:165} Leatherworking
 	["They take {skill:165} to about 95."] = "",
 
-	-- Step 32: Skin beasts of level 8-20 until Skinning 125
+	-- Step 32: Skin beasts of level 10-20 until Skinning 125
 	-- {skill:393} Skinning
-	["Skin beasts of level 8-20 until {skill:393} 125"] = "",
+	["Skin beasts of level 10-20 until {skill:393} 125"] = "",
 
 	-- Step 33: Skin beasts of level 13-25 until Skinning 150
 	-- {skill:393} Skinning
@@ -192,8 +192,8 @@ return {
 	-- Step 40: Skin beasts for 40 Medium Leather
 	-- {item:2319} Medium Leather
 	["Skin beasts for 40 {item:2319}"] = "",
-	-- {item:4234} Heavy Leather
-	["For 8 {item:4234}."] = "",
+	-- {item:4234} Heavy Leather · {skill:393} Skinning
+	["For 8 {item:4234}. {skill:393} 150 to 153 on the way."] = "",
 
 	-- Step 41: Learn Heavy Leather
 	-- {spell:20649} Heavy Leather

@@ -33,14 +33,14 @@ return {
 	["Gather {item:2447} and {item:765} until {skill:182} 15"] = "",
 	["Part of what the next crafts need; the rest after."] = "",
 
-	-- Step 7: Gather 45 Silverleaf
+	-- Step 7: Gather Peacebloom, Silverleaf and Earthroot until Herbalism 50
+	-- {item:2447} Peacebloom · {item:765} Silverleaf · {item:2449} Earthroot · {skill:182} Herbalism
+	["Gather {item:2447}, {item:765} and {item:2449} until {skill:182} 50"] = "",
+
+	-- Step 8: Gather 45 Silverleaf
 	-- {item:765} Silverleaf
 	["Gather 45 {item:765}"] = "",
 	["For 45 Elixirs of Minor Defense."] = "",
-
-	-- Step 8: Gather Peacebloom, Silverleaf and Earthroot until Herbalism 50
-	-- {item:2447} Peacebloom · {item:765} Silverleaf · {item:2449} Earthroot · {skill:182} Herbalism
-	["Gather {item:2447}, {item:765} and {item:2449} until {skill:182} 50"] = "",
 
 	-- Step 9: Gather 45 Peacebloom
 	-- {item:2447} Peacebloom
@@ -109,14 +109,14 @@ return {
 	-- {item:2447} Peacebloom · {item:765} Silverleaf · {item:2449} Earthroot · {skill:182} Herbalism
 	["Gather {item:2447}, {item:765} and {item:2449} until {skill:182} 100"] = "",
 
-	-- Step 25: Gather 30 Mageroyal
+	-- Step 25: Gather Peacebloom, Silverleaf, Earthroot, Mageroyal, Briarthorn, Stranglekelp and Bruiseweed until Herbalism 115
+	-- {item:2447} Peacebloom · {item:765} Silverleaf · {item:2449} Earthroot · {item:785} Mageroyal · {item:2450} Briarthorn · {item:2453} Bruiseweed · {skill:182} Herbalism
+	["Gather {item:2447}, {item:765}, {item:2449}, {item:785}, {item:2450}, Stranglekelp and {item:2453} until {skill:182} 115"] = "",
+
+	-- Step 26: Gather 30 Mageroyal
 	-- {item:785} Mageroyal
 	["Gather 30 {item:785}"] = "",
 	["For 30 Elixirs of Wisdom."] = "",
-
-	-- Step 26: Gather Peacebloom, Silverleaf, Earthroot, Mageroyal, Briarthorn, Stranglekelp and Bruiseweed until Herbalism 115
-	-- {item:2447} Peacebloom · {item:765} Silverleaf · {item:2449} Earthroot · {item:785} Mageroyal · {item:2450} Briarthorn · {item:2453} Bruiseweed · {skill:182} Herbalism
-	["Gather {item:2447}, {item:765}, {item:2449}, {item:785}, {item:2450}, Stranglekelp and {item:2453} until {skill:182} 115"] = "",
 
 	-- Step 27: Gather Mageroyal, Briarthorn, Stranglekelp, Bruiseweed and Wild Steelbloom until Herbalism 125
 	-- {item:785} Mageroyal · {item:2450} Briarthorn · {object:2045} Stranglekelp · {item:2453} Bruiseweed · {skill:182} Herbalism
@@ -206,7 +206,7 @@ return {
 	["Gather 36 {item:3356}"] = "",
 	-- {skill:182} Herbalism
 	-- plural, as words: Mana Potions = {spell:3452} Mana Potion
-	["For 36 Mana Potions. {skill:182} 170 to 176 on the way."] = "",
+	["For 36 Mana Potions. {skill:182} 170 to 175 on the way."] = "",
 
 	-- Step 48: Gather 36 Stranglekelp
 	-- {object:2045} Stranglekelp

@@ -79,9 +79,9 @@ return {
 	-- {skill:186} Mining
 	["Mine Tin, Silver and Iron until {skill:186} 155"] = "",
 
-	-- Step 18: Mine Tin, Silver and Iron until Mining 175
+	-- Step 18: Mine Tin, Silver, Iron and Gold until Mining 175
 	-- {skill:186} Mining
-	["Mine Tin, Silver and Iron until {skill:186} 175"] = "",
+	["Mine Tin, Silver, Iron and Gold until {skill:186} 175"] = "",
 
 	-- Step 19: Mine 120 Coarse Stone
 	-- {item:2836} Coarse Stone
@@ -340,9 +340,9 @@ return {
 	-- {spell:10097} Smelt Mithril
 	["Learn {spell:10097}"] = "",
 
-	-- Step 91: Mine Gold and Mithril until Mining 245
+	-- Step 91: Mine Gold, Mithril and Truesilver until Mining 245
 	-- {skill:186} Mining
-	["Mine Gold and Mithril until {skill:186} 245"] = "",
+	["Mine Gold, Mithril and Truesilver until {skill:186} 245"] = "",
 
 	-- Step 92: Mine Mithril, Truesilver and Small Thorium until Mining 275
 	-- {skill:186} Mining

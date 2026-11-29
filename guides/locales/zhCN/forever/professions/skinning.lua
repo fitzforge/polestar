@@ -33,8 +33,8 @@ return {
 	["Skin beasts of level 1-17 until 100"] = "",
 	["Higher beasts become skinnable as the skill rises."] = "",
 
-	-- Step 7: Skin beasts of level 8-20 until 125
-	["Skin beasts of level 8-20 until 125"] = "",
+	-- Step 7: Skin beasts of level 10-20 until 125
+	["Skin beasts of level 10-20 until 125"] = "",
 
 	-- Step 8: Train Expert Skinning
 	-- {skill:393} Skinning

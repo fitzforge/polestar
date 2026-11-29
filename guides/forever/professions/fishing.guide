@@ -315,6 +315,7 @@ step Hand in Nat Pagle, Angler Extreme · Nat Pagle, Dustwallow Marsh
 
 step Train Artisan Fishing
   tip Nat Pagle teaches it after his quest.
+  level 35
   train Fishing Artisan
 
 step Buy 16 Bright Baubles

@@ -80,15 +80,16 @@ step Get 198 Rough Stone
   collect 2835 x198 gather Mining 1
   area Zephras Isle "Thendal Grove" lvl 3 count 54 lap 694 yield 46.7 items 2770,2835 only Skyborne live starter respawn 120 nodes "Copper Vein,Poor Copper Vein" at 38.7,41.5 46.4,30.6 45.1,23.3 36.4,22.1 35.1,22.2 34.9,22.9 34.5,33.8
   area Teldrassil "Shadowglen" near lvl 3 count 29 lap 446 yield 28.2 items 2835,2770 only Alliance starter respawn 300 nodes "Chunk of Amber" at 57.2,32.8 58.8,28.7 58.7,26.8 58.0,25.0 56.2,23.7 55.4,24.5 54.8,27.4 54.9,28.1 56.4,32.7
-  area Dun Morogh "Coldridge Valley" lvl 3 count 23 lap 471 yield 20.2 items 2770,2835 only Alliance starter respawn 246 nodes "Copper Vein,Poor Copper Vein" at 28.9,83.9 30.9,82.8 31.0,81.8 28.7,58.0 24.8,56.1 19.2,73.2 19.1,75.4 19.7,77.8 21.6,79.9 23.0,81.1
   area Elwynn Forest "Northshire Valley" lvl 3 count 12 lap 408 yield 8.8 items 2770,2835 only Alliance starter respawn 276 nodes "Copper Vein,Poor Copper Vein" at 57.8,57.8 58.0,39.5 56.6,34.9 54.6,32.4 47.1,30.8 43.6,33.4 36.5,51.4
-  area Elwynn Forest "Jerod's Landing" lvl 1 count 2 lap 286 yield 1.3 items 2770,2835 only Alliance starter respawn 276 nodes "Copper Vein" at 49.9,88.1 56.8,81.1 58.2,77.9 50.5,80.3
-  area Teldrassil "Lake Al'Ameth" lvl 1 count 10 lap 351 yield 7.5 items 2770,2835 only Alliance starter respawn 300 nodes "Large Chunk of Amber" at 65.4,73.5 71.8,65.4 72.3,59.7 71.7,50.9 71.5,50.7 71.2,50.7 64.7,72.8
-  area Tirisfal Glades "Deathknell" lvl 3 count 18 lap 513 yield 15.3 items 2770,2835 only Horde starter respawn 245 nodes "Copper Vein,Poor Copper Vein" at 30.2,74.0 36.8,72.0 42.0,69.8 42.7,66.4 39.1,52.7 38.0,52.1 22.9,58.8 23.0,60.1 29.1,72.5
+  area Westfall "Gold Coast Quarry" lvl 17 count 6 lap 381 yield 4.3 items 2770,2835 only Alliance respawn 300 nodes "Copper Vein" at 25.9,65.7 28.5,61.7 35.5,42.5 37.3,28.5 33.1,24.8 28.4,25.7 23.2,58.4
+  area Elwynn Forest "Northshire Valley" lvl 1 count 9 lap 349 yield 6.8 items 2770,2835 only Alliance starter respawn 276 nodes "Copper Vein,Poor Copper Vein" at 37.9,51.6 49.0,51.0 57.9,46.7 56.7,35.1 54.8,32.6 50.4,30.1 44.5,32.8 43.5,33.5 36.6,51.5
+  area Teldrassil "Gnarlpine Hold" near lvl 1 count 3 lap 317 yield 2.5 items 2770,2835 only Alliance starter respawn 300 nodes "Large Chunk of Amber" at 37.2,82.8 44.1,81.8 44.2,80.7 37.4,82.7
   area Durotar "Razormane Grounds" lvl 6 count 26 lap 750 yield 20.7 items 2770,2835 only Horde respawn 260 nodes "Copper Vein,Poor Copper Vein" at 39.6,67.1 45.5,66.9 46.3,66.7 47.6,64.0 54.0,45.5 53.2,35.9 50.6,32.2 40.8,33.1 35.7,43.6 38.8,63.7
-  area Mulgore "Red Cloud Mesa" lvl 3 count 13 lap 774 yield 10.2 items 2770,2835 only Horde starter respawn 278 nodes "Copper Vein,Poor Copper Vein" at 57.4,94.9 58.6,93.5 60.2,89.9 67.4,72.3 66.7,70.9 43.5,72.1 32.4,75.9 33.1,81.0 42.3,93.6 43.0,94.4
-  area Mulgore "Thunder Bluff" lvl 1 count 2 lap 319 yield 1.3 items 2770,2835 only Horde starter respawn 278 nodes "Copper Vein" at 32.2,37.9 33.7,35.7 38.0,26.8 38.3,24.5 38.6,20.0 37.1,13.4 27.4,25.7 30.1,35.7
-  area Tirisfal Glades "Agamand Mills" lvl 1 count 1 lap 251 yield 0.7 items 2770,2835 only Horde starter respawn 245 nodes "Copper Vein" at 44.0,39.2 43.9,35.9 42.3,27.9 35.2,36.6 36.9,37.8
+  area Silverpine Forest "The Skittering Dark" lvl 13 count 5 lap 325 yield 3.4 items 2770,2835 only Horde respawn 300 nodes "Copper Vein" at 35.4,21.8 37.1,20.1 36.4,7.8 35.8,6.6 35.0,7.1 34.2,8.3 32.7,16.0 32.8,21.5
+  area The Barrens "The Forgotten Pools" lvl 13 count 4 lap 321 yield 2.6 items 2770,2835 only Horde respawn 300 nodes "Copper Vein" at 44.7,23.5 49.1,22.9 48.6,18.5 48.3,17.8 43.3,17.2 41.9,18.8 42.7,21.1 43.5,22.9
+  area Zephras Isle "Shen'dar Highlands" near lvl 5 count 1 lap 127 yield 0.9 items 2770,2835 only Skyborne,Horde live starter respawn 120 nodes "Copper Vein" at 42.7,56.1 41.8,50.8 41.3,52.4
+  area Tirisfal Glades "Whispering Forest" lvl 3 count 1 lap 251 yield 1.1 items 2770,2835 only Horde starter respawn 245 nodes "Copper Vein,Poor Copper Vein" at 23.0,60.8 23.5,57.8 23.3,57.7 23.0,60.7
+  area Zephras Isle "Thendal Standing Stones" lvl 2 count 16 lap 290 yield 14.0 items 2770,2835 only Skyborne,Horde live starter respawn 120 nodes "Copper Vein,Poor Copper Vein" at 46.5,32.9 49.1,29.6 50.6,23.7 48.9,19.7 46.4,16.8 43.4,20.2 43.4,20.3
   auction 2835 x198
 
 step Craft 30 Rough Sharpening Stones until 25
@@ -105,14 +106,14 @@ section Blacksmithing 75-84
 step Get 120 Coarse Stone
   tip For 60 Coarse Grinding Stones.
   collect 2836 x120 gather Mining 65
-  area Riverglades "Bristle Hills" lvl 38 count 3 lap 358 yield 1.9 items 2771,2836 only Alliance live respawn 300 nodes "Tin Vein" at 20.0,72.5 32.9,64.0 32.2,55.3 30.1,55.7 25.5,57.3 19.8,64.2 16.6,69.2 16.4,71.8 16.5,72.1
+  area Hillsbrad Foothills "Western Strand" lvl 29 count 6 lap 504 yield 2.3 items 2771,2770 only Alliance respawn 473 nodes "Tin Vein" at 29.6,74.1 45.9,62.4 41.9,53.1 31.8,50.2 27.6,49.9 22.8,60.8 25.0,70.6
   area Westfall "Gold Coast Quarry" lvl 17 count 9 lap 475 yield 2.0 items 2770,2835 only Alliance respawn 361 nodes "Tin Vein" at 29.6,69.7 39.3,41.3 32.1,29.6 27.7,31.7 23.1,58.3 25.9,65.7
-  area Hillsbrad Foothills "Hillsbrad Fields" lvl 31 count 4 lap 618 yield 1.9 items 2771,2836 only Alliance respawn 600 nodes "Tin Vein" at 32.3,67.0 39.4,65.7 41.5,64.5 49.6,25.5 37.9,24.7 32.7,25.6 27.2,51.3 26.3,58.9
   area Darkshore "Cliffspring River" lvl 17 count 10 lap 751 yield 2.2 items 2770,2835 only Alliance respawn 381 nodes "Tin Vein" at 54.8,37.6 56.7,35.9 57.0,33.6 57.3,27.5 51.7,14.1 43.8,17.3 42.7,22.0 47.4,33.1 49.1,34.8 52.4,37.0
+  area Duskwood "Brightwood Grove" lvl 30 count 6 lap 655 yield 1.8 items 2771,2772 only Alliance respawn 600 nodes "Tin Vein" at 58.2,82.9 80.2,77.6 83.2,72.3 89.2,52.0 85.9,31.2 81.6,27.1 78.9,27.4 57.6,37.0 51.5,55.8 55.9,77.9
   area Westfall "Jangolode Mine" lvl 12 count 5 lap 384 yield 0.6 items 2770,2835 only Alliance respawn 361 nodes "Tin Vein" at 46.4,27.5 55.1,22.3 58.2,14.9 56.2,13.8 49.9,13.4 44.5,17.4 43.5,19.5 43.4,23.7 43.8,24.7
   area Darkshore "Remtravel's Excavation" lvl 10 count 2 lap 391 yield 0.3 items 2770,2835 only Alliance respawn 381 nodes "Tin Vein" at 32.2,90.3 33.6,89.2 37.1,79.3 34.0,71.9 32.1,78.1
-  area Hillsbrad Foothills "Tarren Mill" near lvl 22 count 7 lap 638 yield 4.0 items 2771,2836 only Horde respawn 473 nodes "Tin Vein" at 71.5,58.5 76.4,50.2 79.8,28.2 67.3,3.0 56.3,7.4 52.5,12.5 50.0,29.7 64.1,56.6
   area Riverglades "Bristle Hills" lvl 38 count 2 lap 311 yield 1.3 items 2771,2836 only Horde live respawn 300 nodes "Tin Vein" at 20.3,72.6 27.3,63.5 24.9,62.8 24.7,62.8 22.2,63.0 20.2,63.5 16.6,69.1 16.4,71.8 16.5,72.1
+  area Hillsbrad Foothills "Tarren Mill" lvl 24 count 6 lap 628 yield 2.6 items 2771,2836 only Horde respawn 600 nodes "Tin Vein" at 79.1,63.3 88.5,45.8 91.4,39.8 89.6,31.2 66.9,3.1 66.2,2.4 62.4,8.5 63.6,53.0
   area Silverpine Forest "Deep Elem Mine" lvl 14 count 6 lap 447 yield 1.0 items 2770,2835 only Horde respawn 369 nodes "Tin Vein" at 48.6,59.4 56.2,51.4 61.8,40.7 61.9,36.6 57.8,32.0 55.4,32.6 52.9,35.6 41.4,52.4 45.5,57.6
   area Ashenvale "Lake Falathim" lvl 20 count 2 lap 610 yield 1.1 items 2771,2836 only Horde respawn 600 nodes "Tin Vein" at 17.8,47.9 22.5,46.6 23.0,44.7 23.8,33.3 23.1,27.0 16.2,30.4 14.6,45.2
   area The Barrens "The Forgotten Pools" lvl 10 count 3 lap 432 yield 0.5 items 2770,2835 only Horde respawn 359 nodes "Tin Vein" at 45.0,24.0 47.6,23.0 48.8,14.5 47.3,11.6 47.2,11.6 43.5,11.7 43.4,13.2 42.7,21.2 43.6,23.1
@@ -137,15 +138,16 @@ step Get 91 Bronze Bars
   collect 2841 x91 gather Mining 65
   area Zephras Isle "Thendal Grove" lvl 3 count 54 lap 694 yield 107.0 items 2770,2835 only Skyborne live starter respawn 120 nodes "Copper Vein,Poor Copper Vein" at 38.7,41.5 46.4,30.6 45.1,23.3 36.4,22.1 35.1,22.2 34.9,22.9 34.5,33.8
   area Teldrassil "Shadowglen" near lvl 3 count 29 lap 446 yield 47.8 items 2835,2770 only Alliance starter respawn 300 nodes "Chunk of Amber" at 57.2,32.8 58.8,28.7 58.7,26.8 58.0,25.0 56.2,23.7 55.4,24.5 54.8,27.4 54.9,28.1 56.4,32.7
-  area Dun Morogh "Coldridge Valley" lvl 3 count 23 lap 471 yield 46.2 items 2770,2835 only Alliance starter respawn 246 nodes "Copper Vein,Poor Copper Vein" at 28.9,83.9 30.9,82.8 31.0,81.8 28.7,58.0 24.8,56.1 19.2,73.2 19.1,75.4 19.7,77.8 21.6,79.9 23.0,81.1
   area Elwynn Forest "Northshire Valley" lvl 3 count 12 lap 408 yield 22.8 items 2770,2835 only Alliance starter respawn 276 nodes "Copper Vein,Poor Copper Vein" at 57.8,57.8 58.0,39.5 56.6,34.9 54.6,32.4 47.1,30.8 43.6,33.4 36.5,51.4
-  area Elwynn Forest "Jerod's Landing" lvl 1 count 2 lap 286 yield 3.8 items 2770,2835 only Alliance starter respawn 276 nodes "Copper Vein" at 49.9,88.1 56.8,81.1 58.2,77.9 50.5,80.3
-  area Teldrassil "Lake Al'Ameth" lvl 1 count 10 lap 351 yield 18.4 items 2770,2835 only Alliance starter respawn 300 nodes "Large Chunk of Amber" at 65.4,73.5 71.8,65.4 72.3,59.7 71.7,50.9 71.5,50.7 71.2,50.7 64.7,72.8
-  area Tirisfal Glades "Deathknell" lvl 3 count 18 lap 513 yield 36.0 items 2770,2835 only Horde starter respawn 245 nodes "Copper Vein,Poor Copper Vein" at 30.2,74.0 36.8,72.0 42.0,69.8 42.7,66.4 39.1,52.7 38.0,52.1 22.9,58.8 23.0,60.1 29.1,72.5
+  area Westfall "Gold Coast Quarry" lvl 17 count 6 lap 381 yield 12.4 items 2770,2835 only Alliance respawn 300 nodes "Copper Vein" at 25.9,65.7 28.5,61.7 35.5,42.5 37.3,28.5 33.1,24.8 28.4,25.7 23.2,58.4
+  area Elwynn Forest "Northshire Valley" lvl 1 count 9 lap 349 yield 17.6 items 2770,2835 only Alliance starter respawn 276 nodes "Copper Vein,Poor Copper Vein" at 37.9,51.6 49.0,51.0 57.9,46.7 56.7,35.1 54.8,32.6 50.4,30.1 44.5,32.8 43.5,33.5 36.6,51.5
+  area Teldrassil "Gnarlpine Hold" near lvl 1 count 3 lap 317 yield 6.2 items 2770,2835 only Alliance starter respawn 300 nodes "Large Chunk of Amber" at 37.2,82.8 44.1,81.8 44.2,80.7 37.4,82.7
   area Durotar "Razormane Grounds" lvl 6 count 26 lap 750 yield 51.2 items 2770,2835 only Horde respawn 260 nodes "Copper Vein,Poor Copper Vein" at 39.6,67.1 45.5,66.9 46.3,66.7 47.6,64.0 54.0,45.5 53.2,35.9 50.6,32.2 40.8,33.1 35.7,43.6 38.8,63.7
-  area Mulgore "Red Cloud Mesa" lvl 3 count 13 lap 774 yield 26.2 items 2770,2835 only Horde starter respawn 278 nodes "Copper Vein,Poor Copper Vein" at 57.4,94.9 58.6,93.5 60.2,89.9 67.4,72.3 66.7,70.9 43.5,72.1 32.4,75.9 33.1,81.0 42.3,93.6 43.0,94.4
-  area Mulgore "Thunder Bluff" lvl 1 count 2 lap 319 yield 3.8 items 2770,2835 only Horde starter respawn 278 nodes "Copper Vein" at 32.2,37.9 33.7,35.7 38.0,26.8 38.3,24.5 38.6,20.0 37.1,13.4 27.4,25.7 30.1,35.7
-  area Tirisfal Glades "Agamand Mills" lvl 1 count 1 lap 251 yield 2.2 items 2770,2835 only Horde starter respawn 245 nodes "Copper Vein" at 44.0,39.2 43.9,35.9 42.3,27.9 35.2,36.6 36.9,37.8
+  area Silverpine Forest "The Skittering Dark" lvl 13 count 5 lap 325 yield 9.8 items 2770,2835 only Horde respawn 300 nodes "Copper Vein" at 35.4,21.8 37.1,20.1 36.4,7.8 35.8,6.6 35.0,7.1 34.2,8.3 32.7,16.0 32.8,21.5
+  area The Barrens "The Forgotten Pools" lvl 13 count 4 lap 321 yield 7.4 items 2770,2835 only Horde respawn 300 nodes "Copper Vein" at 44.7,23.5 49.1,22.9 48.6,18.5 48.3,17.8 43.3,17.2 41.9,18.8 42.7,21.1 43.5,22.9
+  area Zephras Isle "Shen'dar Highlands" near lvl 5 count 1 lap 127 yield 2.8 items 2770,2835 only Skyborne,Horde live starter respawn 120 nodes "Copper Vein" at 42.7,56.1 41.8,50.8 41.3,52.4
+  area Tirisfal Glades "Whispering Forest" lvl 3 count 1 lap 251 yield 2.4 items 2770,2835 only Horde starter respawn 245 nodes "Copper Vein,Poor Copper Vein" at 23.0,60.8 23.5,57.8 23.3,57.7 23.0,60.7
+  area Zephras Isle "Thendal Standing Stones" lvl 2 count 16 lap 290 yield 31.8 items 2770,2835 only Skyborne,Horde live starter respawn 120 nodes "Copper Vein,Poor Copper Vein" at 46.5,32.9 49.1,29.6 50.6,23.7 48.9,19.7 46.4,16.8 43.4,20.2 43.4,20.3
   auction 2841 x91
 
 step Learn Rough Bronze Leggings
@@ -249,7 +251,7 @@ step Get 90 Heavy Stone
   area Desolace "Kolkar Village" lvl 36 count 4 lap 741 yield 3.1 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 58.2,70.3 64.7,70.1 75.8,46.8 79.5,35.7 77.4,31.6 46.4,42.9
   area Alterac Mountains "Crushridge Hold" lvl 35 count 4 lap 618 yield 2.3 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 51.9,52.3 54.5,49.9 56.2,40.8 50.8,25.4 41.3,23.5 36.9,31.9
   area Ashenvale "Night Run" lvl 25 count 3 lap 614 yield 0.8 items 2771,2772 only Horde respawn 600 nodes "Iron Deposit" at 80.4,67.6 79.5,63.7 75.6,48.2 70.4,50.7 62.2,60.4 62.2,60.6
-  area Hillsbrad Foothills "Nethander Stead" lvl 21 count 7 lap 731 yield 0.8 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.4,58.5 91.4,39.8 89.6,31.2 67.2,3.0 66.5,2.3 52.5,12.6 48.0,26.5 64.0,56.6
+  area Hillsbrad Foothills "Nethander Stead" lvl 22 count 3 lap 616 yield 0.6 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.1,58.5 85.8,43.0 89.6,38.3 89.6,31.2 66.9,3.1 66.1,2.4 64.1,10.4 63.7,56.5
   auction 2838 x90
 
 step Learn Heavy Grinding Stone
@@ -266,15 +268,16 @@ step Get 50 Bronze Bars
   collect 2841 x50 gather Mining 65
   area Zephras Isle "Thendal Grove" lvl 3 count 54 lap 694 yield 107.0 items 2770,2835 only Skyborne live starter respawn 120 nodes "Copper Vein,Poor Copper Vein" at 38.7,41.5 46.4,30.6 45.1,23.3 36.4,22.1 35.1,22.2 34.9,22.9 34.5,33.8
   area Teldrassil "Shadowglen" near lvl 3 count 29 lap 446 yield 47.8 items 2835,2770 only Alliance starter respawn 300 nodes "Chunk of Amber" at 57.2,32.8 58.8,28.7 58.7,26.8 58.0,25.0 56.2,23.7 55.4,24.5 54.8,27.4 54.9,28.1 56.4,32.7
-  area Dun Morogh "Coldridge Valley" lvl 3 count 23 lap 471 yield 46.2 items 2770,2835 only Alliance starter respawn 246 nodes "Copper Vein,Poor Copper Vein" at 28.9,83.9 30.9,82.8 31.0,81.8 28.7,58.0 24.8,56.1 19.2,73.2 19.1,75.4 19.7,77.8 21.6,79.9 23.0,81.1
   area Elwynn Forest "Northshire Valley" lvl 3 count 12 lap 408 yield 22.8 items 2770,2835 only Alliance starter respawn 276 nodes "Copper Vein,Poor Copper Vein" at 57.8,57.8 58.0,39.5 56.6,34.9 54.6,32.4 47.1,30.8 43.6,33.4 36.5,51.4
-  area Elwynn Forest "Jerod's Landing" lvl 1 count 2 lap 286 yield 3.8 items 2770,2835 only Alliance starter respawn 276 nodes "Copper Vein" at 49.9,88.1 56.8,81.1 58.2,77.9 50.5,80.3
-  area Teldrassil "Lake Al'Ameth" lvl 1 count 10 lap 351 yield 18.4 items 2770,2835 only Alliance starter respawn 300 nodes "Large Chunk of Amber" at 65.4,73.5 71.8,65.4 72.3,59.7 71.7,50.9 71.5,50.7 71.2,50.7 64.7,72.8
-  area Tirisfal Glades "Deathknell" lvl 3 count 18 lap 513 yield 36.0 items 2770,2835 only Horde starter respawn 245 nodes "Copper Vein,Poor Copper Vein" at 30.2,74.0 36.8,72.0 42.0,69.8 42.7,66.4 39.1,52.7 38.0,52.1 22.9,58.8 23.0,60.1 29.1,72.5
+  area Westfall "Gold Coast Quarry" lvl 17 count 6 lap 381 yield 12.4 items 2770,2835 only Alliance respawn 300 nodes "Copper Vein" at 25.9,65.7 28.5,61.7 35.5,42.5 37.3,28.5 33.1,24.8 28.4,25.7 23.2,58.4
+  area Elwynn Forest "Northshire Valley" lvl 1 count 9 lap 349 yield 17.6 items 2770,2835 only Alliance starter respawn 276 nodes "Copper Vein,Poor Copper Vein" at 37.9,51.6 49.0,51.0 57.9,46.7 56.7,35.1 54.8,32.6 50.4,30.1 44.5,32.8 43.5,33.5 36.6,51.5
+  area Teldrassil "Gnarlpine Hold" near lvl 1 count 3 lap 317 yield 6.2 items 2770,2835 only Alliance starter respawn 300 nodes "Large Chunk of Amber" at 37.2,82.8 44.1,81.8 44.2,80.7 37.4,82.7
   area Durotar "Razormane Grounds" lvl 6 count 26 lap 750 yield 51.2 items 2770,2835 only Horde respawn 260 nodes "Copper Vein,Poor Copper Vein" at 39.6,67.1 45.5,66.9 46.3,66.7 47.6,64.0 54.0,45.5 53.2,35.9 50.6,32.2 40.8,33.1 35.7,43.6 38.8,63.7
-  area Mulgore "Red Cloud Mesa" lvl 3 count 13 lap 774 yield 26.2 items 2770,2835 only Horde starter respawn 278 nodes "Copper Vein,Poor Copper Vein" at 57.4,94.9 58.6,93.5 60.2,89.9 67.4,72.3 66.7,70.9 43.5,72.1 32.4,75.9 33.1,81.0 42.3,93.6 43.0,94.4
-  area Mulgore "Thunder Bluff" lvl 1 count 2 lap 319 yield 3.8 items 2770,2835 only Horde starter respawn 278 nodes "Copper Vein" at 32.2,37.9 33.7,35.7 38.0,26.8 38.3,24.5 38.6,20.0 37.1,13.4 27.4,25.7 30.1,35.7
-  area Tirisfal Glades "Agamand Mills" lvl 1 count 1 lap 251 yield 2.2 items 2770,2835 only Horde starter respawn 245 nodes "Copper Vein" at 44.0,39.2 43.9,35.9 42.3,27.9 35.2,36.6 36.9,37.8
+  area Silverpine Forest "The Skittering Dark" lvl 13 count 5 lap 325 yield 9.8 items 2770,2835 only Horde respawn 300 nodes "Copper Vein" at 35.4,21.8 37.1,20.1 36.4,7.8 35.8,6.6 35.0,7.1 34.2,8.3 32.7,16.0 32.8,21.5
+  area The Barrens "The Forgotten Pools" lvl 13 count 4 lap 321 yield 7.4 items 2770,2835 only Horde respawn 300 nodes "Copper Vein" at 44.7,23.5 49.1,22.9 48.6,18.5 48.3,17.8 43.3,17.2 41.9,18.8 42.7,21.1 43.5,22.9
+  area Zephras Isle "Shen'dar Highlands" near lvl 5 count 1 lap 127 yield 2.8 items 2770,2835 only Skyborne,Horde live starter respawn 120 nodes "Copper Vein" at 42.7,56.1 41.8,50.8 41.3,52.4
+  area Tirisfal Glades "Whispering Forest" lvl 3 count 1 lap 251 yield 2.4 items 2770,2835 only Horde starter respawn 245 nodes "Copper Vein,Poor Copper Vein" at 23.0,60.8 23.5,57.8 23.3,57.7 23.0,60.7
+  area Zephras Isle "Thendal Standing Stones" lvl 2 count 16 lap 290 yield 31.8 items 2770,2835 only Skyborne,Horde live starter respawn 120 nodes "Copper Vein,Poor Copper Vein" at 46.5,32.9 49.1,29.6 50.6,23.7 48.9,19.7 46.4,16.8 43.4,20.2 43.4,20.3
   auction 2841 x50
 
 step Learn Patterned Bronze Bracers
@@ -328,15 +331,16 @@ step Get 120 Bronze Bars
   collect 2841 x120 gather Mining 65
   area Zephras Isle "Thendal Grove" lvl 3 count 54 lap 694 yield 107.0 items 2770,2835 only Skyborne live starter respawn 120 nodes "Copper Vein,Poor Copper Vein" at 38.7,41.5 46.4,30.6 45.1,23.3 36.4,22.1 35.1,22.2 34.9,22.9 34.5,33.8
   area Teldrassil "Shadowglen" near lvl 3 count 29 lap 446 yield 47.8 items 2835,2770 only Alliance starter respawn 300 nodes "Chunk of Amber" at 57.2,32.8 58.8,28.7 58.7,26.8 58.0,25.0 56.2,23.7 55.4,24.5 54.8,27.4 54.9,28.1 56.4,32.7
-  area Dun Morogh "Coldridge Valley" lvl 3 count 23 lap 471 yield 46.2 items 2770,2835 only Alliance starter respawn 246 nodes "Copper Vein,Poor Copper Vein" at 28.9,83.9 30.9,82.8 31.0,81.8 28.7,58.0 24.8,56.1 19.2,73.2 19.1,75.4 19.7,77.8 21.6,79.9 23.0,81.1
   area Elwynn Forest "Northshire Valley" lvl 3 count 12 lap 408 yield 22.8 items 2770,2835 only Alliance starter respawn 276 nodes "Copper Vein,Poor Copper Vein" at 57.8,57.8 58.0,39.5 56.6,34.9 54.6,32.4 47.1,30.8 43.6,33.4 36.5,51.4
-  area Elwynn Forest "Jerod's Landing" lvl 1 count 2 lap 286 yield 3.8 items 2770,2835 only Alliance starter respawn 276 nodes "Copper Vein" at 49.9,88.1 56.8,81.1 58.2,77.9 50.5,80.3
-  area Teldrassil "Lake Al'Ameth" lvl 1 count 10 lap 351 yield 18.4 items 2770,2835 only Alliance starter respawn 300 nodes "Large Chunk of Amber" at 65.4,73.5 71.8,65.4 72.3,59.7 71.7,50.9 71.5,50.7 71.2,50.7 64.7,72.8
-  area Tirisfal Glades "Deathknell" lvl 3 count 18 lap 513 yield 36.0 items 2770,2835 only Horde starter respawn 245 nodes "Copper Vein,Poor Copper Vein" at 30.2,74.0 36.8,72.0 42.0,69.8 42.7,66.4 39.1,52.7 38.0,52.1 22.9,58.8 23.0,60.1 29.1,72.5
+  area Westfall "Gold Coast Quarry" lvl 17 count 6 lap 381 yield 12.4 items 2770,2835 only Alliance respawn 300 nodes "Copper Vein" at 25.9,65.7 28.5,61.7 35.5,42.5 37.3,28.5 33.1,24.8 28.4,25.7 23.2,58.4
+  area Elwynn Forest "Northshire Valley" lvl 1 count 9 lap 349 yield 17.6 items 2770,2835 only Alliance starter respawn 276 nodes "Copper Vein,Poor Copper Vein" at 37.9,51.6 49.0,51.0 57.9,46.7 56.7,35.1 54.8,32.6 50.4,30.1 44.5,32.8 43.5,33.5 36.6,51.5
+  area Teldrassil "Gnarlpine Hold" near lvl 1 count 3 lap 317 yield 6.2 items 2770,2835 only Alliance starter respawn 300 nodes "Large Chunk of Amber" at 37.2,82.8 44.1,81.8 44.2,80.7 37.4,82.7
   area Durotar "Razormane Grounds" lvl 6 count 26 lap 750 yield 51.2 items 2770,2835 only Horde respawn 260 nodes "Copper Vein,Poor Copper Vein" at 39.6,67.1 45.5,66.9 46.3,66.7 47.6,64.0 54.0,45.5 53.2,35.9 50.6,32.2 40.8,33.1 35.7,43.6 38.8,63.7
-  area Mulgore "Red Cloud Mesa" lvl 3 count 13 lap 774 yield 26.2 items 2770,2835 only Horde starter respawn 278 nodes "Copper Vein,Poor Copper Vein" at 57.4,94.9 58.6,93.5 60.2,89.9 67.4,72.3 66.7,70.9 43.5,72.1 32.4,75.9 33.1,81.0 42.3,93.6 43.0,94.4
-  area Mulgore "Thunder Bluff" lvl 1 count 2 lap 319 yield 3.8 items 2770,2835 only Horde starter respawn 278 nodes "Copper Vein" at 32.2,37.9 33.7,35.7 38.0,26.8 38.3,24.5 38.6,20.0 37.1,13.4 27.4,25.7 30.1,35.7
-  area Tirisfal Glades "Agamand Mills" lvl 1 count 1 lap 251 yield 2.2 items 2770,2835 only Horde starter respawn 245 nodes "Copper Vein" at 44.0,39.2 43.9,35.9 42.3,27.9 35.2,36.6 36.9,37.8
+  area Silverpine Forest "The Skittering Dark" lvl 13 count 5 lap 325 yield 9.8 items 2770,2835 only Horde respawn 300 nodes "Copper Vein" at 35.4,21.8 37.1,20.1 36.4,7.8 35.8,6.6 35.0,7.1 34.2,8.3 32.7,16.0 32.8,21.5
+  area The Barrens "The Forgotten Pools" lvl 13 count 4 lap 321 yield 7.4 items 2770,2835 only Horde respawn 300 nodes "Copper Vein" at 44.7,23.5 49.1,22.9 48.6,18.5 48.3,17.8 43.3,17.2 41.9,18.8 42.7,21.1 43.5,22.9
+  area Zephras Isle "Shen'dar Highlands" near lvl 5 count 1 lap 127 yield 2.8 items 2770,2835 only Skyborne,Horde live starter respawn 120 nodes "Copper Vein" at 42.7,56.1 41.8,50.8 41.3,52.4
+  area Tirisfal Glades "Whispering Forest" lvl 3 count 1 lap 251 yield 2.4 items 2770,2835 only Horde starter respawn 245 nodes "Copper Vein,Poor Copper Vein" at 23.0,60.8 23.5,57.8 23.3,57.7 23.0,60.7
+  area Zephras Isle "Thendal Standing Stones" lvl 2 count 16 lap 290 yield 31.8 items 2770,2835 only Skyborne,Horde live starter respawn 120 nodes "Copper Vein,Poor Copper Vein" at 46.5,32.9 49.1,29.6 50.6,23.7 48.9,19.7 46.4,16.8 43.4,20.2 43.4,20.3
   auction 2841 x120
 
 step Get 15 Silver Bars
@@ -406,7 +410,7 @@ step Get 240 Iron Bars
   area Desolace "Kolkar Village" lvl 36 count 4 lap 741 yield 3.9 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 58.2,70.3 64.7,70.1 75.8,46.8 79.5,35.7 77.4,31.6 46.4,42.9
   area Alterac Mountains "Crushridge Hold" lvl 35 count 4 lap 618 yield 2.9 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 51.9,52.3 54.5,49.9 56.2,40.8 50.8,25.4 41.3,23.5 36.9,31.9
   area Ashenvale "Night Run" lvl 25 count 3 lap 614 yield 1.0 items 2771,2772 only Horde respawn 600 nodes "Iron Deposit" at 80.4,67.6 79.5,63.7 75.6,48.2 70.4,50.7 62.2,60.4 62.2,60.6
-  area Hillsbrad Foothills "Nethander Stead" lvl 21 count 7 lap 731 yield 1.0 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.4,58.5 91.4,39.8 89.6,31.2 67.2,3.0 66.5,2.3 52.5,12.6 48.0,26.5 64.0,56.6
+  area Hillsbrad Foothills "Nethander Stead" lvl 22 count 3 lap 616 yield 0.8 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.1,58.5 85.8,43.0 89.6,38.3 89.6,31.2 66.9,3.1 66.1,2.4 64.1,10.4 63.7,56.5
   auction 3575 x240
 
 step Train Expert Blacksmithing
@@ -463,12 +467,11 @@ step Get 60 Solid Stone
   collect 7912 x60 gather Mining 175
   area The Hinterlands "Skulk Rock" lvl 50 count 7 lap 713 yield 6.0 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 74.8,67.2 80.3,64.3 83.8,50.6 81.5,42.2 69.1,33.6 60.4,33.3 56.0,34.8 49.2,48.3 53.6,54.9
   area Feralas "The Writhing Deep" lvl 45 count 4 lap 623 yield 4.1 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 76.9,67.2 79.6,65.7 79.3,63.0 76.1,55.3 71.9,52.4 64.5,51.7 58.5,55.7 61.0,57.9 72.7,65.1
-  area Badlands "Camp Cagg" lvl 44 count 4 lap 622 yield 4.0 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.2,93.2 26.4,77.5 23.6,72.2 18.7,68.8 7.2,71.6 3.0,79.4 6.0,96.9
-  area Blasted Lands "Garrison Armory" lvl 45 count 5 lap 623 yield 2.4 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 63.4,26.4 73.6,8.0 74.0,5.2 74.0,5.1 72.9,2.2 71.8,1.3 57.7,0.3 53.5,4.8 53.5,10.9
+  area Badlands "Camp Cagg" lvl 43 count 3 lap 615 yield 2.7 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 15.8,93.7 22.0,82.1 23.6,72.4 18.7,68.8 8.8,63.6 2.8,80.0 6.5,88.4 8.3,91.7 15.5,93.7
+  area Stranglethorn Vale "Crystalvein Mine" lvl 43 count 7 lap 637 yield 2.4 items 2772,2838 only Alliance respawn 600 nodes "Mithril Deposit" at 36.7,64.4 38.4,61.8 40.8,57.8 47.0,44.9 43.5,41.9 41.7,40.7 36.7,49.4 34.7,56.8 34.6,62.2
   area Alterac Mountains "Crushridge Hold" lvl 35 count 5 lap 624 yield 2.2 items 2772,7912 only Alliance respawn 600 nodes "Mithril Deposit" at 51.5,52.4 53.8,52.2 67.4,41.5 65.4,34.5 44.8,27.3
   area Desolace "Thunder Axe Fortress" lvl 30 count 2 lap 610 yield 0.8 items 2772,2838 respawn 600 nodes "Mithril Deposit" at 59.5,32.5 60.4,21.0 36.7,6.4 35.1,5.6 36.1,15.9
   area The Hinterlands "Skulk Rock" lvl 50 count 5 lap 624 yield 4.3 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 53.9,55.4 55.7,55.3 67.4,53.1 69.4,34.0 60.9,33.3 56.3,34.5 49.3,48.6
-  area Badlands "Camp Cagg" lvl 44 count 5 lap 623 yield 4.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.1,93.3 26.4,77.6 23.6,72.3 18.7,68.8 9.0,63.6 3.0,79.5 6.1,96.9
   area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 631 yield 3.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9
   auction 7912 x60
 
@@ -512,7 +515,7 @@ step Get 75 Steel Bars
   area Desolace "Kolkar Village" lvl 36 count 4 lap 741 yield 3.9 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 58.2,70.3 64.7,70.1 75.8,46.8 79.5,35.7 77.4,31.6 46.4,42.9
   area Alterac Mountains "Crushridge Hold" lvl 35 count 4 lap 618 yield 2.9 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 51.9,52.3 54.5,49.9 56.2,40.8 50.8,25.4 41.3,23.5 36.9,31.9
   area Ashenvale "Night Run" lvl 25 count 3 lap 614 yield 1.0 items 2771,2772 only Horde respawn 600 nodes "Iron Deposit" at 80.4,67.6 79.5,63.7 75.6,48.2 70.4,50.7 62.2,60.4 62.2,60.6
-  area Hillsbrad Foothills "Nethander Stead" lvl 21 count 7 lap 731 yield 1.0 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.4,58.5 91.4,39.8 89.6,31.2 67.2,3.0 66.5,2.3 52.5,12.6 48.0,26.5 64.0,56.6
+  area Hillsbrad Foothills "Nethander Stead" lvl 22 count 3 lap 616 yield 0.8 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.1,58.5 85.8,43.0 89.6,38.3 89.6,31.2 66.9,3.1 66.1,2.4 64.1,10.4 63.7,56.5
   auction 3859 x75
 
 step Learn Golden Scale Bracers
@@ -567,12 +570,11 @@ step Get 204 Mithril Bars
   collect 3860 x204 gather Mining 175
   area The Hinterlands "Skulk Rock" lvl 50 count 7 lap 713 yield 5.9 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 74.8,67.2 80.3,64.3 83.8,50.6 81.5,42.2 69.1,33.6 60.4,33.3 56.0,34.8 49.2,48.3 53.6,54.9
   area Feralas "The Writhing Deep" lvl 45 count 4 lap 623 yield 4.1 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 76.9,67.2 79.6,65.7 79.3,63.0 76.1,55.3 71.9,52.4 64.5,51.7 58.5,55.7 61.0,57.9 72.7,65.1
-  area Badlands "Camp Cagg" lvl 44 count 4 lap 622 yield 3.9 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.2,93.2 26.4,77.5 23.6,72.2 18.7,68.8 7.2,71.6 3.0,79.4 6.0,96.9
+  area Badlands "Camp Cagg" lvl 43 count 3 lap 615 yield 2.7 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 15.8,93.7 22.0,82.1 23.6,72.4 18.7,68.8 8.8,63.6 2.8,80.0 6.5,88.4 8.3,91.7 15.5,93.7
   area Stranglethorn Vale "Crystalvein Mine" lvl 43 count 7 lap 637 yield 2.4 items 2772,2838 only Alliance respawn 600 nodes "Mithril Deposit" at 36.7,64.4 38.4,61.8 40.8,57.8 47.0,44.9 43.5,41.9 41.7,40.7 36.7,49.4 34.7,56.8 34.6,62.2
   area Alterac Mountains "Crushridge Hold" lvl 35 count 5 lap 624 yield 2.2 items 2772,7912 only Alliance respawn 600 nodes "Mithril Deposit" at 51.5,52.4 53.8,52.2 67.4,41.5 65.4,34.5 44.8,27.3
   area Desolace "Thunder Axe Fortress" lvl 30 count 2 lap 610 yield 0.8 items 2772,2838 respawn 600 nodes "Mithril Deposit" at 59.5,32.5 60.4,21.0 36.7,6.4 35.1,5.6 36.1,15.9
   area The Hinterlands "Skulk Rock" lvl 50 count 5 lap 624 yield 4.2 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 53.9,55.4 55.7,55.3 67.4,53.1 69.4,34.0 60.9,33.3 56.3,34.5 49.3,48.6
-  area Badlands "Camp Cagg" lvl 44 count 5 lap 623 yield 4.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.1,93.3 26.4,77.6 23.6,72.3 18.7,68.8 9.0,63.6 3.0,79.5 6.1,96.9
   area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 631 yield 3.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9
   auction 3860 x204
 
@@ -672,7 +674,7 @@ step Get 30 Steel Bars
   area Desolace "Kolkar Village" lvl 36 count 4 lap 741 yield 3.9 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 58.2,70.3 64.7,70.1 75.8,46.8 79.5,35.7 77.4,31.6 46.4,42.9
   area Alterac Mountains "Crushridge Hold" lvl 35 count 4 lap 618 yield 2.9 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 51.9,52.3 54.5,49.9 56.2,40.8 50.8,25.4 41.3,23.5 36.9,31.9
   area Ashenvale "Night Run" lvl 25 count 3 lap 614 yield 1.0 items 2771,2772 only Horde respawn 600 nodes "Iron Deposit" at 80.4,67.6 79.5,63.7 75.6,48.2 70.4,50.7 62.2,60.4 62.2,60.6
-  area Hillsbrad Foothills "Nethander Stead" lvl 21 count 7 lap 731 yield 1.0 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.4,58.5 91.4,39.8 89.6,31.2 67.2,3.0 66.5,2.3 52.5,12.6 48.0,26.5 64.0,56.6
+  area Hillsbrad Foothills "Nethander Stead" lvl 22 count 3 lap 616 yield 0.8 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.1,58.5 85.8,43.0 89.6,38.3 89.6,31.2 66.9,3.1 66.1,2.4 64.1,10.4 63.7,56.5
   auction 3859 x30
 
 step Get 36 Heavy Stone
@@ -693,7 +695,7 @@ step Get 36 Heavy Stone
   area Desolace "Kolkar Village" lvl 36 count 4 lap 741 yield 3.1 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 58.2,70.3 64.7,70.1 75.8,46.8 79.5,35.7 77.4,31.6 46.4,42.9
   area Alterac Mountains "Crushridge Hold" lvl 35 count 4 lap 618 yield 2.3 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 51.9,52.3 54.5,49.9 56.2,40.8 50.8,25.4 41.3,23.5 36.9,31.9
   area Ashenvale "Night Run" lvl 25 count 3 lap 614 yield 0.8 items 2771,2772 only Horde respawn 600 nodes "Iron Deposit" at 80.4,67.6 79.5,63.7 75.6,48.2 70.4,50.7 62.2,60.4 62.2,60.6
-  area Hillsbrad Foothills "Nethander Stead" lvl 21 count 7 lap 731 yield 0.8 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.4,58.5 91.4,39.8 89.6,31.2 67.2,3.0 66.5,2.3 52.5,12.6 48.0,26.5 64.0,56.6
+  area Hillsbrad Foothills "Nethander Stead" lvl 22 count 3 lap 616 yield 0.6 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.1,58.5 85.8,43.0 89.6,38.3 89.6,31.2 66.9,3.1 66.1,2.4 64.1,10.4 63.7,56.5
   auction 2838 x36
 
 step Learn Heavy Grinding Stone
@@ -819,7 +821,7 @@ step Get 120 Steel Bars
   area Desolace "Kolkar Village" lvl 36 count 4 lap 741 yield 3.9 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 58.2,70.3 64.7,70.1 75.8,46.8 79.5,35.7 77.4,31.6 46.4,42.9
   area Alterac Mountains "Crushridge Hold" lvl 35 count 4 lap 618 yield 2.9 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 51.9,52.3 54.5,49.9 56.2,40.8 50.8,25.4 41.3,23.5 36.9,31.9
   area Ashenvale "Night Run" lvl 25 count 3 lap 614 yield 1.0 items 2771,2772 only Horde respawn 600 nodes "Iron Deposit" at 80.4,67.6 79.5,63.7 75.6,48.2 70.4,50.7 62.2,60.4 62.2,60.6
-  area Hillsbrad Foothills "Nethander Stead" lvl 21 count 7 lap 731 yield 1.0 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.4,58.5 91.4,39.8 89.6,31.2 67.2,3.0 66.5,2.3 52.5,12.6 48.0,26.5 64.0,56.6
+  area Hillsbrad Foothills "Nethander Stead" lvl 22 count 3 lap 616 yield 0.8 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.1,58.5 85.8,43.0 89.6,38.3 89.6,31.2 66.9,3.1 66.1,2.4 64.1,10.4 63.7,56.5
   auction 3859 x120
 
 step Get 36 Heavy Stone
@@ -839,7 +841,7 @@ step Get 36 Heavy Stone
   area Desolace "Kolkar Village" lvl 36 count 4 lap 741 yield 3.1 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 58.2,70.3 64.7,70.1 75.8,46.8 79.5,35.7 77.4,31.6 46.4,42.9
   area Alterac Mountains "Crushridge Hold" lvl 35 count 4 lap 618 yield 2.3 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 51.9,52.3 54.5,49.9 56.2,40.8 50.8,25.4 41.3,23.5 36.9,31.9
   area Ashenvale "Night Run" lvl 25 count 3 lap 614 yield 0.8 items 2771,2772 only Horde respawn 600 nodes "Iron Deposit" at 80.4,67.6 79.5,63.7 75.6,48.2 70.4,50.7 62.2,60.4 62.2,60.6
-  area Hillsbrad Foothills "Nethander Stead" lvl 21 count 7 lap 731 yield 0.8 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.4,58.5 91.4,39.8 89.6,31.2 67.2,3.0 66.5,2.3 52.5,12.6 48.0,26.5 64.0,56.6
+  area Hillsbrad Foothills "Nethander Stead" lvl 22 count 3 lap 616 yield 0.6 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.1,58.5 85.8,43.0 89.6,38.3 89.6,31.2 66.9,3.1 66.1,2.4 64.1,10.4 63.7,56.5
   auction 2838 x36
 
 step Get 16 Solid Stone
@@ -850,12 +852,11 @@ step Get 16 Solid Stone
   collect 7912 x16 gather Mining 175
   area The Hinterlands "Skulk Rock" lvl 50 count 7 lap 713 yield 6.0 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 74.8,67.2 80.3,64.3 83.8,50.6 81.5,42.2 69.1,33.6 60.4,33.3 56.0,34.8 49.2,48.3 53.6,54.9
   area Feralas "The Writhing Deep" lvl 45 count 4 lap 623 yield 4.1 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 76.9,67.2 79.6,65.7 79.3,63.0 76.1,55.3 71.9,52.4 64.5,51.7 58.5,55.7 61.0,57.9 72.7,65.1
-  area Badlands "Camp Cagg" lvl 44 count 4 lap 622 yield 4.0 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.2,93.2 26.4,77.5 23.6,72.2 18.7,68.8 7.2,71.6 3.0,79.4 6.0,96.9
-  area Blasted Lands "Garrison Armory" lvl 45 count 5 lap 623 yield 2.4 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 63.4,26.4 73.6,8.0 74.0,5.2 74.0,5.1 72.9,2.2 71.8,1.3 57.7,0.3 53.5,4.8 53.5,10.9
+  area Badlands "Camp Cagg" lvl 43 count 3 lap 615 yield 2.7 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 15.8,93.7 22.0,82.1 23.6,72.4 18.7,68.8 8.8,63.6 2.8,80.0 6.5,88.4 8.3,91.7 15.5,93.7
+  area Stranglethorn Vale "Crystalvein Mine" lvl 43 count 7 lap 637 yield 2.4 items 2772,2838 only Alliance respawn 600 nodes "Mithril Deposit" at 36.7,64.4 38.4,61.8 40.8,57.8 47.0,44.9 43.5,41.9 41.7,40.7 36.7,49.4 34.7,56.8 34.6,62.2
   area Alterac Mountains "Crushridge Hold" lvl 35 count 5 lap 624 yield 2.2 items 2772,7912 only Alliance respawn 600 nodes "Mithril Deposit" at 51.5,52.4 53.8,52.2 67.4,41.5 65.4,34.5 44.8,27.3
   area Desolace "Thunder Axe Fortress" lvl 30 count 2 lap 610 yield 0.8 items 2772,2838 respawn 600 nodes "Mithril Deposit" at 59.5,32.5 60.4,21.0 36.7,6.4 35.1,5.6 36.1,15.9
   area The Hinterlands "Skulk Rock" lvl 50 count 5 lap 624 yield 4.3 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 53.9,55.4 55.7,55.3 67.4,53.1 69.4,34.0 60.9,33.3 56.3,34.5 49.3,48.6
-  area Badlands "Camp Cagg" lvl 44 count 5 lap 623 yield 4.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.1,93.3 26.4,77.6 23.6,72.3 18.7,68.8 9.0,63.6 3.0,79.5 6.1,96.9
   area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 631 yield 3.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9
   auction 7912 x16
 
@@ -1052,7 +1053,7 @@ step Get 40 Iron Bars
   area Desolace "Kolkar Village" lvl 36 count 4 lap 741 yield 3.9 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 58.2,70.3 64.7,70.1 75.8,46.8 79.5,35.7 77.4,31.6 46.4,42.9
   area Alterac Mountains "Crushridge Hold" lvl 35 count 4 lap 618 yield 2.9 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 51.9,52.3 54.5,49.9 56.2,40.8 50.8,25.4 41.3,23.5 36.9,31.9
   area Ashenvale "Night Run" lvl 25 count 3 lap 614 yield 1.0 items 2771,2772 only Horde respawn 600 nodes "Iron Deposit" at 80.4,67.6 79.5,63.7 75.6,48.2 70.4,50.7 62.2,60.4 62.2,60.6
-  area Hillsbrad Foothills "Nethander Stead" lvl 21 count 7 lap 731 yield 1.0 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.4,58.5 91.4,39.8 89.6,31.2 67.2,3.0 66.5,2.3 52.5,12.6 48.0,26.5 64.0,56.6
+  area Hillsbrad Foothills "Nethander Stead" lvl 22 count 3 lap 616 yield 0.8 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.1,58.5 85.8,43.0 89.6,38.3 89.6,31.2 66.9,3.1 66.1,2.4 64.1,10.4 63.7,56.5
   auction 3575 x40
 
 step Get 120 Mithril Bars
@@ -1062,12 +1063,11 @@ step Get 120 Mithril Bars
   collect 3860 x120 gather Mining 175
   area The Hinterlands "Skulk Rock" lvl 50 count 7 lap 713 yield 5.9 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 74.8,67.2 80.3,64.3 83.8,50.6 81.5,42.2 69.1,33.6 60.4,33.3 56.0,34.8 49.2,48.3 53.6,54.9
   area Feralas "The Writhing Deep" lvl 45 count 4 lap 623 yield 4.1 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 76.9,67.2 79.6,65.7 79.3,63.0 76.1,55.3 71.9,52.4 64.5,51.7 58.5,55.7 61.0,57.9 72.7,65.1
-  area Badlands "Camp Cagg" lvl 44 count 4 lap 622 yield 3.9 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.2,93.2 26.4,77.5 23.6,72.2 18.7,68.8 7.2,71.6 3.0,79.4 6.0,96.9
+  area Badlands "Camp Cagg" lvl 43 count 3 lap 615 yield 2.7 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 15.8,93.7 22.0,82.1 23.6,72.4 18.7,68.8 8.8,63.6 2.8,80.0 6.5,88.4 8.3,91.7 15.5,93.7
   area Stranglethorn Vale "Crystalvein Mine" lvl 43 count 7 lap 637 yield 2.4 items 2772,2838 only Alliance respawn 600 nodes "Mithril Deposit" at 36.7,64.4 38.4,61.8 40.8,57.8 47.0,44.9 43.5,41.9 41.7,40.7 36.7,49.4 34.7,56.8 34.6,62.2
   area Alterac Mountains "Crushridge Hold" lvl 35 count 5 lap 624 yield 2.2 items 2772,7912 only Alliance respawn 600 nodes "Mithril Deposit" at 51.5,52.4 53.8,52.2 67.4,41.5 65.4,34.5 44.8,27.3
   area Desolace "Thunder Axe Fortress" lvl 30 count 2 lap 610 yield 0.8 items 2772,2838 respawn 600 nodes "Mithril Deposit" at 59.5,32.5 60.4,21.0 36.7,6.4 35.1,5.6 36.1,15.9
   area The Hinterlands "Skulk Rock" lvl 50 count 5 lap 624 yield 4.2 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 53.9,55.4 55.7,55.3 67.4,53.1 69.4,34.0 60.9,33.3 56.3,34.5 49.3,48.6
-  area Badlands "Camp Cagg" lvl 44 count 5 lap 623 yield 4.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.1,93.3 26.4,77.6 23.6,72.3 18.7,68.8 9.0,63.6 3.0,79.5 6.1,96.9
   area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 631 yield 3.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9
   auction 3860 x120
 
@@ -1163,7 +1163,7 @@ step Get 32 Steel Bars
   area Desolace "Kolkar Village" lvl 36 count 4 lap 741 yield 3.9 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 58.2,70.3 64.7,70.1 75.8,46.8 79.5,35.7 77.4,31.6 46.4,42.9
   area Alterac Mountains "Crushridge Hold" lvl 35 count 4 lap 618 yield 2.9 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 51.9,52.3 54.5,49.9 56.2,40.8 50.8,25.4 41.3,23.5 36.9,31.9
   area Ashenvale "Night Run" lvl 25 count 3 lap 614 yield 1.0 items 2771,2772 only Horde respawn 600 nodes "Iron Deposit" at 80.4,67.6 79.5,63.7 75.6,48.2 70.4,50.7 62.2,60.4 62.2,60.6
-  area Hillsbrad Foothills "Nethander Stead" lvl 21 count 7 lap 731 yield 1.0 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.4,58.5 91.4,39.8 89.6,31.2 67.2,3.0 66.5,2.3 52.5,12.6 48.0,26.5 64.0,56.6
+  area Hillsbrad Foothills "Nethander Stead" lvl 22 count 3 lap 616 yield 0.8 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.1,58.5 85.8,43.0 89.6,38.3 89.6,31.2 66.9,3.1 66.1,2.4 64.1,10.4 63.7,56.5
   auction 3859 x32
 
 step Get 48 Heavy Stone
@@ -1182,7 +1182,7 @@ step Get 48 Heavy Stone
   area Desolace "Kolkar Village" lvl 36 count 4 lap 741 yield 3.1 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 58.2,70.3 64.7,70.1 75.8,46.8 79.5,35.7 77.4,31.6 46.4,42.9
   area Alterac Mountains "Crushridge Hold" lvl 35 count 4 lap 618 yield 2.3 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 51.9,52.3 54.5,49.9 56.2,40.8 50.8,25.4 41.3,23.5 36.9,31.9
   area Ashenvale "Night Run" lvl 25 count 3 lap 614 yield 0.8 items 2771,2772 only Horde respawn 600 nodes "Iron Deposit" at 80.4,67.6 79.5,63.7 75.6,48.2 70.4,50.7 62.2,60.4 62.2,60.6
-  area Hillsbrad Foothills "Nethander Stead" lvl 21 count 7 lap 731 yield 0.8 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.4,58.5 91.4,39.8 89.6,31.2 67.2,3.0 66.5,2.3 52.5,12.6 48.0,26.5 64.0,56.6
+  area Hillsbrad Foothills "Nethander Stead" lvl 22 count 3 lap 616 yield 0.6 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.1,58.5 85.8,43.0 89.6,38.3 89.6,31.2 66.9,3.1 66.1,2.4 64.1,10.4 63.7,56.5
   auction 2838 x48
 
 step Get 12 Lesser Moonstone
@@ -1231,7 +1231,7 @@ step Get 56 Iron Bars
   area Desolace "Kolkar Village" lvl 36 count 4 lap 741 yield 3.9 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 58.2,70.3 64.7,70.1 75.8,46.8 79.5,35.7 77.4,31.6 46.4,42.9
   area Alterac Mountains "Crushridge Hold" lvl 35 count 4 lap 618 yield 2.9 items 2772,2838 only Horde respawn 600 nodes "Iron Deposit" at 51.9,52.3 54.5,49.9 56.2,40.8 50.8,25.4 41.3,23.5 36.9,31.9
   area Ashenvale "Night Run" lvl 25 count 3 lap 614 yield 1.0 items 2771,2772 only Horde respawn 600 nodes "Iron Deposit" at 80.4,67.6 79.5,63.7 75.6,48.2 70.4,50.7 62.2,60.4 62.2,60.6
-  area Hillsbrad Foothills "Nethander Stead" lvl 21 count 7 lap 731 yield 1.0 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.4,58.5 91.4,39.8 89.6,31.2 67.2,3.0 66.5,2.3 52.5,12.6 48.0,26.5 64.0,56.6
+  area Hillsbrad Foothills "Nethander Stead" lvl 22 count 3 lap 616 yield 0.8 items 2771,2836 only Horde respawn 600 nodes "Iron Deposit" at 71.1,58.5 85.8,43.0 89.6,38.3 89.6,31.2 66.9,3.1 66.1,2.4 64.1,10.4 63.7,56.5
   auction 3575 x56
 
 step Get 16 Gold Bars
@@ -1239,9 +1239,9 @@ step Get 16 Gold Bars
   when !knows 9787
   tip For 4 Massive Iron Axes.
   collect 3577 x16 gather Mining 155
-  area Badlands "Camp Cagg" lvl 44 count 1 lap 605 yield 0.2 items 2772,2838 respawn 600 nodes "Gold Vein" at 8.3,97.7 16.4,92.4 17.4,87.8 16.0,80.5 7.5,71.5 3.3,78.9 6.2,97.1
   area Badlands "Camp Cagg" lvl 39 count 1 lap 606 yield 0.2 items 7912,3858 only Alliance respawn 600 nodes "Gold Vein" at 15.2,83.5 18.8,76.6 20.7,66.1 16.8,32.7 16.1,31.0 11.8,33.3 8.6,67.1
   area Alterac Mountains "Crushridge Hold" lvl 35 count 4 lap 618 yield 0.4 items 2772,2838 only Horde respawn 600 nodes "Gold Vein" at 51.9,52.3 54.5,49.9 56.2,40.8 50.8,25.4 41.3,23.5 36.9,31.9
+  area Badlands "Camp Cagg" lvl 39 count 1 lap 607 yield 0.2 items 7912,3858 only Horde respawn 600 nodes "Gold Vein" at 15.2,83.5 18.8,76.6 20.7,66.1 16.9,32.7 16.1,31.0 11.8,33.3 8.7,67.1
   area Desolace "Ethel Rethor" lvl 30 count 2 lap 608 yield 0.1 items 2772,2771 only Horde respawn 600 nodes "Gold Vein" at 47.4,44.0 47.0,17.2 37.0,6.1 35.3,5.3 33.7,38.9
   auction 3577 x16
 
@@ -1252,12 +1252,11 @@ step Get 56 Mithril Bars
   collect 3860 x56 gather Mining 175
   area The Hinterlands "Skulk Rock" lvl 50 count 7 lap 713 yield 5.9 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 74.8,67.2 80.3,64.3 83.8,50.6 81.5,42.2 69.1,33.6 60.4,33.3 56.0,34.8 49.2,48.3 53.6,54.9
   area Feralas "The Writhing Deep" lvl 45 count 4 lap 623 yield 4.1 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 76.9,67.2 79.6,65.7 79.3,63.0 76.1,55.3 71.9,52.4 64.5,51.7 58.5,55.7 61.0,57.9 72.7,65.1
-  area Badlands "Camp Cagg" lvl 44 count 4 lap 622 yield 3.9 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.2,93.2 26.4,77.5 23.6,72.2 18.7,68.8 7.2,71.6 3.0,79.4 6.0,96.9
+  area Badlands "Camp Cagg" lvl 43 count 3 lap 615 yield 2.7 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 15.8,93.7 22.0,82.1 23.6,72.4 18.7,68.8 8.8,63.6 2.8,80.0 6.5,88.4 8.3,91.7 15.5,93.7
   area Stranglethorn Vale "Crystalvein Mine" lvl 43 count 7 lap 637 yield 2.4 items 2772,2838 only Alliance respawn 600 nodes "Mithril Deposit" at 36.7,64.4 38.4,61.8 40.8,57.8 47.0,44.9 43.5,41.9 41.7,40.7 36.7,49.4 34.7,56.8 34.6,62.2
   area Alterac Mountains "Crushridge Hold" lvl 35 count 5 lap 624 yield 2.2 items 2772,7912 only Alliance respawn 600 nodes "Mithril Deposit" at 51.5,52.4 53.8,52.2 67.4,41.5 65.4,34.5 44.8,27.3
   area Desolace "Thunder Axe Fortress" lvl 30 count 2 lap 610 yield 0.8 items 2772,2838 respawn 600 nodes "Mithril Deposit" at 59.5,32.5 60.4,21.0 36.7,6.4 35.1,5.6 36.1,15.9
   area The Hinterlands "Skulk Rock" lvl 50 count 5 lap 624 yield 4.2 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 53.9,55.4 55.7,55.3 67.4,53.1 69.4,34.0 60.9,33.3 56.3,34.5 49.3,48.6
-  area Badlands "Camp Cagg" lvl 44 count 5 lap 623 yield 4.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.1,93.3 26.4,77.6 23.6,72.3 18.7,68.8 9.0,63.6 3.0,79.5 6.1,96.9
   area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 631 yield 3.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9
   auction 3860 x56
 
@@ -1274,12 +1273,11 @@ step Get 16 Solid Stone
   collect 7912 x16 gather Mining 175
   area The Hinterlands "Skulk Rock" lvl 50 count 7 lap 713 yield 6.0 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 74.8,67.2 80.3,64.3 83.8,50.6 81.5,42.2 69.1,33.6 60.4,33.3 56.0,34.8 49.2,48.3 53.6,54.9
   area Feralas "The Writhing Deep" lvl 45 count 4 lap 623 yield 4.1 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 76.9,67.2 79.6,65.7 79.3,63.0 76.1,55.3 71.9,52.4 64.5,51.7 58.5,55.7 61.0,57.9 72.7,65.1
-  area Badlands "Camp Cagg" lvl 44 count 4 lap 622 yield 4.0 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.2,93.2 26.4,77.5 23.6,72.2 18.7,68.8 7.2,71.6 3.0,79.4 6.0,96.9
-  area Blasted Lands "Garrison Armory" lvl 45 count 5 lap 623 yield 2.4 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 63.4,26.4 73.6,8.0 74.0,5.2 74.0,5.1 72.9,2.2 71.8,1.3 57.7,0.3 53.5,4.8 53.5,10.9
+  area Badlands "Camp Cagg" lvl 43 count 3 lap 615 yield 2.7 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 15.8,93.7 22.0,82.1 23.6,72.4 18.7,68.8 8.8,63.6 2.8,80.0 6.5,88.4 8.3,91.7 15.5,93.7
+  area Stranglethorn Vale "Crystalvein Mine" lvl 43 count 7 lap 637 yield 2.4 items 2772,2838 only Alliance respawn 600 nodes "Mithril Deposit" at 36.7,64.4 38.4,61.8 40.8,57.8 47.0,44.9 43.5,41.9 41.7,40.7 36.7,49.4 34.7,56.8 34.6,62.2
   area Alterac Mountains "Crushridge Hold" lvl 35 count 5 lap 624 yield 2.2 items 2772,7912 only Alliance respawn 600 nodes "Mithril Deposit" at 51.5,52.4 53.8,52.2 67.4,41.5 65.4,34.5 44.8,27.3
   area Desolace "Thunder Axe Fortress" lvl 30 count 2 lap 610 yield 0.8 items 2772,2838 respawn 600 nodes "Mithril Deposit" at 59.5,32.5 60.4,21.0 36.7,6.4 35.1,5.6 36.1,15.9
   area The Hinterlands "Skulk Rock" lvl 50 count 5 lap 624 yield 4.3 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 53.9,55.4 55.7,55.3 67.4,53.1 69.4,34.0 60.9,33.3 56.3,34.5 49.3,48.6
-  area Badlands "Camp Cagg" lvl 44 count 5 lap 623 yield 4.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.1,93.3 26.4,77.6 23.6,72.3 18.7,68.8 9.0,63.6 3.0,79.5 6.1,96.9
   area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 631 yield 3.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9
   auction 7912 x16
 
@@ -1598,12 +1596,11 @@ step Get 148 Solid Stone
   collect 7912 x148 gather Mining 175
   area The Hinterlands "Skulk Rock" lvl 50 count 7 lap 713 yield 6.0 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 74.8,67.2 80.3,64.3 83.8,50.6 81.5,42.2 69.1,33.6 60.4,33.3 56.0,34.8 49.2,48.3 53.6,54.9
   area Feralas "The Writhing Deep" lvl 45 count 4 lap 623 yield 4.1 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 76.9,67.2 79.6,65.7 79.3,63.0 76.1,55.3 71.9,52.4 64.5,51.7 58.5,55.7 61.0,57.9 72.7,65.1
-  area Badlands "Camp Cagg" lvl 44 count 4 lap 622 yield 4.0 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.2,93.2 26.4,77.5 23.6,72.2 18.7,68.8 7.2,71.6 3.0,79.4 6.0,96.9
-  area Blasted Lands "Garrison Armory" lvl 45 count 5 lap 623 yield 2.4 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 63.4,26.4 73.6,8.0 74.0,5.2 74.0,5.1 72.9,2.2 71.8,1.3 57.7,0.3 53.5,4.8 53.5,10.9
+  area Badlands "Camp Cagg" lvl 43 count 3 lap 615 yield 2.7 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 15.8,93.7 22.0,82.1 23.6,72.4 18.7,68.8 8.8,63.6 2.8,80.0 6.5,88.4 8.3,91.7 15.5,93.7
+  area Stranglethorn Vale "Crystalvein Mine" lvl 43 count 7 lap 637 yield 2.4 items 2772,2838 only Alliance respawn 600 nodes "Mithril Deposit" at 36.7,64.4 38.4,61.8 40.8,57.8 47.0,44.9 43.5,41.9 41.7,40.7 36.7,49.4 34.7,56.8 34.6,62.2
   area Alterac Mountains "Crushridge Hold" lvl 35 count 5 lap 624 yield 2.2 items 2772,7912 only Alliance respawn 600 nodes "Mithril Deposit" at 51.5,52.4 53.8,52.2 67.4,41.5 65.4,34.5 44.8,27.3
   area Desolace "Thunder Axe Fortress" lvl 30 count 2 lap 610 yield 0.8 items 2772,2838 respawn 600 nodes "Mithril Deposit" at 59.5,32.5 60.4,21.0 36.7,6.4 35.1,5.6 36.1,15.9
   area The Hinterlands "Skulk Rock" lvl 50 count 5 lap 624 yield 4.3 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 53.9,55.4 55.7,55.3 67.4,53.1 69.4,34.0 60.9,33.3 56.3,34.5 49.3,48.6
-  area Badlands "Camp Cagg" lvl 44 count 5 lap 623 yield 4.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.1,93.3 26.4,77.6 23.6,72.3 18.7,68.8 9.0,63.6 3.0,79.5 6.1,96.9
   area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 631 yield 3.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9
   auction 7912 x148
 
@@ -1613,12 +1610,11 @@ step Get 60 Mithril Bars
   collect 3860 x60 gather Mining 175
   area The Hinterlands "Skulk Rock" lvl 50 count 7 lap 713 yield 5.9 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 74.8,67.2 80.3,64.3 83.8,50.6 81.5,42.2 69.1,33.6 60.4,33.3 56.0,34.8 49.2,48.3 53.6,54.9
   area Feralas "The Writhing Deep" lvl 45 count 4 lap 623 yield 4.1 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 76.9,67.2 79.6,65.7 79.3,63.0 76.1,55.3 71.9,52.4 64.5,51.7 58.5,55.7 61.0,57.9 72.7,65.1
-  area Badlands "Camp Cagg" lvl 44 count 4 lap 622 yield 3.9 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.2,93.2 26.4,77.5 23.6,72.2 18.7,68.8 7.2,71.6 3.0,79.4 6.0,96.9
+  area Badlands "Camp Cagg" lvl 43 count 3 lap 615 yield 2.7 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 15.8,93.7 22.0,82.1 23.6,72.4 18.7,68.8 8.8,63.6 2.8,80.0 6.5,88.4 8.3,91.7 15.5,93.7
   area Stranglethorn Vale "Crystalvein Mine" lvl 43 count 7 lap 637 yield 2.4 items 2772,2838 only Alliance respawn 600 nodes "Mithril Deposit" at 36.7,64.4 38.4,61.8 40.8,57.8 47.0,44.9 43.5,41.9 41.7,40.7 36.7,49.4 34.7,56.8 34.6,62.2
   area Alterac Mountains "Crushridge Hold" lvl 35 count 5 lap 624 yield 2.2 items 2772,7912 only Alliance respawn 600 nodes "Mithril Deposit" at 51.5,52.4 53.8,52.2 67.4,41.5 65.4,34.5 44.8,27.3
   area Desolace "Thunder Axe Fortress" lvl 30 count 2 lap 610 yield 0.8 items 2772,2838 respawn 600 nodes "Mithril Deposit" at 59.5,32.5 60.4,21.0 36.7,6.4 35.1,5.6 36.1,15.9
   area The Hinterlands "Skulk Rock" lvl 50 count 5 lap 624 yield 4.2 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 53.9,55.4 55.7,55.3 67.4,53.1 69.4,34.0 60.9,33.3 56.3,34.5 49.3,48.6
-  area Badlands "Camp Cagg" lvl 44 count 5 lap 623 yield 4.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.1,93.3 26.4,77.6 23.6,72.3 18.7,68.8 9.0,63.6 3.0,79.5 6.1,96.9
   area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 631 yield 3.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9
   auction 3860 x60
 
@@ -1683,12 +1679,11 @@ step Get 16 Dense Stone
   area Western Plaguelands "The Weeping Cave" lvl 55 count 2 lap 612 yield 1.8 items 10620,12365 respawn 600 nodes "Rich Thorium Vein,Small Thorium Vein" at 54.9,61.3 63.6,45.3 65.7,37.8 65.4,35.9 64.5,32.5 62.6,33.6 55.2,45.0
   area Eastern Plaguelands "Northpass Tower" lvl 58 count 2 lap 612 yield 1.8 items 10620,12365 only Alliance respawn 600 nodes "Rich Thorium Vein" at 71.5,46.6 74.2,28.9 73.8,17.2 70.0,11.4 61.0,25.2 61.1,30.2 66.4,39.6
   area Felwood "Irontree Woods" lvl 53 count 4 lap 621 yield 1.7 items 10620,7912 only Alliance respawn 600 nodes "Small Thorium Vein" at 49.7,32.0 52.6,31.0 63.7,24.9 61.8,21.2 57.7,16.5 52.0,18.3 48.1,23.9
-  area Blasted Lands "Garrison Armory" lvl 45 count 5 lap 623 yield 1.6 items 7912,3858 only Alliance respawn 600 nodes "Small Thorium Vein" at 63.4,26.4 73.6,8.0 74.0,5.2 74.0,5.1 72.9,2.2 71.8,1.3 57.7,0.3 53.5,4.8 53.5,10.9
+  area Un'Goro Crater "Ironstone Plateau" lvl 52 count 3 lap 614 yield 1.6 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 72.2,25.2 70.0,15.4 69.0,13.7 67.9,12.6 55.8,11.3 56.5,15.3
+  area The Hinterlands "The Altar of Zul" lvl 40 count 1 lap 605 yield 0.5 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 50.2,70.0 56.1,67.4 51.1,64.4
   area Feralas "Ruins of Isildien" lvl 46 count 1 lap 607 yield 0.6 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 59.2,74.6 64.5,68.9 60.5,65.1
   area Eastern Plaguelands "Northdale" lvl 58 count 3 lap 668 yield 2.5 items 10620,12365 only Horde respawn 600 nodes "Rich Thorium Vein,Small Thorium Vein" at 75.7,71.0 85.2,47.4 84.4,35.8 69.8,11.3 54.2,26.8 67.0,62.1
-  area Un'Goro Crater "Ironstone Plateau" lvl 52 count 3 lap 614 yield 1.6 items 10620,12365 only Horde respawn 600 nodes "Small Thorium Vein" at 72.2,25.2 70.0,15.4 69.0,13.7 67.9,12.6 55.8,11.3 56.5,15.3
   area Azshara "Temple of Arkkoran" lvl 54 count 1 lap 606 yield 0.8 items 10620,12365 only Horde respawn 600 nodes "Rich Thorium Vein" at 68.9,58.1 74.0,57.6 79.5,36.7 79.4,27.0 78.7,22.3 63.9,52.6
-  area The Hinterlands "The Altar of Zul" lvl 40 count 1 lap 605 yield 0.5 items 10620,12365 only Horde respawn 600 nodes "Small Thorium Vein" at 50.2,70.0 56.1,67.4 51.1,64.4
   auction 12365 x16
 
 step Learn Dense Sharpening Stone
@@ -1707,12 +1702,11 @@ step Get 336 Solid Stone
   collect 7912 x336 gather Mining 175
   area The Hinterlands "Skulk Rock" lvl 50 count 7 lap 713 yield 6.0 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 74.8,67.2 80.3,64.3 83.8,50.6 81.5,42.2 69.1,33.6 60.4,33.3 56.0,34.8 49.2,48.3 53.6,54.9
   area Feralas "The Writhing Deep" lvl 45 count 4 lap 623 yield 4.1 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 76.9,67.2 79.6,65.7 79.3,63.0 76.1,55.3 71.9,52.4 64.5,51.7 58.5,55.7 61.0,57.9 72.7,65.1
-  area Badlands "Camp Cagg" lvl 44 count 4 lap 622 yield 4.0 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.2,93.2 26.4,77.5 23.6,72.2 18.7,68.8 7.2,71.6 3.0,79.4 6.0,96.9
-  area Blasted Lands "Garrison Armory" lvl 45 count 5 lap 623 yield 2.4 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 63.4,26.4 73.6,8.0 74.0,5.2 74.0,5.1 72.9,2.2 71.8,1.3 57.7,0.3 53.5,4.8 53.5,10.9
+  area Badlands "Camp Cagg" lvl 43 count 3 lap 615 yield 2.7 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 15.8,93.7 22.0,82.1 23.6,72.4 18.7,68.8 8.8,63.6 2.8,80.0 6.5,88.4 8.3,91.7 15.5,93.7
+  area Stranglethorn Vale "Crystalvein Mine" lvl 43 count 7 lap 637 yield 2.4 items 2772,2838 only Alliance respawn 600 nodes "Mithril Deposit" at 36.7,64.4 38.4,61.8 40.8,57.8 47.0,44.9 43.5,41.9 41.7,40.7 36.7,49.4 34.7,56.8 34.6,62.2
   area Alterac Mountains "Crushridge Hold" lvl 35 count 5 lap 624 yield 2.2 items 2772,7912 only Alliance respawn 600 nodes "Mithril Deposit" at 51.5,52.4 53.8,52.2 67.4,41.5 65.4,34.5 44.8,27.3
   area Desolace "Thunder Axe Fortress" lvl 30 count 2 lap 610 yield 0.8 items 2772,2838 respawn 600 nodes "Mithril Deposit" at 59.5,32.5 60.4,21.0 36.7,6.4 35.1,5.6 36.1,15.9
   area The Hinterlands "Skulk Rock" lvl 50 count 5 lap 624 yield 4.3 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 53.9,55.4 55.7,55.3 67.4,53.1 69.4,34.0 60.9,33.3 56.3,34.5 49.3,48.6
-  area Badlands "Camp Cagg" lvl 44 count 5 lap 623 yield 4.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.1,93.3 26.4,77.6 23.6,72.3 18.7,68.8 9.0,63.6 3.0,79.5 6.1,96.9
   area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 631 yield 3.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9
   auction 7912 x336
 
@@ -1722,12 +1716,11 @@ step Get 112 Mithril Bars
   collect 3860 x112 gather Mining 175
   area The Hinterlands "Skulk Rock" lvl 50 count 7 lap 713 yield 5.9 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 74.8,67.2 80.3,64.3 83.8,50.6 81.5,42.2 69.1,33.6 60.4,33.3 56.0,34.8 49.2,48.3 53.6,54.9
   area Feralas "The Writhing Deep" lvl 45 count 4 lap 623 yield 4.1 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 76.9,67.2 79.6,65.7 79.3,63.0 76.1,55.3 71.9,52.4 64.5,51.7 58.5,55.7 61.0,57.9 72.7,65.1
-  area Badlands "Camp Cagg" lvl 44 count 4 lap 622 yield 3.9 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.2,93.2 26.4,77.5 23.6,72.2 18.7,68.8 7.2,71.6 3.0,79.4 6.0,96.9
+  area Badlands "Camp Cagg" lvl 43 count 3 lap 615 yield 2.7 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 15.8,93.7 22.0,82.1 23.6,72.4 18.7,68.8 8.8,63.6 2.8,80.0 6.5,88.4 8.3,91.7 15.5,93.7
   area Stranglethorn Vale "Crystalvein Mine" lvl 43 count 7 lap 637 yield 2.4 items 2772,2838 only Alliance respawn 600 nodes "Mithril Deposit" at 36.7,64.4 38.4,61.8 40.8,57.8 47.0,44.9 43.5,41.9 41.7,40.7 36.7,49.4 34.7,56.8 34.6,62.2
   area Alterac Mountains "Crushridge Hold" lvl 35 count 5 lap 624 yield 2.2 items 2772,7912 only Alliance respawn 600 nodes "Mithril Deposit" at 51.5,52.4 53.8,52.2 67.4,41.5 65.4,34.5 44.8,27.3
   area Desolace "Thunder Axe Fortress" lvl 30 count 2 lap 610 yield 0.8 items 2772,2838 respawn 600 nodes "Mithril Deposit" at 59.5,32.5 60.4,21.0 36.7,6.4 35.1,5.6 36.1,15.9
   area The Hinterlands "Skulk Rock" lvl 50 count 5 lap 624 yield 4.2 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 53.9,55.4 55.7,55.3 67.4,53.1 69.4,34.0 60.9,33.3 56.3,34.5 49.3,48.6
-  area Badlands "Camp Cagg" lvl 44 count 5 lap 623 yield 4.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.1,93.3 26.4,77.6 23.6,72.3 18.7,68.8 9.0,63.6 3.0,79.5 6.1,96.9
   area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 631 yield 3.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9
   auction 3860 x112
 
@@ -1791,12 +1784,11 @@ step Get 72 Mithril Bars
   collect 3860 x72 gather Mining 175
   area The Hinterlands "Skulk Rock" lvl 50 count 7 lap 713 yield 5.9 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 74.8,67.2 80.3,64.3 83.8,50.6 81.5,42.2 69.1,33.6 60.4,33.3 56.0,34.8 49.2,48.3 53.6,54.9
   area Feralas "The Writhing Deep" lvl 45 count 4 lap 623 yield 4.1 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 76.9,67.2 79.6,65.7 79.3,63.0 76.1,55.3 71.9,52.4 64.5,51.7 58.5,55.7 61.0,57.9 72.7,65.1
-  area Badlands "Camp Cagg" lvl 44 count 4 lap 622 yield 3.9 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.2,93.2 26.4,77.5 23.6,72.2 18.7,68.8 7.2,71.6 3.0,79.4 6.0,96.9
+  area Badlands "Camp Cagg" lvl 43 count 3 lap 615 yield 2.7 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 15.8,93.7 22.0,82.1 23.6,72.4 18.7,68.8 8.8,63.6 2.8,80.0 6.5,88.4 8.3,91.7 15.5,93.7
   area Stranglethorn Vale "Crystalvein Mine" lvl 43 count 7 lap 637 yield 2.4 items 2772,2838 only Alliance respawn 600 nodes "Mithril Deposit" at 36.7,64.4 38.4,61.8 40.8,57.8 47.0,44.9 43.5,41.9 41.7,40.7 36.7,49.4 34.7,56.8 34.6,62.2
   area Alterac Mountains "Crushridge Hold" lvl 35 count 5 lap 624 yield 2.2 items 2772,7912 only Alliance respawn 600 nodes "Mithril Deposit" at 51.5,52.4 53.8,52.2 67.4,41.5 65.4,34.5 44.8,27.3
   area Desolace "Thunder Axe Fortress" lvl 30 count 2 lap 610 yield 0.8 items 2772,2838 respawn 600 nodes "Mithril Deposit" at 59.5,32.5 60.4,21.0 36.7,6.4 35.1,5.6 36.1,15.9
   area The Hinterlands "Skulk Rock" lvl 50 count 5 lap 624 yield 4.2 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 53.9,55.4 55.7,55.3 67.4,53.1 69.4,34.0 60.9,33.3 56.3,34.5 49.3,48.6
-  area Badlands "Camp Cagg" lvl 44 count 5 lap 623 yield 4.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.1,93.3 26.4,77.6 23.6,72.3 18.7,68.8 9.0,63.6 3.0,79.5 6.1,96.9
   area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 631 yield 3.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9
   auction 3860 x72
 
@@ -1882,12 +1874,11 @@ step Get 100 Mithril Bars
   collect 3860 x100 gather Mining 175
   area The Hinterlands "Skulk Rock" lvl 50 count 7 lap 713 yield 5.9 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 74.8,67.2 80.3,64.3 83.8,50.6 81.5,42.2 69.1,33.6 60.4,33.3 56.0,34.8 49.2,48.3 53.6,54.9
   area Feralas "The Writhing Deep" lvl 45 count 4 lap 623 yield 4.1 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 76.9,67.2 79.6,65.7 79.3,63.0 76.1,55.3 71.9,52.4 64.5,51.7 58.5,55.7 61.0,57.9 72.7,65.1
-  area Badlands "Camp Cagg" lvl 44 count 4 lap 622 yield 3.9 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.2,93.2 26.4,77.5 23.6,72.2 18.7,68.8 7.2,71.6 3.0,79.4 6.0,96.9
+  area Badlands "Camp Cagg" lvl 43 count 3 lap 615 yield 2.7 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 15.8,93.7 22.0,82.1 23.6,72.4 18.7,68.8 8.8,63.6 2.8,80.0 6.5,88.4 8.3,91.7 15.5,93.7
   area Stranglethorn Vale "Crystalvein Mine" lvl 43 count 7 lap 637 yield 2.4 items 2772,2838 only Alliance respawn 600 nodes "Mithril Deposit" at 36.7,64.4 38.4,61.8 40.8,57.8 47.0,44.9 43.5,41.9 41.7,40.7 36.7,49.4 34.7,56.8 34.6,62.2
   area Alterac Mountains "Crushridge Hold" lvl 35 count 5 lap 624 yield 2.2 items 2772,7912 only Alliance respawn 600 nodes "Mithril Deposit" at 51.5,52.4 53.8,52.2 67.4,41.5 65.4,34.5 44.8,27.3
   area Desolace "Thunder Axe Fortress" lvl 30 count 2 lap 610 yield 0.8 items 2772,2838 respawn 600 nodes "Mithril Deposit" at 59.5,32.5 60.4,21.0 36.7,6.4 35.1,5.6 36.1,15.9
   area The Hinterlands "Skulk Rock" lvl 50 count 5 lap 624 yield 4.2 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 53.9,55.4 55.7,55.3 67.4,53.1 69.4,34.0 60.9,33.3 56.3,34.5 49.3,48.6
-  area Badlands "Camp Cagg" lvl 44 count 5 lap 623 yield 4.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.1,93.3 26.4,77.6 23.6,72.3 18.7,68.8 9.0,63.6 3.0,79.5 6.1,96.9
   area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 631 yield 3.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9
   auction 3860 x100
 
@@ -1952,12 +1943,11 @@ step Get 16 Dense Stone
   area Western Plaguelands "The Weeping Cave" lvl 55 count 2 lap 612 yield 1.8 items 10620,12365 respawn 600 nodes "Rich Thorium Vein,Small Thorium Vein" at 54.9,61.3 63.6,45.3 65.7,37.8 65.4,35.9 64.5,32.5 62.6,33.6 55.2,45.0
   area Eastern Plaguelands "Northpass Tower" lvl 58 count 2 lap 612 yield 1.8 items 10620,12365 only Alliance respawn 600 nodes "Rich Thorium Vein" at 71.5,46.6 74.2,28.9 73.8,17.2 70.0,11.4 61.0,25.2 61.1,30.2 66.4,39.6
   area Felwood "Irontree Woods" lvl 53 count 4 lap 621 yield 1.7 items 10620,7912 only Alliance respawn 600 nodes "Small Thorium Vein" at 49.7,32.0 52.6,31.0 63.7,24.9 61.8,21.2 57.7,16.5 52.0,18.3 48.1,23.9
-  area Blasted Lands "Garrison Armory" lvl 45 count 5 lap 623 yield 1.6 items 7912,3858 only Alliance respawn 600 nodes "Small Thorium Vein" at 63.4,26.4 73.6,8.0 74.0,5.2 74.0,5.1 72.9,2.2 71.8,1.3 57.7,0.3 53.5,4.8 53.5,10.9
+  area Un'Goro Crater "Ironstone Plateau" lvl 52 count 3 lap 614 yield 1.6 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 72.2,25.2 70.0,15.4 69.0,13.7 67.9,12.6 55.8,11.3 56.5,15.3
+  area The Hinterlands "The Altar of Zul" lvl 40 count 1 lap 605 yield 0.5 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 50.2,70.0 56.1,67.4 51.1,64.4
   area Feralas "Ruins of Isildien" lvl 46 count 1 lap 607 yield 0.6 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 59.2,74.6 64.5,68.9 60.5,65.1
   area Eastern Plaguelands "Northdale" lvl 58 count 3 lap 668 yield 2.5 items 10620,12365 only Horde respawn 600 nodes "Rich Thorium Vein,Small Thorium Vein" at 75.7,71.0 85.2,47.4 84.4,35.8 69.8,11.3 54.2,26.8 67.0,62.1
-  area Un'Goro Crater "Ironstone Plateau" lvl 52 count 3 lap 614 yield 1.6 items 10620,12365 only Horde respawn 600 nodes "Small Thorium Vein" at 72.2,25.2 70.0,15.4 69.0,13.7 67.9,12.6 55.8,11.3 56.5,15.3
   area Azshara "Temple of Arkkoran" lvl 54 count 1 lap 606 yield 0.8 items 10620,12365 only Horde respawn 600 nodes "Rich Thorium Vein" at 68.9,58.1 74.0,57.6 79.5,36.7 79.4,27.0 78.7,22.3 63.9,52.6
-  area The Hinterlands "The Altar of Zul" lvl 40 count 1 lap 605 yield 0.5 items 10620,12365 only Horde respawn 600 nodes "Small Thorium Vein" at 50.2,70.0 56.1,67.4 51.1,64.4
   auction 12365 x16
 
 step Learn Dense Sharpening Stone
@@ -1976,12 +1966,11 @@ step Get 154 Mithril Bars
   collect 3860 x154 gather Mining 175
   area The Hinterlands "Skulk Rock" lvl 50 count 7 lap 713 yield 5.9 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 74.8,67.2 80.3,64.3 83.8,50.6 81.5,42.2 69.1,33.6 60.4,33.3 56.0,34.8 49.2,48.3 53.6,54.9
   area Feralas "The Writhing Deep" lvl 45 count 4 lap 623 yield 4.1 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 76.9,67.2 79.6,65.7 79.3,63.0 76.1,55.3 71.9,52.4 64.5,51.7 58.5,55.7 61.0,57.9 72.7,65.1
-  area Badlands "Camp Cagg" lvl 44 count 4 lap 622 yield 3.9 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.2,93.2 26.4,77.5 23.6,72.2 18.7,68.8 7.2,71.6 3.0,79.4 6.0,96.9
+  area Badlands "Camp Cagg" lvl 43 count 3 lap 615 yield 2.7 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 15.8,93.7 22.0,82.1 23.6,72.4 18.7,68.8 8.8,63.6 2.8,80.0 6.5,88.4 8.3,91.7 15.5,93.7
   area Stranglethorn Vale "Crystalvein Mine" lvl 43 count 7 lap 637 yield 2.4 items 2772,2838 only Alliance respawn 600 nodes "Mithril Deposit" at 36.7,64.4 38.4,61.8 40.8,57.8 47.0,44.9 43.5,41.9 41.7,40.7 36.7,49.4 34.7,56.8 34.6,62.2
   area Alterac Mountains "Crushridge Hold" lvl 35 count 5 lap 624 yield 2.2 items 2772,7912 only Alliance respawn 600 nodes "Mithril Deposit" at 51.5,52.4 53.8,52.2 67.4,41.5 65.4,34.5 44.8,27.3
   area Desolace "Thunder Axe Fortress" lvl 30 count 2 lap 610 yield 0.8 items 2772,2838 respawn 600 nodes "Mithril Deposit" at 59.5,32.5 60.4,21.0 36.7,6.4 35.1,5.6 36.1,15.9
   area The Hinterlands "Skulk Rock" lvl 50 count 5 lap 624 yield 4.2 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 53.9,55.4 55.7,55.3 67.4,53.1 69.4,34.0 60.9,33.3 56.3,34.5 49.3,48.6
-  area Badlands "Camp Cagg" lvl 44 count 5 lap 623 yield 4.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.1,93.3 26.4,77.6 23.6,72.3 18.7,68.8 9.0,63.6 3.0,79.5 6.1,96.9
   area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 631 yield 3.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9
   auction 3860 x154
 
@@ -2076,12 +2065,11 @@ step Get 150 Thorium Bars
   area Eastern Plaguelands "Northpass Tower" lvl 58 count 2 lap 612 yield 2.3 items 10620,12365 only Alliance respawn 600 nodes "Rich Thorium Vein" at 71.5,46.6 74.2,28.9 73.8,17.2 70.0,11.4 61.0,25.2 61.1,30.2 66.4,39.6
   area Western Plaguelands "The Weeping Cave" lvl 55 count 2 lap 612 yield 2.2 items 10620,12365 respawn 600 nodes "Rich Thorium Vein,Small Thorium Vein" at 54.9,61.3 63.6,45.3 65.7,37.8 65.4,35.9 64.5,32.5 62.6,33.6 55.2,45.0
   area Felwood "Irontree Woods" lvl 53 count 4 lap 621 yield 2.0 items 10620,7912 only Alliance respawn 600 nodes "Small Thorium Vein" at 49.7,32.0 52.6,31.0 63.7,24.9 61.8,21.2 57.7,16.5 52.0,18.3 48.1,23.9
-  area Blasted Lands "Garrison Armory" lvl 45 count 5 lap 623 yield 1.8 items 7912,3858 only Alliance respawn 600 nodes "Small Thorium Vein" at 63.4,26.4 73.6,8.0 74.0,5.2 74.0,5.1 72.9,2.2 71.8,1.3 57.7,0.3 53.5,4.8 53.5,10.9
+  area Un'Goro Crater "Ironstone Plateau" lvl 52 count 3 lap 614 yield 1.8 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 72.2,25.2 70.0,15.4 69.0,13.7 67.9,12.6 55.8,11.3 56.5,15.3
+  area The Hinterlands "The Altar of Zul" lvl 40 count 1 lap 605 yield 0.6 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 50.2,70.0 56.1,67.4 51.1,64.4
   area Feralas "Ruins of Isildien" lvl 46 count 1 lap 607 yield 0.8 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 59.2,74.6 64.5,68.9 60.5,65.1
   area Eastern Plaguelands "Northdale" lvl 58 count 3 lap 668 yield 3.2 items 10620,12365 only Horde respawn 600 nodes "Rich Thorium Vein,Small Thorium Vein" at 75.7,71.0 85.2,47.4 84.4,35.8 69.8,11.3 54.2,26.8 67.0,62.1
-  area Un'Goro Crater "Ironstone Plateau" lvl 52 count 3 lap 614 yield 1.8 items 10620,12365 only Horde respawn 600 nodes "Small Thorium Vein" at 72.2,25.2 70.0,15.4 69.0,13.7 67.9,12.6 55.8,11.3 56.5,15.3
   area Azshara "Temple of Arkkoran" lvl 54 count 1 lap 606 yield 1.0 items 10620,12365 only Horde respawn 600 nodes "Rich Thorium Vein" at 68.9,58.1 74.0,57.6 79.5,36.7 79.4,27.0 78.7,22.3 63.9,52.6
-  area The Hinterlands "The Altar of Zul" lvl 40 count 1 lap 605 yield 0.6 items 10620,12365 only Horde respawn 600 nodes "Small Thorium Vein" at 50.2,70.0 56.1,67.4 51.1,64.4
   auction 12359 x150
 
 step Reach level 50
@@ -2157,12 +2145,11 @@ step Get 114 Mithril Bars
   collect 3860 x114 gather Mining 175
   area The Hinterlands "Skulk Rock" lvl 50 count 7 lap 713 yield 5.9 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 74.8,67.2 80.3,64.3 83.8,50.6 81.5,42.2 69.1,33.6 60.4,33.3 56.0,34.8 49.2,48.3 53.6,54.9
   area Feralas "The Writhing Deep" lvl 45 count 4 lap 623 yield 4.1 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 76.9,67.2 79.6,65.7 79.3,63.0 76.1,55.3 71.9,52.4 64.5,51.7 58.5,55.7 61.0,57.9 72.7,65.1
-  area Badlands "Camp Cagg" lvl 44 count 4 lap 622 yield 3.9 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.2,93.2 26.4,77.5 23.6,72.2 18.7,68.8 7.2,71.6 3.0,79.4 6.0,96.9
+  area Badlands "Camp Cagg" lvl 43 count 3 lap 615 yield 2.7 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 15.8,93.7 22.0,82.1 23.6,72.4 18.7,68.8 8.8,63.6 2.8,80.0 6.5,88.4 8.3,91.7 15.5,93.7
   area Stranglethorn Vale "Crystalvein Mine" lvl 43 count 7 lap 637 yield 2.4 items 2772,2838 only Alliance respawn 600 nodes "Mithril Deposit" at 36.7,64.4 38.4,61.8 40.8,57.8 47.0,44.9 43.5,41.9 41.7,40.7 36.7,49.4 34.7,56.8 34.6,62.2
   area Alterac Mountains "Crushridge Hold" lvl 35 count 5 lap 624 yield 2.2 items 2772,7912 only Alliance respawn 600 nodes "Mithril Deposit" at 51.5,52.4 53.8,52.2 67.4,41.5 65.4,34.5 44.8,27.3
   area Desolace "Thunder Axe Fortress" lvl 30 count 2 lap 610 yield 0.8 items 2772,2838 respawn 600 nodes "Mithril Deposit" at 59.5,32.5 60.4,21.0 36.7,6.4 35.1,5.6 36.1,15.9
   area The Hinterlands "Skulk Rock" lvl 50 count 5 lap 624 yield 4.2 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 53.9,55.4 55.7,55.3 67.4,53.1 69.4,34.0 60.9,33.3 56.3,34.5 49.3,48.6
-  area Badlands "Camp Cagg" lvl 44 count 5 lap 623 yield 4.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.1,93.3 26.4,77.6 23.6,72.3 18.7,68.8 9.0,63.6 3.0,79.5 6.1,96.9
   area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 631 yield 3.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9
   auction 3860 x114
 
@@ -2210,12 +2197,11 @@ step Get 8 Solid Stone
   collect 7912 x8 gather Mining 175
   area The Hinterlands "Skulk Rock" lvl 50 count 7 lap 713 yield 6.0 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 74.8,67.2 80.3,64.3 83.8,50.6 81.5,42.2 69.1,33.6 60.4,33.3 56.0,34.8 49.2,48.3 53.6,54.9
   area Feralas "The Writhing Deep" lvl 45 count 4 lap 623 yield 4.1 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 76.9,67.2 79.6,65.7 79.3,63.0 76.1,55.3 71.9,52.4 64.5,51.7 58.5,55.7 61.0,57.9 72.7,65.1
-  area Badlands "Camp Cagg" lvl 44 count 4 lap 622 yield 4.0 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.2,93.2 26.4,77.5 23.6,72.2 18.7,68.8 7.2,71.6 3.0,79.4 6.0,96.9
-  area Blasted Lands "Garrison Armory" lvl 45 count 5 lap 623 yield 2.4 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 63.4,26.4 73.6,8.0 74.0,5.2 74.0,5.1 72.9,2.2 71.8,1.3 57.7,0.3 53.5,4.8 53.5,10.9
+  area Badlands "Camp Cagg" lvl 43 count 3 lap 615 yield 2.7 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 15.8,93.7 22.0,82.1 23.6,72.4 18.7,68.8 8.8,63.6 2.8,80.0 6.5,88.4 8.3,91.7 15.5,93.7
+  area Stranglethorn Vale "Crystalvein Mine" lvl 43 count 7 lap 637 yield 2.4 items 2772,2838 only Alliance respawn 600 nodes "Mithril Deposit" at 36.7,64.4 38.4,61.8 40.8,57.8 47.0,44.9 43.5,41.9 41.7,40.7 36.7,49.4 34.7,56.8 34.6,62.2
   area Alterac Mountains "Crushridge Hold" lvl 35 count 5 lap 624 yield 2.2 items 2772,7912 only Alliance respawn 600 nodes "Mithril Deposit" at 51.5,52.4 53.8,52.2 67.4,41.5 65.4,34.5 44.8,27.3
   area Desolace "Thunder Axe Fortress" lvl 30 count 2 lap 610 yield 0.8 items 2772,2838 respawn 600 nodes "Mithril Deposit" at 59.5,32.5 60.4,21.0 36.7,6.4 35.1,5.6 36.1,15.9
   area The Hinterlands "Skulk Rock" lvl 50 count 5 lap 624 yield 4.3 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 53.9,55.4 55.7,55.3 67.4,53.1 69.4,34.0 60.9,33.3 56.3,34.5 49.3,48.6
-  area Badlands "Camp Cagg" lvl 44 count 5 lap 623 yield 4.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.1,93.3 26.4,77.6 23.6,72.3 18.7,68.8 9.0,63.6 3.0,79.5 6.1,96.9
   area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 631 yield 3.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9
   auction 7912 x8
 
@@ -2553,12 +2539,11 @@ step Get 108 Mithril Bars
   collect 3860 x108 gather Mining 175
   area The Hinterlands "Skulk Rock" lvl 50 count 7 lap 713 yield 5.9 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 74.8,67.2 80.3,64.3 83.8,50.6 81.5,42.2 69.1,33.6 60.4,33.3 56.0,34.8 49.2,48.3 53.6,54.9
   area Feralas "The Writhing Deep" lvl 45 count 4 lap 623 yield 4.1 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 76.9,67.2 79.6,65.7 79.3,63.0 76.1,55.3 71.9,52.4 64.5,51.7 58.5,55.7 61.0,57.9 72.7,65.1
-  area Badlands "Camp Cagg" lvl 44 count 4 lap 622 yield 3.9 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.2,93.2 26.4,77.5 23.6,72.2 18.7,68.8 7.2,71.6 3.0,79.4 6.0,96.9
+  area Badlands "Camp Cagg" lvl 43 count 3 lap 615 yield 2.7 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 15.8,93.7 22.0,82.1 23.6,72.4 18.7,68.8 8.8,63.6 2.8,80.0 6.5,88.4 8.3,91.7 15.5,93.7
   area Stranglethorn Vale "Crystalvein Mine" lvl 43 count 7 lap 637 yield 2.4 items 2772,2838 only Alliance respawn 600 nodes "Mithril Deposit" at 36.7,64.4 38.4,61.8 40.8,57.8 47.0,44.9 43.5,41.9 41.7,40.7 36.7,49.4 34.7,56.8 34.6,62.2
   area Alterac Mountains "Crushridge Hold" lvl 35 count 5 lap 624 yield 2.2 items 2772,7912 only Alliance respawn 600 nodes "Mithril Deposit" at 51.5,52.4 53.8,52.2 67.4,41.5 65.4,34.5 44.8,27.3
   area Desolace "Thunder Axe Fortress" lvl 30 count 2 lap 610 yield 0.8 items 2772,2838 respawn 600 nodes "Mithril Deposit" at 59.5,32.5 60.4,21.0 36.7,6.4 35.1,5.6 36.1,15.9
   area The Hinterlands "Skulk Rock" lvl 50 count 5 lap 624 yield 4.2 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 53.9,55.4 55.7,55.3 67.4,53.1 69.4,34.0 60.9,33.3 56.3,34.5 49.3,48.6
-  area Badlands "Camp Cagg" lvl 44 count 5 lap 623 yield 4.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.1,93.3 26.4,77.6 23.6,72.3 18.7,68.8 9.0,63.6 3.0,79.5 6.1,96.9
   area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 631 yield 3.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9
   auction 3860 x108
 
@@ -2612,12 +2597,11 @@ step Get 28 Solid Stone
   collect 7912 x28 gather Mining 175
   area The Hinterlands "Skulk Rock" lvl 50 count 7 lap 713 yield 6.0 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 74.8,67.2 80.3,64.3 83.8,50.6 81.5,42.2 69.1,33.6 60.4,33.3 56.0,34.8 49.2,48.3 53.6,54.9
   area Feralas "The Writhing Deep" lvl 45 count 4 lap 623 yield 4.1 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 76.9,67.2 79.6,65.7 79.3,63.0 76.1,55.3 71.9,52.4 64.5,51.7 58.5,55.7 61.0,57.9 72.7,65.1
-  area Badlands "Camp Cagg" lvl 44 count 4 lap 622 yield 4.0 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.2,93.2 26.4,77.5 23.6,72.2 18.7,68.8 7.2,71.6 3.0,79.4 6.0,96.9
-  area Blasted Lands "Garrison Armory" lvl 45 count 5 lap 623 yield 2.4 items 7912,3858 only Alliance respawn 600 nodes "Mithril Deposit" at 63.4,26.4 73.6,8.0 74.0,5.2 74.0,5.1 72.9,2.2 71.8,1.3 57.7,0.3 53.5,4.8 53.5,10.9
+  area Badlands "Camp Cagg" lvl 43 count 3 lap 615 yield 2.7 items 7912,3858 respawn 600 nodes "Mithril Deposit" at 15.8,93.7 22.0,82.1 23.6,72.4 18.7,68.8 8.8,63.6 2.8,80.0 6.5,88.4 8.3,91.7 15.5,93.7
+  area Stranglethorn Vale "Crystalvein Mine" lvl 43 count 7 lap 637 yield 2.4 items 2772,2838 only Alliance respawn 600 nodes "Mithril Deposit" at 36.7,64.4 38.4,61.8 40.8,57.8 47.0,44.9 43.5,41.9 41.7,40.7 36.7,49.4 34.7,56.8 34.6,62.2
   area Alterac Mountains "Crushridge Hold" lvl 35 count 5 lap 624 yield 2.2 items 2772,7912 only Alliance respawn 600 nodes "Mithril Deposit" at 51.5,52.4 53.8,52.2 67.4,41.5 65.4,34.5 44.8,27.3
   area Desolace "Thunder Axe Fortress" lvl 30 count 2 lap 610 yield 0.8 items 2772,2838 respawn 600 nodes "Mithril Deposit" at 59.5,32.5 60.4,21.0 36.7,6.4 35.1,5.6 36.1,15.9
   area The Hinterlands "Skulk Rock" lvl 50 count 5 lap 624 yield 4.3 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 53.9,55.4 55.7,55.3 67.4,53.1 69.4,34.0 60.9,33.3 56.3,34.5 49.3,48.6
-  area Badlands "Camp Cagg" lvl 44 count 5 lap 623 yield 4.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 7.9,97.6 16.1,93.3 26.4,77.6 23.6,72.3 18.7,68.8 9.0,63.6 3.0,79.5 6.1,96.9
   area Alterac Mountains "Crushridge Hold" lvl 35 count 6 lap 631 yield 3.1 items 7912,3858 only Horde respawn 600 nodes "Mithril Deposit" at 51.9,52.4 54.1,52.0 55.4,50.3 56.2,40.7 53.6,35.8 49.3,30.3 45.0,27.1 39.3,29.8 36.9,31.9
   auction 7912 x28
 
@@ -2713,12 +2697,11 @@ step Get 560 Thorium Bars
   area Eastern Plaguelands "Northpass Tower" lvl 58 count 2 lap 612 yield 2.3 items 10620,12365 only Alliance respawn 600 nodes "Rich Thorium Vein" at 71.5,46.6 74.2,28.9 73.8,17.2 70.0,11.4 61.0,25.2 61.1,30.2 66.4,39.6
   area Western Plaguelands "The Weeping Cave" lvl 55 count 2 lap 612 yield 2.2 items 10620,12365 respawn 600 nodes "Rich Thorium Vein,Small Thorium Vein" at 54.9,61.3 63.6,45.3 65.7,37.8 65.4,35.9 64.5,32.5 62.6,33.6 55.2,45.0
   area Felwood "Irontree Woods" lvl 53 count 4 lap 621 yield 2.0 items 10620,7912 only Alliance respawn 600 nodes "Small Thorium Vein" at 49.7,32.0 52.6,31.0 63.7,24.9 61.8,21.2 57.7,16.5 52.0,18.3 48.1,23.9
-  area Blasted Lands "Garrison Armory" lvl 45 count 5 lap 623 yield 1.8 items 7912,3858 only Alliance respawn 600 nodes "Small Thorium Vein" at 63.4,26.4 73.6,8.0 74.0,5.2 74.0,5.1 72.9,2.2 71.8,1.3 57.7,0.3 53.5,4.8 53.5,10.9
+  area Un'Goro Crater "Ironstone Plateau" lvl 52 count 3 lap 614 yield 1.8 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 72.2,25.2 70.0,15.4 69.0,13.7 67.9,12.6 55.8,11.3 56.5,15.3
+  area The Hinterlands "The Altar of Zul" lvl 40 count 1 lap 605 yield 0.6 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 50.2,70.0 56.1,67.4 51.1,64.4
   area Feralas "Ruins of Isildien" lvl 46 count 1 lap 607 yield 0.8 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 59.2,74.6 64.5,68.9 60.5,65.1
   area Eastern Plaguelands "Northdale" lvl 58 count 3 lap 668 yield 3.2 items 10620,12365 only Horde respawn 600 nodes "Rich Thorium Vein,Small Thorium Vein" at 75.7,71.0 85.2,47.4 84.4,35.8 69.8,11.3 54.2,26.8 67.0,62.1
-  area Un'Goro Crater "Ironstone Plateau" lvl 52 count 3 lap 614 yield 1.8 items 10620,12365 only Horde respawn 600 nodes "Small Thorium Vein" at 72.2,25.2 70.0,15.4 69.0,13.7 67.9,12.6 55.8,11.3 56.5,15.3
   area Azshara "Temple of Arkkoran" lvl 54 count 1 lap 606 yield 1.0 items 10620,12365 only Horde respawn 600 nodes "Rich Thorium Vein" at 68.9,58.1 74.0,57.6 79.5,36.7 79.4,27.0 78.7,22.3 63.9,52.6
-  area The Hinterlands "The Altar of Zul" lvl 40 count 1 lap 605 yield 0.6 items 10620,12365 only Horde respawn 600 nodes "Small Thorium Vein" at 50.2,70.0 56.1,67.4 51.1,64.4
   auction 12359 x560
 
 step Reach level 50
@@ -2885,12 +2868,11 @@ step Get 308 Thorium Bars
   area Eastern Plaguelands "Northpass Tower" lvl 58 count 2 lap 612 yield 2.3 items 10620,12365 only Alliance respawn 600 nodes "Rich Thorium Vein" at 71.5,46.6 74.2,28.9 73.8,17.2 70.0,11.4 61.0,25.2 61.1,30.2 66.4,39.6
   area Western Plaguelands "The Weeping Cave" lvl 55 count 2 lap 612 yield 2.2 items 10620,12365 respawn 600 nodes "Rich Thorium Vein,Small Thorium Vein" at 54.9,61.3 63.6,45.3 65.7,37.8 65.4,35.9 64.5,32.5 62.6,33.6 55.2,45.0
   area Felwood "Irontree Woods" lvl 53 count 4 lap 621 yield 2.0 items 10620,7912 only Alliance respawn 600 nodes "Small Thorium Vein" at 49.7,32.0 52.6,31.0 63.7,24.9 61.8,21.2 57.7,16.5 52.0,18.3 48.1,23.9
-  area Blasted Lands "Garrison Armory" lvl 45 count 5 lap 623 yield 1.8 items 7912,3858 only Alliance respawn 600 nodes "Small Thorium Vein" at 63.4,26.4 73.6,8.0 74.0,5.2 74.0,5.1 72.9,2.2 71.8,1.3 57.7,0.3 53.5,4.8 53.5,10.9
+  area Un'Goro Crater "Ironstone Plateau" lvl 52 count 3 lap 614 yield 1.8 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 72.2,25.2 70.0,15.4 69.0,13.7 67.9,12.6 55.8,11.3 56.5,15.3
+  area The Hinterlands "The Altar of Zul" lvl 40 count 1 lap 605 yield 0.6 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 50.2,70.0 56.1,67.4 51.1,64.4
   area Feralas "Ruins of Isildien" lvl 46 count 1 lap 607 yield 0.8 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 59.2,74.6 64.5,68.9 60.5,65.1
   area Eastern Plaguelands "Northdale" lvl 58 count 3 lap 668 yield 3.2 items 10620,12365 only Horde respawn 600 nodes "Rich Thorium Vein,Small Thorium Vein" at 75.7,71.0 85.2,47.4 84.4,35.8 69.8,11.3 54.2,26.8 67.0,62.1
-  area Un'Goro Crater "Ironstone Plateau" lvl 52 count 3 lap 614 yield 1.8 items 10620,12365 only Horde respawn 600 nodes "Small Thorium Vein" at 72.2,25.2 70.0,15.4 69.0,13.7 67.9,12.6 55.8,11.3 56.5,15.3
   area Azshara "Temple of Arkkoran" lvl 54 count 1 lap 606 yield 1.0 items 10620,12365 only Horde respawn 600 nodes "Rich Thorium Vein" at 68.9,58.1 74.0,57.6 79.5,36.7 79.4,27.0 78.7,22.3 63.9,52.6
-  area The Hinterlands "The Altar of Zul" lvl 40 count 1 lap 605 yield 0.6 items 10620,12365 only Horde respawn 600 nodes "Small Thorium Vein" at 50.2,70.0 56.1,67.4 51.1,64.4
   auction 12359 x308
 
 step Go to an anvil
@@ -2953,12 +2935,11 @@ step Get 200 Thorium Bars
   area Eastern Plaguelands "Northpass Tower" lvl 58 count 2 lap 612 yield 2.3 items 10620,12365 only Alliance respawn 600 nodes "Rich Thorium Vein" at 71.5,46.6 74.2,28.9 73.8,17.2 70.0,11.4 61.0,25.2 61.1,30.2 66.4,39.6
   area Western Plaguelands "The Weeping Cave" lvl 55 count 2 lap 612 yield 2.2 items 10620,12365 respawn 600 nodes "Rich Thorium Vein,Small Thorium Vein" at 54.9,61.3 63.6,45.3 65.7,37.8 65.4,35.9 64.5,32.5 62.6,33.6 55.2,45.0
   area Felwood "Irontree Woods" lvl 53 count 4 lap 621 yield 2.0 items 10620,7912 only Alliance respawn 600 nodes "Small Thorium Vein" at 49.7,32.0 52.6,31.0 63.7,24.9 61.8,21.2 57.7,16.5 52.0,18.3 48.1,23.9
-  area Blasted Lands "Garrison Armory" lvl 45 count 5 lap 623 yield 1.8 items 7912,3858 only Alliance respawn 600 nodes "Small Thorium Vein" at 63.4,26.4 73.6,8.0 74.0,5.2 74.0,5.1 72.9,2.2 71.8,1.3 57.7,0.3 53.5,4.8 53.5,10.9
+  area Un'Goro Crater "Ironstone Plateau" lvl 52 count 3 lap 614 yield 1.8 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 72.2,25.2 70.0,15.4 69.0,13.7 67.9,12.6 55.8,11.3 56.5,15.3
+  area The Hinterlands "The Altar of Zul" lvl 40 count 1 lap 605 yield 0.6 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 50.2,70.0 56.1,67.4 51.1,64.4
   area Feralas "Ruins of Isildien" lvl 46 count 1 lap 607 yield 0.8 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 59.2,74.6 64.5,68.9 60.5,65.1
   area Eastern Plaguelands "Northdale" lvl 58 count 3 lap 668 yield 3.2 items 10620,12365 only Horde respawn 600 nodes "Rich Thorium Vein,Small Thorium Vein" at 75.7,71.0 85.2,47.4 84.4,35.8 69.8,11.3 54.2,26.8 67.0,62.1
-  area Un'Goro Crater "Ironstone Plateau" lvl 52 count 3 lap 614 yield 1.8 items 10620,12365 only Horde respawn 600 nodes "Small Thorium Vein" at 72.2,25.2 70.0,15.4 69.0,13.7 67.9,12.6 55.8,11.3 56.5,15.3
   area Azshara "Temple of Arkkoran" lvl 54 count 1 lap 606 yield 1.0 items 10620,12365 only Horde respawn 600 nodes "Rich Thorium Vein" at 68.9,58.1 74.0,57.6 79.5,36.7 79.4,27.0 78.7,22.3 63.9,52.6
-  area The Hinterlands "The Altar of Zul" lvl 40 count 1 lap 605 yield 0.6 items 10620,12365 only Horde respawn 600 nodes "Small Thorium Vein" at 50.2,70.0 56.1,67.4 51.1,64.4
   auction 12359 x200
 
 step Use Plans: Radiant Leggings
@@ -3030,12 +3011,11 @@ step Get 308 Thorium Bars
   area Eastern Plaguelands "Northpass Tower" lvl 58 count 2 lap 612 yield 2.3 items 10620,12365 only Alliance respawn 600 nodes "Rich Thorium Vein" at 71.5,46.6 74.2,28.9 73.8,17.2 70.0,11.4 61.0,25.2 61.1,30.2 66.4,39.6
   area Western Plaguelands "The Weeping Cave" lvl 55 count 2 lap 612 yield 2.2 items 10620,12365 respawn 600 nodes "Rich Thorium Vein,Small Thorium Vein" at 54.9,61.3 63.6,45.3 65.7,37.8 65.4,35.9 64.5,32.5 62.6,33.6 55.2,45.0
   area Felwood "Irontree Woods" lvl 53 count 4 lap 621 yield 2.0 items 10620,7912 only Alliance respawn 600 nodes "Small Thorium Vein" at 49.7,32.0 52.6,31.0 63.7,24.9 61.8,21.2 57.7,16.5 52.0,18.3 48.1,23.9
-  area Blasted Lands "Garrison Armory" lvl 45 count 5 lap 623 yield 1.8 items 7912,3858 only Alliance respawn 600 nodes "Small Thorium Vein" at 63.4,26.4 73.6,8.0 74.0,5.2 74.0,5.1 72.9,2.2 71.8,1.3 57.7,0.3 53.5,4.8 53.5,10.9
+  area Un'Goro Crater "Ironstone Plateau" lvl 52 count 3 lap 614 yield 1.8 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 72.2,25.2 70.0,15.4 69.0,13.7 67.9,12.6 55.8,11.3 56.5,15.3
+  area The Hinterlands "The Altar of Zul" lvl 40 count 1 lap 605 yield 0.6 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 50.2,70.0 56.1,67.4 51.1,64.4
   area Feralas "Ruins of Isildien" lvl 46 count 1 lap 607 yield 0.8 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 59.2,74.6 64.5,68.9 60.5,65.1
   area Eastern Plaguelands "Northdale" lvl 58 count 3 lap 668 yield 3.2 items 10620,12365 only Horde respawn 600 nodes "Rich Thorium Vein,Small Thorium Vein" at 75.7,71.0 85.2,47.4 84.4,35.8 69.8,11.3 54.2,26.8 67.0,62.1
-  area Un'Goro Crater "Ironstone Plateau" lvl 52 count 3 lap 614 yield 1.8 items 10620,12365 only Horde respawn 600 nodes "Small Thorium Vein" at 72.2,25.2 70.0,15.4 69.0,13.7 67.9,12.6 55.8,11.3 56.5,15.3
   area Azshara "Temple of Arkkoran" lvl 54 count 1 lap 606 yield 1.0 items 10620,12365 only Horde respawn 600 nodes "Rich Thorium Vein" at 68.9,58.1 74.0,57.6 79.5,36.7 79.4,27.0 78.7,22.3 63.9,52.6
-  area The Hinterlands "The Altar of Zul" lvl 40 count 1 lap 605 yield 0.6 items 10620,12365 only Horde respawn 600 nodes "Small Thorium Vein" at 50.2,70.0 56.1,67.4 51.1,64.4
   auction 12359 x308
 
 step Go to an anvil
@@ -3101,12 +3081,11 @@ step Get 500 Thorium Bars
   area Eastern Plaguelands "Northpass Tower" lvl 58 count 2 lap 612 yield 2.3 items 10620,12365 only Alliance respawn 600 nodes "Rich Thorium Vein" at 71.5,46.6 74.2,28.9 73.8,17.2 70.0,11.4 61.0,25.2 61.1,30.2 66.4,39.6
   area Western Plaguelands "The Weeping Cave" lvl 55 count 2 lap 612 yield 2.2 items 10620,12365 respawn 600 nodes "Rich Thorium Vein,Small Thorium Vein" at 54.9,61.3 63.6,45.3 65.7,37.8 65.4,35.9 64.5,32.5 62.6,33.6 55.2,45.0
   area Felwood "Irontree Woods" lvl 53 count 4 lap 621 yield 2.0 items 10620,7912 only Alliance respawn 600 nodes "Small Thorium Vein" at 49.7,32.0 52.6,31.0 63.7,24.9 61.8,21.2 57.7,16.5 52.0,18.3 48.1,23.9
-  area Blasted Lands "Garrison Armory" lvl 45 count 5 lap 623 yield 1.8 items 7912,3858 only Alliance respawn 600 nodes "Small Thorium Vein" at 63.4,26.4 73.6,8.0 74.0,5.2 74.0,5.1 72.9,2.2 71.8,1.3 57.7,0.3 53.5,4.8 53.5,10.9
+  area Un'Goro Crater "Ironstone Plateau" lvl 52 count 3 lap 614 yield 1.8 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 72.2,25.2 70.0,15.4 69.0,13.7 67.9,12.6 55.8,11.3 56.5,15.3
+  area The Hinterlands "The Altar of Zul" lvl 40 count 1 lap 605 yield 0.6 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 50.2,70.0 56.1,67.4 51.1,64.4
   area Feralas "Ruins of Isildien" lvl 46 count 1 lap 607 yield 0.8 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 59.2,74.6 64.5,68.9 60.5,65.1
   area Eastern Plaguelands "Northdale" lvl 58 count 3 lap 668 yield 3.2 items 10620,12365 only Horde respawn 600 nodes "Rich Thorium Vein,Small Thorium Vein" at 75.7,71.0 85.2,47.4 84.4,35.8 69.8,11.3 54.2,26.8 67.0,62.1
-  area Un'Goro Crater "Ironstone Plateau" lvl 52 count 3 lap 614 yield 1.8 items 10620,12365 only Horde respawn 600 nodes "Small Thorium Vein" at 72.2,25.2 70.0,15.4 69.0,13.7 67.9,12.6 55.8,11.3 56.5,15.3
   area Azshara "Temple of Arkkoran" lvl 54 count 1 lap 606 yield 1.0 items 10620,12365 only Horde respawn 600 nodes "Rich Thorium Vein" at 68.9,58.1 74.0,57.6 79.5,36.7 79.4,27.0 78.7,22.3 63.9,52.6
-  area The Hinterlands "The Altar of Zul" lvl 40 count 1 lap 605 yield 0.6 items 10620,12365 only Horde respawn 600 nodes "Small Thorium Vein" at 50.2,70.0 56.1,67.4 51.1,64.4
   auction 12359 x500
 
 step Hand in Imperial Plate Leggings
@@ -3185,12 +3164,11 @@ step Get 220 Thorium Bars
   area Eastern Plaguelands "Northpass Tower" lvl 58 count 2 lap 612 yield 2.3 items 10620,12365 only Alliance respawn 600 nodes "Rich Thorium Vein" at 71.5,46.6 74.2,28.9 73.8,17.2 70.0,11.4 61.0,25.2 61.1,30.2 66.4,39.6
   area Western Plaguelands "The Weeping Cave" lvl 55 count 2 lap 612 yield 2.2 items 10620,12365 respawn 600 nodes "Rich Thorium Vein,Small Thorium Vein" at 54.9,61.3 63.6,45.3 65.7,37.8 65.4,35.9 64.5,32.5 62.6,33.6 55.2,45.0
   area Felwood "Irontree Woods" lvl 53 count 4 lap 621 yield 2.0 items 10620,7912 only Alliance respawn 600 nodes "Small Thorium Vein" at 49.7,32.0 52.6,31.0 63.7,24.9 61.8,21.2 57.7,16.5 52.0,18.3 48.1,23.9
-  area Blasted Lands "Garrison Armory" lvl 45 count 5 lap 623 yield 1.8 items 7912,3858 only Alliance respawn 600 nodes "Small Thorium Vein" at 63.4,26.4 73.6,8.0 74.0,5.2 74.0,5.1 72.9,2.2 71.8,1.3 57.7,0.3 53.5,4.8 53.5,10.9
+  area Un'Goro Crater "Ironstone Plateau" lvl 52 count 3 lap 614 yield 1.8 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 72.2,25.2 70.0,15.4 69.0,13.7 67.9,12.6 55.8,11.3 56.5,15.3
+  area The Hinterlands "The Altar of Zul" lvl 40 count 1 lap 605 yield 0.6 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 50.2,70.0 56.1,67.4 51.1,64.4
   area Feralas "Ruins of Isildien" lvl 46 count 1 lap 607 yield 0.8 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 59.2,74.6 64.5,68.9 60.5,65.1
   area Eastern Plaguelands "Northdale" lvl 58 count 3 lap 668 yield 3.2 items 10620,12365 only Horde respawn 600 nodes "Rich Thorium Vein,Small Thorium Vein" at 75.7,71.0 85.2,47.4 84.4,35.8 69.8,11.3 54.2,26.8 67.0,62.1
-  area Un'Goro Crater "Ironstone Plateau" lvl 52 count 3 lap 614 yield 1.8 items 10620,12365 only Horde respawn 600 nodes "Small Thorium Vein" at 72.2,25.2 70.0,15.4 69.0,13.7 67.9,12.6 55.8,11.3 56.5,15.3
   area Azshara "Temple of Arkkoran" lvl 54 count 1 lap 606 yield 1.0 items 10620,12365 only Horde respawn 600 nodes "Rich Thorium Vein" at 68.9,58.1 74.0,57.6 79.5,36.7 79.4,27.0 78.7,22.3 63.9,52.6
-  area The Hinterlands "The Altar of Zul" lvl 40 count 1 lap 605 yield 0.6 items 10620,12365 only Horde respawn 600 nodes "Small Thorium Vein" at 50.2,70.0 56.1,67.4 51.1,64.4
   auction 12359 x220
 
 step Use Plans: Imperial Plate Bracers
@@ -3259,12 +3237,11 @@ step Get 702 Thorium Bars
   area Eastern Plaguelands "Northpass Tower" lvl 58 count 2 lap 612 yield 2.3 items 10620,12365 only Alliance respawn 600 nodes "Rich Thorium Vein" at 71.5,46.6 74.2,28.9 73.8,17.2 70.0,11.4 61.0,25.2 61.1,30.2 66.4,39.6
   area Western Plaguelands "The Weeping Cave" lvl 55 count 2 lap 612 yield 2.2 items 10620,12365 respawn 600 nodes "Rich Thorium Vein,Small Thorium Vein" at 54.9,61.3 63.6,45.3 65.7,37.8 65.4,35.9 64.5,32.5 62.6,33.6 55.2,45.0
   area Felwood "Irontree Woods" lvl 53 count 4 lap 621 yield 2.0 items 10620,7912 only Alliance respawn 600 nodes "Small Thorium Vein" at 49.7,32.0 52.6,31.0 63.7,24.9 61.8,21.2 57.7,16.5 52.0,18.3 48.1,23.9
-  area Blasted Lands "Garrison Armory" lvl 45 count 5 lap 623 yield 1.8 items 7912,3858 only Alliance respawn 600 nodes "Small Thorium Vein" at 63.4,26.4 73.6,8.0 74.0,5.2 74.0,5.1 72.9,2.2 71.8,1.3 57.7,0.3 53.5,4.8 53.5,10.9
+  area Un'Goro Crater "Ironstone Plateau" lvl 52 count 3 lap 614 yield 1.8 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 72.2,25.2 70.0,15.4 69.0,13.7 67.9,12.6 55.8,11.3 56.5,15.3
+  area The Hinterlands "The Altar of Zul" lvl 40 count 1 lap 605 yield 0.6 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 50.2,70.0 56.1,67.4 51.1,64.4
   area Feralas "Ruins of Isildien" lvl 46 count 1 lap 607 yield 0.8 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 59.2,74.6 64.5,68.9 60.5,65.1
   area Eastern Plaguelands "Northdale" lvl 58 count 3 lap 668 yield 3.2 items 10620,12365 only Horde respawn 600 nodes "Rich Thorium Vein,Small Thorium Vein" at 75.7,71.0 85.2,47.4 84.4,35.8 69.8,11.3 54.2,26.8 67.0,62.1
-  area Un'Goro Crater "Ironstone Plateau" lvl 52 count 3 lap 614 yield 1.8 items 10620,12365 only Horde respawn 600 nodes "Small Thorium Vein" at 72.2,25.2 70.0,15.4 69.0,13.7 67.9,12.6 55.8,11.3 56.5,15.3
   area Azshara "Temple of Arkkoran" lvl 54 count 1 lap 606 yield 1.0 items 10620,12365 only Horde respawn 600 nodes "Rich Thorium Vein" at 68.9,58.1 74.0,57.6 79.5,36.7 79.4,27.0 78.7,22.3 63.9,52.6
-  area The Hinterlands "The Altar of Zul" lvl 40 count 1 lap 605 yield 0.6 items 10620,12365 only Horde respawn 600 nodes "Small Thorium Vein" at 50.2,70.0 56.1,67.4 51.1,64.4
   auction 12359 x702
 
 step Use Plans: Thorium Leggings
@@ -3342,12 +3319,11 @@ step Get 720 Thorium Bars
   area Eastern Plaguelands "Northpass Tower" lvl 58 count 2 lap 612 yield 2.3 items 10620,12365 only Alliance respawn 600 nodes "Rich Thorium Vein" at 71.5,46.6 74.2,28.9 73.8,17.2 70.0,11.4 61.0,25.2 61.1,30.2 66.4,39.6
   area Western Plaguelands "The Weeping Cave" lvl 55 count 2 lap 612 yield 2.2 items 10620,12365 respawn 600 nodes "Rich Thorium Vein,Small Thorium Vein" at 54.9,61.3 63.6,45.3 65.7,37.8 65.4,35.9 64.5,32.5 62.6,33.6 55.2,45.0
   area Felwood "Irontree Woods" lvl 53 count 4 lap 621 yield 2.0 items 10620,7912 only Alliance respawn 600 nodes "Small Thorium Vein" at 49.7,32.0 52.6,31.0 63.7,24.9 61.8,21.2 57.7,16.5 52.0,18.3 48.1,23.9
-  area Blasted Lands "Garrison Armory" lvl 45 count 5 lap 623 yield 1.8 items 7912,3858 only Alliance respawn 600 nodes "Small Thorium Vein" at 63.4,26.4 73.6,8.0 74.0,5.2 74.0,5.1 72.9,2.2 71.8,1.3 57.7,0.3 53.5,4.8 53.5,10.9
+  area Un'Goro Crater "Ironstone Plateau" lvl 52 count 3 lap 614 yield 1.8 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 72.2,25.2 70.0,15.4 69.0,13.7 67.9,12.6 55.8,11.3 56.5,15.3
+  area The Hinterlands "The Altar of Zul" lvl 40 count 1 lap 605 yield 0.6 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 50.2,70.0 56.1,67.4 51.1,64.4
   area Feralas "Ruins of Isildien" lvl 46 count 1 lap 607 yield 0.8 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 59.2,74.6 64.5,68.9 60.5,65.1
   area Eastern Plaguelands "Northdale" lvl 58 count 3 lap 668 yield 3.2 items 10620,12365 only Horde respawn 600 nodes "Rich Thorium Vein,Small Thorium Vein" at 75.7,71.0 85.2,47.4 84.4,35.8 69.8,11.3 54.2,26.8 67.0,62.1
-  area Un'Goro Crater "Ironstone Plateau" lvl 52 count 3 lap 614 yield 1.8 items 10620,12365 only Horde respawn 600 nodes "Small Thorium Vein" at 72.2,25.2 70.0,15.4 69.0,13.7 67.9,12.6 55.8,11.3 56.5,15.3
   area Azshara "Temple of Arkkoran" lvl 54 count 1 lap 606 yield 1.0 items 10620,12365 only Horde respawn 600 nodes "Rich Thorium Vein" at 68.9,58.1 74.0,57.6 79.5,36.7 79.4,27.0 78.7,22.3 63.9,52.6
-  area The Hinterlands "The Altar of Zul" lvl 40 count 1 lap 605 yield 0.6 items 10620,12365 only Horde respawn 600 nodes "Small Thorium Vein" at 50.2,70.0 56.1,67.4 51.1,64.4
   auction 12359 x720
 
 step Hand in Imperial Plate Boots
@@ -3428,12 +3404,11 @@ step Get 500 Thorium Bars
   area Eastern Plaguelands "Northpass Tower" lvl 58 count 2 lap 612 yield 2.3 items 10620,12365 only Alliance respawn 600 nodes "Rich Thorium Vein" at 71.5,46.6 74.2,28.9 73.8,17.2 70.0,11.4 61.0,25.2 61.1,30.2 66.4,39.6
   area Western Plaguelands "The Weeping Cave" lvl 55 count 2 lap 612 yield 2.2 items 10620,12365 respawn 600 nodes "Rich Thorium Vein,Small Thorium Vein" at 54.9,61.3 63.6,45.3 65.7,37.8 65.4,35.9 64.5,32.5 62.6,33.6 55.2,45.0
   area Felwood "Irontree Woods" lvl 53 count 4 lap 621 yield 2.0 items 10620,7912 only Alliance respawn 600 nodes "Small Thorium Vein" at 49.7,32.0 52.6,31.0 63.7,24.9 61.8,21.2 57.7,16.5 52.0,18.3 48.1,23.9
-  area Blasted Lands "Garrison Armory" lvl 45 count 5 lap 623 yield 1.8 items 7912,3858 only Alliance respawn 600 nodes "Small Thorium Vein" at 63.4,26.4 73.6,8.0 74.0,5.2 74.0,5.1 72.9,2.2 71.8,1.3 57.7,0.3 53.5,4.8 53.5,10.9
+  area Un'Goro Crater "Ironstone Plateau" lvl 52 count 3 lap 614 yield 1.8 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 72.2,25.2 70.0,15.4 69.0,13.7 67.9,12.6 55.8,11.3 56.5,15.3
+  area The Hinterlands "The Altar of Zul" lvl 40 count 1 lap 605 yield 0.6 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 50.2,70.0 56.1,67.4 51.1,64.4
   area Feralas "Ruins of Isildien" lvl 46 count 1 lap 607 yield 0.8 items 10620,12365 respawn 600 nodes "Small Thorium Vein" at 59.2,74.6 64.5,68.9 60.5,65.1
   area Eastern Plaguelands "Northdale" lvl 58 count 3 lap 668 yield 3.2 items 10620,12365 only Horde respawn 600 nodes "Rich Thorium Vein,Small Thorium Vein" at 75.7,71.0 85.2,47.4 84.4,35.8 69.8,11.3 54.2,26.8 67.0,62.1
-  area Un'Goro Crater "Ironstone Plateau" lvl 52 count 3 lap 614 yield 1.8 items 10620,12365 only Horde respawn 600 nodes "Small Thorium Vein" at 72.2,25.2 70.0,15.4 69.0,13.7 67.9,12.6 55.8,11.3 56.5,15.3
   area Azshara "Temple of Arkkoran" lvl 54 count 1 lap 606 yield 1.0 items 10620,12365 only Horde respawn 600 nodes "Rich Thorium Vein" at 68.9,58.1 74.0,57.6 79.5,36.7 79.4,27.0 78.7,22.3 63.9,52.6
-  area The Hinterlands "The Altar of Zul" lvl 40 count 1 lap 605 yield 0.6 items 10620,12365 only Horde respawn 600 nodes "Small Thorium Vein" at 50.2,70.0 56.1,67.4 51.1,64.4
   auction 12359 x500
 
 step Hand in Imperial Plate Leggings
