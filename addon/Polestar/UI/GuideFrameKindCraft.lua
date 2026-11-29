@@ -183,12 +183,13 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 
 	-- A region's button at a goal row's right edge, in the middle of the row, with room above and below it (a look's
-	-- button may take the mouse a little past its edges); the row's text wraps clear of it.
+	-- button may take the mouse a little past its edges); the row's text wraps clear of it, and a count column (the
+	-- row's own or a skin's) stands left of it (GF.MeasureRow reads `psButtonRight`).
 	local function rowButton(row, b, width)
 		b:ClearAllPoints()
 		b:SetPoint("RIGHT", row, "RIGHT", -PAD, 0)
 		local shown = b:IsShown()
-		row.psRightMin = PAD + (shown and b:GetWidth() + 8 or 0)
+		row.psButtonRight = shown and (PAD + b:GetWidth() + 8) or nil
 		local h = GF.MeasureRow(row, width)
 		return shown and max(h, floor(b:GetHeight() + 16 + 0.5)) or h
 	end
@@ -535,14 +536,16 @@ ns.UI.GuideFrame.Part(function(GF)
 		return g
 	end
 	-- A gathering step's action row (KindCraft's `title`, `where`, `item`): the step's action in its title's words, the
-	-- count, what it yields as its icon (the profession's own icon is the skill line's alone), the title's where-part
-	-- on the line under it ("Fishing: Professions tab (K by default)"): the card's header, which would say it all
-	-- again, steps aside (GuideFrame.lua).
+	-- count, what it yields as its icon (the profession's own icon is the skill line's alone), the title's facts on the
+	-- line under it and where its spell is ("Fishing: Professions tab (K by default)") in its tooltip (GF.SpellWhere):
+	-- the card's header, which would say it all again, steps aside (GuideFrame.lua).
 	function GF.PaintGatherRow(r, gv, m)
 		local icon = m.item and C().ItemIcon and C().ItemIcon(m.item) or nil
 		GF.PaintGoalRow(r, GF.SkillRowGoal(r, gv, icon, m.title), true)
-		if m.where and not r.Sub:IsShown() then
-			UI.SetCounted(r.Sub, m.where)
+		local facts, hint = GF.SpellWhere(m.where)
+		r.psWhereTip = hint
+		if facts and not r.Sub:IsShown() then
+			UI.SetCounted(r.Sub, facts)
 			r.Sub:Show()
 		end
 	end
@@ -747,7 +750,8 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- bank and the mail), where (a vendor). A gathering area way: with no area safe yet, from which level one is
 	-- ("Safe Copper Ore area from level 6"); not the way taken, its best area and how far (taken, its rows say it).
 	-- `toGet`: what the bags still lack.
-	local function waySub(w, toGet)
+	-- `lone`: the way folded into the item's row, whose count column says what is left: its price alone.
+	local function waySub(w, toGet, lone)
 		local areas = w.areas
 		if areas then
 			if areas.safeFrom or areas.skillFrom then return areaSafeText(areas) end
@@ -759,7 +763,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		local parts = {}
 		if w.way == "buy" then
 			local n = w.toGet or toGet
-			if n > 0 then
+			if lone then
+				parts[1] = n > 0 and w.copper and format(L["about %s at your last search"], ns.MoneyText(w.copper)) or nil
+			elseif n > 0 then
 				parts[1] = w.copper and format(L["%s more, about %s at your last search"], ns.Thousands(n), ns.MoneyText(w.copper))
 					or format(L["%s more"], ns.Thousands(n))
 			end
@@ -977,13 +983,15 @@ ns.UI.GuideFrame.Part(function(GF)
 				local h
 				if r.psMeasure then
 					h = r:psMeasure(width - x)
-				elseif b and r.psSwitch then
-					h = rowButton(r, b, width - x)
-				elseif b then
+				elseif b and b.Label then
 					local g
 					h, g = fitButton(r, b, width - x, "icon-goto", b.Label:GetText(), r.psBest ~= nil, force)
 					glyph = glyph or g
+				elseif b then
+					-- A control with no label to give way (a switch): its room alone.
+					h = rowButton(r, b, width - x)
 				else
+					r.psButtonRight = nil
 					h = GF.MeasureRow(r, width - x)
 				end
 				-- An area's "Best" right after its name, which gives way first.
@@ -1100,7 +1108,7 @@ ns.UI.GuideFrame.Part(function(GF)
 					-- It hovers as its item (the goal row's tooltip), not as a way among others.
 					r.psTipFn = nil
 					local w = lone
-					local where = waySub(w, max(0, e.need - e.have))
+					local where = waySub(w, max(0, e.need - e.have), true)
 					local sub = where
 					if w.way ~= "gather" then sub = where and (wayText(w) .. DOT .. where) or wayText(w) end
 					UI.SetCounted(r.Sub, sub or "")

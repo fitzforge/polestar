@@ -538,6 +538,17 @@
 --   Orange: every craft gives a point
 --   Yellow: most crafts give a point
 --   Green: few crafts give a point
+--   Craft %s
+--   Get %s
+--   Mine %s
+--   Gather %s
+--   Skin %s
+--   Pick one way
+--   All bought
+--   %d to buy
+--   Step %s
+--   needs level %d
+--   about %s at your last search
 --   %s more
 --   %s more, about %s at your last search
 --   Buy it at the Auction House
@@ -5796,6 +5807,17 @@ L["Learn %s first"] = "先学习%s"
 L["Orange: every craft gives a point"] = "橙色：每次制作都加一点"
 L["Yellow: most crafts give a point"] = "黄色：多数制作会加一点"
 L["Green: few crafts give a point"] = "绿色：少数制作会加一点"
+L["Craft %s"] = "制作%s"
+L["Get %s"] = "获取%s"
+L["Mine %s"] = "开采%s"
+L["Gather %s"] = "采集%s"
+L["Skin %s"] = "剥皮：%s"
+L["Pick one way"] = "选一种方式"
+L["All bought"] = "已全部购买"
+L["%d to buy"] = "还需购买 %d"
+L["Step %s"] = "步骤 %s"
+L["needs level %d"] = "需要等级 %d"
+L["about %s at your last search"] = "按你上次搜索约 %s"
 L["%s more"] = "还差 %s"
 L["%s more, about %s at your last search"] = "还差 %s，按你上次搜索约 %s"
 L["Buy it at the Auction House"] = "在拍卖行购买"

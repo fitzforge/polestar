@@ -302,15 +302,15 @@ for _, r in ipairs(f.List) do
 				if fs:IsTruncated() and not oneLine then bad[#bad + 1] = "cut: " .. plain(fs:GetText()) end
 				if oneLine and fs:GetWordWrap() then bad[#bad + 1] = "wraps: " .. plain(fs:GetText()) end
 				-- Its width plus the indent, the icon's column and the button's room fits the window.
-				if r.psButton and r.psButton:IsShown() and (r.psRightMin or 0) < r.psButton:GetWidth() then bad[#bad + 1] = "no room for the button: " .. plain(fs:GetText()) end
-				if (r.psIndent or 0) + TEXT_X + fs:GetWidth() + (r.psRightMin or 0) > width then bad[#bad + 1] = "past the edge: " .. plain(fs:GetText()) end
+				if r.psButton and r.psButton:IsShown() and (r.psButtonRight or 0) < r.psButton:GetWidth() then bad[#bad + 1] = "no room for the button: " .. plain(fs:GetText()) end
+				if (r.psIndent or 0) + TEXT_X + fs:GetWidth() + (r.psButtonRight or r.psRightMin or 0) > width then bad[#bad + 1] = "past the edge: " .. plain(fs:GetText()) end
 			end
 		end
 	end
 end
 emit({ bad = bad, n = n })`);
 	assert.deepEqual(Object.values(out.bad), [], 'Lua\'s empty table reads as {}');
-	assert.equal(out.n, 9, 'the action row\'s text and its where-line, three areas with their lines, the spawns line');
+	assert.equal(out.n, 8, 'the action row\'s text (where its spell is: its tooltip), three areas with their lines, the spawns line');
 });
 
 // The map (Nav/Layers.lua): no area is shaded anywhere, on any surface (Fitz, 0.4.4: "No shaded areas anywhere").
