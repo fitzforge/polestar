@@ -884,9 +884,9 @@ function Arrow.RoamLines(roam)
 	else
 		first = say(L["Roam %s for ore"], L["Roam near %s, %s, for ore"])
 	end
-	-- A paired gathering step's area (Herbalism + Mining, `pair`): both kinds show, the veins by tracking, the herbs' and
-	-- the veins' spawns by the markers.
-	if roam.pair then return first, L["Veins and herbs show on your minimap"] end
+	-- A paired gathering step's area (Herbalism + Mining, `pair`): both kinds show, the herbs first as the guide's title,
+	-- by tracking and by the markers.
+	if roam.pair then return first, L["Herbs and veins show on your minimap"] end
 	return first, roam.verb == "herb" and L["Herbs show on your minimap"] or L["Veins show on your minimap"]
 end
 -- The profession's glyph the dial wears while the arrow rests in a gathering area, by the roam's verb: its tab's own

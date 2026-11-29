@@ -418,34 +418,43 @@ end
 -- What a gathering skill step's row gathers, its verb's object, where the step's areas say: "Copper and Tin Veins",
 -- "Chunks of Amber", "Peacebloom, Silverleaf and Earthroot", "Durotar Tigers and Mottled Boars"; `most` names at most,
 -- the rest counted ("Durotar Tigers and 2 more"). The arrow's roam line names the same (Nav/Arrow.lua), so a step
--- reads one way wherever it is said. A paired gathering step's (KC.Mates) names both skills' kinds, each skill's two
--- highest (what the step is about: its row stays within two lines beside both counts): each skill's words in `parts`
--- ({ { words, line } } in step order: the row's "Mine Iron and gather Wild Steelbloom and Kingsblood"), and as one
--- object the highest of each with `most` ("Iron Deposits and Kingsblood", "Iron Deposits, Kingsblood and 2 more":
--- the roam line's), else all of them. `alone` (a number): this skill's last `alone` names only (the highest skill
--- first asks: NodeData's order). -> the words, the skill line (the lead's) and the parts, or nil
--- `bare` (a paired step's row, the English client's): ores by their metal alone ("Mine Iron and gather Wild Steelbloom
--- and Kingsblood"), as the guide's step titles say them: the row keeps to two lines beside both counts.
+-- reads one way wherever it is said. A paired gathering step's (KC.Mates) names both skills' kinds in the step's order
+-- (Herbalism + Mining: the herbs first, as the guide's title), each skill's two highest (what the step is about: its row
+-- stays within two lines beside both counts): each skill's words in `parts` ({ { words, line } }: the row's "Gather
+-- Wild Steelbloom and Kingsblood and mine Iron"), and as one object with `most` the herbs one by one and the veins
+-- ("Peacebloom, Silverleaf and Copper Veins", "Wild Steelbloom, Kingsblood and 2 more": the roam line's), else all of
+-- them. `alone` (a number): this skill's last `alone` names only (the highest skill first asks: NodeData's order).
+-- `bare` (a paired step's row, the English client's): ores by their metal alone ("… and mine Iron"), as the guide's
+-- step titles say them: the row keeps to two lines beside both counts. -> the words, the skill line (the lead's) and
+-- the parts, or nil
 function KC.GatherObject(view, goal, areas, most, alone, bare)
 	local L = ns.L
 	if not L then return nil end
 	local mates = not alone and KC.Mates(view, goal)
 	if mates then
-		local parts, firsts, rest = {}, {}, 0
+		local parts, phrases, rest = {}, {}, 0
 		for _, g in ipairs(mates) do
 			local words = KC.GatherObject(view, g, areas, nil, 2, true)
 			if words then
 				parts[#parts + 1] = { words = words, line = g.skillLine }
 				local n = g.skillLine == 393 and KC.Beasts(view, g, areas) or nodeKinds(view, g.skillLine)
-				firsts[#firsts + 1] = KC.GatherObject(view, g, areas, nil, 1)
-				rest = rest + math.max(0, #n - 1)
+				if g.skillLine == 182 then
+					for k = math.max(1, #n - 1), #n do phrases[#phrases + 1] = n[k] end
+				else
+					phrases[#phrases + 1] = KC.GatherObject(view, g, areas, nil, 2)
+				end
+				rest = rest + math.max(0, #n - 2)
 			end
 		end
 		-- Both skills' words or none: the step's own title (which names both) rather than a row naming one skill only.
 		if #parts < #mates then return nil end
 		local words
 		if most then
-			words = rest > 0 and string.format(L["%s, %s and %d more"], firsts[1], firsts[2], rest) or string.format(L["%s and %s"], firsts[1], firsts[2])
+			if #phrases > 3 then
+				rest = rest + #phrases - 2
+				phrases = { phrases[1], phrases[2] }
+			end
+			words = rest > 0 and string.format(L["%s, %s and %d more"], phrases[1], phrases[2], rest) or andList(phrases)
 		else
 			words = string.format(L["%s and %s"], parts[1].words, parts[2].words)
 		end
@@ -491,8 +500,8 @@ end
 
 -- A gathering skill step's row words: GatherTitle's action, or what the step's areas offer the character where
 -- known (KC.GatherObject): "Mine Copper and Tin Veins", "Gather Peacebloom, Silverleaf and Earthroot", "Skin Durotar
--- Tigers and Mottled Boars" (never "Skin beasts of level 1-10"); a paired gathering step's both, its veins first:
--- "Mine Iron and gather Wild Steelbloom and Kingsblood".
+-- Tigers and Mottled Boars" (never "Skin beasts of level 1-10"); a paired gathering step's both, in the step's order
+-- (the herbs first): "Gather Wild Steelbloom and Kingsblood and mine Iron".
 function KC.GatherAction(view, goal, areas)
 	local _, _, action = KC.GatherTitle(view)
 	local words, line, parts = KC.GatherObject(view, goal, areas)
@@ -503,7 +512,7 @@ function KC.GatherAction(view, goal, areas)
 		for _, p in ipairs(parts) do
 			if p.line == 186 then mine = p.words elseif p.line == 182 then herb = p.words end
 		end
-		if mine and herb then return string.format(L["Mine %s and gather %s"], mine, herb) end
+		if mine and herb then return string.format(L["Gather %s and mine %s"], herb, mine) end
 	end
 	if line == 393 then return string.format(L["Skin %s"], words) end
 	if line == 182 then return string.format(L["Gather %s"], words) end

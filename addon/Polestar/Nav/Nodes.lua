@@ -426,7 +426,7 @@ function Nodes.StepLine(stepIndex)
 		end
 	end
 	-- A paired gathering step (Herbalism + Mining) shows both skills' spawns.
-	if lines[186] and lines[182] then category = L["Ore and herb"] end
+	if lines[186] and lines[182] then category = L["Herb and ore"] end
 	for i, k in ipairs(list) do
 		if set[i] then
 			local shown = k.base > 0 and set[k.base] and k.base or i

@@ -567,8 +567,8 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- count, what it yields as its icon (the profession's own icon is the skill line's alone), the title's facts on the
 	-- line under it and where its spell is ("Fishing: Professions tab (K by default)") in its tooltip (GF.SpellWhere):
 	-- the card's header, which would say it all again, steps aside (GuideFrame.lua). A paired gathering step's row
-	-- (`m.goals`: Mining's and Herbalism's goal views, in the skill lines' order) counts each skill on a line of its own,
-	-- "20/50" over "31/50", as the skill lines above stand: the column keeps narrow and the text keeps to two lines. A
+	-- (`m.goals`: Herbalism's and Mining's goal views, in the skill lines' order) counts each skill on a line of its own,
+	-- "31/50" over "20/50", as the skill lines above stand: the column keeps narrow and the text keeps to two lines. A
 	-- count met wears the success colour while the other is still to go, both met the whole column.
 	function GF.PaintGatherRow(r, gv, m)
 		local icon = m.item and C().ItemIcon and C().ItemIcon(m.item) or nil
@@ -754,8 +754,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		if not n then return nil end
 		n = floor(n + 0.5)
 		if verb == "herb" then return n == 1 and L["1 herb"] or format(L["%d herbs"], n) end
-		-- A paired gathering step's area (KC.Areas `pair`): its veins and herbs up at once together.
-		if verb == "pair" then return format(L["%d veins and herbs"], n) end
+		-- A paired gathering step's area (KC.Areas `pair`): its herbs and veins up at once together, the herbs first as
+		-- the guide's title (Herbalism + Mining).
+		if verb == "pair" then return format(L["%d herbs and veins"], n) end
 		if verb == "fish" then return n == 1 and L["1 pool"] or format(L["%d pools"], n) end
 		return n == 1 and L["1 vein"] or format(L["%d veins"], n)
 	end
@@ -808,7 +809,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- yet"); a water the rank still keeps: from which skill.
 	local function areaSafeTexts(areas)
 		if areas.skillFrom then return { format(L["A water opens at Fishing %d"], areas.skillFrom) } end
-		local none = areas.pair and L["No safe veins or herbs yet"] or areas.verb == "fish" and L["No safe water yet"] or areas.verb == "herb" and L["No safe herbs yet"] or areas.verb == "skin" and L["No safe beasts yet"] or L["No safe veins yet"]
+		local none = areas.pair and L["No safe herbs or veins yet"] or areas.verb == "fish" and L["No safe water yet"] or areas.verb == "herb" and L["No safe herbs yet"] or areas.verb == "skin" and L["No safe beasts yet"] or L["No safe veins yet"]
 		local level = none .. DOT .. format(L["from level %d"], areas.safeFrom)
 		if not areas.safeZone then return { level, none } end
 		return { none .. DOT .. format(L["%s from level %d"], areas.safeZone, areas.safeFrom), level, none }
