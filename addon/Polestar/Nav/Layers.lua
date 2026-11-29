@@ -198,7 +198,9 @@ local function updateGoals(world, index, view)
 	local pins = {}
 	-- The step's goals, then the Along the way list's (Engine.GetAlong: along
 	-- steps and pinned quests, #644). The While you're here line has its own
-	-- layer (updateHere).
+	-- layer (updateHere). A hand-in gets no pin: the game marks a finished
+	-- quest's NPC on the map itself (its "?"); the arrow and its target marker
+	-- still lead there when it is the goal the arrow is on.
 	local list, own = view.goals, #view.goals
 	if Engine.GetAlong then
 		list = {}
@@ -208,7 +210,7 @@ local function updateGoals(world, index, view)
 		end
 	end
 	for i, goal in ipairs(list) do
-		if goal.map and goal.x and goal.y and (goal.status == "active" or goal.status == "pending")
+		if goal.map and goal.x and goal.y and goal.t ~= "turnin" and (goal.status == "active" or goal.status == "pending")
 			and not (target and target.map == goal.map and target.x == goal.x and target.y == goal.y) then
 			local text = goal.text
 			pins[#pins + 1] = {
@@ -404,7 +406,8 @@ local function updateHere(world, minimap)
 	local target = Nav.GetTarget()
 	local lines = {}
 	for i, v in ipairs(all) do
-		if v.map and v.x and v.y and not (target and target.stepIndex == v.step and target.goalIndex == v.index) then
+		-- A hand-in line gets no mark, as a step's hand-in gets no pin (updateGoals).
+		if v.map and v.x and v.y and v.here ~= "turnin" and not (target and target.stepIndex == v.step and target.goalIndex == v.index) then
 			lines[#lines + 1] = { v = v, i = i }
 		end
 	end
