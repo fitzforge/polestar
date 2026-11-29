@@ -155,6 +155,27 @@ test('a range\'s areas take only what its starting skill can skin, mine or pick:
 	assert.equal(partPoints(pts, 105, 125), partPoints(pts, 105, 125), 'one array per part: the areas are memoised on it');
 });
 
+// Mulgore's Skinning 50-75 (0.4.4 personas): Red Cloud Mesa's starter tiers and two larger, higher cuts took the
+// zone's three slots, so a character of 8 had no area in Mulgore. The lowest usable area comes first.
+test('a zone offers its lowest-level area that is no starting area\'s own first, then its best up to three', () => {
+	const { zoneAreas } = require('../tools/lib/professions/gathering/build');
+	const a = (name, level, score) => ({ name, near: false, level, score });
+	const mesa = a('Red Cloud Mesa', 2, 9);
+	const mesa1 = a('Red Cloud Mesa', 1, 5);
+	const plains = a('The Rolling Plains', 9, 8);
+	const bluff = a('Thunder Bluff', 11, 8);
+	const palemane = a('Palemane Rock', 7, 1);
+	const well = a('Thunderhorn Water Well', 8, 2);
+	const list = [mesa, plains, bluff, mesa1, well, palemane];
+	const starter = (x) => x.level <= 5;
+	const got = zoneAreas(list, [10], true, starter);
+	assert.equal(got[0], palemane, 'the lowest area a character past the starting levels may take');
+	assert.deepEqual(got.slice(1), [mesa, plains, bluff, mesa1], 'then the best three for the part\'s level, with the tiers of a chosen one');
+	const coast = a('Merchant Coast', 10, 1);
+	const high = zoneAreas([coast, a('A', 30, 5), a('B', 31, 4), a('C', 32, 3)], [34]);
+	assert.deepEqual(high.map((x) => x.name), ['A', 'B', 'C'], 'a lowest area more than LOW_SPAN levels under the part\'s is not kept first');
+});
+
 test('a range offers the areas of several zones for both factions, one area once when both sides share it', () => {
 	const { partAreas } = require('../tools/lib/professions/gathering/build');
 	const ctx = stubCtx([[200, 'Guard', 30, 'H', 90, 90], [201, 'Vendor', 30, 'H', 91, 90], [202, 'Innkeeper', 30, 'H', 90, 91]]);

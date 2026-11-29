@@ -159,7 +159,8 @@ function renderRoute(ctx, prof, route) {
 					for (const l of areas) if (l.zone === map) l.factions = l.factions.filter((x) => x !== side);
 					areas = areas.filter((l) => l.factions.length);
 				}
-				for (const a of B.zoneAreas(list, B.partLevels(prof, b), !!prof.spanLevels)) areas.push({ zone: map, area: a, factions: [side], ...(B.START_MAPS.has(map) && a.level <= B.STARTER_LEVEL ? { starter: true } : {}) });
+				const starter = (a) => B.START_MAPS.has(map) && a.level <= B.STARTER_LEVEL;
+				for (const a of B.zoneAreas(list, B.partLevels(prof, b), !!prof.spanLevels, starter)) areas.push({ zone: map, area: a, factions: [side], ...(starter(a) ? { starter: true } : {}) });
 			}
 		}
 		return areas;
