@@ -67,7 +67,9 @@ ${body}` }).emitted[0];
 test('the choice step: title, Pick one way, a row per specialisation with what it gives, Not now, the note once', () => {
 	const out = run(`Polestar.Set("ui.width", 480); stub.advance(0.5); GF.Layout(); stub.advance(1)
 local f = GF.RegionFrame("choice")
-emit({ shown = f and f:IsShown() or false, rows = rows(), person = GF.parts.person:IsShown() })`);
+local skip = f and f.List[5]
+emit({ shown = f and f:IsShown() or false, rows = rows(), person = GF.parts.person:IsShown(),
+	skipIcon = skip and tostring(skip.Icon:GetTexture()) or false, skipDot = skip and rawget(skip, "psDot") and skip.psDot:IsShown() or false })`);
 	assert.equal(out.shown, true);
 	assert.equal(out.person, false, 'the region stands for every goal of the step');
 	assert.deepEqual(out.rows.map((r) => r.text || r.line), ['Choose your specialisation', 'Pick one way', 'Armorsmith', 'Weaponsmith', 'Not now', 'Its quest makes it final; only unlearning Blacksmithing undoes it.']);
@@ -76,6 +78,8 @@ emit({ shown = f and f:IsShown() or false, rows = rows(), person = GF.parts.pers
 	assert.equal(out.rows[3].button, 'Guide me', 'every option row has its Guide me');
 	assert.equal(out.rows[4].button, false, 'Not now has no Guide me');
 	assert.equal(out.rows[4].spellIcon, false);
+	assert.match(out.skipIcon, /skip$/, 'Not now wears the header Skip\'s glyph');
+	assert.equal(out.skipDot, false, 'and no radio mark');
 });
 
 // (The stub measures text wider than the client: what gives way at 480 here gives way nearer 340 in the game; the
