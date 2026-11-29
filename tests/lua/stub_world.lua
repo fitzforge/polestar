@@ -53,6 +53,7 @@ local world = {
 	indoors = false, -- IsIndoors(): in a cave, mine or building
 	resting = false, -- IsResting(): in a town's or a city's rest area
 	maps = {},
+	areas = {}, -- AreaTable id -> its name (C_Map.GetAreaInfo): world.addArea
 	log = {},
 	completed = {},
 	titles = {},
@@ -95,6 +96,11 @@ function world.addMap(id, b)
 		id = id, name = b.name, c = b.c, left = b.left, right = b.right, top = b.top, bottom = b.bottom,
 		parent = b.parent, mapType = b.mapType,
 	}
+end
+
+-- An AreaTable entry (a zone or subzone): its name, as C_Map.GetAreaInfo answers it.
+function world.addArea(id, name)
+	world.areas[id] = name
 end
 
 -- z: the player's height (world yards) where it is known; nil clears it.
@@ -559,6 +565,11 @@ function C_Map.GetMapInfo(map)
 	local b = world.maps[map]
 	if not b then return nil end
 	return { mapID = map, name = b.name, mapType = b.mapType or 3, parentMapID = b.parent or 0 }
+end
+
+-- The name of an AreaTable entry the test added (world.addArea), else nil, as the client answers an unknown id.
+function C_Map.GetAreaInfo(id)
+	return world.areas[id]
 end
 
 ---------------------------------------------------------------------------

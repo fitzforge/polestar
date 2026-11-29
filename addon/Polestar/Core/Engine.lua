@@ -3768,14 +3768,23 @@ function Own.inAreaSubzone(c)
 	return same(sub, place)
 end
 
--- Whether the player (pc, px, py) is in area c of goal: in its subzone (an area with `aid`, not `near`), or for
--- open ground within AREA_NEAR yards of its outline; while they were in it already (Own.areaIn), until AREA_BORDER
--- yards past where they last were in it.
+-- Whether area c is named after its zone itself (no subzone under its nodes: open zones, the capitals): the client
+-- never reports the zone's name as a subzone, so such an area is entered as open ground is.
+function Own.areaZoneNamed(c)
+	local C = Compat()
+	local place = c.aid and C.GetAreaName and C.GetAreaName(c.aid)
+	local zone = c.map and C.GetMapName and C.GetMapName(c.map)
+	return place ~= nil and zone ~= nil and same(place, zone)
+end
+
+-- Whether the player (pc, px, py) is in area c of goal: in its subzone (an area with `aid`, not `near`, not named
+-- after its zone), or for open ground and a zone-named area within AREA_NEAR yards of its outline; while they were
+-- in it already (Own.areaIn), until AREA_BORDER yards past where they last were in it.
 function Own.areaInside(goal, c, pc, px, py)
 	local w = Own.areaWorld(c)
 	if not (w and pc == w.c) then return false end
 	local now
-	if c.aid and not c.near then
+	if c.aid and not c.near and not Own.areaZoneNamed(c) then
 		now = Own.inAreaSubzone(c)
 	else
 		now = Own.areaDistance(w, px, py) <= Own.AREA_NEAR

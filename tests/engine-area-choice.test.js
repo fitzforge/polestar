@@ -237,6 +237,20 @@ emit(r)`);
 	assert.notEqual(out.far.state, 'arrived');
 });
 
+test('an area named after its zone (no subzone under its nodes: open zones, capitals) is entered as open ground: within 150 yards of its outline', () => {
+	// AreaTable 215 is Mulgore itself: the client never reports it as a subzone.
+	const ZONED = withMiddle(area(1412, 'Mulgore', 1, box(20, 30, 28, 40), ', aid = 215'));
+	const out = engine([ZONED], { level: 3, at: [1412, 24, 42] }, `
+local r = { near = arrow(), choices = choices() } -- 100 yards south of its outline, no subzone
+w.moveTo(1412, 24, 45); stub.advance(0.6) -- 250 yards
+r.far = arrow()
+emit(r)`, 'local area = C_Map.GetAreaInfo\nC_Map.GetAreaInfo = function(id) if id == 215 then return "Mulgore" end return area(id) end');
+	assert.equal(out.near.state, 'arrived', 'the arrow rests though no subzone is "Mulgore"');
+	assert.equal(out.near.roam, 'Mulgore');
+	assert.equal(out.choices.here[0], true, 'you\'re here');
+	assert.notEqual(out.far.state, 'arrived');
+});
+
 test('already inside when Guide me is pressed, or landed inside by a zeppelin: the arrow rests at once', () => {
 	const out = engine([SKYWATCH, RED_CLOUD], { level: 3, at: [1413, 50, 50] }, `
 local r = {}

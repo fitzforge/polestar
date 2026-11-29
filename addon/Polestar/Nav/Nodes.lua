@@ -369,6 +369,9 @@ end
 
 local mm, mmRings, mmShown = nil, {}, 0
 local near, nearS, nearD, nearX, nearY = {}, {}, {}, {}, {} -- the rings in view this draw: point, its store, distance², place
+-- Reused by the draws with more than MAX_MINIMAP in view: the order by distance and the nearest kept.
+local order, keepI, keepS, keepX, keepY = {}, {}, {}, {}, {}
+local function nearer(a, b) return nearD[a] < nearD[b] end
 local watching = false
 
 local function ring(i)
@@ -435,10 +438,9 @@ local function drawMinimap(c0, x0, y0, radius, facing, square)
 	-- More than MAX_MINIMAP in view (zoomed far out in a dense zone): the nearest.
 	local shown = n
 	if n > MAX_MINIMAP then
-		local order = {}
 		for k = 1, n do order[k] = k end
-		table.sort(order, function(a, b) return nearD[a] < nearD[b] end)
-		local keepI, keepS, keepX, keepY = {}, {}, {}, {}
+		for k = n + 1, #order do order[k] = nil end
+		table.sort(order, nearer)
 		for k = 1, MAX_MINIMAP do
 			local o = order[k]
 			keepI[k], keepS[k], keepX[k], keepY[k] = near[o], nearS[o], nearX[o], nearY[o]
@@ -766,14 +768,39 @@ end
 -- Events
 ---------------------------------------------------------------------------
 
-local function again()
+-- One refresh a frame however many messages ask (a step change fires STEP_CHANGED, TABS_CHANGED and AREA_CHANGED
+-- together); refresh() swaps nothing when the kinds wanted are the same.
+local pending = false
+local function flush()
+	pending = false
 	if refresh() then
 		redrawWorld()
 		redrawMinimap()
 	end
 end
+local function again()
+	if pending then return end
+	pending = true
+	ns.After(0, flush)
+end
 
-ns.On("TABS_CHANGED", again)
+-- TABS_CHANGED comes after every goal tick too (each kill): only a tab opened, closed or on another step asks again.
+local tabIds, tabSteps, tabN = {}, {}, 0
+local function tabsChanged(list)
+	local n = type(list) == "table" and #list or 0
+	local changed = n ~= tabN
+	for i = 1, n do
+		local t = list[i]
+		if tabIds[i] ~= t.guideId or tabSteps[i] ~= t.stepIndex then
+			tabIds[i], tabSteps[i], changed = t.guideId, t.stepIndex, true
+		end
+	end
+	for i = n + 1, tabN do tabIds[i], tabSteps[i] = nil, nil end
+	tabN = n
+	if changed then again() end
+end
+
+ns.On("TABS_CHANGED", tabsChanged)
 ns.On("MATERIALS_CHANGED", again)
 ns.On("AREA_CHANGED", again)
 ns.On("STEP_CHANGED", again)
