@@ -75,22 +75,29 @@ return {
 
 	-- Step 12: Out of the river
 	["Out of the river"] = "Raus aus dem Fluss",
-	-- {zone:1437} Wetlands · {area:880} Thandol Span · {area:272} Tarren Mill
-	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "Vorsicht: Vom Vorsprung des Damms landest du im Fluss darunter, im {zone:1437}. Klettere lange vor dem Wasserfall bei etwa 65,77 an seinem Westufer heraus: Der Sturz ist tödlich. Geh dann nach Nordwesten zur Straße und folge ihr nach Norden über {area:880} nach Arathi, oder benutze deinen Ruhestein, wenn er in {area:272} gebunden ist.",
+	-- {zone:1437} Wetlands · {area:880} Thandol Span
+	-- was: ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "Vorsicht: Vom Vorsprung des Damms landest du im Fluss darunter, im {zone:1437}. Klettere lange vor dem Wasserfall bei etwa 65,77 an seinem Westufer heraus: Der Sturz ist tödlich. Geh dann nach Nordwesten zur Straße und folge ihr nach Norden über {area:880} nach Arathi, oder benutze deinen Ruhestein, wenn er in {area:272} gebunden ist."
+	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi."] = "",
 	["West bank, before the waterfall"] = "Westufer, vor dem Wasserfall",
 	["West bank"] = "Westufer",
 
-	-- Step 13: Thoradin's Wall
+	-- Step 13: Out of the river
+	-- {zone:1437} Wetlands · {area:880} Thandol Span · {area:272} Tarren Mill
+	-- was: ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "Vorsicht: Vom Vorsprung des Damms landest du im Fluss darunter, im {zone:1437}. Klettere lange vor dem Wasserfall bei etwa 65,77 an seinem Westufer heraus: Der Sturz ist tödlich. Geh dann nach Nordwesten zur Straße und folge ihr nach Norden über {area:880} nach Arathi, oder benutze deinen Ruhestein, wenn er in {area:272} gebunden ist."
+	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Your Hearthstone isn't ready yet: head north-west to the road and follow it north over {area:880} into Arathi, or hearth to {area:272} once it is."] = "",
+
+	-- Step 14: Thoradin's Wall
 	-- {area:1057} Thoradin's Wall · {area:287} Hillsbrad
 	["At the gate in {area:1057} between Arathi and {area:287}, turn north and follow the wall on the {area:287} side to a fallen cart leaning against it. Jump up the cart and its ladder onto the wall, then over the rocks to the hidden camp. Some characters cannot fit under the cargo netting at the camp; another race or a smaller form gets through."] = "Wende dich am Tor in {area:1057} zwischen Arathi und {area:287} nach Norden und folge der Mauer auf der Seite von {area:287} zu einem umgestürzten Karren, der an ihr lehnt. Spring auf den Karren und seine Leiter auf die Mauer, dann über die Felsen zum versteckten Lager. Manche Charaktere passen im Lager nicht unter das Frachtnetz; eine andere Rasse oder eine kleinere Gestalt kommt durch.",
 	["Fallen cart"] = "Umgestürzter Karren",
 
-	-- Step 14: The hidden camp
+	-- Step 15: The hidden camp
 	["The hidden camp"] = "Das versteckte Lager",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A burned-out campfire in the southern {zone:1413}, with a nailed plank beside it."] = "Ein ausgebranntes Lagerfeuer in der südlichen {zone:1413}, daneben ein festgenagelter Balken.",
 	-- ["A burned-out campfire in western {zone:1436}, with a nailed plank beside it."] = "Ein ausgebranntes Lagerfeuer im Westen von {zone:1436}, daneben ein festgenagelter Balken.",
+	-- ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "Vorsicht: Vom Vorsprung des Damms landest du im Fluss darunter, im {zone:1437}. Klettere lange vor dem Wasserfall bei etwa 65,77 an seinem Westufer heraus: Der Sturz ist tödlich. Geh dann nach Nordwesten zur Straße und folge ihr nach Norden über {area:880} nach Arathi, oder benutze deinen Ruhestein, wenn er in {area:272} gebunden ist.",
 	-- ["North of Honor's Stand"] = "Nördlich von Ehrenwacht",
 	-- ["Round {area:1702}"] = "Um {area:1702} herum",
 	-- ["The next hideout is a small camp in the hills of eastern Stonetalon. Leave the road where a path climbs into the hills and follow it to the camp; the {object:424005} lies on a crate beside its tent."] = "Das nächste Versteck ist ein kleines Lager in den Hügeln im Osten des Steinkrallengebirges. Verlasse die Straße dort, wo ein Pfad in die Hügel steigt, und folge ihm zum Lager; {object:424005} liegt auf einer Kiste neben dem Zelt.",
