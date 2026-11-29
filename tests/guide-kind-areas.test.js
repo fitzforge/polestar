@@ -20,7 +20,7 @@ const MINING = `{ id = "test/mining", pack = "test", title = "Mining 1-300", min
 	sections = { { skill = "Mining", skillLine = 186, from = 1, to = 75 } },
 	steps = {
 		{ title = "Mine Copper and Tin until 50 · Mining: Professions tab (K by default)", section = 1, goals = {
-			{ t = "skill", skill = "Mining", skillLine = 186, level = 50, candidates = { ${cands('gain = 6, items = "2770,2835"')} } } } },
+			{ t = "skill", skill = "Mining", skillLine = 186, level = 50, candidates = { ${cands('gain = 6, items = "2770,2835", nodes = "Copper Vein,Tin Vein"')} } } } },
 		{ title = "Get Copper Ore", section = 1, goals = {
 			{ t = "collect", item = 2770, itemName = "Copper Ore", count = 40, gather = { rank = 1, skill = "Mining", skillLine = 186 }, candidates = { ${cands('yield = 9')} } },
 			{ t = "auction", item = 2770, itemName = "Copper Ore", count = 40 } } },
@@ -113,7 +113,7 @@ emit({ rows = rows("areas"), shown = GF.RegionFrame("areas"):IsShown() })`);
 	assert.equal(out.shown, true);
 	const r = out.rows;
 	assert.equal(r.length, 4, 'the action row and three areas (five eligible)');
-	assert.deepEqual([r[0].text, r[0].x, r[0].button], ['Mine Copper and Tin', 0, false], 'the step\'s own words without "until 50" (the count column says it), not "Raise Mining"');
+	assert.deepEqual([r[0].text, r[0].x, r[0].button], ['Mine Copper Veins', 0, false], 'what the areas offer at the character\'s rank (their `nodes`: no Tin at 23), without "until 50" (the count column says it), not "Raise Mining"');
 	assert.ok(!r.some((a) => /^(Mine|Gather|Kill and skin) it$/.test(a.text)), 'no way row: gathering is the only way');
 	assert.deepEqual(r.slice(1).map((a) => [a.text, a.best, a.sub, a.on, a.button, a.x, a.area]), [
 		['Red Cloud Mesa', true, '12 veins  ·  you\'re here', true, 'Guide me', 16, 3],
@@ -146,7 +146,7 @@ test('none safe yet: the action row says from which level ("Safe Copper Ore area
 	const out = run('w.setLevel(2); AREAS = { verb = "mine", list = {}, safeFrom = 6 }', `at(1)
 emit(rows("areas"))`);
 	assert.equal(out.length, 1);
-	assert.deepEqual([out[0].text, out[0].sub, out[0].button], ['Mine Copper and Tin', 'Safe Copper Ore area from level 6', false]);
+	assert.deepEqual([out[0].text, out[0].sub, out[0].button], ['Mine Copper Veins', 'Safe Copper Ore area from level 6', false]);
 });
 
 test('mined out: "Try <Area> next" first, saying the pick is mined out; its Guide me picks the next; open ground reads "Try near X, Zone, next"', () => {
@@ -183,7 +183,7 @@ cs[2].area, cs[2].map, cs[2].near = "Red Cloud Mesa", 1412, nil
 cs[3].area, cs[3].map, cs[3].near = "Bloodhoof Village", 1412, true
 Polestar.Fire("AREA_CHANGED"); stub.advance(0.5); GF.Layout(); stub.advance(0.5)
 emit({ herbs = herbs, skins = rows("areas") })`);
-	assert.equal(out.herbs[0].text, 'Mine Copper and Tin', 'the action row: the step\'s own words');
+	assert.equal(out.herbs[0].text, 'Mine Copper Veins', 'the action row: what the areas offer');
 	assert.deepEqual([out.herbs[1].text, out.herbs[1].sub], ['Try Valley of Trials next', 'Near Razor Hill, Durotar, is picked clean for now']);
 	assert.deepEqual([out.herbs[2].text, out.herbs[2].sub], ['Valley of Trials', '14 herbs  ·  2 min'], 'one area: no Best mark');
 	assert.ok(!out.herbs.concat(out.skins).some((a) => /^(Gather it|Kill and skin it)$/.test(a.text)), 'no way row');
