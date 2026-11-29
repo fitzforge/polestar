@@ -101,7 +101,7 @@
 					]
 				},
 				{
-					"spell": 10658, "gives": "Fire and nature resistance, Stormshroud leather", "npc": {"Alliance": 7868, "Horde": 7869},
+					"spell": 10658, "gives": "Fire and nature resistance, Stormshroud set", "npc": {"Alliance": 7868, "Horde": 7869},
 					"steps": [
 						{"accept": 5144, "only": "Alliance"},
 						{"accept": 5146, "only": "Horde"},

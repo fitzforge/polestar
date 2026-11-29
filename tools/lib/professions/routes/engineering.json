@@ -118,7 +118,7 @@
 			"note": "Its quest makes it final; switching means unlearning Engineering.",
 			"options": [
 				{
-					"spell": 20219, "gives": "Gnomish gadgets and a Gadgetzan teleporter", "npc": {"Alliance": 5174, "Horde": 3494},
+					"spell": 20219, "gives": "Gadgets and a teleporter to Gadgetzan", "npc": {"Alliance": 5174, "Horde": 3494},
 					"steps": [
 						{"accept": 3632, "only": "Alliance"},
 						{"turnin": 3632, "only": "Alliance"},
@@ -155,7 +155,7 @@
 					]
 				},
 				{
-					"spell": 20222, "gives": "Bombs, sapper charges and an Everlook teleporter", "npc": {"Alliance": 5174, "Horde": 3494},
+					"spell": 20222, "gives": "Bombs, sappers and a teleporter to Everlook", "npc": {"Alliance": 5174, "Horde": 3494},
 					"steps": [
 						{"accept": 4181, "only": "Alliance"},
 						{"accept": 3633, "only": "Horde"},

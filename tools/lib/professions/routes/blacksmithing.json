@@ -63,7 +63,7 @@
 				{ "from": 140, "to": 175, "recipe": 3501, "count": 40, "mats": { "3575": 240, "2605": 40 } },
 				{ "from": 175, "to": 180, "recipe": 9920, "count": 8, "mats": { "7912": 32 }, "keep": "them for 210" },
 				{ "from": 180, "to": 185, "recipe": 9918, "count": 28, "mats": { "7912": 28 }, "note": "Green from 180: short of 185? A few more do it." },
-				{ "from": 185, "to": 195, "recipe": 7223, "count": 15, "mats": { "3859": 75, "3486": 30 }, "note": "The Alliance Armorsmithing quest asks for 6 of these." },
+				{ "from": 185, "to": 195, "recipe": 7223, "count": 15, "mats": { "3859": 75, "3486": 30 }, "note": "Alliance Armorsmiths: keep 6 for the quest." },
 				{ "from": 195, "to": 210, "recipe": 9931, "count": 17, "mats": { "3860": 204 }, "note": "Armorsmith or Weaponsmith opens at 200 and level 40; optional." }
 			]
 		},
@@ -95,10 +95,10 @@
 						{
 							"name": "Heavy Mithril",
 							"route": [
-								{ "from": 210, "to": 215, "recipe": 9993, "count": 6, "mats": { "3860": 72, "3864": 12, "7966": 6, "4234": 24 }, "note": "The Weaponsmithing quest asks for 2 of these." },
-								{ "from": 215, "to": 225, "recipe": 9961, "count": 10, "mats": { "3860": 100, "4338": 60 }, "note": "The Armorsmithing quest asks for 2 of these." },
+								{ "from": 210, "to": 215, "recipe": 9993, "count": 6, "mats": { "3860": 72, "3864": 12, "7966": 6, "4234": 24 }, "note": "Weaponsmiths: keep 2 for the quest." },
+								{ "from": 215, "to": 225, "recipe": 9961, "count": 10, "mats": { "3860": 100, "4338": 60 }, "note": "Armorsmiths: keep 2 for the quest." },
 								{ "from": 225, "to": 235, "recipe": 16641, "count": 16, "mats": { "12365": 16 } },
-								{ "from": 235, "to": 240, "recipe": 9968, "count": 11, "mats": { "3860": 154, "4304": 44 }, "note": "The Armorsmithing quest asks for 2 of these." },
+								{ "from": 235, "to": 240, "recipe": 9968, "count": 11, "mats": { "3860": 154, "4304": 44 }, "note": "Armorsmiths: keep 2 for the quest." },
 								{ "from": 240, "to": 245, "recipe": 16647, "count": 5, "mats": { "12359": 110, "8170": 30, "7909": 5 }, "quests": [7652, 7653, 7655] }
 							]
 						}
@@ -229,7 +229,7 @@
 					]
 				},
 				{
-					"spell": 9787, "gives": "Weapon recipes, then an axe, hammer or sword master", "npc": {"Alliance": 11146, "Horde": 11178},
+					"spell": 9787, "gives": "Weapon recipes, then axe, hammer or sword", "npc": {"Alliance": 11146, "Horde": 11178},
 					"steps": [
 						{"accept": 5284, "only": "Alliance"},
 						{"accept": 5302, "only": "Horde"},
@@ -267,7 +267,7 @@
 			"note": "Each is one dungeon quest; the hand-in makes it final.",
 			"options": [
 				{
-					"spell": 17041, "gives": "Axe recipes, after a Lower Blackrock Spire quest", "npc": {"Alliance": 11192, "Horde": 11192},
+					"spell": 17041, "gives": "Axe recipes, from a Blackrock Spire quest", "npc": {"Alliance": 11192, "Horde": 11192},
 					"steps": [
 						{"level": 50},
 						{"accept": 5306},
@@ -276,7 +276,7 @@
 					]
 				},
 				{
-					"spell": 17040, "gives": "Hammer recipes, after a Stratholme quest", "npc": {"Alliance": 11191, "Horde": 11191},
+					"spell": 17040, "gives": "Hammer recipes, from a Stratholme quest", "npc": {"Alliance": 11191, "Horde": 11191},
 					"steps": [
 						{"level": 50},
 						{"accept": 5305},
@@ -285,7 +285,7 @@
 					]
 				},
 				{
-					"spell": 17039, "gives": "Sword recipes, after a Stratholme quest", "npc": {"Alliance": 11193, "Horde": 11193},
+					"spell": 17039, "gives": "Sword recipes, from a Stratholme quest", "npc": {"Alliance": 11193, "Horde": 11193},
 					"steps": [
 						{"level": 50},
 						{"accept": 5307},
