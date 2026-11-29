@@ -22,7 +22,8 @@
 
 const W = require('./waters');
 const R = require('./route');
-const { areasIn, subzonesOf } = require('./areas');
+const { areasIn, subzonesOf, DEFAULTS } = require('./areas');
+const { pointLevels } = require('./loop');
 const { ZONES } = require('./tables');
 const { SIDE } = require('./groups');
 const { dist } = require('../../route/geo');
@@ -220,8 +221,66 @@ function waters(ctx, map, faction, object = null) {
 			if (named) w.full = Math.max(w.full, fullOf(map, named.id));
 		}
 	}
-	out.sort((a, b) => b.catches - a.catches || b.people - a.people || a.level - b.level || a.name.localeCompare(b.name));
-	byKey.set(key, out);
+	const safe = out.filter((w) => outlineSafe(ctx, w, faction));
+	safe.sort((a, b) => b.catches - a.catches || b.people - a.people || a.level - b.level || a.name.localeCompare(b.name));
+	byKey.set(key, safe);
+	return safe;
+}
+
+// The gathering areas' outline rule (tests/profession-gathering.test.js), on the water as its line draws it: the
+// spawns of its pools inside the outline (else its corners drawn halfway to the middle) are checked for `faction`. A
+// water with one by an elite or the other faction's town goes; else its level rises to what all but a fifth of
+// them ask (areas.js levelShare, one spare).
+function outlineSafe(ctx, w, faction) {
+	const poly = w.poly.map((p) => [Math.round(Math.min(100, Math.max(0, p.x)) * 10) / 10, Math.round(Math.min(100, Math.max(0, p.y)) * 10) / 10]);
+	const inside = (x, y) => {
+		let c = false;
+		for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+			const [ax, ay] = poly[i];
+			const [bx, by] = poly[j];
+			if (ay > y !== by > y && x < ((bx - ax) * (y - ay)) / (by - ay) + ax) c = !c;
+		}
+		return c;
+	};
+	let pts = [];
+	// Its pools: the kinds with a spawn inside the outline (its `nodes`, the markers); the others go from the water.
+	const kinds = new Set();
+	for (const kind of poolsFor(w) || [])
+		for (const s of poolSpawns(ctx, w.map, kind))
+			if (inside(...(w.live ? s.own : [s.pt.x, s.pt.y]))) {
+				pts.push({ pt: s.pt });
+				kinds.add(kind);
+			}
+	for (const kind of [...w.pools.keys()]) if (!kinds.has(kind)) w.pools.delete(kind);
+	if (!pts.length) {
+		const mx = poly.reduce((s, p) => s + p[0], 0) / poly.length;
+		const my = poly.reduce((s, p) => s + p[1], 0) / poly.length;
+		pts = poly.map(([x, y]) => ({ pt: ctx.project.point(w.map, (x + mx) / 2, (y + my) / 2, w.live ? 'l' : 'e') }));
+	}
+	const lv = pointLevels(ctx, w.map, pts, faction);
+	if (lv.includes(null)) return false;
+	const spare = Math.floor(pts.length * (1 - DEFAULTS.levelShare) + 1);
+	const sorted = lv.slice().sort((a, b) => a - b);
+	if (sorted.length > spare) w.level = Math.max(w.level, sorted[sorted.length - 1 - spare]);
+	return true;
+}
+
+// The spawn points of fishing pool `kind` on `map`: { pt (projected), own (as listed) }. gathering-nodes.json's points
+// where it lists the kind (the spawn markers and the area test read those), else the world database's pool objects.
+function poolSpawns(ctx, map, kind) {
+	const z = (require('./nodes').load().maps || {})[map];
+	if (z && z.kinds[kind]) {
+		return z.kinds[kind].pts.split(' ').map((s) => {
+			const [x, y] = s.split(',').map(Number);
+			return { pt: ctx.project.point(map, x, y, z.f || 'e'), own: [x, y] };
+		});
+	}
+	const out = [];
+	for (const o of Object.values(ctx.data.objects)) {
+		if (o.name !== kind || !o.roles || !o.roles.includes('fishing')) continue;
+		const s = o.spawns && o.spawns[String(map)];
+		if (s) for (const [x, y] of R.allPoints(s)) out.push({ pt: ctx.project.point(map, x, y, s.f), own: [x, y] });
+	}
 	return out;
 }
 

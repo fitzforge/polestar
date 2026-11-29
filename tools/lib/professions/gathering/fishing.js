@@ -118,10 +118,12 @@ function artisanSteps(ctx, { level = false } = {}) {
 		}
 		const waters = FW.pickAll(ctx, { maps: [f.zone], object: f.object, minFull: 0, maxFull: 300, perZone: 3 });
 		if (!waters.length) throw new Error(`Fishing: no safe water for ${name} in ${zone}`);
-		const lines = waters.map(({ w, factions }) =>
-			FW.waterLine(ctx, FW.waterRecord(ctx, w, factions, { skill: w.full - (lure ? LURE_BONUS[lure] : 0), per: 'yield', value: FW.CATCHES_A_LAP * PAGLE_SHARE, items: [f.item], nodes: null })).trim(),
-		);
-		step(`Fish a ${name} · ${zone}`, 'It bites only here, about one catch in five.', [`collect ${f.item} x1 quest ${PAGLE}`, ...lines]);
+		const records = waters.map(({ w, factions }) => FW.waterRecord(ctx, w, factions, { skill: w.full - (lure ? LURE_BONUS[lure] : 0), per: 'yield', value: FW.CATCHES_A_LAP * PAGLE_SHARE, items: [f.item], nodes: null }));
+		const lines = records.map((r) => FW.waterLine(ctx, r).trim());
+		// `gather Fishing <rank>`: a catch of Fishing's in the bags (the engine picks its waters by the Fishing skill);
+		// the quest takes it from the bags at the hand-in.
+		const rank = Math.max(1, Math.min(...records.map((r) => r.skill)));
+		step(`Fish a ${name} · ${zone}`, 'It bites only here, about one catch in five.', [`collect ${f.item} x1 gather Fishing ${rank}`, ...lines]);
 	}
 	step(`Hand in ${pagle.title} · ${PAGLE_ISLAND}`, null, ['zone Dustwallow Marsh', `turnin ${PAGLE}`]);
 	step('Train Artisan Fishing', 'Nat Pagle teaches it after his quest.', ['train Fishing Artisan']);
