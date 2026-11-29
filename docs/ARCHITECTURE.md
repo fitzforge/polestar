@@ -9363,7 +9363,15 @@ of the character's side sells (the nearest): a collect goal each ("Collect
 Toxic Skullcap from Tawny Grisette"), then its turn-in at its ender. A quest
 in the log of that kind whose earlier part on the page is done (`errands` in
 the plan, a check that places nothing; a quest taken before the run is the
-run's) gets the same errand and turn-in when the guide is built.
+run's) gets the same errand and turn-in when the guide is built. Any other
+unfinished quest turned in outside whose open objectives are all work out in
+the world (`Dungeons.WorkLeft`, the pick-up guide's goals, placed from the
+way in: Maraudon's Shadowshard Fragments and Vyletongue Corruption after the
+run) gets that work as an errand too, its step's note the Codex's `how`; one
+with an objective or part only an instance gives still open (The Pariah's
+Instructions' fourth and fifth gems) gets "Not finished yet" with what is
+left inside ("…: inside Maraudon."). Nothing unfinished: the trip is as
+before.
 `Dungeons.HandinGuide(key)`
 makes a stop per turn-in place (its turn-ins, then the follow-ups that same
 NPC gives), per NPC a `talks` line is at (a talk goal on that line, before

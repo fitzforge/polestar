@@ -55,6 +55,12 @@
 --       for Muigin, #2686), listed only with its ender, its errand placed
 --       too though the page does not list it; it has no accept
 --   Dungeons.HandinGuide(key) -> def | nil, reason   -- "nothing" when no quest can be handed in
+--       nor any unfinished one's work out in the world led: an unfinished quest turned in
+--       outside whose open objectives are all work out in the world (Dungeons.WorkLeft, the
+--       pick-up guide's goals, placed from the way in: Maraudon's Shadowshard Fragments) gets
+--       that work as a step of its own, with the Codex's `how` as its note, then its turn-in,
+--       as an errand; one with objectives or parts only an instance gives still open (The
+--       Pariah's Instructions' fourth and fifth gems) is a note saying what is left inside
 --   Dungeons.HandIn(key) -> guideId | nil, reason    -- builds, registers and opens it
 --   Dungeons.HandinText(plan) -> text                -- why nothing can be handed in, one line
 --   Dungeons.HandinStale(key, guide) -> bool         -- a quest the plan hands in now that no
@@ -514,11 +520,11 @@ local function stopsOf(plan, follow)
 			if not dup then s.deps[#s.deps + 1] = i end
 		end
 	end
-	-- A quest in the log with an errand: the errand, then its ender.
+	-- A quest in the log with an errand or work out in the world: that, with its how, then its ender.
 	for _, x in ipairs(plan.errands or {}) do
 		local k = "r" .. x.quest.id
 		local r = stops[byKey[k] or 0] or add({ key = k, npcKey = k, at = { name = titleOf(x.quest, x.rec) }, inP = x.errand[1],
-			outP = x.errand[#x.errand], deps = {}, talks = {}, turnins = {}, accepts = {}, errand = { rec = x.rec, errand = x.errand } })
+			outP = x.errand[#x.errand], deps = {}, talks = {}, turnins = {}, accepts = {}, errand = { rec = x.rec, errand = x.errand }, note = x.note })
 		local ek = "d" .. pointKey(x.ender) .. "<" .. k
 		local d = stops[byKey[ek] or 0] or add({ key = ek, npcKey = pointKey(x.ender), at = x.ender, inP = x.ender, outP = x.ender,
 			deps = { byKey[r.key] }, talks = {}, turnins = {}, accepts = {} })
@@ -590,16 +596,43 @@ end
 function Dungeons.HandinGuide(key)
 	local plan, err = Dungeons.HandinPlan(key)
 	if not plan then return nil, err end
-	if #plan.hand == 0 and #plan.errands == 0 then return nil, "nothing" end
+	if #plan.hand == 0 and #plan.errands == 0 and #plan.unfinished == 0 then return nil, "nothing" end
 	local d = plan.dungeon
 	local from = startPoint(key)
 	-- The errands of quests in the log, placed from where the player stands;
 	-- one that cannot be placed after all stays a "Not finished yet" note.
-	local p, placed = LK().PlayerInfo(), {}
+	local p, placed, led = LK().PlayerInfo(), {}, {}
 	for _, x in ipairs(plan.errands) do
 		local errand = errandGoals(key, x.rec, from, p)
 		local ender = errand and Dungeons.Ender(x.quest, errand[#errand], x.rec)
-		if ender then placed[#placed + 1] = { quest = x.quest, rec = x.rec, errand = errand, ender = ender } end
+		if ender then
+			placed[#placed + 1] = { quest = x.quest, rec = x.rec, errand = errand, ender = ender }
+			led[x.quest.id] = true
+		end
+	end
+	-- The other unfinished quests turned in outside: their work out in the
+	-- world (Dungeons.WorkLeft, the pick-up guide's, placed from the way in as
+	-- there) is a step before the turn-in when it is all that is left. One
+	-- with objectives or parts only an instance gives still open (The
+	-- Pariah's Instructions' fourth and fifth gems) says what is left inside.
+	local e = d.entrance
+	local here = e and e.map and e.x and e.y and { map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil } or nil
+	local leftInside = {}
+	for _, pq in ipairs(plan.unfinished) do
+		local rec = not led[pq.id] and not (pq.finish and pq.finish.inside) and ns.Codex.Quest(pq.id) or nil
+		if rec then
+			local goals, inside, other = Dungeons.WorkLeft(rec, here)
+			if #inside > 0 then
+				leftInside[pq.id] = inside
+			elseif #goals > 0 and #other == 0 then
+				local ender = Dungeons.Ender(pq, goals[#goals], rec)
+				local how = type(rec.how) == "string" and rec.how ~= "" and rec.how or nil
+				if ender then
+					placed[#placed + 1] = { quest = pq, rec = rec, errand = goals, ender = ender, note = how }
+					led[pq.id] = true
+				end
+			end
+		end
 	end
 	plan.errands = placed
 	if #plan.hand == 0 and #plan.errands == 0 then return nil, "nothing" end
@@ -614,6 +647,8 @@ function Dungeons.HandinGuide(key)
 			step = { title = s.at.name or L["Quest giver"], goals = {} }
 			steps[#steps + 1] = step
 		end
+		-- How a quest's work is done (the Codex's `how`), on its step.
+		if s.note and not step.note then step.note = s.note end
 		-- A talk line: the engine ticks it by the quest's objective line (Lookup.QuestStep's talk goal).
 		-- An event line: a goal at its place read by that line, as Lookup.QuestStep's placed events (#2833, #3084).
 		for _, t in ipairs(s.talks) do
@@ -650,11 +685,14 @@ function Dungeons.HandinGuide(key)
 	end
 	if #steps == 0 then return nil, "nothing" end
 	local last = steps[#steps]
-	local led = {}
-	for _, x in ipairs(plan.errands) do led[x.quest.id] = true end
 	local function note(pattern, list)
 		for _, pq in ipairs(list) do
-			if not led[pq.id] then last.goals[#last.goals + 1] = { t = "note", text = format(pattern, ns.Quoted(pq.title) or "") } end
+			if not led[pq.id] then
+				local inside = leftInside[pq.id]
+				local text = inside and (format(L["Not finished yet: %s."], ns.Quoted(pq.title) or "") .. " "
+					.. format(L["%s: inside %s."], concat(inside, ", "), d.name)) or format(pattern, ns.Quoted(pq.title) or "")
+				last.goals[#last.goals + 1] = { t = "note", text = text }
+			end
 		end
 	end
 	note(L["Not finished yet: %s"], plan.unfinished)

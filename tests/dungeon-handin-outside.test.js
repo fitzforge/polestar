@@ -1,0 +1,272 @@
+'use strict';
+// The hand-in trip after a run (Dungeons/Handin.lua, HandinGuide) with a page quest's work out in the world
+// still to do: Corey's Maraudon (the run done; Shadowshard Fragments, Vyletongue Corruption and The Pariah's
+// Instructions not finished) had only "Not finished yet" notes at the end. Their work (Dungeons.WorkLeft, the
+// pick-up guide's goals) is a step before the turn-in when it is all that is left; with a part only the
+// dungeon gives still missing (the Pariah's fourth gem) the note says what is left inside. Nothing unfinished:
+// the trip as before. A world of our own first (Desolace, Orgrimmar and Moonglade), then the real pages
+// (needs the built Codex; skipped without it).
+
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { runAddon, ADDONS } = require('./helpers/lua');
+const { localPacks } = require('./helpers/profile');
+
+const DESCRIBE = `
+function describe(def)
+	if not def then return false end
+	local out = {}
+	for i, s in ipairs(def.steps) do
+		local goals = {}
+		for _, g in ipairs(s.goals) do
+			goals[#goals + 1] = g.t .. ":" .. tostring(g.text or g.quest or "") .. (g.item and (":" .. g.item) or "")
+		end
+		out[i] = { title = s.title, note = s.note or false, goals = goals }
+	end
+	return out
+end
+`;
+
+const WORLD = `
+local w = stub.world
+w.level, w.race, w.raceName, w.faction = 48, "Orc", "Orc", "Horde"
+w.class, w.className = "WARRIOR", "WARRIOR"
+w.addMap(1443, { name = "Desolace", c = 1, left = 1000, right = -1000, top = 1000, bottom = -1000 })
+w.addMap(1454, { name = "Orgrimmar", c = 1, left = 1000, right = -1000, top = 1000, bottom = -1000 })
+w.addMap(1450, { name = "Moonglade", c = 1, left = 1000, right = -1000, top = 1000, bottom = -1000 })
+-- After the run: at Maraudon's way in.
+w.moveTo(1443, 31, 60.8)
+-- Seconds: 4 per map unit within a zone; Desolace and Orgrimmar twenty minutes apart, Moonglade 25 from
+-- Desolace, 15 from Orgrimmar.
+local Z = { [1443] = "des", [1454] = "org", [1450] = "moon" }
+local FAR = { des = { org = 1200, moon = 1500 }, org = { des = 1200, moon = 900 }, moon = { des = 1500, org = 900 } }
+Polestar.TravelCost = function(a, b)
+	local za, zb = Z[a.map], Z[b.map]
+	if not (za and zb) then return nil end
+	if za == zb then return 5 + 4 * (math.abs(a.x - b.x) + math.abs(a.y - b.y)) end
+	return FAR[za][zb]
+end
+local INSIDE = "maraudon"
+local function npc(id, name, map, x, y) return { id = id, name = name, faction = "H", spawns = { { map = map, x = x, y = y } } } end
+local function mob(id, name, map, x, y) return { id = id, name = name, spawns = { { map = map, x = x, y = y } } } end
+local function within(id, name) return { id = id, name = name, instance = INSIDE, spawns = {} } end
+NPCS = {
+	[90101] = npc(90101, "Uthel'nay", 1454, 38.8, 86.2),
+	[90102] = npc(90102, "Vark Battlescar", 1443, 23.1, 70.2),
+	[13717] = npc(13717, "Centaur Pariah", 1443, 46.1, 86.4),
+	[90103] = npc(90103, "Willow", 1443, 62.1, 39.5),
+	[11832] = npc(11832, "Keeper Remulos", 1450, 36.1, 41.8),
+	[11783] = mob(11783, "Shadowshard Rumbler", 1443, 28.0, 57.0),
+	[13742] = mob(13742, "Kolk", 1443, 29.8, 60.3),
+	[90104] = mob(90104, "Cave Creeper", 1443, 30.0, 58.0),
+	[13739] = within(13739, "Maraudos"),
+	[13596] = within(13596, "Rotgrip"),
+	[12201] = within(12201, "Princess Theradras"),
+}
+OBJECTS = {
+	[90201] = { id = 90201, name = "Orange Crystal Pool", spawns = { { map = 1443, x = 33.2, y = 65.7 } } },
+}
+local function drop(id, name, from, chance) return { id = id, name = name, sources = { { type = "drop", npc = from, chance = chance or 60 } } } end
+ITEMS = {
+	[17756] = drop(17756, "Shadowshard Fragment", 11783),
+	[17905] = { id = 17905, name = "Filled Cerulean Vial", sources = { { type = "object", object = 90201, chance = 100 } } },
+	[17761] = drop(17761, "Gem of the First Khan", 13742, 100),
+	[17764] = { id = 17764, name = "Gem of the Fourth Khan", sources = { { type = "drop", npc = 13739, chance = 100, instance = INSIDE } } },
+	[17758] = { id = 17758, name = "Amulet of Union", sources = {} },
+	[17684] = drop(17684, "Theradric Crystal Carving", 13596, 100),
+	[90301] = { id = 90301, name = "Creeper Silk", sources = { { type = "drop", npc = 90104, chance = 40 }, { type = "drop", npc = 13596, chance = 40, instance = INSIDE } } },
+}
+ITEMS[17684].sources[1].instance = INSIDE
+local function quest(id, title, giver, objectives, how)
+	return { id = id, title = title, level = 45, minLevel = 38, faction = "H",
+		start = { npc = { giver }, object = {}, item = {} }, ["end"] = { npc = { giver }, object = {} },
+		objectives = objectives, pre = {}, preAny = {}, how = how }
+end
+QUESTS = {
+	[7068] = quest(7068, "Shadowshard Fragments", 90101, { { type = "item", id = 17756, count = 10, text = "Shadowshard Fragment" } }),
+	[7029] = quest(7029, "Vyletongue Corruption", 90102, { { type = "item", id = 17905, count = 8, text = "Filled Cerulean Vial" } },
+		"Use the Coated Cerulean Vial at the orange crystal pool."),
+	[7067] = quest(7067, "The Pariah's Instructions", 13717, { { type = "item", id = 17758, count = 1, text = "Amulet of Union", madeFrom = { 17761, 17764 } } }),
+	[7028] = quest(7028, "Twisted Evils", 90103, { { type = "item", id = 17684, count = 15, text = "Theradric Crystal Carving" } }),
+	[7066] = quest(7066, "Seed of Life", 11832, {}),
+	[90401] = quest(90401, "Creeper Silk", 90103, { { type = "item", id = 90301, count = 6, text = "Creeper Silk" } }),
+}
+local function pq(id) return { id = id, title = QUESTS[id].title, faction = "Horde", level = 45, minLevel = 38, chain = {} } end
+PAGE = {
+	key = INSIDE, name = "Maraudon", map = 2100, minLevel = 40, maxLevel = 49, floor = 30, players = 5,
+	zone = 1443, zoneName = "Desolace", entrance = { map = 1443, x = 31, y = 60.8 },
+	quests = { pq(7068), pq(7029), pq(7067), pq(7028), pq(7066), pq(90401) },
+}
+local C = Polestar.Codex
+C.Ready = function() return true end
+C.Load = function() return true end
+C.Quest = function(id) return QUESTS[id] end
+C.Npc = function(id) return NPCS[id] end
+C.Object = function(id) return OBJECTS[id] end
+C.Item = function(id) return ITEMS[id] end
+C.Name = function(kind, id)
+	local x = (kind == "item" and ITEMS[id]) or (kind == "npc" and NPCS[id]) or (kind == "object" and OBJECTS[id])
+	return x and x.name or nil
+end
+C.FollowUps = function() return {} end
+local BY_ID = {}
+for _, q in ipairs(PAGE.quests) do BY_ID[q.id] = q end
+local D = Polestar.Dungeons
+D.Load = function() return true end
+D.Get = function(key) return key == PAGE.key and PAGE or nil end
+D.List = function() return { PAGE } end
+D.ForMap = function(map) return map == PAGE.map and PAGE.key or nil end
+D.Find = function(t) return (t == PAGE.name or t == PAGE.key) and PAGE.key or nil end
+D.Quests = function(key) return key == PAGE.key and PAGE.quests or {} end
+D.Quest = function(key, id) return key == PAGE.key and BY_ID[id] or nil end
+D.Bosses = function() return {} end
+D.BestAt = function() return 45 end
+D.Entrance = function() local e = PAGE.entrance; return e.map, e.x, e.y end
+D.Attunements = function() return {} end
+D.AttunementState = function(a) return { done = a.done } end
+-- A quest in the log with each objective done (true) or not.
+function on(id, ...)
+	local done, objs = { ... }, {}
+	for i, o in ipairs(QUESTS[id].objectives) do
+		objs[i] = { text = o.text, type = "item", required = o.count or 1, fulfilled = done[i] and (o.count or 1) or 0 }
+	end
+	w.onQuest(id, #objs > 0 and objs or nil, QUESTS[id].title)
+end
+-- The run done: Twisted Evils finished, Seed of Life in the log (a delivery).
+on(7028, true)
+on(7066)
+${DESCRIBE}
+`;
+
+const run = (script) => runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], login: true, script: WORLD + script }).emitted;
+
+const at = (steps, pred) => steps.findIndex(pred);
+const has = (s, goal) => s.goals.includes(goal);
+const notes = (steps) => steps.flatMap((s) => s.goals.filter((g) => g.startsWith('note:')));
+
+test("after the run, the quests' work out in the world is a step before each turn-in; a part only the dungeon gives is a note", () => {
+	const [steps] = run(`
+on(7068, false); on(7029, false); on(7067, false)
+emit(describe(Polestar.Dungeons.HandinGuide("maraudon")))
+`);
+	const titles = steps.map((s) => s.title).join(' | ');
+	const shards = at(steps, (s) => s.title === 'Shadowshard Fragments');
+	const vials = at(steps, (s) => s.title === 'Vyletongue Corruption');
+	assert.ok(shards >= 0 && has(steps[shards], 'collect:7068:17756'), titles);
+	assert.ok(vials >= 0 && has(steps[vials], 'collect:7029:17905'), titles);
+	assert.ok(shards < at(steps, (s) => has(s, 'turnin:7068')), titles);
+	assert.ok(vials < at(steps, (s) => has(s, 'turnin:7029')), titles);
+	assert.equal(steps[vials].note, 'Use the Coated Cerulean Vial at the orange crystal pool.', "the Codex's how on the step");
+	// The work by the way in before the far turn-ins.
+	const far = Math.min(at(steps, (s) => has(s, 'turnin:7066')), at(steps, (s) => has(s, 'turnin:7068')));
+	assert.ok(shards < far && vials < far, titles);
+	assert.equal(at(steps, (s) => s.title === "The Pariah's Instructions"), -1, 'its fourth gem is inside: no trip for the first');
+	assert.equal(at(steps, (s) => has(s, 'turnin:7067')), -1);
+	assert.deepEqual(notes(steps), ['note:Not finished yet: “The Pariah\'s Instructions”. Gem of the Fourth Khan: inside Maraudon.']);
+});
+
+test('with the inside gem in the bags, The Pariah\'s Instructions is led to the gem outside, then to the Centaur Pariah', () => {
+	const [steps] = run(`
+on(7067, false)
+w.addItem(17764, 1)
+emit(describe(Polestar.Dungeons.HandinGuide("maraudon")))
+`);
+	const titles = steps.map((s) => s.title).join(' | ');
+	const gem = at(steps, (s) => s.title === "The Pariah's Instructions");
+	assert.ok(gem >= 0, titles);
+	assert.deepEqual(steps[gem].goals.filter((g) => g.startsWith('collect')), ['collect::17761'], 'the gem in the bags is not asked for');
+	assert.ok(gem < at(steps, (s) => s.title === 'Centaur Pariah' && has(s, 'turnin:7067')), titles);
+	assert.deepEqual(notes(steps), []);
+});
+
+test('an objective the run gives too (sources inside and out) is no trip: still "Not finished yet"', () => {
+	const [steps] = run(`
+on(90401, false)
+emit(describe(Polestar.Dungeons.HandinGuide("maraudon")))
+`);
+	assert.equal(at(steps, (s) => s.title === 'Creeper Silk'), -1);
+	assert.equal(at(steps, (s) => has(s, 'turnin:90401')), -1);
+	assert.deepEqual(notes(steps), ['note:Not finished yet: “Creeper Silk”']);
+});
+
+// The trip before outside work was led (origin/next 59369be43f), for this world with nothing unfinished.
+const TODAY = [
+	{ title: 'Willow', note: false, goals: ['turnin:7028'] },
+	{ title: 'Keeper Remulos', note: false, goals: ['turnin:7066'] },
+];
+
+test('nothing unfinished: the trip as before', () => {
+	const [steps] = run(`emit(describe(Polestar.Dungeons.HandinGuide("maraudon")))`);
+	assert.deepEqual(steps, TODAY);
+});
+
+// The real Maraudon page (Corey's report): the run's quests done, the three quests with work outside not.
+const skip = !fs.existsSync(path.join(ADDONS, 'Polestar_Codex', 'Polestar_Codex.toc')) && 'the Codex is not built (forge data codex)';
+
+function corey(faction, race, unfinished) {
+	const H = faction === 'Horde';
+	const packs = localPacks();
+	const [out] = runAddon({
+		stubs: ['stub_world.lua', ...packs.stubs],
+		before: packs.before,
+		addons: ['Polestar'],
+		login: true,
+		script: `
+local w = stub.world
+w.level, w.race, w.raceName, w.faction = 48, "${race}", "${race}", "${faction}"
+w.class, w.className = "WARRIOR", "WARRIOR"
+local D, C = Polestar.Dungeons, Polestar.Codex
+D.Load()
+Polestar.Compat.MapToWorld = function(m, x, y) return 0, (x or 0) * 10, (y or 0) * 10 end
+w.complete({ 92914, 96010, 96018, 93016, 93394, 93341, 93594 })
+local function on(id, fin)
+	local r = C.Quest(id)
+	local objs = {}
+	for i, o in ipairs(r.objectives or {}) do
+		local f = fin == true or (type(fin) == "table" and fin[i])
+		objs[i] = { required = o.count or 1, fulfilled = f and (o.count or 1) or 0, text = o.text }
+	end
+	w.onQuest(id, #objs > 0 and objs or nil, r.title)
+end
+on(7028, true); on(${H ? 7064 : 7065}, true); on(93404, { true, false }); ${H ? 'on(96776, true);' : ''} on(7066, true)
+${unfinished ? `on(${H ? 7068 : 7070}, false); on(${H ? 7029 : 7041}, { true, false }); on(7067, false)` : ''}
+w.moveTo(1443, 31, 60.8)
+${DESCRIBE}
+emit(describe(D.HandinGuide("maraudon")))`,
+	}).emitted;
+	return out;
+}
+
+// The trips before outside work was led (origin/next 59369be43f), Corey's state without the three quests.
+const step = (title, ...goals) => ({ title, note: false, goals });
+const COREY_TODAY = {
+	Horde: [step('Selendra', 'turnin:7064'), step('Woodwyrd extinguished', 'kill:93404'), step('Woodwyrd', 'turnin:93404', 'accept:93601'),
+		step("Kog'thug the Brave", 'turnin:93601'), step('Willow', 'turnin:7028'), step('Keeper Remulos', 'turnin:7066'),
+		step('Olana Brighthoof', 'turnin:96776')],
+	Alliance: [step('Keeper Marandis', 'turnin:7065'), step('Woodwyrd extinguished', 'kill:93404'), step('Woodwyrd', 'turnin:93404', 'accept:93601'),
+		step("Kog'thug the Brave", 'turnin:93601'), step('Willow', 'turnin:7028'), step('Keeper Remulos', 'turnin:7066')],
+};
+
+for (const [faction, race, shard, vial] of [['Horde', 'Orc', 7068, 7029], ['Alliance', 'Human', 7070, 7041]]) {
+	test(`Corey's Maraudon after the run (${faction}): Shadowshard Fragments and Vyletongue Corruption led before their turn-ins, the Pariah's inside gems a note`, { skip }, () => {
+		const steps = corey(faction, race, true);
+		const titles = steps.map((s) => s.title).join(' | ');
+		const shards = at(steps, (s) => s.title === 'Shadowshard Fragments');
+		const vials = at(steps, (s) => s.title === 'Vyletongue Corruption');
+		assert.ok(shards >= 0 && steps[shards].goals.some((g) => g.startsWith(`collect:${shard}:`)), titles);
+		assert.ok(vials >= 0 && steps[vials].goals.some((g) => g.startsWith(`collect:${vial}:`)), titles);
+		assert.ok(shards < at(steps, (s) => has(s, `turnin:${shard}`)), titles);
+		assert.ok(vials < at(steps, (s) => has(s, `turnin:${vial}`)), titles);
+		assert.equal(at(steps, (s) => has(s, 'turnin:7067')), -1);
+		const pariah = notes(steps).filter((n) => n.includes("The Pariah's Instructions"));
+		assert.equal(pariah.length, 1, notes(steps).join(' | '));
+		assert.match(pariah[0], /Gem of the Fourth Khan.*Gem of the Fifth Khan: inside Maraudon\.$/);
+		assert.ok(!notes(steps).some((n) => /Shadowshard|Vyletongue/.test(n)), notes(steps).join(' | '));
+	});
+
+	test(`Corey's Maraudon with nothing unfinished (${faction}): the trip as before`, { skip }, () => {
+		assert.deepEqual(corey(faction, race, false), COREY_TODAY[faction]);
+	});
+}
