@@ -20295,3 +20295,18 @@ test('a hand-in of a quest worked only in group steps waits for the quest to be 
 	const neza = list[at(list, 'turnin 95882 (WANTED: Scoutmaster Vargas)', is('turnin', 95882))];
 	assert.ok(has(neza.step, 'complete', 95882), 'Neza Bloodsnout: when complete 95882');
 });
+
+// #4644, #4645 (FurkanZhlp's notes on #4310): on Corin's Crossing's step the three kills that leave Darrowshire
+// Spirits carried no quest, so the Engine ticked them once any later quest goal of the step was done (the Mortar and
+// Pestle's 6022.1): the rows went at 2 of 15 spirits. They belong to Defenders of Darrowshire (5211) and stay until it
+// is ready. The goto kept the default 8 yd arrival at the town's middle while the tip sends players to its outskirts:
+// it is reached within 150 yd. Sweep: every other kill row without a quest stands before goals of the one quest it
+// serves (Rift Spawn, Surena Caledon, Sunderbark, Ulathek) or is a reputation or profession kill.
+test("forever/horde/50-60/05-eastern-plaguelands.guide: Corin's Crossing's spirit kills wait for Defenders of Darrowshire, and the town counts as reached at its edge (#4644, #4645)", { skip }, () => {
+	const list = goals('forever/horde/50-60/05-eastern-plaguelands.guide');
+	const talk = list[at(list, 'talk 11064 quest 5211.1 (Darrowshire Spirit)', (g) => g.t === 'talk' && g.quest === 5211)];
+	const kills = talk.step.goals.filter((g) => g.t === 'kill');
+	assert.deepEqual(kills.map((g) => [g.npc, g.quest, g.oi, g.optional]), [8530, 8531, 8532].map((npc) => [npc, 5211, undefined, true]));
+	const go = talk.step.goals.find((g) => g.t === 'goto');
+	assert.equal(go.r, 150, "the goto counts within 150 yd of Corin's Crossing's middle");
+});
