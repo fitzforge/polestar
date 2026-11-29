@@ -8,7 +8,7 @@
 // splits where a common vein or herb of either profession first becomes gatherable (build.js startParts' rule), at
 // the matching point of the other skill on the band's straight line. Each part is one step: one action row naming
 // both targets, the areas that hold BOTH kinds (areas.js areasIn over the veins and the herbs of the part together),
-// and two skill goals, Mining first (the `skills` header order), which share the areas (docs/GUIDE_FORMAT.md,
+// and two skill goals, Herbalism first (the `skills` header order, the guide's title), which share the areas (docs/GUIDE_FORMAT.md,
 // "Gathering areas": two skill goals of two gathering professions). An area's worth is the time it takes to reach
 // both targets there: the slower of the two skills sets the pace (the veins' points per sweep against the herbs'),
 // so an area with herbs and no veins is no area of the step. Its `gain` is both skills' points per sweep at that
@@ -45,14 +45,14 @@ const PAIR = {
 	// Both skills keep the same targets (a row reads "until 125"): a kind of one profession opening a few points from a
 	// band's start waits for the next band's (Tin at 65 comes with Briarthorn at 70; Copper is still green till then).
 	bands: [
-		{ mining: [1, 50], herbalism: [1, 50], scope: 'start', tip: 'Starting-area veins and herbs come back fast.', more: 'Earthroot opens at 15, more points a sweep.' },
-		{ train: 'Journeyman', tips: { Mining: 'Needs skill 50; starting-area trainers stop at 75.', Herbalism: 'Needs skill 50, as Mining did.' } },
-		{ mining: [50, 70], herbalism: [50, 70], scope: 'next', tip: 'The next zones hold more veins and herbs.' },
-		{ mining: [70, 125], herbalism: [70, 125], scope: 'region', tip: 'The next zones: Tin, and Briarthorn from 70.', more: 'Herbs outnumber veins: the veins set the pace.' },
-		{ train: 'Expert', tips: { Mining: 'Needs skill 125; no points past 150 without it.', Herbalism: 'Needs skill 125, as Mining did.' } },
-		{ mining: [125, 175], herbalism: [125, 175], scope: 'faction', tip: 'Iron and Kingsblood open at 125.', more: 'The areas get busier as both skills rise.' },
+		{ mining: [1, 50], herbalism: [1, 50], scope: 'start', tip: 'Starting-area herbs and veins come back fast.', more: 'Earthroot opens at 15, more points a sweep.' },
+		{ train: 'Journeyman', tips: { Herbalism: 'Needs skill 50; starting-area trainers stop at 75.', Mining: 'Needs skill 50, as Herbalism did.' } },
+		{ mining: [50, 70], herbalism: [50, 70], scope: 'next', tip: 'The next zones hold more herbs and veins.' },
+		{ mining: [70, 125], herbalism: [70, 125], scope: 'region', tip: 'The next zones hold Briarthorn and Tin.', more: 'Herbs outnumber veins: the veins set the pace.' },
+		{ train: 'Expert', tips: { Herbalism: 'Needs skill 125; no points past 150 without it.', Mining: 'Needs skill 125, as Herbalism did.' } },
+		{ mining: [125, 175], herbalism: [125, 175], scope: 'faction', tip: 'Kingsblood and Iron open at 125.', more: 'The areas get busier as both skills rise.' },
 		{ mining: [175, 200], herbalism: [175, 200], scope: 'faction', tip: 'Mithril opens at 175.' },
-		{ train: 'Artisan', tips: { Mining: 'Needs skill 200; no points past 225 without it.', Herbalism: 'Needs skill 200, as Mining did.' } },
+		{ train: 'Artisan', tips: { Herbalism: 'Needs skill 200; no points past 225 without it.', Mining: 'Needs skill 200, as Herbalism did.' } },
 		{ mining: [200, 230], herbalism: [200, 230], scope: 'faction', tip: 'Higher zones: their creatures ask your level.', more: 'The areas get busier as both skills rise.' },
 		{ mining: [230, 275], herbalism: [230, 275], scope: 'faction', tip: 'Sungrass opens at 230.', more: 'Small Thorium opens at 245.' },
 		{ mining: [275, 300], herbalism: [275, 300], scope: 'faction', tip: 'Rich Thorium opens at 275.' },
@@ -315,7 +315,7 @@ function renderPairGathering(ctx, { lax = false } = {}) {
 	const step = (title, tip, lines) => out.push('', `step ${title}`, ...(tip ? [`  tip ${tip}`] : []), ...lines);
 	const skill = { Mining: 1, Herbalism: 1 };
 	const train = (rank, tips) => {
-		for (const P of ['Mining', 'Herbalism']) {
+		for (const P of ['Herbalism', 'Mining']) {
 			const r = rankInfo(ctx, P, rank);
 			if (!r) {
 				errs.push(`${P} has no rank ${rank}`);
@@ -330,9 +330,9 @@ function renderPairGathering(ctx, { lax = false } = {}) {
 	const CAP = { Apprentice: 75, Journeyman: 150, Expert: 225, Artisan: 300 };
 	let rank = null;
 
-	// Sections are Mining's ranges (the `skills` header's first, the slower of the two: veins are fewer than herbs).
-	// A paired step is done by its two skill goals, never by its section (Engine Own.sectionPassed).
-	out.push('', `section Mining 1-${PAIR.bands[0].mining[1]}`);
+	// Sections are Herbalism's ranges (the `skills` header's first, as the title says it). A paired step is done by its
+	// two skill goals, never by its section (Engine Own.sectionPassed): the other skill may still be short.
+	out.push('', `section Herbalism 1-${PAIR.bands[0].herbalism[1]}`);
 	train('Apprentice', { Mining: 'No level needed; a Zephras Isle book teaches it too.', Herbalism: 'No level needed; a Zephras Isle book teaches it too.' });
 	rank = 'Apprentice';
 	for (const t of PAIR.tools) {
@@ -351,7 +351,7 @@ function renderPairGathering(ctx, { lax = false } = {}) {
 		}
 		if (band.mining[0] !== skill.Mining || band.herbalism[0] !== skill.Herbalism) errs.push(`band ${band.mining}/${band.herbalism} starts where the route is not (Mining ${skill.Mining}, Herbalism ${skill.Herbalism})`);
 		if (band.mining[1] > CAP[rank] || band.herbalism[1] > CAP[rank]) errs.push(`band ${band.mining}/${band.herbalism} passes the ${rank} cap (${CAP[rank]})`);
-		if (!sectionOpen) out.push('', `section Mining ${band.mining[0]}-${band.mining[1]}`);
+		if (!sectionOpen) out.push('', `section Herbalism ${band.herbalism[0]}-${band.herbalism[1]}`);
 		sectionOpen = false;
 		// The band's parts, cut on the kinds of every zone either side gathers in.
 		const zones = [...new Set(FACTIONS.flatMap((f) => bandZones(ctx, band, f)))];
@@ -364,8 +364,8 @@ function renderPairGathering(ctx, { lax = false } = {}) {
 			// Teldrassil's Chunks of Amber are its Copper (steps.js: Forever's starter kinds under the kind they share).
 			const veins = kinds.mine.map((n) => (/Chunk of Amber$/.test(n) ? 'Copper' : shortNode(n))).filter((v, k, a) => a.indexOf(v) === k);
 			const herbs = kinds.herb.map(shortNode).filter((v, k, a) => a.indexOf(v) === k);
-			const until = part.m[1] === part.h[1] ? `${part.m[1]}` : `Mining ${part.m[1]} and Herbalism ${part.h[1]}`;
-			const title = `Mine ${listed(veins)} and gather ${listed(herbs)} until ${until}`;
+			const until = part.m[1] === part.h[1] ? `${part.h[1]}` : `Herbalism ${part.h[1]} and Mining ${part.m[1]}`;
+			const title = `Gather ${listed(herbs)} and mine ${listed(veins)} until ${until}`;
 			// The areas' `nodes`: the kinds the row names (their spawn markers), Forever's starter variants with them
 			// (Teldrassil's Chunks of Amber are its Copper). An area holding none of the named kinds of one profession is
 			// none of the step's: the window names what the areas offer, so a Tin-only area in an Iron step would put Tin
@@ -387,7 +387,7 @@ function renderPairGathering(ctx, { lax = false } = {}) {
 			if (!recs.length) errs.push(`${title}: no area is safe at its markers`);
 			for (const side of FACTIONS) if (!recs.some((r) => !r.only || String(r.only).split(',').includes(side))) errs.push(`${title}: no area line for the ${side}`);
 			// The band's tip on its first step, its `more` on the second only: a tip is never said twice in a row.
-			step(title, tipOf(i === 0 ? band.tip : i === 1 ? band.more || null : null, true, title), [...recs.map((r) => B.areaLine(ctx, r)), `  skill Mining ${part.m[1]}`, `  skill Herbalism ${part.h[1]}`]);
+			step(title, tipOf(i === 0 ? band.tip : i === 1 ? band.more || null : null, true, title), [...recs.map((r) => B.areaLine(ctx, r)), `  skill Herbalism ${part.h[1]}`, `  skill Mining ${part.m[1]}`]);
 			debug.push({ title, m: part.m, h: part.h, areas: areas.map((l) => ({ zone: zoneName(ctx, l.zone), name: l.area.name, near: l.area.near, lvl: l.area.level, sides: l.factions.join(','), starter: !!l.starter, um: Math.round(l.area.on.filter((p) => p.line === MINE).reduce((s, p) => s + up(p), 0) * 10) / 10, uh: Math.round(l.area.on.filter((p) => p.line === HERB).reduce((s, p) => s + up(p), 0) * 10) / 10, gm: Math.round(l.area.gm * 100) / 100, gh: Math.round(l.area.gh * 100) / 100, gain: Math.round(l.area.gain * 100) / 100, lap: Math.round(sweepSeconds(CP, l.area)) })), lines: recs.length });
 			skill.Mining = part.m[1];
 			skill.Herbalism = part.h[1];
@@ -412,7 +412,7 @@ function renderPairGathering(ctx, { lax = false } = {}) {
 		`title ${PAIR.title}`,
 		'category Professions',
 		'kind profession',
-		'skills Mining, Herbalism',
+		'skills Herbalism, Mining',
 		'coords era',
 		`levels ${PAIR.levels}`,
 		`zone ${PAIR.zone}`,

@@ -679,8 +679,8 @@ test('generated profession guides are up to date and compile', { skip: hasData ?
 		['fishing-cooking', [356, 185]],
 		['skinning-leatherworking', [393, 165]],
 		['mining-blacksmithing', [186, 164]],
-		// Herbalism + Mining: Mining first (its sections, its glyph on the tab).
-		['herbalism-mining', [186, 182]],
+		// Herbalism + Mining: Herbalism first, as its title (its sections, its glyph on the tab).
+		['herbalism-mining', [182, 186]],
 	]) {
 		assert.deepEqual(lines[`forever/professions/${file}`], ['profession', skillLines], file);
 	}
