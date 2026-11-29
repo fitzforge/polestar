@@ -642,7 +642,13 @@ local function drawView(v)
 		stats.worldShown = 0
 		return
 	end
+	-- The view's frame is made the first time it has markers to hold: a map shown with none costs no frame.
 	local host = rec.host
+	if not host then
+		host = ns.CreateFrameUnder("Frame", nil, v.frame)
+		host:SetPoint("TOPLEFT", v.canvas, "TOPLEFT")
+		rec.host = host
+	end
 	host:SetSize(v.width, v.height)
 	host:SetFrameLevel(v:Level("PIN_FRAME_LEVEL_QUEST_BLOB"))
 	local u0, w0, u1, w1 = 0, 0, 1, 1
@@ -767,9 +773,7 @@ end
 local function onView(v, what, elapsed)
 	local rec = views[v]
 	if not rec then
-		local host = ns.CreateFrameUnder("Frame", nil, v.frame)
-		host:SetPoint("TOPLEFT", v.canvas, "TOPLEFT")
-		rec = { host = host, icons = {}, n = 0, xs = {}, ys = {}, ks = {}, dirty = true }
+		rec = { icons = {}, n = 0, xs = {}, ys = {}, ks = {}, dirty = true }
 		views[v] = rec
 	end
 	if what == "hide" then
