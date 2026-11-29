@@ -124,6 +124,15 @@ emit(lines)`);
 	assert.deepEqual(out, ['Gather Peacebloom and Silverleaf and mine Copper until 50']);
 });
 
+test('the row wears the first kind it names: Peacebloom\'s icon for "Gather Peacebloom and …", never the ore\'s', () => {
+	const item = (nodes) => run([23, 31], `${nodes ? `for _, c in ipairs(PAIR) do c.nodes = "${nodes}" end` : ''}
+at(1)
+local G = Polestar.Guides.Get("test/hm")
+emit(Polestar.KindCraft.GatherItem({ index = 1, title = G.steps[1].title }, G.steps[1].goals[1], E.AreaChoices(1, 1)))`);
+	assert.equal(item(), 2447, 'Peacebloom, though the areas list Copper Ore first');
+	assert.equal(item('Copper Vein,Iron Deposit,Earthroot,Briarthorn'), 2449, 'Earthroot: the one herb the rank names');
+});
+
 test('the arrow at rest in a paired area: the herbs one by one, then the veins, over the minimap line, herbs first', () => {
 	const out = run([23, 31], `at(1)
 local G = Polestar.Guides.Get("test/hm")

@@ -360,7 +360,7 @@ end
 -- and trip filtered; Nodes.KindsOf a set of NodeData indexes), variants folded into their base kind, in NodeData's
 -- order (skill line, skill, name: "Copper, Tin and Silver"), in the client's words, the first three: never the
 -- title's, which names one race's start ("Chunk of Amber" is Teldrassil's). Only skill line `line`'s kinds: a paired
--- gathering step's areas name both the veins and the herbs. -> { name } (maybe empty)
+-- gathering step's areas name both the veins and the herbs. -> { name } (maybe empty), { NodeData index } beside it
 local function nodeKinds(view, line)
 	local N = ns.Nodes
 	local wants = view and Engine.StepNodeWants and Engine.StepNodeWants(view.index)
@@ -384,13 +384,13 @@ local function nodeKinds(view, line)
 		end
 	end
 	table.sort(list)
-	local out = {}
+	local out, ids = {}, {}
 	for _, i in ipairs(list) do
 		local name = N.KindName(i)
-		if name then out[#out + 1] = name end
+		if name then out[#out + 1], ids[#out + 1] = name, i end
 		if #out == 3 then break end
 	end
-	return out
+	return out, ids
 end
 
 local function andList(names)
@@ -535,7 +535,17 @@ function KC.TierItem(line, level)
 	end
 	return nil
 end
+-- What a gathering step's row wears as its icon: the picked area's first item, else the title's, else the rank's. A
+-- paired gathering step's (KC.Mates) the first kind its row names (the lead skill's: "Gather Peacebloom and …", its
+-- two highest kinds named, KC.GatherObject), so the icon is the row's first word.
 function KC.GatherItem(view, goal, areas)
+	local mates = KC.Mates(view, goal)
+	if mates and mates[1].skillLine ~= 393 then
+		local _, ids = nodeKinds(view, mates[1].skillLine)
+		local all = ns.Nodes and ns.Nodes.Kinds and ns.Nodes.Kinds() or {}
+		local kind = all[ids[math.max(1, #ids - 1)] or 0]
+		if kind and kind.icon then return kind.icon end
+	end
 	local cands = goal and goal.candidates
 	local i = areas and areas.list and areas.list[1] and areas.list[1].i
 	for _, a in ipairs(areas and areas.list or {}) do if a.current then i = a.i end end
