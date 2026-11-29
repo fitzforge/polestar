@@ -29,9 +29,10 @@
 -- the facing, the zoom, its size or shape), as the game redraws the minimap
 -- (a slower rate lags the terrain and jitters): Polestar.Pins reports those
 -- frames (Pins.WatchMinimapView) from its own sampling, so the line reads
--- nothing more and sleeps with the pins' driver. A 10 Hz driver (20 Hz for
--- flowing dots, 30 Hz for sparkles) redraws for the route and the animation,
--- and only when something changed since the last draw. No draw allocates.
+-- nothing more and sleeps with the pins' driver. A route, setting or theme
+-- change draws it at once. Its own driver runs only while the line moves on
+-- its own: 20 Hz for flowing dots, 30 Hz for sparkles and the draw-in; a still
+-- line on a still minimap costs no per-frame work. No draw allocates.
 --
 -- nav.routeLines turns the lines on; nav.worldPins and nav.minimapPins pick
 -- the surfaces, as for Nav's pins, and nav.minimapRoute takes the line (not
@@ -1160,6 +1161,15 @@ local function drawMinimap(force, given, pc, px, py, radius, facing, square)
 	paint(mm, minimapStrokes, sparkling and minimapStrokes.n or nil)
 end
 
+-- Whether the minimap's line moves on its own (the sparkles, the draw-in,
+-- the flowing dots): only then does the driver run. Everything else it
+-- shows changes with the minimap's view (WatchMinimapView), the route or a
+-- setting, each of which draws it at once: standing still with a still line
+-- costs no per-frame work.
+local function animating()
+	return sparkling or drawingIn() or crawling()
+end
+
 local function tick(_, elapsed)
 	elapsedSince = elapsedSince + elapsed
 	local growing = drawingIn()
@@ -1175,6 +1185,8 @@ local function tick(_, elapsed)
 	end
 	drawMinimap(false)
 	if growing and mm:IsShown() then paint(mm, minimapStrokes) end
+	-- The draw-in over (or the style changed under it): the driver sleeps.
+	if not animating() then driver:Hide() end
 end
 
 local function ensureMinimap()
@@ -1185,6 +1197,7 @@ local function ensureMinimap()
 	mm:EnableMouse(false)
 	driver = ns.CreateFrameUnder("Frame", nil, mm)
 	driver:SetScript("OnUpdate", ns.Safe(tick))
+	driver:Hide()
 	return true
 end
 
@@ -1210,6 +1223,8 @@ local function refreshMinimap()
 	if not ensureMinimap() then return end
 	mm:Show()
 	drawMinimap(true)
+	elapsedSince = 0
+	driver:SetShown(animating())
 	ns.Pins.WatchMinimapView("routeLines", onMinimapView)
 end
 

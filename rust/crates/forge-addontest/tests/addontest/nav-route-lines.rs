@@ -436,8 +436,8 @@ fn the_minimap_redraws_only_when_something_changed_and_its_line_pool_never_shrin
 }
 
 // The game redraws the minimap every frame; a line laid out less often lags the terrain under it and jumps to
-// catch up (jitter at 60+ fps). It follows the pins' sampling of the view, so standing still reads the player's
-// position no more often than the 10 Hz drivers do, and moving reads it once a frame (PR #1800 review).
+// catch up (jitter at 60+ fps). It follows the pins' sampling of the view, so standing still it reads nothing at
+// all (the pins read at their watcher's 10 Hz), and moving reads it once a frame (PR #1800 review).
 #[test]
 fn the_minimap_line_follows_every_rendered_frame_while_the_view_changes_and_reads_nothing_extra_standing_still() {
 	let out = painted(
@@ -480,8 +480,68 @@ fn the_minimap_line_follows_every_rendered_frame_while_the_view_changes_and_read
 	let pins = f(&out["movingPins"]);
 	assert!((24.0..=26.0).contains(&pins), "which read the position once a frame ({pins} in 24)");
 	assert_eq!(out["still"], 0, "nothing redrawn while the view holds still");
-	assert!(f(&out["stillLine"]) <= 10.0, "still, the line reads the position at its 10 Hz ({} a second)", out["stillLine"]);
+	assert_eq!(out["stillLine"], 0, "still, the line reads nothing ({} a second)", out["stillLine"]);
 	assert!(f(&out["stillPins"]) <= 10.0, "and the pins at their watcher's 10 Hz ({} a second)", out["stillPins"]);
+}
+
+// The minimap line's own driver (an OnUpdate) runs only while the line moves on its own: the flowing dots, the
+// sparkles, the draw-in. A still line on a still minimap ran it every frame all session (0.4.4 test build:
+// 80,768 runs in 35 minutes); now it runs no frame at all, and moving, turning, a new route and every animation
+// still draw.
+#[test]
+fn the_minimap_line_s_driver_runs_only_while_the_line_animates_a_still_route_costs_no_frame() {
+	let out = painted(
+		r#"
+		Polestar.Set("nav.travel", false)
+		nav.viewRadius = 200
+		nav.place(0, 0)
+		target(0, -600)
+		stub.advance(0.5)
+		local mm = R.GetMinimapFrame()
+		local driver
+		for _, fr in ipairs(stub.frames) do
+			if fr.parent == mm and fr.scripts.OnUpdate then driver = fr end
+		end
+		local runs, script = 0, driver.scripts.OnUpdate
+		driver.scripts.OnUpdate = function(...) runs = runs + 1; return script(...) end
+		local S, draws = Polestar.RouteStrokes, 0
+		local layout = S.Minimap
+		S.Minimap = function(...) draws = draws + 1; return layout(...) end
+		local function count(fn, seconds)
+			runs, draws = 0, 0
+			fn()
+			stub.advance(seconds)
+			return { runs = runs, draws = draws }
+		end
+		local r = {}
+		r.idle = count(function() end, 5)                                   -- 100 still frames
+		r.moved = count(function() nav.place(0, -50) end, 0.3)
+		r.turned = count(function() SetCVar("rotateMinimap", "1"); nav.facing = 1 end, 0.3)
+		stub.advance(1)
+		r.idleTurned = count(function() end, 2)
+		SetCVar("rotateMinimap", "0")
+		r.route = count(function() target(0, -700) end, 0.3)
+		stub.advance(1)
+		-- The dots flowing (reduce motion off), the sparkles, a line's draw-in.
+		Polestar.Set("ui.reduceMotion", false)
+		r.crawl = count(function() end, 1)
+		r.sparkle = count(function() Polestar.Set("nav.lineStyle", "sparkle") end, 1)
+		Polestar.Set("nav.lineStyle", "line")
+		r.drawIn = count(function() target(0, -400) end, 0.4)
+		stub.advance(1)
+		r.afterDrawIn = count(function() end, 2)
+		emit(r)"#,
+	);
+	let n = |k: &str, f2: &str| f(&out[k][f2]);
+	assert_eq!((n("idle", "runs"), n("idle", "draws")), (0.0, 0.0), "100 still frames with a route: no driver run, no layout: {out}");
+	assert!(n("moved", "draws") > 0.0, "moving draws: {out}");
+	assert!(n("turned", "draws") > 0.0, "turning a rotating minimap draws: {out}");
+	assert_eq!((n("idleTurned", "runs"), n("idleTurned", "draws")), (0.0, 0.0), "and still again, nothing: {out}");
+	assert!(n("route", "draws") > 0.0, "a new route draws: {out}");
+	assert!(n("crawl", "runs") >= 19.0 && n("crawl", "draws") >= 8.0, "the flowing dots draw at their 20 Hz: {out}");
+	assert!(n("sparkle", "runs") >= 19.0, "the sparkles draw: {out}");
+	assert!(n("drawIn", "runs") >= 7.0 && n("drawIn", "draws") >= 1.0, "the draw-in runs: {out}");
+	assert_eq!(n("afterDrawIn", "runs"), 0.0, "and the driver sleeps once it is over: {out}");
 }
 
 #[test]

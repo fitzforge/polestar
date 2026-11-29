@@ -5218,8 +5218,10 @@ permission; `addon/Polestar_Nav/CREDITS.md`).
   the canvas's size, at `PIN_FRAME_LEVEL_QUEST_BLOB`, no mouse, redrawn on
   map, zoom, size, route, setting and
   theme changes, and one frame over the minimap under Pins' frames, redrawn
-  by a 10 Hz driver only when the player, facing, zoom or route changed
-  (`Pins.MinimapView()` for the view). The walk being walked starts at the
+  on each frame the minimap's view changes (`Pins.WatchMinimapView`) and on
+  route, setting and theme changes; its driver runs only while the line
+  moves on its own (flowing dots 20 Hz, sparkles and the draw-in 30 Hz).
+  The walk being walked starts at the
   player (the nearest point ahead within 60 yd; progress only moves on).
   Colours are Theme tokens per kind, as the travel pins': walk `arrow`,
   flight `success`, boat `npc`, zeppelin `place`, tram and lift `object`;
