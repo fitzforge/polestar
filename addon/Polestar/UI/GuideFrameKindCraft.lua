@@ -1408,9 +1408,11 @@ ns.UI.GuideFrame.Part(function(GF)
 			local text = m.title or (L["Raise"] .. " " .. tostring(m.skill) .. " " .. format(L["to %d"], m.level))
 			GF.PaintGoalRow(r, GF.SkillRowGoal(r, m.goal, C().SpellIcon and C().SpellIcon(DE_SPELL), text), true)
 			local choices = not compact and #m.ways > 1
-			-- Where the spell is (the title's " · " rest) on the line under it, so it is not lost with the header; compact:
-			-- how many greens the bags hold.
-			local sub = compact and deCount(m) or m.where or nil
+			-- Where the spell is (the title's " · " rest) goes in the row's tooltip (GF.SpellWhere: the hint; any facts
+			-- before it stay on the line under it); compact: how many greens the bags hold.
+			local facts, hint = GF.SpellWhere(m.where)
+			r.psWhereTip = hint
+			local sub = compact and deCount(m) or facts or nil
 			UI.SetCounted(r.Sub, sub or "")
 			r.Sub:SetShown(sub ~= nil)
 			r.psIndent = 0

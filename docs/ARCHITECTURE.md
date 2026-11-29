@@ -10151,9 +10151,9 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   disenchant = { goal (the skill goal's view), step, goalIndex, title, where, skill, level, count, items = { bag entry, ... } (up to 3),
                -- title, where: the step's action and its " · " rest (KC.GatherTitle), the head row's words: the skill
                --   line above already says the skill
-               more, current = "disenchant"|"auction"|"skip"|nil, ways = { { way, goalIndex, text, note, current } } }
+               more, current = "disenchant"|"auction"|"skip", ways = { { way, goalIndex, text, note, current } } }
                -- an Enchanting guide's disenchanting step (QoL/DisenchantBag.lua): Disenchant greens you have, the
-               --   Auction House's task, the way out's task; the first way taken while the bags hold a green item
+               --   Auction House's task, the way out's task; the first way taken while the bags hold a green item, else the way out
   shopping = { rows = { { item, name, quality, have, need, toGet, way = "gather"|"buy"|"vendor" } }, met,
                buy = { { item, name, count } } }
   turnin   = { quest, title, repeatable, items = { { item, count } }, rep, npc, map, ready }
