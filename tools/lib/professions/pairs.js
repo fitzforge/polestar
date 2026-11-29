@@ -200,6 +200,10 @@ function renderPair(ctx, pair) {
 	const trainPending = () => {
 		for (const e of st.pending) {
 			if (e.steps) {
+				// The rank's skill first, as a step (Nat Pagle's quest asks Fishing 225): the gathering before it reached it
+				// on the way, so most players find it done; the steps after it (his fish) are offered from that skill.
+				const prev = e.rank && st.floor < e.rank.learnAt - 1e-9 && [...track.slice(0, st.ptr)].reverse().find((x) => x.kind === 'band' && visible(x));
+				if (prev) skillStep(prev, Math.floor(st.floor), e.rank.learnAt, `${e.rank.name} ${G} needs ${G} ${e.rank.learnAt}.`);
 				for (const [title, lines] of e.steps) push([`step ${title}`, ...lines.map((l) => `  ${l}`)]);
 				if (e.rank) st.cap = Math.max(st.cap, e.rank.max);
 				continue;
