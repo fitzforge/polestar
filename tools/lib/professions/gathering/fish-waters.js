@@ -25,7 +25,7 @@ const R = require('./route');
 const { areasIn, subzonesOf, DEFAULTS } = require('./areas');
 const { pointLevels } = require('./loop');
 const { ZONES } = require('./tables');
-const { SIDE } = require('./groups');
+const { SIDE, RACE_GROUPS } = require('./groups');
 const { dist } = require('../../route/geo');
 const { areaNamed } = require('../../data/areas');
 const { FACTIONS } = require('./common');
@@ -363,6 +363,32 @@ function pickAll(ctx, opts) {
 	return [...byKey.values()];
 }
 
+// A new character keeps to its starting area: a race group whose own starting area's waters ask a higher level than
+// another starting area's (Zephras Isle's from 8, Mulgore's from 1) takes the other's from that level only, so a level
+// 5 Skyborne's window says Zephras' opens at 8 instead of sending it off the island. `entries`: pickAll's; a water
+// one side shares by race comes back as one entry per level, with its `races`.
+function startGuard(entries) {
+	const out = [];
+	for (const e of entries) {
+		if (e.factions.length !== 1) {
+			out.push(e);
+			continue;
+		}
+		const [faction] = e.factions;
+		const byLevel = new Map();
+		for (const g of RACE_GROUPS[faction]) {
+			const own = entries.filter((x) => x.factions.includes(faction) && g.start.includes(x.w.map));
+			const floor = own.length && !g.start.includes(e.w.map) ? Math.min(...own.map((x) => x.w.level)) : 0;
+			const level = Math.max(e.w.level, floor);
+			if (!byLevel.has(level)) byLevel.set(level, []);
+			byLevel.get(level).push(...g.races);
+		}
+		if (byLevel.size === 1) out.push(e);
+		else for (const [level, races] of byLevel) out.push({ w: level === e.w.level ? e.w : { ...e.w, level }, factions: e.factions, races });
+	}
+	return out;
+}
+
 // Points a catch gives on average from skill `from` to `to` (fishing.js catches: Classic's rate).
 function perCatch(from, to) {
 	const { catches } = require('./fishing');
@@ -372,7 +398,7 @@ function perCatch(from, to) {
 // The record build.js areaLine writes for a water: `skill` (the rank from which it is offered: its `full` less
 // the lure the guide has on the pole), `per`/`value` (gain: skill points a lap; yield: of the step's fish), the
 // fish it gives most (`items`, at most two) and its pools (`nodes`).
-function waterRecord(ctx, w, factions, { skill, per = 'gain', value = 0, items = null, nodes = undefined }) {
+function waterRecord(ctx, w, factions, { skill, per = 'gain', value = 0, items = null, nodes = undefined, races = null }) {
 	const { areaOnly } = require('./build');
 	const top = Object.entries(w.fish)
 		.filter(([item, s]) => s >= 0.2 && !SEASONAL.has(Number(item)))
@@ -390,7 +416,8 @@ function waterRecord(ctx, w, factions, { skill, per = 'gain', value = 0, items =
 		value,
 		levels: null,
 		items: items || (top.length ? top : null),
-		only: areaOnly(w.map, factions),
+		// A water a side shares by race (startGuard) names its races and its side.
+		only: races ? [...new Set(races), ...factions].join(',') : areaOnly(w.map, factions),
 		live: w.live,
 		starter: false,
 		respawn: 0,
@@ -419,4 +446,4 @@ function waterLine(ctx, rec) {
 	return line;
 }
 
-module.exports = { waters, pickWaters, pickAll, waterRecord, waterLine, bites, poolsFor, fullOf, perCatch, sideOf, POOL_FISH, FULL_BY_AREA, FULL_ASSUMED, CATCHES_A_LAP, LAP_SECONDS, BITES };
+module.exports = { waters, pickWaters, pickAll, startGuard, waterRecord, waterLine, bites, poolsFor, fullOf, perCatch, sideOf, POOL_FISH, FULL_BY_AREA, FULL_ASSUMED, CATCHES_A_LAP, LAP_SECONDS, BITES };

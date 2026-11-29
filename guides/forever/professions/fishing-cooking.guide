@@ -104,6 +104,14 @@ step Fish 50 Raw Brilliant Smallfish · Fishing: Professions tab (K by default)
   area Teldrassil "Wellspring Lake" lvl 1 count 1 lap 300 yield 3.1 items 6303 only Alliance skill 1 at 42.8,44.5 40.7,39.6 40.8,40.3
   area Zephras Isle "Shen'dar Village" near lvl 8 count 2 lap 300 yield 12.1 items 6291,6289 only Skyborne live skill 1 at 46.4,47.1 45.7,47.6 45.4,48.7 45.7,49.7 46.4,50.2 47.1,49.7 47.4,48.7 47.1,47.6
   area Zephras Isle "Windsong Lake" lvl 8 count 2 lap 300 yield 12.1 items 6291,6289 only Skyborne live skill 1 at 44.9,53.6 55.3,48.6 50.8,43.4 45.4,48.9
+  area Dun Morogh "Iceflow Lake" lvl 8 count 2 lap 300 yield 12.4 items 6291,6289 only Alliance skill 1 at 35.5,39.1 34.9,39.4 34.6,40.3 34.9,41.2 35.5,41.5 36.0,41.2 36.3,40.3 36.0,39.4
+  area Elwynn Forest "Crystal Lake" lvl 8 count 9 lap 300 yield 12.2 items 6291,6289 only Alliance skill 1 at 47.1,66.8 49.8,65.4 49.6,63.0 48.9,61.8 39.0,64.4 38.8,65.8
+  area Elwynn Forest "Mirror Lake" lvl 8 count 1 lap 300 yield 12.0 items 6291,6289 only Alliance skill 1 at 34.3,64.5 34.7,59.9 34.2,58.9 31.2,59.0 30.7,60.6 30.7,61.5
+  area Elwynn Forest "Elwynn Forest" near lvl 8 count 1 lap 300 yield 12.0 items 6291,6289 only Alliance skill 1 nodes "School of Fish" at 53.9,14.6 53.3,14.9 53.0,15.9 53.3,16.8 53.9,17.2 54.5,16.8 54.8,15.9 54.5,14.9
+  area Teldrassil "Lake Al'Ameth" lvl 8 count 1 lap 300 yield 3.1 items 6303 only Alliance skill 1 at 51.2,76.1 60.1,72.9 60.7,72.1 61.6,70.3 61.7,67.7 61.3,65.8 60.2,64.6 51.4,73.1
+  area Teldrassil "The Veiled Sea" lvl 8 count 1 lap 300 yield 3.1 items 6303 only Alliance skill 1 at 65.1,99.7 58.8,95.4 51.5,97.7
+  area Teldrassil "Pools of Arlithrien" lvl 8 count 1 lap 300 yield 3.1 items 6303 only Alliance skill 1 at 42.8,67.8 42.8,67.7 40.2,58.6 38.7,65.4
+  area Teldrassil "Wellspring Lake" lvl 8 count 1 lap 300 yield 3.1 items 6303 only Alliance skill 1 at 42.8,44.5 40.7,39.6 40.8,40.3
   area Mulgore "Stonebull Lake" lvl 1 count 2 lap 300 yield 12.2 items 6291,6289 only Horde skill 1 at 47.0,65.6 55.8,55.0 50.4,49.3 44.9,52.9 41.9,60.4
   area Durotar "Southfury River" lvl 9 count 1 lap 300 yield 2.5 items 6303 only Horde skill 1 at 38.8,73.9 37.3,16.9 36.4,3.1 36.1,2.3 34.6,28.1 33.9,43.1 34.0,49.8 36.0,60.8 38.0,69.8
   area Durotar "Darkspear Strand" lvl 1 count 1 lap 300 yield 2.5 items 6303 only Horde skill 1 at 50.4,92.8 58.7,74.1 44.9,82.8 44.9,84.4 45.0,84.9 47.9,89.8
@@ -118,6 +126,17 @@ step Fish 50 Raw Brilliant Smallfish · Fishing: Professions tab (K by default)
   area Tirisfal Glades "Whispering Shore" lvl 1 count 1 lap 300 yield 8.4 items 6291,6289 only Horde skill 1 at 34.1,40.2 29.7,29.8 29.0,28.4 29.4,29.3 29.8,30.6 30.7,35.0 32.3,36.9 33.3,38.9
   area Tirisfal Glades "Stillwater Pond" lvl 6 count 1 lap 300 yield 8.4 items 6291,6289 only Horde skill 1 at 50.7,56.5 52.0,54.6 52.8,51.6 52.9,45.2 51.9,44.4 49.6,43.6 46.2,47.4 44.4,51.2 46.4,54.7
   area Tirisfal Glades "The North Coast" lvl 8 count 1 lap 300 yield 8.4 items 6291,6289 only Horde skill 1 at 61.7,32.3 61.9,24.8 59.3,30.5
+  area Durotar "Darkspear Strand" lvl 8 count 1 lap 300 yield 2.5 items 6303 only Horde skill 1 at 50.4,92.8 58.7,74.1 44.9,82.8 44.9,84.4 45.0,84.9 47.9,89.8
+  area Durotar "Bladefist Bay" lvl 8 count 1 lap 300 yield 2.5 items 6303 only Horde skill 1 at 63.6,19.8 67.3,12.5 66.7,12.5 61.8,12.3 59.9,13.1 59.4,13.6 60.7,19.3
+  area Durotar "The Great Sea" lvl 8 count 1 lap 300 yield 2.5 items 6303 only Horde skill 1 at 69.5,13.5 69.6,13.5 68.9,12.9 67.0,12.6 66.4,12.7 66.7,13.0 66.9,13.1
+  area Durotar "Scuttle Coast" lvl 8 count 1 lap 300 yield 2.5 items 6303 only Horde skill 1 at 62.9,40.1 60.3,41.7 59.2,45.6 60.3,49.6 62.9,51.2 65.5,49.6 66.6,45.6 65.5,41.7
+  area Mulgore "Stonebull Lake" lvl 8 count 2 lap 300 yield 12.2 items 6291,6289 only Horde skill 1 at 47.0,65.6 55.8,55.0 50.4,49.3 44.9,52.9 41.9,60.4
+  area Mulgore "Winterhoof Water Well" lvl 8 count 1 lap 300 yield 12.0 items 6291,6289 only Horde skill 1 at 55.9,64.9 55.1,63.3 52.5,64.4
+  area Mulgore "Thunderhorn Water Well" lvl 8 count 1 lap 300 yield 12.0 items 6291,6289 only Horde skill 1 at 45.6,48.7 43.7,42.6 44.1,48.8
+  area Tirisfal Glades "Balnir Farmstead" near lvl 8 count 5 lap 300 yield 9.3 items 6291,6289 only Horde skill 1 at 69.3,54.0 66.1,47.8 65.5,47.8 66.3,50.9 67.5,52.2
+  area Tirisfal Glades "Brightwater Lake" lvl 8 count 3 lap 300 yield 9.3 items 6291,6289 only Horde skill 1 at 67.2,51.4 66.4,47.6 65.5,47.8
+  area Tirisfal Glades "Whispering Shore" lvl 8 count 1 lap 300 yield 8.4 items 6291,6289 only Horde skill 1 at 34.1,40.2 29.7,29.8 29.0,28.4 29.4,29.3 29.8,30.6 30.7,35.0 32.3,36.9 33.3,38.9
+  area Tirisfal Glades "Stillwater Pond" lvl 8 count 1 lap 300 yield 8.4 items 6291,6289 only Horde skill 1 at 50.7,56.5 52.0,54.6 52.8,51.6 52.9,45.2 51.9,44.4 49.6,43.6 46.2,47.4 44.4,51.2 46.4,54.7
 
 step Buy Recipe: Brilliant Smallfish
   only Human,Dwarf,Gnome,Skyborne,Tauren,Undead
@@ -175,6 +194,14 @@ step Fish until Fishing 50 · Fishing: Professions tab (K by default)
   area Teldrassil "Wellspring Lake" lvl 1 count 1 lap 300 gain 20.0 items 6303 only Alliance skill 1 at 42.8,44.5 40.7,39.6 40.8,40.3
   area Zephras Isle "Shen'dar Village" near lvl 8 count 2 lap 300 gain 20.0 items 6291,6289 only Skyborne live skill 1 at 46.4,47.1 45.7,47.6 45.4,48.7 45.7,49.7 46.4,50.2 47.1,49.7 47.4,48.7 47.1,47.6
   area Zephras Isle "Windsong Lake" lvl 8 count 2 lap 300 gain 20.0 items 6291,6289 only Skyborne live skill 1 at 44.9,53.6 55.3,48.6 50.8,43.4 45.4,48.9
+  area Dun Morogh "Iceflow Lake" lvl 8 count 2 lap 300 gain 20.0 items 6291,6289 only Alliance skill 1 at 35.5,39.1 34.9,39.4 34.6,40.3 34.9,41.2 35.5,41.5 36.0,41.2 36.3,40.3 36.0,39.4
+  area Elwynn Forest "Crystal Lake" lvl 8 count 9 lap 300 gain 20.0 items 6291,6289 only Alliance skill 1 at 47.1,66.8 49.8,65.4 49.6,63.0 48.9,61.8 39.0,64.4 38.8,65.8
+  area Elwynn Forest "Mirror Lake" lvl 8 count 1 lap 300 gain 20.0 items 6291,6289 only Alliance skill 1 at 34.3,64.5 34.7,59.9 34.2,58.9 31.2,59.0 30.7,60.6 30.7,61.5
+  area Elwynn Forest "Elwynn Forest" near lvl 8 count 1 lap 300 gain 20.0 items 6291,6289 only Alliance skill 1 nodes "School of Fish" at 53.9,14.6 53.3,14.9 53.0,15.9 53.3,16.8 53.9,17.2 54.5,16.8 54.8,15.9 54.5,14.9
+  area Teldrassil "Lake Al'Ameth" lvl 8 count 1 lap 300 gain 20.0 items 6303 only Alliance skill 1 at 51.2,76.1 60.1,72.9 60.7,72.1 61.6,70.3 61.7,67.7 61.3,65.8 60.2,64.6 51.4,73.1
+  area Teldrassil "The Veiled Sea" lvl 8 count 1 lap 300 gain 20.0 items 6303 only Alliance skill 1 at 65.1,99.7 58.8,95.4 51.5,97.7
+  area Teldrassil "Pools of Arlithrien" lvl 8 count 1 lap 300 gain 20.0 items 6303 only Alliance skill 1 at 42.8,67.8 42.8,67.7 40.2,58.6 38.7,65.4
+  area Teldrassil "Wellspring Lake" lvl 8 count 1 lap 300 gain 20.0 items 6303 only Alliance skill 1 at 42.8,44.5 40.7,39.6 40.8,40.3
   area Mulgore "Stonebull Lake" lvl 1 count 2 lap 300 gain 20.0 items 6291,6289 only Horde skill 1 at 47.0,65.6 55.8,55.0 50.4,49.3 44.9,52.9 41.9,60.4
   area Durotar "Southfury River" lvl 9 count 1 lap 300 gain 20.0 items 6303 only Horde skill 1 at 38.8,73.9 37.3,16.9 36.4,3.1 36.1,2.3 34.6,28.1 33.9,43.1 34.0,49.8 36.0,60.8 38.0,69.8
   area Durotar "Darkspear Strand" lvl 1 count 1 lap 300 gain 20.0 items 6303 only Horde skill 1 at 50.4,92.8 58.7,74.1 44.9,82.8 44.9,84.4 45.0,84.9 47.9,89.8
@@ -189,6 +216,17 @@ step Fish until Fishing 50 · Fishing: Professions tab (K by default)
   area Tirisfal Glades "Whispering Shore" lvl 1 count 1 lap 300 gain 20.0 items 6291,6289 only Horde skill 1 at 34.1,40.2 29.7,29.8 29.0,28.4 29.4,29.3 29.8,30.6 30.7,35.0 32.3,36.9 33.3,38.9
   area Tirisfal Glades "Stillwater Pond" lvl 6 count 1 lap 300 gain 20.0 items 6291,6289 only Horde skill 1 at 50.7,56.5 52.0,54.6 52.8,51.6 52.9,45.2 51.9,44.4 49.6,43.6 46.2,47.4 44.4,51.2 46.4,54.7
   area Tirisfal Glades "The North Coast" lvl 8 count 1 lap 300 gain 20.0 items 6291,6289 only Horde skill 1 at 61.7,32.3 61.9,24.8 59.3,30.5
+  area Durotar "Darkspear Strand" lvl 8 count 1 lap 300 gain 20.0 items 6303 only Horde skill 1 at 50.4,92.8 58.7,74.1 44.9,82.8 44.9,84.4 45.0,84.9 47.9,89.8
+  area Durotar "Bladefist Bay" lvl 8 count 1 lap 300 gain 20.0 items 6303 only Horde skill 1 at 63.6,19.8 67.3,12.5 66.7,12.5 61.8,12.3 59.9,13.1 59.4,13.6 60.7,19.3
+  area Durotar "The Great Sea" lvl 8 count 1 lap 300 gain 20.0 items 6303 only Horde skill 1 at 69.5,13.5 69.6,13.5 68.9,12.9 67.0,12.6 66.4,12.7 66.7,13.0 66.9,13.1
+  area Durotar "Scuttle Coast" lvl 8 count 1 lap 300 gain 20.0 items 6303 only Horde skill 1 at 62.9,40.1 60.3,41.7 59.2,45.6 60.3,49.6 62.9,51.2 65.5,49.6 66.6,45.6 65.5,41.7
+  area Mulgore "Stonebull Lake" lvl 8 count 2 lap 300 gain 20.0 items 6291,6289 only Horde skill 1 at 47.0,65.6 55.8,55.0 50.4,49.3 44.9,52.9 41.9,60.4
+  area Mulgore "Winterhoof Water Well" lvl 8 count 1 lap 300 gain 20.0 items 6291,6289 only Horde skill 1 at 55.9,64.9 55.1,63.3 52.5,64.4
+  area Mulgore "Thunderhorn Water Well" lvl 8 count 1 lap 300 gain 20.0 items 6291,6289 only Horde skill 1 at 45.6,48.7 43.7,42.6 44.1,48.8
+  area Tirisfal Glades "Balnir Farmstead" near lvl 8 count 5 lap 300 gain 20.0 items 6291,6289 only Horde skill 1 at 69.3,54.0 66.1,47.8 65.5,47.8 66.3,50.9 67.5,52.2
+  area Tirisfal Glades "Brightwater Lake" lvl 8 count 3 lap 300 gain 20.0 items 6291,6289 only Horde skill 1 at 67.2,51.4 66.4,47.6 65.5,47.8
+  area Tirisfal Glades "Whispering Shore" lvl 8 count 1 lap 300 gain 20.0 items 6291,6289 only Horde skill 1 at 34.1,40.2 29.7,29.8 29.0,28.4 29.4,29.3 29.8,30.6 30.7,35.0 32.3,36.9 33.3,38.9
+  area Tirisfal Glades "Stillwater Pond" lvl 8 count 1 lap 300 gain 20.0 items 6291,6289 only Horde skill 1 at 50.7,56.5 52.0,54.6 52.8,51.6 52.9,45.2 51.9,44.4 49.6,43.6 46.2,47.4 44.4,51.2 46.4,54.7
   skill Fishing 50
 
 step Train Journeyman Fishing
