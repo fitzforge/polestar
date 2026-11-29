@@ -63,9 +63,11 @@ test('tips are one short line, never an instruction', () => {
 
 test('every step says what, where, how many and when it is done, on its own', () => {
 	// Goals that lead somewhere (the arrow): a smart target, a place, a loop or farm, a trainer list.
-	const placed = (g) => /^(train|buy|auction|turnin|accept|complete|vendor)$/.test(g.verb) || (g.verb === 'learn') || (g.verb === 'goto') || (g.verb === 'collect' && /\b(gather|nearest|@)/.test(g.rest)) || (g.verb === 'skill');
+	// A specialisation's row leads to its giver (`spec … npc`).
+	const placed = (g) => /^(train|buy|auction|turnin|accept|complete|vendor|spec)$/.test(g.verb) || (g.verb === 'learn') || (g.verb === 'goto') || (g.verb === 'collect' && /\b(gather|nearest|@)/.test(g.rest)) || (g.verb === 'skill');
 	// Goals that may sit anywhere: a craft (its station step comes before when it needs one), a level, a task.
-	const anywhere = (g) => /^(craft|level|task|skill)$/.test(g.verb) || (g.verb === 'use' && /\beither\b/.test(g.rest));
+	// A quest's item used from the bags (a Pledge of Secrecy) needs no place either.
+	const anywhere = (g) => /^(craft|level|task|skill)$/.test(g.verb) || (g.verb === 'use' && /\beither\b/.test(g.rest)) || (g.verb === 'use' && /\bquest \d+/.test(g.rest));
 	// A craft until a skill says its count in the title ("Craft 30 Rough Sharpening Stones until 25").
 	const counted = (g, s) => (g.verb === 'craft' && /\buntil \d+/.test(g.rest) ? /^Craft \d+ /.test(s.title) : !/^(buy|auction|collect|craft)$/.test(g.verb) || /\bx\d+\b/.test(g.rest));
 	for (const name of ROUTED.filter(exists)) {
@@ -218,7 +220,7 @@ test('count rows use the plural: Empty Vials, Motes of Magic, Bronze Bars; mass 
 	];
 	for (const [n, name, mass, want] of cases) assert.equal(D.items(n, name, mass), want);
 	for (const name of ROUTED.filter(exists)) {
-		for (const s of stepsOf(read(name))) assert.doesNotMatch(s.title, /^(Buy|Get) \d+ (Empty Vial|Leaded Vial|Crystal Vial|Mote of Magic|\S+ Bar)$/, `${name}:${s.line} ${s.title}: the count's plural`);
+		for (const s of stepsOf(read(name))) assert.doesNotMatch(s.title, /^(Buy|Get) (?!1 )\d+ (Empty Vial|Leaded Vial|Crystal Vial|Mote of Magic|\S+ Bar)$/, `${name}:${s.line} ${s.title}: the count's plural`);
 	}
 });
 
@@ -239,4 +241,79 @@ test('pair gathering rows name what is gathered: the herbs, ore or beasts of the
 	const skin = rows('skinning-leatherworking');
 	assert.ok(skin.filter((t) => / until Skinning \d+$/.test(t)).every((t) => /^Skin beasts of level \d+-\d+ until Skinning \d+$/.test(t)), 'Skinning rows give the beasts\' levels');
 	assert.ok(skin.some((t) => /^Skin beasts for \d+ Ruined Leather Scraps$/.test(t)), 'Skin beasts for N Ruined Leather Scraps');
+});
+
+// Specialisations (route files' `specs`; docs/forge/professions.md, "Specialisations"): Fitz asked for a proper "Pick one
+// way" step and each specialisation's quests as single-action steps, for both factions.
+const SPEC_GUIDES = [
+	['blacksmithing', 'Blacksmithing'], ['mining-blacksmithing', 'Blacksmithing'],
+	['engineering', 'Engineering'], ['mining-engineering', 'Engineering'],
+	['leatherworking', 'Leatherworking'], ['skinning-leatherworking', 'Leatherworking'],
+];
+// Steps with their `only` side and every line kept: { title, when, only, lines }.
+const specSteps = (text) => {
+	const out = [];
+	let cur = null;
+	for (const l of text.split('\n')) {
+		if (l.startsWith('step ')) out.push((cur = { title: l.slice(5), when: [], only: null, lines: [] }));
+		else if (/^\S/.test(l)) cur = null;
+		else if (cur && /^ {2}when /.test(l)) cur.when.push(l.slice(7));
+		else if (cur && /^ {2}only /.test(l)) cur.only = l.slice(7);
+		else if (cur && /^ {2}\S/.test(l)) cur.lines.push(l.slice(2));
+	}
+	return out;
+};
+const SIDES = ['Alliance', 'Horde'];
+
+test('specialisations: one choice step where the route first reaches it, a row per option and side, Not now, the note once', { skip }, () => {
+	for (const [name, prof] of SPEC_GUIDES) {
+		const route = loadRoute(prof);
+		const steps = specSteps(read(name));
+		for (const b of route.specs) {
+			const at = steps.map((s, i) => [s, i]).filter(([s]) => s.title === b.title);
+			assert.equal(at.length, 1, `${name}: one "${b.title}" step`);
+			const [choice, i] = at[0];
+			for (const o of b.options) {
+				assert.ok(choice.when.includes(`!knows ${o.spell}`), `${name}: a character who knows ${o.spell} never sees the choice`);
+				for (const side of SIDES) assert.ok(choice.lines.includes(`spec ${o.spell} npc ${o.npc[side]} only ${side} either -- ${o.gives}`), `${name}: ${o.spell}'s ${side} row`);
+			}
+			assert.ok(choice.lines.includes(`task "${b.skip}" either`), `${name}: the way of not choosing yet`);
+			assert.equal(choice.lines.filter((l) => /^note /.test(l)).length, 1, `${name}: the note once`);
+			if (b.requires) assert.ok(choice.when.includes(`spec ${b.requires}`), `${name}: "${b.title}" only for ${b.requires}`);
+			// Where the route first reaches the choice's skill: the last craft before it gets there, none before that.
+			const ups = steps.slice(0, i).flatMap((s) => s.lines.map((l) => /^craft \d+ until (\d+)/.exec(l)).filter(Boolean).map((m) => Number(m[1])));
+			assert.ok(ups.length && ups[ups.length - 1] >= b.at && ups.filter((n) => n >= b.at).length === 1,
+				`${name}: "${b.title}" comes where the route first reaches ${b.at} (crafts before it reach ${ups.slice(-3).join(', ')})`);
+		}
+	}
+});
+
+test('specialisations: each option\'s quests are complete on both sides, behind its pick and gone once it is learned', { skip }, () => {
+	const d = loadData();
+	for (const [name, prof] of SPEC_GUIDES) {
+		const route = loadRoute(prof);
+		const steps = specSteps(read(name));
+		for (const b of route.specs) {
+			for (const o of b.options) {
+				const mine = steps.filter((s) => s.when.includes(`spec ${o.spell}`) && s.when.includes(`!knows ${o.spell}`));
+				for (const side of SIDES) {
+					const own = mine.filter((s) => !s.only || s.only === side);
+					const quests = o.steps.filter((e) => (!e.only || e.only === side) && (e.accept || e.turnin));
+					// Every accept of the option comes before its hand-in, in the order of the route file.
+					let at = -1;
+					for (const e of quests) {
+						const goal = e.accept ? `accept ${e.accept}` : `turnin ${e.turnin}`;
+						const j = own.findIndex((s, k) => k > at && s.lines.some((l) => l === goal || l.startsWith(`${goal} `)));
+						assert.ok(j > at, `${name} ${side}: ${o.spell}'s "${goal}" in order`);
+						at = j;
+					}
+					// The last hand-in is the quest that teaches the specialisation.
+					const last = quests.filter((e) => e.turnin).pop();
+					const q = d.quests[last.turnin];
+					assert.ok(q && /(Armorsmith|Weaponsmith|Engineering|Leatherworking|Show Your Work|Snakestone|Sweet Serenity|Corruption)/.test(q.title), `${name} ${side}: ${o.spell} ends on ${q && q.title}`);
+					assert.ok(own.some((s) => /^Accept /.test(s.title)) && own.some((s) => /^Hand in /.test(s.title)), `${name} ${side}: ${o.spell} has its quest steps`);
+				}
+			}
+		}
+	}
 });
