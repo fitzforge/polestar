@@ -897,8 +897,10 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- line under the item's row). GF.PickLabel(f, i): region f's i-th (f.Picks), laid out by a list that reads
 	-- psMeasure (layoutList); its text set by the caller.
 	local function pickLabel(f, i)
-		f.Picks = f.Picks or {}
-		local l = f.Picks[i]
+		-- rawget: a frame whose missing keys answer (a test stub's) must not pass for one with labels.
+		local picks = rawget(f, "Picks")
+		if not picks then picks = {}; f.Picks = picks end
+		local l = picks[i]
 		if l then return l end
 		l = CreateFrame("Frame", nil, f)
 		l.Text = W.Text(l, "small", "textMuted")
@@ -908,7 +910,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			self.Text:SetWidth(max(40, w - TEXT_X - PAD))
 			return floor(6 + self.Text:GetStringHeight() + 0.5)
 		end
-		f.Picks[i] = l
+		picks[i] = l
 		return l
 	end
 	GF.PickLabel = pickLabel
