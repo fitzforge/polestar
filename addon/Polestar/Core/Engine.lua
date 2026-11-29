@@ -11558,15 +11558,22 @@ requestUpdate = function()
 end
 Engine.RequestUpdate = requestUpdate
 
--- The active tab changed: announce its guide, step and waypoint.
+-- The active tab changed: announce its guide, step and waypoint. With a
+-- guide, STEP_CHANGED follows GUIDE_CHANGED at once: while GUIDE_CHANGED is
+-- handed out, Engine.StepChangeFollows() says so, and a reader that redraws
+-- the same way for both (the guide window) draws once, for STEP_CHANGED.
 local function announceActive()
 	generation = generation + 1
 	if not player then refreshPlayer() end
+	local was = Own.stepFollows
+	Own.stepFollows = guide ~= nil
 	ns.Fire("GUIDE_CHANGED", guide and guide.id or nil)
+	Own.stepFollows = was
 	if guide then ns.Fire("STEP_CHANGED", current) end
 	waypoint = findWaypoint()
 	ns.Fire("WAYPOINT_CHANGED", waypoint)
 end
+function Engine.StepChangeFollows() return Own.stepFollows == true end
 
 ---------------------------------------------------------------------------
 -- Tab API

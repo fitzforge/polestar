@@ -4142,7 +4142,14 @@ GF.Part(function(GF)
 			GF.ApplyAll()
 		end)
 
-		ns.On("GUIDE_CHANGED", whenReady(GF.Render))
+		-- A tab switch's GUIDE_CHANGED has its STEP_CHANGED right after it
+		-- (Engine.StepChangeFollows): one draw, for that (the first drew the
+		-- whole window for nothing: about 120 KiB a switch).
+		ns.On("GUIDE_CHANGED", whenReady(function()
+			local E = Engine()
+			if E and E.StepChangeFollows and E.StepChangeFollows() then return end
+			GF.Render()
+		end))
 		ns.On("STEP_CHANGED", whenReady(GF.Render))
 		ns.On("STEP_UPDATED", whenReady(GF.Update))
 		ns.On("AUCTION_BUYS_CHANGED", whenReady(GF.Refill))
