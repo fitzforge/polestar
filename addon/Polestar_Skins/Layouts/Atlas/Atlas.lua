@@ -2257,7 +2257,7 @@ local function rowBack(row)
 		own._font, own._set = nil, nil
 	end
 	if own.count then own.count:Hide() end
-	row.psLevelWidth, row.psRightMin = nil, nil
+	row.psLevelWidth, row.psRightMin, row.psSkinCount, row.psSkinCountInset = nil, nil, nil, nil
 	if own._single then
 		row.Text:SetWordWrap(true)
 		row.Text:SetMaxLines(2)
@@ -2381,14 +2381,14 @@ local function countColumn(row, goal, info)
 	local cur, max = count:match("^(%d+)/(%d+)$")
 	local met = not info.skipped and (info.done or (cur and tonumber(cur) >= tonumber(max)))
 	own.count:SetTextColor(Theme.Color(met and "success" or (info.skipped and "textMuted" or "textDim")))
-	-- On the text's first line.
+	-- On the text's first line, at the edge; Polestar's row layout (GF.MeasureRow) moves it left of a region's
+	-- button there (Guide me, Buy list) and wraps the text clear of it.
 	local right = 14
 	own.count:ClearAllPoints()
 	own.count:SetPoint("TOP", row.Text, "TOP", 0, 0)
 	own.count:SetPoint("RIGHT", row, "RIGHT", -right, 0)
 	own.count:Show()
-	-- The text wraps clear of the count.
-	row.psRightMin = right + math.ceil(own.count:GetUnboundedStringWidth()) + 8
+	row.psSkinCount, row.psSkinCountInset = own.count, right
 end
 
 on("guideRow", function(row, goal, info)

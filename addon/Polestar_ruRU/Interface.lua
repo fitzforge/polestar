@@ -600,6 +600,17 @@
 --   Orange: every craft gives a point
 --   Yellow: most crafts give a point
 --   Green: few crafts give a point
+--   Craft %s
+--   Get %s
+--   Mine %s
+--   Gather %s
+--   Skin %s
+--   Pick one way
+--   All bought
+--   %d to buy
+--   Step %s
+--   needs level %d
+--   about %s at your last search
 --   %s more
 --   %s more, about %s at your last search
 --   Buy it at the Auction House
@@ -5847,6 +5858,17 @@ L["Learn %s first"] = "Сначала изучите: %s"
 L["Orange: every craft gives a point"] = "Оранжевый: каждое изготовление даёт очко"
 L["Yellow: most crafts give a point"] = "Жёлтый: большинство изготовлений дают очко"
 L["Green: few crafts give a point"] = "Зелёный: очко дают немногие изготовления"
+L["Craft %s"] = "Изготовить «%s»"
+L["Get %s"] = "Раздобыть: %s"
+L["Mine %s"] = "Добыть: %s"
+L["Gather %s"] = "Собрать: %s"
+L["Skin %s"] = "Снять шкуры: %s"
+L["Pick one way"] = "Выберите способ"
+L["All bought"] = "Всё куплено"
+L["%d to buy"] = "Купить: %d"
+L["Step %s"] = "Шаг %s"
+L["needs level %d"] = "нужен уровень %d"
+L["about %s at your last search"] = "около %s по последнему поиску"
 L["%s more"] = "ещё %s"
 L["%s more, about %s at your last search"] = "ещё %s, около %s по последнему поиску"
 L["Buy it at the Auction House"] = "Купить на аукционе"

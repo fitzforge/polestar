@@ -290,15 +290,15 @@ for _, r in ipairs(f.List) do
 				n = n + 1
 				if fs:IsTruncated() then bad[#bad + 1] = "cut: " .. plain(fs:GetText()) end
 				-- Its width plus the indent, the icon's column and the button's room fits the window.
-				if r.psButton and r.psButton:IsShown() and (r.psRightMin or 0) < r.psButton:GetWidth() then bad[#bad + 1] = "no room for the button: " .. plain(fs:GetText()) end
-				if (r.psIndent or 0) + TEXT_X + fs:GetWidth() + (r.psRightMin or 0) > width then bad[#bad + 1] = "past the edge: " .. plain(fs:GetText()) end
+				if r.psButton and r.psButton:IsShown() and (r.psButtonRight or 0) < r.psButton:GetWidth() then bad[#bad + 1] = "no room for the button: " .. plain(fs:GetText()) end
+				if (r.psIndent or 0) + TEXT_X + fs:GetWidth() + (r.psButtonRight or r.psRightMin or 0) > width then bad[#bad + 1] = "past the edge: " .. plain(fs:GetText()) end
 			end
 		end
 	end
 end
 emit({ bad = bad, n = n })`);
 	assert.deepEqual(Object.values(out.bad), [], 'Lua\'s empty table reads as {}');
-	assert.equal(out.n, 8, 'the action row\'s text and its where-line, three areas with their lines');
+	assert.equal(out.n, 7, 'the action row\'s text (where its spell is: its tooltip), three areas with their lines');
 });
 
 // The map (Nav/Layers.lua): the active area's outline on zone maps only, its node dots as a dense layer.
