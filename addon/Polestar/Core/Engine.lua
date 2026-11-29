@@ -7656,8 +7656,22 @@ end
 -- wherever it is said. A skill goal: KindCraft's GatherAction, the kinds or beasts the step's areas offer (else the
 -- area's beasts, two at most, else its step's title before the " · " where-part, without its "until N": the count
 -- column says it); a collect (a crafting guide's material gathered): the line's verb and the item, as its row names
--- the item under the way picked. nil: no words for it.
+-- the item under the way picked. nil: no words for it. Kept per goal for its step, area and subject while the picks'
+-- context holds (contextGen, as pickFor keeps the areas it reads): the waypoint is built on every evaluation (a bag
+-- update at a vendor, every few tenths of a second), the words only when what they say can change.
+Own.areaLabels = setmetatable({}, { __mode = "k" }) -- goal -> { s, c, subject, gen, label }
 function Own.areaLabel(goal, s, c, subject)
+	local m = Own.areaLabels[goal]
+	if m and m.s == s and m.c == c and m.subject == subject and m.gen == contextGen then return m.label end
+	local label = Own.areaLabelNow(goal, s, c, subject)
+	if not m then
+		m = {}
+		Own.areaLabels[goal] = m
+	end
+	m.s, m.c, m.subject, m.gen, m.label = s, c, subject, contextGen, label
+	return label
+end
+function Own.areaLabelNow(goal, s, c, subject)
 	local line = Own.gatherLine(goal)
 	local what
 	local KC = ns.KindCraft
