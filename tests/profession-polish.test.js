@@ -408,3 +408,26 @@ emit({ prof = nextLine("test/fish"), level = nextLine("test/lvl") })`);
 	assert.doesNotMatch(out.level, /Reach level 20/, out.level);
 	assert.match(out.level, /Rachel|Kobold Camp Cleanup/, out.level);
 });
+
+// A skill goal's row wears what it yields or its profession's tool, never the verb's bar chart (GF.SkillArt): a
+// fishing step that names no fish wears the Fishing Pole (the Fishing spell's icon is the skill line's), Cooking
+// Basic Campfire's fire, First Aid a Linen Bandage.
+test('a skill row wears its profession\'s tool where the step names nothing it yields: the Fishing Pole, a campfire, a bandage', () => {
+	const [out] = run(`
+local function guide(id, skill, line)
+	Polestar.RegisterGuide({ id = "test/" .. id, pack = "test", title = skill .. " 1-300", minLevel = 1, maxLevel = 60, category = "Professions",
+		zone = 947, zoneName = "Azeroth", sections = { { skill = skill, skillLine = line, from = 75, to = 150 } },
+		steps = { { title = "Raise it until 150", section = 1, goals = { { t = "skill", skill = skill, skillLine = line, level = 150 } } },
+			{ title = "Do it", section = 1, goals = { { t = "note", text = "x" } } } } })
+end
+guide("fish", "Fishing", 356); guide("cook", "Cooking", 185); guide("aid", "First Aid", 129)
+C.GetSkillRank = function(line) if line == 356 or line == 185 or line == 129 then return 135, 150 end return nil end
+local function icon(id)
+	E.SetGuide("test/" .. id); stub.advance(1)
+	at(1)
+	local s = GF.RegionFrame("stretch")
+	return s and s:IsShown() and s.Row:IsShown() and tostring(s.Row.Icon:GetTexture()) or false
+end
+emit({ fish = icon("fish"), cook = icon("cook"), aid = icon("aid") })`);
+	assert.deepEqual(out, { fish: 'item6256', cook: 'spell818', aid: 'item1251' });
+});

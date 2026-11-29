@@ -443,13 +443,20 @@ end
 
 -- What a gathering skill goal yields, the item its action row wears (never the profession's icon, which is the skill
 -- line's): the ore or herb its area (the arrow's, else the first) lists first, else the first item the step's title
--- names, else what the skill gives at that level (the ore, herb, leather or fish of that skill band). -> item id | nil
+-- names, else what the skill gives at that level (the ore, herb or leather of that skill band; a fishing step names
+-- its fish or wears the pole, GF.SkillArt: which fish bites is the water's). -> item id | nil
 local TIER_ITEM = {
 	[186] = { { 65, 2770 }, { 125, 2771 }, { 175, 2772 }, { 245, 3858 }, { 300, 10620 } }, -- Copper, Tin, Iron, Mithril, Thorium Ore
 	[182] = { { 70, 2447 }, { 115, 2450 }, { 160, 3355 }, { 205, 3358 }, { 230, 8836 }, { 300, 13464 } }, -- Peacebloom .. Golden Sansam
 	[393] = { { 100, 2318 }, { 150, 2319 }, { 200, 4234 }, { 250, 4304 }, { 300, 8170 } }, -- Light, Medium, Heavy, Thick, Rugged Leather
-	[356] = { { 75, 6291 }, { 150, 6308 }, { 225, 6362 }, { 300, 13754 } }, -- Raw Brilliant Smallfish, Bristle Whisker Catfish, Rockscale Cod, Glossy Mightfish
 }
+-- The item a gathering skill line gives up to `level`, or nil.
+function KC.TierItem(line, level)
+	for _, t in ipairs(TIER_ITEM[line or 0] or {}) do
+		if (level or 0) <= t[1] then return t[2] end
+	end
+	return nil
+end
 function KC.GatherItem(view, goal, areas)
 	local cands = goal and goal.candidates
 	local i = areas and areas.list and areas.list[1] and areas.list[1].i
@@ -462,11 +469,7 @@ function KC.GatherItem(view, goal, areas)
 	local raw = step and step.title
 	local named = type(raw) == "string" and tonumber(raw:match("{item:(%d+)}"))
 	if named then return named end
-	local tiers = goal and TIER_ITEM[goal.skillLine or 0]
-	for _, t in ipairs(tiers or {}) do
-		if (goal.level or 0) <= t[1] then return t[2] end
-	end
-	return nil
+	return goal and KC.TierItem(goal.skillLine, goal.level) or nil
 end
 
 -- A step whose one open goal is its skill ("Mine Copper and Tin until 125"; a note beside it, as Fishing's "Cast,
