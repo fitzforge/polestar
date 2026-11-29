@@ -2,7 +2,8 @@
 // Gathering areas (Core/Engine.lua pickFor, Own.areaEntry, Own.areaInside, Own.areaTick, Engine.AreaChoices /
 // PickArea / AreaRoam / InArea; Nav/Nav.lua's rest in an area; docs/GUIDE_FORMAT.md "Gathering areas"; Polestar 0.4.4,
 // Fitz: "areas, not circuits"). Which areas a character is offered (safe for their level and rank, a safe trip, a
-// starting area's own only while they are new, their own map first, the one they stand in first), where the arrow
+// starting area's own only while they are new, their own map first, the one they stand in first while it is close to
+// the best), where the arrow
 // leads (the fastest way in: the nearest edge, or a flight master or dock inside it), that it rests anywhere in the
 // area's subzone however the player got there (open ground: near its nodes) and leaves only a little past where they
 // last were in it, the mined-out line (no flip-flop), and the pick kept per character and step.
@@ -483,4 +484,47 @@ emit(r)`);
 	assert.equal(out.level.names[0], 'Skywatcher Plateau', 'a level-up keeps it');
 	assert.equal(out.reload.names[0], 'Skywatcher Plateau', 'a reload of the guide keeps it');
 	assert.equal(out.saved, 'Skywatcher Plateau');
+});
+
+// Main, 0.4.4: the area the player stands in stays first while its gathering time is within 10% of the best one's
+// (travel plus gathering), marked Best too; once first it stays until it falls 25% behind (no flip mid-sweep); then
+// it takes 10% again to come back. A pick of theirs always comes first. The arrow follows the first row.
+test('you\'re here vs Best: the area stood in leads within 10% of the best, keeps the lead until 25% behind, and a pick always wins', () => {
+	const out = engine([SKYWATCH, RED_CLOUD], { level: 2, at: [1412, 45, 84] }, `
+local cands = Polestar.Guides.Get("test/areas").steps[1].goals[1].candidates
+local sky, red
+for _, c in ipairs(cands) do if c.area == "Skywatcher Plateau" then sky = c else red = c end end
+red.yield = 10 * 2 -- twice as fast where they stand: first for sure
+w.setLevel(3); stub.advance(0.6)
+local function skyMinutes()
+	for _, e in ipairs(E.AreaChoices(1, 1).list) do if e.name == "Skywatcher Plateau" then return e.minutes end end
+end
+-- Skywatcher Plateau's time: the trip there plus its 140 ores at 10 a 300-second sweep. Red Cloud Mesa at
+-- ratio times it (no trip: they are in it).
+local best = 140 / 10 * 300 + skyMinutes() * 60
+local function at(ratio, level)
+	red.yield = 140 * 300 / (best * ratio)
+	w.setLevel(level); stub.advance(0.6)
+	local r = choices()
+	r.arrow = E.AreaRoam() and E.AreaRoam().name or false
+	return r
+end
+local r = {}
+r.close = at(1.05, 4)
+r.behind = at(1.18, 5)
+r.far = at(1.35, 6)
+r.again = at(1.18, 5)
+E.PickArea(1, 1, 2) -- Red Cloud Mesa, 18% behind
+stub.advance(0.6)
+r.picked = choices()
+emit(r)`);
+	assert.deepEqual([out.close.names[0], out.close.best], ['Red Cloud Mesa', 1], 'within 10%: you\'re here first, and Best');
+	assert.equal(out.close.here[0], true);
+	assert.deepEqual([out.behind.names[0], out.behind.best], ['Red Cloud Mesa', 2], '18% behind once first: it stays first, Best on the faster one');
+	assert.deepEqual([out.far.names[0], out.far.best], ['Skywatcher Plateau', 1], '35% behind: the best comes first');
+	assert.equal(out.far.here[1], true, 'the area stood in still listed, second');
+	assert.equal(out.far.arrow, false, 'the arrow follows the first row: it leads off to Skywatcher Plateau, no rest');
+	assert.equal(out.again.names[0], 'Skywatcher Plateau', 'back to 18%: not within 10%, so it does not take the lead back');
+	assert.equal(out.picked.names[0], 'Red Cloud Mesa', 'the player\'s pick comes first, however far behind');
+	assert.equal(out.picked.picked, 1);
 });

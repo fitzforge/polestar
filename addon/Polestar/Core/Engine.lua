@@ -3536,14 +3536,26 @@ local function pickFor(goal)
 	end
 	-- The loop being walked stays (Own.LOOP_KEEP): a zone or subzone change, a landing or a level-up never swaps
 	-- it for another that is only a little faster on paper. An area: the player's pick while it is still safe
-	-- for them, else the one they stand in (Own.areaKeep).
+	-- for them; else the one they stand in while it is close to the best (AREA_HERE_LEAD to take the lead,
+	-- AREA_HERE_KEEP to keep it), then marked Best too while within AREA_HERE_LEAD (Own.areaKeep); a water they
+	-- fish at always (the current water first: "Fish here").
 	local best1 = list[1]
-	local on = loopGoal and Own.loopOn[goal] or areaGoal and Own.areaKeep(goal, list) or nil
+	local on, why
+	if loopGoal then on = Own.loopOn[goal] elseif areaGoal then on, why = Own.areaKeep(goal, list) end
+	local lead = on ~= nil and list[1] == on
 	if on and list[1] ~= on then
 		for k = 2, #list do
 			if list[k] == on then
 				local best = list[1]
-				if areaGoal or (tier[on] <= tier[best] and cost[on] + extra[on] <= (cost[best] + extra[best]) * (1 + Own.LOOP_KEEP)) then
+				local tb = cost[best] + extra[best]
+				if areaGoal and why == "here" and Own.gatherLine(goal) ~= 356 then
+					local margin = Own.areaLead[goal] == on and Own.AREA_HERE_KEEP or Own.AREA_HERE_LEAD
+					lead = extra[on] <= tb * (1 + margin)
+					if extra[on] <= tb * (1 + Own.AREA_HERE_LEAD) then best1 = on end
+				else
+					lead = areaGoal or (tier[on] <= tier[best] and cost[on] + extra[on] <= tb * (1 + Own.LOOP_KEEP))
+				end
+				if lead then
 					table.remove(list, k)
 					table.insert(list, 1, on)
 				end
@@ -3551,6 +3563,7 @@ local function pickFor(goal)
 			end
 		end
 	end
+	if areaGoal then Own.areaLead[goal] = why == "here" and lead and on or nil end
 	p = { list = list, i = #list > 0 and 1 or 0, gen = contextGen, tier = tier, safeFrom = safeFrom, safeMap = safeMap, skillFrom = skillFrom, cost = cost, extra = extra, best = best1 }
 	picks[goal] = p
 	if areaGoal then Own.applyArea(goal, list[p.i]) else Own.applyLoop(goal, list[p.i]) end
@@ -3747,6 +3760,12 @@ Own.LOOP_KEEP = 0.5
 -- `respawn`, else AREA_RESPAWN's). The window offers the next area; that holds until something is gathered there
 -- again or another area is picked.
 Own.STARTER_BAND, Own.AREA_HOME = 5, 0.5
+-- The area the player stands in ("you're here") comes first while its time (the gathering alone: they are in it) is
+-- within AREA_HERE_LEAD of the best one's (travel plus gathering), and once first it stays first until it falls
+-- AREA_HERE_KEEP behind (Main, 0.4.4: no flipping mid-sweep as the skill rises). A pick of the player's own always
+-- comes first (Own.areaKeep), and so does the water a fisher stands at (the current water first).
+Own.AREA_HERE_LEAD, Own.AREA_HERE_KEEP = 0.10, 0.25
+Own.areaLead = setmetatable({}, { __mode = "k" }) -- goal -> the area it stands in that leads its list
 -- The starting zones by race (UnitRace's race file, Guides.NormRace): a `starter` area there is only for its races,
 -- whatever their faction's `only` says (the builder marks every area of a starting zone `starter`). Skyborne leave
 -- Zephras Isle for the Night Elves' and the Tauren's homes (classrewards' `starts`), their side's `only` picking one:
@@ -3944,6 +3963,7 @@ end
 
 Own.areaOn = setmetatable({}, { __mode = "k" }) -- goal -> its current area
 Own.areaIn = setmetatable({}, { __mode = "k" }) -- goal -> the area the player stands in (AREA_BORDER hysteresis)
+Own.areaTried = setmetatable({}, { __mode = "k" }) -- goal -> the other area it stands in that it was re-ranked for
 Own.areaEnter = setmetatable({}, { __mode = "k" }) -- goal -> GetTime() the player came into it
 Own.areaGather = setmetatable({}, { __mode = "k" }) -- goal -> GetTime() of the last gather there
 Own.areaLastNeed = setmetatable({}, { __mode = "k" }) -- goal -> its need when last looked at
@@ -4063,20 +4083,23 @@ end
 
 -- The area pickFor keeps first among the usable `list`: the player's pick while it is still usable (safe for
 -- their level, a safe trip, not a starter area they have outgrown), else forgotten; else the one they stand in
--- (the one the arrow rests in, else any of them: Red Cloud Mesa while they are there, a water they fish at).
+-- (the one the arrow rests in, else any of them: Red Cloud Mesa while they are there, a water they fish at), which
+-- pickFor puts first only while it is close to the best (Own.AREA_HERE_LEAD). -> the area, "pick" | "here"; nil
 function Own.areaKeep(goal, list)
 	local pick = Own.areaPicked(goal)
 	if pick then
 		for _, c in ipairs(list) do
-			if Own.sameArea(c, pick) then return c end
+			if Own.sameArea(c, pick) then return c, "pick" end
 		end
 		Own.setAreaPick(goal, nil)
 	end
 	local inside = Own.areaIn[goal]
 	for _, c in ipairs(list) do
-		if c == inside then return c end
+		if c == inside then return c, "here" end
 	end
-	return Own.areaHere(goal, list)
+	local h = Own.areaHere(goal, list)
+	if h then return h, "here" end
+	return nil
 end
 
 -- The first area of `list` the player stands in now (Own.areaInside), or nil.
@@ -4215,14 +4238,19 @@ function Own.areaTick(goal, pc, px, py)
 	if not c then return false end
 	local now, changed, again, state = GetTime(), false, false, true
 	local inside = Own.areaInside(goal, c, pc, px, py)
+	-- Coming into another area of the step (no pick of theirs): the list is ranked again once for it, which puts it
+	-- first while it is close to the best (pickFor); standing on in it asks no more re-ranks.
 	if not inside and not Own.areaPicked(goal) then
 		local p = picks[goal]
 		local h = p and Own.areaHere(goal, p.list)
-		if h and h ~= c then
+		if h and h ~= c and Own.areaTried[goal] ~= h then
+			Own.areaTried[goal] = h
 			contextGen = contextGen + 1
 			c = chosen(goal)
 			inside = c == h
 			changed, again, state = true, true, false
+		elseif not h then
+			Own.areaTried[goal] = nil
 		end
 	end
 	if inside ~= (Own.areaIn[goal] == c) then
@@ -19196,7 +19224,8 @@ function Own.areaLevels(c)
 end
 
 -- The areas a step's area goal offers the character now, best first (pickFor: safe for their level, a rank they
--- have, a safe trip, a starter area only while they are new, the largest of a name; the one they stand in first),
+-- have, a safe trip, a starter area only while they are new, the largest of a name; the one they stand in first while
+-- it is close to the best: Own.AREA_HERE_LEAD),
 -- each with its travel minutes, whether they stand in it, the arrow's (`current`), the best (`best`) and their pick
 -- (`picked`); the level the first opens at when none is safe yet (`safeFrom`), else the rank (`skillFrom`); and the
 -- mined-out line (`out`: the area the arrow is on found mined out, the next one). nil for another goal.

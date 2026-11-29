@@ -1249,7 +1249,9 @@ gets no `spots`, except an NPC who walks around:
 
   The window lists the areas for the character's level, best first (travel
   there plus the time the rest takes, the player's own map first while it is
-  competitive, the one they stand in first): never one above their level or
+  competitive, the one they stand in first while its time is within 10% of the
+  best one's, marked Best then too, and once first until it falls 25% behind; a
+  water a fisher stands at always first): never one above their level or
   rank, never one only reached through zones that start more than 2 levels
   above them (a level 3 Tauren is never sent across the Barrens), a starting
   area's own only up to its `lvl` plus 5 unless nothing else is left, and of
