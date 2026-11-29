@@ -566,10 +566,10 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- A gathering step's action row (KindCraft's `title`, `where`, `item`): the step's action in its title's words, the
 	-- count, what it yields as its icon (the profession's own icon is the skill line's alone), the title's facts on the
 	-- line under it and where its spell is ("Fishing: Professions tab (K by default)") in its tooltip (GF.SpellWhere):
-	-- the card's header, which would say it all again, steps aside (GuideFrame.lua). A paired gathering step's row
-	-- (`m.goals`: Herbalism's and Mining's goal views, in the skill lines' order) counts each skill on a line of its own,
-	-- "31/50" over "20/50", as the skill lines above stand: the column keeps narrow and the text keeps to two lines. A
-	-- count met wears the success colour while the other is still to go, both met the whole column.
+	-- the card's header, which would say it all again, steps aside (GuideFrame.lua). A paired gathering step draws a row
+	-- per skill (the areas region's `m.rows`); only while a skill's kinds are not known yet is it one row in the step's
+	-- title words (`m.goals`: both goal views), counting each skill on a line of its own, "31/50" over "20/50", a count
+	-- met in the success colour while the other is still to go, both met the whole column.
 	function GF.PaintGatherRow(r, gv, m)
 		local icon = m.item and C().ItemIcon and C().ItemIcon(m.item) or nil
 		local g = GF.SkillRowGoal(r, gv, icon, m.title)
@@ -1485,11 +1485,15 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- A gathering step that levels the skill in areas (KindCraft's `areas`): one action row, the step's own words with
 	-- the count and what it yields ("Mine Copper and Tin until 125  20/125", the ore's icon: GF.PaintGatherRow; with no
 	-- area safe yet, from which level one is, under it), then the areas, which carry the Guide me buttons. No way row:
-	-- gathering is the only way. Compact: the action row and the arrow's area.
+	-- gathering is the only way. A paired gathering step (`m.rows`, Herbalism + Mining): one action row per skill, the
+	-- herbs' first, each with its own words, icon and count ("Gather Peacebloom and Silverleaf  3/15", "Mine Copper
+	-- 5/15"); the step's one checkbox on the first row, the second's only once the first is met (a done row shows its
+	-- check). Compact: the action rows and the arrow's area.
 	GF.RegisterRegion("areas", {
 		build = function(parent)
 			local f = CreateFrame("Frame", nil, parent)
 			f.Goal = regionRow(f)
+			f.Goal2 = regionRow(f)
 			f.Areas, f.List = {}, {}
 			return f
 		end,
@@ -1501,8 +1505,25 @@ ns.UI.GuideFrame.Part(function(GF)
 			f.psModel = m
 			local list, areas = f.List, m.areas
 			for i = #list, 1, -1 do list[i] = nil end
+			local rows = m.rows and #m.rows == 2 and m.rows[1].goal and m.rows[2].goal and m.rows or nil
 			local r = f.Goal
-			GF.PaintGatherRow(r, m.goal, m)
+			if rows then
+				local first, second = rows[1].goal, rows[2].goal
+				local p = first.progress
+				local met = first.status == "done" or (p and p.max and (p.cur or 0) >= p.max) or false
+				GF.PaintGatherRow(r, first, { title = rows[1].title, item = rows[1].item, where = m.where })
+				r.psIndent, r.psSubs, r.psSubTip = 0, nil, nil
+				list[1] = r
+				r = f.Goal2
+				r.psSkillGoal = r.psSkillGoal or { psMeta = {} }
+				if met then r.psSkillGoal.tickable = nil else r.psSkillGoal.tickable = false end
+				GF.PaintGatherRow(r, second, { title = rows[2].title, item = rows[2].item })
+				r:Show()
+			else
+				f.Goal2:Hide()
+				GF.PaintGatherRow(r, m.goal, m)
+			end
+			-- With no area safe yet, from which level one is: under the last action row, over the areas.
 			if areas.safeFrom or areas.skillFrom then
 				r.psSubs = areaSafeTexts(areas)
 				UI.SetCounted(r.Sub, r.psSubs[1])
@@ -1513,7 +1534,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			-- The whole line in its tooltip, whatever part of it the row keeps.
 			r.psSubTip = r.psSubs and r.psSubs[1] or nil
 			r.psIndent = 0
-			list[1] = r
+			list[#list + 1] = r
 			local na = paintAreas(f, 0, areas, 16, mode == "compact")
 			paintSpawns(f, 16, mode == "compact")
 			for i = na + 1, #f.Areas do f.Areas[i]:Hide() end

@@ -7945,7 +7945,11 @@ function Own.areaLabelNow(goal, s, c, subject)
 	local line = Own.gatherLine(goal)
 	local what
 	local KC = ns.KindCraft
-	if goal.t == "skill" and KC and KC.GatherObject then
+	-- A paired gathering step's (Herbalism + Mining) way there names both and no kind: "Gather and mine in Valley of
+	-- Trials" (its two actions with the place after the second read as if only that one were there).
+	if goal.t == "skill" and Own.areaMates(goal) then
+		what = L["Gather and mine"]
+	elseif goal.t == "skill" and KC and KC.GatherObject then
 		local view = { index = s, title = guide and guide.steps[s] and guide.steps[s].title }
 		if KC.GatherObject(view, goal) then what = KC.GatherAction(view, goal) end
 	end

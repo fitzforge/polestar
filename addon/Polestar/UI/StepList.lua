@@ -448,11 +448,14 @@ local function fillRow(r, v, i, live, at)
 			if gather and goal.t == "skill" and not titled then
 				titled = true
 				-- The line keeps its "until 155" and no count (the step card's row says "20/155" instead), a Skinning
-				-- step's naming its beasts (KC.GatherAction) where they are known.
+				-- step's naming its beasts (KC.GatherAction) where they are known; a paired step's two actions and its
+				-- target each after a dot ("Gather Peacebloom and Silverleaf · Mine Copper · until 50").
 				local compiled = guide and guide.steps and guide.steps[i] and guide.steps[i].goals[goal.index]
 				pairOf = compiled and compiled.candidates and KC.Mates and KC.Mates(v, compiled) and compiled.candidates or nil
 				local _, _, base = KC.GatherTitle(v)
-				local words = KC.GatherAction(v, compiled) .. gather:sub(#base + 1)
+				local action, rest = KC.GatherAction(v, compiled), gather:sub(#base + 1)
+				local words = action .. rest
+				if pairOf and rest:match("^%s+%S") then words = L["%s · %s"]:format(action, (rest:gsub("^%s+", ""))) end
 				text = (gone and not done) and words or UI.GoalLine(setmetatable({ text = words, subjectKind = false, progress = false }, { __index = goal }))
 				local item = not (done or skip) and KC.GatherItem(v, compiled)
 				local art = item and ns.Compat.ItemIcon and ns.Compat.ItemIcon(item)

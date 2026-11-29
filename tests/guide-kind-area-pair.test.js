@@ -1,11 +1,12 @@
 'use strict';
 // A paired gathering step (Herbalism + Mining 1-300; docs/GUIDE_FORMAT.md "Gathering areas": one unpinned `skill` goal
-// per profession sharing the areas): the window draws one action row naming both kinds with both skills counted in
-// its count column, the areas once with their herbs and veins together, the step's spawns line names both, the guide
-// is gathering only (no Shopping list), listed with the paired guides and its tab wears Herbalism's glyph (the herbs
-// first everywhere, as the guide's title). The Engine's
-// area calls stand in as the core hands them over (tests/guide-kind-areas.test.js); the Engine's own side of a pair
-// (one pick for both goals, the points both still need, a section never passing a pair) is tested at the end.
+// per profession sharing the areas): the window draws one action row per skill, the herbs' first, each with its own
+// words, icon and count, the step's one checkbox on the first; the areas once with their herbs and veins together;
+// the step's spawns line names both; the guide is gathering only (no Shopping list), listed with the paired guides,
+// and its tab wears Herbalism's glyph (the herbs first everywhere, as the guide's title). The Engine's area calls
+// stand in as the core hands them over (tests/guide-kind-areas.test.js); the Engine's own side of a pair (one pick
+// for both goals, the points both still need, a section never passing a pair, the way there's label) is tested at
+// the end.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
@@ -64,7 +65,8 @@ local function rows(id)
 	local f, out = GF.RegionFrame(id), {}
 	for _, r in ipairs(f and f.List or {}) do
 		if r:IsShown() and not r.psMeasure and r ~= f.psSpawns then
-			out[#out + 1] = { text = plain(r.Text:GetText()), sub = r.Sub:IsShown() and plain(r.Sub:GetText()) or false, count = r.psCountText or false }
+			out[#out + 1] = { text = plain(r.Text:GetText()), sub = r.Sub:IsShown() and plain(r.Sub:GetText()) or false, count = r.psCountText or false,
+				check = r.Check:IsShown() }
 		end
 	end
 	return out
@@ -73,7 +75,7 @@ ${body}`;
 
 const run = (ranks, body) => runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: script(ranks, body) }).emitted[0];
 
-test('a paired gathering step: one row naming the herbs and the veins, both skills counted, the areas once with herbs and veins together', () => {
+test('a paired gathering step: a row per skill, the herbs\' first, each with its own count, one checkbox, the areas once with herbs and veins together', () => {
 	const out = run([23, 31], `at(1)
 local f = GF.RegionFrame("areas")
 local K = Polestar.GuideKinds
@@ -82,9 +84,11 @@ emit({ rows = rows("areas"), shown = f:IsShown(), spawns = f.psSpawns and f.psSp
 	only = K.GatheringOnly(G), glyph = Polestar.UI.ProfessionGlyph(G), group = select(2, Polestar.UI.ProfessionGroup(G)) })`);
 	assert.equal(out.shown, true);
 	const r = out.rows;
-	assert.equal(r[0].text, 'Gather Peacebloom and Silverleaf and mine Copper', 'both skills\' kinds, the herbs first as the guide\'s title and the ore by its metal as the step titles say it, no "until 50"');
-	assert.equal(r[0].count, '31/50\n23/50', 'Herbalism\'s count over Mining\'s, in the count column, as the skill lines stand');
-	assert.deepEqual(r.slice(1).map((a) => [a.text, a.sub]), [
+	assert.deepEqual(r.slice(0, 2).map((a) => [a.text, a.count, a.check]), [
+		['Gather Peacebloom and Silverleaf', '31/50', true],
+		['Mine Copper', '23/50', false],
+	], 'Herbalism\'s row, then Mining\'s (the ore by its metal, as the step titles say it), each its own count, no "until 50"; the step\'s one checkbox on the first');
+	assert.deepEqual(r.slice(2).map((a) => [a.text, a.sub]), [
 		['Red Cloud Mesa', '30 herbs and veins  ·  you\'re here'],
 		// One line at the default width: "safe from 6" gives way first (areaSubs), as for one kind's areas.
 		['The Golden Plains', '21 herbs and veins  ·  6 min'],
@@ -95,23 +99,24 @@ emit({ rows = rows("areas"), shown = f:IsShown(), spawns = f.psSpawns and f.psSp
 	assert.equal(out.group, 'Paired guides');
 });
 
-test('one skill met: the row stays until both are, the met count in the success colour', () => {
+test('one skill met: both rows stay until both are, the met one\'s count full, the checkbox on the other\'s row too', () => {
 	const out = run([23, 52], `at(1)
-local r = GF.RegionFrame("areas").List[1]
-emit({ text = plain(r.Text:GetText()), count = r.psCountText })`);
-	assert.equal(out.text, 'Gather Peacebloom and Silverleaf and mine Copper', 'still both: Herbalism keeps rising there');
-	assert.match(out.count, /^\|c[0-9a-f]{8}50\/50\|r\n23\/50$/, 'Herbalism met, Mining to go');
+emit(rows("areas"))`);
+	assert.deepEqual(out.slice(0, 2).map((a) => [a.text, a.count, a.check]), [
+		['Gather Peacebloom and Silverleaf', '50/50', true],
+		['Mine Copper', '23/50', true],
+	], 'Herbalism met (its row\'s check says so), Mining to go: its own checkbox now');
 });
 
 test('the row names a kind of its own (no starting-area variant) and leaves out one the rank cannot gather yet', () => {
 	// Earthroot has no Forever variant (NodeData `base` 0); Iron Deposits ask Mining 125, Briarthorn Herbalism 70.
 	const out = run([23, 31], `for _, c in ipairs(PAIR) do c.nodes = "Copper Vein,Iron Deposit,Earthroot,Briarthorn" end
 at(1)
-emit(plain(GF.RegionFrame("areas").List[1].Text:GetText()))`);
-	assert.equal(out, 'Gather Earthroot and mine Copper');
+emit({ plain(GF.RegionFrame("areas").List[1].Text:GetText()), plain(GF.RegionFrame("areas").List[2].Text:GetText()) })`);
+	assert.deepEqual(out, ['Gather Earthroot', 'Mine Copper']);
 });
 
-test('the step list: a paired step is one line naming both kinds with its target, never a second line for the other skill', () => {
+test('the step list: a paired step is one line, its two actions and its target each after a dot, never a second line for the other skill', () => {
 	const out = run([23, 31], `at(1)
 local SL = Polestar.UI.StepList
 SL.Toggle(true)
@@ -121,16 +126,17 @@ for i = 1, SL.n or 0 do if SL.rows[i].psIndex == 1 then card = SL.rows[i] end en
 local lines = {}
 for j = 1, card.psN do lines[j] = plain(card.G[j].Text:GetText()) end
 emit(lines)`);
-	assert.deepEqual(out, ['Gather Peacebloom and Silverleaf and mine Copper until 50']);
+	assert.deepEqual(out, ['Gather Peacebloom and Silverleaf · Mine Copper · until 50']);
 });
 
-test('the row wears the first kind it names: Peacebloom\'s icon for "Gather Peacebloom and …", never the ore\'s', () => {
+test('each row wears the first kind it names: Peacebloom\'s icon on the herbs\' row, Copper Ore\'s on the ore\'s', () => {
 	const item = (nodes) => run([23, 31], `${nodes ? `for _, c in ipairs(PAIR) do c.nodes = "${nodes}" end` : ''}
 at(1)
 local G = Polestar.Guides.Get("test/hm")
-emit(Polestar.KindCraft.GatherItem({ index = 1, title = G.steps[1].title }, G.steps[1].goals[1], E.AreaChoices(1, 1)))`);
-	assert.equal(item(), 2447, 'Peacebloom, though the areas list Copper Ore first');
-	assert.equal(item('Copper Vein,Iron Deposit,Earthroot,Briarthorn'), 2449, 'Earthroot: the one herb the rank names');
+local v, a = { index = 1, title = G.steps[1].title }, E.AreaChoices(1, 1)
+emit({ Polestar.KindCraft.GatherItem(v, G.steps[1].goals[1], a), Polestar.KindCraft.GatherItem(v, G.steps[1].goals[2], a) })`);
+	assert.deepEqual(item(), [2447, 2770], 'Peacebloom, though the areas list Copper Ore first; Copper Ore');
+	assert.deepEqual(item('Copper Vein,Iron Deposit,Earthroot,Briarthorn'), [2449, 2770], 'Earthroot: the one herb the rank names');
 });
 
 test('the arrow at rest in a paired area: the herbs one by one, then the veins, over the minimap line, herbs first', () => {
@@ -160,7 +166,7 @@ E.SetGuide("test/hm2")
 stub.advance(1)
 at(1)
 emit({ row = plain(GF.RegionFrame("areas").List[1].Text:GetText()), after = plain(GF.parts.after.Text:GetText()) })`);
-	assert.equal(out.row, 'Gather Peacebloom and Silverleaf and mine Copper');
+	assert.equal(out.row, 'Gather Peacebloom and Silverleaf');
 	assert.equal(out.after, 'Next step: the same, until 70');
 });
 
@@ -192,10 +198,14 @@ local before = E.AreaChoices(1, 2)
 E.PickArea(1, 1, 2)
 stub.advance(0.5)
 local a, b = E.AreaChoices(1, 1), E.AreaChoices(1, 2)
+-- Away from it: the arrow's way there names both and no kind.
+stub.world.moveTo(1412, 20, 30); stub.advance(1)
+local t = Polestar.Nav.GetTarget()
 emit({ current = E.GetLiveStep(), herb = v.goals[1].status, mining = v.goals[2].status,
 	pair = before and before.pair or false, verb = b and b.verb or false,
-	pickA = a and a.picked or false, pickB = b and b.picked or false })`,
+	pickA = a and a.picked or false, pickB = b and b.picked or false, label = t and t.label or false })`,
 	}).emitted[0];
+	assert.equal(out.label, 'Gather and mine in The Golden Plains', 'the way there: both actions, the place after them, no kind');
 	assert.equal(out.herb, 'done', 'Herbalism 60 of 50');
 	assert.notEqual(out.mining, 'done', 'Mining 20 of 50');
 	assert.equal(out.current, 1, 'the step holds, though its section (Herbalism 1-50) has passed');
