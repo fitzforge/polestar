@@ -402,3 +402,32 @@ stub.advance(250); r.expired = out() -- quiet for 4 minutes, but the sweep is ol
 emit(r)`);
 	assert.equal(late.expired, false, 'the passes older than the area\'s respawn count no more: not mined out');
 });
+
+// HerbMine045's personas (Main, try12.1): Jangolode Mine and Jaguero Isle take longer to sweep than a node's respawn, so
+// 70% was never passed inside one respawn time. A pass counts for the area's own sweep (`lap`) when that is longer.
+test('mined out in a big area: a pass counts for the area\'s sweep time when that is longer than its respawn', () => {
+	const guide = (lap) => `{ id = "test/big", pack = "test", title = "Mining", minLevel = 1, maxLevel = 60, category = "Professions",
+	sections = { { skill = "Mining", skillLine = 186, from = 1, to = 300 } },
+	steps = { { title = "Mine 140 Copper Ore", section = 1, goals = {
+		{ t = "collect", item = 2770, itemName = "Copper Ore", count = 140, gather = { rank = 1, skill = "Mining", skillLine = 186 },
+			candidates = { ${area('Red Cloud Mesa', 'yield = 9, items = "2770,2835", nodes = "Copper Vein,Poor Copper Vein", respawn = 300, lap = LAP')},
+				{ map = 1412, x = 30, y = 30, faction = "AH", lvl = { min = 1, max = 1 }, lap = 300, count = 2, area = "Thunder Bluff", yield = 1, items = "2770", nodes = "Copper Vein", poly = "29,29;31,29;31,31;29,31" } } } } } } }`.replace('LAP', lap);
+	// The west half, a long time away (past the respawn, inside the sweep time), the east half, three quiet minutes:
+	// no gather anywhere.
+	const swept = (lap) => run(`Polestar.RegisterGuide(${guide(lap)})
+stub.minimapZoom = 5
+open({ "test/big" }, "test/big")
+local function sweep(x0, x1)
+	for y = 78.5, 85.5, 1.5 do
+		for x = x0, x1, 1 do w.moveTo(1412, x, y); stub.advance(0.6) end
+	end
+end
+sweep(40.5, 42.5)
+w.moveTo(1412, 44, 60); stub.advance(400) -- away, out of the area: nothing passed meanwhile
+sweep(45.5, 47.5)
+w.moveTo(1412, 47, 82); stub.advance(190) -- three quiet minutes back in it
+emit({ out = E.AreaChoices(1, 1).out or false })`).out;
+	const big = swept(900);
+	assert.ok(big && big.name === 'Red Cloud Mesa', `a 15-minute sweep: the west half still counts 10 minutes on, mined out: ${JSON.stringify(big)}`);
+	assert.equal(swept(300), false, 'a 5-minute sweep: the west half no longer counts, not mined out');
+});
