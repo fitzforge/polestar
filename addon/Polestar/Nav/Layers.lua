@@ -568,7 +568,7 @@ local function deferrable(nodes)
 		pendingCombatUpdate = (pendingCombatUpdate == true or nodes) and true or "state"
 		return
 	end
-	update(nodes)
+	if nodes then Layers.Update() else update(false) end
 end
 local function onCombatDeferrableUpdate() deferrable(true) end
 
@@ -577,7 +577,8 @@ ns.On("ROUTE_CHANGED", onCombatDeferrableUpdate)
 ns.On("WHILE_HERE_CHANGED", onCombatDeferrableUpdate)
 ns.On("AREA_CHANGED", function(what) deferrable(what ~= "state") end)
 ns.RegisterEvent("PLAYER_REGEN_ENABLED", function()
-	if pendingCombatUpdate then update(pendingCombatUpdate == true) end
+	-- A full update through Layers.Update (what other code wraps and counts); a "state" one without the markers.
+	if pendingCombatUpdate == true then Layers.Update() elseif pendingCombatUpdate then update(false) end
 end)
 ns.On("POLESTAR_PAUSED", Layers.Update)
 ns.On("SETTING_CHANGED", function(path)
