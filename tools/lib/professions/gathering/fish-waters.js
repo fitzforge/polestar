@@ -26,6 +26,7 @@ const { areasIn, subzonesOf } = require('./areas');
 const { ZONES } = require('./tables');
 const { SIDE } = require('./groups');
 const { dist } = require('../../route/geo');
+const { areaNamed } = require('../../data/areas');
 const { FACTIONS } = require('./common');
 
 // Subzones with a base skill of their own in the server data (skill_fishing_base_level by area, + 95): Jaguero Isle
@@ -189,7 +190,10 @@ function waters(ctx, map, faction, object = null) {
 					const w = out[i];
 					if (w.near && (w.name === sub || onOf.get(w).every((p) => taken.has(p)))) out.splice(i, 1);
 				}
-				out.push({ ...asWater(map, a, sub, false, subs), aid: null, people: t.people });
+				// The subzone's own base skill counts (Jademir Lake: 425, never offered at 300).
+				const own = areaNamed(ctx.data.areas, sub, ((ctx.data.zones || {})[String(map)] || {}).areaId);
+				const w = asWater(map, a, sub, false, subs);
+				out.push({ ...w, aid: null, people: t.people, full: Math.max(w.full, own ? fullOf(map, own.id) : 0) });
 			}
 		}
 		// Open shore keeps its subzone's name only within NAME_YARDS of that subzone's box (the engine's reach): one
@@ -211,6 +215,9 @@ function waters(ctx, map, faction, object = null) {
 			if (!best) for (const s of subs) if (s.c === c.c && edge(s, c) <= NAME_YARDS && (!best || edge(s, c) < best.d)) best = { name: s.name, d: edge(s, c) };
 			w.name = best ? best.name : zoneName;
 			w.aid = null;
+			// Shore by a subzone with a base skill of its own (the Bay of Storms: 425) loses fish below it too.
+			const named = best && areaNamed(ctx.data.areas, best.name, ((ctx.data.zones || {})[String(map)] || {}).areaId);
+			if (named) w.full = Math.max(w.full, fullOf(map, named.id));
 		}
 	}
 	out.sort((a, b) => b.catches - a.catches || b.people - a.people || a.level - b.level || a.name.localeCompare(b.name));
