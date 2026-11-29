@@ -1073,9 +1073,7 @@ ns.UI.GuideFrame.Part(function(GF)
 				local h
 				if r.psMeasure then
 					h = r:psMeasure(width - x)
-				elseif b and r.psSwitch then
-					h = rowButton(r, b, width - x)
-				elseif b and b.Label then
+				elseif b and not r.psSwitch and b.Label then
 					local g
 					h, g = fitButton(r, b, width - x, "icon-goto", b.Label:GetText(), r.psBest ~= nil, force)
 					glyph = glyph or g

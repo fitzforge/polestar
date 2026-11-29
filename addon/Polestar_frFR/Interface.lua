@@ -756,9 +756,6 @@
 --   %d pools
 --   %d veins
 --   About %s
---   Skin %s
---   Mine %s
---   Gather %s
 --   Fish for %s
 --   %s near %s, %s
 --   %s in %s
