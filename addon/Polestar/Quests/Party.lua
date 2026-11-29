@@ -402,26 +402,31 @@ function Party.StepAt(g, key)
 	return k and type(key) == "string" and k.at[key] or nil
 end
 
--- A guide id's name: its last part, without a converter's "-<8 hex>" tail
--- ("pack/24-27-duskwood-redridge-e1e97a06" -> "24-27-duskwood-redridge").
-local function idName(id)
-	local name = type(id) == "string" and id:match("([^/]+)$") or nil
-	return name and (name:match("^(.-)%-%x%x%x%x%x%x%x%x$") or name) or nil
+-- A guide id without a converter's "-<8 hex>" tail
+-- ("pack/24-27-duskwood-redridge-e1e97a06" -> "pack/24-27-duskwood-redridge"),
+-- its pack part kept. A tail of digits alone is a date ("-20261128"), kept
+-- too: a hash with no letter in it then goes unmatched, as before.
+local function idBase(id)
+	if type(id) ~= "string" then return nil end
+	local base, tail = id:match("^(.-)%-(%x%x%x%x%x%x%x%x)$")
+	if base and base:find("/", 1, true) and tail:find("%a") then return base end
+	return id
 end
 
 -- Whether a member on guide `id`, at step key `key`, is on your guide g: the
 -- same id, or another build of it (a pack converted again, or by another
--- player: its ids differ) whose step key is a step of g. Another build is a
--- guide of yours with g's title, or, one you do not have, an id of g's name
--- (idName). The key keeps two guides of one name apart.
+-- player: its ids differ in the tail) whose step key is a step of g. Another
+-- build has g's id once the tails are gone (idBase), so the same pack and
+-- path; installed, it is in g's pack. Step keys are hashes of goals, so two
+-- guides of one zone share some: the key alone never makes a guide yours.
 function Party.SameGuide(g, id, key)
 	if type(g) ~= "table" or type(id) ~= "string" then return false end
 	if id == g.id then return true end
 	if not Party.StepAt(g, key) then return false end
+	if idBase(id) ~= idBase(g.id) then return false end
 	local G = ns.Guides
 	local tg = G and G.Get and G.Get(id)
-	if tg then return tg.title ~= nil and tg.title == g.title end
-	return idName(id) ~= nil and idName(id) == idName(g.id)
+	return not tg or tg.pack == g.pack
 end
 
 -- Steps from step a to step b of guide g that are steps of their own for
