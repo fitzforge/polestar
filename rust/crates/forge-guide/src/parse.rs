@@ -53,7 +53,8 @@ fn is_num(s: &str) -> bool {
 }
 
 pub const HEADER_KEYS: [&str; 22] = [
-	"guide", "title", "levels", "zone", "faction", "race", "class", "next", "category", "kind", "skills", "folder", "keywords", "collects", "reward", "why", "author", "version", "coords", "pitch", "pro", "con",
+	"guide", "title", "levels", "zone", "faction", "race", "class", "next", "category", "kind", "skills", "folder", "keywords", "collects", "reward", "why", "author", "version", "coords", "pitch",
+	"pro", "con",
 ];
 /// Lines inside a step that are not goals.
 /// `loop`: the step's `goto` points are the spawn areas of its kill, collect
@@ -637,7 +638,11 @@ pub fn parse_guide(text: &str, file: &str, diag: &mut Diagnostics) -> V {
 				"loop" => {
 					// Farming loops (`loop <zone> …`) gave way to gathering areas and fishing waters in 0.4.4.
 					if toks.len() > 1 {
-						cx.err(ln, "`loop <zone> …` farming loops are gone: write the places as gathering areas (`area <zone> \"<name>\" …`)", Some("area <zone> \"<name>\" … (docs/GUIDE_FORMAT.md, \"Gathering areas\")"));
+						cx.err(
+							ln,
+							"`loop <zone> …` farming loops are gone: write the places as gathering areas (`area <zone> \"<name>\" …`)",
+							Some("area <zone> \"<name>\" … (docs/GUIDE_FORMAT.md, \"Gathering areas\")"),
+						);
 					} else if step.get("loop").truthy() {
 						cx.err(ln, "duplicate `loop` in step", None);
 					} else {
@@ -927,7 +932,11 @@ fn parse_header(guide: &V, kw: &str, line: &[u16], lex: &Lex, ln: f64, cx: &mut 
 				.split(',')
 				.map(|w| {
 					let t = js_trim(w);
-					if t.len() >= 2 && t.starts_with('"') && t.ends_with('"') { t[1..t.len() - 1].to_string() } else { t.to_string() }
+					if t.len() >= 2 && t.starts_with('"') && t.ends_with('"') {
+						t[1..t.len() - 1].to_string()
+					} else {
+						t.to_string()
+					}
 				})
 				.collect();
 			if names.iter().any(|w| w.is_empty()) {

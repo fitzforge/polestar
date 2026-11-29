@@ -174,14 +174,7 @@ emit(out)
 "#;
 
 fn run() -> Value {
-	emitted(&RunAddon {
-		stubs: vec!["stub_world.lua"],
-		addons: vec![Addon::name("Polestar"), Addon::name("Polestar_Skins")],
-		login: true,
-		script: SCRIPT.into(),
-		..Default::default()
-	})
-	.remove(0)
+	emitted(&RunAddon { stubs: vec!["stub_world.lua"], addons: vec![Addon::name("Polestar"), Addon::name("Polestar_Skins")], login: true, script: SCRIPT.into(), ..Default::default() }).remove(0)
 }
 
 #[test]
@@ -451,8 +444,9 @@ fn the_free_mode_main_page_on_and_its_about_page_follow_every_skin_live_through_
 		pack.stub_lua,
 		free_maps()
 	);
-	let out = emitted(&RunAddon { stubs: vec!["stub_world.lua"], before, addons: vec![Addon::name("Polestar")], login: true, script: format!("local w = stub.world\n{ON_ABOUT}"), ..Default::default() })
-		.remove(0);
+	let out =
+		emitted(&RunAddon { stubs: vec!["stub_world.lua"], before, addons: vec![Addon::name("Polestar")], login: true, script: format!("local w = stub.world\n{ON_ABOUT}"), ..Default::default() })
+			.remove(0);
 	let skins = out.as_object().unwrap();
 	assert_eq!(skins.len(), 6);
 	for (key, s) in skins {

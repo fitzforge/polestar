@@ -5172,11 +5172,7 @@ fn azshara_from_archmage_xylem_s_tower_the_route_down_to_jediga_asks_nyrill_for_
 		emit(r)"#,
 		true,
 	);
-	assert_eq!(
-		out["legs"],
-		serde_json::json!(["walk|Walk to Nyrill", "portal|Ask Nyrill to teleport you to Sanath Lim-yo's camp", "walk|Jediga"]),
-		"to Nyrill, ask him, then on to Jediga: {out}"
-	);
+	assert_eq!(out["legs"], serde_json::json!(["walk|Walk to Nyrill", "portal|Ask Nyrill to teleport you to Sanath Lim-yo's camp", "walk|Jediga"]), "to Nyrill, ask him, then on to Jediga: {out}");
 	assert!(f(&out["searches"]) >= 1.0, "the walk to Nyrill is searched on the maps: {out}");
 	assert!(f(&out["low"]) > 215.0, "no walk of the route leaves the plateau down the cliffs: {out}");
 }

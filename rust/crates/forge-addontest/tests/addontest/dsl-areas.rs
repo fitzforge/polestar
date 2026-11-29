@@ -67,7 +67,8 @@ fn an_area_line_without_its_name_numbers_or_outline_or_beside_gotos_or_loops_is_
 	assert!(errors(&["  area Elwynn Forest \"X\" lvl 3 count 1 lap 3 gain 1 at 1,1 2,2", "  skill Mining 65"]).contains("three points or more"));
 	assert!(errors(&["  area Elwynn Forest \"X\" lvl 3 count 1 lap 3 yield 1 at 1,1 2,2 3,3", "  skill Mining 65"]).contains("takes `gain`, not `yield`"));
 	assert!(errors(&["  goto 40,40", "  area Elwynn Forest \"X\" lvl 3 count 1 lap 3 gain 1 at 1,1 2,2 3,3", "  skill Mining 65"]).contains("drop the step's `goto` lines"));
-	assert!(errors(&["  loop Elwynn Forest lvl 6 lap 300 gain 2.5 at 40,40 45,45", "  area Elwynn Forest \"X\" lvl 3 count 1 lap 3 gain 1 at 1,1 2,2 3,3", "  skill Mining 65"]).contains("farming loops are gone"));
+	assert!(errors(&["  loop Elwynn Forest lvl 6 lap 300 gain 2.5 at 40,40 45,45", "  area Elwynn Forest \"X\" lvl 3 count 1 lap 3 gain 1 at 1,1 2,2 3,3", "  skill Mining 65"])
+		.contains("farming loops are gone"));
 }
 
 #[test]

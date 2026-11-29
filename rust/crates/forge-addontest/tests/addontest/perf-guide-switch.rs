@@ -143,8 +143,7 @@ emit(out)
 
 #[test]
 fn with_the_guide_menu_open_a_tab_switch_draws_its_cards_once() {
-	let out = run(
-		r#"
+	let out = run(r#"
 local E, Pk = Polestar.Engine, Polestar.UI.Picker
 Polestar.Fire("SHOW_PICKER")
 stub.advance(0.5)
@@ -160,8 +159,7 @@ out.nextFrame = draws
 local _, active = E.GetTabs()
 out.active = active
 emit(out)
-"#,
-	);
+"#);
 	assert_eq!(out["sameFrame"], 1, "one draw in the switch's own frame, for GUIDE_CHANGED and TABS_CHANGED together: {out}");
 	assert_eq!(out["nextFrame"], 1, "none left for the next frame: {out}");
 	assert_eq!(out["active"], 2, "{out}");
@@ -169,8 +167,7 @@ emit(out)
 
 #[test]
 fn a_tab_switch_draws_the_guide_window_once_on_the_tab_switched_to() {
-	let out = run(
-		r#"
+	let out = run(r#"
 local E, GF = Polestar.Engine, Polestar.UI.GuideFrame
 local draws = 0
 local hook = GF.Hook
@@ -186,8 +183,7 @@ stub.advance(1)
 E.SelectTab(1)
 out.toLeveling, out.levelingStep = draws, GF.ShownStep() == E.GetStepIndex()
 emit(out)
-"#,
-	);
+"#);
 	assert_eq!(out["toProfession"], 1, "one draw of the guide window for a switch: {out}");
 	assert_eq!(out["toLeveling"], 1, "{out}");
 	assert_eq!(out["professionStep"], true, "it shows the step of the tab switched to: {out}");

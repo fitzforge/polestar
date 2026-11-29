@@ -82,8 +82,31 @@ pub const STEP_KEYS: [&str; 12] = ["title", "note", "image", "label", "only", "w
 pub const IMAGE_KEYS: [&str; 3] = ["file", "w", "h"];
 /// A step's `when` predicates and a `next` option's (`nextWhen`, format 4), in this key order (`node`, a
 /// `taxi` predicate's flight master, sits where no other predicate has a value).
-pub const WHEN_KEYS: [&str; 23] =
-	["k", "neg", "op", "n", "frac", "q", "item", "spell", "name", "label", "area", "node", "map", "skillLine", "minLevel", "pre", "preAll", "closedBy", "parent", "faction", "standing", "points", "specs"];
+pub const WHEN_KEYS: [&str; 23] = [
+	"k",
+	"neg",
+	"op",
+	"n",
+	"frac",
+	"q",
+	"item",
+	"spell",
+	"name",
+	"label",
+	"area",
+	"node",
+	"map",
+	"skillLine",
+	"minLevel",
+	"pre",
+	"preAll",
+	"closedBy",
+	"parent",
+	"faction",
+	"standing",
+	"points",
+	"specs",
+];
 // Keys only the profession/reputation/exploration/achievement verbs use sit
 // where no other goal has a value, so adding them left older output unchanged.
 // `z` (heights.js) follows y, `node` and `area` (places.js) precede map: a
@@ -220,8 +243,8 @@ const OBJ_KEYS: [&str; 2] = ["text", "count"];
 /// (`area`, `aid`, `near`), `count`, beasts' `levels`, `items`, the rank it asks (`skill`), the node kinds gathered
 /// there (`nodes`), the creatures skinned there (`beasts`), outline (`poly`) and a water's fishing `stands`.
 pub const CANDIDATE_KEYS: [&str; 29] = [
-	"npc", "npcName", "map", "x", "y", "z", "f", "faction", "races", "classes", "lvl", "rate", "spawns", "lap", "gain", "yield", "respawn", "starter", "area", "aid", "near", "count",
-	"levels", "items", "skill", "nodes", "beasts", "poly", "stands",
+	"npc", "npcName", "map", "x", "y", "z", "f", "faction", "races", "classes", "lvl", "rate", "spawns", "lap", "gain", "yield", "respawn", "starter", "area", "aid", "near", "count", "levels",
+	"items", "skill", "nodes", "beasts", "poly", "stands",
 ];
 /// A collect's `fromNpcs`: the creatures its point and spawn areas belong to.
 const SOURCE_NPC_KEYS: [&str; 2] = ["npc", "npcName"];

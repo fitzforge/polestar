@@ -42,14 +42,14 @@ mod data_addons;
 mod death_arrow;
 #[path = "docs-packs.rs"]
 mod docs_packs;
+#[path = "dsl-areas.rs"]
+mod dsl_areas;
 #[path = "dsl-farm.rs"]
 mod dsl_farm;
 #[path = "dsl-gossip-wait.rs"]
 mod dsl_gossip_wait;
 #[path = "dsl-guide-reward.rs"]
 mod dsl_guide_reward;
-#[path = "dsl-areas.rs"]
-mod dsl_areas;
 #[path = "dsl-loop.rs"]
 mod dsl_loop;
 #[path = "dsl-loops.rs"]
@@ -218,8 +218,6 @@ mod engine_talk;
 mod engine_training;
 #[path = "engine-travel-steps.rs"]
 mod engine_travel_steps;
-#[path = "engine-via-steps.rs"]
-mod engine_via_steps;
 #[path = "engine-unavailable.rs"]
 mod engine_unavailable;
 #[path = "engine-upgrade.rs"]
@@ -228,6 +226,8 @@ mod engine_upgrade;
 mod engine_upgrade_twice;
 #[path = "engine-vendor.rs"]
 mod engine_vendor;
+#[path = "engine-via-steps.rs"]
+mod engine_via_steps;
 #[path = "engine-wait.rs"]
 mod engine_wait;
 #[path = "engine-waypoint-keys.rs"]
@@ -417,10 +417,10 @@ mod party_sync;
 mod pause;
 #[path = "perf-guide-switch.rs"]
 mod perf_guide_switch;
-#[path = "perf-pick-memo.rs"]
-mod perf_pick_memo;
 #[path = "perf-measure-ceiling.rs"]
 mod perf_measure_ceiling;
+#[path = "perf-pick-memo.rs"]
+mod perf_pick_memo;
 #[path = "perf-probe.rs"]
 mod perf_probe;
 #[path = "perf-router.rs"]
