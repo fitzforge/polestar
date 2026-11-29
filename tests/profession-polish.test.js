@@ -27,6 +27,8 @@ const MINING = `{ id = "test/mining", pack = "test", title = "Mining 1-300", min
 		{ title = "Buy a Mining Pick", section = 1, goals = { { t = "buy", item = 2901, itemName = "Mining Pick", count = 1, npc = 1250, npcName = "Rachel", map = 1429, x = 45, y = 45 } } },
 		{ title = "Craft 5 Bolts of Woolen Cloth", section = 1, goals = { { t = "craft", spell = 2964, spellName = "Bolt of Woolen Cloth", item = 2997, itemName = "Bolt of Woolen Cloth", skillLine = 197, count = 5,
 			reagents = { { item = 2592, itemName = "Wool Cloth", count = 3 } } } } },
+		{ title = "Smelt Bronze to 65", section = 1, goals = { { t = "craft", spell = 2659, spellName = "Smelt Bronze", item = 2841, itemName = "Bronze Bar", skillLine = 186,
+			untilSkill = 65, yellow = 65, grey = 90, reagents = { { item = 2840, itemName = "Copper Bar", count = 1 } } } } },
 	} }`;
 
 const LEVELING = `{ id = "test/level", pack = "test", title = "Elwynn Forest", minLevel = 1, maxLevel = 10, zone = 1429, zoneName = "Elwynn Forest",
@@ -175,7 +177,7 @@ for _, r in ipairs(f.List) do
 end
 emit(rs)`);
 	assert.equal(out.length, 1, JSON.stringify(out));
-	assert.match(out[0].text, /^Get 1 Mining Pick/);
+	assert.match(out[0].text, /^Get Mining Pick/);
 	assert.match(out[0].sub, /^Buy it from Rachel/);
 	assert.equal(out[0].button, 'Guide me');
 	assert.equal(out[0].icon, 'item2901');
@@ -201,6 +203,16 @@ test('"Next step:" names the next step itself in a profession guide', () => {
 at(1)
 emit(plain(GF.parts.after.Text:GetText()))`);
 	assert.equal(out, 'Next step: Turn on Find Minerals');
+});
+
+test('"Next step:" says the next step\'s action without its target: no "until 65", no "to 65"', () => {
+	const [out] = run(`
+at(6)
+local gather = plain(GF.parts.after.Text:GetText())
+at(11)
+emit({ gather = gather, craft = plain(GF.parts.after.Text:GetText()) })`);
+	assert.equal(out.gather, 'Next step: Mine Chunk of Amber and Copper');
+	assert.equal(out.craft, 'Next step: Smelt Bronze');
 });
 
 test('a step whose goals are all left out for the character keeps its title', () => {
@@ -244,7 +256,7 @@ Polestar.Set("ui.compact", false)
 E.SetGuide("test/level"); stub.advance(1); GF.Render(); GF.Layout()
 emit({ band = band, guideCount = guideCount, before = before, short = short, level = count() })`);
 	assert.equal(out.band, 'Mining 65-125 · 2 of 5');
-	assert.equal(out.guideCount, '8 / 11', 'the guide\'s own count, for the hover');
+	assert.equal(out.guideCount, '8 / 12', 'the guide\'s own count, for the hover');
 	assert.equal(out.before, 'Mining · 2 of 2', 'the steps before the first band under its profession');
 	assert.equal(out.short, '65-125 · 2/5');
 	assert.equal(out.level, '1 / 1');
@@ -293,7 +305,7 @@ test('every profession glyph a tab can ask for is drawn and shipped (tools/media
 	assert.deepEqual(pairs, []);
 });
 
-test('Browse lists profession guides under Gathering, Crafting, Secondary, then Paired guides, by title within each', () => {
+test('Browse lists profession guides under Gathering, Crafting, Secondary, then Paired guides, by title within each; one naming no profession stays in the Professions folder, first', () => {
 	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: `
 Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
 local function reg(id, title, sec, pair)
@@ -305,6 +317,10 @@ reg("tailoring", "Tailoring 1-300", 197); reg("herbalism", "Herbalism 1-300", 18
 reg("mining", "Mining 1-300", 186)
 reg("cooking", "Cooking 1-300", 185); reg("lockpicking", "Lockpicking 1-300", 633); reg("first-aid", "First Aid 1-300", 129)
 reg("mb", "Mining + Blacksmithing 1-300", 186, { 186, 164 }); reg("fc", "Fishing + Cooking 1-300", 356, { 356, 185 })
+-- A guide pack's profession guide with no skill line, and Camping (none either, known by what it makes).
+reg("packs", "Joe's Tailoring")
+Polestar.RegisterGuide({ id = "test/camping", pack = "test", title = "Camping 1-300", minLevel = 1, maxLevel = 60, category = "Professions",
+	zone = 947, zoneName = "Azeroth", collects = { 279981 }, steps = { { title = "Do it", goals = { { t = "note", text = "x" } } } } })
 stub.login()
 local out = {}
 for _, e in ipairs((Polestar.UI.Picker.Entries("", "All"))) do
@@ -312,9 +328,10 @@ for _, e in ipairs((Polestar.UI.Picker.Entries("", "All"))) do
 end
 emit(out)` }).emitted[0];
 	assert.deepEqual(out, [
+		'# Professions', 'Joe\'s Tailoring',
 		'# Gathering', 'Herbalism 1-300', 'Mining 1-300',
 		'# Crafting', 'Alchemy 1-300', 'Tailoring 1-300',
-		'# Secondary', 'Cooking 1-300', 'First Aid 1-300', 'Lockpicking 1-300',
+		'# Secondary', 'Camping 1-300', 'Cooking 1-300', 'First Aid 1-300', 'Lockpicking 1-300',
 		'# Paired guides', 'Fishing + Cooking 1-300', 'Mining + Blacksmithing 1-300',
 	]);
 });
