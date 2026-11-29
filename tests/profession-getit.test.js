@@ -242,7 +242,7 @@ test('Iron Bar: one Get it step whose Mining areas give Iron Ore in zones of eac
 	const iron = getIts(draft('Blacksmithing'), 'Iron Bar');
 	assert.ok(iron.length >= 1);
 	for (const g of iron) {
-		assert.match(g.lines.join('\n'), /\n {2}tip For \d+ Green Iron Bracers\. No Mining\? The bars, not the ore\./);
+		assert.match(g.lines.join('\n'), /\n {2}tip For \d+ Green Iron Bracers\. The bars, not the ore\./);
 		const at = g.lines.findIndex((l) => l.startsWith('  collect 3575 '));
 		assert.match(g.lines[at], /^ {2}collect 3575 x\d+ gather Mining \d+$/);
 		const loops = g.lines.filter((l) => l.startsWith('  area '));

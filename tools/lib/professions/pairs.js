@@ -33,6 +33,7 @@ const B = require('./gathering/build');
 const { HERB_NODES, MINING_NODES } = require('./gathering/tables');
 const { GUIDE_HEADER, money, fmt, rankInfo } = require('./gathering/common');
 const D = require('./describe');
+const { TIP_MAX } = require('./tips');
 const { fishingSide } = require('./pair-fishing');
 
 // The pairs: gathering first (the `skills` header order).
@@ -121,7 +122,6 @@ function renderPair(ctx, pair) {
 	// The gathering side's places: a fishing pair's are waters (pair-fishing.js), the others' areas.
 	const W = G === 'Fishing' ? { one: 'water', many: 'waters' } : { one: 'area', many: 'areas' };
 	const P = pair.craft;
-	const TIP_LINE = G === 'Fishing' ? 55 : 120;
 	const draft = side ? side.draft : draftGuide(P, data);
 	// A crafting guide built from its route file (route.js) comes as one-action steps (`blocks`): the pair keeps
 	// them, one action and one short line of why each (docs/forge/professions.md, "Route files").
@@ -331,8 +331,7 @@ function renderPair(ctx, pair) {
 	const skillStep = (e, from, to, tip) => {
 		leadFor(e);
 		const title = e.title || gprof.bandTitle(B.nodeSummary(gprof, e.loops.flatMap((l) => l.area.on), e.from, e.to), e);
-		// Fishing + Cooking's tips fit one line (55 characters); the other pairs' tips are ProfReview's sweep.
-		const short = single ? (tip.length <= TIP_LINE ? tip : `${G} ${to} first: the next ${W.many} need it.`) : tip;
+		const short = single ? (tip.length <= TIP_MAX ? tip : `${G} ${to} first: the next ${W.many} need it.`) : tip;
 		const what = single && !side ? whatOf(e) : null;
 		const row = single ? `${pair.verb}${what ? ` ${what}` : ''} until ${G} ${to}` : null;
 		if (row && !side) checkRow(row, short);
@@ -350,7 +349,7 @@ function renderPair(ctx, pair) {
 			return;
 		}
 		const prev = [...track.slice(0, st.ptr)].reverse().find((x) => x.kind === 'band' && visible(x));
-		if (prev) skillStep(prev, Math.floor(st.floor), e.from, single ? `The next ${W.many} need ${G} ${e.from}; most players are past it.` : `${G} ${e.from} first: the next ${W.many} need it. Most players are past it already from the steps above, and then this step is done.`);
+		if (prev) skillStep(prev, Math.floor(st.floor), e.from, single ? `The next ${W.many} need ${G} ${e.from}.` : `${G} ${e.from} first: the next ${W.many} need it. Most players are past it already from the steps above, and then this step is done.`);
 		st.floor = Math.max(st.floor, e.from);
 	};
 	// The skill to `to`, band by band on the gathering guide's loops: catch-up or the finish.
@@ -411,7 +410,7 @@ function renderPair(ctx, pair) {
 					// A band above gives it: catch up there first.
 					const next = up.map(([, x]) => x).sort((a, b) => a.from - b.from)[0];
 					const names = D.list(up.filter(([, x]) => x === next).map(([raw]) => itemName(raw)));
-					raiseTo(next.from, (a, b) => (routed ? `What ${seg.recipe.name} needs comes from ${G} ${next.from}.` : `${G} ${a} to ${b} before ${seg.recipe.name}: its ${names} come from ${G} ${next.from}.`));
+					raiseTo(next.from, (a, b) => (routed ? `The next crafts need ${G} ${next.from}.` : `${G} ${a} to ${b} before ${seg.recipe.name}: its ${names} come from ${G} ${next.from}.`));
 					continue;
 				}
 				// The skill is past the bands that give it best: farm it there, no skill-ups.
@@ -448,7 +447,7 @@ function renderPair(ctx, pair) {
 			// The band ends first: gather it to its end (skill goal), then on in the next band.
 			const a = Math.floor(st.g);
 			gatherNodes(e, toEnd);
-			const partTip = G === 'Fishing' ? `Part of what ${seg.recipe.name} needs; the rest comes from ${G} ${e.to}.` : `This ${W.one} gives part of what ${seg.recipe.name} needs; the next one the rest.`;
+			const partTip = G === 'Fishing' ? `Part of what ${seg.recipe.name} needs; the rest comes from ${G} ${e.to}.` : 'Part of what the next crafts need; the rest after.';
 			skillStep(e, a, e.to, single ? partTip : `${pair.verb} from ${G} ${a} to ${e.to} for ${seg.recipe.name}: this ${W.one} gives ${D.list(here_.map(itemName))}, and the next one the rest from ${G} ${e.to}. ${pickOf(e)}`);
 			settle();
 		}
@@ -513,8 +512,9 @@ function renderPair(ctx, pair) {
 		if (single) {
 			// One material and its loops: the crafting guide's Get step, gathered on the way.
 			const rise = g1 > g0 ? ` ${G} ${g0} to ${g1} on the way.` : '';
-			const forTip = routedTip || `For ${D.crafts(seg.count90 || seg.count, seg.recipe.name)}.`;
-			const tip = `${forTip}${rise}`.length <= TIP_LINE ? `${forTip}${rise}` : forTip;
+			const own = `For ${D.crafts(seg.count90 || seg.count, seg.recipe.name)}.`;
+			const forTip = routedTip || (own.length <= TIP_MAX ? own : `For ${P} ${seg.from}-${seg.to}.`);
+			const tip = `${forTip}${rise}`.length <= TIP_MAX ? `${forTip}${rise}` : forTip;
 			if (!made(main)) {
 				// Skinning names the beasts ("Skin beasts for 105 Ruined Leather Scraps"); herbs, ore and fish are the
 				// row's own.
@@ -545,7 +545,7 @@ function renderPair(ctx, pair) {
 				// Each smelt learned again first, for a player who loads the guide past the visit that taught it (shown
 				// only while unknown; #3401), then the forge and the smelts.
 				const chain = smeltChain(main.item, main.count);
-				for (const { r } of chain) if (Number(r.learnedAt) > 1) push([`step Learn ${r.name}`, `  when !knows ${r.spell}`, `  tip Taught at Mining ${r.learnedAt}, before the part of the guide you started from.`, `  learn ${r.spell}`]);
+				for (const { r } of chain) if (Number(r.learnedAt) > 1) push([`step Learn ${r.name}`, `  when !knows ${r.spell}`, `  tip Taught at Mining ${r.learnedAt}, earlier in the guide.`, `  learn ${r.spell}`]);
 				push([`step Go to a forge`, `  tip Smelting needs a forge.`, ...forgeLines()]);
 				for (const { r, n } of chain) push([`step Smelt ${D.crafts(n, itemName(r.item))}`, `  craft ${r.spell} x${n}`]);
 			}
@@ -731,7 +731,7 @@ function renderPair(ctx, pair) {
 			smeltsFor(collects);
 			gatherFor(seg, collects);
 		}
-		if (seg === lastOf[found.path]) raiseTo(300, (a, c) => `${G} ${a} to ${c} before the last stretch: the guide ends with ${P}, so finish ${G} here.`);
+		if (seg === lastOf[found.path]) raiseTo(300, (a, c) => `${G} ${c} first: the guide ends with ${P}.`);
 		for (const h of held) emitBlock(h);
 		held = [];
 		emitBlock(b);
@@ -791,12 +791,12 @@ function renderPair(ctx, pair) {
 					const seg = { recipe: { name: (first.recipe || first.make) && draft.plan.profession.recipes.find((r) => r.spell === (first.recipe || first.make)).name }, from: first.from, to: (real[real.length - 1] || first).to, count: first.count };
 					const collects = [{ item: it.item, count: it.count, raws }];
 					smeltsFor(collects);
-					gatherFor(seg, collects, (b.lines.find((l) => /^ {2}tip /.test(l)) || '  tip ').slice(6).replace(/ No Mining\? The bars, not the ore\.$/, ''));
+					gatherFor(seg, collects, (b.lines.find((l) => /^ {2}tip /.test(l)) || '  tip ').slice(6).replace(/ The bars, not the ore\.$/, ''));
 					return;
 				}
 			}
 			// The gathering skill to 300 before the last stretch's craft (and before its station step).
-			if ((b.kind === 'station' && last(next)) || (last(b) && !(prev && prev.kind === 'station'))) raiseTo(300, (a, c) => `${G} ${c} before the last stretch: the guide ends with ${P}.`);
+			if ((b.kind === 'station' && last(next)) || (last(b) && !(prev && prev.kind === 'station'))) raiseTo(300, (a, c) => `${G} ${c} first: the guide ends with ${P}.`);
 			out.push('', ...b.lines);
 			if (!learnedG && (b.kind === 'tool' || (b.kind === 'train' && !(next && next.kind === 'tool')))) {
 				// The gathering profession on the first trip: learned, and its tool bought (after the crafting
@@ -951,8 +951,8 @@ function renderCloth(ctx) {
 				report.asked.set(item, (report.asked.get(item) || 0) + ask);
 				const n = Math.min(ask, Math.round(got.get(item) || 0));
 				const tip = lines.findIndex((l) => /^ {2}tip /.test(l));
-				const add = ` Your Tailoring greens of ${range(cap)} give about ${n} when disenchanted.`;
-				if (n >= 1 && tip >= 0 && lines[tip].length - 6 + add.length <= 120) lines[tip] += add;
+				const add = ` Your greens give about ${n}.`;
+				if (n >= 1 && tip >= 0 && lines[tip].length - 6 + add.length <= TIP_MAX) lines[tip] += add;
 			}
 			out.push('', ...lines);
 		}
