@@ -97,6 +97,8 @@ const MODS = {
 	// `skill <Profession> <N> nearest`: the step's `goto` points are its places; the arrow takes the nearest (#2529).
 	skill: [...COMMON, ...COORDS, 'nearest'],
 	learn: [...COMMON, ...COORDS, 'npc', 'item', 'nearest'],
+	// `spec <spellId>`: a profession specialisation the player picks (a row of the guide window); `npc`: who starts it.
+	spec: ['text', 'optional', 'only', 'either', ...COORDS, 'npc'],
 	// `cast <spellId> ["Name"]`: the player casts that spell while the goal is open.
 	cast: [...COMMON, ...COORDS],
 	craft: [...COMMON, ...COORDS, 'count', 'until'],
@@ -1096,7 +1098,8 @@ function parsePositional(verb, goal, toks, line, lex, ln, err, spans) {
 		case 'learn':
 		case 'craft':
 		case 'buff':
-		case 'cast': {
+		case 'cast':
+		case 'spec': {
 			if (!t) return err(ln, `\`${verb}\` needs a spell id`), -1;
 			goal.spell = parseId(t, 'spell', ln, err);
 			if (goal.spell === null) return -1;

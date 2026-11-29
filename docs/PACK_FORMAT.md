@@ -983,6 +983,32 @@ is refused.
 { t = "kill", quest = 7, title = "Kobold Camp Cleanup", target = "Kobold Vermin", npc = 6, count = 10, oi = 1, upto = 4 }
 ```
 
+## Format 12
+
+Format 11 with the **`spec` goal** and the **`spec` `when` predicate** (a
+profession specialisation, on a step, a `skipto` or a `next` option).
+Polestar 0.4.4 and later read it; an older Polestar would refuse a guide
+with them ("unknown verb", "bad when").
+
+`spec` goal: `{ t = "spec", spell = <spellId>, spellName = "<Name>", specs
+= { <spellId>, ... } }`, `specs` every spell of the specialisation's choice
+(two or more, ascending), of which a character learns one. Done once the
+character knows `spell`, or knows none of `specs` and the player picked
+`spell` (a click on its row: `Engine.ToggleGoal`), kept per character for
+the choice (`CharState().specPicks`, keyed by `specs`). A goal without a
+numeric `spell`, a string `spellName` or a `specs` list refuses the guide.
+
+`spec` predicate: `{ k = "spec", spell = <spellId>, specs = { ... } }`,
+holding as the goal is done.
+
+```lua
+{ title = "Choose your specialisation", goals = {
+	{ t = "spec", spell = 9788, spellName = "Armorsmith", specs = { 9787, 9788 }, npc = 5164, either = true },
+	{ t = "spec", spell = 9787, spellName = "Weaponsmith", specs = { 9787, 9788 }, npc = 11146, either = true },
+	{ t = "task", text = "Not now: no specialisation", either = true } } }
+{ title = "Accept The Art of the Armorsmith", when = { { k = "spec", spell = 9788, specs = { 9787, 9788 } } }, goals = { ... } }
+```
+
 ## Import strings
 
 One compiled guide as one line of text, for a player to paste on Polestar's
@@ -1064,9 +1090,10 @@ or nothing (equal or lower). Imported guides are listed in the guide menu as
   faction parts, Polestar's own pack only) by 0.3.0 and later, format 9
   (the `wait` goal) by 0.3.0 and later, format 10 (the `taxi` when
   predicate, the `auction` goal and a `collect`'s `gather`) by 0.4.0 and later,
-  and format 11 (a goal's `either`, an objective goal's `upto`, the `buff`,
+  format 11 (a goal's `either`, an objective goal's `upto`, the `buff`,
   `deposit` and `equip` goals, a `rep` goal's `points`, the `rep`, `buff`,
-  `equipped` and `indoors` when predicates) by 0.4.1 and later.
+  `equipped` and `indoors` when predicates) by 0.4.1 and later, and format 12
+  (the `spec` goal and when predicate) by 0.4.4 and later.
 - A pack in a format this Polestar does not read registers nothing; the
   Community guides page shows it as `too-new` with "Needs Polestar <version> or
   newer." (rule 5).

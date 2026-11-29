@@ -1162,6 +1162,137 @@ ns.UI.GuideFrame.Part(function(GF)
 		layout = function(f, _, width) return layoutList(f, width) end,
 	})
 
+	-- A specialisation choice (KindCraft's `choice`): the step's title, then the ways group: "Pick one way" (its first
+	-- line, GF.PickLabel), a row per specialisation (its own spell icon, its name, what it gives on the one line under
+	-- it) with a small ghost Guide me to its giver (giving way to its glyph as every list's: layoutList), the way of
+	-- not choosing yet (a radio mark), and the step's note once under the group (how lasting the pick is). A click on
+	-- a row picks it (Engine.ToggleGoal: kept per character, for every guide of the profession, until one is learned;
+	-- clicked again, taken back): the pick wears the accent dot and the others step back. A learned one keeps its mark
+	-- and the rows no longer change it. Compact: the title and the rows, without the sub-lines, buttons or note.
+	local function choiceToggle(r)
+		local e, s, gi = E(), r.psStep, r.psGoalIndex
+		if e and e.ToggleGoal and s and gi and not r.psLocked then e.ToggleGoal(s, gi) end
+	end
+	local function choiceTip(r)
+		local o = r.psOption
+		if not o then return end
+		local lines = {}
+		if o.note then lines[#lines + 1] = { o.note, Theme.Color("textDim") } end
+		if o.npc then lines[#lines + 1] = { left = L["NPC"], right = hexed("npc", o.npcName or o.npc) } end
+		local zone = o.map and UI.MapName(o.map)
+		if zone then lines[#lines + 1] = { left = L["Location"], right = zone } end
+		if not r.psLocked then lines[#lines + 1] = { L["Click to pick it"], Theme.Accent() } end
+		W.Tooltip(r, tipAnchor(), o.name or "", lines)
+	end
+	local function choiceRow(f, i)
+		local r = f.Rows[i]
+		if r then return r end
+		r = regionRow(f)
+		r:SetScript("OnClick", choiceToggle)
+		r.psPadLabel = L["Guide me"]
+		r.psButton = W.Button(r, L["Guide me"], function() if r.psStep and r.psGoalIndex then guideTo(r.psStep, r.psGoalIndex) end end,
+			{ ghost = true, height = 20 })
+		f.Rows[i] = r
+		return r
+	end
+	-- The pick's mark on a specialisation's own icon: the accent dot at its lower right corner.
+	local function pickDot(r, on)
+		local dot = r.psDot
+		if not dot then
+			dot = r:CreateTexture(nil, "OVERLAY")
+			dot:SetTexture(Theme.Media("circle"))
+			dot:SetSize(6, 6)
+			r.psDot = dot
+		end
+		dot:ClearAllPoints()
+		dot:SetPoint("CENTER", r.Icon, "BOTTOMRIGHT", -1, 1)
+		W.Color(dot, "accent")
+		dot:SetShown(on)
+	end
+	GF.RegisterRegion("choice", {
+		build = function(parent)
+			local f = CreateFrame("Frame", nil, parent)
+			f.Head = regionRow(f)
+			f.Rows, f.Picks, f.List = {}, {}, {}
+			return f
+		end,
+		model = function(view, kind)
+			local e = E()
+			return e and e.KindModel and e.KindModel("choice", view, kind)
+		end,
+		paint = function(f, m, mode)
+			local list = f.List
+			for i = #list, 1, -1 do list[i] = nil end
+			local compact = mode == "compact"
+			local known, picked = false, m.skip and m.skip.on or false
+			for _, o in ipairs(m.options) do
+				if o.state == "known" then known = true end
+				if o.state == "known" or o.state == "picked" then picked = true end
+			end
+			local head = f.Head
+			local hg = head.psGoal
+			if type(hg) ~= "table" or hg.psKind ~= "choice" then hg = { psKind = "choice" } end
+			hg.t, hg.status, hg.text = "task", picked and "done" or "active", m.title or ""
+			GF.PaintGoalRow(head, hg, not picked)
+			noRadio(head)
+			head.Sub:SetShown(false)
+			head.psIndent = 0
+			list[1] = head
+			local np = 0
+			local function label(text)
+				np = np + 1
+				local l = pickLabel(f, np)
+				l.Text:SetText(text)
+				l.psIndent = 16
+				list[#list + 1] = l
+			end
+			if not known and not compact then label(L["Pick one way"]) end
+			local n = 0
+			local function row(g, sub, on, gi)
+				n = n + 1
+				local r = choiceRow(f, n)
+				g.index, g.status = gi, "active"
+				GF.PaintGoalRow(r, g, false)
+				W.Color(r.Text, (on or not picked) and "text" or "textDim")
+				UI.SetCounted(r.Sub, (not compact and sub) or "")
+				r.Sub:SetShown(not compact and sub ~= nil)
+				r.psStep, r.psGoalIndex, r.psLocked, r.psIndent = m.step, gi, known, 16
+				list[#list + 1] = r
+				return r
+			end
+			for i, o in ipairs(m.options) do
+				local on = o.state == "picked" or o.state == "known"
+				local g = f.Rows[i] and f.Rows[i].psGoal
+				if type(g) ~= "table" or g.psKind ~= "spec" then g = { psKind = "spec" } end
+				-- The spec goal's own kind: its spell's icon (GF.GoalIcon), its name as the label.
+				g.t, g.spell, g.text, g.subject, g.subjectKind = "spec", o.spell, o.name or "", nil, false
+				local r = row(g, o.note, on, o.goalIndex)
+				noRadio(r)
+				r.Icon:SetAlpha((on or not picked) and 1 or 0.5)
+				pickDot(r, on)
+				r.psOption, r.psTipFn = o, choiceTip
+				W.SetButtonText(r.psButton, L["Guide me"])
+				r.psButton:SetShown(o.map ~= nil and not known and not compact)
+			end
+			if m.skip and not known then
+				local g = f.Rows[n + 1] and f.Rows[n + 1].psGoal
+				if type(g) ~= "table" or g.psKind ~= "skip" then g = { psKind = "skip" } end
+				g.t, g.text = "task", m.skip.text or ""
+				local r = row(g, nil, m.skip.on, m.skip.goalIndex)
+				radio(r, m.skip.on)
+				r.psDot:ClearAllPoints()
+				r.psDot:SetPoint("CENTER", r.Icon, "CENTER", 0, 0)
+				r.Icon:SetAlpha(1)
+				r.psOption, r.psTipFn = nil, nil
+				r.psButton:Hide()
+			end
+			for i = n + 1, #f.Rows do f.Rows[i]:Hide() end
+			if m.note and not compact then label(m.note) end
+			for i = np + 1, #f.Picks do f.Picks[i]:Hide() end
+		end,
+		layout = function(f, _, width) return layoutList(f, width) end,
+	})
+
 	-- A gathering step that levels the skill in areas (KindCraft's `areas`): one action row, the step's own words with
 	-- the count and what it yields ("Mine Copper and Tin until 125  20/125", the ore's icon: GF.PaintGatherRow; with no
 	-- area safe yet, from which level one is, under it), then the areas, which carry the Guide me buttons. No way row:

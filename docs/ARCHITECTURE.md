@@ -9651,14 +9651,14 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
 
   ```lua
   GF.REGIONS = {
-    profession = { "meter", "stretch", "get", "areas", "step", "shopping" },
+    profession = { "meter", "stretch", "get", "areas", "choice", "step", "shopping" },
     reputation = { "meter", "turnin", "step", "more" },
     dungeon    = { "brief", "ready", "step", "pickups", "entrance" },   -- outside its instance
     -- "step": the card's own header and goal rows there, the leveling view's (GF.LayoutRegionsAfter
     -- lays the regions after it out under the goals area and the step's tip). A profession guide's
-    -- train, learn, buy and go-to steps read there; its craft, get and gathering-area skill steps are goal
-    -- rows of the "stretch", "get" and "areas" regions (GF.NewGoalRow, GF.PaintGoalRow), which cover the
-    -- step's goals
+    -- train, learn, buy and go-to steps read there; its craft, get, gathering-area skill and specialisation
+    -- choice steps are goal rows of the "stretch", "get", "areas" and "choice" regions (GF.NewGoalRow,
+    -- GF.PaintGoalRow), which cover the step's goals
   }
   GF.RegionOverride(view, kind) -> { id, ... } | nil   -- a part taking the card for any kind
                                                       -- (the docked dungeon tracker: { "tracker" })
