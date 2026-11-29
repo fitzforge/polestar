@@ -239,6 +239,30 @@ emit({ report = P.ReportText() })
 	assert!(!report.contains("timer ?"), "{report}");
 }
 
+// The game's addon profiler leaves clicks out; a button made with W.Button clicks through SafeCall, and the probe names
+// the click by the button's label.
+#[test]
+fn a_button_s_click_goes_by_its_label() {
+	let out = run(
+		"",
+		r#"
+local b = CreateFrame("Button")
+b.Label = b:CreateFontString()
+b.Label:SetText("Search")
+b.psClick = true
+local click = slow(4)
+b:SetScript("OnClick", function(self, ...) Polestar.SafeCall(click, self, ...) end)
+SlashCmdList.POLESTAR("perf")
+stub.RunScript(b, "OnClick", "LeftButton")
+stub.advance(0.1)
+emit({ report = P.ReportText() })
+"#,
+	);
+	let report = out[0]["report"].as_str().unwrap();
+	assert!(report.contains("call click Search"), "the click by its label: {report}");
+	assert!(!report.contains("call ?"), "{report}");
+}
+
 // #3640 (Fitz's 0.4.2.2 report): "timer ?" x3 and "call ?" with a 126.8 ms max, and a 416 ms frame with no name. The
 // OnUpdate scripts and tickers made as the addon loads (before anyone turns the probe on) and every ticker go by
 // where they were made; a SafeCall'd function by where it was called; a slow frame no handler accounts for says what

@@ -831,7 +831,12 @@ function W.Button(parent, text, onClick, opts)
 	b:SetScript("OnMouseUp", function(self) self.Label:SetPoint("CENTER", self, "CENTER", self.psLabelX or 0, 0) end)
 	b:SetScript("OnEnter", simpleTip)
 	b:SetScript("OnLeave", hideTip)
-	if onClick then b:SetScript("OnClick", onClick) end
+	-- Through ns.SafeCall, so the perf probe times a click by the button's label: the game's addon profiler leaves
+	-- clicks out, so a slow one is a hitch no figure names.
+	if onClick then
+		b.psClick = true
+		b:SetScript("OnClick", function(self, ...) ns.SafeCall(onClick, self, ...) end)
+	end
 	W.SetButtonText(b, text)
 	return b
 end
