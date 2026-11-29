@@ -102,9 +102,10 @@ function respawnIn(prof, map, points) {
 	return n > 0 ? s / n : 300;
 }
 
-// The zone's gathering areas for these points and `faction` (areas.js), best first, or [].
-function areasFor(ctx, prof, map, points, faction, maxLevel = 60) {
-	return areasIn(ctx, prof, map, points, { faction, respawn: respawnIn(prof, map, points), maxLevel });
+// The zone's gathering areas for these points and `faction` (areas.js), best first, or []. `groundCap`: the level the
+// ground inside an area may ask at most (the starting areas' cut), else the outline is trimmed.
+function areasFor(ctx, prof, map, points, faction, maxLevel = 60, groundCap = Infinity) {
+	return areasIn(ctx, prof, map, points, { faction, respawn: respawnIn(prof, map, points), maxLevel, groundCap });
 }
 
 // The zones that can take a player through the band from its first point, best first by their best area's
@@ -348,7 +349,7 @@ function starterAreas(ctx, prof, part, gaps = null) {
 		for (const g of RACE_GROUPS[faction]) {
 			const zone = g.start[0];
 			const pts = partPoints(pointsOf(ctx, prof, zone, part.band.from, part.band.to), part.from, part.to);
-			const low = pts.length >= 2 ? [...areasFor(ctx, prof, zone, pts, faction, STARTER_LEVEL), ...areasFor(ctx, prof, zone, pts, faction).filter((a) => a.level <= STARTER_LEVEL)] : [];
+			const low = pts.length >= 2 ? [...areasFor(ctx, prof, zone, pts, faction, STARTER_LEVEL, STARTER_LEVEL), ...areasFor(ctx, prof, zone, pts, faction).filter((a) => a.level <= STARTER_LEVEL)] : [];
 			const list = starterPool(low.filter((a) => a.gain >= 0.05 && starterSafe(zone, a)));
 			for (const area of list) out.push({ zone, faction, area, key: g.key });
 			if (!list.length && gaps) gaps.push({ key: g.key, zone, faction, points: pts.length });

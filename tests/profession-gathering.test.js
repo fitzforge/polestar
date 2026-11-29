@@ -114,8 +114,12 @@ test('a starting area\'s own needs all the ground inside it safe at level 5, not
 	const ctx = stubCtx([[100, 'Ogre', 12, null, 35, 35]]);
 	const pts = [];
 	for (const [x, y] of [[20, 20], [20, 50], [50, 50]]) for (let i = 0; i < 4; i++) pts.push({ name: 'Copper Vein', req: 1, up: 1, w: 1, pt: ctx.project.point(1, x + (i % 2) * 0.6, y + Math.floor(i / 2) * 0.6, 'e') });
-	const [a] = areasIn(ctx, { areaTuning: { minNodes: 2, minUp: 1, patchYards: 600, mergeYards: 900 } }, 1, pts, { faction: 'Horde' });
+	const tuning = { areaTuning: { minNodes: 2, minUp: 1, patchYards: 600, mergeYards: 900 } };
+	const [a] = areasIn(ctx, tuning, 1, pts, { faction: 'Horde' });
 	assert.ok(a && a.level <= 5 && a.groundTop >= 11, `the ogre inside the outline: ${a && a.level} ${a && a.groundTop}`);
+	// The starting areas' cut (groundCap 5) trims the outline off the ogre's ground, or leaves the area out.
+	const capped = areasIn(ctx, tuning, 1, pts, { faction: 'Horde', maxLevel: 5, groundCap: 5 });
+	assert.ok(capped.every((x) => x.groundTop <= 5 && x.on.length < pts.length), `${capped.map((x) => `${x.on.length} ${x.groundTop}`)}`);
 });
 
 test('areas: the densest ground a character of the band\'s level can roam, never by the other faction\'s town', () => {
