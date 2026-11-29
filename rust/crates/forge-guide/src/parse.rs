@@ -634,7 +634,7 @@ pub fn parse_guide(text: &str, file: &str, diag: &mut Diagnostics) -> V {
 				"loop" => {
 					// Farming loops (`loop <zone> …`) gave way to gathering areas and fishing waters in 0.4.4.
 					if toks.len() > 1 {
-						cx.err(ln, "`loop <zone> …` farming loops are gone: write the places as gathering areas", Some("area <zone> \"<name>\" … (docs/GUIDE_FORMAT.md, \"Gathering areas\")"));
+						cx.err(ln, "`loop <zone> …` farming loops are gone: write the places as gathering areas (`area <zone> \"<name>\" …`)", Some("area <zone> \"<name>\" … (docs/GUIDE_FORMAT.md, \"Gathering areas\")"));
 					} else if step.get("loop").truthy() {
 						cx.err(ln, "duplicate `loop` in step", None);
 					} else {

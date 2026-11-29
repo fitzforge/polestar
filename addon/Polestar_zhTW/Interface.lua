@@ -2377,11 +2377,6 @@ L["A long farm: most of it drops as you level"] = "耗時很長：大部分會�
 L["or the Auction House"] = "或拍賣場"
 L["or %s"] = "或%s"
 L["Optional: buy at the auction house (/polestar ah)"] = "選擇性：在拍賣場購買（/polestar ah）"
--- L["Safe %s loop from level %d"] = ""
--- L["%s loop"] = ""
--- L["Farming loop"] = ""
--- L["%d min a lap"] = ""
--- L["about %d laps"] = ""
 
 -- UI/GuideFrame.lua
 L["Location"] = "位置"

@@ -2361,11 +2361,6 @@ L["A long farm: most of it drops as you level"] = "Долгий фарм: бол
 L["or the Auction House"] = "или аукцион"
 L["or %s"] = "или %s"
 L["Optional: buy at the auction house (/polestar ah)"] = "Необязательно: купить на аукционе (/polestar ah)"
--- L["Safe %s loop from level %d"] = ""
--- L["%s loop"] = ""
--- L["Farming loop"] = ""
--- L["%d min a lap"] = ""
--- L["about %d laps"] = ""
 
 -- UI/GuideFrame.lua
 L["Location"] = "Место"

@@ -108,7 +108,7 @@ test('areas: the densest ground a character of the band\'s level can roam, never
 	assert.ok(horde.some((a) => holds(a, 22, 31, 50)), 'the Horde may work by its own town');
 	const high = ally.find((a) => holds(a, 70, 70, 50));
 	assert.ok(high && high.level === 29, `at level 29 the dense ground opens: ${high && high.level}`);
-	assert.ok(high.up >= 30 && high.walk > 0 && high.poly.length >= 3 && high.dots.length > 0);
+	assert.ok(high.up >= 30 && high.walk > 0 && high.poly.length >= 3 && high.on.length > 0 && high.dots === undefined);
 });
 
 test('loop safety: no creature that can reach a place more than a level above you, and no elite near it', () => {
@@ -481,35 +481,68 @@ test('generated profession guides are up to date and compile', { skip: hasData ?
 	}
 });
 
-// Every gathering area of every profession guide (`area <zone> "<name>" lvl <n> … dots …`) holds no node by an
+// Every gathering area of every profession guide (`area <zone> "<name>" lvl <n> … at …`) holds no node by an
 // elite or a town of the other faction, and most of its nodes (areas.js levelShare) are safe at its `lvl`
-// (loop.js pointLevels), for every faction it is for: the engine offers no area above the player.
+// (loop.js pointLevels), for every faction it is for: the engine offers no area above the player. Its nodes: the
+// spawn points of the kinds it names (`nodes`, gathering-nodes.json) inside its outline; an area naming none
+// (Skinning's beasts) is checked at its outline's corners drawn halfway to its middle.
 test('every gathering area names a level its nodes are safe at and holds none by an elite or the other faction\'s town', { skip: hasData ? false : 'data/forever not built' }, () => {
 	const { context, zoneName } = require('../tools/lib/professions/gathering/common');
 	const { pointLevels } = require('../tools/lib/professions/gathering/loop');
 	const { DEFAULTS } = require('../tools/lib/professions/gathering/areas');
+	const N = require('../tools/lib/professions/gathering/nodes');
 	const ctx = context(DATA);
+	const table = N.load();
 	const byName = {};
 	for (const id of Object.keys(ctx.data.zones || {})) byName[zoneName(ctx, Number(id))] = Number(id);
 	for (const id of Object.keys(T.ZONES)) byName[zoneName(ctx, Number(id))] = Number(id);
+	const inside = (poly, x, y) => {
+		let c = false;
+		for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+			const [ax, ay] = poly[i];
+			const [bx, by] = poly[j];
+			if (ay > y !== by > y && x < ((bx - ax) * (y - ay)) / (by - ay) + ax) c = !c;
+		}
+		return c;
+	};
 	const bad = [];
 	let areas = 0;
 	const dir = path.join(ROOT, 'guides', 'forever', 'professions');
 	for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.guide'))) {
 		for (const line of fs.readFileSync(path.join(dir, file), 'utf8').split('\n')) {
-			const m = line.match(/^ {2}area (.+?) "([^"]+)"(.*?) lvl (\d+) (.*?) at (.+?) dots (.+)$/);
+			const m = line.match(/^ {2}area (.+?) "([^"]+)"(.*?) lvl (\d+) (.*?) at (.+)$/);
 			if (!m) continue;
 			areas++;
 			const zone = byName[m[1]];
 			assert.ok(zone, `${file}: unknown zone in ${line}`);
 			const live = / live /.test(` ${m[5]} `);
 			const only = (m[5].match(/ ?only (\S+)/) || [])[1] || '';
-			const dots = m[7].split(' ').map((p) => ({ pt: ctx.project.point(zone, ...p.split(',').map(Number), live ? 'l' : 'e') }));
+			const kinds = ((m[5].match(/ ?nodes "([^"]+)"/) || [])[1] || '').split(',').filter(Boolean);
+			const poly = m[6].split(' ').map((p) => p.split(',').map(Number));
+			let pts = [];
+			const z = table.maps[zone];
+			for (const k of kinds) {
+				const spawns = z && z.kinds[k] ? z.kinds[k].pts.split(' ').map((s) => s.split(',').map(Number)) : [];
+				for (const [x, y] of spawns) {
+					const pt = ctx.project.point(zone, x, y, z.f || 'e');
+					const own = live ? [x, y] : [pt.x, pt.y];
+					if (inside(poly, own[0], own[1])) pts.push({ pt });
+				}
+			}
+			if (!kinds.length) {
+				const mx = poly.reduce((s, p) => s + p[0], 0) / poly.length;
+				const my = poly.reduce((s, p) => s + p[1], 0) / poly.length;
+				pts = poly.map(([x, y]) => ({ pt: ctx.project.point(zone, (x + mx) / 2, (y + my) / 2, live ? 'l' : 'e') }));
+			}
+			if (!pts.length) {
+				bad.push(`${file} ${m[1]} "${m[2]}": none of its nodes (${kinds.join(', ')}) inside its outline`);
+				continue;
+			}
 			const sides = (only.match(/\b(Alliance|Horde)\b/g) || []).filter((s, i, a) => a.indexOf(s) === i);
 			for (const f of sides.length ? sides : ['Alliance', 'Horde']) {
-				const lv = pointLevels(ctx, zone, dots, f);
+				const lv = pointLevels(ctx, zone, pts, f);
 				const over = lv.filter((l) => l === null || l > Number(m[4])).length;
-				if (lv.includes(null) || over > dots.length * (1 - DEFAULTS.levelShare) + 1) bad.push(`${file} ${m[1]} "${m[2]}" (${f}): lvl ${m[4]}, nodes ${lv.join(',')}`);
+				if (lv.includes(null) || over > pts.length * (1 - DEFAULTS.levelShare) + 1) bad.push(`${file} ${m[1]} "${m[2]}" (${f}): lvl ${m[4]}, nodes ${lv.join(',')}`);
 			}
 		}
 	}
@@ -552,7 +585,10 @@ test('Mulgore and Durotar offer several copper areas: Red Cloud Mesa first for a
 	const of = (zone) => first.areas.filter((l) => l.zone === zone && l.factions.includes('Horde'));
 	const mulgore = of(1412).filter((l) => l.area.level <= 3);
 	assert.ok(mulgore.length >= 2, `Mulgore at 3: ${mulgore.map((l) => l.area.name)}`);
-	assert.ok(mulgore.reduce((s, l) => s + l.area.up, 0) >= 12, 'more than one small cluster');
+	// A zone's nodes up at once are the server's pool: the merged spawn sources add points but keep that number
+	// (nodes.js), so it spreads over Mulgore's 323 known Copper Vein spawns. The level-3 areas hold about 10 up
+	// together (14 when 132 spawns carried the same number): still more than one small cluster.
+	assert.ok(mulgore.reduce((s, l) => s + l.area.up, 0) >= 9, 'more than one small cluster');
 	assert.ok(mulgore.some((l) => l.area.name === 'Red Cloud Mesa'));
 	const durotar = of(1411).filter((l) => !l.starter);
 	assert.ok(durotar.length >= 2, `Durotar beyond the Valley: ${durotar.map((l) => l.area.name)}`);
