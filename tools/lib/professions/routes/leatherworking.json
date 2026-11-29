@@ -81,7 +81,7 @@
 			"title": "Choose your specialisation",
 			"at": 225,
 			"skip": "Not now",
-			"note": "Its quest makes it final; only unlearning undoes it.",
+			"note": "Final once you finish its quest. Unlearning Leatherworking resets it.",
 			"options": [
 				{
 					"spell": 10656, "gives": "Mail for hunters and shamans", "npc": {"Alliance": 7866, "Horde": 7867},
