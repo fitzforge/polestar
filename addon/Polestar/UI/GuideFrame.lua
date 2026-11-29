@@ -599,7 +599,8 @@ GF.Part(function(GF)
 		if item and (t == "collect" or t == "buy" or t == "auction" or t == "use" or t == "equip") then
 			return C.ItemIcon and C.ItemIcon(item) or nil
 		end
-		if (t == "cast" or t == "buff") and type(goal.spell) == "number" then return C.SpellIcon and C.SpellIcon(goal.spell) or nil end
+		-- A cast, an aura, or a specialisation to pick: the spell's own icon.
+		if (t == "cast" or t == "buff" or t == "spec") and type(goal.spell) == "number" then return C.SpellIcon and C.SpellIcon(goal.spell) or nil end
 		-- A rank row ("Learn Journeyman Mining") wears the trainer glyph (the verb's): the profession's icon is the
 		-- skill line's alone.
 		if t == "goto" then return GF.StationArt(goal) end
