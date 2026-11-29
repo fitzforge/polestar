@@ -2790,6 +2790,13 @@ fn resolve_when(list: &V, zone_id: &V, levels: Option<(f64, f64)>, sides: &dyn F
 			"knows" | "buff" => {
 				w.set("spell", p.get("spell"));
 			}
+			"spec" => {
+				w.set("spell", p.get("spell"));
+				match spec_spells(&p.get("spell")) {
+					Some(list) => w.set("specs", list),
+					None => r.err(&ln, format!("spell {} is no profession specialisation; `spec` takes {}", p.get("spell"), spec_choices()), None),
+				}
+			}
 			"rep" => {
 				// The engine reads a standing by faction id: a name must be one the data knows.
 				let where_ = if data.has_factions { "" } else { " (factions.json missing)" };
@@ -2905,6 +2912,7 @@ fn resolve_when(list: &V, zone_id: &V, levels: Option<(f64, f64)>, sides: &dyn F
 					}
 				}
 				"knows" => "spell",
+				"spec" => "specialisation",
 				"taxi" => "flight path",
 				_ => "place",
 			};
@@ -2913,6 +2921,20 @@ fn resolve_when(list: &V, zone_id: &V, levels: Option<(f64, f64)>, sides: &dyn F
 		}
 	}
 	out.into()
+}
+
+/// The spells of the specialisation choice `spell` is one of (crate::when::SPECS), ascending: what a `spec` goal
+/// or predicate carries as `specs`, the engine's key for the player's pick. None for a spell that is none.
+fn spec_spells(spell: &V) -> Option<V> {
+	let list = crate::when::spec_list(spell.num())?;
+	let mut ids: Vec<u32> = list.iter().map(|(s, _)| *s).collect();
+	ids.sort_unstable();
+	Some(ids.into_iter().map(|s| V::from(f64::from(s))).collect::<Vec<V>>().into())
+}
+
+/// "9788 (Armorsmith), 9787 (Weaponsmith), ...": every specialisation spell, for the error on any other.
+fn spec_choices() -> String {
+	crate::when::SPECS.iter().flat_map(|l| l.iter()).map(|(s, n)| format!("{s} ({n})")).collect::<Vec<_>>().join(", ")
 }
 
 fn objective_for(q: &V, kind: Option<&str>, id: &V) -> Option<usize> {
@@ -3799,6 +3821,25 @@ fn resolve_goal(g: &V, zone_map: &V, prev: &V, r: &mut R, ctx: &Ctx) -> V {
 				}
 				goal.set("spell", g.get("spell"));
 				goal.set("spellName", or_undef(name));
+			}
+			"spec" => {
+				// A specialisation to pick: one of crate::when::SPECS, named as the client names it; `npc` who
+				// starts it (the row's Guide me).
+				goal.set("spell", g.get("spell"));
+				let found = crate::when::spec_list(g.get("spell").num()).and_then(|l| l.iter().find(|(s, _)| f64::from(*s) == g.get("spell").num()));
+				match (found, spec_spells(&g.get("spell"))) {
+					(Some((_, name)), Some(list)) => {
+						goal.set("spellName", if g.get("spellName").truthy() { g.get("spellName") } else { (*name).into() });
+						goal.set("specs", list);
+					}
+					_ => r.err(&ln, format!("spell {} is no profession specialisation; `spec` takes {}", g.get("spell"), spec_choices()), None),
+				}
+				if !g.get("npc").is_undef() {
+					goal.set("npc", g.get("npc"));
+					set_if(&goal, "npcName", optional_name(r, "npc", &g.get("npc")));
+					candidates = vec![cand("npc", g.get("npc"))];
+					check_kinds = Some(candidates.clone());
+				}
 			}
 			"learn" | "craft" => {
 				let found = data.recipe(&g.get("spell"));

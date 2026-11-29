@@ -67,7 +67,7 @@ pub const STEP_KEYS: [&str; 11] = ["zone", "only", "tip", "image", "when", "labe
 
 // COMMON = text optional only group either (`either`: one of a set in its step); COORDS = at map r frame (`frame` = the `era` / `live` modifiers).
 /// The modifiers each verb takes, in the JS object's order (VERBS is the verbs in this order).
-pub const MODS: [(&str, &[&str]); 36] = [
+pub const MODS: [(&str, &[&str]); 37] = [
 	("accept", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame", "npc", "object", "item", "lvl"]),
 	// `reward`/`choose`/`xp`/`money`: what the turn-in pays, shown on the goal.
 	// `direct`: handed in straight from the NPC's window, with no accept.
@@ -111,6 +111,8 @@ pub const MODS: [(&str, &[&str]); 36] = [
 	// `skill <Profession> <N> nearest`: the step's `goto` points are its places; the arrow takes the nearest (#2529).
 	("skill", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame", "nearest"]),
 	("learn", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame", "npc", "item", "nearest"]),
+	// `spec <spellId>`: a profession specialisation the player picks (a row of the guide window); `npc`: who starts it.
+	("spec", &["text", "optional", "only", "either", "at", "map", "r", "frame", "npc"]),
 	// `cast <spellId> ["Name"]`: the player casts that spell while the goal is open.
 	("cast", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame"]),
 	("craft", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame", "count", "until"]),
@@ -123,9 +125,9 @@ pub const MODS: [(&str, &[&str]); 36] = [
 	("wait", &["text", "optional", "only"]),
 ];
 /// Object.keys(MODS).
-pub const VERBS: [&str; 36] = [
+pub const VERBS: [&str; 37] = [
 	"accept", "turnin", "complete", "abandon", "destroy", "deposit", "equip", "kill", "collect", "goto", "talk", "interact", "use", "sethome", "hearth", "die", "getfp", "fly", "enter", "train",
-	"buy", "auction", "vendor", "level", "money", "task", "note", "skill", "learn", "cast", "craft", "buff", "rep", "explore", "achieve", "wait",
+	"buy", "auction", "vendor", "level", "money", "task", "note", "skill", "learn", "spec", "cast", "craft", "buff", "rep", "explore", "achieve", "wait",
 ];
 
 /// `MODS[verb]` (own properties only).
@@ -1454,7 +1456,7 @@ fn parse_positional(verb: &str, goal: &V, toks: &[Tok], line: &[u16], lex: &Lex,
 				}
 			}
 		}
-		"learn" | "craft" | "buff" | "cast" => {
+		"learn" | "craft" | "buff" | "cast" | "spec" => {
 			if t.is_none() {
 				fail!(format!("`{verb}` needs a spell id"));
 			}

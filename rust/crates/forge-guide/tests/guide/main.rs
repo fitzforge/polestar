@@ -31,6 +31,7 @@ mod dsl_shared_candidates;
 mod dsl_skill_nearest;
 mod dsl_skipto;
 mod dsl_smart;
+mod dsl_spec;
 mod dsl_upto;
 mod dsl_validate;
 mod dsl_verbs;
