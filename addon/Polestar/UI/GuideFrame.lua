@@ -44,7 +44,7 @@
 --
 -- What a window draws is one small interface (GF.CONTENT): the Engine's read
 -- API it draws a step from (GetGuide, GetTabs, GetStepIndex, GetLiveStep,
--- GetStepCount, GetStepView, StepNumber, StepTotal, GetProgress, GetAlong,
+-- GetStepCount, GetStepView, StepNumber, StepTotal, StepPasses, GetProgress, GetAlong,
 -- GetWhileHereList, LeftOutHere; a gate, notice or action it lacks is nothing to show or
 -- do) and the lines other modules work out from it: Pace() (Core/Levels.lua),
 -- XPStats() and RestParts() (QoL), Target() (where the
@@ -274,7 +274,7 @@ GF.Part(function(GF)
 	-- then; it comes back when more are (this session).
 	GF.offRouteClosed = nil
 	GF.CONTENT = { "GetGuide", "GetTabs", "GetStepIndex", "GetLiveStep", "GetStepCount", "GetStepView", "StepNumber", "StepTotal",
-		"GetProgress", "GetAlong", "GetWhileHereList", "LeftOutHere", "Pace", "XPStats", "RestParts", "Target" }
+		"StepPasses", "GetProgress", "GetAlong", "GetWhileHereList", "LeftOutHere", "Pace", "XPStats", "RestParts", "Target" }
 	local DERIVED = GF.live and {
 		Pace = function()
 			local Lv = ns.Levels
@@ -2683,8 +2683,10 @@ GF.Part(function(GF)
 		local count = E.GetStepCount and E.GetStepCount() or 0
 		for s = index + 1, count do
 			local v = E.GetStepView(s, true)
-			-- An along step never holds the route: "Then:" names the next step that does.
-			if v and v.status ~= "na" and not v.along and not UI.StepHidden(s, E) then
+			-- An along step never holds the route: "Then:" names the next step that does. Nor does one the character
+			-- already meets ("Reach level 20" at 27, a rank trained, the items in the bags): the route passes over it
+			-- when it gets there (Engine.StepPasses), so it is never the step named.
+			if v and v.status ~= "na" and not v.along and not UI.StepHidden(s, E) and not (E.StepPasses and E.StepPasses(s)) then
 				-- A profession guide's next step is named by what it does ("Next step: Learn Smelt Tin"), its title
 				-- before the " · " where-part: its trainer's or vendor's name alone says nothing to a first-timer. Its
 				-- action alone, as its row says it: no "until 25", no count ("Next step: Craft Rough Sharpening

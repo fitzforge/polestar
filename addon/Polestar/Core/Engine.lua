@@ -7369,6 +7369,17 @@ local function stepStatusOf(s)
 	return "skipped"
 end
 
+-- Whether the route passes over step i when it gets there: it applies and is already done for the character (its
+-- level reached, its skill or item had, its rank trained: stepDone, what moving on uses), or the player skipped it.
+-- The window's "Next step:" names the first step after the live one that does not.
+function Engine.StepPasses(i)
+	if not guide or type(i) ~= "number" or not guide.steps[i] then return false end
+	local step = guide.steps[i]
+	if not stepApplies(step) then return true end
+	if not player then refreshPlayer() end
+	return isSkipped(i) or stepDone(i) or false
+end
+
 ---------------------------------------------------------------------------
 -- Waypoint and goto arrival
 ---------------------------------------------------------------------------
