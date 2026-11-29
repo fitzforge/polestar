@@ -2598,7 +2598,8 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   (`behavior.whileHereSound`, `Media/Sounds/while-here.ogg`, our own
   synthesized file, `tools/sounds/while-here-chime.py`, on the SFX channel, at least 5 s apart so several at once chime once; a line already up never chimes again). Nav/Layers
   draws each line's mark and spawn areas in the accent on both surfaces (layers
-  `nav.here`, an edge layer, and `nav.hereAreas`; a hand-in line none) until the arrow leads
+  `nav.here`, an edge layer, and `nav.hereAreas`; a hand-in line no mark, only its NPC's spawn areas, the circle
+  of one who walks about, #3019) until the arrow leads
   there; each mark carries its line's `appeared` as its Pins `ping`, so it
   pings once on the minimap as the line appears. The quest item button falls back to its item
   (QoL/Buttons `ChooseQuestItem`). The target button names the lines' kill
