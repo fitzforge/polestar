@@ -4143,7 +4143,7 @@ function Own.applyArea(goal, c)
 	if Own.areaOn[goal] == c then return end
 	Own.areaOn[goal] = c
 	Own.areaEntries[goal] = nil
-	if ns.Fire then ns.Fire("AREA_CHANGED") end
+	Own.areaChanged()
 end
 
 -- The player's pick of an area (Engine.PickArea), kept per character, guide and step (CharState `areaPicks`):
@@ -4409,7 +4409,7 @@ function Own.areaTick(goal, pc, px, py)
 		Own.areaLured[goal] = lured
 		changed = true
 	end
-	if changed then ns.Fire("AREA_CHANGED", state and "state" or nil) end
+	if changed then Own.areaChanged(state and "state" or nil) end
 	return again or changed
 end
 
@@ -7165,7 +7165,10 @@ end
 -- group index). Goals that do not apply to the character never split a
 -- group: they join the group around them.
 local function stepGroups(s)
-	local goals = guide.steps[s].goals
+	-- A step the loaded guide does not have: no groups (never another tab's step number on this guide).
+	local step = guide.steps[s]
+	if not step then return {}, nil, {} end
+	local goals = step.goals
 	local groups, groupOf = {}, {}
 	local cur, held
 	local function add(grp, g)
@@ -9124,7 +9127,9 @@ end
 -- Tabs. Each open guide is a tab with its own step state. The locals at the
 -- top (guide, current, computed, pin, ...) hold one tab's state at a time,
 -- the "loaded" tab; at rest that is always the active tab. Work on another
--- tab loads it with use(tab) and switches back with useActive().
+-- tab loads it with use(tab) and switches back with useActive(); a reader
+-- that may run while another tab is loaded (a view, a listener) switches back
+-- to the tab it found loaded.
 ---------------------------------------------------------------------------
 
 local MAX_TABS = 6
@@ -9185,6 +9190,27 @@ local function use(tab)
 end
 
 local function useActive() use(tabs[activeIndex]) end
+
+-- AREA_CHANGED (an area goal's pick, or what its area gives, changed). Its listeners read the active tab and walk
+-- every tab (the map layers' Engine.TabNodeWants), so while another tab is loaded (evaluate's pass over a
+-- background tab, Engine.OtherTabPlaces reading one) it waits for the next frame: fired there, a listener drew that
+-- tab as the active one and left the active tab loaded under the caller, which went on with its own step numbers
+-- (a background gathering guide's step number on Free mode's four steps, in stepGroups).
+function Own.areaChanged(what)
+	if not ns.Fire then return end
+	if loaded == nil or loaded == tabs[activeIndex] then
+		ns.Fire("AREA_CHANGED", what)
+		return
+	end
+	local queued = Own.areaQueued
+	Own.areaQueued = (queued == true or what ~= "state") and true or "state"
+	if queued then return end
+	ns.After(0, function()
+		local q = Own.areaQueued
+		Own.areaQueued = nil
+		ns.Fire("AREA_CHANGED", q == "state" and "state" or nil)
+	end)
+end
 
 local function tabIndexOf(id)
 	sync()
@@ -10601,6 +10627,7 @@ end
 -- the guide menu); left out otherwise, as the tab strip's every repaint and
 -- TABS_CHANGED after each step change have no use for them.
 function Engine.GetTabs(counts)
+	local was = loaded
 	sync()
 	if not player and #tabs > 0 then refreshPlayer() end
 	local out = {}
@@ -10617,7 +10644,7 @@ function Engine.GetTabs(counts)
 			stepNumber = t.current and (Engine.StepNumberOf(g, t.current)) or nil, stepTotal = Engine.StepTotalOf(g),
 		}
 	end
-	useActive()
+	use(was or tabs[activeIndex])
 	return out, activeIndex
 end
 
@@ -10626,6 +10653,7 @@ end
 -- x, y, f }, in tab order; a complete tab or a step with no place is left
 -- out (the other-tab card, UI/OtherTab.lua).
 function Engine.OtherTabPlaces()
+	local was = loaded
 	sync()
 	local out = {}
 	for i = 1, #tabs do
@@ -10644,7 +10672,7 @@ function Engine.OtherTabPlaces()
 			end
 		end
 	end
-	useActive()
+	use(was or tabs[activeIndex])
 	return out
 end
 
@@ -10908,6 +10936,7 @@ function Own.needsArrival()
 end
 
 local function updateTicker()
+	local was = loaded
 	local need = false
 	for i = 1, #tabs do
 		use(tabs[i])
@@ -10916,7 +10945,7 @@ local function updateTicker()
 			break
 		end
 	end
-	useActive()
+	use(was or tabs[activeIndex])
 	-- A gathering area as the waypoint: in or out of it, its gathers, mined out, the way in (Own.areaTick).
 	if not need then need = Spots.waypointGoal() ~= nil or (waypoint ~= nil and waypoint.areaCand ~= nil) or (guide ~= nil and current ~= nil and Own.nearPick[guide.steps[current]] ~= nil) or (waypoint ~= nil and waypoint.via ~= nil) end
 	-- A build of the While-here candidates queued for the next frame
@@ -11680,13 +11709,14 @@ end
 -- after the Wetlands). -> steps, title as Engine.GuideTrainStop
 function Own.routeTrainStop()
 	local steps, title = Engine.GuideTrainStop()
+	local was = loaded
 	if steps or not guide or Own.leveling(guide) then return steps, title end
 	for i = 1, #tabs do
 		local t = tabs[i]
 		if i ~= activeIndex and t.guide and Own.leveling(t.guide) then
 			use(t)
 			local ok, s, ti = pcall(Engine.GuideTrainStop)
-			useActive()
+			use(was or tabs[activeIndex])
 			if ok and s then return s, ti end
 		end
 	end
@@ -12908,10 +12938,11 @@ function Engine.GetGuideState(id)
 	local done, total
 	local finished = completedFired[id]
 	if open then
+		local was = loaded
 		use(tabs[open])
 		done, total = progressLoaded()
 		finished = finished or (computed == nil and not Engine.SkippedOut())
-		useActive()
+		use(was or tabs[activeIndex])
 	else
 		local s = ns.CharState()
 		local saved, ends = s.guideDone, s.guideEnds
@@ -20438,6 +20469,7 @@ end
 -- Every open tab's (active or not) current step's marker wants, in tab order: { { guideId, wants = { … } }, … }; a
 -- tab whose step gathers nothing is left out. The node spawn markers show these for every gathering tab at once.
 function Engine.TabNodeWants()
+	local was = loaded
 	sync()
 	if not player and #tabs > 0 then refreshPlayer() end
 	local out = {}
@@ -20447,7 +20479,7 @@ function Engine.TabNodeWants()
 		local wants = t.current and Own.stepNodeWants(t.current) or {}
 		if wants[1] then out[#out + 1] = { guideId = t.guide.id, wants = wants } end
 	end
-	useActive()
+	use(was or tabs[activeIndex])
 	return out
 end
 
@@ -21241,6 +21273,7 @@ end
 -- Whether a step of an open tab's guide hands quest q in for the character
 -- (any step, one the live step passed too), not skipped there.
 function Own.openGuidesHandIn(q)
+	local was = loaded
 	local found = false
 	for i = 1, #tabs do
 		use(tabs[i])
@@ -21252,7 +21285,7 @@ function Own.openGuidesHandIn(q)
 		end
 		if found then break end
 	end
-	useActive()
+	use(was or tabs[activeIndex])
 	return found
 end
 
