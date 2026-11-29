@@ -809,9 +809,12 @@ function renderPair(ctx, pair) {
 			}
 			when = b.when.length ? b.when : null;
 			// A specialisation's steps stand as the crafting guide writes them (its gets with their gathering ways): the
-			// blend's stretches, gathering ranks and catch-ups follow the route's own crafts, which every player does.
+			// blend's stretches, gathering ranks and catch-ups follow the route's own crafts, which every player does. A
+			// get of what the pair's gathering profession gathers (ore, stone, the bars smelted from them) keeps its
+			// gathering way and drops the Auction House's, as the route's own gets do.
 			if (/^spec/.test(b.way || '')) {
-				out.push('', ...b.lines);
+				const own = b.kind === 'get' && b.items.some((it) => partner(it.item)) && b.lines.some((l) => /^ {2}collect .* gather /.test(l));
+				out.push('', ...(own ? b.lines.filter((l) => !/^ {2}auction /.test(l)) : b.lines));
 				return;
 			}
 			if (b.kind === 'get') {

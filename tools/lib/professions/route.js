@@ -967,7 +967,21 @@ function routeGuide(name, data, opts = {}) {
 			step('quest', `Hand in ${quest.title}`, opt(sideOf(quest), { lines: [`  turnin ${e.turnin}${quest.direct ? ' direct' : ''}`] }));
 		} else if (e.complete !== undefined) {
 			const quest = q(e.complete);
-			step('quest', `Complete ${quest.title}`, opt(sideOf(quest), { lines: [`  complete ${e.complete}`] }));
+			// An objective that drops from a dungeon's boss (the weapon masters' quests) leads to the dungeon's door: the
+			// entrance on a zone map players use most (instances.json), as a dungeon trainer's step does.
+			let at = '';
+			for (const ob of quest.objectives || []) {
+				if (at || ob.type !== 'item') continue;
+				for (const n of Object.keys(((data.items || {})[ob.id] || {}).drops?.npc || {})) {
+					const inst = (data.instances || {})[(((data.npcs || {})[n] || {}).instances || [])[0]];
+					const door = ((inst && inst.entrances) || []).filter((d) => d.map !== 1414 && d.map !== 1415).sort((a, b) => b.n - a.n)[0];
+					if (door) {
+						at = ` @${door.x},${door.y} map ${door.map}`;
+						break;
+					}
+				}
+			}
+			step('quest', `Complete ${quest.title}`, opt(sideOf(quest), { lines: [`  complete ${e.complete}${at}`] }));
 		} else if (e.use !== undefined) {
 			step('quest', `Use ${itemName(e.use)}`, opt(sideOf(q(e.quest)), { lines: [`  use ${e.use} quest ${e.quest}.1`] }));
 		} else if (e.level !== undefined) {
