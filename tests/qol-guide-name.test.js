@@ -131,6 +131,25 @@ test('guide name: kills and collect sources use mob marks; all NPC verbs use NPC
 	assert.equal(out[11], '/cleartarget [nocombat][dead]\n/targetexact Chosen NPC\n/cleartarget [dead]');
 });
 
+test('mark icon None: that kind goes unmarked, the other keeps its icon; a mixed list keeps the other line alone', () => {
+	const out = run(`
+		set("markTarget", true)
+		set("markMob", "none")
+		set("markNpc", "4")
+		emit({ B.MarkLine("mob") == nil, B.MarkLine("npc"), B.MixedMarkLines() })
+		emit(B.GuideNameMacro({ t = "kill", npcName = "Wolf" }):find("/tm", 1, true) == nil)
+		set("markMob", "8")
+		set("markNpc", "none")
+		emit({ B.MarkLine("mob"), B.MarkLine("npc") == nil, B.MixedMarkLines() })
+		set("markMob", "none")
+		emit({ B.MixedMarkLines() == nil, B.AdvanceMark("mob") })
+	`);
+	assert.deepEqual(out[0], [true, '/tm [@target,exists,nodead,nocombat][@target,noharm,nodead] !4', '/tm [@target,noharm,nodead] !4']);
+	assert.equal(out[1], true, 'a kill target gets no mark');
+	assert.deepEqual(out[2], ['/tm [@target,harm,nodead] !8', true, '/tm [@target,harm,nodead] !8']);
+	assert.deepEqual(out[3], [true, false]);
+});
+
 test('mark cycle: guide names, target button and step key advance together without losing name cycles', () => {
 	const out = run(`
 		set("targetSimple", true) -- the target button's own name cycle
