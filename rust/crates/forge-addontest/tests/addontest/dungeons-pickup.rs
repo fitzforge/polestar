@@ -315,7 +315,7 @@ emit({ take = take, carried = carried, title = def.title, steps = describe(def),
 	assert_eq!(out["steps"], json!(from_undercity()));
 	assert_eq!(out["note"], "In your log already: “The Book of Ur”");
 	assert_eq!(out["entrance"], json!([1421, 44.8, 67.8, "Shadowfang Keep"]), "the dungeon's name: the window reads it as Enter Shadowfang Keep");
-	assert_eq!(out["after"], "After the run: choose Hand in the quests at the end of this guide or on the dungeon's page.");
+	assert_eq!(out["after"], "After the run: Hand in the quests");
 }
 
 // The pick-up guide's last step in the real guide window (the whole addon): a dungeon guide (kind "dungeon",
@@ -368,7 +368,7 @@ emit({ step = E.GetStepIndex(), count = E.GetStepCount(), header = view.goals[2]
 	assert_eq!(out["group"], false, "no group row: {out}");
 	assert_eq!(out["chip"], false, "no range chip or group facts under the name: {out}");
 	assert_eq!(out["pickups"], false, "no pick-ups region: {out}");
-	assert!(out["outside"].as_array().unwrap().iter().any(|r| r["text"] == "After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."), "{out}");
+	assert!(out["outside"].as_array().unwrap().iter().any(|r| r["text"] == "After the run: Hand in the quests"), "{out}");
 }
 
 #[test]
@@ -2853,12 +2853,12 @@ emit({ steps = describe(def), notes = notes, accepts = accepts, groups = groups,
 		json!([false, false, false, false, false, "In your log already: “The Book of Ur”"]),
 		"the steps' own notes (their folded tips) keep only what they had; the entrance its own (#1591)"
 	);
-	// The count reads as the guide's makeup, never as progress: "Prerequisite quests: 7 of 10 steps" was read as
-	// "you are at step 7" (#2709).
+	// One short why, no counts: "Prerequisite quests: 7 of 10 steps" was read as "you are at step 7" (#2709), and a
+	// count inline in a line is never shown (DesignCrit045 D6).
 	let head = |v: &Value| {
 		let s = v.as_str().unwrap_or_default().to_string();
-		let rest = s.strip_prefix("3 of this guide's 6 steps are prerequisite quests (about ").unwrap_or_else(|| panic!("the count first: {s}"));
-		let (time, tail) = rest.split_once("). ").unwrap_or_else(|| panic!("then the time: {s}"));
+		let rest = s.strip_prefix("Prerequisite quests first, about ").unwrap_or_else(|| panic!("what the way starts with: {s}"));
+		let (time, tail) = rest.split_once(". ").unwrap_or_else(|| panic!("then the time: {s}"));
 		assert!(time.ends_with(" min") && time.split(' ').next().unwrap().parse::<u32>().is_ok_and(|m| m >= 5 && m % 5 == 0), "about whole 5 minutes: {s}");
 		tail.to_string()
 	};
@@ -3783,8 +3783,8 @@ stub.world.addItem(8200, 1)
 emit(lines())"#);
 	let out = run(&own, &script, Opts::default());
 	assert_eq!(out[0]["via"], "drop:8201@9080", "the page's step: the via item's drop");
-	assert_eq!(out[0]["lines"], json!(["Summoning Mallet: Use the Plain Mallet at the altar.", "After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."]));
-	assert_eq!(out[1], json!(["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."]), "carried: no line");
+	assert_eq!(out[0]["lines"], json!(["Summoning Mallet: Use the Plain Mallet at the altar.", "After the run: Hand in the quests"]));
+	assert_eq!(out[1], json!(["After the run: Hand in the quests"]), "carried: no line");
 }
 
 // #558 (Blackrock Depths' pick-up guide): Franclorn Forgewright gives Dark Iron Legacy and takes it back, and only a

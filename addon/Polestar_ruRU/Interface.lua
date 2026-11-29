@@ -2180,7 +2180,6 @@ L["Dungeons are turned off (Settings > Discovery > Lookup)."] = "Подземе�
 -- Dungeons/Pickup.lua
 L["Quest giver"] = "Дающий задание"
 L["In your log already: %s"] = "Уже в журнале: %s"
-L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] = "После прохождения: выберите «Сдать задания» в конце этого руководства или на странице подземелья."
 L["%s: pick up the quests"] = "%s: взять задания"
 L["Pick up the quests from level %d"] = "Взять задания с уровня %d"
 L["Pick up the quests (%d now · %d at level %d)"] = "Взять задания (%d сейчас · %d на уровне %d)"
@@ -2192,7 +2191,8 @@ L["Level %d: you can take %s now. Its giver is marked on your map; pick up the q
 L["Leads to %s."] = "Ведет к %s."
 L["Needed for %s."] = "Нужно для %s."
 L["%s offers one of these a week: take it if it is this week's."] = "%s выдаёт одно из этих заданий в неделю: возьмите его, если оно на этой неделе."
-L["%d of this guide's %d steps are prerequisite quests (about %s)."] = "%d из %d шагов этого руководства — предварительные задания (примерно %s)."
+L["After the run: Hand in the quests"] = "После подземелья: сдать задания"
+L["Prerequisite quests first, about %s."] = "Сначала предварительные задания, примерно %s."
 
 -- Dungeons/Handin.lua
 L["Not finished yet: %s"] = "Еще не выполнено: %s"
@@ -2397,7 +2397,6 @@ L["Finish %s first: the guide picks up by itself then."] = "Сначала за�
 L["Guide complete"] = "Гайд завершен"
 L["Choose where to level next."] = "Выберите, где качаться дальше."
 L["Choose your path"] = "Выберите путь"
-L["After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there."] = "После прохождения: гайд к местам сдачи заданий подземелья и последующим заданиям."
 L["Hand in the quests"] = "Сдать задания"
 L["Up next"] = "Далее"
 L["Continue"] = "Продолжить"
@@ -2603,6 +2602,9 @@ L["Pick up quests and Free mode leads you to them."] = "Возьмите зад�
 -- L["+1 more step left out"] = ""
 -- L["+%d more steps left out"] = ""
 -- L["Points the arrow at every quest ready to hand in."] = ""
+L["Return to %s"] = "Вернуться к %s"
+L["Quests picked up"] = "Задания взяты"
+L["After the run: hand them in and take the follow-ups."] = "После подземелья: сдайте их и возьмите продолжения."
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "Подъемник до %s"
@@ -6168,12 +6170,9 @@ L["Turn Free mode off on its Main page or from the guide window's menu: the arro
 
 -- UI/GuideFrameKindDungeon.lua
 L["Level %d: come back at %d"] = "Уровень %d: возвращайтесь на %d"
-L["Needs %s"] = "Нужно: %s"
 L["A guide to the key or attunement you still need, ending at the entrance."] = "Руководство по ключу или допуску, которые вам ещё нужны, до самого входа."
-L["1 of this dungeon's quests is left out because you skipped it"] = "1 задание этого подземелья исключено, потому что вы его пропустили"
-L["%d of this dungeon's quests are left out because you skipped them"] = "Заданий этого подземелья исключено: %d, потому что вы их пропустили"
 L["Review"] = "Посмотреть"
-L["instances this hour: %d of %d"] = "подземелий за час: %d из %d"
+L["Left out: you skipped them"] = "Пропущено: вы их пропустили"
 
 -- UI/DungeonTracker.lua
 L["%d / %d bosses"] = "Боссы: %d / %d"
@@ -6224,6 +6223,7 @@ L["%s to %s  \194\183  about %d turn-ins"] = "%s до: %s  \194\183  приме�
 L["+%d each"] = "+%d за раз"
 L["+%d once"] = "+%d один раз"
 L["+%d reputation"] = "+%d репутации"
+L["A long farm: bought instead"] = "Долгая добыча: покупается"
 L["More reputation"] = "Еще репутация"
 L["Next turn-in: %d more %s"] = "Следующая сдача: еще %d: %s"
 L["Open list"] = "Открыть список"
@@ -6284,6 +6284,17 @@ L["Disenchants into: %s"] = "Распыление даёт: %s"
 -- UI/QuestLinks.lua
 -- L["Start quest guide"] = ""
 -- L["Click to show quest guide actions."] = ""
+
+-- Layouts/Atlas/Atlas.lua
+-- L["Get ahead, if possible"] = ""
+-- L["Still open from steps you have passed"] = ""
+-- L["1 quest off-guide"] = ""
+-- L["%d quests off-guide"] = ""
+-- L["View"] = ""
+-- L["Training due"] = ""
+-- L["New spells at your class trainer"] = ""
+-- L["Optional objectives during this step"] = ""
+-- L["Class quest"] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Назад к %s"
@@ -6736,3 +6747,12 @@ L["Disenchants into: %s"] = "Распыление даёт: %s"
 -- L["Skin it"] = "Снять шкуру"
 -- L["Free mode is on · following 1 quest"] = "Свободный режим включен · 1 задание в маршруте"
 -- L["Free mode is on · following %d quests"] = "Свободный режим включен · заданий в маршруте: %d"
+-- L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] = "После прохождения: выберите «Сдать задания» в конце этого руководства или на странице подземелья."
+-- L["%d of this guide's %d steps are prerequisite quests (about %s)."] = "%d из %d шагов этого руководства — предварительные задания (примерно %s)."
+-- L["After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there."] = "После прохождения: гайд к местам сдачи заданий подземелья и последующим заданиям."
+-- L["Needs %s"] = "Нужно: %s"
+-- L["1 of this dungeon's quests is left out because you skipped it"] = "1 задание этого подземелья исключено, потому что вы его пропустили"
+-- L["%d of this dungeon's quests are left out because you skipped them"] = "Заданий этого подземелья исключено: %d, потому что вы их пропустили"
+-- L["instances this hour: %d of %d"] = "подземелий за час: %d из %d"
+-- L["Expert"] = "Эксперт"
+-- L["Green"] = "Зеленый"

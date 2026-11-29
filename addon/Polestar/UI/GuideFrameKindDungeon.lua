@@ -9,8 +9,8 @@
 --   ready     one line, only while the character is under the dungeon's floor:
 --             "Level 15: come back at 18"
 --   skipped   one line, only while the plan leaves out a quest the player skipped (or whose
---             chain's start they skipped): "2 of this dungeon's quests are left out because you
---             skipped them", Review opening the list, each quest with its Unskip it
+--             chain's start they skipped): "Left out: you skipped them", their count in the count
+--             column, Review opening the list, each quest (the quest glyph) with its Unskip it
 --   (step)    the step's own header and goal rows, as the leveling view shows
 --             them (GF.REGIONS' "step"): a prerequisite's accept and kills, a
 --             page quest's work out in the world (Dungeons.OutsideWork), the key
@@ -157,8 +157,6 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- skipped
 	---------------------------------------------------------------------------
 
-	local function plural(n, one, many) return n == 1 and one or format(many, n) end
-
 	-- Brings a quest back (Engine.SkipQuest off: the quest itself, or the skipped start of its chain), and
 	-- builds the dungeon's pick-up guide again where it is the open one: the quest's steps are in it.
 	local function unskip(r)
@@ -171,9 +169,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		GF.Update()
 	end
 
-	-- One line while the plan leaves out a quest the player skipped: "2 of this dungeon's quests are left out
-	-- because you skipped them" and Review, which opens the list (kept by the window, folded on a new dungeon):
-	-- each quest, what it comes after when its chain's start is the skip, and Unskip it.
+	-- One line while the plan leaves out a quest the player skipped: "Left out: you skipped them", how many
+	-- in the right-hand count column, and Review, which opens the list (kept by the window, folded on a new
+	-- dungeon): each quest, what it comes after when its chain's start is the skip, and Unskip it.
 	GF.RegisterRegion("skipped", {
 		build = function(parent)
 			local f = CreateFrame("Frame", nil, parent)
@@ -183,6 +181,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			h.Text = W.Text(h, "goal", "text")
 			h.Text:SetWordWrap(true)
 			h.Right = W.Text(h, "label", "accent")
+			h.Count = W.Text(h, "number", "textMuted")
+			h.Count:SetJustifyH("RIGHT")
 			h.Chevron = W.Tex(h, "ARTWORK", nil, "textMuted")
 			W.Hover(h, 0.7)
 			h:SetScript("OnClick", function() f.psOpen = not f.psOpen; GF.Update() end)
@@ -194,7 +194,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			if f.psKey ~= m.key then f.psKey, f.psOpen = m.key, false end
 			local h = f.Head
 			glyph(h, "skip", "textMuted")
-			h.Text:SetText(plural(m.count, L["1 of this dungeon's quests is left out because you skipped it"], L["%d of this dungeon's quests are left out because you skipped them"]))
+			h.Text:SetText(L["Left out: you skipped them"])
+			h.Count:SetText(tostring(m.count))
 			h.Right:SetText(L["Review"])
 			h.Chevron:SetTexture(Theme.Media(f.psOpen and "chevron-up" or "chevron-down"))
 			hook(h, m, { kind = "skipped", current = false })
@@ -208,7 +209,9 @@ ns.UI.GuideFrame.Part(function(GF)
 					f.Rows[i] = r
 				end
 				r.psBy, r.psKey = it.by, m.key
-				glyph(r, "skip", "textMuted")
+				-- The quest glyph (the leveling "left out here" list's), not the head's skip glyph again.
+				r.Icon:SetTexture(Theme.VerbIcon("accept"))
+				W.Color(r.Icon, "textMuted")
 				r.Text:SetText(col("quest", ns.Quoted(it.title) or it.title or ""))
 				r.Sub:SetText(it.byTitle and col("textMuted", format(L["After %s"], ns.Quoted(it.byTitle) or it.byTitle)) or "")
 				r.psTwo = it.byTitle ~= nil
@@ -232,9 +235,12 @@ ns.UI.GuideFrame.Part(function(GF)
 			h.Right:ClearAllPoints()
 			h.Right:SetPoint("RIGHT", h.Chevron, "LEFT", -6, 0)
 			local rw = floor(h.Right:GetStringWidth() + 0.5)
+			h.Count:ClearAllPoints()
+			h.Count:SetPoint("RIGHT", h.Right, "LEFT", -10, 0)
+			local cw = floor(h.Count:GetStringWidth() + 0.5)
 			h.Text:ClearAllPoints()
 			h.Text:SetPoint("TOPLEFT", h, "TOPLEFT", TEXT_X, -5)
-			h.Text:SetWidth(max(20, width - TEXT_X - PAD - 12 - 6 - rw - 8))
+			h.Text:SetWidth(max(20, width - TEXT_X - PAD - 12 - 6 - rw - 10 - cw - 8))
 			local hh = max(ROW, floor(h.Text:GetStringHeight() + 0.5) + 10)
 			h:SetHeight(hh)
 			h:Show()

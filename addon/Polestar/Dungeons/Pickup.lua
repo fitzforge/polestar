@@ -2197,8 +2197,9 @@ function Dungeons.KeySteps(key)
 					end
 				end
 			else
+				-- The step's title names the key; its line says the state, not the name again.
 				local name = a.item and a.item.name or a.name
-				steps[#steps + 1] = { title = name, goals = { { t = "note", text = format(L["Needs %s"], name) } } }
+				steps[#steps + 1] = { title = name, goals = { { t = "note", text = L["Not in your bags"] } } }
 			end
 		end
 	end
@@ -2252,14 +2253,14 @@ function Dungeons.PickupGuide(key)
 	-- The hand-in half (Dungeons/Handin.lua) is built after the run, from the
 	-- quests then finished; this guide's own end offers it (UI/GuideFrame), and
 	-- so does the dungeon's page.
-	last.goals[#last.goals + 1] = { t = "note", text = L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] }
+	last.goals[#last.goals + 1] = { t = "note", text = L["After the run: Hand in the quests"] }
 	for _, s in ipairs(keys) do steps[#steps + 1] = s end
 	steps[#steps + 1] = last
-	-- How much of the way is prerequisites, and about how long they take: on
-	-- the first goal, the first thing the window says.
+	-- That the way starts with prerequisites, and about how long they take: on
+	-- the first goal, the first thing the window says (one short why, no counts).
 	local first = steps[1] and steps[1].goals and steps[1].goals[1]
 	if pre.n > 0 and first then
-		local head = format(L["%d of this guide's %d steps are prerequisite quests (about %s)."], pre.n, #steps, Dungeons.PrereqTime(pre.seconds))
+		local head = format(L["Prerequisite quests first, about %s."], Dungeons.PrereqTime(pre.seconds))
 		first.note = first.note and (head .. " " .. first.note) or head
 	end
 	-- kind "dungeon" (Core/Guides.lua, GuideKinds): the window shows the run's regions (UI/GuideFrameKindDungeon.lua).

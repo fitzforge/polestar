@@ -312,6 +312,7 @@ local function line()
 		if r:IsShown() then rows[#rows + 1] = { plain(r.Text:GetText()), r.Sub:IsShown() and plain(r.Sub:GetText()) or false } end
 	end
 	return { shown = GF.RegionShown("skipped"), text = f and GF.RegionShown("skipped") and plain(f.Head.Text:GetText()) or false,
+		count = f and GF.RegionShown("skipped") and plain(f.Head.Count:GetText()) or false,
 		review = f and GF.RegionShown("skipped") and plain(f.Head.Right:GetText()) or false, rows = rows }
 end
 `;
@@ -343,7 +344,9 @@ emit({ line = line(), steps = steps(), skipped = { E.IsQuestSkipped(356), E.IsQu
 	assert.equal(none.line.shown, false, 'no skips: no line');
 	assert.ok(none.steps.includes('Rear Guard Patrol'), none.steps.join(' | '));
 	assert.equal(skipped.line.shown, true);
-	assert.equal(skipped.line.text, "2 of this dungeon's quests are left out because you skipped them");
+	// One short line; how many in the count column, never inline (DesignCrit045 D4).
+	assert.equal(skipped.line.text, 'Left out: you skipped them');
+	assert.equal(skipped.line.count, '2');
 	assert.equal(skipped.line.review, 'Review');
 	assert.ok(!skipped.steps.includes('Rear Guard Patrol') && !skipped.steps.includes('A Recipe For Death'), `the chains are out: ${skipped.steps.join(' | ')}`);
 	assert.ok(skipped.steps.includes("Light's Justice") || skipped.steps.some((s) => /Morbin|Tabitha|Theodore/.test(s)), 'the other quests stay');
@@ -354,7 +357,8 @@ emit({ line = line(), steps = steps(), skipped = { E.IsQuestSkipped(356), E.IsQu
 	assert.equal(wrath[1], 'After “Rear Guard Patrol”', 'a quest left out by its chain names the skipped start');
 	assert.equal(back.skipped[0], false, 'Unskip brought the chain start back');
 	assert.equal(back.skipped[1], true, 'and only that one');
-	assert.equal(back.line.text, "1 of this dungeon's quests is left out because you skipped it");
+	assert.equal(back.line.text, 'Left out: you skipped them');
+	assert.equal(back.line.count, '1');
 	assert.ok(back.steps.includes('Rear Guard Patrol'), `the quest's steps are back: ${back.steps.join(' | ')}`);
 });
 
@@ -393,7 +397,7 @@ GF.Update() GF.Render() GF.Layout()
 emit({ before = before, after = line(), shown = GF.RegionShown("skipped") })
 `);
 	assert.equal(out.before.shown, true);
-	assert.equal(out.before.text, "1 of this dungeon's quests is left out because you skipped it");
+	assert.equal(out.before.text, 'Left out: you skipped them');
 	assert.deepEqual(out.after.rows.map((r) => r[0]), ['“A Frightened Request”'], 'a quest skipped itself names no chain start');
 	assert.equal(out.after.rows[0][1], false);
 });

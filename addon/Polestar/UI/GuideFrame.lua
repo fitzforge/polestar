@@ -2454,9 +2454,10 @@ GF.Part(function(GF)
 				empty.Primary:Show()
 				GF.PlayNext.Paint(nil, guide.id)
 			elseif afterRun then
-				-- A dungeon's pick-up guide ends at the entrance; after the run
-				-- its quests are handed in (Dungeons/Handin.lua).
-				empty.Text:SetText(L["After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there."])
+				-- A dungeon's pick-up guide ends at the entrance, before the run: nothing is
+				-- complete yet; after the run its quests are handed in (Dungeons/Handin.lua).
+				empty.Title:SetText(L["Quests picked up"])
+				empty.Text:SetText(L["After the run: hand them in and take the follow-ups."])
 				W.SetButtonText(empty.Primary, L["Hand in the quests"])
 				empty.Primary.psAction = function() UI.DungeonsSection.HandIn(afterRun) end
 				empty.Primary:Show()

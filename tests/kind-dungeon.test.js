@@ -341,8 +341,9 @@ for used = 0, 5 do out[used + 1] = way(used) end
 emit({ out = out, entrance = GF.RegionShown("entrance") })
 `);
 	assert.equal(out.entrance, false);
-	for (const used of [0, 1, 2, 3]) assert.ok(out.out[used] && !/instances this hour/.test(out.out[used].sub || ''), `${used} of 5: no count line: ${JSON.stringify(out.out[used])}`);
-	for (const used of [4, 5]) assert.match(out.out[used].sub, new RegExp(`instances this hour: ${used} of 5`), `${used} of 5 says it`);
+	for (const used of [0, 1, 2, 3]) assert.ok(out.out[used] && !/Instances this hour/.test(out.out[used].sub || ''), `${used} of 5: no count line: ${JSON.stringify(out.out[used])}`);
+	// A line of its own (never joined to the group finder's), a counter like a goal's.
+	for (const used of [4, 5]) assert.match(out.out[used].sub, new RegExp(`\\nInstances this hour: ${used}/5$`), `${used} of 5 says it`);
 	assert.match(out.out[0].text, /Wailing Caverns/, 'the way in is a plain goal row');
 });
 

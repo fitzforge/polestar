@@ -1398,6 +1398,9 @@ L["Pick up quests and Free mode leads you to them."] = "Nimm Quests an, und der 
 -- L["+1 more step left out"] = ""
 -- L["+%d more steps left out"] = ""
 -- L["Points the arrow at every quest ready to hand in."] = ""
+L["Return to %s"] = "Zurück zu %s"
+L["Quests picked up"] = "Quests angenommen"
+L["After the run: hand them in and take the follow-ups."] = "Nach dem Durchlauf: abgeben und die Folgequests annehmen."
 
 -- UI/Lookup.lua
 L["Both factions"] = "Beide Fraktionen"
@@ -1739,8 +1742,6 @@ L["A guide through the %d steps left, from where you stand."] = "Ein Guide durch
 L["A guide through the 1 step left, from where you stand."] = "Ein Guide durch den 1 verbleibenden Schritt, von deinem Standort aus."
 L["A guide to where the %d finished quests here are turned in, and the follow-ups they open there."] = "Ein Guide dorthin, wo die %d erledigten Quests von hier abgegeben werden, und zu den Folgequests, die sie dort öffnen."
 L["A guide to where the 1 finished quest here is turned in, and the follow-ups it opens there."] = "Ein Guide dorthin, wo die 1 erledigte Quest von hier abgegeben wird, und zu den Folgequests, die sie dort öffnet."
-L["After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there."] = "Nach dem Durchlauf: ein Guide dorthin, wo die Quests dieses Dungeons abgegeben werden, und zu den Folgequests dort."
-L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] = "Nach dem Durchlauf: Wähle „Quests abgeben“ am Ende dieses Leitfadens oder auf der Seite des Dungeons."
 L["After the steps before it"] = "Nach den vorherigen Schritten"
 L["Attunement"] = "Einstimmung"
 L["Available from level %d"] = "Verfügbar ab Stufe %d"
@@ -4474,7 +4475,8 @@ L["Level %d: you can take %s now. Its giver is marked on your map; pick up the q
 L["Leads to %s."] = "Führt zu %s."
 L["Needed for %s."] = "Benötigt für %s."
 L["%s offers one of these a week: take it if it is this week's."] = "%s bietet jede Woche eine davon an: Nimm sie an, wenn es die dieser Woche ist."
-L["%d of this guide's %d steps are prerequisite quests (about %s)."] = "%d der %d Schritte dieses Guides sind Vorquests (etwa %s)."
+L["After the run: Hand in the quests"] = "Nach dem Durchlauf: Quests abgeben"
+L["Prerequisite quests first, about %s."] = "Zuerst Vorquests, etwa %s."
 
 -- Quests/Timed.lua
 L["%d h"] = "%d Std."
@@ -5955,12 +5957,9 @@ L["Turn Free mode off on its Main page or from the guide window's menu: the arro
 
 -- UI/GuideFrameKindDungeon.lua
 L["Level %d: come back at %d"] = "Stufe %d: komm mit %d wieder"
-L["Needs %s"] = "Braucht %s"
 L["A guide to the key or attunement you still need, ending at the entrance."] = "Eine Anleitung zum Schlüssel oder zur Einstimmung, die du noch brauchst, bis zum Eingang."
-L["1 of this dungeon's quests is left out because you skipped it"] = "1 Quest dieses Dungeons fehlt, weil du sie übersprungen hast"
-L["%d of this dungeon's quests are left out because you skipped them"] = "%d Quests dieses Dungeons fehlen, weil du sie übersprungen hast"
 L["Review"] = "Ansehen"
-L["instances this hour: %d of %d"] = "Instanzen diese Stunde: %d von %d"
+L["Left out: you skipped them"] = "Ausgelassen: von dir übersprungen"
 
 -- UI/DungeonTracker.lua
 L["%d / %d bosses"] = "%d / %d Bosse"
@@ -6011,6 +6010,7 @@ L["%s to %s  \194\183  about %d turn-ins"] = "%s bis %s  \194\183  etwa %d Abgab
 L["+%d each"] = "+%d je Abgabe"
 L["+%d once"] = "+%d einmalig"
 L["+%d reputation"] = "+%d Ruf"
+L["A long farm: bought instead"] = "Lange Farm: wird stattdessen gekauft"
 L["More reputation"] = "Mehr Ruf"
 L["Next turn-in: %d more %s"] = "Nächste Abgabe: noch %d %s"
 L["Open list"] = "Liste öffnen"
@@ -6071,6 +6071,17 @@ L["Disenchants into: %s"] = "Entzaubert zu: %s"
 -- UI/QuestLinks.lua
 -- L["Start quest guide"] = ""
 -- L["Click to show quest guide actions."] = ""
+
+-- Layouts/Atlas/Atlas.lua
+-- L["Get ahead, if possible"] = ""
+-- L["Still open from steps you have passed"] = ""
+-- L["1 quest off-guide"] = ""
+-- L["%d quests off-guide"] = ""
+-- L["View"] = ""
+-- L["Training due"] = ""
+-- L["New spells at your class trainer"] = ""
+-- L["Optional objectives during this step"] = ""
+-- L["Class quest"] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Zurück zu %s"
@@ -6564,3 +6575,12 @@ L["Disenchants into: %s"] = "Entzaubert zu: %s"
 -- L["Skin it"] = "Kürschnern"
 -- L["Free mode is on · following 1 quest"] = "Freimodus ist an · folgt 1 Quest"
 -- L["Free mode is on · following %d quests"] = "Freimodus ist an · folgt %d Quests"
+-- L["After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there."] = "Nach dem Durchlauf: ein Guide dorthin, wo die Quests dieses Dungeons abgegeben werden, und zu den Folgequests dort."
+-- L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] = "Nach dem Durchlauf: Wähle „Quests abgeben“ am Ende dieses Leitfadens oder auf der Seite des Dungeons."
+-- L["%d of this guide's %d steps are prerequisite quests (about %s)."] = "%d der %d Schritte dieses Guides sind Vorquests (etwa %s)."
+-- L["Needs %s"] = "Braucht %s"
+-- L["1 of this dungeon's quests is left out because you skipped it"] = "1 Quest dieses Dungeons fehlt, weil du sie übersprungen hast"
+-- L["%d of this dungeon's quests are left out because you skipped them"] = "%d Quests dieses Dungeons fehlen, weil du sie übersprungen hast"
+-- L["instances this hour: %d of %d"] = "Instanzen diese Stunde: %d von %d"
+-- L["Expert"] = "Experte"
+-- L["Green"] = "Grün"

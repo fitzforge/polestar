@@ -2196,7 +2196,6 @@ L["Dungeons are turned off (Settings > Discovery > Lookup)."] = "던전이 꺼�
 -- Dungeons/Pickup.lua
 L["Quest giver"] = "퀘스트 제공자"
 L["In your log already: %s"] = "이미 퀘스트 목록에 있음: %s"
-L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] = "공략 후: 이 가이드의 끝이나 던전 페이지에서 '퀘스트 제출'을 선택하십시오."
 L["%s: pick up the quests"] = "%s: 퀘스트 수락"
 L["Pick up the quests from level %d"] = "레벨 %d부터 퀘스트 수락"
 L["Pick up the quests (%d now · %d at level %d)"] = "퀘스트 수락 (지금 %1$d개 · 레벨 %3$d에 %2$d개)"
@@ -2208,7 +2207,8 @@ L["Level %d: you can take %s now. Its giver is marked on your map; pick up the q
 L["Leads to %s."] = "%s(으)로 이어집니다."
 L["Needed for %s."] = "%s의 선행 퀘스트입니다."
 L["%s offers one of these a week: take it if it is this week's."] = "%s: 매주 이 중 하나를 줍니다. 이번 주 퀘스트라면 받으세요."
-L["%d of this guide's %d steps are prerequisite quests (about %s)."] = "이 가이드의 단계 중 %d개(전체 %d개)가 선행 퀘스트입니다(약 %s)."
+L["After the run: Hand in the quests"] = "던전 후: 퀘스트 제출"
+L["Prerequisite quests first, about %s."] = "먼저 선행 퀘스트, 약 %s."
 
 -- Dungeons/Handin.lua
 L["Not finished yet: %s"] = "아직 미완료: %s"
@@ -2413,7 +2413,6 @@ L["Finish %s first: the guide picks up by itself then."] = "먼저 완료: %s. �
 L["Guide complete"] = "가이드 완료"
 L["Choose where to level next."] = "다음 레벨업 장소를 고르십시오."
 L["Choose your path"] = "경로 선택"
-L["After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there."] = "공략 후: 이 던전 퀘스트의 제출 장소와 후속 퀘스트를 안내하는 가이드."
 L["Hand in the quests"] = "퀘스트 제출"
 L["Up next"] = "다음"
 L["Continue"] = "계속"
@@ -2619,6 +2618,9 @@ L["Pick up quests and Free mode leads you to them."] = "퀘스트를 받으면 �
 -- L["+1 more step left out"] = ""
 -- L["+%d more steps left out"] = ""
 -- L["Points the arrow at every quest ready to hand in."] = ""
+L["Return to %s"] = "%s(으)로 돌아가기"
+L["Quests picked up"] = "퀘스트 수락 완료"
+L["After the run: hand them in and take the follow-ups."] = "던전 후: 제출하고 후속 퀘스트를 받으세요."
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "%s행 승강기"
@@ -6185,12 +6187,9 @@ L["Turn Free mode off on its Main page or from the guide window's menu: the arro
 
 -- UI/GuideFrameKindDungeon.lua
 L["Level %d: come back at %d"] = "레벨 %d: %d레벨에 다시 오세요"
-L["Needs %s"] = "필요: %s"
 L["A guide to the key or attunement you still need, ending at the entrance."] = "아직 필요한 열쇠나 연동을 위한 가이드로, 입구에서 끝납니다."
-L["1 of this dungeon's quests is left out because you skipped it"] = "이 던전의 퀘스트 1개가 건너뛰어서 제외되었습니다"
-L["%d of this dungeon's quests are left out because you skipped them"] = "이 던전의 퀘스트 %d개가 건너뛰어서 제외되었습니다"
 L["Review"] = "확인"
-L["instances this hour: %d of %d"] = "이번 시간 인스턴스: %d / %d"
+L["Left out: you skipped them"] = "제외됨: 직접 건너뜀"
 
 -- UI/DungeonTracker.lua
 L["%d / %d bosses"] = "우두머리 %d / %d"
@@ -6241,6 +6240,7 @@ L["%s to %s  \194\183  about %d turn-ins"] = "%s → %s  \194\183  약 %d회 납
 L["+%d each"] = "매번 +%d"
 L["+%d once"] = "1회 +%d"
 L["+%d reputation"] = "평판 +%d"
+L["A long farm: bought instead"] = "긴 파밍: 대신 구매"
 L["More reputation"] = "추가 평판"
 L["Next turn-in: %d more %s"] = "다음 납품: %d개 더 %s"
 L["Open list"] = "목록 열기"
@@ -6301,6 +6301,17 @@ L["Disenchants into: %s"] = "마력 추출 결과: %s"
 -- UI/QuestLinks.lua
 -- L["Start quest guide"] = ""
 -- L["Click to show quest guide actions."] = ""
+
+-- Layouts/Atlas/Atlas.lua
+-- L["Get ahead, if possible"] = ""
+-- L["Still open from steps you have passed"] = ""
+-- L["1 quest off-guide"] = ""
+-- L["%d quests off-guide"] = ""
+-- L["View"] = ""
+-- L["Training due"] = ""
+-- L["New spells at your class trainer"] = ""
+-- L["Optional objectives during this step"] = ""
+-- L["Class quest"] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "%s(으)로 돌아가기"
@@ -6746,3 +6757,12 @@ L["Disenchants into: %s"] = "마력 추출 결과: %s"
 -- L["Skin it"] = "무두질로 얻기"
 -- L["Free mode is on · following 1 quest"] = "자유 모드 켜짐 · 퀘스트 1개 진행 중"
 -- L["Free mode is on · following %d quests"] = "자유 모드 켜짐 · 퀘스트 %d개 진행 중"
+-- L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] = "공략 후: 이 가이드의 끝이나 던전 페이지에서 '퀘스트 제출'을 선택하십시오."
+-- L["%d of this guide's %d steps are prerequisite quests (about %s)."] = "이 가이드의 단계 중 %d개(전체 %d개)가 선행 퀘스트입니다(약 %s)."
+-- L["After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there."] = "공략 후: 이 던전 퀘스트의 제출 장소와 후속 퀘스트를 안내하는 가이드."
+-- L["Needs %s"] = "필요: %s"
+-- L["1 of this dungeon's quests is left out because you skipped it"] = "이 던전의 퀘스트 1개가 건너뛰어서 제외되었습니다"
+-- L["%d of this dungeon's quests are left out because you skipped them"] = "이 던전의 퀘스트 %d개가 건너뛰어서 제외되었습니다"
+-- L["instances this hour: %d of %d"] = "이번 시간 인스턴스: %d / %d"
+-- L["Expert"] = "전문가"
+-- L["Green"] = "녹색"

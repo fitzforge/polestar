@@ -784,8 +784,8 @@ fn a_finished_pick_up_guide_offers_the_hand_in_while_the_dungeons_quests_are_in_
 	assert_eq!(
 		out[0],
 		json!({
-			"title": "Guide complete",
-			"text": "After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there.",
+			"title": "Quests picked up",
+			"text": "After the run: hand them in and take the follow-ups.",
 			"primary": "Hand in the quests",
 			"secondary": "Choose a guide",
 			"asked": ["wailing-caverns"],

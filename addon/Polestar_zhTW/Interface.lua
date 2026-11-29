@@ -2196,7 +2196,6 @@ L["Dungeons are turned off (Settings > Discovery > Lookup)."] = "地城已關閉
 -- Dungeons/Pickup.lua
 L["Quest giver"] = "任務給予者"
 L["In your log already: %s"] = "已在任務日誌中：%s"
-L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] = "打完後：在本指南結尾或地城頁面選擇「繳交任務」。"
 L["%s: pick up the quests"] = "%s：接取任務"
 L["Pick up the quests from level %d"] = "從 %d 級起接取任務"
 L["Pick up the quests (%d now · %d at level %d)"] = "接取任務（現在 %d 個 · %d 個在 %d 級）"
@@ -2208,7 +2207,8 @@ L["Level %d: you can take %s now. Its giver is marked on your map; pick up the q
 L["Leads to %s."] = "通往%s。"
 L["Needed for %s."] = "是%s的前置任務。"
 L["%s offers one of these a week: take it if it is this week's."] = "%s每週提供其中一個任務：如果是本週的就接取。"
-L["%d of this guide's %d steps are prerequisite quests (about %s)."] = "本指南有 %d 個步驟是前置任務（共 %d 個步驟，約 %s）。"
+L["After the run: Hand in the quests"] = "副本結束後：繳交任務"
+L["Prerequisite quests first, about %s."] = "先做前置任務，約 %s。"
 
 -- Dungeons/Handin.lua
 L["Not finished yet: %s"] = "尚未完成：%s"
@@ -2413,7 +2413,6 @@ L["Finish %s first: the guide picks up by itself then."] = "先完成 %s：屆�
 L["Guide complete"] = "指南已完成"
 L["Choose where to level next."] = "選擇接下來去哪裡升級。"
 L["Choose your path"] = "選擇你的路線"
-L["After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there."] = "打完後：一份前往此地城任務繳交處的指南，以及當地的後續任務。"
 L["Hand in the quests"] = "繳交任務"
 L["Up next"] = "接下來"
 L["Continue"] = "繼續"
@@ -2619,6 +2618,9 @@ L["Pick up quests and Free mode leads you to them."] = "接取任務，自由模
 -- L["+1 more step left out"] = ""
 -- L["+%d more steps left out"] = ""
 -- L["Points the arrow at every quest ready to hand in."] = ""
+L["Return to %s"] = "返回%s"
+L["Quests picked up"] = "任務已接取"
+L["After the run: hand them in and take the follow-ups."] = "副本結束後：繳交任務並接取後續任務。"
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "前往 %s 的升降梯"
@@ -6185,12 +6187,9 @@ L["Turn Free mode off on its Main page or from the guide window's menu: the arro
 
 -- UI/GuideFrameKindDungeon.lua
 L["Level %d: come back at %d"] = "等級 %d：%d 級再來"
-L["Needs %s"] = "需要 %s"
 L["A guide to the key or attunement you still need, ending at the entrance."] = "為你仍需要的鑰匙或任務鏈準入提供的指引，終點是入口。"
-L["1 of this dungeon's quests is left out because you skipped it"] = "本副本有 1 個任務因你跳過而被排除"
-L["%d of this dungeon's quests are left out because you skipped them"] = "本副本有 %d 個任務因你跳過而被排除"
 L["Review"] = "查看"
-L["instances this hour: %d of %d"] = "本小時副本：%d / %d"
+L["Left out: you skipped them"] = "已略過：你跳過了它們"
 
 -- UI/DungeonTracker.lua
 L["%d / %d bosses"] = "首領 %d / %d"
@@ -6241,6 +6240,7 @@ L["%s to %s  \194\183  about %d turn-ins"] = "%s 至%s  \194\183  約 %d 次上�
 L["+%d each"] = "每次 +%d"
 L["+%d once"] = "一次 +%d"
 L["+%d reputation"] = "聲望 +%d"
+L["A long farm: bought instead"] = "刷取太久：改為購買"
 L["More reputation"] = "更多聲望"
 L["Next turn-in: %d more %s"] = "下次上繳：還差 %d 個%s"
 L["Open list"] = "開啟清單"
@@ -6301,6 +6301,17 @@ L["Disenchants into: %s"] = "分解為：%s"
 -- UI/QuestLinks.lua
 -- L["Start quest guide"] = ""
 -- L["Click to show quest guide actions."] = ""
+
+-- Layouts/Atlas/Atlas.lua
+-- L["Get ahead, if possible"] = ""
+-- L["Still open from steps you have passed"] = ""
+-- L["1 quest off-guide"] = ""
+-- L["%d quests off-guide"] = ""
+-- L["View"] = ""
+-- L["Training due"] = ""
+-- L["New spells at your class trainer"] = ""
+-- L["Optional objectives during this step"] = ""
+-- L["Class quest"] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "返回%s"
@@ -6746,3 +6757,12 @@ L["Disenchants into: %s"] = "分解為：%s"
 -- L["Skin it"] = "剝皮獲得"
 -- L["Free mode is on · following 1 quest"] = "自由模式已開啟 · 正在跟隨 1 個任務"
 -- L["Free mode is on · following %d quests"] = "自由模式已開啟 · 正在跟隨 %d 個任務"
+-- L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] = "打完後：在本指南結尾或地城頁面選擇「繳交任務」。"
+-- L["%d of this guide's %d steps are prerequisite quests (about %s)."] = "本指南有 %d 個步驟是前置任務（共 %d 個步驟，約 %s）。"
+-- L["After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there."] = "打完後：一份前往此地城任務繳交處的指南，以及當地的後續任務。"
+-- L["Needs %s"] = "需要 %s"
+-- L["1 of this dungeon's quests is left out because you skipped it"] = "本副本有 1 個任務因你跳過而被排除"
+-- L["%d of this dungeon's quests are left out because you skipped them"] = "本副本有 %d 個任務因你跳過而被排除"
+-- L["instances this hour: %d of %d"] = "本小時副本：%d / %d"
+-- L["Expert"] = "專家"
+-- L["Green"] = "綠色"
