@@ -193,6 +193,47 @@ ns.UI.GuideFrame.Part(function(GF)
 		local h = GF.MeasureRow(row, width)
 		return shown and max(h, floor(b:GetHeight() + 16 + 0.5)) or h
 	end
+	-- rowButton for a labelled button that gives way: where its label would push the row's text past two lines, its
+	-- sub-line past its own lines (one, or one per line it was given), or cut a one-line text (`oneLine`), it shows
+	-- the glyph `icon` alone (a Media/UI name) with `tip` as its tooltip; `force`: the glyph alone whatever the room
+	-- (a list whose other row gave way: its buttons stay alike). Measured, never by mode.
+	-- GF.FitButton(row, b, width, icon, tip, oneLine, force) -> the row's height, and true when it shows the glyph.
+	local function fitButton(row, b, width, icon, tip, oneLine, force)
+		if b.psFitIcon then
+			b.psFitIcon, b.psTip = nil, nil
+			b.Label:Show()
+			if b.psFitGlyph then b.psFitGlyph:Hide() end
+			W.SetButtonText(b, b.Label:GetText())
+		end
+		local h = rowButton(row, b, width)
+		if not b:IsShown() then return h, false end
+		local over = force
+		if not over then
+			local lh = row.Text:GetLineHeight()
+			over = (lh and lh > 0 and row.Text:GetStringHeight() > lh * 2.5) or (oneLine and row.Text:IsTruncated())
+		end
+		local sub = row.Sub and row.Sub:IsShown() and row.Sub or nil
+		if not over and sub then
+			local sh, lines = sub:GetLineHeight(), select(2, (sub:GetText() or ""):gsub("\n", "")) + 1
+			over = sh and sh > 0 and sub:GetStringHeight() > sh * (lines + 0.5)
+		end
+		if not over then return h, false end
+		local g = b.psFitGlyph
+		if not g then
+			g = b:CreateTexture(nil, "OVERLAY")
+			g:SetSize(14, 14)
+			g:SetPoint("CENTER", b, "CENTER", 0, 0)
+			b.psFitGlyph = g
+		end
+		g:SetTexture(Theme.Media(icon))
+		W.Color(g, "buttonText")
+		g:Show()
+		b.Label:Hide()
+		b.psFitIcon, b.psTip = true, tip
+		b:SetWidth(30)
+		return rowButton(row, b, width), true
+	end
+	GF.FitButton = fitButton
 
 	---------------------------------------------------------------------------
 	-- Meter: the skill (one slim line; a paired guide's two) or the standing
@@ -440,6 +481,14 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 	GF.KindSkillUp = skillUpMarkup
 
+	-- What the arrow means, a line of the craft row's tooltip in the arrow's colour (goalTooltip's `colourNote`): the
+	-- row hovers as its recipe, the arrow with it. A literal key each (the translations' check finds only those).
+	local function colourNote(colour)
+		local text = colour == "orange" and L["Orange: every craft gives a point"] or colour == "yellow" and L["Yellow: most crafts give a point"]
+			or colour == "green" and L["Green: few crafts give a point"] or nil
+		return text and { text, Theme.Color(COLOUR_TOKEN[colour]) } or nil
+	end
+
 	-- Open <Profession>. What shows on the row is an ordinary button (`row.psOpen`, painted and laid out with the
 	-- row); the click is a secure spell button's (the window's only one) that lives outside the window's frame tree,
 	-- as the name targets' do (UI/NameTargets.lua): under a holder the client hides in combat, placed over the row's
@@ -615,8 +664,14 @@ ns.UI.GuideFrame.Part(function(GF)
 			r.psCraft = g
 			g.t, g.index, g.status = "craft", m.goalIndex, m.done and "done" or "active"
 			g.subject, g.subjectKind, g.item, g.spell = m.name, m.item and "item" or "spell", m.item, m.recipe
+			-- "Craft Rough Sharpening Stone  ^" with the skill toward the stretch's end ("1/25") in the count column:
+			-- the text never says "until 25" too. The caret: the recipe's difficulty now (the client's skill-up colour).
 			local mark = not m.done and skillUpMarkup(m.colour) or ""
-			g.text = format(L["Craft %s until %d"], m.name, m.moveOn) .. (mark ~= "" and "  " .. mark or "")
+			-- Two no-break spaces: the arrow wraps with the recipe's last word, never alone on a line of its own.
+			g.text = format(L["Craft %s"], m.name) .. (mark ~= "" and "\194\160\194\160" .. mark or "")
+			g.colourNote = mark ~= "" and colourNote(m.colour) or nil
+			g.countText = m.moveOn and format("%d/%d", min(m.rank or 0, m.moveOn), m.moveOn) or nil
+			g.countFull = m.done or (m.moveOn and (m.rank or 0) >= m.moveOn) or nil
 			-- The row wears the recipe's icon (its item's, else its spell's) and hovers as it: GF.GoalIcon, GF.RecipeSpell.
 			GF.PaintGoalRow(r, g, not m.done)
 			-- About how many crafts the skill still takes to the move-on (whatever made its points so far), then
@@ -999,26 +1054,42 @@ ns.UI.GuideFrame.Part(function(GF)
 
 	-- A region's rows, each under the one before, indented by its psIndent; a row with a button wraps clear of it.
 	local function layoutList(f, width)
-		local y = 0
-		for _, r in ipairs(f.List) do
-			local x = r.psIndent or 0
-			local h = r.psMeasure and r:psMeasure(width - x) or r.psButton and rowButton(r, r.psButton, width - x) or GF.MeasureRow(r, width - x)
-			-- An area's "Best" right after its name, which gives way first.
-			local best = r.psBest
-			if best and best:IsShown() then
-				local bw = ceil(best:GetUnboundedStringWidth())
-				r.Text:SetWidth(min(ceil(r.Text:GetUnboundedStringWidth()) + 1, max(24, r.Text:GetWidth() - bw - 6)))
-				best:ClearAllPoints()
-				best:SetPoint("LEFT", r.Text, "RIGHT", 6, 0)
+		-- A row's Guide me (or Buy list) gives way to its glyph before the row passes two lines or its sub-line its
+		-- one (fitButton); where one row's does, every row's does, so the list's buttons stay alike.
+		local force = false
+		for _ = 1, 2 do
+			local y, glyph = 0, false
+			for _, r in ipairs(f.List) do
+				local x = r.psIndent or 0
+				local b = r.psButton
+				local h
+				if r.psMeasure then
+					h = r:psMeasure(width - x)
+				elseif b then
+					local g
+					h, g = fitButton(r, b, width - x, "icon-goto", b.Label:GetText(), nil, force)
+					glyph = glyph or g
+				else
+					h = GF.MeasureRow(r, width - x)
+				end
+				-- An area's "Best" right after its name, which gives way first.
+				local best = r.psBest
+				if best and best:IsShown() then
+					local bw = ceil(best:GetUnboundedStringWidth())
+					r.Text:SetWidth(min(ceil(r.Text:GetUnboundedStringWidth()) + 1, max(24, r.Text:GetWidth() - bw - 6)))
+					best:ClearAllPoints()
+					best:SetPoint("LEFT", r.Text, "RIGHT", 6, 0)
+				end
+				r:SetHeight(h)
+				r:ClearAllPoints()
+				r:SetPoint("TOPLEFT", f, "TOPLEFT", x, -y)
+				r:SetPoint("TOPRIGHT", f, "TOPRIGHT", 0, -y)
+				r:Show()
+				y = y + h
 			end
-			r:SetHeight(h)
-			r:ClearAllPoints()
-			r:SetPoint("TOPLEFT", f, "TOPLEFT", x, -y)
-			r:SetPoint("TOPRIGHT", f, "TOPRIGHT", 0, -y)
-			r:Show()
-			y = y + h
+			if force or not glyph then return floor(y + 0.5) end
+			force = true
 		end
-		return floor(y + 0.5)
 	end
 
 	-- The item's row: a goal row as the step's own (a click leads the arrow to the goal that applies).
@@ -1030,8 +1101,10 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- line under the item's row). GF.PickLabel(f, i): region f's i-th (f.Picks), laid out by a list that reads
 	-- psMeasure (layoutList); its text set by the caller.
 	local function pickLabel(f, i)
-		f.Picks = f.Picks or {}
-		local l = f.Picks[i]
+		-- rawget: a frame whose missing keys answer (a test stub's) must not pass for one with labels.
+		local picks = rawget(f, "Picks")
+		if not picks then picks = {}; f.Picks = picks end
+		local l = picks[i]
 		if l then return l end
 		l = CreateFrame("Frame", nil, f)
 		l.Text = W.Text(l, "small", "textMuted")
@@ -1041,7 +1114,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			self.Text:SetWidth(max(40, w - TEXT_X - PAD))
 			return floor(6 + self.Text:GetStringHeight() + 0.5)
 		end
-		f.Picks[i] = l
+		picks[i] = l
 		return l
 	end
 	GF.PickLabel = pickLabel
@@ -1101,7 +1174,8 @@ ns.UI.GuideFrame.Part(function(GF)
 				local g = r.psGoal
 				if type(g) ~= "table" or g.psKind ~= "get" then g = { psKind = "get" } end
 				g.t, g.index, g.status = "collect", e.goalIndex, e.done and "done" or "active"
-				g.text = format(L["Get %d %s"], e.need, e.name)
+				-- "Get Rough Stone" with "0/198" in the count column: the number once.
+				g.text = format(L["Get %s"], e.name)
 				g.subject, g.subjectKind, g.item = e.name, "item", e.item
 				g.progress = { cur = e.have, max = e.need, kind = "count" }
 				GF.PaintGoalRow(r, g, not e.done)

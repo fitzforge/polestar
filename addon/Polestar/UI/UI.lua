@@ -201,8 +201,9 @@ function UI.ProfessionGlyph(g)
 end
 
 -- Where a profession guide is listed among them (the Professions folders in Browse): 1 "Gathering" (Mining,
--- Herbalism, Skinning, Fishing), 2 "Crafting", 3 "Secondary" (Cooking, First Aid, Lockpicking, Camping and any
--- other), 4 "Paired guides" (two professions). -> rank, label (English: L[] it) | nil for another kind of guide
+-- Herbalism, Skinning, Fishing), 2 "Crafting", 3 "Secondary" (Cooking, First Aid, Lockpicking, Camping and any other
+-- profession), 4 "Paired guides" (two professions). -> rank, label (English: L[] it) | nil for another kind of guide
+-- or one naming no profession (listed in the Professions folder)
 local PROFESSION_GROUP = {
 	[186] = 1, [182] = 1, [393] = 1, [356] = 1,
 	[171] = 2, [164] = 2, [333] = 2, [202] = 2, [165] = 2, [197] = 2,
@@ -211,6 +212,9 @@ local PROFESSION_GROUPS = { "Gathering", "Crafting", "Secondary", "Paired guides
 function UI.ProfessionGroup(g)
 	if type(g) ~= "table" or UI.Category(g) ~= "Professions" then return nil end
 	local a, b = guideLines(g)
+	-- A guide that names no profession (a guide pack's without a skill line) keeps the one Professions folder players
+	-- know; Camping, with none, is known by what it makes (`collects`, as UI.GuideArt).
+	if not a and type(g.collects) ~= "table" then return nil end
 	local rank = b and 4 or PROFESSION_GROUP[a or 0] or 3
 	return rank, PROFESSION_GROUPS[rank]
 end

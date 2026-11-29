@@ -635,6 +635,8 @@ GF.Part(function(GF)
 		local id = "  |c" .. Theme.Hex("textMuted") .. "#"
 		local detail = UI.GoalDetail(goal)
 		if detail then lines[#lines + 1] = detail end
+		-- A craft row's skill-up arrow, what its colour means ("Orange: every craft gives a point"), under its words.
+		if goal.colourNote then lines[#lines + 1] = goal.colourNote end
 		if goal.quest then
 			local title = UI.QuestTitle(goal.quest) or (goal.subjectKind == "quest" and goal.subject) or nil
 			lines[#lines + 1] = { left = L["Quest"], right = title and (title .. id .. goal.quest .. "|r") or ("#" .. goal.quest) }
@@ -2515,7 +2517,8 @@ GF.Part(function(GF)
 	-- steps before the first band under the first band's profession), its short form "75-150 · 3/12" for Atlas and
 	-- compact. Steps hidden from the character count in neither. -> full, short, plain ("11 / 199")
 	function GF.StepCount(guide, index, E)
-		local count = UI.StepTotal(E)
+		-- A content without a step total (a copy over a stand-in engine) counts 0, as the navigator always did.
+		local count = UI.StepTotal(E) or 0
 		local plain = string.format("%d / %d", index and UI.StepNo(index, E) or count, count)
 		local secs = guide.sections
 		local step = index and guide.steps and guide.steps[index]
@@ -2534,11 +2537,12 @@ GF.Part(function(GF)
 		k = max(1, k)
 		local sec = secs[n]
 		local KC = ns.KindCraft
-		local function skill(s) return (s.skillLine and KC and KC.SkillName(s.skillLine)) or s.skill end
+		local function skill(s) return (s.skillLine and KC and KC.SkillName(s.skillLine)) or s.skill or "" end
 		if not sec then
 			return string.format(L["%s · %d of %d"], skill(secs[1]), k, of), string.format("%d/%d", k, of), plain
 		end
-		local band = sec.from .. "-" .. sec.to
+		local band = (sec.from and sec.to) and (sec.from .. "-" .. sec.to) or nil
+		if not band then return string.format(L["%s · %d of %d"], skill(sec), k, of), string.format("%d/%d", k, of), plain end
 		return string.format(L["%s · %d of %d"], skill(sec) .. " " .. band, k, of),
 			string.format(L["%s · %d/%d"], band, k, of), plain
 	end
@@ -2730,8 +2734,9 @@ GF.Part(function(GF)
 			-- An along step never holds the route: "Then:" names the next step that does.
 			if v and v.status ~= "na" and not v.along and not UI.StepHidden(s, E) then
 				-- A profession guide's next step is named by what it does ("Next step: Learn Smelt Tin"), its title
-				-- before the " · " where-part: its trainer's or vendor's name alone says nothing to a first-timer. A
-				-- gathering step's by its action alone ("Next step: Mine Tin", KindCraft's GatherAction), as its row.
+				-- before the " · " where-part: its trainer's or vendor's name alone says nothing to a first-timer. Its
+				-- action alone, as its row says it: no "until 25", no count ("Next step: Craft Rough Sharpening
+				-- Stones", "Next step: Mine Tin Veins": KindCraft's GatherAction for a gathering step).
 				local title = v.title
 				if type(title) == "string" and title ~= "" and E.GuideKind and E.GuideKind() == "profession" then
 					local KC = ns.KindCraft
@@ -2742,7 +2747,11 @@ GF.Part(function(GF)
 							return KC.GatherAction(v, st and st.goals and st.goals[gi]), "here", true
 						end
 					end
-					return title:match("^(.-) \194\183 ") or title, "here", true
+					local action
+					if KC and KC.GatherTitle then action = select(3, KC.GatherTitle(v)) end
+					action = action or title:match("^(.-) \194\183 ") or title
+					local verb, rest = action:match("^(%S+) %d+ (.+)$")
+					return verb and (verb .. " " .. rest) or action, "here", true
 				end
 				local gs, f = UI.StepGroups(v)
 				local g = gs[f or 1] or gs[1]
@@ -3486,18 +3495,20 @@ GF.Part(function(GF)
 		for _, gv in ipairs(view.goals) do
 			if (gv.status == "active" or gv.status == "pending") and gv.t ~= "note" then open = open + 1 end
 		end
-		-- A train step folds the same way ("Train Journeyman Blacksmithing · Orgrimmar" over "Learn Journeyman
-		-- Blacksmithing"): its row keeps its own words, the trainer and the place under it.
+		-- A train step folds the same way, whatever its goal's state ("Train Journeyman Blacksmithing · Orgrimmar" over
+		-- "Learn Journeyman Blacksmithing ✓", "Needs level 10."): one row in the title's words, the place and what it
+		-- waits for under it.
 		local train = rows[1] and rows[1].psGoal and rows[1].psGoal.t == "train"
-		if not titled and n == 1 and m == 0 and open == 1 and #groups <= 1 and (g.kind == "here" or train) and person:IsShown()
+		if not titled and n == 1 and m == 0 and #groups <= 1 and ((open == 1 and g.kind == "here") or train) and person:IsShown()
 			and E.GuideKind and E.GuideKind() == "profession" then
 			local r = rows[1]
 			local goal = r.psGoal
 			local head = person.psLabel
-			if goal and goal.status ~= "done" and goal.status ~= "skipped" and type(head) == "string" and head ~= "" then
-				if not train then
-					UI.SetCounted(r.Text, UI.GoalLine(setmetatable({ text = head, subjectKind = false }, { __index = goal }), nil, nil, r.psCountText ~= nil))
-				end
+			if goal and (train or (goal.status ~= "done" and goal.status ~= "skipped")) and type(head) == "string" and head ~= "" then
+				-- With its count in the column, the title's number goes ("Smelt Copper Bars  11/140").
+				local verb, rest = head:match("^(%S+) %d+ (.+)$")
+				if r.psCountText and verb then head = verb .. " " .. rest end
+				UI.SetCounted(r.Text, UI.GoalLine(setmetatable({ text = head, subjectKind = false }, { __index = goal }), nil, nil, r.psCountText ~= nil))
 				local where = person.Where:IsShown() and person.Where:GetText() or nil
 				local sub = r.Sub:IsShown() and r.Sub:GetText() or nil
 				local line = where and sub and (sub:find(where, 1, true) and sub or (where .. "\n" .. sub)) or where or sub

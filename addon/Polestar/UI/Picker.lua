@@ -60,12 +60,13 @@
 -- newest first, kept on GUIDE_CHANGED), favoriteGuides ({ [id] = true }) and
 -- pickerSelected (the last selection, Home's included).
 
-local ADDON, ns = ...
+-- The main chunk keeps its locals well under Lua's 200 (forge-addontest's syntax check): constants used once are
+-- written where they are used.
+local ns = select(2, ...)
 local UI, Theme, W = ns.UI, ns.Theme, ns.Widgets
 local L = ns.L
-local floor, max, min, type, ipairs, pairs = math.floor, math.max, math.min, type, ipairs, pairs
+local floor, max, min = math.floor, math.max, math.min
 local ZoneArt = UI.ZoneArt
-local readable = ns.Compat.Readable
 
 local SH = W.SHELL
 local WIN_W = 1120 + SH.rail -- the section rail, then the three panes
@@ -394,8 +395,6 @@ local function folderOf(g, mine, side)
 	end
 	return L[c], string.format("%02d", CATEGORY_RANK[c] or 99) .. c, c
 end
-local OTHER_STARTS = "Leveling/other-starts"
-
 -- Same-titled guides in one list (#1358: the Dwarf's and the Gnome's "Dun
 -- Morogh (1-12)") say whose they are: their races where those differ, else
 -- their faction ("Zephras Isle (Horde)" beside the Alliance one). A title
@@ -543,7 +542,7 @@ function P.Entries(q, cat)
 		local ours = categoryOf(g) == "Leveling" and packOf(g) == nil
 		fac[g] = g.faction or ((ours or isExperimental(g)) and mine or nil)
 		if other[g] then
-			label[g], key[g], fid[g] = L["Other starting zones"], string.format("%02d!", CATEGORY_RANK.Leveling), OTHER_STARTS
+			label[g], key[g], fid[g] = L["Other starting zones"], string.format("%02d!", CATEGORY_RANK.Leveling), "Leveling/other-starts"
 		else
 			label[g], key[g], fid[g] = folderOf(g, mine, fac[g])
 		end
@@ -880,8 +879,6 @@ end
 -- Finished guides are left out. Each says why it is listed: "Fits level
 -- 24" (its range holds the level), "After Ashenvale" (where that open tab
 -- leads).
-local FOLLOW_REACH = 1 -- levels below a follow-up's minimum at which it shows
-
 -- -> the guides, { [guide] = why or nil }
 local function suggestions(byId, tabs, openIndex)
 	local G = ns.Guides
@@ -891,7 +888,8 @@ local function suggestions(byId, tabs, openIndex)
 	local out, why, seen = {}, {}, {}
 	local function add(id, after)
 		if #out >= SUGGEST_MAX or not id or seen[id] or not byId[id] or not ownSide(byId[id], player) then return end
-		if after and (openIndex[id] or (level and level + FOLLOW_REACH < (G.Levels(byId[id], faction) or 1))) then return end
+		-- A follow-up shows from one level below its minimum.
+		if after and (openIndex[id] or (level and level + 1 < (G.Levels(byId[id], faction) or 1))) then return end
 		seen[id] = true
 		if guideState(id) == "done" then return end
 		local g = byId[id]
@@ -3172,7 +3170,7 @@ end
 
 -- A quest menu searches installed guides, including those without a Codex.
 function P.ShowQuest(id)
-	id = readable(id)
+	id = ns.Compat.Readable(id)
 	if type(id) ~= "number" or id <= 0 or id >= math.huge or id % 1 ~= 0 then return false end
 	UI.ShowPicker()
 	P.ShowSection("Guides")

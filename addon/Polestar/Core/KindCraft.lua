@@ -329,14 +329,16 @@ end
 
 -- A gathering step's action, in the guide's own words: its title before the " · " where-part ("Mine Copper and Tin
 -- until 125", "Skin beasts of level 1-15 until 75", "Fish in a capital or a nearby lake until 150"), that where-part
--- ("Fishing: Professions tab (K by default)") or nil, and the action without its "until 125" ("Mine Copper and Tin":
--- the row's count column says the target). nil: untitled. -> head, where, action
+-- ("Fishing: Professions tab (K by default)") or nil, and the action without its target, "until 125" or a craft
+-- step's "to 25" ("Mine Copper and Tin", "Enchant Bracer - Inferior Stamina": the row's count column says the
+-- target). nil: untitled. -> head, where, action
 function KC.GatherTitle(view)
 	local t = view and view.title
 	if type(t) ~= "string" or t == "" then return nil end
 	local head, rest = t:match("^(.-) \194\183 (.+)$")
 	if not (head and head ~= "") then head, rest = t, nil end
 	local action = head:match("^(.-)%s+" .. (ns.L and ns.L["until"] or "until") .. "%s+.+$") or head:match("^(.-)%s+until%s+.+$")
+		or head:match("^(.-)%s+to%s+%d+$")
 	return head, rest, (action and action ~= "") and action or head
 end
 

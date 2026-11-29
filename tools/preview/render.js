@@ -180,8 +180,9 @@ function inlineTexture(pathText, fields) {
 	return { name: textureName(pathText), tint, tc };
 }
 
-// Greedy wrap, same rule as stub.lua: at spaces, and between any two CJK
-// characters (ideographs, kana, their punctuation), as the client wraps them.
+// Greedy wrap, same rule as stub.lua: at spaces (Lua's %s: ASCII whitespace, never
+// a no-break space), and between any two CJK characters (ideographs, kana, their
+// punctuation), as the client wraps them.
 const CJK = /[\u2e80-\u9fff\uf900-\ufaff\ufe30-\ufe4f\uff00-\uffef]/u;
 const PIECES = /[\u2e80-\u9fff\uf900-\ufaff\ufe30-\ufe4f\uff00-\uffef]|[^\u2e80-\u9fff\uf900-\ufaff\ufe30-\ufe4f\uff00-\uffef]+/gu;
 // `nonSpace` (SetNonSpaceWrap, a multi-line edit box): a word wider than the
@@ -190,7 +191,7 @@ function wrap(fonts, font, text, width, nonSpace = false) {
 	const lines = [];
 	for (const para of text.split('\n')) {
 		let line = '';
-		for (const word of para.split(/\s+/).filter(Boolean)) {
+		for (const word of para.split(/[ \t\v\f\r]+/).filter(Boolean)) {
 			const pieces = nonSpace && measure(fonts, font, word) > width + 0.01 ? [...word] : CJK.test(word) ? word.match(PIECES) : word.includes('/') ? word.split(/(?<=\/)/).filter(Boolean) : [word];
 			pieces.forEach((piece, i) => {
 				const cand = line ? line + (i === 0 ? ' ' : '') + piece : piece;
