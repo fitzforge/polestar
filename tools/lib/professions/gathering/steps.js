@@ -150,7 +150,7 @@ function renderRoute(ctx, prof, route) {
 				const pts = B.partPoints(raw, b.from, b.to);
 				if (!mobs && areas.some((l) => l.zone === map && l.factions.includes(side))) continue;
 				// An area that gives no skill in the part is none (partAreas' rule: no `gain 0.0` line).
-				const list = pts.length >= 2 ? B.areasFor(ctx, prof, map, pts, side).filter((a) => a.gain >= 0.05) : [];
+				const list = pts.length >= 2 ? B.areasFor(ctx, prof, map, pts, side).filter((a) => a.gain >= 0.05 && B.starterSafe(map, a)) : [];
 				if (!list.length) {
 					notes.push(`${P} ${b.from}-${b.to}: ${name} has no safe area for the ${side}${mobs ? ` on ${mobs.join(', ')}` : ''}`);
 					continue;

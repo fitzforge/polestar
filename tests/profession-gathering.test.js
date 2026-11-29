@@ -77,8 +77,46 @@ function stubCtx(npcs = []) {
 		data.npcs[id].spawns[1].pts.push([x, y]);
 		if (!faction) data.items[900].drops.npc[id] = 10;
 	}
-	return { project, data };
+	// The walking grid's zones (areas.js zoneAt): none on these synthetic maps unless a test says.
+	return { project, data, zoneAt: () => 0 };
 }
+
+// Mulgore's two Thunder Bluff veins (0.4.4 personas): an outline drawn round far-apart nodes covered other zones'
+// ground (the mesa, the hills over Desolace), and the arrow led a level 4 Tauren in from that side.
+test('an area\'s outline covers no other zone\'s ground: it is trimmed, or left out', () => {
+	const { areasIn } = require('../tools/lib/professions/gathering/areas');
+	const prof = { areaTuning: { minNodes: 2, minUp: 1, patchYards: 600, mergeYards: 900 } };
+	const ctx = stubCtx();
+	const pts = [];
+	const at = (x, y, n = 4) => {
+		for (let i = 0; i < n; i++) pts.push({ name: 'Copper Vein', req: 1, up: 1, w: 1, pt: ctx.project.point(1, x + (i % 2) * 0.6, y + Math.floor(i / 2) * 0.6, 'e') });
+	};
+	// An L of veins: the hull's middle, over the corner, is another zone's ground (map percent x > 30, y < 40).
+	at(20, 20);
+	at(20, 50);
+	at(50, 50);
+	const all = areasIn(ctx, prof, 1, pts, { faction: 'Horde' });
+	assert.ok(all.some((a) => a.on.length === pts.length), 'one zone: the L is one area');
+	// Map 1 is 1000 yards: x percent = -wy / 10, y percent = -wx / 10.
+	const other = { ...stubCtx(), zoneAt: (p) => (-p.wy / 10 > 30 && -p.wx / 10 < 40 ? 99 : 1) };
+	const pts2 = pts.map((p) => ({ ...p }));
+	const trimmed = areasIn(other, prof, 1, pts2, { faction: 'Horde' });
+	assert.ok(trimmed.every((a) => a.on.length < pts2.length), `trimmed or left out: ${trimmed.map((a) => a.on.length)}`);
+});
+
+test('a starting area\'s own needs all the ground inside it safe at level 5, not most of it', () => {
+	const { starterSafe } = require('../tools/lib/professions/gathering/build');
+	assert.equal(starterSafe(1412, { level: 1, groundTop: 28 }), false, 'Mulgore: level 1 veins, level 28 ground inside');
+	assert.equal(starterSafe(1412, { level: 3, groundTop: 5 }), true);
+	assert.equal(starterSafe(1412, { level: 9, groundTop: 28 }), true, 'no starting area\'s own: its level says it');
+	assert.equal(starterSafe(1413, { level: 1, groundTop: 28 }), true, 'not a starting zone');
+	const { areasIn } = require('../tools/lib/professions/gathering/areas');
+	const ctx = stubCtx([[100, 'Ogre', 12, null, 35, 35]]);
+	const pts = [];
+	for (const [x, y] of [[20, 20], [20, 50], [50, 50]]) for (let i = 0; i < 4; i++) pts.push({ name: 'Copper Vein', req: 1, up: 1, w: 1, pt: ctx.project.point(1, x + (i % 2) * 0.6, y + Math.floor(i / 2) * 0.6, 'e') });
+	const [a] = areasIn(ctx, { areaTuning: { minNodes: 2, minUp: 1, patchYards: 600, mergeYards: 900 } }, 1, pts, { faction: 'Horde' });
+	assert.ok(a && a.level <= 5 && a.groundTop >= 11, `the ogre inside the outline: ${a && a.level} ${a && a.groundTop}`);
+});
 
 test('areas: the densest ground a character of the band\'s level can roam, never by the other faction\'s town', () => {
 	const { areasIn, skillLevel } = require('../tools/lib/professions/gathering/areas');
@@ -505,14 +543,17 @@ test('generated profession guides are up to date and compile', { skip: hasData ?
 // (loop.js pointLevels), for every faction it is for: the engine offers no area above the player. Its nodes: the
 // spawns its markers show inside its outline: those of the kinds it names (`nodes`, gathering-nodes.json), or of
 // every creature of the names of the beasts it names (`beasts`, Skinning: spawns.js beastsOf); an area naming
-// neither (a water with no pools) is checked at its outline's corners drawn halfway to its middle.
+// neither (a water with no pools) is checked at its outline's corners drawn halfway to its middle. With the walking
+// grid on disk (areas.js zoneAt), no ground inside an outline is another zone's (areas.js samples).
 test('every gathering area names a level its nodes are safe at and holds none by an elite or the other faction\'s town', { skip: hasData ? false : 'data/forever not built' }, () => {
 	const { context, zoneName } = require('../tools/lib/professions/gathering/common');
 	const { pointLevels } = require('../tools/lib/professions/gathering/loop');
-	const { DEFAULTS } = require('../tools/lib/professions/gathering/areas');
+	const { DEFAULTS, samples, zoneAt, homeOf } = require('../tools/lib/professions/gathering/areas');
+	const { GRID_DIR } = require('../tools/lib/nav/router');
 	const N = require('../tools/lib/professions/gathering/nodes');
 	const { beastsOf } = require('../tools/lib/professions/gathering/spawns');
 	const ctx = context(DATA);
+	const zoneOf = fs.existsSync(path.join(GRID_DIR, 'index.json')) ? zoneAt(ctx) : null;
 	const beasts = beastsOf(ctx);
 	const table = N.load();
 	const byName = {};
@@ -564,6 +605,13 @@ test('every gathering area names a level its nodes are safe at and holds none by
 			if (!pts.length) {
 				bad.push(`${file} ${m[1]} "${m[2]}": none of its nodes (${kinds.join(', ') || [...named].join(', ')}) inside its outline`);
 				continue;
+			}
+			if (zoneOf) {
+				const foreign = samples(poly.map(([x, y]) => ctx.project.point(zone, x, y, live ? 'l' : 'e'))).filter((p) => {
+					const z = zoneOf(p.pt);
+					return z !== 0 && !homeOf(zone).has(z);
+				});
+				if (foreign.length) bad.push(`${file} ${m[1]} "${m[2]}" lvl ${m[4]}: its outline covers ${foreign.length} samples of another zone's ground`);
 			}
 			const sides = (only.match(/\b(Alliance|Horde)\b/g) || []).filter((s, i, a) => a.indexOf(s) === i);
 			for (const f of sides.length ? sides : ['Alliance', 'Horde']) {
