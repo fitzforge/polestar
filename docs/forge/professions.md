@@ -190,6 +190,14 @@ below).
    inside its outline (their markers). The gathering areas' outline rule holds for waters too: a water with a
    pool spawn inside (else a corner drawn halfway in) by an elite or the other faction's town goes, and its
    level is what all but a fifth of them ask.
+   Every water names its fishing stands (`stands <x,y> …`): walkable land at its edge with water within cast
+   range, where the arrow leads and where "you're here" holds (within 20 yards of one). They come from the
+   walking grid (shores.js: land cells with no water next to them and water within 12 yards, round every
+   recorded stand, pool and track point, one per 20 yards), and from the recorded stands the grid agrees
+   with: one the grid puts on the water (a dock it leaves out) moves to the nearest shore point within 30
+   yards, else goes. A water with no stand within 40 yards of its points (pools far out at sea) is not
+   offered. Outside, the arrow leads to the stand the travel planner reaches first of the four nearest; the
+   water's minutes are that stand's cost.
    A zone with no base skill in the server data (Riverglades) is not offered; Zephras Isle is fished
    as the other starting areas (25, assumed).
 3. **Material maths.** Intermediates made for points are counted once and used later (bolts, bars, cured

@@ -1801,6 +1801,10 @@ fn apply_area_candidates(step: &V, s: &V, faction: &V, r: &mut R) {
 			c.set("nodes", nodes.iter().map(|v| v.to_js_string()).collect::<Vec<String>>().join(","));
 		}
 		c.set("poly", pack(&a.get("poly")));
+		// A water's fishing stands (land at its shore): the arrow's targets, "x,y;x,y".
+		if !a.get("stands").is_undef() {
+			c.set("stands", pack(&a.get("stands")));
+		}
 		candidates.push(c);
 	}
 	let Some(c0) = candidates.first().cloned() else { return };

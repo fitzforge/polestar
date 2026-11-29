@@ -567,9 +567,9 @@ function parseLoopCandidate(lex, ln, err) {
 }
 
 // The words of an `area <zone> "<name>" …` line after its name.
-const AREA_WORDS = new Set(['near', 'lvl', 'count', 'lap', 'gain', 'yield', 'levels', 'items', 'only', 'live', 'starter', 'respawn', 'skill', 'nodes', 'beasts', 'at']);
+const AREA_WORDS = new Set(['near', 'lvl', 'count', 'lap', 'gain', 'yield', 'levels', 'items', 'only', 'live', 'starter', 'respawn', 'skill', 'nodes', 'beasts', 'stands', 'at']);
 const AREA_USAGE =
-	'usage: area <zone> "<name>" [near] lvl <level> count <nodes> lap <seconds> gain|yield <per sweep> [levels <min>-<max>] [items <id,id>] [only <conditions>] [live] [starter] [respawn <seconds>] [skill <rank>] [nodes "<kind>,<kind>"] [beasts <npc>:<count>,…] at <x,y> <x,y> <x,y> …';
+	'usage: area <zone> "<name>" [near] lvl <level> count <nodes> lap <seconds> gain|yield <per sweep> [levels <min>-<max>] [items <id,id>] [only <conditions>] [live] [starter] [respawn <seconds>] [skill <rank>] [nodes "<kind>,<kind>"] [beasts <npc>:<count>,…] [stands <x,y> …] at <x,y> <x,y> <x,y> …';
 
 // `area <zone or map <uiMapID>> "<name>" [near] lvl <level> count <nodes> lap <seconds> gain|yield <per sweep>
 // [levels <min>-<max>] [items <id,id>] [only <conditions>] [live] [starter] [respawn <seconds>] [skill <rank>]
@@ -630,9 +630,14 @@ function parseAreaCandidate(lex, ln, err) {
 		}
 		if (w === 'near' || w === 'live' || w === 'starter') {
 			out[w] = true;
-		} else if (w === 'at') {
+		} else if (w === 'at' || w === 'stands') {
+			// `stands`: a water's fishing stands, land at its shore in cast range (the arrow's targets).
 			const pts = points(w);
 			if (!pts) return null;
+			if (w === 'stands' && !pts.length) {
+				err(ln, '`stands` in `area` needs one point or more: stands <x,y> …', AREA_USAGE);
+				return null;
+			}
 			out[key] = pts;
 		} else if (w === 'nodes') {
 			const t = toks[i];

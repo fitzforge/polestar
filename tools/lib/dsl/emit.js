@@ -35,7 +35,7 @@ const REAGENT_KEYS = ['item', 'itemName', 'count'];
 // and outline (`poly`).
 const CANDIDATE_KEYS = [
 	'npc', 'npcName', 'map', 'x', 'y', 'z', 'f', 'faction', 'races', 'classes', 'lvl', 'rate', 'spawns', 'lap', 'gain', 'yield', 'spotsPacked',
-	'respawn', 'starter', 'area', 'aid', 'near', 'count', 'levels', 'items', 'skill', 'nodes', 'beasts', 'poly',
+	'respawn', 'starter', 'area', 'aid', 'near', 'count', 'levels', 'items', 'skill', 'nodes', 'beasts', 'poly', 'stands',
 ];
 // A collect's `fromNpcs`: the creatures its point and spawn areas belong to.
 const SOURCE_NPC_KEYS = ['npc', 'npcName'];

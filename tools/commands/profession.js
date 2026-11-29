@@ -241,10 +241,14 @@ function writeWaters(ctx, tdb, recordingsDir) {
 	if (!fs.existsSync(tdb)) return fail(`${path.relative(process.cwd(), tdb)} missing`);
 	if (!fs.existsSync(recordingsDir)) return fail(`${recordingsDir} missing`);
 	const Wt = require('../lib/professions/gathering/waters');
-	const table = Wt.derive({ tdbFile: tdb, recordingsDir, zones: ctx.data.zones, project: ctx.project, areas: ctx.data.areas });
+	// The walking grid (POLESTAR_GRID or data/local/nav4): the fishing stands at each water's shore (shores.js).
+	const R = require('../lib/nav/router');
+	if (!fs.existsSync(path.join(R.GRID_DIR, 'index.json'))) return fail(`the fishing stands need the walking grid: none at ${R.GRID_DIR} (set POLESTAR_GRID)`);
+	const nav = R.open(R.GRID_DIR, { fingerprint: false }).nav;
+	const table = Wt.derive({ tdbFile: tdb, recordingsDir, zones: ctx.data.zones, project: ctx.project, areas: ctx.data.areas, objects: ctx.data.objects, nav });
 	fs.writeFileSync(Wt.FILE, Wt.render(table));
 	const maps = Object.values(table.maps);
-	console.error(`wrote ${path.relative(process.cwd(), Wt.FILE)}: ${maps.length} zones, ${maps.reduce((s, z) => s + (z.stands || []).length, 0)} stands`);
+	console.error(`wrote ${path.relative(process.cwd(), Wt.FILE)}: ${maps.length} zones, ${maps.reduce((s, z) => s + (z.stands || []).length, 0)} stands, ${maps.reduce((s, z) => s + (z.shores || []).length, 0)} shore points`);
 	return 0;
 }
 

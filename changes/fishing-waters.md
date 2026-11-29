@@ -12,6 +12,11 @@ section: players
   Ashenvale, are waters of their own: standing on one shows "you're here" and
   the arrow rests there. A shore is called "near" a place only when that place
   is within reach.
+- The arrow leads to a spot on the bank where you can fish, never the middle
+  of a lake or a point inland: the nearest one you can reach soonest, by boat
+  or flight too. "You're here" means standing at the water's edge, within
+  casting range, wherever you are on the map. Pools far out at sea that no
+  bank reaches are no longer offered.
 - A lure goes on the pole once you are at the water, not before the trip: the
   fishing step shows "Use Nightcrawlers" (or the step's lure) only while you
   stand at one of its waters with no lure on the pole, and again when the lure

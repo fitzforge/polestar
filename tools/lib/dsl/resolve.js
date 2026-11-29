@@ -988,6 +988,8 @@ function applyAreaCandidates(step, s, err, faction, resolveZone, data) {
 		if (a.nodes) c.nodes = a.nodes.join(',');
 		if (a.beasts) c.beasts = a.beasts;
 		c.poly = pack(a.poly);
+		// A water's fishing stands (land at its shore): the arrow's targets, "x,y;x,y".
+		if (a.stands) c.stands = pack(a.stands);
 		out.push(c);
 	}
 	if (!out.length) return;

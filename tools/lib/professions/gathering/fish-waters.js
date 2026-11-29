@@ -221,10 +221,66 @@ function waters(ctx, map, faction, object = null) {
 			if (named) w.full = Math.max(w.full, fullOf(map, named.id));
 		}
 	}
-	const safe = out.filter((w) => outlineSafe(ctx, w, faction));
+	// A water the arrow can lead to: its outline safe (outlineSafe) and a fishing stand at its shore (standsOf).
+	const safe = out.filter((w) => outlineSafe(ctx, w, faction) && (w.stands = standsOf(ctx, w)).length > 0);
 	safe.sort((a, b) => b.catches - a.catches || b.people - a.people || a.level - b.level || a.name.localeCompare(b.name));
 	byKey.set(key, safe);
 	return safe;
+}
+
+// A water's fishing stands, where the arrow leads (Fitz, try12: a walkable land point at the shore within cast range,
+// never the middle of the lake): its recorded stands (where players stood while they caught fish), then the shore
+// points of the walking grid (fishing-waters.json `shores`, shores.js) by each of its pools (the stand nearest it) and
+// along it (within STAND_REACH yards of its stands, pools and track points), one per STAND_SPACING yards, at most
+// MAX_STANDS. -> [[x, y]] in the map's frame (as its outline)
+const STAND_REACH = 40;
+const STAND_SPACING = 25;
+const MAX_STANDS = 12;
+const shoreCache = new WeakMap();
+function shoresOf(ctx, map) {
+	let byMap = shoreCache.get(ctx.data);
+	if (!byMap) shoreCache.set(ctx.data, (byMap = new Map()));
+	if (!byMap.has(map)) {
+		const pts = ((W.load()[map] || {}).shores || []).map(([x, y]) => ({ x, y, pt: ctx.project.point(map, x, y, w0Frame(ctx, map)) }));
+		byMap.set(map, pts);
+	}
+	return byMap.get(map);
+}
+// The frame shores.js wrote a map's points in: Era where the map has Era bounds, else live.
+function w0Frame(ctx, map) {
+	return ctx.data.mapFrames && ctx.data.mapFrames.era && ctx.data.mapFrames.era[String(map)] ? 'e' : 'l';
+}
+function standsOf(ctx, w) {
+	const out = [];
+	// One per STAND_SPACING yards, on the water's own map (a shore past its edge is another zone's).
+	const onMap = (x, y) => x >= 0 && x <= 100 && y >= 0 && y <= 100;
+	const room = (s) => onMap(s.x, s.y) && !out.some((q) => dist(q.pt, s.pt) < STAND_SPACING);
+	for (const p of w.on || []) {
+		if (out.length >= MAX_STANDS) break;
+		// A recorded stand the grid moved to the shore (a dock it leaves out) stands there; one with no shore near goes.
+		if (!p.stand || p.stand.gone) continue;
+		const [x, y] = p.stand.moved || [p.stand.x, p.stand.y];
+		const pt = p.stand.moved ? ctx.project.point(w.map, x, y, w0Frame(ctx, w.map)) : p.pt;
+		if (room({ x, y, pt })) out.push({ x, y, pt });
+	}
+	const shores = shoresOf(ctx, w.map);
+	const seeds = (w.on || []).filter((p) => !p.stand);
+	// Each pool's nearest shore point first, then the rest of the shore by the water.
+	for (const p of seeds.filter((q) => q.pools)) {
+		if (out.length >= MAX_STANDS) break;
+		let best = null;
+		for (const s of shores) {
+			const d = dist(s.pt, p.pt);
+			if (d <= STAND_REACH && (!best || d < best.d)) best = { s, d };
+		}
+		if (best && room(best.s)) out.push(best.s);
+	}
+	const near = [...(w.on || [])];
+	for (const s of shores) {
+		if (out.length >= MAX_STANDS) break;
+		if (room(s) && near.some((p) => dist(s.pt, p.pt) <= STAND_REACH)) out.push(s);
+	}
+	return out.map((s) => [s.x, s.y]);
 }
 
 // The gathering areas' outline rule (tests/profession-gathering.test.js), on the water as its line draws it: the
@@ -303,6 +359,7 @@ function asWater(map, a, name, near, subs) {
 		map,
 		name,
 		aid: a.aid,
+		on: a.on,
 		near,
 		level: a.level,
 		live: a.live,
@@ -451,6 +508,8 @@ function waterRecord(ctx, w, factions, { skill, per = 'gain', value = 0, items =
 		// The outline on its map: a shore at the map's edge padded past it stays on the map.
 		poly: w.poly.map((p) => ({ x: Math.min(100, Math.max(0, p.x)), y: Math.min(100, Math.max(0, p.y)) })),
 		dots: [],
+		// Its fishing stands (standsOf): where the arrow leads.
+		stands: w.stands || [],
 	};
 }
 
@@ -468,7 +527,10 @@ function waterLine(ctx, rec) {
 	};
 	if (rec.nodes && !/ nodes "/.test(line)) insert(`nodes "${rec.nodes.join(',')}"`, ' at ');
 	if (rec.skill && !/ skill \d+ /.test(line)) insert(`skill ${rec.skill}`, rec.nodes ? ' nodes "' : ' at ');
+	// Stands to a hundredth of a percent (a yard or two): the arrow stands the player at the water's edge.
+	const r2 = (v) => String(Math.round(v * 100) / 100);
+	if (rec.stands && rec.stands.length) insert(`stands ${rec.stands.map(([x, y]) => `${r2(x)},${r2(y)}`).join(' ')}`, ' at ');
 	return line;
 }
 
-module.exports = { waters, pickWaters, pickAll, startGuard, homeWaters, waterRecord, waterLine, bites, poolsFor, fullOf, perCatch, sideOf, POOL_FISH, FULL_BY_AREA, FULL_ASSUMED, CATCHES_A_LAP, LAP_SECONDS, BITES };
+module.exports = { waters, pickWaters, pickAll, startGuard, homeWaters, standsOf, waterRecord, waterLine, bites, poolsFor, fullOf, perCatch, sideOf, POOL_FISH, FULL_BY_AREA, FULL_ASSUMED, CATCHES_A_LAP, LAP_SECONDS, BITES };

@@ -259,7 +259,7 @@ function stands(catches, project, deaths = []) {
 
 // The table: { maps: { <uiMap>: { area, full, loot, stands, tracks } } }. `areas` (tools/lib/data/areas.js): a track
 // is kept only under a subzone name AreaTable has in that zone (a localized client's names are left out).
-function derive({ tdbFile, recordingsDir, zones, project, areas }) {
+function derive({ tdbFile, recordingsDir, zones, project, areas, objects = {}, nav = null }) {
 	const maps = zoneWaters(tdbFile, zones);
 	const { catches, deaths, visits } = readCatches(recordingsDir);
 	const st = stands(catches, project, deaths);
@@ -275,6 +275,30 @@ function derive({ tdbFile, recordingsDir, zones, project, areas }) {
 		if (!maps[map]) maps[map] = { area: null, full: null, loot: {} };
 		maps[map].tracks = subs;
 	}
+	// Fishing stands from the walking grid (shores.js) round every recorded stand, fishing pool and track point.
+	if (nav) {
+		const seeds = {};
+		const add = (map, pt) => (seeds[map] = seeds[map] || []).push(pt);
+		for (const [map, z] of Object.entries(maps)) {
+			for (const s of z.stands || []) add(map, project.point(Number(map), s.x, s.y, s.f || 'e'));
+			for (const t of Object.values(z.tracks || {})) for (const [x, y] of t.pts) add(map, project.point(Number(map), x, y, t.f || 'e'));
+		}
+		for (const o of Object.values(objects)) {
+			if (!o.roles || !o.roles.includes('fishing')) continue;
+			for (const [map, s] of Object.entries(o.spawns || {})) if (maps[map]) for (const [x, y] of require('./route').allPoints(s)) add(map, project.point(Number(map), x, y, s.f));
+		}
+		const SH = require('./shores');
+		for (const [map, list] of Object.entries(SH.shores(seeds, project, nav))) maps[map].shores = list;
+		// Each recorded stand as the grid sees it (shores.js checkStand): `moved` to the nearest shore point when the grid
+		// puts it on the water or by none, `gone` when no shore is near.
+		for (const [map, z] of Object.entries(maps)) {
+			for (const s of z.stands || []) {
+				const at = SH.checkStand(project, nav, map, s, z.shores);
+				if (!at) s.gone = true;
+				else if (at[0] !== s.x || at[1] !== s.y) s.moved = at;
+			}
+		}
+	}
 	return { maps };
 }
 
@@ -286,18 +310,20 @@ function render(table) {
 		const z = table.maps[map];
 		L.push(`\t\t${JSON.stringify(map)}: {`);
 		L.push(`\t\t\t"area": ${JSON.stringify(z.area)}, "full": ${JSON.stringify(z.full)},`);
-		L.push(`\t\t\t"loot": ${JSON.stringify(z.loot)}${z.stands || z.tracks ? ',' : ''}`);
+		L.push(`\t\t\t"loot": ${JSON.stringify(z.loot)}${z.stands || z.tracks || z.shores ? ',' : ''}`);
 		if (z.stands) {
 			L.push('\t\t\t"stands": [');
 			z.stands.forEach((s, j) => L.push(`\t\t\t\t${JSON.stringify(s)}${j < z.stands.length - 1 ? ',' : ''}`));
-			L.push(`\t\t\t]${z.tracks ? ',' : ''}`);
+			L.push(`\t\t\t]${z.tracks || z.shores ? ',' : ''}`);
 		}
 		if (z.tracks) {
 			const subs = Object.keys(z.tracks);
 			L.push('\t\t\t"tracks": {');
 			subs.forEach((n, j) => L.push(`\t\t\t\t${JSON.stringify(n)}: ${JSON.stringify(z.tracks[n])}${j < subs.length - 1 ? ',' : ''}`));
-			L.push('\t\t\t}');
+			L.push(`\t\t\t}${z.shores ? ',' : ''}`);
 		}
+		// Fishing stands from the walking grid (shores.js): land within cast range of water, map percent.
+		if (z.shores) L.push(`\t\t\t"shores": ${JSON.stringify(z.shores)}`);
 		L.push(`\t\t}${i < ids.length - 1 ? ',' : ''}`);
 	});
 	L.push('\t}', '}', '');

@@ -42,10 +42,11 @@ function stepsOf(file) {
 		if (sk) s.target = Number(sk[1]);
 		const c = /^ {2}collect (\d+) x(\d+)(?: quest \d+)?(?: gather Fishing (\d+))?/.exec(l);
 		if (c && !s.collect) s.collect = { item: Number(c[1]), count: Number(c[2]), skill: Number(c[3] || 0) };
-		const a = /^ {2}area (.+?) "([^"]+)"( near)? lvl (\d+) .*?(?:items ([\d,]+) )?(?:only (\S+) )?(live )?(?:respawn \d+ )?skill (\d+)(?: nodes "([^"]+)")? at (.+)$/.exec(l);
+		const a = /^ {2}area (.+?) "([^"]+)"( near)? lvl (\d+) .*?(?:items ([\d,]+) )?(?:only (\S+) )?(live )?(?:respawn \d+ )?skill (\d+)(?: nodes "([^"]+)")?(?: stands ([\d., ]+?))? at (.+)$/.exec(l);
 		if (/^ {2}area /.test(l)) {
 			assert.ok(a, `${file}: ${s.title}: unreadable area line ${l.slice(0, 100)}`);
-			s.waters.push({ zone: a[1], name: a[2], near: !!a[3], lvl: Number(a[4]), items: (a[5] || '').split(',').filter(Boolean).map(Number), only: a[6] || null, live: !!a[7], skill: Number(a[8]), nodes: a[9] ? a[9].split(',') : [], poly: a[10].split(' ').map((p) => p.split(',').map(Number)) });
+			const pts = (t) => t.split(' ').map((p) => p.split(',').map(Number));
+			s.waters.push({ zone: a[1], name: a[2], near: !!a[3], lvl: Number(a[4]), items: (a[5] || '').split(',').filter(Boolean).map(Number), only: a[6] || null, live: !!a[7], skill: Number(a[8]), nodes: a[9] ? a[9].split(',') : [], stands: a[10] ? pts(a[10]) : [], poly: pts(a[11]) });
 		}
 	}
 	return out;

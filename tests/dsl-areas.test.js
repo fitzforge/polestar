@@ -57,6 +57,14 @@ test('a skinning area names its creatures (`beasts <npc>:<count>,…`, most firs
 	assert.match(errors, /`beasts` in `area` needs <npc>:<count>/);
 });
 
+test('a water names its fishing stands (`stands <x,y> …`, land at its shore): the arrow\'s targets, packed like the outline', () => {
+	const r = compile(guideText(['step Fish', '  area Durotar "Darkspear Strand" lvl 5 count 3 lap 300 gain 4 stands 61.2,80.1 62.04,81.5 at 60,80 64,80 62,84', '  skill Fishing 75']));
+	assert.deepEqual(r.errors, [], r.text);
+	assert.equal(goalsOf(r)[0].candidates[0].stands, '61.2,80.1;62.04,81.5');
+	const errors = compile(guideText(['step F', '  area Durotar "X" lvl 3 count 1 lap 3 gain 1 stands at 1,1 2,2 3,3', '  skill Fishing 50'])).errors.join('\n');
+	assert.match(errors, /`stands` in `area` needs one point or more/);
+});
+
 test('a loop line no longer takes `starter` or `respawn`: those are an area\'s', () => {
 	const errors = compile(guideText(['step S', '  loop Elwynn Forest lvl 2 lap 300 gain 2.5 starter at 40,40 45,45', '  skill Mining 50'])).errors.join('\n');
 	assert.match(errors, /unexpected "starter" in `loop`/);

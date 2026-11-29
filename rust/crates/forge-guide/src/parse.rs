@@ -839,8 +839,8 @@ fn parse_loop_candidate(lex: &Lex, ln: f64, cx: &mut Cx) -> Option<V> {
 }
 
 /// The words of an `area <zone> "<name>" …` line after its name.
-const AREA_WORDS: [&str; 16] = ["near", "lvl", "count", "lap", "gain", "yield", "levels", "items", "only", "live", "starter", "respawn", "skill", "nodes", "beasts", "at"];
-const AREA_USAGE: &str = "usage: area <zone> \"<name>\" [near] lvl <level> count <nodes> lap <seconds> gain|yield <per sweep> [levels <min>-<max>] [items <id,id>] [only <conditions>] [live] [starter] [respawn <seconds>] [skill <rank>] [nodes \"<kind>,<kind>\"] [beasts <npc>:<count>,…] at <x,y> <x,y> <x,y> …";
+const AREA_WORDS: [&str; 17] = ["near", "lvl", "count", "lap", "gain", "yield", "levels", "items", "only", "live", "starter", "respawn", "skill", "nodes", "beasts", "stands", "at"];
+const AREA_USAGE: &str = "usage: area <zone> \"<name>\" [near] lvl <level> count <nodes> lap <seconds> gain|yield <per sweep> [levels <min>-<max>] [items <id,id>] [only <conditions>] [live] [starter] [respawn <seconds>] [skill <rank>] [nodes \"<kind>,<kind>\"] [beasts <npc>:<count>,…] [stands <x,y> …] at <x,y> <x,y> <x,y> …";
 
 /// `area <zone or map <uiMapID>> "<name>" [near] lvl <level> count <nodes> lap <seconds> gain|yield <per sweep>
 /// [levels <min>-<max>] [items <id,id>] [only <conditions>] [live] [starter] [respawn <seconds>] [skill <rank>]
@@ -891,7 +891,8 @@ fn parse_area_candidate(lex: &Lex, ln: f64, cx: &mut Cx) -> Option<V> {
 		}
 		match w.as_str() {
 			"near" | "live" | "starter" => out.set(&w, true),
-			"at" => {
+			// `stands`: a water's fishing stands, land at its shore in cast range (the arrow's targets).
+			"at" | "stands" => {
 				let mut pts: Vec<V> = Vec::new();
 				while i < toks.len() && !word(&toks[i]) {
 					let p = toks[i].text.split_once(',').filter(|(x, y)| is_num(x) && is_num(y));
@@ -901,6 +902,10 @@ fn parse_area_candidate(lex: &Lex, ln: f64, cx: &mut Cx) -> Option<V> {
 					};
 					pts.push(arr![str_to_num(x), str_to_num(y)]);
 					i += 1;
+				}
+				if w == "stands" && pts.is_empty() {
+					cx.err(ln, "`stands` in `area` needs one point or more: stands <x,y> …", usage);
+					return None;
 				}
 				out.set(key, V::from(pts));
 			}
