@@ -34,14 +34,11 @@ return {
 	-- Step 6: Craft 28 Linen Belts until 55
 	-- plural, as words: Linen Belts = {item:7026} Linen Belt
 	["Craft 28 Linen Belts until 55"] = "",
-	["About 28 crafts."] = "",
 
 	-- Step 7: Buy 82 Fine Thread
 	-- {item:2321} Fine Thread
 	["Buy 82 {item:2321}"] = "",
-	-- {spell:3848} Double-stitched Woolen Shoulders
-	-- plural, as words: Woolen Capes = {spell:2402} Woolen Cape · Azure Silk Hoods = {item:7048} Azure Silk Hood · Small Silk Packs = {spell:3813} Small Silk Pack
-	["For 22 Woolen Capes, 5 {spell:3848}, 5 Azure Silk Hoods and 15 Small Silk Packs."] = "",
+	["For the crafts to 140."] = "",
 
 	-- Step 8: Buy 10 Blue Dye
 	-- {item:6260} Blue Dye
@@ -57,7 +54,6 @@ return {
 	-- Step 10: Train Journeyman Tailoring
 	-- {skill:197} Tailoring
 	["Train Journeyman {skill:197}"] = "",
-	["Needs level 10."] = "",
 
 	-- Step 11: Learn Bolt of Woolen Cloth
 	-- {spell:2964} Bolt of Woolen Cloth
@@ -66,20 +62,19 @@ return {
 	-- Step 12: Learn Woolen Cape
 	-- {spell:2402} Woolen Cape
 	["Learn {spell:2402}"] = "",
-	["For 80-95: taught here now, so no second trip."] = "",
+	["For 80-95: taught now, saving a trip."] = "",
 
 	-- Step 13: Craft 37 Bolts of Woolen Cloth · keep them for the capes and shoulders
 	["Craft 37 Bolts of Woolen Cloth · keep them for the capes and shoulders"] = "",
-	-- {skill:197} Tailoring
-	["They take {skill:197} to about 80. No points past 75 until Journeyman."] = "",
+	["No points past 75 until Journeyman."] = "",
 
 	-- Step 14: Learn Woolen Cape
-	["Taught at 55, before the part of the guide you started from."] = "",
+	["Taught at 55, earlier in the guide."] = "",
 
 	-- Step 15: Craft 22 Woolen Capes until 95
 	-- plural, as words: Woolen Capes = {spell:2402} Woolen Cape
 	["Craft 22 Woolen Capes until 95"] = "",
-	["About 22 crafts. Past 80 already from the bolts? These carry on from where you are."] = "",
+	["These carry on from wherever the bolts left you."] = "",
 
 	-- Step 16: Learn Double-stitched Woolen Shoulders
 	-- {spell:3848} Double-stitched Woolen Shoulders
@@ -88,7 +83,6 @@ return {
 	-- Step 17: Craft 5 Double-stitched Woolen Shoulders until 100
 	-- {spell:3848} Double-stitched Woolen Shoulders
 	["Craft 5 {spell:3848} until 100"] = "",
-	["About 5 crafts."] = "",
 
 	-- Step 18: Get 220 Silk Cloth
 	-- {item:4306} Silk Cloth
@@ -125,7 +119,6 @@ return {
 	-- Step 25: Craft 15 Small Silk Packs until 140
 	-- plural, as words: Small Silk Packs = {spell:3813} Small Silk Pack
 	["Craft 15 Small Silk Packs until 140"] = "",
-	["About 15 crafts."] = "",
 
 	-- Step 26: Buy 40 Fine Thread
 	-- {item:2321} Fine Thread
@@ -136,15 +129,11 @@ return {
 	-- Step 27: Buy 74 Red Dye
 	-- {item:2604} Red Dye
 	["Buy 74 {item:2604}"] = "",
-	-- {item:7062} Crimson Silk Pantaloons
-	-- plural, as words: Crimson Silk Vests = {item:7058} Crimson Silk Vest
-	["For 20 Crimson Silk Vests and 17 {item:7062}."] = "",
+	["For the crafts to 200."] = "",
 
 	-- Step 28: Buy 100 Silken Thread
 	-- {item:4291} Silken Thread
 	["Buy 100 {item:4291}"] = "",
-	-- {item:7062} Crimson Silk Pantaloons · {item:9999} Black Mageweave Leggings
-	["For 17 {item:7062} and 22 {item:9999}."] = "",
 
 	-- Step 29: Get 115 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
@@ -154,7 +143,6 @@ return {
 	-- Step 30: Train Expert Tailoring
 	-- {skill:197} Tailoring
 	["Train Expert {skill:197}"] = "",
-	["Needs level 20."] = "",
 
 	-- Step 31: Learn Bolt of Mageweave
 	-- {spell:3865} Bolt of Mageweave
@@ -171,7 +159,7 @@ return {
 	["For 80 Bolts of Silk Cloth."] = "",
 
 	-- Step 34: Learn Bolt of Silk Cloth
-	["Taught at 100, before the part of the guide you started from."] = "",
+	["Taught at 100, earlier in the guide."] = "",
 
 	-- Step 35: Craft 80 Bolts of Silk Cloth
 	["Craft 80 Bolts of Silk Cloth"] = "",
@@ -184,7 +172,6 @@ return {
 	-- Step 37: Craft 20 Crimson Silk Vests until 170
 	-- plural, as words: Crimson Silk Vests = {item:7058} Crimson Silk Vest
 	["Craft 20 Crimson Silk Vests until 170"] = "",
-	["About 20 crafts."] = "",
 
 	-- Step 38: Get 272 Silk Cloth
 	-- {item:4306} Silk Cloth
@@ -202,12 +189,11 @@ return {
 	-- Step 42: Learn Black Mageweave Leggings
 	-- {spell:12049} Black Mageweave Leggings
 	["Learn {spell:12049}"] = "",
-	["For 185-200: taught here now, so no second trip."] = "",
+	["For 185-200: taught now, saving a trip."] = "",
 
 	-- Step 43: Craft 17 Crimson Silk Pantaloons until 185
 	-- {item:7062} Crimson Silk Pantaloons
 	["Craft 17 {item:7062} until 185"] = "",
-	["About 17 crafts."] = "",
 
 	-- Step 44: Get 105 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
@@ -215,26 +201,24 @@ return {
 	["For 21 Bolts of Mageweave."] = "",
 
 	-- Step 45: Learn Bolt of Mageweave
-	["Taught at 140, before the part of the guide you started from."] = "",
+	["Taught at 140, earlier in the guide."] = "",
 
 	-- Step 46: Craft 21 Bolts of Mageweave
 	["Craft 21 Bolts of Mageweave"] = "",
 	["Parts for the leggings; no skill points from these."] = "",
 
 	-- Step 47: Learn Black Mageweave Leggings
-	["Taught at 170, before the part of the guide you started from."] = "",
+	["Taught at 170, earlier in the guide."] = "",
 
 	-- Step 48: Craft 22 Black Mageweave Leggings until 200
 	-- {item:9999} Black Mageweave Leggings
 	["Craft 22 {item:9999} until 200"] = "",
-	["About 22 crafts. Yellow all the way: short of 200? A few more do it."] = "",
+	["Yellow all the way: short of 200? A few more do it."] = "",
 
 	-- Step 49: Buy 44 Heavy Silken Thread
 	-- {item:8343} Heavy Silken Thread
 	["Buy 44 {item:8343}"] = "",
-	-- {item:10027} Black Mageweave Shoulders
-	-- plural, as words: Red Mageweave Bags = {item:10051} Red Mageweave Bag
-	["For 5 {item:10027} and 17 Red Mageweave Bags."] = "",
+	["For the crafts to 280."] = "",
 
 	-- Step 50: Buy 34 Red Dye
 	-- {item:2604} Red Dye
@@ -245,9 +229,6 @@ return {
 	-- Step 51: Buy 74 Rune Thread
 	-- {item:14341} Rune Thread
 	["Buy 74 {item:14341}"] = "",
-	-- {item:13863} Runecloth Gloves · {item:254123} Runecloth Cuffs
-	-- plural, as words: Runecloth Belts = {item:13856} Runecloth Belt
-	["For 24 Runecloth Belts, 11 {item:13863} and 39 {item:254123}."] = "",
 
 	-- Step 52: Get 75 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
@@ -257,17 +238,16 @@ return {
 	-- Step 53: Train Artisan Tailoring
 	-- {skill:197} Tailoring
 	["Train Artisan {skill:197}"] = "",
-	["Needs level 35."] = "",
 
 	-- Step 54: Learn Black Mageweave Shoulders
 	-- {spell:12074} Black Mageweave Shoulders
 	["Learn {spell:12074}"] = "",
-	["For 200-205: taught here now, so no second trip."] = "",
+	["For 200-205: taught now, saving a trip."] = "",
 
 	-- Step 55: Learn Red Mageweave Bag
 	-- {spell:12079} Red Mageweave Bag
 	["Learn {spell:12079}"] = "",
-	["For 215-225: taught here now, so no second trip."] = "",
+	["For 215-225: taught now, saving a trip."] = "",
 
 	-- Step 57: Craft 15 Bolts of Mageweave
 	["Craft 15 Bolts of Mageweave"] = "",
@@ -301,12 +281,12 @@ return {
 	["Parts for the bags; no skill points from these."] = "",
 
 	-- Step 65: Learn Red Mageweave Bag
-	["Taught at 200, before the part of the guide you started from."] = "",
+	["Taught at 200, earlier in the guide."] = "",
 
 	-- Step 66: Craft 17 Red Mageweave Bags until 225
 	-- plural, as words: Red Mageweave Bags = {item:10051} Red Mageweave Bag
 	["Craft 17 Red Mageweave Bags until 225"] = "",
-	["About 17 crafts. Yellow all the way: short of 225? The belts next carry on."] = "",
+	["Yellow all the way; the belts next carry on."] = "",
 
 	-- Step 67: Get 245 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
@@ -314,7 +294,7 @@ return {
 	["For 49 Bolts of Runecloth."] = "",
 
 	-- Step 68: Learn Bolt of Runecloth
-	["Taught at 205, before the part of the guide you started from."] = "",
+	["Taught at 205, earlier in the guide."] = "",
 
 	-- Step 69: Craft 49 Bolts of Runecloth
 	["Craft 49 Bolts of Runecloth"] = "",
@@ -327,7 +307,7 @@ return {
 	-- Step 71: Craft 24 Runecloth Belts until 240
 	-- plural, as words: Runecloth Belts = {item:13856} Runecloth Belt
 	["Craft 24 Runecloth Belts until 240"] = "",
-	["About 24 crafts. No points past 225 until Artisan is trained."] = "",
+	["No points past 225 until Artisan is trained."] = "",
 
 	-- Step 72: Get 220 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
@@ -350,15 +330,15 @@ return {
 	-- {area:2255} Everlook · {zone:1452} Winterspring
 	["In the {area:2255} bank building, {zone:1452}."] = "",
 
-	-- Step 77: Learn Runecloth Gloves
-	-- {spell:18417} Runecloth Gloves
-	["Learn {spell:18417}"] = "",
-	["From the pattern in your bags."] = "",
+	-- Step 77: Use Pattern: Runecloth Gloves
+	-- {item:14481} Pattern: Runecloth Gloves
+	["Use {item:14481}"] = "",
+	-- {item:13863} Runecloth Gloves
+	["It teaches {item:13863}."] = "",
 
 	-- Step 78: Craft 11 Runecloth Gloves until 250
 	-- {item:13863} Runecloth Gloves
 	["Craft 11 {item:13863} until 250"] = "",
-	["About 11 crafts."] = "",
 
 	-- Step 79: Get 975 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
@@ -381,14 +361,15 @@ return {
 	-- {npc:266901} Pexmit · {zone:2482} Mount Hyjal
 	["{npc:266901} roams {zone:2482}. It binds when picked up."] = "",
 
-	-- Step 84: Learn Runecloth Cuffs
-	-- {spell:1257487} Runecloth Cuffs
-	["Learn {spell:1257487}"] = "",
+	-- Step 84: Use Pattern: Runecloth Cuffs
+	-- {item:254124} Pattern: Runecloth Cuffs
+	["Use {item:254124}"] = "",
+	-- {item:254123} Runecloth Cuffs
+	["It teaches {item:254123}."] = "",
 
 	-- Step 85: Craft 39 Runecloth Cuffs until 280
 	-- {item:254123} Runecloth Cuffs
 	["Craft 39 {item:254123} until 280"] = "",
-	["About 39 crafts."] = "",
 
 	-- Step 86: Buy Pattern: Runecloth Shoulders at the Auction House
 	-- {item:14504} Pattern: Runecloth Shoulders
@@ -401,13 +382,17 @@ return {
 	["Buy {item:14505} at the Auction House"] = "",
 	["A rarer world drop: with it, the turbans reach 300."] = "",
 
-	-- Step 88: Learn Runecloth Shoulders
-	-- {spell:18449} Runecloth Shoulders
-	["Learn {spell:18449}"] = "",
+	-- Step 88: Use Pattern: Runecloth Shoulders
+	-- {item:14504} Pattern: Runecloth Shoulders
+	["Use {item:14504}"] = "",
+	-- {item:13867} Runecloth Shoulders
+	["It teaches {item:13867}."] = "",
 
-	-- Step 89: Learn Wizardweave Turban
-	-- {spell:18450} Wizardweave Turban
-	["Learn {spell:18450}"] = "",
+	-- Step 89: Use Pattern: Wizardweave Turban
+	-- {item:14505} Pattern: Wizardweave Turban
+	["Use {item:14505}"] = "",
+	-- {item:14130} Wizardweave Turban
+	["It teaches {item:14130}."] = "",
 
 	-- Step 90: Buy 58 Rune Thread
 	-- {item:14341} Rune Thread
@@ -434,7 +419,6 @@ return {
 	-- Step 96: Craft 58 Runecloth Shoulders until 300
 	-- {item:13867} Runecloth Shoulders
 	["Craft 58 {item:13867} until 300"] = "",
-	["About 58 crafts."] = "",
 
 	-- Step 97: Buy 58 Rune Thread
 	-- plural, as words: Wizardweave Turbans = {item:14130} Wizardweave Turban
@@ -449,47 +433,44 @@ return {
 	-- {item:7910} Star Ruby
 	["Get 58 {item:7910}"] = "",
 
-	-- Step 100: Get 232 Dream Dust
+	-- Step 100: Get 232 Dream Dust · Disenchant: Professions tab (K by default)
 	-- {item:11176} Dream Dust
-	["Get 232 {item:11176}"] = "",
+	["Get 232 {item:11176} · Disenchant: Professions tab (K by default)"] = "",
 
 	-- Step 102: Craft 348 Bolts of Runecloth
 	["Craft 348 Bolts of Runecloth"] = "",
 	["Parts for the turbans; no skill points from these."] = "",
 
-	-- Step 103: Learn Wizardweave Turban
-	["Taught at 280, before the part of the guide you started from."] = "",
-
-	-- Step 104: Craft 58 Wizardweave Turbans until 300
+	-- Step 103: Craft 58 Wizardweave Turbans until 300
 	-- plural, as words: Wizardweave Turbans = {item:14130} Wizardweave Turban
 	["Craft 58 Wizardweave Turbans until 300"] = "",
 
-	-- Step 105: Buy 31 Rune Thread
+	-- Step 104: Buy 31 Rune Thread
 	-- {item:14341} Rune Thread
 	["Buy 31 {item:14341}"] = "",
 	-- {item:254123} Runecloth Cuffs
 	["For 31 {item:254123}."] = "",
 
-	-- Step 106: Get 775 Runecloths
+	-- Step 105: Get 775 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
 	["Get 775 Runecloths"] = "",
 	["For 155 Bolts of Runecloth."] = "",
 
-	-- Step 107: Get 31 Ironweb Spider Silk
+	-- Step 106: Get 31 Ironweb Spider Silk
 	-- {item:14227} Ironweb Spider Silk
 	["Get 31 {item:14227}"] = "",
 
-	-- Step 109: Craft 155 Bolts of Runecloth
+	-- Step 108: Craft 155 Bolts of Runecloth
 	["Craft 155 Bolts of Runecloth"] = "",
 	["Parts for the last cuffs; no skill points from these."] = "",
 
-	-- Step 110: Learn Runecloth Cuffs
-	["Taught at 250, before the part of the guide you started from."] = "",
+	-- Step 109: Use Pattern: Runecloth Cuffs
+	["Taught at 250, earlier in the guide."] = "",
 
-	-- Step 111: Craft 31 Runecloth Cuffs until 290
+	-- Step 110: Craft 31 Runecloth Cuffs until 290
 	-- {item:254123} Runecloth Cuffs
 	["Craft 31 {item:254123} until 290"] = "",
-	["About 31 crafts. Green now. Past 290 a point is rare: only the two Auction House patterns reach 300."] = "",
+	["Then only the two Auction House patterns reach 300."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["124 {item:14227} for {item:13867}: it drops from {npc:11739} (level 57-59) at the marked spot."] = "124 {item:14227} для {item:13867}: падает с NPC {npc:11739} (57-59 уровень) в отмеченном месте.",

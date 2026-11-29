@@ -98,6 +98,13 @@ const HERB_NODES = {
 // quest data; no role in objects.json).
 const FOREVER_KINDS = new Set(['Poor Copper Vein', 'Chunk of Amber', 'Large Chunk of Amber', 'Wilted Peacebloom', 'Stunted Silverleaf']);
 
+// Veins the routes leave out but the node spawn markers show (gathering-nodes.json, every kind with spawns):
+// instance-only and ooze-guarded kinds take their skill from here (an ooze-covered vein its vein's).
+const OTHER_NODES = {
+	'Indurium Mineral Vein': 150,
+	'Hakkari Thorium Vein': 250,
+};
+
 function skinningReq(level) {
 	if (level <= 10) return 1;
 	if (level <= 20) return (level - 10) * 10;
@@ -168,6 +175,7 @@ module.exports = {
 	MINING_NODES,
 	HERB_NODES,
 	FOREVER_KINDS,
+	OTHER_NODES,
 	skinningReq,
 	RANKS,
 	ZONES,

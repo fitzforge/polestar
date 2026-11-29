@@ -161,16 +161,23 @@ section Tailoring 125-140
 step Get 30 Heavy Leather
   tip For 15 Small Silk Packs.
   collect 4234 x30 gather Skinning 150
-  loop Swamp of Sorrows lvl 42 lap 3514 yield 151.3 only Alliance r 80 at 70.7,10.0 72.1,17.5 76.9,11.5 82.2,16.5 84.6,22.3 86.7,28.5 89.1,37.0 74.6,25.5 69.0,24.4 61.4,32.4 68.2,13.7 66.3,9.6
-  loop Dustwallow Marsh lvl 41 lap 1000 yield 35.1 r 80 at 32.6,65.1 34.0,71.5 34.2,69.0 35.6,66.4 35.3,61.0 36.4,58.7 39.4,58.7 38.9,53.4 37.3,51.5 34.4,49.5 35.0,55.4 34.8,58.4
-  loop Stranglethorn Vale lvl 41 lap 700 yield 19.9 r 80 at 33.1,66.3 32.3,68.4 31.3,66.9 31.7,59.9 32.4,58.0 33.7,63.3 34.7,65.5
-  loop Alterac Mountains lvl 36 lap 1843 yield 47.3 only Alliance r 80 at 40.1,90.9 40.5,95.9 36.1,85.1 30.1,87.4 32.3,82.5 30.0,73.6 30.5,62.2 32.9,67.1 35.5,70.5 39.7,70.4 41.7,64.9 44.1,78.4
-  loop Wetlands lvl 30 lap 943 yield 8.6 only Alliance r 80 at 69.2,31.6 69.3,28.2 65.1,28.7 66.5,30.7 68.3,36.5 71.0,38.9
-  loop Thousand Needles lvl 32 lap 629 yield 4.8 r 80 at 76.1,56.3 76.9,53.4 73.3,56.2 70.8,55.1 74.7,61.6 77.6,59.8
-  loop Swamp of Sorrows lvl 42 lap 2757 yield 115.5 only Horde r 80 at 70.7,10.0 66.3,9.6 68.2,13.7 69.0,24.4 69.4,33.0 72.1,17.5 75.8,20.8 74.6,25.5 78.0,27.4 84.6,22.3 82.2,16.5 76.9,11.5
-  loop Desolace lvl 35 lap 786 yield 17.9 only Horde r 80 at 70.3,59.5 72.3,55.2 74.0,58.9 72.0,63.7 69.3,65.6 66.9,69.5 65.8,61.0 64.1,57.7 66.1,56.5 65.6,52.8 68.5,54.2 68.1,57.2
-  loop Arathi Highlands lvl 33 lap 643 yield 5.0 only Horde r 80 at 65.3,42.3 62.9,45.8 64.0,50.5 67.1,56.3 70.6,51.0 74.0,48.3 69.1,38.5 69.9,31.0 67.2,34.1 65.7,37.2
-  loop Alterac Mountains lvl 31 lap 543 yield 3.2 only Horde r 80 at 80.0,58.9 76.8,63.7 73.5,67.0 84.3,51.6 90.0,46.5
+  area Swamp of Sorrows "Sorrowmurk" lvl 39 count 118 lap 1986 yield 74.3 levels 39-39 only Alliance respawn 300 beasts 768:118 at 86.4,67.6 89.1,65.1 93.4,45.4 93.3,38.3 89.4,25.7 85.2,16.3 83.5,15.5 75.9,25.4 75.5,27.2 80.9,59.8
+  area Dustwallow Marsh "The Quagmire" lvl 38 count 86 lap 1770 yield 64.0 levels 37-38 only Alliance respawn 300 beasts 4344:52,4343:34 at 38.7,60.8 43.6,59.3 46.4,49.6 44.8,38.6 43.3,35.9 42.0,36.4 33.7,40.2 32.9,42.2 34.9,58.1 36.2,59.6
+  area Feralas "Sardor Isle" lvl 40 count 32 lap 757 yield 22.4 levels 40-40 only Alliance respawn 300 beasts 5286:32 at 30.9,53.2 32.3,50.9 31.9,49.7 31.5,48.6 28.7,44.3 27.1,43.1 26.6,43.6 25.4,47.1
+  area Stranglethorn Vale "Nesingwary's Expedition" near lvl 32 count 118 lap 2081 yield 44.1 levels 29-32 only Alliance respawn 300 beasts 681:31,736:29,682:26,683:9,1108:9,1150:9,688:5 at 36.9,18.9 38.0,18.8 39.1,17.2 40.3,14.6 40.7,9.9 40.7,9.8 39.6,6.0 30.6,1.8 27.3,9.4 27.8,16.9
+  area Ashenvale "The Howling Vale" lvl 27 count 52 lap 1206 yield 11.8 levels 26-27 only Alliance respawn 300 beasts 3818:47,3825:5 at 62.5,48.2 64.3,44.5 58.0,30.2 56.8,28.7 54.8,29.5 53.8,31.0 53.1,34.8 53.6,41.0 60.9,47.7
+  area Thousand Needles "The Shimmering Flats" lvl 30 count 27 lap 729 yield 5.7 levels 30-30 only Alliance respawn 300 beasts 4147:14,4142:13 at 72.4,69.6 81.1,64.9 84.5,56.1 84.3,53.6 76.3,51.8 70.2,54.8
+  area Stranglethorn Vale "Rebel Camp" near lvl 30 count 55 lap 1238 yield 11.0 levels 29-30 only Alliance respawn 300 beasts 681:26,683:17,1150:12 at 35.9,15.9 38.8,15.9 43.3,13.8 43.5,12.4 43.4,10.4 41.7,7.7 39.4,5.8 30.9,8.2 31.1,9.8 33.4,13.4
+  area Thousand Needles "The Great Lift" near lvl 26 count 6 lap 386 yield 1.4 levels 26-26 only Alliance respawn 300 beasts 4248:6 at 24.9,33.3 28.6,30.9 27.9,26.4 26.1,26.1
+  area Swamp of Sorrows "Fallow Sanctuary" lvl 40 count 143 lap 2357 yield 91.1 levels 38-39 only Horde respawn 300 beasts 768:134,1082:9 at 58.6,36.3 68.9,34.8 76.4,31.5 85.3,22.0 85.1,17.3 82.1,9.8 71.6,3.9 66.1,7.0 65.2,8.6 55.4,35.6
+  area Dustwallow Marsh "The Quagmire" lvl 40 count 126 lap 2471 yield 88.3 levels 37-39 only Horde respawn 300 beasts 4398:49,4343:46,4344:31 at 43.3,59.3 43.9,59.0 56.8,46.0 57.2,41.2 48.7,29.9 47.2,29.4 40.9,30.1 34.0,33.4 32.8,42.7 33.9,49.9
+  area Feralas "Lower Wilds" lvl 41 count 40 lap 1026 yield 28.0 levels 40-40 only Horde respawn 300 beasts 5286:40 at 79.4,47.2 80.1,47.2 86.0,46.4 89.6,40.1 89.4,39.1 88.9,37.3 75.3,36.9 75.1,38.5 78.1,45.0
+  area Stranglethorn Vale "Lake Nazferiti" lvl 35 count 83 lap 1672 yield 33.6 levels 29-35 only Horde respawn 300 beasts 682:25,1152:15,683:14,686:8,681:7,1150:6,1108:4,689:2,736:2 at 40.7,25.3 47.6,18.8 49.6,9.3 41.2,7.4 38.9,7.2 37.4,11.9 37.4,22.0
+  area Ashenvale "The Howling Vale" lvl 27 count 42 lap 1010 yield 9.6 levels 26-27 only Horde respawn 300 beasts 3818:39,3825:3 at 63.5,45.8 64.3,44.5 58.1,30.2 56.9,28.7 54.8,29.5 53.8,31.0 53.1,34.9 53.6,41.2 58.3,44.5
+  area Thousand Needles "The Screeching Canyon" lvl 27 count 40 lap 988 yield 8.3 levels 25-27 only Horde respawn 300 beasts 4248:29,4124:8,4126:3 at 40.7,56.7 42.3,52.7 37.7,46.8 28.4,39.1 24.8,36.6 21.8,37.4 20.9,41.5 24.5,46.8 29.4,52.3 36.2,55.7
+  area Desolace "Sargeron" near lvl 30 count 22 lap 614 yield 4.6 levels 30-30 only Horde respawn 300 beasts 4696:22 at 80.4,36.5 79.0,33.1 70.6,23.0 67.3,25.0 68.0,35.3
+  area Thousand Needles "The Great Lift" near lvl 26 count 20 lap 586 yield 3.2 levels 25-26 only Horde respawn 300 beasts 4248:14,4126:6 at 28.6,41.0 36.8,32.2 37.1,30.0 37.1,29.0 35.7,26.0 34.0,24.2 23.5,25.6 24.7,38.1 26.9,40.9
+  area Stranglethorn Vale "Nesingwary's Expedition" near lvl 30 count 49 lap 1126 yield 9.8 levels 29-30 only Horde respawn 300 beasts 681:24,683:13,1150:12 at 35.9,15.9 38.8,15.9 43.3,13.8 43.5,12.4 43.4,10.4 41.7,7.7 34.2,7.7 31.0,8.2 31.1,9.8 33.3,13.4
   auction 4234 x30
 
 step Learn Small Silk Pack
@@ -399,11 +406,14 @@ step Get 220 Runecloths
 step Get 44 Rugged Leather
   tip For 11 Runecloth Gloves.
   collect 8170 x44 gather Skinning 225
-  loop Un'Goro Crater lvl 55 lap 1371 yield 30.8 r 80 at 67.4,15.5 69.1,17.6 70.7,21.4 68.3,21.3 62.5,17.6 64.9,16.8
-  loop Western Plaguelands lvl 54 lap 700 yield 14.3 r 80 at 45.7,44.0 46.8,39.8 45.4,37.2 43.5,40.2 43.1,46.8 44.9,49.5 46.6,47.3 51.1,47.0
-  loop The Hinterlands lvl 51 lap 2600 yield 51.3 r 80 at 63.7,51.0 67.2,50.9 69.5,54.7 72.0,58.6 66.0,58.2 61.9,55.3 58.7,52.2 54.1,53.1 54.7,44.6 57.4,48.1 62.1,44.3 61.1,48.6
-  loop Silithus lvl 56 lap 700 yield 11.2 r 80 at 60.1,25.8 56.5,32.2 55.3,23.4 59.8,19.7 63.5,17.0 62.8,24.1 65.5,27.8 64.2,31.3
-  loop Azshara lvl 57 lap 443 yield 1.5 only Horde r 80 at 22.5,62.5 19.7,66.4 20.5,69.6
+  area Un'Goro Crater "Golakka Hot Springs" lvl 53 count 70 lap 1447 yield 35.0 levels 51-51 respawn 300 beasts 9167:70 at 26.2,65.8 26.6,65.6 39.4,51.0 39.8,50.1 27.3,32.6 20.7,37.8 19.6,39.2 19.9,61.6
+  area Western Plaguelands "Gahrron's Withering" lvl 55 count 35 lap 818 yield 18.5 levels 53-55 respawn 300 beasts 1816:30,1817:5 at 50.6,65.1 58.4,63.1 59.4,61.9 63.3,49.7 61.0,48.6 56.5,49.7 53.9,51.1 48.3,62.4
+  area Azshara "Legashi Encampment" near lvl 51 count 47 lap 1166 yield 13.2 levels 50-50 respawn 300 beasts 6378:47 at 52.6,34.9 62.0,21.3 60.7,17.1 59.7,15.8 55.4,13.4 48.0,15.5 46.9,18.9 46.5,24.4
+  area The Hinterlands "Shaol'watha" lvl 47 count 46 lap 1064 yield 10.1 levels 47-47 only Alliance respawn 300 beasts 2926:46 at 72.5,64.0 78.8,52.1 77.3,48.4 62.6,41.9 58.7,48.5 57.7,51.7 57.6,54.8 66.5,61.7
+  area The Hinterlands "Valorwind Lake" near lvl 45 count 18 lap 557 yield 2.3 levels 45-45 only Alliance respawn 300 beasts 2925:18 at 41.1,68.3 48.7,62.2 51.2,59.1 47.1,46.8 42.4,45.1 41.3,45.1 38.9,45.0 36.7,61.5
+  area Azshara "Haldarr Encampment" near lvl 46 count 10 lap 443 yield 1.3 levels 45-45 respawn 300 beasts 8759:10 at 19.5,71.7 20.9,70.4 23.2,60.7 22.8,61.0 19.9,64.7 19.0,66.9 18.7,67.8
+  area Winterspring "Ice Thistle Hills" lvl 56 count 25 lap 657 yield 12.8 levels 54-55 only Horde respawn 300 beasts 7458:20,7443:5 at 69.1,54.4 69.3,48.7 68.2,40.9 67.6,40.6 65.6,39.8 64.9,41.9 66.0,52.0 67.2,53.5
+  area The Hinterlands "Valorwind Lake" near lvl 45 count 13 lap 486 yield 1.7 levels 45-45 only Horde respawn 300 beasts 2925:13 at 41.1,68.3 48.7,62.1 48.6,59.3 42.5,45.1 41.4,45.0 38.9,44.9 38.9,63.8
   auction 8170 x44
 
 step Learn Bolt of Runecloth
@@ -501,11 +511,14 @@ step Get 232 Rugged Leather
   when knows 18449
   tip For 58 Runecloth Shoulders.
   collect 8170 x232 gather Skinning 225
-  loop Un'Goro Crater lvl 55 lap 1371 yield 30.8 r 80 at 67.4,15.5 69.1,17.6 70.7,21.4 68.3,21.3 62.5,17.6 64.9,16.8
-  loop Western Plaguelands lvl 54 lap 700 yield 14.3 r 80 at 45.7,44.0 46.8,39.8 45.4,37.2 43.5,40.2 43.1,46.8 44.9,49.5 46.6,47.3 51.1,47.0
-  loop The Hinterlands lvl 51 lap 2600 yield 51.3 r 80 at 63.7,51.0 67.2,50.9 69.5,54.7 72.0,58.6 66.0,58.2 61.9,55.3 58.7,52.2 54.1,53.1 54.7,44.6 57.4,48.1 62.1,44.3 61.1,48.6
-  loop Silithus lvl 56 lap 700 yield 11.2 r 80 at 60.1,25.8 56.5,32.2 55.3,23.4 59.8,19.7 63.5,17.0 62.8,24.1 65.5,27.8 64.2,31.3
-  loop Azshara lvl 57 lap 443 yield 1.5 only Horde r 80 at 22.5,62.5 19.7,66.4 20.5,69.6
+  area Un'Goro Crater "Golakka Hot Springs" lvl 53 count 70 lap 1447 yield 35.0 levels 51-51 respawn 300 beasts 9167:70 at 26.2,65.8 26.6,65.6 39.4,51.0 39.8,50.1 27.3,32.6 20.7,37.8 19.6,39.2 19.9,61.6
+  area Western Plaguelands "Gahrron's Withering" lvl 55 count 35 lap 818 yield 18.5 levels 53-55 respawn 300 beasts 1816:30,1817:5 at 50.6,65.1 58.4,63.1 59.4,61.9 63.3,49.7 61.0,48.6 56.5,49.7 53.9,51.1 48.3,62.4
+  area Azshara "Legashi Encampment" near lvl 51 count 47 lap 1166 yield 13.2 levels 50-50 respawn 300 beasts 6378:47 at 52.6,34.9 62.0,21.3 60.7,17.1 59.7,15.8 55.4,13.4 48.0,15.5 46.9,18.9 46.5,24.4
+  area The Hinterlands "Shaol'watha" lvl 47 count 46 lap 1064 yield 10.1 levels 47-47 only Alliance respawn 300 beasts 2926:46 at 72.5,64.0 78.8,52.1 77.3,48.4 62.6,41.9 58.7,48.5 57.7,51.7 57.6,54.8 66.5,61.7
+  area The Hinterlands "Valorwind Lake" near lvl 45 count 18 lap 557 yield 2.3 levels 45-45 only Alliance respawn 300 beasts 2925:18 at 41.1,68.3 48.7,62.2 51.2,59.1 47.1,46.8 42.4,45.1 41.3,45.1 38.9,45.0 36.7,61.5
+  area Azshara "Haldarr Encampment" near lvl 46 count 10 lap 443 yield 1.3 levels 45-45 respawn 300 beasts 8759:10 at 19.5,71.7 20.9,70.4 23.2,60.7 22.8,61.0 19.9,64.7 19.0,66.9 18.7,67.8
+  area Winterspring "Ice Thistle Hills" lvl 56 count 25 lap 657 yield 12.8 levels 54-55 only Horde respawn 300 beasts 7458:20,7443:5 at 69.1,54.4 69.3,48.7 68.2,40.9 67.6,40.6 65.6,39.8 64.9,41.9 66.0,52.0 67.2,53.5
+  area The Hinterlands "Valorwind Lake" near lvl 45 count 13 lap 486 yield 1.7 levels 45-45 only Horde respawn 300 beasts 2925:13 at 41.1,68.3 48.7,62.1 48.6,59.3 42.5,45.1 41.4,45.0 38.9,44.9 38.9,63.8
   auction 8170 x232
 
 step Get 116 Ironweb Spider Silk
@@ -550,7 +563,7 @@ step Get 58 Star Ruby
   tip For 58 Wizardweave Turbans.
   auction 7910 x58
 
-step Get 232 Dream Dust
+step Get 232 Dream Dust · Disenchant: Professions tab (K by default)
   when !knows 18449
   when knows 18450
   tip For 58 Wizardweave Turbans.

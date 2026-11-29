@@ -14,7 +14,7 @@ return {
 	-- Step 2: Buy 54 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
 	["Buy 54 Empty Vials"] = "",
-	["For 9 Elixirs of Minor Force and 45 Elixirs of Minor Defense."] = "",
+	["For the crafts to 55."] = "",
 
 	-- Step 3: Get 9 Silverleaf
 	-- {item:765} Silverleaf
@@ -23,7 +23,6 @@ return {
 
 	-- Step 4: Craft 9 Elixirs of Minor Force until 10
 	["Craft 9 Elixirs of Minor Force until 10"] = "",
-	["About 9 crafts."] = "",
 
 	-- Step 5: Get 45 Silverleaf
 	-- {item:765} Silverleaf
@@ -36,13 +35,11 @@ return {
 
 	-- Step 7: Craft 45 Elixirs of Minor Defense until 55
 	["Craft 45 Elixirs of Minor Defense until 55"] = "",
-	["About 45 crafts."] = "",
 
 	-- Step 8: Buy 98 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
 	["Buy 98 Empty Vials"] = "",
-	-- plural, as words: Minor Mana Potions = {spell:2331} Minor Mana Potion · Lesser Mana Potions = {spell:3173} Lesser Mana Potion · Fire Oils = {item:6371} Fire Oil
-	["For 10 Minor Mana Potions, 28 Elixirs of Minor Fortitude, 30 Elixirs of Wisdom, 10 Lesser Mana Potions and 20 Fire Oils."] = "",
+	["For the crafts to 150."] = "",
 
 	-- Step 9: Get 10 Mageroyal
 	-- {item:785} Mageroyal
@@ -57,7 +54,6 @@ return {
 	-- Step 11: Train Journeyman Alchemy
 	-- {skill:171} Alchemy
 	["Train Journeyman {skill:171}"] = "",
-	["Needs level 10."] = "",
 
 	-- Step 12: Learn Minor Mana Potion
 	-- {spell:2331} Minor Mana Potion
@@ -66,12 +62,11 @@ return {
 	-- Step 13: Learn Elixir of Minor Fortitude
 	-- {spell:2334} Elixir of Minor Fortitude
 	["Learn {spell:2334}"] = "",
-	["For 65-90: taught here now, so no second trip."] = "",
+	["For 65-90: taught now, saving a trip."] = "",
 
 	-- Step 14: Craft 10 Minor Mana Potions until 65
 	-- plural, as words: Minor Mana Potions = {spell:2331} Minor Mana Potion
 	["Craft 10 Minor Mana Potions until 65"] = "",
-	["About 10 crafts."] = "",
 
 	-- Step 15: Get 28 Peacebloom
 	-- {item:2447} Peacebloom
@@ -83,11 +78,11 @@ return {
 	["Get 56 {item:2449}"] = "",
 
 	-- Step 17: Learn Elixir of Minor Fortitude
-	["Taught at 55, before the part of the guide you started from."] = "",
+	["Taught at 55, earlier in the guide."] = "",
 
 	-- Step 18: Craft 28 Elixirs of Minor Fortitude until 90
 	["Craft 28 Elixirs of Minor Fortitude until 90"] = "",
-	["About 28 crafts. No points past 75 until Journeyman is trained."] = "",
+	["No points past 75 until Journeyman is trained."] = "",
 
 	-- Step 19: Get 30 Mageroyal
 	-- {item:785} Mageroyal
@@ -104,7 +99,6 @@ return {
 
 	-- Step 22: Craft 30 Elixirs of Wisdom until 120
 	["Craft 30 Elixirs of Wisdom until 120"] = "",
-	["About 30 crafts."] = "",
 
 	-- Step 23: Get 10 Mageroyal
 	-- plural, as words: Lesser Mana Potions = {spell:3173} Lesser Mana Potion
@@ -135,14 +129,12 @@ return {
 	-- Step 29: Craft 20 Fire Oils · keep 30 for the Elixirs of Fire Power
 	-- plural, as words: Fire Oils = {item:6371} Fire Oil
 	["Craft 20 Fire Oils · keep 30 for the Elixirs of Fire Power"] = "",
-	-- {skill:171} Alchemy
-	["They take {skill:171} to about 150. Each craft makes 2 oils."] = "",
+	["Each craft makes 2 oils."] = "",
 
 	-- Step 30: Buy 87 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
 	["Buy 87 Leaded Vials"] = "",
-	-- plural, as words: Mana Potions = {spell:3452} Mana Potion · Nature Protection Potions = {item:6052} Nature Protection Potion
-	["For 15 Elixirs of Fire Power, 36 Mana Potions and 36 Nature Protection Potions."] = "",
+	["For the crafts to 225."] = "",
 
 	-- Step 31: Get 15 Kingsblood
 	-- {item:3356} Kingsblood
@@ -152,7 +144,6 @@ return {
 	-- Step 32: Train Expert Alchemy
 	-- {skill:171} Alchemy
 	["Train Expert {skill:171}"] = "",
-	["Needs level 20."] = "",
 
 	-- Step 33: Learn Elixir of Fire Power
 	-- {spell:7845} Elixir of Fire Power
@@ -160,7 +151,6 @@ return {
 
 	-- Step 34: Craft 15 Elixirs of Fire Power until 165
 	["Craft 15 Elixirs of Fire Power until 165"] = "",
-	["About 15 crafts."] = "",
 
 	-- Step 35: Get 36 Kingsblood
 	-- {item:3356} Kingsblood
@@ -179,7 +169,6 @@ return {
 	-- Step 38: Craft 36 Mana Potions until 195
 	-- plural, as words: Mana Potions = {spell:3452} Mana Potion
 	["Craft 36 Mana Potions until 195"] = "",
-	["About 36 crafts."] = "",
 
 	-- Step 39: Get 36 Liferoot
 	-- {item:3357} Liferoot
@@ -196,11 +185,11 @@ return {
 	-- {item:6057} Recipe: Nature Protection Potion · {npc:5594} Alchemist Pestlezugg · {npc:2848} Glyx Brewright · {npc:8158} Bronk
 	["Buy {item:6057} · {npc:5594}, {npc:2848} or {npc:8158}"] = "",
 
-	-- Step 43: Learn Nature Protection Potion
-	-- {spell:7259} Nature Protection Potion
-	["Learn {spell:7259}"] = "",
-	-- was: ["from the recipe in your bags"] = "使用背包中的配方"
-	["From the recipe in your bags."] = "",
+	-- Step 43: Use Recipe: Nature Protection Potion
+	-- {item:6057} Recipe: Nature Protection Potion
+	["Use {item:6057}"] = "",
+	-- {item:6052} Nature Protection Potion
+	["It teaches {item:6052}."] = "",
 
 	-- Step 44: Craft 36 Nature Protection Potions until 225
 	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion
@@ -209,13 +198,11 @@ return {
 	-- Step 45: Buy 73 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
 	["Buy 73 Leaded Vials"] = "",
-	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion · Stonescale Oils = {item:13423} Stonescale Oil
-	["For 26 Nature Protection Potions and 47 Stonescale Oils."] = "",
+	["For the crafts to 300."] = "",
 
 	-- Step 46: Buy 69 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
 	["Buy 69 Crystal Vials"] = "",
-	["For 25 Elixirs of Greater Intellect and 44 Elixirs of Greater Defense."] = "",
 
 	-- Step 47: Get 26 Liferoot
 	-- {item:3357} Liferoot
@@ -230,15 +217,14 @@ return {
 	-- Step 49: Train Artisan Alchemy
 	-- {skill:171} Alchemy
 	["Train Artisan {skill:171}"] = "",
-	["Needs level 35."] = "",
 
-	-- Step 50: Learn Nature Protection Potion
-	["Taught at 195, before the part of the guide you started from."] = "",
+	-- Step 50: Use Recipe: Nature Protection Potion
+	["Taught at 195, earlier in the guide."] = "",
 
 	-- Step 51: Craft 26 Nature Protection Potions until 235
 	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion
 	["Craft 26 Nature Protection Potions until 235"] = "",
-	["About 26 crafts. Green for the last 5 points: short of 235? A few more do it."] = "",
+	["Green for the last 5 points: a few extra may be needed."] = "",
 
 	-- Step 52: Get 15 Khadgar's Whisker
 	-- {object:2043} Khadgar's Whisker
@@ -269,8 +255,6 @@ return {
 	-- Step 58: Craft 47 Stonescale Oils · keep them all for the elixirs at 265
 	-- plural, as words: Stonescale Oils = {item:13423} Stonescale Oil
 	["Craft 47 Stonescale Oils · keep them all for the elixirs at 265"] = "",
-	-- {skill:171} Alchemy
-	["They take {skill:171} to about 260. Each craft makes 2 oils."] = "",
 
 	-- Step 59: Get 10 Khadgar's Whisker
 	-- {object:2043} Khadgar's Whisker
@@ -282,7 +266,7 @@ return {
 	["Get 10 {item:8839}"] = "",
 
 	-- Step 61: Learn Elixir of Greater Intellect
-	["Taught at 235, before the part of the guide you started from."] = "",
+	["Taught at 235, earlier in the guide."] = "",
 
 	-- Step 62: Craft 10 Elixirs of Greater Intellect until 265
 	["Craft 10 Elixirs of Greater Intellect until 265"] = "",
@@ -295,20 +279,21 @@ return {
 	-- Step 64: Buy Recipe: Elixir of Superior Defense · Soolie Berryfizz
 	-- {item:13478} Recipe: Elixir of Superior Defense · {npc:5178} Soolie Berryfizz
 	["Buy {item:13478} · {npc:5178}"] = "",
-	-- {item:13445} Elixir of Greater Defense
-	["Its name says Superior Defense; it teaches the {item:13445}."] = "",
+	["Despite its name, it teaches Greater Defense."] = "",
 
 	-- Step 65: Buy Recipe: Elixir of Superior Defense · Kor'geld
 	-- {item:13478} Recipe: Elixir of Superior Defense · {npc:3348} Kor'geld
 	["Buy {item:13478} · {npc:3348}"] = "",
 
-	-- Step 66: Learn Elixir of Greater Defense
-	-- {spell:17554} Elixir of Greater Defense
-	["Learn {spell:17554}"] = "",
+	-- Step 66: Use Recipe: Elixir of Superior Defense
+	-- {item:13478} Recipe: Elixir of Superior Defense
+	["Use {item:13478}"] = "",
+	-- {item:13445} Elixir of Greater Defense
+	["It teaches {item:13445}."] = "",
 
 	-- Step 67: Craft 44 Elixirs of Greater Defense until 300
 	["Craft 44 Elixirs of Greater Defense until 300"] = "",
-	["About 44 crafts. Yellow from 280: short of 300? A few more do it."] = "",
+	["Yellow from 280: short of 300? A few more do it."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["110 {item:2447} for {item:5997} and {spell:2331} (28 of them for 75-150: pick them all now): {skill:182}: {item:2447} (skill 1). The densest patch of {item:2447} in {zone:1411} is marked."] = "準備 110 個 {item:2447}，用於 {item:5997} 和 {spell:2331}（75-150 階段需要其中 28 個，現在一併採齊）：透過 {skill:182} 採集 {item:2447}（技能 1）。已標記 {zone:1411} 中 {item:2447} 最密集的區域。",

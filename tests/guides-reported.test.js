@@ -6601,13 +6601,30 @@ test("mariusch's report (#639): Vulgara, Aggor the Young and Bruuz are asked as 
 });
 
 test(`Hotline's report (#718): the Undead's Silverpine fishing step leads to Lordamere Lake, not the Great Sea coast`, { skip }, () => {
+	// The Horde's 75-150 step offers Silverpine's waters (areas): one of them is the lake by the ferry, its outline
+	// holding Fenwick Thatros at the Decrepit Ferry or passing within 80 yards of him.
 	const list = goals('forever/professions/fishing.guide');
-	const arrow = list.find(({ step, goal }) => step.title === 'Fishing: Silverpine Forest (50-125)' && goal.t === 'goto');
-	assert.ok(arrow, 'the Silverpine step has a waypoint');
+	const skill = list.find(({ goal }) => goal.t === 'skill' && goal.skill === 'Fishing' && (goal.candidates || []).some((c) => c.map === 1421));
+	assert.ok(skill, 'a fishing step offers Silverpine water');
 	const { point } = makeProjector(data.mapFrames);
 	const [x, y] = data.npcs[6570].spawns[1421].pts[0];
 	const ferry = point(1421, x, y, data.npcs[6570].spawns[1421].f);
-	assert.ok(dist(point(arrow.goal.map, arrow.goal.x, arrow.goal.y, arrow.goal.f || 'l'), ferry) < 80, 'within 80 yards of Fenwick Thatros at the Decrepit Ferry on the lake');
+	const corners = (c) => (typeof c.poly === 'string' ? c.poly.split(';').map((p) => p.split(',').map(Number)) : (c.poly || []).map((p) => (Array.isArray(p) ? p : [p.x, p.y])));
+	const inside = (pts) => {
+		let odd = false;
+		for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+			const [xi, yi] = pts[i];
+			const [xj, yj] = pts[j];
+			if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) odd = !odd;
+		}
+		return odd;
+	};
+	const lake = skill.goal.candidates.filter((c) => c.map === 1421).find((c) => {
+		const pts = corners(c);
+		return inside(pts) || pts.some(([px, py]) => dist(point(1421, px, py, c.f || 'l'), ferry) < 80);
+	});
+	assert.ok(lake, 'a Silverpine water by Fenwick Thatros at the Decrepit Ferry on the lake');
+	assert.notEqual(lake.area, 'The Great Sea');
 });
 
 // Dingus's report (#844): Josetta does not offer Desperate Prayer to Human priests; they take Divine Grace.
@@ -18332,23 +18349,29 @@ test('#2822: Wetlands (Alliance): Death to the Dragonmaw is a group choice at Ho
 
 // #2529 (0.3.7.2, Undead Warlock in Orgrimmar): Fishing 1-50 sent each race to its own starting area's water, so an
 // Undead in Orgrimmar was sent across the sea to Brightwater Lake with the Durotar coast next door. Every starting-area
-// shore loses no fish from skill 25 and below 75 every catch raises the skill, so the band is one step per faction whose
-// places are all of its starting areas' shores (`skill … nearest`): the arrow takes the nearest. Zephras Isle's shore
-// is for Skyborne only. Pairs with #976 (a Gnome in Darkshore sent back to Dun Morogh).
+// shore loses no fish from skill 25 and below 75 every catch raises the skill, so the band is one step whose waters are
+// all of each side's starting areas' shores: the window lists the nearest first. Zephras Isle's shore is for Skyborne
+// only, and a Skyborne takes the other starting areas' shores only from the level Zephras' asks (a level 5 Skyborne
+// waits for Zephras Isle rather than going off the island). Pairs with #976 (a Gnome in Darkshore sent back to Dun Morogh).
 test('#2529: Fishing 1-50 leads to the nearest of the faction\'s starting-area shores, wherever the character is', { skip }, () => {
 	const list = goals('forever/professions/fishing.guide');
-	const first = list.filter(({ goal }) => goal.t === 'skill' && goal.skill === 'Fishing' && goal.level === 50);
-	assert.equal(first.length, 2, 'one step per faction');
-	const shores = { Alliance: [1429, 1426, 1438], Horde: [1411, 1412, 1420] };
-	for (const { step, goal } of first) {
-		const [side] = step.only.factions;
-		const open = goal.candidates.filter((c) => !c.races).map((c) => c.map);
-		assert.deepEqual(open, shores[side], `${side}: every starting-area shore, for every race of the side`);
-		assert.ok(goal.candidates.every((c) => c.faction === side[0]), `${side}: the side's own shores`);
-		const isle = goal.candidates.filter((c) => c.races);
-		assert.deepEqual(isle.map((c) => [c.map, c.races]), [[2521, ['Skyborne']]], `${side}: Zephras Isle for Skyborne only`);
-		assert.ok(!step.goals.some((g) => g.t === 'goto'), `${side}: the shores are the goal's places, no goto of its own`);
+	// The starting-area band runs to 75 (every catch below 75 raises the skill): one step, its waters each side's.
+	const first = list.filter(({ goal }) => goal.t === 'skill' && goal.skill === 'Fishing' && goal.level === 75);
+	assert.equal(first.length, 1, 'one step, the waters per side');
+	const { step, goal } = first[0];
+	const level = (c) => (c.lvl && (c.lvl.min || c.lvl[1])) || 1;
+	const skyborne = (c) => (c.races || []).includes('Skyborne');
+	const shores = { Alliance: [1426, 1429, 1438], Horde: [1411, 1412, 1420] };
+	for (const side of ['Alliance', 'Horde']) {
+		const mine = goal.candidates.filter((c) => c.faction === side[0] && !skyborne(c));
+		assert.deepEqual([...new Set(mine.map((c) => c.map))].sort(), shores[side], `${side}: every starting-area shore, for every race of the side but Skyborne`);
+		const isle = goal.candidates.filter((c) => skyborne(c) && c.map === 2521);
+		assert.ok(isle.length, 'Zephras Isle for Skyborne');
+		const floor = Math.min(...isle.map(level));
+		for (const c of goal.candidates.filter((x) => skyborne(x) && x.map !== 2521 && x.faction.includes(side[0]))) assert.ok(level(c) >= floor, `${side}: a Skyborne takes ${c.area} from level ${floor} (Zephras Isle's) only`);
 	}
+	assert.ok(goal.candidates.filter((c) => c.map === 2521).every((c) => (c.races || []).join() === 'Skyborne'), 'Zephras Isle for Skyborne only');
+	assert.ok(!step.goals.some((g) => g.t === 'goto'), 'the shores are the goal\'s places, no goto of its own');
 });
 
 // #2684 (Gilfy, 0.4.0.1, Alliance Hinterlands): Repurposed Totems' step said only to kill the Vilebranch Soothsayers,

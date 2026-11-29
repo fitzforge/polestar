@@ -1,11 +1,12 @@
 'use strict';
 // Fishing + Cooking as a paired guide (pairs.js renderPair, like the other pairs). The gathering side is the
-// Fishing bands and the waters each fishes (gathering/fish-rounds.js: per band and faction, the stand rounds
-// of every water of the side that gives the band's fish, one farming loop each); the crafting side is the
-// cooking those bands' fish carry (fish-rounds.js plan: per band, its `cook` stretches, each the first of
-// its recipes whose fish the band's water gives or the bags hold), cut at the Cooking ranks' caps into sections. The
-// blend is pairs.js's: before each cooking stretch a fishing step sized to the fish it still needs (its loops
-// the band's waters, the arrow taking the one that gets the player the fish soonest), then the cooking.
+// Fishing bands and the waters each fishes (gathering/fish-rounds.js: per band and faction, the planned water and
+// every water of the side that gives the band's fish, each an `area` line offered from the skill at which it
+// loses no fish, counting the lure the band puts on the pole); the crafting side is the cooking those bands' fish
+// carry (fish-rounds.js plan: per band, its `cook` stretches, each the first of its recipes whose fish the band's
+// water gives or the bags hold), cut at the Cooking ranks' caps into sections. The blend is pairs.js's: before
+// each cooking stretch a fishing step sized to the fish it still needs (the window lists the band's waters the
+// player's skill and level reach, nearest first), then the cooking.
 //
 // Where the cooking differs between groups of characters (the starting areas: Brilliant Smallfish by some
 // starting waters, Slitherskin Mackerel by others), each group's stretches are a variant (`variant <only>`
@@ -22,9 +23,10 @@
 //   fishingSide(ctx) -> { prof, track, draft, header, coords, gatherNote } for renderPair
 
 const FR = require('./gathering/fish-rounds');
+const FW = require('./gathering/fish-waters');
 const fishing = require('./gathering/fishing');
 const secondary = require('./gathering/secondary');
-const { FACTIONS, fmt, rankInfo, zoneName } = require('./gathering/common');
+const { FACTIONS, rankInfo } = require('./gathering/common');
 const { raceCondition } = require('./gathering/groups');
 const { ERA_NOTE } = require('./gathering/notes');
 const D = require('./describe');
@@ -45,38 +47,56 @@ function whoOf(entries) {
 	return factions.join(',');
 }
 
-// A band's track entry over some plan entries' waters: every loop once, the rates pairs.js simulates with
-// (per catch: Fishing points, the share of each fish; a lap's seconds and catches), averaged over the loops.
-// Entries with no loop (a starting area whose water has one stand players fish at: Teldrassil, Durotar)
-// fish their planned round's stand: the entry is `solo` (its zone and the stand), one place to stand at.
+// A band's track entry over some plan entries' waters: every water once (the sides that share it on one line),
+// each offered from its `full` less the lure its side's entry puts on the pole, and the rates pairs.js simulates
+// with (per catch: Fishing points, the share of each fish; a lap's seconds and catches), averaged over the waters.
 function bandEntry(ctx, band, entries, who, shadowed) {
-	const seen = new Set();
-	let loops = [];
-	let solo = null;
+	const byKey = new Map();
 	for (const e of entries) {
+		const lure = e.shop.lure ? e.shop.lure[1] : 0;
 		for (const w of e.loops) {
-			const line = `  ${FR.loopLine(ctx, w)}`;
-			if (seen.has(line)) continue;
-			seen.add(line);
-			loops.push({ ...w, line });
+			const k = `${w.map}|${w.name}|${w.near}|${w.level}|${w.full - lure}|${w.poly.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}`;
+			if (!byKey.has(k)) byKey.set(k, { w, lure, factions: new Set() });
+			byKey.get(k).factions.add(e.group.faction);
 		}
 	}
-	if (!loops.length) {
-		const rounds = [...new Map(entries.map((e) => [e.round.map, e.round])).values()];
-		if (rounds.length !== 1) throw new Error(`Fishing + Cooking: no fishing loop of two stands for Fishing ${band.from}-${band.to}${who ? ` (${who})` : ''}, and ${rounds.length} single stands`);
-		const r = rounds[0];
-		const pt = r.stops[0].pt;
-		solo = { zone: zoneName(ctx, r.map), at: `${fmt(pt.x)},${fmt(pt.y)}${pt.f === 'l' ? ' live' : ''}` };
-		const casts = r.stops.length * FR.CASTS;
-		loops = [{ ...r, casts, seconds: casts * FR.CAST_SECONDS }];
-	}
+	const perCatch = (band.to - band.from) / fishing.catches(band.from, band.to);
+	const casts = FW.CATCHES_A_LAP;
+	const loops = [...byKey.values()].map(({ w, lure, factions }) => ({
+		...w,
+		casts,
+		seconds: FW.LAP_SECONDS,
+		line: `  ${FR.waterLine(ctx, w, FACTIONS.filter((f) => factions.has(f)), { lure, value: Math.round(casts * perCatch * 10) / 10 }).trim()}`,
+	}));
 	const perLoop = loops.map((w) => new Map(Object.entries(w.fish).filter(([item]) => FR.bitesAt(w, item)).map(([item, s]) => [Number(item), s * w.casts])));
+	// The band's rates: over the waters with recorded catches (a subzone's water from where the client put players
+	// has only the zone's loot, fish-waters.js tracks), else over all.
+	const rated = loops.some((w) => w.catches > 0) ? loops.flatMap((w, i) => (w.catches > 0 ? [i] : [])) : loops.map((w, i) => i);
 	const items = new Map();
-	loops.forEach((w, i) => {
-		for (const [item, n] of perLoop[i]) items.set(item, (items.get(item) || 0) + n / w.casts / loops.length);
-	});
-	const avg = (f) => loops.reduce((s, w) => s + f(w), 0) / loops.length;
+	for (const i of rated) for (const [item, n] of perLoop[i]) items.set(item, (items.get(item) || 0) + n / loops[i].casts / rated.length);
 	const name = (id) => (ctx.data.item(id) || {}).name || `item ${id}`;
+	// The band's lures (pairs.js `lead`): per lure the groups take (the waters of some lose fish below `full`), bought
+	// once right before the band's first fishing step, and a row on each of its fishing steps (`use <lure> optional
+	// lure`: the window shows it only at the step's waters while the pole wears none; a lure lasts ten minutes),
+	// whose bonus the waters' `skill` counts. A variant's band (`who`) writes them for its own group (pairs.js adds
+	// the variant's `only`); the shared one names the groups when only some take a lure.
+	const sets = new Map();
+	for (const e of entries) {
+		if (!e.shop.lure) continue;
+		const k = `${e.shop.lure[0]}|${e.shop.lures}|${e.shop.full}`;
+		if (!sets.has(k)) sets.set(k, []);
+		sets.get(k).push(e);
+	}
+	const lead = [...sets.values()].map((es) => {
+		const shop = es[0].shop;
+		const only = who || es.length === entries.length ? [] : [`only ${whoOf(es)}`];
+		const lure = name(shop.lure[0]);
+		return {
+			groups: es.map((e) => e.group.key),
+			steps: [[`Buy ${D.crafts(shop.lures, lure)}`, [...only, ...FR.lureLines(ctx, band, shop, es.some((e) => e.loops.length > 1), true)]]],
+			row: `use ${shop.lure[0]} optional lure${only.length ? ` ${only[0]}` : ''}`,
+		};
+	});
 	return {
 		kind: 'band',
 		key: band.key,
@@ -85,10 +105,10 @@ function bandEntry(ctx, band, entries, who, shadowed) {
 		who,
 		shadowed,
 		loops,
-		solo,
 		perLoop,
-		rate: { gain: (band.to - band.from) / fishing.catches(band.from, band.to), items, lap: avg((w) => w.seconds), up: avg((w) => w.casts) },
-		title: solo ? `${solo.zone}'s water` : `${D.list(band.want.map(name))} water`,
+		rate: { gain: perCatch, items, lap: FW.LAP_SECONDS, up: casts },
+		lead,
+		title: `${D.list(band.want.map(name))} water`,
 	};
 }
 
@@ -112,19 +132,17 @@ function fishingSide(ctx) {
 		if (band.key === 'city') track.push(rankEntry(ctx, 'Journeyman', FR.rankSteps(ctx, 'Fishing', 'Journeyman', true)));
 		if (band.key === 'catfish') track.push(rankEntry(ctx, 'Expert', FR.rankSteps(ctx, 'Fishing', 'Expert', true)));
 		if (band.key === 'trout') {
-			const steps = [];
-			fishing.pagleSteps(ctx, (title, lines) => steps.push([title, lines]));
+			const steps = fishing.artisanSteps(ctx, { level: true }).map((s) => [s.title, [...(s.tip ? [`tip ${s.tip}`] : []), ...s.lines]]);
 			track.push(rankEntry(ctx, 'Artisan', steps));
 		}
 		const list = byBand.get(band.key);
-		// Groups with the same cooking share a variant (one variant is none); a group that fishes a single
-		// stand (no loop) is one of its own, at that stand.
+		// Groups with the same cooking share a variant (one variant is none).
 		const sig = new Map();
 		for (const e of list) {
-			const key = `${e.cook
+			const key = e.cook
 				.filter((c) => !c.rank)
 				.map((c) => `${c.recipe.spell}:${c.from}-${c.to}`)
-				.join(' ')}${e.loops.length ? '' : ` @${e.round.map}`}`;
+				.join(' ');
 			if (!sig.has(key)) sig.set(key, []);
 			sig.get(key).push(e);
 		}
@@ -189,24 +207,7 @@ function fishingSide(ctx) {
 		return out;
 	};
 	let last = null;
-	for (const { band, variants, entries } of cooking) {
-		// The band's lures: one step per lure the groups take (the waters of some lose fish below `full`).
-		const lureSets = new Map();
-		for (const e of entries) {
-			if (!e.shop.lure) continue;
-			const k = `${e.shop.lure[0]}|${e.shop.lures}|${e.shop.full}`;
-			if (!lureSets.has(k)) lureSets.set(k, []);
-			lureSets.get(k).push(e);
-		}
-		let lured = false;
-		const lures = () => {
-			if (lured) return;
-			lured = true;
-			for (const es of lureSets.values()) {
-				const shop = es[0].shop;
-				step(`Buy ${D.crafts(shop.lures, itemName(shop.lure[0]))}`, [...(es.length === entries.length ? [] : [`only ${whoOf(es)}`]), ...FR.lureLines(ctx, band, shop, es.some((e) => e.loops.length > 1), true)]);
-			}
-		};
+	for (const { band, variants } of cooking) {
 		for (const v of variants) {
 			const tag = v.who ? [`variant ${v.who}`] : [];
 			for (const c of v.entries[0].cook.filter((x) => !x.rank)) {
@@ -216,7 +217,6 @@ function fishingSide(ctx) {
 						if (v.who && sec >= 0) throw new Error(`Fishing + Cooking: the ${v.who} cooking of Fishing ${band.from}-${band.to} crosses Cooking ${SECTIONS[sec + 1][1]} (a variant stays in one section)`);
 						open(++sec);
 					}
-					lures();
 					const fresh = !holds(v.who, r.spell);
 					const count = secondary.expectedCrafts(r, piece.from, piece.to);
 					const count90 = secondary.crafts90(r, piece.from, piece.to);
@@ -225,14 +225,15 @@ function fishingSide(ctx) {
 					// that one never saw its step, #3401); both are held while the recipe is unknown.
 					const again = !fresh && learnedIn.get(r.spell) !== sec;
 					if (fresh) {
-						step(`Buy ${itemName(r.recipeItem)}`, [...tag, '@hold', `when !knows ${r.spell}`, `tip It teaches ${r.name}.`, `buy ${r.recipeItem} x1 nearest`]);
+						step(`Buy ${itemName(r.recipeItem)}`, [...tag, '@hold', `when !knows ${r.spell}`, 'tip The next Cooking recipe.', `buy ${r.recipeItem} x1 nearest`]);
 						own(v.who, r.spell);
 						learnedIn.set(r.spell, sec);
 					}
-					if (fresh || again) step(`Use ${itemName(r.recipeItem)}`, [...tag, '@hold', `when !knows ${r.spell}`, `tip It teaches ${r.name}.`, `use ${r.recipeItem}`]);
+					if (fresh || again) step(`Use ${itemName(r.recipeItem)}`, [...tag, '@hold', `when !knows ${r.spell}`, 'tip Using it teaches the recipe.', `use ${r.recipeItem}`]);
 					for (const x of extras) step(`Buy ${x.count} ${itemName(x.item)}`, [...tag, '@hold', `tip For ${D.crafts(count, r.name)}.`, `buy ${x.item} x${x.count} nearest`]);
-					step('Go to a cooking fire', [...tag, '@hold', 'tip A Basic Campfire Kit placed from your bags counts too.', ...fireLines()]);
-					step(`Cook ${D.crafts(count, r.name)} until Cooking ${piece.to}`, [...tag, `tip About ${count} crafts${piece.from < r.yellow && piece.to <= r.yellow ? ', a point every craft' : ''}.`, `craft ${r.spell} until ${piece.to}`]);
+					step('Go to a cooking fire', [...tag, '@hold', 'tip Cooking needs a fire or a Basic Campfire Kit.', ...fireLines()]);
+					// The row counts the crafts live: the tip says only why, where there is one (orange: a point a craft).
+					step(`Cook ${D.crafts(count, r.name)} until Cooking ${piece.to}`, [...tag, ...(piece.from < r.yellow && piece.to <= r.yellow ? ['tip Orange: a point every craft.'] : []), `craft ${r.spell} until ${piece.to}`]);
 					segments.push({ recipe: r, from: piece.from, to: piece.to, count, count90, need: [...r.fish.map((g) => ({ item: g.item, count: count90 * g.count })), ...extras] });
 					last = piece.to;
 				}
@@ -249,12 +250,12 @@ function fishingSide(ctx) {
 		track,
 		draft: { text: `${L.join('\n')}\n`, plan: { segments }, alt: null },
 		coords: 'era',
-		gatherNote: 'At the water it leads stand to stand: stay while you catch fish (casting holds the arrow there), walk on when a pool is fished out or the spot is busy.',
+		gatherNote: 'The arrow rests once you are at the water: stay while you catch fish.',
 		header: [
 			'Fishing and Cooking 1-300 together, for both factions: each Cooking stretch starts with a Fishing step sized to the fish that stretch still needs, which also raises Fishing, and the cooking follows with the fish in your bags. Spares carry to the next stretch, and when a stretch needs a fish Fishing cannot catch yet, Fishing catches up first. Fishing reaches 300 before the last Cooking stretch.',
-			"Each Fishing step offers its band's waters as farming loops: a round of stands, the places players stood when they caught the band's fish (Polestar_Recorder sessions, three or more players each), leaving out stands near creatures more than a level above the band's level (an elite counts three levels higher), near the other faction's towns and guards, and boat docks. The arrow takes the one water that gets you the fish soonest from where you are, travel included, and walks its stands; a water's lap counts the hostile creatures by its stands and the deaths players' recordings show there, so the quieter water wins a close call. Starting areas to 75, the capitals and other Longjaw Mud Snapper water to 130, catfish water to 205, Mithril Head Trout water to 225, Nat Pagle for Artisan, trout water to 255, then Feralas to 300 for Redgill and Nightfin Snapper.",
+			"Each Fishing step offers its band's waters: the subzones and shores where players' recorded catches (Polestar_Recorder sessions, three or more players at each spot) and the zone's fishing pools are, each with the Fishing skill from which it loses no fish (counting the lure the band puts on the pole) and the least character level safe at it (no creature that can reach it more than a level above you, no elite, away from the other faction's towns and guards). The window lists the waters your skill and level reach that give the fish, nearest first and the one you stand in first. Starting areas to 75, the capitals and other Longjaw Mud Snapper water to 130, catfish water to 205, Mithril Head Trout water to 225, Nat Pagle for Artisan, trout water to 255, then Feralas to 300 for Redgill and Nightfin Snapper.",
 			"What bites at a water: the recorded catches at its stands (100 or more), else the zone's fishing loot from Forever's server data; when a water loses no fish: its base fishing skill + 95 (Forever's server data). Recipes, their skill colours, prices and sellers are the data's (professions.json, Cooking). The fish can be bought at the Auction House instead of caught (Gather, Buy or Mix).",
-			"ASSUMED: catches per point follow Classic's rate (every catch below 75, then one in (skill - 50) / 25), averaged over each band; cooking skill-ups the Classic chance; a loop's lap is its walk at 7 yards a second, five casts of 12 seconds at each stand, 20 seconds for each hostile creature by a stand and three minutes for each death recorded there, per catch.",
+			"ASSUMED: catches per point follow Classic's rate (every catch below 75, then one in (skill - 50) / 25), averaged over each band; cooking skill-ups the Classic chance; a water's lap is five minutes of casting, a catch every 15 seconds.",
 			'Not routed: the Ravaged Fishing Pole (one source, no loot row in the server data), Recipe: Plated Armorfish (one source), the Winter Frontier Fishery quests (Winter Squid only bites in winter).',
 			ERA_NOTE.join(' '),
 		],

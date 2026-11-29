@@ -7,7 +7,8 @@ const assert = require('node:assert/strict');
 
 const { buildLoop, hazards, pointLevels, levelFor, threats } = require('../tools/lib/professions/gathering/loop');
 const Wt = require('../tools/lib/professions/gathering/waters');
-const { chance, bandCooking, asLoop, loopOnly, sideOf } = require('../tools/lib/professions/gathering/fish-rounds');
+const { chance, bandCooking } = require('../tools/lib/professions/gathering/fish-rounds');
+const FW = require('../tools/lib/professions/gathering/fish-waters');
 const { makeProjector, dist } = require('../tools/lib/route/geo');
 const { pathLength } = require('../tools/lib/route/tour');
 
@@ -82,7 +83,7 @@ test('hazards and levels: hostile creatures above the level, the other side\'s t
 	assert.equal(hazards(ctx, 1, { level: 29, faction: 'Alliance' }).filter((a) => a.yards === 30).length, 0);
 });
 
-test('hazards (strict, the fishing rounds): an elite counts three levels higher; a guard of the other side is a hazard on its own, a lone keeper is none', () => {
+test('hazards (strict, the fishing rounds): an elite by a stand makes it unsafe at any level; a guard of the other side is a hazard on its own, a lone keeper is none', () => {
 	const ctx = ctxWith(
 		[
 			npc(40, 20, null, 52, 50, { rank: 1 }), // a level-20 elite 20 yd from the stand at 50,50
@@ -93,30 +94,16 @@ test('hazards (strict, the fishing rounds): an elite counts three levels higher;
 		[40, 41],
 	);
 	const [elite, plain, post, keeper] = [at(50, 50), at(78, 50), at(22, 82), at(80, 82)];
-	assert.deepEqual(pointLevels(ctx, 1, [elite, plain, post, keeper], 'Alliance', { strict: true }), [22, 19, null, 1], 'the elite asks 22, the creature 19; the guards are never safe, the keeper is no town');
-	assert.deepEqual(pointLevels(ctx, 1, [elite, post], 'Alliance'), [19, 1], 'not strict (the herb, ore and skinning loops): the plain rule');
+	assert.deepEqual(pointLevels(ctx, 1, [elite, plain, post, keeper], 'Alliance', { strict: true }), [null, 19, null, 1], 'the elite within 30 yards: never safe; the creature asks 19; the guards are never safe, the keeper is no town');
+	assert.deepEqual(pointLevels(ctx, 1, [elite, post], 'Alliance'), [null, 1], 'not strict (the herb, ore and skinning loops): the elite the same, the post no town');
 	assert.deepEqual(pointLevels(ctx, 1, [post], 'Horde', { strict: true }), [1], 'their own guards are no hazard');
 	const h = hazards(ctx, 1, { level: 21, faction: 'Alliance', strict: true });
-	assert.equal(h.filter((a) => a.yards === 30).length, 1, 'the elite, not the plain creature, at level 21');
+	assert.equal(h.filter((a) => a.yards === 30).length, 1, 'the elite (at any level), not the plain creature, at level 21');
 	assert.equal(h.filter((a) => a.yards === 150).length, 3, 'the three guards');
 	// Threats: creatures at a stop not grey to the player (six levels or more below).
 	assert.equal(threats(ctx, 1, [elite, plain], 20), 2);
 	assert.equal(threats(ctx, 1, [elite, plain], 26), 1, 'the creature is grey at 26, the elite (23) is not');
 	assert.equal(threats(ctx, 1, [keeper], 20), 0);
-});
-
-test('fish rounds: a lap counts a fight for each threat by a stop and the deaths recorded at its stands', () => {
-	const ctx = ctxWith([npc(40, 20, null, 50, 52)], [40]);
-	const band = { from: 75, to: 150 };
-	const stop = (x, y, stand) => ({ pt: project.point(1, x, y, 'e'), stand, pool: null });
-	const round = (stops) => ({ map: 1, level: 20, stops, fish: {}, full: null });
-	const quiet = asLoop(ctx, band, 'Alliance', round([stop(10, 10, { catches: 100 }), stop(10, 20, { catches: 100 })]));
-	const busy = asLoop(ctx, band, 'Alliance', round([stop(50, 50, { catches: 100, deaths: 4 }), stop(50, 60, { catches: 100 })]));
-	assert.equal(quiet.fights, 0);
-	assert.equal(busy.fights, 1);
-	assert.equal(busy.deaths, 0.2, 'four deaths in 100 catches, five casts a stop');
-	// Same walk and casts: the busy round's lap is a fight (20 s) and its deaths (180 s each) longer.
-	assert.equal(busy.seconds - quiet.seconds, 20 + 36);
 });
 
 test('waters: a loot group\'s rows without a chance share what the others leave', () => {
@@ -220,12 +207,28 @@ test('pairing: fish kept from an earlier band count, and a stretch no fish cover
 	assert.throws(() => bandCooking([SMALLFISH, LONGJAW], { from: 75, to: 130, cook: [{ spells: [2], from: 50, to: 70 }] }, none, { 6289: 10 }), /no fish for Cooking 50-70/);
 });
 
-test('farming loops: who may take a water, and which side it is on', () => {
+test('fishing waters: who may take a water, and which side it is on', () => {
+	const { areaOnly } = require('../tools/lib/professions/gathering/build');
 	// Zephras Isle is the Skyborne start on both sides: only they reach its water.
-	assert.equal(loopOnly(2521, 'Alliance'), 'Skyborne,Alliance');
-	assert.equal(loopOnly(2521, 'Horde'), 'Skyborne,Horde');
-	assert.equal(loopOnly(1429, 'Alliance'), 'Alliance');
-	assert.equal(loopOnly(1446, 'Horde'), 'Horde');
+	assert.equal(areaOnly(2521, ['Alliance']), 'Skyborne,Alliance');
+	assert.equal(areaOnly(2521, ['Horde']), 'Skyborne,Horde');
+	assert.equal(areaOnly(1429, ['Alliance']), 'Alliance');
+	assert.equal(areaOnly(1446, ['Alliance', 'Horde']), null);
 	// The capitals are their faction's; contested zones both sides'.
-	assert.deepEqual([sideOf(1453), sideOf(1458), sideOf(1446), sideOf(1420), sideOf(1459)], ['A', 'H', 'AH', 'H', '']);
+	assert.deepEqual([FW.sideOf(1453), FW.sideOf(1458), FW.sideOf(1446), FW.sideOf(1420), FW.sideOf(1459)], ['A', 'H', 'AH', 'H', '']);
+});
+
+test('waters: tracks are the places the client put two or more people in a water-named subzone', () => {
+	const lp = makeProjector({ era: { 1: { c: 0, left: 0, right: -1000, top: 0, bottom: -1000 } }, forever: { 1: { c: 0, left: 0, right: -1000, top: 0, bottom: -1000 } } });
+	const visits = [
+		{ map: 1, x: 10, y: 10, subzone: 'Falfarren River', person: 'a' },
+		{ map: 1, x: 10.5, y: 10, subzone: 'Falfarren River', person: 'a' },
+		{ map: 1, x: 20, y: 30, subzone: 'Falfarren River', person: 'b' },
+		{ map: 1, x: 50, y: 50, subzone: 'Lonely Pond', person: 'a' },
+	];
+	const t = Wt.tracks(visits, lp);
+	assert.deepEqual(Object.keys(t[1]), ['Falfarren River'], 'one person is no track');
+	assert.equal(t[1]['Falfarren River'].people, 2);
+	assert.deepEqual(t[1]['Falfarren River'].pts.slice().sort((a, b) => a[0] - b[0]), [[10, 10], [20, 30]], 'one point a 15-yard cell');
+	assert.ok(Wt.WATER_NAME.test('Falfarren River') && !Wt.WATER_NAME.test('Bloodhoof Village'));
 });
