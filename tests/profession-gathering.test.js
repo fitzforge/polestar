@@ -552,7 +552,10 @@ test('Mulgore and Durotar offer several copper areas: Red Cloud Mesa first for a
 	const of = (zone) => first.areas.filter((l) => l.zone === zone && l.factions.includes('Horde'));
 	const mulgore = of(1412).filter((l) => l.area.level <= 3);
 	assert.ok(mulgore.length >= 2, `Mulgore at 3: ${mulgore.map((l) => l.area.name)}`);
-	assert.ok(mulgore.reduce((s, l) => s + l.area.up, 0) >= 12, 'more than one small cluster');
+	// A zone's nodes up at once are the server's pool: the merged spawn sources add points but keep that number
+	// (nodes.js), so it spreads over Mulgore's 323 known Copper Vein spawns. The level-3 areas hold about 10 up
+	// together (14 when 132 spawns carried the same number): still more than one small cluster.
+	assert.ok(mulgore.reduce((s, l) => s + l.area.up, 0) >= 9, 'more than one small cluster');
 	assert.ok(mulgore.some((l) => l.area.name === 'Red Cloud Mesa'));
 	const durotar = of(1411).filter((l) => !l.starter);
 	assert.ok(durotar.length >= 2, `Durotar beyond the Valley: ${durotar.map((l) => l.area.name)}`);
