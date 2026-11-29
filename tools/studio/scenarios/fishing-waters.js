@@ -40,21 +40,27 @@ stub.advance(0.5)
 Polestar.Nav.layers.Update()
 stub.advance(0.5)`;
 
-// Guide me on the first water: the journey starts.
+// Guide me on the first water: the journey starts. The step's area goal (the skill goal; the lure row is another).
 const TRAVEL = `do
 	local E = Polestar.Engine
 	local si = E.GetStepIndex()
-	local v = assert(E.AreaChoices(si, 1), "no waters")
-	E.PickArea(si, 1, v.list[1].i)
+	local gi, v
+	for g = 1, #E.GetStepView(si).goals do
+		v = E.AreaChoices(si, g)
+		if v then gi = g break end
+	end
+	assert(v, "no waters")
+	AREA_GOAL = gi
+	E.PickArea(si, gi, v.list[1].i)
 	stub.advance(5)
 	Polestar.UI.GuideFrame.Layout()
 	stub.advance(0.5)
 end`;
 
-// At the stand the arrow leads to (the step view's goal: a fishing stand on the water's shore).
+// At the stand the arrow leads to (the area goal's place in the step view: a fishing stand on the water's shore).
 const ARRIVE = `do
 	local E, w = Polestar.Engine, stub.world
-	local g = E.GetStepView(E.GetStepIndex()).goals[1]
+	local g = E.GetStepView(E.GetStepIndex()).goals[AREA_GOAL]
 	w.moveTo(g.map, g.x, g.y); play.syncZone()
 	stub.advance(2)
 	Polestar.Fire("AREA_CHANGED")
