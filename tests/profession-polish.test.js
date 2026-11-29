@@ -380,3 +380,31 @@ Polestar.Names.Npc = function(id) return id == 1 and "Chunk of Amber" or "Durota
 emit(Polestar.KindCraft.Beasts({ index = 7 }))`);
 	assert.deepEqual(out, ['Chunks of Amber', 'Durotar Tigers']);
 });
+
+// "Next step:" names the first step after this one that the character still has to do: one already met (a level
+// reached, a rank trained) the route passes over when it gets there (Engine.StepPasses), in every kind of guide.
+test('"Next step:" passes over a step the character already meets (a level reached), in a profession guide and a leveling one', () => {
+	const [out] = run(`
+Polestar.RegisterGuide({ id = "test/fish", pack = "test", title = "Fishing 1-300", minLevel = 1, maxLevel = 60, category = "Professions",
+	zone = 947, zoneName = "Azeroth", sections = { { skill = "Fishing", skillLine = 356, from = 75, to = 150 } },
+	steps = {
+		{ title = "Turn on Find Minerals", section = 1, goals = { { t = "cast", spell = 2580, spellName = "Find Minerals" } } },
+		{ title = "Reach level 20", section = 1, goals = { { t = "level", level = 20 } } },
+		{ title = "Learn Smelt Tin", section = 1, goals = { { t = "learn", spell = 3304, spellName = "Smelt Tin", skillLine = 186 } } },
+	} })
+Polestar.RegisterGuide({ id = "test/lvl", pack = "test", title = "Elwynn Forest", minLevel = 1, maxLevel = 30, zone = 1429, zoneName = "Elwynn Forest",
+	steps = {
+		{ title = "Cast it", goals = { { t = "cast", spell = 2580, spellName = "Find Minerals" } } },
+		{ title = "Reach level 20", goals = { { t = "level", level = 20 } } },
+		{ title = "Talk to Rachel", goals = { { t = "accept", quest = 7, title = "Kobold Camp Cleanup", npc = 1250, npcName = "Rachel", map = 1429, x = 45, y = 45 } } },
+	} })
+local function nextLine(id)
+	E.SetGuide(id); stub.advance(1)
+	at(1)
+	return plain(GF.parts.after.Text:GetText())
+end
+emit({ prof = nextLine("test/fish"), level = nextLine("test/lvl") })`);
+	assert.equal(out.prof, 'Next step: Learn Smelt Tin', 'level 24: "Reach level 20" is met');
+	assert.doesNotMatch(out.level, /Reach level 20/, out.level);
+	assert.match(out.level, /Rachel|Kobold Camp Cleanup/, out.level);
+});
