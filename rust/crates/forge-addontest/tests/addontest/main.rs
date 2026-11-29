@@ -162,8 +162,6 @@ mod engine_level_hold;
 mod engine_level_pick;
 #[path = "engine-level-wait.rs"]
 mod engine_level_wait;
-#[path = "engine-loops.rs"]
-mod engine_loops;
 #[path = "engine-lost-quest.rs"]
 mod engine_lost_quest;
 #[path = "engine-manual.rs"]
@@ -421,6 +419,8 @@ mod pause;
 mod perf_guide_switch;
 #[path = "perf-pick-memo.rs"]
 mod perf_pick_memo;
+#[path = "perf-measure-ceiling.rs"]
+mod perf_measure_ceiling;
 #[path = "perf-probe.rs"]
 mod perf_probe;
 #[path = "perf-router.rs"]

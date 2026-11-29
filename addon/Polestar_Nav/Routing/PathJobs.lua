@@ -271,7 +271,12 @@ end
 -- Path.spareSeconds: the next search fills the same tables instead of growing new ones key by key. Until 0.3.4 every
 -- emptied queue dropped it, so a walk re-asked every few seconds (the player off the drawn line on a long walk) grew
 -- them again every time: about half of a re-search's garbage, ~1 MB a second on such a walk.
-Path.restSeconds = 60
+-- Five minutes (Fitz's pick for 0.4.4, from the harness's sessions on try12): a crafting session in a capital asks a
+-- walk every 2-3 minutes and a gathering step stops for a minute or two between rounds; with a minute's rest each ask
+-- decoded the same pages again (city: 277 page decodes and 30.3 MB of garbage in 11 minutes, 191 and 21.5 MB kept 5
+-- minutes; gathering: 32.9 -> 26.7 MB). Kept while active: +3.5 to +7 MB, at most the decoded clusters' cap
+-- (Path.cacheKB) and the graph's rest size; given back after the five minutes as before after one.
+Path.restSeconds = 300
 Path.spareSeconds = 15
 local rests = 0 -- times the queue emptied: a later rest makes an earlier rest's timers stale
 local function rest()
