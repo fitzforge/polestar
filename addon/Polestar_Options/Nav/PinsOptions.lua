@@ -272,6 +272,8 @@ local function buildPinsPreview(view)
 		["nav.upcomingCount"] = steps, ["nav.stepAlpha"] = { steps[1] }, ["nav.stepFadeTo"] = { steps[#steps] },
 		["nav.upcomingMinimap"] = mmSteps, ["nav.stepMinimapSize"] = mmSteps,
 		["nav.mapIcons"] = all, ["nav.worldIconSize"] = { h.Map }, ["nav.minimapIconSize"] = { mmTarget, unpack(mmSteps) },
+		-- The gathering spawn markers (Nav/Nodes.lua): icons on the world map, rings on the minimap.
+		["nav.gatherNodes"] = { h.Map, mm },
 	}) do
 		f:Light(key, unpack(parts))
 	end
