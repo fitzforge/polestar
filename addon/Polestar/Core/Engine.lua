@@ -3520,8 +3520,10 @@ local function pickFor(goal)
 	if here then
 		for k = 1, math.min(Own.PLANNED, #list) do
 			local c = list[k]
-			-- From where the player stands: flights, the Hearthstone; kept for the next step that ranks the same places.
-			local s = ns.TravelCost(nil, c, true)
+			-- From where the player stands: flights, boats, zeppelins, portals, the Hearthstone; kept for the next step that
+			-- ranks the same places. An area: to the way in Guide me takes (Own.areaWay), so its minutes are that trip's.
+			local s
+			if areaGoal and hc then s = select(5, Own.areaWay(c, hc, hx, hy)) else s = ns.TravelCost(nil, c, true) end
 			if s then cost[c] = s end
 		end
 		table.sort(list, better)
@@ -4087,26 +4089,37 @@ function Own.areaEntry(goal, c)
 	local e = Own.areaEntries[goal]
 	if e and e.c == c and e.pc == pc and e.inside == inside and (inside or (px - e.px) ^ 2 + (py - e.py) ^ 2 < Own.AREA_ENTRY_MOVE ^ 2) then return e.map, e.x, e.y, e.f end
 	local map, x, y, f = c.map, c.x, c.y, c.f
-	if pc == w.c and not inside then
-		local _, bx, by = Own.areaDistance(w, px, py)
-		local dx, dy = w.mx - bx, w.my - by
-		local l = (dx * dx + dy * dy) ^ 0.5
-		if l > 0 then bx, by = bx + dx / l * math.min(Own.AREA_INSET, l), by + dy / l * math.min(Own.AREA_INSET, l) end
-		local best, cost
-		local function try(wx, wy)
-			local mx, my = C.WorldToMap(w.c, wx, wy, c.map)
-			if not mx then return end
-			local q = { map = c.map, x = mx, y = my }
-			local s = ns.TravelCost(nil, q)
-			if s and (not cost or s < cost) then best, cost = q, s end
-		end
-		try(bx, by)
-		local landings = ns.Nav and ns.Nav.AreaLandings and ns.Nav.AreaLandings(w)
-		for _, l in ipairs(landings or {}) do try(l.wx, l.wy) end
-		if best then map, x, y, f = best.map, best.x, best.y, nil end
-	end
+	if not inside then map, x, y, f = Own.areaWay(c, pc, px, py) end
 	Own.areaEntries[goal] = { c = c, pc = pc, px = px, py = py, inside = inside, map = map, x = x, y = y, f = f }
 	return map, x, y, f
+end
+
+-- The way into area c from the player (pc, px, py) by the travel planner (ns.TravelCost: walks, flights, boats,
+-- zeppelins, portals, the Hearthstone and teleports), and its seconds: on their continent the cheaper of the nearest
+-- point of its edge (AREA_INSET yards in) and its landings (Nav.AreaLandings); on another, its middle. Guide me leads
+-- there (Own.areaEntry) and the window's minutes are its seconds (pickFor), so the two never disagree.
+-- -> map, x, y, f, seconds (nil when the planner cannot say)
+function Own.areaWay(c, pc, px, py)
+	local C = Compat()
+	local w = Own.areaWorld(c)
+	if not (w and pc == w.c) then return c.map, c.x, c.y, c.f, ns.TravelCost(nil, c) end
+	local _, bx, by = Own.areaDistance(w, px, py)
+	local dx, dy = w.mx - bx, w.my - by
+	local l = (dx * dx + dy * dy) ^ 0.5
+	if l > 0 then bx, by = bx + dx / l * math.min(Own.AREA_INSET, l), by + dy / l * math.min(Own.AREA_INSET, l) end
+	local best, cost
+	local function try(wx, wy)
+		local mx, my = C.WorldToMap(w.c, wx, wy, c.map)
+		if not mx then return end
+		local q = { map = c.map, x = mx, y = my }
+		local s = ns.TravelCost(nil, q)
+		if s and (not cost or s < cost) then best, cost = q, s end
+	end
+	try(bx, by)
+	local landings = ns.Nav and ns.Nav.AreaLandings and ns.Nav.AreaLandings(w)
+	for _, p in ipairs(landings or {}) do try(p.wx, p.wy) end
+	if not best then return c.map, c.x, c.y, c.f, ns.TravelCost(nil, c) end
+	return best.map, best.x, best.y, nil, cost
 end
 
 -- An area's name in the player's language: its subzone's (the client's), "Near <Subzone>, <Zone>" for open ground;
