@@ -99,7 +99,7 @@ return {
 	["Gather 56 {item:2449}"] = "",
 
 	-- Step 22: Learn Elixir of Minor Fortitude
-	["Taught at 55, earlier in the guide."] = "",
+	["Taught at 55, earlier in the guide."] = "Du lernst das schon früher im Guide bei 55.",
 
 	-- Step 23: Craft 28 Elixirs of Minor Fortitude until 90
 	["Craft 28 Elixirs of Minor Fortitude until 90"] = "",
