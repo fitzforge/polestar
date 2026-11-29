@@ -9,6 +9,8 @@
 	<Script file="GuideFrameTabStyles.lua"/>
 	<Script file="GuideFrameBanner.lua"/>
 	<Script file="GuideFrameHere.lua"/>
+	<Script file="GuideFrameRegions.lua"/>
+	<Script file="GuideFrameKindCraft.lua"/>
 	<Script file="GuideFrameLayout.lua"/>
 	<Script file="GuideFramePlayNext.lua"/>
 	<Script file="GuideFrameLook.lua"/>
@@ -48,7 +50,6 @@
 	<Script file="Copy.lua"/>
 	<Script file="CommandBox.lua"/>
 	<Script file="QuestRoom.lua"/>
-	<Script file="Materials.lua"/>
 	<Script file="GearScales.lua"/>
 	<Script file="GearAdjust.lua"/>
 	<Script file="Report.lua"/>

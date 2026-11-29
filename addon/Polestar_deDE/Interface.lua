@@ -470,6 +470,157 @@
 --   A long farm: most of it drops as you level
 --   or the Auction House
 
+-- Machine-translated, to be reviewed (node spawn markers and fishing waters, 29 Nov 2026): translated by an AI model
+-- (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
+-- its line below, and take its key off this list.
+--   %s spawns on your map and minimap
+--   1 beast, level %d-%d
+--   1 beast, level %d
+--   1 beast
+--   1 herb
+--   1 pool
+--   1 vein
+--   Ore
+--   Herb
+--   Beast
+--   %s spawns on your map
+--   level %d-%d
+--   Herbs show on your minimap
+--   Veins show on your minimap
+--   %s, level %d-%d
+--   %s, level %d
+--   %d beasts, level %d-%d
+--   %d beasts, level %d
+--   %d beasts
+--   %d herbs
+--   %d pools
+--   %d veins
+--   About %s
+--   Fish for %s
+--   %s near %s, %s
+--   %s in %s
+--   %s spawns hidden
+--   Fishing pool
+--   Spawn point
+--   Show node spawns for my gathering guides
+--   While a gathering guide is open, its step's ore veins, herbs, fishing pools or beasts show where they spawn: their icons on zone maps, thin rings on the minimap (the game's tracking shows through them where one is up).
+--   Fish here until %d
+--   Fish here
+--   A water opens at Fishing %d
+--   No safe water yet
+--   No safe herbs yet
+--   No safe beasts yet
+--   No safe veins yet
+--   %s from level %d
+--   from level %d
+--   Off in Settings
+--   Show this guide's node spawns
+--   North %s
+--   Northeast %s
+--   East %s
+--   Southeast %s
+--   South %s
+--   Southwest %s
+--   West %s
+--   Northwest %s
+--   Gather and mine
+--   %s, %s and %d more
+--   %d herbs and veins
+--   No safe herbs or veins yet
+--   Herb and ore
+--   Herbs and veins show on your minimap
+--   the same, until %d
+-- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
+-- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
+-- and take its key off this list.
+--   Roam %s for beasts (level %d-%d)
+--   Roam %s for beasts (level %d)
+--   Roam %s for beasts
+--   Loot, then skin them
+--   Roam %s for %s
+--   Roam %s for herbs
+--   Roam %s for ore
+--   Kill and skin it
+--   safe from %d
+--   you're here
+--   %s is picked clean for now
+--   %s is hunted out for now
+--   %s is mined out for now
+--   Try %s next
+--   Best
+--   Roam near %s, %s, for beasts (level %d-%d)
+--   Roam near %s, %s, for beasts (level %d)
+--   Roam near %s, %s, for beasts
+--   Roam near %s, %s, for %s
+--   Roam near %s, %s, for herbs
+--   Roam near %s, %s, for ore
+--   Near %s, %s, is picked clean for now
+--   Near %s, %s, is hunted out for now
+--   Near %s, %s, is mined out for now
+--   Try near %s, %s, next
+--   Near %s, %s
+
+-- Machine-translated, to be reviewed (the profession and reputation guides' window, 26 Nov 2026): translated by an
+-- AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
+-- keep or fix its line below, and take its key off this list.
+--   Smelt
+--   %d made
+--   %d ready
+--   %s a turn-in
+--   about %d to go
+--   Learn %s first
+--   Orange: every craft gives a point
+--   Yellow: most crafts give a point
+--   Green: few crafts give a point
+--   Craft %s
+--   Get %s
+--   Mine %s
+--   Gather %s
+--   Skin %s
+--   Pick one way
+--   All bought
+--   %d to buy
+--   Step %s
+--   needs level %d
+--   about %s at your last search
+--   %s more
+--   %s more, about %s at your last search
+--   Buy it at the Auction House
+--   Buy it from %s
+--   Buy it from a vendor
+--   Buy list
+--   Buy the whole list
+--   Craft %s until %d
+--   Disenchant green armour
+--   Farm it
+--   Fish it
+--   Get %d %s
+--   Make it
+--   Mine it
+--   Not learned yet
+--   Gather it
+--   Pick one way:
+--   Requires Level %d-%d
+--   Shopping list
+--   about %d an hour
+--   about %d min for the rest
+--   %s reached
+--   %s to %s
+--   %s to %s  \194\183  about %d turn-ins
+--   +%d each
+--   +%d once
+--   +%d reputation
+--   A long farm: bought instead
+--   Expert
+--   Green
+--   More reputation
+--   Next turn-in: %d more %s
+--   Open list
+--   Repeatable
+--   Turn in %d now
+--   once
+--   repeats
+--   %d more
 local ns = Polestar
 if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "deDE") then return end
 local L = ns.L
@@ -586,6 +737,7 @@ L["Learn"] = "Lerne"
 L["until %s %d"] = "bis %s %d"
 L["until skill %d"] = "bis Fertigkeit %d"
 L["Craft"] = "Fertige"
+L["Smelt"] = "Schmelze"
 L["Reach %s with"] = "Erreiche %s bei"
 L["Explore"] = "Erkunde"
 L["Complete"] = "Abschließen"
@@ -724,6 +876,17 @@ L["You are out of Runes of Teleportation and this vendor sells them: buying one 
 -- L["Buy a rune at %s"] = ""
 -- L["Buy a rune and cast %s to save about %s"] = ""
 -- L["You are out of Runes of Teleportation and this vendor sells them: buying one and teleporting beats the flight on your route."] = ""
+L["Fish for %s"] = "Nach %s angeln"
+L["%s near %s, %s"] = "%s nahe %s, %s"
+L["%s in %s"] = "%s in %s"
+L["North %s"] = "%s, Nord"
+L["Northeast %s"] = "%s, Nordost"
+L["East %s"] = "%s, Ost"
+L["Southeast %s"] = "%s, Südost"
+L["South %s"] = "%s, Süd"
+L["Southwest %s"] = "%s, Südwest"
+L["West %s"] = "%s, West"
+L["Northwest %s"] = "%s, Nordwest"
 
 -- Core/Guides.lua
 L["Needs Polestar %s or newer."] = "Benötigt Polestar %s oder neuer."
@@ -805,6 +968,9 @@ L["Levels"] = "Stufen"
 L["From %s"] = "Von %s"
 
 -- Nav/Arrow.lua
+L["Fish here until %d"] = "Hier angeln bis %d"
+L["Fish here"] = "Hier angeln"
+L["The last steps here aren't mapped"] = "Die letzten Schritte hier sind nicht kartiert"
 L["Search here"] = "Hier suchen"
 L["Arrived"] = "Angekommen"
 L["Click the arrow for the next spot"] = "Klick auf den Pfeil für den nächsten Punkt"
@@ -819,8 +985,27 @@ L["No waypoint"] = "Kein Wegpunkt"
 L["Arrived underwater"] = "Unter Wasser angekommen"
 L["Under water nearby: swim down to it"] = "Unter Wasser in der Nähe: Tauch hinab"
 L["%d yd below you: swim down"] = "%d yd unter dir: Tauch hinab"
+L["Roam %s for beasts (level %d-%d)"] = "Streif durch %s nach Wildtieren (Stufe %d-%d)"
+L["Roam %s for beasts (level %d)"] = "Streif durch %s nach Wildtieren (Stufe %d)"
+L["Roam %s for beasts"] = "Streif durch %s nach Wildtieren"
+L["Loot, then skin them"] = "Erst plündern, dann kürschnern"
+L["Roam %s for %s"] = "Streif durch %s nach %s"
+L["Roam %s for herbs"] = "Streif durch %s nach Kräutern"
+L["Roam %s for ore"] = "Streif durch %s nach Erz"
+L["Roam near %s, %s, for beasts (level %d-%d)"] = "Streif nahe %s, %s, nach Wildtieren (Stufe %d-%d)"
+L["Roam near %s, %s, for beasts (level %d)"] = "Streif nahe %s, %s, nach Wildtieren (Stufe %d)"
+L["Roam near %s, %s, for beasts"] = "Streif nahe %s, %s, nach Wildtieren"
+L["Roam near %s, %s, for %s"] = "Streif nahe %s, %s, nach %s"
+L["Roam near %s, %s, for herbs"] = "Streif nahe %s, %s, nach Kräutern"
+L["Roam near %s, %s, for ore"] = "Streif nahe %s, %s, nach Erz"
+L["Herbs show on your minimap"] = "Kräuter zeigen sich auf deiner Minikarte"
+L["Veins show on your minimap"] = "Vorkommen zeigen sich auf deiner Minikarte"
+L["Herbs and veins show on your minimap"] = "Kräuter und Vorkommen zeigen sich auf deiner Minikarte"
 
 -- Nav/Layers.lua
+L["%s spawns hidden"] = "%s-Fundorte ausgeblendet"
+L["Fishing pool"] = "Fischschwarm"
+L["Spawn point"] = "Fundort"
 L["Spot %d of %d"] = "Punkt %d von %d"
 L["It also spawns here"] = "Spawnt auch hier"
 L["Click to search here next"] = "Klicken, um als Nächstes hier zu suchen"
@@ -1227,6 +1412,10 @@ L["Every step of the guide in one list. Click one to look at it."] = "Jeder Schr
 L["Or follow your own quests: Free mode"] = "Oder folge deinen eigenen Quests: Freimodus"
 L["No quests to lead to"] = "Keine Quests, zu denen es geht"
 L["Pick up quests and Free mode leads you to them."] = "Nimm Quests an, und der Freimodus führt dich zu ihnen."
+L["Return to %s"] = "Zurück zu %s"
+L["the same, until %d"] = "dasselbe, bis %d"
+-- L["%s · %d of %d"] = ""
+-- L["%s · %d/%d"] = ""
 
 -- UI/Lookup.lua
 L["Both factions"] = "Beide Fraktionen"
@@ -1431,6 +1620,7 @@ L["A long farm: most of it drops as you level"] = "Lange Farm: das meiste fällt
 L["or the Auction House"] = "oder das Auktionshaus"
 L["or %s"] = "oder %s"
 L["Optional: buy at the auction house (/polestar ah)"] = "Optional: im Auktionshaus kaufen (/polestar ah)"
+-- L["Safe %s loop from level %d"] = ""
 -- L["%s loop"] = ""
 -- L["Farming loop"] = ""
 -- L["%d min a lap"] = ""
@@ -2086,11 +2276,8 @@ L["Match ErgoBars font"] = "ErgoBars-Schrift übernehmen"
 L["Follow ErgoBars' font, live. Choosing another font turns this off."] = "Folgt der Schrift von ErgoBars, live. Wählst du eine andere Schrift, schaltet sich das aus."
 L["Gathering spots"] = "Sammelplätze"
 L["Also a spot near you where a herb, ore vein or fishing pool you can gather can spawn: one may be up there, or gathered already. With Find Herbs or Find Minerals on, the line says so; it says one is up when the Interact Key picks it."] = "Auch ein Ort in deiner Nähe, an dem ein Kraut, eine Erzader oder ein Fischschwarm erscheinen kann, den du sammeln kannst: Vielleicht ist dort einer, vielleicht schon gesammelt. Ist Kräutersuche oder Mineraliensuche an, sagt die Zeile das; dass einer da ist, sagt sie, wenn die Interaktionstaste ihn erfasst."
-L["Materials in profession guides"] = "Materialien in Berufs-Guides"
-L["How a profession guide gets a material it can gather or buy, until you answer for that guide. Ask me: a card asks when the guide opens and Mix applies meanwhile. Mix gathers what your level and professions allow and buys the rest at the Auction House. Vendor goods stay vendor steps."] = "Wie ein Berufs-Guide an ein Material kommt, das er sammeln oder kaufen kann, bis du für diesen Guide antwortest. Frag mich: Eine Karte fragt, wenn der Guide öffnet, bis dahin gilt Gemischt. Gemischt sammelt, was deine Stufe und Berufe erlauben, und kauft den Rest im Auktionshaus. Händlerwaren bleiben Händlerschritte."
 L["Count my other characters' materials"] = "Materialien meiner anderen Charaktere mitzählen"
 L["What your other characters of this realm and side hold counts toward what is still to get. Their counts show under a material either way; mail them over yourself."] = "Was deine anderen Charaktere dieses Realms und dieser Fraktion haben, zählt zu dem, was noch fehlt. Ihre Anzahlen stehen so oder so unter einem Material; schick sie dir selbst per Post."
-L["Materials window"] = "Materialfenster"
 L["Ask or search: how do I hide the arrow?"] = "Frag oder suche: Wie blende ich den Pfeil aus?"
 L["Ask or search settings"] = "Einstellungen fragen oder durchsuchen"
 L["Install's pages: questing, groups, your route and your look, a page at a time. Each choice works at once."] = "Die Seiten der Installation: Questen, Gruppen, deine Route und dein Aussehen, eine Seite nach der anderen. Jede Wahl wirkt sofort."
@@ -4460,6 +4647,8 @@ L["The goal's name or the route's next leg. Right-click to go back to the skin's
 L["The estimated time under the distance, and the arrow's last line, against the skin's size. The switch shows or hides the time."] = "Die geschätzte Zeit unter der Entfernung und die letzte Zeile des Pfeils, gemessen an der Größe des Designs. Der Schalter blendet die Zeit ein oder aus."
 
 -- Nav/PinsOptions.lua
+L["Show node spawns for my gathering guides"] = "Fundorte für meine Sammelguides zeigen"
+L["While a gathering guide is open, its step's ore veins, herbs, fishing pools or beasts show where they spawn: their icons on zone maps, thin rings on the minimap (the game's tracking shows through them where one is up)."] = "Solange ein Sammelguide offen ist, zeigen die Erzadern, Kräuter, Fischschwärme oder Tiere seines Schritts, wo sie erscheinen: ihre Symbole auf Zonenkarten, dünne Ringe auf der Minikarte (die Aufspürung des Spiels scheint durch, wo eines da ist)."
 L["Map pins"] = "Kartenmarkierungen"
 L["%.1f s"] = "%.1f s"
 L["World map"] = "Weltkarte"
@@ -5379,51 +5568,6 @@ L["Partial estimate for remaining quest items: %s"] = "Teilschätzung für die r
 L["Estimated total for remaining quest items: %s"] = "Geschätzte Summe für die restlichen Questgegenstände: %s"
 
 -- UI/Materials.lua
-L["Your choice"] = "Deine Wahl"
-L["Only from the Auction House"] = "Nur aus dem Auktionshaus"
-L["Not sold at the Auction House"] = "Nicht im Auktionshaus erhältlich"
-L["Needs %s %d"] = "Erfordert %s %d"
-L["Drops from level %d"] = "Fällt ab Stufe %d"
-L["You're past its levels"] = "Du hast seine Stufen hinter dir"
-L["Buy all"] = "Alles kaufen"
-L["Gather all"] = "Alles sammeln"
-L["Mobs of level %d-%d"] = "Gegner der Stufe %d-%d"
-L["You gather it"] = "Du sammelst es"
-L["Mix gathers them all: your level and professions can."] = "Gemischt sammelt alle: Deine Stufe und Berufe reichen dafür."
-L["Mix buys them all: your level and professions gather none of them yet."] = "Gemischt kauft alle: Mit deiner Stufe und deinen Berufen sammelst du noch keins davon."
-L["Mix gathers %s and buys %s."] = "Gemischt sammelt %s und kauft %s."
-L["Buying it all: about %s."] = "Alles kaufen: etwa %s."
-L["MATERIALS"] = "MATERIALIEN"
-L["How do you want to get them?"] = "Wie willst du sie bekommen?"
-L["The rest of the guide takes %s."] = "Der Rest des Guides braucht %s."
-L["Mix"] = "Gemischt"
-L["Gather"] = "Sammeln"
-L["Gather materials"] = "Materialien sammeln"
-L["Buy materials"] = "Materialien kaufen"
-L["Mix: choose per material"] = "Gemischt: pro Material wählen"
-L["Vendor goods (thread, dyes, vials) stay vendor steps in every mode."] = "Händlerwaren (Faden, Färbemittel, Phiolen) bleiben in jedem Modus Händlerschritte."
-L["%s still to get"] = "%s fehlen noch"
-L["You have them all"] = "Du hast alle"
-L["Auctionator has the shopping list \"%s\"."] = "Die Einkaufsliste „%s“ ist jetzt in Auctionator."
-L["You gather every material you can. One that takes a profession you don't have is bought."] = "Du sammelst jedes Material, das du kannst. Eins, das einen Beruf braucht, den du nicht hast, wird gekauft."
-L["You buy every material the Auction House sells. The shopping list opens beside the Auction House."] = "Du kaufst jedes Material, das das Auktionshaus anbietet. Die Einkaufsliste öffnet sich neben dem Auktionshaus."
-L["Mix gathers what your level and professions allow and buys the rest. Pick a way for any material; right-click it to go back to Mix's."] = "Gemischt sammelt, was deine Stufe und Berufe erlauben, und kauft den Rest. Wähle für jedes Material einen Weg; Rechtsklick darauf kehrt zu dem von Gemischt zurück."
-L["Materials: %s"] = "Materialien: %s"
-L["Materials"] = "Materialien"
-L["This range"] = "Dieser Abschnitt"
-L["Rest of the guide"] = "Rest des Guides"
-L["Open a profession guide to choose how it gets its materials: gather them, buy them or mix."] = "Öffne einen Berufs-Guide, um zu wählen, wie er an seine Materialien kommt: sammeln, kaufen oder gemischt."
-L["No Auction House for self-found characters: you gather every material."] = "Kein Auktionshaus für selbstgefundene Charaktere: Du sammelst jedes Material."
-L["your skill %d"] = "deine Fertigkeit %d"
-L["Nothing left to get from your skill on."] = "Ab deiner Fertigkeit fehlt nichts mehr."
-L["Nothing to buy."] = "Nichts zu kaufen."
-L["No prices yet: a search at the Auction House prices what it finds."] = "Noch keine Preise: Eine Suche im Auktionshaus bepreist, was sie findet."
-L["Buying: about %s"] = "Kaufen: etwa %s"
-L["(%d without a price yet)"] = "(%d noch ohne Preis)"
-L["You have %s"] = "Du hast %s"
-L["Send to Auctionator"] = "An Auctionator senden"
-L["Copy list"] = "Liste kopieren"
-L["Show how the profession guide gets its materials"] = "Zeigen, wie der Berufs-Guide an seine Materialien kommt"
 L["Open %s"] = "%s öffnen"
 
 -- Core/ProfileStrings.lua
@@ -5688,6 +5832,10 @@ L["The hand-in guide could not load. Check that the Polestar_FreeMode addon is i
 -- L["Travel estimates are incomplete. The order uses the estimates available and approximate distances."] = ""
 -- L["Waiting for your quest log."] = ""
 -- L["The hand-in guide could not load. Check that the Polestar_Codex addon is installed and enabled."] = ""
+-- Handins.lua
+L["No quests in your log are ready to hand in."] = "Keine Quest in deinem Log ist bereit zur Abgabe."
+L["Wait until combat ends to load the quest data."] = "Warte bis zum Ende des Kampfes, um die Questdaten zu laden."
+L["The hand-in guide could not load. Check that the Polestar_FreeMode addon is installed and enabled."] = "Der Abgabe-Guide konnte nicht geladen werden. Prüfe, ob das Addon Polestar_FreeMode installiert und aktiviert ist."
 
 -- Lookup/Free.lua
 L["Free mode starts after combat."] = "Der Freimodus startet nach dem Kampf."
@@ -5838,6 +5986,115 @@ L["Turn Free mode off on its Main page or from the guide window's menu: the arro
 -- UI/GuideFrameTabs.lua
 -- L["Move up"] = ""
 -- L["Move down"] = ""
+
+-- UI/GuideFrameKindCraft.lua
+L["A water opens at Fishing %d"] = "Ein Gewässer öffnet sich ab Angeln %d"
+L["%d made"] = "%d hergestellt"
+L["%d ready"] = "%d bereit"
+L["%s a turn-in"] = "%s pro Abgabe"
+L["about %d to go"] = "noch etwa %d"
+L["Learn %s first"] = "Lerne zuerst %s"
+L["Orange: every craft gives a point"] = "Orange: jede Herstellung bringt einen Punkt"
+L["Yellow: most crafts give a point"] = "Gelb: die meisten Herstellungen bringen einen Punkt"
+L["Green: few crafts give a point"] = "Grün: wenige Herstellungen bringen einen Punkt"
+L["Craft %s"] = "%s herstellen"
+L["Get %s"] = "%s besorgen"
+L["Mine %s"] = "%s abbauen"
+L["Gather %s"] = "%s sammeln"
+L["Gather and mine"] = "Sammeln und abbauen"
+L["%s, %s and %d more"] = "%s, %s und %d weitere"
+L["Skin %s"] = "%s häuten"
+L["Pick one way"] = "Wähle einen Weg"
+L["All bought"] = "Alles gekauft"
+L["%d to buy"] = "%d zu kaufen"
+L["Step %s"] = "Schritt %s"
+L["needs level %d"] = "erfordert Stufe %d"
+L["about %s at your last search"] = "etwa %s bei deiner letzten Suche"
+L["%s more"] = "noch %s"
+L["%s more, about %s at your last search"] = "noch %s, etwa %s bei deiner letzten Suche"
+L["Buy it at the Auction House"] = "Im Auktionshaus kaufen"
+L["Buy it from %s"] = "Bei %s kaufen"
+L["Buy it from a vendor"] = "Bei einem Händler kaufen"
+L["Buy list"] = "Kaufliste"
+L["Buy the whole list"] = "Die ganze Liste kaufen"
+L["Disenchant green armour"] = "Grüne Rüstung entzaubern"
+L["Farm it"] = "Selbst farmen"
+L["Fish it"] = "Angeln"
+L["Make it"] = "Selbst herstellen"
+L["Mine it"] = "Abbauen"
+L["Not learned yet"] = "Noch nicht erlernt"
+L["Gather it"] = "Sammeln"
+L["Requires Level %d-%d"] = "Benötigt Stufe %d-%d"
+L["Shopping list"] = "Einkaufsliste"
+L["about %d an hour"] = "etwa %d pro Stunde"
+L["about %d min for the rest"] = "etwa %d Min. für den Rest"
+L["%s reached"] = "%s erreicht"
+L["%s to %s"] = "%s bis %s"
+L["%s to %s  \194\183  about %d turn-ins"] = "%s bis %s  \194\183  etwa %d Abgaben"
+L["+%d each"] = "+%d je Abgabe"
+L["+%d once"] = "+%d einmalig"
+L["+%d reputation"] = "+%d Ruf"
+L["More reputation"] = "Mehr Ruf"
+L["Next turn-in: %d more %s"] = "Nächste Abgabe: noch %d %s"
+L["Open list"] = "Liste öffnen"
+L["Repeatable"] = "Wiederholbar"
+L["Turn in %d now"] = "Jetzt %d abgeben"
+L["once"] = "einmalig"
+L["repeats"] = "wiederholbar"
+L["%d more"] = "noch %d"
+-- L["%d / %d"] = ""
+L["Kill and skin it"] = "Töten und kürschnern"
+L["safe from %d"] = "sicher ab %d"
+L["you're here"] = "du bist hier"
+L["%s is picked clean for now"] = "%s ist vorerst abgeerntet"
+L["%s is hunted out for now"] = "%s ist vorerst leergejagt"
+L["%s is mined out for now"] = "%s ist vorerst abgebaut"
+L["Try %s next"] = "Versuch es als Nächstes in %s"
+L["Best"] = "Beste"
+L["Near %s, %s, is picked clean for now"] = "Nahe %s, %s, ist vorerst abgeerntet"
+L["Near %s, %s, is hunted out for now"] = "Nahe %s, %s, ist vorerst leergejagt"
+L["Near %s, %s, is mined out for now"] = "Nahe %s, %s, ist vorerst abgebaut"
+L["Try near %s, %s, next"] = "Versuch es als Nächstes nahe %s, %s"
+L["%s, level %d-%d"] = "%s, Stufe %d-%d"
+L["%s, level %d"] = "%s, Stufe %d"
+L["%d beasts, level %d-%d"] = "%d Wildtiere, Stufe %d-%d"
+L["%d beasts, level %d"] = "%d Wildtiere, Stufe %d"
+L["%d beasts"] = "%d Wildtiere"
+L["%d herbs"] = "%d Kräuter"
+L["%d pools"] = "%d Schwärme"
+L["%d veins"] = "%d Vorkommen"
+L["%d herbs and veins"] = "%d Kräuter und Vorkommen"
+L["About %s"] = "Etwa %s"
+L["1 beast, level %d-%d"] = "1 Wildtier, Stufe %d-%d"
+L["1 beast, level %d"] = "1 Wildtier, Stufe %d"
+L["1 beast"] = "1 Wildtier"
+L["1 herb"] = "1 Kraut"
+L["1 pool"] = "1 Schwarm"
+L["1 vein"] = "1 Vorkommen"
+L["level %d-%d"] = "Stufe %d-%d"
+L["No safe water yet"] = "Noch kein sicheres Gewässer"
+L["No safe herbs yet"] = "Noch keine sicheren Kräuter"
+L["No safe beasts yet"] = "Noch keine sicheren Wildtiere"
+L["No safe veins yet"] = "Noch keine sicheren Vorkommen"
+L["No safe herbs or veins yet"] = "Noch keine sicheren Kräuter oder Vorkommen"
+L["%s from level %d"] = "%s ab Stufe %d"
+L["from level %d"] = "ab Stufe %d"
+-- L["Click to pick it"] = ""
+L["Off in Settings"] = "In den Einstellungen aus"
+L["Show this guide's node spawns"] = "Fundorte dieses Guides zeigen"
+
+-- Core/KindCraft.lua
+L["Near %s, %s"] = "Nahe %s, %s"
+-- L["until"] = ""
+-- L["%s, %s and %s"] = ""
+
+-- Nav/Nodes.lua
+L["%s spawns on your map and minimap"] = "%s-Fundorte auf deiner Karte und Minikarte"
+L["Ore"] = "Erz"
+L["Herb"] = "Kräuter"
+L["Herb and ore"] = "Kräuter und Erz"
+L["Beast"] = "Wildtier"
+L["%s spawns on your map"] = "%s-Fundorte auf deiner Karte"
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Zurück zu %s"
@@ -6225,3 +6482,59 @@ L["Turn Free mode off on its Main page or from the guide window's menu: the arro
 -- L["Polestar plans the order"] = "Polestar plant die Reihenfolge"
 -- L["Free mode is on · following 1 quest"] = "Freimodus ist an · folgt 1 Quest"
 -- L["Free mode is on · following %d quests"] = "Freimodus ist an · folgt %d Quests"
+-- L["Materials in profession guides"] = "Materialien in Berufs-Guides"
+-- L["How a profession guide gets a material it can gather or buy, until you answer for that guide. Ask me: a card asks when the guide opens and Mix applies meanwhile. Mix gathers what your level and professions allow and buys the rest at the Auction House. Vendor goods stay vendor steps."] = "Wie ein Berufs-Guide an ein Material kommt, das er sammeln oder kaufen kann, bis du für diesen Guide antwortest. Frag mich: Eine Karte fragt, wenn der Guide öffnet, bis dahin gilt Gemischt. Gemischt sammelt, was deine Stufe und Berufe erlauben, und kauft den Rest im Auktionshaus. Händlerwaren bleiben Händlerschritte."
+-- L["Materials window"] = "Materialfenster"
+-- L["Your choice"] = "Deine Wahl"
+-- L["Only from the Auction House"] = "Nur aus dem Auktionshaus"
+-- L["Not sold at the Auction House"] = "Nicht im Auktionshaus erhältlich"
+-- L["Needs %s %d"] = "Erfordert %s %d"
+-- L["Drops from level %d"] = "Fällt ab Stufe %d"
+-- L["You're past its levels"] = "Du hast seine Stufen hinter dir"
+-- L["Buy all"] = "Alles kaufen"
+-- L["Gather all"] = "Alles sammeln"
+-- L["Mobs of level %d-%d"] = "Gegner der Stufe %d-%d"
+-- L["You gather it"] = "Du sammelst es"
+-- L["Mix gathers them all: your level and professions can."] = "Gemischt sammelt alle: Deine Stufe und Berufe reichen dafür."
+-- L["Mix buys them all: your level and professions gather none of them yet."] = "Gemischt kauft alle: Mit deiner Stufe und deinen Berufen sammelst du noch keins davon."
+-- L["Mix gathers %s and buys %s."] = "Gemischt sammelt %s und kauft %s."
+-- L["Buying it all: about %s."] = "Alles kaufen: etwa %s."
+-- L["MATERIALS"] = "MATERIALIEN"
+-- L["How do you want to get them?"] = "Wie willst du sie bekommen?"
+-- L["The rest of the guide takes %s."] = "Der Rest des Guides braucht %s."
+-- L["Mix"] = "Gemischt"
+-- L["Gather"] = "Sammeln"
+-- L["Gather materials"] = "Materialien sammeln"
+-- L["Buy materials"] = "Materialien kaufen"
+-- L["Mix: choose per material"] = "Gemischt: pro Material wählen"
+-- L["Vendor goods (thread, dyes, vials) stay vendor steps in every mode."] = "Händlerwaren (Faden, Färbemittel, Phiolen) bleiben in jedem Modus Händlerschritte."
+-- L["%s still to get"] = "%s fehlen noch"
+-- L["You have them all"] = "Du hast alle"
+-- L["Auctionator has the shopping list \"%s\"."] = "Die Einkaufsliste „%s“ ist jetzt in Auctionator."
+-- L["You gather every material you can. One that takes a profession you don't have is bought."] = "Du sammelst jedes Material, das du kannst. Eins, das einen Beruf braucht, den du nicht hast, wird gekauft."
+-- L["You buy every material the Auction House sells. The shopping list opens beside the Auction House."] = "Du kaufst jedes Material, das das Auktionshaus anbietet. Die Einkaufsliste öffnet sich neben dem Auktionshaus."
+-- L["Mix gathers what your level and professions allow and buys the rest. Pick a way for any material; right-click it to go back to Mix's."] = "Gemischt sammelt, was deine Stufe und Berufe erlauben, und kauft den Rest. Wähle für jedes Material einen Weg; Rechtsklick darauf kehrt zu dem von Gemischt zurück."
+-- L["Materials: %s"] = "Materialien: %s"
+-- L["Materials"] = "Materialien"
+-- L["This range"] = "Dieser Abschnitt"
+-- L["Rest of the guide"] = "Rest des Guides"
+-- L["Open a profession guide to choose how it gets its materials: gather them, buy them or mix."] = "Öffne einen Berufs-Guide, um zu wählen, wie er an seine Materialien kommt: sammeln, kaufen oder gemischt."
+-- L["No Auction House for self-found characters: you gather every material."] = "Kein Auktionshaus für selbstgefundene Charaktere: Du sammelst jedes Material."
+-- L["your skill %d"] = "deine Fertigkeit %d"
+-- L["Nothing left to get from your skill on."] = "Ab deiner Fertigkeit fehlt nichts mehr."
+-- L["Nothing to buy."] = "Nichts zu kaufen."
+-- L["No prices yet: a search at the Auction House prices what it finds."] = "Noch keine Preise: Eine Suche im Auktionshaus bepreist, was sie findet."
+-- L["Buying: about %s"] = "Kaufen: etwa %s"
+-- L["(%d without a price yet)"] = "(%d noch ohne Preis)"
+-- L["You have %s"] = "Du hast %s"
+-- L["Send to Auctionator"] = "An Auctionator senden"
+-- L["Copy list"] = "Liste kopieren"
+-- L["Show how the profession guide gets its materials"] = "Zeigen, wie der Berufs-Guide an seine Materialien kommt"
+-- L["A long farm: bought instead"] = "Lange Farm: wird stattdessen gekauft"
+-- L["Expert"] = "Experte"
+-- L["Green"] = "Grün"
+-- L["%s loop on your map"] = "%s-Runde auf deiner Karte"
+-- L["Skin it"] = "Kürschnern"
+-- L["Craft %s until %d"] = "%s herstellen bis %d"
+-- L["Get %d %s"] = "%d %s besorgen"
+-- L["Pick one way:"] = "Wähle einen Weg:"

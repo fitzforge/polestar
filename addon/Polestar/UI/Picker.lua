@@ -60,12 +60,13 @@
 -- newest first, kept on GUIDE_CHANGED), favoriteGuides ({ [id] = true }) and
 -- pickerSelected (the last selection, Home's included).
 
-local ADDON, ns = ...
+-- The main chunk keeps its locals well under Lua's 200 (forge-addontest's syntax check): constants used once are
+-- written where they are used.
+local ns = select(2, ...)
 local UI, Theme, W = ns.UI, ns.Theme, ns.Widgets
 local L = ns.L
-local floor, max, min, type, ipairs, pairs = math.floor, math.max, math.min, type, ipairs, pairs
+local floor, max, min = math.floor, math.max, math.min
 local ZoneArt = UI.ZoneArt
-local readable = ns.Compat.Readable
 
 local SH = W.SHELL
 local WIN_W = 1120 + SH.rail -- the section rail, then the three panes
@@ -370,8 +371,14 @@ end
 -- such as Shen'dralas sits in that side's band, as ours do). An optional
 -- Class guide (P.OptionalClass) goes in its class's folder of optional
 -- class quests ("Warlock: optional class quests"), right after the class's own.
+-- A profession guide goes in its group's folder (UI.ProfessionGroup): Gathering, Crafting, Secondary, then Paired
+-- guides, each listed by title.
 local function folderOf(g, mine, side)
 	local c = categoryOf(g)
+	local pr, pl = UI.ProfessionGroup(g)
+	if pr then
+		return L[pl], string.format("%02d", CATEGORY_RANK[c] or 99) .. c .. "/" .. pr, c .. "/" .. pl
+	end
 	if type(g.folder) == "string" and g.folder ~= "" then
 		local key, id = string.format("%02d", CATEGORY_RANK[c] or 99) .. c .. "/" .. g.folder, c .. "/" .. g.folder
 		if P.OptionalClass(g) then
@@ -388,8 +395,6 @@ local function folderOf(g, mine, side)
 	end
 	return L[c], string.format("%02d", CATEGORY_RANK[c] or 99) .. c, c
 end
-local OTHER_STARTS = "Leveling/other-starts"
-
 -- Same-titled guides in one list (#1358: the Dwarf's and the Gnome's "Dun
 -- Morogh (1-12)") say whose they are: their races where those differ, else
 -- their faction ("Zephras Isle (Horde)" beside the Alliance one). A title
@@ -537,7 +542,7 @@ function P.Entries(q, cat)
 		local ours = categoryOf(g) == "Leveling" and packOf(g) == nil
 		fac[g] = g.faction or ((ours or isExperimental(g)) and mine or nil)
 		if other[g] then
-			label[g], key[g], fid[g] = L["Other starting zones"], string.format("%02d!", CATEGORY_RANK.Leveling), OTHER_STARTS
+			label[g], key[g], fid[g] = L["Other starting zones"], string.format("%02d!", CATEGORY_RANK.Leveling), "Leveling/other-starts"
 		else
 			label[g], key[g], fid[g] = folderOf(g, mine, fac[g])
 		end
@@ -551,7 +556,8 @@ function P.Entries(q, cat)
 	-- give table.sort one consistent order.
 	local level, groups, rank = {}, {}, {}
 	for _, g in ipairs(picked) do
-		level[g] = G.Levels(g, mine) or 0
+		-- Profession guides by title alone within their folder ("Alchemy 1-300" before "Blacksmithing 1-300").
+		level[g] = UI.ProfessionGroup(g) and 0 or G.Levels(g, mine) or 0
 		local k = key[g] .. "\0" .. rankOfFaction(fac[g], mine) .. "\0" .. level[g]
 		groups[k] = groups[k] or {}
 		table.insert(groups[k], g)
@@ -863,8 +869,6 @@ end
 -- Finished guides are left out. Each says why it is listed: "Fits level
 -- 24" (its range holds the level), "After Ashenvale" (where that open tab
 -- leads).
-local FOLLOW_REACH = 1 -- levels below a follow-up's minimum at which it shows
-
 -- -> the guides, { [guide] = why or nil }
 local function suggestions(byId, tabs, openIndex)
 	local G = ns.Guides
@@ -874,7 +878,8 @@ local function suggestions(byId, tabs, openIndex)
 	local out, why, seen = {}, {}, {}
 	local function add(id, after)
 		if #out >= SUGGEST_MAX or not id or seen[id] or not byId[id] or not ownSide(byId[id], player) then return end
-		if after and (openIndex[id] or (level and level + FOLLOW_REACH < (G.Levels(byId[id], faction) or 1))) then return end
+		-- A follow-up shows from one level below its minimum.
+		if after and (openIndex[id] or (level and level + 1 < (G.Levels(byId[id], faction) or 1))) then return end
 		seen[id] = true
 		if guideState(id) == "done" then return end
 		local g = byId[id]
@@ -1172,9 +1177,32 @@ local function paintRow(r, g, note, width, title, home, suggested)
 	r.psCard = r.psIndex and true or nil
 	r:SetHeight(home and HOME_ROW_H or ROW_H)
 	r.Rule:SetShown(home and home.rule and true or false)
-	r.Icon:SetShown(home ~= nil)
-	if home then r.Icon:SetTexture(Theme.Media(CATEGORY_ICON[categoryOf(g)] or "icon-level")) end
-	local iconW = home and (14 + 10) or 0
+	-- A profession guide wears its profession's own icon in every list (UI.GuideArt), a paired guide its two side by
+	-- side (the gathering one first, 3 apart so they never read as one tile), a single one's in the second place,
+	-- so the icons end on one line; Home's rows their category glyph.
+	local art, art2 = UI.GuideArt(g)
+	r.Icon:SetShown(home ~= nil or art ~= nil)
+	r.Icon:ClearAllPoints()
+	r.Icon:SetPoint("LEFT", r, "LEFT", TEXT_X + ((art and not art2 and not home) and (14 + 3) or 0), 0)
+	if art then
+		UI.SetArtOrGlyph(r.Icon, art)
+	elseif home then
+		UI.SetArtOrGlyph(r.Icon, nil, CATEGORY_ICON[categoryOf(g)] or "icon-level", "textMuted")
+	end
+	-- (rawget: a pooled row has its second icon only once a paired guide was painted on it.)
+	local icon2 = rawget(r, "Icon2")
+	if art2 and not icon2 then
+		icon2 = r:CreateTexture(nil, "ARTWORK")
+		icon2:SetSize(14, 14)
+		icon2:SetPoint("LEFT", r.Icon, "RIGHT", 3, 0)
+		r.Icon2 = icon2
+	end
+	if icon2 then
+		icon2:SetShown(art2 ~= nil)
+		if art2 then UI.SetArtOrGlyph(icon2, art2) end
+	end
+	-- Every profession row keeps room for two icons, so a single guide's title lines up with a paired one's.
+	local iconW = art and (14 + 3 + 14 + 10) or home and (14 + 10) or 0
 	r.Title:ClearAllPoints()
 	r.Title:SetPoint("LEFT", r, "LEFT", TEXT_X + iconW, 0)
 	local frac = home and home.frac
@@ -1207,12 +1235,12 @@ local function paintRow(r, g, note, width, title, home, suggested)
 	r.Title:SetWidth(0) -- measured below from scratch, as the note
 	r.Title:SetText(title or g.title or g.id)
 	W.Color(r.Title, sel and "text" or ((done or gate) and "textDim" or "text"))
-	if home then W.Color(r.Icon, sel and "accent" or "textMuted") end
+	if home and not art then W.Color(r.Icon, sel and "accent" or "textMuted") end
 	-- On the selected row's wash the muted range and tab note go a step up,
 	-- so they keep 4.5:1 there as on the plain ground.
 	W.Color(r.Range, sel and "textDim" or "textMuted")
 	W.Color(r.Note, sel and "textDim" or "textMuted")
-	local lv = UI.GuideLevels(g)
+	local lv = UI.GuideRange(g)
 	r.Range:SetText(lv and ("(" .. lv .. ")") or "")
 	local expW = inForeverZone(g) and (FOREVER_W + 4 + 4) or 0
 	r.Forever:SetShown(expW > 0)
@@ -1367,7 +1395,7 @@ end
 -- tooltip then has it whole. -> the card's tooltip title
 local function heroTitle(c, g, title)
 	local inner = c:GetWidth() - HERO_PAD * 2
-	local lv = UI.GuideLevels(g)
+	local lv = UI.GuideRange(g)
 	c.Range:SetText(lv and ("(" .. lv .. ")") or "")
 	local groupW = showsGroup(g) and (W.SetChip(c.Group, L["Group"], "dungeon") + 8) or 0
 	c.Group:SetShown(groupW > 0)
@@ -1527,7 +1555,7 @@ local function layoutPlayNext(x, y, width)
 	c.Range:SetText("")
 	c.Title:SetWidth(0)
 	c.Title:SetText(baseTitle(g))
-	local lv = UI.GuideLevels(g)
+	local lv = UI.GuideRange(g)
 	c.Range:SetText(lv and ("(" .. lv .. ")") or "")
 	c.Title:SetWidth(max(40, min(textW - (lv and (c.Range:GetStringWidth() + 5) or 0), floor(c.Title:GetStringWidth() + 1))))
 	c.Why:SetWidth(textW)
@@ -3122,7 +3150,7 @@ end
 
 -- A quest menu searches installed guides, including those without a Codex.
 function P.ShowQuest(id)
-	id = readable(id)
+	id = ns.Compat.Readable(id)
 	if type(id) ~= "number" or id <= 0 or id >= math.huge or id % 1 ~= 0 then return false end
 	UI.ShowPicker()
 	P.ShowSection("Guides")

@@ -6,7 +6,7 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { svg, measure } = require('../tools/preview/render');
+const { svg, measure, wrap } = require('../tools/preview/render');
 const { fontsFor } = require('../tools/preview/fit');
 
 const fonts = fontsFor(1);
@@ -25,4 +25,10 @@ test('an inline texture is drawn as its texture, one em wide, in its tint; its e
 	assert.match(out.body, new RegExp(`<image x="${Math.round(x * 100) / 100}" y="100" width="12" height="12" preserveAspectRatio="none" opacity="1" href="tex:icon-group"/>`));
 	assert.doesNotMatch(out.body, /Interface|\|T/);
 	assert.equal(measure(fonts, FONT, '\uE000'), 12, 'one em wide');
+});
+
+test('a line wraps at spaces, never at a no-break space: what it holds together goes to the next line together', () => {
+	const text = 'Craft Rough Stone\u00a0\u00a0X';
+	const lines = wrap(fonts, FONT, text, measure(fonts, FONT, 'Craft Rough Stone') + 2);
+	assert.deepEqual(lines, ['Craft Rough', 'Stone\u00a0\u00a0X']);
 });

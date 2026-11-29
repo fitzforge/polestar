@@ -1687,6 +1687,148 @@ fn apply_loop_candidates(step: &V, s: &V, faction: &V, r: &mut R) {
 	goal.set("candidates", V::from(candidates.into_iter().map(|(c, _)| c).collect::<Vec<V>>()));
 }
 
+/// `area <zone> "<name>" … at …` lines (parse.rs parse_area_candidate; resolve.js applyAreaCandidates): gathering
+/// areas the step's `skill` goal (with `gain`) or unpinned `collect` goal (with `yield`) picks from at runtime, the
+/// Engine's farm ranking (pickFor): one `candidates` entry per area, { map, x, y, f, faction, races, classes,
+/// lvl = { min, max }, lap, gain | yield, respawn?, starter?, area (its name), aid (its AreaTable id: the client
+/// names it in the player's language), near?, count, levels? = { min, max }, items?, skill? (the rank it asks), nodes?
+/// = "<kind>,<kind>" (the node kinds the step gathers there), poly = "x,y;…" (its outline) }, x, y the middle of its
+/// outline. The goal's own place is the first area's until the
+/// Engine picks; an area goal has no spawn areas. Two unpinned `skill` goals of two professions (a paired gathering
+/// step: Mining and Herbalism in one sweep) share the areas: each gets the same `candidates`, the Engine keeps one
+/// pick for both (Own.areaMates).
+fn apply_area_candidates(step: &V, s: &V, faction: &V, r: &mut R) {
+	let areas = s.get("areas").items();
+	let first_line = areas[0].get("line");
+	if s.get("loops").truthy() || s.get("loop").truthy() {
+		return r.err(&first_line, "gathering areas (`area <zone> \"<name>\" …`) and `loop` lines are two kinds of place: use one kind in a step", None);
+	}
+	let sgoals = s.get("goals");
+	let goals = step.get("goals").items();
+	let mut targets: Vec<(V, &str)> = Vec::new();
+	for (i, g) in goals.iter().enumerate() {
+		let source = sgoals.at(i);
+		let free = !source.get("explicitCoords").truthy() && !source.get("anywhere").truthy() && !g.get("candidates").truthy();
+		match g.get("t").as_str() {
+			Some("skill") if free => targets.push((g.clone(), "gain")),
+			Some("collect") if free => targets.push((g.clone(), "yield")),
+			_ => {}
+		}
+	}
+	// Two or more: only `skill` goals, each of its own profession (a paired gathering step), share the areas.
+	let shared = targets.len() >= 2 && targets.iter().all(|(_, per)| *per == "gain") && {
+		let lines: Vec<String> = targets.iter().map(|(g, _)| if g.get("skillLine").truthy() { g.get("skillLine").to_js_string() } else { g.get("skill").to_js_string() }).collect();
+		lines.iter().enumerate().all(|(i, l)| !lines[..i].contains(l))
+	};
+	if targets.len() != 1 && !shared {
+		return r.err(
+			&first_line,
+			"gathering areas (`area <zone> \"<name>\" …`) need exactly one unpinned `skill` or `collect` goal in their step, or `skill` goals of different professions",
+			Some("the areas pick the place of that one goal (or of every profession's skill goal in a paired gathering step)"),
+		);
+	}
+	if goals.iter().any(|g| g.get("t").as_str() == Some("goto")) {
+		return r.err(&first_line, "gathering areas (`area <zone> \"<name>\" …`) carry their own outline: drop the step's `goto` lines", None);
+	}
+	let goal = targets[0].0.clone();
+	let per = targets[0].1;
+	let pack = |pts: &V| pts.items().iter().map(|p| format!("{},{}", crate::emit::lua_number(p.at(0).num(), 2), crate::emit::lua_number(p.at(1).num(), 2))).collect::<Vec<String>>().join(";");
+	let mut seen: Vec<String> = Vec::new();
+	let mut candidates: Vec<V> = Vec::new();
+	for a in &areas {
+		let ln = a.get("line");
+		if !a.get(per).truthy() {
+			let other = if per == "gain" { "yield" } else { "gain" };
+			r.err(&ln, format!("an area for a `{}` goal takes `{per}`, not `{other}`", goal.get("t").to_js_string()), None);
+			continue;
+		}
+		let zone = r.resolve_zone(&a.get("zone"));
+		if !zone.truthy() {
+			continue;
+		}
+		let o = a.get("only");
+		let list = |k: &str| o.get(k).items().iter().map(|v| v.to_js_string()).collect::<Vec<String>>().join(",");
+		let key = format!("{}|{}|{}|{}|{}|{}", zone.get("id").to_js_string(), a.get("name").to_js_string(), a.get("near").truthy(), a.get("lvl").to_js_string(), list("factions"), list("races"));
+		if seen.contains(&key) {
+			r.err(&ln, format!("the area \"{}\" at level {} is listed twice in this step for the same characters", a.get("name").to_js_string(), a.get("lvl").to_js_string()), None);
+			continue;
+		}
+		seen.push(key);
+		let poly = a.get("poly").items();
+		let mid = |k: usize| {
+			let v: Vec<f64> = poly.iter().map(|p| p.at(k).num()).collect();
+			let lo = v.iter().cloned().fold(f64::INFINITY, f64::min);
+			let hi = v.iter().cloned().fold(f64::NEG_INFINITY, f64::max);
+			((lo + hi) / 2.0 * 100.0).round() / 100.0
+		};
+		let c: V = obj! { "map" => zone.get("id"), "x" => mid(0), "y" => mid(1) }.into();
+		if !a.get("live").truthy() {
+			c.set("f", "e");
+		}
+		let mut sides = o.get("factions").items();
+		if sides.is_empty() && faction.truthy() {
+			sides = vec![faction.clone()];
+		}
+		let tag = match sides.first().and_then(|s| s.as_str()) {
+			Some("Alliance") if sides.len() == 1 => "A",
+			Some("Horde") if sides.len() == 1 => "H",
+			_ => "AH",
+		};
+		c.set("faction", tag);
+		set_if(&c, "races", o.get("races"));
+		set_if(&c, "classes", o.get("classes"));
+		c.set("lvl", obj! { "min" => a.get("lvl"), "max" => a.get("lvl") });
+		c.set("lap", a.get("lap"));
+		c.set(per, a.get(per));
+		set_if(&c, "respawn", a.get("respawn"));
+		if a.get("starter").truthy() {
+			c.set("starter", true);
+		}
+		c.set("area", a.get("name"));
+		let sub = crate::areas::area_named(&r.data.areas, &a.get("name"), &zone.get("areaId"));
+		if sub.truthy() {
+			c.set("aid", sub.get("id"));
+		}
+		if a.get("near").truthy() {
+			c.set("near", true);
+		}
+		c.set("count", a.get("count"));
+		let lv = a.get("levels");
+		if lv.truthy() {
+			c.set("levels", obj! { "min" => lv.at(0), "max" => lv.at(1) });
+		}
+		let items = a.get("items").items();
+		if !items.is_empty() {
+			c.set("items", items.iter().map(|v| v.to_js_string()).collect::<Vec<String>>().join(","));
+		}
+		if a.get("skill").truthy() {
+			c.set("skill", a.get("skill"));
+		}
+		let nodes = a.get("nodes").items();
+		if !nodes.is_empty() {
+			c.set("nodes", nodes.iter().map(|v| v.to_js_string()).collect::<Vec<String>>().join(","));
+		}
+		c.set("poly", pack(&a.get("poly")));
+		candidates.push(c);
+	}
+	let Some(c0) = candidates.first().cloned() else { return };
+	let list = V::from(candidates);
+	for (goal, _) in &targets {
+		goal.set("map", c0.get("map"));
+		goal.set("x", c0.get("x"));
+		goal.set("y", c0.get("y"));
+		if c0.get("f").truthy() {
+			goal.set("f", c0.get("f"));
+		} else {
+			goal.as_obj().unwrap().delete("f");
+		}
+		for k in ["spots", "spread", "lvl", "z"] {
+			goal.as_obj().unwrap().delete(k);
+		}
+		goal.set("candidates", list.clone());
+	}
+}
+
 /// `skill <Profession> <N> nearest` (#2529): the step's `goto` points are the places to do it, each for the
 /// characters its own `only` and the step's name (faction, races, classes). They become the goal's
 /// `candidates`, so the arrow leads to the one nearest the player when the step comes up, as for
@@ -2201,7 +2343,7 @@ pub fn resolve_guide(ast: &V, data: &Data, diag: &mut Diagnostics, pack: Option<
 				prof: Some(&prof_progress),
 				zone_id: zone_id.clone(),
 				loop_: s.get("loop").truthy(),
-				loops: s.get("loops").truthy(),
+				loops: s.get("loops").truthy() || s.get("areas").truthy(),
 			};
 			let goal = resolve_goal(g, &zone_id, &cursors[at].prev, r, &ctx);
 			goal.set_hidden("_line", g.get("line"));
@@ -2320,6 +2462,9 @@ pub fn resolve_guide(ast: &V, data: &Data, diag: &mut Diagnostics, pack: Option<
 		}
 		if s.get("loops").truthy() {
 			apply_loop_candidates(&step, s, &guide.get("faction"), r);
+		}
+		if s.get("areas").truthy() {
+			apply_area_candidates(&step, s, &guide.get("faction"), r);
 		}
 		apply_nearest(&step, s, &guide.get("faction"), r);
 		apply_goto_nearest(&step, s, &guide.get("faction"), r);
@@ -2754,6 +2899,13 @@ fn resolve_when(list: &V, zone_id: &V, levels: Option<(f64, f64)>, sides: &dyn F
 			"knows" | "buff" => {
 				w.set("spell", p.get("spell"));
 			}
+			"spec" => {
+				w.set("spell", p.get("spell"));
+				match spec_spells(&p.get("spell")) {
+					Some(list) => w.set("specs", list),
+					None => r.err(&ln, format!("spell {} is no profession specialisation; `spec` takes {}", p.get("spell"), spec_choices()), None),
+				}
+			}
 			"rep" => {
 				// The engine reads a standing by faction id: a name must be one the data knows.
 				let where_ = if data.has_factions { "" } else { " (factions.json missing)" };
@@ -2869,6 +3021,7 @@ fn resolve_when(list: &V, zone_id: &V, levels: Option<(f64, f64)>, sides: &dyn F
 					}
 				}
 				"knows" => "spell",
+				"spec" => "specialisation",
 				"taxi" => "flight path",
 				_ => "place",
 			};
@@ -2877,6 +3030,20 @@ fn resolve_when(list: &V, zone_id: &V, levels: Option<(f64, f64)>, sides: &dyn F
 		}
 	}
 	out.into()
+}
+
+/// The spells of the specialisation choice `spell` is one of (crate::when::SPECS), ascending: what a `spec` goal
+/// or predicate carries as `specs`, the engine's key for the player's pick. None for a spell that is none.
+fn spec_spells(spell: &V) -> Option<V> {
+	let list = crate::when::spec_list(spell.num())?;
+	let mut ids: Vec<u32> = list.iter().map(|(s, _)| *s).collect();
+	ids.sort_unstable();
+	Some(ids.into_iter().map(|s| V::from(f64::from(s))).collect::<Vec<V>>().into())
+}
+
+/// "9788 (Armorsmith), 9787 (Weaponsmith), ...": every specialisation spell, for the error on any other.
+fn spec_choices() -> String {
+	crate::when::SPECS.iter().flat_map(|l| l.iter()).map(|(s, n)| format!("{s} ({n})")).collect::<Vec<_>>().join(", ")
 }
 
 fn objective_for(q: &V, kind: Option<&str>, id: &V) -> Option<usize> {
@@ -3764,6 +3931,25 @@ fn resolve_goal(g: &V, zone_map: &V, prev: &V, r: &mut R, ctx: &Ctx) -> V {
 				goal.set("spell", g.get("spell"));
 				goal.set("spellName", or_undef(name));
 			}
+			"spec" => {
+				// A specialisation to pick: one of crate::when::SPECS, named as the client names it; `npc` who
+				// starts it (the row's Guide me).
+				goal.set("spell", g.get("spell"));
+				let found = crate::when::spec_list(g.get("spell").num()).and_then(|l| l.iter().find(|(s, _)| f64::from(*s) == g.get("spell").num()));
+				match (found, spec_spells(&g.get("spell"))) {
+					(Some((_, name)), Some(list)) => {
+						goal.set("spellName", if g.get("spellName").truthy() { g.get("spellName") } else { (*name).into() });
+						goal.set("specs", list);
+					}
+					_ => r.err(&ln, format!("spell {} is no profession specialisation; `spec` takes {}", g.get("spell"), spec_choices()), None),
+				}
+				if !g.get("npc").is_undef() {
+					goal.set("npc", g.get("npc"));
+					set_if(&goal, "npcName", optional_name(r, "npc", &g.get("npc")));
+					candidates = vec![cand("npc", g.get("npc"))];
+					check_kinds = Some(candidates.clone());
+				}
+			}
 			"learn" | "craft" => {
 				let found = data.recipe(&g.get("spell"));
 				let rc = if found.truthy() { found.get("recipe") } else { V::Null };
@@ -3791,6 +3977,11 @@ fn resolve_goal(g: &V, zone_map: &V, prev: &V, r: &mut R, ctx: &Ctx) -> V {
 					goal.set("skillLine", found.get("profession").get("id"));
 				}
 				if v == "learn" {
+					// The item the recipe makes: what the client's profession window draws for it; a recipe that
+					// makes none (an enchant) leaves it out.
+					if rc.truthy() && rc.get("item").num() > 0.0 {
+						goal.set("makes", rc.get("item"));
+					}
 					let recipe_item: V = if !g.get("item").is_undef() {
 						g.get("item")
 					} else if rc.truthy() && rc.get("recipeItem").num() > 0.0 {

@@ -696,6 +696,157 @@
 --   A long farm: most of it drops as you level
 --   or the Auction House
 
+-- Machine-translated, to be reviewed (node spawn markers and fishing waters, 29 Nov 2026): translated by an AI model
+-- (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
+-- its line below, and take its key off this list.
+--   %s spawns on your map and minimap
+--   1 beast, level %d-%d
+--   1 beast, level %d
+--   1 beast
+--   1 herb
+--   1 pool
+--   1 vein
+--   Ore
+--   Herb
+--   Beast
+--   %s spawns on your map
+--   level %d-%d
+--   Herbs show on your minimap
+--   Veins show on your minimap
+--   %s, level %d-%d
+--   %s, level %d
+--   %d beasts, level %d-%d
+--   %d beasts, level %d
+--   %d beasts
+--   %d herbs
+--   %d pools
+--   %d veins
+--   About %s
+--   Fish for %s
+--   %s near %s, %s
+--   %s in %s
+--   %s spawns hidden
+--   Fishing pool
+--   Spawn point
+--   Show node spawns for my gathering guides
+--   While a gathering guide is open, its step's ore veins, herbs, fishing pools or beasts show where they spawn: their icons on zone maps, thin rings on the minimap (the game's tracking shows through them where one is up).
+--   Fish here until %d
+--   Fish here
+--   A water opens at Fishing %d
+--   No safe water yet
+--   No safe herbs yet
+--   No safe beasts yet
+--   No safe veins yet
+--   %s from level %d
+--   from level %d
+--   Off in Settings
+--   Show this guide's node spawns
+--   North %s
+--   Northeast %s
+--   East %s
+--   Southeast %s
+--   South %s
+--   Southwest %s
+--   West %s
+--   Northwest %s
+--   Gather and mine
+--   %s, %s and %d more
+--   %d herbs and veins
+--   No safe herbs or veins yet
+--   Herb and ore
+--   Herbs and veins show on your minimap
+--   the same, until %d
+-- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
+-- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
+-- and take its key off this list.
+--   Roam %s for beasts (level %d-%d)
+--   Roam %s for beasts (level %d)
+--   Roam %s for beasts
+--   Loot, then skin them
+--   Roam %s for %s
+--   Roam %s for herbs
+--   Roam %s for ore
+--   Kill and skin it
+--   safe from %d
+--   you're here
+--   %s is picked clean for now
+--   %s is hunted out for now
+--   %s is mined out for now
+--   Try %s next
+--   Best
+--   Roam near %s, %s, for beasts (level %d-%d)
+--   Roam near %s, %s, for beasts (level %d)
+--   Roam near %s, %s, for beasts
+--   Roam near %s, %s, for %s
+--   Roam near %s, %s, for herbs
+--   Roam near %s, %s, for ore
+--   Near %s, %s, is picked clean for now
+--   Near %s, %s, is hunted out for now
+--   Near %s, %s, is mined out for now
+--   Try near %s, %s, next
+--   Near %s, %s
+
+-- Machine-translated, to be reviewed (the profession and reputation guides' window, 26 Nov 2026): translated by an
+-- AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
+-- keep or fix its line below, and take its key off this list.
+--   Smelt
+--   %d made
+--   %d ready
+--   %s a turn-in
+--   about %d to go
+--   Learn %s first
+--   Orange: every craft gives a point
+--   Yellow: most crafts give a point
+--   Green: few crafts give a point
+--   Craft %s
+--   Get %s
+--   Mine %s
+--   Gather %s
+--   Skin %s
+--   Pick one way
+--   All bought
+--   %d to buy
+--   Step %s
+--   needs level %d
+--   about %s at your last search
+--   %s more
+--   %s more, about %s at your last search
+--   Buy it at the Auction House
+--   Buy it from %s
+--   Buy it from a vendor
+--   Buy list
+--   Buy the whole list
+--   Craft %s until %d
+--   Disenchant green armour
+--   Farm it
+--   Fish it
+--   Get %d %s
+--   Make it
+--   Mine it
+--   Not learned yet
+--   Gather it
+--   Pick one way:
+--   Requires Level %d-%d
+--   Shopping list
+--   about %d an hour
+--   about %d min for the rest
+--   %s reached
+--   %s to %s
+--   %s to %s  \194\183  about %d turn-ins
+--   +%d each
+--   +%d once
+--   +%d reputation
+--   A long farm: bought instead
+--   Expert
+--   Green
+--   More reputation
+--   Next turn-in: %d more %s
+--   Open list
+--   Repeatable
+--   Turn in %d now
+--   once
+--   repeats
+--   %d more
 local ns = Polestar
 if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "zhTW") then return end
 local L = ns.L
@@ -795,6 +946,7 @@ L["Learn"] = "學習"
 L["until %s %d"] = "直到 %s 達到 %d"
 L["until skill %d"] = "直到技能達到 %d"
 L["Craft"] = "製作"
+L["Smelt"] = "熔煉"
 L["Reach %s with"] = "聲望達到%s："
 L["Explore"] = "探索"
 L["elite"] = "精英"
@@ -939,6 +1091,17 @@ L["You are out of Runes of Teleportation and this vendor sells them: buying one 
 -- L["Buy a rune at %s"] = ""
 -- L["Buy a rune and cast %s to save about %s"] = ""
 -- L["You are out of Runes of Teleportation and this vendor sells them: buying one and teleporting beats the flight on your route."] = ""
+L["Fish for %s"] = "釣魚：%s"
+L["%s near %s, %s"] = "%s（%s附近，%s）"
+L["%s in %s"] = "%s（%s）"
+L["North %s"] = "%s北部"
+L["Northeast %s"] = "%s東北部"
+L["East %s"] = "%s東部"
+L["Southeast %s"] = "%s東南部"
+L["South %s"] = "%s南部"
+L["Southwest %s"] = "%s西南部"
+L["West %s"] = "%s西部"
+L["Northwest %s"] = "%s西北部"
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "選擇一項獎勵以完成繳交。"
@@ -1069,6 +1232,9 @@ L["Polestar is hidden, the arrow with it: \"Keep the arrow when hidden\" in the 
 L["Polestar is paused: the arrow follows the guide again once you leave the dungeon alive, or after /polestar resume."] = "Polestar 已暫停：當你活著離開地城，或輸入 /polestar resume 後，箭頭會重新跟隨指南。"
 
 -- Nav/Arrow.lua
+L["Fish here until %d"] = "在此釣魚直到%d"
+L["Fish here"] = "在此釣魚"
+L["The last steps here aren't mapped"] = "這裡最後幾步沒有地圖"
 L["Search here"] = "在此搜尋"
 L["Arrived"] = "已抵達"
 L["Click the arrow for the next spot"] = "點擊箭頭前往下一處"
@@ -1084,8 +1250,27 @@ L["No waypoint"] = "沒有路徑點"
 L["Arrived underwater"] = "已抵達水下"
 L["Under water nearby: swim down to it"] = "附近水下：往下游過去"
 L["%d yd below you: swim down"] = "在你下方 %d 碼：往下游"
+L["Roam %s for beasts (level %d-%d)"] = "在%s四處尋找野獸（%d-%d級）"
+L["Roam %s for beasts (level %d)"] = "在%s四處尋找野獸（%d級）"
+L["Roam %s for beasts"] = "在%s四處尋找野獸"
+L["Loot, then skin them"] = "拾取後剝皮"
+L["Roam %s for %s"] = "在%s四處尋找%s"
+L["Roam %s for herbs"] = "在%s四處尋找草藥"
+L["Roam %s for ore"] = "在%s四處尋找礦石"
+L["Roam near %s, %s, for beasts (level %d-%d)"] = "在%2$s，%1$s附近四處尋找野獸（%3$d-%4$d級）"
+L["Roam near %s, %s, for beasts (level %d)"] = "在%2$s，%1$s附近四處尋找野獸（%3$d級）"
+L["Roam near %s, %s, for beasts"] = "在%2$s，%1$s附近四處尋找野獸"
+L["Roam near %s, %s, for %s"] = "在%2$s，%1$s附近四處尋找%3$s"
+L["Roam near %s, %s, for herbs"] = "在%2$s，%1$s附近四處尋找草藥"
+L["Roam near %s, %s, for ore"] = "在%2$s，%1$s附近四處尋找礦石"
+L["Herbs show on your minimap"] = "草藥會顯示在小地圖上"
+L["Veins show on your minimap"] = "礦脈會顯示在小地圖上"
+L["Herbs and veins show on your minimap"] = "草藥和礦脈會顯示在小地圖上"
 
 -- Nav/Layers.lua
+L["%s spawns hidden"] = "%s重生點已隱藏"
+L["Fishing pool"] = "魚群"
+L["Spawn point"] = "重生點"
 L["Spot %d of %d"] = "第 %d/%d 處"
 L["It also spawns here"] = "這裡也會重生"
 L["Click to search here next"] = "點擊以接著搜尋此處"
@@ -2168,6 +2353,7 @@ L["A long farm: most of it drops as you level"] = "耗時很長：大部分會�
 L["or the Auction House"] = "或拍賣場"
 L["or %s"] = "或%s"
 L["Optional: buy at the auction house (/polestar ah)"] = "選擇性：在拍賣場購買（/polestar ah）"
+-- L["Safe %s loop from level %d"] = ""
 -- L["%s loop"] = ""
 -- L["Farming loop"] = ""
 -- L["%d min a lap"] = ""
@@ -2445,6 +2631,10 @@ L["Every step of the guide in one list. Click one to look at it."] = "指南的�
 L["Or follow your own quests: Free mode"] = "或者跟隨你自己的任務：自由模式"
 L["No quests to lead to"] = "沒有可前往的任務"
 L["Pick up quests and Free mode leads you to them."] = "接取任務，自由模式會帶你前往。"
+L["Return to %s"] = "返回%s"
+L["the same, until %d"] = "同上，直到%d"
+-- L["%s · %d of %d"] = ""
+-- L["%s · %d/%d"] = ""
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "前往 %s 的升降梯"
@@ -3387,11 +3577,8 @@ L["Match ErgoBars font"] = "配合 ErgoBars 字型"
 L["Follow ErgoBars' font, live. Choosing another font turns this off."] = "即時跟隨 ErgoBars 的字型。選擇其他字型會關閉此項。"
 L["Gathering spots"] = "採集點"
 L["Also a spot near you where a herb, ore vein or fishing pool you can gather can spawn: one may be up there, or gathered already. With Find Herbs or Find Minerals on, the line says so; it says one is up when the Interact Key picks it."] = "也顯示附近可能刷新你能採集的草藥、礦脈或魚群的地點：可能已經刷新，也可能已被採集。開啟「尋找草藥」或「尋找礦物」時，該行會註明；當互動按鍵選中目標時，會提示已刷新。"
-L["Materials in profession guides"] = "專業指南中的材料"
-L["How a profession guide gets a material it can gather or buy, until you answer for that guide. Ask me: a card asks when the guide opens and Mix applies meanwhile. Mix gathers what your level and professions allow and buys the rest at the Auction House. Vendor goods stay vendor steps."] = "專業指南如何取得可採集或可購買的材料，直到你為該指南作出選擇。詢問我：打開指南時會以卡片詢問，在此之前按混合處理。混合會採集你的等級與專業允許的材料，其餘在拍賣場購買。商人出售的物品仍是商人步驟。"
 L["Count my other characters' materials"] = "計入我其他角色的材料"
 L["What your other characters of this realm and side hold counts toward what is still to get. Their counts show under a material either way; mail them over yourself."] = "此伺服器同陣營其他角色持有的材料會計入尚需取得的數量。無論是否開啟，材料下方都會顯示他們的數量；需要你自己郵寄過來。"
-L["Materials window"] = "材料視窗"
 L["Ask or search: how do I hide the arrow?"] = "提問或搜尋：怎麼隱藏箭頭？"
 L["Ask or search settings"] = "提問或搜尋設定"
 L["Install's pages: questing, groups, your route and your look, a page at a time. Each choice works at once."] = "安裝精靈的頁面：解任務、小隊、你的路線與你的外觀，逐頁設定。每項選擇立即生效。"
@@ -4702,6 +4889,8 @@ L["The goal's name or the route's next leg. Right-click to go back to the skin's
 L["The estimated time under the distance, and the arrow's last line, against the skin's size. The switch shows or hides the time."] = "距離下方的預估時間與箭頭的最後一行，相對於皮膚的大小。開關可顯示或隱藏時間。"
 
 -- Nav/PinsOptions.lua
+L["Show node spawns for my gathering guides"] = "為我的採集指南顯示重生點"
+L["While a gathering guide is open, its step's ore veins, herbs, fishing pools or beasts show where they spawn: their icons on zone maps, thin rings on the minimap (the game's tracking shows through them where one is up)."] = "採集指南開啟時，其目前步驟的礦脈、草藥、魚群或野獸會顯示重生點：區域地圖上為圖示，小地圖上為細圓環（有資源時遊戲的追蹤標記會透過圓環顯示）。"
 L["Map pins"] = "地圖標記"
 L["%.1f s"] = "%.1f 秒"
 L["World map"] = "世界地圖"
@@ -5618,51 +5807,6 @@ L["Partial estimate for remaining quest items: %s"] = "剩餘任務物品的部�
 L["Estimated total for remaining quest items: %s"] = "剩餘任務物品的估計總價：%s"
 
 -- UI/Materials.lua
-L["Your choice"] = "你的選擇"
-L["Only from the Auction House"] = "僅能從拍賣場取得"
-L["Not sold at the Auction House"] = "拍賣場無售"
-L["Needs %s %d"] = "需要%s %d"
-L["Drops from level %d"] = "%d 級起掉落"
-L["You're past its levels"] = "你已超過其等級範圍"
-L["Buy all"] = "全部購買"
-L["Gather all"] = "全部採集"
-L["Mobs of level %d-%d"] = "%d-%d 級怪物"
-L["You gather it"] = "你自己採集"
-L["Mix gathers them all: your level and professions can."] = "混合會全部採集：你的等級與專業都允許。"
-L["Mix buys them all: your level and professions gather none of them yet."] = "混合會全部購買：以你目前的等級與專業，還無法採集其中任何一種。"
-L["Mix gathers %s and buys %s."] = "混合會採集%s，購買%s。"
-L["Buying it all: about %s."] = "全部購買：約 %s。"
-L["MATERIALS"] = "材料"
-L["How do you want to get them?"] = "你想如何取得它們？"
-L["The rest of the guide takes %s."] = "指南的剩餘部分需要%s。"
-L["Mix"] = "混合"
-L["Gather"] = "採集"
-L["Gather materials"] = "採集材料"
-L["Buy materials"] = "購買材料"
-L["Mix: choose per material"] = "混合：依材料選擇"
-L["Vendor goods (thread, dyes, vials) stay vendor steps in every mode."] = "商人出售的物品（線、染料、瓶子）在任何方式下都仍是商人步驟。"
-L["%s still to get"] = "還需 %s 個"
-L["You have them all"] = "已全部擁有"
-L["Auctionator has the shopping list \"%s\"."] = "購物清單「%s」已在 Auctionator 中。"
-L["You gather every material you can. One that takes a profession you don't have is bought."] = "你會採集所有能採集的材料。需要你沒有的專業的材料則購買。"
-L["You buy every material the Auction House sells. The shopping list opens beside the Auction House."] = "你會購買拍賣場出售的所有材料。購物清單會在拍賣場旁打開。"
-L["Mix gathers what your level and professions allow and buys the rest. Pick a way for any material; right-click it to go back to Mix's."] = "混合會採集你的等級與專業允許的材料，其餘購買。可為任意材料選擇方式；右鍵點擊即可恢復混合的選擇。"
-L["Materials: %s"] = "材料：%s"
-L["Materials"] = "材料"
-L["This range"] = "本區間"
-L["Rest of the guide"] = "指南剩餘部分"
-L["Open a profession guide to choose how it gets its materials: gather them, buy them or mix."] = "打開一個專業指南，選擇它取得材料的方式：採集、購買或混合。"
-L["No Auction House for self-found characters: you gather every material."] = "獨行角色無法使用拍賣場：所有材料都由你採集。"
-L["your skill %d"] = "你的技能 %d"
-L["Nothing left to get from your skill on."] = "從你目前的技能起已無需取得任何材料。"
-L["Nothing to buy."] = "無需購買。"
-L["No prices yet: a search at the Auction House prices what it finds."] = "尚無價格：在拍賣場搜尋後會為找到的物品定價。"
-L["Buying: about %s"] = "購買：約 %s"
-L["(%d without a price yet)"] = "（%d 個尚無價格）"
-L["You have %s"] = "你有 %s"
-L["Send to Auctionator"] = "傳送到 Auctionator"
-L["Copy list"] = "複製清單"
-L["Show how the profession guide gets its materials"] = "顯示專業指南如何取得材料"
 L["Open %s"] = "開啟 %s"
 
 -- Core/ProfileStrings.lua
@@ -5918,6 +6062,10 @@ L["The hand-in guide could not load. Check that the Polestar_FreeMode addon is i
 -- L["Travel estimates are incomplete. The order uses the estimates available and approximate distances."] = ""
 -- L["Waiting for your quest log."] = ""
 -- L["The hand-in guide could not load. Check that the Polestar_Codex addon is installed and enabled."] = ""
+-- Handins.lua
+L["No quests in your log are ready to hand in."] = "任務日誌中沒有可繳交的任務。"
+L["Wait until combat ends to load the quest data."] = "請等戰鬥結束後再載入任務資料。"
+L["The hand-in guide could not load. Check that the Polestar_FreeMode addon is installed and enabled."] = "繳交任務指南無法載入。請檢查插件 Polestar_FreeMode 是否已安裝並啟用。"
 
 -- Lookup/Free.lua
 L["Free mode starts after combat."] = "自由模式將在戰鬥結束後啟動。"
@@ -6068,6 +6216,115 @@ L["Turn Free mode off on its Main page or from the guide window's menu: the arro
 -- UI/GuideFrameTabs.lua
 -- L["Move up"] = ""
 -- L["Move down"] = ""
+
+-- UI/GuideFrameKindCraft.lua
+L["A water opens at Fishing %d"] = "釣魚達到%d時開放水域"
+L["%d made"] = "已製作 %d"
+L["%d ready"] = "%d 份就緒"
+L["%s a turn-in"] = "每次上繳 %s"
+L["about %d to go"] = "還差約 %d"
+L["Learn %s first"] = "先學習%s"
+L["Orange: every craft gives a point"] = "橘色：每次製作都加一點"
+L["Yellow: most crafts give a point"] = "黃色：多數製作會加一點"
+L["Green: few crafts give a point"] = "綠色：少數製作會加一點"
+L["Craft %s"] = "製作%s"
+L["Get %s"] = "取得%s"
+L["Mine %s"] = "開採%s"
+L["Gather %s"] = "採集%s"
+L["Gather and mine"] = "採集並開採"
+L["%s, %s and %d more"] = "%s、%s 及其他 %d 個"
+L["Skin %s"] = "剝皮：%s"
+L["Pick one way"] = "選一種方式"
+L["All bought"] = "已全部購買"
+L["%d to buy"] = "還需購買 %d"
+L["Step %s"] = "步驟 %s"
+L["needs level %d"] = "需要等級 %d"
+L["about %s at your last search"] = "依你上次搜尋約 %s"
+L["%s more"] = "還差 %s"
+L["%s more, about %s at your last search"] = "還差 %s，依你上次搜尋約 %s"
+L["Buy it at the Auction House"] = "在拍賣場購買"
+L["Buy it from %s"] = "向%s購買"
+L["Buy it from a vendor"] = "向商人購買"
+L["Buy list"] = "購物清單"
+L["Buy the whole list"] = "購買整張清單"
+L["Disenchant green armour"] = "分解綠色護甲"
+L["Farm it"] = "自己刷"
+L["Fish it"] = "釣魚獲得"
+L["Make it"] = "自己製作"
+L["Mine it"] = "採礦獲得"
+L["Not learned yet"] = "尚未學習"
+L["Gather it"] = "採集獲得"
+L["Requires Level %d-%d"] = "需要等級 %d-%d"
+L["Shopping list"] = "採購清單"
+L["about %d an hour"] = "每小時約 %d"
+L["about %d min for the rest"] = "剩餘約 %d 分鐘"
+L["%s reached"] = "已達到%s"
+L["%s to %s"] = "%s 至%s"
+L["%s to %s  \194\183  about %d turn-ins"] = "%s 至%s  \194\183  約 %d 次上繳"
+L["+%d each"] = "每次 +%d"
+L["+%d once"] = "一次 +%d"
+L["+%d reputation"] = "聲望 +%d"
+L["More reputation"] = "更多聲望"
+L["Next turn-in: %d more %s"] = "下次上繳：還差 %d 個%s"
+L["Open list"] = "開啟清單"
+L["Repeatable"] = "可重複"
+L["Turn in %d now"] = "現在上繳 %d 次"
+L["once"] = "一次"
+L["repeats"] = "可重複"
+L["%d more"] = "還差 %d"
+-- L["%d / %d"] = ""
+L["Kill and skin it"] = "擊殺並剝皮獲得"
+L["safe from %d"] = "%d級起安全"
+L["you're here"] = "你在這裡"
+L["%s is picked clean for now"] = "%s的草藥暫時採完了"
+L["%s is hunted out for now"] = "%s的野獸暫時獵完了"
+L["%s is mined out for now"] = "%s的礦脈暫時採完了"
+L["Try %s next"] = "接下來試試%s"
+L["Best"] = "最佳"
+L["Near %s, %s, is picked clean for now"] = "%2$s，%1$s附近的草藥暫時採完了"
+L["Near %s, %s, is hunted out for now"] = "%2$s，%1$s附近的野獸暫時獵完了"
+L["Near %s, %s, is mined out for now"] = "%2$s，%1$s附近的礦脈暫時採完了"
+L["Try near %s, %s, next"] = "接下來試試%2$s，%1$s附近"
+L["%s, level %d-%d"] = "%s，%d-%d級"
+L["%s, level %d"] = "%s，%d級"
+L["%d beasts, level %d-%d"] = "%d隻野獸，%d-%d級"
+L["%d beasts, level %d"] = "%d隻野獸，%d級"
+L["%d beasts"] = "%d隻野獸"
+L["%d herbs"] = "%d株草藥"
+L["%d pools"] = "%d處魚群"
+L["%d veins"] = "%d處礦脈"
+L["%d herbs and veins"] = "%d處草藥和礦脈"
+L["About %s"] = "約%s"
+L["1 beast, level %d-%d"] = "1隻野獸，%d-%d級"
+L["1 beast, level %d"] = "1隻野獸，%d級"
+L["1 beast"] = "1隻野獸"
+L["1 herb"] = "1株草藥"
+L["1 pool"] = "1處魚群"
+L["1 vein"] = "1處礦脈"
+L["level %d-%d"] = "等級 %d-%d"
+L["No safe water yet"] = "暫無安全水域"
+L["No safe herbs yet"] = "暫無安全草藥"
+L["No safe beasts yet"] = "暫無安全野獸"
+L["No safe veins yet"] = "暫無安全礦脈"
+L["No safe herbs or veins yet"] = "暫無安全草藥或礦脈"
+L["%s from level %d"] = "%s：%d級起"
+L["from level %d"] = "%d級起"
+-- L["Click to pick it"] = ""
+L["Off in Settings"] = "已在設定中關閉"
+L["Show this guide's node spawns"] = "顯示此指南的重生點"
+
+-- Core/KindCraft.lua
+L["Near %s, %s"] = "%2$s，%1$s附近"
+-- L["until"] = ""
+-- L["%s, %s and %s"] = ""
+
+-- Nav/Nodes.lua
+L["%s spawns on your map and minimap"] = "%s重生點顯示在地圖與小地圖上"
+L["Ore"] = "礦石"
+L["Herb"] = "草藥"
+L["Herb and ore"] = "草藥和礦石"
+L["Beast"] = "野獸"
+L["%s spawns on your map"] = "%s重生點顯示在地圖上"
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "返回%s"
@@ -6407,3 +6664,59 @@ L["Turn Free mode off on its Main page or from the guide window's menu: the arro
 -- L["Polestar plans the order"] = "Polestar 規劃順序"
 -- L["Free mode is on · following 1 quest"] = "自由模式已開啟 · 正在跟隨 1 個任務"
 -- L["Free mode is on · following %d quests"] = "自由模式已開啟 · 正在跟隨 %d 個任務"
+-- L["Materials in profession guides"] = "專業指南中的材料"
+-- L["How a profession guide gets a material it can gather or buy, until you answer for that guide. Ask me: a card asks when the guide opens and Mix applies meanwhile. Mix gathers what your level and professions allow and buys the rest at the Auction House. Vendor goods stay vendor steps."] = "專業指南如何取得可採集或可購買的材料，直到你為該指南作出選擇。詢問我：打開指南時會以卡片詢問，在此之前按混合處理。混合會採集你的等級與專業允許的材料，其餘在拍賣場購買。商人出售的物品仍是商人步驟。"
+-- L["Materials window"] = "材料視窗"
+-- L["Your choice"] = "你的選擇"
+-- L["Only from the Auction House"] = "僅能從拍賣場取得"
+-- L["Not sold at the Auction House"] = "拍賣場無售"
+-- L["Needs %s %d"] = "需要%s %d"
+-- L["Drops from level %d"] = "%d 級起掉落"
+-- L["You're past its levels"] = "你已超過其等級範圍"
+-- L["Buy all"] = "全部購買"
+-- L["Gather all"] = "全部採集"
+-- L["Mobs of level %d-%d"] = "%d-%d 級怪物"
+-- L["You gather it"] = "你自己採集"
+-- L["Mix gathers them all: your level and professions can."] = "混合會全部採集：你的等級與專業都允許。"
+-- L["Mix buys them all: your level and professions gather none of them yet."] = "混合會全部購買：以你目前的等級與專業，還無法採集其中任何一種。"
+-- L["Mix gathers %s and buys %s."] = "混合會採集%s，購買%s。"
+-- L["Buying it all: about %s."] = "全部購買：約 %s。"
+-- L["MATERIALS"] = "材料"
+-- L["How do you want to get them?"] = "你想如何取得它們？"
+-- L["The rest of the guide takes %s."] = "指南的剩餘部分需要%s。"
+-- L["Mix"] = "混合"
+-- L["Gather"] = "採集"
+-- L["Gather materials"] = "採集材料"
+-- L["Buy materials"] = "購買材料"
+-- L["Mix: choose per material"] = "混合：依材料選擇"
+-- L["Vendor goods (thread, dyes, vials) stay vendor steps in every mode."] = "商人出售的物品（線、染料、瓶子）在任何方式下都仍是商人步驟。"
+-- L["%s still to get"] = "還需 %s 個"
+-- L["You have them all"] = "已全部擁有"
+-- L["Auctionator has the shopping list \"%s\"."] = "購物清單「%s」已在 Auctionator 中。"
+-- L["You gather every material you can. One that takes a profession you don't have is bought."] = "你會採集所有能採集的材料。需要你沒有的專業的材料則購買。"
+-- L["You buy every material the Auction House sells. The shopping list opens beside the Auction House."] = "你會購買拍賣場出售的所有材料。購物清單會在拍賣場旁打開。"
+-- L["Mix gathers what your level and professions allow and buys the rest. Pick a way for any material; right-click it to go back to Mix's."] = "混合會採集你的等級與專業允許的材料，其餘購買。可為任意材料選擇方式；右鍵點擊即可恢復混合的選擇。"
+-- L["Materials: %s"] = "材料：%s"
+-- L["Materials"] = "材料"
+-- L["This range"] = "本區間"
+-- L["Rest of the guide"] = "指南剩餘部分"
+-- L["Open a profession guide to choose how it gets its materials: gather them, buy them or mix."] = "打開一個專業指南，選擇它取得材料的方式：採集、購買或混合。"
+-- L["No Auction House for self-found characters: you gather every material."] = "獨行角色無法使用拍賣場：所有材料都由你採集。"
+-- L["your skill %d"] = "你的技能 %d"
+-- L["Nothing left to get from your skill on."] = "從你目前的技能起已無需取得任何材料。"
+-- L["Nothing to buy."] = "無需購買。"
+-- L["No prices yet: a search at the Auction House prices what it finds."] = "尚無價格：在拍賣場搜尋後會為找到的物品定價。"
+-- L["Buying: about %s"] = "購買：約 %s"
+-- L["(%d without a price yet)"] = "（%d 個尚無價格）"
+-- L["You have %s"] = "你有 %s"
+-- L["Send to Auctionator"] = "傳送到 Auctionator"
+-- L["Copy list"] = "複製清單"
+-- L["Show how the profession guide gets its materials"] = "顯示專業指南如何取得材料"
+-- L["A long farm: bought instead"] = "刷取太久：改為購買"
+-- L["Expert"] = "專家"
+-- L["Green"] = "綠色"
+-- L["%s loop on your map"] = "地圖上的%s路線"
+-- L["Skin it"] = "剝皮獲得"
+-- L["Craft %s until %d"] = "製作%s直到 %d"
+-- L["Get %d %s"] = "取得 %d 個%s"
+-- L["Pick one way:"] = "選一種方式："

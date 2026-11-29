@@ -630,6 +630,8 @@ Guide keys (the compiler writes them in this order):
 | `factionLevels` | no | a guide both factions play with each side's own levels (GUIDE_FORMAT, "Levels per faction"): `{ Alliance = { min = 45, max = 46 }, Horde = { min = 47, max = 48 } }`. Polestar 0.4.0 reads the player's side's range wherever it uses a guide's levels (`Guides.Levels`); an older Polestar loads the pack and reads `minLevel`/`maxLevel`, so no new format (an import string carrying it needs 0.4.0, whose import reads the key). A side without its `min`/`max` numbers refuses the guide |
 | `category` | no | `"Leveling"` (default), `"Class"`, `"Professions"`, `"Reputation"`, `"Legacy"`, `"Exploration"`, `"Collectibles"`, `"Miscellaneous"`, `"Dungeons"`; the compiler passes another name through with a warning |
 | `kind` | no | what the guide window shows for the guide (GUIDE_FORMAT, "Guide kind"): `"leveling"`, `"profession"`, `"reputation"`, `"dungeon"`, `"class"`, `"collectible"`, `"exploration"`, `"misc"`; without it, the category's. Written only when the guide's header sets it; an older Polestar ignores it (an import string carrying it needs 0.4.4, whose import reads the key) |
+| `dungeon` | no | a `kind = "dungeon"` guide's dungeon: the Dungeons key whose picture, levels, quests to pick up and way in the window shows (else its title names it). An older Polestar ignores it |
+| `skillLines` | no | a profession guide's skill lines (GUIDE_FORMAT, "Guide kind", the `skills` header): `{ 393, 165 }`, a paired guide's gathering skill then its crafting skill. The guide window shows a skill meter for each of the first two; without it the window takes the skill of the guide's first section or skill goal. Written only when the guide's header sets it; an older Polestar ignores it (an import string carrying it needs 0.4.4, whose import reads the key). Not a list of numbers refuses the guide |
 | `folder` | no | the guide menu folder |
 | `keywords` | no | list of extra search words |
 | `collects` | no | list of item ids the guide obtains |
@@ -702,7 +704,7 @@ frame; absent: the live frame), `r` (arrival radius in yards), `spots`
 | `task` | `text` (format 5) | — |
 | `note` | `text` | — |
 | `skill` | `skill`, `level` | `skillLine` |
-| `learn` | `spell`, `spellName` | `skillLine`, `npc`/`npcName`, `item`/`itemName`, `candidates` |
+| `learn` | `spell`, `spellName` | `skillLine`, `makes` (the item the recipe makes; the profession window draws its icon), `npc`/`npcName`, `item`/`itemName`, `candidates` |
 | `craft` | `spell`, `spellName` | `item`/`itemName`, `count`, `untilSkill`, `yellow`, `grey`, `skillLine`, `reagents = { { item, itemName, count } }` |
 | `rep` | `faction`, `factionName`, `standing` (1 to 8) | — |
 | `explore` | `map`, `x`, `y` | `text` |
@@ -715,7 +717,7 @@ The fields:
 | `quest`, `npc`, `object`, `item`, `spell`, `faction`, `achievement` | numeric ids |
 | `title`, `npcName`, `objName`, `itemName`, `spellName`, `factionName`, `achievementName`, `target` | names |
 | `count` | number to collect, kill or buy; on `craft`, the number of items to make |
-| `gather` | on a `collect` (format 10): the goal is its item's gather way in a profession guide, beside an `auction` goal that buys the same item; Polestar applies one of them per item, by what the player chose (gather, buy or mix: [Format 10](#format-10)). `true`, or what the way takes: `{ skill, skillLine, rank }` a profession at that rank, `{ min, max }` the levels of the mobs it drops from as the player levels |
+| `gather` | on a `collect` (format 10): the goal is its item's gather way in a profession guide, beside an `auction` goal that buys the same item; Polestar applies one of them per item: the player's pick on the step, else gathered when the character can ([Format 10](#format-10)). `true`, or what the way takes: `{ skill, skillLine, rank }` a profession at that rank, `{ min, max }` the levels of the mobs it drops from as the player levels |
 | `oi` | 1-based quest objective index (`C_QuestLog.GetQuestObjectives`) |
 | `minLevel` | the level an `accept` needs; `qlvl` the quest's level (number or string) |
 | `limit` | on an `accept` of a timed quest: the seconds it allows once taken (Dynamic Questing takes it early only when the walk to it still fits). Polestar 0.3.6 and later also say under the accept how long it allows, and count down from the accept with it when the client reports no timer (a delivery quest) |
@@ -919,10 +921,10 @@ A profession guide's materials (GUIDE_FORMAT.md, "Materials"):
 - **`gather`** on a `collect`: that collect is the item's gather way.
 - Per item, Polestar applies either its `gather` collects or its `auction`
   goals, never both: an item with only one of them always takes that one; for
-  the others the player's choice for the guide (gather, buy, or mix: per item,
-  by what the character can gather at its level and with its professions,
-  from `gather`'s `skill`/`skillLine`/`rank` and `min`/`max`) and their own
-  pick per item decide. A goal that does not apply is skipped like any goal
+  the others the player's pick per item on its step decides, else what the
+  character can gather at its level and with its professions (from
+  `gather`'s `skill`/`skillLine`/`rank` and `min`/`max`) is gathered and the
+  rest bought. A goal that does not apply is skipped like any goal
   for another character.
 
 ## Format 11
@@ -1009,6 +1011,30 @@ with no place.
 } }
 ```
 
+Format 12 also carries the **`spec` goal** and the **`spec` `when`
+predicate** (a profession specialisation, on a step, a `skipto` or a `next`
+option); an older Polestar would refuse a guide with them ("unknown verb",
+"bad when").
+
+`spec` goal: `{ t = "spec", spell = <spellId>, spellName = "<Name>", specs
+= { <spellId>, ... } }`, `specs` every spell of the specialisation's choice
+(two or more, ascending), of which a character learns one. Done once the
+character knows `spell`, or knows none of `specs` and the player picked
+`spell` (a click on its row: `Engine.ToggleGoal`), kept per character for
+the choice (`CharState().specPicks`, keyed by `specs`). A goal without a
+numeric `spell`, a string `spellName` or a `specs` list refuses the guide.
+
+`spec` predicate: `{ k = "spec", spell = <spellId>, specs = { ... } }`,
+holding as the goal is done.
+
+```lua
+{ title = "Choose your specialisation", goals = {
+	{ t = "spec", spell = 9788, spellName = "Armorsmith", specs = { 9787, 9788 }, npc = 5164, either = true },
+	{ t = "spec", spell = 9787, spellName = "Weaponsmith", specs = { 9787, 9788 }, npc = 11146, either = true },
+	{ t = "task", text = "Not now: no specialisation", either = true } } }
+{ title = "Accept The Art of the Armorsmith", when = { { k = "spec", spell = 9788, specs = { 9787, 9788 } } }, goals = { ... } }
+```
+
 ## Import strings
 
 One compiled guide as one line of text, for a player to paste under Polestar's
@@ -1093,7 +1119,7 @@ or nothing (equal or lower). Imported guides are listed in the guide menu as
   format 11 (a goal's `either`, an objective goal's `upto`, the `buff`,
   `deposit` and `equip` goals, a `rep` goal's `points`, the `rep`, `buff`,
   `equipped` and `indoors` when predicates) by 0.4.1 and later, and format 12
-  (a `goto` goal's `candidates`) by 0.4.4 and later.
+  (a `goto` goal's `candidates`, the `spec` goal and when predicate) by 0.4.4 and later.
 - A pack in a format this Polestar does not read registers nothing; the
   Community guides page shows it as `too-new` with "Needs Polestar <version> or
   newer." (rule 5).

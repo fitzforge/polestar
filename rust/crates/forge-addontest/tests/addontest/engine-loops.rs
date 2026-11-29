@@ -1,7 +1,7 @@
 //! Farming loops (`loop <zone> …`, docs/GUIDE_FORMAT.md "Farming loops", #3661): a `skill` goal whose
 //! candidates are loops picks one where the player is, with the farm spots' ranking (pickFor: travel seconds
-//! plus the laps left times a lap; a loop whose creatures are 2+ levels above the player only when nothing
-//! else is left), and walks that loop's stops as its spawn areas. Real Core manifest, stub world.
+//! plus the laps left times a lap), never one whose `lvl` (the least level safe on it) is above the player, and
+//! walks that loop's stops as its spawn areas. Real Core manifest, stub world.
 
 use forge_addontest::{emitted, Addon, RunAddon, TEST_PACK, TEST_SOURCE};
 use serde_json::Value;
@@ -16,13 +16,13 @@ w.race, w.faction, w.class, w.className, w.level = "Human", "Alliance", "WARRIOR
 w.learnSkill(186, "Mining", 20, 75)
 "#;
 
-// Mining 1-65 with three loops: Elwynn Forest (creatures up to 6, two stops), Westfall (up to 15, three
-// stops) and Durotar (up to 6, four stops), each 300 seconds a lap for 2 points.
+// Mining 1-65 with three loops: Elwynn Forest (safe from 6, two stops), Westfall (safe from 14, three
+// stops) and Durotar (safe from 6, four stops), each 300 seconds a lap for 2 points.
 const GUIDE: &str = r#"
 Polestar.RegisterGuide({ id = "test/mining", pack = "test", title = "Mining", category = "Professions", minLevel = 1, maxLevel = 60, steps = {
 	{ title = "Copper", goals = { { t = "skill", skill = "Mining", skillLine = 186, level = 65, map = 1429, x = 40, y = 40, spotsPacked = "40,40,,60;45,45,,60", spread = true, candidates = {
 		{ map = 1429, x = 40, y = 40, faction = "AH", lvl = { 6, 6 }, lap = 300, gain = 2, spotsPacked = "40,40,,60;45,45,,60" },
-		{ map = 1436, x = 50, y = 50, faction = "AH", lvl = { 15, 15 }, lap = 300, gain = 2, spotsPacked = "50,50,,60;55,55,,60;60,50,,60" },
+		{ map = 1436, x = 50, y = 50, faction = "AH", lvl = { 14, 14 }, lap = 300, gain = 2, spotsPacked = "50,50,,60;55,55,,60;60,50,,60" },
 		{ map = 1411, x = 50, y = 50, faction = "AH", lvl = { 6, 6 }, lap = 300, gain = 2, spotsPacked = "50,50,,60;52,52,,60;54,50,,60;52,48,,60" },
 	} } } },
 	{ goals = { { t = "level", level = 60 } } },
@@ -81,15 +81,15 @@ fn flying_to_another_continent_re_picks_the_loop_there() {
 }
 
 #[test]
-fn a_loop_whose_creatures_are_two_levels_above_the_player_is_skipped_for_one_at_their_level() {
+fn a_loop_above_the_player_is_never_taken_and_with_none_safe_the_goal_says_from_which_level() {
 	let out = run("w.level = 10; w.moveTo(1436, 52, 52); w.setZone(\"Westfall\")", "emit(view())");
-	assert_eq!(out["map"], 1429, "Westfall's creatures (15) are 5 above a level 10: Elwynn Forest instead, though farther");
+	assert_eq!(out["map"], 1429, "Westfall is safe from 14, the player 10: Elwynn Forest instead, though farther");
 	assert_eq!(out["spots"], 2);
 	assert_eq!(out["farm"]["above"], Value::Null, "the pick is at the player's level");
-	// Only loops above the player: the smallest gap, with the warning.
+	// Only loops above the player: no place, and the level the first one opens at.
 	let high = run("w.level = 3; w.moveTo(1436, 52, 52); w.setZone(\"Westfall\")", "emit(view())");
-	assert_eq!(high["map"], 1429, "level 3: every loop is above; Elwynn Forest's 6 is the smallest gap");
-	assert_eq!(high["farm"]["above"], 3);
+	assert_eq!(high["map"], false, "level 3: every loop is above; nothing to lead to");
+	assert_eq!(high["farm"]["safeFrom"], 6);
 }
 
 #[test]

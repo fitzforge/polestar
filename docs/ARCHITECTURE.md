@@ -4444,6 +4444,34 @@ layers are set again only when what they show changed (step, open goals, the
 arrow's goal, colours, surfaces), so route and progress updates redraw
 nothing.
 
+A gathering area goal (docs/GUIDE_FORMAT.md "Gathering areas"; `Engine.IsAreaGoal`) has no spots and no shape on the
+maps. The Engine's waypoint carries the area it leads into (`areaCand`); `Engine.InArea(target, pc, px, py)` says
+whether the player is in it: the client's subzone (`aid`, `C.GetZoneText`), or for open ground within 150 yd of its
+outline, and out again 15 yd past where they last were in it. Resting there (Nav's `target.roam`, `Nav.Sample()`
+"arrived") the arrow's dial wears the profession's glyph (`Arrow.RoamGlyph`, Media/UI prof-*, a gentle alpha swell
+unless `ui.reduceMotion`) and the roam line (`Arrow.RoamLines(Engine.AreaRoam())`, mode "roam") in place of
+"Arrived": "Roam Red Cloud Mesa for Copper Veins" over "Veins show on your minimap" ("Herbs show …"; beasts: "Roam …
+for Durotar Tigers and Scorpids", two names at most, then "and 2 more", over "Loot, then skin them"; a water: "Fish here until 150" over its name),
+both wrapped at the arrow's width. A step is named one way wherever it is said: the arrow's and the journey's label
+on the way ("Mine Copper Veins in Red Cloud Mesa", `Own.areaLabel`) and the roam line take the action row's words
+(`KindCraft.GatherAction` / `GatherObject`: the kinds or beasts the step's areas offer the character).
+
+Node spawn markers (`Nav/Nodes.lua`, data `Core/NodeData.lua` from `profession gathering spawns`): while any
+gathering guide's tab is open, active or not, `Engine.TabNodeWants()` gives each tab's current step's wants (its
+areas' `nodes`, Skinning's `beasts`, else a collect's item; Fishing every pool; none for a material bought) and
+every known spawn of those kinds shows: on zone maps (the world map and `MapCanvas.Add` maps; a stitched world map
+through its own canvas projection, as Maps/RouteLines.lua reads it) the kind's item icon, zoomed past its frame and cut round on a soft shadow (no rim), 16-20 px on screen, a
+tooltip with its name; never on a continent or the world, nor on a view zoomed out past 22 yd a unit on screen; on
+the minimap an 18 px hollow ring, neutral light grey at 75% over a faint dark outline, the same for every kind (the game's yellow tracking dot shows through its 9 px hole; beasts a small neutral dot),
+under Pins' frames, at most 80, the nearest. Each kind's points and 200 yd grid are decoded once and kept; a step
+change swaps which kinds show. The minimap redraws on `Pins.WatchMinimapView` only; the zone map on MapCanvas'
+view events. The window's line under the areas switches that guide's own spawns (`Nodes.GuideSet`, CharState
+`gatherSpawns`: only the guides turned off; the markers are the union of the open tabs whose switch is on);
+`nav.gatherNodes` (default on; Settings > Map pins) is the master over them all, the line's switch greyed while it is
+off; `nav.worldPins` / `nav.minimapPins` and the step-pins pause apply as to Nav's other layers. The
+window's line (`Nodes.StepLine`) is one measured line with no glyph and the switch in the count column: the kinds by
+name ("Copper spawns on your map and minimap"), else their category ("Ore spawns …"), else "Ore spawns on your map".
+
 While a `SetTarget` override is active the Engine keeps announcing its own
 waypoint; `Nav.GetTarget()` is the point actually being guided to. Nav fires
 `WAYPOINT_CHANGED` when it sets or drops an override. `ClearTarget` hides the
@@ -4467,19 +4495,15 @@ An item a profession guide both gathers (`collect … gather`) and buys
 (`auction`) takes one way at a time (GUIDE_FORMAT.md, "Materials"), and only
 the goals of that way apply (`Own.materialApplies` in `goalApplies`), so a
 step whose goals all take the other way passes as one for another class does,
-and changing a way moves the route at once: Buy on a gather step brings the
-route back to the section's Auction House step, Gather on it goes on to the
-gather steps. The way is never stored on a step; only the goals' own bag-count
+and changing a way moves the route at once: Buy picked on a get step brings
+the route back to the section's Auction House step, the farm picked goes on
+to the gather steps. The way is never stored on a step; only the goals' own bag-count
 latches are, as for `collect` and `buy`.
 
 ```lua
-Polestar.Materials.Way(guide, item, player) -> "gather" | "buy", reason   -- first rule that fits: Self-Found (C_PlayerInfo.IsSelfFoundActive) gathers ("selfFound"); no auction goal for the character gathers ("noBuy"), no gather goal buys ("noGather"); the player's pick ("picked"); Buy all ("mode"); Gather all, buying what takes a profession or rank the character lacks ("skill"); Mix: that too, mobs more than Materials.LOW (2) levels above ("low"), a bag count with no place more than Materials.PAST (5) levels past its mobs ("past"), else gather ("mix")
-Polestar.Materials.Mode(guideId[, item]) -> mode, answered, pick   -- the character's answer for the guide (CharState().materials.guides[guideId] = { mode, ways }), else Options' default (`professions.materials`: "ask", the default, reads Mix)
-Polestar.Materials.Asks(guideId) -> bool                         -- no answer yet, the default is to ask and Later never told it (never Self-Found)
-Polestar.Materials.Dismiss(guideId)                              -- Later on the card: the default stays, the guide asks no more
-Polestar.Materials.Choosable(guide) -> bool                      -- some material of it is both gathered and bought
-Polestar.Materials.SetMode(guideId, "gather" | "buy" | "mix")    -- Gather all and Buy all clear the picks; MATERIALS_CHANGED, Engine.RefreshMaterials
-Polestar.Materials.SetWay(guideId, item, "gather" | "buy" | nil) -- a pick (nil: back to the default); the guide's way becomes Mix
+Polestar.Materials.Way(guide, item, player[, farmMinutes]) -> "gather" | "buy", reason   -- first rule that fits: Self-Found (C_PlayerInfo.IsSelfFoundActive) gathers ("selfFound"); no auction goal for the character gathers ("noBuy"), no gather goal buys ("noGather"); the player's pick ("picked"); else bought when the character can't gather it: a profession or rank it lacks ("skill"), mobs more than Materials.LOW (2) levels above ("low"), a bag count with no place more than Materials.PAST (5) levels past its mobs ("past"), a farm of what is still needed longer than Materials.LONG (45) minutes ("long": farmMinutes(), the Engine's Engine.FarmMinutes(item): the current stretch's need at the farm spot's rate, Core/KindCraft.lua); else gather ("can")
+Polestar.Materials.Pick(guideId, item) -> "gather" | "buy" | nil  -- the player's pick (CharState().materials.guides[guideId] = { ways = { [item] = way } })
+Polestar.Materials.SetWay(guideId, item, "gather" | "buy" | nil) -- a pick from the get step's ways (nil: back to the automatic way); MATERIALS_CHANGED, Engine.RefreshMaterials
 Polestar.Materials.Have(item) -> total, { bags, bank, mail, coming, alts = { { name, count } }, altsCounted }
 Polestar.Materials.Stored(item) -> bank, mail, coming
 Polestar.Materials.Price(item, count) -> copper | nil, { each, age, source = "search" | "auctionator", short }
@@ -4487,7 +4511,7 @@ Polestar.Materials.NoteSearch(item, rows)                        -- a search's l
 Polestar.Materials.BuyRows() -> { { guide, guideTitle, section, item, name, toBuy, need, have, price, info } }  -- the running guide's materials whose way is Buy, still to buy, the earliest section first (the shopping list at the Auction House)
 Polestar.Materials.Search(item, count) -> bool                   -- at the open Auction House: the game's own buy view of the item, the count filled in once its listings come
 Polestar.Materials.ToAuctionator(title, { { item, name, count } }) -> bool  -- Auctionator's shopping list, while it is installed
-Polestar.Engine.MaterialRows(scope) -> { { n, title, from, to, rank, items = { { item, name, need, held, toGet, way, reason, pick, buy, gatherGoal, canGather, gatherWhy, price, info } } } }  -- the sections the skill has not passed ("section": the first only); what the character holds counts toward the earliest section first
+Polestar.Engine.MaterialRows() -> { { n, title, from, to, rank, items = { { item, name, need, held, toGet, way, reason, buy, price, info } } } }  -- the sections the skill has not passed; what the character holds counts toward the earliest section first
 Polestar.Engine.RefreshMaterials()                               -- the ways changed: forget them, evaluate
 ```
 
@@ -4542,24 +4566,16 @@ Polestar.Engine.RefreshMaterials()                               -- the ways cha
   (`CommoditiesQuantitySelectionChanged`) once the listings are there.
   Buying stays the game's Buy Now, the player's own click; nothing else of the
   Auction House is touched (no scans, no favourites).
-- **On screen** (`UI/Materials.lua`). The card: the first time a guide with a
-  material to choose for is the running guide of a character that never
-  answered for it (`Materials.Asks`), with something still to get, the
-  heads-up card (`UI/ClassToast.lua`, kind "materials", `answers`: its third
-  answer before Later) asks how to get them, four seconds after the guide
-  opens: what the rest of the guide takes, what Mix gathers and buys for this
-  character, the cost of buying it all when every price is known; Mix (opens
-  the window), Gather, Buy; Later, the close button or its time running out
-  keep the default for good (`Materials.Dismiss`); another guide running takes
-  it away unanswered. The window (`PolestarMaterials`, `/polestar materials`):
-  Gather all, Buy all, Mix; each material of the sections ahead (or this one)
-  with what is still to get, what the character holds toward it, its way lit
-  (Gather | Buy, a way it cannot take off) and why; a pick is
-  `Materials.SetWay`, a right-click takes it back; what buying costs, and the
-  list for Auctionator or the copy window. The guide window's menu: "Gather
-  materials", "Buy materials", "Mix: choose per material". Options: Guide ›
-  Professions › Materials (`professions.materials`,
-  `professions.altMaterials`, and a Show button that opens the window).
+- **On screen.** The get step's ways (`UI/GuideFrameKindCraft.lua`, the
+  `get` region over `KindCraft`'s model: GUIDE_FORMAT.md, "Materials") are
+  the one place a way is picked, a click on one is `Materials.SetWay`; the
+  shopping list beside the Auction House reads `Materials.BuyRows`. Nothing
+  asks for a guide-wide way (0.4.4 took away the heads-up card, the Materials
+  window, its menu rows, `/polestar materials` and `professions.materials`;
+  the migration `materialsAskGone` drops that setting, and the login drops
+  the saved guide-wide `mode` and the card's `asked`, keeping the picks).
+  Options: Guide › Automation › Profession guides
+  (`professions.altMaterials`).
 
 ### Nav API — journeys for players and other addons
 
@@ -9949,7 +9965,10 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
 - **Guide kinds** (`Core/Guides.lua`, `ns.GuideKinds`; docs/GUIDE_FORMAT.md,
   "Guide kind"): one small table, kind → the window parts it leaves out
   (`parts`: `xp`, `pace`, `skillBar` (off unless a kind turns it on),
-  `handinRow`, `whileHereQuests`, `stillToDo`), the menu entries it leaves
+  `whileHereQuests`, `stillToDo`, `shoppingList`; a part may be a function
+  of the guide: the profession kind's `shoppingList` is off for a guide that
+  levels one gathering profession, `GuideKinds.GatheringOnly`, whose tools
+  and lures are steps), the menu entries it leaves
   out (`menu`: `free`, `handins`, `questLog`, `materials`) and the entries
   it puts first (`lead`: `materials`, `trainer`). `GuideKinds.Of(guide)`
   reads the guide's compiled `kind`, else its category's;
@@ -9963,6 +9982,76 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   `UI/GuideFrameMenu.lua`, the While you're here filter in
   `UI/GuideFrameHere.lua`. A layout that draws a kind its own way reads
   the same table.
+- **Guide kind regions** (`UI/GuideFrameRegions.lua`; design in
+  docs/DESIGN.md, "The Guide Window"): a kind with regions shows them where
+  the card's header and goal rows sit, in order, after the banner and before
+  Then:, Up next and the foot; a kind without (leveling, class, collectible,
+  exploration, misc) keeps today's card. The contract every kind's files share:
+
+  ```lua
+  GF.REGIONS = {
+    profession = { "meter", "stretch", "get", "areas", "choice", "step", "shopping" },
+    reputation = { "meter", "turnin", "step", "more" },
+    dungeon    = { "brief", "ready", "step", "pickups", "entrance" },   -- outside its instance
+    -- "step": the card's own header and goal rows there, the leveling view's (GF.LayoutRegionsAfter
+    -- lays the regions after it out under the goals area and the step's tip). A profession guide's
+    -- train, learn, buy and go-to steps read there; its craft, get, gathering-area skill and specialisation
+    -- choice steps are goal rows of the "stretch", "get", "areas" and "choice" regions (GF.NewGoalRow,
+    -- GF.PaintGoalRow), which cover the step's goals
+  }
+  GF.RegionOverride(view, kind) -> { id, ... } | nil   -- a part taking the card for any kind
+                                                      -- (the docked dungeon tracker: { "tracker" })
+  GF.RegionsFor(view, kind) = (GF.RegionOverride and GF.RegionOverride(view, kind)) or GF.REGIONS[kind]
+  GF.RegisterRegion(id, {
+    build  = function(parent) -> frame,                -- once; frames per window (live + settings copy)
+    model  = function(view, kind) -> model | nil,      -- nil: the region is left out (and its height)
+    paint  = function(frame, model, mode),             -- optional: text and colours, on a render only
+    layout = function(frame, model, width, mode) -> h, -- mode "standard" | "compact"; measures and anchors only
+  })
+  Engine.KindModel(region, view[, kind]) -> model     -- pure data, no frames: the window, tests, preview
+  Engine.KindModels[region] = function(view, kind)    -- each kind's model makers (Core/KindCraft.lua,
+                                                      -- Core/KindDungeon.lua)
+  ```
+
+  A model's `covers` (goal indexes of the step, a list or a set) takes those
+  goals' rows off the card; with every open goal covered the step's header
+  goes too. A region frame is a part in `Theme.GuideParts()` under its id and
+  is offered to `guidePlace` by its id (Atlas places `turnin` and `pickups`
+  in cards). `layout` never builds
+  strings: `paint` does, on a render, not on a drag-resize. Model shapes:
+
+  ```lua
+  meter    = { kind = "skill"|"rep", name, nameKind, value, max, rank, frac, learned, seg = { a, b }, line }
+  stretch  = { item, recipe, name, quality, colour = "orange"|"yellow"|"green"|"grey", yellow, green, grey,
+               made, left, moveOn, learned, spell, step, goalIndex, done }
+               -- made: the recipe's casts counted (never guessed from the skill); left: the crafts the skill still takes
+  get      = { items = { { item, name, quality, need, have, goalIndex, done,
+               ways = { { way = "gather"|"buy"|"vendor", current, goalIndex, verb = "mine"|"herb"|"skin"|"fish"|
+                          "disenchant"|"make"|"farm", npc, map, minutes, rate, levels, copper, areas } } } } }
+               -- areas (a gathering area goal: KC.Areas over Engine.AreaChoices) = { verb, list = up to 3 of
+               --   { i, name, count, levels, safeFrom, minutes, here, best, current }, safeFrom, safeZone (with none
+               --   safe yet: "No safe veins yet  ·  Durotar from level 8"), out = { name, next, i }, what (the
+               --   item), step, goalIndex }
+  areas    = { goal (the skill goal's view), step, goalIndex, verb, areas }   -- a skill step that gathers in areas
+  shopping = { rows = { { item, name, quality, have, need, toGet, way = "gather"|"buy"|"vendor" } }, met,
+               buy = { { item, name, count } } }
+  turnin   = { quest, title, repeatable, items = { { item, count } }, rep, npc, map, ready }
+  more     = { { quest, title, rep, once, progress = { cur, max }, from, current, step, goalIndex }, covers = { goal index, ... } }
+  brief    = { key, name, lo, hi, best, players, zone }      ready = { level, best, floor, group = { n, max, names } }
+  pickups  = { held, total, missing = { { quest, title, npc, where, onWay, minutesOff, xp } } }
+  entrance = { map, x, y, eta, cap = { used, max }, needs }
+  tracker  = { key, name, bossesDone, bossesTotal, elapsed, loot = { { item, boss, quest, how, until } },
+               quests = { { id, title, done, objectives = { { text, cur, max, done, boss, pending } } } },
+               bosses = { { order, name, npc, state = "dead"|"next"|"ahead", role, ties = { { how, item, quest } } } },
+               use = { { item, quest } } }
+  ```
+
+  Skin API names the regions add (each behind its capability): parts in
+  `Theme.GuideParts()` (`guideParts.kind`), hooks `guideKindRow(row, item,
+  info)` and `guideMeter(meter, info)`, `guidePlace` names `meter`,
+  `stretch`, `get`, `areas`, `shopping`, `turnin`, `more`, `pickups`, `guideSpace`
+  names `bossRow`, tokens `craftOrange`, `craftYellow`, `craftGreen`,
+  `craftGrey`; the dungeon tracker's `trackerPlace(name, frame, width, height)`.
 - **Guide window** (`UI/GuideFrame.lua`): tab strip (each tab's close button
   faint at rest, full under the pointer; right-click for Choose guide, Close
   tab, Move left/right; middle-click closes), a slim navigator (prev,
@@ -10992,7 +11081,10 @@ Forever's journey tracker with Cillian Berragan's permission) shows the
 travel route's steps in the guide window, right under the focus they lead
 to and above "Then:": a header ("Journey", the remaining time and distance,
 a chevron; a click collapses it, `nav.journeyOpen`), "To <destination>"
-(the target's label, in the place colour), then one row per leg from the
+(the target's label, in the place colour; a gathering area's is what to do
+there and where, `Own.areaLabel`: "To Mine Copper Veins in Red Cloud Mesa",
+and its last walk names the place, the target's `place`: "Walk to Red Cloud
+Mesa", never the goal twice), then one row per leg from the
 current one on (at most eight, then "3 more steps"): the leg's number in
 the route, its glyph (by `leg.kind`, or `leg.step` for a walk's chokepoint:
 lift, gate, bridge, cave, pass), its caption (`leg.label`; without one the

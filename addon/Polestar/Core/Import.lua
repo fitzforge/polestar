@@ -232,6 +232,8 @@ local GOAL = rec({
 	-- A collect's `gather` (format 10): true, or what its gather way takes.
 	gather = { bool = true, rec = { skill = S, skillLine = N, rank = N, min = N, max = N } },
 	rank = NS, rankMax = N, level = N, frac = N, grind = N, money = N, untilSkill = N, yellow = N, grey = N,
+	-- A learn goal's recipe item (`makes`: the profession window draws its icon).
+	makes = N,
 	reagents = list(rec({ item = N, itemName = S, count = N })),
 	location = S, minLevel = N, qlvl = NS, limit = N, pre = LN, preAll = LN, closedBy = LN, crumbs = LN, endNpcs = LN, xp = N, parent = N, preTitles = { idmap = S }, text = S, node = N, area = N,
 	map = N, x = N, y = N, z = N, f = S, r = N,
@@ -239,16 +241,23 @@ local GOAL = rec({
 	spread = B, lvl = N, optional = B, only = ONLY, profLine = N, profName = S, profRank = N, note = S,
 	from = S, fromKind = S, fromRank = N, fromFaction = S, fromAlso = S, fromId = N, fromAlsoId = N,
 	fromNpcs = list(rec({ npc = N, npcName = S })), fromNpcsAt = S,
+	-- A gathering area (`area <zone> "<name>" …`, Polestar 0.4.4): its respawn, starter flag, name (`area`, `aid`, `near`),
+	-- nodes up (`count`), beasts' `levels`, `items`, the rank it asks (`skill`), the node kinds gathered there (`nodes`),
+	-- the creatures skinned there (`beasts`) and outline (`poly`), as the compiler writes them.
 	candidates = list(rec({ npc = N, npcName = S, map = N, x = N, y = N, z = N, f = S, faction = S, races = LS, classes = LS,
-		lvl = rec({ min = N, max = N }), rate = N, spawns = N, lap = N, gain = N, yield = N, spotsPacked = S })),
+		lvl = rec({ min = N, max = N }), rate = N, spawns = N, lap = N, gain = N, yield = N, spotsPacked = S,
+		respawn = N, starter = B, area = S, aid = N, near = B, count = N, levels = rec({ min = N, max = N }), items = S, skill = N,
+		nodes = S, beasts = S, poly = S })),
 	rewards = rec({ choices = list(REWARD_ITEM), items = list(REWARD_ITEM), xp = N, money = N }),
 	group = rec({ kind = S, rank = N, name = S, size = N, map = N, lvl = N }),
 	direct = B, repeatable = B, escort = B, escortSecs = N, escortFail = N, gossip = N, seconds = N, either = B, off = B, points = N, upto = N,
+	-- A `spec` goal's spells, of which a character learns one (format 12).
+	specs = LN,
 	objs = list(rec({ text = S, count = N })), startItem = N, startItemName = S, carriedTo = S,
 })
 -- A step's `when` predicates and a `next` option's (format 4; Guides.Validate checks each kind's keys).
 local WHEN = rec({ k = S, neg = B, op = S, n = N, frac = N, q = NL, item = N, spell = N, name = S, label = S, area = N, node = N, map = N, skillLine = N, minLevel = N, pre = LN, preAll = LN, closedBy = LN, parent = N,
-	faction = N, standing = N, points = N })
+	faction = N, standing = N, points = N, specs = LN })
 -- A step's picture: read so a string carries the guide as its addon does, but
 -- an imported guide has no addon folder holding the file, so it shows none.
 local IMAGE = rec({ file = S, w = N, h = N })

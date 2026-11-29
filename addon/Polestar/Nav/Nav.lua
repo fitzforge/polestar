@@ -774,6 +774,27 @@ local function sample()
 		return "nopos"
 	end
 
+	-- A gathering area (the Engine's waypoint `areaCand`): arrived anywhere in it (its subzone, or open ground near
+	-- its nodes: Engine.InArea, which keeps the player in it a little past where they left it), however they got
+	-- there (walking in, a flight landing at a master inside it, a boat or a zeppelin), with or without a route still
+	-- planned, and the arrow rests there (`roam`: no needle, the area's line). One chime per visit (Nav.roamArea:
+	-- the area the player is in, kept across the Engine's new waypoint tables for it).
+	local ac = target.areaCand
+	local E = ns.Engine
+	if ac and E and E.InArea and E.InArea(target, pc, px, py) then
+		target.roam = true
+		if Nav.roamArea ~= ac then
+			Nav.roamArea = ac
+			playArrival()
+		end
+		arrived = true
+		return "arrived", 0
+	end
+	if target.roam or Nav.roamArea then
+		target.roam, Nav.roamArea = nil, nil
+		arrived = false
+	end
+
 	local T = Nav.travel
 	if T and T.Active and T.Active() then
 		local mode, ac, ax, ay, left = T.Aim(pc, px, py)

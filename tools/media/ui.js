@@ -67,6 +67,12 @@ function star(cx, cy, r, inner = 0.45) {
 	return poly(pts);
 }
 
+// A leaf, upright, centred at (cx, cy): the lens of two circles, 2hl long and 2hw wide, pointed at both ends.
+function leaf(cx, cy, hl, hw) {
+	const r = (hl * hl + hw * hw) / (2 * hw);
+	return sdf.intersect(dot(cx - (r - hw), cy, r), dot(cx + (r - hw), cy, r));
+}
+
 // A bird in flight: two shallow wing arcs meeting at the body.
 const bird = (cx, cy, s = 1) =>
 	union(arc(cx - 4.6 * s, cy + 1.5 * s, 4.6 * s, -160, -20, 2.4), arc(cx + 4.6 * s, cy + 1.5 * s, 4.6 * s, -160, -20, 2.4));
@@ -97,6 +103,15 @@ const GLYPHS = {
 		poly([[7, 3], [17, 3], [14.6, 6.6], [9.4, 6.6]]),
 	),
 	'icon-goto': subtract(union(dot(12, 9.5, 6.8), poly([[6.2, 13.1], [17.8, 13.1], [12, 21.8]])), dot(12, 9.5, 2.6)),
+	// The location pin's outline: a place on offer that the arrow does not lead to (the profession window's area rows).
+	'icon-goto-open': (() => {
+		const tip = poly([[6.2, 13.1], [17.8, 13.1], [12, 21.8]]);
+		const body = union(dot(12, 9.5, 6.8), tip);
+		// The inside, each part shrunk on its own (a union's distance inside is not a true one).
+		// The tip's inside reaches up into the circle's (its sides carried on), so the two inner parts meet.
+		const inside = union(dot(12, 9.5, 6.8 - 1.8), sdf.offset(poly([[5.67, 12.3], [18.33, 12.3], [12, 21.8]]), -g(1.8)));
+		return union(subtract(body, inside), dot(12, 9.5, 1.6));
+	})(),
 	'icon-talk': subtract(
 		union(box(12, 10.5, 9, 6.8, 2.6), poly([[6.5, 15], [12, 15], [5.6, 21]])),
 		union(dot(8, 10.5, 1.35), dot(12, 10.5, 1.35), dot(16, 10.5, 1.35)),
@@ -257,6 +272,89 @@ const GLYPHS = {
 			union(line(2, 11.6, 22, 11.6, 1.3), box(12, 12.4, 2.6, 3.2, 0.8)),
 		),
 		box(12, 12.6, 1.4, 2, 0.4),
+	),
+	// The professions, for chrome (a guide's tab, its row in the guide lists, Lookup): one glyph each in the house
+	// style, tinted by the look as the category glyphs are (the profession window's rows keep the game's own art).
+	// Drawn for the tab's 14 px (9 at the 0.64 UI scale): one bold silhouette each, strokes no thinner than
+	// icon-level's chevrons, no cut or detail under 2 units (it closes up at that size).
+	// Mining: a pick upright, its heavy double-pointed head across the top, a stubby handle.
+	'prof-mining': union(
+		poly([[1.2, 13.2], [3.6, 6.8], [12, 2.8], [20.4, 6.8], [22.8, 13.2], [17.2, 9.8], [12, 8.8], [6.8, 9.8]]),
+		box(12, 14.6, 1.9, 7.8, 0.6),
+	),
+	// Herbalism: a sprig, one stem and three leaves, one at its top and one out to each side (a lone leaf reads as a
+	// flame or a bean at the tab's size).
+	'prof-herbalism': union(
+		line(12, 22, 12, 9, 2.6),
+		leaf(12, 5.8, 5.4, 3.4),
+		rotate(leaf(7.4, 12.6, 4.8, 3), -50, 7.4, 12.6),
+		rotate(leaf(16.6, 14.2, 4.8, 3), 50, 16.6, 14.2),
+	),
+	// Skinning: a curved skinning knife on the diagonal, its edge sweeping up to the point, a clear gap to the grip.
+	'prof-skinning': rotate(
+		union(sdf.intersect(box(15.4, 12, 7.4, 4.2), dot(13, 2.6, 13.4)), box(3.6, 9.6, 3.6, 2.2, 1.2)),
+		-35,
+	),
+	// Fishing: a fish, its body and forked tail.
+	'prof-fishing': subtract(
+		union(
+			sdf.intersect(dot(10.4, 18.4, 11.4), dot(10.4, 5.6, 11.4)),
+			poly([[16.4, 12], [22.4, 6.4], [21, 12], [22.4, 17.6]]),
+		),
+		dot(6.4, 10.6, 1.3),
+	),
+	// Tailoring: open scissors, their blades crossed over the two finger loops.
+	'prof-tailoring': union(
+		line(9, 15, 18.6, 2, 3), line(15, 15, 5.4, 2, 3),
+		ring(7, 18.6, 3.2, 2.4), ring(17, 18.6, 3.2, 2.4),
+	),
+	// Blacksmithing: a smith's hammer upright, its heavy head across the top (icon-craft is the anvil).
+	'prof-blacksmithing': union(
+		box(11, 6.6, 9, 4, 0.8),
+		box(21.2, 6.6, 1.6, 2.6, 0.4),
+		box(11, 15.6, 2, 7.2, 0.8),
+	),
+	// Alchemy: a round-bottomed flask, its neck and rim.
+	'prof-alchemy': union(
+		box(12, 2.8, 4.2, 1.6, 0.8),
+		box(12, 6.4, 2.8, 3.2),
+		dot(12, 15, 7.6),
+	),
+	// Engineering: a cog of six teeth, its hub open.
+	'prof-engineering': subtract(
+		union(dot(12, 12, 7), ...[0, 60, 120].map((a) => rotate(box(12, 12, 2.8, 10.4, 0.6), a))),
+		dot(12, 12, 3.4),
+	),
+	// First Aid: the medic's cross cut through a rounded square.
+	'prof-first-aid': subtract(box(12, 12, 9.6, 9.6, 2.6), union(box(12, 12, 2.4, 6.4, 0.4), box(12, 12, 6.4, 2.4, 0.4))),
+	// Cooking: a pot with its handles under its lid and the lid's knob.
+	'prof-cooking': union(
+		box(12, 15.4, 8, 5.8, 2.4),
+		box(12, 8.4, 9.6, 1.8, 0.9),
+		dot(12, 5.2, 2.2),
+		box(12, 12.6, 11.2, 1.7, 0.85),
+	),
+	// Enchanting: a wand on the diagonal, a big five-point star at its tip (a five-point star: the four-point one is
+	// Polestar's own emblem).
+	'prof-enchanting': union(
+		line(3.4, 20.6, 11, 13, 3.2),
+		star(14.8, 9.6, 8.6, 0.48),
+	),
+	// Leatherworking: a stretched hide, its sides drawn in between the four pegged corners.
+	'prof-leatherworking': union(
+		subtract(box(12, 12, 8.4, 8.4, 1), union(dot(12, -2.6, 7), dot(12, 26.6, 7), dot(-2.6, 12, 7), dot(26.6, 12, 7))),
+		dot(2.8, 2.8, 2.2), dot(21.2, 2.8, 2.2), dot(2.8, 21.2, 2.2), dot(21.2, 21.2, 2.2),
+	),
+	// Lockpicking: a padlock, its shackle over the body, the keyhole cut through it.
+	'prof-lockpicking': union(
+		subtract(box(12, 15.4, 8.4, 6.8, 1.6), union(dot(12, 13.8, 2), box(12, 17, 1.1, 2.6))),
+		subtract(arc(12, 8.6, 5, 180, 360, 3.2), box(12, 12, 9, 1)),
+		line(7, 8.6, 7, 9.6, 3.2), line(17, 8.6, 17, 9.6, 3.2),
+	),
+	// Camping: a tent, its door open, the ridge pole's tip above it (a campfire's flame and logs run together small).
+	'prof-camping': union(
+		subtract(poly([[1.6, 21], [12, 4.6], [22.4, 21]]), poly([[12, 11.4], [8.4, 21.4], [15.6, 21.4]])),
+		line(12, 2.4, 12, 6, 2.4),
 	),
 
 	check: polyline([[5, 12.6], [10, 17.4], [19.2, 7]], 3),

@@ -61,14 +61,16 @@ function arrowGlow(size) {
 }
 
 // Arrival marker: a ring around a solid core, with a soft halo behind.
-function arrived(size) {
+function arrived(size, core = true) {
 	const c = new Canvas(size, size);
 	const m = size / 2;
 	const k = size / 128;
 	c.fill(sdf.ring(m, m, 40 * k, 12 * k), [...BLACK, 0.5], { feather: 2 });
 	c.fill(sdf.ring(m, m, 40 * k, 7 * k), [...WHITE, 1]);
-	c.fill(sdf.circle(m, m, 16 * k), [...BLACK, 0.5], { feather: 2 });
-	c.fill(sdf.circle(m, m, 13 * k), [...WHITE, 1]);
+	if (core) {
+		c.fill(sdf.circle(m, m, 16 * k), [...BLACK, 0.5], { feather: 2 });
+		c.fill(sdf.circle(m, m, 13 * k), [...WHITE, 1]);
+	}
 	return c;
 }
 
@@ -173,6 +175,39 @@ function ring(size) {
 	return c;
 }
 
+// Node spawn markers (Nav/Nodes.lua). On the minimap a hollow ring, so the game's own tracking blip (Find Minerals,
+// Find Herbs) shows through it where a node is up: a white core (drawn a neutral light grey, a little see-through)
+// within a faint dark edge, so it reads on snow and sand as on dark grass and the yellow blip stands out inside it.
+// Drawn 18 px across (64 texels: 3.56 a pixel): a 1 px dark outline, a 2.5 px core (1.6 physical pixels at UI scale
+// 0.64), a 0.7 px dark inner edge, its hole about 9.3 px (the blip's 10 px icon, its dot inside).
+function nodeRing(size) {
+	const c = new Canvas(size, size);
+	const m = size / 2;
+	const k = size / 64;
+	c.fill(sdf.ring(m, m, 24 * k, 15 * k), [...BLACK, 0.55], { feather: 1 * k });
+	c.fill(sdf.ring(m, m, 23.5 * k, 8.9 * k), [...WHITE, 1], { feather: 1 * k });
+	return c;
+}
+
+// On zone maps the kind's item icon, zoomed past its frame (Nodes.lua ICON_ZOOM) and cut round (node-mask: a disc the
+// icon's mask texture takes), on node-shadow: a soft dark disc a little below and right of it, so the picture stands
+// off any map art with no rim of its own (the picture is the marker). At 16 px the art is about 15 px across.
+function nodeMask(size) {
+	const c = new Canvas(size, size);
+	const m = size / 2;
+	c.fill(sdf.circle(m, m, (size / 64) * 31), [...WHITE, 1], { feather: (size / 64) * 1.2 });
+	return c;
+}
+
+// Drawn 1.25 times the icon's size (Nodes.lua SHADOW_SCALE): its disc the icon's, its edge soft past it.
+function nodeShadow(size) {
+	const c = new Canvas(size, size);
+	const m = size / 2;
+	const k = size / 64;
+	c.fill(sdf.circle(m, m, 24.8 * k), [...BLACK, 0.6], { feather: 6 * k });
+	return c;
+}
+
 const TEXTURES = [
 	['arrow', () => arrow(128)],
 	['arrow-facet', () => arrowFacet(128)],
@@ -180,12 +215,17 @@ const TEXTURES = [
 	['arrow3d', () => arrow3d.sheets().body],
 	['arrow3d-spec', () => arrow3d.sheets().spec],
 	['arrived', () => arrived(128)],
+	// The arrow's dial at rest in a gathering area: the ring alone, the profession's glyph in its middle.
+	['arrived-ring', () => arrived(128, false)],
 	['glow', () => glow(64)],
 	['pin', () => pin(64)],
 	['pin-fill', () => pinFill(64)],
 	['edge', () => edge(64)],
 	['area', () => area(128)],
 	['ring', () => ring(64)],
+	['node-ring', () => nodeRing(64)],
+	['node-mask', () => nodeMask(64)],
+	['node-shadow', () => nodeShadow(64)],
 	['sparkle', () => sparkle(64)],
 	['line-soft', () => lineSoft(32)],
 ];

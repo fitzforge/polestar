@@ -24,6 +24,7 @@ Before the first `step`. `guide`, `title`, `levels` and `zone` are required.
 | `race <Race>, ...` | Only for these races (see Conditions) | `race Human, Dwarf` |
 | `class <Class>, ...` | Only for these classes | `class Warrior, Paladin` |
 | `category <Category>` | The guide menu category: `Leveling` (default), `Class`, `Professions`, `Reputation`, `Legacy`, `Exploration`, `Collectibles`, `Miscellaneous` or `Dungeons` | `category Professions` |
+| `kind <kind>` | What the guide window shows for the guide, when the category's is not the one you want: `leveling`, `profession`, `reputation`, `dungeon`, `class`, `collectible`, `exploration` or `misc` | `kind reputation` |
 | `folder <text>` | The guide menu folder to list it under | `folder Mounts · Level 40` |
 | `keywords <word>, ...` | Extra words the guide menu search finds it by | `keywords wolf, meat` |
 | `collects <item>, ...` | Items the guide obtains; Lookup opens this guide for them | `collects 750` |
@@ -50,6 +51,7 @@ Before the first `step`. `guide`, `title`, `levels` and `zone` are required.
 | `skipto <label> when <predicate>` | Inside a step: if the predicate holds when the route gets there, this step and the ones up to the labelled step are skipped, for good (GUIDE_FORMAT, "Jumps"; needs Polestar 0.3.0) | `skipto camp when turnedin 783` |
 | `label <name>` | Inside a step: names it for an `along until` or `skipto` before it, or a `when done` | `label camp` |
 | `loop` | Search the step's `goto` points in order for kill, collect, interact, skill and `use <item> quest Q.O` goals without `@x,y`. With none of those, search for the NPC of its accept, turnin and talk goals. | `loop` |
+| `area <zone> "<name>" [near] lvl <n> count <n> lap <s> gain <n> … [nodes "<kind>,…"] at <x,y> <x,y> <x,y> …` | One gathering area (one line each) for a Mining, Herbalism, Skinning or Fishing step's one `skill` or `collect` goal: `<name>` the subzone it lies in (`near`: open ground named after the nearest one), `lvl` the least safe character level, `count` the nodes up at once, `lap` the seconds a sweep takes, `gain` skill points (or `yield` items) a sweep, `skill` the rank it asks (a water), `nodes` the node kinds gathered there (their spawn markers), `beasts` the creatures skinned there, `at` its outline (three corners or more). The window lists the areas for the player's level, best first, and the arrow leads into the one picked and rests in its subzone (GUIDE_FORMAT, "Spawn areas"; Polestar 0.4.4) | `area Elwynn Forest "Fargodeep Mine" lvl 6 count 4 lap 300 gain 1.0 items 2770 nodes "Copper Vein" at 38.0,79.0 41.0,79.0 40.0,83.0` |
 | `note <text>` | A line of information; never holds the player up | `note The camp is busy at night.` |
 | `level <N>` | Reach level N, grinding if need be | `level 2` |
 | `level <N>.<fraction>` / `level <N>+<XP>` | Reach a point inside level N: 12.5 is halfway through 12, 12+2500 is 2500 XP into it (to whole percent; needs Polestar 0.2.6) | `level 12.5` |
@@ -134,6 +136,7 @@ Before the first `step`. `guide`, `title`, `levels` and `zone` are required.
 | `skill <Profession> <N>` | Reach skill N (quote names of two words) | `skill "First Aid" 40` |
 | `skill <Profession> <N> nearest` | Reach skill N at the nearest of the step's `goto` points (two or more, each for whom its `only` names): the arrow picks one where the player is | `skill Fishing 50 nearest` |
 | `learn <spell> ["Name"]` | Learn a recipe; from a trainer, or with `nearest` from the closest vendor of its recipe | `learn 3276` |
+| `spec <spell> ["Name"]` | Pick a profession specialisation (a row the player clicks; kept per character); `npc` its giver (needs Polestar 0.4.4) | `spec 9788 either` |
 | `cast <spellId> ["Name"]` | Cast that spell while the goal is open (needs Polestar 0.3.0) | `cast 818 "Basic Campfire"` |
 | `buff <spellId> ["Name"]` | Have that aura (a buff or a debuff) on the character; kept once the step had it (needs Polestar 0.4.1) | `buff 1126 "Mark of the Wild"` |
 | `equip <item> ["Name"]` | Wear the item; kept once the step had it (needs Polestar 0.4.1) | `equip 750` |
@@ -187,6 +190,7 @@ the outcome stays.
 | `when skill <Profession> <N>` | the profession's rank is N or more; not learned counts as 0 (needs Polestar 0.3.0) | `when !skill Cooking 50` |
 | `when cooldown item <item>` / `when cooldown spell <spell>` | the item or spell is on cooldown, the global cooldown aside (needs Polestar 0.3.0) | `when !cooldown item 6948` |
 | `when knows <spell>` | the character knows the spell (spellbook or recipe; needs Polestar 0.3.0) | `when !knows 100` |
+| `when spec <spell>` | the character knows that specialisation, or picked it in the guide window (needs Polestar 0.4.4) | `when spec 20219` |
 | `when taxi "<Flight point>"` | the character knows that flight path, named as for `getfp`; one Polestar has not seen learnt or on a flight map counts as unknown (needs Polestar 0.4.0) | `when !taxi "Ironforge"` |
 | `when rep <Faction> <Standing>[+<points>]` | the standing with the faction is that or higher, or that many points into it (needs Polestar 0.4.1) | `when !rep Stormwind Honored` |
 | `when buff <spell>` | the character has the aura of that spell, a buff or a debuff (needs Polestar 0.4.1) | `when !buff 1126` |
