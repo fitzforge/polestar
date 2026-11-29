@@ -2469,7 +2469,7 @@ fn mark_vias(guide: &V, ast_steps: &[V], r: &mut R) {
 	let steps = guide.get("steps").items();
 	let travel: Vec<bool> = steps.iter().map(|step| leveling && step.get("along").is_undef() && places_only(step)).collect();
 	// The last step a via could lead to: one with work, a kept one (not an along step).
-	let last_real = steps.iter().enumerate().filter(|(i, step)| step.get("along").is_undef() && !(travel[*i] && !ast_steps[*i].get("keep").truthy())).map(|(i, _)| i).last();
+	let last_real = steps.iter().enumerate().filter(|(i, step)| step.get("along").is_undef() && !(travel[*i] && !ast_steps[*i].get("keep").truthy())).map(|(i, _)| i).next_back();
 	for (i, step) in steps.iter().enumerate() {
 		let keep = ast_steps[i].get("keep");
 		if keep.truthy() && !travel[i] {
