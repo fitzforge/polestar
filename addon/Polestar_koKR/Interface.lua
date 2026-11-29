@@ -608,6 +608,14 @@
 --   from level %d
 --   Off in Settings
 --   Show this guide's node spawns
+--   North %s
+--   Northeast %s
+--   East %s
+--   Southeast %s
+--   South %s
+--   Southwest %s
+--   West %s
+--   Northwest %s
 -- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
 -- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
 -- and take its key off this list.
@@ -943,6 +951,14 @@ L["You are out of Runes of Teleportation and this vendor sells them: buying one 
 L["Fish for %s"] = "%s 낚시"
 L["%s near %s, %s"] = "%s, %s 근처(%s)"
 L["%s in %s"] = "%s, %s에서"
+L["North %s"] = "북쪽 %s"
+L["Northeast %s"] = "북동쪽 %s"
+L["East %s"] = "동쪽 %s"
+L["Southeast %s"] = "남동쪽 %s"
+L["South %s"] = "남쪽 %s"
+L["Southwest %s"] = "남서쪽 %s"
+L["West %s"] = "서쪽 %s"
+L["Northwest %s"] = "북서쪽 %s"
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "보상을 선택해 제출을 마치십시오."

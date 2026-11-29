@@ -3465,6 +3465,7 @@ local function pickFor(goal)
 			if not placed then kept[#kept + 1] = c end
 		end
 		list = kept
+		Own.areaCompass(goal, list)
 	end
 	local function better(a, b)
 		if tier[a] ~= tier[b] then return tier[a] < tier[b] end
@@ -4097,12 +4098,65 @@ function Own.areaWay(c, pc, px, py)
 	return best.map, best.x, best.y, nil, cost
 end
 
--- An area's name in the player's language: its subzone's (the client's), "Near <Subzone>, <Zone>" for open ground.
+-- An area's name in the player's language: its subzone's (the client's), "Near <Subzone>, <Zone>" for open ground;
+-- with its compass word when another area the step offers has its name (Own.areaCompass).
 function Own.areaName(c)
-	local sub = (c.aid and ns.Names and ns.Names.Area and ns.Names.Area(c.aid)) or c.area or ""
+	local sub = Own.areaPlace(c) or ""
 	if not c.near then return sub end
 	local C = Compat()
 	return L["Near %s, %s"]:format(sub, (C.GetMapName and C.GetMapName(c.map)) or "")
+end
+
+-- Names in one list are unique (Main, try12.1): areas the step offers that share a name (two places apart: pickFor
+-- keeps both) each take a compass word for where its middle lies, two by each other's, three or more by their
+-- middles' centre ("North Brambleblade Ravine", "South Brambleblade Ravine"); the window, the arrow and the journey
+-- say that name. Read again with the list (pickFor).
+-- Each a function: the client's language loads after this file.
+Own.COMPASS = {
+	function() return L["North %s"] end, function() return L["Northeast %s"] end, function() return L["East %s"] end,
+	function() return L["Southeast %s"] end, function() return L["South %s"] end, function() return L["Southwest %s"] end,
+	function() return L["West %s"] end, function() return L["Northwest %s"] end,
+}
+Own.areaDirs = setmetatable({}, { __mode = "k" }) -- area candidate -> its COMPASS word's format, while its name is shared
+function Own.areaCompass(goal, list)
+	for _, c in ipairs(goal.candidates or {}) do Own.areaDirs[c] = nil end
+	local groups, order = {}, {}
+	for _, c in ipairs(list) do
+		local k = c.map .. "|" .. tostring(c.area) .. "|" .. tostring(c.near)
+		if not groups[k] then
+			groups[k] = {}
+			order[#order + 1] = k
+		end
+		local g = groups[k]
+		g[#g + 1] = c
+	end
+	for _, k in ipairs(order) do
+		local g = groups[k]
+		if #g > 1 then
+			local pts, n, sx, sy = {}, 0, 0, 0
+			for i, c in ipairs(g) do
+				local w = Own.areaWorld(c)
+				pts[i] = w
+				if w then n, sx, sy = n + 1, sx + w.mx, sy + w.my end
+			end
+			for i, c in ipairs(g) do
+				local w = pts[i]
+				-- From the other one (two), else from the middles' centre: world x is north, y west.
+				local ox, oy
+				if #g == 2 then
+					local o = pts[3 - i]
+					ox, oy = o and o.mx, o and o.my
+				elseif n > 0 then
+					ox, oy = sx / n, sy / n
+				end
+				if w and ox then
+					local north, east = w.mx - ox, oy - w.my
+					local sector = math.floor((math.deg(math.atan2(east, north)) + 22.5) % 360 / 45) + 1
+					Own.areaDirs[c] = Own.COMPASS[sector]
+				end
+			end
+		end
+	end
 end
 
 -- The arrival poll for an area goal (checkArrival): whether the player came into or left its current area (the
@@ -7782,10 +7836,13 @@ local function waypointOf(g, goal, at, s, held)
 end
 
 -- A gathering area's place as a journey's last walk names it ("Walk to Red Cloud Mesa"): its subzone, open ground's
--- nearest one.
+-- nearest one; with its compass word while another area the step offers shares the name (Own.areaCompass).
 function Own.areaPlace(c)
-	return (c.aid and ns.Names and ns.Names.Area and ns.Names.Area(c.aid)) or c.area or nil
+	local place = (c.aid and ns.Names and ns.Names.Area and ns.Names.Area(c.aid)) or c.area or nil
+	local dir = place and Own.areaDirs[c]
+	return dir and dir():format(place) or place
 end
+Engine.AreaPlace = Own.areaPlace
 
 -- The arrow's (and the journey's) label for a gathering area goal: what to do there, in the step's action row's words,
 -- and where ("Mine Copper Veins in Drygulch Ravine", "Mine Rough Stone near Bael'dun Digsite, Mulgore", "Skin Durotar

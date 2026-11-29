@@ -300,7 +300,9 @@ Polestar.RegisterGuide({ id = "test/skill", pack = "test", title = "Mining 1-75"
 E.SetGuide("test/skill"); stub.advance(0.6)
 local row = Polestar.KindCraft.GatherAction(E.GetStepView(1), E.GetGuide().steps[1].goals[1])
 local t = N.GetTarget()
--- Evaluations that change nothing the words say (bag and quest log updates) build the label no more.
+-- Evaluations that change nothing the words say (bag and quest log updates) build the label no more. The window
+-- closed: its rows read the action words too, and a bag update repaints them (the auction buys' AUCTION_BUYS_CHANGED).
+Polestar.Set("ui.shown", false); stub.advance(0.4)
 local KC, calls = Polestar.KindCraft, 0
 local gather = KC.GatherObject
 KC.GatherObject = function(...) calls = calls + 1; return gather(...) end
@@ -443,10 +445,25 @@ for k, e in ipairs(E.AreaChoices(1, 1).list) do r.counts[k] = e.i end
 E.PickArea(1, 1, 3); stub.advance(0.6)
 local v = E.AreaChoices(1, 1)
 r.pickedI = v.picked and v.list[v.picked].i or false
+local t = N.GetTarget()
+r.label, r.place = t and t.label or false, t and t.place or false
 emit(r)`);
-	assert.deepEqual(out.first.names, ['Brambleblade Ravine', 'Brambleblade Ravine'], 'the two places');
+	// Names in one list are unique: each takes a compass word for where it lies from the other.
+	assert.deepEqual(out.first.names.slice().sort(), ['Northwest Brambleblade Ravine', 'Southeast Brambleblade Ravine'], 'the two places, by where each lies');
 	assert.deepEqual(Object.values(out.counts).sort(), [2, 3], 'the near place as its larger cut, and the far one');
 	assert.equal(out.pickedI, 3, 'the pick keeps to the far place, not the other of its name');
+	assert.match(out.label, /Northwest Brambleblade Ravine/, `the arrow says the same name: ${out.label}`);
+	assert.equal(out.place, 'Northwest Brambleblade Ravine', 'and the journey\'s last walk');
+});
+
+test('three or more places of one name take their compass words from their middles\' centre; a name of its own takes none', () => {
+	const at = (x1, y1) => withMiddle(area(1412, 'Brambleblade Ravine', 1, box(x1, y1, x1 + 4, y1 + 4)));
+	const out = engine([at(20, 20), at(60, 20), at(40, 70), SKYWATCH], { level: 3, at: [1412, 45, 60] });
+	assert.equal(out.names.length, 4, `four rows: ${out.names}`);
+	assert.equal(new Set(out.names).size, 4, 'no two alike');
+	assert.ok(out.names.includes('Skywatcher Plateau'), 'a name of its own as it is');
+	const words = out.names.filter((n) => n !== 'Skywatcher Plateau').map((n) => n.replace(' Brambleblade Ravine', ''));
+	assert.deepEqual(words.slice().sort(), ['Northeast', 'Northwest', 'South'], `by the centre of the three: ${out.names}`);
 });
 
 test('the player\'s pick holds over a level-up and a reload of the guide, and goes once it is no longer safe', () => {

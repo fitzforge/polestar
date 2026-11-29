@@ -591,6 +591,14 @@
 --   from level %d
 --   Off in Settings
 --   Show this guide's node spawns
+--   North %s
+--   Northeast %s
+--   East %s
+--   Southeast %s
+--   South %s
+--   Southwest %s
+--   West %s
+--   Northwest %s
 -- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
 -- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
 -- and take its key off this list.
@@ -926,6 +934,14 @@ L["You are out of Runes of Teleportation and this vendor sells them: buying one 
 L["Fish for %s"] = "Ловить: %s"
 L["%s near %s, %s"] = "%s у %s, %s"
 L["%s in %s"] = "%s — %s"
+L["North %s"] = "%s (север)"
+L["Northeast %s"] = "%s (северо-восток)"
+L["East %s"] = "%s (восток)"
+L["Southeast %s"] = "%s (юго-восток)"
+L["South %s"] = "%s (юг)"
+L["Southwest %s"] = "%s (юго-запад)"
+L["West %s"] = "%s (запад)"
+L["Northwest %s"] = "%s (северо-запад)"
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "Выберите награду, чтобы сдать задание."
