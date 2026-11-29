@@ -281,7 +281,7 @@ local function line(r, j)
 		g.psArt = nil
 		g.Icon:SetTexCoord(0, 1, 0, 1)
 	end
-	if g then return g end
+	if g then g.psCnt = nil return g end
 	g = {}
 	g.Icon = r:CreateTexture(nil, "ARTWORK")
 	g.Icon:SetSize(GLYPH, GLYPH)
@@ -290,6 +290,10 @@ local function line(r, j)
 	g.Text:SetMaxLines(3)
 	g.Text:SetJustifyH("LEFT")
 	g.Text:SetJustifyV("TOP")
+	-- A profession guide's count ("0/20"), in a column at the line's right end, never inline (a wrap splits it).
+	g.Count = T(r, "label", "textDim")
+	g.Count:SetJustifyH("RIGHT")
+	g.Count:Hide()
 	-- A skipped quest's way back, at the line's right end (Engine.SkipQuest).
 	g.Unskip = unskipLink(r, function(self)
 		local E = ns.Engine
@@ -383,6 +387,7 @@ local function fillRow(r, v, i, live, at)
 	local KC = ns.KindCraft
 	local gather = E.GuideKind and E.GuideKind() == "profession" and KC and KC.GatherTitle and KC.GatherTitle(v) or nil
 	local lone = gather and #list == 1 and not list[1].psPerson and not mine and not only
+	local prof = E.GuideKind and E.GuideKind() == "profession"
 	local titled = false
 	-- A first goal that says the title draws no line, as on the step card,
 	-- unless it is the player's skip: that line carries its Unskip.
@@ -435,14 +440,15 @@ local function fillRow(r, v, i, live, at)
 			W.Color(g.Icon, done and "success" or (skip and "accent" or (off and "textMuted" or "textDim")), (done and gone) and 0.6 or 1)
 			g.Unskip.psQuest, g.Unskip.psStep = qskip and goal.quest or nil, nil
 			g.psUnskip = qskip and true or nil
-			local text = (gone and not done) and UI.PlainGoalText(goal) or UI.GoalLine(goal)
+			local text = (gone and not done) and UI.PlainGoalText(goal) or UI.GoalLine(goal, nil, nil, prof)
 			if gather and goal.t == "skill" and not titled then
 				titled = true
-				local p = goal.progress
-				local as = setmetatable({ text = gather, subjectKind = false, progress = p and { cur = p.cur, max = p.max, kind = "count" } or nil },
-					{ __index = goal })
-				text = (gone and not done) and gather or UI.GoalLine(as)
+				-- The line keeps its "until 155" and no count (the step card's row says "20/155" instead), a Skinning
+				-- step's naming its beasts (KC.GatherAction) where they are known.
 				local compiled = guide and guide.steps and guide.steps[i] and guide.steps[i].goals[goal.index]
+				local _, _, base = KC.GatherTitle(v)
+				local words = KC.GatherAction(v, compiled) .. gather:sub(#base + 1)
+				text = (gone and not done) and words or UI.GoalLine(setmetatable({ text = words, subjectKind = false, progress = false }, { __index = goal }))
 				local item = not (done or skip) and KC.GatherItem(v, compiled)
 				local art = item and ns.Compat.ItemIcon and ns.Compat.ItemIcon(item)
 				if art then
@@ -452,10 +458,14 @@ local function fillRow(r, v, i, live, at)
 				end
 			elseif lone and not titled and not skip then
 				titled = true
-				text = (gone and not done) and gather or UI.GoalLine(setmetatable({ text = gather, subjectKind = false }, { __index = goal }))
+				text = (gone and not done) and gather or UI.GoalLine(setmetatable({ text = gather, subjectKind = false }, { __index = goal }), nil, nil, prof)
 			end
+			-- A profession guide's count in its column (none once done: the tick says it).
+			local cnt = prof and not (done or skip or gone) and goal.progress ~= false and UI.GoalProgress(goal) or nil
+			g.psCnt = cnt
+			g.Count:SetText(cnt or "")
 			g.Text:SetText(text)
-			key[n] = text .. (qskip and "|unskip" or "")
+			key[n] = text .. (qskip and "|unskip" or "") .. (cnt or "")
 		end
 	end
 	-- A step without goals: its summary under its first verb (none when the
@@ -485,6 +495,8 @@ local function fillRow(r, v, i, live, at)
 		key[#key + 1] = "out" .. #out
 	end
 	if one then n, more, key = 0, 0, { "one" } end
+	-- A card whose title its line says heads it with its number alone, in a column on that line (layout).
+	r.psNumCol = (titled and not one and not mark) or nil
 	if titled and not one then
 		r.Tab:SetText(no .. (mark and (" \194\183 " .. UI.StepMarkGlyph(mark)) or ""))
 		key[#key + 1] = "titled"
@@ -499,6 +511,7 @@ local function fillRow(r, v, i, live, at)
 		r.G[j].Icon:SetShown(j <= n)
 		r.G[j].Text:SetShown(j <= n)
 		r.G[j].Unskip:SetShown(j <= n and r.G[j].psUnskip == true)
+		r.G[j].Count:SetShown(j <= n and r.G[j].psCnt ~= nil)
 	end
 	r.psN = n
 	r.More:SetText(more > 0 and string.format(L["+%d more"], more) or "")
@@ -552,6 +565,7 @@ local function fillSkipped(r, run)
 		r.G[j].Icon:SetShown(j <= n)
 		r.G[j].Text:SetShown(j <= n)
 		r.G[j].Unskip:SetShown(j <= n and r.G[j].psUnskip == true)
+		r.G[j].Count:SetShown(j <= n and r.G[j].psCnt ~= nil)
 	end
 	r.psN = n
 	r.More:SetText(more > 0 and string.format(L["+%d more"], more) or "")
@@ -674,7 +688,9 @@ function SL.Layout(width, room, least)
 			r:ClearAllPoints()
 			r:SetPoint("TOPLEFT", sc.Child, "TOPLEFT", IN, -y)
 			r:SetPoint("TOPRIGHT", sc.Child, "TOPRIGHT", -IN, -y)
-			r.Tab:SetWidth(max(40, width - IN * 2 - PX * 2 - (r.Unskip:IsShown() and r.Unskip:GetWidth() + 8 or 34)))
+			-- A card headed by its number alone (r.psNumCol) sets it in a 24-wide column on its first line.
+			local nc = (r.psNumCol and r.psN > 0) and 24 or 0
+			r.Tab:SetWidth(nc > 0 and nc or max(40, width - IN * 2 - PX * 2 - (r.Unskip:IsShown() and r.Unskip:GetWidth() + 8 or 34)))
 			r.Unskip:ClearAllPoints()
 			r.Unskip:SetPoint("TOPRIGHT", r, "TOPRIGHT", -PX, -(r.psOne and PT - 3 or PT) + 1)
 			r.Tab:ClearAllPoints()
@@ -683,24 +699,34 @@ function SL.Layout(width, room, least)
 			r.Live:SetPoint("TOPRIGHT", r, "TOPRIGHT", -PX, -PT)
 			r.Tick:ClearAllPoints()
 			r.Tick:SetPoint("TOPRIGHT", r, "TOPRIGHT", -PX, -(r.psOne and PT - 2 or PT))
-			local ly = PT + TAB_H + 3
+			local ly = nc > 0 and PT or (PT + TAB_H + 3)
 			for j = 1, r.psN do
 				local g = r.G[j]
 				local lw = g.Unskip:IsShown() and g.Unskip:GetWidth() + 8 or 0
-				g.Text:SetWidth(max(40, tw - lw))
+				-- On the number's line, the card's own marks at the right (now, done) keep their room.
+				if j == 1 and nc > 0 then
+					if r.Live:IsShown() then lw = lw + math.ceil(r.Live:GetWidth()) + 6 end
+					if r.Tick:IsShown() then lw = lw + math.ceil(r.Tick:GetWidth()) + 6 end
+				end
+				if g.Count:IsShown() then
+					g.Count:ClearAllPoints()
+					g.Count:SetPoint("TOPRIGHT", r, "TOPRIGHT", -(PX + lw), -ly)
+					lw = lw + math.ceil(g.Count:GetUnboundedStringWidth()) + 8
+				end
+				g.Text:SetWidth(max(40, tw - lw - nc))
 				g.Text:ClearAllPoints()
-				g.Text:SetPoint("TOPLEFT", r, "TOPLEFT", textX, -ly)
+				g.Text:SetPoint("TOPLEFT", r, "TOPLEFT", textX + nc, -ly)
 				local lh = g.Text:GetLineHeight()
 				g.Unskip:ClearAllPoints()
 				g.Unskip:SetPoint("TOPRIGHT", r, "TOPRIGHT", -PX, -ly + 1)
 				g.Unskip:SetHeight(lh + 2)
 				g.Icon:ClearAllPoints()
-				g.Icon:SetPoint("TOPLEFT", r, "TOPLEFT", PX, -(ly + floor(max(0, (lh - GLYPH) / 2) + 0.5)))
+				g.Icon:SetPoint("TOPLEFT", r, "TOPLEFT", PX + nc, -(ly + floor(max(0, (lh - GLYPH) / 2) + 0.5)))
 				ly = ly + max(lh, floor(g.Text:GetStringHeight() + 0.5)) + LINE_GAP
 			end
 			if r.More:IsShown() then
 				r.More:ClearAllPoints()
-				r.More:SetPoint("TOPLEFT", r, "TOPLEFT", textX, -ly)
+				r.More:SetPoint("TOPLEFT", r, "TOPLEFT", textX + nc, -ly)
 				ly = ly + floor(r.More:GetStringHeight() + 0.5) + LINE_GAP
 			end
 			local h = r.psOne and ONE_H or (r.psN == 0 and PT + TAB_H + PB or (ly - LINE_GAP + PB))

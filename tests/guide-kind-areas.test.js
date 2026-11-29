@@ -89,7 +89,10 @@ local function plain(s) return s and (s:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r"
 local function rows(id)
 	local f, out = GF.RegionFrame(id), {}
 	for _, r in ipairs(f and f.List or {}) do
-		if r:IsShown() then
+		-- "Pick one way", the ways' first line: on the row it heads the ways of (D11).
+		if r:IsShown() and r.psMeasure then
+			out[#out].pick = plain(r.Text:GetText())
+		elseif r:IsShown() then
 			out[#out + 1] = { text = plain(r.Text:GetText()), sub = r.Sub:IsShown() and plain(r.Sub:GetText()) or false,
 				on = (r.psDot and r.psDot:IsShown()) or (tostring(r.Icon:GetTexture() or ""):find("icon%-goto$") ~= nil),
 				icon = tostring(r.Icon:GetTexture() or ""):match("([^\\\\/]+)$") or false, button = r.psButton and r.psButton:IsShown() and r.psButton.Label:GetText() or false,
@@ -108,7 +111,7 @@ emit({ rows = rows("areas"), shown = GF.RegionFrame("areas"):IsShown() })`);
 	assert.equal(out.shown, true);
 	const r = out.rows;
 	assert.equal(r.length, 4, 'the action row and three areas (five eligible)');
-	assert.deepEqual([r[0].text, r[0].x, r[0].button], ['Mine Copper and Tin until 50  23/50', 0, false], 'the step\'s own words, not "Raise Mining"');
+	assert.deepEqual([r[0].text, r[0].x, r[0].button], ['Mine Copper and Tin', 0, false], 'the step\'s own words without "until 50" (the count column says it), not "Raise Mining"');
 	assert.ok(!r.some((a) => /^(Mine|Gather|Kill and skin) it$/.test(a.text)), 'no way row: gathering is the only way');
 	assert.deepEqual(r.slice(1).map((a) => [a.text, a.sub, a.on, a.button, a.x, a.area]), [
 		['Red Cloud Mesa  Best', '~12 veins  ·  you\'re here', true, 'Guide me', 16, 3],
@@ -141,7 +144,7 @@ test('none safe yet: the action row says from which level ("Safe Copper Ore area
 	const out = run('w.setLevel(2); AREAS = { verb = "mine", list = {}, safeFrom = 6 }', `at(1)
 emit(rows("areas"))`);
 	assert.equal(out.length, 1);
-	assert.deepEqual([out[0].text, out[0].sub, out[0].button], ['Mine Copper and Tin until 50  23/50', 'Safe Copper Ore area from level 6', false]);
+	assert.deepEqual([out[0].text, out[0].sub, out[0].button], ['Mine Copper and Tin', 'Safe Copper Ore area from level 6', false]);
 });
 
 test('mined out: "Try <Area> next" first, saying the pick is mined out; its Guide me picks the next; open ground reads "Try near X, Zone, next"', () => {
@@ -173,7 +176,7 @@ cs[2].area, cs[2].map, cs[2].near = "Red Cloud Mesa", 1412, nil
 cs[3].area, cs[3].map, cs[3].near = "Bloodhoof Village", 1412, true
 Polestar.Fire("AREA_CHANGED"); stub.advance(0.5); GF.Layout(); stub.advance(0.5)
 emit({ herbs = herbs, skins = rows("areas") })`);
-	assert.match(out.herbs[0].text, /^Mine Copper and Tin until 50/, 'the action row: the step\'s own words');
+	assert.equal(out.herbs[0].text, 'Mine Copper and Tin', 'the action row: the step\'s own words');
 	assert.deepEqual([out.herbs[1].text, out.herbs[1].sub], ['Try Valley of Trials next', 'Near Razor Hill, Durotar, is picked clean for now']);
 	assert.deepEqual([out.herbs[2].text, out.herbs[2].sub], ['Valley of Trials', '~14 herbs  ·  2 min away'], 'one area: no Best mark');
 	assert.ok(!out.herbs.concat(out.skins).some((a) => /^(Gather it|Kill and skin it)$/.test(a.text)), 'no way row');
@@ -205,7 +208,7 @@ Polestar.Materials.SetWay("test/smithing", 2835, "buy"); stub.advance(0.5); Pole
 emit({ mine = mine, buy = rows("get") })`);
 	const m = out.mine;
 	assert.match(m[0].text, /^Get 40 Rough Stone/);
-	assert.equal(m[0].sub, 'Pick one way:');
+	assert.deepEqual([m[0].sub, m[0].pick], [false, 'Pick one way'], 'the ways\' first line, not a second line under the item');
 	assert.deepEqual([m[1].text, m[1].on, m[1].button, m[1].icon], ['Mine it', true, false, 'ring'], 'an option: the radio mark, no button over its areas');
 	assert.deepEqual(m.slice(2, 5).map((a) => a.text), ['Red Cloud Mesa  Best', 'Near Bael\'dun Digsite, Mulgore', 'The Golden Plains']);
 	assert.equal(m[5].text, 'Buy it at the Auction House');
@@ -239,7 +242,7 @@ local function tip(r)
 end
 local function rowsOf(id)
 	local out = {}
-	for _, r in ipairs(GF.RegionFrame(id).List) do if r:IsShown() then out[#out + 1] = r end end
+	for _, r in ipairs(GF.RegionFrame(id).List) do if r:IsShown() and not r.psMeasure then out[#out + 1] = r end end
 	return out
 end
 at(1)
