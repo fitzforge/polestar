@@ -295,16 +295,16 @@ end
 local r = { reported = status() }
 w.moveTo(1453, 62.8, 75.03, 96.2)
 r.arrived = status()
-w.merchant(1257)
+w.merchant(1257, { goods = { 17030 } })
 r.open = status()
 w.close()
 w.addItem(17030, 1)
 r.closed = status()
-w.merchant(5001) -- a vendor from the fixture, not Keldric
+w.merchant(5001) -- a vendor from the fixture that sells no Ankh
 w.addItem(17030, 1)
 r.wrong = status()
 w.close()
-w.merchant(1257)
+w.merchant(5001, { goods = { 17030 } }) -- another vendor that sells Ankh
 w.addItem(17030, 1)
 r.bought = status()
 w.close()

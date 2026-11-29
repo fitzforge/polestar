@@ -80,7 +80,7 @@ local function act(i, g, r)
 	-- An auction goal: bought at the Auction House, a bag count as a buy is.
 	elseif (t == "collect" or t == "buy" or t == "auction") and g.item then
 		if r.fresh then
-			if t == "buy" then w.merchant(r.npc)
+			if t == "buy" then w.merchant(r.npc, { goods = { g.item } })
 			elseif r.npc then w.gossip(r.npc)
 			else stub.fire("LOOT_OPENED") end
 		end

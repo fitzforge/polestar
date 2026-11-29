@@ -9825,17 +9825,33 @@ function Own.visitFreshGoals(visit)
 	useActive()
 end
 
+-- A purchase counts at any merchant that sells the item (Own.noteMerchantGoods
+-- marks it sold); a gift only from its giver.
 function Own.startFreshWindow(kind, source)
 	local items = {}
 	Own.visitFreshGoals(function(tab, _, _, goal)
-		if (kind == "vendor" and goal.t == "buy" and goal.npc == source)
+		if (kind == "vendor" and goal.t == "buy")
 			or (kind == "talk" and goal.t == "collect" and goal.npc == source)
 			or (kind == "loot" and goal.t == "collect" and not goal.npc)
 			or (kind == "craft" and goal.t == "craft" and goal.spell == source) then
-			items[goal] = { tab = tab, count = Compat().GetItemCount(goal.item) }
+			items[goal] = { tab = tab, count = Compat().GetItemCount(goal.item), sold = kind ~= "vendor" or nil }
 		end
 	end)
 	return next(items) and items or nil
+end
+
+-- The merchant's list can fill in after MERCHANT_SHOW (MERCHANT_UPDATE), so it
+-- is read again while the window is open; an item once listed stays sold.
+function Own.noteMerchantGoods(items)
+	if not (items and GetMerchantNumItems and GetMerchantItemID) then return end
+	local listed = {}
+	for i = 1, GetMerchantNumItems() or 0 do
+		local id = GetMerchantItemID(i)
+		if id then listed[id] = true end
+	end
+	for goal, entry in pairs(items) do
+		if listed[goal.item] then entry.sold = true end
+	end
 end
 
 function Own.checkFreshWindow(items, pendingCast)
@@ -9843,7 +9859,8 @@ function Own.checkFreshWindow(items, pendingCast)
 	local hit = false
 	Own.visitFreshGoals(function(tab, s, g, goal)
 		local entry = items[goal]
-		if entry and entry.tab == tab and (entry.rose or Compat().GetItemCount(goal.item) > entry.count) then
+		if entry and entry.tab == tab and entry.sold
+			and (entry.rose or Compat().GetItemCount(goal.item) > entry.count) then
 			if pendingCast then
 				entry.rose = true
 			else
@@ -18599,6 +18616,7 @@ local function onNpcFrame(kind)
 	local npc = Compat().GetNpcID("npc")
 	if npc ~= openNpc or kind ~= openKind then
 		Own.freshNpc = npc and (kind == "talk" or kind == "vendor") and Own.startFreshWindow(kind, npc) or nil
+		if kind == "vendor" then Own.noteMerchantGoods(Own.freshNpc) end
 	end
 	openNpc, openKind = npc, kind
 	if player and kind ~= "talk" then
@@ -18915,6 +18933,9 @@ end)
 ns.RegisterEvent("TRAINER_UPDATE", function() Own.trainerChecked() end)
 ns.RegisterEvent("LEARNED_SPELL_IN_SKILL_LINE", function() Own.trainerLearned() end)
 ns.RegisterEvent("MERCHANT_SHOW", function() onNpcFrame("vendor") end)
+ns.RegisterEvent("MERCHANT_UPDATE", function()
+	if openKind == "vendor" then Own.noteMerchantGoods(Own.freshNpc) end
+end)
 
 -- The NPC whose window just closed, for an act the client reports after it
 -- (Own.talkAct).
@@ -18922,6 +18943,7 @@ local function onNpcFrameClosed()
 	-- The count may already be visible even if BAG_UPDATE_DELAYED trails the
 	-- close event. Only a gift keeps its opening count after the frame closes.
 	if openNpc then
+		if openKind == "vendor" then Own.noteMerchantGoods(Own.freshNpc) end
 		Own.checkFreshWindow(Own.freshNpc)
 		if openKind ~= "talk" then Own.freshNpc = nil end
 	end
@@ -18942,6 +18964,7 @@ ns.RegisterEvent("LOOT_CLOSED", function()
 	Own.freshLoot = nil
 end)
 ns.RegisterEvent("BAG_UPDATE_DELAYED", function()
+	if openKind == "vendor" then Own.noteMerchantGoods(Own.freshNpc) end
 	if Own.recentNpc() then Own.checkFreshWindow(Own.freshNpc) else Own.freshNpc = nil end
 	Own.checkFreshWindow(Own.freshLoot)
 	if Own.freshCast then Own.checkFreshWindow(Own.freshCast.items, true) end
