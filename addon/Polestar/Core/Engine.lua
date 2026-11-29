@@ -3349,7 +3349,7 @@ local function pickFor(goal)
 	for i, c in ipairs(goal.candidates) do
 		local usable = Guides.CandidateMatches(c, player)
 		-- Another race's starting area is never theirs (Main, try12.1: a level 3 Tauren was offered the Valley of Trials).
-		if usable and areaGoal and not Own.starterHome(c) then usable = false end
+		if usable and areaGoal and not Own.starterHome(c, here, hc, hx, hy) then usable = false end
 		if usable and (loopGoal or areaGoal) and Own.loopLevel(c) > level then
 			local l = Own.loopLevel(c)
 			if not safeFrom or l < safeFrom then safeFrom, safeMap = l, c.map end
@@ -3697,16 +3697,25 @@ Own.LOOP_KEEP = 0.5
 Own.STARTER_BAND, Own.AREA_HOME = 5, 0.5
 -- The starting zones by race (UnitRace's race file, Guides.NormRace): a `starter` area there is only for its races,
 -- whatever their faction's `only` says (the builder marks every area of a starting zone `starter`). Skyborne leave
--- Zephras Isle for the Night Elves' and the Tauren's homes (classrewards' `starts`), their side's `only` picking one.
--- A starting zone not listed keeps its `only`.
+-- Zephras Isle for the Night Elves' and the Tauren's homes (classrewards' `starts`), their side's `only` picking one:
+-- a second home ("second"), its starter areas theirs only once they are in that zone or within SECOND_HOME yards of
+-- the area on its continent (Main, try12.1: a low Skyborne is never sent across the sea; Zephras Isle's own areas,
+-- else the "No safe … yet" line). A starting zone not listed keeps its `only`.
 Own.STARTER_ZONES = {
-	[1429] = { human = true }, [1426] = { dwarf = true, gnome = true }, [1438] = { nightelf = true, skyborne = true },
-	[1411] = { orc = true, troll = true }, [1412] = { tauren = true, skyborne = true }, [1420] = { undead = true },
+	[1429] = { human = true }, [1426] = { dwarf = true, gnome = true }, [1438] = { nightelf = true, skyborne = "second" },
+	[1411] = { orc = true, troll = true }, [1412] = { tauren = true, skyborne = "second" }, [1420] = { undead = true },
 	[2521] = { skyborne = true },
 }
-function Own.starterHome(c)
+Own.SECOND_HOME = 1000
+-- here: the player's point (ns.PlayerPoint); hc, hx, hy: their world position.
+function Own.starterHome(c, here, hc, hx, hy)
 	local races = c.starter and Own.STARTER_ZONES[c.map]
-	return not races or races[Guides.NormRace(player.race)] == true
+	if not races then return true end
+	local home = races[Guides.NormRace(player.race)]
+	if home ~= "second" then return home == true end
+	if here and here.map == c.map then return true end
+	local w = Own.areaWorld(c)
+	return (w and hc == w.c and hx and (w.mx - hx) ^ 2 + (w.my - hy) ^ 2 <= Own.SECOND_HOME ^ 2) or false
 end
 Own.AREA_BORDER, Own.AREA_ENTRY_MOVE, Own.AREA_INSET, Own.AREA_NEAR = 15, 150, 8, 150
 Own.AREA_IDLE, Own.AREA_IDLE_MIN, Own.AREA_IDLE_MAX = 0.6, 150, 420

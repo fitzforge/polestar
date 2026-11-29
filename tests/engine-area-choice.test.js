@@ -128,6 +128,18 @@ test('another race\'s starting area is never offered, even standing in it and on
 	assert.deepEqual(home.names, [], 'an Orc never gets the Tauren\'s Red Cloud Mesa');
 });
 
+test('a Skyborne gets the Tauren\'s Red Cloud Mesa only once in Mulgore: on Zephras Isle, its own areas or none', () => {
+	// Main, try12.1: a low Skyborne is never sent across the sea to its second home's starting areas.
+	const ZEPHRAS = `w.addMap(2521, { name = "Zephras Isle", c = 1, left = 20000, right = 15000, top = 20000, bottom = 15000 })`;
+	const SHRINE = withMiddle(area(2521, 'Shrine of Akir', 1, box(40, 40, 60, 60), ', starter = true'));
+	const isle = engine([RED_CLOUD], { level: 5, at: [1412, 45, 84], race: 'Skyborne' }, 'emit(choices())', `${ZEPHRAS}\nw.moveTo(2521, 50, 50)`);
+	const own = engine([RED_CLOUD, SHRINE], { level: 5, at: [1412, 45, 84], race: 'Skyborne' }, 'emit(choices())', `${ZEPHRAS}\nw.moveTo(2521, 50, 50)`);
+	const mulgore = engine([RED_CLOUD], { level: 5, at: [1412, 45, 84], race: 'Skyborne' }, 'emit(choices())', ZEPHRAS);
+	assert.deepEqual(isle.names, [], 'on Zephras Isle: not Red Cloud Mesa (the window says no safe area yet)');
+	assert.deepEqual(own.names, ['Shrine of Akir'], 'Zephras Isle\'s own area');
+	assert.deepEqual(mulgore.names, ['Red Cloud Mesa'], 'standing in Mulgore: Red Cloud Mesa');
+});
+
 test('a level 3 Tauren is never offered another continent\'s starting area (Deathknell by zeppelin), only its other areas', () => {
 	const DEATHKNELL = withMiddle(area(1420, 'Deathknell', 1, box(30, 60, 40, 70), ', starter = true'));
 	const BRILL = withMiddle(area(1420, 'Brill', 1, box(55, 50, 65, 60)));
