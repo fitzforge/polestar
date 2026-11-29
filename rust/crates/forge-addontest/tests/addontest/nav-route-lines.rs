@@ -505,8 +505,9 @@ fn the_minimap_line_s_driver_runs_only_while_the_line_animates_a_still_route_cos
 		local runs, script = 0, driver.scripts.OnUpdate
 		driver.scripts.OnUpdate = function(...) runs = runs + 1; return script(...) end
 		local S, draws = Polestar.RouteStrokes, 0
-		local layout = S.Minimap
+		local layout, flow = S.Minimap, S.Flow
 		S.Minimap = function(...) draws = draws + 1; return layout(...) end
+		S.Flow = function(...) draws = draws + 1; return flow(...) end
 		local function count(fn, seconds)
 			runs, draws = 0, 0
 			fn()
@@ -542,6 +543,82 @@ fn the_minimap_line_s_driver_runs_only_while_the_line_animates_a_still_route_cos
 	assert!(n("sparkle", "runs") >= 19.0, "the sparkles draw: {out}");
 	assert!(n("drawIn", "runs") >= 7.0 && n("drawIn", "draws") >= 1.0, "the draw-in runs: {out}");
 	assert_eq!(n("afterDrawIn", "runs"), 0.0, "and the driver sleeps once it is over: {out}");
+}
+
+// The flowing dots' tick only moves them: the minimap's layout keeps the walk's segments on its face, and a tick
+// lays the dots along them at the new phase, the strokes around them copied as they were. No layout, no
+// position read, and the strokes are the same a full layout at that moment draws.
+#[test]
+fn a_flow_tick_moves_the_dots_along_the_kept_layout_the_same_strokes_a_full_layout_draws_with_no_layout_or_read() {
+	let out = painted(
+		r#"
+		Polestar.Set("nav.travel", false)
+		Polestar.Set("ui.reduceMotion", false)
+		nav.viewRadius = 200
+		nav.place(0, 0)
+		target(0, -600)
+		local walk = {}
+		for i = 0, 30 do walk[#walk + 1] = { 0, 40 * math.sin(i / 6), -i * 5 } end
+		local geom = { legs = {
+			{ kind = "walk", pts = walk, current = true },
+			{ kind = "flight", pts = { { 0, walk[#walk][2], -150 }, { 0, 100, -100 } } },
+			{ kind = "walk", pts = { { 0, 100, -100 }, { 0, 60, -40 }, { 0, 80, 0 } } },
+		} }
+		N.GetRouteGeometry = function() return geom end
+		Polestar.Fire("NAV_ROUTE_GEOMETRY")
+		stub.advance(1)                       -- past the new route's draw-in
+		local S, layouts, reads = Polestar.RouteStrokes, 0, 0
+		local layout = S.Minimap
+		S.Minimap = function(...) layouts = layouts + 1; return layout(...) end
+		local C = Polestar.Compat
+		local position = C.GetPlayerWorldPosition
+		C.GetPlayerWorldPosition = function(...)
+			if (debug.getinfo(2, "S").source or ""):match("RouteLines%.lua$") then reads = reads + 1 end
+			return position(...)
+		end
+		local buf = R.GetStrokes("minimap")
+		-- A dot by its centre (one on a bend may be laid along either segment: the same round dot).
+		local function snapshot()
+			local t = {}
+			for i = 1, buf.n do
+				local dot = buf.dot[i]
+				local x1, y1, x2, y2 = buf.x1[i], buf.y1[i], buf.x2[i], buf.y2[i]
+				if dot then x1, y1, x2, y2 = (x1 + x2) / 2, (y1 + y2) / 2, 0, 0 end
+				t[i] = { x1, y1, x2, y2, dot and 0 or buf.ux[i], dot and 0 or buf.uy[i], buf.width[i], buf.under[i], buf.alpha[i], dot, buf.color[i] == buf.color[1] }
+			end
+			return t
+		end
+		local function firstDot()
+			for i = 1, buf.n do if buf.dot[i] then return buf.x1[i], buf.y1[i] end end
+		end
+		local x0, y0 = firstDot()
+		-- 20 flow ticks, each step a whole tick (stub.advance's last step of a longer span can fall short of
+		-- the 20 Hz interval and leave the dots a tick behind the clock).
+		for _ = 1, 20 do stub.advance(0.05) end
+		local r = { layouts = layouts, reads = reads, n = buf.n }
+		local x1, y1 = firstDot()
+		r.moved = x1 ~= x0 or y1 ~= y0
+		local flowed = snapshot()
+		Polestar.Fire("NAV_ROUTE_GEOMETRY")   -- a full layout at the same moment
+		local full = snapshot()
+		r.same, r.flowed, r.full = true, #flowed, #full
+		for i = 1, math.max(#flowed, #full) do
+			local a, b = flowed[i], full[i]
+			if not (a and b) then r.same = false break end
+			for k = 1, #a do
+				local d = type(a[k]) == "number" and math.abs(a[k] - b[k]) > 0.01 or type(a[k]) ~= "number" and a[k] ~= b[k]
+				if d then r.same = false; r.at = { i, k, a[k], b[k] } break end
+			end
+		end
+		local dots, still = 0, 0
+		for i = 1, buf.n do if buf.dot[i] then dots = dots + 1 else still = still + 1 end end
+		r.dots, r.still = dots, still
+		emit(r)"#,
+	);
+	assert!(f(&out["dots"]) > 5.0 && f(&out["still"]) > 0.0, "dots and the flight's strokes on the minimap: {out}");
+	assert_eq!((out["layouts"].clone(), out["reads"].clone()), (json!(0), json!(0)), "a second of flow: no layout, no position read: {out}");
+	assert_eq!(out["moved"], true, "the dots moved: {out}");
+	assert_eq!(out["same"], true, "the strokes a full layout draws at that moment: {out}");
 }
 
 #[test]

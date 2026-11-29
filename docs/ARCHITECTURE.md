@@ -5233,6 +5233,11 @@ permission; `addon/Polestar_Nav/CREDITS.md`).
   on each frame the minimap's view changes (`Pins.WatchMinimapView`) and on
   route, setting and theme changes; its driver runs only while the line
   moves on its own (flowing dots 20 Hz, sparkles and the draw-in 30 Hz).
+  A flowing-dots tick reads and projects nothing: the layout keeps the
+  walk's segments on the minimap's face (`Strokes.Flow`), and the tick lays
+  the dots along them at the new phase, the other strokes copied, setting a
+  line's ends only where they moved; the sparkles' ticks draw from the view
+  Pins last handed over.
   The walk being walked starts at the
   player (the nearest point ahead within 60 yd; progress only moves on).
   Colours are Theme tokens per kind, as the travel pins': walk `arrow`,
