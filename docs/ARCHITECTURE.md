@@ -6608,7 +6608,7 @@ to fill instead of growing a new tree (0.4.1 emptied the pool at every rest),
 the newest of the others stay, and decoded clusters, the
 decoder's scratch and the kept endpoint trees stay for the
 next search (a walk from nearby reads the same clusters: 0.3.1 decoded them
-again for every search); after `Path.restSeconds` (60) with no search `Idle`
+again for every search); after `Path.restSeconds` (300: five minutes) with no search `Idle`
 drops them, except the one `Path.SurfacesAt` reads (the player's floor, until
 `Path.ReleaseSurfaces`). The search scratch (the abstract A*'s tables, keyed
 by entrance ids, the heap and the grid trees: a finished search's or
