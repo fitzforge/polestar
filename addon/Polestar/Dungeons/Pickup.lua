@@ -10,11 +10,17 @@
 --       (Dungeons.OFFER_MARGIN) waits for its level less one, as `later`;
 --       without it (the pick-up guide, however it is opened) every quest the
 --       game gives now or by the dungeon's lowest level.
---       plan = { dungeon, take = { { quest, rec, giver, pre = { rec, ... } } }, carried = { quest, ... }, fetch = { { quest, rec, giver, fetch = true } },
+--       plan = { dungeon, take = { { quest, rec, giver, pre = { rec, ... }, way } }, carried = { quest, ... }, fetch = { { quest, rec, giver, fetch = true } },
 --         done = n, later = n, waiting = { { quest, level, needs = rec | nil } }, closedBy = { [questId] = { questId } },
 --         skipped = { { quest, by } }: quests left out because the player skipped them (`by`: the quest id they
 --         skipped, the quest itself or one of its chain: Engine.SkipQuest), none of them in `take`,
 --         breadcrumbs = { { id, targets = { questId }, detour = seconds | nil, far, sea, taken } } | nil }
+--       way: { to, from, item, saves } when the quest's reward is the item a walk-in portal into the entrance's
+--       zone asks for (Gnomer-gooooone!'s Goblin Transponder: Scooty's pad from Booty Bay to Gnomeregan, #2156);
+--       the guide then does it whole (accept, objectives, turn-in) after its prerequisites, before the way
+--       in, so the route in takes the pad; its accept says "Get the <item> for the pad to <to>", and its
+--       prerequisites' "Unlocks a teleport to <to> from <from>" (not "Needed for"), with "Saves about N min."
+--       when the pad saves 3 minutes or more on the way from where the player stands (`saves`, seconds).
 --       take: quests that apply (faction, race, class), not done, not in the log,
 --       not closed for good (one of the page's `closedBy` done or in the log:
 --       a breadcrumb whose quest is taken, as Klockmort's Essentials once
@@ -840,6 +846,36 @@ local function moneyOnly(pq, rec)
 	return true
 end
 
+-- The walk-in portal into the entrance's zone that page quest pq's reward lets the player take (a portal of
+-- Nav/Travel.lua's that asks for an item): Gnomer-gooooone!'s Goblin Transponder opens Scooty's pad from Booty
+-- Bay to Gnomeregan's Train Depot for the Horde (#2156). The pick-up guide then does that quest whole, its
+-- turn-in too, before the trip, so the route in takes the pad. `saves`: the seconds the pad saves on the way
+-- from `from` to the entrance (the way without it, less the way to the pad, its ride and the way on), when
+-- that is WAY_SAVES or more. -> { to, from, item, saves } (names, seconds | nil) | nil
+local WAY_SAVES = 180
+local function wayPortal(pq, d, from)
+	local e = d and d.entrance
+	local items = type(pq.rewards) == "table" and pq.rewards.items
+	local T = ns.Nav and ns.Nav.travel
+	if not (located(e) and type(items) == "table" and T and ns.Nav.GetTravelData) then return nil end
+	for _, t in ipairs(ns.Nav.GetTravelData().portals or {}) do
+		if t.item and t.b and t.b.map == e.map then
+			for _, it in ipairs(items) do
+				if it.id == t.item and not it.choice then
+					local saves
+					local travel = LK().Travel
+					local there = { map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil }
+					local direct = from and travel(from, there)
+					local to, on = direct and travel(from, t.a), direct and travel(t.b, there)
+					if to and on and direct - (to + (t.seconds or 5) + on) >= WAY_SAVES then saves = direct - (to + (t.seconds or 5) + on) end
+					return { to = T.PlaceName(t.b) or t.name, from = T.PlaceName(t.a) or "", item = it.name or "", saves = saves }
+				end
+			end
+		end
+	end
+	return nil
+end
+
 -- The items quest record `rec` asks for that an object at giver point g
 -- gives (Lookup.QuestStep's collect goals from an object, within AT_GIVER
 -- yards of the giver): Blueleaf Tubers' crate, owner's manual and command
@@ -1003,7 +1039,7 @@ function Dungeons.PickupPlan(key, offer)
 					wait(pq, max(waitOn.minLevel, (rec and rec.minLevel) or pq.minLevel or 1), waitOn)
 				elseif ok then
 					pre = withBreadcrumbs(pq, rec, pre, onPage, from, p, plan.closedBy)
-					plan.take[#plan.take + 1] = { quest = pq, rec = rec, giver = giver, pre = pre }
+					plan.take[#plan.take + 1] = { quest = pq, rec = rec, giver = giver, pre = pre, way = rec and wayPortal(pq, d, from) or nil }
 					chosen[pq.id] = true
 					for _, r in ipairs(pre) do chosen[r.id] = true end
 				end
@@ -1643,7 +1679,7 @@ function Dungeons.OutsideWork(plan)
 					chain = { n = n, of = math.max(n, of) }, opens = t.quest.id }
 			end
 		end
-		work(t.rec or C.Quest(t.quest.id), true, t.giver)
+		if not t.way then work(t.rec or C.Quest(t.quest.id), true, t.giver) end
 	end
 	for _, pq in ipairs(plan.carried or {}) do
 		if not (ns.Compat.IsQuestReadyForTurnIn and ns.Compat.IsQuestReadyForTurnIn(pq.id)) then
@@ -1726,7 +1762,15 @@ local function stopsOf(plan, from, outside)
 	for _, t in ipairs(plan.take) do
 		local prev
 		local deps = {}
-		for _, r in ipairs(t.pre) do
+		-- A quest whose reward opens a portal to the entrance (t.way) is done whole, after its prerequisites:
+		-- accept, objectives and turn-in, like them.
+		local list = t.pre
+		if t.way then
+			list = {}
+			for i, r in ipairs(t.pre) do list[i] = r end
+			list[#list + 1] = t.rec
+		end
+		for _, r in ipairs(list) do
 			local k = "q" .. r.id
 			if not byKey[k] then
 				-- A quest an item starts begins where the item drops (#1380).
@@ -1749,10 +1793,12 @@ local function stopsOf(plan, from, outside)
 			prev = byKey[k]
 			deps[#deps + 1] = k
 		end
-		local g = t.giver
-		local dropKey = dropStops(g, t.quest)
-		if dropKey then deps[#deps + 1] = dropKey end
-		takeKey[t.quest.id] = giverStop(g, deps, t)
+		if not t.way then
+			local g = t.giver
+			local dropKey = dropStops(g, t.quest)
+			if dropKey then deps[#deps + 1] = dropKey end
+			takeKey[t.quest.id] = giverStop(g, deps, t)
+		end
 	end
 	-- A carried quest's items at its giver (plan.fetch, #4042): a stop there.
 	for _, t in ipairs(plan.fetch or {}) do giverStop(t.giver, {}, t) end
@@ -2067,6 +2113,9 @@ local function route(key, plan, outside)
 	local pre = { n = 0, seconds = 0 }
 	local last
 	local NEXT = { a = { o = true, t = true }, o = { t = true } }
+	-- The quests done for a portal to the entrance (plan.take's `way`), by id.
+	local ways = {}
+	for _, t in ipairs(plan.take) do if t.way then ways[t.quest.id] = t.way end end
 	for _, i in ipairs(order) do
 		local s = stops[i]
 		if s.kind == "giver" then
@@ -2124,7 +2173,23 @@ local function route(key, plan, outside)
 				-- Why the step is in a dungeon's guide: the page quests it opens (a
 				-- breadcrumb: leads to), so a quest out in the world is not a mystery
 				-- (Rear Guard Patrol before the Ruins of Lordaeron's The Wrath of Rath'mael).
-				Dungeons.MarkOpens({ goals = goals }, r.id, s.opens, by ~= nil)
+				-- A quest done for a portal to the entrance, and those before it, say
+				-- that instead: the shortcut is why they are there (Gnomeregan's pad).
+				local way = ways[r.id]
+				for _, q in ipairs(way and {} or s.opens or {}) do way = way or ways[q.id] end
+				if way then
+					-- The errand's line says how much the pad saves from here, when it is worth saying (wayPortal).
+					local text = ways[r.id] and format(L["Get the %s for the pad to %s"], way.item, way.to)
+						or way.saves and format(L["Unlocks a teleport to %s from %s. Saves about %d min."], way.to, way.from, math.floor(way.saves / 60 + 0.5))
+						or format(L["Unlocks a teleport to %s from %s"], way.to, way.from)
+					local target = goals[1]
+					for _, g in ipairs(goals) do
+						if g.t == "accept" and g.quest == r.id then target = g; break end
+					end
+					if target then target.note = target.note and (text .. " " .. target.note) or text end
+				else
+					Dungeons.MarkOpens({ goals = goals }, r.id, s.opens, by ~= nil)
+				end
 			end
 			last = s.kind ~= "whole" and u or nil
 		end

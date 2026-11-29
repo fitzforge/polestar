@@ -3954,3 +3954,97 @@ emit({{ hand = hand, unfinished = unfinished, steps = steps, event = event }})"#
 	let odd = run(&own, &script(&format!("{{ {fire}, {vial}, {unknown} }}")), Opts { at: Some(BARRENS), ..Default::default() }).remove(0);
 	assert_eq!(odd["unfinished"], json!([90603]), "an open line the Codex does not know still leaves it unfinished");
 }
+
+// Discord (Horde players, 29 Nov): under-levelled Horde reach Gnomeregan by Scooty's pad in Booty Bay, which takes a
+// player carrying the Goblin Transponder (Gnomer-gooooone!'s reward) to the Train Depot (#2156: the arrow takes the
+// pad once the item is in the bags). The pick-up guide took Gnomer-gooooone! like any page quest, an accept handed
+// in after the run, so the Transponder never came before the trip. A page quest whose reward is the item a walk-in
+// portal into the entrance's zone asks for is now done whole before the way in (accept, Scooty's calibration,
+// turn-in), after its errand, and both say why. Fixture: a Gnomeregan stand-in for Shadowfang Keep, Sovik in the
+// Undercity giving the errand to Scooty in the Barrens, whose quest rewards item 9173; a portal from Ratchet into
+// Silverpine asks for it. The travel estimate: 1500 s into Silverpine from elsewhere (the way without the pad), 400 s
+// into the Barrens, 30 s and 20 s within each: the pad saves 1500 - (400 + 5 + 30) s, about 18 minutes.
+const PAD: &str = r#"
+Polestar.Nav = Polestar.Nav or {}
+Polestar.Nav.travel = Polestar.Nav.travel or { PlaceName = function(p) return p.name end }
+Polestar.Nav.GetTravelData = function()
+	return { portals = { { id = "pad", kind = "portal", name = "Shadowfang Keep", item = 9173, seconds = 5,
+		a = { name = "Ratchet", map = 1413, x = 62, y = 39 }, b = { name = "Shadowfang Keep", map = 1421, x = 45, y = 67 } } } }
+end
+Polestar.Nav.EstimateTravel = function(a, b)
+	a = a or Polestar.PlayerPoint()
+	if b.map == 1421 then return a.map == 1421 and 30 or 1500 end
+	if b.map == 1413 then return a.map == 1413 and 20 or 400 end
+	return 300
+end"#;
+
+fn transponder_pack() -> CodexPack {
+	let (mut c, mut i) = fixture_parts();
+	let npc = |id: i32, name: &str, map: i32, x: i32, y: i32| {
+		json!({ "id": id, "name": name, "level": 30, "levelMax": null, "faction": "H", "rare": false, "elite": false, "boss": false,
+			"instance": null, "roles": [], "spawns": [{ "map": map, "x": x, "y": y, "f": "e" }] })
+	};
+	c["npcs"]["90831"] = npc(90831, "Sovik", 1458, 60, 40);
+	c["npcs"]["90832"] = npc(90832, "Scooty", 1413, 62, 38);
+	c["items"]["9173"] = json!({ "id": 9173, "name": "Goblin Transponder", "quality": 1 });
+	c["quests"]["90830"] = json!({
+		"id": 90830, "title": "Chief Engineer Scooty", "level": 35, "minLevel": 20, "faction": "H", "races": null, "classes": null,
+		"start": { "npc": [90831], "object": [], "item": [] }, "end": { "npc": [90832], "object": [] },
+		"objectives": [], "pre": [], "zone": 1458, "rewards": [], "choices": [], "preAny": [],
+	});
+	c["quests"]["90833"] = json!({
+		"id": 90833, "title": "Gnomer-gooooone!", "level": 35, "minLevel": 20, "faction": "H", "races": null, "classes": null,
+		"start": { "npc": [90832], "object": [], "item": [] }, "end": { "npc": [90832], "object": [] },
+		"objectives": [{ "type": "talk", "id": 90832, "count": 1, "text": "Scooty" }],
+		"pre": [90830], "zone": 1413, "rewards": [9173], "choices": [], "preAny": [90830],
+	});
+	i["forever"]["quests"]["90833"] = json!({ "area": 209 });
+	pack_of(&c, &i)
+}
+
+const PAD_SCRIPT: &str = r#"
+local plan = D.PickupPlan("{KEY}")
+local way = false
+for _, t in ipairs(plan.take) do if t.quest.id == 90833 then way = t.way or "none" end end
+local def = D.PickupGuide("{KEY}")
+local rows = {}
+for i, s in ipairs(def and def.steps or {}) do
+	for _, g in ipairs(s.goals) do
+		if g.quest == 90830 or g.quest == 90833 then rows[#rows + 1] = i .. " " .. g.t .. ":" .. g.quest .. (g.note and (" | " .. g.note) or "") end
+	end
+end
+emit({ way = way, rows = rows, steps = def and #def.steps or 0 })"#;
+
+#[test]
+fn the_goblin_transponder_quest_is_done_whole_before_the_way_in_its_errand_first_both_saying_why() {
+	let pack = transponder_pack();
+	let with_pad = run(&pack, &k(&format!("{PAD}\n{PAD_SCRIPT}")), Opts::default()).remove(0);
+	let show = serde_json::to_string(&with_pad).unwrap();
+	assert_eq!(with_pad["way"], json!({ "to": "Shadowfang Keep", "from": "Ratchet", "item": "Goblin Transponder", "saves": 1065 }), "{show}");
+	let rows: Vec<String> = strs(&with_pad["rows"]);
+	let at = |what: &str| rows.iter().position(|r| r.split(' ').nth(1) == Some(what)).unwrap_or_else(|| panic!("{what}: {show}"));
+	assert!(at("accept:90830") < at("turnin:90830") && at("turnin:90830") < at("accept:90833") && at("accept:90833") < at("turnin:90833"), "errand, then the quest whole: {show}");
+	let last = with_pad["steps"].as_i64().unwrap();
+	let step_of = |what: &str| rows[at(what)].split(' ').next().unwrap().parse::<i64>().unwrap();
+	assert!(step_of("turnin:90833") < last, "turned in before the way in (the last step): {show}");
+	assert!(
+		rows[at("accept:90830")].ends_with("Unlocks a teleport to Shadowfang Keep from Ratchet. Saves about 18 min."),
+		"the errand says why, and what it saves (after the guide's head line when it comes first): {show}"
+	);
+	assert!(rows[at("accept:90833")].ends_with("| Get the Goblin Transponder for the pad to Shadowfang Keep"), "the quest says why: {show}");
+	assert!(!show.contains("Needed for"), "the why, not \"Needed for\": {show}");
+
+	// No portal asks for the item: the quest is a pick-up as before, its errand marked "Needed for".
+	let plain = run(&pack, &k(PAD_SCRIPT), Opts::default()).remove(0);
+	let show = serde_json::to_string(&plain).unwrap();
+	assert_eq!(plain["way"], "none", "{show}");
+	assert!(!strs(&plain["rows"]).iter().any(|r| r.contains("turnin:90833")), "handed in after the run: {show}");
+
+	// The Transponder's quest done (the item in the bags): no unlock steps.
+	let done = run(&pack, &k(&format!("{PAD}\n{PAD_SCRIPT}")), Opts { done: vec![1098, 90830, 90833], ..Default::default() }).remove(0);
+	assert!(strs(&done["rows"]).is_empty(), "no unlock steps: {}", serde_json::to_string(&done).unwrap());
+}
+
+fn strs(v: &Value) -> Vec<String> {
+	v.as_array().map(|a| a.iter().map(|x| x.as_str().unwrap_or("").to_string()).collect()).unwrap_or_default()
+}

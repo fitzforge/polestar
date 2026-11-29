@@ -3912,6 +3912,59 @@ fn issue_2156_with_the_goblin_transponder_the_way_to_gnomeregan_from_booty_bay_i
 	assert!(!without.iter().any(|l| l.starts_with("portal|")), "no Goblin Transponder, no Transpolyporter: {}", without.join(", "));
 }
 
+/// The way a level `level` Troll with the flight points `taxi` known is guided from `from` to `to` (uiMap, x, y):
+/// the route's legs, "kind|label", and its seconds; `transponder` puts the Goblin Transponder in the bags.
+fn horde_journey(level: u32, taxi: &str, from: (u32, f64, f64), to: (u32, f64, f64), transponder: bool) -> (Vec<String>, f64) {
+	let script = format!(
+		r#"
+		w.faction = "Horde"
+		w.race, w.raceName = "Troll", "Troll"
+		w.setLevel({level})
+		Polestar.CharState().flags.taxi = {{ {taxi} }}
+		Polestar.CharState().flags.taxiSeen = {{ [0] = true, [1] = true }}
+		{tp}
+		local _, bx, by = C.MapToWorld({fm}, {fx}, {fy})
+		place({fm}, bx, by, nil)
+		N.SetTarget({tm}, {tx}, {ty}, "Target")
+		for _ = 1, 600 do stub.advance(0.05); aim() end
+		local legs, ci = N.GetRoute()
+		local route, total = {{}}, 0
+		for i = ci or 1, legs and #legs or 0 do
+			route[#route + 1] = legs[i].kind .. "|" .. legs[i].label
+			total = total + (legs[i].seconds or 0)
+		end
+		emit({{ route = route, total = total }})"#,
+		tp = if transponder { "w.addItem(9173, 1)" } else { "" },
+		fm = from.0,
+		fx = from.1,
+		fy = from.2,
+		tm = to.0,
+		tx = to.1,
+		ty = to.2,
+	);
+	let out = run(&script, true);
+	(strs(&out["route"]), f(&out["total"]))
+}
+
+/// Discord (Horde players, 29 Nov): under-levelled Horde get to Gnomeregan by Scooty's pad. Gnomeregan's pick-up
+/// guide now gets them the Goblin Transponder first (Sovik in Orgrimmar, then Scooty: dungeons-pickup.rs); with it
+/// in the bags, a level 25 Troll at Sovik (Orgrimmar 75.49,25.36) who knows Kargath is guided by the Grom'gol
+/// zeppelin, the Booty Bay flight and the pad (about 10 minutes), not by Kargath and the walk through the Badlands,
+/// Loch Modan and Dun Morogh (about 29).
+#[test]
+fn with_the_goblin_transponder_a_level_25_horde_in_orgrimmar_goes_to_gnomeregan_by_scootys_pad_not_the_badlands() {
+	skip_unless_ready!();
+	let taxi = "[11] = true, [13] = true, [17] = true, [18] = true, [20] = true, [21] = true, [22] = true, [23] = true, [25] = true, [29] = true";
+	let (sovik, door) = ((1454, 75.49, 25.36), (1426, 24.3, 39.8));
+	let (with, with_s) = horde_journey(25, taxi, sovik, door, true);
+	let (without, without_s) = horde_journey(25, taxi, sovik, door, false);
+	let show = format!("with ({with_s} s): {}\nwithout ({without_s} s): {}", with.join(", "), without.join(", "));
+	assert!(with.iter().any(|l| l == "fly|Fly to Booty Bay") && with.iter().any(|l| l == "portal|Take the portal to Gnomeregan"), "the pad: {show}");
+	assert!(!with.iter().any(|l| l == "fly|Fly to Kargath"), "not the Badlands: {show}");
+	assert!(without.iter().any(|l| l == "fly|Fly to Kargath") && !without.iter().any(|l| l.starts_with("portal|")), "no Transponder: the old way: {show}");
+	assert!(with_s + 900.0 < without_s, "the pad saves over 15 minutes: {show}");
+}
+
 /// #1242 (joshvette001) / #1829 (derschroeb): on the way to the Deeprun Tram in Stormwind, the arrow led up into the
 /// Keep's Royal Gallery. The tram's Stormwind end lies down its building in the Dwarven District, past the door
 /// (66.47,34.03 on the game's map), under the gallery; the walking grid let the walk from the street south of the door
