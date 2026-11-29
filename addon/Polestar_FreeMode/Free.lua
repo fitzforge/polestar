@@ -14,8 +14,9 @@
 --
 --   Free.Build() -> guide def | nil, reason   -- the planner's build
 --   Free.Start() -> true | nil, reason  -- open it in a tab and make it active
---   Free.Stop()                         -- close its tab; the tab the player came
---                                          from (else none) is active again
+--   Free.Stop()                         -- close its tab; the last guide of a pack
+--                                          the player had in front (else none) is
+--                                          active again (the door's Free.IsBackTarget)
 --   Free.Toggle() ; Free.Command(arg)   -- /polestar free [on | off | back | balanced | nearest | xp]
 --   Free.ReturnTitle() -> title | nil   -- the guide Stop hands back to
 --   Free.Pin(questID, on)               -- that quest first, whatever the rule
@@ -26,9 +27,22 @@
 --                                          each { quest, title, travel, xp, tier,
 --                                          score, place }; info.hint; info.why)
 --   Free.Why() -> text | nil            -- why the last plan's first quest is first
+--   Free.Route() -> rows, info          -- the quests in Free mode's order: the
+--                                          last plan's while it is on, else the
+--                                          plan it would make now (kept until what
+--                                          a plan reads moves); info.why
+--   Free.Reasons(rows, i) -> text | nil -- why rows[i] comes where it does
 --   Free.Plan(force?)                   -- plan again now if anything it reads moved
 --   Free.MenuItems() -> { item, ... }   -- the guide window menu's rows
 --   Free.RowItems(questID) -> { item, ... } | nil  -- a quest line's right-click rows
+--   Free.BringBack()                    -- every quest left out is listed again
+--   Free.Quests() -> { row, ... }       -- every quest in the log for the quests
+--                                          page (Page.lua): { quest, title, level,
+--                                          zone, zoneName, ready, group, out, pinned }
+--   Free.Zones() -> { { zone, name, quests }, ... }  -- the zones of those in the loop
+--   Free.LeaveOutZone(zone) ; Free.LeaveOutGroup()   -- the quick actions
+--   Free.Page                           -- the quests page (Page.lua)
+--   Fires FREE_CHANGED when a pin or a left-out quest changes.
 
 local ns = Polestar
 
@@ -57,19 +71,10 @@ local function Engine() return ns.Engine end
 
 ---------------------------------------------------------------------------
 -- Saved: CharState().free = { pin = questID, out = { [questID] = true },
--- from = guideId (the tab Stop goes back to) }
+-- from = guideId (the guide Stop goes back to) }, the door's Free.State
 ---------------------------------------------------------------------------
 
-local function saved()
-	local s = ns.CharState()
-	local f = s.free
-	if type(f) ~= "table" then
-		f = {}
-		s.free = f
-	end
-	if type(f.out) ~= "table" then f.out = {} end
-	return f
-end
+local saved = Free.State
 
 -- The order (setting free.pick, the door's Free.Pick): "balanced" | "near" | "xp".
 local function pick()
@@ -287,7 +292,10 @@ local function questRow(q, from, p, details)
 					if g.fromId then mobs["n" .. g.fromId] = true end
 					if g.fromAlsoId then mobs["n" .. g.fromAlsoId] = true end
 				end
-				if g.t == "turnin" then row.ender = (g.npc and "n" .. g.npc) or (g.object and "o" .. g.object) or nil end
+				if g.t == "turnin" then
+					row.ender = (g.npc and "n" .. g.npc) or (g.object and "o" .. g.object) or nil
+					row.enderName = g.npcName or g.objName
+				end
 			end
 		end
 		row.open, row.mobs = open, mobs
@@ -297,7 +305,8 @@ local function questRow(q, from, p, details)
 end
 
 ---------------------------------------------------------------------------
--- Why the first quest is first (Order.Why), as the card's line
+-- Why a quest comes where it does (Order.Why over it and those after it),
+-- as the step's line and the page's
 ---------------------------------------------------------------------------
 
 local WHY = {
@@ -312,11 +321,37 @@ local WHY = {
 	held = function() return L["kept while you walk"] end,
 }
 
-local function whyText(rows, rule, pin)
+-- rows[i]'s reasons against the quests after it, strongest first:
+-- { { key, text }, ... } (Order.Why's keys: "ready", "xp", ...).
+local function reasonList(rows, i, rule, pin)
+	local rest = {}
+	for k = i, #rows do rest[#rest + 1] = rows[k] end
+	local out = {}
+	for _, e in ipairs(Order.Why(rest, rule, pin)) do out[#out + 1] = { key = e.key, text = WHY[e.key](e.n) } end
+	return out
+end
+
+-- The same as one line: "ready to hand in · most XP for the trip" | nil.
+local function reasons(rows, i, rule, pin)
 	local parts = {}
-	for _, e in ipairs(Order.Why(rows, rule, pin)) do parts[#parts + 1] = WHY[e.key](e.n) end
+	for _, e in ipairs(reasonList(rows, i, rule, pin)) do parts[#parts + 1] = e.text end
 	if #parts == 0 then return nil end
-	return format(L["Why %s first: %s"], rows[1].title, concat(parts, " \194\183 "))
+	return concat(parts, " \194\183 ")
+end
+
+local function whyText(rows, rule, pin)
+	local r = reasons(rows, 1, rule, pin)
+	return r and format(L["Why %s first: %s"], rows[1].title, r) or nil
+end
+
+function Free.Reasons(rows, i)
+	if not (rows and rows[i]) then return nil end
+	return reasons(rows, i, pick(), saved().pin)
+end
+
+function Free.ReasonList(rows, i)
+	if not (rows and rows[i]) then return {} end
+	return reasonList(rows, i, pick(), saved().pin)
 end
 
 ---------------------------------------------------------------------------
@@ -476,6 +511,7 @@ end
 ---------------------------------------------------------------------------
 
 local lastFirst, lastWhy -- the first quest of the last plan (the hold), and why it is first
+local lastRows, lastInfo -- the last plan built: its quests in order (the page's route)
 
 function Free.Steps(from)
 	from = from or ns.PlayerPoint()
@@ -500,10 +536,15 @@ function Free.Steps(from)
 			scanHints()
 		end
 	end
-	for _, r in ipairs(rows) do
+	for i, r in ipairs(rows) do
 		if rule == "xp" and r.rate and r.rate > 0 then
 			local text = format(L["About %s XP a minute"], ns.Thousands(floor(r.rate + 0.5)))
 			r.step.note = r.step.note and (text .. ". " .. r.step.note) or text
+		end
+		-- The first quest's step says why it is first, one line under its header (Engine view `chosen`).
+		if i == 1 then
+			local because = reasons(rows, 1, rule, f.pin)
+			r.step.chosen = because and format(L["Why first: %s"], because) or nil
 		end
 		steps[#steps + 1] = r.step
 	end
@@ -520,6 +561,7 @@ function Free.Build()
 	if not (C and C.Load()) then return nil, "missing" end
 	local steps, info = Free.Steps()
 	lastFirst, lastWhy = info.first, info.why
+	lastRows, lastInfo = info.rows, info
 	return { title = L["Free mode"], steps = steps, category = "Lookup" }
 end
 
@@ -559,6 +601,65 @@ local function signature()
 		parts[#parts + 1] = s
 	end
 	return concat(parts, ",")
+end
+
+-- The quests in Free mode's order for the page. While it is on, the plan the
+-- arrow follows; else the plan Start would make, kept while what a plan
+-- reads holds and for PREVIEW_SECONDS (the walk changes its travel times).
+local PREVIEW_SECONDS = 10
+local preview -- { sig, at, rows, info }
+function Free.Route()
+	if lastRows and Free.IsOn() then return lastRows, lastInfo end
+	local C = Codex()
+	if not (C and C.Load()) then return {}, {} end
+	local sig, now = signature(), GetTime()
+	if preview and preview.sig == sig and now - preview.at < PREVIEW_SECONDS then return preview.rows, preview.info end
+	local _, info = Free.Steps()
+	preview = { sig = sig, at = now, rows = info.rows, info = info }
+	return info.rows, info
+end
+
+-- The trip through every finished quest's hand-in, for the page's card: from
+-- the player to the nearest NPC that takes one, then the nearest after it
+-- (straight lines' running time, as a plan measures them), HANDIN_SECONDS
+-- for each quest handed in -> seconds, stops | nil (none ready, or none of
+-- their hand-ins placed).
+local HANDIN_SECONDS = 6
+function Free.HandinTrip()
+	local C = Codex()
+	if not (C and C.IsLoaded()) then return nil end
+	local from, p, K = ns.PlayerPoint(), Lookup.PlayerInfo(), ns.Compat
+	if not from then return nil end
+	local stops, at = {}, {}
+	for _, q in ipairs(heldQuests()) do
+		if K.IsQuestReadyForTurnIn(q) then
+			local r = questRow(q, from, p, false)
+			if r.place then
+				local key = r.ender or (tostring(r.place.map) .. ":" .. tostring(r.place.x) .. ":" .. tostring(r.place.y))
+				local s = at[key]
+				if not s then
+					s = { place = r.place, n = 0 }
+					at[key] = s
+					stops[#stops + 1] = s
+				end
+				s.n = s.n + 1
+			end
+		end
+	end
+	if #stops == 0 then return nil end
+	local total, here, left = 0, from, {}
+	for i, s in ipairs(stops) do left[i] = s end
+	while #left > 0 do
+		local bi, bd
+		for i, s in ipairs(left) do
+			local d = direct(here, s.place) or CROSS
+			if not bd or d < bd then bi, bd = i, d end
+		end
+		local s = table.remove(left, bi)
+		total = total + bd + HANDIN_SECONDS * s.n
+		here = s.place
+	end
+	return total, #stops
 end
 
 local planned -- the signature of the guide as built last
@@ -647,34 +748,35 @@ function Free.Start()
 	local E, C = Engine(), Codex()
 	if not (E and E.OpenTab and ns.IsLoggedIn()) then return nil, "login" end
 	if not C then return nil, "missing" end
-	local i, active, tabs = tabIndex()
+	local i = tabIndex()
 	if i then
 		E.SelectTab(i)
 		return true
 	end
 	local loaded, reason = C.Load()
 	if not loaded then return nil, reason end
-	local cur = active and tabs[active]
-	saved().from = cur and cur.guideId or nil
-	lastFirst, lastWhy = nil, nil
+	lastFirst, lastWhy, lastRows, lastInfo, preview = nil, nil, nil, nil, nil
 	local ok, err = Lookup.Guide(KIND, ID)
 	if not ok then return nil, err end
 	planned = signature()
+	Free.MarkUsed()
 	ns.Fire("FREE_MODE", true)
 	return true
 end
 
--- The guide Stop hands back to: the tab the player came from, else the
--- first other tab -> its title, index | nil.
+-- The guide Stop hands back to: the last guide of a pack the player had in
+-- front (the door keeps it, CharState().free.from), else the first other
+-- tab holding one; never a tab Polestar built (the hand-in route, a
+-- dungeon's pick-up run) -> its title, index | nil.
 local function returnTab()
 	local i, _, tabs = tabIndex()
 	if not tabs then return nil end
 	local from = saved().from
 	for k, t in ipairs(tabs) do
-		if k ~= i and t.guideId == from then return t.title, k end
+		if k ~= i and t.guideId == from and Free.IsBackTarget(t.guideId) then return t.title, k end
 	end
 	for k, t in ipairs(tabs) do
-		if k ~= i then return t.title, k end
+		if k ~= i and Free.IsBackTarget(t.guideId) then return t.title, k end
 	end
 	return nil
 end
@@ -693,8 +795,7 @@ function Free.Stop()
 		i = tabIndex()
 	end
 	E.CloseTab(i, true)
-	saved().from = nil
-	planned, lastFirst, lastWhy = nil, nil, nil
+	planned, lastFirst, lastWhy, lastRows, lastInfo = nil, nil, nil, nil, nil
 	ns.Fire("FREE_MODE", false)
 end
 
@@ -709,6 +810,13 @@ function Free.Pinned()
 	return saved().pin
 end
 
+-- The choices are the character's saved state; the quests page (Page.lua)
+-- and the world map's click draw again on FREE_CHANGED.
+local function changed()
+	Free.Plan(true)
+	ns.Fire("FREE_CHANGED")
+end
+
 function Free.Pin(q, on)
 	local f = saved()
 	if on then
@@ -717,14 +825,14 @@ function Free.Pin(q, on)
 	elseif f.pin == q then
 		f.pin = nil
 	end
-	Free.Plan(true)
+	changed()
 end
 
 function Free.LeaveOut(q, on)
 	local f = saved()
 	f.out[q] = on and true or nil
 	if on and f.pin == q then f.pin = nil end
-	Free.Plan(true)
+	changed()
 end
 
 function Free.LeftOut()
@@ -734,27 +842,147 @@ function Free.LeftOut()
 	return out
 end
 
+function Free.BringBack()
+	saved().out = {}
+	changed()
+end
+
+---------------------------------------------------------------------------
+-- The quests page: every quest in the log, with what the page shows of it
+-- and the quick actions that leave out many at once (Page.lua)
+---------------------------------------------------------------------------
+
+-- Whether a quest takes a group: an objective on an elite or a boss, or
+-- inside an instance (a friendly one is no fight), or one the Codex marks
+-- elite for this side. Read from the quest's record, once it is known.
+local groupOf = {}
+local function takesGroup(q, rec)
+	local known = groupOf[q]
+	if known ~= nil then return known end
+	if not rec then return false end
+	local C, code = Codex(), Lookup.PlayerInfo().code
+	local group = false
+	for _, o in ipairs(rec.objectives or {}) do
+		local npc = o.type == "kill" and C.Npc(o.id) or nil
+		if npc and (npc.elite or npc.boss or npc.instance) and not npc.faction then group = true end
+		local mark = o.elites and code and o.elites[code]
+		if mark and mark.rank then group = true end
+	end
+	groupOf[q] = group
+	return group
+end
+
+-- Every quest in the log -> { { quest, title, level, zone (map id) | nil,
+-- zoneName | nil, ready, group (a quest still to do that takes a group), out,
+-- pinned }, ... }: those in the loop first, by zone, level and title, then
+-- those left out. The Codex is loaded when it can be (zones and groups come
+-- from it); without it a row has its title, level and state alone.
+function Free.Quests()
+	local f, K, C = saved(), ns.Compat, Codex()
+	if C and not C.IsLoaded() then C.Load() end
+	local known = C and C.IsLoaded()
+	local rows = {}
+	for _, q in ipairs(heldQuests()) do
+		local rec = known and C.Quest(q) or nil
+		local ready = K.IsQuestReadyForTurnIn(q) and true or false
+		rows[#rows + 1] = {
+			quest = q,
+			title = K.GetQuestTitle(q) or (rec and rec.title) or ("#" .. q),
+			level = K.GetQuestLevel(q) or (rec and rec.level),
+			zone = rec and rec.zone or nil,
+			zoneName = rec and rec.zone and K.MapName(rec.zone) or nil,
+			ready = ready,
+			group = not ready and takesGroup(q, rec),
+			out = f.out[q] and true or false,
+			pinned = f.pin == q,
+		}
+	end
+	sort(rows, function(a, b)
+		if a.out ~= b.out then return not a.out end
+		local za, zb = a.zoneName or "", b.zoneName or ""
+		if za ~= zb then return za < zb end
+		if (a.level or 0) ~= (b.level or 0) then return (a.level or 0) < (b.level or 0) end
+		if a.title ~= b.title then return a.title < b.title end
+		return a.quest < b.quest
+	end)
+	return rows
+end
+
+-- The zones of the quests in the loop, each with its quests: the zone with
+-- the most first -> { { zone, name, quests = { questID, ... } }, ... }.
+function Free.Zones()
+	local by, list = {}, {}
+	for _, r in ipairs(Free.Quests()) do
+		if r.zone and r.zoneName and not r.out then
+			local z = by[r.zone]
+			if not z then
+				z = { zone = r.zone, name = r.zoneName, quests = {} }
+				by[r.zone] = z
+				list[#list + 1] = z
+			end
+			z.quests[#z.quests + 1] = r.quest
+		end
+	end
+	sort(list, function(a, b)
+		if #a.quests ~= #b.quests then return #a.quests > #b.quests end
+		return a.name < b.name
+	end)
+	return list
+end
+
+local function leaveOutAll(list)
+	local f = saved()
+	for _, q in ipairs(list) do
+		f.out[q] = true
+		if f.pin == q then f.pin = nil end
+	end
+	changed()
+end
+
+-- Leaves out every quest of a zone (a map id) in the loop.
+function Free.LeaveOutZone(zone)
+	local list = {}
+	for _, z in ipairs(Free.Zones()) do
+		if z.zone == zone then list = z.quests end
+	end
+	leaveOutAll(list)
+end
+
+-- Leaves out every quest in the loop that takes a group and is still to do.
+function Free.LeaveOutGroup()
+	local list = {}
+	for _, r in ipairs(Free.Quests()) do
+		if r.group and not r.out then list[#list + 1] = r.quest end
+	end
+	leaveOutAll(list)
+end
+
 ---------------------------------------------------------------------------
 -- The guide window's rows (UI/GuideFrameMenu.lua, UI/GuideFrame.lua)
 ---------------------------------------------------------------------------
 
+-- The guide window menu's rows. Off: Turn on Free mode. On: its page, Turn
+-- off Free mode (the guide it goes back to in its tooltip), the three orders
+-- with the one in use checked, and the quests left out.
 function Free.MenuItems()
+	if not Free.IsOn() then
+		return { { text = L["Turn on Free mode"], icon = "icon-freemode", tip = L["Your own quests, planned for you: pick up what you like, Polestar orders them and the arrow leads."],
+			onClick = function() Free.Toggle() end } }
+	end
 	local items = {}
-	local on = Free.IsOn()
-	items[1] = { text = L["Free mode"], icon = "icon-explore", checked = on, tip = L["Your own quests as a guide: the arrow leads to the nearest one, then the next."],
-		onClick = function() if on then Free.Stop() else Free.Toggle() end end }
-	if on then
-		-- The next order (balanced, nearest, most XP, round again).
-		local nextRule = Free.NextPick()
-		local ORDER_ROW = { balanced = L["Order: balanced"], near = L["Order: nearest first"], xp = L["Order: most XP a minute first"] }
-		items[#items + 1] = { text = ORDER_ROW[nextRule], icon = "sliders", onClick = function() Free.SetPick(nextRule) end }
-		local out = Free.LeftOut()
-		if #out > 0 then
-			items[#items + 1] = { text = format(L["Bring back left-out quests (%d)"], #out), icon = "reset", onClick = function()
-				saved().out = {}
-				Free.Plan(true)
-			end }
-		end
+	items[1] = { text = L["Free mode page"], icon = "icon-freemode", tip = L["Your route, the order and the quests left out."],
+		onClick = function() if ns.UI.ShowFreeMode then ns.UI.ShowFreeMode() end end }
+	local back = Free.ReturnTitle()
+	items[2] = { text = L["Turn off Free mode"], icon = "close", onClick = Free.Stop,
+		tip = back and format(L["Takes you back to %s"], back) or L["Leaves you with no guide open: pick one under Guides."] }
+	local rule = Free.Pick()
+	local ORDER_ROW = { balanced = L["Order: balanced"], near = L["Order: nearest first"], xp = L["Order: most XP a minute first"] }
+	for _, r in ipairs(Free.ORDERS) do
+		items[#items + 1] = { text = ORDER_ROW[r], icon = "sliders", checked = r == rule, tip = Free.PickRule(r), onClick = function() Free.SetPick(r) end }
+	end
+	local out = Free.LeftOut()
+	if #out > 0 then
+		items[#items + 1] = { text = format(L["Bring back left-out quests (%d)"], #out), icon = "reset", onClick = Free.BringBack }
 	end
 	return items
 end

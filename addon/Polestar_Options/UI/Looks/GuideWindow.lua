@@ -145,6 +145,7 @@ do
 		GetStepView = function(i) return STEPS[i] end,
 		StepNumber = function(i) return i, false end,
 		StepTotal = function() return 29 end,
+		StepPasses = function() return false end,
 		GetProgress = function() return 11, 29 end,
 		GetAlong = function() return {} end,
 		GetWhileHereList = function() return {} end,
