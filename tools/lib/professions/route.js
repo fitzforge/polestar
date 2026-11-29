@@ -245,7 +245,8 @@ function checkSpecs(route, prof, data, errs) {
 				}
 				if (e.at !== undefined && !Number.isFinite(e.at)) errs.push(`${eat}: \`at\` is a skill`);
 				if (e.only && !SIDES.includes(e.only)) errs.push(`${eat}: only Alliance or Horde`);
-				if (e.tip) line(`${eat} tip`, e.tip);
+				// A step's tip is a tip (TIP_MAX, and the build's tip rules when it is written), not a choice's line.
+				if (e.tip && e.tip.length > TIP_MAX) errs.push(`${eat} tip: over ${TIP_MAX} characters: "${e.tip}"`);
 				if (e.unless && !(Array.isArray(e.unless) && e.unless.length === 2 && items[e.unless[0]] && e.unless[1] > 0)) errs.push(`${eat}: \`unless\` is [item, count]`);
 				if (e.when && !(Array.isArray(e.when) && e.when.every((w) => typeof w === 'string'))) errs.push(`${eat}: \`when\` is a list of predicates`);
 				const sides = e.only ? [e.only] : SIDES;
