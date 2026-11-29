@@ -617,6 +617,8 @@ GF.Part(function(GF)
 		if detail then lines[#lines + 1] = detail end
 		-- A craft row's skill-up arrow, what its colour means ("Orange: every craft gives a point"), under its words.
 		if goal.colourNote then lines[#lines + 1] = goal.colourNote end
+		-- Where the row's spell is ("Professions tab (K by default)"): its tooltip's, never its sub-line's (GF.SpellWhere).
+		if row.psWhereTip then lines[#lines + 1] = { row.psWhereTip, Theme.Color("textDim") } end
 		if goal.quest then
 			local title = UI.QuestTitle(goal.quest) or (goal.subjectKind == "quest" and goal.subject) or nil
 			lines[#lines + 1] = { left = L["Quest"], right = title and (title .. id .. goal.quest .. "|r") or ("#" .. goal.quest) }
@@ -1032,6 +1034,7 @@ GF.Part(function(GF)
 	local function paintRow(r, goal, pop, sameStep, current, noParty, noMissing, noEscort, who, aside, questHex, noFinder)
 		local sameGoal = sameStep and r.psGoal and r.psGoal.index == goal.index and r.psGoal.t == goal.t
 		r.psGoal = goal
+		r.psWhereTip = nil
 		local status = goal.status
 		local done = status == "done"
 		local skipped = status == "skipped"
@@ -1876,6 +1879,25 @@ GF.Part(function(GF)
 		return hg ~= nil and hg.status ~= "done" and hg.status ~= "skipped" and isTarget(hg, t)
 	end
 
+	-- A profession step title's " · " rest -> its facts ("Keep 70 for Bronze", sentence-cased) or nil, and where its
+	-- spell is or nil: the last part when it is one of the hints a profession guide's spell steps end on
+	-- (tools/lib/professions/describe.js spellWhere: "Professions tab (K by default)", "Disenchant: Professions tab
+	-- (K by default)", "Pick Lock: Spellbook (P by default)"). A row's sub-line says the facts; the hint is its
+	-- tooltip's (row.psWhereTip, goalTooltip).
+	local SPELL_WHERE = { "Professions tab (K by default)", "Spellbook (P by default)" }
+	function GF.SpellWhere(rest)
+		if type(rest) ~= "string" or rest == "" then return nil, nil end
+		local facts, last = rest:match("^(.-) \194\183 ([^\194]+)$")
+		if not last then facts, last = nil, rest end
+		local hint
+		for _, h in ipairs(SPELL_WHERE) do
+			if last == h or last:sub(-#h - 2) == ": " .. h then hint = last end
+		end
+		if not hint then facts = rest end
+		if facts == "" then facts = nil end
+		return facts and (facts:gsub("^%l", string.upper)) or nil, hint
+	end
+
 	local function paintPerson(group)
 		local kind = group.kind or "here"
 		local verb = GROUP_VERB[kind] or "goto"
@@ -1885,14 +1907,18 @@ GF.Part(function(GF)
 		local E = Engine()
 		local guide = E and E.GetGuide and E.GetGuide()
 		local mark, reason = UI.StepMark(view, guide and guide.steps and view and guide.steps[view.index])
-		-- A profession guide's step title carries where its spell is ("Disenchant your green items until 20 ·
-		-- Disenchant: Professions tab (K by default)"): the title keeps the first part, the rest goes on the where line
-		-- under it, as a leveling step's zone, so neither is cut.
-		local name, spellWhere = UI.GroupName(view, group), nil
+		-- A profession guide's step title carries its facts and where its spell is ("Smelt 140 Copper Bars · keep 70 for
+		-- Bronze · Professions tab (K by default)"): the title keeps the first part, the facts go on the where line
+		-- under it, as a leveling step's zone, so neither is cut; where the spell is, in the tooltip (GF.SpellWhere).
+		local name, spellWhere, hint = UI.GroupName(view, group), nil, nil
 		if kind == "here" and E and E.GuideKind and E.GuideKind() == "profession" then
 			local head, rest = name:match("^(.-) \194\183 (.+)$")
-			if head and head ~= "" then name, spellWhere = head, rest end
+			if head and head ~= "" then
+				name = head
+				spellWhere, hint = GF.SpellWhere(rest)
+			end
 		end
+		person.psWhereTip = hint
 		person.Name:SetText(name .. (mark and (" " .. UI.StepMarkGlyph(mark)) or ""))
 		person.psMark, person.psMarkWhy = mark, reason
 		W.Color(person.Name, kind == "here" and "text" or (kind == "object" and "object" or "npc"))
@@ -3418,9 +3444,23 @@ GF.Part(function(GF)
 		-- A train step folds the same way, whatever its goal's state ("Train Journeyman Blacksmithing · Orgrimmar" over
 		-- "Learn Journeyman Blacksmithing ✓", "Needs level 10."): one row in the title's words, the place and what it
 		-- waits for under it.
+		-- Not old enough yet, the step shows its "Reach level 10" row and the trainer's line under it: the train's
+		-- one row stands for both (the level it needs goes beside the place, below).
+		local profession = E.GuideKind and E.GuideKind() == "profession"
+		local trainGoal, others = nil, 0
+		for _, gv in ipairs(view.goals) do
+			if gv.t == "train" then trainGoal = gv elseif gv.t ~= "level" and gv.t ~= "note" then others = others + 1 end
+		end
+		local gated = profession and not titled and trainGoal and others == 0 and n >= 1 and rows[1].psGoal
+			and rows[1].psGoal.t == "level" and person:IsShown()
+		if gated then
+			GF.PaintGoalRow(rows[1], trainGoal, true)
+			n, m = 1, 0
+		end
 		local train = rows[1] and rows[1].psGoal and rows[1].psGoal.t == "train"
-		if not titled and n == 1 and m == 0 and #groups <= 1 and ((open == 1 and g.kind == "here") or train) and person:IsShown()
-			and E.GuideKind and E.GuideKind() == "profession" then
+		local foldedTrain = false
+		if not titled and n == 1 and m == 0 and (#groups <= 1 or gated) and ((open == 1 and g.kind == "here") or train) and person:IsShown()
+			and profession then
 			local r = rows[1]
 			local goal = r.psGoal
 			local head = person.psLabel
@@ -3429,11 +3469,24 @@ GF.Part(function(GF)
 				local verb, rest = head:match("^(%S+) %d+ (.+)$")
 				if r.psCountText and verb then head = verb .. " " .. rest end
 				UI.SetCounted(r.Text, UI.GoalLine(setmetatable({ text = head, subjectKind = false }, { __index = goal }), nil, nil, r.psCountText ~= nil))
-				local where = person.Where:IsShown() and person.Where:GetText() or nil
+				local where = person.Where:IsShown() and person.Where:GetText() or (gated and goal.map and UI.MapName(goal.map)) or nil
 				local sub = r.Sub:IsShown() and r.Sub:GetText() or nil
-				local line = where and sub and (sub:find(where, 1, true) and sub or (where .. "\n" .. sub)) or where or sub
+				local line = where and sub and (sub:find(where, 1, true) and sub or (where .. " \194\183 " .. sub)) or where or sub
+				-- A train step the character is not old enough for says so beside the place ("Orgrimmar · needs level
+				-- 10"); once trained, nothing.
+				if train and goal.status ~= "done" then
+					for _, gv in ipairs(view.goals) do
+						local lvl = gv.t == "level" and gv.status ~= "done" and tonumber(gv.level or gv.subject) or nil
+						if lvl then
+							local needs = string.format(L["needs level %d"], lvl)
+							line = line and (line .. " \194\183 " .. needs) or needs
+						end
+					end
+				end
 				UI.SetCounted(r.Sub, line or "")
 				r.Sub:SetShown(line ~= nil)
+				r.psWhereTip = person.psWhereTip
+				foldedTrain = train
 				person:Hide()
 				GF.ShowMark(r, isTarget(goal, t))
 			end
@@ -3452,6 +3505,8 @@ GF.Part(function(GF)
 		end
 		local shown = ns.Get("ui.showNotes") and GF.Shows("tip", not compact()) or false
 		local note = shown and view.note or nil
+		-- A folded train step's "Needs level 10." is its row's to say (above), and nothing once trained.
+		if note and foldedTrain then note = note:gsub("^Needs level %d+%.%s*", "") end
 		if note == "" then note = nil end
 		-- The step's picture (a file in its pack's addon folder, Guides.lua): one
 		-- the client cannot load leaves the tip as it was without one.

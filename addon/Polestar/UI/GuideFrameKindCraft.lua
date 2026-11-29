@@ -894,10 +894,13 @@ ns.UI.GuideFrame.Part(function(GF)
 				local h
 				if r.psMeasure then
 					h = r:psMeasure(width - x)
-				elseif b then
+				elseif b and b.Label then
 					local g
 					h, g = fitButton(r, b, width - x, "icon-goto", b.Label:GetText(), nil, force)
 					glyph = glyph or g
+				elseif b then
+					-- A control with no label to give way (a switch): its room alone.
+					h = rowButton(r, b, width - x)
 				else
 					r.psButtonRight = nil
 					h = GF.MeasureRow(r, width - x)

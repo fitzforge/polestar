@@ -21,7 +21,7 @@ const MINING = `{ id = "test/mining", pack = "test", title = "Mining 1-300", min
 		{ title = "Go to an anvil", section = 1, goals = { { t = "goto", text = "Anvil", map = 1429, x = 41, y = 41 } } },
 		{ title = "Go to Uldaman", section = 1, goals = { { t = "goto", text = "Uldaman", map = 1429, x = 42, y = 42 } } },
 		{ title = "Mine Chunk of Amber and Copper until 65", section = 1, note = "Only if the smelting left you short of 65.", goals = { { t = "skill", skill = "Mining", skillLine = 186, level = 65 } } },
-		{ title = "Smelt 10 Copper Bars · Professions tab (K by default)", section = 1, goals = { { t = "craft", spell = 2657, spellName = "Smelt Copper", item = 2840, itemName = "Copper Bar", skillLine = 186, count = 10,
+		{ title = "Smelt 10 Copper Bars · keep 5 for Bronze · Professions tab (K by default)", section = 1, goals = { { t = "craft", spell = 2657, spellName = "Smelt Copper", item = 2840, itemName = "Copper Bar", skillLine = 186, count = 10,
 			reagents = { { item = 2770, itemName = "Copper Ore", count = 1 } } } } },
 		{ title = "Hand in A Blue Light Bargain", section = 1, goals = { { t = "turnin", quest = 7651, title = "A Blue Light Bargain", direct = true, minLevel = 50, npc = 14, npcName = "Someone", map = 1429, x = 30, y = 30 } } },
 		{ title = "Buy a Mining Pick", section = 1, goals = { { t = "buy", item = 2901, itemName = "Mining Pick", count = 1, npc = 1250, npcName = "Rachel", map = 1429, x = 45, y = 45 } } },
@@ -149,22 +149,51 @@ emit({ cast = cast, craft = craft })`);
 	assert.doesNotMatch(out.craft, /#2657/, out.craft);
 });
 
-test('one action, one row: a step out in the open with one row says it once, in the step\'s words, the header\'s where-line under it', () => {
+test('one action, one row: a step out in the open with one row says it once, in the step\'s words, the header\'s facts under it and where its spell is in its tooltip', () => {
 	const [out] = run(`
 local function card(n)
 	at(n)
 	local rs = rows()
 	local r = rowOf(rs[1] and rs[1].t)
 	return { person = GF.parts.person:IsShown(), n = #rs, text = rs[1] and rs[1].text, icon = rs[1] and rs[1].icon,
-		sub = r and r.Sub:IsShown() and plain(r.Sub:GetText()) or false }
+		sub = r and r.Sub:IsShown() and plain(r.Sub:GetText()) or false, tip = r and hover(r) or false }
 end
-emit({ cast = card(2), forge = card(4), two = card(3) })`);
-	assert.deepEqual(out.cast, { person: false, n: 1, text: 'Turn on Find Minerals', icon: 'spell2580', sub: 'Professions tab (K by default)' });
+emit({ cast = card(2), forge = card(4), two = card(3), smelt = card(8) })`);
+	assert.deepEqual([out.cast.person, out.cast.n, out.cast.text, out.cast.icon, out.cast.sub], [false, 1, 'Turn on Find Minerals', 'spell2580', false]);
+	assert.match(out.cast.tip, /Professions tab \(K by default\)/, 'where the spell is: the tooltip\'s');
+	assert.equal(out.smelt.sub, 'Keep 5 for Bronze', 'the step\'s facts keep to the sub-line, on one line');
+	assert.match(out.smelt.tip, /Professions tab \(K by default\)/);
 	assert.equal(out.forge.person, false);
 	assert.equal(out.forge.text, 'Go to a forge');
 	assert.equal(out.forge.icon, 'spell2656', 'the station\'s art stays');
 	assert.match(out.forge.sub, /Elwynn Forest/, 'the header\'s where-line');
 	assert.equal(out.two.person, true, 'two rows: the header names the step over them');
+});
+
+test('a train step\'s row says the level it needs beside the place, and nothing once trained; the tip does not say it again', () => {
+	const [out] = run(`
+Polestar.RegisterGuide({ id = "test/train", pack = "test", title = "Blacksmithing 1-300", minLevel = 1, maxLevel = 60, category = "Professions",
+	zone = 947, zoneName = "Azeroth", sections = { { skill = "Blacksmithing", skillLine = 164, from = 75, to = 150 } },
+	steps = {
+		{ title = "Train Journeyman Blacksmithing", section = 1, note = "Needs level 30.", goals = { { t = "level", level = 30 },
+			{ t = "train", skill = "Blacksmithing", skillLine = 164, rank = 2, rankMax = 150, npc = 3355, npcName = "Saru", map = 1429, x = 50, y = 50 } } },
+		{ title = "Do it", section = 1, goals = { { t = "note", text = "x" } } },
+	} })
+E.SetGuide("test/train"); stub.advance(1)
+local function state()
+	at(1)
+	local r = rowOf("train")
+	return { person = GF.parts.person:IsShown(), text = r and plain(r.Text:GetText()), sub = r and r.Sub:IsShown() and plain(r.Sub:GetText()) or false,
+		tip = GF.parts.card.Tip:IsShown() and plain(GF.parts.card.Tip.Text:GetText()) or false }
+end
+local before = state()
+C.GetSkillRank = function(line) if line == 164 or line == "Blacksmithing" then return 75, 150 end return nil end
+C.GetSkillLineName = function(line) return line == 164 and "Blacksmithing" or nil end
+stub.fire("SKILL_LINES_CHANGED"); stub.advance(0.5)
+emit({ before = before, after = state() })`);
+	assert.deepEqual(out.before, { person: false, text: 'Train Journeyman Blacksmithing', sub: 'Elwynn Forest · needs level 30', tip: false });
+	assert.equal(out.after.sub, 'Elwynn Forest', 'trained: the place alone');
+	assert.equal(out.after.tip, false);
 });
 
 test('a lone way is the item\'s own row: "Get 1 Mining Pick" with "Buy it from Rachel" under it and the way\'s button, never a second row saying it again', () => {
