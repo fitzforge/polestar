@@ -599,6 +599,12 @@
 --   Southwest %s
 --   West %s
 --   Northwest %s
+--   Mine %s and gather %s
+--   %s, %s and %d more
+--   %d veins and herbs
+--   No safe veins or herbs yet
+--   Ore and herb
+--   Veins and herbs show on your minimap
 -- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
 -- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
 -- and take its key off this list.
@@ -1105,6 +1111,7 @@ L["Roam near %s, %s, for herbs"] = "Обходите местность рядо
 L["Roam near %s, %s, for ore"] = "Обходите местность рядом с %s, %s, в поисках руды"
 L["Herbs show on your minimap"] = "Травы видны на миникарте"
 L["Veins show on your minimap"] = "Жилы видны на миникарте"
+L["Veins and herbs show on your minimap"] = "Жилы и травы видны на миникарте"
 
 -- Nav/Layers.lua
 L["%s spawns hidden"] = "Места появления: %s — скрыты"
@@ -5918,6 +5925,8 @@ L["Craft %s"] = "Изготовить «%s»"
 L["Get %s"] = "Раздобыть: %s"
 L["Mine %s"] = "Добыть: %s"
 L["Gather %s"] = "Собрать: %s"
+L["Mine %s and gather %s"] = "Добыть: %s; собрать: %s"
+L["%s, %s and %d more"] = "%s, %s и еще %d"
 L["Skin %s"] = "Снять шкуры: %s"
 L["Pick one way"] = "Выберите способ"
 L["All bought"] = "Всё куплено"
@@ -5978,6 +5987,7 @@ L["%d beasts"] = "%d зверей"
 L["%d herbs"] = "%d трав"
 L["%d pools"] = "%d косяков"
 L["%d veins"] = "%d жил"
+L["%d veins and herbs"] = "%d жил и трав"
 L["About %s"] = "Около %s"
 L["1 beast, level %d-%d"] = "1 зверь, уровень %d-%d"
 L["1 beast, level %d"] = "1 зверь, уровень %d"
@@ -5990,6 +6000,7 @@ L["No safe water yet"] = "Безопасной воды пока нет"
 L["No safe herbs yet"] = "Безопасных трав пока нет"
 L["No safe beasts yet"] = "Безопасных зверей пока нет"
 L["No safe veins yet"] = "Безопасных жил пока нет"
+L["No safe veins or herbs yet"] = "Безопасных жил и трав пока нет"
 L["%s from level %d"] = "%s — с %d-го уровня"
 L["from level %d"] = "с %d-го уровня"
 -- L["Click to pick it"] = ""
@@ -6005,6 +6016,7 @@ L["Near %s, %s"] = "Рядом с %s, %s"
 L["%s spawns on your map and minimap"] = "Места появления: %s — на карте и миникарте"
 L["Ore"] = "руда"
 L["Herb"] = "травы"
+L["Ore and herb"] = "руда и травы"
 L["Beast"] = "звери"
 L["%s spawns on your map"] = "Места появления: %s — на карте"
 

@@ -616,6 +616,12 @@
 --   Southwest %s
 --   West %s
 --   Northwest %s
+--   Mine %s and gather %s
+--   %s, %s and %d more
+--   %d veins and herbs
+--   No safe veins or herbs yet
+--   Ore and herb
+--   Veins and herbs show on your minimap
 -- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
 -- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
 -- and take its key off this list.
@@ -1122,6 +1128,7 @@ L["Roam near %s, %s, for herbs"] = "在%2$s，%1$s附近四處尋找草藥"
 L["Roam near %s, %s, for ore"] = "在%2$s，%1$s附近四處尋找礦石"
 L["Herbs show on your minimap"] = "草藥會顯示在小地圖上"
 L["Veins show on your minimap"] = "礦脈會顯示在小地圖上"
+L["Veins and herbs show on your minimap"] = "礦脈和草藥會顯示在小地圖上"
 
 -- Nav/Layers.lua
 L["%s spawns hidden"] = "%s重生點已隱藏"
@@ -5935,6 +5942,8 @@ L["Craft %s"] = "製作%s"
 L["Get %s"] = "取得%s"
 L["Mine %s"] = "開採%s"
 L["Gather %s"] = "採集%s"
+L["Mine %s and gather %s"] = "開採%s並採集%s"
+L["%s, %s and %d more"] = "%s、%s 及其他 %d 個"
 L["Skin %s"] = "剝皮：%s"
 L["Pick one way"] = "選一種方式"
 L["All bought"] = "已全部購買"
@@ -5995,6 +6004,7 @@ L["%d beasts"] = "%d隻野獸"
 L["%d herbs"] = "%d株草藥"
 L["%d pools"] = "%d處魚群"
 L["%d veins"] = "%d處礦脈"
+L["%d veins and herbs"] = "%d處礦脈和草藥"
 L["About %s"] = "約%s"
 L["1 beast, level %d-%d"] = "1隻野獸，%d-%d級"
 L["1 beast, level %d"] = "1隻野獸，%d級"
@@ -6007,6 +6017,7 @@ L["No safe water yet"] = "暫無安全水域"
 L["No safe herbs yet"] = "暫無安全草藥"
 L["No safe beasts yet"] = "暫無安全野獸"
 L["No safe veins yet"] = "暫無安全礦脈"
+L["No safe veins or herbs yet"] = "暫無安全礦脈或草藥"
 L["%s from level %d"] = "%s：%d級起"
 L["from level %d"] = "%d級起"
 -- L["Click to pick it"] = ""
@@ -6022,6 +6033,7 @@ L["Near %s, %s"] = "%2$s，%1$s附近"
 L["%s spawns on your map and minimap"] = "%s重生點顯示在地圖與小地圖上"
 L["Ore"] = "礦石"
 L["Herb"] = "草藥"
+L["Ore and herb"] = "礦石和草藥"
 L["Beast"] = "野獸"
 L["%s spawns on your map"] = "%s重生點顯示在地圖上"
 
