@@ -418,11 +418,12 @@ end
 -- What a gathering skill step's row gathers, its verb's object, where the step's areas say: "Copper and Tin Veins",
 -- "Chunks of Amber", "Peacebloom, Silverleaf and Earthroot", "Durotar Tigers and Mottled Boars"; `most` names at most,
 -- the rest counted ("Durotar Tigers and 2 more"). The arrow's roam line names the same (Nav/Arrow.lua), so a step
--- reads one way wherever it is said. A paired gathering step's (KC.Mates) names both skills' kinds: each skill's
--- words in `parts` ({ { words, line } } in step order: the row's "Mine Copper Veins and gather Peacebloom and
--- Silverleaf"), and as one object the first of each with `most` ("Copper Veins and Peacebloom", "Copper Veins,
--- Peacebloom and 2 more": the roam line's), else all of them. -> the words, the skill line (the lead's) and the
--- parts, or nil
+-- reads one way wherever it is said. A paired gathering step's (KC.Mates) names both skills' kinds, each skill's two
+-- highest (what the step is about: its row stays within two lines beside both counts): each skill's words in `parts`
+-- ({ { words, line } } in step order: the row's "Mine Iron and gather Wild Steelbloom and Kingsblood"), and as one
+-- object the highest of each with `most` ("Iron Deposits and Kingsblood", "Iron Deposits, Kingsblood and 2 more":
+-- the roam line's), else all of them. `alone` (a number): this skill's last `alone` names only (the highest skill
+-- first asks: NodeData's order). -> the words, the skill line (the lead's) and the parts, or nil
 function KC.GatherObject(view, goal, areas, most, alone)
 	local L = ns.L
 	if not L then return nil end
@@ -430,11 +431,11 @@ function KC.GatherObject(view, goal, areas, most, alone)
 	if mates then
 		local parts, firsts, rest = {}, {}, 0
 		for _, g in ipairs(mates) do
-			local words = KC.GatherObject(view, g, areas, nil, true)
+			local words = KC.GatherObject(view, g, areas, nil, 2)
 			if words then
 				parts[#parts + 1] = { words = words, line = g.skillLine }
 				local n = g.skillLine == 393 and KC.Beasts(view, g, areas) or nodeKinds(view, g.skillLine)
-				firsts[#firsts + 1] = KC.GatherObject(view, g, areas, 0, true)
+				firsts[#firsts + 1] = KC.GatherObject(view, g, areas, nil, 1)
 				rest = rest + math.max(0, #n - 1)
 			end
 		end
@@ -460,6 +461,11 @@ function KC.GatherObject(view, goal, areas, most, alone)
 	local more = most and #names > math.max(most, 1) and #names - 1 or nil
 	if most == 0 then names = { names[1] } end
 	if more then names = { names[1] } end
+	if type(alone) == "number" and #names > alone then
+		local keep = {}
+		for k = #names - alone + 1, #names do keep[#keep + 1] = names[k] end
+		names = keep
+	end
 	local words
 	if line == 186 and (not GetLocale or GetLocale():sub(1, 2) == "en") then
 		-- Veins share the word: "Copper, Tin and Silver Veins" (the English client's; another's names each whole).

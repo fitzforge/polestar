@@ -1277,6 +1277,11 @@ GF.Part(function(GF)
 		r.Text:SetWidth(tw)
 		UI.FitCounts(r.Text)
 		local h = 4 + r.Text:GetStringHeight()
+		-- A count column of two lines (a paired gathering step's two skills) beside a one-line text: the row grows to
+		-- it and the line under the text starts below it.
+		local col = (c and c:IsShown() and c) or (sc and sc:IsShown() and sc) or nil
+		local extra = col and max(0, col:GetStringHeight() - r.Text:GetStringHeight()) or 0
+		h = h + extra
 		local above = r.Text
 		local b = r.psBar
 		if b and b:IsShown() then
@@ -1291,7 +1296,7 @@ GF.Part(function(GF)
 			r.Sub:SetWidth(tw)
 			UI.FitCounts(r.Sub)
 			r.Sub:ClearAllPoints()
-			r.Sub:SetPoint("TOPLEFT", above, "BOTTOMLEFT", 0, -3)
+			r.Sub:SetPoint("TOPLEFT", above, "BOTTOMLEFT", 0, -3 - (above == r.Text and extra or 0))
 			h = h + 3 + r.Sub:GetStringHeight()
 		end
 		return max(ROW_MIN, floor(h + 6 + ROW_PAD * 2 + 0.5))

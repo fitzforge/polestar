@@ -82,7 +82,7 @@ emit({ rows = rows("areas"), shown = f:IsShown(), spawns = f.psSpawns and f.psSp
 	assert.equal(out.shown, true);
 	const r = out.rows;
 	assert.equal(r[0].text, 'Mine Copper Veins and gather Peacebloom and Silverleaf', 'both skills\' kinds, the veins first, no "until 50"');
-	assert.equal(r[0].count, '23/50 · 31/50', 'Mining\'s count, then Herbalism\'s, in the count column');
+	assert.equal(r[0].count, '23/50\n31/50', 'Mining\'s count over Herbalism\'s, in the count column, as the skill lines stand');
 	assert.deepEqual(r.slice(1).map((a) => [a.text, a.sub]), [
 		['Red Cloud Mesa', '30 veins and herbs  ·  you\'re here'],
 		// One line at the default width: "safe from 6" gives way first (areaSubs), as for one kind's areas.
@@ -99,7 +99,7 @@ test('one skill met: the row stays until both are, the met count in the success 
 local r = GF.RegionFrame("areas").List[1]
 emit({ text = plain(r.Text:GetText()), count = r.psCountText })`);
 	assert.equal(out.text, 'Mine Copper Veins and gather Peacebloom and Silverleaf', 'still both: Mining keeps rising there');
-	assert.match(out.count, /^\|c[0-9a-f]{8}50\/50\|r · 31\/50$/, 'Mining met, Herbalism to go');
+	assert.match(out.count, /^\|c[0-9a-f]{8}50\/50\|r\n31\/50$/, 'Mining met, Herbalism to go');
 });
 
 test('the row names a kind of its own (no starting-area variant) and leaves out one the rank cannot gather yet', () => {

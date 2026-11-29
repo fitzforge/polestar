@@ -567,7 +567,8 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- count, what it yields as its icon (the profession's own icon is the skill line's alone), the title's facts on the
 	-- line under it and where its spell is ("Fishing: Professions tab (K by default)") in its tooltip (GF.SpellWhere):
 	-- the card's header, which would say it all again, steps aside (GuideFrame.lua). A paired gathering step's row
-	-- (`m.goals`: Mining's and Herbalism's goal views, in the skill lines' order) counts each skill, "20/50 · 31/50": a
+	-- (`m.goals`: Mining's and Herbalism's goal views, in the skill lines' order) counts each skill on a line of its own,
+	-- "20/50" over "31/50", as the skill lines above stand: the column keeps narrow and the text keeps to two lines. A
 	-- count met wears the success colour while the other is still to go, both met the whole column.
 	function GF.PaintGatherRow(r, gv, m)
 		local icon = m.item and C().ItemIcon and C().ItemIcon(m.item) or nil
@@ -581,7 +582,7 @@ ns.UI.GuideFrame.Part(function(GF)
 				parts[i] = met and ("|c" .. Theme.Hex("success") .. text .. "|r") or text
 				all = all and met
 			end
-			g.countText = table.concat(parts, " \194\183 ")
+			g.countText = table.concat(parts, "\n")
 			g.countFull = all or nil
 		end
 		GF.PaintGoalRow(r, g, true)
