@@ -227,7 +227,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			local learned = sub.learned ~= false
 			r.Name:SetText(sub.name or "")
 			r.Value:SetText(learned and tostring(sub.value) or "")
-			r.Max:SetText(learned and ("/ " .. tostring(sub.max)) or L["Not learned yet"])
+			-- "N/M" as every count, never "1 / 75".
+			r.Max:SetText(learned and ("/" .. tostring(sub.max)) or L["Not learned yet"])
 			GF.Hook("guideMeter", f, { kind = sub.kind, frac = sub.frac, bar = r.Bar, pair = i })
 		end
 	end
@@ -264,7 +265,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			r.Max:ClearAllPoints()
 			r.Max:SetPoint("RIGHT", r, "RIGHT", -PAD, -1)
 			r.Value:ClearAllPoints()
-			r.Value:SetPoint("RIGHT", r.Max, "LEFT", -3, 1)
+			r.Value:SetPoint("RIGHT", r.Max, "LEFT", 0, 1)
 			local bx = textX + nameW + 10
 			local bw = width - PAD - maxW - valW - 3 - 10 - bx
 			r.Bar:ClearAllPoints()

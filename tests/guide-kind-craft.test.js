@@ -624,8 +624,8 @@ test('a paired guide, in the window: two slim lines stacked, the bars in one col
 	assert.equal(out.meterShown, true);
 	assert.equal(out.single, false, 'the single meter\'s widgets stay quiet');
 	assert.deepEqual(out.rows.map((r) => [r.shown, r.name, r.value, r.max, r.bar]), [
-		[true, 'Skinning', '55', '/ 75', true],
-		[true, 'Leatherworking', '32', '/ 75', true],
+		[true, 'Skinning', '55', '/75', true],
+		[true, 'Leatherworking', '32', '/75', true],
 	]);
 	assert.equal(out.rows[0].w, out.rows[1].w, 'one name column: the bars line up');
 	assert.equal(out.xp, false, 'no XP or pace line: a profession guide\'s');
@@ -645,8 +645,8 @@ emit(icons)`);
 test('a paired guide, compact: the same two slim lines stacked, as a single guide keeps its one line', () => {
 	const out = runPair('Polestar.Set("ui.compact", true)', PAIR_WINDOW);
 	assert.deepEqual(out.rows.map((r) => [r.shown, r.name, r.value, r.max, r.bar]), [
-		[true, 'Skinning', '55', '/ 75', true],
-		[true, 'Leatherworking', '32', '/ 75', true],
+		[true, 'Skinning', '55', '/75', true],
+		[true, 'Leatherworking', '32', '/75', true],
 	]);
 	assert.equal(out.meterH, 26 * 2);
 	assert.equal(out.xp, false);
@@ -654,7 +654,7 @@ test('a paired guide, compact: the same two slim lines stacked, as a single guid
 
 test('a paired guide, a skill not learned yet: "Not learned yet" at its right, no bar; the craft row says to learn it first', () => {
 	const one = runPair(RANKS('55, 75', 'nil'), PAIR_WINDOW);
-	assert.deepEqual(one.rows.map((r) => [r.name, r.max, r.bar]), [['Skinning', '/ 75', true], ['Leatherworking', 'Not learned yet', false]]);
+	assert.deepEqual(one.rows.map((r) => [r.name, r.max, r.bar]), [['Skinning', '/75', true], ['Leatherworking', 'Not learned yet', false]]);
 	const none = runPair(RANKS('nil', 'nil'), `
 at(2); GF.Render(); GF.Layout(); stub.advance(1)
 local r = GF.RegionFrame("stretch").Row
