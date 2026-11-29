@@ -411,7 +411,7 @@ step Gather 10 Peacebloom
   area Tirisfal Glades "Deathknell" lvl 1 count 18 lap 335 yield 11.0 items 765,2447 only Horde starter respawn 246 nodes "Peacebloom,Wilted Peacebloom" at 32.1,73.6 36.6,70.7 33.6,51.2 29.7,59.9 28.7,62.1 28.2,69.7 29.5,72.8 32.0,73.6
 
 step Train Journeyman Alchemy
-  tip Needs level 10.
+  level 10
   train Alchemy Journeyman
 
 step Train Journeyman Herbalism
@@ -876,7 +876,7 @@ step Gather 15 Kingsblood
   area Hillsbrad Foothills "Durnholde Keep" near lvl 20 count 2 lap 449 yield 1.2 items 3355,3356 only Horde respawn 300 nodes "Kingsblood" at 71.2,61.4 89.6,36.8 88.9,23.9 73.4,26.1 65.0,30.8 62.4,53.3 63.2,55.4
 
 step Train Expert Alchemy
-  tip Needs level 20.
+  level 20
   train Alchemy Expert
 
 step Learn Elixir of Fire Power
@@ -1333,7 +1333,7 @@ step Gather 26 Stranglekelp
   area The Hinterlands "The Overlook Cliffs" near lvl 49 count 6 lap 331 yield 12.1 items 3820 only Alliance respawn 300 nodes "Stranglekelp" at 85.1,66.8 86.9,64.1 85.4,39.3 82.8,38.1 82.2,40.6 81.6,66.0
 
 step Train Artisan Alchemy
-  tip Needs level 35.
+  level 35
   train Alchemy Artisan
 
 step Use Recipe: Nature Protection Potion

@@ -448,7 +448,7 @@ step Skin beasts for 90 Light Leather
   area Westfall "Saldean's Farm" near lvl 10 count 18 lap 605 yield 8.1 levels 10-10 only Alliance respawn 300 beasts 834:18 at 61.5,40.9 63.2,37.4 62.5,20.0 59.8,11.0 59.2,9.6 46.6,26.5 45.4,31.5 52.9,39.4
 
 step Train Journeyman Leatherworking
-  tip Needs level 10.
+  level 10
   train Leatherworking Journeyman
 
 step Learn Embossed Leather Pants
@@ -895,7 +895,7 @@ step Skin beasts for 152 Heavy Leather
   area Dustwallow Marsh "Theramore Isle" lvl 37 count 3 lap 343 yield 2.1 levels 36-37 only Alliance respawn 300 beasts 4396:2,4397:1 at 64.2,43.3 65.6,42.2 64.8,40.9
 
 step Train Expert Leatherworking
-  tip Needs level 20.
+  level 20
   train Leatherworking Expert npc 4212 only Alliance
   train Leatherworking Expert npc 3007 only Horde
 
@@ -1043,7 +1043,7 @@ step Skin beasts for 504 Thick Leather
   area The Hinterlands "Aerie Peak" lvl 41 count 4 lap 357 yield 2.2 levels 41-41 only Horde respawn 300 beasts 2923:4 at 19.8,58.2 22.4,54.3 21.3,54.4 19.4,57.2
 
 step Train Artisan Leatherworking
-  tip Needs level 35.
+  level 35
   train Leatherworking Artisan npc 11097 map 1425 only Alliance
   train Leatherworking Artisan npc 11098 only Horde
 

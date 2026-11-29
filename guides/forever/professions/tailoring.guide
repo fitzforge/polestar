@@ -103,7 +103,7 @@ step Get 111 Wool Cloth
   auction 2592 x111
 
 step Train Journeyman Tailoring
-  tip Needs level 10.
+  level 10
   train Tailoring Journeyman
 
 step Learn Bolt of Woolen Cloth
@@ -206,7 +206,7 @@ step Get 115 Mageweave Cloth
   auction 4338 x115
 
 step Train Expert Tailoring
-  tip Needs level 20.
+  level 20
   train Tailoring Expert npc 1346 only Alliance
   train Tailoring Expert npc 4576 only Horde
 
@@ -310,7 +310,7 @@ step Get 75 Mageweave Cloth
   auction 4338 x75
 
 step Train Artisan Tailoring
-  tip Needs level 35.
+  level 35
   train Tailoring Artisan npc 11052 only Alliance
   train Tailoring Artisan npc 2399 only Horde
 

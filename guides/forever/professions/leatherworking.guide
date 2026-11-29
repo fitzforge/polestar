@@ -175,7 +175,7 @@ step Get 90 Light Leather
   auction 2318 x90
 
 step Train Journeyman Leatherworking
-  tip Needs level 10.
+  level 10
   train Leatherworking Journeyman
 
 step Learn Embossed Leather Pants
@@ -373,7 +373,7 @@ step Get 152 Heavy Leather
   auction 4234 x152
 
 step Train Expert Leatherworking
-  tip Needs level 20.
+  level 20
   train Leatherworking Expert npc 4212 only Alliance
   train Leatherworking Expert npc 3007 only Horde
 
@@ -485,7 +485,7 @@ step Get 504 Thick Leather
   auction 4304 x504
 
 step Train Artisan Leatherworking
-  tip Needs level 35.
+  level 35
   train Leatherworking Artisan npc 11097 map 1425 only Alliance
   train Leatherworking Artisan npc 11098 only Horde
 

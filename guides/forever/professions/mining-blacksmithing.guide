@@ -426,7 +426,7 @@ step Mine 120 Coarse Stone
   area Riverglades "Bristle Hills" lvl 38 count 2 lap 311 yield 1.3 items 2771,2836 only Horde live respawn 300 nodes "Tin Vein" at 20.3,72.6 27.3,63.5 24.9,62.8 24.7,62.8 22.2,63.0 20.2,63.5 16.6,69.1 16.4,71.8 16.5,72.1
 
 step Train Journeyman Blacksmithing
-  tip Needs level 10.
+  level 10
   train Blacksmithing Journeyman
 
 step Learn Smelt Gold
@@ -901,7 +901,7 @@ step Smelt 240 Iron Bars · Professions tab (K by default)
   craft 3307 x240
 
 step Train Expert Blacksmithing
-  tip Needs level 20.
+  level 20
   train Blacksmithing Expert npc 4258 only Alliance
   train Blacksmithing Expert npc 3355 only Horde
 
@@ -1276,7 +1276,7 @@ step Craft 17 Mithril Plate Pants until 210
 section Blacksmithing 210-225
 
 step Train Artisan Blacksmithing
-  tip Needs level 35.
+  level 35
   train Blacksmithing Artisan npc 2836
 
 step Buy Plans: Mithril Spurs at the Auction House
