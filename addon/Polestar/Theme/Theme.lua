@@ -589,7 +589,7 @@ end
 -- the lightest place a name sits: a light look's darken toward its ink.
 Theme.KIND_COLOURS = { craftOrange = { 1, 0.502, 0.251 }, craftYellow = { 1, 0.882, 0.302 }, craftGreen = { 0.251, 0.749, 0.251 },
 	craftGrey = { 0.627, 0.627, 0.627 } }
-local function kindColours(out)
+function Theme.kindColours(out)
 	local lightest = lightestOf(out)
 	for name, c in pairs(Theme.KIND_COLOURS) do
 		if not out[name] then out[name] = { liftTo(lightest, out.text, c) } end
@@ -952,7 +952,7 @@ local function resolveSkin(skin)
 	out.arrowText = copy(out.arrow)
 	out.arrowNearText = copy(out.arrowNear)
 	out.arrowGlow = copy(stoks and stoks.glow or out.arrowNear)
-	kindColours(out)
+	Theme.kindColours(out)
 	return out
 end
 
@@ -1071,7 +1071,7 @@ local function resolve(id, schemeKey)
 	derived("inputBg", { out.shade[1], out.shade[2], out.shade[3], 0.35 })
 	derived("accent2", { r, g, b, 1 })
 	out.arrowGlow = copy(stoks and stoks.glow or out.arrowNear)
-	kindColours(out)
+	Theme.kindColours(out)
 	out.skin, out.skinId = "polestar", id
 	return out
 end

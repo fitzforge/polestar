@@ -923,6 +923,21 @@ for k, key in pairs({ kindRow = "guideKindRow", meter = "guideMeter" }) do
 	if t then shown[k] = t:IsShown() else missing[#missing + 1] = k end
 end
 table.sort(missing)
+-- A profession guide in the window (its kind's regions, UI/GuideFrameKindCraft.lua): the skill meter and the
+-- materials' rows are painted through guideMeter and guideKindRow.
+Polestar.RegisterGuide({ id = "test/craft", pack = "test", title = "Tailoring 1-300", minLevel = 5, maxLevel = 60, category = "Professions",
+	sections = { { skill = "Tailoring", skillLine = 197, from = 75, to = 150 } },
+	steps = {
+		{ title = "Get Wool Cloth", section = 1, goals = {
+			{ t = "collect", item = 2592, itemName = "Wool Cloth", count = 288, gather = { min = 15, max = 30 } },
+			{ t = "auction", item = 2592, itemName = "Wool Cloth", count = 288 } } },
+		{ title = "Woolen Cape to 100", section = 1, goals = { { t = "craft", spell = 2402, spellName = "Woolen Cape", item = 2584, itemName = "Woolen Cape",
+			skillLine = 197, untilSkill = 100, yellow = 80, grey = 115, reagents = { { item = 2592, itemName = "Wool Cloth", count = 3 } } } } },
+	} })
+Polestar.Compat.GetSkillRank = function(line) if line == 197 or line == "Tailoring" then return 87, 150 end return nil end
+w.items[2592] = 9
+E.SetGuide("test/craft"); stub.advance(1)
+GF.Render(); GF.Layout()
 -- Polestar's own look again: every piece goes.
 Polestar.Set("ui.skin", "polestar")
 stub.advance(0.5)
