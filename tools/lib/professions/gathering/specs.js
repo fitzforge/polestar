@@ -321,7 +321,9 @@ const skinning = {
 // The paired guides (a gathering profession with the crafting one it feeds, Fishing + Cooking among them,
 // and Tailoring + Enchanting): built from the single guides' plans (../pairs.js).
 const { PAIR_SPECS } = require('../pairs');
+// Herbalism + Mining: two gathering professions on one route (pair-gathering.js).
+const { GATHER_PAIR_SPECS } = require('./pair-gathering');
 
-const SPECS = [mining, herbalism, skinning, fishing, secondary.cooking, secondary.firstAid, ...PAIR_SPECS];
+const SPECS = [mining, herbalism, skinning, fishing, secondary.cooking, secondary.firstAid, ...PAIR_SPECS, ...GATHER_PAIR_SPECS];
 
 module.exports = { SPECS };

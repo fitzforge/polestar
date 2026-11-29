@@ -9,6 +9,7 @@ Polestar's profession guides (`guides/forever/professions/`) are generated, neve
 | Mining, Herbalism, Skinning, Fishing, Lockpicking | `node tools/polestar.js profession gathering build` | their gathering route files, `tools/lib/professions/routes/<profession>.json`, through `gathering/steps.js` (see "Gathering route files"), with the areas (Fishing: the rounds) of `tools/lib/professions/gathering/` |
 | Cooking, First Aid | `node tools/polestar.js profession gathering build` | `tools/lib/professions/gathering/` |
 | Herbalism + Alchemy, Mining + Blacksmithing, Mining + Engineering, Skinning + Leatherworking, Fishing + Cooking, Tailoring + Enchanting | `node tools/polestar.js profession gathering build` | `tools/lib/professions/pairs.js` over the two above (Fishing + Cooking: `pair-fishing.js` over `gathering/fish-rounds.js`) |
+| Herbalism + Mining | `node tools/polestar.js profession gathering build` | `tools/lib/professions/gathering/pair-gathering.js`: bands of both skills, the areas over both kinds' nodes (`areas.js`), ranked by the time both skills take to their targets; one skill goal per profession sharing a step's areas (`tests/profession-herbalism-mining.test.js`) |
 
 Every rule below is held by a test (`tests/profession-route.test.js`, `tests/profession-audit.test.js`,
 `tests/profession-pairs.test.js`, `tests/profession-gathering.test.js`, `tests/profession-getit.test.js`)
