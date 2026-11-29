@@ -18377,21 +18377,26 @@ test('#2822: Wetlands (Alliance): Death to the Dragonmaw is a group choice at Ho
 // Undead in Orgrimmar was sent across the sea to Brightwater Lake with the Durotar coast next door. Every starting-area
 // shore loses no fish from skill 25 and below 75 every catch raises the skill, so the band is one step whose waters are
 // all of each side's starting areas' shores: the window lists the nearest first. Zephras Isle's shore is for Skyborne
-// only. Pairs with #976 (a Gnome in Darkshore sent back to Dun Morogh).
+// only, and a Skyborne takes the other starting areas' shores only from the level Zephras' asks (a level 5 Skyborne
+// waits for Zephras Isle rather than going off the island). Pairs with #976 (a Gnome in Darkshore sent back to Dun Morogh).
 test('#2529: Fishing 1-50 leads to the nearest of the faction\'s starting-area shores, wherever the character is', { skip }, () => {
 	const list = goals('forever/professions/fishing.guide');
 	// The starting-area band runs to 75 (every catch below 75 raises the skill): one step, its waters each side's.
 	const first = list.filter(({ goal }) => goal.t === 'skill' && goal.skill === 'Fishing' && goal.level === 75);
 	assert.equal(first.length, 1, 'one step, the waters per side');
 	const { step, goal } = first[0];
+	const level = (c) => (c.lvl && (c.lvl.min || c.lvl[1])) || 1;
+	const skyborne = (c) => (c.races || []).includes('Skyborne');
 	const shores = { Alliance: [1426, 1429, 1438], Horde: [1411, 1412, 1420] };
 	for (const side of ['Alliance', 'Horde']) {
-		const open = [...new Set(goal.candidates.filter((c) => !c.races && c.faction === side[0]).map((c) => c.map))].sort();
-		assert.deepEqual(open, shores[side], `${side}: every starting-area shore, for every race of the side`);
+		const mine = goal.candidates.filter((c) => c.faction === side[0] && !skyborne(c));
+		assert.deepEqual([...new Set(mine.map((c) => c.map))].sort(), shores[side], `${side}: every starting-area shore, for every race of the side but Skyborne`);
+		const isle = goal.candidates.filter((c) => skyborne(c) && c.map === 2521);
+		assert.ok(isle.length, 'Zephras Isle for Skyborne');
+		const floor = Math.min(...isle.map(level));
+		for (const c of goal.candidates.filter((x) => skyborne(x) && x.map !== 2521 && x.faction.includes(side[0]))) assert.ok(level(c) >= floor, `${side}: a Skyborne takes ${c.area} from level ${floor} (Zephras Isle's) only`);
 	}
-	assert.ok(goal.candidates.filter((c) => !c.races).every((c) => c.faction.length === 1), 'a starting-area shore is its own side\'s');
-	const isle = goal.candidates.filter((c) => c.races);
-	assert.ok(isle.length && isle.every((c) => c.map === 2521 && c.races.join() === 'Skyborne'), 'Zephras Isle for Skyborne only');
+	assert.ok(goal.candidates.filter((c) => c.map === 2521).every((c) => (c.races || []).join() === 'Skyborne'), 'Zephras Isle for Skyborne only');
 	assert.ok(!step.goals.some((g) => g.t === 'goto'), 'the shores are the goal\'s places, no goto of its own');
 });
 

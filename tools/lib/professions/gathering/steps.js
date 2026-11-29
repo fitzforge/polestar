@@ -266,11 +266,11 @@ function renderRoute(ctx, prof, route) {
 					// the step's character levels (`waters`: { minFull, maxFull, maxLevel }); the window offers those the
 					// player's skill and level reach, nearest first.
 					if (rank && e.gather > CAP[rank]) errs.push(`${e.gather} is past the ${rank} cap (${CAP[rank]})`);
-					const waters = FW.pickAll(ctx, e.waters || {});
+					const waters = FW.startGuard(FW.pickAll(ctx, e.waters || {}));
 					for (const side of FACTIONS) if (!waters.some((x) => x.factions.includes(side))) errs.push(`Fishing ${skill}-${e.gather}: no safe water for the ${side}`);
 					for (const { w } of waters) if (w.full - poleLure >= e.gather) errs.push(`Fishing ${skill}-${e.gather}: ${w.name} (${zoneName(ctx, w.map)}) opens only at ${w.full - poleLure}`);
 					const gain = Math.round(FW.CATCHES_A_LAP * FW.perCatch(skill, e.gather) * 10) / 10;
-					const lines = waters.map(({ w, factions }) => FW.waterLine(ctx, FW.waterRecord(ctx, w, factions, { skill: w.full - poleLure, value: gain })));
+					const lines = waters.map(({ w, factions, races }) => FW.waterLine(ctx, FW.waterRecord(ctx, w, factions, { skill: w.full - poleLure, value: gain, races })));
 					step('gather', `Fish lakes and coasts until ${e.gather}`, e.tip, [...(e.how ? [`  note ${e.how}`] : []), ...lines, `  skill ${pq} ${e.gather}`]);
 					skill = e.gather;
 				} else if (e.gather) {

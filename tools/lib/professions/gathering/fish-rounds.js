@@ -231,7 +231,14 @@ function plan(ctx) {
 				// longest. The other waters give what the band cooks and the fish it is after for later (the
 				// capitals' catfish).
 				const wanted = [...new Set([...Object.keys(need), ...band.want.map(String)])].filter((item) => bites(item));
-				const loops = candidateWaters(ctx, band, faction, round, Object.fromEntries(wanted.map((item) => [item, need[item] || 0])));
+				let loops = candidateWaters(ctx, band, faction, round, Object.fromEntries(wanted.map((item) => [item, need[item] || 0])));
+				// A race group's band (the starting areas): another starting area's waters from the level its own ask at
+				// least, so a new character is not sent off its starting area (fish-waters.js startGuard).
+				if (band.by === 'race') {
+					const home = loops.filter((w) => w.map === band.waters[g.key]);
+					const floor = home.length ? Math.min(...home.map((w) => w.level)) : 0;
+					loops = loops.map((w) => (w.map !== band.waters[g.key] && w.level < floor ? { ...w, level: floor } : w));
+				}
 				const full = Math.max(0, ...loops.map((w) => w.full || 0));
 				const gap = full > band.from ? full - band.from : 0;
 				const usable = LURES.filter(([id]) => fishing.lureSkill(ctx, id) <= band.from);
