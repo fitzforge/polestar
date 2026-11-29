@@ -418,7 +418,8 @@ local function sky(c, x, y, width, h)
 		star(p[1], p[2], 2.6, "quest", 1)
 		local l, s = parts.Labels[i], c.route[i]
 		local up = i ~= 2
-		local lw = min(200, floor(width * 0.22))
+		-- As wide as the room to the next label on the same side (two steps: the stars go up, down, up).
+		local lw = min(200, floor(width * STEP * 2) - 12)
 		l.title:SetText(s.title)
 		l.title:SetWidth(lw)
 		l.title:SetJustifyH("CENTER")
@@ -453,7 +454,8 @@ local function sky(c, x, y, width, h)
 		c.shown.more, c.shown.moreRight, c.shown.right = n - 3, mx + tw, x + width
 	elseif n == 0 then
 		star(tail[1], tail[2], 1.6, "star", 0.6)
-		parts.More:SetText(L["Pick up quests and Free mode leads you to them."])
+		-- The state, as Your quests says it: the lead above already says to pick quests up.
+		parts.More:SetText(L["No quests to lead to"])
 		parts.More:SetJustifyH("CENTER")
 		centred(parts.More, tail[1], tail[2] + 14, min(width, 400))
 		c.shown.empty = true

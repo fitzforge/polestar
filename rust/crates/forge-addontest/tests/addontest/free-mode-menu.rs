@@ -1,7 +1,7 @@
 //! Free mode in the main window (addon/Polestar/UI/FreeMode.lua, Polestar_FreeMode/Page.lua): its menu item right under
 //! Guides with its running figure, and its three pages, the sidebar's three entries whether Free mode is on or off:
 //! Main page (the hero: the log's first quests in Free mode's order as stars; off one Activate at its centre, every
-//! time, used before or not, how it works left to the About page; on the same hero with "Free mode is on · following N quests" over one
+//! time, used before or not, how it works left to the About page; on the same hero with "Free mode is on" over one
 //! Turn off Free mode that goes back to the guide named on the line under it), Your quests (on or off: the route
 //! numbered in Free mode's order, the quest it leads to marked while on, the order, the hand-in card and the NPC lines
 //! over finished quests, the quests left out folded with Bring back; off, Activate beside it) and About Free mode (its
@@ -334,7 +334,7 @@ emit(out)
 		let d = text(&l["d"]);
 		assert_eq!(text(&l["page"]), "main", "{d}");
 		assert_eq!(l["on"], true, "{d}");
-		assert_eq!(text(&l["status"]), "Free mode is on \u{b7} following 3 quests", "{d}: the state, plainly");
+		assert_eq!(text(&l["status"]), "Free mode is on", "{d}: the state, plainly (the sidebar and the section header count)");
 		assert_eq!(l["statusShown"], true, "{d}: the state line and its running figure are drawn");
 		assert_eq!(text(&l["stop"]), "Turn off Free mode", "{d}");
 		assert_eq!(text(&l["label"]), "Turn off Free mode", "{d}: one Turn off");
@@ -452,7 +452,7 @@ emit({ page = s.page, status = s.status, start = s.start or false, activate = P.
 "#);
 	let o = &out[0];
 	assert_eq!(text(&o["page"]), "quests");
-	assert_eq!(text(&o["status"]), "Free mode is on \u{b7} following 3 quests");
+	assert_eq!(text(&o["status"]), "Free mode is on");
 	assert_eq!((o["start"].clone(), o["activate"].clone(), o["stop"].clone()), (json!(false), json!(false), json!(false)), "on and off are the Main page's");
 	let steps = strs(&o["steps"]);
 	let rows = o["rows"].as_array().unwrap();
@@ -506,7 +506,7 @@ emit(got)
 	assert_eq!(o["controls"], json!([true, true, true, true]), "the full rows: flag, tick, zone, XP");
 	assert_eq!(o["pinned"], 7002, "the flag pins it off too");
 	assert_eq!(text(&o["first"]), "Boar Hunt", "and the order follows");
-	assert_eq!(o["after"], json!([true, "quests", "Free mode is on \u{b7} following 3 quests"]), "Activate turns it on in place");
+	assert_eq!(o["after"], json!([true, "quests", "Free mode is on"]), "Activate turns it on in place");
 }
 
 // try4: "most XP for the trip" stood on all five rows and "ready to hand in" beside Ready. A why line says only what
@@ -642,7 +642,8 @@ emit({ groups = s.groups, line = P.groups[1] and P.groups[1].Text:GetText() or f
 	assert!(text(&o["line"]).contains("Marshal Hale"), "{o}");
 	assert_eq!(strs(&o["ready"]), ["ready", "ready"]);
 	assert_eq!(o["handin"]["count"], 2);
-	assert_eq!(text(&o["handin"]["text"]), "Hand in finished quests (2)");
+	assert_eq!(text(&o["handin"]["text"]), "Hand in finished quests");
+	assert_eq!(text(&o["handin"]["number"]), "2", "the count in the card's count column, never inline");
 	let sub = text(&o["handin"]["sub"]);
 	assert!(sub.starts_with("About ") && sub.ends_with(" min, 1 stop"), "the trip's time and its one stop: {sub}");
 }
@@ -775,7 +776,7 @@ emit({ none = none, two = two, tabs = tabs, guide = E.GetGuide().id })
 "#);
 	let o = &out[0];
 	assert_eq!(o["none"], json!([false, false]), "no card with nothing to hand in");
-	assert_eq!(o["two"], json!(["Hand in finished quests (2)", true]));
+	assert_eq!(o["two"], json!(["Hand in finished quests", true]));
 	assert_eq!(text(&o["guide"]), "lookup/carried/log");
 	assert!(strs(&o["tabs"]).contains(&"lookup/carried/log".to_string()));
 }
