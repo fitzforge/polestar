@@ -817,12 +817,14 @@ fn a_landing_marks_its_flight_master_known_3632() {
 }
 
 // The known flight paths live twice: in the character's saved data and account-wide by character
-// (PolestarFlightsDB["Name-Realm"], its own file). A lost or reset PolestarCharDB keeps them from the second copy.
+// (PolestarFlightsDB[<its GUID>], its own file). A lost or reset PolestarCharDB keeps them from the second copy, and a
+// copy under the "Name-Realm" key of 0.4.3 and before is moved to the GUID's (#4647).
 #[test]
 fn the_known_flight_paths_survive_a_lost_character_save_from_the_account_wide_copy_3632() {
 	let run_saved = |saved: &str| -> Value {
 		emitted(&RunAddon {
 			stubs: vec!["stub_nav.lua"],
+			before: GUID.into(),
 			addons: vec![nav()],
 			saved: vec![("Polestar".into(), saved.into())],
 			login: true,
@@ -830,22 +832,112 @@ fn the_known_flight_paths_survive_a_lost_character_save_from_the_account_wide_co
 				"{PRELUDE}\nnav.faction = \"Alliance\"\nnav.useTravelWorld(nil)\n{}",
 				r#"
 				local flags = Polestar.CharState().flags
-				local m = PolestarFlightsDB and PolestarFlightsDB["Testchar-Test Realm"]
-				emit({ east = flags.taxi[2] == true, seen = flags.taxiSeen[0] == true, mirrored = m ~= nil and m.known == flags.taxi })"#
+				local m = PolestarFlightsDB and PolestarFlightsDB[stub.guid]
+				emit({ east = flags.taxi[2] == true, seen = flags.taxiSeen[0] == true, mirrored = m ~= nil and m.known == flags.taxi,
+					byName = PolestarFlightsDB["Testchar-Test Realm"] ~= nil })"#
 			),
-			..Default::default()
 		})
 		.remove(0)
 	};
 	assert_eq!(
 		run_saved(
 			r#"PolestarCharDB = { schema = 1 }
-PolestarFlightsDB = { ["Testchar-Test Realm"] = { known = { [2] = true }, seen = { [0] = true } } }"#
+PolestarFlightsDB = { ["Player-1-00000001"] = { known = { [2] = true }, seen = { [0] = true } } }"#
 		),
-		json!({ "east": true, "seen": true, "mirrored": true }),
+		json!({ "east": true, "seen": true, "mirrored": true, "byName": false }),
 		"the character's save lost: the account-wide copy fills it"
 	);
-	assert_eq!(run_saved("PolestarCharDB = { schema = 1, flags = { taxi = { [2] = true } } }"), json!({ "east": true, "seen": false, "mirrored": true }), "no copy yet: made from the character's");
+	assert_eq!(
+		run_saved(
+			r#"PolestarCharDB = { schema = 1 }
+PolestarFlightsDB = { ["Testchar-Test Realm"] = { known = { [2] = true }, seen = { [0] = true } } }"#
+		),
+		json!({ "east": true, "seen": true, "mirrored": true, "byName": false }),
+		"a copy from before, by name: taken, and moved to the character's GUID"
+	);
+	assert_eq!(
+		run_saved("PolestarCharDB = { schema = 1, flags = { taxi = { [2] = true } } }"),
+		json!({ "east": true, "seen": false, "mirrored": true, "byName": false }),
+		"no copy yet: made from the character's"
+	);
+}
+
+// The character's GUID, the saved flight paths' owner (Travel.Mirror); stub_nav has none.
+const GUID: &str = r#"stub.guid = "Player-1-00000001"
+function UnitGUID(unit) if unit == "player" then return stub.guid end end"#;
+
+// #4647 (Amar, Night Elf Warrior 14, 0.4.3.1): "Fly to Booty Bay" from Stormwind for a character who had neither
+// flight path. The client gives a character made with a deleted one's name the old one's per-character saved file,
+// and the account-wide copy of the known flight paths was kept by "Name-Realm", so both carried the old character's
+// flight paths into the new one. Here the old character logs in (a flight path saved, a flight master's name in the
+// Engine's list too), is deleted, and a new one with the same name and a new GUID logs in on the same files.
+#[test]
+fn a_new_character_with_a_deleted_ones_name_starts_with_none_of_its_flight_paths_4647() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_nav.lua"],
+		before: GUID.into(),
+		addons: vec![nav()],
+		saved: vec![("Polestar".into(), r#"PolestarCharDB = { schema = 1, flags = { taxi = { [1] = true }, taxiSeen = { [0] = true }, fp = { ["East Hold, Testshire"] = true } } }"#.into())],
+		login: true,
+		script: format!(
+			"{PRELUDE}\nnav.faction = \"Alliance\"\nnav.useTravelWorld(nil)\n{}",
+			r#"
+			local function state()
+				local known = N.GetKnownTaxiNodes()
+				return { west = known[1] == true, east = known[2] == true, seen = Polestar.CharState().flags.taxiSeen[0] == true }
+			end
+			local old = state()
+			-- Deleted; a new character with the same name logs in on the same saved files.
+			stub.guid = "Player-1-00000002"
+			N.travel.Mirror()
+			local new = state()
+			-- What it learns from then on is its own, in both copies.
+			Polestar.CharState().flags.taxi[2] = true
+			N.travel.Mirror()
+			local m = PolestarFlightsDB[stub.guid]
+			emit({ old = old, new = new, learnt = m ~= nil and m.known[2] == true })"#
+		),
+	})
+	.remove(0);
+	assert_eq!(
+		out,
+		json!({ "old": { "west": true, "east": true, "seen": true }, "new": { "west": false, "east": false, "seen": false }, "learnt": true }),
+		"the new character knows none of the old one's flight paths"
+	);
+}
+
+// #4651 (RealMonk, Orc Hunter 52, 0.4.3.1): at Freewind Post, bound for Un'Goro Crater, the route rode through Tanaris
+// though he knew Gadgetzan; his travel line ("Ride the elevator down 0:20 · Ride to Tanaris 4:44 · Ride to Tanaris
+// 0:50 ...", "faster with the flight path at Cenarion Hold") is the plan after a flight to Gadgetzan and back with that
+// target. Each flight left its departure behind (#1890), and landing back at Freewind Post brought only Freewind Post
+// back (#4227), so Gadgetzan stayed out. Here: West Hold to East Hold and back, then the walk away from the flight
+// master; the target is East Hold's Kobolds, which the route flew to from there before.
+#[test]
+fn back_where_the_trip_flew_from_the_route_flies_again_to_where_it_had_been_4651() {
+	let out = run(r#"
+		known(1, 2)
+		nav.place(0, 600)
+		target(0, -780, "Kobolds")
+		local r = { start = route() }
+		local function fly(from, to)
+			nav.place(0, from)
+			nav.taxi = true
+			stub.advance(1.5)
+			nav.place(0, to)
+			nav.taxi = false
+			stub.advance(1.5)
+		end
+		fly(790, -795)
+		r.there = route()
+		fly(-795, 790)
+		nav.place(0, 600)
+		N.travel.Replan()
+		r.back = route()
+		emit(r)"#);
+	let flown = json!(["walk|Walk to the flight master", "fly|Fly to East Hold", "walk|Kobolds"]);
+	assert_eq!(out["start"], flown, "{out}");
+	assert_eq!(out["there"], json!(["walk|Kobolds"]), "landed at East Hold: the Kobolds on foot, no flight back (#1890)");
+	assert_eq!(out["back"], flown, "back at West Hold: the flight to East Hold again");
 }
 
 // A flight map forgets a known flight path only where it proves it missing: a node one flight from one it lists, on its
