@@ -67,6 +67,8 @@ Every line before the first `step`.
 | `class` | no | comma list |
 | `next` | no | id of the guide that follows, or several ids separated by commas: a **route choice**. The player picks where to level next in the "Choose your path" window; the first id is the author's default. Every option must be the guide's own faction. Repeatable: each line adds its guides in order, and `next <id> when <predicate>` offers that guide only while the predicate holds at the hand-off (see "Conditional hand-offs"). Polestar's own guides may also offer one of Polestar's experimental guides (`polestar-experimental/<id>`, never the first line): see "Route choices". |
 | `category` | no | default `Leveling`; others: `Class` (class quest chains, mounts and weapons; pair with a `class` header; Polestar's own Class guides each have a row in `data/codex/class-quests.json` saying whether the chain is alerted for or optional, then `node tools/polestar.js classquests build`), `Professions`, `Reputation`, `Legacy`, `Exploration`, `Collectibles`, `Miscellaneous` (side chains and collections that fit no other category: the Cozy Sleeping Bag), `Dungeons` |
+| `kind` | no | what the guide window shows for the guide (see Guide kind): `leveling`, `profession`, `reputation`, `dungeon`, `class`, `collectible`, `exploration` or `misc`; any other value is an error. Default: the category's kind |
+| `skills` | no | comma list of the professions a profession guide levels, named as for `skill` (quoted for two words): a paired guide names both, gathering first (`skills Skinning, Leatherworking`). Compiled as `skillLines = { 393, 165 }` for the guide window's skill bars; an unknown or repeated profession is an error. Without it the window takes the skill of the guide's first section or `skill` goal |
 | `folder` | no | the guide menu folder this guide is listed under, any category (e.g. `Mounts · Level 40`, `Companion pets · Vendors`). Guides sharing a folder sort by faction (yours first), then level. Without it: the category's folder (Leveling: by faction and level band). |
 | `keywords` | no | comma list of extra words the guide menu search matches (e.g. the colours a mount guide covers); an empty entry is an error, a repeated one a warning |
 | `collects` | no | comma list of item ids this guide obtains (a mount guide: every colour it sells). Compiled as `collects = { ... }`; the Lookup module opens this guide for those items instead of building one. Malformed or repeated ids are errors; an id missing from `items.json` is a warning. |
@@ -132,10 +134,11 @@ Step directives:
 | `background` | On an `along until` step: its goals are zone-wide, slow collections worked over the whole stay, each with a finish step before its hand-in. See "Background goals". |
 | `label <name>` | Names the step, for an `along until` or `skipto` before it, or a `when done` anywhere in the guide. |
 | `skipto <label> when <predicate>` | When the route reaches the step and the predicate holds, it skips this step and the ones after it up to the labelled step; several lines may follow one another, and the first that holds decides. See "Jumps". |
-| `tip <text>` | Player-facing step note (compiled to `step.note`). |
+| `tip <text>` | Player-facing step note (compiled to `step.note`): the why, never the only place an action lives. Every action (use or right-click an item, click or open an object, wear something, talk to someone, an emote) is a goal row of the step (`use`, `interact`, `equip`, `talk`, `task`); in Polestar's own guides `forge guide lint` errs on a tip that orders one no goal row of the step does. A real false positive (a potion between waves, the spellbook to open) takes `# tip-ok: <why>` on the line right above the tip. |
 | `image <path> [<w>x<h>]` | A picture shown in the guide window under the step's tip, while the tip is open, scaled to the window's width (at most 160 high): a screenshot of a spot that is hard to find, such as a cave mouth. `<path>` is the file's place in the pack folder, `/` between folders (`media/fargodeep-mine.tga`), a `.tga` or `.blp` file; without the extension the `.tga`, else the `.blp`. The file ships in the pack's addon folder at that path. `<w>x<h>` is the size it is drawn at (only the ratio counts: `512x256` is twice as wide as high); without it the compiler reads the file's own. One per step; a step with no `tip` reads "Picture of this spot" above it. See "Pictures" in the Cookbook. |
 | `loop` | The step's `goto` points, in order, are the places to search for its kill, collect, interact, skill and `use … quest Q.O` goals (or, with none of those, for the NPC of its accept, turnin and talk goals) instead of a path to walk: see "Spawn areas", Loop. |
 | `keep <kind> <reason>` | A leveling guide's step of places only stays a step of its own instead of a hidden via, for the reason given: `door`, `instance`, `boarding`, `phasing` or `safety`. See "Steps of places only". |
+| `area <zone> "<name>" [near] lvl <n> count <n> lap <s> gain\|yield <n> [levels <a>-<b>] [items <id,…>] [only <conditions>] [live] [starter] [respawn <s>] [skill <rank>] [nodes "<kind>,…"] [beasts <npc>:<n>,…] [stands <x,y> …] at <x,y> <x,y> <x,y> …` | One of several gathering areas (Mining, Herbalism, Skinning, Fishing) the step's `skill` or `collect` goal picks from: see "Spawn areas", Gathering areas. |
 
 A step must contain at least one goal.
 
@@ -153,10 +156,10 @@ A step must contain at least one goal.
 | `abandon` | `<questId> ["Title"]` | Drop a quest from the log (a quest the guide takes only to turn it in elsewhere, a chain you skip). Done once the quest is out of the log, and it stays done for the rest of its step. The quest's `accept` stays done too, so abandoning on the guide's say-so does not send the route back to the giver. A character that does not have the quest has it done at once, and once the route has passed the step it stays done: taking the quest again later does not reopen it. Lint counts it as the end of the quest, like a turn-in. Pack format 5. |
 | `kill` | `<npcId>` or `"Target name"` | Pair with `quest Q.O` to track a quest objective (`talk` takes it too, for an objective that is speaking with someone). |
 | `collect` | `<itemId> ["Item name"]` | Pair with `quest Q.O` when the item is one of the quest's objectives; otherwise tracked by bag count `xN` (an item the quest only uses). A single item (no `xN`, or `x1`) that a later `turnin` of the guide asks for is also done once that quest is handed in, with the quest database loaded (a library book whose quest the librarian offers only while the book is in the bags); a `direct` or `repeatable` hand-in does not count. `npc <id>` names the NPC who hands the item over, for an item nothing drops and no data lists a source for (a quest report given in a gossip window): the target button then has someone to target, and the point is that NPC's spawn unless you place it. `collect <item> xN nearest` (no `quest`) compiles to farm spots: clusters of normal or rare mobs that drop the item at 2% or more, outside towns and guard posts, each camp counting every dropper of the item within 70 yards (every spawn), with who may farm it (the zone's safety: `A`/`H` faction zone, `AH` contested; a mob tagged for one faction is the other side's), the camp's mob level range, its mean items per looted kill (the drop chance times the item's yield from players' recordings: cloth drops one to three at a time) and spawn count, named for the kind most of the camp is; a camp of fewer than 3 mobs only where the continent has no other; each zone's best camp per safety and 5-level band, at most 32 per continent, spread over safety and 10-level bands; never Timbermaw furbolgs (their kills cost reputation). The engine picks one by the player's level (never mobs 2+ levels above them while another spot is left), faction, farm time and travel time, again on level-up, and the guide window shows the kills and minutes it takes, a second choice, and how far above the player the spot is when it is (Polestar 0.4.4). `collect <item> xN anywhere` (no `quest`, no place) is a bag count the arrow never leads to: otherwise a bag count is placed at one of the item's sources, which for cloth is one humanoid of hundreds, near wherever the guide happens to be (Polestar 0.3.7). |
-| `goto` | `<x>,<y> ["Label"]` | Coordinates are mandatory here. A label that is a subzone's name as the game spells it (`"Fargodeep Mine"`, not `"Fargodeep Mine's mouth"`) gets its area ("Places by ID"); at a cave's or mine's mouth the goto then also counts as arrived once the player walks into it past the point (in that subzone and indoors). |
+| `goto` | `<x>,<y> ["Label"]` | Coordinates are mandatory here. A label that is a subzone's name as the game spells it (`"Fargodeep Mine"`, not `"Fargodeep Mine's mouth"`) gets its area ("Places by ID"); at a cave's or mine's mouth the goto then also counts as arrived once the player walks into it past the point (in that subzone and indoors). With `nearest` on two or more of a step's gotos, they are one goal: places of one kind (a profession guide's `goto 63.1,37.4 "Anvil" map 1453 nearest only Alliance`, one line per anvil), the arrow leads to the nearest the character may use, and arriving at any of them finishes it (see Smart targets). |
 | `talk` | `<npcId>` | Speak with an NPC. With `quest Q.O` it is that quest objective ("Speak with Valennia"): done once the quest log line is finished or the quest is ready to hand in, and the guide window reads "Talk to <npc>" for the quest; `quest Q` takes the index from the objective for that NPC. A line the game shows only once the one before it is done ticks when the player talks to the NPC. A `kill … quest Q.O` naming the same NPC's talk objective (older guides) still compiles. |
 | `interact` | `<objectId>` | Click a game object. |
-| `use` | `<itemId> ["Item name"]` | |
+| `use` | `<itemId> ["Item name"]` | Use an item. With `anywhere`, it is used where the player stands (a crate to fill, a lure on the pole, a campfire kit): no place, and the arrow leads nowhere. With `optional lure` on a step with gathering areas (`use 6530 optional lure`), it is a fishing lure for the step's waters: the row shows only while the player is at one of them (the area's "you're here") and the main hand wears no temporary enchant, hides once the lure is on and comes back when it runs out; it never holds the step. Pack format 11. |
 | `destroy` | `<itemId> ["Item name"]` | Delete an item from the bags (a start-zone Hearthstone to free a slot, a quest item that is no use any more). Done once the bags hold none of it, and it stays done for the rest of its step; a character that never held it has it done at once. The guide window reads "Destroy Hearthstone". Pack format 5. |
 | `deposit` | `<itemId> ["Item name"]` | Put an item in the bank (something a later guide needs, to free the bags until then). Done once the bags hold none of it, and it stays done for the rest of its step; a character that never held it has it done at once. With `xN` it counts the bank instead: done once the bank holds N of the item. The guide window reads "Put in the bank Linen Cloth". Give it `@x,y` at a banker for the arrow. Polestar only counts: the player moves the items. Pack format 11. |
 | `equip` | `<itemId> ["Item name"]` | Wear an item (a fishing pole before the pond, a quest's disguise). Done while the item is worn, and kept once its step had it. With `off` it is done while the item is not worn. Polestar only looks: the player puts it on. On a client that cannot say what is worn the player ticks it. Pack format 11. |
@@ -168,7 +171,7 @@ A step must contain at least one goal.
 | `enter` | `"Location"` | Be in a zone or an area: done once the zone or subzone text reads that name (`"Darnassus"`, `"Goldshire"`; in the client's language when the compiler finds its area, "Places by ID"), on the ground (a flight passing over it doesn't count, landing there does), and kept once the step had it, so walking on does not reopen it. Coordinates (`@x,y`) only point the arrow there. Lint warns about a name that is no zone or area of the client's tables. |
 | `train` | `[npcId]`, `<Profession> [Rank]`, or `class` | `train First Aid` / `train Mining Expert`: the nearest own-faction trainer of that profession and rank (`Apprentice`, `Journeyman`, `Expert`, `Artisan`; ranks taught by a book or quest point at its vendor or quest giver). Without a rank: the highest rank whose minimum skill (0/50/125/225) the last earlier `skill` (or `craft … until`) target for that profession in the guide reaches, Apprentice when there is none, and always above a rank the guide already trained. `train class`: the nearest trainer of the player's class. Resolved at runtime from the player's faction and position. |
 | `buy` | `<itemId> ["Item name"]` | Use `xN` for quantity. Add `nearest` to send the player to the closest own-faction vendor selling it. |
-| `auction` | `<itemId> ["Item name"]` | Buy `xN` (required) at the Auction House: the arrow leads to the nearest auctioneer of the player's faction (the neutral houses are another market and are left out). A bag count like `buy`. In a profession guide it is one way to get a material, beside the item's `collect … gather` steps: see "Materials". Takes no place. Polestar 0.4.0 (pack format 10). |
+| `auction` | `<itemId> ["Item name"]` | Buy `xN` (required) at the Auction House: the arrow leads to the nearest auctioneer of the player's faction (the neutral houses are another market and are left out). A bag count like `buy`. In a profession guide it is one way to get a material, beside the item's `collect … gather` steps: see "Materials". With `either` beside a `task` it is something the Auction House may not list (a profession guide's world-drop plans: `auction 7989 x1 either` and `task "None listed, or too dear" either`). Takes no place. Polestar 0.4.0 (pack format 10). |
 | `vendor` | `[npcId]` or `nearest` | Sell junk / repair; `nearest` picks the closest own-faction vendor. Done when that merchant's window opens during the step; for `nearest`, also any merchant who repairs within 250 yards of one of its vendors (the same town: Polestar 0.3.6). A `vendor <npcId>` (a mount vendor, say) counts only at that NPC. Beside other goals of the step it is a stop on the way, not work: the step is done once those are, sold or not (Polestar 0.3.5). A step of only `vendor` goals waits for the window. |
 | `level` | `<N>`, `<N>.<fraction>` or `<N>+<XP>` | Reach level N (grind if needed). `level 12.5` reaches halfway through level 12 and `level 12+2500` 2500 XP into it (converted to a share of the level with the 1.12 XP table): done at level 12 with that share of the level's XP, or at any later level, and the guide window reads "Reach level 12 (50%)" with the XP still to earn under it ("1,240 XP to go"; any `level` goal shows this). The XP bar's guide mark puts its tick at that share of the bar while the character is in that level. The share is kept to whole percent; one that rounds to 0% or 100% is an error (write `level 12` or `level 13`), as is XP past the level's total; `level 12.0` is plain level 12. A guide that uses either form is written in pack format 4 (see "Conditions checked during play"). `level 35 grind 686` names the mob the level is reached on (an npc id): the compiler places the goal at that mob's spawn areas (as a `kill`'s, without the alternatives), and the arrow leads to the nearest of them, not to a `goto` before it in the step, which only leads where the mob has no known spawns (the compiler warns). The step's text stays the author's (`-- grind on Lashtail Raptor`). |
 | `money` | `<amount>` | Hold that much money: copper (`money 350`) or `1g50s` / `7s` / `25c`. Done once the bags hold it, and it stays done for the rest of its step if the money is spent before the step's other goals are done; the guide window reads "Have at least 1s 50c". For "loot until you can afford it"; pack format 5. |
@@ -176,7 +179,8 @@ A step must contain at least one goal.
 | `task` | `"<text>"` | Something to do that Polestar cannot see (a logout skip, a tame, an emote): it holds the step until the player ticks it in the guide window; with `optional` it never holds it. Quotes optional when nothing follows the text. A task has a place with `@x,y` for the arrow. In an `along` step it never checks off (see "Along the way"). Pack format 5. |
 | `note` | `<text...>` | Informational line; never blocks. Quotes optional. |
 | `skill` | `<Profession> <N>` | Reach skill rank N (`Alchemy`, `Blacksmithing`, `Enchanting`, `Engineering`, `Herbalism`, `Leatherworking`, `Mining`, `Skinning`, `Tailoring`, `Cooking`, `Fishing`, `First Aid`, quoted when multi-word). With `nearest`, the step's `goto` points are the places to do it and the arrow leads to the one nearest the player (see Smart targets): `skill Fishing 50 nearest` beside a `goto` on each starting area's shore. |
-| `learn` | `<spellId> ["Name"]` | Learn a recipe or spell (trainer or recipe item); name from `professions.json`, else, for a spell a skill line teaches (a class spell, a talent; a profession's recipe still needs `professions.json`), from the client's spell tables of the data's build. A trainer-taught spell points at every trainer of its rank (a smart target; `npc <id>` fixes one); `learn <spellId> nearest` for a recipe sold by vendors sends the player to the closest own-faction vendor of the recipe item. |
+| `learn` | `<spellId> ["Name"]` | Learn a recipe or spell (trainer or recipe item); name from `professions.json`, else, for a spell a skill line teaches (a class spell, a talent; a profession's recipe still needs `professions.json`), from the client's spell tables of the data's build. A trainer-taught spell points at every trainer of its rank (a smart target; `npc <id>` fixes one, `npc <id>,<id>,…` names the trainers who teach it, of either faction, and the arrow takes the nearest of the character's); `learn <spellId> nearest` for a recipe sold by vendors sends the player to the closest own-faction vendor of the recipe item. |
+| `spec` | `<spellId> ["Name"]` | Pick a profession specialisation: Armorsmith 9788 or Weaponsmith 9787; Master Axesmith 17041, Hammersmith 17040 or Swordsmith 17039; Gnomish Engineer 20219 or Goblin Engineer 20222; Dragonscale 10656, Elemental 10658 or Tribal Leatherworking 10660 (any other spell is an error). Done once the character knows that spell, or knows none of its choice and the player picked it in the guide window: the row is a choice, clicked to pick it (again to take the pick back) until a spell of the choice is learned. The pick is kept per character for the choice, in every guide. `npc <id>`: who starts it, where the row's Guide me leads. Marked `either`, a step's `spec` goals are the choice itself: see "Specialisations". |
 | `cast` | `<spellId> ["Name"]` | Cast a spell (a campfire, a class teleport, a racial): done when the player's own cast of that spell succeeds while the goal is open, in the step the guide is at or an along step listed under it; a cast before that does not count, and the tick is kept. Name from `professions.json` (a recipe), else give it: a spell in neither is an error. |
 | `buff` | `<spellId> ["Name"]` | Have an aura (a buff or a debuff) on the character: a blessing, an elixir's effect, a disguise a quest hands out. Done while the aura of that spell id is on the player, and kept once its step had it, so an aura that runs out before the step's other goals are done does not reopen it. With `off` the goal is the other way round: done while the aura is gone (wait out Resurrection Sickness, click a disguise off). The name is the client's for a spell its tables know, else give it: a spell in neither is an error. Coordinates only point the arrow. On a client that cannot read auras the player ticks it. Pack format 11. |
 | `craft` | `<spellId> ["Name"]` | Craft a recipe; `x<N>` crafts, or `until <N>` = until the recipe's profession reaches N. |
@@ -208,9 +212,10 @@ goals in `guides/`, recorded trainer visits, and a curated list verified against
 and `vendor nearest` from the `repair` role in `npcs.json`; `buy … nearest` from the
 item's `vendors`; `collect … nearest` from the item's droppers (see `collect`);
 `learn … nearest` from the recipe item's `vendors`; a trainer-taught `learn`
-from the profession rank's trainers in `professions.json`; `skill … nearest` from
-the step's own `goto` points (at least two; each for the characters its `only` and
-the step's `only` name), which leave the step. Only
+from the profession rank's trainers in `professions.json` (or the trainers its `npc` list names);
+`skill … nearest` and `goto … nearest` from the step's own `goto` points (at least two; each for the
+characters its `only` and the step's `only` name), which leave the step (a `goto … nearest` keeps the first
+as the goal, its text the place's name). Only
 factions the goal can apply to are kept, and each set keeps one candidate per town
 (within 250 yards), nearest to the previous goal first; in a capital city (Stormwind,
 Orgrimmar, Ironforge, Thunder Bluff, Darnassus, the Undercity) one per district
@@ -297,6 +302,7 @@ step Back to Gornek
 | `skill <Profession> <N>` | the character's rank in that profession is N (1 or more) or higher, the profession named as for the `skill` goal (`when skill Cooking 50`, `when skill "First Aid" 1`); one not learned counts as rank 0, so `!skill Herbalism 1` holds while the character has no Herbalism. A weapon skill works the same, by its skill name or its trainer spell's (`when !skill "Two-Handed Axes" 1` while the character has not learned it; `Swords` or `"One-Handed Swords"`) |
 | `cooldown item <item>`, `cooldown spell <spell>` | the item or spell is on cooldown, the global cooldown aside: `when !cooldown item 6948` while the Hearthstone is ready. Polestar looks again when the cooldown runs out |
 | `knows <spell>` | the character knows the spell: in the spellbook, or a profession recipe learned. `when !knows 100` is for the step that trains Charge, so a character who has it passes on |
+| `spec <spell>` | the character knows that specialisation, or knows none of its choice and picked it (a `spec` goal's row): `when spec 9788` is for an armorsmith's steps, `when !spec 9788` for everyone else's. The spell is one the `spec` goal takes |
 | `taxi "<Flight point>"` | the character knows that flight path, named as for `getfp` (the town, or the flight point's full name). `when taxi "Ironforge"` is for the flight a character with the Ironforge flight path takes, `when !taxi "Ironforge"` for the walk the others take. Polestar counts a flight path known once it has seen it on the flight map, on the world map's flight points or learnt ("New flight path discovered"); before that the character reads as not knowing it, so make the `!taxi` way one that works for everyone |
 | `rep <Faction> <Standing>[+<points>]` | the standing with the faction is that or higher, the faction and standing written as for the `rep` goal (`when rep "Argent Dawn" Honored`); with points, that many points into the standing or any higher one (`when !rep "Timbermaw Hold" Neutral+1500`). A faction the character has not met is below every standing |
 | `buff <spell>` | the character has the aura of that spell id, a buff or a debuff (`when !buff 1126` while the blessing is not on) |
@@ -748,6 +754,40 @@ taken while both are of one set.
 
 A pack with `either` is written in pack format 11 (Polestar 0.4.1 and
 later): an older Polestar would wait for every goal of the set.
+
+## Specialisations
+
+Blacksmithing, Engineering and Leatherworking let a character take one
+specialisation, through quests that only the chosen one's characters do.
+A guide offers the choice as one step: a `spec` goal per specialisation,
+each `either`, with what it gives as its note and its giver as `npc`, a
+`task` for not choosing yet, and a `note` on how lasting the pick is. The
+steps of each choice's quests carry `when spec <spell>` and `when !knows
+<spell>` (once learned, its quest steps are past), and every later step
+that differs carries `when spec <spell>`.
+
+```
+step Choose your specialisation
+  when !knows 9788
+  when !knows 9787
+  spec 9788 either    -- Plate armour recipes, best for tanks
+  spec 9787 either    -- Weapon recipes, then an axe, hammer or sword master
+  task "Not now" either
+  note "Its quest makes it final."
+
+step The armorsmith's quest
+  when spec 9788
+  when !knows 9788
+  task "Craft the armour and hand it in"
+```
+
+The player picks by clicking a row; the pick is kept per character, so the
+single and paired guides of the profession follow it, and the player can
+change it until the character learns a specialisation. From then on the
+learned spell decides: a character who already has one never sees the step
+and goes straight to that specialisation's steps. A pack with `spec` is
+written in pack format 12 (Polestar 0.4.4 and later).
+
 ## Part of an objective
 
 A quest objective is one line of the quest log, and a goal with `quest Q.O`
@@ -773,6 +813,40 @@ it is an error. A part that is the whole of the line's count is the
 objective itself, and lint says so. A pack with `upto` is written in pack
 format 11 (Polestar 0.4.1 and later): an older Polestar would hold the step
 until the whole objective is done.
+
+## Guide kind
+
+A guide's kind decides which parts of the guide window it shows and what
+the window's ⋯ menu offers. Most guides need no `kind` line: the category
+gives it (`Leveling` or none: `leveling`; `Professions`: `profession`;
+`Reputation`: `reputation`; `Dungeons`: `dungeon`; `Class`: `class`;
+`Collectibles`: `collectible`; `Exploration`: `exploration`;
+`Miscellaneous`, `Legacy` and any other: `misc`). A guide whose category
+says one thing and whose window should show another sets it: a reputation
+guide filed under `Miscellaneous` writes `kind reputation`. The compiler
+writes `kind` into the pack only when the header sets it, so packs without
+it read as before.
+
+| Kind | The window leaves out | The menu |
+|---|---|---|
+| `leveling` | nothing | everything |
+| `profession` | the XP line and the route's pace (the row shows the profession's skill instead: `Tailoring 87 / 150 · next stretch to 100 · step 29 needs level 35 (Artisan Tailoring)`), Still to do and While you're here rows of quests | leads with the profession's nearest trainer; no Free mode, Hand in finished quests or Clean up quest log |
+| `reputation`, `dungeon`, `class`, `collectible`, `exploration`, `misc` | the route's pace | everything |
+
+A part's own setting (Options: the XP line, the pace, Still to do) still
+turns it off for every kind. The addon's table is `ns.GuideKinds`
+(`addon/Polestar/Core/Guides.lua`); `Engine.GuideKind()` gives the kind of
+the guide in view.
+
+A `dungeon` guide's window shows its dungeon in place of the step's person
+(docs/DESIGN.md, "The Guide Window"): the dungeon's picture and name and a line
+only when your level is under its floor; the step follows as any guide's, with
+its way in (`goto … entrance`) as the last row, the hourly instance count under it
+from one short of the cap. It repeats nothing the Dungeons page and the step list
+hold (the level range, the group, the run's quests).
+It finds the dungeon by the guide's title (a Dungeons page's name, "Wailing
+Caverns"); a pack's Lua guide may name it by `dungeon` (its Dungeons key,
+PACK_FORMAT). Polestar's own pick-up guides are this kind.
 
 ## Sections
 
@@ -821,11 +895,10 @@ plays the steps from the start, so a pack with them needs no newer format.
 
 ## Materials
 
-A crafting guide's materials can be gathered or bought: the player picks per
-guide (Gather, Buy or Mix) and per material, and changes it any time (the card
-a guide with such materials shows once, the Materials window, `/polestar
-materials`, or the guide window's menu; Options > Guide > Professions sets the
-way of a guide never answered). A section writes both ways for each material it needs that the Auction House
+A crafting guide's materials can be gathered or bought: each "Get it" step
+shows its ways as choices ("Pick one way:") and the player picks one per
+material, any time; the pick is kept per character and guide. Nothing asks
+beforehand. A section writes both ways for each material it needs that the Auction House
 sells: the item's `collect` marked `gather` and an `auction` goal. Polestar's
 profession guides write one "Get it" step per material, the farm first and
 the Auction House as its last line (#3661); what no step farms (a pattern)
@@ -849,18 +922,27 @@ else in it does):
 
 - An item with only `auction` goals is always bought; one with only `gather`
   collects is always gathered.
-- Otherwise the player's pick for the item wins, then the guide's way: Buy
-  buys, Gather gathers (an item whose `gather` takes a profession the
-  character lacks, or a lower rank, is bought), and Mix, the default, gathers
-  what the character can (the profession and rank `gather` names; the levels:
-  from 2 below `min`, and for a bag count with no place, cloth looted while
-  levelling, up to 5 past `max`) and buys the rest. A character in Self-Found
-  mode gathers everything.
+- Otherwise the player's pick for the item wins. With no pick, the character
+  gathers what it can and buys the rest: an item whose `gather` takes a
+  profession the character lacks, or a lower rank, is bought, unless the guide
+  itself trains that profession, or raises it to that rank with a `skill`
+  goal, in a step before the `collect` (the character has it by then, so a
+  step shown ahead of its `train` step already gathers); so is one outside its
+  levels (from 2 below `min`, and for a bag count with no place, cloth looted
+  while levelling, up to 5 past `max`), and one that would take more than 45
+  minutes to farm (what the recipe levelled now still needs, at the farm spot
+  the arrow picks). In a paired guide (`skills` naming two) what the
+  gathering skill gathers is gathered whenever the character has that skill,
+  whatever its levels or farm time. A character in Self-Found mode gathers
+  everything.
 
 The counts work as for any `collect` or `buy` under a section (above), so an
 `auction` goal asks only for what the section's crafts still need. Lint warns
-about a `gather` with no `auction` goal for its item in the same section (a
-player who buys would have nothing that buys that share); an `auction` with no
+about a `gather` with no `auction` goal for its item in the same section when
+the guide buys that item in another section (a player who buys would have
+nothing that buys that share); an item the guide never buys is gathered only, on
+purpose (a gathering guide's own ore or herbs: its get step offers no choice
+for it and the Shopping list never lists it), and an `auction` with no
 `gather` is fine (bought only). An `auction` needs `xN`; one for an item that
 binds when picked up is an error. A pack with `auction` or `gather` is written
 in pack format 10 (Polestar 0.4.0).
@@ -1186,6 +1268,66 @@ gets no `spots`, except an NPC who walks around:
     goto 52.3,26.8
     kill 6 x10 quest 7.1
   ```
+- **Gathering areas** (`area <zone> "<name>" …` lines, one per area; no `goto`
+  or `loop` beside them; the Mining, Herbalism, Skinning and Fishing guides,
+  their paired guides and the crafting guides' Get steps): the step's one
+  unpinned `skill` goal (`gain`: the skill points a sweep of the area gives) or
+  `collect` goal (`yield`: its items a sweep gives) gets one candidate per area.
+  A paired gathering step (Herbalism + Mining) holds one unpinned `skill` goal
+  per profession instead: they share the areas (one pick for both, one row
+  counting both skills, the step done when both are), and `gain` is both
+  skills' points a sweep at the pace that brings them to their targets together.
+  `<name>` is the subzone the area lies in, as the client's area table names it
+  (shown in the player's language); `near` marks open ground named after the
+  subzone nearest it ("Durotar: near Razor Hill"). `lvl` is the least character
+  level safe in it: 80% of the spawns inside its outline of the node kinds or
+  beasts it names (every one its spawn markers show there) and most of its
+  ground have no creature that can reach them more than a level above the
+  player, and no such spawn stands by an elite or a town of the other faction
+  (the builder trims the outline round one, or leaves the area out). `count` the
+  nodes it keeps up at once (Skinning: its beasts, `levels` their levels), `lap`
+  the seconds a sweep through its nodes takes, `items` what its nodes give, most
+  first, `respawn` its nodes' grow-back seconds, `starter`
+  a starting area's own, `skill` the profession rank it asks (a water: where no
+  fish get away; offered once the player has it), `nodes "<kind>,<kind>"` the
+  node kinds the step gathers there (their names as the game's objects have
+  them: their spawn markers show while the guide is open), `beasts
+  <npc>:<count>,…` the creatures it skins there, how many of each, most first,
+  `stands <x,y> …` a water's fishing stands (walkable land at its edge within
+  cast range): the arrow leads to the planner's best stand from outside, the
+  nearest from inside; within 20 yd of one is here.
+  `at` is its outline (three corners or more, map percent; where the arrow leads
+  in from); Era-frame unless `live`.
+
+  The window lists the areas for the character's level, best first (travel
+  there plus the time the rest takes, the player's own map first while it is
+  competitive, the one they stand in first while its time is within 10% of the
+  best one's, marked Best then too, and once first until it falls 25% behind; a
+  water a fisher stands at always first): never one above their level or
+  rank, never one only reached through zones that start more than 2 levels
+  above them (a level 3 Tauren is never sent across the Barrens), a starting
+  area's own only up to its `lvl` plus 5 unless nothing else is left, and of
+  areas with one name the largest safe one. Each row has the area's nodes, the
+  level it is safe from, the travel time ("here" in it) and a Guide me; the
+  player's pick is kept (per character, guide and step) while it stays safe for
+  them. The arrow leads into the area the fastest way: to the nearest point of
+  its edge, or by a flight, boat or zeppelin landing inside it. The player is in
+  the area while the game puts them in its subzone (open ground: within 150
+  yards of its outline), and out of it again 15 yards past where they last were
+  in it; in it the arrow rests with the profession's glyph and one line ("Roam
+  Red Cloud Mesa for Copper Ore · Veins show on your minimap";
+  a water: "Fish here until 150"). While any gathering guide is open, its step's
+  `nodes` (Skinning: `beasts`) show every known spawn on zone maps and the
+  minimap. Inside it with nothing gathered for its `respawn` times 0.6 (2.5 to 7
+  minutes), the window offers the next area ("Try … next") until something is
+  gathered there again.
+
+  ```
+  step Mine Copper until 65
+    area Mulgore "Red Cloud Mesa" lvl 1 count 10 lap 412 gain 1.0 items 2770 only Horde starter respawn 277 nodes "Copper Vein" at 49.3,93.6 49.7,88.2 42.0,80.1 40.1,85.0
+    area Durotar "Razor Hill" near lvl 6 count 3 lap 320 gain 0.6 items 2770 only Horde respawn 259 nodes "Copper Vein" at 50.1,40.0 55.2,38.1 56.0,45.3 51.0,46.2
+    skill Mining 65
+  ```
 - **Recorded** (a `kill`, `collect` or `interact` bound to a quest objective,
   `quest Q.O`, outside a `loop` step, that players' recordings place:
   `data/recorded/quests.json` beside the reference data, from `forge record
@@ -1262,7 +1404,10 @@ gets no `spots`, except an NPC who walks around:
   ```
 
   Standing at a point for a few seconds with nothing found moves the arrow to
-  the next, for these goals as for a kill.
+  the next, for these goals as for a kill. Channelling a spell there (Fishing
+  is one) counts as working the point, like a fight: a round of fishing stands
+  holds the arrow at the stand while you fish, though most catches raise no
+  skill, and moves on once you walk to the next.
 
 See docs/ARCHITECTURE.md, Smart logic, "Spawn areas".
 
@@ -1279,10 +1424,14 @@ gets the floor players stand on there, from their recordings
 (`data/npc-floors.json`, `nav city npc-floors`: 3+ people, 70% of them on one
 level). A goal gets the z of the entity's nearest spawn on the goal's
 instance map (its world point's, in the goal's frame), when that spawn is
-within 15 yards of the point. Nothing is guessed: an NPC no source places
-there gets none, and without `spawnz.json` no
-goal gets one. These goals can get one, their point being the NPC's or
-object's (its spawn, or your `@x,y` at it):
+within 15 yards of the point. An NPC met to talk to (any of the verbs below but
+`kill`) with one spawn with a height on the map is that one creature, and the
+data's other points for it are where it walks: those within 100 yards of that
+spawn take its height (Harbinger Balthazad's points round the Undercity's Trade
+Quarter, up to 84 yards from his one spawn with a height, #4363). Nothing else
+is guessed: an NPC no source places there gets none, and without
+`spawnz.json` no goal gets one. These goals can get one, their point being the
+NPC's or object's (its spawn, or your `@x,y` at it):
 
 - `accept` and `turnin` at their NPC or object (not a quest from an item);
 - `talk`, `kill` (the spawn nearest the previous goal; a point at the centre
@@ -1316,7 +1465,9 @@ object's (its spawn, or your `@x,y` at it):
 
 The same rule gives a height, each from its own point, to the other spawn
 places of such a goal (`spots`: a place within 15 yards of one of its spawns;
-the centre of a camp farther from each gets none) and to every candidate of a
+the centre of a camp farther from each, the nearest of its spawns within the
+camp's own radius: the Incendosaurs' camps in the tunnels under Searing Gorge
+lie 19 to 26 yards from their nearest spawn, #4352) and to every candidate of a
 smart target (`nearest`, class and profession trainers, by the candidate's
 own NPC), so the walk to the place or NPC the arrow picks ends on its floor
 too. Any other `goto`, `explore` (places), `collect … nearest`'s farm spots
