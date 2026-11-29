@@ -5,16 +5,19 @@
 --               world map included): the kind's own item icon, cut round, on a soft shadow (no rim: the picture is
 --               the marker). Never on a continent or the world (a dense layer, #4520), nor on any view zoomed out
 --               so far that one unit on screen spans more than MAX_VIEW_YARDS (no carpet of dots);
---   the minimap: a thin hollow ring in the kind's colour, so the game's own tracking blip shows through it where a
+--   the minimap: a thin hollow ring, neutral light grey, so the game's own tracking blip shows through it where a
 --               node is up. Drawn under the pins' frames; local only (the cells around the player), at most
 --               MAX_MINIMAP rings (the nearest), placed again only when the minimap's view changes
 --               (Pins.WatchMinimapView) or the markers do.
--- The data: Core/NodeData.lua (`profession gathering spawns`). The setting: nav.gatherNodes (Settings, and the
--- guide window's line under a gathering step's areas: Nodes.StepLine). The surfaces follow nav.worldPins and
--- nav.minimapPins and pause with the step's pins (Nav/Layers.lua passes them in Nodes.Update).
+-- The data: Core/NodeData.lua (`profession gathering spawns`). The switches: each guide's own (the guide window's line
+-- under a gathering step's areas: Nodes.StepLine, Nodes.GuideOn / GuideSet; kept per character), and nav.gatherNodes
+-- in Settings, the master over them all (off: no spawns anywhere) and a guide's switch while it has never been
+-- touched. The surfaces follow nav.worldPins and nav.minimapPins and pause with the step's pins (Nav/Layers.lua passes
+-- them in Nodes.Update).
 --
 --   Nodes.Update(world, minimap)      the surfaces Nav's layers draw on now; wants read again
---   Nodes.StepLine(stepIndex)         -> { on, kind, category, texts = { … } } for the active guide's step, or nil
+--   Nodes.StepLine(stepIndex)         -> { on, master, kind, category, texts = { … } } for the active guide's step, or nil
+--   Nodes.GuideOn(id), GuideSet(id, on)  a guide's own switch (CharState `gatherSpawns`: only the guides turned off)
 --   Nodes.KindsOf(want)               -> kind indexes (NodeData.kinds) a want (Engine's Own.nodeWant) shows
 --   Nodes.Selected()                  -> the kind indexes shown now (sorted), for the tests
 --   Nodes.stats                       { mmDraws, mmVisited, mmShown, worldDraws, worldShown } (tests, diagnostics)
@@ -256,6 +259,14 @@ local function enabled()
 	return ns.Get("nav.gatherNodes") ~= false and not ns.Hidden()
 end
 
+-- Whether guide `id`'s spawns show: the master setting on and the guide's own switch not turned off (Fitz, try12: Mining
+-- off must leave Herbalism's herbs).
+function Nodes.GuideOn(id)
+	if ns.Get("nav.gatherNodes") == false then return false end
+	local off = id and ns.CharState().gatherSpawns
+	return not (off and off[id] == false)
+end
+
 -- Read the wants again; swap the stores shown when the keys changed (or one waits for its maps). -> true when it did.
 local function refresh()
 	local want = {}
@@ -263,7 +274,9 @@ local function refresh()
 	if enabled() and E and E.TabNodeWants then
 		local ok, tabs = pcall(E.TabNodeWants)
 		for _, t in ipairs(ok and tabs or {}) do
-			for _, w in ipairs(t.wants or {}) do Nodes.KindsOf(w, want) end
+			if Nodes.GuideOn(t.guideId) then
+				for _, w in ipairs(t.wants or {}) do Nodes.KindsOf(w, want) end
+			end
 		end
 	end
 	local same, waiting = true, false
@@ -419,7 +432,9 @@ function Nodes.StepLine(stepIndex)
 	end
 	category = category or kind
 	if not category then return nil end
-	local on = ns.Get("nav.gatherNodes") ~= false
+	local master = ns.Get("nav.gatherNodes") ~= false
+	local G = E.GetGuide and E.GetGuide()
+	local on = Nodes.GuideOn(G and G.id)
 	local texts, format = {}, string.format
 	local function add(s)
 		if s ~= texts[#texts] then texts[#texts + 1] = s end
@@ -432,7 +447,7 @@ function Nodes.StepLine(stepIndex)
 		if kind then add(format(L["%s spawns hidden"], kind)) end
 		add(format(L["%s spawns hidden"], category))
 	end
-	return { on = on, kind = kind, category = category, texts = texts }
+	return { on = on, master = master, kind = kind, category = category, texts = texts }
 end
 
 ---------------------------------------------------------------------------
@@ -898,6 +913,20 @@ ns.On("SETTING_CHANGED", function(path)
 		redrawWorld()
 	end
 end)
+
+-- Turns guide `id`'s own spawns on or off (kept per character; on is the default, so only an off is stored).
+function Nodes.GuideSet(id, on)
+	if not id then return end
+	local st = ns.CharState()
+	if on then
+		if st.gatherSpawns then st.gatherSpawns[id] = nil end
+	else
+		st.gatherSpawns = st.gatherSpawns or {}
+		st.gatherSpawns[id] = false
+	end
+	again()
+	ns.Fire("STEP_UPDATED")
+end
 
 ns.OnLogin(function()
 	if WorldMapFrame then watch(WorldMapFrame) end

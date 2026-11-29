@@ -4347,8 +4347,10 @@ tooltip with its name; never on a continent or the world, nor on a view zoomed o
 the minimap an 18 px hollow ring, neutral light grey at 75% over a faint dark outline, the same for every kind (the game's yellow tracking dot shows through its 9 px hole; beasts a small neutral dot),
 under Pins' frames, at most 80, the nearest. Each kind's points and 200 yd grid are decoded once and kept; a step
 change swaps which kinds show. The minimap redraws on `Pins.WatchMinimapView` only; the zone map on MapCanvas'
-view events. `nav.gatherNodes` (default on; Settings > Map pins and the window's line under the areas) hides them
-for every tab; `nav.worldPins` / `nav.minimapPins` and the step-pins pause apply as to Nav's other layers. The
+view events. The window's line under the areas switches that guide's own spawns (`Nodes.GuideSet`, CharState
+`gatherSpawns`: only the guides turned off; the markers are the union of the open tabs whose switch is on);
+`nav.gatherNodes` (default on; Settings > Map pins) is the master over them all, the line's switch greyed while it is
+off; `nav.worldPins` / `nav.minimapPins` and the step-pins pause apply as to Nav's other layers. The
 window's line (`Nodes.StepLine`) is one measured line with no glyph and the switch in the count column: the kinds by
 name ("Copper spawns on your map and minimap"), else their category ("Ore spawns …"), else "Ore spawns on your map".
 

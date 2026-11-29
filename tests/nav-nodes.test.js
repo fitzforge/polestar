@@ -212,7 +212,7 @@ emit({ visited = visited, shown = shown1, capped = capped, still = s.mmDraws - d
 	assert.equal(out.still, 0, 'standing still: no redraw');
 });
 
-test('the window\'s line under the areas names the spawns; its switch hides them on both maps for every gathering tab and is kept over a reload', () => {
+test('the window\'s line under the areas names the spawns; its switch hides that guide\'s spawns only, kept over a reload; Settings is the master', () => {
 	const first = run(`open({ "test/herbs", "test/mining" }, "test/mining")
 local GF = Polestar.UI.GuideFrame
 Polestar.Set("ui.shown", true); stub.advance(0.5); GF.Layout(); stub.advance(0.5)
@@ -221,21 +221,30 @@ local f = GF.RegionFrame("get") or GF.RegionFrame("areas")
 local row = f and f.psSpawns
 local listed = row and row:IsShown() and row.Text:GetText() or false
 local glyph = row.Icon:IsShown()
+local both = shown()
 row.psButton:Click(); stub.advance(0.3)
 local off = Nodes.StepLine(E.GetStepIndex())
-emit({ line = line.texts, listed = listed, glyph = glyph, offText = off.texts, shownOff = #Nodes.Selected(), zone = mapOn(1412, 1), saved = "PolestarDB = " .. dump(PolestarDB) })`);
+emit({ line = line.texts, listed = listed, glyph = glyph, both = both, offText = off.texts, after = shown(), master = Polestar.Get("nav.gatherNodes"),
+	zone = mapOn(1412, 1), saved = "PolestarDB = " .. dump(PolestarDB) .. "\\nPolestarCharDB = " .. dump(PolestarCharDB) })`);
 	assert.deepEqual(first.line, ['Copper spawns on your map and minimap', 'Ore spawns on your map and minimap', 'Ore spawns on your map'],
 		'the English node noun dropped ("spawns" says it), then the category, then the short form');
 	assert.equal(first.listed, 'Copper spawns on your map and minimap', 'under the areas, with its switch: the kind fits at the default width');
 	assert.equal(first.glyph, false, 'no mark of its own: its words on the rows\' text column');
+	assert.ok(first.both.includes('Copper Vein') && first.both.includes('Peacebloom'), `both tabs' kinds: ${first.both}`);
 	assert.deepEqual(first.offText, ['Copper spawns hidden', 'Ore spawns hidden']);
-	assert.equal(first.shownOff, 0, 'no markers for either gathering tab');
-	assert.equal(first.zone, 0);
-	const second = run(`open({ "test/mining" }, "test/mining")
-emit({ on = Polestar.Get("nav.gatherNodes"), n = #Nodes.Selected(), text = Nodes.StepLine(E.GetStepIndex()).texts[1] })`, first.saved);
-	assert.equal(second.on, false, 'kept over a reload');
-	assert.equal(second.n, 0);
+	assert.ok(!first.after.includes('Copper Vein') && first.after.includes('Peacebloom'), `Mining off, Herbalism's herbs stay: ${first.after}`);
+	assert.equal(first.master, true, 'the Settings master untouched');
+	assert.ok(first.zone > 0, 'the herbs still on the zone map');
+	const second = run(`open({ "test/herbs", "test/mining" }, "test/mining")
+local r = { n = shown(), text = Nodes.StepLine(E.GetStepIndex()).texts[1] }
+Polestar.Set("nav.gatherNodes", false); stub.advance(0.3)
+r.masterOff = #Nodes.Selected()
+r.line = Nodes.StepLine(E.GetStepIndex())
+emit(r)`, first.saved);
+	assert.ok(!second.n.includes('Copper Vein') && second.n.includes('Peacebloom'), `kept over a reload: ${second.n}`);
 	assert.equal(second.text, 'Copper spawns hidden');
+	assert.equal(second.masterOff, 0, 'Settings off: no spawns anywhere');
+	assert.equal(second.line.master, false, 'the line knows the master is off (its switch greyed)');
 });
 
 test('several kinds read once in English: "Copper and Tin spawns"; past two the category, never "and N more"; Fishing "Fishing pool spawns"; Skinning "Beast spawns"', () => {

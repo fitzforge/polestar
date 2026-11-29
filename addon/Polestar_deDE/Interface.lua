@@ -380,6 +380,8 @@
 --   No safe veins yet
 --   %s from level %d
 --   from level %d
+--   Off in Settings
+--   Show this guide's node spawns
 -- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
 -- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
 -- and take its key off this list.
@@ -5762,6 +5764,8 @@ L["No safe veins yet"] = "Noch keine sicheren Vorkommen"
 L["%s from level %d"] = "%s ab Stufe %d"
 L["from level %d"] = "ab Stufe %d"
 -- L["Click to pick it"] = ""
+L["Off in Settings"] = "In den Einstellungen aus"
+L["Show this guide's node spawns"] = "Fundorte dieses Guides zeigen"
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "Nahe %s, %s"
