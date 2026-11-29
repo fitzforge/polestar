@@ -122,9 +122,9 @@ return {
 	-- {item:785} Mageroyal · {item:2450} Briarthorn · {object:2045} Stranglekelp · {item:2453} Bruiseweed · {skill:182} Herbalism
 	["Gather {item:785}, {item:2450}, {object:2045}, {item:2453} and Wild Steelbloom until {skill:182} 125"] = "",
 
-	-- Step 28: Gather Mageroyal, Briarthorn, Bruiseweed, Wild Steelbloom and Kingsblood until Herbalism 150
-	-- {item:785} Mageroyal · {item:2450} Briarthorn · {item:2453} Bruiseweed · {item:3356} Kingsblood · {skill:182} Herbalism
-	["Gather {item:785}, {item:2450}, {item:2453}, Wild Steelbloom and {item:3356} until {skill:182} 150"] = "",
+	-- Step 28: Gather Mageroyal, Briarthorn, Stranglekelp, Bruiseweed, Wild Steelbloom and Kingsblood until Herbalism 150
+	-- {item:785} Mageroyal · {item:2450} Briarthorn · {object:2045} Stranglekelp · {item:2453} Bruiseweed · {item:3356} Kingsblood · {skill:182} Herbalism
+	["Gather {item:785}, {item:2450}, {object:2045}, {item:2453}, Wild Steelbloom and {item:3356} until {skill:182} 150"] = "",
 
 	-- Step 29: Train Expert Herbalism
 	-- {skill:182} Herbalism
@@ -134,9 +134,9 @@ return {
 	-- {item:2450} Briarthorn · {item:2453} Bruiseweed · {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot · {skill:182} Herbalism
 	["Gather {item:2450}, {item:2453}, {object:1623}, {item:3356} and {item:3357} until {skill:182} 160"] = "",
 
-	-- Step 31: Gather Briarthorn, Stranglekelp, Bruiseweed, Wild Steelbloom, Kingsblood and Liferoot until Herbalism 170
-	-- {item:2450} Briarthorn · {object:2045} Stranglekelp · {item:2453} Bruiseweed · {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot · {skill:182} Herbalism
-	["Gather {item:2450}, {object:2045}, {item:2453}, {object:1623}, {item:3356} and {item:3357} until {skill:182} 170"] = "",
+	-- Step 31: Gather Briarthorn, Stranglekelp, Bruiseweed, Wild Steelbloom, Kingsblood, Liferoot and Fadeleaf until Herbalism 170
+	-- {item:2450} Briarthorn · {object:2045} Stranglekelp · {item:2453} Bruiseweed · {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot · {item:3818} Fadeleaf · {skill:182} Herbalism
+	["Gather {item:2450}, {object:2045}, {item:2453}, {object:1623}, {item:3356}, {item:3357} and {item:3818} until {skill:182} 170"] = "",
 
 	-- Step 32: Gather 60 Briarthorn
 	-- {item:2450} Briarthorn
@@ -206,7 +206,7 @@ return {
 	["Gather 36 {item:3356}"] = "",
 	-- {skill:182} Herbalism
 	-- plural, as words: Mana Potions = {spell:3452} Mana Potion
-	["For 36 Mana Potions. {skill:182} 170 to 178 on the way."] = "",
+	["For 36 Mana Potions. {skill:182} 170 to 176 on the way."] = "",
 
 	-- Step 48: Gather 36 Stranglekelp
 	-- {object:2045} Stranglekelp
@@ -272,42 +272,42 @@ return {
 	-- {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn · {skill:182} Herbalism
 	["Gather {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821} and Khadgar's Whisker until {skill:182} 210"] = "",
 
-	-- Step 63: Gather Kingsblood, Liferoot, Fadeleaf, Goldthorn, Khadgar's Whisker and Purple Lotus until Herbalism 230
-	-- {item:3356} Kingsblood · {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn · {item:8831} Purple Lotus · {skill:182} Herbalism
-	["Gather {item:3356}, {item:3357}, {item:3818}, {item:3821}, Khadgar's Whisker and {item:8831} until {skill:182} 230"] = "",
-
-	-- Step 64: Gather 26 Liferoot
+	-- Step 63: Gather 26 Liferoot
 	-- {item:3357} Liferoot
 	["Gather 26 {item:3357}"] = "",
 	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion
 	["For 26 Nature Protection Potions."] = "",
 
-	-- Step 65: Gather 26 Stranglekelp
+	-- Step 64: Gather 26 Stranglekelp
 	-- {object:2045} Stranglekelp
 	["Gather 26 {object:2045}"] = "",
 
-	-- Step 66: Train Artisan Alchemy
+	-- Step 65: Train Artisan Alchemy
 	-- {skill:171} Alchemy
 	["Train Artisan {skill:171}"] = "",
 
-	-- Step 67: Use Recipe: Nature Protection Potion
+	-- Step 66: Use Recipe: Nature Protection Potion
 	["Taught at 195, earlier in the guide."] = "",
 
-	-- Step 68: Craft 26 Nature Protection Potions until 235
+	-- Step 67: Craft 26 Nature Protection Potions until 235
 	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion
 	["Craft 26 Nature Protection Potions until 235"] = "",
 	["Green for the last 5 points: a few extra may be needed."] = "",
 
-	-- Step 69: Gather 15 Khadgar's Whisker
+	-- Step 68: Gather 15 Khadgar's Whisker
 	-- {object:2043} Khadgar's Whisker
 	["Gather 15 {object:2043}"] = "",
 	["For 15 Elixirs of Greater Intellect."] = "",
 
+	-- Step 69: Gather Wild Steelbloom, Kingsblood, Liferoot, Fadeleaf, Goldthorn, Khadgar's Whisker and Purple Lotus until Herbalism 230
+	-- {object:1623} Wild Steelbloom · {item:3356} Kingsblood · {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn · {item:8831} Purple Lotus · {skill:182} Herbalism
+	["Gather {object:1623}, {item:3356}, {item:3357}, {item:3818}, {item:3821}, Khadgar's Whisker and {item:8831} until {skill:182} 230"] = "",
+	-- {skill:182} Herbalism
+	["The next crafts need {skill:182} 260."] = "",
+
 	-- Step 70: Gather Liferoot, Fadeleaf, Goldthorn, Khadgar's Whisker, Purple Lotus and Sungrass until Herbalism 260
 	-- {item:3357} Liferoot · {item:3818} Fadeleaf · {item:3821} Goldthorn · {object:2043} Khadgar's Whisker · {item:8831} Purple Lotus · {item:8838} Sungrass · {skill:182} Herbalism
 	["Gather {item:3357}, {item:3818}, {item:3821}, {object:2043}, {item:8831} and {item:8838} until {skill:182} 260"] = "",
-	-- {skill:182} Herbalism
-	["The next crafts need {skill:182} 260."] = "",
 
 	-- Step 71: Gather Goldthorn, Khadgar's Whisker, Purple Lotus, Sungrass and Golden Sansam until Herbalism 270
 	-- {item:3821} Goldthorn · {object:2043} Khadgar's Whisker · {item:8831} Purple Lotus · {item:8838} Sungrass · {item:13464} Golden Sansam · {skill:182} Herbalism
@@ -381,9 +381,9 @@ return {
 	-- {item:13445} Elixir of Greater Defense
 	["It teaches {item:13445}."] = "",
 
-	-- Step 88: Gather Purple Lotus, Arthas' Tears, Sungrass, Golden Sansam, Dreamfoil, Mountain Silversage and Plaguebloom until Herbalism 300
-	-- {item:8831} Purple Lotus · {item:8836} Arthas' Tears · {item:8838} Sungrass · {item:13464} Golden Sansam · {item:13463} Dreamfoil · {item:13465} Mountain Silversage · {item:13466} Plaguebloom · {skill:182} Herbalism
-	["Gather {item:8831}, {item:8836}, {item:8838}, {item:13464}, {item:13463}, {item:13465} and {item:13466} until {skill:182} 300"] = "",
+	-- Step 88: Gather Purple Lotus, Sungrass, Golden Sansam, Dreamfoil, Mountain Silversage and Plaguebloom until Herbalism 300
+	-- {item:8831} Purple Lotus · {item:8838} Sungrass · {item:13464} Golden Sansam · {item:13463} Dreamfoil · {item:13465} Mountain Silversage · {item:13466} Plaguebloom · {skill:182} Herbalism
+	["Gather {item:8831}, {item:8838}, {item:13464}, {item:13463}, {item:13465} and {item:13466} until {skill:182} 300"] = "",
 	-- {skill:182} Herbalism · {skill:171} Alchemy
 	["{skill:182} 300 first: the guide ends with {skill:171}."] = "",
 

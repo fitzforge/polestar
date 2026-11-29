@@ -63,11 +63,9 @@ step Get 105 Ruined Leather Scraps
   collect 2934 x105 gather Skinning 1
   area Zephras Isle "Thendal Grove" near lvl 3 count 130 lap 2157 yield 124.0 levels 1-4 only Skyborne live starter respawn 300 beasts 250873:70,250937:31,250926:29 at 38.9,31.5 46.6,29.6 48.8,25.7 47.3,21.1 47.1,20.5 45.4,19.4 35.4,22.5 34.5,24.9 36.2,30.5
   area Dun Morogh "Coldridge Valley" lvl 2 count 95 lap 1687 yield 94.6 levels 1-3 only Alliance starter respawn 300 beasts 705:43,708:41,704:11 at 24.5,80.1 29.6,78.7 31.5,76.2 32.9,71.5 32.9,70.6 31.7,68.6 24.1,67.3 20.1,68.8 19.5,70.9 18.9,75.3
-  area Teldrassil "Shadowglen" lvl 2 count 75 lap 1440 yield 74.6 levels 1-2 only Alliance starter respawn 300 beasts 1984:21,2031:21,2032:19,1985:14 at 58.2,47.5 60.7,47.1 62.5,46.2 65.0,40.5 62.9,33.7 60.0,30.7 59.1,30.6 54.8,36.7 55.0,43.8 56.7,46.3
+  area Teldrassil "Shadowglen" lvl 2 count 53 lap 1121 yield 52.6 levels 1-2 only Alliance starter respawn 300 beasts 2031:20,1984:18,2032:15 at 58.1,47.5 60.6,47.1 62.5,46.2 64.9,40.3 62.8,33.6 59.1,30.6 55.0,43.6 56.6,46.2
   area Elwynn Forest "Northshire Valley" lvl 5 count 66 lap 1382 yield 63.4 levels 1-4 only Alliance starter respawn 300 beasts 69:26,299:26,525:14 at 52.4,64.2 55.7,62.6 57.4,61.3 57.7,60.7 53.2,34.0 48.5,32.4 46.1,33.2 44.8,34.0 41.0,59.0 41.0,59.3
-  area Zephras Isle "West Pylon Watchtower" lvl 5 count 149 lap 2429 yield 96.3 levels 5-6 only Skyborne,Alliance live starter respawn 300 beasts 251661:59,251245:35,250868:26,271712:26,251291:3 at 40.2,65.2 43.3,65.0 45.9,63.0 46.5,56.7 45.9,54.1 44.2,53.5 41.9,54.1 39.5,59.2 39.1,60.8 39.6,64.8
   area Dun Morogh "Coldridge Valley" lvl 1 count 44 lap 929 yield 43.7 levels 1-2 only Alliance starter respawn 300 beasts 705:33,704:11 at 24.3,78.7 28.0,79.0 29.4,78.8 31.5,76.0 31.9,73.7 31.3,72.5 28.2,70.8 22.6,78.0
-  area Teldrassil "Shadowglen" lvl 1 count 53 lap 1121 yield 52.6 levels 1-2 only Alliance starter respawn 300 beasts 2031:20,1984:18,2032:15 at 58.1,47.5 60.6,47.1 62.5,46.2 64.9,40.3 62.8,33.6 59.1,30.6 55.0,43.6 56.6,46.2
   area Mulgore "Red Cloud Mesa" lvl 2 count 144 lap 2457 yield 143.1 levels 1-3 only Horde starter respawn 300 beasts 2955:90,2961:54 at 44.8,94.9 53.6,93.1 55.0,85.6 51.8,74.2 45.7,72.4 44.0,73.2 41.7,76.7 39.6,83.2 40.2,89.2 41.1,91.1
   area Durotar "Valley of Trials" lvl 2 count 114 lap 1976 yield 113.4 levels 1-3 only Horde starter respawn 300 beasts 3098:63,3124:51 at 45.4,73.6 47.5,69.2 48.3,63.9 47.2,59.4 43.1,55.6 41.6,56.5 38.9,60.7 39.7,69.1 40.4,71.2 43.2,74.5
   area Tirisfal Glades "Deathknell" lvl 3 count 59 lap 1259 yield 58.6 levels 1-3 only Horde starter respawn 300 beasts 1512:39,1513:20 at 31.3,73.5 36.0,72.3 38.5,61.7 38.2,57.3 37.2,55.7 32.4,55.2 31.4,55.3 27.1,63.5 27.2,67.8 29.0,73.3
@@ -98,28 +96,27 @@ step Get 25 Light Leather
   tip For 20 Embossed Leather Gloves.
   collect 2318 x25 gather Skinning 1
   area Darkshore "Remtravel's Excavation" near lvl 18 count 95 lap 1916 yield 91.9 levels 10-17 only Alliance respawn 300 beasts 2323:32,2237:16,2165:15,2187:13,2164:8,2322:5,2069:4,2070:1,2321:1 at 37.5,92.6 40.6,91.4 42.6,90.2 44.3,83.2 44.5,81.2 40.8,75.3 37.7,73.3 30.7,72.4 29.8,74.1 29.6,89.0
-  area Ashenvale "Maestra's Post" lvl 19 count 25 lap 659 yield 23.8 levels 18-19 only Alliance respawn 300 beasts 3816:18,3823:7 at 28.0,35.2 28.9,32.6 29.8,13.1 26.4,13.9 25.1,15.0 24.9,24.1 27.4,34.6
-  area Wetlands "Black Channel Marsh" lvl 24 count 75 lap 1537 yield 45.4 levels 21-24 only Alliance respawn 300 beasts 1020:25,1417:23,1021:16,1400:11 at 23.7,61.5 32.1,41.6 29.1,32.8 26.9,31.4 15.1,46.1 14.4,47.6 12.7,55.1 13.9,60.6
-  area Hillsbrad Foothills "Darrow Hill" near lvl 25 count 86 lap 1756 yield 51.3 levels 22-25 only Alliance respawn 300 beasts 2354:35,2384:31,2356:20 at 42.8,64.8 55.6,53.2 57.2,43.1 55.8,39.1 54.4,35.7 52.0,30.4 50.1,29.6 36.5,29.8 35.1,32.8 33.7,57.5
+  area Ashenvale "The Shrine of Aessina" lvl 20 count 31 lap 921 yield 31.9 levels 19-19 only Alliance respawn 300 beasts 3823:31 at 34.1,60.9 35.7,58.6 32.8,50.4 30.6,47.6 16.4,45.0 15.2,45.4 18.9,58.7
+  area Duskwood "The Darkened Bank" lvl 23 count 18 lap 637 yield 18.5 levels 19-19 only Alliance respawn 300 beasts 213:18 at 30.6,27.9 65.0,16.9 58.9,15.2 47.6,16.2 16.3,23.3 26.3,26.8
+  area Hillsbrad Foothills "Darrow Hill" near lvl 25 count 83 lap 1713 yield 49.5 levels 22-25 only Alliance respawn 300 beasts 2354:33,2384:30,2356:20 at 42.8,64.8 55.6,53.2 57.2,43.1 55.8,39.1 54.4,35.7 54.1,35.3 50.1,29.6 36.5,29.8 35.1,32.7 33.7,57.5
   area Zephras Isle "Windfield Orchard" near lvl 9 count 173 lap 2771 yield 68.9 levels 5-10 only Skyborne,Alliance live respawn 300 beasts 251707:64,250874:60,251245:20,250868:10,251661:9,250928:8,271712:2 at 52.1,87.1 52.5,83.8 52.5,80.2 46.3,69.2 44.1,68.5 43.5,68.7 43.3,69.0 43.3,69.3 45.3,82.4 48.4,86.6
   area Elwynn Forest "Jerod's Landing" near lvl 8 count 149 lap 2480 yield 52.2 levels 4-8 only Alliance respawn 300 beasts 524:63,822:38,525:25,1922:21,113:2 at 45.3,87.0 54.9,87.2 64.7,81.2 66.4,78.9 66.4,75.7 61.3,60.4 56.6,57.7 49.1,59.9 43.3,69.0 42.5,78.1
-  area Dun Morogh "Kharanos" lvl 7 count 111 lap 1977 yield 40.2 levels 5-7 only Alliance respawn 300 beasts 1125:41,1126:13,1128:13,1201:13,1131:8,1138:8,1196:6,1199:5,1127:4 at 44.1,68.0 56.4,60.8 56.4,47.3 51.4,42.3 50.6,42.4 43.4,44.1 42.7,45.2 42.4,56.6 42.8,60.8
+  area Dun Morogh "Brewnall Village" near lvl 7 count 84 lap 1649 yield 31.6 levels 5-7 only Alliance respawn 300 beasts 1196:26,1127:24,1201:20,1125:6,1128:4,1131:3,1126:1 at 35.0,59.3 39.1,43.2 39.4,39.9 35.5,35.1 34.3,34.4 31.0,34.8 27.2,38.6 24.9,46.3 24.9,56.4 31.4,58.8
   area Loch Modan "Silver Stream Mine" near lvl 10 count 24 lap 652 yield 10.8 levels 10-10 only Alliance respawn 300 beasts 1190:24 at 29.6,48.4 37.9,41.2 39.0,39.0 39.4,36.9 40.6,28.9 30.3,13.8 24.7,12.5 23.4,20.4 26.4,40.2
-  area Westfall "Gold Coast Quarry" lvl 12 count 28 lap 876 yield 12.6 levels 10-10 only Alliance respawn 300 beasts 834:19,833:9 at 51.0,46.1 54.1,38.8 57.1,26.6 56.8,22.0 47.8,14.2 41.0,16.8 35.6,25.6 29.7,36.9 31.9,40.9 34.7,43.7
+  area Westfall "Gold Coast Quarry" lvl 13 count 28 lap 876 yield 12.6 levels 10-10 only Alliance respawn 300 beasts 834:19,833:9 at 51.0,46.1 54.1,38.8 57.1,26.6 56.8,22.0 47.8,14.2 41.0,16.8 35.6,25.6 29.7,36.9 31.9,40.9 34.7,43.7
   area Teldrassil "Starbreeze Village" lvl 7 count 28 lap 814 yield 10.1 levels 5-7 only Alliance respawn 300 beasts 2042:20,2043:8 at 56.7,74.7 61.6,74.2 62.8,73.6 63.7,72.9 69.3,54.9 68.5,53.4 53.2,55.0 52.3,58.1 52.2,62.2 55.4,73.0
-  area Zephras Isle "West Pylon Watchtower" lvl 5 count 149 lap 2429 yield 52.7 levels 5-6 only Skyborne,Alliance live starter respawn 300 beasts 251661:59,251245:35,250868:26,271712:26,251291:3 at 40.2,65.2 43.3,65.0 45.9,63.0 46.5,56.7 45.9,54.1 44.2,53.5 41.9,54.1 39.5,59.2 39.1,60.8 39.6,64.8
   area Dun Morogh "The Grizzled Den" lvl 5 count 43 lap 914 yield 15.1 levels 5-5 only Alliance starter respawn 300 beasts 1125:20,1199:12,1128:11 at 42.5,67.7 43.6,67.1 45.5,62.3 45.9,58.4 45.8,57.7 44.3,55.1 39.1,57.1 37.3,59.6 38.2,65.2 42.0,67.7
   area Teldrassil "Dolanaar" lvl 5 count 21 lap 600 yield 7.4 levels 5-5 only Alliance starter respawn 300 beasts 2042:21 at 54.5,65.9 60.1,63.7 62.7,61.8 63.4,61.0 63.4,60.2 62.1,58.8 53.3,54.9 50.4,59.0 50.9,62.4
   area The Barrens "Raptor Grounds" near lvl 17 count 98 lap 1958 yield 91.0 levels 13-17 only Horde respawn 300 beasts 3245:26,3255:17,3426:14,3256:12,3461:11,4127:9,3248:5,3234:4 at 55.0,53.1 58.2,52.1 59.6,49.5 59.5,45.2 57.7,42.0 55.6,41.0 52.4,43.1 51.4,47.4 52.8,51.6 53.5,52.7
-  area Ashenvale "Lake Falathim" near lvl 19 count 53 lap 1243 yield 50.0 levels 18-19 only Horde respawn 300 beasts 3816:42,3823:11 at 18.0,39.6 21.8,39.2 23.2,35.0 25.7,23.0 19.5,20.3 16.8,20.2 15.7,23.2 14.8,30.8 16.0,36.4 16.8,39.0
+  area Ashenvale "Lake Falathim" near lvl 19 count 34 lap 850 yield 31.3 levels 18-18 only Horde respawn 300 beasts 3816:34 at 18.0,39.6 19.7,39.6 21.9,39.1 23.3,34.8 23.2,29.6 16.8,20.2 15.7,23.2 14.8,30.7 16.8,39.0
   area Silverpine Forest "The Shining Strand" near lvl 12 count 54 lap 1223 yield 40.2 levels 10-12 only Horde respawn 300 beasts 1766:30,1778:16,1797:7,1765:1 at 48.5,27.2 60.2,16.0 60.4,9.9 60.1,8.3 59.0,6.1 56.9,7.2 41.8,18.2 41.8,19.7 45.5,26.8
-  area Stonetalon Mountains "Mirkfallon Lake" lvl 22 count 31 lap 804 yield 22.5 levels 18-21 only Horde respawn 300 beasts 4012:14,4009:11,4018:6 at 45.7,48.2 52.1,46.5 55.5,43.8 55.9,42.1 52.1,34.5 50.7,32.2 46.4,26.3 44.3,45.3
+  area Stonetalon Mountains "Mirkfallon Lake" lvl 22 count 24 lap 703 yield 18.5 levels 18-21 only Horde respawn 300 beasts 4009:12,4012:12 at 59.3,48.9 60.8,45.1 50.6,32.2 49.5,32.5 47.4,34.1 44.2,45.1 45.6,48.0
   area Zephras Isle "Fairweather Stables" near lvl 9 count 186 lap 2957 yield 76.4 levels 8-10 only Skyborne,Horde live respawn 300 beasts 251707:96,250874:82,254588:8 at 51.9,87.2 54.5,81.8 55.0,79.5 54.6,77.0 51.9,74.1 50.1,73.8 48.1,74.5 46.8,78.9 46.8,80.1 48.1,86.5
   area Durotar "Razormane Grounds" lvl 9 count 138 lap 2353 yield 51.7 levels 6-9 only Horde respawn 300 beasts 3099:43,3126:34,3100:24,3122:17,3123:12,3127:7,3130:1 at 39.4,52.7 41.1,52.5 46.4,48.8 48.8,40.1 47.3,35.0 43.6,31.6 36.9,30.2 35.1,32.4 34.4,43.4 35.4,49.5
-  area Mulgore "Thunderhorn Water Well" near lvl 8 count 138 lap 2442 yield 53.6 levels 6-9 only Horde respawn 300 beasts 2959:68,3035:50,2957:15,2956:4,3566:1 at 47.2,50.8 56.2,46.5 56.4,36.9 52.4,32.4 45.7,29.7 44.3,30.8 40.8,37.7 40.4,42.3 40.9,45.5 43.8,49.4
-  area Tirisfal Glades "Brightwater Lake" lvl 8 count 112 lap 2035 yield 41.9 levels 5-8 only Horde respawn 300 beasts 1548:38,1554:32,1553:24,1547:18 at 64.9,50.1 72.0,49.9 75.3,44.7 77.4,34.5 74.5,27.9 69.8,27.6 62.8,33.2 60.2,38.5 59.3,42.1 61.9,47.7
+  area Mulgore "Thunderhorn Water Well" near lvl 8 count 95 lap 1856 yield 37.0 levels 6-7 only Horde respawn 300 beasts 2959:54,3035:38,2956:3 at 47.2,50.8 54.9,47.5 56.2,46.4 56.4,36.8 52.4,32.4 45.8,29.7 40.8,37.6 40.4,42.2 40.9,45.5 43.8,49.4
+  area Tirisfal Glades "Brill" near lvl 7 count 74 lap 1478 yield 27.0 levels 5-7 only Horde respawn 300 beasts 1553:38,1547:19,1548:17 at 55.2,66.9 65.4,62.2 67.7,56.5 66.6,49.7 63.2,47.1 51.4,47.8 50.5,50.0 49.5,61.1 50.3,63.8 52.5,65.8
   area Mulgore "Brambleblade Ravine" lvl 4 count 42 lap 988 yield 2.4 levels 3-4 only Horde starter respawn 300 beasts 2966:16,2954:14,2961:12 at 55.8,95.5 57.6,94.7 59.6,91.4 66.1,77.4 63.2,75.4 61.7,74.9 59.0,76.3 56.2,81.3 54.2,92.2
-  area Tirisfal Glades "Brill" near lvl 5 count 24 lap 693 yield 8.4 levels 5-5 only Horde starter respawn 300 beasts 1547:24 at 65.0,62.8 68.9,58.5 68.2,53.0 64.7,42.2 62.5,38.4 60.3,39.5 54.7,53.6
+  area Tirisfal Glades "Brill" near lvl 6 count 24 lap 693 yield 8.4 levels 5-5 only Horde respawn 300 beasts 1547:24 at 65.0,62.8 68.9,58.5 68.2,53.0 64.7,42.2 62.5,38.4 60.3,39.5 54.7,53.6
   auction 2318 x25
 
 step Learn Embossed Leather Gloves
@@ -150,28 +147,27 @@ step Get 90 Light Leather
   tip For the crafts to 80.
   collect 2318 x90 gather Skinning 1
   area Darkshore "Remtravel's Excavation" near lvl 18 count 95 lap 1916 yield 91.9 levels 10-17 only Alliance respawn 300 beasts 2323:32,2237:16,2165:15,2187:13,2164:8,2322:5,2069:4,2070:1,2321:1 at 37.5,92.6 40.6,91.4 42.6,90.2 44.3,83.2 44.5,81.2 40.8,75.3 37.7,73.3 30.7,72.4 29.8,74.1 29.6,89.0
-  area Ashenvale "Maestra's Post" lvl 19 count 25 lap 659 yield 23.8 levels 18-19 only Alliance respawn 300 beasts 3816:18,3823:7 at 28.0,35.2 28.9,32.6 29.8,13.1 26.4,13.9 25.1,15.0 24.9,24.1 27.4,34.6
-  area Wetlands "Black Channel Marsh" lvl 24 count 75 lap 1537 yield 45.4 levels 21-24 only Alliance respawn 300 beasts 1020:25,1417:23,1021:16,1400:11 at 23.7,61.5 32.1,41.6 29.1,32.8 26.9,31.4 15.1,46.1 14.4,47.6 12.7,55.1 13.9,60.6
-  area Hillsbrad Foothills "Darrow Hill" near lvl 25 count 86 lap 1756 yield 51.3 levels 22-25 only Alliance respawn 300 beasts 2354:35,2384:31,2356:20 at 42.8,64.8 55.6,53.2 57.2,43.1 55.8,39.1 54.4,35.7 52.0,30.4 50.1,29.6 36.5,29.8 35.1,32.8 33.7,57.5
+  area Ashenvale "The Shrine of Aessina" lvl 20 count 31 lap 921 yield 31.9 levels 19-19 only Alliance respawn 300 beasts 3823:31 at 34.1,60.9 35.7,58.6 32.8,50.4 30.6,47.6 16.4,45.0 15.2,45.4 18.9,58.7
+  area Duskwood "The Darkened Bank" lvl 23 count 18 lap 637 yield 18.5 levels 19-19 only Alliance respawn 300 beasts 213:18 at 30.6,27.9 65.0,16.9 58.9,15.2 47.6,16.2 16.3,23.3 26.3,26.8
+  area Hillsbrad Foothills "Darrow Hill" near lvl 25 count 83 lap 1713 yield 49.5 levels 22-25 only Alliance respawn 300 beasts 2354:33,2384:30,2356:20 at 42.8,64.8 55.6,53.2 57.2,43.1 55.8,39.1 54.4,35.7 54.1,35.3 50.1,29.6 36.5,29.8 35.1,32.7 33.7,57.5
   area Zephras Isle "Windfield Orchard" near lvl 9 count 173 lap 2771 yield 68.9 levels 5-10 only Skyborne,Alliance live respawn 300 beasts 251707:64,250874:60,251245:20,250868:10,251661:9,250928:8,271712:2 at 52.1,87.1 52.5,83.8 52.5,80.2 46.3,69.2 44.1,68.5 43.5,68.7 43.3,69.0 43.3,69.3 45.3,82.4 48.4,86.6
   area Elwynn Forest "Jerod's Landing" near lvl 8 count 149 lap 2480 yield 52.2 levels 4-8 only Alliance respawn 300 beasts 524:63,822:38,525:25,1922:21,113:2 at 45.3,87.0 54.9,87.2 64.7,81.2 66.4,78.9 66.4,75.7 61.3,60.4 56.6,57.7 49.1,59.9 43.3,69.0 42.5,78.1
-  area Dun Morogh "Kharanos" lvl 7 count 111 lap 1977 yield 40.2 levels 5-7 only Alliance respawn 300 beasts 1125:41,1126:13,1128:13,1201:13,1131:8,1138:8,1196:6,1199:5,1127:4 at 44.1,68.0 56.4,60.8 56.4,47.3 51.4,42.3 50.6,42.4 43.4,44.1 42.7,45.2 42.4,56.6 42.8,60.8
+  area Dun Morogh "Brewnall Village" near lvl 7 count 84 lap 1649 yield 31.6 levels 5-7 only Alliance respawn 300 beasts 1196:26,1127:24,1201:20,1125:6,1128:4,1131:3,1126:1 at 35.0,59.3 39.1,43.2 39.4,39.9 35.5,35.1 34.3,34.4 31.0,34.8 27.2,38.6 24.9,46.3 24.9,56.4 31.4,58.8
   area Loch Modan "Silver Stream Mine" near lvl 10 count 24 lap 652 yield 10.8 levels 10-10 only Alliance respawn 300 beasts 1190:24 at 29.6,48.4 37.9,41.2 39.0,39.0 39.4,36.9 40.6,28.9 30.3,13.8 24.7,12.5 23.4,20.4 26.4,40.2
-  area Westfall "Gold Coast Quarry" lvl 12 count 28 lap 876 yield 12.6 levels 10-10 only Alliance respawn 300 beasts 834:19,833:9 at 51.0,46.1 54.1,38.8 57.1,26.6 56.8,22.0 47.8,14.2 41.0,16.8 35.6,25.6 29.7,36.9 31.9,40.9 34.7,43.7
+  area Westfall "Gold Coast Quarry" lvl 13 count 28 lap 876 yield 12.6 levels 10-10 only Alliance respawn 300 beasts 834:19,833:9 at 51.0,46.1 54.1,38.8 57.1,26.6 56.8,22.0 47.8,14.2 41.0,16.8 35.6,25.6 29.7,36.9 31.9,40.9 34.7,43.7
   area Teldrassil "Starbreeze Village" lvl 7 count 28 lap 814 yield 10.1 levels 5-7 only Alliance respawn 300 beasts 2042:20,2043:8 at 56.7,74.7 61.6,74.2 62.8,73.6 63.7,72.9 69.3,54.9 68.5,53.4 53.2,55.0 52.3,58.1 52.2,62.2 55.4,73.0
-  area Zephras Isle "West Pylon Watchtower" lvl 5 count 149 lap 2429 yield 52.7 levels 5-6 only Skyborne,Alliance live starter respawn 300 beasts 251661:59,251245:35,250868:26,271712:26,251291:3 at 40.2,65.2 43.3,65.0 45.9,63.0 46.5,56.7 45.9,54.1 44.2,53.5 41.9,54.1 39.5,59.2 39.1,60.8 39.6,64.8
   area Dun Morogh "The Grizzled Den" lvl 5 count 43 lap 914 yield 15.1 levels 5-5 only Alliance starter respawn 300 beasts 1125:20,1199:12,1128:11 at 42.5,67.7 43.6,67.1 45.5,62.3 45.9,58.4 45.8,57.7 44.3,55.1 39.1,57.1 37.3,59.6 38.2,65.2 42.0,67.7
   area Teldrassil "Dolanaar" lvl 5 count 21 lap 600 yield 7.4 levels 5-5 only Alliance starter respawn 300 beasts 2042:21 at 54.5,65.9 60.1,63.7 62.7,61.8 63.4,61.0 63.4,60.2 62.1,58.8 53.3,54.9 50.4,59.0 50.9,62.4
   area The Barrens "Raptor Grounds" near lvl 17 count 98 lap 1958 yield 91.0 levels 13-17 only Horde respawn 300 beasts 3245:26,3255:17,3426:14,3256:12,3461:11,4127:9,3248:5,3234:4 at 55.0,53.1 58.2,52.1 59.6,49.5 59.5,45.2 57.7,42.0 55.6,41.0 52.4,43.1 51.4,47.4 52.8,51.6 53.5,52.7
-  area Ashenvale "Lake Falathim" near lvl 19 count 53 lap 1243 yield 50.0 levels 18-19 only Horde respawn 300 beasts 3816:42,3823:11 at 18.0,39.6 21.8,39.2 23.2,35.0 25.7,23.0 19.5,20.3 16.8,20.2 15.7,23.2 14.8,30.8 16.0,36.4 16.8,39.0
+  area Ashenvale "Lake Falathim" near lvl 19 count 34 lap 850 yield 31.3 levels 18-18 only Horde respawn 300 beasts 3816:34 at 18.0,39.6 19.7,39.6 21.9,39.1 23.3,34.8 23.2,29.6 16.8,20.2 15.7,23.2 14.8,30.7 16.8,39.0
   area Silverpine Forest "The Shining Strand" near lvl 12 count 54 lap 1223 yield 40.2 levels 10-12 only Horde respawn 300 beasts 1766:30,1778:16,1797:7,1765:1 at 48.5,27.2 60.2,16.0 60.4,9.9 60.1,8.3 59.0,6.1 56.9,7.2 41.8,18.2 41.8,19.7 45.5,26.8
-  area Stonetalon Mountains "Mirkfallon Lake" lvl 22 count 31 lap 804 yield 22.5 levels 18-21 only Horde respawn 300 beasts 4012:14,4009:11,4018:6 at 45.7,48.2 52.1,46.5 55.5,43.8 55.9,42.1 52.1,34.5 50.7,32.2 46.4,26.3 44.3,45.3
+  area Stonetalon Mountains "Mirkfallon Lake" lvl 22 count 24 lap 703 yield 18.5 levels 18-21 only Horde respawn 300 beasts 4009:12,4012:12 at 59.3,48.9 60.8,45.1 50.6,32.2 49.5,32.5 47.4,34.1 44.2,45.1 45.6,48.0
   area Zephras Isle "Fairweather Stables" near lvl 9 count 186 lap 2957 yield 76.4 levels 8-10 only Skyborne,Horde live respawn 300 beasts 251707:96,250874:82,254588:8 at 51.9,87.2 54.5,81.8 55.0,79.5 54.6,77.0 51.9,74.1 50.1,73.8 48.1,74.5 46.8,78.9 46.8,80.1 48.1,86.5
   area Durotar "Razormane Grounds" lvl 9 count 138 lap 2353 yield 51.7 levels 6-9 only Horde respawn 300 beasts 3099:43,3126:34,3100:24,3122:17,3123:12,3127:7,3130:1 at 39.4,52.7 41.1,52.5 46.4,48.8 48.8,40.1 47.3,35.0 43.6,31.6 36.9,30.2 35.1,32.4 34.4,43.4 35.4,49.5
-  area Mulgore "Thunderhorn Water Well" near lvl 8 count 138 lap 2442 yield 53.6 levels 6-9 only Horde respawn 300 beasts 2959:68,3035:50,2957:15,2956:4,3566:1 at 47.2,50.8 56.2,46.5 56.4,36.9 52.4,32.4 45.7,29.7 44.3,30.8 40.8,37.7 40.4,42.3 40.9,45.5 43.8,49.4
-  area Tirisfal Glades "Brightwater Lake" lvl 8 count 112 lap 2035 yield 41.9 levels 5-8 only Horde respawn 300 beasts 1548:38,1554:32,1553:24,1547:18 at 64.9,50.1 72.0,49.9 75.3,44.7 77.4,34.5 74.5,27.9 69.8,27.6 62.8,33.2 60.2,38.5 59.3,42.1 61.9,47.7
+  area Mulgore "Thunderhorn Water Well" near lvl 8 count 95 lap 1856 yield 37.0 levels 6-7 only Horde respawn 300 beasts 2959:54,3035:38,2956:3 at 47.2,50.8 54.9,47.5 56.2,46.4 56.4,36.8 52.4,32.4 45.8,29.7 40.8,37.6 40.4,42.2 40.9,45.5 43.8,49.4
+  area Tirisfal Glades "Brill" near lvl 7 count 74 lap 1478 yield 27.0 levels 5-7 only Horde respawn 300 beasts 1553:38,1547:19,1548:17 at 55.2,66.9 65.4,62.2 67.7,56.5 66.6,49.7 63.2,47.1 51.4,47.8 50.5,50.0 49.5,61.1 50.3,63.8 52.5,65.8
   area Mulgore "Brambleblade Ravine" lvl 4 count 42 lap 988 yield 2.4 levels 3-4 only Horde starter respawn 300 beasts 2966:16,2954:14,2961:12 at 55.8,95.5 57.6,94.7 59.6,91.4 66.1,77.4 63.2,75.4 61.7,74.9 59.0,76.3 56.2,81.3 54.2,92.2
-  area Tirisfal Glades "Brill" near lvl 5 count 24 lap 693 yield 8.4 levels 5-5 only Horde starter respawn 300 beasts 1547:24 at 65.0,62.8 68.9,58.5 68.2,53.0 64.7,42.2 62.5,38.4 60.3,39.5 54.7,53.6
+  area Tirisfal Glades "Brill" near lvl 6 count 24 lap 693 yield 8.4 levels 5-5 only Horde respawn 300 beasts 1547:24 at 65.0,62.8 68.9,58.5 68.2,53.0 64.7,42.2 62.5,38.4 60.3,39.5 54.7,53.6
   auction 2318 x90
 
 step Train Journeyman Leatherworking
@@ -217,28 +213,27 @@ step Get 132 Light Leather
   tip For 22 Fine Leather Belts.
   collect 2318 x132 gather Skinning 1
   area Darkshore "Remtravel's Excavation" near lvl 18 count 95 lap 1916 yield 91.9 levels 10-17 only Alliance respawn 300 beasts 2323:32,2237:16,2165:15,2187:13,2164:8,2322:5,2069:4,2070:1,2321:1 at 37.5,92.6 40.6,91.4 42.6,90.2 44.3,83.2 44.5,81.2 40.8,75.3 37.7,73.3 30.7,72.4 29.8,74.1 29.6,89.0
-  area Ashenvale "Maestra's Post" lvl 19 count 25 lap 659 yield 23.8 levels 18-19 only Alliance respawn 300 beasts 3816:18,3823:7 at 28.0,35.2 28.9,32.6 29.8,13.1 26.4,13.9 25.1,15.0 24.9,24.1 27.4,34.6
-  area Wetlands "Black Channel Marsh" lvl 24 count 75 lap 1537 yield 45.4 levels 21-24 only Alliance respawn 300 beasts 1020:25,1417:23,1021:16,1400:11 at 23.7,61.5 32.1,41.6 29.1,32.8 26.9,31.4 15.1,46.1 14.4,47.6 12.7,55.1 13.9,60.6
-  area Hillsbrad Foothills "Darrow Hill" near lvl 25 count 86 lap 1756 yield 51.3 levels 22-25 only Alliance respawn 300 beasts 2354:35,2384:31,2356:20 at 42.8,64.8 55.6,53.2 57.2,43.1 55.8,39.1 54.4,35.7 52.0,30.4 50.1,29.6 36.5,29.8 35.1,32.8 33.7,57.5
+  area Ashenvale "The Shrine of Aessina" lvl 20 count 31 lap 921 yield 31.9 levels 19-19 only Alliance respawn 300 beasts 3823:31 at 34.1,60.9 35.7,58.6 32.8,50.4 30.6,47.6 16.4,45.0 15.2,45.4 18.9,58.7
+  area Duskwood "The Darkened Bank" lvl 23 count 18 lap 637 yield 18.5 levels 19-19 only Alliance respawn 300 beasts 213:18 at 30.6,27.9 65.0,16.9 58.9,15.2 47.6,16.2 16.3,23.3 26.3,26.8
+  area Hillsbrad Foothills "Darrow Hill" near lvl 25 count 83 lap 1713 yield 49.5 levels 22-25 only Alliance respawn 300 beasts 2354:33,2384:30,2356:20 at 42.8,64.8 55.6,53.2 57.2,43.1 55.8,39.1 54.4,35.7 54.1,35.3 50.1,29.6 36.5,29.8 35.1,32.7 33.7,57.5
   area Zephras Isle "Windfield Orchard" near lvl 9 count 173 lap 2771 yield 68.9 levels 5-10 only Skyborne,Alliance live respawn 300 beasts 251707:64,250874:60,251245:20,250868:10,251661:9,250928:8,271712:2 at 52.1,87.1 52.5,83.8 52.5,80.2 46.3,69.2 44.1,68.5 43.5,68.7 43.3,69.0 43.3,69.3 45.3,82.4 48.4,86.6
   area Elwynn Forest "Jerod's Landing" near lvl 8 count 149 lap 2480 yield 52.2 levels 4-8 only Alliance respawn 300 beasts 524:63,822:38,525:25,1922:21,113:2 at 45.3,87.0 54.9,87.2 64.7,81.2 66.4,78.9 66.4,75.7 61.3,60.4 56.6,57.7 49.1,59.9 43.3,69.0 42.5,78.1
-  area Dun Morogh "Kharanos" lvl 7 count 111 lap 1977 yield 40.2 levels 5-7 only Alliance respawn 300 beasts 1125:41,1126:13,1128:13,1201:13,1131:8,1138:8,1196:6,1199:5,1127:4 at 44.1,68.0 56.4,60.8 56.4,47.3 51.4,42.3 50.6,42.4 43.4,44.1 42.7,45.2 42.4,56.6 42.8,60.8
+  area Dun Morogh "Brewnall Village" near lvl 7 count 84 lap 1649 yield 31.6 levels 5-7 only Alliance respawn 300 beasts 1196:26,1127:24,1201:20,1125:6,1128:4,1131:3,1126:1 at 35.0,59.3 39.1,43.2 39.4,39.9 35.5,35.1 34.3,34.4 31.0,34.8 27.2,38.6 24.9,46.3 24.9,56.4 31.4,58.8
   area Loch Modan "Silver Stream Mine" near lvl 10 count 24 lap 652 yield 10.8 levels 10-10 only Alliance respawn 300 beasts 1190:24 at 29.6,48.4 37.9,41.2 39.0,39.0 39.4,36.9 40.6,28.9 30.3,13.8 24.7,12.5 23.4,20.4 26.4,40.2
-  area Westfall "Gold Coast Quarry" lvl 12 count 28 lap 876 yield 12.6 levels 10-10 only Alliance respawn 300 beasts 834:19,833:9 at 51.0,46.1 54.1,38.8 57.1,26.6 56.8,22.0 47.8,14.2 41.0,16.8 35.6,25.6 29.7,36.9 31.9,40.9 34.7,43.7
+  area Westfall "Gold Coast Quarry" lvl 13 count 28 lap 876 yield 12.6 levels 10-10 only Alliance respawn 300 beasts 834:19,833:9 at 51.0,46.1 54.1,38.8 57.1,26.6 56.8,22.0 47.8,14.2 41.0,16.8 35.6,25.6 29.7,36.9 31.9,40.9 34.7,43.7
   area Teldrassil "Starbreeze Village" lvl 7 count 28 lap 814 yield 10.1 levels 5-7 only Alliance respawn 300 beasts 2042:20,2043:8 at 56.7,74.7 61.6,74.2 62.8,73.6 63.7,72.9 69.3,54.9 68.5,53.4 53.2,55.0 52.3,58.1 52.2,62.2 55.4,73.0
-  area Zephras Isle "West Pylon Watchtower" lvl 5 count 149 lap 2429 yield 52.7 levels 5-6 only Skyborne,Alliance live starter respawn 300 beasts 251661:59,251245:35,250868:26,271712:26,251291:3 at 40.2,65.2 43.3,65.0 45.9,63.0 46.5,56.7 45.9,54.1 44.2,53.5 41.9,54.1 39.5,59.2 39.1,60.8 39.6,64.8
   area Dun Morogh "The Grizzled Den" lvl 5 count 43 lap 914 yield 15.1 levels 5-5 only Alliance starter respawn 300 beasts 1125:20,1199:12,1128:11 at 42.5,67.7 43.6,67.1 45.5,62.3 45.9,58.4 45.8,57.7 44.3,55.1 39.1,57.1 37.3,59.6 38.2,65.2 42.0,67.7
   area Teldrassil "Dolanaar" lvl 5 count 21 lap 600 yield 7.4 levels 5-5 only Alliance starter respawn 300 beasts 2042:21 at 54.5,65.9 60.1,63.7 62.7,61.8 63.4,61.0 63.4,60.2 62.1,58.8 53.3,54.9 50.4,59.0 50.9,62.4
   area The Barrens "Raptor Grounds" near lvl 17 count 98 lap 1958 yield 91.0 levels 13-17 only Horde respawn 300 beasts 3245:26,3255:17,3426:14,3256:12,3461:11,4127:9,3248:5,3234:4 at 55.0,53.1 58.2,52.1 59.6,49.5 59.5,45.2 57.7,42.0 55.6,41.0 52.4,43.1 51.4,47.4 52.8,51.6 53.5,52.7
-  area Ashenvale "Lake Falathim" near lvl 19 count 53 lap 1243 yield 50.0 levels 18-19 only Horde respawn 300 beasts 3816:42,3823:11 at 18.0,39.6 21.8,39.2 23.2,35.0 25.7,23.0 19.5,20.3 16.8,20.2 15.7,23.2 14.8,30.8 16.0,36.4 16.8,39.0
+  area Ashenvale "Lake Falathim" near lvl 19 count 34 lap 850 yield 31.3 levels 18-18 only Horde respawn 300 beasts 3816:34 at 18.0,39.6 19.7,39.6 21.9,39.1 23.3,34.8 23.2,29.6 16.8,20.2 15.7,23.2 14.8,30.7 16.8,39.0
   area Silverpine Forest "The Shining Strand" near lvl 12 count 54 lap 1223 yield 40.2 levels 10-12 only Horde respawn 300 beasts 1766:30,1778:16,1797:7,1765:1 at 48.5,27.2 60.2,16.0 60.4,9.9 60.1,8.3 59.0,6.1 56.9,7.2 41.8,18.2 41.8,19.7 45.5,26.8
-  area Stonetalon Mountains "Mirkfallon Lake" lvl 22 count 31 lap 804 yield 22.5 levels 18-21 only Horde respawn 300 beasts 4012:14,4009:11,4018:6 at 45.7,48.2 52.1,46.5 55.5,43.8 55.9,42.1 52.1,34.5 50.7,32.2 46.4,26.3 44.3,45.3
+  area Stonetalon Mountains "Mirkfallon Lake" lvl 22 count 24 lap 703 yield 18.5 levels 18-21 only Horde respawn 300 beasts 4009:12,4012:12 at 59.3,48.9 60.8,45.1 50.6,32.2 49.5,32.5 47.4,34.1 44.2,45.1 45.6,48.0
   area Zephras Isle "Fairweather Stables" near lvl 9 count 186 lap 2957 yield 76.4 levels 8-10 only Skyborne,Horde live respawn 300 beasts 251707:96,250874:82,254588:8 at 51.9,87.2 54.5,81.8 55.0,79.5 54.6,77.0 51.9,74.1 50.1,73.8 48.1,74.5 46.8,78.9 46.8,80.1 48.1,86.5
   area Durotar "Razormane Grounds" lvl 9 count 138 lap 2353 yield 51.7 levels 6-9 only Horde respawn 300 beasts 3099:43,3126:34,3100:24,3122:17,3123:12,3127:7,3130:1 at 39.4,52.7 41.1,52.5 46.4,48.8 48.8,40.1 47.3,35.0 43.6,31.6 36.9,30.2 35.1,32.4 34.4,43.4 35.4,49.5
-  area Mulgore "Thunderhorn Water Well" near lvl 8 count 138 lap 2442 yield 53.6 levels 6-9 only Horde respawn 300 beasts 2959:68,3035:50,2957:15,2956:4,3566:1 at 47.2,50.8 56.2,46.5 56.4,36.9 52.4,32.4 45.7,29.7 44.3,30.8 40.8,37.7 40.4,42.3 40.9,45.5 43.8,49.4
-  area Tirisfal Glades "Brightwater Lake" lvl 8 count 112 lap 2035 yield 41.9 levels 5-8 only Horde respawn 300 beasts 1548:38,1554:32,1553:24,1547:18 at 64.9,50.1 72.0,49.9 75.3,44.7 77.4,34.5 74.5,27.9 69.8,27.6 62.8,33.2 60.2,38.5 59.3,42.1 61.9,47.7
+  area Mulgore "Thunderhorn Water Well" near lvl 8 count 95 lap 1856 yield 37.0 levels 6-7 only Horde respawn 300 beasts 2959:54,3035:38,2956:3 at 47.2,50.8 54.9,47.5 56.2,46.4 56.4,36.8 52.4,32.4 45.8,29.7 40.8,37.6 40.4,42.2 40.9,45.5 43.8,49.4
+  area Tirisfal Glades "Brill" near lvl 7 count 74 lap 1478 yield 27.0 levels 5-7 only Horde respawn 300 beasts 1553:38,1547:19,1548:17 at 55.2,66.9 65.4,62.2 67.7,56.5 66.6,49.7 63.2,47.1 51.4,47.8 50.5,50.0 49.5,61.1 50.3,63.8 52.5,65.8
   area Mulgore "Brambleblade Ravine" lvl 4 count 42 lap 988 yield 2.4 levels 3-4 only Horde starter respawn 300 beasts 2966:16,2954:14,2961:12 at 55.8,95.5 57.6,94.7 59.6,91.4 66.1,77.4 63.2,75.4 61.7,74.9 59.0,76.3 56.2,81.3 54.2,92.2
-  area Tirisfal Glades "Brill" near lvl 5 count 24 lap 693 yield 8.4 levels 5-5 only Horde starter respawn 300 beasts 1547:24 at 65.0,62.8 68.9,58.5 68.2,53.0 64.7,42.2 62.5,38.4 60.3,39.5 54.7,53.6
+  area Tirisfal Glades "Brill" near lvl 6 count 24 lap 693 yield 8.4 levels 5-5 only Horde respawn 300 beasts 1547:24 at 65.0,62.8 68.9,58.5 68.2,53.0 64.7,42.2 62.5,38.4 60.3,39.5 54.7,53.6
   auction 2318 x132
 
 step Learn Fine Leather Belt
@@ -265,11 +260,10 @@ step Get 40 Medium Leather
   collect 2319 x40 gather Skinning 50
   area Stranglethorn Vale "Rebel Camp" near lvl 30 count 55 lap 1238 yield 39.9 levels 29-30 only Alliance respawn 300 beasts 681:26,683:17,1150:12 at 35.9,15.9 38.8,15.9 43.3,13.8 43.5,12.4 43.4,10.4 41.7,7.7 39.4,5.8 30.9,8.2 31.1,9.8 33.4,13.4
   area Ashenvale "The Howling Vale" lvl 27 count 52 lap 1206 yield 37.9 levels 26-27 only Alliance respawn 300 beasts 3818:47,3825:5 at 62.5,48.2 64.3,44.5 58.0,30.2 56.8,28.7 54.8,29.5 53.8,31.0 53.1,34.8 53.6,41.0 60.9,47.7
-  area Thousand Needles "The Screeching Canyon" lvl 27 count 32 lap 792 yield 23.3 levels 26-27 only Alliance respawn 300 beasts 4248:25,4124:7 at 36.2,55.7 37.8,51.4 37.7,46.9 28.5,39.1 24.8,36.6 20.8,40.2 20.9,41.5 24.5,46.8 29.6,52.4 34.5,55.0
-  area Wetlands "Black Channel Marsh" lvl 24 count 75 lap 1537 yield 39.2 levels 21-24 only Alliance respawn 300 beasts 1020:25,1417:23,1021:16,1400:11 at 23.7,61.5 32.1,41.6 29.1,32.8 26.9,31.4 15.1,46.1 14.4,47.6 12.7,55.1 13.9,60.6
-  area Darkshore "Remtravel's Excavation" near lvl 18 count 95 lap 1916 yield 9.5 levels 10-17 only Alliance respawn 300 beasts 2323:32,2237:16,2165:15,2187:13,2164:8,2322:5,2069:4,2070:1,2321:1 at 37.5,92.6 40.6,91.4 42.6,90.2 44.3,83.2 44.5,81.2 40.8,75.3 37.7,73.3 30.7,72.4 29.8,74.1 29.6,89.0
-  area Loch Modan "The Loch" near lvl 16 count 14 lap 500 yield 2.4 levels 13-16 only Alliance respawn 300 beasts 1192:11,1693:2,1188:1 at 60.8,45.1 62.5,44.9 66.3,42.7 67.4,40.2 67.2,37.9 63.4,33.5 59.6,35.1 59.0,37.2 59.0,42.5
-  area Redridge Mountains "Lakeshire" near lvl 16 count 22 lap 744 yield 2.6 levels 15-15 only Alliance respawn 300 beasts 547:22 at 28.4,81.4 30.5,80.3 34.7,72.9 49.5,23.8 47.1,8.6 17.6,42.1 16.1,45.7 14.2,53.5 16.8,72.4 24.4,80.5
+  area Thousand Needles "The Shimmering Flats" lvl 30 count 27 lap 729 yield 19.4 levels 30-30 only Alliance respawn 300 beasts 4147:14,4142:13 at 72.4,69.6 81.1,64.9 84.5,56.1 84.3,53.6 76.3,51.8 70.2,54.8
+  area Hillsbrad Foothills "Darrow Hill" near lvl 25 count 83 lap 1713 yield 42.5 levels 22-25 only Alliance respawn 300 beasts 2354:33,2384:30,2356:20 at 42.8,64.8 55.6,53.2 57.2,43.1 55.8,39.1 54.4,35.7 54.1,35.3 50.1,29.6 36.5,29.8 35.1,32.7 33.7,57.5
+  area Redridge Mountains "Lakeshire" near lvl 17 count 22 lap 744 yield 2.6 levels 15-15 only Alliance respawn 300 beasts 547:22 at 28.4,81.4 30.5,80.3 34.7,72.9 49.5,23.8 47.1,8.6 17.6,42.1 16.1,45.7 14.2,53.5 16.8,72.4 24.4,80.5
+  area Loch Modan "Mo'grosh Stronghold" near lvl 16 count 13 lap 486 yield 2.4 levels 13-16 only Alliance respawn 300 beasts 1192:11,1188:1,1693:1 at 60.8,45.1 62.4,44.9 66.3,42.8 67.4,40.3 67.2,37.9 63.3,33.5 59.5,35.1 59.0,37.3
   area Darkshore "Remtravel's Excavation" near lvl 17 count 12 lap 471 yield 2.6 levels 16-16 only Alliance respawn 300 beasts 2187:12 at 29.9,89.4 30.6,88.9 33.3,86.6 31.0,72.2 30.1,73.8
   area Stranglethorn Vale "Nesingwary's Expedition" near lvl 30 count 49 lap 1126 yield 35.5 levels 29-30 only Horde respawn 300 beasts 681:24,683:13,1150:12 at 35.9,15.9 38.8,15.9 43.3,13.8 43.5,12.4 43.4,10.4 41.7,7.7 34.2,7.7 31.0,8.2 31.1,9.8 33.3,13.4
   area Ashenvale "The Howling Vale" lvl 27 count 42 lap 1010 yield 30.6 levels 26-27 only Horde respawn 300 beasts 3818:39,3825:3 at 63.5,45.8 64.3,44.5 58.1,30.2 56.9,28.7 54.8,29.5 53.8,31.0 53.1,34.9 53.6,41.2 58.3,44.5
@@ -317,11 +311,10 @@ step Get 112 Medium Leather
   collect 2319 x112 gather Skinning 50
   area Stranglethorn Vale "Rebel Camp" near lvl 30 count 55 lap 1238 yield 39.9 levels 29-30 only Alliance respawn 300 beasts 681:26,683:17,1150:12 at 35.9,15.9 38.8,15.9 43.3,13.8 43.5,12.4 43.4,10.4 41.7,7.7 39.4,5.8 30.9,8.2 31.1,9.8 33.4,13.4
   area Ashenvale "The Howling Vale" lvl 27 count 52 lap 1206 yield 37.9 levels 26-27 only Alliance respawn 300 beasts 3818:47,3825:5 at 62.5,48.2 64.3,44.5 58.0,30.2 56.8,28.7 54.8,29.5 53.8,31.0 53.1,34.8 53.6,41.0 60.9,47.7
-  area Thousand Needles "The Screeching Canyon" lvl 27 count 32 lap 792 yield 23.3 levels 26-27 only Alliance respawn 300 beasts 4248:25,4124:7 at 36.2,55.7 37.8,51.4 37.7,46.9 28.5,39.1 24.8,36.6 20.8,40.2 20.9,41.5 24.5,46.8 29.6,52.4 34.5,55.0
-  area Wetlands "Black Channel Marsh" lvl 24 count 75 lap 1537 yield 39.2 levels 21-24 only Alliance respawn 300 beasts 1020:25,1417:23,1021:16,1400:11 at 23.7,61.5 32.1,41.6 29.1,32.8 26.9,31.4 15.1,46.1 14.4,47.6 12.7,55.1 13.9,60.6
-  area Darkshore "Remtravel's Excavation" near lvl 18 count 95 lap 1916 yield 9.5 levels 10-17 only Alliance respawn 300 beasts 2323:32,2237:16,2165:15,2187:13,2164:8,2322:5,2069:4,2070:1,2321:1 at 37.5,92.6 40.6,91.4 42.6,90.2 44.3,83.2 44.5,81.2 40.8,75.3 37.7,73.3 30.7,72.4 29.8,74.1 29.6,89.0
-  area Loch Modan "The Loch" near lvl 16 count 14 lap 500 yield 2.4 levels 13-16 only Alliance respawn 300 beasts 1192:11,1693:2,1188:1 at 60.8,45.1 62.5,44.9 66.3,42.7 67.4,40.2 67.2,37.9 63.4,33.5 59.6,35.1 59.0,37.2 59.0,42.5
-  area Redridge Mountains "Lakeshire" near lvl 16 count 22 lap 744 yield 2.6 levels 15-15 only Alliance respawn 300 beasts 547:22 at 28.4,81.4 30.5,80.3 34.7,72.9 49.5,23.8 47.1,8.6 17.6,42.1 16.1,45.7 14.2,53.5 16.8,72.4 24.4,80.5
+  area Thousand Needles "The Shimmering Flats" lvl 30 count 27 lap 729 yield 19.4 levels 30-30 only Alliance respawn 300 beasts 4147:14,4142:13 at 72.4,69.6 81.1,64.9 84.5,56.1 84.3,53.6 76.3,51.8 70.2,54.8
+  area Hillsbrad Foothills "Darrow Hill" near lvl 25 count 83 lap 1713 yield 42.5 levels 22-25 only Alliance respawn 300 beasts 2354:33,2384:30,2356:20 at 42.8,64.8 55.6,53.2 57.2,43.1 55.8,39.1 54.4,35.7 54.1,35.3 50.1,29.6 36.5,29.8 35.1,32.7 33.7,57.5
+  area Redridge Mountains "Lakeshire" near lvl 17 count 22 lap 744 yield 2.6 levels 15-15 only Alliance respawn 300 beasts 547:22 at 28.4,81.4 30.5,80.3 34.7,72.9 49.5,23.8 47.1,8.6 17.6,42.1 16.1,45.7 14.2,53.5 16.8,72.4 24.4,80.5
+  area Loch Modan "Mo'grosh Stronghold" near lvl 16 count 13 lap 486 yield 2.4 levels 13-16 only Alliance respawn 300 beasts 1192:11,1188:1,1693:1 at 60.8,45.1 62.4,44.9 66.3,42.8 67.4,40.3 67.2,37.9 63.3,33.5 59.5,35.1 59.0,37.3
   area Darkshore "Remtravel's Excavation" near lvl 17 count 12 lap 471 yield 2.6 levels 16-16 only Alliance respawn 300 beasts 2187:12 at 29.9,89.4 30.6,88.9 33.3,86.6 31.0,72.2 30.1,73.8
   area Stranglethorn Vale "Nesingwary's Expedition" near lvl 30 count 49 lap 1126 yield 35.5 levels 29-30 only Horde respawn 300 beasts 681:24,683:13,1150:12 at 35.9,15.9 38.8,15.9 43.3,13.8 43.5,12.4 43.4,10.4 41.7,7.7 34.2,7.7 31.0,8.2 31.1,9.8 33.3,13.4
   area Ashenvale "The Howling Vale" lvl 27 count 42 lap 1010 yield 30.6 levels 26-27 only Horde respawn 300 beasts 3818:39,3825:3 at 63.5,45.8 64.3,44.5 58.1,30.2 56.9,28.7 54.8,29.5 53.8,31.0 53.1,34.9 53.6,41.2 58.3,44.5
@@ -354,21 +347,21 @@ step Get 152 Heavy Leather
   tip For 15 Barbaric Shoulders and 10 Guardian Gloves.
   collect 4234 x152 gather Skinning 150
   area Swamp of Sorrows "Sorrowmurk" lvl 39 count 118 lap 1986 yield 74.3 levels 39-39 only Alliance respawn 300 beasts 768:118 at 86.4,67.6 89.1,65.1 93.4,45.4 93.3,38.3 89.4,25.7 85.2,16.3 83.5,15.5 75.9,25.4 75.5,27.2 80.9,59.8
-  area Dustwallow Marsh "The Quagmire" lvl 39 count 145 lap 2740 yield 101.0 levels 35-39 only Alliance respawn 300 beasts 4398:56,4344:53,4343:34,4341:2 at 38.4,60.7 43.2,59.3 56.9,50.6 58.0,49.8 59.8,42.3 59.9,34.2 48.8,30.4 33.6,40.5 32.8,42.5 34.8,58.0
+  area Dustwallow Marsh "The Quagmire" lvl 38 count 86 lap 1770 yield 64.0 levels 37-38 only Alliance respawn 300 beasts 4344:52,4343:34 at 38.7,60.8 43.6,59.3 46.4,49.6 44.8,38.6 43.3,35.9 42.0,36.4 33.7,40.2 32.9,42.2 34.9,58.1 36.2,59.6
   area Feralas "Sardor Isle" lvl 40 count 32 lap 757 yield 22.4 levels 40-40 only Alliance respawn 300 beasts 5286:32 at 30.9,53.2 32.3,50.9 31.9,49.7 31.5,48.6 28.7,44.3 27.1,43.1 26.6,43.6 25.4,47.1
   area Stranglethorn Vale "Nesingwary's Expedition" near lvl 32 count 118 lap 2081 yield 44.1 levels 29-32 only Alliance respawn 300 beasts 681:31,736:29,682:26,683:9,1108:9,1150:9,688:5 at 36.9,18.9 38.0,18.8 39.1,17.2 40.3,14.6 40.7,9.9 40.7,9.8 39.6,6.0 30.6,1.8 27.3,9.4 27.8,16.9
   area Ashenvale "The Howling Vale" lvl 27 count 52 lap 1206 yield 11.8 levels 26-27 only Alliance respawn 300 beasts 3818:47,3825:5 at 62.5,48.2 64.3,44.5 58.0,30.2 56.8,28.7 54.8,29.5 53.8,31.0 53.1,34.8 53.6,41.0 60.9,47.7
-  area Thousand Needles "The Screeching Canyon" lvl 27 count 32 lap 792 yield 7.2 levels 26-27 only Alliance respawn 300 beasts 4248:25,4124:7 at 36.2,55.7 37.8,51.4 37.7,46.9 28.5,39.1 24.8,36.6 20.8,40.2 20.9,41.5 24.5,46.8 29.6,52.4 34.5,55.0
+  area Thousand Needles "The Shimmering Flats" lvl 30 count 27 lap 729 yield 5.7 levels 30-30 only Alliance respawn 300 beasts 4147:14,4142:13 at 72.4,69.6 81.1,64.9 84.5,56.1 84.3,53.6 76.3,51.8 70.2,54.8
   area Stranglethorn Vale "Rebel Camp" near lvl 30 count 55 lap 1238 yield 11.0 levels 29-30 only Alliance respawn 300 beasts 681:26,683:17,1150:12 at 35.9,15.9 38.8,15.9 43.3,13.8 43.5,12.4 43.4,10.4 41.7,7.7 39.4,5.8 30.9,8.2 31.1,9.8 33.4,13.4
-  area Thousand Needles "The Screeching Canyon" lvl 26 count 20 lap 590 yield 4.6 levels 26-26 only Alliance respawn 300 beasts 4248:20 at 36.2,55.7 38.6,53.2 37.9,50.4 36.0,45.9 24.8,36.6 20.8,40.2 22.1,42.2 23.9,44.6 29.4,52.3
+  area Thousand Needles "The Great Lift" near lvl 26 count 6 lap 386 yield 1.4 levels 26-26 only Alliance respawn 300 beasts 4248:6 at 24.9,33.3 28.6,30.9 27.9,26.4 26.1,26.1
   area Swamp of Sorrows "Fallow Sanctuary" lvl 40 count 143 lap 2357 yield 91.1 levels 38-39 only Horde respawn 300 beasts 768:134,1082:9 at 58.6,36.3 68.9,34.8 76.4,31.5 85.3,22.0 85.1,17.3 82.1,9.8 71.6,3.9 66.1,7.0 65.2,8.6 55.4,35.6
-  area Dustwallow Marsh "The Quagmire" lvl 39 count 138 lap 2640 yield 96.1 levels 35-39 only Horde respawn 300 beasts 4344:53,4398:53,4343:30,4341:2 at 38.4,60.7 43.2,59.3 57.0,50.6 58.0,49.8 59.8,42.3 59.9,34.2 48.8,30.4 34.2,40.9 32.8,42.5 34.8,58.0
-  area Feralas "Lower Wilds" lvl 41 count 65 lap 1459 yield 38.1 levels 40-41 only Horde respawn 300 beasts 5286:34,5268:31 at 80.0,47.1 86.0,46.4 89.6,40.1 90.0,39.2 88.9,37.3 86.0,36.6 78.6,36.6 77.2,38.2 76.8,41.2 78.5,46.6
-  area Stranglethorn Vale "Nesingwary's Expedition" near lvl 32 count 112 lap 2005 yield 42.6 levels 29-32 only Horde respawn 300 beasts 736:29,681:28,682:24,1108:11,1150:9,683:7,688:4 at 37.0,18.9 39.1,18.7 40.3,14.6 40.4,11.4 37.7,7.9 35.9,6.2 33.7,5.7 29.4,7.3 28.0,8.9 27.8,16.9
+  area Dustwallow Marsh "The Quagmire" lvl 40 count 126 lap 2471 yield 88.3 levels 37-39 only Horde respawn 300 beasts 4398:49,4343:46,4344:31 at 43.3,59.3 43.9,59.0 56.8,46.0 57.2,41.2 48.7,29.9 47.2,29.4 40.9,30.1 34.0,33.4 32.8,42.7 33.9,49.9
+  area Feralas "Lower Wilds" lvl 41 count 40 lap 1026 yield 28.0 levels 40-40 only Horde respawn 300 beasts 5286:40 at 79.4,47.2 80.1,47.2 86.0,46.4 89.6,40.1 89.4,39.1 88.9,37.3 75.3,36.9 75.1,38.5 78.1,45.0
+  area Stranglethorn Vale "Kurzen's Compound" lvl 35 count 83 lap 1672 yield 33.6 levels 29-35 only Horde respawn 300 beasts 682:25,1152:15,683:14,686:8,681:7,1150:6,1108:4,689:2,736:2 at 40.7,25.3 47.6,18.8 49.6,9.3 41.2,7.4 38.9,7.2 37.4,11.9 37.4,22.0
   area Ashenvale "The Howling Vale" lvl 27 count 42 lap 1010 yield 9.6 levels 26-27 only Horde respawn 300 beasts 3818:39,3825:3 at 63.5,45.8 64.3,44.5 58.1,30.2 56.9,28.7 54.8,29.5 53.8,31.0 53.1,34.9 53.6,41.2 58.3,44.5
   area Thousand Needles "The Screeching Canyon" lvl 27 count 40 lap 988 yield 8.3 levels 25-27 only Horde respawn 300 beasts 4248:29,4124:8,4126:3 at 40.7,56.7 42.3,52.7 37.7,46.8 28.4,39.1 24.8,36.6 21.8,37.4 20.9,41.5 24.5,46.8 29.4,52.3 36.2,55.7
   area Desolace "Sargeron" near lvl 30 count 22 lap 614 yield 4.6 levels 30-30 only Horde respawn 300 beasts 4696:22 at 80.4,36.5 79.0,33.1 70.6,23.0 67.3,25.0 68.0,35.3
-  area Thousand Needles "The Screeching Canyon" lvl 26 count 24 lap 711 yield 4.8 levels 25-26 only Horde respawn 300 beasts 4248:21,4126:3 at 40.7,56.7 42.4,52.6 35.9,45.6 24.7,36.6 20.8,40.2 22.1,42.2 23.9,44.6 29.2,51.9 36.2,55.7
+  area Thousand Needles "The Great Lift" near lvl 26 count 20 lap 586 yield 3.2 levels 25-26 only Horde respawn 300 beasts 4248:14,4126:6 at 28.6,41.0 36.8,32.2 37.1,30.0 37.1,29.0 35.7,26.0 34.0,24.2 23.5,25.6 24.7,38.1 26.9,40.9
   area Stranglethorn Vale "Nesingwary's Expedition" near lvl 30 count 49 lap 1126 yield 9.8 levels 29-30 only Horde respawn 300 beasts 681:24,683:13,1150:12 at 35.9,15.9 38.8,15.9 43.3,13.8 43.5,12.4 43.4,10.4 41.7,7.7 34.2,7.7 31.0,8.2 31.1,9.8 33.3,13.4
   auction 4234 x152
 
@@ -400,21 +393,21 @@ step Get 140 Heavy Leather
   tip For 10 Barbaric Harness.
   collect 4234 x140 gather Skinning 150
   area Swamp of Sorrows "Sorrowmurk" lvl 39 count 118 lap 1986 yield 74.3 levels 39-39 only Alliance respawn 300 beasts 768:118 at 86.4,67.6 89.1,65.1 93.4,45.4 93.3,38.3 89.4,25.7 85.2,16.3 83.5,15.5 75.9,25.4 75.5,27.2 80.9,59.8
-  area Dustwallow Marsh "The Quagmire" lvl 39 count 145 lap 2740 yield 101.0 levels 35-39 only Alliance respawn 300 beasts 4398:56,4344:53,4343:34,4341:2 at 38.4,60.7 43.2,59.3 56.9,50.6 58.0,49.8 59.8,42.3 59.9,34.2 48.8,30.4 33.6,40.5 32.8,42.5 34.8,58.0
+  area Dustwallow Marsh "The Quagmire" lvl 38 count 86 lap 1770 yield 64.0 levels 37-38 only Alliance respawn 300 beasts 4344:52,4343:34 at 38.7,60.8 43.6,59.3 46.4,49.6 44.8,38.6 43.3,35.9 42.0,36.4 33.7,40.2 32.9,42.2 34.9,58.1 36.2,59.6
   area Feralas "Sardor Isle" lvl 40 count 32 lap 757 yield 22.4 levels 40-40 only Alliance respawn 300 beasts 5286:32 at 30.9,53.2 32.3,50.9 31.9,49.7 31.5,48.6 28.7,44.3 27.1,43.1 26.6,43.6 25.4,47.1
   area Stranglethorn Vale "Nesingwary's Expedition" near lvl 32 count 118 lap 2081 yield 44.1 levels 29-32 only Alliance respawn 300 beasts 681:31,736:29,682:26,683:9,1108:9,1150:9,688:5 at 36.9,18.9 38.0,18.8 39.1,17.2 40.3,14.6 40.7,9.9 40.7,9.8 39.6,6.0 30.6,1.8 27.3,9.4 27.8,16.9
   area Ashenvale "The Howling Vale" lvl 27 count 52 lap 1206 yield 11.8 levels 26-27 only Alliance respawn 300 beasts 3818:47,3825:5 at 62.5,48.2 64.3,44.5 58.0,30.2 56.8,28.7 54.8,29.5 53.8,31.0 53.1,34.8 53.6,41.0 60.9,47.7
-  area Thousand Needles "The Screeching Canyon" lvl 27 count 32 lap 792 yield 7.2 levels 26-27 only Alliance respawn 300 beasts 4248:25,4124:7 at 36.2,55.7 37.8,51.4 37.7,46.9 28.5,39.1 24.8,36.6 20.8,40.2 20.9,41.5 24.5,46.8 29.6,52.4 34.5,55.0
+  area Thousand Needles "The Shimmering Flats" lvl 30 count 27 lap 729 yield 5.7 levels 30-30 only Alliance respawn 300 beasts 4147:14,4142:13 at 72.4,69.6 81.1,64.9 84.5,56.1 84.3,53.6 76.3,51.8 70.2,54.8
   area Stranglethorn Vale "Rebel Camp" near lvl 30 count 55 lap 1238 yield 11.0 levels 29-30 only Alliance respawn 300 beasts 681:26,683:17,1150:12 at 35.9,15.9 38.8,15.9 43.3,13.8 43.5,12.4 43.4,10.4 41.7,7.7 39.4,5.8 30.9,8.2 31.1,9.8 33.4,13.4
-  area Thousand Needles "The Screeching Canyon" lvl 26 count 20 lap 590 yield 4.6 levels 26-26 only Alliance respawn 300 beasts 4248:20 at 36.2,55.7 38.6,53.2 37.9,50.4 36.0,45.9 24.8,36.6 20.8,40.2 22.1,42.2 23.9,44.6 29.4,52.3
+  area Thousand Needles "The Great Lift" near lvl 26 count 6 lap 386 yield 1.4 levels 26-26 only Alliance respawn 300 beasts 4248:6 at 24.9,33.3 28.6,30.9 27.9,26.4 26.1,26.1
   area Swamp of Sorrows "Fallow Sanctuary" lvl 40 count 143 lap 2357 yield 91.1 levels 38-39 only Horde respawn 300 beasts 768:134,1082:9 at 58.6,36.3 68.9,34.8 76.4,31.5 85.3,22.0 85.1,17.3 82.1,9.8 71.6,3.9 66.1,7.0 65.2,8.6 55.4,35.6
-  area Dustwallow Marsh "The Quagmire" lvl 39 count 138 lap 2640 yield 96.1 levels 35-39 only Horde respawn 300 beasts 4344:53,4398:53,4343:30,4341:2 at 38.4,60.7 43.2,59.3 57.0,50.6 58.0,49.8 59.8,42.3 59.9,34.2 48.8,30.4 34.2,40.9 32.8,42.5 34.8,58.0
-  area Feralas "Lower Wilds" lvl 41 count 65 lap 1459 yield 38.1 levels 40-41 only Horde respawn 300 beasts 5286:34,5268:31 at 80.0,47.1 86.0,46.4 89.6,40.1 90.0,39.2 88.9,37.3 86.0,36.6 78.6,36.6 77.2,38.2 76.8,41.2 78.5,46.6
-  area Stranglethorn Vale "Nesingwary's Expedition" near lvl 32 count 112 lap 2005 yield 42.6 levels 29-32 only Horde respawn 300 beasts 736:29,681:28,682:24,1108:11,1150:9,683:7,688:4 at 37.0,18.9 39.1,18.7 40.3,14.6 40.4,11.4 37.7,7.9 35.9,6.2 33.7,5.7 29.4,7.3 28.0,8.9 27.8,16.9
+  area Dustwallow Marsh "The Quagmire" lvl 40 count 126 lap 2471 yield 88.3 levels 37-39 only Horde respawn 300 beasts 4398:49,4343:46,4344:31 at 43.3,59.3 43.9,59.0 56.8,46.0 57.2,41.2 48.7,29.9 47.2,29.4 40.9,30.1 34.0,33.4 32.8,42.7 33.9,49.9
+  area Feralas "Lower Wilds" lvl 41 count 40 lap 1026 yield 28.0 levels 40-40 only Horde respawn 300 beasts 5286:40 at 79.4,47.2 80.1,47.2 86.0,46.4 89.6,40.1 89.4,39.1 88.9,37.3 75.3,36.9 75.1,38.5 78.1,45.0
+  area Stranglethorn Vale "Kurzen's Compound" lvl 35 count 83 lap 1672 yield 33.6 levels 29-35 only Horde respawn 300 beasts 682:25,1152:15,683:14,686:8,681:7,1150:6,1108:4,689:2,736:2 at 40.7,25.3 47.6,18.8 49.6,9.3 41.2,7.4 38.9,7.2 37.4,11.9 37.4,22.0
   area Ashenvale "The Howling Vale" lvl 27 count 42 lap 1010 yield 9.6 levels 26-27 only Horde respawn 300 beasts 3818:39,3825:3 at 63.5,45.8 64.3,44.5 58.1,30.2 56.9,28.7 54.8,29.5 53.8,31.0 53.1,34.9 53.6,41.2 58.3,44.5
   area Thousand Needles "The Screeching Canyon" lvl 27 count 40 lap 988 yield 8.3 levels 25-27 only Horde respawn 300 beasts 4248:29,4124:8,4126:3 at 40.7,56.7 42.3,52.7 37.7,46.8 28.4,39.1 24.8,36.6 21.8,37.4 20.9,41.5 24.5,46.8 29.4,52.3 36.2,55.7
   area Desolace "Sargeron" near lvl 30 count 22 lap 614 yield 4.6 levels 30-30 only Horde respawn 300 beasts 4696:22 at 80.4,36.5 79.0,33.1 70.6,23.0 67.3,25.0 68.0,35.3
-  area Thousand Needles "The Screeching Canyon" lvl 26 count 24 lap 711 yield 4.8 levels 25-26 only Horde respawn 300 beasts 4248:21,4126:3 at 40.7,56.7 42.4,52.6 35.9,45.6 24.7,36.6 20.8,40.2 22.1,42.2 23.9,44.6 29.2,51.9 36.2,55.7
+  area Thousand Needles "The Great Lift" near lvl 26 count 20 lap 586 yield 3.2 levels 25-26 only Horde respawn 300 beasts 4248:14,4126:6 at 28.6,41.0 36.8,32.2 37.1,30.0 37.1,29.0 35.7,26.0 34.0,24.2 23.5,25.6 24.7,38.1 26.9,40.9
   area Stranglethorn Vale "Nesingwary's Expedition" near lvl 30 count 49 lap 1126 yield 9.8 levels 29-30 only Horde respawn 300 beasts 681:24,683:13,1150:12 at 35.9,15.9 38.8,15.9 43.3,13.8 43.5,12.4 43.4,10.4 41.7,7.7 34.2,7.7 31.0,8.2 31.1,9.8 33.3,13.4
   auction 4234 x140
 
@@ -440,12 +433,12 @@ step Get 110 Thick Leather
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 94 lap 1643 yield 46.8 levels 39-42 only Alliance respawn 300 beasts 4400:43,4399:42,4398:9 at 61.8,66.2 62.3,63.8 62.5,54.9 60.9,45.6 57.1,50.5 56.6,51.2 56.4,60.7 56.9,63.1
   area Azshara "Timbermaw Hold" lvl 49 count 22 lap 614 yield 16.9 levels 48-48 respawn 300 beasts 6377:22 at 35.4,44.8 40.8,42.8 48.3,34.6 41.7,26.8 34.6,44.6
   area Swamp of Sorrows "Sorrowmurk" lvl 39 count 118 lap 1986 yield 38.9 levels 39-39 only Alliance respawn 300 beasts 768:118 at 86.4,67.6 89.1,65.1 93.4,45.4 93.3,38.3 89.4,25.7 85.2,16.3 83.5,15.5 75.9,25.4 75.5,27.2 80.9,59.8
-  area Swamp of Sorrows "The Harborage" lvl 36 count 27 lap 686 yield 4.8 levels 35-36 only Alliance respawn 300 beasts 767:17,1084:10 at 15.9,61.7 23.2,62.0 34.5,34.5 35.1,31.8 35.7,29.0 32.4,27.8 26.6,32.4 13.3,46.5 11.0,60.7
-  area Dustwallow Marsh "Witch Hill" lvl 36 count 61 lap 1505 yield 9.0 levels 35-36 only Alliance respawn 300 beasts 4396:19,4351:17,4352:13,4341:12 at 64.4,39.4 65.7,30.8 65.8,25.2 53.7,10.5 46.2,15.0 44.0,18.1 44.3,20.4 44.5,20.8 59.9,35.8
+  area Dustwallow Marsh "Theramore Isle" near lvl 37 count 36 lap 814 yield 8.5 levels 35-37 only Alliance respawn 300 beasts 4396:21,4397:13,4341:2 at 64.7,43.4 65.2,43.0 66.4,27.4 65.2,25.8 61.6,27.4 61.1,28.5 58.8,34.6 59.0,35.2
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 42.2 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
   area Swamp of Sorrows "Misty Reed Strand" lvl 39 count 120 lap 2014 yield 39.6 levels 39-39 only Horde respawn 300 beasts 768:120 at 82.2,83.5 86.7,80.0 89.6,74.3 95.3,43.4 92.2,37.3 80.5,56.6 79.3,62.9 79.1,70.6 79.3,79.8 80.0,83.4
-  area Dustwallow Marsh "Witch Hill" lvl 37 count 99 lap 1958 yield 21.3 levels 35-37 only Horde respawn 300 beasts 4396:47,4397:31,4351:9,4352:7,4341:5 at 64.2,39.6 66.3,31.1 66.6,28.5 64.9,18.5 63.8,16.1 57.9,5.5 48.6,15.5 48.5,17.5 48.9,20.3 59.6,36.0
-  area Swamp of Sorrows "The Harborage" near lvl 36 count 62 lap 1464 yield 11.8 levels 35-36 only Horde respawn 300 beasts 767:42,1084:20 at 26.6,65.8 56.8,45.3 58.2,43.8 54.5,38.1 40.8,29.7 31.5,27.5 25.5,32.9 13.3,46.3 15.7,61.2
+  area Feralas "Lower Wilds" lvl 41 count 40 lap 1026 yield 10.0 levels 40-40 only Horde respawn 300 beasts 5286:40 at 79.4,47.2 80.1,47.2 86.0,46.4 89.6,40.1 89.4,39.1 88.9,37.3 75.3,36.9 75.1,38.5 78.1,45.0
+  area Dustwallow Marsh "Witch Hill" near lvl 37 count 33 lap 771 yield 7.7 levels 35-37 only Horde respawn 300 beasts 4396:19,4397:12,4341:2 at 65.0,41.7 66.5,27.4 65.2,25.8 61.6,27.4 61.1,28.5 58.8,34.7 59.0,35.3
+  area Swamp of Sorrows "Splinterspear Junction" near lvl 36 count 7 lap 400 yield 2.0 levels 36-36 only Horde respawn 300 beasts 767:7 at 28.2,65.1 20.3,40.9 13.8,44.5 10.8,60.0
   auction 4304 x110
 
 step Learn Nightscape Headband
@@ -476,12 +469,12 @@ step Get 504 Thick Leather
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 94 lap 1643 yield 46.8 levels 39-42 only Alliance respawn 300 beasts 4400:43,4399:42,4398:9 at 61.8,66.2 62.3,63.8 62.5,54.9 60.9,45.6 57.1,50.5 56.6,51.2 56.4,60.7 56.9,63.1
   area Azshara "Timbermaw Hold" lvl 49 count 22 lap 614 yield 16.9 levels 48-48 respawn 300 beasts 6377:22 at 35.4,44.8 40.8,42.8 48.3,34.6 41.7,26.8 34.6,44.6
   area Swamp of Sorrows "Sorrowmurk" lvl 39 count 118 lap 1986 yield 38.9 levels 39-39 only Alliance respawn 300 beasts 768:118 at 86.4,67.6 89.1,65.1 93.4,45.4 93.3,38.3 89.4,25.7 85.2,16.3 83.5,15.5 75.9,25.4 75.5,27.2 80.9,59.8
-  area Swamp of Sorrows "The Harborage" lvl 36 count 27 lap 686 yield 4.8 levels 35-36 only Alliance respawn 300 beasts 767:17,1084:10 at 15.9,61.7 23.2,62.0 34.5,34.5 35.1,31.8 35.7,29.0 32.4,27.8 26.6,32.4 13.3,46.5 11.0,60.7
-  area Dustwallow Marsh "Witch Hill" lvl 36 count 61 lap 1505 yield 9.0 levels 35-36 only Alliance respawn 300 beasts 4396:19,4351:17,4352:13,4341:12 at 64.4,39.4 65.7,30.8 65.8,25.2 53.7,10.5 46.2,15.0 44.0,18.1 44.3,20.4 44.5,20.8 59.9,35.8
+  area Dustwallow Marsh "Theramore Isle" near lvl 37 count 36 lap 814 yield 8.5 levels 35-37 only Alliance respawn 300 beasts 4396:21,4397:13,4341:2 at 64.7,43.4 65.2,43.0 66.4,27.4 65.2,25.8 61.6,27.4 61.1,28.5 58.8,34.6 59.0,35.2
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 42.2 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
   area Swamp of Sorrows "Misty Reed Strand" lvl 39 count 120 lap 2014 yield 39.6 levels 39-39 only Horde respawn 300 beasts 768:120 at 82.2,83.5 86.7,80.0 89.6,74.3 95.3,43.4 92.2,37.3 80.5,56.6 79.3,62.9 79.1,70.6 79.3,79.8 80.0,83.4
-  area Dustwallow Marsh "Witch Hill" lvl 37 count 99 lap 1958 yield 21.3 levels 35-37 only Horde respawn 300 beasts 4396:47,4397:31,4351:9,4352:7,4341:5 at 64.2,39.6 66.3,31.1 66.6,28.5 64.9,18.5 63.8,16.1 57.9,5.5 48.6,15.5 48.5,17.5 48.9,20.3 59.6,36.0
-  area Swamp of Sorrows "The Harborage" near lvl 36 count 62 lap 1464 yield 11.8 levels 35-36 only Horde respawn 300 beasts 767:42,1084:20 at 26.6,65.8 56.8,45.3 58.2,43.8 54.5,38.1 40.8,29.7 31.5,27.5 25.5,32.9 13.3,46.3 15.7,61.2
+  area Feralas "Lower Wilds" lvl 41 count 40 lap 1026 yield 10.0 levels 40-40 only Horde respawn 300 beasts 5286:40 at 79.4,47.2 80.1,47.2 86.0,46.4 89.6,40.1 89.4,39.1 88.9,37.3 75.3,36.9 75.1,38.5 78.1,45.0
+  area Dustwallow Marsh "Witch Hill" near lvl 37 count 33 lap 771 yield 7.7 levels 35-37 only Horde respawn 300 beasts 4396:19,4397:12,4341:2 at 65.0,41.7 66.5,27.4 65.2,25.8 61.6,27.4 61.1,28.5 58.8,34.7 59.0,35.3
+  area Swamp of Sorrows "Splinterspear Junction" near lvl 36 count 7 lap 400 yield 2.0 levels 36-36 only Horde respawn 300 beasts 767:7 at 28.2,65.1 20.3,40.9 13.8,44.5 10.8,60.0
   auction 4304 x504
 
 step Train Artisan Leatherworking
@@ -549,12 +542,12 @@ step Get 36 Thick Leather
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 94 lap 1643 yield 46.8 levels 39-42 only Alliance respawn 300 beasts 4400:43,4399:42,4398:9 at 61.8,66.2 62.3,63.8 62.5,54.9 60.9,45.6 57.1,50.5 56.6,51.2 56.4,60.7 56.9,63.1
   area Azshara "Timbermaw Hold" lvl 49 count 22 lap 614 yield 16.9 levels 48-48 respawn 300 beasts 6377:22 at 35.4,44.8 40.8,42.8 48.3,34.6 41.7,26.8 34.6,44.6
   area Swamp of Sorrows "Sorrowmurk" lvl 39 count 118 lap 1986 yield 38.9 levels 39-39 only Alliance respawn 300 beasts 768:118 at 86.4,67.6 89.1,65.1 93.4,45.4 93.3,38.3 89.4,25.7 85.2,16.3 83.5,15.5 75.9,25.4 75.5,27.2 80.9,59.8
-  area Swamp of Sorrows "The Harborage" lvl 36 count 27 lap 686 yield 4.8 levels 35-36 only Alliance respawn 300 beasts 767:17,1084:10 at 15.9,61.7 23.2,62.0 34.5,34.5 35.1,31.8 35.7,29.0 32.4,27.8 26.6,32.4 13.3,46.5 11.0,60.7
-  area Dustwallow Marsh "Witch Hill" lvl 36 count 61 lap 1505 yield 9.0 levels 35-36 only Alliance respawn 300 beasts 4396:19,4351:17,4352:13,4341:12 at 64.4,39.4 65.7,30.8 65.8,25.2 53.7,10.5 46.2,15.0 44.0,18.1 44.3,20.4 44.5,20.8 59.9,35.8
+  area Dustwallow Marsh "Theramore Isle" near lvl 37 count 36 lap 814 yield 8.5 levels 35-37 only Alliance respawn 300 beasts 4396:21,4397:13,4341:2 at 64.7,43.4 65.2,43.0 66.4,27.4 65.2,25.8 61.6,27.4 61.1,28.5 58.8,34.6 59.0,35.2
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 42.2 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
   area Swamp of Sorrows "Misty Reed Strand" lvl 39 count 120 lap 2014 yield 39.6 levels 39-39 only Horde respawn 300 beasts 768:120 at 82.2,83.5 86.7,80.0 89.6,74.3 95.3,43.4 92.2,37.3 80.5,56.6 79.3,62.9 79.1,70.6 79.3,79.8 80.0,83.4
-  area Dustwallow Marsh "Witch Hill" lvl 37 count 99 lap 1958 yield 21.3 levels 35-37 only Horde respawn 300 beasts 4396:47,4397:31,4351:9,4352:7,4341:5 at 64.2,39.6 66.3,31.1 66.6,28.5 64.9,18.5 63.8,16.1 57.9,5.5 48.6,15.5 48.5,17.5 48.9,20.3 59.6,36.0
-  area Swamp of Sorrows "The Harborage" near lvl 36 count 62 lap 1464 yield 11.8 levels 35-36 only Horde respawn 300 beasts 767:42,1084:20 at 26.6,65.8 56.8,45.3 58.2,43.8 54.5,38.1 40.8,29.7 31.5,27.5 25.5,32.9 13.3,46.3 15.7,61.2
+  area Feralas "Lower Wilds" lvl 41 count 40 lap 1026 yield 10.0 levels 40-40 only Horde respawn 300 beasts 5286:40 at 79.4,47.2 80.1,47.2 86.0,46.4 89.6,40.1 89.4,39.1 88.9,37.3 75.3,36.9 75.1,38.5 78.1,45.0
+  area Dustwallow Marsh "Witch Hill" near lvl 37 count 33 lap 771 yield 7.7 levels 35-37 only Horde respawn 300 beasts 4396:19,4397:12,4341:2 at 65.0,41.7 66.5,27.4 65.2,25.8 61.6,27.4 61.1,28.5 58.8,34.7 59.0,35.3
+  area Swamp of Sorrows "Splinterspear Junction" near lvl 36 count 7 lap 400 yield 2.0 levels 36-36 only Horde respawn 300 beasts 767:7 at 28.2,65.1 20.3,40.9 13.8,44.5 10.8,60.0
   auction 4304 x36
 
 step Get 40 Scorpid Scales
@@ -690,12 +683,12 @@ step Get 10 Thick Leather
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 94 lap 1643 yield 46.8 levels 39-42 only Alliance respawn 300 beasts 4400:43,4399:42,4398:9 at 61.8,66.2 62.3,63.8 62.5,54.9 60.9,45.6 57.1,50.5 56.6,51.2 56.4,60.7 56.9,63.1
   area Azshara "Timbermaw Hold" lvl 49 count 22 lap 614 yield 16.9 levels 48-48 respawn 300 beasts 6377:22 at 35.4,44.8 40.8,42.8 48.3,34.6 41.7,26.8 34.6,44.6
   area Swamp of Sorrows "Sorrowmurk" lvl 39 count 118 lap 1986 yield 38.9 levels 39-39 only Alliance respawn 300 beasts 768:118 at 86.4,67.6 89.1,65.1 93.4,45.4 93.3,38.3 89.4,25.7 85.2,16.3 83.5,15.5 75.9,25.4 75.5,27.2 80.9,59.8
-  area Swamp of Sorrows "The Harborage" lvl 36 count 27 lap 686 yield 4.8 levels 35-36 only Alliance respawn 300 beasts 767:17,1084:10 at 15.9,61.7 23.2,62.0 34.5,34.5 35.1,31.8 35.7,29.0 32.4,27.8 26.6,32.4 13.3,46.5 11.0,60.7
-  area Dustwallow Marsh "Witch Hill" lvl 36 count 61 lap 1505 yield 9.0 levels 35-36 only Alliance respawn 300 beasts 4396:19,4351:17,4352:13,4341:12 at 64.4,39.4 65.7,30.8 65.8,25.2 53.7,10.5 46.2,15.0 44.0,18.1 44.3,20.4 44.5,20.8 59.9,35.8
+  area Dustwallow Marsh "Theramore Isle" near lvl 37 count 36 lap 814 yield 8.5 levels 35-37 only Alliance respawn 300 beasts 4396:21,4397:13,4341:2 at 64.7,43.4 65.2,43.0 66.4,27.4 65.2,25.8 61.6,27.4 61.1,28.5 58.8,34.6 59.0,35.2
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 42.2 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
   area Swamp of Sorrows "Misty Reed Strand" lvl 39 count 120 lap 2014 yield 39.6 levels 39-39 only Horde respawn 300 beasts 768:120 at 82.2,83.5 86.7,80.0 89.6,74.3 95.3,43.4 92.2,37.3 80.5,56.6 79.3,62.9 79.1,70.6 79.3,79.8 80.0,83.4
-  area Dustwallow Marsh "Witch Hill" lvl 37 count 99 lap 1958 yield 21.3 levels 35-37 only Horde respawn 300 beasts 4396:47,4397:31,4351:9,4352:7,4341:5 at 64.2,39.6 66.3,31.1 66.6,28.5 64.9,18.5 63.8,16.1 57.9,5.5 48.6,15.5 48.5,17.5 48.9,20.3 59.6,36.0
-  area Swamp of Sorrows "The Harborage" near lvl 36 count 62 lap 1464 yield 11.8 levels 35-36 only Horde respawn 300 beasts 767:42,1084:20 at 26.6,65.8 56.8,45.3 58.2,43.8 54.5,38.1 40.8,29.7 31.5,27.5 25.5,32.9 13.3,46.3 15.7,61.2
+  area Feralas "Lower Wilds" lvl 41 count 40 lap 1026 yield 10.0 levels 40-40 only Horde respawn 300 beasts 5286:40 at 79.4,47.2 80.1,47.2 86.0,46.4 89.6,40.1 89.4,39.1 88.9,37.3 75.3,36.9 75.1,38.5 78.1,45.0
+  area Dustwallow Marsh "Witch Hill" near lvl 37 count 33 lap 771 yield 7.7 levels 35-37 only Horde respawn 300 beasts 4396:19,4397:12,4341:2 at 65.0,41.7 66.5,27.4 65.2,25.8 61.6,27.4 61.1,28.5 58.8,34.7 59.0,35.3
+  area Swamp of Sorrows "Splinterspear Junction" near lvl 36 count 7 lap 400 yield 2.0 levels 36-36 only Horde respawn 300 beasts 767:7 at 28.2,65.1 20.3,40.9 13.8,44.5 10.8,60.0
   auction 4304 x10
 
 step Hand in Wild Leather Armor
@@ -733,12 +726,12 @@ step Get 78 Thick Leather
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 94 lap 1643 yield 46.8 levels 39-42 only Alliance respawn 300 beasts 4400:43,4399:42,4398:9 at 61.8,66.2 62.3,63.8 62.5,54.9 60.9,45.6 57.1,50.5 56.6,51.2 56.4,60.7 56.9,63.1
   area Azshara "Timbermaw Hold" lvl 49 count 22 lap 614 yield 16.9 levels 48-48 respawn 300 beasts 6377:22 at 35.4,44.8 40.8,42.8 48.3,34.6 41.7,26.8 34.6,44.6
   area Swamp of Sorrows "Sorrowmurk" lvl 39 count 118 lap 1986 yield 38.9 levels 39-39 only Alliance respawn 300 beasts 768:118 at 86.4,67.6 89.1,65.1 93.4,45.4 93.3,38.3 89.4,25.7 85.2,16.3 83.5,15.5 75.9,25.4 75.5,27.2 80.9,59.8
-  area Swamp of Sorrows "The Harborage" lvl 36 count 27 lap 686 yield 4.8 levels 35-36 only Alliance respawn 300 beasts 767:17,1084:10 at 15.9,61.7 23.2,62.0 34.5,34.5 35.1,31.8 35.7,29.0 32.4,27.8 26.6,32.4 13.3,46.5 11.0,60.7
-  area Dustwallow Marsh "Witch Hill" lvl 36 count 61 lap 1505 yield 9.0 levels 35-36 only Alliance respawn 300 beasts 4396:19,4351:17,4352:13,4341:12 at 64.4,39.4 65.7,30.8 65.8,25.2 53.7,10.5 46.2,15.0 44.0,18.1 44.3,20.4 44.5,20.8 59.9,35.8
+  area Dustwallow Marsh "Theramore Isle" near lvl 37 count 36 lap 814 yield 8.5 levels 35-37 only Alliance respawn 300 beasts 4396:21,4397:13,4341:2 at 64.7,43.4 65.2,43.0 66.4,27.4 65.2,25.8 61.6,27.4 61.1,28.5 58.8,34.6 59.0,35.2
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 42.2 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
   area Swamp of Sorrows "Misty Reed Strand" lvl 39 count 120 lap 2014 yield 39.6 levels 39-39 only Horde respawn 300 beasts 768:120 at 82.2,83.5 86.7,80.0 89.6,74.3 95.3,43.4 92.2,37.3 80.5,56.6 79.3,62.9 79.1,70.6 79.3,79.8 80.0,83.4
-  area Dustwallow Marsh "Witch Hill" lvl 37 count 99 lap 1958 yield 21.3 levels 35-37 only Horde respawn 300 beasts 4396:47,4397:31,4351:9,4352:7,4341:5 at 64.2,39.6 66.3,31.1 66.6,28.5 64.9,18.5 63.8,16.1 57.9,5.5 48.6,15.5 48.5,17.5 48.9,20.3 59.6,36.0
-  area Swamp of Sorrows "The Harborage" near lvl 36 count 62 lap 1464 yield 11.8 levels 35-36 only Horde respawn 300 beasts 767:42,1084:20 at 26.6,65.8 56.8,45.3 58.2,43.8 54.5,38.1 40.8,29.7 31.5,27.5 25.5,32.9 13.3,46.3 15.7,61.2
+  area Feralas "Lower Wilds" lvl 41 count 40 lap 1026 yield 10.0 levels 40-40 only Horde respawn 300 beasts 5286:40 at 79.4,47.2 80.1,47.2 86.0,46.4 89.6,40.1 89.4,39.1 88.9,37.3 75.3,36.9 75.1,38.5 78.1,45.0
+  area Dustwallow Marsh "Witch Hill" near lvl 37 count 33 lap 771 yield 7.7 levels 35-37 only Horde respawn 300 beasts 4396:19,4397:12,4341:2 at 65.0,41.7 66.5,27.4 65.2,25.8 61.6,27.4 61.1,28.5 58.8,34.7 59.0,35.3
+  area Swamp of Sorrows "Splinterspear Junction" near lvl 36 count 7 lap 400 yield 2.0 levels 36-36 only Horde respawn 300 beasts 767:7 at 28.2,65.1 20.3,40.9 13.8,44.5 10.8,60.0
   auction 4304 x78
 
 step Get 14 Silken Thread
@@ -762,11 +755,10 @@ step Get 40 Turtle Scales
   tip For 2 Turtle Scale Breastplates.
   collect 8167 x40 gather Skinning 225
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 94 lap 1643 yield 7.1 levels 39-42 only Alliance respawn 300 beasts 4400:43,4399:42,4398:9 at 61.8,66.2 62.3,63.8 62.5,54.9 60.9,45.6 57.1,50.5 56.6,51.2 56.4,60.7 56.9,63.1
-  area The Hinterlands "Shaol'watha" near lvl 49 count 19 lap 571 yield 2.1 levels 49-49 only Alliance respawn 300 beasts 2505:19 at 85.4,56.1 85.9,41.0 82.3,36.8 81.4,37.9 80.6,44.5 81.1,51.3 83.0,54.1
-  area Un'Goro Crater "The Marshlands" lvl 49 count 67 lap 1406 yield 4.4 levels 48-49 respawn 300 beasts 6505:37,6506:20,6507:10 at 61.2,83.0 68.4,79.7 71.1,57.9 70.1,55.1 66.6,50.6 63.5,50.8 62.6,53.6 56.7,77.9 57.8,80.9 59.4,82.7
+  area The Hinterlands "Shaol'watha" near lvl 49 count 19 lap 571 yield 2.1 levels 49-49 respawn 300 beasts 2505:19 at 85.4,56.1 85.9,41.0 82.3,36.8 81.4,37.9 80.6,44.5 81.1,51.3 83.0,54.1
   area Feralas "Ruins of Isildien" lvl 43 count 37 lap 829 yield 2.4 levels 41-43 respawn 300 beasts 5260:14,5300:11,5268:6,5292:6 at 56.8,64.6 61.7,61.8 61.3,60.0 56.4,55.9 55.8,55.9 55.3,56.0 54.5,60.9 54.6,61.7 55.3,63.7
+  area Un'Goro Crater "Ironstone Plateau" lvl 49 count 10 lap 443 yield 0.9 levels 48-49 respawn 300 beasts 9162:7,9165:3 at 62.1,36.7 65.1,36.4 65.8,35.6 70.9,27.8 71.4,21.4 70.8,19.5 68.4,20.1
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 6.8 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
-  area The Hinterlands "The Overlook Cliffs" lvl 49 count 32 lap 843 yield 3.5 levels 49-49 only Horde respawn 300 beasts 2505:32 at 77.2,87.6 86.7,61.3 85.6,54.1 82.0,51.8 81.6,51.9 73.9,68.6 74.1,71.6 75.9,85.1
   auction 8167 x40
 
 step Get 3 Wildvine
@@ -902,12 +894,12 @@ step Get 104 Thick Leather
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 94 lap 1643 yield 46.8 levels 39-42 only Alliance respawn 300 beasts 4400:43,4399:42,4398:9 at 61.8,66.2 62.3,63.8 62.5,54.9 60.9,45.6 57.1,50.5 56.6,51.2 56.4,60.7 56.9,63.1
   area Azshara "Timbermaw Hold" lvl 49 count 22 lap 614 yield 16.9 levels 48-48 respawn 300 beasts 6377:22 at 35.4,44.8 40.8,42.8 48.3,34.6 41.7,26.8 34.6,44.6
   area Swamp of Sorrows "Sorrowmurk" lvl 39 count 118 lap 1986 yield 38.9 levels 39-39 only Alliance respawn 300 beasts 768:118 at 86.4,67.6 89.1,65.1 93.4,45.4 93.3,38.3 89.4,25.7 85.2,16.3 83.5,15.5 75.9,25.4 75.5,27.2 80.9,59.8
-  area Swamp of Sorrows "The Harborage" lvl 36 count 27 lap 686 yield 4.8 levels 35-36 only Alliance respawn 300 beasts 767:17,1084:10 at 15.9,61.7 23.2,62.0 34.5,34.5 35.1,31.8 35.7,29.0 32.4,27.8 26.6,32.4 13.3,46.5 11.0,60.7
-  area Dustwallow Marsh "Witch Hill" lvl 36 count 61 lap 1505 yield 9.0 levels 35-36 only Alliance respawn 300 beasts 4396:19,4351:17,4352:13,4341:12 at 64.4,39.4 65.7,30.8 65.8,25.2 53.7,10.5 46.2,15.0 44.0,18.1 44.3,20.4 44.5,20.8 59.9,35.8
+  area Dustwallow Marsh "Theramore Isle" near lvl 37 count 36 lap 814 yield 8.5 levels 35-37 only Alliance respawn 300 beasts 4396:21,4397:13,4341:2 at 64.7,43.4 65.2,43.0 66.4,27.4 65.2,25.8 61.6,27.4 61.1,28.5 58.8,34.6 59.0,35.2
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 42.2 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
   area Swamp of Sorrows "Misty Reed Strand" lvl 39 count 120 lap 2014 yield 39.6 levels 39-39 only Horde respawn 300 beasts 768:120 at 82.2,83.5 86.7,80.0 89.6,74.3 95.3,43.4 92.2,37.3 80.5,56.6 79.3,62.9 79.1,70.6 79.3,79.8 80.0,83.4
-  area Dustwallow Marsh "Witch Hill" lvl 37 count 99 lap 1958 yield 21.3 levels 35-37 only Horde respawn 300 beasts 4396:47,4397:31,4351:9,4352:7,4341:5 at 64.2,39.6 66.3,31.1 66.6,28.5 64.9,18.5 63.8,16.1 57.9,5.5 48.6,15.5 48.5,17.5 48.9,20.3 59.6,36.0
-  area Swamp of Sorrows "The Harborage" near lvl 36 count 62 lap 1464 yield 11.8 levels 35-36 only Horde respawn 300 beasts 767:42,1084:20 at 26.6,65.8 56.8,45.3 58.2,43.8 54.5,38.1 40.8,29.7 31.5,27.5 25.5,32.9 13.3,46.3 15.7,61.2
+  area Feralas "Lower Wilds" lvl 41 count 40 lap 1026 yield 10.0 levels 40-40 only Horde respawn 300 beasts 5286:40 at 79.4,47.2 80.1,47.2 86.0,46.4 89.6,40.1 89.4,39.1 88.9,37.3 75.3,36.9 75.1,38.5 78.1,45.0
+  area Dustwallow Marsh "Witch Hill" near lvl 37 count 33 lap 771 yield 7.7 levels 35-37 only Horde respawn 300 beasts 4396:19,4397:12,4341:2 at 65.0,41.7 66.5,27.4 65.2,25.8 61.6,27.4 61.1,28.5 58.8,34.7 59.0,35.3
+  area Swamp of Sorrows "Splinterspear Junction" near lvl 36 count 7 lap 400 yield 2.0 levels 36-36 only Horde respawn 300 beasts 767:7 at 28.2,65.1 20.3,40.9 13.8,44.5 10.8,60.0
   auction 4304 x104
 
 step Get 8 Silken Thread
@@ -931,11 +923,10 @@ step Get 72 Turtle Scales
   tip For 2 Turtle Scale Helms.
   collect 8167 x72 gather Skinning 225
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 94 lap 1643 yield 7.1 levels 39-42 only Alliance respawn 300 beasts 4400:43,4399:42,4398:9 at 61.8,66.2 62.3,63.8 62.5,54.9 60.9,45.6 57.1,50.5 56.6,51.2 56.4,60.7 56.9,63.1
-  area The Hinterlands "Shaol'watha" near lvl 49 count 19 lap 571 yield 2.1 levels 49-49 only Alliance respawn 300 beasts 2505:19 at 85.4,56.1 85.9,41.0 82.3,36.8 81.4,37.9 80.6,44.5 81.1,51.3 83.0,54.1
-  area Un'Goro Crater "The Marshlands" lvl 49 count 67 lap 1406 yield 4.4 levels 48-49 respawn 300 beasts 6505:37,6506:20,6507:10 at 61.2,83.0 68.4,79.7 71.1,57.9 70.1,55.1 66.6,50.6 63.5,50.8 62.6,53.6 56.7,77.9 57.8,80.9 59.4,82.7
+  area The Hinterlands "Shaol'watha" near lvl 49 count 19 lap 571 yield 2.1 levels 49-49 respawn 300 beasts 2505:19 at 85.4,56.1 85.9,41.0 82.3,36.8 81.4,37.9 80.6,44.5 81.1,51.3 83.0,54.1
   area Feralas "Ruins of Isildien" lvl 43 count 37 lap 829 yield 2.4 levels 41-43 respawn 300 beasts 5260:14,5300:11,5268:6,5292:6 at 56.8,64.6 61.7,61.8 61.3,60.0 56.4,55.9 55.8,55.9 55.3,56.0 54.5,60.9 54.6,61.7 55.3,63.7
+  area Un'Goro Crater "Ironstone Plateau" lvl 49 count 10 lap 443 yield 0.9 levels 48-49 respawn 300 beasts 9162:7,9165:3 at 62.1,36.7 65.1,36.4 65.8,35.6 70.9,27.8 71.4,21.4 70.8,19.5 68.4,20.1
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 6.8 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
-  area The Hinterlands "The Overlook Cliffs" lvl 49 count 32 lap 843 yield 3.5 levels 49-49 only Horde respawn 300 beasts 2505:32 at 77.2,87.6 86.7,61.3 85.6,54.1 82.0,51.8 81.6,51.9 73.9,68.6 74.1,71.6 75.9,85.1
   auction 8167 x72
 
 step Get 4 Wildvine
@@ -1049,12 +1040,12 @@ step Get 22 Thick Leather
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 94 lap 1643 yield 46.8 levels 39-42 only Alliance respawn 300 beasts 4400:43,4399:42,4398:9 at 61.8,66.2 62.3,63.8 62.5,54.9 60.9,45.6 57.1,50.5 56.6,51.2 56.4,60.7 56.9,63.1
   area Azshara "Timbermaw Hold" lvl 49 count 22 lap 614 yield 16.9 levels 48-48 respawn 300 beasts 6377:22 at 35.4,44.8 40.8,42.8 48.3,34.6 41.7,26.8 34.6,44.6
   area Swamp of Sorrows "Sorrowmurk" lvl 39 count 118 lap 1986 yield 38.9 levels 39-39 only Alliance respawn 300 beasts 768:118 at 86.4,67.6 89.1,65.1 93.4,45.4 93.3,38.3 89.4,25.7 85.2,16.3 83.5,15.5 75.9,25.4 75.5,27.2 80.9,59.8
-  area Swamp of Sorrows "The Harborage" lvl 36 count 27 lap 686 yield 4.8 levels 35-36 only Alliance respawn 300 beasts 767:17,1084:10 at 15.9,61.7 23.2,62.0 34.5,34.5 35.1,31.8 35.7,29.0 32.4,27.8 26.6,32.4 13.3,46.5 11.0,60.7
-  area Dustwallow Marsh "Witch Hill" lvl 36 count 61 lap 1505 yield 9.0 levels 35-36 only Alliance respawn 300 beasts 4396:19,4351:17,4352:13,4341:12 at 64.4,39.4 65.7,30.8 65.8,25.2 53.7,10.5 46.2,15.0 44.0,18.1 44.3,20.4 44.5,20.8 59.9,35.8
+  area Dustwallow Marsh "Theramore Isle" near lvl 37 count 36 lap 814 yield 8.5 levels 35-37 only Alliance respawn 300 beasts 4396:21,4397:13,4341:2 at 64.7,43.4 65.2,43.0 66.4,27.4 65.2,25.8 61.6,27.4 61.1,28.5 58.8,34.6 59.0,35.2
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 42.2 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
   area Swamp of Sorrows "Misty Reed Strand" lvl 39 count 120 lap 2014 yield 39.6 levels 39-39 only Horde respawn 300 beasts 768:120 at 82.2,83.5 86.7,80.0 89.6,74.3 95.3,43.4 92.2,37.3 80.5,56.6 79.3,62.9 79.1,70.6 79.3,79.8 80.0,83.4
-  area Dustwallow Marsh "Witch Hill" lvl 37 count 99 lap 1958 yield 21.3 levels 35-37 only Horde respawn 300 beasts 4396:47,4397:31,4351:9,4352:7,4341:5 at 64.2,39.6 66.3,31.1 66.6,28.5 64.9,18.5 63.8,16.1 57.9,5.5 48.6,15.5 48.5,17.5 48.9,20.3 59.6,36.0
-  area Swamp of Sorrows "The Harborage" near lvl 36 count 62 lap 1464 yield 11.8 levels 35-36 only Horde respawn 300 beasts 767:42,1084:20 at 26.6,65.8 56.8,45.3 58.2,43.8 54.5,38.1 40.8,29.7 31.5,27.5 25.5,32.9 13.3,46.3 15.7,61.2
+  area Feralas "Lower Wilds" lvl 41 count 40 lap 1026 yield 10.0 levels 40-40 only Horde respawn 300 beasts 5286:40 at 79.4,47.2 80.1,47.2 86.0,46.4 89.6,40.1 89.4,39.1 88.9,37.3 75.3,36.9 75.1,38.5 78.1,45.0
+  area Dustwallow Marsh "Witch Hill" near lvl 37 count 33 lap 771 yield 7.7 levels 35-37 only Horde respawn 300 beasts 4396:19,4397:12,4341:2 at 65.0,41.7 66.5,27.4 65.2,25.8 61.6,27.4 61.1,28.5 58.8,34.7 59.0,35.3
+  area Swamp of Sorrows "Splinterspear Junction" near lvl 36 count 7 lap 400 yield 2.0 levels 36-36 only Horde respawn 300 beasts 767:7 at 28.2,65.1 20.3,40.9 13.8,44.5 10.8,60.0
   auction 4304 x22
 
 step Get 4 Wildvine
@@ -1145,12 +1136,12 @@ step Get 10 Thick Leather
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 94 lap 1643 yield 46.8 levels 39-42 only Alliance respawn 300 beasts 4400:43,4399:42,4398:9 at 61.8,66.2 62.3,63.8 62.5,54.9 60.9,45.6 57.1,50.5 56.6,51.2 56.4,60.7 56.9,63.1
   area Azshara "Timbermaw Hold" lvl 49 count 22 lap 614 yield 16.9 levels 48-48 respawn 300 beasts 6377:22 at 35.4,44.8 40.8,42.8 48.3,34.6 41.7,26.8 34.6,44.6
   area Swamp of Sorrows "Sorrowmurk" lvl 39 count 118 lap 1986 yield 38.9 levels 39-39 only Alliance respawn 300 beasts 768:118 at 86.4,67.6 89.1,65.1 93.4,45.4 93.3,38.3 89.4,25.7 85.2,16.3 83.5,15.5 75.9,25.4 75.5,27.2 80.9,59.8
-  area Swamp of Sorrows "The Harborage" lvl 36 count 27 lap 686 yield 4.8 levels 35-36 only Alliance respawn 300 beasts 767:17,1084:10 at 15.9,61.7 23.2,62.0 34.5,34.5 35.1,31.8 35.7,29.0 32.4,27.8 26.6,32.4 13.3,46.5 11.0,60.7
-  area Dustwallow Marsh "Witch Hill" lvl 36 count 61 lap 1505 yield 9.0 levels 35-36 only Alliance respawn 300 beasts 4396:19,4351:17,4352:13,4341:12 at 64.4,39.4 65.7,30.8 65.8,25.2 53.7,10.5 46.2,15.0 44.0,18.1 44.3,20.4 44.5,20.8 59.9,35.8
+  area Dustwallow Marsh "Theramore Isle" near lvl 37 count 36 lap 814 yield 8.5 levels 35-37 only Alliance respawn 300 beasts 4396:21,4397:13,4341:2 at 64.7,43.4 65.2,43.0 66.4,27.4 65.2,25.8 61.6,27.4 61.1,28.5 58.8,34.6 59.0,35.2
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 42.2 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
   area Swamp of Sorrows "Misty Reed Strand" lvl 39 count 120 lap 2014 yield 39.6 levels 39-39 only Horde respawn 300 beasts 768:120 at 82.2,83.5 86.7,80.0 89.6,74.3 95.3,43.4 92.2,37.3 80.5,56.6 79.3,62.9 79.1,70.6 79.3,79.8 80.0,83.4
-  area Dustwallow Marsh "Witch Hill" lvl 37 count 99 lap 1958 yield 21.3 levels 35-37 only Horde respawn 300 beasts 4396:47,4397:31,4351:9,4352:7,4341:5 at 64.2,39.6 66.3,31.1 66.6,28.5 64.9,18.5 63.8,16.1 57.9,5.5 48.6,15.5 48.5,17.5 48.9,20.3 59.6,36.0
-  area Swamp of Sorrows "The Harborage" near lvl 36 count 62 lap 1464 yield 11.8 levels 35-36 only Horde respawn 300 beasts 767:42,1084:20 at 26.6,65.8 56.8,45.3 58.2,43.8 54.5,38.1 40.8,29.7 31.5,27.5 25.5,32.9 13.3,46.3 15.7,61.2
+  area Feralas "Lower Wilds" lvl 41 count 40 lap 1026 yield 10.0 levels 40-40 only Horde respawn 300 beasts 5286:40 at 79.4,47.2 80.1,47.2 86.0,46.4 89.6,40.1 89.4,39.1 88.9,37.3 75.3,36.9 75.1,38.5 78.1,45.0
+  area Dustwallow Marsh "Witch Hill" near lvl 37 count 33 lap 771 yield 7.7 levels 35-37 only Horde respawn 300 beasts 4396:19,4397:12,4341:2 at 65.0,41.7 66.5,27.4 65.2,25.8 61.6,27.4 61.1,28.5 58.8,34.7 59.0,35.3
+  area Swamp of Sorrows "Splinterspear Junction" near lvl 36 count 7 lap 400 yield 2.0 levels 36-36 only Horde respawn 300 beasts 767:7 at 28.2,65.1 20.3,40.9 13.8,44.5 10.8,60.0
   auction 4304 x10
 
 step Hand in Wild Leather Armor
@@ -1188,12 +1179,12 @@ step Get 78 Thick Leather
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 94 lap 1643 yield 46.8 levels 39-42 only Alliance respawn 300 beasts 4400:43,4399:42,4398:9 at 61.8,66.2 62.3,63.8 62.5,54.9 60.9,45.6 57.1,50.5 56.6,51.2 56.4,60.7 56.9,63.1
   area Azshara "Timbermaw Hold" lvl 49 count 22 lap 614 yield 16.9 levels 48-48 respawn 300 beasts 6377:22 at 35.4,44.8 40.8,42.8 48.3,34.6 41.7,26.8 34.6,44.6
   area Swamp of Sorrows "Sorrowmurk" lvl 39 count 118 lap 1986 yield 38.9 levels 39-39 only Alliance respawn 300 beasts 768:118 at 86.4,67.6 89.1,65.1 93.4,45.4 93.3,38.3 89.4,25.7 85.2,16.3 83.5,15.5 75.9,25.4 75.5,27.2 80.9,59.8
-  area Swamp of Sorrows "The Harborage" lvl 36 count 27 lap 686 yield 4.8 levels 35-36 only Alliance respawn 300 beasts 767:17,1084:10 at 15.9,61.7 23.2,62.0 34.5,34.5 35.1,31.8 35.7,29.0 32.4,27.8 26.6,32.4 13.3,46.5 11.0,60.7
-  area Dustwallow Marsh "Witch Hill" lvl 36 count 61 lap 1505 yield 9.0 levels 35-36 only Alliance respawn 300 beasts 4396:19,4351:17,4352:13,4341:12 at 64.4,39.4 65.7,30.8 65.8,25.2 53.7,10.5 46.2,15.0 44.0,18.1 44.3,20.4 44.5,20.8 59.9,35.8
+  area Dustwallow Marsh "Theramore Isle" near lvl 37 count 36 lap 814 yield 8.5 levels 35-37 only Alliance respawn 300 beasts 4396:21,4397:13,4341:2 at 64.7,43.4 65.2,43.0 66.4,27.4 65.2,25.8 61.6,27.4 61.1,28.5 58.8,34.6 59.0,35.2
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 42.2 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
   area Swamp of Sorrows "Misty Reed Strand" lvl 39 count 120 lap 2014 yield 39.6 levels 39-39 only Horde respawn 300 beasts 768:120 at 82.2,83.5 86.7,80.0 89.6,74.3 95.3,43.4 92.2,37.3 80.5,56.6 79.3,62.9 79.1,70.6 79.3,79.8 80.0,83.4
-  area Dustwallow Marsh "Witch Hill" lvl 37 count 99 lap 1958 yield 21.3 levels 35-37 only Horde respawn 300 beasts 4396:47,4397:31,4351:9,4352:7,4341:5 at 64.2,39.6 66.3,31.1 66.6,28.5 64.9,18.5 63.8,16.1 57.9,5.5 48.6,15.5 48.5,17.5 48.9,20.3 59.6,36.0
-  area Swamp of Sorrows "The Harborage" near lvl 36 count 62 lap 1464 yield 11.8 levels 35-36 only Horde respawn 300 beasts 767:42,1084:20 at 26.6,65.8 56.8,45.3 58.2,43.8 54.5,38.1 40.8,29.7 31.5,27.5 25.5,32.9 13.3,46.3 15.7,61.2
+  area Feralas "Lower Wilds" lvl 41 count 40 lap 1026 yield 10.0 levels 40-40 only Horde respawn 300 beasts 5286:40 at 79.4,47.2 80.1,47.2 86.0,46.4 89.6,40.1 89.4,39.1 88.9,37.3 75.3,36.9 75.1,38.5 78.1,45.0
+  area Dustwallow Marsh "Witch Hill" near lvl 37 count 33 lap 771 yield 7.7 levels 35-37 only Horde respawn 300 beasts 4396:19,4397:12,4341:2 at 65.0,41.7 66.5,27.4 65.2,25.8 61.6,27.4 61.1,28.5 58.8,34.7 59.0,35.3
+  area Swamp of Sorrows "Splinterspear Junction" near lvl 36 count 7 lap 400 yield 2.0 levels 36-36 only Horde respawn 300 beasts 767:7 at 28.2,65.1 20.3,40.9 13.8,44.5 10.8,60.0
   auction 4304 x78
 
 step Get 14 Silken Thread
@@ -1217,11 +1208,10 @@ step Get 40 Turtle Scales
   tip For 2 Turtle Scale Breastplates.
   collect 8167 x40 gather Skinning 225
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 94 lap 1643 yield 7.1 levels 39-42 only Alliance respawn 300 beasts 4400:43,4399:42,4398:9 at 61.8,66.2 62.3,63.8 62.5,54.9 60.9,45.6 57.1,50.5 56.6,51.2 56.4,60.7 56.9,63.1
-  area The Hinterlands "Shaol'watha" near lvl 49 count 19 lap 571 yield 2.1 levels 49-49 only Alliance respawn 300 beasts 2505:19 at 85.4,56.1 85.9,41.0 82.3,36.8 81.4,37.9 80.6,44.5 81.1,51.3 83.0,54.1
-  area Un'Goro Crater "The Marshlands" lvl 49 count 67 lap 1406 yield 4.4 levels 48-49 respawn 300 beasts 6505:37,6506:20,6507:10 at 61.2,83.0 68.4,79.7 71.1,57.9 70.1,55.1 66.6,50.6 63.5,50.8 62.6,53.6 56.7,77.9 57.8,80.9 59.4,82.7
+  area The Hinterlands "Shaol'watha" near lvl 49 count 19 lap 571 yield 2.1 levels 49-49 respawn 300 beasts 2505:19 at 85.4,56.1 85.9,41.0 82.3,36.8 81.4,37.9 80.6,44.5 81.1,51.3 83.0,54.1
   area Feralas "Ruins of Isildien" lvl 43 count 37 lap 829 yield 2.4 levels 41-43 respawn 300 beasts 5260:14,5300:11,5268:6,5292:6 at 56.8,64.6 61.7,61.8 61.3,60.0 56.4,55.9 55.8,55.9 55.3,56.0 54.5,60.9 54.6,61.7 55.3,63.7
+  area Un'Goro Crater "Ironstone Plateau" lvl 49 count 10 lap 443 yield 0.9 levels 48-49 respawn 300 beasts 9162:7,9165:3 at 62.1,36.7 65.1,36.4 65.8,35.6 70.9,27.8 71.4,21.4 70.8,19.5 68.4,20.1
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 6.8 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
-  area The Hinterlands "The Overlook Cliffs" lvl 49 count 32 lap 843 yield 3.5 levels 49-49 only Horde respawn 300 beasts 2505:32 at 77.2,87.6 86.7,61.3 85.6,54.1 82.0,51.8 81.6,51.9 73.9,68.6 74.1,71.6 75.9,85.1
   auction 8167 x40
 
 step Get 3 Wildvine
@@ -1357,12 +1347,12 @@ step Get 104 Thick Leather
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 94 lap 1643 yield 46.8 levels 39-42 only Alliance respawn 300 beasts 4400:43,4399:42,4398:9 at 61.8,66.2 62.3,63.8 62.5,54.9 60.9,45.6 57.1,50.5 56.6,51.2 56.4,60.7 56.9,63.1
   area Azshara "Timbermaw Hold" lvl 49 count 22 lap 614 yield 16.9 levels 48-48 respawn 300 beasts 6377:22 at 35.4,44.8 40.8,42.8 48.3,34.6 41.7,26.8 34.6,44.6
   area Swamp of Sorrows "Sorrowmurk" lvl 39 count 118 lap 1986 yield 38.9 levels 39-39 only Alliance respawn 300 beasts 768:118 at 86.4,67.6 89.1,65.1 93.4,45.4 93.3,38.3 89.4,25.7 85.2,16.3 83.5,15.5 75.9,25.4 75.5,27.2 80.9,59.8
-  area Swamp of Sorrows "The Harborage" lvl 36 count 27 lap 686 yield 4.8 levels 35-36 only Alliance respawn 300 beasts 767:17,1084:10 at 15.9,61.7 23.2,62.0 34.5,34.5 35.1,31.8 35.7,29.0 32.4,27.8 26.6,32.4 13.3,46.5 11.0,60.7
-  area Dustwallow Marsh "Witch Hill" lvl 36 count 61 lap 1505 yield 9.0 levels 35-36 only Alliance respawn 300 beasts 4396:19,4351:17,4352:13,4341:12 at 64.4,39.4 65.7,30.8 65.8,25.2 53.7,10.5 46.2,15.0 44.0,18.1 44.3,20.4 44.5,20.8 59.9,35.8
+  area Dustwallow Marsh "Theramore Isle" near lvl 37 count 36 lap 814 yield 8.5 levels 35-37 only Alliance respawn 300 beasts 4396:21,4397:13,4341:2 at 64.7,43.4 65.2,43.0 66.4,27.4 65.2,25.8 61.6,27.4 61.1,28.5 58.8,34.6 59.0,35.2
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 42.2 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
   area Swamp of Sorrows "Misty Reed Strand" lvl 39 count 120 lap 2014 yield 39.6 levels 39-39 only Horde respawn 300 beasts 768:120 at 82.2,83.5 86.7,80.0 89.6,74.3 95.3,43.4 92.2,37.3 80.5,56.6 79.3,62.9 79.1,70.6 79.3,79.8 80.0,83.4
-  area Dustwallow Marsh "Witch Hill" lvl 37 count 99 lap 1958 yield 21.3 levels 35-37 only Horde respawn 300 beasts 4396:47,4397:31,4351:9,4352:7,4341:5 at 64.2,39.6 66.3,31.1 66.6,28.5 64.9,18.5 63.8,16.1 57.9,5.5 48.6,15.5 48.5,17.5 48.9,20.3 59.6,36.0
-  area Swamp of Sorrows "The Harborage" near lvl 36 count 62 lap 1464 yield 11.8 levels 35-36 only Horde respawn 300 beasts 767:42,1084:20 at 26.6,65.8 56.8,45.3 58.2,43.8 54.5,38.1 40.8,29.7 31.5,27.5 25.5,32.9 13.3,46.3 15.7,61.2
+  area Feralas "Lower Wilds" lvl 41 count 40 lap 1026 yield 10.0 levels 40-40 only Horde respawn 300 beasts 5286:40 at 79.4,47.2 80.1,47.2 86.0,46.4 89.6,40.1 89.4,39.1 88.9,37.3 75.3,36.9 75.1,38.5 78.1,45.0
+  area Dustwallow Marsh "Witch Hill" near lvl 37 count 33 lap 771 yield 7.7 levels 35-37 only Horde respawn 300 beasts 4396:19,4397:12,4341:2 at 65.0,41.7 66.5,27.4 65.2,25.8 61.6,27.4 61.1,28.5 58.8,34.7 59.0,35.3
+  area Swamp of Sorrows "Splinterspear Junction" near lvl 36 count 7 lap 400 yield 2.0 levels 36-36 only Horde respawn 300 beasts 767:7 at 28.2,65.1 20.3,40.9 13.8,44.5 10.8,60.0
   auction 4304 x104
 
 step Get 8 Silken Thread
@@ -1386,11 +1376,10 @@ step Get 72 Turtle Scales
   tip For 2 Turtle Scale Helms.
   collect 8167 x72 gather Skinning 225
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 94 lap 1643 yield 7.1 levels 39-42 only Alliance respawn 300 beasts 4400:43,4399:42,4398:9 at 61.8,66.2 62.3,63.8 62.5,54.9 60.9,45.6 57.1,50.5 56.6,51.2 56.4,60.7 56.9,63.1
-  area The Hinterlands "Shaol'watha" near lvl 49 count 19 lap 571 yield 2.1 levels 49-49 only Alliance respawn 300 beasts 2505:19 at 85.4,56.1 85.9,41.0 82.3,36.8 81.4,37.9 80.6,44.5 81.1,51.3 83.0,54.1
-  area Un'Goro Crater "The Marshlands" lvl 49 count 67 lap 1406 yield 4.4 levels 48-49 respawn 300 beasts 6505:37,6506:20,6507:10 at 61.2,83.0 68.4,79.7 71.1,57.9 70.1,55.1 66.6,50.6 63.5,50.8 62.6,53.6 56.7,77.9 57.8,80.9 59.4,82.7
+  area The Hinterlands "Shaol'watha" near lvl 49 count 19 lap 571 yield 2.1 levels 49-49 respawn 300 beasts 2505:19 at 85.4,56.1 85.9,41.0 82.3,36.8 81.4,37.9 80.6,44.5 81.1,51.3 83.0,54.1
   area Feralas "Ruins of Isildien" lvl 43 count 37 lap 829 yield 2.4 levels 41-43 respawn 300 beasts 5260:14,5300:11,5268:6,5292:6 at 56.8,64.6 61.7,61.8 61.3,60.0 56.4,55.9 55.8,55.9 55.3,56.0 54.5,60.9 54.6,61.7 55.3,63.7
+  area Un'Goro Crater "Ironstone Plateau" lvl 49 count 10 lap 443 yield 0.9 levels 48-49 respawn 300 beasts 9162:7,9165:3 at 62.1,36.7 65.1,36.4 65.8,35.6 70.9,27.8 71.4,21.4 70.8,19.5 68.4,20.1
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 6.8 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
-  area The Hinterlands "The Overlook Cliffs" lvl 49 count 32 lap 843 yield 3.5 levels 49-49 only Horde respawn 300 beasts 2505:32 at 77.2,87.6 86.7,61.3 85.6,54.1 82.0,51.8 81.6,51.9 73.9,68.6 74.1,71.6 75.9,85.1
   auction 8167 x72
 
 step Get 4 Wildvine
@@ -1498,12 +1487,12 @@ step Get 22 Thick Leather
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 94 lap 1643 yield 46.8 levels 39-42 only Alliance respawn 300 beasts 4400:43,4399:42,4398:9 at 61.8,66.2 62.3,63.8 62.5,54.9 60.9,45.6 57.1,50.5 56.6,51.2 56.4,60.7 56.9,63.1
   area Azshara "Timbermaw Hold" lvl 49 count 22 lap 614 yield 16.9 levels 48-48 respawn 300 beasts 6377:22 at 35.4,44.8 40.8,42.8 48.3,34.6 41.7,26.8 34.6,44.6
   area Swamp of Sorrows "Sorrowmurk" lvl 39 count 118 lap 1986 yield 38.9 levels 39-39 only Alliance respawn 300 beasts 768:118 at 86.4,67.6 89.1,65.1 93.4,45.4 93.3,38.3 89.4,25.7 85.2,16.3 83.5,15.5 75.9,25.4 75.5,27.2 80.9,59.8
-  area Swamp of Sorrows "The Harborage" lvl 36 count 27 lap 686 yield 4.8 levels 35-36 only Alliance respawn 300 beasts 767:17,1084:10 at 15.9,61.7 23.2,62.0 34.5,34.5 35.1,31.8 35.7,29.0 32.4,27.8 26.6,32.4 13.3,46.5 11.0,60.7
-  area Dustwallow Marsh "Witch Hill" lvl 36 count 61 lap 1505 yield 9.0 levels 35-36 only Alliance respawn 300 beasts 4396:19,4351:17,4352:13,4341:12 at 64.4,39.4 65.7,30.8 65.8,25.2 53.7,10.5 46.2,15.0 44.0,18.1 44.3,20.4 44.5,20.8 59.9,35.8
+  area Dustwallow Marsh "Theramore Isle" near lvl 37 count 36 lap 814 yield 8.5 levels 35-37 only Alliance respawn 300 beasts 4396:21,4397:13,4341:2 at 64.7,43.4 65.2,43.0 66.4,27.4 65.2,25.8 61.6,27.4 61.1,28.5 58.8,34.6 59.0,35.2
   area Dustwallow Marsh "Theramore Isle" near lvl 42 count 83 lap 1486 yield 42.2 levels 39-42 only Horde respawn 300 beasts 4399:40,4400:40,4398:3 at 59.4,64.1 60.7,63.4 61.9,62.3 62.1,61.5 62.5,54.9 61.0,50.6 57.1,50.5 56.6,51.1 56.4,60.7 56.9,63.1
   area Swamp of Sorrows "Misty Reed Strand" lvl 39 count 120 lap 2014 yield 39.6 levels 39-39 only Horde respawn 300 beasts 768:120 at 82.2,83.5 86.7,80.0 89.6,74.3 95.3,43.4 92.2,37.3 80.5,56.6 79.3,62.9 79.1,70.6 79.3,79.8 80.0,83.4
-  area Dustwallow Marsh "Witch Hill" lvl 37 count 99 lap 1958 yield 21.3 levels 35-37 only Horde respawn 300 beasts 4396:47,4397:31,4351:9,4352:7,4341:5 at 64.2,39.6 66.3,31.1 66.6,28.5 64.9,18.5 63.8,16.1 57.9,5.5 48.6,15.5 48.5,17.5 48.9,20.3 59.6,36.0
-  area Swamp of Sorrows "The Harborage" near lvl 36 count 62 lap 1464 yield 11.8 levels 35-36 only Horde respawn 300 beasts 767:42,1084:20 at 26.6,65.8 56.8,45.3 58.2,43.8 54.5,38.1 40.8,29.7 31.5,27.5 25.5,32.9 13.3,46.3 15.7,61.2
+  area Feralas "Lower Wilds" lvl 41 count 40 lap 1026 yield 10.0 levels 40-40 only Horde respawn 300 beasts 5286:40 at 79.4,47.2 80.1,47.2 86.0,46.4 89.6,40.1 89.4,39.1 88.9,37.3 75.3,36.9 75.1,38.5 78.1,45.0
+  area Dustwallow Marsh "Witch Hill" near lvl 37 count 33 lap 771 yield 7.7 levels 35-37 only Horde respawn 300 beasts 4396:19,4397:12,4341:2 at 65.0,41.7 66.5,27.4 65.2,25.8 61.6,27.4 61.1,28.5 58.8,34.7 59.0,35.3
+  area Swamp of Sorrows "Splinterspear Junction" near lvl 36 count 7 lap 400 yield 2.0 levels 36-36 only Horde respawn 300 beasts 767:7 at 28.2,65.1 20.3,40.9 13.8,44.5 10.8,60.0
   auction 4304 x22
 
 step Get 4 Wildvine
@@ -1582,14 +1571,13 @@ section Leatherworking 235-265
 step Get 288 Rugged Leather
   tip For 36 Wicked Leather Gauntlets.
   collect 8170 x288 gather Skinning 225
-  area Un'Goro Crater "Golakka Hot Springs" lvl 53 count 76 lap 1519 yield 38.0 levels 51-51 only Alliance respawn 300 beasts 9167:76 at 26.1,65.8 26.6,65.6 39.4,51.0 41.0,48.8 41.0,48.2 27.2,32.6 20.7,37.9 19.6,39.2 19.9,61.6
+  area Un'Goro Crater "Golakka Hot Springs" lvl 53 count 70 lap 1447 yield 35.0 levels 51-51 respawn 300 beasts 9167:70 at 26.2,65.8 26.6,65.6 39.4,51.0 39.8,50.1 27.3,32.6 20.7,37.8 19.6,39.2 19.9,61.6
   area Western Plaguelands "Northridge Lumber Camp" lvl 53 count 33 lap 810 yield 17.2 levels 53-53 respawn 300 beasts 1817:33 at 51.7,51.3 52.5,47.3 50.1,37.0 45.8,35.7 44.7,36.6 43.0,39.5 39.0,48.9 44.6,50.5
   area Azshara "Legashi Encampment" near lvl 51 count 47 lap 1166 yield 13.2 levels 50-50 respawn 300 beasts 6378:47 at 52.6,34.9 62.0,21.3 60.7,17.1 59.7,15.8 55.4,13.4 48.0,15.5 46.9,18.9 46.5,24.4
   area The Hinterlands "Shaol'watha" lvl 47 count 46 lap 1064 yield 10.1 levels 47-47 only Alliance respawn 300 beasts 2926:46 at 72.5,64.0 78.8,52.1 77.3,48.4 62.6,41.9 58.7,48.5 57.7,51.7 57.6,54.8 66.5,61.7
   area The Hinterlands "Valorwind Lake" near lvl 45 count 18 lap 557 yield 2.3 levels 45-45 only Alliance respawn 300 beasts 2925:18 at 41.1,68.3 48.7,62.2 51.2,59.1 47.1,46.8 42.4,45.1 41.3,45.1 38.9,45.0 36.7,61.5
   area Azshara "Haldarr Encampment" near lvl 46 count 10 lap 443 yield 1.3 levels 45-45 respawn 300 beasts 8759:10 at 19.5,71.7 20.9,70.4 23.2,60.7 22.8,61.0 19.9,64.7 19.0,66.9 18.7,67.8
-  area Winterspring "Ice Thistle Hills" lvl 55 count 25 lap 657 yield 12.8 levels 54-55 only Horde respawn 300 beasts 7458:20,7443:5 at 69.1,54.4 69.3,48.7 68.2,40.9 67.6,40.6 65.6,39.8 64.9,41.9 66.0,52.0 67.2,53.5
-  area Un'Goro Crater "The Marshlands" lvl 50 count 85 lap 1675 yield 19.4 levels 48-50 only Horde respawn 300 beasts 6505:30,6508:20,6507:18,6506:17 at 64.7,80.3 68.1,79.9 72.4,61.3 73.1,49.7 73.1,49.3 66.6,46.9 63.9,46.6 62.1,49.4 57.8,77.0 61.0,79.9
+  area Winterspring "Ice Thistle Hills" lvl 56 count 25 lap 657 yield 12.8 levels 54-55 only Horde respawn 300 beasts 7458:20,7443:5 at 69.1,54.4 69.3,48.7 68.2,40.9 67.6,40.6 65.6,39.8 64.9,41.9 66.0,52.0 67.2,53.5
   area The Hinterlands "Valorwind Lake" near lvl 45 count 13 lap 486 yield 1.7 levels 45-45 only Horde respawn 300 beasts 2925:13 at 41.1,68.3 48.7,62.1 48.6,59.3 42.5,45.1 41.4,45.0 38.9,44.9 38.9,63.8
   auction 8170 x288
 
@@ -1618,14 +1606,13 @@ section Leatherworking 265-300
 step Get 686 Rugged Leather
   tip For 49 Runic Leather Headbands.
   collect 8170 x686 gather Skinning 225
-  area Un'Goro Crater "Golakka Hot Springs" lvl 53 count 76 lap 1519 yield 38.0 levels 51-51 only Alliance respawn 300 beasts 9167:76 at 26.1,65.8 26.6,65.6 39.4,51.0 41.0,48.8 41.0,48.2 27.2,32.6 20.7,37.9 19.6,39.2 19.9,61.6
+  area Un'Goro Crater "Golakka Hot Springs" lvl 53 count 70 lap 1447 yield 35.0 levels 51-51 respawn 300 beasts 9167:70 at 26.2,65.8 26.6,65.6 39.4,51.0 39.8,50.1 27.3,32.6 20.7,37.8 19.6,39.2 19.9,61.6
   area Western Plaguelands "Northridge Lumber Camp" lvl 53 count 33 lap 810 yield 17.2 levels 53-53 respawn 300 beasts 1817:33 at 51.7,51.3 52.5,47.3 50.1,37.0 45.8,35.7 44.7,36.6 43.0,39.5 39.0,48.9 44.6,50.5
   area Azshara "Legashi Encampment" near lvl 51 count 47 lap 1166 yield 13.2 levels 50-50 respawn 300 beasts 6378:47 at 52.6,34.9 62.0,21.3 60.7,17.1 59.7,15.8 55.4,13.4 48.0,15.5 46.9,18.9 46.5,24.4
   area The Hinterlands "Shaol'watha" lvl 47 count 46 lap 1064 yield 10.1 levels 47-47 only Alliance respawn 300 beasts 2926:46 at 72.5,64.0 78.8,52.1 77.3,48.4 62.6,41.9 58.7,48.5 57.7,51.7 57.6,54.8 66.5,61.7
   area The Hinterlands "Valorwind Lake" near lvl 45 count 18 lap 557 yield 2.3 levels 45-45 only Alliance respawn 300 beasts 2925:18 at 41.1,68.3 48.7,62.2 51.2,59.1 47.1,46.8 42.4,45.1 41.3,45.1 38.9,45.0 36.7,61.5
   area Azshara "Haldarr Encampment" near lvl 46 count 10 lap 443 yield 1.3 levels 45-45 respawn 300 beasts 8759:10 at 19.5,71.7 20.9,70.4 23.2,60.7 22.8,61.0 19.9,64.7 19.0,66.9 18.7,67.8
-  area Winterspring "Ice Thistle Hills" lvl 55 count 25 lap 657 yield 12.8 levels 54-55 only Horde respawn 300 beasts 7458:20,7443:5 at 69.1,54.4 69.3,48.7 68.2,40.9 67.6,40.6 65.6,39.8 64.9,41.9 66.0,52.0 67.2,53.5
-  area Un'Goro Crater "The Marshlands" lvl 50 count 85 lap 1675 yield 19.4 levels 48-50 only Horde respawn 300 beasts 6505:30,6508:20,6507:18,6506:17 at 64.7,80.3 68.1,79.9 72.4,61.3 73.1,49.7 73.1,49.3 66.6,46.9 63.9,46.6 62.1,49.4 57.8,77.0 61.0,79.9
+  area Winterspring "Ice Thistle Hills" lvl 56 count 25 lap 657 yield 12.8 levels 54-55 only Horde respawn 300 beasts 7458:20,7443:5 at 69.1,54.4 69.3,48.7 68.2,40.9 67.6,40.6 65.6,39.8 64.9,41.9 66.0,52.0 67.2,53.5
   area The Hinterlands "Valorwind Lake" near lvl 45 count 13 lap 486 yield 1.7 levels 45-45 only Horde respawn 300 beasts 2925:13 at 41.1,68.3 48.7,62.1 48.6,59.3 42.5,45.1 41.4,45.0 38.9,44.9 38.9,63.8
   auction 8170 x686
 

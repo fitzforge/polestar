@@ -55,19 +55,16 @@ step Get 9 Silverleaf
   tip For 9 Elixirs of Minor Force.
   collect 765 x9 gather Herbalism 1
   area Zephras Isle "Overlook Standing Stones" near lvl 9 count 84 lap 1006 yield 67.6 items 2447,765 only Skyborne,Alliance live respawn 120 nodes "Silverleaf" at 51.1,75.2 55.4,70.0 55.5,61.3 50.3,53.5 47.0,53.5 45.1,54.6 42.1,59.1 41.2,64.3 42.3,70.2 47.8,76.1
-  area Elwynn Forest "Northshire Valley" lvl 3 count 55 lap 665 yield 38.8 items 765,2447 only Alliance starter respawn 226 nodes "Silverleaf,Stunted Silverleaf" at 45.2,63.7 50.1,60.4 57.4,51.4 58.5,45.0 58.4,39.6 56.8,36.6 50.4,29.7 44.8,29.9 43.4,34.6 44.2,56.2
-  area Dun Morogh "Coldridge Valley" lvl 2 count 43 lap 560 yield 31.9 items 765,2447 only Alliance starter respawn 233 nodes "Silverleaf,Stunted Silverleaf" at 25.1,81.4 30.5,77.6 34.8,71.7 34.3,71.2 32.0,68.9 22.8,68.9 20.0,72.7 19.4,74.9 24.9,81.3
-  area Teldrassil "Shadowglen" lvl 1 count 18 lap 398 yield 13.9 items 2447,765 only Alliance starter respawn 273 nodes "Silverleaf,Stunted Silverleaf" at 61.2,48.2 61.6,48.1 65.8,43.0 63.8,34.7 61.1,29.4 60.8,29.3 54.0,32.4 52.7,38.5 53.9,46.9 54.8,47.9
-  area Dun Morogh "The Grizzled Den" lvl 5 count 5 lap 359 yield 7.3 items 765,2447 only Alliance starter respawn 233 nodes "Silverleaf" at 39.7,62.6 40.6,61.1 40.9,59.9 40.7,58.2 30.6,42.5 28.4,40.9 26.6,52.5 30.1,58.1 34.7,61.2
+  area Dun Morogh "Coldridge Valley" lvl 2 count 30 lap 425 yield 21.8 items 765,2447 only Alliance starter respawn 233 nodes "Silverleaf,Stunted Silverleaf" at 25.0,81.4 30.4,77.6 34.8,71.7 34.3,71.1 28.0,69.7 21.0,73.0 20.8,74.4 21.6,76.6 24.8,81.2
+  area Elwynn Forest "Northshire Valley" lvl 3 count 33 lap 582 yield 23.3 items 765,2447 only Alliance starter respawn 226 nodes "Silverleaf,Stunted Silverleaf" at 45.3,63.7 50.2,60.4 58.5,45.0 58.5,44.9 56.9,36.8 50.6,29.7 44.8,29.8 43.4,34.5 44.3,56.3
+  area Teldrassil "Shadowglen" lvl 2 count 18 lap 398 yield 13.9 items 2447,765 only Alliance starter respawn 273 nodes "Silverleaf,Stunted Silverleaf" at 61.2,48.2 61.6,48.1 65.8,43.0 63.8,34.7 61.1,29.4 60.8,29.3 54.0,32.4 52.7,38.5 53.9,46.9 54.8,47.9
   area Elwynn Forest "Forest's Edge" lvl 5 count 3 lap 286 yield 3.9 items 765,2447 only Alliance starter respawn 226 nodes "Silverleaf" at 22.7,78.6 35.9,71.3 36.4,69.7 37.8,60.2 35.7,57.1 34.4,57.0 15.4,71.8
-  area Dun Morogh "Coldridge Valley" lvl 1 count 30 lap 425 yield 21.8 items 765,2447 only Alliance starter respawn 233 nodes "Silverleaf,Stunted Silverleaf" at 25.0,81.4 30.4,77.6 34.8,71.7 34.3,71.1 28.0,69.7 21.0,73.0 20.8,74.4 21.6,76.6 24.8,81.2
+  area Dun Morogh "Ironforge" lvl 1 count 2 lap 253 yield 2.7 items 765,2447 only Alliance starter respawn 244 nodes "Silverleaf" at 49.9,48.6 50.7,46.3 43.6,32.7 43.6,35.9 46.0,43.7
   area Zephras Isle "Shen'dar Highlands" lvl 6 count 64 lap 898 yield 61.9 items 2447,765 only Skyborne,Horde live respawn 120 nodes "Silverleaf" at 43.2,66.2 45.0,62.8 46.5,55.6 45.0,47.9 42.5,45.6 37.3,43.1 35.8,44.6 33.6,51.0 33.0,56.1 34.0,60.3
-  area Tirisfal Glades "Deathknell" lvl 3 count 41 lap 613 yield 30.7 items 765,2447 only Horde starter respawn 246 nodes "Silverleaf,Stunted Silverleaf" at 31.9,73.5 37.9,72.1 43.5,60.8 44.4,57.1 39.9,52.6 33.4,51.2 28.9,58.3 28.2,69.7 29.4,72.6 31.7,73.5
-  area Silverpine Forest "The Shining Strand" near lvl 12 count 21 lap 749 yield 31.2 items 765 only Horde respawn 300 nodes "Silverleaf" at 45.8,33.4 48.4,32.5 54.6,28.6 69.9,7.9 65.0,5.1 56.7,7.3 39.0,16.3 38.2,21.1 39.8,28.6 41.4,31.9
-  area Mulgore "Red Cloud Mesa" lvl 2 count 18 lap 451 yield 16.2 items 765,2447 only Horde starter respawn 271 nodes "Silverleaf,Stunted Silverleaf" at 43.4,93.4 55.2,92.9 56.1,91.1 58.0,82.8 56.3,77.5 51.5,72.5 44.3,70.9 37.0,74.0 34.8,76.8 33.6,80.8
-  area Mulgore "Winterhoof Water Well" near lvl 5 count 5 lap 601 yield 4.9 items 765,2447 only Horde starter respawn 271 nodes "Silverleaf,Stunted Silverleaf" at 60.6,83.0 64.7,80.9 63.2,66.6 59.0,55.0 56.3,52.2 54.8,51.6 47.2,68.4
-  area Durotar "Valley of Trials" lvl 1 count 17 lap 432 yield 12.7 items 2447,765 only Horde starter respawn 261 nodes "Silverleaf,Stunted Silverleaf" at 42.2,74.0 44.6,73.6 48.5,70.0 51.6,66.8 43.0,56.5 40.9,58.0 40.7,73.1 41.2,73.7
-  area Tirisfal Glades "Deathknell" lvl 1 count 18 lap 335 yield 14.5 items 765,2447 only Horde starter respawn 246 nodes "Silverleaf,Stunted Silverleaf" at 32.1,73.6 36.6,70.7 33.6,51.2 29.7,59.9 28.7,62.1 28.2,69.7 29.5,72.8 32.0,73.6
+  area Tirisfal Glades "Deathknell" lvl 3 count 18 lap 335 yield 14.5 items 765,2447 only Horde starter respawn 246 nodes "Silverleaf,Stunted Silverleaf" at 32.1,73.6 36.6,70.7 33.6,51.2 29.7,59.9 28.7,62.1 28.2,69.7 29.5,72.8 32.0,73.6
+  area Silverpine Forest "The Shining Strand" near lvl 12 count 20 lap 812 yield 31.2 items 765,2447 only Horde respawn 300 nodes "Silverleaf" at 48.4,32.5 55.2,26.4 69.9,7.9 65.0,5.1 56.7,7.4 39.0,16.4 38.6,17.6 38.2,21.2 39.8,28.7 41.4,31.9
+  area Durotar "Valley of Trials" lvl 2 count 17 lap 432 yield 12.7 items 2447,765 only Horde starter respawn 261 nodes "Silverleaf,Stunted Silverleaf" at 42.2,74.0 44.6,73.6 48.5,70.0 51.6,66.8 43.0,56.5 40.9,58.0 40.7,73.1 41.2,73.7
+  area Mulgore "Thunder Bluff" lvl 1 count 3 lap 461 yield 3.1 items 765,2447 only Horde starter respawn 271 nodes "Silverleaf" at 36.5,38.6 45.5,29.9 45.4,27.2 44.2,20.5 42.1,17.8 31.9,17.4 31.1,25.5 30.8,33.2 32.5,35.0
   auction 765 x9
 
 step Craft 9 Elixirs of Minor Force until 10
@@ -79,38 +76,31 @@ step Get 45 Silverleaf
   tip For 45 Elixirs of Minor Defense.
   collect 765 x45 gather Herbalism 1
   area Zephras Isle "Overlook Standing Stones" near lvl 9 count 84 lap 1006 yield 67.6 items 2447,765 only Skyborne,Alliance live respawn 120 nodes "Silverleaf" at 51.1,75.2 55.4,70.0 55.5,61.3 50.3,53.5 47.0,53.5 45.1,54.6 42.1,59.1 41.2,64.3 42.3,70.2 47.8,76.1
-  area Elwynn Forest "Northshire Valley" lvl 3 count 55 lap 665 yield 38.8 items 765,2447 only Alliance starter respawn 226 nodes "Silverleaf,Stunted Silverleaf" at 45.2,63.7 50.1,60.4 57.4,51.4 58.5,45.0 58.4,39.6 56.8,36.6 50.4,29.7 44.8,29.9 43.4,34.6 44.2,56.2
-  area Dun Morogh "Coldridge Valley" lvl 2 count 43 lap 560 yield 31.9 items 765,2447 only Alliance starter respawn 233 nodes "Silverleaf,Stunted Silverleaf" at 25.1,81.4 30.5,77.6 34.8,71.7 34.3,71.2 32.0,68.9 22.8,68.9 20.0,72.7 19.4,74.9 24.9,81.3
-  area Teldrassil "Shadowglen" lvl 1 count 18 lap 398 yield 13.9 items 2447,765 only Alliance starter respawn 273 nodes "Silverleaf,Stunted Silverleaf" at 61.2,48.2 61.6,48.1 65.8,43.0 63.8,34.7 61.1,29.4 60.8,29.3 54.0,32.4 52.7,38.5 53.9,46.9 54.8,47.9
-  area Dun Morogh "The Grizzled Den" lvl 5 count 5 lap 359 yield 7.3 items 765,2447 only Alliance starter respawn 233 nodes "Silverleaf" at 39.7,62.6 40.6,61.1 40.9,59.9 40.7,58.2 30.6,42.5 28.4,40.9 26.6,52.5 30.1,58.1 34.7,61.2
+  area Dun Morogh "Coldridge Valley" lvl 2 count 30 lap 425 yield 21.8 items 765,2447 only Alliance starter respawn 233 nodes "Silverleaf,Stunted Silverleaf" at 25.0,81.4 30.4,77.6 34.8,71.7 34.3,71.1 28.0,69.7 21.0,73.0 20.8,74.4 21.6,76.6 24.8,81.2
+  area Elwynn Forest "Northshire Valley" lvl 3 count 33 lap 582 yield 23.3 items 765,2447 only Alliance starter respawn 226 nodes "Silverleaf,Stunted Silverleaf" at 45.3,63.7 50.2,60.4 58.5,45.0 58.5,44.9 56.9,36.8 50.6,29.7 44.8,29.8 43.4,34.5 44.3,56.3
+  area Teldrassil "Shadowglen" lvl 2 count 18 lap 398 yield 13.9 items 2447,765 only Alliance starter respawn 273 nodes "Silverleaf,Stunted Silverleaf" at 61.2,48.2 61.6,48.1 65.8,43.0 63.8,34.7 61.1,29.4 60.8,29.3 54.0,32.4 52.7,38.5 53.9,46.9 54.8,47.9
   area Elwynn Forest "Forest's Edge" lvl 5 count 3 lap 286 yield 3.9 items 765,2447 only Alliance starter respawn 226 nodes "Silverleaf" at 22.7,78.6 35.9,71.3 36.4,69.7 37.8,60.2 35.7,57.1 34.4,57.0 15.4,71.8
-  area Dun Morogh "Coldridge Valley" lvl 1 count 30 lap 425 yield 21.8 items 765,2447 only Alliance starter respawn 233 nodes "Silverleaf,Stunted Silverleaf" at 25.0,81.4 30.4,77.6 34.8,71.7 34.3,71.1 28.0,69.7 21.0,73.0 20.8,74.4 21.6,76.6 24.8,81.2
+  area Dun Morogh "Ironforge" lvl 1 count 2 lap 253 yield 2.7 items 765,2447 only Alliance starter respawn 244 nodes "Silverleaf" at 49.9,48.6 50.7,46.3 43.6,32.7 43.6,35.9 46.0,43.7
   area Zephras Isle "Shen'dar Highlands" lvl 6 count 64 lap 898 yield 61.9 items 2447,765 only Skyborne,Horde live respawn 120 nodes "Silverleaf" at 43.2,66.2 45.0,62.8 46.5,55.6 45.0,47.9 42.5,45.6 37.3,43.1 35.8,44.6 33.6,51.0 33.0,56.1 34.0,60.3
-  area Tirisfal Glades "Deathknell" lvl 3 count 41 lap 613 yield 30.7 items 765,2447 only Horde starter respawn 246 nodes "Silverleaf,Stunted Silverleaf" at 31.9,73.5 37.9,72.1 43.5,60.8 44.4,57.1 39.9,52.6 33.4,51.2 28.9,58.3 28.2,69.7 29.4,72.6 31.7,73.5
-  area Silverpine Forest "The Shining Strand" near lvl 12 count 21 lap 749 yield 31.2 items 765 only Horde respawn 300 nodes "Silverleaf" at 45.8,33.4 48.4,32.5 54.6,28.6 69.9,7.9 65.0,5.1 56.7,7.3 39.0,16.3 38.2,21.1 39.8,28.6 41.4,31.9
-  area Mulgore "Red Cloud Mesa" lvl 2 count 18 lap 451 yield 16.2 items 765,2447 only Horde starter respawn 271 nodes "Silverleaf,Stunted Silverleaf" at 43.4,93.4 55.2,92.9 56.1,91.1 58.0,82.8 56.3,77.5 51.5,72.5 44.3,70.9 37.0,74.0 34.8,76.8 33.6,80.8
-  area Mulgore "Winterhoof Water Well" near lvl 5 count 5 lap 601 yield 4.9 items 765,2447 only Horde starter respawn 271 nodes "Silverleaf,Stunted Silverleaf" at 60.6,83.0 64.7,80.9 63.2,66.6 59.0,55.0 56.3,52.2 54.8,51.6 47.2,68.4
-  area Durotar "Valley of Trials" lvl 1 count 17 lap 432 yield 12.7 items 2447,765 only Horde starter respawn 261 nodes "Silverleaf,Stunted Silverleaf" at 42.2,74.0 44.6,73.6 48.5,70.0 51.6,66.8 43.0,56.5 40.9,58.0 40.7,73.1 41.2,73.7
-  area Tirisfal Glades "Deathknell" lvl 1 count 18 lap 335 yield 14.5 items 765,2447 only Horde starter respawn 246 nodes "Silverleaf,Stunted Silverleaf" at 32.1,73.6 36.6,70.7 33.6,51.2 29.7,59.9 28.7,62.1 28.2,69.7 29.5,72.8 32.0,73.6
+  area Tirisfal Glades "Deathknell" lvl 3 count 18 lap 335 yield 14.5 items 765,2447 only Horde starter respawn 246 nodes "Silverleaf,Stunted Silverleaf" at 32.1,73.6 36.6,70.7 33.6,51.2 29.7,59.9 28.7,62.1 28.2,69.7 29.5,72.8 32.0,73.6
+  area Silverpine Forest "The Shining Strand" near lvl 12 count 20 lap 812 yield 31.2 items 765,2447 only Horde respawn 300 nodes "Silverleaf" at 48.4,32.5 55.2,26.4 69.9,7.9 65.0,5.1 56.7,7.4 39.0,16.4 38.6,17.6 38.2,21.2 39.8,28.7 41.4,31.9
+  area Durotar "Valley of Trials" lvl 2 count 17 lap 432 yield 12.7 items 2447,765 only Horde starter respawn 261 nodes "Silverleaf,Stunted Silverleaf" at 42.2,74.0 44.6,73.6 48.5,70.0 51.6,66.8 43.0,56.5 40.9,58.0 40.7,73.1 41.2,73.7
+  area Mulgore "Thunder Bluff" lvl 1 count 3 lap 461 yield 3.1 items 765,2447 only Horde starter respawn 271 nodes "Silverleaf" at 36.5,38.6 45.5,29.9 45.4,27.2 44.2,20.5 42.1,17.8 31.9,17.4 31.1,25.5 30.8,33.2 32.5,35.0
   auction 765 x45
 
 step Get 45 Peacebloom
   tip For 45 Elixirs of Minor Defense.
   collect 2447 x45 gather Herbalism 1
   area Zephras Isle "Thendal Standing Stones" lvl 5 count 74 lap 941 yield 90.7 items 2447,765 only Skyborne,Alliance live starter respawn 120 nodes "Peacebloom" at 42.8,40.6 47.5,39.6 49.3,19.1 49.2,18.8 46.7,16.6 42.1,20.6 37.3,28.3 36.8,29.6 37.5,34.8 40.8,39.6
-  area Elwynn Forest "Northshire Valley" lvl 3 count 55 lap 665 yield 38.1 items 765,2447 only Alliance starter respawn 226 nodes "Peacebloom,Wilted Peacebloom" at 45.2,63.7 50.1,60.4 57.4,51.4 58.5,45.0 58.4,39.6 56.8,36.6 50.4,29.7 44.8,29.9 43.4,34.6 44.2,56.2
-  area Dun Morogh "Coldridge Valley" lvl 2 count 43 lap 560 yield 27.4 items 765,2447 only Alliance starter respawn 233 nodes "Peacebloom,Wilted Peacebloom" at 25.1,81.4 30.5,77.6 34.8,71.7 34.3,71.2 32.0,68.9 22.8,68.9 20.0,72.7 19.4,74.9 24.9,81.3
-  area Teldrassil "Shadowglen" lvl 1 count 18 lap 398 yield 17.3 items 2447,765 only Alliance starter respawn 273 nodes "Peacebloom,Wilted Peacebloom" at 61.2,48.2 61.6,48.1 65.8,43.0 63.8,34.7 61.1,29.4 60.8,29.3 54.0,32.4 52.7,38.5 53.9,46.9 54.8,47.9
-  area Dun Morogh "The Grizzled Den" lvl 5 count 5 lap 359 yield 3.4 items 765,2447 only Alliance starter respawn 233 nodes "Peacebloom" at 39.7,62.6 40.6,61.1 40.9,59.9 40.7,58.2 30.6,42.5 28.4,40.9 26.6,52.5 30.1,58.1 34.7,61.2
+  area Dun Morogh "Coldridge Valley" lvl 2 count 30 lap 425 yield 18.8 items 765,2447 only Alliance starter respawn 233 nodes "Peacebloom,Wilted Peacebloom" at 25.0,81.4 30.4,77.6 34.8,71.7 34.3,71.1 28.0,69.7 21.0,73.0 20.8,74.4 21.6,76.6 24.8,81.2
+  area Teldrassil "Shadowglen" lvl 2 count 18 lap 398 yield 17.3 items 2447,765 only Alliance starter respawn 273 nodes "Peacebloom,Wilted Peacebloom" at 61.2,48.2 61.6,48.1 65.8,43.0 63.8,34.7 61.1,29.4 60.8,29.3 54.0,32.4 52.7,38.5 53.9,46.9 54.8,47.9
+  area Elwynn Forest "Northshire Valley" lvl 3 count 33 lap 582 yield 23.1 items 765,2447 only Alliance starter respawn 226 nodes "Peacebloom,Wilted Peacebloom" at 45.3,63.7 50.2,60.4 58.5,45.0 58.5,44.9 56.9,36.8 50.6,29.7 44.8,29.8 43.4,34.5 44.3,56.3
   area Elwynn Forest "Forest's Edge" lvl 5 count 3 lap 286 yield 1.8 items 765,2447 only Alliance starter respawn 226 nodes "Peacebloom" at 22.7,78.6 35.9,71.3 36.4,69.7 37.8,60.2 35.7,57.1 34.4,57.0 15.4,71.8
-  area Dun Morogh "Coldridge Valley" lvl 1 count 30 lap 425 yield 18.8 items 765,2447 only Alliance starter respawn 233 nodes "Peacebloom,Wilted Peacebloom" at 25.0,81.4 30.4,77.6 34.8,71.7 34.3,71.1 28.0,69.7 21.0,73.0 20.8,74.4 21.6,76.6 24.8,81.2
+  area Dun Morogh "Ironforge" lvl 1 count 2 lap 253 yield 0.8 items 765,2447 only Alliance starter respawn 244 nodes "Peacebloom" at 49.9,48.6 50.7,46.3 43.6,32.7 43.6,35.9 46.0,43.7
   area Zephras Isle "Thendal Grove" near lvl 5 count 85 lap 992 yield 109.8 items 2447,765 only Skyborne,Horde live starter respawn 120 nodes "Peacebloom" at 42.4,47.1 47.7,39.2 47.4,27.9 44.7,25.0 41.4,24.1 37.5,27.8 35.1,31.4 35.5,35.6 37.2,44.6 39.6,46.2
-  area Tirisfal Glades "Deathknell" lvl 3 count 41 lap 613 yield 28.9 items 765,2447 only Horde starter respawn 246 nodes "Peacebloom,Wilted Peacebloom" at 31.9,73.5 37.9,72.1 43.5,60.8 44.4,57.1 39.9,52.6 33.4,51.2 28.9,58.3 28.2,69.7 29.4,72.6 31.7,73.5
-  area Durotar "Valley of Trials" lvl 2 count 27 lap 585 yield 21.8 items 2447,765 only Horde starter respawn 261 nodes "Peacebloom,Wilted Peacebloom" at 42.3,74.0 44.7,73.5 48.5,70.1 51.6,67.0 46.8,58.0 42.7,55.4 38.5,61.7 39.4,68.6 40.8,73.1 41.3,73.8
-  area Mulgore "Red Cloud Mesa" lvl 2 count 18 lap 451 yield 13.5 items 765,2447 only Horde starter respawn 271 nodes "Peacebloom,Wilted Peacebloom" at 43.4,93.4 55.2,92.9 56.1,91.1 58.0,82.8 56.3,77.5 51.5,72.5 44.3,70.9 37.0,74.0 34.8,76.8 33.6,80.8
-  area Mulgore "Winterhoof Water Well" near lvl 5 count 5 lap 601 yield 3.9 items 765,2447 only Horde starter respawn 271 nodes "Peacebloom,Wilted Peacebloom" at 60.6,83.0 64.7,80.9 63.2,66.6 59.0,55.0 56.3,52.2 54.8,51.6 47.2,68.4
-  area Durotar "Valley of Trials" lvl 1 count 17 lap 432 yield 13.2 items 2447,765 only Horde starter respawn 261 nodes "Peacebloom,Wilted Peacebloom" at 42.2,74.0 44.6,73.6 48.5,70.0 51.6,66.8 43.0,56.5 40.9,58.0 40.7,73.1 41.2,73.7
-  area Tirisfal Glades "Deathknell" lvl 1 count 18 lap 335 yield 11.0 items 765,2447 only Horde starter respawn 246 nodes "Peacebloom,Wilted Peacebloom" at 32.1,73.6 36.6,70.7 33.6,51.2 29.7,59.9 28.7,62.1 28.2,69.7 29.5,72.8 32.0,73.6
+  area Tirisfal Glades "Deathknell" lvl 3 count 18 lap 335 yield 11.0 items 765,2447 only Horde starter respawn 246 nodes "Peacebloom,Wilted Peacebloom" at 32.1,73.6 36.6,70.7 33.6,51.2 29.7,59.9 28.7,62.1 28.2,69.7 29.5,72.8 32.0,73.6
+  area Durotar "Valley of Trials" lvl 2 count 17 lap 432 yield 13.2 items 2447,765 only Horde starter respawn 261 nodes "Peacebloom,Wilted Peacebloom" at 42.2,74.0 44.6,73.6 48.5,70.0 51.6,66.8 43.0,56.5 40.9,58.0 40.7,73.1 41.2,73.7
+  area Mulgore "Red Cloud Mesa" lvl 2 count 13 lap 553 yield 11.0 items 765,2447 only Horde starter respawn 271 nodes "Peacebloom,Wilted Peacebloom" at 57.5,95.5 61.2,80.1 52.6,67.6 43.9,66.6 41.5,87.0 42.1,91.9
   auction 2447 x45
 
 step Craft 45 Elixirs of Minor Defense until 55
@@ -127,34 +117,30 @@ step Get 10 Mageroyal
   collect 785 x10 gather Herbalism 50
   area Zephras Isle "Shrine of Akir" lvl 1 count 4 lap 140 yield 2.0 items 765,2449 only Skyborne live starter respawn 120 nodes "Mageroyal" at 59.9,58.4 57.7,47.3 57.5,47.0 56.9,47.9 58.3,53.5
   area Loch Modan "The Loch" lvl 13 count 2 lap 340 yield 4.1 items 785 only Alliance respawn 300 nodes "Mageroyal" at 29.8,54.2 37.4,47.0 40.4,43.8 52.7,27.4 56.9,18.1 57.3,14.1 48.0,20.9 25.9,48.0
-  area Darkshore "Ameth'Aran" near lvl 13 count 3 lap 316 yield 2.8 items 785,2449 only Alliance respawn 300 nodes "Mageroyal" at 42.1,73.4 44.7,62.5 44.7,60.4 37.4,60.5 36.9,71.0 39.5,72.6
-  area Redridge Mountains "Lakeridge Highway" lvl 17 count 9 lap 834 yield 5.0 items 2450,785 only Alliance respawn 300 nodes "Mageroyal" at 8.6,93.9 13.3,93.3 66.4,82.5 71.7,72.3 71.7,71.0 17.6,36.2 12.8,39.2 9.1,51.0 3.2,81.4 3.3,93.5
+  area Darkshore "Ameth'Aran" near lvl 13 count 2 lap 334 yield 2.8 items 785,765 only Alliance respawn 300 nodes "Mageroyal" at 36.8,74.7 42.2,73.3 44.3,64.0 42.6,55.9 38.5,54.7 37.5,60.4
+  area Westfall "Gold Coast Quarry" lvl 14 count 13 lap 809 yield 4.7 items 765,2449 only Alliance respawn 300 nodes "Mageroyal" at 26.5,50.9 45.6,47.2 49.7,45.8 56.9,35.5 57.6,26.6 52.4,13.4 50.1,11.7 44.2,10.9 22.6,42.3
   area Loch Modan "North Gate Pass" lvl 10 count 4 lap 325 yield 1.9 items 765,785 only Alliance respawn 300 nodes "Mageroyal" at 32.9,60.6 41.8,43.0 42.4,31.1 21.2,15.3 21.2,22.1
-  area Darkshore "Bashal'Aran" near lvl 10 count 3 lap 442 yield 2.1 items 3820,785 only Alliance respawn 300 nodes "Mageroyal" at 34.0,43.4 43.6,39.1 43.5,23.5 41.5,20.4 35.2,26.2 33.8,41.9
+  area Darkshore "Auberdine" near lvl 11 count 2 lap 310 yield 0.7 items 2449,2447 only Alliance respawn 300 nodes "Mageroyal" at 38.7,47.8 42.8,47.1 43.6,38.4 40.4,32.8
   area Silverpine Forest "The Shining Strand" lvl 12 count 3 lap 353 yield 5.9 items 785 only Horde respawn 300 nodes "Mageroyal" at 46.4,31.1 53.6,30.9 56.2,30.5 69.0,8.2 63.6,10.9 60.9,12.7 57.6,16.1
   area The Barrens "Raptor Grounds" lvl 18 count 5 lap 488 yield 4.0 items 785 only Horde respawn 300 nodes "Mageroyal" at 52.7,58.3 57.6,54.7 58.1,51.4 57.8,50.3 56.5,47.4 53.2,48.0 51.1,49.7 51.1,51.2 51.5,56.9
   area Stonetalon Mountains "Camp Aparaje" near lvl 15 count 3 lap 315 yield 1.7 items 2453,785 only Horde respawn 300 nodes "Mageroyal" at 80.2,94.6 82.2,92.2 84.8,86.2 84.5,83.5 83.1,83.4 81.4,83.7 68.8,90.8
-  area The Barrens "The Sludge Fen" near lvl 10 count 2 lap 308 yield 1.3 items 785,2450 only Horde respawn 300 nodes "Mageroyal" at 62.4,15.9 62.6,12.5 62.4,10.0 56.6,9.4 55.1,12.1 55.4,13.2 56.8,14.2
-  area Silverpine Forest "Fenris Isle" lvl 10 count 5 lap 562 yield 4.6 items 785,2450 only Horde respawn 300 nodes "Mageroyal" at 49.1,58.5 67.3,36.9 69.1,30.1 61.7,19.4 57.6,16.1 46.4,30.1 46.5,52.3
+  area The Barrens "Agama'gor" lvl 10 count 2 lap 369 yield 0.3 items 2449,2453 only Horde respawn 300 nodes "Mageroyal" at 41.4,57.7 41.7,57.5 42.6,56.5 42.8,42.0 42.6,38.9 41.9,44.0 41.4,50.4
+  area Silverpine Forest "Deep Elem Mine" near lvl 11 count 3 lap 315 yield 1.0 items 2449,2450 only Horde respawn 300 nodes "Mageroyal" at 49.0,58.5 52.4,57.8 54.3,54.5 56.3,42.7 55.9,36.1 53.8,35.9 48.2,46.6 46.3,51.9
   auction 785 x10
 
 step Get 10 Peacebloom
   tip For 10 Minor Mana Potions.
   collect 2447 x10 gather Herbalism 1
   area Zephras Isle "Thendal Standing Stones" lvl 5 count 74 lap 941 yield 90.7 items 2447,765 only Skyborne,Alliance live starter respawn 120 nodes "Peacebloom" at 42.8,40.6 47.5,39.6 49.3,19.1 49.2,18.8 46.7,16.6 42.1,20.6 37.3,28.3 36.8,29.6 37.5,34.8 40.8,39.6
-  area Elwynn Forest "Northshire Valley" lvl 3 count 55 lap 665 yield 38.1 items 765,2447 only Alliance starter respawn 226 nodes "Peacebloom,Wilted Peacebloom" at 45.2,63.7 50.1,60.4 57.4,51.4 58.5,45.0 58.4,39.6 56.8,36.6 50.4,29.7 44.8,29.9 43.4,34.6 44.2,56.2
-  area Dun Morogh "Coldridge Valley" lvl 2 count 43 lap 560 yield 27.4 items 765,2447 only Alliance starter respawn 233 nodes "Peacebloom,Wilted Peacebloom" at 25.1,81.4 30.5,77.6 34.8,71.7 34.3,71.2 32.0,68.9 22.8,68.9 20.0,72.7 19.4,74.9 24.9,81.3
-  area Teldrassil "Shadowglen" lvl 1 count 18 lap 398 yield 17.3 items 2447,765 only Alliance starter respawn 273 nodes "Peacebloom,Wilted Peacebloom" at 61.2,48.2 61.6,48.1 65.8,43.0 63.8,34.7 61.1,29.4 60.8,29.3 54.0,32.4 52.7,38.5 53.9,46.9 54.8,47.9
-  area Dun Morogh "The Grizzled Den" lvl 5 count 5 lap 359 yield 3.4 items 765,2447 only Alliance starter respawn 233 nodes "Peacebloom" at 39.7,62.6 40.6,61.1 40.9,59.9 40.7,58.2 30.6,42.5 28.4,40.9 26.6,52.5 30.1,58.1 34.7,61.2
+  area Dun Morogh "Coldridge Valley" lvl 2 count 30 lap 425 yield 18.8 items 765,2447 only Alliance starter respawn 233 nodes "Peacebloom,Wilted Peacebloom" at 25.0,81.4 30.4,77.6 34.8,71.7 34.3,71.1 28.0,69.7 21.0,73.0 20.8,74.4 21.6,76.6 24.8,81.2
+  area Teldrassil "Shadowglen" lvl 2 count 18 lap 398 yield 17.3 items 2447,765 only Alliance starter respawn 273 nodes "Peacebloom,Wilted Peacebloom" at 61.2,48.2 61.6,48.1 65.8,43.0 63.8,34.7 61.1,29.4 60.8,29.3 54.0,32.4 52.7,38.5 53.9,46.9 54.8,47.9
+  area Elwynn Forest "Northshire Valley" lvl 3 count 33 lap 582 yield 23.1 items 765,2447 only Alliance starter respawn 226 nodes "Peacebloom,Wilted Peacebloom" at 45.3,63.7 50.2,60.4 58.5,45.0 58.5,44.9 56.9,36.8 50.6,29.7 44.8,29.8 43.4,34.5 44.3,56.3
   area Elwynn Forest "Forest's Edge" lvl 5 count 3 lap 286 yield 1.8 items 765,2447 only Alliance starter respawn 226 nodes "Peacebloom" at 22.7,78.6 35.9,71.3 36.4,69.7 37.8,60.2 35.7,57.1 34.4,57.0 15.4,71.8
-  area Dun Morogh "Coldridge Valley" lvl 1 count 30 lap 425 yield 18.8 items 765,2447 only Alliance starter respawn 233 nodes "Peacebloom,Wilted Peacebloom" at 25.0,81.4 30.4,77.6 34.8,71.7 34.3,71.1 28.0,69.7 21.0,73.0 20.8,74.4 21.6,76.6 24.8,81.2
+  area Dun Morogh "Ironforge" lvl 1 count 2 lap 253 yield 0.8 items 765,2447 only Alliance starter respawn 244 nodes "Peacebloom" at 49.9,48.6 50.7,46.3 43.6,32.7 43.6,35.9 46.0,43.7
   area Zephras Isle "Thendal Grove" near lvl 5 count 85 lap 992 yield 109.8 items 2447,765 only Skyborne,Horde live starter respawn 120 nodes "Peacebloom" at 42.4,47.1 47.7,39.2 47.4,27.9 44.7,25.0 41.4,24.1 37.5,27.8 35.1,31.4 35.5,35.6 37.2,44.6 39.6,46.2
-  area Tirisfal Glades "Deathknell" lvl 3 count 41 lap 613 yield 28.9 items 765,2447 only Horde starter respawn 246 nodes "Peacebloom,Wilted Peacebloom" at 31.9,73.5 37.9,72.1 43.5,60.8 44.4,57.1 39.9,52.6 33.4,51.2 28.9,58.3 28.2,69.7 29.4,72.6 31.7,73.5
-  area Durotar "Valley of Trials" lvl 2 count 27 lap 585 yield 21.8 items 2447,765 only Horde starter respawn 261 nodes "Peacebloom,Wilted Peacebloom" at 42.3,74.0 44.7,73.5 48.5,70.1 51.6,67.0 46.8,58.0 42.7,55.4 38.5,61.7 39.4,68.6 40.8,73.1 41.3,73.8
-  area Mulgore "Red Cloud Mesa" lvl 2 count 18 lap 451 yield 13.5 items 765,2447 only Horde starter respawn 271 nodes "Peacebloom,Wilted Peacebloom" at 43.4,93.4 55.2,92.9 56.1,91.1 58.0,82.8 56.3,77.5 51.5,72.5 44.3,70.9 37.0,74.0 34.8,76.8 33.6,80.8
-  area Mulgore "Winterhoof Water Well" near lvl 5 count 5 lap 601 yield 3.9 items 765,2447 only Horde starter respawn 271 nodes "Peacebloom,Wilted Peacebloom" at 60.6,83.0 64.7,80.9 63.2,66.6 59.0,55.0 56.3,52.2 54.8,51.6 47.2,68.4
-  area Durotar "Valley of Trials" lvl 1 count 17 lap 432 yield 13.2 items 2447,765 only Horde starter respawn 261 nodes "Peacebloom,Wilted Peacebloom" at 42.2,74.0 44.6,73.6 48.5,70.0 51.6,66.8 43.0,56.5 40.9,58.0 40.7,73.1 41.2,73.7
-  area Tirisfal Glades "Deathknell" lvl 1 count 18 lap 335 yield 11.0 items 765,2447 only Horde starter respawn 246 nodes "Peacebloom,Wilted Peacebloom" at 32.1,73.6 36.6,70.7 33.6,51.2 29.7,59.9 28.7,62.1 28.2,69.7 29.5,72.8 32.0,73.6
+  area Tirisfal Glades "Deathknell" lvl 3 count 18 lap 335 yield 11.0 items 765,2447 only Horde starter respawn 246 nodes "Peacebloom,Wilted Peacebloom" at 32.1,73.6 36.6,70.7 33.6,51.2 29.7,59.9 28.7,62.1 28.2,69.7 29.5,72.8 32.0,73.6
+  area Durotar "Valley of Trials" lvl 2 count 17 lap 432 yield 13.2 items 2447,765 only Horde starter respawn 261 nodes "Peacebloom,Wilted Peacebloom" at 42.2,74.0 44.6,73.6 48.5,70.0 51.6,66.8 43.0,56.5 40.9,58.0 40.7,73.1 41.2,73.7
+  area Mulgore "Red Cloud Mesa" lvl 2 count 13 lap 553 yield 11.0 items 765,2447 only Horde starter respawn 271 nodes "Peacebloom,Wilted Peacebloom" at 57.5,95.5 61.2,80.1 52.6,67.6 43.9,66.6 41.5,87.0 42.1,91.9
   auction 2447 x10
 
 step Train Journeyman Alchemy
@@ -177,37 +163,33 @@ step Get 28 Peacebloom
   tip For 28 Elixirs of Minor Fortitude.
   collect 2447 x28 gather Herbalism 1
   area Zephras Isle "Thendal Standing Stones" lvl 5 count 74 lap 941 yield 90.7 items 2447,765 only Skyborne,Alliance live starter respawn 120 nodes "Peacebloom" at 42.8,40.6 47.5,39.6 49.3,19.1 49.2,18.8 46.7,16.6 42.1,20.6 37.3,28.3 36.8,29.6 37.5,34.8 40.8,39.6
-  area Elwynn Forest "Northshire Valley" lvl 3 count 55 lap 665 yield 38.1 items 765,2447 only Alliance starter respawn 226 nodes "Peacebloom,Wilted Peacebloom" at 45.2,63.7 50.1,60.4 57.4,51.4 58.5,45.0 58.4,39.6 56.8,36.6 50.4,29.7 44.8,29.9 43.4,34.6 44.2,56.2
-  area Dun Morogh "Coldridge Valley" lvl 2 count 43 lap 560 yield 27.4 items 765,2447 only Alliance starter respawn 233 nodes "Peacebloom,Wilted Peacebloom" at 25.1,81.4 30.5,77.6 34.8,71.7 34.3,71.2 32.0,68.9 22.8,68.9 20.0,72.7 19.4,74.9 24.9,81.3
-  area Teldrassil "Shadowglen" lvl 1 count 18 lap 398 yield 17.3 items 2447,765 only Alliance starter respawn 273 nodes "Peacebloom,Wilted Peacebloom" at 61.2,48.2 61.6,48.1 65.8,43.0 63.8,34.7 61.1,29.4 60.8,29.3 54.0,32.4 52.7,38.5 53.9,46.9 54.8,47.9
-  area Dun Morogh "The Grizzled Den" lvl 5 count 5 lap 359 yield 3.4 items 765,2447 only Alliance starter respawn 233 nodes "Peacebloom" at 39.7,62.6 40.6,61.1 40.9,59.9 40.7,58.2 30.6,42.5 28.4,40.9 26.6,52.5 30.1,58.1 34.7,61.2
+  area Dun Morogh "Coldridge Valley" lvl 2 count 30 lap 425 yield 18.8 items 765,2447 only Alliance starter respawn 233 nodes "Peacebloom,Wilted Peacebloom" at 25.0,81.4 30.4,77.6 34.8,71.7 34.3,71.1 28.0,69.7 21.0,73.0 20.8,74.4 21.6,76.6 24.8,81.2
+  area Teldrassil "Shadowglen" lvl 2 count 18 lap 398 yield 17.3 items 2447,765 only Alliance starter respawn 273 nodes "Peacebloom,Wilted Peacebloom" at 61.2,48.2 61.6,48.1 65.8,43.0 63.8,34.7 61.1,29.4 60.8,29.3 54.0,32.4 52.7,38.5 53.9,46.9 54.8,47.9
+  area Elwynn Forest "Northshire Valley" lvl 3 count 33 lap 582 yield 23.1 items 765,2447 only Alliance starter respawn 226 nodes "Peacebloom,Wilted Peacebloom" at 45.3,63.7 50.2,60.4 58.5,45.0 58.5,44.9 56.9,36.8 50.6,29.7 44.8,29.8 43.4,34.5 44.3,56.3
   area Elwynn Forest "Forest's Edge" lvl 5 count 3 lap 286 yield 1.8 items 765,2447 only Alliance starter respawn 226 nodes "Peacebloom" at 22.7,78.6 35.9,71.3 36.4,69.7 37.8,60.2 35.7,57.1 34.4,57.0 15.4,71.8
-  area Dun Morogh "Coldridge Valley" lvl 1 count 30 lap 425 yield 18.8 items 765,2447 only Alliance starter respawn 233 nodes "Peacebloom,Wilted Peacebloom" at 25.0,81.4 30.4,77.6 34.8,71.7 34.3,71.1 28.0,69.7 21.0,73.0 20.8,74.4 21.6,76.6 24.8,81.2
+  area Dun Morogh "Ironforge" lvl 1 count 2 lap 253 yield 0.8 items 765,2447 only Alliance starter respawn 244 nodes "Peacebloom" at 49.9,48.6 50.7,46.3 43.6,32.7 43.6,35.9 46.0,43.7
   area Zephras Isle "Thendal Grove" near lvl 5 count 85 lap 992 yield 109.8 items 2447,765 only Skyborne,Horde live starter respawn 120 nodes "Peacebloom" at 42.4,47.1 47.7,39.2 47.4,27.9 44.7,25.0 41.4,24.1 37.5,27.8 35.1,31.4 35.5,35.6 37.2,44.6 39.6,46.2
-  area Tirisfal Glades "Deathknell" lvl 3 count 41 lap 613 yield 28.9 items 765,2447 only Horde starter respawn 246 nodes "Peacebloom,Wilted Peacebloom" at 31.9,73.5 37.9,72.1 43.5,60.8 44.4,57.1 39.9,52.6 33.4,51.2 28.9,58.3 28.2,69.7 29.4,72.6 31.7,73.5
-  area Durotar "Valley of Trials" lvl 2 count 27 lap 585 yield 21.8 items 2447,765 only Horde starter respawn 261 nodes "Peacebloom,Wilted Peacebloom" at 42.3,74.0 44.7,73.5 48.5,70.1 51.6,67.0 46.8,58.0 42.7,55.4 38.5,61.7 39.4,68.6 40.8,73.1 41.3,73.8
-  area Mulgore "Red Cloud Mesa" lvl 2 count 18 lap 451 yield 13.5 items 765,2447 only Horde starter respawn 271 nodes "Peacebloom,Wilted Peacebloom" at 43.4,93.4 55.2,92.9 56.1,91.1 58.0,82.8 56.3,77.5 51.5,72.5 44.3,70.9 37.0,74.0 34.8,76.8 33.6,80.8
-  area Mulgore "Winterhoof Water Well" near lvl 5 count 5 lap 601 yield 3.9 items 765,2447 only Horde starter respawn 271 nodes "Peacebloom,Wilted Peacebloom" at 60.6,83.0 64.7,80.9 63.2,66.6 59.0,55.0 56.3,52.2 54.8,51.6 47.2,68.4
-  area Durotar "Valley of Trials" lvl 1 count 17 lap 432 yield 13.2 items 2447,765 only Horde starter respawn 261 nodes "Peacebloom,Wilted Peacebloom" at 42.2,74.0 44.6,73.6 48.5,70.0 51.6,66.8 43.0,56.5 40.9,58.0 40.7,73.1 41.2,73.7
-  area Tirisfal Glades "Deathknell" lvl 1 count 18 lap 335 yield 11.0 items 765,2447 only Horde starter respawn 246 nodes "Peacebloom,Wilted Peacebloom" at 32.1,73.6 36.6,70.7 33.6,51.2 29.7,59.9 28.7,62.1 28.2,69.7 29.5,72.8 32.0,73.6
+  area Tirisfal Glades "Deathknell" lvl 3 count 18 lap 335 yield 11.0 items 765,2447 only Horde starter respawn 246 nodes "Peacebloom,Wilted Peacebloom" at 32.1,73.6 36.6,70.7 33.6,51.2 29.7,59.9 28.7,62.1 28.2,69.7 29.5,72.8 32.0,73.6
+  area Durotar "Valley of Trials" lvl 2 count 17 lap 432 yield 13.2 items 2447,765 only Horde starter respawn 261 nodes "Peacebloom,Wilted Peacebloom" at 42.2,74.0 44.6,73.6 48.5,70.0 51.6,66.8 43.0,56.5 40.9,58.0 40.7,73.1 41.2,73.7
+  area Mulgore "Red Cloud Mesa" lvl 2 count 13 lap 553 yield 11.0 items 765,2447 only Horde starter respawn 271 nodes "Peacebloom,Wilted Peacebloom" at 57.5,95.5 61.2,80.1 52.6,67.6 43.9,66.6 41.5,87.0 42.1,91.9
   auction 2447 x28
 
 step Get 56 Earthroot
   tip For 28 Elixirs of Minor Fortitude.
   collect 2449 x56 gather Herbalism 15
-  area Zephras Isle "Shen'dar Highlands" lvl 6 count 34 lap 571 yield 24.0 items 765,2449 only Skyborne,Alliance live respawn 120 nodes "Earthroot" at 36.3,60.8 37.1,60.4 38.8,57.6 40.7,53.8 40.5,51.9 37.3,42.3 33.8,48.1 33.2,53.5 33.1,56.4 34.2,60.5
+  area Zephras Isle "Thendal Standing Stones" lvl 5 count 97 lap 1001 yield 39.6 items 2447,765 only Skyborne,Alliance live starter respawn 120 nodes "Earthroot" at 43.5,40.1 45.8,38.3 48.4,28.9 49.3,19.1 46.7,16.6 42.2,20.6 35.8,30.5 34.6,33.6 35.5,36.0 40.5,40.1
   area Dun Morogh "Helm's Bed Lake" lvl 7 count 13 lap 620 yield 15.2 items 2449,765 only Alliance respawn 244 nodes "Earthroot" at 58.6,63.7 64.6,60.5 69.8,56.2 76.7,47.5 57.8,50.5 56.1,52.3 54.5,55.6 54.5,59.3 54.9,60.6 55.8,61.8
   area Loch Modan "Stonesplinter Valley" lvl 13 count 8 lap 422 yield 6.7 items 765,2449 only Alliance respawn 300 nodes "Earthroot" at 30.1,84.8 36.9,79.4 47.9,67.2 30.8,41.5 28.1,42.3 24.5,47.1 28.1,83.6
-  area Elwynn Forest "Tower of Azora" lvl 7 count 2 lap 248 yield 3.4 items 2449 only Alliance respawn 234 nodes "Earthroot" at 50.0,86.5 55.1,82.9 58.5,80.1 66.0,71.8 68.3,68.7 62.3,61.3 50.7,81.8
-  area Dun Morogh "The Grizzled Den" lvl 5 count 7 lap 399 yield 3.3 items 765,2447 only Alliance starter respawn 244 nodes "Earthroot" at 39.9,63.1 40.6,61.1 40.9,59.9 40.9,55.6 30.5,42.6 28.4,40.9 26.6,52.5 30.1,58.0 34.5,61.2 37.3,62.4
-  area Dun Morogh "The Tundrid Hills" near lvl 1 count 7 lap 427 yield 9.9 items 2449,765 only Alliance starter respawn 244 nodes "Earthroot" at 58.6,63.7 64.6,60.5 69.8,56.1 70.2,55.0 69.9,51.4 69.2,49.9 54.6,46.9 53.9,56.2 55.8,61.8
-  area Teldrassil "Ban'ethil Hollow" lvl 1 count 5 lap 595 yield 5.1 items 2449,765 only Alliance starter respawn 277 nodes "Earthroot" at 45.1,80.2 46.4,79.4 52.1,73.6 53.4,52.6 44.2,47.7 40.5,53.4 39.0,61.7 38.2,69.4 39.9,76.7
+  area Darkshore "The Master's Glaive" lvl 18 count 5 lap 351 yield 4.1 items 2449,2447 only Alliance respawn 300 nodes "Earthroot" at 45.9,92.5 45.0,81.9 43.6,79.2 40.4,76.5 38.9,77.4 37.3,82.4 38.1,89.4 44.5,92.4
+  area Elwynn Forest "Northshire Valley" lvl 3 count 35 lap 589 yield 2.9 items 765,2447 only Alliance starter respawn 234 nodes "Earthroot" at 45.2,63.7 55.7,58.0 58.5,45.0 58.5,44.9 56.9,36.7 50.6,29.7 44.9,29.8 37.0,51.2
+  area Teldrassil "Ban'ethil Hollow" lvl 7 count 5 lap 595 yield 5.1 items 2449,765 only Alliance respawn 277 nodes "Earthroot" at 45.1,80.2 46.4,79.4 52.1,73.6 53.4,52.6 44.2,47.7 40.5,53.4 39.0,61.7 38.2,69.4 39.9,76.7
+  area Zephras Isle "Shrine of Akir" lvl 1 count 3 lap 135 yield 2.4 items 765,2449 only Skyborne live starter respawn 120 nodes "Earthroot" at 59.9,58.4 57.7,47.3 57.5,47.0 56.9,47.9 58.2,53.5
   area Zephras Isle "Thendal Grove" near lvl 5 count 105 lap 1064 yield 39.6 items 2447,765 only Skyborne,Horde live starter respawn 120 nodes "Earthroot" at 42.4,47.1 47.7,39.2 47.4,27.9 44.8,25.0 41.4,24.1 38.6,26.3 35.1,31.4 34.6,33.9 37.0,44.5 39.6,46.2
   area Silverpine Forest "Deep Elem Mine" near lvl 12 count 3 lap 313 yield 4.1 items 2449 only Horde respawn 300 nodes "Earthroot" at 51.2,59.9 56.4,42.8 55.8,39.2 49.3,42.3
   area Durotar "Thunder Ridge" lvl 9 count 4 lap 286 yield 3.5 items 2449,765 only Horde respawn 268 nodes "Earthroot" at 48.0,30.7 48.5,19.2 42.3,13.5 40.6,15.6 40.5,18.2 43.5,29.6 44.9,30.2
-  area Tirisfal Glades "Balnir Farmstead" lvl 7 count 2 lap 265 yield 2.7 items 2449,2447 only Horde respawn 255 nodes "Earthroot" at 73.3,73.9 78.7,69.4 81.6,62.0 82.3,56.4 74.7,55.5 70.9,66.0
-  area Mulgore "Thunderhorn Water Well" near lvl 1 count 5 lap 657 yield 2.3 items 765,2447 only Horde starter respawn 276 nodes "Earthroot" at 44.5,68.1 47.7,52.6 46.5,42.7 43.8,39.8 36.1,37.9 31.9,48.4 35.0,61.6
-  area Tirisfal Glades "Garren's Haunt" lvl 5 count 4 lap 531 yield 4.9 items 2449,765 only Horde starter respawn 255 nodes "Earthroot" at 52.9,62.4 67.1,59.8 67.5,59.7 67.0,49.4 60.3,30.0 57.3,29.6 51.0,35.7 48.2,48.4 48.3,49.1
+  area Tirisfal Glades "Balnir Farmstead" lvl 8 count 2 lap 265 yield 2.7 items 2449,2447 only Horde respawn 255 nodes "Earthroot" at 73.3,73.9 78.7,69.4 81.6,62.0 82.3,56.4 74.7,55.5 70.9,66.0
+  area Mulgore "Palemane Rock" near lvl 5 count 3 lap 364 yield 0.8 items 765,2447 only Horde starter respawn 276 nodes "Earthroot" at 41.9,82.6 43.4,80.0 45.0,71.4 44.3,68.8 37.6,64.4 34.5,64.6 34.1,66.3 33.8,81.5
+  area Tirisfal Glades "Garren's Haunt" lvl 6 count 4 lap 531 yield 4.9 items 2449,765 only Horde respawn 255 nodes "Earthroot" at 52.9,62.4 67.1,59.8 67.5,59.7 67.0,49.4 60.3,30.0 57.3,29.6 51.0,35.7 48.2,48.4 48.3,49.1
   auction 2449 x56
 
 step Learn Elixir of Minor Fortitude
@@ -226,32 +208,32 @@ step Get 30 Mageroyal
   collect 785 x30 gather Herbalism 50
   area Zephras Isle "Shrine of Akir" lvl 1 count 4 lap 140 yield 2.0 items 765,2449 only Skyborne live starter respawn 120 nodes "Mageroyal" at 59.9,58.4 57.7,47.3 57.5,47.0 56.9,47.9 58.3,53.5
   area Loch Modan "The Loch" lvl 13 count 2 lap 340 yield 4.1 items 785 only Alliance respawn 300 nodes "Mageroyal" at 29.8,54.2 37.4,47.0 40.4,43.8 52.7,27.4 56.9,18.1 57.3,14.1 48.0,20.9 25.9,48.0
-  area Darkshore "Ameth'Aran" near lvl 13 count 3 lap 316 yield 2.8 items 785,2449 only Alliance respawn 300 nodes "Mageroyal" at 42.1,73.4 44.7,62.5 44.7,60.4 37.4,60.5 36.9,71.0 39.5,72.6
-  area Redridge Mountains "Lakeridge Highway" lvl 17 count 9 lap 834 yield 5.0 items 2450,785 only Alliance respawn 300 nodes "Mageroyal" at 8.6,93.9 13.3,93.3 66.4,82.5 71.7,72.3 71.7,71.0 17.6,36.2 12.8,39.2 9.1,51.0 3.2,81.4 3.3,93.5
+  area Darkshore "Ameth'Aran" near lvl 13 count 2 lap 334 yield 2.8 items 785,765 only Alliance respawn 300 nodes "Mageroyal" at 36.8,74.7 42.2,73.3 44.3,64.0 42.6,55.9 38.5,54.7 37.5,60.4
+  area Westfall "Gold Coast Quarry" lvl 14 count 13 lap 809 yield 4.7 items 765,2449 only Alliance respawn 300 nodes "Mageroyal" at 26.5,50.9 45.6,47.2 49.7,45.8 56.9,35.5 57.6,26.6 52.4,13.4 50.1,11.7 44.2,10.9 22.6,42.3
   area Loch Modan "North Gate Pass" lvl 10 count 4 lap 325 yield 1.9 items 765,785 only Alliance respawn 300 nodes "Mageroyal" at 32.9,60.6 41.8,43.0 42.4,31.1 21.2,15.3 21.2,22.1
-  area Darkshore "Bashal'Aran" near lvl 10 count 3 lap 442 yield 2.1 items 3820,785 only Alliance respawn 300 nodes "Mageroyal" at 34.0,43.4 43.6,39.1 43.5,23.5 41.5,20.4 35.2,26.2 33.8,41.9
+  area Darkshore "Auberdine" near lvl 11 count 2 lap 310 yield 0.7 items 2449,2447 only Alliance respawn 300 nodes "Mageroyal" at 38.7,47.8 42.8,47.1 43.6,38.4 40.4,32.8
   area Silverpine Forest "The Shining Strand" lvl 12 count 3 lap 353 yield 5.9 items 785 only Horde respawn 300 nodes "Mageroyal" at 46.4,31.1 53.6,30.9 56.2,30.5 69.0,8.2 63.6,10.9 60.9,12.7 57.6,16.1
   area The Barrens "Raptor Grounds" lvl 18 count 5 lap 488 yield 4.0 items 785 only Horde respawn 300 nodes "Mageroyal" at 52.7,58.3 57.6,54.7 58.1,51.4 57.8,50.3 56.5,47.4 53.2,48.0 51.1,49.7 51.1,51.2 51.5,56.9
   area Stonetalon Mountains "Camp Aparaje" near lvl 15 count 3 lap 315 yield 1.7 items 2453,785 only Horde respawn 300 nodes "Mageroyal" at 80.2,94.6 82.2,92.2 84.8,86.2 84.5,83.5 83.1,83.4 81.4,83.7 68.8,90.8
-  area The Barrens "The Sludge Fen" near lvl 10 count 2 lap 308 yield 1.3 items 785,2450 only Horde respawn 300 nodes "Mageroyal" at 62.4,15.9 62.6,12.5 62.4,10.0 56.6,9.4 55.1,12.1 55.4,13.2 56.8,14.2
-  area Silverpine Forest "Fenris Isle" lvl 10 count 5 lap 562 yield 4.6 items 785,2450 only Horde respawn 300 nodes "Mageroyal" at 49.1,58.5 67.3,36.9 69.1,30.1 61.7,19.4 57.6,16.1 46.4,30.1 46.5,52.3
+  area The Barrens "Agama'gor" lvl 10 count 2 lap 369 yield 0.3 items 2449,2453 only Horde respawn 300 nodes "Mageroyal" at 41.4,57.7 41.7,57.5 42.6,56.5 42.8,42.0 42.6,38.9 41.9,44.0 41.4,50.4
+  area Silverpine Forest "Deep Elem Mine" near lvl 11 count 3 lap 315 yield 1.0 items 2449,2450 only Horde respawn 300 nodes "Mageroyal" at 49.0,58.5 52.4,57.8 54.3,54.5 56.3,42.7 55.9,36.1 53.8,35.9 48.2,46.6 46.3,51.9
   auction 785 x30
 
 step Get 60 Briarthorn
   tip For 30 Elixirs of Wisdom.
   collect 2450 x60 gather Herbalism 70
-  area Loch Modan "Ironband's Excavation Site" near lvl 16 count 7 lap 479 yield 5.9 items 2450,2453 only Alliance respawn 300 nodes "Briarthorn" at 80.0,78.1 85.9,61.8 77.7,41.5 76.7,40.2 70.8,33.5 68.2,36.9 65.8,47.5 63.7,72.6 65.3,73.9 71.0,77.7
-  area Redridge Mountains "Lakeridge Highway" lvl 15 count 4 lap 519 yield 5.8 items 2450 only Alliance respawn 300 nodes "Briarthorn" at 8.7,94.1 13.5,93.5 39.8,81.4 53.6,70.3 20.7,53.1 11.3,54.1 3.2,81.4 8.1,93.0
+  area Redridge Mountains "Lakeridge Highway" lvl 17 count 6 lap 784 yield 9.2 items 2450 only Alliance respawn 300 nodes "Briarthorn" at 8.8,94.1 13.5,93.5 39.7,81.7 53.6,70.5 29.6,33.1 16.9,32.6 12.9,39.1 3.2,81.6 3.4,93.7
   area Westfall "The Dead Acre" near lvl 17 count 7 lap 545 yield 5.5 items 2450,2447 only Alliance respawn 300 nodes "Briarthorn" at 52.8,80.7 68.2,74.0 67.2,56.6 62.8,48.9 60.8,48.5 52.9,49.6 50.6,50.6 47.2,65.7 50.6,78.6
-  area Duskwood "The Darkened Bank" lvl 24 count 5 lap 425 yield 3.5 items 2450 only Alliance respawn 300 nodes "Briarthorn" at 32.4,68.2 41.3,59.3 45.7,19.7 33.6,25.7 28.9,33.8 27.2,48.9
-  area Westfall "Sentinel Hill" near lvl 10 count 3 lap 359 yield 2.8 items 2450,2447 only Alliance respawn 300 nodes "Briarthorn" at 52.7,69.7 63.1,65.8 67.3,57.5 66.9,49.5 64.1,40.0 55.3,40.3 51.9,47.4 50.3,51.3
-  area Darkshore "Ruins of Mathystra" lvl 10 count 3 lap 345 yield 1.1 items 2447 only Alliance respawn 300 nodes "Briarthorn" at 59.2,18.6 61.5,16.1 63.4,6.1 59.7,4.7 51.3,15.8
-  area Silverpine Forest "Olsen's Farthing" lvl 11 count 5 lap 336 yield 4.9 items 2450,2449 only Horde respawn 300 nodes "Briarthorn" at 44.4,53.2 45.0,52.9 55.4,46.4 56.5,43.4 56.1,36.4 48.9,32.6 42.9,52.2
+  area Duskwood "Raven Hill" near lvl 25 count 7 lap 575 yield 4.9 items 2450 only Alliance respawn 300 nodes "Briarthorn" at 22.9,75.4 28.0,73.9 36.2,68.9 39.2,59.9 38.1,46.2 36.1,36.1 30.0,33.3 13.9,42.5 11.3,48.8 17.2,68.9
+  area Darkshore "Ruins of Mathystra" lvl 20 count 3 lap 331 yield 2.6 items 2450,785 only Alliance respawn 300 nodes "Briarthorn" at 62.1,23.0 62.6,20.6 63.3,6.0 59.6,4.7 57.3,8.8 56.8,17.3
+  area Westfall "Saldean's Farm" near lvl 12 count 4 lap 520 yield 1.9 items 765,2450 only Alliance respawn 300 nodes "Briarthorn" at 50.9,52.9 53.1,52.1 64.4,42.2 61.7,19.2 58.6,7.3 43.4,11.4 46.0,32.7
+  area Darkshore "Cliffspring River" lvl 12 count 5 lap 575 yield 3.3 items 2450,785 only Alliance respawn 300 nodes "Briarthorn" at 46.0,43.3 48.5,38.8 48.4,36.3 45.9,28.9 38.9,24.9 35.2,26.4 37.5,36.6 39.0,40.2 44.3,43.2
+  area Silverpine Forest "Deep Elem Mine" near lvl 13 count 6 lap 432 yield 7.3 items 2450 only Horde respawn 300 nodes "Briarthorn" at 49.2,58.6 51.9,58.5 54.5,54.4 56.1,36.3 55.5,34.2 54.4,31.7 48.9,30.1 43.5,50.9 44.3,53.1 45.8,55.0
   area The Barrens "The Dry Hills" lvl 17 count 2 lap 310 yield 2.3 items 2450,2453 only Horde respawn 300 nodes "Briarthorn" at 40.2,20.7 41.4,20.6 41.8,19.1 39.6,10.4 38.2,11.5 36.4,16.7
-  area Stonetalon Mountains "Webwinder Path" lvl 16 count 3 lap 491 yield 3.5 items 2450,2453 only Horde respawn 300 nodes "Briarthorn" at 64.3,87.0 65.0,83.9 61.0,55.0 49.1,48.8 51.8,62.5 59.2,83.0 61.1,85.7
+  area Stonetalon Mountains "Webwinder Path" lvl 17 count 3 lap 491 yield 3.5 items 2450,2453 only Horde respawn 300 nodes "Briarthorn" at 64.3,87.0 65.0,83.9 61.0,55.0 49.1,48.8 51.8,62.5 59.2,83.0 61.1,85.7
   area Ashenvale "The Ruins of Stardust" lvl 22 count 3 lap 439 yield 2.4 items 3356,2450 only Horde respawn 300 nodes "Briarthorn" at 33.7,73.0 39.8,71.8 44.6,69.5 45.7,67.9 46.8,64.4 46.4,61.2 34.4,58.7 32.0,59.5 30.5,69.5
-  area The Barrens "Boulder Lode Mine" lvl 10 count 2 lap 487 yield 2.1 items 2450,2453 only Horde respawn 300 nodes "Briarthorn" at 58.3,15.2 62.6,12.7 62.5,8.0 61.6,2.5 61.5,2.5 56.7,5.4 53.5,9.9 55.1,12.2 56.9,14.4
-  area Silverpine Forest "Deep Elem Mine" near lvl 10 count 2 lap 309 yield 1.5 items 2450,2453 only Horde respawn 300 nodes "Briarthorn" at 49.0,58.5 52.5,57.8 55.9,36.2 53.9,36.0 48.2,46.6 46.3,51.9
+  area The Barrens "Honor's Stand" lvl 10 count 2 lap 312 yield 1.2 items 2449,2450 only Horde respawn 300 nodes "Briarthorn" at 41.0,33.3 44.0,27.2 43.6,24.9 41.7,24.2 39.0,24.1 37.9,27.0 38.6,30.5 38.9,31.0 40.9,33.3
+  area Silverpine Forest "Olsen's Farthing" lvl 11 count 5 lap 336 yield 4.9 items 2450,2449 only Horde respawn 300 nodes "Briarthorn" at 44.4,53.2 45.0,52.9 55.4,46.4 56.5,43.4 56.1,36.4 48.9,32.6 42.9,52.2
   auction 2450 x60
 
 step Learn Elixir of Wisdom
@@ -267,15 +249,15 @@ step Get 10 Mageroyal
   collect 785 x10 gather Herbalism 50
   area Zephras Isle "Shrine of Akir" lvl 1 count 4 lap 140 yield 2.0 items 765,2449 only Skyborne live starter respawn 120 nodes "Mageroyal" at 59.9,58.4 57.7,47.3 57.5,47.0 56.9,47.9 58.3,53.5
   area Loch Modan "The Loch" lvl 13 count 2 lap 340 yield 4.1 items 785 only Alliance respawn 300 nodes "Mageroyal" at 29.8,54.2 37.4,47.0 40.4,43.8 52.7,27.4 56.9,18.1 57.3,14.1 48.0,20.9 25.9,48.0
-  area Darkshore "Ameth'Aran" near lvl 13 count 3 lap 316 yield 2.8 items 785,2449 only Alliance respawn 300 nodes "Mageroyal" at 42.1,73.4 44.7,62.5 44.7,60.4 37.4,60.5 36.9,71.0 39.5,72.6
-  area Redridge Mountains "Lakeridge Highway" lvl 17 count 9 lap 834 yield 5.0 items 2450,785 only Alliance respawn 300 nodes "Mageroyal" at 8.6,93.9 13.3,93.3 66.4,82.5 71.7,72.3 71.7,71.0 17.6,36.2 12.8,39.2 9.1,51.0 3.2,81.4 3.3,93.5
+  area Darkshore "Ameth'Aran" near lvl 13 count 2 lap 334 yield 2.8 items 785,765 only Alliance respawn 300 nodes "Mageroyal" at 36.8,74.7 42.2,73.3 44.3,64.0 42.6,55.9 38.5,54.7 37.5,60.4
+  area Westfall "Gold Coast Quarry" lvl 14 count 13 lap 809 yield 4.7 items 765,2449 only Alliance respawn 300 nodes "Mageroyal" at 26.5,50.9 45.6,47.2 49.7,45.8 56.9,35.5 57.6,26.6 52.4,13.4 50.1,11.7 44.2,10.9 22.6,42.3
   area Loch Modan "North Gate Pass" lvl 10 count 4 lap 325 yield 1.9 items 765,785 only Alliance respawn 300 nodes "Mageroyal" at 32.9,60.6 41.8,43.0 42.4,31.1 21.2,15.3 21.2,22.1
-  area Darkshore "Bashal'Aran" near lvl 10 count 3 lap 442 yield 2.1 items 3820,785 only Alliance respawn 300 nodes "Mageroyal" at 34.0,43.4 43.6,39.1 43.5,23.5 41.5,20.4 35.2,26.2 33.8,41.9
+  area Darkshore "Auberdine" near lvl 11 count 2 lap 310 yield 0.7 items 2449,2447 only Alliance respawn 300 nodes "Mageroyal" at 38.7,47.8 42.8,47.1 43.6,38.4 40.4,32.8
   area Silverpine Forest "The Shining Strand" lvl 12 count 3 lap 353 yield 5.9 items 785 only Horde respawn 300 nodes "Mageroyal" at 46.4,31.1 53.6,30.9 56.2,30.5 69.0,8.2 63.6,10.9 60.9,12.7 57.6,16.1
   area The Barrens "Raptor Grounds" lvl 18 count 5 lap 488 yield 4.0 items 785 only Horde respawn 300 nodes "Mageroyal" at 52.7,58.3 57.6,54.7 58.1,51.4 57.8,50.3 56.5,47.4 53.2,48.0 51.1,49.7 51.1,51.2 51.5,56.9
   area Stonetalon Mountains "Camp Aparaje" near lvl 15 count 3 lap 315 yield 1.7 items 2453,785 only Horde respawn 300 nodes "Mageroyal" at 80.2,94.6 82.2,92.2 84.8,86.2 84.5,83.5 83.1,83.4 81.4,83.7 68.8,90.8
-  area The Barrens "The Sludge Fen" near lvl 10 count 2 lap 308 yield 1.3 items 785,2450 only Horde respawn 300 nodes "Mageroyal" at 62.4,15.9 62.6,12.5 62.4,10.0 56.6,9.4 55.1,12.1 55.4,13.2 56.8,14.2
-  area Silverpine Forest "Fenris Isle" lvl 10 count 5 lap 562 yield 4.6 items 785,2450 only Horde respawn 300 nodes "Mageroyal" at 49.1,58.5 67.3,36.9 69.1,30.1 61.7,19.4 57.6,16.1 46.4,30.1 46.5,52.3
+  area The Barrens "Agama'gor" lvl 10 count 2 lap 369 yield 0.3 items 2449,2453 only Horde respawn 300 nodes "Mageroyal" at 41.4,57.7 41.7,57.5 42.6,56.5 42.8,42.0 42.6,38.9 41.9,44.0 41.4,50.4
+  area Silverpine Forest "Deep Elem Mine" near lvl 11 count 3 lap 315 yield 1.0 items 2449,2450 only Horde respawn 300 nodes "Mageroyal" at 49.0,58.5 52.4,57.8 54.3,54.5 56.3,42.7 55.9,36.1 53.8,35.9 48.2,46.6 46.3,51.9
   auction 785 x10
 
 step Get 10 Stranglekelp
@@ -285,12 +267,12 @@ step Get 10 Stranglekelp
   area The Hinterlands "The Overlook Cliffs" near lvl 49 count 6 lap 331 yield 12.1 items 3820 only Alliance respawn 300 nodes "Stranglekelp" at 85.1,66.8 86.9,64.1 85.4,39.3 82.8,38.1 82.2,40.6 81.6,66.0
   area Westfall "Gold Coast Quarry" near lvl 10 count 2 lap 320 yield 4.5 items 3820 only Alliance respawn 300 nodes "Stranglekelp" at 25.2,46.1 30.3,18.5 27.3,11.1 21.7,15.4 19.3,23.8 20.2,41.9
   area Wetlands "Menethil Harbor" near lvl 20 count 3 lap 376 yield 5.2 items 3820 only Alliance respawn 300 nodes "Stranglekelp" at 6.2,69.1 15.2,62.8 12.7,44.5 9.6,41.3 7.2,41.3 6.0,42.4 2.5,48.4 1.7,52.4 4.7,66.1
-  area Darkshore "Auberdine" near lvl 10 count 3 lap 633 yield 4.7 items 3820 only Alliance respawn 300 nodes "Stranglekelp" at 36.3,55.9 38.7,49.8 40.8,33.0 41.6,20.5 35.5,26.1 30.6,33.2 29.7,54.6 31.3,55.2
+  area Darkshore "Auberdine" near lvl 12 count 3 lap 633 yield 4.7 items 3820 only Alliance respawn 300 nodes "Stranglekelp" at 36.3,55.9 38.7,49.8 40.8,33.0 41.6,20.5 35.5,26.1 30.6,33.2 29.7,54.6 31.3,55.2
   area Stranglethorn Vale "Gurubashi Arena" near lvl 30 count 11 lap 453 yield 20.8 items 3820 only Horde respawn 300 nodes "Stranglekelp" at 24.7,49.1 25.8,48.5 34.8,35.8 31.5,30.8 29.7,28.7 28.1,30.0 26.2,31.7 21.8,46.2
-  area The Hinterlands "The Overlook Cliffs" lvl 49 count 12 lap 541 yield 23.6 items 3820 only Horde respawn 300 nodes "Stranglekelp" at 80.6,90.8 82.3,90.2 87.4,62.7 85.4,39.3 83.5,36.0 82.9,38.1 82.4,40.5 77.7,73.9 77.0,90.7
-  area The Barrens "The Merchant Coast" near lvl 10 count 3 lap 401 yield 6.0 items 3820 only Horde respawn 300 nodes "Stranglekelp" at 68.1,50.6 69.8,50.3 69.9,49.0 69.7,47.6 67.2,38.9 63.6,41.3 62.9,43.5 65.9,48.7
-  area Ashenvale "The Zoram Strand" lvl 20 count 4 lap 650 yield 5.6 items 3820 only Horde respawn 300 nodes "Stranglekelp" at 10.4,32.6 18.7,28.7 19.2,19.4 16.5,15.1 4.9,11.3 5.2,15.9 6.9,30.5 8.4,31.8
-  area Silverpine Forest "Fenris Isle" lvl 10 count 2 lap 309 yield 0.2 items 765,785 only Horde respawn 300 nodes "Stranglekelp" at 64.5,38.2 66.6,37.9 68.5,31.5 69.6,7.4 64.4,4.8 64.1,4.7
+  area The Hinterlands "The Overlook Cliffs" lvl 49 count 6 lap 474 yield 12.1 items 3820 only Horde respawn 300 nodes "Stranglekelp" at 80.6,90.8 82.3,90.2 83.3,83.5 86.4,55.3 83.5,36.0 77.5,73.3 76.9,90.7
+  area The Barrens "The Merchant Coast" near lvl 10 count 2 lap 310 yield 4.1 items 3820 only Horde respawn 300 nodes "Stranglekelp" at 65.8,45.0 68.2,40.1 67.3,38.9 64.7,41.7 64.3,43.1
+  area Ashenvale "The Zoram Strand" lvl 20 count 4 lap 593 yield 5.7 items 3820 only Horde respawn 300 nodes "Stranglekelp" at 8.7,35.6 19.2,19.4 19.9,16.7 16.6,15.1 4.9,11.3 5.2,15.9 6.9,30.5
+  area Silverpine Forest "The Dead Field" near lvl 12 count 7 lap 560 yield 0.7 items 765,785 only Horde respawn 300 nodes "Stranglekelp" at 41.4,32.0 54.5,30.4 62.0,20.1 58.8,10.8 52.6,11.0 30.2,14.8 32.6,21.8 38.1,28.5
   auction 3820 x10
 
 step Learn Lesser Mana Potion
@@ -321,25 +303,18 @@ step Buy 87 Leaded Vials
 step Get 15 Kingsblood
   tip For 15 Elixirs of Fire Power.
   collect 3356 x15 gather Herbalism 125
-  area Riverglades "Windstead" near lvl 42 count 4 lap 354 yield 6.0 items 3356 only Alliance live respawn 300 nodes "Kingsblood" at 86.0,40.5 90.4,35.3 86.6,24.0 84.5,19.9 76.9,19.9 77.5,26.1 84.3,38.3
-  area Desolace "Kodo Graveyard" near lvl 36 count 4 lap 490 yield 6.5 items 3356,3369 only Alliance respawn 300 nodes "Kingsblood" at 49.6,68.5 56.7,47.7 55.6,36.0 51.0,26.3 40.9,40.6 39.0,47.8 41.7,64.3
-  area Stranglethorn Vale "Ziata'jai Ruins" lvl 37 count 3 lap 319 yield 4.2 items 3356,3820 only Alliance respawn 300 nodes "Kingsblood" at 41.5,41.4 43.3,37.5 43.5,33.1 42.5,26.4 41.6,25.2 38.9,26.6 33.5,36.1 36.3,40.6
+  area Riverglades "Turner's Logging Camp" lvl 38 count 4 lap 421 yield 6.8 items 3356 only Alliance live respawn 300 nodes "Kingsblood" at 44.5,83.6 46.9,78.1 40.5,57.5 35.4,50.1 34.8,75.2 37.3,77.9
+  area Desolace "Ethel Rethor" lvl 36 count 4 lap 478 yield 6.5 items 3356 only Alliance respawn 300 nodes "Kingsblood" at 41.9,71.0 49.8,38.8 41.0,25.2 40.2,35.1 39.1,47.6 38.7,62.9
+  area Stranglethorn Vale "Balia'mah Ruins" lvl 37 count 4 lap 319 yield 4.2 items 3356 only Alliance respawn 300 nodes "Kingsblood" at 48.6,38.5 49.5,37.1 50.0,35.0 43.4,27.0 41.1,25.2 40.1,25.4 39.7,29.2 41.1,32.2 44.9,38.0 48.2,38.5
   area Alterac Mountains "The Headland" lvl 33 count 3 lap 321 yield 4.2 items 3356 only Alliance respawn 300 nodes "Kingsblood" at 38.9,93.3 50.1,88.5 52.6,63.2 46.0,54.5 31.0,83.5
-  area Wetlands "Ironbeard's Tomb" lvl 25 count 9 lap 650 yield 5.6 items 3356 only Alliance respawn 300 nodes "Kingsblood" at 37.4,42.2 46.1,35.0 47.2,25.0 43.9,19.6 36.8,15.9 34.2,15.1 29.0,20.0 28.0,24.5 27.5,30.6 30.9,36.8
-  area Arathi Highlands "Boulder'gor" near lvl 32 count 5 lap 536 yield 3.2 items 3355,3356 only Alliance respawn 300 nodes "Kingsblood" at 18.2,51.5 42.3,51.7 49.2,40.3 50.1,32.6 38.3,19.2 31.9,17.4
-  area Ashenvale "Mystral Lake" lvl 24 count 4 lap 415 yield 2.3 items 3356,2453 only Alliance respawn 300 nodes "Kingsblood" at 51.2,77.0 56.1,71.3 55.0,63.8 54.3,60.3 50.0,58.5 45.5,61.0 42.8,68.0 43.6,69.4
-  area Stonetalon Mountains "Mirkfallon Lake" lvl 22 count 6 lap 582 yield 2.5 items 2453,3355 only Alliance respawn 300 nodes "Kingsblood" at 48.5,50.7 49.5,50.5 53.9,46.0 55.1,42.9 55.1,39.4 54.2,33.7 44.2,13.5 43.3,26.2 43.8,43.3 45.2,50.4
-  area Wetlands "Thelgen Rock" near lvl 20 count 2 lap 310 yield 1.6 items 2453,3356 only Alliance respawn 300 nodes "Kingsblood" at 60.4,80.3 62.7,79.7 66.3,74.4 67.6,67.0 65.1,61.7 47.9,73.9 54.1,79.9
+  area Hillsbrad Foothills "Azurelode Mine" near lvl 20 count 2 lap 308 yield 0.6 items 2453,3820 only Alliance respawn 300 nodes "Kingsblood" at 17.0,75.6 34.7,61.0 15.7,46.9 13.1,50.9 14.7,73.5
   area Stonetalon Mountains "Camp Aparaje" lvl 15 count 4 lap 318 yield 1.1 items 3355,2453 only Alliance respawn 300 nodes "Kingsblood" at 77.5,95.9 79.8,95.9 84.2,89.6 86.0,84.7 84.2,82.2 81.0,83.6 77.6,87.3
-  area Riverglades "Windstead" near lvl 42 count 4 lap 339 yield 6.4 items 3356 only Horde live respawn 300 nodes "Kingsblood" at 83.7,45.8 86.1,40.4 87.4,37.4 86.6,33.7 83.0,23.0 80.4,19.9 77.0,19.8 81.4,41.8
+  area Riverglades "Windstead" near lvl 42 count 5 lap 395 yield 5.6 items 3356 only Horde live respawn 300 nodes "Kingsblood" at 84.5,49.8 88.3,48.1 89.4,43.6 90.5,34.4 86.0,27.8 83.2,26.2 79.7,48.0
   area Stranglethorn Vale "Ziata'jai Ruins" lvl 37 count 2 lap 310 yield 4.2 items 3356 only Horde respawn 300 nodes "Kingsblood" at 40.1,41.8 48.4,38.1 48.4,35.0 44.8,32.4 40.6,39.3
-  area Desolace "Kodo Graveyard" near lvl 36 count 5 lap 483 yield 6.5 items 3356,3369 only Horde respawn 300 nodes "Kingsblood" at 42.9,64.0 51.5,59.1 53.5,57.1 56.6,47.6 55.7,45.6 49.5,38.6 45.1,39.0 41.0,40.5 39.1,47.6 38.5,62.7
-  area Alterac Mountains "Gallows' Corner" near lvl 33 count 3 lap 315 yield 3.5 items 3356 only Horde respawn 300 nodes "Kingsblood" at 49.2,88.8 59.5,70.6 59.0,58.9 57.5,55.0 45.2,54.9 47.3,84.8
-  area The Barrens "Blackthorn Ridge" lvl 22 count 4 lap 318 yield 2.8 items 3356 only Horde respawn 300 nodes "Kingsblood" at 43.5,85.0 43.6,84.9 44.9,83.1 45.0,79.1 43.1,77.2 41.9,77.5 40.7,78.3 41.9,83.0
-  area Ashenvale "Iris Lake" lvl 22 count 5 lap 720 yield 3.5 items 3356,2450 only Horde respawn 300 nodes "Kingsblood" at 33.7,73.1 40.5,73.1 44.3,69.9 45.5,68.3 47.6,61.6 47.8,52.7 47.3,41.6 40.8,43.5 34.3,59.2 30.5,69.7
-  area Stonetalon Mountains "Windshear Crag" lvl 19 count 10 lap 978 yield 3.6 items 2450,3355 only Horde respawn 300 nodes "Kingsblood" at 61.9,73.7 79.4,51.8 80.1,43.7 72.6,39.0 60.3,45.7 52.7,56.7 51.7,63.5 53.2,66.1 60.7,72.7
+  area Desolace "Kodo Graveyard" near lvl 36 count 7 lap 597 yield 8.0 items 3356,3369 only Horde respawn 300 nodes "Kingsblood" at 41.7,70.9 49.5,68.5 55.1,63.4 56.6,47.4 55.6,45.4 49.4,38.5 45.0,39.0 41.0,40.5 39.1,47.4
+  area The Barrens "Field of Giants" lvl 21 count 3 lap 316 yield 2.8 items 3356,2453 only Horde respawn 300 nodes "Kingsblood" at 43.3,75.7 45.0,72.2 44.0,68.2 41.5,68.2 41.9,72.0 43.2,75.7
   area The Barrens "Raptor Grounds" lvl 10 count 2 lap 340 yield 0.6 items 2450,3355 only Horde respawn 300 nodes "Kingsblood" at 52.6,58.2 57.4,54.9 61.1,50.3 58.2,47.4 54.2,53.3 52.5,58.0
-  area Hillsbrad Foothills "Durnholde Keep" near lvl 20 count 2 lap 449 yield 1.2 items 3355,3356 only Horde respawn 300 nodes "Kingsblood" at 71.2,61.4 89.6,36.8 88.9,23.9 73.4,26.1 65.0,30.8 62.4,53.3 63.2,55.4
+  area Hillsbrad Foothills "Darrow Hill" lvl 20 count 2 lap 337 yield 0.6 items 2453,3821 only Horde respawn 300 nodes "Kingsblood" at 45.9,37.6 52.4,30.5 66.7,15.0 69.6,7.4 66.4,5.4 58.0,1.3 50.6,4.7
   auction 3356 x15
 
 step Train Expert Alchemy
@@ -357,25 +332,18 @@ section Alchemy 165-195
 step Get 36 Kingsblood
   tip For 36 Mana Potions.
   collect 3356 x36 gather Herbalism 125
-  area Riverglades "Windstead" near lvl 42 count 4 lap 354 yield 6.0 items 3356 only Alliance live respawn 300 nodes "Kingsblood" at 86.0,40.5 90.4,35.3 86.6,24.0 84.5,19.9 76.9,19.9 77.5,26.1 84.3,38.3
-  area Desolace "Kodo Graveyard" near lvl 36 count 4 lap 490 yield 6.5 items 3356,3369 only Alliance respawn 300 nodes "Kingsblood" at 49.6,68.5 56.7,47.7 55.6,36.0 51.0,26.3 40.9,40.6 39.0,47.8 41.7,64.3
-  area Stranglethorn Vale "Ziata'jai Ruins" lvl 37 count 3 lap 319 yield 4.2 items 3356,3820 only Alliance respawn 300 nodes "Kingsblood" at 41.5,41.4 43.3,37.5 43.5,33.1 42.5,26.4 41.6,25.2 38.9,26.6 33.5,36.1 36.3,40.6
+  area Riverglades "Turner's Logging Camp" lvl 38 count 4 lap 421 yield 6.8 items 3356 only Alliance live respawn 300 nodes "Kingsblood" at 44.5,83.6 46.9,78.1 40.5,57.5 35.4,50.1 34.8,75.2 37.3,77.9
+  area Desolace "Ethel Rethor" lvl 36 count 4 lap 478 yield 6.5 items 3356 only Alliance respawn 300 nodes "Kingsblood" at 41.9,71.0 49.8,38.8 41.0,25.2 40.2,35.1 39.1,47.6 38.7,62.9
+  area Stranglethorn Vale "Balia'mah Ruins" lvl 37 count 4 lap 319 yield 4.2 items 3356 only Alliance respawn 300 nodes "Kingsblood" at 48.6,38.5 49.5,37.1 50.0,35.0 43.4,27.0 41.1,25.2 40.1,25.4 39.7,29.2 41.1,32.2 44.9,38.0 48.2,38.5
   area Alterac Mountains "The Headland" lvl 33 count 3 lap 321 yield 4.2 items 3356 only Alliance respawn 300 nodes "Kingsblood" at 38.9,93.3 50.1,88.5 52.6,63.2 46.0,54.5 31.0,83.5
-  area Wetlands "Ironbeard's Tomb" lvl 25 count 9 lap 650 yield 5.6 items 3356 only Alliance respawn 300 nodes "Kingsblood" at 37.4,42.2 46.1,35.0 47.2,25.0 43.9,19.6 36.8,15.9 34.2,15.1 29.0,20.0 28.0,24.5 27.5,30.6 30.9,36.8
-  area Arathi Highlands "Boulder'gor" near lvl 32 count 5 lap 536 yield 3.2 items 3355,3356 only Alliance respawn 300 nodes "Kingsblood" at 18.2,51.5 42.3,51.7 49.2,40.3 50.1,32.6 38.3,19.2 31.9,17.4
-  area Ashenvale "Mystral Lake" lvl 24 count 4 lap 415 yield 2.3 items 3356,2453 only Alliance respawn 300 nodes "Kingsblood" at 51.2,77.0 56.1,71.3 55.0,63.8 54.3,60.3 50.0,58.5 45.5,61.0 42.8,68.0 43.6,69.4
-  area Stonetalon Mountains "Mirkfallon Lake" lvl 22 count 6 lap 582 yield 2.5 items 2453,3355 only Alliance respawn 300 nodes "Kingsblood" at 48.5,50.7 49.5,50.5 53.9,46.0 55.1,42.9 55.1,39.4 54.2,33.7 44.2,13.5 43.3,26.2 43.8,43.3 45.2,50.4
-  area Wetlands "Thelgen Rock" near lvl 20 count 2 lap 310 yield 1.6 items 2453,3356 only Alliance respawn 300 nodes "Kingsblood" at 60.4,80.3 62.7,79.7 66.3,74.4 67.6,67.0 65.1,61.7 47.9,73.9 54.1,79.9
+  area Hillsbrad Foothills "Azurelode Mine" near lvl 20 count 2 lap 308 yield 0.6 items 2453,3820 only Alliance respawn 300 nodes "Kingsblood" at 17.0,75.6 34.7,61.0 15.7,46.9 13.1,50.9 14.7,73.5
   area Stonetalon Mountains "Camp Aparaje" lvl 15 count 4 lap 318 yield 1.1 items 3355,2453 only Alliance respawn 300 nodes "Kingsblood" at 77.5,95.9 79.8,95.9 84.2,89.6 86.0,84.7 84.2,82.2 81.0,83.6 77.6,87.3
-  area Riverglades "Windstead" near lvl 42 count 4 lap 339 yield 6.4 items 3356 only Horde live respawn 300 nodes "Kingsblood" at 83.7,45.8 86.1,40.4 87.4,37.4 86.6,33.7 83.0,23.0 80.4,19.9 77.0,19.8 81.4,41.8
+  area Riverglades "Windstead" near lvl 42 count 5 lap 395 yield 5.6 items 3356 only Horde live respawn 300 nodes "Kingsblood" at 84.5,49.8 88.3,48.1 89.4,43.6 90.5,34.4 86.0,27.8 83.2,26.2 79.7,48.0
   area Stranglethorn Vale "Ziata'jai Ruins" lvl 37 count 2 lap 310 yield 4.2 items 3356 only Horde respawn 300 nodes "Kingsblood" at 40.1,41.8 48.4,38.1 48.4,35.0 44.8,32.4 40.6,39.3
-  area Desolace "Kodo Graveyard" near lvl 36 count 5 lap 483 yield 6.5 items 3356,3369 only Horde respawn 300 nodes "Kingsblood" at 42.9,64.0 51.5,59.1 53.5,57.1 56.6,47.6 55.7,45.6 49.5,38.6 45.1,39.0 41.0,40.5 39.1,47.6 38.5,62.7
-  area Alterac Mountains "Gallows' Corner" near lvl 33 count 3 lap 315 yield 3.5 items 3356 only Horde respawn 300 nodes "Kingsblood" at 49.2,88.8 59.5,70.6 59.0,58.9 57.5,55.0 45.2,54.9 47.3,84.8
-  area The Barrens "Blackthorn Ridge" lvl 22 count 4 lap 318 yield 2.8 items 3356 only Horde respawn 300 nodes "Kingsblood" at 43.5,85.0 43.6,84.9 44.9,83.1 45.0,79.1 43.1,77.2 41.9,77.5 40.7,78.3 41.9,83.0
-  area Ashenvale "Iris Lake" lvl 22 count 5 lap 720 yield 3.5 items 3356,2450 only Horde respawn 300 nodes "Kingsblood" at 33.7,73.1 40.5,73.1 44.3,69.9 45.5,68.3 47.6,61.6 47.8,52.7 47.3,41.6 40.8,43.5 34.3,59.2 30.5,69.7
-  area Stonetalon Mountains "Windshear Crag" lvl 19 count 10 lap 978 yield 3.6 items 2450,3355 only Horde respawn 300 nodes "Kingsblood" at 61.9,73.7 79.4,51.8 80.1,43.7 72.6,39.0 60.3,45.7 52.7,56.7 51.7,63.5 53.2,66.1 60.7,72.7
+  area Desolace "Kodo Graveyard" near lvl 36 count 7 lap 597 yield 8.0 items 3356,3369 only Horde respawn 300 nodes "Kingsblood" at 41.7,70.9 49.5,68.5 55.1,63.4 56.6,47.4 55.6,45.4 49.4,38.5 45.0,39.0 41.0,40.5 39.1,47.4
+  area The Barrens "Field of Giants" lvl 21 count 3 lap 316 yield 2.8 items 3356,2453 only Horde respawn 300 nodes "Kingsblood" at 43.3,75.7 45.0,72.2 44.0,68.2 41.5,68.2 41.9,72.0 43.2,75.7
   area The Barrens "Raptor Grounds" lvl 10 count 2 lap 340 yield 0.6 items 2450,3355 only Horde respawn 300 nodes "Kingsblood" at 52.6,58.2 57.4,54.9 61.1,50.3 58.2,47.4 54.2,53.3 52.5,58.0
-  area Hillsbrad Foothills "Durnholde Keep" near lvl 20 count 2 lap 449 yield 1.2 items 3355,3356 only Horde respawn 300 nodes "Kingsblood" at 71.2,61.4 89.6,36.8 88.9,23.9 73.4,26.1 65.0,30.8 62.4,53.3 63.2,55.4
+  area Hillsbrad Foothills "Darrow Hill" lvl 20 count 2 lap 337 yield 0.6 items 2453,3821 only Horde respawn 300 nodes "Kingsblood" at 45.9,37.6 52.4,30.5 66.7,15.0 69.6,7.4 66.4,5.4 58.0,1.3 50.6,4.7
   auction 3356 x36
 
 step Get 36 Stranglekelp
@@ -385,12 +353,12 @@ step Get 36 Stranglekelp
   area The Hinterlands "The Overlook Cliffs" near lvl 49 count 6 lap 331 yield 12.1 items 3820 only Alliance respawn 300 nodes "Stranglekelp" at 85.1,66.8 86.9,64.1 85.4,39.3 82.8,38.1 82.2,40.6 81.6,66.0
   area Westfall "Gold Coast Quarry" near lvl 10 count 2 lap 320 yield 4.5 items 3820 only Alliance respawn 300 nodes "Stranglekelp" at 25.2,46.1 30.3,18.5 27.3,11.1 21.7,15.4 19.3,23.8 20.2,41.9
   area Wetlands "Menethil Harbor" near lvl 20 count 3 lap 376 yield 5.2 items 3820 only Alliance respawn 300 nodes "Stranglekelp" at 6.2,69.1 15.2,62.8 12.7,44.5 9.6,41.3 7.2,41.3 6.0,42.4 2.5,48.4 1.7,52.4 4.7,66.1
-  area Darkshore "Auberdine" near lvl 10 count 3 lap 633 yield 4.7 items 3820 only Alliance respawn 300 nodes "Stranglekelp" at 36.3,55.9 38.7,49.8 40.8,33.0 41.6,20.5 35.5,26.1 30.6,33.2 29.7,54.6 31.3,55.2
+  area Darkshore "Auberdine" near lvl 12 count 3 lap 633 yield 4.7 items 3820 only Alliance respawn 300 nodes "Stranglekelp" at 36.3,55.9 38.7,49.8 40.8,33.0 41.6,20.5 35.5,26.1 30.6,33.2 29.7,54.6 31.3,55.2
   area Stranglethorn Vale "Gurubashi Arena" near lvl 30 count 11 lap 453 yield 20.8 items 3820 only Horde respawn 300 nodes "Stranglekelp" at 24.7,49.1 25.8,48.5 34.8,35.8 31.5,30.8 29.7,28.7 28.1,30.0 26.2,31.7 21.8,46.2
-  area The Hinterlands "The Overlook Cliffs" lvl 49 count 12 lap 541 yield 23.6 items 3820 only Horde respawn 300 nodes "Stranglekelp" at 80.6,90.8 82.3,90.2 87.4,62.7 85.4,39.3 83.5,36.0 82.9,38.1 82.4,40.5 77.7,73.9 77.0,90.7
-  area The Barrens "The Merchant Coast" near lvl 10 count 3 lap 401 yield 6.0 items 3820 only Horde respawn 300 nodes "Stranglekelp" at 68.1,50.6 69.8,50.3 69.9,49.0 69.7,47.6 67.2,38.9 63.6,41.3 62.9,43.5 65.9,48.7
-  area Ashenvale "The Zoram Strand" lvl 20 count 4 lap 650 yield 5.6 items 3820 only Horde respawn 300 nodes "Stranglekelp" at 10.4,32.6 18.7,28.7 19.2,19.4 16.5,15.1 4.9,11.3 5.2,15.9 6.9,30.5 8.4,31.8
-  area Silverpine Forest "Fenris Isle" lvl 10 count 2 lap 309 yield 0.2 items 765,785 only Horde respawn 300 nodes "Stranglekelp" at 64.5,38.2 66.6,37.9 68.5,31.5 69.6,7.4 64.4,4.8 64.1,4.7
+  area The Hinterlands "The Overlook Cliffs" lvl 49 count 6 lap 474 yield 12.1 items 3820 only Horde respawn 300 nodes "Stranglekelp" at 80.6,90.8 82.3,90.2 83.3,83.5 86.4,55.3 83.5,36.0 77.5,73.3 76.9,90.7
+  area The Barrens "The Merchant Coast" near lvl 10 count 2 lap 310 yield 4.1 items 3820 only Horde respawn 300 nodes "Stranglekelp" at 65.8,45.0 68.2,40.1 67.3,38.9 64.7,41.7 64.3,43.1
+  area Ashenvale "The Zoram Strand" lvl 20 count 4 lap 593 yield 5.7 items 3820 only Horde respawn 300 nodes "Stranglekelp" at 8.7,35.6 19.2,19.4 19.9,16.7 16.6,15.1 4.9,11.3 5.2,15.9 6.9,30.5
+  area Silverpine Forest "The Dead Field" near lvl 12 count 7 lap 560 yield 0.7 items 765,785 only Horde respawn 300 nodes "Stranglekelp" at 41.4,32.0 54.5,30.4 62.0,20.1 58.8,10.8 52.6,11.0 30.2,14.8 32.6,21.8 38.1,28.5
   auction 3820 x36
 
 step Learn Mana Potion
@@ -405,19 +373,19 @@ step Get 36 Liferoot
   tip For 36 Nature Protection Potions.
   collect 3357 x36 gather Herbalism 150
   area Stranglethorn Vale "Kal'ai Ruins" near lvl 36 count 7 lap 586 yield 7.9 items 3357,3356 only Alliance respawn 300 nodes "Liferoot" at 36.6,27.7 39.5,25.8 41.4,22.3 43.9,16.3 41.8,10.1 36.7,9.3 33.4,10.8 31.8,17.2 31.3,19.6 33.5,24.4
-  area Wetlands "Ironbeard's Tomb" lvl 25 count 13 lap 688 yield 9.0 items 3357,3356 only Alliance respawn 300 nodes "Liferoot" at 37.5,42.2 45.0,36.2 46.1,34.9 47.2,25.0 44.0,19.7 36.9,15.8 34.3,15.0 31.6,18.2 27.5,30.5 30.9,36.8
   area Arathi Highlands "Witherbark Village" lvl 34 count 2 lap 312 yield 3.9 items 3357 only Alliance respawn 300 nodes "Liferoot" at 69.4,77.2 74.6,67.6 71.9,63.1 70.1,61.4 68.9,60.6 65.2,65.1 65.2,66.8 66.2,75.9
   area Dustwallow Marsh "Brackenwall Village" lvl 37 count 5 lap 489 yield 6.0 items 3357,3818 only Alliance respawn 300 nodes "Liferoot" at 46.0,29.8 48.8,28.6 49.6,26.7 51.9,18.8 49.6,16.1 43.9,10.4 39.6,13.4 36.4,15.9 35.9,18.5 37.0,25.9
-  area Wetlands "Thelgen Rock" near lvl 20 count 2 lap 310 yield 0.5 items 2453,3356 only Alliance respawn 300 nodes "Liferoot" at 60.4,80.3 62.7,79.7 66.3,74.4 67.6,67.0 65.1,61.7 47.9,73.9 54.1,79.9
-  area Ashenvale "Mystral Lake" lvl 18 count 2 lap 451 yield 0.6 items 2450,2453 only Alliance respawn 300 nodes "Liferoot" at 63.5,85.2 68.1,76.0 51.3,61.4 50.6,76.3
-  area Stranglethorn Vale "Mizjah Ruins" lvl 35 count 7 lap 651 yield 7.9 items 3357,3356 only Horde respawn 300 nodes "Liferoot" at 39.5,32.1 40.3,30.2 43.9,16.2 43.3,11.5 41.8,10.1 33.7,8.8 31.3,19.6 32.6,22.7 33.5,24.3
+  area Wetlands "Ironbeard's Tomb" lvl 25 count 6 lap 450 yield 5.5 items 3357,3356 only Alliance respawn 300 nodes "Liferoot" at 44.6,41.9 51.8,34.7 54.5,31.3 54.7,29.2 43.5,19.4 42.0,20.5 37.3,25.7 34.5,31.8
+  area Wetlands "Thelgen Rock" near lvl 21 count 2 lap 310 yield 0.5 items 2453,3356 only Alliance respawn 300 nodes "Liferoot" at 60.4,80.3 62.7,79.7 66.3,74.4 67.6,67.0 65.1,61.7 47.9,73.9 54.1,79.9
+  area Ashenvale "Mystral Lake" lvl 24 count 4 lap 480 yield 0.6 items 2453,3356 only Alliance respawn 300 nodes "Liferoot" at 61.8,79.4 63.4,73.8 58.3,63.8 55.4,61.0 53.9,60.0 49.7,58.7 45.4,61.1 45.8,64.3 47.5,72.2 57.2,79.0
+  area Stranglethorn Vale "Kal'ai Ruins" lvl 36 count 3 lap 313 yield 3.9 items 3357 only Horde respawn 300 nodes "Liferoot" at 35.6,25.4 36.8,24.6 37.4,23.2 34.6,20.2 32.8,20.9 31.3,22.4 30.4,23.8
   area Alterac Mountains "Chillwind Point" lvl 30 count 3 lap 313 yield 3.3 items 3357,3818 only Horde respawn 300 nodes "Liferoot" at 71.9,70.6 76.9,65.9 84.9,53.0 83.9,50.8 77.2,41.7 68.2,46.0
-  area Swamp of Sorrows "The Shifting Mire" near lvl 36 count 3 lap 443 yield 4.1 items 3357 only Horde respawn 300 nodes "Liferoot" at 12.7,62.8 60.0,48.6 69.6,29.1 31.8,35.7 23.4,43.2 15.2,56.3
-  area Dustwallow Marsh "The Den of Flame" lvl 40 count 7 lap 621 yield 5.2 items 3357,3358 only Horde respawn 300 nodes "Liferoot" at 43.4,74.0 48.7,58.1 42.2,47.7 37.5,49.0 36.0,50.9 32.5,64.6 32.9,72.8 34.3,73.1
-  area Desolace "Mannoroc Coven" lvl 30 count 2 lap 435 yield 2.6 items 3357,3356 only Horde respawn 300 nodes "Liferoot" at 58.9,83.5 59.5,81.8 64.1,68.1 62.8,63.1 49.1,66.6 41.3,69.8 40.5,80.0 40.3,82.3
+  area Swamp of Sorrows "The Shifting Mire" near lvl 37 count 3 lap 443 yield 4.1 items 3357 only Horde respawn 300 nodes "Liferoot" at 12.7,62.8 60.0,48.6 69.6,29.1 31.8,35.7 23.4,43.2 15.2,56.3
+  area Dustwallow Marsh "The Den of Flame" lvl 42 count 7 lap 621 yield 5.2 items 3357,3358 only Horde respawn 300 nodes "Liferoot" at 43.4,74.0 48.7,58.1 42.2,47.7 37.5,49.0 36.0,50.9 32.5,64.6 32.9,72.8 34.3,73.1
+  area Desolace "Mannoroc Coven" lvl 37 count 2 lap 435 yield 2.6 items 3357,3356 only Horde respawn 300 nodes "Liferoot" at 58.9,83.5 59.5,81.8 64.1,68.1 62.8,63.1 49.1,66.6 41.3,69.8 40.5,80.0 40.3,82.3
   area Riverglades "Sunnyglade" near lvl 39 count 3 lap 315 yield 1.4 items 3356,3357 only Horde live respawn 300 nodes "Liferoot" at 42.3,52.4 52.7,41.3 52.9,39.1 37.8,38.9 40.2,51.0
-  area Ashenvale "Felfire Hill" lvl 25 count 5 lap 596 yield 2.4 items 2453,3357 only Horde respawn 300 nodes "Liferoot" at 91.3,86.7 90.6,77.3 82.9,57.4 78.7,57.3 77.9,61.0 77.9,63.1 78.5,70.6 81.7,80.7
-  area Ashenvale "Night Run" lvl 18 count 2 lap 362 yield 1.2 items 3355,3357 only Horde respawn 300 nodes "Liferoot" at 66.6,67.5 80.3,62.4 78.1,49.5 75.7,44.9 67.0,63.7
+  area Ashenvale "Felfire Hill" lvl 26 count 5 lap 596 yield 2.4 items 2453,3357 only Horde respawn 300 nodes "Liferoot" at 91.3,86.7 90.6,77.3 82.9,57.4 78.7,57.3 77.9,61.0 77.9,63.1 78.5,70.6 81.7,80.7
+  area Ashenvale "Night Run" lvl 25 count 2 lap 362 yield 1.2 items 3355,3357 only Horde respawn 300 nodes "Liferoot" at 66.6,67.5 80.3,62.4 78.1,49.5 75.7,44.9 67.0,63.7
   auction 3357 x36
 
 step Get 36 Stranglekelp
@@ -427,12 +395,12 @@ step Get 36 Stranglekelp
   area The Hinterlands "The Overlook Cliffs" near lvl 49 count 6 lap 331 yield 12.1 items 3820 only Alliance respawn 300 nodes "Stranglekelp" at 85.1,66.8 86.9,64.1 85.4,39.3 82.8,38.1 82.2,40.6 81.6,66.0
   area Westfall "Gold Coast Quarry" near lvl 10 count 2 lap 320 yield 4.5 items 3820 only Alliance respawn 300 nodes "Stranglekelp" at 25.2,46.1 30.3,18.5 27.3,11.1 21.7,15.4 19.3,23.8 20.2,41.9
   area Wetlands "Menethil Harbor" near lvl 20 count 3 lap 376 yield 5.2 items 3820 only Alliance respawn 300 nodes "Stranglekelp" at 6.2,69.1 15.2,62.8 12.7,44.5 9.6,41.3 7.2,41.3 6.0,42.4 2.5,48.4 1.7,52.4 4.7,66.1
-  area Darkshore "Auberdine" near lvl 10 count 3 lap 633 yield 4.7 items 3820 only Alliance respawn 300 nodes "Stranglekelp" at 36.3,55.9 38.7,49.8 40.8,33.0 41.6,20.5 35.5,26.1 30.6,33.2 29.7,54.6 31.3,55.2
+  area Darkshore "Auberdine" near lvl 12 count 3 lap 633 yield 4.7 items 3820 only Alliance respawn 300 nodes "Stranglekelp" at 36.3,55.9 38.7,49.8 40.8,33.0 41.6,20.5 35.5,26.1 30.6,33.2 29.7,54.6 31.3,55.2
   area Stranglethorn Vale "Gurubashi Arena" near lvl 30 count 11 lap 453 yield 20.8 items 3820 only Horde respawn 300 nodes "Stranglekelp" at 24.7,49.1 25.8,48.5 34.8,35.8 31.5,30.8 29.7,28.7 28.1,30.0 26.2,31.7 21.8,46.2
-  area The Hinterlands "The Overlook Cliffs" lvl 49 count 12 lap 541 yield 23.6 items 3820 only Horde respawn 300 nodes "Stranglekelp" at 80.6,90.8 82.3,90.2 87.4,62.7 85.4,39.3 83.5,36.0 82.9,38.1 82.4,40.5 77.7,73.9 77.0,90.7
-  area The Barrens "The Merchant Coast" near lvl 10 count 3 lap 401 yield 6.0 items 3820 only Horde respawn 300 nodes "Stranglekelp" at 68.1,50.6 69.8,50.3 69.9,49.0 69.7,47.6 67.2,38.9 63.6,41.3 62.9,43.5 65.9,48.7
-  area Ashenvale "The Zoram Strand" lvl 20 count 4 lap 650 yield 5.6 items 3820 only Horde respawn 300 nodes "Stranglekelp" at 10.4,32.6 18.7,28.7 19.2,19.4 16.5,15.1 4.9,11.3 5.2,15.9 6.9,30.5 8.4,31.8
-  area Silverpine Forest "Fenris Isle" lvl 10 count 2 lap 309 yield 0.2 items 765,785 only Horde respawn 300 nodes "Stranglekelp" at 64.5,38.2 66.6,37.9 68.5,31.5 69.6,7.4 64.4,4.8 64.1,4.7
+  area The Hinterlands "The Overlook Cliffs" lvl 49 count 6 lap 474 yield 12.1 items 3820 only Horde respawn 300 nodes "Stranglekelp" at 80.6,90.8 82.3,90.2 83.3,83.5 86.4,55.3 83.5,36.0 77.5,73.3 76.9,90.7
+  area The Barrens "The Merchant Coast" near lvl 10 count 2 lap 310 yield 4.1 items 3820 only Horde respawn 300 nodes "Stranglekelp" at 65.8,45.0 68.2,40.1 67.3,38.9 64.7,41.7 64.3,43.1
+  area Ashenvale "The Zoram Strand" lvl 20 count 4 lap 593 yield 5.7 items 3820 only Horde respawn 300 nodes "Stranglekelp" at 8.7,35.6 19.2,19.4 19.9,16.7 16.6,15.1 4.9,11.3 5.2,15.9 6.9,30.5
+  area Silverpine Forest "The Dead Field" near lvl 12 count 7 lap 560 yield 0.7 items 765,785 only Horde respawn 300 nodes "Stranglekelp" at 41.4,32.0 54.5,30.4 62.0,20.1 58.8,10.8 52.6,11.0 30.2,14.8 32.6,21.8 38.1,28.5
   auction 3820 x36
 
 step Buy Recipe: Nature Protection Potion · Alchemist Pestlezugg, Glyx Brewright or Logannas
@@ -469,19 +437,19 @@ step Get 26 Liferoot
   tip For 26 Nature Protection Potions.
   collect 3357 x26 gather Herbalism 150
   area Stranglethorn Vale "Kal'ai Ruins" near lvl 36 count 7 lap 586 yield 7.9 items 3357,3356 only Alliance respawn 300 nodes "Liferoot" at 36.6,27.7 39.5,25.8 41.4,22.3 43.9,16.3 41.8,10.1 36.7,9.3 33.4,10.8 31.8,17.2 31.3,19.6 33.5,24.4
-  area Wetlands "Ironbeard's Tomb" lvl 25 count 13 lap 688 yield 9.0 items 3357,3356 only Alliance respawn 300 nodes "Liferoot" at 37.5,42.2 45.0,36.2 46.1,34.9 47.2,25.0 44.0,19.7 36.9,15.8 34.3,15.0 31.6,18.2 27.5,30.5 30.9,36.8
   area Arathi Highlands "Witherbark Village" lvl 34 count 2 lap 312 yield 3.9 items 3357 only Alliance respawn 300 nodes "Liferoot" at 69.4,77.2 74.6,67.6 71.9,63.1 70.1,61.4 68.9,60.6 65.2,65.1 65.2,66.8 66.2,75.9
   area Dustwallow Marsh "Brackenwall Village" lvl 37 count 5 lap 489 yield 6.0 items 3357,3818 only Alliance respawn 300 nodes "Liferoot" at 46.0,29.8 48.8,28.6 49.6,26.7 51.9,18.8 49.6,16.1 43.9,10.4 39.6,13.4 36.4,15.9 35.9,18.5 37.0,25.9
-  area Wetlands "Thelgen Rock" near lvl 20 count 2 lap 310 yield 0.5 items 2453,3356 only Alliance respawn 300 nodes "Liferoot" at 60.4,80.3 62.7,79.7 66.3,74.4 67.6,67.0 65.1,61.7 47.9,73.9 54.1,79.9
-  area Ashenvale "Mystral Lake" lvl 18 count 2 lap 451 yield 0.6 items 2450,2453 only Alliance respawn 300 nodes "Liferoot" at 63.5,85.2 68.1,76.0 51.3,61.4 50.6,76.3
-  area Stranglethorn Vale "Mizjah Ruins" lvl 35 count 7 lap 651 yield 7.9 items 3357,3356 only Horde respawn 300 nodes "Liferoot" at 39.5,32.1 40.3,30.2 43.9,16.2 43.3,11.5 41.8,10.1 33.7,8.8 31.3,19.6 32.6,22.7 33.5,24.3
+  area Wetlands "Ironbeard's Tomb" lvl 25 count 6 lap 450 yield 5.5 items 3357,3356 only Alliance respawn 300 nodes "Liferoot" at 44.6,41.9 51.8,34.7 54.5,31.3 54.7,29.2 43.5,19.4 42.0,20.5 37.3,25.7 34.5,31.8
+  area Wetlands "Thelgen Rock" near lvl 21 count 2 lap 310 yield 0.5 items 2453,3356 only Alliance respawn 300 nodes "Liferoot" at 60.4,80.3 62.7,79.7 66.3,74.4 67.6,67.0 65.1,61.7 47.9,73.9 54.1,79.9
+  area Ashenvale "Mystral Lake" lvl 24 count 4 lap 480 yield 0.6 items 2453,3356 only Alliance respawn 300 nodes "Liferoot" at 61.8,79.4 63.4,73.8 58.3,63.8 55.4,61.0 53.9,60.0 49.7,58.7 45.4,61.1 45.8,64.3 47.5,72.2 57.2,79.0
+  area Stranglethorn Vale "Kal'ai Ruins" lvl 36 count 3 lap 313 yield 3.9 items 3357 only Horde respawn 300 nodes "Liferoot" at 35.6,25.4 36.8,24.6 37.4,23.2 34.6,20.2 32.8,20.9 31.3,22.4 30.4,23.8
   area Alterac Mountains "Chillwind Point" lvl 30 count 3 lap 313 yield 3.3 items 3357,3818 only Horde respawn 300 nodes "Liferoot" at 71.9,70.6 76.9,65.9 84.9,53.0 83.9,50.8 77.2,41.7 68.2,46.0
-  area Swamp of Sorrows "The Shifting Mire" near lvl 36 count 3 lap 443 yield 4.1 items 3357 only Horde respawn 300 nodes "Liferoot" at 12.7,62.8 60.0,48.6 69.6,29.1 31.8,35.7 23.4,43.2 15.2,56.3
-  area Dustwallow Marsh "The Den of Flame" lvl 40 count 7 lap 621 yield 5.2 items 3357,3358 only Horde respawn 300 nodes "Liferoot" at 43.4,74.0 48.7,58.1 42.2,47.7 37.5,49.0 36.0,50.9 32.5,64.6 32.9,72.8 34.3,73.1
-  area Desolace "Mannoroc Coven" lvl 30 count 2 lap 435 yield 2.6 items 3357,3356 only Horde respawn 300 nodes "Liferoot" at 58.9,83.5 59.5,81.8 64.1,68.1 62.8,63.1 49.1,66.6 41.3,69.8 40.5,80.0 40.3,82.3
+  area Swamp of Sorrows "The Shifting Mire" near lvl 37 count 3 lap 443 yield 4.1 items 3357 only Horde respawn 300 nodes "Liferoot" at 12.7,62.8 60.0,48.6 69.6,29.1 31.8,35.7 23.4,43.2 15.2,56.3
+  area Dustwallow Marsh "The Den of Flame" lvl 42 count 7 lap 621 yield 5.2 items 3357,3358 only Horde respawn 300 nodes "Liferoot" at 43.4,74.0 48.7,58.1 42.2,47.7 37.5,49.0 36.0,50.9 32.5,64.6 32.9,72.8 34.3,73.1
+  area Desolace "Mannoroc Coven" lvl 37 count 2 lap 435 yield 2.6 items 3357,3356 only Horde respawn 300 nodes "Liferoot" at 58.9,83.5 59.5,81.8 64.1,68.1 62.8,63.1 49.1,66.6 41.3,69.8 40.5,80.0 40.3,82.3
   area Riverglades "Sunnyglade" near lvl 39 count 3 lap 315 yield 1.4 items 3356,3357 only Horde live respawn 300 nodes "Liferoot" at 42.3,52.4 52.7,41.3 52.9,39.1 37.8,38.9 40.2,51.0
-  area Ashenvale "Felfire Hill" lvl 25 count 5 lap 596 yield 2.4 items 2453,3357 only Horde respawn 300 nodes "Liferoot" at 91.3,86.7 90.6,77.3 82.9,57.4 78.7,57.3 77.9,61.0 77.9,63.1 78.5,70.6 81.7,80.7
-  area Ashenvale "Night Run" lvl 18 count 2 lap 362 yield 1.2 items 3355,3357 only Horde respawn 300 nodes "Liferoot" at 66.6,67.5 80.3,62.4 78.1,49.5 75.7,44.9 67.0,63.7
+  area Ashenvale "Felfire Hill" lvl 26 count 5 lap 596 yield 2.4 items 2453,3357 only Horde respawn 300 nodes "Liferoot" at 91.3,86.7 90.6,77.3 82.9,57.4 78.7,57.3 77.9,61.0 77.9,63.1 78.5,70.6 81.7,80.7
+  area Ashenvale "Night Run" lvl 25 count 2 lap 362 yield 1.2 items 3355,3357 only Horde respawn 300 nodes "Liferoot" at 66.6,67.5 80.3,62.4 78.1,49.5 75.7,44.9 67.0,63.7
   auction 3357 x26
 
 step Get 26 Stranglekelp
@@ -491,12 +459,12 @@ step Get 26 Stranglekelp
   area The Hinterlands "The Overlook Cliffs" near lvl 49 count 6 lap 331 yield 12.1 items 3820 only Alliance respawn 300 nodes "Stranglekelp" at 85.1,66.8 86.9,64.1 85.4,39.3 82.8,38.1 82.2,40.6 81.6,66.0
   area Westfall "Gold Coast Quarry" near lvl 10 count 2 lap 320 yield 4.5 items 3820 only Alliance respawn 300 nodes "Stranglekelp" at 25.2,46.1 30.3,18.5 27.3,11.1 21.7,15.4 19.3,23.8 20.2,41.9
   area Wetlands "Menethil Harbor" near lvl 20 count 3 lap 376 yield 5.2 items 3820 only Alliance respawn 300 nodes "Stranglekelp" at 6.2,69.1 15.2,62.8 12.7,44.5 9.6,41.3 7.2,41.3 6.0,42.4 2.5,48.4 1.7,52.4 4.7,66.1
-  area Darkshore "Auberdine" near lvl 10 count 3 lap 633 yield 4.7 items 3820 only Alliance respawn 300 nodes "Stranglekelp" at 36.3,55.9 38.7,49.8 40.8,33.0 41.6,20.5 35.5,26.1 30.6,33.2 29.7,54.6 31.3,55.2
+  area Darkshore "Auberdine" near lvl 12 count 3 lap 633 yield 4.7 items 3820 only Alliance respawn 300 nodes "Stranglekelp" at 36.3,55.9 38.7,49.8 40.8,33.0 41.6,20.5 35.5,26.1 30.6,33.2 29.7,54.6 31.3,55.2
   area Stranglethorn Vale "Gurubashi Arena" near lvl 30 count 11 lap 453 yield 20.8 items 3820 only Horde respawn 300 nodes "Stranglekelp" at 24.7,49.1 25.8,48.5 34.8,35.8 31.5,30.8 29.7,28.7 28.1,30.0 26.2,31.7 21.8,46.2
-  area The Hinterlands "The Overlook Cliffs" lvl 49 count 12 lap 541 yield 23.6 items 3820 only Horde respawn 300 nodes "Stranglekelp" at 80.6,90.8 82.3,90.2 87.4,62.7 85.4,39.3 83.5,36.0 82.9,38.1 82.4,40.5 77.7,73.9 77.0,90.7
-  area The Barrens "The Merchant Coast" near lvl 10 count 3 lap 401 yield 6.0 items 3820 only Horde respawn 300 nodes "Stranglekelp" at 68.1,50.6 69.8,50.3 69.9,49.0 69.7,47.6 67.2,38.9 63.6,41.3 62.9,43.5 65.9,48.7
-  area Ashenvale "The Zoram Strand" lvl 20 count 4 lap 650 yield 5.6 items 3820 only Horde respawn 300 nodes "Stranglekelp" at 10.4,32.6 18.7,28.7 19.2,19.4 16.5,15.1 4.9,11.3 5.2,15.9 6.9,30.5 8.4,31.8
-  area Silverpine Forest "Fenris Isle" lvl 10 count 2 lap 309 yield 0.2 items 765,785 only Horde respawn 300 nodes "Stranglekelp" at 64.5,38.2 66.6,37.9 68.5,31.5 69.6,7.4 64.4,4.8 64.1,4.7
+  area The Hinterlands "The Overlook Cliffs" lvl 49 count 6 lap 474 yield 12.1 items 3820 only Horde respawn 300 nodes "Stranglekelp" at 80.6,90.8 82.3,90.2 83.3,83.5 86.4,55.3 83.5,36.0 77.5,73.3 76.9,90.7
+  area The Barrens "The Merchant Coast" near lvl 10 count 2 lap 310 yield 4.1 items 3820 only Horde respawn 300 nodes "Stranglekelp" at 65.8,45.0 68.2,40.1 67.3,38.9 64.7,41.7 64.3,43.1
+  area Ashenvale "The Zoram Strand" lvl 20 count 4 lap 593 yield 5.7 items 3820 only Horde respawn 300 nodes "Stranglekelp" at 8.7,35.6 19.2,19.4 19.9,16.7 16.6,15.1 4.9,11.3 5.2,15.9 6.9,30.5
+  area Silverpine Forest "The Dead Field" near lvl 12 count 7 lap 560 yield 0.7 items 765,785 only Horde respawn 300 nodes "Stranglekelp" at 41.4,32.0 54.5,30.4 62.0,20.1 58.8,10.8 52.6,11.0 30.2,14.8 32.6,21.8 38.1,28.5
   auction 3820 x26
 
 step Train Artisan Alchemy
@@ -517,25 +485,22 @@ section Alchemy 235-250
 step Get 15 Khadgar's Whisker
   tip For 15 Elixirs of Greater Intellect.
   collect 3358 x15 gather Herbalism 185
-  area The Hinterlands "The Creeping Ruin" lvl 46 count 4 lap 364 yield 3.5 items 3358,8831 respawn 300 nodes "Khadgar's Whisker" at 50.4,68.7 53.9,67.6 60.8,38.9 52.8,35.1 42.2,45.3
-  area Arathi Highlands "Circle of East Binding" lvl 32 count 6 lap 415 yield 3.8 items 3358,3355 only Alliance respawn 300 nodes "Khadgar's Whisker" at 58.9,46.3 64.7,45.1 68.8,41.2 67.9,25.4 64.1,24.8 50.7,30.7 48.5,32.4 47.9,33.9 47.7,36.0 47.6,40.2
-  area Feralas "Lower Wilds" lvl 41 count 3 lap 313 yield 2.5 items 3358,8838 only Alliance respawn 300 nodes "Khadgar's Whisker" at 86.8,46.4 86.6,37.9 85.3,36.4 81.9,35.0 80.6,37.9 81.3,45.3 82.8,46.2
-  area Stranglethorn Vale "Kurzen's Compound" lvl 33 count 7 lap 731 yield 5.7 items 3358 respawn 300 nodes "Khadgar's Whisker" at 36.3,25.0 46.7,17.3 47.5,16.6 49.0,14.1 47.7,9.7 31.4,7.5 29.5,9.2 27.3,15.1 29.3,20.3
-  area Riverglades "Turner's Logging Camp" lvl 38 count 5 lap 328 yield 2.4 items 3821,3358 only Alliance live respawn 300 nodes "Khadgar's Whisker" at 38.3,76.6 40.4,75.0 40.8,57.6 40.4,56.6 35.0,47.4 34.5,47.9 36.3,65.8
-  area Dustwallow Marsh "The Den of Flame" lvl 40 count 7 lap 694 yield 4.2 items 3357,3358 only Alliance respawn 300 nodes "Khadgar's Whisker" at 34.3,73.2 36.8,71.2 47.1,62.2 48.7,58.0 46.7,55.8 40.4,49.3 33.0,52.5 25.7,59.6 25.9,62.1 33.0,72.8
-  area Swamp of Sorrows "The Shifting Mire" lvl 36 count 6 lap 541 yield 2.9 items 3821,3358 only Alliance respawn 300 nodes "Khadgar's Whisker" at 9.3,67.3 21.3,64.3 24.6,61.1 49.9,25.5 9.6,27.2 8.1,27.4
-  area Alterac Mountains "Misty Shore" lvl 35 count 9 lap 802 yield 4.2 items 3821,3358 only Alliance respawn 300 nodes "Khadgar's Whisker" at 53.6,54.1 59.0,49.4 63.7,37.1 53.4,17.2 51.7,15.9 29.5,4.5 22.7,46.1 26.3,49.7
-  area Hillsbrad Foothills "Hillsbrad Fields" near lvl 21 count 3 lap 505 yield 0.6 items 3356 only Alliance respawn 300 nodes "Khadgar's Whisker" at 33.8,62.3 46.2,57.2 51.8,32.8 47.7,28.6 26.8,19.4 20.8,18.5 19.5,53.1 22.8,56.6 33.2,62.3
-  area Dustwallow Marsh "Witch Hill" lvl 35 count 2 lap 309 yield 0.8 items 3357,3358 respawn 300 nodes "Khadgar's Whisker" at 58.3,37.4 59.2,30.8 58.8,28.8 55.3,20.3 51.2,16.7 47.8,28.0 53.9,34.4
-  area Arathi Highlands "Witherbark Village" lvl 34 count 12 lap 830 yield 8.7 items 3358 only Horde respawn 300 nodes "Khadgar's Whisker" at 69.5,77.2 73.1,66.7 77.2,31.5 76.2,26.9 70.9,24.5 67.2,24.9 53.5,58.0 54.1,65.0 55.5,76.0 58.6,76.6
+  area Arathi Highlands "Witherbark Village" lvl 34 count 3 lap 317 yield 3.4 items 3358,3357 only Alliance respawn 300 nodes "Khadgar's Whisker" at 69.3,77.2 74.6,67.4 72.6,62.4 71.2,60.8 70.0,61.4 64.5,70.2 63.5,72.1 66.1,75.8
+  area Feralas "Frayfeather Highlands" lvl 45 count 3 lap 368 yield 3.2 items 3358,3821 only Alliance respawn 300 nodes "Khadgar's Whisker" at 56.7,75.8 59.4,75.0 61.7,65.8 57.8,58.8 57.6,58.5 56.8,58.4 54.4,60.6 53.2,64.5 52.6,67.7 53.6,74.4
+  area Stranglethorn Vale "Kurzen's Compound" lvl 35 count 7 lap 731 yield 5.7 items 3358 respawn 300 nodes "Khadgar's Whisker" at 36.3,25.0 46.7,17.3 47.5,16.6 49.0,14.1 47.7,9.7 31.4,7.5 29.5,9.2 27.3,15.1 29.3,20.3
+  area Badlands "The Dustbowl" lvl 39 count 4 lap 321 yield 2.5 items 3358 only Alliance respawn 300 nodes "Khadgar's Whisker" at 24.5,60.5 27.6,59.5 31.2,56.1 36.7,37.6 15.1,32.8 11.8,37.0 17.1,54.2
+  area Hillsbrad Foothills "Hillsbrad Fields" near lvl 24 count 3 lap 505 yield 0.6 items 3356 only Alliance respawn 300 nodes "Khadgar's Whisker" at 33.8,62.3 46.2,57.2 51.8,32.8 47.7,28.6 26.8,19.4 20.8,18.5 19.5,53.1 22.8,56.6 33.2,62.3
+  area Dustwallow Marsh "Witch Hill" lvl 36 count 2 lap 309 yield 0.8 items 3357,3358 respawn 300 nodes "Khadgar's Whisker" at 58.3,37.4 59.2,30.8 58.8,28.8 55.3,20.3 51.2,16.7 47.8,28.0 53.9,34.4
+  area The Hinterlands "The Altar of Zul" lvl 47 count 5 lap 450 yield 4.1 items 3358,3821 only Horde respawn 300 nodes "Khadgar's Whisker" at 45.5,70.2 62.4,52.2 60.8,38.9 52.2,37.5 42.3,45.0 38.5,52.3 40.8,65.0
   area Feralas "Lower Wilds" lvl 40 count 5 lap 590 yield 4.7 items 3358,3821 only Horde respawn 300 nodes "Khadgar's Whisker" at 79.4,49.5 85.8,45.1 85.5,36.9 77.1,29.6 74.4,30.0 70.9,36.6 70.2,39.9
+  area Badlands "Apocryphan's Rest" near lvl 40 count 7 lap 505 yield 3.7 items 3358,3356 only Horde respawn 300 nodes "Khadgar's Whisker" at 11.8,83.2 31.8,71.3 36.5,37.4 15.4,32.5 12.1,36.6 8.3,70.1
   area Hillsbrad Foothills "Darrow Hill" lvl 20 count 2 lap 352 yield 0.6 items 3356,3821 only Horde respawn 300 nodes "Khadgar's Whisker" at 50.5,34.4 76.0,19.9 73.4,14.6 66.3,5.3 58.4,1.3 50.9,4.2 46.2,30.2 47.9,33.0
   auction 3358 x15
 
 step Get 15 Blindweed
   tip For 15 Elixirs of Greater Intellect.
   collect 8839 x15 gather Herbalism 260
-  area Un'Goro Crater "Lakkari Tar Pits" lvl 51 count 3 lap 339 yield 1.8 items 13464,8839 respawn 300 nodes "Blindweed" at 44.2,37.5 52.7,35.5 60.8,30.8 61.4,20.2 56.8,8.9 51.4,16.2 46.4,28.1
+  area Un'Goro Crater "Lakkari Tar Pits" lvl 53 count 3 lap 339 yield 1.8 items 13464,8839 respawn 300 nodes "Blindweed" at 44.2,37.5 52.7,35.5 60.8,30.8 61.4,20.2 56.8,8.9 51.4,16.2 46.4,28.1
   auction 8839 x15
 
 step Learn Elixir of Greater Intellect
@@ -562,25 +527,22 @@ section Alchemy 260-265
 step Get 10 Khadgar's Whisker
   tip For 10 Elixirs of Greater Intellect.
   collect 3358 x10 gather Herbalism 185
-  area The Hinterlands "The Creeping Ruin" lvl 46 count 4 lap 364 yield 3.5 items 3358,8831 respawn 300 nodes "Khadgar's Whisker" at 50.4,68.7 53.9,67.6 60.8,38.9 52.8,35.1 42.2,45.3
-  area Arathi Highlands "Circle of East Binding" lvl 32 count 6 lap 415 yield 3.8 items 3358,3355 only Alliance respawn 300 nodes "Khadgar's Whisker" at 58.9,46.3 64.7,45.1 68.8,41.2 67.9,25.4 64.1,24.8 50.7,30.7 48.5,32.4 47.9,33.9 47.7,36.0 47.6,40.2
-  area Feralas "Lower Wilds" lvl 41 count 3 lap 313 yield 2.5 items 3358,8838 only Alliance respawn 300 nodes "Khadgar's Whisker" at 86.8,46.4 86.6,37.9 85.3,36.4 81.9,35.0 80.6,37.9 81.3,45.3 82.8,46.2
-  area Stranglethorn Vale "Kurzen's Compound" lvl 33 count 7 lap 731 yield 5.7 items 3358 respawn 300 nodes "Khadgar's Whisker" at 36.3,25.0 46.7,17.3 47.5,16.6 49.0,14.1 47.7,9.7 31.4,7.5 29.5,9.2 27.3,15.1 29.3,20.3
-  area Riverglades "Turner's Logging Camp" lvl 38 count 5 lap 328 yield 2.4 items 3821,3358 only Alliance live respawn 300 nodes "Khadgar's Whisker" at 38.3,76.6 40.4,75.0 40.8,57.6 40.4,56.6 35.0,47.4 34.5,47.9 36.3,65.8
-  area Dustwallow Marsh "The Den of Flame" lvl 40 count 7 lap 694 yield 4.2 items 3357,3358 only Alliance respawn 300 nodes "Khadgar's Whisker" at 34.3,73.2 36.8,71.2 47.1,62.2 48.7,58.0 46.7,55.8 40.4,49.3 33.0,52.5 25.7,59.6 25.9,62.1 33.0,72.8
-  area Swamp of Sorrows "The Shifting Mire" lvl 36 count 6 lap 541 yield 2.9 items 3821,3358 only Alliance respawn 300 nodes "Khadgar's Whisker" at 9.3,67.3 21.3,64.3 24.6,61.1 49.9,25.5 9.6,27.2 8.1,27.4
-  area Alterac Mountains "Misty Shore" lvl 35 count 9 lap 802 yield 4.2 items 3821,3358 only Alliance respawn 300 nodes "Khadgar's Whisker" at 53.6,54.1 59.0,49.4 63.7,37.1 53.4,17.2 51.7,15.9 29.5,4.5 22.7,46.1 26.3,49.7
-  area Hillsbrad Foothills "Hillsbrad Fields" near lvl 21 count 3 lap 505 yield 0.6 items 3356 only Alliance respawn 300 nodes "Khadgar's Whisker" at 33.8,62.3 46.2,57.2 51.8,32.8 47.7,28.6 26.8,19.4 20.8,18.5 19.5,53.1 22.8,56.6 33.2,62.3
-  area Dustwallow Marsh "Witch Hill" lvl 35 count 2 lap 309 yield 0.8 items 3357,3358 respawn 300 nodes "Khadgar's Whisker" at 58.3,37.4 59.2,30.8 58.8,28.8 55.3,20.3 51.2,16.7 47.8,28.0 53.9,34.4
-  area Arathi Highlands "Witherbark Village" lvl 34 count 12 lap 830 yield 8.7 items 3358 only Horde respawn 300 nodes "Khadgar's Whisker" at 69.5,77.2 73.1,66.7 77.2,31.5 76.2,26.9 70.9,24.5 67.2,24.9 53.5,58.0 54.1,65.0 55.5,76.0 58.6,76.6
+  area Arathi Highlands "Witherbark Village" lvl 34 count 3 lap 317 yield 3.4 items 3358,3357 only Alliance respawn 300 nodes "Khadgar's Whisker" at 69.3,77.2 74.6,67.4 72.6,62.4 71.2,60.8 70.0,61.4 64.5,70.2 63.5,72.1 66.1,75.8
+  area Feralas "Frayfeather Highlands" lvl 45 count 3 lap 368 yield 3.2 items 3358,3821 only Alliance respawn 300 nodes "Khadgar's Whisker" at 56.7,75.8 59.4,75.0 61.7,65.8 57.8,58.8 57.6,58.5 56.8,58.4 54.4,60.6 53.2,64.5 52.6,67.7 53.6,74.4
+  area Stranglethorn Vale "Kurzen's Compound" lvl 35 count 7 lap 731 yield 5.7 items 3358 respawn 300 nodes "Khadgar's Whisker" at 36.3,25.0 46.7,17.3 47.5,16.6 49.0,14.1 47.7,9.7 31.4,7.5 29.5,9.2 27.3,15.1 29.3,20.3
+  area Badlands "The Dustbowl" lvl 39 count 4 lap 321 yield 2.5 items 3358 only Alliance respawn 300 nodes "Khadgar's Whisker" at 24.5,60.5 27.6,59.5 31.2,56.1 36.7,37.6 15.1,32.8 11.8,37.0 17.1,54.2
+  area Hillsbrad Foothills "Hillsbrad Fields" near lvl 24 count 3 lap 505 yield 0.6 items 3356 only Alliance respawn 300 nodes "Khadgar's Whisker" at 33.8,62.3 46.2,57.2 51.8,32.8 47.7,28.6 26.8,19.4 20.8,18.5 19.5,53.1 22.8,56.6 33.2,62.3
+  area Dustwallow Marsh "Witch Hill" lvl 36 count 2 lap 309 yield 0.8 items 3357,3358 respawn 300 nodes "Khadgar's Whisker" at 58.3,37.4 59.2,30.8 58.8,28.8 55.3,20.3 51.2,16.7 47.8,28.0 53.9,34.4
+  area The Hinterlands "The Altar of Zul" lvl 47 count 5 lap 450 yield 4.1 items 3358,3821 only Horde respawn 300 nodes "Khadgar's Whisker" at 45.5,70.2 62.4,52.2 60.8,38.9 52.2,37.5 42.3,45.0 38.5,52.3 40.8,65.0
   area Feralas "Lower Wilds" lvl 40 count 5 lap 590 yield 4.7 items 3358,3821 only Horde respawn 300 nodes "Khadgar's Whisker" at 79.4,49.5 85.8,45.1 85.5,36.9 77.1,29.6 74.4,30.0 70.9,36.6 70.2,39.9
+  area Badlands "Apocryphan's Rest" near lvl 40 count 7 lap 505 yield 3.7 items 3358,3356 only Horde respawn 300 nodes "Khadgar's Whisker" at 11.8,83.2 31.8,71.3 36.5,37.4 15.4,32.5 12.1,36.6 8.3,70.1
   area Hillsbrad Foothills "Darrow Hill" lvl 20 count 2 lap 352 yield 0.6 items 3356,3821 only Horde respawn 300 nodes "Khadgar's Whisker" at 50.5,34.4 76.0,19.9 73.4,14.6 66.3,5.3 58.4,1.3 50.9,4.2 46.2,30.2 47.9,33.0
   auction 3358 x10
 
 step Get 10 Blindweed
   tip For 10 Elixirs of Greater Intellect.
   collect 8839 x10 gather Herbalism 260
-  area Un'Goro Crater "Lakkari Tar Pits" lvl 51 count 3 lap 339 yield 1.8 items 13464,8839 respawn 300 nodes "Blindweed" at 44.2,37.5 52.7,35.5 60.8,30.8 61.4,20.2 56.8,8.9 51.4,16.2 46.4,28.1
+  area Un'Goro Crater "Lakkari Tar Pits" lvl 53 count 3 lap 339 yield 1.8 items 13464,8839 respawn 300 nodes "Blindweed" at 44.2,37.5 52.7,35.5 60.8,30.8 61.4,20.2 56.8,8.9 51.4,16.2 46.4,28.1
   auction 8839 x10
 
 step Learn Elixir of Greater Intellect
@@ -595,17 +557,18 @@ section Alchemy 265-300
 
 step Get 44 Sungrass
   tip For 44 Elixirs of Greater Defense.
-  collect 8838 x44 gather Herbalism 260
+  collect 8838 x44 gather Herbalism 230
   area The Hinterlands "Agol'watha" lvl 50 count 14 lap 582 yield 16.9 items 8838 only Alliance respawn 300 nodes "Sungrass" at 70.2,60.9 71.9,54.4 70.6,48.2 68.7,45.7 59.8,39.8 57.2,38.8 50.3,39.6 50.5,58.3
   area Feralas "The Writhing Deep" lvl 44 count 5 lap 396 yield 5.6 items 8838,3358 only Alliance respawn 300 nodes "Sungrass" at 76.4,64.4 77.3,53.2 69.7,50.8 67.9,53.9 68.2,56.9 68.6,60.3 69.6,62.7
-  area Azshara "Shadowsong Shrine" lvl 49 count 4 lap 436 yield 3.1 items 8838,8831 only Alliance respawn 300 nodes "Sungrass" at 37.9,84.4 34.1,78.0 14.5,73.1 13.0,73.0 13.0,81.1
   area Un'Goro Crater "The Slithering Scar" lvl 51 count 4 lap 405 yield 2.6 items 8838,13464 respawn 300 nodes "Sungrass" at 52.4,84.6 55.7,84.2 61.5,80.9 65.1,76.6 61.4,69.2 52.8,57.4 43.0,69.1 41.9,71.6 44.2,78.8
-  area The Hinterlands "Hiri'watha" near lvl 40 count 2 lap 308 yield 1.6 items 8838,3821 respawn 300 nodes "Sungrass" at 27.1,68.4 29.1,66.3 36.3,57.0 41.5,49.1
-  area Feralas "Gordunni Outpost" lvl 40 count 2 lap 308 yield 1.5 items 8838,3821 only Alliance respawn 300 nodes "Sungrass" at 69.5,42.1 71.4,40.6 77.5,29.8 74.8,29.9 70.0,38.7
+  area Azshara "Legashi Encampment" lvl 52 count 4 lap 565 yield 3.1 items 13464,8838 only Alliance respawn 300 nodes "Sungrass" at 42.4,40.6 52.3,37.4 59.2,27.1 60.4,19.0 53.1,16.0 42.4,20.1 39.8,33.1 41.2,37.9
+  area The Hinterlands "Hiri'watha" near lvl 42 count 4 lap 320 yield 4.0 items 8838,8831 only Alliance respawn 300 nodes "Sungrass" at 28.1,68.6 31.6,67.6 21.7,51.5 17.6,50.2 17.7,53.7
+  area Feralas "Lower Wilds" lvl 40 count 2 lap 308 yield 1.1 items 3358,8838 only Alliance respawn 300 nodes "Sungrass" at 83.1,46.2 85.5,36.7 82.2,35.0 77.7,35.0 77.6,35.8 81.6,45.4
   area The Hinterlands "Shaol'watha" lvl 47 count 9 lap 410 yield 14.5 items 8838 only Horde respawn 300 nodes "Sungrass" at 72.4,65.6 79.0,51.0 78.7,48.6 61.9,44.1 58.2,48.6 57.3,52.1 61.7,57.0 68.4,63.0
   area Feralas "Camp Mojache" near lvl 41 count 4 lap 318 yield 4.8 items 8838,3358 only Horde respawn 300 nodes "Sungrass" at 70.4,45.5 80.4,39.1 78.4,35.9 72.8,34.5 71.0,36.3 70.0,38.1 69.4,41.8 69.4,44.2
   area Azshara "Shadowsong Shrine" lvl 49 count 3 lap 318 yield 2.5 items 8838,8831 only Horde respawn 300 nodes "Sungrass" at 35.4,83.5 34.1,78.0 19.6,76.4 15.6,79.8
-  area Feralas "The Writhing Deep" lvl 40 count 4 lap 506 yield 4.5 items 8838,3358 only Horde respawn 300 nodes "Sungrass" at 70.6,62.0 72.9,58.5 75.3,54.4 77.0,39.6 76.0,38.0 72.9,34.5 71.3,36.2 70.3,37.7 68.0,42.7 69.7,60.6
+  area Feralas "Lower Wilds" lvl 40 count 3 lap 313 yield 1.1 items 3358,3821 only Horde respawn 300 nodes "Sungrass" at 79.1,49.4 85.8,45.1 85.4,36.5 81.1,34.4
+  area The Hinterlands "Hiri'watha" lvl 42 count 4 lap 318 yield 3.2 items 8838,8831 only Horde respawn 300 nodes "Sungrass" at 27.8,68.8 30.3,66.3 32.1,63.7 31.9,57.9 22.0,56.9
   auction 8838 x44
 
 step Buy Recipe: Elixir of Superior Defense · Soolie Berryfizz

@@ -34,320 +34,319 @@ return {
 	-- {skill:186} Mining
 	["Mine Chunk of Amber and Copper until {skill:186} 65"] = "",
 
-	-- Step 7: Mine 198 Rough Stone
+	-- Step 7: Train Journeyman Mining
+	-- {skill:186} Mining
+	["Train Journeyman {skill:186}"] = "",
+
+	-- Step 8: Learn Smelt Bronze
+	-- {spell:2659} Smelt Bronze
+	["Learn {spell:2659}"] = "",
+
+	-- Step 9: Learn Smelt Tin
+	-- {spell:3304} Smelt Tin
+	["Learn {spell:3304}"] = "",
+
+	-- Step 10: Mine Copper and Tin until Mining 125
+	-- {skill:186} Mining
+	["Mine Copper and Tin until {skill:186} 125"] = "",
+
+	-- Step 11: Mine 198 Rough Stone
 	-- {item:2835} Rough Stone
 	["Mine 198 {item:2835}"] = "",
 	["For the crafts to 75."] = "",
 
-	-- Step 8: Craft 30 Rough Sharpening Stones until 25
+	-- Step 12: Craft 30 Rough Sharpening Stones until 25
 	-- plural, as words: Rough Sharpening Stones = {spell:2660} Rough Sharpening Stone
 	["Craft 30 Rough Sharpening Stones until 25"] = "",
 
-	-- Step 9: Learn Rough Grinding Stone
+	-- Step 13: Learn Rough Grinding Stone
 	-- {spell:3320} Rough Grinding Stone
 	["Learn {spell:3320}"] = "",
 
-	-- Step 10: Train Journeyman Mining
-	-- {skill:186} Mining
-	["Train Journeyman {skill:186}"] = "",
-
-	-- Step 11: Learn Smelt Bronze
-	-- {spell:2659} Smelt Bronze
-	["Learn {spell:2659}"] = "",
-
-	-- Step 12: Learn Smelt Tin
-	-- {spell:3304} Smelt Tin
-	["Learn {spell:3304}"] = "",
-
-	-- Step 13: Craft 84 Rough Grinding Stones until 75
-	-- plural, as words: Rough Grinding Stones = {spell:3320} Rough Grinding Stone
-	["Craft 84 Rough Grinding Stones until 75"] = "",
-
-	-- Step 14: Mine Copper and Tin until Mining 125
-	-- {skill:186} Mining
-	["Mine Copper and Tin until {skill:186} 125"] = "",
-
-	-- Step 15: Train Expert Mining
+	-- Step 14: Train Expert Mining
 	-- {skill:186} Mining
 	["Train Expert {skill:186}"] = "",
 
-	-- Step 16: Learn Smelt Iron
+	-- Step 15: Learn Smelt Iron
 	-- {spell:3307} Smelt Iron
 	["Learn {spell:3307}"] = "",
+
+	-- Step 16: Craft 84 Rough Grinding Stones until 75
+	-- plural, as words: Rough Grinding Stones = {spell:3320} Rough Grinding Stone
+	["Craft 84 Rough Grinding Stones until 75"] = "",
 
 	-- Step 17: Mine Tin, Silver and Iron until Mining 155
 	-- {skill:186} Mining
 	["Mine Tin, Silver and Iron until {skill:186} 155"] = "",
 
-	-- Step 18: Mine 120 Coarse Stone
+	-- Step 18: Mine Tin, Silver and Iron until Mining 175
+	-- {skill:186} Mining
+	["Mine Tin, Silver and Iron until {skill:186} 175"] = "",
+
+	-- Step 19: Mine 120 Coarse Stone
 	-- {item:2836} Coarse Stone
 	["Mine 120 {item:2836}"] = "",
 	-- plural, as words: Coarse Grinding Stones = {spell:3326} Coarse Grinding Stone
 	["For 60 Coarse Grinding Stones."] = "",
 
-	-- Step 19: Train Journeyman Blacksmithing
+	-- Step 20: Train Journeyman Blacksmithing
 	-- {skill:164} Blacksmithing
 	["Train Journeyman {skill:164}"] = "",
 
-	-- Step 20: Learn Smelt Gold
+	-- Step 21: Learn Smelt Gold
 	-- {spell:3308} Smelt Gold
 	["Learn {spell:3308}"] = "",
 
-	-- Step 21: Learn Coarse Grinding Stone
+	-- Step 22: Learn Coarse Grinding Stone
 	-- {spell:3326} Coarse Grinding Stone
 	["Learn {spell:3326}"] = "",
 
-	-- Step 22: Craft 60 Coarse Grinding Stones · keep them for the bracers and gauntlets
+	-- Step 23: Craft 60 Coarse Grinding Stones · keep them for the bracers and gauntlets
 	-- plural, as words: Coarse Grinding Stones = {spell:3326} Coarse Grinding Stone
 	["Craft 60 Coarse Grinding Stones · keep them for the bracers and gauntlets"] = "",
 	-- {skill:164} Blacksmithing
 	["They take {skill:164} to about 84."] = "",
 
-	-- Step 23: Mine 46 Copper Ore and 46 Tin Ore
+	-- Step 24: Mine 46 Copper Ore and 46 Tin Ore
 	-- {item:2770} Copper Ore · {item:2771} Tin Ore
 	["Mine 46 {item:2770} and 46 {item:2771}"] = "",
 	["For the crafts to 100."] = "",
 
-	-- Step 24: Learn Smelt Tin
+	-- Step 25: Learn Smelt Tin
 	-- {skill:186} Mining
 	["Taught at {skill:186} 65, earlier in the guide."] = "",
 
-	-- Step 26: Go to a forge
+	-- Step 27: Go to a forge
 	["Go to a forge"] = "",
 	["Smelting needs a forge."] = "",
 	["Forge"] = "",
 
-	-- Step 27: Smelt 46 Copper Bars · Professions tab (K by default)
+	-- Step 28: Smelt 46 Copper Bars · Professions tab (K by default)
 	-- plural, as words: Copper Bars = {item:2840} Copper Bar
 	["Smelt 46 Copper Bars · Professions tab (K by default)"] = "",
 
-	-- Step 28: Smelt 46 Tin Bars · Professions tab (K by default)
+	-- Step 29: Smelt 46 Tin Bars · Professions tab (K by default)
 	-- plural, as words: Tin Bars = {item:3576} Tin Bar
 	["Smelt 46 Tin Bars · Professions tab (K by default)"] = "",
 
-	-- Step 29: Smelt 46 Bronze Bars · Professions tab (K by default)
+	-- Step 30: Smelt 46 Bronze Bars · Professions tab (K by default)
 	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
 	["Smelt 46 Bronze Bars · Professions tab (K by default)"] = "",
 
-	-- Step 30: Learn Rough Bronze Leggings
+	-- Step 31: Learn Rough Bronze Leggings
 	-- {spell:2668} Rough Bronze Leggings
 	["Learn {spell:2668}"] = "",
 
-	-- Step 31: Go to an anvil
+	-- Step 32: Go to an anvil
 	["Go to an anvil"] = "",
 	["Anvil"] = "",
 
-	-- Step 32: Craft 11 Rough Bronze Leggings until 95
+	-- Step 33: Craft 11 Rough Bronze Leggings until 95
 	-- {spell:2668} Rough Bronze Leggings
 	["Craft 11 {spell:2668} until 95"] = "",
 	["These carry on from wherever the stones left you."] = "",
 
-	-- Step 33: Learn Patterned Bronze Bracers
+	-- Step 34: Learn Patterned Bronze Bracers
 	-- {spell:2672} Patterned Bronze Bracers
 	["Learn {spell:2672}"] = "",
 
-	-- Step 35: Craft 5 Patterned Bronze Bracers until 100
+	-- Step 36: Craft 5 Patterned Bronze Bracers until 100
 	-- {spell:2672} Patterned Bronze Bracers
 	["Craft 5 {spell:2672} until 100"] = "",
 
-	-- Step 36: Mine Tin, Silver and Iron until Mining 175
+	-- Step 37: Mine Iron, Gold and Mithril until Mining 200
 	-- {skill:186} Mining
-	["Mine Tin, Silver and Iron until {skill:186} 175"] = "",
+	["Mine Iron, Gold and Mithril until {skill:186} 200"] = "",
 
-	-- Step 37: Mine 90 Heavy Stone
+	-- Step 38: Train Artisan Mining
+	-- {skill:186} Mining
+	["Train Artisan {skill:186}"] = "",
+
+	-- Step 39: Mine 90 Heavy Stone
 	-- {item:2838} Heavy Stone
 	["Mine 90 {item:2838}"] = "",
 	-- plural, as words: Heavy Grinding Stones = {spell:3337} Heavy Grinding Stone
 	["For 30 Heavy Grinding Stones."] = "",
 
-	-- Step 38: Learn Heavy Grinding Stone
+	-- Step 40: Learn Heavy Grinding Stone
 	-- {spell:3337} Heavy Grinding Stone
 	["Learn {spell:3337}"] = "",
 
-	-- Step 39: Craft 30 Heavy Grinding Stones · keep them for the bracers at 185
+	-- Step 41: Craft 30 Heavy Grinding Stones · keep them for the bracers at 185
 	-- plural, as words: Heavy Grinding Stones = {spell:3337} Heavy Grinding Stone
 	["Craft 30 Heavy Grinding Stones · keep them for the bracers at 185"] = "",
 	-- {skill:164} Blacksmithing
 	["They take {skill:164} to about 115."] = "",
 
-	-- Step 40: Mine 25 Copper Ore and 25 Tin Ore
+	-- Step 42: Mine 25 Copper Ore and 25 Tin Ore
 	-- {item:2770} Copper Ore · {item:2771} Tin Ore
 	["Mine 25 {item:2770} and 25 {item:2771}"] = "",
 	-- {spell:2672} Patterned Bronze Bracers
 	["For 10 {spell:2672}."] = "",
 
-	-- Step 44: Smelt 25 Copper Bars · Professions tab (K by default)
+	-- Step 46: Smelt 25 Copper Bars · Professions tab (K by default)
 	-- plural, as words: Copper Bars = {item:2840} Copper Bar
 	["Smelt 25 Copper Bars · Professions tab (K by default)"] = "",
 
-	-- Step 45: Smelt 25 Tin Bars · Professions tab (K by default)
+	-- Step 47: Smelt 25 Tin Bars · Professions tab (K by default)
 	-- plural, as words: Tin Bars = {item:3576} Tin Bar
 	["Smelt 25 Tin Bars · Professions tab (K by default)"] = "",
 
-	-- Step 46: Smelt 25 Bronze Bars · Professions tab (K by default)
+	-- Step 48: Smelt 25 Bronze Bars · Professions tab (K by default)
 	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
 	["Smelt 25 Bronze Bars · Professions tab (K by default)"] = "",
 
-	-- Step 47: Learn Patterned Bronze Bracers
+	-- Step 49: Learn Patterned Bronze Bracers
 	["Taught at 95, earlier in the guide."] = "",
 
-	-- Step 49: Craft 10 Patterned Bronze Bracers until 125
+	-- Step 51: Craft 10 Patterned Bronze Bracers until 125
 	-- {spell:2672} Patterned Bronze Bracers
 	["Craft 10 {spell:2672} until 125"] = "",
 
-	-- Step 50: Mine 60 Copper Ore and 60 Tin Ore
+	-- Step 52: Mine 60 Copper Ore and 60 Tin Ore
 	-- {item:2770} Copper Ore · {item:2771} Tin Ore
 	["Mine 60 {item:2770} and 60 {item:2771}"] = "",
 	-- {spell:3333} Silvered Bronze Gauntlets
 	["For 15 {spell:3333}."] = "",
 
-	-- Step 54: Smelt 60 Copper Bars · Professions tab (K by default)
+	-- Step 56: Smelt 60 Copper Bars · Professions tab (K by default)
 	-- plural, as words: Copper Bars = {item:2840} Copper Bar
 	["Smelt 60 Copper Bars · Professions tab (K by default)"] = "",
 
-	-- Step 55: Smelt 60 Tin Bars · Professions tab (K by default)
+	-- Step 57: Smelt 60 Tin Bars · Professions tab (K by default)
 	-- plural, as words: Tin Bars = {item:3576} Tin Bar
 	["Smelt 60 Tin Bars · Professions tab (K by default)"] = "",
 
-	-- Step 56: Smelt 60 Bronze Bars · Professions tab (K by default)
+	-- Step 58: Smelt 60 Bronze Bars · Professions tab (K by default)
 	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
 	["Smelt 60 Bronze Bars · Professions tab (K by default)"] = "",
 
-	-- Step 57: Get 15 Silver Bars
+	-- Step 59: Get 15 Silver Bars
 	-- plural, as words: Silver Bars = {item:2842} Silver Bar
 	["Get 15 Silver Bars"] = "",
 
-	-- Step 58: Learn Silvered Bronze Gauntlets
+	-- Step 60: Learn Silvered Bronze Gauntlets
 	-- {spell:3333} Silvered Bronze Gauntlets
 	["Learn {spell:3333}"] = "",
 
-	-- Step 60: Craft 15 Silvered Bronze Gauntlets until 140
+	-- Step 62: Craft 15 Silvered Bronze Gauntlets until 140
 	-- {spell:3333} Silvered Bronze Gauntlets
 	["Craft 15 {spell:3333} until 140"] = "",
 	-- {item:2842} Silver Bar
 	-- plural, as words: Bronze Warhammers = {item:7956} Bronze Warhammer
 	["{item:2842} dear? 15 Bronze Warhammers reach 140 too."] = "",
 
-	-- Step 61: Buy 40 Green Dye
+	-- Step 63: Buy 40 Green Dye
 	-- {item:2605} Green Dye
 	["Buy 40 {item:2605}"] = "",
 	-- {spell:3501} Green Iron Bracers
 	["For 40 {spell:3501}."] = "",
 
-	-- Step 62: Mine 240 Iron Ore
+	-- Step 64: Mine Iron, Gold and Mithril until Mining 230
+	-- {skill:186} Mining
+	["Mine Iron, Gold and Mithril until {skill:186} 230"] = "",
+
+	-- Step 65: Mine 240 Iron Ore
 	-- {item:2772} Iron Ore
 	["Mine 240 {item:2772}"] = "",
 
-	-- Step 63: Learn Smelt Iron
+	-- Step 66: Learn Smelt Iron
 	-- {skill:186} Mining
 	["Taught at {skill:186} 125, earlier in the guide."] = "",
 
-	-- Step 65: Smelt 240 Iron Bars · Professions tab (K by default)
+	-- Step 68: Smelt 240 Iron Bars · Professions tab (K by default)
 	-- plural, as words: Iron Bars = {item:3575} Iron Bar
 	["Smelt 240 Iron Bars · Professions tab (K by default)"] = "",
 
-	-- Step 66: Train Expert Blacksmithing
+	-- Step 69: Train Expert Blacksmithing
 	-- {skill:164} Blacksmithing
 	["Train Expert {skill:164}"] = "",
 
-	-- Step 67: Learn Green Iron Bracers
+	-- Step 70: Learn Green Iron Bracers
 	-- {spell:3501} Green Iron Bracers
 	["Learn {spell:3501}"] = "",
 
-	-- Step 69: Craft 40 Green Iron Bracers until 175
+	-- Step 72: Craft 40 Green Iron Bracers until 175
 	-- {spell:3501} Green Iron Bracers
 	["Craft 40 {spell:3501} until 175"] = "",
 
-	-- Step 70: Mine Iron, Gold and Mithril until Mining 200
-	-- {skill:186} Mining
-	["Mine Iron, Gold and Mithril until {skill:186} 200"] = "",
-
-	-- Step 71: Train Artisan Mining
-	-- {skill:186} Mining
-	["Train Artisan {skill:186}"] = "",
-
-	-- Step 72: Mine 60 Solid Stone
+	-- Step 73: Mine 60 Solid Stone
 	-- {item:7912} Solid Stone
 	["Mine 60 {item:7912}"] = "",
-	-- {skill:186} Mining
-	["For the crafts to 185. {skill:186} 200 to 222 on the way."] = "",
+	["For the crafts to 185."] = "",
 
-	-- Step 73: Learn Solid Grinding Stone
+	-- Step 74: Learn Solid Grinding Stone
 	-- {spell:9920} Solid Grinding Stone
 	["Learn {spell:9920}"] = "",
 
-	-- Step 74: Learn Solid Sharpening Stone
+	-- Step 75: Learn Solid Sharpening Stone
 	-- {spell:9918} Solid Sharpening Stone
 	["Learn {spell:9918}"] = "",
 	["For 180-185: taught now, saving a trip."] = "",
 
-	-- Step 75: Learn Golden Scale Bracers
+	-- Step 76: Learn Golden Scale Bracers
 	-- {spell:7223} Golden Scale Bracers
 	["Learn {spell:7223}"] = "",
 	["For 185-195: taught now, saving a trip."] = "",
 
-	-- Step 76: Craft 8 Solid Grinding Stones · keep them for 210
+	-- Step 77: Craft 8 Solid Grinding Stones · keep them for 210
 	-- plural, as words: Solid Grinding Stones = {item:7966} Solid Grinding Stone
 	["Craft 8 Solid Grinding Stones · keep them for 210"] = "",
 	-- {skill:164} Blacksmithing
 	["They take {skill:164} to about 180."] = "",
 
-	-- Step 77: Craft 28 Solid Sharpening Stones until 185
+	-- Step 78: Craft 28 Solid Sharpening Stones until 185
 	-- plural, as words: Solid Sharpening Stones = {item:7964} Solid Sharpening Stone
 	["Craft 28 Solid Sharpening Stones until 185"] = "",
 	["Green from 180: short of 185? A few more do it."] = "",
 
-	-- Step 78: Buy 75 Coal
+	-- Step 79: Buy 75 Coal
 	["Buy 75 Coal"] = "",
 	-- {item:3859} Steel Bar
 	["Smelting {item:3859} takes 1 Coal a bar."] = "",
 
-	-- Step 79: Learn Smelt Steel
+	-- Step 80: Learn Smelt Steel
 	-- {spell:3569} Smelt Steel
 	["Learn {spell:3569}"] = "",
 	["The bars next are smelted from what you mine."] = "",
 
-	-- Step 80: Mine 75 Iron Ore
+	-- Step 81: Mine 75 Iron Ore
 	-- {item:2772} Iron Ore
 	["Mine 75 {item:2772}"] = "",
 	-- {item:6040} Golden Scale Bracers
 	["For 15 {item:6040}."] = "",
 
-	-- Step 82: Learn Smelt Steel
+	-- Step 83: Learn Smelt Steel
 	-- {skill:186} Mining
 	["Taught at {skill:186} 165, earlier in the guide."] = "",
 
-	-- Step 84: Smelt 75 Iron Bars · Professions tab (K by default)
+	-- Step 85: Smelt 75 Iron Bars · Professions tab (K by default)
 	-- plural, as words: Iron Bars = {item:3575} Iron Bar
 	["Smelt 75 Iron Bars · Professions tab (K by default)"] = "",
 
-	-- Step 85: Smelt 75 Steel Bars · Professions tab (K by default)
+	-- Step 86: Smelt 75 Steel Bars · Professions tab (K by default)
 	-- plural, as words: Steel Bars = {item:3859} Steel Bar
 	["Smelt 75 Steel Bars · Professions tab (K by default)"] = "",
 
-	-- Step 86: Learn Golden Scale Bracers
+	-- Step 87: Learn Golden Scale Bracers
 	["Taught at 175, earlier in the guide."] = "",
 
-	-- Step 88: Craft 15 Golden Scale Bracers until 195
+	-- Step 89: Craft 15 Golden Scale Bracers until 195
 	-- {item:6040} Golden Scale Bracers
 	["Craft 15 {item:6040} until 195"] = "",
 	["The Alliance Armorsmithing quest asks for 6 of these."] = "",
 
-	-- Step 89: Learn Smelt Mithril
+	-- Step 90: Learn Smelt Mithril
 	-- {spell:10097} Smelt Mithril
 	["Learn {spell:10097}"] = "",
 
-	-- Step 90: Mine Iron, Gold and Mithril until Mining 230
+	-- Step 91: Mine Gold and Mithril until Mining 245
 	-- {skill:186} Mining
-	["Mine Iron, Gold and Mithril until {skill:186} 230"] = "",
+	["Mine Gold and Mithril until {skill:186} 245"] = "",
 
-	-- Step 91: Mine Gold, Mithril, Dark Iron and Truesilver until Mining 245
+	-- Step 92: Mine Mithril, Truesilver and Small Thorium until Mining 275
 	-- {skill:186} Mining
-	["Mine Gold, Mithril, Dark Iron and Truesilver until {skill:186} 245"] = "",
-
-	-- Step 92: Mine Mithril, Dark Iron, Truesilver and Small Thorium until Mining 275
-	-- {object:147516} Dark Iron · {skill:186} Mining
-	["Mine Mithril, {object:147516}, Truesilver and Small Thorium until {skill:186} 275"] = "",
+	["Mine Mithril, Truesilver and Small Thorium until {skill:186} 275"] = "",
 
 	-- Step 93: Mine 204 Mithril Ore
 	-- {item:3858} Mithril Ore
