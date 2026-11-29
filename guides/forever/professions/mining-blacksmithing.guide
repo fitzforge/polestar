@@ -903,12 +903,12 @@ step Craft 17 Mithril Plate Pants until 210
 step Choose your specialisation
   when !knows 9788
   when !knows 9787
-  spec 9788 npc 5164 only Alliance either -- Plate armour recipes, best for tanks
-  spec 9788 npc 11177 only Horde either -- Plate armour recipes, best for tanks
-  spec 9787 npc 11146 only Alliance either -- Weapon recipes, then axe, hammer or sword
-  spec 9787 npc 11178 only Horde either -- Weapon recipes, then axe, hammer or sword
+  spec 9788 npc 5164 only Alliance either -- Plate armour, best for tanks
+  spec 9788 npc 11177 only Horde either -- Plate armour, best for tanks
+  spec 9787 npc 11146 only Alliance either -- Weapon recipes, then a master
+  spec 9787 npc 11178 only Horde either -- Weapon recipes, then a master
   task "Not now" either
-  note "Its quest makes it final; only unlearning Blacksmithing undoes it."
+  note "Its quest makes it final; unlearning Blacksmithing undoes it."
 
 step Reach level 40
   when spec 9788
@@ -941,6 +941,7 @@ step Get 30 Steel Bars
   when !knows 9788
   when !has 6040 x6
   only Alliance
+  tip For 6 Golden Scale Bracers.
   collect 3859 x30 gather Mining 165
   loop Alterac Mountains lvl 37 lap 631 yield 5.2 only Alliance r 60 at 52.4,46.3 52.9,49.8 37.6,67.0 33.7,55.3 31.8,53.6 33.2,47.2 32.9,39.9 39.5,38.0 40.2,30.7 47.9,33.2 45.2,39.2 49.8,44.0
   loop Thousand Needles lvl 31 lap 624 yield 3.7 only Alliance r 60 at 26.9,53.2 26.3,55.7 16.6,40.9 21.8,41.2 23.7,44.8 26.4,47.0 28.8,49.0 30.1,45.9 33.0,51.2 35.9,50.7 37.0,54.3 34.4,53.4
@@ -959,6 +960,7 @@ step Get 36 Heavy Stone
   when !knows 9788
   when !has 6040 x6
   only Alliance
+  tip For 12 Heavy Grinding Stones.
   collect 2838 x36 gather Mining 125
   loop Alterac Mountains lvl 37 lap 631 yield 4.1 only Alliance r 60 at 52.4,46.3 52.9,49.8 37.6,67.0 33.7,55.3 31.8,53.6 33.2,47.2 32.9,39.9 39.5,38.0 40.2,30.7 47.9,33.2 45.2,39.2 49.8,44.0
   loop Thousand Needles lvl 31 lap 624 yield 2.9 only Alliance r 60 at 26.9,53.2 26.3,55.7 16.6,40.9 21.8,41.2 23.7,44.8 26.4,47.0 28.8,49.0 30.1,45.9 33.0,51.2 35.9,50.7 37.0,54.3 34.4,53.4
@@ -1082,6 +1084,7 @@ step Get 120 Steel Bars
   when spec 9788
   when !knows 9788
   only Horde
+  tip For 4 Steel Breastplates.
   collect 3859 x120 gather Mining 165
   loop Alterac Mountains lvl 37 lap 631 yield 5.2 only Alliance r 60 at 52.4,46.3 52.9,49.8 37.6,67.0 33.7,55.3 31.8,53.6 33.2,47.2 32.9,39.9 39.5,38.0 40.2,30.7 47.9,33.2 45.2,39.2 49.8,44.0
   loop Thousand Needles lvl 31 lap 624 yield 3.7 only Alliance r 60 at 26.9,53.2 26.3,55.7 16.6,40.9 21.8,41.2 23.7,44.8 26.4,47.0 28.8,49.0 30.1,45.9 33.0,51.2 35.9,50.7 37.0,54.3 34.4,53.4
@@ -1099,6 +1102,7 @@ step Get 36 Heavy Stone
   when spec 9788
   when !knows 9788
   only Horde
+  tip For 12 Heavy Grinding Stones.
   collect 2838 x36 gather Mining 125
   loop Alterac Mountains lvl 37 lap 631 yield 4.1 only Alliance r 60 at 52.4,46.3 52.9,49.8 37.6,67.0 33.7,55.3 31.8,53.6 33.2,47.2 32.9,39.9 39.5,38.0 40.2,30.7 47.9,33.2 45.2,39.2 49.8,44.0
   loop Thousand Needles lvl 31 lap 624 yield 2.9 only Alliance r 60 at 26.9,53.2 26.3,55.7 16.6,40.9 21.8,41.2 23.7,44.8 26.4,47.0 28.8,49.0 30.1,45.9 33.0,51.2 35.9,50.7 37.0,54.3 34.4,53.4
@@ -1116,6 +1120,7 @@ step Get 16 Solid Stone
   when spec 9788
   when !knows 9788
   only Horde
+  tip For 4 Solid Grinding Stones.
   collect 7912 x16 gather Mining 175
   loop Badlands lvl 45 lap 633 yield 5.7 r 60 at 8.6,90.3 7.5,95.6 15.1,92.1 15.7,87.0 42.2,80.0 34.4,23.3 15.6,35.2 12.1,35.1 14.3,39.8 7.6,73.3 6.1,77.3 4.0,80.4
   loop Desolace lvl 43 lap 627 yield 4.5 r 60 at 29.3,57.8 27.1,58.2 29.3,61.8 30.7,60.4 31.6,65.6 34.5,67.2 54.9,79.6 55.4,73.8 36.4,60.2 33.1,61.7 33.0,53.0 31.2,52.2
@@ -1305,6 +1310,7 @@ step Accept The Art of the Imbue
 step Get 40 Iron Bars
   when spec 9788
   when !knows 9788
+  tip For Smelt On, Smelt Off.
   collect 3575 x40 gather Mining 125
   loop Alterac Mountains lvl 37 lap 631 yield 5.2 only Alliance r 60 at 52.4,46.3 52.9,49.8 37.6,67.0 33.7,55.3 31.8,53.6 33.2,47.2 32.9,39.9 39.5,38.0 40.2,30.7 47.9,33.2 45.2,39.2 49.8,44.0
   loop Thousand Needles lvl 31 lap 624 yield 3.7 only Alliance r 60 at 26.9,53.2 26.3,55.7 16.6,40.9 21.8,41.2 23.7,44.8 26.4,47.0 28.8,49.0 30.1,45.9 33.0,51.2 35.9,50.7 37.0,54.3 34.4,53.4
@@ -1321,6 +1327,7 @@ step Get 40 Iron Bars
 step Get 120 Mithril Bars
   when spec 9788
   when !knows 9788
+  tip For Smelt On, Smelt Off.
   collect 3860 x120 gather Mining 175
   loop Badlands lvl 45 lap 633 yield 5.9 r 60 at 8.6,90.3 7.5,95.6 15.1,92.1 15.7,87.0 42.2,80.0 34.4,23.3 15.6,35.2 12.1,35.1 14.3,39.8 7.6,73.3 6.1,77.3 4.0,80.4
   loop Desolace lvl 43 lap 627 yield 4.7 r 60 at 29.3,57.8 27.1,58.2 29.3,61.8 30.7,60.4 31.6,65.6 34.5,67.2 54.9,79.6 55.4,73.8 36.4,60.2 33.1,61.7 33.0,53.0 31.2,52.2
@@ -1333,11 +1340,13 @@ step Get 120 Mithril Bars
 step Get 5 Truesilver Bars
   when spec 9788
   when !knows 9788
+  tip For The Great Silver Deceiver.
   auction 6037 x5
 
 step Get 4 Citrine
   when spec 9788
   when !knows 9788
+  tip For The Art of the Imbue.
   auction 3864 x4
 
 step Hand in Smelt On, Smelt Off
@@ -1407,6 +1416,7 @@ step Get 32 Coal
 step Get 32 Steel Bars
   when spec 9787
   when !knows 9787
+  tip For 4 Moonsteel Broadswords.
   collect 3859 x32 gather Mining 165
   loop Alterac Mountains lvl 37 lap 631 yield 5.2 only Alliance r 60 at 52.4,46.3 52.9,49.8 37.6,67.0 33.7,55.3 31.8,53.6 33.2,47.2 32.9,39.9 39.5,38.0 40.2,30.7 47.9,33.2 45.2,39.2 49.8,44.0
   loop Thousand Needles lvl 31 lap 624 yield 3.7 only Alliance r 60 at 26.9,53.2 26.3,55.7 16.6,40.9 21.8,41.2 23.7,44.8 26.4,47.0 28.8,49.0 30.1,45.9 33.0,51.2 35.9,50.7 37.0,54.3 34.4,53.4
@@ -1423,6 +1433,7 @@ step Get 32 Steel Bars
 step Get 48 Heavy Stone
   when spec 9787
   when !knows 9787
+  tip For 16 Heavy Grinding Stones.
   collect 2838 x48 gather Mining 125
   loop Alterac Mountains lvl 37 lap 631 yield 4.1 only Alliance r 60 at 52.4,46.3 52.9,49.8 37.6,67.0 33.7,55.3 31.8,53.6 33.2,47.2 32.9,39.9 39.5,38.0 40.2,30.7 47.9,33.2 45.2,39.2 49.8,44.0
   loop Thousand Needles lvl 31 lap 624 yield 2.9 only Alliance r 60 at 26.9,53.2 26.3,55.7 16.6,40.9 21.8,41.2 23.7,44.8 26.4,47.0 28.8,49.0 30.1,45.9 33.0,51.2 35.9,50.7 37.0,54.3 34.4,53.4
@@ -1439,11 +1450,13 @@ step Get 48 Heavy Stone
 step Get 12 Lesser Moonstone
   when spec 9787
   when !knows 9787
+  tip For 4 Moonsteel Broadswords.
   auction 1705 x12
 
 step Get 28 Heavy Leather
   when spec 9787
   when !knows 9787
+  tip For 4 Moonsteel Broadswords.
   collect 4234 x28 gather Skinning 150
   loop Swamp of Sorrows lvl 42 lap 3514 yield 151.3 only Alliance r 80 at 70.7,10.0 72.1,17.5 76.9,11.5 82.2,16.5 84.6,22.3 86.7,28.5 89.1,37.0 74.6,25.5 69.0,24.4 61.4,32.4 68.2,13.7 66.3,9.6
   loop Dustwallow Marsh lvl 41 lap 1000 yield 35.1 r 80 at 32.6,65.1 34.0,71.5 34.2,69.0 35.6,66.4 35.3,61.0 36.4,58.7 39.4,58.7 38.9,53.4 37.3,51.5 34.4,49.5 35.0,55.4 34.8,58.4
@@ -1460,6 +1473,7 @@ step Get 28 Heavy Leather
 step Get 56 Iron Bars
   when spec 9787
   when !knows 9787
+  tip For 4 Massive Iron Axes.
   collect 3575 x56 gather Mining 125
   loop Alterac Mountains lvl 37 lap 631 yield 5.2 only Alliance r 60 at 52.4,46.3 52.9,49.8 37.6,67.0 33.7,55.3 31.8,53.6 33.2,47.2 32.9,39.9 39.5,38.0 40.2,30.7 47.9,33.2 45.2,39.2 49.8,44.0
   loop Thousand Needles lvl 31 lap 624 yield 3.7 only Alliance r 60 at 26.9,53.2 26.3,55.7 16.6,40.9 21.8,41.2 23.7,44.8 26.4,47.0 28.8,49.0 30.1,45.9 33.0,51.2 35.9,50.7 37.0,54.3 34.4,53.4
@@ -1476,6 +1490,7 @@ step Get 56 Iron Bars
 step Get 16 Gold Bars
   when spec 9787
   when !knows 9787
+  tip For 4 Massive Iron Axes.
   collect 3577 x16 gather Mining 230 only Alliance
   loop Alterac Mountains lvl 37 lap 628 yield 0.6 only Alliance r 60 at 50.9,44.2 53.6,48.5 37.0,73.7 32.3,65.0 30.8,56.5 33.3,43.9 35.6,39.7 37.9,32.5 42.8,34.7 45.6,40.6 48.1,33.1 52.7,36.8
   auction 3577 x16
@@ -1483,6 +1498,7 @@ step Get 16 Gold Bars
 step Get 56 Mithril Bars
   when spec 9787
   when !knows 9787
+  tip For 2 Heavy Mithril Axes.
   collect 3860 x56 gather Mining 175
   loop Badlands lvl 45 lap 633 yield 5.9 r 60 at 8.6,90.3 7.5,95.6 15.1,92.1 15.7,87.0 42.2,80.0 34.4,23.3 15.6,35.2 12.1,35.1 14.3,39.8 7.6,73.3 6.1,77.3 4.0,80.4
   loop Desolace lvl 43 lap 627 yield 4.7 r 60 at 29.3,57.8 27.1,58.2 29.3,61.8 30.7,60.4 31.6,65.6 34.5,67.2 54.9,79.6 55.4,73.8 36.4,60.2 33.1,61.7 33.0,53.0 31.2,52.2
@@ -1495,11 +1511,13 @@ step Get 56 Mithril Bars
 step Get 4 Citrine
   when spec 9787
   when !knows 9787
+  tip For 2 Heavy Mithril Axes.
   auction 3864 x4
 
 step Get 16 Solid Stone
   when spec 9787
   when !knows 9787
+  tip For 4 Solid Grinding Stones.
   collect 7912 x16 gather Mining 175
   loop Badlands lvl 45 lap 633 yield 5.7 r 60 at 8.6,90.3 7.5,95.6 15.1,92.1 15.7,87.0 42.2,80.0 34.4,23.3 15.6,35.2 12.1,35.1 14.3,39.8 7.6,73.3 6.1,77.3 4.0,80.4
   loop Desolace lvl 43 lap 627 yield 4.5 r 60 at 29.3,57.8 27.1,58.2 29.3,61.8 30.7,60.4 31.6,65.6 34.5,67.2 54.9,79.6 55.4,73.8 36.4,60.2 33.1,61.7 33.0,53.0 31.2,52.2
@@ -1512,16 +1530,19 @@ step Get 16 Solid Stone
 step Get 2 Black Pearls
   when spec 9787
   when !knows 9787
+  tip For 2 Big Black Maces.
   auction 7971 x2
 
 step Get 8 Shadowgem
   when spec 9787
   when !knows 9787
+  tip For 2 Big Black Maces.
   auction 1210 x8
 
 step Get 4 Thick Leather
   when spec 9787
   when !knows 9787
+  tip For 2 Big Black Maces.
   collect 4304 x4 gather Skinning 200
   loop The Hinterlands lvl 51 lap 2600 yield 110.5 r 80 at 63.7,51.0 67.2,50.9 69.5,54.7 72.0,58.6 66.0,58.2 61.9,55.3 58.7,52.2 54.1,53.1 54.7,44.6 57.4,48.1 62.1,44.3 61.1,48.6
   loop Un'Goro Crater lvl 51 lap 1229 yield 49.6 r 80 at 60.7,73.5 62.1,66.6 64.1,61.1 63.2,53.9 69.6,56.6 67.3,60.7 66.8,66.2 66.8,71.5 67.1,78.3 64.2,77.2 61.7,79.0 58.6,79.7
@@ -1536,6 +1557,7 @@ step Get 4 Thick Leather
 step Get 16 Strong Flux
   when spec 9787
   when !knows 9787
+  tip For 4 Moonsteel Broadswords.
   buy 3466 x16 nearest
 
 step Learn Heavy Grinding Stone
@@ -2496,6 +2518,7 @@ step Craft 5 Imperial Plate Belts until 245
 step Get 114 Mithril Bars
   when spec 9788
   when !knows 9788
+  tip For 2 Mithril Coifs.
   collect 3860 x114 gather Mining 175
   loop Badlands lvl 45 lap 633 yield 5.9 r 60 at 8.6,90.3 7.5,95.6 15.1,92.1 15.7,87.0 42.2,80.0 34.4,23.3 15.6,35.2 12.1,35.1 14.3,39.8 7.6,73.3 6.1,77.3 4.0,80.4
   loop Desolace lvl 43 lap 627 yield 4.7 r 60 at 29.3,57.8 27.1,58.2 29.3,61.8 30.7,60.4 31.6,65.6 34.5,67.2 54.9,79.6 55.4,73.8 36.4,60.2 33.1,61.7 33.0,53.0 31.2,52.2
@@ -2508,12 +2531,14 @@ step Get 114 Mithril Bars
 step Get 18 Mageweave Cloth
   when spec 9788
   when !knows 9788
+  tip For 2 Mithril Coifs.
   collect 4338 x18 nearest gather levels 35-50
   auction 4338 x18
 
 step Get 14 Thick Leather
   when spec 9788
   when !knows 9788
+  tip For 2 Heavy Mithril Boots.
   collect 4304 x14 gather Skinning 200
   loop The Hinterlands lvl 51 lap 2600 yield 110.5 r 80 at 63.7,51.0 67.2,50.9 69.5,54.7 72.0,58.6 66.0,58.2 61.9,55.3 58.7,52.2 54.1,53.1 54.7,44.6 57.4,48.1 62.1,44.3 61.1,48.6
   loop Un'Goro Crater lvl 51 lap 1229 yield 49.6 r 80 at 60.7,73.5 62.1,66.6 64.1,61.1 63.2,53.9 69.6,56.6 67.3,60.7 66.8,66.2 66.8,71.5 67.1,78.3 64.2,77.2 61.7,79.0 58.6,79.7
@@ -2528,16 +2553,19 @@ step Get 14 Thick Leather
 step Get 3 Truesilver Bars
   when spec 9788
   when !knows 9788
+  tip For 1 Ornate Mithril Shoulders.
   auction 6037 x3
 
 step Get 1 Aquamarine
   when spec 9788
   when !knows 9788
+  tip For 1 Ornate Mithril Pants.
   auction 7909 x1
 
 step Get 8 Solid Stone
   when spec 9788
   when !knows 9788
+  tip For 2 Solid Grinding Stones.
   collect 7912 x8 gather Mining 175
   loop Badlands lvl 45 lap 633 yield 5.7 r 60 at 8.6,90.3 7.5,95.6 15.1,92.1 15.7,87.0 42.2,80.0 34.4,23.3 15.6,35.2 12.1,35.1 14.3,39.8 7.6,73.3 6.1,77.3 4.0,80.4
   loop Desolace lvl 43 lap 627 yield 4.5 r 60 at 29.3,57.8 27.1,58.2 29.3,61.8 30.7,60.4 31.6,65.6 34.5,67.2 54.9,79.6 55.4,73.8 36.4,60.2 33.1,61.7 33.0,53.0 31.2,52.2
@@ -2877,6 +2905,7 @@ step Hand in The Mithril Kid
 step Get 108 Mithril Bars
   when spec 9788
   when !knows 9788
+  tip For 4 Ornate Mithril Helms.
   collect 3860 x108 gather Mining 175
   loop Badlands lvl 45 lap 633 yield 5.9 r 60 at 8.6,90.3 7.5,95.6 15.1,92.1 15.7,87.0 42.2,80.0 34.4,23.3 15.6,35.2 12.1,35.1 14.3,39.8 7.6,73.3 6.1,77.3 4.0,80.4
   loop Desolace lvl 43 lap 627 yield 4.7 r 60 at 29.3,57.8 27.1,58.2 29.3,61.8 30.7,60.4 31.6,65.6 34.5,67.2 54.9,79.6 55.4,73.8 36.4,60.2 33.1,61.7 33.0,53.0 31.2,52.2
@@ -2889,16 +2918,19 @@ step Get 108 Mithril Bars
 step Get 18 Truesilver Bars
   when spec 9788
   when !knows 9788
+  tip For 4 Ornate Mithril Helms.
   auction 6037 x18
 
 step Get 4 Black Pearls
   when spec 9788
   when !knows 9788
+  tip For 4 Ornate Mithril Helms.
   auction 7971 x4
 
 step Get 8 Thick Leather
   when spec 9788
   when !knows 9788
+  tip For 2 Ornate Mithril Boots.
   collect 4304 x8 gather Skinning 200
   loop The Hinterlands lvl 51 lap 2600 yield 110.5 r 80 at 63.7,51.0 67.2,50.9 69.5,54.7 72.0,58.6 66.0,58.2 61.9,55.3 58.7,52.2 54.1,53.1 54.7,44.6 57.4,48.1 62.1,44.3 61.1,48.6
   loop Un'Goro Crater lvl 51 lap 1229 yield 49.6 r 80 at 60.7,73.5 62.1,66.6 64.1,61.1 63.2,53.9 69.6,56.6 67.3,60.7 66.8,66.2 66.8,71.5 67.1,78.3 64.2,77.2 61.7,79.0 58.6,79.7
@@ -2913,17 +2945,20 @@ step Get 8 Thick Leather
 step Get 2 Aquamarine
   when spec 9788
   when !knows 9788
+  tip For 2 Ornate Mithril Boots.
   auction 7909 x2
 
 step Get 1 Heart of Fire
   when spec 9788
   when !knows 9788
+  tip For 1 Ornate Mithril Breastplate.
   collect 7077 x1 nearest gather levels 44-55
   auction 7077 x1
 
 step Get 28 Solid Stone
   when spec 9788
   when !knows 9788
+  tip For 7 Solid Grinding Stones.
   collect 7912 x28 gather Mining 175
   loop Badlands lvl 45 lap 633 yield 5.7 r 60 at 8.6,90.3 7.5,95.6 15.1,92.1 15.7,87.0 42.2,80.0 34.4,23.3 15.6,35.2 12.1,35.1 14.3,39.8 7.6,73.3 6.1,77.3 4.0,80.4
   loop Desolace lvl 43 lap 627 yield 4.5 r 60 at 29.3,57.8 27.1,58.2 29.3,61.8 30.7,60.4 31.6,65.6 34.5,67.2 54.9,79.6 55.4,73.8 36.4,60.2 33.1,61.7 33.0,53.0 31.2,52.2
@@ -3109,12 +3144,12 @@ step Choose your weapon mastery
   when !knows 17040
   when !knows 17039
   when spec 9787
-  spec 17041 npc 11192 only Alliance either -- Axe recipes, from a Blackrock Spire quest
-  spec 17041 npc 11192 only Horde either -- Axe recipes, from a Blackrock Spire quest
-  spec 17040 npc 11191 only Alliance either -- Hammer recipes, from a Stratholme quest
-  spec 17040 npc 11191 only Horde either -- Hammer recipes, from a Stratholme quest
-  spec 17039 npc 11193 only Alliance either -- Sword recipes, from a Stratholme quest
-  spec 17039 npc 11193 only Horde either -- Sword recipes, from a Stratholme quest
+  spec 17041 npc 11192 only Alliance either -- Axes, after Blackrock Spire
+  spec 17041 npc 11192 only Horde either -- Axes, after Blackrock Spire
+  spec 17040 npc 11191 only Alliance either -- Hammers, after Stratholme
+  spec 17040 npc 11191 only Horde either -- Hammers, after Stratholme
+  spec 17039 npc 11193 only Alliance either -- Swords, after Stratholme
+  spec 17039 npc 11193 only Horde either -- Swords, after Stratholme
   task "Not now" either
   note "Each is one dungeon quest; the hand-in makes it final."
 
