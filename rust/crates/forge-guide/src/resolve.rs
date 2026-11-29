@@ -4509,6 +4509,7 @@ fn resolve_goal(g: &V, zone_map: &V, prev: &V, r: &mut R, ctx: &Ctx) -> V {
 		&& !goal.get("candidates").truthy()
 		&& !g.get("nearest").truthy()
 		&& !g.get("anywhere").truthy()
+		&& !g.get("lure").truthy()
 		&& !(ctx.loop_ && loop_target(&goal))
 		&& !(ctx.areas && v == "collect")
 	{
