@@ -194,7 +194,7 @@ fn switching_the_skin_restyles_the_flight_timer_and_every_polestar_frame_live_13
 	for (key, s) in skins {
 		assert_eq!(s["stale"], 0, "{key}: every skinned frame repainted in the skin in use");
 		let frames = s["frames"].as_object().unwrap();
-		assert_eq!(frames.len(), 10, "{key}: every swept frame reported");
+		assert_eq!(frames.len(), 9, "{key}: every swept frame reported");
 		for (name, f) in frames {
 			assert_eq!(f["skin"], json!(key), "{key}: {name} painted in it");
 			// The window skin: Halo's soft veil (a panel would take the menu fill), the house drop shadow.

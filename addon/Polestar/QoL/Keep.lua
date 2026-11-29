@@ -10,8 +10,7 @@
 -- merchant is open. An item only a guide ahead uses is listed but not Kept.
 -- A material of the running profession guide (one Materials.Tracked counts)
 -- also shows, under that guide, what the character holds of what each range
--- still ahead needs, as the Materials window counts it (Engine.MaterialRows
--- "rest": "12 / 40 for Tailoring 75-100").
+-- still ahead needs (Engine.MaterialRows: "12 / 40 for Tailoring 75-100").
 --
 --   QoL.Kept(itemID) -> the step that needs it | nil   -- the active guide only
 --   QoL.KeptLines(itemID) -> { header = { text, r, g, b }, lines = { { text, r, g, b }, ... } } | nil
@@ -90,14 +89,14 @@ end
 -- What the running guide's ranges still ahead need of itemID, and what the
 -- character holds toward each (bags, bank, mail, purchases coming, and the
 -- other characters when counted: Materials.Have, the earliest range first),
--- as the Materials window shows them: Engine.MaterialRows("rest").
+-- as the shopping list at the Auction House counts them: Engine.MaterialRows().
 -- -> { { held, need, title }, ... } | nil (no range needs it, or not a
 -- material the profession guides track)
 function QoL.MaterialCounts(itemID)
 	local E, M = ns.Engine, ns.Materials
 	if not (itemID and E and E.MaterialRows and M and M.Tracked and M.Tracked()[itemID]) then return nil end
 	local out
-	for _, sec in ipairs(E.MaterialRows("rest")) do
+	for _, sec in ipairs(E.MaterialRows()) do
 		for _, row in ipairs(sec.items) do
 			if row.item == itemID then
 				out = out or {}

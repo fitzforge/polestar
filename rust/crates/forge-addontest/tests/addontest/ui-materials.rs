@@ -1,8 +1,8 @@
 //! A profession guide's materials on screen beyond its get steps (Core/Materials.lua and Engine.MaterialRows for the
 //! counts and ways): the shopping list beside the Auction House with the guide's materials to buy and a search for
-//! each and its heading in the client's language, end to end on the real addon in the stub world: a level 8 Human
-//! Warrior with Tailoring 1 and no Skinning, on a Tailoring guide of two ranges. Nothing asks for a guide-wide way:
-//! no card, no Materials window (0.4.4).
+//! each, its heading in the client's language, and an item's "Used in guides:" tooltip counts, end to end on the
+//! real addon in the stub world: a level 8 Human Warrior with Tailoring 1 and no Skinning, on a Tailoring guide of
+//! two ranges. Nothing asks for a guide-wide way: no card, no Materials window (0.4.4).
 
 use forge_addontest::{emitted, Addon, RunAddon, TEST_PACK, TEST_SOURCE};
 use serde_json::{json, Value};
@@ -113,11 +113,11 @@ fn the_shopping_list_heading_keeps_its_capitals_in_the_clients_language() {
 }
 
 // An item's tooltip under "Used in guides:" (QoL/Keep.lua) gives what the character holds of what each range ahead
-// needs, the numbers the Materials window shows for the same item: Linen Cloth is needed in both ranges, the 50 in
-// the bags go to the first range's 40 first, so the window has nothing left to get there and 10 held of 20 in the
-// second. Wool Cloth, none held, reads 0 / 50; an item the profession guides don't track gets no counts.
+// needs, the numbers Engine.MaterialRows has for the same item: Linen Cloth is needed in both ranges, the 50 in the
+// bags go to the first range's 40 first, so nothing is left to get there and 10 are held of 20 in the second. Wool
+// Cloth, none held, reads 0 / 50; an item the profession guides don't track gets no counts.
 #[test]
-fn a_materials_tooltip_counts_what_the_materials_window_counts() {
+fn a_materials_tooltip_counts_what_the_material_rows_count() {
 	let guide = GUIDE.replace(
 		r#"{ title = "Auction House", section = 2, goals = { { t = "auction", item = 2592"#,
 		r#"{ title = "Linen Cloth", section = 2, goals = { { t = "auction", item = 2589, itemName = "Linen Cloth", count = 20, candidates = auctioneer },
@@ -130,12 +130,11 @@ fn a_materials_tooltip_counts_what_the_materials_window_counts() {
 		r#"
 		local QoL = Polestar.QoL
 		w.addItem(2589, 50); stub.advance(1)
-		MA.Show(); stub.advance(0.5)
-		-- The window's Linen Cloth rows, in range order: their second line and what is still to get.
-		r.window = {}
-		for _, row in ipairs(rows()) do
-			if row[1] == "Linen Cloth" then
-				r.window[#r.window + 1] = { row[2], tonumber(row[2]:match("^(%d+) still to get")) or 0 }
+		-- The Linen Cloth rows, in range order: held, need, still to get.
+		r.rows = {}
+		for _, sec in ipairs(E.MaterialRows()) do
+			for _, row in ipairs(sec.items) do
+				if row.item == 2589 then r.rows[#r.rows + 1] = { row.held, row.need, row.toGet } end
 			end
 		end
 		r.counts = QoL.MaterialCounts(2589)
@@ -150,10 +149,8 @@ fn a_materials_tooltip_counts_what_the_materials_window_counts() {
 	assert_eq!(out["lines"][1], "  40 / 40 for Tailoring 1-75");
 	assert_eq!(out["lines"][2], "  10 / 20 for Tailoring 75-150");
 	assert!(out["lines"][0].as_str().unwrap().starts_with("1-60 Tailoring 1-150"), "{}", out["lines"]);
-	// The window: nothing left to get in the first range (40 of 40 held), 10 still to get and 10 held of 20 in the second.
-	assert_eq!(out["window"][0][1], 0);
-	assert!(out["window"][0][0].as_str().unwrap().starts_with("You have them all"), "{}", out["window"]);
-	assert!(out["window"][1][0].as_str().unwrap().starts_with("10 still to get  \u{b7}  10 held"), "{}", out["window"]);
+	// The rows: nothing left to get in the first range (40 of 40 held), 10 still to get and 10 held of 20 in the second.
+	assert_eq!(out["rows"], json!([[40, 40, 0], [10, 20, 10]]));
 	assert_eq!(out["wool"], json!([[0, 50, "Tailoring 75-150"]]));
 	assert_eq!(out["untracked"], json!(false));
 }
