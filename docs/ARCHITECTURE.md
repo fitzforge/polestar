@@ -2006,7 +2006,10 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   step goal's map pin (Nav/Layers) aims the arrow at that goal (`AimGoal`)
   rather than setting a point by hand (#1653): `Nav.NextSpot`, a click on the
   arrow, only moves the Engine's waypoint on, so a point by hand held the
-  arrow on one spot. An Along the way goal's pin still sets a point.
+  arrow on one spot. An Along the way goal's pin still sets a point. A
+  hand-in (`t = "turnin"`, every guide kind) gets no pin, nor does a While you're
+  here hand-in line: the game marks a finished quest's NPC on the map itself.
+  The arrow still leads to a hand-in, and its target marker stays.
   Cycling a goal of the current step (spots or candidates) aims the arrow at
   that goal (`AimGoal`), whichever goal it pointed at before, and the window
   releases any point picked by hand (`Nav.ReleaseTarget`), so the arrow moves
@@ -2595,7 +2598,8 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   (`behavior.whileHereSound`, `Media/Sounds/while-here.ogg`, our own
   synthesized file, `tools/sounds/while-here-chime.py`, on the SFX channel, at least 5 s apart so several at once chime once; a line already up never chimes again). Nav/Layers
   draws each line's mark and spawn areas in the accent on both surfaces (layers
-  `nav.here`, an edge layer, and `nav.hereAreas`) until the arrow leads
+  `nav.here`, an edge layer, and `nav.hereAreas`; a hand-in line no mark, only its NPC's spawn areas, the circle
+  of one who walks about, #3019) until the arrow leads
   there; each mark carries its line's `appeared` as its Pins `ping`, so it
   pings once on the minimap as the line appears. The quest item button falls back to its item
   (QoL/Buttons `ChooseQuestItem`). The target button names the lines' kill
@@ -3638,6 +3642,7 @@ Polestar.Engine.GetTabs([counts]) -> { { guideId, title, category, stepIndex, st
                                      -- done, total only with counts (the done rules over each tab's steps: the tab tooltip, the guide menu)
 Polestar.Engine.OpenTab(guideId [, activate])  -> index   -- already open: just activates it (when activate ~= false)
 Polestar.Engine.CloseTab(index [, quiet])                  -- the last tab may be closed (no guide); quiet: Polestar's own close
+Polestar.Engine.ReloadTab(guideId) -> index | nil          -- the guide registered anew under its open tab's id takes that tab in place: placed afresh, one evaluation
 Polestar.Engine.ClosedTabs() -> { { guideId, title, at }, ... }   -- newest first, registered and not open
 Polestar.Engine.ReopenClosedTab([guideId]) -> index | nil -- the last closed (or guideId's), at its old place, active
 Polestar.Engine.SelectTab(index)
@@ -9065,10 +9070,12 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   lines, the pin, the quests left out, the rule, the level and the map; it
   runs 0.3 s after a quest-log event, a level-up or a zone change when any of
   them moved (never per kill count), and at once on a pin, a leave-out or a
-  `free.*` setting. It builds the guide again and reopens it in its tab, at its
-  place and active as it was (`Engine.CloseTab(i, true)`, `OpenTab`,
-  `MoveTab`), as Lookup's generated guides reopen: placed from the quest log,
-  the first open quest live. While no Free mode tab is open the quest log's
+  `free.*` setting. It builds the guide again; a build that holds what the
+  guide in the tab holds (the same quests in the same order, the same lines) is
+  left there, and any other takes the tab in place (`Engine.ReloadTab`: one
+  evaluation, the tab where it was and active as it was), as Lookup's
+  generated guides reopen: placed from the quest log, the first open quest
+  live. While no Free mode tab is open the quest log's
   events cost one flag test (`TABS_CHANGED` keeps it).
 - **The window.** The guide menu's "Turn on Free mode" row starts it; while it
   is on the menu holds "Free mode page" (the page's Your quests), "Turn off

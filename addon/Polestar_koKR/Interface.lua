@@ -2286,6 +2286,9 @@ L["Needed for %s."] = "%s의 선행 퀘스트입니다."
 L["%s offers one of these a week: take it if it is this week's."] = "%s: 매주 이 중 하나를 줍니다. 이번 주 퀘스트라면 받으세요."
 L["After the run: Hand in the quests"] = "던전 후: 퀘스트 제출"
 L["Prerequisite quests first, about %s."] = "먼저 선행 퀘스트, 약 %s."
+-- L["Get the %s for the pad to %s"] = ""
+-- L["Unlocks a teleport to %s from %s"] = ""
+-- L["Unlocks a teleport to %s from %s. Saves about %d min."] = ""
 
 -- Dungeons/Handin.lua
 L["Not finished yet: %s"] = "아직 미완료: %s"

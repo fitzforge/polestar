@@ -2286,6 +2286,9 @@ L["Needed for %s."] = "Hace falta para %s."
 L["%s offers one of these a week: take it if it is this week's."] = "%s ofrece una de estas cada semana: acéptala si es la de esta semana."
 L["After the run: Hand in the quests"] = "Tras la mazmorra: Entregar las misiones"
 L["Prerequisite quests first, about %s."] = "Primero misiones previas, unos %s."
+-- L["Get the %s for the pad to %s"] = ""
+-- L["Unlocks a teleport to %s from %s"] = ""
+-- L["Unlocks a teleport to %s from %s. Saves about %d min."] = ""
 
 -- Dungeons/Handin.lua
 L["Not finished yet: %s"] = "Aún sin terminar: %s"

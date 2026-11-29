@@ -431,3 +431,54 @@ emit({ out = E.AreaChoices(1, 1).out or false })`).out;
 	assert.ok(big && big.name === 'Red Cloud Mesa', `a 15-minute sweep: the west half still counts 10 minutes on, mined out: ${JSON.stringify(big)}`);
 	assert.equal(swept(300), false, 'a 5-minute sweep: the west half no longer counts, not mined out');
 });
+
+// Fitz's try12.1 (a Tauren at Mulgore's south rim, Mining 13, "Get Copper Ore"): the "Brambleblade Ravine" area grew
+// from the ravine's veins and a patch on Red Cloud Mesa's south rim, so its outline reached the rim. With it picked,
+// the arrow led 11 yards to its outline's corner, in empty ground, and never arrived: the client named the spot Red
+// Cloud Mesa, another of the step's areas. The arrow leads to the nearest cluster of the area's own veins, and standing
+// by its veins is arriving there whatever the subzone.
+test('Guide me leads to the nearest cluster of the area\'s own veins, never an empty edge; by its veins the arrow rests; unpicked, the area stood in leads', () => {
+	const cluster = (x0, y0) => {
+		let s = '';
+		for (let i = 0; i < 16; i++) s += enc(x0 + (i % 4) * 0.4) + enc(y0 + Math.floor(i / 4) * 0.4);
+		return s;
+	};
+	// The mesa's own veins (M), the rim patch (Y: in the mesa's subzone, inside both outlines), the ravine (X).
+	const veins = `${cluster(44, 84)}${cluster(51, 92.5)}${cluster(59, 81)}`;
+	const mesa = `{ map = 1412, x = 48, y = 86, faction = "AH", lvl = { min = 1, max = 1 }, lap = 552, count = 8, area = "Red Cloud Mesa", aid = 220, yield = 7.8, items = "2770,2835", nodes = "Copper Vein", poly = "40,78;56,78;56,95.5;40,95.5" }`;
+	const ravine = `{ map = 1412, x = 54, y = 87.5, faction = "AH", lvl = { min = 1, max = 1 }, lap = 416, count = 6, area = "Brambleblade Ravine", aid = 358, yield = 6.1, items = "2770,2835", nodes = "Copper Vein", poly = "46,80;62,80;62,95.5;46,95.5" }`;
+	const guide = `{ id = "test/rim", pack = "test", title = "Mining", minLevel = 1, maxLevel = 60, category = "Professions",
+	sections = { { skill = "Mining", skillLine = 186, from = 1, to = 300 } },
+	steps = { { title = "Mine 140 Copper Ore", section = 1, goals = {
+		{ t = "collect", item = 2770, itemName = "Copper Ore", count = 140, gather = { rank = 1, skill = "Mining", skillLine = 186 }, candidates = { ${ravine}, ${mesa} } } } } } }`;
+	const setup = `Polestar.NodeData.maps[1412] = "l;1:${veins}"
+local names = { [220] = "Red Cloud Mesa", [358] = "Brambleblade Ravine" }
+C_Map.GetAreaInfo = function(id) return names[id] end
+Polestar.RegisterGuide(${guide})
+w.moveTo(1412, 55, 95); w.setZone("Mulgore", "Red Cloud Mesa")
+open({ "test/rim" }, "test/rim")
+local C = Polestar.Compat
+local function at()
+	local t = N.GetTarget()
+	local pc, px, py = C.GetPlayerWorldPosition()
+	local tc, tx, ty = C.MapToWorld(t.map, t.x, t.y, t.f)
+	local state = N.Sample()
+	local v = E.AreaChoices(1, 1)
+	return { state = state, yd = math.floor(((tx - px) ^ 2 + (ty - py) ^ 2) ^ 0.5 + 0.5), label = t.label or false, first = v.list[1].name,
+		here = v.list[1].here, x = t.x, y = t.y }
+end
+`;
+	const out = run(`${setup}
+local r = { unpicked = at() }
+E.PickArea(1, 1, 1); stub.advance(1)
+r.picked = at()
+w.moveTo(1412, 52, 93.5); stub.advance(1.5)
+r.byVeins = at()
+emit(r)`);
+	assert.equal(out.unpicked.first, 'Red Cloud Mesa', 'unpicked, the area the player stands in stays first (Brambleblade is only a little faster on paper)');
+	assert.equal(out.unpicked.here, true);
+	assert.notEqual(out.picked.state, 'arrived', 'picked from the rim corner: not there yet');
+	assert.ok(out.picked.yd > 40, `the arrow leads to the rim veins, not 10 yards to the outline's corner: ${JSON.stringify(out.picked)}`);
+	assert.ok(out.picked.x > 50.5 && out.picked.x < 53 && out.picked.y > 92 && out.picked.y < 94.5, `to the nearest cluster of its veins (the rim patch): ${out.picked.x},${out.picked.y}`);
+	assert.equal(out.byVeins.state, 'arrived', `by the area's veins the arrow rests, though the client names Red Cloud Mesa: ${JSON.stringify(out.byVeins)}`);
+});

@@ -3574,7 +3574,7 @@ local function pickFor(goal)
 			-- (Own.areaWay): the point the arrow leads to, so its minutes and its Guide me agree.
 			local s
 			if c.stands then s = ns.TravelCost(nil, Own.standFor(c, true) or c)
-			elseif areaGoal and hc then s = select(5, Own.areaWay(c, hc, hx, hy))
+			elseif areaGoal and hc then s = select(5, Own.areaWay(goal, c, hc, hx, hy))
 			else s = ns.TravelCost(nil, c, true) end
 			if s then cost[c] = s end
 		end
@@ -3971,6 +3971,49 @@ function Own.areaSpawnsOf(goal, c)
 end
 
 -- How many spawns area c shows (its markers inside its outline), else the builder's `count`.
+-- Where an area's veins are: its spawns (Own.areaSpawnsOf) with AREA_CLUSTER others within AREA_CLUSTER_YARDS yards,
+-- else (a thin area) every spawn, as { wx1, wy1, wx2, wy2, … }; nil without spawn data. Read once per area.
+Own.AREA_CLUSTER, Own.AREA_CLUSTER_YARDS = 3, 60
+function Own.areaClusters(goal, c)
+	local s = Own.areaSpawnsOf(goal, c)
+	if not s then return nil end
+	if s.dense then return s.dense end
+	local r2, out = Own.AREA_CLUSTER_YARDS ^ 2, {}
+	for i = 1, s.n do
+		local n = 0
+		for j = 1, s.n do
+			if j ~= i and (s.x[j] - s.x[i]) ^ 2 + (s.y[j] - s.y[i]) ^ 2 <= r2 then
+				n = n + 1
+				if n >= Own.AREA_CLUSTER then break end
+			end
+		end
+		if n >= Own.AREA_CLUSTER then
+			out[#out + 1] = s.x[i]
+			out[#out + 1] = s.y[i]
+		end
+	end
+	if #out == 0 then
+		for i = 1, s.n do
+			out[#out + 1] = s.x[i]
+			out[#out + 1] = s.y[i]
+		end
+	end
+	s.dense = out
+	return out
+end
+
+-- Whether the player (px, py) is within AREA_CLUSTER_YARDS of one of area c's spawns (its veins, inside its outline):
+-- there they gather, whatever subzone the client names (an area may reach into another's subzone).
+function Own.atAreaVeins(goal, c, px, py)
+	local s = Own.areaSpawnsOf(goal, c)
+	if not s then return false end
+	local r2 = Own.AREA_CLUSTER_YARDS ^ 2
+	for i = 1, s.n do
+		if (s.x[i] - px) ^ 2 + (s.y[i] - py) ^ 2 <= r2 then return true end
+	end
+	return false
+end
+
 function Own.areaCount(goal, c)
 	local s = Own.areaSpawnsOf(goal, c)
 	return s and s.n or tonumber(c.count)
@@ -4049,7 +4092,7 @@ function Own.areaInside(goal, c, pc, px, py)
 	if c.stands then
 		now = Own.atStand(c, pc, px, py)
 	elseif c.aid and not c.near and not Own.areaZoneNamed(c) then
-		now = Own.inAreaSubzone(goal, c, px, py)
+		now = Own.inAreaSubzone(goal, c, px, py) or (Own.gatherLine(goal) ~= 356 and Own.atAreaVeins(goal, c, px, py))
 	elseif Own.gatherLine(goal) == 356 then
 		now = Own.atShore(c, w, pc, px, py)
 	else
@@ -4143,7 +4186,7 @@ function Own.applyArea(goal, c)
 	if Own.areaOn[goal] == c then return end
 	Own.areaOn[goal] = c
 	Own.areaEntries[goal] = nil
-	if ns.Fire then ns.Fire("AREA_CHANGED") end
+	Own.areaChanged()
 end
 
 -- The player's pick of an area (Engine.PickArea), kept per character, guide and step (CharState `areaPicks`):
@@ -4252,24 +4295,23 @@ function Own.areaEntry(goal, c)
 		Own.areaEntries[goal] = { c = c, pc = pc, px = px, py = py, inside = inside, map = stand.map, x = stand.x, y = stand.y, f = stand.f }
 		return stand.map, stand.x, stand.y, stand.f
 	end
-	if not inside then map, x, y, f = Own.areaWay(c, pc, px, py) end
+	if not inside then map, x, y, f = Own.areaWay(goal, c, pc, px, py) end
 	Own.areaEntries[goal] = { c = c, pc = pc, px = px, py = py, inside = inside, map = map, x = x, y = y, f = f }
 	return map, x, y, f
 end
 
--- The way into area c from the player (pc, px, py) by the travel planner (ns.TravelCost: walks, flights, boats,
--- zeppelins, portals, the Hearthstone and teleports), and its seconds: on their continent the cheaper of the nearest
--- point of its edge (AREA_INSET yards in) and its landings (Nav.AreaLandings); on another, its middle. Guide me leads
--- there (Own.areaEntry) and the window's minutes are its seconds (pickFor), so the two never disagree.
--- -> map, x, y, f, seconds (nil when the planner cannot say)
-function Own.areaWay(c, pc, px, py)
+-- The way into area c of goal from the player (pc, px, py) by the travel planner (ns.TravelCost: walks, flights,
+-- boats, zeppelins, portals, the Hearthstone and teleports), and its seconds: on their continent the cheapest of the
+-- AREA_WAYS nearest clusters of the area's own spawns (Own.areaClusters: where its veins are) and its landings
+-- (Nav.AreaLandings); without spawn data, the nearest point of its edge (AREA_INSET yards in); on another continent,
+-- its middle. Guide me leads there (Own.areaEntry) and the window's minutes are its seconds (pickFor), so the two never
+-- disagree. An outline's edge can lie in empty ground (an area grown from patches apart): the arrow never leads there
+-- while the area's spawns are known. -> map, x, y, f, seconds (nil when the planner cannot say)
+Own.AREA_WAYS = 3
+function Own.areaWay(goal, c, pc, px, py)
 	local C = Compat()
 	local w = Own.areaWorld(c)
 	if not (w and pc == w.c) then return c.map, c.x, c.y, c.f, ns.TravelCost(nil, c) end
-	local _, bx, by = Own.areaDistance(w, px, py)
-	local dx, dy = w.mx - bx, w.my - by
-	local l = (dx * dx + dy * dy) ^ 0.5
-	if l > 0 then bx, by = bx + dx / l * math.min(Own.AREA_INSET, l), by + dy / l * math.min(Own.AREA_INSET, l) end
 	local best, cost
 	local function try(wx, wy)
 		local mx, my = C.WorldToMap(w.c, wx, wy, c.map)
@@ -4278,7 +4320,28 @@ function Own.areaWay(c, pc, px, py)
 		local s = ns.TravelCost(nil, q)
 		if s and (not cost or s < cost) then best, cost = q, s end
 	end
-	try(bx, by)
+	local spots = Own.gatherLine(goal) ~= 356 and Own.areaClusters(goal, c) or nil
+	if spots then
+		-- The nearest few by the straight line, priced by the planner.
+		local near = {}
+		for i = 1, #spots, 2 do
+			local d = (spots[i] - px) ^ 2 + (spots[i + 1] - py) ^ 2
+			local k = #near + 1
+			while k > 1 and near[k - 1].d > d do
+				near[k] = near[k - 1]
+				k = k - 1
+			end
+			near[k] = { d = d, x = spots[i], y = spots[i + 1] }
+			near[Own.AREA_WAYS + 1] = nil
+		end
+		for _, q in ipairs(near) do try(q.x, q.y) end
+	else
+		local _, bx, by = Own.areaDistance(w, px, py)
+		local dx, dy = w.mx - bx, w.my - by
+		local l = (dx * dx + dy * dy) ^ 0.5
+		if l > 0 then bx, by = bx + dx / l * math.min(Own.AREA_INSET, l), by + dy / l * math.min(Own.AREA_INSET, l) end
+		try(bx, by)
+	end
 	local landings = ns.Nav and ns.Nav.AreaLandings and ns.Nav.AreaLandings(w)
 	for _, p in ipairs(landings or {}) do try(p.wx, p.wy) end
 	if not best then return c.map, c.x, c.y, c.f, ns.TravelCost(nil, c) end
@@ -4409,7 +4472,7 @@ function Own.areaTick(goal, pc, px, py)
 		Own.areaLured[goal] = lured
 		changed = true
 	end
-	if changed then ns.Fire("AREA_CHANGED", state and "state" or nil) end
+	if changed then Own.areaChanged(state and "state" or nil) end
 	return again or changed
 end
 
@@ -7165,7 +7228,10 @@ end
 -- group index). Goals that do not apply to the character never split a
 -- group: they join the group around them.
 local function stepGroups(s)
-	local goals = guide.steps[s].goals
+	-- A step the loaded guide does not have: no groups (never another tab's step number on this guide).
+	local step = guide.steps[s]
+	if not step then return {}, nil, {} end
+	local goals = step.goals
 	local groups, groupOf = {}, {}
 	local cur, held
 	local function add(grp, g)
@@ -9124,7 +9190,9 @@ end
 -- Tabs. Each open guide is a tab with its own step state. The locals at the
 -- top (guide, current, computed, pin, ...) hold one tab's state at a time,
 -- the "loaded" tab; at rest that is always the active tab. Work on another
--- tab loads it with use(tab) and switches back with useActive().
+-- tab loads it with use(tab) and switches back with useActive(); a reader
+-- that may run while another tab is loaded (a view, a listener) switches back
+-- to the tab it found loaded.
 ---------------------------------------------------------------------------
 
 local MAX_TABS = 6
@@ -9185,6 +9253,27 @@ local function use(tab)
 end
 
 local function useActive() use(tabs[activeIndex]) end
+
+-- AREA_CHANGED (an area goal's pick, or what its area gives, changed). Its listeners read the active tab and walk
+-- every tab (the map layers' Engine.TabNodeWants), so while another tab is loaded (evaluate's pass over a
+-- background tab, Engine.OtherTabPlaces reading one) it waits for the next frame: fired there, a listener drew that
+-- tab as the active one and left the active tab loaded under the caller, which went on with its own step numbers
+-- (a background gathering guide's step number on Free mode's four steps, in stepGroups).
+function Own.areaChanged(what)
+	if not ns.Fire then return end
+	if loaded == nil or loaded == tabs[activeIndex] then
+		ns.Fire("AREA_CHANGED", what)
+		return
+	end
+	local queued = Own.areaQueued
+	Own.areaQueued = (queued == true or what ~= "state") and true or "state"
+	if queued then return end
+	ns.After(0, function()
+		local q = Own.areaQueued
+		Own.areaQueued = nil
+		ns.Fire("AREA_CHANGED", q == "state" and "state" or nil)
+	end)
+end
 
 local function tabIndexOf(id)
 	sync()
@@ -10601,6 +10690,7 @@ end
 -- the guide menu); left out otherwise, as the tab strip's every repaint and
 -- TABS_CHANGED after each step change have no use for them.
 function Engine.GetTabs(counts)
+	local was = loaded
 	sync()
 	if not player and #tabs > 0 then refreshPlayer() end
 	local out = {}
@@ -10617,7 +10707,7 @@ function Engine.GetTabs(counts)
 			stepNumber = t.current and (Engine.StepNumberOf(g, t.current)) or nil, stepTotal = Engine.StepTotalOf(g),
 		}
 	end
-	useActive()
+	use(was or tabs[activeIndex])
 	return out, activeIndex
 end
 
@@ -10626,6 +10716,7 @@ end
 -- x, y, f }, in tab order; a complete tab or a step with no place is left
 -- out (the other-tab card, UI/OtherTab.lua).
 function Engine.OtherTabPlaces()
+	local was = loaded
 	sync()
 	local out = {}
 	for i = 1, #tabs do
@@ -10644,7 +10735,7 @@ function Engine.OtherTabPlaces()
 			end
 		end
 	end
-	useActive()
+	use(was or tabs[activeIndex])
 	return out
 end
 
@@ -10908,6 +10999,7 @@ function Own.needsArrival()
 end
 
 local function updateTicker()
+	local was = loaded
 	local need = false
 	for i = 1, #tabs do
 		use(tabs[i])
@@ -10916,7 +11008,7 @@ local function updateTicker()
 			break
 		end
 	end
-	useActive()
+	use(was or tabs[activeIndex])
 	-- A gathering area as the waypoint: in or out of it, its gathers, mined out, the way in (Own.areaTick).
 	if not need then need = Spots.waypointGoal() ~= nil or (waypoint ~= nil and waypoint.areaCand ~= nil) or (guide ~= nil and current ~= nil and Own.nearPick[guide.steps[current]] ~= nil) or (waypoint ~= nil and waypoint.via ~= nil) end
 	-- A build of the While-here candidates queued for the next frame
@@ -11680,13 +11772,14 @@ end
 -- after the Wetlands). -> steps, title as Engine.GuideTrainStop
 function Own.routeTrainStop()
 	local steps, title = Engine.GuideTrainStop()
+	local was = loaded
 	if steps or not guide or Own.leveling(guide) then return steps, title end
 	for i = 1, #tabs do
 		local t = tabs[i]
 		if i ~= activeIndex and t.guide and Own.leveling(t.guide) then
 			use(t)
 			local ok, s, ti = pcall(Engine.GuideTrainStop)
-			useActive()
+			use(was or tabs[activeIndex])
 			if ok and s then return s, ti end
 		end
 	end
@@ -12815,6 +12908,32 @@ function Engine.OpenTab(id, activate, auto)
 	return index
 end
 
+-- Guide `id`, registered anew while open in a tab (a generated guide rebuilt:
+-- Free mode's plan), takes that tab's place: the start closing the tab and
+-- opening it again gives (placed afresh from the quest log, at the live step),
+-- with one evaluation and no other tab made active in between. -> index | nil
+-- (not open).
+function Engine.ReloadTab(id)
+	local index = id and tabIndexOf(id)
+	if not index then return nil end
+	Own.withFeeders(id, true)
+	local g = Guides.Get(id)
+	if not g then return nil end
+	if g == tabs[index].guide then return index end
+	tabs[index] = { guide = g, passedUpTo = 0, autoChain = false, sawIncomplete = false, placing = GetTime() + PLACE_SECONDS }
+	completedFired[id] = nil
+	Own.opened[id] = true
+	Own.endOpen[id], Own.lastOpen[id], Own.leftTold[id] = nil, nil, nil
+	-- The old tab's state goes with it: nothing of it is written back.
+	loaded = nil
+	useActive()
+	tabsDirty = true
+	persist()
+	if index == activeIndex then ns.Fire("GUIDE_CHANGED", id) end
+	evaluate()
+	return index
+end
+
 function Engine.SelectTab(index)
 	if type(index) ~= "number" or not tabs[index] or index == activeIndex then return end
 	activeIndex = index
@@ -12908,10 +13027,11 @@ function Engine.GetGuideState(id)
 	local done, total
 	local finished = completedFired[id]
 	if open then
+		local was = loaded
 		use(tabs[open])
 		done, total = progressLoaded()
 		finished = finished or (computed == nil and not Engine.SkippedOut())
-		useActive()
+		use(was or tabs[activeIndex])
 	else
 		local s = ns.CharState()
 		local saved, ends = s.guideDone, s.guideEnds
@@ -20438,6 +20558,7 @@ end
 -- Every open tab's (active or not) current step's marker wants, in tab order: { { guideId, wants = { … } }, … }; a
 -- tab whose step gathers nothing is left out. The node spawn markers show these for every gathering tab at once.
 function Engine.TabNodeWants()
+	local was = loaded
 	sync()
 	if not player and #tabs > 0 then refreshPlayer() end
 	local out = {}
@@ -20447,7 +20568,7 @@ function Engine.TabNodeWants()
 		local wants = t.current and Own.stepNodeWants(t.current) or {}
 		if wants[1] then out[#out + 1] = { guideId = t.guide.id, wants = wants } end
 	end
-	useActive()
+	use(was or tabs[activeIndex])
 	return out
 end
 
@@ -21241,6 +21362,7 @@ end
 -- Whether a step of an open tab's guide hands quest q in for the character
 -- (any step, one the live step passed too), not skipped there.
 function Own.openGuidesHandIn(q)
+	local was = loaded
 	local found = false
 	for i = 1, #tabs do
 		use(tabs[i])
@@ -21252,7 +21374,7 @@ function Own.openGuidesHandIn(q)
 		end
 		if found then break end
 	end
-	useActive()
+	use(was or tabs[activeIndex])
 	return found
 end
 

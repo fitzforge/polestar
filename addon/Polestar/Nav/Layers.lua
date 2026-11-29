@@ -198,7 +198,9 @@ local function updateGoals(world, index, view)
 	local pins = {}
 	-- The step's goals, then the Along the way list's (Engine.GetAlong: along
 	-- steps and pinned quests, #644). The While you're here line has its own
-	-- layer (updateHere).
+	-- layer (updateHere). A hand-in gets no pin: the game marks a finished
+	-- quest's NPC on the map itself (its "?"); the arrow and its target marker
+	-- still lead there when it is the goal the arrow is on.
 	local list, own = view.goals, #view.goals
 	if Engine.GetAlong then
 		list = {}
@@ -208,7 +210,7 @@ local function updateGoals(world, index, view)
 		end
 	end
 	for i, goal in ipairs(list) do
-		if goal.map and goal.x and goal.y and (goal.status == "active" or goal.status == "pending")
+		if goal.map and goal.x and goal.y and goal.t ~= "turnin" and (goal.status == "active" or goal.status == "pending")
 			and not (target and target.map == goal.map and target.x == goal.x and target.y == goal.y) then
 			local text = goal.text
 			pins[#pins + 1] = {
@@ -426,24 +428,28 @@ local function updateHere(world, minimap)
 	for _, e in ipairs(lines) do
 		local v, i = e.v, e.i
 		local text = v.hereText
-		pins[#pins + 1] = {
-			map = v.map, x = v.x, y = v.y, f = v.f, icon = "map:pin", color = { r, g, b, 1 }, glow = true, priority = 40,
-			ping = v.appeared, label = text,
-			tooltip = function(tip)
-				tip:SetText(L["While you're here:"] .. " " .. (text or ""))
-				tip:AddLine(L["Click to point the arrow here"], 0.7, 0.7, 0.7)
-			end,
-			-- Through the Engine; while paused, which drops its waypoint from the
-			-- arrow, a plain point (as an Along the way goal's pin).
-			onClick = function(button)
-				if button ~= "LeftButton" then return end
-				if ns.PauseHides("arrow") then
-					Nav.SetTarget(v.map, v.x, v.y, text, v.f)
-				elseif Engine.AimWhileHere then
-					Engine.AimWhileHere(i)
-				end
-			end,
-		}
+		-- A hand-in line gets no mark, as a step's hand-in gets no pin (updateGoals); its NPC's spawn areas (one who
+		-- walks about: the circle the line tells the player to look inside, #3019) still draw.
+		if v.here ~= "turnin" then
+			pins[#pins + 1] = {
+				map = v.map, x = v.x, y = v.y, f = v.f, icon = "map:pin", color = { r, g, b, 1 }, glow = true, priority = 40,
+				ping = v.appeared, label = text,
+				tooltip = function(tip)
+					tip:SetText(L["While you're here:"] .. " " .. (text or ""))
+					tip:AddLine(L["Click to point the arrow here"], 0.7, 0.7, 0.7)
+				end,
+				-- Through the Engine; while paused, which drops its waypoint from the
+				-- arrow, a plain point (as an Along the way goal's pin).
+				onClick = function(button)
+					if button ~= "LeftButton" then return end
+					if ns.PauseHides("arrow") then
+						Nav.SetTarget(v.map, v.x, v.y, text, v.f)
+					elseif Engine.AimWhileHere then
+						Engine.AimWhileHere(i)
+					end
+				end,
+			}
+		end
 		local goal = Engine.AlongGoal and Engine.AlongGoal(v.step, v.index)
 		local places = placesOf(goal)
 		if places and places == goal then
@@ -454,7 +460,11 @@ local function updateHere(world, minimap)
 			end
 		end
 	end
-	Pins.SetLayer(HERE, pins, { world = world, minimap = minimap, edge = true })
+	if #pins > 0 then
+		Pins.SetLayer(HERE, pins, { world = world, minimap = minimap, edge = true })
+	else
+		Pins.ClearLayer(HERE)
+	end
 	if #areas > 0 then
 		Pins.SetLayer(HERE_AREAS, areas, { world = world, minimap = minimap, minimapAreas = true })
 	else
