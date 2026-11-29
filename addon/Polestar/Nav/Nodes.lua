@@ -291,6 +291,48 @@ function Nodes.Selected()
 	return keys
 end
 
+-- The spawn points of `want` (Nodes.KindsOf) inside an outline in world yards ({ c, pts = { x1, y1, x2, y2, … } }:
+-- Engine's Own.areaWorld), the ones the markers draw there: { n, x = {}, y = {} }, or nil while a store waits for
+-- its maps' frames (ask again later). Engine counts an area's spawns and tracks which the player has passed with it.
+function Nodes.SpawnsIn(want, w)
+	local pts = w and w.pts
+	if not (pts and #pts >= 6) then return nil end
+	local x0, x1, y0, y1 = math.huge, -math.huge, math.huge, -math.huge
+	for i = 1, #pts, 2 do
+		x0, x1 = min(x0, pts[i]), math.max(x1, pts[i])
+		y0, y1 = min(y0, pts[i + 1]), math.max(y1, pts[i + 1])
+	end
+	local n = #pts
+	local function inside(px, py)
+		local inn, j = false, n - 1
+		for i = 1, n, 2 do
+			local ax, ay, qx, qy = pts[i], pts[i + 1], pts[j], pts[j + 1]
+			if (ay > py) ~= (qy > py) and px < (qx - ax) * (py - ay) / (qy - ay) + ax then inn = not inn end
+			j = i
+		end
+		return inn
+	end
+	local out = { n = 0, x = {}, y = {} }
+	for key in pairs(Nodes.KindsOf(want)) do
+		local s = storeOf(key)
+		if s.unresolved then return nil end
+		local gc = s.grid[w.c]
+		for gx = floor(x0 / CELL), floor(x1 / CELL) do
+			local col = gc and gc[gx]
+			for gy = floor(y0 / CELL), floor(y1 / CELL) do
+				for _, i in ipairs(col and col[gy] or {}) do
+					local px, py = s.x[i], s.y[i]
+					if px >= x0 and px <= x1 and py >= y0 and py <= y1 and inside(px, py) then
+						local k = out.n + 1
+						out.n, out.x[k], out.y[k] = k, px, py
+					end
+				end
+			end
+		end
+	end
+	return out
+end
+
 function Nodes.Update(world, minimap)
 	worldOn, minimapOn = world and true or false, minimap and true or false
 	refresh()

@@ -299,3 +299,46 @@ emit({ gathered = gathered, bought = bought, line = Nodes.StepLine(1) or false }
 	assert.deepEqual(Object.values(out.bought), [], 'Lua\'s empty table reads as {}');
 	assert.equal(out.line, false, 'no spawns line for a material bought');
 });
+
+// Fitz's try12 (a Tauren at Red Cloud Mesa, 12/140 Copper Ore): the area read "13 veins" over a carpet of spawn markers,
+// and "mined out" after a while of standing still. An area counts the spawns its markers show inside its outline
+// (Nav/Nodes.lua SpawnsIn over the merged spawn data), and it is mined out only once every one of them was passed.
+const decoded = (v) => (Math.round((v / 100) * 3599) / 3599) * 100;
+const gridPts = (n, x0, y0, x1, y1) => {
+	const side = Math.ceil(Math.sqrt(n));
+	const out = [];
+	for (let i = 0; i < n; i++) out.push([decoded(x0 + ((i % side) + 0.5) * ((x1 - x0) / side)), decoded(y0 + (Math.floor(i / side) + 0.5) * ((y1 - y0) / side))]);
+	return out;
+};
+test('an area counts the spawns its markers show inside its outline, not the builder\'s nodes up at once', () => {
+	const inBox = (p) => p[0] > 40 && p[0] < 48 && p[1] > 78 && p[1] < 86;
+	const want = gridPts(306, 25, 15, 75, 90).filter(inBox).length + gridPts(6, 44, 78, 48, 84).filter(inBox).length;
+	const out = run(`open({ "test/mining" }, "test/mining")
+E.GetGuide().steps[1].goals[1].candidates[1].count = 3
+local v = E.AreaChoices(1, 1)
+emit({ count = v and v.list[1] and v.list[1].count or false })`);
+	assert.ok(want > 3, `the fixture's copper inside the outline: ${want}`);
+	assert.equal(out.count, want, 'the Copper and Poor Copper spawns inside Red Cloud Mesa\'s outline (its line says count 3)');
+});
+
+test('mined out: never while spawns inside the area are unchecked; once every one was passed and nothing gathered, it offers the next area', () => {
+	// Red Cloud Mesa and a second, smaller area to offer next.
+	const two = `{ id = "test/mining2", pack = "test", title = "Mining", minLevel = 1, maxLevel = 60, category = "Professions",
+	sections = { { skill = "Mining", skillLine = 186, from = 1, to = 300 } },
+	steps = { { title = "Mine 140 Copper Ore", section = 1, goals = {
+		{ t = "collect", item = 2770, itemName = "Copper Ore", count = 140, gather = { rank = 1, skill = "Mining", skillLine = 186 },
+			candidates = { ${area('Red Cloud Mesa', 'yield = 9, items = "2770,2835", nodes = "Copper Vein,Poor Copper Vein"')},
+				{ map = 1412, x = 30, y = 30, faction = "AH", lvl = { min = 1, max = 1 }, lap = 300, count = 2, area = "Thunder Bluff", yield = 1, items = "2770", nodes = "Copper Vein", poly = "29,29;31,29;31,31;29,31" } } } } } } }`;
+	const out = run(`Polestar.RegisterGuide(${two})
+open({ "test/mining2" }, "test/mining2")
+local r = {}
+stub.advance(600); r.still = E.AreaChoices(1, 1).out or false -- standing at 44,82 for ten minutes
+for y = 78.5, 85.5, 1.5 do
+	for x = 40.5, 47.5, 1 do w.moveTo(1412, x, y); stub.advance(0.6) end
+end
+w.moveTo(1412, 44, 82); stub.advance(0.6)
+r.swept = E.AreaChoices(1, 1).out or false
+emit(r)`);
+	assert.equal(out.still, false, 'ten minutes standing still, most spawns unchecked: not mined out');
+	assert.ok(out.swept && out.swept.name === 'Red Cloud Mesa', `every spawn passed, nothing gathered: ${JSON.stringify(out.swept)}`);
+});
