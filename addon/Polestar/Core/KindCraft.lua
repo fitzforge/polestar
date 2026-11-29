@@ -684,7 +684,7 @@ end
 -- DisenchantBag.Step): its skill goal's row and its ways, each a choice: Disenchant greens you have (how many the
 -- bags hold and the first few of them: icon and name, then how many more), Buy cheap greens at the Auction House,
 -- Skip (the way out, its task). `current` the way taken (DisenchantBag.Way: the player's pick, else disenchanting
--- while the bags hold a green item; none picked without one). nil for any other step and once the skill goal is done.
+-- while the bags hold a green item, else the way out). nil for any other step and once the skill goal is done.
 -- -> { goal (the skill goal's view), step, goalIndex, count, items = { entry, ... } (up to DisenchantBag.LIST),
 --      more, ways = { { way = "disenchant" | "auction" | "skip", goalIndex, text, note, current } }, current, covers }
 M.disenchant = function(view, kind)

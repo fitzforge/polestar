@@ -14,8 +14,9 @@
 --   DisenchantBag.Holds(entry) -> whether its slot still holds that item (the buttons' PreClick checks it)
 --   DisenchantBag.Step(guide, s) -> { skill, auction, skip } goal indexes | nil   a disenchanting step: a `skill
 --       <Enchanting> N "<words>" either` goal beside its `either` tasks (the Auction House's, then the way out)
---   DisenchantBag.Way(guideId, count) -> "disenchant" | "auction" | "skip" | nil   the way taken: the player's pick,
---       else Disenchant greens you have while the bags hold any (none: no way is picked)
+--   DisenchantBag.Way(guideId, count) -> "disenchant" | "auction" | "skip"   the way taken: the player's pick,
+--       else Disenchant greens you have while the bags hold any, the way out without (free; the step stays until the
+--       player clicks it, the step's completion is its skill or that tick)
 --   DisenchantBag.SetWay(guideId, way)   the player's pick, per character (QoL.State().disenchantWays)
 --   DisenchantBag.Offer(view, raw) -> entry | nil   what the item button and the step key disenchant now: the current
 --       step is a disenchanting step whose skill goal is open, its way is Disenchant greens you have, the character
@@ -193,7 +194,7 @@ end
 function DB.Way(guideId, count)
 	local pick = type(guideId) == "string" and ways()[guideId]
 	if WAYS[pick] then return pick end
-	return (count or 0) > 0 and "disenchant" or nil
+	return (count or 0) > 0 and "disenchant" or "skip"
 end
 
 function DB.Offer(view)

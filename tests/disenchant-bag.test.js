@@ -160,7 +160,7 @@ emit({ none = attrs(B.item), way = DB.Way("test", #DB.Scan()) or false })`);
 	assert.equal(out[1].back.macro, '/cast Disenchant\n/use 0 2', 'no pick: disenchanting, with greens in the bags');
 	assert.equal(out[2].unknown.shown, false);
 	assert.equal(out[3].done.shown, false);
-	assert.deepEqual([out[4].none.shown, out[4].way], [false, false]);
+	assert.deepEqual([out[4].none.shown, out[4].way], [false, 'skip'], 'no green: the way out is the way taken, nothing to cast');
 });
 
 // The window (the whole addon): the step's region with its ways and the greens.
@@ -248,7 +248,7 @@ emit({ count = m.count, more = m.more, current = m.current, covers = m.covers, r
 	]);
 });
 
-test('the window: five greens list three and "and 2 more"; none leaves every way unpicked and says where greens come from', () => {
+test('the window: five greens list three and "and 2 more"; none takes the way out (still a click to skip) and says where greens come from', () => {
 	const many = windowRun('items[112] = { name = "Gnarled Staff", quality = 2, classID = 2, level = 9 }; w.itemInfo[112] = items[112]; items[113] = { name = "Lucky Charm", quality = 2, classID = 4, level = 7 }; w.itemInfo[113] = items[113]; fill(102, 101, 103, 112, 113)', `
 GF.Layout(); stub.advance(1)
 emit(rows())`);
@@ -256,12 +256,13 @@ emit(rows())`);
 	const none = windowRun('fill(106, 107)', `
 GF.Layout(); stub.advance(1)
 local view = E.GetStepView(E.GetStepIndex())
-emit({ current = E.KindModel("disenchant", view, "profession").current or false, rows = rows() })`);
-	assert.equal(none[0].current, false);
+emit({ current = E.KindModel("disenchant", view, "profession").current or false, rows = rows(), step = E.GetStepIndex() })`);
+	assert.equal(none[0].current, 'skip');
+	assert.equal(none[0].step, 1, 'taking the way out by default does not end the step');
 	assert.deepEqual(none[0].rows.slice(1).map((r) => [r.text, r.sub, r.on]), [
 		['Disenchant greens you have', 'None in your bags  ·  from quests and mobs', false],
 		['Buy cheap greens', 'Auction House · item level 5-15', false],
-		['Skip to the bracer enchants', 'They get you to 20', false],
+		['Skip to the bracer enchants', 'They get you to 20', true],
 	]);
 });
 
