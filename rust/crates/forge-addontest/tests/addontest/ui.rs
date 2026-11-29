@@ -1135,7 +1135,8 @@ fn tab_strip_one_tab_per_open_guide_select_close_move_and_opens_the_picker_for_a
 			closed = closed, pickerNewTab = pickerNewTab })"#)
 	.remove(0);
 	assert_eq!(out["titles"], json!(["Elwynn Forest", "Tailoring 1-300", "Stormwind Reputation"]));
-	assert_eq!(out["ranges"], json!(["(1–13)", "(5–60)", "(12–60)"]), "each tab names its levels after the title, as the guide menu rows do");
+	// A profession guide's tab carries no character-level range (its skill range is in its title).
+	assert_eq!(out["ranges"], json!(["(1–13)", "", "(12–60)"]), "each tab names its levels after the title, as the guide menu rows do");
 	assert!(f(&out["widths"][0]) > f(&out["widths"][1]), "the active tab gets the room to read its title");
 	assert_eq!(out["activeBar"], json!([true, false]));
 	assert_eq!(out["titleInNav"], false, "the tab names the guide; the navigator does not repeat it");
@@ -1236,10 +1237,11 @@ fn compact_mode_with_six_tabs_truncates_the_titles_before_the_close_and_new_tab(
 #[test]
 fn outside_compact_mode_the_strip_is_unchanged_full_height_with_ranges_close_and_new_tab() {
 	let out = run(r#"
-		-- Wide enough for the range beside a few letters of the title (a narrower tab drops the range first).
+		-- Wide enough for the range beside a few letters of the title (a narrower tab drops the range first). The
+		-- third tab: a reputation guide's, with its levels (a profession guide's tab has none).
 		Polestar.Set("ui.width", 450)
 		uistub.openTabs(TABS, 1)
-		local strip, b = GF.parts.strip, shownTabs()[2]
+		local strip, b = GF.parts.strip, shownTabs()[3]
 		emit({ h = strip:GetHeight(), full = GF.Metrics().tabH, range = b.Range:IsShown(), add = strip.Add:IsShown(), rest = b.Close:GetAlpha() })"#)
 	.remove(0);
 	assert_eq!(out["h"], out["full"]);
@@ -1282,7 +1284,7 @@ fn the_menu_lists_the_open_tabs_on_a_page_of_its_own_the_active_one_checked_a_cl
 		json!([
 			{ "text": "Back", "checked": false },
 			{ "text": "Elwynn Forest  (1–13)", "checked": true },
-			{ "text": "Tailoring 1-300  (5–60)", "checked": false },
+			{ "text": "Tailoring 1-300", "checked": false },
 			{ "text": "Stormwind Reputation  (12–60)", "checked": false },
 			{ "text": "Open in new tab", "checked": false }
 		])
