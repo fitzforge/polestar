@@ -362,7 +362,7 @@ emit({ step = E.GetStepIndex(), count = E.GetStepCount(), header = view.goals[2]
 	let goto = |key: &str| out[key].as_array().unwrap().iter().find(|r| r["t"] == "goto").cloned();
 	let way = goto("outside").unwrap_or_else(|| panic!("the way in is a row: {out}"));
 	assert_eq!(way["sub"], "Need a group? Press I for the group finder.", "{out}");
-	assert!(goto("inside").map_or(true, |r| r["sub"] == false), "inside the instance, no finder line: {out}");
+	assert!(goto("inside").is_none_or(|r| r["sub"] == false), "inside the instance, no finder line: {out}");
 	assert_eq!(out["way"], false, "no entrance region: {out}");
 	assert_eq!(out["entrance"], false, "{out}");
 	assert_eq!(out["group"], false, "no group row: {out}");
