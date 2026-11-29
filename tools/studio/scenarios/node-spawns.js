@@ -18,9 +18,9 @@ const HERBALISM = 182;
 const SKINNING = 393;
 const BLACKSMITHING = 164;
 
-// The guide opened at the step whose title starts with `title` (the first gathering step otherwise), the player at
-// `at`, the skills given.
-const OPEN = ({ guide, title, at, skills, extra = '' }) => `local w, E = stub.world, Polestar.Engine
+// The guide opened at its first step with a gathering area goal of kind `t` whose title starts with `title` (else its
+// first such step), the player at `at`, the skills given.
+const OPEN = ({ guide, title, t = 'skill', at, skills, extra = '' }) => `local w, E = stub.world, Polestar.Engine
 ${skills.map(([line, name, rank]) => `w.learnSkill(${line}, ${JSON.stringify(name)}, ${rank}, 75)`).join('\n')}
 stub.fire("SKILL_LINES_CHANGED")
 w.moveTo(${at[0]}, ${at[1]}, ${at[2]}); play.syncZone()
@@ -28,10 +28,16 @@ w.zone, w.subzone = ${JSON.stringify(at[3])}, ${JSON.stringify(at[4] || '')}
 ${extra}
 E.SetGuide(${JSON.stringify(guide)})
 stub.advance(2)
-local G = E.GetGuide()
+local G, first, titled = E.GetGuide(), nil, nil
 for i, s in ipairs(G.steps) do
-	if type(s.title) == "string" and s.title:find(${JSON.stringify(title)}, 1, true) == 1 then E.Goto(i) break end
+	for _, g in ipairs(s.goals or {}) do
+		if g.t == ${JSON.stringify(t)} and E.IsAreaGoal(g) then
+			first = first or i
+			if not titled and type(s.title) == "string" and s.title:find(${JSON.stringify(title)}, 1, true) == 1 then titled = i end
+		end
+	end
 end
+if titled or first then E.Goto(titled or first) end
 stub.advance(2)
 Polestar.Fire("AREA_CHANGED")
 stub.advance(1)
@@ -48,7 +54,7 @@ const CASES = {
 		skills: [[HERBALISM, 'Herbalism', 5]] }),
 	skinning: OPEN({ guide: 'forever/professions/skinning', title: 'Skin', at: [1412, 48.0, 64.0, 'Mulgore', ''],
 		skills: [[SKINNING, 'Skinning', 5]] }),
-	'smith-get': OPEN({ guide: 'forever/professions/blacksmithing', title: 'Get', at: [1412, 45.5, 80.5, 'Mulgore', 'Red Cloud Mesa'],
+	'smith-get': OPEN({ guide: 'forever/professions/blacksmithing', title: 'Get', t: 'collect', at: [1412, 45.5, 80.5, 'Mulgore', 'Red Cloud Mesa'],
 		skills: [[BLACKSMITHING, 'Blacksmithing', 1], [MINING, 'Mining', 20]],
 		extra: 'Polestar.Materials.SetWay("forever/professions/blacksmithing", 2835, "gather")' }),
 };
@@ -72,9 +78,15 @@ const GROUND = `do
 	local layers = C_Map.GetMapArtLayers(map)
 	local info = layers and layers[1]
 	local tex = info and C_Map.GetMapArtLayerTextures(map, 1)
-	local ground = CreateFrame("Frame", nil, Minimap)
+	-- Under the minimap (its own disc made clear), clipped to it: the painting is no part of the minimap's frame.
+	for _, r in ipairs({ Minimap:GetRegions() }) do
+		if tostring(r:GetTexture() or ""):find("pin%-fill") then r:SetAlpha(0) end
+	end
+	local ground = CreateFrame("Frame", nil, UIParent)
 	ground:SetAllPoints(Minimap)
-	ground:SetFrameLevel(Minimap:GetFrameLevel())
+	ground:SetFrameStrata(Minimap:GetFrameStrata())
+	ground:SetFrameLevel(math.max(0, Minimap:GetFrameLevel() - 1))
+	ground:SetClipsChildren(true)
 	local mask = ground:CreateMaskTexture()
 	mask:SetTexture("Interface\\\\AddOns\\\\Polestar\\\\Media\\\\Nav\\\\pin-fill")
 	mask:SetPoint("CENTER")
@@ -119,13 +131,19 @@ stub.advance(0.5)`;
 
 const shots = {};
 const look = skins.pick('polestar', null);
+// Where the minimap shots stand: among the step's spawns (the window's and the map's shots stand in the area).
+const MM_AT = { 'mulgore-copper': [1412, 52.0, 86.0], 'durotar-herbs': [1411, 44.0, 62.0], skinning: [1412, 48.0, 64.0], 'smith-get': [1412, 52.0, 86.0] };
+const MOVE = ([map, x, y]) => `stub.world.moveTo(${map}, ${x}, ${y})
+stub.advance(0.5)
+Polestar.Nav.layers.Update()
+stub.advance(0.5)`;
 for (const [name, lua] of Object.entries(CASES)) {
 	const map = name === 'durotar-herbs' ? 1411 : 1412;
 	shots[`${name}-map`] = { title: `${name}: the world map, every spawn of the step's kinds`, capture: ['WorldMapFrame'], lua: `${look}\n${lua}\n${MAP(map)}` };
 	for (const [tag, s] of [['100', 1], ['064', 0.64]]) {
 		shots[`${name}-mm-${tag}`] = {
 			title: `${name}: the minimap at UI scale ${s}, the rings over the zone's painting, simulated blips`,
-			capture: ['Minimap'], pad: 12, lua: `${look}\n${lua}\n${SCALE(s)}\n${GROUND}`,
+			capture: ['Minimap'], pad: 12, lua: `${look}\n${lua}\n${MOVE(MM_AT[name])}\n${SCALE(s)}\n${GROUND}`,
 		};
 	}
 	shots[`${name}-window`] = { title: `${name}: the guide window on the step`, capture: ['PolestarGuideFrame'], lua: `${look}\n${lua}` };
