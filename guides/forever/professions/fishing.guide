@@ -74,6 +74,7 @@ step Reach level 10
 
 step Train Journeyman Fishing
   tip Needs Fishing skill 50 and level 10.
+  level 10
   train Fishing Journeyman
 
 step Fish in a capital or a nearby lake until 150 · Fishing: Professions tab (K by default)
@@ -100,6 +101,7 @@ step Buy Expert Fishing - The Bass and You · Old Man Heming, Booty Bay
 
 step Read Expert Fishing - The Bass and You
   tip It teaches Expert Fishing: needs Fishing skill 125 and level 20.
+  level 20
   train Fishing Expert "Read Expert Fishing - The Bass and You"
 
 step Buy 11 Bright Baubles
@@ -194,6 +196,7 @@ step Hand in Nat Pagle, Angler Extreme
 
 step Train Artisan Fishing
   tip Nat Pagle teaches it once his quest is done: needs Fishing skill 225 and level 35.
+  level 35
   train Fishing Artisan
 
 step Buy 16 Bright Baubles

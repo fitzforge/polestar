@@ -97,7 +97,7 @@ the build (`note: … has no safe area`) when none is safe. Fishing keeps its ro
 
 | Entry | Step |
 |---|---|
-| `{ train: <Rank> }` | **Learn <Profession>** / **Train <Rank> <Profession>** (checked against the rank's skill; the rank sets the cap the next targets must stay under) |
+| `{ train: <Rank> }` | **Learn <Profession>** / **Train <Rank> <Profession>** (checked against the rank's skill; the rank sets the cap the next targets must stay under), with the rank's level gate from the data as a `level` goal of the step (Fishing's 10, 20, 35; a book's read step and Nat Pagle's train step too) |
 | `{ learn: <spell> }` | **Learn <recipe>** on the same trainer visit; the build fails when a recipe that gives points was learnable on that visit and is missing, or when one is learned on a later visit than it could have been |
 | `{ tool: <item> }`, `{ buy: <item>, count }` | **Buy a <tool>** / **Buy N <item>** (`buy … nearest`) |
 | `{ track: <spell>, name }` | **Turn on <tracking>** (`cast`) |

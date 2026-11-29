@@ -24,6 +24,7 @@ step Reach level 16
 step Learn Pick Lock
   tip Any Rogue trainer teaches it; it starts Lockpicking.
   when !knows 1804
+  level 16
   train class
 
 step Buy Thieves' Tools

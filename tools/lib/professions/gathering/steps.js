@@ -247,7 +247,7 @@ function renderRoute(ctx, prof, route) {
 		}
 		step('quest', `Hand in ${pagle.title}`, null, ['  zone Dustwallow Marsh', '  turnin 6607']);
 		const art = (pd.ranks || []).find((x) => x.name === 'Artisan');
-		step('train', `Train Artisan ${P}`, `Nat Pagle teaches it once his quest is done: needs ${P} skill ${art.minSkill} and level ${art.minLevel}.`, [`  train ${pq} Artisan`]);
+		step('train', `Train Artisan ${P}`, `Nat Pagle teaches it once his quest is done: needs ${P} skill ${art.minSkill} and level ${art.minLevel}.`, [...(art.minLevel > 1 ? [`  level ${art.minLevel}`] : []), `  train ${pq} Artisan`]);
 	};
 
 	for (const sec of route.sections) {
@@ -262,7 +262,8 @@ function renderRoute(ctx, prof, route) {
 				rank = e.train;
 				const title = e.train === 'Apprentice' ? `Learn ${P}` : `Train ${e.train} ${P}`;
 				const tip = e.tip || (e.train === 'Apprentice' ? 'No character level needed.' : `Needs ${P} skill ${r.minSkill}${r.minLevel > 1 ? ` and level ${r.minLevel}` : ''}.`);
-				step('train', title, tip, [`  train ${pq} ${e.train}`]);
+				// The rank's level gate (Forever's data: Fishing's Journeyman 10) as a goal of the step, never only a tip.
+				step('train', title, tip, [...(r.minLevel > 1 ? [`  level ${r.minLevel}`] : []), `  train ${pq} ${e.train}`]);
 			} else if (e.learn) {
 				const r = recipes.get(e.learn);
 				if (!r) {
@@ -395,7 +396,7 @@ function renderRoute(ctx, prof, route) {
 				} else if (e.spell) {
 					// A class spell that opens the skill (Pick Lock): the class trainer, skipped once known.
 					reach(e.minLevel || 1, e.levelTip);
-					step('train', `Learn ${e.name}`, e.tip, [`  when !knows ${e.spell}`, '  train class']);
+					step('train', `Learn ${e.name}`, e.tip, [`  when !knows ${e.spell}`, ...((e.minLevel || 1) > 1 ? [`  level ${e.minLevel}`] : []), '  train class']);
 				} else if (e.pick) {
 					// Lockpicking: boxes to pick at their places (each object's spawns on its map, from the data); the skill
 					// stops at `levelCap` times the character level, so a level step comes first where the target asks it.
@@ -434,7 +435,7 @@ function renderRoute(ctx, prof, route) {
 					}
 					if (r.minSkill > skill) errs.push(`${r.name} needs skill ${r.minSkill}; the route is at ${skill}`);
 					step('buy', `Buy ${itemName(e.book)}${e.row ? ` · ${e.row}` : ''}`, e.tip, [`  buy ${e.book} x1 nearest`, `  auction ${e.book} x1`]);
-					step('train', `Read ${itemName(e.book)}`, `It teaches ${r.name} ${P}: needs ${P} skill ${r.minSkill} and level ${r.minLevel}.`, [`  train ${pq} ${r.name} "Read ${itemName(e.book)}"`]);
+					step('train', `Read ${itemName(e.book)}`, `It teaches ${r.name} ${P}: needs ${P} skill ${r.minSkill} and level ${r.minLevel}.`, [...(r.minLevel > 1 ? [`  level ${r.minLevel}`] : []), `  train ${pq} ${r.name} "Read ${itemName(e.book)}"`]);
 					rank = r.name;
 				} else if (e.pagle) {
 					pagleSteps(e);
