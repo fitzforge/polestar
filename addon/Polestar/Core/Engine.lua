@@ -3942,17 +3942,19 @@ function Own.areaCount(goal, c)
 end
 
 -- Marks area c's spawns within the tracking reach of the player (pc, px, py) as passed now, and says whether the
--- player has looked over the area: AREA_COVER of its spawns passed within the reach since its respawn time (a pass
--- older than that counts no more: the node may be up again). The reach is the minimap's own (Pins.MinimapView, where
--- Find Minerals and Find Herbs show their dots), else AREA_TRACK yards. True without spawn data (the idle time alone
--- decides then).
+-- player has looked over the area: AREA_COVER of its spawns passed within the reach in the last respawn time, or the
+-- area's own sweep (`lap`) when that is longer (a pass older counts no more: the node may be up again; Main, try12.1:
+-- Jangolode Mine and Jaguero Isle take 15-20 minutes to sweep, longer than a node's respawn). The reach is the
+-- minimap's own (Pins.MinimapView, where Find Minerals and Find Herbs show their dots), else AREA_TRACK yards. True
+-- without spawn data (the idle time alone decides then).
 function Own.areaChecked(goal, c, pc, px, py, now)
 	local s = Own.areaSpawnsOf(goal, c)
 	local w = Own.areaWorld(c)
 	if not (s and w) then return true end
 	local P = ns.Pins
 	local reach = P and P.MinimapView and P.MinimapView() or Own.AREA_TRACK
-	local r2, back, passed = reach ^ 2, tonumber(c.respawn) or Own.AREA_RESPAWN[Own.gatherLine(goal) or 0] or 300, 0
+	local respawn = tonumber(c.respawn) or Own.AREA_RESPAWN[Own.gatherLine(goal) or 0] or 300
+	local r2, back, passed = reach ^ 2, math.max(respawn, tonumber(c.lap) or 0), 0
 	for i = 1, s.n do
 		if pc == w.c and (s.x[i] - px) ^ 2 + (s.y[i] - py) ^ 2 <= r2 then s.seen[i] = now end
 		local t = s.seen[i]
