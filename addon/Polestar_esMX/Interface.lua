@@ -1045,6 +1045,7 @@ L["You are out of Runes of Teleportation and this vendor sells them: buying one 
 L["Fish for %s"] = "Pescar %s"
 L["%s near %s, %s"] = "%s cerca de %s, %s"
 L["%s in %s"] = "%s en %s"
+L["Put %s on the pole"] = "Pon %s en la caña"
 L["North %s"] = "%s, norte"
 L["Northeast %s"] = "%s, noreste"
 L["East %s"] = "%s, este"
