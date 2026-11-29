@@ -466,3 +466,11 @@ for i, r in ipairs(areaRows()) do back[i] = r.name .. (r.on and "*" or "") end
 emit({ back = table.concat(back, "|") })`);
 	assert.match(second.back, /Skywatcher Plateau\*/, 'kept across a reload');
 });
+
+test('the action row over its areas has no "Choose another" button: the area rows are the choice', () => {
+	const out = run('', `at(1)
+local r = GF.RegionFrame("areas").List[1]
+emit({ alt = r.Alt:IsShown(), text = plain(r.Text:GetText()) })`);
+	assert.match(out.text, /^Mine Copper and Tin until 50/);
+	assert.equal(out.alt, false, 'one control per choice: no ↻ beside the rows that pick the area');
+});

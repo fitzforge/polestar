@@ -675,10 +675,14 @@ end
 -- of its steps carry a quest goal, `passes` the rest (its own zone when no
 -- goal has one). Cached per guide until guides register again.
 local QUEST_STEPS = 6
+-- The professions' tools a guide has the character get (Mining Pick, Blacksmith Hammer, Skinning Knife, Fishing Pole,
+-- Arclight Spanner, Runed Copper Rod): a profession guide's Tools fact.
+local PROFESSION_TOOLS = { [2901] = true, [5956] = true, [7005] = true, [6256] = true, [6219] = true, [6218] = true }
 local function guideFacts(g)
 	local f = factCache[g.id]
 	if f then return f end
-	f = { quests = 0, questsIn = {}, passes = {} }
+	f = { quests = 0, questsIn = {}, passes = {}, tools = {} }
+	local toolSeen = {}
 	local G, C = ns.Guides, ns.Compat
 	local full, fresh = nil, false
 	if G and G.Peek then full, fresh = G.Peek(g.id) end
@@ -699,6 +703,12 @@ local function guideFacts(g)
 			for _, goal in ipairs(step.goals) do
 				if applies(goal.only) then
 					if goal.t == "accept" then f.quests = f.quests + 1 end
+					-- A profession's tool the guide has the character get (its Details' Tools, item tiles).
+					local tool = goal.item or goal.makes
+					if tool and PROFESSION_TOOLS[tool] and not toolSeen[tool] then
+						toolSeen[tool] = true
+						f.tools[#f.tools + 1] = { item = tool, itemName = goal.itemName }
+					end
 					local name = mapName(goal.map)
 					if name then
 						if not questSteps[name] then
@@ -2105,10 +2115,18 @@ local function renderDetails(byId, tabs, active)
 		end
 		G.Unpeek(g.id, fresh)
 	end
-	if g.stepCount then facts[#facts + 1] = { L["Steps"], tostring(g.stepCount) } end
-	if info.quests > 0 then facts[#facts + 1] = { L["Quests"], tostring(info.quests) } end
-	if #info.questsIn > 0 then facts[#facts + 1] = { L["Quests in"], info.questsIn, "textDim" } end
-	if #info.passes > 0 then facts[#facts + 1] = { L["Passes through"], info.passes, "textDim" } end
+	if g.category == "Professions" then
+		-- A profession guide's facts are about the profession: its skill range and the tools it has you get. Its
+		-- levels are the chip above; steps, quests and the zones of both factions' loops say nothing here (Fitz, 0.4.4).
+		local lo, hi = (type(g.title) == "string" and g.title or ""):match("(%d+)%-(%d+)%s*$")
+		if lo then facts[#facts + 1] = { L["Skill"], lo .. "-" .. hi } end
+		if #info.tools > 0 then facts[#facts + 1] = { L["Tools"], rewards = info.tools } end
+	else
+		if g.stepCount then facts[#facts + 1] = { L["Steps"], tostring(g.stepCount) } end
+		if info.quests > 0 then facts[#facts + 1] = { L["Quests"], tostring(info.quests) } end
+		if #info.questsIn > 0 then facts[#facts + 1] = { L["Quests in"], info.questsIn, "textDim" } end
+		if #info.passes > 0 then facts[#facts + 1] = { L["Passes through"], info.passes, "textDim" } end
+	end
 	local nextText = nextFact(g, byId)
 	if nextText then facts[#facts + 1] = { L["Next"], nextText, "textDim" } end
 	d.FactRule:ClearAllPoints()
