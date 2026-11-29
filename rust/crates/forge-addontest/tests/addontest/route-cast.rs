@@ -76,6 +76,21 @@ function journey()
 	end
 	return rows
 end
+-- The Journey's first row while its leg waits: its icon greyed, its time in the warning colour, its tooltip's wait.
+function journeyWait()
+	local legs, ci = N.GetRoute()
+	local s = J.Sample(UIParent)
+	local left = {}
+	for i = ci or 1, legs and #legs or 0 do left[#left + 1] = legs[i] end
+	s.legs = left
+	s.Layout(320)
+	local r = s.rows[1]
+	local wr, wg, wb = Polestar.Theme.Color("warning")
+	local tr, tg, tb = r.Time:GetTextColor()
+	local warn = math.abs(tr - wr) < 0.01 and math.abs(tg - wg) < 0.01 and math.abs(tb - wb) < 0.01
+	local tip = N.travel.WaitText and N.travel.WaitText(left[1]) or false
+	return { grey = r.Icon.desaturated or false, warn = warn, time = r.Time:GetText() or false, tip = tip }
+end
 -- The arrow: its mode, its caption, its leg icon and whether that is greyed.
 function arrow()
 	return { A.GetMode() or false, A.distText:GetText() or false, A.legIcon:GetTexture() or false, A.legIcon.desaturated or false }
@@ -329,12 +344,12 @@ fn a_hearth_leg_waiting_on_its_cooldown_counts_down_in_the_journey_and_on_the_ar
 		stub.advance(10) -- a cooldown starts at a time above 0
 		stone(GetTime(), 12)
 		r.first = plan{ from = TANARIS, to = RAZOR, spells = {}, runes = 0 }
-		r.waiting = { journey = journey()[1], label = N.travel.CurrentLabel(), arrow = arrow(), button = button(), key = key() }
+		r.waiting = { journey = journey()[1], wait = journeyWait(), label = N.travel.CurrentLabel(), arrow = arrow(), button = button(), key = key() }
 		stub.advance(3)
 		r.later = { journey = journey()[1], arrow = arrow() }
 		stub.advance(9)
 		local legs, ci = N.GetRoute()
-		r.ready = { first = legs and legs[ci].kind or false, journey = journey()[1], label = N.travel.CurrentLabel(), arrow = arrow(), button = button(), key = key() }
+		r.ready = { first = legs and legs[ci].kind or false, journey = journey()[1], wait = journeyWait(), label = N.travel.CurrentLabel(), arrow = arrow(), button = button(), key = key() }
 		r.forbidden = table.concat(forbidden, ", ")
 		emit(r)"#,
 	) else {
@@ -342,14 +357,18 @@ fn a_hearth_leg_waiting_on_its_cooldown_counts_down_in_the_journey_and_on_the_ar
 	};
 	assert!(out["first"].as_str().unwrap().starts_with("hearth|"), "{out}");
 	let w = &out["waiting"];
-	assert_eq!(w["journey"], json!([134414, "Wait 0:11 for your Hearthstone, then hearth to Razor Hill"]), "the hearth row: the Hearthstone's icon, the wait: {out}");
+	// The Journey's row keeps its own line; the wait is its greyed icon and its time counting down in the warning
+	// colour, "Hearthstone ready in 0:11" in its tooltip (the route's caption still says it in full).
+	assert_eq!(w["journey"][0], 134414, "the hearth row: the Hearthstone's icon: {out}");
+	assert!(w["journey"][1].as_str().unwrap().starts_with("Hearth to Razor Hill"), "the row's own line: {out}");
+	assert_eq!(json!([w["wait"]["grey"], w["wait"]["warn"], w["wait"]["tip"]]), json!([true, true, "Hearthstone ready in 0:11"]), "{out}");
 	assert_eq!(w["label"], "Wait 0:11 for your Hearthstone, then hearth to Razor Hill", "{out}");
 	assert_eq!(w["arrow"], json!(["instruction", "Hearthstone ready in 0:11", 134414, true]), "the arrow waits with the greyed stone: {out}");
 	assert_eq!(w["button"]["item"], "item:6948", "{out}");
 	assert_eq!(w["button"]["grey"], true, "{out}");
 	assert_eq!(w["button"]["sweep"], 12, "the cooldown's sweep: {out}");
 	assert_eq!(w["key"], json!([false, false, false, false]), "the key leaves a stone on its cooldown: {out}");
-	assert_eq!(out["later"]["journey"][1], "Wait 0:08 for your Hearthstone, then hearth to Razor Hill", "it counts down: {out}");
+	assert!(out["later"]["journey"][1].as_str().unwrap().starts_with("Hearth to Razor Hill"), "the line stays put while the wait counts down: {out}");
 	assert_eq!(out["later"]["arrow"][1], "Hearthstone ready in 0:08", "{out}");
 	let r = &out["ready"];
 	assert_eq!(r["first"], "hearth", "{out}");
@@ -359,6 +378,7 @@ fn a_hearth_leg_waiting_on_its_cooldown_counts_down_in_the_journey_and_on_the_ar
 	assert!(plain(&r["journey"][1]), "{out}");
 	assert!(plain(&r["label"]), "{out}");
 	assert_eq!(json!([r["arrow"][0], r["arrow"][2], r["arrow"][3]]), json!(["instruction", 134414, false]), "{out}");
+	assert_eq!(json!([r["wait"]["grey"], r["wait"]["warn"]]), json!([false, false]), "ready: the row's own colours: {out}");
 	assert!(plain(&r["arrow"][1]), "the arrow says the leg again: {out}");
 	assert_eq!(r["button"]["grey"], false, "ready: {out}");
 	assert_eq!(r["button"]["sweep"], false, "{out}");
@@ -392,7 +412,8 @@ fn astral_recall_waiting_on_its_cooldown_counts_down_the_same_way() {
 	};
 	assert!(out["first"].as_str().unwrap().starts_with("teleport|Cast Astral Recall"), "{out}");
 	let w = &out["waiting"];
-	assert_eq!(w["journey"], json!([900556, "Wait 0:11, then cast Astral Recall"]), "{out}");
+	assert_eq!(w["journey"][0], 900556, "{out}");
+	assert!(w["journey"][1].as_str().unwrap().starts_with("Cast Astral Recall"), "the row's own line, the wait in its time: {out}");
 	assert_eq!(w["label"], "Wait 0:11, then cast Astral Recall", "{out}");
 	assert_eq!(w["arrow"], json!(["instruction", "Astral Recall ready in 0:11", 900556, true]), "{out}");
 	assert_eq!(w["button"]["spell"], "Astral Recall", "{out}");

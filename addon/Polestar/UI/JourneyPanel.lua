@@ -11,9 +11,9 @@
 --
 -- A teleport's step shows its spell's icon and a hearth's the Hearthstone's
 -- (JP.Icon: Nav.travel.LegIcon; the glyph while the client gives none). A
--- hearth or teleport still on its cooldown reads "Wait 4:12 for your
--- Hearthstone, then hearth to Razor Hill" (Nav.travel.LegLabel), counting down
--- with the times.
+-- hearth or teleport still on its cooldown keeps its own line ("Hearth to
+-- Razor Hill"): its icon greyed, its time counting down in the warning colour,
+-- "Hearthstone ready in 4:12" (Nav.travel.WaitText) in its tooltip.
 --
 -- Shown while the route has more than one leg (Nav.travel.Active()): a lone
 -- walk is the arrow's own distance and time, so a one-line journey would
@@ -137,12 +137,12 @@ local function placeName(p)
 	return nil
 end
 
--- A step's line: the planner's caption (a hearth or teleport waiting on its
--- cooldown counts it down: Nav.travel.LegLabel), else the kind's words and
--- where it ends; a walk reads "Ride to" for a character who can ride (ns.CanRide).
+-- A step's line: the planner's caption, else the kind's words and where it
+-- ends; a walk reads "Ride to" for a character who can ride (ns.CanRide). A
+-- hearth or teleport waiting on its cooldown keeps its caption: the wait is
+-- its time and its greyed icon (paintWait), never a second time in the line.
 function JP.StepText(leg)
-	local T = ns.Nav and ns.Nav.travel
-	local label = T and T.LegLabel and T.LegLabel(leg) or leg.label
+	local label = leg.label
 	if nonEmpty(label) then return label end
 	local text = leg.kind == "walk" and ns.CanRide() and L["Ride to %s"] or STEP_TEXT[leg.kind] or L["Go to %s"]
 	return format(text, placeName(leg.to) or L["the next stop"])
@@ -156,9 +156,22 @@ local function iconOf(leg)
 end
 JP.Icon = iconOf
 
--- A leg whose caption can count down (JP.StepText): its text follows each second.
-local function counts(leg)
-	return leg ~= nil and (leg.kind == "hearth" or leg.kind == "teleport")
+-- The seconds a hearth or teleport leg still waits on its cooldown (Nav.travel.LegWait), nil when it can be
+-- cast now and for every other leg.
+local function waitOf(leg)
+	if leg == nil or (leg.kind ~= "hearth" and leg.kind ~= "teleport") then return nil end
+	local T = ns.Nav and ns.Nav.travel
+	local w = T and T.LegWait and T.LegWait(leg)
+	return w and w > 0 and w or nil
+end
+
+-- A row's leg while it waits: its cast's icon greyed and its time in the warning colour; back to the row's
+-- own colours once it can be cast (each second, fillTimes).
+local function paintWait(r, leg, current)
+	local waiting = waitOf(leg) ~= nil
+	if r.psIcon and r.Icon.SetDesaturated then r.Icon:SetDesaturated(waiting) end
+	if r.psIcon then r.Icon:SetVertexColor(1, 1, 1, waiting and 0.6 or (current and 1 or 0.7)) end
+	W.Color(r.Time, waiting and "warning" or (current and "text" or "textMuted"))
 end
 
 local function glyphOf(leg)
@@ -405,6 +418,11 @@ end
 local function rowEnter(self)
 	local lines = {}
 	if self.Sub:IsShown() then lines[#lines + 1] = self.Sub:GetText() end
+	-- Waiting on its cooldown: "Hearthstone ready in 4:12".
+	local T = ns.Nav and ns.Nav.travel
+	local leg = shownLegs and self.psLeg and shownLegs[self.psLeg]
+	local wait = leg and waitOf(leg) and T.WaitText and T.WaitText(leg)
+	if wait then lines[#lines + 1] = { wait, Theme.Color("warning") } end
 	local P = ns.Nav and ns.Nav.prompts
 	if self.psCurrent and P and P.CanSkip and P.CanSkip() then
 		lines[#lines + 1] = { L["Click to skip this leg"], Theme.Accent() }
@@ -560,14 +578,15 @@ local function fillStructure(legs, ci)
 		r.Text:SetText(JP.StepText(leg))
 		r.Bar:SetShown(current)
 		-- A real icon keeps its own colours (out of the theme's repaints); a glyph takes the palette.
+		r.psIcon = icon ~= nil
 		if icon then
 			W.Uncolor(r.Icon)
-			r.Icon:SetVertexColor(1, 1, 1, current and 1 or 0.7)
 		else
+			if r.Icon.SetDesaturated then r.Icon:SetDesaturated(false) end
 			W.Color(r.Icon, current and "accent" or "textMuted")
 		end
 		W.Color(r.Text, current and "text" or "textDim")
-		W.Color(r.Time, current and "text" or "textMuted")
+		paintWait(r, leg, current)
 		W.Color(r.Num, current and "textDim" or "textMuted")
 		-- The line under the step: a ride's departure once known, a walk's hostile towns.
 		local hub = hubText(leg)
@@ -601,7 +620,7 @@ local function fillTimes()
 			setTime(r.Time, view.secs[i])
 			if r.Sub:IsShown() then r.Sub:SetText(view.dep[i] and JP.DepartureText(i) or r.psHub) end
 			local leg = shownLegs and r.psLeg and shownLegs[r.psLeg]
-			if counts(leg) then r.Text:SetText(JP.StepText(leg)) end
+			if leg then paintWait(r, leg, r.psCurrent) end
 		end
 	end
 end
