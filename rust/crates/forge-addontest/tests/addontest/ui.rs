@@ -286,14 +286,14 @@ fn with_expand_step_tips_off_the_tip_is_one_line_until_clicked() {
 }
 
 // A note of several lines (a where line, then "Careful: …") folded showed every line in the one line the tip makes
-// room for, drawn over "Next step" under it. Folded, the tip shows its first line; opened, all of it; either way
-// the text fits its tip, and the next part starts under the tip.
+// room for, drawn over "Next step" under it. Folded, the tip shows its first line and its caution lines (a safety
+// line is never folded away), each with its room; opened, all of it; either way the text fits its tip.
 #[test]
-fn a_tip_of_several_lines_folds_to_its_first_line_and_never_runs_past_its_room_folded_or_opened() {
+fn a_tip_of_several_lines_folds_to_its_first_and_caution_lines_and_never_runs_past_its_room_folded_or_opened() {
 	let out = run(r#"
 		Polestar.Set("ui.width", 300)
 		Polestar.Set("ui.notesOpen", false)
-		uistub.guides[uistub.elwynn].steps[3].note = "Kobolds by the mine.\nCareful: they come in pairs.\nCareful: the foreman hits hard."
+		uistub.guides[uistub.elwynn].steps[3].note = "Kobolds by the mine.\nThe foreman waits inside.\nCareful: they come in pairs."
 		uistub.setGuide(uistub.elwynn, 3)
 		local tip = GF.parts.tip
 		local function state()
@@ -302,15 +302,21 @@ fn a_tip_of_several_lines_folds_to_its_first_line_and_never_runs_past_its_room_f
 		local folded = state()
 		tip:Click()
 		local opened = state()
-		emit({ folded = folded, opened = opened })"#)
+		tip:Click()
+		uistub.guides[uistub.elwynn].steps[3].note = "Kobolds by the mine.\nThe foreman waits inside."
+		uistub.setStep(4)
+		uistub.setStep(3)
+		emit({ folded = folded, opened = opened, plain = state() })"#)
 	.remove(0);
 	let pads = 12.0; // GF.Space "tipPad", above and below the text
 	assert_eq!(out["folded"]["open"], false);
-	assert_eq!(text(&out["folded"]["text"]), "Kobolds by the mine.", "folded: the first line only");
+	assert_eq!(text(&out["folded"]["text"]), "Kobolds by the mine.\nCareful: they come in pairs.", "folded: the first line and the caution line");
 	assert!(f(&out["folded"]["textH"]) + pads <= f(&out["folded"]["h"]) + 0.5, "folded: the text fits its tip: {}", out["folded"]);
 	assert_eq!(out["opened"]["open"], true);
-	assert_eq!(text(&out["opened"]["text"]), "Kobolds by the mine.\nCareful: they come in pairs.\nCareful: the foreman hits hard.", "opened: all of it");
+	assert_eq!(text(&out["opened"]["text"]), "Kobolds by the mine.\nThe foreman waits inside.\nCareful: they come in pairs.", "opened: all of it");
 	assert!(f(&out["opened"]["textH"]) + pads <= f(&out["opened"]["h"]) + 0.5, "opened: the text fits its tip: {}", out["opened"]);
+	assert_eq!(text(&out["plain"]["text"]), "Kobolds by the mine.", "no caution line: the first line alone");
+	assert!(f(&out["plain"]["textH"]) + pads <= f(&out["plain"]["h"]) + 0.5, "{}", out["plain"]);
 }
 
 #[test]

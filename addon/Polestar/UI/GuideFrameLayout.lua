@@ -54,6 +54,29 @@ ns.UI.GuideFrame.Part(function(GF)
 		return false
 	end
 
+	-- A note's caution lines, by the word that opens them in each language the guides are translated into
+	-- (the English "Careful:"; the guide translations' own words, which aren't always the interface's).
+	local CAUTION = { Careful = true, Vorsicht = true, Cuidado = true, Attention = true, Prudence = true,
+		["Осторожно"] = true, ["주의"] = true, ["注意"] = true, ["小心"] = true }
+	local function caution(line)
+		local ascii, wide = line:match("^%s*(.-)%s*:"), line:match("^%s*(.-)：")
+		return (ascii ~= nil and CAUTION[ascii] == true) or (wide ~= nil and CAUTION[wide] == true)
+	end
+	-- A folded tip: the note's first line and every caution line after it (a safety line is never folded
+	-- away), each on a line of its own -> the text, how many lines.
+	local fold = {}
+	local function foldNote(note)
+		local n = 0
+		for line in (note .. "\n"):gmatch("([^\n]*)\n") do
+			if n == 0 or caution(line) then
+				n = n + 1
+				fold[n] = line
+			end
+		end
+		for i = #fold, n + 1, -1 do fold[i] = nil end
+		return table.concat(fold, "\n"), n
+	end
+
 	-- Measure and place the card's parts; the goals area's own height is left
 	-- to fitGoals (its contents, within the cap). -> the card's height without
 	-- the goals area
@@ -178,14 +201,21 @@ ns.UI.GuideFrame.Part(function(GF)
 		local tip = card.Tip
 		if tip:IsShown() then
 			tip.Text:SetWidth(cw - 18)
-			-- Folded, the tip is one line: a note of several lines ("…\nCareful: …") shows its first, as a
-			-- line break would draw the rest past the one line the tip makes room for, over the rows under
-			-- it ("Next step"). Opened, all of it.
+			-- Folded, the note's first line and its caution lines ("Careful: …"), each one line, with the
+			-- room they take: a line break used to draw lines past the one line the tip made room for, over
+			-- the rows under it ("Next step"). Opened, all of it.
 			local note = tip.psNote
-			if note then tip.Text:SetText(tipOpen and note or note:match("^[^\n]*")) end
+			local lines = 1
+			if note then
+				local text
+				if tipOpen then text = note else text, lines = foldNote(note) end
+				tip.Text:SetText(text)
+			end
 			tip.Text:SetWordWrap(tipOpen)
 			tip.psOpen = tipOpen
-			local th = tipOpen and tip.Text:GetStringHeight() or min(tip.Text:GetStringHeight(), tip.Text:GetLineHeight())
+			local lh = tip.Text:GetLineHeight()
+			local th = tipOpen and tip.Text:GetStringHeight()
+				or min(tip.Text:GetStringHeight(), lines * lh + (lines - 1) * (tip.Text.GetSpacing and tip.Text:GetSpacing() or 0))
 			-- Its room above and below the text, and its gap under the goals
 			-- (GF.Space "tipPad", "tipGap").
 			local pad, gap = GF.Space("tipPad", 6), GF.Space("tipGap", 2)
