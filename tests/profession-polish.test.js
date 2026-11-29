@@ -27,6 +27,8 @@ const MINING = `{ id = "test/mining", pack = "test", title = "Mining 1-300", min
 		{ title = "Buy a Mining Pick", section = 1, goals = { { t = "buy", item = 2901, itemName = "Mining Pick", count = 1, npc = 1250, npcName = "Rachel", map = 1429, x = 45, y = 45 } } },
 		{ title = "Craft 5 Bolts of Woolen Cloth", section = 1, goals = { { t = "craft", spell = 2964, spellName = "Bolt of Woolen Cloth", item = 2997, itemName = "Bolt of Woolen Cloth", skillLine = 197, count = 5,
 			reagents = { { item = 2592, itemName = "Wool Cloth", count = 3 } } } } },
+		{ title = "Smelt Bronze to 65", section = 1, goals = { { t = "craft", spell = 2659, spellName = "Smelt Bronze", item = 2841, itemName = "Bronze Bar", skillLine = 186,
+			untilSkill = 65, yellow = 65, grey = 90, reagents = { { item = 2840, itemName = "Copper Bar", count = 1 } } } } },
 	} }`;
 
 const LEVELING = `{ id = "test/level", pack = "test", title = "Elwynn Forest", minLevel = 1, maxLevel = 10, zone = 1429, zoneName = "Elwynn Forest",
@@ -203,6 +205,16 @@ emit(plain(GF.parts.after.Text:GetText()))`);
 	assert.equal(out, 'Next step: Turn on Find Minerals');
 });
 
+test('"Next step:" says the next step\'s action without its target: no "until 65", no "to 65"', () => {
+	const [out] = run(`
+at(6)
+local gather = plain(GF.parts.after.Text:GetText())
+at(11)
+emit({ gather = gather, craft = plain(GF.parts.after.Text:GetText()) })`);
+	assert.equal(out.gather, 'Next step: Mine Chunk of Amber and Copper');
+	assert.equal(out.craft, 'Next step: Smelt Bronze');
+});
+
 test('a step whose goals are all left out for the character keeps its title', () => {
 	const [out] = run(`
 at(9)
@@ -244,7 +256,7 @@ Polestar.Set("ui.compact", false)
 E.SetGuide("test/level"); stub.advance(1); GF.Render(); GF.Layout()
 emit({ band = band, guideCount = guideCount, before = before, short = short, level = count() })`);
 	assert.equal(out.band, 'Mining 65-125 · 2 of 5');
-	assert.equal(out.guideCount, '8 / 11', 'the guide\'s own count, for the hover');
+	assert.equal(out.guideCount, '8 / 12', 'the guide\'s own count, for the hover');
 	assert.equal(out.before, 'Mining · 2 of 2', 'the steps before the first band under its profession');
 	assert.equal(out.short, '65-125 · 2/5');
 	assert.equal(out.level, '1 / 1');
