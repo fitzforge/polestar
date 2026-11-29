@@ -1219,6 +1219,25 @@
 				{ "n": 5, "action": "use-item", "item": { "id": 9281 }, "fact": "and the Red at 3005-D, before Mekgineer Thermaplugg, the Prismatic Punch Card.", "confidence": "high" }
 			],
 			"note": "Data Rescue (2930): the Prismatic Punch Card is made in four steps at the Matrix Punchograph terminals 3005-A to 3005-D, each card turning into the next (the quest's own text and the game's data: the cards 9279, 9280, 9282, 9281 and 9316); the first terminal stands in the outer halls, outside the instance, the others inside. Nothing in the guides said so."
+		},
+		"4201": {
+			"steps": [
+				{ "n": 2, "action": "loot", "target": { "type": "npc", "id": 6146 }, "item": { "id": 11405 }, "fact": "The Giant Silver Veins drop from the elite cliff giants on the clifftops of southern Azshara.", "confidence": "high" },
+				{ "n": 3, "action": "use-item", "target": { "type": "object", "id": 165678 }, "item": { "id": 11412 }, "fact": "Use Nagmara's Vial, given with the quest, at the small spring of Golakka Crater on the hill by the Golakka Hot Springs in Un'Goro Crater: it becomes Nagmara's Filled Vial.", "place": { "map": 1449, "x": 31.96, "y": 49.63, "f": "e" }, "confidence": "high" },
+				{ "n": 4, "action": "collect", "item": { "id": 8846 }, "fact": "Gromsblood is an herb: gather it with Herbalism or buy it.", "confidence": "high" },
+				{ "n": 5, "action": "turnin", "target": { "type": "npc", "id": 9500 }, "fact": "Hand everything to Mistress Nagmara, inside Blackrock Depths.", "confidence": "high" }
+			],
+			"note": "The Love Potion (4201): the quest's own text (\"Bring 4 Gromsblood, 10 Giant Silver Veins and Nagmara's Filled Vial to Mistress Nagmara in Blackrock Depths\"); the game's data: Nagmara's Vial (11412) used at Golakka Crater (object 165678) makes Nagmara's Filled Vial (11413); our data has the veins (11405) drop from the cliff giants (6146) of Azshara. The steps for its work out in the world gave only the rows."
+		},
+		"4743": {
+			"steps": [
+				{ "n": 1, "action": "use-item", "item": { "id": 12339 }, "fact": "Open Vaelan's Gift, given with the quest: it holds the Orb of Draconic Energy and the Unforged Seal of Ascension.", "confidence": "high" },
+				{ "n": 2, "action": "kill", "target": { "type": "npc", "id": 10321 }, "fact": "With a group, bring Emberstrife in the Wyrmbog of Dustwallow Marsh down to about a tenth of his health, then stop attacking.", "confidence": "high" },
+				{ "n": 3, "action": "use-item", "item": { "id": 12323 }, "fact": "Put the Unforged Seal on the ground before him,", "confidence": "high" },
+				{ "n": 4, "action": "use-item", "target": { "type": "npc", "id": 10321 }, "item": { "id": 12300 }, "fact": "then use the Orb of Draconic Energy on him to take control, and cast his flame on the seal from the pet bar.", "confidence": "high" },
+				{ "n": 5, "action": "collect", "item": { "id": 12324 }, "fact": "Loot the Forged Seal of Ascension from the ground and take it back to Vaelan inside Lower Blackrock Spire.", "confidence": "high" }
+			],
+			"note": "Seal of Ascension (4743): the quest's own text (\"place the Unforged Seal of Ascension before the great beast ... use the Orb of Draconic Energy on his weakened form ... force the Flames of the Black Dragonflight upon the Unforged Seal\"); the game's data: Vaelan's Gift (12339) holds the Orb (12300) and the Unforged Seal (12323), whose use places an object; the forged seal (12324) is looted from object 175322. The step for its work out in the world gave only the row."
 		}
 	}
 }
