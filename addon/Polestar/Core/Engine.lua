@@ -3274,12 +3274,20 @@ function Own.loopLevel(c)
 	return tonumber(l) or 1
 end
 
--- What a loop or area goal still needs: skill points to its `skill` target, or items.
+-- What a loop or area goal still needs: skill points to its `skill` target, or items. A paired gathering step's
+-- skill goal (Own.areaMates) needs what all of them still need: its areas' `gain` is both skills' points a sweep.
 function Own.loopNeed(goal)
 	local C = Compat()
 	if goal.t == "skill" then
-		local rank = C.GetSkillRank and ((goal.skillLine and C.GetSkillRank(goal.skillLine)) or (goal.skill and C.GetSkillRank(goal.skill))) or 0
-		return (tonumber(goal.level) or 0) - rank
+		local function left(g)
+			local rank = C.GetSkillRank and ((g.skillLine and C.GetSkillRank(g.skillLine)) or (g.skill and C.GetSkillRank(g.skill))) or 0
+			return (tonumber(g.level) or 0) - rank
+		end
+		local mates = Own.areaMates(goal)
+		if not mates then return left(goal) end
+		local sum = 0
+		for _, g in ipairs(mates) do sum = sum + math.max(0, left(g)) end
+		return sum
 	end
 	return Own.needOf(goal) - (goal.item and C.GetItemCount(goal.item) or 0)
 end
@@ -3290,6 +3298,35 @@ function Own.gatherLine(goal)
 	return type(goal.gather) == "table" and goal.gather.skillLine or nil
 end
 Own.AREA_VERB = { [186] = "mine", [182] = "herb", [393] = "skin", [356] = "fish" }
+
+-- A paired gathering step's skill goals (docs/GUIDE_FORMAT.md "Gathering areas": Mining and Herbalism in one sweep,
+-- each `skill` goal with the same `candidates`), in step order, `goal` among them; nil for an area goal of its own.
+-- The first is the lead: the pick is kept under its key (Own.areaKey) and the window and the arrow say its verb
+-- (Own.areaVerb), so the step reads one way while either skill is still to go. Kept per goal.
+Own.areaMateOf = setmetatable({}, { __mode = "k" })
+function Own.areaMates(goal)
+	local m = Own.areaMateOf[goal]
+	if m ~= nil then return m or nil end
+	m = false
+	local list = goal.t == "skill" and goal.candidates
+	for _, step in ipairs(list and guide and guide.steps or {}) do
+		local mine, mates = false, {}
+		for _, g in ipairs(step.goals or {}) do
+			if g == goal then mine = true end
+			if g.t == "skill" and g.candidates == list then mates[#mates + 1] = g end
+		end
+		if mine then
+			if #mates > 1 then m = mates end
+			break
+		end
+	end
+	Own.areaMateOf[goal] = m
+	return m or nil
+end
+function Own.areaVerb(goal)
+	local mates = Own.areaMates(goal)
+	return Own.AREA_VERB[Own.gatherLine(mates and mates[1] or goal) or 0] or "mine"
+end
 
 -- The player's rank in an area goal's profession (an area's `skill` asks it: a water where no fish get away).
 function Own.gatherRank(goal)
@@ -3977,12 +4014,19 @@ function Own.applyArea(goal, c)
 end
 
 -- The player's pick of an area (Engine.PickArea), kept per character, guide and step (CharState `areaPicks`):
--- { map, area, near } by name, so a rebuilt guide keeps it. Its key: the guide's id, step and goal index.
+-- { map, area, near } by name, so a rebuilt guide keeps it. Its key: the guide's id, step and goal index; a paired
+-- gathering step's goals share their lead's (Own.areaMates), one pick for both skills.
 Own.goalPlaces = setmetatable({}, { __mode = "k" }) -- goal -> "guide#step#goal"
 function Own.areaKey(goal)
 	local k = Own.goalPlaces[goal]
 	if k then return k end
 	if not guide then return nil end
+	local mates = Own.areaMates(goal)
+	if mates and mates[1] ~= goal then
+		k = Own.areaKey(mates[1])
+		Own.goalPlaces[goal] = k
+		return k
+	end
 	for s, step in ipairs(guide.steps) do
 		for g, gg in ipairs(step.goals or {}) do
 			if gg == goal then
@@ -4828,7 +4872,8 @@ function Own.sectionOf(s)
 	return n and guide.sections and guide.sections[n] or nil, n
 end
 
--- Whether step s is under a section the player's skill has passed.
+-- Whether step s is under a section the player's skill has passed. A paired gathering step (Own.areaMates: its
+-- section is one of its two skills') is done by its own skill goals: the other skill may still be short.
 function Own.sectionPassed(s)
 	local sec = Own.sectionOf(s)
 	if not sec then return false end
@@ -4836,6 +4881,7 @@ function Own.sectionPassed(s)
 	if not rank or rank < sec.to then return false end
 	for g, goal in ipairs(guide.steps[s].goals) do
 		if goal.t == "train" and isProfessionTrain(goal) and goalApplies(goal) and not goalDone(s, g, goal) then return false end
+		if goal.t == "skill" and goal.candidates and Own.areaMates(goal) then return false end
 	end
 	return true
 end
@@ -19165,7 +19211,8 @@ function Engine.AreaChoices(stepIndex, goalIndex)
 	local ok, pc, px, py = pcall(C.GetPlayerWorldPosition)
 	if not ok then pc = nil end
 	local none = #p.list == 0
-	local view = { verb = Own.AREA_VERB[Own.gatherLine(goal) or 0] or "mine", list = {}, safeFrom = none and p.safeFrom or nil,
+	-- A paired gathering step's areas (`pair`: both skills' veins and herbs) say their lead's verb (Own.areaVerb).
+	local view = { verb = Own.areaVerb(goal), pair = Own.areaMates(goal) ~= nil or nil, list = {}, safeFrom = none and p.safeFrom or nil,
 		safeZone = none and p.safeFrom and p.safeMap and C.GetMapName and C.GetMapName(p.safeMap) or nil,
 		skillFrom = none and not p.safeFrom and p.skillFrom or nil }
 	for k, c in ipairs(p.list) do
@@ -19332,7 +19379,8 @@ function Engine.AreaRoam()
 	for i, o in ipairs(goal.candidates) do
 		if o == c then index = i break end
 	end
-	return { i = index, name = Own.areaName(c), verb = Own.AREA_VERB[Own.gatherLine(goal) or 0] or "mine", items = items, levels = Own.areaLevels(c),
+	-- A paired gathering step's (`pair`): its lead's verb, so the rest glyph stays the guide's while either skill is left.
+	return { i = index, name = Own.areaName(c), verb = Own.areaVerb(goal), pair = Own.areaMates(goal) ~= nil or nil, items = items, levels = Own.areaLevels(c),
 		level = goal.t == "skill" and tonumber(goal.level) or nil, beasts = Own.areaBeastIds(c) }
 end
 

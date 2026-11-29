@@ -2432,12 +2432,17 @@ end
 -- The gathering professions' skill lines: Mining, Herbalism, Skinning, Fishing.
 GuideKinds.GATHERING = { [186] = true, [182] = true, [393] = true, [356] = true }
 
--- Whether profession guide `def` levels one gathering profession and nothing else (a paired guide's `skillLines`
--- name two).
+-- Whether profession guide `def` levels gathering professions and nothing else: one, or a paired guide's two
+-- gathering ones (Herbalism + Mining); a pair with a crafting profession is not.
 function GuideKinds.GatheringOnly(def)
 	if type(def) ~= "table" then return false end
 	local lines = type(def.skillLines) == "table" and def.skillLines or nil
-	if lines and #lines > 1 then return false end
+	if lines and #lines > 1 then
+		for _, l in ipairs(lines) do
+			if GuideKinds.GATHERING[l] ~= true then return false end
+		end
+		return true
+	end
 	local line = (lines and lines[1]) or GuideKinds.SkillLine(def)
 	return GuideKinds.GATHERING[line] == true
 end

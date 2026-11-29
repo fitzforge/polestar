@@ -566,10 +566,25 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- A gathering step's action row (KindCraft's `title`, `where`, `item`): the step's action in its title's words, the
 	-- count, what it yields as its icon (the profession's own icon is the skill line's alone), the title's facts on the
 	-- line under it and where its spell is ("Fishing: Professions tab (K by default)") in its tooltip (GF.SpellWhere):
-	-- the card's header, which would say it all again, steps aside (GuideFrame.lua).
+	-- the card's header, which would say it all again, steps aside (GuideFrame.lua). A paired gathering step's row
+	-- (`m.goals`: Mining's and Herbalism's goal views, in the skill lines' order) counts each skill, "20/50 · 31/50": a
+	-- count met wears the success colour while the other is still to go, both met the whole column.
 	function GF.PaintGatherRow(r, gv, m)
 		local icon = m.item and C().ItemIcon and C().ItemIcon(m.item) or nil
-		GF.PaintGoalRow(r, GF.SkillRowGoal(r, gv, icon, m.title), true)
+		local g = GF.SkillRowGoal(r, gv, icon, m.title)
+		if m.goals and #m.goals > 1 then
+			local parts, all = {}, true
+			for i, v in ipairs(m.goals) do
+				local p = v.progress
+				local met = v.status == "done" or (p and p.max and (p.cur or 0) >= p.max) or false
+				local text = p and p.max and format("%d/%d", min(p.cur or 0, p.max), p.max) or (met and "\226\156\147" or "-")
+				parts[i] = met and ("|c" .. Theme.Hex("success") .. text .. "|r") or text
+				all = all and met
+			end
+			g.countText = table.concat(parts, " \194\183 ")
+			g.countFull = all or nil
+		end
+		GF.PaintGoalRow(r, g, true)
 		local facts, hint = GF.SpellWhere(m.where)
 		r.psWhereTip = hint
 		if facts and not r.Sub:IsShown() then
@@ -738,6 +753,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		if not n then return nil end
 		n = floor(n + 0.5)
 		if verb == "herb" then return n == 1 and L["1 herb"] or format(L["%d herbs"], n) end
+		-- A paired gathering step's area (KC.Areas `pair`): its veins and herbs up at once together.
+		if verb == "pair" then return format(L["%d veins and herbs"], n) end
 		if verb == "fish" then return n == 1 and L["1 pool"] or format(L["%d pools"], n) end
 		return n == 1 and L["1 vein"] or format(L["%d veins"], n)
 	end
@@ -790,7 +807,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- yet"); a water the rank still keeps: from which skill.
 	local function areaSafeTexts(areas)
 		if areas.skillFrom then return { format(L["A water opens at Fishing %d"], areas.skillFrom) } end
-		local none = areas.verb == "fish" and L["No safe water yet"] or areas.verb == "herb" and L["No safe herbs yet"] or areas.verb == "skin" and L["No safe beasts yet"] or L["No safe veins yet"]
+		local none = areas.pair and L["No safe veins or herbs yet"] or areas.verb == "fish" and L["No safe water yet"] or areas.verb == "herb" and L["No safe herbs yet"] or areas.verb == "skin" and L["No safe beasts yet"] or L["No safe veins yet"]
 		local level = none .. DOT .. format(L["from level %d"], areas.safeFrom)
 		if not areas.safeZone then return { level, none } end
 		return { none .. DOT .. format(L["%s from level %d"], areas.safeZone, areas.safeFrom), level, none }
@@ -903,7 +920,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		if not (areas and a) then return end
 		local lines = {}
 		if areas.what then lines[#lines + 1] = { left = L["Item"], right = hexed("item", areas.what) } end
-		local sub = a.out and areaOutText(areas) or areaSub(areas.verb, a, true)
+		local sub = a.out and areaOutText(areas) or areaSub(areas.pair and "pair" or areas.verb, a, true)
 		if sub then lines[#lines + 1] = { sub, Theme.Color("textDim") } end
 		if r.psArea then lines[#lines + 1] = { L["Click to point the arrow here"], Theme.Accent() } end
 		W.Tooltip(r, tipAnchor(), r.psAreaName or a.name or "", lines)
@@ -995,7 +1012,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		local marked = #areas.list > 1
 		for _, a in ipairs(areas.list) do
-			local subs = areaSubs(areas.verb, a)
+			local subs = areaSubs(areas.pair and "pair" or areas.verb, a)
 			local r = row(a.name or "", subs and subs[1], a.i, a, a.name)
 			r.psSubs = subs
 			r.psBest:SetShown(a.best and marked and true or false)

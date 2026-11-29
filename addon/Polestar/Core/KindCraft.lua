@@ -359,7 +359,8 @@ end
 -- The node kinds a Mining or Herbalism step's areas offer the character (NodeMap's Engine.StepNodeWants: side, level
 -- and trip filtered; Nodes.KindsOf a set of NodeData indexes), variants folded into their base kind, in NodeData's
 -- order (skill line, skill, name: "Copper, Tin and Silver"), in the client's words, the first three: never the
--- title's, which names one race's start ("Chunk of Amber" is Teldrassil's). -> { name } (maybe empty)
+-- title's, which names one race's start ("Chunk of Amber" is Teldrassil's). Only skill line `line`'s kinds: a paired
+-- gathering step's areas name both the veins and the herbs. -> { name } (maybe empty)
 local function nodeKinds(view, line)
 	local N = ns.Nodes
 	local wants = view and Engine.StepNodeWants and Engine.StepNodeWants(view.index)
@@ -368,8 +369,9 @@ local function nodeKinds(view, line)
 	local set, list = {}, {}
 	for _, w in ipairs(wants) do
 		for i in pairs((w.line == nil or w.line == line) and N.KindsOf(w, {}) or {}) do
-			local base = all[i] and all[i].base or i
-			if not set[base] then
+			if all[i] and all[i].line and all[i].line ~= line then i = nil end
+			local base = i and (all[i] and all[i].base or i)
+			if base and not set[base] then
 				set[base] = true
 				list[#list + 1] = base
 			end
@@ -392,14 +394,55 @@ local function andList(names)
 	return string.format(L["%s, %s and %s"], names[1], names[2], names[3])
 end
 
+-- A paired gathering step's skill goals: those of the step in `view` with `goal`'s list of areas (docs/GUIDE_FORMAT.md
+-- "Gathering areas": Mining and Herbalism in one sweep), in step order, or nil for a goal of its own. A table field:
+-- the file's main chunk stays clear of Lua 5.1's local limit.
+function KC.Mates(view, goal)
+	local list = goal and goal.t == "skill" and goal.candidates
+	local G = list and view and access().guide()
+	local step = G and G.steps[view.index]
+	if not step then return nil end
+	local out = {}
+	for _, g in ipairs(step.goals or {}) do
+		if g.t == "skill" and g.candidates == list then out[#out + 1] = g end
+	end
+	return #out > 1 and out or nil
+end
+
 -- What a gathering skill step's row gathers, its verb's object, where the step's areas say: "Copper and Tin Veins",
 -- "Chunks of Amber", "Peacebloom, Silverleaf and Earthroot", "Durotar Tigers and Mottled Boars"; `most` names at most,
 -- the rest counted ("Durotar Tigers and 2 more"). The arrow's roam line names the same (Nav/Arrow.lua), so a step
--- reads one way wherever it is said. -> the words and the skill line, or nil
-function KC.GatherObject(view, goal, areas, most)
-	local line = goal and (goal.skillLine or (type(goal.gather) == "table" and goal.gather.skillLine))
+-- reads one way wherever it is said. A paired gathering step's (KC.Mates) names both skills' kinds: each skill's
+-- words in `parts` ({ { words, line } } in step order: the row's "Mine Copper Veins and gather Peacebloom and
+-- Silverleaf"), and as one object the first of each with `most` ("Copper Veins and Peacebloom", "Copper Veins,
+-- Peacebloom and 2 more": the roam line's), else all of them. -> the words, the skill line (the lead's) and the
+-- parts, or nil
+function KC.GatherObject(view, goal, areas, most, alone)
 	local L = ns.L
 	if not L then return nil end
+	local mates = not alone and KC.Mates(view, goal)
+	if mates then
+		local parts, firsts, rest = {}, {}, 0
+		for _, g in ipairs(mates) do
+			local words = KC.GatherObject(view, g, areas, nil, true)
+			if words then
+				parts[#parts + 1] = { words = words, line = g.skillLine }
+				local n = g.skillLine == 393 and KC.Beasts(view, g, areas) or nodeKinds(view, g.skillLine)
+				firsts[#firsts + 1] = KC.GatherObject(view, g, areas, 0, true)
+				rest = rest + math.max(0, #n - 1)
+			end
+		end
+		if #parts == 0 then return nil end
+		if #parts == 1 then return parts[1].words, parts[1].line, parts end
+		local words
+		if most then
+			words = rest > 0 and string.format(L["%s, %s and %d more"], firsts[1], firsts[2], rest) or string.format(L["%s and %s"], firsts[1], firsts[2])
+		else
+			words = string.format(L["%s and %s"], parts[1].words, parts[2].words)
+		end
+		return words, mates[1].skillLine, parts
+	end
+	local line = goal and (goal.skillLine or (type(goal.gather) == "table" and goal.gather.skillLine))
 	local names
 	if line == 393 then
 		names = KC.Beasts(view, goal, areas)
@@ -407,7 +450,9 @@ function KC.GatherObject(view, goal, areas, most)
 		names = nodeKinds(view, line)
 	end
 	if not names or #names == 0 then return nil end
-	local more = most and #names > most and #names - 1 or nil
+	-- `most` 0: the first name alone, nothing counted (a paired step's roam line counts both skills' rest itself).
+	local more = most and #names > math.max(most, 1) and #names - 1 or nil
+	if most == 0 then names = { names[1] } end
 	if more then names = { names[1] } end
 	local words
 	if line == 186 and (not GetLocale or GetLocale():sub(1, 2) == "en") then
@@ -424,18 +469,26 @@ function KC.GatherObject(view, goal, areas, most)
 		end
 	end
 	words = words or andList(names)
-	if more then words = string.format(L["%s and %d more"], words, more) end
+	if more and most > 0 then words = string.format(L["%s and %d more"], words, more) end
 	return words, line
 end
 
 -- A gathering skill step's row words: GatherTitle's action, or what the step's areas offer the character where
 -- known (KC.GatherObject): "Mine Copper and Tin Veins", "Gather Peacebloom, Silverleaf and Earthroot", "Skin Durotar
--- Tigers and Mottled Boars" (never "Skin beasts of level 1-10").
+-- Tigers and Mottled Boars" (never "Skin beasts of level 1-10"); a paired gathering step's both, its veins first:
+-- "Mine Copper Veins and gather Peacebloom and Silverleaf".
 function KC.GatherAction(view, goal, areas)
 	local _, _, action = KC.GatherTitle(view)
-	local words, line = KC.GatherObject(view, goal, areas)
+	local words, line, parts = KC.GatherObject(view, goal, areas)
 	if not words then return action end
 	local L = ns.L
+	if parts and #parts == 2 then
+		local mine, herb
+		for _, p in ipairs(parts) do
+			if p.line == 186 then mine = p.words elseif p.line == 182 then herb = p.words end
+		end
+		if mine and herb then return string.format(L["Mine %s and gather %s"], mine, herb) end
+	end
 	if line == 393 then return string.format(L["Skin %s"], words) end
 	if line == 182 then return string.format(L["Gather %s"], words) end
 	return string.format(L["Mine %s"], words)
@@ -590,7 +643,8 @@ function KC.Areas(s, gi, goal)
 		local line = goal.skillLine or (type(goal.gather) == "table" and goal.gather.skillLine)
 		verb = GATHER_LINE[line or 0] or KC.GatherVerb(goal)
 	end
-	return { verb = verb, list = list, safeFrom = #list == 0 and v.safeFrom or nil, safeZone = #list == 0 and v.safeZone or nil, out = out, what = item and itemName(item) or nil,
+	-- `pair`: a paired gathering step's areas, which hold both skills' veins and herbs (Engine.AreaChoices).
+	return { verb = verb, pair = v.pair, list = list, safeFrom = #list == 0 and v.safeFrom or nil, safeZone = #list == 0 and v.safeZone or nil, out = out, what = item and itemName(item) or nil,
 		step = s, goalIndex = gi }
 end
 
@@ -737,7 +791,9 @@ end
 
 -- A gathering step that levels the skill (Mining 1-50 in an area): its `skill` goal's row (the goal view, its
 -- progress) and its areas (KC.Areas), as a get step's gather way shows them. nil for any other step, and once the
--- goal is done (the step's own row says so).
+-- goal is done (the step's own row says so). A paired gathering step (KC.Mates: Mining and Herbalism sharing the
+-- areas) is one row while either skill is still to go: `goals` both goal views in step order (the row's count column
+-- counts each), its areas the first open goal's (one pick for both), covering both goals.
 M.areas = function(view, kind)
 	if kind ~= "profession" then return nil end
 	local a = access()
@@ -753,7 +809,20 @@ M.areas = function(view, kind)
 				-- KC.GatherTitle, KC.GatherItem).
 				local _, where = KC.GatherTitle(view)
 				local title = KC.GatherAction(view, goal, areas)
-				return { goal = gv, step = view.index, goalIndex = gi, verb = areas.verb, areas = areas, covers = { gi },
+				local covers, goals = { gi }, nil
+				local mates = KC.Mates(view, goal)
+				if mates then
+					covers, goals = {}, {}
+					for mi, g in ipairs(step.goals) do
+						for _, m in ipairs(mates) do
+							if m == g and view.goals[mi] then
+								covers[#covers + 1] = mi
+								goals[#goals + 1] = view.goals[mi]
+							end
+						end
+					end
+				end
+				return { goal = gv, goals = goals, step = view.index, goalIndex = gi, verb = areas.verb, areas = areas, covers = covers,
 					title = title, where = where, item = KC.GatherItem(view, goal, areas) }
 			end
 		end

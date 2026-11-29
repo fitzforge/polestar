@@ -408,13 +408,14 @@ function Nodes.StepLine(stepIndex)
 	local E = ns.Engine
 	local wants = E and E.StepNodeWants and E.StepNodeWants(stepIndex)
 	if type(wants) ~= "table" or not wants[1] then return nil end
-	local set, pools, category = {}, false, nil
+	local set, pools, category, lines = {}, false, nil, {}
 	local list, names, seen = kindList(), {}, {}
 	for _, w in ipairs(wants) do
 		Nodes.KindsOf(w, set)
 		if w.line == 356 and not (w.kinds and w.kinds[1]) then pools = true end
 		local beasts = type(w.beasts) == "table" and w.beasts or {}
 		category = category or categoryOf(beasts[1] and 393 or w.line)
+		if w.line then lines[w.line] = true end
 		-- Skinning: the creatures by name, most common first.
 		for _, b in ipairs(beasts) do
 			local name = Nodes.KindName(-b.npc)
@@ -424,6 +425,8 @@ function Nodes.StepLine(stepIndex)
 			end
 		end
 	end
+	-- A paired gathering step (Herbalism + Mining) shows both skills' spawns.
+	if lines[186] and lines[182] then category = L["Ore and herb"] end
 	for i, k in ipairs(list) do
 		if set[i] then
 			local shown = k.base > 0 and set[k.base] and k.base or i

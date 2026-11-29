@@ -185,7 +185,8 @@ end
 
 -- A guide's glyph on its tab (chrome: the house style, Media/UI's prof-* glyphs drawn by tools/media/ui.js), or nil
 -- (its category's): a profession's own; a paired guide's its crafting profession's alone (the second of its
--- `skillLines`; Tailoring's beside Enchanting), the tab's title naming both; Camping's campfire. -> media name
+-- `skillLines`; Tailoring's beside Enchanting), the tab's title naming both; a pair of two gathering professions
+-- (Herbalism + Mining) its first's, the one its sections and steps lead with; Camping's campfire. -> media name
 UI.PROFESSION_GLYPH = {
 	[186] = "mining", [182] = "herbalism", [393] = "skinning", [197] = "tailoring", [164] = "blacksmithing", [171] = "alchemy",
 	[202] = "engineering", [129] = "first-aid", [185] = "cooking", [356] = "fishing", [333] = "enchanting", [165] = "leatherworking",
@@ -194,7 +195,9 @@ UI.PROFESSION_GLYPH = {
 local GUIDE_ITEM_GLYPH = { [279981] = "prof-camping" } -- Camping's Basic Campfire Kit
 function UI.ProfessionGlyph(g)
 	local a, b = guideLines(g)
-	local name = UI.PROFESSION_GLYPH[((b and b ~= 333) and b or a) or 0]
+	local K = ns.GuideKinds
+	local craft = b and b ~= 333 and not (K and K.GATHERING and K.GATHERING[b]) and b or nil
+	local name = UI.PROFESSION_GLYPH[(craft or a) or 0]
 	if name then return "prof-" .. name end
 	local item = type(g) == "table" and UI.Category(g) == "Professions" and type(g.collects) == "table" and g.collects[1]
 	return item and GUIDE_ITEM_GLYPH[item] or nil
