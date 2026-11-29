@@ -686,7 +686,7 @@ frame; absent: the live frame), `r` (arrival radius in yards), `spots`
 | `goto` | `map`, `x`, `y` | `text`, `r`, `area` |
 | `talk` | `npc`, `npcName` | `gossip`, `logLine` (then no `npc`) |
 | `interact` | `object`, `objName` | `title`, `quest`, `oi`, `spread`, `carriedTo` |
-| `use` | `item`, `itemName` | `title`, `quest`, `oi`, `fromNpcs`, `carriedTo` |
+| `use` | `item`, `itemName` | `title`, `quest`, `oi`, `fromNpcs`, `carriedTo`, `lure` (`true`, with `optional`: a fishing step's lure row, shown only at the step's waters while the pole wears no lure) |
 | `sethome` | `location`, or `candidates` | `npc`, `npcName`, `area` |
 | `hearth` | `location` | `area` |
 | `die` | `location`, `map`, `x`, `y` (format 5) | `f` |
