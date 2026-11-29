@@ -427,14 +427,14 @@ step Choose your specialisation
   when !knows 10656
   when !knows 10658
   when !knows 10660
-  spec 10656 npc 7866 only Alliance either -- Mail armour recipes, for hunters and shamans
-  spec 10656 npc 7867 only Horde either -- Mail armour recipes, for hunters and shamans
-  spec 10658 npc 7868 only Alliance either -- Fire and nature resistance, Stormshroud set
-  spec 10658 npc 7869 only Horde either -- Fire and nature resistance, Stormshroud set
-  spec 10660 npc 7852 only Alliance either -- Leather for druids and rogues, Wolfshead Helm
-  spec 10660 npc 7854 only Horde either -- Leather for druids and rogues, Wolfshead Helm
+  spec 10656 npc 7866 only Alliance either -- Mail for hunters and shamans
+  spec 10656 npc 7867 only Horde either -- Mail for hunters and shamans
+  spec 10658 npc 7868 only Alliance either -- Fire and nature resistance
+  spec 10658 npc 7869 only Horde either -- Fire and nature resistance
+  spec 10660 npc 7852 only Alliance either -- Druid leather, Wolfshead Helm
+  spec 10660 npc 7854 only Horde either -- Druid leather, Wolfshead Helm
   task "Not now" either
-  note "Its quest makes it final; only unlearning Leatherworking undoes it."
+  note "Its quest makes it final; unlearning Leatherworking undoes it."
 
 step Reach level 40
   when spec 10656
@@ -469,6 +469,7 @@ step Get 1 Pattern: Tough Scorpid Gloves
 step Get 36 Thick Leather
   when spec 10656
   when !knows 10656
+  tip For 2 Tough Scorpid Breastplates.
   collect 4304 x36 gather Skinning 200
   loop The Hinterlands lvl 51 lap 2600 yield 110.5 r 80 at 63.7,51.0 67.2,50.9 69.5,54.7 72.0,58.6 66.0,58.2 61.9,55.3 58.7,52.2 54.1,53.1 54.7,44.6 57.4,48.1 62.1,44.3 61.1,48.6
   loop Un'Goro Crater lvl 51 lap 1229 yield 49.6 r 80 at 60.7,73.5 62.1,66.6 64.1,61.1 63.2,53.9 69.6,56.6 67.3,60.7 66.8,66.2 66.8,71.5 67.1,78.3 64.2,77.2 61.7,79.0 58.6,79.7
@@ -483,6 +484,7 @@ step Get 36 Thick Leather
 step Get 40 Scorpid Scales
   when spec 10656
   when !knows 10656
+  tip For 2 Tough Scorpid Breastplates.
   collect 8154 x40 gather Skinning 275
   loop Un'Goro Crater lvl 55 lap 1371 yield 5.8 r 80 at 67.4,15.5 69.1,17.6 70.7,21.4 68.3,21.3 62.5,17.6 64.9,16.8
   auction 8154 x40
@@ -490,6 +492,7 @@ step Get 40 Scorpid Scales
 step Get 12 Silken Thread
   when spec 10656
   when !knows 10656
+  tip For 2 Tough Scorpid Breastplates.
   buy 4291 x12 nearest
 
 step Use Pattern: Tough Scorpid Breastplate
@@ -519,6 +522,7 @@ step Craft 2 Tough Scorpid Gloves
 step Get 10 Worn Dragonscales
   when spec 10656
   when !knows 10656
+  tip For Dragonscale Leatherworking.
   auction 8165 x10
 
 step Hand in Dragonscale Leatherworking
@@ -554,24 +558,28 @@ step Accept Elemental Leatherworking
 step Get 2 Hearts of Fire
   when spec 10658
   when !knows 10658
+  tip For Elemental Leatherworking.
   collect 7077 x2 nearest gather levels 44-55
   auction 7077 x2
 
 step Get 2 Globes of Water
   when spec 10658
   when !knows 10658
+  tip For Elemental Leatherworking.
   collect 7079 x2 nearest gather levels 46-57
   auction 7079 x2
 
 step Get 2 Cores of Earth
   when spec 10658
   when !knows 10658
+  tip For Elemental Leatherworking.
   collect 7075 x2 nearest gather levels 50-58
   auction 7075 x2
 
 step Get 2 Breaths of Wind
   when spec 10658
   when !knows 10658
+  tip For Elemental Leatherworking.
   collect 7081 x2 nearest gather levels 55-58
   auction 7081 x2
 
@@ -597,6 +605,7 @@ step Get 10 Thick Leather
   when spec 10660
   when !knows 10660
   only Alliance
+  tip For Wild Leather Armor.
   collect 4304 x10 gather Skinning 200
   loop The Hinterlands lvl 51 lap 2600 yield 110.5 r 80 at 63.7,51.0 67.2,50.9 69.5,54.7 72.0,58.6 66.0,58.2 61.9,55.3 58.7,52.2 54.1,53.1 54.7,44.6 57.4,48.1 62.1,44.3 61.1,48.6
   loop Un'Goro Crater lvl 51 lap 1229 yield 49.6 r 80 at 60.7,73.5 62.1,66.6 64.1,61.1 63.2,53.9 69.6,56.6 67.3,60.7 66.8,66.2 66.8,71.5 67.1,78.3 64.2,77.2 61.7,79.0 58.6,79.7
@@ -636,6 +645,7 @@ step Get 78 Thick Leather
   when spec 10660
   when !knows 10660
   only Alliance
+  tip For 6 Thick Armor Kits.
   collect 4304 x78 gather Skinning 200
   loop The Hinterlands lvl 51 lap 2600 yield 110.5 r 80 at 63.7,51.0 67.2,50.9 69.5,54.7 72.0,58.6 66.0,58.2 61.9,55.3 58.7,52.2 54.1,53.1 54.7,44.6 57.4,48.1 62.1,44.3 61.1,48.6
   loop Un'Goro Crater lvl 51 lap 1229 yield 49.6 r 80 at 60.7,73.5 62.1,66.6 64.1,61.1 63.2,53.9 69.6,56.6 67.3,60.7 66.8,66.2 66.8,71.5 67.1,78.3 64.2,77.2 61.7,79.0 58.6,79.7
@@ -651,18 +661,21 @@ step Get 14 Silken Thread
   when spec 10660
   when !knows 10660
   only Alliance
+  tip For 6 Thick Armor Kits.
   buy 4291 x14 nearest
 
 step Get 4 Heavy Silken Thread
   when spec 10660
   when !knows 10660
   only Alliance
+  tip For 2 Turtle Scale Breastplates.
   buy 8343 x4 nearest
 
 step Get 40 Turtle Scales
   when spec 10660
   when !knows 10660
   only Alliance
+  tip For 2 Turtle Scale Breastplates.
   collect 8167 x40 gather Skinning 225
   loop Tanaris lvl 45 lap 900 yield 3.4 r 80 at 45.4,39.2 47.9,39.0 46.9,36.7 45.7,35.1 44.5,36.2 43.4,37.4 42.7,41.3 43.4,43.1 45.2,42.2 46.9,42.1
   auction 8167 x40
@@ -671,6 +684,7 @@ step Get 3 Wildvine
   when spec 10660
   when !knows 10660
   only Alliance
+  tip For Wild Leather Shoulders.
   collect 8153 x3 nearest gather levels 39-48
   auction 8153 x3
 
@@ -792,6 +806,7 @@ step Get 104 Thick Leather
   when spec 10660
   when !knows 10660
   only Alliance
+  tip For 2 Nightscape Pants.
   collect 4304 x104 gather Skinning 200
   loop The Hinterlands lvl 51 lap 2600 yield 110.5 r 80 at 63.7,51.0 67.2,50.9 69.5,54.7 72.0,58.6 66.0,58.2 61.9,55.3 58.7,52.2 54.1,53.1 54.7,44.6 57.4,48.1 62.1,44.3 61.1,48.6
   loop Un'Goro Crater lvl 51 lap 1229 yield 49.6 r 80 at 60.7,73.5 62.1,66.6 64.1,61.1 63.2,53.9 69.6,56.6 67.3,60.7 66.8,66.2 66.8,71.5 67.1,78.3 64.2,77.2 61.7,79.0 58.6,79.7
@@ -807,18 +822,21 @@ step Get 8 Silken Thread
   when spec 10660
   when !knows 10660
   only Alliance
+  tip For 2 Nightscape Pants.
   buy 4291 x8 nearest
 
 step Get 8 Heavy Silken Thread
   when spec 10660
   when !knows 10660
   only Alliance
+  tip For 2 Nightscape Boots.
   buy 8343 x8 nearest
 
 step Get 72 Turtle Scales
   when spec 10660
   when !knows 10660
   only Alliance
+  tip For 2 Turtle Scale Helms.
   collect 8167 x72 gather Skinning 225
   loop Tanaris lvl 45 lap 900 yield 3.4 r 80 at 45.4,39.2 47.9,39.0 46.9,36.7 45.7,35.1 44.5,36.2 43.4,37.4 42.7,41.3 43.4,43.1 45.2,42.2 46.9,42.1
   auction 8167 x72
@@ -827,6 +845,7 @@ step Get 4 Wildvine
   when spec 10660
   when !knows 10660
   only Alliance
+  tip For Wild Leather Boots.
   collect 8153 x4 nearest gather levels 39-48
   auction 8153 x4
 
@@ -926,6 +945,7 @@ step Get 22 Thick Leather
   when spec 10660
   when !knows 10660
   only Alliance
+  tip For 1 Wild Leather Vest.
   collect 4304 x22 gather Skinning 200
   loop The Hinterlands lvl 51 lap 2600 yield 110.5 r 80 at 63.7,51.0 67.2,50.9 69.5,54.7 72.0,58.6 66.0,58.2 61.9,55.3 58.7,52.2 54.1,53.1 54.7,44.6 57.4,48.1 62.1,44.3 61.1,48.6
   loop Un'Goro Crater lvl 51 lap 1229 yield 49.6 r 80 at 60.7,73.5 62.1,66.6 64.1,61.1 63.2,53.9 69.6,56.6 67.3,60.7 66.8,66.2 66.8,71.5 67.1,78.3 64.2,77.2 61.7,79.0 58.6,79.7
@@ -941,6 +961,7 @@ step Get 4 Wildvine
   when spec 10660
   when !knows 10660
   only Alliance
+  tip For 1 Wild Leather Vest.
   collect 8153 x4 nearest gather levels 39-48
   auction 8153 x4
 
@@ -948,12 +969,14 @@ step Get 2 Thick Hides
   when spec 10660
   when !knows 10660
   only Alliance
+  tip For 2 Cured Thick Hides.
   auction 8169 x2
 
 step Get 2 Deeprock Salt
   when spec 10660
   when !knows 10660
   only Alliance
+  tip For 2 Cured Thick Hides.
   collect 8150 x2 nearest gather levels 37-58
   auction 8150 x2
 
@@ -1015,6 +1038,7 @@ step Get 10 Thick Leather
   when spec 10660
   when !knows 10660
   only Horde
+  tip For Wild Leather Armor.
   collect 4304 x10 gather Skinning 200
   loop The Hinterlands lvl 51 lap 2600 yield 110.5 r 80 at 63.7,51.0 67.2,50.9 69.5,54.7 72.0,58.6 66.0,58.2 61.9,55.3 58.7,52.2 54.1,53.1 54.7,44.6 57.4,48.1 62.1,44.3 61.1,48.6
   loop Un'Goro Crater lvl 51 lap 1229 yield 49.6 r 80 at 60.7,73.5 62.1,66.6 64.1,61.1 63.2,53.9 69.6,56.6 67.3,60.7 66.8,66.2 66.8,71.5 67.1,78.3 64.2,77.2 61.7,79.0 58.6,79.7
@@ -1054,6 +1078,7 @@ step Get 78 Thick Leather
   when spec 10660
   when !knows 10660
   only Horde
+  tip For 6 Thick Armor Kits.
   collect 4304 x78 gather Skinning 200
   loop The Hinterlands lvl 51 lap 2600 yield 110.5 r 80 at 63.7,51.0 67.2,50.9 69.5,54.7 72.0,58.6 66.0,58.2 61.9,55.3 58.7,52.2 54.1,53.1 54.7,44.6 57.4,48.1 62.1,44.3 61.1,48.6
   loop Un'Goro Crater lvl 51 lap 1229 yield 49.6 r 80 at 60.7,73.5 62.1,66.6 64.1,61.1 63.2,53.9 69.6,56.6 67.3,60.7 66.8,66.2 66.8,71.5 67.1,78.3 64.2,77.2 61.7,79.0 58.6,79.7
@@ -1069,18 +1094,21 @@ step Get 14 Silken Thread
   when spec 10660
   when !knows 10660
   only Horde
+  tip For 6 Thick Armor Kits.
   buy 4291 x14 nearest
 
 step Get 4 Heavy Silken Thread
   when spec 10660
   when !knows 10660
   only Horde
+  tip For 2 Turtle Scale Breastplates.
   buy 8343 x4 nearest
 
 step Get 40 Turtle Scales
   when spec 10660
   when !knows 10660
   only Horde
+  tip For 2 Turtle Scale Breastplates.
   collect 8167 x40 gather Skinning 225
   loop Tanaris lvl 45 lap 900 yield 3.4 r 80 at 45.4,39.2 47.9,39.0 46.9,36.7 45.7,35.1 44.5,36.2 43.4,37.4 42.7,41.3 43.4,43.1 45.2,42.2 46.9,42.1
   auction 8167 x40
@@ -1089,6 +1117,7 @@ step Get 3 Wildvine
   when spec 10660
   when !knows 10660
   only Horde
+  tip For Wild Leather Shoulders.
   collect 8153 x3 nearest gather levels 39-48
   auction 8153 x3
 
@@ -1210,6 +1239,7 @@ step Get 104 Thick Leather
   when spec 10660
   when !knows 10660
   only Horde
+  tip For 2 Nightscape Pants.
   collect 4304 x104 gather Skinning 200
   loop The Hinterlands lvl 51 lap 2600 yield 110.5 r 80 at 63.7,51.0 67.2,50.9 69.5,54.7 72.0,58.6 66.0,58.2 61.9,55.3 58.7,52.2 54.1,53.1 54.7,44.6 57.4,48.1 62.1,44.3 61.1,48.6
   loop Un'Goro Crater lvl 51 lap 1229 yield 49.6 r 80 at 60.7,73.5 62.1,66.6 64.1,61.1 63.2,53.9 69.6,56.6 67.3,60.7 66.8,66.2 66.8,71.5 67.1,78.3 64.2,77.2 61.7,79.0 58.6,79.7
@@ -1225,18 +1255,21 @@ step Get 8 Silken Thread
   when spec 10660
   when !knows 10660
   only Horde
+  tip For 2 Nightscape Pants.
   buy 4291 x8 nearest
 
 step Get 8 Heavy Silken Thread
   when spec 10660
   when !knows 10660
   only Horde
+  tip For 2 Nightscape Boots.
   buy 8343 x8 nearest
 
 step Get 72 Turtle Scales
   when spec 10660
   when !knows 10660
   only Horde
+  tip For 2 Turtle Scale Helms.
   collect 8167 x72 gather Skinning 225
   loop Tanaris lvl 45 lap 900 yield 3.4 r 80 at 45.4,39.2 47.9,39.0 46.9,36.7 45.7,35.1 44.5,36.2 43.4,37.4 42.7,41.3 43.4,43.1 45.2,42.2 46.9,42.1
   auction 8167 x72
@@ -1245,6 +1278,7 @@ step Get 4 Wildvine
   when spec 10660
   when !knows 10660
   only Horde
+  tip For Wild Leather Boots.
   collect 8153 x4 nearest gather levels 39-48
   auction 8153 x4
 
@@ -1338,6 +1372,7 @@ step Get 22 Thick Leather
   when spec 10660
   when !knows 10660
   only Horde
+  tip For 1 Wild Leather Vest.
   collect 4304 x22 gather Skinning 200
   loop The Hinterlands lvl 51 lap 2600 yield 110.5 r 80 at 63.7,51.0 67.2,50.9 69.5,54.7 72.0,58.6 66.0,58.2 61.9,55.3 58.7,52.2 54.1,53.1 54.7,44.6 57.4,48.1 62.1,44.3 61.1,48.6
   loop Un'Goro Crater lvl 51 lap 1229 yield 49.6 r 80 at 60.7,73.5 62.1,66.6 64.1,61.1 63.2,53.9 69.6,56.6 67.3,60.7 66.8,66.2 66.8,71.5 67.1,78.3 64.2,77.2 61.7,79.0 58.6,79.7
@@ -1353,6 +1388,7 @@ step Get 4 Wildvine
   when spec 10660
   when !knows 10660
   only Horde
+  tip For 1 Wild Leather Vest.
   collect 8153 x4 nearest gather levels 39-48
   auction 8153 x4
 
@@ -1360,12 +1396,14 @@ step Get 2 Thick Hides
   when spec 10660
   when !knows 10660
   only Horde
+  tip For 2 Cured Thick Hides.
   auction 8169 x2
 
 step Get 2 Deeprock Salt
   when spec 10660
   when !knows 10660
   only Horde
+  tip For 2 Cured Thick Hides.
   collect 8150 x2 nearest gather levels 37-58
   auction 8150 x2
 
