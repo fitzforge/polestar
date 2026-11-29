@@ -24,7 +24,9 @@ const skip = needs('professions.json', 'items.json');
 // A pair whose crafting guide is built from a route file (route.js) is written in single steps: a step may hold
 // several `when` lines (a fork way and its plans), and the way a step is on shows in its whole `when` set.
 const { loadRoute } = require('../tools/lib/professions/route');
-const routed = (craft) => !!loadRoute(craft);
+// A pair built on a routed crafting guide (one action a step). Fishing + Cooking is not, though Cooking has a route
+// file: its cooking is its fishing bands' own (pair-fishing.js over gathering/fish-rounds.js).
+const routed = (craft) => craft !== 'Cooking' && !!loadRoute(craft);
 
 const read = (name) => fs.readFileSync(path.join(GUIDES, `${name}.guide`), 'utf8');
 const json = (name) => JSON.parse(fs.readFileSync(path.join(DATA, `${name}.json`), 'utf8'));
@@ -65,6 +67,20 @@ test('every paired guide is a profession guide naming both skills, gathering (or
 test('each pair reaches 300 in both skills on every path, or its last step says what is left', { skip }, () => {
 	for (const [file, a, b] of PAIRS) {
 		const all = steps(read(file));
+		if (a === 'Tailoring' && routed(a) && routed(b)) {
+			// Neither gathers: each crafts to 300 in its own sections (Tailoring's way without a world-drop pattern
+			// stops short and its last step says what is left).
+			const to300 = new Set();
+			let prof = null;
+			for (const l of read(file).split('\n')) {
+				const sec = /^section (\S+) \d+-\d+$/.exec(l);
+				if (sec) prof = sec[1];
+				if (/^ {2}craft \d+ until 300$/.test(l)) to300.add(prof);
+			}
+			assert.deepEqual([...to300].sort(), [a, b].sort(), `${file}: a craft to 300 for each`);
+			assert.match(read(file), /only the two Auction House patterns reach 300/, `${file}: Tailoring's way without a pattern says what is left`);
+			continue;
+		}
 		if (routed(b)) {
 			// Every way ends crafting to 300, the gathering skill at 300 before it: a skill step, or the gathering
 			// on the way that brings it there ("Mining 280 to 300 on the way").
@@ -100,9 +116,13 @@ test('a gathering step never asks more gathering skill than the steps before it 
 	for (const [file, g] of PAIRS.filter((p) => p[1] !== 'Tailoring')) {
 		const bad = [];
 		const all = steps(read(file));
-		for (const w of paths(all)) {
+		// A specialisation's choice and steps (a `spec` row, `when spec …`) are no way of their own: a player on any way
+		// may pick one, so they ride along each way and ask no more than its steps brought.
+		const spec = (s) => s.lines.some((l) => /^(spec \d|when spec )/.test(l));
+		const ways = paths(all.filter((s) => !spec(s))).filter(Boolean);
+		for (const w of ways.length ? ways : [null]) {
 			let have = 1;
-			for (const s of all.filter((x) => x.when === null || x.when === w)) {
+			for (const s of all.filter((x) => x.when === null || x.when === w || spec(x))) {
 				for (const l of s.lines) {
 					const ask = new RegExp(`^collect \\d+ x\\d+ (?:anywhere )?gather ${g} (\\d+)`).exec(l);
 					// A loop target asks the skill of its loops; a bag count beside it (a smelt's skill) is the trainer's.
@@ -206,7 +226,7 @@ test('every gathering step leads with its count and what it is for', { skip }, (
 			const tip = s.lines.find((l) => /^tip /.test(l)) || '';
 			if (routed(c)) {
 				// One action: the count in the title, one short line of what it is for.
-				assert.match(s.title, new RegExp(`^${verb}(?: and smelt)? \\d+ `), `${file} ${s.title}`);
+				assert.match(s.title, new RegExp(`^${verb}(?: and smelt| beasts for)? \\d+ `), `${file} ${s.title}`);
 				assert.match(tip, /^tip For .{1,116}$/, `${file} ${s.title}`);
 			} else assert.match(tip, new RegExp(`^tip \\d+ .+? for ${c} \\d+-\\d+: [^.]+\\.`), `${file} ${s.title}`);
 			assert.ok(s.lines.some((l) => /^loop /.test(l) || /^goto /.test(l)), `${file} ${s.title}: its loops, or the one stand it is fished at`);
@@ -216,7 +236,10 @@ test('every gathering step leads with its count and what it is for', { skip }, (
 
 test('Tailoring + Enchanting counts what disenchanting its own crafts gives, per bracket', { skip }, () => {
 	const t = read('tailoring-enchanting');
-	const de = steps(t).filter((s) => (s.lines.find((l) => /^tip /.test(l)) || '').startsWith('tip Disenchant the green armour you made for Tailoring'));
-	assert.ok(de.length >= 3, `${de.length} brackets disenchant Tailoring's greens`);
-	assert.match(t, /Disenchanting your Tailoring crafts of this bracket gives about \d+ of them/);
+	const counted = new Set([...t.matchAll(/Your Tailoring greens of (\d+-\d+) give about \d+ when disenchanted\./g)].map((m) => m[1]));
+	assert.ok(counted.size >= 3, `${counted.size} brackets count Tailoring's greens`);
+	// One trip: Learn Enchanting straight after Learn Tailoring; Journeyman Enchanting straight after Journeyman Tailoring.
+	const titles = steps(t).map((s) => s.title);
+	assert.equal(titles[titles.indexOf('Learn Tailoring') + 1], 'Learn Enchanting');
+	assert.equal(titles[titles.indexOf('Train Journeyman Tailoring') + 1], 'Train Journeyman Enchanting');
 });

@@ -14,13 +14,18 @@
 //                                 guides' loops, `collect … nearest` farm spots, `auction`; sized to the
 //                                 crafts up to the next trainer visit (gets of one material merge across
 //                                 bands that only a recipe visit separates)
-//   Train <Rank> <Profession>     train <Profession> <Rank>
-//   Learn <recipe>                learn <spell> npc <the section's trainers>, or from plans in the bags
+//   Train <Rank> <Profession>     train <Profession> <Rank>; a rank from a book: Buy <book> · <vendor>, Read
+//                                 <book>; from a quest: Accept / Hand in <quest>; inside a dungeon: Go to
+//                                 <dungeon>, Train … · <trainer> (or the trainer outside, where one is)
+//   Learn <recipe>                learn <spell> npc <the section's trainers>, with every recipe a later band
+//                                 of the rank uses that the skill already allows; or from plans in the bags
+//   Buy <Pattern: X> · <vendor>   buy <recipe item> x1 npc <vendor>: a recipe vendors sell, before its band
 //   Go to an anvil                goto … nearest over the stations of the recipe's spell focus in towns with
 //                                 the profession's trainers or tool sellers (stations.json), before a craft
 //                                 that needs one, unless the step before was a craft at one
 //   Craft <recipe> until N        craft <spell> x<count> until N
-//   Craft N <part>                craft <spell> xN: parts made for a later band, no skill
+//   Craft N <part>                craft <spell> xN: parts made for a later band, no skill; a tool the
+//                                 profession makes itself (`tools` at "craft")
 //   Buy <plans> at the Auction House / Hand in <quest>   the way into a fork or a quest's plans
 // Tips are at most one short line of why or a heads-up (TIP_MAX), never an instruction: every action is a
 // step or a goal.
@@ -34,12 +39,17 @@ const SIDES = ['Alliance', 'Horde'];
 const RANKS = ['Apprentice', 'Journeyman', 'Expert', 'Artisan'];
 // A tip is one short line (docs/forge/professions.md, rule 8); longer ones fail the build.
 const TIP_MAX = 120;
-// Words that make a tip an instruction (an action belongs in a step or a goal).
-const IMPERATIVE = /\b(buy|go to|learn|talk to|train|travel to|head to|visit|pick up|open)\b/i;
+// Words that make a tip an instruction (an action belongs in a step or a goal; what to keep, in the craft's row).
+const IMPERATIVE = /\b(buy|go to|learn|talk to|train|travel to|head to|visit|pick up|open|keep)\b/i;
 // A station within this many yards of a trainer of the profession or a seller of its tool is the town's.
 const TOWN_YARDS = 120;
 // One station per this many yards (a town has one candidate).
 const STATION_SPREAD = 250;
+// Forever's Basic Campfire Kit: placed from the bags, it lights a cooking fire.
+const CAMPFIRE_KIT = 279981;
+// Stations only a camp has (a player's or a friend's, from a blueprint), never a town: a recipe that needs one
+// cannot be pinned for a first-timer, so a route never crafts it.
+const CAMP_STATIONS = ['Spinning Wheel', 'Loom', 'Tanning Rack', 'Sewing Machine'];
 
 const slug = (name) => String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
@@ -71,36 +81,91 @@ function checkRoute(route, prof, data) {
 	const quests = data.quests || {};
 	const sideOk = (npc, side) => !npc.faction || npc.faction === 'AH' || npc.faction === side[0];
 	const sells = (vendor, item) => ((items[item] || {}).vendors || []).includes(vendor);
-	for (const t of route.tools || []) {
+	// Vendors by side (`{ Alliance: [ids], Horde: [ids] }`) of `item`: each sells it and serves its side.
+	const vendorsOk = (by, item, what) => {
 		for (const side of SIDES) {
-			for (const v of (t.vendors || {})[side] || []) {
-				if (!npcs[v]) errs.push(`tool ${t.item}: vendor ${v} is not in npcs.json`);
-				else if (!sells(v, t.item)) errs.push(`tool ${t.item}: ${npcs[v].name} does not sell it`);
-				else if (!sideOk(npcs[v], side)) errs.push(`tool ${t.item}: ${npcs[v].name} does not serve the ${side}`);
+			for (const v of (by || {})[side] || []) {
+				if (!npcs[v]) errs.push(`${what}: vendor ${v} is not in npcs.json`);
+				else if (!sells(v, item)) errs.push(`${what}: ${npcs[v].name} does not sell it`);
+				else if (!sideOk(npcs[v], side)) errs.push(`${what}: ${npcs[v].name} does not serve the ${side}`);
 			}
 		}
+	};
+	for (const t of route.tools || []) {
+		if (t.at === 'craft') {
+			if (!madeHere(prof, t.item)) errs.push(`tool ${t.item}: no ${prof.name} recipe makes it`);
+		} else if (t.at === 'learn') vendorsOk(t.vendors, t.item, `tool ${t.item}`);
+		else errs.push(`tool ${t.item}: \`at\` is "learn" (bought) or "craft" (made by a band), not "${t.at}"`);
 	}
-	const known = new Set([...(prof.trainers ? SIDES.flatMap((s) => prof.trainers[s] || []) : []), ...(prof.ranks || []).flatMap((r) => SIDES.flatMap((s) => (r.trainers || {})[s] || []))]);
+	// A seller standing where two zone maps overlap has a spawn on both; `npcMaps` names the zone's map it is in.
+	for (const [id, map] of Object.entries(route.npcMaps || {})) {
+		if (!npcs[id]) errs.push(`npcMaps: NPC ${id} is not in npcs.json`);
+		else if (!(npcs[id].spawns || {})[map]) errs.push(`npcMaps: ${npcs[id].name} has no spawn on map ${map}`);
+	}
+	for (const [item, by] of Object.entries(route.recipes || {})) {
+		const what = `recipe item ${item}`;
+		if (![...recipes.values()].some((r) => Number(r.recipeItem) === Number(item))) errs.push(`${what} teaches no ${prof.name} recipe`);
+		for (const side of SIDES) if (!((by || {})[side] || []).length) errs.push(`${what}: no ${side} vendor`);
+		vendorsOk(by, Number(item), what);
+		// Several sellers go to the nearest of every one the data knows: the step names them all.
+		for (const side of SIDES) {
+			const ids = (by || {})[side] || [];
+			if (ids.length < 2) continue;
+			for (const v of (items[item] || {}).vendors || []) if (npcs[v] && sideOk(npcs[v], side) && !ids.includes(v)) errs.push(`${what}: ${npcs[v].name} sells it to the ${side} too; list every seller (the step goes to the nearest)`);
+		}
+	}
+	// Who teaches the profession: its trainers, and the NPCs of a rank from a quest (the Triage doctors teach
+	// Artisan First Aid's bandages) or the sellers of a rank's book.
+	const rankNpcs = (r) => SIDES.flatMap((s) => [...((r.trainers || {})[s] || []), ...(((r.quest || {}).npcs || {})[s] || []), ...(((r.book || {}).vendors || {})[s] || [])]);
+	const known = new Set([...(prof.trainers ? SIDES.flatMap((s) => prof.trainers[s] || []) : []), ...(prof.ranks || []).flatMap(rankNpcs)]);
 	for (const sec of route.sections) {
 		if (!RANKS.includes(sec.rank)) errs.push(`section ${sec.from}-${sec.to}: unknown rank ${sec.rank}`);
 		const rank = (prof.ranks || []).find((r) => r.name === sec.rank);
-		if (rank && rank.minLevel && sec.level !== rank.minLevel) errs.push(`${sec.rank}: level ${sec.level}, the data says ${rank.minLevel}`);
+		// The level a rank asks: a quest's own minimum level; a book's is the route's (the data's is Classic's
+		// generic one); a trainer's the data's.
+		if (sec.by && sec.by.quest) {
+			for (const side of SIDES) {
+				const q = quests[sec.by.quest[side]];
+				if (q && q.minLevel && sec.level !== q.minLevel) errs.push(`${sec.rank}: level ${sec.level}, the ${side} quest asks ${q.minLevel}`);
+			}
+		} else if (!(sec.by && sec.by.book) && rank && rank.minLevel && sec.level !== rank.minLevel) errs.push(`${sec.rank}: level ${sec.level}, the data says ${rank.minLevel}`);
 		for (const side of SIDES) {
-			for (const id of sec.teachers[side] || []) {
+			for (const id of [...(sec.teachers[side] || []), ...((sec.outside || {})[side] || [])]) {
 				const n = npcs[id];
 				if (!n) errs.push(`${sec.rank}: trainer ${id} is not in npcs.json`);
 				else if (!known.has(id)) errs.push(`${sec.rank}: ${n.name} trains no ${prof.name} in the data`);
 				else if (!sideOk(n, side)) errs.push(`${sec.rank}: ${n.name} does not serve the ${side}`);
 			}
 		}
+		if (sec.by && sec.by.book) {
+			if (!rank || !rank.book || Number(rank.book.item) !== sec.by.book) errs.push(`${sec.rank}: the data has no book ${sec.by.book} for this rank`);
+			for (const side of SIDES) if (!((sec.by.vendors || {})[side] || []).length) errs.push(`${sec.rank}: no ${side} seller of the book`);
+			vendorsOk(sec.by.vendors, sec.by.book, `${sec.rank} book`);
+		}
+		if (sec.by && sec.by.quest) {
+			if (!rank || !rank.quest) errs.push(`${sec.rank}: the data has no quest for this rank`);
+			for (const side of SIDES) {
+				const q = sec.by.quest[side];
+				if (!quests[q]) errs.push(`${sec.rank}: ${side} quest ${q} is not in quests.json`);
+			}
+		}
+		if (sec.dungeon) {
+			const inside = SIDES.flatMap((s) => (rank && rank.trainers && rank.trainers[s]) || []).filter((id) => insideOnly(npcs[id]));
+			if (!inside.length) errs.push(`${sec.rank}: \`dungeon\`, but no trainer of the rank stands inside a dungeon in the data`);
+		}
 	}
 	for (const [item, side] of Object.entries(route.vendors || {}).flatMap(([i, by]) => SIDES.map((s) => [[i, by[s] || []], s]))) {
 		for (const v of item[1]) if (!sells(v, Number(item[0]))) errs.push(`item ${item[0]}: ${(npcs[v] || {}).name || v} does not sell it (${side})`);
 	}
-	for (const { band } of bandsOf(route)) {
+	const plans = new Set(bandsOf(route).filter((x) => x.fork).flatMap((x) => x.fork.ways.flatMap((w) => w.plans || [])));
+	const tools = new Set((route.tools || []).map((t) => t.item));
+	const byQuest = new Set(bandsOf(route).filter((x) => (x.band.quests || []).length).map((x) => x.band.recipe || x.band.make));
+	for (const { band } of bandsOf(route).filter((x) => !x.band.disenchant)) {
 		const spell = band.recipe || band.make;
 		const r = recipes.get(spell);
 		const at = band.make ? `make ${spell}` : `${band.from}-${band.to}`;
+		// `keep` is the row's short phrase after "keep" ("them for the belts"), never a sentence.
+		if (band.keep && !/^[a-z0-9][^.:;]{0,39}$/.test(band.keep)) errs.push(`${at}: \`keep\` "${band.keep}" is the row's phrase after "keep" ("them for the belts"): lower case, at most 40 characters, no sentence`);
 		if (!r) {
 			errs.push(`${at}: recipe ${spell} is not ${prof.name}'s`);
 			continue;
@@ -113,6 +178,10 @@ function checkRoute(route, prof, data) {
 		}
 		if (band.recipe && Number(r.learnedAt) > band.from) errs.push(`${at} ${r.name}: learned at ${r.learnedAt}, after the band starts`);
 		if (band.recipe && Number(r.grey) > 0 && Number(r.grey) <= band.from && !(route.colours || {})[spell]) errs.push(`${at} ${r.name}: grey at ${r.grey} in the data; give its colour in \`colours\` with the evidence`);
+		if (r.focus && CAMP_STATIONS.includes(r.focus)) errs.push(`${at} ${r.name}: needs a ${r.focus}, which only a camp has (no town has one), so no step can lead a player to it`);
+		for (const t of r.tools || []) if (!tools.has(t)) errs.push(`${at} ${r.name}: needs tool ${t}, which \`tools\` does not list`);
+		const item = Number(r.recipeItem) || 0;
+		if (item && !(route.recipes || {})[item] && !plans.has(item) && !byQuest.has(spell) && !(route.taught || []).includes(spell)) errs.push(`${at} ${r.name}: taught by item ${item}; list its vendors in \`recipes\`, its quest in the band, the plans in a fork, or the spell in \`taught\``);
 		for (const q of band.quests || []) if (!quests[q]) errs.push(`${at}: quest ${q} is not in quests.json`);
 		for (const k of Object.keys(got)) {
 			const ways = (route.materials || {})[k];
@@ -121,11 +190,124 @@ function checkRoute(route, prof, data) {
 			if (ways && ways.includes('vendor') && !((items[k] || {}).vendors || []).length) errs.push(`material ${k}: no vendor sells it`);
 		}
 	}
+	checkSpecs(route, prof, data, errs);
 	if (errs.length) throw new Error(`${prof.name} route (tools/lib/professions/routes/${slug(prof.name)}.json):\n  ${errs.join('\n  ')}`);
 }
 
-// The recipe of this profession that makes `item` (a grinding stone), or undefined.
-function madeHere(prof, item) {
+// A choice's words: one short line, no colon or parenthesis (a sub-line is a fact, never a second label). 32
+// characters keep a row's line on one line beside its Guide me at the window's default width (340 px); the note
+// under the choice (its own text column, no button) keeps to two lines there at SPEC_NOTE_MAX.
+const SPEC_LINE_MAX = 32;
+const SPEC_NOTE_MAX = 72;
+// The kinds of a specialisation's step entries (docs/forge/professions.md, "Specialisations").
+const SPEC_ENTRY = ['accept', 'turnin', 'complete', 'use', 'get', 'make', 'level'];
+
+// `specs`: the specialisation choices of a route, each a choice step at `at` and every option's own steps
+// (docs/forge/professions.md, "Specialisations"). Pushes onto `errs` every fact the data does not bear out.
+function checkSpecs(route, prof, data, errs) {
+	const { specList } = require('../dsl/when');
+	const recipes = new Map((prof.recipes || []).map((r) => [r.spell, r]));
+	const npcs = data.npcs || {};
+	const quests = data.quests || {};
+	const items = data.items || {};
+	const spells = new Set((route.specs || []).flatMap((b) => (b.options || []).map((o) => o.spell)));
+	const line = (what, text) => {
+		if (typeof text !== 'string' || !text) errs.push(`${what}: missing`);
+		else if (text.length > SPEC_LINE_MAX) errs.push(`${what}: over ${SPEC_LINE_MAX} characters: "${text}"`);
+		else if (/[:()]/.test(text)) errs.push(`${what}: no colon or parenthesis: "${text}"`);
+	};
+	for (const [bi, b] of (route.specs || []).entries()) {
+		const at = `specs[${bi}]`;
+		if (!b.title) errs.push(`${at}: no title`);
+		if (!Number.isFinite(b.at)) errs.push(`${at}: \`at\` is the skill the choice comes at`);
+		line(`${at} skip`, b.skip);
+		if (b.note && b.note.length > SPEC_NOTE_MAX) errs.push(`${at} note: over ${SPEC_NOTE_MAX} characters`);
+		if (b.requires && !spells.has(b.requires)) errs.push(`${at}: requires ${b.requires}, no option of this route`);
+		const opts = b.options || [];
+		if (opts.length < 2) errs.push(`${at}: a choice of two options or more`);
+		const list = opts.length ? specList(opts[0].spell) : null;
+		for (const o of opts) {
+			const oat = `${at} spec ${o.spell}`;
+			if (!list || !list.some(([s]) => s === o.spell)) errs.push(`${oat}: not one choice with spec ${opts[0].spell} (tools/lib/dsl/when.js SPECS)`);
+			line(`${oat} gives`, o.gives);
+			for (const side of SIDES) {
+				const n = npcs[(o.npc || {})[side]];
+				if (!n) errs.push(`${oat}: no ${side} giver in npcs.json`);
+				else if (n.faction && n.faction !== 'AH' && n.faction !== side[0]) errs.push(`${oat}: ${n.name} does not serve the ${side}`);
+			}
+			// What the option's steps have made or got so far on each side, for the reagents of each make.
+			const haves = { Alliance: new Map(), Horde: new Map() };
+			for (const [ei, e] of (o.steps || []).entries()) {
+				const eat = `${oat} step ${ei + 1}`;
+				const kind = SPEC_ENTRY.find((k) => e[k] !== undefined);
+				if (!kind) {
+					errs.push(`${eat}: one of ${SPEC_ENTRY.join(', ')}`);
+					continue;
+				}
+				if (e.at !== undefined && !Number.isFinite(e.at)) errs.push(`${eat}: \`at\` is a skill`);
+				if (e.only && !SIDES.includes(e.only)) errs.push(`${eat}: only Alliance or Horde`);
+				// A step's tip is a tip (TIP_MAX, and the build's tip rules when it is written), not a choice's line.
+				if (e.tip && e.tip.length > TIP_MAX) errs.push(`${eat} tip: over ${TIP_MAX} characters: "${e.tip}"`);
+				if (e.unless && !(Array.isArray(e.unless) && e.unless.length === 2 && items[e.unless[0]] && e.unless[1] > 0)) errs.push(`${eat}: \`unless\` is [item, count]`);
+				if (e.when && !(Array.isArray(e.when) && e.when.every((w) => typeof w === 'string'))) errs.push(`${eat}: \`when\` is a list of predicates`);
+				const sides = e.only ? [e.only] : SIDES;
+				const add = (item, n) => {
+					for (const s of sides) haves[s].set(item, Math.max(0, (haves[s].get(item) || 0) + n));
+				};
+				const least = (item) => Math.min(...sides.map((s) => haves[s].get(item) || 0));
+				if (kind === 'accept' || kind === 'turnin' || kind === 'complete') {
+					const q = quests[e[kind]];
+					if (!q) errs.push(`${eat}: quest ${e[kind]} is not in quests.json`);
+					// A hand-in takes the items it asks for (the Pledge's signed copy comes from its `use`).
+					else if (kind === 'turnin') {
+						for (const ob of q.objectives || []) {
+							if (ob.type !== 'item' || o.steps.some((x) => x.use !== undefined && x.quest === e.turnin)) continue;
+							if (least(ob.id) < ob.count) errs.push(`${eat}: ${q.title} asks for ${ob.count} of item ${ob.id}; the steps before get or make ${least(ob.id)}`);
+							add(ob.id, -ob.count);
+						}
+					} else if (kind === 'complete') {
+						// Its objectives done where the quest says (a boss's insignia): the items are in the bags.
+						for (const ob of q.objectives || []) if (ob.type === 'item') add(ob.id, ob.count);
+					}
+				} else if (kind === 'use') {
+					if (!items[e.use]) errs.push(`${eat}: item ${e.use} is not in items.json`);
+					if (!quests[e.quest]) errs.push(`${eat}: the use is for quest ${e.quest}, not in quests.json`);
+				} else if (kind === 'get') {
+					if (!items[e.get] && !(prof.materials || {})[e.get]) errs.push(`${eat}: item ${e.get} is not in items.json`);
+					if (!((e.ways || (route.materials || {})[e.get]) || []).length) errs.push(`${eat}: item ${e.get} has no ways (\`ways\` or \`materials\`)`);
+					if (!(e.count > 0)) errs.push(`${eat}: a count`);
+					add(e.get, e.count);
+				} else if (kind === 'make') {
+					const r = recipes.get(e.make);
+					if (!r) {
+						errs.push(`${eat}: recipe ${e.make} is not ${prof.name}'s`);
+						continue;
+					}
+					if (!(e.count > 0)) errs.push(`${eat}: a count of items`);
+					if (!['trainer', 'item', 'quest', 'known'].includes(e.learn || 'trainer')) errs.push(`${eat}: learn is trainer, item, quest or known`);
+					if (e.learn === 'item' && r.recipeItem && !(route.recipes || {})[r.recipeItem] && !e.inBags) errs.push(`${eat}: ${r.name} is taught by item ${r.recipeItem}; list its vendors in \`recipes\` or mark it \`inBags\``);
+					const crafts = Math.ceil(e.count / (r.itemCount || 1));
+					for (const g of r.reagents || []) {
+						const n = g.count * crafts;
+						if (least(g.item) < n) errs.push(`${eat} ${r.name}: ${crafts} crafts take ${n} of item ${g.item}; the steps before get or make ${least(g.item)}`);
+						add(g.item, -n);
+					}
+					add(r.item, crafts * (r.itemCount || 1));
+				}
+			}
+		}
+	}
+}
+
+// An NPC who stands only inside a dungeon (no spawn on an outdoor map: Annora in Uldaman).
+function insideOnly(npc) {
+	return !!npc && (npc.instances || []).length > 0 && !Object.keys(npc.spawns || {}).length;
+}
+
+// The recipe of this profession that makes `item` (a grinding stone), or undefined. A material the route gets
+// (`materials`: Mote of Magic, which Dust to Motes could make) is not one of its parts.
+function madeHere(prof, item, route) {
+	if (route && (route.materials || {})[item]) return undefined;
 	const r = (prof.recipes || []).find((x) => x.item === item);
 	return r ? r.spell : undefined;
 }
@@ -192,9 +374,16 @@ function routeGuide(name, data, opts = {}) {
 	const items = data.items || {};
 	const mats = prof.materials || {};
 	const itemName = (id) => (mats[id] || items[id] || {}).name || `item ${id}`;
+	// "54 Empty Vials", "9 Silverleaf": a herb, ore or fish the data gathers is a mass noun (D.items).
+	const countOf = (n, id) => {
+		const g = (mats[id] || {}).gather || (items[id] || {}).gather || {};
+		return D.items(n, itemName(id), !!(g.herb || g.mine || g.fishing));
+	};
 	const recipeName = (spell) => recipes.get(spell).name;
 	const quests = data.quests || {};
 	const mines = (profs[186] || {}).recipes || [];
+	// A recipe the data marks as from an item that trainers teach (`taught`).
+	const taught = (r) => (route.taught || []).includes(r.spell);
 	const tipOf = (text) => {
 		if (!text) return null;
 		if (text.length > TIP_MAX) throw new Error(`${P}: a tip over ${TIP_MAX} characters: "${text}"`);
@@ -226,7 +415,7 @@ function routeGuide(name, data, opts = {}) {
 			const l = itemLoops(data, item);
 			return l && { ...l, prof: 'Mining' };
 		}
-		if (/(Leather|Hide|Scale)$/.test(name)) {
+		if (/(Leather|Hide|Scale|Leather Scraps)$/.test(name)) {
 			const l = itemLoops(data, item);
 			return l && { ...l, prof: 'Skinning' };
 		}
@@ -257,7 +446,9 @@ function routeGuide(name, data, opts = {}) {
 			if (way === 'gather') {
 				const l = loopsFor(item);
 				if (!l) throw new Error(`${P}: no gathering loop gives ${itemName(item)}`);
-				out.push(`  collect ${item} x${count} gather ${l.prof} ${l.skill}`, ...l.lines);
+				// Loops of one faction only (Blindweed: a Horde zone): the other faction buys it.
+				const sides = new Set(l.lines.flatMap((x) => (/ only (Alliance|Horde)\b/.exec(x) || [null, 'Alliance', 'Horde']).slice(1).filter(Boolean)));
+				out.push(`  collect ${item} x${count} gather ${l.prof} ${l.skill}${sides.size === 1 ? ` only ${[...sides][0]}` : ''}`, ...l.lines);
 			} else if (way === 'drop') {
 				const f = data.farmable ? data.farmable(item) : null;
 				const lv = D.CLOTH_LEVELS[itemName(item)];
@@ -289,25 +480,28 @@ function routeGuide(name, data, opts = {}) {
 	let forks = 0;
 	let curWay = null; // the fork way a step is on ("<fork>:<way>"), for pairs.js
 	let lastFocus = null;
-	const step = (kind, title, { tip, lines = [], extra = {}, also = [] } = {}) => {
+	const step = (kind, title, { tip, lines = [], extra = {}, also = [], only = null } = {}) => {
 		const t = tipOf(tip);
-		const text = [`step ${title}`, ...[...when, ...also].map((w) => `  when ${w}`), ...(t ? [`  tip ${t}`] : []), ...lines];
+		const text = [`step ${title}`, ...[...when, ...also].map((w) => `  when ${w}`), ...(only ? [`  only ${only}`] : []), ...(t ? [`  tip ${t}`] : []), ...lines];
 		out.push('', ...text);
 		blocks.push({ kind, title, lines: text, when: [...when, ...also], way: curWay, ...extra });
 		lastKind = kind;
 		if (kind !== 'craft' && kind !== 'station') lastFocus = null;
 	};
 	// A band's steps after its gets: the recipe (a quest's plans after the hand-in), the quests, the craft. A
-	// fork way keyed on plans in the bags holds on the recipe known once it is learned (`afterLearn`).
-	let afterLearn = null;
+	// fork way keyed on plans in the bags holds on each recipe known once it is learned (`afterLearn`: spell ->
+	// the `when` line it replaces and its replacement).
+	const afterLearn = new Map();
 	const bandSteps = (b, sec) => {
-		const fromQuest = b.recipe && recipes.get(b.recipe).recipeItem && (b.quests || []).length;
-		if (b.recipe && !fromQuest) learnStep(b, sec);
+		const spell = b.recipe || b.make;
+		const fromQuest = recipes.get(spell).recipeItem && (b.quests || []).length;
+		if (!fromQuest) learnStep(b, sec);
 		questSteps(b, sec);
 		if (fromQuest) learnStep(b, sec);
-		if (afterLearn && afterLearn.spell === b.recipe) {
-			when = afterLearn.when;
-			afterLearn = null;
+		if (afterLearn.has(spell)) {
+			const [from, to] = afterLearn.get(spell);
+			when = when.map((w) => (w === from ? to : w));
+			afterLearn.delete(spell);
 		}
 		craftStep(b, sec);
 	};
@@ -316,43 +510,131 @@ function routeGuide(name, data, opts = {}) {
 	const maybe = new Set(); // ... on some ways
 	const stock = new Map(); // parts made earlier (grinding stones)
 	const tools = new Set();
+	const bought = new Set(); // recipe items bought
 	let level = 1;
-
+	let skill = 1; // the skill the route has reached
+	// Each section's bands outside forks, in order (learns are batched over them).
+	const secBands = new Map(route.sections.map((s) => [s, bandsOf({ sections: [s] }).filter((x) => x.way === null && !x.band.disenchant).map((x) => x.band)]));
+	const npcName = (id) => ((data.npcs || {})[id] || {}).name || `NPC ${id}`;
+	// A pinned NPC (a seller, a rank's trainer), on its own zone's map where two maps overlap (`npcMaps`).
+	const npcPin = (id) => `npc ${id}${(route.npcMaps || {})[id] ? ` map ${route.npcMaps[id]}` : ''}`;
+	const orList = (xs) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} or ${xs[xs.length - 1]}`);
+	// "plans", "pattern", "recipe", "formula", "schematic", "manual": what a recipe item is called.
+	const itemKind = (id) => {
+		const m = /^(Plans|Pattern|Recipe|Formula|Schematic|Manual)\b/.exec(itemName(id));
+		return m ? m[1].toLowerCase() : 'recipe';
+	};
+	// Something sold by vendors of each side, bought at one of them: one step when both sides share the vendors,
+	// else one per side. A single vendor is pinned; several go to the nearest seller.
+	const sellerSteps = (kind, item, by, opts = {}) => {
+		const key = (s) => [...(by[s] || [])].sort((a, b) => a - b).join();
+		const pin = npcPin;
+		const one = (ids, only) => step(kind, `Buy ${itemName(item)} · ${orList(ids.map(npcName))}`, { ...opts, only, lines: [`  buy ${item} x1 ${ids.length === 1 ? pin(ids[0]) : 'nearest'}`] });
+		if (key('Alliance') === key('Horde')) one(by.Alliance);
+		else for (const s of SIDES) one(by[s], s);
+	};
+	// A recipe taught by an item a vendor sells: bought on the trip before its first craft.
+	const recipeBuy = (r) => {
+		const by = (route.recipes || {})[r.recipeItem];
+		if (!by || bought.has(r.recipeItem)) return;
+		bought.add(r.recipeItem);
+		sellerSteps('recipe', r.recipeItem, by, { tip: by.note || null, also: [`!knows ${r.spell}`] });
+	};
+	// Where each recipe was first learned ({ sec, skill, lines }) and the section a repeat of it is in: a player
+	// who loads the guide past that section never saw the learn, so a later section that crafts the recipe
+	// repeats it (done at once for everyone else; #3401).
+	const taughtAt = new Map();
+	const again = new Map();
+	const sectionNo = () => blocks.filter((b) => b.kind === 'section').length;
 	const learnStep = (band, sec) => {
-		const r = recipes.get(band.recipe);
-		if (learned.has(r.spell)) return;
-		learned.add(r.spell);
-		if (r.recipeItem) {
-			step('learn', `Learn ${r.name}`, { tip: 'From the plans in your bags.', lines: [`  learn ${r.spell}`] });
+		const r = recipes.get(band.recipe || band.make);
+		if (learned.has(r.spell)) {
+			const first = taughtAt.get(r.spell);
+			const here = sectionNo();
+			if (first && first.sec !== here && again.get(r.spell) !== here) {
+				again.set(r.spell, here);
+				// A trainer's recipe is learned again from this section's trainers (the master trainer of a later
+				// rank teaches the earlier recipes too); one from an item, from the bags as before.
+				const lines = r.recipeItem && !taught(r) ? first.lines : [`  learn ${r.spell} npc ${[...new Set(SIDES.flatMap((s) => sec.teachers[s] || []))].join(',')}`];
+				// Shown only to a player who does not know it: one who does never sees or counts the step.
+				step('learn', `Learn ${r.name}`, { tip: `Taught at ${first.skill}, before the part of the guide you started from.`, lines, also: [`!knows ${r.spell}`] });
+			}
 			return;
 		}
-		const ids = [...new Set(SIDES.flatMap((s) => sec.teachers[s] || []))];
-		step('learn', `Learn ${r.name}`, { lines: [`  learn ${r.spell} npc ${ids.join(',')}`] });
+		learned.add(r.spell);
+		if (r.recipeItem && !taught(r)) {
+			recipeBuy(r);
+			// Until the recipe is in the bags, the engine leads this learn to a seller of it (#3823).
+			const lines = [`  learn ${r.spell}`];
+			taughtAt.set(r.spell, { sec: sectionNo(), skill: band.make ? skill : band.from, lines });
+			step('learn', `Learn ${r.name}`, { tip: `From the ${itemKind(r.recipeItem)} in your bags.`, lines });
+			return;
+		}
+		const lines = [`  learn ${r.spell} npc ${teacherIds(sec).join(',')}`];
+		taughtAt.set(r.spell, { sec: sectionNo(), skill: band.make ? skill : band.from, lines });
+		step('learn', `Learn ${r.name}`, { lines });
+		learnAhead(sec, band, band.make ? skill : band.from, false);
+	};
+	const teacherIds = (sec) => [...new Set(SIDES.flatMap((s) => sec.teachers[s] || []))];
+	// On a trainer visit at skill `now`: every recipe a band of this rank from `band` on (after it, unless `self`)
+	// uses that the skill already allows, so no recipe takes a second trip the first could have taught.
+	const learnAhead = (sec, band, now, self) => {
+		const list = secBands.get(sec);
+		const i = list.indexOf(band);
+		if (curWay || i < 0) return;
+		for (const b of list.slice(self ? i : i + 1)) {
+			const x = recipes.get(b.recipe || b.make);
+			if (!x || learned.has(x.spell) || (x.recipeItem && !taught(x)) || Number(x.learnedAt) > now) continue;
+			learned.add(x.spell);
+			const use = b.make ? `For the ${D.crafts(b.count, x.name)} later` : `For ${b.from}-${b.to}`;
+			const xl = [`  learn ${x.spell} npc ${teacherIds(sec).join(',')}`];
+			taughtAt.set(x.spell, { sec: sectionNo(), skill: now, lines: xl });
+			step('learn', `Learn ${x.name}`, { tip: b === band ? null : `${use}: taught here now, so no second trip.`, lines: xl });
+		}
 	};
 	const craftStep = (band, sec) => {
 		const r = recipes.get(band.recipe || band.make);
+		for (const t of r.tools || []) if (!tools.has(t)) throw new Error(`${P}: ${r.name} needs ${itemName(t)}, which no step before it buys or crafts`);
 		if (r.focus && !(lastKind === 'craft' && lastFocus === r.focus) && !(lastKind === 'station' && lastFocus === r.focus)) {
-			step('station', `Go to ${article(r.focus)} ${r.focus.toLowerCase()}`, { lines: stationLines(r.focus) });
+			// A cooking fire: a town's, or one the player lights from a Basic Campfire Kit (Forever).
+			const camp = r.focus === 'Cooking Fire';
+			const lines = camp ? [...stationLines(r.focus).map((l) => `${l} either`), `  use ${CAMPFIRE_KIT} either`] : stationLines(r.focus);
+			step('station', `Go to ${article(r.focus)} ${r.focus.toLowerCase()}`, { tip: camp ? 'A Basic Campfire Kit placed from your bags counts too.' : null, lines });
 			lastFocus = r.focus;
 		}
 		for (const [k, n] of Object.entries(band.mats)) {
+			// Every crafted item the band uses comes off the bags' stock (a material also got: what is there).
 			if (madeHere(prof, Number(k)) === undefined) continue;
 			const have = stock.get(Number(k)) || 0;
-			if (have < n) throw new Error(`${P}: ${band.from || 'make'}-${band.to || ''} ${r.name} uses ${n} ${itemName(k)}, the bags hold ${have}`);
-			stock.set(Number(k), have - n);
+			// A part that is also got (Light Leather: crafted for points, then gathered or bought): the bags'
+			// crafts first, the get the rest.
+			if (have < n && !route.materials[k]) throw new Error(`${P}: ${band.from || 'make'}-${band.to || ''} ${r.name} uses ${n} ${itemName(k)}, the bags hold ${have}`);
+			stock.set(Number(k), Math.max(0, have - n));
 		}
-		// The craft's count for the window ("about N crafts"), then its keep or heads-up line when both fit.
-		const about = band.make ? null : `About ${band.count} crafts.`;
-		const own = band.keep || band.note || (band.make ? `Parts for ${band.for}; no skill points from these.` : null);
-		const tip = about && own ? (`${about} ${own}`.length <= TIP_MAX ? `${about} ${own}` : own) : about || own;
-		if (band.make) {
-			step('make', `Craft ${D.crafts(band.count, r.name)}`, { tip, lines: [`  craft ${r.spell} x${band.count}`], extra: { band } });
-		} else {
-			step('craft', `Craft ${D.crafts(band.count, r.name)} until ${band.to}`, { tip, lines: [`  craft ${r.spell} until ${band.to}`], extra: { band } });
-			segments.push({ from: band.from, to: band.to, recipe: r, count: band.count, count90: band.count, need: Object.entries(band.mats).filter(([k]) => madeHere(prof, Number(k)) === undefined).map(([k, n]) => ({ item: Number(k), count: n })), make: [], tools: [], when: when.slice() });
+		// The row says what to keep (` · keep them for the belts`); a kept craft is done on its count, since later
+		// steps use what it makes, and its tip says the skill it takes the player to. Otherwise the tip is the count
+		// ("about N crafts") and the band's heads-up when both fit. A craft to the skill a disenchanting step just
+		// aimed at is only for those it left short.
+		const tool = (route.tools || []).some((t) => t.at === 'craft' && t.item === r.item) && !tools.has(r.item);
+		const fit = (a, b) => (a && b ? (`${a} ${b}`.length <= TIP_MAX ? `${a} ${b}` : b) : a || b);
+		const own = band.note || (tool ? 'A tool: it stays in your bags, and later recipes need it.' : band.make ? `Parts for ${band.for}; no skill points from these.` : null);
+		const shortOf = !band.make && disenchantTo === band.to ? `Only if disenchanting didn't get you to ${band.to}.` : null;
+		const counted = !band.make && (band.keep || tool);
+		const lead = band.make ? null : counted ? `${band.count === 1 ? 'It takes' : 'They take'} ${P} to about ${band.to}.` : shortOf || (band.count < 2 ? null : `About ${band.count} crafts.`);
+		const tip = shortOf ? (own && `${shortOf} ${own}`.length <= TIP_MAX ? `${shortOf} ${own}` : shortOf) : fit(lead, own);
+		const keep = band.keep ? ` · keep ${band.keep}` : '';
+		if (band.make || counted) {
+			const title = `Craft ${D.crafts(band.count, r.name)}${keep}`;
+			step(band.make ? 'make' : 'craft', title, { tip, lines: [`  craft ${r.spell} x${band.count}`], extra: { band } });
+		} else step('craft', `Craft ${D.crafts(band.count, r.name)} until ${band.to}`, { tip, lines: [`  craft ${r.spell} until ${band.to}`], extra: { band } });
+		if (!band.make) {
+			segments.push({ from: band.from, to: band.to, recipe: r, count: band.count, count90: band.count, need: Object.entries(band.mats).filter(([k]) => madeHere(prof, Number(k), route) === undefined).map(([k, n]) => ({ item: Number(k), count: n })), make: [], tools: [], when: when.slice() });
+			skill = Math.max(skill, band.to);
+			disenchantTo = null;
 		}
 		lastFocus = r.focus || null;
 		if (r.item) stock.set(r.item, (stock.get(r.item) || 0) + band.count * (r.itemCount || 1));
+		if (tool) tools.add(r.item);
 	};
 	const questSteps = (band, sec) => {
 		for (const q of band.quests || []) {
@@ -392,18 +674,24 @@ function routeGuide(name, data, opts = {}) {
 			for (const [k, n] of questItems(b)) add(k, n);
 		}
 		for (const [item, e] of need) {
+			// What earlier crafts left in the bags of a material that is also got (Light Leather) comes off.
+			const spare = madeHere(prof, item) !== undefined ? Math.min(stock.get(item) || 0, e.n) : 0;
+			const n = e.n - spare;
+			if (n <= 0) continue;
 			const withSmelt = route.smelt && route.smelt[item];
 			for (const [v, per] of Object.entries((withSmelt && withSmelt.with) || {})) {
-				step('buy', `Buy ${e.n * per} ${itemName(v)}`, { tip: `Smelting ${itemName(item)} takes ${per} ${itemName(v)} a bar.`, lines: [`  buy ${v} x${e.n * per} nearest`], also: [`skill Mining ${withSmelt.skill}`] });
+				step('buy', `Buy ${countOf(n * per, Number(v))}`, { tip: `Smelting ${itemName(item)} takes ${per} ${itemName(v)} a bar.`, lines: [`  buy ${v} x${n * per} nearest`], also: [`skill Mining ${withSmelt.skill}`] });
 			}
 			const bar = !!(loopsFor(item) || {}).smelt;
-			step('get', `Get ${e.n} ${itemName(item)}`, { tip: forWhat(group, item, bar), lines: getLines(item, e.n), extra: { items: [{ item, count: e.n }], bands: group } });
+			const why = forWhat(group, item, bar);
+			const own = spare ? ` ${spare} more come from your own crafts.` : '';
+			step('get', `Get ${countOf(n, item)}`, { tip: (why + own).length <= TIP_MAX ? why + own : why, lines: getLines(item, n), extra: { items: [{ item, count: n }], bands: group } });
 		}
 	};
 	// A get's why line: the crafts it is for (each recipe once), and the plans a quest hands over for it.
 	const forWhat = (group, item, bar) => {
 		const by = new Map();
-		for (const b of group) if (b.mats[item]) by.set(b.recipe || b.make, (by.get(b.recipe || b.make) || 0) + b.count);
+		for (const b of group) if ((b.mats || {})[item]) by.set(b.recipe || b.make, (by.get(b.recipe || b.make) || 0) + b.count);
 		const uses = [...by].map(([spell, n]) => D.crafts(n, recipeName(spell)));
 		const quest = group.some((b) => (b.quests || []).some((q) => (quests[q].objectives || []).some((o) => o.id === item)));
 		let text = `For ${D.list([...uses, ...(quest ? ['the plans'] : [])])}.`;
@@ -414,8 +702,19 @@ function routeGuide(name, data, opts = {}) {
 	// A list's vendor goods, bought at one stop before its first craft.
 	const vendorSteps = (list) => {
 		const need = new Map();
-		for (const b of list) for (const [k, n] of Object.entries(b.mats)) if (vendorOnly(k)) need.set(Number(k), (need.get(Number(k)) || 0) + n);
-		for (const [item, n] of need) step('buy', `Buy ${n} ${itemName(item)}`, { tip: forWhat(list, item, false), lines: [`  buy ${item} x${n} nearest`] });
+		for (const b of list) for (const [k, n] of Object.entries(b.mats || {})) if (vendorOnly(k)) need.set(Number(k), (need.get(Number(k)) || 0) + n);
+		for (const [item, n] of need) step('buy', `Buy ${countOf(n, item)}`, { tip: forWhat(list, item, false), lines: [`  buy ${item} x${n} nearest`] });
+	};
+	// Disenchanting raises Enchanting too (players' recordings: a point for nearly every item below 20, fewer
+	// after, none from 60): the green items in the bags go first, so the crafts after it need fewer materials.
+	// Done at the band's top or when the player says nothing is left to break.
+	let disenchantTo = null; // the skill the last disenchanting step aimed at, until a craft passes it
+	const disenchantStep = (b) => {
+		disenchantTo = b.to;
+		step('disenchant', `Disenchant your green items until ${b.to}`, {
+			tip: 'Disenchant is in the Enchanting window, not the spellbook. Nearly every item gives a point below 20.',
+			lines: [`  skill ${pq} ${b.to} either`, '  task "No green items left to break" either'],
+		});
 	};
 	// Bands into groups that share one get: consecutive bands whose gathered material is one and the same, and
 	// parts crafted for a band (`make`) with that band.
@@ -424,13 +723,17 @@ function routeGuide(name, data, opts = {}) {
 		const out2 = [];
 		let parts = [];
 		for (const b of list) {
+			if (b.disenchant) {
+				out2.push([b]);
+				continue;
+			}
 			if (b.make) {
 				parts.push(b);
 				continue;
 			}
 			const g = out2[out2.length - 1];
 			const a = gathered(b);
-			if (!parts.length && g && !(b.quests || []).length && !a.includes(',') && g.every((x) => !x.make && gathered(x) === a)) g.push(b);
+			if (!parts.length && g && !(b.quests || []).length && !a.includes(',') && g.every((x) => !x.make && !x.disenchant && gathered(x) === a)) g.push(b);
 			else out2.push([...parts, b]);
 			parts = [];
 		}
@@ -445,9 +748,10 @@ function routeGuide(name, data, opts = {}) {
 		out.push('', `section ${pq} ${from}-${to}`);
 		blocks.push({ kind: 'section', from, to, lines: [`section ${pq} ${from}-${to}`] });
 	};
-	const trainStep = (sec) => {
+	const trainStep = (sec, first = null) => {
+		const ahead = () => first && learnAhead(sec, first, first.make ? skill : first.from, true);
 		if (sec.rank === 'Apprentice') {
-			step('train', `Learn ${P}`, { tip: 'No character level needed.', lines: [`  train ${pq} Apprentice`] });
+			step('train', `Learn ${P}`, { tip: 'No character level needed.', lines: [`  train ${P} Apprentice`] });
 			// The recipes the rank teaches with it (Rough Sharpening Stone: learned at 1, free).
 			for (const r of recipes.values()) if (r.source === 'trainer' && Number(r.learnedAt) <= 1 && !r.cost) learned.add(r.spell);
 			for (const t of route.tools || []) {
@@ -455,8 +759,106 @@ function routeGuide(name, data, opts = {}) {
 				tools.add(t.item);
 				step('tool', `Buy ${article(itemName(t.item))} ${itemName(t.item)}`, { tip: 'A tool: it stays in your bags, and most recipes need it.', lines: [`  buy ${t.item} x1 nearest`] });
 			}
+		} else if (sec.by && sec.by.book) {
+			// A rank from a book: bought from its sellers, then read (the rank is learned from the bags). The
+			// section's recipes the trainers already teach at its start (Silk Bandage at 150) are learned first, on
+			// the trainer visit before the trip; the recipes the book's sellers also sell come on the same visit.
+			const list = secBands.get(sec) || [];
+			const ids = [...new Set(SIDES.flatMap((s) => sec.teachers[s] || []))];
+			for (const b of list) {
+				const x = recipes.get(b.recipe || b.make);
+				if (!x || learned.has(x.spell) || (x.recipeItem && !taught(x)) || Number(x.learnedAt) > sec.from) continue;
+				learned.add(x.spell);
+				step('learn', `Learn ${x.name}`, { tip: `For ${b.from}-${b.to}: the trainers teach it, not the book's seller.`, lines: [`  learn ${x.spell} npc ${ids.join(',')}`] });
+			}
+			const needs = sec.level > level ? `Needs level ${sec.level} to read.` : null;
+			sellerSteps('buy', sec.by.book, sec.by.vendors, { tip: needs });
+			step('train', `Read ${itemName(sec.by.book)}`, { tip: `It teaches ${sec.rank} ${P} from your bags.`, lines: [`  train ${P} ${sec.rank}`] });
+			const seller = new Set(SIDES.flatMap((s) => sec.by.vendors[s] || []));
+			for (const b of list) {
+				const x = recipes.get(b.recipe || b.make);
+				const by = x && x.recipeItem && (route.recipes || {})[x.recipeItem];
+				if (by && SIDES.every((s) => (by[s] || []).some((v) => seller.has(v)))) recipeBuy(x);
+			}
+		} else if (sec.by && sec.by.quest) {
+			// A rank from a quest: its items got first, the feeder the side's trainer hands out (the data
+			// hides the quest without it), then the quest taken, done and handed in; one set per side where the
+			// quests differ.
+			const ids = SIDES.map((s) => sec.by.quest[s]);
+			const npcSide = (id, side) => {
+				const n = (data.npcs || {})[id];
+				return !!n && (!n.faction || n.faction === 'AH' || n.faction === side[0]);
+			};
+			const feeder = (q, side) => (quests[q].pre || []).filter((p) => quests[p] && ((quests[p].start || {}).npc || []).some((id) => npcSide(id, side)));
+			const lvTip = (q) => {
+				const lv = Math.max(sec.level, quests[q].minLevel || 0);
+				return lv > level ? `Needs level ${lv}.` : null;
+			};
+			const items = new Map();
+			for (const q of new Set(ids)) for (const o of quests[q].objectives || []) if (o.type === 'item') items.set(o.id, Math.max(items.get(o.id) || 0, o.count));
+			for (const [item, n] of items) {
+				if (!route.materials[item]) throw new Error(`${P}: ${sec.rank}: the quest asks for ${itemName(item)}; give its ways in \`materials\``);
+				step('get', `Get ${countOf(n, item)}`, { tip: `For ${quests[ids[0]].title}, which teaches ${sec.rank} ${P}.`, lines: route.materials[item].length === 1 && route.materials[item][0] === 'vendor' ? [`  buy ${item} x${n} nearest`] : getLines(item, n), extra: { items: [{ item, count: n }], bands: [] } });
+			}
+			const questSteps2 = (q, only) => {
+				const quest = quests[q];
+				step('quest', `Accept ${quest.title}`, { only, tip: feeder(q, only || 'Alliance').length ? null : lvTip(q), lines: [`  accept ${q}`] });
+				// Its objective (Triage's patients) where the data places it, so the arrow leads there.
+				const o = (quest.objectives || []).find((x) => x.type !== 'item');
+				const at = o && o.map != null && o.x != null ? ` @${o.x},${o.y} ${o.f === 'l' ? 'live' : 'era'} map ${o.map}` : '';
+				if (o) step('quest', `Complete ${quest.title}`, { only, tip: sec.by.tip || null, lines: [`  complete ${q}${at}`] });
+				step('quest', `Hand in ${quest.title}`, { only, tip: `It teaches ${sec.rank} ${P}.`, lines: [`  turnin ${q}`] });
+			};
+			const same = ids[0] === ids[1];
+			// The quests' level, reached before the first of them is taken (the window asks it once).
+			const chain = ids.flatMap((q) => [q, ...feeder(q, 'Alliance'), ...feeder(q, 'Horde')]);
+			const need = Math.max(sec.level, ...chain.map((q) => quests[q].minLevel || 0));
+			if (need > level) {
+				step('level', `Reach level ${need}`, { tip: `${quests[ids[0]].title} asks for level ${need}.`, lines: [`  level ${need}`] });
+				level = need;
+			}
+			for (const [i, side] of SIDES.entries()) {
+				const only = same && !feeder(ids[0], 'Alliance').length && !feeder(ids[0], 'Horde').length ? null : side;
+				for (const p of feeder(ids[i], side)) {
+					step('quest', `Accept ${quests[p].title}`, { only, tip: lvTip(p), lines: [`  accept ${p}`] });
+					step('quest', `Hand in ${quests[p].title}`, { only, lines: [`  turnin ${p}`] });
+				}
+				if (!same) questSteps2(ids[i], side);
+				if (!only) break;
+			}
+			if (same) questSteps2(ids[0], null);
+		} else if (sec.dungeon) {
+			// A rank only a trainer inside a dungeon teaches (Annora in Uldaman), or, where one exists, someone
+			// outside who trains it too.
+			const rank = (prof.ranks || []).find((r) => r.name === sec.rank) || {};
+			const inside = [...new Set(SIDES.flatMap((s) => (rank.trainers || {})[s] || []))].filter((id) => insideOnly((data.npcs || {})[id]));
+			const npc = (data.npcs || {})[inside[0]];
+			const inst = (data.instances || {})[(npc.instances || [])[0]] || {};
+			const where = typeof sec.dungeon === 'string' ? sec.dungeon : inst.name;
+			if (!where) throw new Error(`${P}: ${sec.rank}: name the dungeon ${npc.name} stands in (\`dungeon: "<name>"\`)`);
+			const needs = sec.level > level ? `Needs level ${sec.level}. ` : '';
+			if (sec.outside) {
+				for (const s of SIDES) {
+					const ids = sec.outside[s] || [];
+					step('train', `Train ${sec.rank} ${P} · ${orList(ids.map(npcName))}`, { only: s, tip: `${needs}${npc.name} teaches it too, inside ${where}.`, lines: [`  train ${ids[0]}`] });
+				}
+			} else {
+				const door = (inst.entrances || []).slice().sort((a, b) => b.n - a.n)[0];
+				if (!door) throw new Error(`${P}: ${sec.rank}: no entrance of ${where} in instances.json`);
+				step('goto', `Go to ${where}`, { tip: `${needs}${npc.name}, the only ${sec.rank} trainer, is inside this dungeon.`, lines: [`  goto ${door.x},${door.y} "${where}" map ${door.map}`] });
+				step('train', `Train ${sec.rank} ${P} · ${npc.name}`, { tip: sec.dungeonTip || `${where} is a dungeon: grouping up is advised.`, lines: [`  train ${inside[0]}`] });
+				ahead();
+			}
 		} else {
-			step('train', `Train ${sec.rank} ${P}`, { tip: sec.level > level ? `Needs level ${sec.level}.` : null, lines: [`  train ${pq} ${sec.rank}`] });
+			// A rank whose section has one teacher a side, each a trainer of the rank, is trained at that teacher (one
+			// visit trains it and teaches the recipes): no other trainer of the rank the data lists (Charles Worth, whom
+			// the data lists for Expert Tailoring and players meet in Alterac) is offered.
+			const rank = (prof.ranks || []).find((x) => x.name === sec.rank) || {};
+			const pins = SIDES.map((s) => sec.teachers[s] || []);
+			const pinned = pins.every((ids, i) => ids.length === 1 && ((rank.trainers || {})[SIDES[i]] || []).includes(ids[0]));
+			const lines = !pinned ? [`  train ${P} ${sec.rank}`] : pins[0][0] === pins[1][0] ? [`  train ${P} ${sec.rank} ${npcPin(pins[0][0])}`] : SIDES.map((s, i) => `  train ${P} ${sec.rank} ${npcPin(pins[i][0])} only ${s}`);
+			step('train', `Train ${sec.rank} ${P}`, { tip: sec.level > level ? `Needs level ${sec.level}.` : null, lines });
+			ahead();
 		}
 		level = Math.max(level, sec.level);
 		trained.add(sec.rank);
@@ -466,16 +868,162 @@ function routeGuide(name, data, opts = {}) {
 	// is due (after the first gets, so one trip to the trainer trains it and learns the recipe; Apprentice first),
 	// the learns, quests, stations and crafts.
 	const runList = (sec, list) => {
+		curSec = sec;
 		groups(list).forEach((g, i) => {
+			if (!curWay) specSteps();
 			const real = g.filter((b) => !b.make);
 			if (real.length) section(real[0].from, real[real.length - 1].to);
 			if (!trained.has(sec.rank) && sec.rank === 'Apprentice') trainStep(sec);
 			if (i === 0) vendorSteps(list);
+			if (g[0].disenchant) return disenchantStep(g[0]);
 			getSteps(g);
-			if (!trained.has(sec.rank)) trainStep(sec);
+			if (!trained.has(sec.rank)) trainStep(sec, g[0]);
 			for (const b of g) bandSteps(b, sec);
 		});
 	};
+
+	// ---------------------------------------------------------------- specialisations
+	// `specs` (docs/forge/professions.md, "Specialisations"): each choice is one step where the route's skill first
+	// reaches its `at` ("Choose your specialisation": a `spec` goal per option, what it gives as its note, its giver;
+	// the way of not choosing yet; how lasting the pick is, once), and each option's own steps come where the route's
+	// skill reaches their `at` (the choice's by default), each `when spec <its spell>`, so only a character who picked
+	// it (or knows it) sees them. A character who knows a specialisation of the choice never sees its step. The steps
+	// come between the route's groups, never inside a fork way; for pairs.js each option's run of steps is a way of
+	// its own (`spec<N>:<option>`).
+	let curSec = null;
+	let specRuns = 0;
+	const specQueue = [];
+	(route.specs || []).forEach((b, bi) => {
+		specQueue.push({ at: b.at, bi, oi: -1, ei: 0, block: b });
+		b.options.forEach((o, oi) => o.steps.forEach((e, ei) => specQueue.push({ at: e.at !== undefined ? e.at : b.at, bi, oi, ei, block: b, option: o, entry: e })));
+	});
+	specQueue.sort((x, y) => x.at - y.at || x.bi - y.bi || x.oi - y.oi || x.ei - y.ei);
+	const sideOf = (q) => {
+		const f = new Set([...(q.start || {}).npc || [], ...(q.end || {}).npc || []].map((id) => ((data.npcs || {})[id] || {}).faction));
+		return f.has('A') && !f.has('H') ? 'Alliance' : f.has('H') && !f.has('A') ? 'Horde' : null;
+	};
+	const specChoice = (b) => {
+		const lines = [];
+		for (const o of b.options) {
+			for (const side of SIDES) lines.push(`  spec ${o.spell} npc ${o.npc[side]} only ${side} either -- ${o.gives}`);
+		}
+		lines.push(`  task "${b.skip}" either`);
+		if (b.note) lines.push(`  note "${b.note}"`);
+		const also = [...b.options.map((o) => `!knows ${o.spell}`), ...(b.requires ? [`spec ${b.requires}`] : [])];
+		step('choice', b.title, { lines, also });
+	};
+	// The level each option's steps have asked for so far (a "Reach level" step comes once per option).
+	const specLevel = new Map();
+	// The station the option's last step crafted at ("<focus>|<side>"): the next craft there needs no step to go back.
+	let specAt = null;
+	const specEntry = (o, b, e) => {
+		// Its option picked (or known) and not learned yet: once the character knows it, its quest steps are past. A
+		// step for what the bags already hold (`unless`) passes too, and `when` adds the entry's own conditions.
+		const also = [`spec ${o.spell}`, `!knows ${o.spell}`, ...(b.requires ? [`spec ${b.requires}`] : []), ...(e.when || []), ...(e.unless ? [`!has ${e.unless[0]} x${e.unless[1]}`] : [])];
+		const q = (id) => quests[id];
+		const only = (fallback) => e.only || fallback || null;
+		const wasAt = specAt;
+		specAt = null;
+		const opt = (side, extra = {}) => ({ also, only: only(side), tip: e.tip || null, ...extra });
+		if (e.accept !== undefined) {
+			const quest = q(e.accept);
+			const asked = Math.max(level, specLevel.get(o) || 0);
+			if (quest.minLevel > asked) {
+				// Once per option, for both sides: the sides' quests of an option ask the same level.
+				step('level', `Reach level ${quest.minLevel}`, { also, tip: `The quests ask for level ${quest.minLevel}.`, lines: [`  level ${quest.minLevel}`] });
+				specLevel.set(o, quest.minLevel);
+			}
+			step('quest', `Accept ${quest.title}`, opt(sideOf(quest), { lines: [`  accept ${e.accept}`] }));
+		} else if (e.turnin !== undefined) {
+			const quest = q(e.turnin);
+			step('quest', `Hand in ${quest.title}`, opt(sideOf(quest), { lines: [`  turnin ${e.turnin}${quest.direct ? ' direct' : ''}`] }));
+		} else if (e.complete !== undefined) {
+			const quest = q(e.complete);
+			// An objective that drops from a dungeon's boss (the weapon masters' quests) leads to the dungeon's door: the
+			// entrance on a zone map players use most (instances.json), as a dungeon trainer's step does.
+			let at = '';
+			for (const ob of quest.objectives || []) {
+				if (at || ob.type !== 'item') continue;
+				for (const n of Object.keys(((data.items || {})[ob.id] || {}).drops?.npc || {})) {
+					const inst = (data.instances || {})[(((data.npcs || {})[n] || {}).instances || [])[0]];
+					const door = ((inst && inst.entrances) || []).filter((d) => d.map !== 1414 && d.map !== 1415).sort((a, b) => b.n - a.n)[0];
+					if (door) {
+						at = ` @${door.x},${door.y} map ${door.map}`;
+						break;
+					}
+				}
+			}
+			step('quest', `Complete ${quest.title}`, opt(sideOf(quest), { lines: [`  complete ${e.complete}${at}`] }));
+		} else if (e.use !== undefined) {
+			step('quest', `Use ${itemName(e.use)}`, opt(sideOf(q(e.quest)), { lines: [`  use ${e.use} quest ${e.quest}.1`] }));
+		} else if (e.level !== undefined) {
+			if (e.level > Math.max(level, specLevel.get(o) || 0)) step('level', `Reach level ${e.level}`, opt(null, { lines: [`  level ${e.level}`] }));
+			specLevel.set(o, Math.max(specLevel.get(o) || 0, e.level));
+		} else if (e.get !== undefined) {
+			const saved = route.materials[e.get];
+			route.materials[e.get] = e.ways || saved;
+			const lines = getLines(e.get, e.count);
+			route.materials[e.get] = saved;
+			// Its tip says what it is for, as the route's own gets do: the option's next craft or hand-in on its side
+			// that takes it ("For 4 Steel Breastplates.", "For The Old Ways.").
+			let tip = e.tip || null;
+			for (const x of o.steps.slice(o.steps.indexOf(e) + 1)) {
+				if (tip) break;
+				if (e.only && x.only && x.only !== e.only) continue;
+				if (x.make !== undefined) {
+					const r = recipes.get(x.make);
+					if (r && r.reagents.some((g) => g.item === e.get)) tip = `For ${D.crafts(Math.ceil(x.count / (r.itemCount || 1)), r.name)}.`;
+				} else if (x.turnin !== undefined) {
+					const quest = q(x.turnin);
+					if ((quest.objectives || []).some((ob) => ob.type === 'item' && ob.id === e.get)) tip = `For ${quest.title}.`;
+				}
+			}
+			if (tip && tip.length > TIP_MAX) tip = null;
+			step('get', `Get ${countOf(e.count, e.get)}`, { ...opt(null, { lines, extra: { items: [{ item: e.get, count: e.count }], bands: [{ from: skill, to: skill, count: e.count }] } }), tip });
+		} else if (e.make !== undefined) {
+			const r = recipes.get(e.make);
+			const crafts = Math.ceil(e.count / (r.itemCount || 1));
+			const learn = e.learn || 'trainer';
+			const unknown = [...also, `!knows ${r.spell}`];
+			// A learn step comes between (a trainer, a plans seller, plans from the bags): the station step follows it, as
+			// the route's own crafts have it.
+			let away = false;
+			if (learn === 'trainer') {
+				step('learn', `Learn ${r.name}`, { also: unknown, only: only(), lines: [`  learn ${r.spell} npc ${teacherIds(curSec).join(',')}`] });
+				away = true;
+			} else if (learn === 'item') {
+				const by = !e.inBags && (route.recipes || {})[r.recipeItem];
+				if (by) sellerSteps('recipe', r.recipeItem, by, { also: unknown, tip: by.note || null });
+				step('learn', `Use ${itemName(r.recipeItem)}`, { also: unknown, only: only(), lines: [`  use ${r.recipeItem}`] });
+				away = true;
+			}
+			const here = `${r.focus}|${e.only || ''}`;
+			if (r.focus && (away || wasAt !== here)) step('station', `Go to ${article(r.focus)} ${r.focus.toLowerCase()}`, { also, only: only(), lines: stationLines(r.focus) });
+			step('make', `Craft ${D.crafts(crafts, r.name)}`, { also: [...also, `!has ${r.item} x${e.count}`], only: only(), tip: e.tip || null, lines: [`  craft ${r.spell} x${crafts}`] });
+			if (r.focus) specAt = here;
+		}
+	};
+	// The choices and option steps due at the route's skill now.
+	function specSteps() {
+		let run = null;
+		specAt = null;
+		while (specQueue.length && specQueue[0].at <= skill) {
+			const x = specQueue.shift();
+			if (x.oi < 0) {
+				curWay = null;
+				specChoice(x.block);
+				run = null;
+				continue;
+			}
+			if (!run) run = ++specRuns;
+			curWay = `spec${run}:${x.oi}`;
+			specEntry(x.option, x.block, x.entry);
+		}
+		curWay = null;
+		// A craft of the route after them goes to its station again: a player of another option never stood there.
+		lastKind = null;
+		lastFocus = null;
+	}
 
 	for (const sec of route.sections) {
 		const plain = [];
@@ -485,10 +1033,14 @@ function routeGuide(name, data, opts = {}) {
 				continue;
 			}
 			if (plain.length) runList(sec, plain.splice(0));
+			curSec = sec;
+			specSteps();
 			runFork(sec, x);
 		}
 		if (plain.length) runList(sec, plain.splice(0));
 	}
+	specSteps();
+	if (specQueue.length) throw new Error(`${P}: the route never reaches skill ${specQueue[0].at}, where a specialisation step is due`);
 
 	// A fork: the rank if due, each way's plans bought at the Auction House when listed (or "none listed"),
 	// learned now where the skill allows; then each way's bands, each step holding while its way does: the plans
@@ -500,14 +1052,22 @@ function routeGuide(name, data, opts = {}) {
 		section(from, groups(fork.ways[0].route)[0].filter((b) => !b.make).slice(-1)[0].to);
 		if (!trained.has(sec.rank)) trainStep(sec);
 		const keys = fork.ways.map((w) => (w.plans ? recipesOfPlans(w.plans) : null));
+		const late = (r) => Number(r.learnedAt) > from;
+		const planned = new Set();
 		fork.ways.forEach((w) => {
-			for (const p of w.plans || []) step('plans', `Buy ${itemName(p)} at the Auction House`, { tip: w.why, lines: [`  auction ${p} x1 either`, '  task "None listed, or too dear" either'] });
+			for (const p of w.plans || []) {
+				if (planned.has(p)) continue;
+				planned.add(p);
+				step('plans', `Buy ${itemName(p)} at the Auction House`, { tip: w.why, lines: [`  auction ${p} x1 either`, '  task "None listed, or too dear" either'] });
+			}
 		});
 		fork.ways.forEach((w, i) => {
 			for (const r of keys[i] || []) {
-				if (Number(r.learnedAt) > from) continue;
-				step('learn', `Learn ${r.name}`, { tip: 'From the plans in your bags.', lines: [`  learn ${r.spell}`], also: [`has ${r.recipeItem}`] });
+				if (late(r) || learned.has(r.spell)) continue;
+				const lines = [`  learn ${r.spell}`];
+				step('learn', `Learn ${r.name}`, { tip: `From the ${itemKind(r.recipeItem)} in your bags.`, lines, also: [`has ${r.recipeItem}`] });
 				learned.add(r.spell);
+				taughtAt.set(r.spell, { sec: sectionNo(), skill: from, lines });
 			}
 		});
 		const before = { learned: new Set(learned), done: new Set(done), maybe: new Set(maybe), stock: new Map(stock), level };
@@ -523,22 +1083,31 @@ function routeGuide(name, data, opts = {}) {
 			reset(maybe, before.maybe);
 			reset(stock, before.stock);
 			level = before.level;
-			const conds = [];
+			// A way holds when all its plans are known (or, learned later, in the bags) and no earlier way does.
+			// An earlier way not holding is one of its plans missing: of its plans this way lacks, an earlier way
+			// that lacks a subset says it already, and what is left must be one plan each (`when` has no "or").
+			const own = keys[i] || [];
+			let sets = [];
 			for (let j = 0; j < i; j++) {
-				const r = (keys[j] || [])[0];
-				if (!r) continue;
-				if (Number(r.learnedAt) <= from) conds.push(`!knows ${r.spell}`);
-				else conds.push(`!has ${r.recipeItem}`, `!knows ${r.spell}`);
+				if (!keys[j]) continue;
+				const s = keys[j].filter((r) => !own.includes(r));
+				if (!s.length) throw new Error(`${P}: fork "${fork.fork}": way ${w.name} is never reached (way ${fork.ways[j].name} takes every player it would)`);
+				if (!sets.some((t) => t.length === s.length && t.every((x) => s.includes(x)))) sets.push(s);
 			}
-			const own = (keys[i] || [])[0];
-			const lateKey = own && Number(own.learnedAt) > from ? own : null;
-			const ownWhen = own ? (lateKey ? `has ${own.recipeItem}` : `knows ${own.spell}`) : null;
-			when = [...conds, ...(ownWhen ? [ownWhen] : [])];
-			if (lateKey) afterLearn = { spell: lateKey.spell, when: [...conds, `knows ${own.spell}`] };
+			sets = sets.filter((s) => !sets.some((t) => t !== s && t.length < s.length && t.every((x) => s.includes(x))));
+			const conds = [];
+			for (const s of sets) {
+				if (s.length > 1) throw new Error(`${P}: fork "${fork.fork}": way ${w.name} differs from an earlier way by ${s.length} plans; add a way with fewer of them first`);
+				const r = s[0];
+				conds.push(...(late(r) ? [`!has ${r.recipeItem}`, `!knows ${r.spell}`] : [`!knows ${r.spell}`]));
+			}
+			when = [...conds, ...own.map((r) => (late(r) ? `has ${r.recipeItem}` : `knows ${r.spell}`))];
+			afterLearn.clear();
+			for (const r of own) if (late(r)) afterLearn.set(r.spell, [`has ${r.recipeItem}`, `knows ${r.spell}`]);
 			if (i > 0) lastSection = null;
 			curWay = `${forks}:${i}`;
 			runList(sec, w.route);
-			afterLearn = null;
+			afterLearn.clear();
 			doneSets.push(new Set(done));
 			if (i === 0) after = { learned: new Set(learned), stock: new Map(stock), level };
 		});
@@ -563,12 +1132,12 @@ function routeGuide(name, data, opts = {}) {
 	for (const sec of route.sections) {
 		const list = bandsOf({ sections: [sec] }).filter((x) => x.way === null || x.way === 0).map((x) => x.band);
 		const tally = new Map();
-		for (const b of list) for (const [k, n] of Object.entries(b.mats)) if (madeHere(prof, Number(k)) === undefined) tally.set(Number(k), (tally.get(Number(k)) || 0) + n);
+		for (const b of list) for (const [k, n] of Object.entries(b.mats || {})) if (madeHere(prof, Number(k), route) === undefined) tally.set(Number(k), (tally.get(Number(k)) || 0) + n);
 		materials.push({ from: sec.from, cap: sec.to, items: [...tally].filter(([k]) => !(route.materials[k].length === 1 && route.materials[k][0] === 'vendor')).map(([item, count]) => ({ item, name: itemName(item), count, uses: [] })) });
 	}
 	const { header } = require('../generated');
 	const head = [
-		header('guide', `profession draft ${P} --out`, `tools/lib/professions/routes/${slug(P)}.json and data/forever`),
+		header('guide', opts.command || `profession draft ${P} --out`, `tools/lib/professions/routes/${slug(P)}.json and data/forever`),
 		`guide forever/professions/${slug(P)}`,
 		`title ${P} 1-300`,
 		'category Professions',
@@ -588,6 +1157,7 @@ function routeGuide(name, data, opts = {}) {
 function routeTable(route, recipes, itemName) {
 	const lines = ['# The route (crafts are about what it takes; yellow and green recipes can take a few more):'];
 	const band = (b, pad) => {
+		if (b.disenchant) return `#${pad}  ${String(b.from).padStart(3)}-${String(b.to).padEnd(3)} disenchant green items (a point for nearly each)`;
 		const r = recipes.get(b.recipe || b.make);
 		const mats = Object.entries(b.mats).map(([k, n]) => `${n} ${itemName(k)}`).join(', ');
 		return b.make ? `#${pad}  make ${b.count} ${r.name}: ${mats}` : `#${pad}  ${String(b.from).padStart(3)}-${String(b.to).padEnd(3)} ${b.count} ${r.name}: ${mats}`;
