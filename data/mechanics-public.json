@@ -1187,6 +1187,38 @@
 				{ "n": 4, "action": "use-item", "item": { "id": 9442 }, "fact": "Use each Untested Scorpid Sample: it becomes an Acceptable Scorpid Sample (objective 3) or is lost.", "confidence": "high" }
 			],
 			"note": "Tanaris Field Sampling (654): nothing drops the acceptable samples it counts; each is made by using an Untested Sample (9437, 9439, 9442), whose use spell (11759, 11760, 11761) creates the acceptable one (the client's ItemEffect and SpellEffect tables, 1.60.1.70532), and players' in-game recordings to 2026-11-27 show the three lines ticking on those casts (530 ticks, 527 within 3 seconds of one, 23-24 people per line), with 1,503 casts by 25 people: a sample often fails. The Field Testing Kit (8523) the quest hands over is never used itself."
+		},
+		"7067": {
+			"steps": [
+				{ "n": 2, "action": "kill", "target": { "type": "npc", "id": 13718 }, "item": { "id": 17757 }, "fact": "Kill the Nameless Prophet in Maraudon's outer caves first, for the Amulet of Spirits: it drops only while you have the quest.", "place": { "map": 1443, "x": 28.1, "y": 63, "f": "e" }, "confidence": "high" },
+				{ "n": 3, "action": "use-item", "item": { "id": 17757 }, "fact": "Use the amulet on each Khan's spirit: the spirit then fights you and drops its gem. The first, second and third Khans' spirits are in the outer caves; the fourth and fifth Khans, Maraudos and Veng, are inside Maraudon.", "confidence": "high" },
+				{ "n": 5, "action": "use-item", "item": { "id": 17761 }, "fact": "With all five gems and the amulet in your bags, use one of the gems: it joins them into the Amulet of Union.", "confidence": "high" }
+			],
+			"note": "The Pariah's Instructions (7067): the Amulet of Union is made, never dropped, from the five Khans' gems and the Amulet of Spirits (the game's data: spell 21957, Create Amulet of Union, with those six reagents, cast from a gem). Our data has the Amulet of Spirits drop from the Nameless Prophet (13718) in the outer caves, the first three gems from the Khans' spirits there (12240, 12239, 12241) and the fourth and fifth from Maraudos and Veng inside the instance. The pick-up guide listed the gems before the amulet and said nothing on how they are had (a player's report on Discord, 0.4.3.1)."
+		},
+		"7029": {
+			"steps": [
+				{ "n": 1, "action": "use-item", "target": { "type": "object", "id": 178907 }, "item": { "id": 17693 }, "fact": "Use the Coated Cerulean Vial at the orange crystal pool in Maraudon's outer caves, by the orange portal: it becomes the Filled Cerulean Vial.", "place": { "map": 1443, "x": 33.22, "y": 65.67, "f": "e" }, "confidence": "high" },
+				{ "n": 2, "action": "use-item", "item": { "id": 17696 }, "fact": "Inside Maraudon, use the Filled Cerulean Vial by a Vylestem Vine to call up a Noxxious Scion, and kill it: each one heals a vine, eight in all.", "confidence": "high" }
+			],
+			"note": "Vyletongue Corruption (7029, the Horde's; 7041 the Alliance's): the quest's own text (\"Fill the Coated Cerulean Vial at the orange crystal pool in Maraudon. Use the Filled Cerulean Vial on the Vylestem Vines to force the corrupted Noxxious Scion to emerge\"); our data places the Maraudon Orange Crystal Pool (178907) in the outer caves, outside the instance, and the Noxxious Scion (13696) inside it. The pick-up guide's step at the pool said only to collect the Filled Cerulean Vial (a player's report on Discord, 0.4.3.1)."
+		},
+		"7041": {
+			"steps": [
+				{ "n": 1, "action": "use-item", "target": { "type": "object", "id": 178907 }, "item": { "id": 17693 }, "fact": "Use the Coated Cerulean Vial at the orange crystal pool in Maraudon's outer caves, by the orange portal: it becomes the Filled Cerulean Vial.", "place": { "map": 1443, "x": 33.22, "y": 65.67, "f": "e" }, "confidence": "high" },
+				{ "n": 2, "action": "use-item", "item": { "id": 17696 }, "fact": "Inside Maraudon, use the Filled Cerulean Vial by a Vylestem Vine to call up a Noxxious Scion, and kill it: each one heals a vine, eight in all.", "confidence": "high" }
+			],
+			"note": "Vyletongue Corruption (7041, the Alliance's; 7029 the Horde's): as 7029, the same quest text and places."
+		},
+		"2930": {
+			"steps": [
+				{ "n": 1, "action": "loot", "item": { "id": 9279 }, "fact": "The White Punch Card drops from the mobs in Gnomeregan's outer halls, outside the instance.", "confidence": "medium" },
+				{ "n": 2, "action": "use-item", "item": { "id": 9279 }, "fact": "Use it at Matrix Punchograph 3005-A, in the hall outside the instance, for the Yellow Punch Card.", "confidence": "high" },
+				{ "n": 3, "action": "use-item", "item": { "id": 9280 }, "fact": "Inside Gnomeregan, the Yellow card at Punchograph 3005-B gives the Blue one,", "confidence": "high" },
+				{ "n": 4, "action": "use-item", "item": { "id": 9282 }, "fact": "the Blue at 3005-C the Red,", "confidence": "high" },
+				{ "n": 5, "action": "use-item", "item": { "id": 9281 }, "fact": "and the Red at 3005-D, before Mekgineer Thermaplugg, the Prismatic Punch Card.", "confidence": "high" }
+			],
+			"note": "Data Rescue (2930): the Prismatic Punch Card is made in four steps at the Matrix Punchograph terminals 3005-A to 3005-D, each card turning into the next (the quest's own text and the game's data: the cards 9279, 9280, 9282, 9281 and 9316); the first terminal stands in the outer halls, outside the instance, the others inside. Nothing in the guides said so."
 		}
 	}
 }

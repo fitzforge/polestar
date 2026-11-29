@@ -95,14 +95,15 @@
 --       a prerequisite's line: "Needed for “A”, “B”." (a breadcrumb:
 --       "Leads to “A”."), the quests ({ title }, ...) it comes before, then
 --       `note`; `note` unchanged when there are none.
---   Dungeons.OutsideWork(plan) -> { { quest, title, rec, goals, take, optional, chain = { n, of }, opens } }
+--   Dungeons.OutsideWork(plan) -> { { quest, title, rec, goals, take, optional, chain = { n, of }, opens, note } }
 --       what is done out in the world before the way in (#4379), in the plan's order:
 --       for each take, the quests of its chain open now (its `pre` none of the others
 --       wait on: chain = their place in the chain's line, Lookup.ChainProgress, the page
 --       quest not counted; opens: the take's quest id; goals: the quest's whole step), then
 --       for each take and each carried quest not ready to hand in, its work left out in
 --       the world (Dungeons.WorkLeft's goals; an item collected at its giver is that
---       stop's, #4042). optional: none of its places in the
+--       stop's, #4042); note: the quest's Codex `how` (how it is done beyond its rows:
+--       the Amulet of Spirits on each Khan's spirit), the step's note. optional: none of its places in the
 --       entrance's zone and the trip there from the entrance and back over
 --       PICKUP_DETOUR minutes (each goal carries `optional` then). The pick-up guide
 --       makes each page quest's work a step of its own, after its accept, on the
@@ -113,7 +114,9 @@
 --       `here` (an NPC or object placed outside every instance, an item no source
 --       inside any instance gives; a quest given or turned in inside a dungeon too:
 --       The Love Potion's Mistress Nagmara); an item placed nowhere but made from
---       parts: a collect of each part the world gives and the bags lack; inside: the names of
+--       parts: a collect of each part the world gives and the bags lack, the parts from
+--       sources that need nothing first before those a friendly NPC gives (the Amulet
+--       of Spirits, then the three Khans' spirits it is used on); inside: the names of
 --       those whose every source is in an instance (the fourth and fifth Khans' gems);
 --       other: the names of the rest (sources inside and out, a vendor or a craft only,
 --       no place). An item a craft or a vendor gives too counts a drop out in the world
@@ -1593,30 +1596,37 @@ end
 
 -- A part an objective's item is made from (the Codex's madeFrom) that only
 -- the world gives -> an untied collect goal at its source's spawn nearest
--- `here` (the Engine counts it in the bags), or nil.
+-- `here` (the Engine counts it in the bags), and whether that source is one
+-- of the character's side (a friendly NPC gives the part only once something
+-- is done to it first: the Khans' spirits fight, and drop their gems, once
+-- the Amulet of Spirits is used on them), or nil. A friendly source is the
+-- one named: the player walks up to the spirit, not to the Khan it becomes.
 local function partGoal(itemId, here)
 	local C, Lk = ns.Codex, LK()
 	local within, outside = itemPlaces(itemId)
 	if within or not outside then return nil end
 	local it = C.Item(itemId)
 	local made = madeOrSold(it)
-	local best, bestT, bestSrc
+	local p = Lk.PlayerInfo()
+	local best, bestT, bestSrc, bestFriendly
 	for _, src in ipairs(it.sources or {}) do
 		local x = (src.type == "drop" and src.npc and C.Npc(src.npc)) or (src.type == "object" and src.object and C.Object(src.object)) or nil
 		if placedOutside(x) and worthIt(src, made) then
 			local s, t = Lk.Nearest(x.spawns, here)
+			local friendly = src.npc and type(x.faction) == "string" and x.faction ~= "" and Lk.SideOK(x.faction, p) and true or false
 			-- A spawn on the way in's own map before one the data has on another map of the same place (a
 			-- continent's: the Khans' spirits).
-			local better = s and (not best or (here and s.map == here.map and best.map ~= here.map)
+			local nearer = s and (not best or (here and s.map == here.map and best.map ~= here.map)
 				or ((not here or (s.map == here.map) == (best.map == here.map)) and t and (not bestT or t < bestT)))
-			if better then best, bestT, bestSrc = s, t, { src = src, rec = x } end
+			local better = s and (not best or (friendly and not bestFriendly) or (friendly == bestFriendly and nearer))
+			if better then best, bestT, bestSrc, bestFriendly = s, t, { src = src, rec = x }, friendly end
 		end
 	end
 	if not best then return nil end
 	local g = { t = "collect", item = itemId, itemName = (C.Name and C.Name("item", itemId)) or nil, count = 1,
 		map = best.map, x = best.x, y = best.y, f = best.f }
 	if bestSrc.src.npc then g.npc, g.npcName = bestSrc.src.npc, bestSrc.rec.name end
-	return g
+	return g, bestFriendly
 end
 
 -- Whether every source of a Codex objective is inside an instance: its NPC or
@@ -1657,13 +1667,15 @@ function Dungeons.WorkLeft(r, here)
 			local within, outside = false, false
 			if o.type == "item" and o.id then within, outside = itemPlaces(o.id) end
 			if o.type == "item" and type(o.madeFrom) == "table" and not within and not outside then
-				-- A part in the bags is done.
+				-- The parts from sources that need nothing first come first: the Amulet of Spirits before the
+				-- spirits it is used on. A part in the bags is done.
+				local later = {}
 				for _, part in ipairs(o.madeFrom) do
 					if not held(part) then
-						local pg = partGoal(part, here)
+						local pg, friendly = partGoal(part, here)
 						if pg then
 							pg.title = r.title
-							goals[#goals + 1] = pg
+							if friendly then later[#later + 1] = pg else goals[#goals + 1] = pg end
 						else
 							local pIn, pOut = itemPlaces(part)
 							local list = (pIn and not pOut) and inside or other
@@ -1671,6 +1683,7 @@ function Dungeons.WorkLeft(r, here)
 						end
 					end
 				end
+				for _, pg in ipairs(later) do goals[#goals + 1] = pg end
 			elseif insideOnlyObjective(o) then
 				inside[#inside + 1] = name(o)
 			else
@@ -1716,7 +1729,10 @@ function Dungeons.OutsideWork(plan)
 		if #goals == 0 then return end
 		local far = farWork(goals, e)
 		if far then for _, g in ipairs(goals) do g.optional = true end end
-		out[#out + 1] = { quest = r.id, title = ns.Compat.GetQuestTitle(r.id) or r.title, rec = r, goals = goals, take = take, optional = far }
+		-- note: how the quest is done beyond its rows (the Codex's `how`: the amulet on each Khan's spirit,
+		-- the gems from inside, the combining), on the step.
+		local how = type(r.how) == "string" and r.how ~= "" and r.how or nil
+		out[#out + 1] = { quest = r.id, title = ns.Compat.GetQuestTitle(r.id) or r.title, rec = r, goals = goals, take = take, optional = far, note = how }
 	end
 	for _, t in ipairs(plan.take or {}) do
 		-- The chain's quests open now (none of the take's other prerequisites before them).
@@ -2195,7 +2211,7 @@ local function route(key, plan, outside)
 			-- The quest's work out in the world: its goals as a step of their own.
 			local goals = {}
 			for _, g in ipairs(s.work.goals) do goals[#goals + 1] = g end
-			units[#units + 1] = { quest = s.rec.id, title = s.work.title, goals = goals }
+			units[#units + 1] = { quest = s.rec.id, title = s.work.title, goals = goals, note = s.work.note }
 			last = nil
 		else
 			local r = s.rec

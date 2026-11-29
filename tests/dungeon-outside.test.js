@@ -319,6 +319,31 @@ emit(left())
 	assert.deepEqual(held.goals, [17761], 'the amulet in the bags: done');
 });
 
+test("The Pariah's Instructions: the Amulet of Spirits first, the gems at the Khans' spirits it is used on, and how it is done on the step", () => {
+	const [work, step] = run(MARA + `
+NPCS[13718] = mob(13718, "The Nameless Prophet", 1443, 28.1, 63)
+NPCS[13742] = mob(13742, "Kolk", 1443, 29.8, 60.3)
+NPCS[12240] = { id = 12240, name = "Spirit of Kolk", faction = "AH", spawns = { { map = 1443, x = 29.7, y = 60.5 } } }
+NPCS[13739] = { id = 13739, name = "Maraudos", instance = "maraudon", spawns = {} }
+ITEMS[17757] = drop(17757, "Amulet of Spirits", 13718)
+ITEMS[17761] = { id = 17761, name = "Gem of the First Khan", sources = { { type = "drop", npc = 13742, chance = 100 }, { type = "drop", npc = 12240, chance = 100 } } }
+ITEMS[17764] = { id = 17764, name = "Gem of the Fourth Khan", sources = { { type = "drop", npc = 13739, chance = 100, instance = "maraudon" } } }
+ITEMS[17758] = { id = 17758, name = "Amulet of Union", sources = {} }
+-- The Codex's madeFrom is the combining spell's reagents: the gems first, the amulet last.
+QUESTS[7067] = quest(7067, "The Pariah's Instructions", 13717, { { type = "item", id = 17758, count = 1, text = "Amulet of Union", madeFrom = { 17761, 17764, 17757 } } })
+QUESTS[7067].how = "Use the amulet on each Khan's spirit."
+PAGE.quests = { pq(7067, "The Pariah's Instructions") }
+index()
+emit(works())
+local def = Polestar.Dungeons.PickupGuide("maraudon")
+for _, s in ipairs(def.steps) do if s.title == "The Pariah's Instructions" then emit({ note = s.note or false }) end end
+`);
+	const w = work["The Pariah's Instructions"];
+	assert.deepEqual(w.goals, ['collect:17757:The Nameless Prophet', 'collect:17761:Spirit of Kolk'], 'the amulet first; the gem where the spirit stands');
+	assert.equal(w.note, "Use the amulet on each Khan's spirit.");
+	assert.equal(step.note, "Use the amulet on each Khan's spirit.", "the step's note says how");
+});
+
 const ACCEPTS = `
 local function accepts(def)
 	local out = {}

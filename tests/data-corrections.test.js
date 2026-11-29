@@ -1230,6 +1230,21 @@ test("Tabetha's Task (2861) is closed for good once Stinglasher (7731) is taken 
 	assert.ok(closedByOf(2861, { 2861: { id: 2861, breadcrumbFor: 2846, excl: [7731] } }).includes(7731), 'Lookup reads it as closing the lead-in');
 });
 
+// Maraudon's quests out in the caves (#4379): the pick-up guide's steps had the rows but not how they are done.
+test("The Pariah's Instructions and Vyletongue Corruption say how they are done, and what is left inside (#4379)", () => {
+	const { quests } = require('../data/mechanics-public.json');
+	const how = (id) => quests[id].steps.slice().sort((a, b) => a.n - b.n).map((s) => s.fact).join(' ');
+	assert.match(how(7067), /Nameless Prophet.*first.*Amulet of Spirits/);
+	assert.match(how(7067), /amulet on each Khan's spirit/);
+	assert.match(how(7067), /Maraudos and Veng, are inside/);
+	assert.match(how(7067), /use one of the gems/);
+	for (const id of [7029, 7041]) {
+		assert.match(how(id), /Coated Cerulean Vial at the orange crystal pool/);
+		assert.match(how(id), /Inside Maraudon/);
+	}
+	assert.match(how(2930), /3005-A.*outside the instance.*Inside Gnomeregan/);
+});
+
 // #4454's sweep: the Horde's Alcaz Prison chain has the same kind of quest. Right Place, Wrong Time's one line,
 // "Speak with Sergeant Ulka", ticks at his window before the hand-in to him (25 people in players' recordings).
 test('Right Place, Wrong Time (95285) is a talk with Sergeant Ulka before the hand-in (#4454)', () => {
