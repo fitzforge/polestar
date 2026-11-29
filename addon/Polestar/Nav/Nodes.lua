@@ -309,8 +309,9 @@ function Nodes.Selected()
 end
 
 -- The spawn points of `want` (Nodes.KindsOf) inside an outline in world yards ({ c, pts = { x1, y1, x2, y2, … } }:
--- Engine's Own.areaWorld), the ones the markers draw there: { n, x = {}, y = {} }, or nil while a store waits for
--- its maps' frames (ask again later). Engine counts an area's spawns and tracks which the player has passed with it.
+-- Engine's Own.areaWorld), the ones the markers draw there: { n, x = {}, y = {} }. A kind decoded once is read as it is
+-- (a map of another continent still without its frame leaves this one's points as they are); nil while none of the
+-- kinds has a point there yet (ask again later). Engine counts an area's spawns and tracks which the player has passed.
 function Nodes.SpawnsIn(want, w)
 	local pts = w and w.pts
 	if not (pts and #pts >= 6) then return nil end
@@ -331,8 +332,7 @@ function Nodes.SpawnsIn(want, w)
 	end
 	local out = { n = 0, x = {}, y = {} }
 	for key in pairs(Nodes.KindsOf(want)) do
-		local s = storeOf(key)
-		if s.unresolved then return nil end
+		local s = store[key] or storeOf(key)
 		local gc = s.grid[w.c]
 		for gx = floor(x0 / CELL), floor(x1 / CELL) do
 			local col = gc and gc[gx]
@@ -347,7 +347,7 @@ function Nodes.SpawnsIn(want, w)
 			end
 		end
 	end
-	return out
+	return out.n > 0 and out or nil
 end
 
 function Nodes.Update(world, minimap)

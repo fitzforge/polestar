@@ -33,7 +33,7 @@ const THUNDER = withMiddle(area(1411, 'Thunder Ridge', 10, box(35, 15, 45, 30)))
 const RIDGE = withMiddle(area(1411, 'Thunder Ridge', 6, box(36, 16, 42, 24)));
 const BARRENS = withMiddle(area(1413, 'The Forgotten Pools', 12, box(45, 30, 55, 40)));
 
-function engine(cands, { level, at, race = 'Tauren' }, script = 'emit(choices())', before = '') {
+function engine(cands, { level, at, race = 'Tauren', spawns = true }, script = 'emit(choices())', before = '') {
 	return lists(runAddon({
 		stubs: ['stub_world.lua'],
 		before: `
@@ -66,6 +66,7 @@ Polestar.RegisterGuide({ id = "test/areas", pack = "test", title = "Mining", cat
 } })
 E = Polestar.Engine
 N = Polestar.Nav
+${spawns ? '' : '-- No spawn data: the builder\'s count and the idle time alone.\nN.nodes.SpawnsIn = function() return nil end'}
 local w = stub.world
 stub.login()
 E.SetGuide("test/areas")
@@ -330,7 +331,8 @@ emit(arrow())`);
 });
 
 test('mined out: nothing gathered inside for a while offers the next area once, and it never flips back by itself', () => {
-	const out = engine([SKYWATCH, RED_CLOUD], { level: 3, at: [1412, 45, 84] }, `
+	// Without spawn data the idle time alone decides (nav-nodes.test.js: with it, every spawn passed too).
+	const out = engine([SKYWATCH, RED_CLOUD], { level: 3, at: [1412, 45, 84], spawns: false }, `
 local r = { first = choices() }
 w.addItem(2770, 2); stub.advance(0.6) -- mining
 stub.advance(120); r.busy = choices()
