@@ -501,7 +501,8 @@ fn in_gamepad_mode_a_search_is_only_the_game_s_browse_query_by_name_3700() {
 // A gather way whose profession (and rank) the guide itself trains or raises in an earlier step is one the character
 // will have when the guide gets there: a guide shown ahead of its own train step (Fitz's try6, Skinning +
 // Leatherworking: the window said "Buy Ruined Leather Scraps 0/57" at step 1, before Skinning was trained) gathers
-// it. A guide that never trains it keeps "skill"; a pick still wins.
+// it. A guide that never trains it keeps "skill", and a gather pick does not hold there: without the profession the
+// gather way is not offered (Core/KindCraft.lua M.get, KC.NoSkill), so the Auction House stays the way.
 #[test]
 fn a_gather_way_the_guide_trains_in_an_earlier_step_is_available_before_that_step() {
 	let out = run(
@@ -545,7 +546,7 @@ fn a_gather_way_the_guide_trains_in_an_earlier_step_is_available_before_that_ste
 	// Rank 1 (trained at step 1) and rank 50 (Skinning 50 reached at step 4) are the guide's own; rank 100 is not.
 	assert_eq!(out["auto"], json!(["gather/can", "gather/can", "buy/skill"]), "only what the guide does not bring is bought");
 	assert_eq!(out["untrained"], json!(["buy/skill", "buy/skill", "buy/skill"]), "a guide that never trains Skinning: missing as before");
-	assert_eq!(out["picked"], json!(["buy/skill", "buy/skill", "gather/picked"]), "the player's pick beats the missing skill");
+	assert_eq!(out["picked"], json!(["buy/skill", "buy/skill", "buy/skill"]), "a gather pick does not hold without the profession");
 	assert_eq!(out["window"]["at"], json!(1), "the guide starts at its train step, not at the Auction House");
 	assert_eq!(out["learned"], json!(["gather/can", "gather/can", "buy/skill"]));
 }
