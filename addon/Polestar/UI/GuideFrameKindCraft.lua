@@ -191,10 +191,12 @@ ns.UI.GuideFrame.Part(function(GF)
 		local h = GF.MeasureRow(row, width)
 		return shown and max(h, floor(b:GetHeight() + 16 + 0.5)) or h
 	end
-	-- rowButton for a labelled button that gives way: where its label would push the row's text past two lines (or
-	-- cut a one-line text, `oneLine`), it shows the glyph `icon` alone (a Media/UI name) with `tip` as its tooltip.
-	-- Measured, never by mode. GF.FitButton(row, b, width, icon, tip, oneLine) -> the row's height.
-	local function fitButton(row, b, width, icon, tip, oneLine)
+	-- rowButton for a labelled button that gives way: where its label would push the row's text past two lines, its
+	-- sub-line past its own lines (one, or one per line it was given), or cut a one-line text (`oneLine`), it shows
+	-- the glyph `icon` alone (a Media/UI name) with `tip` as its tooltip; `force`: the glyph alone whatever the room
+	-- (a list whose other row gave way: its buttons stay alike). Measured, never by mode.
+	-- GF.FitButton(row, b, width, icon, tip, oneLine, force) -> the row's height, and true when it shows the glyph.
+	local function fitButton(row, b, width, icon, tip, oneLine, force)
 		if b.psFitIcon then
 			b.psFitIcon, b.psTip = nil, nil
 			b.Label:Show()
@@ -202,11 +204,18 @@ ns.UI.GuideFrame.Part(function(GF)
 			W.SetButtonText(b, b.Label:GetText())
 		end
 		local h = rowButton(row, b, width)
-		if not b:IsShown() then return h end
-		local lh = row.Text:GetLineHeight()
-		local over = (lh and lh > 0 and row.Text:GetStringHeight() > lh * 2.5)
-			or (oneLine and row.Text:IsTruncated())
-		if not over then return h end
+		if not b:IsShown() then return h, false end
+		local over = force
+		if not over then
+			local lh = row.Text:GetLineHeight()
+			over = (lh and lh > 0 and row.Text:GetStringHeight() > lh * 2.5) or (oneLine and row.Text:IsTruncated())
+		end
+		local sub = row.Sub and row.Sub:IsShown() and row.Sub or nil
+		if not over and sub then
+			local sh, lines = sub:GetLineHeight(), select(2, (sub:GetText() or ""):gsub("\n", "")) + 1
+			over = sh and sh > 0 and sub:GetStringHeight() > sh * (lines + 0.5)
+		end
+		if not over then return h, false end
 		local g = b.psFitGlyph
 		if not g then
 			g = b:CreateTexture(nil, "OVERLAY")
@@ -220,7 +229,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		b.Label:Hide()
 		b.psFitIcon, b.psTip = true, tip
 		b:SetWidth(30)
-		return rowButton(row, b, width)
+		return rowButton(row, b, width), true
 	end
 	GF.FitButton = fitButton
 
@@ -567,7 +576,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			-- "Craft Rough Sharpening Stone  ^" with the skill toward the stretch's end ("1/25") in the count column:
 			-- the text never says "until 25" too. The caret: the recipe's difficulty now (the client's skill-up colour).
 			local mark = not m.done and skillUpMarkup(m.colour) or ""
-			g.text = format(L["Craft %s"], m.name) .. (mark ~= "" and "  " .. mark or "")
+			-- Two no-break spaces: the arrow wraps with the recipe's last word, never alone on a line of its own.
+			g.text = format(L["Craft %s"], m.name) .. (mark ~= "" and "\194\160\194\160" .. mark or "")
 			g.colourNote = mark ~= "" and colourNote(m.colour) or nil
 			g.countText = m.moveOn and format("%d/%d", min(m.rank or 0, m.moveOn), m.moveOn) or nil
 			g.countFull = m.done or (m.moveOn and (m.rank or 0) >= m.moveOn) or nil
@@ -870,22 +880,34 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 	-- A region's rows, each under the one before, indented by its psIndent; a row with a button wraps clear of it.
 	local function layoutList(f, width)
-		local y = 0
-		for _, r in ipairs(f.List) do
-			local x = r.psIndent or 0
-			-- A row's Guide me (or Buy list) gives way to its glyph before the row passes two lines (fitButton).
-			local b = r.psButton
-			local h = r.psMeasure and r:psMeasure(width - x)
-				or b and fitButton(r, b, width - x, "icon-goto", b.psFitIcon and b.psTip or b.Label:GetText())
-				or GF.MeasureRow(r, width - x)
-			r:SetHeight(h)
-			r:ClearAllPoints()
-			r:SetPoint("TOPLEFT", f, "TOPLEFT", x, -y)
-			r:SetPoint("TOPRIGHT", f, "TOPRIGHT", 0, -y)
-			r:Show()
-			y = y + h
+		-- A row's Guide me (or Buy list) gives way to its glyph before the row passes two lines or its sub-line its
+		-- one (fitButton); where one row's does, every row's does, so the list's buttons stay alike.
+		local force = false
+		for _ = 1, 2 do
+			local y, glyph = 0, false
+			for _, r in ipairs(f.List) do
+				local x = r.psIndent or 0
+				local b = r.psButton
+				local h
+				if r.psMeasure then
+					h = r:psMeasure(width - x)
+				elseif b then
+					local g
+					h, g = fitButton(r, b, width - x, "icon-goto", b.Label:GetText(), nil, force)
+					glyph = glyph or g
+				else
+					h = GF.MeasureRow(r, width - x)
+				end
+				r:SetHeight(h)
+				r:ClearAllPoints()
+				r:SetPoint("TOPLEFT", f, "TOPLEFT", x, -y)
+				r:SetPoint("TOPRIGHT", f, "TOPRIGHT", 0, -y)
+				r:Show()
+				y = y + h
+			end
+			if force or not glyph then return floor(y + 0.5) end
+			force = true
 		end
-		return floor(y + 0.5)
 	end
 
 	-- The item's row: a goal row as the step's own (a click leads the arrow to the goal that applies).

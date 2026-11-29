@@ -297,6 +297,30 @@ emit({ rows = getRows(), person = GF.parts.person:IsShown() })`);
 	assert.equal(vendor.person, false);
 });
 
+// (The stub measures a colour code as text: "Buy it from Rachel" needs a 480 px window here, and at 340 its sub-line
+// would wrap beside "Guide me" while the row's text keeps to two lines.)
+test('a row\'s Guide me gives way to its glyph where its label would wrap the sub-line under the row onto a second line', () => {
+	const out = run('', `
+local function vendorRow()
+	for _, r in ipairs(GF.RegionFrame("get").List) do if r:IsShown() and r.psWay and r.psWay.way == "vendor" then return r end end
+end
+local function state()
+	local r = vendorRow()
+	return { label = r.psButton.Label:IsShown(), subLines = r.Sub:GetNumLines(), textLines = r.Text:GetNumLines() }
+end
+Polestar.Set("ui.width", 480); stub.advance(0.5)
+at(2); GF.Layout(); stub.advance(1)
+local wide = state()
+Polestar.Set("ui.width", 340); stub.advance(0.5); GF.Layout(); stub.advance(1)
+local narrow = state()
+Polestar.Set("ui.width", 480); stub.advance(0.5); GF.Layout(); stub.advance(1)
+emit({ wide = wide, narrow = narrow, back = state() })`);
+	assert.deepEqual(out.wide, { label: true, subLines: 1, textLines: 1 }, '"Guide me" with room for "Buy it from Rachel" on one line');
+	assert.equal(out.narrow.label, false, 'the glyph alone where the label would wrap the sub-line');
+	assert.deepEqual([out.narrow.subLines, out.narrow.textLines <= 2], [1, true], 'the sub-line on one line; the row\'s text within its two: the sub-line made the call');
+	assert.deepEqual(out.back, out.wide, 'the label comes back with the room');
+});
+
 test('a craft step: one row, the recipe\'s icon, "Craft Woolen Cape" with the skill toward 115 in the count column, the crafts to go and Open Tailoring', () => {
 	const out = run('', `
 at(4); GF.Layout(); stub.advance(1)
