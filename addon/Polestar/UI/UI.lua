@@ -34,6 +34,7 @@ ns.RegisterDefaults("ui", {
 	footAt = "goals", -- with heightMode "fixed": the progress bar right under the last goal ("goals") or on the window's edge ("edge")
 	heightMode = "fit", -- "fit": the window follows the step up to maxHeight; "fixed": it is always maxHeight tall; "auto": it grows into all the room on screen (under its top edge; with growUp, over its bottom one)
 	wholeStep = false, -- the card lists every goal of the step, finished ones kept, instead of one person at a time (#843)
+	goalDropChance = true, -- an open collect goal's line ends in how often its item drops ("Centaur Ear 3/15 · 20%")
 	upcoming = 0, -- Up next is off by default (the reading flow names the next person instead)
 	upcomingOpen = false, -- when on, upcoming steps start listed instead of collapsed
 	showNotes = true,
@@ -1174,6 +1175,9 @@ function UI.GoalLine(goal, questHex, dungeon, noCount)
 			text = text .. "  |c" .. Theme.Hex(full and "success" or "text") .. count .. "|r"
 		end
 	end
+	-- An open collect goal: how often its item drops (UI.GoalDropChance).
+	local chance = not plain and UI.GoalDropChance(goal)
+	if chance then text = text .. "  |c" .. Theme.Hex("textDim") .. "\194\183 " .. chance .. "|r" end
 	-- A timed quest's open goal: its time left (Quests/Timed.lua).
 	local timer = not plain and ns.Timed and ns.Timed.Badge(goal)
 	if timer then text = text .. "  " .. timer end
@@ -1183,6 +1187,19 @@ function UI.GoalLine(goal, questHex, dungeon, noCount)
 		text = text .. "  |c" .. Theme.Hex("warning") .. L["optional"] .. "|r"
 	end
 	return text
+end
+
+-- An open collect goal's drop chance as text ("20%", "5–40%"), or nil: with
+-- ui.goalDropChance on, the quest database running, and Questie not showing
+-- drop rates itself (Quests/QuestieYield.lua). From the goal's own mob
+-- (fromId) when the item lists it, else over the droppers the data places.
+function UI.GoalDropChance(goal)
+	if goal.t ~= "collect" or not goal.item or not ns.Get("ui.goalDropChance") then return nil end
+	local Q, Y = ns.QuestDB, ns.QuestieYield
+	if not (Q and Q.IsRunning and Q.IsRunning() and Q.DropChanceRange) then return nil end
+	if Y and Y.Yields("dropChance") then return nil end
+	local lo, hi = Q.DropChanceRange(goal.item, type(goal.fromId) == "number" and goal.fromId or nil)
+	return lo and Q.ChanceText(lo, hi) or nil
 end
 
 -- A count ("0/6", "3/10", a party member's "2/6") never splits across lines:
