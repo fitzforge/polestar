@@ -72,7 +72,7 @@ return {
 
 	-- Step 16: Glorin Steelbrow
 	-- {quest:270} The Doomed Fleet · {npc:1212} Bishop Farthing · {zone:1453} Stormwind · {npc:1217} Glorin Steelbrow · {area:2104} Deepwater Tavern · {quest:321} Lightforge Iron · {item:279915} Nord'el
-	["{quest:270}, from {npc:1212} in {zone:1453}: {npc:1217} stands in the {area:2104}, south of the keep. His {quest:321} lies in the wreck just south of town, by {item:279915}."] = "",
+	[{quest:270}, from {npc:1212} in {zone:1453}: {npc:1217} stands in the {area:2104}, south of the keep. His {quest:321} lies in the wreck just south of town, by {item:279915}.] = "{quest:270}, von {npc:1212} in {zone:1453}: {npc:1217} steht im {area:2104}, südlich der Burg. Sein {quest:321} liegt im Wrack direkt südlich der Stadt, bei {item:279915}.",
 	["Inside"] = "Drinnen",
 
 	-- Step 17: Glorin Steelbrow
@@ -101,9 +101,9 @@ return {
 
 	-- Step 22: Glorin Steelbrow
 	-- {npc:1217} Glorin Steelbrow · {area:2104} Deepwater Tavern
-	["Back north through Menethil: {npc:1217} is in the {area:2104}, on the way to the hovels."] = "",
+	[Back north through Menethil: {npc:1217} is in the {area:2104}, on the way to the hovels.] = "Nach Norden durch Menethil: {npc:1217} ist im {area:2104}, auf dem Weg zu den Höhlen.",
 	-- {npc:1416} Grimand Elmore · {zone:1453} Stormwind
-	["For {npc:1416} in {zone:1453}, on this guide's {zone:1453} stop"] = "",
+	[For {npc:1416} in {zone:1453}, on this guide's {zone:1453} stop] = "Für {npc:1416} in {zone:1453}, auf diesem Guide-Stop von {zone:1453}.",
 
 	-- Step 23: The Bluegill hovels
 	["The Bluegill hovels"] = "Die Hütten der Blaukiemen",
