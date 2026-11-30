@@ -9,7 +9,6 @@ return {
 	-- Guide
 	["Beastmaster Armor (Dungeon Set 2)"] = "獸王護甲（地城套裝2）",
 	["The level 60 upgrade of your Beaststalker Armor: a long chain, most of it dungeon runs for a group."] = "你的獸王鎧甲的60級升級：一條長任務鏈，大部分是需要小隊的地城。",
-	["Beastmaster Armor: your class's Dungeon Set 2, eight pieces, each traded for its Beaststalker Armor piece"] = "獸王護甲：你職業的地城套裝2，共八件，每件用對應的獵獸者護甲部件交換",
 
 	-- Step 1: Deliana
 	-- {zone:1446} Tanaris · {area:254} Blackrock Mountain · {area:976} Gadgetzan · {zone:1428} Burning Steppes · {zone:1451} Silithus · {zone:1452} Winterspring · {zone:1423} Eastern Plaguelands · {area:2279} Stratholme · {area:2577} Dire Maul · {area:1584} Blackrock Depths · {area:2057} Scholomance · {npc:16042} Lord Valthalak · {npc:230319} Deliana · {object:171709} High Seat
@@ -256,6 +255,7 @@ return {
 	["{quest:84204} takes your {item:16677}: {npc:1853} in {area:2057} (about 13%), and your {item:16674}: {npc:10363} in Upper Blackrock Spire (about 11%)."] = "{quest:84204}需要你的{item:16677}：{area:2057}的{npc:1853}（約13%），以及你的{item:16674}：黑石塔上層的{npc:10363}（約11%）。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Beastmaster Armor: your class's Dungeon Set 2, eight pieces, each traded for its Beaststalker Armor piece"] = "獸王護甲：你職業的地城套裝2，共八件，每件用對應的獵獸者護甲部件交換",
 	-- ["Polestar's quest data doesn't know Forever's {quest:84196} for the {npc:235049} yet, so this guide can't track it: {npc:230317} should offer it now. Take it from him and give him your {item:16677} and {item:16674}."] = "Polestar的任務資料還不知道Forever中{npc:235049}的{quest:84196}，所以本指南無法追蹤它：{npc:230317}現在應該會提供這個任務。從他那裡接取，並把你的{item:16677}和{item:16674}交給他。",
 	-- ["The Tortured Druids and Sentinels haunt {area:2738} in {zone:1451} (level 55-57, not elite; silithid can join when they die). Place the {item:21946} among the ghosts, pull them into its glow and kill them there, standing in it yourself: ectoplasm only drops from a ghost that dies inside the glow. It lasts a few minutes, then place it again."] = "受折磨的德魯伊和哨兵在{zone:1451}的{area:2738}遊蕩（55-57級，非精英；牠們死時可能有異種蟲加入）。把{item:21946}放在鬼魂之間，把牠們拉進光圈內擊殺，自己也站在光圈裡：只有死在光圈內的鬼魂才會掉落靈質。它持續幾分鐘，之後再放一次。",
 	-- ["The ghosts and banshees of the {zone:1423} (Unseen Servants, Eyeless Watchers, Death Singers, Hate Shriekers; level 55-59, not elite) drop it; {area:2272} in the north-east is a good spot. The shriekers fear: fight close to the distiller. Place the {item:21946} among the ghosts, pull them into its glow and kill them there, standing in it yourself: ectoplasm only drops from a ghost that dies inside the glow. It lasts a few minutes, then place it again."] = "{zone:1423}的鬼魂和女妖（隱形僕從、無眼觀察者、死亡歌手、仇恨尖叫者；55-59級，非精英）會掉落它；東北的{area:2272}是好地點。尖叫者會恐懼：靠近蒸餾器戰鬥。把{item:21946}放在鬼魂之間，把牠們拉進光圈內擊殺，自己也站在光圈裡：只有死在光圈內的鬼魂才會掉落靈質。它持續幾分鐘，之後再放一次。",

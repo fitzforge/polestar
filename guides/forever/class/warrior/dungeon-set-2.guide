@@ -6,8 +6,20 @@ folder Warrior
 levels 58-60
 zone Ironforge
 keywords Dungeon Set 2, Tier 0.5, T0.5, Battlegear of Heroism, Battlegear of Valor, Dungeon Set 1, Deliana, Mokvar, An Earnest Proposition, A Supernatural Device, Mux Manascrambler, Ectoplasmic Distiller, Extra-Dimensional Ghost Revealer, Just Compensation, Anthion Harmon, Dead Man's Plea, Ysida Harmon, Falrin Treeshaper, The Challenge, Theldren, Anthion's Parting Words, Bodley, Three Kings of Flame, Lord Valthalak, Brazier of Beckoning, Saving the Best for Last, Stratholme, Dire Maul, Blackrock Depths, Blackrock Spire, Scholomance
-reward text Battlegear of Heroism: your class's Dungeon Set 2, eight pieces, each traded for its Battlegear of Valor piece
+reward item 226869 226860
+reward item 226867 226858
+reward item 226872 226862
+reward item 226865 226863
+reward item 226870 226861
+reward item 226866 226864
+reward item 226868 226859
+reward item 226871 226857
 why The level 60 upgrade of your Battlegear of Valor: a long chain, most of it dungeon runs for a group.
+
+# Reward: the eight pieces, helm to boots, one line per slot. Each line holds the slot's two cuts in the
+# order Anthion's Parting Words offers them (Immoveable, Unstoppable): each hand-in gives the cut you pick.
+# Ids: items.json, the set pieces Deliana and Mokvar sell, grouped by cut as the hand-ins' reward bags
+# hold them; each piece's slot from the client's Item table.
 
 # The Dungeon Set 2 chain, Forever's copies for this class on each side (data/forever quests.json with
 # forever-db/corrections): An Earnest Proposition, A Supernatural Device (8922/8923), The Ectoplasmic

@@ -255,8 +255,9 @@ const SOURCE_NPC_KEYS: [&str; 2] = ["npc", "npcName"];
 const SPOT_KEYS: [&str; 7] = ["x", "y", "z", "r", "n", "alt", "lvl"];
 /// A turn-in's `rewards = { choices, items, money, xp }`: item lists in this order.
 const REWARD_KEYS: [&str; 3] = ["item", "itemName", "quality"];
-/// A guide's `reward = { ... }`: an item (`choice` when one of several), a spell or words.
-const GUIDE_REWARD_KEYS: [&str; 7] = ["item", "itemName", "quality", "choice", "spell", "spellName", "text"];
+/// A guide's `reward = { ... }`: an item (`choice` when one of several, `group` its choice line when there are
+/// several), a spell or words.
+const GUIDE_REWARD_KEYS: [&str; 8] = ["item", "itemName", "quality", "choice", "group", "spell", "spellName", "text"];
 /// A profession guide's `sections` (`section <Profession> <from>-<to>`): its skill-range headings.
 const SECTION_KEYS: [&str; 4] = ["skill", "skillLine", "from", "to"];
 

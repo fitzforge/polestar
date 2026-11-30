@@ -466,3 +466,39 @@ fn prerequisites_are_any_of_one_turned_in_prerequisite_suffices_none_of_them_war
 	let two = "guide t/two\ntitle Two\nlevels 1-5\nzone Elwynn Forest\n\nstep S\n  accept 9500\n";
 	assert!(only(&compile_map(&[("1.guide", one), ("2.guide", two)]).warnings, pat).is_empty());
 }
+
+#[test]
+fn reward_choice_lines_are_numbered_only_when_a_guide_has_more_than_one() {
+	// A guide whose reward has several choice lines (a piece per slot, a cut per spec) numbers each line's
+	// entries (`group`) for the guide menu's rows; with one choice line the entries stay as they were.
+	let class = |rewards: &[&str]| {
+		let mut l = vec!["guide t/r", "title R", "levels 1-5", "zone Elwynn Forest", "category Class"];
+		l.extend_from_slice(rewards);
+		l.extend(["why Gear.", "", "step S", "  level 2"]);
+		guide_text(&l)
+	};
+	let rows = compile(&class(&[r#"reward item 990001 "Crown" 990002 "Faceguard""#, r#"reward item 990003 "Belt""#, r#"reward item 990004 "Bracers" 990005 "Wristguards""#]));
+	assert!(rows.errors.is_empty(), "{}", rows.text);
+	assert_eq!(
+		plain(&rows.guides[0])["reward"],
+		json!([
+			{ "item": 990001, "itemName": "Crown", "choice": true, "group": 1 },
+			{ "item": 990002, "itemName": "Faceguard", "choice": true, "group": 1 },
+			{ "item": 990003, "itemName": "Belt" },
+			{ "item": 990004, "itemName": "Bracers", "choice": true, "group": 2 },
+			{ "item": 990005, "itemName": "Wristguards", "choice": true, "group": 2 },
+		])
+	);
+	assert!(emit(&rows.guides).contains(r#"{ item = 990004, itemName = "Bracers", choice = true, group = 2 }"#));
+	let one = compile(&class(&[r#"reward item 990001 "Crown" 990002 "Faceguard" 990004 "Bracers""#, r#"reward item 990003 "Belt""#]));
+	assert!(one.errors.is_empty(), "{}", one.text);
+	assert_eq!(
+		plain(&one.guides[0])["reward"],
+		json!([
+			{ "item": 990001, "itemName": "Crown", "choice": true },
+			{ "item": 990002, "itemName": "Faceguard", "choice": true },
+			{ "item": 990004, "itemName": "Bracers", "choice": true },
+			{ "item": 990003, "itemName": "Belt" },
+		])
+	);
+}
