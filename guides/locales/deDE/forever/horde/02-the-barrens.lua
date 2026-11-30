@@ -4426,7 +4426,7 @@ Vorsicht: Die Kolkar stehen in Rudeln um ihr Lager westlich der Pool, und die St
 
 
 
-	["At the {object:147538}: summons {quest:882}"] = "Am toten Baum: beschwört {quest:882}",
+	["At the {object:147538}: summons {quest:882}"] = "Am {object:147538}: beschwört {quest:882}",
 
 
 
