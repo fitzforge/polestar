@@ -2598,13 +2598,13 @@ local function countColumn(row, goal, info)
 	row.psSkinCount, row.psSkinCountInset = own.count, right
 end
 
--- A profession guide's skill line heads the window: its name and rank 3 px over the step title's, its weight.
+-- A profession guide's skill line heads the window: its name and rank 1 px over the step title's, its weight.
 on("guideMeter", function(f, info)
 	if not (info and info.kind == "skill" and not info.pair and rawget(f, "Name") and rawget(f, "Value")) then return end
 	local _, goalSize, flags = probe("goal")
 	local path = semibold() or (f.Name:GetFont())
 	if not (path and goalSize) then return end
-	local size = math.floor((goalSize + TITLE_UP + 3) * Core.scale("titleSize") + 0.5)
+	local size = math.floor((goalSize + TITLE_UP + 1) * Core.scale("titleSize") + 0.5)
 	f.Name:SetFont(path, size, flags)
 	f.Value:SetFont(path, size, flags)
 end)
