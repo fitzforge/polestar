@@ -119,7 +119,7 @@ return {
 	-- Step 17: The Great Outdoors
 	-- {npc:265811} Lyreena Duskblade · {npc:6286} Zarrin · {skill:129} First Aid · {npc:6094} Byancie · {zone:1457} Darnassus · {area:442} Auberdine
 	-- was: ["With a profession learned, {npc:265811} also offers its Camping 101, which its trainer takes: alchemy and herbalism beside {npc:6286}, {skill:129} with {npc:6094} in the inn, skinning and leatherworking at the Maneweavers' camp on the road west."] = "Hast du einen Beruf erlernt, bietet {npc:265811} auch dessen Camping 101 an, das sein Lehrer annimmt: Alchemie und Kräuterkunde neben {npc:6286}, {skill:129} bei {npc:6094} im Gasthaus, Kürschnerei und Lederverarbeitung im Lager der Mähnenweber an der Straße nach Westen."
-	["With a profession learned, {npc:265811} also offers its Camping 101, which its trainer takes: alchemy and herbalism beside {npc:6286}, {skill:129} with {npc:6094} in the inn, skinning and leatherworking at the Maneweavers' camp on the road west, fishing and tailoring in {zone:1457}, enchanting north of the city, blacksmithing, mining and engineering in {area:442}."] = "",
+	[With a profession learned, {npc:265811} also offers its Camping 101, which its trainer takes: alchemy and herbalism beside {npc:6286}, {skill:129} with {npc:6094} in the inn, skinning and leatherworking at the Maneweavers' camp on the road west, fishing and tailoring in {zone:1457}, enchanting north of the city, blacksmithing, mining and engineering in {area:442}.] = "Mit einem erlernten Beruf bietet {npc:265811} auch dessen Camping 101 an, das der ausbildende Trainer übernimmt: Alchemie und Krauterkunde bei {npc:6286}, {skill:129} bei {npc:6094} im Gasthaus, Hautergreifung und Lederarbeit am Maneweavers-Lager auf dem Westweg, Fischen und Schneidern in {zone:1457}, Verzauberung nördlich der Stadt, Schmiedekunst, Bergbau und Ingenieurwesen in {area:442}.",
 	-- {npc:265811} Lyreena Duskblade · {spell:1229451} Boosted Rest
 	["/sit by {npc:265811}'s campfire until you get {spell:1229451}"] = "/sit an {npc:265811}s Lagerfeuer, bis du {spell:1229451} erhältst",
 
@@ -155,39 +155,39 @@ return {
 
 	-- Step 23: Camping 101: Fishing
 	-- {npc:4156} Astaia · {skill:356} Fishing
-	["{npc:4156} takes it once your {skill:356} skill is 20: gather or craft until then, the guide carries on meanwhile."] = "",
+	[{npc:4156} takes it once your {skill:356} skill is 20: gather or craft until then, the guide carries on meanwhile.] = "{npc:4156} nimmt sie entgegen, sobald deine Fertigkeit in {skill:356} 20 beträgt: Sammle oder stelle bis dahin her, der Guide geht inzwischen weiter.",
 	-- {npc:265811} Lyreena Duskblade · {npc:4156} Astaia · {zone:1457} Darnassus
-	["{npc:265811}: for {npc:4156} in {zone:1457}"] = "",
+	[{npc:265811}: for {npc:4156} in {zone:1457}] = "{npc:265811}: {npc:4156} in {zone:1457}",
 
 	-- Step 24: Camping 101: Tailoring
 	-- {npc:11050} Trianna · {skill:197} Tailoring
-	["{npc:11050} takes it once your {skill:197} skill is 20: gather or craft until then, the guide carries on meanwhile."] = "",
+	[{npc:11050} takes it once your {skill:197} skill is 20: gather or craft until then, the guide carries on meanwhile.] = "{npc:11050} nimmt sie entgegen, sobald deine Fertigkeit in {skill:197} 20 beträgt: Sammle oder stelle bis dahin her, der Guide geht inzwischen weiter.",
 	-- {npc:265811} Lyreena Duskblade · {npc:11050} Trianna · {zone:1457} Darnassus
-	["{npc:265811}: for {npc:11050} in {zone:1457}"] = "",
+	[{npc:265811}: for {npc:11050} in {zone:1457}] = "{npc:265811}: {npc:11050} in {zone:1457}",
 
 	-- Step 25: Camping 101: Enchanting
 	-- {npc:3606} Alanna Raveneye · {skill:333} Enchanting
-	["{npc:3606} takes it once your {skill:333} skill is 20: gather or craft until then, the guide carries on meanwhile."] = "",
+	[{npc:3606} takes it once your {skill:333} skill is 20: gather or craft until then, the guide carries on meanwhile.] = "{npc:3606} nimmt sie entgegen, sobald deine Fertigkeit in {skill:333} 20 beträgt: Sammle oder stelle bis dahin her, der Guide geht inzwischen weiter.",
 	-- {npc:265811} Lyreena Duskblade · {npc:3606} Alanna Raveneye · {zone:1457} Darnassus
-	["{npc:265811}: for {npc:3606} north of {zone:1457}"] = "",
+	[{npc:265811}: for {npc:3606} north of {zone:1457}] = "{npc:265811}: {npc:3606} nord von {zone:1457}",
 
 	-- Step 26: Camping 101: Blacksmithing
 	-- {npc:6300} Elisa Steelhand · {skill:164} Blacksmithing
-	["{npc:6300} takes it once your {skill:164} skill is 20: gather or craft until then, the guide carries on meanwhile."] = "",
+	[{npc:6300} takes it once your {skill:164} skill is 20: gather or craft until then, the guide carries on meanwhile.] = "{npc:6300} nimmt sie entgegen, sobald deine Fertigkeit in {skill:164} 20 beträgt: Sammle oder stelle bis dahin her, der Guide geht inzwischen weiter.",
 	-- {npc:265811} Lyreena Duskblade · {npc:6300} Elisa Steelhand · {area:442} Auberdine
-	["{npc:265811}: for {npc:6300} in {area:442}"] = "",
+	[{npc:265811}: for {npc:6300} in {area:442}] = "{npc:265811}: {npc:6300} in {area:442}",
 
 	-- Step 27: Camping 101: Mining
 	-- {npc:6297} Kurdram Stonehammer · {skill:186} Mining
-	["{npc:6297} takes it once your {skill:186} skill is 20: gather or craft until then, the guide carries on meanwhile."] = "",
+	[{npc:6297} takes it once your {skill:186} skill is 20: gather or craft until then, the guide carries on meanwhile.] = "{npc:6297} nimmt sie entgegen, sobald deine Fertigkeit in {skill:186} 20 beträgt: Sammle oder stelle bis dahin her, der Guide geht inzwischen weiter.",
 	-- {npc:265811} Lyreena Duskblade · {npc:6297} Kurdram Stonehammer · {area:442} Auberdine
-	["{npc:265811}: for {npc:6297} in {area:442}"] = "",
+	[{npc:265811}: for {npc:6297} in {area:442}] = "{npc:265811}: {npc:6297} in {area:442}",
 
 	-- Step 28: Camping 101: Engineering
 	-- {npc:11037} Jenna Lemkenilli · {skill:202} Engineering
-	["{npc:11037} takes it once your {skill:202} skill is 20: gather or craft until then, the guide carries on meanwhile."] = "",
+	[{npc:11037} takes it once your {skill:202} skill is 20: gather or craft until then, the guide carries on meanwhile.] = "{npc:11037} nimmt sie entgegen, sobald deine Fertigkeit in {skill:202} 20 beträgt: Sammle oder stelle bis dahin her, der Guide geht inzwischen weiter.",
 	-- {npc:265811} Lyreena Duskblade · {npc:11037} Jenna Lemkenilli · {area:442} Auberdine
-	["{npc:265811}: for {npc:11037} in {area:442}"] = "",
+	[{npc:265811}: for {npc:11037} in {area:442}] = "{npc:265811}: {npc:11037} in {area:442}",
 
 	-- Step 29: Zarrin
 	-- {npc:6286} Zarrin
@@ -550,7 +550,7 @@ return {
 
 	-- Step 94: Alanna Raveneye
 	-- {npc:3606} Alanna Raveneye · {quest:97940} Camping 101: Enchanting
-	["{npc:3606}, north of the city: {quest:97940}"] = "",
+	[{npc:3606}, north of the city: {quest:97940}] = "{npc:3606}, nord von der Stadt: {quest:97940}",
 
 	-- Step 95: Portal to Teldrassil
 	-- {quest:940} Teldrassil
