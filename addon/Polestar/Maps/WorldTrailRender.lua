@@ -282,7 +282,16 @@ local camState = { pitch = 0.42, lift = 0, usual = 0.42, flatView = 0.26, reachZ
 -- reported, nothing is reckoned and the pitch holds as before.
 local mouse = { dy = 0, travel = 0, turned = 0,
 	turns = { x = 0, v = 0, a = 0, idle = 0, sumX = 0, sumV = 0 },
-	tilts = { x = 0, v = 0, a = 0, idle = 0, sumX = 0, sumV = 0 } }
+	tilts = { x = 0, v = 0, a = 0, idle = 0, sumX = 0, sumV = 0 },
+	pitchKeys = {}, pitchKeysAt = -math.huge,
+	-- Controller / gamepad camera stick state (C_GamePad.GetDeviceMappedState):
+	-- dy/dx accumulate stick * seconds since the last paint; turns/tilts self-calibrate
+	-- in rad/s against facing changes and the live marker, with CVar speeds as fallback.
+	pad = {
+		dx = 0, dy = 0, dead = 0.05, minStroke = 0.08,
+		turns = { x = 0, v = 0, a = 0, idle = 0, sumX = 0, sumV = 0 },
+		tilts = { x = 0, v = 0, a = 0, idle = 0, sumX = 0, sumV = 0 },
+	} }
 
 local function rateOf(v, x)
 	local r = v / x
@@ -348,16 +357,18 @@ local function overWorld()
 	return nil
 end
 
--- Every frame (the cursor's travel is per frame, the painter runs at 40 a second).
-local function trackMouse()
+-- Every frame (the cursor's travel is per frame, and gamepad stick axes are sampled per frame).
+local function trackMouse(elapsed)
 	local dx, dy = call(GetCursorDelta)
 	local readable = type(dx) == "number" and type(dy) == "number" and not secret(dx, dy)
 	local looking = IsMouselooking and IsMouselooking() and true or false
 	local left = not looking and IsMouseButtonDown and IsMouseButtonDown("LeftButton") and true or false
-	-- A left drag moves the camera only when it starts on the world, not on a window.
+	-- A left drag moves the camera only when it starts on the world, not on a UI window or slider.
 	if left and not mouse.left then mouse.leftWorld = overWorld() end
+	if not left then mouse.leftWorld = nil end
 	mouse.left = left
-	if looking or left then
+	local worldLeft = left and mouse.leftWorld ~= false
+	if looking or worldLeft then
 		mouse.dragged = true
 		if readable and (looking or mouse.leftWorld == true) then mouse.dy = mouse.dy + dy else mouse.blind = true end
 	end
@@ -371,6 +382,109 @@ local function trackMouse()
 		if facing and dx ~= 0 then mouse.turns.dirty = true end -- a drag begun on the move
 	end
 	mouse.facing = facing
+	-- Controller / gamepad stick tracking (WoW Forever native C_GamePad API).
+	local pad = mouse.pad
+	pad.looking, pad.mx, pad.my, pad.mlen, pad.cx, pad.cy, pad.clen = false, 0, 0, 0, 0, 0, 0
+	local GP = C_GamePad
+	if GP and GP.GetDeviceMappedState then
+		local enabled = not GP.IsEnabled or call(GP.IsEnabled)
+		if enabled then
+			local id = (GP.GetActiveDeviceID and call(GP.GetActiveDeviceID)) or (GP.GetCombinedDeviceID and call(GP.GetCombinedDeviceID))
+			local st = id and call(GP.GetDeviceMappedState, id) or call(GP.GetDeviceMappedState)
+			if type(st) == "table" and type(st.sticks) == "table" then
+				if pad.dev ~= id or pad.stickCount ~= st.stickCount then
+					pad.dev, pad.stickCount, pad.camIdx, pad.moveIdx = id, st.stickCount, nil, nil
+					if GP.StickIndexToConfigName then
+						for i = 1, (st.stickCount or #st.sticks) do
+							local name = call(GP.StickIndexToConfigName, i - 1)
+							if name == "Camera" then pad.camIdx = i
+							elseif name == "Movement" then pad.moveIdx = i end
+						end
+					end
+				end
+				local cs = pad.camIdx and st.sticks[pad.camIdx]
+				local ms = pad.moveIdx and st.sticks[pad.moveIdx]
+				if type(ms) == "table" and type(ms.x) == "number" and type(ms.y) == "number" and not secret(ms.x, ms.y) then
+					pad.mx, pad.my, pad.mlen = ms.x, ms.y, tonumber(ms.len) or math.sqrt(ms.x * ms.x + ms.y * ms.y)
+				end
+				if type(cs) == "table" and type(cs.x) == "number" and type(cs.y) == "number" and not secret(cs.x, cs.y) then
+					local clen = tonumber(cs.len) or math.sqrt(cs.x * cs.x + cs.y * cs.y)
+					pad.cx, pad.cy, pad.clen = cs.x, cs.y, clen
+					if clen > pad.dead then
+						pad.active, pad.looking, pad.dragged, pad.lastAt = true, true, true, clock
+						local step = elapsed or 0
+						if step > 0 then
+							pad.dx = pad.dx + cs.x * step
+							pad.dy = pad.dy + cs.y * step
+						end
+					end
+				end
+				if pad.mlen > pad.dead then pad.active, pad.lastAt = true, clock end
+			end
+		end
+	end
+	if not pad.active and IsUsingGamepad and call(IsUsingGamepad) then pad.active = true end
+	-- Self-calibrate gamepad yaw rate (rad / stick-second) while turning the character with the right stick.
+	local pfacing = pad.looking and math.abs(pad.cx) > pad.dead and ownFacing() or nil
+	if pfacing and pad.facing and (elapsed or 0) > 0 then
+		local df = (pfacing - pad.facing + math.pi) % (2 * math.pi) - math.pi
+		local sx = pad.cx * elapsed
+		local s = pad.turns
+		s.x, s.v, s.a = s.x + sx, s.v + df, s.a + math.abs(sx)
+		s.idle = sx == 0 and s.idle + 1 or 0
+		if math.abs(s.x) >= pad.minStroke and math.abs(s.x) >= 0.8 * s.a then
+			local r = s.v / s.x
+			if r == r and math.abs(r) >= 0.1 and math.abs(r) <= 15 then
+				if s.sumX > 0 and (s.sumV > 0) ~= (s.v * (s.x > 0 and 1 or -1) > 0) then s.sumX, s.sumV = 0, 0 end
+				s.sumX, s.sumV = s.sumX * 0.8 + math.abs(s.x), s.sumV * 0.8 + s.v * (s.x > 0 and 1 or -1)
+				pad.turn = s.sumV / s.sumX
+				s.x, s.v, s.a, s.idle = 0, 0, 0, 0
+			end
+		end
+	else
+		local s = pad.turns
+		s.x, s.v, s.a, s.idle, s.dirty = 0, 0, 0, 0, nil
+	end
+	pad.facing = pfacing
+	-- Keyboard pitch keys (PITCHUP / PITCHDOWN) cached every 5 s.
+	mouse.pitchKey = false
+	if GetBindingKey and IsKeyDown then
+		if clock - mouse.pitchKeysAt > 5 then
+			mouse.pitchKeysAt = clock
+			wipe(mouse.pitchKeys)
+			for _, action in ipairs({ "PITCHUP", "PITCHDOWN" }) do
+				local ok, k1, k2 = pcall(GetBindingKey, action)
+				if ok then
+					if type(k1) == "string" then mouse.pitchKeys[#mouse.pitchKeys + 1] = k1:match("[^-]+$") or k1 end
+					if type(k2) == "string" then mouse.pitchKeys[#mouse.pitchKeys + 1] = k2:match("[^-]+$") or k2 end
+				end
+			end
+		end
+		for i = 1, #mouse.pitchKeys do
+			local ok, down = pcall(IsKeyDown, mouse.pitchKeys[i])
+			if ok and down == true then mouse.pitchKey = true break end
+		end
+	end
+end
+
+-- Gamepad pitch rate in radians per (stickY * second): learned from the marker,
+-- else from calibrated turn rate scaled by CVar speeds, else CVar default speed.
+mouse.padTiltRate = function()
+	local pad = mouse.pad
+	if pad.tilt then return pad.tilt end
+	local pSpeed = tonumber(cvar("GamePadCameraPitchSpeed")) or 1.0
+	local ySpeed = tonumber(cvar("GamePadCameraYawSpeed")) or 1.3
+	local invert = cvar("gamepadInvertPitch")
+	invert = invert == "1" or invert == 1 or invert == true
+	local base = pad.turn and (math.abs(pad.turn) * (ySpeed > 0 and pSpeed / ySpeed or 0.77)) or (1.65 * pSpeed)
+	-- Pushing the right stick up (y > 0) tilts the view up (pitch down-positive falls) unless inverted.
+	return base * (invert and 1 or -1)
+end
+
+mouse.padYawRate = function()
+	local pad = mouse.pad
+	if pad.turn then return math.abs(pad.turn) end
+	return 2.2 * (tonumber(cvar("GamePadCameraYawSpeed")) or 1.3)
 end
 
 -- The cursor's upward travel under a camera drag since the last paint, whether
@@ -378,30 +492,80 @@ end
 local function takeMouse()
 	local dy, dragged, blind = mouse.dy, mouse.dragged, mouse.blind
 	mouse.dy, mouse.dragged, mouse.blind = 0, nil, nil
+	local pad = mouse.pad
+	pad.stepDx, pad.stepDy, pad.stepDragged = pad.dx, pad.dy, pad.dragged
+	pad.dx, pad.dy, pad.dragged = 0, 0, nil
 	return dy, dragged, blind
 end
 
 -- A drag with the marker measuring the pitch at both ends of a paint: the
--- tilt per cursor unit, sign and all, straight from the game. `pitch` nil:
--- nothing measured this paint, which ends the stroke.
+-- tilt per cursor unit (and per gamepad stick-second), straight from the game.
 local function learnTilt(dy, dragged, blind, pitch)
 	local last, at = mouse.pitch, mouse.pitchAt
 	mouse.pitch, mouse.pitchAt = pitch, clock
 	if not (pitch and dragged and not blind and last and clock - at < 0.2) or pitch <= -1.19 or pitch >= 1.44 then
 		mouse.tilt = endStroke(mouse.tilts, SEGMENT / 2, true) or mouse.tilt
 		if pitch and dragged and dy ~= 0 then mouse.tilts.dirty = true end
-		return
+	else
+		mouse.tilt = stroke(mouse.tilts, dy, pitch - last, SEGMENT / 2) or mouse.tilt
 	end
-	mouse.tilt = stroke(mouse.tilts, dy, pitch - last, SEGMENT / 2) or mouse.tilt
+	local pad = mouse.pad
+	local s = pad.tilts
+	if not (pitch and pad.stepDragged and last and clock - at < 0.2) or pitch <= -1.19 or pitch >= 1.44 then
+		if not s.dirty and math.abs(s.x) >= pad.minStroke and math.abs(s.x) >= 0.8 * s.a then
+			local r = s.v / s.x
+			if r == r and math.abs(r) >= 0.1 and math.abs(r) <= 15 then
+				local way = s.x > 0 and 1 or -1
+				if s.sumX > 0 and (s.sumV > 0) ~= (s.v * way > 0) then s.sumX, s.sumV = 0, 0 end
+				s.sumX, s.sumV = s.sumX * 0.8 + math.abs(s.x), s.sumV * 0.8 + s.v * way
+				pad.tilt = s.sumV / s.sumX
+			end
+		end
+		s.x, s.v, s.a, s.idle, s.dirty = 0, 0, 0, 0, nil
+		if pitch and pad.stepDragged and pad.stepDy ~= 0 then s.dirty = true end
+	else
+		local pdy = pad.stepDy or 0
+		s.x, s.v, s.a = s.x + pdy, s.v + (pitch - last), s.a + math.abs(pdy)
+		if math.abs(s.x) >= pad.minStroke and math.abs(s.x) >= 0.8 * s.a then
+			local r = s.v / s.x
+			if r == r and math.abs(r) >= 0.1 and math.abs(r) <= 15 then
+				local way = s.x > 0 and 1 or -1
+				if s.sumX > 0 and (s.sumV > 0) ~= (s.v * way > 0) then s.sumX, s.sumV = 0, 0 end
+				s.sumX, s.sumV = s.sumX * 0.8 + math.abs(s.x), s.sumV * 0.8 + s.v * way
+				pad.tilt = s.sumV / s.sumX
+				s.x, s.v, s.a, s.idle = 0, 0, 0, 0
+			end
+		end
+	end
 end
 
--- No marker measured this paint's drag: the pitch follows the mouse. At the
--- end of the view's travel it is known outright, whatever it was reckoned from.
-local function reckonTilt(dy)
-	local rate = tiltPerUnit()
-	if not rate then return false end
-	local pitch = camState.pitch + rate * dy
-	camState.strayed = (camState.strayed or 0) + math.abs(rate * dy)
+-- No marker measured this paint's drag: the pitch follows the mouse (or gamepad stick).
+local function reckonTilt(dy, padDy)
+	local delta = 0
+	local ok = false
+	if dy and dy ~= 0 then
+		local rate = tiltPerUnit()
+		if not rate then return false end
+		delta = delta + rate * dy
+		ok = true
+	end
+	if padDy and padDy ~= 0 then
+		local rate = mouse.padTiltRate()
+		if rate then
+			delta = delta + rate * padDy
+			ok = true
+		end
+	end
+	if not ok then
+		-- Zero movement while drag is active: succeeds if rate is known.
+		if tiltPerUnit() or (mouse.pad.stepDragged and mouse.padTiltRate()) then
+			camState.reckoned = true
+			return true
+		end
+		return false
+	end
+	local pitch = camState.pitch + delta
+	camState.strayed = (camState.strayed or 0) + math.abs(delta)
 	if pitch >= LOOK_DOWN or pitch <= -LOOK_DOWN then
 		pitch = pitch > 0 and LOOK_DOWN or -LOOK_DOWN
 		camState.locked, camState.lost, camState.lostAt, camState.adrift = true, false, nil, false
@@ -422,19 +586,50 @@ local air = {}
 local jumpKeys, jumpKeysAt = {}, -math.huge
 
 local function jumpKeyDown()
-	if not (GetBindingKey and IsKeyDown) then return nil end
-	if clock - jumpKeysAt > 5 then
+	local hasKeys = GetBindingKey and IsKeyDown
+	if hasKeys and clock - jumpKeysAt > 5 then
 		jumpKeysAt = clock
 		wipe(jumpKeys)
-		local a, b = call(GetBindingKey, "JUMP")
-		if type(a) == "string" then jumpKeys[#jumpKeys + 1] = a:match("[^-]+$") or a end
-		if type(b) == "string" then jumpKeys[#jumpKeys + 1] = b:match("[^-]+$") or b end
+		local res = { pcall(GetBindingKey, "JUMP") }
+		if res[1] then
+			for i = 2, #res do
+				local k = res[i]
+				if type(k) == "string" and k ~= "" then jumpKeys[#jumpKeys + 1] = k:match("[^-]+$") or k end
+			end
+		end
 	end
-	if #jumpKeys == 0 then return nil end
-	for i = 1, #jumpKeys do
-		local ok, down = pcall(IsKeyDown, jumpKeys[i])
-		if ok and down == true then return true end
+	local readable = false
+	if hasKeys and #jumpKeys > 0 then
+		readable = true
+		for i = 1, #jumpKeys do
+			local ok, down = pcall(IsKeyDown, jumpKeys[i])
+			if ok and down == true then return true end
+		end
 	end
+	-- Controller jump buttons: check mapped C_GamePad button state for any PAD*
+	-- binding of JUMP (and PAD1 when Gamepad UI is active without an explicit PAD binding).
+	local GP = C_GamePad
+	if GP and GP.GetDeviceMappedState and GP.ButtonBindingToIndex and (mouse.pad.active or (ns.GamepadUI and ns.GamepadUI())) then
+		local id = (GP.GetActiveDeviceID and call(GP.GetActiveDeviceID)) or (GP.GetCombinedDeviceID and call(GP.GetCombinedDeviceID))
+		local st = id and call(GP.GetDeviceMappedState, id) or call(GP.GetDeviceMappedState)
+		if type(st) == "table" and type(st.buttons) == "table" then
+			readable = true
+			local sawPad = false
+			for i = 1, #jumpKeys do
+				local k = jumpKeys[i]
+				if type(k) == "string" and k:sub(1, 3) == "PAD" then
+					sawPad = true
+					local idx = call(GP.ButtonBindingToIndex, k)
+					if type(idx) == "number" and st.buttons[idx + 1] == true then return true end
+				end
+			end
+			if not sawPad then
+				local idx = call(GP.ButtonBindingToIndex, "PAD1")
+				if type(idx) == "number" and st.buttons[idx + 1] == true then return true end
+			end
+		end
+	end
+	if not readable then return nil end
 	return false
 end
 
@@ -473,8 +668,11 @@ local function touchDown(floor, known)
 end
 
 local function dragging()
+	local leftWorld = IsMouseButtonDown and IsMouseButtonDown("LeftButton") and mouse.leftWorld ~= false
+	local rightDown = IsMouseButtonDown and IsMouseButtonDown("RightButton")
 	return (IsMouselooking and IsMouselooking()
-		or IsMouseButtonDown and (IsMouseButtonDown("LeftButton") or IsMouseButtonDown("RightButton"))) and true or false
+		or leftWorld or rightDown
+		or mouse.pad.looking or mouse.pitchKey) and true or false
 end
 
 local function cameraMoving(zoom)
@@ -511,8 +709,9 @@ local function solveWithHeight(rx, ry, d3, ax, ay, zoom, focal, width, height, y
 	-- ordinary view. The third result is how far apart the two readings lay where both were to be had.
 	local keep = camState.stale and camState.usual or camState.pitch
 	local apart
+	local pivot = Trail.PivotHeight()
 	for _, z in ipairs(side and { side, -side } or h > 0 and { h, -h } or { dz }) do
-		local yaw, pitch, miss = Trail.SolveCamera(rx, ry, ax, ay, zoom, focal, width, height, yaw0, camState.pitch, false, z)
+		local yaw, pitch, miss = Trail.SolveCamera(rx, ry, ax, ay, zoom, focal, width, height, yaw0, camState.pitch, false, z, pivot)
 		if yaw and miss <= 4 then
 			local jump = math.abs(pitch - keep)
 			if best then apart = math.abs(pitch - best.pitch) end
@@ -526,11 +725,12 @@ end
 -- With the pitch held: the yaw, and the height the marker then stands at.
 local function solveHeld(rx, ry, ax, ay, zoom, focal, width, height, yaw0, dz)
 	local yaw, miss
+	local pivot = Trail.PivotHeight()
 	for _ = 1, 2 do
 		local _
-		yaw, _, miss = Trail.SolveCamera(rx, ry, ax, ay, zoom, focal, width, height, yaw or yaw0, camState.pitch, true, dz)
+		yaw, _, miss = Trail.SolveCamera(rx, ry, ax, ay, zoom, focal, width, height, yaw or yaw0, camState.pitch, true, dz, pivot)
 		if not yaw or miss > 4 then return nil end
-		dz = Trail.HeightAt(Trail.Camera(yaw, camState.pitch, zoom, focal, width, height), rx, ry, ay)
+		dz = Trail.HeightAt(Trail.Camera(yaw, camState.pitch, zoom, focal, width, height, pivot), rx, ry, ay)
 		if not dz then return nil end
 	end
 	return { yaw = yaw, pitch = camState.pitch, miss = miss, dz = dz }
@@ -703,7 +903,8 @@ local function tiltContradicted(c, px, py, path, yaw, zoom, focal, width, height
 	end
 	if gc ~= c then return false end
 	local rx, ry = gx - px, gy - py
-	local cam = Trail.Camera(yaw, camState.pitch, zoom, focal, width, height)
+	local pivot = Trail.PivotHeight()
+	local cam = Trail.Camera(yaw, camState.pitch, zoom, focal, width, height, pivot)
 	local sx, sy, depth = Trail.Project(cam, rx, ry, camState.markZ or 0)
 	if not sx or depth < 5 then return false end
 	local top = height - Trail.PIN_INSET
@@ -722,7 +923,7 @@ local function tiltContradicted(c, px, py, path, yaw, zoom, focal, width, height
 			local lo, hi = camState.pitch, LOOK_DOWN
 			for _ = 1, 14 do
 				local mid = (lo + hi) / 2
-				_, y = Trail.Project(Trail.Camera(yaw, mid, zoom, focal, width, height), rx, ry, hz)
+				_, y = Trail.Project(Trail.Camera(yaw, mid, zoom, focal, width, height, pivot), rx, ry, hz)
 				if y and y < top then lo = mid else hi = mid end
 			end
 			return false, hi
@@ -758,35 +959,73 @@ local function trackCamera()
 	local dt = lastTick and now - lastTick or 0
 	lastTick = now
 	local looking = IsMouselooking and IsMouselooking()
+	local pad = mouse.pad
+	local leftWorld = IsMouseButtonDown and IsMouseButtonDown("LeftButton") and mouse.leftWorld ~= false
 	if looking then
 		leftSince = nil
 		camState.turned, camState.offset, camState.moving = false, 0, 0
 		camState.behind = true -- mouselook turns the character to the view: the camera stands behind it
-	elseif IsMouseButtonDown and IsMouseButtonDown("LeftButton") then
+	elseif leftWorld then
 		leftSince = leftSince or now
 		camState.moving = 0
 		if now - leftSince >= LEFT_HOLD then camState.turned, camState.behind = true, false end
+	elseif pad.looking or pad.dragged then
+		leftSince = nil
+		camState.moving = 0
+		local speed = ownSpeed() or 0
+		local twc = tonumber(cvar("GamePadTurnWithCamera"))
+		if twc == nil then twc = 3 end
+		local inCombat = InCombatLockdown and call(InCombatLockdown) and true or false
+		local turnsChar = twc == 2 or speed > 0 or (twc ~= 0 and inCombat)
+		if turnsChar then
+			camState.turned, camState.offset, camState.behind = false, 0, true
+		else
+			-- Standing still with GamePadTurnWithCamera ~= Always: right stick orbits the camera
+			-- independently of character facing. Integrate yaw offset from stick travel.
+			local pdx = pad.dx or 0
+			if math.abs(pdx) > 1e-4 then
+				local inv = cvar("gamepadInvertYaw")
+				inv = inv == "1" or inv == 1 or inv == true
+				local dyaw = pdx * mouse.padYawRate() * (inv and 1 or -1)
+				camState.offset = ((camState.offset or 0) + dyaw + math.pi) % (2 * math.pi) - math.pi
+				camState.behind = false
+			end
+		end
 	else
 		leftSince = nil
+		local speed = ownSpeed() or 0
+		local follow = call(GetCVar, "cameraSmoothStyle")
+		local fnum = not secret(follow) and tonumber(follow) or nil
+		-- Keep the legacy estimate if unavailable; never infer recentering in Never mode or on a secret value.
+		local following = not secret(follow) and fnum ~= 0
 		if camState.turned then
-			local speed = ownSpeed() or 0
-			local follow = call(GetCVar, "cameraSmoothStyle")
-			-- Keep the legacy estimate if unavailable; never infer recentering in Never mode.
-			local following = not secret(follow) and tonumber(follow) ~= 0
 			camState.moving = following and speed > 0 and (camState.moving or 0) + dt or 0
 			if camState.moving >= RECENTER then camState.turned, camState.offset = false, 0 end
+		elseif math.abs(camState.offset or 0) > 0.015 and camState.seenAt ~= lastDraw then
+			-- A non-zero yaw offset left over after the marker went off screen (e.g. a left-drag
+			-- or controller orbit): decay back behind the character as the follow camera recenters.
+			-- Skip decay while strafing/angling left stick under GamePadFaceMovementMaxAngle.
+			local padStrafe = pad.active and pad.mlen > 0.15 and math.abs(pad.mx) > 0.25
+				and (tonumber(cvar("GamePadFaceMovementMaxAngle")) or 0) > 15
+			local padFollow = pad.active and (cvar("GamepadCameraFollowOnStick") == "1" or cvar("GamepadCameraFollowOnStick") == true)
+			if not padStrafe and ((following and (speed > 0 or fnum == 2)) or (padFollow and pad.mlen > 0.1)) and dt > 0 then
+				camState.offset = camState.offset * math.exp(-dt / 0.45)
+				if math.abs(camState.offset) < 0.01 then camState.offset = 0 end
+			end
 		end
 	end
 end
 
 -- No input was observed while painting was paused; restart only the timers.
 local function pauseCameraTracking()
-	leftSince, lastTick, camState.moving, camState.behind = nil, nil, 0, false
+	leftSince, lastTick, camState.moving, camState.behind, camState.clientLooking = nil, nil, 0, false, nil
 	-- A drag that went by unpainted is not reckoned later; what the mouse was
 	-- found to do per unit stays.
-	if mouse.dragged then camState.stale, camState.exact, camState.adrift = true, false, true end
-	mouse.dy, mouse.dragged, mouse.blind, mouse.facing, mouse.pitch = 0, nil, nil, nil, nil
-	for _, s in ipairs({ mouse.turns, mouse.tilts }) do s.x, s.v, s.a, s.idle, s.dirty = 0, 0, 0, 0, nil end
+	if mouse.dragged or mouse.pad.dragged then camState.stale, camState.exact, camState.adrift = true, false, true end
+	mouse.dy, mouse.dragged, mouse.blind, mouse.facing, mouse.pitch, mouse.leftWorld = 0, nil, nil, nil, nil, nil
+	local pad = mouse.pad
+	pad.dx, pad.dy, pad.dragged, pad.stepDx, pad.stepDy, pad.stepDragged, pad.looking, pad.facing = 0, 0, nil, 0, 0, nil, false, nil
+	for _, s in ipairs({ mouse.turns, mouse.tilts, pad.turns, pad.tilts }) do s.x, s.v, s.a, s.idle, s.dirty = 0, 0, 0, 0, nil end
 end
 
 local function reckoned(zoom, measured)
@@ -909,9 +1148,16 @@ local function unmeasured(c, px, py, path, zoom, focal, width, height, dt, mouse
 	-- A drag no marker measured: the pitch follows the mouse where its
 	-- travel is known. Where it is not, the camera may have been tilted, and
 	-- the next usable marker measures the pitch afresh instead of holding it.
+	local pad = mouse.pad
+	local padDrag = pad.stepDragged
+	local anyDrag = dragged or padDrag or dragging()
 	local followed = false
-	if dragged or dragging() then
-		followed = dragged and not blind and reckonTilt(mouseDy)
+	if anyDrag then
+		local canMouse = dragged and not blind
+		local canPad = padDrag and not mouse.pitchKey
+		if (canMouse or canPad) and not (dragged and blind) and not mouse.pitchKey then
+			followed = reckonTilt(canMouse and mouseDy or 0, canPad and pad.stepDy or 0)
+		end
 		if not followed then camState.stale, camState.adrift = true, true end
 		camState.exact = false
 	end
@@ -930,7 +1176,7 @@ local function unmeasured(c, px, py, path, zoom, focal, width, height, dt, mouse
 	-- is over, such a tilt is given up for that of the last ordinary view (camState.usual). Not where a
 	-- pinned marker still says the view is turned up, or stands over the top of a view held steeper than
 	-- the ordinary one (which bears a steep tilt out), nor where the tilt is exactly known.
-	local held = dragged or dragging()
+	local held = anyDrag
 	if not pin and pinWhy ~= UP and not held and camState.stale and not camState.exact then
 		local far = camState.pitch - camState.usual
 		local overTop = far > 0 and pinned.off and pinned.clamped and pinned.y and pinned.y >= height - Trail.PIN_INSET - 2
@@ -943,7 +1189,7 @@ local function unmeasured(c, px, py, path, zoom, focal, width, height, dt, mouse
 	if pin then
 		-- The next marker in view measures the tilt afresh: this one is near, not exact.
 		camState.pitch, camState.stale, camState.reckoned, camState.adrift = pin, true, false, false
-		if not (dragged or dragging()) then camState.steady = pin end
+		if not anyDrag then camState.steady = pin end
 		camState.lost, camState.lostAt = false, nil
 		camState.anchor, camState.strayed = "the pinned marker", 0
 		if yaw then pitch = pin end
@@ -1495,9 +1741,17 @@ local function drawCamera(width, height, ax, ay, d3, used, markerWhy)
 		end
 	elseif fromWhy == SETTLING then
 		-- The pin has moved and its marker has yet to follow: the camera as it
-		-- was, turned on by the facing and tilted on by the mouse meanwhile.
-		if (dragged or dragging()) and not (dragged and not blind and reckonTilt(mouseDy)) then camState.stale, camState.adrift = true, true end
-		if dragged or dragging() then camState.exact = false end
+		-- was, turned on by the facing and tilted on by the mouse or gamepad meanwhile.
+		local padDrag = mouse.pad.stepDragged
+		local anyDrag = dragged or padDrag or dragging()
+		if anyDrag then
+			local canMouse = dragged and not blind
+			local canPad = padDrag and not mouse.pitchKey
+			local ok = (canMouse or canPad) and not (dragged and blind) and not mouse.pitchKey
+				and reckonTilt(canMouse and mouseDy or 0, canPad and mouse.pad.stepDy or 0)
+			if not ok then camState.stale, camState.adrift = true, true end
+			camState.exact = false
+		end
 		yaw = (reckoned(zoom, true)) or camState.yaw
 		pitch, dz, d2, miss = camState.pitch, 0, 1, nil
 		camState.source = "the camera as it was (" .. SETTLING .. ")"
@@ -1534,7 +1788,7 @@ local function drawCamera(width, height, ax, ay, d3, used, markerWhy)
 	camState.loose = loose
 	-- (The tilt goes flat as the trail shortens, and is the one read again the moment something reads it.)
 	if camState.adrift and pitch > camState.flatView then pitch = pitch + (camState.flatView - pitch) * loose end
-	local cam = Trail.Camera(yaw, pitch, zoom, focal, width, height)
+	local cam = Trail.Camera(yaw, pitch, zoom, focal, width, height, Trail.PivotHeight())
 	camState.cam = cam
 	-- A raised trail is never drawn above the camera's own height: from a
 	-- camera low on the ground it would hang in a view turned up at the sky.
@@ -1705,7 +1959,7 @@ function Render.Probe()
 	if seen and pinned.own and camState.behind and facing and type(camState.gx) == "number" and camState.seenAt == lastDraw and gr then
 		local c, px, py = playerPosition()
 		local zoom = GetCameraZoom and GetCameraZoom() or 0
-		local back, camZ = zoom * math.cos(camState.pitch), Trail.PIVOT + zoom * math.sin(camState.pitch)
+		local back, camZ = zoom * math.cos(camState.pitch), Trail.PivotHeight() + zoom * math.sin(camState.pitch)
 		local cx, cy = px - back * math.cos(facing), py - back * math.sin(facing)
 		local rx, ry = camState.gx - cx, camState.gy - cy
 		local round = (facing - math.atan2(ry, rx) + math.pi) % (2 * math.pi) - math.pi
@@ -1751,6 +2005,9 @@ function Render.Probe()
 		pinNear = pinned.off and pinLaw.tooNear or false,
 		exact = camState.exact and true or false,
 		scale = scale, scaleUsed = gr and Trail.Focal(fov(), gr:GetHeight() or 0) or nil,
+		pivot = Trail.PivotHeight(),
+		gamepad = mouse.pad.active and true or false,
+		padTilt = mouse.pad.active and mouse.padTiltRate() or nil,
 	}
 end
 
@@ -1951,18 +2208,21 @@ function Render.Why()
 	if not Render.Settled() then return "waiting after a loading screen" end
 	return why
 end
-local FRAME_INTERVAL = 1 / 40 -- retain the accepted painter's update ceiling
+local FRAME_INTERVAL = 1 / 40 -- 40 Hz ceiling when stationary; every display frame while camera or player moves
 local drawElapsed = 0
 local function tick(_, elapsed)
 	clock = clock + elapsed
 	camState.world = true
-	trackMouse()
+	trackMouse(elapsed)
 	trackAir(elapsed)
 	if recording then recordSample() end
 	groundPhase = groundPhase + elapsed * (style and style.flow or 0)
 	drawElapsed = drawElapsed + elapsed
-	if drawElapsed < FRAME_INTERVAL then return end
-	drawElapsed = drawElapsed % FRAME_INTERVAL
+	local zoom = GetCameraZoom and GetCameraZoom()
+	local zoomMoved = zoom ~= nil and camState.zoom ~= nil and zoom ~= camState.zoom
+	local activeMotion = dragging() or travelling() or zoomMoved or #fades > 0 or inAt ~= nil or (mouse.pad.mlen or 0) > 0.05
+	if not activeMotion and drawElapsed < FRAME_INTERVAL then return end
+	drawElapsed = activeMotion and 0 or (drawElapsed % FRAME_INTERVAL)
 	drawGround()
 end
 local function ensureGround()

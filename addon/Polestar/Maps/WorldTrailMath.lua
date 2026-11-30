@@ -169,9 +169,35 @@ function Trail.DistanceFade(yards, length, amount)
 	return 1 - (amount or 0) * u ^ 0.8
 end
 
-Trail.PIVOT = 1.8 -- yards above the feet the camera turns about
+Trail.PIVOT = 1.8 -- yards above the feet the camera turns about (default human/standing)
 Trail.CAMERA_FLOOR = 0.3 -- yards above the feet the camera stays when the view is turned up
 Trail.pivotInPlace = false -- the game's Smart Pivot setting, as the painter last read it
+
+local RACE_PIVOT = {
+	Gnome = 1.25, Goblin = 1.25, Vulpera = 1.25, Mechagnome = 1.25,
+	Dwarf = 1.55, DarkIronDwarf = 1.55, Scourge = 1.65, BloodElf = 1.7,
+	Tauren = 2.35, HighmountainTauren = 2.35, Draenei = 2.1, LightforgedDraenei = 2.1,
+	NightElf = 2.0, Troll = 2.0, ZandalariTroll = 2.05, Worgen = 2.0, KulTiran = 2.05,
+}
+
+-- Camera pivot height above the character's feet, adjusted for race, swimming and
+-- mounts. Returns Trail.PIVOT when the client does not expose race/mount state.
+function Trail.PivotHeight()
+	local h = Trail.PIVOT
+	if UnitRace then
+		local ok, _, file = pcall(UnitRace, "player")
+		if ok and type(file) == "string" and RACE_PIVOT[file] then h = RACE_PIVOT[file] end
+	end
+	if IsSwimming then
+		local ok, swimming = pcall(IsSwimming)
+		if ok and swimming then return 1.1 end
+	end
+	if IsMounted then
+		local ok, mounted = pcall(IsMounted)
+		if ok and mounted then h = h + 0.85 end
+	end
+	return h
+end
 
 -- Pixels per unit of tan(angle) for a screen width x height: cameraFov is
 -- read as the angle from corner to corner of a 16:9 screen, the view widening
@@ -311,10 +337,10 @@ end
 -- Yaw and pitch putting the point (gx, gy, gz) at screen (ax, ay), from a
 -- starting guess; with pitchFixed only the yaw moves. gz defaults to 0. Returns yaw, pitch and
 -- the miss in pixels, or nil when it cannot be solved.
-function Trail.SolveCamera(gx, gy, ax, ay, zoom, focal, width, height, yaw, pitch, pitchFixed, gz)
+function Trail.SolveCamera(gx, gy, ax, ay, zoom, focal, width, height, yaw, pitch, pitchFixed, gz, pivot)
 	local h = 1e-4
 	local function miss(a, b)
-		local sx, sy = Trail.Project(Trail.Camera(a, b, zoom, focal, width, height), gx, gy, gz or 0)
+		local sx, sy = Trail.Project(Trail.Camera(a, b, zoom, focal, width, height, pivot), gx, gy, gz or 0)
 		if not sx then return nil end
 		return sx - ax, sy - ay
 	end
