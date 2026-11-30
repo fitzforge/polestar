@@ -2598,6 +2598,17 @@ local function countColumn(row, goal, info)
 	row.psSkinCount, row.psSkinCountInset = own.count, right
 end
 
+-- A profession guide's skill line heads the window: its name and rank in the step title's size and weight.
+on("guideMeter", function(f, info)
+	if not (info and info.kind == "skill" and not info.pair and rawget(f, "Name") and rawget(f, "Value")) then return end
+	local _, goalSize, flags = probe("goal")
+	local path = semibold() or (f.Name:GetFont())
+	if not (path and goalSize) then return end
+	local size = math.floor((goalSize + TITLE_UP) * Core.scale("titleSize") + 0.5)
+	f.Name:SetFont(path, size, flags)
+	f.Value:SetFont(path, size, flags)
+end)
+
 on("guideRow", function(row, goal, info)
 	if not (row.Text and goal and info) then return end
 	goalRow(row, goal, info)
@@ -3075,6 +3086,17 @@ local function rail(parts)
 		return
 	end
 	layer:Show()
+	-- The regions that head the card (Polestar's PlacedRegions, third field: a profession guide's skill line) stand
+	-- out of the card's inset, their glyph on the rail's column: the window's heading, not a step's line.
+	for _, p in ipairs(G and G.PlacedRegions and G.PlacedRegions() or {}) do
+		local f, pt, rel, rp, x, y = p[2], p[2]:GetPoint(1)
+		local glyph = p[3] and rawget(f, "Glyph")
+		if glyph and pt and x == 0 then
+			local gl, cl = glyph:GetLeft(), parent:GetLeft()
+			local out = gl and cl and (gl + glyph:GetWidth() / 2) - (cl - CARD_X + RAIL) or 28
+			f:SetPoint(pt, rel, rp, -math.max(0, math.floor(out + 0.5)), y)
+		end
+	end
 	local last = parts.last
 	local past = (last and last:IsShown()) and lastLines(last, head or person) or {}
 	if not layer.pasts then layer.pasts = {} end

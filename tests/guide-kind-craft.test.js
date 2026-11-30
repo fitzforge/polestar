@@ -1191,7 +1191,7 @@ emit({ words = slot.Label:IsShown(), icon = slot.Icon:GetTexture(), tip = GameTo
 	assert.equal(none.icon, none.glyph, 'the anvil is the last resort');
 });
 
-test('Atlas: the rail\'s node goes on the step\'s title row where the header steps aside, the row in the title\'s size, in compact mode too', () => {
+test('Atlas: the rail\'s node goes on the step\'s title row where the header steps aside, the row in the title\'s size; the skill line heads the window out of the card\'s inset, in the title\'s size; in compact mode too', () => {
 	const atlas = ['Polestar', { name: 'Polestar_Skins', files: ['Layouts/Atlas/Atlas.lua'] }];
 	for (const [name, setup] of [['Atlas', 'Polestar.Set("ui.layout", "atlas")'], ['Atlas compact', 'Polestar.Set("ui.layout", "atlas"); Polestar.Set("ui.compact", true)']]) {
 		const out = runAddon({ stubs: ['stub_world.lua'], addons: atlas, script: script(setup, `
@@ -1208,7 +1208,10 @@ end
 local other = GF.RegionFrame("get").List[2]
 local _, size = head.Text:GetFont()
 local otherSize = other and other:IsShown() and select(2, other.Text:GetFont()) or 0
-emit({ head = head == GF.RegionFrame("get").List[1], person = GF.parts.person:IsShown(), node = node, bigger = size > otherSize })`) }).emitted[0];
-		assert.deepEqual(out, { head: true, person: false, node: true, bigger: true }, name);
+local meter = GF.RegionFrame("meter")
+local _, nameSize = meter.Name:GetFont()
+emit({ head = head == GF.RegionFrame("get").List[1], person = GF.parts.person:IsShown(), node = node, bigger = size > otherSize,
+	meterOut = select(4, meter:GetPoint(1)) < 0, meterTitle = nameSize == size })`) }).emitted[0];
+		assert.deepEqual(out, { head: true, person: false, node: true, bigger: true, meterOut: true, meterTitle: true }, name);
 	}
 });
