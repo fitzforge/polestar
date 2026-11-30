@@ -661,7 +661,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- per skill (the areas region's `m.rows`); only while a skill's kinds are not known yet is it one row in the step's
 	-- title words (`m.goals`: both goal views), counting each skill on a line of its own, "31/50" over "20/50", a count
 	-- met in the success colour while the other is still to go, both met the whole column.
-	function GF.PaintGatherRow(r, gv, m)
+	function GF.PaintGatherRow(r, gv, m, title)
 		local icon = m.item and C().ItemIcon and C().ItemIcon(m.item) or nil
 		local g = GF.SkillRowGoal(r, gv, icon, m.title)
 		if m.goals and #m.goals > 1 then
@@ -676,7 +676,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			g.countText = table.concat(parts, "\n")
 			g.countFull = all or nil
 		end
-		GF.PaintGoalRow(r, g, true)
+		GF.PaintGoalRow(r, g, true, title)
 		local facts, hint = GF.SpellWhere(m.where)
 		r.psWhereTip = hint
 		if facts and not r.Sub:IsShown() then
@@ -703,7 +703,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			-- A skill-only step's row (KindCraft's skillRow): the step's action, "Mine Copper and Tin until 125  20/125",
 			-- wearing what it yields (GF.PaintGatherRow); no Open button.
 			if m.skill then
-				GF.PaintGatherRow(r, m.skill, m)
+				GF.PaintGatherRow(r, m.skill, m, true)
 				r.psOpenOn = false
 				return
 			end
@@ -721,7 +721,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			g.countText = m.moveOn and format("%d/%d", min(m.rank or 0, m.moveOn), m.moveOn) or nil
 			g.countFull = m.done or (m.moveOn and (m.rank or 0) >= m.moveOn) or nil
 			-- The row wears the recipe's icon (its item's, else its spell's) and hovers as it: GF.GoalIcon, GF.RecipeSpell.
-			GF.PaintGoalRow(r, g, not m.done)
+			GF.PaintGoalRow(r, g, not m.done, true)
 			-- About how many crafts the skill still takes to the move-on (whatever made its points so far), then
 			-- "M made" once the recipe's casts were counted; before the skill is learned, that it comes first.
 			local sub
@@ -1364,7 +1364,8 @@ ns.UI.GuideFrame.Part(function(GF)
 				g.text = format(L["Get %s"], e.name)
 				g.subject, g.subjectKind, g.item = e.name, "item", e.item
 				g.progress = { cur = e.have, max = e.need, kind = "count" }
-				GF.PaintGoalRow(r, g, not e.done)
+				-- The first item's row is the step's title (GF.TitleRow).
+				GF.PaintGoalRow(r, g, not e.done, #list == 0)
 				r.psIndent = 0
 				list[#list + 1] = r
 				if lone then
@@ -1516,7 +1517,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			local hg = head.psGoal
 			if type(hg) ~= "table" or hg.psKind ~= "choice" then hg = { psKind = "choice" } end
 			hg.t, hg.status, hg.text = "task", picked and "done" or "active", m.title or ""
-			GF.PaintGoalRow(head, hg, not picked)
+			GF.PaintGoalRow(head, hg, not picked, true)
 			noRadio(head)
 			head.Sub:SetShown(false)
 			head.psIndent = 0
@@ -1611,7 +1612,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			local r = f.Goal
 			if rows then
 				local first, second = rows[1].goal, rows[2].goal
-				GF.PaintGatherRow(r, first, { title = rows[1].title, item = rows[1].item, where = m.where })
+				GF.PaintGatherRow(r, first, { title = rows[1].title, item = rows[1].item, where = m.where }, true)
 				r.psIndent, r.psSubs, r.psSubTip = 0, nil, nil
 				list[1] = r
 				r = f.Goal2
@@ -1619,7 +1620,7 @@ ns.UI.GuideFrame.Part(function(GF)
 				r:Show()
 			else
 				f.Goal2:Hide()
-				GF.PaintGatherRow(r, m.goal, m)
+				GF.PaintGatherRow(r, m.goal, m, true)
 			end
 			-- With no area safe yet, from which level one is: under the last action row, over the areas.
 			if areas.safeFrom or areas.skillFrom then
@@ -1745,7 +1746,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			-- skill line above says the skill (GF.SkillRowGoal's `text`, as a gathering step's action row). Untitled: the
 			-- skill goal.
 			local text = m.title or (L["Raise"] .. " " .. tostring(m.skill) .. " " .. format(L["to %d"], m.level))
-			GF.PaintGoalRow(r, GF.SkillRowGoal(r, m.goal, C().SpellIcon and C().SpellIcon(DE_SPELL), text), true)
+			GF.PaintGoalRow(r, GF.SkillRowGoal(r, m.goal, C().SpellIcon and C().SpellIcon(DE_SPELL), text), true, true)
 			local choices = not compact and #m.ways > 1
 			-- Where the spell is (the title's " · " rest) goes in the row's tooltip (GF.SpellWhere: the hint; any facts
 			-- before it stay on the line under it); compact: how many greens the bags hold.

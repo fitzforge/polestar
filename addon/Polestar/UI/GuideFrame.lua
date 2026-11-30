@@ -1243,7 +1243,15 @@ GF.Part(function(GF)
 	-- A region's goal row (GF.NewGoalRow) painted as the goals area paints one:
 	-- its goal view (a step's own, or one with the same fields), `current` the
 	-- arrow's target. The party, escort and finder lines are the step's rows' to say.
-	function GF.PaintGoalRow(r, goal, current)
+	-- `title`: the row is the step's title, its action, where the step's header steps aside (a profession guide's
+	-- head row: GF.TitleRow); a skin's guideRow reads it as info.title.
+	function GF.PaintGoalRow(r, goal, current, title)
+		local info = r.psRowInfo
+		if not info then
+			info = {}
+			r.psRowInfo = info
+		end
+		info.title = title and true or nil
 		paintRow(r, goal, false, false, current, true, true, true, nil, nil, nil, true)
 	end
 

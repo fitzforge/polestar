@@ -10183,6 +10183,10 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   GF.RegionOverride(view, kind) -> { id, ... } | nil   -- a part taking the card for any kind
                                                       -- (the docked dungeon tracker: { "tracker" })
   GF.RegionsFor(view, kind) = (GF.RegionOverride and GF.RegionOverride(view, kind)) or GF.REGIONS[kind]
+  GF.REGIONS_TOP = { profession = { meter = true } }  -- regions that head the card, over the steps before
+  GF.TitleRow() -> row | nil  -- the step's title row where its header steps aside: the first region's head
+                              -- row, painted with GF.PaintGoalRow(r, goal, current, title) (a skin's guideRow
+                              -- reads info.title; Atlas puts its rail node on it)
   GF.RegisterRegion(id, {
     build  = function(parent) -> frame,                -- once; frames per window (live + settings copy)
     model  = function(view, kind) -> model | nil,      -- nil: the region is left out (and its height)

@@ -81,6 +81,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- Measure and place the card's parts; the goals area's own height is left
 	-- to fitGoals (its contents, within the cap). -> the card's height without
 	-- the goals area
+	local TIP_IN = 16
 	local function layoutCard(width)
 		local tipOpen = GF.TipOpen()
 		local y = 0
@@ -111,6 +112,8 @@ ns.UI.GuideFrame.Part(function(GF)
 				y = y + oh
 			end
 		end
+		-- The regions that head the card (GF.REGIONS_TOP: a profession guide's skill line), over the steps before.
+		y = GF.LayoutRegions(width, y, true)
 		-- A profession guide's skill-range heading over the step (fillCard).
 		local sec = card.Section
 		if sec:IsShown() then
@@ -205,7 +208,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		if tip:IsShown() then
 			-- A profession guide's tip is always open (UI/GuideFrame.lua).
 			local open = tipOpen or tip.psLine and true or false
-			tip.Text:SetWidth(cw - 18)
+			-- A profession guide's tip is part of the step's task: in by the areas' indent (TIP_IN), under the title row.
+			local tipIn = tip.psLine and TIP_IN or 0
+			tip.Text:SetWidth(cw - 18 - tipIn)
 			-- Folded, the note's first line and its caution lines ("Careful: …"), each one line, with the
 			-- room they take: a line break used to draw lines past the one line the tip made room for, over
 			-- the rows under it ("Next step"). Opened, all of it.
@@ -233,7 +238,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			local pic = open and tip.psImage or nil
 			if pic then
 				local aspect = (pic.w and pic.h) and pic.w / pic.h or PICTURE_ASPECT
-				local iw = max(1, width - TEXT_X - PAD)
+				local iw = max(1, width - TEXT_X - PAD - tipIn)
 				local ih = iw / aspect
 				if ih > PICTURE_MAX_H then ih, iw = PICTURE_MAX_H, PICTURE_MAX_H * aspect end
 				iw, ih = floor(iw + 0.5), floor(ih + 0.5)
@@ -248,7 +253,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			tip:SetHeight(h)
 			if not claimed("tip", tip, width, h) then
 				tip:ClearAllPoints()
-				tip:SetPoint("TOPLEFT", goals, "BOTTOMLEFT", 0, -gap)
+				tip:SetPoint("TOPLEFT", goals, "BOTTOMLEFT", tipIn, -gap)
 				tip:SetPoint("TOPRIGHT", goals, "BOTTOMRIGHT", 0, -gap)
 				y = y + gap + h
 				below = tip

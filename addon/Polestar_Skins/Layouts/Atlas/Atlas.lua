@@ -2518,6 +2518,8 @@ local function goalRow(row, goal, info)
 	local path, size, flags = row.Text:GetFont()
 	if live and path and size then
 		own._font = { path, size, flags }
+		-- The step's title row (Polestar's info.title: a profession guide's task): the step title's size.
+		if info.title then size = math.floor((size + TITLE_UP) * Core.scale("titleSize") + 0.5) end
 		own._set = { semibold() or path, size }
 		row.Text:SetFont(own._set[1], size, flags)
 	end
@@ -2874,13 +2876,13 @@ local function lastLines(last, person)
 	-- Out of compact mode they stand LAST_DOWN lower, into the room over the
 	-- title: their text as clear of the bars as of the title.
 	local up = compact() and 0 or -LAST_DOWN
-	-- A guide kind's regions over the step's header (UI/GuideFrameRegions.lua): the rows go over the first; those
-	-- under the step (the hand-in trip's next-run choice) leave the header the top.
+	-- A guide kind's regions stand over the step's header (UI/GuideFrameRegions.lua): the rows go over the first,
+	-- under those that head the card (the 4th field: a profession guide's skill line); those under the step (3rd:
+	-- the hand-in trip's next-run choice) leave the header the top.
 	local G = frame()
-	local placed = G and G.PlacedRegions and G.PlacedRegions()
 	local top = person
-	for _, p in ipairs(placed or {}) do
-		if not p[3] then top = p[2] break end
+	for _, p in ipairs(G and G.PlacedRegions and G.PlacedRegions() or {}) do
+		if not p[3] and not p[4] then top = p[2]; break end
 	end
 	last:SetPoint("BOTTOMLEFT", top, "TOPLEFT", -(CARD_X - UP_X), up)
 	last:SetPoint("BOTTOMRIGHT", top, "TOPRIGHT", 0, up)
@@ -3062,7 +3064,10 @@ local function rail(parts)
 	local layer = own.rail
 	layer:SetFrameLevel(window:GetFrameLevel() + 8)
 	local parent = person and person:GetParent()
-	if not (onRail() and person and person:IsShown() and parent and parent:IsShown() and person.Name) then
+	-- With the step's header aside, its title row (a profession guide's task, Polestar's GF.TitleRow) takes the node.
+	local G = frame()
+	local head = person and not person:IsShown() and G and G.TitleRow and G.TitleRow() or nil
+	if not (onRail() and person and (head or person:IsShown()) and parent and parent:IsShown() and person.Name) then
 		layer:Hide()
 		railMark(person, nil)
 		for _, r in ipairs(upRows(parts.upnext)) do numColumn(r, false) end
@@ -3071,7 +3076,7 @@ local function rail(parts)
 	end
 	layer:Show()
 	local last = parts.last
-	local past = (last and last:IsShown()) and lastLines(last, person) or {}
+	local past = (last and last:IsShown()) and lastLines(last, head or person) or {}
 	if not layer.pasts then layer.pasts = {} end
 	local top
 	for i = 1, math.max(#past, #layer.pasts) do
@@ -3088,9 +3093,17 @@ local function rail(parts)
 	end
 	local cn = node(layer, "cur", layer)
 	paintNode(cn, true, 1)
-	local titleTop = stores[person] and stores[person].titleTop or TITLE_PAD
-	placeNode(cn, person, "TOPLEFT", RAIL - CARD_X, -(titleTop + person.Name:GetStringHeight() / 2))
-	railMark(person, cn)
+	if head then
+		-- On the title row's text, its middle; the rail's x from the card's left (the row may be set in).
+		local tl, rl = head.Text:GetLeft(), parent:GetLeft()
+		placeNode(cn, head.Text, "LEFT", tl and rl and RAIL - CARD_X - (tl - rl) or RAIL - CARD_X - 30, 0)
+		cn.psAimed = false
+		railMark(person, nil)
+	else
+		local titleTop = stores[person] and stores[person].titleTop or TITLE_PAD
+		placeNode(cn, person, "TOPLEFT", RAIL - CARD_X, -(titleTop + person.Name:GetStringHeight() / 2))
+		railMark(person, cn)
+	end
 	local bottom = cn.disc
 	-- "rail": the Journey's legs as nodes between the step and Up next.
 	local jf
