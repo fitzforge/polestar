@@ -304,8 +304,8 @@ check("skin moonlit", Theme.RegisterSkin("moonlit", {
 		actionButton = function(button, kind, parts, hover)
 			moonline(button, "moon", hover and "accent" or "accent2", hover and 1 or 0.45, true)
 		end,
-		-- The dungeon tracker's parts, at each of its layouts: "loot", "quests",
-		-- "bosses". Answer true to place one yourself (a layout's cards do);
+		-- The dungeon tracker's parts, at each of its layouts: "loot" and
+		-- "quests". Answer true to place one yourself (a layout's cards do);
 		-- Moonlit leaves them in the tracker and draws its line over the loot.
 		-- A newer hook (0.4.4): offered only where Polestar has it, so an older
 		-- Polestar still takes the skin.

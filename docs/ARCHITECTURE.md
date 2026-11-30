@@ -10230,9 +10230,8 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   turnin   = { quest, title, repeatable, items = { { item, count } }, rep, npc, map, ready }
   more     = { { quest, title, rep, once, progress = { cur, max }, from, current, step, goalIndex }, covers = { goal index, ... } }
   brief    = { key, name, art }      ready = { level, floor }      -- ready: only below the dungeon's floor
-  tracker  = { key, name, bossesDone, bossesTotal, elapsed, loot = { { item, boss, quest, how, until } },
+  tracker  = { key, name, loot = { { item, boss, quest, how, until } },
                quests = { { id, title, done, objectives = { { text, cur, max, done, boss, pending } } } },
-               bosses = { { order, name, npc, state = "dead"|"next"|"ahead", role, ties = { { how, item, quest } } } },
                use = { { item, quest } } }
   ```
 
@@ -10266,17 +10265,17 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   with the key owned the page says nothing to pick up.
 - **The dungeon run and its tracker** (`Dungeons/Run.lua`, `UI/DungeonTracker.lua`;
   design in docs/DESIGN.md, "The Dungeon Tracker"): inside a party or raid instance
-  with a Dungeons page, `Dungeons.Run` checks bosses off (ENCOUNTER_END won, by
+  with a Dungeons page, `Dungeons.Run` notes the bosses that die (ENCOUNTER_END won, by
   `encounter`; UNIT_DIED in the combat log for a boss without one, listened to only
   then), keeps them per character for the run (`CharState().dungeonRun`, a new run of
   Maps' instance tracker starts over) and raises loot reminders for a dead boss's
   `item` ties to quests still short of the item (`starts` ties: a quest neither done
   nor held), gone at the item's count, after `Run.LOOT_SECONDS` (180) or at the next
   ENCOUNTER_START; `Run.Model()` is the `tracker` model (nil while no quest here is
-  held, unless `trackers.dungeon.bossesAlone`). The tracker floats
+  held and no loot reminder waits: no boss list, no tracker without quest information). The tracker floats
   (`PolestarDungeonTracker`, `Maps.CompactFrame`, `UI.Trackers` kind `dungeon`) unless
   the guide window is shown, which takes it as the region `tracker` through
-  `GF.RegionOverride` for every guide kind. Its parts `loot`, `quests` and `bosses`
+  `GF.RegionOverride` for every guide kind. Its parts `loot` and `quests`
   are offered to `trackerPlace` (Atlas's cards: Polestar_Skins/Layouts/Atlas/AtlasDungeon.lua,
   handed Atlas's registry through `S.atlasParts`). A height change in a fight waits for
   its end. `UI.DungeonTracker.UseItem()` hands the run's quest item (a held quest's

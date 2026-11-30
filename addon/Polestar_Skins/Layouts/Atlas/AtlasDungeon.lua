@@ -1,6 +1,6 @@
 -- Atlas's dungeon parts (docs/DESIGN.md, "The Dungeon Tracker";
--- Polestar/UI/DungeonTracker.lua): the floating dungeon tracker's loot, quests
--- and bosses as three stacked cards, with no head of the tracker's over them
+-- Polestar/UI/DungeonTracker.lua): the floating dungeon tracker's loot and
+-- quests as two stacked cards, with no head of the tracker's over them
 -- (their headings say what it would; the tracker's frame shrinks to the cards'
 -- anchor and the cards move it). Loaded before Atlas.lua, which hands each part
 -- in S.atlasParts its hook registry, its leave list and its Core.
@@ -15,14 +15,14 @@ S.atlasParts[#S.atlasParts + 1] = function(on, onLeave, Core)
 	local tr = Core.tr
 
 	---------------------------------------------------------------------------
-	-- The floating tracker: three cards under its head
+	-- The floating tracker: two cards under its head
 	---------------------------------------------------------------------------
 
 	local holders = setmetatable({}, { __mode = "k" }) -- tracker frame -> { holder, cards = { name -> card } }
 	local flat = setmetatable({}, { __mode = "k" }) -- the tracker's own amber cards, flattened into their Atlas card
 	local HEAD_H = 24
 	local GAP = 6
-	local ORDER = { loot = 1, quests = 2, bosses = 3 }
+	local ORDER = { loot = 1, quests = 2 }
 
 	local function holderOf(tracker)
 		local h = holders[tracker]
@@ -77,13 +77,13 @@ S.atlasParts[#S.atlasParts + 1] = function(on, onLeave, Core)
 
 	-- The room a section keeps over its rows for its own heading (UI/DungeonTracker.lua's
 	-- layout): the card's heading stands there instead.
-	local OWN_HEAD = { loot = 0, quests = 24, bosses = 28 }
+	local OWN_HEAD = { loot = 0, quests = 24 }
 
 	-- Lays the cards out in order, each the height its section asked.
 	local function stackCards(h)
 		anchorHolder(h)
 		local y = 0
-		for _, name in ipairs({ "loot", "quests", "bosses" }) do
+		for _, name in ipairs({ "loot", "quests" }) do
 			local c, part = h.cards[name], h.placed[name]
 			if c and part and part:IsShown() then
 				local up = HEAD_H - OWN_HEAD[name]
@@ -144,9 +144,6 @@ S.atlasParts[#S.atlasParts + 1] = function(on, onLeave, Core)
 		if name == "quests" then
 			c.Head:SetText(Core.upper(string.format(tr(HEADS.quests or "%s"), m.name or "")))
 			c.Right:SetText(right and right:GetText() or "")
-		elseif name == "bosses" then
-			c.Head:SetText(Core.upper(tr(HEADS.bosses or "")))
-			c.Right:SetText(string.format("%d / %d", m.bossesDone or 0, m.bossesTotal or 0) .. (m.elapsed and P.Maps and (" \194\183 " .. P.Maps.FormatTime(m.elapsed)) or ""))
 		else
 			c.Head:SetText(Core.upper(tr(HEADS.loot or "")))
 			c.Right:SetText("")

@@ -1,19 +1,19 @@
 -- The dungeon tracker (docs/DESIGN.md, "The Dungeon Tracker"): inside a
--- dungeon or raid where the character holds quests for it, what is left for
--- those quests, the bosses in kill order with the ones dead checked off, and
--- "Loot <item> from <boss>" when a boss that died dropped something a quest
--- still needs. Its model: Dungeons.Run.Model() (Dungeons/Run.lua).
+-- dungeon or raid, while the character holds quests for it or a boss that
+-- died dropped something for a quest ("Loot <item> from <boss>"), what is
+-- left for those quests and what to loot. Nothing for a quest here, no
+-- tracker. Its model: Dungeons.Run.Model() (Dungeons/Run.lua).
 --
 -- It floats (PolestarDungeonTracker, one of UI/Trackers.lua's panels, kind
 -- "dungeon": trackers.dungeon.enabled, scale, width, opacity, type sizes,
--- ground, combat show/fade/hide, bossesAlone, its place) whatever guide is
+-- ground, combat show/fade/hide, its place) whatever guide is
 -- open, and even while the guide window waits out the dungeon (ui.instance
 -- "hide"). With the guide window shown there, it docks into the window
 -- instead (the region "tracker", GF.RegionOverride, every guide kind): never
 -- two copies. In a fight its counts keep updating; a change of its height
 -- waits for the fight's end, so it never jumps mid-pull.
 --
--- Its three parts (loot, quests, bosses) are each a frame a layout may place
+-- Its two parts (loot, quests) are each a frame a layout may place
 -- itself (Skin API 2, trackerPlace(name, frame, width, height); Atlas's cards:
 -- Polestar_Skins/Layouts/Atlas/AtlasDungeon.lua), floating and docked alike.
 --
@@ -33,21 +33,14 @@ local DT = {}
 UI.DungeonTracker = DT
 
 local DOT = " \194\183 "
-local LINE, TITLE, BOSS, HEAD = 18, 21, 20, 30
-local BOSS_ROWS = 10 -- a raid's list: this many rows round the next boss
+local LINE, TITLE, HEAD = 18, 21, 30
 
 local function TR() return UI.Trackers end
 local function col(token, text) return "|c" .. Theme.Hex(token) .. tostring(text) .. "|r" end
 local function inCombat() local C = ns.Compat; return C and C.InCombat and C.InCombat() or false end
 local function hook(row, item, info) Theme.SkinHook("guideKindRow", row, item, info) end
--- The run's time ("18:42"), as the instance tracker writes it; "" without Maps.
-local function clock(s) local M = ns.Maps; return M and M.FormatTime and M.FormatTime(s) or "" end
--- "2 / 8 bosses · 18:42"
-local function bossLine(m, fmt)
-	return format(fmt, m.bossesDone or 0, m.bossesTotal or 0) .. (m.elapsed and (DOT .. clock(m.elapsed)) or "")
-end
 
--- Whether the tracker's own head (the dungeon's name, its count and time) shows. Floating, always; docked in
+-- Whether the tracker's own head (the dungeon's name) shows. Floating, always; docked in
 -- the guide window, unless the guide open is this very dungeon's (its pick-up guide, a dungeon guide): the
 -- window's tab names it then. With any other guide open (a leveling guide, a profession) the list is the
 -- run's and the head says which dungeon it is.
@@ -68,42 +61,26 @@ local function section(parent)
 	return s
 end
 
--- A pooled line of section s: glyph, order number, text, right text with its
--- glyph, the amber dot, the next boss's bar and wash, a chip.
+-- A pooled line of section s: glyph, text, right text, the amber dot, a chip.
 local function line(v, s)
 	s.n = s.n + 1
 	local r = s.Lines[s.n]
 	if not r then
 		r = CreateFrame("Frame", nil, s)
-		r.Wash = W.Tex(r, "BACKGROUND")
-		r.Wash:SetAllPoints(r)
-		r.Bar = W.Tex(r, "ARTWORK", nil, "accent")
-		r.Bar:SetWidth(2)
-		r.Bar:SetPoint("TOPLEFT", r, "TOPLEFT", 0, 0)
-		r.Bar:SetPoint("BOTTOMLEFT", r, "BOTTOMLEFT", 0, 0)
 		r.Icon = W.Tex(r, "ARTWORK")
-		r.Num = W.Text(r, "small", "textMuted")
-		r.Num:SetJustifyH("RIGHT")
 		r.Text = W.Text(r, "label", "text")
 		r.Right = W.Text(r, "small", "textDim")
 		r.Right:SetJustifyH("RIGHT")
-		r.RightIcon = W.Tex(r, "ARTWORK")
-		-- The item a boss row stands for, named on hover (the glyph alone shows it).
-		r.Hit = CreateFrame("Frame", nil, r)
-		r.Hit:SetScript("OnEnter", W.SimpleTip)
-		r.Hit:SetScript("OnLeave", W.HideTip)
-		r.Hit:Hide()
 		r.Dot = W.Tex(r, "ARTWORK", "disc-16", "warning")
 		r.Dot:SetSize(5, 5)
 		r.Chip = W.Chip(r)
 		s.Lines[s.n] = r
-		if v.frame and TR() then TR().AddText(v.frame, {}, { r.Text, r.Right, r.Num }) end
+		if v.frame and TR() then TR().AddText(v.frame, {}, { r.Text, r.Right }) end
 	end
-	r.Wash:Hide(); r.Bar:Hide(); r.Icon:Hide(); r.Num:Hide(); r.RightIcon:Hide(); r.Dot:Hide(); r.Chip:Hide(); r.Hit:Hide()
-	r.psTip = nil
-	r.Num:SetText(""); r.Right:SetText("")
+	r.Icon:Hide(); r.Dot:Hide(); r.Chip:Hide()
+	r.Right:SetText("")
 	Theme.Font(r.Text, "label")
-	r.psH, r.psIndent, r.psGutter, r.psIcon = LINE, 0, false, false
+	r.psH, r.psIndent, r.psIcon = LINE, 0, false
 	return r
 end
 
@@ -117,8 +94,6 @@ function DT.Build(parent, pad, frame)
 	h.Icon = W.Tex(h, "ARTWORK", "icon-dungeon", "dungeon")
 	h.Icon:SetSize(15, 15)
 	h.Name = W.Text(h, "heading", "text")
-	h.Right = W.Text(h, "small", "textDim")
-	h.Right:SetJustifyH("RIGHT")
 	v.Head = h
 	v.Loot = section(parent)
 	v.Loot.Cards = {}
@@ -126,15 +101,8 @@ function DT.Build(parent, pad, frame)
 	v.Quests.Label = W.Text(v.Quests, "heading", "text")
 	v.Quests.Right = W.Text(v.Quests, "small", "textDim")
 	v.Quests.Right:SetJustifyH("RIGHT")
-	v.Bosses = section(parent)
-	v.Bosses.Label = W.Text(v.Bosses, "heading", "text")
-	v.Bosses.Right = W.Text(v.Bosses, "small", "textDim")
-	v.Bosses.Right:SetJustifyH("RIGHT")
-	v.Bosses.Rule = W.Divider(v.Bosses)
-	v.Bosses.Rule:SetPoint("TOPLEFT", v.Bosses, "TOPLEFT", 0, 0)
-	v.Bosses.Rule:SetPoint("TOPRIGHT", v.Bosses, "TOPRIGHT", 0, 0)
-	v.titles = { h.Name, v.Quests.Label, v.Bosses.Label }
-	v.bodies = { h.Right, v.Quests.Right, v.Bosses.Right }
+	v.titles = { h.Name, v.Quests.Label }
+	v.bodies = { v.Quests.Right }
 	return v
 end
 
@@ -178,8 +146,7 @@ function DT.Paint(v, m, compact)
 	v.model, v.compact = m, compact
 	local h = v.Head
 	h.Name:SetText(m.name or "")
-	local right = bossLine(m, L["%d / %d bosses"])
-	h.Right:SetText(right)
+	v.showHead = headShown(v, m)
 	-- Loot now: newest first.
 	local loot = m.loot or {}
 	for i, e in ipairs(loot) do
@@ -202,6 +169,8 @@ function DT.Paint(v, m, compact)
 	local q = v.Quests
 	q.n = 0
 	local done, total = 0, #(m.quests or {})
+	-- Loot alone (a boss dropped what starts a quest, none held here): no quests part at all.
+	q.total = total
 	for _, quest in ipairs(m.quests or {}) do if quest.done then done = done + 1 end end
 	q.Label:SetText(L["Quests here"])
 	q.Right:SetText(format(L["%d of %d done"], done, total))
@@ -252,75 +221,6 @@ function DT.Paint(v, m, compact)
 		end
 	end
 	finish(q)
-	-- Bosses in kill order.
-	local b = v.Bosses
-	b.n = 0
-	b.Label:SetText(L["Bosses"])
-	-- Docked with no head of the tracker's (the window's own guide is this dungeon's): its count and time sit here.
-	local docked = bossLine(m, "%d / %d")
-	v.showHead = headShown(v, m)
-	b.Right:SetText(compact and "" or ((v.docked and not v.showHead) and docked or L["in kill order"]))
-	local list = m.bosses or {}
-	if compact then
-		local names = {}
-		for _, boss in ipairs(list) do
-			if boss.state ~= "dead" and not boss.role and #names < 2 then names[#names + 1] = col("npc", boss.name or "") end
-		end
-		local r = line(v, b)
-		if #names > 0 then
-			r.Text:SetText(#names == 1 and format(L["Next: %s"], names[1]) or format(L["Next: %s · then %s"], names[1], names[2]))
-		else
-			r.Text:SetText(col("success", L["Every boss is down"]))
-		end
-		hook(r, m, { kind = "boss" })
-	else
-		-- A long list (a raid): BOSS_ROWS rows from two before the next one.
-		local first, nxt = 1, nil
-		for i, boss in ipairs(list) do if boss.state == "next" then nxt = i; break end end
-		if #list > BOSS_ROWS and nxt then first = max(1, min(nxt - 2, #list - BOSS_ROWS + 1)) end
-		for i = first, min(#list, first + BOSS_ROWS - 1) do
-			local boss = list[i]
-			local r = line(v, b)
-			r.psH, r.psGutter = BOSS, true
-			local dead, isNext = boss.state == "dead", boss.state == "next"
-			if dead then
-				r.Icon:SetTexture(Theme.Media("check")); W.Color(r.Icon, "success"); r.Icon:Show()
-				r.Text:SetText(col("textMuted", boss.name or ""))
-			else
-				r.Num:SetText(boss.role and "" or tostring(boss.order or i)); r.Num:Show()
-				r.Text:SetText(col(isNext and "text" or "npc", boss.name or ""))
-			end
-			if isNext then
-				r.Bar:Show()
-				r.Wash:Show()
-				r.Wash:SetTexture(Theme.Media("white"))
-				r.Wash:SetVertexColor(Theme.Wash("selected"))
-			end
-			local tie = boss.ties and boss.ties[1]
-			if boss.role then
-				r.Right:SetText(col("textMuted", L["optional"]))
-			elseif tie then
-				-- The item's glyph alone, its name in the tooltip (the quests above name it); "loot it" while
-				-- it waits, and what the boss starts.
-				local what
-				if tie.how == "starts" then
-					what = L["starts a quest"]
-				elseif tie.how == "kill" then
-					what = L["for your quest"]
-				elseif tie.pending then
-					what = L["loot it"]
-				else
-					r.psTip = tie.itemName
-				end
-				r.Right:SetText(what and col(tie.pending and "warning" or "textDim", what) or "")
-				r.RightIcon:SetTexture(Theme.Media(tie.how == "kill" and "icon-kill" or "icon-collect"))
-				W.Color(r.RightIcon, tie.pending and "warning" or "item")
-				r.RightIcon:Show()
-			end
-			hook(r, boss, { kind = "boss", done = dead, current = isNext })
-		end
-	end
-	finish(b)
 end
 
 ---------------------------------------------------------------------------
@@ -338,14 +238,7 @@ local function layoutLines(s, width, pad, y, k)
 		h = floor(h * k + 0.5)
 		r:SetHeight(h)
 		local x = pad + r.psIndent
-		if r.psGutter then
-			r.Num:ClearAllPoints()
-			r.Num:SetPoint("RIGHT", r, "LEFT", x + 12, 0)
-			r.Icon:SetSize(12, 12)
-			r.Icon:ClearAllPoints()
-			r.Icon:SetPoint("CENTER", r, "LEFT", x + 6, 0)
-			x = x + 20
-		elseif r.psIcon then
+		if r.psIcon then
 			r.Icon:SetSize(13, 13)
 			r.Icon:ClearAllPoints()
 			r.Icon:SetPoint("LEFT", r, "LEFT", x, 0)
@@ -360,8 +253,6 @@ local function layoutLines(s, width, pad, y, k)
 			right = r.Chip:GetWidth() + 8
 		else
 			local text = r.Right:GetText() or ""
-			local glyph = r.RightIcon:IsShown()
-			local rw = 0
 			if text ~= "" then
 				r.Right:ClearAllPoints()
 				r.Right:SetPoint("RIGHT", r, "RIGHT", -pad, 0)
@@ -369,29 +260,10 @@ local function layoutLines(s, width, pad, y, k)
 				-- the label is (a pooled row's earlier width would cap the measure, so it is taken unbound).
 				local want = ceil(W.TextWidth(r.Right))
 				local nameW = ceil(W.TextWidth(r.Text))
-				local room = width - x - pad - 8 - (glyph and 15 or 0)
-				rw = min(want, max(floor(width * 0.45), room - nameW))
+				local room = width - x - pad - 8
+				local rw = min(want, max(floor(width * 0.45), room - nameW))
 				r.Right:SetWidth(rw)
 				right = rw + 8
-			end
-			if glyph then
-				r.RightIcon:SetSize(11, 11)
-				r.RightIcon:ClearAllPoints()
-				if rw > 0 then
-					r.RightIcon:SetPoint("RIGHT", r.Right, "LEFT", -4, 0)
-				else
-					r.RightIcon:SetPoint("RIGHT", r, "RIGHT", -pad, 0)
-				end
-				right = right + 15
-			end
-			-- The glyph's hover, where a row names its item.
-			r.Hit:SetShown(r.psTip ~= nil)
-			if r.psTip then
-				r.Hit.psTip = r.psTip
-				r.Hit:EnableMouse(true)
-				r.Hit:SetSize(22, h)
-				r.Hit:ClearAllPoints()
-				r.Hit:SetPoint("RIGHT", r, "RIGHT", -(pad - 6), 0)
 			end
 		end
 		r.Text:ClearAllPoints()
@@ -421,11 +293,9 @@ function DT.Layout(v, width, compact)
 	h:SetHeight(s(HEAD))
 	h.Icon:ClearAllPoints()
 	h.Icon:SetPoint("LEFT", h, "LEFT", pad, 0)
-	h.Right:ClearAllPoints()
-	h.Right:SetPoint("RIGHT", h, "RIGHT", -pad, 0)
 	h.Name:ClearAllPoints()
 	h.Name:SetPoint("LEFT", h.Icon, "RIGHT", 8, 0)
-	h.Name:SetPoint("RIGHT", h.Right, "LEFT", -8, 0)
+	h.Name:SetPoint("RIGHT", h, "RIGHT", -pad, 0)
 	-- The parts, each its height first; where they stand once the head is known (a layout that puts the
 	-- quests on a card has cards that say what the head says: the head goes, and the cards start at the top).
 	local pending, y, onCards = {}, 0, false
@@ -463,35 +333,21 @@ function DT.Layout(v, width, compact)
 		ly = ly + ch + 4
 	end
 	put("loot", v.Loot, ly > 0 and ly + 4 or 0)
-	-- Quests.
+	-- Quests (none held, a loot reminder alone: no part).
 	local q = v.Quests
 	local qy = 0
-	if not compact then
+	local any = (q.total or 0) > 0
+	if any and not compact then
 		q.Label:ClearAllPoints()
 		q.Label:SetPoint("TOPLEFT", q, "TOPLEFT", pad, -4)
 		q.Right:ClearAllPoints()
 		q.Right:SetPoint("TOPRIGHT", q, "TOPRIGHT", -pad, -5)
 		qy = s(24)
 	end
-	q.Label:SetShown(not compact)
-	q.Right:SetShown(not compact)
+	q.Label:SetShown(any and not compact)
+	q.Right:SetShown(any and not compact)
 	qy = layoutLines(q, width, pad, qy, k)
 	put("quests", q, qy > 0 and qy + 4 or 0)
-	-- Bosses.
-	local b = v.Bosses
-	local by = 0
-	b.Rule:SetShown(not compact)
-	if not compact then
-		b.Label:ClearAllPoints()
-		b.Label:SetPoint("TOPLEFT", b, "TOPLEFT", pad, -8)
-		b.Right:ClearAllPoints()
-		b.Right:SetPoint("TOPRIGHT", b, "TOPRIGHT", -pad, -9)
-		by = s(28)
-	end
-	b.Label:SetShown(not compact)
-	b.Right:SetShown(not compact)
-	by = layoutLines(b, width, pad, by, k)
-	put("bosses", b, by + 6)
 	-- The head: the window has none of its own (docked), and a guide of this dungeon's names it already.
 	local shown = not onCards and v.showHead ~= false
 	h:SetShown(shown)
@@ -509,7 +365,7 @@ end
 -- The floating tracker
 ---------------------------------------------------------------------------
 
-local frame, fv, ticker, sample
+local frame, fv, sample
 local deferred = false
 
 -- Whether the guide window is shown now (then the tracker docks there).
@@ -548,7 +404,6 @@ local function buildFrame()
 	if frame or not (ns.Maps and ns.Maps.CompactFrame) then return end
 	frame = ns.Maps.CompactFrame("PolestarDungeonTracker", "trackers.dungeon.pos", "TOPRIGHT", -220, -290)
 	frame:SetSize(300, HEAD)
-	frame:SetScript("OnHide", function() if ticker then ticker:Cancel(); ticker = nil end end)
 	fv = DT.Build(frame, 10, frame)
 	if TR() then
 		TR().Attach("dungeon", frame, { titles = fv.titles, bodies = fv.bodies,
@@ -575,9 +430,9 @@ function DT.NewSandbox(parent)
 	return f
 end
 
--- Its own switches (on, Only what's left, Without quests too): UI.Trackers redraws the look; whether it shows
--- and what it lists is its own.
-local OWN = { ["trackers.dungeon.enabled"] = true, ["trackers.dungeon.compact"] = true, ["trackers.dungeon.bossesAlone"] = true }
+-- Its own switches (on, Only what's left): UI.Trackers redraws the look; whether it shows and what it lists is
+-- its own.
+local OWN = { ["trackers.dungeon.enabled"] = true, ["trackers.dungeon.compact"] = true }
 ns.On("SETTING_CHANGED", function(path)
 	if path == "trackers.dungeon.pos" and frame then frame.Place() end
 	if OWN[path] then DT.Refresh() end
@@ -612,15 +467,6 @@ function DT.Refresh()
 	if frame and wanted(m) then
 		paint(m)
 		frame:Show()
-		if not ticker and not sample and m.elapsed then
-			-- The run's clock: the head's figure only, no layout.
-			ticker = ns.NewTicker(1, function()
-				local mm = current()
-				if not (mm and fv.model) then return end
-				fv.model.elapsed = mm.elapsed
-				fv.Head.Right:SetText(bossLine(mm, L["%d / %d bosses"]))
-			end)
-		end
 	end
 	-- The docked copy: the guide window draws it again.
 	local GF = UI.GuideFrame
@@ -651,14 +497,14 @@ end)
 
 -- The parts' headings where a layout puts each on a card of its own
 -- (trackerPlace; Atlas): quests's takes the dungeon's name.
-DT.CARD_HEADS = { loot = L["Loot now"], quests = L["%s · quests"], bosses = L["Bosses"] }
+DT.CARD_HEADS = { loot = L["Loot now"], quests = L["%s · quests"] }
 
 ---------------------------------------------------------------------------
 -- The sample (a made-up run: the skins sweep, previews, Options)
 ---------------------------------------------------------------------------
 
 DT.SAMPLE = {
-	key = "wailing-caverns", name = "Wailing Caverns", bossesDone = 2, bossesTotal = 8, elapsed = 1122,
+	key = "wailing-caverns", name = "Wailing Caverns",
 	loot = { { item = 9738, itemName = "Gem of Cobrahn", boss = "Lord Cobrahn", quest = 914, questTitle = "Leaders of the Fang", how = "item" } },
 	quests = {
 		{ id = 914, title = "Leaders of the Fang", done = false, objectives = {
@@ -669,24 +515,13 @@ DT.SAMPLE = {
 		{ id = 1486, title = "Deviate Hides", done = false, objectives = { { text = "Deviate Hide", cur = 14, max = 20, done = false } } },
 		{ id = 1491, title = "Smart Drinks", done = true, objectives = {} },
 	},
-	bosses = {
-		{ order = 1, name = "Lady Anacondra", state = "dead", ties = { { how = "item", itemName = "Gem of Anacondra" } } },
-		{ order = 2, name = "Lord Cobrahn", state = "dead", ties = { { how = "item", itemName = "Gem of Cobrahn", pending = true } } },
-		{ order = 3, name = "Kresh", state = "next", ties = {} },
-		{ order = 4, name = "Lord Pythas", state = "ahead", ties = { { how = "item", itemName = "Gem of Pythas" } } },
-		{ order = 5, name = "Skum", state = "ahead", ties = {} },
-		{ order = 6, name = "Lord Serpentis", state = "ahead", ties = { { how = "item", itemName = "Gem of Serpentis" } } },
-		{ order = 7, name = "Verdan the Everliving", state = "ahead", ties = {} },
-		{ order = 8, name = "Mutanus the Devourer", state = "ahead", ties = { { how = "starts", itemName = "Glowing Shard" } } },
-	},
 	use = {},
 }
 -- The options' preview (a band at most 55% of the settings' body): the same
--- run, one quest and its loot, the done one, the first five bosses.
+-- run, one quest and its loot, the done one.
 DT.SHORT = {
-	key = DT.SAMPLE.key, name = DT.SAMPLE.name, bossesDone = 2, bossesTotal = 8, elapsed = DT.SAMPLE.elapsed, loot = DT.SAMPLE.loot,
+	key = DT.SAMPLE.key, name = DT.SAMPLE.name, loot = DT.SAMPLE.loot,
 	quests = { DT.SAMPLE.quests[1], DT.SAMPLE.quests[3] },
-	bosses = { DT.SAMPLE.bosses[1], DT.SAMPLE.bosses[2], DT.SAMPLE.bosses[3], DT.SAMPLE.bosses[4], DT.SAMPLE.bosses[5] },
 	use = {},
 }
 
