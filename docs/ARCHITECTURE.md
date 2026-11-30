@@ -9402,8 +9402,9 @@ Monastery."; Necklace Recovery, Take 2: "Next run: Remains of a Paladin in
 Uldaman."), and the stop asks first what to do with its chain. The trip's
 guide is the `handin` guide kind (`GF.REGIONS.handin = { "step", "nextrun" }`);
 its step keeps `nextRun`, a chain each such accept (quest, title, the instance,
-the chain's quests from it on and their XP from `Dungeons.RunPlan`, the run of
-the instance it is done in of how many from `Dungeons.ChainRun`). The region
+the chain's quests from it on and their XP, and the run of the instance it is
+done in of how many, all from `Dungeons.ChainRun`, so the figures are the
+pick-up guide's heads-up's whatever the run already did). The region
 `nextrun` (`Engine.KindModels.nextrun`, Core/KindDungeon.lua) stands for the
 accept while the chain is undecided ("This chain continues in another run",
 "“The Fate of the Kingdom” is done inside Blackrock Depths.", "run 2 of 3"

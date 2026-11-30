@@ -617,6 +617,30 @@ for (const [faction, race, key, log, id, re] of [
 	});
 }
 
+// The choice's figures are the pick-up guide's heads-up's for the same chain, though the run's quests are behind by
+// then: Blackrock Depths, Alliance, The Fate of the Kingdom at Magni is The Princess's Surprise chain, two quests.
+test('the choice at Magni gives the heads-up\'s figures for The Princess\'s Surprise chain', { skip: tripSkip }, () => {
+	const out = trip('Alliance', 'Human', 'blackrock-depths', ['4361!'], true, `
+local heads
+for _, m in ipairs(D.RunPlan("blackrock-depths").more) do
+	for _, id in ipairs(m.quests) do if id == 4362 then heads = { n = #m.quests, xp = m.xp } end end
+end
+local built = D.HandinGuide
+D.HandinGuide = function(k)
+	local def = built(k)
+	for _, s in ipairs(def and def.steps or {}) do
+		for _, c in ipairs(s.nextRun or {}) do
+			if c.quest == 4362 then emit({ heads = heads or false, choice = { n = c.n, xp = c.xp }, run = { c.run, c.of } }) end
+		end
+	end
+	return def
+end`);
+	assert.ok(out.heads, 'the heads-up has the chain');
+	assert.deepEqual(out.choice, out.heads);
+	assert.equal(out.choice.n, 2);
+	assert.deepEqual(out.run, [2, 2]);
+});
+
 // With the Hearthstone bound in Orgrimmar, Thrall is a cast and a short walk from Kargath (the planner's way, as the
 // leveling route hearths): Eitrigg's Wisdom is led there, its council with Eitrigg, then Thrall, who gives For The
 // Horde!, which needs Blackrock Spire again.

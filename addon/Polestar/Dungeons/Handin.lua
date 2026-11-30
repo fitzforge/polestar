@@ -846,29 +846,18 @@ end
 
 -- A follow-up offered on the trip that needs a run of `where` (runNote): what the stop's choice says of
 -- its chain (Core/KindDungeon.lua's nextrun). quest, title; dungeon, name: the instance; other: another
--- dungeon than the trip's `key`; n, xp: the chain from this quest on (Dungeons.RunPlan's chain holding it,
--- `rp`; else this quest alone); run, of: the run of `where` it is done in, of how many
--- (Dungeons.ChainRun; else the next run, RunPlan's `runs` after it).
-local function nextRun(rec, where, key, rp)
-	local C, chain, from = ns.Codex, nil, 1
+-- dungeon than the trip's `key`; n, xp: the chain from this quest on, as the pick-up guide's heads-up
+-- counts it whatever is done by now, and run, of: the run of `where` it is done in, of how many
+-- (Dungeons.ChainRun's rest, run and of); without them, this quest alone in the next run.
+local function nextRun(rec, where, key)
 	local title = ns.Compat.GetQuestTitle(rec.id) or rec.title
-	for _, m in ipairs(rp.more or {}) do
-		for i, id in ipairs(m.quests or {}) do
-			if id == rec.id then chain, from = m, i end
-		end
-		if not chain and m.title == title then chain = m end
-		if chain then break end
-	end
-	local ids = chain and chain.quests or { rec.id }
-	local n, xp = 0, 0
-	for i = from, #ids do
-		local r = ids[i] == rec.id and rec or C.Quest(ids[i])
-		n, xp = n + 1, xp + (tonumber(r and r.xp) or 0)
-	end
-	local run, of = Dungeons.ChainRun(rec.id)
-	if not run then
+	local run, of, _, rest = Dungeons.ChainRun(rec.id)
+	local n, xp
+	if run and rest then
+		n, xp = #rest.quests, rest.xp or 0
+	else
 		run = where == key and 2 or 1
-		of = run - 1 + (chain and chain.runs or 1)
+		of, n, xp = run, 1, tonumber(rec.xp) or 0
 	end
 	local d = Dungeons.Get(where)
 	return { quest = rec.id, title = title, dungeon = where, name = d and d.name or where, other = where ~= key or nil,
@@ -947,7 +936,7 @@ function Dungeons.HandinGuide(key)
 		end
 	end
 	local order = Dungeons.OrderStops(stops, from, nil, "dungeonHandin", key)
-	local steps, lastKey, rp = {}, nil, nil
+	local steps, lastKey = {}, nil
 	for _, i in ipairs(order) do
 		local s = stops[i]
 		-- Stops at the same NPC in a row are one step.
@@ -994,9 +983,8 @@ function Dungeons.HandinGuide(key)
 			-- take says where it is handed in and what it leads to.
 			local n, where = runNote(f.rec, here)
 			if where and not f.rec.repeatable then
-				rp = rp or Dungeons.RunPlan(key) or { more = {} }
 				step.nextRun = step.nextRun or {}
-				step.nextRun[#step.nextRun + 1] = nextRun(f.rec, where[1], key, rp)
+				step.nextRun[#step.nextRun + 1] = nextRun(f.rec, where[1], key)
 			end
 			n = n or farNote(f, here)
 			if n then goal.note = goal.note and (goal.note .. " " .. n) or n end
