@@ -461,7 +461,7 @@ return {
 
 	-- Step 91: Mirror Lake
 	-- {quest:1861} Mirror Lake · {zone:1453} Stormwind · {zone:1436} Westfall
-	["The {quest:1861} waterfall is south-west of {zone:1453}'s main gate, on the way west to {zone:1436}."] = "",
+	["The {quest:1861} waterfall is south-west of {zone:1453}'s main gate, on the way west to {zone:1436}."] = "Der Wasserfall am {quest:1861} liegt südwestlich des Haupttors von {zone:1453}, auf dem Weg nach Westen nach {zone:1436}.",
 
 	-- Step 92: Surena Caledon
 	-- {area:87} Goldshire · {area:62} Brackwell Pumpkin Patch · {npc:881} Surena Caledon
@@ -469,7 +469,7 @@ return {
 
 	-- Step 93: The Binding
 	-- {npc:6122} Gakin the Darkbinder · {object:2164} Slaughtered Lamb · {area:1519} Stormwind · {object:2101} Mage Quarter
-	["{npc:6122} and the summoning circle are in the cellar of the {object:2164}, in {area:1519}'s {object:2101}."] = "",
+	["{npc:6122} and the summoning circle are in the cellar of the {object:2164}, in {area:1519}'s {object:2101}."] = "{npc:6122} und der Beschwörungskreis sind im Keller von {object:2164} in {area:1519}s {object:2101}.",
 	["Subdue the voidwalker"] = "Bezwinge den Leerwandler",
 
 	-- Step 94: Back to Elwynn Forest
@@ -479,20 +479,20 @@ return {
 	-- Step 95: Taming the Beast
 	-- {npc:251507} Josephine Carson · {area:87} Goldshire · {item:266158} Taming Rod · {area:64} Maclure Vineyards · {area:18} Crystal Lake
 	-- plural, as words: Rockhide Boars = {npc:524} Rockhide Boar · Young Forest Bears = {npc:822} Young Forest Bear
-	["{npc:251507} stands with the {area:87} trainers. Each of her quests comes with a {item:266158} for the beast she names, and the rod goes back to her. Rockhide Boars and Young Forest Bears roam the hills south of the {area:64}, Gray Forest Wolves the woods east of {area:18}."] = "",
+	["{npc:251507} stands with the {area:87} trainers. Each of her quests comes with a {item:266158} for the beast she names, and the rod goes back to her. Rockhide Boars and Young Forest Bears roam the hills south of the {area:64}, Gray Forest Wolves the woods east of {area:18}."] = "{npc:251507} steht bei den Lehrern in {area:87}. Jede ihrer Quests gibt dir {item:266158}: Benutze ihn an dem Wildtier, das sie nennt, und bring den Stab dann zu ihr zurück. Steinhauteber und Junge Waldbären streifen durch die Hügel südlich von {area:64}, Graue Forstwölfe durch die Wälder östlich von {area:18}.",
 	-- {npc:524} Rockhide Boar · {item:266158} Taming Rod
 	-- was: ["{npc:524}: tame it with the {item:15908}"] = "{npc:524}: Zähme ihn mit {item:15908}"
-	["{npc:524}: tame it with the {item:266158}"] = "",
+	["{npc:524}: tame it with the {item:266158}"] = "{npc:524}: Zähme ihn mit {item:266158}",
 	-- {npc:524} Rockhide Boar
 	["Tame {npc:524}"] = "Zähme {npc:524}",
 	-- {npc:1922} Gray Forest Wolf · {item:266158} Taming Rod
 	-- was: ["{npc:1922}: tame it with the {item:15908}"] = "{npc:1922}: Zähme ihn mit {item:15908}"
-	["{npc:1922}: tame it with the {item:266158}"] = "",
+	["{npc:1922}: tame it with the {item:266158}"] = "{npc:1922}: Zähme ihn mit {item:266158}",
 	-- {npc:1922} Gray Forest Wolf
 	["Tame {npc:1922}"] = "Zähme {npc:1922}",
 	-- {npc:822} Young Forest Bear · {item:266158} Taming Rod
 	-- was: ["{npc:822}: tame it with the {item:15908}"] = "{npc:822}: Zähme ihn mit {item:15908}"
-	["{npc:822}: tame it with the {item:266158}"] = "",
+	["{npc:822}: tame it with the {item:266158}"] = "{npc:822}: Zähme ihn mit {item:266158}",
 	-- {npc:822} Young Forest Bear
 	["Tame {npc:822}"] = "Zähme {npc:822}",
 	-- {npc:258930} Isaac Chan · {spell:5149} Beast Training
