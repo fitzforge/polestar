@@ -265,6 +265,38 @@ pub fn write(out_dir: &Path, out: &Output) -> Result<(), String> {
 	Ok(())
 }
 
+/// Why `data_dir`'s professions.json is not `out` (this build of it), or None when it is, byte for byte.
+/// `forge data build` does not build professions.json and keeps the one its data folder holds, so data
+/// whose professions.json came from another forge or other sources would ship that file's recipes,
+/// recipe teachers and learn skills (in the Codex, and in the guides compiled from it): `forge data
+/// professions --check` and `forge release pack` refuse it (docs/RELEASING.md, step 2).
+pub fn stale(data_dir: &Path, out: &Output) -> Option<String> {
+	let (name, built) = &out.files[0];
+	let file = data_dir.join(name);
+	let Ok(have) = std::fs::read_to_string(&file) else {
+		return Some(format!("there is no {}: build it with `forge data professions`", file.display()));
+	};
+	if have == *built {
+		return None;
+	}
+	// The professions (by skill line) whose entries differ, by name.
+	let obj = |t: &str| serde_json::from_str::<serde_json::Map<String, serde_json::Value>>(t).unwrap_or_default();
+	let (have, built) = (obj(&have), obj(built));
+	let mut lines: Vec<&String> = have.keys().chain(built.keys()).collect();
+	lines.sort_by_key(|k| k.parse::<i64>().unwrap_or(i64::MAX));
+	lines.dedup();
+	let named: Vec<String> = lines
+		.into_iter()
+		.filter(|k| have.get(*k) != built.get(*k))
+		.map(|k| built.get(k).or(have.get(k)).and_then(|p| p.get("name")).and_then(|n| n.as_str()).map_or_else(|| format!("skill line {k}"), str::to_string))
+		.collect();
+	let which = if named.is_empty() { "its layout".to_string() } else { named.join(", ") };
+	Some(format!(
+		"{} is not what this forge builds from the same data and sources (differs in {which}): rebuild it with `forge data professions`, then the Codex with `forge data codex`",
+		file.display()
+	))
+}
+
 #[cfg(test)]
 mod tests {
 	use super::*;

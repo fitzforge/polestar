@@ -228,7 +228,14 @@ fn other(cmd: &str, args: Vec<String>) -> Result<(), Fail> {
 			}
 		}
 		"professions" => {
-			let kv = pairs(args, &["--root", "--data", "--sources", "--build", "--out"])?;
+			let (kv, fl, pos) = opts(args, &["--root", "--data", "--sources", "--build", "--out"], &["--check"])?;
+			if let Some(p) = pos.first() {
+				return Err(usage(format!("unexpected argument {p}")));
+			}
+			let check = fl.iter().any(|f| f == "--check");
+			if check && kv.iter().any(|(k, _)| k == "--out") {
+				return Err(usage("--check compares data/forever's professions.json with this build and writes nothing: no --out"));
+			}
 			let get = |k: &str| kv.iter().rev().find(|(a, _)| a == k).map(|(_, v)| v.clone());
 			let root = get("--root").map(abs).or(root).ok_or_else(|| usage("--root <dir> is required (no checkout above here)"))?;
 			let mut o = forge_data::professions::Options::new(&root);
@@ -241,6 +248,14 @@ fn other(cmd: &str, args: Vec<String>) -> Result<(), Fail> {
 			o.build = get("--build");
 			let out = forge_data::professions::build(&o)?;
 			forge_data::professions::require_trainer_costs(&out)?;
+			// --check (docs/RELEASING.md, step 2): the data folder's professions.json is this build, byte for byte.
+			if check {
+				if let Some(why) = forge_data::professions::stale(&o.data, &out) {
+					return Err(why.into());
+				}
+				println!("{} is this forge's build of it ({} professions)", o.data.join(&out.files[0].0).display(), out.report.len());
+				return Ok(());
+			}
 			let dir = get("--out").map(abs);
 			let file = match &dir {
 				Some(f) => {
