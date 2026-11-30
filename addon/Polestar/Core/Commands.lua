@@ -155,6 +155,11 @@ ns.RegisterCommand("status", function()
 			local mark = goal.status == "done" and "|cff4fd1c5[x]|r " or "[ ] "
 			local progress = goal.progress and (" (%d/%d)"):format(goal.progress.cur, goal.progress.max) or ""
 			DEFAULT_CHAT_FRAME:AddMessage("  " .. mark .. goal.text .. progress)
+			if goal.progress and goal.objectiveLines and #goal.objectiveLines > 1 then
+				for _, o in ipairs(goal.objectiveLines) do
+					DEFAULT_CHAT_FRAME:AddMessage(("      %s (%d/%d)"):format(o.text, o.cur, o.max))
+				end
+			end
 		end
 	end
 end, L["Show the current guide and step"], true)
