@@ -69,7 +69,7 @@ return {
 	["No points past 75 until Journeyman."] = "",
 
 	-- Step 14: Learn Woolen Cape
-	["Taught at 55, earlier in the guide."] = "",
+	["Taught at 55, earlier in the guide."] = "指南前面已安排在 55 点时学习。",
 
 	-- Step 15: Craft 22 Woolen Capes until 95
 	-- plural, as words: Woolen Capes = {spell:2402} Woolen Cape
