@@ -393,20 +393,26 @@ emit({ picks = Polestar.CharState().nextRunPicks, model = E.KindModel("nextrun",
 	assert.deepEqual(taken, { picks: { 90501: true }, model: false });
 });
 
-test("I'm done with this dungeon leaves the chain out, one line with Unskip it; Unskip it brings the choice back", () => {
-	const [done, back] = run(`${CHOICE}
+test("I'm done with this dungeon leaves the chain out, one line with Unskip it, no skip banner; Unskip it brings the choice back", () => {
+	const [done, back, other] = run(`${CHOICE}
 click(GF.RegionFrame("nextrun").Done)
 local d = card()
 d.skipped = E.IsQuestSkipped(90501)
+d.banner = GF.BannerNotice() or false
 emit(d)
 local f = GF.RegionFrame("nextrun")
 f.Left[1].Link:GetScript("OnClick")(f.Left[1].Link)
 stub.advance(0.2)
 emit(card())
+-- Any other skip of a quest keeps the banner's undo.
+E.SkipQuest(90502)
+stub.advance(0.2)
+emit({ banner = GF.BannerNotice() or false })
 `);
 	assert.deepEqual(done, { kind: 'handin', step: 1, shown: true, rows: ['turnin:7028', 'accept:90502'], head: false, lines: false,
-		pick: false, done: false, left: ['Left out: “Twisted Again”'], skipped: true });
+		pick: false, done: false, left: ['Left out: “Twisted Again”'], skipped: true, banner: false });
 	assert.deepEqual(back, UNDECIDED);
+	assert.deepEqual(other, { banner: 'questSkip' });
 });
 
 test('a trip whose follow-ups need no other run has no choice; nor has a repeatable one that does, its note kept', () => {

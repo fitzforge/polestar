@@ -36,7 +36,8 @@
 --       chain of 3 runs or more says which: "… inside Blackrock Depths: run 2 of 3."
 --   KindDungeon.PickNextRun(model)    the open chains' quests are picked (CharState().nextRunPicks, by quest id):
 --       the stop shows their accepts again, to take now
---   KindDungeon.LeaveNextRun(model)   the open chains are left out: Engine.SkipQuest of each quest
+--   KindDungeon.LeaveNextRun(model)   the open chains are left out: Engine.SkipQuest of each quest, its undo the
+--       region's own (no banner)
 
 local ADDON, ns = ...
 
@@ -254,5 +255,5 @@ function KD.PickNextRun(m)
 end
 
 function KD.LeaveNextRun(m)
-	for _, c in ipairs(m.open) do ns.Engine.SkipQuest(c.quest) end
+	for _, c in ipairs(m.open) do ns.Engine.SkipQuest(c.quest, true, true) end
 end
