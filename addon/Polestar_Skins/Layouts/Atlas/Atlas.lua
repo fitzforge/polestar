@@ -2895,6 +2895,8 @@ local function lastLines(last, person)
 	for _, p in ipairs(G and G.PlacedRegions and G.PlacedRegions() or {}) do
 		if not p[3] and not p[4] then top = p[2]; break end
 	end
+	-- A region has no room over its first row (a profession guide's title row, at its top): none to stand into.
+	if top ~= person then up = 0 end
 	last:SetPoint("BOTTOMLEFT", top, "TOPLEFT", -(CARD_X - UP_X), up)
 	last:SetPoint("BOTTOMRIGHT", top, "TOPRIGHT", 0, up)
 	local w = last:GetWidth()
