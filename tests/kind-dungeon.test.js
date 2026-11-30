@@ -318,6 +318,22 @@ emit(ready())
 	assert.equal(atFloor.shown, false, 'level 17 is the floor itself: not under it');
 });
 
+test('outside, Atlas: the steps before stand 3 into the room over the step\'s title under the picture and name, as on a leveling step', () => {
+	const [out] = run(OUTSIDE + `
+Polestar.Set("ui.shown", true)
+Polestar.Set("ui.layout", "atlas")
+Polestar.Dungeons.PickUp("wailing-caverns")
+stub.advance(0.5)
+local GF = Polestar.UI.GuideFrame
+E.Goto(#E.GetGuide().steps); stub.advance(0.5)
+GF.Render() GF.Layout(); stub.advance(1); GF.Layout()
+local last = Polestar.Theme.GuideParts().last
+local _, rel, _, _, drop = last:GetPoint(1)
+emit({ last = last:IsShown(), brief = GF.RegionShown("brief"), person = GF.parts.person:IsShown(), under = rel == GF.RegionFrame("brief"), drop = drop })
+`, { addons: ['Polestar', { name: 'Polestar_Skins', files: ['Layouts/Atlas/Atlas.lua'] }] });
+	assert.deepEqual(out, { last: true, brief: true, person: true, under: true, drop: -3 });
+});
+
 test('outside: the way in is the last step\'s row; its sub-line says the instance count only at 4 of 5 and 5 of 5', () => {
 	const [out] = run(OUTSIDE + `
 Polestar.Set("ui.shown", true)

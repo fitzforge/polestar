@@ -2870,8 +2870,9 @@ end
 -- compact mode and where no step comes before): on the rail, each row's
 -- number, icon and text in Up next's columns, its first goal in the goal's
 -- words, "skipped" after a skipped step. Polestar places them again at
--- every layout. -> the rows shown
-local function lastLines(last, person)
+-- every layout. `title`: the step's title row (Polestar's GF.TitleRow), if
+-- any. -> the rows shown
+local function lastLines(last, person, title)
 	local rows = {}
 	local n = tonumber(rawget(last, "psCount")) or 0
 	local pool = rawget(last, "Rows")
@@ -2895,8 +2896,9 @@ local function lastLines(last, person)
 	for _, p in ipairs(G and G.PlacedRegions and G.PlacedRegions() or {}) do
 		if not p[3] and not p[4] then top = p[2]; break end
 	end
-	-- A region has no room over its first row (a profession guide's title row, at its top): none to stand into.
-	if top ~= person then up = 0 end
+	-- A title row (a profession guide's task, at its region's top or its header folded into it) has no room over it:
+	-- none to stand into. Other regions (a dungeon's picture and name) leave the rows LAST_DOWN lower, as a header.
+	if title then up = 0 end
 	last:SetPoint("BOTTOMLEFT", top, "TOPLEFT", -(CARD_X - UP_X), up)
 	last:SetPoint("BOTTOMRIGHT", top, "TOPRIGHT", 0, up)
 	local w = last:GetWidth()
@@ -3079,7 +3081,8 @@ local function rail(parts)
 	local parent = person and person:GetParent()
 	-- With the step's header aside, its title row (a profession guide's task, Polestar's GF.TitleRow) takes the node.
 	local G = frame()
-	local head = person and not person:IsShown() and G and G.TitleRow and G.TitleRow() or nil
+	local title = G and G.TitleRow and G.TitleRow() or nil
+	local head = person and not person:IsShown() and title or nil
 	if not (onRail() and person and (head or person:IsShown()) and parent and parent:IsShown() and person.Name) then
 		layer:Hide()
 		railMark(person, nil)
@@ -3100,7 +3103,7 @@ local function rail(parts)
 		end
 	end
 	local last = parts.last
-	local past = (last and last:IsShown()) and lastLines(last, head or person) or {}
+	local past = (last and last:IsShown()) and lastLines(last, head or person, title) or {}
 	if not layer.pasts then layer.pasts = {} end
 	local top
 	for i = 1, math.max(#past, #layer.pasts) do
