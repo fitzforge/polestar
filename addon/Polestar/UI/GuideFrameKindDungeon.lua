@@ -12,8 +12,10 @@
 --             chain's start they skipped): "Left out: you skipped them", their count in the count
 --             column, Review opening the list, each quest (the quest glyph) with its Unskip it
 --   runs      only on the step the pick-up guide opened at, while its plan opens a chain that
---             needs another run: "One run: 7 quests, about 24k XP", then a line a chain ("“The
---             Fate of the Kingdom” needs a second run: +2 quests, about 9k XP"), two lines at most
+--             needs another run: "One run: 7 quests" with its XP in the right-hand column ("24k XP"),
+--             then a line a chain, most XP first ("“The Fate of the Kingdom” needs a second run",
+--             "+9k XP" in the column; its quests in the tooltip), four at most: past four, three and
+--             "2 more chains" (the rest in its tooltip)
 --   (step)    the step's own header and goal rows, as the leveling view shows
 --             them (GF.REGIONS' "step"): a prerequisite's accept and kills, a
 --             page quest's work out in the world (Dungeons.OutsideWork), the key
@@ -283,59 +285,123 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- runs
 	---------------------------------------------------------------------------
 
-	-- What one run does, quieter than the step under it (context, not a thing to do), and a line a chain
-	-- that needs another run: small, the quest's title in the quest colour, two lines at most (compact one).
-	-- No count column: these are facts, not progress.
+	-- What one run does, quieter than the step under it (context, not a thing to do), then a line a chain that
+	-- needs another run, small, the quest's title in the quest colour: a small table, the words on the left and
+	-- the XP in a right-hand column of their own (so a figure never breaks across lines: "about / 11k XP"),
+	-- muted. A chain's line wraps to two lines at most (compact: one); its tooltip says its quests and XP in
+	-- words. Most XP first; four chains at most, past four the first three and "N more chains", whose tooltip
+	-- lists the rest.
+	local SHOW_CHAINS = 4
+	local function tipAnchor() return GF.TooltipAnchor and GF.TooltipAnchor() or "ANCHOR_RIGHT" end
+	local function runsTip(l)
+		local t = l.psTip
+		if t then W.Tooltip(l, tipAnchor(), t.title, t.lines) end
+	end
+	local function runsLine(f, i)
+		local l = f.Lines[i]
+		if l then return l end
+		l = CreateFrame("Frame", nil, f)
+		l.Text = W.Text(l, "small", "textDim")
+		l.Text:SetWordWrap(true)
+		l.Text:SetJustifyH("LEFT")
+		l.Fig = W.Text(l, "small", "textMuted")
+		l.Fig:SetJustifyH("RIGHT")
+		l:EnableMouse(true)
+		l:SetScript("OnEnter", runsTip)
+		l:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
+		f.Lines[i] = l
+		return l
+	end
+	local function byXp(a, b) return (a.xp or 0) > (b.xp or 0) end
 	GF.RegisterRegion("runs", {
 		build = function(parent)
 			local f = CreateFrame("Frame", nil, parent)
 			f.Head = row(f)
-			f.Lines = {}
+			f.Head.Fig = W.Text(f.Head, "small", "textMuted")
+			f.Head.Fig:SetJustifyH("RIGHT")
+			f.Lines, f.psChains = {}, {}
 			return f
 		end,
 		model = model("runs"),
 		paint = function(f, m, mode)
 			local KD = ns.KindDungeon
 			local h = f.Head
-			local head = KD.RunHead(m.one)
+			local head, fig = KD.RunHead(m.one)
 			f.psHead = head ~= nil
 			if head then
 				glyph(h, "icon-dungeon", "dungeon")
 				h.Text:SetText(col("textDim", head))
 				h.Text:SetMaxLines(1)
 				h.Right:SetText("")
+				h.Fig:SetText(fig or "")
 				hook(h, m, { kind = "runs", current = false })
 			end
-			for i, c in ipairs(m.chains) do
-				local l = f.Lines[i]
-				if not l then
-					l = W.Text(f, "small", "textDim")
-					l:SetWordWrap(true)
-					l:SetJustifyH("LEFT")
-					f.Lines[i] = l
-				end
-				l:SetText(col("textDim", KD.RunLine(c, col("quest", ns.Quoted(c.title) or c.title or ""))))
-				l:SetMaxLines(mode == "compact" and 1 or 2)
+			local chains = f.psChains
+			for i = #chains, 1, -1 do chains[i] = nil end
+			for i, c in ipairs(m.chains) do chains[i] = c end
+			table.sort(chains, byXp)
+			local shown = #chains > SHOW_CHAINS and SHOW_CHAINS - 1 or #chains
+			local lines = mode == "compact" and 1 or 2
+			local function quoted(c) return ns.Quoted(c.title) or c.title or "" end
+			for i = 1, shown do
+				local c, l = chains[i], runsLine(f, i)
+				local text, cf = KD.RunLine(c, col("quest", quoted(c)))
+				l.Text:SetText(col("textDim", text))
+				l.Text:SetMaxLines(lines)
+				l.Fig:SetText(cf or "")
+				-- The whole line (cut at two lines in a narrow window or a long translation), then its quests and XP.
+				l.psTip = { title = quoted(c), lines = { (KD.RunLine(c, quoted(c))), KD.RunFacts(c) } }
 			end
-			f.psLines = #m.chains
-			for i = f.psLines + 1, #f.Lines do f.Lines[i]:Hide() end
+			local n = shown
+			if shown < #chains then
+				-- The rest: their count, their XP together, each in the tooltip as its own line reads.
+				n = n + 1
+				local l, xp, tip = runsLine(f, n), 0, {}
+				for i = shown + 1, #chains do
+					local c = chains[i]
+					xp = xp + (c.xp or 0)
+					local text, cf = KD.RunLine(c, quoted(c))
+					tip[#tip + 1] = cf and { left = text, right = cf } or text
+				end
+				local more = format(L["%d more chains"], #chains - shown)
+				l.Text:SetText(col("textDim", more))
+				l.Text:SetMaxLines(1)
+				l.Fig:SetText(KD.RunFig(xp) or "")
+				l.psTip = { title = more, lines = tip }
+			end
+			f.psLines = n
+			for i = n + 1, #f.Lines do f.Lines[i]:Hide() end
 		end,
 		layout = function(f, m, width)
 			local y = 0
+			local h = f.Head
 			if f.psHead then
-				y = place(f.Head, f, 0, width)
+				y = place(h, f, 0, width)
+				h.Fig:ClearAllPoints()
+				h.Fig:SetPoint("RIGHT", h, "TOPRIGHT", -PAD, -ROW / 2)
+				local fw = h.Fig:GetText() ~= "" and floor(h.Fig:GetStringWidth() + 0.5) + 8 or 0
+				h.Text:SetWidth(max(20, width - TEXT_X - PAD - fw))
 			else
-				f.Head:Hide()
+				h:Hide()
 			end
 			for i = 1, f.psLines or 0 do
 				local l = f.Lines[i]
+				local top = y + (i == 1 and 1 or 3)
 				l:ClearAllPoints()
-				l:SetPoint("TOPLEFT", f, "TOPLEFT", TEXT_X, -(y + (i == 1 and 2 or 0)))
-				l:SetWidth(max(20, width - TEXT_X - PAD))
+				l:SetPoint("TOPLEFT", f, "TOPLEFT", 0, -top)
+				l:SetPoint("TOPRIGHT", f, "TOPRIGHT", 0, -top)
+				l.Fig:ClearAllPoints()
+				l.Fig:SetPoint("TOPRIGHT", l, "TOPRIGHT", -PAD, 0)
+				local fw = l.Fig:GetText() ~= "" and floor(l.Fig:GetStringWidth() + 0.5) + 8 or 0
+				l.Text:ClearAllPoints()
+				l.Text:SetPoint("TOPLEFT", l, "TOPLEFT", TEXT_X, 0)
+				l.Text:SetWidth(max(20, width - TEXT_X - PAD - fw))
+				local lh = floor(l.Text:GetStringHeight() + 0.5)
+				l:SetHeight(lh)
 				l:Show()
-				y = y + (i == 1 and 2 or 0) + floor(l:GetStringHeight() + 0.5) + 2
+				y = top + lh
 			end
-			return y + 4
+			return y + 6
 		end,
 	})
 end)

@@ -203,8 +203,11 @@ local function shown()
 	local f = GF.RegionFrame("runs")
 	if not (f and GF.RegionShown("runs")) then return false end
 	local lines = {}
-	for i = 1, f.psLines or 0 do if f.Lines[i]:IsShown() then lines[#lines + 1] = plain(f.Lines[i]:GetText()) end end
-	return { head = f.Head:IsShown() and plain(f.Head.Text:GetText()) or false, lines = lines }
+	for i = 1, f.psLines or 0 do
+		local l = f.Lines[i]
+		if l:IsShown() then lines[#lines + 1] = plain(l.Text:GetText()) .. " | " .. plain(l.Fig:GetText()) end
+	end
+	return { head = f.Head:IsShown() and (plain(f.Head.Text:GetText()) .. " | " .. plain(f.Head.Fig:GetText())) or false, lines = lines }
 end
 `;
 function window(faction, race, key, then) {
@@ -236,17 +239,17 @@ E.Goto(E.GetStepIndex() + 1)
 stub.advance(0.5)
 emit({ window = shown() })`);
 	assert.ok(open.more > 0);
-	assert.match(open.window.head, /^One run: \d+ quests, about \d+k XP$/);
-	assert.ok(open.window.lines.includes(open.window.lines.find((l) => /^“The Princess's Surprise” needs a second run: \+2 quests, about \d+k XP$/.test(l))),
-		JSON.stringify(open.window.lines));
+	assert.match(open.window.head, /^One run: \d+ quests \| \d+k XP$/);
+	assert.ok(open.window.lines.some((l) => /^“The Princess's Surprise” needs a second run \| \+\d+k XP$/.test(l)), JSON.stringify(open.window.lines));
+	assert.ok(open.window.lines.length <= 4, JSON.stringify(open.window.lines));
 	assert.equal(next.window, false, 'not on the step after it');
 });
 
 test('chains of more runs and of another dungeon say so (Scholomance; Razorfen Kraul, Horde)', { skip }, () => {
 	const [scholo] = window('Horde', 'Orc', 'scholomance');
-	assert.ok(scholo.window.lines.some((l) => /^“The Lich, Ras Frostwhisper” needs 3 more runs: \+8 quests, about \d+k XP$/.test(l)), JSON.stringify(scholo.window));
+	assert.ok(scholo.window.lines.some((l) => /^“The Lich, Ras Frostwhisper” needs 3 more runs \| \+\d+k XP$/.test(l)), JSON.stringify(scholo.window));
 	const [rfk] = window('Horde', 'Orc', 'razorfen-kraul');
-	assert.ok(rfk.window.lines.some((l) => /^“Hearts of Zeal” needs a run of Scarlet Monastery: \+1 quest, about \d+k XP$/.test(l)), JSON.stringify(rfk.window));
+	assert.ok(rfk.window.lines.some((l) => /^“Hearts of Zeal” needs a run of Scarlet Monastery \| \+\d+k XP$/.test(l)), JSON.stringify(rfk.window));
 });
 
 test('a page whose run opens no chain that needs another run: no heads-up (Gnomeregan)', { skip }, () => {
@@ -262,12 +265,36 @@ emit({ x(24400), x(950), x(640), x(40), x(0) or false, x(nil) or false })`);
 	assert.deepEqual(xp, ['24k', '1k', '600', '100', false, false]);
 });
 
-test('the lines without XP data, and a chain of another dungeon needing more than one run', () => {
+test('the lines and their XP column, without XP data, and a chain of another dungeon needing more than one run', () => {
 	const [lines] = run(`
 local KD = Polestar.KindDungeon
-emit({ KD.RunHead({ n = 3, xp = 0 }), KD.RunHead({ n = 0, xp = 0 }) or false,
-	KD.RunLine({ n = 1, xp = 0, runs = 1 }, "X"), KD.RunLine({ n = 2, xp = 0, runs = 3 }, "X"),
-	KD.RunLine({ n = 1, xp = 0, runs = 1, other = "Y" }, "X"), KD.RunLine({ n = 4, xp = 9000, runs = 2, other = "Y" }, "X") })`);
-	assert.deepEqual(lines, ['One run: 3 quests', false, 'X needs a second run: +1 quest', 'X needs 3 more runs: +2 quests',
-		'X needs a run of Y: +1 quest', 'X needs 2 runs of Y: +4 quests, about 9k XP']);
+local function both(a, b) return { a or false, b or false } end
+emit({ both(KD.RunHead({ n = 3, xp = 0 })), both(KD.RunHead({ n = 7, xp = 24400 })), KD.RunHead({ n = 0, xp = 0 }) or false,
+	both(KD.RunLine({ n = 1, xp = 0, runs = 1 }, "X")), both(KD.RunLine({ n = 2, xp = 0, runs = 3 }, "X")),
+	both(KD.RunLine({ n = 1, xp = 0, runs = 1, other = "Y" }, "X")), both(KD.RunLine({ n = 4, xp = 9000, runs = 2, other = "Y" }, "X")),
+	KD.RunFacts({ n = 2, xp = 9000 }), KD.RunFacts({ n = 1, xp = 0 }) })`);
+	assert.deepEqual(lines, [['One run: 3 quests', false], ['One run: 7 quests', '24k XP'], false,
+		['X needs a second run', false], ['X needs 3 more runs', false], ['X needs a run of Y', false], ['X needs 2 runs of Y', '+9k XP'],
+		'+2 quests, about 9k XP', '+1 quest']);
+});
+
+// Five chains (Blackrock Spire, Alliance, has five): the most XP first, three of them and "2 more chains" with the rest's
+// XP together; a chain without XP data has no figure.
+test('past four chains the heads-up keeps three, most XP first, and counts the rest', () => {
+	const [out] = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: `
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide({ id = "test/runs", pack = "test", title = "Deep Hold", kind = "dungeon", category = "Dungeons", minLevel = 20, maxLevel = 30,
+	steps = { { title = "S", goals = { { t = "accept", quest = 7, title = "Kobold Camp Cleanup", npc = 197, npcName = "Marshal McBride" } } } } })
+stub.login()
+local chains = {}
+for i, xp in ipairs({ 3000, 12000, 0, 8000, 26000 }) do chains[i] = { title = "Q" .. i, n = 1, xp = xp, runs = 1 } end
+Polestar.Engine.KindModels.runs = function() return { key = "deep-hold", one = { n = 9, xp = 50000 }, chains = chains } end
+Polestar.Set("ui.shown", true)
+Polestar.Engine.SetGuide("test/runs")
+stub.advance(0.5)
+${PLAIN}
+emit(shown())` }).emitted;
+	assert.equal(out.head, 'One run: 9 quests | 50k XP');
+	assert.deepEqual(out.lines, ['“Q5” needs a second run | +26k XP', '“Q2” needs a second run | +12k XP', '“Q4” needs a second run | +8k XP',
+		'2 more chains | +3k XP']);
 });

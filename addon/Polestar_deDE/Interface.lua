@@ -6035,6 +6035,7 @@ L["Level %d: come back at %d"] = "Stufe %d: komm mit %d wieder"
 L["A guide to the key or attunement you still need, ending at the entrance."] = "Eine Anleitung zum Schlüssel oder zur Einstimmung, die du noch brauchst, bis zum Eingang."
 L["Review"] = "Ansehen"
 L["Left out: you skipped them"] = "Ausgelassen: von dir übersprungen"
+-- L["%d more chains"] = ""
 
 -- UI/DungeonTracker.lua
 L["%d / %d bosses"] = "%d / %d Bosse"
@@ -6180,16 +6181,14 @@ L["Beast"] = "Wildtier"
 L["%s spawns on your map"] = "%s-Fundorte auf deiner Karte"
 
 -- Core/KindDungeon.lua
--- L["One run: %s, about %s XP"] = ""
 -- L["One run: %s"] = ""
--- L["%s needs %d runs of %s: +%s, about %s XP"] = ""
--- L["%s needs %d runs of %s: +%s"] = ""
--- L["%s needs a run of %s: +%s, about %s XP"] = ""
--- L["%s needs a run of %s: +%s"] = ""
--- L["%s needs %d more runs: +%s, about %s XP"] = ""
--- L["%s needs %d more runs: +%s"] = ""
--- L["%s needs a second run: +%s, about %s XP"] = ""
--- L["%s needs a second run: +%s"] = ""
+-- L["+%s XP"] = ""
+-- L["+%s, about %s XP"] = ""
+-- L["+%s"] = ""
+-- L["%s needs %d runs of %s"] = ""
+-- L["%s needs a run of %s"] = ""
+-- L["%s needs %d more runs"] = ""
+-- L["%s needs a second run"] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Zurück zu %s"

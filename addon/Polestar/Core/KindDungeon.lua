@@ -20,9 +20,10 @@
 --
 --   KindDungeon.KeyOf(def) -> key | nil   -- the dungeon a guide is for: its `dungeon`, a
 --       Dungeons pick-up or hand-in guide's, else the dungeon its title names
---   KindDungeon.RunHead(one) -> text | nil    "One run: 7 quests, about 24k XP"
---   KindDungeon.RunLine(chain, title) -> text  "“The Fate of the Kingdom” needs a second run: +2 quests, about 9k XP";
+--   KindDungeon.RunHead(one) -> text, fig | nil   "One run: 7 quests", "24k XP" (fig nil without XP)
+--   KindDungeon.RunLine(chain, title) -> text, fig  "“The Fate of the Kingdom” needs a second run", "+9k XP";
 --       title: the chain's title as the caller shows it (quoted, coloured)
+--   KindDungeon.RunFig(xp) -> "+9k XP" | nil        KindDungeon.RunFacts(chain) -> "+2 quests, about 9k XP"
 
 local ADDON, ns = ...
 
@@ -148,30 +149,41 @@ end
 
 local function quests(n) return n == 1 and ns.L["1 quest"] or format(ns.L["%d quests"], n) end
 
+-- The run's words and, apart, its XP for a right-hand column ("One run: 7 quests", "24k XP"): a figure kept
+-- out of the sentence never breaks across its lines.
 function KD.RunHead(one)
 	if not (one and one.n > 0) then return nil end
 	local xp = D().RunXP(one.xp)
-	if xp then return format(ns.L["One run: %s, about %s XP"], quests(one.n), xp) end
-	return format(ns.L["One run: %s"], quests(one.n))
+	return format(ns.L["One run: %s"], quests(one.n)), xp and format(ns.L["%s XP"], xp) or nil
+end
+
+function KD.RunFig(n)
+	local xp = D().RunXP(n)
+	return xp and format(ns.L["+%s XP"], xp) or nil
+end
+
+-- A chain's quests and XP in words (its tooltip; the hand-in trip's pick): "+2 quests, about 9k XP".
+function KD.RunFacts(c)
+	local q, xp = quests(c.n), D().RunXP(c.xp)
+	if xp then return format(ns.L["+%s, about %s XP"], q, xp) end
+	return format(ns.L["+%s"], q)
 end
 
 -- "a second run" for one more of this dungeon, "%d more runs" from two (no ordinals past second); another
--- dungeon's "a run of" / "%d runs of".
+-- dungeon's "a run of" / "%d runs of". Its XP apart (KD.RunFig), for the column.
 function KD.RunLine(c, title)
 	local L = ns.L
-	local q, xp = quests(c.n), D().RunXP(c.xp)
+	local text
 	if c.other and c.runs > 1 then
-		if xp then return format(L["%s needs %d runs of %s: +%s, about %s XP"], title, c.runs, c.other, q, xp) end
-		return format(L["%s needs %d runs of %s: +%s"], title, c.runs, c.other, q)
+		text = format(L["%s needs %d runs of %s"], title, c.runs, c.other)
 	elseif c.other then
-		if xp then return format(L["%s needs a run of %s: +%s, about %s XP"], title, c.other, q, xp) end
-		return format(L["%s needs a run of %s: +%s"], title, c.other, q)
+		text = format(L["%s needs a run of %s"], title, c.other)
 	elseif c.runs > 1 then
-		if xp then return format(L["%s needs %d more runs: +%s, about %s XP"], title, c.runs, q, xp) end
-		return format(L["%s needs %d more runs: +%s"], title, c.runs, q)
+		text = format(L["%s needs %d more runs"], title, c.runs)
+	else
+		text = format(L["%s needs a second run"], title)
 	end
-	if xp then return format(L["%s needs a second run: +%s, about %s XP"], title, q, xp) end
-	return format(L["%s needs a second run: +%s"], title, q)
+	return text, KD.RunFig(c.xp)
 end
 
 function M.tracker()
