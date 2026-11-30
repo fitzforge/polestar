@@ -55,7 +55,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		local show = ns.Get("ui.shown") and not GF.RulesHide() and not ns.PauseHides("window")
 		F:SetShown(show and true or false)
 		-- Docked action buttons float again, or come back (QoL/Buttons.lua).
-		if GF.live then ns.Fire("GUIDE_WINDOW_PLACED") end
+		GF.DockFollow()
 	end
 
 	-- The toggle (/polestar, the key binding, the minimap button) inside, with
@@ -99,7 +99,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		else
 			F:SetPoint("TOPRIGHT", UIParent, "TOPRIGHT", -64, -240)
 		end
-		if GF.live then ns.Fire("GUIDE_WINDOW_PLACED") end
+		GF.DockFollow()
 	end
 
 	-- The corner exactly where the window stands: rounded, the re-pin would move
@@ -277,7 +277,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- After a move (ns.DragWindow, which the bars and the foot carry): the spot kept.
 	local function dragStop()
 		if follow then follow:SetScript("OnUpdate", nil) end
-		ns.Fire("GUIDE_WINDOW_PLACED")
+		GF.DockFollow()
 		savePosition()
 		-- The class quest card on the window flips below it when there is no room above.
 		if UI.ClassToast and UI.ClassToast.Place then UI.ClassToast.Place(false) end

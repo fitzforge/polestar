@@ -4660,10 +4660,16 @@ ns.On("SETTING_CHANGED", function(path)
 		place()
 	end
 	-- The guide window keeps the row's strip, or gives it back (a size or
-	-- the scale changes its height).
-	if path == "qol.buttonDock" or path == "qol" or all or (QoL.On("buttonDock") and (PLACE_KEYS[path] or path == "buttons")) then
-		if path == "qol.buttonDock" then place() end
+	-- the scale changes its height). A whole profile's or section's change
+	-- lays the window out again only when the strip it keeps is no longer
+	-- the row's height: with the dock off before and after, nothing moved.
+	if path == "qol.buttonDock" then
+		place()
 		ns.Fire("ACTION_DOCK")
+	elseif path == "qol" or all or (QoL.On("buttonDock") and (PLACE_KEYS[path] or path == "buttons")) then
+		local GF = ns.UI and ns.UI.GuideFrame
+		local F = GF and GF.frame
+		if F and (F.psDock or 0) ~= math.floor(Buttons.DockHeight(F) + 0.5) then ns.Fire("ACTION_DOCK") end
 	end
 	-- (And a whole profile's or section's change: path "" or "qol".)
 	local section = path == "" or path == "qol"

@@ -613,6 +613,16 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- top-right one, clear of the header's menu button. Under Follows the step
 	-- it sets the width alone and keeps the corner, Grow upward or not: over
 	-- the top it was where no one looks for it, and the corner moved the window.
+	-- The live window moved, changed size, showed or hid: docked action
+	-- buttons follow (QoL/Buttons.lua). Said only while the dock is on or the
+	-- set still lies in the row: a message is a new moment (ns.Fire), which
+	-- starts the per-moment memos over, and with the buttons floating nobody
+	-- listens.
+	function GF.DockFollow()
+		local Q = GF.live and ns.QoL
+		if Q and Q.On and (Q.On("buttonDock") or (Q.Buttons and Q.Buttons.Docked and Q.Buttons.Docked())) then ns.Fire("GUIDE_WINDOW_PLACED") end
+	end
+
 	function GF.PlaceGrip()
 		local grip = GF.grip
 		if not grip then return end
@@ -833,7 +843,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- The heads-up card onto the skin's edge, should it have changed (ClassToast.Refit).
 		if GF.live and UI.ClassToast and UI.ClassToast.Refit then UI.ClassToast.Refit() end
 		-- Docked action buttons follow the window's new size (QoL/Buttons.lua).
-		if GF.live then ns.Fire("GUIDE_WINDOW_PLACED") end
+		GF.DockFollow()
 	end
 
 	-- Where the window's parts sit, for a host that shows only some of it (the
