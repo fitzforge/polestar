@@ -692,7 +692,19 @@ mod tests {
 		// #4112, Swiftfyre's Dungeon Set 2 guides #4248, uNBEx's right-click ping #4503 and AreChen's Free mode prototype
 		// #4104 (0.4.4).
 		let src = read_source(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..").join(SOURCE)).unwrap();
-		let want = [("PRDesrochers", 293), ("aronjanosch", 954), ("CDVolvik", 1012), ("IgorMagals", 724), ("Caliber", 2344), ("petllama", 2228), ("HumiD", 4112), ("Swiftfyre", 4248), ("uNBEx", 4503), ("AreChen", 4104)].map(|(n, r)| (n.to_string(), r));
+		let want = [
+			("PRDesrochers", 293),
+			("aronjanosch", 954),
+			("CDVolvik", 1012),
+			("IgorMagals", 724),
+			("Caliber", 2344),
+			("petllama", 2228),
+			("HumiD", 4112),
+			("Swiftfyre", 4248),
+			("uNBEx", 4503),
+			("AreChen", 4104),
+		]
+		.map(|(n, r)| (n.to_string(), r));
 		assert_eq!(ideas(&src), want, "{:?}", src.ideas);
 	}
 
