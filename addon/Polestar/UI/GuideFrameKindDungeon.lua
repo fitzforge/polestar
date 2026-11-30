@@ -370,7 +370,7 @@ ns.UI.GuideFrame.Part(function(GF)
 					tip[#tip + 1] = cf and { left = text, right = cf } or text
 				end
 				local more = format(L["%d more chains"], #chains - shown)
-				l.Text:SetText(col("textDim", more))
+				l.Text:SetText(col("textMuted", more))
 				l.Text:SetMaxLines(1)
 				l.Fig:SetText(KD.RunFig(xp) or "")
 				l.psTip = { title = more, lines = tip }
