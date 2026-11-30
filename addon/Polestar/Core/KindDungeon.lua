@@ -33,7 +33,7 @@
 --       title: the chain's title as the caller shows it (quoted, coloured)
 --   KindDungeon.RunFig(xp) -> "+9k XP" | nil        KindDungeon.RunFacts(chain) -> "+2 quests, about 9k XP"
 --   KindDungeon.NextRunLine(chain, title) -> text   "“The Fate of the Kingdom” is done inside Blackrock Depths."; a
---       chain of 3 runs or more says which: "… inside Blackrock Depths: run 2 of 3."
+--       chain of 3 runs or more says which first (a cut line keeps it): "Run 2 of 3: … inside Blackrock Depths."
 --   KindDungeon.PickNextRun(model)    the open chains' quests are picked (CharState().nextRunPicks, by quest id):
 --       the stop shows their accepts again, to take now
 --   KindDungeon.LeaveNextRun(model)   the open chains are left out: Engine.SkipQuest of each quest, its undo the
@@ -244,7 +244,7 @@ end
 
 function KD.NextRunLine(c, title)
 	local L = ns.L
-	if (c.of or 0) >= 3 then return format(L["%s is done inside %s: run %d of %d."], title, c.name, c.run, c.of) end
+	if (c.of or 0) >= 3 then return format(L["Run %d of %d: %s is done inside %s."], c.run, c.of, title, c.name) end
 	return format(L["%s is done inside %s."], title, c.name)
 end
 

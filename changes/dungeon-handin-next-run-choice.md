@@ -8,4 +8,4 @@ section: players
   dungeon" leaves the chain out and the guide moves on; "Unskip it" brings it
   back. The quest's note now reads "Next run: Emperor Dagran Thaurissan in
   Blackrock Depths.", and chains of three runs or more say which run this is
-  ("run 2 of 3").
+  ("Run 2 of 3").

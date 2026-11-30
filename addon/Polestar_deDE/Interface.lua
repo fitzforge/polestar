@@ -6195,7 +6195,7 @@ L["%s spawns on your map"] = "%s-Fundorte auf deiner Karte"
 -- L["%s needs a run of %s"] = ""
 -- L["%s needs %d more runs"] = ""
 -- L["%s needs a second run"] = ""
--- L["%s is done inside %s: run %d of %d."] = ""
+-- L["Run %d of %d: %s is done inside %s."] = ""
 -- L["%s is done inside %s."] = ""
 
 -- Dungeons/Handin.lua

@@ -518,13 +518,26 @@ ns.UI.GuideFrame.Part(function(GF)
 			for i = #m.left + 1, #f.Left do f.Left[i]:Hide() end
 		end,
 		layout = function(f, m, width)
+			-- A row of the region whose words may need two lines (the head at 260, "Left out: “…”" beside
+			-- Unskip it): its text from the row's top, the row as tall as they are; never cut at one line.
+			local function wrapRow(r, y, rw)
+				place(r, f, y, width)
+				r.Text:SetWordWrap(true)
+				if r.Text.SetMaxLines then r.Text:SetMaxLines(2) end
+				r.Text:ClearAllPoints()
+				r.Text:SetPoint("TOPLEFT", r, "TOPLEFT", TEXT_X, -5)
+				r.Text:SetWidth(max(20, width - TEXT_X - PAD - rw))
+				local rh = max(ROW, floor(r.Text:GetStringHeight() + 0.5) + 10)
+				r:SetHeight(rh)
+				return rh
+			end
 			local y = 0
 			local open = #m.open > 0
 			f.Head:SetShown(open)
 			f.Pick:SetShown(open)
 			f.Done:SetShown(open)
 			if open then
-				y = place(f.Head, f, 0, width)
+				y = wrapRow(f.Head, 0, 0)
 				for i = 1, f.psLines or 0 do
 					local l = f.Lines[i]
 					l:ClearAllPoints()
@@ -559,10 +572,9 @@ ns.UI.GuideFrame.Part(function(GF)
 			end
 			for i = 1, #m.left do
 				local r = f.Left[i]
-				y = y + place(r, f, y, width)
+				y = y + wrapRow(r, y, r.Link:GetWidth() + 8)
 				r.Link:ClearAllPoints()
 				r.Link:SetPoint("RIGHT", r, "TOPRIGHT", -PAD, -ROW / 2)
-				r.Text:SetWidth(max(20, width - TEXT_X - PAD - r.Link:GetWidth() - 8))
 			end
 			return y + 4
 		end,

@@ -6438,7 +6438,7 @@ L["%s spawns on your map"] = "Points d'apparition de %s sur votre carte"
 -- L["%s needs a run of %s"] = ""
 -- L["%s needs %d more runs"] = ""
 -- L["%s needs a second run"] = ""
--- L["%s is done inside %s: run %d of %d."] = ""
+-- L["Run %d of %d: %s is done inside %s."] = ""
 -- L["%s is done inside %s."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.

@@ -9407,7 +9407,7 @@ done in of how many, all from `Dungeons.ChainRun`, so the figures are the
 pick-up guide's heads-up's whatever the run already did). The region
 `nextrun` (`Engine.KindModels.nextrun`, Core/KindDungeon.lua) stands for the
 accept while the chain is undecided ("This chain continues in another run",
-"“The Fate of the Kingdom” is done inside Blackrock Depths.", "run 2 of 3"
+"“The Fate of the Kingdom” is done inside Blackrock Depths.", "Run 2 of 3:" first
 for a chain of three runs or more): Pick it up for my next run
 (`CharState().nextRunPicks`) gives the accept its row back; I'm done with
 this dungeon (this chain, for another dungeon's) is `Engine.SkipQuest` of the
