@@ -6251,7 +6251,6 @@ L["Level %d: come back at %d"] = "Уровень %d: возвращайтесь 
 L["A guide to the key or attunement you still need, ending at the entrance."] = "Руководство по ключу или допуску, которые вам ещё нужны, до самого входа."
 L["Review"] = "Посмотреть"
 L["Left out: you skipped them"] = "Пропущено: вы их пропустили"
--- L["%d more chains"] = ""
 -- L["This chain continues in another run"] = ""
 -- L["Pick it up for my next run"] = ""
 -- L["Take it from %s now."] = ""
@@ -6404,14 +6403,8 @@ L["Beast"] = "звери"
 L["%s spawns on your map"] = "Места появления: %s — на карте"
 
 -- Core/KindDungeon.lua
--- L["One run: %s"] = ""
--- L["+%s XP"] = ""
 -- L["+%s, about %s XP"] = ""
 -- L["+%s"] = ""
--- L["%s needs %d runs of %s"] = ""
--- L["%s needs a run of %s"] = ""
--- L["%s needs %d more runs"] = ""
--- L["%s needs a second run"] = ""
 -- L["Run %d of %d: %s is done inside %s."] = ""
 -- L["%s is done inside %s."] = ""
 

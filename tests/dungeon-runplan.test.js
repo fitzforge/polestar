@@ -2,7 +2,7 @@
 // Dungeons.RunPlan (Dungeons/Pickup.lua): what one run of a dungeon does, and the chains it opens out in the
 // world that need an instance again: Blackrock Depths' The Bearer of Bad News is handed in to King Magni
 // Bronzebeard, whose The Fate of the Kingdom sends the player back for Emperor Dagran Thaurissan. The
-// pick-up guide says it before the run and the hand-in trip's end offers those chains, with the same numbers.
+// hand-in trip's end offers those chains (ChainRun), with the same numbers.
 // A world of our own first, then the real pages (needs the built Codex; skipped without it).
 
 const { test } = require('node:test');
@@ -74,7 +74,7 @@ PLAN = { take = { { quest = { id = 90721 }, rec = QUESTS[90721] } }, carried = {
 function describe(rp)
 	if not rp then return false end
 	local more = {}
-	for _, m in ipairs(rp.more) do more[#more + 1] = { m.title, m.quest, m.quests, m.xp, m.runs, m.dungeon, m.finalTitle } end
+	for _, m in ipairs(rp.more) do more[#more + 1] = { m.title, m.quest, m.quests, m.xp, m.runs, m.dungeon } end
 	return { one = { rp.one.n, rp.one.xp }, more = more }
 end
 `;
@@ -88,8 +88,8 @@ test('one run: the takes and what is given inside with them; the chains opened o
 	assert.deepEqual(rp, {
 		one: [2, 1300],
 		more: [
-			['The Fate', 90722, [90722, 90723], 2500, 1, 'deep-hold', 'The Crown'],
-			['Far Away', 90725, [90725], 800, 1, 'other-hold', 'Far Away'],
+			['The Fate', 90722, [90722, 90723], 2500, 1, 'deep-hold'],
+			['Far Away', 90725, [90725], 800, 1, 'other-hold'],
 		],
 	});
 });
@@ -98,14 +98,14 @@ test('runs are counted per chain: handed in outside, a quest the instance gives 
 	const [rp] = run(`
 QUESTS[90722]["end"].npc = { 90702 }
 emit(describe(Polestar.Dungeons.RunPlan("deep-hold", PLAN)))`);
-	assert.deepEqual(rp.more[0], ['The Fate', 90722, [90722, 90723], 2500, 2, 'deep-hold', 'The Crown']);
+	assert.deepEqual(rp.more[0], ['The Fate', 90722, [90722, 90723], 2500, 2, 'deep-hold']);
 });
 
 test('the errands out in the world before a chain are after the run: a follow-up of theirs in the same dungeon is a second run', () => {
 	const [rp] = run(`
 QUESTS[90725].objectives = { { type = "kill", id = 90711, count = 1, text = "Gate Boss" } }
 emit(describe(Polestar.Dungeons.RunPlan("deep-hold", PLAN)))`);
-	assert.deepEqual(rp.more[1], ['Far Away', 90725, [90725], 800, 1, 'deep-hold', 'Far Away']);
+	assert.deepEqual(rp.more[1], ['Far Away', 90725, [90725], 800, 1, 'deep-hold']);
 });
 
 test('a chain done or in the log already is no more runs; a quest of the other side is none either', () => {
@@ -200,7 +200,7 @@ test('the real pages, Horde: The Royal Rescue after Blackrock Depths; Hearts of 
 
 // The whole chain, as the hand-in trip follows it: Uldaman's Amulet of Secrets (its amulet out in the world, handed
 // in to Hammertoe Grez after the run) opens six quests in the Badlands and Ironforge before The Lost Tablets of
-// Will, whose tablet is inside Uldaman; the trip says "Next run: Tablet of Will in Uldaman", so does the heads-up.
+// Will, whose tablet is inside Uldaman; the trip says "Next run: Tablet of Will in Uldaman".
 // A quest nothing gives (Blackfathom Deeps' second Amongst the Ruins, 908) is no chain.
 test('the real pages: a chain six quests out in the world after a quest handed in after the run (Uldaman, Alliance); none from a quest nothing gives', { skip }, () => {
 	const A = real('Alliance', 'Human', 60, ['uldaman']);
@@ -249,73 +249,7 @@ emit(out)`,
 	assert.deepEqual(at('Horde', 'Orc', [4081, 4082, 4132]).slice(0, 3), [[1, 3, 'blackrock-depths'], [2, 3, 'blackrock-depths'], [3, 3, 'blackrock-depths']]);
 	const A = at('Alliance', 'Human', [5382, 5515, 5384, 5466]);
 	assert.deepEqual(A.slice(0, 4), [[1, 4, 'scholomance'], [2, 4, 'scholomance'], [3, 4, 'scholomance'], [4, 4, 'scholomance']]);
-	assert.deepEqual(A[4], [4362, 4363], 'The Fate of the Kingdom on: it and The Princess\'s Surprise, the pick-up guide\'s chain');
-});
-
-// The pick-up guide's heads-up (Core/KindDungeon.lua's runs model, UI/GuideFrameKindDungeon.lua's "runs" region):
-// on the step the guide opens at, what one run does and a line a chain, as the window shows them; nothing on the
-// steps after it, nor on a page whose run opens no such chain.
-const PLAIN = `
-local function plain(s) return ((s or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
-local function shown()
-	local GF = Polestar.UI.GuideFrame
-	GF.Render() GF.Layout()
-	local f = GF.RegionFrame("runs")
-	if not (f and GF.RegionShown("runs")) then return false end
-	local lines = {}
-	for i = 1, f.psLines or 0 do
-		local l = f.Lines[i]
-		if l:IsShown() then lines[#lines + 1] = plain(l.Text:GetText()) .. " | " .. plain(l.Fig:GetText()) end
-	end
-	return { head = f.Head:IsShown() and (plain(f.Head.Text:GetText()) .. " | " .. plain(f.Head.Fig:GetText())) or false, lines = lines }
-end
-`;
-function window(faction, race, key, then) {
-	const packs = localPacks();
-	return runAddon({
-		stubs: ['stub_world.lua', ...packs.stubs],
-		before: packs.before,
-		addons: ['Polestar'],
-		login: true,
-		script: `
-local w = stub.world
-w.level, w.race, w.raceName, w.faction = 60, "${race}", "${race}", "${faction}"
-w.class, w.className = "WARRIOR", "WARRIOR"
-Polestar.Set("ui.shown", true)
-local D, E = Polestar.Dungeons, Polestar.Engine
-D.Load()
-${PLAIN}
-D.PickUp("${key}")
-stub.advance(0.5)
-local rp = E.GetGuide().runPlan
-emit({ at = E.GetStepIndex(), window = shown(), more = rp and #rp.more or 0 })
-${then || ''}`,
-	}).emitted;
-}
-
-test('the pick-up guide says before the run what one run does and which chains need another (Blackrock Depths, Alliance)', { skip }, () => {
-	const [open, next] = window('Alliance', 'Human', 'blackrock-depths', `
-E.Goto(E.GetStepIndex() + 1)
-stub.advance(0.5)
-emit({ window = shown() })`);
-	assert.ok(open.more > 0);
-	assert.match(open.window.head, /^One run: \d+ quests \| \d+k XP$/);
-	assert.ok(open.window.lines.some((l) => /^“The Princess's Surprise” needs a second run \| \+\d+k XP$/.test(l)), JSON.stringify(open.window.lines));
-	assert.ok(open.window.lines.length <= 4, JSON.stringify(open.window.lines));
-	assert.equal(next.window, false, 'not on the step after it');
-});
-
-test('chains of more runs and of another dungeon say so (Scholomance; Razorfen Kraul, Horde)', { skip }, () => {
-	const [scholo] = window('Horde', 'Orc', 'scholomance');
-	assert.ok(scholo.window.lines.some((l) => /^“The Lich, Ras Frostwhisper” needs 3 more runs \| \+\d+k XP$/.test(l)), JSON.stringify(scholo.window));
-	const [rfk] = window('Horde', 'Orc', 'razorfen-kraul');
-	assert.ok(rfk.window.lines.some((l) => /^“Hearts of Zeal” needs a run of Scarlet Monastery \| \+\d+k XP$/.test(l)), JSON.stringify(rfk.window));
-});
-
-test('a page whose run opens no chain that needs another run: no heads-up (Gnomeregan)', { skip }, () => {
-	const [gnomer] = window('Alliance', 'Human', 'gnomeregan');
-	assert.equal(gnomer.more, 0);
-	assert.equal(gnomer.window, false);
+	assert.deepEqual(A[4], [4362, 4363], 'The Fate of the Kingdom on: it and The Princess\'s Surprise, RunPlan\'s chain');
 });
 
 test('the XP figure: whole thousands, hundreds under a thousand, none for 0', () => {
@@ -325,41 +259,24 @@ emit({ x(24400), x(950), x(640), x(40), x(0) or false, x(nil) or false })`);
 	assert.deepEqual(xp, ['24k', '1k', '600', '100', false, false]);
 });
 
-test('the lines and their XP column, without XP data, and a chain of another dungeon needing more than one run', () => {
-	const [lines] = run(`
+test('the choice\'s quests and XP in words, without XP data too', () => {
+	const [facts] = run(`
 local KD = Polestar.KindDungeon
-local function both(a, b) return { a or false, b or false } end
-emit({ both(KD.RunHead({ n = 3, xp = 0 })), both(KD.RunHead({ n = 7, xp = 24400 })), KD.RunHead({ n = 0, xp = 0 }) or false,
-	both(KD.RunLine({ n = 1, xp = 0, runs = 1 }, "X")), both(KD.RunLine({ n = 2, xp = 0, runs = 3 }, "X")),
-	both(KD.RunLine({ n = 1, xp = 0, runs = 1, other = "Y" }, "X")), both(KD.RunLine({ n = 4, xp = 9000, runs = 2, other = "Y" }, "X")),
-	KD.RunFacts({ n = 2, xp = 9000 }), KD.RunFacts({ n = 1, xp = 0 }) })`);
-	assert.deepEqual(lines, [['One run: 3 quests', false], ['One run: 7 quests', '24k XP'], false,
-		['X needs a second run', false], ['X needs 3 more runs', false], ['X needs a run of Y', false], ['X needs 2 runs of Y', '+9k XP'],
-		'+2 quests, about 9k XP', '+1 quest']);
+emit({ KD.RunFacts({ n = 2, xp = 9000 }), KD.RunFacts({ n = 1, xp = 0 }) })`);
+	assert.deepEqual(facts, ['+2 quests, about 9k XP', '+1 quest']);
 });
 
-// Five chains (Blackrock Spire, Alliance, has five): the most XP first, three of them and "2 more chains" with the rest's
-// XP together; a chain without XP data has no figure.
-test('past four chains the heads-up keeps three, most XP first, and counts the rest', () => {
-	const [out] = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: `
-Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
-Polestar.RegisterGuide({ id = "test/runs", pack = "test", title = "Deep Hold", kind = "dungeon", category = "Dungeons", minLevel = 20, maxLevel = 30,
-	steps = { { title = "S", goals = { { t = "accept", quest = 7, title = "Kobold Camp Cleanup", npc = 197, npcName = "Marshal McBride" } } } } })
-stub.login()
-local chains = {}
-for i, xp in ipairs({ 3000, 12000, 0, 8000, 26000 }) do chains[i] = { title = "Q" .. i, n = 1, xp = xp, runs = 1 } end
-Polestar.Engine.KindModels.runs = function() return { key = "deep-hold", one = { n = 9, xp = 50000 }, chains = chains } end
-Polestar.Set("ui.shown", true)
-Polestar.Engine.SetGuide("test/runs")
-stub.advance(0.5)
-${PLAIN}
-emit(shown())` }).emitted;
-	assert.equal(out.head, 'One run: 9 quests | 50k XP');
-	assert.deepEqual(out.lines, ['“Q5” needs a second run | +26k XP', '“Q2” needs a second run | +12k XP', '“Q4” needs a second run | +8k XP',
-		'2 more chains | +3k XP']);
+// The pick-up guide says nothing of the runs after this one: the dungeon kind's regions are the picture, the level,
+// what was left out and the step; the hand-in trip's end keeps its choice.
+test('the pick-up guide has no second-run heads-up; the hand-in trip keeps its next-run choice', () => {
+	const [out] = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], login: true, script: `
+local GF = Polestar.UI.GuideFrame
+emit({ dungeon = GF.REGIONS.dungeon, handin = GF.REGIONS.handin, runs = Polestar.Engine.KindModels.runs ~= nil,
+	nextrun = Polestar.Engine.KindModels.nextrun ~= nil })` }).emitted;
+	assert.deepEqual(out, { dungeon: ['brief', 'ready', 'skipped', 'step'], handin: ['step', 'nextrun'], runs: false, nextrun: true });
 });
 
-// The heads-up and the hand-in trip's choice say the same: for every chain RunPlan gives on the real pages, ChainRun
+// RunPlan and the hand-in trip's choice say the same: for every chain RunPlan gives on the real pages, ChainRun
 // at its first quest gives the run after this one and the same runs in all, and the same quests from there.
 test('the real pages: ChainRun agrees with RunPlan on every chain (runs, quests)', { skip }, () => {
 	for (const [faction, race] of [['Horde', 'Orc'], ['Alliance', 'Human']]) {
@@ -399,10 +316,10 @@ emit(bad)`,
 	}
 });
 
-// The heads-up and the trip agree on an item only the instance gives that the guide never sends the player to loot
+// RunPlan and the trip agree on an item only the instance gives that the guide never sends the player to loot
 // before the quest (Naxxramas' Icebane quests, Frozen Rune: a run after Omarion's Handbook, which drops inside after
 // The Dread Citadel's attunement); Gnome Improvement's Moss Agate drops out in the world too: no run on either side.
-test('the real pages: the Icebane quests need a second run in the heads-up as on the trip; Gnome Improvement needs none on either', { skip }, () => {
+test('the real pages: the Icebane quests need a second run in RunPlan as on the trip; Gnome Improvement needs none on either', { skip }, () => {
 	for (const [faction, race] of [['Horde', 'Orc'], ['Alliance', 'Human']]) {
 		const packs = localPacks();
 		const [out] = runAddon({
@@ -428,7 +345,7 @@ end
 emit({ heads = heads, trip = trip })`,
 		}).emitted;
 		const heads = Array.isArray(out.heads) ? out.heads : [];
-		for (const id of [9234, 9235, 9236, 9237]) assert.ok(heads.includes(id), `${faction} heads-up lists ${id}: ${JSON.stringify(heads)}`);
+		for (const id of [9234, 9235, 9236, 9237]) assert.ok(heads.includes(id), `${faction} RunPlan lists ${id}: ${JSON.stringify(heads)}`);
 		assert.ok(!heads.includes(2948) && !heads.includes(2950), `${faction}: no Gnome Improvement / Nogg's Ring Redo`);
 		const trip = out.trip;
 		for (const id of [9234, 9235, 9236, 9237]) assert.ok(trip.includes(`${id}:2/2@naxxramas`), `${faction}: ${JSON.stringify(trip)}`);
