@@ -3209,14 +3209,8 @@ local function tipLook(tip, on)
 	end
 	if icon then icon:SetTexture(Theme.Media(Theme.Icon and Theme.Icon("info") or "info")) end
 	own.rule:ClearAllPoints()
-	if rawget(tip, "psTuck") and tip.Toggle then
-		-- A folded profession tip (Polestar's psTuck): its "i" on the line, the line from it on through its middle.
-		own.rule:SetPoint("LEFT", tip.Toggle, "RIGHT", 2, 0)
-		own.rule:SetPoint("RIGHT", tip, "RIGHT", -12, 0)
-	else
-		own.rule:SetPoint("TOPLEFT", tip, "TOPLEFT", 11, 0)
-		own.rule:SetPoint("TOPRIGHT", tip, "TOPRIGHT", -12, 0)
-	end
+	own.rule:SetPoint("TOPLEFT", tip, "TOPLEFT", 11, 0)
+	own.rule:SetPoint("TOPRIGHT", tip, "TOPRIGHT", -12, 0)
 	own.rule:SetHeight(pixel(tip))
 	local r, g, b = Theme.Color("textMuted")
 	own.rule:SetVertexColor(r, g, b, 0.35)

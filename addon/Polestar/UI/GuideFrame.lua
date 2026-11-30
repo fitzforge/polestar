@@ -3663,11 +3663,10 @@ GF.Part(function(GF)
 		card.Tip.psNote = note
 		card.Tip.Text:SetText(note or (pic and L["Picture of this spot"]) or "")
 		card.Tip:SetShown(note ~= nil or pic ~= nil)
-		-- A profession guide's tip is a short line: in full, or folded to "Tip" (ui.professionTipOpen, its chevron),
-		-- the whole text then its tooltip.
+		-- A profession guide's tip is always in full under its "i": no fold, no tooltip (the user, 2026-11-29).
 		card.Tip.psLine = E and E.GuideKind and E.GuideKind() == "profession" and true or nil
 		card.Tip.psNote = note
-		W.SetIcon(card.Tip.Toggle, GF.TipShownOpen() and "chevron-up" or "chevron-down")
+		W.SetIcon(card.Tip.Toggle, card.Tip.psLine and "info" or tipOpen and "chevron-up" or "chevron-down")
 		return groups, focus
 	end
 
@@ -4195,18 +4194,13 @@ GF.Part(function(GF)
 		tip.Toggle:EnableMouse(false)
 		tip.Toggle:SetPoint("TOPLEFT", tip, "TOPLEFT", PAD - 2, -3)
 		tip:SetScript("OnClick", function()
-			if tip.psLine then
-				ns.Set("ui.professionTipOpen", not GF.TipShownOpen())
-				W.HideTooltip(tip)
-			else
-				tipOpen = not tipOpen
-			end
-			W.SetIcon(tip.Toggle, GF.TipShownOpen() and "chevron-up" or "chevron-down")
+			if tip.psLine then return end
+			tipOpen = not tipOpen
+			W.SetIcon(tip.Toggle, tipOpen and "chevron-up" or "chevron-down")
 			GF.Layout()
 		end)
 		tip:SetScript("OnEnter", function()
 			GF.HoverIn()
-			if tip.psLine and tip.psNote and not GF.TipShownOpen() then W.Tooltip(tip, "ANCHOR_TOP", tip.psNote) end
 		end)
 		tip:SetScript("OnLeave", function() W.HideTooltip(tip) end)
 		card.Tip = tip
@@ -4701,11 +4695,5 @@ GF.Part(function(GF)
 	function GF.View() return view end
 	function GF.State() return state end
 	function GF.TipOpen() return tipOpen end
-	-- Whether the tip on the card shows open: a profession guide's by ui.professionTipOpen, any other's by tipOpen.
-	function GF.TipShownOpen()
-		local tip = card and card.Tip
-		if tip and tip.psLine then return ns.Get("ui.professionTipOpen") ~= false end
-		return tipOpen
-	end
 	function GF.SetTipOpen(open) tipOpen = open end
 end)
