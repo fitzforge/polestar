@@ -3088,11 +3088,11 @@ local function rail(parts)
 		return
 	end
 	layer:Show()
-	-- The regions that head the card (Polestar's PlacedRegions, third field: a profession guide's skill line) stand
+	-- The regions that head the card (Polestar's PlacedRegions, fourth field: a profession guide's skill line) stand
 	-- out of the card's inset, their glyph on the rail's column: the window's heading, not a step's line.
 	for _, p in ipairs(G and G.PlacedRegions and G.PlacedRegions() or {}) do
 		local f, pt, rel, rp, x, y = p[2], p[2]:GetPoint(1)
-		local glyph = p[3] and rawget(f, "Glyph")
+		local glyph = p[4] and rawget(f, "Glyph")
 		if glyph and pt and x == 0 then
 			local gl, cl = glyph:GetLeft(), parent:GetLeft()
 			local out = gl and cl and (gl + glyph:GetWidth() / 2) - (cl - CARD_X + RAIL) or 28
