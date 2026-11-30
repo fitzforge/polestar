@@ -6,8 +6,20 @@ folder Shaman
 levels 58-60
 zone Ironforge
 keywords Dungeon Set 2, Tier 0.5, T0.5, The Five Thunders, The Elements, Dungeon Set 1, Deliana, Mokvar, An Earnest Proposition, A Supernatural Device, Mux Manascrambler, Ectoplasmic Distiller, Extra-Dimensional Ghost Revealer, Just Compensation, Anthion Harmon, Dead Man's Plea, Ysida Harmon, Falrin Treeshaper, The Challenge, Theldren, Anthion's Parting Words, Bodley, Three Kings of Flame, Lord Valthalak, Brazier of Beckoning, Saving the Best for Last, Stratholme, Dire Maul, Blackrock Depths, Blackrock Spire, Scholomance
-reward text The Five Thunders: your class's Dungeon Set 2, eight pieces, each traded for its The Elements piece
+reward item 227013 227002 227021
+reward item 227011 227003 227019
+reward item 227016 227004 227024
+reward item 227009 227001 227017
+reward item 227014 227006 227022
+reward item 227010 227008 227018
+reward item 227012 227005 227020
+reward item 227015 227007 227023
 why The level 60 upgrade of your The Elements: a long chain, most of it dungeon runs for a group.
+
+# Reward: the eight pieces, helm to boots, one line per slot. Each line holds the slot's three cuts in the
+# order Anthion's Parting Words offers them (Relief's, Eruption's, Impact's): each hand-in gives the cut you pick.
+# Ids: items.json, the set pieces Deliana and Mokvar sell, grouped by cut as the hand-ins' reward bags
+# hold them; each piece's slot from the client's Item table.
 
 # The Dungeon Set 2 chain, Forever's copies for this class on each side (data/forever quests.json with
 # forever-db/corrections): An Earnest Proposition, A Supernatural Device (8922/8923), The Ectoplasmic
