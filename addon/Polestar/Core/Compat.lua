@@ -580,9 +580,9 @@ end
 function Compat.ObjectiveLabel(text)
 	if type(text) ~= "string" then return "" end
 	local s = text:gsub("|4[^|;]*;", ""):gsub("\194\160", " ")
-	s = s:gsub("^%s*%d+%s*/%s*%d+%s+", ""):gsub("%s*:%s*%d+%s*/%s*%d+%s*$", "")
+	s = s:gsub("^%s*%d+%s*/%s*%d+%s+", ""):gsub("[%s:]+%d+%s*/%s*%d+%s*$", "")
 	s = s:gsub("^%s+", ""):gsub("%s+$", "")
-	if s == "slain" then return "" end
+	if s == "slain" or s:match("^%d+%s*/%s*%d+$") then return "" end
 	return (s:gsub("%s+slain$", ""))
 end
 
