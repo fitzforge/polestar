@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.4.1 (2026-12-01)
+
+### For players
+
+- Entering some dungeons no longer shows a blocked-action warning about
+  Polestar.
+
 ## 0.4.4 (2026-11-30)
 
 ### For players
