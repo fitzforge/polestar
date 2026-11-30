@@ -8,6 +8,13 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
+const fs = require('node:fs');
+const path = require('node:path');
+const { parseGuide } = require('../tools/lib/dsl/parse');
+const { resolveGuide } = require('../tools/lib/dsl/resolve');
+const { emptyData } = require('../tools/lib/dsl/data');
+const { Diagnostics } = require('../tools/lib/dsl/diag');
+const { inline, GUIDE_KEYS } = require('../tools/lib/dsl/emit');
 
 const WORLD = `
 local w = stub.world
@@ -124,6 +131,87 @@ end
 `;
 
 const run = (script) => runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], login: true, script: WORLD + script }).emitted;
+
+function malletGuideWorld() {
+	const file = path.join(__dirname, '../guides/forever/miscellaneous/zulfarrak-mallet.guide');
+	const diag = new Diagnostics();
+	const guide = resolveGuide(parseGuide(fs.readFileSync(file, 'utf8'), file, diag), emptyData(), diag);
+	assert.deepEqual(diag.errors, []);
+	guide.id = 'test/mallet';
+	guide.pack = 'test';
+	return `
+w.setLevel(50)
+INSIDE, PAGE.key, PAGE.name = "zulfarrak", "zulfarrak", "Zul'Farrak"
+PAGE.quests = {}
+PAGE.entrance = { map = 1446, x = 38.7, y = 20.0 }
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 12, title = "Test", author = "Test", version = "1", license = "MIT" })
+assert(Polestar.RegisterGuide(${inline(guide, GUIDE_KEYS)}))
+Polestar.Guides.SuggestSource = function() return "test" end
+local mallet = { id = "mallet", kind = "item", item = { id = 9240, name = "Mallet of Zul'Farrak" }, note = "One mallet summons Gahz'rilla for the group." }
+D.Attunements = function() return { mallet } end
+D.AttunementState = function() return { done = (w.items[9240] or 0) > 0 } end
+`;
+}
+
+test("Zul'Farrak pick-ups include the actual mallet guide's acquisition chain before the entrance", () => {
+	const [out] = run(malletGuideWorld() + `
+local def = assert(D.PickupGuide(INSIDE))
+local rows, entrance = {}, 0
+for i, s in ipairs(def.steps) do
+	for _, g in ipairs(s.goals) do
+		if g.item then rows[#rows + 1] = { g.t, g.item, g.map, g.x, g.y } end
+		if g.entrance then entrance = i end
+	end
+end
+local source = Polestar.Guides.Get("test/mallet")
+def.steps[1].goals[1].count = 99
+emit({ missing = D.KeyMissing(INSIDE), rows = rows, entrance = entrance, steps = #def.steps, originalCount = source.steps[1].goals[1].count })
+`);
+	assert.equal(out.missing, true, 'the pick-up button stays available for a missing mallet');
+	assert.deepEqual(out.rows, [
+		['collect', 9241, 1425, 48.6, 68],
+		['use', 9241, 1425, 58.5, 77.5],
+		['collect', 9240, 1425, 58.5, 77.5],
+	]);
+	assert.equal(out.entrance, 3, 'two acquisition steps before the entrance');
+	assert.equal(out.steps, 3, 'the standalone guide\'s usage-only epilogue is left out');
+	assert.equal(out.originalCount, 1, 'the pick-up guide owns its copy of the steps');
+});
+
+test("a Sacred Mallet owner starts the Zul'Farrak preparation at the altar", () => {
+	const [out] = run(malletGuideWorld() + `
+w.addItem(9241)
+local def = assert(D.PickupGuide(INSIDE))
+def.id, def.pack, def.category = "test/pickup", "test", "Dungeons"
+assert(Polestar.RegisterGuide(def))
+E.SetGuide(def.id)
+stub.advance(0.5)
+local s = E.GetGuide().steps[E.GetStepIndex()]
+emit({ title = s.title, item = s.goals[1].item, verb = s.goals[1].t })
+`);
+	assert.equal(out.title, "Create the Mallet of Zul'Farrak");
+	assert.equal(out.item, 9241);
+	assert.equal(out.verb, 'use');
+});
+
+test('the finished mallet skips acquisition; without a curated guide the dungeon keeps its note', () => {
+	const [owned, fallback] = run(malletGuideWorld() + `
+w.addItem(9240)
+emit({ missing = D.KeyMissing(INSIDE), steps = #D.KeySteps(INSIDE) })
+w.removeItem(9240)
+Polestar.Lookup.CuratedGuide = function() return nil end
+PAGE.quests = { pq(92401, "A Frightened Request") }
+index()
+local def = assert(D.PickupGuide(INSIDE))
+local note = false
+for _, s in ipairs(def.steps) do
+	for _, g in ipairs(s.goals) do if g.t == "note" and g.text:find("Mallet of Zul'Farrak", 1, true) then note = true end end
+end
+emit({ missing = D.KeyMissing(INSIDE), steps = #D.KeySteps(INSIDE), note = note })
+`);
+	assert.deepEqual(owned, { missing: false, steps: 0 });
+	assert.deepEqual(fallback, { missing: false, steps: 0, note: true });
+});
 
 const CHAINS_DONE = 'w.complete({ 356, 99156, 447, 450, 451 })\n';
 
