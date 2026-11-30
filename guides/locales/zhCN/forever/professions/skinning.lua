@@ -55,7 +55,7 @@ return {
 	-- Step 12: Train Artisan Skinning
 	-- {skill:393} Skinning
 	["Train Artisan {skill:393}"] = "",
-	["Needs skill 200; no points past 225 without it."] = "",
+	["Needs skill 200; no points past 225 without it."] = "需要技能达到 200，学习后才能突破 225。",
 
 	-- Step 13: Skin beasts of level 21-40 until 225
 	["Skin beasts of level 21-40 until 225"] = "",

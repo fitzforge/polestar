@@ -13,8 +13,8 @@ return {
 
 	-- Step 2: Buy a Blacksmith Hammer
 	-- {item:5956} Blacksmith Hammer
-	["Buy a {item:5956}"] = "",
-	["A tool: it stays in your bags; most recipes need it."] = "",
+	["Buy a {item:5956}"] = "购买{item:5956}",
+	["A tool: it stays in your bags; most recipes need it."] = "这件工具放在背包里即可，大多数配方都需要它。",
 
 	-- Step 3: Get 56 Rough Stone
 	-- {item:2835} Rough Stone
@@ -39,8 +39,8 @@ return {
 	["Learn {spell:3922}"] = "",
 
 	-- Step 7: Go to an anvil
-	["Go to an anvil"] = "",
-	["Anvil"] = "",
+	["Go to an anvil"] = "前往铁砧",
+	["Anvil"] = "铁砧",
 
 	-- Step 8: Craft 28 Handfuls of Copper Bolts · keep them for the bombs at 56
 	["Craft 28 Handfuls of Copper Bolts · keep them for the bombs at 56"] = "",
@@ -138,7 +138,7 @@ return {
 
 	-- Step 29: Get 50 Bronze Bars
 	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
-	["Get 50 Bronze Bars"] = "",
+	["Get 50 Bronze Bars"] = "获取青铜锭 ×50",
 	-- plural, as words: Bronze Tubes = {spell:3938} Bronze Tube
 	["For 25 Bronze Tubes. The bars, not the ore."] = "",
 
@@ -281,7 +281,7 @@ return {
 	-- Step 62: Buy 4 Coal
 	["Buy 4 Coal"] = "",
 	-- {item:3859} Steel Bar
-	["Smelting {item:3859} takes 1 Coal a bar."] = "",
+	["Smelting {item:3859} takes 1 Coal a bar."] = "每熔炼一块{item:3859}，消耗 1 块煤块。",
 
 	-- Step 63: Get 4 Steel Bars
 	-- plural, as words: Steel Bars = {item:3859} Steel Bar
@@ -290,7 +290,7 @@ return {
 	["For 1 {item:10498}. The bars, not the ore."] = "",
 
 	-- Step 64: Learn Gyromatic Micro-Adjustor
-	["Taught at 175, earlier in the guide."] = "",
+	["Taught at 175, earlier in the guide."] = "指南前面已在技能达到 175 时安排学习。",
 
 	-- Step 66: Craft 1 Gyromatic Micro-Adjustor until 194
 	-- {item:10498} Gyromatic Micro-Adjustor
@@ -331,12 +331,12 @@ return {
 	["{spell:20220} at 200 asks for 6 of these."] = "",
 
 	-- Step 76: Choose your specialisation
-	["Choose your specialisation"] = "",
+	["Choose your specialisation"] = "选择专精",
 	-- {area:976} Gadgetzan
 	["Gadgets, {area:976} teleporter"] = "",
 	-- {area:2255} Everlook
 	["Bombs, {area:2255} teleporter"] = "",
-	["Not now"] = "",
+	["Not now"] = "暂不选择",
 	-- {skill:202} Engineering
 	["Final once you finish its quest. Unlearning {skill:202} resets it."] = "完成其任务后即为最终选择。遗忘{skill:202}可将其重置。",
 
@@ -664,7 +664,7 @@ return {
 
 	-- Step 171: Get 120 Mithril Bars
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
-	["Get 120 Mithril Bars"] = "",
+	["Get 120 Mithril Bars"] = "获取秘银锭 ×120",
 	-- plural, as words: Mithril Casings = {item:10561} Mithril Casing
 	["For 40 Mithril Casings. The bars, not the ore."] = "",
 
@@ -737,7 +737,7 @@ return {
 	["Buy {item:16051} at the Auction House"] = "",
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
 	["Saves 62 Thorium Bars; each craft makes 200 shells."] = "",
-	["None listed, or too dear"] = "",
+	["None listed, or too dear"] = "拍卖行没货或太贵",
 
 	-- Step 189: Use Schematic: Thorium Shells
 	-- {item:16051} Schematic: Thorium Shells
