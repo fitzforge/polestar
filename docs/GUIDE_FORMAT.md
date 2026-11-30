@@ -2274,7 +2274,7 @@ step Ratchet
 ```
 
 Inside, the dungeon tracker shows the quests the character holds there,
-with live counts and the bosses in kill order, whatever guide is open. After
+with live counts and what to loot for them, whatever guide is open. After
 the run the Dungeons page's **Hand in the quests** leads to every finished
 quest of that dungeon, whichever guide took it. A dungeon run inside a
 leveling guide is written differently, behind `when dungeon "<Name>"` (see
