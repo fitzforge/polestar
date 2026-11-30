@@ -3519,19 +3519,19 @@ local function pickFor(goal)
 		end
 		list = kept
 	end
-	-- A starting area's own (`starter`) is for a new character: past its safe level plus STARTER_BAND it goes
+	-- A starting area's own (Own.starterArea) is for a new character: past its safe level plus STARTER_BAND it goes
 	-- while another area is left (a level 26 in Durotar was sent round the Valley of Trials' copper).
 	if areaGoal then
 		local other = false
 		for _, c in ipairs(list) do
-			if not c.starter or (player.level or 1) <= Own.loopLevel(c) + Own.STARTER_BAND then
-				other = other or not c.starter
+			if not Own.starterArea(c) or (player.level or 1) <= Own.loopLevel(c) + Own.STARTER_BAND then
+				other = other or not Own.starterArea(c)
 			end
 		end
 		if other then
 			local kept = {}
 			for _, c in ipairs(list) do
-				if not c.starter or (player.level or 1) <= Own.loopLevel(c) + Own.STARTER_BAND then kept[#kept + 1] = c end
+				if not Own.starterArea(c) or (player.level or 1) <= Own.loopLevel(c) + Own.STARTER_BAND then kept[#kept + 1] = c end
 			end
 			list = kept
 		end
@@ -3803,9 +3803,24 @@ Own.STARTER_ZONES = {
 	[2521] = { skyborne = true },
 }
 Own.SECOND_HOME = 1000
+-- The starting valleys by subzone (an area's `aid`, AreaTable): an area there is a starting area's own whatever level
+-- the builder gave it. The builder marks `starter` only up to level 5, and a cut of the Valley of Trials or Shadowglen
+-- whose veins ask level 6 or 7 came without it: a level 16 at the Crossroads was offered the Valley of Trials first.
+Own.STARTER_SUBZONES = {
+	[9] = true, -- Northshire Valley
+	[132] = true, -- Coldridge Valley
+	[154] = true, -- Deathknell
+	[188] = true, -- Shadowglen
+	[220] = true, -- Red Cloud Mesa
+	[363] = true, -- Valley of Trials
+}
+-- Whether an area is a starting area's own: the builder's `starter`, or in a starting valley.
+function Own.starterArea(c)
+	return c.starter == true or (c.aid ~= nil and Own.STARTER_SUBZONES[c.aid] == true)
+end
 -- here: the player's point (ns.PlayerPoint); hc, hx, hy: their world position.
 function Own.starterHome(c, here, hc, hx, hy)
-	local races = c.starter and Own.STARTER_ZONES[c.map]
+	local races = Own.starterArea(c) and Own.STARTER_ZONES[c.map]
 	if not races then return true end
 	local home = races[Guides.NormRace(player.race)]
 	if home ~= "second" then return home == true end
@@ -3849,7 +3864,7 @@ function Own.tripSafe(c, here, hc, hx, hy)
 		return danger or min
 	end
 	local cc, cx, cy = Compat().MapToWorld(c.map, c.x, c.y, c.f)
-	if not (cc and hc and cc == hc) then return not (c.starter and cc and hc) end
+	if not (cc and hc and cc == hc) then return not (Own.starterArea(c) and cc and hc) end
 	-- The zone at a world point: the walking maps' (Nav.danger.ZoneAt), else the client's continent map's
 	-- (C_Map.GetMapInfoAtPosition); nil when neither says.
 	local C = Compat()
@@ -20436,7 +20451,7 @@ function Engine.AreaChoices(stepIndex, goalIndex)
 			i = index[c], name = Own.areaName(c), zone = C.GetMapName and C.GetMapName(c.map) or nil, map = c.map,
 			count = Own.areaCount(goal, c), levels = Own.areaLevels(c), beasts = Own.areaBeastIds(c), safeFrom = Own.loopLevel(c),
 			minutes = here and 0 or (s and s < Own.UNMEASURED and math.max(1, math.floor(s / 60 + 0.5))) or nil,
-			here = here, starter = c.starter == true, current = k == p.i, best = c == p.best, picked = Own.sameArea(c, pick),
+			here = here, starter = Own.starterArea(c), current = k == p.i, best = c == p.best, picked = Own.sameArea(c, pick),
 		}
 		view.list[k] = e
 		if e.picked then view.picked = k end

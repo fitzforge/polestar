@@ -180,6 +180,20 @@ test('a level 26 in Durotar sees several Durotar and Barrens areas, never the Va
 	assert.equal(out.best, 1);
 });
 
+// The builder marks `starter` only on areas of level 5 or less; a cut of the Valley of Trials whose veins ask level 6
+// (`aid` 363, no `starter`) was offered first to a level 16 at the Crossroads. An area in a starting valley is a
+// starting area's own whatever its level: kept while the character is new (a level 8 at Razor Hill), gone past it.
+test('an area in a starting valley without the builder\'s starter mark (Valley of Trials, level 6) is for new characters only', () => {
+	const VALLEY6 = withMiddle(area(1411, 'Valley of Trials', 6, box(40, 40, 50, 75), ', aid = 363'));
+	const past = engine([VALLEY6, SKULL, BARRENS], { level: 16, at: [1413, 52, 30], race: 'Orc' });
+	assert.ok(past.names.length >= 2, `${past.names}`);
+	assert.ok(!past.names.includes('Valley of Trials'), `a level 16 at the Crossroads: ${past.names}`);
+	const fresh = engine([VALLEY6, SKULL, BARRENS], { level: 8, at: [1411, 52, 41], race: 'Orc' });
+	assert.deepEqual(fresh.names, ['Valley of Trials'], 'a level 8 at Razor Hill: the Valley, the others not safe yet');
+	const tauren = engine([VALLEY6, BARRENS], { level: 16, at: [1413, 52, 30], race: 'Tauren' });
+	assert.ok(!tauren.names.includes('Valley of Trials'), `another race's starting valley: ${tauren.names}`);
+});
+
 test('safe level: no area above the character; with none, the level the first opens at and its zone', () => {
 	const none = engine([SKULL, BARRENS], { level: 5, at: [1411, 44, 68], race: 'Orc' });
 	assert.deepEqual(none.names, []);

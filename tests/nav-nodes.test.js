@@ -83,13 +83,14 @@ const SMITHING = `{ id = "test/smithing", pack = "test", title = "Blacksmithing 
 const LEVELING = `{ id = "test/level", pack = "test", title = "Mulgore 1-10", minLevel = 1, maxLevel = 10,
 	steps = { { title = "Go to Bloodhoof Village", goals = { { t = "goto", map = 1412, x = 47, y = 59 } } } } }`;
 
-const script = (body) => `
+// `who`: the character before the login (a race, a level), in place of the default level 9 one.
+const script = (body, who = 'w.setLevel(9)') => `
 w = stub.world
 w.addMap(1412, { name = "Mulgore", c = 1, left = 2047.917, right = -3089.583, top = -272.917, bottom = -3697.917, parent = 1414 })
 w.addMap(1414, { name = "Kalimdor", c = 1, left = 12000, right = -12000, top = 12000, bottom = -12000, mapType = 2 })
 w.moveTo(1412, 44, 82)
 w.setZone("Mulgore", "Red Cloud Mesa")
-w.setLevel(9)
+${who}
 ${NODE_DATA}
 Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
 for _, g in ipairs({ ${MINING}, ${HERBS}, ${FISHING}, ${SKINNING}, ${SMITHING}, ${LEVELING} }) do Polestar.RegisterGuide(g) end
@@ -135,7 +136,7 @@ function dump(v)
 end
 ${body}`;
 
-const run = (body, saved) => runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], saved: saved ? { Polestar: saved } : undefined, script: script(body) }).emitted[0];
+const run = (body, saved, who) => runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], saved: saved ? { Polestar: saved } : undefined, script: script(body, who) }).emitted[0];
 
 test('an open Mining tab in the background shows its Copper step\'s veins on the zone map and the minimap, none on the continent', () => {
 	const out = run(`open({ "test/mining", "test/level" }, "test/level")
@@ -512,7 +513,9 @@ E.PickArea(1, 1, 1); stub.advance(1)
 r.picked = at()
 w.moveTo(1412, 52, 93.5); stub.advance(1.5)
 r.byVeins = at()
-emit(r)`);
+emit(r)`, undefined, `-- A new Tauren (Mining 13): Red Cloud Mesa is a starting valley (Core/Engine.lua Own.starterArea), theirs up to level 6.
+w.race, w.raceName, w.faction = "Tauren", "Tauren", "Horde"
+w.setLevel(5)`);
 	assert.equal(out.unpicked.first, 'Red Cloud Mesa', 'unpicked, the area the player stands in stays first (Brambleblade is only a little faster on paper)');
 	assert.equal(out.unpicked.here, true);
 	assert.notEqual(out.picked.state, 'arrived', 'picked from the rim corner: not there yet');
