@@ -82,7 +82,6 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- to fitGoals (its contents, within the cap). -> the card's height without
 	-- the goals area
 	local function layoutCard(width)
-		local tipOpen = GF.TipOpen()
 		local y = 0
 		local cw = width - PAD * 2
 		-- The class-quest card (UI/ClassCard.lua) above the person and the goals:
@@ -203,18 +202,17 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		local tip, below = card.Tip, goals
 		if tip:IsShown() then
-			-- A profession guide's tip stays one line (its tooltip holds the rest: UI/GuideFrame.lua).
-			local open = tipOpen and not tip.psLine
+			-- A profession guide's tip: in full, or folded to "Tip" (its tooltip holds the rest: UI/GuideFrame.lua).
+			local open = GF.TipShownOpen()
 			tip.Text:SetWidth(cw - 18)
 			-- Folded, the note's first line and its caution lines ("Careful: …"), each one line, with the
 			-- room they take: a line break used to draw lines past the one line the tip made room for, over
-			-- the rows under it ("Next step"). Opened, all of it. A profession guide's one-line tip keeps its
-			-- text as UI/GuideFrame.lua set it.
+			-- the rows under it ("Next step"). Opened, all of it. A profession guide's folded tip is the word Tip.
 			local note = tip.psNote
 			local lines = 1
-			if note and not tip.psLine then
+			if note then
 				local text
-				if open then text = note else text, lines = foldNote(note) end
+				if open then text = note elseif tip.psLine then text = ns.L["Tip"] else text, lines = foldNote(note) end
 				tip.Text:SetText(text)
 			end
 			tip.Text:SetWordWrap(open)

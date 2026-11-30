@@ -178,6 +178,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- A goal row of a region (GF.NewGoalRow). Its first few units take no mouse: side tabs stand over the window's
 	-- left edge (UI/TabStyles), and a step's rows here sit high in the window, beside them.
 	local EDGE = 4
+	local SPAWN_SWITCH = 0.8 -- the spawns line's switch, of a settings row's
 	local function regionRow(f)
 		local r = GF.NewGoalRow(f)
 		r:SetHitRectInsets(EDGE, 0, 0, 0)
@@ -1148,6 +1149,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		if not r then
 			r = regionRow(f)
 			r.psButton = W.Switch(r, getSpawns, setSpawns, L["Show this guide's node spawns"])
+			-- Smaller than a settings row's: it sits beside a small note, not a label.
+			r.psButton:SetScale(SPAWN_SWITCH)
 			r.psSwitch = true
 			-- One line: at the narrowest window its shortest words give way ("…"), the switch stays.
 			r.Text:SetWordWrap(false)
@@ -1164,7 +1167,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- A note under the areas (small, muted), its words where the rows' words start: no mark of its own.
 		r.Icon:Hide()
 		Theme.Font(r.Text, "small")
-		W.Color(r.Text, "textMuted")
+		W.Color(r.Text, "textDim")
 		r.Text:SetAlpha(master and 1 or 0.5)
 		r.Sub:SetShown(false)
 		r.psIndent = x
@@ -1187,9 +1190,11 @@ ns.UI.GuideFrame.Part(function(GF)
 			end
 		end
 		local b = r.psButton
+		-- Its anchor's offset is in its own (smaller) units: the edge in the row's.
+		local k = b:GetScale() or 1
 		b:ClearAllPoints()
-		b:SetPoint("RIGHT", r, "RIGHT", -edge, 0)
-		r.psButtonRight = edge + b:GetWidth() + 8
+		b:SetPoint("RIGHT", r, "RIGHT", -edge / k, 0)
+		r.psButtonRight = edge + b:GetWidth() * k + 8
 		local texts = r.psTexts or {}
 		r.Text:SetText(texts[1] or "")
 		local h = GF.MeasureRow(r, width)
@@ -1198,7 +1203,13 @@ ns.UI.GuideFrame.Part(function(GF)
 			r.Text:SetText(texts[i])
 			if i == #texts or ceil(r.Text:GetUnboundedStringWidth()) <= room then break end
 		end
-		return max(h, floor(b:GetHeight() + 8 + 0.5))
+		-- One small line beside the switch: no taller than they take, the line on the switch's middle (a goal row's
+		-- least height left 17 px under the line, the switch in the middle and the line at the top).
+		local th, bh = r.Text:GetStringHeight(), b:GetHeight() * k
+		local rh = ceil(max(th + 8, bh + 4))
+		local p, rel, rp, x = r.Text:GetPoint(1)
+		if p then r.Text:SetPoint(p, rel, rp, x, -floor((rh - th) / 2 + 0.5)) end
+		return rh
 	end
 
 	-- A region's rows, each under the one before, indented by its psIndent; a row with a button wraps clear of it.
