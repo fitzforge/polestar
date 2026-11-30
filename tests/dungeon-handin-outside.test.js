@@ -277,6 +277,63 @@ emit(t)
 	assert.deepEqual(titles, ['Willow: turnin:7028 accept:90603 accept:90604', 'Keeper Remulos: turnin:7066 turnin:90604']);
 });
 
+// The trip has no fixed end: one follow-up whose turn-in is over the detour going on with the trip, but not on its
+// own way, is led there as the trip's last stop; a second such one is only taken. Desolace is 4 s a map unit here.
+const FAR_DESOLACE = `${ACCEPT_NOTES}
+stub.world.abandon(7066)
+NPCS[90110] = npc(90110, "Far Herder", 1443, 30, 80)
+NPCS[90111] = npc(90111, "Far Walker", 1443, 95, 10)
+QUESTS[90611] = quest(90611, "Word to the Herder", 90103, {})
+QUESTS[90611]["end"] = { npc = { 90110 }, object = {} }
+QUESTS[90612] = quest(90612, "Word to the Walker", 90103, {})
+QUESTS[90612]["end"] = { npc = { 90111 }, object = {} }
+QUESTS[90611].pre, QUESTS[90612].pre = { 7028 }, { 7028 }
+Polestar.Codex.FollowUps = function(id) return id == 7028 and { QUESTS[90611], QUESTS[90612] } or {} end
+function trip()
+	local def = Polestar.Dungeons.HandinGuide("maraudon")
+	local t = {}
+	for _, s in ipairs(describe(def)) do t[#t + 1] = s.title .. ": " .. table.concat(s.goals, " ") end
+	return { acceptNotes(def), t }
+end
+`;
+
+test('one follow-up over the detour may be the trip\'s last stop when its own way is within it; a second is only taken', () => {
+	const [[accepts, titles]] = run(`${FAR_DESOLACE}
+emit(trip())
+`);
+	// Willow to the Herder: 295 s, and 290 s back; to the Walker: 255 s, and 250 s back.
+	assert.deepEqual(accepts, [[90611, false], [90612, 'Hand in “Word to the Walker” to Far Walker, Desolace.']]);
+	assert.deepEqual(titles, ['Willow: turnin:7028 accept:90611 accept:90612', 'Far Herder: turnin:90611']);
+});
+
+test("a follow-up's talks and placed events are done on the way to its turn-in", () => {
+	const [[accepts, titles]] = run(`${FAR_DESOLACE}
+QUESTS[90613] = quest(90613, "Council at the Pool", 90103, { { type = "event", count = 1, text = "Council held", map = 1443, x = 60, y = 42 } })
+QUESTS[90613].pre = { 7028 }
+Polestar.Codex.FollowUps = function(id) return id == 7028 and { QUESTS[90613] } or {} end
+emit(trip())
+`);
+	assert.deepEqual(accepts, [[90613, false]]);
+	assert.deepEqual(titles, ['Willow: turnin:7028 accept:90613', 'Council at the Pool: kill:90613', 'Willow: turnin:90613']);
+});
+
+test("a follow-up's way off the trip counts the planner's Hearthstone or teleport (Nav.EstimateTravel's later)", () => {
+	const [[accepts, titles]] = run(`${FAR_DESOLACE}
+QUESTS[90614] = quest(90614, "Word to Uthel'nay", 90103, {})
+QUESTS[90614]["end"] = { npc = { 90101 }, object = {} }
+QUESTS[90614].pre = { 7028 }
+Polestar.Codex.FollowUps = function(id) return id == 7028 and { QUESTS[90614] } or {} end
+-- A hearth bound in Orgrimmar: from anywhere, 30 s there; without it the fixture's 20 minutes.
+Polestar.Nav.EstimateTravel = function(a, b, _, noHearth, _, later)
+	if later and not noHearth and b and b.map == 1454 then return 30 end
+	return Polestar.TravelCost(a, b)
+end
+emit(trip())
+`);
+	assert.deepEqual(accepts, [[90614, false]]);
+	assert.deepEqual(titles, ['Willow: turnin:7028 accept:90614', "Uthel'nay: turnin:90614"]);
+});
+
 // The trip before outside work was led (origin/next 59369be43f), for this world with nothing unfinished.
 const TODAY = [
 	{ title: 'Willow', note: false, goals: ['turnin:7028'] },
