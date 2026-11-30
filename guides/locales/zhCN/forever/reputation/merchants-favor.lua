@@ -237,11 +237,17 @@ return {
 	-- {item:4383} Moonsight Rifle
 	["{item:4383}, 75 reputation"] = "{item:4383}，75 点声望",
 
-	-- Step 36: Get the Heavy Quiver for your writ
+	-- Step 36: Buy the Heavy Quiver for your writ
+	-- {item:7371} Heavy Quiver
+	["Buy the {item:7371} for your writ"] = "",
+	-- {zone:1453} Stormwind · {zone:1455} Ironforge · {zone:1458} Undercity
+	["Vendors in {zone:1453}, {zone:1455} and the {zone:1458} sell it; leatherworkers make it; the Auction House has it."] = "",
+
+	-- Step 37: Get the Heavy Quiver for your writ
 	-- {item:7371} Heavy Quiver
 	["Get the {item:7371} for your writ"] = "",
 
-	-- Step 37: Bring your writ to Ziz Fizziks · east of Sun Rock Retreat, Stonetalon Mountains
+	-- Step 38: Bring your writ to Ziz Fizziks · east of Sun Rock Retreat, Stonetalon Mountains
 	-- {npc:4201} Ziz Fizziks · {area:460} Sun Rock Retreat · {zone:1442} Stonetalon Mountains
 	["Bring your writ to {npc:4201} · east of {area:460}, {zone:1442}"] = "",
 	-- {item:3390} Elixir of Lesser Agility
@@ -253,112 +259,112 @@ return {
 	-- {item:7371} Heavy Quiver
 	["{item:7371}, 75 reputation"] = "{item:7371}，75 点声望",
 
-	-- Step 38: Get the Elixir of Defense for your writ
+	-- Step 39: Get the Elixir of Defense for your writ
 	-- {item:8951} Elixir of Defense
 	["Get the {item:8951} for your writ"] = "",
 
-	-- Step 39: Bring your writ to Rizzle Brassbolts · Mirage Raceway, Thousand Needles
+	-- Step 40: Bring your writ to Rizzle Brassbolts · Mirage Raceway, Thousand Needles
 	-- {npc:4720} Rizzle Brassbolts · {area:2240} Mirage Raceway · {zone:1441} Thousand Needles
 	["Bring your writ to {npc:4720} · {area:2240}, {zone:1441}"] = "",
 	-- {item:8951} Elixir of Defense
 	["{item:8951}, 75 reputation"] = "{item:8951}，75 点声望",
 
-	-- Step 40: Bring your writ to "Plucky" Johnson · Mirage Raceway, Thousand Needles
+	-- Step 41: Bring your writ to "Plucky" Johnson · Mirage Raceway, Thousand Needles
 	-- {area:2240} Mirage Raceway · {zone:1441} Thousand Needles
 	["Bring your writ to \"Plucky\" Johnson · {area:2240}, {zone:1441}"] = "",
 	-- {item:3848} Big Bronze Knife
 	["{item:3848}, 75 reputation"] = "{item:3848}，75 点声望",
 
-	-- Step 41: Bring your writ to Razzeric · Mirage Raceway, Thousand Needles
+	-- Step 42: Bring your writ to Razzeric · Mirage Raceway, Thousand Needles
 	-- {npc:4706} Razzeric · {area:2240} Mirage Raceway · {zone:1441} Thousand Needles
 	["Bring your writ to {npc:4706} · {area:2240}, {zone:1441}"] = "",
 	-- {item:4380} Big Bronze Bomb
 	["{item:4380}, 75 reputation"] = "{item:4380}，75 点声望",
 
-	-- Step 42: Bring your writ to Goblin Pit Boss · Mirage Raceway, Thousand Needles
+	-- Step 43: Bring your writ to Goblin Pit Boss · Mirage Raceway, Thousand Needles
 	-- {npc:4496} Goblin Pit Boss · {area:2240} Mirage Raceway · {zone:1441} Thousand Needles
 	["Bring your writ to {npc:4496} · {area:2240}, {zone:1441}"] = "",
 	-- {item:4254} Barbaric Gloves
 	["{item:4254}, 75 reputation"] = "{item:4254}，75 点声望",
 
-	-- Step 43: Bring your writ to Magus Tirth · Mirage Raceway, Thousand Needles
+	-- Step 44: Bring your writ to Magus Tirth · Mirage Raceway, Thousand Needles
 	-- {npc:6548} Magus Tirth · {area:2240} Mirage Raceway · {zone:1441} Thousand Needles
 	["Bring your writ to {npc:6548} · {area:2240}, {zone:1441}"] = "",
 	-- {item:6264} Greater Adept's Robe
 	["{item:6264}, 75 reputation"] = "{item:6264}，75 点声望",
 
-	-- Step 44: Bring your writ to Lotwil Veriatus · east of Kargath, Badlands
+	-- Step 45: Bring your writ to Lotwil Veriatus · east of Kargath, Badlands
 	-- {npc:2921} Lotwil Veriatus · {area:340} Kargath · {zone:1418} Badlands
 	["Bring your writ to {npc:2921} · east of {area:340}, {zone:1418}"] = "",
 	-- {item:6050} Frost Protection Potion
 	["{item:6050}, 125 reputation"] = "{item:6050}，125声望",
 
-	-- Step 45: Reach Friendly
+	-- Step 46: Reach Friendly
 	["Reach Friendly"] = "",
 	-- {quest:98247} Shipping Label
 	["After the {quest:98247}, about 14 Journeyman writs, 8 Expert or 5 Artisan."] = "",
 
-	-- Step 46: Buy a Forged Delivery Receipt · Dianne Softstep, Three Corners, Redridge
+	-- Step 47: Buy a Forged Delivery Receipt · Dianne Softstep, Three Corners, Redridge
 	-- {item:262902} Forged Delivery Receipt · {npc:256742} Dianne Softstep · {area:1002} Three Corners
 	["Buy a {item:262902} · {npc:256742}, {area:1002}, Redridge"] = "",
 	-- {item:248549} Waylaid Crate
 	["15 Merchant's Favor. It turns an empty {item:248549} into 50 reputation."] = "",
 
-	-- Step 47: Buy a Forged Delivery Receipt · Kurvelk Shadowhoof, outside the Crossroads, The Barrens
+	-- Step 48: Buy a Forged Delivery Receipt · Kurvelk Shadowhoof, outside the Crossroads, The Barrens
 	-- {item:262902} Forged Delivery Receipt · {npc:256672} Kurvelk Shadowhoof · {zone:1413} The Barrens
 	["Buy a {item:262902} · {npc:256672}, outside the Crossroads, {zone:1413}"] = "",
 
-	-- Step 48: Buy a Waylaid Crate: Apprentice Textiles
+	-- Step 49: Buy a Waylaid Crate: Apprentice Textiles
 	-- {item:248549} Waylaid Crate
 	["The receipt works on any {item:248549}, so the cheapest will do."] = "",
 
-	-- Step 49: Use the receipt on the crate
+	-- Step 50: Use the receipt on the crate
 	["Use the receipt on the crate"] = "",
 	-- {item:262917} Notarized Shipping Container
 	["It makes a {item:262917}."] = "",
 
-	-- Step 50: Hand in the Notarized Shipping Container · Marcy Baker, Three Corners, Redridge
+	-- Step 51: Hand in the Notarized Shipping Container · Marcy Baker, Three Corners, Redridge
 	-- {item:262917} Notarized Shipping Container · {npc:256390} Marcy Baker · {area:1002} Three Corners
 	["Hand in the {item:262917} · {npc:256390}, {area:1002}, Redridge"] = "",
 	-- was: ["{quest:93862}: 50 reputation"] = "{quest:93862}：50 点声望"
 	["50 reputation."] = "",
 
-	-- Step 51: Hand in the Notarized Shipping Container · Dokimi, outside the Crossroads, The Barrens
+	-- Step 52: Hand in the Notarized Shipping Container · Dokimi, outside the Crossroads, The Barrens
 	-- {item:262917} Notarized Shipping Container · {npc:256386} Dokimi · {zone:1413} The Barrens
 	["Hand in the {item:262917} · {npc:256386}, outside the Crossroads, {zone:1413}"] = "",
 
-	-- Step 87: Bring your writ to Lotwil Veriatus · east of Kargath, Badlands
+	-- Step 89: Bring your writ to Lotwil Veriatus · east of Kargath, Badlands
 	["No quest mark: right-click them. The one Expert customer in the data."] = "",
 
-	-- Step 88: Reach Honored
+	-- Step 90: Reach Honored
 	["Reach Honored"] = "",
 	-- {item:262896} Forger's Quill
 	["Writs and crate returns, as before; Honored opens the {item:262896} and the last recipes."] = "",
 
-	-- Step 89: Reach Revered
+	-- Step 91: Reach Revered
 	["Reach Revered"] = "",
 	["Writs and crate returns, as before."] = "",
 
-	-- Step 90: Buy the Packmule Treat · Tamelyn Aldridge, Three Corners, Redridge
+	-- Step 92: Buy the Packmule Treat · Tamelyn Aldridge, Three Corners, Redridge
 	-- {item:284664} Packmule Treat · {npc:256389} Tamelyn Aldridge · {area:1002} Three Corners
 	["Buy the {item:284664} · {npc:256389}, {area:1002}, Redridge"] = "",
 	["1,500 Merchant's Favor: the Minimule pet."] = "",
 
-	-- Step 91: Buy the Packmule Treat · Gishah, outside the Crossroads, The Barrens
+	-- Step 93: Buy the Packmule Treat · Gishah, outside the Crossroads, The Barrens
 	-- {item:284664} Packmule Treat · {npc:256384} Gishah · {zone:1413} The Barrens
 	["Buy the {item:284664} · {npc:256384}, outside the Crossroads, {zone:1413}"] = "",
 
-	-- Step 92: Reach Exalted
+	-- Step 94: Reach Exalted
 	["Reach Exalted"] = "",
 	["21,000 more: about 280 Journeyman writs or 420 crate returns."] = "",
 
-	-- Step 93: Buy your camp's tabard · Tamelyn Aldridge, Three Corners, Redridge
+	-- Step 95: Buy your camp's tabard · Tamelyn Aldridge, Three Corners, Redridge
 	-- {npc:256389} Tamelyn Aldridge · {area:1002} Three Corners
 	["Buy your camp's tabard · {npc:256389}, {area:1002}, Redridge"] = "",
 	-- {npc:10636} Pack Kodo
 	["200 Merchant's Favor. The {npc:10636} (6,000) has its own guide under Collectibles."] = "",
 
-	-- Step 94: Buy your camp's tabard · Gishah, outside the Crossroads, The Barrens
+	-- Step 96: Buy your camp's tabard · Gishah, outside the Crossroads, The Barrens
 	-- {npc:256384} Gishah · {zone:1413} The Barrens
 	["Buy your camp's tabard · {npc:256384}, outside the Crossroads, {zone:1413}"] = "",
 
