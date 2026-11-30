@@ -2299,6 +2299,8 @@ L["None of this dungeon's quests is in your log."] = "任務日誌中沒有此�
 L["Not finished yet: %s."] = "尚未完成：%s。"
 L["Turned in inside the dungeon: %s."] = "在地城內繳交：%s。"
 L["Where it is turned in is not known: %s."] = "不知道在哪裡繳交：%s。"
+-- L["Next run: %s in %s."] = ""
+-- L["Hand it in to %s."] = ""
 
 -- Dungeons/Attune.lua
 L["%s drops it inside %s."] = "%s 在 %s 內掉落。"
@@ -2417,6 +2419,7 @@ L["A long farm: most of it drops as you level"] = "耗時很長：大部分會�
 L["or the Auction House"] = "或拍賣場"
 L["or %s"] = "或%s"
 L["Optional: buy at the auction house (/polestar ah)"] = "選擇性：在拍賣場購買（/polestar ah）"
+-- L["%s, outside the instance"] = ""
 
 -- UI/GuideFrame.lua
 L["Location"] = "位置"
@@ -6265,6 +6268,14 @@ L["Level %d: come back at %d"] = "等級 %d：%d 級再來"
 L["A guide to the key or attunement you still need, ending at the entrance."] = "為你仍需要的鑰匙或任務鏈準入提供的指引，終點是入口。"
 L["Review"] = "查看"
 L["Left out: you skipped them"] = "已略過：你跳過了它們"
+-- L["%d more chains"] = ""
+-- L["This chain continues in another run"] = ""
+-- L["Pick it up for my next run"] = ""
+-- L["Take it from %s now."] = ""
+-- L["Take it here now."] = ""
+-- L["I'm done with this chain"] = ""
+-- L["I'm done with this dungeon"] = ""
+-- L["You can bring it back in the pick-up guide."] = ""
 
 -- UI/DungeonTracker.lua
 L["%d / %d bosses"] = "首領 %d / %d"
@@ -6408,6 +6419,18 @@ L["Herb"] = "草藥"
 L["Herb and ore"] = "草藥和礦石"
 L["Beast"] = "野獸"
 L["%s spawns on your map"] = "%s重生點顯示在地圖上"
+
+-- Core/KindDungeon.lua
+-- L["One run: %s"] = ""
+-- L["+%s XP"] = ""
+-- L["+%s, about %s XP"] = ""
+-- L["+%s"] = ""
+-- L["%s needs %d runs of %s"] = ""
+-- L["%s needs a run of %s"] = ""
+-- L["%s needs %d more runs"] = ""
+-- L["%s needs a second run"] = ""
+-- L["Run %d of %d: %s is done inside %s."] = ""
+-- L["%s is done inside %s."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "返回%s"

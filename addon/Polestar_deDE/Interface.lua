@@ -1684,6 +1684,7 @@ L["A long farm: most of it drops as you level"] = "Lange Farm: das meiste fällt
 L["or the Auction House"] = "oder das Auktionshaus"
 L["or %s"] = "oder %s"
 L["Optional: buy at the auction house (/polestar ah)"] = "Optional: im Auktionshaus kaufen (/polestar ah)"
+-- L["%s, outside the instance"] = ""
 
 -- UI/Welcome.lua
 L["level %d %s"] = "Stufe %d, %s"
@@ -6035,6 +6036,14 @@ L["Level %d: come back at %d"] = "Stufe %d: komm mit %d wieder"
 L["A guide to the key or attunement you still need, ending at the entrance."] = "Eine Anleitung zum Schlüssel oder zur Einstimmung, die du noch brauchst, bis zum Eingang."
 L["Review"] = "Ansehen"
 L["Left out: you skipped them"] = "Ausgelassen: von dir übersprungen"
+-- L["%d more chains"] = ""
+-- L["This chain continues in another run"] = ""
+-- L["Pick it up for my next run"] = ""
+-- L["Take it from %s now."] = ""
+-- L["Take it here now."] = ""
+-- L["I'm done with this chain"] = ""
+-- L["I'm done with this dungeon"] = ""
+-- L["You can bring it back in the pick-up guide."] = ""
 
 -- UI/DungeonTracker.lua
 L["%d / %d bosses"] = "%d / %d Bosse"
@@ -6178,6 +6187,22 @@ L["Herb"] = "Kräuter"
 L["Herb and ore"] = "Kräuter und Erz"
 L["Beast"] = "Wildtier"
 L["%s spawns on your map"] = "%s-Fundorte auf deiner Karte"
+
+-- Core/KindDungeon.lua
+-- L["One run: %s"] = ""
+-- L["+%s XP"] = ""
+-- L["+%s, about %s XP"] = ""
+-- L["+%s"] = ""
+-- L["%s needs %d runs of %s"] = ""
+-- L["%s needs a run of %s"] = ""
+-- L["%s needs %d more runs"] = ""
+-- L["%s needs a second run"] = ""
+-- L["Run %d of %d: %s is done inside %s."] = ""
+-- L["%s is done inside %s."] = ""
+
+-- Dungeons/Handin.lua
+-- L["Next run: %s in %s."] = ""
+-- L["Hand it in to %s."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Zurück zu %s"

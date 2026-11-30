@@ -140,7 +140,7 @@ Messages:
 | `NAME_LEARNED` | kind ("npc" \| "object"), id | Names, when a name learned in play is new or changed (the Codex, Dungeons and ItemDB caches drop their copy) |
 | `STEP_SKIPPED` | fromStep, toStep or nil, `{ { quest, title, reason, text }, ... }` | Engine, active tab, just before `STEP_CHANGED` (or `STEP_UPDATED`): the live step, or the step the player looks at as it follows forward, moved past a step whose open quest goals became unavailable (reasons as in "Unavailable quests"); while the player looks at another step the notice waits and fires once they are back on the live step, toStep being it |
 | `PLAYER_SKIPPED_STEP` | guideId, stepIndex | Engine, after `Skip()` (the window, the menu, `/polestar skip`): the guide window offers the undo |
-| `PLAYER_SKIPPED_QUEST` | questID, title or nil | Engine, after `SkipQuest(questID)` (a quest's line, right-clicked): the guide window offers the undo |
+| `PLAYER_SKIPPED_QUEST` | questID, title or nil, ownUndo or nil | Engine, after `SkipQuest(questID)` (a quest's line, right-clicked): the guide window offers the undo; not with `ownUndo` (`SkipQuest(questID, true, true)`: the hand-in trip's "Left out: …" carries it) |
 | `PLAYER_UNSKIPPED_QUEST` | questID | Engine, after `SkipQuest(questID, false)` (a quest's line, the banner's Undo, the step list's Unskip it): the open step list redraws |
 | `WAYPOINT_CHANGED` | waypoint or nil | Engine (and Nav when an override is set/cleared) |
 | `GUIDE_COMPLETED` | guideId | Engine |
@@ -9347,13 +9347,30 @@ in inside the dungeon) and `unplaced`, and a page quest handed in at one talk
 would take it (`Lookup.QuestBlock`, `Dungeons.PreDone`), its turn-in goal
 `direct` (#2241); it searches no follow-ups, so the
 page can ask for it on every render. `Dungeons.HandinFollowUps(plan)` adds
-the quests the `hand` quests open (`Codex.FollowUps(id)`: the quests whose
+the quests the `hand` quests open, then those that each follow-up handed in
+on the way opens, level after level (Ragefire Chasm's Horde trip: Thrall's
+quest to Neeru Fireblade, then Neeru's back to Thrall; the Ruins of
+Lordaeron's Unending Torment chain) (`Codex.FollowUps(id)`: the quests whose
 `pre` or `preAny` name
 it, one scan of the quest records per id, kept until the quest chunks
 change): every `pre` done or handed in here and one of `preAny` likewise,
 takeable now (`Lookup.QuestBlock`: faction, race, class, level), not done or
 in the log, from the NPC or object a quest it waits on is turned in to or
-one within 60 seconds of it (`ns.TravelCost`). A follow-up that is one of
+one within 60 seconds of it (`ns.TravelCost`). Its turn-in (and errand) is
+routed only when it adds no more than `Dungeons.DETOUR` (300 s, the pick-up
+guide's breadcrumb limit) to the trip: from its giver through the errand to
+its ender (the first leg the planner's way, a Hearthstone bound there or a
+class teleport included: `Nav.EstimateTravel`'s `later`) and on to the
+nearest place the trip goes anyway, less the way there straight; or, for one
+follow-up, its way alone as the trip's last stop (the trip has no fixed end).
+A follow-up's talks and placed events are its errand too (Eitrigg's Wisdom's
+council with Eitrigg in Orgrimmar). Over the limit (Uldaman's Horde trip:
+Seeing What Happens to the Uldum Pedestal in Tanaris; Eitrigg's Wisdom from
+Kargath to Thrall without a hearth in Orgrimmar; with one it is led there) it
+is only accepted, and its accept says where it is handed in and what it leads
+to: what of that is inside where, else its titles (under the accept of
+Eitrigg's Wisdom: "Hand it in to Thrall, Orgrimmar. Next run: Head of Rend
+Blackhand in Blackrock Spire."; "… Leads to “Uthel'nay's Reply”."). A follow-up that is one of
 the dungeon's own page quests done outside it, whose objectives are all
 errand items, gets an `errand` (#2173, Unending Torment's three Undercity
 items). An errand item is one no instance's NPC or object gives (that is the
@@ -9363,7 +9380,41 @@ of the character's side sells (the nearest): a collect goal each ("Collect
 Toxic Skullcap from Tawny Grisette"), then its turn-in at its ender. A quest
 in the log of that kind whose earlier part on the page is done (`errands` in
 the plan, a check that places nothing; a quest taken before the run is the
-run's) gets the same errand and turn-in when the guide is built.
+run's) gets the same errand and turn-in when the guide is built. Any other
+unfinished quest turned in outside whose open objectives are all work out in
+the world (`Dungeons.WorkLeft`, the pick-up guide's goals, placed from the
+way in: Maraudon's Shadowshard Fragments and Vyletongue Corruption after the
+run) gets that work as an errand too, its step's note the Codex's `how`; one
+with an objective or part only an instance gives still open (The Pariah's
+Instructions' fourth and fifth gems) gets "Not finished yet" with what is
+left inside ("…: inside Maraudon."); any other unfinished quest, one turned
+in inside the dungeon too, with what it still needs by name and count
+("Not finished yet: “The Love Potion”. Still to do: 4 Gromsblood, …"). A
+quest whose public mechanics have the `timed` kind (the Codex's `timed`, `w`
+in the pack: Mother's Milk, whose "Milked" ticks at Ragged John only while
+Mother Smolderweb's poison is on) and whose placed event is still open is led
+first: every other stop but those its turn-in waits on comes after its
+turn-in, and its `how` is the event step's note. A follow-up the trip accepts
+whose objectives (or their parts) only an instance gives, or whose ender has
+no place but inside one, needs another run: its accept's note says what and
+where ("Next run: Emperor Dagran Thaurissan in Blackrock Depths."; Hearts of
+Zeal on Razorfen Kraul's trip: "Next run: Heart of Zeal in Scarlet
+Monastery."; Necklace Recovery, Take 2: "Next run: Remains of a Paladin in
+Uldaman."), and the stop asks first what to do with its chain. The trip's
+guide is the `handin` guide kind (`GF.REGIONS.handin = { "step", "nextrun" }`);
+its step keeps `nextRun`, a chain each such accept (quest, title, the instance,
+the chain's quests from it on and their XP, and the run of the instance it is
+done in of how many, all from `Dungeons.ChainRun`, so the figures are the
+pick-up guide's heads-up's whatever the run already did). The region
+`nextrun` (`Engine.KindModels.nextrun`, Core/KindDungeon.lua) stands for the
+accept while the chain is undecided ("This chain continues in another run",
+"“The Fate of the Kingdom” is done inside Blackrock Depths.", "Run 2 of 3:" first
+for a chain of three runs or more): Pick it up for my next run
+(`CharState().nextRunPicks`) gives the accept its row back; I'm done with
+this dungeon (this chain, for another dungeon's) is `Engine.SkipQuest` of the
+quest, its accept read as skipped so the stop is done with its turn-in, the
+region one "Left out: “…”" line with Unskip it. Nothing unfinished: the trip is
+as before.
 `Dungeons.HandinGuide(key)`
 makes a stop per turn-in place (its turn-ins, then the follow-ups that same
 NPC gives), per NPC a `talks` line is at (a talk goal on that line, before
@@ -10121,7 +10172,7 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   GF.REGIONS = {
     profession = { "meter", "stretch", "get", "areas", "disenchant", "choice", "step", "shopping" },
     reputation = { "meter", "turnin", "step", "more" },
-    dungeon    = { "brief", "ready", "skipped", "step" },   -- outside its instance
+    dungeon    = { "brief", "ready", "skipped", "runs", "step" },   -- outside its instance
     -- "step": the card's own header and goal rows there, the leveling view's (GF.LayoutRegionsAfter
     -- lays the regions after it out under the goals area and the step's tip). A profession guide's
     -- train, learn, buy and go-to steps read there; its craft, get, gathering-area skill, disenchanting and

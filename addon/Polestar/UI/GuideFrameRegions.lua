@@ -23,7 +23,9 @@
 --
 -- A model may name the step's goals it stands for (`covers`: their indexes,
 -- as a list or a set): their rows leave the card. With every open goal of
--- the step covered, the step's header goes too. Models come from
+-- the step covered, the step's header goes too, unless a model shown says
+-- `header = true` (the hand-in trip's next-run choice: the NPC is where the
+-- choice is taken). Models come from
 -- Engine.KindModel(id, view, kind) (pure data: the tests and the preview read
 -- the same); a region's frame is a part in Theme.GuideParts() by its id and is
 -- offered to the layout's guidePlace hook by its id (true: the layout places
@@ -36,7 +38,8 @@ ns.UI.GuideFrame.Part(function(GF)
 	GF.REGIONS = {
 		profession = { "meter", "stretch", "get", "areas", "disenchant", "choice", "step", "shopping" },
 		reputation = { "meter", "turnin", "step", "more" },
-		dungeon = { "brief", "ready", "skipped", "step" },
+		dungeon = { "brief", "ready", "skipped", "runs", "step" },
+		handin = { "step", "nextrun" },
 	}
 
 	function GF.RegionsFor(view, kind)
@@ -128,6 +131,14 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 	-- Whether the regions shown stand for any goal of the step on the card.
 	function GF.RegionsCoverAny() return next(covered) ~= nil end
+	-- Whether a region shown keeps the step's header over the goals it covers (its model's `header`).
+	function GF.RegionsKeepHeader()
+		for i = 1, active.n do
+			local m = active[i].model
+			if type(m) == "table" and m.header == true then return true end
+		end
+		return false
+	end
 
 	-- Whether region `id` shows now; its model.
 	function GF.RegionShown(id)
@@ -216,12 +227,12 @@ ns.UI.GuideFrame.Part(function(GF)
 		return y + off
 	end
 
-	-- The shown regions in the card, for GF.Placed: { id, frame } in order.
+	-- The shown regions in the card, for GF.Placed: { id, frame, after } in order; after: under the step (after "step").
 	function GF.PlacedRegions()
 		local out = {}
 		for i = 1, active.n do
 			local f = active[i].frame
-			if f:IsShown() and f:GetParent() == card then out[#out + 1] = { active[i].id, f } end
+			if f:IsShown() and f:GetParent() == card then out[#out + 1] = { active[i].id, f, active[i].after } end
 		end
 		return out
 	end

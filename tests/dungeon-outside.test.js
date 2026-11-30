@@ -238,6 +238,224 @@ emit({ steps = steps })
 	assert.equal(steps[steps.length - 1], 'Maraudon', 'the way in last');
 });
 
+// Maraudon's page on the test world: the entrance in Desolace, the Centaur Pariah, and a helper that emits each work
+// entry's goals as "kind:item:source name".
+const MARA = `
+w.moveTo(1443, 40, 70)
+PAGE.key, PAGE.name, PAGE.zone = "maraudon", "Maraudon", 1443
+PAGE.entrance = { map = 1443, x = 31, y = 60.8 }
+NPCS[13717] = npc(13717, "Centaur Pariah", 1443, 46.1, 86.4)
+function works()
+	local out = {}
+	for _, x in ipairs(Polestar.Dungeons.OutsideWork(Polestar.Dungeons.PickupPlan("maraudon"))) do
+		local g = {}
+		for _, y in ipairs(x.goals) do g[#g + 1] = y.t .. ":" .. tostring(y.item or y.npc) .. ":" .. tostring(y.npcName or "") end
+		out[x.title] = { goals = g, note = x.note or false }
+	end
+	return out
+end
+`;
+
+test('an item a craft or a vendor gives too is outside work only where a drop gives it 25% of the time or more; an item only drops give keeps every drop', () => {
+	const [out] = run(MARA + `
+NPCS[5101] = mob(5101, "Shore Strider", 1443, 36, 34)
+NPCS[5102] = mob(5102, "Undead Excavator", 1443, 30, 58)
+NPCS[5103] = npc(5103, "Tailor", 1443, 40, 70)
+ITEMS[14342] = { id = 14342, name = "Bolt of Runecloth", sources = { { type = "drop", npc = 5101, chance = 0.24 }, { type = "craft" } } }
+ITEMS[1894] = { id = 1894, name = "Miners' Union Card", sources = { { type = "drop", npc = 5102, chance = 13 } } }
+QUESTS[9237] = quest(9237, "Glacial Cloak", 5103, { { type = "item", id = 14342, count = 4, text = "Bolt of Runecloth" } })
+QUESTS[168] = quest(168, "Collecting Memories", 5103, { { type = "item", id = 1894, count = 4, text = "Miners' Union Card" } })
+PAGE.quests = { pq(9237, "Glacial Cloak"), pq(168, "Collecting Memories") }
+index()
+emit(works())
+`);
+	assert.equal(out['Glacial Cloak'], undefined, 'Bolt of Runecloth at 0.24% from Shore Striders is no farm: a tailor makes it');
+	assert.deepEqual(out['Collecting Memories'].goals, ['collect:1894:'], 'the cards drop only, 13%: still a step');
+});
+
+test('a quest given and turned in inside the dungeon (The Love Potion) still has its work out in the world, once it is in the log', () => {
+	const [out] = run(MARA + `
+NPCS[9001] = { id = 9001, name = "Mistress Nagmara", instance = "maraudon", spawns = {} }
+NPCS[9002] = mob(9002, "Cliff Breaker", 1443, 50, 40)
+ITEMS[11312] = { id = 11312, name = "Giant Silver Vein", sources = { { type = "drop", npc = 9002, chance = 100 } } }
+QUESTS[4201] = quest(4201, "The Love Potion", 9001, { { type = "item", id = 11312, count = 1, text = "Giant Silver Vein" } })
+PAGE.quests = { pq(4201, "The Love Potion") }
+index()
+w.onQuest(4201, { { text = "Giant Silver Vein: 0/1", type = "item", required = 1 } }, "The Love Potion")
+emit(works())
+`);
+	assert.ok(out['The Love Potion'], `its giver inside, its vein out in the world: ${JSON.stringify(out)}`);
+	assert.deepEqual(out['The Love Potion'].goals, ['collect:11312:']);
+});
+
+test('Dungeons.WorkLeft: the outside goals, what only the instance gives, and the rest; a part in the bags is done', () => {
+	const [fresh, held] = run(MARA + `
+NPCS[13718] = mob(13718, "The Nameless Prophet", 1443, 28.1, 63)
+NPCS[13742] = mob(13742, "Kolk", 1443, 29.8, 60.3)
+NPCS[13739] = { id = 13739, name = "Maraudos", instance = "maraudon", spawns = {} }
+NPCS[9003] = mob(9003, "Crystal Crawler", 1443, 33, 64)
+ITEMS[17757] = drop(17757, "Amulet of Spirits", 13718)
+ITEMS[17761] = drop(17761, "Gem of the First Khan", 13742)
+ITEMS[17764] = { id = 17764, name = "Gem of the Fourth Khan", sources = { { type = "drop", npc = 13739, chance = 100, instance = "maraudon" } } }
+ITEMS[17758] = { id = 17758, name = "Amulet of Union", sources = {} }
+ITEMS[9100] = { id = 9100, name = "Shimmering Shard", sources = { { type = "drop", npc = 13739, chance = 50, instance = "maraudon" }, { type = "drop", npc = 9003, chance = 50 } } }
+QUESTS[7067] = quest(7067, "The Pariah's Instructions", 13717, { { type = "item", id = 17758, count = 1, text = "Amulet of Union", madeFrom = { 17761, 17764, 17757 } },
+	{ type = "item", id = 9100, count = 2, text = "Shimmering Shard" } })
+PAGE.quests = { pq(7067, "The Pariah's Instructions") }
+index()
+local function left()
+	local goals, inside, other = Polestar.Dungeons.WorkLeft(QUESTS[7067], PAGE.entrance)
+	local g = {}
+	for _, x in ipairs(goals) do g[#g + 1] = x.item end
+	return { goals = g, inside = inside, other = other }
+end
+emit(left())
+w.addItem(17757, 1)
+emit(left())
+`);
+	assert.deepEqual(fresh.goals.slice().sort(), [17757, 17761], 'the amulet and the first gem: the world gives them');
+	assert.deepEqual(fresh.inside, ['Gem of the Fourth Khan'], 'only the instance gives the fourth gem');
+	assert.deepEqual(fresh.other, ['Shimmering Shard'], 'a shard dropped inside and out is neither');
+	assert.deepEqual(held.goals, [17761], 'the amulet in the bags: done');
+});
+
+test("The Pariah's Instructions: the Amulet of Spirits first, the gems at the Khans' spirits it is used on, and how it is done on the step", () => {
+	const [work, step] = run(MARA + `
+NPCS[13718] = mob(13718, "The Nameless Prophet", 1443, 28.1, 63)
+NPCS[13742] = mob(13742, "Kolk", 1443, 29.8, 60.3)
+NPCS[12240] = { id = 12240, name = "Spirit of Kolk", faction = "AH", spawns = { { map = 1443, x = 29.7, y = 60.5 } } }
+NPCS[13739] = { id = 13739, name = "Maraudos", instance = "maraudon", spawns = {} }
+ITEMS[17757] = drop(17757, "Amulet of Spirits", 13718)
+ITEMS[17761] = { id = 17761, name = "Gem of the First Khan", sources = { { type = "drop", npc = 13742, chance = 100 }, { type = "drop", npc = 12240, chance = 100 } } }
+ITEMS[17764] = { id = 17764, name = "Gem of the Fourth Khan", sources = { { type = "drop", npc = 13739, chance = 100, instance = "maraudon" } } }
+ITEMS[17758] = { id = 17758, name = "Amulet of Union", sources = {} }
+-- The Codex's madeFrom is the combining spell's reagents: the gems first, the amulet last.
+QUESTS[7067] = quest(7067, "The Pariah's Instructions", 13717, { { type = "item", id = 17758, count = 1, text = "Amulet of Union", madeFrom = { 17761, 17764, 17757 } } })
+QUESTS[7067].how = "Use the amulet on each Khan's spirit."
+PAGE.quests = { pq(7067, "The Pariah's Instructions") }
+index()
+emit(works())
+local def = Polestar.Dungeons.PickupGuide("maraudon")
+for _, s in ipairs(def.steps) do if s.title == "The Pariah's Instructions" then emit({ note = s.note or false }) end end
+`);
+	const w = work["The Pariah's Instructions"];
+	assert.deepEqual(w.goals, ['collect:17757:The Nameless Prophet', 'collect:17761:Spirit of Kolk'], 'the amulet first; the gem where the spirit stands');
+	assert.equal(w.note, "Use the amulet on each Khan's spirit.");
+	assert.equal(step.note, "Use the amulet on each Khan's spirit.", "the step's note says how");
+});
+
+test('a quest with no work step says how it is done under its accept; one with a work step says it on that step only', () => {
+	const [out] = run(CHAINS_DONE + `
+QUESTS[92401].how = "Use the white card at the terminal outside."
+QUESTS[92421].how = "Bring the limbs back."
+ITEMS[268580] = { id = 268580, name = "Intact Limbs", sources = { { type = "drop", npc = 1553, chance = 50 } } }
+local notes = {}
+for _, s in ipairs(Polestar.Dungeons.PickupGuide(INSIDE).steps) do
+	for _, g in ipairs(s.goals) do if g.t == "accept" and (g.quest == 92401 or g.quest == 92421) then notes[g.quest] = g.note or false end end
+	if s.title == "Light's Justice" then notes.work = s.note or false end
+end
+emit({ a = notes[92401], b = notes[92421], work = notes.work })
+`);
+	assert.equal(out.a, 'Use the white card at the terminal outside.');
+	assert.equal(out.b, false, "Light's Justice has a work step: no second copy under its accept");
+	assert.equal(out.work, 'Bring the limbs back.');
+});
+
+// Warlord's Command (Blackrock Spire, Horde): Warlord Goretooth gives it once Blood and Thunder, a talk with him,
+// is handed in; the data also names Warlord Goretooth's Command as its start item, an item nothing gives.
+const WARLORD = `
+NPCS[9077] = npc(9077, "Warlord Goretooth", 1420, 60, 60)
+NPCS[9568] = { id = 9568, name = "Overlord Wyrmthalak", instance = INSIDE, spawns = {} }
+ITEMS[12563] = { id = 12563, name = "Warlord Goretooth's Command", sources = {} }
+QUESTS[98325] = quest(98325, "Blood and Thunder", 9077, {})
+QUESTS[4903] = quest(4903, "Warlord's Command", 9077, { { type = "kill", id = 9568, count = 1, text = "Overlord Wyrmthalak" } }, { 98325 })
+QUESTS[4903].start.item = { 12563 }
+QUESTS[4974] = quest(4974, "For The Horde!", 9077, { { type = "kill", id = 9568, count = 1, text = "Overlord Wyrmthalak" } }, { 4903 })
+local function wq(id, title, chain)
+	local q = pq(id, title, chain)
+	q.start = { kind = "npc", id = 9077, name = "Warlord Goretooth", map = 1420, x = 60, y = 60 }
+	return q
+end
+local cmd = wq(4903, "Warlord's Command", { 98325 })
+cmd.startItem = { id = 12563, name = "Warlord Goretooth's Command" }
+PAGE.quests = { wq(98325, "Blood and Thunder"), cmd, wq(4974, "For The Horde!", { 98325, 4903 }) }
+index()
+function walk()
+	local out = {}
+	for _, s in ipairs(Polestar.Dungeons.PickupGuide(INSIDE).steps) do
+		for _, g in ipairs(s.goals) do if g.quest and (g.t == "accept" or g.t == "turnin") then out[#out + 1] = g.t .. ":" .. g.quest end end
+	end
+	return out
+end
+`;
+
+test("a start item nothing gives, on a quest an NPC also starts, is no item start: Warlord's Command is taken from Goretooth before the way in", () => {
+	const [out] = run(WARLORD + 'emit(walk())\n');
+	const at = (x) => out.indexOf(x);
+	assert.ok(at('accept:4903') >= 0, `Warlord's Command taken before the way in: ${out.join(' ')}`);
+	assert.ok(at('turnin:98325') >= 0 && at('turnin:98325') < at('accept:4903'), `Blood and Thunder handed in first: ${out.join(' ')}`);
+	assert.equal(at('accept:4974'), -1, 'For The Horde! comes after the run: Warlord\'s Command is done inside');
+});
+
+test('a start item a source gives stays the start: the guide goes for the item, not to the NPC', () => {
+	const [out] = run(WARLORD + `
+NPCS[9100] = mob(9100, "Courier", 1420, 70, 70)
+ITEMS[12563].sources = { { type = "drop", npc = 9100, chance = 100 } }
+emit({ giver = Polestar.Dungeons.Giver(BY_ID[4903], nil, QUESTS[4903]) ~= nil })
+`);
+	assert.equal(out.giver, false, 'an item that drops starts it: no giver');
+});
+
+// Gnogaine (Gnomeregan, Alliance): its phial is filled on the Irradiated Invaders at the door (they stand inside
+// too) and handed in to Ozzie Togglevolt, who then gives The Only Cure is More Green Glow, whose fallout only the
+// instance gives.
+const OZZIE = (ender) => `
+NPCS[1268] = npc(1268, "Ozzie Togglevolt", 1420, 60, 60)
+NPCS[1269] = npc(1269, "Someone Else", 1420, 62, 60)
+NPCS[6213] = mob(6213, "Irradiated Invader", 1420, 70, 70)
+NPCS[6329] = { id = 6329, name = "Irradiated Pillager", instance = INSIDE, spawns = {} }
+NPCS[6220] = { id = 6220, name = "Irradiated Horror", instance = INSIDE, spawns = {} }
+ITEMS[9284] = { id = 9284, name = "Full Leaden Collection Phial", sources = { { type = "drop", npc = 6213, chance = 100 }, { type = "drop", npc = 6329, chance = 100 } } }
+ITEMS[9365] = { id = 9365, name = "High Potency Radioactive Fallout", sources = { { type = "drop", npc = 6220, chance = 100 } } }
+QUESTS[2926] = quest(2926, "Gnogaine", 1268, { { type = "item", id = 9284, count = 1, text = "Full Leaden Collection Phial" } })
+QUESTS[2926]["end"].npc = { ${ender} }
+QUESTS[2962] = quest(2962, "The Only Cure is More Green Glow", 1268, { { type = "item", id = 9365, count = 1, text = "High Potency Radioactive Fallout" } }, { 2926 })
+PAGE.quests = { pq(2926, "Gnogaine"), pq(2962, "The Only Cure is More Green Glow", { 2926 }) }
+index()
+local out = {}
+for _, s in ipairs(Polestar.Dungeons.PickupGuide(INSIDE).steps) do
+	for _, g in ipairs(s.goals) do if g.quest and (g.t == "accept" or g.t == "turnin") then out[#out + 1] = g.t .. ":" .. g.quest end end
+end
+emit(out)
+`;
+
+test('a page quest done out in the world and handed in to the NPC who gives the next one comes before the way in, so the next is taken too (Gnogaine)', () => {
+	const [out] = run(OZZIE(1268));
+	const at = (x) => out.indexOf(x);
+	assert.ok(at('turnin:2926') >= 0, `Gnogaine handed in before the way in: ${out.join(' ')}`);
+	assert.ok(at('accept:2962') > at('turnin:2926'), `The Only Cure is More Green Glow taken after it: ${out.join(' ')}`);
+});
+
+test('handed in to someone else than the next quest\'s giver: the next quest stays for after the run', () => {
+	const [out] = run(OZZIE(1269));
+	assert.equal(out.indexOf('accept:2962'), -1, out.join(' '));
+	assert.equal(out.indexOf('turnin:2926'), -1, 'Gnogaine is the run\'s, handed in after it');
+});
+
+test("a quest the key's own steps take is not accepted again at its giver (Legends of Maraudon before the Scepter's portal)", () => {
+	const [out] = run(CHAINS_DONE + `
+Polestar.Dungeons.KeySteps = function()
+	return { { title = "A Frightened Request", goals = { { t = "accept", quest = 92401, title = "A Frightened Request", npc = 250686, npcName = "Tabitha Heartweaver", map = 1421, x = 44.5, y = 42.9 } } } }
+end
+local n = 0
+for _, s in ipairs(Polestar.Dungeons.PickupGuide(INSIDE).steps) do
+	for _, g in ipairs(s.goals) do if g.t == "accept" and g.quest == 92401 then n = n + 1 end end
+end
+emit({ n = n })
+`);
+	assert.equal(out.n, 1, "one accept of A Frightened Request: the key's step");
+});
+
 const ACCEPTS = `
 local function accepts(def)
 	local out = {}

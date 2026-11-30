@@ -80,7 +80,6 @@ module.exports = {
 	guide: { id: 'forever/horde/02-the-barrens', play: 0 },
 	settings: { 'behavior.offerClassQuests': false, 'dungeons.headsUp': false },
 	window: [1440, 690],
-	stubs: require('./skins').stubs,
 	capture: ['PolestarGuideFrame'],
 	shots,
 };

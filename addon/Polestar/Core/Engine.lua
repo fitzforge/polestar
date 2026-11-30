@@ -20150,8 +20150,10 @@ end
 -- as skipped, and the quests that need it go with it; the guide moves on.
 -- The quest may already be in the log: it stays there, the guide no longer
 -- leads to it (the player abandons it or not). Saved per character. False
--- for no quest id.
-function Engine.SkipQuest(questID, on)
+-- for no quest id. ownUndo: the caller shows the skip and its undo itself (the
+-- hand-in trip's next-run choice: "Left out: …" with Unskip it), so the
+-- window's banner does not offer it again.
+function Engine.SkipQuest(questID, on, ownUndo)
 	if type(questID) ~= "number" then return false end
 	local st = ns.CharState()
 	if type(st.skippedQuests) ~= "table" then st.skippedQuests = {} end
@@ -20160,7 +20162,7 @@ function Engine.SkipQuest(questID, on)
 	refreshPlayer()
 	placing = nil
 	evaluate()
-	-- PLAYER_SKIPPED_QUEST(questID, title): the guide window offers the undo.
+	-- PLAYER_SKIPPED_QUEST(questID, title, ownUndo): the guide window offers the undo, unless the caller does.
 	if on ~= false then
 		local title
 		for _, step in ipairs(guide and guide.steps or NONE) do
@@ -20169,7 +20171,7 @@ function Engine.SkipQuest(questID, on)
 			end
 			if title then break end
 		end
-		ns.Fire("PLAYER_SKIPPED_QUEST", questID, ns.Names.Quest(questID) or title)
+		ns.Fire("PLAYER_SKIPPED_QUEST", questID, ns.Names.Quest(questID) or title, ownUndo == true or nil)
 	else
 		-- PLAYER_UNSKIPPED_QUEST(questID): brought back; the open step list redraws.
 		ns.Fire("PLAYER_UNSKIPPED_QUEST", questID)

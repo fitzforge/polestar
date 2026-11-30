@@ -2218,6 +2218,8 @@ L["None of this dungeon's quests is in your log."] = "Nenhuma missão desta masm
 L["Not finished yet: %s."] = "Ainda não concluídas: %s."
 L["Turned in inside the dungeon: %s."] = "Entregues dentro da masmorra: %s."
 L["Where it is turned in is not known: %s."] = "Local de entrega desconhecido: %s."
+-- L["Next run: %s in %s."] = ""
+-- L["Hand it in to %s."] = ""
 
 -- Dungeons/Attune.lua
 L["%s drops it inside %s."] = "%s o deixa cair dentro de %s."
@@ -2336,6 +2338,7 @@ L["A long farm: most of it drops as you level"] = "Farm longo: a maior parte cai
 L["or the Auction House"] = "ou a casa de leilões"
 L["or %s"] = "ou %s"
 L["Optional: buy at the auction house (/polestar ah)"] = "Opcional: compre na casa de leilões (/polestar ah)"
+-- L["%s, outside the instance"] = ""
 
 -- UI/GuideFrame.lua
 L["Location"] = "Local"
@@ -6183,6 +6186,14 @@ L["Level %d: come back at %d"] = "Nível %d: volte no nível %d"
 L["A guide to the key or attunement you still need, ending at the entrance."] = "Um guia para a chave ou a sintonização de que você ainda precisa, terminando na entrada."
 L["Review"] = "Revisar"
 L["Left out: you skipped them"] = "Deixadas de fora: você as pulou"
+-- L["%d more chains"] = ""
+-- L["This chain continues in another run"] = ""
+-- L["Pick it up for my next run"] = ""
+-- L["Take it from %s now."] = ""
+-- L["Take it here now."] = ""
+-- L["I'm done with this chain"] = ""
+-- L["I'm done with this dungeon"] = ""
+-- L["You can bring it back in the pick-up guide."] = ""
 
 -- UI/DungeonTracker.lua
 L["%d / %d bosses"] = "%d / %d chefes"
@@ -6326,6 +6337,18 @@ L["Herb"] = "ervas"
 L["Herb and ore"] = "ervas e minério"
 L["Beast"] = "feras"
 L["%s spawns on your map"] = "Pontos de surgimento de %s no seu mapa"
+
+-- Core/KindDungeon.lua
+-- L["One run: %s"] = ""
+-- L["+%s XP"] = ""
+-- L["+%s, about %s XP"] = ""
+-- L["+%s"] = ""
+-- L["%s needs %d runs of %s"] = ""
+-- L["%s needs a run of %s"] = ""
+-- L["%s needs %d more runs"] = ""
+-- L["%s needs a second run"] = ""
+-- L["Run %d of %d: %s is done inside %s."] = ""
+-- L["%s is done inside %s."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Voltar para %s"

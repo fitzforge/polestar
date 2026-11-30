@@ -2474,7 +2474,11 @@
 					"type": "event",
 					"id": null,
 					"count": 1,
-					"text": "Milked"
+					"text": "Milked",
+					"map": 1428,
+					"f": "l",
+					"x": 65.06,
+					"y": 23.69
 				}
 			]
 		},
@@ -2486,9 +2490,17 @@
 			{
 				"kind": "recording",
 				"ref": "players' in-game recordings (to 2026-11-25; excluded contributors left out): 8 people took Mother's Milk from Ragged John (9563); the game showed its one line as \"Milked\" at every accept"
+			},
+			{
+				"kind": "questie",
+				"ref": "quest 4866 objectiveText: return to Ragged John while poisoned so that he can milk you"
+			},
+			{
+				"kind": "pfquest",
+				"ref": "units 9563 Ragged John: one spawn, Burning Steppes 65,23.8 (Flame Crest); quests 4866 end: unit 9563"
 			}
 		],
-		"note": "Mother's Milk: the player gets Mother Smolderweb to poison them in Blackrock Spire, then returns to Ragged John while poisoned, and the line \"Milked\" ticks. It is an event, not a talk: talking to Ragged John without the poison does nothing, and the hand-in guide sent players to him for it (#4157). Ragged John, friendly to both sides, is never killed."
+		"note": "Mother's Milk: the player gets Mother Smolderweb to poison them in Blackrock Spire, then returns to Ragged John while poisoned, and the line \"Milked\" ticks. It is an event, not a talk: talking to Ragged John without the poison does nothing, and the hand-in guide sent players to him for it (#4157). Ragged John, friendly to both sides, is never killed. The event happens at Ragged John (the quest text sends the poisoned player back to him; our mechanics notes say to leave the instance with the poison still on and go to him at Flame Crest), so it has his place: after the run the hand-in guide leads there first, before the poison wears off, and says it must still be on."
 	},
 	"4901": {
 		"set": {

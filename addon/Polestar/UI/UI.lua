@@ -91,6 +91,44 @@ function UI.MapName(map)
 	return mapName(map) or (map and format(L["Map %d"], map)) or nil
 end
 
+-- Where a place is, as the guide window names it (the line under a step's person, the Location tooltips): its
+-- map's name. A place the data puts on a continent's own map, having no zone map of its own (Maraudon's outer
+-- caves, Techbot outside Gnomeregan, the Deadmines' outer mine), never reads "Kalimdor" or "Eastern Kingdoms":
+-- near the way in of the open dungeon guide's dungeon it is "Maraudon, outside the instance"; elsewhere, the zone
+-- the client finds at that spot. Its continent coordinates are not the ones the game shows a player there, so
+-- the Location line leaves them out. -> name, coordinates (true: show the place's x, y with it)
+local OUTSIDE_YARDS = 800 -- how far from a dungeon's way in its outer caves and mines reach
+function UI.PlaceName(place)
+	local map = type(place) == "table" and place.map
+	if not map then return nil end
+	local C = ns.Compat
+	if not (C.IsWideMap and C.IsWideMap(map)) then return UI.MapName(map), true end
+	local E, KD, D = ns.Engine, ns.KindDungeon, ns.Dungeons
+	local key = KD and KD.KeyOf and E and E.GetGuide and KD.KeyOf(E.GetGuide())
+	local d = key and D and D.Get and D.Get(key)
+	local e = d and d.entrance
+	if e and e.map and C.MapToWorld and place.x and place.y then
+		local i1, a1, b1 = C.MapToWorld(map, place.x, place.y, place.f)
+		local i2, a2, b2 = C.MapToWorld(e.map, e.x, e.y, e.f)
+		if i1 and i1 == i2 and a1 and a2 and ((a1 - a2) ^ 2 + (b1 - b2) ^ 2) ^ 0.5 <= OUTSIDE_YARDS then
+			return format(L["%s, outside the instance"], d.name), false
+		end
+	end
+	local info = C_Map and C_Map.GetMapInfoAtPosition and place.x and place.y
+		and C_Map.GetMapInfoAtPosition(map, place.x / 100, place.y / 100)
+	if info and info.name and info.name ~= "" and info.mapID ~= map then return info.name, false end
+	return UI.MapName(map), true
+end
+
+-- A tooltip's Location line for a place: "Desolace  29.0, 62.0", or the name alone where its coordinates would
+-- mislead (UI.PlaceName).
+function UI.PlaceLocation(place)
+	local name, xy = UI.PlaceName(place)
+	if not name then return nil end
+	if xy and place.x and place.y then return format("%s  %.1f, %.1f", name, place.x, place.y) end
+	return name
+end
+
 function UI.QuestTitle(quest)
 	local C = ns.Compat
 	if quest and C and C.GetQuestTitle then

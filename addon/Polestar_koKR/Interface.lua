@@ -2299,6 +2299,8 @@ L["None of this dungeon's quests is in your log."] = "퀘스트 목록에 이 �
 L["Not finished yet: %s."] = "아직 미완료: %s."
 L["Turned in inside the dungeon: %s."] = "던전 안에서 제출: %s."
 L["Where it is turned in is not known: %s."] = "제출 장소 알 수 없음: %s."
+-- L["Next run: %s in %s."] = ""
+-- L["Hand it in to %s."] = ""
 
 -- Dungeons/Attune.lua
 L["%s drops it inside %s."] = "획득: %s 처치 (%s 내부)."
@@ -2417,6 +2419,7 @@ L["A long farm: most of it drops as you level"] = "긴 파밍: 대부분은 레�
 L["or the Auction House"] = "또는 경매장"
 L["or %s"] = "또는 %s"
 L["Optional: buy at the auction house (/polestar ah)"] = "선택: 경매장에서 구매 (/polestar ah)"
+-- L["%s, outside the instance"] = ""
 
 -- UI/GuideFrame.lua
 L["Location"] = "위치"
@@ -6265,6 +6268,14 @@ L["Level %d: come back at %d"] = "레벨 %d: %d레벨에 다시 오세요"
 L["A guide to the key or attunement you still need, ending at the entrance."] = "아직 필요한 열쇠나 연동을 위한 가이드로, 입구에서 끝납니다."
 L["Review"] = "확인"
 L["Left out: you skipped them"] = "제외됨: 직접 건너뜀"
+-- L["%d more chains"] = ""
+-- L["This chain continues in another run"] = ""
+-- L["Pick it up for my next run"] = ""
+-- L["Take it from %s now."] = ""
+-- L["Take it here now."] = ""
+-- L["I'm done with this chain"] = ""
+-- L["I'm done with this dungeon"] = ""
+-- L["You can bring it back in the pick-up guide."] = ""
 
 -- UI/DungeonTracker.lua
 L["%d / %d bosses"] = "우두머리 %d / %d"
@@ -6408,6 +6419,18 @@ L["Herb"] = "약초"
 L["Herb and ore"] = "약초 및 광석"
 L["Beast"] = "야수"
 L["%s spawns on your map"] = "%s 생성 위치가 지도에 표시됨"
+
+-- Core/KindDungeon.lua
+-- L["One run: %s"] = ""
+-- L["+%s XP"] = ""
+-- L["+%s, about %s XP"] = ""
+-- L["+%s"] = ""
+-- L["%s needs %d runs of %s"] = ""
+-- L["%s needs a run of %s"] = ""
+-- L["%s needs %d more runs"] = ""
+-- L["%s needs a second run"] = ""
+-- L["Run %d of %d: %s is done inside %s."] = ""
+-- L["%s is done inside %s."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "%s(으)로 돌아가기"
