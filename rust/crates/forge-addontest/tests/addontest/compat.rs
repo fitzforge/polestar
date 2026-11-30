@@ -795,13 +795,6 @@ fn an_objective_label_without_a_colon_leaves_its_count_to_the_guide_window() {
 	})"#);
 	assert_eq!(
 		out,
-		json!([
-			"Explora a conciencia el Poblado Peloescarcha",
-			"Explora a conciencia el Poblado Peloescarcha",
-			"Rebanacabezas Peloescarcha",
-			"",
-			"Read page 2/5 of the journal",
-			"Find model X2/5"
-		])
+		json!(["Explora a conciencia el Poblado Peloescarcha", "Explora a conciencia el Poblado Peloescarcha", "Rebanacabezas Peloescarcha", "", "Read page 2/5 of the journal", "Find model X2/5"])
 	);
 }
