@@ -2059,13 +2059,16 @@ function Dungeons.RunPlan(key, plan)
 	return { key = key, one = one, more = more }
 end
 
--- Dungeons.ChainRun(questId) -> run, of, where | nil
+-- Dungeons.ChainRun(questId) -> run, of, where, rest | nil
 -- Where in its chain a quest that needs an instance is (the hand-in trip's "run 2 of 3"): the run of that
 -- instance (`where`, runOf) it is done in, and the runs its chain needs in all, counted as RunPlan counts
 -- them (phases) from the chain's start as if nothing were done yet: the quests before it back through `pre`
 -- (preAny's first), and its follow-ups that lead to that instance again (through at most CHAIN_GAP that do
--- not). The Lich, Ras Frostwhisper: run 4 of 4 of Scholomance. nil for a quest that needs no instance, a
--- repeatable, or one not of this character's side, race or class.
+-- not). The Lich, Ras Frostwhisper: run 4 of 4 of Scholomance. rest = { quests = { id, ... }, xp }: the
+-- chain from this quest on as RunPlan's chain holds it (this quest and the follow-ups that lead to `where`
+-- again), whatever is done, so the hand-in trip's choice gives the pick-up guide's figures (The Fate of the
+-- Kingdom: it and The Princess's Surprise). nil for a quest that needs no instance, a repeatable, or one not
+-- of this character's side, race or class.
 local CHAIN_BACK = 30
 function Dungeons.ChainRun(questId)
 	local C, Lk = ns.Codex, LK()
@@ -2099,8 +2102,9 @@ function Dungeons.ChainRun(questId)
 		end
 		return math.max(a, first or 0)
 	end
-	local ph, nodes, gap = {}, { root }, { [root.id] = 0 }
+	local ph, nodes, gap, parent = {}, { root }, { [root.id] = 0 }, {}
 	local mineRun, last, j = nil, 0, 0
+	local keep = {}
 	while j < #nodes do
 		j = j + 1
 		local r = nodes[j]
@@ -2109,19 +2113,34 @@ function Dungeons.ChainRun(questId)
 		if ran then
 			last = math.max(last, (ran + 1) / 2)
 			if r.id == q.id then mineRun = (ran + 1) / 2 end
+			local x = r
+			while x and not keep[x.id] do
+				keep[x.id] = true
+				x = parent[x.id]
+			end
 		end
 		for _, g in ipairs(C.FollowUps(r.id)) do
 			if #nodes < CHAIN_MAX and not gap[g.id] and mine(g) then
 				local gp = (uses(g, where) or path[g.id]) and 0 or gap[r.id] + 1
 				if gp <= CHAIN_GAP then
-					gap[g.id] = math.min(gp, CHAIN_GAP)
+					gap[g.id], parent[g.id] = math.min(gp, CHAIN_GAP), r
 					nodes[#nodes + 1] = g
 				end
 			end
 		end
 	end
 	if not mineRun then return nil end
-	return mineRun, last, where
+	-- The rest: the kept quests at or after this one (descendants of it in the walk).
+	local after = { [q.id] = true }
+	local rest = { quests = {}, xp = 0 }
+	for _, r in ipairs(nodes) do
+		if not after[r.id] and parent[r.id] and after[parent[r.id].id] then after[r.id] = true end
+		if after[r.id] and keep[r.id] then
+			rest.quests[#rest.quests + 1] = r.id
+			rest.xp = rest.xp + (tonumber(r.xp) or 0)
+		end
+	end
+	return mineRun, last, where, rest
 end
 
 -- About how much XP, for the runs' lines (the pick-up guide's heads-up, the hand-in trip's choice): whole

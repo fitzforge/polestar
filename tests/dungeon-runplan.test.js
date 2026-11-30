@@ -141,15 +141,19 @@ emit(describe(Polestar.Dungeons.RunPlan("deep-hold", PLAN)))`);
 	assert.deepEqual(list(rp.more), []);
 });
 
-test('ChainRun: the run of its instance a quest is done in, of the runs its chain needs, from its start whatever is done', () => {
-	const [two, three] = run(`
+test('ChainRun: the run of its instance a quest is done in, of the runs its chain needs, from its start whatever is done; the rest of the chain from it', () => {
+	const [two, rest, three] = run(`
 local D = Polestar.Dungeons
-emit({ { D.ChainRun(90721) }, { D.ChainRun(90722) }, { D.ChainRun(90723) }, { D.ChainRun(90725) }, { D.ChainRun(90724) } })
+local function cr(id) local r, o, w = D.ChainRun(id); return { r, o, w } end
+emit({ cr(90721), cr(90722), cr(90723), cr(90725), cr(90724) })
+local _, _, _, rest = D.ChainRun(90722)
+emit({ rest.quests, rest.xp })
 QUESTS[90722]["end"].npc = { 90702 }
 w.complete({ 90721, 90722 })
-emit({ { D.ChainRun(90721) }, { D.ChainRun(90722) }, { D.ChainRun(90723) } })`);
+emit({ cr(90721), cr(90722), cr(90723) })`);
 	assert.deepEqual(two, [[1, 2, 'deep-hold'], [2, 2, 'deep-hold'], [2, 2, 'deep-hold'], [1, 1, 'other-hold'], {}],
 		'The Bad News in the first run, The Fate and The Crown in the second; Far Away in the Other Hold\'s first; The Errand needs none');
+	assert.deepEqual(rest, [[90722, 90723], 2500], 'from The Fate on: it and The Crown, as RunPlan\'s chain');
 	assert.deepEqual(three, [[1, 3, 'deep-hold'], [2, 3, 'deep-hold'], [3, 3, 'deep-hold']], 'The Fate handed in outside: The Crown is a third run, done or not');
 });
 
@@ -226,12 +230,15 @@ w.class, w.className = "WARRIOR", "WARRIOR"
 local D = Polestar.Dungeons
 D.Load()
 local out = {}
-for _, id in ipairs({ ${ids.join(', ')} }) do out[#out + 1] = { D.ChainRun(id) } end
+for _, id in ipairs({ ${ids.join(', ')} }) do local r, o, w = D.ChainRun(id); out[#out + 1] = { r, o, w } end
+local _, _, _, rest = D.ChainRun(4362)
+out[#out + 1] = rest and rest.quests or false
 emit(out)`,
 	}).emitted[0];
-	assert.deepEqual(at('Horde', 'Orc', [4081, 4082, 4132]), [[1, 3, 'blackrock-depths'], [2, 3, 'blackrock-depths'], [3, 3, 'blackrock-depths']]);
-	assert.deepEqual(at('Alliance', 'Human', [5382, 5515, 5384, 5466]),
-		[[1, 4, 'scholomance'], [2, 4, 'scholomance'], [3, 4, 'scholomance'], [4, 4, 'scholomance']]);
+	assert.deepEqual(at('Horde', 'Orc', [4081, 4082, 4132]).slice(0, 3), [[1, 3, 'blackrock-depths'], [2, 3, 'blackrock-depths'], [3, 3, 'blackrock-depths']]);
+	const A = at('Alliance', 'Human', [5382, 5515, 5384, 5466]);
+	assert.deepEqual(A.slice(0, 4), [[1, 4, 'scholomance'], [2, 4, 'scholomance'], [3, 4, 'scholomance'], [4, 4, 'scholomance']]);
+	assert.deepEqual(A[4], [4362, 4363], 'The Fate of the Kingdom on: it and The Princess\'s Surprise, the pick-up guide\'s chain');
 });
 
 // The pick-up guide's heads-up (Core/KindDungeon.lua's runs model, UI/GuideFrameKindDungeon.lua's "runs" region):
