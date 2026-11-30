@@ -20,7 +20,7 @@ return {
 
 	-- Step 2: Dalson's Tears
 	-- {area:199} Felstone Field · {npc:11077} Cauldron Lord Malvinious · {area:200} Dalson's Tears
-	["East along the road past {area:199}, {npc:11077} carries the key to the cauldron at {area:200}."] = "",
+	["East along the road past {area:199}, {npc:11077} carries the key to the cauldron at {area:200}."] = "Weiter nach Osten die Straße an {area:199} vorbei, {npc:11077} hat den Schlüssel für den Kessel bei {area:200}.",
 
 	-- Step 4: Andorhal watchtowers and silos
 	["Andorhal watchtowers and silos"] = "Wachtürme und Silos von Andorhal",
@@ -93,7 +93,7 @@ return {
 
 	-- Step 24: Pamela's Doll
 	-- {npc:10926} Pamela Redpath
-	["The doll's head and its two sides are in the houses around {npc:10926}."] = "",
+	["The doll's head and its two sides are in the houses around {npc:10926}."] = "Der Kopf der Puppe und ihre beiden Seiten liegen in den Häusern rund um {npc:10926}.",
 
 	-- Step 25: Pamela Redpath
 	-- {npc:11063} Carlin Redpath · {area:2268} Light's Hope Chapel
@@ -192,7 +192,7 @@ return {
 	["{area:2627}: kill these as you meet them"] = "{area:2627}: Töte diese, wenn du ihnen begegnest",
 	-- {area:2627} Terrordale
 	-- plural, as words: Ziggurat Protectors = {npc:12262} Ziggurat Protector
-	["The undead in {area:2627} are level 54-56, and elite level 58 Ziggurat Protectors guard the ziggurats east and north-east of town."] = "",
+	["The undead in {area:2627} are level 54-56, and elite level 58 Ziggurat Protectors guard the ziggurats east and north-east of town."] = "Die Untoten in {area:2627} sind Stufe 54-56, und Elite-Zigguratbeschützer der Stufe 58 bewachen die Zikkurate östlich und nordöstlich des Orts.",
 	-- {quest:5510} Minion's Scourgestones · {area:2627} Terrordale · {item:12846} Argent Dawn Commission
 	["{quest:5510}: the {area:2627} undead drop them while you wear the {item:12846}"] = "{quest:5510}: Die Untoten von {area:2627} lassen sie fallen, solange du {item:12846} trägst",
 
@@ -216,7 +216,7 @@ return {
 	-- Step 46: Corin's Crossing
 	-- {item:15447} Living Rot
 	-- plural, as words: Unseen Servants = {npc:8538} Unseen Servant
-	["{item:15447} spoils within ten minutes. Unseen Servants call for help within 25 yd at 40% health and turn invisible out of combat, so a call inside the town can pull many mobs."] = "",
+	["{item:15447} spoils within ten minutes. Unseen Servants call for help within 25 yd at 40% health and turn invisible out of combat, so a call inside the town can pull many mobs."] = "{item:15447} verdirbt innerhalb von zehn Minuten. Unsichtbare Diener rufen bei 40 % Gesundheit innerhalb von 25 Yard nach Hilfe und werden außerhalb des Kampfes unsichtbar, so kann ein Ruf im Ort viele Gegner anziehen.",
 	-- plural, as words: Darrowshire Spirits = {npc:11064} Darrowshire Spirit
 	["Free Darrowshire Spirits: talk to them"] = "Befreie Geister von Darrowehr: Sprich mit ihnen",
 	-- {npc:8530} Cannibal Ghoul · {npc:11064} Darrowshire Spirit
@@ -265,7 +265,7 @@ return {
 	-- Step 58: Scarlet Crusade
 	["Scarlet Crusade"] = "Scharlachroter Kreuzzug",
 	-- {area:192} Northridge Lumber Camp · {npc:11615} Mickey Levine · {object:177491} Termite Barrel · {quest:5902} A Plague Upon Thee · {npc:10996} Fallen Hero · {zone:1422} Western Plaguelands
-	["Back north-east at the {area:192}, knights and magi work the camp, and the medics and hunters camp south of it. {npc:11615}'s barrel of termites goes on the crate in the middle of the lumber mill, and the {object:177491} that appears finishes {quest:5902} and gives the next part for {npc:11615}. Careful: a {npc:10996}, a level 58-59 elite, can stand at the lumber camp, as at many other spots of the {zone:1422}."] = "",
+	["Back north-east at the {area:192}, knights and magi work the camp, and the medics and hunters camp south of it. {npc:11615}'s barrel of termites goes on the crate in the middle of the lumber mill, and the {object:177491} that appears finishes {quest:5902} and gives the next part for {npc:11615}. Careful: a {npc:10996}, a level 58-59 elite, can stand at the lumber camp, as at many other spots of the {zone:1422}."] = "Zurück nach Nordosten zum {area:192}: Ritter und Magier arbeiten im Holzlager, die Sanitäter und Jäger lagern südlich davon. Stell {npc:11615}s Termitenfass auf die Kiste in der Mitte des Sägewerks; klicke dann das erscheinende {object:177491} an: Es schließt {quest:5902} ab und gibt den nächsten Teil für {npc:11615}. Vorsicht: Ein {npc:10996}, ein Elite der Stufe 58-59, kann am Holzfällerlager stehen, wie an vielen anderen Orten des {zone:1422}.",
 
 	-- Step 60: Radley and Durgen
 	["Radley and Durgen"] = "Radley und Durgen",
@@ -278,7 +278,7 @@ return {
 
 	-- Step 62: Target: Gahrron's Withering
 	-- {area:201} Gahrron's Withering · {npc:11078} Cauldron Lord Soulwrath
-	["{area:201} is the farm under the eastern hills to the south-east, and {npc:11078} (58) carries the key to its cauldron.\nCareful: Soulwrath is about two levels over you here, and ghouls stand around the cauldron."] = "",
+	["{area:201} is the farm under the eastern hills to the south-east, and {npc:11078} (58) carries the key to its cauldron.\nCareful: Soulwrath is about two levels over you here, and ghouls stand around the cauldron."] = "{area:201} ist der Bauernhof unter den östlichen Hügeln im Südosten, und {npc:11078} (58) hat den Schlüssel zu seinem Kessel.\nVorsicht: Soulwrath ist hier etwa zwei Stufen über dir, und Ghule stehen um den Kessel herum.",
 
 	-- Step 63: Skeletal Fragments
 	-- {area:200} Dalson's Tears · {area:199} Felstone Field
@@ -341,7 +341,7 @@ return {
 
 	-- Step 75: Dousing the Flames of Protection
 	-- {area:1770} Shadow Hold · {item:12906} Purified Moonwell Water
-	["{area:1770} is full of level 53-55 Shadow Council mobs, often in linked groups, and many of them can stun. The braziers take Greta's {item:12906}."] = "",
+	["{area:1770} is full of level 53-55 Shadow Council mobs, often in linked groups, and many of them can stun. The braziers take Greta's {item:12906}."] = "{area:1770} ist voller Gegner des Schattenrats der Stufen 53-55, oft in verbundenen Gruppen, und viele von ihnen können betäuben. Die Kohlenbecken nehmen Gretas {item:12906}.",
 
 	-- Step 76: Greta Mosshoof
 	["Back south to the Sanctuary, a short ride."] = "Zurück nach Süden zum Refugium, ein kurzer Ritt.",
@@ -349,7 +349,7 @@ return {
 	-- Step 77: A Final Blow
 	-- {npc:9861} Moora · {npc:9860} Salia · {npc:9517} Shadow Lord Fel'dan · {area:1770} Shadow Hold · {area:1763} Jaedenar · {item:11511} Cenarion Beacon · {npc:9529} Maybess Riverbreeze
 	-- plural, as words: Corrupted Soul Shards = {item:11515} Corrupted Soul Shard
-	["{npc:9861}, {npc:9860} and {npc:9517} (57) wait at the back of {area:1770}, the cave in {area:1763}'s north. Clear the tunnel as you go. Careful: the three bosses fight as a group: kill the nearby mobs first so you don't pull extra enemies. The cultists drop Corrupted Soul Shards only while you carry a {item:11511}, which {npc:9529} hands out on request once Cleansing Felwood is done: without one, the shards are not there to get."] = "",
+	["{npc:9861}, {npc:9860} and {npc:9517} (57) wait at the back of {area:1770}, the cave in {area:1763}'s north. Clear the tunnel as you go. Careful: the three bosses fight as a group: kill the nearby mobs first so you don't pull extra enemies. The cultists drop Corrupted Soul Shards only while you carry a {item:11511}, which {npc:9529} hands out on request once Cleansing Felwood is done: without one, the shards are not there to get."] = "{npc:9861}, {npc:9860} und {npc:9517} (57) warten am Ende von {area:1770}, der Höhle im Norden von {area:1763}. Räume den Tunnel auf dem Weg ab. Vorsicht: Die drei Bosse kämpfen als Gruppe: Töte zuerst die nahen Mobs, damit du keine zusätzlichen Gegner anziehst. Die Kultisten lassen Verderbene Seelensplitter nur fallen, solange du {item:11511} bei dir trägst, das dir {npc:9529} nach „Reinigung des Teufelswalds“ auf Verlangen gibt: ohne eines sind die Splitter nicht zu bekommen.",
 	-- {npc:9529} Maybess Riverbreeze
 	-- plural, as words: Corrupted Soul Shards = {item:11515} Corrupted Soul Shard
 	["Corrupted Soul Shards from the cultists, for {npc:9529}' Salve via Hunting"] = "Verdorbene Seelensplitter von den Kultisten, für {npc:9529}s Salve via Hunting",
