@@ -183,7 +183,7 @@ return {
 	["For 25 Cured Heavy Hides."] = "",
 
 	-- Step 37: Learn Cured Heavy Hide
-	["Taught at 125, earlier in the guide."] = "",
+	["Taught at 125, earlier in the guide."] = "指南前面已安排在 125 时学习。",
 
 	-- Step 38: Craft 25 Cured Heavy Hides · keep them for the shoulders and gloves
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
