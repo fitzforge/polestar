@@ -436,8 +436,8 @@ fn the_minimap_redraws_only_when_something_changed_and_its_line_pool_never_shrin
 }
 
 // The game redraws the minimap every frame; a line laid out less often lags the terrain under it and jumps to
-// catch up (jitter at 60+ fps). It follows the pins' sampling of the view, so standing still reads the player's
-// position no more often than the 10 Hz drivers do, and moving reads it once a frame (PR #1800 review).
+// catch up (jitter at 60+ fps). It follows the pins' sampling of the view, so standing still it reads nothing at
+// all (the pins read at their watcher's 10 Hz), and moving reads it once a frame (PR #1800 review).
 #[test]
 fn the_minimap_line_follows_every_rendered_frame_while_the_view_changes_and_reads_nothing_extra_standing_still() {
 	let out = painted(
@@ -480,8 +480,145 @@ fn the_minimap_line_follows_every_rendered_frame_while_the_view_changes_and_read
 	let pins = f(&out["movingPins"]);
 	assert!((24.0..=26.0).contains(&pins), "which read the position once a frame ({pins} in 24)");
 	assert_eq!(out["still"], 0, "nothing redrawn while the view holds still");
-	assert!(f(&out["stillLine"]) <= 10.0, "still, the line reads the position at its 10 Hz ({} a second)", out["stillLine"]);
+	assert_eq!(out["stillLine"], 0, "still, the line reads nothing ({} a second)", out["stillLine"]);
 	assert!(f(&out["stillPins"]) <= 10.0, "and the pins at their watcher's 10 Hz ({} a second)", out["stillPins"]);
+}
+
+// The minimap line's own driver (an OnUpdate) runs only while the line moves on its own: the flowing dots, the
+// sparkles, the draw-in. A still line on a still minimap ran it every frame all session (0.4.4 test build:
+// 80,768 runs in 35 minutes); now it runs no frame at all, and moving, turning, a new route and every animation
+// still draw.
+#[test]
+fn the_minimap_line_s_driver_runs_only_while_the_line_animates_a_still_route_costs_no_frame() {
+	let out = painted(
+		r#"
+		Polestar.Set("nav.travel", false)
+		nav.viewRadius = 200
+		nav.place(0, 0)
+		target(0, -600)
+		stub.advance(0.5)
+		local mm = R.GetMinimapFrame()
+		local driver
+		for _, fr in ipairs(stub.frames) do
+			if fr.parent == mm and fr.scripts.OnUpdate then driver = fr end
+		end
+		local runs, script = 0, driver.scripts.OnUpdate
+		driver.scripts.OnUpdate = function(...) runs = runs + 1; return script(...) end
+		local S, draws = Polestar.RouteStrokes, 0
+		local layout, flow = S.Minimap, S.Flow
+		S.Minimap = function(...) draws = draws + 1; return layout(...) end
+		S.Flow = function(...) draws = draws + 1; return flow(...) end
+		local function count(fn, seconds)
+			runs, draws = 0, 0
+			fn()
+			stub.advance(seconds)
+			return { runs = runs, draws = draws }
+		end
+		local r = {}
+		r.idle = count(function() end, 5)                                   -- 100 still frames
+		r.moved = count(function() nav.place(0, -50) end, 0.3)
+		r.turned = count(function() SetCVar("rotateMinimap", "1"); nav.facing = 1 end, 0.3)
+		stub.advance(1)
+		r.idleTurned = count(function() end, 2)
+		SetCVar("rotateMinimap", "0")
+		r.route = count(function() target(0, -700) end, 0.3)
+		stub.advance(1)
+		-- The dots flowing (reduce motion off), the sparkles, a line's draw-in.
+		Polestar.Set("ui.reduceMotion", false)
+		r.crawl = count(function() end, 1)
+		r.sparkle = count(function() Polestar.Set("nav.lineStyle", "sparkle") end, 1)
+		Polestar.Set("nav.lineStyle", "line")
+		r.drawIn = count(function() target(0, -400) end, 0.4)
+		stub.advance(1)
+		r.afterDrawIn = count(function() end, 2)
+		emit(r)"#,
+	);
+	let n = |k: &str, f2: &str| f(&out[k][f2]);
+	assert_eq!((n("idle", "runs"), n("idle", "draws")), (0.0, 0.0), "100 still frames with a route: no driver run, no layout: {out}");
+	assert!(n("moved", "draws") > 0.0, "moving draws: {out}");
+	assert!(n("turned", "draws") > 0.0, "turning a rotating minimap draws: {out}");
+	assert_eq!((n("idleTurned", "runs"), n("idleTurned", "draws")), (0.0, 0.0), "and still again, nothing: {out}");
+	assert!(n("route", "draws") > 0.0, "a new route draws: {out}");
+	assert!(n("crawl", "runs") >= 19.0 && n("crawl", "draws") >= 8.0, "the flowing dots draw at their 20 Hz: {out}");
+	assert!(n("sparkle", "runs") >= 19.0, "the sparkles draw: {out}");
+	assert!(n("drawIn", "runs") >= 7.0 && n("drawIn", "draws") >= 1.0, "the draw-in runs: {out}");
+	assert_eq!(n("afterDrawIn", "runs"), 0.0, "and the driver sleeps once it is over: {out}");
+}
+
+// The flowing dots' tick only moves them: the minimap's layout keeps the walk's segments on its face, and a tick
+// lays the dots along them at the new phase, the strokes around them copied as they were. No layout, no
+// position read, and the strokes are the same a full layout at that moment draws.
+#[test]
+fn a_flow_tick_moves_the_dots_along_the_kept_layout_the_same_strokes_a_full_layout_draws_with_no_layout_or_read() {
+	let out = painted(
+		r#"
+		Polestar.Set("nav.travel", false)
+		Polestar.Set("ui.reduceMotion", false)
+		nav.viewRadius = 200
+		nav.place(0, 0)
+		target(0, -600)
+		local walk = {}
+		for i = 0, 30 do walk[#walk + 1] = { 0, 40 * math.sin(i / 6), -i * 5 } end
+		local geom = { legs = {
+			{ kind = "walk", pts = walk, current = true },
+			{ kind = "flight", pts = { { 0, walk[#walk][2], -150 }, { 0, 100, -100 } } },
+			{ kind = "walk", pts = { { 0, 100, -100 }, { 0, 60, -40 }, { 0, 80, 0 } } },
+		} }
+		N.GetRouteGeometry = function() return geom end
+		Polestar.Fire("NAV_ROUTE_GEOMETRY")
+		stub.advance(1)                       -- past the new route's draw-in
+		local S, layouts, reads = Polestar.RouteStrokes, 0, 0
+		local layout = S.Minimap
+		S.Minimap = function(...) layouts = layouts + 1; return layout(...) end
+		local C = Polestar.Compat
+		local position = C.GetPlayerWorldPosition
+		C.GetPlayerWorldPosition = function(...)
+			if (debug.getinfo(2, "S").source or ""):match("RouteLines%.lua$") then reads = reads + 1 end
+			return position(...)
+		end
+		local buf = R.GetStrokes("minimap")
+		-- A dot by its centre (one on a bend may be laid along either segment: the same round dot).
+		local function snapshot()
+			local t = {}
+			for i = 1, buf.n do
+				local dot = buf.dot[i]
+				local x1, y1, x2, y2 = buf.x1[i], buf.y1[i], buf.x2[i], buf.y2[i]
+				if dot then x1, y1, x2, y2 = (x1 + x2) / 2, (y1 + y2) / 2, 0, 0 end
+				t[i] = { x1, y1, x2, y2, dot and 0 or buf.ux[i], dot and 0 or buf.uy[i], buf.width[i], buf.under[i], buf.alpha[i], dot, buf.color[i] == buf.color[1] }
+			end
+			return t
+		end
+		local function firstDot()
+			for i = 1, buf.n do if buf.dot[i] then return buf.x1[i], buf.y1[i] end end
+		end
+		local x0, y0 = firstDot()
+		-- 20 flow ticks, each step a whole tick (stub.advance's last step of a longer span can fall short of
+		-- the 20 Hz interval and leave the dots a tick behind the clock).
+		for _ = 1, 20 do stub.advance(0.05) end
+		local r = { layouts = layouts, reads = reads, n = buf.n }
+		local x1, y1 = firstDot()
+		r.moved = x1 ~= x0 or y1 ~= y0
+		local flowed = snapshot()
+		Polestar.Fire("NAV_ROUTE_GEOMETRY")   -- a full layout at the same moment
+		local full = snapshot()
+		r.same, r.flowed, r.full = true, #flowed, #full
+		for i = 1, math.max(#flowed, #full) do
+			local a, b = flowed[i], full[i]
+			if not (a and b) then r.same = false break end
+			for k = 1, #a do
+				local d = type(a[k]) == "number" and math.abs(a[k] - b[k]) > 0.01 or type(a[k]) ~= "number" and a[k] ~= b[k]
+				if d then r.same = false; r.at = { i, k, a[k], b[k] } break end
+			end
+		end
+		local dots, still = 0, 0
+		for i = 1, buf.n do if buf.dot[i] then dots = dots + 1 else still = still + 1 end end
+		r.dots, r.still = dots, still
+		emit(r)"#,
+	);
+	assert!(f(&out["dots"]) > 5.0 && f(&out["still"]) > 0.0, "dots and the flight's strokes on the minimap: {out}");
+	assert_eq!((out["layouts"].clone(), out["reads"].clone()), (json!(0), json!(0)), "a second of flow: no layout, no position read: {out}");
+	assert_eq!(out["moved"], true, "the dots moved: {out}");
+	assert_eq!(out["same"], true, "the strokes a full layout draws at that moment: {out}");
 }
 
 #[test]
@@ -742,6 +879,64 @@ fn a_map_canvas_another_addon_adds_draws_the_route_lines_as_the_world_map_does()
 	assert!(f(&out["world"]) > 10.0 && f(&out["minimap"]) > 3.0, "the world map and the minimap draw the walk: {out}");
 	assert!(f(&out["own"]) > 10.0, "the added canvas draws it too: {out}");
 	assert_eq!(out["errors"], 0, "no listener error: {out}");
+}
+
+// A walk to a flight master, the flight and the walk after it, planned, then the map opened: the first draw holds
+// every leg, on the game's map and on OpenMap's stitched map. OpenMap's world map frame shows only the zone under
+// its view's centre (here 9002, the east half of Testshire, as Durotar under Orgrimmar's flight master) while its
+// view shows the zones around it: the lines were clipped to that zone, so only the last walk and the end of the
+// flight drew until the view settled on a map holding the whole route.
+fn first_draw(open: &str) -> Value {
+	painted(&format!(
+		r#"
+		_G.OpenMapAPI = {{
+			IsStitched = function() return stub.stitched end,
+			-- The host map's fractions, past 0..1 where the view shows beyond it (OpenMap's CanvasFromWorldPos).
+			CanvasFromWorldPos = function(c, wx, wy)
+				local b = nav.maps[stub.worldMapID]
+				if c ~= b.c then return nil end
+				return (wy - b.left) / (b.right - b.left), (wx - b.top) / (b.bottom - b.top)
+			end,
+			ArtTopLevel = function() return 700 end,
+		}}
+		nav.maps[9002] = {{ c = 0, top = 1000, bottom = -1000, left = 0, right = -1000, name = "East Testshire" }}
+		nav.useTravelWorld()
+		local flags = Polestar.CharState().flags
+		flags.taxi = {{ [1] = true, [2] = true }}
+		-- What the flight master flies: a bow north of the straight line.
+		Polestar.FlightTracks[1] = {{ [2] = {{ 0, 790, 0, 780, 200, 400, 300, 0, 200, -400, 0, -790, 0, -800 }} }}
+		nav.place(0, 600)
+		target(-200, -850)
+		stub.advance(0.3)
+		{open}
+		local legs, ci = N.GetRoute()
+		local kinds = {{}}
+		for i = ci or 1, legs and #legs or 0 do kinds[#kinds + 1] = legs[i].kind end
+		-- First draw: each leg's strokes, by kind and by side of the host map's west edge (canvas x 0 on 9002).
+		local s, mid = R.GetStrokes("world"), stub.worldMapID == 9002 and 0 or 500
+		local r = {{ kinds = kinds, n = s.n, painted = shown(worldPin()), westWalk = 0, eastWalk = 0, flightWest = 0, flightEast = 0 }}
+		for i = 1, s.n do
+			local x = (s.x1[i] + s.x2[i]) / 2
+			if s.dot[i] then
+				if x < mid then r.westWalk = r.westWalk + 1 else r.eastWalk = r.eastWalk + 1 end
+			elseif x < mid then r.flightWest = r.flightWest + 1 else r.flightEast = r.flightEast + 1 end
+		end
+		emit(r)"#
+	))
+}
+
+fn assert_every_leg(out: &Value, surface: &str) {
+	assert_eq!(out["kinds"], json!(["walk", "fly", "walk"]), "{surface}: the route");
+	assert!(f(&out["westWalk"]) > 0.0, "{surface}: the walk to the flight master: {out}");
+	assert!(f(&out["flightWest"]) > 0.0 && f(&out["flightEast"]) > 0.0, "{surface}: the whole flight: {out}");
+	assert!(f(&out["eastWalk"]) > 0.0, "{surface}: the walk from the flight master: {out}");
+	assert_eq!(out["painted"], out["n"], "{surface}: every stroke painted on the first draw: {out}");
+}
+
+#[test]
+fn the_map_opened_right_after_a_walk_flight_walk_is_planned_draws_every_leg_on_its_first_draw() {
+	assert_every_leg(&first_draw("nav.showWorldMap(9000)"), "the game's map");
+	assert_every_leg(&first_draw("stub.stitched = true\nnav.showWorldMap(9002)"), "OpenMap's stitched map");
 }
 
 #[test]

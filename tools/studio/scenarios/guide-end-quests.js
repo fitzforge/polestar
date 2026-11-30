@@ -70,7 +70,6 @@ module.exports = {
 	guide: { id: GUIDE },
 	settings: { 'behavior.offerClassQuests': false },
 	window: [1440, 690],
-	stubs: skins.stubs,
 	art: skins.art,
 	capture: ['PolestarGuideFrame'],
 	shots,

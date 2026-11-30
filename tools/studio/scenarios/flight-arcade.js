@@ -74,7 +74,6 @@ module.exports = {
 	place: { map: 1413, x: 51.5, y: 30.3, zone: 'The Barrens', subzone: 'The Crossroads' },
 	settings: { 'behavior.offerClassQuests': false, 'dungeons.headsUp': false, 'nav.arrow': false },
 	window: [1920, 1080],
-	stubs: skins.stubs,
 	art: skins.art,
 	capture: ['PolestarFlightTimer'],
 	LOOKS,

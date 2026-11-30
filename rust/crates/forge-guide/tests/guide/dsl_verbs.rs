@@ -69,15 +69,16 @@ fn learn_names_skill_line_and_recipe_item_from_data_trainer_taught_recipes_get_e
 	// has no Era bounds in the fixture: the point is emitted live-frame.
 	assert_eq!(
 		g[0],
-		json!({ "t": "learn", "spell": 3276, "spellName": "Heavy Linen Bandage", "skillLine": 129, "candidates": [
+		json!({ "t": "learn", "spell": 3276, "spellName": "Heavy Linen Bandage", "makes": 2581, "skillLine": 129, "candidates": [
 			{ "npc": 2329, "npcName": "Michelle Belle", "map": 1429, "x": 43.39, "y": 65.55, "f": "e", "faction": "A" },
 			{ "npc": 5150, "npcName": "Nissa Firestone", "map": 1455, "x": 54.8, "y": 58.6, "faction": "A" },
 		] })
 	);
-	// A recipe learned from an item names the item instead of a trainer.
-	assert_eq!(g[1], json!({ "t": "learn", "spell": 7934, "spellName": "Anti-Venom", "item": 6454, "itemName": "Manual: Strong Anti-Venom", "skillLine": 129 }));
+	// The item the recipe makes (`makes`) is what the profession window draws for it. A recipe learned from an item
+	// names that item instead of a trainer.
+	assert_eq!(g[1], json!({ "t": "learn", "spell": 7934, "spellName": "Anti-Venom", "item": 6454, "itemName": "Manual: Strong Anti-Venom", "makes": 6452, "skillLine": 129 }));
 	// An explicit trainer stays fixed.
-	assert_eq!(g[2], json!({ "t": "learn", "spell": 3275, "spellName": "Bandage", "npc": 5150, "npcName": "Nissa Firestone", "skillLine": 129, "map": 1455, "x": 54.8, "y": 58.6 }));
+	assert_eq!(g[2], json!({ "t": "learn", "spell": 3275, "spellName": "Bandage", "npc": 5150, "npcName": "Nissa Firestone", "makes": 1251, "skillLine": 129, "map": 1455, "x": 54.8, "y": 58.6 }));
 }
 
 #[test]
@@ -387,6 +388,45 @@ fn documented_categories_are_accepted_case_insensitively_others_warn_and_pass_th
 	let odd = compile(&base("Fishing Tales"));
 	assert_eq!(odd.guides[0].get("category").to_js_string(), "Fishing Tales");
 	assert_eq!(odd.warnings, ["test.guide:5: unknown category \"Fishing Tales\" (known: Leveling, Class, Professions, Reputation, Legacy, Exploration, Collectibles, Miscellaneous, Dungeons)"]);
+}
+
+#[test]
+fn kind_is_one_of_the_known_kinds_and_is_written_only_when_set() {
+	let base = |extra: &[&str]| {
+		let mut l = vec!["guide t/k", "title K", "levels 1-5", "zone Elwynn Forest", "category Professions"];
+		l.extend_from_slice(extra);
+		l.extend(["", "step S", "  level 2"]);
+		guide_text(&l)
+	};
+	// Without `kind` the addon takes it from the category: nothing written.
+	let plain = compile(&base(&[]));
+	assert!(plain.errors.is_empty(), "{}", plain.text);
+	assert!(plain.guides[0].get("kind").is_undef());
+	for k in ["leveling", "profession", "reputation", "dungeon", "class", "collectible", "exploration", "misc"] {
+		let line = format!("kind {k}");
+		let r = compile(&base(&[line.as_str()]));
+		assert!(r.errors.is_empty(), "{k}: {:?}", r.errors);
+		assert_eq!(r.guides[0].get("kind").to_js_string(), k);
+	}
+	let odd = compile(&base(&["kind fishing"]));
+	assert_eq!(odd.errors, ["test.guide:6: unknown kind \"fishing\" (known: leveling, profession, reputation, dungeon, class, collectible, exploration, misc)"]);
+}
+
+#[test]
+fn skills_lists_the_skill_lines_a_profession_guide_levels() {
+	let base = |extra: &[&str]| {
+		let mut l = vec!["guide t/k", "title K", "levels 1-5", "zone Elwynn Forest", "category Professions"];
+		l.extend_from_slice(extra);
+		l.extend(["", "step S", "  level 2"]);
+		guide_text(&l)
+	};
+	let r = compile(&base(&["skills Mining, \"First Aid\""]));
+	assert!(r.errors.is_empty(), "{:?}", r.errors);
+	let lines: Vec<f64> = r.guides[0].get("skillLines").items().iter().map(|v| v.num()).collect();
+	assert_eq!(lines, vec![186.0, 129.0]);
+	assert!(compile(&base(&[])).guides[0].get("skillLines").is_undef());
+	assert_eq!(compile(&base(&["skills Mining, Juggling"])).errors, ["test.guide:6: unknown profession \"Juggling\" in `skills`"]);
+	assert_eq!(compile(&base(&["skills Mining, mining"])).errors, ["test.guide:6: `skills` names the same profession twice"]);
 }
 
 #[test]

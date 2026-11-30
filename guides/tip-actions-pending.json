@@ -1,0 +1,875 @@
+{
+	"about": "Tips in Polestar's own guides that tell the player to do something no goal row of their step does yet, or that repeat the use their step's use row already does (forge guide lint's tip rule, rust/crates/forge-guide/src/tipactions.rs): warnings, not errors, until the step gets the action's own row (use, interact, equip, talk, task), or the tip keeps only its where and why, and the entry goes. A new tip order is an error. file: the guide's path under guides/; verb: the action's kind (use, click, equip, talk, emote, board), or repeat; text: the tip's sentence.",
+	"pending": [
+		{
+			"file": "forever/professions/blacksmithing.guide",
+			"verb": "use",
+			"text": "Use the stones on your weapons or sell them."
+		},
+		{
+			"file": "forever/professions/cooking.guide",
+			"verb": "use",
+			"text": "Buy it and read it."
+		},
+		{
+			"file": "forever/professions/engineering.guide",
+			"verb": "use",
+			"text": "Use the 12 Solid Blasting Powder you made earlier;"
+		},
+		{
+			"file": "forever/professions/engineering.guide",
+			"verb": "use",
+			"text": "Use the 19 Solid Blasting Powder you made earlier;"
+		},
+		{
+			"file": "forever/professions/engineering.guide",
+			"verb": "use",
+			"text": "Use the 20 Heavy Blasting Powder you made earlier;"
+		},
+		{
+			"file": "forever/professions/engineering.guide",
+			"verb": "use",
+			"text": "Use the 33 Handful of Copper Bolts you made earlier;"
+		},
+		{
+			"file": "forever/professions/engineering.guide",
+			"verb": "use",
+			"text": "Use the 7 Heavy Blasting Powder you made earlier;"
+		},
+		{
+			"file": "forever/professions/first-aid.guide",
+			"verb": "use",
+			"text": "Buy it and read it."
+		},
+		{
+			"file": "forever/professions/first-aid.guide",
+			"verb": "use",
+			"text": "Read the Manual:"
+		},
+		{
+			"file": "forever/professions/first-aid.guide",
+			"verb": "use",
+			"text": "read the Manual:"
+		},
+		{
+			"file": "forever/professions/first-aid.guide",
+			"verb": "use",
+			"text": "use those, not your own."
+		},
+		{
+			"file": "forever/professions/fishing.guide",
+			"verb": "click",
+			"text": "Fish the pools and open water here until skill 125, about 120 catches:"
+		},
+		{
+			"file": "forever/professions/fishing.guide",
+			"verb": "equip",
+			"text": "Buy a Fishing Pole (23c) from a trade goods or fishing vendor and equip it (you can only fish with a pole in your hands), and two or three Shiny Baubles (+25, 50c each):"
+		},
+		{
+			"file": "forever/professions/fishing.guide",
+			"verb": "use",
+			"text": "Buy it and read it;"
+		},
+		{
+			"file": "forever/reputation/merchants-favor.guide",
+			"verb": "use",
+			"text": "right-click them."
+		},
+		{
+			"file": "forever/professions/first-aid.guide",
+			"verb": "use",
+			"text": "Use his Triage Bandages, the worst wounds first:"
+		},
+		{
+			"file": "forever/professions/fishing-cooking.guide",
+			"verb": "use",
+			"text": "Buy it and read it;"
+		},
+		{
+			"file": "forever/professions/fishing-cooking.guide",
+			"verb": "equip",
+			"text": "Buy a Fishing Pole (23c) and equip it:"
+		},
+		{
+			"file": "forever/40-50/shendralas.guide",
+			"verb": "repeat",
+			"text": "Pull a single Protector down to the road, then use the Pile of Pylon Parts on the pylon's west side."
+		},
+		{
+			"file": "forever/50-60/mount-hyjal.guide",
+			"verb": "repeat",
+			"text": "use the Bag of Enchanted Seeds beside each, the catapult and the flying machine first, then the ballista a little north of them."
+		},
+		{
+			"file": "forever/alliance/03-darkshore.guide",
+			"verb": "repeat",
+			"text": "take one to the Shrine of Remulos in the north-west, use it there and speak to Tajarri."
+		},
+		{
+			"file": "forever/alliance/03-loch-modan.guide",
+			"verb": "repeat",
+			"text": "use the Symbol of Life on him."
+		},
+		{
+			"file": "forever/alliance/04-redridge-mountains.guide",
+			"verb": "repeat",
+			"text": "use the Symbol of Life on him."
+		},
+		{
+			"file": "forever/alliance/06-ashenvale.guide",
+			"verb": "use",
+			"text": "North of Maestra's Post, plant bundles lie around the ruins of Bathran's Haunt."
+		},
+		{
+			"file": "forever/alliance/30-40/01-hillsbrad-foothills.guide",
+			"verb": "repeat",
+			"text": "Use the Sealed Company Request at the Hillsbrad council."
+		},
+		{
+			"file": "forever/alliance/30-40/02-desolace.guide",
+			"verb": "repeat",
+			"text": "Use Smeed's Kodo Kombobulator on an Aged, Dying or Ancient Kodo:"
+		},
+		{
+			"file": "forever/alliance/30-40/05-arathi-highlands.guide",
+			"verb": "repeat",
+			"text": "open Amaryllis Webb's Entomology Starter Kit and use its Bug Catching Net on one."
+		},
+		{
+			"file": "forever/alliance/30-40/06b-desolace.guide",
+			"verb": "repeat",
+			"text": "open Amaryllis Webb's Entomology Starter Kit and use its Bug Catching Net on one."
+		},
+		{
+			"file": "forever/alliance/30-40/06b-desolace.guide",
+			"verb": "repeat",
+			"text": "Use the Crate of Ghost Magnets at its arrow, on the fields' eastern side, to draw the Magrami Spectres;"
+		},
+		{
+			"file": "forever/alliance/30-40/06b-desolace.guide",
+			"verb": "repeat",
+			"text": "Swim out to Ranazjar Isle off the far northern tip and use the Gem of the Serpent on the Serpent Statue:"
+		},
+		{
+			"file": "forever/alliance/40-50/01-stranglethorn-vale.guide",
+			"verb": "repeat",
+			"text": "open Amaryllis Webb's Entomology Starter Kit and use its Bug Catching Net on one."
+		},
+		{
+			"file": "forever/alliance/40-50/01b-riverglades.guide",
+			"verb": "repeat",
+			"text": "Use Halligan's Tree Sprouting Kit on bare ground around the camp:"
+		},
+		{
+			"file": "forever/alliance/40-50/01b-riverglades.guide",
+			"verb": "repeat",
+			"text": "Plant Whizzbuzz's charges on the three ships moored below the camp, south to north."
+		},
+		{
+			"file": "forever/alliance/40-50/07-un-goro-crater.guide",
+			"verb": "repeat",
+			"text": "right-click it."
+		},
+		{
+			"file": "forever/alliance/50-60/01-burning-steppes.guide",
+			"verb": "repeat",
+			"text": "target her and use the Super Snapper FX."
+		},
+		{
+			"file": "forever/alliance/50-60/01-burning-steppes.guide",
+			"verb": "repeat",
+			"text": "Use the Draco-Incarcinatrix 900 on a Black Broodling on the slopes east of Flame Crest just before it dies, then loot the essence it leaves."
+		},
+		{
+			"file": "forever/alliance/50-60/01-burning-steppes.guide",
+			"verb": "repeat",
+			"text": "use the Incarcinatrix on a broodling at the edge and look around before each pull."
+		},
+		{
+			"file": "forever/alliance/50-60/02-felwood.guide",
+			"verb": "repeat",
+			"text": "Use the Empty Canteen at the corrupted moonwell in the middle of Jaedenar."
+		},
+		{
+			"file": "forever/alliance/50-60/03-winterspring.guide",
+			"verb": "repeat",
+			"text": "drink a Videre Elixir there, which kills you, release your spirit and talk to him as a ghost."
+		},
+		{
+			"file": "forever/alliance/50-60/03-winterspring.guide",
+			"verb": "repeat",
+			"text": "Use the Scraping Vial on a hatchery, a chamber with hanging larvae."
+		},
+		{
+			"file": "forever/alliance/50-60/04-western-plaguelands.guide",
+			"verb": "repeat",
+			"text": "Use the Beacon Torch at the foot of each of the four watchtowers around the edge of Andorhal, north of the camp, on the way to Felstone Field."
+		},
+		{
+			"file": "forever/alliance/50-60/04-western-plaguelands.guide",
+			"verb": "repeat",
+			"text": "Use the Temporal Displacer by each grain silo on the north side of town to draw out Temporal Parasites, one silo after another."
+		},
+		{
+			"file": "forever/alliance/dwarf/01-dun-morogh.guide",
+			"verb": "repeat",
+			"text": "take the rubble-marked path that climbs west from the south of the valley to the Spirit Stone on the ridge, drink the Sapta beside it and speak to the Minor Manifestation of Earth, then bring its Rough Quartz back to Teo."
+		},
+		{
+			"file": "forever/alliance/dwarf/01-dun-morogh.guide",
+			"verb": "repeat",
+			"text": "Climb to the peak above his camp, drink the Sapta beside the Spirit Stone and defeat the Minor Manifestation of Fire, then place its Glowing Ember in the Brazier of the Dormant Flame, atop the Shrine of Eternal Flame."
+		},
+		{
+			"file": "forever/alliance/dwarf/01-dun-morogh.guide",
+			"verb": "repeat",
+			"text": "use the Symbol of Life on him."
+		},
+		{
+			"file": "forever/alliance/gnome/01-dun-morogh.guide",
+			"verb": "repeat",
+			"text": "Climb to the peak above his camp, drink the Sapta beside the Spirit Stone and defeat the Minor Manifestation of Fire, then place its Glowing Ember in the Brazier of the Dormant Flame, atop the Shrine of Eternal Flame."
+		},
+		{
+			"file": "forever/alliance/nightelf/01-teldrassil.guide",
+			"verb": "repeat",
+			"text": "On the way back out, use Dalia's Lunar Pendant at the bank and at the city gate;"
+		},
+		{
+			"file": "forever/alliance/nightelf/01-teldrassil.guide",
+			"verb": "repeat",
+			"text": "kill him, then use Oben's Voodoo Charm."
+		},
+		{
+			"file": "forever/alliance/nightelf/01-teldrassil.guide",
+			"verb": "repeat",
+			"text": "Follow the road west into Darnassus and use the Lunar Pendant at the inn on the Craftsmen's Terrace and at the tunnel mouth below Cenarion Hold for the last two owls."
+		},
+		{
+			"file": "forever/class/druid/aquatic-form.guide",
+			"verb": "repeat",
+			"text": "Swim it straight to the Shrine of Remulos on the north-west shore, use it inside the shrine grounds and speak to Tajarri by the tree."
+		},
+		{
+			"file": "forever/class/druid/cure-poison.guide",
+			"verb": "repeat",
+			"text": "Stand at the cave mouth at the top of the waterfall, not in the river below, and use the Empty Cliffspring Falls Sampler (not the Empty Sampling Tube of another quest)."
+		},
+		{
+			"file": "forever/class/druid/cure-poison.guide",
+			"verb": "repeat",
+			"text": "Stand in the water and use the Empty Dreadmist Peak Sampler:"
+		},
+		{
+			"file": "forever/class/druid/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Use the brazier there, kill Isalien and loot the piece."
+		},
+		{
+			"file": "forever/class/druid/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Use the brazier there, kill Mor Grayhoof and loot the piece."
+		},
+		{
+			"file": "forever/class/druid/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Then use the Left Piece of Lord Valthalak's Amulet (Bodley gave it back to you) to join the pieces into Lord Valthalak's Amulet."
+		},
+		{
+			"file": "forever/class/druid/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Clear to The Beast's room and kill The Beast, then use the Brazier of Beckoning there to call Lord Valthalak (level 63 boss)."
+		},
+		{
+			"file": "forever/class/druid/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Use Lord Valthalak's Amulet on his corpse:"
+		},
+		{
+			"file": "forever/class/hunter/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Use the brazier there, kill Jarien and Sothos and loot the piece."
+		},
+		{
+			"file": "forever/class/hunter/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Use the brazier there, kill Kormok and loot the piece."
+		},
+		{
+			"file": "forever/class/hunter/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Then use the Left Piece of Lord Valthalak's Amulet (Bodley gave it back to you) to join the pieces into Lord Valthalak's Amulet."
+		},
+		{
+			"file": "forever/class/hunter/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Clear to The Beast's room and kill The Beast, then use the Brazier of Beckoning there to call Lord Valthalak (level 63 boss)."
+		},
+		{
+			"file": "forever/class/hunter/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Use Lord Valthalak's Amulet on his corpse:"
+		},
+		{
+			"file": "forever/class/mage/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Use the brazier there, kill Mor Grayhoof and loot the piece."
+		},
+		{
+			"file": "forever/class/mage/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Use the brazier there, kill Jarien and Sothos and loot the piece."
+		},
+		{
+			"file": "forever/class/mage/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Then use the Left Piece of Lord Valthalak's Amulet (Bodley gave it back to you) to join the pieces into Lord Valthalak's Amulet."
+		},
+		{
+			"file": "forever/class/mage/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Clear to The Beast's room and kill The Beast, then use the Brazier of Beckoning there to call Lord Valthalak (level 63 boss)."
+		},
+		{
+			"file": "forever/class/mage/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Use Lord Valthalak's Amulet on his corpse:"
+		},
+		{
+			"file": "forever/class/mage/mages-wand.guide",
+			"verb": "repeat",
+			"text": "Stand at the middle stone and use a totem stick;"
+		},
+		{
+			"file": "forever/class/mage/manaweave-robe.guide",
+			"verb": "repeat",
+			"text": "Read the Cantation of Manifestation inside to make the invisible Rift Spawns (level 16-17) show:"
+		},
+		{
+			"file": "forever/class/mage/manaweave-robe.guide",
+			"verb": "repeat",
+			"text": "use the Chest of Containment Coffers on it while it is stunned, then click the Filled Containment Coffer it leaves on the floor (clicking before it appears wastes a charge)."
+		},
+		{
+			"file": "forever/class/mage/nether-lace-garment.guide",
+			"verb": "repeat",
+			"text": "Swim right in under the highest waterfall until you touch the rock wall, then use the flask (you can stay in the water)."
+		},
+		{
+			"file": "forever/class/mage/spellfire-robes.guide",
+			"verb": "repeat",
+			"text": "Stand on the steps or the bridge outside the shop and read the Cantation of Manifestation:"
+		},
+		{
+			"file": "forever/class/mage/staff-or-orb-alliance.guide",
+			"verb": "repeat",
+			"text": "Wade in under the falling water to the rock behind it and use Jennea's Flask there (a 5 second cast);"
+		},
+		{
+			"file": "forever/class/paladin/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Use the brazier there, kill Kormok and loot the piece."
+		},
+		{
+			"file": "forever/class/paladin/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Use the brazier there, kill Mor Grayhoof and loot the piece."
+		},
+		{
+			"file": "forever/class/paladin/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Then use the Left Piece of Lord Valthalak's Amulet (Bodley gave it back to you) to join the pieces into Lord Valthalak's Amulet."
+		},
+		{
+			"file": "forever/class/paladin/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Clear to The Beast's room and kill The Beast, then use the Brazier of Beckoning there to call Lord Valthalak (level 63 boss)."
+		},
+		{
+			"file": "forever/class/paladin/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Use Lord Valthalak's Amulet on his corpse:"
+		},
+		{
+			"file": "forever/class/paladin/tome-of-divinity.guide",
+			"verb": "repeat",
+			"text": "Target his body and use the Symbol of Life to raise him, then speak to him."
+		},
+		{
+			"file": "forever/class/priest/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Use the brazier there, kill Kormok and loot the piece."
+		},
+		{
+			"file": "forever/class/priest/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Use the brazier there, kill Jarien and Sothos and loot the piece."
+		},
+		{
+			"file": "forever/class/priest/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Then use the Left Piece of Lord Valthalak's Amulet (Bodley gave it back to you) to join the pieces into Lord Valthalak's Amulet."
+		},
+		{
+			"file": "forever/class/priest/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Clear to The Beast's room and kill The Beast, then use the Brazier of Beckoning there to call Lord Valthalak (level 63 boss)."
+		},
+		{
+			"file": "forever/class/priest/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Use Lord Valthalak's Amulet on his corpse:"
+		},
+		{
+			"file": "forever/class/rogue/blade-of-cunning-horde.guide",
+			"verb": "repeat",
+			"text": "Then use the key on Tazan's Satchel in your bags."
+		},
+		{
+			"file": "forever/class/rogue/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Use the brazier there, kill Jarien and Sothos and loot the piece."
+		},
+		{
+			"file": "forever/class/rogue/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Use the brazier there, kill Isalien and loot the piece."
+		},
+		{
+			"file": "forever/class/rogue/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Then use the Left Piece of Lord Valthalak's Amulet (Bodley gave it back to you) to join the pieces into Lord Valthalak's Amulet."
+		},
+		{
+			"file": "forever/class/rogue/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Clear to The Beast's room and kill The Beast, then use the Brazier of Beckoning there to call Lord Valthalak (level 63 boss)."
+		},
+		{
+			"file": "forever/class/rogue/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Use Lord Valthalak's Amulet on his corpse:"
+		},
+		{
+			"file": "forever/class/rogue/poisons-horde.guide",
+			"verb": "repeat",
+			"text": "Then open Poisons from your spellbook to make Instant Poison from Rekkul's dust and vials, and use it on your weapon."
+		},
+		{
+			"file": "forever/class/shaman/call-of-earth-alliance.guide",
+			"verb": "repeat",
+			"text": "Stand beside it, drink the Earth Sapta and speak to the Minor Manifestation of Earth before it fades."
+		},
+		{
+			"file": "forever/class/shaman/call-of-earth-horde.guide",
+			"verb": "repeat",
+			"text": "Stand right beside the stone and drink the Earth Sapta:"
+		},
+		{
+			"file": "forever/class/shaman/call-of-earth-horde.guide",
+			"verb": "repeat",
+			"text": "Stand beside it and drink the Earth Sapta, then speak to the Minor Manifestation of Earth before it fades (drink again if it does)."
+		},
+		{
+			"file": "forever/class/shaman/call-of-earth-horde.guide",
+			"verb": "repeat",
+			"text": "Drink the Earth Sapta beside the shrine and speak to the Minor Manifestation of Earth before it fades."
+		},
+		{
+			"file": "forever/class/shaman/call-of-fire-alliance.guide",
+			"verb": "repeat",
+			"text": "Drink the Fire Sapta beside the rock statue there to see the Minor Manifestation of Fire (level 12):"
+		},
+		{
+			"file": "forever/class/shaman/call-of-fire-horde.guide",
+			"verb": "repeat",
+			"text": "Drink the Fire Sapta beside the Shaman Shrine, the big grey stone just below the summit, then climb to the plateau."
+		},
+		{
+			"file": "forever/class/shaman/call-of-water-alliance.guide",
+			"verb": "repeat",
+			"text": "Drink the Water Sapta by the shrine to see the Corrupt Minor Manifestation of Water (level 22, Frost Shock and Frost Nova;"
+		},
+		{
+			"file": "forever/class/shaman/call-of-water-horde.guide",
+			"verb": "repeat",
+			"text": "Stand beside the well and use the Empty Red Waterskin."
+		},
+		{
+			"file": "forever/class/shaman/call-of-water-horde.guide",
+			"verb": "repeat",
+			"text": "Use the Empty Blue Waterskin beside the fountain."
+		},
+		{
+			"file": "forever/class/shaman/call-of-water-horde.guide",
+			"verb": "repeat",
+			"text": "Drink the Water Sapta beside the tall standing stone by the pool:"
+		},
+		{
+			"file": "forever/class/shaman/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Use the brazier there, kill Kormok and loot the piece."
+		},
+		{
+			"file": "forever/class/shaman/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Use the brazier there, kill Mor Grayhoof and loot the piece."
+		},
+		{
+			"file": "forever/class/shaman/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Then use the Left Piece of Lord Valthalak's Amulet (Bodley gave it back to you) to join the pieces into Lord Valthalak's Amulet."
+		},
+		{
+			"file": "forever/class/shaman/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Clear to The Beast's room and kill The Beast, then use the Brazier of Beckoning there to call Lord Valthalak (level 63 boss)."
+		},
+		{
+			"file": "forever/class/shaman/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Use Lord Valthalak's Amulet on his corpse:"
+		},
+		{
+			"file": "forever/class/warlock/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Use the brazier there, kill Isalien and loot the piece."
+		},
+		{
+			"file": "forever/class/warlock/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Use the brazier there, kill Kormok and loot the piece."
+		},
+		{
+			"file": "forever/class/warlock/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Then use the Left Piece of Lord Valthalak's Amulet (Bodley gave it back to you) to join the pieces into Lord Valthalak's Amulet."
+		},
+		{
+			"file": "forever/class/warlock/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Clear to The Beast's room and kill The Beast, then use the Brazier of Beckoning there to call Lord Valthalak (level 63 boss)."
+		},
+		{
+			"file": "forever/class/warlock/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Use Lord Valthalak's Amulet on his corpse:"
+		},
+		{
+			"file": "forever/class/warlock/felhunter-alliance.guide",
+			"verb": "repeat",
+			"text": "Then use the Tome of the Cabal on the circle."
+		},
+		{
+			"file": "forever/class/warlock/felhunter-horde.guide",
+			"verb": "repeat",
+			"text": "Then use the Tome of the Cabal on the circle."
+		},
+		{
+			"file": "forever/class/warlock/incubus-alliance.guide",
+			"verb": "repeat",
+			"text": "Stand on it and use the core."
+		},
+		{
+			"file": "forever/class/warlock/incubus-alliance.guide",
+			"verb": "repeat",
+			"text": "If she wins, use the core again;"
+		},
+		{
+			"file": "forever/class/warlock/incubus-horde.guide",
+			"verb": "repeat",
+			"text": "take it across the Cleft of Shadow to Neeru Fireblade's tent, stand on the purple circle and use it."
+		},
+		{
+			"file": "forever/class/warlock/incubus-horde.guide",
+			"verb": "repeat",
+			"text": "If she wins, use the pendant again."
+		},
+		{
+			"file": "forever/class/warlock/incubus-horde.guide",
+			"verb": "repeat",
+			"text": "go down to the summoning circle below him, stand on it and use them."
+		},
+		{
+			"file": "forever/class/warlock/incubus-horde.guide",
+			"verb": "repeat",
+			"text": "If she wins, use the hearts again;"
+		},
+		{
+			"file": "forever/class/warlock/shard-of-the-green-flame.guide",
+			"verb": "repeat",
+			"text": "Use the Fel Fire beside them and wait for him to rise."
+		},
+		{
+			"file": "forever/class/warlock/voidwalker-alliance.guide",
+			"verb": "repeat",
+			"text": "Stand on it and use the choker."
+		},
+		{
+			"file": "forever/class/warlock/voidwalker-alliance.guide",
+			"verb": "repeat",
+			"text": "If it beats you, use the choker again."
+		},
+		{
+			"file": "forever/class/warlock/voidwalker-horde.guide",
+			"verb": "repeat",
+			"text": "take them across the Cleft of Shadow to Neeru Fireblade's tent, stand on the purple circle on its floor and use them."
+		},
+		{
+			"file": "forever/class/warlock/voidwalker-horde.guide",
+			"verb": "repeat",
+			"text": "use them again on the circle."
+		},
+		{
+			"file": "forever/class/warlock/voidwalker-horde.guide",
+			"verb": "repeat",
+			"text": "go down the stairs from him to the summoning circle and use them while standing on it."
+		},
+		{
+			"file": "forever/class/warlock/voidwalker-horde.guide",
+			"verb": "repeat",
+			"text": "If you lose, use the runes again."
+		},
+		{
+			"file": "forever/class/warrior/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Use the brazier there, kill Mor Grayhoof and loot the piece."
+		},
+		{
+			"file": "forever/class/warrior/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Use the brazier there, kill Isalien and loot the piece."
+		},
+		{
+			"file": "forever/class/warrior/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Then use the Left Piece of Lord Valthalak's Amulet (Bodley gave it back to you) to join the pieces into Lord Valthalak's Amulet."
+		},
+		{
+			"file": "forever/class/warrior/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Clear to The Beast's room and kill The Beast, then use the Brazier of Beckoning there to call Lord Valthalak (level 63 boss)."
+		},
+		{
+			"file": "forever/class/warrior/dungeon-set-2.guide",
+			"verb": "repeat",
+			"text": "Use Lord Valthalak's Amulet on his corpse:"
+		},
+		{
+			"file": "forever/class/warrior/quelserrar.guide",
+			"verb": "repeat",
+			"text": "Kill Onyxia, then target her corpse and use the Heated Ancient Blade on it before the 20 minutes run out."
+		},
+		{
+			"file": "forever/collectibles/mounts/alliance/paladin-charger.guide",
+			"verb": "repeat",
+			"text": "fight them one at a time and use Turn Undead."
+		},
+		{
+			"file": "forever/collectibles/mounts/alliance/paladin-charger.guide",
+			"verb": "repeat",
+			"text": "Clear the Great Ossuary, Rattlegore's room in the basement, then use the Divination Scryer at its centre."
+		},
+		{
+			"file": "forever/collectibles/mounts/alliance/paladin-charger.guide",
+			"verb": "repeat",
+			"text": "Loot the Charger's Lost Soul, use it inside the Ossuary to redeem it, and give it and the Blessed Arcanite Barding to Darkreaver's Fallen Charger."
+		},
+		{
+			"file": "forever/collectibles/mounts/neutral/warlock-dreadsteed.guide",
+			"verb": "repeat",
+			"text": "Stand on the dais and use J'eevee's Jar:"
+		},
+		{
+			"file": "forever/collectibles/pets/weevil-k-neevil.guide",
+			"verb": "repeat",
+			"text": "Open the Entomology Starter Kit and use its Bug Catching Net on one to catch it:"
+		},
+		{
+			"file": "forever/collectibles/pets/weevil-k-neevil.guide",
+			"verb": "repeat",
+			"text": "Use the Bug Catching Net on one."
+		},
+		{
+			"file": "forever/horde/02-the-barrens.guide",
+			"verb": "repeat",
+			"text": "swim one straight to the Shrine of Remulos on the north-west shore, use it there and speak to Tajarri."
+		},
+		{
+			"file": "forever/horde/02-the-barrens.guide",
+			"verb": "repeat",
+			"text": "loot a Fresh Zhevra Carcass from a zhevra, then use it at the Dead Tree north-west of Ratchet, north of the road to the Crossroads, and be ready when he arrives."
+		},
+		{
+			"file": "forever/horde/05-stonetalon-mountains.guide",
+			"verb": "repeat",
+			"text": "Use Dogran's Pendant on the summoning circle there and defeat the succubus to bind her."
+		},
+		{
+			"file": "forever/horde/05-stonetalon-mountains.guide",
+			"verb": "repeat",
+			"text": "use it beside the Offering Stone to offer your blood, then kill the elite spirit that answers."
+		},
+		{
+			"file": "forever/horde/07-ashenvale.guide",
+			"verb": "repeat",
+			"text": "Place Karang's Banner on the Foulweald Totem Mound and guard it:"
+		},
+		{
+			"file": "forever/horde/07-ashenvale.guide",
+			"verb": "repeat",
+			"text": "Use the Etched Phial at the moonwell to fill it."
+		},
+		{
+			"file": "forever/horde/07-ashenvale.guide",
+			"verb": "repeat",
+			"text": "Use the Filled Etched Phial on it, then loot the Cloven Hoof at once:"
+		},
+		{
+			"file": "forever/horde/30-40/02-thousand-needles.guide",
+			"verb": "repeat",
+			"text": "Use Smeed's Kodo Kombobulator on an Aged, Dying or Ancient Kodo in the graveyard and walk the tamed kodo back to Smeed."
+		},
+		{
+			"file": "forever/horde/30-40/04-dustwallow-marsh.guide",
+			"verb": "repeat",
+			"text": "Clear the middle of the largest building, then use the Demon Pick on the red Hand of Iruxos Crystal there."
+		},
+		{
+			"file": "forever/horde/30-40/04-dustwallow-marsh.guide",
+			"verb": "repeat",
+			"text": "Use the Crate of Ghost Magnets at the arrow to draw the Magrami Spectres (38-39):"
+		},
+		{
+			"file": "forever/horde/30-40/04-dustwallow-marsh.guide",
+			"verb": "repeat",
+			"text": "use the crate at the arrow, on the valley's eastern side, and pull the spectres away from them."
+		},
+		{
+			"file": "forever/horde/40-50/01b-riverglades.guide",
+			"verb": "repeat",
+			"text": "Loot Wood Bundles from the Peasant Woodpiles around the camp and use them to fletch Makeshift Stickin' Spears."
+		},
+		{
+			"file": "forever/horde/40-50/01b-riverglades.guide",
+			"verb": "repeat",
+			"text": "use Gorg's Hearty Stew on them."
+		},
+		{
+			"file": "forever/horde/40-50/01b-riverglades.guide",
+			"verb": "repeat",
+			"text": "Plant Whizzbuzz's charges on the three ships moored below the camp, south to north."
+		},
+		{
+			"file": "forever/horde/40-50/02-feralas.guide",
+			"verb": "repeat",
+			"text": "Use Orwin's Shovel on each Gordunni Dirt Mound around the outpost:"
+		},
+		{
+			"file": "forever/horde/40-50/02-feralas.guide",
+			"verb": "repeat",
+			"text": "Kill one, use Yeh'kinya's Bramble on its body before you loot it, then talk to the spirit that rises:"
+		},
+		{
+			"file": "forever/horde/40-50/05-the-hinterlands.guide",
+			"verb": "repeat",
+			"text": "with twenty, use Nimboya's Pike to make the Laden Pike, then plant it inside the village."
+		},
+		{
+			"file": "forever/horde/40-50/06-azshara.guide",
+			"verb": "repeat",
+			"text": "Kill one, then use the Muisek Vessel on its body."
+		},
+		{
+			"file": "forever/horde/40-50/06-azshara.guide",
+			"verb": "repeat",
+			"text": "Use the vessel on each one you kill;"
+		},
+		{
+			"file": "forever/horde/40-50/06-azshara.guide",
+			"verb": "repeat",
+			"text": "use the Muisek Vessel on its body too."
+		},
+		{
+			"file": "forever/horde/50-60/01-un-goro-crater.guide",
+			"verb": "repeat",
+			"text": "Use Tinkee's Draco-Incarcinatrix 900 on a broodling when it is almost dead to capture its essence."
+		},
+		{
+			"file": "forever/horde/50-60/02-felwood.guide",
+			"verb": "repeat",
+			"text": "stand in each pool and use its own vial from your bags, from Southridge Beach north up the coast;"
+		},
+		{
+			"file": "forever/horde/50-60/05-eastern-plaguelands.guide",
+			"verb": "repeat",
+			"text": "Use the Temporal Displacer by each grain silo on the north side of town, one silo after another, to bring out Temporal Parasites (55-57):"
+		},
+		{
+			"file": "forever/horde/50-60/06-silithus.guide",
+			"verb": "repeat",
+			"text": "Drink the Videre Elixir at the graveyard just east of Gadgetzan:"
+		},
+		{
+			"file": "forever/horde/50-60/06-silithus.guide",
+			"verb": "repeat",
+			"text": "Use Umi's Mechanical Yeti on Sprinkle, the goblin girl in Gadgetzan."
+		},
+		{
+			"file": "forever/horde/50-60/06-silithus.guide",
+			"verb": "repeat",
+			"text": "Use the Gorishi Queen Lure where the arrow points, inside the Gorishi hive of the Slithering Scar, to call the Gorishi Hive Queen (level 56)."
+		},
+		{
+			"file": "forever/horde/orc/01-durotar.guide",
+			"verb": "repeat",
+			"text": "Hand him the Tablet of Verga, then use the Glyphs of Summoning on the summoning circle beside him and defeat the voidwalker to bind it."
+		},
+		{
+			"file": "forever/horde/skyborne/01-zephras-isle.guide",
+			"verb": "repeat",
+			"text": "Use the Prepared Incense at the ceremonial mat and burner on the south-facing cliff of Hunter Rise."
+		},
+		{
+			"file": "forever/horde/tauren/01-mulgore.guide",
+			"verb": "repeat",
+			"text": "Use the Prepared Incense at the ceremonial mat and burner on the south-facing cliff of Hunter Rise."
+		},
+		{
+			"file": "forever/horde/tauren/01-mulgore.guide",
+			"verb": "repeat",
+			"text": "Use the Cenarion Lunardust there and defeat Lunaclaw."
+		},
+		{
+			"file": "forever/horde/troll/01-durotar.guide",
+			"verb": "repeat",
+			"text": "Hand him the Tablet of Verga, then use the Glyphs of Summoning on the summoning circle beside him and defeat the voidwalker to bind it."
+		},
+		{
+			"file": "forever/horde/undead/01-tirisfal-glades.guide",
+			"verb": "repeat",
+			"text": "use the Runes of Summoning on the summoning circle beside him and defeat the voidwalker."
+		},
+		{
+			"file": "forever/miscellaneous/stalk-with-the-earthmother.guide",
+			"verb": "repeat",
+			"text": "Once you have eight, use the Mortar and Pestle to grind them."
+		},
+		{
+			"file": "forever/miscellaneous/stalk-with-the-earthmother.guide",
+			"verb": "repeat",
+			"text": "Then use the Knife Set on it, wherever you are."
+		},
+		{
+			"file": "forever/reputation/steamwheedle-cartel.guide",
+			"verb": "repeat",
+			"text": "Use Zorbin's Ultra-Shrinker on a living giant (Land Walker, Cliff Giant, or a Shore, Deep or Wave Strider, level 47-50) and it shrinks into a zapped version;"
+		},
+		{
+			"file": "forever/reputation/steamwheedle-cartel.guide",
+			"verb": "repeat",
+			"text": "Use her Draco-Incarcinatrix 900 on a broodling, kill it while the device holds it, and pick up the Broodling Essence it leaves."
+		}
+	]
+}
