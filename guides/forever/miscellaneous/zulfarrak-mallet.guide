@@ -1,0 +1,33 @@
+guide forever/miscellaneous/zulfarrak-mallet
+title Zul'Farrak Mallet
+category Miscellaneous
+keywords Mallet of Zul'Farrak, Sacred Mallet, Qiaga the Keeper, Jintha'Alor, Altar of Zul, Gahz'rilla, Zul'Farrak, ZF, Hinterlands
+collects 9240
+reward item 9240 "Mallet of Zul'Farrak"
+why Make the mallet used to summon Gahz'rilla in Zul'Farrak.
+levels 45-60
+zone map 1425
+author pickuperast
+
+# The mallet has no quest-log chain: Qiaga drops item 9241, which is used
+# at the Jintha'Alor altar to create item 9240. Do not invent quest IDs.
+# Classic item mechanics: https://www.wowhead.com/classic/item=9241/sacred-mallet
+# and https://www.wowhead.com/classic/item=9240/mallet-of-zulfarrak.
+# Coordinates need verification against Forever reference data and in game.
+# Not play-tested on Forever yet.
+
+step The Sacred Mallet
+  when !has 9240
+  when !has 9241
+  tip There is no quest to accept for the mallet. Qiaga the Keeper stands at the top of the Altar of Zul in The Hinterlands. The level 50 elite keepers and nearby trolls make a group advisable.
+  collect 9241 "Sacred Mallet" x1 npc 7996 @48.6,68.0 group
+
+step Create the Mallet of Zul'Farrak
+  when !has 9240
+  tip Jintha'Alor lies east of the Altar of Zul. The ramps and stairs lead through the terraces to the altar at the top, outside the cave. The Sacred Mallet turns into the finished mallet here.
+  use 9241 "Sacred Mallet" @58.5,77.5 optional group
+  collect 9240 "Mallet of Zul'Farrak" x1 @58.5,77.5 group
+
+step Summoning Gahz'rilla
+  tip One player with the mallet is enough for the group, and it can be reused on later runs. The Gahz'rilla quest from Wizzle Brassbolts at the Mirage Raceway in Thousand Needles rewards a Carrot on a Stick.
+  note Take the mallet to Zul'Farrak in Tanaris. Clear the trolls around Gahz'rilla's pool, then click the gong beside the pool with the mallet in your bags to summon him.
