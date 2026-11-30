@@ -98,7 +98,6 @@ module.exports = {
 	settings: { 'behavior.offerClassQuests': false, 'dungeons.headsUp': false, 'nav.arrow': false },
 	window: [1440, 690],
 	// skins.js's: the client's map tree (a skin may read the continent) and Waymark's pictures.
-	stubs: skins.stubs,
 	art: skins.art,
 	capture: ['PolestarRouteChoice'],
 	LOOKS,

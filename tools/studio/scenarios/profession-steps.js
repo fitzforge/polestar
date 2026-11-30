@@ -113,7 +113,6 @@ module.exports = {
 	place: { map: 1411, x: 52.0, y: 41.0, zone: 'Durotar', subzone: 'Razor Hill' },
 	settings: { 'behavior.offerClassQuests': false, 'dungeons.headsUp': false },
 	window: [1440, 690],
-	stubs: skins.stubs,
 	art: skins.art,
 	// The client's own spell and item data, so the rows wear the game's icons: the enchants and the Enchanting guide's
 	// materials (Copper Rod, Mote of Magic, Strange Dust, the Runed Copper Rod), the Rough Stone, and the professions' own

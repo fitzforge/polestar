@@ -118,7 +118,6 @@ module.exports = {
 	character: skins.character,
 	place: skins.place,
 	settings: {},
-	stubs: skins.stubs,
 	art: skins.art,
 	capture: ['PolestarOptions'],
 	pad: 24,

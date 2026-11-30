@@ -52,7 +52,6 @@ module.exports = {
 	guide: skins.guide,
 	settings: {},
 	window: skins.window,
-	stubs: skins.stubs,
 	art: skins.art,
 	capture: ['PolestarReport'],
 	pad: 24,

@@ -118,7 +118,6 @@ module.exports = {
 	window: [1440, 690],
 	data: { items: collected(PROBED) },
 	// skins.js's: the client's map tree (a skin may read the continent) and Waymark's pictures.
-	stubs: skins.stubs,
 	art: skins.art,
 	capture: ['PolestarGuideFrame', 'PolestarClassToast'],
 	LOOKS,

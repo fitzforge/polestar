@@ -98,7 +98,6 @@ module.exports = {
 	character: { race: 'Human', cls: 'WARRIOR', faction: 'Alliance', level: 1, money: 0 },
 	place: { map: 1429, x: 48.2, y: 42.3, zone: 'Elwynn Forest', subzone: 'Northshire Abbey' },
 	settings: {},
-	stubs: skins.stubs,
 	art: skins.art,
 	capture: ['PolestarWelcome'],
 	pad: 40,
