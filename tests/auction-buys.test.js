@@ -263,3 +263,50 @@ test('optional goals and optional-only quests stay out across collect, complete,
 	});
 	assert.deepEqual(emitted, [true]);
 });
+
+// A burst of bag and quest-log updates (the game sends dozens on looting, selling, moving items) refilled the guide
+// window through AUCTION_BUYS_CHANGED each time, though nothing a list says had changed (#4066: the quest-log burst
+// doubled in 0.4.4). Only a change to what a list says is announced.
+test('a bag update that changes nothing the lists say announces nothing; a count that changes still does', () => {
+	const { emitted } = runAddon({
+		stubs: ['stub_world.lua', 'stub_quests.lua'], addons: ['Polestar'], login: true,
+		script: `
+			local ns, w = Polestar, stub.world
+			local AB, AU, E, Q = ns.AuctionBuys, ns.UI.AuctionBuys, ns.Engine, ns.QuestDB
+			w.itemInfo[3712] = { name = "Turtle Meat", classID = 7, subclassID = 8 }
+			w.itemInfo[2589] = { name = "Linen Cloth", classID = 7 }
+			local goal = { t = "collect", quest = 555, item = 3712, count = 10, status = "active" }
+			Q.IsLoaded = function() return true end
+			Q.ItemRecord = function(id) return id == 3712 and { "Turtle Meat", 1, 2408, 40, 0 } or nil end
+			Q.HandsOver = function() return false end
+			Q.GetQuestTitle = function() return "Soothing Turtle Bisque" end
+			E.GetGuide = function() return { id = "test/burst", steps = { { goals = { goal } } } } end
+			E.GetLiveStep = function() return 1 end
+			E.Applies = function() return true end
+			local fired = 0
+			ns.On("AUCTION_BUYS_CHANGED", function() fired = fired + 1 end)
+			AB.Changed()
+			stub.advance(0.5)
+			local function need() local l = AB.List("guide"); return l[1] and l[1].need or 0 end
+			local out = { first = fired, need = need(), canBuy = AU.CanBuyGoal(goal) }
+			fired = 0
+			for _ = 1, 3 do
+				for i = 1, 20 do
+					stub.fire("QUEST_LOG_UPDATE")
+					stub.fire("BAG_UPDATE", i % 5)
+				end
+				stub.fire("BAG_UPDATE_DELAYED")
+				stub.advance(0.5)
+			end
+			w.addItem(2589, 4) -- an item no list asks for
+			stub.advance(0.5)
+			out.idle, out.idleNeed = fired, need()
+			fired = 0
+			w.addItem(3712, 3) -- one the list asks for
+			stub.advance(0.5)
+			out.bought, out.boughtNeed = fired, need()
+			emit(out)
+		`,
+	});
+	assert.deepEqual(emitted, [{ first: 1, need: 10, canBuy: true, idle: 0, idleNeed: 10, bought: 1, boughtNeed: 7 }]);
+});

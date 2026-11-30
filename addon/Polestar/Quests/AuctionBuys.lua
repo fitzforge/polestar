@@ -429,26 +429,48 @@ end
 ---------------------------------------------------------------------------
 
 -- Anything a list reads changed: the lists are judged or counted again when
--- next asked, and AUCTION_BUYS_CHANGED says so once the burst is over.
-local announcing, arrivals = false, false
+-- next asked, and AUCTION_BUYS_CHANGED says so once the burst is over. A burst
+-- that only touched the bags says so only when a list read since then now reads
+-- otherwise: the game sends bag updates by the dozen (looting, selling, moving
+-- items), and each AUCTION_BUYS_CHANGED refills the guide window.
+local announcing, arrivals, rejudged = false, false, false
+local counted -- scope -> { list, pending }: the lists as read before the burst's first recount
+local function sameList(a, b)
+	if #a ~= #b then return false end
+	for i = 1, #a do
+		local x, y = a[i], b[i]
+		if x.item ~= y.item or x.need ~= y.need or x.have ~= y.have or x.count ~= y.count then return false end
+	end
+	return true
+end
+local function unchanged(before)
+	for scope, hit in pairs(before) do
+		local list, pending = AB.List(scope)
+		if pending ~= hit.pending or not sameList(list, hit.list) then return false end
+	end
+	return true
+end
 local function announce()
 	if announcing then return end
 	announcing = true
 	ns.After(0.2, function()
 		announcing = false
-		local arrived = arrivals
-		arrivals = false
+		local arrived, judgedAgain, before = arrivals, rejudged, counted
+		arrivals, rejudged, counted = false, false, nil
+		if not judgedAgain and before and unchanged(before) then return end
 		ns.Fire("AUCTION_BUYS_CHANGED", arrived)
 	end)
 end
 -- What the quests want, or what the rule reads, changed.
 local function changed()
 	judged, cache = {}, {}
+	rejudged = true
 	announce()
 end
 AB.Changed = changed
 -- Only what the character holds changed: counted again, not judged.
 local function recount()
+	counted = counted or cache
 	cache = {}
 	announce()
 end
