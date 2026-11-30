@@ -7,7 +7,8 @@
 --
 --   brief    = { key, name, art }
 --   ready    = { level, floor }                    nil unless the character is below the
---       dungeon's floor (the region is left out then): come back at `floor`
+--       dungeon's floor (the region is left out then): come back at `floor`, the first whole level at or over
+--       the Codex's floor (to a tenth of a level: Maraudon's 48.1 is 49), as the hub's "For your level"
 --   skipped  = { key, count, items = { { quest, title, by, byTitle } } }   nil without one: the dungeon's quests left out
 --       of the plan because the player skipped them (Dungeons.PickupPlan's `skipped`); by: the quest id to
 --       unskip (the quest itself, or the start of its chain: byTitle names it)
@@ -81,7 +82,7 @@ function M.ready(view)
 	if not key then return nil end
 	local d = D().Get(key)
 	local level = player().level or 1
-	local fl = d.floor or d.minLevel or 1
+	local fl = math.ceil(d.floor or d.minLevel or 1)
 	if level >= fl then return nil end
 	return { level = level, floor = fl }
 end

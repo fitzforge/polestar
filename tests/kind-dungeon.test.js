@@ -318,6 +318,32 @@ emit(ready())
 	assert.equal(atFloor.shown, false, 'level 17 is the floor itself: not under it');
 });
 
+// The Codex's floor is to a tenth of a level (Maraudon 48.1, Gnomeregan 31.4: players' recorded entries): a level 48
+// was told "Level 48: come back at 48". The line names the first whole level at or over the floor.
+test('outside: a floor inside a level (17.4) is "come back at 18" under it, and no line from 18', () => {
+	const [under, below, at] = run(OUTSIDE + `
+PAGE.floor = 17.4
+Polestar.Set("ui.shown", true)
+Polestar.Dungeons.PickUp("wailing-caverns")
+stub.advance(0.5)
+local GF = Polestar.UI.GuideFrame
+local function ready()
+	GF.Render() GF.Layout()
+	local f = GF.RegionFrame("ready")
+	return { shown = GF.RegionShown("ready"), text = f and GF.RegionShown("ready") and plain(f.Level.Text:GetText()) or false }
+end
+w.level = 17
+emit(ready())
+w.level = 15
+emit(ready())
+w.level = 18
+emit(ready())
+`);
+	assert.deepEqual(under, { shown: true, text: 'Level 17: come back at 18' });
+	assert.deepEqual(below, { shown: true, text: 'Level 15: come back at 18' });
+	assert.deepEqual(at, { shown: false, text: false }, 'level 18 is past the floor of 17.4');
+});
+
 test('outside, Atlas: the steps before stand 3 into the room over the step\'s title under the picture and name, as on a leveling step', () => {
 	const [out] = run(OUTSIDE + `
 Polestar.Set("ui.shown", true)
