@@ -84,6 +84,8 @@ function Core.goalProgress(goal)
 end
 function Core.questTitle(quest) local u = ui(); return u and u.QuestTitle and u.QuestTitle(quest) or nil end
 function Core.mapName(map) local u = ui(); return u and u.MapName and u.MapName(map) or nil end
+-- A place's name as the window gives it (UI.PlaceName: never a continent's for a place with no zone map of its own).
+function Core.placeName(p) local u = ui(); return u and u.PlaceName and (u.PlaceName(p)) or (p and Core.mapName(p.map)) end
 function Core.stepSummary(view) local u = ui(); return u and u.StepSummary and u.StepSummary(view) or nil end
 -- An area objective's spots line (UI.AreaLine: "Rockjaw Troggs all over
 -- this area: 12 spots"), the line Polestar puts under such a goal.
@@ -2722,7 +2724,7 @@ local function stepLine(v)
 	local first, place
 	for _, g in ipairs(v.goals or {}) do
 		if g.status ~= "na" then
-			if not place and g.map then place = Core.mapName(g.map) end
+			if not place and g.map then place = Core.placeName(g) end
 			if not first and g.t ~= "goto" then first = g end
 		end
 	end

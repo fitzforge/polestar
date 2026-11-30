@@ -700,7 +700,7 @@ GF.Part(function(GF)
 			lines[#lines + 1] = { left = L["Item"], right = "#" .. goal.item }
 		end
 		if goal.map and goal.x then
-			lines[#lines + 1] = { left = L["Location"], right = string.format("%s  %.1f, %.1f", UI.MapName(goal.map) or "", goal.x, goal.y) }
+			lines[#lines + 1] = { left = L["Location"], right = UI.PlaceLocation(goal) or "" }
 		end
 		-- An accept: the level the quest needs (red while the character is below
 		-- it) and the prerequisites not handed in yet (Engine.AcceptGate, #1247).
@@ -2001,7 +2001,7 @@ GF.Part(function(GF)
 		person.psMark, person.psMarkWhy = mark, reason
 		W.Color(person.Name, kind == "here" and "text" or (kind == "object" and "object" or "npc"))
 		local place = groupPlace(group)
-		local where = place and UI.MapName(place.map) or nil
+		local where = place and UI.PlaceName(place) or nil
 		if spellWhere then where = where and (spellWhere .. " \194\183 " .. where) or spellWhere end
 		person.Where:SetText(where or "")
 		person.Where:SetShown(where ~= nil)
@@ -2018,7 +2018,7 @@ GF.Part(function(GF)
 		self.Hover:Show()
 		local lines = {}
 		if self.psPlace then
-			lines[#lines + 1] = { left = L["Location"], right = string.format("%s  %.1f, %.1f", UI.MapName(self.psPlace.map) or "", self.psPlace.x, self.psPlace.y) }
+			lines[#lines + 1] = { left = L["Location"], right = UI.PlaceLocation(self.psPlace) or "" }
 			local r, g, b = Theme.Accent()
 			lines[#lines + 1] = { L["Click to point the arrow here"], r, g, b }
 		end

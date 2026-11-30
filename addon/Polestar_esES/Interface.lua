@@ -2418,6 +2418,7 @@ L["A long farm: most of it drops as you level"] = "Farmeo largo: la mayor parte 
 L["or the Auction House"] = "o la casa de subastas"
 L["or %s"] = "o %s"
 L["Optional: buy at the auction house (/polestar ah)"] = "Opcional: compra en la casa de subastas (/polestar ah)"
+-- L["%s, outside the instance"] = ""
 
 -- UI/GuideFrame.lua
 L["Location"] = "Ubicación"
