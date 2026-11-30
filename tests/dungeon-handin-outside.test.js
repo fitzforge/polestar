@@ -342,6 +342,18 @@ emit(trip())
 	assert.deepEqual(titles, ['Willow: turnin:7028 accept:90620', 'Ash: accept:90621']);
 });
 
+test('a stop that only gives a quest from an NPC by the same name 2 yards off (one character under two ids, Mokvar) joins the step before', () => {
+	const [[, titles]] = run(`${FAR_DESOLACE}
+NPCS[90122] = npc(90122, "Willow", 1443, 62.2, 39.5)
+local shards = { { type = "item", id = 17756, count = 5, text = "Shadowshard Fragment" } }
+QUESTS[90622] = quest(90622, "Word From the Other Willow", 90122, shards)
+QUESTS[90622].pre = { 7028 }
+Polestar.Codex.FollowUps = function(id) return id == 7028 and { QUESTS[90622] } or {} end
+emit(trip())
+`);
+	assert.deepEqual(titles, ['Willow: turnin:7028 accept:90622']);
+});
+
 test("a follow-up's way off the trip counts the planner's Hearthstone or teleport (Nav.EstimateTravel's later)", () => {
 	const [[accepts, titles]] = run(`${FAR_DESOLACE}
 QUESTS[90614] = quest(90614, "Word to Uthel'nay", 90103, {})

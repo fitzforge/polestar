@@ -98,8 +98,9 @@
 -- through them, by travel time) from where the player stands, inside the
 -- dungeon from its entrance, where the run ends, with no fixed end (kept
 -- per character as CharState().dungeonHandin[key]). Stops at the same NPC in a row are one step,
--- and a stop that only gives quests the NPC or object of the step before also gives joins that
--- step when within SAME_STOP yards of it (one giver the data places twice: Deliana in Ironforge).
+-- and a stop that only gives quests joins the step before it when within SAME_STOP yards of it and
+-- its giver is that step's NPC or object or one by the same name (one character the data places
+-- twice: Deliana in Ironforge, Mokvar in Orgrimmar).
 -- The last step lists the quests not handed in as notes.
 
 local ADDON, ns = ...
@@ -952,20 +953,23 @@ function Dungeons.HandinGuide(key)
 	local steps, lastKey, lastAt = {}, nil, nil
 	for _, i in ipairs(order) do
 		local s = stops[i]
-		-- Stops at the same NPC in a row are one step; and a stop that only gives quests the NPC or object of the
-		-- step before also gives, within SAME_STOP of it, joins that step: one giver the data places twice
-		-- (Deliana in Ironforge, 0.1 apart: she takes An Earnest Proposition, and A Supernatural Device is given by
-		-- both of her). Another giver next door stays a stop of its own (#1748: High Executor Hadrec beside Dalar
-		-- Dawnweaver), and so does a stop with work of its own (Ragged John by Keeper Remulos).
+		-- Stops at the same NPC in a row are one step; and a stop that only gives quests joins the step before it
+		-- when within SAME_STOP of it and its giver is that step's NPC or object, or one by the same name: one
+		-- character the data places twice (Deliana in Ironforge, 0.1 apart: she takes An Earnest Proposition, and
+		-- A Supernatural Device is given by both of her; Mokvar, two ids side by side in Orgrimmar). Another giver
+		-- next door stays a stop of its own (#1748: High Executor Hadrec beside Dalar Dawnweaver), and so does a
+		-- stop with work of its own (Ragged John by Keeper Remulos).
 		local here = s.at.map and s.at or nil
 		local same = #s.accepts > 0 and #s.turnins == 0 and #s.talks == 0 and not s.errand and here and lastAt
 			and lastAt.kind and lastAt.id
-		for _, f in ipairs(same and s.accepts or {}) do
-			local st = f.rec.start
-			local ids = type(st) == "table" and st[lastAt.kind] or nil
-			local has = false
-			for _, id in ipairs(type(ids) == "table" and ids or {}) do if id == lastAt.id then has = true end end
-			if not has then same = false end
+		if same and not (here.name and here.name == lastAt.name) then
+			for _, f in ipairs(s.accepts) do
+				local st = f.rec.start
+				local ids = type(st) == "table" and st[lastAt.kind] or nil
+				local has = false
+				for _, id in ipairs(type(ids) == "table" and ids or {}) do if id == lastAt.id then has = true end end
+				if not has then same = false end
+			end
 		end
 		local d = same and yards(lastAt, here)
 		local step = (lastKey == s.npcKey or (d and d <= SAME_STOP)) and steps[#steps] or nil
