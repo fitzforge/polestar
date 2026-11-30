@@ -317,19 +317,29 @@ emit(trip())
 	assert.deepEqual(titles, ['Willow: turnin:7028 accept:90613', 'Council at the Pool: kill:90613', 'Willow: turnin:90613']);
 });
 
-test('a stop that only gives a quest joins the step before it when that step ends at the same spot; one 80 yards off does not', () => {
+test('a stop that only gives a quest the NPC before also gives (one NPC placed twice) joins that step; another giver next door does not', () => {
 	const [[, titles]] = run(`${FAR_DESOLACE}
-NPCS[90121] = npc(90121, "Ash", 1443, 62.2, 39.5)
-NPCS[90122] = npc(90122, "Rowan", 1443, 66.1, 39.5)
+NPCS[90120] = npc(90120, "Willow", 1443, 62.2, 39.5)
+NPCS[90121] = npc(90121, "Ash", 1443, 62.3, 39.5)
 local shards = { { type = "item", id = 17756, count = 5, text = "Shadowshard Fragment" } }
+QUESTS[90620] = quest(90620, "Word From the Twin", 90120, shards)
+QUESTS[90620].start.npc = { 90120, 90103 }
+-- As with Deliana, the planner takes the quest from the other placement, not from the NPC the turn-in is at.
+local questEnd = Polestar.Lookup.QuestEnd
+Polestar.Lookup.QuestEnd = function(ends, ...)
+	if ends == QUESTS[90620].start then
+		local s = NPCS[90120].spawns[1]
+		return { npc = 90120, name = "Willow", spawn = { map = s.map, x = s.x, y = s.y } }
+	end
+	return questEnd(ends, ...)
+end
 QUESTS[90621] = quest(90621, "Word From Ash", 90121, shards)
-QUESTS[90622] = quest(90622, "Word From Rowan", 90122, shards)
-QUESTS[90621].pre, QUESTS[90622].pre = { 7028 }, { 7028 }
-Polestar.Codex.FollowUps = function(id) return id == 7028 and { QUESTS[90621], QUESTS[90622] } or {} end
+QUESTS[90620].pre, QUESTS[90621].pre = { 7028 }, { 7028 }
+Polestar.Codex.FollowUps = function(id) return id == 7028 and { QUESTS[90620], QUESTS[90621] } or {} end
 emit(trip())
 `);
-	// Desolace is 20 yards a map unit here: Ash 2 yards from Willow, Rowan 80.
-	assert.deepEqual(titles, ['Willow: turnin:7028 accept:90621', 'Rowan: accept:90622']);
+	// Desolace is 20 yards a map unit here: the second Willow 2 yards from the first, Ash 4.
+	assert.deepEqual(titles, ['Willow: turnin:7028 accept:90620', 'Ash: accept:90621']);
 });
 
 test("a follow-up's way off the trip counts the planner's Hearthstone or teleport (Nav.EstimateTravel's later)", () => {
