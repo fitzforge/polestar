@@ -336,6 +336,9 @@ ns.UI.GuideFrame.Part(function(GF)
 			f.psHead = head ~= nil
 			if head then
 				glyph(h, "icon-dungeon", "dungeon")
+				-- Compact folds the art to a line of its own with this glyph right above: said once (the head reads
+				-- under the dungeon's name, on its text column).
+				h.Icon:SetShown(mode ~= "compact")
 				h.Text:SetText(col("textDim", head))
 				h.Text:SetMaxLines(1)
 				h.Right:SetText("")
