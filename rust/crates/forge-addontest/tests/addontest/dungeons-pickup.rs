@@ -4056,3 +4056,89 @@ fn the_goblin_transponder_quest_is_done_whole_before_the_way_in_its_errand_first
 fn strs(v: &Value) -> Vec<String> {
 	v.as_array().map(|a| a.iter().map(|x| x.as_str().unwrap_or("").to_string()).collect()).unwrap_or_default()
 }
+
+// The guide window's skipped-quests region (Core/KindDungeon.lua M.skipped) lists what Dungeons.PickupPlan left out
+// because the player skipped it. The plan is the costly part (its travel estimates: 30-45 ms in Fitz's 0.4.4-rc2.4
+// probe), so the list is kept per dungeon until something it reads changes; it was built again every 30 s. One change
+// at a time, each made without the others' events: the list after it (a kept list would be wrong), and the plans
+// built for it.
+#[test]
+fn the_skipped_quests_list_is_kept_until_what_it_reads_changes() {
+	let pack = default_pack();
+	let out = &run(
+		&pack,
+		&k(r#"
+local E, w = Polestar.Engine, stub.world
+local view = { guide = { lookup = { kind = "pickup", id = "{KEY}" } } }
+local builds = 0
+local plan = D.PickupPlan
+D.PickupPlan = function(...) builds = builds + 1; return plan(...) end
+local function region()
+	builds = 0
+	local m = E.KindModel("skipped", view, "dungeon")
+	local ids = {}
+	for i, it in ipairs(m and m.items or {}) do ids[i] = it.quest end
+	table.sort(ids)
+	return { ids = ids, builds = builds }
+end
+local out = { none = region() }
+E.SkipQuest(1740); stub.advance(0.1)
+out.skip = region()
+stub.advance(60)
+out.later = region()
+-- Skipping a prerequisite (The Dalaran Inquiry) leaves out the page quests after it.
+E.SkipQuest(1011); stub.advance(0.1)
+out.skipChain = region()
+E.SkipQuest(1740, false); stub.advance(0.1)
+out.unskip = region()
+-- One of them taken: no longer left out, its follow-up still is (QUEST_ACCEPTED).
+w.accept(1014); stub.advance(0.1)
+out.accepted = region()
+-- Abandoned: left out again (QUEST_REMOVED).
+w.abandon(1014); stub.advance(0.1)
+out.abandoned = region()
+-- The prerequisite handed in (QUEST_TURNED_IN alone): the quests after it are no longer left out by it.
+w.completed[1011] = true
+stub.fire("QUEST_TURNED_IN", 1011, 0, 0); stub.advance(0.1)
+out.turnedIn = region()
+E.SkipQuest(1740); stub.advance(0.1)
+region()
+out.kept = region()
+-- A level (the chain's one-of prerequisites are chosen by it), compared at the draw: no event needed.
+w.level = 22
+out.level = region()
+-- A profession's rank (a quest for one); a weapon's skill-up changes nothing.
+w.learnSkill(43, "Swords", 50, 135); stub.advance(0.1)
+region()
+w.skillUp(43, 51); stub.advance(0.1)
+out.weapon = region()
+w.learnSkill(197, "Tailoring", 1, 75); stub.advance(0.1)
+out.profession = region()
+-- The quest database or the Codex loading (sides, profession lines the Codex lacks).
+Polestar.Fire("QUESTDB_LOADED"); stub.advance(0.1)
+out.questdb = region()
+Polestar.Fire("CODEX_LOADED"); stub.advance(0.1)
+out.codex = region()
+emit(out)"#),
+		Opts::default(),
+	)[0];
+	// An empty Lua table comes out as {}.
+	let at = |k: &str| {
+		let ids = &out[k]["ids"];
+		(if ids.as_object().is_some_and(|o| o.is_empty()) { json!([]) } else { ids.clone() }, out[k]["builds"].as_i64().unwrap_or(-1))
+	};
+	assert_eq!(at("none"), (json!([]), 0), "no skip: no plan built: {out}");
+	assert_eq!(at("skip"), (json!([1740]), 1), "skipped: {out}");
+	assert_eq!(at("later"), (json!([1740]), 0), "a minute on, nothing changed: kept: {out}");
+	assert_eq!(at("skipChain"), (json!([1014, 1016, 1740]), 1), "a prerequisite skipped: the quests after it too: {out}");
+	assert_eq!(at("unskip"), (json!([1014, 1016]), 1), "unskipped: {out}");
+	assert_eq!(at("accepted"), (json!([1016]), 1), "one taken, its follow-up still left out: {out}");
+	assert_eq!(at("abandoned"), (json!([1014, 1016]), 1), "abandoned again: {out}");
+	assert_eq!(at("turnedIn"), (json!([]), 1), "the prerequisite handed in: {out}");
+	assert_eq!(at("kept"), (json!([1740]), 0), "{out}");
+	assert_eq!(at("level"), (json!([1740]), 1), "a level: built again: {out}");
+	assert_eq!(at("weapon"), (json!([1740]), 0), "a weapon's skill-up: kept: {out}");
+	assert_eq!(at("profession"), (json!([1740]), 1), "a profession learned: built again: {out}");
+	assert_eq!(at("questdb"), (json!([1740]), 1), "the quest database loaded: built again: {out}");
+	assert_eq!(at("codex"), (json!([1740]), 1), "the Codex loaded: built again: {out}");
+}

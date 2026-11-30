@@ -20888,8 +20888,10 @@ end
 -- Where the player is changed enough to re-pick candidates: a zone change or
 -- landing (control comes back after a flight); and a level-up, past which a
 -- class trainer may be outgrown (#2477) and a farm spot's mobs fit otherwise.
-function Own.onContextEvent()
-	contextGen = contextGen + 1
+-- On a taxi the zones flown over re-pick nothing (nobody can act on a pick in
+-- the air): landing does, for every tab.
+function Own.onContextEvent(event)
+	if not (event and event:find("^ZONE_CHANGED") and Compat().IsOnTaxi()) then contextGen = contextGen + 1 end
 	requestUpdate()
 end
 for _, event in ipairs({ "ZONE_CHANGED", "ZONE_CHANGED_INDOORS", "ZONE_CHANGED_NEW_AREA", "PLAYER_CONTROL_GAINED", "PLAYER_LEVEL_UP" }) do
