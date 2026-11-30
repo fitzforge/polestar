@@ -191,3 +191,83 @@ test('the real pages, chains of three runs and more: the runs after the first', 
 	assert.ok(H['dire-maul'].some((m) => m[2] === 2), JSON.stringify(H['dire-maul']));
 	assert.ok(has(A['dire-maul'], 7483, 7483, 2), JSON.stringify(A['dire-maul']));
 });
+
+// The pick-up guide's heads-up (Core/KindDungeon.lua's runs model, UI/GuideFrameKindDungeon.lua's "runs" region):
+// on the step the guide opens at, what one run does and a line a chain, as the window shows them; nothing on the
+// steps after it, nor on a page whose run opens no such chain.
+const PLAIN = `
+local function plain(s) return ((s or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
+local function shown()
+	local GF = Polestar.UI.GuideFrame
+	GF.Render() GF.Layout()
+	local f = GF.RegionFrame("runs")
+	if not (f and GF.RegionShown("runs")) then return false end
+	local lines = {}
+	for i = 1, f.psLines or 0 do if f.Lines[i]:IsShown() then lines[#lines + 1] = plain(f.Lines[i]:GetText()) end end
+	return { head = f.Head:IsShown() and plain(f.Head.Text:GetText()) or false, lines = lines }
+end
+`;
+function window(faction, race, key, then) {
+	const packs = localPacks();
+	return runAddon({
+		stubs: ['stub_world.lua', ...packs.stubs],
+		before: packs.before,
+		addons: ['Polestar'],
+		login: true,
+		script: `
+local w = stub.world
+w.level, w.race, w.raceName, w.faction = 60, "${race}", "${race}", "${faction}"
+w.class, w.className = "WARRIOR", "WARRIOR"
+Polestar.Set("ui.shown", true)
+local D, E = Polestar.Dungeons, Polestar.Engine
+D.Load()
+${PLAIN}
+D.PickUp("${key}")
+stub.advance(0.5)
+local rp = E.GetGuide().runPlan
+emit({ at = E.GetStepIndex(), window = shown(), more = rp and #rp.more or 0 })
+${then || ''}`,
+	}).emitted;
+}
+
+test('the pick-up guide says before the run what one run does and which chains need another (Blackrock Depths, Alliance)', { skip }, () => {
+	const [open, next] = window('Alliance', 'Human', 'blackrock-depths', `
+E.Goto(E.GetStepIndex() + 1)
+stub.advance(0.5)
+emit({ window = shown() })`);
+	assert.ok(open.more > 0);
+	assert.match(open.window.head, /^One run: \d+ quests, about \d+k XP$/);
+	assert.ok(open.window.lines.includes(open.window.lines.find((l) => /^“The Princess's Surprise” needs a second run: \+2 quests, about \d+k XP$/.test(l))),
+		JSON.stringify(open.window.lines));
+	assert.equal(next.window, false, 'not on the step after it');
+});
+
+test('chains of more runs and of another dungeon say so (Scholomance; Razorfen Kraul, Horde)', { skip }, () => {
+	const [scholo] = window('Horde', 'Orc', 'scholomance');
+	assert.ok(scholo.window.lines.some((l) => /^“The Lich, Ras Frostwhisper” needs 3 more runs: \+8 quests, about \d+k XP$/.test(l)), JSON.stringify(scholo.window));
+	const [rfk] = window('Horde', 'Orc', 'razorfen-kraul');
+	assert.ok(rfk.window.lines.some((l) => /^“Hearts of Zeal” needs a run of Scarlet Monastery: \+1 quest, about \d+k XP$/.test(l)), JSON.stringify(rfk.window));
+});
+
+test('a page whose run opens no chain that needs another run: no heads-up (Gnomeregan)', { skip }, () => {
+	const [gnomer] = window('Alliance', 'Human', 'gnomeregan');
+	assert.equal(gnomer.more, 0);
+	assert.equal(gnomer.window, false);
+});
+
+test('the XP figure: whole thousands, hundreds under a thousand, none for 0', () => {
+	const [xp] = run(`
+local x = Polestar.Dungeons.RunXP
+emit({ x(24400), x(950), x(640), x(40), x(0) or false, x(nil) or false })`);
+	assert.deepEqual(xp, ['24k', '1k', '600', '100', false, false]);
+});
+
+test('the lines without XP data, and a chain of another dungeon needing more than one run', () => {
+	const [lines] = run(`
+local KD = Polestar.KindDungeon
+emit({ KD.RunHead({ n = 3, xp = 0 }), KD.RunHead({ n = 0, xp = 0 }) or false,
+	KD.RunLine({ n = 1, xp = 0, runs = 1 }, "X"), KD.RunLine({ n = 2, xp = 0, runs = 3 }, "X"),
+	KD.RunLine({ n = 1, xp = 0, runs = 1, other = "Y" }, "X"), KD.RunLine({ n = 4, xp = 9000, runs = 2, other = "Y" }, "X") })`);
+	assert.deepEqual(lines, ['One run: 3 quests', false, 'X needs a second run: +1 quest', 'X needs 3 more runs: +2 quests',
+		'X needs a run of Y: +1 quest', 'X needs 2 runs of Y: +4 quests, about 9k XP']);
+});

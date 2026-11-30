@@ -36,7 +36,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	GF.REGIONS = {
 		profession = { "meter", "stretch", "get", "areas", "disenchant", "choice", "step", "shopping" },
 		reputation = { "meter", "turnin", "step", "more" },
-		dungeon = { "brief", "ready", "skipped", "step" },
+		dungeon = { "brief", "ready", "skipped", "runs", "step" },
 	}
 
 	function GF.RegionsFor(view, kind)

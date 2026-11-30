@@ -11,14 +11,22 @@
 --   skipped  = { key, count, items = { { quest, title, by, byTitle } } }   nil without one: the dungeon's quests left out
 --       of the plan because the player skipped them (Dungeons.PickupPlan's `skipped`); by: the quest id to
 --       unskip (the quest itself, or the start of its chain: byTitle names it)
+--   runs     = { key, one = { n, xp } | nil, chains = { { title, n, xp, runs, other } } }   nil unless the pick-up
+--       guide's plan opens a chain that needs another run (its runPlan: Dungeons.RunPlan), and only on the step
+--       the guide opened at: one, what one run does (nil when it does nothing); each chain named by its last
+--       quest (title), its quests after the run (n) and their XP, the runs it needs after this one (of `other`,
+--       another dungeon's name, all of them)
 --   tracker  = Dungeons.Run.Model()
 --
 --   KindDungeon.KeyOf(def) -> key | nil   -- the dungeon a guide is for: its `dungeon`, a
 --       Dungeons pick-up or hand-in guide's, else the dungeon its title names
+--   KindDungeon.RunHead(one) -> text | nil    "One run: 7 quests, about 24k XP"
+--   KindDungeon.RunLine(chain, title) -> text  "“The Fate of the Kingdom” needs a second run: +2 quests, about 9k XP";
+--       title: the chain's title as the caller shows it (quoted, coloured)
 
 local ADDON, ns = ...
 
-local type = type
+local type, format = type, string.format
 
 local KD = {}
 ns.KindDungeon = KD
@@ -104,6 +112,66 @@ function M.skipped(view)
 			byTitle = s.by ~= id and (C.GetQuestTitle(s.by) or ns.Names.Quest(s.by) or (rec and rec.title)) or nil }
 	end
 	return { key = key, count = #items, items = items }
+end
+
+-- The step each pick-up guide opened at (its first step the route does not pass over), by guide: the runs'
+-- heads-up stays there, not on the steps after it.
+local openedAt = setmetatable({}, { __mode = "k" })
+local function openingStep(g)
+	local at = openedAt[g]
+	if at then return at end
+	local En = ns.Engine
+	at = 1
+	if En.GetGuide and En.GetGuide() == g and En.StepPasses then
+		for i = 1, #(g.steps or {}) do
+			if not En.StepPasses(i) then at = i; break end
+		end
+	end
+	openedAt[g] = at
+	return at
+end
+
+function M.runs(view)
+	local g = (view and view.guide) or openGuide()
+	local rp = type(g) == "table" and g.runPlan
+	if not (type(rp) == "table" and rp.more and #rp.more > 0) then return nil end
+	if not (view and view.index == openingStep(g)) then return nil end
+	local Dg = D()
+	local chains = {}
+	for i, m in ipairs(rp.more) do
+		local d = m.dungeon ~= rp.key and Dg.Get(m.dungeon) or nil
+		chains[i] = { title = m.finalTitle or m.title, n = #m.quests, xp = m.xp, runs = m.runs,
+			other = m.dungeon ~= rp.key and (d and d.name or m.dungeon) or nil }
+	end
+	return { key = rp.key, one = rp.one and rp.one.n > 0 and { n = rp.one.n, xp = rp.one.xp } or nil, chains = chains }
+end
+
+local function quests(n) return n == 1 and ns.L["1 quest"] or format(ns.L["%d quests"], n) end
+
+function KD.RunHead(one)
+	if not (one and one.n > 0) then return nil end
+	local xp = D().RunXP(one.xp)
+	if xp then return format(ns.L["One run: %s, about %s XP"], quests(one.n), xp) end
+	return format(ns.L["One run: %s"], quests(one.n))
+end
+
+-- "a second run" for one more of this dungeon, "%d more runs" from two (no ordinals past second); another
+-- dungeon's "a run of" / "%d runs of".
+function KD.RunLine(c, title)
+	local L = ns.L
+	local q, xp = quests(c.n), D().RunXP(c.xp)
+	if c.other and c.runs > 1 then
+		if xp then return format(L["%s needs %d runs of %s: +%s, about %s XP"], title, c.runs, c.other, q, xp) end
+		return format(L["%s needs %d runs of %s: +%s"], title, c.runs, c.other, q)
+	elseif c.other then
+		if xp then return format(L["%s needs a run of %s: +%s, about %s XP"], title, c.other, q, xp) end
+		return format(L["%s needs a run of %s: +%s"], title, c.other, q)
+	elseif c.runs > 1 then
+		if xp then return format(L["%s needs %d more runs: +%s, about %s XP"], title, c.runs, q, xp) end
+		return format(L["%s needs %d more runs: +%s"], title, c.runs, q)
+	end
+	if xp then return format(L["%s needs a second run: +%s, about %s XP"], title, q, xp) end
+	return format(L["%s needs a second run: +%s"], title, q)
 end
 
 function M.tracker()

@@ -10153,7 +10153,7 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   GF.REGIONS = {
     profession = { "meter", "stretch", "get", "areas", "disenchant", "choice", "step", "shopping" },
     reputation = { "meter", "turnin", "step", "more" },
-    dungeon    = { "brief", "ready", "skipped", "step" },   -- outside its instance
+    dungeon    = { "brief", "ready", "skipped", "runs", "step" },   -- outside its instance
     -- "step": the card's own header and goal rows there, the leveling view's (GF.LayoutRegionsAfter
     -- lays the regions after it out under the goals area and the step's tip). A profession guide's
     -- train, learn, buy and go-to steps read there; its craft, get, gathering-area skill, disenchanting and

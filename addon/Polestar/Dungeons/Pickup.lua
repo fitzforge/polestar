@@ -2058,6 +2058,17 @@ function Dungeons.RunPlan(key, plan)
 	return { key = key, one = one, more = more }
 end
 
+-- About how much XP, for the runs' lines (the pick-up guide's heads-up, the hand-in trip's choice): whole
+-- thousands from 1,000 ("24k": "about" and a decimal fight), hundreds under it ("600"); nil for none (0 or
+-- unknown: the lines without XP then, never "about 0 XP").
+function Dungeons.RunXP(n)
+	n = tonumber(n) or 0
+	if n <= 0 then return nil end
+	local h = math.max(100, math.floor(n / 100 + 0.5) * 100)
+	if h >= 1000 then return format("%dk", math.floor(n / 1000 + 0.5)) end
+	return format("%d", h)
+end
+
 -- Whether the work's places put it over the pick-up detour: none in the
 -- entrance's zone, and the trip there from the entrance and back over
 -- PICKUP_DETOUR minutes.
@@ -2787,8 +2798,10 @@ function Dungeons.PickupGuide(key)
 		local head = format(L["Prerequisite quests first, about %s."], Dungeons.PrereqTime(pre.seconds))
 		first.note = first.note and (head .. " " .. first.note) or head
 	end
-	-- kind "dungeon" (Core/Guides.lua, GuideKinds): the window shows the run's regions (UI/GuideFrameKindDungeon.lua).
-	return { title = format(L["%s: pick up the quests"], d.name), steps = steps, dungeon = key, kind = "dungeon" }
+	-- kind "dungeon" (Core/Guides.lua, GuideKinds): the window shows the run's regions (UI/GuideFrameKindDungeon.lua),
+	-- the chains that need another run among them ("runs", from runPlan: Dungeons.RunPlan of this plan).
+	return { title = format(L["%s: pick up the quests"], d.name), steps = steps, dungeon = key, kind = "dungeon",
+		runPlan = Dungeons.RunPlan(key, plan) }
 end
 
 function Dungeons.PickUp(key)

@@ -6179,6 +6179,18 @@ L["Herb and ore"] = "Kräuter und Erz"
 L["Beast"] = "Wildtier"
 L["%s spawns on your map"] = "%s-Fundorte auf deiner Karte"
 
+-- Core/KindDungeon.lua
+-- L["One run: %s, about %s XP"] = ""
+-- L["One run: %s"] = ""
+-- L["%s needs %d runs of %s: +%s, about %s XP"] = ""
+-- L["%s needs %d runs of %s: +%s"] = ""
+-- L["%s needs a run of %s: +%s, about %s XP"] = ""
+-- L["%s needs a run of %s: +%s"] = ""
+-- L["%s needs %d more runs: +%s, about %s XP"] = ""
+-- L["%s needs %d more runs: +%s"] = ""
+-- L["%s needs a second run: +%s, about %s XP"] = ""
+-- L["%s needs a second run: +%s"] = ""
+
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Zurück zu %s"
 -- L["Your own quests as a guide, in a tab of its own: the arrow takes them in the order that gets the most done for the walk, or nearest first, or the most XP a minute (/polestar free). Press again to go back to your guide."] = "Deine eigenen Quests als Guide, in einem eigenen Tab: Der Pfeil nimmt sie in der Reihenfolge, die für den Weg am meisten erledigt, oder die nächste zuerst, oder die meisten EP pro Minute (/polestar free). Erneut drücken, um zu deinem Guide zurückzukehren."

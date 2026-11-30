@@ -11,12 +11,15 @@
 --   skipped   one line, only while the plan leaves out a quest the player skipped (or whose
 --             chain's start they skipped): "Left out: you skipped them", their count in the count
 --             column, Review opening the list, each quest (the quest glyph) with its Unskip it
+--   runs      only on the step the pick-up guide opened at, while its plan opens a chain that
+--             needs another run: "One run: 7 quests, about 24k XP", then a line a chain ("“The
+--             Fate of the Kingdom” needs a second run: +2 quests, about 9k XP"), two lines at most
 --   (step)    the step's own header and goal rows, as the leveling view shows
 --             them (GF.REGIONS' "step"): a prerequisite's accept and kills, a
 --             page quest's work out in the world (Dungeons.OutsideWork), the key
 --             or attunement still missing, the way in
 -- Compact: one line each. The regions' own rows are goal-like (24px) and painted
--- as goal rows; a skin's guideKindRow hook dresses each (info.kind "ready" | "skipped").
+-- as goal rows; a skin's guideKindRow hook dresses each (info.kind "ready" | "skipped" | "runs").
 
 local ADDON, ns = ...
 ns.UI.GuideFrame.Part(function(GF)
@@ -273,6 +276,66 @@ ns.UI.GuideFrame.Part(function(GF)
 				end
 			end
 			return y
+		end,
+	})
+
+	---------------------------------------------------------------------------
+	-- runs
+	---------------------------------------------------------------------------
+
+	-- What one run does, quieter than the step under it (context, not a thing to do), and a line a chain
+	-- that needs another run: small, the quest's title in the quest colour, two lines at most (compact one).
+	-- No count column: these are facts, not progress.
+	GF.RegisterRegion("runs", {
+		build = function(parent)
+			local f = CreateFrame("Frame", nil, parent)
+			f.Head = row(f)
+			f.Lines = {}
+			return f
+		end,
+		model = model("runs"),
+		paint = function(f, m, mode)
+			local KD = ns.KindDungeon
+			local h = f.Head
+			local head = KD.RunHead(m.one)
+			f.psHead = head ~= nil
+			if head then
+				glyph(h, "icon-dungeon", "dungeon")
+				h.Text:SetText(col("textDim", head))
+				h.Text:SetMaxLines(1)
+				h.Right:SetText("")
+				hook(h, m, { kind = "runs", current = false })
+			end
+			for i, c in ipairs(m.chains) do
+				local l = f.Lines[i]
+				if not l then
+					l = W.Text(f, "small", "textDim")
+					l:SetWordWrap(true)
+					l:SetJustifyH("LEFT")
+					f.Lines[i] = l
+				end
+				l:SetText(col("textDim", KD.RunLine(c, col("quest", ns.Quoted(c.title) or c.title or ""))))
+				l:SetMaxLines(mode == "compact" and 1 or 2)
+			end
+			f.psLines = #m.chains
+			for i = f.psLines + 1, #f.Lines do f.Lines[i]:Hide() end
+		end,
+		layout = function(f, m, width)
+			local y = 0
+			if f.psHead then
+				y = place(f.Head, f, 0, width)
+			else
+				f.Head:Hide()
+			end
+			for i = 1, f.psLines or 0 do
+				local l = f.Lines[i]
+				l:ClearAllPoints()
+				l:SetPoint("TOPLEFT", f, "TOPLEFT", TEXT_X, -(y + (i == 1 and 2 or 0)))
+				l:SetWidth(max(20, width - TEXT_X - PAD))
+				l:Show()
+				y = y + (i == 1 and 2 or 0) + floor(l:GetStringHeight() + 0.5) + 2
+			end
+			return y + 4
 		end,
 	})
 end)
