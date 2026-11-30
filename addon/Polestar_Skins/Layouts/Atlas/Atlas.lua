@@ -549,7 +549,7 @@ local function gapOf(window) return GAP - 2 * seamOf(window) end
 -- Where the cards stand (guideWindow.cardsPlace): "above" the window (the
 -- default) or "below" it, under the Journey's card when that shows, the
 -- card nearest the step on top.
-local function cardsBelow() return Core.setting("guideWindow.cardsPlace") == "below" end
+function Core.cardsBelow() return Core.setting("guideWindow.cardsPlace") == "below" end
 local OPT_ROW, OPT_PAD = 23, 14
 -- Optional's heading this far under its card's top; the card's foot this far under its last row.
 local OPT_TOP, OPT_FOOT = 9, 6
@@ -871,11 +871,11 @@ end
 -- tabs: Theme.GuideReach, set before this layout), its gap over them.
 -- Below: its gap under the Journey's card when that shows (layoutBottom,
 -- so this runs after it), else under the window's own parts past its foot.
-local function anchorStack(window)
+function Core.anchorStack(window)
 	local own = store(window)
 	local stack = own.stack
 	if not stack then return end
-	local below = cardsBelow()
+	local below = Core.cardsBelow()
 	local edge, at = window, nil
 	if below then
 		local b = own.bottom
@@ -2164,7 +2164,7 @@ local function layoutStack(parts)
 	local y, gap = 0, gapOf(window)
 	-- Nearest the window first: up from the stack's foot above it, down from
 	-- its top below it.
-	local below = cardsBelow()
+	local below = Core.cardsBelow()
 	for i = #list, 1, -1 do
 		local f = list[i].f
 		local h = f:GetHeight() or 0
@@ -2321,7 +2321,7 @@ on("guideLayout", function(parts)
 	local journey, foot = slots.journey, slots.journeyFoot
 	layoutStack(parts)
 	layoutBottom(parts, journey, foot)
-	anchorStack(parts.window)
+	Core.anchorStack(parts.window)
 end)
 
 -- The folded header follows the leg you are on, once a second with the panel.
@@ -2337,7 +2337,7 @@ end
 -- The heads-up card stands on the stack, over the cards (with the cards
 -- below the window, on the window as Polestar places it).
 on("guideAnchor", function()
-	if cardsBelow() then return end
+	if Core.cardsBelow() then return end
 	local parts = Theme.GuideParts and Theme.GuideParts()
 	local own = parts and parts.window and stores[parts.window]
 	if own and own.stack and own.stack:IsShown() then return own.stack end
