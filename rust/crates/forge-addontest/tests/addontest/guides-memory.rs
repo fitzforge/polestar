@@ -47,10 +47,13 @@ fn pack_files(name: &str) -> String {
 /// freezes (Tier 0.5 class guides, Fitz approved 26 Nov 2026: "360 KB is tiny"): the nine class guides (#4248, one
 /// per class, each for both sides, so in the pack every character loads) and their last quests (#4300) add about
 /// 800 KiB a faction, 360 past the old budgets. Measured with both (three runs reading the same): Alliance resident
-/// 14,750, peak 28,305, read 20,620; Horde resident 13,812, peak 25,972, read 19,880. Each budget is that figure plus
-/// 3 %, rounded up (docs/CI.md, "Memory budgets").
+/// 14,750, peak 28,305, read 20,620; Horde resident 13,812, peak 25,972, read 19,880. At the 0.4.4 code freeze
+/// (2026-11-29) the profession guides' gathering areas and fishing waters (about 2.1 MB a faction; Fitz, 28 Nov:
+/// "+2 MB areas memory is fine for 0.4.4"), the new guides and the item rows: Alliance resident 17,669, peak 31,513,
+/// read 24,011; Horde resident 16,743, peak 29,116, read 23,404. Each budget is that figure plus 3 %, rounded up
+/// (docs/CI.md, "Memory budgets").
 const BUDGET: [(&str, &str, [(&str, f64); 3]); 2] =
-	[("Alliance", "Human", [("resident", 15200.0), ("peak", 29160.0), ("read", 21240.0)]), ("Horde", "Orc", [("resident", 14230.0), ("peak", 26760.0), ("read", 20480.0)])];
+	[("Alliance", "Human", [("resident", 18200.0), ("peak", 32460.0), ("read", 24740.0)]), ("Horde", "Orc", [("resident", 17250.0), ("peak", 29990.0), ("read", 24110.0)])];
 
 #[test]
 fn the_guide_pack_stays_within_its_memory_budget_for_each_faction_693() {

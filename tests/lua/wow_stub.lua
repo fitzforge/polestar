@@ -22,6 +22,7 @@
 --   stub.json(value)         encode a value for emit()
 --   stub.mouseClick(f, ran[, mouse]) the client's mouse click: OnEnter, then the press and the release
 --   stub.keyClick(f, ran)    a CLICK binding's key press and release (no hover)
+--   stub.forbidden           every RegisterEvent the client forbids addon code ("RegisterEvent:<event>")
 --
 -- Animation groups finish synchronously: Play() runs OnPlay then OnFinished.
 -- WoW's global trig helpers (sin, cos, atan2, ...) take and return degrees, as
@@ -47,6 +48,7 @@ stub = {
 	enabledAddOns = {}, -- names passed to C_AddOns.EnableAddOn
 	inCombat = false,
 	cursor = { 960, 540 },
+	forbidden = {},
 }
 
 local function noop() end
@@ -127,11 +129,30 @@ function Methods.HookScript(self, name, fn)
 end
 
 -- Events
+-- Forever closes its callback events to addons (the client's API documentation,
+-- Blizzard_APIDocumentationGenerated: CallbackEvent), the combat log's among them. RegisterEvent of one from
+-- addon code draws the game's ADDON_ACTION_FORBIDDEN popup ("blocked from an action only available to the
+-- Blizzard UI") and registers nothing; the stub notes each try in stub.forbidden.
+local CALLBACK_EVENTS = {}
+for _, ev in ipairs({ "CLASS_TALENTS_SWITCH_TO_LOADOUT_BY_INDEX", "CLASS_TALENTS_SWITCH_TO_LOADOUT_BY_NAME",
+	"CLASS_TALENTS_SWITCH_TO_SPECIALIZATION_BY_INDEX", "CLASS_TALENTS_SWITCH_TO_SPECIALIZATION_BY_NAME",
+	"COMBAT_LOG_APPLY_FILTER_SETTINGS", "COMBAT_LOG_EVENT", "COMBAT_LOG_EVENT_INTERNAL_UNFILTERED",
+	"COMBAT_LOG_EVENT_UNFILTERED", "COMBAT_LOG_REFILTER_ENTRIES", "ENCOUNTER_STATE_CHANGED", "MINIMAP_PING",
+	"TOOLTIP_SHOW_ITEM_COMPARISON" }) do
+	CALLBACK_EVENTS[ev] = true
+end
+local function forbidden(ev)
+	if not CALLBACK_EVENTS[ev] then return false end
+	stub.forbidden[#stub.forbidden + 1] = "RegisterEvent:" .. ev
+	return true
+end
 function Methods.RegisterEvent(self, ev)
+	if forbidden(ev) then return end
 	self.events[ev] = true
 	if self.eventUnits then self.eventUnits[ev] = nil end
 end
 function Methods.RegisterUnitEvent(self, ev, ...)
+	if forbidden(ev) then return end
 	self.events[ev] = true
 	self.eventUnits = self.eventUnits or {}
 	local units = {}
@@ -283,6 +304,11 @@ function Methods.Click(self, button) RunScript(self, "OnClick", button or "LeftB
 function Methods.SetText(self, t)
 	if stub.strictFonts and self.kind == "FontString" and t ~= nil and t ~= "" and not (self.font or self.fontObject or self.psTemplate) then
 		error("FontString:SetText(): Font not set", 2)
+	end
+	-- The client keeps no empty text: GetText answers nil after SetText(""). Only while stub.emptyTextNil is on.
+	if stub.emptyTextNil and self.kind == "FontString" and (t == "" or t == nil) then
+		self.text, self.highlight = nil, nil
+		return
 	end
 	self.text = t == nil and nil or tostring(t)
 	self.highlight = nil
@@ -971,6 +997,8 @@ function GameTooltip.ClearLines(self) self.lines = {} end
 function GameTooltip.AddLine(self, text) table.insert(self.lines, tostring(text)) end
 function GameTooltip.AddDoubleLine(self, l, r) table.insert(self.lines, tostring(l) .. " | " .. tostring(r)) end
 function GameTooltip.SetText(self, text) self.lines = { tostring(text) } end
+-- The link the tooltip was last set to (W.QuestTip, W.ItemTip); its lines are the client's, not drawn here.
+function GameTooltip.SetHyperlink(self, link) self.link = link end
 function GameTooltip.GetOwner(self) return self.owner end
 DEFAULT_CHAT_FRAME = CreateFrame("Frame", "ChatFrame1", UIParent)
 function DEFAULT_CHAT_FRAME.AddMessage(_, msg) table.insert(stub.messages, tostring(msg)) end
@@ -1439,7 +1467,7 @@ end
 
 local function deliver(f, ran, mouse)
 	mouse = mouse or "LeftButton"
-	local digit = ({ LeftButton = "1", RightButton = "2", MiddleButton = "3" })[mouse]
+	local digit = ({ LeftButton = "1", RightButton = "2", MiddleButton = "3", Button4 = "4", Button5 = "5" })[mouse]
 	for _, down in ipairs({ true, false }) do
 		local c = f.clicks or { LeftButtonUp = true }
 		if c[down and "AnyDown" or "AnyUp"] or c[mouse .. (down and "Down" or "Up")] then

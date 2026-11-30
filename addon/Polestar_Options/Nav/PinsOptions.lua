@@ -272,6 +272,8 @@ local function buildPinsPreview(view)
 		["nav.upcomingCount"] = steps, ["nav.stepAlpha"] = { steps[1] }, ["nav.stepFadeTo"] = { steps[#steps] },
 		["nav.upcomingMinimap"] = mmSteps, ["nav.stepMinimapSize"] = mmSteps,
 		["nav.mapIcons"] = all, ["nav.worldIconSize"] = { h.Map }, ["nav.minimapIconSize"] = { mmTarget, unpack(mmSteps) },
+		-- The gathering spawn markers (Nav/Nodes.lua): icons on the world map, rings on the minimap.
+		["nav.gatherNodes"] = { h.Map, mm },
 	}) do
 		f:Light(key, unpack(parts))
 	end
@@ -418,6 +420,9 @@ local SPECS = {
 		{ kind = "toggle", key = "nav.spawnSpots", label = L["Spawn spots"], new = NEW,
 			search = "spawn spots, spots, numbered, marks, places, search here, other spawns, world map, clutter, show, hide",
 			help = L["Small marks on zone maps where the target also spawns, each numbered in its tooltip. Click one to search there next."] },
+		{ kind = "toggle", key = "nav.gatherNodes", label = L["Show node spawns for my gathering guides"], new = "0.4.4",
+			search = "node, spawn, ore, vein, herb, pool, fishing, mining, herbalism, skinning, beasts, gathering, profession, minimap, world map, markers",
+			help = L["While a gathering guide is open, its step's ore veins, herbs, fishing pools or beasts show where they spawn: their icons on zone maps, thin rings on the minimap (the game's tracking shows through them where one is up)."] },
 		-- The trail stands in for route lines: shown while route lines are off.
 		{ kind = "slider", key = "nav.trailDotSize", label = L["Trail dots"], min = 0.5, max = 2.5, step = 0.05, format = percent, new = NEW,
 			needs = function() return not ns.Get("nav.routeLines") end,

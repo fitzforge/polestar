@@ -6,8 +6,7 @@ folder Warlock
 levels 35-40
 zone The Barrens
 keywords The Orb of Orahil, Knowledge of the Orb of Orahil, Fragments of the Orb of Orahil, Cleansing of the Orb of Orahil, Returning the Cleansed Orb, Menara Voidrender, Infernal Orb, Tabetha, Demon of the Orb, Shard of a Felhound, Acolyte Wytula, Felhas Ruby, Imprisoned Felhound Spirit, Mana Eater, Shard of an Infernal, Acolyte Magaz, Infus Emerald, Imprisoned Infernal Spirit, Lesser Infernal, Burning Blade Summoner, Mannoroc Coven, The Orb of Dar'Orahil, The Orb of Noh'Orahil, Orb of Dar'Orahil, Orb of Noh'Orahil, Staff of Dar'Orahil, Staff of Noh'Orahil, Warlock, class weapon
-reward item 15108 15106
-reward item 15107 15105
+reward item 15108 15106 15107 15105
 why An off-hand orb or a staff for your late 30s, down the felhound's or the infernal's path, your pick.
 
 # The Orb of Orahil: Knowledge of the Orb of Orahil (4965 Briarthorn,
@@ -98,10 +97,12 @@ step Choose an acolyte
 
 step Mannoroc Coven
   zone Desolace
-  tip Mannoroc Coven fills south-central Desolace, east of Shadowprey Village. The Burning Blade Summoners (level 38-39, warlocks with imps) carry the Infernal Orb every time. For the spirit, bring your demon to low health with your damage over time, then channel the ruby or the emerald on it and keep channelling while it dies, as with Drain Soul: the gem does no damage of its own. The ruby works on the coven's felhounds: the two Mana Eaters (37-38) in the north, and the Mage Hunters (38) and Ley Hunters (39) further south. The emerald works on the Lesser Infernals (36-37, sixteen of them, fire-resistant).
+  tip Burning Blade Summoners (38-39, warlocks with imps) always drop the Infernal Orb. The gems do no damage, so the demon has to die while the channel runs. The ruby works on felhounds: Mana Eaters (37-38) in the north, Mage Hunters (38) and Ley Hunters (39) further south. The emerald works on Lesser Infernals (36-37, fire-resistant).
   level 40
   collect 7291 quest 1799.1           -- Infernal Orb, from the Burning Blade Summoners
+  use 12647 quest 4962.1 @52.9,68.1 map 1443
   collect 12648 quest 4962.1          -- Imprisoned Felhound Spirit, from a Mana Eater, Mage Hunter or Ley Hunter
+  use 12646 quest 4963.1 @54.3,71.1 map 1443
   collect 12649 quest 4963.1          -- Imprisoned Infernal Spirit, from a Lesser Infernal
 
 step The demon's spirit

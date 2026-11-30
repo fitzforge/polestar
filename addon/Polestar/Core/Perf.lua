@@ -31,7 +31,8 @@
 -- ("#3/14"). The game's profiler's figures count every Polestar frame's
 -- scripts, so far above what the handlers add up to, the time is in code the
 -- probe does not wrap (a bare OnUpdate or C_Timer: UI/NameTargets.lua's
--- watcher, Alts/Snapshot.lua's write, Nav/Journey.lua's tell).
+-- watcher, Nav/Journey.lua's tell, a hooksecurefunc hook). An OnUpdate made
+-- after login goes by its frame's name ("OnUpdate under Minimap").
 --
 -- /polestar perf report shows it all to copy; /polestar report carries a
 -- compact section (Perf.ReportLines). Nothing personal: no names, realms or
@@ -126,10 +127,39 @@ end
 -- inside a handler (its children's bookkeeping, noting where timers are
 -- made) is `debt`, taken off the handler's time.
 local noteSite
+-- An OnUpdate script made after login while the probe was off has no made-at
+-- name: it is named by the frame it runs on, or that frame's nearest named
+-- ancestor ("OnUpdate under Minimap"), once each. (Fitz's 0.4.4 probes showed
+-- the minimap route lines' driver as "timer ?": 14 s in 35 minutes.) A timer's
+-- callback has no frame and stays as it was.
+local function nameByFrame(fn, f)
+	if type(f) ~= "table" or type(f.GetObjectType) ~= "function" then return end
+	local t = clock()
+	local x, hops, name = f, 0, nil
+	while x and hops < 8 and not name do
+		local n = x.GetName and x:GetName()
+		if n then
+			name = (hops == 0 and "OnUpdate on " or "OnUpdate under ") .. n
+		else
+			x, hops = x.GetParent and x:GetParent(), hops + 1
+		end
+	end
+	sites[fn] = name or "OnUpdate on an unnamed frame"
+	debt = debt + (clock() - t)
+end
 local function timed(fn, kind, where, ...)
 	-- ns.SafeCall's callers pass functions made anywhere (a module's method, a
 	-- follower): noted where they are called from, once each ("call ?" before).
+	-- A button's click (Theme/Widgets.lua W.Button, through SafeCall) goes by its label: "call click Search".
+	if kind == 4 and sites[fn] == nil then
+		local b = ...
+		if type(b) == "table" and rawget(b, "psClick") then
+			local label = b.Label and b.Label.GetText and b.Label:GetText()
+			sites[fn] = "click " .. ((type(label) == "string" and label ~= "") and label or "a button")
+		end
+	end
 	if kind == 4 and sites[fn] == nil and not ns.MadeAt(fn) then noteSite(fn) end
+	if kind == 3 and sites[fn] == nil and not ns.MadeAt(fn) then nameByFrame(fn, (...)) end
 	local d = depth + 1
 	depth = d
 	childMs[d] = 0
@@ -210,7 +240,9 @@ local function onFrame()
 		local outside = (mine or 0) + (nav or 0) - fSum
 		if outside >= 1 then e.outside = outside end
 		if #frameLoads > 0 then e.loads = table.concat(frameLoads, ",") end
-		if lastKB and lastKB - kb >= 1024 then e.freedKB = lastKB - kb end
+		-- The Lua heap's change since the last frame: a collection freed it, or the work allocated (time outside the
+		-- handlers that allocated nothing was in the client's own calls, not Lua).
+		if lastKB and lastKB - kb >= 1024 then e.freedKB = lastKB - kb elseif lastKB and kb - lastKB >= 1024 then e.grewKB = kb - lastKB end
 		context(e)
 		push(e)
 		local size = max(fSum, (mine or 0) + (nav or 0))
@@ -487,6 +519,7 @@ local function spikeText(e)
 		if e.outside then s = s .. fmt("; %s ms outside the handlers", ms1(e.outside)) end
 		if e.loads then s = s .. "; loaded " .. e.loads end
 		if e.freedKB then s = s .. fmt("; garbage collected %.1f MB", e.freedKB / 1024) end
+		if e.grewKB then s = s .. fmt("; Lua memory grew %.1f MB", e.grewKB / 1024) end
 	else
 		s = fmt("%s %s ms (own %s)", handler(e.key, e.kind, e.where, nil, e.at, e.of), ms1(e.ms), ms1(e.own))
 		if e.depth > 1 then s = s .. " nested" end

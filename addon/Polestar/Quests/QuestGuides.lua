@@ -129,12 +129,12 @@ local function step()
 		end
 		return
 	end
-	if C_Timer and C_Timer.After then C_Timer.After(0, step) end
+	if C_Timer and C_Timer.After then ns.After(0, step) end
 end
 
 function QG.Rebuild()
 	building = coroutine.create(build)
-	if C_Timer and C_Timer.After then C_Timer.After(0, step) else
+	if C_Timer and C_Timer.After then ns.After(0, step) else
 		while building do step() end
 	end
 end
@@ -612,6 +612,6 @@ ns.OnLogin(function()
 	if not enabled or ns.GamepadUI() then return end
 	redrawWanted = true
 	if C_Timer and C_Timer.After then
-		C_Timer.After(3, function() if not index and not building then QG.Rebuild() end end)
+		ns.After(3, function() if not index and not building then QG.Rebuild() end end)
 	end
 end)

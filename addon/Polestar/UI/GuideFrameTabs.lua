@@ -193,9 +193,14 @@ ns.UI.GuideFrame.Part(function(GF)
 		return b
 	end
 
-	-- A tab's glyph: its guide's category glyph, as the picker draws it.
+	-- A tab's glyph (chrome, the house style): a planned guide's own (UI.GuideGlyph, where the addon has it), a
+	-- profession guide's (UI.ProfessionGlyph; a paired guide's carries the second profession as a corner badge),
+	-- else its guide's category glyph, as the picker draws it.
 	local function tabIcon(t, guide)
-		return UI.CategoryIcon(guide or (ns.Guides and ns.Guides.Get and ns.Guides.Get(t.guideId)) or t.category, true)
+		local own = UI.GuideGlyph and UI.GuideGlyph(t.guideId)
+		if own then return own end
+		guide = guide or (ns.Guides and ns.Guides.Get and ns.Guides.Get(t.guideId)) or nil
+		return UI.ProfessionGlyph(guide) or UI.CategoryIcon(guide or t.category, true)
 	end
 
 	-- A tab's facts on its button `b`, from the tab `t` (Engine.GetTabs):
@@ -208,9 +213,15 @@ ns.UI.GuideFrame.Part(function(GF)
 		local guide = G and G.Get and G.Get(t.guideId) or (t.minLevel and t) or nil
 		b.psMeta = guide and UI.GuideMeta(guide) or nil
 		b.psExperimental = G and G.IsExperimental and G.IsExperimental(guide) or nil
-		local lv = guide and UI.GuideLevels(guide)
+		local lv = guide and UI.GuideRange(guide)
 		b.psRange = lv and ("(" .. lv .. ")") or nil
 		b.psIcon = tabIcon(t, guide)
+	end
+
+	-- A tab's glyph (texture t of tab b), in the accent on the active tab.
+	function GF.PaintTabIcon(t, b, active)
+		t:SetTexture(Theme.Media(b.psIcon))
+		W.Color(t, active and "accent" or "textMuted")
 	end
 
 	-- The underline style's strip (guideWindow.tabStyle "underline"); the
@@ -248,10 +259,9 @@ ns.UI.GuideFrame.Part(function(GF)
 			b.psTitleW = floor(b.Label:GetStringWidth() + 1)
 			b:SetHeight(tabH)
 			b.Range:SetText(b.psRange or "")
-			b.Icon:SetTexture(Theme.Media(b.psIcon))
 			W.Color(b.Label, b.psActive and "text" or "textMuted")
 			W.Color(b.Range, b.psActive and "textDim" or "textMuted")
-			W.Color(b.Icon, b.psActive and "accent" or "textMuted")
+			GF.PaintTabIcon(b.Icon, b, b.psActive)
 			b.Selected:SetShown(b.psActive and not GF.Transparent())
 			b.Bar:SetShown(b.psActive)
 			GF.PaintTab(b)
@@ -291,7 +301,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		local items, G = {}, ns.Guides
 		for i, t in ipairs(tabs or {}) do
 			local guide = G and G.Get and G.Get(t.guideId) or (t.minLevel and t) or nil
-			local lv = guide and UI.GuideLevels(guide)
+			local lv = guide and UI.GuideRange(guide)
 			local text = (t.title or t.guideId) .. (lv and ("  |c" .. Theme.Hex("textMuted") .. "(" .. lv .. ")|r") or "")
 			items[#items + 1] = { text = text, icon = tabIcon(t, guide), checked = i == active,
 				onClick = function() if E.SelectTab and i ~= active then E.SelectTab(i) end end }

@@ -1,0 +1,182 @@
+{
+	"profession": "Skinning",
+	"kind": "gathering",
+	"zone": "Azeroth",
+	"intro": [
+		"Skinning takes leather and hides from the beasts you kill. Leatherworking turns them into armour, so the two go well together.",
+		"Ranks: Apprentice at any level; Journeyman from skill 50, Expert from 125 and Artisan from 200, at the trainers in the capitals and the larger towns. The trainers in the starting areas teach only up to 75. On Zephras Isle the quest Harvesting Windstones offers Pelt Collecting for Beginners, which teaches Skinning.",
+		"A beast needs Skinning skill 1 up to level 10, 10 more for every level from 11 to 19 (level 15 needs 50), and five times its level from 20 (level 30 needs 150). Enchant Gloves - Skinning lets you skin beasts a level higher; Horde players can take the Keen Skinning Knife (+3) from Unwelcome Guests in The Barrens."
+	],
+	"starter": {
+		"quest": 93552,
+		"item": 247846
+	},
+	"sections": [
+		{
+			"from": 1,
+			"to": 75,
+			"steps": [
+				{ "train": "Apprentice",
+					"tip": "No level needed; a Zephras Isle book teaches it too."
+				},
+				{ "tool": 7005,
+					"tip": "A tool: it stays in your bags; every corpse needs it."
+				},
+				{ "gather": 50,
+					"zones": {
+						"Horde": [
+							"Durotar"
+						],
+						"Alliance": [
+							"Elwynn Forest"
+						]
+					},
+					"tip": "Starting-area beasts give points all the way to 75."
+				},
+				{ "train": "Journeyman",
+					"tip": "Needs skill 50; starting-area trainers stop at 75."
+				},
+				{ "gather": 75,
+					"zones": {
+						"Horde": [
+							"Durotar"
+						],
+						"Alliance": [
+							"Elwynn Forest"
+						]
+					}
+				}
+			]
+		},
+		{
+			"from": 75,
+			"to": 150,
+			"steps": [
+				{ "gather": 100,
+					"zones": {
+						"Horde": [
+							"The Barrens"
+						],
+						"Alliance": [
+							"Loch Modan"
+						]
+					},
+					"tip": "Higher beasts become skinnable as the skill rises."
+				},
+				{ "gather": 125,
+					"zones": {
+						"Horde": [
+							"The Barrens"
+						],
+						"Alliance": [
+							"Loch Modan"
+						]
+					}
+				},
+				{ "train": "Expert",
+					"tip": "Needs skill 125; no points past 150 without it."
+				},
+				{ "gather": 150,
+					"zones": {
+						"Horde": [
+							"The Barrens"
+						],
+						"Alliance": [
+							"Wetlands"
+						]
+					},
+					"tip": "They come back fast."
+				}
+			]
+		},
+		{
+			"from": 150,
+			"to": 225,
+			"steps": [
+				{ "gather": 175,
+					"zones": {
+						"Horde": [
+							"Hillsbrad Foothills",
+							"Duskwood"
+						],
+						"Alliance": [
+							"Hillsbrad Foothills",
+							"Duskwood"
+						]
+					},
+					"tip": "The cave yetis come back fast."
+				},
+				{ "gather": 200,
+					"zones": {
+						"Horde": [
+							"Hillsbrad Foothills",
+							"Duskwood"
+						],
+						"Alliance": [
+							"Hillsbrad Foothills",
+							"Duskwood"
+						]
+					}
+				},
+				{ "train": "Artisan",
+					"tip": "Needs skill 200; no points past 225 without it."
+				},
+				{ "gather": 225,
+					"zones": {
+						"Horde": [
+							"Hillsbrad Foothills",
+							"Duskwood"
+						],
+						"Alliance": [
+							"Hillsbrad Foothills",
+							"Duskwood"
+						]
+					}
+				}
+			]
+		},
+		{
+			"from": 225,
+			"to": 275,
+			"steps": [
+				{ "gather": 250,
+					"zones": {
+						"Horde": [
+							"Feralas"
+						],
+						"Alliance": [
+							"Feralas"
+						]
+					},
+					"tip": "The cave yetis come back fast."
+				},
+				{ "gather": 275,
+					"zones": {
+						"Horde": [
+							"Feralas"
+						],
+						"Alliance": [
+							"Feralas"
+						]
+					}
+				}
+			]
+		},
+		{
+			"from": 275,
+			"to": 300,
+			"steps": [
+				{ "gather": 300,
+					"zones": {
+						"Horde": [
+							"Un'Goro Crater"
+						],
+						"Alliance": [
+							"Un'Goro Crater"
+						]
+					}
+				}
+			]
+		}
+	]
+}

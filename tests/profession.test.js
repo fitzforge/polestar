@@ -204,6 +204,32 @@ test('planner and draft: a quest-reward plan is usable from the quest\'s skill a
 	assert.match(text, /\(quest, 4 Gold Thread\)/);
 });
 
+// Derotain Mudsipper hands over the Imperial Plate Belt plans (240) and the bracers plans (245) for 20 Thorium
+// Bars each: both come on one visit at 240, not a trip back at 245; and a plan made from a fork's skill (path B
+// from 265 goes on with the bracers) does not pay the bracers hand-in a second time.
+test('draft and planner: a giver\'s later plans come on the first visit; a fork plan past the hand-in pays none again', () => {
+	const plans = { source: 'item' };
+	const { prof, data } = smallProfession([rec(1, 1, 40, 60, 10), rec(2, 30, 45, 70, 10, { ...plans, recipeItem: 77 }), rec(3, 45, 70, 90, 10, { ...plans, recipeItem: 78 })]);
+	prof.materials[77] = { name: 'Plans: Belt', sell: 1, buy: 4, quality: 2, bop: true };
+	prof.materials[78] = { name: 'Plans: Bracers', sell: 1, buy: 4, quality: 2, bop: true };
+	data.quests = {
+		7652: { id: 7652, title: 'A Bargain', objectives: [], start: { npc: [5] }, minLevel: 50, skillLevel: 30 },
+		7653: { id: 7653, title: 'Belt', objectives: [{ type: 'item', id: 30, count: 4 }], start: { npc: [5] }, minLevel: 50, skillLevel: 30, preAny: [7652] },
+		7655: { id: 7655, title: 'Bracer', objectives: [{ type: 'item', id: 30, count: 4 }], start: { npc: [5] }, minLevel: 50, skillLevel: 30, preAny: [7652] },
+	};
+	data.npcs = { 5: { id: 5, name: 'Derotain Mudsipper', faction: 'AH', spawns: { 1446: { pts: [[51, 28]] } } } };
+	data.zones = { 1446: { name: 'Tanaris' } };
+	const spec = { questRecipes: { 2: 7653, 3: 7655 }, use: [{ spell: 2, from: 30, to: 45 }, { spell: 3, from: 45, to: 75 }] };
+	const { text } = draftGuide('Tailoring', data, { to: 75, spec });
+	assert.match(text, /\nstep Plans: Belt and Plans: Bracers\n {2}zone Tanaris\n {2}tip Derotain Mudsipper \(Tanaris\) trades Plans: Belt \(Tailoring 30\) for 4 Gold Thread in Belt and Plans: Bracers \(Tailoring 45\) for 4 Gold Thread in Bracer, which need Tailoring 30 and character level 50; take A Bargain first \(it asks for nothing\)\. The plans bind when picked up\. Take the Plans: Bracers now too: they wait in your bags until 45 for R3, and it saves a trip back\.\n {2}level 50\n {2}accept 7652\n {2}turnin 7652\n {2}accept 7653\n {2}turnin 7653\n {2}accept 7655\n {2}turnin 7655\n/);
+	assert.equal(text.match(/accept 7655/g).length, 1, 'one visit');
+	assert.match(text, /\n {2}learn 3 -- from the recipe in your bags\n {2}craft 3 until 75\n/);
+	const opts = { from: 50, to: 75, questRecipes: spec.questRecipes };
+	const hand = (p) => (p.segments[0].need.find((n) => n.item === 30) || { count: 0 }).count;
+	assert.equal(hand(planProfession(prof, data, opts)), 4, 'a plan from 50 alone pays the hand-in');
+	assert.equal(hand(planProfession(prof, data, { ...opts, quests: [7655] })), 0, 'not once it is handed in');
+});
+
 test('planner: a good sold only far from the capitals is crafted when the profession can (Wizzle Brassbolts\' blasting powder)', () => {
 	const powder = { spell: 50, name: 'Powder', item: 40, itemCount: 1, reagents: [{ item: 20, count: 1 }], source: 'trainer', learnedAt: 1, yellow: 25, grey: 50, green: 37 };
 	const bomb = { spell: 51, name: 'Bomb', item: 41, itemCount: 1, reagents: [{ item: 40, count: 1 }], source: 'trainer', learnedAt: 1, yellow: 70, grey: 90, green: 80 };
@@ -380,7 +406,9 @@ test('draft: a rank only a few trainers teach comes after the shopping, and its 
 	const steps = text.split('\n').filter((l) => l.startsWith('step '));
 	assert.ok(steps.indexOf('step Expert Tailoring') > steps.indexOf('step Tailoring 150-225: vendor goods'), steps.join('\n'));
 	assert.match(text, /these trainers also teach R2 \(from 160\), and the crafts need no station, so craft right here and learn each recipe as you reach its skill\. One trip instead of 2\./);
-	assert.match(text, /\n {2}tip Still at the Expert trainer: R2 \(from 160\)\.\n {2}learn 2\n/);
+	// The bracket's learns go to the trainer the rank is trained at, one per side.
+	assert.match(text, /\n {2}tip Still at the Expert trainer: R2 \(from 160\)\.\n {2}learn 2 npc 5 only Alliance\n {2}learn 2 npc 6 only Horde\n/);
+	assert.match(text, /\n {2}train Tailoring Expert npc 5 only Alliance\n {2}train Tailoring Expert npc 6 only Horde\n/);
 	// Journeyman is taught by every trainer: its step stays first.
 	assert.ok(steps.indexOf('step Journeyman Tailoring') < steps.indexOf('step Tailoring 75-150: vendor goods'));
 });
@@ -411,7 +439,8 @@ test('draft: a learn pinned to a later rank\'s trainers keeps its own trip after
 	];
 	const { text } = draftGuide('Tailoring', data, { to: 225, spec: { taughtBy: { 3: 'Artisan' } } });
 	assert.match(text, /these trainers also teach R2 \(from 160\), and the crafts need no station, so craft right here and learn each recipe as you reach its skill\. One trip instead of 2\. R3 \(from 200\) takes a second trip, to other trainers \(below\)\./);
-	assert.match(text, /\n {2}tip Still at the Expert trainer: R2 \(from 160\)\.\n {2}learn 2\n/);
+	// Telonis and Una (capitals) over Drakk and Hahrana for the Expert bracket's own visits.
+	assert.match(text, /\n {2}tip Still at the Expert trainer: R2 \(from 160\)\.\n {2}learn 2 npc 5 only Alliance\n {2}learn 2 npc 6 only Horde\n/);
 	assert.match(text, /R3 \(from 200\) is taught only by the Artisan trainers: Alliance Drakk \(The Hinterlands\); Horde Hahrana \(Feralas\)\./);
 	assert.match(text, /\n {2}learn 3 npc 7 only Alliance\n {2}learn 3 npc 8 only Horde\n/);
 });
@@ -504,8 +533,9 @@ test('draft: specs add the camp recipe per faction, notes at a skill, a stop and
 	assert.match(text, /^# What it makes\.$/m);
 	assert.match(text, /\n {2}learn 2\n {2}learn 900 only Alliance\n {2}learn 901 only Horde\n/);
 	assert.match(text, /A note at 30\./);
-	// Strange Dust: bought at the Auction House or disenchanted (Enchanting), one way at a time.
-	assert.match(text, /\nstep Get Strange Dust\n {2}tip You need 10 Strange Dust for Tailoring 1-75: R2\. Enchanting: disenchant green items of item level 5-20\. Or buy them at the Auction House\.\n {2}collect 70 x10 anywhere gather Enchanting 1\n {2}auction 70 x10\n/);
+	// Strange Dust: bought at the Auction House or disenchanted (Enchanting), one way at a time; its row says where
+	// Disenchant is (describe.js withSpellWhere).
+	assert.match(text, /\nstep Get Strange Dust · Disenchant: Professions tab \(K by default\)\n {2}tip 10 Strange Dust for Tailoring 1-75: \d+ R2s\. Enchanting: disenchant green armour that requires level 1-20\. Or buy them at the Auction House\.\n {2}collect 70 x10 anywhere gather Enchanting 1 levels 1-20\n {2}auction 70 x10\n/);
 	assert.doesNotMatch(text, /^step Tailoring 1-75: Auction House$/m);
 	assert.match(text, /^# {4}70-75 nothing cheap \(see the last step\)$/m);
 	assert.match(text, /\nstep Tailoring 70-75\n {2}tip The last points come from elsewhere\.\n {2}skill Tailoring 75\n$/);
@@ -697,7 +727,7 @@ test('draft: cloth is a Get it step: what the band needs, the farm the arrow pic
 	const get = text.split('\n\n').find((b) => b.startsWith('step Get Linen Cloth'));
 	assert.match(
 		get,
-		/^step Get Linen Cloth\n {2}tip You need (\d+) Linen Cloth for Tailoring 1-75: R1\. Humanoids of level 5-20 drop it, and what you loot as you level counts\. The arrow takes you to the best farm for your level: [^\n]+ Or buy them at the Auction House\.\n {2}collect 2589 x\1 nearest gather levels 5-20\n {2}auction 2589 x\1$/,
+		/^step Get Linen Cloth\n {2}tip (\d+) Linen Cloth for Tailoring 1-75: \d+ R1s\. Humanoids of level 5-20 drop it, and what you loot as you level counts\. The arrow takes you to the best farm for your level: [^\n]+ Or buy them at the Auction House\.\n {2}collect 2589 x\1 nearest gather levels 5-20\n {2}auction 2589 x\1$/,
 	);
 	// The Auction House is the Get it step's last line: no Auction House step of its own for the cloth.
 	assert.doesNotMatch(text, /^step Tailoring 1-75: Auction House$/m);
@@ -706,7 +736,7 @@ test('draft: cloth is a Get it step: what the band needs, the farm the arrow pic
 	assert.deepEqual(materials, [{ from: 1, cap: 75, items: [{ item: 2589, name: 'Linen Cloth', count: Number(get.match(/x(\d+)/)[1]), uses: ['R1'] }] }]);
 	// No farm spot in the data: the cloth is counted in the bags as you level, the Auction House still last.
 	const bare = draftGuide('Tailoring', data, { to: 75, spec: {} }).text;
-	assert.match(bare, /\n {2}tip You need \d+ Linen Cloth for Tailoring 1-75: R1\. Humanoids of level 5-20 drop it: keep what you loot as you level, or take it from your bank\. Or buy them at the Auction House\.\n {2}collect 2589 x\d+ anywhere gather levels 5-20\n {2}auction 2589 x\d+\n/);
+	assert.match(bare, /\n {2}tip \d+ Linen Cloth for Tailoring 1-75: \d+ R1s\. Humanoids of level 5-20 drop it: keep what you loot as you level, or take it from your bank\. Or buy them at the Auction House\.\n {2}collect 2589 x\d+ anywhere gather levels 5-20\n {2}auction 2589 x\d+\n/);
 });
 
 test('draft: mob drops the compiler can place become one `collect … nearest` Get it step', async () => {
@@ -738,7 +768,7 @@ test('draft: each bracket gets its materials in Get it steps after the vendor go
 	prof.materials[4234] = { name: 'Medium Leather', sell: 25, quality: 1 };
 	const pts = (n, x) => Array.from({ length: n }, (_, i) => [x + (i % 5), 40 + Math.floor(i / 5)]);
 	// The Barrens is in the curated beast lists; its level 20 beasts yield Medium Leather (band 18-30).
-	data.npcs = { 5: { id: 5, name: 'Savannah Patriarch', level: 20, faction: null, spawns: { 1413: { f: 'e', pts: pts(20, 40) } } } };
+	data.npcs = { 3241: { id: 3241, name: 'Savannah Patriarch', level: 20, faction: null, spawns: { 1413: { f: 'e', pts: pts(20, 40) } } } };
 	data.zones = { 1413: { name: 'The Barrens', type: 3 } };
 	data.mapFrames = { era: { 1413: { c: 1 } } };
 	data.items = {};
@@ -748,10 +778,11 @@ test('draft: each bracket gets its materials in Get it steps after the vendor go
 	const order = [at(/^step Tailoring 1-75: vendor goods$/), at(/^step Get Linen Cloth$/), at(/^step Get Medium Leather/), at(/^step R1 to 75$/)];
 	assert.ok(order[0] >= 0 && order.every((v, i) => i === 0 || v > order[i - 1]), `vendor goods, cloth, leather, crafts: ${order}`);
 	// Every material the Auction House sells ends its own Get it step; no vendor good, nothing that binds when picked up.
-	for (const b of text.split('\n\n').filter((s) => s.startsWith('step Get '))) assert.match(b, /\n {2}auction (2589|4234) x75$/, b);
+	// Gathered materials count the crafts 9 players in 10 need (77 here, 75 expected).
+	for (const b of text.split('\n\n').filter((s) => s.startsWith('step Get '))) assert.match(b, /\n {2}auction (2589|4234) x77$/, b);
 	assert.doesNotMatch(text, /^step Tailoring 1-75: Auction House$/m);
 	// Cloth: its humanoids' levels; leather: the skill its beasts' lowest level asks (18: 80).
-	assert.match(text, /\n {2}collect 2589 x75 anywhere gather levels 5-20\n/);
+	assert.match(text, /\n {2}collect 2589 x77 anywhere gather levels 5-20\n/);
 	const skins = text.match(/^ {2}collect 4234 .*$/gm) || [];
 	assert.ok(skins.length > 0 && skins.every((l) => / gather Skinning 80$/.test(l)), skins.join('\n'));
 	assert.doesNotMatch(text, /^ {2}(collect|auction) 72 /m);
@@ -763,10 +794,10 @@ test('skinned materials go to beasts of their level band, or to the mobs the dat
 	const data = {
 		// The Barrens (1413) and Elwynn Forest (1429) are in the curated beast lists.
 		npcs: {
-			1: npc(1, 'Savannah Huntress', 12, 1413, 10, 40),
-			2: npc(2, 'Savannah Patriarch', 15, 1413, 5, 60),
-			3: npc(3, 'Young Wolf', 1, 1429, 30, 40),
-			4: npc(4, 'Prowler', 9, 1429, 12, 60),
+			3415: npc(3415, 'Savannah Huntress', 12, 1413, 10, 40),
+			3241: npc(3241, 'Savannah Patriarch', 15, 1413, 5, 60),
+			299: npc(299, 'Young Wolf', 1, 1429, 30, 40),
+			118: npc(118, 'Prowler', 9, 1429, 12, 60),
 		},
 		zones: { 1413: { name: 'The Barrens', type: 3 }, 1429: { name: 'Elwynn Forest', type: 3 } },
 		mapFrames: { era: { 1413: { c: 1 }, 1429: { c: 0 } } },
@@ -780,6 +811,22 @@ test('skinned materials go to beasts of their level band, or to the mobs the dat
 	assert.deepEqual(skinSpot('Light Leather', 'Alliance', 0, data).beasts, ['Prowler']);
 	assert.equal(skinSpot('Rugged Leather', 'Alliance', 0, data), null);
 	assert.equal(skinSpot('Enchanted Leather', 'Alliance', 0, data), null);
+});
+
+test('leather spots skip a creature the world database cannot skin that shares a skinnable one\'s name (#4504, thanks willsarg)', () => {
+	const pts = (n, x) => Array.from({ length: n }, (_, i) => [x + (i % 5), 40 + Math.floor(i / 5)]);
+	const npc = (id, n, x) => ({ id, name: 'Savannah Patriarch', level: 15, faction: null, spawns: { 1413: { f: 'e', pts: pts(n, x) } } });
+	// 3241 is the skinnable Savannah Patriarch; 99999999 shares its name, is not in skinnable.json and has far more spawns.
+	const data = {
+		npcs: { 3241: npc(3241, 5, 10), 99999999: npc(99999999, 40, 80) },
+		zones: { 1413: { name: 'The Barrens', type: 3 } },
+		mapFrames: { era: { 1413: { c: 1 } } },
+		items: {},
+	};
+	const spot = skinSpot('Light Leather', 'Horde', 1, data);
+	assert.equal(spot.map, 1413);
+	assert.ok(spot.x < 30, `the spot is among the skinnable spawns, not the other creature's (x ${spot.x})`);
+	assert.equal(skinSpot('Light Leather', 'Horde', 1, { ...data, npcs: { 99999999: npc(99999999, 40, 80) } }), null);
 });
 
 test('farm spots need real sources (2% or more), including clickable clams; rare drops from common mobs are no spot', () => {
@@ -875,7 +922,7 @@ test('draft: starting-area herbs per race to Journeyman, rare node finds are a b
 	// Black Pearl (0.2%) gets no spot and is bought; Shadowgem (one vein in a hundred) is kept
 	// while mining or bought, and the rod's gem is "for Tonic Rod".
 	assert.doesNotMatch(text, /^ {2}collect 7971 /m);
-	assert.match(text, /\nstep Get Shadowgem\n(?: {2}zone Azeroth\n)? {2}tip You need 1 Shadowgem for Alchemy 1-75: Tonic Rod\. Shadowgem turns up in about one Copper Vein in 100: keep the ones you find while mining\. Or buy it at the Auction House\.\n {2}collect 1210 x1 anywhere gather Mining 1\n {2}auction 1210 x1\n/);
+	assert.match(text, /\nstep Get Shadowgem\n(?: {2}zone Azeroth\n)? {2}tip 1 Shadowgem for Alchemy 1-75: Tonic Rod\. Shadowgem turns up in about one Copper Vein in 100: keep the ones you find while mining\. Or buy it at the Auction House\.\n {2}collect 1210 x1 anywhere gather Mining 1\n {2}auction 1210 x1\n/);
 	// Each Get it step ends with its Auction House line; the Black Pearl, with no farm, is the Auction House step's.
 	assert.match(text, /\n {2}collect 765 x(\d+) @[^\n]+\n {2}auction 765 x\1\n/);
 	assert.match(text, /\nstep Alchemy 1-75: Auction House\n(?: {2}zone Azeroth\n)? {2}tip [^\n]+\n {2}auction 7971 x\d+\n/);
@@ -898,7 +945,20 @@ test('no profession guide crafts a recipe past its grey threshold (issue #109)',
 		.filter((f) => f.endsWith('.guide'))
 		.sort()
 		.map((f) => ({ file: path.join(dir, f), text: fs.readFileSync(path.join(dir, f), 'utf8') }));
-	const { diag } = compileSources(sources, loadData(REAL_DATA));
-	const grey = diag.warnings.filter((d) => /turns grey at/.test(d.message)).map((d) => `${path.basename(d.file)}:${d.line} ${d.message}`);
+	const data = loadData(REAL_DATA);
+	const { diag } = compileSources(sources, data);
+	// A route file may give a recipe's colour where players' recordings show the client table is wrong
+	// (routes/<profession>.json `colours`; the data build carries the fix once it lands in forge-data).
+	const { loadRoute } = require('../tools/lib/professions/route');
+	const recorded = (file, message) => {
+		// The guide's own route, or a paired guide's crafting side's (mining-blacksmithing: Blacksmithing).
+		const route = path.basename(file, '.guide').split('-').map((n) => loadRoute(n)).find(Boolean);
+		const m = /^(.+) turns grey at \d+; crafting it gives no skill up to (\d+)$/.exec(message);
+		if (!route || !m) return false;
+		const prof = Object.values(JSON.parse(fs.readFileSync(path.join(REAL_DATA, 'professions.json'), 'utf8'))).find((p) => p.name === route.profession);
+		const r = prof.recipes.find((x) => x.name === m[1]);
+		return !!r && ((route.colours || {})[r.spell] || {}).grey >= Number(m[2]);
+	};
+	const grey = diag.warnings.filter((d) => /turns grey at/.test(d.message) && !recorded(d.file, d.message)).map((d) => `${path.basename(d.file)}:${d.line} ${d.message}`);
 	assert.deepEqual(grey, []);
 });

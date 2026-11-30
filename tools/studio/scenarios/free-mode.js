@@ -101,7 +101,6 @@ module.exports = {
 	guide: { id: 'forever/alliance/02-westfall' },
 	settings: { 'behavior.offerClassQuests': false },
 	window: [1440, 690],
-	stubs: skins.stubs,
 	art: skins.art,
 	capture: ['PolestarGuideFrame'],
 	LOOKS,

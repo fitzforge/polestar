@@ -66,6 +66,12 @@ use forge_addontest::{emitted, Addon, RunAddon};
 /// the post-merge runner's checkout path, which reads up to 5 KiB more), Eastern Kingdoms / Kalimdor: loadResident
 /// 30,214 / 38,893, loadPeak 32,903 / 41,728, live 54,980 / 44,049, allocated 61,047 / 7,170, rest 48,615 / 42,750,
 /// idle 31,928 / 39,046. Each budget is the higher continent's figure plus 3 % (docs/CI.md, "Memory budgets").
+/// 0.4.4 (Fitz's pick, question 7): Path.restSeconds 60 -> 300. The decoded clusters, the decoder's scratch and the
+/// kept endpoint trees stay five minutes after the last search instead of one, so in play the router holds about
+/// +3.5 to +8 MB for those minutes (harness sessions: crafting in Thunder Bluff +7.0 MB, gathering at Red
+/// Cloud Mesa +3.5 MB; bounded by Path.cacheKB and the graph's rest size), and makes 19-29% less garbage. The figures
+/// here are taken at the same points of the run (live, rest just after the searches, idle after Path.restSeconds), so
+/// the budgets are unchanged.
 const BUDGET: [(&str, f64); 6] = [("loadResident", 40100.0), ("loadPeak", 43000.0), ("live", 56700.0), ("allocated", 62900.0), ("rest", 50100.0), ("idle", 40300.0)];
 /// Milliseconds the searches' clock (Path.clock) moves at each read. The searches slice under Path.budget (3 ms) as
 /// in the client, but on this clock rather than the machine's CPU time, which made about 600 KiB of "allocated" (each
