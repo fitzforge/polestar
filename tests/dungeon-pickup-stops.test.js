@@ -53,7 +53,8 @@ for (const [faction, race] of [['Horde', 'Orc'], ['Alliance', 'Human']]) {
 
 // A quest's step handed in at the NPC who gives the next quest, then that accept: one stop, one step (Maraudon:
 // Word of the Woods handed in to Woodwyrd, then his Rot and Regret; it was a step of its own, at the same NPC).
-// No page's guide has a step that only takes quests where the step before it ends.
+// No page's guide has a step that only takes quests where the step before it ends, but for a quest named as one the
+// step before takes there (Scarlet Monastery's two Down the Scarlet Path, from Brother Anton).
 function split(faction, race, keys) {
 	const packs = localPacks();
 	const [out] = runAddon({
@@ -79,7 +80,14 @@ for _, key in ipairs({ ${keys.map((k) => JSON.stringify(k)).join(', ')} }) do
 			first = first or (g.map and g)
 		end
 		local p = i > 1 and last(def.steps[i - 1].goals)
-		if onlyAccepts and p and first and p.map == first.map and math.abs(p.x - first.x) < 0.5 and math.abs(p.y - first.y) < 0.5 then
+		-- Two quests of one name from one giver stay apart (a step never shows one title twice at a giver).
+		local twice = false
+		for _, a in ipairs(i > 1 and def.steps[i - 1].goals or {}) do
+			for _, g in ipairs(s.goals) do
+				if a.t == "accept" and g.t == "accept" and a.title == g.title and a.quest ~= g.quest then twice = true end
+			end
+		end
+		if onlyAccepts and not twice and p and first and p.map == first.map and math.abs(p.x - first.x) < 0.5 and math.abs(p.y - first.y) < 0.5 then
 			out.split[#out.split + 1] = key .. " " .. (i - 1) .. "-" .. i .. " " .. tostring(s.title)
 		end
 		local turn, take = false, false

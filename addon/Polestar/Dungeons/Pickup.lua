@@ -2672,6 +2672,23 @@ local function sameStop(a, b)
 	local d = p and q and yards(p, q)
 	return d ~= nil and d <= SAME_STOP
 end
+-- Whether joining the goals `b` to the step of goals `a` would show two accepts of one title at one giver: two
+-- quests of a chain that share a name (Scarlet Monastery's Down the Scarlet Path, 261 then 1052, both from
+-- Brother Anton; Blackrock Depths' A Taste of Flame, 4022 then 4024, from Cyrus Therepentous) stay steps of their
+-- own, so the window never lists one quest twice.
+local function titleTwice(a, b)
+	local seen = {}
+	for _, g in ipairs(a) do
+		if g.t == "accept" and g.quest then seen[tostring(g.title) .. "@" .. tostring(g.npc or g.object or g.item or "")] = g.quest end
+	end
+	for _, g in ipairs(b) do
+		if g.t == "accept" and g.quest then
+			local q = seen[tostring(g.title) .. "@" .. tostring(g.npc or g.object or g.item or "")]
+			if q and q ~= g.quest then return true end
+		end
+	end
+	return false
+end
 local function route(key, plan, outside)
 	local from = ns.PlayerPoint()
 	local whole = stopsOf(plan, from, outside)
@@ -2796,6 +2813,7 @@ local function route(key, plan, outside)
 			name = g and not g.candidates and (g.npcName or g.objName) or nil
 		end
 		local join = u.lone and prev and ((prev.lone and prev.npcKey and prev.npcKey == u.npcKey) or sameStop(prev.step.goals, u.goals))
+			and not titleTwice(prev.step.goals, u.goals)
 		if join then
 			for _, g in ipairs(u.goals) do prev.step.goals[#prev.step.goals + 1] = g end
 			if u.note then prev.step.note = prev.step.note and (prev.step.note .. " " .. u.note) or u.note end
@@ -2929,7 +2947,7 @@ function Dungeons.PickupGuide(key)
 		for _, g in ipairs(s.goals or {}) do
 			if g.t == "accept" then accepts = true elseif g.t ~= "note" then accepts = nil; break end
 		end
-		if accepts and prev and sameStop(prev.goals, s.goals) then
+		if accepts and prev and sameStop(prev.goals, s.goals) and not titleTwice(prev.goals, s.goals) then
 			for _, g in ipairs(s.goals) do prev.goals[#prev.goals + 1] = g end
 			if s.note then prev.note = prev.note and (prev.note .. " " .. s.note) or s.note end
 		else
