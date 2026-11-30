@@ -2739,7 +2739,9 @@ local function route(key, plan, outside)
 		end
 		pos = s.outP or pos
 	end
-	-- Steps: lone stops at the same NPC, or at one place (SAME_STOP), in a row are one step.
+	-- Steps: lone stops at the same NPC, or at one place (SAME_STOP), in a row are one step; and a lone stop
+	-- where the step before it ends (a quest's step handed in at the NPC who gives the next one: Word of the
+	-- Woods handed in to Woodwyrd, then his Rot and Regret) joins that step: one stop, one card.
 	local steps = {}
 	local prev
 	for _, u in ipairs(units) do
@@ -2749,7 +2751,8 @@ local function route(key, plan, outside)
 			-- An accept the Engine may take from another of its givers (#3368) keeps the quest's title.
 			name = g and not g.candidates and (g.npcName or g.objName) or nil
 		end
-		if u.lone and prev and prev.lone and ((prev.npcKey and prev.npcKey == u.npcKey) or sameStop(prev.step.goals, u.goals)) then
+		local join = u.lone and prev and ((prev.lone and prev.npcKey and prev.npcKey == u.npcKey) or sameStop(prev.step.goals, u.goals))
+		if join then
 			for _, g in ipairs(u.goals) do prev.step.goals[#prev.step.goals + 1] = g end
 			if u.note then prev.step.note = prev.step.note and (prev.step.note .. " " .. u.note) or u.note end
 		else
