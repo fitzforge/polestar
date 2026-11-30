@@ -2283,6 +2283,7 @@ L["None of this dungeon's quests is in your log."] = "Ни одного зада
 L["Not finished yet: %s."] = "Еще не выполнено: %s."
 L["Turned in inside the dungeon: %s."] = "Сдается внутри подземелья: %s."
 L["Where it is turned in is not known: %s."] = "Неизвестно, где сдавать: %s."
+-- L["Next run: %s in %s."] = ""
 
 -- Dungeons/Attune.lua
 L["%s drops it inside %s."] = "%s: выпадает внутри %s."
@@ -6249,6 +6250,12 @@ L["A guide to the key or attunement you still need, ending at the entrance."] = 
 L["Review"] = "Посмотреть"
 L["Left out: you skipped them"] = "Пропущено: вы их пропустили"
 -- L["%d more chains"] = ""
+-- L["This chain continues in another run"] = ""
+-- L["Pick it up for my next run"] = ""
+-- L["Take it from %s now."] = ""
+-- L["I'm done with this chain"] = ""
+-- L["I'm done with this dungeon"] = ""
+-- L["You can bring it back in the pick-up guide."] = ""
 
 -- UI/DungeonTracker.lua
 L["%d / %d bosses"] = "Боссы: %d / %d"
@@ -6402,6 +6409,8 @@ L["%s spawns on your map"] = "Места появления: %s — на кар�
 -- L["%s needs a run of %s"] = ""
 -- L["%s needs %d more runs"] = ""
 -- L["%s needs a second run"] = ""
+-- L["%s is done inside %s: run %d of %d."] = ""
+-- L["%s is done inside %s."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Назад к %s"

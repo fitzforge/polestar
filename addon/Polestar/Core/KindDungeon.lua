@@ -17,6 +17,14 @@
 --       quest (title), its quests after the run (n) and their XP, the runs it needs after this one (of `other`,
 --       another dungeon's name, all of them)
 --   tracker  = Dungeons.Run.Model()
+--   nextrun  = { key, npc, open = { chain, ... }, left = { chain, ... }, n, xp, other, covers }   the hand-in
+--       trip's ("handin" kind) stop that offers a quest for another run (its step's nextRun, Dungeons/Handin.lua):
+--       open, the chains not decided yet (neither taken, picked, done nor skipped): the choice to pick the quest up
+--       for that run or leave the chain out; left, those skipped (Engine.SkipQuest: "Left out:" with Unskip it).
+--       chain = { quest, title, dungeon, name, other, n, xp, run, of }; n, xp: the open chains' summed; other: every
+--       open one is another dungeon's; covers: the step's accept goals of those quests (their rows leave the card);
+--       header: true, the step's header (the NPC who gives the quests) stays when they were its only goals left.
+--       nil once every chain is taken, picked or done.
 --
 --   KindDungeon.KeyOf(def) -> key | nil   -- the dungeon a guide is for: its `dungeon`, a
 --       Dungeons pick-up or hand-in guide's, else the dungeon its title names
@@ -24,6 +32,11 @@
 --   KindDungeon.RunLine(chain, title) -> text, fig  "“The Fate of the Kingdom” needs a second run", "+9k XP";
 --       title: the chain's title as the caller shows it (quoted, coloured)
 --   KindDungeon.RunFig(xp) -> "+9k XP" | nil        KindDungeon.RunFacts(chain) -> "+2 quests, about 9k XP"
+--   KindDungeon.NextRunLine(chain, title) -> text   "“The Fate of the Kingdom” is done inside Blackrock Depths."; a
+--       chain of 3 runs or more says which: "… inside Blackrock Depths: run 2 of 3."
+--   KindDungeon.PickNextRun(model)    the open chains' quests are picked (CharState().nextRunPicks, by quest id):
+--       the stop shows their accepts again, to take now
+--   KindDungeon.LeaveNextRun(model)   the open chains are left out: Engine.SkipQuest of each quest
 
 local ADDON, ns = ...
 
@@ -189,4 +202,57 @@ end
 function M.tracker()
 	local Dg = D()
 	return Dg and Dg.Run and Dg.Run.Model() or nil
+end
+
+-- The hand-in trip's next-run choice (the "handin" kind's region). A chain is open while its quest is neither
+-- done, in the log, picked nor skipped; skipped, it is left out (one line, Unskip it brings the choice back).
+local function picks() return ns.CharState().nextRunPicks end
+
+function M.nextrun(view)
+	local g = (view and view.guide) or openGuide()
+	local step = type(g) == "table" and view and g.steps and g.steps[view.index]
+	local list = type(step) == "table" and step.nextRun
+	if type(list) ~= "table" or #list == 0 then return nil end
+	local C, En, picked = ns.Compat, ns.Engine, picks() or {}
+	local open, left, cover = {}, {}, {}
+	for _, c in ipairs(list) do
+		local q = c.quest
+		if not (C.IsQuestCompleted(q) or C.IsOnQuest(q)) then
+			if En.IsQuestSkipped(q) then
+				left[#left + 1] = c
+				cover[q] = true
+			elseif not picked[q] then
+				open[#open + 1] = c
+				cover[q] = true
+			end
+		end
+	end
+	if #open == 0 and #left == 0 then return nil end
+	local covers = {}
+	for gi, gv in ipairs(view.goals or {}) do
+		if gv.t == "accept" and gv.quest and cover[gv.quest] then covers[#covers + 1] = gi end
+	end
+	local n, xp, other = 0, 0, #open > 0
+	for _, c in ipairs(open) do
+		n, xp = n + c.n, xp + c.xp
+		if not c.other then other = false end
+	end
+	return { key = g.dungeon, npc = step.title, open = open, left = left, n = n, xp = xp, other = other or nil, covers = covers,
+		header = true }
+end
+
+function KD.NextRunLine(c, title)
+	local L = ns.L
+	if (c.of or 0) >= 3 then return format(L["%s is done inside %s: run %d of %d."], title, c.name, c.run, c.of) end
+	return format(L["%s is done inside %s."], title, c.name)
+end
+
+function KD.PickNextRun(m)
+	local st = ns.CharState()
+	st.nextRunPicks = st.nextRunPicks or {}
+	for _, c in ipairs(m.open) do st.nextRunPicks[c.quest] = true end
+end
+
+function KD.LeaveNextRun(m)
+	for _, c in ipairs(m.open) do ns.Engine.SkipQuest(c.quest) end
 end

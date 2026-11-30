@@ -2872,10 +2872,14 @@ local function lastLines(last, person)
 	-- Out of compact mode they stand LAST_DOWN lower, into the room over the
 	-- title: their text as clear of the bars as of the title.
 	local up = compact() and 0 or -LAST_DOWN
-	-- A guide kind's regions stand over the step's header (UI/GuideFrameRegions.lua): the rows go over the first.
+	-- A guide kind's regions over the step's header (UI/GuideFrameRegions.lua): the rows go over the first; those
+	-- under the step (the hand-in trip's next-run choice) leave the header the top.
 	local G = frame()
 	local placed = G and G.PlacedRegions and G.PlacedRegions()
-	local top = placed and placed[1] and placed[1][2] or person
+	local top = person
+	for _, p in ipairs(placed or {}) do
+		if not p[3] then top = p[2] break end
+	end
 	last:SetPoint("BOTTOMLEFT", top, "TOPLEFT", -(CARD_X - UP_X), up)
 	last:SetPoint("BOTTOMRIGHT", top, "TOPRIGHT", 0, up)
 	local w = last:GetWidth()

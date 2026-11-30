@@ -9369,7 +9369,7 @@ Seeing What Happens to the Uldum Pedestal in Tanaris; Eitrigg's Wisdom from
 Kargath to Thrall without a hearth in Orgrimmar; with one it is led there) it
 is only accepted, and its accept says where it is handed in and what it leads
 to ("Hand in “Eitrigg's Wisdom” to Thrall, Orgrimmar. Leads to “For The
-Horde!”. Head of Rend Blackhand: inside Blackrock Spire."). A follow-up that is one of
+Horde!”. Next run: Head of Rend Blackhand in Blackrock Spire."). A follow-up that is one of
 the dungeon's own page quests done outside it, whose objectives are all
 errand items, gets an `errand` (#2173, Unending Torment's three Undercity
 items). An errand item is one no instance's NPC or object gives (that is the
@@ -9396,10 +9396,23 @@ first: every other stop but those its turn-in waits on comes after its
 turn-in, and its `how` is the event step's note. A follow-up the trip accepts
 whose objectives (or their parts) only an instance gives, or whose ender has
 no place but inside one, needs another run: its accept's note says what and
-where, in Lookup's words ("Emperor Dagran Thaurissan: inside Blackrock
-Depths."; Hearts of Zeal on Razorfen Kraul's trip: "Heart of Zeal: inside
-Scarlet Monastery."; Necklace Recovery, Take 2: "Remains of a Paladin:
-inside Uldaman."). Nothing unfinished: the trip is as before.
+where ("Next run: Emperor Dagran Thaurissan in Blackrock Depths."; Hearts of
+Zeal on Razorfen Kraul's trip: "Next run: Heart of Zeal in Scarlet
+Monastery."; Necklace Recovery, Take 2: "Next run: Remains of a Paladin in
+Uldaman."), and the stop asks first what to do with its chain. The trip's
+guide is the `handin` guide kind (`GF.REGIONS.handin = { "step", "nextrun" }`);
+its step keeps `nextRun`, a chain each such accept (quest, title, the instance,
+the chain's quests from it on and their XP from `Dungeons.RunPlan`, the run of
+the instance it is done in of how many from `Dungeons.ChainRun`). The region
+`nextrun` (`Engine.KindModels.nextrun`, Core/KindDungeon.lua) stands for the
+accept while the chain is undecided ("This chain continues in another run",
+"“The Fate of the Kingdom” is done inside Blackrock Depths.", "run 2 of 3"
+for a chain of three runs or more): Pick it up for my next run
+(`CharState().nextRunPicks`) gives the accept its row back; I'm done with
+this dungeon (this chain, for another dungeon's) is `Engine.SkipQuest` of the
+quest, its accept read as skipped so the stop is done with its turn-in, the
+region one "Left out: “…”" line with Unskip it. Nothing unfinished: the trip is
+as before.
 `Dungeons.HandinGuide(key)`
 makes a stop per turn-in place (its turn-ins, then the follow-ups that same
 NPC gives), per NPC a `talks` line is at (a talk goal on that line, before

@@ -232,7 +232,7 @@ test('a follow-up taken after the run that needs another run says what is inside
 	const [accepts] = run(`${ACCEPT_NOTES}
 emit(acceptNotes(Polestar.Dungeons.HandinGuide("maraudon")))
 `);
-	assert.deepEqual(accepts, [[90501, 'Theradric Crystal Carving: inside Maraudon.'], [90502, false]]);
+	assert.deepEqual(accepts, [[90501, 'Next run: Theradric Crystal Carving in Maraudon.'], [90502, false]]);
 });
 
 test('a follow-up handed in on the trip opens the next at its ender; one whose ender is only inside says so on its accept', () => {
@@ -248,7 +248,7 @@ local def = Polestar.Dungeons.HandinGuide("maraudon")
 emit(acceptNotes(def))
 emit(describe(def)[1])
 `);
-	assert.deepEqual(accepts, [[90601, false], [90602, 'Rotgrip: inside Maraudon.']]);
+	assert.deepEqual(accepts, [[90601, false], [90602, 'Next run: Rotgrip in Maraudon.']]);
 	assert.deepEqual(titles, { title: 'Willow', note: false, goals: ['turnin:7028', 'accept:90601', 'turnin:90601', 'accept:90602'] });
 });
 
@@ -332,6 +332,105 @@ emit(trip())
 `);
 	assert.deepEqual(accepts, [[90614, false]]);
 	assert.deepEqual(titles, ['Willow: turnin:7028 accept:90614', "Uthel'nay: turnin:90614"]);
+});
+
+// The stop that offers a quest done in another run (Twisted Again: its carvings inside Maraudon) asks what to do
+// with the chain before its accept: pick it up for the next run, or be done with the dungeon (a skip, undone by
+// Unskip it). The trip's guide is the "handin" kind; its region "nextrun" covers the accept until a choice is made.
+const CHOICE = `${ACCEPT_NOTES}
+Polestar.Set("ui.shown", true)
+local E, GF, KD = Polestar.Engine, Polestar.UI.GuideFrame, Polestar.KindDungeon
+local function plain(t) return (tostring(t or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
+assert(Polestar.Dungeons.HandIn("maraudon"))
+stub.advance(0.5)
+function card()
+	GF.Render() GF.Layout()
+	local f, shown = GF.RegionFrame("nextrun"), GF.RegionShown("nextrun")
+	local rows = {}
+	for _, r in ipairs(GF.rows) do
+		if r:IsShown() and r.psGoal then rows[#rows + 1] = r.psGoal.t .. ":" .. tostring(r.psGoal.quest) end
+	end
+	local out = { kind = E.GuideKind(), step = E.GetStepIndex(), shown = shown, rows = rows }
+	if shown then
+		out.head = f.Head:IsShown() and plain(f.Head.Text:GetText()) or false
+		local lines, left = {}, {}
+		for i = 1, f.psLines or 0 do lines[i] = plain(f.Lines[i]:GetText()) end
+		out.lines = #lines > 0 and lines or false
+		out.pick = f.Pick:IsShown() and { plain(f.Pick.Text:GetText()), f.Pick.Sub:IsShown() and plain(f.Pick.Sub:GetText()) or false } or false
+		out.done = f.Done:IsShown() and plain(f.Done.Text:GetText()) or false
+		for _, r in ipairs(f.Left) do if r:IsShown() then left[#left + 1] = plain(r.Text:GetText()) end end
+		out.left = #left > 0 and left or false
+	end
+	return out
+end
+function click(b) b:GetScript("OnClick")(b) stub.advance(0.2) end
+`;
+
+const UNDECIDED = {
+	kind: 'handin', step: 1, shown: true, rows: ['turnin:7028', 'accept:90502'],
+	head: 'This chain continues in another run',
+	lines: ['“Twisted Again” is done inside Maraudon.'],
+	pick: ['Pick it up for my next run', '+1 quest'],
+	done: "I'm done with this dungeon",
+	left: false,
+};
+
+test('the stop offering a quest for another run asks: pick it up for the next run, its accept shown again, kept over a rebuild', () => {
+	const [before, picked, rebuilt, taken] = run(`${CHOICE}
+emit(card())
+click(GF.RegionFrame("nextrun").Pick)
+emit(card())
+assert(Polestar.Dungeons.HandIn("maraudon"))
+stub.advance(0.5)
+emit(card())
+stub.world.onQuest(90501, nil, "Twisted Again")
+stub.advance(0.5)
+emit({ picks = Polestar.CharState().nextRunPicks, model = E.KindModel("nextrun", { index = 1, goals = {} }) ~= nil })
+`);
+	assert.deepEqual(before, UNDECIDED, 'undecided: the choice stands for the accept of Twisted Again');
+	assert.deepEqual(picked, { kind: 'handin', step: 1, shown: false, rows: ['turnin:7028', 'accept:90501', 'accept:90502'] });
+	assert.deepEqual(rebuilt, picked, 'the pick is the character\'s: the rebuilt trip keeps it');
+	assert.deepEqual(taken, { picks: { 90501: true }, model: false });
+});
+
+test("I'm done with this dungeon leaves the chain out, one line with Unskip it; Unskip it brings the choice back", () => {
+	const [done, back] = run(`${CHOICE}
+click(GF.RegionFrame("nextrun").Done)
+local d = card()
+d.skipped = E.IsQuestSkipped(90501)
+emit(d)
+local f = GF.RegionFrame("nextrun")
+f.Left[1].Link:GetScript("OnClick")(f.Left[1].Link)
+stub.advance(0.2)
+emit(card())
+`);
+	assert.deepEqual(done, { kind: 'handin', step: 1, shown: true, rows: ['turnin:7028', 'accept:90502'], head: false, lines: false,
+		pick: false, done: false, left: ['Left out: “Twisted Again”'], skipped: true });
+	assert.deepEqual(back, UNDECIDED);
+});
+
+test('a trip whose follow-ups need no other run has no choice; nor has a repeatable one that does, its note kept', () => {
+	const [none, repeatable] = run(`${CHOICE}
+local function look()
+	assert(Polestar.Dungeons.HandIn("maraudon"))
+	stub.advance(0.5)
+	local c = card()
+	local any = false
+	for _, s in ipairs(E.GetGuide().steps) do if s.nextRun then any = true end end
+	return { shown = c.shown, any = any, rows = c.rows }
+end
+local carvings = QUESTS[90501].objectives
+QUESTS[90501].objectives = {}
+emit(look())
+QUESTS[90501].objectives, QUESTS[90501].repeatable = carvings, true
+local r = look()
+r.note = acceptNotes(E.GetGuide())[1][2]
+emit(r)
+`);
+	// With nothing to do, Twisted Again is handed in at Willow too.
+	assert.deepEqual(none, { shown: false, any: false, rows: ['turnin:7028', 'accept:90501', 'accept:90502', 'turnin:90501'] });
+	assert.deepEqual(repeatable, { shown: false, any: false, rows: ['turnin:7028', 'accept:90501', 'accept:90502'],
+		note: 'Next run: Theradric Crystal Carving in Maraudon.' });
 });
 
 // The trip before outside work was led (origin/next 59369be43f), for this world with nothing unfinished.
@@ -496,14 +595,14 @@ test('The Love Potion after Blackrock Depths: "Not finished yet" names what it s
 // The Royal Rescue (4003), Blackrock Depths' Horde trip: offered after 4002, which the trip itself hands in at Thrall.
 // Necklace Recovery, Take 2 (2284), Uldaman's Horde trip: no objectives, its ender (Remains of a Paladin) inside.
 for (const [faction, race, key, log, id, re] of [
-	['Alliance', 'Human', 'blackrock-depths', ['4361!'], 4362, /: inside Blackrock Depths\.$/],
-	['Horde', 'Orc', 'razorfen-kraul', ['1109!'], 1113, /^Heart of Zeal: inside Scarlet Monastery\.$/],
-	['Horde', 'Orc', 'blackrock-depths', ['4001!'], 4003, /^Emperor Dagran Thaurissan, Princess Moira Bronzebeard: inside Blackrock Depths\.$/],
-	['Horde', 'Orc', 'uldaman', ['2283!'], 2284, /^Remains of a Paladin: inside Uldaman\.$/],
+	['Alliance', 'Human', 'blackrock-depths', ['4361!'], 4362, /^Next run: .* in Blackrock Depths\.$/],
+	['Horde', 'Orc', 'razorfen-kraul', ['1109!'], 1113, /^Next run: Heart of Zeal in Scarlet Monastery\.$/],
+	['Horde', 'Orc', 'blackrock-depths', ['4001!'], 4003, /^Next run: Emperor Dagran Thaurissan, Princess Moira Bronzebeard in Blackrock Depths\.$/],
+	['Horde', 'Orc', 'uldaman', ['2283!'], 2284, /^Next run: Remains of a Paladin in Uldaman\.$/],
 	// Eitrigg's Wisdom, taken from Warlord Goretooth in Kargath, is handed in to Thrall in Orgrimmar (across the sea):
 	// with no hearth there its accept says where, and what comes after.
 	['Horde', 'Orc', 'blackrock-spire', ['4903!'], 4941,
-		/^Hand in “Eitrigg's Wisdom” to Thrall, Orgrimmar\. Leads to “For The Horde!”\. Head of Rend Blackhand: inside Blackrock Spire\.$/],
+		/^Hand in “Eitrigg's Wisdom” to Thrall, Orgrimmar\. Leads to “For The Horde!”\. Next run: Head of Rend Blackhand in Blackrock Spire\.$/],
 ]) {
 	test(`the trip's accept of quest ${id} (${key}, ${faction}) says which run it needs`, { skip: tripSkip }, () => {
 		const notes = Object.fromEntries(trip(faction, race, key, log, true));

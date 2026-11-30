@@ -1180,6 +1180,7 @@ L["None of this dungeon's quests is in your log."] = "Ninguna misión de este ca
 L["Not finished yet: %s."] = "Aún sin terminar: %s."
 L["Turned in inside the dungeon: %s."] = "Se entrega dentro del calabozo: %s."
 L["Where it is turned in is not known: %s."] = "No se sabe dónde se entrega: %s."
+-- L["Next run: %s in %s."] = ""
 
 -- Dungeons/Pickup.lua
 L["Quest giver"] = "Asignador de misiones"
@@ -6155,6 +6156,12 @@ L["A guide to the key or attunement you still need, ending at the entrance."] = 
 L["Review"] = "Revisar"
 L["Left out: you skipped them"] = "Omitidas: las saltaste tú"
 -- L["%d more chains"] = ""
+-- L["This chain continues in another run"] = ""
+-- L["Pick it up for my next run"] = ""
+-- L["Take it from %s now."] = ""
+-- L["I'm done with this chain"] = ""
+-- L["I'm done with this dungeon"] = ""
+-- L["You can bring it back in the pick-up guide."] = ""
 
 -- UI/DungeonTracker.lua
 L["%d / %d bosses"] = "%d / %d jefes"
@@ -6308,6 +6315,8 @@ L["%s spawns on your map"] = "Puntos de aparición de %s en tu mapa"
 -- L["%s needs a run of %s"] = ""
 -- L["%s needs %d more runs"] = ""
 -- L["%s needs a second run"] = ""
+-- L["%s is done inside %s: run %d of %d."] = ""
+-- L["%s is done inside %s."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Volver a %s"

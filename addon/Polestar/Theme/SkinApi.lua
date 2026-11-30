@@ -75,12 +75,12 @@ I.PAINT_KINDS, I.HOOKS, I.LAYOUT_HOOKS, I.LAYOUTS = PAINT_KINDS, HOOKS, LAYOUT_H
 -- Placing "quests" takes the tracker's head away too (its cards say it).
 HOOKS.trackerPlace, LAYOUT_HOOKS.trackerPlace = true, true
 -- The guide kinds' regions (UI/GuideFrameRegions.lua, docs/skins/reference.md): a kind's row once painted
--- (guideKindRow(row, item, info): info.kind "supply" | "ready" | "skipped" | "runs" | "more" | "boss" | "objective", done,
--- current, way) and its skill or standing meter (guideMeter(meter, info): info.kind "skill" | "rep", frac, seg,
+-- (guideKindRow(row, item, info): info.kind "supply" | "ready" | "skipped" | "runs" | "nextrun" | "more" | "boss" | "objective", done,
+-- current, way, option: a "nextrun" row's "pick" | "done" | "left") and its skill or standing meter (guideMeter(meter, info): info.kind "skill" | "rep", frac, seg,
 -- bar; a paired guide's two skills call it once each, info.pair 1 | 2). A skin or a layout may set them; their parts
 -- are in Theme.GuideParts() (capability "guideParts.kind"). guidePlace is also asked for each region by its id
 -- ("meter", "stretch", "get", "areas", "disenchant", "choice", "shopping", "turnin", "more", "brief", "ready", "skipped", "runs",
--- ...), guideSpace for "bossRow".
+-- "nextrun", ...), guideSpace for "bossRow".
 HOOKS.guideKindRow, HOOKS.guideMeter = true, true
 LAYOUT_HOOKS.guideKindRow, LAYOUT_HOOKS.guideMeter = true, true
 

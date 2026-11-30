@@ -76,7 +76,10 @@
 --       `timed` (Mother's Milk: Ragged John milks the player only while Mother Smolderweb's
 --       poison is on) with its placed event still open is led first, its `how` on the step.
 --       A follow-up's accept whose objectives (or parts) only an instance gives says which
---       ("Emperor Dagran Thaurissan: inside Blackrock Depths."): it needs another run
+--       ("Next run: Emperor Dagran Thaurissan in Blackrock Depths."): it needs another run, and
+--       its step's `nextRun` lists its chain (nextRun below) for the stop's choice to pick it up
+--       for that run or leave the chain out (the "handin" guide kind's region "nextrun",
+--       Core/KindDungeon.lua)
 --   Dungeons.HandIn(key) -> guideId | nil, reason    -- builds, registers and opens it
 --   Dungeons.HandinText(plan) -> text                -- why nothing can be handed in, one line
 --   Dungeons.HandinStale(key, guide) -> bool         -- a quest the plan hands in now that no
@@ -254,8 +257,8 @@ end
 -- Emperor Dagran Thaurissan after The Bearer of Bad News; Hearts of Zeal's
 -- hearts in Scarlet Monastery), or whose ender has no place but inside one
 -- (Necklace Recovery, Take 2's Remains of a Paladin in Uldaman): what, and
--- in which instance, another run ("Emperor Dagran Thaurissan: inside
--- Blackrock Depths."), else nil.
+-- in which instance, another run ("Next run: Emperor Dagran Thaurissan in
+-- Blackrock Depths."), and those instances' keys in the same order; else nil.
 local function runNote(rec, here)
 	local _, inside = Dungeons.WorkLeft(rec, here)
 	local C, of = ns.Codex, {}
@@ -271,7 +274,7 @@ local function runNote(rec, here)
 			end
 		end
 	end
-	local by, order = {}, {}
+	local by, order, keys = {}, {}, {}
 	local function put(key, name)
 		local d = key and Dungeons.Get(key)
 		local where = d and d.name or key
@@ -279,6 +282,7 @@ local function runNote(rec, here)
 		if not by[where] then
 			by[where] = {}
 			order[#order + 1] = where
+			keys[#keys + 1] = key
 		end
 		for _, n in ipairs(by[where]) do if n == name then return end end
 		by[where][#by[where] + 1] = name
@@ -299,8 +303,9 @@ local function runNote(rec, here)
 		end
 	end
 	local lines = {}
-	for i, where in ipairs(order) do lines[i] = format(L["%s: inside %s."], concat(by[where], ", "), where) end
-	return #lines > 0 and concat(lines, " ") or nil
+	for i, where in ipairs(order) do lines[i] = format(L["Next run: %s in %s."], concat(by[where], ", "), where) end
+	if #lines == 0 then return nil end
+	return concat(lines, " "), keys
 end
 
 -- A follow-up the trip accepts but whose turn-in it does not take (HandinFollowUps'
@@ -839,6 +844,37 @@ local function stopsOf(plan, follow)
 	return stops
 end
 
+-- A follow-up offered on the trip that needs a run of `where` (runNote): what the stop's choice says of
+-- its chain (Core/KindDungeon.lua's nextrun). quest, title; dungeon, name: the instance; other: another
+-- dungeon than the trip's `key`; n, xp: the chain from this quest on (Dungeons.RunPlan's chain holding it,
+-- `rp`; else this quest alone); run, of: the run of `where` it is done in, of how many
+-- (Dungeons.ChainRun; else the next run, RunPlan's `runs` after it).
+local function nextRun(rec, where, key, rp)
+	local C, chain, from = ns.Codex, nil, 1
+	local title = ns.Compat.GetQuestTitle(rec.id) or rec.title
+	for _, m in ipairs(rp.more or {}) do
+		for i, id in ipairs(m.quests or {}) do
+			if id == rec.id then chain, from = m, i end
+		end
+		if not chain and m.title == title then chain = m end
+		if chain then break end
+	end
+	local ids = chain and chain.quests or { rec.id }
+	local n, xp = 0, 0
+	for i = from, #ids do
+		local r = ids[i] == rec.id and rec or C.Quest(ids[i])
+		n, xp = n + 1, xp + (tonumber(r and r.xp) or 0)
+	end
+	local run, of = Dungeons.ChainRun(rec.id)
+	if not run then
+		run = where == key and 2 or 1
+		of = run - 1 + (chain and chain.runs or 1)
+	end
+	local d = Dungeons.Get(where)
+	return { quest = rec.id, title = title, dungeon = where, name = d and d.name or where, other = where ~= key or nil,
+		n = n, xp = xp, run = run, of = of }
+end
+
 function Dungeons.HandinGuide(key)
 	local plan, err = Dungeons.HandinPlan(key)
 	if not plan then return nil, err end
@@ -911,7 +947,7 @@ function Dungeons.HandinGuide(key)
 		end
 	end
 	local order = Dungeons.OrderStops(stops, from, nil, "dungeonHandin", key)
-	local steps, lastKey = {}, nil
+	local steps, lastKey, rp = {}, nil, nil
 	for _, i in ipairs(order) do
 		local s = stops[i]
 		-- Stops at the same NPC in a row are one step.
@@ -952,9 +988,17 @@ function Dungeons.HandinGuide(key)
 			-- leaves it "Requires ... first", not a giver who refuses it.
 			local goal = LK().AcceptPre(questGoal("accept", f.rec.id, f.rec.title, s.at), f.rec)
 			goal.minLevel = f.rec.minLevel
-			-- One that needs another run (its objectives inside an instance) says where; else one
-			-- whose turn-in the trip does not take says where it is handed in and what it leads to.
-			local n = runNote(f.rec, here) or farNote(f, here)
+			-- One that needs another run (its objectives inside an instance) says where, and the stop
+			-- offers the choice to take it for that run or leave the chain out (step.nextRun; not for a
+			-- repeatable, the Codex's `repeatable`: no chain); else one whose turn-in the trip does not
+			-- take says where it is handed in and what it leads to.
+			local n, where = runNote(f.rec, here)
+			if where and not f.rec.repeatable then
+				rp = rp or Dungeons.RunPlan(key) or { more = {} }
+				step.nextRun = step.nextRun or {}
+				step.nextRun[#step.nextRun + 1] = nextRun(f.rec, where[1], key, rp)
+			end
+			n = n or farNote(f, here)
 			if n then goal.note = goal.note and (goal.note .. " " .. n) or n end
 			step.goals[#step.goals + 1] = goal
 		end
@@ -975,7 +1019,7 @@ function Dungeons.HandinGuide(key)
 	note(L["Not finished yet: %s"], plan.unfinished)
 	note(L["Turned in inside the dungeon: %s"], plan.inside)
 	note(L["Where it is turned in is not known: %s"], plan.unplaced)
-	return { title = format(L["%s: hand in the quests"], d.name), steps = steps, dungeon = key }
+	return { title = format(L["%s: hand in the quests"], d.name), steps = steps, dungeon = key, kind = "handin" }
 end
 
 -- Why a plan has nothing to hand in, in one line.
