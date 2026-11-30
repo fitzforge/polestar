@@ -6254,6 +6254,7 @@ L["Left out: you skipped them"] = "Пропущено: вы их пропуст�
 -- L["This chain continues in another run"] = ""
 -- L["Pick it up for my next run"] = ""
 -- L["Take it from %s now."] = ""
+-- L["Take it here now."] = ""
 -- L["I'm done with this chain"] = ""
 -- L["I'm done with this dungeon"] = ""
 -- L["You can bring it back in the pick-up guide."] = ""

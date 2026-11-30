@@ -17,7 +17,7 @@
 --       quest (title), its quests after the run (n) and their XP, the runs it needs after this one (of `other`,
 --       another dungeon's name, all of them)
 --   tracker  = Dungeons.Run.Model()
---   nextrun  = { key, npc, open = { chain, ... }, left = { chain, ... }, n, xp, other, covers }   the hand-in
+--   nextrun  = { key, npc, object, open = { chain, ... }, left = { chain, ... }, n, xp, other, covers }   the hand-in
 --       trip's ("handin" kind) stop that offers a quest for another run (its step's nextRun, Dungeons/Handin.lua):
 --       open, the chains not decided yet (neither taken, picked, done nor skipped): the choice to pick the quest up
 --       for that run or leave the chain out; left, those skipped (Engine.SkipQuest: "Left out:" with Unskip it).
@@ -229,16 +229,20 @@ function M.nextrun(view)
 		end
 	end
 	if #open == 0 and #left == 0 then return nil end
-	local covers = {}
+	local covers, object = {}, nil
 	for gi, gv in ipairs(view.goals or {}) do
 		if gv.t == "accept" and gv.quest and cover[gv.quest] then covers[#covers + 1] = gi end
+	end
+	-- A poster or another object gives them (the guide's own goals: the view's carry no giver kind).
+	for _, sg in ipairs(step.goals or {}) do
+		if sg.t == "accept" and sg.quest and cover[sg.quest] and sg.object then object = true end
 	end
 	local n, xp, other = 0, 0, #open > 0
 	for _, c in ipairs(open) do
 		n, xp = n + c.n, xp + c.xp
 		if not c.other then other = false end
 	end
-	return { key = g.dungeon, npc = step.title, open = open, left = left, n = n, xp = xp, other = other or nil, covers = covers,
+	return { key = g.dungeon, npc = step.title, object = object, open = open, left = left, n = n, xp = xp, other = other or nil, covers = covers,
 		header = true }
 end
 

@@ -319,6 +319,35 @@ ns.UI.GuideFrame.Part(function(GF)
 		return l
 	end
 	local function byXp(a, b) return (a.xp or 0) > (b.xp or 0) end
+	-- A chain's line that would leave one word alone on its second line ("“The Princess's Surprise” needs a
+	-- second / run"), or that does not fit compact's one line, keeps its words and cuts its title instead
+	-- ("“The Princess's Surp…” needs a second run"); its tooltip has it whole. A line that needs its two lines
+	-- for more than one word keeps them.
+	local CHAR = "[%z\1-\127\194-\244][\128-\191]*"
+	local function chainText(c, title)
+		return col("textDim", (ns.KindDungeon.RunLine(c, col("quest", ns.Quoted(title) or title))))
+	end
+	local function plain(s) return (s:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
+	local function fitTitle(l, tw)
+		local c = l.psChain
+		if not c then return end
+		local fs, room = l.Text, tw - 1
+		local full = chainText(c, c.title or "")
+		if W.TextWidth(fs, full) <= room then return end
+		if l.psMax ~= 1 then
+			local head = plain(full):match("^(.*)%s%S+$")
+			if not head or W.TextWidth(fs, head) > room then fs:SetText(full); return end
+		end
+		local chars = {}
+		for ch in (c.title or ""):gmatch(CHAR) do chars[#chars + 1] = ch end
+		local lo, hi, best = 4, #chars - 1, nil
+		while lo <= hi do
+			local mid = floor((lo + hi) / 2)
+			local t = chainText(c, table.concat(chars, "", 1, mid):gsub("%s+$", "") .. "\226\128\166")
+			if W.TextWidth(fs, t) <= room then best, lo = t, mid + 1 else hi = mid - 1 end
+		end
+		fs:SetText(best or full)
+	end
 	GF.RegisterRegion("runs", {
 		build = function(parent)
 			local f = CreateFrame("Frame", nil, parent)
@@ -358,7 +387,8 @@ ns.UI.GuideFrame.Part(function(GF)
 				l.Text:SetText(col("textDim", text))
 				l.Text:SetMaxLines(lines)
 				l.Fig:SetText(cf or "")
-				-- The whole line (cut at two lines in a narrow window or a long translation), then its quests and XP.
+				l.psChain, l.psMax = c, lines
+				-- The whole line (its title cut to keep it on one line, or the line cut at two), then its quests and XP.
 				l.psTip = { title = quoted(c), lines = { (KD.RunLine(c, quoted(c))), KD.RunFacts(c) } }
 			end
 			local n = shown
@@ -376,7 +406,7 @@ ns.UI.GuideFrame.Part(function(GF)
 				l.Text:SetText(col("textMuted", more))
 				l.Text:SetMaxLines(1)
 				l.Fig:SetText(KD.RunFig(xp) or "")
-				l.psTip = { title = more, lines = tip }
+				l.psTip, l.psChain = { title = more, lines = tip }, nil
 			end
 			f.psLines = n
 			for i = n + 1, #f.Lines do f.Lines[i]:Hide() end
@@ -405,6 +435,7 @@ ns.UI.GuideFrame.Part(function(GF)
 				l.Text:ClearAllPoints()
 				l.Text:SetPoint("TOPLEFT", l, "TOPLEFT", TEXT_X, 0)
 				l.Text:SetWidth(max(20, width - TEXT_X - PAD - fw))
+				fitTitle(l, max(20, width - TEXT_X - PAD - fw))
 				local lh = floor(l.Text:GetStringHeight() + 0.5)
 				l:SetHeight(lh)
 				l:Show()
@@ -488,7 +519,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			p.Text:SetText(L["Pick it up for my next run"])
 			p.Sub:SetText(open and KD.RunFacts(m) or "")
 			p.psSub = not compact
-			p.psTip, p.psTipLines = format(L["Take it from %s now."], col("npc", m.npc or "")), nil
+			-- A poster or another object gives it: "here" (the stop's header names it already).
+			p.psTip, p.psTipLines = m.object and L["Take it here now."] or format(L["Take it from %s now."], col("npc", m.npc or "")), nil
 			p.psPadLabel = L["Pick it up for my next run"]
 			glyph(d, "skip", "textMuted")
 			local doneLabel = m.other and L["I'm done with this chain"] or L["I'm done with this dungeon"]
