@@ -40,7 +40,6 @@ module.exports = {
 	guide: { id: 'forever/horde/40-50/01-stranglethorn-vale' },
 	settings: { 'behavior.offerClassQuests': false },
 	window: [1440, 690],
-	stubs: skins.stubs,
 	art: skins.art,
 	capture: ['PolestarGuideFrame'],
 	shots,

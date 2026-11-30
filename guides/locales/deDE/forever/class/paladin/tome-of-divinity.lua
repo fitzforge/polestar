@@ -47,7 +47,7 @@ return {
 	-- Step 8: Henze Faulk
 	-- {npc:6172} Henze Faulk · {area:56} Heroes' Vigil · {area:86} Stone Cairn Lake · {item:6866} Symbol of Life · {spell:116} Frostbolt
 	-- plural, as words: Defias Rogue Wizards = {npc:474} Defias Rogue Wizard
-	["{npc:6172} lies dead on {area:56}, the island in {area:86} in eastern Elwynn, on top of one of the mounds around the stone circle. Target his body and use the {item:6866} to raise him, then speak to him. If another paladin just raised him, his body is back within about three minutes. The Defias Rogue Wizards on the island (level 9-10) cast {spell:116} from far off: they stand apart, so pull one at a time."] = "{npc:6172} liegt tot auf {area:56}, der Insel in {area:86} im östlichen Elwynn, oben auf einem der Hügel rund um den Steinkreis. Wähle seinen Leichnam als Ziel und belebe ihn mit {item:6866} wieder, sprich dann mit ihm. Wenn ihn gerade ein anderer Paladin wiederbelebt hat, ist sein Leichnam nach etwa drei Minuten wieder da. Die Defias Rogue Wizards auf der Insel (Stufe 9-10) wirken {spell:116} aus großer Entfernung: Sie stehen verstreut, also zieh einen nach dem anderen.",
+	["{npc:6172} lies dead on {area:56}, the island in {area:86} in eastern Elwynn, on top of one of the mounds around the stone circle. Target his body and use the {item:6866} to raise him, then speak to him. If another paladin just raised him, his body is back within about three minutes. The Defias Rogue Wizards on the island (level 9-10) cast {spell:116} from far off: they stand apart, so pull one at a time."] = "{npc:6172} liegt tot auf {area:56}, der Insel in {area:86} im östlichen Elwynn, oben auf einem der Hügel rund um den Steinkreis. Wähle seinen Leichnam als Ziel und belebe ihn mit {item:6866} wieder, sprich dann mit ihm. Wenn ihn gerade ein anderer Paladin wiederbelebt hat, ist sein Leichnam nach etwa drei Minuten wieder da. Die abtrünnigen Hexer der Defias auf der Insel (Stufe 9-10) wirken {spell:116} aus großer Entfernung: Sie stehen verstreut, also zieh einen nach dem anderen.",
 	-- {item:6866} Symbol of Life · {npc:6172} Henze Faulk
 	["{item:6866} on {npc:6172}'s body"] = "{item:6866} auf den Leichnam von {npc:6172}",
 
@@ -56,7 +56,7 @@ return {
 	["The {item:6846}"] = "{item:6846}",
 	-- {npc:6172} Henze Faulk · {item:6846} Defias Script
 	-- plural, as words: Defias Rogue Wizards = {npc:474} Defias Rogue Wizard
-	["The Defias Rogue Wizards around the big stone tablet east of {npc:6172} carry the {item:6846}: about one kill in two drops it, but some players need many kills. They respawn in three minutes."] = "Die Defias Rogue Wizards bei der großen Steintafel östlich von {npc:6172} tragen {item:6846}: Etwa jeder zweite Kill lässt es fallen, aber manche Spieler brauchen viele Kills. Sie respawnen nach drei Minuten.",
+	["The Defias Rogue Wizards around the big stone tablet east of {npc:6172} carry the {item:6846}: about one kill in two drops it, but some players need many kills. They respawn in three minutes."] = "Die abtrünnigen Hexer der Defias bei der großen Steintafel östlich von {npc:6172} tragen {item:6846}: Etwa jeder zweite Kill lässt es fallen, aber manche Spieler brauchen viele Kills. Sie respawnen nach drei Minuten.",
 	-- {item:6846} Defias Script
 	-- plural, as words: Defias Rogue Wizards = {npc:474} Defias Rogue Wizard
 	["{item:6846}: Defias Rogue Wizards"] = "{item:6846}: Abtrünnige Hexer der Defias",
@@ -78,7 +78,7 @@ return {
 	-- Step 15: John Turner
 	-- {npc:6175} John Turner · {item:2589} Linen Cloth · {zone:1432} Loch Modan
 	-- plural, as words: Dark Iron Ambushers = {npc:1981} Dark Iron Ambusher
-	["{npc:6175} walks the outer ring of the Commons, past the front gate, the bank and the Auction House. He wants 10 {item:2589}: humanoids drop it (in {zone:1432} the Dark Iron Ambushers, Tunnel Rat kobolds and Stonesplinter troggs about two kills in five), or buy it at the Auction House on his ring."] = "{npc:6175} geht auf dem äußeren Ring der Commons entlang, am Haupttor, der Bank und dem Auktionshaus vorbei. Er will 10 {item:2589}: Humanoide lassen es fallen (in {zone:1432} die Dark Iron Ambushers, Tunnel-Rat-Kobolde und Stonesplinter-Troggs in etwa zwei von fünf Kills), oder kaufe es im Auktionshaus auf seinem Ring.",
+	["{npc:6175} walks the outer ring of the Commons, past the front gate, the bank and the Auction House. He wants 10 {item:2589}: humanoids drop it (in {zone:1432} the Dark Iron Ambushers, Tunnel Rat kobolds and Stonesplinter troggs about two kills in five), or buy it at the Auction House on his ring."] = "{npc:6175} geht auf dem äußeren Ring der Commons entlang, am Haupttor, der Bank und dem Auktionshaus vorbei. Er will 10 {item:2589}: Humanoide lassen es fallen (in {zone:1432} die Wegelagerer der Dunkeleisenzwerge, Tunnel-Rat-Kobolde und Stonesplinter-Troggs in etwa zwei von fünf Kills), oder kaufe es im Auktionshaus auf seinem Ring.",
 
 	-- Step 16: The Symbol of Life
 	-- {object:32386} Hall of Mysteries (no name in this language: may be words) · {npc:6179} Tiza Battleforge · {item:6866} Symbol of Life · {npc:6178} Muiredon Battleforge · {npc:6177} Narm Faulk
@@ -94,7 +94,7 @@ return {
 	-- {item:6847} Dark Iron Script
 	["The {item:6847}"] = "{item:6847}",
 	-- {item:6847} Dark Iron Script
-	["The Dark Iron Spies (level 9-11, twelve of them) sneak around the little house below the lake, just south of Narm; you see them from his hill. About one kill in two drops the {item:6847}. They run for help at low health: finish them or step back. They respawn in three minutes."] = "Die Dark Iron Spies (Stufe 9-11, zwölf an der Zahl) schleichen um das kleine Haus unterhalb des Sees, südlich von Narm; du siehst sie von seinem Hügel aus. Etwa jeder zweite Kill lässt {item:6847} fallen. Sie rufen bei wenig Leben um Hilfe: Erledige sie oder tritt zurück. Sie respawnen nach drei Minuten.",
+	["The Dark Iron Spies (level 9-11, twelve of them) sneak around the little house below the lake, just south of Narm; you see them from his hill. About one kill in two drops the {item:6847}. They run for help at low health: finish them or step back. They respawn in three minutes."] = "Die Spione der Dunkeleisenzwerge (Stufe 9-11, zwölf an der Zahl) schleichen um das kleine Haus unterhalb des Sees, südlich von Narm; du siehst sie von seinem Hügel aus. Etwa jeder zweite Kill lässt {item:6847} fallen. Sie rufen bei wenig Leben um Hilfe: Erledige sie oder tritt zurück. Sie respawnen nach drei Minuten.",
 	-- {item:6847} Dark Iron Script
 	["{item:6847}: Dark Iron Spies"] = "{item:6847}: Spione der Dunkeleisenzwerge",
 

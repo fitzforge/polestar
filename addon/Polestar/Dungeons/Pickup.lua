@@ -10,9 +10,17 @@
 --       (Dungeons.OFFER_MARGIN) waits for its level less one, as `later`;
 --       without it (the pick-up guide, however it is opened) every quest the
 --       game gives now or by the dungeon's lowest level.
---       plan = { dungeon, take = { { quest, rec, giver, pre = { rec, ... } } }, carried = { quest, ... }, fetch = { { quest, rec, giver, fetch = true } },
+--       plan = { dungeon, take = { { quest, rec, giver, pre = { rec, ... }, way } }, carried = { quest, ... }, fetch = { { quest, rec, giver, fetch = true } },
 --         done = n, later = n, waiting = { { quest, level, needs = rec | nil } }, closedBy = { [questId] = { questId } },
+--         skipped = { { quest, by } }: quests left out because the player skipped them (`by`: the quest id they
+--         skipped, the quest itself or one of its chain: Engine.SkipQuest), none of them in `take`,
 --         breadcrumbs = { { id, targets = { questId }, detour = seconds | nil, far, sea, taken } } | nil }
+--       way: { to, from, item, saves } when the quest's reward is the item a walk-in portal into the entrance's
+--       zone asks for (Gnomer-gooooone!'s Goblin Transponder: Scooty's pad from Booty Bay to Gnomeregan, #2156);
+--       the guide then does it whole (accept, objectives, turn-in) after its prerequisites, before the way
+--       in, so the route in takes the pad; its accept says "Get the <item> for the pad to <to>", and its
+--       prerequisites' "Unlocks a teleport to <to> from <from>" (not "Needed for"), with "Saves about N min."
+--       when the pad saves 3 minutes or more on the way from where the player stands (`saves`, seconds).
 --       take: quests that apply (faction, race, class), not done, not in the log,
 --       not closed for good (one of the page's `closedBy` done or in the log:
 --       a breadcrumb whose quest is taken, as Klockmort's Essentials once
@@ -72,7 +80,9 @@
 --       Engine passes it once taken on the way.
 --   Dungeons.OfferLevel(pq, rec) -> level   -- the level the heads-up offers page quest pq from
 --   Dungeons.PreDone(rec) -> bool   -- every prerequisite of Codex quest rec done (all of `pre`, one of `preAny`)
---   Dungeons.PickupGuide(key) -> def | nil, reason   -- "nothing" when there is nothing to take or fetch;
+--   Dungeons.PickupGuide(key) -> def | nil, reason   -- "nothing" when there is nothing to take or fetch, no quest
+--       left out because the player skipped it (the window lists those: plan.skipped) and no key or attunement
+--       missing (Dungeons.KeySteps: its steps, the attunement guide's, come before the way in: the last step);
 --       every quest the game gives now: a player who opens it chose the run, so
 --       a quest two levels up comes along (Fitz, #3063: Corruption of Earth and
 --       Seed at 49, which the heads-up's rule held back to 50)
@@ -85,6 +95,36 @@
 --       a prerequisite's line: "Needed for “A”, “B”." (a breadcrumb:
 --       "Leads to “A”."), the quests ({ title }, ...) it comes before, then
 --       `note`; `note` unchanged when there are none.
+--   Dungeons.OutsideWork(plan) -> { { quest, title, rec, goals, take, optional, chain = { n, of }, opens, note } }
+--       what is done out in the world before the way in (#4379), in the plan's order:
+--       for each take, the quests of its chain open now (its `pre` none of the others
+--       wait on: chain = their place in the chain's line, Lookup.ChainProgress, the page
+--       quest not counted; opens: the take's quest id; goals: the quest's whole step), then
+--       for each take and each carried quest not ready to hand in, its work left out in
+--       the world (Dungeons.WorkLeft's goals; an item collected at its giver is that
+--       stop's, #4042); note: the quest's Codex `how` (how it is done beyond its rows:
+--       the Amulet of Spirits on each Khan's spirit), the step's note. optional: none of its places in the
+--       entrance's zone and the trip there from the entrance and back over
+--       PICKUP_DETOUR minutes (each goal carries `optional` then). The pick-up guide
+--       makes each page quest's work a step of its own, after its accept, on the
+--       planned route before the way in.
+--   Dungeons.WorkLeft(rec, here) -> goals, inside, other
+--       a quest's open objectives (the log's lines; all of them when it is not in the
+--       log): goals, those done only out in the world, as Lookup's goals nearest
+--       `here` (an NPC or object placed outside every instance, an item no source
+--       inside any instance gives; a quest given or turned in inside a dungeon too:
+--       The Love Potion's Mistress Nagmara); an item placed nowhere but made from
+--       parts: a collect of each part the world gives and the bags lack, the parts from
+--       sources that need nothing first before those a friendly NPC gives (the Amulet
+--       of Spirits, then the three Khans' spirits it is used on); inside: the names of
+--       those whose every source is in an instance (the fourth and fifth Khans' gems);
+--       other: the names of the rest (sources inside and out, a vendor or a craft only,
+--       no place). An item a craft or a vendor gives too counts a drop out in the world
+--       only at MIN_DROP percent or more (Glacial Cloak's Bolt of Runecloth at 0.24%: none).
+--   Dungeons.RunPlan(key[, plan]) -> { key, one = { n, xp }, more = { { title, quest, quests, xp, dungeon } } } | nil
+--       what one run does and the chains it opens out in the world that need an
+--       instance again (The Fate of the Kingdom after Blackrock Depths), counted as
+--       ChainRun counts the hand-in trip's choice. See its definition.
 --   Dungeons.MarkOpens(step, quest, opens, breadcrumb)
 --       puts OpensNote's line on the step's accept of `quest` (else its first
 --       goal) as that goal's note, before the goal's own: the guide window
@@ -120,7 +160,8 @@
 --       (Dungeons.DropPoint)
 --   Dungeons.Giver(pq, from, rec?) -> point | nil
 --       a page quest's giver for this character: nil when an item starts it
---       or it starts inside. The page keeps one giver; a quest several NPCs
+--       (not one no source gives, on a quest an NPC or object also starts:
+--       Warlord's Command) or it starts inside. The page keeps one giver; a quest several NPCs
 --       give (Tabetha's Task: the mage trainers of both sides) goes to the
 --       one of the character's side nearest `from` (Lookup.QuestEnd), never
 --       to one of the other side; the page's place when it is the only one.
@@ -181,6 +222,11 @@ local MIN_DROP = 25 -- percent: a rarer drop (or one of no known chance) is left
 local SAME_SPOT = 10 -- seconds of travel: closer than this, a spawn on the entrance's zone is the one
 -- The heads-up offers a quest from this many levels below its quest level.
 Dungeons.OFFER_MARGIN = 1
+-- A quest whose giver puts more than this many minutes on the way to the
+-- entrance is optional work (Dungeons.OutsideWork). Ten minutes is about one
+-- flight or a long walk across a zone and back: a quest worth a trip like
+-- that is worth its own errand, not a stop on the way in.
+Dungeons.PICKUP_DETOUR = 10
 
 local function LK() return ns.Lookup end
 
@@ -215,13 +261,35 @@ local function sideOK(pt, p)
 	return not npc or LK().SideOK(npc.faction, p)
 end
 
+-- The item that starts a quest, in our data: a Codex start's item (`st`), or the page's startItem with its
+-- `start` (`pq`). One no source gives (nothing drops, holds or sells it) on a quest an NPC or object also
+-- starts is not one: that NPC gives the quest. Warlord's Command is given by Warlord Goretooth in Kargath
+-- once Blood and Thunder is handed in, and the data also names Warlord Goretooth's Command, an item nothing
+-- gives; read as an item start, the pick-up guide never took it and the hand-in trip sent players back into
+-- Blackrock Spire for it.
+local function sourced(id)
+	local it = id and ns.Codex and ns.Codex.Item(id)
+	return type(it) == "table" and type(it.sources) == "table" and #it.sources > 0
+end
+local function codexStartItem(st)
+	local id = st and st.item and st.item[1]
+	if id and (#(st.npc or {}) + #(st.object or {})) > 0 and not sourced(id) then return nil end
+	return id
+end
+local function pageStartItem(pq)
+	local id = type(pq.startItem) == "table" and pq.startItem.id or nil
+	local s = pq.start
+	if id and s and (s.kind == "npc" or s.kind == "object") and s.id and not sourced(id) then return nil end
+	return id
+end
+
 function Dungeons.Giver(pq, from, rec)
 	local s = pq.start
-	if pq.startItem or pq.inside or (s and (s.kind == "item" or s.inside)) then return nil end
+	if pageStartItem(pq) or pq.inside or (s and (s.kind == "item" or s.inside)) then return nil end
 	local Lk = LK()
 	rec = rec or (ns.Codex and ns.Codex.Quest(pq.id))
 	local st = rec and rec.start
-	if st and st.item and st.item[1] then return nil end
+	if codexStartItem(st) then return nil end
 	local p = Lk.PlayerInfo()
 	local page = s and (s.kind == "npc" or s.kind == "object") and s.id and located(s) and sideOK(s, p)
 		and { kind = s.kind, id = s.id, name = s.name, map = s.map, x = s.x, y = s.y, f = s.f } or nil
@@ -250,11 +318,11 @@ end
 
 -- The item that starts a page quest -> item id | nil.
 local function startItemOf(pq, rec)
-	if type(pq.startItem) == "table" and pq.startItem.id then return pq.startItem.id end
+	local own = pageStartItem(pq)
+	if own then return own end
 	local s = pq.start
 	if s and s.kind == "item" and s.id then return s.id end
-	local st = rec and rec.start
-	return st and st.item and st.item[1] or nil
+	return codexStartItem(rec and rec.start)
 end
 
 local function byChance(a, b) return (a.chance or 0) > (b.chance or 0) end
@@ -363,12 +431,59 @@ local function errand(r, from, p)
 		return false
 	end
 	local st = r.start
-	if not st or (st.item and st.item[1]) then return false end
+	if not st or codexStartItem(st) then return false end
 	local Lk = LK()
 	local g = Lk.QuestEnd(st, from, p)
 	if not (g and g.spawn and not g.hostile) then return false end
 	local e = Lk.QuestEnd(r["end"], g.spawn, p)
 	return (e and e.spawn and not e.hostile) and true or false
+end
+
+-- Whether a chain quest of this page is done on the way, before the way in, like an errand: every one of
+-- its objectives can be done out in the world (an NPC or object placed outside every instance, an item a
+-- mob or object placed out there gives, whatever the run gives too), it is given and turned in outside by
+-- an NPC or object this character may use, on the entrance's map or within PICKUP_DETOUR minutes of it
+-- there and back (`e`), and the NPC it is turned in to gives `nextRec`, the next quest of the chain (the
+-- caller checks that one needs the instance). Gnogaine's phial is filled on the Irradiated Invaders at
+-- Gnomeregan's door and handed in to Ozzie Togglevolt in Kharanos, who then gives The Only Cure is More
+-- Green Glow, whose fallout only the instance gives: done the other way round (Gnogaine left to the run),
+-- the follow-up took a second run. Uldaman's Necklace Recovery is handed in in Orgrimmar: too far.
+local function placedOut(x) return x and not x.instance and type(x.spawns) == "table" and #x.spawns > 0 end
+local function outsideFirst(r, nextRec, from, p, e)
+	local objs = r.objectives or {}
+	if #objs == 0 or not nextRec then return false end
+	local C = ns.Codex
+	for _, o in ipairs(objs) do
+		local ok = false
+		if (o.type == "kill" or o.type == "talk") and o.id then ok = placedOut(C.Npc(o.id))
+		elseif o.type == "object" and o.id then ok = placedOut(C.Object(o.id))
+		elseif o.type == "item" and o.id then
+			local it = C.Item(o.id)
+			for _, src in ipairs(it and it.sources or {}) do
+				local x = (src.type == "drop" and src.npc and C.Npc(src.npc)) or (src.type == "object" and src.object and C.Object(src.object)) or nil
+				if not src.instance and placedOut(x) then ok = true end
+			end
+		end
+		if not ok then return false end
+	end
+	local ends, starts = r["end"] or {}, nextRec.start or {}
+	local same = false
+	for _, kind in ipairs({ "npc", "object" }) do
+		for _, a in ipairs(ends[kind] or {}) do
+			for _, b in ipairs(starts[kind] or {}) do if a == b then same = true end end
+		end
+	end
+	if not same then return false end
+	local Lk = LK()
+	local g = Lk.QuestEnd(r.start, from, p)
+	if not (g and g.spawn and not g.hostile) then return false end
+	local en = Lk.QuestEnd(ends, g.spawn, p)
+	if not (en and en.spawn and not en.hostile) then return false end
+	if not (e and e.map and e.x and e.y) then return false end
+	if en.spawn.map == e.map then return true end
+	local there = { map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil }
+	local a, b = Lk.Travel(there, en.spawn), Lk.Travel(en.spawn, there)
+	return a ~= nil and b ~= nil and a + b <= Dungeons.PICKUP_DETOUR * 60
 end
 
 -- Whether the pick-up guide can start chain quest r out here, as its step
@@ -452,7 +567,12 @@ local function ledSide(key, pq)
 		if s == "AH" or (side and s and s ~= side) then side = false end
 		if side ~= false and s then side = s end
 	end
-	for _, id in ipairs(type(pq.closedBy) == "table" and pq.closedBy or {}) do by(id) end
+	-- Only the page's own quests: `closedBy` also names quests exclusive with
+	-- it elsewhere, which say nothing of its side (Tabetha's Task, closed once
+	-- the Horde's Stinglasher is taken, #4508, is still the Alliance's too).
+	for _, id in ipairs(type(pq.closedBy) == "table" and pq.closedBy or {}) do
+		if Dungeons.Quest(key, id) then by(id) end
+	end
 	for _, q in ipairs(Dungeons.Quests(key)) do
 		for _, id in ipairs(q.chain or {}) do
 			if id == pq.id then by(q.id) end
@@ -610,7 +730,9 @@ end
 -- besides Castpipe's Task: A Troubled Spirit (Orgrimmar to Stonard, 185 s),
 -- Tran'rek from the Undercity (Booty Bay to Gadgetzan, 243 s). 150 s sits
 -- between.
-local DETOUR = 300
+-- The hand-in guide holds a follow-up's turn-in to the same limit (Dungeons/Handin.lua).
+Dungeons.DETOUR = 300
+local DETOUR = Dungeons.DETOUR
 local NEAR = 150
 
 local function continentOf(pt)
@@ -812,6 +934,36 @@ local function moneyOnly(pq, rec)
 	return true
 end
 
+-- The walk-in portal into the entrance's zone that page quest pq's reward lets the player take (a portal of
+-- Nav/Travel.lua's that asks for an item): Gnomer-gooooone!'s Goblin Transponder opens Scooty's pad from Booty
+-- Bay to Gnomeregan's Train Depot for the Horde (#2156). The pick-up guide then does that quest whole, its
+-- turn-in too, before the trip, so the route in takes the pad. `saves`: the seconds the pad saves on the way
+-- from `from` to the entrance (the way without it, less the way to the pad, its ride and the way on), when
+-- that is WAY_SAVES or more. -> { to, from, item, saves } (names, seconds | nil) | nil
+local WAY_SAVES = 180
+local function wayPortal(pq, d, from)
+	local e = d and d.entrance
+	local items = type(pq.rewards) == "table" and pq.rewards.items
+	local T = ns.Nav and ns.Nav.travel
+	if not (located(e) and type(items) == "table" and T and ns.Nav.GetTravelData) then return nil end
+	for _, t in ipairs(ns.Nav.GetTravelData().portals or {}) do
+		if t.item and t.b and t.b.map == e.map then
+			for _, it in ipairs(items) do
+				if it.id == t.item and not it.choice then
+					local saves
+					local travel = LK().Travel
+					local there = { map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil }
+					local direct = from and travel(from, there)
+					local to, on = direct and travel(from, t.a), direct and travel(t.b, there)
+					if to and on and direct - (to + (t.seconds or 5) + on) >= WAY_SAVES then saves = direct - (to + (t.seconds or 5) + on) end
+					return { to = T.PlaceName(t.b) or t.name, from = T.PlaceName(t.a) or "", item = it.name or "", saves = saves }
+				end
+			end
+		end
+	end
+	return nil
+end
+
 -- The items quest record `rec` asks for that an object at giver point g
 -- gives (Lookup.QuestStep's collect goals from an object, within AT_GIVER
 -- yards of the giver): Blueleaf Tubers' crate, owner's manual and command
@@ -851,7 +1003,7 @@ function Dungeons.PickupPlan(key, offer)
 	local quests = Dungeons.Quests(key)
 	local onPage = {}
 	for _, q in ipairs(quests) do onPage[q.id] = true end
-	local plan = { dungeon = d, take = {}, carried = {}, done = 0, later = 0, waiting = {}, closedBy = {} }
+	local plan = { dungeon = d, take = {}, carried = {}, done = 0, later = 0, waiting = {}, closedBy = {}, skipped = {} }
 	local function wait(pq, level, needs)
 		plan.later = plan.later + 1
 		plan.waiting[#plan.waiting + 1] = { quest = pq, level = level, needs = needs }
@@ -877,8 +1029,22 @@ function Dungeons.PickupPlan(key, offer)
 		end
 		return false
 	end
+	-- The quest the player skipped (Engine.SkipQuest) that this one comes after: itself, or a quest of its chain
+	-- (the start of it: its follow-ups go with it). Only the player's own skips count, not a step the route
+	-- passed. nil without any skip (no chain is read then), and for a skipped quest since done.
+	local skips = ns.CharState().skippedQuests
+	local function skippedBy(pq, rec)
+		if type(skips) ~= "table" or not next(skips) then return nil end
+		if skips[pq.id] == true then return pq.id end
+		if not rec then return nil end
+		for _, r in ipairs(Lk.QuestChain(pq.id, p, clashes)) do
+			if skips[r.id] == true and not done(r.id) then return r.id end
+		end
+		return nil
+	end
 	for _, pq in ipairs(quests) do
 		local rec = C.Quest(pq.id)
+		local by = not (done(pq.id) or inLog(pq.id)) and skippedBy(pq, rec) or nil
 		if not notYours(key, pq, rec, p) then
 			if done(pq.id) then
 				plan.done = plan.done + 1
@@ -893,6 +1059,10 @@ function Dungeons.PickupPlan(key, offer)
 				-- Handed in at one talk and never in the log (Pozzik's
 				-- Indurium Ore, #2241): nothing to pick up; the hand-in
 				-- guide hands it in once the bags hold what it asks.
+			elseif by then
+				-- One the player skipped, or whose chain they skipped: left out of the plan, listed (the window
+				-- says so and brings it back).
+				plan.skipped[#plan.skipped + 1] = { quest = pq, by = by }
 			elseif ((rec and rec.minLevel) or pq.minLevel or 1) > reach then
 				-- One that starts inside (no giver out here, no drop outside)
 				-- never comes to the pick-up guide: it does not wait for it.
@@ -912,9 +1082,11 @@ function Dungeons.PickupPlan(key, offer)
 						local r = chain[i]
 						-- A follow-up of another quest here is taken after the
 						-- run, unless it is an errand (or a delivery of an item
-						-- that drops outside) done on the way; a prerequisite
-						-- this character can never take blocks it.
-						if (onPage[r.id] and not (errand(r, from, p) or dropErrand(key, r, from, p))) or NOT_YOURS[Lk.QuestBlock(r, p)] then ok = false end
+						-- that drops outside, or one done out in the world at the
+						-- NPC who gives the next: outsideFirst) done on the way; a
+						-- prerequisite this character can never take blocks it.
+						local outFirst = chain[i + 1] and insideOnly(chain[i + 1]) and outsideFirst(r, chain[i + 1], from, p, d.entrance)
+						if (onPage[r.id] and not (errand(r, from, p) or dropErrand(key, r, from, p) or outFirst)) or NOT_YOURS[Lk.QuestBlock(r, p)] then ok = false end
 						-- One it is too low for, now and by the dungeon's
 						-- lowest level, puts it off as its own level would: Fury
 						-- in the Depths (22) waits on The Dark Iron War (25), #1076.
@@ -957,7 +1129,7 @@ function Dungeons.PickupPlan(key, offer)
 					wait(pq, max(waitOn.minLevel, (rec and rec.minLevel) or pq.minLevel or 1), waitOn)
 				elseif ok then
 					pre = withBreadcrumbs(pq, rec, pre, onPage, from, p, plan.closedBy)
-					plan.take[#plan.take + 1] = { quest = pq, rec = rec, giver = giver, pre = pre }
+					plan.take[#plan.take + 1] = { quest = pq, rec = rec, giver = giver, pre = pre, way = rec and wayPortal(pq, d, from) or nil }
 					chosen[pq.id] = true
 					for _, r in ipairs(pre) do chosen[r.id] = true end
 				end
@@ -1445,6 +1617,657 @@ function Dungeons.PlanStops(stops, from, finish, travel, opts)
 	return near, cost(near)
 end
 
+---------------------------------------------------------------------------
+-- The work out in the world before the way in (#4379)
+---------------------------------------------------------------------------
+
+-- A Codex NPC or object placed outside every instance.
+local function placedOutside(x) return type(x) == "table" and not x.instance and type(x.spawns) == "table" and #x.spawns > 0 end
+
+-- Whether an item is also made or sold (a craft or a vendor gives it): then a
+-- drop out in the world is a place to send the player only when it gives the
+-- item MIN_DROP percent of the time or more (or of no known chance). Glacial
+-- Cloak's Bolt of Runecloth, a tailor's craft, drops from Shore Striders 0.24%
+-- of the time; a farm there is no step. An item only drops give keeps every
+-- drop (Collecting Memories' Miners' Union Card, 13%).
+local function madeOrSold(it)
+	for _, src in ipairs(it and it.sources or {}) do
+		if src.type == "craft" or src.type == "vendor" then return true end
+	end
+	return false
+end
+local function worthIt(src, made) return not made or src.chance == nil or src.chance >= MIN_DROP end
+
+-- An item's sources -> within, outside: one in an instance (the source's or
+-- its NPC's or object's `instance`), one placed out in the world (worthIt).
+-- Vendors and crafts are neither: nothing places them.
+local function itemPlaces(itemId)
+	local C = ns.Codex
+	local it = C.Item(itemId)
+	local made = madeOrSold(it)
+	local within, outside = false, false
+	for _, src in ipairs(it and it.sources or {}) do
+		local x = (src.type == "drop" and src.npc and C.Npc(src.npc)) or (src.type == "object" and src.object and C.Object(src.object)) or nil
+		if (src.type == "drop" or src.type == "object") and (src.instance or (x and x.instance)) then
+			within = true
+		elseif placedOutside(x) and worthIt(src, made) then
+			outside = true
+		end
+	end
+	return within, outside
+end
+
+-- Whether a Codex objective can be done only out in the world: its NPC or
+-- object placed outside every instance, its item dropped or held only
+-- there. One the run gives too (an item dropped inside as well) is left to
+-- the run.
+local function outsideOnly(o)
+	local C = ns.Codex
+	if (o.type == "kill" or o.type == "talk") and o.id then return placedOutside(C.Npc(o.id)) end
+	if o.type == "object" and o.id then return placedOutside(C.Object(o.id)) end
+	if o.type == "item" and o.id then
+		local within, outside = itemPlaces(o.id)
+		return outside and not within
+	end
+	return false
+end
+
+-- A part an objective's item is made from (the Codex's madeFrom) that only
+-- the world gives -> an untied collect goal at its source's spawn nearest
+-- `here` (the Engine counts it in the bags), and whether that source is one
+-- of the character's side (a friendly NPC gives the part only once something
+-- is done to it first: the Khans' spirits fight, and drop their gems, once
+-- the Amulet of Spirits is used on them), or nil. A friendly source is the
+-- one named: the player walks up to the spirit, not to the Khan it becomes.
+local function partGoal(itemId, here)
+	local C, Lk = ns.Codex, LK()
+	local within, outside = itemPlaces(itemId)
+	if within or not outside then return nil end
+	local it = C.Item(itemId)
+	local made = madeOrSold(it)
+	local p = Lk.PlayerInfo()
+	local best, bestT, bestSrc, bestFriendly
+	for _, src in ipairs(it.sources or {}) do
+		local x = (src.type == "drop" and src.npc and C.Npc(src.npc)) or (src.type == "object" and src.object and C.Object(src.object)) or nil
+		if placedOutside(x) and worthIt(src, made) then
+			local s, t = Lk.Nearest(x.spawns, here)
+			local friendly = src.npc and type(x.faction) == "string" and x.faction ~= "" and Lk.SideOK(x.faction, p) and true or false
+			-- A spawn on the way in's own map before one the data has on another map of the same place (a
+			-- continent's: the Khans' spirits).
+			local nearer = s and (not best or (here and s.map == here.map and best.map ~= here.map)
+				or ((not here or (s.map == here.map) == (best.map == here.map)) and t and (not bestT or t < bestT)))
+			local better = s and (not best or (friendly and not bestFriendly) or (friendly == bestFriendly and nearer))
+			if better then best, bestT, bestSrc, bestFriendly = s, t, { src = src, rec = x }, friendly end
+		end
+	end
+	if not best then return nil end
+	local g = { t = "collect", item = itemId, itemName = (C.Name and C.Name("item", itemId)) or nil, count = 1,
+		map = best.map, x = best.x, y = best.y, f = best.f }
+	if bestSrc.src.npc then g.npc, g.npcName = bestSrc.src.npc, bestSrc.rec.name end
+	return g, bestFriendly
+end
+
+-- Whether every source of a Codex objective is inside an instance: its NPC or
+-- object, or each place its item comes from.
+local function insideOnlyObjective(o)
+	local C = ns.Codex
+	if (o.type == "kill" or o.type == "talk") and o.id then local n = C.Npc(o.id); return n ~= nil and n.instance ~= nil end
+	if o.type == "object" and o.id then local x = C.Object(o.id); return x ~= nil and x.instance ~= nil end
+	if o.type == "item" and o.id then
+		local within, outside = itemPlaces(o.id)
+		return within and not outside
+	end
+	return false
+end
+
+function Dungeons.WorkLeft(r, here)
+	local goals, inside, other = {}, {}, {}
+	if type(r) ~= "table" then return goals, inside, other end
+	local C, K = ns.Codex, ns.Compat
+	-- `inside`: a quest given or turned in inside a dungeon (The Love Potion's Mistress Nagmara in Blackrock
+	-- Depths) still has its step, and its objectives out in the world their places.
+	local step = LK().QuestStep(r, here, { inside = Dungeons.InsideEntrance })
+	local open = inLog(r.id) and K.GetQuestObjectives(r.id) or nil
+	local function finished(oi) return open and open[oi] and open[oi].finished end
+	local function held(id) return (tonumber(K.GetItemCount(id, true)) or 0) >= 1 end
+	local function itemName(id) local it = C.Item(id); return (C.Name and C.Name("item", id)) or (it and it.name) or tostring(id) end
+	local function name(o) return (o.type == "item" and o.id and itemName(o.id)) or o.text or "" end
+	local placed = {}
+	for _, g in ipairs(step and step.goals or {}) do
+		local o = g.oi and r.objectives and r.objectives[g.oi]
+		if o and not finished(g.oi) and g.t ~= "accept" and g.t ~= "turnin" and outsideOnly(o) and located(g) then
+			goals[#goals + 1] = g
+			placed[g.oi] = true
+		end
+	end
+	for oi, o in ipairs(r.objectives or {}) do
+		if not finished(oi) and not placed[oi] then
+			local within, outside = false, false
+			if o.type == "item" and o.id then within, outside = itemPlaces(o.id) end
+			if o.type == "item" and type(o.madeFrom) == "table" and not within and not outside then
+				-- The parts from sources that need nothing first come first: the Amulet of Spirits before the
+				-- spirits it is used on. A part in the bags is done.
+				local later = {}
+				for _, part in ipairs(o.madeFrom) do
+					if not held(part) then
+						local pg, friendly = partGoal(part, here)
+						if pg then
+							pg.title = r.title
+							if friendly then later[#later + 1] = pg else goals[#goals + 1] = pg end
+						else
+							local pIn, pOut = itemPlaces(part)
+							local list = (pIn and not pOut) and inside or other
+							list[#list + 1] = itemName(part)
+						end
+					end
+				end
+				for _, pg in ipairs(later) do goals[#goals + 1] = pg end
+			elseif insideOnlyObjective(o) then
+				inside[#inside + 1] = name(o)
+			else
+				other[#other + 1] = name(o)
+			end
+		end
+	end
+	return goals, inside, other
+end
+
+-- The instance an item comes from: a drop or an object inside one -> instance key | nil.
+local function instanceOfSource(itemId)
+	local C = ns.Codex
+	local it = C.Item(itemId)
+	for _, src in ipairs(it and it.sources or {}) do
+		local x = (src.type == "drop" and src.npc and C.Npc(src.npc)) or (src.type == "object" and src.object and C.Object(src.object)) or nil
+		local i = src.instance or (x and x.instance)
+		if (src.type == "drop" or src.type == "object") and i then return i end
+	end
+	return nil
+end
+
+-- Where an objective is done, by our data -> the instance key when only an instance gives it (or a part
+-- its item is made from), and whether only the world gives it (or a part).
+local function objectivePlace(o)
+	local C = ns.Codex
+	if insideOnlyObjective(o) then
+		if (o.type == "kill" or o.type == "talk") and o.id then return C.Npc(o.id).instance, false end
+		if o.type == "object" and o.id then return C.Object(o.id).instance, false end
+		if o.type == "item" and o.id then return instanceOfSource(o.id), false end
+	end
+	if outsideOnly(o) then return nil, true end
+	local w, out = false, false
+	if o.type == "item" and o.id then w, out = itemPlaces(o.id) end
+	local inst, world = nil, false
+	if not (w or out) and type(o.madeFrom) == "table" then
+		for _, part in ipairs(o.madeFrom) do
+			local within, outside = itemPlaces(part)
+			if within and not outside then inst = inst or instanceOfSource(part) end
+			if outside and not within then world = true end
+		end
+	end
+	return inst, world
+end
+
+-- The instance every NPC or object of a quest's `start` or `end` stands in (an item start: where it drops)
+-- -> instance key | nil.
+local function sideInstance(r, which)
+	local C, s = ns.Codex, r[which] or {}
+	local key, n = nil, 0
+	for _, kind in ipairs({ "npc", "object" }) do
+		for _, id in ipairs(s[kind] or {}) do
+			local x = kind == "npc" and C.Npc(id) or C.Object(id)
+			if not (x and x.instance) or (key and x.instance ~= key) then return nil end
+			key, n = x.instance, n + 1
+		end
+	end
+	if n > 0 or which ~= "start" then return key end
+	for _, id in ipairs(s.item or {}) do
+		local k = instanceOfSource(id)
+		if k then return k end
+	end
+	return nil
+end
+
+-- The instance a quest needs entering, by our data: where it is given, one of its objectives only an
+-- instance gives, or its ender -> instance key | nil. The Fate of the Kingdom: Emperor Dagran Thaurissan,
+-- in Blackrock Depths.
+local function runOf(r)
+	local k = sideInstance(r, "start")
+	if k then return k end
+	for _, o in ipairs(r.objectives or {}) do
+		k = objectivePlace(o)
+		if k then return k end
+	end
+	return sideInstance(r, "end")
+end
+local function uses(r, where)
+	if sideInstance(r, "start") == where or sideInstance(r, "end") == where then return true end
+	for _, o in ipairs(r.objectives or {}) do if objectivePlace(o) == where then return true end end
+	return false
+end
+
+-- When a quest is done, toward instance `where`. Phases: 0 out in the world before the first run, 1 the
+-- first run, 2 out in the world after it, 3 the second run, and so on (another instance's work counts as the
+-- world's). From `avail`, the phase what it needs is handed in (or 0 when it is in the log already: `taken`):
+-- it is taken in the first run or world phase from then as its giver stands (an item that drops inside
+-- starts it wherever the player is once looted in the first run: Healthy Dragon Scale), its work done in
+-- the first run (inside) and world phase (outside) after that (an item one can hold before the quest, sold,
+-- made or uncommon and better, out in the world any time: The Love Potion's Gromsblood; one only the instance
+-- gives is looted in a run after the quest, as the hand-in trip has it, since the guide never sends the player
+-- to loot and keep it before: Gnome Improvement's Moss Agate), and it is handed in at the first after that as
+-- its ender stands -> the phase it is handed in, the last run phase it needs `where` in (nil: none), and the
+-- first.
+local function nextRun(p) return p % 2 == 1 and p or p + 1 end
+local function nextOut(p) return p % 2 == 0 and p or p + 1 end
+local function holdable(itemId)
+	local it = ns.Codex.Item(itemId)
+	return type(it) == "table" and ((tonumber(it.quality) or 0) >= 2 or madeOrSold(it))
+end
+local function phases(r, avail, where, taken)
+	local st = r.start or {}
+	local byItem = #(st.npc or {}) + #(st.object or {}) == 0 and #(st.item or {}) > 0
+	local inside = sideInstance(r, "start") == where
+	local at, ran, first
+	local function use(p)
+		ran = math.max(ran or 0, p)
+		first = math.min(first or p, p)
+	end
+	if taken then
+		at = 0
+	elseif byItem and inside then
+		at = math.max(avail, 1)
+		use(1)
+	elseif inside then
+		at = nextRun(avail)
+		use(at)
+	else
+		at = nextOut(avail)
+	end
+	local work = at
+	for _, o in ipairs(r.objectives or {}) do
+		local inst, world = objectivePlace(o)
+		local early = o.type == "item" and o.id and holdable(o.id)
+		if inst == where then
+			work = math.max(work, nextRun(at))
+			use(nextRun(at))
+		elseif (inst or world) and not early then
+			work = math.max(work, nextOut(at))
+		end
+	end
+	if sideInstance(r, "end") == where then
+		local e = nextRun(work)
+		use(e)
+		return e, ran, first
+	end
+	return nextOut(work), ran, first
+end
+
+-- Dungeons.RunPlan(key[, plan]) -> { key, one = { n, xp }, more = { { title, quest, quests = { id, ... }, xp, runs, dungeon } } } | nil
+-- What one run of the dungeon does, and the chains it opens that need an instance again, by our data, the
+-- runs counted as a player who does everything at the first chance (phases). one: the quests the run and
+-- the trip after it complete (the plan's takes and the page quests in the log, and those given inside it
+-- whose prerequisites are behind by then: Maraudon's Seed of Life, Blackrock Spire's General Drakkisath's
+-- Command) and their XP (the Codex's). more: each chain those open that this character can take (now or at
+-- a later level) and that needs an instance again: a follow-up given out in the world (Codex.FollowUps,
+-- through at most CHAIN_GAP quests out in the world that need no instance, as ChainRun follows a chain:
+-- Uldaman's Amulet of Secrets, six quests in Ironforge and the Badlands before The Lost Tablets of Will) that
+-- needs one (The Fate of the Kingdom after The Bearer of Bad News; Hearts of
+-- Zeal, Scarlet Monastery's, after Razorfen Kraul's Going, Going, Guano!), or one given inside not before a
+-- later run (Dire Maul's Libram of Rapidity). Its title and id; its quests, it and the follow-ups that lead
+-- to that instance again (through at most CHAIN_GAP quests that do not); their XP; `runs`, how many more
+-- runs of `dungeon`, the instance key, the chain needs (this one's: after the first; another's: all of
+-- them). Scholomance's Krastinov's Bag of Horrors: three more, to The Lich, Ras Frostwhisper. A repeatable
+-- (the Codex's `repeatable`: A Broken Trap) is no chain and no part of one. The hand-in trip's end offers the
+-- same chains with the same numbers (ChainRun).
+local CHAIN_GAP, CHAIN_MAX = 6, 40
+function Dungeons.RunPlan(key, plan)
+	plan = plan or Dungeons.PickupPlan(key)
+	if type(plan) ~= "table" then return nil end
+	local C, Lk = ns.Codex, LK()
+	local p = Lk.PlayerInfo()
+	-- One nothing gives (no NPC, object or item starts it: Blackfathom Deeps' second Amongst the Ruins, 908,
+	-- beside the one Je'neu Sancrea gives) is no chain either.
+	local function given(r)
+		local st = r.start or {}
+		return #(st.npc or {}) + #(st.object or {}) + #(st.item or {}) > 0
+	end
+	local function takeable(r)
+		if r.repeatable or not given(r) or done(r.id) or inLog(r.id) then return false end
+		local why = Lk.QuestBlock(r, p)
+		return why == nil or why == "level"
+	end
+	local xpOf = function(r) return tonumber(r and r.xp) or 0 end
+	-- The phase what quest r needs is handed in, by `ph` (a prerequisite neither done nor in it: 0).
+	local function avail(r, ph)
+		local a = 0
+		for _, id in ipairs(r.pre or {}) do a = math.max(a, ph[id] or 0) end
+		local first
+		for _, id in ipairs(r.preAny or {}) do
+			local v = done(id) and 0 or ph[id]
+			if v and (not first or v < first) then first = v end
+		end
+		return math.max(a, first or 0)
+	end
+	local P, seen, order = {}, {}, {}
+	local function add(r, ph)
+		P[r.id], seen[r.id] = ph, true
+		order[#order + 1] = r
+	end
+	-- The guide hands the run's quests in on the trip after it (Dungeons.HandinGuide), even one whose work is
+	-- all out in the world (Uldaman's Amulet of Secrets, handed in to Hammertoe Grez after the run): their
+	-- follow-ups start from there, not before the way in (phase 0 becomes 2). One handed in inside keeps its run.
+	local function after(ph) return ph == 0 and 2 or ph end
+	for _, t in ipairs(plan.take or {}) do
+		local r = t.rec or C.Quest(t.quest.id)
+		if r and not seen[r.id] then add(r, after((phases(r, 0, key)))) end
+	end
+	for _, pq in ipairs(plan.carried or {}) do
+		local r = C.Quest(pq.id)
+		if r and not seen[r.id] then add(r, after((phases(r, 0, key, true)))) end
+	end
+	-- What the guide hands in before the way in counts as behind from the start (phase 0): the takes'
+	-- prerequisites and the key or attunement steps (Naxxramas: The Dread Citadel before Omarion's Handbook,
+	-- which drops inside).
+	local before = {}
+	for _, t in ipairs(plan.take or {}) do
+		for _, r in ipairs(t.pre or {}) do before[r.id] = true end
+	end
+	for _, s in ipairs(Dungeons.KeySteps(key) or {}) do
+		for _, g in ipairs(s.goals or {}) do
+			if g.t == "turnin" and g.quest then before[g.quest] = true end
+		end
+	end
+	local function behind(id) return done(id) or P[id] or before[id] end
+	local function ready(r)
+		for _, id in ipairs(r.pre or {}) do if not behind(id) then return false end end
+		if r.preAny and #r.preAny > 0 then
+			for _, id in ipairs(r.preAny) do if behind(id) then return true end end
+			return false
+		end
+		return true
+	end
+	-- Given inside with what they need behind, handed in by the trip after the run; one given inside not
+	-- before a later run (late) is a chain of its own.
+	local late, lateOrder = {}, {}
+	local grew = true
+	while grew do
+		grew = false
+		local cand = {}
+		for _, r in ipairs(order) do
+			for _, f in ipairs(C.FollowUps(r.id)) do cand[#cand + 1] = f end
+		end
+		for _, pq in ipairs(Dungeons.Quests(key) or {}) do cand[#cand + 1] = C.Quest(pq.id) end
+		for _, f in ipairs(cand) do
+			if f and not seen[f.id] and not late[f.id] and takeable(f) and sideInstance(f, "start") == key and ready(f) then
+				local ph = phases(f, avail(f, P), key)
+				if ph <= 2 then
+					add(f, ph)
+					grew = true
+				else
+					late[f.id] = true
+					lateOrder[#lateOrder + 1] = { r = f, where = key }
+				end
+			end
+		end
+	end
+	local one = { n = #order, xp = 0 }
+	for _, r in ipairs(order) do one.xp = one.xp + xpOf(r) end
+	-- The chains: their first quests. The quests out in the world on the way to one (Thrall's errands before
+	-- The Royal Rescue) are handed in after the run's: their phases, toward this dungeon, in PH.
+	local anchors, looked = lateOrder, {}
+	for id in pairs(late) do looked[id] = true end
+	local PH = {}
+	for id, v in pairs(P) do PH[id] = v end
+	local frontier, i = {}, 0
+	for _, r in ipairs(order) do frontier[#frontier + 1] = { r = r, hops = 0 } end
+	while i < #frontier do
+		i = i + 1
+		local from = frontier[i]
+		for _, f in ipairs(C.FollowUps(from.r.id)) do
+			if not (seen[f.id] or looked[f.id]) and takeable(f) then
+				looked[f.id] = true
+				local where = runOf(f)
+				if where then
+					anchors[#anchors + 1] = { r = f, where = where }
+				elseif from.hops < CHAIN_GAP then
+					PH[f.id] = phases(f, avail(f, PH), key)
+					frontier[#frontier + 1] = { r = f, hops = from.hops + 1 }
+				end
+			end
+		end
+	end
+	-- Each chain: its follow-ups as far as the last that needs the instance, and the runs they need.
+	local more, titles = {}, {}
+	for _, a in ipairs(anchors) do
+		if not seen[a.r.id] then
+			local where = a.where
+			local ph = {}
+			if where == key then for id, v in pairs(PH) do ph[id] = v end end
+			local nodes, parent, gap, keep = { a.r }, {}, { [a.r.id] = 0 }, {}
+			local last, j = 0, 0
+			while j < #nodes do
+				j = j + 1
+				local r = nodes[j]
+				local ends, ran = phases(r, avail(r, ph), where)
+				ph[r.id] = ends
+				if ran then
+					local x = r
+					while x and not keep[x.id] do
+						keep[x.id] = true
+						x = parent[x.id]
+					end
+					last = math.max(last, (ran + 1) / 2)
+				end
+				for _, g in ipairs(C.FollowUps(r.id)) do
+					if #nodes < CHAIN_MAX and not (seen[g.id] or gap[g.id]) and takeable(g) then
+						local gp = uses(g, where) and 0 or gap[r.id] + 1
+						if gp <= CHAIN_GAP then
+							gap[g.id], parent[g.id] = gp, r
+							nodes[#nodes + 1] = g
+						end
+					end
+				end
+			end
+			local runs = where == key and last - 1 or last
+			local title = ns.Compat.GetQuestTitle(a.r.id) or a.r.title
+			-- One chain a title: a quest's class variants (Dire Maul's Libram of Rapidity) are one.
+			if runs > 0 and not titles[title] then
+				titles[title] = true
+				local ids, xp = {}, 0
+				for _, r in ipairs(nodes) do
+					if keep[r.id] then
+						ids[#ids + 1] = r.id
+						xp = xp + xpOf(r)
+						seen[r.id] = true
+					end
+				end
+				more[#more + 1] = { title = title, quest = a.r.id, final = ids[#ids],
+					quests = ids, xp = xp, runs = runs, dungeon = where }
+			end
+		end
+	end
+	return { key = key, one = one, more = more }
+end
+
+-- Dungeons.ChainRun(questId) -> run, of, where, rest | nil
+-- Where in its chain a quest that needs an instance is (the hand-in trip's "run 2 of 3"): the run of that
+-- instance (`where`, runOf) it is done in, and the runs its chain needs in all, counted as RunPlan counts
+-- them (phases) from the chain's start as if nothing were done yet: the quests before it back through `pre`
+-- (preAny's first), and its follow-ups that lead to that instance again (through at most CHAIN_GAP that do
+-- not). The Lich, Ras Frostwhisper: run 4 of 4 of Scholomance. rest = { quests = { id, ... }, xp }: the
+-- chain from this quest on as RunPlan's chain holds it (this quest and the follow-ups that lead to `where`
+-- again), whatever is done, so the hand-in trip's choice gives RunPlan's figures (The Fate of the
+-- Kingdom: it and The Princess's Surprise). nil for a quest that needs no instance, a repeatable, or one not
+-- of this character's side, race or class.
+local CHAIN_BACK = 30
+function Dungeons.ChainRun(questId)
+	local C, Lk = ns.Codex, LK()
+	local q = C.Quest(questId)
+	if not q or q.repeatable then return nil end
+	local where = runOf(q)
+	if not where then return nil end
+	local p = Lk.PlayerInfo()
+	local function mine(r)
+		if r.repeatable then return false end
+		local why = Lk.QuestBlock(r, p)
+		return why == nil or why == "level" or why == "done"
+	end
+	if not mine(q) then return nil end
+	-- The chain's start: back through the first prerequisite of each.
+	local root, back, path = q, 0, { [q.id] = true }
+	while back < CHAIN_BACK do
+		local prev = (root.pre and root.pre[1]) or (root.preAny and root.preAny[1])
+		local pr = prev and C.Quest(prev)
+		if not (pr and mine(pr)) or path[pr.id] then break end
+		root, back = pr, back + 1
+		path[pr.id] = true
+	end
+	local function avail(r, ph)
+		local a = 0
+		for _, id in ipairs(r.pre or {}) do a = math.max(a, ph[id] or 0) end
+		local first
+		for _, id in ipairs(r.preAny or {}) do
+			local v = ph[id]
+			if v and (not first or v < first) then first = v end
+		end
+		return math.max(a, first or 0)
+	end
+	-- The instance's own page quests are handed in on the trip after a run, as RunPlan has them, even one whose
+	-- work is all out in the world (Uldaman's Necklace Recovery, handed in to Dran Droffers after the run); an
+	-- errand with no objectives is done on the way in (Blackrock Spire's Blood and Thunder, before Warlord's
+	-- Command).
+	local onPage = {}
+	for _, pq in ipairs(Dungeons.Quests(where) or {}) do
+		local r = C.Quest(pq.id)
+		if r and #(r.objectives or {}) > 0 then onPage[pq.id] = true end
+	end
+	local ph, nodes, gap, parent = {}, { root }, { [root.id] = 0 }, {}
+	local mineRun, j = nil, 0
+	local keep, ranOf = {}, {}
+	while j < #nodes do
+		j = j + 1
+		local r = nodes[j]
+		local ends, ran, first = phases(r, avail(r, ph), where)
+		ph[r.id] = (ends == 0 and onPage[r.id]) and 2 or ends
+		if ran then
+			ranOf[r.id] = ran
+			-- The run it is first done in (Find the Gems and Power Source: its gems in the run it is taken in).
+			if r.id == q.id then mineRun = (first + 1) / 2 end
+			local x = r
+			while x and not keep[x.id] do
+				keep[x.id] = true
+				x = parent[x.id]
+			end
+		end
+		for _, g in ipairs(C.FollowUps(r.id)) do
+			if #nodes < CHAIN_MAX and not gap[g.id] and mine(g) then
+				local gp = (uses(g, where) or path[g.id]) and 0 or gap[r.id] + 1
+				if gp <= CHAIN_GAP then
+					gap[g.id], parent[g.id] = math.min(gp, CHAIN_GAP), r
+					nodes[#nodes + 1] = g
+				end
+			end
+		end
+	end
+	if not mineRun then return nil end
+	-- The rest: the kept quests at or after this one (descendants of it in the walk). The runs in all: those
+	-- of this quest's own branch, the quests before it and after it (not a sibling's: Dire Maul's Libram of
+	-- Focus is not as long as its Libram of Rapidity).
+	local after = { [q.id] = true }
+	local rest = { quests = {}, xp = 0 }
+	local last = 0
+	for _, r in ipairs(nodes) do
+		if not after[r.id] and parent[r.id] and after[parent[r.id].id] then after[r.id] = true end
+		if (after[r.id] or path[r.id]) and ranOf[r.id] then last = math.max(last, (ranOf[r.id] + 1) / 2) end
+		if after[r.id] and keep[r.id] then
+			rest.quests[#rest.quests + 1] = r.id
+			rest.xp = rest.xp + (tonumber(r.xp) or 0)
+		end
+	end
+	return mineRun, last, where, rest
+end
+
+-- About how much XP, for the hand-in trip's choice ("+2 quests, about 9k XP"): whole
+-- thousands from 1,000 ("24k": "about" and a decimal fight), hundreds under it ("600"); nil for none (0 or
+-- unknown: the lines without XP then, never "about 0 XP").
+function Dungeons.RunXP(n)
+	n = tonumber(n) or 0
+	if n <= 0 then return nil end
+	local h = math.max(100, math.floor(n / 100 + 0.5) * 100)
+	if h >= 1000 then return format("%dk", math.floor(n / 1000 + 0.5)) end
+	return format("%d", h)
+end
+
+-- Whether the work's places put it over the pick-up detour: none in the
+-- entrance's zone, and the trip there from the entrance and back over
+-- PICKUP_DETOUR minutes.
+local function farWork(goals, e)
+	if not located(e) then return false end
+	for _, g in ipairs(goals) do if g.map == e.map then return false end end
+	local travel = LK().Travel
+	local a, b = goals[1], goals[#goals]
+	local there, back = travel(e, a), travel(b, e)
+	return there ~= nil and back ~= nil and there + back > Dungeons.PICKUP_DETOUR * 60
+end
+
+function Dungeons.OutsideWork(plan)
+	local out = {}
+	if type(plan) ~= "table" or not plan.dungeon then return out end
+	local C, Lk = ns.Codex, LK()
+	local e = plan.dungeon.entrance
+	local here = located(e) and { map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil } or nil
+	local seen = {}
+	-- giver: where the quest is taken (the take's, the page's for a carried one): an item collected right
+	-- there (atGiver, #4042: Blueleaf Tubers' crate, manual and stick) is that stop's, not work of its own.
+	local function work(r, take, giver)
+		if not r or seen[r.id] then return end
+		seen[r.id] = true
+		local goals = Dungeons.WorkLeft(r, here)
+		if giver then
+			local there = {}
+			for _, g in ipairs(atGiver(r, giver)) do if g.item then there[g.item] = true end end
+			local kept = {}
+			for _, g in ipairs(goals) do if not (g.item and there[g.item]) then kept[#kept + 1] = g end end
+			goals = kept
+		end
+		if #goals == 0 then return end
+		local far = farWork(goals, e)
+		if far then for _, g in ipairs(goals) do g.optional = true end end
+		-- note: how the quest is done beyond its rows (the Codex's `how`: the amulet on each Khan's spirit,
+		-- the gems from inside, the combining), on the step.
+		local how = type(r.how) == "string" and r.how ~= "" and r.how or nil
+		out[#out + 1] = { quest = r.id, title = ns.Compat.GetQuestTitle(r.id) or r.title, rec = r, goals = goals, take = take, optional = far, note = how }
+	end
+	for _, t in ipairs(plan.take or {}) do
+		-- The chain's quests open now (none of the take's other prerequisites before them).
+		local open = {}
+		for _, r in ipairs(t.pre or {}) do open[r.id] = true end
+		local line = Lk.ChainProgress and Lk.ChainProgress(t.quest.id)
+		for _, r in ipairs(t.pre or {}) do
+			local ready = not seen[r.id]
+			for _, id in ipairs(r.pre or {}) do if open[id] and not done(id) then ready = false end end
+			for _, id in ipairs(r.preAny or {}) do if open[id] and not done(id) then ready = false end end
+			if ready then
+				seen[r.id] = true
+				local step = Lk.QuestStep(r, here)
+				local n, of = 1, #t.pre
+				if line then
+					for i, q in ipairs(line.quests) do if q.id == r.id then n, of = i, line.total - 1 end end
+				end
+				out[#out + 1] = { quest = r.id, title = ns.Compat.GetQuestTitle(r.id) or r.title, rec = r, goals = step and step.goals or {},
+					chain = { n = n, of = math.max(n, of) }, opens = t.quest.id }
+			end
+		end
+		if not t.way then work(t.rec or C.Quest(t.quest.id), true, t.giver) end
+	end
+	for _, pq in ipairs(plan.carried or {}) do
+		if not (ns.Compat.IsQuestReadyForTurnIn and ns.Compat.IsQuestReadyForTurnIn(pq.id)) then
+			local r = C.Quest(pq.id)
+			work(r, false, r and Dungeons.Giver(pq, here, r))
+		end
+	end
+	return out
+end
+
 -- plan -> stops: each open prerequisite quest once (after the quests it
 -- requires; it starts at its giver nearest the player and leaves the
 -- player at its turn-in; `opens`: the page quests it comes before, each
@@ -1458,9 +2281,12 @@ end
 -- Ramstein's six (Nathanos Blightcaller, Stratholme) in the list's order sent
 -- a Horde player from the Plaguelands to the Undercity and back for The
 -- Champion of the Banshee Queen, the Undercity passed on the way there.
-local function stopsOf(plan, from)
+-- The page quests' work out in the world (`outside`, Dungeons.OutsideWork,
+-- its chain entries left out: those are the prerequisites above) is a stop
+-- each, after the quest's accept when the route takes it.
+local function stopsOf(plan, from, outside)
 	local Lk = LK()
-	local stops, byKey = {}, {}
+	local stops, byKey, takeKey = {}, {}, {}
 	local function add(s)
 		stops[#stops + 1] = s
 		byKey[s.key] = #stops
@@ -1514,7 +2340,15 @@ local function stopsOf(plan, from)
 	for _, t in ipairs(plan.take) do
 		local prev
 		local deps = {}
-		for _, r in ipairs(t.pre) do
+		-- A quest whose reward opens a portal to the entrance (t.way) is done whole, after its prerequisites:
+		-- accept, objectives and turn-in, like them.
+		local list = t.pre
+		if t.way then
+			list = {}
+			for i, r in ipairs(t.pre) do list[i] = r end
+			list[#list + 1] = t.rec
+		end
+		for _, r in ipairs(list) do
 			local k = "q" .. r.id
 			if not byKey[k] then
 				-- A quest an item starts begins where the item drops (#1380).
@@ -1537,13 +2371,23 @@ local function stopsOf(plan, from)
 			prev = byKey[k]
 			deps[#deps + 1] = k
 		end
-		local g = t.giver
-		local dropKey = dropStops(g, t.quest)
-		if dropKey then deps[#deps + 1] = dropKey end
-		giverStop(g, deps, t)
+		if not t.way then
+			local g = t.giver
+			local dropKey = dropStops(g, t.quest)
+			if dropKey then deps[#deps + 1] = dropKey end
+			takeKey[t.quest.id] = giverStop(g, deps, t)
+		end
 	end
 	-- A carried quest's items at its giver (plan.fetch, #4042): a stop there.
 	for _, t in ipairs(plan.fetch or {}) do giverStop(t.giver, {}, t) end
+	for _, w in ipairs(outside or {}) do
+		if not w.chain then
+			local a, b = w.goals[1], w.goals[#w.goals]
+			local s = add({ key = "w" .. w.quest, rec = w.rec, work = w, deps = {},
+				inP = { map = a.map, x = a.x, y = a.y, f = a.f }, outP = { map = b.map, x = b.x, y = b.y, f = b.f } })
+			depend(s, byKey[takeKey[w.quest] or ""])
+		end
+	end
 	return stops
 end
 
@@ -1700,7 +2544,9 @@ local function splitStops(whole, from)
 	end
 	for i, s in ipairs(whole) do
 		local list = {}
-		if s.giver then
+		if s.work then
+			list[1] = add({ key = s.key, kind = "work", rec = s.rec, work = s.work, inP = s.inP, outP = s.outP, log = 0, deps = {} })
+		elseif s.giver then
 			local takes = 0
 			for _, t in ipairs(s.accepts) do if not t.fetch then takes = takes + 1 end end
 			list[1] = add({ key = s.key, kind = "giver", giverKey = s.giverKey, giver = s.giver, inP = s.inP, outP = s.outP,
@@ -1784,6 +2630,25 @@ local function logRoom(stops)
 	return math.max(room, need)
 end
 
+-- One travel cache for a plan (the seed's, the split one's, the detours'), by place.
+local function cachedTravel()
+	local cache, travel = {}, LK().Travel
+	return function(a, b)
+		local k = a.map .. ":" .. tostring(a.x) .. ":" .. tostring(a.y) .. ":" .. tostring(a.f) .. ">" .. b.map .. ":" .. tostring(b.x) .. ":" .. tostring(b.y) .. ":" .. tostring(b.f)
+		local t = cache[k]
+		if t == nil then
+			t = travel(a, b) or false
+			cache[k] = t
+		end
+		return t or nil
+	end
+end
+
+local function finishOf(plan)
+	local e = plan.dungeon.entrance
+	return located(e) and { map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil } or nil
+end
+
 -- plan -> steps (the givers and prerequisites in route order): the
 -- cheapest path to the entrance, or the order kept for the character;
 -- and the prerequisites among them: { n, seconds }. The path is planned
@@ -1791,27 +2656,46 @@ end
 -- route (each prerequisite a stop of its own, as before), so it is never
 -- longer than that one. Steps: a quest's parts in a row are one step, titled
 -- with the quest (as before); an accept or a turn-in on its own is a step at
--- its NPC, one with the givers' accepts and other such stops at that NPC in
--- a row.
-local function route(key, plan)
+-- its place, one with the givers' accepts and other such stops at that NPC, or
+-- within SAME_STOP yards of where the step stands, in a row.
+local SAME_STOP = 60 -- yards: a leveling stop's reach (forge-judge's SAME_PLACE_YD)
+local function lastPlaced(goals)
+	for i = #goals, 1, -1 do if located(goals[i]) then return goals[i] end end
+end
+local function firstPlaced(goals)
+	for _, g in ipairs(goals) do if located(g) then return g end end
+end
+-- Whether the goals `b` begin where the goals `a` end, within the stop's reach.
+local function sameStop(a, b)
+	local p, q = lastPlaced(a), firstPlaced(b)
+	local d = p and q and yards(p, q)
+	return d ~= nil and d <= SAME_STOP
+end
+-- Whether joining the goals `b` to the step of goals `a` would show two accepts of one title at one giver: two
+-- quests of a chain that share a name (Scarlet Monastery's Down the Scarlet Path, 261 then 1052, both from
+-- Brother Anton; Blackrock Depths' A Taste of Flame, 4022 then 4024, from Cyrus Therepentous) stay steps of their
+-- own, so the window never lists one quest twice.
+local function titleTwice(a, b)
+	local seen = {}
+	for _, g in ipairs(a) do
+		if g.t == "accept" and g.quest then seen[tostring(g.title) .. "@" .. tostring(g.npc or g.object or g.item or "")] = g.quest end
+	end
+	for _, g in ipairs(b) do
+		if g.t == "accept" and g.quest then
+			local q = seen[tostring(g.title) .. "@" .. tostring(g.npc or g.object or g.item or "")]
+			if q and q ~= g.quest then return true end
+		end
+	end
+	return false
+end
+local function route(key, plan, outside)
 	local from = ns.PlayerPoint()
-	local whole = stopsOf(plan, from)
-	local e = plan.dungeon.entrance
-	local finish = located(e) and { map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil } or nil
+	local whole = stopsOf(plan, from, outside)
+	local finish = finishOf(plan)
 	local stops, parts = splitStops(whole, from)
 	local opts
 	if from then
-		-- One travel cache for both plans (the seed's and the split one), by place.
-		local cache, travel = {}, LK().Travel
-		local function cached(a, b)
-			local k = a.map .. ":" .. tostring(a.x) .. ":" .. tostring(a.y) .. ":" .. tostring(a.f) .. ">" .. b.map .. ":" .. tostring(b.x) .. ":" .. tostring(b.y) .. ":" .. tostring(b.f)
-			local t = cache[k]
-			if t == nil then
-				t = travel(a, b) or false
-				cache[k] = t
-			end
-			return t or nil
-		end
+		local cached = cachedTravel()
 		local seed = {}
 		for _, i in ipairs((Dungeons.PlanStops(whole, from, finish, cached))) do
 			for _, j in ipairs(parts[i]) do seed[#seed + 1] = j end
@@ -1824,6 +2708,12 @@ local function route(key, plan)
 	local pre = { n = 0, seconds = 0 }
 	local last
 	local NEXT = { a = { o = true, t = true }, o = { t = true } }
+	-- The quests done for a portal to the entrance (plan.take's `way`), by id.
+	local ways = {}
+	for _, t in ipairs(plan.take) do if t.way then ways[t.quest.id] = t.way end end
+	-- The quests with a work step: that step's note says how they are done.
+	local worked = {}
+	for _, w in ipairs(outside or {}) do if not w.chain then worked[w.quest] = true end end
 	for _, i in ipairs(order) do
 		local s = stops[i]
 		if s.kind == "giver" then
@@ -1832,13 +2722,25 @@ local function route(key, plan)
 			for _, t in ipairs(s.accepts) do
 				-- A carried quest (plan.fetch) only collects its items here.
 				local a = not t.fetch and acceptGoal(t.quest, t.rec, s.giver) or nil
-				if a then u.goals[#u.goals + 1] = a end
+				if a then
+					-- How a quest with no work step is done beyond its rows (the Codex's `how`: Data Rescue's
+					-- first punch card terminal, outside Gnomeregan), under its accept, where compact mode shows it too.
+					local how = t.rec and type(t.rec.how) == "string" and t.rec.how ~= "" and not worked[t.quest.id] and t.rec.how or nil
+					if how then a.note = a.note and (a.note .. " " .. how) or how end
+					u.goals[#u.goals + 1] = a
+				end
 				for _, g in ipairs(atGiver(t.rec, s.giver)) do u.goals[#u.goals + 1] = g end
 				-- One quest several NPCs give: the step is named after it, not after
 				-- the giver the Engine may pick another over (#3368).
 				if a and a.candidates and #s.accepts == 1 then u.title = t.quest.title or (t.rec and t.rec.title) or u.title end
 			end
 			units[#units + 1] = u
+			last = nil
+		elseif s.kind == "work" then
+			-- The quest's work out in the world: its goals as a step of their own.
+			local goals = {}
+			for _, g in ipairs(s.work.goals) do goals[#goals + 1] = g end
+			units[#units + 1] = { quest = s.rec.id, title = s.work.title, goals = goals, note = s.work.note }
 			last = nil
 		else
 			local r = s.rec
@@ -1875,13 +2777,31 @@ local function route(key, plan)
 				-- Why the step is in a dungeon's guide: the page quests it opens (a
 				-- breadcrumb: leads to), so a quest out in the world is not a mystery
 				-- (Rear Guard Patrol before the Ruins of Lordaeron's The Wrath of Rath'mael).
-				Dungeons.MarkOpens({ goals = goals }, r.id, s.opens, by ~= nil)
+				-- A quest done for a portal to the entrance, and those before it, say
+				-- that instead: the shortcut is why they are there (Gnomeregan's pad).
+				local way = ways[r.id]
+				for _, q in ipairs(way and {} or s.opens or {}) do way = way or ways[q.id] end
+				if way then
+					-- The errand's line says how much the pad saves from here, when it is worth saying (wayPortal).
+					local text = ways[r.id] and format(L["Get the %s for the pad to %s"], way.item, way.to)
+						or way.saves and format(L["Unlocks a teleport to %s from %s. Saves about %d min."], way.to, way.from, math.floor(way.saves / 60 + 0.5))
+						or format(L["Unlocks a teleport to %s from %s"], way.to, way.from)
+					local target = goals[1]
+					for _, g in ipairs(goals) do
+						if g.t == "accept" and g.quest == r.id then target = g; break end
+					end
+					if target then target.note = target.note and (text .. " " .. target.note) or text end
+				else
+					Dungeons.MarkOpens({ goals = goals }, r.id, s.opens, by ~= nil)
+				end
 			end
 			last = s.kind ~= "whole" and u or nil
 		end
 		pos = s.outP or pos
 	end
-	-- Steps: lone stops at the same NPC in a row are one step.
+	-- Steps: lone stops at the same NPC, or at one place (SAME_STOP), in a row are one step; and a lone stop
+	-- where the step before it ends (a quest's step handed in at the NPC who gives the next one: Word of the
+	-- Woods handed in to Woodwyrd, then his Rot and Regret) joins that step: one stop, one card.
 	local steps = {}
 	local prev
 	for _, u in ipairs(units) do
@@ -1891,7 +2811,9 @@ local function route(key, plan)
 			-- An accept the Engine may take from another of its givers (#3368) keeps the quest's title.
 			name = g and not g.candidates and (g.npcName or g.objName) or nil
 		end
-		if u.lone and prev and prev.lone and prev.npcKey and prev.npcKey == u.npcKey then
+		local join = u.lone and prev and ((prev.lone and prev.npcKey and prev.npcKey == u.npcKey) or sameStop(prev.step.goals, u.goals))
+			and not titleTwice(prev.step.goals, u.goals)
+		if join then
 			for _, g in ipairs(u.goals) do prev.step.goals[#prev.step.goals + 1] = g end
 			if u.note then prev.step.note = prev.step.note and (prev.step.note .. " " .. u.note) or u.note end
 		else
@@ -1912,13 +2834,73 @@ local function route(key, plan)
 	return steps, pre
 end
 
+-- The key or attunement this character still lacks, as steps before the way in: the attunement guide's
+-- own steps (Dungeons.AttuneGuide, less its closing step: the way in is this guide's), else, where the page
+-- lists no steps for it, one step naming it. Dungeons.KeyMissing is the cheap check the Dungeons page uses: a
+-- missing key is something to pick up for (a guide is built for it, whatever the quests).
+function Dungeons.KeyMissing(key)
+	for _, a in ipairs(Dungeons.Attunements(key, LK().PlayerInfo().code)) do
+		if (a.kind == "key" or a.kind == "attunement") and not Dungeons.AttunementState(a).done then return true end
+	end
+	return false
+end
+
+function Dungeons.KeySteps(key)
+	local steps = {}
+	for _, a in ipairs(Dungeons.Attunements(key, LK().PlayerInfo().code)) do
+		if (a.kind == "key" or a.kind == "attunement") and not Dungeons.AttunementState(a).done then
+			local def = Dungeons.AttuneGuide(key, a.id)
+			if def and #def.steps > 0 then
+				for _, s in ipairs(def.steps) do
+					local goals = {}
+					for _, g in ipairs(s.goals) do
+						if not (g.t == "goto" and g.entrance) then goals[#goals + 1] = g end
+					end
+					if #goals == #s.goals then
+						steps[#steps + 1] = s
+					elseif #goals > 0 then
+						-- The closing step's notes (not open yet, how to get it) stay on the step before.
+						local into = steps[#steps]
+						if into then
+							for _, g in ipairs(goals) do into.goals[#into.goals + 1] = g end
+						else
+							s.goals = goals
+							steps[#steps + 1] = s
+						end
+					end
+				end
+			else
+				-- The step's title names the key; its line says the state, not the name again.
+				local name = a.item and a.item.name or a.name
+				steps[#steps + 1] = { title = name, goals = { { t = "note", text = L["Not in your bags"] } } }
+			end
+		end
+	end
+	return steps
+end
+
 function Dungeons.PickupGuide(key)
 	local plan, err = Dungeons.PickupPlan(key)
 	if not plan then return nil, err end
-	if #plan.take == 0 and #plan.fetch == 0 then return nil, "nothing" end
+	-- A quest the key's own steps take (Legends of Maraudon, done whole on the way to the Scepter of
+	-- Celebras' portal) is theirs: no second accept of it at its giver.
+	local keys = Dungeons.KeySteps(key)
+	local keyed = {}
+	for _, s in ipairs(keys) do
+		for _, g in ipairs(s.goals or {}) do if g.t == "accept" and g.quest then keyed[g.quest] = true end end
+	end
+	if next(keyed) then
+		local take = {}
+		for _, t in ipairs(plan.take) do if not keyed[t.quest.id] then take[#take + 1] = t end end
+		plan.take = take
+	end
+	local outside = Dungeons.OutsideWork(plan)
+	local work = 0
+	for _, w in ipairs(outside) do if not w.chain then work = work + 1 end end
+	if #plan.take == 0 and #plan.fetch == 0 and work == 0 and #plan.skipped == 0 and #keys == 0 then return nil, "nothing" end
 	local d = plan.dungeon
-	local steps, pre = route(key, plan)
-	if #steps == 0 then return nil, "nothing" end
+	local steps, pre = route(key, plan, outside)
+	if #steps == 0 and #plan.skipped == 0 and #keys == 0 then return nil, "nothing" end
 	local last = { title = d.name, goals = {} }
 	-- The quests already in the log: one line in the step's note, not a row
 	-- each above the way in (#1591: four rows before "Enter Ragefire Chasm").
@@ -1955,16 +2937,32 @@ function Dungeons.PickupGuide(key)
 	-- The hand-in half (Dungeons/Handin.lua) is built after the run, from the
 	-- quests then finished; this guide's own end offers it (UI/GuideFrame), and
 	-- so does the dungeon's page.
-	last.goals[#last.goals + 1] = { t = "note", text = L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] }
+	last.goals[#last.goals + 1] = { t = "note", text = L["After the run: Hand in the quests"] }
+	-- A key step that only takes a quest where the step before it ends joins that step, as the route's own stops
+	-- do (the City of Dalaran's Heart of Disruption, from the Image of Archmage Modera Blood in the Streets is
+	-- handed in to).
+	for _, s in ipairs(keys) do
+		local prev, accepts = steps[#steps], false
+		for _, g in ipairs(s.goals or {}) do
+			if g.t == "accept" then accepts = true elseif g.t ~= "note" then accepts = nil; break end
+		end
+		if accepts and prev and sameStop(prev.goals, s.goals) and not titleTwice(prev.goals, s.goals) then
+			for _, g in ipairs(s.goals) do prev.goals[#prev.goals + 1] = g end
+			if s.note then prev.note = prev.note and (prev.note .. " " .. s.note) or s.note end
+		else
+			steps[#steps + 1] = s
+		end
+	end
 	steps[#steps + 1] = last
-	-- How much of the way is prerequisites, and about how long they take: on
-	-- the first goal, the first thing the window says.
+	-- That the way starts with prerequisites, and about how long they take: on
+	-- the first goal, the first thing the window says (one short why, no counts).
 	local first = steps[1] and steps[1].goals and steps[1].goals[1]
 	if pre.n > 0 and first then
-		local head = format(L["%d of this guide's %d steps are prerequisite quests (about %s)."], pre.n, #steps, Dungeons.PrereqTime(pre.seconds))
+		local head = format(L["Prerequisite quests first, about %s."], Dungeons.PrereqTime(pre.seconds))
 		first.note = first.note and (head .. " " .. first.note) or head
 	end
-	return { title = format(L["%s: pick up the quests"], d.name), steps = steps, dungeon = key }
+	-- kind "dungeon" (Core/Guides.lua, GuideKinds): the window shows the run's regions (UI/GuideFrameKindDungeon.lua).
+	return { title = format(L["%s: pick up the quests"], d.name), steps = steps, dungeon = key, kind = "dungeon" }
 end
 
 function Dungeons.PickUp(key)

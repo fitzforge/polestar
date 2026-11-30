@@ -118,6 +118,68 @@ fn bag_button_deletes_only_on_a_second_press_within_five_seconds_and_only_the_it
 	assert_eq!(out[4], 1, "never with something on the cursor");
 }
 
+#[test]
+fn bag_button_requires_a_fresh_confirmation_when_the_same_stack_changes() {
+	let out = run(&[
+		BAGS,
+		r#"
+		local S = QoL.Space
+		q.items[1].price = 0
+		fill(0)
+		QoL.Marks.Set(2, "keep")
+		bagsChanged()
+
+		emit(S.Press())
+		q.addItem(0, 1, 1, 3)
+		emit(S.Press())
+		q.items[1].price = 9
+		emit(S.Press())
+		emit(#calls("DeleteCursorItem"))
+		emit(S.Press())
+		emit(q.deleted)
+	"#,
+	]
+	.concat());
+	assert_eq!(out[0], "armed");
+	assert_eq!(out[1], "armed", "a quantity change needs a new confirmation");
+	assert_eq!(out[2], "armed", "a price change needs a new confirmation");
+	assert_eq!(out[3], 0, "none of the changed stacks was deleted");
+	assert_eq!(out[4], "deleted", "the next press can delete the confirmed stack");
+	assert_eq!(out[5], json!([1]));
+}
+
+#[test]
+fn bag_button_tooltip_refreshes_when_the_stack_price_loads() {
+	let out = run(&[
+		BAGS,
+		r#"
+		local S, b = QoL.Space, QoL.Buttons.bag
+		q.items[1].price, q.items[1].uncached = 5117, true
+		fill(0)
+		QoL.Marks.Set(2, "keep")
+		bagsChanged()
+		stub.RunScript(b, "OnEnter")
+		emit(table.concat(GameTooltip.lines, " "):find("?", 1, true) ~= nil)
+		emit(S.Press())
+
+		q.items[1].uncached = false
+		stub.fire("GET_ITEM_INFO_RECEIVED", 1, true)
+		stub.advance(0.1)
+		emit(S.Junk().value)
+		emit(table.concat(GameTooltip.lines, " "):find("34", 1, true) ~= nil)
+		emit(S.Armed())
+		emit(S.Press())
+	"#,
+	]
+	.concat());
+	assert_eq!(out[0], true, "the open tooltip shows that the price is unknown");
+	assert_eq!(out[1], "armed");
+	assert_eq!(out[2], 10234, "the suggestion now has the full stack value");
+	assert_eq!(out[3], true, "the open tooltip shows the new price");
+	assert_eq!(out[4], false, "the newly priced stack is no longer armed");
+	assert_eq!(out[5], "armed", "the next press confirms the price now shown");
+}
+
 // #2369: with a bag in the bags and a bag slot empty, the bag button offered to delete junk instead of equipping the
 // bag. A bag that takes any item now comes first, on one press; a soul bag or a quiver is never offered, and with
 // every bag slot taken the button goes back to the junk.

@@ -31,13 +31,25 @@
 //   [!]buff <spell>                           the character has that aura (a buff or a debuff)
 //   [!]equipped <item>                        the character wears the item
 //   [!]indoors                                the character is indoors (a cave, a mine, a building)
+//   [!]spec <spell>                           the character knows that profession specialisation, or knows
+//                                             none of its choice and picked it in the guide window (SPECS)
 // value = { k, neg?, op?, n?, frac?, q?, item?, spell?, name?, label?, faction?, standing?, points? }; `q` is a list for onquest.
 
 const { levelPoint } = require('../game/xp');
 const { readMoney } = require('./money');
 
 const INT_RE = /^\d+$/;
-const KINDS = ['level', 'money', 'onquest', 'complete', 'turnedin', 'available', 'has', 'upgrade', 'zone', 'subzone', 'bound', 'dungeon', 'done', 'skill', 'cooldown', 'group', 'knows', 'taxi', 'rep', 'buff', 'equipped', 'indoors'];
+const KINDS = ['level', 'money', 'onquest', 'complete', 'turnedin', 'available', 'has', 'upgrade', 'zone', 'subzone', 'bound', 'dungeon', 'done', 'skill', 'cooldown', 'group', 'knows', 'taxi', 'rep', 'buff', 'equipped', 'indoors', 'spec'];
+// Profession specialisations, each a list of the spells a character learns one of, with the client's names
+// (SpellName, build 1.60.1.70532): the `spec` goal and predicate (docs/GUIDE_FORMAT.md, "Specialisations").
+const SPECS = [
+	[[9788, 'Armorsmith'], [9787, 'Weaponsmith']],
+	[[17041, 'Master Axesmith'], [17040, 'Master Hammersmith'], [17039, 'Master Swordsmith']],
+	[[20219, 'Gnomish Engineer'], [20222, 'Goblin Engineer']],
+	[[10656, 'Dragonscale Leatherworking'], [10658, 'Elemental Leatherworking'], [10660, 'Tribal Leatherworking']],
+];
+// The list of specialisation spells `spell` is one of, or undefined.
+const specList = (spell) => SPECS.find((l) => l.some(([s]) => s === Number(spell)));
 // The standings, as the `rep` goal and predicate name them (1 Hated .. 8 Exalted).
 const STANDINGS = { hated: 1, hostile: 2, unfriendly: 3, neutral: 4, friendly: 5, honored: 6, revered: 7, exalted: 8 };
 // "Revered", "7", "Revered+12000" -> { value, points? } | { error } | null (not a standing at all).
@@ -62,7 +74,7 @@ function readStandingText(text) {
 const LABEL_RE = /^[A-Za-z0-9_-]+$/;
 const QUEST_ONE = new Set(['complete', 'turnedin', 'available', 'group']);
 const PLACE = new Set(['zone', 'subzone', 'bound']);
-const USAGE = `predicates: level<N, level>=N, money>=1s, [!]onquest <quest>, [!]complete <quest>, [!]turnedin <quest>, [!]available <quest>, [!]has <item> [xN], [!]upgrade <item>, [!]zone "<Name>", [!]subzone "<Name>", [!]bound "<Location>", [!]dungeon "<Name>", [!]done <label>, [!]skill <Profession> <N>, [!]cooldown item <item>, [!]cooldown spell <spell>, [!]group <quest>, [!]knows <spell>, [!]taxi "<Flight point>", [!]rep <Faction> <Standing>[+<points>], [!]buff <spell>, [!]equipped <item>, [!]indoors`;
+const USAGE = `predicates: level<N, level>=N, money>=1s, [!]onquest <quest>, [!]complete <quest>, [!]turnedin <quest>, [!]available <quest>, [!]has <item> [xN], [!]upgrade <item>, [!]zone "<Name>", [!]subzone "<Name>", [!]bound "<Location>", [!]dungeon "<Name>", [!]done <label>, [!]skill <Profession> <N>, [!]cooldown item <item>, [!]cooldown spell <spell>, [!]group <quest>, [!]knows <spell>, [!]taxi "<Flight point>", [!]rep <Faction> <Standing>[+<points>], [!]buff <spell>, [!]equipped <item>, [!]indoors, [!]spec <spell>`;
 
 // A name written quoted or bare: `"Razor Hill"` or `Razor Hill`.
 function nameOf(text) {
@@ -150,6 +162,11 @@ function parseWhen(rest) {
 		value.spell = Number(args);
 		return { value };
 	}
+	if (kind === 'spec') {
+		if (!INT_RE.test(args) || Number(args) <= 0) return { error: "`spec` needs a specialisation's spell id: spec <spell>" };
+		value.spell = Number(args);
+		return { value };
+	}
 	if (kind === 'indoors') {
 		if (args) return { error: '`indoors` takes nothing after it' };
 		return { value };
@@ -196,4 +213,4 @@ function levelRange(p) {
 	return [p.n, 60];
 }
 
-module.exports = { STANDINGS, readStandingText, parseWhen, levelRange, PLACE, KINDS };
+module.exports = { STANDINGS, readStandingText, parseWhen, levelRange, PLACE, KINDS, SPECS, specList };

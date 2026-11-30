@@ -1,6 +1,6 @@
 //! Every setting a player could have saved before the settings window keeps its value. The fixture
 //! (settings-0.3.6.lua) is every setting Polestar 0.3.6 registered (next before the settings window: 267
-//! defaults; nav.minimapRouteSize is left out, 0.3.6 itself moves it into the per-style sizes at every
+//! defaults, less qol.pingTarget, which 0.4.4 drops with a migration; nav.minimapRouteSize is left out, 0.3.6 itself moves it into the per-style sizes at every
 //! login) plus the four positions and states it saved with no default, each with a value its own controls
 //! could have written (another choice, the far end of a slider, the other state of a switch, a colour, a
 //! dragged position). Loaded into PolestarDB.settings as 0.3.6 left it, every one must read
@@ -102,7 +102,7 @@ local n = 0
 for _ in pairs(__FIXTURE) do n = n + 1 end
 emit({ count = n, wrong = check("after login"), unknown = unknown, profile = Polestar.Profiles and Polestar.Profiles.Active() or "none",
 	moved = PolestarDB.profiles ~= nil and next(PolestarDB.profiles) ~= nil })"#);
-	assert_eq!(out["count"], 271, "the fixture: 267 settings and 4 saved positions or states");
+	assert_eq!(out["count"], 270, "the fixture: 266 settings and 4 saved positions or states");
 	let wrong = list(&out["wrong"]);
 	assert!(wrong.is_empty(), "{} settings lost their saved value:\n{}", wrong.len(), wrong.join("\n"));
 	let retired = crate::settings_coverage::retired();
@@ -491,4 +491,30 @@ fn a_profile_string_from_before_0_4_3_leaves_skip_grey_quests_at_today_s_default
 	assert_eq!(out["old"], json!({ "ui.textSize": 1.3 }), "nothing added to the string");
 	assert_eq!(out["oldQuests"], false);
 	assert_eq!(out["new"], json!({ "behavior.skipGrey": false }));
+}
+
+// The guide window's finished-quests row (guideWindow.handinRow, a 0.4.4 preview) is gone: the migration "handinRowGone"
+// drops its saved switch from the settings in use and every stored profile, and leaves the rest of the guide window's
+// settings as they were.
+#[test]
+fn the_hand_in_rows_saved_switch_is_dropped_from_every_profile_and_the_rest_stays() {
+	let saved = r#"PolestarDB = { schema = 1, welcomeSeen = 1, migrations = { guideTextSize = true, skipGreyOn = true },
+		settings = { guideWindow = { handinRow = false, pace = false } },
+		profiles = { Mine = { guideWindow = { handinRow = true, xpLine = false } }, Plain = { ui = { scale = 1.2 } } } }
+		PolestarCharDB = { schema = 1, welcomeSeen = 1 }"#;
+	let out = grey_session(
+		Some(saved),
+		r#"local function g(t) return type(t) == "table" and type(t.guideWindow) == "table" and t.guideWindow or {} end
+		local S, M = g(PolestarDB.settings), g(PolestarDB.profiles.Mine)
+		emit({ accountRow = S.handinRow == nil, accountPace = S.pace, mineRow = M.handinRow == nil, mineXpLine = M.xpLine,
+			plain = PolestarDB.profiles.Plain.ui.scale, marked = PolestarDB.migrations.handinRowGone or false,
+			registered = Polestar.GetDefault("guideWindow.handinRow") ~= nil })"#,
+	);
+	assert_eq!(out["accountRow"], true, "the settings in use lose the switch");
+	assert_eq!(out["accountPace"], false, "and keep the others");
+	assert_eq!(out["mineRow"], true, "a stored profile loses it too");
+	assert_eq!(out["mineXpLine"], false);
+	assert_eq!(out["plain"], 1.2, "a profile without it is untouched");
+	assert_eq!(out["marked"], true);
+	assert_eq!(out["registered"], false, "no setting by that name any more");
 }
