@@ -306,7 +306,7 @@ end
 -- hold (Own.optionClosed) is left out; one that may still hold at the
 -- hand-off stays, and the cache is built again once it is closed. An
 -- experimental offer counts only once taken (Own.offerTaken); the cache is
--- built again when that changes. With `base` (Chain quests only), the guides
+-- built again when that changes. With `base` (Prerequisites), the guides
 -- after g as registered, not as planned for the character (Own.withFeeders:
 -- a planned guide leaves out the accepts whose lead-ins are in another zone,
 -- the very ones g is to feed); cached apart.
@@ -331,7 +331,7 @@ function Own.chainOf(g, base)
 	end
 	local open = {}
 	local pres, accepts = {}, {}
-	-- laterTurnins: the hand-ins of the guides after g ({ goal, ... }, once per quest), for Chain quests only.
+	-- laterTurnins: the hand-ins of the guides after g ({ goal, ... }, once per quest), for Prerequisites.
 	local laterTurnins, turninSeen = {}, {}
 	-- unknown: a guide down the chain is not loaded, so what it needs is not known.
 	local unknown = false
@@ -467,7 +467,7 @@ end
 -- and open.
 local function greyNeed(goal)
 	if not (goal.t == "accept" or goal.direct) then return nil end
-	-- Chain quests only (Own.chainOnlyIn): every accept not taken yet, grey or
+	-- Prerequisites (Own.chainOnlyIn): every accept not taken yet, grey or
 	-- not, stays only when a later guide needs it (Own.chainOnlyNeeds) or it
 	-- is worth its XP and on the chain's way (Own.chainOnlyNear: { near =
 	-- true, quest, xp, secs }); the second result says the guide is in that
@@ -605,7 +605,7 @@ local function layoutOf(g)
 	return l
 end
 
--- "Chain quests only" (behavior.chainOnly): going back to a leveling guide
+-- "Prerequisites" (behavior.chainOnly): going back to a leveling guide
 -- that leads to one open in another tab (a fresh start's "Open <guide>", a
 -- character out-levelling a zone in a dungeon), the guide keeps only what the
 -- guides after it need, grey or not: the prerequisites of their accepts that
@@ -640,7 +640,7 @@ function Own.chainOnlyNeeds(g, level)
 	return set
 end
 
--- Whether guide g runs as "Chain quests only": the setting on, a leveling
+-- Whether guide g runs as "Prerequisites": the setting on, a leveling
 -- guide, and a guide after it (`next`, every route choice, down the chain) is
 -- open in another tab, so the player went back to it. Read once per
 -- evaluation (Own.behindTab: the tabs are further down the file).
@@ -654,7 +654,7 @@ function Own.chainOnlyIn(g)
 	return val
 end
 
--- A quest in the log that Chain quests only leaves out of the loaded guide:
+-- A quest in the log that Prerequisites leaves out of the loaded guide:
 -- no later guide needs it and it is not ready to hand in (one ready to hand
 -- in stays: its XP is a talk away). Its objectives and hand-in go with it.
 function Own.chainOnlyLog(q)
@@ -6547,7 +6547,7 @@ function Own.detours(cand, ahead)
 	return secs
 end
 
--- Chain quests only, the quests on the way (Own.chainOnlyIn): beside what the
+-- Prerequisites, the quests on the way (Own.chainOnlyIn): beside what the
 -- later guides need (Own.chainOnlyNeeds), guide g keeps a quest of its own
 -- that is worth its XP and little out of the chain's way. Worth it: it pays
 -- the character at least CHAIN_NEAR_SHARE of a typical quest at their level,
@@ -8134,7 +8134,7 @@ local function goalView(s, g, goal, stepStatus, group)
 	local need, chainOnly = nil, nil
 	if player then need, chainOnly = greyNeed(goal) end
 	-- A grey accept "Skip grey quests" keeps: the open accept it leads to.
-	-- With Chain quests only, every accept kept: the later guide's quest it
+	-- With Prerequisites, every accept kept: the later guide's quest it
 	-- leads to, or the later guide's hand-in of this very quest.
 	local opens = need or nil
 	local keptText = nil
@@ -15616,11 +15616,11 @@ function Engine.LeftOutHere(i, alone)
 			-- little XP, or too far off the chain's way.
 			local _, near = Own.chainOnlyNear(guide, player.level or 1)
 			local r = near[q]
-			local text = L["No later guide needs it (Chain quests only)"]
+			local text = L["No later guide needs it (Prerequisites)"]
 			if r and r.low then
-				text = L["Pays %d XP, under half a quest at your level (Chain quests only)"]:format(r.xp)
+				text = L["Pays %d XP, under half a quest at your level (Prerequisites)"]:format(r.xp)
 			elseif r and r.secs and r.secs < math.huge then
-				text = L["Off the way: %d s there and back (Chain quests only)"]:format(math.floor(r.secs + 0.5))
+				text = L["Off the way: %d s there and back (Prerequisites)"]:format(math.floor(r.secs + 0.5))
 			end
 			return add(s, goal, "chainOnly", text, { kind = "chainOnly" })
 		end

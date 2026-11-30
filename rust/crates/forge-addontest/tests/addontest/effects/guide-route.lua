@@ -42,7 +42,7 @@ return {
 			{ goals = { { t = "accept", quest = 104, title = "Current", qlvl = 19 } } },
 			{ goals = { { t = "level", level = 30 } } },
 		} })
-		-- Chain quests only (engine-chain-only.rs): Early leads to Later, whose quest needs Lead-in; Side leads nowhere.
+		-- Prerequisites (engine-chain-only.rs): Early leads to Later, whose quest needs Lead-in; Side leads nowhere.
 		Polestar.RegisterGuide({ id = "test/early", pack = "test", title = "Early", minLevel = 1, maxLevel = 10, next = "test/later", steps = {
 			{ goals = { { t = "accept", quest = 301, title = "Lead-in" } } },
 			{ goals = { { t = "accept", quest = 303, title = "Side" } } },

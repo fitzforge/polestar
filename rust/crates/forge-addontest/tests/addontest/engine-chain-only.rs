@@ -1,4 +1,4 @@
-//! "Chain quests only" (behavior.chainOnly, off by default): a character who out-levelled a zone (dungeons) goes
+//! "Prerequisites" (behavior.chainOnly, off by default): a character who out-levelled a zone (dungeons) goes
 //! back to an earlier leveling guide while a later one is open in another tab. The earlier guide keeps only what
 //! the later guides need: the lead-ins to their quests, down the chain through this guide's own quests, and the
 //! quests they hand in. Everything else is left out, a quest in the log that no later guide needs too, unless it
@@ -136,7 +136,7 @@ fn quests_on_the_chain_s_way_paying_half_a_quest_at_your_level_stay_the_rest_say
 	assert_eq!(s(&out, "a308"), "na", "{out}");
 	let here: Vec<&str> = out["out"].as_array().map(|a| a.iter().filter_map(Value::as_str).collect()).unwrap_or_default();
 	assert!(here.iter().any(|h| h.starts_with("307 chainOnly: Off the way: ")), "{out}");
-	assert!(here.contains(&"308 chainOnly: Pays 400 XP, under half a quest at your level (Chain quests only) [chainOnly]"), "{out}");
+	assert!(here.contains(&"308 chainOnly: Pays 400 XP, under half a quest at your level (Prerequisites) [chainOnly]"), "{out}");
 	assert!(!here.iter().any(|h| h.starts_with("306 ") || h.starts_with("309 ")), "{out}");
 }
 
@@ -262,7 +262,7 @@ fn going_back_with_a_later_guide_open_keeps_only_the_quests_the_later_guides_nee
 	assert_eq!(s(&out, "a305"), "na", "{out}");
 	assert_eq!(s(&out, "t305"), "na", "{out}");
 	let here: Vec<&str> = out["out"].as_array().map(|a| a.iter().filter_map(Value::as_str).collect()).unwrap_or_default();
-	assert!(here.contains(&"303 chainOnly: No later guide needs it (Chain quests only) [chainOnly]"), "{out}");
+	assert!(here.contains(&"303 chainOnly: No later guide needs it (Prerequisites) [chainOnly]"), "{out}");
 	assert!(!here.iter().any(|h| h.starts_with("301 ") || h.starts_with("302 ") || h.starts_with("304 ")), "{out}");
 }
 

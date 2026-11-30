@@ -3553,9 +3553,9 @@ GF.Part(function(GF)
 					fl.psOutFix = "skipGrey"
 					fl.Chevron:SetTexture(Theme.Media("chevron-right"))
 				end
-				-- Chain quests only (Engine Own.chainOnlyIn): the whole guide back.
+				-- Prerequisites (Engine Own.chainOnlyIn): the whole guide back.
 				if chainOnly then
-					local fl = addLine("leftOutChainFix", "skip", "accent", "|c" .. Theme.Hex("accent") .. L["Turn off Chain quests only"] .. "|r", nil, L["Chain quests only"], false)
+					local fl = addLine("leftOutChainFix", "skip", "accent", "|c" .. Theme.Hex("accent") .. L["Turn off Prerequisites"] .. "|r", nil, L["Prerequisites"], false)
 					fl.psOutFix = "chainOnly"
 					fl.Chevron:SetTexture(Theme.Media("chevron-right"))
 				end

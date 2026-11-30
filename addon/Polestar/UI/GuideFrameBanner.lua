@@ -666,15 +666,15 @@ ns.UI.GuideFrame.Part(function(GF)
 			-- no minutes: "it freaks people out that they're behind").
 			banner.Icon:SetTexture(Theme.Media("icon-level"))
 			banner.Text:SetText(string.format(L["Some of this guide's quests follow on from %s. Start there for the full set, or carry on here; the guide fills in with nearby quests."], n.fromTitle))
-			-- Chain quests only (behavior.chainOnly): that guide then keeps only
+			-- Prerequisites (behavior.chainOnly): that guide then keeps only
 			-- the quests this guide and the ones after it need, and the one link
 			-- says so; off, the second link opens it that way and turns the
 			-- setting on.
 			if ns.Get("behavior.chainOnly") then
-				placeLink(banner.Jump, L["Chain quests only"], 0, -4)
+				placeLink(banner.Jump, L["Prerequisites"], 0, -4)
 			else
 				local w = placeLink(banner.Jump, string.format(L["Open %s"], n.fromTitle), 0, -4)
-				placeLink(banner.Later, L["Chain quests only"], w + 10, -4)
+				placeLink(banner.Later, L["Prerequisites"], w + 10, -4)
 			end
 			banner.Close:Show()
 		elseif kind == "outlevel" then
@@ -1004,7 +1004,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			-- A skipped step looked at: back to the live one, the skip kept.
 			if E and E.Goto then E.Goto(n.live) end
 		elseif kind == "fresh" then
-			-- Open the earlier guide for the quests that lead here only (Chain quests only).
+			-- Open the earlier guide for the quests that lead here only (Prerequisites).
 			notices.freshSeen[n.guideId] = true
 			ns.Set("behavior.chainOnly", true)
 			if E and E.OpenTab then E.OpenTab(n.from, true) end
