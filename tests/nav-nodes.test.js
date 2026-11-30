@@ -192,6 +192,43 @@ emit({ near = mapOn(1412, 1), far = mapOn(1412, 0.02) })`);
 	assert.equal(out.far, 0, 'more than 22 yards a unit on screen: no carpet of dots');
 });
 
+// Fitz, 0.4.4: "On the normal map, these icons are way too big (I have this zoomed in all the way)". The zone map's
+// spawn icons stay smaller than the guide's own pins (15.4 px zoomed out), never grow as the map zooms in (where the
+// spawns spread out), and follow "World map size" (nav.worldIconSize) as the guide's pins do, at once.
+test('a spawn icon on the zone map: smaller than the guide\'s pins, never larger zoomed in, and it follows World map size', () => {
+	const out = run(`open({ "test/mining" }, "test/mining")
+-- The first shown spawn icon's size on screen (its canvas's scale times its own), the map at zoom \`z\` (0..1), scale \`s\`.
+function iconPx(z, s)
+	if z then WorldMapFrame.ScrollContainer.zoomPercent = z; mapOn(1412, s) end
+	stub.runMapFrame(WorldMapFrame, 0.05)
+	local function find(f)
+		local shadow, icon = false, nil
+		for _, r in ipairs({ f:GetRegions() }) do
+			if r:IsShown() then
+				if tostring(r:GetTexture() or ""):find("node%-shadow") then shadow = true
+				elseif r:GetDrawLayer() == "ARTWORK" then icon = icon or r end
+			end
+		end
+		if shadow and icon then return icon end
+		for _, c in ipairs({ f:GetChildren() }) do
+			local hit = find(c)
+			if hit then return hit end
+		end
+	end
+	local icon = find(WorldMapFrame:GetCanvas())
+	return icon and icon:GetWidth() * WorldMapFrame:GetCanvasScale() or false
+end
+local r = { out = iconPx(0, 1), zin = iconPx(1, 2.5) }
+iconPx(0, 1)
+Polestar.Set("nav.worldIconSize", 1.5)
+r.big = iconPx()
+emit(r)`);
+	assert.ok(out.out, 'a spawn icon on the zone map');
+	assert.ok(out.out < 15.4, `zoomed out ${out.out} px: smaller than the guide's pins`);
+	assert.ok(out.zin <= out.out, `zoomed in ${out.zin} px, never larger than zoomed out (${out.out} px)`);
+	assert.ok(Math.abs(out.big - out.out * 1.5) < 1e-6, `World map size 150%: ${out.big} px, 1.5 times ${out.out}, at once`);
+});
+
 test('the minimap visits only the grid squares around the player, shows at most its cap, and redraws only when its view changes', () => {
 	const out = run(`open({ "test/mining" }, "test/mining")
 local s = Nodes.stats

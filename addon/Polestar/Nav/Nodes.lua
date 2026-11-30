@@ -40,7 +40,9 @@ local floor, sqrt, abs, min = math.floor, math.sqrt, math.abs, math.min
 local CELL = 200 -- yards a grid square of the point index
 local MAX_MINIMAP = 80
 local MAX_WORLD = 2000
-local WORLD_PX, WORLD_PX_ZOOMED = 16, 20 -- an icon's size on screen, the map zoomed out and in
+-- An icon's size on screen, the map zoomed out and in, times "World map size" (nav.worldIconSize): smaller than the
+-- guide's own pins, and never larger zoomed in, where the spawns spread out (Fitz, 0.4.4: "way too big").
+local WORLD_PX, WORLD_PX_ZOOMED = 13, 12
 local ICON_ZOOM = 0.12 -- an item icon's edge cut away on each side: its art (the ore, the herb) fills the disc, never the icon's frame
 local SHADOW_SCALE = 1.25 -- Media/Nav/node-shadow's size to the icon's (its soft edge past the icon's)
 local MINIMAP_PX = 18 -- a ring's size (Media/Nav/node-ring: its hole about 9 px, the tracking blip's dot inside)
@@ -748,7 +750,7 @@ local function drawView(v)
 	host:SetFrameLevel(v:Level("PIN_FRAME_LEVEL_QUEST_BLOB"))
 	local u0, w0, u1, w1 = 0, 0, 1, 1
 	if not b then u0, w0, u1, w1 = viewRect(v) end
-	local size = WORLD_PX * v:PinScale(1, WORLD_PX_ZOOMED / WORLD_PX)
+	local size = WORLD_PX * v:PinScale(1, WORLD_PX_ZOOMED / WORLD_PX) * (tonumber(ns.Get("nav.worldIconSize")) or 1)
 	local list = kindList()
 	local alpha = tonumber(ns.Get("nav.worldPinAlpha")) or 1
 	local C = ns.Compat
@@ -950,7 +952,7 @@ ns.On("SETTING_CHANGED", function(path)
 		ns.Fire("STEP_UPDATED")
 	elseif path == "nav.minimapIconSize" or path == "nav.minimapPinAlpha" then
 		redrawMinimap()
-	elseif path == "nav.worldPinAlpha" then
+	elseif path == "nav.worldPinAlpha" or path == "nav.worldIconSize" then
 		redrawWorld()
 	end
 end)
