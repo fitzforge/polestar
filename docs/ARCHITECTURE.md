@@ -9368,8 +9368,9 @@ council with Eitrigg in Orgrimmar). Over the limit (Uldaman's Horde trip:
 Seeing What Happens to the Uldum Pedestal in Tanaris; Eitrigg's Wisdom from
 Kargath to Thrall without a hearth in Orgrimmar; with one it is led there) it
 is only accepted, and its accept says where it is handed in and what it leads
-to ("Hand in “Eitrigg's Wisdom” to Thrall, Orgrimmar. Leads to “For The
-Horde!”. Next run: Head of Rend Blackhand in Blackrock Spire."). A follow-up that is one of
+to: what of that is inside where, else its titles ("Hand in “Eitrigg's
+Wisdom” to Thrall, Orgrimmar. Next run: Head of Rend Blackhand in Blackrock
+Spire."; "… Leads to “Uthel'nay's Reply”."). A follow-up that is one of
 the dungeon's own page quests done outside it, whose objectives are all
 errand items, gets an `errand` (#2173, Unending Torment's three Undercity
 items). An errand item is one no instance's NPC or object gives (that is the

@@ -97,8 +97,9 @@
 -- turn-ins it waits on, with no stop at its giver), in the order of Dungeons.OrderStops (the cheapest path
 -- through them, by travel time) from where the player stands, inside the
 -- dungeon from its entrance, where the run ends, with no fixed end (kept
--- per character as CharState().dungeonHandin[key]). Stops at the same NPC in a row are one
--- step. The last step lists the quests not handed in as notes.
+-- per character as CharState().dungeonHandin[key]). Stops at the same NPC in a row are one step,
+-- and a stop that only gives quests joins the step before it when that step ends within SAME_STOP
+-- yards of it. The last step lists the quests not handed in as notes.
 
 local ADDON, ns = ...
 local L = ns.L
@@ -108,11 +109,21 @@ local type, ipairs, format, concat, sort = type, ipairs, string.format, table.co
 
 local KIND = "handin"
 local NEAR = 60 -- seconds of travel from a turn-in to a follow-up's giver
+local SAME_STOP = 60 -- yards: one stop's reach, the pick-up guide's (Dungeons/Pickup.lua)
 
 local function LK() return ns.Lookup end
 
 local function done(id) return ns.Compat.IsQuestCompleted(id) and true or false end
 local function inLog(id) return ns.Compat.IsOnQuest(id) and true or false end
+
+-- Yards between two points on one continent, else nil.
+local function yards(a, b)
+	local W = ns.Compat.MapToWorld
+	local c1, x1, y1 = W(a.map, a.x, a.y, a.f)
+	local c2, x2, y2 = W(b.map, b.x, b.y, b.f)
+	if not (c1 and c2) or c1 ~= c2 then return nil end
+	return math.sqrt((x2 - x1) ^ 2 + (y2 - y1) ^ 2)
+end
 
 -- Lookup.QuestEnd's { npc|object, name, spawn } -> a point.
 local function endPoint(e)
@@ -311,9 +322,10 @@ end
 -- A follow-up the trip accepts but whose turn-in it does not take (HandinFollowUps'
 -- `turnin`: over the detour, or across the sea: Eitrigg's Wisdom, taken from
 -- Warlord Goretooth in Kargath for Thrall in Orgrimmar): where it is handed
--- in ("Hand in “Eitrigg's Wisdom” to Thrall, Orgrimmar."), then the quests it
--- leads to that this character can take ("Leads to “For The Horde!”."), with
--- what of theirs is inside where (runNote), else nil.
+-- in ("Hand in “Eitrigg's Wisdom” to Thrall, Orgrimmar."), then what of the
+-- quests it leads to that this character can take is inside where (runNote:
+-- "Next run: Head of Rend Blackhand in Blackrock Spire."), else what they are
+-- ("Leads to “…”."); else nil.
 local function farNote(f, here)
 	local t = f.turnin
 	if not t then return nil end
@@ -328,7 +340,7 @@ local function farNote(f, here)
 			runs[#runs + 1] = runNote(n, here)
 		end
 	end
-	if #titles > 0 then parts[#parts + 1] = format(L["Leads to %s."], concat(titles, ", ")) end
+	if #titles > 0 and #runs == 0 then parts[#parts + 1] = format(L["Leads to %s."], concat(titles, ", ")) end
 	for _, r in ipairs(runs) do parts[#parts + 1] = r end
 	return concat(parts, " ")
 end
@@ -936,11 +948,17 @@ function Dungeons.HandinGuide(key)
 		end
 	end
 	local order = Dungeons.OrderStops(stops, from, nil, "dungeonHandin", key)
-	local steps, lastKey = {}, nil
+	local steps, lastKey, lastAt = {}, nil, nil
 	for _, i in ipairs(order) do
 		local s = stops[i]
-		-- Stops at the same NPC in a row are one step.
-		local step = lastKey == s.npcKey and steps[#steps] or nil
+		-- Stops at the same NPC in a row are one step; and a stop that only gives quests joins the step before it
+		-- when that step ends within SAME_STOP of it, as the pick-up guide joins them (Deliana in Ironforge, whom
+		-- the data has twice 0.1 apart: one takes An Earnest Proposition, the other gives A Supernatural Device).
+		-- A stop with work of its own beside another (Ragged John by Keeper Remulos) stays a step.
+		local here = s.at.map and s.at or nil
+		local only = #s.accepts > 0 and #s.turnins == 0 and #s.talks == 0 and not s.errand
+		local d = only and here and lastAt and yards(lastAt, here)
+		local step = (lastKey == s.npcKey or (d and d <= SAME_STOP)) and steps[#steps] or nil
 		if not step then
 			step = { title = s.at.name or L["Quest giver"], goals = {} }
 			steps[#steps + 1] = step
@@ -990,7 +1008,7 @@ function Dungeons.HandinGuide(key)
 			if n then goal.note = goal.note and (goal.note .. " " .. n) or n end
 			step.goals[#step.goals + 1] = goal
 		end
-		lastKey = s.npcKey
+		lastKey, lastAt = s.npcKey, here
 	end
 	if #steps == 0 then return nil, "nothing" end
 	local last = steps[#steps]

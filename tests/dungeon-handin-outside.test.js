@@ -317,6 +317,21 @@ emit(trip())
 	assert.deepEqual(titles, ['Willow: turnin:7028 accept:90613', 'Council at the Pool: kill:90613', 'Willow: turnin:90613']);
 });
 
+test('a stop that only gives a quest joins the step before it when that step ends at the same spot; one 80 yards off does not', () => {
+	const [[, titles]] = run(`${FAR_DESOLACE}
+NPCS[90121] = npc(90121, "Ash", 1443, 62.2, 39.5)
+NPCS[90122] = npc(90122, "Rowan", 1443, 66.1, 39.5)
+local shards = { { type = "item", id = 17756, count = 5, text = "Shadowshard Fragment" } }
+QUESTS[90621] = quest(90621, "Word From Ash", 90121, shards)
+QUESTS[90622] = quest(90622, "Word From Rowan", 90122, shards)
+QUESTS[90621].pre, QUESTS[90622].pre = { 7028 }, { 7028 }
+Polestar.Codex.FollowUps = function(id) return id == 7028 and { QUESTS[90621], QUESTS[90622] } or {} end
+emit(trip())
+`);
+	// Desolace is 20 yards a map unit here: Ash 2 yards from Willow, Rowan 80.
+	assert.deepEqual(titles, ['Willow: turnin:7028 accept:90621', 'Rowan: accept:90622']);
+});
+
 test("a follow-up's way off the trip counts the planner's Hearthstone or teleport (Nav.EstimateTravel's later)", () => {
 	const [[accepts, titles]] = run(`${FAR_DESOLACE}
 QUESTS[90614] = quest(90614, "Word to Uthel'nay", 90103, {})
@@ -606,9 +621,10 @@ for (const [faction, race, key, log, id, re] of [
 	['Horde', 'Orc', 'blackrock-depths', ['4001!'], 4003, /^Next run: Emperor Dagran Thaurissan, Princess Moira Bronzebeard in Blackrock Depths\.$/],
 	['Horde', 'Orc', 'uldaman', ['2283!'], 2284, /^Next run: Remains of a Paladin in Uldaman\.$/],
 	// Eitrigg's Wisdom, taken from Warlord Goretooth in Kargath, is handed in to Thrall in Orgrimmar (across the sea):
-	// with no hearth there its accept says where, and what comes after.
+	// with no hearth there its accept says where, and where the chain goes next ("Next run:" names For The Horde!'s
+	// work; no "Leads to" beside it).
 	['Horde', 'Orc', 'blackrock-spire', ['4903!'], 4941,
-		/^Hand in “Eitrigg's Wisdom” to Thrall, Orgrimmar\. Leads to “For The Horde!”\. Next run: Head of Rend Blackhand in Blackrock Spire\.$/],
+		/^Hand in “Eitrigg's Wisdom” to Thrall, Orgrimmar\. Next run: Head of Rend Blackhand in Blackrock Spire\.$/],
 ]) {
 	test(`the trip's accept of quest ${id} (${key}, ${faction}) says which run it needs`, { skip: tripSkip }, () => {
 		const notes = Object.fromEntries(trip(faction, race, key, log, true));
@@ -639,6 +655,15 @@ end`);
 	assert.deepEqual(out.choice, out.heads);
 	assert.equal(out.choice.n, 2);
 	assert.deepEqual(out.run, [2, 2]);
+});
+
+// Blackrock Spire, Alliance: our data has Deliana in Ironforge twice, 0.1 apart (230319 takes An Earnest
+// Proposition, 16013 gives A Supernatural Device); the turn-in and the accept were two steps at one spot.
+test('An Earnest Proposition and A Supernatural Device at Deliana are one step (Blackrock Spire, Alliance)', { skip: tripSkip }, () => {
+	const steps = trip('Alliance', 'Human', 'blackrock-spire', ['84154!'], false);
+	const at = steps.filter((s) => s.title === 'Deliana');
+	assert.equal(at.length, 1, JSON.stringify(steps.map((s) => `${s.title}: ${s.goals.join(' ')}`)));
+	assert.ok(at[0].goals.includes('turnin:84154') && at[0].goals.includes('accept:8922'), at[0].goals.join(' '));
 });
 
 // With the Hearthstone bound in Orgrimmar, Thrall is a cast and a short walk from Kargath (the planner's way, as the
