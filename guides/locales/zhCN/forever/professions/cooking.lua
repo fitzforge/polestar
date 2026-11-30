@@ -9,220 +9,220 @@ return {
 	-- Step 1: Learn Cooking
 	-- {skill:185} Cooking
 	["Learn {skill:185}"] = "学习{skill:185}",
-	["No character level needed."] = "",
+	["No character level needed."] = "无角色等级要求。",
 
 	-- Step 2: Get 55 Raw Brilliant Smallfish
 	-- {item:6291} Raw Brilliant Smallfish
-	["Get 55 {item:6291}"] = "",
+	["Get 55 {item:6291}"] = "获取 55 条{item:6291}",
 	-- {item:6290} Brilliant Smallfish
-	["For 55 {item:6290}."] = "",
+	["For 55 {item:6290}."] = "用于制作 55 份{item:6290}。",
 
 	-- Step 3: Buy Recipe: Brilliant Smallfish · Tharynn Bouden, Catherine Leland, Nyoma, Gretta Ganter or Khara Deepwater
 	-- {item:6325} Recipe: Brilliant Smallfish · {npc:66} Tharynn Bouden · {npc:5494} Catherine Leland · {npc:4265} Nyoma · {npc:8508} Gretta Ganter · {npc:1684} Khara Deepwater
-	["Buy {item:6325} · {npc:66}, {npc:5494}, {npc:4265}, {npc:8508} or {npc:1684}"] = "",
+	["Buy {item:6325} · {npc:66}, {npc:5494}, {npc:4265}, {npc:8508} or {npc:1684}"] = "购买{item:6325} · {npc:66}、{npc:5494}、{npc:4265}、{npc:8508} 或{npc:1684}",
 
 	-- Step 4: Buy Recipe: Brilliant Smallfish · Sewa Mistrunner, Lizbeth Cromwell, Harn Longcast or Martine Tramblay
 	-- {item:6325} Recipe: Brilliant Smallfish · {npc:3029} Sewa Mistrunner · {npc:4574} Lizbeth Cromwell · {npc:5940} Harn Longcast · {npc:3550} Martine Tramblay
-	["Buy {item:6325} · {npc:3029}, {npc:4574}, {npc:5940} or {npc:3550}"] = "",
+	["Buy {item:6325} · {npc:3029}, {npc:4574}, {npc:5940} or {npc:3550}"] = "购买{item:6325} · {npc:3029}、{npc:4574}、{npc:5940} 或{npc:3550}",
 
 	-- Step 5: Use Recipe: Brilliant Smallfish
 	-- {item:6325} Recipe: Brilliant Smallfish
-	["Use {item:6325}"] = "",
+	["Use {item:6325}"] = "使用{item:6325}",
 	-- {item:6290} Brilliant Smallfish
-	["It teaches {item:6290}."] = "",
+	["It teaches {item:6290}."] = "使用后学会制作{item:6290}。",
 
 	-- Step 6: Go to a cooking fire
-	["Go to a cooking fire"] = "",
+	["Go to a cooking fire"] = "到烹饪用的火堆旁",
 	-- {item:279981} Basic Campfire Kit
-	["A {item:279981} placed from your bags counts too."] = "",
+	["A {item:279981} placed from your bags counts too."] = "也可以用背包里的{item:279981} 就地生火。",
 
 	-- Step 7: Cook 55 Brilliant Smallfish until 50
 	-- {item:6290} Brilliant Smallfish
-	["Cook 55 {item:6290} until 50"] = "",
+	["Cook 55 {item:6290} until 50"] = "制作 55 份{item:6290} 至 50",
 
 	-- Step 8: Get 55 Raw Longjaw Mud Snapper
 	-- {item:6289} Raw Longjaw Mud Snapper
-	["Get 55 {item:6289}"] = "",
+	["Get 55 {item:6289}"] = "获取 55 条{item:6289}",
 	-- {item:4592} Longjaw Mud Snapper
-	["For 55 {item:4592}."] = "",
+	["For 55 {item:4592}."] = "用于制作 55 份{item:4592}。",
 
 	-- Step 9: Train Journeyman Cooking
 	-- {skill:185} Cooking
-	["Train Journeyman {skill:185}"] = "",
+	["Train Journeyman {skill:185}"] = "学习中级{skill:185}",
 
 	-- Step 10: Buy Recipe: Longjaw Mud Snapper · Tharynn Bouden, Tansy Puddlefizz, Khara Deepwater, Nyoma or Nyalah Brightfire
 	-- {item:6328} Recipe: Longjaw Mud Snapper · {npc:66} Tharynn Bouden · {npc:5162} Tansy Puddlefizz · {npc:1684} Khara Deepwater · {npc:4265} Nyoma · {npc:257006} Nyalah Brightfire
-	["Buy {item:6328} · {npc:66}, {npc:5162}, {npc:1684}, {npc:4265} or {npc:257006}"] = "",
+	["Buy {item:6328} · {npc:66}, {npc:5162}, {npc:1684}, {npc:4265} or {npc:257006}"] = "购买{item:6328} · {npc:66}、{npc:5162}、{npc:1684}、{npc:4265} 或{npc:257006}",
 
 	-- Step 11: Buy Recipe: Longjaw Mud Snapper · Naal Mistrunner, Lizbeth Cromwell, Harn Longcast, Killian Sanatha or Nyalah Brightfire
 	-- {item:6328} Recipe: Longjaw Mud Snapper · {npc:3027} Naal Mistrunner · {npc:4574} Lizbeth Cromwell · {npc:5940} Harn Longcast · {npc:5748} Killian Sanatha · {npc:257006} Nyalah Brightfire
-	["Buy {item:6328} · {npc:3027}, {npc:4574}, {npc:5940}, {npc:5748} or {npc:257006}"] = "",
+	["Buy {item:6328} · {npc:3027}, {npc:4574}, {npc:5940}, {npc:5748} or {npc:257006}"] = "购买{item:6328} · {npc:3027}、{npc:4574}、{npc:5940}、{npc:5748} 或{npc:257006}",
 
 	-- Step 12: Use Recipe: Longjaw Mud Snapper
 	-- {item:6328} Recipe: Longjaw Mud Snapper
-	["Use {item:6328}"] = "",
+	["Use {item:6328}"] = "使用{item:6328}",
 	-- {item:4592} Longjaw Mud Snapper
-	["It teaches {item:4592}."] = "",
+	["It teaches {item:4592}."] = "使用后学会制作{item:4592}。",
 
 	-- Step 14: Cook 55 Longjaw Mud Snapper until 100
 	-- {item:4592} Longjaw Mud Snapper
-	["Cook 55 {item:4592} until 100"] = "",
+	["Cook 55 {item:4592} until 100"] = "制作 55 份{item:4592} 至 100",
 
 	-- Step 15: Get 53 Raw Bristle Whisker Catfish
 	-- {item:6308} Raw Bristle Whisker Catfish
-	["Get 53 {item:6308}"] = "",
+	["Get 53 {item:6308}"] = "获取 53 条{item:6308}",
 	-- {item:4593} Bristle Whisker Catfish
-	["For 53 {item:4593}."] = "",
+	["For 53 {item:4593}."] = "用于制作 53 份{item:4593}。",
 
 	-- Step 16: Buy Recipe: Bristle Whisker Catfish · Catherine Leland, Lindea Rabonne, Kilxx or Gritta Chumwater
 	-- {item:6330} Recipe: Bristle Whisker Catfish · {npc:5494} Catherine Leland · {npc:2383} Lindea Rabonne · {npc:3497} Kilxx · {npc:260487} Gritta Chumwater
-	["Buy {item:6330} · {npc:5494}, {npc:2383}, {npc:3497} or {npc:260487}"] = "",
+	["Buy {item:6330} · {npc:5494}, {npc:2383}, {npc:3497} or {npc:260487}"] = "购买{item:6330} · {npc:5494}、{npc:2383}、{npc:3497} 或{npc:260487}",
 
 	-- Step 17: Buy Recipe: Bristle Whisker Catfish · Naal Mistrunner, Ronald Burch, Derak Nightfall, Sewa Mistrunner, Kilxx or Gritta Chumwater
 	-- {item:6330} Recipe: Bristle Whisker Catfish · {npc:3027} Naal Mistrunner · {npc:4553} Ronald Burch · {npc:2397} Derak Nightfall · {npc:3029} Sewa Mistrunner · {npc:3497} Kilxx · {npc:260487} Gritta Chumwater
-	["Buy {item:6330} · {npc:3027}, {npc:4553}, {npc:2397}, {npc:3029}, {npc:3497} or {npc:260487}"] = "",
+	["Buy {item:6330} · {npc:3027}, {npc:4553}, {npc:2397}, {npc:3029}, {npc:3497} or {npc:260487}"] = "购买{item:6330} · {npc:3027}、{npc:4553}、{npc:2397}、{npc:3029}、{npc:3497} 或{npc:260487}",
 
 	-- Step 18: Use Recipe: Bristle Whisker Catfish
 	-- {item:6330} Recipe: Bristle Whisker Catfish
-	["Use {item:6330}"] = "",
+	["Use {item:6330}"] = "使用{item:6330}",
 	-- {item:4593} Bristle Whisker Catfish
-	["It teaches {item:4593}."] = "",
+	["It teaches {item:4593}."] = "使用后学会制作{item:4593}。",
 
 	-- Step 20: Cook 53 Bristle Whisker Catfish until 150
 	-- {item:4593} Bristle Whisker Catfish
-	["Cook 53 {item:4593} until 150"] = "",
+	["Cook 53 {item:4593} until 150"] = "制作 53 份{item:4593} 至 150",
 
 	-- Step 21: Buy 83 Hot Spices
 	-- {item:2692} Hot Spices
-	["Buy 83 {item:2692}"] = "",
+	["Buy 83 {item:2692}"] = "购买 83 份{item:2692}",
 	-- {item:5527} Goblin Deviled Clams
 	-- plural, as words: Roast Raptors = {item:12210} Roast Raptor
-	["For 28 {item:5527} and 55 Roast Raptors."] = "",
+	["For 28 {item:5527} and 55 Roast Raptors."] = "用于制作 28 份{item:5527} 和 55 份烤迅猛龙肉。",
 
 	-- Step 22: Get 28 Tangy Clam Meat
 	-- {item:5504} Tangy Clam Meat
-	["Get 28 {item:5504}"] = "",
+	["Get 28 {item:5504}"] = "获取 28 份{item:5504}",
 	-- {item:5527} Goblin Deviled Clams
-	["For 28 {item:5527}."] = "",
+	["For 28 {item:5527}."] = "用于制作 28 份{item:5527}。",
 
 	-- Step 23: Learn Goblin Deviled Clams
 	-- {spell:6500} Goblin Deviled Clams
-	["Learn {spell:6500}"] = "",
-	["The trainers teach it, not the book's seller."] = "",
+	["Learn {spell:6500}"] = "学习{spell:6500}",
+	["The trainers teach it, not the book's seller."] = "这道菜由烹饪训练师教授，教材则向售书商购买。",
 
 	-- Step 24: Buy Expert Cookbook · Shandrina
 	-- {item:16072} Expert Cookbook · {npc:3955} Shandrina
-	["Buy {item:16072} · {npc:3955}"] = "",
+	["Buy {item:16072} · {npc:3955}"] = "购买{item:16072} · {npc:3955}",
 
 	-- Step 25: Buy Expert Cookbook · Wulan
 	-- {item:16072} Expert Cookbook · {npc:12033} Wulan
-	["Buy {item:16072} · {npc:12033}"] = "",
+	["Buy {item:16072} · {npc:12033}"] = "购买{item:16072} · {npc:12033}",
 
 	-- Step 26: Read Expert Cookbook
 	-- {item:16072} Expert Cookbook
-	["Read {item:16072}"] = "",
+	["Read {item:16072}"] = "阅读{item:16072}",
 	-- {skill:185} Cooking
-	["It teaches Expert {skill:185} from your bags."] = "",
+	["It teaches Expert {skill:185} from your bags."] = "在背包里阅读这本书，即可学会高级{skill:185}。",
 
 	-- Step 28: Cook 28 Goblin Deviled Clams until 175
 	-- {item:5527} Goblin Deviled Clams
-	["Cook 28 {item:5527} until 175"] = "",
+	["Cook 28 {item:5527} until 175"] = "制作 28 份{item:5527} 至 175",
 
 	-- Step 29: Get 55 Raptor Fleshes
-	["Get 55 Raptor Fleshes"] = "",
+	["Get 55 Raptor Fleshes"] = "获取 55 份迅猛龙肉",
 	-- plural, as words: Roast Raptors = {item:12210} Roast Raptor
-	["For 55 Roast Raptors."] = "",
+	["For 55 Roast Raptors."] = "用于制作 55 份烤迅猛龙肉。",
 
 	-- Step 30: Buy Recipe: Roast Raptor · Hammon Karwn, Helenia Olden, Corporal Bluth or Vendor-Tron 1000
 	-- {item:12228} Recipe: Roast Raptor · {npc:2810} Hammon Karwn · {npc:4897} Helenia Olden · {npc:734} Corporal Bluth · {npc:12245} Vendor-Tron 1000
-	["Buy {item:12228} · {npc:2810}, {npc:4897}, {npc:734} or {npc:12245}"] = "",
+	["Buy {item:12228} · {npc:2810}, {npc:4897}, {npc:734} or {npc:12245}"] = "购买{item:12228} · {npc:2810}、{npc:4897}、{npc:734} 或{npc:12245}",
 
 	-- Step 31: Buy Recipe: Roast Raptor · Keena, Ogg'marr, Nerrist or Vendor-Tron 1000
 	-- {item:12228} Recipe: Roast Raptor · {npc:2821} Keena · {npc:4879} Ogg'marr · {npc:1148} Nerrist · {npc:12245} Vendor-Tron 1000
-	["Buy {item:12228} · {npc:2821}, {npc:4879}, {npc:1148} or {npc:12245}"] = "",
+	["Buy {item:12228} · {npc:2821}, {npc:4879}, {npc:1148} or {npc:12245}"] = "购买{item:12228} · {npc:2821}、{npc:4879}、{npc:1148} 或{npc:12245}",
 
 	-- Step 32: Use Recipe: Roast Raptor
 	-- {item:12228} Recipe: Roast Raptor
-	["Use {item:12228}"] = "",
+	["Use {item:12228}"] = "使用{item:12228}",
 	-- {item:12210} Roast Raptor
-	["It teaches {item:12210}."] = "",
+	["It teaches {item:12210}."] = "使用后学会制作{item:12210}。",
 
 	-- Step 34: Cook 55 Roast Raptors until 225
 	-- plural, as words: Roast Raptors = {item:12210} Roast Raptor
-	["Cook 55 Roast Raptors until 225"] = "",
+	["Cook 55 Roast Raptors until 225"] = "制作 55 份烤迅猛龙肉 至 225",
 
 	-- Step 35: Buy 18 Refreshing Spring Water
 	-- {item:159} Refreshing Spring Water
-	["Buy 18 {item:159}"] = "",
+	["Buy 18 {item:159}"] = "购买 18 瓶{item:159}",
 	-- plural, as words: Nightfin Soups = {item:13931} Nightfin Soup
-	["For 18 Nightfin Soups."] = "",
+	["For 18 Nightfin Soups."] = "用于制作 18 份夜鳞鱼汤。",
 
 	-- Step 36: Get 72 Raw Spotted Yellowtail
 	-- {item:4603} Raw Spotted Yellowtail
-	["Get 72 {item:4603}"] = "",
+	["Get 72 {item:4603}"] = "获取 72 条{item:4603}",
 	-- {item:6887} Spotted Yellowtail
-	["For 72 {item:6887}."] = "",
+	["For 72 {item:6887}."] = "用于制作 72 份{item:6887}。",
 
 	-- Step 37: Get 12 Giant Eggs
 	-- plural, as words: Giant Eggs = {item:12207} Giant Egg
-	["Get 12 Giant Eggs"] = "",
+	["Get 12 Giant Eggs"] = "获取 12 枚巨蛋",
 	-- {quest:6610} Clamlette Surprise · {skill:185} Cooking
-	["For {quest:6610}, which teaches Artisan {skill:185}."] = "",
+	["For {quest:6610}, which teaches Artisan {skill:185}."] = "用于任务{quest:6610}，完成后可学会专家级{skill:185}。",
 
 	-- Step 38: Get 10 Zesty Clam Meat
 	-- {item:7974} Zesty Clam Meat
-	["Get 10 {item:7974}"] = "",
+	["Get 10 {item:7974}"] = "获取 10 份{item:7974}",
 
 	-- Step 39: Get 20 Alterac Swiss
 	-- {item:8932} Alterac Swiss
-	["Get 20 {item:8932}"] = "",
+	["Get 20 {item:8932}"] = "获取 20 块{item:8932}",
 
 	-- Step 40: Reach level 35
-	["Reach level 35"] = "",
+	["Reach level 35"] = "角色达到 35 级",
 	-- {quest:6610} Clamlette Surprise
-	["{quest:6610} asks for level 35."] = "",
+	["{quest:6610} asks for level 35."] = "任务{quest:6610} 要求角色达到 35 级。",
 
 	-- Step 41: Accept Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise
-	["Accept {quest:6610}"] = "",
+	["Accept {quest:6610}"] = "接取任务{quest:6610}",
 
 	-- Step 42: Hand in Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise
-	["Hand in {quest:6610}"] = "",
+	["Hand in {quest:6610}"] = "交还任务{quest:6610}",
 	-- {skill:185} Cooking
-	["It teaches Artisan {skill:185}."] = "",
+	["It teaches Artisan {skill:185}."] = "交完任务后可学会专家级{skill:185}。",
 
 	-- Step 43: Buy Recipe: Spotted Yellowtail · Gikkix
 	-- {item:13939} Recipe: Spotted Yellowtail · {npc:8137} Gikkix
-	["Buy {item:13939} · {npc:8137}"] = "",
+	["Buy {item:13939} · {npc:8137}"] = "购买{item:13939} · {npc:8137}",
 
 	-- Step 44: Use Recipe: Spotted Yellowtail
 	-- {item:13939} Recipe: Spotted Yellowtail
-	["Use {item:13939}"] = "",
+	["Use {item:13939}"] = "使用{item:13939}",
 	-- {item:6887} Spotted Yellowtail
-	["It teaches {item:6887}."] = "",
+	["It teaches {item:6887}."] = "使用后学会制作{item:6887}。",
 
 	-- Step 46: Cook 72 Spotted Yellowtail until 285
 	-- {item:6887} Spotted Yellowtail
-	["Cook 72 {item:6887} until 285"] = "",
+	["Cook 72 {item:6887} until 285"] = "制作 72 份{item:6887} 至 285",
 
 	-- Step 47: Get 18 Raw Nightfin Snapper
 	-- {item:13759} Raw Nightfin Snapper
-	["Get 18 {item:13759}"] = "",
+	["Get 18 {item:13759}"] = "获取 18 条{item:13759}",
 
 	-- Step 48: Buy Recipe: Nightfin Soup · Gikkix
 	-- {item:13945} Recipe: Nightfin Soup · {npc:8137} Gikkix
-	["Buy {item:13945} · {npc:8137}"] = "",
+	["Buy {item:13945} · {npc:8137}"] = "购买{item:13945} · {npc:8137}",
 
 	-- Step 49: Use Recipe: Nightfin Soup
 	-- {item:13945} Recipe: Nightfin Soup
-	["Use {item:13945}"] = "",
+	["Use {item:13945}"] = "使用{item:13945}",
 	-- {item:13931} Nightfin Soup
-	["It teaches {item:13931}."] = "",
+	["It teaches {item:13931}."] = "使用后学会制作{item:13931}。",
 
 	-- Step 51: Cook 18 Nightfin Soups until 300
 	-- plural, as words: Nightfin Soups = {item:13931} Nightfin Soup
-	["Cook 18 Nightfin Soups until 300"] = "",
+	["Cook 18 Nightfin Soups until 300"] = "制作 18 份夜鳞鱼汤 至 300",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Any {skill:185} trainer of your faction teaches Apprentice {skill:185} (any character level, 1s); the arrow picks the nearest. Forever: every cook knows {object:29784}. Craft a {item:279981} from one {item:4470} (38c) with {item:4471} (1s 35c, kept in your bags), then place the kit to light a cooking fire anywhere; make a few in advance (one use every 5 minutes). The first kits also raise {skill:185} to about 5. The Camping 101: {skill:185} quest at your starting area's camp sends you to this trainer."] = "本阵营任意{skill:185}训练师都能教授初级{skill:185}（无角色等级要求，1银币）；箭头指向最近的一位。无限：每位厨师都掌握{object:29784}。用1个{item:4470}（38铜币）配合{item:4471}（1银35铜，保留在背包中）制作{item:279981}，再放置套件，即可随地点起烹饪用火；提前做几个备用（每5分钟可使用一次）。最初制作的几个套件还能将{skill:185}提高到约5点。初始地区营地的“露营基础：{skill:185}”任务会让你来找这位训练师。",

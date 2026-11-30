@@ -13,7 +13,7 @@ return {
 	["Profession recipes at Friendly and Honored"] = "友善和尊敬时的专业配方",
 
 	-- Step 1: Reach level 10
-	["Reach level 10"] = "",
+	["Reach level 10"] = "角色达到 10 级",
 	-- plural, as words: Waylaid Crates = {item:248549} Waylaid Crate
 	["Waylaid Crates and writs open from level 10."] = "",
 

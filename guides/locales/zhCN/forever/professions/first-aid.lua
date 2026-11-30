@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn First Aid
 	-- {skill:129} First Aid
 	["Learn {skill:129}"] = "学习{skill:129}",
-	["No character level needed."] = "",
+	["No character level needed."] = "无角色等级要求。",
 
 	-- Step 2: Get 144 Linen Cloth
 	-- {item:2589} Linen Cloth
@@ -78,7 +78,7 @@ return {
 	-- Step 16: Learn Silk Bandage
 	-- {spell:7928} Silk Bandage
 	["Learn {spell:7928}"] = "",
-	["The trainers teach it, not the book's seller."] = "",
+	["The trainers teach it, not the book's seller."] = "这道菜由烹饪训练师教授，教材则向售书商购买。",
 
 	-- Step 17: Buy Expert First Aid - Under Wraps · Deneb Walker
 	-- {item:16084} Expert First Aid - Under Wraps · {npc:2805} Deneb Walker
@@ -146,7 +146,7 @@ return {
 	["For the crafts to 260."] = "",
 
 	-- Step 31: Reach level 35
-	["Reach level 35"] = "",
+	["Reach level 35"] = "角色达到 35 级",
 	-- {quest:6622} Triage
 	["{quest:6622} asks for level 35."] = "",
 
