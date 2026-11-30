@@ -10266,8 +10266,8 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
 - **The dungeon run and its tracker** (`Dungeons/Run.lua`, `UI/DungeonTracker.lua`;
   design in docs/DESIGN.md, "The Dungeon Tracker"): inside a party or raid instance
   with a Dungeons page, `Dungeons.Run` notes the bosses that die (ENCOUNTER_END won, by
-  `encounter`; UNIT_DIED in the combat log for a boss without one, listened to only
-  then), keeps them per character for the run (`CharState().dungeonRun`, a new run of
+  `encounter`; UNIT_DIED for a boss without one, listened to only then, never the combat
+  log, which Forever closes to addons), keeps them per character for the run (`CharState().dungeonRun`, a new run of
   Maps' instance tracker starts over) and raises loot reminders for a dead boss's
   `item` ties to quests still short of the item (`starts` ties: a quest neither done
   nor held), gone at the item's count, after `Run.LOOT_SECONDS` (180) or at the next
