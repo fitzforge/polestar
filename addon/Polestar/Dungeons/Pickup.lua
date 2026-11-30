@@ -2888,7 +2888,21 @@ function Dungeons.PickupGuide(key)
 	-- quests then finished; this guide's own end offers it (UI/GuideFrame), and
 	-- so does the dungeon's page.
 	last.goals[#last.goals + 1] = { t = "note", text = L["After the run: Hand in the quests"] }
-	for _, s in ipairs(keys) do steps[#steps + 1] = s end
+	-- A key step that only takes a quest where the step before it ends joins that step, as the route's own stops
+	-- do (the City of Dalaran's Heart of Disruption, from the Image of Archmage Modera Blood in the Streets is
+	-- handed in to).
+	for _, s in ipairs(keys) do
+		local prev, accepts = steps[#steps], false
+		for _, g in ipairs(s.goals or {}) do
+			if g.t == "accept" then accepts = true elseif g.t ~= "note" then accepts = nil; break end
+		end
+		if accepts and prev and sameStop(prev.goals, s.goals) then
+			for _, g in ipairs(s.goals) do prev.goals[#prev.goals + 1] = g end
+			if s.note then prev.note = prev.note and (prev.note .. " " .. s.note) or s.note end
+		else
+			steps[#steps + 1] = s
+		end
+	end
 	steps[#steps + 1] = last
 	-- That the way starts with prerequisites, and about how long they take: on
 	-- the first goal, the first thing the window says (one short why, no counts).

@@ -95,7 +95,7 @@ emit(out)`,
 	return out;
 }
 
-const PAGES = ['wailing-caverns', 'deadmines', 'scarlet-monastery', 'uldaman', 'zulfarrak', 'maraudon', 'sunken-temple', 'blackrock-depths', 'blackrock-spire', 'dire-maul', 'stratholme'];
+const PAGES = ['wailing-caverns', 'city-of-dalaran', 'deadmines', 'scarlet-monastery', 'uldaman', 'zulfarrak', 'maraudon', 'sunken-temple', 'blackrock-depths', 'blackrock-spire', 'dire-maul', 'stratholme'];
 for (const [faction, race] of [['Horde', 'Orc'], ['Alliance', 'Human']]) {
 	test(`a turn-in at the NPC who gives the next quest and that accept are one step (${faction})`, { skip }, () => {
 		const out = split(faction, race, PAGES);
