@@ -322,7 +322,7 @@ end
 -- A follow-up the trip accepts but whose turn-in it does not take (HandinFollowUps'
 -- `turnin`: over the detour, or across the sea: Eitrigg's Wisdom, taken from
 -- Warlord Goretooth in Kargath for Thrall in Orgrimmar): where it is handed
--- in ("Hand in “Eitrigg's Wisdom” to Thrall, Orgrimmar."), then what of the
+-- in, the accept's row naming the quest ("Hand it in to Thrall, Orgrimmar."), then what of the
 -- quests it leads to that this character can take is inside where (runNote:
 -- "Next run: Head of Rend Blackhand in Blackrock Spire."), else what they are
 -- ("Leads to “…”."); else nil.
@@ -332,7 +332,7 @@ local function farNote(f, here)
 	local Lk, C = LK(), ns.Codex
 	local zone = ns.Compat.MapName(t.map)
 	local who = zone and format(L["%s, %s"], t.name or "", zone) or t.name or ""
-	local parts = { format(L["Hand in %s to %s"], ns.Quoted(f.rec.title) or "", who) .. "." }
+	local parts = { format(L["Hand it in to %s."], who) }
 	local p, titles, runs = Lk.PlayerInfo(), {}, {}
 	for _, n in ipairs(C.FollowUps and C.FollowUps(f.rec.id) or {}) do
 		if not (done(n.id) or inLog(n.id) or Lk.QuestBlock(n, p)) then

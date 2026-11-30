@@ -2312,6 +2312,7 @@ L["Not finished yet: %s."] = "Pas encore terminée : %s."
 L["Turned in inside the dungeon: %s."] = "Rendue dans le donjon : %s."
 L["Where it is turned in is not known: %s."] = "Lieu de rendu inconnu : %s."
 -- L["Next run: %s in %s."] = ""
+-- L["Hand it in to %s."] = ""
 
 -- Dungeons/Attune.lua
 L["%s drops it inside %s."] = "%s le laisse tomber dans %s."

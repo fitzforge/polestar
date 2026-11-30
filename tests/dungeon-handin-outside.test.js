@@ -271,7 +271,7 @@ emit(t)
 `);
 	// Orgrimmar is 20 minutes from Desolace and no other stop of the trip; Moonglade is where Seed of Life goes anyway.
 	assert.deepEqual(accepts, [
-		[90603, "Hand in “Word to Uthel'nay” to Uthel'nay, Orgrimmar. Leads to “Uthel'nay's Reply”."],
+		[90603, "Hand it in to Uthel'nay, Orgrimmar. Leads to “Uthel'nay's Reply”."],
 		[90604, false],
 	]);
 	assert.deepEqual(titles, ['Willow: turnin:7028 accept:90603 accept:90604', 'Keeper Remulos: turnin:7066 turnin:90604']);
@@ -302,7 +302,7 @@ test('one follow-up over the detour may be the trip\'s last stop when its own wa
 emit(trip())
 `);
 	// Willow to the Herder: 295 s, and 290 s back; to the Walker: 255 s, and 250 s back.
-	assert.deepEqual(accepts, [[90611, false], [90612, 'Hand in “Word to the Walker” to Far Walker, Desolace.']]);
+	assert.deepEqual(accepts, [[90611, false], [90612, 'Hand it in to Far Walker, Desolace.']]);
 	assert.deepEqual(titles, ['Willow: turnin:7028 accept:90611 accept:90612', 'Far Herder: turnin:90611']);
 });
 
@@ -624,7 +624,7 @@ for (const [faction, race, key, log, id, re] of [
 	// with no hearth there its accept says where, and where the chain goes next ("Next run:" names For The Horde!'s
 	// work; no "Leads to" beside it).
 	['Horde', 'Orc', 'blackrock-spire', ['4903!'], 4941,
-		/^Hand in “Eitrigg's Wisdom” to Thrall, Orgrimmar\. Next run: Head of Rend Blackhand in Blackrock Spire\.$/],
+		/^Hand it in to Thrall, Orgrimmar\. Next run: Head of Rend Blackhand in Blackrock Spire\.$/],
 ]) {
 	test(`the trip's accept of quest ${id} (${key}, ${faction}) says which run it needs`, { skip: tripSkip }, () => {
 		const notes = Object.fromEntries(trip(faction, race, key, log, true));

@@ -6202,6 +6202,7 @@ L["%s spawns on your map"] = "%s-Fundorte auf deiner Karte"
 
 -- Dungeons/Handin.lua
 -- L["Next run: %s in %s."] = ""
+-- L["Hand it in to %s."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Zurück zu %s"
