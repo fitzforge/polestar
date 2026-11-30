@@ -285,7 +285,7 @@ local function look()
 		if not first and math.ceil(row.Text:GetUnboundedStringWidth()) <= row.Text:GetWidth() then first = i end
 	end
 	row.Text:SetText(text)
-	return { at = at or false, first = first or #texts, wraps = row.Text:GetWordWrap(), edge = -bx, h = row:GetHeight(), w = row.Text:GetWidth() }
+	return { at = at or false, first = first or #texts, wraps = row.Text:GetWordWrap(), edge = -bx * b:GetScale(), scale = b:GetScale(), h = row:GetHeight(), w = row.Text:GetWidth() }
 end
 local wide = look()
 GF.frame:SetWidth(Polestar.UI.MIN_WIDTH)
@@ -295,7 +295,8 @@ emit({ wide = wide, narrow = look(), n = #texts })`);
 	assert.ok(out.narrow.w < out.wide.w && out.narrow.at >= out.wide.at, 'narrower words for a narrower column');
 	assert.equal(out.narrow.wraps, false, 'one line');
 	assert.equal(out.wide.edge, 10, 'the switch\'s right edge where a row\'s count ends (the count column)');
-	assert.ok(out.wide.h < 40, `a one-line row, not a button's: ${out.wide.h}`);
+	assert.ok(out.wide.h <= 26, `one small line beside the switch, no goal row's least height: ${out.wide.h}`);
+	assert.equal(out.wide.scale, 0.8, 'a smaller switch than a settings row\'s');
 });
 
 // Every AREA_CHANGED once rebuilt the markers (Layers.Update -> Nodes.Update: the tabs' wants read
