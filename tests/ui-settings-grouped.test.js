@@ -51,7 +51,7 @@ test('the new page lists groups, each open on its pages, and a page shows its ow
 		emit({ groups = groups, open = open, guidingPages = tree.guiding, crumb = O.frame.Title:GetText(), page = p.key,
 			tab = t.name, tabs = tabs, lookHas = lookHas, navKey = G.NavKey() })`);
 	assert.deepEqual(out.groups, ['b:guiding', 'b:qol', 'b:look', 'b:setup', 'b:addons'], 'About and Guiding Stars stand at the foot, not as a group');
-	assert.deepEqual(out.guidingPages, ['guide', 'questing', 'map', 'discovery']);
+	assert.deepEqual(out.guidingPages, ['guide', 'questing', 'map', 'groundtrail', 'discovery']);
 	assert.deepEqual(out.open, out.guidingPages, 'the group shown, Guiding, lists its pages');
 	assert.equal(out.crumb, 'Guiding › Questing');
 	assert.equal(out.page, 'questing');
@@ -141,7 +141,7 @@ test('the switch lays the open window out in groups and back, with the same rows
 		emit({ nav = nav, on = on, look = look, changed = changed, titles = titles, back = back,
 			stepped = stepped, steppedTab = steppedTab.name, jumped = jumped,
 			off = { layout = PolestarDB.optionsLayout or false, title = O.frame.Title:GetText() } })`);
-	assert.deepEqual(out.nav, ['b:guiding', 'guide', 'questing', 'map', 'discovery', 'b:qol', 'b:look', 'b:setup', 'b:addons', 'about', 'thanks', 'profile'],
+	assert.deepEqual(out.nav, ['b:guiding', 'guide', 'questing', 'map', 'groundtrail', 'discovery', 'b:qol', 'b:look', 'b:setup', 'b:addons', 'about', 'thanks', 'profile'],
 		'five groups, Guiding open on its pages, then About, Guiding Stars and the profile at the foot');
 	assert.equal(out.on.layout, 'grouped', 'the choice is saved for the account');
 	assert.equal(out.on.title, 'Guiding › Guide', 'the Guide page stays on screen');

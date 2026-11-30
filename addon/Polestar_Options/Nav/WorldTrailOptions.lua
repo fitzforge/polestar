@@ -15,7 +15,7 @@ if not (ns.WorldTrail and ns.RegisterOptions) then return end
 
 local L = ns.L
 
-local PAGE, KEY, ORDER, ICON = L["Ground trail"], "groundtrail", 35, "icon-goto"
+local PAGE, KEY, ORDER, ICON = L["Ground trail"], "groundtrail", 35, "icon-pass"
 local TAB = L["Trail"]
 local SUBTITLE = L["Beta. Optional sparkles on the ground ahead of you, along the current route."]
 

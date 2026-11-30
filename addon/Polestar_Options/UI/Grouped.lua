@@ -68,7 +68,7 @@ O.Grouped = G
 -- are, so saved keys, search jumps, pins and LB / RB keep working.
 G.TREE = {
 	{ key = "guiding", label = L["Guiding"], icon = "star",
-		pages = { "guide", "questing", "map", "discovery" } },
+		pages = { "guide", "questing", "map", "groundtrail", "discovery" } },
 	{ key = "qol", label = L["Quality of Life"], iconPage = "qualityoflife",
 		pages = { "qualityoflife" } },
 	{ key = "look", label = L["Look"], iconPage = "theme",

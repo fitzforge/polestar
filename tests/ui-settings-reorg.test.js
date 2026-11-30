@@ -302,7 +302,7 @@ function sectionsOf(out, page, tab) { return (out.layout[page].find((t) => t.nam
 
 test('pages and sections follow the player journey order', () => {
 	const out = journey();
-	assert.deepEqual(out.tree.guiding, ['guide', 'questing', 'map', 'discovery']);
+	assert.deepEqual(out.tree.guiding, ['guide', 'questing', 'map', 'groundtrail', 'discovery']);
 	assert.deepEqual(out.tree.qol, ['qualityoflife']);
 	assert.equal(out.tree.look[0], 'guidewindow');
 	assert.deepEqual(out.tree.look, ['guidewindow', 'theme', 'arrow', 'mappins', 'routelines', 'buttons', 'alerts', 'trackers']);
