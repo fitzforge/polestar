@@ -125,6 +125,48 @@ test("a French client reads the game's French names in the English texts until t
 	assert.equal(v.folder, 'Guerrier', "a class folder is the client's class name");
 });
 
+function skillNotes(client, language, skills = '') {
+	const interfaceFile = path.resolve(__dirname, '../addon/Polestar_zhCN/Interface.lua');
+	return runAddon({
+		stubs: ['stub_world.lua', 'stub_packs.lua'],
+		addons: ['Polestar'],
+		before: `function GetLocale() return ${JSON.stringify(client)} end
+stub.packs.Polestar_zhCN = { ${JSON.stringify(interfaceFile)} }
+${skills}`,
+		saved: language ? { Polestar: `PolestarLanguage = ${JSON.stringify(language)}` } : {},
+		login: true,
+		script: `local en = "Any Rogue trainer teaches it; it starts {skill:633}."
+local zh = "任意潜行者训练师都能教你，学会后即可练习{skill:633}。"
+Polestar.RegisterGuideTexts("zhCN", "skills", { guides = { ["skills/main"] = { [en] = zh } } })
+local guide = {
+	id = "skills/main", pack = "skills",
+	names = { ["skill:633"] = "Lockpicking", ["skill:129"] = "First Aid", ["skill:999999"] = "Unknown Skill" },
+	steps = {
+		{ note = en },
+		{ note = "{skill:129}" },
+		{ note = "{skill:999999}" },
+	},
+}
+Polestar.GuideTexts.Prepare(guide, true)
+emit({ guide.steps[1].note, guide.steps[2].note, guide.steps[3].note })`,
+	}).emitted[0];
+}
+
+test('skill tokens prefer the matching client name and fall back to the interface or English', () => {
+	const notes = skillNotes('zhCN', null, 'stub.world.skills[129] = { name = "急救技能", rank = 1, maxRank = 75 }');
+	assert.deepEqual(notes, ['任意潜行者训练师都能教你，学会后即可练习开锁。', '急救技能', 'Unknown Skill']);
+});
+
+test('skill tokens respect the chosen guide language when it differs from the client', () => {
+	const nativeSkill = 'stub.world.skills[633] = { name = "Client skill name", rank = 1, maxRank = 75 }';
+	assert.deepEqual(skillNotes('frFR', 'zhCN', nativeSkill), [
+		'任意潜行者训练师都能教你，学会后即可练习开锁。', '急救', 'Unknown Skill',
+	]);
+	assert.deepEqual(skillNotes('zhCN', 'enUS', nativeSkill), [
+		'Any Rogue trainer teaches it; it starts Lockpicking.', 'First Aid', 'Unknown Skill',
+	]);
+});
+
 const FR_TEXTS = {
 	'guides/main.lua': `return {
 	["{npc:197} stands at the abbey door; {npc:152} sells food inside. {npc:6} crowd the camp to the north."] = "{npc:197} se tient à la porte de l'abbaye ; {npc:152} vend à manger à l'intérieur. Au nord : {npc:6}.",
