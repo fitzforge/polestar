@@ -707,7 +707,7 @@ local SPECS = {
 			help = L["Every goal of the step at once, finished ones kept, instead of one person at a time with the others on one line each."],
 			search = "whole step, every goal, all goals, one person at a time, hub, expand" },
 		{ kind = "toggle", key = "ui.goalDropChance", label = L["Drop chance on goals"],
-			help = L["A goal to collect a quest item ends in how often it drops: \"Centaur Ear 3/15 · 20%\". Left out while Questie shows drop rates and Polestar leaves them to it."],
+			help = L["A goal to collect a quest item ends in how often it drops: \"Centaur Ear 3/15 · 20%\"."],
 			search = "drop chance, drop rate, loot chance, percent, collect, quest item" },
 		{ kind = "toggle", key = "guideWindow.foldDone", label = L["Fold finished goals"], new = "0.4.4",
 			-- Only a layout that keeps finished goals in place (its defaults name it) offers it.

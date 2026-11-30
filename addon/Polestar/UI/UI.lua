@@ -1190,14 +1190,13 @@ function UI.GoalLine(goal, questHex, dungeon, noCount)
 end
 
 -- An open collect goal's drop chance as text ("20%", "5–40%"), or nil: with
--- ui.goalDropChance on, the quest database running, and Questie not showing
--- drop rates itself (Quests/QuestieYield.lua). From the goal's own mob
--- (fromId) when the item lists it, else over the droppers the data places.
+-- ui.goalDropChance on and the quest database running. Shown with Questie too:
+-- Questie has nothing in the guide window to duplicate. From the goal's own
+-- mob (fromId) when the item lists it, else over the droppers the data places.
 function UI.GoalDropChance(goal)
 	if goal.t ~= "collect" or not goal.item or not ns.Get("ui.goalDropChance") then return nil end
-	local Q, Y = ns.QuestDB, ns.QuestieYield
+	local Q = ns.QuestDB
 	if not (Q and Q.IsRunning and Q.IsRunning() and Q.DropChanceRange) then return nil end
-	if Y and Y.Yields("dropChance") then return nil end
 	local lo, hi = Q.DropChanceRange(goal.item, type(goal.fromId) == "number" and goal.fromId or nil)
 	return lo and Q.ChanceText(lo, hi) or nil
 end
