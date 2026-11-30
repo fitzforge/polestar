@@ -3089,10 +3089,7 @@ emit({ steps = describe(D.HandinGuide("{KEY}")) })"#);
 // handed in on the route when nothing is left to do once it is taken (no objectives, or only items the bags hold)
 // and its ender is known: Magellas after Whelgar, whose step hands in Lost Relic Carry before it takes Prehistoric
 // Prism (players' recordings: he does not offer it while Lost Relic Carry is in the log). Without the relic in the
-// bags, or with an ender the Codex does not place, the follow-up is only taken. Its turn-in is routed only when it
-// adds no more to the trip than a breadcrumb may (Dungeons.DETOUR, 300 s): Magellas in Ironforge is further from
-// Whelgar in the Wetlands than that, so the Prism is only taken there, its accept saying where it is handed in; with
-// Magellas beside Whelgar, he is the next stop.
+// bags, or with an ender the Codex does not place, the follow-up is only taken.
 #[test]
 fn a_follow_up_asking_only_for_an_item_in_the_bags_is_handed_in_at_its_ender_after_the_stop_that_gives_it_1817_prehistoric_prism() {
 	let (codex, inputs) = fixture_parts();
@@ -3135,46 +3132,29 @@ local function at(def)
 	end
 	return false
 end
-local function note(def)
-	for _, s in ipairs(def.steps) do
-		for _, g in ipairs(s.goals) do
-			if g.t == "accept" and g.quest == 98824 then return g.note or false end
-		end
-	end
-	return false
-end
 stub.world.addItem(270865, 1)
 local def = D.HandinGuide("{KEY}")
-local carried, far = describe(def), note(def)
--- Held, so the Codex keeps this record while Magellas is moved beside Whelgar.
-local mag = Polestar.Codex.Npc(5387)
-local spawns = mag.spawns
-mag.spawns = { { map = 1437, x = 39.1, y = 52.6, f = "e" } }
-def = D.HandinGuide("{KEY}")
-local near, magellas = describe(def), at(def)
-mag.spawns = spawns
+local carried, magellas = describe(def), at(def)
 stub.world.removeItem(270865)
 local without = describe(D.HandinGuide("{KEY}"))
 stub.world.addItem(270865, 1)
 -- Held, so the Codex keeps this record while its ender is changed to an NPC it does not know.
 local prism = Polestar.Codex.Quest(98824)
 prism["end"].npc = { 99999 }
-emit({ carried = carried, far = far, near = near, magellas = magellas, without = without, unknown = describe(D.HandinGuide("{KEY}")) })"#),
+emit({ carried = carried, magellas = magellas, without = without, unknown = describe(D.HandinGuide("{KEY}")) })"#),
 		Opts { level: 28, race: "Dwarf", faction: "Alliance", cls: "PALADIN", at: None, done: vec![], log: vec![], ready: vec![95810], ..Default::default() },
 	)
 	.remove(0);
-	let only_taken = json!([{ "title": "Prospector Whelgar", "goals": "turnin:95810 accept:98824" }]);
-	assert_eq!(out["carried"], only_taken, "Magellas in Ironforge is over the detour: the Prism is only taken at Whelgar");
-	assert_eq!(out["far"], "Hand in “Prehistoric Prism” to High Explorer Magellas, Ironforge.", "its accept says where it is handed in");
 	assert_eq!(
-		out["near"],
+		out["carried"],
 		json!([
 			{ "title": "Prospector Whelgar", "goals": "turnin:95810 accept:98824" },
 			{ "title": "High Explorer Magellas", "goals": "turnin:98824" },
 		]),
-		"Magellas beside Whelgar: Lost Relic Carry handed in before Prehistoric Prism is taken, then Magellas"
+		"Lost Relic Carry handed in before Prehistoric Prism is taken, then Magellas"
 	);
-	assert_eq!(out["magellas"], json!({ "npc": 5387, "name": "High Explorer Magellas", "map": 1437, "x": 39.1, "y": 52.6 }), "the arrow on Magellas");
+	assert_eq!(out["magellas"], json!({ "npc": 5387, "name": "High Explorer Magellas", "map": 1455, "x": 69.9, "y": 18.6 }), "the arrow on Magellas in Ironforge");
+	let only_taken = json!([{ "title": "Prospector Whelgar", "goals": "turnin:95810 accept:98824" }]);
 	assert_eq!(out["without"], only_taken, "no relic in the bags: Prehistoric Prism still asks for it, so it is only taken");
 	assert_eq!(out["unknown"], only_taken, "an ender with no known place: no stop for it");
 }

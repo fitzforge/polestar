@@ -9359,13 +9359,17 @@ in the log, from the NPC or object a quest it waits on is turned in to or
 one within 60 seconds of it (`ns.TravelCost`). Its turn-in (and errand) is
 routed only when it adds no more than `Dungeons.DETOUR` (300 s, the pick-up
 guide's breadcrumb limit) to the trip: from its giver through the errand to
-its ender and on to the nearest place the trip goes anyway, less the way
-there straight. Over that (Uldaman's Horde trip: Seeing What Happens to the
-Uldum Pedestal in Tanaris) or across the sea (Eitrigg's Wisdom, from Kargath
-to Thrall) it is only accepted, and its accept says where it is handed in
-and what it leads to ("Hand in “Eitrigg's Wisdom” to Thrall, Orgrimmar.
-Leads to “For The Horde!”. Head of Rend Blackhand: inside Blackrock
-Spire."). A follow-up that is one of
+its ender (the first leg the planner's way, a Hearthstone bound there or a
+class teleport included: `Nav.EstimateTravel`'s `later`) and on to the
+nearest place the trip goes anyway, less the way there straight; or, for one
+follow-up, its way alone as the trip's last stop (the trip has no fixed end).
+A follow-up's talks and placed events are its errand too (Eitrigg's Wisdom's
+council with Eitrigg in Orgrimmar). Over the limit (Uldaman's Horde trip:
+Seeing What Happens to the Uldum Pedestal in Tanaris; Eitrigg's Wisdom from
+Kargath to Thrall without a hearth in Orgrimmar; with one it is led there) it
+is only accepted, and its accept says where it is handed in and what it leads
+to ("Hand in “Eitrigg's Wisdom” to Thrall, Orgrimmar. Leads to “For The
+Horde!”. Head of Rend Blackhand: inside Blackrock Spire."). A follow-up that is one of
 the dungeon's own page quests done outside it, whose objectives are all
 errand items, gets an `errand` (#2173, Unending Torment's three Undercity
 items). An errand item is one no instance's NPC or object gives (that is the

@@ -13,6 +13,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { runAddon, ADDONS } = require('./helpers/lua');
 const { localPacks } = require('./helpers/profile');
+const { DATA, needs } = require('./helpers/data');
 
 const DESCRIBE = `
 function describe(def)
@@ -358,8 +359,21 @@ for (const [faction, race, shard, vial] of [['Horde', 'Orc', 7068, 7029], ['Alli
 	});
 }
 
-// A real page's hand-in trip from its way in: `log` the quests in the log, "123" with nothing done, "123!" finished.
-function trip(faction, race, key, log, accepts) {
+// A real page's hand-in trip from its way in: `log` the quests in the log, "123" with nothing done, "123!" finished;
+// `setup` more Lua before the trip is built (a hearth bound). The stub world has every map's frame (the live one
+// where it differs, else Era's), so travel crosses the real distances and seas.
+const tripSkip = skip || needs('map-frames.json', 'zones.json');
+function maps() {
+	const frames = JSON.parse(fs.readFileSync(path.join(DATA, 'map-frames.json'), 'utf8'));
+	const zones = JSON.parse(fs.readFileSync(path.join(DATA, 'zones.json'), 'utf8'));
+	return Object.entries({ ...frames.era, ...frames.forever })
+		.map(([id, f]) => {
+			const z = zones[id] || {};
+			return `w.addMap(${id}, { name = ${JSON.stringify(z.name || '')}, c = ${f.c}, left = ${f.left}, right = ${f.right}, top = ${f.top}, bottom = ${f.bottom}, parent = ${z.parent || 0}, mapType = ${z.type || 3} })`;
+		})
+		.join('\n');
+}
+function trip(faction, race, key, log, accepts, setup = '') {
 	const packs = localPacks();
 	const [out] = runAddon({
 		stubs: ['stub_world.lua', ...packs.stubs],
@@ -372,7 +386,8 @@ w.level, w.race, w.raceName, w.faction = 60, "${race}", "${race}", "${faction}"
 w.class, w.className = "WARRIOR", "WARRIOR"
 local D, C = Polestar.Dungeons, Polestar.Codex
 D.Load()
-Polestar.Compat.MapToWorld = function(m, x, y) return 0, (x or 0) * 10, (y or 0) * 10 end
+${maps()}
+${setup}
 for tok in string.gmatch(${JSON.stringify(log.join(','))}, "[^,]+") do
 	local id, fin = tonumber(tok:match("^%d+")), tok:sub(-1) == "!"
 	local r = C.Quest(id)
@@ -397,7 +412,7 @@ emit(${accepts ? 'notes' : 'describe(def)'})`,
 // Riverhorn (Alliance) and said "Not finished yet": Ragged John first now, saying the poison must still be on.
 // Its place comes from forever-db/corrections (a data build, then the Codex): a Codex built from older data has none.
 const codexDir = path.join(ADDONS, 'Polestar_Codex');
-const milkSkip = skip || (!fs.readdirSync(codexDir).some((f) => /^Quests\d*\.lua$/.test(f) && fs.readFileSync(path.join(codexDir, f), 'utf8').includes('e,1,Milked;p1428'))
+const milkSkip = tripSkip || (!fs.readdirSync(codexDir).some((f) => /^Quests\d*\.lua$/.test(f) && fs.readFileSync(path.join(codexDir, f), 'utf8').includes('e,1,Milked;p1428'))
 	&& 'the Codex predates the Mother\'s Milk place (forge data build, then forge data codex)');
 for (const [faction, race, done] of [['Horde', 'Orc', ['4724!', '4729!']], ['Alliance', 'Human', ['4701!', '4729!']]]) {
 	test(`Mother's Milk after Blackrock Spire (${faction}): Ragged John first, while the poison is on`, { skip: milkSkip }, () => {
@@ -412,7 +427,7 @@ for (const [faction, race, done] of [['Horde', 'Orc', ['4724!', '4729!']], ['All
 
 // The Love Potion (4201, Blackrock Depths): Gromsblood is a herb (sources inside and out), so the trip leads none of
 // it; its note says what is still needed.
-test('The Love Potion after Blackrock Depths: "Not finished yet" names what it still needs', { skip }, () => {
+test('The Love Potion after Blackrock Depths: "Not finished yet" names what it still needs', { skip: tripSkip }, () => {
 	const steps = trip('Horde', 'Orc', 'blackrock-depths', ['4201', '4123!']);
 	const love = notes(steps).filter((n) => n.includes('The Love Potion'));
 	assert.equal(love.length, 1, notes(steps).join(' | '));
@@ -429,25 +444,44 @@ for (const [faction, race, key, log, id, re] of [
 	['Horde', 'Orc', 'blackrock-depths', ['4001!'], 4003, /^Emperor Dagran Thaurissan, Princess Moira Bronzebeard: inside Blackrock Depths\.$/],
 	['Horde', 'Orc', 'uldaman', ['2283!'], 2284, /^Remains of a Paladin: inside Uldaman\.$/],
 	// Eitrigg's Wisdom, taken from Warlord Goretooth in Kargath, is handed in to Thrall in Orgrimmar (across the sea):
-	// its accept says where, and what comes after.
+	// with no hearth there its accept says where, and what comes after.
 	['Horde', 'Orc', 'blackrock-spire', ['4903!'], 4941,
 		/^Hand in “Eitrigg's Wisdom” to Thrall, Orgrimmar\. Leads to “For The Horde!”\. Head of Rend Blackhand: inside Blackrock Spire\.$/],
 ]) {
-	test(`the trip's accept of quest ${id} (${key}, ${faction}) says which run it needs`, { skip }, () => {
+	test(`the trip's accept of quest ${id} (${key}, ${faction}) says which run it needs`, { skip: tripSkip }, () => {
 		const notes = Object.fromEntries(trip(faction, race, key, log, true));
 		assert.ok(id in notes, JSON.stringify(notes));
 		assert.match(String(notes[id]), re);
 	});
 }
 
+// With the Hearthstone bound in Orgrimmar, Thrall is a cast and a short walk from Kargath (the planner's way, as the
+// leveling route hearths): Eitrigg's Wisdom is led there, its council with Eitrigg, then Thrall, who gives For The
+// Horde!, which needs Blackrock Spire again.
+test('Eitrigg\'s Wisdom after Blackrock Spire (Horde): with the hearth in Orgrimmar, led to Thrall; without, only taken', { skip: tripSkip }, () => {
+	const hearth = 'w.addItem(6948, 1)\nw.bind("Orgrimmar")';
+	const steps = trip('Horde', 'Orc', 'blackrock-spire', ['4903!'], false, hearth);
+	const titles = steps.map((s) => `${s.title}: ${s.goals.join(' ')}`).join(' | ');
+	const thrall = at(steps, (s) => has(s, 'turnin:4941'));
+	assert.ok(thrall > at(steps, (s) => has(s, 'accept:4941')), titles);
+	assert.ok(at(steps, (s) => has(s, 'kill:4941')) < thrall, titles);
+	assert.ok(has(steps[thrall], 'accept:4974'), titles);
+	const without = trip('Horde', 'Orc', 'blackrock-spire', ['4903!']);
+	assert.equal(at(without, (s) => has(s, 'turnin:4941')), -1, 'no hearth: only taken');
+});
+
 // A follow-up handed in on the trip opens the next one at its ender (the trip used to stop after one level): Ragefire
-// Chasm's 5730 at Neeru Fireblade; the Ruins of Lordaeron's Unending Torment chain; Krol'dok's Curios of Curiosity.
-for (const [faction, race, key, log, want] of [
+// Chasm's 5730 at Neeru Fireblade; the Ruins of Lordaeron's Unending Torment chain; Krol'dok's Curios of Curiosity,
+// once Ashe Amberhall is in the detour's reach: on a mount (Riding 75) she is, on foot (about six minutes across the
+// zone and as long back) she is not, so Lingering Essence (94997) is only taken.
+const RIDING = 'w.learnSkill(762, "Riding", 75, 75)';
+for (const [faction, race, key, log, want, setup] of [
 	['Horde', 'Orc', 'ragefire-chasm', ['5728!'], [5729, 5730]],
 	['Horde', 'Orc', 'ruins-of-lordaeron', ['97288!'], [97289, 97290, 97291, 97292]],
-	['Alliance', 'Human', 'kroldok-stronghold', ['94983!'], [94997, 94998]],
+	['Alliance', 'Human', 'kroldok-stronghold', ['94983!'], [94997, 94998], RIDING],
+	['Alliance', 'Human', 'kroldok-stronghold', ['94983!'], [94997]],
 ]) {
-	test(`the trip offers the follow-ups of follow-ups it hands in (${key}, ${faction})`, { skip }, () => {
-		assert.deepEqual(trip(faction, race, key, log, true).map(([id]) => id), want);
+	test(`the trip offers the follow-ups of follow-ups it hands in (${key}, ${faction}${setup ? ', mounted' : ''})`, { skip: tripSkip }, () => {
+		assert.deepEqual(trip(faction, race, key, log, true, setup).map(([id]) => id), want);
 	});
 }

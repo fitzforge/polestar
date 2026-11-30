@@ -3020,24 +3020,28 @@ end
 
 -- from, to = { map, x, y, f } (from = nil: the player); budgeted = true: the public API's call;
 -- noHearth = true: the way without the Hearthstone (the Engine's hearth goal weighs the two).
+-- later = true: from `from` as the player will be there later on a route, the Hearthstone (its cooldown as it
+-- stands now, the route's own rule) and class teleports weighed as from where the player stands (a dungeon's
+-- hand-in trip: Eitrigg's Wisdom from Kargath to Thrall with the hearth bound in Orgrimmar); not cached.
 -- While a quest timer runs, the player's own estimates leave out the Hearthstone and teleports, as the route does.
 --   -> seconds | nil (unknown position or unreachable) | nil, "busy" (budgeted, this frame's budget is spent)
-function Nav.EstimateTravel(from, to, budgeted, noHearth, work)
+function Nav.EstimateTravel(from, to, budgeted, noHearth, work, later)
 	local key, fc, fwx, fwy, tc, twx, twy, timed, ghost, fz, offer = Travel.EstimateKey(from, to, noHearth)
 	if not fc then return nil end
 	local now = GetTime()
 	-- Cooperative requests belong to the background job, which keeps its own
 	-- sparse costs. They neither evict foreground cache entries nor spend the
 	-- public API's per-frame estimate allowance.
-	local hit = not work and estimates[key]
+	local hit = not work and not later and estimates[key]
 	if hit and now - hit.at < CACHE_SECONDS then return hit.seconds end
 	if not work and budgetFrame ~= now then budgetFrame, budgetSpent = now, 0 end
 	if not work and budgeted and budgetSpent >= ESTIMATE_MS then return nil, "busy" end
 	local clock = not work and debugprofilestop
 	local t0 = clock and clock()
 	local inn, bindName
-	local wait = from == nil and not ghost and not timed and not noHearth and hearthWait() or nil
-	local teleports = from == nil and not ghost and not timed and teleportList() or nil
+	local mine = from == nil or later
+	local wait = mine and not ghost and not timed and not noHearth and hearthWait() or nil
+	local teleports = mine and not ghost and not timed and teleportList() or nil
 	local recall = false
 	if teleports and not noHearth then
 		for _, e in ipairs(teleports) do
@@ -3070,7 +3074,7 @@ function Nav.EstimateTravel(from, to, budgeted, noHearth, work)
 	if t0 then budgetSpent = budgetSpent + (clock() - t0) end
 	local seconds
 	if plan then seconds = plan[1] and (plan[1].seconds + plan[1].rest) or 0 end
-	if work or offer then return seconds end -- background estimates and live interactions bypass the shared cache
+	if work or offer or later then return seconds end -- background, live and later-on-a-route estimates bypass the shared cache
 	if not hit then
 		if #estimateOrder >= CACHE_MAX then estimates[table.remove(estimateOrder, 1)] = nil end
 		estimateOrder[#estimateOrder + 1] = key

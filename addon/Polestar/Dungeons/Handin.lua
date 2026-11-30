@@ -40,27 +40,30 @@
 --       it (ns.TravelCost); ender: where one among them is turned in when
 --       nothing is left to do once it is taken (no objectives: Earthen Echo,
 --       #1748; only items the bags hold: Prehistoric Prism, #1817), or once
---       its errand is done, this character's side's, on the giver's
---       continent or on one a `hand` quest is turned in on (Sen'jin
---       Village's Master Gadrin while Mazu'kon in Mulgore takes the idol,
---       #2841); errand: for one of this dungeon's own page quests done
---       outside it, the collect goals of its objectives when every one is an
---       errand item, one to be had out in the world: no instance's NPC or
---       object gives it, and an NPC or object spawned outside does at least
---       ERRAND_CHANCE percent of the time (placed at its nearest spawn), or
---       a vendor of the character's side sells it (the nearest): Unending
---       Torment's Toxic Skullcap, Blisterweed and Essence of Agony, #2173.
+--       its errand is done, this character's side's; errand: for one of this
+--       dungeon's own page quests done outside it, the collect goals of its
+--       objectives when every one is an errand item, one to be had out in the
+--       world: no instance's NPC or object gives it, and an NPC or object
+--       spawned outside does at least ERRAND_CHANCE percent of the time
+--       (placed at its nearest spawn), or a vendor of the character's side
+--       sells it (the nearest): Unending Torment's Toxic Skullcap, Blisterweed
+--       and Essence of Agony, #2173; or, for any follow-up, its talks and
+--       placed events (talksLeft: Eitrigg's Wisdom's council with Eitrigg).
 --       In objective order, each placed from the one before it; nil when an
 --       objective is anything else or has no place. direct: one handed in at
 --       one talk, never in the log (the Codex's `direct`: Bloodpetal Sprouts
 --       for Muigin, #2686), listed only with its ender, its errand placed
 --       too though the page does not list it; it has no accept. ender and errand
 --       only when they add no more than Dungeons.DETOUR seconds to the trip
---       (`detour`: on from the giver through the errand to the ender and to the
---       place the trip goes next, less the way there straight; Uldaman's Horde
---       trip takes Seeing What Happens at Nara Wildmane but not to the Uldum
---       Pedestal in Tanaris); turnin: for one only accepted, its ender when it is
---       another NPC than its giver (Eitrigg's Wisdom: Thrall, from Kargath)
+--       (`detour`: from the giver through the errand to the ender, its first leg
+--       the planner's way with a Hearthstone or class teleport, then on to the
+--       place the trip goes next, less the way there straight; or, for one
+--       follow-up, its way alone as the trip's last stop: the trip has no fixed
+--       end). Uldaman's Horde trip takes Seeing What Happens at Nara Wildmane but
+--       not to the Uldum Pedestal in Tanaris; Blackrock Spire's Horde trip leads
+--       Eitrigg's Wisdom to Thrall when the hearth is bound in Orgrimmar.
+--       turnin: for one only accepted, its ender when it is another NPC than its
+--       giver (Eitrigg's Wisdom: Thrall, from Kargath without that hearth)
 --   Dungeons.HandinGuide(key) -> def | nil, reason   -- "nothing" when no quest can be handed in
 --       nor any unfinished one's work out in the world led: an unfinished quest turned in
 --       outside whose open objectives are all work out in the world (Dungeons.WorkLeft, the
@@ -539,12 +542,8 @@ function Dungeons.HandinFollowUps(plan)
 	local out = {}
 	if not (Lk and C and C.FollowUps and #plan.hand > 0) then return out end
 	local p = Lk.PlayerInfo()
-	local handed, visited = {}, {}
-	for _, h in ipairs(plan.hand) do
-		handed[h.quest.id] = h
-		local c = continentOf(h.ender)
-		if c then visited[c] = true end
-	end
+	local handed = {}
+	for _, h in ipairs(plan.hand) do handed[h.quest.id] = h end
 	local function behind(id) return done(id) or handed[id] ~= nil end
 	local seen = {}
 	-- The places the trip goes anyway (its turn-ins, talk lines and errands,
@@ -561,16 +560,32 @@ function Dungeons.HandinFollowUps(plan)
 	-- What a follow-up's turn-in (its errand, then its ender) adds to the trip,
 	-- in seconds, from its giver: on to the place the trip goes next, less
 	-- the way there straight (the pick-up guide's breadcrumb rule,
-	-- Dungeons.DETOUR); nil when travel is not known.
+	-- Dungeons.DETOUR); nil when travel is not known. Its first leg, off the
+	-- trip, goes the planner's way from there, a Hearthstone or class teleport
+	-- the player has included (Nav.EstimateTravel's `later`: Eitrigg's Wisdom
+	-- from Kargath to Thrall with the hearth bound in Orgrimmar); the rest as
+	-- the trip goes.
+	local Nav = ns.Nav
+	local function away(a, b)
+		local t = Lk.Travel(a, b)
+		local est = Nav and Nav.EstimateTravel
+		if est then
+			local with, without = est(a, b, false, false, nil, true), est(a, b, false, true)
+			if with and without and with < without then t = t and math.min(t, with) or with end
+		end
+		return t
+	end
+	-- -> the seconds it adds going on with the trip after it, and those of its way alone, as the trip's
+	-- last stop (the trip has no fixed end: once, for one follow-up, `endTaken`).
 	local function detour(giver, errand, ender)
 		local T = Lk.Travel
 		local leg, at = 0, giver
-		for _, g in ipairs(errand or {}) do
-			local t = T(at, g)
+		for i, g in ipairs(errand or {}) do
+			local t = (i == 1 and away or T)(at, g)
 			if not t then return nil end
 			leg, at = leg + t, g
 		end
-		local t = T(at, ender)
+		local t = (at == giver and away or T)(at, ender)
 		if not t then return nil end
 		leg = leg + t
 		local best = T(ender, giver)
@@ -578,8 +593,9 @@ function Dungeons.HandinFollowUps(plan)
 			local back, straight = T(ender, b), T(giver, b)
 			if back and straight and (not best or back - straight < best) then best = back - straight end
 		end
-		return best and math.max(0, leg + best) or nil
+		return best and math.max(0, leg + best) or nil, leg
 	end
+	local endTaken = false
 	-- The quests handed in on the route whose follow-ups are looked for: the
 	-- plan's, then each follow-up handed in on the way too (its `ender` set),
 	-- whose own follow-ups are offered at the same rules (Ragefire Chasm: the
@@ -624,30 +640,47 @@ function Dungeons.HandinFollowUps(plan)
 					-- Earthfury, #1748; Prehistoric Prism, the Titan Relic from
 					-- Prospector Whelgar to High Explorer Magellas, #1817), or
 					-- once its errand out in the world is done (Unending
-					-- Torment's three Undercity items, #2173), and its ender is
-					-- on the giver's continent (no trip across the sea), or on
-					-- one a turn-in of the plan takes the player to anyway (The
-					-- Drowned City's A Tale Spun Around the Fire, from Kin'weelay
-					-- in Grom'gol to Master Gadrin in Sen'jin Village, while
-					-- Ancient Gurubashi Idol goes to Mazu'kon in Mulgore, #2841).
+					-- Torment's three Undercity items, #2173), or its talks and
+					-- placed events (talksLeft: Eitrigg's Wisdom's council with
+					-- Eitrigg in Orgrimmar), wherever they are, when that adds
+					-- no more than a breadcrumb may (below).
 					local errand = not carried(f) and errandGoals(plan.dungeon.key, f, giver, p, f.direct) or nil
+					if not (errand or carried(f) or f.direct) then
+						local talks = talksLeft(f.id, f, giver, p)
+						if talks then
+							errand = {}
+							for _, t in ipairs(talks) do
+								local g = { quest = f.id, oi = t.oi, title = f.title, map = t.map, x = t.x, y = t.y, f = t.f == "e" and "e" or nil }
+								if t.event then
+									g.t, g.logLine, g.target, g.count = "kill", true, t.name, 1
+								else
+									g.t, g.npc, g.npcName = "talk", t.id, t.name
+								end
+								errand[#errand + 1] = g
+							end
+						end
+					end
 					local last = errand and errand[#errand]
 					local e = (carried(f) or errand) and Lk.QuestEnd(f["end"], last or giver, p) or nil
 					local ender = e and not e.hostile and endPoint(e) or nil
-					local land = ender and continentOf(ender)
-					if ender and land ~= continentOf(giver) and not visited[land] then ender = nil end
-					-- An errand stays on the giver's continent and ends where
-					-- its quest is handed in.
-					for _, g in ipairs(errand or {}) do
-						if continentOf(g) ~= continentOf(giver) then errand = nil break end
-					end
 					if errand and not ender then errand = nil end
 					-- Its turn-in only when it adds no more than a breadcrumb may
-					-- (Dungeons.DETOUR): a dungeon's hand-in trip grows no long
-					-- detour for a follow-up (Uldaman's Horde trip to the Uldum
-					-- Pedestal in Tanaris). Over it, it is only accepted.
-					local cost = ender and detour(giver, errand, ender) or nil
-					if cost and cost > Dungeons.DETOUR then ender, errand = nil, nil end
+					-- (Dungeons.DETOUR), by the planner's way (a Hearthstone bound
+					-- there included), going on with the trip after it or, for one
+					-- follow-up, as the trip's last stop: a dungeon's hand-in trip
+					-- grows no long detour for a follow-up (Uldaman's Horde trip to
+					-- the Uldum Pedestal in Tanaris), nor crosses the sea for one
+					-- without a way there (Eitrigg's Wisdom to Thrall with no hearth
+					-- in Orgrimmar). Over it, it is only accepted.
+					local cost, alone
+					if ender then cost, alone = detour(giver, errand, ender) end
+					if cost and cost > Dungeons.DETOUR then
+						if not endTaken and alone and alone <= Dungeons.DETOUR then
+							cost, endTaken = alone, true
+						else
+							ender, errand = nil, nil
+						end
+					end
 					-- One handed in at one talk (Bloodpetal Sprouts, #2686:
 					-- Muigin takes the three sprouts and never puts it in the
 					-- log): no accept to take, so only with its hand-in.
