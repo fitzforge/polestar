@@ -1,12 +1,13 @@
 -- The guide window's tab styles (guideWindow.tabStyle) (UI/GuideFrame.lua).
 -- "underline" is the strip above the navigator
 -- (UI/GuideFrameTabs.lua); "switcher" (the navigator's title as a menu of
--- the open guides), "edge" (small icon tabs on the window's top edge) and
--- "strip" (an icon column down its left edge) are drawn by UI/TabStyles/
--- (their own load-on-demand folder before 0.4.3, #3507).
+-- the open guides), "edge" (small icon tabs on the window's top edge),
+-- "strip" (an icon column down its left edge) and "stripRight" (the same
+-- column down its right edge) are drawn by UI/TabStyles/ (their own
+-- load-on-demand folder before 0.4.3, #3507).
 
 local _, ns = ...
-local STYLES = { underline = true, switcher = true, edge = true, strip = true }
+local STYLES = { underline = true, switcher = true, edge = true, strip = true, stripRight = true }
 
 ns.UI.GuideFrame.Part(function(GF)
 	local Theme = ns.Theme
@@ -55,13 +56,13 @@ ns.UI.GuideFrame.Part(function(GF)
 
 	-- The style the window draws its tabs in: guideWindow.tabStyle while the
 	-- tabs show (guideWindow.tabs, the Engine has tabs); nil otherwise.
-	-- Compact mode keeps the player's style, with the strip down the left as
-	-- the edge tabs above the window; underline gives way there to the slim
+	-- Compact mode keeps the player's style, with the strip down either side
+	-- as the edge tabs above the window; underline gives way there to the slim
 	-- strip (GF.StripShown), so it is nil.
 	function GF.TabStyle()
 		if not (strip and strip.psHasTabs) or not GF.On("tabs") then return nil end
 		local s = ns.Get("guideWindow.tabStyle")
-		if s == "strip" and GF.Compact() then s = "edge" end
+		if (s == "strip" or s == "stripRight") and GF.Compact() then s = "edge" end
 		if not STYLES[s] or s == "underline" then return not GF.Compact() and "underline" or nil end
 		return s
 	end
@@ -106,12 +107,12 @@ ns.UI.GuideFrame.Part(function(GF)
 		if own and GF.TabStyleDraw then GF.TabStyleDraw(GF.TabStyle()) end
 	end
 
-	-- How far the styles drawn outside the window reach past its left and top
-	-- (bottom, with the bars there) edges: a host showing a copy (the settings
-	-- preview) leaves that room. -> left, top
+	-- How far the styles drawn outside the window reach past its left, top
+	-- (bottom, with the bars there) and right edges: a host showing a copy
+	-- (the settings preview) leaves that room. -> left, top, right
 	function GF.TabsOutside()
 		local style = GF.TabStyle()
 		if GF.TabStyleReach then return GF.TabStyleReach(style) end
-		return 0, 0
+		return 0, 0, 0
 	end
 end)

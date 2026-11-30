@@ -98,7 +98,62 @@ test('the side strip and edge tabs take the window paint in every look, the lit 
 	assert.equal(out.whole, 1, 'with the underline style the left line is whole again');
 });
 
-// Compact mode keeps the player's tab style: the strip down the left stands
+// Down the right side: the same strip outside the window's right edge, in
+// every look. Its line on the window's side (its left one) is open and the
+// window's right line is cut beside the lit tab; the accent mark and the
+// tab's menu are on the outer side. Switching sides gives each line back.
+test('the right side strip stands outside the right edge, joined to the window; switching sides gives the lines back', () => {
+	const script = SCRIPT.replace(/Polestar\.Set\("guideWindow\.tabStyle", "edge"\); draw\(\)[\s\S]*$/, `
+		Polestar.RegisterGuide({ id = "test/tabs2", pack = "test", title = "Tabs two", minLevel = 1, maxLevel = 20,
+			steps = { { goals = { { t = "accept", quest = 33, title = "Wolves Across the Border" } } } } })
+		Polestar.Engine.OpenTab("test/tabs2", false)
+		stub.advance(0.6)
+		local Theme = Polestar.Theme
+		-- A line's alpha is its colour's (the client's; the stub's GetAlpha keeps only SetAlpha's).
+		local function va(t) return select(4, t:GetVertexColor()) end
+		local function at(f, point, relPoint)
+			local p, rel, rp = f:GetPoint(1)
+			return p == point and rel == F and rp == relPoint
+		end
+		local out = {}
+		for _, c in ipairs(Theme.SkinChoices()) do
+			Polestar.Set("ui.skin", c.value)
+			Polestar.Set("guideWindow.tabStyle", "underline"); draw()
+			local wb = F.psBorder
+			local own3, own4 = wb and va(wb[3]), wb and va(wb[4])
+			Polestar.Set("guideWindow.tabStyle", "strip"); draw()
+			Polestar.Set("guideWindow.tabStyle", "stripRight"); draw()
+			local s = GF.TabStyleFrames().side
+			local sb = rawget(s, "psBorder")
+			local on
+			for _, b in ipairs(s.tabs) do if b:IsShown() and b.psActive then on = b end end
+			local ol, ot, oR = GF.TabsOutside()
+			local r = { skin = c.value,
+				outside = at(s, "TOPLEFT", "TOPRIGHT"),
+				open = sb == nil or va(sb[3]) == 0,
+				outerLine = sb == nil or not sb[4]:IsShown() or va(sb[4]) == va(sb[1]),
+				rightCut = wb == nil or va(wb[4]) == 0,
+				leftBack = wb == nil or va(wb[3]) == own3,
+				mark = on ~= nil and on.Bar:GetPoint(1) == "TOPRIGHT",
+				menu = on ~= nil and on.psMenuAt.point == "TOPLEFT" and on.psMenuAt.relPoint == "TOPRIGHT",
+				reach = ol == 0 and ot == 0 and oR > 0 }
+			Polestar.Set("guideWindow.tabStyle", "strip"); draw()
+			r.leftOpen = sb == nil or va(sb[4]) == 0
+			r.rightBack = wb == nil or va(wb[4]) == own4
+			r.leftOutside = at(s, "TOPRIGHT", "TOPLEFT")
+			out[#out + 1] = r
+		end
+		Polestar.Set("guideWindow.tabStyle", "underline"); draw()
+		emit({ looks = out })`);
+	const [out] = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script }).emitted;
+	assert.ok(out.looks.length >= 3, `looks tried: ${out.looks.length}`);
+	for (const l of out.looks) {
+		assert.deepEqual(l, { skin: l.skin, outside: true, open: true, outerLine: true, rightCut: true, leftBack: true, mark: true, menu: true, reach: true,
+			leftOpen: true, rightBack: true, leftOutside: true }, l.skin);
+	}
+});
+
+// Compact mode keeps the player's tab style: the strip down either side stands
 // as the edge tabs above the window, edge and the switcher stay; underline
 // gives way to the slim strip, and only with two guides open.
 test('compact mode keeps the tab style; strip goes on the top edge; underline is the slim strip from two tabs', () => {
@@ -112,10 +167,10 @@ local function at(style, compact)
 	return { style = GF.TabStyle() or false, strip = GF.StripShown() }
 end
 local out = {}
-for _, s in ipairs({ "underline", "switcher", "edge", "strip" }) do out[s .. "1"] = at(s, true) end
+for _, s in ipairs({ "underline", "switcher", "edge", "strip", "stripRight" }) do out[s .. "1"] = at(s, true) end
 Polestar.Engine.OpenTab("test/tabs2", false)
 stub.advance(0.6)
-for _, s in ipairs({ "underline", "switcher", "edge", "strip" }) do
+for _, s in ipairs({ "underline", "switcher", "edge", "strip", "stripRight" }) do
 	out[s .. "2"] = at(s, true)
 	out[s .. "Full"] = at(s, false)
 end
@@ -128,9 +183,11 @@ emit(out)`);
 		assert.deepEqual(out[`${s}2`], { style: s, strip: false }, `${s} in compact mode`);
 		assert.deepEqual(out[`${s}Full`], { style: s, strip: false }, `${s} out of it`);
 	}
-	assert.deepEqual(out.strip1, { style: 'edge', strip: false }, 'strip in compact mode: the edge tabs');
-	assert.deepEqual(out.strip2, { style: 'edge', strip: false });
-	assert.deepEqual(out.stripFull, { style: 'strip', strip: false }, 'strip out of compact mode');
+	for (const s of ['strip', 'stripRight']) {
+		assert.deepEqual(out[`${s}1`], { style: 'edge', strip: false }, `${s} in compact mode: the edge tabs`);
+		assert.deepEqual(out[`${s}2`], { style: 'edge', strip: false });
+		assert.deepEqual(out[`${s}Full`], { style: s, strip: false }, `${s} out of compact mode`);
+	}
 });
 
 // The edge tabs join the window without a seam: they take its ground colour
@@ -278,10 +335,10 @@ for _, c in ipairs(Polestar.Theme.SkinChoices()) do
 	Polestar.Set("ui.skin", c.value)
 	for _, style in ipairs({ "standard", "transparent" }) do
 		Polestar.Set("ui.style", style)
-		for _, tabs in ipairs({ "strip", "edge" }) do
+		for _, tabs in ipairs({ "strip", "stripRight", "edge" }) do
 			Polestar.Set("guideWindow.tabStyle", tabs); draw(); draw()
 			local fr = GF.TabStyleFrames()
-			local f = tabs == "strip" and fr.side or fr.edge
+			local f = tabs == "edge" and fr.edge or fr.side
 			local out, own = {}, {}
 			painted(f, out, tabs)
 			-- What the window itself still draws (a skin's marks of its
@@ -337,14 +394,17 @@ local function moves(tab)
 end
 Polestar.Set("guideWindow.tabStyle", "strip"); draw()
 local strip = moves(GF.TabStyleFrames().side.tabs[1])
+Polestar.Set("guideWindow.tabStyle", "stripRight"); draw()
+local right = moves(GF.TabStyleFrames().side.tabs[1])
 Polestar.Set("guideWindow.tabStyle", "edge"); draw()
 local edge = moves(GF.TabStyleFrames().edge.tabs[1])
 Polestar.Set("guideWindow.tabStyle", "underline"); draw()
 local underline = moves(GF.tabs[1])
-emit({ strip = strip, edge = edge, underline = underline })`);
+emit({ strip = strip, right = right, edge = edge, underline = underline })`);
 	const [out] = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script }).emitted;
 	const across = [{ text: 'Move left', icon: 'chevron-left' }, { text: 'Move right', icon: 'chevron-right' }];
 	assert.deepEqual(out.strip, [{ text: 'Move up', icon: 'chevron-up' }, { text: 'Move down', icon: 'chevron-down' }]);
+	assert.deepEqual(out.right, out.strip, 'the right side strip moves up and down too');
 	assert.deepEqual(out.edge, across);
 	assert.deepEqual(out.underline, across);
 });
