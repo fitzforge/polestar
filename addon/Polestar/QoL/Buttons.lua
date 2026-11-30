@@ -2077,7 +2077,7 @@ function Buttons.MarkedMacro(list, first, kindOf, ping, keep)
 	local kind = kindOf(first)
 	local mark = Buttons.MarkLine(kind)
 	local text = Buttons.TargetMacro(list, first, mark, ping, keep)
-	if not (text and mark) then return text, kind, false end
+	if not (text and (mark or Buttons.MixedMarkLines())) then return text, kind, false end
 	local held = select(2, text:gsub("/targetexact", ""))
 	for k = 2, held do
 		if kindOf((first - 2 + k) % #list + 1) ~= kind then

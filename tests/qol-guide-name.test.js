@@ -150,6 +150,28 @@ test('mark icon None: that kind goes unmarked, the other keeps its icon; a mixed
 	assert.deepEqual(out[3], [true, false]);
 });
 
+test('mark icon None: a folded list led by the None kind still marks the other kind', () => {
+	const out = run(`
+		set("markTarget", true)
+		local names = { "Wolf", "Guard Thomas" }
+		local function kindOf(i) return i == 1 and "mob" or "npc" end
+		set("markMob", "none")
+		set("markNpc", "1")
+		local text, kind, mixed = B.MarkedMacro(names, 1, kindOf)
+		emit({ text:find("!1", 1, true) ~= nil, text:find("!8", 1, true) == nil, kind, mixed })
+		set("markMob", "8")
+		set("markNpc", "none")
+		text, kind, mixed = B.MarkedMacro(names, 2, kindOf)
+		emit({ text:find("!8", 1, true) ~= nil, text:find("!1", 1, true) == nil, kind, mixed })
+		set("markMob", "none")
+		text = B.MarkedMacro(names, 1, kindOf)
+		emit(text:find("/tm", 1, true) == nil)
+	`);
+	assert.deepEqual(out[0], [true, true, 'mob', true], 'mobs None, a mob first: the NPC still gets its icon');
+	assert.deepEqual(out[1], [true, true, 'npc', true], 'NPCs None, an NPC first: the mob still gets its icon');
+	assert.equal(out[2], true, 'both None: no mark line');
+});
+
 test('mark cycle: guide names, target button and step key advance together without losing name cycles', () => {
 	const out = run(`
 		set("targetSimple", true) -- the target button's own name cycle
