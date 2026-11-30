@@ -477,11 +477,7 @@ fn reward_choice_lines_are_numbered_only_when_a_guide_has_more_than_one() {
 		l.extend(["why Gear.", "", "step S", "  level 2"]);
 		guide_text(&l)
 	};
-	let rows = compile(&class(&[
-		r#"reward item 990001 "Crown" 990002 "Faceguard""#,
-		r#"reward item 990003 "Belt""#,
-		r#"reward item 990004 "Bracers" 990005 "Wristguards""#,
-	]));
+	let rows = compile(&class(&[r#"reward item 990001 "Crown" 990002 "Faceguard""#, r#"reward item 990003 "Belt""#, r#"reward item 990004 "Bracers" 990005 "Wristguards""#]));
 	assert!(rows.errors.is_empty(), "{}", rows.text);
 	assert_eq!(
 		plain(&rows.guides[0])["reward"],
