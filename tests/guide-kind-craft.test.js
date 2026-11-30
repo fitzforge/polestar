@@ -1215,3 +1215,29 @@ emit({ head = head == GF.RegionFrame("get").List[1], person = GF.parts.person:Is
 		assert.deepEqual(out, { head: true, person: false, node: true, bigger: true, meterOut: true, meterTitle: true, meterTop: -8 }, name);
 	}
 });
+
+test('Atlas: a craft step\'s one row is its title too (the header folded into it): the rail\'s node on it, the title\'s size, the skill line out on the rail; in compact mode too', () => {
+	const atlas = ['Polestar', { name: 'Polestar_Skins', files: ['Layouts/Atlas/Atlas.lua'] }];
+	for (const [name, setup] of [['Atlas', 'Polestar.Set("ui.layout", "atlas")'], ['Atlas compact', 'Polestar.Set("ui.layout", "atlas"); Polestar.Set("ui.compact", true)']]) {
+		const out = runAddon({ stubs: ['stub_world.lua'], addons: atlas, script: script(setup, `
+GF.Layout(); stub.advance(1); GF.Layout()
+local _, getSize = GF.TitleRow().Text:GetFont()
+at(3); GF.Layout(); stub.advance(1); GF.Layout()
+local row, head = GF.rows[1], GF.TitleRow()
+local window = Polestar.Theme.GuideParts().window
+local node = false
+for _, child in ipairs({ window:GetChildren() }) do
+	for _, t in ipairs({ child:GetRegions() }) do
+		local _, rel = t:GetPoint(1)
+		if rel == row.Text and t:IsShown() then node = true end
+	end
+end
+local _, size = row.Text:GetFont()
+local meter = GF.RegionFrame("meter")
+emit({ text = plain(row.Text:GetText()), person = GF.parts.person:IsShown(), head = head == row, node = node, titleSize = size == getSize,
+	meterOut = select(4, meter:GetPoint(1)) < 0, meterTop = select(5, meter:GetPoint(1)) })`) }).emitted[0];
+		const { text, ...rest } = out;
+		assert.match(text, /^Bolts/, `${name}: the step's one row says the step`);
+		assert.deepEqual(rest, { person: false, head: true, node: true, titleSize: true, meterOut: true, meterTop: -8 }, name);
+	}
+});
