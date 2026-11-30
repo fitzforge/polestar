@@ -231,7 +231,7 @@ const LAYOUTS = { atlas: { id: 'atlas', addon: OWN_SKINS } };
 
 // The guide window's tab styles an audit pass may pick (guideWindow.tabStyle;
 // all but underline are drawn by Polestar/UI/TabStyles).
-const TAB_STYLES = ['underline', 'switcher', 'edge', 'strip'];
+const TAB_STYLES = ['underline', 'switcher', 'edge', 'strip', 'stripRight'];
 
 // PolestarDB as a player who picked `look` (and `layout`, a LAYOUTS entry, and
 // `tabStyle`) has it: the look, the layout, the tab style, the welcome and this
@@ -643,7 +643,7 @@ async function audit({ looks = LOOKS, surfaces = SURFACES, scales = SCALES, layo
 				if (lay && laid !== lay.id) task.found.push({ check: 'error', where: 'the layout', detail: `${lay.id} did not apply: ${laid || "Polestar's own"} laid the surface out`, state: d.extra.state });
 				// The style picked, wherever the window draws tabs in a style (none in compact mode's underline).
 				const style = d.extra.look && d.extra.look.tabStyle;
-				if (tabStyle && style && style !== tabStyle && !(tabStyle === 'strip' && style === 'edge')) task.found.push({ check: 'error', where: 'the tab style', detail: `${tabStyle} did not apply: the tabs were drawn as ${style}`, state: d.extra.state });
+				if (tabStyle && style && style !== tabStyle && !((tabStyle === 'strip' || tabStyle === 'stripRight') && style === 'edge')) task.found.push({ check: 'error', where: 'the tab style', detail: `${tabStyle} did not apply: the tabs were drawn as ${style}`, state: d.extra.state });
 			}
 			const ms = Date.now() - t0;
 			runs.push({ look: look.id, surface: surface.key, scale, ms });
