@@ -1645,7 +1645,11 @@ emit({ pre = pre, steps = steps, closedBy = closedBy, chain = chain })"#);
 	let open = run(&own, &script, Opts { done: vec![1098], ..Default::default() }).remove(0);
 	assert_eq!(open["chain"], json!([90701, 90700]), "the page lists the breadcrumb before Tramping Paws");
 	assert_eq!(open["pre"], json!([90701, 90700]), "The Greenwarden right before Tramping Paws");
-	assert_eq!(open["steps"], json!(["accept:90701 turnin:90701", "accept:90700 kill:90700 turnin:90700 accept:90702"]), "the breadcrumb on the way to Rethiel, then his chain (its next quest on the step handed in to him)");
+	assert_eq!(
+		open["steps"],
+		json!(["accept:90701 turnin:90701", "accept:90700 kill:90700 turnin:90700 accept:90702"]),
+		"the breadcrumb on the way to Rethiel, then his chain (its next quest on the step handed in to him)"
+	);
 	assert_eq!(open["closedBy"], json!({ "90701": "90700" }), "taking Tramping Paws first closes the breadcrumb");
 
 	let taken = run(&own, &script, Opts { done: vec![1098], log: vec![1013, 90700], ..Default::default() }).remove(0);
