@@ -81,6 +81,9 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- Measure and place the card's parts; the goals area's own height is left
 	-- to fitGoals (its contents, within the cap). -> the card's height without
 	-- the goals area
+	-- A folded profession tip's height: its toggle alone, on the line over it.
+	local TUCK_H = 18
+
 	local function layoutCard(width)
 		local y = 0
 		local cw = width - PAD * 2
@@ -202,19 +205,23 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		local tip, below = card.Tip, goals
 		if tip:IsShown() then
-			-- A profession guide's tip: in full, or folded to "Tip" (its tooltip holds the rest: UI/GuideFrame.lua).
+			-- A profession guide's tip: in full, or folded onto its toggle alone (psTuck: its tooltip holds the words,
+			-- UI/GuideFrame.lua; a look's line over the tip runs through the toggle's middle, Atlas's).
 			local open = GF.TipShownOpen()
+			local tuck = tip.psLine and not open or nil
+			tip.psTuck = tuck
 			tip.Text:SetWidth(cw - 18)
 			-- Folded, the note's first line and its caution lines ("Careful: …"), each one line, with the
 			-- room they take: a line break used to draw lines past the one line the tip made room for, over
-			-- the rows under it ("Next step"). Opened, all of it. A profession guide's folded tip is the word Tip.
+			-- the rows under it ("Next step"). Opened, all of it. A profession guide's folded tip shows no words.
 			local note = tip.psNote
 			local lines = 1
 			if note then
 				local text
-				if open then text = note elseif tip.psLine then text = ns.L["Tip"] else text, lines = foldNote(note) end
+				if open then text = note elseif tuck then text = "" else text, lines = foldNote(note) end
 				tip.Text:SetText(text)
 			end
+			tip.Text:SetShown(not tuck)
 			tip.Text:SetWordWrap(open)
 			tip.psOpen = open
 			local lh = tip.Text:GetLineHeight()
@@ -224,9 +231,16 @@ ns.UI.GuideFrame.Part(function(GF)
 			-- (GF.Space "tipPad", "tipGap").
 			local pad, gap = GF.Space("tipPad", 6), GF.Space("tipGap", 2)
 			tip.Text:SetPoint("TOPLEFT", tip, "TOPLEFT", TEXT_X, -pad)
-			tip.Toggle:SetPoint("TOPLEFT", tip, "TOPLEFT", PAD - 2, 3 - pad)
+			tip.Toggle:ClearAllPoints()
 			tip.psGap = gap
-			local h = floor(pad + th + pad + 0.5)
+			local h
+			if tuck then
+				h = TUCK_H
+				tip.Toggle:SetPoint("LEFT", tip, "LEFT", PAD - 2, 0)
+			else
+				h = floor(pad + th + pad + 0.5)
+				tip.Toggle:SetPoint("TOPLEFT", tip, "TOPLEFT", PAD - 2, 3 - pad)
+			end
 			-- The step's picture, under the opened tip: as wide as the text
 			-- column, its aspect kept, no taller than PICTURE_MAX_H.
 			local pic = open and tip.psImage or nil

@@ -454,24 +454,24 @@ emit({ line = line, sub = plain(r.Sub:GetText()), open = r.psOpen:IsShown(), tex
 	assert.doesNotMatch(out.text, /\|A:|\|T/, 'no colour before it is learned');
 });
 
-test('a train step is the step\'s own rows (the trainer, the arrow on them); its tip folds to "Tip" with its chevron, on every step after, the rest in its tooltip', () => {
+test('a train step is the step\'s own rows (the trainer, the arrow on them); its tip folds onto its chevron, on every step after, the rest in its tooltip', () => {
 	const out = run('', `
 at(5); GF.Layout(); stub.advance(1)
 local person, tip = GF.parts.person, GF.parts.tip
 local trainLine = GF.RegionFrame("trainer") ~= nil
 at(1); GF.Layout(); stub.advance(1)
 tip = GF.parts.tip
-local first = { text = plain(tip.Text:GetText()), open = tip.psOpen, toggle = tip.Toggle:IsShown() }
+local first = { text = plain(tip.Text:GetText()), open = tip.psOpen, toggle = tip.Toggle:IsShown(), h = tip:GetHeight(), tuck = tip.psTuck or false }
 tip:Click()
 stub.advance(0.2)
 tip:GetScript("OnEnter")(tip)
-local folded = { text = plain(tip.Text:GetText()), open = tip.psOpen, setting = Polestar.Get("ui.professionTipOpen"),
+local folded = { tuck = tip.psTuck or false, words = tip.Text:IsShown(), h = tip:GetHeight(), open = tip.psOpen, setting = Polestar.Get("ui.professionTipOpen"),
 	tooltip = GameTooltip:IsShown() and GameTooltip:GetOwner() == tip and GameTooltip.lines and GameTooltip.lines[1] or false }
 tip:GetScript("OnLeave")(tip)
 -- Another step and back: still folded.
 at(5); GF.Layout(); stub.advance(1)
 at(1); GF.Layout(); stub.advance(1)
-local after = { text = plain(tip.Text:GetText()), open = tip.psOpen }
+local after = { tuck = tip.psTuck or false, open = tip.psOpen }
 tip:Click()
 stub.advance(0.2)
 emit({ person = person:IsShown() or false, trainLine = trainLine, tipShown = tip:IsShown(), first = first, folded = folded, after = after,
@@ -481,9 +481,11 @@ emit({ person = person:IsShown() or false, trainLine = trainLine, tipShown = tip
 	assert.equal(out.first.toggle, true, 'its chevron, as a leveling tip\'s');
 	assert.equal(out.first.open, true, 'in full at first');
 	assert.match(out.first.text, /^Wool Cloth drops from humanoids of level 15-30\. The arrow/);
-	assert.deepEqual({ text: out.folded.text, open: out.folded.open, setting: out.folded.setting }, { text: 'Tip', open: false, setting: false }, 'a click folds it to "Tip"');
+	assert.equal(out.first.tuck, false);
+	assert.deepEqual({ tuck: out.folded.tuck, words: out.folded.words, open: out.folded.open, setting: out.folded.setting }, { tuck: true, words: false, open: false, setting: false }, 'a click folds it onto its toggle, no words');
+	assert.ok(out.folded.h < out.first.h && out.folded.h <= 18, `folded, only the toggle's room: ${out.folded.h} (open ${out.first.h})`);
 	assert.match(String(out.folded.tooltip), /^Wool Cloth drops from humanoids of level 15-30\. The arrow/, 'folded, its words in the tooltip');
-	assert.deepEqual(out.after, { text: 'Tip', open: false }, 'still folded on the steps after');
+	assert.deepEqual(out.after, { tuck: true, open: false }, 'still folded on the steps after');
 	assert.deepEqual(out.again, { open: true, setting: true }, 'a click opens it again');
 });
 
