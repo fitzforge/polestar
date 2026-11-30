@@ -1864,14 +1864,19 @@ local function phases(r, avail, where, taken)
 	local st = r.start or {}
 	local byItem = #(st.npc or {}) + #(st.object or {}) == 0 and #(st.item or {}) > 0
 	local inside = sideInstance(r, "start") == where
-	local at, ran
+	local at, ran, first, soft
+	local function use(p)
+		ran = math.max(ran or 0, p)
+		first = math.min(first or p, p)
+	end
 	if taken then
 		at = 0
 	elseif byItem and inside then
-		at, ran = math.max(avail, 1), 1
+		at = math.max(avail, 1)
+		use(1)
 	elseif inside then
 		at = nextRun(avail)
-		ran = at
+		use(at)
 	else
 		at = nextOut(avail)
 	end
@@ -1880,19 +1885,21 @@ local function phases(r, avail, where, taken)
 		local inst, world = objectivePlace(o)
 		local early = o.type == "item" and o.id and holdable(o.id)
 		if inst == where and early then
-			ran = math.max(ran or 0, 1)
+			-- Looted in any run, before the quest too: no run of its own (nor the first one it is done in).
+			ran, soft = math.max(ran or 0, 1), 1
 		elseif inst == where then
 			work = math.max(work, nextRun(at))
-			ran = math.max(ran or 0, nextRun(at))
+			use(nextRun(at))
 		elseif (inst or world) and not early then
 			work = math.max(work, nextOut(at))
 		end
 	end
 	if sideInstance(r, "end") == where then
 		local e = nextRun(work)
-		return e, math.max(ran or 0, e)
+		use(e)
+		return e, ran, first
 	end
-	return nextOut(work), ran
+	return nextOut(work), ran, first or soft
 end
 
 -- Dungeons.RunPlan(key[, plan]) -> { key, one = { n, xp }, more = { { title, quest, quests = { id, ... }, xp, runs, dungeon } } } | nil
@@ -2113,17 +2120,27 @@ function Dungeons.ChainRun(questId)
 		end
 		return math.max(a, first or 0)
 	end
+	-- The instance's own page quests are handed in on the trip after a run, as RunPlan has them, even one whose
+	-- work is all out in the world (Uldaman's Necklace Recovery, handed in to Dran Droffers after the run); an
+	-- errand with no objectives is done on the way in (Blackrock Spire's Blood and Thunder, before Warlord's
+	-- Command).
+	local onPage = {}
+	for _, pq in ipairs(Dungeons.Quests(where) or {}) do
+		local r = C.Quest(pq.id)
+		if r and #(r.objectives or {}) > 0 then onPage[pq.id] = true end
+	end
 	local ph, nodes, gap, parent = {}, { root }, { [root.id] = 0 }, {}
-	local mineRun, last, j = nil, 0, 0
-	local keep = {}
+	local mineRun, j = nil, 0
+	local keep, ranOf = {}, {}
 	while j < #nodes do
 		j = j + 1
 		local r = nodes[j]
-		local ends, ran = phases(r, avail(r, ph), where)
-		ph[r.id] = ends
+		local ends, ran, first = phases(r, avail(r, ph), where)
+		ph[r.id] = (ends == 0 and onPage[r.id]) and 2 or ends
 		if ran then
-			last = math.max(last, (ran + 1) / 2)
-			if r.id == q.id then mineRun = (ran + 1) / 2 end
+			ranOf[r.id] = ran
+			-- The run it is first done in (Find the Gems and Power Source: its gems in the run it is taken in).
+			if r.id == q.id then mineRun = (first + 1) / 2 end
 			local x = r
 			while x and not keep[x.id] do
 				keep[x.id] = true
@@ -2141,11 +2158,15 @@ function Dungeons.ChainRun(questId)
 		end
 	end
 	if not mineRun then return nil end
-	-- The rest: the kept quests at or after this one (descendants of it in the walk).
+	-- The rest: the kept quests at or after this one (descendants of it in the walk). The runs in all: those
+	-- of this quest's own branch, the quests before it and after it (not a sibling's: Dire Maul's Libram of
+	-- Focus is not as long as its Libram of Rapidity).
 	local after = { [q.id] = true }
 	local rest = { quests = {}, xp = 0 }
+	local last = 0
 	for _, r in ipairs(nodes) do
 		if not after[r.id] and parent[r.id] and after[parent[r.id].id] then after[r.id] = true end
+		if (after[r.id] or path[r.id]) and ranOf[r.id] then last = math.max(last, (ranOf[r.id] + 1) / 2) end
 		if after[r.id] and keep[r.id] then
 			rest.quests[#rest.quests + 1] = r.id
 			rest.xp = rest.xp + (tonumber(r.xp) or 0)

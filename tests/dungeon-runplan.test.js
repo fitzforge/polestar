@@ -358,3 +358,43 @@ emit(shown())` }).emitted;
 	assert.deepEqual(out.lines, ['“Q5” needs a second run | +26k XP', '“Q2” needs a second run | +12k XP', '“Q4” needs a second run | +8k XP',
 		'2 more chains | +3k XP']);
 });
+
+// The heads-up and the hand-in trip's choice say the same: for every chain RunPlan gives on the real pages, ChainRun
+// at its first quest gives the run after this one and the same runs in all, and the same quests from there.
+test('the real pages: ChainRun agrees with RunPlan on every chain (runs, quests)', { skip }, () => {
+	for (const [faction, race] of [['Horde', 'Orc'], ['Alliance', 'Human']]) {
+		const packs = localPacks();
+		const [bad] = runAddon({
+			stubs: ['stub_world.lua', ...packs.stubs],
+			before: packs.before,
+			addons: ['Polestar'],
+			login: true,
+			script: `
+local w = stub.world
+w.level, w.race, w.raceName, w.faction = 60, "${race}", "${race}", "${faction}"
+w.class, w.className = "WARRIOR", "WARRIOR"
+local D, C = Polestar.Dungeons, Polestar.Codex
+D.Load()
+local bad = {}
+for _, d in ipairs(D.List()) do
+	local rp = D.RunPlan(d.key)
+	for _, m in ipairs(rp and rp.more or {}) do
+		local run, of, where, rest = D.ChainRun(m.quest)
+		local total = m.dungeon == d.key and m.runs + 1 or m.runs
+		-- One given inside is never offered on the trip (The Love Potion, taken from Mistress Nagmara in this run and
+		-- handed in in the next; Dire Maul's Librams, given in the next; A Crumpled Up Note, an item that drops in this one): its
+		-- run is not checked.
+		local st = C.Quest(m.quest).start
+		local giver = st.npc[1]
+		local inside = (giver and C.Npc(giver) and C.Npc(giver).instance == d.key) or (#st.npc == 0 and #st.item > 0)
+		local first = m.dungeon == d.key and 2 or 1
+		if not ((inside or run == first) and of == total and where == m.dungeon and rest and table.concat(rest.quests, ",") == table.concat(m.quests, ",")) then
+			bad[#bad + 1] = d.key .. " " .. m.quest .. ": RunPlan " .. first .. "/" .. total .. " [" .. table.concat(m.quests, ",") .. "], ChainRun " .. tostring(run) .. "/" .. tostring(of) .. " [" .. (rest and table.concat(rest.quests, ",") or "") .. "]"
+		end
+	end
+end
+emit(bad)`,
+		}).emitted;
+		assert.deepEqual(Array.isArray(bad) ? bad : [], [], faction);
+	}
+});
