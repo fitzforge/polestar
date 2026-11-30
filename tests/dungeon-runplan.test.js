@@ -198,6 +198,17 @@ test('the real pages, Horde: The Royal Rescue after Blackrock Depths; Hearts of 
 	assert.deepEqual(out['razorfen-kraul'], [[1113, 1113, 1, 'scarlet-monastery']]);
 });
 
+// The whole chain, as the hand-in trip follows it: Uldaman's Amulet of Secrets (its amulet out in the world, handed
+// in to Hammertoe Grez after the run) opens six quests in the Badlands and Ironforge before The Lost Tablets of
+// Will, whose tablet is inside Uldaman; the trip says "Next run: Tablet of Will in Uldaman", so does the heads-up.
+// A quest nothing gives (Blackfathom Deeps' second Amongst the Ruins, 908) is no chain.
+test('the real pages: a chain six quests out in the world after a quest handed in after the run (Uldaman, Alliance); none from a quest nothing gives', { skip }, () => {
+	const A = real('Alliance', 'Human', 60, ['uldaman']);
+	assert.ok(A.uldaman.some((m) => m[0] === 1139 && m[1] === 1139 && m[2] === 1 && m[3] === 'uldaman'), JSON.stringify(A.uldaman));
+	const H = real('Horde', 'Orc', 60, ['blackfathom-deeps']);
+	assert.ok(!(Array.isArray(H['blackfathom-deeps']) ? H['blackfathom-deeps'] : []).some((m) => m[0] === 908), JSON.stringify(H['blackfathom-deeps']));
+});
+
 // The chains of three runs and more (both sides where both have them): Scholomance's Krastinov's Bag of
 // Horrors to The Lich, Ras Frostwhisper; Blackrock Depths' Officials to Operation: Death to Angerforge
 // (Horde); Blackrock Spire's For The Horde! to the Blood of the Black Dragon Champion (Horde: Rend in the

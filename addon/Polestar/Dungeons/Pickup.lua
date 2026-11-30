@@ -1902,8 +1902,9 @@ end
 -- whose prerequisites are behind by then: Maraudon's Seed of Life, Blackrock Spire's General Drakkisath's
 -- Command) and their XP (the Codex's). more: each chain those open that this character can take (now or at
 -- a later level) and that needs an instance again: a follow-up given out in the world (Codex.FollowUps,
--- through at most RUNPLAN_HOPS quests out in the world that need no instance, as the hand-in trip offers
--- follow-ups of follow-ups) that needs one (The Fate of the Kingdom after The Bearer of Bad News; Hearts of
+-- through at most CHAIN_GAP quests out in the world that need no instance, as ChainRun follows a chain:
+-- Uldaman's Amulet of Secrets, six quests in Ironforge and the Badlands before The Lost Tablets of Will) that
+-- needs one (The Fate of the Kingdom after The Bearer of Bad News; Hearts of
 -- Zeal, Scarlet Monastery's, after Razorfen Kraul's Going, Going, Guano!), or one given inside not before a
 -- later run (Dire Maul's Libram of Rapidity). Its title and id; its quests, it and the follow-ups that lead
 -- to that instance again (through at most CHAIN_GAP quests that do not); their XP; `runs`, how many more
@@ -1911,14 +1912,20 @@ end
 -- them). Scholomance's Krastinov's Bag of Horrors: three more, to The Lich, Ras Frostwhisper. A repeatable
 -- (the Codex's `repeatable`: A Broken Trap) is no chain and no part of one. The pick-up guide says it before
 -- the run; the hand-in trip's end offers the same chains with the same numbers.
-local RUNPLAN_HOPS, CHAIN_GAP, CHAIN_MAX = 2, 6, 40
+local CHAIN_GAP, CHAIN_MAX = 6, 40
 function Dungeons.RunPlan(key, plan)
 	plan = plan or Dungeons.PickupPlan(key)
 	if type(plan) ~= "table" then return nil end
 	local C, Lk = ns.Codex, LK()
 	local p = Lk.PlayerInfo()
+	-- One nothing gives (no NPC, object or item starts it: Blackfathom Deeps' second Amongst the Ruins, 908,
+	-- beside the one Je'neu Sancrea gives) is no chain either.
+	local function given(r)
+		local st = r.start or {}
+		return #(st.npc or {}) + #(st.object or {}) + #(st.item or {}) > 0
+	end
 	local function takeable(r)
-		if r.repeatable or done(r.id) or inLog(r.id) then return false end
+		if r.repeatable or not given(r) or done(r.id) or inLog(r.id) then return false end
 		local why = Lk.QuestBlock(r, p)
 		return why == nil or why == "level"
 	end
@@ -1939,13 +1946,17 @@ function Dungeons.RunPlan(key, plan)
 		P[r.id], seen[r.id] = ph, true
 		order[#order + 1] = r
 	end
+	-- The guide hands the run's quests in on the trip after it (Dungeons.HandinGuide), even one whose work is
+	-- all out in the world (Uldaman's Amulet of Secrets, handed in to Hammertoe Grez after the run): their
+	-- follow-ups start from there, not before the way in (phase 0 becomes 2). One handed in inside keeps its run.
+	local function after(ph) return ph == 0 and 2 or ph end
 	for _, t in ipairs(plan.take or {}) do
 		local r = t.rec or C.Quest(t.quest.id)
-		if r and not seen[r.id] then add(r, (phases(r, 0, key))) end
+		if r and not seen[r.id] then add(r, after((phases(r, 0, key)))) end
 	end
 	for _, pq in ipairs(plan.carried or {}) do
 		local r = C.Quest(pq.id)
-		if r and not seen[r.id] then add(r, (phases(r, 0, key, true))) end
+		if r and not seen[r.id] then add(r, after((phases(r, 0, key, true)))) end
 	end
 	local function ready(r)
 		for _, id in ipairs(r.pre or {}) do if not (done(id) or P[id]) then return false end end
@@ -1998,7 +2009,7 @@ function Dungeons.RunPlan(key, plan)
 				local where = runOf(f)
 				if where then
 					anchors[#anchors + 1] = { r = f, where = where }
-				elseif from.hops < RUNPLAN_HOPS then
+				elseif from.hops < CHAIN_GAP then
 					PH[f.id] = phases(f, avail(f, PH), key)
 					frontier[#frontier + 1] = { r = f, hops = from.hops + 1 }
 				end
