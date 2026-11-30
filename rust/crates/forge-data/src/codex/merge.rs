@@ -2370,6 +2370,11 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			if q.get("direct").truthy() {
 				o.set("direct", true);
 			}
+			// One the game offers again once handed in (quests.json `repeatable`: A Broken Trap), so the dungeon pick-up
+			// guide never counts it a chain that needs another run.
+			if q.get("repeatable").truthy() {
+				o.set("repeatable", true);
+			}
 			// One of a set the game offers one at a time (quests.json `rotation`: Pix's weekly In Demand quests, #3601).
 			let rot = q.get("rotation");
 			if rot.as_str().is_some_and(|s| !s.trim().is_empty()) {

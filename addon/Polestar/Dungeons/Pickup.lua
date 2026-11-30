@@ -1908,8 +1908,9 @@ end
 -- later run (Dire Maul's Libram of Rapidity). Its title and id; its quests, it and the follow-ups that lead
 -- to that instance again (through at most CHAIN_GAP quests that do not); their XP; `runs`, how many more
 -- runs of `dungeon`, the instance key, the chain needs (this one's: after the first; another's: all of
--- them). Scholomance's Krastinov's Bag of Horrors: three more, to The Lich, Ras Frostwhisper. The pick-up
--- guide says it before the run; the hand-in trip's end offers the same chains with the same numbers.
+-- them). Scholomance's Krastinov's Bag of Horrors: three more, to The Lich, Ras Frostwhisper. A repeatable
+-- (the Codex's `repeatable`: A Broken Trap) is no chain and no part of one. The pick-up guide says it before
+-- the run; the hand-in trip's end offers the same chains with the same numbers.
 local RUNPLAN_HOPS, CHAIN_GAP, CHAIN_MAX = 2, 6, 40
 function Dungeons.RunPlan(key, plan)
 	plan = plan or Dungeons.PickupPlan(key)
@@ -1917,7 +1918,7 @@ function Dungeons.RunPlan(key, plan)
 	local C, Lk = ns.Codex, LK()
 	local p = Lk.PlayerInfo()
 	local function takeable(r)
-		if done(r.id) or inLog(r.id) then return false end
+		if r.repeatable or done(r.id) or inLog(r.id) then return false end
 		local why = Lk.QuestBlock(r, p)
 		return why == nil or why == "level"
 	end
@@ -2056,6 +2057,71 @@ function Dungeons.RunPlan(key, plan)
 		end
 	end
 	return { key = key, one = one, more = more }
+end
+
+-- Dungeons.ChainRun(questId) -> run, of, where | nil
+-- Where in its chain a quest that needs an instance is (the hand-in trip's "run 2 of 3"): the run of that
+-- instance (`where`, runOf) it is done in, and the runs its chain needs in all, counted as RunPlan counts
+-- them (phases) from the chain's start as if nothing were done yet: the quests before it back through `pre`
+-- (preAny's first), and its follow-ups that lead to that instance again (through at most CHAIN_GAP that do
+-- not). The Lich, Ras Frostwhisper: run 4 of 4 of Scholomance. nil for a quest that needs no instance, a
+-- repeatable, or one not of this character's side, race or class.
+local CHAIN_BACK = 30
+function Dungeons.ChainRun(questId)
+	local C, Lk = ns.Codex, LK()
+	local q = C.Quest(questId)
+	if not q or q.repeatable then return nil end
+	local where = runOf(q)
+	if not where then return nil end
+	local p = Lk.PlayerInfo()
+	local function mine(r)
+		if r.repeatable then return false end
+		local why = Lk.QuestBlock(r, p)
+		return why == nil or why == "level" or why == "done"
+	end
+	if not mine(q) then return nil end
+	-- The chain's start: back through the first prerequisite of each.
+	local root, back, path = q, 0, { [q.id] = true }
+	while back < CHAIN_BACK do
+		local prev = (root.pre and root.pre[1]) or (root.preAny and root.preAny[1])
+		local pr = prev and C.Quest(prev)
+		if not (pr and mine(pr)) or path[pr.id] then break end
+		root, back = pr, back + 1
+		path[pr.id] = true
+	end
+	local function avail(r, ph)
+		local a = 0
+		for _, id in ipairs(r.pre or {}) do a = math.max(a, ph[id] or 0) end
+		local first
+		for _, id in ipairs(r.preAny or {}) do
+			local v = ph[id]
+			if v and (not first or v < first) then first = v end
+		end
+		return math.max(a, first or 0)
+	end
+	local ph, nodes, gap = {}, { root }, { [root.id] = 0 }
+	local mineRun, last, j = nil, 0, 0
+	while j < #nodes do
+		j = j + 1
+		local r = nodes[j]
+		local ends, ran = phases(r, avail(r, ph), where)
+		ph[r.id] = ends
+		if ran then
+			last = math.max(last, (ran + 1) / 2)
+			if r.id == q.id then mineRun = (ran + 1) / 2 end
+		end
+		for _, g in ipairs(C.FollowUps(r.id)) do
+			if #nodes < CHAIN_MAX and not gap[g.id] and mine(g) then
+				local gp = (uses(g, where) or path[g.id]) and 0 or gap[r.id] + 1
+				if gp <= CHAIN_GAP then
+					gap[g.id] = math.min(gp, CHAIN_GAP)
+					nodes[#nodes + 1] = g
+				end
+			end
+		end
+	end
+	if not mineRun then return nil end
+	return mineRun, last, where
 end
 
 -- About how much XP, for the runs' lines (the pick-up guide's heads-up, the hand-in trip's choice): whole

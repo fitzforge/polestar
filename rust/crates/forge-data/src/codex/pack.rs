@@ -508,6 +508,11 @@ fn encode_quest(rec: &V) -> Result<String, String> {
 	if rec.get("timed").truthy() {
 		parts.push("w".into());
 	}
+	// Offered again once handed in (quests.json `repeatable`: A Broken Trap): `y`. An older reader skips it (no objective
+	// kind is y).
+	if rec.get("repeatable").truthy() {
+		parts.push("y".into());
+	}
 	Ok(parts.join(";"))
 }
 
@@ -1114,5 +1119,17 @@ mod tests {
 		};
 		assert!(encode_quest(&quest(r#", "timed": true"#)).unwrap().ends_with(";w"));
 		assert!(!encode_quest(&quest("")).unwrap().split(';').any(|f| f == "w"));
+	}
+
+	#[test]
+	fn a_repeatable_quest_carries_y() {
+		let quest = |extra: &str| {
+			forge_guide::js::parse_json(&format!(
+				r#"{{ "id": 1193, "level": 60, "minLevel": 56, "faction": null, "races": null, "classes": null, "zone": 2557, "start": {{ "npc": [], "object": [179485], "item": [] }}, "end": {{ "npc": [], "object": [179485] }}, "pre": [], "rewards": [], "choices": [], "preAny": [], "objectives": []{extra} }}"#
+			))
+			.unwrap()
+		};
+		assert!(encode_quest(&quest(r#", "repeatable": true"#)).unwrap().ends_with(";y"));
+		assert!(!encode_quest(&quest("")).unwrap().split(';').any(|f| f == "y"));
 	}
 }

@@ -133,6 +133,26 @@ emit(describe(Polestar.Dungeons.RunPlan("deep-hold", PLAN)))`);
 	assert.deepEqual(list(rp.more), []);
 });
 
+test('a repeatable is no chain: one the game offers again once handed in is left out, its follow-ups with it', () => {
+	const [rp] = run(`
+QUESTS[90722].repeatable = true
+QUESTS[90725].repeatable = true
+emit(describe(Polestar.Dungeons.RunPlan("deep-hold", PLAN)))`);
+	assert.deepEqual(list(rp.more), []);
+});
+
+test('ChainRun: the run of its instance a quest is done in, of the runs its chain needs, from its start whatever is done', () => {
+	const [two, three] = run(`
+local D = Polestar.Dungeons
+emit({ { D.ChainRun(90721) }, { D.ChainRun(90722) }, { D.ChainRun(90723) }, { D.ChainRun(90725) }, { D.ChainRun(90724) } })
+QUESTS[90722]["end"].npc = { 90702 }
+w.complete({ 90721, 90722 })
+emit({ { D.ChainRun(90721) }, { D.ChainRun(90722) }, { D.ChainRun(90723) } })`);
+	assert.deepEqual(two, [[1, 2, 'deep-hold'], [2, 2, 'deep-hold'], [2, 2, 'deep-hold'], [1, 1, 'other-hold'], {}],
+		'The Bad News in the first run, The Fate and The Crown in the second; Far Away in the Other Hold\'s first; The Errand needs none');
+	assert.deepEqual(three, [[1, 3, 'deep-hold'], [2, 3, 'deep-hold'], [3, 3, 'deep-hold']], 'The Fate handed in outside: The Crown is a third run, done or not');
+});
+
 // The real pages at their level.
 const skip = !fs.existsSync(path.join(ADDONS, 'Polestar_Codex', 'Polestar_Codex.toc')) && 'the Codex is not built (forge data codex)';
 
@@ -178,18 +198,40 @@ test('the real pages, Horde: The Royal Rescue after Blackrock Depths; Hearts of 
 // Horrors to The Lich, Ras Frostwhisper; Blackrock Depths' Officials to Operation: Death to Angerforge
 // (Horde); Blackrock Spire's For The Horde! to the Blood of the Black Dragon Champion (Horde: Rend in the
 // second run, Oculus Illusions' Black Dragonspawn Eyes, which only the spire's dragonkin drop, in the third,
-// General Drakkisath in the fourth); Dire Maul's Libram of Rapidity, given inside once Elven Legends is
-// handed in, its Blood of Heroes out in the world.
+// General Drakkisath in the fourth); Dire Maul's Libram of Rapidity (Horde's 7478), given inside once Elven
+// Legends is handed in, its Blood of Heroes out in the world. The Alliance's Librams (7483-7485) are
+// repeatable in our data: no chain.
 test('the real pages, chains of three runs and more: the runs after the first', { skip }, () => {
 	const H = real('Horde', 'Orc', 60, ['scholomance', 'blackrock-depths', 'blackrock-spire', 'dire-maul']);
 	const A = real('Alliance', 'Human', 60, ['scholomance', 'dire-maul']);
-	const has = (list, quest, final, runs) => list.some((m) => m[0] === quest && m[1] === final && m[2] === runs);
+	const has = (list, quest, final, runs) => (Array.isArray(list) ? list : []).some((m) => m[0] === quest && m[1] === final && m[2] === runs);
 	assert.ok(has(H.scholomance, 5515, 5466, 3), JSON.stringify(H.scholomance));
 	assert.ok(has(A.scholomance, 5515, 5466, 3), JSON.stringify(A.scholomance));
 	assert.ok(has(H['blackrock-depths'], 4082, 4132, 2), JSON.stringify(H['blackrock-depths']));
 	assert.ok(has(H['blackrock-spire'], 4974, 6602, 3), JSON.stringify(H['blackrock-spire']));
-	assert.ok(H['dire-maul'].some((m) => m[2] === 2), JSON.stringify(H['dire-maul']));
-	assert.ok(has(A['dire-maul'], 7483, 7483, 2), JSON.stringify(A['dire-maul']));
+	assert.ok(has(H['dire-maul'], 7478, 7478, 2), JSON.stringify(H['dire-maul']));
+	assert.ok(!has(A['dire-maul'], 7483, 7483, 2), JSON.stringify(A['dire-maul']));
+});
+
+test('the real pages, ChainRun along a chain of three runs and more: run N of M at each quest', { skip }, () => {
+	const at = (faction, race, ids) => runAddon({
+		stubs: ['stub_world.lua', ...localPacks().stubs],
+		before: localPacks().before,
+		addons: ['Polestar'],
+		login: true,
+		script: `
+local w = stub.world
+w.level, w.race, w.raceName, w.faction = 60, "${race}", "${race}", "${faction}"
+w.class, w.className = "WARRIOR", "WARRIOR"
+local D = Polestar.Dungeons
+D.Load()
+local out = {}
+for _, id in ipairs({ ${ids.join(', ')} }) do out[#out + 1] = { D.ChainRun(id) } end
+emit(out)`,
+	}).emitted[0];
+	assert.deepEqual(at('Horde', 'Orc', [4081, 4082, 4132]), [[1, 3, 'blackrock-depths'], [2, 3, 'blackrock-depths'], [3, 3, 'blackrock-depths']]);
+	assert.deepEqual(at('Alliance', 'Human', [5382, 5515, 5384, 5466]),
+		[[1, 4, 'scholomance'], [2, 4, 'scholomance'], [3, 4, 'scholomance'], [4, 4, 'scholomance']]);
 });
 
 // The pick-up guide's heads-up (Core/KindDungeon.lua's runs model, UI/GuideFrameKindDungeon.lua's "runs" region):
