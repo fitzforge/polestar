@@ -398,3 +398,40 @@ emit(bad)`,
 		assert.deepEqual(Array.isArray(bad) ? bad : [], [], faction);
 	}
 });
+
+// The heads-up and the trip agree on an item only the instance gives that the guide never sends the player to loot
+// before the quest (Naxxramas' Icebane quests, Frozen Rune: a run after Omarion's Handbook, which drops inside after
+// The Dread Citadel's attunement); Gnome Improvement's Moss Agate drops out in the world too: no run on either side.
+test('the real pages: the Icebane quests need a second run in the heads-up as on the trip; Gnome Improvement needs none on either', { skip }, () => {
+	for (const [faction, race] of [['Horde', 'Orc'], ['Alliance', 'Human']]) {
+		const packs = localPacks();
+		const [out] = runAddon({
+			stubs: ['stub_world.lua', ...packs.stubs],
+			before: packs.before,
+			addons: ['Polestar'],
+			login: true,
+			script: `
+local w = stub.world
+w.level, w.race, w.raceName, w.faction = 60, "${race}", "${race}", "${faction}"
+w.class, w.className = "WARRIOR", "WARRIOR"
+local D = Polestar.Dungeons
+D.Load()
+local heads = {}
+for _, key in ipairs({ "naxxramas", "gnomeregan" }) do
+	for _, m in ipairs(D.RunPlan(key).more) do heads[#heads + 1] = m.quest end
+end
+local trip = {}
+for _, id in ipairs({ 9234, 9235, 9236, 9237, 2948, 2950 }) do
+	local run, of, where = D.ChainRun(id)
+	trip[#trip + 1] = run and (id .. ":" .. run .. "/" .. of .. "@" .. where) or (id .. ":-")
+end
+emit({ heads = heads, trip = trip })`,
+		}).emitted;
+		const heads = Array.isArray(out.heads) ? out.heads : [];
+		for (const id of [9234, 9235, 9236, 9237]) assert.ok(heads.includes(id), `${faction} heads-up lists ${id}: ${JSON.stringify(heads)}`);
+		assert.ok(!heads.includes(2948) && !heads.includes(2950), `${faction}: no Gnome Improvement / Nogg's Ring Redo`);
+		const trip = out.trip;
+		for (const id of [9234, 9235, 9236, 9237]) assert.ok(trip.includes(`${id}:2/2@naxxramas`), `${faction}: ${JSON.stringify(trip)}`);
+		assert.ok(trip.includes('2948:-') && trip.includes('2950:-'), `${faction}: ${JSON.stringify(trip)}`);
+	}
+});

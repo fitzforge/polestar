@@ -1851,9 +1851,11 @@ end
 -- it is taken in the first run or world phase from then as its giver stands (an item that drops inside
 -- starts it wherever the player is once looted in the first run: Healthy Dragon Scale), its work done in
 -- the first run (inside) and world phase (outside) after that (an item one can hold before the quest, sold,
--- made or uncommon and better, any time: The Love Potion's Gromsblood), and it is handed in at the first
--- after that as its ender stands -> the phase it is handed in, and the last run phase it needs `where` in
--- (nil: none).
+-- made or uncommon and better, out in the world any time: The Love Potion's Gromsblood; one only the instance
+-- gives is looted in a run after the quest, as the hand-in trip has it, since the guide never sends the player
+-- to loot and keep it before: Gnome Improvement's Moss Agate), and it is handed in at the first after that as
+-- its ender stands -> the phase it is handed in, the last run phase it needs `where` in (nil: none), and the
+-- first.
 local function nextRun(p) return p % 2 == 1 and p or p + 1 end
 local function nextOut(p) return p % 2 == 0 and p or p + 1 end
 local function holdable(itemId)
@@ -1864,7 +1866,7 @@ local function phases(r, avail, where, taken)
 	local st = r.start or {}
 	local byItem = #(st.npc or {}) + #(st.object or {}) == 0 and #(st.item or {}) > 0
 	local inside = sideInstance(r, "start") == where
-	local at, ran, first, soft
+	local at, ran, first
 	local function use(p)
 		ran = math.max(ran or 0, p)
 		first = math.min(first or p, p)
@@ -1884,10 +1886,7 @@ local function phases(r, avail, where, taken)
 	for _, o in ipairs(r.objectives or {}) do
 		local inst, world = objectivePlace(o)
 		local early = o.type == "item" and o.id and holdable(o.id)
-		if inst == where and early then
-			-- Looted in any run, before the quest too: no run of its own (nor the first one it is done in).
-			ran, soft = math.max(ran or 0, 1), 1
-		elseif inst == where then
+		if inst == where then
 			work = math.max(work, nextRun(at))
 			use(nextRun(at))
 		elseif (inst or world) and not early then
@@ -1899,7 +1898,7 @@ local function phases(r, avail, where, taken)
 		use(e)
 		return e, ran, first
 	end
-	return nextOut(work), ran, first or soft
+	return nextOut(work), ran, first
 end
 
 -- Dungeons.RunPlan(key[, plan]) -> { key, one = { n, xp }, more = { { title, quest, quests = { id, ... }, xp, runs, dungeon } } } | nil
@@ -1965,10 +1964,23 @@ function Dungeons.RunPlan(key, plan)
 		local r = C.Quest(pq.id)
 		if r and not seen[r.id] then add(r, after((phases(r, 0, key, true)))) end
 	end
+	-- What the guide hands in before the way in counts as behind from the start (phase 0): the takes'
+	-- prerequisites and the key or attunement steps (Naxxramas: The Dread Citadel before Omarion's Handbook,
+	-- which drops inside).
+	local before = {}
+	for _, t in ipairs(plan.take or {}) do
+		for _, r in ipairs(t.pre or {}) do before[r.id] = true end
+	end
+	for _, s in ipairs(Dungeons.KeySteps(key) or {}) do
+		for _, g in ipairs(s.goals or {}) do
+			if g.t == "turnin" and g.quest then before[g.quest] = true end
+		end
+	end
+	local function behind(id) return done(id) or P[id] or before[id] end
 	local function ready(r)
-		for _, id in ipairs(r.pre or {}) do if not (done(id) or P[id]) then return false end end
+		for _, id in ipairs(r.pre or {}) do if not behind(id) then return false end end
 		if r.preAny and #r.preAny > 0 then
-			for _, id in ipairs(r.preAny) do if done(id) or P[id] then return true end end
+			for _, id in ipairs(r.preAny) do if behind(id) then return true end end
 			return false
 		end
 		return true
