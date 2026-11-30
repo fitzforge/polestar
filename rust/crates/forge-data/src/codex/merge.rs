@@ -2873,7 +2873,7 @@ mod tests {
 		let mut i = inputs(quests, private);
 		i.mechanics_public = parse_json(r#"{ "quests": { "4866": { "kinds": [{ "kind": "timed", "confidence": "medium" }] } } }"#).unwrap();
 		let codex = merge_codex(&i);
-		assert_eq!(codex.quests.get("4866").get("timed").truthy(), true);
+		assert!(codex.quests.get("4866").get("timed").truthy());
 		assert!(codex.quests.get("88010").get("timed").is_nullish(), "the private layers' kinds never ship");
 	}
 
