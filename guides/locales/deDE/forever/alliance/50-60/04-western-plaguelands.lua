@@ -257,13 +257,13 @@ return {
 	["Andorhal"] = "Andorhal",
 	-- {quest:5154} The Annals of Darrowshire · {quest:5537} Skeletal Fragments · {npc:1852} Araj the Summoner
 	-- plural, as words: Skeletal Warlords = {npc:1788} Skeletal Warlord · Flesh Golems = {npc:1805} Flesh Golem
-	["{quest:5154} is one of the musty tomes in the town hall. Every skeleton in town drops {quest:5537}.\nCareful: Skeletal Warlords and Flesh Golems (57, elites) walk the streets: let them pass.\n{npc:1852} is elite: grouping up is advised. He guards his phylactery in the middle of Andorhal."] = "",
+	[{quest:5154} is one of the musty tomes in the town hall. Every skeleton in town drops {quest:5537}.\nCareful: Skeletal Warlords and Flesh Golems (57, elites) walk the streets: let them pass.\n{npc:1852} is elite: grouping up is advised. He guards his phylactery in the middle of Andorhal.] = "{quest:5154} ist eines der sich verkrusteten Bücher in der Ratskammer. Jedes Skelett in der Stadt wirft {quest:5537} ab.\\nVorsicht: Skelettkönige und Fleischtonten (57, Eliten) durchlaufen die Straßen: lass sie vorbei.\\n{npc:1852} ist Elite: eine Gruppierung wird empfohlen. Er bewacht seine Phylakterie in der Mitte von Andorhal.",
 
 	-- Step 45: Andorhal's grain silos
-	["Andorhal's grain silos"] = "",
+	[Andorhal's grain silos] = "Getreidesilos von Andorhal",
 	-- {item:12627} Temporal Displacer
 	-- plural, as words: Temporal Parasites = {npc:10717} Temporal Parasite · Skeletal Warlords = {npc:1788} Skeletal Warlord · Flesh Golems = {npc:1805} Flesh Golem
-	["Use the {item:12627} by each grain silo on the north side of town to draw out Temporal Parasites, one silo after another.\nCareful: the Temporal Parasites are 55-57: draw them out one silo at a time, away from the Skeletal Warlords and Flesh Golems (57, elites) in the streets."] = "",
+	[Use the {item:12627} by each grain silo on the north side of town to draw out Temporal Parasites, one silo after another.\nCareful: the Temporal Parasites are 55-57: draw them out one silo at a time, away from the Skeletal Warlords and Flesh Golems (57, elites) in the streets.] = "Nutze das {item:12627} an jedem Getreidesilo auf der Nordseite der Stadt, um Zeitliche Parasiten zu locken: eines nach dem anderen.\\nVorsicht: die Temporalen Parasiten sind 55-57: ziehe sie einzeln aus, fernab der Skelettkönige und Fleischtonten (57, Elite) in der Stadt.",
 
 	-- Step 46: Chromie
 	-- {quest:5210} Brother Carlin · {area:2268} Light's Hope Chapel
@@ -271,7 +271,7 @@ return {
 
 	-- Step 47: Sorrow Hill: kill these as you meet them
 	-- was: ["{npc:1852} is elite: grouping up is advised. He guards his phylactery in the middle of Andorhal.\nSmall lockboxes lie in the rubble all over Andorhal; each holds a watch.\nCareful: Ghouls and skeletons usually stand next to the boxes and attack when you come close. Searing ghouls also hurt anyone nearby and will break stealth."] = "{npc:1852} ist Elite: Eine Gruppe wird empfohlen. Er bewacht sein Phylakterium mitten in Andorhal.\nKleine Schließkassetten liegen überall in den Trümmern von Andorhal; jede enthält eine Uhr.\nVorsicht: Ghule und Skelette stehen meist neben den Kassetten und greifen an, wenn du nahe kommst. Searing Ghouls verletzen außerdem jeden in der Nähe und brechen die Tarnung."
-	["Small lockboxes lie in the rubble all over Andorhal; each holds a watch.\nCareful: Ghouls and skeletons usually stand next to the boxes and attack when you come close. Searing ghouls also hurt anyone nearby and will break stealth."] = "",
+	[Small lockboxes lie in the rubble all over Andorhal; each holds a watch.\nCareful: Ghouls and skeletons usually stand next to the boxes and attack when you come close. Searing ghouls also hurt anyone nearby and will break stealth.] = "Kleine Schließfächer liegen in den Trümmern überall in Andorhal; jedes hält eine Wache.\\nVorsicht: Untoten und Skelette stehen meist neben den Boxen und attackieren, wenn du dich näherst. Searing-Ghouls (Wärmeghouls) schädigen auch jeden in der Nähe und brechen die Täuschung.",
 
 	-- Step 49: Writhing Haunt cauldron
 	-- {area:202} Writhing Haunt
@@ -462,7 +462,7 @@ return {
 	["Ride south-west through the {zone:1422} to {area:3197}."] = "Reite nach Südwesten durch {zone:1422} zum {area:3197}.",
 
 	-- Step 88: Chillwind Camp
-	["Dumah's next task sets a barrel down at Northridge, behind you now: skip it."] = "",
+	[Dumah's next task sets a barrel down at Northridge, behind you now: skip it.] = "Dumah's nächste Aufgabe legt einen Fass bei Northridge hinter dir hinab: überspringe es.",
 
 	-- Step 89: Flint Shadowmore
 	-- {zone:1453} Stormwind
