@@ -112,8 +112,11 @@ ns.UI.GuideFrame.Part(function(GF)
 				y = y + oh
 			end
 		end
-		-- The regions that head the card (GF.REGIONS_TOP: a profession guide's skill line), over the steps before.
-		y = GF.LayoutRegions(width, y, true)
+		-- The regions that head the card (GF.REGIONS_TOP: a profession guide's skill line), over the steps before,
+		-- the room over them a look's own (GF.Space "headTop", none by Polestar's own).
+		local headTop = GF.Space("headTop", 0)
+		local headY = GF.LayoutRegions(width, y + headTop, true)
+		if headY > y + headTop then y = headY end
 		-- A profession guide's skill-range heading over the step (fillCard).
 		local sec = card.Section
 		if sec:IsShown() then

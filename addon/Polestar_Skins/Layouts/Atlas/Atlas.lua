@@ -2598,13 +2598,13 @@ local function countColumn(row, goal, info)
 	row.psSkinCount, row.psSkinCountInset = own.count, right
 end
 
--- A profession guide's skill line heads the window: its name and rank in the step title's size and weight.
+-- A profession guide's skill line heads the window: its name and rank 3 px over the step title's, its weight.
 on("guideMeter", function(f, info)
 	if not (info and info.kind == "skill" and not info.pair and rawget(f, "Name") and rawget(f, "Value")) then return end
 	local _, goalSize, flags = probe("goal")
 	local path = semibold() or (f.Name:GetFont())
 	if not (path and goalSize) then return end
-	local size = math.floor((goalSize + TITLE_UP) * Core.scale("titleSize") + 0.5)
+	local size = math.floor((goalSize + TITLE_UP + 3) * Core.scale("titleSize") + 0.5)
 	f.Name:SetFont(path, size, flags)
 	f.Value:SetFont(path, size, flags)
 end)
@@ -3356,6 +3356,8 @@ on("guideSpace", function(name, px, width)
 	-- A look's lit card on the goal to do now (Theme.KitRowLit) fills the
 	-- row as Atlas's own wash does: the layout sets where it stands.
 	if name == "litInset" then return 0 end
+	-- Room over a profession guide's skill line, the window's heading.
+	if name == "headTop" then return 8 end
 	if name ~= "xpRoom" or not (has("guideInset") and type(width) == "number" and width > 0) then return nil end
 	return math.max(1, width - (CARD_X + 11) - OPT_PAD)
 end)
