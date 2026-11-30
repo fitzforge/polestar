@@ -9404,8 +9404,8 @@ Uldaman."), and the stop asks first what to do with its chain. The trip's
 guide is the `handin` guide kind (`GF.REGIONS.handin = { "step", "nextrun" }`);
 its step keeps `nextRun`, a chain each such accept (quest, title, the instance,
 the chain's quests from it on and their XP, and the run of the instance it is
-done in of how many, all from `Dungeons.ChainRun`, so the figures are the
-pick-up guide's heads-up's whatever the run already did). The region
+done in of how many, all from `Dungeons.ChainRun`, so the figures are
+`Dungeons.RunPlan`'s whatever the run already did). The region
 `nextrun` (`Engine.KindModels.nextrun`, Core/KindDungeon.lua) stands for the
 accept while the chain is undecided ("This chain continues in another run",
 "“The Fate of the Kingdom” is done inside Blackrock Depths.", "Run 2 of 3:" first
@@ -10172,7 +10172,7 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   GF.REGIONS = {
     profession = { "meter", "stretch", "get", "areas", "disenchant", "choice", "step", "shopping" },
     reputation = { "meter", "turnin", "step", "more" },
-    dungeon    = { "brief", "ready", "skipped", "runs", "step" },   -- outside its instance
+    dungeon    = { "brief", "ready", "skipped", "step" },   -- outside its instance
     -- "step": the card's own header and goal rows there, the leveling view's (GF.LayoutRegionsAfter
     -- lays the regions after it out under the goals area and the step's tip). A profession guide's
     -- train, learn, buy and go-to steps read there; its craft, get, gathering-area skill, disenchanting and

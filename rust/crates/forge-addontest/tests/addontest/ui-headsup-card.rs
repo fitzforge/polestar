@@ -218,6 +218,35 @@ fn under_a_skin_s_cards_above_the_window_the_card_never_lands_on_the_window_4212
 	assert_eq!(out["top"], serde_json::json!({ "side": "below", "on": "window", "overWindow": false }), "no room over the cards: under the window, clear of it");
 }
 
+// The skin's cards come or go with a layout of the window that keeps its size (Atlas's stack shows with While
+// you're here): the card moves onto them, and back onto the window when they go. It stayed on the edge it was
+// placed on, behind the new cards, its buttons under While you're here.
+#[test]
+fn the_card_follows_the_skin_s_cards_as_they_come_and_go() {
+	let out = run(r#"
+		CT.Show(1506)
+		stub.advance(1)
+		local w = GF.frame
+		local stack = CreateFrame("Frame", nil, UIParent)
+		stack:SetSize(w:GetWidth(), 70)
+		local up = false
+		Polestar.Theme.RegisterSkin("stacked", { name = "Stacked", addon = "Test_Stacked", base = "polestar",
+			hooks = { guideAnchor = function() if up then return stack end end } })
+		Polestar.Set("ui.skin", "stacked")
+		w.y = 200
+		stack.x, stack.y = w.x, w:GetTop()
+		CT.Place()
+		local function on() local _, rel = CT.frame:GetPoint(1); return rel == w and "window" or rel == stack and "stack" or tostring(rel) end
+		local before = on()
+		up = true
+		GF.Layout()
+		local came = on()
+		up = false
+		GF.Layout()
+		emit({ before = before, came = came, gone = on() })"#);
+	assert_eq!(out, serde_json::json!({ "before": "window", "came": "stack", "gone": "window" }));
+}
+
 // A spot of its own: the card leaves the window for its saved place (the screen's top middle until it is moved),
 // stays on screen, and Move frames offers its box only while it has a spot of its own.
 #[test]
