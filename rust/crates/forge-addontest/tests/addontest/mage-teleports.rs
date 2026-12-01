@@ -786,10 +786,11 @@ fn case_7_after_teleport_stormwind_the_arrow_takes_the_portal_up_out_of_the_cham
 		local to, z = goal{{ 1453, 0, -8835.8, 490.1, 109.7 }}
 		resident(to)
 		r.planned = walked{{ from = {{ 1439, 37, 44 }}, to = to, z = z, spells = {book}, runes = 1 }}
+		-- Stand at a world point; a second of the arrow's samples there.
 		local function at(c, wx, wy, map)
 			local x, y = C.WorldToMap(c, wx, wy, map)
 			w.moveTo(map, x, y)
-			frames(10)
+			for _ = 1, 20 do N.Sample(); stub.advance(0.05) end
 			local legs, ci = N.GetRoute()
 			local leg = legs and legs[ci]
 			return {{ place = T.place or false, leg = leg and (leg.kind .. "|" .. leg.label) or false }}
