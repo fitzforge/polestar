@@ -24,7 +24,7 @@
 --   Names.Spell(id)       -- the client's (C_Spell.GetSpellName, GetSpellInfo)
 --   Names.Faction(id)     -- the client's (C_Reputation, GetFactionInfoByID), else the pack's
 --   Names.Instance(mapID) -- the pack's (Map.csv), else GetRealZoneText(mapID)
---   Names.Area(areaID)    -- the client's (C_Map.GetAreaInfo)
+--   Names.Area(areaID)    -- the client's (C_Map.GetAreaInfo), else a localized fallback where available
 --   Names.Taxi(id) / Names.Encounter(id)   -- the pack's (TaxiNodes, DungeonEncounter)
 --     each -> name | nil, nil in English
 --   Names.Get(kind, id) -> name | nil   -- the above by kind (quest npc object
@@ -255,8 +255,20 @@ function Names.Instance(id)
 end
 
 function Names.Area(id)
-	if not (native and valid(id)) then return nil end
-	return ns.Compat.GetAreaName(id)
+	if not valid(id) then return nil end
+	local name = native and ns.Compat.GetAreaName(id)
+	if name then return name end
+	-- Blizzard's zhCN dungeon names for areas missing from the zhCN client table.
+	if shown == "zhCN" then
+		if id == 16550 then
+			name = ns.LC("area", "The Drowned City")
+			return name ~= "The Drowned City" and name or nil
+		elseif id == 16620 then
+			name = ns.LC("area", "Alcaz Prison")
+			return name ~= "Alcaz Prison" and name or nil
+		end
+	end
+	return nil
 end
 
 function Names.Taxi(id)

@@ -299,6 +299,28 @@ emit({ N.Spell(458), N.Faction(72), N.Faction(529), N.Area(12), N.Instance(36), 
 }
 
 #[test]
+fn zhcn_area_names_use_the_official_labels_only_when_the_client_has_no_name() {
+	let out = run(Opts {
+		locale: Some("zhCN"),
+		before: "C_Map.GetAreaInfo = function() end".into(),
+		script: r#"
+local L = Polestar.L
+L["area: The Drowned City"] = "沉没之城"
+L["area: Alcaz Prison"] = "奥卡兹监狱"
+emit({ N.Get("area", 16550), N.Get("area", 16620), N.Area(123) or false })
+C_Map.GetAreaInfo = function(id) if id == 16550 then return "客户端地名" end end
+emit({ N.Area(16550), N.Area(16620) })
+N.SetLanguage("enUS")
+emit({ N.Area(16550) or false, N.Area(16620) or false })"#
+			.into(),
+		..Default::default()
+	});
+	assert_eq!(out[0], json!(["沉没之城", "奥卡兹监狱", false]));
+	assert_eq!(out[1], json!(["客户端地名", "奥卡兹监狱"]));
+	assert_eq!(out[2], json!([false, false]));
+}
+
+#[test]
 fn the_language_folder_is_optional_never_reported_missing_named_when_it_is_from_another_version() {
 	let script = "local missing, stale = Polestar.Data.CheckInstall(); emit({ table.concat(missing, \",\"), table.concat(stale, \",\") })";
 	// A complete install for the stub's Alliance character: our guides' Alliance part too (format 8).
