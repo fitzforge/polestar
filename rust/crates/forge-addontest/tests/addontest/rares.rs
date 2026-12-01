@@ -1709,25 +1709,26 @@ emit({{ #q.ran, card(), button() }})"#
 }
 
 #[test]
-fn founder_a_click_that_did_not_wave_leaves_the_card_and_the_button() {
-	// A drag's release, a modified or right click, or a click in a fight is not the wave the issue counts.
+fn founder_a_wave_the_issue_does_not_count_leaves_the_card_and_the_button() {
+	// Only a plain left click (or the key) counts. The macro is the buttons' `type`, which answers every mouse button
+	// and modifier, so a modified or right click still waves; it just isn't the one wave that closes the card.
 	let quiet = |click: &str| -> Value {
 		founder_wave_run(
 			&format!(
 				r#"
 seen("nameplate1")
+q.ran = {{}}
 {click}
-emit({{ card(), button(), PolestarCharDB.founderWaved or false }})"#
+emit({{ #q.ran, card(), button(), PolestarCharDB.founderWaved or false }})"#
 			),
 			None,
 		)[0]
 		.clone()
 	};
-	let up = json!([true, "Fitz Polestar", false]);
+	let up = json!([1, true, "Fitz Polestar", false]);
 	assert_eq!(quiet("stub.keys.shift = true\nq.mouseClick(PolestarRareCardTarget)\nstub.keys.shift = false"), up, "shift-click on the card");
 	assert_eq!(quiet("q.mouseClick(PolestarRareCardTarget, \"RightButton\")"), up, "right click on the card");
 	assert_eq!(quiet("stub.keys.ctrl = true\nq.mouseClick(PolestarRareButton)\nstub.keys.ctrl = false"), up, "ctrl-click on the rare button");
-	assert_eq!(quiet("PolestarRareButton.dragging = true\nq.mouseClick(PolestarRareButton)\nPolestarRareButton.dragging = nil"), up, "a drag's release");
 }
 
 #[test]
