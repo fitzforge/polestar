@@ -6088,7 +6088,12 @@ function Own.goalDoneLive(s, g, goal)
 		if isManual(goal) then return false end
 		return skillState(goal, goal.level)
 	elseif t == "cast" then
-		return false -- ticked by the cast itself (Own.latchCast) or the player
+		-- Ticked by the cast itself (Own.latchCast) or the player; else done
+		-- once a later quest goal of its step is, as a use with no quest: a
+		-- cast the latch never saw (made before its step was open) held the
+		-- step with nothing to point at, the quest it served long handed in
+		-- (#4972: The Goddess Provides' racial spells in Teldrassil).
+		return s >= 1 and Own.laterQuestDone(s, g) or false
 	elseif t == "buff" then
 		-- The aura is on the player; `off`: it is gone.
 		if isManual(goal) then return false end
