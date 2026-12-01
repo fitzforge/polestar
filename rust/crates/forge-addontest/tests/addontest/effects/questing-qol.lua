@@ -152,6 +152,8 @@ return {
 			return after - before
 		end,
 		["qol.markTarget"] = function() return { macro(PolestarTargetButton), macro(PolestarStepButton) } end,
+		-- The left click's macro and the step key's take the /ping line (the right click's always has it).
+		["qol.pingTarget"] = function() return { macro(PolestarTargetButton), macro(PolestarStepButton) } end,
 		["qol.markMob"] = { with = { ["qol.markTarget"] = true }, probe = function() return macro(PolestarTargetButton) end },
 		["qol.markNpc"] = { with = { ["qol.markTarget"] = true }, probe = function()
 			npcStep()

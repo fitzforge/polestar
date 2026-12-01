@@ -2669,6 +2669,7 @@ local SYNONYMS = {
 	"toast toasts alert alerts notification notifications popup banner",
 	"thickness thick thicker thin width wider",
 	"glow shine light",
+	"ping pings pinging callout signal",
 }
 for _, group in ipairs(SYNONYMS) do
 	local words = {}
@@ -3089,6 +3090,11 @@ end
 -- changed builds it again): those with a word it matches (kindOf > 0) or one
 -- of its other forms or synonyms names whole (>= 3). A control without such
 -- a word scores 0 for a word it needs (scoreOf), so it is not scored at all.
+-- A word that some control has whole or as a word's start (or through its
+-- other forms or synonyms) leaves out the controls that hold it only inside
+-- a word: "ping" finds the ping settings, not those that say "shopping" or
+-- "sleeping". With nothing better, a match inside a word stays (a compound word);
+-- a query word outside ASCII always keeps them (Chinese writes no spaces).
 -- Each word's set is kept on its memo, across keystrokes. Index.prepare(nw)
 -- for a parsed query; Index.scoreHeld(c, c, nw) then puts the best of c and
 -- what it holds (its extras, what its cog holds, each while available) into
@@ -3126,14 +3132,15 @@ do
 		local m = qwords[i]
 		local words = wordIndex()
 		if m.cands and m.candsVersion == S.version then return m.cands end
-		local set = {}
+		local set, inside, said = {}, nil, false
 		for t, list in pairs(words) do
-			local hit = kindOf(m, t) > 0
+			local k = kindOf(m, t)
+			local hit = k >= 2
 			if not hit then
 				for _, forms in ipairs(qforms) do
-					local said = forms[i]
-					if said then
-						for _, sm in ipairs(said) do
+					local own = forms[i]
+					if own then
+						for _, sm in ipairs(own) do
 							if kindOf(sm, t) >= 3 then hit = true break end
 						end
 					end
@@ -3141,7 +3148,16 @@ do
 				end
 			end
 			if hit then
-				for k = 1, #list do set[list[k]] = true end
+				if k ~= 2 then said = true end
+				for x = 1, #list do set[list[x]] = true end
+			elseif k == 1 then
+				inside = inside or {}
+				inside[#inside + 1] = list
+			end
+		end
+		if inside and (m.nonAscii or not said) then
+			for _, list in ipairs(inside) do
+				for x = 1, #list do set[list[x]] = true end
 			end
 		end
 		m.cands, m.candsVersion = set, S.version
