@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn Cooking
 	-- {skill:185} Cooking
 	["Learn {skill:185}"] = "学习{skill:185}",
-	["No character level needed."] = "",
+	["No character level needed."] = "无需角色等级。",
 
 	-- Step 2: Learn Fishing
 	-- {skill:356} Fishing
@@ -46,11 +46,11 @@ return {
 
 	-- Step 8: Use Recipe: Brilliant Smallfish
 	-- {item:6325} Recipe: Brilliant Smallfish
-	["Use {item:6325}"] = "",
+	["Use {item:6325}"] = "使用{item:6325}",
 	["Using it teaches the recipe."] = "",
 
 	-- Step 9: Go to a cooking fire
-	["Go to a cooking fire"] = "",
+	["Go to a cooking fire"] = "到烹饪之火旁",
 	-- {skill:185} Cooking · {item:279981} Basic Campfire Kit
 	["{skill:185} needs a fire or a {item:279981}."] = "",
 
@@ -105,7 +105,7 @@ return {
 
 	-- Step 23: Use Recipe: Longjaw Mud Snapper
 	-- {item:6328} Recipe: Longjaw Mud Snapper
-	["Use {item:6328}"] = "",
+	["Use {item:6328}"] = "使用{item:6328}",
 
 	-- Step 25: Cook 25 Longjaw Mud Snapper until Cooking 75
 	-- {item:4592} Longjaw Mud Snapper · {skill:185} Cooking
@@ -114,7 +114,7 @@ return {
 
 	-- Step 26: Train Journeyman Cooking
 	-- {skill:185} Cooking
-	["Train Journeyman {skill:185}"] = "",
+	["Train Journeyman {skill:185}"] = "学习中级{skill:185}",
 
 	-- Step 27: Fish until Fishing 130 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
@@ -150,7 +150,7 @@ return {
 	-- {item:6308} Raw Bristle Whisker Catfish · {skill:356} Fishing
 	["Fish 53 {item:6308} · {skill:356}: Professions tab (K by default)"] = "",
 	-- {item:4593} Bristle Whisker Catfish
-	["For 53 {item:4593}."] = "",
+	["For 53 {item:4593}."] = "用于制作53个{item:4593}。",
 
 	-- Step 35: Buy Recipe: Bristle Whisker Catfish
 	-- {item:6330} Recipe: Bristle Whisker Catfish
@@ -158,7 +158,7 @@ return {
 
 	-- Step 36: Use Recipe: Bristle Whisker Catfish
 	-- {item:6330} Recipe: Bristle Whisker Catfish
-	["Use {item:6330}"] = "",
+	["Use {item:6330}"] = "使用{item:6330}",
 
 	-- Step 38: Cook 52 Bristle Whisker Catfish until Cooking 150
 	-- {item:4593} Bristle Whisker Catfish · {skill:185} Cooking
@@ -166,7 +166,7 @@ return {
 
 	-- Step 39: Read Expert Cookbook
 	-- {item:16072} Expert Cookbook
-	["Read {item:16072}"] = "",
+	["Read {item:16072}"] = "阅读{item:16072}",
 	-- {npc:3955} Shandrina · {npc:12033} Wulan
 	["{npc:3955} and {npc:12033} sell it."] = "",
 	-- {item:16072} Expert Cookbook · {skill:185} Cooking
@@ -214,7 +214,7 @@ return {
 
 	-- Step 51: Get 12 Giant Eggs
 	-- plural, as words: Giant Eggs = {item:12207} Giant Egg
-	["Get 12 Giant Eggs"] = "",
+	["Get 12 Giant Eggs"] = "获取12个{item:12207}",
 	-- {npc:2929} Savage Owlbeast · {zone:1425} The Hinterlands
 	["{npc:2929} (54%) in {zone:1425} drop them."] = "",
 
@@ -222,11 +222,11 @@ return {
 	-- {item:8932} Alterac Swiss
 	["Buy 20 {item:8932}"] = "",
 	-- {quest:6610} Clamlette Surprise · {skill:185} Cooking
-	["For {quest:6610}, which teaches Artisan {skill:185}."] = "",
+	["For {quest:6610}, which teaches Artisan {skill:185}."] = "用于{quest:6610}，该任务教授专家级{skill:185}。",
 
 	-- Step 53: Get 10 Zesty Clam Meat
 	-- {item:7974} Zesty Clam Meat
-	["Get 10 {item:7974}"] = "",
+	["Get 10 {item:7974}"] = "获取10个{item:7974}",
 	-- plural, as words: Big-mouth Clams = {item:7973} Big-mouth Clam
 	["Big-mouth Clams from Muckshell crabs by Theramore."] = "",
 
@@ -237,7 +237,7 @@ return {
 	["Artisan {skill:356} needs {skill:356} 225."] = "",
 
 	-- Step 55: Reach level 35
-	["Reach level 35"] = "",
+	["Reach level 35"] = "达到35级",
 	-- {npc:12919} Nat Pagle
 	["{npc:12919}'s quest needs level 35."] = "",
 
@@ -293,15 +293,15 @@ return {
 
 	-- Step 66: Accept Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise
-	["Accept {quest:6610}"] = "",
+	["Accept {quest:6610}"] = "接受{quest:6610}",
 	-- {skill:185} Cooking
 	["Needs {skill:185} skill 225 and level 35."] = "",
 
 	-- Step 67: Hand in Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise
-	["Hand in {quest:6610}"] = "",
+	["Hand in {quest:6610}"] = "交还{quest:6610}",
 	-- {skill:185} Cooking
-	["It teaches Artisan {skill:185}."] = "",
+	["It teaches Artisan {skill:185}."] = "它教授专家级{skill:185}。",
 	-- {skill:185} Cooking
 	["Artisan {skill:185}"] = "专家级{skill:185}",
 
@@ -351,7 +351,7 @@ return {
 
 	-- Step 80: Use Recipe: Nightfin Soup
 	-- {item:13945} Recipe: Nightfin Soup
-	["Use {item:13945}"] = "",
+	["Use {item:13945}"] = "使用{item:13945}",
 
 	-- Step 81: Buy 17 Refreshing Spring Water
 	-- {item:159} Refreshing Spring Water
