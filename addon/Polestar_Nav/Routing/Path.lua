@@ -3524,10 +3524,14 @@ end
 -- Path.manyShareMin (the most an ordinary walk's search takes, PathJobs.lua). A search past its share stops (job.stopAt
 -- in run; job.stopHit) and the place waits: once every other place has had its turn, the waiting ones are searched
 -- again in their order, each with a share of what is left, until none waits or the cap is spent (the places still
--- waiting then are left unpriced, job.capped). The last place to search has no share. A stopped search prices nothing,
--- so every walk priced is the one the full search finds. #4208 (a goal at Mourning's Rest in Mount Hyjal): both ends
--- of the Ashenvale-Felwood road crossing, which no walk joins to the goal, spent 753,000 of the batch's expansions
--- before the cap and the places after them (Moonglade's flight master among them) kept their straight-line estimates.
+-- waiting then are left unpriced, job.capped). No share for the last place to search, a `first` or `bound` one (each
+-- searched early for what it starts: the route offered while the batch goes on, the pruning and the ceiling), or any
+-- place while a source at a height has no place priced yet (the source's floor may join no walk: the rule above asks
+-- that of a search that ran dry, which a share would stop first). A stopped search prices nothing, so every walk
+-- priced is the one the full search finds; a place still waiting at the cap keeps its estimate, even one no walk
+-- joins. #4208 (a goal at Mourning's Rest in Mount Hyjal): both ends of the Ashenvale-Felwood road crossing, which no
+-- walk joins to the goal, spent 753,000 of the batch's expansions before the cap, and the places after them
+-- (Moonglade's flight master among them) kept their straight-line estimates.
 Path.manyCap = 1000000
 Path.manyCeiling = true
 Path.manyShare = 2
@@ -3608,7 +3612,8 @@ function Safe.many(job)
 			job.pruned = true
 		elseif open(i) then
 			local spent = Expansions()
-			local stopAt = left > 1 and spent + max(Path.manyShare * (Path.manyCap - spent) / left, Path.manyShareMin) or nil
+			local shared = left > 1 and not target.first and not target.bound and not (from.z and not any)
+			local stopAt = shared and spent + max(Path.manyShare * (Path.manyCap - spent) / left, Path.manyShareMin) or nil
 			local ceiling = Path.manyCeiling and bound and not target.first and not target.bound and bound or nil
 			local cost, child = search(target, from, ceiling, stopAt)
 			local unjoined
