@@ -685,7 +685,11 @@ ns.RegisterCommand("perf", function(rest)
 	elseif arg == "reset" then
 		Perf.Reset()
 		ns.Print(L["Perf probe: measurements cleared."])
+	elseif arg == "login" then
+		-- What this session's login cost (Core/LoginTimes.lua), measured whether the probe ran or not.
+		local text = ns.LoginTimes and ns.LoginTimes.Text()
+		if text then ns.Fire("SHOW_COPY", L["Polestar login times"], text) end
 	else
-		ns.Print(L["/polestar perf: on, off, report or reset"])
+		ns.Print(L["/polestar perf: on, off, report, reset or login"])
 	end
-end, L["Find what makes your game stutter: times Polestar's own work (on, off, report, reset)"], true)
+end, L["Find what makes your game stutter: times Polestar's own work (on, off, report, reset; login: what this login cost)"], true)

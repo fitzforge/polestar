@@ -34,5 +34,6 @@
 	<Script file="Pause.lua"/>
 	<Script file="Update.lua"/>
 	<Script file="Perf.lua"/>
+	<Script file="LoginTimes.lua"/>
 	<Script file="KindDungeon.lua"/>
 </Ui>
