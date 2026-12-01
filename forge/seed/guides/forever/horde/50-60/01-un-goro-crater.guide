@@ -421,6 +421,7 @@ step Sha'ni Proudtusk
   accept 3822
 
 step Krom'Grul
+  when level>=53
   tip Krom'Grul walks the caves and mine tunnels of Dreadmaul Rock; if he isn't home, clear the ogres around the entrances until he comes back.
   collect 11058 quest 3822            -- Below ground
 
