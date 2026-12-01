@@ -158,6 +158,7 @@ const SEARCHED = {
 	'who it targets': 'qol.targetPlate',
 	'flash taskbar': 'nav.alertFlash',
 	'hide with guide': 'nav.hideArrowWithGuide',
+	'keep buttons': 'qol.hideButtonsWithGuide',
 	'alert in combat': 'rares.combatAlerts',
 	'transport banner countdown': 'nav.alertBanner',
 };

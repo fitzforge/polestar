@@ -53,6 +53,10 @@ return {
 		["buttons.rareSize"] = function() return rare:GetWidth() end,
 		["buttons.bagSize"] = function() return bag:GetWidth() end,
 		["qol.itemButton"] = function() return item:IsShown() and true or false end,
+		-- The guide window hidden: the quest item button goes with it, or stays. The window shown again after: ui.shown
+		-- has no default here, so `with` alone would leave it hidden for the checks after this one.
+		["qol.hideButtonsWithGuide"] = { with = { ["ui.shown"] = false }, cleanup = function() Polestar.Set("ui.shown", nil) end,
+			probe = function() return item:IsShown() and true or false end },
 		-- The target button, or beside its list the Polestar mark in its slot.
 		["qol.targetButton"] = function() return (target:IsShown() or B.anchor:IsShown()) and true or false end,
 		-- The single button instead of the list.

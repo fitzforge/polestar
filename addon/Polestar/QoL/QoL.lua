@@ -50,6 +50,7 @@ local defaults = {
 	guideNameTarget = false, -- opt in: extend navigation clicks to targeting, with shared marking settings
 	rareButton = true,       -- target button for a rare the addon spotted
 	hearthButton = true,     -- Hearthstone button while a hearth goal is active
+	hideButtonsWithGuide = true, -- the action buttons go with the guide window; off keeps them while it is hidden (QoL/Buttons.lua, Buttons.Shown)
 	markTarget = true,       -- raid icon on what the target button, step key and objective clicks target
 	pingTarget = false,      -- the left click and the step key /ping what they target too (QoL/Buttons.lua)
 	markMob = "8",           -- its icon on mobs (1-8, "cycle"): skull
