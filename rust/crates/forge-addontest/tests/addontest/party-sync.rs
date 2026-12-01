@@ -423,3 +423,40 @@ emit(stub.messages)"#
 	assert!(said[1].contains("You asked a moment ago: wait 30 seconds."), "{said:?}");
 	assert!(said[2].contains("Ana synced to your guide."), "{said:?}");
 }
+
+// #4787: a guide Polestar builds for one character (a dungeon's pick-up run, a Lookup guide, Free mode:
+// "lookup/<kind>/<id>") is not in the others' copies, and theirs would hold other steps. Asking the party to
+// sync to it sends nothing and says why, instead of every member answering that they can't.
+#[test]
+fn sync_asking_from_a_guide_built_for_your_character_sends_nothing_and_says_why_4787() {
+	let out = run(
+		"",
+		MAGE_ANA,
+		r#"
+local ok, err = Polestar.RegisterGuide({
+	id = "lookup/pickup/test-stronghold", pack = "lookup", title = "Test Stronghold", category = "Lookup",
+	author = "Polestar", version = 1, lookup = { kind = "pickup", id = "test-stronghold" },
+	steps = { { title = "Somewhere", goals = { { t = "goto", text = "Somewhere", map = 1429, x = 40.0, y = 40.0 } } } },
+})
+emit({ ok, err or false })
+E.SetGuide("lookup/pickup/test-stronghold")
+stub.advance(0.5)
+emit(P.MyPos().guide)
+p.sent = {}
+stub.messages = {}
+emit({ P.RequestSync(), #texts(), stub.messages })
+-- A guide of a pack still asks.
+E.SetGuide(G)
+stub.advance(31)
+p.sent = {}
+emit({ P.RequestSync(), #texts() })"#,
+	);
+	assert_eq!(out[0], json!([true, false]), "the built guide registers");
+	assert_eq!(out[1], "lookup/pickup/test-stronghold");
+	assert_eq!(out[2][0], false, "no request goes out");
+	assert_eq!(out[2][1], 0, "nothing sent");
+	let said: Vec<&str> = out[2][2].as_array().unwrap().iter().map(|v| v.as_str().unwrap()).collect();
+	assert_eq!(said.len(), 1, "{said:?}");
+	assert!(said[0].contains("built for your character"), "{said:?}");
+	assert_eq!(out[3], json!([true, 1]), "a pack's guide still sends its request");
+}
