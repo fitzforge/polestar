@@ -5845,7 +5845,7 @@
 				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
 			}
 		],
-		"note": "Conjurer's Codex is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Book (object 441254) only gives the book (item 220353), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+		"note": "This library book's quest (84147) is offered by the librarian while its book is in your bags, Owen Thadd (npc 211022) for the Horde and Garion Wendell (npc 211033) for the Alliance, who take it back at once; the Book (object 441254) only gives the book (item 220353), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
 	},
 	"84147": {
 		"set": {
