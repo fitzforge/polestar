@@ -1124,11 +1124,7 @@ fn nearby_a_trip_ends_at_the_service_or_on_back_to_the_guide_and_the_arrow_is_ba
 	]
 	.concat());
 	let out = &out[0];
-	assert_eq!(
-		out["onTrip"],
-		json!({ "name": "Far Smith", "label": "Repair", "override": true, "npc": { "name": "Far Smith", "id": 2 } }),
-		"the smith, for the target button to name first (#4872)"
-	);
+	assert_eq!(out["onTrip"], json!({ "name": "Far Smith", "label": "Repair", "override": true, "npc": { "name": "Far Smith", "id": 2 } }), "the smith, for the target button to name first (#4872)");
 	assert_eq!(out["before"], true, "the arrival is drawn first");
 	assert_eq!(out["arrived"], json!({ "trip": true, "override": false, "said": true }));
 	assert_eq!(out["backed"], json!({ "ended": true, "trip": true, "override": false, "said": true, "again": false }));
@@ -1341,11 +1337,7 @@ fn nearby_the_nearest_mailbox_of_the_player_s_side_from_the_codex_s_objects() {
 	.concat());
 	let out = &out[0];
 	assert_eq!(out["listed"], "Mailbox", "the guide window's list carries it");
-	assert_eq!(
-		out["first"],
-		json!(["Mailbox", 54, true, false]),
-		"the both-sides mailbox's nearer spawn; the Horde's and the sideless ones, nearer, never count; no NPC to target (#4872)"
-	);
+	assert_eq!(out["first"], json!(["Mailbox", 54, true, false]), "the both-sides mailbox's nearer spawn; the Horde's and the sideless ones, nearer, never count; no NPC to target (#4872)");
 	assert_eq!(out["alias"], "Mailbox", "/polestar near mail");
 }
 
