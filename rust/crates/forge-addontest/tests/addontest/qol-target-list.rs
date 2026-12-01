@@ -1668,16 +1668,19 @@ fn target_list_preview_faces_are_plain_frames_drawn_and_laid_out_by_the_live_lis
 }
 
 // #2036 (on dev-040): the target button marks what it targets by default, a skull on a mob and a star on a friendly
-// NPC; a row's left click follows the same for its own kind and never pings, its right click pings both kinds.
+// NPC; a row's left click follows the same for its own kind and pings only with "Ping what they target" (off by
+// default), its right click always pings both kinds.
 #[test]
-fn target_list_rows_mark_by_default_a_skull_on_a_mob_and_a_star_on_an_npc_and_ping_only_on_the_right_click() {
+fn target_list_rows_mark_by_default_a_skull_on_a_mob_and_a_star_on_an_npc_and_ping_on_the_right_click_and_with_ping_what_they_target_on_the_left_one() {
 	let out = run_with(
 		r#"
 		set("markTarget", Polestar.GetDefault("qol.markTarget"))
 		q.step({ { t = "kill", target = "Kobold Vermin", npc = 6 }, { t = "turnin", quest = 9, npc = 240, npcName = "Marshal Dughan" } })
 		local function macros(attr) local out = {} for i, r in ipairs(B.rows) do if r:IsShown() then out[#out + 1] = r:GetAttribute(attr) end end return out end
-		emit({ Polestar.GetDefault("qol.markTarget"), Polestar.GetDefault("qol.pingTarget") == nil, macros("macrotext"), macros("macrotext2") })
+		emit({ Polestar.GetDefault("qol.markTarget"), Polestar.GetDefault("qol.pingTarget"), macros("macrotext"), macros("macrotext2") })
 		q.step({ { t = "talk", npc = 240, npcName = "Marshal Dughan" } })
+		emit({ macros("macrotext"), macros("macrotext2") })
+		set("pingTarget", true)
 		emit({ macros("macrotext"), macros("macrotext2") })
 	"#,
 		"SLASH_PING1 = \"/ping\"",
@@ -1685,11 +1688,13 @@ fn target_list_rows_mark_by_default_a_skull_on_a_mob_and_a_star_on_an_npc_and_pi
 	let skull = "/tm [@target,harm,nodead] !8";
 	let star = "/tm [@target,exists,nodead,nocombat][@target,noharm,nodead] !1";
 	assert_eq!(out[0][0], json!(true), "mark on by default");
-	assert_eq!(out[0][1], json!(true), "the ping setting is gone");
+	assert_eq!(out[0][1], json!(false), "Ping what they target is off by default");
 	assert_eq!(out[0][2], json!([format!("{VERMIN}\n{skull}")]), "the mob's row with the skull, no ping on the left click");
 	assert_eq!(out[0][3], json!([format!("{VERMIN}\n/ping [@target]\n{skull}")]), "its right click pings");
 	assert_eq!(out[1][0], json!([format!("/cleartarget [nocombat][dead]\n/targetexact Marshal Dughan\n/cleartarget [dead]\n{star}")]), "an NPC's row: the star");
 	assert_eq!(out[1][1], json!([format!("/cleartarget [nocombat][dead]\n/targetexact Marshal Dughan\n/cleartarget [dead]\n/ping [@target]\n{star}")]), "its right click pings the NPC too");
+	assert_eq!(out[2][0], out[1][1], "with Ping what they target on, the left click pings as the right one does");
+	assert_eq!(out[2][1], out[1][1], "and the right click is unchanged");
 }
 
 // Compact styles (qol.targetListStyle): slim rows, and portrait tiles in a
