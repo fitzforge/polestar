@@ -4513,7 +4513,7 @@ Polestar.Materials.Pick(guideId, item) -> "gather" | "buy" | nil  -- the player'
 Polestar.Materials.SetWay(guideId, item, "gather" | "buy" | nil) -- a pick from the get step's ways (nil: back to the automatic way); MATERIALS_CHANGED, Engine.RefreshMaterials
 Polestar.Materials.Have(item) -> total, { bags, bank, mail, coming, alts = { { name, count } }, altsCounted }
 Polestar.Materials.Stored(item) -> bank, mail, coming
-Polestar.Materials.Price(item, count) -> copper | nil, { each, age, source = "search" | "auctionator", short }
+Polestar.Materials.Price(item, count) -> copper | nil, { each, age, source = "search" | "auctionator" | "profiteer" | "tsm", short }
 Polestar.Materials.NoteSearch(item, rows)                        -- a search's listings: { { price, quantity } }
 Polestar.Materials.BuyRows() -> { { guide, guideTitle, section, item, name, toBuy, need, have, price, info } }  -- the running guide's materials whose way is Buy, still to buy, the earliest section first (the shopping list at the Auction House)
 Polestar.Materials.Search(item, count) -> bool                   -- at the open Auction House: the game's own buy view of the item, the count filled in once its listings come; one native search out at a time, a click meanwhile waits (the last one wins)
@@ -4564,9 +4564,15 @@ Polestar.Engine.RefreshMaterials()                               -- the ways cha
   listings, up to 40, so a count is priced for that many ("only N listed" past
   them), kept per auction house (realm and faction; the faction alone while
   the client does not give the realm, "Unknown realm") for 14 days and dropped at
-  login after; else Auctionator's (`Auctionator.API.v1.GetAuctionPriceByItemID`
-  and `GetAuctionAgeByItemID`, caller "Polestar") when it is installed. Shown
-  with their age, never a gate.
+  login after; else the newer of Auctionator's
+  (`Auctionator.API.v1.GetAuctionPriceByItemID` and `GetAuctionAgeByItemID`,
+  caller "Polestar") and Forever Profiteer's (`ForeverProfiteer.Market.Current`:
+  its scans, its desktop app's hourly prices and Auctionator's; it has no public
+  API, so every call is guarded, and a listing a newer snapshot no longer has is
+  skipped), one with no age losing; else TSM's
+  (`TSM_API.GetCustomPriceValue("DBMinBuyout", "i:<item>")`, no age). Each is
+  read only while its addon is installed. Shown with their age and the addon
+  they came from ("Forever Profiteer estimate: …"), never a gate.
 - **Searching.** `Materials.Search` does at the open Auction House what a click
   on the item in the game's browse list does
   (`AuctionHouseFrame:SelectBrowseResult` with `C_AuctionHouse.MakeItemKey`,

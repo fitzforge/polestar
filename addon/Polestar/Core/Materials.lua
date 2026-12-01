@@ -22,7 +22,8 @@
 --   Materials.Stored(item) -> bank, mail, coming: this character's, out of the bags
 --   Materials.Nearest("mailbox" | "bank") -> place | nil: where the arrow fetches a material from
 --   Materials.Index(guide) -> { [item] = { gather = { { goal, step } }, auction = { ... } } }
---   Materials.Price(item, count) -> copper | nil, info { each, age, source = "search" | "auctionator", short }
+--   Materials.Price(item, count) -> copper | nil, info { each, age, source = "search" | "auctionator" | "profiteer" |
+--     "tsm", short }
 --   Materials.NoteSearch(item, rows): rows { { price = unit copper, quantity } } a search the player made showed
 --   Materials.Tracked() -> { [item] = true }: the materials counted
 --   Materials.OwnCounts() -> { [item] = n } | nil: this character's (bags, bank, mail), for the Characters page
@@ -46,7 +47,9 @@
 --
 -- Prices: what the searches made through Polestar's shopping list showed (Materials.NoteSearch), the cheapest
 -- listings, so a count is priced for that many, kept per auction house (realm and faction; the faction alone while
--- the client does not give the realm) for PRICE_DAYS; else Auctionator's when it is installed (its public API).
+-- the client does not give the realm) for PRICE_DAYS; else the newer of Auctionator's (its public API) and Forever
+-- Profiteer's (its own scans, its desktop app's hourly prices and Auctionator's, newest first); else TSM's minimum
+-- buyout (its public API), which gives no age.
 -- Shown with their age; they decide nothing.
 
 local _, ns = ...
@@ -535,6 +538,7 @@ function Materials.NoteSearch(item, rows)
 	ns.Fire("MATERIALS_PRICES", item)
 end
 
+-- Auctionator's price of one and its age in seconds (its days since the scan), or nil.
 local function auctionator(item)
 	local api = Auctionator and Auctionator.API and Auctionator.API.v1
 	if not (api and api.GetAuctionPriceByItemID) then return nil end
@@ -545,7 +549,26 @@ local function auctionator(item)
 		local okAge, d = pcall(api.GetAuctionAgeByItemID, CALLER, item)
 		days = okAge and type(d) == "number" and d or nil
 	end
-	return price, days
+	return price, days and days * 86400 or nil
+end
+
+-- Forever Profiteer's lowest listing at this faction's auction house and its age in seconds, or nil (also when a
+-- newer snapshot lists none: quantity 0). It has no public API; Market.Current is the call its own windows price with.
+local function profiteer(item)
+	local market = type(ForeverProfiteer) == "table" and type(ForeverProfiteer.Market) == "table" and ForeverProfiteer.Market
+	if not (market and type(market.Current) == "function") then return nil end
+	local ok, price, quantity, age = pcall(market.Current, item)
+	if not (ok and type(price) == "number" and price > 0) or quantity == 0 then return nil end
+	return price, type(age) == "number" and age or nil
+end
+
+-- TSM's minimum buyout of one (its public API), or nil.
+local function tsm(item)
+	local api = type(TSM_API) == "table" and TSM_API
+	if not (api and type(api.GetCustomPriceValue) == "function") then return nil end
+	local ok, price = pcall(api.GetCustomPriceValue, "DBMinBuyout", "i:" .. item)
+	if ok and type(price) == "number" and price > 0 then return price end
+	return nil
 end
 
 function Materials.Price(item, count)
@@ -562,8 +585,16 @@ function Materials.Price(item, count)
 		end
 		return total, { each = rec.rows[1].p, age = now - rec.t, source = "search", short = left > 0 and left or nil }
 	end
-	local each, days = auctionator(item)
-	if each then return each * count, { each = each, age = days and days * 86400 or nil, source = "auctionator" } end
+	-- The newer of Auctionator's and Forever Profiteer's; one with no age loses to one with an age.
+	local each, age, source = auctionator(item)
+	if each then source = "auctionator" end
+	local fp, fpAge = profiteer(item)
+	if fp and (not each or (fpAge and (not age or fpAge < age))) then each, age, source = fp, fpAge, "profiteer" end
+	if not each then
+		each = tsm(item)
+		source = "tsm"
+	end
+	if each then return each * count, { each = each, age = age, source = source } end
 	return nil
 end
 

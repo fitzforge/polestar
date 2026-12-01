@@ -5314,8 +5314,8 @@ end
 -- still to do: { way, reason, need, bags, bank, mail (with what is on its
 -- way by mail), alts = { { name, count } }, altsCounted, toGet, and for an
 -- Auction House goal with a known price: price (for the count still to
--- buy), each, age (seconds), source ("search" | "auctionator"), listed
--- (fewer are listed than that count) }; nil for other goals.
+-- buy), each, age (seconds), source ("search" | "auctionator" | "profiteer"
+-- | "tsm"), listed (fewer are listed than that count) }; nil for other goals.
 function Own.materialView(goal, status)
 	local M = ns.Materials
 	if not (M and goal.item and (goal.t == "auction" or goal.gather)) or status == "na" or status == "done" then return nil end
