@@ -5283,3 +5283,175 @@ fn azshara_from_archmage_xylem_s_tower_the_route_down_to_jediga_asks_nyrill_for_
 	assert!(f(&out["searches"]) >= 1.0, "the walk to Nyrill is searched on the maps: {out}");
 	assert!(f(&out["low"]) > 215.0, "no walk of the route leaves the plateau down the cliffs: {out}");
 }
+
+// ---- floor while walking (#4953): tools/lib/nav/eval/pathing.json's `walk` routes ----
+
+/// One walk route of tools/lib/nav/eval/pathing.json walked by a player with no height from the game, as on Forever.
+/// The route's line is the engine's (Path.FindSync, Balanced, from and to with the route's heights, as `nav eval` draws
+/// it), cut every 2 yd; each sample's floor is the map's surface nearest the line's height there (within 3 yd, else the
+/// line's height), indoors when that surface is of an indoor class outside the open-sky capitals (Stormwind, Orgrimmar,
+/// Thunder Bluff, Darnassus: IsIndoors is false on their streets). The player stands on the target's guide spot's
+/// way: placed at each sample 0.25 s apart on the smallest zone map holding it, the target set at the route's end with
+/// its height (a guide goal at an NPC). Each step records the floor Polestar tracks (Walk.Floor), the arrow's state
+/// and aim, and the aim's height on the arrow's last path. Emits { line, steps = [{ x, y, z, indoors, fz, state, ax,
+/// ay, az }], finds, final }.
+const FLOORWALK: &str = r#"
+local R = __ROUTE__
+local OPEN_SKY = { [1453] = true, [1454] = true, [1456] = true, [1457] = true }
+local function worldEnd(e)
+	if e.uiMap then
+		local c, pos = C_Map.GetWorldPosFromMapPos(e.uiMap, CreateVector2D(e.x / 100, e.y / 100))
+		return c, pos.x, pos.y, e.z
+	end
+	return R.map, e[1], e[2], e[3]
+end
+-- The smallest zone map (type 3) holding the world point, else the continent's map.
+local function mapAt(c, x, y)
+	local best, area
+	for id, m in pairs(w.maps) do
+		if m.c == c and m.top and (m.mapType or 3) == 3 then
+			local inX = (x - m.top) * (x - m.bottom) <= 0
+			local inY = (y - m.left) * (y - m.right) <= 0
+			local a = math.abs((m.bottom - m.top) * (m.right - m.left))
+			if inX and inY and (not area or a < area) then best, area = id, a end
+		end
+	end
+	return best or (c == 0 and 1415 or 1414)
+end
+local c, fx, fy, fz = worldEnd(R.from)
+local _, tx, ty, tz = worldEnd(R.to)
+w.faction = R.profile or (c == 0 and "Alliance" or "Horde")
+w.setLevel(60)
+local startMap = mapAt(c, fx, fy)
+place(startMap, fx, fy, 0)
+local goalMap = mapAt(c, tx, ty)
+local gx, gy = C.WorldToMap(c, tx, ty, goalMap)
+assert(N.SetTarget(goalMap, gx, gy, "Goal", nil, "npc", tz))
+for _ = 1, 600 do aim(); stub.advance(0.05); if finds[#finds] and finds[#finds].done then break end end
+local line = E.FindSync(c, { x = fx, y = fy, z = fz }, { x = tx, y = ty, z = tz }, { profile = w.faction, style = "balanced" })
+if not line or #line < 2 then emit({ line = false }); return end
+-- The samples: every 2 yd of the line, on the map's surface nearest the line's height.
+local out, T = {}, {}
+for i = 2, #line do
+	local a, b = line[i - 1], line[i]
+	local n = math.max(1, math.ceil(dist(a.x, a.y, b.x, b.y) / 2))
+	for s = (i == 2 and 0 or 1), n do
+		local t = s / n
+		local x, y = a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t
+		local zl = (a.z and b.z) and a.z + (b.z - a.z) * t or a.z or b.z
+		local k
+		for _ = 1, 40 do
+			k = E.SurfacesAt(c, x, y, out)
+			if k then break end
+			stub.advance(0.05)
+		end
+		local z, indoors, gap = zl, false, 3
+		for j = 1, k or 0 do
+			if zl and math.abs(out[j] - zl) <= gap then z, gap, indoors = out[j], math.abs(out[j] - zl), out[-j] >= 2 end
+		end
+		local m = mapAt(c, x, y)
+		T[#T + 1] = { x = x, y = y, z = z, indoors = indoors and not OPEN_SKY[m], map = m }
+	end
+end
+-- The height on the arrow's last answered path at its point nearest (x, y).
+local function pathZ(x, y)
+	local rec
+	for k = #finds, 1, -1 do if finds[k].done and finds[k].points then rec = finds[k]; break end end
+	if not rec then return nil end
+	local best, bz = math.huge, nil
+	for k = 2, #rec.points do
+		local a, b = rec.points[k - 1], rec.points[k]
+		local dx, dy = b.x - a.x, b.y - a.y
+		local l2 = dx * dx + dy * dy
+		local t = l2 > 0 and math.max(0, math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / l2)) or 0
+		local d = dist(a.x + dx * t, a.y + dy * t, x, y)
+		if d < best and a.z and b.z then best, bz = d, a.z + (b.z - a.z) * t end
+	end
+	return bz
+end
+local steps = {}
+for i, p in ipairs(T) do
+	w.indoors = p.indoors
+	place(p.map, p.x, p.y, 0)
+	stub.advance(0.25)
+	local a = aim()
+	local tracked = N.walk.Floor(c, p.x, p.y)
+	steps[i] = { x = r1(p.x), y = r1(p.y), z = p.z and r1(p.z), indoors = p.indoors, fz = tracked and r1(tracked), state = a.state,
+		ax = a.x and r1(a.x), ay = a.y and r1(a.y), az = a.x and r1(pathZ(a.x, a.y)) }
+end
+emit({ line = true, c = c, steps = steps, finds = #finds, final = aim().state })
+"#;
+
+/// The floor while walking, per walk route: right (within 4 yd of the floor walked on, Nav/Walk.lua's RISE), wrong,
+/// unknown (Walk.Floor nil), whether the arrow said Arrived at the end.
+fn floorwalk_counts(steps: &[Value]) -> (usize, usize, usize) {
+	let (mut right, mut wrong, mut unknown) = (0, 0, 0);
+	for s in steps {
+		match (s["fz"].as_f64(), s["z"].as_f64()) {
+			(Some(fz), Some(z)) if (fz - z).abs() <= 4.0 => right += 1,
+			(Some(_), Some(_)) => wrong += 1,
+			_ => unknown += 1,
+		}
+	}
+	(right, wrong, unknown)
+}
+
+/// Every `walk` route of tools/lib/nav/eval/pathing.json walked with no height from the game (FLOORWALK). The floor
+/// Polestar tracks may only get better: per route, no fewer steps on the right floor, no more on a wrong one, and a walk
+/// that arrived still arrives, against tools/lib/nav/eval/floorwalk-known.json (that list only improves: lower it in the
+/// pull request that makes a walk better). POLESTAR_FLOORWALK_OUT=<file> also writes every step, for
+/// tools/lib/nav/eval/floorwalk.js to judge the arrow's legs on our grid.
+#[test]
+fn floorwalk_the_floor_polestar_tracks_while_a_player_walks_in_and_out_of_buildings_never_gets_worse_4953() {
+	skip_unless_ready!();
+	let root = addons_dir().parent().unwrap().to_path_buf();
+	let eval = root.join("tools/lib/nav/eval");
+	let corpus: Value = serde_json::from_str(&std::fs::read_to_string(eval.join("pathing.json")).unwrap()).unwrap();
+	let known: Value = serde_json::from_str(&std::fs::read_to_string(eval.join("floorwalk-known.json")).unwrap()).unwrap();
+	let mut report = serde_json::Map::new();
+	let mut worse = Vec::new();
+	let mut better = Vec::new();
+	for r in corpus["routes"].as_array().unwrap().iter().filter(|r| r["walk"] == true) {
+		let id = r["id"].as_str().unwrap();
+		let out = run(&FLOORWALK.replace("__ROUTE__", &to_lua(r)), true);
+		let k = &known["routes"][id];
+		assert!(k.is_object(), "{id}: not in floorwalk-known.json");
+		if out["line"] == false {
+			if k["line"] != false {
+				worse.push(format!("{id}: no line any more"));
+			}
+			report.insert(id.into(), out);
+			continue;
+		}
+		let steps = out["steps"].as_array().unwrap();
+		let (right, wrong, unknown) = floorwalk_counts(steps);
+		let arrived = out["final"] == "arrived";
+		let (kr, kw) = (k["right"].as_u64().unwrap_or(0) as usize, k["wrong"].as_u64().unwrap_or(0) as usize);
+		eprintln!("floorwalk {id}: {right}/{} right, {wrong} wrong, {unknown} unknown, {} searches, {}", steps.len(), out["finds"], out["final"]);
+		if right < kr || wrong > kw || (k["arrived"] == true && !arrived) {
+			worse.push(format!("{id}: right {right} (known {kr}), wrong {wrong} (known {kw}), arrived {arrived} (known {})", k["arrived"]));
+		} else if right > kr || wrong < kw || (k["arrived"] != true && arrived) {
+			better.push(format!("{id}: right {right}, wrong {wrong}, unknown {unknown}, arrived {arrived}"));
+		}
+		report.insert(id.into(), out);
+	}
+	if let Some(file) = std::env::var("POLESTAR_FLOORWALK_OUT").ok().filter(|f| !f.is_empty()) {
+		std::fs::write(file, serde_json::to_string(&report).unwrap()).unwrap();
+	}
+	if !better.is_empty() {
+		eprintln!("better than floorwalk-known.json (lower it): {better:?}");
+	}
+	assert!(worse.is_empty(), "the floor while walking got worse: {worse:?}");
+}
+
+/// A JSON value as a Lua table constructor.
+fn to_lua(v: &Value) -> String {
+	match v {
+		Value::Null => "nil".into(),
+		Value::Bool(b) => b.to_string(),
+		Value::Number(n) => js(n.as_f64().unwrap()),
+		Value::String(s) => lua_string(s),
+		Value::Array(a) => format!("{{ {} }}", a.iter().map(to_lua).collect::<Vec<_>>().join(", ")),
+		Value::Object(o) => format!("{{ {} }}", o.iter().map(|(k, v)| format!("[{}] = {}", lua_string(k), to_lua(v))).collect::<Vec<_>>().join(", ")),
+	}
+}

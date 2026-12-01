@@ -708,7 +708,9 @@ How each surface hides:
   opening the game menu.
 - Not under the layer: the secure buttons (the quest item, target, step,
   Hearthstone, bag, travel, rare and name-target buttons; a protected child would
-  make the layer protected in a fight): each follows `GuideShown()` or
+  make the layer protected in a fight): each follows `GuideShown()` (the
+  action set through `QoL.Buttons.Shown`, which with
+  `qol.hideButtonsWithGuide` off keeps it while only the window is hidden) or
   `ArrowHidden()` and changes out of combat, as before, so in a fight the
   rest goes at once and they go when it ends (back the same way). The arrow
   (`Nav/Arrow.lua`, `shouldShow`: `not ArrowHidden()`), which "Keep the arrow
@@ -6966,11 +6968,38 @@ whether an end lies indoors, from the `FLAG.INDOOR` surfaces of the grid at
 `data/local/nav4`, the capitals apart as the packer's indoor city class);
 `compare.js` judges a candidate folder against `--baseline` (a folder, or
 an earlier `--out` report, its indoor yards measured again) on the acceptance
-checks A1-A8. A5 holds the building routes (Stormwind's streets, a line
+checks A1-A8, A10 and A11. A5 holds the building routes (Stormwind's streets, a line
 through Goldshire's inn) and every route found with both ends outdoors to no
 indoor yards; like A4's climbs, each route with some is listed beside the
 baseline's yards, and the baseline's own, for a person to judge the only-way
 ones (a tunnel 0.2.4 walks too).
+
+**Lines through walls, and the floor while walking (#4953).** The route line
+and the arrow draw straight segments between the router's kept points, which
+are straightened over 4.17 yd cells; at the grid's own 2.08 yd such a segment
+can clip a door frame, a corner or a stair edge. `nav eval --walls`
+(`walls.js`) cuts every drawn segment into 2 yd samples, each on its column's
+surface nearest the line (one step from the previous sample's), and counts
+the segments where two consecutive samples stand on surfaces the grid does
+not join within 2 x their distance + 2 yd: through a wall, or onto another
+floor with no stair, door, lift or fall (`drawnWalls`; `modelWalls` where a
+side is a building, cave or city surface). Every place the line passes
+between indoor and outdoor ground is checked the same way 4 yd either side
+(`doorMisses`: in or out through a wall, not an opening). A10 and A11 hold a
+candidate to no more of either than its baseline on the routes found in
+both. `pathing.json` is 0.4.5's corpus for them: slopes and long walks from
+players' reports, walks between NPCs on different floors of inns, keeps,
+towers and cities (in, out, up and down; ends at the NPCs' spawns), and walks
+from where players stood when they reported a line through a wall or past an
+entrance. Its `walk` routes are walked in the addon too
+(`nav-e2e.rs`'s floorwalk test): the player steps along the engine's line
+every 2 yd with no height from the game, as on Forever, and each step's
+floor from `Walk.Floor` is held to the floor walked on (within 4 yd, RISE);
+the test fails when a walk has fewer steps on the right floor, more on a
+wrong one, or no longer arrives than `floorwalk-known.json` records.
+`floorwalk.js` judges the steps it writes (`POLESTAR_FLOORWALK_OUT`), the
+arrow's legs too (player to aim, as a drawn segment). `judge-pr.sh` runs
+both on a pull request against today's maps.
 
 **Licence.** The folder is GPL-3.0-or-later with his copyright (`LICENSE`,
 `CREDITS.md`). It is code and data of a GPL program, not reference data:
@@ -8126,7 +8155,7 @@ the mark stands in for the hidden button: it joins the mode (`QuickBind.Add`
 with `command = "CLICK PolestarTargetButton:LeftButton"`), so hovering it
 binds the button's key; with no names it shows dimmed with the binding's name
 on its `Label` until the window closes. Hiding Polestar hides the rows and the
-mark with the button (`ns.GuideShown`): the mark at once, the rows out of
+mark with the button (`Buttons.Shown`): the mark at once, the rows out of
 combat. A row's model takes the id the list holds for its name (the arrow's
 goal's, when two goals share the name). The button joins only with
 `qol.targetSimple`. The rows do not join: their clicks are not bindings. A

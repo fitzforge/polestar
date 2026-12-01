@@ -6088,7 +6088,12 @@ function Own.goalDoneLive(s, g, goal)
 		if isManual(goal) then return false end
 		return skillState(goal, goal.level)
 	elseif t == "cast" then
-		return false -- ticked by the cast itself (Own.latchCast) or the player
+		-- Ticked by the cast itself (Own.latchCast) or the player; else done
+		-- once a later quest goal of its step is, as a use with no quest: a
+		-- cast the latch never saw (made before its step was open) held the
+		-- step with nothing to point at, the quest it served long handed in
+		-- (#4972: The Goddess Provides' racial spells in Teldrassil).
+		return s >= 1 and Own.laterQuestDone(s, g) or false
 	elseif t == "buff" then
 		-- The aura is on the player; `off`: it is gone.
 		if isManual(goal) then return false end
@@ -19398,6 +19403,24 @@ function Own.pinBuild(q, line, o)
 	return goal
 end
 
+-- The item quest q's kill of NPC `npc` is really a use of, and its name: the
+-- Codex objective's `useItem` (a use-item-on-mob mechanic), not one that
+-- calls its target up (`summonItem`) or a beast to tame. Found by the NPC,
+-- not the line: the Codex and the quest database need not list the
+-- objectives in one order. Nil without the Codex or such an objective.
+function Own.objectiveUseItem(q, npc)
+	local X = ns.Codex
+	local rec = X and X.Quest and X.Quest(q)
+	for _, o in ipairs(rec and rec.objectives or NONE) do
+		if o.type == "kill" and o.id == npc and type(o.useItem) == "number" and o.useItem > 0 and not o.summonItem and not o.tame then
+			local name = ns.Names.Item(o.useItem)
+			local item = not name and X.Item and X.Item(o.useItem)
+			return o.useItem, name or (item and item.name) or nil
+		end
+	end
+	return nil
+end
+
 -- Own.pinBuild's goal, built afresh.
 function Own.objectiveGoal(q, line, o)
 	local Q = ns.QuestDB
@@ -19408,6 +19431,11 @@ function Own.objectiveGoal(q, line, o)
 	if ob and ob.kind == "kill" then
 		at = Q.GetNpc(ob.id)
 		goal.npc, goal.target = ob.id, at and at.name
+		-- A kill done by using an item on the NPC (the Codex's `useItem`, #4408:
+		-- Legacki scared with Umi's Mechanical Yeti): a use of that item at the
+		-- NPC's places, as Lookup's step words it.
+		local use, useName = Own.objectiveUseItem(q, ob.id)
+		if use then goal.t, goal.item, goal.itemName = "use", use, useName end
 	elseif ob and ob.kind == "talk" then
 		-- A story to hear or an item to show (The True Masters' Ragged John, #2543): Talk to.
 		at = Q.GetNpc(ob.id)
