@@ -3495,7 +3495,12 @@ local function applyRare(b)
 	QoL.Secure("rare", function()
 		local list = rare.list
 		local text = rareMacro(list, rare.cycle)
-		b:SetAttribute("type", text and "macro" or nil)
+		-- The founder's wave answers only a plain left click or key (`type1`:
+		-- a modified or right click finds no action, #4987); a rare's macro
+		-- keeps `type`, as before.
+		local founder = text and isFounder(list[rare.cycle]) or false
+		b:SetAttribute("type", (text and not founder) and "macro" or nil)
+		b:SetAttribute("type1", founder and "macro" or nil)
 		b:SetAttribute("macrotext", text)
 		b.applied = list[rare.cycle]
 		b.Label:SetText(b.applied or "")
@@ -4055,9 +4060,18 @@ local function create()
 				onDown = get and get("ActionButtonUseKeyDown") or false
 			end
 			local R = ns.Rares
-			if (onDown and true or false) == (down and true or false) and R and R.FounderWaved then R.FounderWaved() end
+			if (onDown and true or false) == (down and true or false) and R and R.FounderWaved then
+				R.FounderWaved()
+				-- The list just changed under this click: its release doesn't
+				-- move the cycle on (the first rare stays in front).
+				self.psWaved = true
+			end
 		end
 		if down or self.dragging then return end
+		if self.psWaved then
+			self.psWaved = nil
+			return
+		end
 		local n = #rare.list
 		if n > 1 then
 			rare.cycle = rare.cycle % n + 1

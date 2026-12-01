@@ -1876,6 +1876,9 @@ L["Equip a spare bag first"] = "Equipar primero una bolsa de repuesto"
 L["When your bags are nearly full and a bag sits in them while a bag slot is empty, the bag button and the guide window offer to put it on before any junk. Nothing happens until you press."] = "Cuando tus bolsas están casi llenas y llevas una bolsa en ellas mientras una ranura de bolsa está vacía, el botón de bolsas y la ventana de la guía ofrecen ponértela antes que tirar basura. No pasa nada hasta que pulses."
 -- L["Clicking an objective row, an NPC heading or a While you're here line also targets its mob or NPC outside combat, using the Target button's marking settings. This replaces your current target. A failed search clears it."] = ""
 L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "Tu piedra de hogar entre los botones de acción, junto a los botones de objeto de misión y de objetivo, cuando la guía dice que la uses; y, cuando el siguiente tramo de la ruta es un teletransporte de clase o la piedra de hogar, ese lanzamiento (el botón de viaje bajo la flecha se aparta entonces). Se le puede asignar una tecla. El botón de viaje bajo la flecha tiene su propio interruptor: apagar este deja aquel encendido."
+-- L["On, the target button's left click and the step key also ping the mob or NPC they target, so your group sees it behind rocks and buildings. Never in a raid unless you lead or assist. A right-click on the target button or on a name in its list always pings, and so do the key bindings \"Target and ping\" and \"Step button and ping\" below. The rare buttons always ping."] = ""
+-- L["A key that targets what the target button finds and pings it for your group, as a right-click on the button does."] = ""
+-- L["A key that does what the step key does and pings the mob or NPC it targets for your group."] = ""
 
 -- QoL/QoL.lua
 L["%dh %02dm"] = "%dh %02dm"
@@ -2082,6 +2085,7 @@ L["The card can't target during a fight. Use the rare button or its key (%s)."] 
 L["The card can't target during a fight. Use the rare button."] = "La tarjeta no puede seleccionar durante un combate. Usa el botón de raro."
 L["Wave"] = "Saludar"
 L["Click Target again to target the rare, or use the rare button."] = "Haz clic otra vez en Objetivo para seleccionar al raro, o usa el botón de raro."
+-- L["Waved"] = ""
 
 -- Rares/View.lua
 L["Seen"] = "Vistos"
@@ -3232,6 +3236,7 @@ L["Passes through"] = "Pasa por"
 L["Tools"] = "Herramientas"
 L["%s: optional class quests"] = "%s: misiones de clase opcionales"
 L["Import a guide"] = "Importar una guía"
+-- L["Choose one per row"] = ""
 
 -- UI/Report.lua
 L["Polestar %s"] = "Polestar %s"

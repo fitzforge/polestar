@@ -1387,7 +1387,8 @@ emit({
 	savedFuture = d(nil, { last = 1e9 + 3600, time = 1e9 }),
 	waved = d(nil, { waved = 1e9 - 29 * 60, time = 1e9 }),
 	wavedHere = d(nil, { waved = 1e9 - 60, time = 1e9, alerted = 4990, present = true }),
-	wavedOver = d(nil, { waved = 1e9 - 30 * 60, time = 1e9 }),
+	wavedDay = d(nil, { last = 1e9 - 23 * 3600, waved = 1e9 - 22 * 3600, time = 1e9 }),
+	wavedOver = d(nil, { last = 1e9 - 24 * 3600, waved = 1e9 - 23 * 3600, time = 1e9 }),
 	wavedFuture = d(nil, { waved = 1e9 + 3600, time = 1e9 }),
 	noTime = d(nil, { last = 1e9 }),
 	name = R.FOUNDER,
@@ -1410,7 +1411,8 @@ emit({
 	assert_eq!(out["savedFuture"], json!(["alert"]), "a saved time in the future holds nothing");
 	assert_eq!(out["waved"], json!(["skip", "waved"]), "29 minutes after this character's wave");
 	assert_eq!(out["wavedHere"], json!(["skip", "waved"]), "waved while he is still listed: not listed again");
-	assert_eq!(out["wavedOver"], json!(["alert"]), "half an hour after the wave");
+	assert_eq!(out["wavedDay"], json!(["skip", "waved"]), "waved after the alert, still inside its day");
+	assert_eq!(out["wavedOver"], json!(["alert"]), "the day after the alert the wave was for: the next alert");
 	assert_eq!(out["wavedFuture"], json!(["alert"]), "a wave time in the future holds nothing");
 	assert_eq!(out["noTime"], json!(["alert"]));
 	assert_eq!(out["name"], "Fitz Polestar");
@@ -1604,8 +1606,9 @@ emit({ before, #R.Nearby() })"#,
 	assert_eq!(later[0], json!([1, 0]));
 }
 
-// One wave and done (#4987): the click that waves closes the founder's card and takes him off the rare button, and
-// for half an hour (per character, kept across a /reload) he neither alerts nor comes back to the button.
+// One wave and done (#4987): the plain left click that waves turns the founder's card's button into a disabled
+// "Waved" (the card stays up and closes on its own) and takes him off the rare button; no button waves at him again
+// (per character, kept across a /reload) until his next alert under the day rule. Only a plain left click waves.
 
 /// The founder's card and the rare button together (Rares and QoL): `fitz(token)` shows him on that unit and
 /// `seen(token)` fires its detection path; `card()` and `button()` read what the player sees.
@@ -1649,6 +1652,11 @@ local function button()
 	local b = PolestarRareButton
 	return b:IsShown() and b.Label:GetText() or false
 end
+-- The card's button once waved: shown, disabled, its label; false otherwise.
+local function waved()
+	local t = PolestarRareToast and PolestarRareToast.Target
+	return t and t:IsShown() and not t:IsEnabled() and t.Label:GetText() or false
+end
 {scene}"#
 		),
 	})
@@ -1657,40 +1665,47 @@ end
 const WAVE: &str = "/cleartarget [nocombat]\n/targetexact Fitz Polestar\n/targetexact [noexists] Fitz\n/wave";
 
 #[test]
-fn founder_one_wave_from_the_card_closes_it_and_takes_him_off_the_rare_button() {
+fn founder_one_wave_from_the_card_leaves_it_waved_and_takes_him_off_the_rare_button() {
 	let out = founder_wave_run(
 		r#"
 seen("nameplate1")
 emit({ founders(), card(), button() })
 q.ran = {}
 q.mouseClick(PolestarRareCardTarget)
-emit({ q.ran, card(), button(), #R.Nearby(), PolestarCharDB.founderWaved == time() })
--- Still in sight, seen by the other paths: no card, not back on the button.
+emit({ q.ran, card(), waved(), button(), #R.Nearby(), PolestarCharDB.founderWaved == time() })
+-- No second wave from the card or the rare button.
+q.ran = {}
+q.mouseClick(PolestarRareCardTarget)
+q.mouseClick(PolestarRareButton)
+q.keyClick(PolestarRareButton)
+emit(#q.ran)
+-- Still in sight, seen by the other paths: no new card, not back on the button.
 stub.advance(5)
 seen("target")
 seen("mouseover")
-emit({ founders(), card(), button() })"#,
+emit({ founders(), card(), waved(), button() })"#,
 		None,
 	);
 	assert_eq!(out[0], json!([1, true, "Fitz Polestar"]), "the card and the rare button offer the wave");
-	assert_eq!(out[1], json!([[["macro", WAVE]], false, false, 0, true]), "one click: one wave, the card closed, off the rare button");
-	assert_eq!(out[2], json!([1, false, false]), "still in sight: nothing comes back");
+	assert_eq!(out[1], json!([[["macro", WAVE]], true, "Waved", false, 0, true]), "one click: one wave, the card stays and says so, off the rare button");
+	assert_eq!(out[2], json!(0), "no second wave");
+	assert_eq!(out[3], json!([1, true, "Waved", false]), "still in sight: nothing comes back");
 }
 
 #[test]
-fn founder_one_wave_from_the_rare_button_closes_his_card_and_takes_him_off_the_button() {
+fn founder_one_wave_from_the_rare_button_leaves_his_card_waved_and_takes_him_off_the_button() {
 	let out = founder_wave_run(
 		r#"
 seen("nameplate1")
 q.ran = {}
 q.mouseClick(PolestarRareButton)
-emit({ q.ran, card(), button(), type(PolestarCharDB.founderWaved) })
+emit({ q.ran, card(), waved(), button(), type(PolestarCharDB.founderWaved) })
 seen("target")
 emit({ founders(), card(), button() })"#,
 		None,
 	);
-	assert_eq!(out[0], json!([[["macro", WAVE]], false, false, "number"]));
-	assert_eq!(out[1], json!([1, false, false]));
+	assert_eq!(out[0], json!([[["macro", WAVE]], true, "Waved", false, "number"]));
+	assert_eq!(out[1], json!([1, true, false]));
 	// Its key binding waves on the press or the release (ActionButtonUseKeyDown): that one press counts.
 	for cvar in ["1", "0"] {
 		let out = founder_wave_run(
@@ -1704,14 +1719,14 @@ emit({{ #q.ran, card(), button() }})"#
 			),
 			None,
 		);
-		assert_eq!(out[0], json!([1, false, false]), "the key, ActionButtonUseKeyDown {cvar}");
+		assert_eq!(out[0], json!([1, true, false]), "the key, ActionButtonUseKeyDown {cvar}");
 	}
 }
 
 #[test]
-fn founder_a_wave_the_issue_does_not_count_leaves_the_card_and_the_button() {
-	// Only a plain left click (or the key) counts. The macro is the buttons' `type`, which answers every mouse button
-	// and modifier, so a modified or right click still waves; it just isn't the one wave that closes the card.
+fn founder_only_a_plain_left_click_waves() {
+	// The founder's macro is the buttons' `type1`: a modified or right click finds no action and waves nothing, and
+	// the card and the button stay as they were.
 	let quiet = |click: &str| -> Value {
 		founder_wave_run(
 			&format!(
@@ -1725,22 +1740,26 @@ emit({{ #q.ran, card(), button(), PolestarCharDB.founderWaved or false }})"#
 		)[0]
 		.clone()
 	};
-	let up = json!([1, true, "Fitz Polestar", false]);
+	let up = json!([0, true, "Fitz Polestar", false]);
 	assert_eq!(quiet("stub.keys.shift = true\nq.mouseClick(PolestarRareCardTarget)\nstub.keys.shift = false"), up, "shift-click on the card");
 	assert_eq!(quiet("q.mouseClick(PolestarRareCardTarget, \"RightButton\")"), up, "right click on the card");
 	assert_eq!(quiet("stub.keys.ctrl = true\nq.mouseClick(PolestarRareButton)\nstub.keys.ctrl = false"), up, "ctrl-click on the rare button");
 }
 
 #[test]
-fn founder_after_a_wave_quiet_for_half_an_hour_across_a_reload_then_due_again() {
-	// Saved state: the account's day is long up, so only the character's wave holds him back.
-	let saved = |ago: i64| Some(format!("PolestarDB = {{ schema = 1, rares = {{ founderAt = time() - 3 * 24 * 3600 }} }}\nPolestarCharDB = {{ schema = 1, founderWaved = time() - {ago} }}"));
+fn founder_after_a_wave_no_wave_again_until_his_next_alert_across_a_reload() {
+	// Saved state: the account's alert and this character's wave after it.
+	let saved = |alert: i64, wave: i64| {
+		Some(format!(
+			"PolestarDB = {{ schema = 1, rares = {{ founderAt = time() - {alert} }} }}\nPolestarCharDB = {{ schema = 1, founderWaved = time() - {wave} }}"
+		))
+	};
 	let scene = r#"
 seen("nameplate1")
 emit({ founders(), card(), button() })"#;
-	assert_eq!(founder_wave_run(scene, saved(29 * 60))[0], json!([0, false, false]), "a /reload 29 minutes after the wave");
-	assert_eq!(founder_wave_run(scene, saved(31 * 60))[0], json!([1, true, "Fitz Polestar"]), "31 minutes after the wave");
-	// The same session: waved, he leaves; back half an hour later, the account's day still holds the card back.
+	assert_eq!(founder_wave_run(scene, saved(2 * 3600, 3600))[0], json!([0, false, false]), "a /reload inside the alert's day");
+	assert_eq!(founder_wave_run(scene, saved(25 * 3600, 24 * 3600 + 1800))[0], json!([1, true, "Fitz Polestar"]), "the day is up: his next alert");
+	// The same session: waved, he leaves; back later the same day, he isn't offered again.
 	let out = founder_wave_run(
 		r#"
 seen("nameplate1")
@@ -1748,15 +1767,15 @@ q.mouseClick(PolestarRareCardTarget)
 gone("nameplate1")
 stub.advance(10 * 60)
 seen("nameplate2")
-emit({ founders(), card(), button() })
+emit({ founders(), button() })
 gone("nameplate2")
-stub.advance(21 * 60)
+stub.advance(50 * 60)
 seen("nameplate3")
-emit({ founders(), card(), button() })"#,
+emit({ founders(), button() })"#,
 		None,
 	);
-	assert_eq!(out[0], json!([1, false, false]), "back ten minutes after the wave");
-	assert_eq!(out[1], json!([1, false, false]), "after the half hour, still inside the day of the first card");
+	assert_eq!(out[0], json!([1, false]), "back ten minutes after the wave");
+	assert_eq!(out[1], json!([1, false]), "an hour after it, still inside the day of the first card");
 	// Without a wave: the card closes on its own, and he stays on the button while in sight.
 	let out = founder_wave_run(
 		r#"

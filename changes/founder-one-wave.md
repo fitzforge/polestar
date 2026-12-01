@@ -1,6 +1,7 @@
 ---
 section: players
 ---
-- The founder's card and the rare button now go away after you wave at him
-  once, and he doesn't come back to the button for half an hour, even after a
-  /reload (#4987).
+- You wave at the founder once: after the wave his card says "Waved" and
+  can't wave again (it closes on its own as before), and the rare button stops
+  offering him until his next alert, even after a /reload. Only a plain left
+  click (or the key) waves (#4987).

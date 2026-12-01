@@ -1173,6 +1173,7 @@ L["The card can't target during a fight. Use the rare button or its key (%s)."] 
 L["The card can't target during a fight. Use the rare button."] = "Die Karte kann im Kampf kein Ziel anvisieren. Nimm den Rare-Knopf."
 L["Wave"] = "Winken"
 L["Click Target again to target the rare, or use the rare button."] = "Klick noch mal auf Ziel, um das Rare anzuvisieren, oder nimm den Rare-Knopf."
+-- L["Waved"] = ""
 
 -- Rares/View.lua
 L["Search"] = "Suchen"
@@ -1583,6 +1584,7 @@ L["Passes through"] = "Durchquert"
 L["Tools"] = "Werkzeuge"
 L["%s: optional class quests"] = "%s: optionale Klassenquests"
 L["Import a guide"] = "Guide importieren"
+-- L["Choose one per row"] = ""
 
 -- UI/Report.lua
 L["skipped"] = "übersprungen"
@@ -2750,6 +2752,9 @@ L["Step errands"] = "Schritterledigungen"
 L["Level pace"] = "Stufentempo"
 -- L["Clicking an objective row, an NPC heading or a While you're here line also targets its mob or NPC outside combat, using the Target button's marking settings. This replaces your current target. A failed search clears it."] = ""
 L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "Dein Ruhestein bei den Aktions-Buttons, neben dem Questgegenstand- und dem Ziel-Button, solange der Guide dich zum Ruhestein schickt; und solange die nächste Etappe der Route ein Klassenteleport oder der Ruhestein ist, genau dieser (der Reise-Button unter dem Pfeil tritt dann zurück). Belegbar. Der Reise-Button unter dem Pfeil hat einen eigenen Schalter: Schaltest du diesen hier aus, bleibt jener an."
+-- L["On, the target button's left click and the step key also ping the mob or NPC they target, so your group sees it behind rocks and buildings. Never in a raid unless you lead or assist. A right-click on the target button or on a name in its list always pings, and so do the key bindings \"Target and ping\" and \"Step button and ping\" below. The rare buttons always ping."] = ""
+-- L["A key that targets what the target button finds and pings it for your group, as a right-click on the button does."] = ""
+-- L["A key that does what the step key does and pings the mob or NPC it targets for your group."] = ""
 
 -- Rares/View.lua, Rares/Options.lua
 L["Seen"] = "Gesehen"
