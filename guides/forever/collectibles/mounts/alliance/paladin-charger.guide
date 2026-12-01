@@ -108,10 +108,22 @@ step Back to Lord Grayson
   turnin 7639                         -- Lord Grayson Shadowbreaker
   accept 7640
 
+step Fly to Chillwind Camp
+  when taxi "Chillwind Camp"
+  zone Stormwind City
+  tip Fly to Chillwind Camp in the Western Plaguelands for the ride to Terrordale.
+  goto 66.3,62.1 "Stormwind flight master"
+  fly "Chillwind Camp"
+
+step Terrordale
+  zone Eastern Plaguelands
+  tip Terrordale lies in the far north-west of the Eastern Plaguelands, west of the Stratholme gates: from Chillwind Camp in the Western Plaguelands, ride north-east over the Thondroril River.
+  goto 10.9,25.2 map 1423 live "Terrordale"
+
 step Exorcising Terrordale
   zone Eastern Plaguelands
-  tip Terrordale lies in the far north-west of the Eastern Plaguelands, west of the Stratholme gates. Stand inside a green glowing patch on the ground (a Terrordale Haunting Spirit; some are inside the ruined houses) and use the Exorcism Censer: up to three Terrordale Spirits (level 59-60) rise and attack. Their Wailing Dead lowers all your stats by 30%: fight them one at a time and use Turn Undead. The patches come back quickly; several paladins can work side by side.
-  use 18752 @14.5,25.5                -- Exorcism Censer, inside a green patch
+  tip Stand inside a green glowing patch on the ground (a Terrordale Haunting Spirit; some are inside the ruined houses) and use the Exorcism Censer: up to three Terrordale Spirits (level 59-60) rise and attack. Their Wailing Dead lowers all your stats by 30%: fight them one at a time and use Turn Undead. The patches come back quickly; several paladins can work side by side.
+  use 18752 @14.5,25.5 map 1423 live  -- Exorcism Censer, inside a green patch
   kill 14564 quest 7640.1             -- Terrordale Spirits x25
 
 step Lord Grayson Shadowbreaker
