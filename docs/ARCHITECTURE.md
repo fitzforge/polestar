@@ -5756,7 +5756,9 @@ A new goal (more than 1 yd away from the searched one) cancels the search
 in flight and drops the path; more than 25 yd off the path asks again, unless
 the aim is in sight as above (at
 most every 2 s, every 10 s while more than 2,000 yd of the walk are left:
-each ask searches the whole walk; the old path kept meanwhile); a failed search (`nodata`,
+each ask searches the whole walk; the old path kept meanwhile; walking on away from the goal, each stray
+that finds the player farther along the walk than its start doubles the wait, up to 10 s, and turning back 5 yd
+along it, or a new goal, brings back the 2 s, #4873); a failed search (`nodata`,
 `outside`, `offmesh`, `unreachable`, `no safe walking route`, `error`, `Path.Available(map)` false,
 or `Find` raising) is asked again after 15 s once the player stands 5 yd (the router's arrival distance) from
 where it was asked; a `no safe walking route` that no policy gave (no `blockedReason`: the router's departure
