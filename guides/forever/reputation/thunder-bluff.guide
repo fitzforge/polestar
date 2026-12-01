@@ -268,7 +268,8 @@ step Brumeran and Shy-Rotam
   kill 10807 quest 5055.1             -- Brumeran, elite
   turnin 5055                         -- Storm Shadowhoof
   accept 5056                         -- Shy-Rotam, +150
-  collect 12733 optional              -- Sacred Frostsaber Meat, from the frostsabers
+  collect 12733                       -- Sacred Frostsaber Meat, from the frostsabers
+  use 12733 quest 5056.1 @49.67,9.76  -- At the Stone of Shy-Rotam: summons Shy-Rotam
   kill 10737 quest 5056.1             -- Shy-Rotam
   turnin 5056                         -- Storm Shadowhoof
   accept 5057                         -- Past Endeavors, +50
