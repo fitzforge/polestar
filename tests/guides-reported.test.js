@@ -20319,7 +20319,7 @@ test("forever/horde/50-60/05-eastern-plaguelands.guide: Corin's Crossing's spiri
 // rest of Velarok's chain, through the Hoard (3481), are shown from 52 too; under it the route rides on to Blackrock
 // Mountain with the quest carried. Sweep: Mok'thardin's and Shaky's hand-ins in 40-50/01 (571, 606) follow gorilla steps
 // gated at 39-40 the same way, listed on the issue.
-test("forever/horde/50-60/01-un-goro-crater.guide: PierreAnken's report: Velarok's hand-in and chain wait for level 52, as the Symbol of Ragnaros does (#4850)", { skip }, () => {
+test("forever/horde/50-60/01-un-goro-crater.guide: PierreAnken's report: Velarok's hand-in and chain wait for level 52, as the Symbol of Ragnaros does (#4850)", { skip }, (t) => {
 	const guide = 'forever/horde/50-60/01-un-goro-crater.guide';
 	const list = goals(guide);
 	const symbol = list[at(list, 'collect 10552 quest 3452.1 (Symbol of Ragnaros)', (g) => g.t === 'collect' && g.item === 10552)];
@@ -20328,6 +20328,12 @@ test("forever/horde/50-60/01-un-goro-crater.guide: PierreAnken's report: Velarok
 	assert.equal(levelFrom(symbol.step), 52, 'the Symbol from level 52');
 	assert.ok(symbol.s < list[handIn].s, 'the Symbol before the hand-in');
 	for (const { step, s } of list.slice(handIn, hoard + 1)) assert.equal(levelFrom(step), 52, `step ${s} "${step.title}" from level 52`);
+	// CI's public data lacks quests this guide names (Forever-only ones: 87492, 87494): there the Engine opens no guide
+	// and both read false at any level. Skip on such data, saying so; the release data has them.
+	const file = path.join(OFFICIAL_DIR, guide);
+	const { diag } = compileSources([{ file, text: fs.readFileSync(file, 'utf8') }], (data = data || loadData(DATA)));
+	const missing = diag.errors.filter((e) => / is not in data/.test(e.message));
+	if (missing.length) return t.skip(`this data lacks what ${guide} names (${missing[0].message.replace(/;.*$/, '')}, ${missing.length} lines): the Engine cannot open it`);
 	const who = { race: 'Orc', raceName: 'Orc', faction: 'Horde', cls: 'HUNTER', className: 'Hunter' };
 	const shown = (level, before) => engineRun(guide, { ...who, level }, { before: `w.complete({ 3441, 3442, 3443 }); ${before}`, script: `emit({ symbol = E.Applies(${symbol.s}), handIn = E.Applies(${list[handIn].s}) })` });
 	assert.deepEqual(shown(51, 'w.onQuest(3452, { 1 })'), { symbol: false, handIn: false }, 'at 51 with the quest at 0/1: neither the Symbol nor Velarok');
