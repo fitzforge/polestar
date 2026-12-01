@@ -436,6 +436,21 @@
 			]
 		},
 		{
+			"id": "4863-way-lights-hope-chapel",
+			"faction": "Horde",
+			"at": { "quest": 6021, "goal": "accept", "guide": "forever/horde/50-60/05-eastern-plaguelands" },
+			"way": {
+				"at": { "map": 1423, "x": 81.4, "y": 59.7, "frame": "era" },
+				"label": "Light's Hope Chapel"
+			},
+			"note": "The walk to the first Light's Hope Chapel stop ended at 71.0,52.0 typed as Era-frame numbers, which are Forever-frame ones: about 450 yd west-north-west of the chapel. It ends inside the chapel, where Duke Nicholas Zverenhoff, Carlin Redpath and Betina Bigglezink stand (Forever frame 71.54-71.6,49.95-50.04, Era 81.3-81.4,59.7-59.8).",
+			"source": [
+				{ "kind": "client", "ref": "npcs.json spawns on map 1423 (live frame): Duke Nicholas Zverenhoff 11039 71.54,49.96, Carlin Redpath 11063 71.6,49.95, Betina Bigglezink 11035 71.55,50.04; map-frames.json era and forever bounds of 1423" },
+				{ "kind": "in-game-check", "ref": "#4863: the arrow ended west of the chapel" }
+			],
+			"issue": 4863
+		},
+		{
 			"id": "audit-4985-mulgris-inside",
 			"faction": "Horde",
 			"at": {

@@ -20312,3 +20312,23 @@ test("forever/horde/50-60/05-eastern-plaguelands.guide: Corin's Crossing's spiri
 	const go = talk.step.goals.find((g) => g.t === 'goto');
 	assert.equal(go.r, 150, "the goto counts within 150 yd of Corin's Crossing's middle");
 });
+
+// #4863 (utricularian, 0.4.3.1): the Horde Plaguelands guide's "Go to Light's Hope Chapel" point was 71.0,52.0 typed
+// in the guide's Era frame, though they are Forever-frame numbers (the map the game shows): read in the Era frame they
+// lie some 450 yd west-north-west of the chapel. The point is the chapel itself, from the spawns of Duke Nicholas
+// Zverenhoff, Carlin Redpath and Betina Bigglezink inside it (npcs.json, Forever frame 71.54-71.6,49.95-50.04; Era
+// 81.3-81.4,59.7-59.8). Sweep: the two frames differ on four maps (Mulgore, the Eastern Plaguelands, Redridge, Stormwind);
+// no other typed Era-frame goto of any guide reads nearer the NPCs and objects of its own and the next step, or a flight
+// point its label names, in the Forever frame.
+test("forever/horde/50-60/05-eastern-plaguelands.guide: utricularian's report: the Light's Hope Chapel point is inside the chapel (#4863)", { skip }, () => {
+	const list = goals('forever/horde/50-60/05-eastern-plaguelands.guide');
+	const duke = list[at(list, 'turnin 6030 (Duke Nicholas Zverenhoff)', is('turnin', 6030))];
+	const go = list.find(({ goal, s }) => goal.t === 'goto' && s === duke.s - 1);
+	assert.ok(go, 'the walk to the chapel is the step before the chapel stop');
+	const { point } = makeProjector(data.mapFrames);
+	// A compiled goal's point is in the Era frame with `f: "e"` (typed in the guide), else in the Forever frame (the data's).
+	const where = (g) => point(g.map, g.x, g.y, g.f === 'e' ? null : 'l');
+	assert.equal(go.goal.map, duke.goal.map, 'the same map as the Duke');
+	const yd = dist(where(go.goal), where(duke.goal));
+	assert.ok(yd <= 15, `within 15 yd of Duke Nicholas Zverenhoff inside the chapel (${yd.toFixed(0)} yd)`);
+});
