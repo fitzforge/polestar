@@ -268,3 +268,39 @@ fn the_markers_wait_for_the_codex_and_build_when_something_loads_it() {
 	);
 	assert_eq!(out, vec![json!([false, 0]), json!([true, 2, 5])]);
 }
+
+// Forever restricts SetPassThroughButtons in combat, and a pcall round it still shows the blocked-action popup
+// (#4819: "blockiert in Polestar: UNKNOWN() Polestar/Maps/MobMarkers.lua"). Markers made in a fight (the minimap's as
+// the player moves, the world map's and the legend's as it opens) make no such call; they let the right button through
+// once the fight ends.
+#[test]
+fn markers_made_in_combat_set_the_right_button_passthrough_only_once_combat_ends() {
+	let out = run(r#"
+		local blocked = 0
+		function stub.Methods.SetPassThroughButtons(self, ...)
+			if stub.inCombat then blocked = blocked + 1; return end
+			self.passThrough = { ... }
+		end
+		local function markers()
+			local made, set = 0, 0
+			for _, f in ipairs(stub.frames) do
+				if f.skull and f.medal then
+					made = made + 1
+					if f.passThrough and f.passThrough[1] == "RightButton" then set = set + 1 end
+				end
+			end
+			return made, set
+		end
+		stub.inCombat = true
+		stub.world.moveTo(1429, 10, 10)
+		open()
+		local s = M.State()
+		local made, set = markers()
+		emit({ s.drawn > 0 and s.minimap > 0, made > set, blocked })
+		stub.inCombat = false
+		stub.fire("PLAYER_REGEN_ENABLED")
+		made, set = markers()
+		emit({ made > 0 and made == set, blocked })"#);
+	assert_eq!(out[0], json!([true, true, 0]), "markers drawn in combat, waiting, no restricted call: {out:?}");
+	assert_eq!(out[1], json!([true, 0]), "every marker lets the right button through after combat: {out:?}");
+}
