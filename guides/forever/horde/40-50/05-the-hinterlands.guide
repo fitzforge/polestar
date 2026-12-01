@@ -79,6 +79,7 @@ step The Overlook Cliffs: kill these as you meet them
   kill 2505 quest 7815.1
   collect 3900 x12 quest 580.1          -- Pupellyverbos Port, on the beaches
   collect 8704 optional                 -- OOX-09/HL Distress Beacon, a rare drop
+  accept 485 optional
 
 step The Overlook Cliffs: kill these as you meet them
   when group 7816
@@ -134,9 +135,9 @@ step The Altar of Zul: kill these as you meet them
   kill 2925 quest 7828.2
 
 step OOX-09/HL
+  when onquest 485
   tip Only with the distress beacon: the robot sits at the head of the river west of Skulk Rock. Escort it east to the shore beyond the Overlook Cliffs; its reward waits with Oglethorpe in Booty Bay.
   tip Careful: Two ambushes spawn during the escort: first three wildkin owlbeasts, then three trolls. Before each, the robot halts and announces it senses danger. Oozes, stealthed wolves and a large turtle along the path can join fights, and they respawn even if cleared beforehand.
-  accept 485 optional
   turnin 485 optional                   -- Homing Robot OOX-09/HL
   accept 836 optional
   complete 836 optional

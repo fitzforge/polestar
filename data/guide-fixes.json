@@ -23918,6 +23918,28 @@
 				{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-01; excluded contributors left out): 88 people took 95884, none at an NPC's window" }
 			],
 			"pr": 4951
+		},
+		{
+			"id": "item-start-row-oox-17-beacon-horde",
+			"faction": "Horde",
+			"at": { "quest": 351, "goal": "accept", "guide": "forever/horde/40-50/04-tanaris" },
+			"follows": { "quest": 2605, "goal": "objective", "objective": 1 },
+			"note": "Find OOX-17/TN! (351) starts from the OOX-17/TN Distress Beacon (8623), a rare drop of Tanaris's mobs that the Thistleshrub Valley step collects. The accept stood in the robot's step, where a player without the beacon read \"Accept\" with nothing to get; beside the beacon's collect it is one row (the loot, then the accept once the beacon is in the bags), and the robot's step holds only a player on the quest, as the Alliance robot steps do.",
+			"source": [
+				{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-01; excluded contributors left out): 96 people took 351, none at an NPC's window" }
+			],
+			"pr": 4951
+		},
+		{
+			"id": "item-start-row-outhouse-key-horde",
+			"faction": "Horde",
+			"at": { "quest": 4451, "goal": "accept", "guide": "forever/horde/40-50/04-tanaris" },
+			"follows": { "quest": 3442, "goal": "objective", "objective": 1 },
+			"note": "The Key to Freedom (4451) starts from the Grimesilt Outhouse Key (11818), a rare drop of Searing Gorge's Dark Iron dwarves that the gorge's field step collects. The accept stood in the outhouse step, where a player without the key read \"Accept\" with nothing to get; beside the key's collect it is one row (the loot, then the accept once the key is in the bags), and the outhouse step holds only a player on the quest, as the Alliance Searing Gorge guide does.",
+			"source": [
+				{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-01; excluded contributors left out): 74 people took 4451, none at an NPC's window" }
+			],
+			"pr": 4951
 		}
 	]
 }

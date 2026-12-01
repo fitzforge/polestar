@@ -37,9 +37,6 @@ const UNFOLDED = {
 	'forever/alliance/40-50/01b-riverglades 94885': 'a chance drop, optional: its note says to take it only if it dropped',
 	'forever/alliance/dwarf/01-dun-morogh 1646': 'the tome comes from the quest before it, handed over by its giver: nothing to get first',
 	'forever/horde/40-50/04-tanaris 654': 'the power source is handed over by a quest (Another Power Source? right before it): nothing to get first',
-	'forever/horde/40-50/04-tanaris 351': "a rare drop collected (optional) in the area where it drops, accepted at the robot's step",
-	'forever/horde/40-50/04-tanaris 4451': 'a rare drop collected (optional) in the area where it drops, accepted later at the outhouse',
-	'forever/horde/40-50/05-the-hinterlands 485': "a rare drop collected (optional) in the area where it drops, accepted at the robot's step",
 };
 
 const arr = (x) => (Array.isArray(x) ? x : x && typeof x === 'object' ? Object.keys(x).sort((a, b) => a - b).map((k) => x[k]) : []);
