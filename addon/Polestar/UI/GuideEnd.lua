@@ -13,7 +13,12 @@
 -- (1–12)" over "3 steps were left undone." when the route still has open
 -- steps. The body shows the next guide's zone painting (UI.ZoneArt, framed on
 -- where it starts, as the guide menu's details) with "Next: The Barrens
--- (12–16)" on it, then "Carried to later guides": the quests still in the
+-- (12–16)" on it, and under it where the character stands against that
+-- guide's levels (GE.Standing, #4836): "Level 11.4: right on time" from a
+-- level under its start through its top level, "1.5 levels ahead" past
+-- that, "2.3 levels behind: the next guide's quests will be harder" further
+-- under its start.
+-- Then "Carried to later guides": the quests still in the
 -- log that a later guide of the chain hands in (Engine.CarriedQuests), each
 -- with that guide ("Sceptre of Light · Badlands"), so the player keeps them,
 -- and the accepts the guide passed for the character's level, kept for a
@@ -79,6 +84,49 @@ local function inCombat()
 	return InCombatLockdown and InCombatLockdown() or false
 end
 
+-- How far under the next guide's start still reads as on time (a level: the
+-- route brings players to a guide about then; a player at 40.9 for a guide
+-- from 41 is right on time).
+GE.ON_TIME = 1
+
+-- Where character p (Levels.Player) stands against guide g's levels
+-- (Guides.Levels, as its label prints them), in tenths of a level, floored
+-- as the guide window writes a level (GF.LevelText: 40.88 is 40.8):
+-- { kind = "onTime" | "ahead" | "behind", level (tenths), by (tenths past
+-- its top level's end: 12-17 is level 17.9 too, or under its start) }, or
+-- nil (level 60, the XP not readable, a guide without levels).
+function GE.Standing(g, p)
+	local Levels = ns.Levels
+	if not (g and Levels) then return nil end
+	p = p or Levels.Player()
+	local lo, hi = ns.Guides.Levels(g)
+	local level, xp, xpMax = p and p.level, p and p.xp, p and p.xpMax
+	if type(lo) ~= "number" or type(level) ~= "number" or level >= Levels.MAX_LEVEL then return nil end
+	if type(xpMax) ~= "number" or xpMax <= 0 or type(xp) ~= "number" then return nil end
+	local tenths = level * 10 + floor(math.min(math.max(xp / xpMax, 0), 0.99) * 10)
+	hi = type(hi) == "number" and hi or lo
+	if tenths > (hi + 1) * 10 then return { kind = "ahead", level = tenths, by = tenths - (hi + 1) * 10 } end
+	if tenths >= (lo - GE.ON_TIME) * 10 then return { kind = "onTime", level = tenths } end
+	return { kind = "behind", level = tenths, by = lo * 10 - tenths }
+end
+
+-- Tenths of a level as written: "41", "40.9".
+local function tenthsText(t)
+	if t % 10 == 0 then return format("%d", t / 10) end
+	return ns.Decimal(t / 10, 1)
+end
+
+-- The standing's line, and whether it warns.
+function GE.StandingText(st)
+	if not st then return nil end
+	if st.kind == "onTime" then return format(L["Level %s: right on time"], tenthsText(st.level)) end
+	if st.kind == "ahead" then
+		if st.by == 10 then return L["1 level ahead"] end
+		return format(L["%s levels ahead"], tenthsText(st.by))
+	end
+	return format(L["%s levels behind: the next guide's quests will be harder"], tenthsText(st.by)), true
+end
+
 -- What the window says for GUIDE_END's info, or nil (no such guide).
 function GE.Model(info)
 	local G, E = ns.Guides, Engine()
@@ -111,6 +159,7 @@ function GE.Model(info)
 		if nextGuide then
 			m.next = nextGuide
 			m.nextLabel = UI.GuideLabel(nextGuide)
+			m.standing = GE.Standing(nextGuide)
 		end
 	end
 	m.carried = E and E.CarriedQuests and E.CarriedQuests(g.id) or {}
@@ -238,6 +287,11 @@ local function build()
 		fs:SetShadowOffset(0, -1)
 		fs:SetShadowColor(r, g, b, 0.85)
 	end)
+	-- Where the character stands against the next guide, under it.
+	F.Standing = W.Text(F, "note", "textDim")
+	F.Standing:SetWidth(WIDTH - PAD * 2)
+	F.Standing:SetJustifyH("LEFT")
+	F.Standing:SetWordWrap(true)
 	F.Text = W.Text(F, "body", "textDim")
 	F.Text:SetWidth(WIDTH - PAD * 2)
 	F.Text:SetJustifyH("CENTER")
@@ -327,6 +381,7 @@ local function layout(m)
 	F.Band:SetTexCoord(Theme.BandCoords(WIDTH - 2, headH))
 
 	local y = headH + PAD
+	F.Standing:Hide()
 	if m.left then
 		F.Art:Hide()
 		F.Text:SetText(m.choose and L["Do or skip what's left, and you choose where to go next."]
@@ -347,6 +402,14 @@ local function layout(m)
 		F.Art:Show()
 		F.Text:Hide()
 		y = y + ART_H
+		local text, warns = GE.StandingText(m.standing)
+		if text then
+			F.Standing:SetText(warns and ("|c" .. Theme.Hex("warning") .. text .. "|r") or text)
+			F.Standing:ClearAllPoints()
+			F.Standing:SetPoint("TOPLEFT", F, "TOPLEFT", PAD, -(y + 8))
+			F.Standing:Show()
+			y = y + 8 + F.Standing:GetStringHeight()
+		end
 	else
 		F.Art:Hide()
 		F.Text:SetText(m.choose and L["Pick where you want to level next."] or L["Nice work. Pick your next guide to keep going."])

@@ -3593,7 +3593,10 @@ and both of its values start on `"ask"`.
   whole); `GUIDE_END` fires after the evaluation and the guide-end window
   (`UI/GuideEnd.lua`, frame `PolestarGuideEnd`) says "You've completed
   <guide>" or "You've reached the end of <guide>" with the open steps left,
-  and names the next guide; its footer offers Start <next guide>
+  and names the next guide, with where the character stands against its
+  levels under it (`GE.Standing`: "Level 40.9: right on time" from a level
+  under its start through its top level, "N levels ahead" past that, "N
+  levels behind: …" further under); its footer offers Start <next guide>
   (`StartNext`, #4836) as the main action when there is one, beside Close (or
   Back to step N), which keeps the guide; a route choice or the route's end
   keeps the one button. For `GUIDE_STEPS_LEFT` the same window says
