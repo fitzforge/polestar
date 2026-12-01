@@ -9930,7 +9930,10 @@ their page and tab groups, the best first in each and the group with the
 best match first; a setting on two pages comes once, under the first. Results
 matching only inside a word are left out while any says the words (whole, a
 word's start or a synonym; beside a typo a compound word's part stays:
-"mari" finds Submarine), and the count says how many are listed. What
+"mari" finds Submarine), and the count says how many are listed. The
+related results, when anything matches better, are groups of their own
+(`related`), last, under a "Related" caption, and counted apart (`O.Search`'s
+fifth result; the page's subtitle "3 settings match · 53 related"). What
 a query word makes of each word is remembered while it is typed on
 (64 words at most). With no match the page says so and offers up to three
 labels nearest the query as links that search for them.
@@ -9960,12 +9963,13 @@ match ("map pins" is the Map pins page first; "ping" names a place only as relat
 any row matches each word whole or at a word's start, the list shows those
 alone, then up to three related rows under a "Related" caption ("ping":
 Go to page: Map pins, Tab: Pins, Section: Target pin); the results page
-lists every related result, after the others. Each setting is the one that matched (an inline setting or a cog's, on its row,
+lists every related result, last, under the same caption. Each setting is the one that matched (an inline setting or a cog's, on its row,
 when it matched better than the row's own: "how do I change the colour of
 the arrow" is Arrow colour on the arrow's Size row), once, eight rows in all, each its label over "Page · Tab", the words it matches
 lit (`O.MatchSpans`: the matcher's own test, word by word, a typo or an
 inside match only where it counts, two words run together and a hint word's synonyms; the label in textDim, those words in
-text); then "See all N results". Up and Down light a row (round from either
+text); then "See all N results", the related ones counted apart ("See all 3
+results · 53 related"). Up and Down light a row (round from either
 end) and Enter picks it, as a click does (`O.Go`: a setting through
 `O.Jump`, a page at the tab last shown, a tab, a section's card scrolled
 into view with its header lit); Enter with no row lit, or See all, opens the

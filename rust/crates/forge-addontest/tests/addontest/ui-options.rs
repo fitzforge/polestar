@@ -1831,7 +1831,8 @@ fn up_down_and_enter_or_a_click_on_a_row_open_the_setting_on_its_page_lit_and_cl
 }
 
 // "See all N results", the last row, opens the whole results page (as Enter does with no row lit): from the
-// keys (Up from no row lights it) or a click. One result: "See 1 result".
+// keys (Up from no row lights it) or a click. One result: "See 1 result". Related results (a 4-letter word's one
+// letter off: "size", "side") are counted apart: "See all 65 results · 2 related".
 #[test]
 fn see_all_the_dropdown_s_last_row_opens_the_whole_results_page_by_keys_or_a_click() {
 	let out = run_opts(
@@ -1844,13 +1845,13 @@ fn see_all_the_dropdown_s_last_row_opens_the_whole_results_page_by_keys_or_a_cli
 		local rows = D.Rows()
 		local up = { lit = lit(), n = #rows, last = rows[#rows].kind, text = rows[#rows].text }
 		press("ENTER")
-		local keys = { title = PolestarOptions.Title:GetText(), sub = PolestarOptions.Subtitle:GetText(), count = O.results.count, box = box():GetText(), shown = D.Shown() }
+		local keys = { title = PolestarOptions.Title:GetText(), sub = PolestarOptions.Subtitle:GetText(), count = O.results.count, related = O.results.related, box = box():GetText(), shown = D.Shown() }
 		O.Select("guide")
 		typed("glow")
 		rows = D.Rows()
 		local text = rows[#rows].text
 		rowButton(#rows):Click()
-		local mouse = { text = text, title = PolestarOptions.Title:GetText(), count = O.results.count, box = box():GetText(), shown = D.Shown() }
+		local mouse = { text = text, title = PolestarOptions.Title:GetText(), count = O.results.count, related = O.results.related, box = box():GetText(), shown = D.Shown() }
 		typed("sheen")
 		rows = D.Rows()
 		emit({ up = up, keys = keys, mouse = mouse, one = rows[#rows].text })"#
@@ -1861,11 +1862,20 @@ fn see_all_the_dropdown_s_last_row_opens_the_whole_results_page_by_keys_or_a_cli
 	);
 	assert_eq!(out["up"]["lit"], out["up"]["n"], "Up from no row lights the last one");
 	assert_eq!(out["up"]["last"], "all");
+	// The related ones after a middle dot, when there are any.
+	let tail = |v: &Value| match v["related"].as_u64().unwrap() {
+		0 => String::new(),
+		n => format!("  \u{b7}  {n} related"),
+	};
 	let count = out["keys"]["count"].as_u64().unwrap();
-	assert_eq!(out["up"]["text"], format!("See all {count} results").as_str());
-	assert_eq!(out["keys"], json!({ "title": "Search", "sub": format!("{count} settings match"), "count": count, "box": "size", "shown": false }));
+	let rel = tail(&out["keys"]);
+	assert_eq!(out["up"]["text"], format!("See all {count} results{rel}").as_str());
+	assert_eq!(out["keys"]["sub"], format!("{count} settings match{rel}").as_str());
+	assert_eq!(json!([&out["keys"]["title"], &out["keys"]["box"], &out["keys"]["shown"]]), json!(["Search", "size", false]));
 	let count = out["mouse"]["count"].as_u64().unwrap();
-	assert_eq!(out["mouse"], json!({ "text": format!("See all {count} results"), "title": "Search", "count": count, "box": "glow", "shown": false }));
+	let rel = tail(&out["mouse"]);
+	assert_eq!(out["mouse"]["text"], format!("See all {count} results{rel}").as_str());
+	assert_eq!(json!([&out["mouse"]["title"], &out["mouse"]["box"], &out["mouse"]["shown"]]), json!(["Search", "glow", false]));
 	assert_eq!(out["one"], "See 1 result");
 }
 

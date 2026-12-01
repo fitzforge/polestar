@@ -9,4 +9,6 @@ section: players
   ("pin" for "ping") is listed under Related, and a longer misspelling is read
   as another word only when nothing matches it as typed. A page, tab or
   section leads the list only when its name is what you typed ("map pins").
+  The related matches are counted apart ("See all 3 results · 53 related")
+  and listed last on the results page, under Related.
   "Mute" finds the sound switches.

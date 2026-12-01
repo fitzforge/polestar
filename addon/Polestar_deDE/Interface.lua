@@ -5558,6 +5558,7 @@ L["Section: %s"] = "Abschnitt: %s"
 L["See 1 result"] = "1 Ergebnis ansehen"
 L["See all %d results"] = "Alle %d Ergebnisse ansehen"
 L["Related"] = "Ähnliche"
+L["%d related"] = "%d ähnliche"
 
 -- UI/GuideFrameHere.lua
 L["Right-click: show in quest log, or not now around here (twice: for the rest of this zone)."] = "Rechtsklick: im Questlog zeigen, oder hier in der Gegend nicht jetzt (zweimal: für den Rest dieses Gebiets)."

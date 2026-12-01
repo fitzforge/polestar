@@ -238,3 +238,49 @@ fn players_queries_on_a_translated_client_lead_with_the_setting() {
 	}
 	assert!(wrong.is_empty(), "{}", wrong.join("\n"));
 }
+
+// "See all" counts the results and the related ones apart ("See all 3 results · 53 related"), and opens the results
+// page with the results first and the related ones under their caption, last.
+#[test]
+fn see_all_counts_the_related_results_apart_and_the_page_lists_them_last_under_their_caption() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_ui.lua"],
+		addons: vec![Addon::files("Polestar", &ALL)],
+		script: r#"Polestar.UI.LoadOptions()
+uistub.install()
+stub.login()
+local O = Polestar.UI.Options
+Polestar.UI.ShowOptions("guide")
+local box = PolestarOptions.Search
+box:SetFocus(); box:SetText("ping"); stub.RunScript(box, "OnTextChanged", true)
+local rows = O.Dropdown.Rows()
+local footer = rows[#rows].text
+stub.RunScript(box, "OnEnterPressed")
+local r = O.results
+local kinds, keys = {}, {}
+for _, g in ipairs(r.groups) do
+	kinds[#kinds + 1] = g.related and "related" or "result"
+	if not g.related then for _, c in ipairs(g.controls) do keys[#keys + 1] = c.key or O.LabelOf(c) end end
+end
+local view = O.Kit.searchView()
+local caption = rawget(view, "psCaption")
+caption = caption and caption:IsShown() and caption:GetText()
+emit({ footer = footer, count = r.count, related = r.related, kinds = kinds, keys = keys, caption = caption or false,
+	sub = PolestarOptions.Subtitle:GetText() })"#
+			.into(),
+		..Default::default()
+	})
+	.remove(0);
+	let related = out["related"].as_u64().unwrap();
+	assert!(related > 0, "{out}");
+	assert_eq!(out["count"], 3, "{out}");
+	assert_eq!(out["footer"], format!("See all 3 results  \u{b7}  {related} related").as_str());
+	assert_eq!(out["sub"], format!("3 settings match  \u{b7}  {related} related").as_str());
+	let mut keys: Vec<&str> = out["keys"].as_array().unwrap().iter().map(|k| k.as_str().unwrap()).collect();
+	keys.sort();
+	assert_eq!(keys, ["Step button and ping", "Target and ping", "qol.pingTarget"]);
+	let kinds: Vec<&str> = out["kinds"].as_array().unwrap().iter().map(|k| k.as_str().unwrap()).collect();
+	let first = kinds.iter().position(|k| *k == "related").unwrap();
+	assert!(first > 0 && kinds[first..].iter().all(|k| *k == "related"), "the results first, then the related ones: {kinds:?}");
+	assert_eq!(out["caption"], "Related");
+}

@@ -5799,6 +5799,7 @@ L["Section: %s"] = "區段：%s"
 L["See 1 result"] = "查看 1 個結果"
 L["See all %d results"] = "查看全部 %d 個結果"
 L["Related"] = "相關"
+L["%d related"] = "%d 個相關"
 
 -- UI/GuideFrameHere.lua
 L["Right-click: show in quest log, or not now around here (twice: for the rest of this zone)."] = "右鍵點擊：在任務日誌中顯示，或在這附近暫時不要（兩次：此地區內都不要）。"

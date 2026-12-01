@@ -5717,6 +5717,7 @@ L["Section: %s"] = "Seção: %s"
 L["See 1 result"] = "Ver 1 resultado"
 L["See all %d results"] = "Ver todos os %d resultados"
 L["Related"] = "Relacionados"
+L["%d related"] = "%d relacionados"
 
 -- UI/GuideFrameHere.lua
 L["Right-click: show in quest log, or not now around here (twice: for the rest of this zone)."] = "Botão direito: mostrar no registro de missões, ou agora não por aqui (duas vezes: pelo resto desta zona)."

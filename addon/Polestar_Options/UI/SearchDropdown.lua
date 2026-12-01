@@ -7,7 +7,8 @@
 -- word whole or at a word's start, those alone, then under "Related" up to
 -- three a letter off a 4-letter word ("ping": Map pins); eight rows in all at most,
 -- each the setting's label (the words it matches lit) over where it lives
--- (Page · Tab); last "See all 12 results", the whole results page. Nothing
+-- (Page · Tab); last "See all 12 results" ("See all 3 results · 53
+-- related": the related ones counted apart), the whole results page. Nothing
 -- found: it says so, and the labels nearest the words ("Did you mean:") are
 -- rows that search for them.
 --
@@ -234,7 +235,10 @@ function D.Show(text)
 		end
 	end
 	if m.count > 0 then
-		items[#items + 1] = { kind = "all", text = m.count == 1 and L["See 1 result"] or string.format(L["See all %d results"], m.count) }
+		-- The related ones counted apart: "See all 3 results · 53 related".
+		local text = m.count == 1 and L["See 1 result"] or string.format(L["See all %d results"], m.count)
+		if m.related > 0 then text = text .. "  \194\183  " .. string.format(L["%d related"], m.related) end
+		items[#items + 1] = { kind = "all", text = text }
 	elseif #items == 0 then
 		items.none = true
 		for _, s in ipairs(m.suggestions or {}) do items[#items + 1] = { kind = "suggest", text = s } end

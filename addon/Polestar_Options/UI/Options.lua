@@ -2181,9 +2181,24 @@ local function layoutSections(view, groups, y, opts)
 	view.psMid, view.psKidRule = 0, 0
 	view.psColumns = extrasColumns(groups)
 	local width = win.BodyWidth
+	-- A caption over one card (opts.caption = { at = its index, text }: the
+	-- search's "Related").
+	local caption, capAt = rawget(view, "psCaption"), opts and opts.caption
+	if caption then caption:Hide() end
 	local n = 0
 	for _, g in ipairs(groups) do
 		n = n + 1
+		if capAt and capAt.at == n then
+			if not caption then
+				caption = W.Text(view, "small", "textMuted")
+				view.psCaption = caption
+			end
+			caption:SetText(capAt.text)
+			caption:ClearAllPoints()
+			caption:SetPoint("TOPLEFT", view, "TOPLEFT", SH.pad + (opts.gutter or 0), -y)
+			caption:Show()
+			y = y + SECTION_GAP + 14
+		end
 		local card = cardOf(view, n)
 		local s = g.section
 		local t = s and s.toggle and available(s.toggle) and s.toggle or nil
@@ -3294,26 +3309,41 @@ local function collect(nw, only)
 			end end
 		end
 	end end
-	-- Inside a word, when any says the words: out.
+	-- Inside a word, when any says the words: out. The related ones (a
+	-- 4-letter word's one letter off), when any matches better: groups of
+	-- their own (`related`), after the others, counted apart.
 	local top = SCORE.TIER.NONE
 	for _, g in ipairs(groups) do
 		for _, c in ipairs(g.controls) do if c.psTier < top then top = c.psTier end end
 	end
-	if top <= SCORE.TIER.SYN then
-		local kept = {}
+	local inside, apart, related = top <= SCORE.TIER.SYN, top < SCORE.TIER.RELATED, 0
+	if inside or apart then
+		local kept, near = {}, {}
 		for _, g in ipairs(groups) do
-			for i = #g.controls, 1, -1 do
-				if g.controls[i].psTier == SCORE.TIER[1] then
-					table.remove(g.controls, i)
+			local own, rel = {}, {}
+			for _, c in ipairs(g.controls) do
+				if inside and c.psTier == SCORE.TIER[1] then
 					count = count - 1
+				elseif apart and c.psTier == SCORE.TIER.RELATED then
+					rel[#rel + 1] = c
+				else
+					own[#own + 1] = c
 				end
 			end
-			if #g.controls > 0 then
-				g.order = #kept + 1
+			if #own > 0 then
+				g.controls, g.order = own, #kept + 1
 				kept[#kept + 1] = g
 			end
+			if #rel > 0 then
+				near[#near + 1] = { title = g.title, controls = rel, general = g.general, fair = g.fair, section = g.section, related = true }
+				related = related + #rel
+			end
 		end
-		groups = kept
+		for _, g in ipairs(near) do
+			g.order = #kept + 1
+			kept[#kept + 1] = g
+		end
+		groups, count = kept, count - related
 	end
 	-- A setting of a page for all of Polestar (`general`: Theme's Text size) whose label a module's setting found
 	-- too wears (a toast's Text size) comes before it when the words asked about match both alike: half a point.
@@ -3330,7 +3360,7 @@ local function collect(nw, only)
 		local first = g.controls[1]
 		g.tier, g.core, g.best, g.off = first.psTier, first.psCore, first.psScore, first.psStopped and true or false
 	end
-	return groups, count
+	return groups, count, related
 end
 
 -- A name's words as a query says them (folded, filler left out).
@@ -3392,12 +3422,15 @@ local function scopeOf(nw)
 	return page, table.concat(rest, " ")
 end
 
--- -> { { title = "Page · Tab", controls = { ... } }, ... }, count, suggestions, page
+-- -> { { title = "Page · Tab", controls = { ... }, related }, ... }, count, suggestions, page, related
 -- Each control once (a setting shown on two pages, under the first), the
 -- best first in its group, the group with the best match first. A query
 -- that starts with a page's name looks on that page (`page`, the fourth
 -- result) for the rest of its words, everywhere when nothing there matches
 -- them fairly. With no match, suggestions: up to three labels near the query.
+-- The related results (a 4-letter word's one letter off, when anything
+-- matches better) are groups of their own (`related`), last, and `related`
+-- counts them; `count` the others.
 function O.Search(q)
 	-- A page's own results stand when its best one is a fair match by its
 	-- words alone (no WEIGHT.COVER or WEIGHT.SWITCH): on average each word
@@ -3411,19 +3444,19 @@ function O.Search(q)
 		local rw = parseQuery(rest)
 		local needed = 0
 		for i = 1, rw do if not qfiller[i] then needed = needed + 1 end end
-		local groups, count = collect(rw, page)
+		local groups, count, related = collect(rw, page)
 		if count > 0 then
 			table.sort(groups, byBest)
 			local fair = 0
 			for _, g in ipairs(groups) do fair = max(fair, g.fair) end
-			if fair >= SCOPE_FLOOR * max(1, needed) then return groups, count, nil, page end
+			if fair >= SCOPE_FLOOR * max(1, needed) then return groups, count, nil, page, related end
 		end
 		nw = parseQuery(q)
 	end
-	local groups, count = collect(nw)
-	if count == 0 then return groups, 0, suggest(nw) end
+	local groups, count, related = collect(nw)
+	if count == 0 then return groups, 0, suggest(nw), nil, 0 end
 	table.sort(groups, byBest)
-	return groups, count
+	return groups, count, nil, nil, related
 end
 
 -- A word's folded bytes back to the word's own: at[i] and stop[i], the
@@ -3534,9 +3567,11 @@ local function renderSearch()
 		searchView.Hint:SetText(L["Did you mean:"])
 		searchView.Links = {}
 	end
-	local groups, count, suggestions = O.Search(query)
-	local sections = {}
+	local groups, count, suggestions, _, related = O.Search(query)
+	related = related or 0
+	local sections, relatedAt = {}, nil
 	for i, g in ipairs(groups) do
+		if g.related and not relatedAt then relatedAt = i end
 		-- A result stopped by its section's on/off: that switch in the header.
 		local s
 		if g.section and g.section.toggle then
@@ -3553,7 +3588,9 @@ local function renderSearch()
 	-- dimmed under its line), and the typed words lit in each result's label,
 	-- in the accent.
 	local newPage = O.Grouped and O.Grouped.On() or false
-	local y = layoutSections(searchView, sections, 16, { whole = true, gutter = SEARCH_GUTTER, legend = newPage or nil })
+	-- The related results under their caption, after the others.
+	local y = layoutSections(searchView, sections, 16, { whole = true, gutter = SEARCH_GUTTER, legend = newPage or nil,
+		caption = relatedAt and { at = relatedAt, text = L["Related"] } or nil })
 	for c, w in pairs(searchView.cache) do
 		local label = rawget(w, "Label")
 		if label and type(c) == "table" and (newPage or rawget(w, "psLit")) then
@@ -3623,12 +3660,14 @@ local function renderSearch()
 		end
 	end
 	for i = shown + 1, #links do links[i]:Hide() end
-	W.ShellTitle(win, L["Search"], count == 1 and L["1 setting matches"] or string.format(L["%d settings match"], count))
+	local sub = count == 1 and L["1 setting matches"] or string.format(L["%d settings match"], count)
+	if related > 0 then sub = sub .. "  \194\183  " .. string.format(L["%d related"], related) end
+	W.ShellTitle(win, L["Search"], sub)
 	W.ShellTabs(win, nil)
 	W.ShellPreview(win, nil)
 	searchView:Show()
 	W.ShellBody(win, y + 16)
-	O.results = { groups = groups, count = count, suggestions = suggestions }
+	O.results = { groups = groups, count = count, related = related, suggestions = suggestions }
 	return groups, count
 end
 
@@ -4769,12 +4808,13 @@ end
 --     word's start, those alone; then the related ones (a 4-letter word's
 --     one letter off: "ping" pins), PLACE.RELATED at most, each `related`;
 --   places, settings = the rows' places and settings, in their order;
---   count = how many settings it finds in all, suggestions = { label, ... }
+--   count = how many settings it finds in all, related = how many related
+--   ones besides (O.Search), suggestions = { label, ... }
 --   (none found), page = the page it looks on (a query starting with its name) }
 function O.Matches(q, n)
 	n = n or 8
-	local groups, count, suggestions, page = O.Search(q)
-	local out = { rows = {}, places = {}, settings = {}, count = count, suggestions = suggestions, page = page }
+	local groups, count, suggestions, page, related = O.Search(q)
+	local out = { rows = {}, places = {}, settings = {}, count = count, related = related or 0, suggestions = suggestions, page = page }
 	local nw = parseQuery(q)
 	if nw == 0 then return out end
 	Index.prepare(nw)
