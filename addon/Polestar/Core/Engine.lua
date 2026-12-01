@@ -9785,8 +9785,12 @@ function Own.feederSaved(g, map, old, planned)
 		end
 		if left == 0 then break end
 	end
+	-- Read at login, before every saved tab is back: those stay too.
+	local keep = Engine.TabIds()
+	local saved = ns.CharState().tabs
+	for _, id in ipairs(type(saved) == "table" and saved or NONE) do keep[id] = true end
 	for _, id in ipairs(read or NONE) do
-		if not Engine.TabIds()[id] then Guides.Release(id) end
+		if not keep[id] then Guides.Release(id) end
 	end
 	return found
 end
