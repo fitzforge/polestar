@@ -114,7 +114,7 @@
 		"recordedCrossings": 0,
 		"shippedCrossings": 54,
 		"timetables": 15,
-		"portals": 12,
+		"portals": 11,
 		"teleports": 8
 	},
 	"taxi": {
@@ -7386,37 +7386,6 @@
 				"source": "gameobject 631299 spawn (Forever world DB) -> 52 recorded arrivals, every one at 1453:49.87,86.67 (35 High Order Skyborne)"
 			},
 			{
-				"id": "portal-skyborne-dalaran",
-				"name": "Dalaran",
-				"area": 279,
-				"a": {
-					"name": "Wizard's Sanctum",
-					"c": 0,
-					"wx": -9003.4,
-					"wy": 853.5,
-					"map": 1453,
-					"x": 50.04,
-					"y": 86.98,
-					"f": "l",
-					"z": 29.6
-				},
-				"b": {
-					"name": "Dalaran",
-					"area": 279,
-					"c": 0,
-					"wx": 450.7,
-					"wy": 446.2,
-					"map": 1416,
-					"x": 12.04,
-					"y": 56.21,
-					"f": "e"
-				},
-				"seconds": 6.5,
-				"faction": 1,
-				"race": "Skyborne",
-				"source": "gameobject 654168 spawn (Forever world DB) -> no recorded arrival yet: the Dalaran portal's own spot"
-			},
-			{
 				"id": "portal-azshara-tower",
 				"name": "Azshara Tower",
 				"area": 0,
@@ -7497,7 +7466,8 @@
 					"map": 1453,
 					"x": 49.09,
 					"y": 86.99,
-					"f": "l"
+					"f": "l",
+					"z": 29.6
 				}
 			},
 			{
@@ -7517,7 +7487,8 @@
 					"map": 1455,
 					"x": 25.52,
 					"y": 8.41,
-					"f": "e"
+					"f": "e",
+					"z": 501.1
 				}
 			},
 			{
@@ -7537,7 +7508,8 @@
 					"map": 1458,
 					"x": 84.65,
 					"y": 16.32,
-					"f": "e"
+					"f": "e",
+					"z": -46.3
 				}
 			},
 			{
@@ -7557,7 +7529,8 @@
 					"map": 1457,
 					"x": 38.93,
 					"y": 81.36,
-					"f": "e"
+					"f": "e",
+					"z": 1334.3
 				}
 			},
 			{
@@ -7577,7 +7550,8 @@
 					"map": 1456,
 					"x": 22.35,
 					"y": 16.52,
-					"f": "e"
+					"f": "e",
+					"z": 111.2
 				}
 			},
 			{
@@ -7597,7 +7571,8 @@
 					"map": 1454,
 					"x": 38.57,
 					"y": 85.95,
-					"f": "e"
+					"f": "e",
+					"z": 59
 				}
 			},
 			{
@@ -7613,7 +7588,8 @@
 					"map": 1450,
 					"x": 56.26,
 					"y": 32.46,
-					"f": "e"
+					"f": "e",
+					"z": 512.1
 				}
 			}
 		]

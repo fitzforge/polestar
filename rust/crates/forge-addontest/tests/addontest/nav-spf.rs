@@ -2400,6 +2400,30 @@ fn hidden_keeping_the_arrow_measures_the_arrow_s_target_and_keeping_it_while_hid
 	assert_eq!(out["followed"], 3, "a follower shows the way: its target is measured: {out}");
 }
 
+// #4841: while the flight map takes the route's flight by itself (qol.flightAutoTake), hidden Polestar keeps measuring:
+// the route is acted on, and a flight picked on straight estimates can land at the wrong roost (#1728).
+#[test]
+fn hidden_with_the_flight_taken_by_itself_the_target_is_still_measured() {
+	let out = run_many(
+		&[
+			TERRAIN,
+			r#"
+		local r = {}
+		Polestar.Set("qol.flightAutoTake", true)
+		Polestar.SetHidden(true)
+		nav.place(900, 900)
+		target(0, 0)
+		N.Refresh()
+		r.idle = N.Idle()
+		r.measured = #fake.of(true)
+		emit(r)"#,
+		]
+		.concat(),
+	);
+	assert_eq!(out["idle"], false, "not idle while flights are taken by themselves: {out}");
+	assert_eq!(out["measured"], 1, "the target is measured as when shown: {out}");
+}
+
 #[test]
 fn terrain_a_new_target_cancels_the_stale_measure_a_measured_target_is_kept_and_not_asked_again() {
 	let out = run_many(

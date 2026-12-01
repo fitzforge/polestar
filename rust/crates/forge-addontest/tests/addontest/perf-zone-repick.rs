@@ -113,9 +113,10 @@ fn zones_flown_over_rank_nothing_landing_in_another_zone_ranks_from_the_landing_
 		out.flying = { zone(51.5, 30, "Far Watch Post"), zone(51.5, 24, "The Dry Hills") }
 		out.landed = land(51.5, 30.4, "The Crossroads")
 		out.pickLanded = pick(step, gi)
-		-- A fresh ranking from the same spot: a subzone change on foot ranks again.
+		-- A fresh ranking from a spot 60 yd on: a subzone change on foot ranks again (within 50 yd of where the last one
+		-- ranked, a doorway's, it does not: #5019).
 		stub.advance(10)
-		out.onFoot = zone(51.6, 30.4, "The Crossroads")
+		out.onFoot = zone(52.1, 30.4, "The Crossroads")
 		out.pickFresh = pick(step, gi)
 		emit(out)
 		"#,
@@ -128,7 +129,7 @@ fn zones_flown_over_rank_nothing_landing_in_another_zone_ranks_from_the_landing_
 }
 
 #[test]
-fn a_background_tab_ranks_nothing_in_the_air_and_again_on_landing() {
+fn a_background_tab_ranks_nothing_in_the_air_by_distance_on_landing_and_in_full_once_shown() {
 	let out = run(
 		"",
 		r#"
@@ -147,11 +148,17 @@ fn a_background_tab_ranks_nothing_in_the_air_and_again_on_landing() {
 		board()
 		local out = { flying = { zone(51.5, 30, "Far Watch Post"), zone(51.5, 24, "The Dry Hills") } }
 		out.landed = land(51.5, 30.4, "The Crossroads")
+		-- Shown, its places are ranked in full, with route plans from the landing spot.
+		plans = 0
+		E.SelectTab(2)
+		stub.advance(1)
+		out.shown = plans
 		emit(out)
 		"#,
 	);
 	assert_eq!(out["flying"], json!([0, 0]), "the background tab ranks nothing in the air: {out}");
-	assert!(out["landed"].as_i64().unwrap_or(0) >= 2, "landing ranks the background tab again: {out}");
+	assert_eq!(out["landed"], 0, "landing ranks the background tab by distance, with no route planned: {out}");
+	assert!(out["shown"].as_i64().unwrap_or(0) >= 2, "shown, the tab's places are ranked in full: {out}");
 }
 
 #[test]

@@ -4,7 +4,7 @@
     "commit": "e5ce9b9e212c95a64dc0fbe0650b488dbc420fe7"
   },
   "files": {
-    "forever/alliance/02-westfall.guide": "f766975495a699fb30c598a7259a828f19b7cc77082361e09b8d082400a8d51e",
+    "forever/alliance/02-westfall.guide": "a1825bba6f36e2c5910a1f5cd77e41a7d323ce3d5b6167f26b456ebc600ad75f",
     "forever/alliance/03-darkshore-return.guide": "1f62a3dc21658b7148387e1919af66b782d623e70855698c2c47ac9e04b7f59a",
     "forever/alliance/03-darkshore.guide": "843bd7acae8ba8a09dedfb2f851f06700a35523df18533d6bf1432643f08eaf2",
     "forever/alliance/03-loch-modan.guide": "38dc0ce37660510858fb1ed2144289551e10b9b9ea48f93ef8526e836dfcfcf6",
@@ -32,7 +32,7 @@
     "forever/alliance/50-60/01-burning-steppes.guide": "c4e6b207b227c6f07fe4f6cc21ed25bb6ae891e08a381d3178b415edd66fad1a",
     "forever/alliance/50-60/02-felwood.guide": "5f9f83b41938f8bd598cfd3e561de6641787b3e696b7ab90d03556cc6453b8e8",
     "forever/alliance/50-60/03-winterspring.guide": "b29837d5d24f04b6c055561b24f982fa5e586d5f1cc9680ff6a3d2b0633aaa59",
-    "forever/alliance/50-60/04-western-plaguelands.guide": "a5d2e661ecb99889962950a8a6704a6311d32909c17438940e72e48ad9a2f4d0",
+    "forever/alliance/50-60/04-western-plaguelands.guide": "009e4130d12d0ebe02d8b00485b2fbef519e1996dec3ee18b414c9aec3e36e52",
     "forever/alliance/50-60/06-silithus.guide": "51b76fc8e8d850e8ec4431dfc175bb921d086a8f6ebb0c4037478f954bf7b791",
     "forever/alliance/dwarf-gnome/01-dun-morogh.guide": "b70e2f656caaf6e47e6fdd3e91fe2db7812b72d0580e9077eacabd5b333d6bb3",
     "forever/alliance/human/01-elwynn-forest.guide": "cfde3e4bd5abc49cdab0795bc452ed1eb2f87280784efa37ad9c24ec348a8ff8",
@@ -58,7 +58,7 @@
     "forever/horde/40-50/04-tanaris.guide": "a31d296cf722d8e2598eb757780cf6802ac8e744c74b632d7e487064de1700d0",
     "forever/horde/40-50/05-the-hinterlands.guide": "dfde21f32d8627876b37e6853c6aeb428fc4b483ea9be09374a4838381deb9aa",
     "forever/horde/40-50/06-azshara.guide": "730aab5dc7162abfca21fdb084a8ff1112c8fea2d49e1121ab76350954f2e9fd",
-    "forever/horde/50-60/01-un-goro-crater.guide": "2b00f36f60ba7056b3ba25abbb5b1a4904124b2dd0130b3cd5091bbb7db048b1",
+    "forever/horde/50-60/01-un-goro-crater.guide": "2b14d4ca5a243128a2e9f1786b952305e714e54b574c18b3f6774f0ab6125fe5",
     "forever/horde/50-60/02-felwood.guide": "6901cfed952462b49d9331a018453ef23d20fd0e4791156bb917101c85d355c9",
     "forever/horde/50-60/03-winterspring.guide": "3cf1b20cb7d181daa82b3997dbfd08fa10af08d43176e9c05c6ce874e8ae3c07",
     "forever/horde/50-60/04-azshara.guide": "453d5f68f980f1bb3f5d82b1fa2bebdf3a096c8eef6949b18ad902eb8fc1312e",

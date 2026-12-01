@@ -624,6 +624,22 @@ ns.UI.GuideFrame.Part(function(GF)
 		if style == "strip" then renderSide(tabs, active) else hide(own.side); if style ~= "edge" then uncut() end end
 	end
 
+	-- Whether the cursor is on the tabs drawn outside the window (GF.Watch:
+	-- over them is over the window, #4687): the side strip, or the edge row's
+	-- tabs and its +, each reaching over half the gap to the next so crossing
+	-- it is still over the tabs. The edge row's empty rest is not. -> boolean
+	local HALF_GAP = math.ceil(EDGE_GAP / 2)
+	local function over(b) return b and b:IsVisible() and b:IsMouseOver(0, 0, -HALF_GAP, HALF_GAP) and true or false end
+	function GF.TabStyleMouseOver()
+		if not own then return false end
+		local s = own.side
+		if s and s:IsVisible() and s:IsMouseOver() then return true end
+		local e = own.edge
+		if not (e and e:IsVisible()) then return false end
+		for _, b in ipairs(e.tabs) do if over(b) then return true end end
+		return over(e.Add)
+	end
+
 	-- How far `style` reaches past the window's left and top edges (GF.TabsOutside). -> left, top
 	function GF.TabStyleReach(style)
 		if style == "strip" then return SIDE_W, 0 end
