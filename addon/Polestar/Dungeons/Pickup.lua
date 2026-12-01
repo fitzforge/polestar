@@ -3100,7 +3100,7 @@ function Dungeons.PickupsGuide(id)
 	if #steps == 0 then return nil, "nothing" end
 	local last = steps[#steps]
 	for _, g in ipairs(tail) do last.goals[#last.goals + 1] = g end
-	last.goals[#last.goals + 1] = { t = "note", text = L["After the runs: choose the same dungeons and hand in their quests."] }
+	last.goals[#last.goals + 1] = { t = "note", text = L["After the runs: Hand in their quests from the Dungeons window, where they stay chosen."] }
 	-- The first goal: the prerequisites and their time, as the pick-up guide's, and a log too small for the takes.
 	local first = steps[1] and steps[1].goals and steps[1].goals[1]
 	if first then
