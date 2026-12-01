@@ -20,7 +20,7 @@
 ## Title-zhTW: Polestar 隊伍搜尋
 ## Notes-zhTW: Polestar 的一部分：尋找正在做你的任務、同樣使用它的玩家，與他們組隊。開啟時載入。
 ## Author: Polestar
-## Version: 0.4.4.1
+## Version: 0.4.4.2
 ## Category: Polestar
 ## Group: Polestar
 ## LoadOnDemand: 1
