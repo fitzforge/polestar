@@ -1370,7 +1370,8 @@ end
 -- mountain over the city.
 local function ask(P, pc, px, py, flat, terminal)
 	wanted, Walk.failHold = true, nil
-	if inCombat() then return end -- after combat, on the next sample
+	-- After combat, or once Polestar shows its way again (Nav.Idle), on the next sample.
+	if inCombat() or Nav.Idle() then return end
 	-- Carried (Transit.Carried: the skycutter to Dalaran): no walk from a point the ride leaves at once; on the
 	-- first sample after it.
 	local X = ns.Transit
@@ -1572,7 +1573,7 @@ end
 -- engine, the continent's maps not searchable, in combat).
 function Walk.Probe(pc, px, py, gx, gy, gz, callback, place, originZ)
 	local P = engine()
-	if not (P and pc and canSearch(P, pc)) or inCombat() then return nil end
+	if not (P and pc and canSearch(P, pc)) or inCombat() or Nav.Idle() then return nil end
 	local ghost = Nav.travel and Nav.travel.IsGhost and Nav.travel.IsGhost() or false
 	local o = opts(ghost, pc, px, py, gx, gy)
 	local sz, tracked = originZ, false
@@ -1911,7 +1912,7 @@ end
 -- actual stance. Never keep retrying because a player is standing still.
 function Walk.RefineTerminal(c,px,py,x,y,z)
 	if not isGoal(c,x,y) or gz~=z or token or wanted or failed or city.note or city.dropped
-		or ptsX.absoluteDry or inCombat() or (px-x)^2+(py-y)^2>20^2 then return end
+		or ptsX.absoluteDry or inCombat() or Nav.Idle() or (px-x)^2+(py-y)^2>20^2 then return end
 	if city.refineX and (px-city.refineX)^2+(py-city.refineY)^2<=4^2 then return end
 	local P=engine()
 	if not P or not P.FinalDrySight or not canSearch(P,c) or (ns.Transit and ns.Transit.Carried and ns.Transit.Carried()) then return end
@@ -2340,7 +2341,8 @@ function Walk.Measure(c, x, y, water, places, goalZ)
 			break
 		end
 	end
-	if inCombat() then
+	-- Owed in combat, and while Polestar is hidden with nothing of its way shown (Nav.Idle, #4841).
+	if inCombat() or Nav.Idle() then
 		measureOwed = { c = c, x = x, y = y, goalZ = goalZ, places = places }
 		return false
 	end
@@ -2609,7 +2611,7 @@ pumpLegs = function()
 		return
 	end
 	-- After the plan settles and the arrow's own search (its answer pumps again).
-	if measuring or token or wanted or inCombat() or arrowPending(legs, ci) then
+	if measuring or token or wanted or inCombat() or Nav.Idle() or arrowPending(legs, ci) then
 		legsWanted = true
 		return
 	end
@@ -2663,6 +2665,11 @@ pumpShapes = function()
 		nextLeg, nextKey, nextAt, whole = oneLeg, oneKey, oneAt, true
 	end
 	if not nextLeg then return end
+	-- Polestar hidden with nothing of its way shown (Nav.Idle): owed until it shows again (Walk:Refresh).
+	if Nav.Idle() then
+		shapesOwed = true
+		return
+	end
 	local mine, from, to = {}, nextLeg.from, nextLeg.to
 	local z = (nextAt == #legs and targetZ(to.c, to.wx, to.wy)) or to.z
 	shapeToken, shapeKey = mine, nextKey
@@ -3311,7 +3318,7 @@ function Walk:Refresh()
 	local X = ns.Transit
 	if measuring and X and X.Carried and X.Carried() then cancelMeasure() end
 	local o = measureOwed
-	if o and not inCombat() then
+	if o and not inCombat() and not Nav.Idle() then
 		measureOwed = nil
 		local tc, tx, ty, tz = Nav.GetTargetWorld()
 		-- An owed request has no checked profile yet. Measure under the current

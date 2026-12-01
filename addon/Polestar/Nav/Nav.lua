@@ -1239,6 +1239,16 @@ function Nav.HiddenWithGuide()
 	return hold == nil
 end
 
+-- Polestar hidden with nothing of its way on screen (#4841): the arrow hidden
+-- with it (ns.ArrowHidden) and no other addon following the target
+-- (Nav.Followed, Nav/Journey.lua). The walking router then starts no search
+-- (Nav/Walk.lua: what it would have asked is owed, as in combat) and the
+-- Engine ranks no candidates again (Own.onContextEvent); showing it, or
+-- keeping the arrow, asks what the way shown needs.
+function Nav.Idle()
+	return ns.ArrowHidden() and not (Nav.Followed and Nav.Followed())
+end
+
 -- The same for the guide's pins and route lines on the world map and the
 -- minimap (Nav/Layers.lua, Maps/RouteLines.lua): only with
 -- nav.hidePinsWithGuide on, and never while the arrow is held, so the way
