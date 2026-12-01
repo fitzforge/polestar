@@ -152,7 +152,7 @@ for _, c in ipairs({
 		help = L["Shows a button that targets a rare Polestar spotted nearby, until it dies or is out of sight. Bindable."], search = "rare elite, target rare, keybind, hotkey, rare button, show, hide" },
 	C.stepInteract(),
 	-- Mirrors the arrow's "Hide the arrow with the guide" (nav.hideArrowWithGuide), on by default.
-	{ kind = "toggle", key = "qol.hideButtonsWithGuide", label = L["Hide the buttons with the guide"],
+	{ kind = "toggle", key = "qol.hideButtonsWithGuide", label = L["Hide the buttons with the guide"], new = "0.4.5",
 		help = L["When the guide window is hidden, hide the quest item, Hearthstone, target, rare and bag buttons too. Off, they stay on screen and keep following the guide's steps. Hiding Polestar hides them either way."],
 		search = "hide with guide, guide hidden, window closed, keep buttons, action buttons, target button, quest item, rare button, show, hide" },
 	-- How they look (size, layout, text, opacity...) is the Buttons page's (QoL/ButtonsOptions.lua).
