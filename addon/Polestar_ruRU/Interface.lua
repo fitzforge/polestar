@@ -3343,9 +3343,7 @@ L["Adds the target as a TomTom waypoint when TomTom is loaded."] = "Добавл
 L["Use TomTom's arrow"] = "Стрелка TomTom"
 L["Hides Polestar's arrow in favour of TomTom's, except on the way to another continent, where TomTom's arrow cannot point."] = "Скрывает стрелку Polestar в пользу стрелки TomTom, кроме пути на другой континент: туда стрелка TomTom указать не может."
 L["Automation"] = "Автоматизация"
-L["Accept guide quests"] = "Принимать задания гайда"
 L["Only quests in the next steps of your open guides. Hold Shift to skip."] = "Только задания из ближайших шагов открытых гайдов. Shift — пропустить."
-L["Turn in guide quests"] = "Сдавать задания гайда"
 L["Never picks between rewards. Hold Shift to skip."] = "Никогда не выбирает награду. Shift — пропустить."
 L["Warn about missable quests"] = "Предупреждать о пропускаемых заданиях"
 L["Before you take a quest that closes another for good, says which in chat and leaves the accept to you."] = "Перед заданием, которое навсегда закроет другое, пишет в чат какое и оставляет принятие вам."
@@ -5708,12 +5706,12 @@ L["Quick settings"] = "Быстрые настройки"
 L["Open tabs (%d)"] = "Открытые вкладки (%d)"
 
 -- UI/QuickSettings.lua
-L["Auto-accept"] = "Автопринятие"
 L["Accepts the guide's quests when you talk to their givers."] = "Принимает задания гайда, когда вы говорите с дающими их NPC."
-L["Auto turn-in"] = "Автосдача"
 L["Hands in the guide's quests when you talk to their NPCs."] = "Сдает задания гайда, когда вы говорите с их NPC."
 L["The way to the goal on the world map and the minimap."] = "Путь к цели на карте мира и мини-карте."
 L["All settings…"] = "Все настройки…"
+-- L["Auto-accept quests"] = ""
+-- L["Auto turn-in quests"] = ""
 
 -- UI/OptionsLoader.lua
 L["Polestar's settings open when combat ends."] = "Настройки Polestar откроются после боя."
@@ -6896,3 +6894,7 @@ L["%s spawns on your map"] = "Места появления: %s — на кар�
 -- L["in kill order"] = "по порядку"
 -- L["loot it"] = "заберите"
 -- L["starts a quest"] = "начинает задание"
+-- L["Accept guide quests"] = "Принимать задания гайда"
+-- L["Turn in guide quests"] = "Сдавать задания гайда"
+-- L["Auto-accept"] = "Автопринятие"
+-- L["Auto turn-in"] = "Автосдача"
