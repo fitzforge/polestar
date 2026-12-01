@@ -11304,11 +11304,11 @@ do
 				{
 					title = "{npc:7807}",
 					note = "The robot sits in a small cave on the north side of {area:1105}, just north-west of the ruins. Escort it to the dock on the {area:1108}, where the boat to Feathermoon leaves; its reward waits with {npc:7406} in {area:35}, on the {zone:1425} guide's {area:35} stop.\nCareful: Three ambushes spawn during the escort, and the robot warns you before each one. The first is 3 yetis, just after the robot leaves the cave and climbs toward the road. The second is 3 gorillas, on the path that runs along the cliff. The third is about 4 gnolls, one of them a caster, where the route turns off toward the dock.",
-					when = { { k = "onquest", q = { 2766 } } },
+					when = { { k = "onquest", q = { 2766, 2767 } } },
 					goals = {
-						{ t = "turnin", quest = 2766, title = "Find OOX-22/FE!", npc = 7807, npcName = "Homing Robot OOX-22/FE", map = 1444, x = 53.29, y = 55.78, z = 62.2, optional = true },
-						{ t = "accept", quest = 2767, title = "Rescue OOX-22/FE!", npc = 7807, npcName = "Homing Robot OOX-22/FE", minLevel = 40, qlvl = 45, pre = { 2766 }, preTitles = { [2766] = "Find OOX-22/FE!" }, map = 1444, x = 53.29, y = 55.78, z = 62.2, optional = true, escort = true },
-						{ t = "complete", quest = 2767, title = "Rescue OOX-22/FE!", optional = true, escort = true, objs = { { text = "Escort OOX-22/FE to the dock along the Forgotten Coast", count = 1 } }, carriedTo = "forever/alliance/40-50/05-the-hinterlands" },
+						{ t = "turnin", quest = 2766, title = "Find OOX-22/FE!", npc = 7807, npcName = "Homing Robot OOX-22/FE", map = 1444, x = 53.29, y = 55.78, z = 62.2 },
+						{ t = "accept", quest = 2767, title = "Rescue OOX-22/FE!", npc = 7807, npcName = "Homing Robot OOX-22/FE", minLevel = 40, qlvl = 45, pre = { 2766 }, preTitles = { [2766] = "Find OOX-22/FE!" }, map = 1444, x = 53.29, y = 55.78, z = 62.2, escort = true },
+						{ t = "complete", quest = 2767, title = "Rescue OOX-22/FE!", escort = true, objs = { { text = "Escort OOX-22/FE to the dock along the Forgotten Coast", count = 1 } }, carriedTo = "forever/alliance/40-50/05-the-hinterlands" },
 					},
 				},
 				{
@@ -11517,7 +11517,7 @@ do
 					title = "{npc:7882}",
 					when = { { k = "onquest", q = { 2876 } } },
 					goals = {
-						{ t = "turnin", quest = 2876, title = "Ship Schedules", npc = 7882, npcName = "Security Chief Bilgewhizzle", map = 1446, x = 66.98, y = 23.85, z = 8.1, optional = true, note = "{npc:7882}, inside" },
+						{ t = "turnin", quest = 2876, title = "Ship Schedules", npc = 7882, npcName = "Security Chief Bilgewhizzle", map = 1446, x = 66.98, y = 23.85, z = 8.1, note = "{npc:7882}, inside" },
 					},
 				},
 				{
@@ -11871,11 +11871,11 @@ do
 				{
 					title = "OOX-09/HL",
 					note = "The robot sits at the head of the river west of {area:351}. Escort it east to the shore beyond the {area:307}, then ride back west for {area:348}; its reward waits with {npc:7406} in {area:35}, later in this guide.\nCareful: Two ambushes spawn during the escort: first three wildkin owlbeasts, then three trolls. Before each, the robot halts and announces it senses danger. Oozes, stealthed wolves and a large turtle along the path can join fights, and they respawn even if cleared beforehand.",
-					when = { { k = "onquest", q = { 485 } } },
+					when = { { k = "onquest", q = { 485, 836 } } },
 					goals = {
-						{ t = "turnin", quest = 485, title = "Find OOX-09/HL!", npc = 7806, npcName = "Homing Robot OOX-09/HL", map = 1425, x = 49.32, y = 37.67, z = 116.5, optional = true },
-						{ t = "accept", quest = 836, title = "Rescue OOX-09/HL!", npc = 7806, npcName = "Homing Robot OOX-09/HL", minLevel = 43, qlvl = 48, pre = { 485 }, preTitles = { [485] = "Find OOX-09/HL!" }, map = 1425, x = 49.32, y = 37.67, z = 116.5, optional = true, escort = true },
-						{ t = "complete", quest = 836, title = "Rescue OOX-09/HL!", optional = true, escort = true, objs = { { text = "Escort OOX-09/HL to the shoreline beyond Overlook Cliff", count = 1 } } },
+						{ t = "turnin", quest = 485, title = "Find OOX-09/HL!", npc = 7806, npcName = "Homing Robot OOX-09/HL", map = 1425, x = 49.32, y = 37.67, z = 116.5 },
+						{ t = "accept", quest = 836, title = "Rescue OOX-09/HL!", npc = 7806, npcName = "Homing Robot OOX-09/HL", minLevel = 43, qlvl = 48, pre = { 485 }, preTitles = { [485] = "Find OOX-09/HL!" }, map = 1425, x = 49.32, y = 37.67, z = 116.5, escort = true },
+						{ t = "complete", quest = 836, title = "Rescue OOX-09/HL!", escort = true, objs = { { text = "Escort OOX-09/HL to the shoreline beyond Overlook Cliff", count = 1 } } },
 					},
 				},
 				{
@@ -11969,7 +11969,7 @@ do
 					note = "Only if you escorted the {zone:1444} robot: its reward waits with {npc:7406} here in {area:35}.",
 					when = { { k = "complete", q = 2767 } },
 					goals = {
-						{ t = "turnin", quest = 2767, title = "Rescue OOX-22/FE!", npc = 7406, npcName = "Oglethorpe Obnoticus", map = 1434, x = 28.3, y = 76.28, z = 22.8, optional = true },
+						{ t = "turnin", quest = 2767, title = "Rescue OOX-22/FE!", npc = 7406, npcName = "Oglethorpe Obnoticus", map = 1434, x = 28.3, y = 76.28, z = 22.8 },
 					},
 				},
 				{
@@ -11977,7 +11977,7 @@ do
 					note = "Only if you escorted the {zone:1425} robot: {npc:7406} has its reward too.",
 					when = { { k = "complete", q = 836 } },
 					goals = {
-						{ t = "turnin", quest = 836, title = "Rescue OOX-09/HL!", npc = 7406, npcName = "Oglethorpe Obnoticus", map = 1434, x = 28.3, y = 76.28, z = 22.8, optional = true },
+						{ t = "turnin", quest = 836, title = "Rescue OOX-09/HL!", npc = 7406, npcName = "Oglethorpe Obnoticus", map = 1434, x = 28.3, y = 76.28, z = 22.8 },
 					},
 				},
 				{
