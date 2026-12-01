@@ -52,9 +52,12 @@ local UI_SEP = "  \194\183  "
 ---------------------------------------------------------------------------
 
 -- Text as it reads: the client's colour and texture codes out, escaped
--- pipes kept.
+-- pipes kept. A coin icon (ns.CoinSymbols) becomes its letter, so an amount
+-- keeps its units.
+local COIN_LETTER = { Gold = "g", Silver = "s", Copper = "c" }
 local function plain(s)
 	s = tostring(s or ""):gsub("||", "\1")
+	s = s:gsub("|TInterface\\MoneyFrame\\UI%-(%a+)Icon[^|]*|t", COIN_LETTER)
 	s = s:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("|T.-|t", "")
 	return (s:gsub("\1", "||"))
 end
