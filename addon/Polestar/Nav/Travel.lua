@@ -115,6 +115,9 @@ local BIND_MATCH = 60
 local REPLAN_AFTER, REPLAN_MOVED = 30, 50 -- seconds, yards: moved this far since a plan this old, plan again
 local LEARN_FP = 60          -- yards: a flight path learned this close to a flight master is that one
 Travel.LEARN_FP = LEARN_FP -- the planner's copy (planBody is at Lua 5.1's upvalue limit)
+-- yards: a flight master this close to the target is the target's own, the one a trip there lands at. A flight away
+-- from it never leaves it behind for that target (#5001): flying back to it is no going round in circles.
+Travel.TARGET_FP = 300
 -- The near walk over a zone border the crossing data closes (Nav.PlanRoute's p.nearWalk, #1543): a target within
 -- CROSS straight yards (Walk.lua's MEASURE_NEAR: so near, no walk is measured) is walked to straight once the walking
 -- engine has found that walk at most SLACK x the straight yards + PAD long, or longer but within the hold all the way
@@ -481,8 +484,9 @@ end
 --         behind = { [nodeID] = true }, cross = { [crossing end] = true } }: left out for this target (skipped
 --         legs; behind: flight masters flown from that the trip has left behind (Travel.Behind), left out
 --         except while the start stands within LEARN_FP yards of one: back there, flying from it is no
---         going back (#4227); a skipped crossing end lets a start nearer the partner than the ends
---         are to each other walk straight to the partner),
+--         going back (#4227), and except the one within TARGET_FP yards of the target (#5001); a skipped
+--         crossing end lets a start nearer the partner than the ends are to each other walk straight to the
+--         partner),
 --       teleports = { { spell, name, to = point, cast, ready, bind, length }, ... } or nil
 --         (`bind`: lands at `hearth`, weighed as the Hearthstone is),
 --       items = { [itemID] = true } or nil: the items portals ask for that the player carries (a portal
@@ -923,8 +927,9 @@ local function planBody(p, S)
 	local skip, maybe, seen, level = p.skip, p.maybe, p.seen, p.level
 	for _, node in ipairs((walkOnly or p.noFlights) and {} or taxiList) do
 		if skip and (skip.taxi[node.id] or (skip.behind and skip.behind[node.id]
-			and yards(p.c, p.wx, p.wy, node.c, node.wx, node.wy) > Travel.LEARN_FP)) then
-			-- skipped, or left behind and the start is not back at it: never flown from or through
+			and yards(p.c, p.wx, p.wy, node.c, node.wx, node.wy) > Travel.LEARN_FP
+			and yards(tg.c, tg.wx, tg.wy, node.c, node.wx, node.wy) > Travel.TARGET_FP)) then
+			-- skipped, or left behind, the start not back at it and the target not by it: never flown from or through
 		elseif not allowed(node.faction, faction, node.class) then
 			-- the other faction's, or another class's
 		elseif known[node.id] or node.class then
@@ -4087,7 +4092,9 @@ end
 -- flight master left behind counts again once the player is back at it: landed there (Travel.Landed, and with it
 -- every flight master the trip left behind, #4651), or standing within LEARN_FP yards of it (planBody: from there,
 -- flying from it goes nowhere it has been). From Southshore a flight to Menethil Harbor and back left Southshore out,
--- and the route rode round into the Hinterlands instead of flying to Aerie Peak (#4227).
+-- and the route rode round into the Hinterlands instead of flying to Aerie Peak (#4227). The flight master by the
+-- target (within TARGET_FP yards of it) is never left out: after a flight away from Brackenwall Village, the route to
+-- a quest giver there rode from Freewind Post through the Barrens instead of flying back (#5001).
 -- (Fields, not locals: the file's main chunk keeps clear of Lua 5.1's 200.)
 function Travel.Behind(node, transport)
 	local target = Nav.GetTarget()
