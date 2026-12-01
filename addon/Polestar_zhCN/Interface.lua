@@ -5902,8 +5902,11 @@ L["New settings in this group"] = "此组中的新设置"
 L["Most used"] = "常用设置"
 
 -- Core/Names.lua
-L["area: The Drowned City"] = "沉没之城"
-L["area: Alcaz Prison"] = "奥卡兹监狱"
+L["dungeon: The Drowned City"] = "沉没之城"
+L["dungeon: Blackmaw Hold"] = "黑喉要塞"
+L["dungeon: Alcaz Prison"] = "奥卡兹监狱"
+L["dungeon: The Shaper's Terrace"] = "塑造者之台"
+L["dungeon: Krol'dok Stronghold"] = "克罗多克要塞"
 
 -- Core/Locale.lua
 L["Language: %s. Change it with /polestar language <name>, one of: %s."] = "语言：%s。用 /polestar language <名称> 更改，可选：%s。"
