@@ -1,6 +1,6 @@
 ---
 section: players
 ---
-- Lookup: the Zul'Farrak pick-up step for Undamaged Venom Sac now says the sac
-  has a 30-minute timer, so you take it straight to Apothecary Lydon (thanks
+- Lookup: a quest whose item leaves your bags after a while says how long it
+  lasts, such as the Undamaged Venom Sac's 30 minutes (thanks
   LaboredGuineaPig, #4691).

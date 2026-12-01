@@ -1263,19 +1263,6 @@
 				}
 			],
 			"note": "Mother's Milk (4866): the quest's own text sends the player, once Mother Smolderweb has poisoned them in Blackrock Spire, back to Ragged John (9563) to be milked; our mechanics notes say the poison must still be on at Ragged John and that it webs the player in place when it ends. So after the run the hand-in guide leads to him first: before, an Alliance player was sent to Kargath and Helendis Riverhorn first."
-		},
-		"2934": {
-			"steps": [
-				{
-					"n": 1,
-					"action": "turn-in",
-					"target": { "type": "npc", "id": 2216 },
-					"item": 9322,
-					"fact": "The Undamaged Venom Sac has a 30-minute timer and leaves your bags when it runs out, so go straight to Apothecary Lydon in Tarren Mill with it after you loot it.",
-					"confidence": "high"
-				}
-			],
-			"note": "Undamaged Venom Sac (2934): the client's item table (ItemSparse, build 1.60.1.70959) gives the Undamaged Venom Sac (9322) a DurationInInventory of 1800 seconds, which our item data carries as its duration; the quest takes it in at Apothecary Lydon (2216) at Tarren Mill. The Zul'Farrak pick-up list said only to turn it in, so a player who looted it and then went off on other errands lost it (#4691, LaboredGuineaPig: only 30 minutes to turn in). I have not checked in game whether the clock keeps running while the player is logged out."
 		}
 	}
 }
