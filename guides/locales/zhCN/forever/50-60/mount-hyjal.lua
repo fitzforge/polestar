@@ -96,7 +96,7 @@ return {
 	-- Step 15: Ketharas's shrine
 	-- {npc:256222} Ketharas
 	["{npc:256222}'s shrine"] = "{npc:256222}的神龛",
-	["The shrine is a pair of standing stones west of the Hermit's Abode."] = "",
+	["The shrine is a pair of standing stones west of the Hermit's Abode."] = "神龛就在隐士的洞穴西边，由两块立石组成。",
 
 	-- Step 17: The ancients' outpost
 	-- {npc:248366} Fraxinus
@@ -152,7 +152,7 @@ return {
 	-- Step 33: The bone pile
 	["The bone pile"] = "骨堆",
 	-- {npc:264306} Awakened Fel Ash Slime
-	["Handing the quest in at the pile wakes the {npc:264306}, a level 58 elite that hits hard."] = "",
+	["Handing the quest in at the pile wakes the {npc:264306}, a level 58 elite that hits hard."] = "在骨堆交任务时会唤醒{npc:264306}。它是58级精英，伤害很高。",
 
 	-- Step 34: Amalgamated Marrow
 	-- {npc:264306} Awakened Fel Ash Slime
@@ -270,7 +270,7 @@ return {
 
 	-- Step 59: Fenwick's survival pack
 	["Fenwick's survival pack"] = "芬维克的飞行员生存工具包",
-	["His pack fell just north of the tree. Its safety lock takes half a minute to discharge between the two hand-ins."] = "",
+	["His pack fell just north of the tree. Its safety lock takes half a minute to discharge between the two hand-ins."] = "他的行囊掉在树北边不远处。交完第一次任务后等半分钟，让安全锁放电，再交第二次。",
 
 	-- Step 60: Brerufa
 	-- {npc:256978} Brerufa
@@ -404,7 +404,7 @@ return {
 
 	-- Step 90: The overlook
 	["The overlook"] = "观景处",
-	["The veteran's spirit appears only once the scabbard is used."] = "",
+	["The veteran's spirit appears only once the scabbard is used."] = "使用剑鞘后，老兵的灵魂才会出现。",
 
 	-- Step 91: Shalla'kal and Galvinquam Leafsyre
 	-- {npc:255683} Shalla'kal · {npc:267109} Galvinquam Leafsyre
@@ -577,7 +577,7 @@ return {
 	-- Step 131: Bethra'zel the Feeble
 	-- {npc:263394} Bethra'zel the Feeble · {npc:252457} Mazzogore · {npc:267439} Doomguard Xarkul · {area:16866} Dae'gun
 	-- plural, as words: Legion Hulks = {npc:249238} Legion Hulk
-	["{npc:263394} and {npc:252457} are level 60 elites until {npc:263394} is drained. {npc:267439}, a level 61 elite, patrols this corner of {area:16866}.\nLegion Hulks (level 60 rare elites) roam {area:16866}'s camps."] = "",
+	["{npc:263394} and {npc:252457} are level 60 elites until {npc:263394} is drained. {npc:267439}, a level 61 elite, patrols this corner of {area:16866}.\nLegion Hulks (level 60 rare elites) roam {area:16866}'s camps."] = "在抽干{npc:263394}的力量前，{npc:263394}和{npc:252457}都是60级精英。{npc:267439}（61级精英）会在{area:16866}这一带巡逻。\n{area:16866}的营地里还有60级稀有精英军团巨兽游荡。",
 
 	-- Step 132: Maerion Thaelemaches
 	-- {npc:267097} Maerion Thaelemaches · {area:16866} Dae'gun · {npc:263394} Bethra'zel the Feeble · {npc:267439} Doomguard Xarkul
@@ -679,7 +679,7 @@ return {
 	["The Blackthorne camps"] = "黑棘营地",
 	-- {npc:260674} Ve'han Talongrasp · {npc:40833} Tiala Whitemane
 	-- was: ["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\nUse {npc:40833}'s staff on a Pact member to strip its ward, then kill it, ten times: pick Cultists and Adepts, whom Thisalee wants dead too. The Cultists carry the kris and the Adepts the staff; the thorn seeds lie in the woods there, and the hippogryphs and chimaeras roam the slopes all around. Not finished in our recordings yet: if something here is off, tell us."] = "黑棘邪教徒在永恒之巅东北的山坡上扎营（60级，混有精英 Blackthorne Outrunner、Blackthorne Priest 和一名黑棘信使，拉怪时小心）。首领{npc:260674}（60级精英）就在怪群中，绕开他。甘苏罗克（61级精英奇美拉）也会在营地北边的山脊上巡逻。\n用{npc:40833}的山岳法杖驱散一名黑棘契约成员的结界，再将其击杀，共做10次。选黑棘邪教徒或黑棘专家，希萨莉也要你击杀这两种怪。黑棘邪教徒身上有邪恶仪式克里斯匕首，黑棘专家身上有法杖。荆棘种子在附近林子里，角鹰兽和奇美拉在四周山坡上游荡。我们的路线记录还没完成这段，如有出入请告诉我们。"
-	["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\n{npc:40833}'s staff strips a Pact member's ward, and Cultists and Adepts count for Thisalee too. The Cultists carry the kris and the Adepts the staff; the thorn seeds lie in the woods there, and the hippogryphs and chimaeras roam the slopes all around. Not finished in our recordings yet: if something here is off, tell us."] = "",
+	["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\n{npc:40833}'s staff strips a Pact member's ward, and Cultists and Adepts count for Thisalee too. The Cultists carry the kris and the Adepts the staff; the thorn seeds lie in the woods there, and the hippogryphs and chimaeras roam the slopes all around. Not finished in our recordings yet: if something here is off, tell us."] = "黑棘邪教徒在永恒之巅东北的山坡上扎营。邪教徒是60级，营地里还有精英 Blackthorne Outrunner、Blackthorne Priest 和黑棘信使，引怪时要小心。首领{npc:260674}（60级精英）就在怪群里，绕开他。甘苏罗克是61级精英奇美拉，在营地北面的山脊游荡。\n用{npc:40833}的法杖可解除契约成员的护盾。黑棘邪教徒和黑棘专家也计入希萨莉的任务进度。邪教徒掉落匕首，专家掉落法杖；荆棘种子在附近树林里，角鹰兽和奇美拉在周围山坡上游荡。这一段的路线记录还在补充，发现问题请反馈。",
 
 	-- Step 159: The Blackthorne camps
 	-- {npc:260674} Ve'han Talongrasp
