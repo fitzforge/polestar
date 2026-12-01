@@ -329,6 +329,27 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 	end
 
+	-- A link of the empty page, centred at y: one line hugging its text, or
+	-- wrapped to cw when its text is wider (#4835: "1 quest in your log
+	-- carries on to a later guide" in a narrow window). -> its height
+	local function placeLink(link, y, cw)
+		local l = link.Label
+		l:SetWidth(0)
+		local w = l:GetStringWidth()
+		local wraps = w > cw
+		l:SetWordWrap(wraps)
+		if wraps then
+			l:SetWidth(cw)
+			l:SetJustifyH("CENTER")
+			link:SetSize(cw, max(20, math.ceil(l:GetStringHeight())))
+		else
+			link:SetSize(floor(w + 0.5), 20)
+		end
+		link:ClearAllPoints()
+		link:SetPoint("TOP", empty, "TOP", 0, y)
+		return link:GetHeight()
+	end
+
 	local function layoutEmpty(width)
 		local cw = width - PAD * 4
 		local y = -26
@@ -343,20 +364,13 @@ ns.UI.GuideFrame.Part(function(GF)
 		empty.Text:ClearAllPoints()
 		empty.Text:SetPoint("TOP", empty, "TOP", 0, y)
 		y = y - empty.Text:GetStringHeight() - 18
-		-- A finished guide's quest lines (GF.EndQuestLines), 20px each, under the text.
+		-- A finished guide's quest lines (GF.EndQuestLines), 20px each (more
+		-- when one wraps), under the text.
 		local lines = empty.Carried:IsShown() or empty.Stray:IsShown()
 		if lines then
 			y = y + 10
-			if empty.Carried:IsShown() then
-				empty.Carried:ClearAllPoints()
-				empty.Carried:SetPoint("TOP", empty, "TOP", 0, y)
-				y = y - 20 - 2
-			end
-			if empty.Stray:IsShown() then
-				empty.Stray:ClearAllPoints()
-				empty.Stray:SetPoint("TOP", empty, "TOP", 0, y)
-				y = y - 20 - 2
-			end
+			if empty.Carried:IsShown() then y = y - placeLink(empty.Carried, y, cw) - 2 end
+			if empty.Stray:IsShown() then y = y - placeLink(empty.Stray, y, cw) - 2 end
 			y = y - 10
 		end
 		-- What the guide's conditions left out (GF.EndQuestLines), wrapped to the card.
@@ -387,24 +401,12 @@ ns.UI.GuideFrame.Part(function(GF)
 			y = y - empty.Secondary:GetHeight()
 		end
 		local skips = pn and pn.skips()
-		if skips and skips:IsShown() then
-			skips:ClearAllPoints()
-			skips:SetPoint("TOP", empty, "TOP", 0, y)
-			y = y - 20
-		end
+		if skips and skips:IsShown() then y = y - placeLink(skips, y, cw) end
 		local other = pn and pn.other()
-		if other and other:IsShown() then
-			other:ClearAllPoints()
-			other:SetPoint("TOP", empty, "TOP", 0, y)
-			y = y - 20
-		end
+		if other and other:IsShown() then y = y - placeLink(other, y, cw) end
 		-- "Or follow your own quests: Free mode" (Lookup/Free.lua), last.
 		local free = rawget(empty, "FreeLink")
-		if free and free:IsShown() then
-			empty.FreeLink:ClearAllPoints()
-			empty.FreeLink:SetPoint("TOP", empty, "TOP", 0, y - 10)
-			y = y - 10 - 20
-		end
+		if free and free:IsShown() then y = y - 10 - placeLink(free, y - 10, cw) end
 		y = y - 24
 		empty:SetHeight(-y)
 		return -y
