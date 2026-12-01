@@ -11,7 +11,7 @@ use crate::maps::Frame;
 use crate::objectives::parse_count;
 use crate::place::NODE_SAME_YD;
 use crate::questie::{drop_rate, table_rates, Questie};
-use crate::spawns::{city, continent, points_of, reduce_spawns, spawn_record, Reduced, SpawnOptions, P, SAME_SPAWN_YARDS};
+use crate::spawns::{continent, points_of, reduce_spawns, spawn_record, Reduced, SpawnOptions, P, SAME_SPAWN_YARDS};
 
 pub const SOURCE: &str = "questie-forever";
 const NPC_FLAG_ROLES: [(f64, &str); 12] = [
@@ -234,11 +234,13 @@ fn object_record(r: &Obj, spawns: V, templates: &IndexMap<i64, f64>, questie_mai
 }
 
 /// Whether pfQuest's copy of a QuestieDB spawn on map `pf` stays out beside QuestieDB's on map `q`:
-/// one is a city's map and the other a zone's (QuestieDB places a spawn by the area it is in, and a
-/// city's rectangle reaches past its walls), or `pf` is a continent's. A copy on a zone's or a
-/// city's map joins QuestieDB's continent point (the build then drops that, spawns::drop_map_copies).
+/// always unless `q` is a continent's map and `pf` is not. QuestieDB places a spawn by the area it
+/// stands in; a city's or a zone's rectangle reaches past its borders, so a copy on another city's
+/// or zone's map names the wrong one (#2875: the Ancient Egg, in The Hinterlands, also listed under
+/// Arathi Highlands). A copy on a zone's or a city's map joins QuestieDB's continent point (the build
+/// then drops that, spawns::drop_map_copies).
 fn copy_left_out(pf: Option<&Frame>, q: Option<&Frame>) -> bool {
-	continent(pf) || (!continent(q) && city(pf) != city(q))
+	continent(pf) || !continent(q)
 }
 
 /// QuestieDB's spawns plus pfQuest's copies of them on maps QuestieDB does not list (pfQuest lists a
