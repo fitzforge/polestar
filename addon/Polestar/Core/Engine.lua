@@ -21017,9 +21017,28 @@ end
 -- landing (control comes back after a flight); and a level-up, past which a
 -- class trainer may be outgrown (#2477) and a farm spot's mobs fit otherwise.
 -- On a taxi the zones flown over re-pick nothing (nobody can act on a pick in
--- the air): landing does, for every tab.
+-- the air): landing does, for every tab. A subzone or indoor change on the
+-- map of the last re-pick, within Own.CONTEXT_MOVED yards of where it was
+-- made, re-picks nothing either: a doorway or a building's stairs send both
+-- events with each step in or out (#5019). Either way the evaluation runs:
+-- a goal that completes on entering a place still completes on the event.
+Own.CONTEXT_MOVED = 50
+Own.contextAt = nil -- { map, c, x, y }: where the last zone change re-picked
+function Own.sameContext(event)
+	if event ~= "ZONE_CHANGED" and event ~= "ZONE_CHANGED_INDOORS" then return false end
+	local at, C = Own.contextAt, Compat()
+	if not at or C.GetPlayerMapPosition() ~= at.map then return false end
+	local c, x, y = C.GetPlayerWorldPosition()
+	return c ~= nil and c == at.c and ((x - at.x) ^ 2 + (y - at.y) ^ 2) ^ 0.5 < Own.CONTEXT_MOVED
+end
 function Own.onContextEvent(event)
-	if not (event and event:find("^ZONE_CHANGED") and Compat().IsOnTaxi()) then contextGen = contextGen + 1 end
+	if not (event and event:find("^ZONE_CHANGED") and Compat().IsOnTaxi()) and not Own.sameContext(event) then
+		contextGen = contextGen + 1
+		local C = Compat()
+		local map = C.GetPlayerMapPosition()
+		local c, x, y = C.GetPlayerWorldPosition()
+		Own.contextAt = map and c and { map = map, c = c, x = x, y = y } or nil
+	end
 	requestUpdate()
 end
 for _, event in ipairs({ "ZONE_CHANGED", "ZONE_CHANGED_INDOORS", "ZONE_CHANGED_NEW_AREA", "PLAYER_CONTROL_GAINED", "PLAYER_LEVEL_UP" }) do

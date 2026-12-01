@@ -3095,7 +3095,10 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   for 0 to -4, 2.0 below that, 2.5 for grey, scaled by `min(1, spawns / 8)`
   (missing `rate` = 1, missing `spawns` = 8): mobs at or below the player
   farm faster, then the denser camps and better rates, then the nearer. The
-  pick is made again on zone changes and level-ups (`Own.onContextEvent`). A
+  pick is made again on zone changes and level-ups (`Own.onContextEvent`); a
+  subzone or indoor change on the same map within 50 yd of where the last one
+  re-picked does not (a doorway's events, #5019), though the step is still
+  evaluated on it. A
   goal with a usable spot always has a target; the view carries the chosen
   spot's `map`, `x`, `y`, `f`, `npcName`, `lvl` and `alternatives`, and, for
   an open goal with items still missing, `farm` (`Own.farmView`): `kills`
@@ -6320,7 +6323,10 @@ Hearthstone coming off cooldown, binding, the flight map opening, a flight
 path learned (`UI_INFO_MESSAGE` `ERR_NEWTAXIPATH`: the flight master within
 60 yd is marked known), and, with crossing data, on arriving at a crossing or
 chain waypoint and on moving more than 50 yd from where a plan at least 30 s
-old was made (checked at most once a second). A plan made again for a zone or
+old was made (checked at most once a second). A subzone or indoor change on
+the map the plan was made on, within 50 yd of where it was made, plans nothing
+(`Travel.SameSpot`: a doorway or a building's stairs send both events with each
+step in or out, #5019). A plan made again for a zone or
 subzone change or for walking on keeps the live route while its current leg is
 a walk the player follows (not a crossing's own walk; within 25 yd of the
 arrow's path to it and 50 yd or more from its end) unless the fresh plan goes

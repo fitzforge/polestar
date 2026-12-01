@@ -113,9 +113,10 @@ fn zones_flown_over_rank_nothing_landing_in_another_zone_ranks_from_the_landing_
 		out.flying = { zone(51.5, 30, "Far Watch Post"), zone(51.5, 24, "The Dry Hills") }
 		out.landed = land(51.5, 30.4, "The Crossroads")
 		out.pickLanded = pick(step, gi)
-		-- A fresh ranking from the same spot: a subzone change on foot ranks again.
+		-- A fresh ranking from a spot 60 yd on: a subzone change on foot ranks again (within 50 yd of where the last one
+		-- ranked, a doorway's, it does not: #5019).
 		stub.advance(10)
-		out.onFoot = zone(51.6, 30.4, "The Crossroads")
+		out.onFoot = zone(52.1, 30.4, "The Crossroads")
 		out.pickFresh = pick(step, gi)
 		emit(out)
 		"#,

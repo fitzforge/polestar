@@ -2911,7 +2911,7 @@ function Travel.Replan()
 		-- (floorless too: the fresh plan made without the player's floor is not the one kept, and planning once more
 		-- with the floor would take it after all.)
 		legs, ci, boarded, progressYards, legSince, remeasureOwed, floorless = old, oldCi, oldBoarded, oldProgress, oldSince, oldOwed, oldFloorless
-		if pc then planAt, planC, planX, planY = GetTime(), pc, px, py end
+		if pc then planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py) end
 		return
 	end
 	-- The same way as the live route (a zone or a building crossed on the way): the live route stays and takes the
@@ -2920,7 +2920,7 @@ function Travel.Replan()
 	if soft and Travel.KeepSame(old, oldCi, legs, target) then
 		local fresh = legs
 		legs, ci, boarded, progressYards, legSince, remeasureOwed, floorless = old, oldCi, oldBoarded, oldProgress, oldSince, oldOwed, oldFloorless
-		if pc then planAt, planC, planX, planY = GetTime(), pc, px, py end
+		if pc then planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py) end
 		if Travel.TakePrices(fresh) then
 			Travel.version = Travel.version + 1
 			ns.Fire("ROUTE_CHANGED", legs)
@@ -2928,7 +2928,7 @@ function Travel.Replan()
 		return
 	end
 	legsFor = target
-	if pc then planAt, planC, planX, planY = GetTime(), pc, px, py end
+	if pc then planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py) end
 	pricePaths()
 	Travel.version = Travel.version + 1
 	if old or legs then ns.Fire("ROUTE_CHANGED", legs) end
@@ -4576,7 +4576,7 @@ function Travel.Remeasured()
 		return false
 	else
 		legs, ci, boarded, progressYards, legSince = fresh, 1, false, nil, GetTime()
-		planAt, planC, planX, planY = GetTime(), pc, px, py
+		planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py)
 		legsFor = target
 		pricePaths()
 	end
@@ -4705,7 +4705,27 @@ local function onInfoMessage(_, _, message)
 	Travel.LearnAt(pc, px, py)
 end
 
-local function onZone()
+-- A subzone or indoor change in the zone the route was planned from (Travel.Spot), within REPLAN_MOVED of where it was planned: a
+-- doorway or a building's stairs, where both events come with each step in or out (#5019: Southshore's Town Hall,
+-- the whole journey to Silverpine planned twice a step). The route stands; walking on past REPLAN_MOVED, another map
+-- or any other reason to plan (Travel:Refresh) plans as before.
+-- The player's zone as a plan starts from it there: the map the client puts them on (playerMap) and the walking maps'
+-- zone at the spot (Nav.danger.ZoneAt); a change in either is a change of where the plan starts (#1359).
+function Travel.Spot(pc, px, py)
+	local D = Nav.danger
+	local at = pc and D and D.ZoneAt and D.ZoneAt(pc, px, py)
+	return tostring(playerMap()) .. ":" .. tostring(at)
+end
+function Travel.SameSpot(event)
+	if event ~= "ZONE_CHANGED" and event ~= "ZONE_CHANGED_INDOORS" then return false end
+	if not (legs and planC and Travel.planSpot) then return false end
+	local C = ns.Compat
+	local pc, px, py
+	if C and C.GetPlayerWorldPosition then pc, px, py = C.GetPlayerWorldPosition() end
+	return pc ~= nil and yards(pc, px, py, planC, planX, planY) < REPLAN_MOVED and Travel.Spot(pc, px, py) == Travel.planSpot
+end
+
+local function onZone(event)
 	if riding() then return end
 	-- A subzone change on a lift ride (the ride leg current, the player within LIFT_LEAVE of its boarding landing) is the
 	-- ride itself. Planned again there, with no height from the client the walk started on the boarding floor, a few
@@ -4719,7 +4739,7 @@ local function onZone()
 			return
 		end
 	end
-	if not dirty then dirty = "zone" end
+	if not dirty and not Travel.SameSpot(event) then dirty = "zone" end
 	Travel:Refresh()
 end
 
