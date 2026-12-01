@@ -9845,14 +9845,17 @@ with); its section, tab and page; its help. Words are folded (lower case,
 Latin accents dropped, Cyrillic capitals lowered, a few American spellings
 read as the labels' British ones), and each two neighbours are also kept
 joined ("auto loot" gives "autoloot"). A query word matches a word whole,
-as its start, a typo off (optimal string alignment distance 1 for 4-7
-letters, 2 for 8 or more; not against help) or inside it (4 bytes or more,
-so "lag" is not found in "flag"; a query word still holding non-ASCII text
-after folding, such as one Chinese, Korean or Cyrillic letter, has no floor;
-a query word that some control has whole or as a word's start, or through its
-stem or synonyms, leaves out the controls that hold it only inside a word, so
-"ping" never lists the settings that say "shopping", and with nothing better
-the inside matches stay, as they always do for a non-ASCII word); filler words
+as its start, a typo off (optimal string alignment distance 1 for 5-7
+letters, 2 for 8 or more; not against help; a word of 4 letters or fewer
+never matches as a typo: "ping" is not "pins", "loot" not "look") or inside
+it (4 bytes or more, so "lag" is not found in "flag"; a query word still
+holding non-ASCII text after folding, such as one Chinese, Korean or
+Cyrillic letter, has no floor). A typo or a match inside a word counts only
+for a query word that no control has whole, as a word's start or through
+its stem or synonyms: "ping" never lists the settings that say "pins",
+"shopping" or "sleeping", "tranparency" still finds the opacities, and a
+compound word still finds its parts; a non-ASCII word always keeps its
+inside matches, read as a word's start (Chinese writes no spaces). Filler words
 only add to a match, the others must each match something. The filler is
 what a question or a request carries, so a player can ask: "how do I hide
 the arrow?", "where is the arrow size", "why does it close quest windows",
@@ -9888,12 +9891,18 @@ is cut into words, the longest first (Simplified 在哪里 在哪儿 为什么 �
 怎么样 怎么办 怎么 怎样 如何 哪里 哪儿 在哪 为啥 什么 我的 可以 能否 请问 一下 吗
 呢 我 把; Traditional the same in its own characters). Punctuation outside
 ASCII (¿ ¡ « », curly quotes, dashes, the ellipsis, the CJK ？！，。、：；
-and brackets) is a space. A word that matches nothing of a control's own
-tries its **stem**, an English ending off ("accepting" accept, "stopping"
-stop, "repairing" repair, "windows" window, "closed" clos), as a whole word
-or a word's start at the word's own score, before its synonyms. Scores, highest first: the label's whole word 100 and start
+and brackets) is a space. A query word also tries its **stem**, an English
+ending off ("accepting" accept, "stopping" stop, "repairing" repair,
+"windows" window, "closed" clos), as a whole word or a word's start, as the
+word itself. How each word matches is its **tier**, and a result is as good
+as its worst word (`SCORE.TIER`): (a) the whole word, (b) a word's start,
+(c) a hint word's synonyms, (d) a typo, (e) inside a word. Results go by
+tier first: a lower tier never comes before a higher one, so "ping" lists
+Ping what they target and the two ping key bindings, nothing a letter off.
+Within a tier the scores decide, highest first: the label's whole word 100 and start
 80, the key 75/65, search terms and English label 70/60, section, tab and
-page 50/45, help 40/35, typos 30 to 20, inside a word 12 to 5; two query
+page 50/45, help 40/35, typos 30 to 20, inside a word 12 to 5; each word
+counts its best tier's best score. Two query
 words that are one joined pair of the control's (neighbours within one
 comma's part of its text) add up to 40. A filler word's match, and a pair
 with one in it, count a tenth: they tell settings apart, never outrank the
@@ -9905,7 +9914,8 @@ module's setting of the same label that the words asked about match alike
 die Textgröße?", finds Theme's Text size before a toast's or a tracker's. A control
 named whole, every word of its label or of one of its search terms of two
 words or more asked for (filler aside; whole or its start, or through a
-word's other forms or synonyms, never a typo: "slow" is not "Glow"), adds 50: "where is the xp
+word's stem; through its synonyms only for a result of the synonym tier or
+below; never a typo: "slow" is not "Glow"), adds 50: "where is the xp
 tracker" puts XP tracker before the tracker's other rows, "arrow" Show
 arrow before the rows that only hold the word. A question asking to switch something
 (off, enable, disable, toggle, stop, show, hide) adds 30 to a toggle, before
@@ -9913,18 +9923,20 @@ a slider or a choice that matches as well. "Hide" reads Show and Shown at
 its own weight (an on/off word is the toggle's own: "hide the arrow" asks
 for Show arrow, off), and "turn in" is the one word "turnin". Results keep
 their page and tab groups, the best first in each and the group with the
-best match first; a setting on two pages comes once, under the first. What
+best match first; a setting on two pages comes once, under the first. Results
+matching only inside a word are left out while any matches better, and the
+count says how many are listed. What
 a query word makes of each word is remembered while it is typed on
 (64 words at most). With no match the page says so and offers up to three
 labels nearest the query as links that search for them.
 
-A query word that matches nothing of a control's own tries its **synonyms**
+A query word whose own words a control lacks tries its **synonyms**
 (`SYNONYMS` in UI/Options.lua): groups of the words players hint with and the
 words settings use (bigger, size, scale, huge, tiny; colour, tint, hue;
 transparent, opacity, alpha, see-through; font, text, letters; move,
 position, drag, unlock, anchor; pin, marker, icon, numbered; border, edge,
 frame; background, backing, ground; ping, callout, signal; …), a whole word or a word's start of
-the control's (its help aside) at 60% of the score: "bigger pins" finds a pin
+the control's (its help aside) at 60% of the score, in the synonym tier: "bigger pins" finds a pin
 size. Each result has a chevron in its gutter: `O.Jump(control)` opens its
 page and tab, scrolls its row to 40px under the top and lights it a moment
 (`O.Flash`: the accent wash fades in, holds and fades out; shorter with
@@ -9932,16 +9944,20 @@ Reduce motion; nothing runs after).
 
 Typing in the box opens the **search's dropdown** under it
 (UI/SearchDropdown.lua, its rows from `O.Matches`); the page on screen stays
-until a pick. First the places the words name: a page, a tab or a section
-whose name holds every word that is not filler (whole, its start or a typo
-off), a name said whole first, three at most; a tab named as its page, a
-section named as its tab and a section of references (Essentials) are left
-out. Then the best settings across the groups in the search's own order,
-each as the setting that matched (an inline setting or a cog's, on its row,
+until a pick. The places the words name (a page, a tab or a section whose
+name holds every word that is not filler, whole, its start, or where the
+word allows one a typo off; three at most; a tab named as its page, a
+section named as its tab and a section of references, Essentials, left out)
+and the settings are scored alike and listed in one order: by tier, then by
+score, a place named whole adding the 50 a setting named whole gets, a place
+before a setting as good. A place leads only where its own name is the best
+match ("map pins" is the Map pins page first; "ping" names no place). While
+any row matches each word whole or at a word's start, the list shows those
+alone. Each setting is the one that matched (an inline setting or a cog's, on its row,
 when it matched better than the row's own: "how do I change the colour of
 the arrow" is Arrow colour on the arrow's Size row), once, eight rows in all, each its label over "Page · Tab", the words it matches
-lit (`O.MatchSpans`: the matcher's own test, word by word, two words run
-together and a hint word's synonyms; the label in textDim, those words in
+lit (`O.MatchSpans`: the matcher's own test, word by word, a typo or an
+inside match only where it counts, two words run together and a hint word's synonyms; the label in textDim, those words in
 text); then "See all N results". Up and Down light a row (round from either
 end) and Enter picks it, as a click does (`O.Go`: a setting through
 `O.Jump`, a page at the tab last shown, a tab, a section's card scrolled

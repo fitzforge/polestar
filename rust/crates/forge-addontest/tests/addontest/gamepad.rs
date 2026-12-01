@@ -415,7 +415,7 @@ fn the_settings_search_dropdown_holds_the_gamepad_while_open_a_opens_a_row_b_clo
 		stub.advance(0.3)
 		local box = PolestarOptions.Search
 		local function typed(q) box:SetFocus(); box:SetText(q); stub.RunScript(box, "OnTextChanged", true); stub.advance(0.1) end
-		typed("minimap icon")
+		typed("minimap")
 		local rows = UI.Options.Dropdown.Rows()
 		local r = { owner = G.owner == PolestarOptionsMatches, first = G.Focused(PolestarOptionsMatches) and G.Focused(PolestarOptionsMatches).psIndex }
 		stub.press("PADDDOWN")
@@ -424,7 +424,7 @@ fn the_settings_search_dropdown_holds_the_gamepad_while_open_a_opens_a_row_b_clo
 		local page = rows[r.down] and rows[r.down].where
 		stub.press("PAD1")
 		r.opened = { shown = PolestarOptionsMatches:IsShown(), owner = G.owner == PolestarOptions, page = UI.Options.page.name == (page or ""):match("^(.-)  \194\183  ") }
-		typed("minimap icon")
+		typed("minimap")
 		stub.press("PAD2")
 		r.back = { shown = PolestarOptionsMatches:IsShown(), owner = G.owner == PolestarOptions, window = PolestarOptions:IsShown() }
 		emit(r)

@@ -1717,7 +1717,8 @@ local function lit() for i, r in ipairs(D.Rows()) do if r.lit then return i end 
 
 // Typing in the search box opens a list right under it with the best settings as they type (Fitz, 0.3.8): each
 // row the setting's label, the words it matches lit, over where it lives (Page · Tab), at most eight in the search's
-// own score order, then "See all N results". The page on screen stays and the box keeps the keyboard.
+// own order (the best tier first, then the score), then "See all N results". The page on screen stays and the box
+// keeps the keyboard.
 #[test]
 fn typing_in_the_search_box_opens_a_dropdown_under_it_with_the_best_settings_in_score_order_while_the_page_stays() {
 	let out = run_mods(
@@ -1729,18 +1730,20 @@ fn typing_in_the_search_box_opens_a_dropdown_under_it_with_the_best_settings_in_
 		typed("minimap icon")
 		local list = PolestarOptionsMatches
 		local point, rel, relPoint = list:GetPoint(1)
-		-- The search's own results, the best first across their groups (one its section's on/off stops after an
-		-- equally good one that works), each as the setting that matched (an inline one on its row when it matched
-		-- better), once.
+		-- The search's own results, the best first across their groups (by tier, then score; one its section's on/off
+		-- stops after an equally good one that works), each as the setting that matched (an inline one on its row
+		-- when it matched better), once.
 		local groups, count = O.Search("minimap icon")
 		local flat = {}
 		for gi, g in ipairs(groups) do
 			for ci, c in ipairs(g.controls) do
 				local s = c.psVia or c
-				flat[#flat + 1] = { key = s.key or O.LabelOf(s), score = c.psScore, stopped = c.psStopped, at = gi * 1000 + ci }
+				flat[#flat + 1] = { key = s.key or O.LabelOf(s), tier = c.psTier, core = c.psCore, score = c.psScore, stopped = c.psStopped, at = gi * 1000 + ci }
 			end
 		end
 		table.sort(flat, function(a, b)
+			if a.tier ~= b.tier then return a.tier < b.tier end
+			if a.core ~= b.core then return a.core > b.core end
 			if a.score ~= b.score then return a.score > b.score end
 			if a.stopped ~= b.stopped then return not a.stopped end
 			return a.at < b.at

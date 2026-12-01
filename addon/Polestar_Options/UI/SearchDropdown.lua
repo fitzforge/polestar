@@ -1,12 +1,14 @@
 -- The settings search's dropdown: as the player types in the header's search
 -- box, a list opens right under it with the best of what the words find
--- (O.Matches, the search's own scoring). First the places they name, a page,
--- a tab or a section ("Go to page: Arrow"); then the best settings (an
--- inline one on its row when it matched better), eight rows in all at
--- most, each the setting's label (the words it matches lit)
--- over where it lives (Page · Tab); last "See all 12 results", the whole
--- results page. Nothing found: it says so, and the labels nearest the words
--- ("Did you mean:") are rows that search for them.
+-- (O.Matches, the search's own scoring): the places they name, a page, a
+-- tab or a section ("Go to page: Arrow"), and the settings (an inline one on
+-- its row when it matched better), in one order, the best first: a place
+-- leads only where its own name is the best match. While any row says each
+-- word whole or at a word's start, those alone; eight rows in all at most,
+-- each the setting's label (the words it matches lit) over where it lives
+-- (Page · Tab); last "See all 12 results", the whole results page. Nothing
+-- found: it says so, and the labels nearest the words ("Did you mean:") are
+-- rows that search for them.
 --
 -- The page on screen stays until the player picks. A click on a row, or Up
 -- and Down to light one and Enter: a setting opens on its page, its row
@@ -217,8 +219,14 @@ function D.Show(text)
 	local m = O.Matches(typed, ROWS)
 	for i = #items, 1, -1 do items[i] = nil end
 	items.none = nil
-	for _, d in ipairs(m.places) do items[#items + 1] = { kind = d.kind, text = d.text, where = d.where, place = d } end
-	for _, s in ipairs(m.settings) do items[#items + 1] = { kind = "setting", text = s.text, where = s.where, control = s.control } end
+	for _, r in ipairs(m.rows) do
+		local d, s = r.place, r.setting
+		if d then
+			items[#items + 1] = { kind = d.kind, text = d.text, where = d.where, place = d }
+		else
+			items[#items + 1] = { kind = "setting", text = s.text, where = s.where, control = s.control }
+		end
+	end
 	if m.count > 0 then
 		items[#items + 1] = { kind = "all", text = m.count == 1 and L["See 1 result"] or string.format(L["See all %d results"], m.count) }
 	elseif #items == 0 then

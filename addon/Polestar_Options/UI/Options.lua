@@ -2582,22 +2582,29 @@ end
 ---------------------------------------------------------------------------
 -- Search: every searchable control across pages, as one page of results.
 --
--- Forgiving, so a vague or misspelled hint still finds the setting
+-- Forgiving, so a vague or misspelled hint still finds the setting, and
+-- strict about order, so the settings that say the words come first
 -- (docs/ARCHITECTURE.md, "Options registry"). A control's words are worked
 -- out once (searchTokens): its label; its `search` terms (English synonyms)
 -- and its key's words ("autoAccept": auto, accept), with the English label
 -- on a translated client; its section, tab and page; its help. They are
 -- folded (lower case, accents off) and each two neighbours are also joined
--- ("auto loot" gives "autoloot"). Every query word must match one of them, as
--- the whole word, its start, a typo off (one letter for 4-7 letters, two for
--- 8 or more) or inside it (4 bytes for ASCII: "lag" is not in "flag"; a
--- query word still holding non-ASCII text after folding, such as one Chinese
--- character, has no floor); filler words ("the", "turn", "off", and the
--- words of a question: "how do I", "where is") only add to a match; a word
--- matching nothing tries its English stem, then its synonyms. The label counts most, then the search terms and key, then the
--- section, tab and page, then the help; typos and inside-a-word matches least.
--- A query starting with a page's name looks on that page for the rest
--- (scopeOf). The dropdown asks O.Matches and O.MatchSpans (further down).
+-- ("auto loot" gives "autoloot"). Every query word must match one of them;
+-- filler words ("the", "turn", "off", and the words of a question: "how do
+-- I", "where is") only add to a match. How a word matches is its tier
+-- (SCORE.TIER), and a control is as good as its worst word: the whole word
+-- (or its English stem, or the on/off word it stands for: "hide" is Show's
+-- off), then a word's start, then a hint word's synonyms, then a typo off
+-- (one letter for 5-7 letters, two for 8 or more; a word of 4 letters or
+-- fewer is a word of its own: "ping" is not "pins"), then inside a word (4
+-- bytes for ASCII: "lag" is not in "flag"). A typo or a match inside a word
+-- counts only for a query word nothing matches better anywhere; a query
+-- word still holding non-ASCII text after folding (Chinese writes no spaces)
+-- matches inside a word as at its start. A lower tier never comes before a
+-- higher one; within a tier the label counts most, then the search terms and
+-- key, then the section, tab and page, then the help. A query starting with
+-- a page's name looks on that page for the rest (scopeOf). The dropdown asks
+-- O.Matches and O.MatchSpans (further down).
 ---------------------------------------------------------------------------
 
 local searchView
@@ -2740,8 +2747,23 @@ local FIELD = { LABEL = 1, KEY = 2, TERMS = 3, PLACE = 4, HELP = 5 }
 -- By field, the score of a match inside a word, a typo off, the word's start, the whole word.
 local SCORE = { { 12, 30, 80, 100 }, { 10, 25, 65, 75 }, { 10, 25, 60, 70 }, { 8, 20, 45, 50 }, { 5, 0, 35, 40 } }
 -- Two query words that are one of the control's joined pairs ("minimap
--- icon" for a "minimap icon" term) add this, by kind of match.
-SCORE.PHRASE = { 0, 10, 20, 40 }
+-- icon" for a "minimap icon" term) add this, by kind of match (a typo's
+-- pair none).
+SCORE.PHRASE = { 0, 0, 20, 40 }
+-- How a word matches, the best tier first: by kind of match (kindOf: 1
+-- inside a word, 2 a typo off, 3 the word's start, 4 the whole word), a
+-- synonym's SYN; NONE for no match.
+SCORE.TIER = { 5, 4, 2, 1, SYN = 3, NONE = 9 }
+-- A match of kind k of query word m as its tier, nil when it does not count:
+-- a typo or a match inside a word only for a word nothing matches better
+-- anywhere (m.loose, set by Index.prepare); inside one always for a word
+-- outside ASCII (Chinese writes no spaces), as at a word's start.
+function SCORE.tierOf(m, k)
+	if k >= 3 then return SCORE.TIER[k] end
+	if k == 1 and m.nonAscii then return SCORE.TIER[3] end
+	if k > 0 and m.loose then return SCORE.TIER[k] end
+	return nil
+end
 
 -- Translated text -> its English (the keys of L), built at the first search.
 local englishOf
@@ -2841,7 +2863,8 @@ do
 end
 
 -- A query word and what it made of each word met so far (kinds), kept
--- across keystrokes: typing on changes only the last word.
+-- across keystrokes: typing on changes only the last word. A word of 5
+-- letters or more may be a typo (`typo`); a shorter one is a word of its own.
 local memo, memoCount = {}, 0
 local function wordMemo(q)
 	local m = memo[q]
@@ -2849,7 +2872,8 @@ local function wordMemo(q)
 	if memoCount >= 64 then memo, memoCount = {}, 0 end
 	local qb = {}
 	for i = 1, #q do qb[i] = byte(q, i) end
-	m = { q = q, qb = qb, n = #q, cap = #q >= 8 and 2 or 1, nonAscii = find(q, "[\128-\255]") ~= nil, kinds = {} }
+	m = { q = q, qb = qb, n = #q, cap = #q >= 8 and 2 or 1, nonAscii = find(q, "[\128-\255]") ~= nil, kinds = {},
+		typo = select(2, q:gsub("[^\128-\191]", "")) >= 5 }
 	memo[q], memoCount = m, memoCount + 1
 	return m
 end
@@ -2863,7 +2887,7 @@ local function kindOf(m, t)
 		k = 4
 	elseif #t > lq and find(t, q, 1, true) == 1 then
 		k = 3
-	elseif lq >= 4 and distance(m.qb, lq, t, m.cap) <= m.cap then
+	elseif m.typo and distance(m.qb, lq, t, m.cap) <= m.cap then
 		k = 2
 	elseif (lq >= 4 or m.nonAscii) and find(t, q, 1, true) then
 		k = 1
@@ -2923,29 +2947,31 @@ local function parseQuery(q)
 	return n
 end
 
--- A word's best match through its synonyms (or its stem): a whole word or a
--- word's start of the control's own (its help aside), at `share` of the score.
-local function synonymScore(list, tw, tf, share)
-	local best = 0
+-- A word's best match through its other forms (stem, on/off word: as the
+-- word's own, by kind of match) or its synonyms (`tier` SCORE.TIER.SYN): a
+-- whole word or a word's start of the control's own (its help aside), at
+-- `share` of the score. -> tier (SCORE.TIER.NONE for none), score
+local function formScore(list, tw, tf, share, tier)
+	local bt, best = SCORE.TIER.NONE, 0
 	for _, sm in ipairs(list) do
 		for j = 1, #tw do
 			if tf[j] ~= FIELD.HELP then
 				local k = kindOf(sm, tw[j])
 				if k >= 3 then
-					local v = floor(SCORE[tf[j]][k] * share)
-					if v > best then best = v end
+					local t, v = tier or SCORE.TIER[k], floor(SCORE[tf[j]][k] * share)
+					if t < bt or (t == bt and v > best) then bt, best = t, v end
 				end
 			end
 		end
 	end
-	return best
+	return bt, best
 end
 
--- Does query word i say word t through its other forms or synonyms (whole
--- or its start)?
-local function formSays(i, t)
-	for _, list in ipairs(qforms) do
-		local forms = list[i]
+-- Does query word i say word t through its other forms or (not `own`) its
+-- synonyms (whole or its start)?
+local function formSays(i, t, own)
+	for n = 1, own and 1 or #qforms do
+		local forms = qforms[n][i]
 		if forms then
 			for _, sm in ipairs(forms) do
 				if kindOf(sm, t) >= 3 then return true end
@@ -2957,32 +2983,40 @@ end
 
 -- A control's score for the query, 0 when a word it needs matches nothing;
 -- what its words alone make of it (no WEIGHT.COVER or WEIGHT.SWITCH: the page scope's
--- fair match); and the part of the score its filler words gave (they only break ties).
+-- fair match); the part of the score its filler words gave (they only break
+-- ties); its tier, its worst word's (SCORE.TIER). Each word counts its best
+-- tier's best match.
 local function scoreOf(c, nw)
 	local s = searchTokens(c)
 	local tw, tf = s.words, s.fields
-	local total, bonus, fill = 0, qwords.onoff and c.kind == "toggle" and WEIGHT.SWITCH or 0, 0
+	local total, bonus, fill, worst = 0, qwords.onoff and c.kind == "toggle" and WEIGHT.SWITCH or 0, 0, SCORE.TIER[4]
 	for i = 1, nw do
-		local m, filler, best, phrase = qwords[i], qfiller[i], 0, 0
+		local m, filler, best, phrase, bt = qwords[i], qfiller[i], 0, 0, SCORE.TIER.NONE
 		local pair = qpairs[i]
 		for j = 1, #tw do
 			local k = kindOf(m, tw[j])
 			if k == 4 or (k > 0 and not filler) then
-				local v = SCORE[tf[j]][k]
-				if v > best then best = v end
+				local t = SCORE.tierOf(m, k)
+				local v = t and SCORE[tf[j]][k] or 0
+				if v > 0 and (t < bt or (t == bt and v > best)) then bt, best = t, v end
 			end
 			if pair and tf[j] ~= FIELD.HELP then
 				local pk = SCORE.PHRASE[kindOf(pair, tw[j])] or 0
 				if pk > phrase then phrase = pk end
 			end
 		end
-		-- Its other forms whole beat the word's own typo ("sounds": sound, not a typo of it).
-		if not filler and qstem[i] then
-			local v = synonymScore(qstem[i], tw, tf, 1)
-			if v > best then best = v end
+		if not filler then
+			if qstem[i] then
+				local t, v = formScore(qstem[i], tw, tf, 1)
+				if v > 0 and (t < bt or (t == bt and v > best)) then bt, best = t, v end
+			end
+			if bt > SCORE.TIER.SYN and qsyn[i] then
+				local t, v = formScore(qsyn[i], tw, tf, WEIGHT.SYN, SCORE.TIER.SYN)
+				if v > 0 then bt, best = t, v end
+			end
+			if best == 0 then return 0 end
+			if bt > worst then worst = bt end
 		end
-		if best == 0 and not filler and qsyn[i] then best = synonymScore(qsyn[i], tw, tf, WEIGHT.SYN) end
-		if best == 0 and not filler then return 0 end
 		-- A filler word's match, and a pair with one in it, count WEIGHT.FILLER:
 		-- they tell two settings apart, never outrank the words asked about
 		-- ("the" in "Hide the arrow with the guide").
@@ -2994,13 +3028,15 @@ local function scoreOf(c, nw)
 	end
 	-- Named whole: each word of its label, or of one of its search terms,
 	-- one a query word asks for (whole or its start, or through the word's
-	-- other forms or synonyms; a typo is too loose: "slow" is not "Glow").
+	-- other forms; through its synonyms too when it matched no better; a
+	-- typo is too loose: "slow" is not "Glow").
+	local own = worst < SCORE.TIER.SYN
 	for _, cover in ipairs(s.covers) do
 		local all = true
 		for _, cw in ipairs(cover) do
 			local said = false
 			for i = 1, nw do
-				if not qfiller[i] and (kindOf(qwords[i], cw) >= 3 or formSays(i, cw)) then
+				if not qfiller[i] and (kindOf(qwords[i], cw) >= 3 or formSays(i, cw, own)) then
 					said = true
 					break
 				end
@@ -3010,16 +3046,18 @@ local function scoreOf(c, nw)
 				break
 			end
 		end
-		if all then return total + bonus + WEIGHT.COVER, total, fill end
+		if all then return total + bonus + WEIGHT.COVER, total, fill, worst end
 	end
-	return total + bonus, total, fill
+	return total + bonus, total, fill, worst
 end
 
--- The best match of the words asked about first (psCore: the score less its
--- filler words' part, and half a point for a setting of a page for all of
--- Polestar that a module's of the same label ties: collect), then the filler
--- words; one its section's on/off stops after an equal one that works.
+-- The best tier first (psTier), then the best match of the words asked
+-- about (psCore: the score less its filler words' part, and half a point for
+-- a setting of a page for all of Polestar that a module's of the same label
+-- ties: collect), then the filler words; one its section's on/off stops
+-- after an equal one that works.
 local function byScore(a, b)
+	if a.psTier ~= b.psTier then return a.psTier < b.psTier end
 	if a.psCore ~= b.psCore then return a.psCore > b.psCore end
 	if a.psScore ~= b.psScore then return a.psScore > b.psScore end
 	if a.psStopped ~= b.psStopped then return not a.psStopped end
@@ -3027,6 +3065,7 @@ local function byScore(a, b)
 end
 
 local function byBest(a, b)
+	if a.tier ~= b.tier then return a.tier < b.tier end
 	if a.core ~= b.core then return a.core > b.core end
 	if a.best ~= b.best then return a.best > b.best end
 	if a.off ~= b.off then return not a.off end
@@ -3087,14 +3126,14 @@ end
 
 -- The controls a query word may match at all, from an index of every
 -- control's words (built once per set of pages: add drops it, a label that
--- changed builds it again): those with a word it matches (kindOf > 0) or one
--- of its other forms or synonyms names whole (>= 3). A control without such
+-- changed builds it again): those with a word it has whole or as a word's
+-- start, or one of its other forms or synonyms does. A control without such
 -- a word scores 0 for a word it needs (scoreOf), so it is not scored at all.
--- A word that some control has whole or as a word's start (or through its
--- other forms or synonyms) leaves out the controls that hold it only inside
--- a word: "ping" finds the ping settings, not those that say "shopping" or
--- "sleeping". With nothing better, a match inside a word stays (a compound word);
--- a query word outside ASCII always keeps them (Chinese writes no spaces).
+-- Only a word nothing matches so (`loose`: SCORE.tierOf) takes the controls
+-- with a word a typo off, or holding it inside a word: "ping" finds the ping
+-- settings, not those that say "pins", "shopping" or "sleeping"; a compound
+-- word still finds its parts. A query word outside ASCII always keeps the
+-- ones inside a word (Chinese writes no spaces).
 -- Each word's set is kept on its memo, across keystrokes. Index.prepare(nw)
 -- for a parsed query; Index.scoreHeld(c, c, nw) then puts the best of c and
 -- what it holds (its extras, what its cog holds, each while available) into
@@ -3132,34 +3171,26 @@ do
 		local m = qwords[i]
 		local words = wordIndex()
 		if m.cands and m.candsVersion == S.version then return m.cands end
-		local set, inside, said = {}, nil, false
+		local set, typos, inside, said = {}, nil, nil, false
 		for t, list in pairs(words) do
 			local k = kindOf(m, t)
-			local hit = k >= 2
-			if not hit then
-				for _, forms in ipairs(qforms) do
-					local own = forms[i]
-					if own then
-						for _, sm in ipairs(own) do
-							if kindOf(sm, t) >= 3 then hit = true break end
-						end
-					end
-					if hit then break end
-				end
-			end
-			if hit then
-				if k ~= 2 then said = true end
+			if k >= 3 or formSays(i, t) then
+				said = true
 				for x = 1, #list do set[list[x]] = true end
+			elseif k == 2 then
+				typos = typos or {}
+				typos[#typos + 1] = list
 			elseif k == 1 then
 				inside = inside or {}
 				inside[#inside + 1] = list
 			end
 		end
-		if inside and (m.nonAscii or not said) then
-			for _, list in ipairs(inside) do
+		for _, lists in ipairs({ not said and typos or {}, (m.nonAscii or not said) and inside or {} }) do
+			for _, list in ipairs(lists) do
 				for x = 1, #list do set[list[x]] = true end
 			end
 		end
+		m.loose = not said
 		m.cands, m.candsVersion = set, S.version
 		return set
 	end
@@ -3177,16 +3208,20 @@ do
 		end
 		return true
 	end
+	-- Better than what Index.found holds: a better tier, or a better score in its tier.
+	local function better(v, tier)
+		return v > 0 and (tier < found.tier or (tier == found.tier and v > found.score))
+	end
 	local function scoreHeld(x, c, nw)
 		if matchable(x, nw) and (x == c or available(x)) then
-			local v, w, f = scoreOf(x, nw)
-			if v > found.score then found.score, found.words, found.via, found.fill = v, w or 0, x, f or 0 end
+			local v, w, f, tier = scoreOf(x, nw)
+			if better(v, tier) then found.score, found.words, found.via, found.fill, found.tier = v, w or 0, x, f or 0, tier end
 		end
 		if x.extras then
 			for _, e in ipairs(x.extras) do
 				if matchable(e, nw) and available(e) then
-					local v, w, f = scoreOf(e, nw)
-					if v > found.score then found.score, found.words, found.via, found.fill = v, w or 0, e, f or 0 end
+					local v, w, f, tier = scoreOf(e, nw)
+					if better(v, tier) then found.score, found.words, found.via, found.fill, found.tier = v, w or 0, e, f or 0, tier end
 				end
 			end
 		end
@@ -3199,7 +3234,8 @@ end
 
 -- Every control the parsed query matches, grouped by page, tab and section
 -- (only: one page's), each control once (a setting shown on two pages, under
--- the first), the best first in its group. -> groups (unsorted), count
+-- the first), the best first in its group. Those matching only inside a word
+-- are left out when any matches better. -> groups (unsorted), count
 local function collect(nw, only)
 	local groups, count = {}, 0
 	for k in pairs(seen) do seen[k] = nil end
@@ -3212,27 +3248,26 @@ local function collect(nw, only)
 				-- The section's toggle is a result of its own; a control is
 				-- found by its words and by those of its extras and cog. A
 				-- reference (Essentials) is found at its home.
-				local list, best, fair
+				local list, fair
 				local n = #s.controls
 				for ci = (s.toggle and 0 or 1), n do
 					local c = ci == 0 and s.toggle or s.controls[ci]
 					if not rawget(c, "ref") then
 						order = order + 1
 						if available(c) and not (c.key and seen[c.key]) then
-							found.score, found.words, found.via, found.fill = 0, 0, nil, 0
+							found.score, found.words, found.via, found.fill, found.tier = 0, 0, nil, 0, SCORE.TIER.NONE
 							Index.scoreHeld(c, c, nw)
-							local score, words, via, fill = found.score, found.words, found.via, found.fill
+							local score, words, via, fill, tier = found.score, found.words, found.via, found.fill, found.tier
 							found.via = nil
 							if score > 0 then
 								if c.key then seen[c.key] = true end
 								-- psVia: an extra or a cog's setting that matched better than the row's own.
-								c.psScore, c.psOrder, c.psVia = score, order, via ~= c and via or nil
+								c.psScore, c.psOrder, c.psVia, c.psTier = score, order, via ~= c and via or nil, tier
 								c.psCore = score - fill
 								-- Stopped by its section's on/off: after the ones that work.
 								c.psStopped = s.toggle ~= c and sectionOff(s)
 								list = list or {}
 								list[#list + 1] = c
-								if not best or score > best then best = score end
 								if not fair or words > fair then fair = words end
 							end
 						end
@@ -3243,12 +3278,33 @@ local function collect(nw, only)
 					local title = p.name
 					if t.name ~= "" then title = title .. "  \194\183  " .. t.name end
 					if s.name ~= "" and s.name ~= t.name then title = title .. "  \194\183  " .. s.name end
-					groups[#groups + 1] = { title = title, controls = list, best = best, general = p.general == true, fair = fair, order = #groups + 1, section = s }
+					groups[#groups + 1] = { title = title, controls = list, general = p.general == true, fair = fair, order = #groups + 1, section = s }
 					count = count + #list
 				end
 			end end
 		end
 	end end
+	-- Inside a word, when anything matches better: out.
+	local top = SCORE.TIER.NONE
+	for _, g in ipairs(groups) do
+		for _, c in ipairs(g.controls) do if c.psTier < top then top = c.psTier end end
+	end
+	if top < SCORE.TIER[1] then
+		local kept = {}
+		for _, g in ipairs(groups) do
+			for i = #g.controls, 1, -1 do
+				if g.controls[i].psTier == SCORE.TIER[1] then
+					table.remove(g.controls, i)
+					count = count - 1
+				end
+			end
+			if #g.controls > 0 then
+				g.order = #kept + 1
+				kept[#kept + 1] = g
+			end
+		end
+		groups = kept
+	end
 	-- A setting of a page for all of Polestar (`general`: Theme's Text size) whose label a module's setting found
 	-- too wears (a toast's Text size) comes before it when the words asked about match both alike: half a point.
 	local shared = {}
@@ -3256,13 +3312,13 @@ local function collect(nw, only)
 		if not g.general then for _, c in ipairs(g.controls) do shared[c.psFind and c.psFind.label or ""] = true end end
 	end
 	for _, g in ipairs(groups) do
-		local core
 		for _, c in ipairs(g.controls) do
 			if g.general and shared[c.psFind and c.psFind.label or ""] then c.psCore = c.psCore + 0.5 end
-			if not core or c.psCore > core then core = c.psCore end
 		end
 		table.sort(g.controls, byScore)
-		g.core, g.off = core, g.controls[1].psStopped and true or false
+		-- The group as good as its best setting.
+		local first = g.controls[1]
+		g.tier, g.core, g.best, g.off = first.psTier, first.psCore, first.psScore, first.psStopped and true or false
 	end
 	return groups, count
 end
@@ -3377,15 +3433,17 @@ local function foldMap(word)
 end
 
 -- Where in `text` the query's words match, by the matcher's own test (a word
--- whole, its start, a typo off or inside it; two of its words run together;
--- its stem or a hint word's synonym when the word itself matches nothing), filler words
--- aside: byte ranges of `text`, { { from, to }, ... } in order. The search's
--- dropdown lights them in a label (UI/SearchDropdown.lua).
+-- whole, its start; a typo off or inside it where those count: SCORE.tierOf;
+-- two of its words run together; its stem or a hint word's synonym when the
+-- word itself matches nothing), filler words aside: byte ranges of `text`,
+-- { { from, to }, ... } in order. The search's dropdown lights them in a
+-- label (UI/SearchDropdown.lua).
 function O.MatchSpans(text, q)
 	local out = {}
 	if type(text) ~= "string" or text == "" then return out end
 	local nw = parseQuery(q)
 	if nw == 0 then return out end
+	Index.prepare(nw)
 	local words, marks, hit = {}, {}, {}
 	for s, w, e in text:gmatch("()([%w\128-\255]+)()") do
 		local f = fold(w)
@@ -3395,6 +3453,7 @@ function O.MatchSpans(text, q)
 		for i = 1, nw do
 			local m = qwords[i]
 			local k = not qfiller[i] and kindOf(m, wd.f) or 0
+			if k > 0 and not SCORE.tierOf(m, k) then k = 0 end
 			if k > 0 then
 				hit[i] = true
 				if (k == 3 or k == 1) and not wd.spelled then
@@ -4579,22 +4638,23 @@ end
 ---------------------------------------------------------------------------
 -- What the search's dropdown (UI/SearchDropdown.lua) shows for a query and
 -- what a row of it opens: the places the query names (a page, a tab, a
--- section) and the settings it finds, the best first.
+-- section) and the settings it finds, scored alike, the best first.
 ---------------------------------------------------------------------------
 
 -- MAX: the places a row may name at most. NAMED: a place whose whole name the
--- query says (every word, whole or its start) comes before one it only partly
--- names. One table to keep the main chunk's locals in budget.
-local PLACE = { MAX = 3, NAMED = 50 }
+-- query says (every word, whole or its start) counts as much more as a
+-- setting whose label it says whole (WEIGHT.COVER). One table to keep the
+-- main chunk's locals in budget.
+local PLACE = { MAX = 3, NAMED = WEIGHT.COVER }
 
 -- A page's, tab's or section's name as the matcher reads it (its English
 -- one too on a translated client), kept with it.
 local placeTokens = setmetatable({}, { __mode = "k" })
 
--- How well the parsed query names a place: every word that is not filler
--- is one of the name's words, whole, its start or a typo off (inside a word
--- is too loose to name a place), three letters in all at least. -> score, 0
--- for none
+-- How well the parsed query names a place, scored as a setting's label is
+-- (scoreOf): every word that is not filler is one of the name's words, by
+-- its tier (SCORE.TIER; a synonym is too loose to name a place), three
+-- letters in all at least. -> tier, score (0 for none)
 local function placeScore(obj, name, nw)
 	local d = placeTokens[obj]
 	if not d or d.label ~= name then
@@ -4603,21 +4663,30 @@ local function placeScore(obj, name, nw)
 	end
 	local s = searchTokens(d)
 	local tw, tf = s.words, s.fields
-	local total, letters = 0, 0
+	local total, letters, worst = 0, 0, SCORE.TIER[4]
 	for i = 1, nw do
-		local m, filler, best = qwords[i], qfiller[i], 0
-		for j = 1, #tw do
-			local k = kindOf(m, tw[j])
-			if k == 4 or (k >= 2 and not filler) then
-				local v = SCORE[tf[j]][k]
-				if v > best then best = v end
+		if not qfiller[i] then
+			local m, pair, best, phrase, bt = qwords[i], qpairs[i], 0, 0, SCORE.TIER.NONE
+			for j = 1, #tw do
+				local k = kindOf(m, tw[j])
+				local t = k > 0 and SCORE.tierOf(m, k)
+				if t and (t < bt or (t == bt and SCORE[tf[j]][k] > best)) then bt, best = t, SCORE[tf[j]][k] end
+				if pair and not qfiller[i - 1] then
+					local pk = SCORE.PHRASE[kindOf(pair, tw[j])] or 0
+					if pk > phrase then phrase = pk end
+				end
 			end
+			if qstem[i] then
+				local t, v = formScore(qstem[i], tw, tf, 1)
+				if v > 0 and (t < bt or (t == bt and v > best)) then bt, best = t, v end
+			end
+			if best == 0 then return SCORE.TIER.NONE, 0 end
+			if bt > worst then worst = bt end
+			letters = letters + m.n
+			total = total + best + phrase
 		end
-		if best == 0 and not filler then return 0 end
-		if not filler then letters = letters + m.n end
-		total = total + best
 	end
-	if letters < 3 then return 0 end
+	if letters < 3 then return SCORE.TIER.NONE, 0 end
 	for _, w in ipairs(nameWords(name)) do
 		local said = false
 		for i = 1, nw do
@@ -4626,9 +4695,9 @@ local function placeScore(obj, name, nw)
 				break
 			end
 		end
-		if not said then return total end
+		if not said then return worst, total end
 	end
-	return total + PLACE.NAMED
+	return worst, total + PLACE.NAMED
 end
 
 -- Does a shown section hold a setting of its own (not only references to
@@ -4645,14 +4714,14 @@ end
 -- The places the parsed query names, the best first, PLACE.MAX at most: a
 -- tab named as its page is the page, a section named as its tab the tab, a
 -- section of references (Essentials) is its settings' homes.
--- -> { { kind = "page"|"tab"|"section", text, where, page, tab, section }, ... }
+-- -> { { kind = "page"|"tab"|"section", rank, tier, score, text, where, page, tab, section }, ... }
 local function places(nw)
 	local list = {}
 	local function add(kind, rank, obj, name, where, p, t, s)
 		if not name or name == "" then return end
-		local v = placeScore(obj, name, nw)
+		local tier, v = placeScore(obj, name, nw)
 		if v > 0 then
-			list[#list + 1] = { kind = kind, rank = rank, score = v, order = #list, text = name, where = where, page = p, tab = t, section = s }
+			list[#list + 1] = { kind = kind, rank = rank, tier = tier, score = v, order = #list, text = name, where = where, page = p, tab = t, section = s }
 		end
 	end
 	for _, p in ipairs(pageList) do
@@ -4672,6 +4741,7 @@ local function places(nw)
 		end
 	end
 	table.sort(list, function(a, b)
+		if a.tier ~= b.tier then return a.tier < b.tier end
 		if a.score ~= b.score then return a.score > b.score end
 		if a.rank ~= b.rank then return a.rank < b.rank end
 		return a.order < b.order
@@ -4681,42 +4751,58 @@ local function places(nw)
 end
 
 -- What query q finds, for the dropdown: -> {
---   places = { { kind, text, where, page, tab, section }, ... },
---   settings = { { control, text, where = "Page · Tab" }, ... }, places and
---     settings n at most together, the settings in score order (O.Search's);
+--   rows = { { place = { kind, text, where, page, tab, section } } or
+--     { setting = { control, text, where = "Page · Tab" } }, ... }: n at
+--     most, the best first by tier (SCORE.TIER), then by score, a place
+--     before a setting as good; while any matches each word whole or at a
+--     word's start, those alone;
+--   places, settings = the rows' places and settings, in their order;
 --   count = how many settings it finds in all, suggestions = { label, ... }
 --   (none found), page = the page it looks on (a query starting with its name) }
 function O.Matches(q, n)
 	n = n or 8
 	local groups, count, suggestions, page = O.Search(q)
-	local out = { places = {}, settings = {}, count = count, suggestions = suggestions, page = page }
+	local out = { rows = {}, places = {}, settings = {}, count = count, suggestions = suggestions, page = page }
 	local nw = parseQuery(q)
 	if nw == 0 then return out end
-	out.places = places(nw)
-	local flat = {}
-	for gi, g in ipairs(groups) do
-		for ci, c in ipairs(g.controls) do flat[#flat + 1] = { c = c, g = gi, i = ci } end
+	Index.prepare(nw)
+	local list = {}
+	for _, d in ipairs(places(nw)) do
+		list[#list + 1] = { place = d, tier = d.tier, core = d.score, score = d.score, rank = d.rank, at = #list }
 	end
-	table.sort(flat, function(a, b)
-		local x, y = a.c, b.c
-		if x.psCore ~= y.psCore then return x.psCore > y.psCore end
-		if x.psScore ~= y.psScore then return x.psScore > y.psScore end
-		if x.psStopped ~= y.psStopped then return not x.psStopped end
-		if a.g ~= b.g then return a.g < b.g end
-		return a.i < b.i
+	for _, g in ipairs(groups) do
+		for _, c in ipairs(g.controls) do
+			list[#list + 1] = { c = c, tier = c.psTier, core = c.psCore, score = c.psScore, stopped = c.psStopped, rank = 4, at = #list }
+		end
+	end
+	table.sort(list, function(a, b)
+		if a.tier ~= b.tier then return a.tier < b.tier end
+		if a.core ~= b.core then return a.core > b.core end
+		if a.rank ~= b.rank then return a.rank < b.rank end
+		if a.score ~= b.score then return a.score > b.score end
+		if (a.stopped or false) ~= (b.stopped or false) then return not a.stopped end
+		return a.at < b.at
 	end)
-	-- Each the setting that matched (an extra or a cog's on its row, when it
-	-- matched better: "the arrow's colour" is Arrow colour, on the Size row),
-	-- once.
+	local last = list[1] and list[1].tier <= SCORE.TIER[3] and SCORE.TIER[3] or SCORE.TIER.NONE
+	-- Each setting as the one that matched (an extra or a cog's on its row,
+	-- when it matched better: "the arrow's colour" is Arrow colour, on the
+	-- Size row), once.
 	local listed = {}
-	for _, f in ipairs(flat) do
-		if #out.settings >= n - #out.places then break end
-		local c = f.c.psVia or f.c
-		if not (c.key and listed[c.key]) then
-			if c.key then listed[c.key] = true end
-			local where = c.page and c.page.name or ""
-			if c.tab and c.tab ~= "" then where = where .. "  \194\183  " .. c.tab end
-			out.settings[#out.settings + 1] = { control = c, text = labelOf(c) or "", where = where }
+	for _, e in ipairs(list) do
+		if #out.rows >= n or e.tier > last then break end
+		if e.place then
+			out.rows[#out.rows + 1] = { place = e.place }
+			out.places[#out.places + 1] = e.place
+		else
+			local c = e.c.psVia or e.c
+			if not (c.key and listed[c.key]) then
+				if c.key then listed[c.key] = true end
+				local where = c.page and c.page.name or ""
+				if c.tab and c.tab ~= "" then where = where .. "  \194\183  " .. c.tab end
+				local s = { control = c, text = labelOf(c) or "", where = where }
+				out.rows[#out.rows + 1] = { setting = s }
+				out.settings[#out.settings + 1] = s
+			end
 		end
 	end
 	return out
