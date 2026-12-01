@@ -8342,10 +8342,16 @@ asks Party.lua only whether every member runs Polestar.
   `CHAT_MSG_PARTY_LEADER`, `CHAT_MSG_INSTANCE_CHAT` and
   `CHAT_MSG_INSTANCE_CHAT_LEADER` knows a Polestar line by any language's
   marker (`PartyChat.MarkerToken`: `{rt1}` or `{звезда}`, then
-  " Polestar: " or " Polestar : ") and shows it with Polestar's logo
-  (`Media/UI/logo`, `|T…:0|t`) in place of the token. Your own lines are
-  dropped unless `party.chatEcho` is on; with `party.chatHideOthers` on,
-  other players' are dropped too. Every other line passes untouched.
+  " Polestar: " or " Polestar : "). Your own lines are dropped unless
+  `party.chatEcho` is on; with `party.chatHideOthers` on, other players' are
+  dropped too. The filter returns `true` to drop a line and nothing
+  otherwise, so every line it keeps, Polestar's included, shows as the client
+  sent it, with the game's star for the token. It never rewrites a line
+  (#4684): `ChatFrameUtil.ProcessMessageEventFilters` takes a filter's
+  returns as all fourteen arguments, so a rewrite hands the line id back
+  through addon code, the chat history keeps it tainted, and reporting any
+  player (`FCF_RemoveAllMessagesFromChanSender`, on
+  `PLAYER_REPORT_SUBMITTED`) fails comparing it.
 
 ### Group Finder — Quests/GroupFinder.lua, the folder Polestar_GroupFinder
 
