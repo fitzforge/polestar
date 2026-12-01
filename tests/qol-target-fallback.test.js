@@ -234,6 +234,42 @@ test('a left click targets and marks but never pings, on the button and the step
 	assert.deepEqual(rows.map((r) => r.macro.includes('/ping')), [false, false, true, false, false, true]);
 });
 
+// "Ping what they target" (qol.pingTarget, off by default; back in 0.4.4.2): with it on, the left click and the step
+// key ping as they did before 0.4.4, a press that moves on to the next mob of the name too, never from a raid member
+// without lead or assist; the right click always pings.
+test('with "Ping what they target" on, the left click and the step key ping too, never as a raid member without lead or assist; the right click always pings', () => {
+	const rows = run(`
+		local function key(button)
+			local before = #q.ran
+			q.keyClick(button)
+			assert(#q.ran == before + 1, "each press must dispatch exactly one macro")
+			return { name = q.target and q.target.name or false, pings = #pings, macro = q.ran[#q.ran][2] }
+		end
+		set("pingTarget", true)
+		setup()
+		for _, group in ipairs({ "solo", "raid", "raid-assistant" }) do
+			rights(group)
+			world(unit("Skeletal Fiend", true)); emit(click(PolestarTargetButton, "LeftButton"))
+			emit(click(PolestarTargetButton, "LeftButton"))
+			world(unit("Madame Eva")); emit(key(PolestarStepButton))
+			world(unit("Skeletal Fiend", true)); emit(click(PolestarTargetButton, "RightButton"))
+		end
+		set("pingTarget", false); rights("solo")
+		world(unit("Skeletal Fiend", true)); emit(click(PolestarTargetButton, "LeftButton"))
+		world(unit("Madame Eva")); emit(key(PolestarStepButton))
+		world(unit("Skeletal Fiend", true)); emit(click(PolestarStepButton, "RightButton"))
+	`);
+	assert.deepEqual(rows.map((r) => [r.name, r.pings]), [
+		['Skeletal Fiend', 1], ['Skeletal Fiend', 2], ['Madame Eva', 1], ['Skeletal Fiend', 1],
+		['Skeletal Fiend', 0], ['Skeletal Fiend', 0], ['Madame Eva', 0], ['Skeletal Fiend', 1],
+		['Skeletal Fiend', 1], ['Skeletal Fiend', 2], ['Madame Eva', 1], ['Skeletal Fiend', 1],
+		['Skeletal Fiend', 0], ['Madame Eva', 0], ['Skeletal Fiend', 1],
+	], 'solo, raid without lead or assist, raid assistant; then the setting off');
+	assert.deepEqual(rows.map((r) => r.macro.includes('/ping')), [
+		true, true, true, true, false, false, false, true, true, true, true, true, false, false, true,
+	]);
+});
+
 test('mixed macros freeze in combat and apply pending changes after combat', () => {
 	const [during, after] = run(`
 		setup()

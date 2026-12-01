@@ -102,14 +102,16 @@
 --     the step key's right-click binding (CLICK PolestarStepButton:RightButton,
 --     CLICK PolestarTargetButton:RightButton) runs the same macro as the left
 --     click plus /ping [@target] (Buttons.PingLine) between the names and the
---     mark, so the group sees the mob or NPC behind rocks and buildings; the
---     left click never pings. Both macros are secure attributes set out of
---     combat (type/macrotext for the left, type2/macrotext2 for the right), so
---     both work in a fight. The rare button and the rare card's Target button
---     always ping: a rare is worth one. The secure buttons answer the left and
---     the right button only: the game's own ping key can be a mouse button,
---     and a press of it over one of them used to fire its secure click and
---     the hooks behind it (#4252).
+--     mark, so the group sees the mob or NPC behind rocks and buildings. The
+--     left click (and the step key) pings too only with "Ping what they
+--     target" (qol.pingTarget, off by default), never as a raid member
+--     without lead or assist (Buttons.QuestPingLine). Both macros are secure
+--     attributes set out of combat (type/macrotext for the left,
+--     type2/macrotext2 for the right), so both work in a fight. The rare
+--     button and the rare card's Target button always ping: a rare is worth
+--     one. The secure buttons answer the left and the right button only: the
+--     game's own ping key can be a mouse button, and a press of it over one
+--     of them used to fire its secure click and the hooks behind it (#4252).
 --
 -- All of them go with the guide window (ns.GuideShown); the step key stays.
 -- In the game's Quick Keybind Mode they take a key under the cursor, and the
@@ -2022,12 +2024,22 @@ end
 -- a localized client has its own) on the target. With no target the client
 -- sends nothing for "[@target]". nil on a client without the command. The
 -- rare button and the rare card always follow their names with it; the
--- target button, its rows and the step key only on a right click
--- (Buttons.SetMacros).
+-- target button, its rows and the step key on a right click (Buttons.SetMacros),
+-- and on the left click too with "Ping what they target" (Buttons.QuestPingLine).
 function Buttons.PingLine()
 	local cmd = SLASH_PING1
 	if type(cmd) ~= "string" or not cmd:find("^/[^%s%c]+$") then return nil end
 	return cmd .. " [@target]"
+end
+
+-- The left click's and the step key's ping on the target button, its rows and
+-- the step key: only with "Ping what they target" (qol.pingTarget, off by
+-- default), and never from a raid member without lead or assist
+-- (Buttons.MarkRight nil: the raid's own callouts are theirs). The right
+-- click always pings.
+function Buttons.QuestPingLine()
+	if not QoL.On("pingTarget") or not Buttons.MarkRight() then return nil end
+	return Buttons.PingLine()
 end
 
 -- b's two macros as attributes: text for a left click (type, macrotext: also
@@ -2199,7 +2211,8 @@ end
 -- its macro's (the target list's rows mark by them).
 -- attr: the left click's macro attribute ("macrotext", or "macrotext1" for a
 -- left click only); a right click of a button whose press has a ping macro
--- (Buttons.SetPress) runs, and cycles, "macrotext2".
+-- (Buttons.SetPress) runs, and cycles, "macrotext2". Such a button's left
+-- click keeps its ping with "Ping what they target" (Buttons.QuestPingLine).
 function Buttons.WireCycle(b, attr)
 	attr = attr or "macrotext"
 	b:HookScript("PreClick", function(self, mouse)
@@ -2210,7 +2223,7 @@ function Buttons.WireCycle(b, attr)
 		local i = Buttons.CycleIndex(p.list)
 		if not i then return end
 		local text, kind, mixed
-		local ping = right and Buttons.PingLine() or nil
+		local ping = (right and Buttons.PingLine()) or (not right and p.ping and Buttons.QuestPingLine()) or nil
 		if type(p.kindOf) == "string" then
 			kind, mixed = p.kindOf, false
 			text = Buttons.TargetMacro(p.list, i, Buttons.MarkLine(kind), ping, true)
@@ -2862,8 +2875,9 @@ do
 	-- The rows' names, macros and visibility from the target list (secure:
 	-- callers run it through QoL.Secure). Each row targets its own name, with
 	-- the target button's mark for its kind (#2036: a skull on a mob, a star
-	-- on an NPC goal's NPC with qol.markTarget, on by default); its right
-	-- click runs the same with the ping (Buttons.SetMacros).
+	-- on an NPC goal's NPC with qol.markTarget, on by default), and its ping
+	-- with qol.pingTarget (Buttons.QuestPingLine); its right click runs the
+	-- same with the ping always (Buttons.SetMacros).
 	-- Defined below; the rows are made when a list first needs them.
 	local newRow
 
@@ -2898,7 +2912,7 @@ do
 					-- targets (Buttons.MarkedMacro), not the first name's. The
 					-- ping macro is the longer one: the row shows the names it
 					-- holds.
-					text, kind, mixed = Buttons.MarkedMacro(list, first, targetKind)
+					text, kind, mixed = Buttons.MarkedMacro(list, first, targetKind, Buttons.QuestPingLine())
 					pingText = Buttons.MarkedMacro(list, first, targetKind, Buttons.PingLine())
 					if text and #text > MACRO_LIMIT then text, pingText = nil, nil end
 					if pingText and #pingText > MACRO_LIMIT then pingText = text end
@@ -2921,7 +2935,7 @@ do
 				local mark
 				kind, mark = markKind(i)
 				r.looks[name] = { target.verbs[i], target.ids[i], target.marks[i] }
-				text = Buttons.TargetMacro({ name }, 1, mark)
+				text = Buttons.TargetMacro({ name }, 1, mark, Buttons.QuestPingLine())
 				pingText = Buttons.TargetMacro({ name }, 1, mark, Buttons.PingLine())
 				if text and #text > MACRO_LIMIT then text, pingText = nil, nil end
 				if pingText and #pingText > MACRO_LIMIT then pingText = text end
@@ -3323,8 +3337,9 @@ do
 			local cycle = simple() and target.cycle or 1
 			-- A fallback of the other kind takes its own kind's mark (#2152); a
 			-- right click pings what it finds, a mob and an NPC goal's NPC alike
-			-- (Fitz, 2026-11-13).
-			local text = Buttons.MarkedMacro(list, cycle, targetKind)
+			-- (Fitz, 2026-11-13), and the left click too with "Ping what they
+			-- target" (Buttons.QuestPingLine).
+			local text = Buttons.MarkedMacro(list, cycle, targetKind, Buttons.QuestPingLine())
 			local pingText = Buttons.MarkedMacro(list, cycle, targetKind, Buttons.PingLine())
 			Buttons.SetMacros(b, text, pingText)
 			Buttons.SetPress(b, list, targetKind, text, pingText)
@@ -3701,12 +3716,13 @@ local function applyStep(b)
 		local text, pingText, item, spell, de
 		if step.kind == "target" then
 			-- A fallback of the other kind takes its own kind's mark (#2152); the
-			-- right click's macro pings both kinds.
-			text = Buttons.MarkedMacro(step.list, step.cycle, stepKind)
+			-- right click's macro pings both kinds, the left one with "Ping what
+			-- they target" (Buttons.QuestPingLine).
+			text = Buttons.MarkedMacro(step.list, step.cycle, stepKind, Buttons.QuestPingLine())
 			pingText = Buttons.MarkedMacro(step.list, step.cycle, stepKind, Buttons.PingLine())
 			Buttons.SetPress(b, step.list, stepKind, text, pingText)
 		elseif step.kind == "npc" then
-			text = Buttons.TargetMacro({ step.value }, 1, Buttons.MarkLine("npc"))
+			text = Buttons.TargetMacro({ step.value }, 1, Buttons.MarkLine("npc"), Buttons.QuestPingLine())
 			pingText = Buttons.TargetMacro({ step.value }, 1, Buttons.MarkLine("npc"), Buttons.PingLine())
 			Buttons.SetPress(b, { step.value }, "npc", text, pingText)
 		elseif step.kind == "item" then
@@ -3901,9 +3917,10 @@ local function refresh()
 	local list, verbs, ids, marks
 	if QoL.On("targetButton") and guideShown and view then list, verbs, ids, marks = Buttons.TargetNames(view, raw, true, true, cap, true) else list = {} end
 	-- The mark settings and who may mark (Buttons.MarkRight) are part of both
-	-- signatures, so changing one re-applies.
+	-- signatures, so changing one re-applies; so is the left click's ping
+	-- (Buttons.QuestPingLine), on or off.
 	local mark = QoL.On("markTarget") and (markSetting("mob") .. " " .. markSetting("npc") .. " " .. tostring(Buttons.MarkRight()) .. "\n") or ""
-	mark = mark .. "\n"
+	mark = mark .. (Buttons.QuestPingLine() or "") .. "\n"
 	local namesSig = concat(list, "\n")
 	-- The list's portraits and notes too, so new data re-applies.
 	local parts = { simple() and "simple" or "list", mark }
