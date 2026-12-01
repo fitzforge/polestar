@@ -7,8 +7,9 @@
 ---@class SPFNamespace
 local ns = select(2, ...)
 
--- Walking routes over a continent's collision map: HPA* between ADT-tile clusters, an 8 yd grid inside them,
--- then string-pulling so the drawn line is not jagged. FindMany resolves costs in one abstract Dijkstra.
+-- Walking routes over a continent's collision map: HPA* between ADT-tile clusters, a grid of the map's cells inside
+-- them (its header's `cells` per ADT tile: the shipped maps have 128, cells about 4.17 yd across), then string-pulling
+-- so the drawn line is not jagged. FindMany resolves costs in one abstract Dijkstra.
 -- Costs use the graph and local grid weights; smoothing changes only the drawing.
 -- Coordinates are UnitPosition's frame (x north, y west).
 -- A cell holds its base surface and, where surfaces overlap (a tunnel under a mountain, a city under ruins, both

@@ -7,9 +7,10 @@
 ---@class SPFNamespace
 local ns = select(2, ...)
 
--- Walking searches over PathGrid.lua's decoded maps: HPA* between ADT-tile clusters, an 8 yd grid inside them, and
--- FindMany's abstract Dijkstra. PathJobs.lua slices them over frames. On a map with ground classes (format 2) a grid
--- step costs its length times Costs.Mult(the class of the node it enters, the player's profile, the route style),
+-- Walking searches over PathGrid.lua's decoded maps: HPA* between ADT-tile clusters, a grid of the map's cells inside
+-- them (about 4.17 yd across in the shipped maps), and FindMany's abstract Dijkstra. PathJobs.lua slices them over
+-- frames. On a map with ground classes (format 2) a grid step costs its length times Costs.Mult(the class of the node
+-- it enters, the player's profile, the route style),
 -- times the swim factor in water, a graph edge its profile's cost (costNone without a profile; Balanced's baked cost
 -- in every style), and the A* heuristics scale by the smallest multiplier they may meet (Costs.MIN or the style's,
 -- whichever is smaller); a map without them (format 1) routes as before classes, one edge cost for every profile and
