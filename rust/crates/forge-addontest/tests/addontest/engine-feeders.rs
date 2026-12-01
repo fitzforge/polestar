@@ -1155,15 +1155,17 @@ Polestar.ClassRewards = { rewards = {}, quests = { [23] = { 1024, 23, 0 }, [24] 
 // its hand-in, but not the Flame in a Bottle from the Box of Incendiaries: that collect names no quest, so the plan
 // never took it, and the player stood at the tents with nothing to torch them. An untied collect of an item a quest's
 // goal of the same guide uses goes with that quest, from the step whose `when` holds: the giver's, beside the
-// accept, for a character without it; the crate's own step for one who holds it.
+// accept, for a character without it; the crate's own step for one who holds it; none for one who already carries
+// the item (its step would be hidden, but its cost would count against the chain).
 #[test]
 fn t_4703_a_feeder_quest_brings_the_untied_collect_of_the_item_it_uses() {
-	for (held, want) in [
-		(true, json!(["Box <test/earlier 2> collect", "Tents <test/earlier 3> use:920 complete:920", "Bulwark <test/earlier 4> turnin:920", "Later accept:930"])),
-		(false, json!(["Derrington <test/earlier 1> accept:920 collect", "Tents <test/earlier 3> use:920 complete:920", "Bulwark <test/earlier 4> turnin:920", "Later accept:930"])),
+	for (setup, want) in [
+		("w.onQuest(920, {})\n", json!(["Box <test/earlier 2> collect", "Tents <test/earlier 3> use:920 complete:920", "Bulwark <test/earlier 4> turnin:920", "Later accept:930"])),
+		("", json!(["Derrington <test/earlier 1> accept:920 collect", "Tents <test/earlier 3> use:920 complete:920", "Bulwark <test/earlier 4> turnin:920", "Later accept:930"])),
+		("w.onQuest(920, {})\nw.items[777] = 1\n", json!(["Tents <test/earlier 3> use:920 complete:920", "Bulwark <test/earlier 4> turnin:920", "Later accept:930"])),
 	] {
 		let out = run(
-			if held { "w.onQuest(920, {})\n" } else { "" },
+			setup,
 			NEAR,
 			r#"
 local A = 1440
@@ -1193,6 +1195,6 @@ end
 emit(out)
 "#,
 		);
-		assert_eq!(out, want, "holding the quest: {held}");
+		assert_eq!(out, want, "setup: {setup}");
 	}
 }

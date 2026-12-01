@@ -2211,9 +2211,13 @@ function Own.feederIndex(g)
 								-- collect of an item a quest uses goes with its work (#4703: the
 								-- Flame in a Bottle before Scarlet Diversions' tent), from the step
 								-- whose `when` holds now: the giver's for a character without the
-								-- quest, the crate's own (`when onquest`) for one who holds it.
+								-- quest, the crate's own (`when onquest`) for one who holds it; not
+								-- for a character who already carries it (its `when !has` would hide
+								-- the step, but filed here its cost would still count). Tied by the
+								-- guide's `use` rows, not Own.collectFor: the feeder plan is laid out
+								-- before the quest database may have loaded (layoutOf is cached).
 								local starts, tool = starters[goal], tools[goal]
-								if tool and not Own.whenMayHold(step) then tool = nil end
+								if tool and (not Own.whenMayHold(step) or (Compat().GetItemCount(goal.item) or 0) >= (goal.count or 1)) then tool = nil end
 								local q = goal.quest or (starts and starts.quest) or (tool and tool.quest)
 								if q and Guides.Matches(goal.only, player) then
 									local list = idx.goals[q]
