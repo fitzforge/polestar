@@ -148,12 +148,15 @@ local QUEST_ZONE, QUEST_EVENTS, QUEST_SKILL, QUEST_HOLIDAY, QUEST_PRE_ALL, QUEST
 -- QUEST_DONE_BY: quests whose being in the log or handed in proves this one done, for a quest the game never
 -- flags completed (Seeking the Kor Gem once An Underrated Talent is taken, #2465); one id or a list.
 local QUEST_ITEMS, QUEST_LIMIT, QUEST_DONE_BY = 19, 20, 21
+-- QUEST_RAISED_BY: flat pairs objective (its place in QUEST_OBJ, 1-based), NPC: the objective's target rises
+-- where that NPC dies (Defenders of Darrowshire's spirits, from the ghouls and flayers, #4745); nil for most.
+local QUEST_RAISED_BY = 22
 Q.F = {
 	TITLE = QUEST_TITLE, LEVEL = QUEST_LEVEL, MIN = QUEST_MIN, RACES = QUEST_RACES, CLASSES = QUEST_CLASSES,
 	FACTION = QUEST_FACTION, START = QUEST_START, FINISH = QUEST_FINISH, START_ITEM = QUEST_START_ITEM,
 	PRE = QUEST_PRE, EXCL = QUEST_EXCL, OBJ = QUEST_OBJ, ZONE = QUEST_ZONE, EVENTS = QUEST_EVENTS,
 	SKILL = QUEST_SKILL, HOLIDAY = QUEST_HOLIDAY, PRE_ALL = QUEST_PRE_ALL, RACE_HIGH = QUEST_RACE_HIGH,
-	ITEMS = QUEST_ITEMS, LIMIT = QUEST_LIMIT, DONE_BY = QUEST_DONE_BY,
+	ITEMS = QUEST_ITEMS, LIMIT = QUEST_LIMIT, DONE_BY = QUEST_DONE_BY, RAISED_BY = QUEST_RAISED_BY,
 }
 -- Objective kinds by their packed number; 5: a talk to an NPC (a story to hear, an item to show).
 Q.KIND = { "kill", "item", "object", "event", "talk" }

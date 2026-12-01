@@ -5,7 +5,7 @@
 //! Pins contract, tooltip lines, nameplate icons, and that an unchanged quest
 //! log costs no rebuild.
 
-use forge_addontest::questdb::{build_db, data_with, fixture_dir, QuestDb, FILES};
+use forge_addontest::questdb::{build_db, build_db_with, data_with, fixture_dir, QuestDb, FILES};
 use forge_addontest::run::root;
 use forge_addontest::{emitted, lua_string, truthy, Addon, RunAddon};
 use serde_json::{json, Value};
@@ -1321,6 +1321,47 @@ emit(Q.NameplateIcons())
 	assert_eq!(out[0], json!(["nameplate1"]));
 	assert_eq!(out[1], json!(["nameplate1"]));
 	assert_eq!(out[2], json!({}), "empty");
+}
+
+// #4745: Defenders of Darrowshire asks you to talk to Darrowshire Spirits, which are not in the world: each rises
+// where a Cannibal Ghoul, Gibbering Ghoul or Diseased Flayer dies. Nothing marked those, so players had nothing to
+// look for. A public mechanics step's `raises` ties the creature to the objective (`raisedBy` in the quest
+// database): its nameplate gets the icon and its tooltip the objective's line until the objective is done. Here
+// a talk to Marshal McBride (197) rises from Young Wolves (299); William Pestle (253) raises nothing.
+#[test]
+fn a_mob_whose_death_raises_an_objective_s_target_is_marked_on_its_nameplate_and_tooltip_4745() {
+	let data = data_with(|raw| {
+		raw.get_mut("quests.json").unwrap()["95301"] = json!({ "id": 95301, "title": "Spirits Rise", "level": 5, "start": { "npc": [197], "object": [], "item": [] }, "end": { "npc": [197], "object": [] },
+			"pre": [], "excl": [], "objectives": [{ "type": "talk", "id": 197, "count": 15, "text": "Spirit" }] });
+	});
+	let mech = data.path().join("mechanics-public.json");
+	let steps = json!({ "schema": 1, "quests": { "95301": { "steps": [
+		{ "n": 1, "action": "kill", "target": { "type": "npc", "id": 299 }, "raises": { "type": "npc", "id": 197 }, "fact": "a" },
+		{ "n": 2, "action": "talk", "target": { "type": "npc", "id": 197 }, "fact": "b" }
+	] } } });
+	std::fs::write(&mech, steps.to_string()).unwrap();
+	let script = r#"
+Polestar.Set("qol.nameplateIcons", true)
+w.titles[95301] = "Spirits Rise"
+w.accept(95301, { { text = "Marshal McBride: 0/15", type = "monster", required = 15 } })
+w.progress(95301, 1, 3)
+stub.advance(0.3)
+sq.addPlate("nameplate1", 299)
+sq.addPlate("nameplate2", 253)
+emit(Q.NameplateIcons())
+emit(sq.hoverUnit(299))
+w.progress(95301, 1, 15)
+stub.advance(0.3)
+emit(Q.NameplateIcons())
+"#;
+	let with = build_db_with(data.path(), &forge_data::questdb::Options { mechanics: Some(mech), ..Default::default() });
+	let out = run(&with, script, "w.complete({ 783 })");
+	assert_eq!(out[0], json!(["nameplate1"]), "the Young Wolf is marked, William Pestle is not");
+	assert_eq!(out[1], json!(["?", "Spirits Rise: | Marshal McBride 3/15"]), "its tooltip names what it raises and the count");
+	assert_eq!(out[2], json!({}), "no mark once the objective is done");
+	let without = build_db_with(data.path(), &forge_data::questdb::Options { mechanics: Some(data.path().join("none.json")), ..Default::default() });
+	let out = run(&without, script, "w.complete({ 783 })");
+	assert_eq!(out[0], json!({}), "without the link nothing marks the Young Wolf");
 }
 
 #[test]
