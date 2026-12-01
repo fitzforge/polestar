@@ -18,7 +18,8 @@
 //                                   first `reward spell` / `reward item` line is
 //                                   what its chain is for (Forever's own
 //                                   chains, such as Cat Form, have no TDB row);
-//                                   none for a set (several `reward item` lines)
+//                                   none for a set (several `reward item`
+//                                   lines whose items are one ItemSparse set)
 //
 // Each class quest takes its chain's final reward: the reward of the
 // furthest quest after it (following the links) that gives one. A class
@@ -125,10 +126,14 @@ function classGuides(dir) {
 		const lines = g.header.reward || [];
 		let reward = null;
 		const first = lines.find((r) => r.spell || r.item);
-		// A set (several `reward item` lines: Dungeon Set 2's eight pieces) is no single item: no guide reward (#4856).
+		// Several `reward item` lines may be a set (Dungeon Set 2's eight pieces), no single item: the build
+		// looks their items up and gives a set no guide reward (#4856); other guides keep their first line.
 		const itemLines = new Set(lines.filter((r) => r.item).map((r) => r.line)).size;
 		if (first && first.spell) reward = { spell: first.spell };
-		else if (first && itemLines === 1) reward = { items: lines.filter((r) => r.item && r.line === first.line).map((r) => r.item), choice: !!first.choice };
+		else if (first) {
+			reward = { items: lines.filter((r) => r.item && r.line === first.line).map((r) => r.item), choice: !!first.choice };
+			if (itemLines > 1) reward.lines = lines.filter((r) => r.item).map((r) => r.item);
+		}
 		const quests = [];
 		const holds = {};
 		const opening = (g.header.levels && g.header.levels.min) || 1;
@@ -162,6 +167,14 @@ function eraPoint(frames, m, pt) {
 // recorded: data/codex/recorded.json `rewards` ({ quest: { items, choices, voters, trusted } }): what players were
 // handed at the turn-in, in their recordings; a trusted row wins over the quest data's `web` items. frames:
 // data/forever/map-frames.json, to place a giver the data knows only on the live frame.
+// A guide's `reward item` lines are a set when every item is in one ItemSparse set (Dungeon Set 2's pieces), not
+// several items of no set (Call of Fire's totems) (#4856). `itemSet`: item -> its ItemSet (0: none).
+function isItemSet(lines, itemSet) {
+	if (!lines || lines.length < 2) return false;
+	const s = itemSet.get(lines[0]);
+	return s > 0 && lines.every((i) => itemSet.get(i) === s);
+}
+
 function buildClassRewards({ quests, tdb, table, guides, npcs = {}, objects = {}, races = {}, recorded = {}, frames = null }) {
 	// Spells: what a "teach" spell teaches, names, icons, kinds.
 	const effects = new Map();
@@ -178,8 +191,12 @@ function buildClassRewards({ quests, tdb, table, guides, npcs = {}, objects = {}
 	}
 	const items = new Map(table('Item').map((r) => [Number(r.ID), { cls: Number(r.ClassID), sub: Number(r.SubclassID), icon: Number(r.IconFileDataID) || 0 }]));
 	const itemSparse = new Map();
+	const itemSet = new Map(); // item -> its ItemSparse ItemSet (0: none)
 	try {
-		for (const r of table('ItemSparse')) itemSparse.set(Number(r.ID), r.Display_lang);
+		for (const r of table('ItemSparse')) {
+			itemSparse.set(Number(r.ID), r.Display_lang);
+			itemSet.set(Number(r.ID), Number(r.ItemSet) || 0);
+		}
 	} catch {
 		// Names then come from quests' own data only.
 	}
@@ -265,8 +282,10 @@ function buildClassRewards({ quests, tdb, table, guides, npcs = {}, objects = {}
 	// A class guide's reward (its first `reward` line): on the quest of the
 	// guide that gives it; a spell no quest's data teaches (Forever's own
 	// chains, such as Cat Form) on the guide's last quest. An item goes only on
-	// a quest that gives it, never on another quest of the guide (#4856). The
-	// line says which the card shows. A quest shared with classes beyond the
+	// a quest that gives it, never on another quest of the guide (#4856); one
+	// no class quest's data pays at all (Benediction, Atiesh: the data lacks
+	// the turn-in's reward) still goes on the guide's last quest, as before.
+	// The line says which the card shows. A quest shared with classes beyond the
 	// guide's own (Dungeon Set 2's Components of Importance, one quest for a
 	// group of classes) takes no guide's reward: it would show one class's on
 	// the others' cards (#4856).
@@ -275,14 +294,17 @@ function buildClassRewards({ quests, tdb, table, guides, npcs = {}, objects = {}
 		const r = own.get(q);
 		return g.spell ? !!r && r.spell === g.spell : g.items.some((i) => pays.get(q).has(i));
 	};
+	const paid = new Set();
+	for (const s of pays.values()) for (const i of s) paid.add(i);
 	const guideGiver = new Map(); // guide -> quest
 	for (const g of guides) {
 		if (!g.reward) continue;
+		if (isItemSet(g.reward.lines, itemSet)) continue;
 		const mine = g.quests.filter((q) => ours(q, g));
 		if (!mine.length) continue;
 		const want = g.reward.spell ? { spell: resolve(g.reward.spell), teach: g.reward.spell } : { items: g.reward.items, choice: g.reward.choice && g.reward.items.length > 1 };
 		const hit = mine.find((q) => gives(q, want));
-		const q = hit || (want.spell ? mine[mine.length - 1] : null);
+		const q = hit || (want.spell || !want.items.some((i) => paid.has(i)) ? mine[mine.length - 1] : null);
 		if (!q) continue;
 		const r = { ...(own.get(q) || {}), ...want };
 		r.show = want.spell ? 'spell' : 'item';
@@ -561,6 +583,7 @@ module.exports = {
 	usage,
 	buildClassRewards,
 	classGuides,
+	isItemSet,
 	tableFinder,
 	toLua,
 	async run(argv) {

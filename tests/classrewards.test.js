@@ -205,19 +205,28 @@ test('a quest shared with classes beyond the guide\'s own gets no guide reward a
 	assert.notEqual(of(8962).chain, of(41).chain, 'not in the priest guide\'s chain');
 });
 
-// #4856: a guide whose reward is a set (several `reward item` lines: Dungeon Set 2's eight pieces) gives no single
-// item as its reward; a guide whose first line is a spell keeps it, whatever item lines follow.
-test('a set reward (several `reward item` lines) is no guide reward; a spell first is kept (#4856)', () => {
+// #4856: a guide whose `reward item` lines are a set (their items one ItemSparse ItemSet: Dungeon Set 2's eight
+// pieces) gives no single item as its reward; several item lines that are no set (Call of Fire's totems) keep the
+// first line's, and a guide whose first line is a spell keeps it, whatever item lines follow.
+test('a set reward (several `reward item` lines of one item set) is no guide reward; other item lines keep the first (#4856)', () => {
 	const path = require('node:path');
 	const { classGuides } = require('../tools/commands/classrewards');
 	const of = (cls, name) => classGuides(path.join(__dirname, '..', 'guides', 'forever', 'class', cls)).find((g) => g.file.replace(/\\/g, '/').endsWith(`/${name}.guide`));
 	for (const cls of ['druid', 'hunter', 'mage', 'paladin', 'priest', 'rogue', 'shaman', 'warlock', 'warrior']) {
 		const g = of(cls, 'dungeon-set-2');
 		assert.ok(g, `${cls} has a Dungeon Set 2 guide`);
-		assert.equal(g.reward, null, `${cls}'s Dungeon Set 2 guide names no single item`);
+		assert.ok(g.reward && g.reward.lines && g.reward.lines.length > 1, `${cls}'s Dungeon Set 2 guide lists its pieces for the build`);
 	}
 	assert.deepEqual(of('rogue', 'poisons-alliance').reward, { spell: 2842 }, 'a spell first is the reward');
 	assert.deepEqual(of('warrior', 'quelserrar').reward, { items: [18348], choice: false }, 'one item line is the reward');
+	// The build's test: a set's pieces share one ItemSet; totems (no set), mixed sets or one line are no set.
+	const { isItemSet } = require('../tools/commands/classrewards');
+	const sets = new Map([[1101, 515], [1102, 515], [1103, 516], [1201, 0], [1202, 0]]);
+	assert.equal(isItemSet([1101, 1102], sets), true, 'Dungeon Set 2: one item set');
+	assert.equal(isItemSet([1201, 1202], sets), false, 'Call of Fire: totems of no set');
+	assert.equal(isItemSet([1101, 1103], sets), false, 'two sets are no single set');
+	assert.equal(isItemSet([1101], sets), false, 'one line is no set');
+	assert.equal(isItemSet(undefined, sets), false);
 });
 
 // #4856: `classrewards build --check` builds in memory and exits 1, writing nothing, when the file differs.
