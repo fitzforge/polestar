@@ -1275,7 +1275,7 @@
 					"confidence": "high"
 				}
 			],
-			"note": "The Human, Ras Frostwhisper (5461): He gives and takes this quest. Magistrate Marduke (11286) is a ghost at Caer Darrow in Western Plaguelands, and a player sees and talks to him only with the Spectral Essence trinket (13544) equipped; the trinket is a reward of Kirtonos the Herald (5384), the quest this chain follows. Source: the player report #4686 (in the game, the trinket has to be equipped to see him and take the quest from him); our data: Marduke's spawn and quest lists, and the Spectral Essence among the rewards of 5384."
+			"note": "The Human, Ras Frostwhisper (5461): He gives and takes this quest. Magistrate Marduke (11286) is a ghost at Caer Darrow in Western Plaguelands, and a player sees and talks to him only with the Spectral Essence trinket (13544) equipped; the trinket is a reward of Kirtonos the Herald (5384), the quest this chain follows. Source: the player report #4686 (in the game, the trinket has to be equipped to see him and take the quest from him); the server's creature data: Marduke carries the Shroud of Death aura (10848) that hides Caer Darrow's ghosts, and of those ghosts only he gives or takes quests; our data: Marduke's spawn and quest lists, and the Spectral Essence among the rewards of 5384."
 		},
 		"5462": {
 			"steps": [
@@ -1288,7 +1288,7 @@
 					"confidence": "high"
 				}
 			],
-			"note": "The Dying, Ras Frostwhisper (5462): He gives this quest. Magistrate Marduke (11286) is a ghost at Caer Darrow in Western Plaguelands, and a player sees and talks to him only with the Spectral Essence trinket (13544) equipped; the trinket is a reward of Kirtonos the Herald (5384), the quest this chain follows. Source: the player report #4686 (in the game, the trinket has to be equipped to see him and take the quest from him); our data: Marduke's spawn and quest lists, and the Spectral Essence among the rewards of 5384."
+			"note": "The Dying, Ras Frostwhisper (5462): He gives this quest. Magistrate Marduke (11286) is a ghost at Caer Darrow in Western Plaguelands, and a player sees and talks to him only with the Spectral Essence trinket (13544) equipped; the trinket is a reward of Kirtonos the Herald (5384), the quest this chain follows. Source: the player report #4686 (in the game, the trinket has to be equipped to see him and take the quest from him); the server's creature data: Marduke carries the Shroud of Death aura (10848) that hides Caer Darrow's ghosts, and of those ghosts only he gives or takes quests; our data: Marduke's spawn and quest lists, and the Spectral Essence among the rewards of 5384."
 		},
 		"5465": {
 			"steps": [
@@ -1301,7 +1301,7 @@
 					"confidence": "high"
 				}
 			],
-			"note": "Soulbound Keepsake (5465): He takes this quest in. Magistrate Marduke (11286) is a ghost at Caer Darrow in Western Plaguelands, and a player sees and talks to him only with the Spectral Essence trinket (13544) equipped; the trinket is a reward of Kirtonos the Herald (5384), the quest this chain follows. Source: the player report #4686 (in the game, the trinket has to be equipped to see him and take the quest from him); our data: Marduke's spawn and quest lists, and the Spectral Essence among the rewards of 5384."
+			"note": "Soulbound Keepsake (5465): He takes this quest in. Magistrate Marduke (11286) is a ghost at Caer Darrow in Western Plaguelands, and a player sees and talks to him only with the Spectral Essence trinket (13544) equipped; the trinket is a reward of Kirtonos the Herald (5384), the quest this chain follows. Source: the player report #4686 (in the game, the trinket has to be equipped to see him and take the quest from him); the server's creature data: Marduke carries the Shroud of Death aura (10848) that hides Caer Darrow's ghosts, and of those ghosts only he gives or takes quests; our data: Marduke's spawn and quest lists, and the Spectral Essence among the rewards of 5384."
 		},
 		"5466": {
 			"steps": [
@@ -1314,7 +1314,7 @@
 					"confidence": "high"
 				}
 			],
-			"note": "The Lich, Ras Frostwhisper (5466): He gives and takes this quest. Magistrate Marduke (11286) is a ghost at Caer Darrow in Western Plaguelands, and a player sees and talks to him only with the Spectral Essence trinket (13544) equipped; the trinket is a reward of Kirtonos the Herald (5384), the quest this chain follows. Source: the player report #4686 (in the game, the trinket has to be equipped to see him and take the quest from him); our data: Marduke's spawn and quest lists, and the Spectral Essence among the rewards of 5384."
+			"note": "The Lich, Ras Frostwhisper (5466): He gives and takes this quest. Magistrate Marduke (11286) is a ghost at Caer Darrow in Western Plaguelands, and a player sees and talks to him only with the Spectral Essence trinket (13544) equipped; the trinket is a reward of Kirtonos the Herald (5384), the quest this chain follows. Source: the player report #4686 (in the game, the trinket has to be equipped to see him and take the quest from him); the server's creature data: Marduke carries the Shroud of Death aura (10848) that hides Caer Darrow's ghosts, and of those ghosts only he gives or takes quests; our data: Marduke's spawn and quest lists, and the Spectral Essence among the rewards of 5384."
 		}
 	}
 }
