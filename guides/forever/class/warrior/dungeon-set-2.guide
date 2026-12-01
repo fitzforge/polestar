@@ -120,7 +120,7 @@ step Scorched Ectoplasm
 
 step Frozen Ectoplasm and the Fel Elemental Rod
   zone Winterspring
-  tip The Suffering and Anguished Highborne around Lake Kel'Theril are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. Vi'el sells the rod (40 gold) in the cave at the mouth of Darkwhisper Gorge, with elite demons in the gorge behind. A Shifty Merchant asks for the rod later, so buying it now saves a trip back.
+  tip The Suffering Highborne and Anguished Highborne around Lake Kel'Theril are level 54-56, not elite, and ectoplasm drops only from a ghost that dies inside the Distiller's glow. Vi'el sells the rod (40 gold) in the cave at the mouth of Darkwhisper Gorge, with elite demons in the gorge behind. A Shifty Merchant asks for the rod later, so buying it now saves a trip back.
   level 59
   use 21946 quest 8924.2 @52.9,42.8 map 1452
   collect 21936 quest 8924.2
