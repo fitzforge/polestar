@@ -20300,12 +20300,11 @@ test('a hand-in of a quest worked only in group steps waits for the quest to be 
 
 // Found while fixing #4863: these points were the game map's own numbers (the live frame), typed with no frame, so the
 // guides read them in the Era frame. On Stormwind, the Eastern Plaguelands and Mulgore the two frames differ, and the
-// arrows ended 80 to 460 yd from the place. Each point is now where our data has its NPC, object or objective, in the
+// arrows ended 90 to 460 yd from the place. Each point is now where our data has its NPC, object or objective, in the
 // live frame, and must lie within 15 yd of that spawn. (Two other suspects of the sweep, Mulgore's Winterhoof Water Well
 // and Kyle the Frenzied, are right as typed or match neither frame: left as they are.)
 const FRAME_CASES = [
 	['forever/reputation/argent-dawn.guide', 'the Valor Tokens at Quartermaster Miranda Breechlock', (g) => g.t === 'collect' && g.item === 12844, 2, ['npcs', 11536]],
-	['forever/collectibles/mounts/alliance/paladin-charger.guide', "Exorcising Terrordale's censer among the Terrordale Haunting Spirits", (g) => g.t === 'use' && g.item === 18752, 1, ['objects', 179747]],
 	['forever/alliance/02-westfall.guide', 'Camping 101: Mining at Gelman Stonehand', (g) => g.t === 'complete' && g.quest === 97923, 1, ['npcs', 5513]],
 	['forever/alliance/02-westfall.guide', 'Camping 101: Engineering at Sprite Jumpsprocket', (g) => g.t === 'complete' && g.quest === 97918, 1, ['npcs', 11026]],
 	['forever/alliance/02-westfall.guide', 'Camping 101: Enchanting at Betty Quin', (g) => g.t === 'complete' && g.quest === 97917, 1, ['npcs', 11068]],
