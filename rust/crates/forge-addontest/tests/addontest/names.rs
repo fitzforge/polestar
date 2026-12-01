@@ -339,7 +339,8 @@ emit(N.Instance(2970))
 N.AddChunk("zhCN", "map", 2970, 2970, "\n\n2970\t语言包地图名\n")
 emit(N.Instance(2970))
 N.SetLanguage("enUS")
-emit(N.Instance(2970) or false)"#.into(),
+emit(N.Instance(2970) or false)"#
+			.into(),
 		..Default::default()
 	});
 	assert_eq!(out[0], json!(["沉没之城", "黑喉要塞", "奥卡兹监狱", "塑造者之台", "克罗多克要塞", false, false]));
