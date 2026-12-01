@@ -36,7 +36,10 @@ if [ "${1:-}" = --list ]; then
 fi
 
 unset POLESTAR_TIMING_BUDGETS
+# Both parts run, whichever fails: a failure fails the script at the end.
+status=0
 # shellcheck disable=SC2046
-(cd rust && cargo test --profile quick --locked -p forge-addontest --test addontest -- --test-threads 1 $(filters))
+(cd rust && cargo test --profile quick --locked -p forge-addontest --test addontest -- --test-threads 1 $(filters)) || status=1
 # shellcheck disable=SC2086
-node --test --test-concurrency=1 $NODE
+node --test --test-concurrency=1 $NODE || status=1
+exit "$status"
