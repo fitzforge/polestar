@@ -987,11 +987,10 @@ runs solo or in a raid.
   Letter], which starts [The Dark Iron War]". Nothing for what was already
   done when you log in, reload or join, and never the same line twice.
   During a boss fight, while the game holds chat back, a line waits up to
-  two minutes. The first line says once where to change it. Party members
-  with Polestar see Polestar's star on these lines; your own stay out of
-  your chat unless you turn "Show my own lines in my chat too" on. Also
-  under Options > Questing > Quests > Group: the loot line, hiding other
-  players' Polestar lines, and "Only when someone in the party doesn't have
+  two minutes. The first line says once where to change it. Your own lines
+  stay out of your chat unless you turn "Show my own lines in my chat too"
+  on. Also under Options > Questing > Quests > Group: the loot line, hiding
+  other players' Polestar lines, and "Only when someone in the party doesn't have
   Polestar".
 
 </details>
