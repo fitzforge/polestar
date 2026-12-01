@@ -27,12 +27,15 @@
 -- runs Polestar (Party.AllRunPolestar). The first line sent says once per
 -- account where to turn it off.
 --
--- A chat filter on the party and instance channels draws Polestar's star
--- (the addon's logo) in place of the marker's token for Polestar users, drops
--- your own lines unless party.chatEcho is on, and drops other players' lines
--- with party.chatHideOthers on.
+-- A chat filter on the party and instance channels drops your own lines
+-- unless party.chatEcho is on, and other players' lines with
+-- party.chatHideOthers on. A line it keeps is shown as the client sent it,
+-- never rewritten (#4684): a filter that returns arguments hands the client
+-- all of them back from addon code, the line's id among them, and that
+-- tainted id stays in the chat history, where reporting any player
+-- (FCF_RemoveAllMessagesFromChanSender) compares it and fails.
 
-local ADDON, ns = ...
+local _, ns = ...
 local L, LC = ns.L, ns.LC
 
 local ipairs, pairs, type, tonumber = ipairs, pairs, type, tonumber
@@ -356,14 +359,13 @@ local function apply()
 end
 
 ---------------------------------------------------------------------------
--- The chat filter: Polestar's star for Polestar users
+-- The chat filter: your own lines, and others' on request
 ---------------------------------------------------------------------------
 
 -- The tokens the marker starts with in every language (the locales'
 -- L["{rt1} Polestar: "]: "{rt1} Polestar: ", frFR "{rt1} Polestar : ",
 -- ruRU "{звезда} Polestar: ").
 local TOKENS = { "{rt1}", "{звезда}" }
-PartyChat.ICON = "|TInterface\\AddOns\\" .. ADDON .. "\\Media\\UI\\logo:0|t"
 
 -- A line's marker token length, nil when it is no Polestar line.
 function PartyChat.MarkerToken(msg)
@@ -375,16 +377,16 @@ function PartyChat.MarkerToken(msg)
 end
 
 -- ChatFrameUtil.AddMessageEventFilter's callback: true drops the line;
--- false and the arguments shows it with them.
-local function filter(_, _, msg, author, ...)
-	local n = PartyChat.MarkerToken(msg)
-	if not n then return false end
+-- nothing shows it as the client sent it. It never returns the line's
+-- arguments: any it returned would replace all of them (ChatFrameFilters.lua),
+-- the line id too, tainted (#4684).
+local function filter(_, _, msg, author)
+	if not PartyChat.MarkerToken(msg) then return end
 	if ns.Compat.SenderIsMe(author) then
 		if not ns.Get("party.chatEcho") then return true end
 	elseif ns.Get("party.chatHideOthers") then
 		return true
 	end
-	return false, PartyChat.ICON .. msg:sub(n + 1), author, ...
 end
 
 local FILTERED = { "CHAT_MSG_PARTY", "CHAT_MSG_PARTY_LEADER", "CHAT_MSG_INSTANCE_CHAT", "CHAT_MSG_INSTANCE_CHAT_LEADER" }

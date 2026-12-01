@@ -14,7 +14,6 @@ const FILES: &[&str] = &["Core/Core.xml", "Quests/Party.lua", "Quests/PartyChat.
 const STUBS: &[&str] = &["stub_world.lua", "stub_party.lua"];
 const DEFAULTS: &str = "PolestarDB = { schema = 1 }";
 const MARK: &str = "{rt1} Polestar: ";
-const ICON: &str = "|TInterface\\AddOns\\Polestar\\Media\\UI\\logo:0|t";
 
 const HELPERS: &str = r#"
 local w, p = stub.world, stub.party
@@ -389,7 +388,7 @@ for _, m in ipairs({ "{rt1} Polestar: x", "{rt1} Polestar : x", "{звезда} 
 	emit(p.show("CHAT_MSG_PARTY", m, "Ana-TestRealm") or "dropped")
 end"#,
 	);
-	assert_eq!(shown, vec![json!(format!("{ICON} Polestar: x")), json!(format!("{ICON} Polestar : x")), json!(format!("{ICON} Polestar: x"))]);
+	assert_eq!(shown, vec![json!("{rt1} Polestar: x"), json!("{rt1} Polestar : x"), json!("{звезда} Polestar: x")]);
 }
 
 #[test]
@@ -433,13 +432,40 @@ emit(p.show("CHAT_MSG_PARTY", "{rt1} pull now", "Ana-TestRealm") or "dropped")"#
 	let out = live(script);
 	assert_eq!(
 		out,
-		vec![json!("dropped"), json!(format!("{ICON} Polestar: x")), json!(format!("{ICON} Polestar: x")), json!(format!("{ICON} Polestar: x")), json!("{rt1} pull now")],
-		"own lines dropped by default; others' with Polestar's star; other lines untouched"
+		vec![json!("dropped"), json!("{rt1} Polestar: x"), json!("{звезда} Polestar: x"), json!("{rt1} Polestar: x"), json!("{rt1} pull now")],
+		"own lines dropped by default; others' and other lines as sent"
 	);
 	let echo = with_settings(script, "chatEcho = true");
-	assert_eq!(echo[0], json!(format!("{ICON} Polestar: |cffffff00|Hquest:33:0|h[Plagued Lands]|h|r is ready to turn in")));
+	assert_eq!(echo[0], json!("{rt1} Polestar: |cffffff00|Hquest:33:0|h[Plagued Lands]|h|r is ready to turn in"));
 	let hide = with_settings(script, "chatHideOthers = true");
 	assert_eq!(hide, vec![json!("dropped"), json!("dropped"), json!("dropped"), json!("dropped"), json!("{rt1} pull now")]);
+}
+
+// #4684: the client takes a filter's returns after the first as all of the line's arguments
+// (ChatFrameFilters.lua), so a line the filter keeps must come back with nothing: arguments handed back
+// from addon code carry its taint, the line id (arg11) into the chat history, and reporting a player
+// then fails comparing it. Here the filter gets the client's 14 arguments, a line id among them.
+#[test]
+fn party_chat_the_filter_hands_no_arguments_back_for_a_line_it_keeps() {
+	let script = r##"
+local function count(first, ...) return first == true and "drop" or select("#", first, ...) end
+local function returns(event, msg, author)
+	local out = {}
+	for _, f in ipairs(p.filters[event] or {}) do
+		out[#out + 1] = count(f(nil, event, msg, author, "", "", author, "", 0, 0, "", 0, 4242, "Player-1-0002", 0, false))
+	end
+	return out
+end
+emit(returns("CHAT_MSG_PARTY", "{rt1} Polestar: x", "Ana-TestRealm"))
+emit(returns("CHAT_MSG_PARTY", "{rt1} Polestar: x", "Testchar"))
+emit(returns("CHAT_MSG_INSTANCE_CHAT", "{rt1} pull now", "Ana-TestRealm"))"##;
+	let out = live(script);
+	let kept = |v: &Value| v.as_array().map(|a| !a.is_empty() && a.iter().all(|n| n.as_u64().is_some_and(|n| n <= 1))).unwrap_or(false);
+	assert!(kept(&out[0]), "another player's Polestar line: {:?}", out[0]);
+	assert_eq!(out[1], json!(["drop"]), "your own line, chatEcho off");
+	assert!(kept(&out[2]), "a line that is not Polestar's: {:?}", out[2]);
+	let echo = with_settings(script, "chatEcho = true");
+	assert!(kept(&echo[1]), "your own line with chatEcho on: {:?}", echo[1]);
 }
 
 #[test]
