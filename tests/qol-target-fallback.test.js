@@ -380,6 +380,24 @@ test('a Brazilian Portuguese client, whose target marker has no /tm, gets the sk
 	}
 });
 
+test('on a Brazilian Portuguese client a long mixed macro still fits 255 bytes with its mark lines last (#4181)', () => {
+	const rows = run(String.raw`
+		local long = string.rep("狼", 24)
+		setup("Madame Eva", { "Skeletal Fiend", long })
+		world(unit("Madame Eva")); emit(click(PolestarTargetButton))
+		world(unit("Skeletal Fiend", true)); emit(click(PolestarTargetButton))
+		-- Pressed again on the Skeletal Fiend: the next name, the long one.
+		world(unit("Skeletal Fiend", true), unit(long, true)); emit(click(PolestarTargetButton))
+	`, PTBR);
+	assert.deepEqual(rows.map(outcome), [['Madame Eva', 1, 1], ['Skeletal Fiend', 8, 1], ['狼'.repeat(24), 8, 1]]);
+	for (const row of rows) {
+		assert.ok(Buffer.byteLength(row.macro) <= 255, row.macro);
+		assert.match(row.macro, /\n\/ping \[@target\](\n\/marcadordealvo \[@target,[^\n]+\] [!~]\d)+$/, row.macro);
+	}
+	// The NPC-first press holds both kinds: the mob's line, then the NPC's.
+	assert.match(rows[0].macro, /\n\/marcadordealvo \[@target,harm,nodead\] !8\n\/marcadordealvo \[@target,noharm,nodead\] !1$/);
+});
+
 test('a client with /tm among its target marker words keeps /tm (#4181)', () => {
 	const rows = run(MARKED, DEDE);
 	const last = rows.pop();
