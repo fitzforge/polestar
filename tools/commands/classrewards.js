@@ -17,26 +17,32 @@
 //   guides/                         every guide with a `class` header: its
 //                                   first `reward spell` / `reward item` line is
 //                                   what its chain is for (Forever's own
-//                                   chains, such as Cat Form, have no TDB row)
+//                                   chains, such as Cat Form, have no TDB row);
+//                                   none for a set (several `reward item` lines)
 //
 // Each class quest takes its chain's final reward: the reward of the
 // furthest quest after it (following the links) that gives one. A class
 // guide's quests that no link joins (Forever's custom chains) are one chain.
+// A guide's item goes only on a quest that gives it, and a quest shared with
+// classes beyond the guide's own takes no guide's reward (#4856).
+//
+// --check builds in memory and exits 1 when the committed file differs.
 
 const fs = require('node:fs');
 const path = require('node:path');
 const { parseArgs } = require('node:util');
-const { header } = require('../lib/generated');
+const { header, reportSync } = require('../lib/generated');
 const { parseCsv } = require('../lib/data/csv');
 const { parseGuide } = require('../lib/dsl/parse');
 const { ROOT, DATA, SOURCES } = require('../lib/paths');
 
-const usage = `usage: node tools/polestar.js classrewards build [--data <dir>] [--sources <dir>] [--guides <dir>] [--lua <file>]
+const usage = `usage: node tools/polestar.js classrewards build [--data <dir>] [--sources <dir>] [--guides <dir>] [--lua <file>] [--check]
 
   --data <dir>     data/forever (quests.json)
   --sources <dir>  data/sources (forever-tdb/extract.json, client-tables/, wago/)
   --guides <dir>   the guides (default: guides/)
-  --lua <file>     output (default: addon/Polestar/UI/ClassRewards.lua)`;
+  --lua <file>     output (default: addon/Polestar/UI/ClassRewards.lua)
+  --check          compare instead of writing: exit 1 when the file is out of date`;
 
 const CLASS_BITS = { WARRIOR: 1, PALADIN: 2, HUNTER: 4, ROGUE: 8, PRIEST: 16, SHAMAN: 64, MAGE: 128, WARLOCK: 256, DRUID: 1024 };
 const ALL_CLASSES = Object.values(CLASS_BITS).reduce((a, b) => a | b, 0);
@@ -119,8 +125,10 @@ function classGuides(dir) {
 		const lines = g.header.reward || [];
 		let reward = null;
 		const first = lines.find((r) => r.spell || r.item);
+		// A set (several `reward item` lines: Dungeon Set 2's eight pieces) is no single item: no guide reward (#4856).
+		const itemLines = new Set(lines.filter((r) => r.item).map((r) => r.line)).size;
 		if (first && first.spell) reward = { spell: first.spell };
-		else if (first) reward = { items: lines.filter((r) => r.item && r.line === first.line).map((r) => r.item), choice: !!first.choice };
+		else if (first && itemLines === 1) reward = { items: lines.filter((r) => r.item && r.line === first.line).map((r) => r.item), choice: !!first.choice };
 		const quests = [];
 		const holds = {};
 		const opening = (g.header.levels && g.header.levels.min) || 1;
@@ -230,6 +238,7 @@ function buildClassRewards({ quests, tdb, table, guides, npcs = {}, objects = {}
 	}
 	const tq = (tdb && tdb.quests) || {};
 	const own = new Map();
+	const pays = new Map(); // quest -> every item its turn-in gives (fixed and choices), for a guide's `reward item`
 	for (const q of mask.keys()) {
 		const r = {};
 		const t = tq[q];
@@ -240,8 +249,10 @@ function buildClassRewards({ quests, tdb, table, guides, npcs = {}, objects = {}
 		}
 		const seen = recorded[q];
 		const w = seen && seen.trusted && ((seen.items || []).length || (seen.choices || []).length) ? seen : webOf(quests[q]);
-		const fixed = ((w && w.items) || []).map((e) => Number(Array.isArray(e) ? e[0] : e)).filter(kept);
-		const choices = ((w && w.choices) || []).map((e) => Number(Array.isArray(e) ? e[0] : e)).filter(kept);
+		const ids = (list) => (list || []).map((e) => Number(Array.isArray(e) ? e[0] : e));
+		pays.set(q, new Set([...ids(w && w.items), ...ids(w && w.choices)]));
+		const fixed = ids(w && w.items).filter(kept);
+		const choices = ids(w && w.choices).filter(kept);
 		if (fixed.length) r.items = [fixed.find(isTotem) || fixed[0]];
 		else if (choices.length) {
 			r.items = choices;
@@ -252,17 +263,27 @@ function buildClassRewards({ quests, tdb, table, guides, npcs = {}, objects = {}
 		own.set(q, r);
 	}
 	// A class guide's reward (its first `reward` line): on the quest of the
-	// guide that gives it, else the guide's last quest; the line says which
-	// the card shows.
-	const gives = (r, g) => r && ((g.spell && r.spell === g.spell) || (g.items && r.items && r.items.some((i) => g.items.includes(i))));
+	// guide that gives it; a spell no quest's data teaches (Forever's own
+	// chains, such as Cat Form) on the guide's last quest. An item goes only on
+	// a quest that gives it, never on another quest of the guide (#4856). The
+	// line says which the card shows. A quest shared with classes beyond the
+	// guide's own (Dungeon Set 2's Components of Importance, one quest for a
+	// group of classes) takes no guide's reward: it would show one class's on
+	// the others' cards (#4856).
+	const ours = (q, g) => mask.has(q) && (mask.get(q) & g.mask) !== 0 && (mask.get(q) & ~g.mask) === 0;
+	const gives = (q, g) => {
+		const r = own.get(q);
+		return g.spell ? !!r && r.spell === g.spell : g.items.some((i) => pays.get(q).has(i));
+	};
 	const guideGiver = new Map(); // guide -> quest
 	for (const g of guides) {
 		if (!g.reward) continue;
-		const mine = g.quests.filter((q) => mask.has(q) && mask.get(q) & g.mask);
+		const mine = g.quests.filter((q) => ours(q, g));
 		if (!mine.length) continue;
 		const want = g.reward.spell ? { spell: resolve(g.reward.spell), teach: g.reward.spell } : { items: g.reward.items, choice: g.reward.choice && g.reward.items.length > 1 };
-		const hit = mine.find((q) => gives(own.get(q), want));
-		const q = hit || mine[mine.length - 1];
+		const hit = mine.find((q) => gives(q, want));
+		const q = hit || (want.spell ? mine[mine.length - 1] : null);
+		if (!q) continue;
 		const r = { ...(own.get(q) || {}), ...want };
 		r.show = want.spell ? 'spell' : 'item';
 		own.set(q, r);
@@ -338,7 +359,7 @@ function buildClassRewards({ quests, tdb, table, guides, npcs = {}, objects = {}
 	// A class guide's quests no link leads to a reward (Forever's own chains,
 	// such as Cat Form): the guide's reward, in its giver's chain.
 	for (const [g, q] of guideGiver) {
-		for (const o of g.quests) if (mask.has(o) && mask.get(o) & g.mask && !giverOf.has(o)) {
+		for (const o of g.quests) if (ours(o, g) && !giverOf.has(o)) {
 			giverOf.set(o, q);
 			union(o, q);
 		}
@@ -548,7 +569,7 @@ module.exports = {
 			console.error(usage);
 			return 2;
 		}
-		const { values } = parseArgs({ args: rest, options: { data: { type: 'string' }, sources: { type: 'string' }, guides: { type: 'string' }, lua: { type: 'string' } } });
+		const { values } = parseArgs({ args: rest, options: { data: { type: 'string' }, sources: { type: 'string' }, guides: { type: 'string' }, lua: { type: 'string' }, check: { type: 'boolean' } } });
 		const dataDir = path.resolve(values.data || DATA);
 		const sources = path.resolve(values.sources || SOURCES);
 		const quests = JSON.parse(fs.readFileSync(path.join(dataDir, 'quests.json'), 'utf8'));
@@ -563,6 +584,7 @@ module.exports = {
 		const frames = JSON.parse(fs.readFileSync(path.join(dataDir, 'map-frames.json'), 'utf8'));
 		const data = { ...buildClassRewards({ quests, tdb, table: tableFinder(sources), guides, npcs, objects, races, recorded, frames }) };
 		const out = path.resolve(values.lua || path.join(ROOT, 'addon', 'Polestar', 'UI', 'ClassRewards.lua'));
+		if (values.check) return reportSync({ [path.basename(out)]: toLua(data) }, path.dirname(out), { check: true, command: 'classrewards build' });
 		fs.mkdirSync(path.dirname(out), { recursive: true });
 		fs.writeFileSync(out, toLua(data));
 		const withReward = data.quests.filter((e) => e.reward).length;

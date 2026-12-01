@@ -245,6 +245,19 @@ version throughout.
    Forever build's TaxiNodes and TaxiPath in `data/sources`: `forge data
    sources --only builders`): check `git diff` before committing.
 
+   The class-quest cards' data, `addon/Polestar/UI/ClassRewards.lua`, is
+   built from the data and the Class guides' `reward` lines, and nothing
+   else rebuilds it: it went unchanged from 0.4.3.1 while 0.4.4 brought the
+   Dungeon Set 2 guides, which then had no card (#4856). After the data
+   build and the last change to a Class guide, check it:
+
+   ```sh
+   node tools/polestar.js classrewards build --check   # exit 1: out of date
+   ```
+
+   When it is out of date, rebuild it (`classrewards build`), read the
+   diff (only the chains whose data or guides changed move) and commit it.
+
    Pass `--recordings` with the maintainer's recordings archive (pulled and
    re-sessioned just before: `forge record pull`, `forge record resession`).
    Without it the build reads `data/recordings`, which a release checkout

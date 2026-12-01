@@ -10514,7 +10514,10 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   quest from it on along the links that teaches a spell (TDB RewardSpell, a
   "teach" spell resolved through SpellEffect), else the nearest that gives a
   weapon, armour or totem; a class guide's first `reward` line goes on the
-  guide quest that gives it, else its last quest.
+  guide quest that gives it, a spell no quest's data teaches on its last
+  quest, an item never on a quest that does not give it; a set (several
+  `reward item` lines) and a quest shared with classes beyond the guide's
+  take no guide reward (#4856).
   The step's class accept folds into the card ("Accept from <giver>, <zone>"
   with the step's tick box, `ClassCard.Fold`); GuideFrame lists no row for it.
   A step that also hands in another class quest still in the log (Brine in
