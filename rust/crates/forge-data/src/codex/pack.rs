@@ -487,10 +487,10 @@ fn encode_quest(rec: &V) -> Result<String, String> {
 	if rec.get("how").truthy() {
 		parts.push(format!("h{}", esc(&rec.get("how"))));
 	}
-	// The facts about taking it, shown on its accept (merge.rs `public_how_accept`, #4898): b<text>. An older reader
-	// skips it (no objective kind is b).
+	// The facts about taking it, shown on its accept (merge.rs `public_how_accept`, #4898): d<text>. An older reader
+	// skips it (no objective kind or quest field is d).
 	if rec.get("howAccept").truthy() {
-		parts.push(format!("b{}", esc(&rec.get("howAccept"))));
+		parts.push(format!("d{}", esc(&rec.get("howAccept"))));
 	}
 	// Handed in at one talk, never in the log (#2686: Bloodpetal Sprouts): `d`. An older reader skips it (no objective
 	// kind is d).
