@@ -52,11 +52,11 @@ end
 -- (rows, caches).
 local C = {}
 function C.autoAccept()
-	return { kind = "toggle", key = "behavior.autoAccept", label = L["Auto-accept quests"], help = L["Only quests in the next steps of your open guides. Hold Shift to skip."],
+	return { kind = "toggle", key = "behavior.autoAccept", label = L["Auto-accept guide quests"], help = L["Only quests in the next steps of your open guides. Hold Shift to skip."],
 		search = "auto accept, auto quest, accept quests automatically, autoaccept, pick up quests, accept guide quests" }
 end
 function C.autoTurnin()
-	return { kind = "toggle", key = "behavior.autoTurnin", label = L["Auto turn-in quests"], help = L["Never picks between rewards. Hold Shift to skip."],
+	return { kind = "toggle", key = "behavior.autoTurnin", label = L["Auto turn-in guide quests"], help = L["Never picks between rewards. Hold Shift to skip."],
 		search = "auto turn in, auto complete, hand in quests automatically, turnin, autoturnin, complete quests, turn in guide quests" }
 end
 function C.instantQuestText()

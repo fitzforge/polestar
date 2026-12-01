@@ -1583,6 +1583,7 @@ L["Passes through"] = "Durchquert"
 L["Tools"] = "Werkzeuge"
 L["%s: optional class quests"] = "%s: optionale Klassenquests"
 L["Import a guide"] = "Guide importieren"
+-- L["Choose one per row"] = ""
 
 -- UI/Report.lua
 L["skipped"] = "übersprungen"
@@ -2748,6 +2749,9 @@ L["Step errands"] = "Schritterledigungen"
 L["Level pace"] = "Stufentempo"
 -- L["Clicking an objective row, an NPC heading or a While you're here line also targets its mob or NPC outside combat, using the Target button's marking settings. This replaces your current target. A failed search clears it."] = ""
 L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "Dein Ruhestein bei den Aktions-Buttons, neben dem Questgegenstand- und dem Ziel-Button, solange der Guide dich zum Ruhestein schickt; und solange die nächste Etappe der Route ein Klassenteleport oder der Ruhestein ist, genau dieser (der Reise-Button unter dem Pfeil tritt dann zurück). Belegbar. Der Reise-Button unter dem Pfeil hat einen eigenen Schalter: Schaltest du diesen hier aus, bleibt jener an."
+-- L["On, the target button's left click and the step key also ping the mob or NPC they target, so your group sees it behind rocks and buildings. Never in a raid unless you lead or assist. A right-click on the target button or on a name in its list always pings, and so do the key bindings \"Target and ping\" and \"Step button and ping\" below. The rare buttons always ping."] = ""
+-- L["A key that targets what the target button finds and pings it for your group, as a right-click on the button does."] = ""
+-- L["A key that does what the step key does and pings the mob or NPC it targets for your group."] = ""
 
 -- Rares/View.lua, Rares/Options.lua
 L["Seen"] = "Gesehen"
@@ -5483,8 +5487,8 @@ L["Accepts the guide's quests when you talk to their givers."] = "Nimmt die Ques
 L["Hands in the guide's quests when you talk to their NPCs."] = "Gibt die Quests des Guides ab, wenn du mit ihren NPCs sprichst."
 L["The way to the goal on the world map and the minimap."] = "Der Weg zum Ziel auf der Weltkarte und der Minikarte."
 L["All settings…"] = "Alle Einstellungen…"
--- L["Auto-accept quests"] = ""
--- L["Auto turn-in quests"] = ""
+-- L["Auto-accept guide quests"] = ""
+-- L["Auto turn-in guide quests"] = ""
 
 -- UI/OptionsLoader.lua
 L["Polestar's settings open when combat ends."] = "Polestars Einstellungen öffnen sich, wenn der Kampf endet."

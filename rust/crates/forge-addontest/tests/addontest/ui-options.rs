@@ -1453,7 +1453,7 @@ fn search_for_ping_finds_ping_what_they_target_and_the_two_ping_bindings_first_a
 	assert_eq!(keys, ["Step button and ping", "Target and ping"], "\"keybind ping\": the two bindings lead: {:?}", ids("keybind ping"));
 }
 
-// The quest automation switches are "Auto-accept quests" and "Auto turn-in quests", as in Quick settings (#4858):
+// The quest automation switches are "Auto-accept guide quests" and "Auto turn-in guide quests", as in Quick settings (#4858):
 // "accept", "turn in" and "auto" still find them, and so do their old names, "Accept guide quests" and "Turn in
 // guide quests".
 #[test]

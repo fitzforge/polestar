@@ -2168,6 +2168,9 @@ L["Step errands"] = "步驟雜務"
 L["Level pace"] = "升級節奏"
 -- L["Clicking an objective row, an NPC heading or a While you're here line also targets its mob or NPC outside combat, using the Target button's marking settings. This replaces your current target. A failed search clears it."] = ""
 L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "指南要你使用爐石時，以及路線的下一段是職業傳送或爐石時，在動作按鈕中、任務物品按鈕和目標按鈕旁顯示該施放（此時箭頭下方的旅行按鈕會讓開）。可綁定。箭頭下方的旅行按鈕有自己的開關：關閉這個不會關閉那個。"
+-- L["On, the target button's left click and the step key also ping the mob or NPC they target, so your group sees it behind rocks and buildings. Never in a raid unless you lead or assist. A right-click on the target button or on a name in its list always pings, and so do the key bindings \"Target and ping\" and \"Step button and ping\" below. The rare buttons always ping."] = ""
+-- L["A key that targets what the target button finds and pings it for your group, as a right-click on the button does."] = ""
+-- L["A key that does what the step key does and pings the mob or NPC it targets for your group."] = ""
 
 -- Lookup/Sources.lua
 L["Alliance only"] = "僅限聯盟"
@@ -2827,6 +2830,7 @@ L["Passes through"] = "途經"
 L["Tools"] = "工具"
 L["%s: optional class quests"] = "%s：選擇性職業任務"
 L["Import a guide"] = "匯入指南"
+-- L["Choose one per row"] = ""
 
 -- UI/Lookup.lua
 L["Companion"] = "小寵物"
@@ -5727,8 +5731,8 @@ L["Accepts the guide's quests when you talk to their givers."] = "與任務給�
 L["Hands in the guide's quests when you talk to their NPCs."] = "與 NPC 交談時繳交指南的任務。"
 L["The way to the goal on the world map and the minimap."] = "在世界地圖與小地圖上通往目標的路。"
 L["All settings…"] = "所有設定…"
--- L["Auto-accept quests"] = ""
--- L["Auto turn-in quests"] = ""
+-- L["Auto-accept guide quests"] = ""
+-- L["Auto turn-in guide quests"] = ""
 
 -- UI/OptionsLoader.lua
 L["Polestar's settings open when combat ends."] = "Polestar 的設定會在戰鬥結束後開啟。"

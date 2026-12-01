@@ -2168,6 +2168,9 @@ L["Step errands"] = "단계 심부름"
 L["Level pace"] = "레벨 속도"
 -- L["Clicking an objective row, an NPC heading or a While you're here line also targets its mob or NPC outside combat, using the Target button's marking settings. This replaces your current target. A failed search clears it."] = ""
 L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "가이드가 귀환석 사용을 지시하는 동안, 그리고 경로의 다음 구간이 직업 순간이동이나 귀환석인 동안 그 시전을, 퀘스트 아이템 버튼과 대상 버튼 옆 행동 버튼 묶음에 표시합니다(그때 화살표 아래 이동 버튼은 물러납니다). 단축키 지정 가능. 화살표 아래 이동 버튼은 따로 켜고 끕니다: 이것을 꺼도 그쪽은 켜진 채로 남습니다."
+-- L["On, the target button's left click and the step key also ping the mob or NPC they target, so your group sees it behind rocks and buildings. Never in a raid unless you lead or assist. A right-click on the target button or on a name in its list always pings, and so do the key bindings \"Target and ping\" and \"Step button and ping\" below. The rare buttons always ping."] = ""
+-- L["A key that targets what the target button finds and pings it for your group, as a right-click on the button does."] = ""
+-- L["A key that does what the step key does and pings the mob or NPC it targets for your group."] = ""
 
 -- Lookup/Sources.lua
 L["Alliance only"] = "얼라이언스 전용"
@@ -2827,6 +2830,7 @@ L["Passes through"] = "지나가는 지역"
 L["Tools"] = "도구"
 L["%s: optional class quests"] = "%s: 선택 직업 퀘스트"
 L["Import a guide"] = "가이드 가져오기"
+-- L["Choose one per row"] = ""
 
 -- UI/Lookup.lua
 L["Companion"] = "애완동물"
@@ -5727,8 +5731,8 @@ L["Accepts the guide's quests when you talk to their givers."] = "퀘스트 제�
 L["Hands in the guide's quests when you talk to their NPCs."] = "NPC와 대화하면 가이드 퀘스트를 제출합니다."
 L["The way to the goal on the world map and the minimap."] = "지도와 미니맵에 표시되는 목표까지의 길."
 L["All settings…"] = "모든 설정…"
--- L["Auto-accept quests"] = ""
--- L["Auto turn-in quests"] = ""
+-- L["Auto-accept guide quests"] = ""
+-- L["Auto turn-in guide quests"] = ""
 
 -- UI/OptionsLoader.lua
 L["Polestar's settings open when combat ends."] = "Polestar 설정은 전투가 끝나면 열립니다."
