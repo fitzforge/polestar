@@ -367,3 +367,43 @@ test('the target button puts nearby mobs before a far step NPC after the clicked
 	assert.deepEqual(far, ['Demar Brant', 'Roosting Duskbat', 'Scout Bolain']);
 	assert.deepEqual(outcome(fallback), ['Roosting Duskbat', 8, 1]);
 });
+
+// Barrens 14-23: "Accept Southsea Freebooters" from Gazlowe while Along the way
+// collects Raptor Heads from the Sunscale raptors (#4884).
+const BARRENS = String.raw`
+	Polestar.Set("behavior.whileHereRadius", 300)
+	local along = { { t = "collect", itemName = "Raptor Head", step = 40, index = 1, status = "active",
+		fromNpcs = { { npc = 3254, npcName = "Sunscale Lashtail" }, { npc = 3255, npcName = "Sunscale Screecher" } } } }
+	q.Engine.GetAlong = function() return { { goals = along } } end
+	q.Engine.AlongGoal = function(s, g) if s == 40 and g == 1 then return along[1] end end
+	local gazlowe = { t = "accept", npcName = "Gazlowe", quest = 887, map = 9000, x = 92, y = 92 }
+	local function near() q.player.wx, q.player.wy = -840, -840 end
+	local function far() q.player.wx, q.player.wy = 0, 0 end
+`;
+
+test('the target button names the step\'s NPC beside Along the way mobs: first near it, after them farther (#4884)', () => {
+	const [near, far, ownKill] = run(BARRENS + `
+		near(); q.step({ gazlowe })
+		emit(B.TargetNames(nil, nil, true, true))
+		far(); q.step({ gazlowe })
+		emit(B.TargetNames(nil, nil, true, true))
+		-- A step with a mob of its own names its mobs, not its NPCs.
+		near(); q.step({ { t = "kill", target = "Razormane Thornweaver" }, gazlowe })
+		emit(B.TargetNames(nil, nil, true, true))
+	`);
+	assert.deepEqual(near, ['Gazlowe', 'Sunscale Lashtail', 'Sunscale Screecher']);
+	assert.deepEqual(far, ['Sunscale Lashtail', 'Sunscale Screecher', 'Gazlowe']);
+	assert.deepEqual(ownKill, ['Razormane Thornweaver', 'Sunscale Lashtail', 'Sunscale Screecher']);
+});
+
+test('walking into the radius of the step\'s NPC puts it before the Along the way mobs (#4884)', () => {
+	const rows = run(BARRENS + `
+		far(); q.step({ gazlowe })
+		world(unit("Gazlowe"), unit("Sunscale Lashtail", true), unit("Sunscale Screecher", true))
+		emit(click(PolestarTargetButton))
+		near(); stub.advance(1.1)
+		world(unit("Gazlowe"), unit("Sunscale Lashtail", true), unit("Sunscale Screecher", true))
+		emit(click(PolestarTargetButton))
+	`);
+	assert.deepEqual(rows.map(outcome), [['Sunscale Lashtail', 8, 1], ['Gazlowe', 1, 1]]);
+});

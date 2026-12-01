@@ -1785,13 +1785,15 @@ end
 -- (default MAX_NAMES; the target list asks for qol.targetRows, at most
 -- TL.MAX), so a goal with many mobs (five creatures drop the Nightsaber
 -- Fang) cannot crowd out the goals after it. view, raw: QoL.CurrentStep()'s,
--- when the caller has them. npcs: on a step with no mob to name, the step's
--- own NPC goals' NPCs (the target button; the step key and its loot check
--- want mobs only). here: after the step's own mobs (or with none), the mobs
--- of the While you're here rows the same way, nearest row first (the
--- arrow's row first). After the step's NPCs too, while the player is within
--- the While you're here radius of one of them; farther from all of them,
--- the rows' mobs come first and the NPCs after (#1441, #1623). A row the
+-- when the caller has them. npcs: on a step with no mob of its own to name
+-- (the Along the way goals' do not count, #4884), the step's own NPC goals'
+-- NPCs (the target button; the step key and its loot check want mobs only),
+-- then the Along the way goals' mobs. here: after the step's own mobs (or
+-- with none), the mobs of the While you're here rows the same way, nearest
+-- row first (the arrow's row first). After the step's NPCs too, while the
+-- player is within the While you're here radius of one of them; farther
+-- from all of them, the Along the way and the rows' mobs come first and the
+-- NPCs after (#1441, #1623). A row the
 -- arrow points at (the player clicked it) comes before the step's own goals:
 -- the player chose to go and do it (#2011). A clicked row with an NPC (a
 -- pick-up, a hand-in) names that NPC first, with the remaining names in
@@ -1848,11 +1850,13 @@ function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 			named = #goalNames[goalCount] > 0
 		end
 	end
-	for g = 1, #goals do
+	-- The step's own mobs. Only they (and the aimed row's) decide whether
+	-- its NPCs are named: an Along the way kill or collect does not (#4884).
+	for g = 1, own do
 		local gv = goals[g]
 		local rg = raws and raws[g] or gv
 		if QoL.Open(gv) and mobGoal(gv, rg) then
-			if g <= own then newGoal(gv.t, stepIndex, g) else newGoal(gv.t, gv.step, gv.index) end
+			newGoal(gv.t, stepIndex, g)
 			addGoalNames(gv, rg, qdb)
 			named = named or #goalNames[goalCount] > 0
 		end
@@ -1876,19 +1880,37 @@ function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 			end
 		end
 	end
-	arrowFirst(1)
-	interleave(1, names, nameVerb, nameNpc, nameSpecial, nameSeen)
+	-- The step's NPCs take their names before the Along the way goals'
+	-- mobs, which share theirs the way the step's own mobs do.
+	local first, npcEnd = 1, 0
+	if npcNamed then
+		arrowFirst(1)
+		interleave(1, names, nameVerb, nameNpc, nameSpecial, nameSeen)
+		first, npcEnd = goalCount + 1, #names
+	end
+	for g = own + 1, #goals do
+		local gv = goals[g]
+		local rg = raws and raws[g] or gv
+		if QoL.Open(gv) and mobGoal(gv, rg) then
+			newGoal(gv.t, gv.step, gv.index)
+			addGoalNames(gv, rg, qdb)
+		end
+	end
+	arrowFirst(first)
+	interleave(first, names, nameVerb, nameNpc, nameSpecial, nameSeen)
 	if here then
-		local first, before = goalCount + 1, #names
+		first = goalCount + 1
 		addHereGoals(qdb, aimed)
 		arrowFirst(first)
 		interleave(first, names, nameVerb, nameNpc, nameSpecial, nameSeen)
-		if npcNamed and #names > before then
-			npcSpots(goals, raws, own)
-			farWatch = npcsFar()
-			local firstStepNpc = aimedNpc and goalNames[1][1] and 2 or 1
-			if farWatch then moveBehind(firstStepNpc, before, #names, names, nameVerb, nameNpc, nameSpecial) end
-		end
+	end
+	-- The Along the way and While you're here mobs after the step's NPCs,
+	-- or before them while the player is beyond the radius of all of them.
+	if npcNamed and #names > npcEnd then
+		npcSpots(goals, raws, own)
+		farWatch = npcsFar()
+		local firstStepNpc = aimedNpc and goalNames[1][1] and 2 or 1
+		if farWatch then moveBehind(firstStepNpc, npcEnd, #names, names, nameVerb, nameNpc, nameSpecial) end
 	end
 	TL.keep = false
 	return names, nameVerb, nameNpc, nameSpecial
