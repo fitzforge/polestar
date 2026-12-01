@@ -1285,7 +1285,6 @@ fn a_saved_ping_what_they_target_survives_the_load_no_migration_drops_it() {
 			})
 		"#
 		.into(),
-		..Default::default()
 	});
 	assert_eq!(out[0], json!({ "on": true, "alt": true, "migration": false, "ping": "/ping [@target]" }), "the saved value stays, no migration ran");
 }
