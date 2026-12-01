@@ -20414,8 +20414,8 @@ test("forever/horde/50-60/05-eastern-plaguelands.guide: utricularian's report: t
 
 // #4935 (Mev, Discord): a level 24 Priest died to Ilkrud Magthrull (The Tower of Althalaxx, 973) more than once and
 // finished him only with a second player, while every other part of 06-ashenvale was easy, and the step gave no
-// warning. He is level 24 and not elite; four Felslayers (22-23) stand within a few yards of him and he summons
-// guardians at three-quarters health. The step's tip now warns, names the guards and says a friend helps.
+// warning. He is level 24 and not elite; two Felslayers (22-23) stand about ten yards from him and he summons
+// voidwalkers below half health. The step's tip now warns, names the guards and says a friend helps.
 test('Ashenvale (#4935): the Ilkrud Magthrull step warns of his guards and his summons', { skip }, () => {
 	const list = goals(ASHENVALE);
 	const tome = list[at(list, "collect 5533 (Ilkrud Magthrull's Tome)", (g) => g.t === 'collect' && g.item === 5533)];
