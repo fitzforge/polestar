@@ -16858,6 +16858,28 @@
 			"issue": 4850
 		},
 		{
+			"id": "4924-krom-grul-level-53",
+			"faction": "Horde",
+			"at": { "quest": 3822, "goal": "objective", "objective": 1, "guide": "forever/horde/50-60/01-un-goro-crater" },
+			"when": "level>=53",
+			"note": "Krom'Grul (3822) is offered by the game from level 48, in Sha'ni Proudtusk's window right after Sha'ni Proudtusk (3821) is handed in, while the guide takes it from 53 (horde-50-60-tidy-kromgrul-53). His step waits for 53 too, so a character who takes it there under 53 carries it instead of being sent at Krom'Grul (54).",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4924: an Orc Hunter at 52 (36%) stood on Thal'trak's hand-in step with 3822 at 0/1" }
+			],
+			"issue": 4924
+		},
+		{
+			"id": "4924-thaltrak-krom-grul-hand-in-ready",
+			"faction": "Horde",
+			"at": { "quest": 3822, "goal": "turnin", "guide": "forever/horde/50-60/01-un-goro-crater" },
+			"when": "complete 3822",
+			"note": "#4924: Thal'trak's hand-in of Krom'Grul shows only with Sha'ni's Nose-Ring in hand. A character who took the quest from Sha'ni's window after the guide had passed Krom'Grul's step was sent to Kargath at 0/1.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4924: see 4924-krom-grul-level-53" }
+			],
+			"issue": 4924
+		},
+		{
 			"id": "horde-booty-bay-stoleys-debt-level-40",
 			"faction": "Horde",
 			"at": {
