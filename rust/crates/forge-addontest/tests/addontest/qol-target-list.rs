@@ -613,6 +613,12 @@ fn target_list_on_the_way_to_an_npc_the_player_picked_names_that_npc_first_until
 		-- Back to the guide.
 		go(nil)
 		emit(names())
+		-- A name in the client's language by its id: /targetexact needs the client's.
+		Polestar.Names = Polestar.Names or {}
+		local npc = Polestar.Names.Npc
+		Polestar.Names.Npc = function(id) if id == 901 then return "Grimand Elmore (de)" end return npc and npc(id) end
+		go({ name = "Grimand Elmore", label = "Repair", npc = { name = "Grimand Elmore", id = 901 } })
+		emit(names()[1])
 	"#);
 	let step = json!(["Kobold Vermin", "Kobold Worker", "Kobold Laborer"]);
 	assert_eq!(out[0], step);
@@ -622,6 +628,7 @@ fn target_list_on_the_way_to_an_npc_the_player_picked_names_that_npc_first_until
 	assert_eq!(out[4], json!(["Kobold Worker", "Kobold Vermin", "Kobold Laborer"]));
 	assert_eq!(out[5], step);
 	assert_eq!(out[6], step);
+	assert_eq!(out[7], "Grimand Elmore (de)");
 }
 
 #[test]

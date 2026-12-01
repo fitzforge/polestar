@@ -1791,7 +1791,10 @@ function TL.tripFirst()
 	local Nav = ns.Nav
 	local trip = Nav and Nav.Trip and Nav.Trip()
 	local who = trip and trip.npc
-	local name = who and who.name
+	-- In the client's language by its id where Polestar.Names has it (a
+	-- nearby service's name is the Codex's).
+	local N = ns.Names
+	local name = who and ((who.id and N and N.Npc and N.Npc(who.id)) or who.name)
 	if not Buttons.MacroSafeName(name) then return end
 	local n, at = #names, nil
 	for k = 1, n do
