@@ -674,7 +674,8 @@ function routeGuide(name, data, opts = {}) {
 				else throw new Error(`${P}: ${r.name} needs ${itemName(k)}, which the route neither gets nor makes`);
 			}
 			const first = taughtAt.get(r.spell);
-			if (first) step('catchup', first.lines.some((l) => /^ {2}use /.test(l)) ? `Use ${itemName(r.recipeItem)}` : `Learn ${r.name}`, { tip: `Taught at ${first.skill}, earlier in the guide.`, also: [...also, `!knows ${r.spell}`], lines: first.lines });
+			// Not on a fork way that holds only while the recipe is known (as learnStep's repeat).
+			if (first && !when.includes(`knows ${r.spell}`)) step('catchup', first.lines.some((l) => /^ {2}use /.test(l)) ? `Use ${itemName(r.recipeItem)}` : `Learn ${r.name}`, { tip: `Taught at ${first.skill}, earlier in the guide.`, also: [...also, `!knows ${r.spell}`], lines: first.lines });
 			if (r.focus) {
 				const camp = r.focus === 'Cooking Fire';
 				const lines = camp ? [...stationLines(r.focus).map((l) => `${l} either`), `  use ${CAMPFIRE_KIT} either`] : stationLines(r.focus);
@@ -683,10 +684,17 @@ function routeGuide(name, data, opts = {}) {
 			step('catchup', `Craft ${D.crafts(crafts, r.name)}`, { tip: 'Only if the ones made earlier are gone.', also, lines: [`  craft ${r.spell} x${crafts}`] });
 			any = true;
 		};
-		for (const [k, n] of Object.entries(band.mats || {})) {
-			const item = Number(k);
-			if (route.materials[k] || madeHere(prof, item, route) === undefined) continue;
-			if (madeIn.has(item) && madeIn.get(item) !== here) again(item, n, []);
+		const parts = Object.entries(band.mats || {})
+			.map(([k, n]) => [Number(k), n])
+			.filter(([item]) => !route.materials[item] && madeHere(prof, item, route) !== undefined && madeIn.has(item) && madeIn.get(item) !== here);
+		// A part another of these parts is made from goes last (the bombs' Solid Blasting Powder after their Unstable
+		// Triggers): making the triggers uses powder, and the powder's own step then tops up what that left short.
+		const usedBy = (item, list) => list.some(([o]) => o !== item && recipes.get(madeHere(prof, o, route)).reagents.some((g) => g.item === item));
+		for (let left = parts; left.length; ) {
+			const next = left.filter(([i]) => !usedBy(i, left));
+			const now = next.length ? next : left;
+			for (const [item, n] of now) again(item, n, []);
+			left = left.filter((x) => !now.includes(x));
 		}
 		// The band's own craft goes to its station again: a player who kept the parts never stood at the catch-up's.
 		if (any) {
