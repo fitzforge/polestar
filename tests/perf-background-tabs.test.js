@@ -73,6 +73,10 @@ function measureRound(p, leveling, background) {
 		script: `
 local P, E, w = stub.profile, Polestar.Engine, stub.world
 out = { refs = {} }
+-- The clock's step: a reading may be one step high (perf.test.js, at most 1 ms).
+local c0, c1 = os.clock(), os.clock()
+while c1 == c0 do c1 = os.clock() end
+out.resolution = math.min((c1 - c0) * 1000, 1)
 ${REFERENCE}
 w.setLevel(20)
 w.learnSkill(197, "Tailoring", 110, 150)
@@ -125,8 +129,9 @@ test(`a zone change with profession guides in background tabs: no frame over ${B
 	const worst = Math.min(...rounds.map((r) => r.worst));
 	const refNow = Math.min(...rounds.flatMap((r) => Object.values(r.refs)));
 	const scale = Math.max(1, refNow / REF_BASELINE);
-	const report = `worst zone-change frame ${worst.toFixed(2)} ms (fastest of ${ROUNDS}), budget ${BUDGET} ms, refNow ${refNow.toFixed(3)} ms, `
+	const resolution = Math.max(...rounds.map((r) => r.resolution));
+	const report = `worst zone-change frame ${worst.toFixed(2)} ms (fastest of ${ROUNDS}), budget ${BUDGET} ms, refNow ${refNow.toFixed(3)} ms, clock step ${resolution.toFixed(3)} ms, `
 		+ `scale ${scale.toFixed(3)}; frames ${rounds.map((r) => Object.values(r.frames).map((v) => v.toFixed(1)).join(' ')).join(' | ')}`;
-	assertTiming(withinBudget(worst, BUDGET, scale, 1), report);
+	assertTiming(withinBudget(worst, BUDGET, scale, resolution), report);
 	console.log(report);
 });
