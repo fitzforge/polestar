@@ -11710,11 +11710,11 @@
 		"source": [
 			{
 				"kind": "recording",
-				"ref": "players' in-game recordings (to 2026-11-08; excluded and suspect contributors left out): 4 people (2 established) took Grant's Shield (79362) from Grant's Mace: a Night Elf Priest, a Dwarf Shaman, a Gnome Priest and a Human Paladin; 3 handed it in to Sirra Von'Indi in Darkshire"
+				"ref": "players' in-game recordings (to 2026-11-19; excluded and suspect contributors left out): 51 people took Grant's Shield (79362), from the item, not from an NPC, with 48 hand-ins to Sirra Von'Indi in Darkshire"
 			},
 			{
 				"kind": "recording",
-				"ref": "players' in-game recordings (data/codex/recorded.json drops, verdicts 2026-11-19): 21 people looted Grant's Shield (281147) from Lost Knights (272291) in Duskwood"
+				"ref": "players' in-game recordings (drops, to 2026-11-19): 21 people looted Grant's Shield (281147) from Lost Knights (272291) in Duskwood"
 			},
 			{
 				"kind": "factoruide",
@@ -11755,7 +11755,7 @@
 			},
 			{
 				"kind": "recording",
-				"ref": "players' in-game recordings (data/codex/recorded.json drops, verdicts 2026-11-19): 7 people looted Silvia's Sword (281145) from Lost Defenders (272284) in Duskwood"
+				"ref": "players' in-game recordings (drops, to 2026-11-19): 7 people looted Silvia's Sword (281145) from Lost Defenders (272284) in Duskwood"
 			},
 			{
 				"kind": "factoruide",
@@ -21482,7 +21482,7 @@
 			{ "kind": "questie", "ref": "QuestieDB 2026-11-20 build: quest 96137 questLevel 25" },
 			{
 				"kind": "recording",
-				"ref": "players' in-game recordings (data/codex/recorded.json drops, verdicts 2026-11-19): 17 people looted Ira's Dagger (281143) from Lost Stalkers (272260) in Duskwood"
+				"ref": "players' in-game recordings (drops, to 2026-11-19): 17 people looted Ira's Dagger (281143) from Lost Stalkers (272260) in Duskwood"
 			}
 		],
 		"note": "Ira's Dagger (96137) is a level 25 quest on Forever; the data had 24. Like Grant's Shield and Silvia's Sword (79362, 79363), it starts only from its item, which Lost Stalkers drop, and goes to Sirra Von'Indi in Darkshire: the merged data also named Bath'rah the Windwatcher (6176), the Shaman chain's npc in Alterac, as a giver (#4178)."
