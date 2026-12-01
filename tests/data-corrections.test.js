@@ -1045,7 +1045,7 @@ test("Mateojr007's report: library books are given by the librarian or Oran Snak
 	const file = path.join(__dirname, '..', 'data', 'forever', 'quests.json');
 	if (!fs.existsSync(file)) return t.skip('no data/forever');
 	const quests = JSON.parse(fs.readFileSync(file, 'utf8'));
-	if (books.every((q) => quests[q].start.object.length)) return t.skip('data/forever predates the library book corrections: rebuild it');
+	if (books.every((q) => !quests[q] || quests[q].start.object.length)) return t.skip('data/forever predates the library book corrections: rebuild it');
 	for (const q of books) assert.deepEqual(quests[q].start.object, [], `${q} in the release data`);
 });
 
