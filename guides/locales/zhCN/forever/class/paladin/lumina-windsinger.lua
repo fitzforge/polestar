@@ -38,7 +38,7 @@ return {
 	-- {npc:248755} Lumina Windsinger
 	["Free {npc:248755}"] = "解救{npc:248755}",
 	-- {npc:248755} Lumina Windsinger · {area:228} Sepulcher
-	["The key goes in first: starting the escort before that gives the key quest no credit. Once she is out of her cage, {npc:248755} walks out through the keep and its courtyard while the gnolls attack, then runs for the dock and makes her own way back to the {area:228}. If she dies, the quest can be taken again when she is back in her cage."] = "",
+	["The key goes in first: starting the escort before that gives the key quest no credit. Once she is out of her cage, {npc:248755} walks out through the keep and its courtyard while the gnolls attack, then runs for the dock and makes her own way back to the {area:228}. If she dies, the quest can be taken again when she is back in her cage."] = "先用钥匙开锁，再开始护送，否则钥匙任务不会计入进度。{npc:248755} 出笼后会在豺狼人袭击下穿过要塞和庭院，接着跑向码头，自行返回 {area:228}。如果她死了，等她回到笼里就能重接任务。",
 
 	-- Step 6: Back to the Sepulcher
 	-- {area:228} Sepulcher
@@ -117,7 +117,7 @@ return {
 
 	-- Step 18: Old Fire-Eye
 	-- {quest:95140} Old Fire-Eye · {area:228} Sepulcher · {area:17065} Gilneas · {item:268484} Moonsilver Blade
-	["{quest:95140}, the great worgen, roams the woods south of the {area:228} toward the gates of {area:17065}. He is elite (level 25): players have killed him from 22 up, one needed a second, another soloed him at 25. A purple shield guards him until the first swing with the {item:268484} lands, and a message says when it breaks."] = "",
+	["{quest:95140}, the great worgen, roams the woods south of the {area:228} toward the gates of {area:17065}. He is elite (level 25): players have killed him from 22 up, one needed a second, another soloed him at 25. A purple shield guards him until the first swing with the {item:268484} lands, and a message says when it breaks."] = "大型狼人 {quest:95140} 在 {area:228} 南边通往 {area:17065} 大门的树林里游荡。他是 25 级精英，已有玩家从 22 级起就成功击杀过他，有人需要另一名玩家帮忙，也有人在 25 级单杀。用 {item:268484} 第一次砍中他时，他身上的紫色护盾才会破裂，并出现提示。",
 	-- {npc:259620} Lumina Windsinger · {area:228} Sepulcher
 	["{npc:259620}, the {area:228}"] = "{npc:259620}，{area:228}",
 	-- {quest:95140} Old Fire-Eye · {item:268484} Moonsilver Blade

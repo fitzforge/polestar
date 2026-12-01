@@ -42,7 +42,7 @@ return {
 	-- Step 7: Mannoroc Coven
 	-- {item:7291} Infernal Orb
 	-- plural, as words: Burning Blade Summoners = {npc:4668} Burning Blade Summoner · Mana Eaters = {npc:4678} Mana Eater · Mage Hunters = {npc:4681} Mage Hunter · Ley Hunters = {npc:4685} Ley Hunter · Lesser Infernals = {npc:4676} Lesser Infernal
-	["Burning Blade Summoners (38-39, warlocks with imps) always drop the {item:7291}. The gems do no damage, so the demon has to die while the channel runs. The ruby works on felhounds: Mana Eaters (37-38) in the north, Mage Hunters (38) and Ley Hunters (39) further south. The emerald works on Lesser Infernals (36-37, fire-resistant)."] = "",
+	["Burning Blade Summoners (38-39, warlocks with imps) always drop the {item:7291}. The gems do no damage, so the demon has to die while the channel runs. The ruby works on felhounds: Mana Eaters (37-38) in the north, Mage Hunters (38) and Ley Hunters (39) further south. The emerald works on Lesser Infernals (36-37, fire-resistant)."] = "火刃召唤师（38-39 级，带小鬼的术士）必定掉落 {item:7291}。宝石本身不会造成伤害，必须让恶魔在引导期间死亡。红宝石可用于地狱犬，包括北面的噬法魔犬（37-38 级），以及更往南的法师猎手（38 级）和灵能猎犬（39 级）。翡翠可用于次级地狱火（36-37 级，抗火）。",
 	-- {item:7291} Infernal Orb
 	-- plural, as words: Burning Blade Summoners = {npc:4668} Burning Blade Summoner
 	["{item:7291}, from the Burning Blade Summoners"] = "{item:7291}，来自{npc:4668}",

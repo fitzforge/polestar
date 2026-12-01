@@ -45,7 +45,7 @@ return {
 
 	-- Step 10: Sickly Deer
 	-- {npc:12298} Sickly Deer · {zone:1439} Darkshore · {area:456} Cliffspring River · {zone:1440} Ashenvale · {spell:339} Entangling Roots · {npc:3702} Alanndarian Nightsong
-	["{npc:12298} (level 5) have a green cloud over them and roam {zone:1439} from the {area:456} to the {zone:1440} border, many around the Blackwood furbolg camp. A deer rooted by {spell:339} and salved before the roots tick counts twice. {npc:3702} gives a fresh salve if the quest is abandoned and taken again."] = "",
+	["{npc:12298} (level 5) have a green cloud over them and roam {zone:1439} from the {area:456} to the {zone:1440} border, many around the Blackwood furbolg camp. A deer rooted by {spell:339} and salved before the roots tick counts twice. {npc:3702} gives a fresh salve if the quest is abandoned and taken again."] = "{npc:12298}（5 级）身上冒着绿色雾气，在 {zone:1439} 从 {area:456} 到 {zone:1440} 边界一带游荡，黑木熊怪营地周围尤其多。用 {spell:339} 缠住一只鹿，在根须首次造成伤害前涂上药膏，这只鹿就会计数两次。放弃任务后重新接受，{npc:3702} 会给你新的药膏。",
 	-- {item:15826} Curative Animal Salve · {npc:12298} Sickly Deer
 	["Use the {item:15826} on {npc:12298}"] = "对{npc:12298}使用{item:15826}",
 
@@ -96,7 +96,7 @@ return {
 	["Sickly Gazelles"] = "生病的瞪羚",
 	-- {zone:1440} Ashenvale · {area:392} Ratchet · {spell:339} Entangling Roots · {npc:3448} Tonga Runetotem
 	-- plural, as words: Sickly Gazelles = {npc:12296} Sickly Gazelle
-	["Sickly Gazelles (level 3) graze along the road north of the Crossroads up to the {zone:1440} border and west of {area:392}. A gazelle rooted by {spell:339} and salved before the roots tick counts twice. {npc:3448} gives a fresh salve if the quest is abandoned and taken again."] = "",
+	["Sickly Gazelles (level 3) graze along the road north of the Crossroads up to the {zone:1440} border and west of {area:392}. A gazelle rooted by {spell:339} and salved before the roots tick counts twice. {npc:3448} gives a fresh salve if the quest is abandoned and taken again."] = "生病的瞪羚（3 级）在十字路口以北沿路吃草，一直到 {zone:1440} 边界，{area:392} 西边也有。用 {spell:339} 缠住一只瞪羚，在根须首次造成伤害前涂上药膏，这只瞪羚就会计数两次。放弃任务后重新接受，{npc:3448} 会给你新的药膏。",
 	-- {item:15826} Curative Animal Salve
 	-- plural, as words: Sickly Gazelles = {npc:12296} Sickly Gazelle
 	["Use the {item:15826} on Sickly Gazelles"] = "对生病的瞪羚使用{item:15826}",
