@@ -36,6 +36,13 @@
 -- known), so the walk back ends on it: a corpse in a cave (the Fargodeep Mine,
 -- the Coldridge troll cave), not the ground above it.
 --
+-- A step that needs an NPC only the dead see (the Codex's ghostOnly: Gaeriyan of
+-- Meet at the Grave, Franclorn Forgewright) takes the arrow from the corpse while
+-- its accept or hand-in is open: the ghost is there to talk to them, and the
+-- corpse waits on the map (#4705). Done, the arrow goes back to the corpse or the
+-- Spirit Healer. Only the live step's own goals count, so no other step takes
+-- the arrow off the corpse (#1382).
+--
 -- Client: UnitIsGhost, C_DeathInfo.GetCorpseMapPosition, GetUnitSpeed,
 -- C_UnitAuras.GetPlayerAuraBySpellID (AuraData.duration), IsInInstance,
 -- GetInstanceInfo (through Compat, and its name) (Forever API docs).
@@ -217,6 +224,7 @@ end
 local advice = {}
 local current          -- "corpse" | "healer" | nil
 local mine             -- the Nav target we hold
+local heldGhost        -- the goal at a ghost-only NPC the arrow is held on instead ("row:npc"), nil when on the corpse or the Spirit Healer
 local heldX, heldY     -- the Spirit Healer it holds (world yards): a nearer one the advice names moves it (#3610)
 local ticker
 local noted = false
@@ -262,11 +270,41 @@ local function noteFor(a)
 	return format(L["Resurrect at the Spirit Healer (%s)."], D(a.healerYards))
 end
 
+-- The open accept or hand-in of the current step at an NPC only the dead see
+-- (Codex ghostOnly), as its goal's row in the step's view: nil when there is none.
+local function ghostGoal()
+	local E, C = ns.Engine, ns.Codex
+	local step = E and E.GetStepIndex and E.GetStepIndex()
+	if not (step and C and C.Npc and E.GetStepView) then return nil end
+	local view = E.GetStepView(step, true)
+	if not (view and view.status == "current") then return nil end
+	for _, g in ipairs(view.goals) do
+		if (g.t == "accept" or g.t == "turnin") and (g.status == "active" or g.status == "pending")
+			and g.npc and g.map and g.x and g.y then
+			local npc = C.Npc(g.npc)
+			if npc and npc.ghostOnly then return g end
+		end
+	end
+	return nil
+end
+
 local function point(a)
 	local Nav = ns.Nav
 	if not (Nav and Nav.Hold) then return end
-	if mine and a.choice == current and (a.choice ~= "healer" or (heldX == a.healerWX and heldY == a.healerWY)) then return end
+	local gg = a.ghost
+	local key = gg and (gg.index .. ":" .. gg.npc) or nil
+	if mine and a.choice == current and key == heldGhost and (a.choice ~= "healer" or (heldX == a.healerWX and heldY == a.healerWY)) then return end
 	local C = ns.Compat
+	heldGhost = nil
+	if gg then
+		mine = Nav.Hold(gg.map, gg.x, gg.y, gg.text, gg.f, gg.z)
+		if mine then
+			heldGhost = key
+			heldX, heldY = nil, nil
+			current = a.choice
+			return
+		end
+	end
 	if a.choice == "corpse" then
 		mine = Nav.Hold(a.corpseMap, a.corpseX, a.corpseY, a.via and format(L["%s (your corpse is inside)"], a.via) or L["Your corpse"], nil, a.corpseZ)
 	else
@@ -364,8 +402,11 @@ function Death.Update()
 	advice.corpseZ = not via and cc and corpseFloor(cc, cwx, cwy) or nil
 	advice.healerC, advice.healerWX, advice.healerWY = hc, hwx, hwy
 	advice.healerMap, advice.healerEX, advice.healerEY = hmap, hx, hy
-	advice.note = noteFor(advice)
-	local changed = choice ~= current
+	advice.ghost = ghostGoal()
+	advice.note = advice.ghost
+		and format(L["%s is seen only by the dead: the arrow leads there first. Your corpse is marked on the map."], advice.ghost.npcName or advice.ghost.subject or L["NPC"])
+		or noteFor(advice)
+	local changed = choice ~= current or (advice.ghost and advice.ghost.index .. ":" .. advice.ghost.npc or nil) ~= heldGhost
 	point(advice)
 	pins(advice)
 	if not noted or changed then
@@ -389,7 +430,7 @@ local function release()
 	-- What the arrow guided to underneath (the guide's step, or a point picked
 	-- before dying on the same step) shows again.
 	if mine and Nav and Nav.Unhold then Nav.Unhold() end
-	mine, current, noted, heldX, heldY = nil, nil, false, nil, nil
+	mine, current, noted, heldX, heldY, heldGhost = nil, nil, false, nil, nil, nil
 	if ns.Pins and ns.Pins.ClearLayer then ns.Pins.ClearLayer(LAYER) end
 	pinned.choice, pinned.hx, pinned.cx = nil, nil, nil
 end

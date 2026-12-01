@@ -36,15 +36,19 @@ Polestar.RegisterGuide({
 "#;
 
 fn run(script: &str) -> Vec<Value> {
+	run_guide(GUIDE, "test/ghost", script)
+}
+
+fn run_guide(guide: &str, guide_id: &str, script: &str) -> Vec<Value> {
 	emitted(&RunAddon {
 		stubs: vec!["stub_world.lua"],
 		before: WORLD.into(),
 		addons: vec![Addon::name("Polestar")],
-		saved: vec![("Polestar".into(), r#"PolestarCharDB = { schema = 1, guide = "test/ghost" }"#.into())],
+		saved: vec![("Polestar".into(), format!(r#"PolestarCharDB = {{ schema = 1, guide = "{guide_id}" }}"#))],
 		script: format!(
 			r#"{TEST_PACK}
 {TEST_SOURCE}
-{GUIDE}
+{guide}
 E, Nav = Polestar.Engine, Polestar.Nav
 -- Every new target the arrow took (the Engine announces its own waypoints too, under the corpse: not counted).
 shown, last = {{}}, nil
@@ -171,4 +175,76 @@ fn the_way_back_to_a_corpse_ends_on_the_floor_the_character_died_on() {
 	assert_eq!(out[0]["cave"], json!({ "target": "Your corpse", "z": 12 }), "{}", out[0]);
 	assert_eq!(out[0]["moved"], json!({ "target": "Your corpse", "z": false }), "{}", out[0]);
 	assert_eq!(out[0]["unknown"], json!({ "target": "Your corpse", "z": false }), "{}", out[0]);
+}
+
+// #4705 (Meet at the Grave, Silithus & Un'Goro): the Videre Elixir kills the character, and Gaeriyan, who takes the
+// quest in, is seen only by the dead, in the hills north of the graveyard; the arrow stayed on the corpse. A step whose
+// open accept or hand-in is at an NPC the Codex marks ghostOnly takes the arrow from the corpse until it is done;
+// every other step still leaves it on the corpse (#1382).
+const GHOST_GUIDE: &str = r#"
+Polestar.RegisterGuide({
+	id = "test/ghostnpc", pack = "test", title = "Ghost NPC", minLevel = 1, maxLevel = 10,
+	steps = {
+		{ title = "Grave", goals = {
+			{ t = "use", item = 11243, itemName = "Videre Elixir", map = 1429, x = 45, y = 45, r = 10 },
+			{ t = "turnin", quest = 7003, title = "Meet", npc = 9299, npcName = "Gaeriyan", map = 1429, x = 60, y = 20 },
+		} },
+		{ title = "Next", goals = {
+			{ t = "accept", quest = 7002, title = "Q2", npc = 2, npcName = "Other", map = 1429, x = 70, y = 70 },
+		} },
+	},
+})
+"#;
+
+#[test]
+fn a_ghost_s_arrow_leads_to_the_npc_only_the_dead_see_until_the_step_is_done_then_back_to_the_corpse_4705() {
+	let out = run_guide(
+		GHOST_GUIDE,
+		"test/ghostnpc",
+		r#"
+		local C = Polestar.Codex
+		local real = C.Npc
+		C.Npc = function(id)
+			if id == 9299 then return { id = id, name = "Gaeriyan", ghostOnly = true } end
+			return real(id)
+		end
+		stub.world.onQuest(7003, {})
+		stub.world.finish(7003)
+		stub.fire("QUEST_LOG_UPDATE"); flush()
+		emit(look())
+		corpseAt = { 46, 46 }
+		dead = true; stub.fire("PLAYER_DEAD"); flush()
+		dead, ghost = false, true; stub.world.moveTo(1429, 40, 60); stub.fire("PLAYER_ALIVE"); flush()
+		emit(look())
+		-- Still there a few ticks later.
+		stub.advance(3)
+		emit(look().target)
+		-- Handed in as a ghost: the corpse again.
+		stub.world.turnIn(7003); stub.fire("QUEST_LOG_UPDATE"); stub.advance(3)
+		emit(look())
+	"#,
+	);
+	assert_eq!(out[0]["step"], 1, "the step with the quest is the live one: {}", out[0]);
+	assert_eq!(out[1]["target"], "Turn in “Meet”", "the ghost's arrow leads to Gaeriyan: {}", out[1]);
+	assert_eq!(out[2], "Turn in “Meet”", "and stays there");
+	assert_eq!(out[3]["target"], "Your corpse", "handed in: back to the corpse: {}", out[3]);
+}
+
+#[test]
+fn a_step_with_no_ghost_only_npc_leaves_the_arrow_on_the_corpse_4705() {
+	let out = run_guide(
+		GHOST_GUIDE,
+		"test/ghostnpc",
+		r#"
+		-- Gaeriyan is an ordinary NPC here (no ghostOnly in the Codex).
+		stub.world.onQuest(7003, {})
+		stub.world.finish(7003)
+		stub.fire("QUEST_LOG_UPDATE"); flush()
+		corpseAt = { 46, 46 }
+		dead = true; stub.fire("PLAYER_DEAD"); flush()
+		dead, ghost = false, true; stub.fire("PLAYER_ALIVE"); flush()
+		emit(look().target)
+	"#,
+	);
+	assert_eq!(out[0], "Your corpse");
 }
