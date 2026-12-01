@@ -345,7 +345,8 @@ test('travel import keeps the open borders of the file it replaces, and says whe
 // The shipped crossings (data/crossings.json, in TravelData.lua),
 // on the real maps when this checkout has them built.
 const SHIPPED = require('../tools/lib/travel/build').SHIPPED_CROSSINGS;
-const realData = fs.existsSync(path.join(DATA, 'map-frames.json')) || 'data/forever not built (forge data build)';
+// (the planner reads travel.json too, which the public data does not have)
+const realData = require('./helpers/data').needs('map-frames.json', 'zones.json', 'travel.json') || true;
 
 // Fitz, 2026-10-16: from the Barrens (61.66,35.46) to his map marker by
 // Astranaar (Ashenvale 41.21,47.97), a Horde character who knows Ratchet,
