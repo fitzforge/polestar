@@ -357,12 +357,13 @@ fn nighthaven_flight(race: &str, class: &str, faction: &str, at: (f64, f64), lan
 		m.board()
 		stub.advance(0.5)
 		local dest, left, source = M.GetFlight()
+		local now = Polestar.CharState().flightNow or {{}}
 		stub.advance(30)
 		stand({}, {})
 		m.land()
 		stub.advance(0.5)
 		emit({{ dest = dest or false, left = left and math.floor(left + 0.5) or false, source = source or false,
-			arcade = left ~= nil and left >= Polestar.Arcade.MIN_LEFT, learned = Polestar.CharState().flightTimes or {{}} }})"#,
+			arcade = left ~= nil and left >= Polestar.Arcade.MIN_LEFT, saved = {{ now.from or false, now.to or false }}, learned = Polestar.CharState().flightTimes or {{}} }})"#,
 			at.0, at.1, land.0, land.1
 		),
 	})
@@ -378,6 +379,7 @@ fn a_druid_s_nighthaven_flight_from_the_flight_master_s_gossip_is_timed() {
 	assert_eq!(tauren["source"], "estimate");
 	assert_eq!(tauren["left"], 546, "16313 yd / 30 yd/s + 2 s");
 	assert_eq!(tauren["arcade"], true, "long enough for the arcade's card");
+	assert_eq!(tauren["saved"], json!([63, 22]), "saved for a reload mid-flight");
 	assert!(tauren["learned"]["63>22"].is_number(), "the landing learns it: {tauren}");
 
 	let silva = (7793.6, -2403.5);
@@ -387,7 +389,7 @@ fn a_druid_s_nighthaven_flight_from_the_flight_master_s_gossip_is_timed() {
 
 	let warrior = nighthaven_flight("Tauren", "WARRIOR", "Horde", bunthen, thunder_bluff);
 	assert_eq!(warrior["dest"], false, "not a Druid: {warrior}");
-	let far = nighthaven_flight("Tauren", "DRUID", "Horde", (7458.5, -2487.2), thunder_bluff);
+	let far = nighthaven_flight("Tauren", "DRUID", "Horde", (7470.4, -2123.4), thunder_bluff);
 	assert_eq!(far["dest"], false, "a Druid boarding at Moonglade's own flight master: {far}");
 }
 
