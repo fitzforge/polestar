@@ -20369,6 +20369,29 @@ test("forever/horde/50-60/01-un-goro-crater.guide: PierreAnken's report: Velarok
 	assert.equal(shown(52, 'w.onQuest(3452, { 1 }); w.finish(3452)').handIn, true, 'at 52 with the Symbol: Velarok');
 });
 
+// #4924 (PierreAnken, 0.4.4.1): Thal'trak Proudtusk asked a level 52 Orc Hunter to hand in Krom'Grul (3822) at 0/1. The
+// game offers it from 48 in Sha'ni Proudtusk's window right after Dreadmaul Rock (3821) is handed in, while the guide
+// takes it from 53: taken there under 53, the guide had passed Krom'Grul's step (`when onquest`) and showed the hand-in.
+// Krom'Grul's step now waits for 53 as the accept does, and the hand-in for the quest ready. Sweep: every leveling
+// guide's level-gated accept of a quest the game offers below the gate, with later work or a hand-in of it not gated
+// the same way: the other four are deliveries with no work to miss (269, 292, 5048, 2).
+test("forever/horde/50-60/01-un-goro-crater.guide: PierreAnken's report: Krom'Grul waits for 53 and Thal'trak's hand-in for the quest ready (#4924)", { skip }, (t) => {
+	const guide = 'forever/horde/50-60/01-un-goro-crater.guide';
+	const list = goals(guide);
+	const work = list[at(list, 'collect 11058 quest 3822', (g) => g.t === 'collect' && g.quest === 3822)];
+	const handIn = list[at(list, 'turnin 3822', is('turnin', 3822))];
+	assert.ok(work.s < handIn.s, "Krom'Grul before Thal'trak");
+	const file = path.join(OFFICIAL_DIR, guide);
+	const { diag } = compileSources([{ file, text: fs.readFileSync(file, 'utf8') }], (data = data || loadData(DATA)));
+	const missing = diag.errors.filter((e) => / is not in data/.test(e.message));
+	if (missing.length) return t.skip(`this data lacks what ${guide} names (${missing[0].message.replace(/;.*$/, '')}, ${missing.length} lines): the Engine cannot open it`);
+	const who = { race: 'Orc', raceName: 'Orc', faction: 'Horde', cls: 'HUNTER', className: 'Hunter' };
+	const shown = (level, before) => engineRun(guide, { ...who, level }, { before: `w.complete({ 3821 }); ${before}`, script: `emit({ work = E.Applies(${work.s}), handIn = E.Applies(${handIn.s}) })` });
+	assert.deepEqual(shown(52, 'w.onQuest(3822, { 1 })'), { work: false, handIn: false }, "at 52 with the quest at 0/1: neither Krom'Grul nor Thal'trak");
+	assert.deepEqual(shown(53, 'w.onQuest(3822, { 1 })'), { work: true, handIn: false }, "at 53 at 0/1: Krom'Grul, not yet Thal'trak");
+	assert.equal(shown(53, 'w.onQuest(3822, { 1 }); w.finish(3822)').handIn, true, "with Sha'ni's nose-ring: Thal'trak");
+});
+
 // #4863 (utricularian, 0.4.3.1): the Horde Plaguelands guide's "Go to Light's Hope Chapel" point was 71.0,52.0 typed
 // in the guide's Era frame, though they are Forever-frame numbers (the map the game shows): read in the Era frame they
 // lie some 450 yd west-north-west of the chapel. The point is the chapel itself, from the spawns of Duke Nicholas
