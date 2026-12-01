@@ -679,7 +679,7 @@ struct ObjectPortalDef {
 // Zephras Isle (#1674): the shrine's portal up to the Rohashi Spires, and the portal beside
 // Lorthuna's terrace back down to Valanaar. Without them the planner walked or hearthed off the
 // heights the portal leaves in five seconds. Zephras Isle (2521) is a Forever-only map: live frame.
-const OBJECT_PORTALS: [ObjectPortalDef; 4] = [
+const OBJECT_PORTALS: [ObjectPortalDef; 3] = [
 	ObjectPortalDef {
 		object: 586726,
 		id: "portal-rohashi-spires",
@@ -710,14 +710,14 @@ const OBJECT_PORTALS: [ObjectPortalDef; 4] = [
 		faction: None,
 		race: None,
 	},
-	// Dalaran's Skyborne Portals: the Skyborne Portal to Stormwind in the Sky Enclave, Alterac Mountains 12.04,56.21
-	// (object 631299, Forever's world DB: 450.7, 446.3, 110.7), sets the player down in the Wizard's Sanctum's
-	// chamber in Stormwind (a place only portals reach: its height 29.6, as the tower's portals have it), and the
-	// Skyborne Portal to Dalaran there (object 654168: -9003.4, 853.4, 29.6) leads back. The way in is recorded:
-	// 52 uses by 35 High Order Skyborne (level 10 to 44, addon 0.3.1 to 0.4.3) stand at the portal and are seconds
-	// later at 1453:49.87,86.67 every time, 6.5 s at the median from standing at the portal. No one but a High Order
-	// Skyborne is recorded to use it, so only they are sent; no use of the way back is recorded yet, its Dalaran end is
-	// taken as the portal's own spot (the way in lands within 5 yd of the Stormwind portal).
+	// Dalaran's Skyborne Portal to Stormwind in the Sky Enclave, Alterac Mountains 12.04,56.21 (object 631299, Forever's
+	// world DB: 450.7, 446.3, 110.7), sets the player down in the Wizard's Sanctum's chamber in Stormwind (a place only
+	// portals reach: its height 29.6, as the tower's portals have it). It is recorded: 52 uses by 35 High Order Skyborne
+	// (level 10 to 44, addon 0.3.1 to 0.4.3) stand at the portal and are seconds later at 1453:49.87,86.67 every time,
+	// 6.5 s at the median from standing at the portal. No one but a High Order Skyborne is recorded to use it, so only
+	// they are sent. The way back is left out: the world DB spawns a Skyborne Portal to Dalaran in the chamber (object
+	// 654168: -9003.4, 853.4, 29.6), but no one is recorded using it, though 35 people landed within 5 yd of it, and a
+	// High Order Skyborne the planner sent there found no portal (#4933).
 	ObjectPortalDef {
 		object: 631299,
 		id: "portal-skyborne-stormwind",
@@ -730,21 +730,6 @@ const OBJECT_PORTALS: [ObjectPortalDef; 4] = [
 		landing: "52 recorded arrivals, every one at 1453:49.87,86.67 (35 High Order Skyborne)",
 		seconds: SKYBORNE_PORTAL_SECONDS,
 		exact: (false, true),
-		faction: Some(1.0),
-		race: Some("Skyborne"),
-	},
-	ObjectPortalDef {
-		object: 654168,
-		id: "portal-skyborne-dalaran",
-		from: "Wizard's Sanctum",
-		from_area: 0.0,
-		a: (1453, 50.04, 86.98, Some(29.6)),
-		to: "Dalaran",
-		to_area: 279.0,
-		b: (1416, 12.04, 56.21, Some(110.7)),
-		landing: "no recorded arrival yet: the Dalaran portal's own spot",
-		seconds: SKYBORNE_PORTAL_SECONDS,
-		exact: (true, false),
 		faction: Some(1.0),
 		race: Some("Skyborne"),
 	},
