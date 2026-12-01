@@ -6584,9 +6584,10 @@ targets are server-side, so their landings come from players' recordings,
 #1674; 5 s each) are one-way links a -> b for the planner. A portal may be
 for one faction (`faction`, 1 Alliance, 2 Horde) and one race (`race`, as
 UnitRace names it): Dalaran's Skyborne Portal to Stormwind, which sets a
-player down in the Wizard's Sanctum's chamber, and the one in the chamber
-back (#4382; 6.5 s, the click and the loading screen), are for High Order
-Skyborne only, the one race recorded using them.
+player down in the Wizard's Sanctum's chamber (#4382; 6.5 s, the click and
+the loading screen), is for High Order Skyborne only, the one race recorded
+using it. The chamber's Skyborne Portal to Dalaran is left out: no one is
+recorded using it, and a player sent there found none (#4933).
 
 `travel build` makes this data (`tools/lib/travel/timetable.js`, after
 Shortest Path Forever's generators). Boats and zeppelins: the CMaNGOS
@@ -7898,8 +7899,10 @@ flight timer and the instance tracker are set under Quality of Life.
 The Target button, the step key and a folded target list can try NPC goals and
 While you're here mobs in one press. `Buttons.MarkedMacro(list, first, kindOf,
 ping)` builds their macro: one block of names (`Buttons.TargetMacro`) with the
-ping (`ping` is `Buttons.PingLine()` for a right click's macro, nil for the left
-click's), then the mark of the first name's kind, or, when the names the macro holds
+ping (`ping` is `Buttons.PingLine()` for a right click's macro; for the left
+click's `Buttons.QuestPingLine()`: the ping with "Ping what they target",
+`qol.pingTarget`, off by default, and never from a raid member without lead or
+assist; else nil), then the mark of the first name's kind, or, when the names the macro holds
 are of both kinds, both kinds' lines (`Buttons.MixedMarkLines`):
 `/tm [@target,harm,nodead]` with the mob's icon, then `/tm [@target,noharm,nodead]`
 with the NPC's. They never both match, so a fallback mob gets the mob's icon and
@@ -7912,7 +7915,8 @@ attributes (`Buttons.SetMacros`: `type`/`macrotext` for the left click,
 `type2`/`macrotext2` for the right, which is the same names and mark with the
 ping line between them), so both work in a fight; a right-click binding exists
 for the two keys (`CLICK PolestarTargetButton:RightButton`, `CLICK
-PolestarStepButton:RightButton`). `Buttons.WireCycle` cycles a living target's
+PolestarStepButton:RightButton`; "Target and ping" and "Step button and ping",
+rows of Questing > Buttons > Targeting under Ping what they target). `Buttons.WireCycle` cycles a living target's
 name for either button (`macrotext2` on a right click). Every secure button of
 Polestar's registers for the left and the right button only: the game's ping
 key can be a mouse button, and any other button pressed over one used to fire
@@ -8028,8 +8032,9 @@ with no mob they are its NPC goals' NPCs, and the While you're here rows' mobs
 follow the step's own (before a far NPC, after a near one, #1623). Each row's
 macro is `Buttons.TargetMacro({ name }, 1, Buttons.MarkLine(kind))` with its
 own name's kind (`targetKind`), as the button's: a skull on a mob and a star on
-an NPC with `qol.markTarget` (on by default, #2036); its right click runs the
-same with the ping (`macrotext2`); a
+an NPC with `qol.markTarget` (on by default, #2036), the ping with
+`qol.pingTarget` (off by default, `Buttons.QuestPingLine`); its right click runs the
+same with the ping always (`macrotext2`); a
 release advances that kind's mark (`r.kind`).
 A row's name wears its kind's colour as the simple button's plate has it
 (`Buttons.TargetLook`: success for an NPC, quest for an elite, rare or boss,
@@ -9843,7 +9848,11 @@ joined ("auto loot" gives "autoloot"). A query word matches a word whole,
 as its start, a typo off (optimal string alignment distance 1 for 4-7
 letters, 2 for 8 or more; not against help) or inside it (4 bytes or more,
 so "lag" is not found in "flag"; a query word still holding non-ASCII text
-after folding, such as one Chinese, Korean or Cyrillic letter, has no floor); filler words
+after folding, such as one Chinese, Korean or Cyrillic letter, has no floor;
+a query word that some control has whole or as a word's start, or through its
+stem or synonyms, leaves out the controls that hold it only inside a word, so
+"ping" never lists the settings that say "shopping", and with nothing better
+the inside matches stay, as they always do for a non-ASCII word); filler words
 only add to a match, the others must each match something. The filler is
 what a question or a request carries, so a player can ask: "how do I hide
 the arrow?", "where is the arrow size", "why does it close quest windows",
@@ -9914,7 +9923,7 @@ A query word that matches nothing of a control's own tries its **synonyms**
 words settings use (bigger, size, scale, huge, tiny; colour, tint, hue;
 transparent, opacity, alpha, see-through; font, text, letters; move,
 position, drag, unlock, anchor; pin, marker, icon, numbered; border, edge,
-frame; background, backing, ground; …), a whole word or a word's start of
+frame; background, backing, ground; ping, callout, signal; …), a whole word or a word's start of
 the control's (its help aside) at 60% of the score: "bigger pins" finds a pin
 size. Each result has a chevron in its gutter: `O.Jump(control)` opens its
 page and tab, scrolls its row to 40px under the top and lights it a moment
@@ -11019,7 +11028,7 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   `qol.targetSimple` of the single button's face and plate,
   `Buttons.NewFace`, faint while it is off; `qol.targetSimple` and
   `qol.targetPlate` as its children, greyed while the button is off, who it
-  targets also while the single button is; `qol.markTarget`; a line that the step key targets the same names without
+  targets also while the single button is; `qol.markTarget`; `qol.pingTarget`; a line that the step key targets the same names without
   the button and that Move frames moves it); Groups and dungeons
   (`behavior.dungeons` as Skip them, Ask me and Run them once that setting
   exists, `ns.dungeonRoute` is on and `Engine.GuideDungeons()` has any; with
@@ -11716,9 +11725,11 @@ Polestar.Rares.FounderSighting(unit, source, guid)  -- a player unit from Detect
   whatever `ActionButtonUseKeyDown` says) over the card's own
   runs `QoL.Buttons.RareCardMacro` (`/targetexact` the name, `/ping
   [@target]` where the client has `SLASH_PING1`, always, as the rare button
-  does; the Target button, its rows and the step key ping only on a right
+  does; the Target button, its rows and the step key ping on a right
   click (`Buttons.SetMacros`: `type2`/`macrotext2` beside the left click's
-  `type`/`macrotext`; the left click never pings); the mob's `/tm` with `qol.markTarget`); for the founder it runs `Buttons.FounderMacro`.
+  `type`/`macrotext`), and on the left click too only with `qol.pingTarget`,
+  off by default, never for a raid member without lead or assist:
+  `Buttons.QuestPingLine`; the mob's `/tm` with `qol.markTarget`); for the founder it runs `Buttons.FounderMacro`.
   An `unnamed` alert has no Target until `RARE_NAMED` names it (the card keeps
   its time left; no second sound). Its
   macro and its anchor to the card are set only out of combat;

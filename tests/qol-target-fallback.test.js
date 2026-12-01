@@ -234,6 +234,42 @@ test('a left click targets and marks but never pings, on the button and the step
 	assert.deepEqual(rows.map((r) => r.macro.includes('/ping')), [false, false, true, false, false, true]);
 });
 
+// "Ping what they target" (qol.pingTarget, off by default; back in 0.4.4.2): with it on, the left click and the step
+// key ping as they did before 0.4.4, a press that moves on to the next mob of the name too, never from a raid member
+// without lead or assist; the right click always pings.
+test('with "Ping what they target" on, the left click and the step key ping too, never as a raid member without lead or assist; the right click always pings', () => {
+	const rows = run(`
+		local function key(button)
+			local before = #q.ran
+			q.keyClick(button)
+			assert(#q.ran == before + 1, "each press must dispatch exactly one macro")
+			return { name = q.target and q.target.name or false, pings = #pings, macro = q.ran[#q.ran][2] }
+		end
+		set("pingTarget", true)
+		setup()
+		for _, group in ipairs({ "solo", "raid", "raid-assistant" }) do
+			rights(group)
+			world(unit("Skeletal Fiend", true)); emit(click(PolestarTargetButton, "LeftButton"))
+			emit(click(PolestarTargetButton, "LeftButton"))
+			world(unit("Madame Eva")); emit(key(PolestarStepButton))
+			world(unit("Skeletal Fiend", true)); emit(click(PolestarTargetButton, "RightButton"))
+		end
+		set("pingTarget", false); rights("solo")
+		world(unit("Skeletal Fiend", true)); emit(click(PolestarTargetButton, "LeftButton"))
+		world(unit("Madame Eva")); emit(key(PolestarStepButton))
+		world(unit("Skeletal Fiend", true)); emit(click(PolestarStepButton, "RightButton"))
+	`);
+	assert.deepEqual(rows.map((r) => [r.name, r.pings]), [
+		['Skeletal Fiend', 1], ['Skeletal Fiend', 2], ['Madame Eva', 1], ['Skeletal Fiend', 1],
+		['Skeletal Fiend', 0], ['Skeletal Fiend', 0], ['Madame Eva', 0], ['Skeletal Fiend', 1],
+		['Skeletal Fiend', 1], ['Skeletal Fiend', 2], ['Madame Eva', 1], ['Skeletal Fiend', 1],
+		['Skeletal Fiend', 0], ['Madame Eva', 0], ['Skeletal Fiend', 1],
+	], 'solo, raid without lead or assist, raid assistant; then the setting off');
+	assert.deepEqual(rows.map((r) => r.macro.includes('/ping')), [
+		true, true, true, true, false, false, false, true, true, true, true, true, false, false, true,
+	]);
+});
+
 test('mixed macros freeze in combat and apply pending changes after combat', () => {
 	const [during, after] = run(`
 		setup()
@@ -366,4 +402,44 @@ test('the target button puts nearby mobs before a far step NPC after the clicked
 	assert.deepEqual(near, ['Demar Brant', 'Scout Bolain', 'Roosting Duskbat']);
 	assert.deepEqual(far, ['Demar Brant', 'Roosting Duskbat', 'Scout Bolain']);
 	assert.deepEqual(outcome(fallback), ['Roosting Duskbat', 8, 1]);
+});
+
+// Barrens 14-23: "Accept Southsea Freebooters" from Gazlowe while Along the way
+// collects Raptor Heads from the Sunscale raptors (#4884).
+const BARRENS = String.raw`
+	Polestar.Set("behavior.whileHereRadius", 300)
+	local along = { { t = "collect", itemName = "Raptor Head", step = 40, index = 1, status = "active",
+		fromNpcs = { { npc = 3254, npcName = "Sunscale Lashtail" }, { npc = 3255, npcName = "Sunscale Screecher" } } } }
+	q.Engine.GetAlong = function() return { { goals = along } } end
+	q.Engine.AlongGoal = function(s, g) if s == 40 and g == 1 then return along[1] end end
+	local gazlowe = { t = "accept", npcName = "Gazlowe", quest = 887, map = 9000, x = 92, y = 92 }
+	local function near() q.player.wx, q.player.wy = -840, -840 end
+	local function far() q.player.wx, q.player.wy = 0, 0 end
+`;
+
+test('the target button names the step\'s NPC beside Along the way mobs: first near it, after them farther (#4884)', () => {
+	const [near, far, ownKill] = run(BARRENS + `
+		near(); q.step({ gazlowe })
+		emit(B.TargetNames(nil, nil, true, true))
+		far(); q.step({ gazlowe })
+		emit(B.TargetNames(nil, nil, true, true))
+		-- A step with a mob of its own names its mobs, not its NPCs.
+		near(); q.step({ { t = "kill", target = "Razormane Thornweaver" }, gazlowe })
+		emit(B.TargetNames(nil, nil, true, true))
+	`);
+	assert.deepEqual(near, ['Gazlowe', 'Sunscale Lashtail', 'Sunscale Screecher']);
+	assert.deepEqual(far, ['Sunscale Lashtail', 'Sunscale Screecher', 'Gazlowe']);
+	assert.deepEqual(ownKill, ['Razormane Thornweaver', 'Sunscale Lashtail', 'Sunscale Screecher']);
+});
+
+test('walking into the radius of the step\'s NPC puts it before the Along the way mobs (#4884)', () => {
+	const rows = run(BARRENS + `
+		far(); q.step({ gazlowe })
+		world(unit("Gazlowe"), unit("Sunscale Lashtail", true), unit("Sunscale Screecher", true))
+		emit(click(PolestarTargetButton))
+		near(); stub.advance(1.1)
+		world(unit("Gazlowe"), unit("Sunscale Lashtail", true), unit("Sunscale Screecher", true))
+		emit(click(PolestarTargetButton))
+	`);
+	assert.deepEqual(rows.map(outcome), [['Sunscale Lashtail', 8, 1], ['Gazlowe', 1, 1]]);
 });
