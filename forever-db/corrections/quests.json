@@ -21691,7 +21691,7 @@
 		},
 		"source": [
 			{ "kind": "in-game-check", "ref": "#4883 (bison92, 0.4.3.1, level 59, Neutral with the Timbermaw, Missing Blackmaw Scouts done): Gatekeeper Rageroar holds Blackmaw Reclamation back until the Blackmaw chain is done, and the Blackmaw give nothing below Neutral" },
-			{ "kind": "in-game-check", "ref": "#4251 (Sugawolf, 0.4.3, level 60) and #4931 (KisH, 0.4.3.1, level 59): standing at Rageroar, neither was offered it; neither quest log held a quest of the Blackmaw chain" }
+			{ "kind": "in-game-check", "ref": "#4251 (Sugawolf, 0.4.3, level 60) and #4931 (KisH, 0.4.3.1, level 59): standing at Rageroar, neither was offered it; the part of each quest log the report shows holds no quest of the Blackmaw chain" }
 		],
 		"note": "Blackmaw Reclamation (92065, Gatekeeper Rageroar, Ursolan) is the dungeon quest at the end of the Blackmaw chain: it follows Blackmaw Counter-Offensive (86814), Gorn One Eye's task after Chieftain Bloodmaw (87346). The merged data had no prerequisite, so Blackmaw Hold's pick-up guide sent players to Rageroar for it at any point; three players found him with nothing to give."
 	},
