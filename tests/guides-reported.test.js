@@ -866,7 +866,7 @@ test('every leveling guide: no travel-only step is labelled with just a zone nam
 		for (const s of fs.readFileSync(path.join(OFFICIAL_DIR, f), 'utf8').split(/\n(?=step\b)/)) {
 			if (!s.startsWith('step')) continue;
 			const goals = s.split('\n').filter((l) => GOAL.test(l));
-			const m = goals.length === 1 && goals[0].match(/^\s+goto [\d.]+,[\d.]+(?: map \d+)?(?: "([^"]*)")?/);
+			const m = goals.length === 1 && goals[0].match(/^\s+goto [\d.]+,[\d.]+(?: map \d+)?(?: (?:era|live))?(?: "([^"]*)")?/);
 			if (!m) continue;
 			const label = m[1] || s.split('\n')[0].slice(4).trim();
 			if (zones.has(label.replace(/^(Back to|To) /, '')) && !ZONE_GOTO_ALLOW[`${f}|${label}`]) bad.push(`${f}: ${s.split('\n')[0]} -> "${label}"`);
