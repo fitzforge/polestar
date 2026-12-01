@@ -1077,7 +1077,11 @@ fn right_click_on_the_target_button_and_the_step_key_pings_mobs_and_npcs_the_lef
 	let plain = |name: &str| format!("/cleartarget [nocombat][dead]\n/targetexact {name}\n/cleartarget [dead]");
 	let out = run_with(script, "SLASH_PING1 = \"/ping\"", None);
 	let ping = |name: &str| plain(name) + "\n/ping [@target]";
-	assert_eq!(out[0], json!([false, true, ping("Thuros Lightfingers"), false]), "Ping what they target is off by default, marking on (Fitz, 2026-11-13), the rare button always pings on its left click");
+	assert_eq!(
+		out[0],
+		json!([false, true, ping("Thuros Lightfingers"), false]),
+		"Ping what they target is off by default, marking on (Fitz, 2026-11-13), the rare button always pings on its left click"
+	);
 	let both = |left: &str, right: &str| json!([[left, right, "macro", "macro"], [left, right, "macro", "macro"]]);
 	assert_eq!(out[1], both(&plain("Kobold Vermin"), &ping("Kobold Vermin")), "left: no ping; right: the same with the ping, at once (no setting)");
 	let marked = plain("Kobold Vermin") + "\n/tm [@target,harm,nodead] !8";
@@ -1270,10 +1274,7 @@ fn a_saved_ping_what_they_target_survives_the_load_no_migration_drops_it() {
 		stubs: vec!["stub_world.lua"],
 		before: "SLASH_PING1 = \"/ping\"".into(),
 		addons: vec![Addon::name("Polestar")],
-		saved: vec![(
-			"Polestar".into(),
-			"PolestarDB = { schema = 1, settings = { qol = { pingTarget = true } }, profiles = { Alt = { qol = { pingTarget = true } } } }".into(),
-		)],
+		saved: vec![("Polestar".into(), "PolestarDB = { schema = 1, settings = { qol = { pingTarget = true } }, profiles = { Alt = { qol = { pingTarget = true } } } }".into())],
 		login: true,
 		script: r#"
 			emit({
