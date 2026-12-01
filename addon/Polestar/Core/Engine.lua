@@ -12826,6 +12826,19 @@ end
 Own.backgroundTabsDirty = false
 Own.backgroundDue = {} -- tab -> true: still to evaluate since the last evaluation
 Own.backgroundQueued = false
+-- One tab behind the active one evaluated now (it owes nothing more to the
+-- frames after); `quiet`: what it has to say waits for the evaluation that
+-- follows (Engine.SelectTab's).
+function Own.evaluateTab(tab, quiet)
+	Own.backgroundDue[tab] = nil
+	refreshPlayer()
+	use(tab)
+	evaluateLoaded(false)
+	useActive()
+	if quiet then return end
+	updateTicker()
+	Own.announce()
+end
 function Own.backgroundNext()
 	Own.backgroundQueued = false
 	if Compat().InCombat() then
@@ -12844,15 +12857,9 @@ function Own.backgroundNext()
 			tab = t
 		end
 	end
-	Own.backgroundDue[tab or false] = nil
 	if not more then Own.backgroundDue = {} end
 	if not tab then return end
-	refreshPlayer()
-	use(tab)
-	evaluateLoaded(false)
-	useActive()
-	updateTicker()
-	Own.announce()
+	Own.evaluateTab(tab)
 	if more and not Own.backgroundQueued then
 		Own.backgroundQueued = true
 		ns.After(0, Own.backgroundNext)
@@ -12980,6 +12987,9 @@ function Engine.OpenTab(id, activate, auto)
 		persist()
 	end
 	evaluate()
+	-- A tab opened behind the active one is evaluated at once, not a frame later: its first look at the quest log
+	-- and bags is what it saw open (sawIncomplete: a guide done in the same frame hands off in its tab).
+	if index ~= activeIndex then Own.evaluateTab(tab) end
 	return index
 end
 
@@ -13006,11 +13016,14 @@ function Engine.ReloadTab(id)
 	persist()
 	if index == activeIndex then ns.Fire("GUIDE_CHANGED", id) end
 	evaluate()
+	if index ~= activeIndex then Own.evaluateTab(tabs[index]) end
 	return index
 end
 
 function Engine.SelectTab(index)
 	if type(index) ~= "number" or not tabs[index] or index == activeIndex then return end
+	-- A tab still waiting for its evaluation of the last change (Own.backgroundNext) has it now, before it is shown.
+	if Own.backgroundDue[tabs[index]] then Own.evaluateTab(tabs[index], true) end
 	activeIndex = index
 	useActive()
 	persist()
