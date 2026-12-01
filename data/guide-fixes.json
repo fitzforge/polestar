@@ -9470,8 +9470,8 @@
 				"objective": 1,
 				"guide": "forever/alliance/06-ashenvale"
 			},
-			"tip": "From the Ruins of Stardust head north-west to the Fire Scar Shrine and go in from the east side: Ilkrud and his guards hold a hill inside it. Pull his guards first.",
-			"note": "06-ashenvale (Ashenvale fix round 2026-11-20): Ilkrud Magthrull opens the west sweep straight from the Ruins of Stardust (then Therysil, Teronis, Delgren and the Zoram Strand). #2837: he stands in the Fire Scar Shrine, not the Ruins of Ordil'Aran.",
+			"tip": "From the Ruins of Stardust head north-west to the Fire Scar Shrine and go in from the east side: Ilkrud and his guards hold a hill inside it. Careful: four Felslayers (22–23) stand right beside Ilkrud (24), a caster who summons demon guardians once you wound him. Pull the Felslayers away one at a time first, then interrupt Ilkrud or kill him fast. If your class struggles at this level, bring a friend.",
+			"note": "06-ashenvale (Ashenvale fix round 2026-11-20): Ilkrud Magthrull opens the west sweep straight from the Ruins of Stardust (then Therysil, Teronis, Delgren and the Zoram Strand). #2837: he stands in the Fire Scar Shrine, not the Ruins of Ordil'Aran. #4935: a level 24 Priest died to him more than once and finished him only with a second player, while the rest of the guide was easy; the step now warns, as other hard spots do. He is not elite: what makes him hard is the four Felslayers within a few yards of him and the guardians he summons at three-quarters health.",
 			"source": [
 				{
 					"kind": "questie",
@@ -9480,8 +9480,17 @@
 				{
 					"kind": "recording",
 					"ref": "players' recordings to 2026-11-17: 35 people killed Ilkrud Magthrull, every kill at 25-26,60-63 in Ashenvale (the Fire Scar Shrine)"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#4935: a level 24 Priest died to Ilkrud several times and killed him with a second player"
+				},
+				{
+					"kind": "cmangos",
+					"ref": "creature_ai_scripts 366404-366406 (Ilkrud Magthrull, 3664): Ilkrud's Guardians cast at 75% health, Shadow Bolt; forever-db npc 3664 level 24 rank 0, Felslayers (3774, 22-23) spawned 8-13 yards from him"
 				}
-			]
+			],
+			"issue": 4935
 		},
 		{
 			"id": "tome-of-divinity-redridge-when",
