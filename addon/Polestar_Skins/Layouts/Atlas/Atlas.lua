@@ -2065,13 +2065,19 @@ local function layoutStack(parts)
 	for _, strip in pairs(stack.folds or {}) do strip:Hide() end
 	-- A card that folds (While you're here, Along the way, Optional, Party):
 	-- folded, its heading alone on a strip of Atlas's own; open, its heading
-	-- folds it. `count`: its rows.
+	-- folds it. `count`: its rows. A folded card goes under a hidden frame,
+	-- still shown: the window places only its shown parts, so a hidden one
+	-- would drop out of the stack, strip and all, on the next layout.
 	local function fold(key, f, close, label, count)
 		local info = stores[f] and stores[f].info and stores[f].info.psTip or nil
 		if not (label and label:IsShown()) then
 			add(f, close)
 		elseif folded(key) then
-			f:Hide()
+			if not stack.psAway then
+				stack.psAway = CreateFrame("Frame", nil, stack)
+				stack.psAway:Hide()
+			end
+			f:SetParent(stack.psAway)
 			add(foldStrip(stack, key, label:GetText(), count, info), close)
 		else
 			add(f, close)

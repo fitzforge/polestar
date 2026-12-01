@@ -216,7 +216,7 @@ local headShown = head:IsShown()
 stub.RunScript(head, "OnClick", "LeftButton")
 draw()
 local strip = stack.folds and stack.folds.opt
-local folded = { opt = optional:IsShown(), strip = strip and strip:IsShown() or false, text = strip and strip.Label:GetText() or false,
+local folded = { opt = optional:IsVisible(), strip = strip and strip:IsShown() or false, text = strip and strip.Label:GetText() or false,
 	h = strip and strip:GetParent():GetHeight() or 0, saved = Polestar.Get("ui.atlasFolded.opt") }
 local alongShown = parts.along:IsShown()
 stub.RunScript(strip, "OnClick", "LeftButton")
@@ -233,4 +233,28 @@ emit({ openH = openH, headShown = headShown, folded = folded, alongShown = along
 	assert.equal(out.reopened, true, 'a click on the folded card opens it');
 	assert.equal(out.stripAfter, false);
 	assert.equal(out.saved, false);
+});
+
+// While you're here and Along the way are the window's own parts: the window
+// places only the ones shown, so a folded one stays shown (out of sight) and
+// its strip stays on later layouts instead of going away a moment after the click.
+test('a folded Along the way card keeps its strip on the layouts after the click', () => {
+	const out = run(`
+local along = parts.along
+stub.RunScript(along:GetParent().Fold, "OnClick", "LeftButton")
+draw()
+local strip = stack.folds and stack.folds.along
+local function now() return { strip = strip and strip:IsVisible() or false, rows = along:IsVisible() } end
+local first = now()
+GF.Layout()
+stub.advance(3)
+GF.Layout()
+local later = now()
+stub.RunScript(strip, "OnClick", "LeftButton")
+draw()
+emit({ first = first, later = later, reopened = along:IsVisible(), stripAfter = strip:IsVisible() })`);
+	assert.deepEqual(out.first, { strip: true, rows: false }, 'folded: the strip, not the rows');
+	assert.deepEqual(out.later, { strip: true, rows: false }, 'still folded on later layouts, not gone');
+	assert.equal(out.reopened, true, 'a click on the strip opens it');
+	assert.equal(out.stripAfter, false);
 });
