@@ -146,7 +146,7 @@
   {
    "id": "behavior.autoAccept",
    "kind": "toggle",
-   "label": "Accept guide quests",
+   "label": "Auto-accept quests",
    "at": [
     "Questing > Quests > Faster questing",
     "Quality of Life > Quests > Faster questing"
@@ -163,7 +163,7 @@
   {
    "id": "behavior.autoTurnin",
    "kind": "toggle",
-   "label": "Turn in guide quests",
+   "label": "Auto turn-in quests",
    "at": [
     "Questing > Quests > Faster questing",
     "Quality of Life > Quests > Faster questing"
