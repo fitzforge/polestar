@@ -3019,10 +3019,7 @@ fn a_quest_started_by_an_item_lying_there_or_of_unknown_source_reads_as_the_coll
 		emit({ object = read(mapCollect, mapAccept), unknown = read(letterCollect, letterAccept), skipped = read(skipped, letterAccept) })"#)
 	.remove(0);
 	assert_eq!(out["object"], json!({ "text": "Pick up Dirt-stained Map", "sub": "Starts the quest “The Dirt-stained Map”", "t": "collect" }));
-	assert_eq!(
-		out["unknown"],
-		json!({ "text": "Collect Sealed Letter", "sub": "from the bandits on the road  \u{b7}  Starts the quest “A Sealed Letter”", "t": "collect" })
-	);
+	assert_eq!(out["unknown"], json!({ "text": "Collect Sealed Letter", "sub": "from the bandits on the road  \u{b7}  Starts the quest “A Sealed Letter”", "t": "collect" }));
 	assert_eq!(out["skipped"], json!({ "text": "Collect Sealed Letter", "sub": false, "t": "collect" }));
 }
 
