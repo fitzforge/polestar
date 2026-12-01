@@ -814,9 +814,20 @@
 					"item": 258296,
 					"fact": "The Vial of Earth Song Water is inside Maraudon, the five-player dungeon in Desolace: this quest needs a Maraudon run.",
 					"confidence": "high"
+				},
+				{
+					"n": 2,
+					"action": "use-item",
+					"target": {
+						"type": "npc",
+						"id": 254674
+					},
+					"item": 258296,
+					"fact": "Then use the Vial of Earth Song Water on Woodwyrd: the quest log's \"Woodwyrd extinguished\" ticks on that use, not on a kill.",
+					"confidence": "high"
 				}
 			],
-			"note": "Rot and Regret (93404): its vial (258296) comes only from an object (612179) that no outdoor spawn data places, and the quest's own text says \"Venture to Maraudon and recover a Vial of Earth Song Water\"; players' in-game recordings to 2026-11-20: 46 people looted it. Emil's report (#3243): the Razorfen Downs pick-up chain sent him through it with no word of the dungeon."
+			"note": "Rot and Regret (93404): its vial (258296) comes only from an object (612179) that no outdoor spawn data places, and the quest's own text says \"Venture to Maraudon and recover a Vial of Earth Song Water\"; players' in-game recordings to 2026-11-20: 46 people looted it. Emil's report (#3243): the Razorfen Downs pick-up chain sent him through it with no word of the dungeon. Step 2: the \"Woodwyrd extinguished\" line ticks when the vial is used on Woodwyrd (254674), as the maintainer confirmed from players' recordings on imp's report (#4377), where Maraudon's hand-in guide showed the line with no item to use."
 		},
 		"3801": {
 			"steps": [
