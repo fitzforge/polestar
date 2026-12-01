@@ -599,7 +599,8 @@ for rank, keys in ipairs({
 		"qol.questBagMarks", "qol.questLevels", "qol.questTimerAlerts", "qol.instanceTrack", "qol.hideQuestTracker",
 		"qol.guideHighlight", "qol.guideDim", "qol.nameplateIcons", "ui.newInForever" },
 	{ "qol.targetButton", "qol.targetPlate", "qol.targetAnnounce", "qol.guideNameTarget", "qol.markTarget", "qol.pingTarget",
-		"qol.markMob", "qol.markNpc", "qol.itemButton", "qol.questLoot", "qol.bagGlow", "qol.rareButton", "qol.hearthButton" },
+		"qol.markMob", "qol.markNpc", "qol.itemButton", "qol.questLoot", "qol.bagGlow", "qol.rareButton", "qol.hearthButton",
+		"qol.hideButtonsWithGuide" },
 	{ "qol.wearOffer", "qol.rewardHighlight" },
 }) do
 	for _, k in ipairs(keys) do RANK_KEY[k] = rank end

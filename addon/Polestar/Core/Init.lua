@@ -1313,9 +1313,10 @@ function ns.DragWindow(handle, frame, opts)
 	end)
 end
 
--- The guide window's on/off (ui.shown): the action buttons, the party panel
--- and the rare and transport alerts go with it, the arrow only with
--- nav.hideArrowWithGuide on (Nav.HiddenWithGuide). An instance hide
+-- The guide window's on/off (ui.shown): the party panel and the rare and
+-- transport alerts go with it, the action buttons only with
+-- qol.hideButtonsWithGuide on (the default; QoL.Buttons.Shown), the arrow
+-- only with nav.hideArrowWithGuide on (Nav.HiddenWithGuide). An instance hide
 -- (ui.instance "hide") takes them too; a combat hide leaves them. Hiding
 -- Polestar takes them all, and so does the pause (ns.PauseHides).
 local awayInside = false
