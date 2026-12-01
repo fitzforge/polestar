@@ -1749,11 +1749,7 @@ emit({{ #q.ran, card(), button(), PolestarCharDB.founderWaved or false }})"#
 #[test]
 fn founder_after_a_wave_no_wave_again_until_his_next_alert_across_a_reload() {
 	// Saved state: the account's alert and this character's wave after it.
-	let saved = |alert: i64, wave: i64| {
-		Some(format!(
-			"PolestarDB = {{ schema = 1, rares = {{ founderAt = time() - {alert} }} }}\nPolestarCharDB = {{ schema = 1, founderWaved = time() - {wave} }}"
-		))
-	};
+	let saved = |alert: i64, wave: i64| Some(format!("PolestarDB = {{ schema = 1, rares = {{ founderAt = time() - {alert} }} }}\nPolestarCharDB = {{ schema = 1, founderWaved = time() - {wave} }}"));
 	let scene = r#"
 seen("nameplate1")
 emit({ founders(), card(), button() })"#;
