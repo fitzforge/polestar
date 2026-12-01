@@ -261,7 +261,7 @@ step Mistvale gorillas at 39
 step Venture Co. mine
   tip Further north, the goblins of the Venture Co. dig at the mine east of the road; miners, foremen, surveyors and tinkerers all drop the crystals.
   tip Careful: Stealthed Shadowmaw Panthers and Stranglethorn Tigresses roam the area around the camp.
-  collect 3917 quest 600.1
+  collect 3917 quest 600.1 @41.7,43.9 map 1434
 
 step Shadowmaw Panthers
   when onquest 192
