@@ -7128,6 +7128,7 @@ function Own.noteLatePassed(live)
 	for s in pairs(wp) do
 		local step = guide.steps[s]
 		if step and s < live and step.when and Own.passedBy(s) and Guides.Matches(step.only, player) and Own.whenFails(step) == nil then
+			local arrived
 			for _, goal in ipairs(step.goals) do
 				local q = goal.quest
 				if q and goal.t ~= "accept" and goal.t ~= "turnin" then
@@ -7136,10 +7137,12 @@ function Own.noteLatePassed(live)
 						seen[key] = nil
 					elseif not seen[key] then
 						seen[key] = true
-						Own.noteBehind(s, live)
+						arrived = true
 					end
 				end
 			end
+			-- Own.noteBehind notes all the step's work, so once per step.
+			if arrived then Own.noteBehind(s, live) end
 		end
 	end
 end
