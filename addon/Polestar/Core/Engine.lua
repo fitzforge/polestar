@@ -12794,19 +12794,125 @@ function Engine.Outgrown(g, p)
 	return true
 end
 
--- Evaluate every tab, the active one last. In combat, background tabs wait for
--- PLAYER_REGEN_ENABLED to avoid frame hitches.
+-- What an evaluation has to say once its tab is evaluated (and the active
+-- tab loaded again): the guides finished, the tab strip, the route choices,
+-- the hand-offs, the guide ends and the quests that left the log.
+function Own.announce()
+	if #pendingCompleted > 0 then
+		local list = pendingCompleted
+		pendingCompleted = {}
+		for i = 1, #list do ns.Fire("GUIDE_COMPLETED", list[i]) end
+	end
+	if tabsDirty then fireTabs() end
+	if #pendingChoices > 0 then
+		local list = pendingChoices
+		pendingChoices = {}
+		for i = 1, #list do ns.Fire("ROUTE_CHOICE", list[i]) end
+	end
+	if #Own.pendingContinued > 0 then
+		local list = Own.pendingContinued
+		Own.pendingContinued = {}
+		for i = 1, #list do ns.Fire("GUIDE_CONTINUED", list[i][1], list[i][2], list[i][3]) end
+	end
+	if #Own.pendingEnds > 0 then
+		local list = Own.pendingEnds
+		Own.pendingEnds = {}
+		for i = 1, #list do ns.Fire(list[i].left and "GUIDE_STEPS_LEFT" or "GUIDE_END", list[i].guideId, list[i]) end
+	end
+	-- A quest that left the log, answered by the setting (Own.holdLost): said
+	-- in chat; a skip also offers its undo (PLAYER_SKIPPED_QUEST).
+	if #Own.lostSaid > 0 then
+		local list = Own.lostSaid
+		Own.lostSaid = {}
+		for _, e in ipairs(list) do
+			if e[3] == "skip" then
+				ns.Print(L["%s is no longer in your quest log: the guide skips it and what follows."]:format(ns.Quoted(e[2])))
+				ns.Fire("PLAYER_SKIPPED_QUEST", e[1], e[2])
+			else
+				ns.Print(L["%s is no longer in your quest log: the guide goes back for it."]:format(ns.Quoted(e[2])))
+			end
+		end
+	end
+end
+
+-- The tabs behind the active one, each evaluated in a frame of its own after
+-- the evaluation that asked for it (Own.backgroundNext), one a frame: a frame
+-- never carries every open tab's evaluation (Fitz's 0.4.4.2 perf probe: five
+-- tabs open, every evaluation while running took them all at once). In
+-- combat they wait for PLAYER_REGEN_ENABLED to avoid frame hitches.
 Own.backgroundTabsDirty = false
-local function evaluate()
+Own.backgroundDue = {} -- tab -> true: still to evaluate since the last evaluation
+Own.backgroundQueued = false
+-- One tab behind the active one evaluated now (it owes nothing more to the
+-- frames after); `quiet`: what it has to say waits for the evaluation that
+-- follows (Engine.SelectTab's). An evaluation of its own: what the last one
+-- kept for its evaluation (generation) is read again.
+function Own.evaluateTab(tab, quiet)
+	Own.backgroundDue[tab] = nil
+	generation = generation + 1
+	refreshPlayer()
+	use(tab)
+	evaluateLoaded(false)
+	useActive()
+	if quiet then return end
+	updateTicker()
+	Own.announce()
+end
+function Own.backgroundNext()
+	Own.backgroundQueued = false
+	if Compat().InCombat() then
+		if next(Own.backgroundDue) then Own.backgroundTabsDirty = true end
+		Own.backgroundDue = {}
+		return
+	end
+	local tab, more
+	for i = 1, #tabs do
+		local t = tabs[i]
+		if Own.backgroundDue[t] and i ~= activeIndex then
+			if tab then
+				more = true
+				break
+			end
+			tab = t
+		end
+	end
+	if not more then Own.backgroundDue = {} end
+	if not tab then return end
+	Own.evaluateTab(tab)
+	if more and not Own.backgroundQueued then
+		Own.backgroundQueued = true
+		ns.After(0, Own.backgroundNext)
+	end
+end
+
+-- Evaluate the active tab; the tabs behind it follow, one a frame. In this
+-- pass all the same: a tab behind not evaluated since it was opened, reloaded
+-- or its steps replaced (no lastSig: its first look at the quest log and bags
+-- is what it saw open; sawIncomplete: a guide done in the same frame hands
+-- off in its tab), and `now` (a tab whose place a caller needs as it is now),
+-- said with the rest.
+local function evaluate(now)
 	lastEval = GetTime()
 	generation = generation + 1
 	refreshPlayer()
 	if not Compat().InCombat() then
 		for i = 1, #tabs do
+			local t = tabs[i]
 			if i ~= activeIndex then
-				use(tabs[i])
-				evaluateLoaded(false)
+				local sig = t.lastSig
+				if loaded == t then sig = lastSig end
+				if t == now or sig == nil then
+					Own.backgroundDue[t] = nil
+					use(t)
+					evaluateLoaded(false)
+				else
+					Own.backgroundDue[t] = true
+				end
 			end
+		end
+		if next(Own.backgroundDue) and not Own.backgroundQueued then
+			Own.backgroundQueued = true
+			ns.After(0, Own.backgroundNext)
 		end
 	elseif #tabs > 1 then
 		Own.backgroundTabsDirty = true
@@ -12844,41 +12950,7 @@ local function evaluate()
 		ns.After(0, Own.hereLater)
 	end
 	updateTicker()
-	if #pendingCompleted > 0 then
-		local list = pendingCompleted
-		pendingCompleted = {}
-		for i = 1, #list do ns.Fire("GUIDE_COMPLETED", list[i]) end
-	end
-	if tabsDirty then fireTabs() end
-	if #pendingChoices > 0 then
-		local list = pendingChoices
-		pendingChoices = {}
-		for i = 1, #list do ns.Fire("ROUTE_CHOICE", list[i]) end
-	end
-	if #Own.pendingContinued > 0 then
-		local list = Own.pendingContinued
-		Own.pendingContinued = {}
-		for i = 1, #list do ns.Fire("GUIDE_CONTINUED", list[i][1], list[i][2], list[i][3]) end
-	end
-	if #Own.pendingEnds > 0 then
-		local list = Own.pendingEnds
-		Own.pendingEnds = {}
-		for i = 1, #list do ns.Fire(list[i].left and "GUIDE_STEPS_LEFT" or "GUIDE_END", list[i].guideId, list[i]) end
-	end
-	-- A quest that left the log, answered by the setting (Own.holdLost): said
-	-- in chat; a skip also offers its undo (PLAYER_SKIPPED_QUEST).
-	if #Own.lostSaid > 0 then
-		local list = Own.lostSaid
-		Own.lostSaid = {}
-		for _, e in ipairs(list) do
-			if e[3] == "skip" then
-				ns.Print(L["%s is no longer in your quest log: the guide skips it and what follows."]:format(ns.Quoted(e[2])))
-				ns.Fire("PLAYER_SKIPPED_QUEST", e[1], e[2])
-			else
-				ns.Print(L["%s is no longer in your quest log: the guide goes back for it."]:format(ns.Quoted(e[2])))
-			end
-		end
-	end
+	Own.announce()
 end
 
 local scheduled = false
@@ -12949,7 +13021,8 @@ function Engine.OpenTab(id, activate, auto)
 	else
 		persist()
 	end
-	evaluate()
+	-- A tab opened behind the active one is evaluated in this pass, not a frame later (evaluate's `now`).
+	evaluate(tab)
 	return index
 end
 
@@ -12975,12 +13048,14 @@ function Engine.ReloadTab(id)
 	tabsDirty = true
 	persist()
 	if index == activeIndex then ns.Fire("GUIDE_CHANGED", id) end
-	evaluate()
+	evaluate(tabs[index])
 	return index
 end
 
 function Engine.SelectTab(index)
 	if type(index) ~= "number" or not tabs[index] or index == activeIndex then return end
+	-- A tab still waiting for its evaluation of the last change (Own.backgroundNext) has it now, before it is shown.
+	if Own.backgroundDue[tabs[index]] then Own.evaluateTab(tabs[index], true) end
 	activeIndex = index
 	useActive()
 	persist()
@@ -21736,10 +21811,10 @@ end
 function Engine.ReplaceSteps(id, steps)
 	local old = Guides.Get(id)
 	if not old then return false, "unknown guide" end
-	-- The player's place as it is now (a quest just handed in moves it).
+	-- The player's place as it is now (a quest just handed in moves it), in its tab whether shown or not.
 	local i = tabIndexOf(id)
 	if i then
-		evaluate()
+		evaluate(tabs[i])
 		i = tabIndexOf(id)
 	end
 	local g, err = Guides.ReplaceSteps(id, steps)
