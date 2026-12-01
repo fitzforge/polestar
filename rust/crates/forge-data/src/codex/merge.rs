@@ -2877,6 +2877,25 @@ mod tests {
 		assert!(codex.quests.get("88010").get("timed").is_nullish(), "the private layers' kinds never ship");
 	}
 
+	// #4691 (LaboredGuineaPig): the Undamaged Venom Sac (9322) leaves the bags 30 minutes after it is looted (the
+	// client's ItemSparse DurationInInventory, 1800 seconds), and Lookup's Zul'Farrak pick-up step for Undamaged Venom
+	// Sac (2934) said only to turn it in. The shipped public mechanics give the quest that line as its how-it's-done
+	// text; the step names Apothecary Lydon (2216) and the sac.
+	#[test]
+	fn undamaged_venom_sac_says_it_has_a_30_minute_timer_from_the_shipped_public_mechanics_4691() {
+		let public = include_str!("../../../../../data/mechanics-public.json");
+		let shipped = parse_json(public).unwrap();
+		let step = shipped.get("quests").get("2934").get("steps").at(0);
+		assert_eq!(step.get("target").get("id").num(), 2216.0, "Apothecary Lydon");
+		assert_eq!(step.get("item").num(), 9322.0, "the Undamaged Venom Sac");
+		let quests = r#"{ "2934": { "id": 2934, "title": "Undamaged Venom Sac", "objectives": [{ "type": "item", "id": 9322, "count": 1, "text": "Undamaged Venom Sac" }] } }"#;
+		let mut i = inputs(quests, public);
+		i.mechanics_public = shipped;
+		let codex = merge_codex(&i);
+		let how = codex.quests.get("2934").get("how");
+		assert!(how.as_str().is_some_and(|h| h.contains("30-minute") && h.contains("Apothecary Lydon")), "{how:?}");
+	}
+
 	// #2831 (Dorebellious): Doctor's Orderly is done by using the Makeshift Bandages on the Wounded Soldiers, which
 	// the game stores as a kill credit, so Lookup's step said "Kill Wounded Soldier". The shipped public mechanics
 	// (data/mechanics-public.json, merged into mechanics.json by the data build) make the kill a use of the
