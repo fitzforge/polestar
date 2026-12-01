@@ -20413,11 +20413,11 @@ test("forever/horde/50-60/05-eastern-plaguelands.guide: utricularian's report: t
 });
 
 // #4750 (Fyurie, 0.4.3.1, Feralas): Nearest Repair Vendor led to Quartermaster Valdane at the Twin Colossals, and
-// there was no such NPC. He and the Duskwood and Hinterlands quartermasters stand in the Nightmare Incursion camps
+// there was no such NPC. He and the Duskwood, Ashenvale and Hinterlands quartermasters stand in the Nightmare Incursion camps
 // whose Field Captains no recording shows on Forever, and none has a recorded merchant window. The corrections clear
 // their roles; the built data carries it from the next data build on, so only the record is checked here.
-test('#4750: the Nightmare Incursion quartermasters (222684, 222686, 222687) are no repairers or vendors', () => {
-	for (const id of [222684, 222686, 222687]) {
+test('#4750: the Nightmare Incursion quartermasters (222684-222687) are no repairers or vendors', () => {
+	for (const id of [222684, 222685, 222686, 222687]) {
 		assert.deepEqual(((loadCorrections().npcs[id] || {}).set || {}).roles, [], `the correction clears npc ${id}'s roles`);
 	}
 });
