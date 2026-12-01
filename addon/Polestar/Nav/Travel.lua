@@ -198,8 +198,10 @@ local function withBoard(e, b)
 end
 
 -- Whether (wx, wy) on continent c is one of TravelData's own places a walk starts or ends at: a flight master, a
--- transport's end or the deck it is boarded from (the tram's ends among them), a portal's end or deck. Routing/Path.lua
--- departs from one without terrain evidence: the walking maps often lack the platform, deck or tower top it is on.
+-- transport's end or the deck it is boarded from (the tram's ends among them), a portal's end or deck, a class
+-- teleport's landing (the server's own spot: Teleport: Orgrimmar's and Teleport: Ironforge's, which the walking maps'
+-- terrain does not bear out, #4992). Routing/Path.lua departs from one without terrain evidence: the walking maps
+-- often lack the platform, deck or tower top it is on.
 function Travel.IsEnd(p, c, wx, wy)
 	return p ~= nil and p.c == c and math.abs(p.wx - wx) < .05 and math.abs(p.wy - wy) < .05
 end
@@ -212,6 +214,11 @@ function Travel.CuratedEnd(c, wx, wy)
 		for _, t in ipairs(pass == 1 and transports or portals) do
 			if at(t.a, c, wx, wy) or at(t.b, c, wx, wy) or at(t.a.board, c, wx, wy) or at(t.b.board, c, wx, wy) then return true end
 		end
+	end
+	local X = ns.Transit
+	local landings = X and X.Landings and X.Landings()
+	for i = 1, landings and #landings or 0 do
+		if at(landings[i], c, wx, wy) then return true end
 	end
 	return false
 end
@@ -1888,6 +1895,9 @@ local function planBody(p, S)
 			leg.bind = bindV[to] and true or nil
 			leg.spellName = spellName(e.spell, e.name) or ""
 			leg.label = format(L["Cast %s"], leg.spellName)
+			-- Into a place only portals reach (Teleport: Stormwind, the Wizard's Sanctum's chamber, #4992): over when
+			-- the player is seen in it (Travel.Placed), as a portal's ride there is.
+			if Travel.places[vzone[to]] then leg.place = vzone[to] end
 		else
 			leg.kind = "hearth"
 			leg.item = 6948 -- the Hearthstone
@@ -4170,9 +4180,11 @@ end
 -- Observe portals to identify places the client cannot identify by subzone. A portal moves the player JUMP yards
 -- or more between two of the arrow's samples (20 a second), faster than any mount (FAST), onto its landing
 -- (within LAND yards: the game puts them on
--- the spot): the landing of a portal into a place puts them in it, the landing of one out of it takes them out. Any
--- other step (a Mage's Blink in the chamber, the top room's floor round the portal) changes nothing; walking out of
--- the place's box takes them out (a hearth, a death). A sample after a GAP (the arrow hidden) only starts again.
+-- the spot): the landing of a portal into a place puts them in it, the landing of one out of it takes them out. A
+-- class teleport's landing in a place puts them in it too (Teleport: Stormwind, in the Wizard's Sanctum's chamber,
+-- #4992). Any other step (a Mage's Blink in the chamber, the top room's floor round the portal) changes nothing;
+-- walking out of the place's box takes them out (a hearth, a death). A sample after a GAP (the arrow hidden) only
+-- starts again.
 -- -> true when the place changed.
 function Travel.Placed(pc, px, py)
 	local JUMP, FAST, LAND, GAP = 3, 40, 2, 1
@@ -4190,6 +4202,15 @@ function Travel.Placed(pc, px, py)
 					elseif Travel.places[Travel.ZoneOf(a.map, a.c, a.wx, a.wy, nil, a.z, a.area)] then
 						Travel.place = nil
 					end
+				end
+			end
+			local X = ns.Transit
+			local landings = X and X.Landings and X.Landings()
+			for i = 1, landings and #landings or 0 do
+				local b = landings[i]
+				if b.c == pc and yards(pc, px, py, b.c, b.wx, b.wy) <= LAND then
+					local into = Travel.ZoneOf(b.map, b.c, b.wx, b.wy, nil, b.z, b.area)
+					if Travel.places[into] then Travel.place = into end
 				end
 			end
 		end
@@ -4324,7 +4345,12 @@ function Travel.Aim(pc, px, py)
 		else
 			local to = leg.to
 			local placed = leg.place
-			if (placed ~= nil and Travel.place == (placed or nil)) or (placed == nil and yards(pc, px, py, to.c, to.wx, to.wy) <= DOCK_ARRIVE) then
+			if kind == "teleport" and placed and yards(pc, px, py, to.c, to.wx, to.wy) <= DOCK_ARRIVE then
+				-- The teleport puts the player on its spot, in the place only portals reach (#4992), most often after a
+				-- loading screen, where Travel.Placed sees no jump: the leg's own landing places them.
+				Travel.place = placed
+				advance()
+			elseif (placed ~= nil and Travel.place == (placed or nil)) or (placed == nil and yards(pc, px, py, to.c, to.wx, to.wy) <= DOCK_ARRIVE) then
 				Travel.Behind(nil, leg.transport)
 				advance()
 			elseif kind == "hearth" or kind == "teleport" then
