@@ -113,7 +113,7 @@ return {
 	-- {item:11000} Shadowforge Key
 	["The {item:11000}"] = "{item:11000}",
 	-- {npc:12944} Lokhtos Darkbargainer · {npc:8888} Franclorn Forgewright · {area:1445} Blackrock Mountain · {npc:9056} Fineous Darkvire · {area:1584} Blackrock Depths · {item:10999} Ironfel · {item:11000} Shadowforge Key
-	["Optional, and it saves every later trip to {npc:12944} the Ring of Law fight. {npc:8888} is a ghost at his tomb in the middle of {area:1445} whom only the dead see. He sends you after {npc:9056} in {area:1584}, who always drops {item:10999}, and {npc:8888}'s monument in the Shrine of Thaurissan takes it and gives the {item:11000}. {area:1584} is a five-player dungeon."] = "",
+	["Optional, and it saves every later trip to {npc:12944} the Ring of Law fight. {npc:8888} is a ghost at his tomb in the middle of {area:1445} whom only the dead see. He sends you after {npc:9056} in {area:1584}, who always drops {item:10999}, and {npc:8888}'s monument in the Shrine of Thaurissan takes it and gives the {item:11000}. {area:1584} is a five-player dungeon."] = "这一步可选。完成后，以后每次去找 {npc:12944} 都能绕过秩序竞技场的战斗。幽灵 {npc:8888} 在 {area:1445} 中央自己的墓前，只有死者才能看见他。他会让你去 {area:1584} 找 {npc:9056}，对方必定掉落 {item:10999}。到索瑞森神殿，把它放在 {npc:8888} 的纪念碑上，就能拿到 {item:11000}。{area:1584} 是五人地下城。",
 	-- {npc:8888} Franclorn Forgewright
 	["{npc:8888}, as a ghost"] = "{npc:8888}，以幽灵形态出现",
 	-- {item:10999} Ironfel · {npc:9056} Fineous Darkvire · {area:1584} Blackrock Depths

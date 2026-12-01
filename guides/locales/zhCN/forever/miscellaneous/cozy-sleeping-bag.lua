@@ -71,20 +71,20 @@ return {
 
 	-- Step 11: The dam in Loch Modan
 	-- {area:836} Dun Algaz
-	["Careful: Mountaineers (level 30) guard both ends of the {area:836} pass and stand along the top of the dam, and they attack Horde. Most Horde players below level 27 died to them here: come at 27 or later and run straight through without stopping. The figurine is on a ledge just below the top of the dam, on its north face. Step off slowly; walking backwards keeps you from overshooting the ledge."] = "",
+	["Careful: Mountaineers (level 30) guard both ends of the {area:836} pass and stand along the top of the dam, and they attack Horde. Most Horde players below level 27 died to them here: come at 27 or later and run straight through without stopping. The figurine is on a ledge just below the top of the dam, on its north face. Step off slowly; walking backwards keeps you from overshooting the ledge."] = "小心，30级巡山人把守着 {area:836} 山口的两端，也沿大坝顶部驻守，会攻击部落玩家。27级以下的部落玩家大多在这里被他们杀死。建议27级或以上再来，一路跑过去，中途别停。小雕像在大坝北面、紧挨坝顶下方的岩台上。慢慢迈下坝顶，倒着走可以避免越过岩台。",
 
 	-- Step 12: Out of the river
 	["Out of the river"] = "离开河流",
 	-- {zone:1437} Wetlands · {area:880} Thandol Span
 	-- was: ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "小心：从大坝的岩台下来，你会落入下方{zone:1437}的河中。在约65,77处的瀑布之前尽早从西岸爬上去：掉下瀑布会摔死。然后向西北走到道路上，沿路向北经过{area:880}进入阿拉希；如果炉石绑定在{area:272}，也可以直接用炉石。"
-	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi."] = "",
+	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi."] = "小心，从大坝的岩台下去后，会落入下方 {zone:1437} 的河里。务必在约65,77处的瀑布之前尽早爬上西岸，掉下瀑布会摔死。随后向西北走到大路上，再沿路向北，经过 {area:880} 进入阿拉希高地。",
 	["West bank, before the waterfall"] = "西岸，瀑布之前",
 	["West bank"] = "西岸",
 
 	-- Step 13: Out of the river
 	-- {zone:1437} Wetlands · {area:880} Thandol Span · {area:272} Tarren Mill
 	-- was: ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "小心：从大坝的岩台下来，你会落入下方{zone:1437}的河中。在约65,77处的瀑布之前尽早从西岸爬上去：掉下瀑布会摔死。然后向西北走到道路上，沿路向北经过{area:880}进入阿拉希；如果炉石绑定在{area:272}，也可以直接用炉石。"
-	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Your Hearthstone isn't ready yet: head north-west to the road and follow it north over {area:880} into Arathi, or hearth to {area:272} once it is."] = "",
+	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Your Hearthstone isn't ready yet: head north-west to the road and follow it north over {area:880} into Arathi, or hearth to {area:272} once it is."] = "小心，从大坝的岩台下去后，会落入下方 {zone:1437} 的河里。务必在约65,77处的瀑布之前尽早爬上西岸，掉下瀑布会摔死。你的炉石还在冷却。可以向西北走到大路上，再沿路向北，经过 {area:880} 进入阿拉希高地，也可以等炉石冷却后传送到 {area:272}。",
 
 	-- Step 14: Thoradin's Wall
 	-- {area:1057} Thoradin's Wall · {area:287} Hillsbrad

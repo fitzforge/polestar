@@ -12,10 +12,10 @@ return {
 
 	-- Step 2: CLUCK!
 	-- {quest:3861} CLUCK!
-	["A chicken around Saldean's farm offers {quest:3861} only after many /chicken emotes at it, which can take several minutes, and takes the feed only once a /cheer has turned it friendly (green); right-clicking one before that attacks it. The chicken then lays the egg on the ground."] = "",
+	["A chicken around Saldean's farm offers {quest:3861} only after many /chicken emotes at it, which can take several minutes, and takes the feed only once a /cheer has turned it friendly (green); right-clicking one before that attacks it. The chicken then lays the egg on the ground."] = "萨丁农场附近有小鸡。反复对其中一只使用 /chicken，可能要花几分钟，它才会给你 {quest:3861}。对它使用 /cheer，等它变为友善（绿色）后才能交饲料。变为友善前右键点击会攻击它。交完饲料，小鸡会在地上下蛋。",
 	-- {quest:3861} CLUCK!
-	["/chicken at a chicken until it offers {quest:3861}"] = "",
-	["/cheer at the chicken until it turns friendly (green)"] = "",
+	["/chicken at a chicken until it offers {quest:3861}"] = "反复对一只小鸡使用 /chicken，直到它给你 {quest:3861}",
+	["/cheer at the chicken until it turns friendly (green)"] = "对小鸡使用 /cheer，直到它变为友善（绿色）",
 	-- {object:161513} Farm Chicken Egg
 	["Loot the {object:161513} the chicken lays"] = "拾取小鸡下的{object:161513}",
 
