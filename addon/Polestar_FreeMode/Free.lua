@@ -248,7 +248,13 @@ local function questRow(q, from, p, details)
 		if line.finished or (line.numFulfilled or 0) > 0 then row.started = true end
 	end
 	local goals = {}
-	local built = rec and Lookup.QuestStep(rec, from, { direct = true })
+	-- A target, drop or hand-in the Codex puts inside an instance is at its
+	-- entrance, as in Lookup's quest guides (#4895: The Power to Destroy...'s
+	-- books, from inside Ragefire Chasm, went to the objective's own recorded
+	-- spot on Orgrimmar's map, the bank).
+	local D = ns.Dungeons
+	local inside = D and D.InsideEntrance
+	local built = rec and Lookup.QuestStep(rec, from, { direct = true, inside = inside, entrances = inside and true or nil })
 	for _, g in ipairs(built and built.goals or {}) do
 		if g.t ~= "accept" and g.t ~= "note" then
 			g.title = title
