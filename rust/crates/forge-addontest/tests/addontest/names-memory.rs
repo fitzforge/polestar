@@ -100,6 +100,10 @@ fn german_login(files: &[std::path::PathBuf]) -> serde_json::Value {
 		login: true,
 		script: r#"
 stub.advance(1)
+-- Source attribution is test-harness bookkeeping, not addon memory. An
+-- unrelated added script can grow this table only in the Subzones.lua run
+-- and make the measured difference cross a Lua hash-table size boundary.
+stub.addonSources = nil
 local function full() collectgarbage("collect"); collectgarbage("collect"); return collectgarbage("count") end
 emit({ kib = full(), loads = stub.packLoads.Polestar_deDE or 0, apothecarium = Polestar.Names.Get("subzone", 141154) or false })"#
 			.into(),
