@@ -113,7 +113,9 @@
 --     game's own ping key can be a mouse button, and a press of it over one
 --     of them used to fire its secure click and the hooks behind it (#4252).
 --
--- All of them go with the guide window (ns.GuideShown); the step key stays.
+-- All of them go with the guide window (ns.GuideShown), unless "Hide the
+-- buttons with the guide" (qol.hideButtonsWithGuide) is off (Buttons.Shown);
+-- the step key stays.
 -- In the game's Quick Keybind Mode they take a key under the cursor, and the
 -- hidden ones show dimmed in their slots until it closes (QoL/QuickBind.lua).
 --
@@ -192,6 +194,15 @@ end
 
 local Buttons = {}
 QoL.Buttons = Buttons
+
+-- Whether the action buttons show now: with the guide window (ns.GuideShown),
+-- or, with "Hide the buttons with the guide" (qol.hideButtonsWithGuide) off,
+-- while only the window's own on/off or its instance wait (ns.GuideWindowOn)
+-- hides it. Hiding Polestar and the pause take them either way.
+function Buttons.Shown()
+	if ns.GuideShown() then return true end
+	return not QoL.On("hideButtonsWithGuide") and not ns.Hidden() and not ns.PauseHides("window")
+end
 
 -- The holder's spot (it sits where the quest item button does) and each
 -- kind's slot above (+) or below (-) it in a column; in a row, left (+) or
@@ -3437,7 +3448,7 @@ do
 	applyTarget = function(b)
 		-- The Polestar mark is not secure: hidden with Polestar (or the guide) at
 		-- once, in a fight too; the rows follow once it ends.
-		if TL.anchor and not ns.GuideShown() then TL.anchor:Hide() end
+		if TL.anchor and not Buttons.Shown() then TL.anchor:Hide() end
 		QoL.Secure("target", function()
 			local list = target.list
 			-- The list keeps its order: only the single button cycles.
@@ -3623,7 +3634,7 @@ local bagTooltip
 
 local function applyBag(b)
 	local Space = QoL.Space
-	local low = ns.GuideShown() and Space and Space.Low()
+	local low = Buttons.Shown() and Space and Space.Low()
 	local s = low and Space.Spare()
 	local j = low and not s and Space.Junk()
 	b.spare, b.junk = s or nil, j or nil
@@ -3989,7 +4000,7 @@ local function refresh()
 	-- One view of the current step for all three buttons.
 	local view, raw = QoL.CurrentStep()
 	farWatch = nil
-	local guideShown = ns.GuideShown()
+	local guideShown = Buttons.Shown() -- the guide window's, or kept without it (qol.hideButtonsWithGuide)
 	-- Inside a dungeon, the dungeon tracker's quest item (UI/DungeonTracker.lua)
 	-- when the step has none: it shows while the tracker does, the guide
 	-- window waiting out the dungeon or not.
@@ -4338,6 +4349,10 @@ ns.On("SETTING_CHANGED", function(path)
 		or path == "behavior.whileHereStepKey" or path == "behavior" or path == "" then refreshSoon() end
 end)
 ns.On("GUIDE_SHOWN", function() if itemButton then refreshSoon() end end) -- an instance hide (ns.GuideShown)
+-- With the window already hidden and the buttons kept (Buttons.Shown), hiding
+-- Polestar or the pause changes no GUIDE_SHOWN: they take the buttons too.
+ns.On("POLESTAR_HIDDEN", function() if itemButton then refreshSoon() end end)
+ns.On("POLESTAR_PAUSED", function() if itemButton then refreshSoon() end end)
 
 -- Back to the default spots (options button): the set's and the bag button's.
 function Buttons.ResetPositions()
