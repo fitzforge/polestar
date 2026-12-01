@@ -20411,3 +20411,15 @@ test("forever/horde/50-60/05-eastern-plaguelands.guide: utricularian's report: t
 	const yd = dist(where(go.goal), where(duke.goal));
 	assert.ok(yd <= 15, `within 15 yd of Duke Nicholas Zverenhoff inside the chapel (${yd.toFixed(0)} yd)`);
 });
+
+// #4773 (a player's report, 0.4.3.1): the Duskwood Chest in Klaven's Tower needs 80 Lockpicking in game (the guide's
+// tips said about 70-75), and a Rogue under it cannot open the chest. Both tower ways (group and solo) now say 80.
+test("forever/class/rogue/poisons-alliance.guide: both ways through Klaven's Tower say the Duskwood Chest needs 80 Lockpicking (#4773)", { skip }, () => {
+	const steps = compiled('forever/class/rogue/poisons-alliance.guide').steps.filter((s) => s.goals.some((g) => g.t === 'collect' && g.item === 7908));
+	assert.equal(steps.length, 2, 'the group way and the solo way');
+	for (const step of steps) {
+		const text = [step.note, step.tip].flat().filter(Boolean).join(' ');
+		assert.match(text, /80 Lockpicking/, `${step.title} names the 80 Lockpicking`);
+		assert.doesNotMatch(text, /70-75/, `${step.title} no longer says 70-75`);
+	}
+});
