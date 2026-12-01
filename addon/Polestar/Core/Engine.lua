@@ -9933,7 +9933,15 @@ function Own.noteAdded(g, map, old)
 				list = Own.legacyGoals(g.id, old[k])
 			end
 			at = prev + 1
-			last = (Own.nextKept(map, k) or (#g.steps + 1)) - 1
+			-- Its stretch runs to the next kept step, or to the guide's end
+			-- after the last one (Own.nextKept would say one past the kept
+			-- step before it there: the changed steps after the last kept
+			-- one read as added and passed, 0.4.3.1 -> 0.4.4's Mining ended).
+			local nxt
+			for i, j in pairs(map) do
+				if i > k and (not nxt or j < nxt) then nxt = j end
+			end
+			last = (nxt or (#g.steps + 1)) - 1
 			if last < at then last = at end
 			changed[k] = { list = list, at = at, last = last }
 			-- No earlier release lists its goals (a save from a release
