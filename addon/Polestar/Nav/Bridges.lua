@@ -6,7 +6,8 @@
 --     master, a dock, a portal: Travel.Stop), moved on as the legs change, so
 --     TomTom's arrow leads the way Polestar's would: to Booty Bay's flight
 --     master for a flight to Grom'gol, not up the coast (#1834).
---   Blizzard's user waypoint (nav.blizzardWaypoint, off by default):
+--   Blizzard's user waypoint (nav.blizzardWaypoint, off by default; also
+--     while the ground trail is on with its own nav.worldTrailWaypoint):
 --     C_Map.SetUserWaypoint plus C_SuperTrack, cleared only while it is still
 --     the pin we set (never one another addon or the player put over it), and
 --     never on stepping aside for Shortest Path Forever: its guide keeps that
@@ -16,7 +17,8 @@
 --     at one spot, whose quest is in the log tracks the quest itself, so
 --     Waypoint UI shows its own quest marker (an objective over an area, a kill
 --     or collect among spawns, is not: the game points nowhere while you are in
---     it, where Polestar's target is a spot); any other target is a pin named
+--     it, where Polestar's target is a spot; nor with the ground trail on,
+--     which reads the view's tilt from a pin's marker); any other target is a pin named
 --     after the target, set through Waypoint UI (flag "Polestar"), which sets
 --     the game's pin and tracking itself. While a route is followed, the pin
 --     is the current leg's stop instead (a flight master, a dock, a portal,
@@ -261,6 +263,17 @@ local function ourPin()
 	return x ~= nil and y ~= nil and math.abs(x - at[2]) < 1e-4 and math.abs(y - at[3]) < 1e-4
 end
 
+-- Whether the game's map pin is one Polestar set and still holds. The ground trail reads the tilt of the
+-- view from that pin's marker, whose place Polestar knows, and from no other (Maps/WorldTrailRender.lua).
+function Bridges.OwnsPin()
+	if blizzardSet then return ourPin() end
+	if wuiSet then
+		local W = waypointUI()
+		return W ~= nil and W.IsUserNavigationFlagged(FLAG) and true or false
+	end
+	return false
+end
+
 local function trackOurPin(track)
 	local ST = C_SuperTrack
 	if ST and ST.SetSuperTrackedUserWaypoint then
@@ -321,7 +334,15 @@ local function sync(target, refresh)
 	local enabled = target and not Nav.HandedOff() and not ns.ArrowHidden()
 	local T = enabled and ns.Get("nav.tomtom") and tomtom()
 	local wantsArrow = T and ns.Get("nav.useTomTomArrow")
-	local pin = enabled and ns.Get("nav.blizzardWaypoint") and not (Nav.FollowerPins and Nav.FollowerPins())
+	-- An addon following Polestar that sets the game's pin itself (Nav.API.Follow
+	-- with `pin`) has it: ours steps aside. The player's own setting, or the
+	-- ground trail's: while the trail is on it reads the tilt of the view from
+	-- the marker of a pin Polestar placed (OwnsPin, above), and has its own
+	-- switch for that (nav.worldTrailWaypoint, on by default), so the player's
+	-- setting is never changed for them.
+	local trail = ns.Get("nav.worldTrail")
+	local wanted = ns.Get("nav.blizzardWaypoint") or (trail and ns.Get("nav.worldTrailWaypoint"))
+	local pin = enabled and wanted and not (Nav.FollowerPins and Nav.FollowerPins())
 	local W = waypointUI()
 	local stop, map, x, y, q
 	local guide = false
@@ -333,7 +354,9 @@ local function sync(target, refresh)
 		stop, map, x, y = steeringPoint(target, taxi)
 		if map and clearBearing(pc, px, py, map, x, y, taxi) then
 			guide = wantsArrow and pc == Nav.GetTargetWorld() or false
-			if pin and W and not stop then q = trackedQuest(target, pc, px, py, map, x, y, taxi) end
+			-- With the ground trail on the target is always a pin: the trail reads the tilt of the view from the
+			-- marker of a pin Polestar placed (OwnsPin, above), and a tracked quest's marker is not one.
+			if pin and W and not stop and not trail then q = trackedQuest(target, pc, px, py, map, x, y, taxi) end
 		else
 			stop, map, x, y = nil, nil, nil, nil
 		end
@@ -363,7 +386,7 @@ end
 
 -- Only the settings these bridges read trigger a resync, so dragging the
 -- arrow or changing its scale never churns TomTom's waypoint list.
-local tracked = { tomtom = true, useTomTomArrow = true, worldPins = true, minimapPins = true, blizzardWaypoint = true, arrowToFollower = true }
+local tracked = { tomtom = true, useTomTomArrow = true, worldPins = true, minimapPins = true, blizzardWaypoint = true, arrowToFollower = true, worldTrail = true, worldTrailWaypoint = true }
 local seen = {}
 
 function Bridges:OnSettings()
