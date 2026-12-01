@@ -541,7 +541,7 @@ return {
 
 	-- Step 109: Narm Faulk
 	-- {npc:6177} Narm Faulk · {area:212} Helm's Bed Lake · {zone:1455} Ironforge · {item:6866} Symbol of Life
-	["{npc:6177} lies dead by the shore of {area:212}, east along the road out of {zone:1455}, and the {item:6866} raises him. The Dark Iron Spies sneaking around the lake carry the script."] = "",
+	["{npc:6177} lies dead by the shore of {area:212}, east along the road out of {zone:1455}, and the {item:6866} raises him. The Dark Iron Spies sneaking around the lake carry the script."] = "沿路向东离开{zone:1455}，可在{area:212}岸边找到{npc:6177}的遗体。用{item:6866}复活他。湖边潜伏的黑铁间谍带着黑铁手稿。",
 
 	-- Step 111: Mystic Ward
 	-- {object:32386} Hall of Mysteries · {object:32362} Mystic Ward
@@ -586,7 +586,7 @@ return {
 	-- {zone:1453} Stormwind
 	["Tram to {zone:1453}"] = "乘地铁前往{zone:1453}",
 	-- {npc:12997} Monty · {zone:1455} Ironforge · {area:2257} Deeprun Tram · {npc:13018} Nipsy · {zone:1453} Stormwind
-	["{npc:12997} is on the {zone:1455} platform of the {area:2257}, and his brother {npc:13018} is at the {zone:1453} end. The tram has no map inside, so the city markers show the entrances, not the brothers."] = "",
+	["{npc:12997} is on the {zone:1455} platform of the {area:2257}, and his brother {npc:13018} is at the {zone:1453} end. The tram has no map inside, so the city markers show the entrances, not the brothers."] = "{npc:12997}在{area:2257}的{zone:1455}站台，他的兄弟{npc:13018}在{zone:1453}那一端。地铁内部没有地图，两座城市地图上的标记只指向地铁入口。",
 	-- {npc:12997} Monty · {zone:1455} Ironforge
 	["{npc:12997}, on the {zone:1455} platform"] = "{npc:12997}，在{zone:1455}站台",
 	-- {npc:13016} Deeprun Rat · {item:17117} Rat Catcher's Flute
@@ -648,7 +648,7 @@ return {
 
 	-- Step 132: Mirror Lake
 	-- {quest:1861} Mirror Lake · {zone:1453} Stormwind · {zone:1436} Westfall
-	["The {quest:1861} waterfall is south-west of {zone:1453}'s main gate, on the way west to {zone:1436}."] = "",
+	["The {quest:1861} waterfall is south-west of {zone:1453}'s main gate, on the way west to {zone:1436}."] = "{quest:1861}的瀑布位于{zone:1453}正门西南方，在向西前往{zone:1436}的路上。",
 
 	-- Step 133: Goldshire
 	-- {zone:1453} Stormwind · {area:87} Goldshire · {zone:1436} Westfall

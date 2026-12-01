@@ -205,7 +205,7 @@ return {
 	-- Step 41: The Twilight cult
 	["The Twilight cult"] = "暮光教派",
 	-- {area:16723} Sunnyglade · {npc:263613} Brother Lowley · {area:16724} Farholde Keep · {item:4338} Mageweave Cloth · {npc:256899} Chogg'Zac · {npc:263380} Ghostmaw
-	["The cultists fill the streets and fields of {area:16723}, and any of them can drop the charms, pages and finger bones.\n{npc:263613} in {area:16724} asks for twenty {item:4338} later, and the cultists drop it.\nDanger: {npc:256899}, an elite level 41 ogre, walks the western streets of {area:16723} around 44-47,47-52. More players died here than anywhere else in the zone.\n{npc:263380}, a level 42 elite from the river, can wander up from the south-western fields."] = "",
+	["The cultists fill the streets and fields of {area:16723}, and any of them can drop the charms, pages and finger bones.\n{npc:263613} in {area:16724} asks for twenty {item:4338} later, and the cultists drop it.\nDanger: {npc:256899}, an elite level 41 ogre, walks the western streets of {area:16723} around 44-47,47-52. More players died here than anywhere else in the zone.\n{npc:263380}, a level 42 elite from the river, can wander up from the south-western fields."] = "{area:16723}的街道和田野上到处都是教徒，每个都有可能掉落暮光护符、暮光书页和暮光徽记。\n{area:16724}的{npc:263613}稍后会要二十块{item:4338}，这里的教徒会掉落。\n危险：41级精英食人魔{npc:256899}在{area:16723}西边的街道上走动，约在44-47,47-52一带。这里是该地区玩家死亡最多的地点。\n来自河里的42级精英{npc:263380}也可能从西南边的田野游荡过来。",
 	-- {item:269990} Crystal Catalyst
 	["fill the {item:269990} at the ritual circles"] = "在仪式法阵装满{item:269990}",
 	-- {item:266148} Farmers' Mementos
@@ -215,7 +215,7 @@ return {
 	["{quest:94885}: only if a cultist dropped the log"] = "{quest:94885}：仅当邪教徒掉落了日志时",
 
 	-- Step 42: Loose Soil
-	["The loose soil is north-east, west of Elbrim's farm, and each grave takes one memento."] = "",
+	["The loose soil is north-east, west of Elbrim's farm, and each grave takes one memento."] = "往东北走，松软的土地在埃尔布林牧庄西边。每座坟墓埋一件纪念品。",
 	-- {object:621813} Loose Soil (no name in this language: may be words) · {item:266148} Farmers' Mementos
 	-- plural, as words: Twilight Raiders = {npc:256952} Twilight Raider
 	["{object:621813}, west of Elbrim's farm: each grave takes one of the {item:266148} the Twilight Raiders drop"] = "{object:621813}，在埃尔布里姆农场以西：每个坟墓需要一个暮光袭击者掉落的{item:266148}",
@@ -427,7 +427,7 @@ return {
 
 	-- Step 80: The Monster Surfaces
 	-- {npc:260244} Monstrous Threshadon · {npc:257001} Old Rot-Chum
-	["The {npc:260244} only surfaces when called with the bait, in the shallows south-west of the port. {npc:257001}, an elite, walks the shore close by."] = "",
+	["The {npc:260244} only surfaces when called with the bait, in the shallows south-west of the port. {npc:257001}, an elite, walks the shore close by."] = "在港口西南方的浅滩用诱饵，才能把 {npc:260244} 引出水面。精英 {npc:257001} 就在附近岸边游荡。",
 	-- {item:268633} Sea Monster's Head
 	["{item:268633}, where the Threshadon surfaces when you call him"] = "{item:268633}，在你召唤时脱颚龙浮出水面的地方",
 
@@ -516,7 +516,7 @@ return {
 	-- {area:16724} Farholde Keep
 	["Back to {area:16724}"] = "返回{area:16724}",
 	-- {area:16724} Farholde Keep
-	["The hearthstone is bound at {area:16724}'s inn."] = "",
+	["The hearthstone is bound at {area:16724}'s inn."] = "炉石绑在{area:16724}的旅店。",
 
 	-- Step 103: Farholde Keep
 	-- {npc:260070} Bertrand Ironbrow · {npc:257558} Demar Brant · {npc:257591} Ashe Amberhall

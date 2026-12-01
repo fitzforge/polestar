@@ -125,7 +125,7 @@ return {
 	-- Step 30: Good Luck Other-Half-Charm
 	-- {item:12722} Good Luck Other-Half-Charm · {npc:10778} Janice Felstone
 	-- plural, as words: Jabbering Ghouls = {npc:10801} Jabbering Ghoul
-	["Jabbering Ghouls on Felstone Farm carry the {item:12722}. {npc:10778} is upstairs."] = "",
+	["Jabbering Ghouls on Felstone Farm carry the {item:12722}. {npc:10778} is upstairs."] = "费尔斯通农场的喋喋不休的食尸鬼会掉落 {item:12722}。{npc:10778} 在楼上。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back north to {npc:8420} with the rune, then south-west along the road."] = "带着符文向北回到{npc:8420}处，然后沿道路向西南走。",

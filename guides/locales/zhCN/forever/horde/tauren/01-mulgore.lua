@@ -82,14 +82,14 @@ return {
 
 	-- Step 14: Call of Earth
 	-- {item:6635} Earth Sapta · {npc:5891} Minor Manifestation of Earth
-	["Only the {item:6635} shows the {npc:5891}, on the mesa east of the camp."] = "",
+	["Only the {item:6635} shows the {npc:5891}, on the mesa east of the camp."] = "只有使用 {item:6635}，才能看见营地东边高台上的 {npc:5891}。",
 	-- {npc:5888} Seer Ravenfeather · {npc:5873} Stoneskin Totem · {item:5175} Earth Totem
 	["{npc:5888}: {npc:5873} and your {item:5175}"] = "{npc:5888}：{npc:5873}和你的{item:5175}",
 
 	-- Step 15: Kaga Wildhoof
 	-- {npc:265810} Kaga Wildhoof · {area:222} Bloodhoof Village · {area:220} Red Cloud Mesa · {spell:1229451} Boosted Rest · {zone:1456} Thunder Bluff · {zone:1413} Barrens
 	-- was: ["Follow the road north out of {area:220}. {npc:265810} waits on the road just south of {area:222}; /sit by her campfire until you get {spell:1229451}. With a profession learned, Kaga also offers its Camping 101, which its trainer takes: in Bloodhoof, on the {zone:1456} stop, or in the western {zone:1413} for engineering."] = "沿路向北离开{area:220}。{npc:265810}在{area:222}南边不远处的路上等候；在她的营火旁/sit，直到获得{spell:1229451}。学会一项专业后，卡加还会提供该专业的露营 101，由其训练师接收：在血蹄村、在{zone:1456}那一站，或工程学在{zone:1413}西部。"
-	["{npc:265810} waits on the road just south of {area:222}, north out of {area:220}, and sitting by her campfire gives {spell:1229451}. With a profession learned, Kaga also offers its Camping 101, which its trainer takes: in Bloodhoof, on the {zone:1456} stop, or in the western {zone:1413} for engineering."] = "",
+	["{npc:265810} waits on the road just south of {area:222}, north out of {area:220}, and sitting by her campfire gives {spell:1229451}. With a profession learned, Kaga also offers its Camping 101, which its trainer takes: in Bloodhoof, on the {zone:1456} stop, or in the western {zone:1413} for engineering."] = "从 {area:220} 向北出去，{npc:265810} 就在 {area:222} 南边不远处的路上。在她的营火旁坐下可获得 {spell:1229451}。学会一项专业后，卡加还会给你对应的「露营基础」任务，交给该专业的训练师即可。训练师在血蹄村或路线中的 {zone:1456}，工程学训练师在 {zone:1413} 西部。",
 	-- {spell:1229451} Boosted Rest
 	["/sit by Kaga's campfire until you get {spell:1229451}"] = "在卡加的营火旁/sit，直到获得{spell:1229451}",
 
@@ -255,7 +255,7 @@ return {
 	-- Step 50: Dwarven Digging
 	-- {area:404} Bael'dun Digsite
 	-- plural, as words: Prospector's Picks = {item:4702} Prospector's Pick
-	["The dwarves of the {area:404} carry the Prospector's Picks."] = "",
+	["The dwarves of the {area:404} carry the Prospector's Picks."] = "{area:404} 的矮人会掉落勘察员的锄头。",
 	-- {item:4703} Broken Tools
 	["{item:4703}, at the digsite forge"] = "{item:4703}，在挖掘场的熔炉旁",
 
@@ -295,7 +295,7 @@ return {
 
 	-- Step 57: Traditions of the Bluff
 	-- {npc:269068} Eylah Sunhorn · {npc:3014} Nida Winterhoof · {npc:3012} Nata Dawnstrider · {npc:3005} Mahu · {npc:3027} Naal Mistrunner
-	["{npc:269068} wants tauren incense, made from four parts that {npc:3014} the herbalist, {npc:3012} the enchanting supplier, {npc:3005} the leatherworking supplier and {npc:3027} the cooking supplier sell."] = "",
+	["{npc:269068} wants tauren incense, made from four parts that {npc:3014} the herbalist, {npc:3012} the enchanting supplier, {npc:3005} the leatherworking supplier and {npc:3027} the cooking supplier sell."] = "{npc:269068} 需要牛头人熏香。制作熏香的四种材料可分别向草药商 {npc:3014}、附魔供应商 {npc:3012}、制皮供应商 {npc:3005} 和烹饪供应商 {npc:3027} 购买。",
 	-- {npc:2987} Eyahn Eagletalon · {npc:269068} Eylah Sunhorn
 	["{npc:2987}, beside {npc:269068}"] = "{npc:2987}，在{npc:269068}旁边",
 	-- {item:278079} Bundle of Herbs · {npc:3014} Nida Winterhoof

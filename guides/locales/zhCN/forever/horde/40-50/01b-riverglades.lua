@@ -412,7 +412,7 @@ return {
 
 	-- Step 85: The Monster Surfaces
 	-- {npc:260244} Monstrous Threshadon · {npc:257001} Old Rot-Chum
-	["The {npc:260244} only surfaces when called with the bait, in the shallows south-west of the port. {npc:257001}, an elite, walks the shore close by."] = "",
+	["The {npc:260244} only surfaces when called with the bait, in the shallows south-west of the port. {npc:257001}, an elite, walks the shore close by."] = "在港口西南方的浅滩用诱饵，才能把 {npc:260244} 引出水面。精英 {npc:257001} 就在附近岸边游荡。",
 	-- {item:268633} Sea Monster's Head
 	["{item:268633}, where the Threshadon surfaces when you call him"] = "{item:268633}，在你召唤时脱颚龙浮出水面的地方",
 
@@ -470,7 +470,7 @@ return {
 	["The ogre mine"] = "食人魔矿洞",
 	-- plural, as words: Twilight Enforcers = {npc:256800} Twilight Enforcer
 	-- was: ["North of the camps the cult works ogre miners in a mine: talk five of them into rising up against their masters.\nCareful: Twilight Enforcers (elites, level 45) walk past the mine's mouth on their way through the camps. Wait for one to pass before you go in."] = "营地北边，教派在一座矿洞里役使食人魔矿工：说服其中五个起来反抗他们的主人。\n小心：暮光执行者（精英，45级）在营地间巡逻时会经过矿洞口。等它走过去再进去。"
-	["North of the camps the cult works ogre miners in a mine, and five of them can be talked into rising up against their masters.\nCareful: Twilight Enforcers (elites, level 45) walk past the mine's mouth on their way through the camps. Wait for one to pass before you go in."] = "",
+	["North of the camps the cult works ogre miners in a mine, and five of them can be talked into rising up against their masters.\nCareful: Twilight Enforcers (elites, level 45) walk past the mine's mouth on their way through the camps. Wait for one to pass before you go in."] = "营地北边有一座矿洞，教派在那里役使食人魔矿工。可以说服其中五名矿工起来反抗他们的主人。\n小心，暮光执行者（45级精英）在营地间巡逻时会经过矿洞口。等它走过去再进去。",
 	-- plural, as words: Ogre Miners = {npc:260995} Ogre Miner
 	["recruit five Ogre Miners"] = "招募五名食人魔矿工",
 

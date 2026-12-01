@@ -228,7 +228,7 @@ return {
 
 	-- Step 44: Thunder Axe Fortress
 	-- {area:599} Thunder Axe Fortress · {item:6436} Burning Gem · {item:6435} Infused Burning Gem · {npc:13019} Burning Blade Seer · {item:20310} Flayed Demon Skin · {object:176581} Hand of Iruxos Crystal · {npc:11876} Demon Spirit · {zone:1443} Desolace
-	["{area:599} is to the east. The {item:6436} fills one {item:6435} from a Burning Blade cultist brought low before it dies. The {npc:13019} stands on the fortress's top floor with the Sceptre. The cultists also drop a {item:20310} now and then (1-5%), which starts a quest. The red {object:176581} waits: its {npc:11876} is 37, and the second {zone:1443} visit comes back for it."] = "",
+	["{area:599} is to the east. The {item:6436} fills one {item:6435} from a Burning Blade cultist brought low before it dies. The {npc:13019} stands on the fortress's top floor with the Sceptre. The cultists also drop a {item:20310} now and then (1-5%), which starts a quest. The red {object:176581} waits: its {npc:11876} is 37, and the second {zone:1443} visit comes back for it."] = "{area:599} 在东边。把一名火刃教徒打到低血量，趁他还活着对其使用 {item:6436}，即可得到一颗 {item:6435}。{npc:13019} 带着圣光节杖，站在堡垒顶层。教徒偶尔还会掉落 {item:20310}（1-5%），可以开启一个任务。红色的 {object:176581} 先留着，它召出的 {npc:11876} 是37级，第二次到 {zone:1443} 时再回来处理。",
 	["On the top floor"] = "在最顶层",
 
 	-- Step 45: Sargeron
@@ -294,7 +294,7 @@ return {
 
 	-- Step 55: Rackmore's Log
 	-- {object:177787} Rackmore's Log · {npc:11863} Azore Aldamort
-	["{object:177787} lies on the ground just south-west of {npc:11863}'s tower, on the way down to the shore, and its two keys drop only while its quest is in the log."] = "",
+	["{object:177787} lies on the ground just south-west of {npc:11863}'s tower, on the way down to the shore, and its two keys drop only while its quest is in the log."] = "{object:177787} 在 {npc:11863} 的塔楼西南方不远处，沿下坡通往海滩的路就能在地上找到。只有任务还在日志里时，才会掉落它的两把钥匙。",
 
 	-- Step 56: Clam beds
 	["Clam beds"] = "蚌床",

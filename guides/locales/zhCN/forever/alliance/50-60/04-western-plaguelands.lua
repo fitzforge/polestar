@@ -187,7 +187,7 @@ return {
 	-- {npc:10926} Pamela Redpath
 	["{npc:10926}'s doll"] = "{npc:10926}的娃娃",
 	-- {area:2262} Darrowshire
-	["The three doll pieces are in the ruined houses of {area:2262}. Picking one up can call out ghosts."] = "",
+	["The three doll pieces are in the ruined houses of {area:2262}. Picking one up can call out ghosts."] = "娃娃的三个部件都在{area:2262}破败的房屋里，拾取其中一个时可能引出幽灵。",
 	-- {item:12886} Pamela's Doll's Head
 	["{item:12886}; inside"] = "{item:12886}：在屋内",
 	-- {item:12888} Pamela's Doll's Right Side
@@ -393,7 +393,7 @@ return {
 	-- {area:2277} Plaguewood
 	["{area:2277}: kill these as you meet them"] = "{area:2277}：沿途击杀以下目标",
 	-- plural, as words: Frenzied Plaguehounds = {npc:8598} Frenzied Plaguehound
-	["The Frenzied Plaguehounds are level 57-58, so pulling more than one is dangerous."] = "",
+	["The Frenzied Plaguehounds are level 57-58, so pulling more than one is dangerous."] = "狂怒的瘟疫犬是 57-58 级，一次引来多只会很危险。",
 
 	-- Step 73: Augustus the Touched
 	-- {npc:12384} Augustus the Touched · {area:2627} Terrordale · {npc:11140} Egan · {npc:16184} Nerubian Overseer · {area:2626} Terrorweb Tunnel

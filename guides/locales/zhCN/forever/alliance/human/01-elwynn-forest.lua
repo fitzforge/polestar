@@ -461,7 +461,7 @@ return {
 
 	-- Step 91: Mirror Lake
 	-- {quest:1861} Mirror Lake · {zone:1453} Stormwind · {zone:1436} Westfall
-	["The {quest:1861} waterfall is south-west of {zone:1453}'s main gate, on the way west to {zone:1436}."] = "",
+	["The {quest:1861} waterfall is south-west of {zone:1453}'s main gate, on the way west to {zone:1436}."] = "{quest:1861}的瀑布位于{zone:1453}正门西南方，在向西前往{zone:1436}的路上。",
 
 	-- Step 92: Surena Caledon
 	-- {area:87} Goldshire · {area:62} Brackwell Pumpkin Patch · {npc:881} Surena Caledon
@@ -469,7 +469,7 @@ return {
 
 	-- Step 93: The Binding
 	-- {npc:6122} Gakin the Darkbinder · {object:2164} Slaughtered Lamb · {area:1519} Stormwind · {object:2101} Mage Quarter
-	["{npc:6122} and the summoning circle are in the cellar of the {object:2164}, in {area:1519}'s {object:2101}."] = "",
+	["{npc:6122} and the summoning circle are in the cellar of the {object:2164}, in {area:1519}'s {object:2101}."] = "{npc:6122}和召唤法阵都在{area:1519}{object:2101}内的{object:2164}地下室里。",
 	["Subdue the voidwalker"] = "制服虚空行者",
 
 	-- Step 94: Back to Elwynn Forest
@@ -479,20 +479,20 @@ return {
 	-- Step 95: Taming the Beast
 	-- {npc:251507} Josephine Carson · {area:87} Goldshire · {item:266158} Taming Rod · {area:64} Maclure Vineyards · {area:18} Crystal Lake
 	-- plural, as words: Rockhide Boars = {npc:524} Rockhide Boar · Young Forest Bears = {npc:822} Young Forest Bear
-	["{npc:251507} stands with the {area:87} trainers. Each of her quests comes with a {item:266158} for the beast she names, and the rod goes back to her. Rockhide Boars and Young Forest Bears roam the hills south of the {area:64}, Gray Forest Wolves the woods east of {area:18}."] = "",
+	["{npc:251507} stands with the {area:87} trainers. Each of her quests comes with a {item:266158} for the beast she names, and the rod goes back to her. Rockhide Boars and Young Forest Bears roam the hills south of the {area:64}, Gray Forest Wolves the woods east of {area:18}."] = "{npc:251507}和{area:87}的训练师站在一起。她的每项任务都会给你一根{item:266158}，用来驯服她指定的野兽。完成后把棒子还给她。石皮野猪和森林熊幼崽在{area:64}南边的山丘上游荡，森林灰狼则在{area:18}东边的树林里。",
 	-- {npc:524} Rockhide Boar · {item:266158} Taming Rod
 	-- was: ["{npc:524}: tame it with the {item:15908}"] = "{npc:524}：用{item:15908}驯服它"
-	["{npc:524}: tame it with the {item:266158}"] = "",
+	["{npc:524}: tame it with the {item:266158}"] = "{npc:524}：用{item:266158}驯服它",
 	-- {npc:524} Rockhide Boar
 	["Tame {npc:524}"] = "驯服{npc:524}",
 	-- {npc:1922} Gray Forest Wolf · {item:266158} Taming Rod
 	-- was: ["{npc:1922}: tame it with the {item:15908}"] = "{npc:1922}：用{item:15908}驯服它"
-	["{npc:1922}: tame it with the {item:266158}"] = "",
+	["{npc:1922}: tame it with the {item:266158}"] = "{npc:1922}：用{item:266158}驯服它",
 	-- {npc:1922} Gray Forest Wolf
 	["Tame {npc:1922}"] = "驯服{npc:1922}",
 	-- {npc:822} Young Forest Bear · {item:266158} Taming Rod
 	-- was: ["{npc:822}: tame it with the {item:15908}"] = "{npc:822}：用{item:15908}驯服它"
-	["{npc:822}: tame it with the {item:266158}"] = "",
+	["{npc:822}: tame it with the {item:266158}"] = "{npc:822}：用{item:266158}驯服它",
 	-- {npc:822} Young Forest Bear
 	["Tame {npc:822}"] = "驯服{npc:822}",
 	-- {npc:258930} Isaac Chan · {spell:5149} Beast Training

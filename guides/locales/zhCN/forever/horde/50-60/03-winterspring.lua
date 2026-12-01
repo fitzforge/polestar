@@ -96,7 +96,7 @@ return {
 	-- {npc:9529} Maybess Riverbreeze
 	["{npc:9529}, on the west side of the Sanctuary"] = "{npc:9529}，在翡翠圣地西侧",
 	-- {npc:9529} Maybess Riverbreeze · {item:11511} Cenarion Beacon
-	["{npc:9529}: a {item:11511}, for Salve via Hunting"] = "",
+	["{npc:9529}: a {item:11511}, for Salve via Hunting"] = "找 {npc:9529} 领取 {item:11511}，用于「狩猎换药膏」。",
 
 	-- Step 18: Emerald Sanctuary
 	-- {quest:5158} Seeking Spiritual Aid · {npc:5901} Islen Waterseer · {area:392} Ratchet
@@ -164,7 +164,7 @@ return {
 
 	-- Step 32: Bashana Runetotem
 	-- {npc:9087} Bashana Runetotem · {item:11103} Seed Voucher · {quest:3782} Morrowgrain Research · {item:11020} Evergreen Pouch · {item:11040} Morrowgrain · {quest:3761} Un'Goro Soil
-	["{npc:9087} takes the {item:11103} for packets of Tharlendris Seeds. {quest:3782} gives the {item:11020}, which grows a random herb, sometimes {item:11040}, from a seed packet and two {quest:3761} once every ten minutes. She wants ten, so the quest is optional: worth it with spare {quest:3761}, growing it over the next guides."] = "",
+	["{npc:9087} takes the {item:11103} for packets of Tharlendris Seeds. {quest:3782} gives the {item:11020}, which grows a random herb, sometimes {item:11040}, from a seed packet and two {quest:3761} once every ten minutes. She wants ten, so the quest is optional: worth it with spare {quest:3761}, growing it over the next guides."] = "把 {item:11103} 交给 {npc:9087}，换取成包的萨伦迪斯种子。完成 {quest:3782} 可获得 {item:11020}，每 10 分钟可用一包种子和两份 {quest:3761} 随机种出一种草药，有时会种出 {item:11040}。她要 10 份晨光麦。这任务可选，有多余的 {quest:3761} 就值得接，跟着后续指南继续种。",
 
 	-- Step 34: Magatha Grimtotem
 	-- {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise

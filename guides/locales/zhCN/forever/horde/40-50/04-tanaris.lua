@@ -35,7 +35,7 @@ return {
 
 	-- Step 7: Sandsorrow Watch
 	-- {area:976} Gadgetzan
-	["The water hole is in the Sandfury troll camp west of {area:976}."] = "",
+	["The water hole is in the Sandfury troll camp west of {area:976}."] = "水坑在 {area:976} 西边的沙怒巨魔营地里。",
 
 	-- Step 8: Zul'Farrak
 	-- {area:978} Zul'Farrak · {quest:3042} Troll Temper · {npc:7604} Sergeant Bly · {quest:2768} Divino-matic Rod
@@ -132,15 +132,15 @@ return {
 	["Only with the distress beacon: OOX-17/TN sits south-east of Scrimshank's hive. Escort it north to {area:977}; its reward waits with Oglethorpe in {area:35}.\nCareful: The escort has two ambushes. Three level 47 scorpids attack near the start. Near the end, by the beach, three Wastewander humans attack: one mage and two assassins, around level 44."] = "仅在持有求救信标时进行：OOX-17/TN 位于斯克林谢尔的虫巢东南方。护送它向北前往 {area:977}；奖励要到 {area:35} 找奥格索普领取。\n小心：护送途中有两次伏击。刚开始不久会有三只 47 级蝎子袭来。快到终点、靠近海滩时，会有三名废土人类袭击：一名法师和两名刺客，约 44 级。",
 
 	-- Step 29: Tanaris Field Sampling
-	["A sample can fail, so it can take several tries to get eight of each."] = "",
+	["A sample can fail, so it can take several tries to get eight of each."] = "检测样本可能失败。每种都要收集八份，可能得多试几次。",
 	-- {quest:654} Tanaris Field Sampling · {npc:7407} Chief Engineer Bilgewhizzle
-	["Only without a power source ({quest:654} abandoned, or its two hours ran out): {npc:7407}"] = "",
+	["Only without a power source ({quest:654} abandoned, or its two hours ran out): {npc:7407}"] = "只有缺少能量源时才找 {npc:7407}，即已放弃 {quest:654} 或两小时限时已过。",
 	-- {area:976} Gadgetzan
-	["Wastewander Water Pouches, from the Wastewander camps east of {area:976}"] = "",
+	["Wastewander Water Pouches, from the Wastewander camps east of {area:976}"] = "废土水袋，来自 {area:976} 东边的废土营地",
 	-- {npc:7407} Chief Engineer Bilgewhizzle · {item:8524} Model 4711-FTZ Power Source
-	["{npc:7407}: a new {item:8524}"] = "",
+	["{npc:7407}: a new {item:8524}"] = "{npc:7407} 提供新的 {item:8524}",
 	-- {item:8524} Model 4711-FTZ Power Source · {quest:841} Another Power Source? · {npc:7407} Chief Engineer Bilgewhizzle · {area:976} Gadgetzan · {quest:654} Tanaris Field Sampling
-	["Use the {item:8524}: it starts the quest and its two-hour timer. No power source, or the timer ran out? {quest:841} from {npc:7407} trades a new one for ten Wastewander Water Pouches, from the Wastewander camps east of {area:976}, once {quest:654} is out of your log."] = "",
+	["Use the {item:8524}: it starts the quest and its two-hour timer. No power source, or the timer ran out? {quest:841} from {npc:7407} trades a new one for ten Wastewander Water Pouches, from the Wastewander camps east of {area:976}, once {quest:654} is out of your log."] = "使用 {item:8524} 会开启任务，并开始两小时倒计时。如果没有能量源或时间已到，且任务日志里已没有 {quest:654}，可以找 {npc:7407} 做 {quest:841}，用十个废土水袋换一个新的。水袋来自 {area:976} 东边的废土营地。",
 
 	-- Step 30: Gadgetzan
 	-- {npc:5204} Apothecary Zinge · {zone:1458} Undercity

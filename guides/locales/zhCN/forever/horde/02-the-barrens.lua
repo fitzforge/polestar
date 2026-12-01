@@ -76,7 +76,7 @@ return {
 
 	-- Step 15: Telf Joolam
 	-- {npc:5900} Telf Joolam · {item:6636} Fire Sapta · {npc:5893} Minor Manifestation of Fire · {item:6655} Glowing Ember
-	["{npc:5900}'s shrine is back east over the bridge and up the trail, and he makes {item:6636} from the tar and pouch. The Sapta shows the {npc:5893} by the brazier next to him, and its {item:6655} goes into the brazier."] = "",
+	["{npc:5900}'s shrine is back east over the bridge and up the trail, and he makes {item:6636} from the tar and pouch. The Sapta shows the {npc:5893} by the brazier next to him, and its {item:6655} goes into the brazier."] = "原路向东过桥，再沿小路上去，就是 {npc:5900} 的神龛。他会用火焰焦油和试剂袋制成 {item:6636}。喝下灵契，就能看见他身旁火盆边的 {npc:5893}。把它掉落的 {item:6655} 放进火盆。",
 
 	-- Step 17: Kranal Fiss
 	-- {npc:5907} Kranal Fiss · {npc:2523} Searing Totem · {item:5176} Fire Totem · {item:263412} Totem of Charged Flames
@@ -307,7 +307,7 @@ return {
 	["Raptor nests"] = "迅猛龙巢穴",
 	-- {item:5165} Sunscale Feather
 	-- plural, as words: Sunscale Scytheclaws = {npc:3256} Sunscale Scytheclaw
-	["Sunscale Scytheclaws guard the three nests. Most Sunscale raptors drop a {item:5165}, and each nest takes one."] = "",
+	["Sunscale Scytheclaws guard the three nests. Most Sunscale raptors drop a {item:5165}, and each nest takes one."] = "三处巢穴都有赤鳞镰爪龙看守。大多数赤鳞迅猛龙会掉落 {item:5165}，每处巢穴放一根。",
 
 	-- Step 66: Raptor Grounds: kill these as you meet them
 	-- {area:1697} Raptor Grounds
@@ -328,7 +328,7 @@ return {
 
 	-- Step 73: Dreadmist Peak
 	-- {npc:3490} Hula'mahi · {npc:3448} Tonga Runetotem · {item:2449} Earthroot
-	["{npc:3490} beside {npc:3448} sells {item:2449}, three at a time until he restocks."] = "",
+	["{npc:3490} beside {npc:3448} sells {item:2449}, three at a time until he restocks."] = "{npc:3490} 就在 {npc:3448} 身边，卖 {item:2449}。一批只有三份，卖完要等补货。",
 	-- {item:2449} Earthroot · {npc:3490} Hula'mahi
 	["{item:2449} from {npc:3490}; herbalists pick it on the plains"] = "向{npc:3490}购买{item:2449}；草药师可以在平原上采集",
 
@@ -397,7 +397,7 @@ return {
 
 	-- Step 87: Verog the Dervish
 	-- {npc:3395} Verog the Dervish · {area:388} Stagnant Oasis
-	["{npc:3395} doesn't wander on his own: he comes out when you kill the Kolkar centaurs at the {area:388}."] = "",
+	["{npc:3395} doesn't wander on his own: he comes out when you kill the Kolkar centaurs at the {area:388}."] = "{npc:3395} 平时不会在外游荡。击杀 {area:388} 的科卡尔半人马，他才会现身。",
 	["Underwater"] = "在水下",
 	-- {npc:12296} Sickly Gazelle · {item:15826} Curative Animal Salve
 	["{npc:12296}: use the {item:15826} on them; they roam the plains all around the Crossroads"] = "{npc:12296}：对它们使用{item:15826}；它们在十字路口四周的平原上游荡",
@@ -623,7 +623,7 @@ return {
 
 	-- Step 143: Brine
 	-- {npc:5899} Brine · {area:378} Camp Taurajo
-	["{npc:5899}'s hut is on the ridge above the quilboar watering hole, south of {area:378}."] = "",
+	["{npc:5899}'s hut is on the ridge above the quilboar watering hole, south of {area:378}."] = "{npc:5899} 的小屋在野猪人水坑上方的山脊上，就在 {area:378} 南边。",
 	-- {item:7766} Empty Brown Waterskin
 	["Fill the {item:7766} at the quilboar watering hole"] = "在野猪人水坑装满{item:7766}",
 	-- {object:107045} Spring Well · {area:272} Tarren Mill · {area:287} Hillsbrad

@@ -53,7 +53,7 @@ return {
 
 	-- Step 8: Field of Giants
 	-- plural, as words: Silithid Swarmers = {npc:3252} Silithid Swarmer
-	["Silithid Swarmers defend the mounds and release many tiny adds that interrupt spells, and damage shields such as Thorns kill those adds in one hit."] = "",
+	["Silithid Swarmers defend the mounds and release many tiny adds that interrupt spells, and damage shields such as Thorns kill those adds in one hit."] = "异种群居蝎守着土堆，会放出许多能打断施法的小怪。荆棘术这类反伤效果一下就能杀死这些小怪。",
 
 	-- Step 10: Brine
 	-- {npc:5899} Brine · {area:378} Camp Taurajo · {area:359} Bael Modan
@@ -105,7 +105,7 @@ return {
 	-- Step 20: The flying machine
 	["The flying machine"] = "飞行器",
 	-- {item:5021} Explosive Stick of Gann
-	["The {item:5021} destroys the dwarves' flying machine, on its platform inside the dig site."] = "",
+	["The {item:5021} destroys the dwarves' flying machine, on its platform inside the dig site."] = "矮人的飞行器停在挖掘场内的平台上，用 {item:5021} 炸毁它。",
 
 	-- Step 22: To Camp Taurajo
 	-- {area:378} Camp Taurajo
@@ -233,7 +233,7 @@ return {
 	["{area:465}: kill these as you meet them"] = "{area:465}：沿途遇到就击杀",
 	-- {area:465} The Charred Vale · {item:16312} Incendrites
 	-- plural, as words: Burning Destroyers = {npc:4038} Burning Destroyer · Scorched Basilisks = {npc:4041} Scorched Basilisk
-	["{area:465} is south-west of Sun Rock, and its fire elementals drop {item:16312}. Bloodfury Harpies and Ambushers nest on the north side, Slayers and Roguefeathers to the south. Careful: Burning Destroyers, Scorched Basilisks and Bloodfury Storm Witches are level 27, and the valley floor is crowded."] = "",
+	["{area:465} is south-west of Sun Rock, and its fire elementals drop {item:16312}. Bloodfury Harpies and Ambushers nest on the north side, Slayers and Roguefeathers to the south. Careful: Burning Destroyers, Scorched Basilisks and Bloodfury Storm Witches are level 27, and the valley floor is crowded."] = "{area:465} 位于烈日石居西南方，谷里的火元素会掉落 {item:16312}。血怒鹰身人和血怒伏击者在北侧筑巢，血怒杀戮者和血怒游荡者在南侧。小心，燃烧的破坏者、炭色石化蜥蜴和血怒雷巫都是27级，谷底怪物很密集。",
 	-- {item:277936} Glittering Sunstone
 	["{item:277936}, from any Bloodfury harpy"] = "{item:277936}，来自任何血怒鹰身人",
 	-- plural, as words: Gaea Dirt Mounds = {object:177929} Gaea Dirt Mound
@@ -257,7 +257,7 @@ return {
 
 	-- Step 49: The Flying Machine Airport
 	-- {zone:1456} Thunder Bluff
-	["Zamah takes the fogger back at the next guide's {zone:1456} stop."] = "",
+	["Zamah takes the fogger back at the next guide's {zone:1456} stop."] = "下一份指南到 {zone:1456} 时，找药剂师扎玛交《剧毒粮草》。",
 	-- {item:5638} Toxic Fogger · {object:19594} Venture Co. Copter Pad
 	["Place the {item:5638} on the {object:19594}"] = "将{item:5638}放置在{object:19594}上",
 
