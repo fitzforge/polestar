@@ -425,6 +425,21 @@ function ns.Safe(fn)
 	end
 end
 
+-- What ns.Hooked's callbacks run their function through: `call`, or the perf
+-- probe's timing while it is on (ns.SetProbe).
+local hookRun = call
+-- fn wrapped for a post-hook on the game's code (hooksecurefunc, HookScript,
+-- a tooltip post-call): its errors are caught and reported like a handler's,
+-- and the perf probe times it as a "hook", named by where it was made. The
+-- game's addon profiler counts these to Polestar, but the probe saw none of
+-- them (a quest tracker redrawn by another addon runs Polestar's tracker
+-- hooks for each quest). Noted where made always: hooks are made once.
+function ns.Hooked(fn)
+	if fn == nil then return nil end
+	noteMade(fn)
+	return function(...) hookRun(fn, ...) end
+end
+
 -- C_Timer's After, NewTicker and NewTimer with the callback through ns.Safe.
 function ns.After(seconds, fn) return C_Timer.After(seconds, ns.Safe(fn)) end
 function ns.NewTicker(seconds, fn, n)
@@ -879,12 +894,13 @@ end
 -- handler Polestar runs to timed(fn, kind, where, ...), which runs
 -- call(fn, ...) and times it: a game event's on any bus (kind PROBE.EVENT,
 -- where the event), a message's (PROBE.MESSAGE, the message), an OnUpdate
--- script's or timer's made with ns.Safe (PROBE.SAFE) and ns.SafeCall's
--- (PROBE.CALL), the last two with where nil. ns.SetProbe(nil) puts the plain
+-- script's or timer's made with ns.Safe (PROBE.SAFE), ns.SafeCall's
+-- (PROBE.CALL) and a hook's made with ns.Hooked (PROBE.HOOK), the last three
+-- with where nil. ns.SetProbe(nil) puts the plain
 -- ones back.
 ---------------------------------------------------------------------------
 
-ns.PROBE = { EVENT = 1, MESSAGE = 2, SAFE = 3, CALL = 4 }
+ns.PROBE = { EVENT = 1, MESSAGE = 2, SAFE = 3, CALL = 4, HOOK = 5 }
 local probe
 local plainFire = ns.Fire
 
@@ -904,6 +920,7 @@ end
 
 local function probedSafe(fn, ...) probe(fn, 3, nil, ...) end
 local function probedCall(fn, ...) probe(fn, 4, nil, ...) end
+local function probedHook(fn, ...) probe(fn, 5, nil, ...) end
 
 function ns.SetProbe(timed)
 	probe = timed
@@ -911,6 +928,7 @@ function ns.SetProbe(timed)
 	ns.Fire = timed and probedFire or plainFire
 	ns.SafeCall = timed and probedCall or call
 	run = timed and probedSafe or call
+	hookRun = timed and probedHook or call
 end
 
 -- For the probe's labels: where fn stands among the live handlers of an

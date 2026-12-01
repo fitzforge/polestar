@@ -152,6 +152,6 @@ local function onEquipment()
 	if #landed > 0 then QoL.Secure("rewardEquip", wear) end
 end
 
-if hooksecurefunc and GetQuestReward then hooksecurefunc("GetQuestReward", onReward) end
+if hooksecurefunc and GetQuestReward then hooksecurefunc("GetQuestReward", ns.Hooked(onReward)) end
 ns.RegisterEvent("BAG_UPDATE_DELAYED", onBags)
 ns.RegisterEvent("PLAYER_EQUIPMENT_CHANGED", onEquipment)
