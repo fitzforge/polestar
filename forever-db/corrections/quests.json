@@ -8951,6 +8951,18 @@
 		],
 		"note": "A Steed in Death as They Were in Life: each mount is inspected through its window, a talk; the data counted them as kills. The quest is for Undead only, as the 0.4.0 data had it; QuestieDB 1.1.2 opened it to every Horde race."
 	},
+	"97010": {
+		"set": {
+			"objectives": [
+				{ "type": "event", "id": null, "count": 1, "text": "Explosive Runeshards detonated", "map": 2482, "f": "l", "x": 53.46, "y": 33.38 }
+			]
+		},
+		"source": [
+			{ "kind": "recording", "ref": "players' in-game recordings (builds 70938 and 70959): 8 people ran Blind Vengeance; its one line ticked at 53.46,33.38 on Mount Hyjal (8 of 8)" },
+			{ "kind": "in-game-check", "ref": "#4915" }
+		],
+		"note": "Blind Vengeance (Mount Hyjal): one line, 'Explosive Runeshards detonated' x1, ticked where the players used the quest's Explosive Runeshard. The data build had read it as a kill of a Squirrel (1412), so the guide offered 'Kill Squirrel' wherever squirrels live, Moonglade included (#4915)."
+	},
 	"97017": {
 		"set": {
 			"objectives": [
