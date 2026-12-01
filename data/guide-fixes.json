@@ -23896,6 +23896,18 @@
 				{ "kind": "in-game-check", "ref": "#4583: the same pattern; see 4583-riverglades-vargas-hand-in-gate" }
 			],
 			"issue": 4583
+		},
+		{
+			"id": "4952-riverglades-lost-horse-respawn",
+			"faction": "Alliance",
+			"at": { "quest": 94618, "goal": "turnin", "guide": "forever/alliance/40-50/01b-riverglades" },
+			"tip": "One of Benjy's horses ran north up the river, past the farm. Give it the feed, then lead it home. There is only one Lost Horse: if it isn't here, another player may be leading it home or it is respawning, so wait a few minutes for it to come back.",
+			"note": "#4952: a player found no Lost Horse (259254) at the step's spot (53.7,66.3) and the step did not say it can be away; it appeared there later, so the spot is right. The horse is the hand-in for Wheeler's Fleeing Steeds (94618) and gives Rescue Roundup (94992), an escort back to Wheeler's Grange, and it has a single spawn, so while someone leads it home or it waits to respawn there is none to talk to. The step's tip keeps its directions and now says to wait.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4952: the Lost Horse was missing at 53.7,66.3 and appeared there later" },
+				{ "kind": "client", "ref": "forever-db/data/spawn.jsonl: npc 259254 has one spawn (data/forever/spawnz.json too); forever-db/corrections/quests.json 94618 ends and 94992 starts at it" }
+			],
+			"issue": 4952
 		}
 	]
 }
