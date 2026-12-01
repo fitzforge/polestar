@@ -6233,7 +6233,7 @@
 				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
 			}
 		],
-		"note": "Undead Potatoes is offered by the mage trainer while its book is in your bags, Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463213) only gives the book (item 228132), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+		"note": "Undead Potatoes is offered while its book is in your bags by Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463213) only gives the book (item 228132), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
 	},
 	"84397": {
 		"set": {
@@ -6256,7 +6256,7 @@
 				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
 			}
 		],
-		"note": "Northern Kalimdor - A Comprehensive Guide is offered by the mage trainer while its book is in your bags, Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463209) only gives the book (item 228134), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+		"note": "Northern Kalimdor - A Comprehensive Guide is offered while its book is in your bags by Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463209) only gives the book (item 228134), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
 	},
 	"84399": {
 		"set": {
@@ -6279,7 +6279,7 @@
 				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
 			}
 		],
-		"note": "Ka-Boom! is offered by the mage trainer while its book is in your bags, Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463214) only gives the book (item 228136), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+		"note": "Ka-Boom! is offered while its book is in your bags by Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463214) only gives the book (item 228136), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
 	},
 	"84400": {
 		"set": {
@@ -6302,7 +6302,7 @@
 				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
 			}
 		],
-		"note": "The Knight and the Lady is offered by the mage trainer while its book is in your bags, Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463208) only gives the book (item 228138), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+		"note": "The Knight and the Lady is offered while its book is in your bags by Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463208) only gives the book (item 228138), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
 	},
 	"84401": {
 		"set": {
@@ -6325,7 +6325,7 @@
 				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
 			}
 		],
-		"note": "Scourge: Undead Menace or Misunderstood? is offered by the mage trainer while its book is in your bags, Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463212) only gives the book (item 228140), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
+		"note": "Scourge: Undead Menace or Misunderstood? is offered while its book is in your bags by Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463212) only gives the book (item 228140), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593)."
 	},
 	"97411": {
 		"set": {
@@ -6408,7 +6408,7 @@
 				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
 			}
 		],
-		"note": "Magma or Lava? is offered by the mage trainer while its book is in your bags, Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463206) only gives the book (item 228133), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593). Magma or Lava?: ends with Jennea Cannon (npc 5497) and Oran Snakewrithe (npc 7825); as its ender the merged data lacked Oran Snakewrithe (npc 7825). Forever opened this library book to everyone: its quest data has no race or class limit (Forever's change notes: classes none instead of Mage); the race limit is dropped on the factoruide row's race mask 0. The merged data kept Season of Discovery's Mage and Alliance limits, so Polestar showed it as a Mage class quest."
+		"note": "Magma or Lava? is offered while its book is in your bags by Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463206) only gives the book (item 228133), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593). Magma or Lava?: ends with Jennea Cannon (npc 5497) and Oran Snakewrithe (npc 7825); as its ender the merged data lacked Oran Snakewrithe (npc 7825). Forever opened this library book to everyone: its quest data has no race or class limit (Forever's change notes: classes none instead of Mage); the race limit is dropped on the factoruide row's race mask 0. The merged data kept Season of Discovery's Mage and Alliance limits, so Polestar showed it as a Mage class quest."
 	},
 	"84398": {
 		"set": {
@@ -6442,7 +6442,7 @@
 				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
 			}
 		],
-		"note": "A Study of the Light is offered by the mage trainer while its book is in your bags, Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463207) only gives the book (item 228135), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593). A Study of the Light: ends with Jennea Cannon (npc 5497) and Oran Snakewrithe (npc 7825); as its ender the merged data lacked Oran Snakewrithe (npc 7825)."
+		"note": "A Study of the Light is offered while its book is in your bags by Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463207) only gives the book (item 228135), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593). A Study of the Light: ends with Jennea Cannon (npc 5497) and Oran Snakewrithe (npc 7825); as its ender the merged data lacked Oran Snakewrithe (npc 7825)."
 	},
 	"84402": {
 		"set": {
@@ -6476,7 +6476,7 @@
 				"ref": "#4593: a library book gives no quest, the librarian offers it and takes it back; the maintainer confirmed it for every book listed as a giver"
 			}
 		],
-		"note": "Necromancy 101 is offered by the mage trainer while its book is in your bags, Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463211) only gives the book (item 228141), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593). Necromancy 101: ends with Jennea Cannon (npc 5497) and Oran Snakewrithe (npc 7825); as its ender the merged data lacked Oran Snakewrithe (npc 7825)."
+		"note": "Necromancy 101 is offered while its book is in your bags by Oran Snakewrithe (npc 7825) for the Horde and Jennea Cannon (npc 5497) for the Alliance, who take it back at once; the Book (object 463211) only gives the book (item 228141), but the merged data listed it as a giver too, so a step sent players to the book for the quest (#4593). Necromancy 101: ends with Jennea Cannon (npc 5497) and Oran Snakewrithe (npc 7825); as its ender the merged data lacked Oran Snakewrithe (npc 7825)."
 	},
 	"91294": {
 		"set": {

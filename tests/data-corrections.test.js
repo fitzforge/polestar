@@ -1028,10 +1028,10 @@ test("MgM's report: the corrections leave Nalpak and Verna Furlbrow as the only 
 
 // Mateojr007 (#4593): QuestieDB's Forever store lists each library book's object (the Book in Lost Rigger Cove,
 // 441248, for Legends of the Tidesages) as a second giver, so a guide built from the data said to accept the quest at
-// the book. The book only gives the item (its StartQuestID is 0 in the client); the librarian, or for the level 60
-// books the mage trainer, offers the quest while it is in your bags. Every quest those four NPCs give is checked, so a
-// new book listed the same way fails here too.
-test("Mateojr007's report: library books are given by the librarian or mage trainer, never by the book's object (#4593)", (t) => {
+// the book. The book only gives the item (its StartQuestID is 0 in the client); the librarian (Owen Thadd, Garion
+// Wendell), or for the level 60 books Oran Snakewrithe or Jennea Cannon, offers the quest while it is in your bags.
+// Every quest those four NPCs give is checked, so a new book listed the same way fails here too.
+test("Mateojr007's report: library books are given by the librarian or Oran Snakewrithe and Jennea Cannon, never by the book's object (#4593)", (t) => {
 	const rows = (table) => fs.readFileSync(path.join(PUBLIC_DIR, '..', 'data', `${table}.jsonl`), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
 	const givers = new Set([211022, 211033, 5497, 7825]); // Owen Thadd, Garion Wendell, Jennea Cannon, Oran Snakewrithe
 	const starts = rows('quest_start');
