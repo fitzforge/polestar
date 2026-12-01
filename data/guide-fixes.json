@@ -16788,6 +16788,61 @@
 			"pr": 3284
 		},
 		{
+			"id": "4850-velarok-flames-casing-hand-in-level-52",
+			"faction": "Horde",
+			"at": { "quest": 3452, "goal": "turnin", "guide": "forever/horde/50-60/01-un-goro-crater" },
+			"when": "level>=52",
+			"note": "The Flame's Casing is carried from 40-50/04 (Tanaris); its Symbol of Ragnaros step shows from level 52 (horde-searing-gorge-flames-casing-level-52), so under 52 a hand-in with no gate sent the player to Velarok at 0/1. The hand-in shows from 52 too; under it the route rides on to Blackrock Mountain with the quest carried.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4850: an Orc Hunter just at 52 (0%) stood on Velarok's hand-in step with 3452 at 0/1; the Symbol step had been passed under 52" }
+			],
+			"issue": 4850
+		},
+		{
+			"id": "4850-velarok-torch-talk-level-52",
+			"faction": "Horde",
+			"at": { "quest": 3453, "goal": "objective", "objective": 1, "guide": "forever/horde/50-60/01-un-goro-crater" },
+			"when": "level>=52",
+			"note": "#4850: the rest of Velarok's chain after The Flame's Casing keeps the chain's level 52 gate, step by step to the Hoard (3481).",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4850: the same chain; see 4850-velarok-flames-casing-hand-in-level-52" }
+			],
+			"issue": 4850
+		},
+		{
+			"id": "4850-velarok-torch-hand-in-level-52",
+			"faction": "Horde",
+			"at": { "quest": 3453, "goal": "turnin", "guide": "forever/horde/50-60/01-un-goro-crater" },
+			"when": "level>=52",
+			"note": "#4850: the rest of Velarok's chain after The Flame's Casing keeps the chain's level 52 gate, step by step to the Hoard (3481).",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4850: the same chain; see 4850-velarok-flames-casing-hand-in-level-52" }
+			],
+			"issue": 4850
+		},
+		{
+			"id": "4850-sentry-braziers-level-52",
+			"faction": "Horde",
+			"at": { "quest": 3463, "goal": "objective", "objective": 1, "guide": "forever/horde/50-60/01-un-goro-crater" },
+			"when": "level>=52",
+			"note": "#4850: the rest of Velarok's chain after The Flame's Casing keeps the chain's level 52 gate, step by step to the Hoard (3481).",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4850: the same chain; see 4850-velarok-flames-casing-hand-in-level-52" }
+			],
+			"issue": 4850
+		},
+		{
+			"id": "4850-squire-maltrake-hoard-level-52",
+			"faction": "Horde",
+			"at": { "quest": 3463, "goal": "turnin", "guide": "forever/horde/50-60/01-un-goro-crater" },
+			"when": "level>=52",
+			"note": "#4850: the rest of Velarok's chain after The Flame's Casing keeps the chain's level 52 gate, step by step to the Hoard (3481).",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4850: the same chain; see 4850-velarok-flames-casing-hand-in-level-52" }
+			],
+			"issue": 4850
+		},
+		{
 			"id": "horde-booty-bay-stoleys-debt-level-40",
 			"faction": "Horde",
 			"at": {
