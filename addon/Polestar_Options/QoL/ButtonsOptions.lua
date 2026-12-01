@@ -466,7 +466,7 @@ local function sizeRow(kind, label, help, toggleKey, off, toggleLabel)
 end
 
 -- The Hearthstone's two buttons side by side (QoL/Options.lua's pair): its
--- size and switch in the action set, then the travel button under the arrow
+-- size and switch in the action set, then the travel button on the arrow
 -- (its switch; the Nav module's, when it is loaded).
 local hearthRow = sizeRow("hearth", L["Hearthstone"], L["The Hearthstone button's size, before the scale. The switch beside it shows or hides the button."],
 	"qol.hearthButton", nil, L["Hearthstone in the button set"])
@@ -492,7 +492,7 @@ local SPECS = {
 	-- The set as a whole: its scale, the way it lines up, the gaps, how solid it is.
 	{ page = PAGE, key = "buttons", icon = "icon-use", order = 25, group = "look", tab = ACTION, section = L["Button set"],
 		preview = buildActionBand,
-		subtitle = L["The quest item, Hearthstone, target and rare buttons, the travel button under the arrow, the floating button and the minimap button."],
+		subtitle = L["The quest item, Hearthstone, target and rare buttons, the travel button on the arrow, the floating button and the minimap button."],
 		controls = {
 		{ kind = "slider", key = "qol.buttonScale", label = L["Scale"], min = 0.6, max = 1.6, step = 0.05, format = percent,
 			help = L["Scale of the quest item, Hearthstone, target and rare buttons. Drag one to move them all. Sizes and layout change once a fight ends."],

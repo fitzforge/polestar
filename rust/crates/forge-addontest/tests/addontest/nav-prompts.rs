@@ -1,8 +1,9 @@
 //! Travel prompts (addon/Polestar/Nav/Prompts.lua), transport alerts (Nav/Alerts.lua) and the flight map's route
 //! highlight (QoL/Flight.lua). Prompts and alerts run the real Core/Init.lua + Theme + Nav/Nav.xml against
 //! tests/lua/stub_nav.lua with the route, Nav.travel and ns.Transit replaced by fakes in the script, and secure
-//! frames enforced as the client does (SetAttribute, Show, Hide, SetPoint, ClearAllPoints, SetScale error in
-//! combat). The flight map runs the QoL harness (tests/lua/stub_qol.lua).
+//! frames enforced as the client does (SetAttribute, Show, Hide, SetPoint, ClearAllPoints, SetScale, SetSize and
+//! SetFrameLevel error in combat). The arrow's mode is faked: "instruction" is the dial showing the leg's icon, the
+//! only time the travel button lies on it (#4975). The flight map runs the QoL harness (tests/lua/stub_qol.lua).
 
 use forge_addontest::{emitted, Addon, RunAddon};
 use serde_json::{json, Value};
@@ -14,7 +15,7 @@ fn nav_addon() -> Addon {
 // Secure frames: the client refuses protected changes in combat.
 const SECURE: &str = r#"
 local M = stub.Methods
-for _, name in ipairs({ "SetAttribute", "Show", "Hide", "SetPoint", "ClearAllPoints", "SetScale" }) do
+for _, name in ipairs({ "SetAttribute", "Show", "Hide", "SetPoint", "ClearAllPoints", "SetScale", "SetSize", "SetFrameLevel" }) do
 	local original = M[name]
 	M[name] = function(self, ...)
 		if self.secure and stub.inCombat then error("protected call in combat: " .. tostring(self.name) .. ":" .. name, 2) end
@@ -54,6 +55,13 @@ local function combat(on)
 	stub.fire(on and "PLAYER_REGEN_DISABLED" or "PLAYER_REGEN_ENABLED")
 end
 local function btn() return _G.PolestarTravelButton end
+-- The arrow's dial: "instruction" shows the leg's icon (Nav/Arrow.lua), and only then the travel button lies on it.
+local arrowMode = "instruction"
+N.arrow.GetMode = function() return arrowMode end
+local function dial(m)
+	arrowMode = m
+	P.Update()
+end
 local function state()
 	local b = btn()
 	if not b then return { exists = false } end
@@ -131,6 +139,7 @@ fn travel_button_2297_cast_prompts_hide_on_takeoff_and_return_only_for_the_remai
 		r#"
 		nav.items[6948], nav.items[900001] = 1, 1
 		Polestar.Compat.IsSpellKnown = function(id) return id == 3565 end
+		nav.items[17031] = 1
 		for _, leg in ipairs({ HEARTH, { kind="teleport", spell=3565 }, { kind="item", item=900001 } }) do
 			leg.from, leg.to = HEARTH.from, HEARTH.to
 			setRoute({ leg, WALK })
@@ -318,7 +327,8 @@ fn travel_button_issues_c1_a_route_cleared_or_replaced_while_a_change_waits_on_c
 // A small layout of the client's for the travel button's spot: frames held by one point of a 1920 x 1080
 // UIParent, resolved in UIParent's units. The arrow's measured rectangle (GetCenter, GetBottom) comes from the
 // same layout once the client has laid it out (`arrow.laidOut`); before that it is nil, as right after a reload.
-// `under()` is the button's top against the arrow's foot: { 0, -6 } is just under it.
+// `onIcon()` is the button's centre against the dial's icon (the dial, 64 units, at the arrow's top edge, or its
+// bottom one with the text over it), and its side against the icon's (0.6 of the dial): { 0, 0, 1 } is on it.
 const LAYOUT: &str = r#"
 UIParent:SetSize(1920, 1080)
 local function frac(p)
@@ -348,10 +358,13 @@ function arrow:GetBottom()
 	return y / own(self)
 end
 local function r(v) return math.floor(v * 1000 + 0.5) / 1000 end
-local function under()
-	local bx, by = spot(btn(), "TOP")
-	local ax, ay = spot(arrow, "BOTTOM")
-	return { r(bx - ax), r(by - ay) }
+local function onIcon()
+	local k = own(arrow)
+	local above = Polestar.Get("nav.arrowTextPos") == "above"
+	local ax, ay = spot(arrow, above and "BOTTOM" or "TOP")
+	local cy = above and ay + 32 * k or ay - 32 * k
+	local bx, by = spot(btn(), "CENTER")
+	return { r(bx - ax), r(by - cy), r(btn():GetWidth() * own(btn()) / (64 * 0.6 * k)) }
 end
 arrow:ClearAllPoints()
 arrow:SetPoint("TOP", UIParent, "TOP", 0, -140)
@@ -366,22 +379,22 @@ fn travel_button_issues_1821_after_a_reload_the_arrow_taking_its_saved_scale_and
 		-- the reload: the cast leg puts the button out while the arrow is still at its default spot
 		arrow:Show()
 		setRoute({ HEARTH, WALK })
-		emit(under())
+		emit(onIcon())
 		-- then the arrow takes its saved scale and spot, as its settings put them
 		arrow:SetScale(1.4)
 		arrow:ClearAllPoints()
 		arrow:SetPoint("TOPLEFT", UIParent, "TOPLEFT", 300, -500)
-		emit(under())
+		emit(onIcon())
 		-- a taller arrow
 		local w, h = arrow:GetSize()
 		arrow:SetSize(w, h + 40)
 		stub.RunScript(arrow, "OnSizeChanged", w, h + 40)
-		emit(under())
+		emit(onIcon())
 	"#
 	));
-	assert_eq!(out[0], json!([0, -6]), "under the arrow's default spot");
-	assert_eq!(out[1], json!([0, -6]), "under its saved spot and scale");
-	assert_eq!(out[2], json!([0, -6]), "under the taller arrow");
+	assert_eq!(out[0], json!([0, 0, 1]), "on the dial's icon at the arrow's default spot");
+	assert_eq!(out[1], json!([0, 0, 1]), "on it at its saved spot and scale");
+	assert_eq!(out[2], json!([0, 0, 1]), "on it in the taller arrow");
 }
 
 #[test]
@@ -395,19 +408,19 @@ fn travel_button_issues_1821_placed_while_the_arrow_is_hidden_or_not_laid_out_ye
 		-- hidden when the button comes, then shown
 		arrow:Hide()
 		setRoute({ HEARTH, WALK })
-		emit(under())
+		emit(onIcon())
 		arrow:Show()
-		emit(under())
+		emit(onIcon())
 		-- shown, but the client hasn't laid it out yet (the moment after a reload)
 		setRoute(nil)
 		arrow.laidOut = false
 		setRoute({ HEARTH, WALK })
-		emit({ state().shown, under() })
+		emit({ state().shown, onIcon() })
 	"#
 	));
-	assert_eq!(out[0], json!([0, -6]), "under the hidden arrow's spot");
-	assert_eq!(out[1], json!([0, -6]), "still under it once shown");
-	assert_eq!(out[2], json!([true, [0, -6]]), "under the arrow before its first layout");
+	assert_eq!(out[0], json!([0, 0, 1]), "on the hidden arrow's icon spot");
+	assert_eq!(out[1], json!([0, 0, 1]), "still on it once shown");
+	assert_eq!(out[2], json!([true, [0, 0, 1]]), "on it before the arrow's first layout");
 }
 
 #[test]
@@ -427,11 +440,11 @@ fn travel_button_issues_1821_the_arrow_moved_in_combat_takes_the_button_with_it_
 		local now = at()
 		emit(was[1] == now[1] and was[3] == now[3] and was[4] == now[4] and was[5] == now[5])
 		combat(false)
-		emit({ state().shown, under() })
+		emit({ state().shown, onIcon() })
 	"#
 	));
 	assert_eq!(out[0], true, "not moved in combat");
-	assert_eq!(out[1], json!([true, [0, -6]]), "under the arrow once combat ends");
+	assert_eq!(out[1], json!([true, [0, 0, 1]]), "on the arrow's icon once combat ends");
 }
 
 #[test]
@@ -442,6 +455,7 @@ fn travel_button_a_teleport_leg_casts_its_spell_when_known_an_item_leg_uses_its_
 		Polestar.Compat.IsSpellKnown = function(id) return known[id] == true end
 		function C_Spell_name(id) return "Teleport: Darnassus" end
 		GetSpellInfo = function(id) if id == 3565 then return "Teleport: Darnassus" end end
+		nav.items[17031] = 1
 		local TELE = { kind = "teleport", spell = 3565, label = "Teleport to Darnassus", to = { c = 1, wx = 0, wy = 0 } }
 		setRoute({ TELE, WALK })
 		emit(state())
@@ -478,6 +492,7 @@ fn skip_leg_issues_11_the_hearth_and_the_flight_offer_a_skip_class_teleports_sti
 		emit(skipped)
 		-- a skipped Hearthstone leaves teleports alone
 		Polestar.Compat.IsSpellKnown = function(id) return id == 3565 end
+		nav.items[17031] = 1
 		setRoute({ { kind = "teleport", spell = 3565, label = "Teleport", to = { c = 1, wx = 0, wy = 0 } }, WALK })
 		emit(state().type1)
 	"#,
@@ -754,4 +769,149 @@ fn flight_map_review_p3_12_the_chat_fallback_for_an_unmarkable_node_is_said_once
 	assert_eq!(out[0], json!([3, 1]));
 	assert_eq!(out[1], 1);
 	assert_eq!(out[2], 2);
+}
+
+// #4975: on a cast leg the arrow's icon is the button that casts it, for every kind of cast leg, by the rule the
+// Hearthstone slot of the button set keeps too (Transit.Teleports: known, with the reagent or a talent that does
+// away with it). Spell ids and reagents are TravelData.lua's teleports: Teleport: Moonglade 18960 (no reagent),
+// Teleport: Stormwind 3561 (Rune of Teleportation 17031), Astral Recall 556 (no reagent).
+const CASTS: &str = r#"
+local known, usable = {}, {}
+Polestar.Compat.IsSpellKnown = function(id) return known[id] == true end
+Polestar.Compat.IsSpellUsable = function(id) return usable[id] == true end
+local NAMES = { [18960] = "Teleport: Moonglade", [3561] = "Teleport: Stormwind", [556] = "Astral Recall" }
+GetSpellInfo = function(id) return NAMES[id] end
+local function tele(spell) return { kind = "teleport", spell = spell, label = "Cast " .. NAMES[spell], from = HEARTH.from, to = { c = 1, wx = 0, wy = 0 } } end
+local function learn(id)
+	known[id] = true
+	stub.fire("SPELLS_CHANGED")
+end
+local function casts()
+	local b = btn()
+	if not (b and b:IsShown()) then return false end
+	local ran = {}
+	stub.mouseClick(b, ran)
+	stub.RunScript(b, "OnLeave")
+	return ran[1] or false
+end
+"#;
+
+#[test]
+fn travel_button_4975_a_druid_s_moonglade_a_shaman_s_astral_recall_and_the_hearthstone_cast_from_the_arrow_s_icon() {
+	let out = run_nav(&format!(
+		"{CASTS}{}",
+		r#"
+		-- Teleport: Moonglade, not known yet: no button; learnt mid-session, the same leg gets it.
+		setRoute({ tele(18960), WALK })
+		local before = state()
+		learn(18960)
+		emit({ before = before, moonglade = casts() })
+		learn(556)
+		setRoute({ tele(556), WALK })
+		emit(casts())
+		nav.items[6948] = 1
+		setRoute({ HEARTH, WALK })
+		emit(casts())
+		nav.items[6948] = 0
+		stub.fire("BAG_UPDATE_DELAYED")
+		emit(state().shown)
+	"#
+	));
+	assert_eq!(out[0]["before"], json!({ "exists": false }), "a teleport not known: no button");
+	assert_eq!(out[0]["moonglade"], json!(["spell", "Teleport: Moonglade"]), "learnt mid-session: the icon casts it");
+	assert_eq!(out[1], json!(["spell", "Astral Recall"]));
+	assert_eq!(out[2], json!(["item", "item:6948"]));
+	assert_eq!(out[3], false, "the Hearthstone gone from the bags: no button");
+}
+
+#[test]
+fn travel_button_4975_a_mage_s_city_teleport_casts_only_with_a_rune_or_a_talent_that_does_away_with_it() {
+	let out = run_nav(&format!(
+		"{CASTS}{}",
+		r#"
+		learn(3561)
+		setRoute({ tele(3561), WALK })
+		local none = state()
+		nav.items[17031] = 1
+		stub.fire("BAG_UPDATE_DELAYED")
+		local rune = casts()
+		nav.items[17031] = 0
+		stub.fire("BAG_UPDATE_DELAYED")
+		local spent = state().shown
+		-- No rune, but the game says it can be cast (a mage's Reagent Economy, #3815).
+		usable[3561] = true
+		stub.fire("SPELLS_CHANGED")
+		emit({ none = none, rune = rune, spent = spent, talent = casts() })
+	"#
+	));
+	assert_eq!(out[0]["none"], json!({ "exists": false }), "a mage without runes gets no button that would fail");
+	assert_eq!(out[0]["rune"], json!(["spell", "Teleport: Stormwind"]), "with a rune it casts");
+	assert_eq!(out[0]["spent"], false, "the rune used up: gone");
+	assert_eq!(out[0]["talent"], json!(["spell", "Teleport: Stormwind"]), "a talent in the rune's place: it casts");
+}
+
+// The bar's Hearthstone slot offering the same cast no longer takes the button away: both cast.
+#[test]
+fn travel_button_4975_the_button_bar_s_hearthstone_slot_holding_the_same_cast_leaves_the_arrow_s_icon_casting() {
+	let out = run_nav(
+		r#"
+		nav.items[6948] = 1
+		Polestar.QoL = Polestar.QoL or {}
+		Polestar.QoL.Buttons = Polestar.QoL.Buttons or {}
+		local slot = CreateFrame("Button", "PolestarHearthButton", UIParent)
+		slot.itemID = 6948
+		slot:Show()
+		Polestar.QoL.Buttons.hearth = slot
+		setRoute({ HEARTH, WALK })
+		emit(state())
+	"#,
+	);
+	assert_eq!(out[0], json!({ "exists": true, "shown": true, "type1": "item", "item": "item:6948", "spell": false }));
+}
+
+// Only while the dial shows the leg's icon: the arrow pointing (a walk to the leg's start), or gone, has no
+// see-through button on it. With the text over the dial the button follows the dial to the arrow's bottom edge.
+#[test]
+fn travel_button_4975_it_lies_on_the_dial_only_while_the_dial_shows_the_leg_s_icon_and_follows_the_dial_with_the_text_above() {
+	let out = run_nav(&format!(
+		"{LAYOUT}{}",
+		r#"
+		arrow:Show()
+		dial("travel")
+		setRoute({ HEARTH, WALK })
+		emit(state())
+		dial("instruction")
+		emit(state().shown)
+		dial(nil)
+		emit(state().shown)
+		dial("instruction")
+		Polestar.Set("nav.arrowTextPos", "above")
+		N.arrow:OnSettings()
+		P:OnSettings()
+		emit({ state().shown, onIcon() })
+	"#
+	));
+	assert_eq!(out[0], json!({ "exists": false }), "the arrow pointing: no button");
+	assert_eq!(out[1], true, "the leg's icon on the dial: the button on it");
+	assert_eq!(out[2], false, "the arrow gone: the button with it");
+	assert_eq!(out[3], json!([true, [0, 0, 1]]), "the text over the dial: on the icon at the arrow's bottom edge");
+}
+
+// A cast leg that comes up in combat: the icon shows on the dial, the button waits for the fight's end (its size,
+// spot and frame level are protected too).
+#[test]
+fn travel_button_4975_a_cast_leg_that_comes_up_in_combat_gets_its_button_once_the_fight_ends() {
+	let out = run_nav(&format!(
+		"{CASTS}{}",
+		r#"
+		learn(18960)
+		combat(true)
+		setRoute({ tele(18960), WALK })
+		emit({ state(), P.Pending() })
+		combat(false)
+		emit({ casts(), P.Pending() })
+	"#
+	));
+	assert_eq!(out[0], json!([{ "exists": false }, true]), "nothing protected is touched in combat");
+	assert_eq!(out[1], json!([["spell", "Teleport: Moonglade"], false]), "after it: the icon casts");
 }

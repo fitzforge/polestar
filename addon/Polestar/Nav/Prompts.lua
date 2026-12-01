@@ -11,18 +11,22 @@
 --   The travel button (PolestarTravelButton, bindable as
 --   `CLICK PolestarTravelButton:LeftButton`): while the route's current leg
 --   is a Hearthstone, teleport or item leg (leg.kind "hearth", leg.item,
---   leg.spell) and you have the item or know the spell, a secure button just
---   under the arrow casts it with a left click. It is created, filled, moved,
---   shown and hidden only out of combat: a change asked for in combat waits
---   for PLAYER_REGEN_ENABLED (the last request wins) while the button keeps
---   doing what it did. Icon and cooldown are plain textures and repaint at
---   any time. Off with nav.castPrompt, while the guide is hidden, and with
---   the arrow it sits under turned off (nav.arrow, #2009). The Hearthstone
---   button (QoL/Buttons.lua, its own switch) already showing the same item
---   or spell wins: a step's hearth goal, or this route's own teleport or
---   hearth, which that slot offers too.
+--   leg.spell) and you can use it, the arrow's dial shows its icon and that
+--   icon is the button: a secure button lies over it and casts it with a left
+--   click (#4975). A teleport counts as castable by the same rule as the
+--   Hearthstone slot of the button set: Transit.Teleports, the spell known
+--   with its reagent at hand (a Mage's Rune of Teleportation) or a talent that
+--   does away with it. The button is created, filled, sized, moved, shown and
+--   hidden only out of combat: a change asked for in combat waits for
+--   PLAYER_REGEN_ENABLED (the last request wins) while the button keeps doing
+--   what it did. It is see-through (the dial's own icon shows through it);
+--   its cooldown sweep and hover are plain regions and repaint at any time.
+--   Off with nav.castPrompt, while the guide is hidden, and with the arrow
+--   turned off (nav.arrow, #2009) or not showing the leg's icon. The
+--   Hearthstone slot of the button set (QoL/Buttons.lua, its own switch)
+--   offering the same cast does not take it away: both cast.
 --
---   Skip a leg: right-click the arrow (or the travel button), or
+--   Skip a leg: right-click the arrow (its travel button too), or
 --   /polestar skipleg. A Hearthstone, teleport, flight, ride or portal leg
 --   ("Skip this leg") is left out and the rest of this trip planned without
 --   it; a walk or lift step ("Mark this leg done") is marked done and the
@@ -37,7 +41,7 @@ local ADDON, ns = ...
 local Nav = ns.Nav
 local L = ns.L
 
-local type, tonumber, pairs = type, tonumber, pairs
+local type, tonumber, pairs, ipairs = type, tonumber, pairs, ipairs
 
 local Prompts = {}
 Nav.prompts = Prompts
@@ -45,9 +49,7 @@ Nav.prompts = Prompts
 ns.RegisterDefaults("nav", { castPrompt = true })
 
 local HEARTHSTONE = 6948
-local SIZE = 36
-local GAP = 6                   -- px between the arrow's foot and the button
-local DEFAULT_Y = -262          -- under the arrow's default spot, for an arrow with no spot of its own
+local DEFAULT_Y = -172          -- the dial's centre at the arrow's default spot, for an arrow with no spot of its own
 local NAME = "PolestarTravelButton"
 
 ---------------------------------------------------------------------------
@@ -92,11 +94,18 @@ local function itemCount(id)
 	return 0
 end
 
-local function spellKnown(id)
-	local C = ns.Compat
-	if C and C.IsSpellKnown then return C.IsSpellKnown(id) and true or false end
-	if IsPlayerSpell then return IsPlayerSpell(id) and true or false end
-	return true
+-- A class teleport the character can cast now or once off its cooldown: the
+-- one rule the Hearthstone slot of the button set keeps too
+-- (Buttons.TeleportReady): Transit.Teleports lists the spells known with
+-- their reagent in the bags, or a talent that does away with it. A Mage
+-- without a Rune of Teleportation gets no button that would fail.
+local function teleportReady(spell)
+	local X = ns.Transit
+	if not (X and X.Teleports) then return false end
+	for _, t in ipairs(X.Teleports()) do
+		if t.spell == spell then return true end
+	end
+	return false
 end
 
 local function spellName(id)
@@ -119,7 +128,7 @@ function Prompts.ActionOf(leg)
 	if type(leg) ~= "table" then return nil end
 	local spell = tonumber(leg.spell)
 	if spell then
-		if spellKnown(spell) then return "spell", spell end
+		if teleportReady(spell) then return "spell", spell end
 		return nil
 	end
 	local item = tonumber(leg.item) or (leg.kind == "hearth" and HEARTHSTONE or nil)
@@ -134,17 +143,8 @@ local function currentLeg()
 	return legs[ci], ci, #legs
 end
 
--- The Hearthstone's slot (QoL/Buttons.lua) showing this cast already: a step's
--- hearth goal, or the route's own teleport or hearth (Buttons.RouteCast).
-local function stepButtonHas(kind, id)
-	local Q = ns.QoL
-	local b = Q and Q.Buttons and Q.Buttons.hearth
-	if not (b and b:IsShown()) then return false end
-	return (kind == "item" and b.itemID == id) or (kind == "spell" and b.spellID == id) or false
-end
-
 -- kind, id the button should hold now (nil: hidden). It goes with the guide
--- window and with the arrow it sits under: hiding Polestar takes it with the
+-- window and with the arrow it lies on: hiding Polestar takes it with the
 -- arrow (kept with it: ns.ArrowHidden), turning the arrow off does too
 -- (nav.arrow, #2009: "can't hide the Hearthstone button"), and so does Pause
 -- while it drops the Engine's waypoint (ns.PauseHides): not for the way back
@@ -158,9 +158,11 @@ function Prompts.Wanted()
 	-- Travel keeps its current leg during flight, but its cast cannot be used there.
 	if ns.Compat.IsOnTaxi() then return nil end
 	if not ns.Get("nav.castPrompt") or not ns.Get("nav.arrow") or not ns.GuideWindowOn() or ns.ArrowHidden() or pauseDropsGuide() then return nil end
-	local kind, id = Prompts.ActionOf((currentLeg()))
-	if not kind or stepButtonHas(kind, id) then return nil end
-	return kind, id
+	-- Only while the dial shows the leg's icon (the arrow's "instruction"): no
+	-- see-through button where no icon is.
+	local A = Nav.arrow
+	if not (A and A.GetMode and A.GetMode() == "instruction") then return nil end
+	return Prompts.ActionOf((currentLeg()))
 end
 
 ---------------------------------------------------------------------------
@@ -185,18 +187,12 @@ local function themeColor(region, name, alpha)
 	end
 end
 
--- The hairline (the accent under the mouse), then the skin in use's own
--- touch over the button (its actionButton hook, kind "travel").
+-- The skin in use's own touch over the button (its actionButton hook, kind
+-- "travel"). The button draws no ground, icon or hairline of its own: the
+-- dial's icon is its face (its ground and icon parts stay hidden).
 local function paintBorder(b, hover)
 	local T = ns.Theme
-	if not (T and T.Border) then return end
-	if hover then
-		local r, g, bl = T.Accent()
-		T.Border(b, r, g, bl, 1)
-	else
-		local r, g, bl, a = T.Color("border")
-		T.Border(b, r, g, bl, (a or 0.08) * 2.5)
-	end
+	if not T then return end
 	if T.SkinHooks and T.SkinHooks("actionButton") then
 		local p = b.psSkinParts
 		if not p then
@@ -238,6 +234,9 @@ end
 local function paint()
 	if not button or not applied.kind then return end
 	button.Icon:SetTexture(iconOf(applied.kind, applied.id))
+	-- As faint as the arrow it lies on (nav.arrowAlpha, its combat opacity).
+	local a = Nav.arrow and Nav.arrow.frame
+	if a then button:SetAlpha(a:GetAlpha() or 1) end
 	local start, duration = cooldownOf(applied.kind, applied.id)
 	if duration and duration > 1.5 then button.Cooldown:SetCooldown(start, duration) else button.Cooldown:Clear() end
 end
@@ -256,7 +255,6 @@ Prompts.OpenMenu = openMenu
 
 local function create()
 	local b = CreateFrame("Button", NAME, UIParent, "SecureActionButtonTemplate")
-	b:SetSize(SIZE, SIZE)
 	b:SetFrameStrata("MEDIUM")
 	b:RegisterForClicks("LeftButtonUp", "LeftButtonDown", "RightButtonUp", "RightButtonDown")
 	b:Hide()
@@ -267,12 +265,13 @@ local function create()
 	bg:SetTexture(media)
 	bg:SetAllPoints(b)
 	themeColor(bg, "panel")
+	bg:Hide()
 	b.Bg = bg
 
 	local icon = b:CreateTexture(nil, "ARTWORK")
-	icon:SetPoint("TOPLEFT", b, "TOPLEFT", 2, -2)
-	icon:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", -2, 2)
+	icon:SetAllPoints(b)
 	icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+	icon:Hide()
 	b.Icon = icon
 
 	local hl = b:CreateTexture(nil, "HIGHLIGHT")
@@ -332,17 +331,20 @@ local function create()
 	button = b
 	Prompts.button = b
 	-- Bindable from Quick Keybind Mode while it shows (never shown for it:
-	-- it stands under the arrow only for a cast leg).
+	-- it lies on the arrow only for a cast leg).
 	local QB = ns.QoL and ns.QoL.QuickBind
 	if QB then QB.Add(b) end
 end
 
--- The arrow's foot (the middle of its bottom edge) as a point of UIParent and
--- an offset from it in UIParent's units, read from the arrow's own anchor
--- and size rather than its measured rectangle: right while the arrow is
--- hidden or not laid out yet (a /reload), and for any scale of either.
--- nil when the arrow isn't held by one point of UIParent.
-local function footOf(a)
+-- Where the dial's icon is: its centre as a point of UIParent and an offset
+-- from it, and its side, in UIParent's units. Read from the arrow's own
+-- anchor and size rather than its measured rectangle: right while the arrow
+-- is hidden or not laid out yet (a /reload), and for any scale of either.
+-- The dial is at the frame's top edge, or its bottom one with the text over
+-- it (nav.arrowTextPos). nil when the arrow isn't held by one point of
+-- UIParent.
+local function iconSpot(A)
+	local a = A.frame
 	if a:GetNumPoints() ~= 1 then return nil end
 	local point, rel, relPoint, x, y = a:GetPoint(1)
 	if rel == nil then rel = a:GetParent() end
@@ -350,22 +352,28 @@ local function footOf(a)
 	local fx = point:find("LEFT") and 0 or point:find("RIGHT") and 1 or 0.5
 	local fy = point:find("TOP") and 1 or point:find("BOTTOM") and 0 or 0.5
 	local s = a:GetEffectiveScale() / UIParent:GetEffectiveScale()
-	return relPoint or point, ((x or 0) + (0.5 - fx) * a:GetWidth()) * s, ((y or 0) - fy * a:GetHeight()) * s
+	local half = A.DIAL / 2
+	local cy = A.TextAbove() and (half - fy * a:GetHeight()) or ((1 - fy) * a:GetHeight() - half)
+	return relPoint or point, ((x or 0) + (0.5 - fx) * a:GetWidth()) * s, ((y or 0) + cy) * s, A.DIAL * A.LEG_ICON_SIZE * s
 end
 
--- Just under the arrow, anchored to the same point of UIParent as the arrow
--- (so a new UI scale or screen size keeps it there). Not anchored to the
--- arrow frame itself: a secure button's anchor frame can't be moved in combat.
+-- On the dial's icon, anchored to the same point of UIParent as the arrow
+-- (so a new UI scale or screen size keeps it there), and over the arrow so it
+-- takes the click. Not anchored to the arrow frame itself: a secure button's
+-- anchor frame can't be moved in combat.
 local function place()
-	local a = Nav.arrow and Nav.arrow.frame
-	local relPoint, x, y
-	if a then relPoint, x, y = footOf(a) end
+	local A = Nav.arrow
+	local relPoint, x, y, side
+	if A and A.frame then relPoint, x, y, side = iconSpot(A) end
 	button:ClearAllPoints()
 	if relPoint then
-		button:SetPoint("TOP", UIParent, relPoint, x, y - GAP)
+		button:SetPoint("CENTER", UIParent, relPoint, x, y)
 	else
-		button:SetPoint("TOP", UIParent, "TOP", 0, DEFAULT_Y)
+		button:SetPoint("CENTER", UIParent, "TOP", 0, DEFAULT_Y)
 	end
+	side = side or (A and A.DIAL and A.DIAL * A.LEG_ICON_SIZE) or 38
+	button:SetSize(side, side)
+	if A and A.frame then button:SetFrameLevel(A.frame:GetFrameLevel() + 10) end
 end
 
 -- The one secure change: create, place, fill and show, or empty and hide.
@@ -495,6 +503,10 @@ local function hookArrow()
 	hooksecurefunc(a, "SetScale", replace)
 	a:HookScript("OnSizeChanged", replace)
 	a:HookScript("OnDragStop", replace)
+	-- The button comes and goes with the arrow (Wanted reads its mode), and is as faint as it.
+	a:HookScript("OnShow", update)
+	a:HookScript("OnHide", update)
+	hooksecurefunc(a, "SetAlpha", paint)
 end
 
 -- Nav calls these: the once-a-second tick, nav.* settings.
