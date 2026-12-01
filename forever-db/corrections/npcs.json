@@ -4967,6 +4967,28 @@
 		],
 		"note": "Doomkin is not a rare players meet on Forever: no recorded player saw it, and only QuestieDB 1.1.5 ranks it rare, so it stays out of the rares list."
 	},
+	"222684": {
+		"set": { "roles": [] },
+		"source": [
+			{ "kind": "recording", "ref": "players' recordings in data/codex/recorded.json (through 2026-11-19, 388 people): no merchant window from Quartermaster Falinar (npc 222684), while 16 other Duskwood vendors have one" }
+		],
+		"note": "Quartermaster Falinar stands in Duskwood's Nightmare Incursion camp beside Field Captain Palandar (221471), whose missions the corrections already mark as not seen on Forever. The data made him an everyday repairer and vendor, so Nearby's repair and vendor searches could send players to the empty camp, as they did with Feralas's quartermaster (#4750). No roles; a merchant window players record brings them back."
+	},
+	"222686": {
+		"set": { "roles": [] },
+		"source": [
+			{ "kind": "recording", "ref": "players' recordings in data/codex/recorded.json (through 2026-11-19, 388 people): no merchant window from Quartermaster Alandra (npc 222686), while 12 other Hinterlands vendors have one" }
+		],
+		"note": "Quartermaster Alandra stands in the Hinterlands' Nightmare Incursion camp beside Field Captain Korlian (221479), whose missions the corrections already mark as not seen on Forever. The data made her an everyday repairer and vendor, so Nearby's repair and vendor searches could send players to the empty camp, as they did with Feralas's quartermaster (#4750). No roles; a merchant window players record brings them back."
+	},
+	"222687": {
+		"set": { "roles": [] },
+		"source": [
+			{ "kind": "in-game-check", "ref": "#4750" },
+			{ "kind": "recording", "ref": "players' recordings in data/codex/recorded.json (through 2026-11-19, 388 people): no merchant window from Quartermaster Valdane (npc 222687), while 24 other Feralas vendors have one, two of them at the Twin Colossals" }
+		],
+		"note": "Quartermaster Valdane stands in Feralas's Nightmare Incursion camp at the Twin Colossals (48.4,12.4) beside Field Captain Arunnel (221480), whose missions the corrections already mark as not seen on Forever. A player sent there by Nearest Repair Vendor found no such NPC (#4750). No roles, so the repair and vendor searches pass over him; a merchant window players record brings them back."
+	},
 	"222726": {
 		"set": { "rank": 0 },
 		"source": [
