@@ -366,6 +366,12 @@ local function onIcon()
 	local bx, by = spot(btn(), "CENTER")
 	return { r(bx - ax), r(by - cy), r(btn():GetWidth() * own(btn()) / (64 * 0.6 * k)) }
 end
+-- The tile's top centre against the arrow's foot, and its side, in UIParent's units.
+local function underArrow()
+	local ax, ay = spot(arrow, "BOTTOM")
+	local bx, by = spot(btn(), "TOP")
+	return { r(bx - ax), r(ay - by), r(btn():GetWidth() * own(btn())) }
+end
 arrow:ClearAllPoints()
 arrow:SetPoint("TOP", UIParent, "TOP", 0, -140)
 nav.items[6948] = 1
@@ -405,10 +411,10 @@ fn travel_button_issues_1821_placed_while_the_arrow_is_hidden_or_not_laid_out_ye
 		arrow:SetScale(0.8)
 		arrow:ClearAllPoints()
 		arrow:SetPoint("BOTTOMRIGHT", UIParent, "BOTTOMRIGHT", -400, 300)
-		-- hidden when the button comes, then shown
+		-- hidden when the button comes (a tile under its foot), then shown (on its icon)
 		arrow:Hide()
 		setRoute({ HEARTH, WALK })
-		emit(onIcon())
+		emit({ state().shown, underArrow() })
 		arrow:Show()
 		emit(onIcon())
 		-- shown, but the client hasn't laid it out yet (the moment after a reload)
@@ -418,8 +424,8 @@ fn travel_button_issues_1821_placed_while_the_arrow_is_hidden_or_not_laid_out_ye
 		emit({ state().shown, onIcon() })
 	"#
 	));
-	assert_eq!(out[0], json!([0, 0, 1]), "on the hidden arrow's icon spot");
-	assert_eq!(out[1], json!([0, 0, 1]), "still on it once shown");
+	assert_eq!(out[0], json!([true, [0, 6, 36]]), "a tile just under the hidden arrow's own spot");
+	assert_eq!(out[1], json!([0, 0, 1]), "on its icon once shown");
 	assert_eq!(out[2], json!([true, [0, 0, 1]]), "on it before the arrow's first layout");
 }
 
@@ -869,31 +875,38 @@ fn travel_button_4975_the_button_bar_s_hearthstone_slot_holding_the_same_cast_le
 	assert_eq!(out[0], json!({ "exists": true, "shown": true, "type1": "item", "item": "item:6948", "spell": false }));
 }
 
-// Only while the dial shows the leg's icon: the arrow pointing (a walk to the leg's start), or gone, has no
-// see-through button on it. With the text over the dial the button follows the dial to the arrow's bottom edge.
+// On the dial only while it shows the leg's icon; the arrow pointing (a walk to the leg's start), or showing no icon,
+// gets a tile just under it, so the cast and its binding still work. With the text over the dial the button follows
+// the dial to the arrow's bottom edge.
 #[test]
-fn travel_button_4975_it_lies_on_the_dial_only_while_the_dial_shows_the_leg_s_icon_and_follows_the_dial_with_the_text_above() {
+fn travel_button_4975_it_lies_on_the_dial_while_the_dial_shows_the_leg_s_icon_else_a_tile_under_the_arrow_and_follows_the_dial_with_the_text_above() {
 	let out = run_nav(&format!(
 		"{LAYOUT}{}",
 		r#"
 		arrow:Show()
 		dial("travel")
 		setRoute({ HEARTH, WALK })
-		emit(state())
+		emit({ state(), underArrow() })
 		dial("instruction")
-		emit(state().shown)
+		emit({ state().shown, onIcon() })
 		dial(nil)
-		emit(state().shown)
+		emit({ state().shown, underArrow() })
 		dial("instruction")
 		Polestar.Set("nav.arrowTextPos", "above")
 		N.arrow:OnSettings()
+		-- The stub's arrow has no target of its own, so its refresh hides it; on a cast leg the game's shows.
+		arrow:Show()
 		P:OnSettings()
 		emit({ state().shown, onIcon() })
 	"#
 	));
-	assert_eq!(out[0], json!({ "exists": false }), "the arrow pointing: no button");
-	assert_eq!(out[1], true, "the leg's icon on the dial: the button on it");
-	assert_eq!(out[2], false, "the arrow gone: the button with it");
+	assert_eq!(
+		out[0],
+		json!([{ "exists": true, "shown": true, "type1": "item", "item": "item:6948", "spell": false }, [0, 6, 36]]),
+		"the arrow pointing: a tile under it that casts"
+	);
+	assert_eq!(out[1], json!([true, [0, 0, 1]]), "the leg's icon on the dial: the button on it");
+	assert_eq!(out[2], json!([true, [0, 6, 36]]), "no icon on the dial: the tile again");
 	assert_eq!(out[3], json!([true, [0, 0, 1]]), "the text over the dial: on the icon at the arrow's bottom edge");
 }
 

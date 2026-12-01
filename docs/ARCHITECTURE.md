@@ -6343,7 +6343,10 @@ goal first). The arrow's icon casts it too: the travel button
 (`Nav/Prompts.lua`, #4975) is a see-through secure button over the dial's
 icon while the arrow is in its "instruction" mode, castable by the same rule as
 the slot (`Transit.Teleports`: known, with the reagent or a talent that does
-away with it), and stays when the slot offers the same cast.
+away with it), and stays when the slot offers the same cast. While the dial
+doesn't show the leg's icon (another addon's arrow guiding, an instance, the
+arrow not shown) it is a tile of its own just under the arrow's spot, so the
+button and its "Use the travel button" binding work on every cast leg.
 
 **Data.** `node tools/polestar.js travel build` writes TravelData.lua
 (committed: flight masters and flight times, boats, zeppelins, the tram and

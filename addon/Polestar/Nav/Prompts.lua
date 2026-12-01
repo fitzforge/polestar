@@ -19,10 +19,13 @@
 --   does away with it. The button is created, filled, sized, moved, shown and
 --   hidden only out of combat: a change asked for in combat waits for
 --   PLAYER_REGEN_ENABLED (the last request wins) while the button keeps doing
---   what it did. It is see-through (the dial's own icon shows through it);
---   its cooldown sweep and hover are plain regions and repaint at any time.
---   Off with nav.castPrompt, while the guide is hidden, and with the arrow
---   turned off (nav.arrow, #2009) or not showing the leg's icon. The
+--   what it did. On the dial it is see-through (the dial's own icon shows
+--   through it); while the dial doesn't show the leg's icon (another addon's
+--   arrow guiding, an instance, the arrow not shown) it is a tile of its own
+--   just under the arrow's spot, so the button and its binding work on every
+--   cast leg. Its cooldown sweep and hover are plain regions and repaint at
+--   any time. Off with nav.castPrompt, while the guide is hidden, and with
+--   the arrow turned off (nav.arrow, #2009). The
 --   Hearthstone slot of the button set (QoL/Buttons.lua, its own switch)
 --   offering the same cast does not take it away: both cast.
 --
@@ -50,6 +53,12 @@ ns.RegisterDefaults("nav", { castPrompt = true })
 
 local HEARTHSTONE = 6948
 local DEFAULT_Y = -172          -- the dial's centre at the arrow's default spot, for an arrow with no spot of its own
+-- The tile it is when the dial doesn't show the leg's icon (another addon's
+-- arrow guiding, an instance, the arrow not shown): its own square just under
+-- the arrow's spot, as before #4975.
+local TILE = 36
+local GAP = 6                   -- px between the arrow's foot and the tile
+local TILE_Y = -262             -- under the arrow's default spot, for an arrow with no spot of its own
 local NAME = "PolestarTravelButton"
 
 ---------------------------------------------------------------------------
@@ -158,11 +167,14 @@ function Prompts.Wanted()
 	-- Travel keeps its current leg during flight, but its cast cannot be used there.
 	if ns.Compat.IsOnTaxi() then return nil end
 	if not ns.Get("nav.castPrompt") or not ns.Get("nav.arrow") or not ns.GuideWindowOn() or ns.ArrowHidden() or pauseDropsGuide() then return nil end
-	-- Only while the dial shows the leg's icon (the arrow's "instruction"): no
-	-- see-through button where no icon is.
+	local kind, id = Prompts.ActionOf((currentLeg()))
+	if not kind then return nil end
+	-- On the dial's icon while the arrow shows it (its "instruction" mode);
+	-- else a tile of its own under the arrow's spot, so the button and its
+	-- binding work on every cast leg, whichever arrow guides.
 	local A = Nav.arrow
-	if not (A and A.GetMode and A.GetMode() == "instruction") then return nil end
-	return Prompts.ActionOf((currentLeg()))
+	local onDial = A and A.GetMode and A.frame and A.frame:IsVisible() and A.GetMode() == "instruction" and true or false
+	return kind, id, onDial
 end
 
 ---------------------------------------------------------------------------
@@ -188,11 +200,23 @@ local function themeColor(region, name, alpha)
 end
 
 -- The skin in use's own touch over the button (its actionButton hook, kind
--- "travel"). The button draws no ground, icon or hairline of its own: the
--- dial's icon is its face (its ground and icon parts stay hidden).
+-- "travel"). On the dial it draws no ground, icon or hairline of its own: the
+-- dial's icon is its face (its ground and icon parts stay hidden). As a tile
+-- it has its ground, icon and hairline (the accent under the mouse).
 local function paintBorder(b, hover)
 	local T = ns.Theme
 	if not T then return end
+	if b.psTile and T.Border then
+		if hover then
+			local r, g, bl = T.Accent()
+			T.Border(b, r, g, bl, 1)
+		else
+			local r, g, bl, a = T.Color("border")
+			T.Border(b, r, g, bl, (a or 0.08) * 2.5)
+		end
+	elseif b.psBorder then
+		for i = 1, 4 do b.psBorder[i]:Hide() end
+	end
 	if T.SkinHooks and T.SkinHooks("actionButton") then
 		local p = b.psSkinParts
 		if not p then
@@ -234,9 +258,13 @@ end
 local function paint()
 	if not button or not applied.kind then return end
 	button.Icon:SetTexture(iconOf(applied.kind, applied.id))
-	-- As faint as the arrow it lies on (nav.arrowAlpha, its combat opacity).
-	local a = Nav.arrow and Nav.arrow.frame
-	if a then button:SetAlpha(a:GetAlpha() or 1) end
+	if applied.onDial then
+		-- As faint as the arrow it lies on (nav.arrowAlpha, its combat opacity).
+		local a = Nav.arrow and Nav.arrow.frame
+		button:SetAlpha(a and a:GetAlpha() or 1)
+	else
+		button:SetAlpha(1)
+	end
 	local start, duration = cooldownOf(applied.kind, applied.id)
 	if duration and duration > 1.5 then button.Cooldown:SetCooldown(start, duration) else button.Cooldown:Clear() end
 end
@@ -357,15 +385,48 @@ local function iconSpot(A)
 	return relPoint or point, ((x or 0) + (0.5 - fx) * a:GetWidth()) * s, ((y or 0) + cy) * s, A.DIAL * A.LEG_ICON_SIZE * s
 end
 
+-- The arrow's foot (the middle of its bottom edge) as a point of UIParent and
+-- an offset from it in UIParent's units, read the same way as iconSpot. nil
+-- when the arrow isn't held by one point of UIParent.
+local function footOf(a)
+	if a:GetNumPoints() ~= 1 then return nil end
+	local point, rel, relPoint, x, y = a:GetPoint(1)
+	if rel == nil then rel = a:GetParent() end
+	if rel ~= UIParent or type(point) ~= "string" then return nil end
+	local fx = point:find("LEFT") and 0 or point:find("RIGHT") and 1 or 0.5
+	local fy = point:find("TOP") and 1 or point:find("BOTTOM") and 0 or 0.5
+	local s = a:GetEffectiveScale() / UIParent:GetEffectiveScale()
+	return relPoint or point, ((x or 0) + (0.5 - fx) * a:GetWidth()) * s, ((y or 0) - fy * a:GetHeight()) * s
+end
+
 -- On the dial's icon, anchored to the same point of UIParent as the arrow
 -- (so a new UI scale or screen size keeps it there), and over the arrow so it
--- takes the click. Not anchored to the arrow frame itself: a secure button's
--- anchor frame can't be moved in combat.
-local function place()
+-- takes the click; or, as a tile, just under the arrow's spot. Not anchored
+-- to the arrow frame itself: a secure button's anchor frame can't be moved in
+-- combat.
+local function place(onDial)
 	local A = Nav.arrow
+	button.psTile = not onDial
+	button.Bg:SetShown(not onDial)
+	button.Icon:SetShown(not onDial)
+	button.Icon:ClearAllPoints()
+	button:ClearAllPoints()
+	if not onDial then
+		local relPoint, x, y
+		if A and A.frame then relPoint, x, y = footOf(A.frame) end
+		if relPoint then
+			button:SetPoint("TOP", UIParent, relPoint, x, y - GAP)
+		else
+			button:SetPoint("TOP", UIParent, "TOP", 0, TILE_Y)
+		end
+		button:SetSize(TILE, TILE)
+		button.Icon:SetPoint("TOPLEFT", button, "TOPLEFT", 2, -2)
+		button.Icon:SetPoint("BOTTOMRIGHT", button, "BOTTOMRIGHT", -2, 2)
+		paintBorder(button, false)
+		return
+	end
 	local relPoint, x, y, side
 	if A and A.frame then relPoint, x, y, side = iconSpot(A) end
-	button:ClearAllPoints()
 	if relPoint then
 		button:SetPoint("CENTER", UIParent, relPoint, x, y)
 	else
@@ -373,12 +434,14 @@ local function place()
 	end
 	side = side or (A and A.DIAL and A.DIAL * A.LEG_ICON_SIZE) or 38
 	button:SetSize(side, side)
+	button.Icon:SetAllPoints(button)
 	if A and A.frame then button:SetFrameLevel(A.frame:GetFrameLevel() + 10) end
+	paintBorder(button, false)
 end
 
 -- The one secure change: create, place, fill and show, or empty and hide.
 local function sync()
-	local kind, id = want.kind, want.id
+	local kind, id, onDial = want.kind, want.id, want.onDial
 	if not kind then
 		if button then
 			button:SetAttribute("type1", nil)
@@ -386,23 +449,23 @@ local function sync()
 			button:SetAttribute("spell", nil)
 			button:Hide()
 		end
-		applied.kind, applied.id = nil, nil
+		applied.kind, applied.id, applied.onDial = nil, nil, nil
 		return
 	end
 	if not button then create() end
-	place()
+	place(onDial)
 	button:SetAttribute("type1", kind)
 	button:SetAttribute("item", kind == "item" and ("item:" .. id) or nil)
 	button:SetAttribute("spell", kind == "spell" and spellName(id) or nil)
-	applied.kind, applied.id = kind, id
+	applied.kind, applied.id, applied.onDial = kind, id, onDial
 	paint()
 	button:Show()
 end
 
 local function update()
-	local kind, id = Prompts.Wanted()
-	want.kind, want.id = kind, id
-	if kind == applied.kind and id == applied.id and (button == nil or button:IsShown() == (kind ~= nil)) then
+	local kind, id, onDial = Prompts.Wanted()
+	want.kind, want.id, want.onDial = kind, id, onDial
+	if kind == applied.kind and id == applied.id and onDial == applied.onDial and (button == nil or button:IsShown() == (kind ~= nil)) then
 		if not queued.travel then
 			paint()
 			return
@@ -414,7 +477,7 @@ end
 -- The arrow moved, was dragged, rescaled or resized: follow it (out of
 -- combat; in combat, once it ends).
 local function replace()
-	if applied.kind then secure("place", place) end
+	if applied.kind then secure("place", function() place(applied.onDial) end) end
 end
 
 ---------------------------------------------------------------------------
