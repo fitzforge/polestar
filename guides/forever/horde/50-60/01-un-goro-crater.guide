@@ -23,7 +23,8 @@ pitch Un'Goro first, then Kargath, the Searing Gorge and the Burning Steppes.
 # Beasts (50-51) and Creepers (51-52) too. The Rise of the Machines (4061, War Reavers 53-55) is left out (no later
 # Burning Steppes visit). No grind opens the crater any more (the Horde route arrives at about 51); the Trappers and
 # Gorishi (52-53) get Careful tips. Krom'Grul (3822, level 54 alone in his
-# caves) is offered from level 53, with no top-up for it. Bungle in the Jungle (4496) needs March of the Silithid from
+# caves) is offered from level 53, with no top-up for it; his step waits for 53 too and Thal'trak's hand-in for the
+# quest ready, so a character who takes it from Sha'ni's window under 53 carries it (#4924). Bungle in the Jungle (4496) needs March of the Silithid from
 # 40-50/06 (level 50); without it, 50-60/04-06 take both later. The Jediga deliveries are taken in 50-60/02's Azshara
 # (Andron Gant takes his in 50-60/04).
 
@@ -500,6 +501,7 @@ step Sha'ni Proudtusk
 
 step Krom'Grul
   when onquest 3822
+  when level>=53
   tip Krom'Grul walks the caves and mine tunnels of Dreadmaul Rock; if he isn't home, clear the ogres around the entrances until he comes back.
   collect 11058 quest 3822            -- Below ground
 
@@ -535,6 +537,7 @@ step Kargath
 
 step Thal'trak Proudtusk
   when onquest 3822
+  when complete 3822
   zone Badlands
   turnin 3822                         -- Thal'trak Proudtusk
 
