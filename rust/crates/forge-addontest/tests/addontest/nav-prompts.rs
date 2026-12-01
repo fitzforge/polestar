@@ -900,11 +900,7 @@ fn travel_button_4975_it_lies_on_the_dial_while_the_dial_shows_the_leg_s_icon_el
 		emit({ state().shown, onIcon() })
 	"#
 	));
-	assert_eq!(
-		out[0],
-		json!([{ "exists": true, "shown": true, "type1": "item", "item": "item:6948", "spell": false }, [0, 6, 36]]),
-		"the arrow pointing: a tile under it that casts"
-	);
+	assert_eq!(out[0], json!([{ "exists": true, "shown": true, "type1": "item", "item": "item:6948", "spell": false }, [0, 6, 36]]), "the arrow pointing: a tile under it that casts");
 	assert_eq!(out[1], json!([true, [0, 0, 1]]), "the leg's icon on the dial: the button on it");
 	assert_eq!(out[2], json!([true, [0, 6, 36]]), "no icon on the dial: the tile again");
 	assert_eq!(out[3], json!([true, [0, 0, 1]]), "the text over the dial: on the icon at the arrow's bottom edge");
