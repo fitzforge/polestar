@@ -82,7 +82,6 @@ local TILE_W, TILE_H, TILE_GAP = 200, 32, 8
 local CHAIN_H = 26
 local TIE_H = 24
 local MAP_H = 360
-local PICKBAR_H = 52 -- the chosen dungeons' bar at Home's foot
 local DOT = "  \194\183  "
 
 local DS = {}
@@ -170,14 +169,19 @@ local function uiState()
 	return s.ui
 end
 
--- The dungeons chosen for one route (the cards' checkboxes): their keys, in the order chosen.
-local function picks()
+-- The dungeons chosen for one route (the cards' checkboxes, DS.Pick), on one table: this file's main chunk is at its
+-- 190 locals (tests: syntax.rs, every_addon_lua_files_main_chunk_keeps_spare_locals).
+--   DS.Choice.BAR_H                -- the chosen dungeons' bar at Home's foot
+--   DS.Choice.list() -> { key, ... }   -- their keys, in the order chosen (CharState().ui.dungeonsPicked)
+--   DS.Choice.has(key) -> bool
+DS.Choice = { BAR_H = 52 }
+function DS.Choice.list()
 	local s = uiState()
 	if type(s.dungeonsPicked) ~= "table" then s.dungeonsPicked = {} end
 	return s.dungeonsPicked
 end
-local function isPicked(key)
-	for _, k in ipairs(picks()) do
+function DS.Choice.has(key)
+	for _, k in ipairs(DS.Choice.list()) do
 		if k == key then return true end
 	end
 	return false
@@ -967,7 +971,7 @@ function DS.Build(parent, shell)
 	home.EmptyNote:SetPoint("TOPLEFT", home.EmptyTitle, "BOTTOMLEFT", 0, -10)
 	-- The chosen dungeons (DS.Pick): a bar at the foot while two or more are.
 	local bar = CreateFrame("Frame", nil, home)
-	bar:SetHeight(PICKBAR_H)
+	bar:SetHeight(DS.Choice.BAR_H)
 	bar:SetPoint("BOTTOMLEFT", home, "BOTTOMLEFT", 0, 0)
 	bar:SetPoint("BOTTOMRIGHT", home, "BOTTOMRIGHT", -4, 0)
 	bar:SetFrameLevel(home.Scroll:GetFrameLevel() + 10)
@@ -1205,7 +1209,7 @@ end
 local function paintCard(c, d, f, plevel, key)
 	c.psKey, c.psEntry = d.key, d
 	c.Name:SetText(d.name)
-	c.Pick:SetChecked(isPicked(d.key))
+	c.Pick:SetChecked(DS.Choice.has(d.key))
 	local facts = {}
 	local lv = UI.LevelRange(d.minLevel, d.maxLevel)
 	if lv then facts[#facts + 1] = lv end
@@ -1347,7 +1351,7 @@ local function renderHome(plevel)
 		end
 		bar.Text:SetText(format(L["%d dungeons chosen: %s"], #chosen, concat(names, ", ")))
 		bar:Show()
-		y = y + PICKBAR_H
+		y = y + DS.Choice.BAR_H
 	else
 		bar:Hide()
 	end
@@ -2623,7 +2627,7 @@ end
 --       same dungeons'.
 function DS.Pick(key, on)
 	if type(key) ~= "string" then return end
-	local chosen = picks()
+	local chosen = DS.Choice.list()
 	for i = #chosen, 1, -1 do
 		if chosen[i] == key then table.remove(chosen, i) end
 	end
@@ -2633,7 +2637,7 @@ end
 
 function DS.Picked()
 	local set = {}
-	for _, k in ipairs(picks()) do set[k] = true end
+	for _, k in ipairs(DS.Choice.list()) do set[k] = true end
 	local out = {}
 	local Dg = D()
 	if not (Dg and Dg.Load and Dg.Load()) then return out end
@@ -2644,7 +2648,7 @@ function DS.Picked()
 end
 
 function DS.ClearPicks()
-	local chosen = picks()
+	local chosen = DS.Choice.list()
 	for i = #chosen, 1, -1 do chosen[i] = nil end
 	refresh()
 end
