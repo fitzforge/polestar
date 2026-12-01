@@ -351,7 +351,7 @@ local BUILTIN = {
 			} },
 		{ kind = "toggle", key = "behavior.whileHereSound", label = L["Sound for a new suggestion"],
 			help = L["A soft chime for each new suggestion (once when several come together), at the game's sound effects volume."],
-			search = "chime, sound, audio, ding, alert",
+			search = "chime, sound, audio, ding, alert, mute, mute sounds, silence",
 			disabled = function() return not ns.Get("behavior.whileHere") end },
 		-- The toast that says a new suggestion while the guide window is hidden (UI/WhileHere.lua): how long it
 		-- stays. It has no look of its own (the theme's, the shared toast style).
@@ -460,7 +460,7 @@ local BUILTIN = {
 		H({ kind = "toggle", key = "nav.arrowEta", label = L["Arrival time"], help = L["Estimated time under the distance."], search = "eta, time left, travel time, minutes, show arrival time" }),
 		{ kind = "dropdown", key = "nav.distanceUnit", label = L["Distances"], help = L["How the arrow, map tooltips, rares and the death helper show distances."], search = "units, yards, metres, meters, metric, distance, distances",
 			choices = { { value = "yards", label = L["Yards (the game's unit)"] }, { value = "metres", label = L["Metres"] } } },
-		H({ kind = "toggle", key = "nav.arrivalSound", label = L["Arrival sound"], help = L["A soft chime when you reach a waypoint."], search = "sound, chime, audio, ding, arrival sound" }),
+		H({ kind = "toggle", key = "nav.arrivalSound", label = L["Arrival sound"], help = L["A soft chime when you reach a waypoint."], search = "sound, chime, audio, ding, arrival sound, mute, mute sounds, silence" }),
 		H({ kind = "button", button = L["Reset"], label = L["Reset arrow position"], help = L["Back to the top of the screen. Drag the arrow to move it."],
 			onClick = function() if ns.Nav and ns.Nav.ResetArrowPosition then ns.Nav.ResetArrowPosition() end end,
 			needs = function() return ns.Nav and ns.Nav.ResetArrowPosition end }),
@@ -2595,12 +2595,14 @@ end
 -- (SCORE.TIER), and a control is as good as its worst word: the whole word
 -- (or its English stem, or the on/off word it stands for: "hide" is Show's
 -- off), then a word's start, then a hint word's synonyms, then a typo off
--- (one letter for 5-7 letters, two for 8 or more; a word of 4 letters or
--- fewer is a word of its own: "ping" is not "pins"), then inside a word (4
+-- (one letter for 5-7 letters, two for 8 or more), then inside a word (4
 -- bytes for ASCII: "lag" is not in "flag"). A typo or a match inside a word
 -- counts only for a query word nothing matches better anywhere; a query
 -- word still holding non-ASCII text after folding (Chinese writes no spaces)
--- matches inside a word as at its start. A lower tier never comes before a
+-- matches inside a word as at its start. A word of 4 letters is a word of
+-- its own: a word one letter off it ("ping": pin, pins, ring) is a typo only
+-- when nothing matches it better, else a related word, the last tier, listed
+-- after everything else ("Related" in the dropdown). A lower tier never comes before a
 -- higher one; within a tier the label counts most, then the search terms and
 -- key, then the section, tab and page, then the help. A query starting with
 -- a page's name looks on that page for the rest (scopeOf). The dropdown asks
@@ -2752,16 +2754,19 @@ local SCORE = { { 12, 30, 80, 100 }, { 10, 25, 65, 75 }, { 10, 25, 60, 70 }, { 8
 SCORE.PHRASE = { 0, 0, 20, 40 }
 -- How a word matches, the best tier first: by kind of match (kindOf: 1
 -- inside a word, 2 a typo off, 3 the word's start, 4 the whole word), a
--- synonym's SYN; NONE for no match.
-SCORE.TIER = { 5, 4, 2, 1, SYN = 3, NONE = 9 }
+-- synonym's SYN, a 4-letter word's variation RELATED (after all the rest);
+-- NONE for no match.
+SCORE.TIER = { 5, 4, 2, 1, SYN = 3, RELATED = 6, NONE = 9 }
 -- A match of kind k of query word m as its tier, nil when it does not count:
 -- a typo or a match inside a word only for a word nothing matches better
--- anywhere (m.loose, set by Index.prepare); inside one always for a word
--- outside ASCII (Chinese writes no spaces), as at a word's start.
+-- anywhere (m.loose, set by Index.prepare), a 4-letter word's one letter off
+-- (m.near) as RELATED otherwise; inside one always for a word outside ASCII
+-- (Chinese writes no spaces), as at a word's start.
 function SCORE.tierOf(m, k)
 	if k >= 3 then return SCORE.TIER[k] end
 	if k == 1 and m.nonAscii then return SCORE.TIER[3] end
 	if k > 0 and m.loose then return SCORE.TIER[k] end
+	if k == 2 and m.near then return SCORE.TIER.RELATED end
 	return nil
 end
 
@@ -2864,7 +2869,9 @@ end
 
 -- A query word and what it made of each word met so far (kinds), kept
 -- across keystrokes: typing on changes only the last word. A word of 5
--- letters or more may be a typo (`typo`); a shorter one is a word of its own.
+-- letters or more may be a typo (`typo`); one of 4 ASCII letters (`near`)
+-- has its words one letter off as related words (SCORE.tierOf); a shorter
+-- one has neither ("lag" is not "flag").
 local memo, memoCount = {}, 0
 local function wordMemo(q)
 	local m = memo[q]
@@ -2872,8 +2879,9 @@ local function wordMemo(q)
 	if memoCount >= 64 then memo, memoCount = {}, 0 end
 	local qb = {}
 	for i = 1, #q do qb[i] = byte(q, i) end
-	m = { q = q, qb = qb, n = #q, cap = #q >= 8 and 2 or 1, nonAscii = find(q, "[\128-\255]") ~= nil, kinds = {},
-		typo = select(2, q:gsub("[^\128-\191]", "")) >= 5 }
+	local nonAscii = find(q, "[\128-\255]") ~= nil
+	m = { q = q, qb = qb, n = #q, cap = #q >= 8 and 2 or 1, nonAscii = nonAscii, kinds = {},
+		typo = select(2, q:gsub("[^\128-\191]", "")) >= 5, near = #q == 4 and not nonAscii }
 	memo[q], memoCount = m, memoCount + 1
 	return m
 end
@@ -2887,7 +2895,7 @@ local function kindOf(m, t)
 		k = 4
 	elseif #t > lq and find(t, q, 1, true) == 1 then
 		k = 3
-	elseif m.typo and distance(m.qb, lq, t, m.cap) <= m.cap then
+	elseif (m.typo or m.near) and distance(m.qb, lq, t, m.cap) <= m.cap then
 		k = 2
 	elseif (lq >= 4 or m.nonAscii) and find(t, q, 1, true) then
 		k = 1
@@ -3185,7 +3193,7 @@ do
 				inside[#inside + 1] = list
 			end
 		end
-		for _, lists in ipairs({ not said and typos or {}, (m.nonAscii or not said) and inside or {} }) do
+		for _, lists in ipairs({ (m.near or not said) and typos or {}, (m.nonAscii or not said) and inside or {} }) do
 			for _, list in ipairs(lists) do
 				for x = 1, #list do set[list[x]] = true end
 			end
@@ -3235,7 +3243,9 @@ end
 -- Every control the parsed query matches, grouped by page, tab and section
 -- (only: one page's), each control once (a setting shown on two pages, under
 -- the first), the best first in its group. Those matching only inside a word
--- are left out when any matches better. -> groups (unsorted), count
+-- are left out when any says the words (whole, a word's start or a synonym;
+-- beside a typo a compound word's part stays: "mari", Submarine).
+-- -> groups (unsorted), count
 local function collect(nw, only)
 	local groups, count = {}, 0
 	for k in pairs(seen) do seen[k] = nil end
@@ -3284,12 +3294,12 @@ local function collect(nw, only)
 			end end
 		end
 	end end
-	-- Inside a word, when anything matches better: out.
+	-- Inside a word, when any says the words: out.
 	local top = SCORE.TIER.NONE
 	for _, g in ipairs(groups) do
 		for _, c in ipairs(g.controls) do if c.psTier < top then top = c.psTier end end
 	end
-	if top < SCORE.TIER[1] then
+	if top <= SCORE.TIER.SYN then
 		local kept = {}
 		for _, g in ipairs(groups) do
 			for i = #g.controls, 1, -1 do
@@ -4643,9 +4653,10 @@ end
 
 -- MAX: the places a row may name at most. NAMED: a place whose whole name the
 -- query says (every word, whole or its start) counts as much more as a
--- setting whose label it says whole (WEIGHT.COVER). One table to keep the
+-- setting whose label it says whole (WEIGHT.COVER). RELATED: the related rows
+-- (SCORE.TIER.RELATED) the dropdown lists at most. One table to keep the
 -- main chunk's locals in budget.
-local PLACE = { MAX = 3, NAMED = WEIGHT.COVER }
+local PLACE = { MAX = 3, NAMED = WEIGHT.COVER, RELATED = 3 }
 
 -- A page's, tab's or section's name as the matcher reads it (its English
 -- one too on a translated client), kept with it.
@@ -4755,7 +4766,8 @@ end
 --     { setting = { control, text, where = "Page · Tab" } }, ... }: n at
 --     most, the best first by tier (SCORE.TIER), then by score, a place
 --     before a setting as good; while any matches each word whole or at a
---     word's start, those alone;
+--     word's start, those alone; then the related ones (a 4-letter word's
+--     one letter off: "ping" pins), PLACE.RELATED at most, each `related`;
 --   places, settings = the rows' places and settings, in their order;
 --   count = how many settings it finds in all, suggestions = { label, ... }
 --   (none found), page = the page it looks on (a query starting with its name) }
@@ -4787,11 +4799,13 @@ function O.Matches(q, n)
 	-- Each setting as the one that matched (an extra or a cog's on its row,
 	-- when it matched better: "the arrow's colour" is Arrow colour, on the
 	-- Size row), once.
-	local listed = {}
+	local listed, related = {}, 0
 	for _, e in ipairs(list) do
-		if #out.rows >= n or e.tier > last then break end
+		local near = e.tier == SCORE.TIER.RELATED
+		if #out.rows >= n or related >= PLACE.RELATED or (e.tier > last and not near) then break end
+		local row
 		if e.place then
-			out.rows[#out.rows + 1] = { place = e.place }
+			row = { place = e.place }
 			out.places[#out.places + 1] = e.place
 		else
 			local c = e.c.psVia or e.c
@@ -4799,10 +4813,16 @@ function O.Matches(q, n)
 				if c.key then listed[c.key] = true end
 				local where = c.page and c.page.name or ""
 				if c.tab and c.tab ~= "" then where = where .. "  \194\183  " .. c.tab end
-				local s = { control = c, text = labelOf(c) or "", where = where }
-				out.rows[#out.rows + 1] = { setting = s }
-				out.settings[#out.settings + 1] = s
+				row = { setting = { control = c, text = labelOf(c) or "", where = where } }
+				out.settings[#out.settings + 1] = row.setting
 			end
+		end
+		if row then
+			if near then
+				row.related = true
+				related = related + 1
+			end
+			out.rows[#out.rows + 1] = row
 		end
 	end
 	return out

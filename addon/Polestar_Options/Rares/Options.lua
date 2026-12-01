@@ -60,7 +60,7 @@ register({
 					search = "combat, fight, in combat, visibility, alert in combat",
 					help = L["Off: an alert waits for the fight to end, if the rare was seen in the last minute."] },
 				{ kind = "toggle", key = "rares.sound", label = L["Play a sound"], disabled = alertsOff,
-					search = "sound, audio, chime, ding, alert sound",
+					search = "sound, audio, chime, ding, alert sound, mute, mute sounds, silence",
 					help = L["One sound with each alert."] },
 				-- Under Play a sound too (nested).
 				{ kind = "dropdown", key = "rares.soundKit", label = L["Sound"], choices = sounds, disabled = soundOff, child = true,

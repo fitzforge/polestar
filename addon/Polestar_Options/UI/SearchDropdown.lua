@@ -4,7 +4,8 @@
 -- tab or a section ("Go to page: Arrow"), and the settings (an inline one on
 -- its row when it matched better), in one order, the best first: a place
 -- leads only where its own name is the best match. While any row says each
--- word whole or at a word's start, those alone; eight rows in all at most,
+-- word whole or at a word's start, those alone, then under "Related" up to
+-- three a letter off a 4-letter word ("ping": Map pins); eight rows in all at most,
 -- each the setting's label (the words it matches lit) over where it lives
 -- (Page · Tab); last "See all 12 results", the whole results page. Nothing
 -- found: it says so, and the labels nearest the words ("Did you mean:") are
@@ -135,6 +136,8 @@ local function build()
 	list.None = W.Text(list, "small", "textMuted")
 	list.Hint = W.Text(list, "small", "textMuted")
 	list.Hint:SetText(L["Did you mean:"])
+	list.Related = W.Text(list, "small", "textMuted")
+	list.Related:SetText(L["Related"])
 	list.Rule = W.Divider(list)
 	-- Its rows are its own to the gamepad, not the window's.
 	list.psPadSkip = true
@@ -171,10 +174,13 @@ local function layout()
 	end
 	list.None:Hide()
 	list.Hint:Hide()
+	list.Related:Hide()
 	list.Rule:Hide()
 	if items.none then caption(list.None, string.format(L["No settings match \226\128\156%s\226\128\157."], typed)) end
 	for i, it in ipairs(items) do
 		if it.kind == "suggest" and i == 1 then caption(list.Hint) end
+		-- Over the first related row (a word one letter off), its caption.
+		if it.related and not (items[i - 1] and items[i - 1].related) then caption(list.Related) end
 		if it.kind == "all" and i > 1 then
 			-- A hairline over See all.
 			list.Rule:ClearAllPoints()
@@ -222,9 +228,9 @@ function D.Show(text)
 	for _, r in ipairs(m.rows) do
 		local d, s = r.place, r.setting
 		if d then
-			items[#items + 1] = { kind = d.kind, text = d.text, where = d.where, place = d }
+			items[#items + 1] = { kind = d.kind, text = d.text, where = d.where, place = d, related = r.related }
 		else
-			items[#items + 1] = { kind = "setting", text = s.text, where = s.where, control = s.control }
+			items[#items + 1] = { kind = "setting", text = s.text, where = s.where, control = s.control, related = r.related }
 		end
 	end
 	if m.count > 0 then
@@ -292,12 +298,13 @@ function D.Enter()
 end
 
 -- The rows on screen, in order (tests, the studio): { kind, text (as shown),
--- label (the name or label alone), where, key (a setting's), lit }.
+-- label (the name or label alone), where, key (a setting's), lit, related
+-- (under the Related caption) }.
 function D.Rows()
 	local out = {}
 	if not D.Shown() then return out end
 	for i, it in ipairs(items) do
-		out[i] = { kind = it.kind, text = rows[i].Text:GetText(), label = it.text, where = it.where, key = it.control and it.control.key or nil, lit = i == lit }
+		out[i] = { kind = it.kind, text = rows[i].Text:GetText(), label = it.text, where = it.where, key = it.control and it.control.key or nil, lit = i == lit, related = it.related or nil }
 	end
 	return out
 end

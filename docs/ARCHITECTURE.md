@@ -9846,16 +9846,19 @@ Latin accents dropped, Cyrillic capitals lowered, a few American spellings
 read as the labels' British ones), and each two neighbours are also kept
 joined ("auto loot" gives "autoloot"). A query word matches a word whole,
 as its start, a typo off (optimal string alignment distance 1 for 5-7
-letters, 2 for 8 or more; not against help; a word of 4 letters or fewer
-never matches as a typo: "ping" is not "pins", "loot" not "look") or inside
+letters, 2 for 8 or more; not against help; never for a word of 3 letters
+or fewer, so "lag" is not "flag") or inside
 it (4 bytes or more, so "lag" is not found in "flag"; a query word still
 holding non-ASCII text after folding, such as one Chinese, Korean or
 Cyrillic letter, has no floor). A typo or a match inside a word counts only
 for a query word that no control has whole, as a word's start or through
-its stem or synonyms: "ping" never lists the settings that say "pins",
+its stem or synonyms: "ping" never lists the settings that say
 "shopping" or "sleeping", "tranparency" still finds the opacities, and a
 compound word still finds its parts; a non-ASCII word always keeps its
-inside matches, read as a word's start (Chinese writes no spaces). Filler words
+inside matches, read as a word's start (Chinese writes no spaces). A word
+of 4 ASCII letters that something matches whole or at a word's start keeps
+its words one letter off as **related** words ("ping": pin, pins, ring;
+"loot": look), the last tier, after every other result. Filler words
 only add to a match, the others must each match something. The filler is
 what a question or a request carries, so a player can ask: "how do I hide
 the arrow?", "where is the arrow size", "why does it close quest windows",
@@ -9896,9 +9899,10 @@ ending off ("accepting" accept, "stopping" stop, "repairing" repair,
 "windows" window, "closed" clos), as a whole word or a word's start, as the
 word itself. How each word matches is its **tier**, and a result is as good
 as its worst word (`SCORE.TIER`): (a) the whole word, (b) a word's start,
-(c) a hint word's synonyms, (d) a typo, (e) inside a word. Results go by
+(c) a hint word's synonyms, (d) a typo, (e) inside a word, (f) related. Results go by
 tier first: a lower tier never comes before a higher one, so "ping" lists
-Ping what they target and the two ping key bindings, nothing a letter off.
+Ping what they target and the two ping key bindings before anything a
+letter off.
 Within a tier the scores decide, highest first: the label's whole word 100 and start
 80, the key 75/65, search terms and English label 70/60, section, tab and
 page 50/45, help 40/35, typos 30 to 20, inside a word 12 to 5; each word
@@ -9924,8 +9928,9 @@ its own weight (an on/off word is the toggle's own: "hide the arrow" asks
 for Show arrow, off), and "turn in" is the one word "turnin". Results keep
 their page and tab groups, the best first in each and the group with the
 best match first; a setting on two pages comes once, under the first. Results
-matching only inside a word are left out while any matches better, and the
-count says how many are listed. What
+matching only inside a word are left out while any says the words (whole, a
+word's start or a synonym; beside a typo a compound word's part stays:
+"mari" finds Submarine), and the count says how many are listed. What
 a query word makes of each word is remembered while it is typed on
 (64 words at most). With no match the page says so and offers up to three
 labels nearest the query as links that search for them.
@@ -9951,9 +9956,11 @@ section named as its tab and a section of references, Essentials, left out)
 and the settings are scored alike and listed in one order: by tier, then by
 score, a place named whole adding the 50 a setting named whole gets, a place
 before a setting as good. A place leads only where its own name is the best
-match ("map pins" is the Map pins page first; "ping" names no place). While
+match ("map pins" is the Map pins page first; "ping" names a place only as related). While
 any row matches each word whole or at a word's start, the list shows those
-alone. Each setting is the one that matched (an inline setting or a cog's, on its row,
+alone, then up to three related rows under a "Related" caption ("ping":
+Go to page: Map pins, Tab: Pins, Section: Target pin); the results page
+lists every related result, after the others. Each setting is the one that matched (an inline setting or a cog's, on its row,
 when it matched better than the row's own: "how do I change the colour of
 the arrow" is Arrow colour on the arrow's Size row), once, eight rows in all, each its label over "Page · Tab", the words it matches
 lit (`O.MatchSpans`: the matcher's own test, word by word, a typo or an

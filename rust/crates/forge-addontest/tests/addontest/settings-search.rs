@@ -27,9 +27,13 @@ const ALPHA: &str = "*Alpha|*Opacity|ui.opacity";
 
 // (query, wanted, within, most): each wanted row ("a|b": any of them) is among the dropdown's first `within` rows,
 // and "See all N results" says `most` at most (0: no limit). A row is a setting's key (its label when it has none)
-// or a place, "page:", "tab:" or "section:" and its name; "*" stands for any letters.
+// or a place, "page:", "tab:" or "section:" and its name, "~" before it for a row under "Related" (a 4-letter word's
+// one letter off); "*" stands for any letters. In every dropdown the related rows, three at most, come last under
+// their caption.
 const CORPUS: &[(&str, &[&str], usize, u64)] = &[
-	("ping", &["qol.pingTarget", "Target and ping", "Step button and ping"], 3, 6),
+	("ping", &["qol.pingTarget", "Target and ping", "Step button and ping"], 3, 0),
+	// Then the variations under "Related": the pins (Fitz: "then variations like Pin below").
+	("ping", &["~page:Map pins", "~tab:Pins", "~*"], 6, 0),
 	("pings", &["qol.pingTarget", "Target and ping", "Step button and ping"], 3, 6),
 	("pinging", &["qol.pingTarget", "Target and ping", "Step button and ping"], 3, 6),
 	("ping quest", &["qol.pingTarget"], 1, 0),
@@ -62,6 +66,9 @@ const CORPUS: &[(&str, &[&str], usize, u64)] = &[
 	("auto turn in", &["behavior.autoTurnin"], 1, 0),
 	("turn off sound", &[SOUND], 1, 0),
 	("sound", &[SOUND], 1, 0),
+	// Not the Muted text colour, whose label only starts with the word.
+	("mute", &[SOUND], 1, 0),
+	("mute sounds", &[SOUND], 1, 0),
 	("minimap icon", &["maps.minimapButtonIcon"], 1, 0),
 	("minimap button", &["maps.minimapButton"], 1, 0),
 	("hide minimap button", &["maps.minimapButton"], 1, 0),
@@ -80,8 +87,9 @@ const CORPUS: &[(&str, &[&str], usize, u64)] = &[
 	("border", &["ui.borderSize|guideWindow.border"], 1, 0),
 	("reduce motion", &["ui.reduceMotion"], 1, 0),
 	("animations", &["ui.animSpeed|ui.reduceMotion"], 1, 0),
-	("skip grey", &["behavior.skipGrey"], 1, 3),
-	("skip gray", &["behavior.skipGrey"], 1, 3),
+	// "ship" and "skin" for "skip" only under Related, after the settings that say the words.
+	("skip grey", &["behavior.skipGrey"], 1, 0),
+	("skip gray", &["behavior.skipGrey"], 1, 0),
 	("target button", &["qol.targetButton"], 1, 0),
 	("target list", &["qol.targetListStyle|qol.targetRows|buttons.listUp|qol.targetButton"], 1, 0),
 	("while you're here", &["behavior.whileHere"], 1, 0),
@@ -136,7 +144,7 @@ const LOCALES: &[(&str, &str, &str, usize)] = &[
 ];
 
 // The dropdown's rows for each query (as ids, see CORPUS) and its "See all" count.
-fn dropdown(before: &str, queries: &[&str]) -> Vec<(Vec<String>, u64)> {
+fn dropdown(before: &str, queries: &[&str]) -> Vec<(Vec<String>, u64, bool)> {
 	let list: Vec<String> = queries.iter().map(|q| format!("{q:?}")).collect();
 	let out = emitted(&RunAddon {
 		stubs: vec!["stub_ui.lua"],
@@ -154,11 +162,13 @@ for i, q in ipairs({{ {} }}) do
 	box:SetFocus(); box:SetText(q); stub.RunScript(box, "OnTextChanged", true)
 	local rows, count = {{}}, 0
 	for _, r in ipairs(O.Dropdown.Rows()) do
-		if r.kind == "setting" then rows[#rows + 1] = r.key or r.label
+		local mark = r.related and "~" or ""
+		if r.kind == "setting" then rows[#rows + 1] = mark .. (r.key or r.label)
 		elseif r.kind == "all" then count = tonumber(r.text:match("%d+")) or 0
-		else rows[#rows + 1] = r.kind .. ":" .. r.label end
+		else rows[#rows + 1] = mark .. r.kind .. ":" .. r.label end
 	end
-	out[i] = {{ rows = rows, count = count }}
+	local caption = PolestarOptionsMatches.Related
+	out[i] = {{ rows = rows, count = count, caption = caption:IsShown() and caption:GetText() == "Related" }}
 end
 emit(out)"#,
 			list.join(", ")
@@ -174,7 +184,7 @@ emit(out)"#,
 				Value::Array(a) => a.iter().map(|r| r.as_str().unwrap().to_string()).collect(),
 				_ => vec![],
 			};
-			(rows, q["count"].as_u64().unwrap())
+			(rows, q["count"].as_u64().unwrap(), q["caption"] == true)
 		})
 		.collect()
 }
@@ -185,7 +195,12 @@ fn answers(want: &str, row: &str) -> bool {
 }
 
 // Why a query's dropdown misses, or None.
-fn miss(query: &str, wanted: &[&str], within: usize, most: u64, rows: &[String], count: u64) -> Option<String> {
+fn miss(query: &str, wanted: &[&str], within: usize, most: u64, (rows, count, caption): &(Vec<String>, u64, bool)) -> Option<String> {
+	let count = *count;
+	let related = rows.iter().filter(|r| r.starts_with('~')).count();
+	if related > 3 || rows.iter().skip_while(|r| !r.starts_with('~')).any(|r| !r.starts_with('~')) || *caption != (related > 0) {
+		return Some(format!("{query:?}: the related rows, three at most, come last under their caption; got {rows:?}, caption {caption}"));
+	}
 	let top: Vec<&String> = rows.iter().take(within).collect();
 	let mut used = vec![false; top.len()];
 	let mut lacking = vec![];
@@ -207,7 +222,7 @@ fn miss(query: &str, wanted: &[&str], within: usize, most: u64, rows: &[String],
 fn players_queries_lead_with_the_settings_and_places_they_ask_for() {
 	let queries: Vec<&str> = CORPUS.iter().map(|c| c.0).collect();
 	let got = dropdown("", &queries);
-	let wrong: Vec<String> = CORPUS.iter().zip(&got).filter_map(|((q, w, within, most), (rows, count))| miss(q, w, *within, *most, rows, *count)).collect();
+	let wrong: Vec<String> = CORPUS.iter().zip(&got).filter_map(|((q, w, within, most), out)| miss(q, w, *within, *most, out)).collect();
 	eprintln!("settings search corpus: {}/{} queries as wanted", CORPUS.len() - wrong.len(), CORPUS.len());
 	assert!(wrong.is_empty(), "{} of {} queries:\n{}", wrong.len(), CORPUS.len(), wrong.join("\n"));
 }
@@ -217,7 +232,7 @@ fn players_queries_on_a_translated_client_lead_with_the_setting() {
 	let mut wrong = vec![];
 	for (locale, q, want, within) in LOCALES {
 		let got = dropdown(&format!("function GetLocale() return \"{locale}\" end\n{}", shipped_strings(locale)), &[q]);
-		if let Some(m) = miss(q, &[want], *within, 0, &got[0].0, got[0].1) {
+		if let Some(m) = miss(q, &[want], *within, 0, &got[0]) {
 			wrong.push(format!("{locale} {m}"));
 		}
 	}

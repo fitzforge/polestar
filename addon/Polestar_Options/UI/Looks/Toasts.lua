@@ -482,7 +482,7 @@ register({ tab = TRANSPORT, section = L["Transport alert"], preview = function(v
 			help = L["How long the banner stays once the boat, zeppelin or tram is in. Click it to dismiss it sooner."],
 			search = "duration, how long, seconds, time on screen, linger, stays, banner" },
 		H({ kind = "toggle", key = "nav.alertSound", label = L["Sound"],
-			search = "sound, audio, bell, horn, play the transport's sound",
+			search = "sound, audio, bell, horn, play the transport's sound, mute, mute sounds, silence",
 			help = L["The ship's bell, the zeppelin's horn or the tram, on the Master channel so you hear it with the game in the background."] }),
 		H({ kind = "toggle", key = "nav.alertFlash", label = L["Flash taskbar"],
 			search = "flash, taskbar, background, alt tab, flash the taskbar icon",
@@ -515,7 +515,7 @@ for _, c in ipairs({
 		search = "note, only you see this, text, line, hint, class quest card" },
 	{ kind = "toggle", key = "ui.classCardSound", label = L["Chime"],
 		disabled = function() return not (UI.ClassCard and UI.ClassCard.GameSoundOn()) end,
-		search = "sound, chime, audio, class quest, heads up",
+		search = "sound, chime, audio, class quest, heads up, mute, mute sounds, silence",
 		help = L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] },
 }) do card[#card + 1] = c end
 register({ tab = CARD, section = L["Card"], preview = function(view) return TS.Preview(view, "classcard") end, controls = card })
