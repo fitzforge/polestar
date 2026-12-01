@@ -36,7 +36,13 @@ if [ "${1:-}" = --list ]; then
 fi
 
 unset POLESTAR_TIMING_BUDGETS
-# shellcheck disable=SC2046
-(cd rust && cargo test --profile quick --locked -p forge-addontest --test addontest -- --test-threads 1 $(filters))
+# Both parts run, whichever fails: a failure fails the script at the end.
+status=0
+# The filters are read here, at the top: inside `cd rust` their paths would find no file, and no filter runs every test.
+FILTERS=$(filters)
+[ -n "$FILTERS" ] || { echo "timing-budgets: no forge-addontest test found" >&2; exit 1; }
 # shellcheck disable=SC2086
-node --test --test-concurrency=1 $NODE
+(cd rust && cargo test --profile quick --locked -p forge-addontest --test addontest -- --test-threads 1 $FILTERS) || status=1
+# shellcheck disable=SC2086
+node --test --test-concurrency=1 $NODE || status=1
+exit "$status"

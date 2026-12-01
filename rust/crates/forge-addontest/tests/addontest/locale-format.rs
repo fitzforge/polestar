@@ -128,3 +128,34 @@ emit({ XP.Summary({ level = 23, percent = 45.2, rate = 12300, timeToLevel = 65, 
 	assert_eq!(out[0], "Level 23 45,2% · 12,3k XP/h · 1m to level · 1 kill", "{out}");
 	assert_eq!(out[1], "Level 23 45,2% · 12,3k XP/h · 1m to level · 2 kills", "{out}");
 }
+
+// Money as the game draws it (GetMoneyString): the coin icons while its colorblind mode is off, the letters while
+// it is on (ENABLE_COLORBLIND_MODE, else the colorblindMode CVar before the UI sets the global), asked at each call
+// so a change shows at the next redraw. The guide window's amounts (MoneyText) and the vendor's (QoL.Money) alike.
+#[test]
+fn amounts_draw_the_coin_icons_unless_the_games_colorblind_mode_is_on() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: "GOLD_AMOUNT_SYMBOL, SILVER_AMOUNT_SYMBOL, COPPER_AMOUNT_SYMBOL = \"o\", \"p\", \"c\"\n".into(),
+		addons: vec![Addon::name("Polestar")],
+		login: true,
+		script: r#"local P = Polestar
+local function both() return { P.MoneyText(10203), P.QoL.Money(10203), P.MoneyText(0) } end
+local out = {}
+ENABLE_COLORBLIND_MODE = "0"; out[1] = both()
+ENABLE_COLORBLIND_MODE = "1"; out[2] = both()
+ENABLE_COLORBLIND_MODE = nil
+stub.cvars.colorblindMode = "0"; out[3] = both()
+stub.cvars.colorblindMode = "1"; out[4] = both()
+stub.cvars.colorblindMode = nil; out[5] = both()
+emit(out)"#
+			.into(),
+		..Default::default()
+	})
+	.remove(0);
+	let (g, s, c) = ("|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t", "|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t", "|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t");
+	let icons = json!([format!("1{g} 2{s} 3{c}"), format!("1{g} 2{s} 3{c}"), format!("0{c}")]);
+	let letters = json!(["1o 2p 3c", "1o 2p 3c", "0c"]);
+	// A client that tells neither keeps the letters.
+	assert_eq!(out, json!([icons, letters, icons, letters, letters]));
+}
