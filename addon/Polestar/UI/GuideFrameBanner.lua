@@ -938,7 +938,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			local advice = E and E.TrainingAdvice and E.TrainingAdvice() or {}
 			local t, nav2 = not advice.guide and (advice.trainer or n.trainer) or nil, ns.Nav
 			if t and t.map and t.x and nav2 and nav2.SetTarget then
-				nav2.StartTrip(nav2.SetTarget(t.map, t.x, t.y, t.npcName or L["Class trainer"], t.f, "trainer", t.z), nil, L["Class trainer"])
+				nav2.StartTrip(nav2.SetTarget(t.map, t.x, t.y, t.npcName or L["Class trainer"], t.f, "trainer", t.z), nil, L["Class trainer"], nil,
+					t.npcName and { name = t.npcName, id = t.npc } or nil)
 			end
 		elseif kind == "riding" then
 			notices.riding = nil
@@ -952,7 +953,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			else
 				local t, nav2 = n.trainer, ns.Nav
 				if t and t.map and t.x and nav2 and nav2.SetTarget then
-					nav2.StartTrip(nav2.SetTarget(t.map, t.x, t.y, t.npcName or L["Riding trainer"], t.f, "trainer"), nil, L["Riding trainer"])
+					nav2.StartTrip(nav2.SetTarget(t.map, t.x, t.y, t.npcName or L["Riding trainer"], t.f, "trainer"), nil, L["Riding trainer"], nil,
+						t.npcName and { name = t.npcName, id = t.npc } or nil)
 				end
 			end
 			local R = ns.QoL and ns.QoL.Riding

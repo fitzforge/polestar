@@ -55,7 +55,8 @@ local waiting = {} -- kind -> notice
 function SC.ShowTrainer(t)
 	local N = ns.Nav
 	if not (t and t.map and t.x and N and N.SetTarget) then return false end
-	N.StartTrip(N.SetTarget(t.map, t.x, t.y, t.npcName or L["Class trainer"], t.f, "trainer", t.z), nil, L["Class trainer"])
+	N.StartTrip(N.SetTarget(t.map, t.x, t.y, t.npcName or L["Class trainer"], t.f, "trainer", t.z), nil, L["Class trainer"], nil,
+		t.npcName and { name = t.npcName, id = t.npc } or nil)
 	CT().Hide()
 	return true
 end
