@@ -537,6 +537,30 @@ fn event_use(public: &V, quest_id: f64) -> Option<(f64, [f64; 3])> {
 	})
 }
 
+/// The items a quest's work needs in the bags that no objective names (#4351: Fire Plume Forged's 2 Thorium Bars,
+/// which the Skeleton Key Mold uses up at the lava lake): data/mechanics-public.json's `collect` steps with no
+/// `target`, each with an `item` (an id, or { id, name }) and a `count`, in step order -> [[item, count], ...]. A
+/// gather with a target is where something is had (event_use's crystals from the rifts), not one of these; an item
+/// an objective already names is left out.
+fn public_needs(public: &V, quest_id: f64, objectives: &[V]) -> Vec<[f64; 2]> {
+	let mut steps = mechanics_entry(public, quest_id).get("steps").items();
+	steps.sort_by(|a, b| ord(a.get("n").num() - b.get("n").num()));
+	let named = |item: f64| objectives.iter().any(|o| o.get("type").as_str() == Some("item") && int(&o.get("id")) == Some(item));
+	let mut out: Vec<[f64; 2]> = Vec::new();
+	for st in steps {
+		if st.get("action").as_str() != Some("collect") || st.get("target").truthy() {
+			continue;
+		}
+		let it = st.get("item");
+		let Some(item) = whole_id(&it).or_else(|| whole_id(&it.get("id"))) else { continue };
+		let Some(count) = whole_id(&st.get("count")) else { continue };
+		if !named(item) && !out.iter().any(|n| n[0] == item) {
+			out.push([item, count]);
+		}
+	}
+	out
+}
+
 fn drives_use_on_mob(e: &V) -> bool {
 	e.get("kinds").items().iter().any(|k| k.get("kind").as_str() == Some("use-item-on-mob") && matches!(k.get("confidence").as_str(), Some("high" | "medium")))
 }
@@ -2362,6 +2386,25 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			if let Some(how) = public_how(&inputs.mechanics_public, idf) {
 				o.set("how", how);
 			}
+			// What its work needs in the bags that no objective names (#4351: Fire Plume Forged's 2 Thorium Bars), for
+			// Lookup's quest steps: [{ item, count }].
+			let needs = public_needs(&inputs.mechanics_public, idf, &q.get("objectives").items());
+			if !needs.is_empty() {
+				o.set(
+					"needs",
+					V::from(
+						needs
+							.iter()
+							.map(|[item, count]| {
+								let n = Obj::new();
+								n.set("item", *item);
+								n.set("count", *count);
+								V::Obj(n)
+							})
+							.collect::<Vec<_>>(),
+					),
+				);
+			}
 			if public_timed(&inputs.mechanics_public, idf) {
 				o.set("timed", true);
 			}
@@ -2915,6 +2958,32 @@ mod tests {
 			assert_eq!([r.get("item").num(), r.get("count").num(), r.get("npc").num()], [255667.0, 4.0, 264149.0], "four Coalesced Mana Crystals from the rifts");
 		}
 		assert!(o.at(0).get("useItem").is_nullish() && o.at(0).get("reagent").is_nullish(), "the Sieve is only collected");
+	}
+
+	// #4351 (Aireil): Fire Plume Forged's 2 Thorium Bars, which the Skeleton Key Mold uses up at the lava lake, were
+	// only in the step's tip, so a player who read it in Un'Goro had to go back for them. The shipped public mechanics'
+	// gather step with no target gives both sides' quests what their work needs; Powering the Pylons' gather from the
+	// rifts (a target) is no such need, and an item an objective names is never one.
+	#[test]
+	fn fire_plume_forged_needs_two_thorium_bars_from_the_shipped_public_mechanics_4351() {
+		let public = include_str!("../../../../../data/mechanics-public.json");
+		let quests = r#"{
+			"5801": { "id": 5801, "title": "Fire Plume Forged", "objectives": [{ "type": "item", "id": 14645, "count": 1, "text": "Unfinished Skeleton Key" }] },
+			"5802": { "id": 5802, "title": "Fire Plume Forged", "objectives": [{ "type": "item", "id": 14645, "count": 1, "text": "Unfinished Skeleton Key" }] },
+			"96018": { "id": 96018, "title": "Powering the Pylons", "objectives": [{ "type": "event", "count": 1, "text": "Western pylon repaired" }] }
+		}"#;
+		let mut i = inputs(quests, public);
+		i.mechanics_public = parse_json(public).unwrap();
+		let codex = merge_codex(&i);
+		for id in ["5801", "5802"] {
+			let n = codex.quests.get(id).get("needs");
+			assert_eq!(n.items().len(), 1, "{id}: {n:?}");
+			assert_eq!([n.at(0).get("item").num(), n.at(0).get("count").num()], [12359.0, 2.0], "{id}: two Thorium Bars");
+		}
+		assert!(codex.quests.get("96018").get("needs").is_nullish(), "a gather from an NPC is no need");
+		let mut i = inputs(r#"{ "10": { "id": 10, "title": "Asks for it", "objectives": [{ "type": "item", "id": 40, "count": 2 }] } }"#, "{}");
+		i.mechanics_public = parse_json(r#"{ "quests": { "10": { "steps": [{ "n": 1, "action": "collect", "item": 40, "count": 2, "fact": "x" }] } } }"#).unwrap();
+		assert!(merge_codex(&i).quests.get("10").get("needs").is_nullish(), "an item an objective names is its objective's");
 	}
 
 	// #4046 (Soffish): Get the Scoop's "Plucky" Johnson is a chicken until a /beckon turns him human, and Lookup's

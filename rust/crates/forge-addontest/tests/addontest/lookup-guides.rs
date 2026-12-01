@@ -160,6 +160,17 @@ fn ctx() -> Ctx {
 			{ "type": "event", "count": 1, "text": "Western pylon repaired", "map": home, "x": 40, "y": 40, "f": "e", "useItem": 8024, "reagent": reagent },
 			{ "type": "event", "count": 1, "text": "Eastern pylon repaired", "map": home, "x": 70, "y": 30, "f": "e", "useItem": 8024, "reagent": reagent }
 		], "pre": [], "preAny": [], "zone": home, "rewards": [], "choices": [] });
+	// #4351: Fire Plume Forged with what the Codex reads from our public mechanics: the mold forges the key (an item
+	// objective, from the Sieve Keeper here) and uses up two bars on the way, which no objective names (`needs`).
+	for (id, name) in [(8025, "Forge Bar"), (8026, "Unfinished Key")] {
+		codex["items"][id.to_string().as_str()] = json!({ "id": id, "name": name, "quality": 1, "kind": "item", "spell": null, "reqLevel": null, "sources": [] });
+	}
+	codex["items"]["8026"]["sources"] = json!([{ "type": "drop", "npc": 5018, "chance": 100 }]);
+	codex["quests"]["7016"] = json!({ "id": 7016, "title": "Forged at the Lake", "level": 18, "minLevel": 15, "faction": "A", "races": null, "classes": null,
+		"start": { "npc": [5008], "object": [], "item": [] }, "end": { "npc": [5008], "object": [] },
+		"objectives": [{ "type": "item", "id": 8026, "count": 1, "text": "Unfinished Key" }],
+		"needs": [{ "item": 8025, "count": 2 }],
+		"pre": [], "preAny": [], "zone": home, "rewards": [], "choices": [] });
 	let mut frames: Vec<(i64, Value)> = codex["frames"].as_object().unwrap().iter().map(|(k, f)| (k.parse::<i64>().unwrap(), f.clone())).collect();
 	frames.sort_by_key(|(id, _)| *id);
 	let maps = frames
@@ -538,6 +549,59 @@ fn each_pylon_gathers_the_crystals_its_repair_spends_then_uses_the_parts_in_the_
 		"a gather of four crystals from the rifts before each pylon's use"
 	);
 	assert_eq!(got["trail"], json!([2, 3, 4, 5, 6]), "Sieve, crystals, western pylon, crystals again, eastern pylon: {}", got["trail"]);
+}
+
+// #4351 (Aireil, The Key to Scholomance): Fire Plume Forged's 2 Thorium Bars were only in the step's tip, so a player
+// who read it at the lava lake had to go back for them. What the Codex says the work needs is a line of its own
+// right after the accept, before the key: the arrow waits there until the bags hold both, and the line stays done
+// once the mold has used them up and the quest is ready to hand in, also in a guide opened only then.
+#[test]
+fn what_a_quest_s_work_needs_is_a_line_of_its_own_before_the_trip_and_stays_done_once_used_up_4351() {
+	let c = ctx();
+	let script = r#"stub.login()
+		local E, w = Polestar.Engine, stub.world
+		local id = Polestar.Lookup.Guide("quest", 7016)
+		local step = Polestar.Guides.Get(id).steps[1]
+		local goals = {}
+		for _, g in ipairs(step.goals) do
+			goals[#goals + 1] = table.concat({ g.t, tostring(g.item or ""), tostring(g.count or ""), tostring(g.oi or ""), tostring(g.needFor or "") }, " ")
+		end
+		local function now()
+			local v = E.GetStepView(1)
+			return { v.current or false, v.goals[2].status, (v.goals[2].text or "") .. " " .. tostring(v.goals[2].detail) }
+		end
+		local trail = {}
+		@PLAY@
+		emit({ goals = goals, trail = trail })"#;
+	let run = |before: &str, play: &str| {
+		emitted(&RunAddon {
+			stubs: vec!["stub_world.lua"],
+			before: world(&c, &format!("w.level = 20\nw.moveTo({}, 50, 52)\n{before}", c.home)),
+			addons: vec!["Polestar".into()],
+			script: script.replace("@PLAY@", play),
+			..Default::default()
+		})
+		.remove(0)
+	};
+	let got = run(
+		"",
+		r#"w.accept(7016, { { text = "Unfinished Key: 0/1", required = 1 } }); stub.advance(0.6)
+		trail[#trail + 1] = now()
+		w.addItem(8025, 2); stub.advance(0.6)
+		trail[#trail + 1] = now()
+		w.removeItem(8025); w.addItem(8026, 1); w.progress(7016, 1, 1); stub.advance(0.6)
+		trail[#trail + 1] = now()"#,
+	);
+	assert_eq!(got["goals"], json!(["accept    ", "collect 8025 2  7016", "collect 8026 1 1 ", "turnin    "]), "the bars right after the accept, before the key");
+	let t = &got["trail"];
+	assert_eq!(t[0][0], json!(2), "the bars first: {t}");
+	assert_eq!(t[0][1], json!("active"), "{t}");
+	assert!(t[0][2].as_str().is_some_and(|s| s.contains("Forge Bar") && s.contains("Forged at the Lake")), "the bars, for the quest: {t}");
+	assert_eq!([&t[1][0], &t[1][1]], [&json!(3), &json!("done")], "then the key: {t}");
+	assert_eq!([&t[2][0], &t[2][1]], [&json!(4), &json!("done")], "the bars stay done once the key is had and they are used up: {t}");
+	let ready = run(r#"w.onQuest(7016, { { text = "Unfinished Key: 1/1", required = 1, fulfilled = 1 } })"#, "stub.advance(0.6)\ntrail[#trail + 1] = now()");
+	assert_eq!(ready["goals"], got["goals"], "the same lines for a quest already in the log");
+	assert_eq!(ready["trail"][0][1], json!("done"), "opened with the quest ready, no bars in the bags: {}", ready["trail"]);
 }
 
 // #2505 (kaigltv, Hot Wolf Ribs): every recipe went to the profession trainer, though most are taught by a recipe

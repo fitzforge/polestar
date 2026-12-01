@@ -35,7 +35,10 @@
 --       object's work among hostile elites, as the Codex build marks it
 --       (Berard's Bookshelf in Pyrewood Village, #1778). A kill the
 --       Codex marks with `useItem` (an item used on that NPC) is a use of
---       that item, at the NPC's spawns; a tame stays a tame (#2468)
+--       that item, at the NPC's spawns; a tame stays a tame (#2468). What
+--       the work needs in the bags that no objective names (the Codex's
+--       `needs`) is a collect of its own right after the accept, with
+--       `needFor` (#4351: Fire Plume Forged's 2 Thorium Bars)
 --       opts.needed: the guide is there to get the quest done (Dungeons'
 --       attunement guides), so an accept or turn-in at an NPC only the dead
 --       see stays to do (Lookup.GhostOnly)
@@ -735,6 +738,23 @@ local function questStep(q, from, isTarget, opts)
 	local talks = {} -- the NPCs of talk objectives, for the step's note
 	local made = {} -- the lines for items made by a profession, for the step's note
 	local summons = {} -- the lines for targets an item calls up (#2326), for the step's note
+	-- What the quest's work needs in the bags that no objective names (the
+	-- Codex's `needs`, our public mechanics: #4351, Fire Plume Forged's 2
+	-- Thorium Bars, which the Skeleton Key Mold uses up at the lava lake),
+	-- each a line of its own right after the accept, so it is had before the
+	-- trip: at its best source when one is placed, else how it is had in the
+	-- step's note. `needFor` tells the Engine the quest it is for: done once
+	-- that quest is ready to hand in, whatever the bags hold after the work
+	-- used it up.
+	for _, need in ipairs(type(q.needs) == "table" and q.needs or {}) do
+		if type(need.item) == "number" then
+			local name = (C.Name("item", need.item)) or itemName(need.item)
+			local s, _, spawns, dropper = itemSpot(need.item, here, nil, direct)
+			if not s then made[#made + 1] = madeLine(need.item, name) end
+			goals[#goals + 1] = spawnSpots(at(itemFrom({ t = "collect", item = need.item, itemName = name, count = need.count or 1,
+				needFor = q.id, group = eliteGroup(dropper) }, need.item), s), spawns)
+		end
+	end
 	for oi, o in ipairs(q.objectives or {}) do
 		local count = o.count or 1
 		if o.type == "kill" and o.id then
