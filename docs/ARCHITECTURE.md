@@ -3599,15 +3599,20 @@ and both of its values start on `"ask"`.
   whole); `GUIDE_END` fires after the evaluation and the guide-end window
   (`UI/GuideEnd.lua`, frame `PolestarGuideEnd`) says "You've completed
   <guide>" or "You've reached the end of <guide>" with the open steps left,
-  and names the next guide; it is a summary, its one button (Close, or Back
-  to step N) keeps the guide. For `GUIDE_STEPS_LEFT` the same window says
+  and names the next guide, with where the character stands against its
+  levels under it (`GE.Standing`: "Level 40.9: right on time" from a level
+  under its start through its top level, "N levels ahead" past that, "N
+  levels behind: …" further under); its footer offers Start <next guide>
+  (`StartNext`, #4836) as the main action when there is one, beside Close (or
+  Back to step N), which keeps the guide; a route choice or the route's end
+  keeps the one button. For `GUIDE_STEPS_LEFT` the same window says
   "2 steps left in <guide>" and what follows once they are done or skipped
   (the next guide, a route choice, or the guide's end), with Back to step N
-  (the guide's tab at its live step), no next guide shown, no quest lists
-  and no chime; it closes once the live step moves on. The guide window owns
-  the next guide's button: while steps are open its banner offers the next
-  guide (`GF.EndOffer`) until dismissed, and a finished guide's completed
-  state offers it.
+  (the guide's tab at its live step), no next guide shown or started, no
+  quest lists and no chime; it closes once the live step moves on. The guide
+  window offers the next guide too, for a player who closed this one: while
+  steps are open its banner (`GF.EndOffer`) until dismissed, and a finished
+  guide's completed state.
 - **Continue:** the hand-off at completion as under "At completion", and
   `GUIDE_CONTINUED(fromId, toId, carried)`: the guide window's banner reads
   "Durotar complete — continuing with The Barrens" for 20 seconds (chat while
