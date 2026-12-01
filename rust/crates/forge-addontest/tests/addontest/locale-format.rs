@@ -153,11 +153,7 @@ emit(out)"#
 		..Default::default()
 	})
 	.remove(0);
-	let (g, s, c) = (
-		"|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t",
-		"|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t",
-		"|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t",
-	);
+	let (g, s, c) = ("|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t", "|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t", "|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t");
 	let icons = json!([format!("1{g} 2{s} 3{c}"), format!("1{g} 2{s} 3{c}"), format!("0{c}")]);
 	let letters = json!(["1o 2p 3c", "1o 2p 3c", "0c"]);
 	// A client that tells neither keeps the letters.
