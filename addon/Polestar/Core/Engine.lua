@@ -5127,7 +5127,9 @@ function Own.sectionOf(s)
 end
 
 -- Whether step s is under a section the player's skill has passed. A paired gathering step (Own.areaMates: its
--- section is one of its two skills') is done by its own skill goals: the other skill may still be short.
+-- section is one of its two skills') is done by its own skill goals: the other skill may still be short. So is a
+-- step raising another skill than its section's (a crafting guide's paired gathering: Herbalism + Alchemy's "Gather
+-- … until Herbalism 150" under an Alchemy section): Alchemy past the section says nothing of Herbalism (#4938).
 function Own.sectionPassed(s)
 	local sec = Own.sectionOf(s)
 	if not sec then return false end
@@ -5136,6 +5138,9 @@ function Own.sectionPassed(s)
 	for g, goal in ipairs(guide.steps[s].goals) do
 		if goal.t == "train" and isProfessionTrain(goal) and goalApplies(goal) and not goalDone(s, g, goal) then return false end
 		if goal.t == "skill" and goal.candidates and Own.areaMates(goal) then return false end
+		if goal.t == "skill" and not (goal.skillLine and sec.skillLine and goal.skillLine == sec.skillLine or goal.skill == sec.skill) then
+			return false
+		end
 	end
 	return true
 end
