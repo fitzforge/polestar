@@ -20277,7 +20277,8 @@ test("forever/horde/50-60/05-eastern-plaguelands.guide: Scarylucky's report: A F
 // are 40-41), but their hand-ins had no gate: under 39 the guide sent the player to Mok'thardin at Grom'gol with the
 // sinew at 0/1, and Shaky's hand-in held the whole Booty Bay stop at 0/5. Both hand-ins show from 39, Shaky's on a step
 // of its own at the docks, and Return to MacKinley's hand-in on one for whoever has the quest, so under 39 the stop's
-// other goals go on and the two quests are carried.
+// other goals go on and the two quests are carried. Such a player has no Voodoo Dues (609) either, so 40-50/02's pirate
+// ghosts and its hand-in are only for whoever has it, and Zanzil's camps have a step of their own for the others.
 test("forever/horde/40-50/01-stranglethorn-vale.guide: Mok'thardin's and Shaky's hand-ins wait for level 39, as the gorilla steps do (#4850's sweep)", { skip }, () => {
 	const guide = 'forever/horde/40-50/01-stranglethorn-vale.guide';
 	const list = goals(guide);
@@ -20305,6 +20306,10 @@ test("forever/horde/40-50/01-stranglethorn-vale.guide: Mok'thardin's and Shaky's
 	assert.deepEqual(run(38), { mok: false, shaky: false, mac: false, bay: true, held: {} }, 'at 38 with both quests unfinished: no hand-in, and nothing of their chain holds the Booty Bay stop');
 	const at39 = run(39);
 	assert.deepEqual([at39.mok, at39.shaky], [true, true], 'at 39: both hand-ins');
+	const fer = goals('forever/horde/40-50/02-feralas.guide');
+	for (const { goal, step, s } of fer.filter(({ goal: g }) => g.quest === 609 && (g.t === 'collect' || g.t === 'turnin'))) assert.ok(holdsQuest(step, 609), `40-50/02 step ${s}: ${goal.t} for 609 only with it in the log`);
+	const zanzil = fer.filter(({ goal }) => goal.t === 'collect' && goal.quest === 621);
+	assert.ok(zanzil.some(({ step }) => !holdsQuest(step, 609)), "40-50/02: Zanzil's camps for a player without 609 too");
 });
 
 // #4583 (king_iix, 0.4.3.1): Riverglades sent a player to Neza Bloodsnout to hand in WANTED: Scoutmaster Vargas (95882)

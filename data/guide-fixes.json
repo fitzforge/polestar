@@ -16830,6 +16830,28 @@
 			"issue": 4850
 		},
 		{
+			"id": "4850-sweep-voodoo-dues-ghosts-only-with-609",
+			"faction": "Horde",
+			"at": { "quest": 609, "goal": "objective", "objective": 1, "guide": "forever/horde/40-50/02-feralas" },
+			"when": "onquest 609",
+			"note": "#4850's sweep: under level 39, 40-50/01 carries Scaring Shaky (606), so Return to MacKinley (607) and Voodoo Dues (609) are never taken. The pirate ghosts' step here (their items drop only with 609 in the log) is for players who have it; a step of Zanzil's camps alone, `when !onquest 609` (in the seed), keeps Zanzil's Secret (621) for the others.",
+			"source": [
+				{ "kind": "questie", "ref": "quests.json 609 pre 607, 607 pre 606; items 3924, 3925 and 3926 are quest drops of 609" }
+			],
+			"issue": 4850
+		},
+		{
+			"id": "4850-sweep-voodoo-dues-hand-in-only-with-609",
+			"faction": "Horde",
+			"at": { "quest": 609, "goal": "turnin", "guide": "forever/horde/40-50/02-feralas" },
+			"when": "onquest 609",
+			"note": "#4850's sweep: Voodoo Dues' hand-in to MacKinley is a step of its own after the Booty Bay stop (in the seed), for players who have it; see 4850-sweep-voodoo-dues-ghosts-only-with-609.",
+			"source": [
+				{ "kind": "questie", "ref": "quests.json 609 pre 607, 607 pre 606" }
+			],
+			"issue": 4850
+		},
+		{
 			"id": "horde-dustwallow-mojache-only-with-muisek",
 			"faction": "Horde",
 			"at": {

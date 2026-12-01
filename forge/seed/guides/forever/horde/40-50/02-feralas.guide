@@ -125,12 +125,20 @@ step Ironjaw Basilisks
   collect 3911 quest 589              -- Below ground
 
 step Pirate ghosts and Zanzil's camps
+  when onquest 609
   zone Stranglethorn Vale
   tip On south-west to the jungle north-east of Mistvale: the three ghostly pirates haunt it beside Zanzil's camps. Maury and Jon-Jon stand together, Chucky further east. Every one of Zanzil's followers can carry the mixture.
   tip Careful: the Zanzil Witch Doctors (44) cast and the camps are packed: pull from the edge, one at a time. Zanzil the Outcast (46) himself stands in the southern camp around 39.6,58.6, a few steps from Chucky's ghost: pull Chucky out to the north or east before you fight him.
   collect 3926 quest 609.3
   collect 3924 quest 609.1
   collect 3925 quest 609.2
+  collect 4016 quest 621.1
+
+step Zanzil's camps
+  when !onquest 609
+  zone Stranglethorn Vale
+  tip On south-west to Zanzil's camps in the jungle north-east of Mistvale. Every one of Zanzil's followers can carry the mixture.
+  tip Careful: the Zanzil Witch Doctors (44) cast and the camps are packed: pull from the edge, one at a time. Zanzil the Outcast (46) himself stands in the southern camp around 39.6,58.6.
   collect 4016 quest 621.1
 
 step Witch Doctor Unbagwa
@@ -192,6 +200,10 @@ step Booty Bay
   zone Stranglethorn Vale
   tip In Booty Bay: Privateer Bloads on the docks, Crank Fizzlebub inside the inn, MacKinley, Kebok and Krazek upstairs.
   turnin 621                          -- Crank Fizzlebub, inside
+
+step "Sea Wolf" MacKinley
+  when onquest 609
+  zone Stranglethorn Vale
   turnin 609                          -- "Sea Wolf" MacKinley, on the top floor
 
 step Fin Fizracket
