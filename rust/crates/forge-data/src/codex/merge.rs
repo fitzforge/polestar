@@ -2941,11 +2941,14 @@ mod tests {
 			{ "type": "event", "count": 1, "text": "Woodwyrd extinguished", "map": 2652, "x": 69, "y": 70.6 }
 		] }, "88010": { "id": 88010, "title": "Two Draughts", "objectives": [{ "type": "event", "count": 1, "text": "Patient soothed" }] } }"#;
 		let mut i = inputs(quests, public);
-		let mut mechanics = parse_json(public).unwrap();
-		let two = parse_json(r#"{ "steps": [
+		let mechanics = parse_json(public).unwrap();
+		let two = parse_json(
+			r#"{ "steps": [
 			{ "n": 1, "action": "use-item", "target": { "type": "npc", "id": 88011 }, "item": 88012 },
 			{ "n": 2, "action": "use-item", "target": { "type": "npc", "id": 88011 }, "item": { "id": 88013 } }
-		] }"#).unwrap();
+		] }"#,
+		)
+		.unwrap();
 		mechanics.get("quests").as_obj().unwrap().set("88010", two);
 		i.mechanics_public = mechanics;
 		let codex = merge_codex(&i);

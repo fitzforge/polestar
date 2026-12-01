@@ -354,10 +354,11 @@ end
 -- "Woodwyrd extinguished" in Shen'dralas, after Maraudon gave the vial), as
 -- points with the line's `oi` (an event's: kind "event", its text as the
 -- name, and the Codex's `useItem`, the item it is done with: the Vial of
--- Earth Song Water on Woodwyrd, #4377); nil when a line is anything else (a kill, an item, an unplaced
--- event, one the Codex does not know) or none is open. The client's lines
--- decide which are open (each read as linesOf binds it to its objective);
--- without them, every line of the Codex quest is.
+-- Earth Song Water on Woodwyrd, #4377); nil when a line is anything else (a
+-- kill, an item, an unplaced event, one the Codex does not know) or none is
+-- open. The client's lines decide which are open (each read as linesOf
+-- binds it to its objective); without them, every line of the Codex quest
+-- is.
 local function talksLeft(id, rec, from, p)
 	local objs = rec and rec.objectives
 	if type(objs) ~= "table" or #objs == 0 then return nil end
