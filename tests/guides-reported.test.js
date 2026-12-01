@@ -866,7 +866,7 @@ test('every leveling guide: no travel-only step is labelled with just a zone nam
 		for (const s of fs.readFileSync(path.join(OFFICIAL_DIR, f), 'utf8').split(/\n(?=step\b)/)) {
 			if (!s.startsWith('step')) continue;
 			const goals = s.split('\n').filter((l) => GOAL.test(l));
-			const m = goals.length === 1 && goals[0].match(/^\s+goto [\d.]+,[\d.]+(?: map \d+)?(?: "([^"]*)")?/);
+			const m = goals.length === 1 && goals[0].match(/^\s+goto [\d.]+,[\d.]+(?: map \d+)?(?: (?:era|live))?(?: "([^"]*)")?/);
 			if (!m) continue;
 			const label = m[1] || s.split('\n')[0].slice(4).trim();
 			if (zones.has(label.replace(/^(Back to|To) /, '')) && !ZONE_GOTO_ALLOW[`${f}|${label}`]) bad.push(`${f}: ${s.split('\n')[0]} -> "${label}"`);
@@ -3056,7 +3056,8 @@ test('Shen\'dralas: Mana Mania\'s tip says the elite comes alone and most player
 });
 // A step shown only while the bags hold an item (`when has I`) stops applying the moment the item is used up, so
 // nothing may follow the goal that uses it up (a `use`, an accept the item starts, a hand-in that takes it) but what
-// that goal hands over (a collect of its reward): the rest of the step would be passed half done.
+// that goal hands over (a collect of its reward): the rest of the step would be passed half done. A goal of the same
+// quest objective as a `use` is no rest: the use is what ticks it (each Farmers' Memento at its grave, What We Lost).
 test('Every guide: a step gated on carrying an item holds no work after the goal that uses the item up (#2561 sweep)', { skip }, () => {
 	const bad = [];
 	for (const guide of allGuides()) {
@@ -3066,7 +3067,9 @@ test('Every guide: a step gated on carrying an item holds no work after the goal
 					|| (g.t === 'turnin' && data.quests[g.quest] && directNeeds(g.quest).has(p.item));
 				const at = st.goals.findIndex(uses);
 				if (at < 0) continue;
-				const after = st.goals.slice(at + 1).filter((g) => !g.optional && g.t !== 'collect' && g.t !== 'note' && !uses(g));
+				const used = st.goals[at];
+				const sameObjective = (g) => used.t === 'use' && used.quest && g.quest === used.quest && g.oi === used.oi;
+				const after = st.goals.slice(at + 1).filter((g) => !g.optional && g.t !== 'collect' && g.t !== 'note' && !uses(g) && !sameObjective(g));
 				if (after.length) bad.push(`${guide} "${st.title}" (has ${p.item}): ${after.map((g) => `${g.t} ${g.quest || g.item || ''}`).join(', ')}`);
 			}
 		}
@@ -5432,6 +5435,9 @@ const AWAY_FROM_ITS_OBJECTS = new Set([
 	'forever/professions/fishing.guide 16968',
 	'forever/professions/fishing.guide 16969',
 	'forever/professions/fishing.guide 16970',
+	'forever/professions/fishing-cooking.guide 16968',
+	'forever/professions/fishing-cooking.guide 16969',
+	'forever/professions/fishing-cooking.guide 16970',
 ]);
 test("#289: a quest item picked up from objects is collected at one of the objects' spawns", { skip }, () => {
 	data = data || loadData(DATA);
@@ -6298,6 +6304,23 @@ test("forever/miscellaneous/cozy-sleeping-bag.guide: Schenkee's report (#1982): 
 	assert.ok((way.step.when || []).some((p) => p.k === 'zone' && p.neg && p.name === 'Westfall'), 'only while the character is not in Westfall yet');
 });
 
+// Cozy Sleeping Bag, Horde at the Stonewrought Dam: players' recordings (2026-11-27) hold 34 Horde players on this guide
+// who died 75 times to Mountaineers (level 30) at both ends of the Dun Algaz pass and along the dam's top, 33 of them
+// at levels 14 to 25; of the 14 who came through without dying, 12 were 27 or higher. The Horde dam step says so; the
+// Alliance one (Mountaineers are friendly to them) keeps its plain tip.
+test('forever/miscellaneous/cozy-sleeping-bag.guide: the Horde dam step warns of the Mountaineers at Dun Algaz and on the dam', { skip }, () => {
+	const list = goals('forever/miscellaneous/cozy-sleeping-bag.guide');
+	const dam = list.filter(({ goal }) => is('turnin', 79974)(goal));
+	const side = (f) => dam.filter(({ step, goal }) => [step.only, goal.only].some((o) => o && o.factions && o.factions.includes(f)));
+	assert.equal(side('Horde').length, 1, 'one Horde hand-in at the dam');
+	assert.equal(side('Alliance').length, 1, 'one Alliance hand-in at the dam');
+	const horde = side('Horde')[0].step.note || '';
+	assert.match(horde, /Mountaineers \(level 30\)/);
+	assert.match(horde, /Dun Algaz/);
+	assert.match(horde, /27/, 'the level that got through');
+	assert.doesNotMatch(side('Alliance')[0].step.note || '', /Mountaineer/);
+});
+
 // Syrael (#575): "Collect the ghost plasma is in the wrong spot, it shows the
 // same spot as for the collect the kodo bone quest above it." The Horde guide
 // had a bare `complete 6134` in the Kodo Graveyard step, so it had no place
@@ -6376,12 +6399,13 @@ test(`${ELWYNN}: Nittepitte's report (#612): the Mining Tools are picked up on t
 // #424 sent players to Kerlonian's Chest for the Horn of Awakening. Since Blizzard's 2026-11-06 hotfix the quest hands
 // the horn over on accept and its one objective is the escort (recordings: every objective list uploaded from
 // 2026-11-06 23:08 on), so a `collect 13536` would name a line the quest no longer has and send players to the chest.
+// The horn's use (it wakes him) is a row of its own since the tip-only actions sweep; no line picks it up.
 test(`${ASHENVALE}: The Sleeper Has Awakened gives the Horn of Awakening on accept: no chest step (2026-11-06 hotfix)`, { skip }, () => {
 	const list = goals(ASHENVALE);
-	assert.ok(!list.some(({ goal }) => goal.item === 13536), 'no goal for the Horn of Awakening');
+	assert.ok(!list.some(({ goal }) => goal.item === 13536 && goal.t !== 'use'), 'no goal that picks up the Horn of Awakening');
 	const accept = at(list, 'accept 5321 (Kerlonian Evershade)', is('accept', 5321));
 	const said = [list[accept].step.tip, list[accept].step.note].flat().filter(Boolean).join(' ');
-	assert.ok(/quest: it gives you the Horn of Awakening/.test(said), 'the tip says the quest gives the horn');
+	assert.ok(/quest gives the Horn of Awakening/.test(said), 'the tip says the quest gives the horn');
 	assert.ok(!/chest/i.test(said), 'and no longer sends you to his chest');
 });
 
@@ -6577,13 +6601,30 @@ test("mariusch's report (#639): Vulgara, Aggor the Young and Bruuz are asked as 
 });
 
 test(`Hotline's report (#718): the Undead's Silverpine fishing step leads to Lordamere Lake, not the Great Sea coast`, { skip }, () => {
+	// The Horde's 75-150 step offers Silverpine's waters (areas): one of them is the lake by the ferry, its outline
+	// holding Fenwick Thatros at the Decrepit Ferry or passing within 80 yards of him.
 	const list = goals('forever/professions/fishing.guide');
-	const arrow = list.find(({ step, goal }) => step.title === 'Fishing: Silverpine Forest (50-125)' && goal.t === 'goto');
-	assert.ok(arrow, 'the Silverpine step has a waypoint');
+	const skill = list.find(({ goal }) => goal.t === 'skill' && goal.skill === 'Fishing' && (goal.candidates || []).some((c) => c.map === 1421));
+	assert.ok(skill, 'a fishing step offers Silverpine water');
 	const { point } = makeProjector(data.mapFrames);
 	const [x, y] = data.npcs[6570].spawns[1421].pts[0];
 	const ferry = point(1421, x, y, data.npcs[6570].spawns[1421].f);
-	assert.ok(dist(point(arrow.goal.map, arrow.goal.x, arrow.goal.y, arrow.goal.f || 'l'), ferry) < 80, 'within 80 yards of Fenwick Thatros at the Decrepit Ferry on the lake');
+	const corners = (c) => (typeof c.poly === 'string' ? c.poly.split(';').map((p) => p.split(',').map(Number)) : (c.poly || []).map((p) => (Array.isArray(p) ? p : [p.x, p.y])));
+	const inside = (pts) => {
+		let odd = false;
+		for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+			const [xi, yi] = pts[i];
+			const [xj, yj] = pts[j];
+			if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) odd = !odd;
+		}
+		return odd;
+	};
+	const lake = skill.goal.candidates.filter((c) => c.map === 1421).find((c) => {
+		const pts = corners(c);
+		return inside(pts) || pts.some(([px, py]) => dist(point(1421, px, py, c.f || 'l'), ferry) < 80);
+	});
+	assert.ok(lake, 'a Silverpine water by Fenwick Thatros at the Decrepit Ferry on the lake');
+	assert.notEqual(lake.area, 'The Great Sea');
 });
 
 // Dingus's report (#844): Josetta does not offer Desperate Prayer to Human priests; they take Divine Grace.
@@ -7054,20 +7095,22 @@ test('Alliance Hyjal return: the Everlook opener uses the character’s own leve
 	const file = 'forever/alliance/50-60/06-silithus.guide';
 	const source = fs.readFileSync(path.join(OFFICIAL_DIR, file), 'utf8');
 	// The opener and the pass in isolation: compiling the whole 06 alone would reject the hand-ins of quests its
-	// earlier guides give (Wasteland, Taking Back Silithus).
-	const start = source.slice(0, source.indexOf('\nstep Layo Starstrike'));
+	// earlier guides give (Wasteland, Taking Back Silithus). The flight and the pass are steps of places only, so
+	// hidden vias since #4467: a stand-in for Layo Starstrike, by his spot at Valor's Rest, is the work they lead to.
+	const start = `${source.slice(0, source.indexOf('\nstep Layo Starstrike'))}\nstep Layo Starstrike\n  zone Silithus\n  task "Talk to Layo Starstrike" @81.76,18.92 live\n`;
 	const pack = buildSimPack([{ file, text: start }]);
 	try {
 		assert.deepEqual(pack.diag.errors, []);
 		const guide = pack.guides[0];
+		// Un'Goro: no Winterspring opener; Layo's step, the arrow by the pass (step 5).
 		for (const [level, map, zone, expected] of [
-			[59, 1452, 'Winterspring', 1], [58, 1452, 'Winterspring', 1], [59, 1449, "Un'Goro Crater", 5],
+			[59, 1452, 'Winterspring', [1, null]], [58, 1452, 'Winterspring', [1, null]], [59, 1449, "Un'Goro Crater", [6, 5]],
 		]) {
 			const [first] = playGuide(pack, guide, { race: 'Human', faction: 'Alliance', cls: 'WARRIOR',
 				before: `w.level=${level}; w.moveTo(${map}, 61, 38); w.zone=${JSON.stringify(zone)}; w.complete({93197})`,
-				script: 'emit(Polestar.Engine.GetStepIndex())',
+				script: 'local E = Polestar.Engine; local wp = E.GetWaypoint(); emit({ E.GetStepIndex(), wp and wp.via or false })',
 			});
-			assert.equal(first, expected, `level ${level}, ${zone}`);
+			assert.deepEqual([first[0], first[1] || null], expected, `level ${level}, ${zone}`);
 		}
 	} finally { pack.dispose(); }
 });
@@ -7082,24 +7125,26 @@ test('Alliance Ratchet departure: approach the flight master in the current zone
 	assert.ok(!list.some(({ goal }) => goal.quest === 4842), 'no gorge step in the Silithus guide');
 });
 
-test('Alliance Ratchet boarding: a learned departure still points to the flight master before boarding', { skip }, () => {
+test('Alliance Ratchet boarding: a learned departure leads by the flight before the pass, from Winterspring', { skip }, () => {
 	const file = 'forever/alliance/50-60/06-silithus.guide';
 	const src = fs.readFileSync(path.join(OFFICIAL_DIR, file), 'utf8');
-	const text = src.slice(0, src.indexOf('\nstep Layo Starstrike'));
+	// As above: the flight and the pass are hidden vias of a stand-in for Layo Starstrike's step (#4467). From
+	// Winterspring the arrow goes by the flight's landing at Marshal's Refuge (step 4; with the travel route on, the
+	// route boards at Everlook's flight master), from Un'Goro by the pass (step 5).
+	const text = `${src.slice(0, src.indexOf('\nstep Layo Starstrike'))}\nstep Layo Starstrike\n  zone Silithus\n  task "Talk to Layo Starstrike" @81.76,18.92 live\n`;
 	const pack = buildSimPack([{ file, text }]);
 	try {
 		assert.deepEqual(pack.diag.errors, []);
-		for (const [zone, map, x, y, title] of [
-			['Winterspring', 1452, 61.0, 38.0, 'Fly to Marshal\'s Refuge'],
-			["Un'Goro Crater", 1449, 43.7, 8.3, 'Into Silithus'],
+		for (const [zone, map, x, y, via] of [
+			['Winterspring', 1452, 61.0, 38.0, 4],
+			["Un'Goro Crater", 1449, 43.7, 8.3, 5],
 		]) {
 			const [v] = playGuide(pack, pack.guides[0], { race: 'Human', faction: 'Alliance', cls: 'WARRIOR',
 				saved: 'PolestarCharDB={flags={taxi={[52]=true,[79]=true}}}',
 				before: `w.level=59; w.moveTo(${map},${x},${y}); w.zone=${JSON.stringify(zone)}`,
-				script: `local E=Polestar.Engine; local i=E.GetStepIndex(); local t=E.GetGuide().steps[i].title
-					for _,g in ipairs(E.GetStepView(i).goals) do if g.status=='active' then emit({title=t,verb=g.t});break end end`,
+				script: 'local E = Polestar.Engine; local wp = E.GetWaypoint(); emit({ step = E.GetStepIndex(), via = wp and wp.via or false })',
 			});
-			assert.deepEqual(v, { title, verb: 'goto' }, zone);
+			assert.deepEqual(v, { step: 6, via }, zone);
 		}
 	} finally { pack.dispose(); }
 });
@@ -8014,14 +8059,16 @@ test("Fitz's report (#1149): a goto before a kill or collect in a written guide 
 });
 
 // #1149 (Corin's Crossing): the step's goto pointed at Nathanos's camp (26.5,74.7), far west of the town where
-// Living Rot drops. The town's point lives in the seed now, so every Forge build writes it.
+// Living Rot drops. The town's point lives in the seed now, so every Forge build writes it; it counts within 150 yd,
+// the town's edge, where the tip sends players to fight (#4645).
 test("Fitz's report (#1149): Eastern Plaguelands' Corin's Crossing step leads to the town, in the guide and its seed", () => {
 	const rel = 'forever/horde/50-60/05-eastern-plaguelands.guide';
 	for (const file of [path.join(OFFICIAL_DIR, rel), path.join(__dirname, '..', 'forge', 'seed', 'guides', rel)]) {
 		const text = fs.readFileSync(file, 'utf8');
 		const step = text.split(/\n(?=step )/).find((s) => s.startsWith("step Corin's Crossing\n"));
 		assert.ok(step, `${file}: a Corin's Crossing step`);
-		assert.match(step, /\n\s+goto 52\.3,58\.2 "Corin's Crossing" live\n/, `${file}: the goto is the town`);
+		assert.match(step, /\n\s+goto 52\.3,58\.2 r 150 "Corin's Crossing" live\n/, `${file}: the goto is the town, reached at its edge`);
+		assert.match(step, /\n\s+kill 8530 quest 5211 optional /, `${file}: the spirit kills carry Defenders of Darrowshire (#4644)`);
 		assert.doesNotMatch(step, /goto 26\.5,74\.7/, `${file}: not Nathanos's camp`);
 	}
 });
@@ -9110,10 +9157,10 @@ test('Final route review (Horde 1-30, 0.3.5): Jorn after the eggs, Lydon after H
 	// Ingest 2026-11-08: 8 of 14 players abandoned Egg Hunt, taken at 17 and carried to the eggs at 21. Since the 0.4.0 level
 	// tidy the eggs are on 04-the-barrens' walk south at 25; Korran gives it on 02's last Crossroads stop (the route walks
 	// past him there anyway), so 04's flight from Orgrimmar no longer lands at the Crossroads only for him, and no Crossroads
-	// stop comes between the accept and the eggs.
+	// stop comes between the accept and the eggs (the digging claw's use at the mounds is the eggs' own row).
 	const later = goals('forever/horde/04-the-barrens.guide');
 	const egg = at(barrens, 'accept 868', is('accept', 868));
-	const eggs = at(later, 'collect 5058', (g) => g.t === 'collect' && g.item === 5058);
+	const eggs = at(later, 'the eggs', (g) => (g.t === 'collect' && g.item === 5058) || (g.t === 'use' && g.quest === 868));
 	assert.ok(jorn < egg, 'Egg Hunt on the last Crossroads stop, after the Field of Giants pass');
 	assert.ok(!barrens.slice(egg + 1).some(({ goal }) => goal.quest === 868 || goal.npc === 3338), 'no other Crossroads stop in 02 after the accept');
 	assert.ok(!later.slice(0, eggs).some(({ goal }) => goal.quest === 868 || goal.npc === barrens[egg].goal.npc || goal.npc === 3338), 'no Crossroads stop (Korran, Sergra) in 04 before the eggs');
@@ -13317,7 +13364,9 @@ test("#1466: Infiltration is accepted at 30 but Valik and the missive wait for t
 test("forever/miscellaneous/cozy-sleeping-bag.guide: the step after the dam's note warns of the waterfall below it and gives the way out", { skip }, () => {
 	const guide = 'forever/miscellaneous/cozy-sleeping-bag.guide';
 	const list = goals(guide);
-	const dam = at(list, 'accept 79975', is('accept', 79975));
+	// The dam's note is a step per side (the Horde one warns of the Mountaineers): the step after the last one.
+	const dam = list.findLastIndex(({ goal }) => is('accept', 79975)(goal));
+	assert.ok(dam >= 0, 'accept 79975 is in the guide');
 	const next = list.find(({ s }) => s === list[dam].s + 1);
 	assert.ok(next, 'a step follows the dam');
 	const tip = [].concat(next.step.note || []).join(' ');
@@ -13335,13 +13384,30 @@ test("forever/miscellaneous/cozy-sleeping-bag.guide: off the dam's ledge the arr
 	const list = goals(guide);
 	const dam = at(list, 'accept 79975', is('accept', 79975));
 	const cart = at(list, 'the fallen cart', (g) => g.t === 'goto' && /cart/i.test(g.text || ''));
-	const bank = list.slice(dam + 1, cart).filter(({ goal }) => goal.t === 'goto' && goal.map === 1437);
-	assert.equal(bank.length, 2, 'two gotos on the Wetlands bank before the cart');
-	assert.ok(yards(bank[0].goal, { map: 1437, x: 64.4, y: 79.4 }) <= 20, 'first where the survivors leave the river');
-	assert.ok(yards(bank[1].goal, { map: 1437, x: 62.2, y: 76.8 }) <= 20, 'then along the west bank');
-	for (const fall of [{ map: 1437, x: 65.0, y: 77.4 }, { map: 1437, x: 66.7, y: 75.1 }]) {
-		for (const { goal } of bank) assert.ok(goal.x < fall.x, `${goal.x},${goal.y} lies west of the waterfall at ${fall.x},${fall.y}`);
+	const gotos = list.slice(dam + 1, cart).filter(({ goal }) => goal.t === 'goto' && goal.map === 1437);
+	const steps = [...new Set(gotos.map(({ s }) => s))];
+	assert.ok(steps.length >= 1, 'a step on the Wetlands bank before the cart');
+	for (const s of steps) {
+		const bank = gotos.filter((e) => e.s === s);
+		assert.equal(bank.length, 2, `two gotos on the Wetlands bank (step ${s})`);
+		assert.ok(yards(bank[0].goal, { map: 1437, x: 64.4, y: 79.4 }) <= 20, 'first where the survivors leave the river');
+		assert.ok(yards(bank[1].goal, { map: 1437, x: 62.2, y: 76.8 }) <= 20, 'then along the west bank');
+		for (const fall of [{ map: 1437, x: 65.0, y: 77.4 }, { map: 1437, x: 66.7, y: 75.1 }]) {
+			for (const { goal } of bank) assert.ok(goal.x < fall.x, `${goal.x},${goal.y} lies west of the waterfall at ${fall.x},${fall.y}`);
+		}
 	}
+});
+
+// #4602 (Arche, 0.4.2.2): bound at Tarren Mill (#1994's step), the player can hearth straight off the dam's ledge, yet
+// the guide still sent them down into the river to its west bank first. The river steps are for a player not bound
+// there, or bound with the Hearthstone still cooling; bound with it ready, none applies and the wall's arrow hearths.
+test("forever/miscellaneous/cozy-sleeping-bag.guide: Arche's report: bound at Tarren Mill with the Hearthstone ready, no walk out of the river (#4602)", { skip }, () => {
+	const list = goals('forever/miscellaneous/cozy-sleeping-bag.guide');
+	const dam = at(list, 'accept 79975', is('accept', 79975));
+	const cart = at(list, 'the fallen cart', (g) => g.t === 'goto' && /cart/i.test(g.text || ''));
+	const river = [...new Map(list.slice(dam + 1, cart).filter(({ goal }) => goal.map === 1437).map((e) => [e.s, e.step])).values()];
+	const whens = river.map((step) => (step.when || []).map((w) => `${w.neg ? '!' : ''}${w.k} ${w.name ?? w.item}`).join(', '));
+	assert.deepEqual(whens, ['!bound Tarren Mill', 'bound Tarren Mill, cooldown 6948']);
 });
 
 // Schenkee (#1994): a Horde player walks east through Hillsbrad to the Stonewrought Dam, and the chain ends at
@@ -15902,9 +15968,10 @@ test('Durotar (Orc, Troll): the Eye of Burning Shadow from Gazz\'uz is optional,
 });
 
 // #2000 and the 0.4.0 start audit: a flight path is learnt on the walk that passes its master. The Undead casters walk
-// down into the Undercity past Michael Garrett, the bat handler, for their class turn-ins at the end of Tirisfal Glades;
-// the Skyborne pass Omusa Thunderhorn at Camp Taurajo on the road from Mulgore to the Crossroads. Each step learns it.
-test('#2000: the Undercity flight path on the Undead casters\' Undercity stop, Camp Taurajo\'s on the Skyborne walk', { skip }, () => {
+// down into the Undercity past Michael Garrett, the bat handler, for their class turn-ins at the end of Tirisfal Glades.
+// The Skyborne used to pass Omusa Thunderhorn at Camp Taurajo on the road from Mulgore to the Crossroads; they now fly
+// from Thunder Bluff to Orgrimmar (2026-11-28), and the Barrens guide learns Camp Taurajo's on its first stop there.
+test('#2000: the Undercity flight path on the Undead casters\' Undercity stop, Camp Taurajo\'s on the first stop that passes Omusa', { skip }, () => {
 	for (const cls of ['WARLOCK', 'PRIEST', 'MAGE']) {
 		const list = goals(TIRISFAL).filter(forClass(cls));
 		const fp = at(list, `${cls}: getfp Undercity`, (g) => g.t === 'getfp' && g.location === 'Undercity');
@@ -15912,10 +15979,12 @@ test('#2000: the Undercity flight path on the Undead casters\' Undercity stop, C
 		assert.ok(first >= 0 && list[fp].s === list[first].s, `${cls}: learnt on the first Undercity stop`);
 	}
 	const sky = goals('forever/horde/skyborne/01-zephras-isle.guide');
-	const taurajo = at(sky, 'getfp Camp Taurajo', (g) => g.t === 'getfp' && g.location === 'Camp Taurajo');
-	const crossroads = at(sky, 'getfp Crossroads', (g) => g.t === 'getfp' && g.location === 'Crossroads');
-	assert.ok(taurajo < crossroads, 'on the walk north, before the Crossroads');
-	for (const [file, name] of [['undead/01-tirisfal-glades', 'Undercity'], ['skyborne/01-zephras-isle', 'Camp Taurajo']]) {
+	assert.ok(!sky.some(({ goal }) => goal.map === 1413), 'the Skyborne opener no longer walks through the Barrens');
+	const barrens = goals('forever/horde/02-the-barrens.guide');
+	const taurajo = at(barrens, 'getfp Camp Taurajo', (g) => g.t === 'getfp' && g.location === 'Camp Taurajo');
+	const first = barrens.findIndex(({ goal }) => goal.map === 1413 && Math.hypot(goal.x - 44.45, goal.y - 59.12) <= 1.5);
+	assert.ok(first >= 0 && barrens[taurajo].s === barrens[first].s, 'Camp Taurajo\'s flight path on the Barrens guide\'s first stop beside Omusa');
+	for (const [file, name] of [['undead/01-tirisfal-glades', 'Undercity'], ['02-the-barrens', 'Camp Taurajo']]) {
 		const seed = fs.readFileSync(path.join(__dirname, '..', 'forge', 'seed', 'guides', 'forever', 'horde', `${file}.guide`), 'utf8');
 		assert.match(seed, new RegExp(`getfp "${name}"`), `${file}: the seed carries the getfp, so the build writes it where the seed has it`);
 	}
@@ -16267,22 +16336,45 @@ test('#2151: Linen Cloth and Runecloth goals in Alliance guides lead to the Auct
 
 // #2264 (rhoot, Skyborne Druid 14): the walk from Thunder Bluff to the Barrens went by "Into Mulgore" at 42.1,20.2,
 // down the north lift's ramp to the plain north-east of it and back up over the ledge south-east; rhoot stood at a
-// spot with nothing there and turned round. On the walking grid the quickest way from Eylah Sunhorn and Ansekhwa
-// (Zephras Isle's last stops) is the west lift and the road at its foot (4 s over the free walk; 54 s by 42.1,20.2),
-// and from Elder Rise (Mulgore's) the north lift and the ledge east of its foot (0 s; 13 s by 42.1,20.2).
-test('#2264: the walk from Thunder Bluff to the Barrens takes the lift on its way, in both start guides and their seeds', () => {
-	for (const [rel, at, lift] of [
-		['forever/horde/skyborne/01-zephras-isle.guide', '37.6,33.0', /west lift/],
-		['forever/horde/tauren/01-mulgore.guide', '42.3,21.7', /north lift/],
-	]) {
+// spot with nothing there and turned round. From Elder Rise (Mulgore's) the quickest way is the north lift and the
+// ledge east of its foot (0 s; 13 s by 42.1,20.2). The Skyborne opener no longer walks down at all: it flies from
+// Thunder Bluff to Orgrimmar (2026-11-28).
+test('#2264: the walk from Thunder Bluff to the Barrens takes the lift on its way, and the Skyborne fly instead, in the guides and their seeds', () => {
+	const stepOf = (file, title) => fs.readFileSync(file, 'utf8').split(/\n(?=step )/).find((s) => s.startsWith(`step ${title}\n`));
+	for (const [rel, at, lift] of [['forever/horde/tauren/01-mulgore.guide', '42.3,21.7', /north lift/]]) {
 		for (const file of [path.join(OFFICIAL_DIR, rel), path.join(__dirname, '..', 'forge', 'seed', 'guides', rel)]) {
-			const step = fs.readFileSync(file, 'utf8').split(/\n(?=step )/).find((s) => s.startsWith('step Into Mulgore\n'));
+			const step = stepOf(file, 'Into Mulgore');
 			assert.ok(step, `${file}: an Into Mulgore step`);
 			assert.ok(step.includes(`\n  goto ${at} "Into Mulgore"\n`), `${file}: Into Mulgore at ${at}`);
 			assert.match(step, lift, `${file}: the tip names the lift`);
 			assert.doesNotMatch(step, /42\.1,20\.2/, `${file}: not the north lift's ramp`);
 		}
 	}
+	const rel = 'forever/horde/skyborne/01-zephras-isle.guide';
+	for (const file of [path.join(OFFICIAL_DIR, rel), path.join(__dirname, '..', 'forge', 'seed', 'guides', rel)]) {
+		assert.equal(stepOf(file, 'Into Mulgore'), undefined, `${file}: no walk down into Mulgore`);
+		assert.match(stepOf(file, 'Fly to Orgrimmar') || '', /\n {2}fly "Orgrimmar"\n/, `${file}: flies from Thunder Bluff to Orgrimmar`);
+	}
+});
+
+// A player on X (0.4.3.1, Skyborne Shaman): long runs on Zephras Isle and the Shaman class quests late. Call of Fire's
+// Faladiel stands 350 yd from Belathaan, and the route took her heart only on the East Pylon trip, then went back for
+// Olariaan and Kuramaa after the turncoat: the Searing Totem came about 90 minutes after level 10. Now the heart is
+// taken on Belathaan's trip and the chain is finished from Valanaar right after, before the East Pylon. After Thunder
+// Bluff the opener walked Mulgore, Camp Taurajo, the Crossroads and Durotar to Orgrimmar; Skyborne know Orgrimmar's
+// flight path from the start, so it flies.
+test('Zephras Isle (Horde): Call of Fire finished before the East Pylon, and the opener flies from Thunder Bluff to Orgrimmar', { skip }, () => {
+	const list = goals(ZEPHRAS_HORDE).filter(forClass('SHAMAN'));
+	const pos = (verb, q) => at(list, `${verb} ${q}`, is(verb, q));
+	const heart = at(list, 'collect Faladiel\'s Heart', (g) => g.t === 'collect' && g.item === 277267);
+	assert.ok(pos('accept', 93737) < pos('accept', 97243), 'Call of Fire taken after Riaani, on the way out to the orchard');
+	assert.ok(pos('accept', 93746) < heart && heart < pos('turnin', 93746), 'Faladiel\'s Heart on Belathaan\'s trip');
+	assert.ok(pos('turnin', 97257) < pos('turnin', 92871), 'the Searing Totem before the East Pylon trip');
+	assert.ok(pos('turnin', 97257) < pos('accept', 92643), 'and before the turncoat');
+	const all = goals(ZEPHRAS_HORDE);
+	const fly = at(all, 'fly Orgrimmar', (g) => g.t === 'fly' && /Orgrimmar/.test(g.location || g.name || g.to || ''));
+	assert.ok(at(all, 'turnin 97485', is('turnin', 97485)) < fly && fly < at(all, 'accept 834', is('accept', 834)), 'flies after Thunder Bluff, before Rezlak');
+	assert.ok(!all.some(({ goal }) => goal.t === 'getfp' && ['Camp Taurajo', 'Crossroads'].includes(goal.location)), 'no walk to the Barrens flight paths');
 });
 
 // Alliance 1-12 audit (0.4.0, #2025, bind points the route never hearths back to): the Night Elves' first Auberdine
@@ -16597,8 +16689,12 @@ test(`${DARKSHORE_RETURN}: Trial of the Sea Lion and Aquatic Form on the Cat For
 	const aquatic = at(list, 'Aquatic Form (5061) to Mathrengyl', is('turnin', 5061));
 	const catForm = at(list, 'Cat Form (98397) to Mathrengyl', is('turnin', 98397));
 	assert.ok(sea < aquatic && aquatic < catForm, '272 at Dendrite, then 5061 and Cat Form at Mathrengyl');
-	const when = list[sea].step.when || [];
-	for (const item of [15882, 15883]) assert.ok(when.some((p) => p.k === 'has' && !p.neg && p.item === item), `only with half pendant ${item}`);
+	// The halves are joined in a step of their own (the joining uses them up), and the hand-in waits for the pendant.
+	const join = at(list, 'use 15883 (the halves joined)', (g) => g.t === 'use' && g.item === 15883);
+	assert.ok(join < sea, 'the halves joined before the hand-in');
+	const joinWhen = list[join].step.when || [];
+	for (const item of [15882, 15883]) assert.ok(joinWhen.some((p) => p.k === 'has' && !p.neg && p.item === item), `only with half pendant ${item}`);
+	assert.ok((list[sea].step.when || []).some((p) => p.k === 'has' && !p.neg && p.item === 15885), 'the hand-in only with the Pendant of the Sea Lion');
 	assert.ok(goals(WETLANDS).some(({ goal }) => goal.t === 'turnin' && goal.quest === 272), "06-wetlands keeps its trip for a Druid still on 272");
 });
 
@@ -17873,41 +17969,35 @@ test('#1544: Alliance: My Little Friends\' specimens are caught with the net, sh
 });
 
 // Profession guides built on Forever's own recipe and trainer data. Conjure and Piggyslam (#190, #297): Minor Healing
-// Potion is a First Aid recipe on Forever, so Alchemy 1-75 is Elixir of Minor Defense. twisted (#1958): Thick Leather is
+// Potion is a First Aid recipe on Forever, so Alchemy 1-75 runs on Forever's alchemy recipes: Elixir of Minor Force to
+// 10, then Elixir of Minor Defense. twisted (#1958): Thick Leather is
 // taught from 175; the guide crafted it from 155, and it is gathered or bought instead. Quiz (#1808): Enchant Boots -
 // Lesser Agility (160) is taught by the Expert trainers only, Kitta Firewind and Hgarth.
 test('#190, #297, #1958, #1808: profession guides craft and learn what Forever\'s trainers teach', { skip }, () => {
 	const alchemy = goals('forever/professions/alchemy.guide');
 	assert.ok(!alchemy.some(({ goal }) => goal.spell === 2330), 'no Minor Healing Potion in Alchemy');
-	const first = alchemy.find(({ goal }) => goal.t === 'craft' && goal.untilSkill);
-	assert.equal(first.goal.spell, 7183, 'Alchemy 1-75 is Elixir of Minor Defense');
+	const crafts = alchemy.filter(({ goal }) => goal.t === 'craft' && goal.untilSkill).map(({ goal }) => goal.spell);
+	assert.deepEqual(crafts.slice(0, 2), [1245250, 7183], 'Alchemy 1-55: Elixir of Minor Force, then Elixir of Minor Defense');
 	const leather = goals('forever/professions/leatherworking.guide');
 	assert.ok(!leather.some(({ goal }) => goal.t === 'craft' && goal.item === 4304), 'Thick Leather is never crafted');
 	const enchanting = goals('forever/professions/enchanting.guide');
-	const { goal } = enchanting[at(enchanting, 'learn 13637', (g) => g.t === 'learn' && g.spell === 13637)];
-	assert.deepEqual(goal.candidates.map((c) => c.npc).sort((a, b) => a - b), [11072, 11074], 'Kitta Firewind and Hgarth only');
+	// The learn is a smart target or, since the Expert bracket's visits go to one trainer per side, one pinned
+	// learn per side: either way only Kitta Firewind and Hgarth.
+	const { s } = enchanting[at(enchanting, 'learn 13637', (g) => g.t === 'learn' && g.spell === 13637)];
+	const npcs = enchanting.filter((e) => e.s === s && e.goal.t === 'learn' && e.goal.spell === 13637).flatMap(({ goal }) => (goal.candidates ? goal.candidates.map((c) => c.npc) : [goal.npc]));
+	assert.deepEqual([...new Set(npcs)].sort((a, b) => a - b), [11072, 11074], 'Kitta Firewind and Hgarth only');
 });
 
 // Encrypt512bit (#3140) and Sylliad (#3272): Magnus Frostwake's house in Caer Darrow was empty. He is a ghost: the
 // server gives him the Caer Darrow Ghosts invisibility aura, seen through only with the Spectral Essence on, the reward
-// of a level 55 Scholomance chain. His two plans are optional buys that say so; their learns and the Dense Grinding
-// Stones they take never hold a step, and the skill reaches 285 by any recipe.
-test('#3140, #3272: Blacksmithing: Magnus Frostwake\'s plans are optional and name the Spectral Essence', { skip }, () => {
+// of a level 55 Scholomance chain. Since the 0.4.4 profession fixes the route takes no plans of his at all: Derotain
+// Mudsipper's Imperial Plate plans (Gadgetzan, from Blacksmithing 240) and the Radiant plans from the Auction House
+// take fewer Thorium Bars than his battleaxe, so no step sends a player to look for him.
+test('#3140, #3272: Blacksmithing: no step sends a player to Magnus Frostwake for plans', { skip }, () => {
 	const bs = goals('forever/professions/blacksmithing.guide');
-	for (const item of [12819, 12823]) {
-		const { goal, step } = bs[at(bs, `buy ${item}`, (g) => g.t === 'buy' && g.item === item)];
-		assert.ok(goal.optional, `buy ${item} is optional`);
-		assert.ok(step.goals.every((g) => g.optional || g.t === 'tip' || g.t === 'note'), `nothing on the ${item} step holds it`);
-	}
-	const tips = fs.readFileSync(path.join(OFFICIAL_DIR, 'forever/professions/blacksmithing.guide'), 'utf8').split('\n').filter((l) => /^ {2}tip Plans: (Ornate Thorium Handaxe|Huge Thorium Battleaxe) teaches/.test(l));
-	assert.equal(tips.length, 2);
-	for (const t of tips) assert.match(t, /Magnus is a ghost: you see him only with the Spectral Essence on/);
-	for (const spell of [16969, 16971]) {
-		const { goal, s } = bs[at(bs, `learn ${spell}`, (g) => g.t === 'learn' && g.spell === spell)];
-		assert.ok(goal.optional, `learn ${spell} is optional`);
-		const held = bs.filter((e) => e.s === s && !e.goal.optional && e.goal.t === 'craft' && !e.goal.untilSkill).map(({ goal: g }) => `craft ${g.spell}`);
-		assert.deepEqual(held, [], `only the skill holds the ${spell} step`);
-	}
+	for (const item of [12819, 12823]) assert.ok(!bs.some(({ goal }) => goal.t === 'buy' && goal.item === item), `no buy ${item}`);
+	for (const spell of [16969, 16971]) assert.ok(!bs.some(({ goal }) => (goal.t === 'learn' || goal.t === 'craft') && goal.spell === spell), `no learn or craft ${spell}`);
+	assert.ok(!fs.readFileSync(path.join(OFFICIAL_DIR, 'forever/professions/blacksmithing.guide'), 'utf8').split('\n').some((l) => /^ {2}tip .*Magnus Frostwake/.test(l)), 'no step tip names him');
 });
 
 // #2563 (Kiber_Mazai, 0.4.0): Harlo Barnaby stops offering Fall of Dun Modr (472) once A Grim Task (304) is handed
@@ -18304,23 +18394,29 @@ test('#2822: Wetlands (Alliance): Death to the Dragonmaw is a group choice at Ho
 
 // #2529 (0.3.7.2, Undead Warlock in Orgrimmar): Fishing 1-50 sent each race to its own starting area's water, so an
 // Undead in Orgrimmar was sent across the sea to Brightwater Lake with the Durotar coast next door. Every starting-area
-// shore loses no fish from skill 25 and below 75 every catch raises the skill, so the band is one step per faction whose
-// places are all of its starting areas' shores (`skill … nearest`): the arrow takes the nearest. Zephras Isle's shore
-// is for Skyborne only. Pairs with #976 (a Gnome in Darkshore sent back to Dun Morogh).
+// shore loses no fish from skill 25 and below 75 every catch raises the skill, so the band is one step whose waters are
+// all of each side's starting areas' shores: the window lists the nearest first. Zephras Isle's shore is for Skyborne
+// only, and a Skyborne takes the other starting areas' shores only from the level Zephras' asks (a level 5 Skyborne
+// waits for Zephras Isle rather than going off the island). Pairs with #976 (a Gnome in Darkshore sent back to Dun Morogh).
 test('#2529: Fishing 1-50 leads to the nearest of the faction\'s starting-area shores, wherever the character is', { skip }, () => {
 	const list = goals('forever/professions/fishing.guide');
-	const first = list.filter(({ goal }) => goal.t === 'skill' && goal.skill === 'Fishing' && goal.level === 50);
-	assert.equal(first.length, 2, 'one step per faction');
-	const shores = { Alliance: [1429, 1426, 1438], Horde: [1411, 1412, 1420] };
-	for (const { step, goal } of first) {
-		const [side] = step.only.factions;
-		const open = goal.candidates.filter((c) => !c.races).map((c) => c.map);
-		assert.deepEqual(open, shores[side], `${side}: every starting-area shore, for every race of the side`);
-		assert.ok(goal.candidates.every((c) => c.faction === side[0]), `${side}: the side's own shores`);
-		const isle = goal.candidates.filter((c) => c.races);
-		assert.deepEqual(isle.map((c) => [c.map, c.races]), [[2521, ['Skyborne']]], `${side}: Zephras Isle for Skyborne only`);
-		assert.ok(!step.goals.some((g) => g.t === 'goto'), `${side}: the shores are the goal's places, no goto of its own`);
+	// The starting-area band runs to 75 (every catch below 75 raises the skill): one step, its waters each side's.
+	const first = list.filter(({ goal }) => goal.t === 'skill' && goal.skill === 'Fishing' && goal.level === 75);
+	assert.equal(first.length, 1, 'one step, the waters per side');
+	const { step, goal } = first[0];
+	const level = (c) => (c.lvl && (c.lvl.min || c.lvl[1])) || 1;
+	const skyborne = (c) => (c.races || []).includes('Skyborne');
+	const shores = { Alliance: [1426, 1429, 1438], Horde: [1411, 1412, 1420] };
+	for (const side of ['Alliance', 'Horde']) {
+		const mine = goal.candidates.filter((c) => c.faction === side[0] && !skyborne(c));
+		assert.deepEqual([...new Set(mine.map((c) => c.map))].sort(), shores[side], `${side}: every starting-area shore, for every race of the side but Skyborne`);
+		const isle = goal.candidates.filter((c) => skyborne(c) && c.map === 2521);
+		assert.ok(isle.length, 'Zephras Isle for Skyborne');
+		const floor = Math.min(...isle.map(level));
+		for (const c of goal.candidates.filter((x) => skyborne(x) && x.map !== 2521 && x.faction.includes(side[0]))) assert.ok(level(c) >= floor, `${side}: a Skyborne takes ${c.area} from level ${floor} (Zephras Isle's) only`);
 	}
+	assert.ok(goal.candidates.filter((c) => c.map === 2521).every((c) => (c.races || []).join() === 'Skyborne'), 'Zephras Isle for Skyborne only');
+	assert.ok(!step.goals.some((g) => g.t === 'goto'), 'the shores are the goal\'s places, no goto of its own');
 });
 
 // #2684 (Gilfy, 0.4.0.1, Alliance Hinterlands): Repurposed Totems' step said only to kill the Vilebranch Soothsayers,
@@ -18776,6 +18872,110 @@ test('forever/horde/50-60/02-felwood.guide: Cuely\'s four vials, each at its tid
 	assert.deepEqual(idx, [...idx].sort((a, b) => a - b), 'in order, south to north');
 });
 
+// CurseForge (0.4.3, 2026-11-27): about two hours on Tanaris Field Sampling. Nothing drops the acceptable samples
+// it counts: each is made by using an Untested Sample (9437, 9439, 9442) the beasts drop, which passes or is lost
+// (players' recordings: the three lines tick on the samples' casts, 11759-11761). The step listed only the counts and
+// kept the use in its tip. Each sample is now looted (the beasts' row, `fromNpcs`), used (the quest item button and
+// the step key take a `use` goal's item) and counted, in that order and in one step; the tip only says why it
+// repeats, and the power source's note stays on the accept (#3619).
+test('Tanaris Field Sampling: each untested sample is looted, used and counted on rows of its own; the tip gives no order (CurseForge, 0.4.3)', { skip }, () => {
+	const list = goals('forever/horde/40-50/04-tanaris.guide');
+	const accept = at(list, 'accept 654', is('accept', 654));
+	for (const [untested, acceptable, oi] of [[9439, 9441, 2], [9437, 9440, 1], [9442, 9438, 3]]) {
+		const loot = at(list, `collect ${untested}`, (g) => g.t === 'collect' && g.item === untested && g.quest === undefined);
+		const use = at(list, `use ${untested}`, (g) => g.t === 'use' && g.item === untested && g.quest === 654 && g.oi === oi);
+		const count = at(list, `collect ${acceptable}`, (g) => g.t === 'collect' && g.item === acceptable && g.quest === 654 && g.oi === oi);
+		assert.deepEqual([use, count], [loot + 1, loot + 2], `${untested}: looted, used, then counted`);
+		assert.ok([loot, use, count].every((i) => list[i].s === list[accept].s), `${untested}: in the accept's step`);
+		assert.ok((list[loot].goal.fromNpcs || []).length > 0, `${untested}: the loot row names the beasts that drop it`);
+	}
+	const tip = list[accept].step.note || '';
+	assert.doesNotMatch(tip, /\b(use|kill|right-click|power source)\b/i, `the tip gives no order: ${tip}`);
+	assert.match(list[accept].goal.note || '', /Another Power Source\?/, 'the power source note stays on the accept');
+});
+
+// The tip-only actions of the same sweep (use or click lines the steps left to their tips), worst first by players'
+// recordings: each action's row sits right before the objective line it works, in the same step.
+for (const [guide, item, quest, oi, verb] of [
+	['forever/horde/04-the-barrens.guide', 5059, 868, 1, 'use'], // Egg Hunt: the Digging Claw on the mounds (47 of 122 abandoned)
+	['forever/alliance/50-60/02-felwood.guide', 11914, 4512, 1, 'use'], // A Little Slime Goes a Long Way: the jars on the oozes' remains
+	['forever/alliance/50-60/02-felwood.guide', 11948, 4512, 2, 'use'],
+	['forever/horde/40-50/06-azshara.guide', 9530, 3062, 1, 'use'], // Dark Heart: the Horn of Hatetalon calls Edana
+	['forever/alliance/50-60/04-western-plaguelands.guide', 15042, 5903, 1, 'use'], // A Plague Upon Thee: the termite jar
+	['forever/horde/50-60/05-eastern-plaguelands.guide', 15042, 5901, 1, 'use'],
+	['forever/alliance/50-60/01-burning-steppes.guide', 10445, 3449, 1, 'use'], // Arcane Runes: the Drawing Kit at each rune
+	['forever/alliance/50-60/01-burning-steppes.guide', 10445, 3449, 4, 'use'],
+	['forever/alliance/nightelf/02-darkshore.guide', 7586, 2118, 1, 'use'], // Plagued Lands: Tharnariun's Hope
+	['forever/alliance/03-darkshore-return.guide', 5251, 944, 1, 'use'], // The Master's Glaive: the Phial of Scrying
+	['forever/alliance/06-ashenvale.guide', 5456, 1016, 1, 'use'], // Elemental Bracers: the Divining Scroll
+	['forever/alliance/02-westfall.guide', 254545, 92742, 2, 'use'], // Testing the Wells: the sample kit at each well
+	['forever/horde/02-the-barrens.guide', 5165, 905, 1, 'use'], // The Angry Scytheclaws: a feather at each nest
+	['forever/horde/02-the-barrens.guide', 5068, 877, 1, 'use'], // The Stagnant Oasis: the seeds at the fissure
+	['forever/horde/tauren/01-mulgore.guide', 4702, 746, 1, 'use'], // Dwarven Digging: each pick at the forge
+	['forever/horde/04-the-barrens.guide', 16208, 6381, 1, 'use'], // New Life: the seeds in the mounds
+	['forever/alliance/03-darkshore.guide', 5338, 957, 1, 'use'], // Bashal'Aran: the seal at the flame
+	['forever/horde/07-ashenvale.guide', 273015, 96241, 1, 'use'], // Talkin' bout Toxins, Mon: the extractor on the corpses
+	['forever/reputation/orgrimmar.guide', 10327, 881, 1, 'use'], // Echeyakee: the horn at his lair
+	// The sweep's second batch.
+	['forever/horde/50-60/02-felwood.guide', 246683, 91568, 1, 'use'], // Long Walks on the Beach: the Treasure Trowel on the sands
+	['forever/horde/50-60/07-felwood.guide', 12928, 5163, 1, 'use'], // Are We There, Yeti?: the yeti beside Legacki
+	['forever/horde/undead/01-tirisfal-glades.guide', 16333, 6395, 1, 'use'], // Marla's Last Wish: the remains at the grave
+	['forever/horde/07-ashenvale.guide', 12942, 5151, 1, 'use'], // Hypercapacitor Gizmo: the panther cage key
+	['forever/alliance/50-60/03-winterspring.guide', 12891, 5245, 1, 'use'], // Troubled Spirits of Kel'Theril: Jaron's Pick at each fragment
+	['forever/horde/30-40/04-dustwallow-marsh.guide', 14547, 5581, 1, 'use'], // Portals of the Legion: the Hand of Iruxos
+	['forever/horde/50-60/06-silithus.guide', 11570, 4292, 1, 'use'], // The Bait for Lar'korwi: the pheromone mixture on the meat
+	['forever/horde/04-the-barrens.guide', 5638, 1086, 1, 'use'], // The Flying Machine Airport: the Toxic Fogger
+	['forever/horde/50-60/01-un-goro-crater.guide', 12807, 5096, 1, 'use'], // Scarlet Diversions: the banner by the tent
+	['forever/alliance/03-darkshore.guide', 15844, 6122, 1, 'use'], // The Principal Source: the sampler at the falls
+	['forever/alliance/50-60/03-winterspring.guide', 12906, 5165, 4, 'use'], // Dousing the Flames of Protection: the water at each brazier
+	['forever/alliance/40-50/06-searing-gorge.guide', 10515, 3463, 1, 'use'], // Set Them Ablaze!: the torch at each brazier
+	['forever/horde/undead/01-tirisfal-glades.guide', 286176, 99134, 1, 'use'], // Discipline: the Executor's Motivator
+	['forever/horde/orc/01-durotar.guide', 16114, 5441, 1, 'use'], // Lazy Peons: the Foreman's Blackjack
+	['forever/alliance/dwarf/01-dun-morogh.guide', 17117, 6661, 1, 'use'], // Deeprun Rat Roundup: the flute
+	['forever/reputation/stormwind.guide', 12815, 5097, 1, 'use'], // All Along the Watchtowers: the Beacon Torch at each tower
+	['forever/class/warlock/orb-of-orahil.guide', 12647, 4962, 1, 'use'], // Shard of a Felhound: the Felhas Ruby
+	// The third batch.
+	['forever/class/druid/dungeon-set-2.guide', 21946, 8924, 1, 'use'], // Hunting for Ectoplasm: the distiller among the ghosts
+	['forever/class/warrior/dungeon-set-2.guide', 21946, 8924, 3, 'use'],
+	['forever/alliance/02-westfall.guide', 6928, 1689, 1, 'use'], // The Binding: the Bloodstone Choker at the circle
+	['forever/alliance/30-40/05-arathi-highlands.guide', 6913, 1739, 1, 'use'], // The Binding: the Heartswood Core
+	['forever/class/warlock/incubus-horde.guide', 190187, 65604, 1, 'use'], // The Binding: the Withered Scarf
+	['forever/horde/50-60/06-silithus.guide', 11804, 4491, 1, 'use'], // A Little Help From My Friends: Spraggle's Canteen
+	['forever/50-60/mount-hyjal.guide', 271879, 96003, 1, 'use'], // Drawing Down the Malevolent: the Eye of Endless Influence
+	// The fourth batch: objectives players' recordings show ticking on an item's use.
+	['forever/alliance/40-50/01b-riverglades.guide', 266148, 94829, 1, 'use'], // What We Lost: the mementos in the soil
+	['forever/horde/06-hillsbrad-foothills.guide', 7768, 1536, 1, 'use'], // Call of Water: the red waterskin
+	['forever/alliance/human/01-elwynn-forest.guide', 7207, 1861, 1, 'use'], // Mirror Lake: Jennea's flask
+	['forever/horde/04-the-barrens.guide', 5021, 849, 1, 'use'], // Revenge of Gann: the explosive stick
+	['forever/reputation/centaur-clans.guide', 258661, 93062, 1, 'use'], // Bone Burying
+	// The fifth batch.
+	['forever/horde/50-60/01-un-goro-crater.guide', 11107, 3845, 1, 'use'], // It's a Secret to Everybody: A Small Pack opened (#4528)
+	['forever/alliance/40-50/07-un-goro-crater.guide', 11107, 3845, 1, 'use'],
+	['forever/40-50/shendralas.guide', 286648, 99258, 1, 'use'], // Mana Mania: the crystal heart into a rift
+	['forever/50-60/mount-hyjal.guide', 267079, 92169, 2, 'use'], // Paying Back the Pact: Tiala's staff
+	['forever/alliance/06-wetlands.guide', 279996, 98216, 1, 'use'], // the Goaz Stone by a Warder
+	['forever/alliance/40-50/01b-riverglades.guide', 268647, 95267, 1, 'use'], // The Monster Surfaces: the bait
+	['forever/horde/40-50/01b-riverglades.guide', 268647, 95267, 1, 'use'],
+	['forever/alliance/dwarf/01-dun-morogh.guide', 15911, 6064, 1, 'use'], // Taming the Beast: each rod on its beast
+	['forever/alliance/human/01-elwynn-forest.guide', 266158, 94792, 1, 'use'],
+	['forever/alliance/nightelf/01-teldrassil.guide', 15921, 6063, 1, 'use'],
+	['forever/class/hunter/taming-the-beast-horde.guide', 15917, 6062, 1, 'use'],
+	['forever/class/rogue/plundering-the-plunderers.guide', 7970, 2381, 1, 'use'], // the E.C.A.C. on Polly
+	['forever/class/shaman/darkreaver.guide', 18746, 8258, 1, 'use'], // the Divination Scryer
+	['forever/horde/30-40/02-thousand-needles.guide', 6436, 1435, 1, 'use'], // the Burning Gem on a cultist
+	['forever/horde/40-50/05-the-hinterlands.guide', 19036, 7843, 1, 'use'], // the message by Aerie Peak's well
+	['forever/horde/50-60/02-felwood.guide', 249390, 91500, 1, 'use'], // An Explosive Gambit: the seals at a crystal
+	['forever/reputation/centaur-clans.guide', 254870, 92873, 1, 'use'], // Proof of Concept: the necromancy staff
+	['forever/reputation/timbermaw-hold.guide', 21144, 8481, 1, 'use'], // The Root of All Evil: the torch
+]) {
+	test(`${guide}: ${verb} ${item} right before the line of quest ${quest}.${oi} (tip-only actions sweep)`, { skip }, () => {
+		const list = goals(guide);
+		const row = at(list, `${verb} ${item} quest ${quest}.${oi}`, (g) => g.t === verb && (g.item === item || g.object === item) && g.quest === quest && g.oi === oi);
+		const next = list[row + 1];
+		assert.ok(next && next.goal.quest === quest && next.goal.t !== verb && next.s === list[row].s, `the objective's own line follows it in the step: ${next && next.goal.t}`);
+	});
+}
+
 // #3707 (fekz) and #3857: the pools are spell-focus objects, so clicking one does nothing; each Empty Vial Labeled #N
 // (10687-10690, from the Box of Empty Vials the quest hands over) is used at its own pool. The accept says to open the
 // box, and each pool has the vial's `use` right before its collect, in the same step.
@@ -18894,31 +19094,39 @@ test('#3277: Grim Message plants Nimboya\'s Laden Pike inside Hiri\'watha (31.9,
 
 // #3405 (Cip1337, 0.4.2): Heavy Silk Bandage (7929) and Mageweave Bandage (10840) are learned from manuals the Expert
 // First Aid step has the player buy; their steps' learn lines have no place, and nothing said to read the manual.
-// Each such step says so, and where to buy it otherwise.
-test('forever/professions/first-aid.guide: the manual bandages say to read the manual bought with Expert First Aid (#3405)', { skip }, () => {
+// Since the routed guide (0.4.4), the manual is bought in a step of its own at its seller (with the book, on the same
+// visit), and a later step uses it from the bags ("Use Manual: Heavy Silk Bandage").
+test('forever/professions/first-aid.guide: the manual bandages are bought, then used from the bags (#3405)', { skip }, () => {
 	const list = goals('forever/professions/first-aid.guide');
-	for (const [spell, manual] of [[7929, 'Manual: Heavy Silk Bandage'], [10840, 'Manual: Mageweave Bandage']]) {
-		const { step } = list[at(list, `learn ${spell}`, (g) => g.t === 'learn' && g.spell === spell)];
-		assert.ok((step.note || '').includes(`Read the ${manual} you bought with Expert First Aid`), `${spell}: ${step.note}`);
+	for (const manual of [16112, 16113]) {
+		const i = at(list, `use ${manual}`, (g) => g.t === 'use' && g.item === manual);
+		assert.ok(list.slice(0, i).some(({ goal }) => goal.t === 'buy' && goal.item === manual), `a step before its use buys manual ${manual}`);
 	}
 });
 
 // #3401 (Cip1337, 0.4.2): Heavy Wool Bandage is learned in the 115-125 step; a player who reached 125 on Wool Bandages
 // had that section passed, so its learn never showed, and the 125-150 step only asked to craft. Every profession guide:
-// a craft step whose recipe (or a part it makes first) an earlier section teaches repeats that learn in its own step.
+// a craft whose recipe an earlier section teaches has its learn again in its own section, in its own step or (a guide
+// of one action per step, built from a route file) a step before it in that section.
 test('forever/professions: a recipe taught in an earlier section is learned again where a later section crafts it (#3401)', { skip }, () => {
+	const learnedHere = (list, i, spell) => {
+		const { step } = list[i];
+		if (step.goals.some((g) => g.t === 'learn' && g.spell === spell)) return true;
+		for (let j = i - 1; j >= 0 && list[j].step.section === step.section; j--) if (list[j].goal.t === 'learn' && list[j].goal.spell === spell) return true;
+		return false;
+	};
 	for (const guide of allGuides().filter((g) => g.startsWith('forever/professions/'))) {
 		const list = goals(guide);
 		const taught = new Map(); // spell -> section of its first learn
 		for (const { step, goal } of list) if (goal.t === 'learn' && goal.spell && !taught.has(goal.spell)) taught.set(goal.spell, step.section);
-		for (const { step, goal, s } of list) {
-			if (goal.t !== 'craft' || !taught.has(goal.spell) || taught.get(goal.spell) === step.section) continue;
-			assert.ok(step.goals.some((g) => g.t === 'learn' && g.spell === goal.spell), `${guide} step ${s}: craft ${goal.spell} has its learn`);
-		}
+		list.forEach(({ step, goal, s }, i) => {
+			if (goal.t !== 'craft' || !taught.has(goal.spell) || taught.get(goal.spell) === step.section) return;
+			assert.ok(learnedHere(list, i, goal.spell), `${guide} step ${s}: craft ${goal.spell} has its learn in its section`);
+		});
 	}
 	const fa = goals('forever/professions/first-aid.guide');
-	const late = fa.find(({ goal, step }) => goal.t === 'craft' && goal.spell === 3278 && step.goals.some((g) => g.t === 'craft' && g.untilSkill === 150));
-	assert.ok(late && late.step.goals.some((g) => g.t === 'learn' && g.spell === 3278), 'Heavy Wool Bandage 125-150 learns it');
+	const i = fa.findIndex(({ goal }) => goal.t === 'craft' && goal.spell === 3278 && goal.untilSkill === 150);
+	assert.ok(i >= 0 && learnedHere(fa, i, 3278), 'Heavy Wool Bandage to 150 learns it in its section');
 });
 
 // #3365 (0.4.1.1, Felwood): the Corrupted Sabers line read only "Complete Corrupted Sabers" while the arrow led to
@@ -19085,14 +19293,34 @@ test('forever/alliance/02-westfall.guide: one step at the Harvest Watchers for a
 // #3619 (Yeeshak, Discord, Tauren Druid 51): Tanaris Field Sampling (654) starts from the Model 4711-FTZ Power Source
 // (8524), Slake That Thirst's (379) reward. Another Power Source? (841, Chief Engineer Bilgewhizzle, repeatable) is
 // not a prerequisite but the way to a new source when the first is gone or its two hours ran out, and the step said
-// nothing of it. Its tip names the quest and who gives it.
+// nothing of it. The accept's note names the quest and who gives it (the step's tip until the samples got rows of
+// their own: an instruction is no tip).
 test('forever/horde/40-50/04-tanaris.guide: Tanaris Field Sampling\'s step says how to get another power source (#3619)', { skip }, () => {
 	const list = goals('forever/horde/40-50/04-tanaris.guide');
-	const { step } = list[at(list, 'accept 654', is('accept', 654))];
-	const text = [step.note, step.tip].flat().filter(Boolean).join(' ');
-	assert.match(text, /Another Power Source\?|\{quest:841\}/, 'the tip names Another Power Source?');
+	const { step, goal } = list[at(list, 'accept 654', is('accept', 654))];
+	const text = [step.note, step.tip, goal.note].flat().filter(Boolean).join(' ');
+	assert.match(text, /Another Power Source\?|\{quest:841\}/, 'the step names Another Power Source?');
 	assert.match(text, /Bilgewhizzle|\{npc:7407\}/, 'and who gives it');
 	assert.match(text, /Wastewander Water Pouches|\{item:8483\}/, 'and what it takes');
+});
+
+// #4577 (Feels): after an abandon the step waited on 654's accept from a power source the player no longer had.
+// Another Power Source? (841) is optional rows before that accept: its accept, the ten pouches and the hand-in at
+// Bilgewhizzle, which the Engine leads through while the bags lack the power source (engine-field-route #4577).
+test('forever/horde/40-50/04-tanaris.guide: Another Power Source? rows lead back to Tanaris Field Sampling after an abandon (#4577)', { skip }, () => {
+	const list = goals('forever/horde/40-50/04-tanaris.guide');
+	const accept = at(list, 'accept 654', is('accept', 654));
+	const rows = ['accept 841', 'collect 8483 quest 841', 'turnin 841'].map((what, k) => {
+		const i = at(list, what, k === 1 ? (g) => g.t === 'collect' && g.item === 8483 && g.quest === 841 : is(what.split(' ')[0], 841));
+		assert.ok(i < accept && list[i].s === list[accept].s, `${what} before 654's accept, in its step`);
+		assert.ok(list[i].goal.optional, `${what} is optional`);
+		return i;
+	});
+	assert.ok(rows[0] < rows[1] && rows[1] < rows[2], 'accept, pouches, hand-in');
+	assert.equal(list[rows[1]].goal.count, 10, 'ten pouches');
+	assert.equal(list[accept].goal.item, 8524, '654 starts from the power source');
+	const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8')).fixes;
+	assert.ok(fixes.some((f) => f.issue === 4577 && f.at.quest === 654 && f.at.goal === 'accept' && f.rows), 'and its record');
 });
 
 // #3279 (beardedoak): the Horde Un'Goro guide hands Lines of Communication (2995) in at Oran Snakewrithe, but its three
@@ -19247,11 +19475,13 @@ test('Scarlet Diversions: the Flame in a Bottle from the crate next to Derringto
 });
 
 // #3346 (Bussincider): What Is Love?'s figurine is taken by throwing the lit torch onto the archaeologist's cart
-// outside the house; the steps said only where the figurine lies.
+// outside the house; the steps said only where the figurine lies. Since the tip-only actions sweep the throw is the
+// Burning Torch's use, a row of its own in the figurine's step, and the tip names the cart.
 test('What Is Love?: the figurine steps say to throw the lit torch onto the cart (#3346)', { skip }, () => {
 	for (const file of ['forever/class/warlock/incubus-alliance.guide', 'forever/alliance/30-40/04-stranglethorn-vale.guide']) {
 		const st = compiled(file).steps.find((s) => s.goals.some((g) => g.t === 'collect' && g.item === 190309));
-		assert.match([st.note, st.tip].flat().filter(Boolean).join(' '), /throw (the lit torch|it) onto the archaeologist's cart/i, file);
+		assert.ok(st.goals.some((g) => g.t === 'use' && g.item === 190308), `${file}: the Burning Torch's use is a row`);
+		assert.match([st.note, st.tip].flat().filter(Boolean).join(' '), /archaeologist's cart/i, file);
 	}
 });
 
@@ -19271,23 +19501,28 @@ test('Riverglades (#3960): Old Rot-Chum is only handed in once the bounty is com
 });
 
 // #3036 (Joogz): the Monstrous Threshadon is called up from what floats in the water at 74.4,72.4; the step followed
-// his other possible spots instead. Both factions' Riverglades guides lead there and say how.
+// his other possible spots instead. Both factions' Riverglades guides lead there and say how: the bait's use is a row
+// of its own at that spot, right before the head (tip-only actions sweep).
 test('The Monster Surfaces: the head is taken where the Threshadon is called up (#3036)', { skip }, () => {
 	for (const file of ['forever/alliance/40-50/01b-riverglades.guide', 'forever/horde/40-50/01b-riverglades.guide']) {
 		const list = goals(file);
-		const { goal, step } = list[at(list, 'the head', (g) => g.t === 'collect' && g.quest === 95267)];
+		const head = at(list, 'the head', (g) => g.t === 'collect' && g.quest === 95267);
+		const { goal } = list[head];
 		assert.deepEqual([goal.map, goal.x, goal.y], [2548, 74.4, 72.4], file);
-		assert.match([step.note, step.tip].flat().filter(Boolean).join(' '), /right-click the thing floating in the water/, file);
+		const bait = list[head - 1];
+		assert.ok(bait && bait.goal.t === 'use' && bait.goal.item === 268647 && bait.s === list[head].s, `${file}: the Big Ball o' Bait is used right before the head`);
+		assert.deepEqual([bait.goal.x, bait.goal.y], [74.4, 72.4], `${file}: at the head's spot`);
 	}
 });
 
 // #3550 (imp): While you're here offered Loose Soil before the player had a Farmers' Memento, which each grave takes.
-// The graves are a step of their own, shown with a Memento in the bags, after the cult step that gathers five.
+// The graves are a step of their own, shown with a Memento in the bags, after the cult step that gathers five. The
+// Memento's own use (Burying) is its row, after the grave's.
 test('forever/alliance/40-50/01b-riverglades.guide: the Loose Soil only with a Farmers\' Memento (#3550)', { skip }, () => {
 	const list = goals('forever/alliance/40-50/01b-riverglades.guide');
 	const soil = list[at(list, 'Loose Soil', (g) => g.t === 'interact' && g.quest === 94829)].step;
 	assert.ok((soil.when || []).some((p) => p.k === 'has' && !p.neg && Number(p.item) === 266148), 'when has 266148');
-	assert.ok(soil.goals.every((g) => g.t === 'interact' || g.t === 'note'), 'the step holds only the graves');
+	assert.ok(soil.goals.every((g) => g.t === 'interact' || g.t === 'note' || (g.t === 'use' && g.item === 266148)), 'the step holds only the graves and the Mementos\' use');
 	assert.ok(at(list, 'Mementos', (g) => g.t === 'collect' && g.item === 266148) < list.findIndex((e) => e.step === soil), 'the Mementos first');
 });
 
@@ -19359,9 +19594,9 @@ test('forever/50-60/mount-hyjal.guide: the Deadwood camps are entered through th
 // #3985 (Aireil), #4080 (Clownfondre), 0.4.2.2: Archmage Xylem stands at the top of his tower on the cliff; Sanath
 // Lim-yo, at its foot (28.1,50.1), teleports you up. Every Xylem hand-in or accept the player walks back to leads to
 // Sanath first, in the Mage class guides as in the leveling guides (#3275).
-test('Archmage Xylem: every walk back to him leads to Sanath Lim-yo first (#3985, #4080)', { skip }, () => {
-	const xylem = new Set([8251, 8252, 8253, 9362, 9364, 3561]);
-	for (const guide of ['forever/class/mage/polymorph-pig.guide', 'forever/class/mage/destroy-morphaz.guide', 'forever/alliance/50-60/01-burning-steppes.guide', 'forever/horde/50-60/02-felwood.guide']) {
+test('Archmage Xylem: every walk back to him leads to Sanath Lim-yo first (#3985, #4080, #4632)', { skip }, () => {
+	const xylem = new Set([8234, 8235, 8251, 8252, 8253, 9362, 9364, 3561]);
+	for (const guide of ['forever/class/mage/polymorph-pig.guide', 'forever/class/mage/destroy-morphaz.guide', 'forever/alliance/50-60/01-burning-steppes.guide', 'forever/horde/50-60/02-felwood.guide', 'forever/class/rogue/the-azure-key.guide', 'forever/reputation/ravenholdt.guide']) {
 		const { steps } = compiled(guide);
 		steps.forEach((st, i) => {
 			const xi = st.goals.findIndex((g) => (g.t === 'turnin' || g.t === 'accept') && xylem.has(g.quest) && g.npc === 8379);
@@ -19549,11 +19784,12 @@ test('#3731 See Ya, Scallywags!: each charge line names its ship', { skip }, () 
 
 // #3823 (charlesketchup): Cooking 1-300, step 63 "Hot Lion Chops (130-175)": `learn 3398` waits for the recipe in
 // the bags but had no place, so the arrow had nowhere to go once the shopping step three steps earlier was passed
-// without the recipe. Until the recipe is in the bags or known, the learn leads to the recipe's vendor, the same one
-// the shopping step's `buy 3735 nearest` picks; with the recipe in the bags it has no place again. The release data
+// without the recipe. The routed guide (0.4.4) buys Recipe: Roast Raptor (12228) in a step that holds until the
+// recipe is known (`when !knows`) and leads to its vendor, then uses it from the bags in the next step ("Use
+// Recipe: Roast Raptor", the item button), which needs no place. The release data
 // only: the public data has no professions.json (its trainer lists are not public), so the guide's learn and craft
 // lines do not resolve and the pack has no Cooking guide to open.
-test('#3823 Cooking 1-300: a recipe\'s learn leads to its vendor until the recipe is in the bags', { skip: skip || needs('professions.json') }, () => {
+test('#3823 Cooking 1-300: the recipe is bought at its vendor, then used from the bags', { skip: skip || needs('professions.json') }, () => {
 	data = data || loadData(DATA);
 	const file = path.join(OFFICIAL_DIR, 'forever/professions/cooking.guide');
 	const { guides } = compileSources([{ file, text: fs.readFileSync(file, 'utf8') }], data);
@@ -19582,19 +19818,16 @@ test('#3823 Cooking 1-300: a recipe\'s learn leads to its vendor until the recip
 					end
 				end
 				local function at(v) return v and v.map and { v.map, v.x, v.y } or false end
-				local ls, learn = find("learn", "spell", 3398)
-				local bs, buy = find("buy", "item", 3735)
+				local ls, learn = find("use", "item", 12228)
+				local bs, buy = find("buy", "item", 12228)
 				local out = { step = ls, shopping = bs, learn = at(learn), buy = at(buy) }
-				stub.world.addItem(3735, 1); stub.advance(0.5)
-				out.inBags = at(select(2, find("learn", "spell", 3398)))
 				emit(out)`,
 		});
 		const out = emitted[0];
-		assert.ok(out.step, 'the guide teaches the recipe (the report\'s step 63, before the Get it steps)');
+		assert.ok(out.step, 'the guide uses the recipe from the bags (the report\'s step 63, before the Get it steps)');
 		assert.ok(out.shopping < out.step, 'the shopping step comes before it');
 		assert.ok(out.buy, `the shopping step's vendor has a place: ${JSON.stringify(out)}`);
-		assert.deepEqual(out.learn, out.buy, 'the learn leads to the vendor the shopping step picks');
-		assert.equal(out.inBags, false, 'the recipe in the bags: nothing to walk to');
+		assert.equal(out.learn, false, 'the use row asks nothing of the arrow: the shopping step before it led to the vendor');
 	} finally {
 		fs.rmSync(dir, { recursive: true, force: true });
 	}
@@ -19934,12 +20167,14 @@ test("forever/horde/30-40/04-dustwallow-marsh.guide: EmberVixen's report: Shadow
 
 // #4231 (Pokey, 0.4.3): A Little Slime Goes a Long Way's jars are filled by using the empty jar on an ooze's remains.
 // Jadefire Glen's step said so for the Cursed Oozes; Jaedenar's, where the Tainted Oozes are, only listed the jar
-// (guide-fixes 4231-tainted-ooze-jar-use). Both ooze steps say how to fill their jar.
+// (guide-fixes 4231-tainted-ooze-jar-use). Both ooze steps say how to fill their jar: since the tip-only actions sweep,
+// with the empty jar's use as a row of its own before the filled jar.
 test("forever/alliance/50-60/02-felwood.guide: Pokey's report: both ooze steps say to use the empty jar on the remains (#4231)", { skip }, () => {
 	const list = goals('forever/alliance/50-60/02-felwood.guide');
-	for (const oi of [1, 2]) {
-		const jar = list[at(list, `collect 4512.${oi}`, (g) => g.t === 'collect' && g.quest === 4512 && g.oi === oi)];
-		assert.match(jar.step.note || '', /use (Laris's|the) Empty (Tainted )?Ooze Jar on their remains/, `the jar of objective ${oi}: how to fill it`);
+	for (const [oi, empty] of [[1, 11914], [2, 11948]]) {
+		const at4512 = at(list, `collect 4512.${oi}`, (g) => g.t === 'collect' && g.quest === 4512 && g.oi === oi);
+		const use = list.findIndex(({ goal }) => goal.t === 'use' && goal.item === empty);
+		assert.ok(use >= 0 && use < at4512 && list[use].step === list[at4512].step, `the jar of objective ${oi}: its step uses the empty jar (${empty}) first`);
 	}
 });
 
@@ -20012,4 +20247,167 @@ test("forever/horde/40-50/02-feralas.guide: Stinglasher's step says to hand in o
 	const text = [take.step.note, take.step.tip].flat().filter(Boolean).join(' ');
 	assert.match(text, /Tabetha's Task/, 'the step names Tabetha\'s Task');
 	assert.match(text, /hand it in to Tabetha in Dustwallow Marsh or abandon it/, 'and what to do with it');
+});
+
+// #4540 (Meta, 0.4.3.1): Bethra'zel's marker stood outside his corner of Dae'gun, at the first of the data's spawn
+// points (57.41,36.26). Players' recordings have 37 of his 38 kills (33 people) at 57.96-59.01, 31.94-33.24, median
+// 58.58,32.30; the step's kill line carries that point.
+test("forever/50-60/mount-hyjal.guide: Meta's report: Bethra'zel's marker is where players kill him (#4540)", { skip }, () => {
+	const list = goals('forever/50-60/mount-hyjal.guide');
+	const { goal } = list[at(list, 'kill 263394 (Bethra\'zel the Feeble)', (g) => g.t === 'kill' && g.npc === 263394)];
+	assert.equal(goal.map, 2482);
+	assert.ok(Math.abs(goal.x - 58.6) < 0.5 && Math.abs(goal.y - 32.3) < 0.5, `Bethra'zel at ${goal.x},${goal.y}`);
+});
+
+// #4551 (Scarylucky, 0.4.3.1): the Shadow Hold cultists drop Corrupted Soul Shards only while the player carries a
+// Cenarion Beacon, which Maybess Riverbreeze gives on asking once Cleansing Felwood is done. A Final Blow held a player
+// without one at its six shards; the shard line is optional (as on the Alliance side) and the tip says where the
+// beacon comes from (guide-fixes audit-5242-soul-shards-need-the-beacon).
+test("forever/horde/50-60/05-eastern-plaguelands.guide: Scarylucky's report: A Final Blow doesn't wait for shards without a beacon (#4551)", { skip }, () => {
+	const list = goals('forever/horde/50-60/05-eastern-plaguelands.guide');
+	const shards = list[at(list, 'collect 11515 (Corrupted Soul Shard)', (g) => g.t === 'collect' && g.item === 11515)];
+	assert.equal(shards.goal.optional, true, 'the shards never hold the step');
+	assert.ok(shards.step.goals.some((g) => g.quest === 5242), 'on A Final Blow\'s step');
+	const tip = [shards.step.tip, shards.step.note].flat().filter(Boolean).join(' ');
+	assert.match(tip, /Cenarion Beacon, which Maybess Riverbreeze hands out on request once Cleansing Felwood is done/, tip);
+});
+
+// #4583 (king_iix, 0.4.3.1): Riverglades sent a player to Neza Bloodsnout to hand in WANTED: Scoutmaster Vargas (95882)
+// at 0/1. The quest's only work, the elite's eye, is behind `when group 95882`; the hand-in step asked only for the
+// quest in the log. A hand-in of a quest the guide works on only in group steps waits for the quest to be ready
+// (`when complete`), unless the hand-in's step is a group step itself: the sweep found 14 more such hand-ins
+// (Riverglades both sides, Azshara, Silithus, Burning Steppes, Mount Hyjal), all gated the same way.
+test('a hand-in of a quest worked only in group steps waits for the quest to be ready, on every guide (#4583)', { skip }, () => {
+	const WORK = new Set(['complete', 'kill', 'collect', 'use', 'interact', 'talk', 'explore', 'cast']);
+	const has = (step, k, q) => (step.when || []).some((p) => p.k === k && !p.neg && [].concat(p.q).includes(q));
+	const skipsUnready = (step, q) => [].concat(step.skipto || []).some((sk) => sk.when && sk.when.neg && sk.when.k === 'complete' && [].concat(sk.when.q).includes(q));
+	const bare = [];
+	for (const file of allGuides().filter((f) => !f.includes('/legacy/'))) {
+		const list = goals(file);
+		list.forEach(({ step, goal, s }, t) => {
+			if (goal.t !== 'turnin' || goal.direct || goal.optional) return;
+			const q = goal.quest;
+			if (has(step, 'group', q) || has(step, 'complete', q) || skipsUnready(step, q)) return;
+			const work = list.slice(0, t).filter((e) => WORK.has(e.goal.t) && e.goal.quest === q);
+			if (work.length && work.every((e) => has(e.step, 'group', q))) bare.push(`${file} step ${s} "${step.title}": turnin ${q}`);
+		});
+	}
+	assert.deepEqual(bare, []);
+	const list = goals('forever/horde/40-50/01b-riverglades.guide');
+	const neza = list[at(list, 'turnin 95882 (WANTED: Scoutmaster Vargas)', is('turnin', 95882))];
+	assert.ok(has(neza.step, 'complete', 95882), 'Neza Bloodsnout: when complete 95882');
+});
+
+// Found while fixing #4863: these points were the game map's own numbers (the live frame), typed with no frame, so the
+// guides read them in the Era frame. On Stormwind, the Eastern Plaguelands and Mulgore the two frames differ, and the
+// arrows ended 90 to 460 yd from the place. Each point is now where our data has its NPC, object or objective, in the
+// live frame, and must lie within 15 yd of that spawn. (Two other suspects of the sweep, Mulgore's Winterhoof Water Well
+// and Kyle the Frenzied, are right as typed or match neither frame: left as they are.)
+const FRAME_CASES = [
+	['forever/reputation/argent-dawn.guide', 'the Valor Tokens at Quartermaster Miranda Breechlock', (g) => g.t === 'collect' && g.item === 12844, 2, ['npcs', 11536]],
+	['forever/alliance/02-westfall.guide', 'Camping 101: Mining at Gelman Stonehand', (g) => g.t === 'complete' && g.quest === 97923, 1, ['npcs', 5513]],
+	['forever/alliance/02-westfall.guide', 'Camping 101: Engineering at Sprite Jumpsprocket', (g) => g.t === 'complete' && g.quest === 97918, 1, ['npcs', 11026]],
+	['forever/alliance/02-westfall.guide', 'Camping 101: Enchanting at Betty Quin', (g) => g.t === 'complete' && g.quest === 97917, 1, ['npcs', 11068]],
+	['forever/alliance/06-wetlands.guide', "the Stockade's way in at Warden Thelwater", (g) => g.t === 'enter' && g.location === 'The Stockade', 1, ['npcs', 1719]],
+	['forever/alliance/50-60/04-western-plaguelands.guide', 'The Blightcaller Uncovered in front of Nathanos Blightcaller', (g) => g.t === 'complete' && g.quest === 6185, 1, ['npcs', 11878]],
+	['forever/class/shaman/call-of-earth-horde.guide', "Kodo Rock's Earth Sapta at the Minor Manifestation of Earth", (g) => g.t === 'use' && g.item === 6635 && g.map === 1412, 1, ['npcs', 5891]],
+];
+for (const [guide, what, pred, count, [kind, id]] of FRAME_CASES) test(`${guide}: ${what}: the point is read in the game map's frame (#4863's sweep)`, { skip }, () => {
+	const found = goals(guide).filter(({ goal }) => pred(goal));
+	assert.equal(found.length, count, `${count} such goal(s)`);
+	const { point } = makeProjector(data.mapFrames);
+	// A compiled goal's point is in the Era frame with `f: "e"` (typed in the guide), else in the live frame.
+	const where = (g) => point(g.map, g.x, g.y, g.f === 'e' ? null : 'l');
+	for (const { goal, s } of found) {
+		const spawn = data[kind][id].spawns[goal.map];
+		assert.ok(spawn, `${kind} ${id} has spawns on map ${goal.map}`);
+		const yd = Math.min(...spawn.pts.map(([x, y]) => dist(where(goal), point(goal.map, x, y, spawn.f === 'e' ? null : 'l'))));
+		assert.ok(yd <= 15, `step ${s}: within 15 yd of ${kind} ${id} (${yd.toFixed(0)} yd)`);
+	}
+});
+
+// #4644, #4645 (FurkanZhlp's notes on #4310): on Corin's Crossing's step the three kills that leave Darrowshire
+// Spirits carried no quest, so the Engine ticked them once any later quest goal of the step was done (the Mortar and
+// Pestle's 6022.1): the rows went at 2 of 15 spirits. They belong to Defenders of Darrowshire (5211) and stay until it
+// is ready. The goto kept the default 8 yd arrival at the town's middle while the tip sends players to its outskirts:
+// it is reached within 150 yd. Sweep: every other kill row without a quest stands before goals of the one quest it
+// serves (Rift Spawn, Surena Caledon, Sunderbark, Ulathek) or is a reputation or profession kill.
+test("forever/horde/50-60/05-eastern-plaguelands.guide: Corin's Crossing's spirit kills wait for Defenders of Darrowshire, and the town counts as reached at its edge (#4644, #4645)", { skip }, () => {
+	const list = goals('forever/horde/50-60/05-eastern-plaguelands.guide');
+	const talk = list[at(list, 'talk 11064 quest 5211.1 (Darrowshire Spirit)', (g) => g.t === 'talk' && g.quest === 5211)];
+	const kills = talk.step.goals.filter((g) => g.t === 'kill');
+	assert.deepEqual(kills.map((g) => [g.npc, g.quest, g.oi, g.optional]), [8530, 8531, 8532].map((npc) => [npc, 5211, undefined, true]));
+	const go = talk.step.goals.find((g) => g.t === 'goto');
+	assert.equal(go.r, 150, "the goto counts within 150 yd of Corin's Crossing's middle");
+});
+
+// #4850 (PierreAnken, 0.4.3.1): Velarok Windblade asked a level 51 Orc Hunter to hand in The Flame's Casing (3452,
+// carried from Tanaris) at 0/1. The Symbol of Ragnaros step is shown from level 52 (its elite cultists, 47-50, two or
+// more under the player), but the hand-in had no gate, so under 52 the guide went straight to it. The hand-in and the
+// rest of Velarok's chain, through the Hoard (3481), are shown from 52 too; under it the route rides on to Blackrock
+// Mountain with the quest carried. Sweep: Mok'thardin's and Shaky's hand-ins in 40-50/01 (571, 606) follow gorilla steps
+// gated at 39-40 the same way, listed on the issue.
+test("forever/horde/50-60/01-un-goro-crater.guide: PierreAnken's report: Velarok's hand-in and chain wait for level 52, as the Symbol of Ragnaros does (#4850)", { skip }, (t) => {
+	const guide = 'forever/horde/50-60/01-un-goro-crater.guide';
+	const list = goals(guide);
+	const symbol = list[at(list, 'collect 10552 quest 3452.1 (Symbol of Ragnaros)', (g) => g.t === 'collect' && g.item === 10552)];
+	const handIn = at(list, 'turnin 3452', is('turnin', 3452));
+	const hoard = at(list, 'turnin 3481', is('turnin', 3481));
+	assert.equal(levelFrom(symbol.step), 52, 'the Symbol from level 52');
+	assert.ok(symbol.s < list[handIn].s, 'the Symbol before the hand-in');
+	for (const { step, s } of list.slice(handIn, hoard + 1)) assert.equal(levelFrom(step), 52, `step ${s} "${step.title}" from level 52`);
+	// CI's public data lacks quests this guide names (Forever-only ones: 87492, 87494): there the Engine opens no guide
+	// and both read false at any level. Skip on such data, saying so; the release data has them.
+	const file = path.join(OFFICIAL_DIR, guide);
+	const { diag } = compileSources([{ file, text: fs.readFileSync(file, 'utf8') }], (data = data || loadData(DATA)));
+	const missing = diag.errors.filter((e) => / is not in data/.test(e.message));
+	if (missing.length) return t.skip(`this data lacks what ${guide} names (${missing[0].message.replace(/;.*$/, '')}, ${missing.length} lines): the Engine cannot open it`);
+	const who = { race: 'Orc', raceName: 'Orc', faction: 'Horde', cls: 'HUNTER', className: 'Hunter' };
+	const shown = (level, before) => engineRun(guide, { ...who, level }, { before: `w.complete({ 3441, 3442, 3443 }); ${before}`, script: `emit({ symbol = E.Applies(${symbol.s}), handIn = E.Applies(${list[handIn].s}) })` });
+	assert.deepEqual(shown(51, 'w.onQuest(3452, { 1 })'), { symbol: false, handIn: false }, 'at 51 with the quest at 0/1: neither the Symbol nor Velarok');
+	assert.deepEqual(shown(52, 'w.onQuest(3452, { 1 })'), { symbol: true, handIn: true }, 'at 52: the Symbol, then Velarok');
+	assert.equal(shown(52, 'w.onQuest(3452, { 1 }); w.finish(3452)').handIn, true, 'at 52 with the Symbol: Velarok');
+});
+
+// #4924 (PierreAnken, 0.4.4.1): Thal'trak Proudtusk asked a level 52 Orc Hunter to hand in Krom'Grul (3822) at 0/1. The
+// game offers it from 48 in Sha'ni Proudtusk's window right after Dreadmaul Rock (3821) is handed in, while the guide
+// takes it from 53: taken there under 53, the guide had passed Krom'Grul's step (`when onquest`) and showed the hand-in.
+// Krom'Grul's step now waits for 53 as the accept does, and the hand-in for the quest ready. Sweep: every leveling
+// guide's level-gated accept of a quest the game offers below the gate, with later work or a hand-in of it not gated
+// the same way: the other four are deliveries with no work to miss (269, 292, 5048, 2).
+test("forever/horde/50-60/01-un-goro-crater.guide: PierreAnken's report: Krom'Grul waits for 53 and Thal'trak's hand-in for the quest ready (#4924)", { skip }, (t) => {
+	const guide = 'forever/horde/50-60/01-un-goro-crater.guide';
+	const list = goals(guide);
+	const work = list[at(list, 'collect 11058 quest 3822', (g) => g.t === 'collect' && g.quest === 3822)];
+	const handIn = list[at(list, 'turnin 3822', is('turnin', 3822))];
+	assert.ok(work.s < handIn.s, "Krom'Grul before Thal'trak");
+	const file = path.join(OFFICIAL_DIR, guide);
+	const { diag } = compileSources([{ file, text: fs.readFileSync(file, 'utf8') }], (data = data || loadData(DATA)));
+	const missing = diag.errors.filter((e) => / is not in data/.test(e.message));
+	if (missing.length) return t.skip(`this data lacks what ${guide} names (${missing[0].message.replace(/;.*$/, '')}, ${missing.length} lines): the Engine cannot open it`);
+	const who = { race: 'Orc', raceName: 'Orc', faction: 'Horde', cls: 'HUNTER', className: 'Hunter' };
+	const shown = (level, before) => engineRun(guide, { ...who, level }, { before: `w.complete({ 3821 }); ${before}`, script: `emit({ work = E.Applies(${work.s}), handIn = E.Applies(${handIn.s}) })` });
+	assert.deepEqual(shown(52, 'w.onQuest(3822, { 1 })'), { work: false, handIn: false }, "at 52 with the quest at 0/1: neither Krom'Grul nor Thal'trak");
+	assert.deepEqual(shown(53, 'w.onQuest(3822, { 1 })'), { work: true, handIn: false }, "at 53 at 0/1: Krom'Grul, not yet Thal'trak");
+	assert.equal(shown(53, 'w.onQuest(3822, { 1 }); w.finish(3822)').handIn, true, "with Sha'ni's nose-ring: Thal'trak");
+});
+
+// #4863 (utricularian, 0.4.3.1): the Horde Plaguelands guide's "Go to Light's Hope Chapel" point was 71.0,52.0 typed
+// in the guide's Era frame, though they are Forever-frame numbers (the map the game shows): read in the Era frame they
+// lie some 450 yd west-north-west of the chapel. The point is the chapel itself, from the spawns of Duke Nicholas
+// Zverenhoff, Carlin Redpath and Betina Bigglezink inside it (npcs.json, Forever frame 71.54-71.6,49.95-50.04; Era
+// 81.3-81.4,59.7-59.8). Sweep: the two frames differ on four maps (Mulgore, the Eastern Plaguelands, Redridge, Stormwind);
+// no other typed Era-frame goto of any guide reads nearer the NPCs and objects of its own and the next step, or a flight
+// point its label names, in the Forever frame.
+test("forever/horde/50-60/05-eastern-plaguelands.guide: utricularian's report: the Light's Hope Chapel point is inside the chapel (#4863)", { skip }, () => {
+	const list = goals('forever/horde/50-60/05-eastern-plaguelands.guide');
+	const duke = list[at(list, 'turnin 6030 (Duke Nicholas Zverenhoff)', is('turnin', 6030))];
+	const go = list.find(({ goal, s }) => goal.t === 'goto' && s === duke.s - 1);
+	assert.ok(go, 'the walk to the chapel is the step before the chapel stop');
+	const { point } = makeProjector(data.mapFrames);
+	// A compiled goal's point is in the Era frame with `f: "e"` (typed in the guide), else in the Forever frame (the data's).
+	const where = (g) => point(g.map, g.x, g.y, g.f === 'e' ? null : 'l');
+	assert.equal(go.goal.map, duke.goal.map, 'the same map as the Duke');
+	const yd = dist(where(go.goal), where(duke.goal));
+	assert.ok(yd <= 15, `within 15 yd of Duke Nicholas Zverenhoff inside the chapel (${yd.toFixed(0)} yd)`);
 });

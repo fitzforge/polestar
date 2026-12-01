@@ -24,18 +24,19 @@ use serde_json::Value;
 
 /// The 0.3.7 base's core at login: next at c0c99712a (0.3.7 final), this test's script, 2026-11-11: 11,003 KiB.
 const LOGIN_BASE: f64 = 11003.0;
-/// KiB (Lua 5.1, 64-bit), measured on next f5bd74406e (2026-11-26, #4143), three runs reading the same:
-/// the core at login 14,883 at the post-merge runner's checkout path, 14,858 at a 30-character local one; the
-/// settings' addon loaded 2,448, opened 4,193, peak 5,595. Each budget is that figure plus 3 % (docs/CI.md,
+/// KiB (Lua 5.1, 64-bit), measured at the 0.4.4 code freeze (2026-11-29): the core at login 16,215 at a 32-character
+/// local checkout path, 16,240 at the post-merge runner's (the node spawn data for the markers 334 KiB with its code,
+/// the danger hubs +128, the node markers +75, the profession guide window +81, the travel tables -124); the
+/// settings' addon loaded 2,733, opened 4,510, peak 5,882. Each budget is that figure plus 3 % (docs/CI.md,
 /// "Memory budgets"). The login budget is set on the runner's figure: the harness loads every file by its
 /// absolute path, and each file's chunk name and the loader's file lists keep that path, about 0.7 KiB a
 /// character, so the runner's longer checkout reads 17 to 25 KiB more than a local run of the same tree. A table
 /// whose keys pass a power of two doubles its hash part, so the login can jump by tens of KiB at once (Engine.lua's
 /// `Own` at 512 keys, the class cards' 1,034 class quests).
-const LOGIN: f64 = 15330.0;
-const LOADED: f64 = 2522.0;
-const OPENED: f64 = 4319.0;
-const PEAK: f64 = 5763.0;
+const LOGIN: f64 = 16728.0;
+const LOADED: f64 = 2815.0;
+const OPENED: f64 = 4646.0;
+const PEAK: f64 = 6059.0;
 
 fn n(v: &Value) -> f64 {
 	v.as_f64().unwrap_or_else(|| panic!("not a number: {v}"))

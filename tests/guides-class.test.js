@@ -245,3 +245,60 @@ test('Terror of the Desert Skies is no class quest and waits for the Primitive D
 	assert.ok(!q.classes, `78830 has no class limit (classes ${q.classes})`);
 	assert.deepEqual(q.pre, [78823], '78830 waits for the drawing quest, 78823');
 });
+
+// The Dungeon Set 2 guides name the set's eight pieces as their reward, a line per slot (helm to boots), each line
+// the slot's cut for every spec the hand-ins offer (one for a Hunter, four for a Druid): the guide menu shows the
+// items with their icons and the game's tooltips, not words about them.
+const SET2 = GUIDES.filter((g) => /^forever\/class\/[a-z]+\/dungeon-set-2\.guide$/.test(g.rel));
+const rewardLines = (g) => {
+	const lines = new Map();
+	for (const r of g.ast.header.reward || []) {
+		if (!lines.has(r.line)) lines.set(r.line, []);
+		lines.get(r.line).push(r);
+	}
+	return [...lines.values()];
+};
+
+test('every Dungeon Set 2 guide rewards the eight pieces: a line per slot, each with one item per cut', () => {
+	assert.equal(SET2.length, 9, 'one Dungeon Set 2 guide per class');
+	for (const g of SET2) {
+		const lines = rewardLines(g);
+		assert.equal(lines.length, 8, `${g.rel}: eight reward lines`);
+		const cuts = lines[0].length;
+		for (const line of lines) {
+			assert.ok(line.every((r) => r.item), `${g.rel}: \`reward item\` lines only`);
+			assert.equal(line.length, cuts, `${g.rel}: every line holds the same ${cuts} cut(s)`);
+		}
+	}
+});
+
+const ITEM_BUILD = fs.existsSync(WAGO) ? fs.readdirSync(WAGO).filter((b) => PRODUCTS.forever.family.test(b) && fs.existsSync(path.join(WAGO, b, 'Item.csv'))).sort(compareVersions).pop() : null;
+test('the Dungeon Set 2 rewards are the class\'s set: Deliana\'s and Mokvar\'s pieces, every piece the hand-ins pay, one armour type, a slot per line', { skip: needs('quests.json', 'items.json') || (ITEM_BUILD ? false : 'no cached Forever client Item table (forge data build)') }, () => {
+	load();
+	const items = JSON.parse(fs.readFileSync(path.join(DATA, 'items.json'), 'utf8'));
+	const table = new Map(parseCsv(fs.readFileSync(path.join(WAGO, ITEM_BUILD, 'Item.csv'), 'utf8')).map((r) => [Number(r.ID), r]));
+	const slot = (id) => { const t = Number(table.get(id).InventoryType); return t === 20 ? 5 : t; }; // a robe is a chest
+	const contents = new Map(); // bag -> the pieces in it
+	for (const [id, it] of Object.entries(items)) for (const bag of it.containers || []) contents.set(bag, [...(contents.get(bag) || []), Number(id)]);
+	for (const g of SET2) {
+		const ids = rewardLines(g).flat().map((r) => r.item);
+		const givers = [...g.quests].filter((q) => quests[q] && quests[q].title === 'An Earnest Proposition').flatMap((q) => quests[q].start.npc);
+		assert.ok(givers.length >= 1, `${g.rel}: the trade-in givers`);
+		for (const id of ids) {
+			assert.ok(items[id], `${g.rel}: item ${id} is in items.json`);
+			for (const npc of givers) assert.ok((items[id].vendors || []).includes(npc), `${g.rel}: ${items[id].name} (${id}) is one of npc ${npc}'s set pieces`);
+			assert.ok(table.has(id), `${g.rel}: item ${id} is in the client's Item table`);
+		}
+		// Every wearable piece the chain's quests pay, outright, as a choice or in a reward bag, is in the reward.
+		const paid = [...g.quests].filter((q) => quests[q] && quests[q].classes).flatMap((q) => {
+			const r = quests[q].rewards || {};
+			return [...(r.items || []), ...(r.choices || [])].flatMap((id) => contents.get(id) || [id]);
+		}).filter((id) => table.has(id) && slot(id) > 0);
+		assert.ok(paid.length >= 5, `${g.rel}: the hand-ins pay pieces (${paid.length})`);
+		for (const id of paid) assert.ok(ids.includes(id), `${g.rel}: ${items[id] && items[id].name} (${id}), a hand-in's piece, is in the reward`);
+		assert.equal(new Set(ids.map((id) => `${table.get(id).ClassID}/${table.get(id).SubclassID}`)).size, 1, `${g.rel}: one armour type`);
+		const slots = rewardLines(g).map((line) => new Set(line.map((r) => slot(r.item))));
+		assert.ok(slots.every((s) => s.size === 1), `${g.rel}: each line is one slot`);
+		assert.deepEqual(slots.map((s) => [...s][0]), [1, 3, 5, 9, 10, 6, 7, 8], `${g.rel}: helm, shoulders, chest, bracers, gloves, belt, legs, boots`);
+	}
+});

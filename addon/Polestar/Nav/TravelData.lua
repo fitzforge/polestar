@@ -468,7 +468,7 @@ N.RegisterTravelData({
 		{a={"Valanaar Skydocks",2991,1953.2,1003.3,2521,58.03,80.98,"l",16628,{wx=1957.3,wy=1003.1,z=663}},ab=147,b={"Mulgore",1,-786.7,371.4,1412,34.25,25.68,"l",215,190},ba=84,faction=2,id="airship-zephras-mulgore",kind="airship",waitA=170,waitB=170},
 		{a={"Stormwind",0,-8346.5,514,1453,69.58,30.27,"l",1519,91.8},ab=74,b={"Ironforge",0,-4840.3,-1330.5,1455,78.02,51.37,"e",1537,501.9},ba=74,faction=1,id="tram-stormwind-ironforge",kind="tram",waitA=68,waitB=68},
 	},
-	-- walk-in portals, one way a -> b: id, destination name and area, ends as transports (with z), seconds (the loading screen), item (one the player must carry, else none), npc (the NPC who teleports the player who asks, else none)
+	-- walk-in portals, one way a -> b: id, destination name and area, ends as transports (with z), seconds (the loading screen), item (one the player must carry, else none), npc (the NPC who teleports the player who asks, else none), faction (1 Alliance, 2 Horde, else both), race (the one race that may take it, else any)
 	portals = {
 		{a={"Darnassus",1,9947.5,2630,1457,29.13,41.21,"e",1657,1318.7},area=702,b={"Rut'theran Village",1,8785.8,967,1438,55.93,89.74,"e",702,30.2},id="portal-ruttheran",name="Rut'theran Village",seconds=5},
 		{a={"Rut'theran Village",1,8799.4,969.8,1438,55.87,89.34,"e",702,30.4},area=1657,b={"Darnassus",1,9946.3,2613,1457,30.75,41.39,"e",1657,1316.3},id="portal-darnassus",name="Darnassus",seconds=5},
@@ -478,7 +478,9 @@ N.RegisterTravelData({
 		{a={"Gnomeregan",0,-5096.8,750.2,1426,21.36,37.15,"e",133,260.6},area=35,b={"Booty Bay",0,-14460,463.3,1434,27.54,77.37,"e",35,15.2},id="portal-booty-bay",item=9173,name="Booty Bay",seconds=5},
 		{a={"Shrine of Akir",2991,3089.5,584.5,2521,65.56,50.34,"l",16629,844.3},area=16630,b={"Rohashi Spires",2991,3079.8,426.5,2521,68.4,50.6,"l",16630},id="portal-rohashi-spires",name="Rohashi Spires",seconds=5},
 		{a={"Rohashi Spires",2991,2981.6,54.9,2521,75.08,53.25,"l",16630,1181.9},area=16638,b={"Valanaar",2991,2000.7,543.3,2521,66.3,79.7,"l",16638,658.7},id="portal-valanaar",name="Valanaar",seconds=5},
+		{a={"Dalaran",0,450.7,446.2,1416,12.04,56.21,"e",279,110.7},area=1519,b={"Stormwind City",0,-8999.8,856.4,1453,49.87,86.67,"l",1519,29.6},faction=1,id="portal-skyborne-stormwind",name="Stormwind City",race="Skyborne",seconds=6.5},
 		{a={"Sanath Lim-yo",1,3648,-4702.7,1447,28.11,50.09,"e",nil,121.1},area=0,b={"Azshara Tower",1,3778,-4612,1447,26.33,46.25,"e",nil,227.3},id="portal-azshara-tower",name="Azshara Tower",npc="Sanath Lim-yo",seconds=5},
+		{a={"Nyrill",1,3777.1,-4619.2,1447,26.47,46.27,"e",nil,227.4},area=0,b={"Sanath Lim-yo's camp",1,3641,-4702,1447,28.1,50.3,"e",nil,120.9},id="portal-azshara-tower-down",name="Sanath Lim-yo's camp",npc="Nyrill",seconds=5},
 	},
 	-- bind location names (as GetBindLocation reports them), AreaTable area (WoW Forever client build 1.60.1.70888), innkeeper NPC, position
 	inns = {
@@ -1299,8 +1301,8 @@ N.RegisterCrossings({
 		{ id = "carbonite-ashenvale--felwood", a = { map = 1440, c = 1, wx = 3454.4, wy = -1520.7, r = 30 }, b = { map = 1448, c = 1, wx = 3579.4, wy = -1515.7, r = 30 } },
 		{ id = "carbonite-ashenvale--azshara", a = { map = 1440, c = 1, wx = 2843.3, wy = -3753, r = 30 }, b = { map = 1447, c = 1, wx = 2796.6, wy = -3820.7, r = 30 } },
 		{ id = "carbonite-ashenvale--the-barrens", a = { map = 1440, c = 1, wx = 1357.7, wy = -2257.7, r = 30 }, b = { map = 1413, c = 1, wx = 847, wy = -2285.7, r = 30 } },
-		{ id = "carbonite-felwood--moonglade", a = { map = 1448, c = 1, wx = 6812.9, wy = -2094.1, r = 30 }, b = { map = 1450, c = 1, wx = 7380.1, wy = -2206.9, r = 30 } },
-		{ id = "carbonite-felwood--winterspring", a = { map = 1448, c = 1, wx = 6812.9, wy = -2094.1, r = 30 }, b = { map = 1452, c = 1, wx = 6897.5, wy = -2301.8, r = 30 } },
+		{ id = "carbonite-felwood--moonglade", a = { map = 1448, c = 1, wx = 7091.2, wy = -2118.8, z = 581, r = 30 }, b = { map = 1450, c = 1, wx = 7380.1, wy = -2206.9, r = 30 } },
+		{ id = "carbonite-felwood--winterspring", a = { map = 1448, c = 1, wx = 6953.2, wy = -2264.3, z = 590, r = 30 }, b = { map = 1452, c = 1, wx = 6897.5, wy = -2301.8, r = 30 } },
 		{ id = "carbonite-durotar--orgrimmar", a = { map = 1411, c = 1, wx = 1375.5, wy = -4370.4, r = 30 }, b = { map = 1454, c = 1, wx = 1484.4, wy = -4416.8, r = 30 } },
 		{ id = "carbonite-durotar--the-barrens", a = { map = 1411, c = 1, wx = 292.6, wy = -3929.4, r = 30 }, b = { map = 1413, c = 1, wx = 274.8, wy = -3538.2, r = 30 } },
 		{ id = "carbonite-stranglethorn-vale--duskwood", a = { map = 1434, c = 0, wx = -11347, wy = -383.4, r = 30 }, b = { map = 1431, c = 0, wx = -11291.8, wy = -368.2, r = 30 } },
@@ -1494,6 +1496,20 @@ N.RegisterCrossings({
 			{ map = 1438, c = 1, wx = 9765.5, wy = 1557.4, z = 1266, r = 5 },
 			{ map = 1438, c = 1, wx = 9722, wy = 1555.4, z = 1256, r = 6 },
 			{ map = 1438, c = 1, wx = 9711.5, wy = 1538.6, z = 1256, r = 8 },
+		} },
+		{ id = "blackfathom-sunken-ruins", name = "Blackfathom Deeps", open = "mouth", nodes = {
+			{ map = 1440, c = 1, wx = 4127.5, wy = 867.3, z = 10, r = 8 },
+			{ map = 1440, c = 1, wx = 4147.9, wy = 864.4, z = 4, r = 5 },
+			{ map = 1440, c = 1, wx = 4156.3, wy = 893.8, z = -1, r = 5 },
+			{ map = 1440, c = 1, wx = 4131.3, wy = 901.9, z = -7, r = 5 },
+			{ map = 1440, c = 1, wx = 4143.6, wy = 906.5, z = -16, r = 5 },
+			{ map = 1440, c = 1, wx = 4164.8, wy = 922.7, z = -11, r = 6 },
+			{ map = 1440, c = 1, wx = 4177.1, wy = 939.4, z = -15, r = 6 },
+			{ map = 1440, c = 1, wx = 4189.8, wy = 931.3, z = -12, r = 6 },
+			{ map = 1440, c = 1, wx = 4215.5, wy = 915.7, z = -10, r = 8 },
+			{ map = 1440, c = 1, wx = 4239.7, wy = 901.9, z = -8, r = 8 },
+			{ map = 1440, c = 1, wx = 4265.5, wy = 901.9, z = -12, r = 8 },
+			{ map = 1440, c = 1, wx = 4281.2, wy = 901.9, z = -14, r = 8 },
 		} },
 	},
 	-- parts of a zone no walk joins to the rest of it: id, name, uiMap, continent, world box (top, bottom: wx; left, right: wy),

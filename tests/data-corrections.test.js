@@ -1187,12 +1187,14 @@ test('Horde Triage (6622) is completed at Doctor Gregory Victor in Hammerfall (#
 });
 
 // 司徒王朗 (#4157): Mother's Milk's line "Milked" ticks when Ragged John milks a player Mother Smolderweb has poisoned;
-// typed as a talk, the Blackrock Spire hand-in guide sent players to talk to him without the poison.
-test("Mother's Milk (4866) is an event, not a talk at Ragged John (#4157)", () => {
+// typed as a talk, the Blackrock Spire hand-in guide sent players to talk to him without the poison. With no place,
+// the hand-in guide after the run only said "Not finished yet" while the player, still poisoned, went elsewhere:
+// the event is at Ragged John, the quest's own giver and ender.
+test("Mother's Milk (4866) is an event at Ragged John, not a talk (#4157)", () => {
 	const objs = corrections.quests[4866].set.objectives;
 	assert.equal(objs.length, 1, 'one objective');
 	assert.deepEqual([objs[0].type, objs[0].id, objs[0].text], ['event', null, 'Milked']);
-	assert.ok(!('map' in objs[0]), 'no place: the hand-in guide lists it as not finished');
+	assert.deepEqual([objs[0].map, objs[0].f, objs[0].x, objs[0].y], [1428, 'l', 65.06, 23.69], "Ragged John's spot at Flame Crest");
 });
 
 // Moduki (#4188): Kodo Roundup's kodos are tamed with the Kodo Kombobulator and counted at Smeed's camp; the quest
@@ -1228,6 +1230,24 @@ test('The Return of the King? (95198) says to use the SI:7 Disguise Kit and reli
 test("Tabetha's Task (2861) is closed for good once Stinglasher (7731) is taken (#4508)", () => {
 	assert.deepEqual(corrections.quests[2861].set.excl, [7731]);
 	assert.ok(closedByOf(2861, { 2861: { id: 2861, breadcrumbFor: 2846, excl: [7731] } }).includes(7731), 'Lookup reads it as closing the lead-in');
+});
+
+// Maraudon's quests out in the caves (#4379): the pick-up guide's steps had the rows but not how they are done.
+test("The Pariah's Instructions and Vyletongue Corruption say how they are done, and what is left inside (#4379)", () => {
+	const { quests } = require('../data/mechanics-public.json');
+	const how = (id) => quests[id].steps.slice().sort((a, b) => a.n - b.n).map((s) => s.fact).join(' ');
+	assert.match(how(7067), /Nameless Prophet.*first.*Amulet of Spirits/);
+	assert.match(how(7067), /amulet on each Khan's spirit/);
+	assert.match(how(7067), /Maraudos and Veng, are inside/);
+	assert.match(how(7067), /use one of the gems/);
+	for (const id of [7029, 7041]) {
+		assert.match(how(id), /Coated Cerulean Vial at the orange crystal pool/);
+		assert.match(how(id), /Inside Maraudon/);
+	}
+	assert.match(how(2930), /3005-A.*outside the instance.*Inside Gnomeregan/);
+	assert.match(how(4201), /Nagmara's Vial.*Golakka Crater/);
+	assert.match(how(4743), /Unforged Seal.*Orb of Draconic Energy/);
+	assert.match(how(2926), /Irradiated Invader.*outside Gnomeregan's door/);
 });
 
 // #4454's sweep: the Horde's Alcaz Prison chain has the same kind of quest. Right Place, Wrong Time's one line,

@@ -450,6 +450,24 @@ local function tooltip(self)
 	GameTooltip:Show()
 end
 
+-- SetPassThroughButtons is restricted in combat on Forever, and a pcall round it still shows the blocked-action
+-- popup (#4819): a marker made in a fight lets the right button through once the fight ends (PLAYER_REGEN_ENABLED).
+local passPending = {}
+local function passRightButton(f)
+	if not f.SetPassThroughButtons then return end
+	if InCombatLockdown and InCombatLockdown() then
+		passPending[#passPending + 1] = f
+		return
+	end
+	pcall(f.SetPassThroughButtons, f, "RightButton")
+end
+ns.RegisterEvent("PLAYER_REGEN_ENABLED", function()
+	if #passPending == 0 then return end
+	local list = passPending
+	passPending = {}
+	for i = 1, #list do passRightButton(list[i]) end
+end)
+
 -- A marker: the mob ring (under), the medallion, the skull.
 local function newDot(parent)
 	local f = ns.CreateFrameUnder("Frame", nil, parent or view.frame)
@@ -466,7 +484,7 @@ local function newDot(parent)
 		if t.SetSnapToPixelGrid then t:SetSnapToPixelGrid(false); t:SetTexelSnappingBias(0) end
 	end
 	f:EnableMouse(true)
-	if f.SetPassThroughButtons then pcall(f.SetPassThroughButtons, f, "RightButton") end
+	passRightButton(f)
 	f:SetScript("OnEnter", tooltip)
 	f:SetScript("OnLeave", function() GameTooltip:Hide() end)
 	return f
