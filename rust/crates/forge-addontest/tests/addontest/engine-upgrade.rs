@@ -796,3 +796,96 @@ emit({{ live = E.GetLiveStep() or false, status = status, done = (PolestarCharDB
 	assert_eq!(out["status"][8], "upcoming", "the rest of the guide stays: {out}");
 	assert_eq!(out["done"], false, "{out}");
 }
+
+// #3465 (0.4.1.1 -> 0.4.2.1, Horde Stranglethorn Vale 40-50 at 25 and 50%: 6 and 26 steps back): a save keeps the
+// keys of the steps its plan put in from the guides leading here (Own.feederPlan: the guide before's accept of 500,
+// its kill and hand-in, cut from that guide's steps to 500's goals), which neither the guide nor any release lists.
+// Read as unknown, their stretch noted nothing the update added, and its new accept at the camp (600) held the
+// player there. Read as the cut steps they are, 600 passes behind the player.
+const FEED_A: &str = r#"
+local M = 1429
+local function a(q, x) return { t = "accept", quest = q, title = "Quest " .. q, map = M, x = x or 50, y = 50 } end
+local function t(q, x) return { t = "turnin", quest = q, title = "Quest " .. q, map = M, x = x or 50, y = 50 } end
+Polestar.RegisterGuide({ id = "test/a", pack = "test", title = "Before", faction = "Alliance", minLevel = 1, maxLevel = 10, next = "test/b", steps = {
+	{ title = "Camp", goals = { a(502, 52), a(500, 52) } },
+	{ title = "Wolves", goals = { { t = "goto", map = M, x = 53, y = 50 }, { t = "kill", target = "Wolf", npc = 299, count = 5, quest = 500, oi = 1, map = M, x = 53, y = 50 }, t(500, 52) } },
+} })
+"#;
+
+fn feed_b(camp: &str) -> String {
+	format!(
+		r#"
+local M = 1429
+local function a(q, x, pre) return {{ t = "accept", quest = q, title = "Quest " .. q, map = M, x = x or 50, y = 50, pre = pre }} end
+local function t(q, x) return {{ t = "turnin", quest = q, title = "Quest " .. q, map = M, x = x or 50, y = 50 }} end
+Polestar.RegisterGuide({{ id = "test/b", pack = "test", title = "After", faction = "Alliance", minLevel = 10, maxLevel = 20, steps = {{
+	{{ title = "Start", goals = {{ a(100, 20) }} }},
+	{{ title = "Hand in 100", goals = {{ t(100) }} }},
+	{{ title = "Camp", goals = {{ {camp} }} }},
+	{{ title = "Take 103", goals = {{ a(103) }} }},
+	{{ title = "Hand in 103", goals = {{ t(103) }} }},
+}} }})
+"#
+	)
+}
+
+#[test]
+fn a_saved_feeder_step_from_the_guide_before_is_read_as_its_cut_step_and_never_holds_the_player_back_3465() {
+	// The release the save was made with: 501 needs 500, which only the guide before gives, so the plan put
+	// 500's steps in before the camp.
+	let before = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: WORLD.replace("w.complete({ 100, 102 })", "w.complete({ 100 })"),
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml"])],
+		saved: vec![("Polestar".to_string(), r#"PolestarCharDB = { schema = 1, tabs = { "test/b" }, activeTab = 1 }"#.to_string())],
+		login: false,
+		script: format!(
+			r#"{TEST_PACK}
+{TEST_SOURCE}
+{FEED_A}
+{}
+E = Polestar.Engine
+stub.login(); stub.advance(0.25)
+stub.fire("QUEST_LOG_UPDATE"); stub.advance(11)
+local feeders = {{}}
+for i, step in ipairs(E.GetGuide().steps) do
+	if step.feeder then feeders[#feeders + 1] = i end
+end
+stub.fire("PLAYER_LOGOUT")
+emit({{ feeders = feeders, shapes = PolestarCharDB.shapes["test/b"], keys = PolestarCharDB.stepKeys["test/b"] }})"#,
+			feed_b("a(501, 50, { 500 })")
+		),
+	})
+	.remove(0);
+	assert_eq!(before["feeders"].as_array().map_or(0, |a| a.len()), 2, "500's two steps planned in: {before}");
+	let saved = format!(
+		r#"PolestarCharDB = {{ schema = 1, tabs = {{ "test/b" }}, activeTab = 1, shapes = {{ ["test/b"] = {} }}, stepKeys = {{ ["test/b"] = {} }} }}"#,
+		forge_addontest::lua_value(&before["shapes"]),
+		forge_addontest::lua_value(&before["keys"])
+	);
+	// The update: a new accept (600) at the camp. The player took 500 and 501 on the way and is at 103's hand-in.
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: WORLD.replace("w.complete({ 100, 102 })", "w.complete({ 100, 500, 501 })"),
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml"])],
+		saved: vec![("Polestar".to_string(), saved)],
+		login: false,
+		script: format!(
+			r#"{TEST_PACK}
+{TEST_SOURCE}
+{FEED_A}
+{}
+E = Polestar.Engine
+local function h(s) local x = 5381 for i = 1, #s do x = (x * 33 + s:byte(i)) % 4294967296 end return x end
+Polestar.LegacyStepsLoad = function() return {{ ["test/b"] = {{ [h("accept:501")] = "accept:501" }} }} end
+stub.login(); stub.advance(0.25)
+stub.fire("QUEST_LOG_UPDATE"); stub.advance(11)
+local g = E.GetGuide()
+emit({{ live = E.GetLiveStep() or false, title = g.steps[E.GetLiveStep() or 1].title, new = E.GetStepView(3).goals[2].status }})"#,
+			feed_b("a(501, 50, { 500 }), a(600, 51)")
+		),
+	})
+	.remove(0);
+	assert_eq!(out["title"], "Hand in 103", "at 103's hand-in, where the player was: {out}");
+	assert_eq!(out["new"], "na", "600, added at the camp behind the player, passes: {out}");
+}
