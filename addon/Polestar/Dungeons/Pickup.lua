@@ -3004,15 +3004,17 @@ function Dungeons.PickupKeys(id)
 	return keys
 end
 
--- The orders kept for several dungeons' guides (CharState().dungeonPickups), less those of guides no tab holds:
--- each choice of dungeons is a key of its own, and they would pile up.
-local function pruneOrders(keep)
+--   Dungeons.PruneOrders(field, kind, keep)
+--       the orders kept for several dungeons' guides of planner kind `kind` (CharState()[field]: "dungeonPickups",
+--       "dungeonHandins"), less those of guides no tab holds but `keep`: each choice of dungeons is a key of its
+--       own, and they would pile up.
+function Dungeons.PruneOrders(field, kind, keep)
 	local s = ns.CharState()
-	local all = type(s.dungeonPickups) == "table" and s.dungeonPickups or nil
+	local all = type(s[field]) == "table" and s[field] or nil
 	if not all then return end
 	local open = { [keep] = true }
 	for _, gid in pairs(type(s.tabs) == "table" and s.tabs or {}) do
-		local id = type(gid) == "string" and gid:match("^lookup/" .. MULTI .. "/(.+)$")
+		local id = type(gid) == "string" and gid:match("^lookup/" .. kind .. "/(.+)$")
 		if id then open[id] = true end
 	end
 	for id in pairs(all) do
@@ -3094,7 +3096,7 @@ function Dungeons.PickupsGuide(id)
 	if #merged.take == 0 and #merged.fetch == 0 and work == 0 then return nil, "nothing" end
 	local kept = table.concat(keys, ",")
 	local steps, pre = route(kept, merged, outside, true)
-	pruneOrders(kept)
+	Dungeons.PruneOrders("dungeonPickups", MULTI, kept)
 	if #steps == 0 then return nil, "nothing" end
 	local last = steps[#steps]
 	for _, g in ipairs(tail) do last.goals[#last.goals + 1] = g end

@@ -88,15 +88,25 @@ D.Quest = function(key, id)
 	for _, q in ipairs(PAGES[key] and PAGES[key].quests or {}) do if q.id == id then return q end end
 end
 D.Attunements = function() return {} end
+D.AttunementState = function() return { done = true } end
+D.Entrance = function(key) local e = PAGES[key] and PAGES[key].entrance; if e then return e.map, e.x, e.y end end
+D.Bosses = function() return {} end
+D.ForMap = function() return nil end
 D.IsEnabled = function() return true end
 D.Load = function() return true end
 
--- The guide's steps: { title, accepts = { questId, ... }, entrance = bool, notes = { text, ... } }
+-- A quest in the log, its objective done or not.
+function logged(id, finished)
+	w.onQuest(id, { { text = "Boss", type = "monster", required = 1, fulfilled = finished and 1 or 0 } }, QUESTS[id].title)
+end
+
+-- The guide's steps: { title, accepts = { questId, ... }, turnins = { questId, ... }, entrance = bool, notes = { text, ... } }
 local function shape(def)
 	local out = {}
 	for _, s in ipairs(def and def.steps or {}) do
-		local row = { title = s.title, accepts = {}, notes = {}, entrance = false }
+		local row = { title = s.title, accepts = {}, turnins = {}, notes = {}, entrance = false }
 		for _, g in ipairs(s.goals) do
+			if g.t == "turnin" then row.turnins[#row.turnins + 1] = g.quest end
 			if g.t == "accept" then row.accepts[#row.accepts + 1] = g.quest end
 			if g.t == "goto" and g.entrance then row.entrance = true end
 			if g.t == "note" then row.notes[#row.notes + 1] = g.text end
@@ -179,4 +189,47 @@ emit({ id = def and def.id, n = def and #def.steps })
 `);
 	assert.equal(out.id, 'lookup/pickups/dungeon-a,dungeon-b');
 	assert.ok(out.n > 0);
+});
+
+// Several dungeons' hand-in trip (Dungeons/Handin.lua, Dungeons.HandinsGuide and Dungeons.HandInAll): after the
+// runs, every chosen dungeon's quests in the log on one route.
+const AFTER_RUNS = `
+for _, id in ipairs({ 99011, 99014, 99015, 99022, 99023, 99025 }) do logged(id, true) end
+logged(99026, false)
+`;
+
+test('after the runs, the chosen dungeons\' quests are handed in on one route, a shared ender once', () => {
+	const out = runPickups(`
+${AFTER_RUNS}
+local def = D.HandinsGuide("dungeon-a,dungeon-b")
+emit({ title = def and def.title, kind = def and def.kind, steps = shape(def) })
+`);
+	assert.equal(out.title, 'Dungeon A, Dungeon B: hand in the quests');
+	assert.equal(out.kind, 'handin');
+	assert.deepEqual(out.steps.map((s) => s.title), ['Giver Ten', 'Giver Twenty', 'Giver Thirty', 'Giver Forty', 'Giver Fifty']);
+	assert.deepEqual(out.steps.at(-1).turnins.slice().sort(), [99015, 99025]);
+	// The one not finished is a note, not a turn-in.
+	assert.ok(!out.steps.some((s) => s.turnins.includes(99026)));
+	assert.ok(out.steps.at(-1).notes.some((n) => n.includes('B carried')), out.steps.at(-1).notes.join(' | '));
+});
+
+test('one dungeon\'s hand-in guide is as before: its own title, its dungeon, its quests only', () => {
+	const out = runPickups(`
+${AFTER_RUNS}
+local def = D.HandinGuide("dungeon-a")
+local ids = {}
+for _, s in ipairs(shape(def)) do for _, q in ipairs(s.turnins) do ids[#ids + 1] = q end end
+table.sort(ids)
+emit({ title = def and def.title, dungeon = def and def.dungeon, ids = ids })
+`);
+	assert.deepEqual(out, { title: 'Dungeon A: hand in the quests', dungeon: 'dungeon-a', ids: [99011, 99014, 99015] });
+});
+
+test('a Lookup planner kind: "lookup/handins/<key>,<key>" builds the trip', () => {
+	const out = runPickups(`
+${AFTER_RUNS}
+local def = Polestar.Lookup.BuildGuide("handins", "dungeon-a,dungeon-b")
+emit({ id = def and def.id })
+`);
+	assert.equal(out.id, 'lookup/handins/dungeon-a,dungeon-b');
 });
