@@ -116,10 +116,34 @@ function ns.Decimal(x, places)
 	return (s:gsub("%.", function() return mark end))
 end
 
--- The coins' symbols, gold, silver, copper: the client's own
--- (GOLD_AMOUNT_SYMBOL...; German "G", "S", "K"), else Polestar's translated "g s c".
+-- The coins' symbols, gold, silver, copper, as the game draws money
+-- (GetMoneyString): the coin icons while its colorblind mode is off, the
+-- letters while it is on. The letters are the client's own
+-- (GOLD_AMOUNT_SYMBOL...; German "G", "S", "K"), else Polestar's translated
+-- "g s c". The mode is ENABLE_COLORBLIND_MODE, else the colorblindMode CVar
+-- (before the UI sets the global); a client that tells neither gets the
+-- letters. Asked at each call, so turning the mode on or off shows at the
+-- next redraw.
+local COIN_ICONS = {
+	"|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t",
+	"|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t",
+	"|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t",
+}
+local function colorblindMode()
+	local mode = ENABLE_COLORBLIND_MODE
+	if mode == nil then
+		local get = (C_CVar and C_CVar.GetCVar) or GetCVar
+		if get then
+			local ok, v = pcall(get, "colorblindMode")
+			if ok then mode = v end
+		end
+	end
+	if mode == nil then return true end
+	return tostring(mode) == "1"
+end
 local function coin(client, own) return type(client) == "string" and client ~= "" and client or own end
 function ns.CoinSymbols()
+	if not colorblindMode() then return COIN_ICONS[1], COIN_ICONS[2], COIN_ICONS[3] end
 	return coin(GOLD_AMOUNT_SYMBOL, L["g"]), coin(SILVER_AMOUNT_SYMBOL, L["s"]), coin(COPPER_AMOUNT_SYMBOL, L["c"])
 end
 
