@@ -23,12 +23,15 @@ local Costs = {
 	MIN = 0.8, -- Balanced's smallest multiplier: the A* heuristic's factor, so it never overstates a remaining cost
 }
 
--- The player's route style (nav.routeStyle): the multipliers of the grid's steps and the smallest of them. Graph
--- edges keep Balanced's baked costs in every style; the style prices every grid step (searches, connections,
--- refinement) and straightening. Fastest: the shortest walk (steep ground at 1.2 breaks near ties). Roads: a road
--- way is taken up to 1 / 0.5 = 2 times longer, and hills cost more.
+-- The player's route style (nav.routeStyle): the multipliers of the grid's steps and the smallest of them. The style
+-- prices every grid step (searches, connections, refinement) and straightening. Graph edges are baked in Balanced's
+-- numbers; Balanced and Roads read them as baked, Fastest (yardEdges) without Balanced's road discount and gentle
+-- slope surcharge: an edge baked at most 1.3 times its walked yards costs its yards (times its hostile hub factor),
+-- a dearer one as baked (water, steep and indoor ground keep their costs; Grid.edgeCost in Routing/Path.lua,
+-- #4954). Fastest: the shortest walk (steep ground at 1.2 breaks near ties). Roads: a road way is taken up to
+-- 1 / 0.5 = 2 times longer, and hills cost more.
 Costs.STYLES = {
-	fastest = { MULT = { [0] = 1.0, 1.0, 1.0, 1.2, 2.0, 1.0 }, MIN = 1.0 },
+	fastest = { MULT = { [0] = 1.0, 1.0, 1.0, 1.2, 2.0, 1.0 }, MIN = 1.0, yardEdges = true },
 	balanced = { MULT = Costs.MULT, MIN = Costs.MIN },
 	roads = { MULT = { [0] = 1.0, 0.5, 1.6, 4.0, 2.0, 1.0 }, MIN = 0.5 },
 }
@@ -45,6 +48,16 @@ end
 ---@return number
 function Costs.Min(style)
 	return Costs.STYLES[Costs.Style(style)].MIN
+end
+
+-- The smallest a yard can cost in style on a map with classes, graph edges included: the heuristics' factor. Balanced's
+-- baked edges reach Costs.MIN (a road), so the smaller of it and the style's own; Fastest's edges never cost less than
+-- their yards (yardEdges), so its own.
+---@param style string?
+---@return number
+function Costs.GraphMin(style)
+	local s = Costs.STYLES[Costs.Style(style)]
+	return s.yardEdges and s.MIN or math.min(Costs.MIN, s.MIN)
 end
 
 -- The profile of a UnitFactionGroup value: "Alliance" or "Horde"; nil for anything else (no faction yet, neutral),
