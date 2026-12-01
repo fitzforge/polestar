@@ -39,13 +39,24 @@ const CLIENT = String.raw`
 		end
 		return not conditional or matches, message
 	end
+	-- The client's target marker words (SLASH_TARGET_MARKER1-4; "/tm" when a
+	-- test defines none). A localized client may lack "/tm": a line with a word
+	-- it does not know runs nothing (the client prints its /help hint).
+	local markWords, unknown = {}, {}
+	for i = 1, 4 do
+		local w = _G["SLASH_TARGET_MARKER" .. i]
+		if w then markWords[w] = true end
+	end
+	if not next(markWords) then markWords["/tm"] = true end
 	local function execute(text)
 		for line in text:gmatch("[^\n]+") do
 			local command, message = line:match("^(%S+)%s*(.*)$")
-			assert(command == "/cleartarget" or command == "/targetexact" or command == "/stopmacro"
+			if command == "/tm" and not markWords[command] then unknown[#unknown + 1] = line; command = nil
+			elseif markWords[command] then command = "/tm" end
+			assert(command == nil or command == "/cleartarget" or command == "/targetexact" or command == "/stopmacro"
 				or command == "/tm" or command == "/ping", "unmodelled macro command: " .. line)
 			local active, value = options(message)
-			if active then
+			if command and active then
 				if command == "/cleartarget" then q.target = false
 				elseif command == "/targetexact" then q.target = visible[value] or q.target
 				elseif command == "/stopmacro" then break
@@ -106,8 +117,8 @@ const CLIENT = String.raw`
 	set("targetSimple", true)
 `;
 
-function run(script) {
-	return runAddon({ stubs: ['stub_qol.lua'], addons: [FILES], before: 'SLASH_PING1 = "/ping"',
+function run(script, before = '') {
+	return runAddon({ stubs: ['stub_qol.lua'], addons: [FILES], before: 'SLASH_PING1 = "/ping"\n' + before,
 		login: true, script: CLIENT + script }).emitted;
 }
 
@@ -336,6 +347,45 @@ test('uniform target macros retain their existing command sequence', () => {
 		assert.equal(row.macro, '/cleartarget [nocombat][dead]\n/targetexact Wolf\n/cleartarget [dead]\n'
 			+ '/targetexact [noexists] Boar\n/cleartarget [dead]\n/ping [@target]\n/tm [@target,harm,nodead] !8');
 	}
+});
+
+// The client's own target marker words (GlobalStrings, classic era). Brazilian
+// Portuguese is the one locale without "/tm", and its short "/ma" is also
+// SLASH_MAINASSISTON3 there; German keeps "/tm" first (#4181).
+const PTBR = 'SLASH_TARGET_MARKER1 = "/ma"; SLASH_TARGET_MARKER2 = "/ma"; '
+	+ 'SLASH_TARGET_MARKER3 = "/marcadordealvo"; SLASH_TARGET_MARKER4 = "/marcadordealvo"; SLASH_MAINASSISTON3 = "/ma"';
+const DEDE = 'SLASH_TARGET_MARKER1 = "/tm"; SLASH_TARGET_MARKER2 = "/zm"; '
+	+ 'SLASH_TARGET_MARKER3 = "/targetmarker"; SLASH_TARGET_MARKER4 = "/zielmarkierung"';
+const MARKED = `
+	setup()
+	for _, button in ipairs({ PolestarTargetButton, PolestarStepButton }) do
+		world(unit("Skeletal Fiend", true)); emit(click(button, "LeftButton"))
+		world(unit("Madame Eva")); emit(click(button, "LeftButton"))
+		world(unit("Skeletal Fiend", true)); emit(click(button, "RightButton"))
+	end
+	emit({ unknown = #unknown, rare = B.RareCardMacro("Rocklance") or false })
+`;
+
+test('a Brazilian Portuguese client, whose target marker has no /tm, gets the skull and the star (#4181)', () => {
+	const rows = run(MARKED, PTBR);
+	const last = rows.pop();
+	assert.deepEqual(rows.map(outcome), [
+		['Skeletal Fiend', 8, 0], ['Madame Eva', 1, 0], ['Skeletal Fiend', 8, 1],
+		['Skeletal Fiend', 8, 0], ['Madame Eva', 1, 0], ['Skeletal Fiend', 8, 1],
+	]);
+	assert.equal(last.unknown, 0, 'no macro line the client does not know');
+	for (const macro of [...rows.map((r) => r.macro), last.rare]) {
+		assert.match(macro, /\n\/marcadordealvo \[@target,[^\n]*[!~]\d(\n|$)/, macro);
+		assert.doesNotMatch(macro, /\n\/(tm|ma) /, macro);
+	}
+});
+
+test('a client with /tm among its target marker words keeps /tm (#4181)', () => {
+	const rows = run(MARKED, DEDE);
+	const last = rows.pop();
+	assert.deepEqual(rows.map(outcome).slice(0, 3), [['Skeletal Fiend', 8, 0], ['Madame Eva', 1, 0], ['Skeletal Fiend', 8, 1]]);
+	assert.equal(last.unknown, 0);
+	assert.ok(last.rare.endsWith('\n/ping [@target]\n/tm [@target,harm,nodead] !8'), last.rare);
 });
 
 test('in combat, a dead target is cleared before acquiring the next living mob while a living target with no match is kept (#3006)', () => {

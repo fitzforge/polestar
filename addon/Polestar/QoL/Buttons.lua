@@ -1978,6 +1978,23 @@ function Buttons.MarkRight()
 	return flag(UnitIsGroupAssistant, "player") and "set" or nil
 end
 
+-- The client's target marker command for a /tm line: "/tm" when it is one of
+-- the client's words (SLASH_TARGET_MARKER1-4) or none are defined, else the
+-- longest. A Brazilian Portuguese client has no "/tm" (#4181: no skull, no
+-- star): its words are "/ma", which is also its main assist, and
+-- "/marcadordealvo". (A field, not a local: the file is at Lua's local limit.)
+function Buttons.MarkCommand()
+	local best
+	for i = 1, 4 do
+		local w = _G["SLASH_TARGET_MARKER" .. i]
+		if type(w) == "string" and w:find("^/[^%s%c]+$") then
+			if w == "/tm" then return w end
+			if not best or #w > #best then best = w end
+		end
+	end
+	return best or "/tm"
+end
+
 -- The /tm line for kind ("mob" or "npc"), nil while marking is off or not
 -- allowed (Buttons.MarkRight). A fixed icon uses "!", so pressing again
 -- never takes it off; "~" instead while only an unmarked unit may get one
@@ -1992,12 +2009,12 @@ local function markLine(kind, unit)
 	local right = Buttons.MarkRight()
 	if not right then return nil end
 	local icon = markSetting(kind)
-	if icon ~= "cycle" then return "/tm " .. unit .. (right == "set" and " !" or " ~") .. icon end
+	if icon ~= "cycle" then return Buttons.MarkCommand() .. " " .. unit .. (right == "set" and " !" or " ~") .. icon end
 	local other, icons = markSetting(OTHER[kind]), {}
 	for i = 1, 8 do
 		if i ~= other then icons[#icons + 1] = i end
 	end
-	return "/tm " .. unit .. " ~" .. icons[presses % #icons + 1]
+	return Buttons.MarkCommand() .. " " .. unit .. " ~" .. icons[presses % #icons + 1]
 end
 function Buttons.MarkLine(kind) return markLine(kind, MARK_UNIT[kind]) end
 
