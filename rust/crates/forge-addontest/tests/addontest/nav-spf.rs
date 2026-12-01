@@ -2381,6 +2381,14 @@ fn hidden_keeping_the_arrow_measures_the_arrow_s_target_and_keeping_it_while_hid
 		r.idle = #fake.of(true)
 		Polestar.SetHideKeepsArrow(true)
 		r.keptLater = #fake.of(true)
+		-- Another addon following the target (Polestar.Nav.API.Follow) shows the way: its target is measured too.
+		Polestar.SetHideKeepsArrow(false)
+		target(0, -1000)
+		N.Refresh()
+		r.unfollowed = #fake.of(true)
+		N.API.Follow("Test", function() end)
+		N.Refresh()
+		r.followed = #fake.of(true)
 		emit(r)"#,
 		]
 		.concat(),
@@ -2388,6 +2396,8 @@ fn hidden_keeping_the_arrow_measures_the_arrow_s_target_and_keeping_it_while_hid
 	assert_eq!(out["kept"], 1, "the kept arrow's target is measured: {out}");
 	assert_eq!(out["idle"], 1, "the arrow hidden again: the new target is not: {out}");
 	assert_eq!(out["keptLater"], 2, "keeping the arrow while hidden measures it at once: {out}");
+	assert_eq!(out["unfollowed"], 2, "hidden with its arrow: the next target is not measured: {out}");
+	assert_eq!(out["followed"], 3, "a follower shows the way: its target is measured: {out}");
 }
 
 #[test]

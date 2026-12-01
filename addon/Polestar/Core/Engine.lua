@@ -4446,7 +4446,12 @@ function Own.areaTick(goal, pc, px, py)
 		local h = p and Own.areaHere(goal, p.list)
 		if h and h ~= c and Own.areaTried[goal] ~= h then
 			Own.areaTried[goal] = h
-			contextGen = contextGen + 1
+			-- Hidden (#4841): this goal alone, the other tabs' picks wait for Polestar to show (Own.onContextEvent).
+			if ns.Hidden() then
+				picks[goal], Own.contextOwed = nil, true
+			else
+				contextGen = contextGen + 1
+			end
 			c = chosen(goal)
 			inside = c == h
 			changed, again, state = true, true, false

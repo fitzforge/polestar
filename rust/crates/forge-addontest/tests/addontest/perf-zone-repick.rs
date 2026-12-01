@@ -324,13 +324,15 @@ fn hidden_keeping_the_arrow_ranks_the_arrow_s_goal_again() {
 	assert_ne!(out["pickKept"], out["before"], "from where the player is now: {out}");
 }
 
-#[test]
-fn hidden_polestar_ranks_nothing_again_in_a_background_tab_and_its_quest_log_steps_still_complete() {
-	let out = run(
+// A walk guide in the loaded tab (its live goal has no candidates) and Tailoring's candidate step in the background;
+// `keep`: "Keep the arrow when hidden" on.
+fn background(keep: bool) -> Value {
+	run(
 		"",
 		&format!(
-			"{HIDDEN}{}",
+			"{HIDDEN}\nKEEP = {keep}\n{}",
 			r#"
+		Polestar.SetHideKeepsArrow(KEEP)
 		Polestar.RegisterGuide({ id = "test/walk", pack = "test", title = "Walk", minLevel = 1, maxLevel = 60, steps = {
 			{ title = "The Dry Hills", goals = { { t = "explore", map = 1413, x = 51.5, y = 33, text = "The Dry Hills" } } },
 			{ title = "Camp", goals = { { t = "goto", map = 1413, x = 45, y = 60, text = "Camp" } } },
@@ -360,9 +362,23 @@ fn hidden_polestar_ranks_nothing_again_in_a_background_tab_and_its_quest_log_ste
 		emit(out)
 		"#
 		),
-	);
+	)
+}
+
+#[test]
+fn hidden_polestar_ranks_nothing_again_in_a_background_tab_and_its_quest_log_steps_still_complete() {
+	let out = background(false);
 	assert_eq!(out["before"], 1, "{out}");
 	assert_eq!(out["explored"], 2, "hidden, the guide still follows the player: {out}");
 	assert_eq!(out["hidden"], 0, "hidden: the background tab ranks nothing again: {out}");
+	assert!(out["shown"].as_i64().unwrap_or(0) >= 2, "shown again: the background tab is ranked: {out}");
+}
+
+// With the arrow kept, only the arrow's goal ranks again: a background tab still waits for Polestar to show.
+#[test]
+fn hidden_keeping_the_arrow_a_background_tab_still_ranks_nothing_again() {
+	let out = background(true);
+	assert_eq!(out["explored"], 2, "{out}");
+	assert_eq!(out["hidden"], 0, "the background tab ranks nothing again: {out}");
 	assert!(out["shown"].as_i64().unwrap_or(0) >= 2, "shown again: the background tab is ranked: {out}");
 }

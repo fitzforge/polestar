@@ -697,8 +697,10 @@ What only serves what Polestar shows waits while it is hidden (#4841). The
 engine follows the quest log (steps done, arrivals, the next step) but ranks
 no candidate goal again: a zone change, a landing or a level-up while hidden
 re-picks nothing in any tab (`Own.onContextEvent`, as on a taxi; a goal never
-ranked still ranks the first time, and with the arrow kept the arrow's own goal
-ranks as before), and the class trainer on the route keeps its last answer.
+ranked still ranks the first time, with the arrow kept the arrow's own goal
+ranks as before, and walking into another area of the waypoint's gathering
+goal ranks that goal alone, `Own.areaTick`), and the class trainer on the
+route keeps its last answer.
 With the arrow hidden too and no other addon following the target
 (`Nav.Idle()`: `ArrowHidden()` and not `Nav.Followed()`), the walking router
 starts no search: the travel planner's measures, the arrow's walk, the later
