@@ -501,7 +501,7 @@ step The Marris Stead
   collect 16003 quest 6185.1          -- SI:7 Insignia (Rutger)
   collect 16002 quest 6185.3          -- SI:7 Insignia (Turyen)
   collect 16001 quest 6185.2          -- SI:7 Insignia (Fredo)
-  complete 6185 @22.49,63.58          -- Close enough to see the Blightcaller in front of the house
+  complete 6185 @22.49,63.58 map 1423 live -- Close enough to see the Blightcaller in front of the house
 
 # ---------------------------------------------------------------- Light's Hope Chapel
 
