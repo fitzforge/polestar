@@ -21931,6 +21931,20 @@
 		],
 		"note": "A Hero's Reward (Duke Hydraxis, Azshara) is not in the game on Forever for now: the live server describes none of Duke Hydraxis's chain, and two players at level 56 and 60 were offered nothing by him. The chain leads to the Molten Core, which is not among the raids announced for Forever. The quest leaves the data, so the Blackrock Spire pick-up guide stops sending players to him (#3171, #3392, #3522). Revisit when the Molten Core opens."
 	},
+	"7487": {
+		"remove": true,
+		"source": [
+			{
+				"kind": "in-game-check",
+				"ref": "#4979 (level 60 Horde, build 71139): standing at Lothos Riftwaker (14387) in Blackrock Mountain, Attunement to the Core was not offered; the Lookup guide for 7487 had been built from the quest's old Classic row"
+			},
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings (maintainer, #4979): Lothos Riftwaker refuses Attunement to the Core to 16 players at levels 55-60 and offers it to none"
+			}
+		],
+		"note": "7487 is the Classic Attunement to the Core that 7848 replaced; it is the row Lookup built its guide from. Lothos Riftwaker gives neither on Forever for now, and the Molten Core they open is not among the raids announced for Forever, so the quest leaves the data as 7848 did (#3171, #3392, #3522). Revisit when the Molten Core opens."
+	},
 	"7848": {
 		"remove": true,
 		"source": [
