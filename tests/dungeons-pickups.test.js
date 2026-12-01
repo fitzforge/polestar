@@ -233,3 +233,12 @@ emit({ id = def and def.id })
 `);
 	assert.equal(out.id, 'lookup/handins/dungeon-a,dungeon-b');
 });
+
+test('several dungeons\' guides wear the dungeon mark on their tab, as one dungeon\'s do', () => {
+	const out = runPickups(`
+local UI = Polestar.UI
+emit({ pickups = UI.GuideGlyph("lookup/pickups/dungeon-a,dungeon-b"), handins = UI.GuideGlyph("lookup/handins/dungeon-a,dungeon-b"),
+	one = UI.CategoryIcon({ id = "lookup/pickup/dungeon-a", dungeon = "dungeon-a" }, true) })
+`);
+	assert.deepEqual(out, { pickups: 'icon-dungeon', handins: 'icon-dungeon', one: 'icon-dungeon' });
+});
