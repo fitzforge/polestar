@@ -31,7 +31,9 @@
 -- same card: his crest alone (founder-emblem, 40 px, untinted, no ring, where
 -- the others have their tinted glyph in the ring), "The Polestar founder is nearby!", his name and the
 -- zone, and in the row a nudge to wave; its Target button targets him and
--- waves (QoL.Buttons.FounderMacro, as the rare button does).
+-- waves (QoL.Buttons.FounderMacro, as the rare button does). One wave and
+-- done (#4987): the left click that waved (no modifier, out of combat)
+-- closes the card and takes him off the rare button (Rares.FounderWaved).
 --
 --   Rares.Toast.Show(alert)   alert as Rares.AlertOf builds it
 --   Rares.Toast.Hide()
@@ -177,6 +179,13 @@ local function buildSecure()
 		f.Target:UnlockHighlight()
 		local h = f.Target:GetScript("OnLeave")
 		if h then h(f.Target) end
+	end)
+	-- The release ran the macro (useOnKeyDown false, see arm): the founder's
+	-- wave, from a plain left click out of combat, is done once.
+	s:HookScript("PostClick", function(_, button, down)
+		if down or button ~= "LeftButton" or lockdown() then return end
+		if IsModifierKeyDown and IsModifierKeyDown() then return end
+		if current and current.kind == "founder" and Rares.FounderWaved then Rares.FounderWaved() end
 	end)
 	T.secure = s
 	-- Made in a fight (a /reload): shown but anchored nowhere until it ends.

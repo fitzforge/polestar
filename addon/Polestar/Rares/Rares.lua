@@ -28,8 +28,11 @@
 --   Rares.FOUNDER                                     the founder's character name ("Fitz Polestar")
 --   Rares.IsFounder(name) -> bool                     that name, exactly (a "-Realm" suffix allowed)
 --   Rares.DecideFounder(ctx) -> action, reason        pure; "alert" | "skip"
---     ctx = { get, now (GetTime), inCombat, inInstance, self, alerted (GetTime of this session's alert), present }
+--     ctx = { get, now (GetTime), inCombat, inInstance, self, alerted (GetTime of this session's alert), present,
+--             last (time() of the account's alert), time (time()), waved (time() of this character's wave) }
 --   Rares.FounderSighting(unit, source, guid) -> action, reason   the live path for a player unit
+--   Rares.FounderWaved()                              the player's click waved at him: his card closes, he
+--                                                     leaves the rare button and stays quiet for FOUNDER_WAVED
 -- Messages: RARE_SPOTTED(alert) when an alert fires (alert.kind "founder" for
 -- the founder); RARE_NAMED(key, name) when a sighting that alerts nothing
 -- (cooldown, combat hold) carries the name, for a card that went up unnamed;
@@ -616,6 +619,10 @@ end
 -- it), and none again while he stays in range; never in an instance
 -- (battlegrounds and arenas too), never in combat, never on his own client.
 local FOUNDER_EVERY = 24 * 60 * 60
+-- After the player's wave (Rares.FounderWaved), no alert and no rare button
+-- for him for this long, per character (CharState().founderWaved, time()),
+-- so a /reload doesn't bring the button back (#4987).
+local FOUNDER_WAVED = 30 * 60
 local founderAlerted, founderTimer = nil, false
 
 -- The account's last founder alert (time()), or nil.
@@ -631,6 +638,12 @@ local function founderSave(t)
 	db.rares.founderAt = t
 end
 
+-- This character's last wave at him (time()), or nil.
+local function founderWaved()
+	local t = ns.CharState().founderWaved
+	return type(t) == "number" and t or nil
+end
+
 function Rares.IsFounder(name)
 	if type(name) ~= "string" then return false end
 	return name == Rares.FOUNDER or name:match("^(.-)%-") == Rares.FOUNDER
@@ -642,6 +655,9 @@ function Rares.DecideFounder(ctx)
 	if ctx.self then return "skip", "self" end
 	if ctx.inInstance then return "skip", "instance" end
 	if ctx.inCombat then return "skip", "combat" end
+	-- Waved at him: quiet, and not listed again, even while he stays in range.
+	local waved = ctx.waved and ctx.time and ctx.time - ctx.waved
+	if waved and waved >= 0 and waved < FOUNDER_WAVED then return "skip", "waved" end
 	if ctx.alerted and ctx.present then return "skip", "stillHere" end
 	if ctx.alerted and ctx.now - ctx.alerted < FOUNDER_EVERY then return "skip", "cooldown" end
 	-- A saved time in the future (clock changed) doesn't hold him back forever.
@@ -691,7 +707,7 @@ function Rares.FounderSighting(unit, source, guid)
 	local now = clock()
 	local action, reason = Rares.DecideFounder({
 		get = get, now = now, inCombat = C.InCombat(), inInstance = C.IsInInstance(), alerted = founderAlerted,
-		last = founderLast(), time = time and time() or nil,
+		last = founderLast(), time = time and time() or nil, waved = founderWaved(),
 		present = present,
 		self = Rares.IsFounder(C.UnitFullName("player")) or (UnitIsUnit and readable(UnitIsUnit(unit, "player"))) and true or false,
 	})
@@ -711,6 +727,20 @@ function Rares.FounderSighting(unit, source, guid)
 		zone = mapName(me and me.map),
 	})
 	return action, reason
+end
+
+-- The player's click ran the wave (the card's Wave button, the rare button
+-- or its key with him in front): one wave and done. His card closes, he
+-- leaves the rare button, and DecideFounder holds him back ("waved").
+function Rares.FounderWaved()
+	if time then ns.CharState().founderWaved = time() end
+	local T = Rares.Toast
+	local shown = T and T.Current and T.Current()
+	if type(shown) == "table" and shown.kind == "founder" then T.Hide() end
+	if nearby.founder then
+		nearby.founder = nil
+		ns.Fire("RARE_NEARBY")
+	end
 end
 
 ns.On("SETTING_CHANGED", function(path)

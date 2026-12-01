@@ -11759,6 +11759,13 @@ Polestar.Rares.FounderSighting(unit, source, guid)  -- a player unit from Detect
   `/targetexact Fitz Polestar`, `/targetexact [noexists] Fitz` (Forever's
   own unit menu targets a surnamed player by first name when regional
   unique names are off), `/wave`. Only the player's click runs it.
+  One wave and done (#4987): the click that waved (the card's Wave button,
+  or the rare button or its key with him in front; a plain left click or
+  key, out of combat, on the event the secure handler acted on) calls
+  `Rares.FounderWaved`: his card closes, he leaves `Nearby()` and the rare
+  button, and `CharState().founderWaved` (`time()`, per character, so a
+  /reload keeps it) makes `DecideFounder` skip with `waved` for 30 minutes,
+  before `stillHere`, so he is not listed again while he stays.
 - **Pins**: layers `rares.rare` and `rares.treasure` through `Polestar.Pins`,
   zone views of the world map and the minimap per kind (`rares.worldRares`, `worldTreasures`,
   `minimapRares`, `minimapTreasures`; all off by default, Map → Rares, travel & zones →

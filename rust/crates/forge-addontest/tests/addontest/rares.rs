@@ -1385,6 +1385,10 @@ emit({
 	savedDay = d(nil, { last = 1e9 - 23 * 3600, time = 1e9 }),
 	savedAgain = d(nil, { last = 1e9 - 24 * 3600, time = 1e9 }),
 	savedFuture = d(nil, { last = 1e9 + 3600, time = 1e9 }),
+	waved = d(nil, { waved = 1e9 - 29 * 60, time = 1e9 }),
+	wavedHere = d(nil, { waved = 1e9 - 60, time = 1e9, alerted = 4990, present = true }),
+	wavedOver = d(nil, { waved = 1e9 - 30 * 60, time = 1e9 }),
+	wavedFuture = d(nil, { waved = 1e9 + 3600, time = 1e9 }),
 	noTime = d(nil, { last = 1e9 }),
 	name = R.FOUNDER,
 	is = { R.IsFounder("Fitz Polestar"), R.IsFounder("Fitz Polestar-CAMWOW EU5 Realm 8 PvP"), R.IsFounder("Fitz Poletsar"),
@@ -1404,6 +1408,10 @@ emit({
 	assert_eq!(out["savedDay"], json!(["skip", "cooldown"]), "the account's saved alert, 23 h ago");
 	assert_eq!(out["savedAgain"], json!(["alert"]), "a day after the saved alert");
 	assert_eq!(out["savedFuture"], json!(["alert"]), "a saved time in the future holds nothing");
+	assert_eq!(out["waved"], json!(["skip", "waved"]), "29 minutes after this character's wave");
+	assert_eq!(out["wavedHere"], json!(["skip", "waved"]), "waved while he is still listed: not listed again");
+	assert_eq!(out["wavedOver"], json!(["alert"]), "half an hour after the wave");
+	assert_eq!(out["wavedFuture"], json!(["alert"]), "a wave time in the future holds nothing");
 	assert_eq!(out["noTime"], json!(["alert"]));
 	assert_eq!(out["name"], "Fitz Polestar");
 	assert_eq!(out["is"], json!([true, true, false, false, false, false, false]));
@@ -1594,6 +1602,188 @@ Polestar.Set("rares.founder", false)
 emit({ before, #R.Nearby() })"#,
 	);
 	assert_eq!(later[0], json!([1, 0]));
+}
+
+// One wave and done (#4987): the click that waves closes the founder's card and takes him off the rare button, and
+// for half an hour (per character, kept across a /reload) he neither alerts nor comes back to the button.
+
+/// The founder's card and the rare button together (Rares and QoL): `fitz(token)` shows him on that unit and
+/// `seen(token)` fires its detection path; `card()` and `button()` read what the player sees.
+fn founder_wave_run(scene: &str, saved: Option<String>) -> Vec<Value> {
+	let codex = sample_codex();
+	let pack = pack();
+	let mut files: Vec<&str> = FILES.to_vec();
+	files.push("QoL/QoL.xml");
+	emitted(&RunAddon {
+		stubs: vec!["stub_world.lua", "stub_rares.lua", "stub_qol.lua"],
+		before: format!("{}\nlocal w = stub.world\n{}\nw.moveTo(1429, 88, 78)\nw.setLevel(10)\n", pack.stub_lua, maps(&codex)),
+		addons: vec![Addon::files("Polestar", &files)],
+		saved: saved.map(|s| ("Polestar".to_string(), s)).into_iter().collect(),
+		login: true,
+		script: format!(
+			r#"{PRELUDE}local U, q = stub.rares, stub.qol
+U.me = {{ "Ana", "Smith" }}
+-- stub_qol answers UnitExists, UnitName and UnitIsPlayer from q.units, stub_rares UnitGUID from its own.
+local function fitz(token)
+	U.unit(token, {{ guid = "Player-1-0000F175", name = "Fitz", surname = "Polestar", player = true, faction = "Alliance" }})
+	if token == "target" then q.target = {{ name = "Fitz Polestar", player = true }} else q.units[token] = {{ name = "Fitz Polestar", player = true }} end
+end
+local function gone(token)
+	U.clear(token)
+	if token == "target" then q.target = nil else q.units[token] = nil end
+end
+local events = {{ target = "PLAYER_TARGET_CHANGED", mouseover = "UPDATE_MOUSEOVER_UNIT" }}
+local function seen(token)
+	fitz(token)
+	if events[token] then stub.fire(events[token]) else stub.fire("NAME_PLATE_UNIT_ADDED", token) end
+	stub.runTimers()
+end
+local function founders()
+	local n = 0
+	for _, a in ipairs(got) do if a.kind == "founder" then n = n + 1 end end
+	return n
+end
+local function card() return PolestarRareToast and PolestarRareToast:IsShown() or false end
+local function button()
+	stub.runTimers()
+	local b = PolestarRareButton
+	return b:IsShown() and b.Label:GetText() or false
+end
+{scene}"#
+		),
+	})
+}
+
+const WAVE: &str = "/cleartarget [nocombat]\n/targetexact Fitz Polestar\n/targetexact [noexists] Fitz\n/wave";
+
+#[test]
+fn founder_one_wave_from_the_card_closes_it_and_takes_him_off_the_rare_button() {
+	let out = founder_wave_run(
+		r#"
+seen("nameplate1")
+emit({ founders(), card(), button() })
+q.ran = {}
+q.mouseClick(PolestarRareCardTarget)
+emit({ q.ran, card(), button(), #R.Nearby(), PolestarCharDB.founderWaved == time() })
+-- Still in sight, seen by the other paths: no card, not back on the button.
+stub.advance(5)
+seen("target")
+seen("mouseover")
+emit({ founders(), card(), button() })"#,
+		None,
+	);
+	assert_eq!(out[0], json!([1, true, "Fitz Polestar"]), "the card and the rare button offer the wave");
+	assert_eq!(out[1], json!([[["macro", WAVE]], false, false, 0, true]), "one click: one wave, the card closed, off the rare button");
+	assert_eq!(out[2], json!([1, false, false]), "still in sight: nothing comes back");
+}
+
+#[test]
+fn founder_one_wave_from_the_rare_button_closes_his_card_and_takes_him_off_the_button() {
+	let out = founder_wave_run(
+		r#"
+seen("nameplate1")
+q.ran = {}
+q.mouseClick(PolestarRareButton)
+emit({ q.ran, card(), button(), type(PolestarCharDB.founderWaved) })
+seen("target")
+emit({ founders(), card(), button() })"#,
+		None,
+	);
+	assert_eq!(out[0], json!([[["macro", WAVE]], false, false, "number"]));
+	assert_eq!(out[1], json!([1, false, false]));
+	// Its key binding waves on the press or the release (ActionButtonUseKeyDown): that one press counts.
+	for cvar in ["1", "0"] {
+		let out = founder_wave_run(
+			&format!(
+				r#"
+stub.cvars.ActionButtonUseKeyDown = "{cvar}"
+seen("nameplate1")
+q.ran = {{}}
+q.keyClick(PolestarRareButton)
+emit({{ #q.ran, card(), button() }})"#
+			),
+			None,
+		);
+		assert_eq!(out[0], json!([1, false, false]), "the key, ActionButtonUseKeyDown {cvar}");
+	}
+}
+
+#[test]
+fn founder_a_click_that_did_not_wave_leaves_the_card_and_the_button() {
+	// A drag's release, a modified or right click, or a click in a fight is not the wave the issue counts.
+	let quiet = |click: &str| -> Value {
+		founder_wave_run(
+			&format!(
+				r#"
+seen("nameplate1")
+{click}
+emit({{ card(), button(), PolestarCharDB.founderWaved or false }})"#
+			),
+			None,
+		)[0]
+		.clone()
+	};
+	let up = json!([true, "Fitz Polestar", false]);
+	assert_eq!(quiet("stub.keys.shift = true\nq.mouseClick(PolestarRareCardTarget)\nstub.keys.shift = false"), up, "shift-click on the card");
+	assert_eq!(quiet("q.mouseClick(PolestarRareCardTarget, \"RightButton\")"), up, "right click on the card");
+	assert_eq!(quiet("stub.keys.ctrl = true\nq.mouseClick(PolestarRareButton)\nstub.keys.ctrl = false"), up, "ctrl-click on the rare button");
+	assert_eq!(quiet("PolestarRareButton.dragging = true\nq.mouseClick(PolestarRareButton)\nPolestarRareButton.dragging = nil"), up, "a drag's release");
+}
+
+#[test]
+fn founder_after_a_wave_quiet_for_half_an_hour_across_a_reload_then_due_again() {
+	// Saved state: the account's day is long up, so only the character's wave holds him back.
+	let saved = |ago: i64| Some(format!("PolestarDB = {{ schema = 1, rares = {{ founderAt = time() - 3 * 24 * 3600 }} }}\nPolestarCharDB = {{ schema = 1, founderWaved = time() - {ago} }}"));
+	let scene = r#"
+seen("nameplate1")
+emit({ founders(), card(), button() })"#;
+	assert_eq!(founder_wave_run(scene, saved(29 * 60))[0], json!([0, false, false]), "a /reload 29 minutes after the wave");
+	assert_eq!(founder_wave_run(scene, saved(31 * 60))[0], json!([1, true, "Fitz Polestar"]), "31 minutes after the wave");
+	// The same session: waved, he leaves; back half an hour later, the account's day still holds the card back.
+	let out = founder_wave_run(
+		r#"
+seen("nameplate1")
+q.mouseClick(PolestarRareCardTarget)
+gone("nameplate1")
+stub.advance(10 * 60)
+seen("nameplate2")
+emit({ founders(), card(), button() })
+gone("nameplate2")
+stub.advance(21 * 60)
+seen("nameplate3")
+emit({ founders(), card(), button() })"#,
+		None,
+	);
+	assert_eq!(out[0], json!([1, false, false]), "back ten minutes after the wave");
+	assert_eq!(out[1], json!([1, false, false]), "after the half hour, still inside the day of the first card");
+	// Without a wave: the card closes on its own, and he stays on the button while in sight.
+	let out = founder_wave_run(
+		r#"
+seen("nameplate1")
+stub.advance(25)
+PolestarRareToast:GetScript("OnUpdate")(PolestarRareToast, 25)
+emit({ card(), button(), PolestarCharDB.founderWaved or false })"#,
+		None,
+	);
+	assert_eq!(out[0], json!([false, "Fitz Polestar", false]));
+}
+
+#[test]
+fn founder_wave_leaves_rare_cards_and_the_rare_button_for_rares_alone() {
+	let out = founder_wave_run(
+		r#"
+Polestar.Codex.Load()
+R.Sighting({ source = "nameplate", kind = "rare", id = 61, guid = "Creature-0-1-0-1-61-0000ABC61", name = "Thuros Lightfingers" }, { map = 1429, x = 88, y = 78 })
+stub.runTimers()
+emit({ #got, card(), button() })
+q.ran = {}
+q.mouseClick(PolestarRareCardTarget)
+q.mouseClick(PolestarRareButton)
+emit({ #q.ran, card(), button(), PolestarCharDB.founderWaved or false })"#,
+		None,
+	);
+	assert_eq!(out[0], json!([1, true, "Thuros Lightfingers"]));
+	assert_eq!(out[1], json!([2, true, "Thuros Lightfingers", false]), "a rare's card and button stay after their clicks");
 }
 
 // The alert card drags as Polestar's windows do (Polestar.DragWindow): from the first pixel, by exactly the

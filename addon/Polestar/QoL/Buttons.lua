@@ -57,7 +57,9 @@
 --     button comes up when the addon spots one and goes when it dies or is
 --     out of sight; every click moves the next name to the front. When the
 --     name in front is the founder's (Rares.IsFounder), its macro targets him
---     and waves instead (Buttons.FounderMacro).
+--     and waves instead (Buttons.FounderMacro); the plain left click or key
+--     press that waved, out of combat, tells Rares.FounderWaved (one wave
+--     and done, #4987).
 --   Bag: while the bags are nearly full (QoL/Space.lua), the cheapest junk
 --     in them with the free slot count; a press arms it, a second press
 --     within a few seconds deletes it. It has no secure action: the delete
@@ -4041,7 +4043,20 @@ local function create()
 	end)
 	Buttons.WireCycle(targetButton)
 	rareButton = newButton("PolestarRareButton", "rare", rareTooltip)
-	rareButton:HookScript("PostClick", function(self, _, down)
+	rareButton:HookScript("PostClick", function(self, button, down)
+		-- The founder's wave ran on the press or the release, as the secure
+		-- handler picks it (useOnKeyDown, else ActionButtonUseKeyDown): that
+		-- one event, from a plain left click or the key, out of combat.
+		if not self.dragging and button == "LeftButton" and isFounder(self.applied) and not QoL.InLockdown()
+			and not (IsModifierKeyDown and IsModifierKeyDown()) then
+			local onDown = self:GetAttribute("useOnKeyDown")
+			if onDown == nil then
+				local get = (C_CVar and C_CVar.GetCVarBool) or GetCVarBool
+				onDown = get and get("ActionButtonUseKeyDown") or false
+			end
+			local R = ns.Rares
+			if (onDown and true or false) == (down and true or false) and R and R.FounderWaved then R.FounderWaved() end
+		end
 		if down or self.dragging then return end
 		local n = #rare.list
 		if n > 1 then
