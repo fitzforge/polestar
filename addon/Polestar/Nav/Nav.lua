@@ -239,6 +239,11 @@ local arrived = false
 local wetBounds, wetNew
 local viaTold    -- the via target whose reaching was told (NAV_VIA_REACHED), once per target
 local wetReach, exactPoint, pointAnnounced -- shared one-shot announcement for a measured visit
+-- The point the arrival last chimed at, until the player leaves it (Nav.Sample) or the arrow has no target (apply):
+-- a new target at that very point (the next recipe at the same trainer, the next goal at the same NPC, the same
+-- waypoint taken again at login) is no new arrival, so no second chime (#4689: a chime per recipe while standing at
+-- the trainer). Only the sound: the arrival itself (NAV_ARRIVED, a trip's end) is the new target's as before.
+local chimed -- { c, x, y, z, leave }
 local function number(v)
 	return not (issecretvalue and issecretvalue(v)) and type(v) == "number" and v > -math.huge and v < math.huge
 end
@@ -363,6 +368,7 @@ local function apply(shouldAnnounce)
 	-- Arrived in an area goal's spawn area, the goal moving on to another of its areas: still arrived while the
 	-- player is near it (Nav.Sample), no second chime.
 	arrived = arrived and sameAreaGoal(target, new) or false
+	if not new then chimed = nil end
 	target = new
 	resolve()
 	updateTicker()
@@ -597,7 +603,16 @@ end
 --   when facing is unknown)
 ---------------------------------------------------------------------------
 
-local function playArrival()
+local SAME_POINT = 1 -- yards: goals at one NPC or object are at the same point (chimed)
+
+-- `here`: a chime for the target's point (tC, tX, tY, tZ) with radius `r`; nil for a gathering area's.
+local function playArrival(here, r)
+	if here then
+		if chimed and chimed.c == tC and (chimed.x - tX) ^ 2 + (chimed.y - tY) ^ 2 <= SAME_POINT * SAME_POINT
+			and not (chimed.z and tZ and abs(chimed.z - tZ) > FLOOR_GAP) then return end
+		r = r or Nav.DEFAULT_RADIUS
+		chimed = { c = tC, x = tX, y = tY, z = tZ, leave = r + max(5, r * 0.5) }
+	end
 	if not ns.Get("nav.arrivalSound") or (Nav.HandedOff and Nav.HandedOff()) then return end
 	-- The arrow's own sound: it plays while hiding Polestar keeps the arrow, not while the arrow is off or hidden
 	-- with the guide (the route lines sample then, Nav/Journey.lua: #3828).
@@ -687,7 +702,7 @@ end
 local function announcePoint()
 	if pointAnnounced then return end
 	pointAnnounced = true
-	playArrival()
+	playArrival(true, target.r)
 	pcall(ns.Fire, "NAV_ARRIVED", target)
 end
 
@@ -773,6 +788,8 @@ local function sample()
 		if leg and leg.kind ~= "walk" then return "instruction" end
 		return "nopos"
 	end
+	-- Left the point the arrival chimed at: the next arrival there chimes again.
+	if chimed and (pc ~= chimed.c or (px - chimed.x) ^ 2 + (py - chimed.y) ^ 2 > chimed.leave * chimed.leave) then chimed = nil end
 
 	-- A gathering area (the Engine's waypoint `areaCand`): arrived anywhere in it (its subzone, or open ground near
 	-- its nodes: Engine.InArea, which keeps the player in it a little past where they left it), however they got
@@ -891,7 +908,8 @@ local function sample()
 		arrived = true
 		-- One chime per visit, measured with a height or without (pointAnnounced: the visit the height measured).
 		if not (flat and pointAnnounced) then
-			playArrival()
+			-- A spawn area is reached anywhere in it, not at its point: no same-point rule (chimed).
+			if area and area > 0 then playArrival() else playArrival(true, r) end
 			-- NAV_ARRIVED(target): once per arrival (Nav/Nearby.lua ends its trip).
 			pcall(ns.Fire, "NAV_ARRIVED", target)
 		end
