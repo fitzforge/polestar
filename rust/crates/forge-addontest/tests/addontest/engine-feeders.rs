@@ -1150,3 +1150,49 @@ Polestar.ClassRewards = { rewards = {}, quests = { [23] = { 1024, 23, 0 }, [24] 
 	assert!(held["shape"].as_array().unwrap().iter().any(|s| s.as_str().unwrap().contains("turnin:23")), "the chain under way keeps its hand-in: {held}");
 	assert!(!held["hidden"].as_array().unwrap().iter().any(|q| q == 23), "{held}");
 }
+
+// #4703 (Lenny): Scarlet Diversions came into the Azshara guide as a feeder from the Felwood guide with its tent and
+// its hand-in, but not the Flame in a Bottle from the Box of Incendiaries: that collect names no quest, so the plan
+// never took it, and the player stood at the tents with nothing to torch them. An untied collect of an item a quest's
+// goal of the same guide uses goes with that quest, from the step whose `when` holds: the giver's, beside the
+// accept, for a character without it; the crate's own step for one who holds it.
+#[test]
+fn t_4703_a_feeder_quest_brings_the_untied_collect_of_the_item_it_uses() {
+	for (held, want) in [
+		(true, json!(["Box <test/earlier 2> collect", "Tents <test/earlier 3> use:920 complete:920", "Bulwark <test/earlier 4> turnin:920", "Later accept:930"])),
+		(false, json!(["Derrington <test/earlier 1> accept:920 collect", "Tents <test/earlier 3> use:920 complete:920", "Bulwark <test/earlier 4> turnin:920", "Later accept:930"])),
+	] {
+		let out = run(
+			if held { "w.onQuest(920, {})\n" } else { "" },
+			NEAR,
+			r#"
+local A = 1440
+local function at(t, q, pre)
+	return { t = t, quest = q, title = "Diversions", map = A, x = 71, y = 64, pre = pre, qlvl = 26 }
+end
+local flame = { t = "collect", item = 777, itemName = "Flame", map = A, x = 71, y = 64 }
+assert(Polestar.RegisterGuide({ id = "test/earlier", pack = "test", title = "Earlier", faction = "Horde", minLevel = 26, maxLevel = 30, next = "test/later", steps = {
+	{ title = "Derrington", when = { { k = "onquest", neg = true, q = { 920 } } }, goals = { at("accept", 920), flame } },
+	{ title = "Box", when = { { k = "onquest", q = { 920 } }, { k = "has", neg = true, n = 1, item = 777 } }, goals = { flame } },
+	{ title = "Tents", goals = { { t = "use", item = 777, itemName = "Flame", quest = 920, oi = 1, map = A, x = 72, y = 65 }, at("complete", 920) } },
+	{ title = "Bulwark", goals = { { t = "turnin", quest = 920, title = "Diversions", npc = 55501, map = A, x = 71, y = 64 } } },
+} }))
+Polestar.RegisterGuide({ id = "test/later", pack = "test", title = "Later", faction = "Horde", minLevel = 26, maxLevel = 30, steps = {
+	{ title = "Later", goals = { at("accept", 930, { 920 }) } },
+} })
+-- The Codex: the quest is handed in to Derrington, whom the later guide never visits.
+Polestar.Codex = Polestar.Codex or {}
+Polestar.Codex.Quest = function(id) return { id = id, title = "Quest " .. id, faction = "H", ["end"] = id == 920 and { npc = { 55501 } } or nil } end
+E.SetGuide("test/later"); flush()
+local out = {}
+for i, step in ipairs(E.GetGuide().steps) do
+	local q = {}
+	for _, goal in ipairs(step.goals) do q[#q + 1] = goal.t .. (goal.quest and (":" .. goal.quest) or "") end
+	out[i] = step.title .. (step.feeder and (" <" .. step.feeder .. " " .. step.feederStep .. ">") or "") .. " " .. table.concat(q, " ")
+end
+emit(out)
+"#,
+		);
+		assert_eq!(out, want, "holding the quest: {held}");
+	}
+}
