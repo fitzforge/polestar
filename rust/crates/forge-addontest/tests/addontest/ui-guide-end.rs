@@ -33,7 +33,7 @@ function view()
 	return {
 		shown = F:IsShown(), title = F.Title:GetText(), undone = F.Undone:IsShown() and F.Undone:GetText() or false,
 		next = F.Art:IsShown() and F.Next:GetText() or false, text = F.Text:IsShown() and F.Text:GetText() or false,
-		go = rawget(F, "Go") ~= nil, later = F.Later.Label:GetText(),
+		go = F.Go:IsShown() and F.Go.Label:GetText() or false, later = F.Later.Label:GetText(),
 		strata = F:GetFrameStrata(), point = point, alpha = F:GetAlpha(),
 	}
 end
@@ -81,7 +81,7 @@ fn the_end_with_steps_left_open_names_the_guide_the_steps_and_the_next_guide_bac
 	assert!(out["title"].as_str().unwrap().contains("|c"), "the guide's name in the accent");
 	assert_eq!(out["undone"], "3 steps were left undone.");
 	assert_eq!(out["next"], "Next: Westfall (12–17)");
-	assert_eq!(out["go"], false, "no Start button: the guide window owns the next guide's button");
+	assert_eq!(out["go"], "Start Westfall", "the next guide's button, with the steps still open beside it");
 	assert_eq!(out["later"], "Back to step 3");
 	assert_eq!(out["strata"], "DIALOG");
 	assert_eq!(out["point"], "CENTER");
@@ -149,7 +149,7 @@ fn the_last_step_done_early_says_how_many_steps_are_left_with_back_to_the_live_s
 }
 
 #[test]
-fn a_guide_done_whole_says_completed_and_its_one_button_closes_it_without_starting_the_next_guide() {
+fn a_guide_done_whole_says_completed_and_close_closes_it_without_starting_the_next_guide() {
 	let out = run(r#"
 		uistub.setGuide(uistub.elwynn, 1); uistub.complete()
 		Polestar.Fire("GUIDE_END", uistub.elwynn, info({ undone = 0, next = NEXT }))
@@ -163,7 +163,7 @@ fn a_guide_done_whole_says_completed_and_its_one_button_closes_it_without_starti
 	assert_eq!(plain(&out["title"]), "You've completed\nElwynn Forest (1–13)");
 	assert_eq!(out["undone"], false);
 	assert_eq!(out["later"], "Close");
-	assert_eq!(out["start"], false, "the button closes, the guide window offers the next guide");
+	assert_eq!(out["start"], false, "Close closes, the guide window still offers the next guide");
 	assert_eq!(out["after"], false);
 	assert_eq!(out["again"], json!({ "shown": false, "goto": false }));
 }
@@ -216,6 +216,29 @@ fn back_on_the_guide_its_banner_offers_the_next_guide_until_dismissed_and_contin
 	assert_eq!(out["dismissed"], false);
 	assert_eq!(out["continued"], "Elwynn Forest complete — continuing with Westfall");
 	assert_eq!(out["gone"], false);
+}
+
+// The window in front of the player at the end offers the next guide (#4836): Start <guide> as the main action, Close
+// beside it; it starts the next guide in the guide's tab, shows the guide window and closes. A route choice or no next
+// guide keeps Close alone (the other tests).
+#[test]
+fn a_finished_guide_with_a_next_guide_offers_start_beside_close_and_start_starts_it() {
+	let out = run(r#"
+		uistub.setGuide(uistub.elwynn, 1); uistub.complete()
+		Polestar.Set("ui.shown", false)
+		Polestar.Fire("GUIDE_END", uistub.elwynn, info({ undone = 0, next = NEXT }))
+		local r = view()
+		local F = PolestarGuideEnd
+		r.beside = select(2, F.Later:GetPoint(1)) == F.Go
+		F.Go:Click()
+		r.start, r.after, r.guideWindow = lastCall("StartNext"), F:IsShown(), Polestar.Get("ui.shown")
+		emit(r)"#);
+	assert_eq!(out["go"], "Start Westfall");
+	assert_eq!(out["later"], "Close");
+	assert_eq!(out["beside"], true, "Close beside it, Start on the right");
+	assert_eq!(out["start"], json!(["StartNext", "forever/alliance/human/01-elwynn-forest"]));
+	assert_eq!(out["after"], false);
+	assert_eq!(out["guideWindow"], true);
 }
 
 // The quests still in the log that a later guide hands in (Engine.CarriedQuests): listed under "Carried to later

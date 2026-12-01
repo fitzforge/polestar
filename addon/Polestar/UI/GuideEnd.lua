@@ -23,17 +23,20 @@
 -- six at most, and "Keep or abandon them", which opens their list with an
 -- Abandon button each (UI.ShowQuestRoom "offroute"); nothing is abandoned
 -- without the game's own confirmation.
--- The window is the guide's summary; it holds one button in the footer, Close
--- (a finished guide) or Back to step 13 (the guide stays). The guide window
--- owns the next guide's button: its complete page, or its banner while steps
--- are open (GuideFrame's GF.EndOffer).
+-- The footer holds Close (a finished guide) or Back to step 13 (the guide
+-- stays) and, with a next guide, Start The Barrens on its right, the main
+-- action (Engine.StartNext, #4836): the window is the one in front of the
+-- player at the end. The guide window offers it too, for a player who closed
+-- this one: its complete page, or its banner while steps are open
+-- (GuideFrame's GF.EndOffer). A route choice or the route's end keeps the
+-- one button.
 -- The last step done before the rest (GUIDE_STEPS_LEFT, #3517) is no end
 -- yet: the same window says "2 steps left in Durotar (1–12)" and what follows
 -- once they are done or skipped (the next guide, a route choice, or the
 -- guide's end), with Back to step 13 (the guide's tab at its live step), no
 -- next guide shown and no quest lists; it closes once the live step moves
 -- on. The end itself comes later as above.
--- The header ✕ and Esc close it like the button. It fades in with a
+-- The header ✕ and Esc close it like Close (or Back to step 13). It fades in with a
 -- small rise (Theme/Anim.lua; only the fade under ui.reduceMotion), plays
 -- the quest-complete chime for an end when the game's sound is on, can be
 -- dragged by its header and waits for a fight to end before it opens.
@@ -43,7 +46,7 @@
 --
 --   UI.GuideEnd.Show(info) -> shown        info: GUIDE_END's or
 --                                          GUIDE_STEPS_LEFT's (Engine)
---   UI.GuideEnd.Hide(), .Later(), .IsShown(), .frame
+--   UI.GuideEnd.Hide(), .Start(), .Later(), .IsShown(), .frame
 
 local ADDON, ns = ...
 local UI, Theme, W, Anim = ns.UI, ns.Theme, ns.Widgets, ns.Anim
@@ -261,9 +264,8 @@ local function build()
 	end, { role = "note" })
 	F.OffLink.psTip = L["Each with its Abandon button, which asks in the game's own window first."]
 
-	-- Footer: one button on the right. The window is the guide's summary; the
-	-- guide window owns the next guide's button (its complete page, or its
-	-- banner while steps are open: GF.EndOffer).
+	-- Footer: Start <next guide> on the right when there is one (laid out in
+	-- layout), Close or Back to step N beside it.
 	local foot = CreateFrame("Frame", nil, F)
 	foot:SetPoint("BOTTOMLEFT", F, "BOTTOMLEFT", 1, 1)
 	foot:SetPoint("BOTTOMRIGHT", F, "BOTTOMRIGHT", -1, 1)
@@ -273,20 +275,24 @@ local function build()
 	F.FootRule:SetPoint("TOPLEFT", foot, "TOPLEFT", 0, 0)
 	F.FootRule:SetPoint("TOPRIGHT", foot, "TOPRIGHT", 0, 0)
 	F.Footer = foot
+	F.Go = W.Button(foot, "", function() GE.Start() end, { primary = true })
+	F.Go:SetPoint("RIGHT", foot, "RIGHT", -PAD + 1, 0)
+	F.Go:Hide()
 	F.Later = W.Button(foot, "", function() GE.Later() end)
-	F.Later:SetPoint("RIGHT", foot, "RIGHT", -PAD + 1, 0)
 
 	F:SetScript("OnShow", function(self)
 		Anim.To(self, "alpha", 0, 1, Anim.SLOW, "out")
 		Anim.To(self, "offset", -RISE, 0, Anim.SLOW, "out")
 	end)
 	ns.CloseOnEscape("PolestarGuideEnd")
-	-- A gamepad (UI/Gamepad.lua) starts on the footer's button; the window
-	-- shows by itself, so it waits for the player before it takes the pad.
+	-- A gamepad (UI/Gamepad.lua) starts on the main button (Start, else the
+	-- other); the window shows by itself, so it waits for the player before
+	-- it takes the pad.
 	if ns.Gamepad and ns.Gamepad.Register then
 		ns.Gamepad.Register(F, {
 			initial = function(rows)
-				for i, w in ipairs(rows) do if w == F.Later then return i end end
+				local main = F.Go:IsShown() and F.Go or F.Later
+				for i, w in ipairs(rows) do if w == main then return i end end
 			end,
 			back = function() GE.Later() end,
 			unasked = function() return true end,
@@ -412,6 +418,16 @@ local function layout(m)
 	else
 		W.SetButtonText(F.Later, format(L["Back to step %d"], liveNumber(m)))
 	end
+	-- The next guide's button, the main action, with the other beside it.
+	F.Later:ClearAllPoints()
+	if m.next and not m.left then
+		W.SetButtonText(F.Go, format(L["Start %s"], m.next.title or m.next.id))
+		F.Go:Show()
+		F.Later:SetPoint("RIGHT", F.Go, "LEFT", -8, 0)
+	else
+		F.Go:Hide()
+		F.Later:SetPoint("RIGHT", F.Footer, "RIGHT", -PAD + 1, 0)
+	end
 	F:SetHeight(floor(y + PAD + footH + 0.5))
 	if W.LayoutRim then W.LayoutRim(F) end
 end
@@ -456,7 +472,17 @@ function GE.IsShown()
 	return F ~= nil and F:IsShown()
 end
 
--- The footer's button (and ✕, Esc): the guide stays; with steps left open the
+-- Start: the next guide in this guide's tab (Engine.StartNext), the guide
+-- window shown.
+function GE.Start()
+	local m, E = shown, Engine()
+	if not (m and m.next and not m.left) then return end
+	GE.Hide()
+	if E and E.StartNext then E.StartNext(m.id) end
+	ns.Set("ui.shown", true)
+end
+
+-- The other button (and ✕, Esc): the guide stays; with steps left open the
 -- guide window goes back to the live step.
 function GE.Later()
 	local m, E = shown, Engine()
