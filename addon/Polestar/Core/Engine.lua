@@ -12828,9 +12828,11 @@ Own.backgroundDue = {} -- tab -> true: still to evaluate since the last evaluati
 Own.backgroundQueued = false
 -- One tab behind the active one evaluated now (it owes nothing more to the
 -- frames after); `quiet`: what it has to say waits for the evaluation that
--- follows (Engine.SelectTab's).
+-- follows (Engine.SelectTab's). An evaluation of its own: what the last one
+-- kept for its evaluation (generation) is read again.
 function Own.evaluateTab(tab, quiet)
 	Own.backgroundDue[tab] = nil
+	generation = generation + 1
 	refreshPlayer()
 	use(tab)
 	evaluateLoaded(false)
@@ -12866,14 +12868,30 @@ function Own.backgroundNext()
 	end
 end
 
--- Evaluate the active tab; the tabs behind it follow, one a frame.
-local function evaluate()
+-- Evaluate the active tab; the tabs behind it follow, one a frame. In this
+-- pass all the same: a tab behind not evaluated since it was opened, reloaded
+-- or its steps replaced (no lastSig: its first look at the quest log and bags
+-- is what it saw open; sawIncomplete: a guide done in the same frame hands
+-- off in its tab), and `now` (a tab whose place a caller needs as it is now),
+-- said with the rest.
+local function evaluate(now)
 	lastEval = GetTime()
 	generation = generation + 1
 	refreshPlayer()
 	if not Compat().InCombat() then
 		for i = 1, #tabs do
-			if i ~= activeIndex then Own.backgroundDue[tabs[i]] = true end
+			local t = tabs[i]
+			if i ~= activeIndex then
+				local sig = t.lastSig
+				if loaded == t then sig = lastSig end
+				if t == now or sig == nil then
+					Own.backgroundDue[t] = nil
+					use(t)
+					evaluateLoaded(false)
+				else
+					Own.backgroundDue[t] = true
+				end
+			end
 		end
 		if next(Own.backgroundDue) and not Own.backgroundQueued then
 			Own.backgroundQueued = true
@@ -12986,10 +13004,8 @@ function Engine.OpenTab(id, activate, auto)
 	else
 		persist()
 	end
-	evaluate()
-	-- A tab opened behind the active one is evaluated at once, not a frame later: its first look at the quest log
-	-- and bags is what it saw open (sawIncomplete: a guide done in the same frame hands off in its tab).
-	if index ~= activeIndex then Own.evaluateTab(tab) end
+	-- A tab opened behind the active one is evaluated in this pass, not a frame later (evaluate's `now`).
+	evaluate(tab)
 	return index
 end
 
@@ -13015,8 +13031,7 @@ function Engine.ReloadTab(id)
 	tabsDirty = true
 	persist()
 	if index == activeIndex then ns.Fire("GUIDE_CHANGED", id) end
-	evaluate()
-	if index ~= activeIndex then Own.evaluateTab(tabs[index]) end
+	evaluate(tabs[index])
 	return index
 end
 
@@ -21756,10 +21771,10 @@ end
 function Engine.ReplaceSteps(id, steps)
 	local old = Guides.Get(id)
 	if not old then return false, "unknown guide" end
-	-- The player's place as it is now (a quest just handed in moves it).
+	-- The player's place as it is now (a quest just handed in moves it), in its tab whether shown or not.
 	local i = tabIndexOf(id)
 	if i then
-		evaluate()
+		evaluate(tabs[i])
 		i = tabIndexOf(id)
 	end
 	local g, err = Guides.ReplaceSteps(id, steps)
