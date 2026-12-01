@@ -111,7 +111,7 @@ The data builders, one at a time (forge build's data stage runs the ones it need
   subzones      Subzones.lua in addon/Polestar_<locale>, the walking maps' subzone names per language
                 [<locale>... --offline --sources --data --nav --out --root]
   talents       build|check addon/Polestar/Talents/Builds.lua  [--root --plans --out --sources --build --offline]
-  maps          build: Maps/ZoneLevels.lua [--data --lua]; overlays: UI/ZoneArtOverlays.lua
+  maps          build: Maps/ZoneLevels.lua [--data --lua]; overlays: UI/ZoneArtOverlays.lua; art: Dungeons/ArtFiles.lua
                 [--build --sources --offline --lua]
   newquests     Quests/NewQuestIds.lua: the quests Forever added (the \"New in Forever\" mark)
                 [--root --data --sources --offline --check --lua]
@@ -130,7 +130,7 @@ The data builders, one at a time (forge build's data stage runs the ones it need
   gear          Forever.lua, SpecData.lua and gear/report.json, from the Forever client's tables (with the
                 hotfixes under <sources>/hotfix/<build>) and the Codex  [--root --sources --data --build --hotfixes
                 --offline --wowsims --built-at]
-  professions   professions.json  [--root --data --sources --build --out]
+  professions   professions.json  [--root --data --sources --build --out --check]
   sim-inputs    the sources the simulator's world reads (Map, AreaTable, QuestXP, object facts...)  --out <dir>
                 [--root --sources --forever-tables client|wago --wow --product --defs]
   pack, fetch   the data pack (forge --help)

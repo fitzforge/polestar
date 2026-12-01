@@ -503,6 +503,16 @@ fn encode_quest(rec: &V) -> Result<String, String> {
 	if rec.get("unseen").truthy() {
 		parts.push("n".into());
 	}
+	// Done before something wears off (merge.rs `public_timed`: Mother's Milk's poison): `w`. An older reader skips it
+	// (no objective kind is w).
+	if rec.get("timed").truthy() {
+		parts.push("w".into());
+	}
+	// Offered again once handed in (quests.json `repeatable`: A Broken Trap): `y`. An older reader skips it (no objective
+	// kind is y).
+	if rec.get("repeatable").truthy() {
+		parts.push("y".into());
+	}
 	Ok(parts.join(";"))
 }
 
@@ -828,6 +838,20 @@ pub fn emit_pack(codex: &PackCodex, version: &str, build: &V, extra_files: &[(St
 	if !profession_entries.is_empty() {
 		emit_group("profession", &profession_entries, "Professions", &mut out, &mut order);
 	}
+	// Exact recipe teachers, separate from profession ranks so older packs remain readable.
+	let mut recipe_trainers: Vec<Entry> = Vec::new();
+	for (_, p) in oentries(codex.professions) {
+		for (spell, sides) in oentries(&p.get("recipeTrainers")) {
+			let mut ids: Vec<f64> = ["Alliance", "Horde"].iter().flat_map(|side| sides.get(side).items()).map(|id| id.num()).collect();
+			ids.sort_by(|a, b| by_num(*a, *b));
+			ids.dedup();
+			recipe_trainers.push((spell.to_string(), V::str(&ids.iter().map(|id| num_str(*id)).collect::<Vec<_>>().join(",")), None, String::new()));
+		}
+	}
+	recipe_trainers.sort_by(|a, b| by_num(str_to_num(&a.0), str_to_num(&b.0)));
+	if !recipe_trainers.is_empty() {
+		emit_group("recipeTrainer", &recipe_trainers, "RecipeTrainers", &mut out, &mut order);
+	}
 	let obj_ids = sorted_ids(objects);
 	let obj_entries = |treasure: bool| -> Result<Vec<Entry>, String> {
 		let mut v = Vec::new();
@@ -1083,5 +1107,29 @@ mod tests {
 		};
 		assert!(encode_quest(&quest(r#", "unseen": true"#)).unwrap().ends_with(";n"));
 		assert!(!encode_quest(&quest("")).unwrap().split(';').any(|f| f == "n"));
+	}
+
+	#[test]
+	fn a_quest_done_before_something_wears_off_carries_w() {
+		let quest = |extra: &str| {
+			forge_guide::js::parse_json(&format!(
+				r#"{{ "id": 4866, "level": 60, "minLevel": 55, "faction": null, "races": null, "classes": null, "zone": 1428, "start": {{ "npc": [9563], "object": [], "item": [] }}, "end": {{ "npc": [9563], "object": [] }}, "pre": [], "rewards": [], "choices": [], "preAny": [], "objectives": []{extra} }}"#
+			))
+			.unwrap()
+		};
+		assert!(encode_quest(&quest(r#", "timed": true"#)).unwrap().ends_with(";w"));
+		assert!(!encode_quest(&quest("")).unwrap().split(';').any(|f| f == "w"));
+	}
+
+	#[test]
+	fn a_repeatable_quest_carries_y() {
+		let quest = |extra: &str| {
+			forge_guide::js::parse_json(&format!(
+				r#"{{ "id": 1193, "level": 60, "minLevel": 56, "faction": null, "races": null, "classes": null, "zone": 2557, "start": {{ "npc": [], "object": [179485], "item": [] }}, "end": {{ "npc": [], "object": [179485] }}, "pre": [], "rewards": [], "choices": [], "preAny": [], "objectives": []{extra} }}"#
+			))
+			.unwrap()
+		};
+		assert!(encode_quest(&quest(r#", "repeatable": true"#)).unwrap().ends_with(";y"));
+		assert!(!encode_quest(&quest("")).unwrap().split(';').any(|f| f == "y"));
 	}
 }

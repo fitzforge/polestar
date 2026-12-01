@@ -33,10 +33,11 @@ local Path = Polestar_NavEngine
 local frames = {}
 Path.after = function(fn) frames[#frames + 1] = fn end
 local got = false
-Path.Find(@C, @FROM, @TO, function(points, cost)
+Path.Find(@C, @FROM, @TO, function(points, cost, job)
 	if points then
-		got = { points = {}, cost = cost }
+		got = { points = {}, cost = cost, hubs = {} }
 		for i, p in ipairs(points) do got.points[i] = { p.x, p.y, p.z or false } end
+		for i, h in ipairs(job and job.hubs or {}) do got.hubs[i] = h.id end
 	end
 end@PROFILE)
 while #frames > 0 do table.remove(frames, 1)() end
@@ -918,4 +919,244 @@ fn arathi_the_walk_to_foggy_mackreel_on_thandol_spans_broken_section_is_found_bo
 	joined_both_ways(arathi, foggy, Some("Alliance"), "Foggy MacKreel's ledge");
 	let yards = yards_of(&points(&walk(arathi, foggy, Some("Alliance"))));
 	assert!(yards < 250.0, "the walk is {yards:.0} yd (players: about 180)");
+}
+
+// #4146 (gidi_), Orgrimmar, the Drag: the arrow to Zilzibin Drumlore (56.26, 46.80, height 47.5) led "into the wall on
+// the ground". The walking maps had no floor in his house: a walk at his height was not found, and the one without it
+// drew a straight line from the street through the wall. The way in from the street by his door (21 recorded players
+// stand at him inside) is a grid join now: from where the reporter stood, and back out, through the door.
+#[test]
+fn orgrimmar_the_walk_to_zilzibin_drumlore_goes_into_his_house_by_the_door_4146() {
+	forge_addontest::needs!("map-frames.json");
+	let drag = world(1454, 58.32, 49.95);
+	let zilzibin = Pt { c: 1, x: 1837.3, y: -4469.6, z: Some(47.5) };
+	joined_both_ways(drag, zilzibin, Some("Horde"), "Zilzibin Drumlore's house");
+	let door = world(1454, 57.1, 45.95);
+	let off = off_path(&points(&walk(drag, zilzibin, Some("Horde"))), door);
+	assert!(off < 4.0, "the walk passes {off:.1} yd from his door");
+	// The house has a floor at his height now, from the door to him (the walk's last stretch was drawn over none).
+	for p in [world(1454, 56.66, 46.25), Pt { z: None, ..zilzibin }] {
+		let zs = surfaces(p);
+		assert!(zs.iter().any(|z| (z - 47.5).abs() < 3.0), "a floor at about 47.5 at {:.1},{:.1}: {zs:?}", p.x, p.y);
+	}
+}
+
+const SURFACES: &str = r#"
+local Path = Polestar_NavEngine
+local frames = {}
+Path.after = function(fn) frames[#frames + 1] = fn end
+local s, n = {}, nil
+for _ = 1, 20 do
+	n = Path.SurfacesAt(@C, @X, @Y, s)
+	if n then break end
+	while #frames > 0 do table.remove(frames, 1)() end
+end
+local zs = {}
+for i = 1, n or 0 do zs[i] = s[i] end
+emit(zs)"#;
+
+// The heights of the walkable surfaces in a point's cell on the shipped maps (Path.SurfacesAt).
+fn surfaces(p: Pt) -> Vec<f64> {
+	let script = SURFACES.replace("@C", &p.c.to_string()).replace("@X", &p.x.to_string()).replace("@Y", &p.y.to_string());
+	let got = emitted(&RunAddon { stubs: vec!["stub_encoding.lua"], addons: vec![Addon::name("Polestar_Nav")], script, ..Default::default() }).into_iter().next().unwrap_or(Value::Null);
+	got.as_array().map(|a| a.iter().filter_map(Value::as_f64).collect()).unwrap_or_default()
+}
+
+// #4133 (haax-wow), Ironforge, the Great Forge: standing at the door of Finespindle's Leather Goods, the arrow to Gretta
+// Finespindle (height 504.5) sent the player off towards the Mystic Ward's tunnel. The walking maps did not join the
+// shop's floor to the Forge's walkway: the walk went round and ended short of her. The way in through the door (45
+// recorded players stand at her inside) is a grid join now: from where the reporter stood, and back out.
+#[test]
+fn ironforge_the_walk_to_gretta_finespindle_goes_into_her_shop_by_the_door_4133() {
+	forge_addontest::needs!("map-frames.json");
+	let door = world(1455, 40.64, 35.96);
+	let gretta = Pt { c: 0, x: -4742.7, y: -1020.4, z: Some(504.5) };
+	joined_both_ways(door, gretta, Some("Alliance"), "Finespindle's Leather Goods");
+	let yards = yards_of(&points(&walk(door, gretta, Some("Alliance"))));
+	assert!(yards < 40.0, "the walk in is {yards:.0} yd (23 yd straight)");
+}
+
+// #4024 (gidi_), Feralas: from the low ground south-west of Camp Mojache (67.51, 50.17) the arrow to the Woodpaw
+// Alphas' camp (65.94, 52.29, on the ridge at about 144) "lead me into a wall": the walk rode up the rock face on the
+// ridge's north side (67.15, 49.8 to 67.1, 50.0: 16 yd up in about 9), which riders in the recordings jump at and turn
+// back from. Both faces are cut now: the walk goes round, never up either face.
+#[test]
+fn feralas_the_walk_to_the_woodpaw_alphas_camp_does_not_ride_up_the_ridges_rock_faces_4024() {
+	forge_addontest::needs!("map-frames.json");
+	let from = world(1444, 67.51, 50.17);
+	for to in [world(1444, 65.94, 52.29), Pt { z: Some(143.5), ..world(1444, 66.09, 51.56) }] {
+		let got = walk(from, to, Some("Horde"));
+		assert!(truthy(&got), "the engine finds a walk");
+		let pts = points(&got);
+		let last = pts[pts.len() - 1];
+		assert!((last.0 - to.x).hypot(last.1 - to.y) < 10.0, "to the camp");
+		for (what, face) in [("north", world(1444, 67.14, 49.88)), ("east", world(1444, 67.41, 50.25))] {
+			let off = off_path(&pts, face);
+			assert!(off > 6.0, "the walk passes {off:.1} yd from the {what} face's climb");
+		}
+	}
+}
+
+// #4366 (ScottJ), Azshara: Archmage Xylem's tower stands on a plateau players reach by Sanath Lim-yo's teleport (28.11,
+// 50.09 to 26.33, 46.25). The walking maps climbed the plateau's cliffs from Sanath's side (146 to 250 yd up), so the
+// arrow led up them instead of to Sanath; players who try come back down. The faces are cut now: no walk goes up them,
+// while the walk from the teleport's landing to Xylem and the walk back down are kept.
+#[test]
+fn azshara_no_walk_climbs_the_cliffs_to_archmage_xylems_tower_the_teleport_is_the_way_up_4366() {
+	let sanath = Pt { c: 1, x: 3648.0, y: -4702.5, z: Some(121.1) };
+	let landing = Pt { c: 1, x: 3778.0, y: -4612.0, z: Some(227.3) };
+	let xylem = Pt { c: 1, x: 3980.4, y: -4761.3, z: Some(304.8) };
+	assert!(!truthy(&walk(sanath, xylem, Some("Horde"))), "no walk up the cliffs from Sanath Lim-yo to Xylem");
+	joined_both_ways(landing, xylem, Some("Horde"), "the plateau from the teleport's landing");
+	let down = walk(xylem, sanath, Some("Horde"));
+	assert!(truthy(&down), "the walk down from Xylem's tower to Sanath Lim-yo is kept");
+}
+
+// Guide goals with a height the walking maps did not reach (the sweep after #4229, every compiled goal walked at its
+// height). Each is a grid join now, along the way the recorded players walk, both ways.
+
+// Westfall, Sentinel Hill: Scout Riell stands on top of the tower (56.64, 47.26, height 95.8); 99 recorded players
+// walk up to him. The walking maps had no way up the tower's stair.
+#[test]
+fn westfall_the_walk_to_scout_riell_goes_up_sentinel_hills_tower() {
+	let foot = Pt { c: 0, x: -10508.1, y: 1042.3, z: None };
+	let riell = Pt { c: 0, x: -10504.8, y: 1033.3, z: Some(95.8) };
+	joined_both_ways(foot, riell, Some("Alliance"), "Sentinel Hill's tower");
+}
+
+// Elwynn Forest, Northshire Abbey: Brother Neals stands in the bell tower (49.41, 41.38, height 113.2); 106 recorded
+// players walk to him. The walking maps went up to the first floor (northshire-abbey-stair, #3495) and no further.
+#[test]
+fn elwynn_the_walk_to_brother_neals_goes_up_northshire_abbeys_bell_tower() {
+	let front = Pt { c: 0, x: -8913.3, y: -136.4, z: None };
+	let neals = Pt { c: 0, x: -8902.1, y: -181.6, z: Some(113.2) };
+	joined_both_ways(front, neals, Some("Alliance"), "Northshire Abbey's bell tower");
+}
+
+// The Barrens: Nalpak stands in the cave above Wailing Caverns' mouth (45.99, 35.66, height 96.8); 120 recorded players
+// walk down into it from the slope above. The walking maps had no way in.
+#[test]
+fn barrens_the_walk_to_nalpak_goes_down_into_his_cave_above_wailing_caverns() {
+	let slope = Pt { c: 1, x: -801.3, y: -2054.6, z: None };
+	let nalpak = Pt { c: 1, x: -796.8, y: -2037.1, z: Some(96.8) };
+	joined_both_ways(slope, nalpak, Some("Horde"), "Nalpak's cave");
+}
+
+// Felwood, Jaedenar: the cultists, adepts and hounds the guides send players to kill stand inside Shadow Hold (38.2 to
+// 38.7, 61.1 to 61.9); 38 recorded players walk in by the mouth at 39.05, 59.5. Neither map joined the mouth to the
+// hold, so no walk reached them inside and the arrow ended on the hill above.
+#[test]
+fn felwood_the_walk_into_shadow_hold_goes_in_by_its_mouth() {
+	let outside = Pt { c: 1, x: 4867.4, y: -615.8, z: None };
+	let hall = Pt { c: 1, x: 4793.8, y: -558.9, z: Some(299.1) };
+	joined_both_ways(outside, hall, Some("Horde"), "Shadow Hold");
+}
+
+// #4238 (Darius), Hillsbrad Foothills: the Azurelode Mine step's point lay over the tunnel (28.5, 55.0), and the
+// arrow left him on the hill above the Hillsbrad Miners. The step's point is the mine's south-west mouth now (27.6,
+// 59.6, where players' recorded walks to the miners go in): the walk from Tarren Mill ends there, and the walk on to
+// the miners (31.8, 52.5, height 9.6) goes in along the tunnel, under the hill (36 over them).
+#[test]
+fn hillsbrad_the_walk_from_tarren_mill_ends_at_the_azurelode_mines_mouth_and_goes_on_along_the_tunnel_4238() {
+	forge_addontest::needs!("map-frames.json");
+	let tarren = world(1424, 61.5, 19.5);
+	let mouth = world(1424, 27.6, 59.6);
+	let miners = Pt { z: Some(9.6), ..world(1424, 31.8, 52.5) };
+	let pts = points(&walk(tarren, mouth, Some("Horde")));
+	let last = pts[pts.len() - 1];
+	assert!((last.0 - mouth.x).hypot(last.1 - mouth.y) < 10.0, "the walk from Tarren Mill ends at the mouth");
+	let pts = points(&walk(mouth, miners, Some("Horde")));
+	let last = pts[pts.len() - 1];
+	assert!((last.0 - miners.x).hypot(last.1 - miners.y) < 10.0, "the walk from the mouth reaches the miners");
+	for p in &pts {
+		let z = p.2.unwrap_or(f64::NAN);
+		assert!(z < 25.0, "the walk in stays in the tunnel, never on the hill: {:.1},{:.1} at {z:.1}", p.0, p.1);
+	}
+}
+
+// #4239 (JoffeLaiNeN), the Plaguelands: walks into Eastern Plaguelands took the Terrorweb Tunnel, the shortest way, and
+// he died in it at 56 (its Crypt Fiends, Walkers, Horrors and Slayers are 53 to 59, the Nerubian Overseer a 60 elite).
+// A wall across the tunnel's narrowest point (7.9 to 9.4, 27.35 on Eastern Plaguelands' live map) closes it: walks
+// between the Plaguelands keep to the road, both ways, and each half is still walked into from its own mouth.
+#[test]
+fn the_plaguelands_walks_keep_out_of_the_terrorweb_tunnel_4239() {
+	let neck = Pt { c: 0, x: 2909.1, y: -2630.5, z: None }; // 8.7, 27.3: the tunnel's narrowest point
+	let chillwind = Pt { c: 0, x: 947.2, y: -1428.0, z: None }; // Western Plaguelands 42.9, 84.4
+	let hearthglen = Pt { c: 0, x: 2793.3, y: -1518.3, z: None }; // Western Plaguelands 45, 20
+	let plaguewood = Pt { c: 0, x: 3118.3, y: -3546.9, z: None }; // Eastern Plaguelands 30, 20 (live)
+	let terrordale = Pt { c: 0, x: 2831.7, y: -2901.6, z: None }; // Eastern Plaguelands 15, 30 (live)
+	for (from, to, profile) in [(chillwind, plaguewood, "Alliance"), (hearthglen, terrordale, "Alliance"), (terrordale, chillwind, "Horde")] {
+		let got = walk(from, to, Some(profile));
+		assert!(truthy(&got), "the engine finds a walk from {:.0},{:.0} to {:.0},{:.0}", from.x, from.y, to.x, to.y);
+		let pts = points(&got);
+		let last = pts[pts.len() - 1];
+		assert!((last.0 - to.x).hypot(last.1 - to.y) < 10.0, "to {:.0},{:.0}", to.x, to.y);
+		let off = off_path(&pts, neck);
+		assert!(off > 100.0, "the walk from {:.0},{:.0} to {:.0},{:.0} passes {off:.0} yd from the tunnel", from.x, from.y, to.x, to.y);
+	}
+	let outside = Pt { c: 0, x: 2628.1, y: -2458.5, z: None }; // 4.7, 37.1: below the west mouth
+	let west = Pt { c: 0, x: 2877.5, y: -2587.5, z: Some(89.0) }; // 7.7, 28.4: inside, on the Western Plaguelands side
+	let east = Pt { c: 0, x: 2940.6, y: -2699.4, z: Some(96.0) }; // 10.3, 26.2: inside, on the Terrordale side
+	joined_both_ways(outside, west, Some("Alliance"), "the tunnel's west half");
+	joined_both_ways(terrordale, east, Some("Alliance"), "the tunnel's east half");
+}
+
+// The hostile towns a walk enters (Path.Find's job.hubs, by id), in path order.
+fn hubs_of(got: &Value) -> Vec<String> {
+	got["hubs"].as_array().map(|a| a.iter().filter_map(|h| h.as_str().map(String::from)).collect()).unwrap_or_default()
+}
+
+// Horde 30-40/06 Badlands, step 1: the walk from Thandol Span to the Valley of Fangs went 19,014 yd round the coast past
+// Stormwind, through Elwynn and Redridge, since the only road south (the Dun Algaz pass, Loch Modan, the pass into the
+// Badlands, about 5,700 yd) runs through the Alliance's Dun Algaz posts, priced 20 times a yard for the Horde. The pass
+// is a road passage of the hubs layer now (hub-passages.json): its posts are still reported, but price no walk, so the
+// walk keeps to the road; Thelsamar, which has a way round, is still kept out of.
+#[test]
+fn badlands_the_horde_walk_from_thandol_span_keeps_to_the_dun_algaz_road_and_round_thelsamar() {
+	let span = Pt { c: 0, x: -2478.7, y: -2478.0, z: None }; // Wetlands 50.5, 12 (live map): Thandol Span's south end
+	let fangs = Pt { c: 0, x: -6765.2, y: -3131.4, z: None }; // Badlands 42.3, 52.8 (live map): the Valley of Fangs
+	let got = walk(span, fangs, Some("Horde"));
+	assert!(truthy(&got), "the engine finds the walk");
+	let yards = yards_of(&points(&got));
+	assert!(yards < 6000.0, "the walk is {yards:.0} yd (the road: about 5,700)");
+	let hubs = hubs_of(&got);
+	assert!(hubs.iter().any(|h| h.starts_with("alliance-dun-algaz")), "it takes the Dun Algaz pass, which is still reported: {hubs:?}");
+	assert!(!hubs.iter().any(|h| h == "alliance-thelsamar"), "it goes round Thelsamar: {hubs:?}");
+}
+
+// Two more Horde guide walks between the Eastern Kingdoms' north and south that went round the coast: 40-50/05's start,
+// from the Searing Gorge (38.8, 27.6) into the Hinterlands (26.7, 48.6; 23,764 yd, 10,011 with no hostile town priced),
+// and Stranglethorn Vale's step 6, from Tirisfal (61.8, 59.2) to Kargath (Badlands 4.1, 44.9; 26,438 yd, 13,100). Both
+// keep to the Dun Algaz road now (11,566 and 13,194 yd on these maps).
+#[test]
+fn the_horde_walks_between_the_eastern_kingdoms_north_and_south_take_the_dun_algaz_pass() {
+	for (from, to, most) in [
+		(Pt { c: 0, x: -6511.0, y: -1188.0, z: None }, Pt { c: 0, x: 219.0, y: -2603.0, z: None }, 12500.0),
+		(Pt { c: 0, x: 2054.0, y: 241.0, z: None }, Pt { c: 0, x: -6634.0, y: -2181.0, z: None }, 14000.0),
+	] {
+		let got = walk(from, to, Some("Horde"));
+		assert!(truthy(&got), "the engine finds the walk from {:.0},{:.0}", from.x, from.y);
+		let yards = yards_of(&points(&got));
+		assert!(yards < most, "the walk from {:.0},{:.0} is {yards:.0} yd (at most {most:.0}: the coast walk was twice that)", from.x, from.y);
+		let hubs = hubs_of(&got);
+		assert!(hubs.iter().any(|h| h.starts_with("alliance-dun-algaz")), "it takes the Dun Algaz pass: {hubs:?}");
+	}
+}
+
+// Ashenvale, Horde: the road from Zoram'gar Outpost to Splintertree Post passes Maestra's Post and Astranaar, where a
+// short way round each keeps the walk clear of their Sentinels (241 and 354 yd): a road passage is no reason to walk
+// through a post with a way round.
+#[test]
+fn ashenvale_the_horde_walk_from_zoramgar_to_splintertree_goes_round_maestras_post_and_astranaar() {
+	let zoramgar = Pt { c: 1, x: 3373.7, y: 996.5, z: None }; // Ashenvale 12.2, 33.8 (live map)
+	let splintertree = Pt { c: 1, x: 2309.0, y: -2521.2, z: None }; // 73.2, 61.5
+	let got = walk(zoramgar, splintertree, Some("Horde"));
+	assert!(truthy(&got), "the engine finds the walk");
+	let hubs = hubs_of(&got);
+	assert!(!hubs.iter().any(|h| h == "alliance-astranaar" || h == "alliance-maestras-post"), "the walk keeps out of Astranaar and Maestra's Post: {hubs:?}");
+	let pts = points(&got);
+	for (name, x, y) in [("Maestra's Post", 3223.5, 229.0), ("Astranaar", 2851.5, -343.0)] {
+		let off = off_path(&pts, Pt { c: 1, x, y, z: None });
+		assert!(off >= 200.0, "the walk passes {off:.0} yd from {name}'s Sentinel at {x},{y}");
+	}
 }

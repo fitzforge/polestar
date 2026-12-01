@@ -159,6 +159,26 @@ fn hiding_the_guide_hides_the_markers_and_legend_and_showing_it_brings_them_back
 	assert_eq!(out, vec![json!([5, true]), json!([0, false]), json!([5, true]), json!(0)], "and no frame is made under the game's own");
 }
 
+// The markers are dense (Nav/Pins.lua's `dense`): a continent's or the world's map shows neither markers nor the
+// legend, the zone's map shows both again, and the minimap keeps its markers whatever the world map shows.
+#[test]
+fn a_continent_or_the_world_map_shows_no_spawn_markers_and_no_legend_the_zone_map_and_the_minimap_still_do() {
+	let out = run(r#"
+		local w = stub.world
+		w.addMap(9100, { name = "Eastern Kingdoms", c = 0, left = 3000, right = -3000, top = 3500, bottom = -2500, mapType = 2 })
+		w.addMap(9101, { name = "Azeroth", mapType = 1 })
+		w.moveTo(1429, 10, 10)
+		local function look(map)
+			open(map)
+			return { state()[3], PolestarMobMarkersLegend:IsShown(), Polestar.MobMarkers.State().minimap > 0 }
+		end
+		emit(look(1429))
+		emit(look(9100))
+		emit(look(9101))
+		emit(look(1429))"#);
+	assert_eq!(out, vec![json!([5, true, true]), json!([0, false, true]), json!([0, false, true]), json!([5, true, true])]);
+}
+
 // The player on the wolves' first spawn (1429 at 10,10): the minimap shows the markers inside its rim.
 #[test]
 fn the_minimap_shows_the_spawns_inside_its_rim_and_none_while_the_guide_is_hidden() {
@@ -247,4 +267,40 @@ fn the_markers_wait_for_the_codex_and_build_when_something_loads_it() {
 		emit({ Polestar.Codex.IsLoaded(), s[1], s[3] })"#,
 	);
 	assert_eq!(out, vec![json!([false, 0]), json!([true, 2, 5])]);
+}
+
+// Forever restricts SetPassThroughButtons in combat, and a pcall round it still shows the blocked-action popup
+// (#4819: "blockiert in Polestar: UNKNOWN() Polestar/Maps/MobMarkers.lua"). Markers made in a fight (the minimap's as
+// the player moves, the world map's and the legend's as it opens) make no such call; they let the right button through
+// once the fight ends.
+#[test]
+fn markers_made_in_combat_set_the_right_button_passthrough_only_once_combat_ends() {
+	let out = run(r#"
+		local blocked = 0
+		function stub.Methods.SetPassThroughButtons(self, ...)
+			if stub.inCombat then blocked = blocked + 1; return end
+			self.passThrough = { ... }
+		end
+		local function markers()
+			local made, set = 0, 0
+			for _, f in ipairs(stub.frames) do
+				if f.skull and f.medal then
+					made = made + 1
+					if f.passThrough and f.passThrough[1] == "RightButton" then set = set + 1 end
+				end
+			end
+			return made, set
+		end
+		stub.inCombat = true
+		stub.world.moveTo(1429, 10, 10)
+		open()
+		local s = M.State()
+		local made, set = markers()
+		emit({ s.drawn > 0 and s.minimap > 0, made > set, blocked })
+		stub.inCombat = false
+		stub.fire("PLAYER_REGEN_ENABLED")
+		made, set = markers()
+		emit({ made > 0 and made == set, blocked })"#);
+	assert_eq!(out[0], json!([true, true, 0]), "markers drawn in combat, waiting, no restricted call: {out:?}");
+	assert_eq!(out[1], json!([true, 0]), "every marker lets the right button through after combat: {out:?}");
 }

@@ -512,6 +512,13 @@ fn public_how(public: &V, quest_id: f64) -> Option<String> {
 	(!steps.is_empty()).then(|| steps.into_iter().map(|(_, f)| f).collect::<Vec<_>>().join(" "))
 }
 
+/// Whether a quest's objective must be done before something wears off, by our public mechanics (a `timed` kind in
+/// data/mechanics-public.json: Mother's Milk, whose line ticks at Ragged John only while Mother Smolderweb's poison is
+/// still on the player): the hand-in guide leads it first after the run.
+fn public_timed(public: &V, quest_id: f64) -> bool {
+	mechanics_entry(public, quest_id).get("kinds").items().iter().any(|k| k.get("kind").as_str() == Some("timed"))
+}
+
 /// What a quest's event objectives are done with, and what that spends (#4270: Powering the Pylons' Pile of Pylon
 /// Parts, whose Repair and Recharge Pylon takes four Coalesced Mana Crystals gathered from the Unstable Mana Rifts):
 /// data/mechanics-public.json's `collect` step that names the NPC, the item and the count, followed in step order by
@@ -618,7 +625,7 @@ pub struct Merged {
 	pub factions: Obj,
 	pub spells: Obj,
 	pub frames: Obj,
-	/// Each profession's per-rank trainers and its trainerSkill gates (#3784).
+	/// Each profession's rank trainers, trainerSkill gates and per-recipe teachers.
 	pub professions: Obj,
 	/// evidence.noPvp, evidence.cut.{drop, rare, treasure} (parity's).
 	pub no_pvp: Vec<f64>,
@@ -841,11 +848,17 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 	let professions = Obj::new();
 	for (id, p) in oentries(&fv.professions) {
 		set_skill(&mut skill_line_of, &p.get("name").to_js_string(), str_to_num(&id));
-		// The per-rank trainer lists and trainerSkill (#3784): secondary professions (First Aid, Cooking,
-		// Fishing) have no trainers object on Expert and Artisan, so they get no record.
+		// Keep recipe teachers even when a profession lacks a full set of rank trainer lists.
 		let ranks = p.get("ranks").items();
 		let sided = |r: &V| r.get("trainers").is_obj() && (r.get("trainers").has("Alliance") || r.get("trainers").has("Horde"));
-		if ranks.len() == 4 && ranks.iter().all(sided) {
+		let recipe_trainers = Obj::new();
+		for recipe in p.get("recipes").items() {
+			if recipe.get("trainers").is_obj() {
+				recipe_trainers.set(&kstr(&recipe.get("spell")), recipe.get("trainers"));
+			}
+		}
+		let has_ranks = ranks.len() == 4 && ranks.iter().all(sided);
+		if has_ranks || !recipe_trainers.is_empty() {
 			let ids_of = |r: &V, side: &str| {
 				let mut v: Vec<f64> = r.get("trainers").get(side).items().iter().filter_map(int).collect();
 				v.sort_by(|a, b| by_num(*a, *b));
@@ -854,6 +867,7 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			};
 			let rank_vs: Vec<V> = ranks
 				.iter()
+				.filter(|_| has_ranks)
 				.map(|r| {
 					let o = Obj::new();
 					let nn = |v: V| if v.is_nullish() { V::Num(0.0) } else { v };
@@ -872,6 +886,9 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			rec.set("ranks", V::Arr(forge_guide::js::Arr::from_vec(rank_vs)));
 			let gates = p.get("trainerSkill");
 			rec.set("trainerSkill", if gates.is_obj() { gates } else { V::obj() });
+			if !recipe_trainers.is_empty() {
+				rec.set("recipeTrainers", recipe_trainers);
+			}
 			professions.set(&id, V::Obj(rec));
 		}
 		let mut trainers: Vec<V> = Vec::new();
@@ -2325,7 +2342,7 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 				}
 			}
 			o.set("objectives", V::from(objectives));
-			let pre = forge_guide::prereqs::blocking_prereqs(&q, &quest_of);
+			let pre = forge_guide::prereqs::codex_prereqs(&q, &quest_of);
 			o.set("pre", pre.get("all"));
 			o.set("preAny", pre.get("any"));
 			// The quests whose taking closes it for good (a breadcrumb's target, an exclusive quest), so Lookup's
@@ -2345,10 +2362,18 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			if let Some(how) = public_how(&inputs.mechanics_public, idf) {
 				o.set("how", how);
 			}
+			if public_timed(&inputs.mechanics_public, idf) {
+				o.set("timed", true);
+			}
 			// One Forever hands in at one talk, never in the log (quests.json `direct`: Bloodpetal Sprouts, #2686), so
 			// the hand-in guides never take it as an accept.
 			if q.get("direct").truthy() {
 				o.set("direct", true);
+			}
+			// One the game offers again once handed in (quests.json `repeatable`: A Broken Trap), so the dungeon pick-up
+			// guide never counts it a chain that needs another run.
+			if q.get("repeatable").truthy() {
+				o.set("repeatable", true);
 			}
 			// One of a set the game offers one at a time (quests.json `rotation`: Pix's weekly In Demand quests, #3601).
 			let rot = q.get("rotation");
@@ -2835,6 +2860,23 @@ mod tests {
 		assert!(codex.quests.get("88010").get("how").is_nullish(), "private text never ships");
 	}
 
+	// Mother's Milk (4866): its line ticks at Ragged John only while Mother Smolderweb's poison is still on the player,
+	// so after the run the hand-in guide goes there first. A `timed` kind in the public mechanics marks it; one only
+	// the private layers have does not ship.
+	#[test]
+	fn a_quest_done_before_something_wears_off_is_timed_from_the_public_mechanics_only() {
+		let quests = r#"{
+			"4866": { "id": 4866, "title": "Mother's Milk", "objectives": [{ "type": "event", "count": 1, "text": "Milked" }] },
+			"88010": { "id": 88010, "title": "Private only", "objectives": [{ "type": "event", "count": 1, "text": "Done" }] }
+		}"#;
+		let private = r#"{ "quests": { "88010": { "kinds": [{ "kind": "timed", "confidence": "high" }] } } }"#;
+		let mut i = inputs(quests, private);
+		i.mechanics_public = parse_json(r#"{ "quests": { "4866": { "kinds": [{ "kind": "timed", "confidence": "medium" }] } } }"#).unwrap();
+		let codex = merge_codex(&i);
+		assert!(codex.quests.get("4866").get("timed").truthy());
+		assert!(codex.quests.get("88010").get("timed").is_nullish(), "the private layers' kinds never ship");
+	}
+
 	// #2831 (Dorebellious): Doctor's Orderly is done by using the Makeshift Bandages on the Wounded Soldiers, which
 	// the game stores as a kill credit, so Lookup's step said "Kill Wounded Soldier". The shipped public mechanics
 	// (data/mechanics-public.json, merged into mechanics.json by the data build) make the kill a use of the
@@ -2949,5 +2991,29 @@ mod tests {
 		assert_eq!(objects, vec![672508.0, 7983211.0]);
 		assert_eq!(codex.objects.get("7983211").get("name").as_str(), Some("Unnamed object"));
 		assert!(codex.warnings.iter().any(|w| w.contains("object 7983211") && w.contains("no name")), "{:?}", codex.warnings);
+	}
+
+	// #4492: a prerequisite no NPC gives (Somber News starts inside Alcaz Island's prison, from no known giver) stays in
+	// the Codex's pre, so FollowUps(Somber News) holds Shaw Needs To Know and the hand-in guide offers it. One an
+	// object or an item starts stays too, as before; one exclusive with the quest, a breadcrumb and the quest itself
+	// still never block.
+	#[test]
+	fn a_prerequisite_with_no_known_starter_stays_in_the_codex_pre_4492() {
+		let quests = r#"{
+			"95263": { "id": 95263, "title": "Somber News", "start": { "npc": [], "object": [], "item": [] }, "end": { "npc": [100], "object": [] }, "objectives": [] },
+			"95264": { "id": 95264, "title": "Shaw Needs To Know", "start": { "npc": [100], "object": [], "item": [] }, "end": { "npc": [332], "object": [] }, "pre": [95263], "preAny": [95263], "objectives": [] },
+			"95265": { "id": 95265, "title": "From A Crate", "start": { "npc": [], "object": [7], "item": [] }, "end": { "npc": [100], "object": [] }, "objectives": [] },
+			"95266": { "id": 95266, "title": "After The Crate", "start": { "npc": [100], "object": [], "item": [] }, "end": { "npc": [100], "object": [] }, "pre": [95265], "preAny": [95265], "objectives": [] },
+			"95267": { "id": 95267, "title": "A Rival Of The Quest", "start": { "npc": [], "object": [], "item": [] }, "end": { "npc": [100], "object": [] }, "excl": [95268], "objectives": [] },
+			"95268": { "id": 95268, "title": "Rival Taken", "start": { "npc": [100], "object": [], "item": [] }, "end": { "npc": [100], "object": [] }, "pre": [95267], "preAny": [95267], "objectives": [] },
+			"95269": { "id": 95269, "title": "A Starterless Parent", "start": { "npc": [], "object": [], "item": [] }, "end": { "npc": [100], "object": [] }, "objectives": [] },
+			"95270": { "id": 95270, "title": "Its Child", "start": { "npc": [100], "object": [], "item": [] }, "end": { "npc": [100], "object": [] }, "parent": 95269, "objectives": [] }
+		}"#;
+		let codex = merge_codex(&inputs(quests, "{}"));
+		let ids = |id: &str, field: &str| -> Vec<f64> { codex.quests.get(id).get(field).items().iter().map(|n| n.num()).collect() };
+		assert_eq!(ids("95264", "preAny"), vec![95263.0], "Shaw Needs To Know follows Somber News");
+		assert_eq!(ids("95266", "preAny"), vec![95265.0], "a prerequisite an object starts stays");
+		assert!(ids("95268", "preAny").is_empty(), "a prerequisite exclusive with the quest never blocks");
+		assert_eq!(codex.quests.get("95270").get("parent").num(), 95269.0, "a parent nobody gives stays the quest that must be in the log");
 	}
 }

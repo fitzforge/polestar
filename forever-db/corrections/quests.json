@@ -1729,13 +1729,26 @@
 				],
 				"object": [],
 				"item": []
+			},
+			"excl": [
+				7731
+			]
+		},
+		"source": [
+			{
+				"kind": "factoruide",
+				"ref": "Factoruide row sources: questie"
+			},
+			{
+				"kind": "recording",
+				"ref": "rec.py offers 4568 / quest 7731 (2026-11-27): Anastasia Hartwell refused Tabetha's Task to the 3 people who had taken Stinglasher (7731) before her window (taken at 45, 46 and 47; refused at 45 with it in the log, and at 48 and 49 afterwards); the 14 people she offered it to had not taken Stinglasher yet"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4508 (Pooker, 0.4.3.1): a level 48 Horde shaman on the Horde route, which takes Stinglasher at Camp Mojache, could not take Tabetha's Task from Anastasia Hartwell"
 			}
-		},
-		"source": {
-			"kind": "factoruide",
-			"ref": "Factoruide row sources: questie"
-		},
-		"note": "Tabetha's Task: starts with Anastasia Hartwell (npc 4568), Bink (npc 5144), Jennea Cannon (npc 5497) and Deino (npc 5885); as its giver the merged data also listed Ursyn Ghull (npc 3048)."
+		],
+		"note": "Tabetha's Task: starts with Anastasia Hartwell (npc 4568), Bink (npc 5144), Jennea Cannon (npc 5497) and Deino (npc 5885); as its giver the merged data also listed Ursyn Ghull (npc 3048). Taking Stinglasher (7731, Hadoken Swiftstrider in Feralas) closes it for good, so Lookup's Zul'Farrak pick-up guide passes this lead-in once Stinglasher is taken and sends the player straight to Tabetha for Tiara of the Deep (2846), which needs no lead-in (#4508). The other way it is only while it is in the log: Hadoken offers Stinglasher once Tabetha's Task is handed in or abandoned (guide-fixes 4487-stinglasher-tabethas-task-tip)."
 	},
 	"2924": {
 		"set": {
@@ -2461,7 +2474,11 @@
 					"type": "event",
 					"id": null,
 					"count": 1,
-					"text": "Milked"
+					"text": "Milked",
+					"map": 1428,
+					"f": "l",
+					"x": 65.06,
+					"y": 23.69
 				}
 			]
 		},
@@ -2473,9 +2490,17 @@
 			{
 				"kind": "recording",
 				"ref": "players' in-game recordings (to 2026-11-25; excluded contributors left out): 8 people took Mother's Milk from Ragged John (9563); the game showed its one line as \"Milked\" at every accept"
+			},
+			{
+				"kind": "questie",
+				"ref": "quest 4866 objectiveText: return to Ragged John while poisoned so that he can milk you"
+			},
+			{
+				"kind": "pfquest",
+				"ref": "units 9563 Ragged John: one spawn, Burning Steppes 65,23.8 (Flame Crest); quests 4866 end: unit 9563"
 			}
 		],
-		"note": "Mother's Milk: the player gets Mother Smolderweb to poison them in Blackrock Spire, then returns to Ragged John while poisoned, and the line \"Milked\" ticks. It is an event, not a talk: talking to Ragged John without the poison does nothing, and the hand-in guide sent players to him for it (#4157). Ragged John, friendly to both sides, is never killed."
+		"note": "Mother's Milk: the player gets Mother Smolderweb to poison them in Blackrock Spire, then returns to Ragged John while poisoned, and the line \"Milked\" ticks. It is an event, not a talk: talking to Ragged John without the poison does nothing, and the hand-in guide sent players to him for it (#4157). Ragged John, friendly to both sides, is never killed. The event happens at Ragged John (the quest text sends the poisoned player back to him; our mechanics notes say to leave the instance with the poison still on and go to him at Flame Crest), so it has his place: after the run the hand-in guide leads there first, before the poison wears off, and says it must still be on."
 	},
 	"4901": {
 		"set": {
@@ -2579,6 +2604,22 @@
 			}
 		],
 		"note": "The Ruins of Kel'Theril (5244) is offered after either To Winterspring! (5249) or Starfall (5250), which lead to it and exclude each other. The merged data also asked for both at once, a need no player could meet; it goes, and the two stay the quest's lead-ins."
+	},
+	"5301": {
+		"set": {
+			"classes": null
+		},
+		"source": [
+			{
+				"kind": "tdb",
+				"ref": "Forever server data (world database dump 2026-11-10): quest_template_addon 5301 has AllowableClasses 0 (any class), as its Alliance twin 5283 and the Weaponsmith quests 5284 and 5302"
+			},
+			{
+				"kind": "pfquest",
+				"ref": "pfQuest's Classic data: The Art of the Armorsmith (5301) has no class limit"
+			}
+		],
+		"note": "The Art of the Armorsmith for the Horde (Okothos Ironrager, Orgrimmar) is every Horde blacksmith's at Blacksmithing 200 and level 40; the merged data limited it to Warriors and Paladins, so the Armorsmith steps of the Blacksmithing guide hid its accept from every other class."
 	},
 	"5321": {
 		"set": {
@@ -2955,15 +2996,60 @@
 					"x": 73.4,
 					"y": 36.8
 				}
-			]
+			],
+			"pre": [],
+			"preAny": []
 		},
 		"source": [
 			{
 				"kind": "in-game-check",
 				"ref": "#3706: Doctor Gregory Victor (12920) in Hammerfall (1417 73.3,36.9); the wounded soldiers are in the room with him"
+			},
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings (to 2026-11-27): Doctor Gregory Victor (12920) offered Triage to a level-36 Troll Hunter who had never had Horde Trauma (6623) in the log or handed in"
 			}
 		],
-		"note": "Triage (6622, Horde): Doctor Gregory Victor and the wounded soldiers are in Hammerfall (Arathi Highlands 73.3,36.9), not at the Alliance clinic in Theramore."
+		"note": "Triage (6622, Horde): Doctor Gregory Victor and the wounded soldiers are in Hammerfall (Arathi Highlands 73.3,36.9), not at the Alliance clinic in Theramore. He offers it with no prerequisite on Forever: the merged data made it follow Horde Trauma (6623), the Orgrimmar First Aid trainer's errand to him."
+	},
+	"6624": {
+		"set": {
+			"pre": [],
+			"preAny": []
+		},
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings (to 2026-11-27): Doctor Gustaf VanHowzen (12939) offered Triage to a level-40 Dwarf Shaman and a level-45 Dwarf Paladin, neither with Alliance Trauma (6625) in the log or handed in; the Shaman handed it in"
+			}
+		],
+		"note": "Triage (6624, Alliance) has no prerequisite on Forever: Doctor Gustaf VanHowzen in Theramore offers it from level 35. The merged data made it follow Alliance Trauma (6625), the Ironforge First Aid trainer's errand to him."
+	},
+	"6610": {
+		"set": {
+			"pre": [],
+			"preAny": []
+		},
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings (to 2026-11-27): Dirge Quikcleave (8125) offered Clamlette Surprise to a level-38 Gnome Warlock, a level-42 Dwarf Paladin (who handed it in), a level-43 Undead Paladin and a level-44 Orc Shaman, none with To Gadgetzan You Go! (6611) or I Know A Guy... (6612) in the log or handed in"
+			}
+		],
+		"note": "Clamlette Surprise (6610) has no prerequisite on Forever: Dirge Quikcleave in Gadgetzan offers it from level 35. The merged data made it follow the capital cooking trainers' errands to him (6611 Horde, 6612 Alliance)."
+	},
+	"6607": {
+		"set": {
+			"pre": [],
+			"preAny": []
+		},
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings (to 2026-11-27): Nat Pagle (12919) offered Nat Pagle, Angler Extreme to eight people at levels 35-46 (among them a level-37 Night Elf Priest, a level-36 Troll Warlock and a level-35 Human Hunter), none with You Too Good. (6608) or I Got Nothin' Left! (6609) in the log or handed in"
+			}
+		],
+		"note": "Nat Pagle, Angler Extreme (6607) has no prerequisite on Forever: Nat Pagle offers it from level 35. The merged data made it follow the capital fishing trainers' errands to him (6608 Horde, 6609 Alliance)."
 	},
 	"6641": {
 		"set": {
@@ -3222,6 +3308,86 @@
 			"ref": "creature_queststarter/gameobject_queststarter"
 		},
 		"note": "Mor'zul Bloodbringer: starts with Spackle Thornberry (npc 5520), Martha Strain (npc 5753), Kurgul (npc 5815) and Jubahl Corpseseeker (npc 6382); as its giver the merged data also listed Greshka (npc 12807)."
+	},
+	"7652": {
+		"set": {
+			"skillLevel": 240
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' in-game recordings (to 2026-11-26; excluded contributors left out): a blacksmith of skill 243, level 60, build 1.60.1.70959, handed in A Blue Light Bargain and saw Derotain Mudsipper offer quests 7653-7659, handed in the belt, bracer, boots and leggings quests and learned Imperial Plate Belt (240) at once, not the bracers (245)"
+		},
+		"note": "A Blue Light Bargain (7652), Derotain Mudsipper's first Blacksmithing quest in Gadgetzan, asks Blacksmithing 240 on Forever, not the 265 the quest data and the world database keep from Classic. Forever moved the Imperial Plate plans 25 points down (the belt's from 265 to 240), and a recorded blacksmith of 243 handed this quest in and was offered all seven plan quests after it. 240 is the lowest skill his plans can be learned at; an in-game check settles whether he asks 240 or a few points more."
+	},
+	"7653": {
+		"set": {
+			"skillLevel": 240
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' in-game recordings (to 2026-11-26; excluded contributors left out): a blacksmith of skill 243, level 60, build 1.60.1.70959, handed in A Blue Light Bargain and saw Derotain Mudsipper offer quests 7653-7659, handed in the belt, bracer, boots and leggings quests and learned Imperial Plate Belt (240) at once, not the bracers (245)"
+		},
+		"note": "Imperial Plate Belt (7653) from Derotain Mudsipper in Gadgetzan asks Blacksmithing 240 on Forever, not Classic's 265: a recorded blacksmith of 243 was offered it after A Blue Light Bargain (7652). The crafting guide sends smiths to him at 240 for the belt plans and at 245 for the bracers plans."
+	},
+	"7654": {
+		"set": {
+			"skillLevel": 240
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' in-game recordings (to 2026-11-26; excluded contributors left out): a blacksmith of skill 243, level 60, build 1.60.1.70959, handed in A Blue Light Bargain and saw Derotain Mudsipper offer quests 7653-7659, handed in the belt, bracer, boots and leggings quests and learned Imperial Plate Belt (240) at once, not the bracers (245)"
+		},
+		"note": "Imperial Plate Boots (7654) from Derotain Mudsipper in Gadgetzan asks Blacksmithing 240 on Forever, not Classic's 265: a recorded blacksmith of 243 was offered it after A Blue Light Bargain (7652). The plans it gives are learned at 270."
+	},
+	"7655": {
+		"set": {
+			"skillLevel": 240
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' in-game recordings (to 2026-11-26; excluded contributors left out): a blacksmith of skill 243, level 60, build 1.60.1.70959, handed in A Blue Light Bargain and saw Derotain Mudsipper offer quests 7653-7659, handed in the belt, bracer, boots and leggings quests and learned Imperial Plate Belt (240) at once, not the bracers (245)"
+		},
+		"note": "Imperial Plate Bracer (7655) from Derotain Mudsipper in Gadgetzan asks Blacksmithing 240 on Forever, not Classic's 265: a recorded blacksmith of 243 was offered it after A Blue Light Bargain (7652). The plans it gives are learned at 245."
+	},
+	"7656": {
+		"set": {
+			"skillLevel": 240
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' in-game recordings (to 2026-11-26; excluded contributors left out): a blacksmith of skill 243, level 60, build 1.60.1.70959, handed in A Blue Light Bargain and saw Derotain Mudsipper offer quests 7653-7659"
+		},
+		"note": "Imperial Plate Chest (7656) from Derotain Mudsipper in Gadgetzan asks Blacksmithing 240 on Forever, not Classic's 265: a recorded blacksmith of 243 was offered it after A Blue Light Bargain (7652). The plans it gives are learned at 275."
+	},
+	"7657": {
+		"set": {
+			"skillLevel": 240
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' in-game recordings (to 2026-11-26; excluded contributors left out): a blacksmith of skill 243, level 60, build 1.60.1.70959, handed in A Blue Light Bargain and saw Derotain Mudsipper offer quests 7653-7659"
+		},
+		"note": "Imperial Plate Helm (7657) from Derotain Mudsipper in Gadgetzan asks Blacksmithing 240 on Forever, not Classic's 265: a recorded blacksmith of 243 was offered it after A Blue Light Bargain (7652). The plans it gives are learned at 270."
+	},
+	"7658": {
+		"set": {
+			"skillLevel": 240
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' in-game recordings (to 2026-11-26; excluded contributors left out): a blacksmith of skill 243, level 60, build 1.60.1.70959, handed in A Blue Light Bargain and saw Derotain Mudsipper offer quests 7653-7659, then handed this one in"
+		},
+		"note": "Imperial Plate Leggings (7658) from Derotain Mudsipper in Gadgetzan asks Blacksmithing 240 on Forever, not Classic's 265: a recorded blacksmith of 243 was offered it and handed it in. The plans it gives are learned at 280."
+	},
+	"7659": {
+		"set": {
+			"skillLevel": 240
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' in-game recordings (to 2026-11-26; excluded contributors left out): a blacksmith of skill 243, level 60, build 1.60.1.70959, handed in A Blue Light Bargain and saw Derotain Mudsipper offer quests 7653-7659"
+		},
+		"note": "Imperial Plate Shoulders (7659) from Derotain Mudsipper in Gadgetzan asks Blacksmithing 240 on Forever, not Classic's 265: a recorded blacksmith of 243 was offered it after A Blue Light Bargain (7652). The plans it gives are learned at 240."
 	},
 	"7790": {
 		"set": {
@@ -22214,6 +22380,38 @@
 		],
 		"note": "A Paladin's Steed (94971, Danitha Morr at Bandarion Keep, the Forsaken paladins' warhorse) needs no earlier quest: Report to Danitha (97022, from Garen Largo, the Undercity's paladin trainer) only sends the player to her. The merged data had 97022 as its prerequisite, from players taking the two in a row, so a paladin who went straight to Danitha would have been told to fetch the errand first (#2898)."
 	},
+	"95196": {
+		"set": {
+			"objectives": [
+				{ "type": "talk", "id": 260271, "count": 1, "text": "Speak with Sully" }
+			]
+		},
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings to 2026-11-27: 40 people (32 established) took Watch Yer Back from Sully McCleary (260146) in Theramore; at accept their quest log had one line, x1 \"Speak with Sully\" (French \"Parler à Sully\", German \"Sprecht mit Sully\"), and every one ticked it 1/1 at the window of Sully McCleary (260271, 1445 63.38,42.34), then handed the quest in to him"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4454 (imp, 0.4.3.1): Sully has to be spoken to before the quest can be handed in"
+			}
+		],
+		"note": "Watch Yer Back (Theramore, the start of the Alliance's Alcaz Prison chain) has one quest-log line: speak with Sully McCleary (260271), then hand the quest in to him. Our data had no objective, so the Alcaz Prison pick-up guide only said to hand it in (#4454)."
+	},
+	"95285": {
+		"set": {
+			"objectives": [
+				{ "type": "talk", "id": 260383, "count": 1, "text": "Speak with Sergeant Ulka" }
+			]
+		},
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings to 2026-11-27: 25 people (21 established) took Right Place, Wrong Time; at accept their quest log had one line, x1 \"Speak with Sergeant Ulka\" (German \"Sprecht mit Sergeant Ulka\"), ticked 1/1 at the window of Sergeant Ulka (260383, 1445 70.27,18.94) by 24 of them, all of whom handed it in to him"
+			}
+		],
+		"note": "Right Place, Wrong Time (the Horde's Alcaz Prison chain, Sergeant Ulka in Dustwallow Marsh) has one quest-log line: speak with Sergeant Ulka, then hand the quest in to him. Our data had no objective, so the Alcaz Prison pick-up guide only said to hand it in: the Horde side of #4454 (Watch Yer Back)."
+	},
 	"95198": {
 		"set": {
 			"objectives": [
@@ -22953,5 +23151,20 @@
 		"note": "A Thief's Reward (9339) is the Alliance's Midsummer reward for the three Horde capitals' flames: it starts and ends with the Festival Loremaster (npc 16817) and is for the Alliance. The merged data had the Horde's races on it and also listed the Festival Talespinner (npc 16818) as its giver and ender." },
 	"9365": { "set": {"start": {"npc": [16818], "object": [], "item": []}, "end": {"npc": [16818], "object": []}, "races": 8589934770},
 		"source": {"kind": "tdb", "ref": "creature_queststarter and creature_questender: Festival Talespinner (16818) only; quest_template AllowableRaces 178 (Horde), as for its prerequisites Stealing Stormwind's Flame, Stealing Ironforge's Flame and Stealing Darnassus's Flame (9330-9332)"},
-		"note": "A Thief's Reward (9365) is the Horde's Midsummer reward for the three Alliance capitals' flames: it starts and ends with the Festival Talespinner (npc 16818) and is for the Horde. The merged data had the Alliance's races on it and also listed the Festival Loremaster (npc 16817) as its giver and ender." }
+		"note": "A Thief's Reward (9365) is the Horde's Midsummer reward for the three Alliance capitals' flames: it starts and ends with the Festival Talespinner (npc 16818) and is for the Horde. The merged data had the Alliance's races on it and also listed the Festival Loremaster (npc 16817) as its giver and ender." },
+	"5542": { "set": {"start": {"npc": [1855], "object": [], "item": []}},
+		"source": [{"kind": "tdb", "ref": "creature_queststarter: Tirion Fordring (1855) only; creature: no spawn of Lord Tirion Fordring (12126)"},
+			{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-28; excluded contributors left out): Blood Tinged Skies (5543), taken with this quest, 25 accepts at Tirion Fordring's house, 7 at Lord Tirion Fordring in Hearthglen"},
+			{"kind": "in-game-check", "ref": "#4636 (ScottJ, 0.4.3.1): Lookup's pick-up step sent him to Hearthglen, where no one gave it; he names Tirion's house as the place"}],
+		"note": "Demon Dogs: starts with Tirion Fordring (npc 1855) at his house by the Thondroril River, where it ends. The merged data also listed Lord Tirion Fordring (npc 12126), who appears in Hearthglen for In Dreams' ending and has no spawn of his own in the server's data, and Lookup sent players there." },
+	"5543": { "set": {"start": {"npc": [1855], "object": [], "item": []}},
+		"source": [{"kind": "tdb", "ref": "creature_queststarter: Tirion Fordring (1855) only; creature: no spawn of Lord Tirion Fordring (12126)"},
+			{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-28; excluded contributors left out): 25 accepts at Tirion Fordring's house, 7 at Lord Tirion Fordring in Hearthglen, 65 runs by 39 people"},
+			{"kind": "in-game-check", "ref": "#4636 (ScottJ, 0.4.3.1): Lookup's pick-up step sent him to Hearthglen, where no one gave it; he names Tirion's house as the place"}],
+		"note": "Blood Tinged Skies: starts with Tirion Fordring (npc 1855) at his house by the Thondroril River, where it ends. The merged data also listed Lord Tirion Fordring (npc 12126), who appears in Hearthglen for In Dreams' ending and has no spawn of his own in the server's data, and Lookup sent players there." },
+	"5544": { "set": {"start": {"npc": [1855], "object": [], "item": []}},
+		"source": [{"kind": "tdb", "ref": "creature_queststarter: Tirion Fordring (1855) only; creature: no spawn of Lord Tirion Fordring (12126)"},
+			{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-28; excluded contributors left out): Blood Tinged Skies (5543), taken with this quest, 25 accepts at Tirion Fordring's house, 7 at Lord Tirion Fordring in Hearthglen"},
+			{"kind": "in-game-check", "ref": "#4636 (ScottJ, 0.4.3.1): Lookup's pick-up step sent him to Hearthglen, where no one gave it; he names Tirion's house as the place"}],
+		"note": "Carrion Grubbage: starts with Tirion Fordring (npc 1855) at his house by the Thondroril River, where it ends. The merged data also listed Lord Tirion Fordring (npc 12126), who appears in Hearthglen for In Dreams' ending and has no spawn of his own in the server's data, and Lookup sent players there." }
 }

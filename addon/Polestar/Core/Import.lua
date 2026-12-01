@@ -1,5 +1,5 @@
 -- Import strings: a small guide shared as one line of text, pasted on the
--- Import page (UI/Import.lua, `/polestar import`) instead of installed as a
+-- Import a guide section of Settings (UI/Import.lua, `/polestar import`) instead of installed as a
 -- community addon. Contract: docs/PACK_FORMAT.md, "Import strings"; the
 -- writer is tools/lib/pack/importstring.js (`polestar export`).
 --
@@ -232,6 +232,8 @@ local GOAL = rec({
 	-- A collect's `gather` (format 10): true, or what its gather way takes.
 	gather = { bool = true, rec = { skill = S, skillLine = N, rank = N, min = N, max = N } },
 	rank = NS, rankMax = N, level = N, frac = N, grind = N, money = N, untilSkill = N, yellow = N, grey = N,
+	-- A learn goal's recipe item (`makes`: the profession window draws its icon).
+	makes = N,
 	reagents = list(rec({ item = N, itemName = S, count = N })),
 	location = S, minLevel = N, qlvl = NS, limit = N, pre = LN, preAll = LN, closedBy = LN, crumbs = LN, endNpcs = LN, xp = N, parent = N, preTitles = { idmap = S }, text = S, node = N, area = N,
 	map = N, x = N, y = N, z = N, f = S, r = N,
@@ -239,24 +241,34 @@ local GOAL = rec({
 	spread = B, lvl = N, optional = B, only = ONLY, profLine = N, profName = S, profRank = N, note = S,
 	from = S, fromKind = S, fromRank = N, fromFaction = S, fromAlso = S, fromId = N, fromAlsoId = N,
 	fromNpcs = list(rec({ npc = N, npcName = S })), fromNpcsAt = S,
+	-- A gathering area (`area <zone> "<name>" …`, Polestar 0.4.4): its respawn, starter flag, name (`area`, `aid`, `near`),
+	-- nodes up (`count`), beasts' `levels`, `items`, the rank it asks (`skill`), the node kinds gathered there (`nodes`),
+	-- the creatures skinned there (`beasts`), outline (`poly`) and a water's fishing `stands`, as the compiler writes them.
 	candidates = list(rec({ npc = N, npcName = S, map = N, x = N, y = N, z = N, f = S, faction = S, races = LS, classes = LS,
-		lvl = rec({ min = N, max = N }), rate = N, spawns = N })),
+		lvl = rec({ min = N, max = N }), rate = N, spawns = N, lap = N, gain = N, yield = N,
+		respawn = N, starter = B, area = S, aid = N, near = B, count = N, levels = rec({ min = N, max = N }), items = S, skill = N,
+		nodes = S, beasts = S, poly = S, stands = S })),
 	rewards = rec({ choices = list(REWARD_ITEM), items = list(REWARD_ITEM), xp = N, money = N }),
 	group = rec({ kind = S, rank = N, name = S, size = N, map = N, lvl = N }),
-	direct = B, repeatable = B, escort = B, escortSecs = N, escortFail = N, gossip = N, seconds = N, either = B, off = B, points = N, upto = N,
+	-- `lure`: a `use <lure> optional lure` goal, the fishing lure the engine shows only at the step's waters.
+	direct = B, repeatable = B, escort = B, escortSecs = N, escortFail = N, gossip = N, seconds = N, either = B, lure = B, off = B, points = N, upto = N,
+	-- A `spec` goal's spells, of which a character learns one (format 12).
+	specs = LN,
 	objs = list(rec({ text = S, count = N })), startItem = N, startItemName = S, carriedTo = S,
 })
 -- A step's `when` predicates and a `next` option's (format 4; Guides.Validate checks each kind's keys).
 local WHEN = rec({ k = S, neg = B, op = S, n = N, frac = N, q = NL, item = N, spell = N, name = S, label = S, area = N, node = N, map = N, skillLine = N, minLevel = N, pre = LN, preAll = LN, closedBy = LN, parent = N,
-	faction = N, standing = N, points = N })
+	faction = N, standing = N, points = N, specs = LN })
 -- A step's picture: read so a string carries the guide as its addon does, but
 -- an imported guide has no addon folder holding the file, so it shows none.
 local IMAGE = rec({ file = S, w = N, h = N })
-local STEP = rec({ title = S, note = S, image = IMAGE, label = S, only = ONLY, when = list(WHEN), along = BS, skipto = list(rec({ to = S, when = WHEN })), section = N, goals = list(GOAL) })
+-- `via` (a leveling step of places only, a hidden hint on the way to the next step) and `keep` (one kept a step, its
+-- kind), as the compiler writes them (#4467).
+local STEP = rec({ title = S, note = S, image = IMAGE, label = S, only = ONLY, when = list(WHEN), along = BS, skipto = list(rec({ to = S, when = WHEN })), via = B, keep = S, section = N, goals = list(GOAL) })
 local LEVELS = rec({ min = N, max = N })
 local GUIDE = rec({
-	id = S, title = S, faction = S, races = LS, classes = LS, minLevel = N, maxLevel = N, factionLevels = rec({ Alliance = LEVELS, Horde = LEVELS }), category = S, folder = S, keywords = LS,
-	collects = LN, reward = list(rec({ item = N, itemName = S, quality = N, choice = B, spell = N, spellName = S, text = S })),
+	id = S, title = S, faction = S, races = LS, classes = LS, minLevel = N, maxLevel = N, factionLevels = rec({ Alliance = LEVELS, Horde = LEVELS }), category = S, kind = S, skillLines = LN, folder = S, keywords = LS,
+	collects = LN, reward = list(rec({ item = N, itemName = S, quality = N, choice = B, group = N, spell = N, spellName = S, text = S })),
 	why = S, zone = N, zoneName = S, next = S, nextChoices = LS, nextWhen = { map = list(WHEN) }, pitch = S, pros = LS, cons = LS, author = S, version = N, group = B,
 	names = { map = SM }, written = { map = S }, sections = list(rec({ skill = S, skillLine = N, from = N, to = N })),
 	fresh = rec({ from = S, share = N, xp = N, needs = LN }), steps = list(STEP),
@@ -786,7 +798,7 @@ end
 
 -- At login (Guides.lua): every stored guide through the same checks as a
 -- pasted string, then registered. One that fails stays stored, listed on the
--- Import page with why.
+-- Import a guide section of Settings with why.
 function Import.Load()
 	local t = store(false)
 	if not t then return end
@@ -833,4 +845,4 @@ ns.RegisterCommand("import", function(rest)
 	else
 		ns.Fire("SHOW_IMPORT")
 	end
-end, L["Open the Import page; import clear / import delete <id>: remove imports"])
+end, L["Open Settings, Community guides, Import a guide; import clear / import delete <id>: remove imports"])

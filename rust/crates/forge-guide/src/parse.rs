@@ -52,18 +52,27 @@ fn is_num(s: &str) -> bool {
 	}
 }
 
-pub const HEADER_KEYS: [&str; 20] =
-	["guide", "title", "levels", "zone", "faction", "race", "class", "next", "category", "folder", "keywords", "collects", "reward", "why", "author", "version", "coords", "pitch", "pro", "con"];
+pub const HEADER_KEYS: [&str; 22] = [
+	"guide", "title", "levels", "zone", "faction", "race", "class", "next", "category", "kind", "skills", "folder", "keywords", "collects", "reward", "why", "author", "version", "coords", "pitch",
+	"pro", "con",
+];
 /// Lines inside a step that are not goals.
 /// `loop`: the step's `goto` points are the spawn areas of its kill, collect
-/// and interact goals (resolve.rs, applyLoop).
+/// and interact goals (resolve.rs, applyLoop). `area <zone> "<name>" …`:
+/// one of several gathering areas its skill or collect goal picks from at runtime
+/// (parse_area_candidate, resolve.rs apply_area_candidates).
 /// `skipto <label> when <predicate>`: when the route reaches the step and the
 /// predicate holds, it jumps to the labelled step (resolve.rs, checkLabels).
-pub const STEP_KEYS: [&str; 10] = ["zone", "only", "tip", "image", "when", "label", "along", "background", "skipto", "loop"];
+/// `keep <kind> <reason>`: a leveling guide's step of places only stays a step
+/// of its own, for the reason given (resolve.rs, mark_vias); KEEP_KINDS.
+pub const STEP_KEYS: [&str; 12] = ["zone", "only", "tip", "image", "when", "label", "along", "background", "skipto", "loop", "area", "keep"];
+/// Why a step of places only stays a step: a door or a cave's mouth the walking maps can't see, an instance's
+/// entrance, a boarding whose timing the route can't plan, a phasing or event trigger, a spot to stand at for safety.
+pub const KEEP_KINDS: [&str; 5] = ["door", "instance", "boarding", "phasing", "safety"];
 
 // COMMON = text optional only group either (`either`: one of a set in its step); COORDS = at map r frame (`frame` = the `era` / `live` modifiers).
 /// The modifiers each verb takes, in the JS object's order (VERBS is the verbs in this order).
-pub const MODS: [(&str, &[&str]); 36] = [
+pub const MODS: [(&str, &[&str]); 37] = [
 	("accept", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame", "npc", "object", "item", "lvl"]),
 	// `reward`/`choose`/`xp`/`money`: what the turn-in pays, shown on the goal.
 	// `direct`: handed in straight from the NPC's window, with no accept.
@@ -80,10 +89,13 @@ pub const MODS: [(&str, &[&str]); 36] = [
 	// `gather [<Profession> <rank>] [levels <min>-<max>]`: this bag count is its item's gather way (a profession
 	// guide's material, which the section's `auction` goal buys instead when the player chooses to buy it).
 	("collect", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame", "npc", "quest", "count", "nearest", "anywhere", "gather", "upto"]),
-	("goto", &["text", "optional", "only", "group", "either", "map", "r", "frame"]),
+	// `goto x,y "Anvil" nearest`: one of the step's places (2+), the arrow takes the nearest (a station).
+	("goto", &["text", "optional", "only", "group", "either", "map", "r", "frame", "nearest"]),
 	("talk", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame", "gossip", "quest", "upto"]),
 	("interact", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame", "quest", "upto"]),
-	("use", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame", "quest", "upto"]),
+	// `use <item> anywhere`: used where the player stands (a crate to fill, a lure, a campfire kit): no place.
+	// `lure`: a fishing lure for the step's waters, shown only at one of them while the pole wears none.
+	("use", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame", "quest", "upto", "anywhere", "lure"]),
 	("sethome", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame", "npc"]),
 	("hearth", &["text", "optional", "only", "group", "either"]),
 	// `die "<Graveyard>" @x,y`: die and take the Spirit Healer's resurrection there (a deathskip).
@@ -95,8 +107,9 @@ pub const MODS: [(&str, &[&str]); 36] = [
 	("train", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame", "npc", "gossip"]),
 	("buy", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame", "npc", "count", "nearest"]),
 	// `auction <item> xN`: buy it at the Auction House (the arrow: the nearest auctioneer of the player's faction);
-	// applies while the player gets the item by buying it (Core/Materials.lua).
-	("auction", &["text", "optional", "only", "count"]),
+	// applies while the player gets the item by buying it (Core/Materials.lua). `either` with a `task`: plans bought
+	// when the Auction House lists them, or "none listed" ticked.
+	("auction", &["text", "optional", "only", "count", "either"]),
 	("vendor", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame", "npc", "gossip"]),
 	// `grind <npcId>`: the mob a level is reached on; the arrow leads to its nearest spawn area.
 	("level", &["text", "optional", "only", "group", "either", "grind"]),
@@ -107,6 +120,8 @@ pub const MODS: [(&str, &[&str]); 36] = [
 	// `skill <Profession> <N> nearest`: the step's `goto` points are its places; the arrow takes the nearest (#2529).
 	("skill", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame", "nearest"]),
 	("learn", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame", "npc", "item", "nearest"]),
+	// `spec <spellId>`: a profession specialisation the player picks (a row of the guide window); `npc`: who starts it.
+	("spec", &["text", "optional", "only", "either", "at", "map", "r", "frame", "npc"]),
 	// `cast <spellId> ["Name"]`: the player casts that spell while the goal is open.
 	("cast", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame"]),
 	("craft", &["text", "optional", "only", "group", "either", "at", "map", "r", "frame", "count", "until"]),
@@ -119,9 +134,9 @@ pub const MODS: [(&str, &[&str]); 36] = [
 	("wait", &["text", "optional", "only"]),
 ];
 /// Object.keys(MODS).
-pub const VERBS: [&str; 36] = [
+pub const VERBS: [&str; 37] = [
 	"accept", "turnin", "complete", "abandon", "destroy", "deposit", "equip", "kill", "collect", "goto", "talk", "interact", "use", "sethome", "hearth", "die", "getfp", "fly", "enter", "train",
-	"buy", "auction", "vendor", "level", "money", "task", "note", "skill", "learn", "cast", "craft", "buff", "rep", "explore", "achieve", "wait",
+	"buy", "auction", "vendor", "level", "money", "task", "note", "skill", "learn", "spec", "cast", "craft", "buff", "rep", "explore", "achieve", "wait",
 ];
 
 /// `MODS[verb]` (own properties only).
@@ -145,9 +160,9 @@ fn mod_label(m: &str) -> &str {
 		_ => m,
 	}
 }
-pub const MOD_WORDS: [&str; 27] = [
+pub const MOD_WORDS: [&str; 28] = [
 	"map", "npc", "object", "item", "quest", "r", "lvl", "optional", "only", "until", "criteria", "era", "live", "nearest", "anywhere", "gather", "reward", "choose", "xp", "money", "group", "direct",
-	"gossip", "grind", "either", "off", "upto",
+	"gossip", "grind", "either", "off", "upto", "lure",
 ];
 // A party or raid: 2 to 40 players.
 const GROUP_MIN: f64 = 2.0;
@@ -621,12 +636,36 @@ pub fn parse_guide(text: &str, file: &str, diag: &mut Diagnostics) -> V {
 				}
 				"image" => parse_image(&step, toks, ln, &mut cx),
 				"loop" => {
+					// Farming loops (`loop <zone> …`) gave way to gathering areas and fishing waters in 0.4.4.
 					if toks.len() > 1 {
-						cx.err(ln, "`loop` takes nothing", None);
+						cx.err(
+							ln,
+							"`loop <zone> …` farming loops are gone: write the places as gathering areas (`area <zone> \"<name>\" …`)",
+							Some("area <zone> \"<name>\" … (docs/GUIDE_FORMAT.md, \"Gathering areas\")"),
+						);
 					} else if step.get("loop").truthy() {
 						cx.err(ln, "duplicate `loop` in step", None);
 					} else {
 						step.set("loop", ln);
+					}
+				}
+				"keep" => {
+					let kind = if toks.len() > 1 && !toks[1].quoted { Some(toks[1].text.to_lowercase()) } else { None };
+					let reason = if toks.len() > 2 { unquote_rest(&line, &lex, 2) } else { String::new() };
+					if step.get("keep").truthy() {
+						cx.err(ln, "duplicate `keep` in step", None);
+					} else if !kind.as_deref().is_some_and(|k| KEEP_KINDS.contains(&k)) {
+						cx.err(ln, format!("`keep` needs a kind: {}", KEEP_KINDS.join(", ")), Some("keep <kind> <reason>"));
+					} else if reason.is_empty() {
+						let k = kind.unwrap_or_default();
+						cx.err(ln, format!("`keep {k}` needs its reason: keep {k} <why the step stays a step of its own>"), None);
+					} else {
+						step.set("keep", obj! { "kind" => kind.unwrap_or_default().as_str(), "reason" => reason.as_str(), "line" => ln });
+					}
+				}
+				"area" => {
+					if let Some(c) = parse_area_candidate(&lex, ln, &mut cx) {
+						push_to(&step, "areas", c);
 					}
 				}
 				_ => {
@@ -717,6 +756,157 @@ fn parse_zone_spec(line: &[u16], lex: &Lex, ln: f64, cx: &mut Cx) -> Option<V> {
 	Some(V::Obj(obj! { "name" => unquote_rest(line, lex, 1), "line" => ln }))
 }
 
+/// The words of an `area <zone> "<name>" …` line after its name.
+const AREA_WORDS: [&str; 17] = ["near", "lvl", "count", "lap", "gain", "yield", "levels", "items", "only", "live", "starter", "respawn", "skill", "nodes", "beasts", "stands", "at"];
+const AREA_USAGE: &str = "usage: area <zone> \"<name>\" [near] lvl <level> count <nodes> lap <seconds> gain|yield <per sweep> [levels <min>-<max>] [items <id,id>] [only <conditions>] [live] [starter] [respawn <seconds>] [skill <rank>] [nodes \"<kind>,<kind>\"] [beasts <npc>:<count>,…] [stands <x,y> …] at <x,y> <x,y> <x,y> …";
+
+/// `area <zone or map <uiMapID>> "<name>" [near] lvl <level> count <nodes> lap <seconds> gain|yield <per sweep>
+/// [levels <min>-<max>] [items <id,id>] [only <conditions>] [live] [starter] [respawn <seconds>] [skill <rank>]
+/// [nodes "<kind>,<kind>"] [beasts <npc>:<count>,…] at <x,y> <x,y> <x,y> …`: a gathering area a `skill` or `collect`
+/// goal of its step may pick at runtime (docs/GUIDE_FORMAT.md, "Gathering areas"; parse.js parseAreaCandidate).
+/// `near`: the name is the subzone nearest open ground; `skill`: the profession rank it asks (a water's, where no fish
+/// get away); `nodes`: the node kinds the step gathers there (their spawn markers); `beasts`: the creatures it skins
+/// there, how many of each, most first; `at`: its outline (three corners or more); points in the Era frame unless
+/// `live`.
+fn parse_area_candidate(lex: &Lex, ln: f64, cx: &mut Cx) -> Option<V> {
+	let toks = &lex.tokens;
+	let usage = Some(AREA_USAGE);
+	let word = |t: &Tok| !t.quoted && AREA_WORDS.contains(&t.text.to_lowercase().as_str());
+	let mut i = 1;
+	while i < toks.len() && !toks[i].quoted && !word(&toks[i]) {
+		i += 1;
+	}
+	let zone = if i == 1 {
+		cx.err(ln, "`area` needs its zone first", usage);
+		return None;
+	} else if !toks[1].quoted && toks[1].text.to_lowercase() == "map" {
+		if i != 3 || !is_int(&toks[2].text) || str_to_num(&toks[2].text) <= 0.0 {
+			cx.err(ln, "malformed `area map <uiMapID>`", usage);
+			return None;
+		}
+		V::Obj(obj! { "map" => str_to_num(&toks[2].text), "line" => ln })
+	} else {
+		let name: Vec<&str> = toks[1..i].iter().map(|t| t.text.as_str()).collect();
+		V::Obj(obj! { "name" => name.join(" "), "line" => ln })
+	};
+	let Some(name) = toks.get(i).filter(|t| t.quoted && !t.text.trim().is_empty()) else {
+		cx.err(ln, "`area` needs its name in quotes after the zone", usage);
+		return None;
+	};
+	let out: V = obj! { "line" => ln, "zone" => zone, "name" => name.text.trim() }.into();
+	i += 1;
+	while i < toks.len() {
+		let w = toks[i].text.to_lowercase();
+		if !word(&toks[i]) {
+			cx.err(ln, format!("unexpected \"{}\" in `area`", toks[i].text), usage);
+			return None;
+		}
+		i += 1;
+		let key = if w == "at" { "poly" } else { w.as_str() };
+		if !out.get(key).is_undef() {
+			cx.err(ln, format!("duplicate `{w}` in `area`"), None);
+			return None;
+		}
+		match w.as_str() {
+			"near" | "live" | "starter" => out.set(&w, true),
+			// `stands`: a water's fishing stands, land at its shore in cast range (the arrow's targets).
+			"at" | "stands" => {
+				let mut pts: Vec<V> = Vec::new();
+				while i < toks.len() && !word(&toks[i]) {
+					let p = toks[i].text.split_once(',').filter(|(x, y)| is_num(x) && is_num(y));
+					let Some((x, y)) = p else {
+						cx.err(ln, format!("malformed `{w}` point \"{}\" in `area` (expected x,y)", toks[i].text), usage);
+						return None;
+					};
+					pts.push(arr![str_to_num(x), str_to_num(y)]);
+					i += 1;
+				}
+				if w == "stands" && pts.is_empty() {
+					cx.err(ln, "`stands` in `area` needs one point or more: stands <x,y> …", usage);
+					return None;
+				}
+				out.set(key, V::from(pts));
+			}
+			"nodes" => {
+				let names: Vec<String> = toks.get(i).filter(|t| t.quoted).map(|t| t.text.split(',').map(|n| n.trim().to_string()).collect()).unwrap_or_default();
+				if names.is_empty() || names.iter().any(|n| n.is_empty()) {
+					cx.err(ln, "`nodes` in `area` needs the node kinds in quotes: nodes \"<kind>,<kind>\"", usage);
+					return None;
+				}
+				out.set("nodes", V::from(names.into_iter().map(V::from).collect::<Vec<V>>()));
+				i += 1;
+			}
+			"levels" => {
+				let m = toks.get(i).filter(|t| !t.quoted).and_then(|t| t.text.split_once('-')).filter(|(a, b)| is_int(a) && is_int(b));
+				let Some((a, b)) = m.filter(|(a, b)| str_to_num(a) <= str_to_num(b)) else {
+					cx.err(ln, "`levels` in `area` needs <min>-<max>", usage);
+					return None;
+				};
+				out.set("levels", arr![str_to_num(a), str_to_num(b)]);
+				i += 1;
+			}
+			"beasts" => {
+				let parts: Vec<&str> = toks.get(i).filter(|t| !t.quoted).map(|t| t.text.split(',').collect()).unwrap_or_default();
+				let ok = |p: &&str| p.split_once(':').is_some_and(|(a, b)| is_int(a) && is_int(b) && str_to_num(a) > 0.0);
+				if parts.is_empty() || !parts.iter().all(ok) {
+					cx.err(ln, "`beasts` in `area` needs <npc>:<count>[,<npc>:<count>…]", usage);
+					return None;
+				}
+				out.set("beasts", parts.join(","));
+				i += 1;
+			}
+			"items" => {
+				let ids: Vec<&str> = toks.get(i).filter(|t| !t.quoted).map(|t| t.text.split(',').collect()).unwrap_or_default();
+				if ids.is_empty() || ids.iter().any(|x| !is_int(x) || str_to_num(x) <= 0.0) {
+					cx.err(ln, "`items` in `area` needs item ids: <id>[,<id>…]", usage);
+					return None;
+				}
+				out.set("items", V::from(ids.iter().map(|x| V::from(str_to_num(x))).collect::<Vec<V>>()));
+				i += 1;
+			}
+			"only" => {
+				let Some(t) = toks.get(i) else {
+					cx.err(ln, "`only` in `area` needs a condition list", usage);
+					return None;
+				};
+				let c = parse_conditions(&tighten_commas(&t.text), "any");
+				for e in &c.errors {
+					cx.err(ln, e.clone(), None);
+				}
+				if !c.errors.is_empty() {
+					return None;
+				}
+				out.set("only", c.value);
+				i += 1;
+			}
+			_ => {
+				let v = toks.get(i).filter(|t| is_num(&t.text)).map(|t| str_to_num(&t.text)).filter(|v| *v > 0.0);
+				let Some(v) = v else {
+					cx.err(ln, format!("`{w}` in `area` needs a positive number"), usage);
+					return None;
+				};
+				out.set(&w, v);
+				i += 1;
+			}
+		}
+	}
+	if out.get("poly").items().len() < 3 {
+		cx.err(ln, "an `area` needs its outline: three points or more after `at`", usage);
+		return None;
+	}
+	for k in ["lvl", "count", "lap"] {
+		if !out.get(k).truthy() {
+			cx.err(ln, format!("`area` needs `{k}`"), usage);
+			return None;
+		}
+	}
+	if out.get("gain").truthy() == out.get("yield").truthy() {
+		cx.err(ln, "`area` needs one of `gain` (skill points a sweep) or `yield` (items a sweep)", usage);
+		return None;
+	}
+	Some(out)
+}
+
 fn parse_header(guide: &V, kw: &str, line: &[u16], lex: &Lex, ln: f64, cx: &mut Cx) {
 	let toks = &lex.tokens;
 	let h = guide.get("header");
@@ -735,7 +925,31 @@ fn parse_header(guide: &V, kw: &str, line: &[u16], lex: &Lex, ln: f64, cx: &mut 
 			}
 			guide.set("id", toks[1].text.as_str());
 		}
-		"title" | "category" | "author" | "pitch" | "why" | "folder" => h.set(kw, rest.as_str()),
+		"title" | "category" | "kind" | "author" | "pitch" | "why" | "folder" => h.set(kw, rest.as_str()),
+		"skills" => {
+			// `skills Skinning, Leatherworking`: the skill lines a profession guide levels (a paired guide: both).
+			let names: Vec<String> = rest
+				.split(',')
+				.map(|w| {
+					let t = js_trim(w);
+					if t.len() >= 2 && t.starts_with('"') && t.ends_with('"') {
+						t[1..t.len() - 1].to_string()
+					} else {
+						t.to_string()
+					}
+				})
+				.collect();
+			if names.iter().any(|w| w.is_empty()) {
+				cx.err(ln, "`skills` has an empty entry (expected a comma list of professions)", None);
+				return;
+			}
+			let lower: Vec<String> = names.iter().map(|w| w.to_lowercase()).collect();
+			if lower.iter().enumerate().any(|(i, l)| lower.iter().position(|o| o == l) != Some(i)) {
+				cx.err(ln, "`skills` names the same profession twice", None);
+				return;
+			}
+			h.set("skills", names.iter().map(|w| V::str(w)).collect::<Vec<V>>());
+		}
 		"keywords" => {
 			// `keywords a, b, c`: extra search words for the guide menu.
 			let words: Vec<&str> = rest.split(',').map(js_trim).collect();
@@ -1214,7 +1428,7 @@ fn parse_positional(verb: &str, goal: &V, toks: &[Tok], line: &[u16], lex: &Lex,
 				}
 			}
 		}
-		"learn" | "craft" | "buff" | "cast" => {
+		"learn" | "craft" | "buff" | "cast" | "spec" => {
 			if t.is_none() {
 				fail!(format!("`{verb}` needs a spell id"));
 			}
@@ -1410,6 +1624,15 @@ fn parse_goal(verb: &str, line: &[u16], lex: &Lex, ln: f64, cx: &mut Cx) -> Opti
 				if !goal.get(w).is_undef() {
 					fail!(format!("`{w}` already given positionally"));
 				}
+				// `learn <spell> npc <id>,<id>…`: several trainers, the arrow takes the nearest of them.
+				let list =
+					toks.get(i + 1).filter(|t| w == "npc" && verb == "learn" && !t.quoted && t.text.contains(',') && t.text.split(',').all(|p| !p.is_empty() && p.bytes().all(|b| b.is_ascii_digit())));
+				if let Some(t) = list {
+					let ids: Vec<V> = t.text.split(',').map(|p| V::from(p.parse::<f64>().unwrap())).collect();
+					goal.set("npcs", ids);
+					i += 2;
+					continue;
+				}
 				let v = int_arg(i + 1, &format!("{w} id"), cx)?;
 				goal.set(w, v);
 				goal.set(&format!("{w}Explicit"), true);
@@ -1578,6 +1801,12 @@ fn parse_goal(verb: &str, line: &[u16], lex: &Lex, ln: f64, cx: &mut Cx) -> Opti
 			"direct" => {
 				use_!("direct");
 				goal.set("direct", true);
+				i += 1;
+				continue;
+			}
+			"lure" => {
+				use_!("lure");
+				goal.set("lure", true);
 				i += 1;
 				continue;
 			}
