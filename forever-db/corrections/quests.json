@@ -1515,6 +1515,20 @@
 		],
 		"note": "Tooga's Quest (Tanaris; Tooga gives it, Torta takes it) is an escort: you lead Tooga back to Torta within 30 minutes (the world DB's quest text, timer and PARTY_ACCEPT flag). No text says escort, so the guide compiler's escort rule missed it. Both Tanaris guides route it. Its one objective line is the event \"Lead Tooga to Torta\", at Torta; the merged data listed it as a kill of Torta."
 	},
+	"1642": {
+		"set": {
+			"start": {
+				"npc": [],
+				"object": [],
+				"item": [6775]
+			}
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' in-game recordings (to 2026-12-01; excluded contributors left out): 20 people took The Tome of Divinity (1642), 19 of them with no NPC window open"
+		},
+		"note": "The Tome of Divinity (1642, Human Paladins) starts from the Tome of Divinity (6775) that Duthorian Rall hands over with the quest before it; the merged data also listed him as its giver, so the Westfall guide's accept named him and pointed at him. The accept is the tome's (`accept 1642 item 6775`)."
+	},
 	"1661": {
 		"set": {
 			"excl": []

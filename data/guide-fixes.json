@@ -23896,6 +23896,28 @@
 				{ "kind": "in-game-check", "ref": "#4583: the same pattern; see 4583-riverglades-vargas-hand-in-gate" }
 			],
 			"issue": 4583
+		},
+		{
+			"id": "item-start-row-lonebrows-journal",
+			"faction": "Alliance",
+			"at": { "quest": 1100, "goal": "accept", "guide": "forever/alliance/30-40/03-ashenvale" },
+			"rows": { "before": ["collect 5791 @31.3,28.1"] },
+			"note": "Lonebrow's Journal (1100) starts from Henrig Lonebrow's Journal (5791), picked up from the journal lying in Darkcloud Pinnacle (object 19861). The step had only the accept, which read \"Accept\" with nothing to pick up first; with the collect right before it the row reads as the pick-up and says the journal starts the quest, then as the accept once it is in the bags.",
+			"source": [
+				{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-01; excluded contributors left out): 77 people took 1100, none at an NPC's window" }
+			],
+			"pr": 4951
+		},
+		{
+			"id": "item-start-row-note-scrap",
+			"faction": "Horde",
+			"at": { "quest": 95884, "goal": "accept", "guide": "forever/horde/05-stonetalon-mountains" },
+			"rows": { "before": ["collect 271343"] },
+			"note": "The Offering Stone (95884) starts from the Note Scrap (271343), a drop of the Ravenclaw undead at Beren's Peril. The step had only the accept, which read \"Accept\" with nothing to loot first; with the collect right before it the row reads as the loot and says the scrap starts the quest, then as the accept once it is in the bags.",
+			"source": [
+				{ "kind": "recording", "ref": "players' in-game recordings (to 2026-12-01; excluded contributors left out): 88 people took 95884, none at an NPC's window" }
+			],
+			"pr": 4951
 		}
 	]
 }
