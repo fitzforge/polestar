@@ -421,6 +421,9 @@ local function decodeQuest(group, id, s)
 		elseif lead == "h" then
 			-- How it is done beyond its objectives, in our words (#2714): h<text>.
 			rec.how = unesc(sub(f, 2))
+		elseif lead == "b" then
+			-- What to know about taking it, on its accept (#4898): b<text>.
+			rec.howAccept = unesc(sub(f, 2))
 		elseif lead == "l" then
 			-- The profession it needs (#1913): l<skill line>,<rank>, the rank
 			-- empty when the data names none (Snakestone of the Shadow
