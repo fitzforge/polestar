@@ -4,10 +4,12 @@
 --
 -- Tooltips go through Polestar.Hooks (Core/Hooks.lua, the one owner of the
 -- client's tooltip post-calls): UnitLines, ItemLines and ObjectLines, owner
--- "quests". The suite's quest line (agreed with Lookup): Hooks.AddLine(tt,
--- "<Quest>:", "<what> 3/8", quest colour, textDim or success once done), so
--- it reads "<Quest>: Kill Kobold Vermin 3/10" on the mob, "<Quest>: Large
--- Candle 3/8" on a mob or object that drops it, "<Quest>: 3/8" on the item.
+-- "quests". The suite's quest line is two lines: "<Quest>:" in the quest
+-- colour, then "<what> 3/8" indented under it in textDim (success once
+-- done), so it reads "<Quest>:" over "  Kill Kobold Vermin 3/10" on the mob,
+-- "  Large Candle 3/8" on a mob or object that drops it, "  3/8" on the item.
+-- One line with the two halves side by side made the tooltip as wide as
+-- both together (#4945); stacked, it is only as wide as the longer one.
 --
 -- Secret values: Forever can hand out unit GUIDs (and tooltip text) as secret
 -- values in combat. Hooks skips them; nameplates check with issecretvalue (via
@@ -27,8 +29,11 @@ end
 -- Tooltip lines
 ---------------------------------------------------------------------------
 
+-- The heading, then what it is about indented under it (#4945).
+local INDENT = "  "
 local function addLine(tt, left, right, lc, rc)
-	ns.Hooks.AddLine(tt, left, right, lc.r, lc.g, lc.b, rc.r, rc.g, rc.b)
+	ns.Hooks.AddLine(tt, left, nil, lc.r, lc.g, lc.b)
+	ns.Hooks.AddLine(tt, INDENT .. right, nil, rc.r, rc.g, rc.b)
 end
 
 -- The "New in Forever" mark after a quest's name (NewQuests.Mark), else "".

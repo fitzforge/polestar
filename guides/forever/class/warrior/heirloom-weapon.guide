@@ -8,8 +8,7 @@ levels 10-11
 zone The Barrens
 keywords Defensive Stance, Veteran Uzzek, Path of Defense, Singed Scale, Thun'grim Firegaze, Forged Steel, Thun'grim's Axe, Thun'grim's Mace, Thun'grim's Dagger, Thun'grim's Sword, Speak with Dillinger, Ulag the Cleaver, Deathguard Dillinger, Coleman Farthing, Agamand Heirlooms, Agamand Mills, Heirloom Axe, Heirloom Hammer, Heirloom Dagger, Heirloom Sword, The Skybreaker Bulwark, Seena Skybreaker, Zaal Stormshield, Stormforged Protector, Warrior, class weapon
 reward spell 71 "Defensive Stance"
-reward item 7326 7328 7327 7329
-reward item 7115 7117 7116 7118
+reward item 7326 7328 7327 7329 7115 7117 7116 7118
 reward item 275290
 why Defensive Stance at 10 and a one-hand weapon of your choice: Uzzek's road, Brill's crypt, or the Skybreaker shield.
 

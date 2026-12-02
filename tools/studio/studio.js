@@ -32,6 +32,10 @@ const { luaValue } = require('../lib/playtest');
 const SCENARIOS = path.join(__dirname, 'scenarios');
 const CLIENT_LUA = path.join(__dirname, 'client.lua');
 const EARLY_LUA = path.join(__dirname, 'early.lua');
+// The client's map tree (the continents as continent-type maps, every zone their child): every shot has it, as the
+// game does: a skin that reads the continent (Waymark) sees Kalimdor, and a place on a continent's own map is named
+// as the game names it (UI.PlaceName).
+const CONTINENTS_LUA = path.join(__dirname, 'continents.lua');
 const RACE_BITS = { Human: 1, Orc: 2, Dwarf: 4, NightElf: 8, Scourge: 16, Tauren: 32, Gnome: 64, Troll: 128 };
 
 // Required late: tests/helpers/lua reads POLESTAR_ADDON_DIR when first loaded
@@ -327,7 +331,7 @@ async function runShot(sc, shotName, { outDir, world = null, offline = false, st
 	const ch = sc.character;
 	const s = new L.Session({
 		dataDir, artDir: art.dir(), config: { race: ch.race, cls: ch.cls, faction: ch.faction },
-		stubs: [dataFile, EARLY_LUA, CLIENT_LUA, ...(locale && locale !== 'enUS' ? [localeStub(locale, dataDir)] : []), ...(sc.stubs || []).map((f) => (stubsDir && fs.existsSync(path.join(stubsDir, f)) ? path.join(stubsDir, f) : f))], timeoutMs: 180000, log,
+		stubs: [dataFile, EARLY_LUA, CLIENT_LUA, CONTINENTS_LUA, ...(locale && locale !== 'enUS' ? [localeStub(locale, dataDir)] : []), ...(sc.stubs || []).map((f) => (stubsDir && fs.existsSync(path.join(stubsDir, f)) ? path.join(stubsDir, f) : f))], timeoutMs: 180000, log,
 	});
 	await s.start();
 	try {

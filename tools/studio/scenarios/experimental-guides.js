@@ -116,7 +116,6 @@ function make({ title, character, place, menus, choices }) {
 		place,
 		settings: { 'behavior.offerClassQuests': false, 'dungeons.headsUp': false, 'nav.arrow': false },
 		window: WINDOW,
-		stubs: skins.stubs,
 		art: skins.art,
 		capture: ['PolestarPicker', 'PolestarRouteChoice'],
 		LOOKS,

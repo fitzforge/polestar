@@ -14,7 +14,9 @@
 // the drops of the item it is made from (the Sacred Mallet before the Mallet
 // of Zul'Farrak, which the note says where to use); with `useAt` (the NPC
 // standing where it is used) a use step follows them, at that place (the
-// Black Tome at the Ambermill Leyline Focus becomes the Tome of Dalaran).
+// Black Tome at the Ambermill Leyline Focus becomes the Tome of Dalaran);
+// `viaWhere` says where in its instance that item lies, on its drop and
+// chest steps as `where` (the Black Tome's table, #4424).
 // `onAccept` says the goal quests hand over the item as they are taken
 // (Forever's provided item: Heart of Disruption's Dalaran Sewer Key), so the
 // chain ends at their accept and its steps say `accept`. `links`
@@ -38,8 +40,8 @@
 // Step: { kind: 'quest', id, title, level, minLevel, faction, classes, start, finish, startItem,
 //          after: [ids], afterAny: [ids], goal: bool, accept: bool (an `onAccept` goal: taking it is the end),
 //          rep: { faction, name, standing }|null }
-//     | { kind: 'drop', item: { id, name }, npc: Place, chance, instance }
-//     | { kind: 'object', item: { id, name }, object: Place, chance, instance }
+//     | { kind: 'drop', item: { id, name }, npc: Place, chance, instance, [where] }
+//     | { kind: 'object', item: { id, name }, object: Place, chance, instance, [where] }   (`where`: the `via` item's `viaWhere`)
 //     | { kind: 'rep', faction, name, standing }
 //     | { kind: 'gift', item: { id, name }, npc: Place }
 //     | { kind: 'use', from: { id, name }, item: { id, name }, at: Place }   (`via` used at `useAt`: makes `item`)
@@ -218,16 +220,22 @@ function buildOne(entry, codex, warn, inside = []) {
 	// `via`: the item the goal item is made from, by a use the steps can't show (#2338: the Sacred Mallet, used at
 	// Jintha'Alor's altar, becomes the Mallet of Zul'Farrak). Its drops and chests come first; the note says how.
 	// `useAt` names the NPC standing where it is used (Archmage Ataeric by the Ambermill Leyline Focus, where the
-	// Black Tome becomes the Tome of Dalaran): a use step there follows the drops.
+	// Black Tome becomes the Tome of Dalaran): a use step there follows the drops. `viaWhere` says where in its
+	// instance that item lies (the Black Tome's table behind Archmage Arugal, #4424): its drop and chest steps carry it.
 	if (entry.via) {
 		if (!(codex.items && codex.items[entry.via])) warn(`${entry.id}: via item ${entry.via} is not in the Codex`);
-		steps.push(...sourceSteps(entry.via, codex, { drops: true, grants: false }));
+		const sources = sourceSteps(entry.via, codex, { drops: true, grants: false });
+		if (typeof entry.viaWhere === 'string' && entry.viaWhere !== '') for (const s of sources) s.where = entry.viaWhere;
+		steps.push(...sources);
 		if (entry.useAt) {
 			const at = placeOf(entry.useAt.kind === 'object' ? 'object' : 'npc', entry.useAt.id, codex);
 			if (at && at.map != null) steps.push({ kind: 'use', from: itemRef(entry.via, codex), item: itemRef(entry.item, codex), at });
 			else warn(`${entry.id}: useAt ${entry.useAt.kind} ${entry.useAt.id} has no spawn in the Codex`);
 		}
-	} else if (entry.useAt) warn(`${entry.id}: useAt without via`);
+	} else {
+		if (entry.useAt) warn(`${entry.id}: useAt without via`);
+		if (entry.viaWhere) warn(`${entry.id}: viaWhere without via`);
+	}
 	if (entry.item) {
 		if (!(codex.items && codex.items[entry.item])) warn(`${entry.id}: item ${entry.item} is not in the Codex`);
 		steps.push(...sourceSteps(entry.item, codex, { drops: !goal.length, grants: true }));
