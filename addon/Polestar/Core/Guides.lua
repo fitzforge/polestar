@@ -1047,20 +1047,25 @@ end
 
 Own.live = {} -- guide id -> true while its deferred steps are in
 
-function Guides.Steps(def)
-	local steps = rawget(def, "steps")
-	if steps or type(rawget(def, "stepsSrc")) ~= "string" then return steps end
+-- A deferred guide's source run and checked: -> its steps as written, or nil
+-- (the pack's problem noted) when refused.
+function Own.readSource(def)
 	-- Pure data (local tables and `return { ... }`): run in an empty environment,
 	-- so text that slipped past escaping can't reach the game's or Polestar's globals.
 	local fn = loadstring(def.stepsSrc, "=" .. tostring(def.id))
 	local ok, list = false, nil
 	if fn then setfenv(fn, {}); ok, list = pcall(fn) end
 	local err = not (ok and type(list) == "table") and "bad steps" or Own.validateSteps(list)
-	if err then
-		local r = packs[def.pack]
-		if r then problem(r, "guide-refused", (L["Guide %s was refused: %s."]):format(escape(def.id), escape(err)), def.id) end
-		list = { { title = def.title, goals = { { t = "note", text = L["This guide could not be read."] } } } }
-	end
+	if not err then return list end
+	local r = packs[def.pack]
+	if r then problem(r, "guide-refused", (L["Guide %s was refused: %s."]):format(escape(def.id), escape(err)), def.id) end
+	return nil
+end
+
+function Guides.Steps(def)
+	local steps = rawget(def, "steps")
+	if steps or type(rawget(def, "stepsSrc")) ~= "string" then return steps end
+	local list = Own.readSource(def) or { { title = def.title, goals = { { t = "note", text = L["This guide could not be read."] } } } }
 	Own.stepImages(list, packs[def.pack])
 	Own.packedGoals(list)
 	Own.trainZones(list, packs[def.pack])
@@ -1069,6 +1074,19 @@ function Guides.Steps(def)
 	escapeTree(list, {}, ID_KEYS)
 	Own.live[def.id] = true
 	return list
+end
+
+-- Guide def's steps for a scan that reads only what the steps ask for
+-- (their verbs, quests, `only`), never their texts: the steps when they are
+-- in; a deferred guide's as its source writes them, nothing prepared and
+-- nothing kept (no pictures placed, texts put in the client's language or
+-- escaped, and the guide not live: Guides.Steps' work, about half a read's
+-- time); nil when refused. Read-only: the scan must not keep the steps or
+-- goals themselves.
+function Guides.ReadSteps(def)
+	local steps = rawget(def, "steps")
+	if steps or type(rawget(def, "stepsSrc")) ~= "string" then return steps end
+	return Own.readSource(def)
 end
 
 Own.DEFERRED = { __index = function(def, k) if k == "steps" then return Guides.Steps(def) end end }

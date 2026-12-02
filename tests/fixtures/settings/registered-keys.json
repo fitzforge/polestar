@@ -307,6 +307,7 @@
 	"party.show",
 	"party.waitForGroup",
 	"pause.automation",
+	"pause.lasts",
 	"pause.map",
 	"professions.altMaterials",
 	"qol.acceptPartyFriends",
