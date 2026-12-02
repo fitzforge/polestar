@@ -17,7 +17,7 @@
 //   lineWalls(gridDir, c, pts, opening) -> { segments, walls, modelWalls, opened, wallAt, modelWallAt }   segments:
 //     the drawn segments judged (both ends with a height, 0.5 yd or longer: a lift ride or a fall is drawn in place);
 //     walls, modelWalls: the segments with at least one wall (of that kind); opened: with one at a recorded door
-//   doors(gridDir, c, pts, indoor, opening) -> { crossings, misses, missAt, recorded }   every place the line passes
+//   doors(gridDir, c, pts, indoor, opening) -> { crossings, misses, missAt, recorded, exits, exitMisses }   every place the line passes
 //     between indoor and outdoor ground (indoor(c, x, y, z): metrics.js indoorLayer, capitals apart), 1 yd samples;
 //     a miss is one whose 4 yd either side (tight) holds a wall: the line goes in or out through a wall, not a door.
 //     recorded: the crossings within OPEN_YD of a recorded door (never a miss).
@@ -154,18 +154,21 @@ function doors(gridDir, c, pts, indoor, opening = null) {
 			samples.push({ p, inside: indoor(c, p[0], p[1], p[2]) });
 		}
 	}
-	const out = { crossings: 0, misses: 0, missAt: [], recorded: 0 };
+	const out = { crossings: 0, misses: 0, missAt: [], recorded: 0, exits: 0, exitMisses: 0 };
 	let last = -1;
 	for (let k = 0; k < samples.length; k++) {
 		if (samples[k].inside === null) continue;
 		if (last >= 0 && samples[k].inside !== samples[last].inside) {
 			out.crossings++;
+			const exit = samples[last].inside;
+			if (exit) out.exits++;
 			const lo = samples[Math.max(0, k - DOOR)].p;
 			const hi = samples[Math.min(samples.length - 1, k + DOOR)].p;
 			const mid = samples[k].p;
 			if (opening && opening(mid[0], mid[1])) out.recorded++;
 			else if (onGrid(gridDir, c, lo, mid, opening).walls || onGrid(gridDir, c, mid, hi, opening).walls) {
 				out.misses++;
+				if (exit) out.exitMisses++;
 				out.missAt.push(mid.map((v) => +v.toFixed(1)));
 			}
 		}
