@@ -176,14 +176,14 @@ forever/alliance/30-40/05-arathi-highlands	step 75	0:-4650,-1127>-4822,-1156	det
 forever/alliance/30-40/06-badlands	step 5	0:-6607,-3412>-6456,-3402	detour 1.67x straight on leffe, no named passage
 forever/alliance/30-40/06b-desolace	step 19	1:-360,2488>-460,2611	detour 3.45x straight on leffe, no named passage
 forever/alliance/40-50/01-stranglethorn-vale	step 19	1:-3825,-4519>-1712,-4329	detour 1.53x straight on leffe, no named passage
-forever/alliance/40-50/01-stranglethorn-vale	step 34	0:-14411,432>-14125,486	detour 1.97x straight on grid, no named passage
-forever/alliance/40-50/01-stranglethorn-vale	step 68	0:-8467,519>-8348,387	detour 2.44x straight on leffe, no named passage
-forever/alliance/40-50/01-stranglethorn-vale	step 73	0:-8978,1042>-8652,1328	detour 2.72x straight on leffe, no named passage
-forever/alliance/40-50/01-stranglethorn-vale	step 75	1:6342,557>9962,2284	no way on either map
-forever/alliance/40-50/01-stranglethorn-vale	step 78	1:10126,2532>8645,841	no way on either map
-forever/alliance/40-50/01-stranglethorn-vale	step 80	1:8645,841>6545,930	no way on either map
-forever/alliance/40-50/01-stranglethorn-vale	step 90	0:-10535,-2839>-10653,-2991	detour 1.65x straight on leffe, no named passage
-forever/alliance/40-50/01-stranglethorn-vale	step 94	0:-8464,516>-8346,514	detour 2.06x straight on grid, no named passage
+forever/alliance/40-50/01-stranglethorn-vale	step 36	0:-14411,432>-14125,486	detour 1.97x straight on grid, no named passage
+forever/alliance/40-50/01-stranglethorn-vale	step 70	0:-8467,519>-8348,387	detour 2.44x straight on leffe, no named passage
+forever/alliance/40-50/01-stranglethorn-vale	step 75	0:-8978,1042>-8652,1328	detour 2.72x straight on leffe, no named passage
+forever/alliance/40-50/01-stranglethorn-vale	step 77	1:6342,557>9962,2284	no way on either map
+forever/alliance/40-50/01-stranglethorn-vale	step 82	1:10126,2532>8645,841	no way on either map
+forever/alliance/40-50/01-stranglethorn-vale	step 84	1:8645,841>6545,930	no way on either map
+forever/alliance/40-50/01-stranglethorn-vale	step 94	0:-10535,-2839>-10653,-2991	detour 1.65x straight on leffe, no named passage
+forever/alliance/40-50/01-stranglethorn-vale	step 98	0:-8464,516>-8346,514	detour 2.06x straight on grid, no named passage
 forever/alliance/40-50/01b-riverglades	step 7	0:-8518,-3866>-8454,-3520	detour 2.62x straight on leffe, no named passage
 forever/alliance/40-50/01b-riverglades	step 12	0:-8704,-3356>-8801,-3347	detour 3.25x straight on grid, no named passage
 forever/alliance/40-50/01b-riverglades	step 13	0:-8837,-3347>-8704,-3356	detour 1.81x straight on grid, no named passage
@@ -446,9 +446,9 @@ forever/horde/30-40/05-arathi-highlands	step 23	0:-1018,-3504>-945,-3521	detour 
 forever/horde/30-40/05-arathi-highlands	step 24	0:-945,-3521>-970,-3656	detour 2.13x straight on leffe, no named passage
 forever/horde/30-40/05-arathi-highlands	step 34	0:-937,-3476>-945,-3535	detour 1.66x straight on leffe, no named passage
 forever/horde/30-40/05-arathi-highlands	step 38	0:-1505,-2171>-1665,-1849	detour 1.74x straight on leffe, no named passage
-forever/horde/40-50/01-stranglethorn-vale	step 16	0:-14411,432>-14125,486	detour 1.97x straight on grid, no named passage
-forever/horde/40-50/01-stranglethorn-vale	step 50	0:-14432,458>-14925,356	detour 2.89x straight on grid, no named passage
-forever/horde/40-50/01-stranglethorn-vale	step 73	0:-10460,-3320>-10477,-3452	detour 1.96x straight on grid, no named passage
+forever/horde/40-50/01-stranglethorn-vale	step 18	0:-14411,432>-14125,486	detour 1.97x straight on grid, no named passage
+forever/horde/40-50/01-stranglethorn-vale	step 60	0:-14432,458>-14925,356	detour 2.89x straight on grid, no named passage
+forever/horde/40-50/01-stranglethorn-vale	step 83	0:-10460,-3320>-10477,-3452	detour 1.96x straight on grid, no named passage
 forever/horde/40-50/01b-riverglades	step 14	0:-8012,-4826>-8142,-4858	detour 1.50x straight on leffe, no named passage
 forever/horde/40-50/01b-riverglades	step 17	0:-8012,-4826>-8030,-4874	detour 2.24x straight on grid, no named passage
 forever/horde/40-50/01b-riverglades	step 22	0:-8012,-4826>-7953,-4793	detour 1.56x straight on leffe, no named passage
@@ -472,9 +472,9 @@ forever/horde/40-50/02-feralas	step 9	0:-13119,-505>-13646,-332	detour 1.90x str
 forever/horde/40-50/02-feralas	step 14	0:-14608,338>-14396,401	detour 4.26x straight on leffe, no named passage
 forever/horde/40-50/02-feralas	step 27	0:-14693,519>-14396,401	detour 3.58x straight on leffe, no named passage
 forever/horde/40-50/02-feralas	step 51	0:1524,314>1665,172	detour 2.11x straight on leffe, no named passage
-forever/horde/40-50/02-feralas	step 55	1:1847,-4403>1931,-4223	detour 2.01x straight on leffe, no named passage
-forever/horde/40-50/02-feralas	step 56	1:1847,-4359>2150,-4650	detour 1.57x straight on leffe, no named passage
-forever/horde/40-50/02-feralas	step 92	1:-3740,222>-4014,357	detour 1.70x straight on grid, no named passage
+forever/horde/40-50/02-feralas	step 57	1:1847,-4403>1931,-4223	detour 2.01x straight on leffe, no named passage
+forever/horde/40-50/02-feralas	step 58	1:1847,-4359>2150,-4650	detour 1.57x straight on leffe, no named passage
+forever/horde/40-50/02-feralas	step 100	1:-3740,222>-4014,357	detour 1.70x straight on grid, no named passage
 forever/horde/40-50/04-tanaris	step 14	1:-7985,-3852>-7959,-3827	detour 1.87x straight on leffe, no named passage
 forever/horde/40-50/04-tanaris	step 28	1:-9150,-4083>-8849,-4370	detour 2.14x straight on grid, no named passage
 forever/horde/40-50/04-tanaris	step 35	0:-7022,-1782>-6494,-1164	detour 1.76x straight on grid, no named passage

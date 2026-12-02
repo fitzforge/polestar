@@ -12,21 +12,27 @@ return {
 	-- Step 1: Journeyman Riding
 	-- {skill:762} Riding
 	["Journeyman {skill:762}"] = "{skill:762} de oficial",
-	-- {area:803} Amberstill Ranch · {area:131} Kharanos · {zone:1432} Loch Modan · {npc:4772} Ultham Ironhorn · {npc:1261} Veron Amberstill · {skill:762} Riding · {faction:47} Ironforge
-	["{area:803} is east of {area:131} on the road to {zone:1432}; {npc:4772} stands beside {npc:1261}'s rams. At 60 {npc:4772} teaches Journeyman {skill:762} to Dwarves for 1,000g (10% less at Honored with {faction:47}); Blizzard says it comes with a mount. Other races train it at their own race's riding trainer. Each swift ram costs 200g here."] = "{area:803} está al este de {area:131} en el camino a {zone:1432}; {npc:4772} está junto a los carneros de {npc:1261}. A nivel 60 {npc:4772} enseña {skill:762} de oficial a los enanos por 1000 de oro (un 10% menos con {faction:47} en Honor); Blizzard dice que viene con una montura. Las demás razas lo entrenan con el instructor de equitación de su raza. Cada carnero veloz cuesta 200 de oro aquí.",
+	-- {area:803} Amberstill Ranch · {area:131} Kharanos · {zone:1432} Loch Modan · {npc:4772} Ultham Ironhorn · {npc:1261} Veron Amberstill · {skill:762} Riding · {faction:47} Ironforge · {quest:99209} Swift as the Wind
+	["{area:803} is east of {area:131} on the road to {zone:1432}; {npc:4772} stands beside {npc:1261}'s rams. At 60 {npc:4772} teaches Journeyman {skill:762} to Dwarves for 1,000g (10% less at Honored with {faction:47}). Take {npc:4772}'s quest, {quest:99209}, as you train: it sends you to {npc:1261} for your free first swift ram. Other races train it at their own race's riding trainer. More swift rams cost 200g each here."] = "",
 	-- {npc:4772} Ultham Ironhorn
 	["{npc:4772}, riding trainer"] = "{npc:4772}, instructor de equitación",
 
-	-- Step 2: Ram Riding for other races
+	-- Step 2: Your free swift ram
+	["Your free swift ram"] = "",
+	-- {npc:1261} Veron Amberstill · {quest:99209} Swift as the Wind · {quest:99210} An Epic Ride
+	["{npc:1261} takes {quest:99209} and offers {quest:99210}: talk to each armored ram at the ranch, then go back to {npc:1261} and pick the one you like as your reward."] = "",
+	["pick your swift ram"] = "",
+
+	-- Step 3: Ram Riding for other races
 	-- {spell:826} Ram Riding
 	["{spell:826} for other races"] = "{spell:826} para otras razas",
 	-- {spell:826} Ram Riding · {skill:762} Riding · {npc:4772} Ultham Ironhorn · {faction:47} Ironforge
 	["Any Alliance race can buy these rams, but riding one also takes {spell:826}, which only Dwarves get with {skill:762}. {npc:4772} teaches it to other races once they are Exalted with {faction:47} (the Ironforge Reputation guide shows the way). Until then, don't buy a ram for this character."] = "Cualquier raza de la Alianza puede comprar estos carneros, pero montar uno también requiere {spell:826}, que solo los enanos obtienen con {skill:762}. {npc:4772} lo enseña a las demás razas cuando son Exaltadas con {faction:47} (la guía de reputación de Forjaz marca el camino). Hasta entonces, no compres un carnero para este personaje.",
 
-	-- Step 3: Pick a colour
+	-- Step 4: Pick a colour
 	["Pick a colour"] = "Elige un color",
 	-- {npc:1261} Veron Amberstill
-	["{npc:1261} sells the other colours (200g each in the Forever client). Buy any you want, or none if the mount you were given is the one you like."] = "{npc:1261} vende los demás colores (200 o cada uno en el cliente de Forever). Compra los que quieras, o ninguno si te gusta la montura que te dieron.",
+	["Your first swift ram is free through the quest above. {npc:1261} sells the other colours (200g each in the Forever client): buy any you want, or none."] = "",
 	-- {item:18785} Swift White Ram
 	["{item:18785}, 200g"] = "{item:18785}, 200 o",
 	-- {item:18786} Swift Brown Ram
@@ -36,4 +42,6 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["{area:803} is east of {area:131} on the road to {zone:1432}; {npc:4772} stands beside {npc:1261}'s rams. At 60 {npc:4772} teaches Journeyman {skill:762} (1,000g per Blizzard's designers); Blizzard says learning riding grants a mount. The Forever client sells each swift ram for 200g at level 60."] = "{area:803} está al este de {area:131}, en el camino a {zone:1432}; {npc:4772} está junto a los carneros de {npc:1261}. A nivel 60 {npc:4772} enseña {skill:762} de oficial (1000 o según los diseñadores de Blizzard); Blizzard dice que aprender equitación otorga una montura. El cliente de Forever vende cada carnero veloz por 200 o a nivel 60.",
+	-- ["{area:803} is east of {area:131} on the road to {zone:1432}; {npc:4772} stands beside {npc:1261}'s rams. At 60 {npc:4772} teaches Journeyman {skill:762} to Dwarves for 1,000g (10% less at Honored with {faction:47}); Blizzard says it comes with a mount. Other races train it at their own race's riding trainer. Each swift ram costs 200g here."] = "{area:803} está al este de {area:131} en el camino a {zone:1432}; {npc:4772} está junto a los carneros de {npc:1261}. A nivel 60 {npc:4772} enseña {skill:762} de oficial a los enanos por 1000 de oro (un 10% menos con {faction:47} en Honor); Blizzard dice que viene con una montura. Las demás razas lo entrenan con el instructor de equitación de su raza. Cada carnero veloz cuesta 200 de oro aquí.",
+	-- ["{npc:1261} sells the other colours (200g each in the Forever client). Buy any you want, or none if the mount you were given is the one you like."] = "{npc:1261} vende los demás colores (200 o cada uno en el cliente de Forever). Compra los que quieras, o ninguno si te gusta la montura que te dieron.",
 }
