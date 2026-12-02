@@ -83,7 +83,7 @@ local function createButton(i)
 				ns.Print(message)
 			end
 		end
-		-- Rows handle right-click and middle-click. The NPC heading takes only left-click.
+		-- The owner handles its ordinary menu and quest-log clicks when opted in.
 		if mouse == "LeftButton" or (self.psRight and (mouse == "RightButton" or mouse == "MiddleButton")) then
 			ownerScript(self, "OnClick", mouse)
 		end

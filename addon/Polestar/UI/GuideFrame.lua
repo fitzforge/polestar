@@ -753,6 +753,8 @@ GF.Part(function(GF)
 		if ns.QuestClickTips then ns.QuestClickTips(goal.quest, lines) end
 		if goal.unavailable == "skipped" then
 			lines[#lines + 1] = { L["Right-click to bring this quest back"], ar, ag, ab }
+		elseif GF.MapMenuItem(goal, goal.text or goal.subject) then
+			lines[#lines + 1] = { L["Right-click to show on map"], ar, ag, ab }
 		elseif goal.quest and goal.status ~= "done" then
 			lines[#lines + 1] = { L["Right-click to tick it done or skip this quest"], ar, ag, ab }
 		elseif goal.tickable and goal.status ~= "skipped" then
@@ -821,21 +823,32 @@ GF.Part(function(GF)
 		if E.SkipGoal and goal.optional then E.SkipGoal(view.index, goal.index) end
 	end
 
-	-- A quest's line, right-clicked: tick this goal done (or untick it), open
-	-- the game's quest log at its quest (ns.QuestLogMenuItem), or skip the whole
-	-- quest and what follows from it (Engine.SkipQuest), or bring a skipped
-	-- quest back; last, its link in chat (ns.QuestLinkMenuItem: a gamepad's
-	-- shift-click, #2545).
+	function GF.MapMenuItem(place, label)
+		local M = ns.Maps
+		return M and M.GuidePointMenuItem and M.GuidePointMenuItem(place, label)
+	end
+
+	-- Right-click a goal to tick it or inspect its location. Quest rows can
+	-- also open the quest log, skip the quest or link it in chat on gamepad.
+	-- Right-clicking an explicitly skipped quest still brings it back.
 	local function rowMenu(row)
 		local E, goal = Engine(), row.psGoal
-		if not (E and goal and goal.quest and E.SkipQuest) then return false end
-		if goal.unavailable == "skipped" then
+		if not (E and goal) then return false end
+		local quest = goal.quest and E.SkipQuest
+		if quest and goal.unavailable == "skipped" then
 			E.SkipQuest(goal.quest, false)
 			return true
 		end
+		local map = GF.MapMenuItem(goal, goal.text or goal.subject)
+		if not (quest or map) then return false end
 		local items = {}
 		if goal.tickable and goal.status ~= "done" or goal.ticked then
 			items[#items + 1] = { text = goal.ticked and L["Untick"] or L["Tick it done"], icon = "check", onClick = function() toggleGoal(row) end }
+		end
+		if map then items[#items + 1] = map end
+		if not quest then
+			W.ShowMenu(row, items)
+			return true
 		end
 		local show = ns.QuestLogMenuItem and ns.QuestLogMenuItem(goal.quest)
 		if show then items[#items + 1] = show end
@@ -1961,13 +1974,29 @@ GF.Part(function(GF)
 	---------------------------------------------------------------------------
 
 	-- A group's place: its own position, else its first located goal.
-	local function groupPlace(group)
-		if group.map and group.x then return group end
+	local function groupPlace(group, step)
+		if not group then return nil end
+		if group.map and group.x and group.y then return group end
 		for _, gi in ipairs(group.goals or {}) do
-			local g = view.goals[gi]
-			if g and g.map and g.x and g.status ~= "na" then return g end
+			local g = step.goals[gi]
+			if g and g.map and g.x and g.y and g.status ~= "na" then return g end
 		end
 		return nil
+	end
+
+	function GF.StepMapMenuItem(step)
+		if not step then return nil end
+		local groups = step.groups or {}
+		local place = groupPlace(groups[step.focus or 1], step)
+		if not place then
+			for _, g in ipairs(step.goals or {}) do
+				if g.map and g.x and g.y and g.status ~= "na" then
+					place = g
+					break
+				end
+			end
+		end
+		return GF.MapMenuItem(place, step.title)
 	end
 
 	-- A person speaks, an object is used, a field group is a place.
@@ -2024,7 +2053,7 @@ GF.Part(function(GF)
 		person.Name:SetText(name .. (mark and (" " .. UI.StepMarkGlyph(mark)) or ""))
 		person.psMark, person.psMarkWhy = mark, reason
 		W.Color(person.Name, kind == "here" and "text" or (kind == "object" and "object" or "npc"))
-		local place = groupPlace(group)
+		local place = groupPlace(group, view)
 		local where = place and UI.PlaceName(place) or nil
 		if spellWhere then where = where and (spellWhere .. " \194\183 " .. where) or spellWhere end
 		person.Where:SetText(where or "")
@@ -2122,6 +2151,7 @@ GF.Part(function(GF)
 		local r = upRows[i]
 		if r then return r end
 		r = CreateFrame("Button", nil, upnext)
+		r:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 		r:SetHeight(UP_ROW)
 		W.Hover(r)
 		r.Num = GF.SizeAs(T(r, "number", "textMuted"), "up")
@@ -2133,9 +2163,15 @@ GF.Part(function(GF)
 		r.Text = GF.SizeAs(T(r, "label", "textDim"), "up")
 		r.Text:SetWordWrap(true)
 		r.Text:SetMaxLines(2)
-		r:SetScript("OnClick", function(self)
+		r:SetScript("OnClick", function(self, button)
 			local E = Engine()
-			if E and E.Goto and self.psIndex then E.Goto(self.psIndex) end
+			if not (E and self.psIndex) then return end
+			if button == "RightButton" then
+				local map = E.GetStepView and GF.StepMapMenuItem(E.GetStepView(self.psIndex, true))
+				if map then W.ShowMenu(self, { map }) end
+			elseif E.Goto then
+				E.Goto(self.psIndex)
+			end
 		end)
 		r:SetScript("OnEnter", function(self)
 			W.Tooltip(self, tooltipAnchor(), self.psSummary or "", { { L["Click to jump to this step"], Theme.Accent() } })
@@ -4173,7 +4209,7 @@ GF.Part(function(GF)
 
 		-- The focus header: who (or what) the goals below belong to.
 		person = CreateFrame("Button", nil, card)
-		person:RegisterForClicks("LeftButtonUp")
+		person:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 		-- Ordinary texture: the name-target overlay forwards enter/leave, which
 		-- cannot activate a native HIGHLIGHT on the header underneath it.
 		person.Hover = person:CreateTexture(nil, "BACKGROUND")
@@ -4225,7 +4261,13 @@ GF.Part(function(GF)
 		-- first open goal as a click on that goal's line does, so the arrow keeps
 		-- moving on through the goal's spots (#1653: a point picked by hand there
 		-- held the arrow on one spot); anywhere else, a plain point.
-		person:SetScript("OnClick", function(self)
+		person:SetScript("OnClick", function(self, button)
+			if button == "RightButton" then
+				local map = GF.MapMenuItem(self.psPlace, self.psLabel)
+				if map then W.ShowMenu(self, { map }) end
+				return
+			end
+			if button == "MiddleButton" then return end
 			local group, goal = self.psGroup, nil
 			for _, gi in ipairs(group and view and group.goals or {}) do
 				local g = view.goals[gi]
@@ -4539,7 +4581,7 @@ GF.Part(function(GF)
 				local entries = {}
 				if state ~= "steps" or not view then return entries end
 				if person:IsShown() and focusGroup and focusGroup.kind == "npc" then
-					entries[#entries + 1] = { owner = person, region = person.Name,
+					entries[#entries + 1] = { owner = person, region = person.Name, right = true,
 						goal = { t = "talk", npc = focusGroup.npc, npcName = focusGroup.name } }
 				end
 				local E = Engine()

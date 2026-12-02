@@ -579,3 +579,45 @@ fn the_minimap_button_s_logo_and_hover_are_polestar_s_files_the_hover_a_quarter_
 		assert_eq!(out[k]["icon"], rest["icon"]);
 	}
 }
+
+#[test]
+fn show_a_guide_point_marks_its_exact_location_until_the_world_map_closes() {
+	let out = run(
+		r#"
+		local opened, attemptedTargets = {}, 0
+		C_Map.OpenWorldMap = function(map)
+			opened[#opened + 1] = map
+			m.showMap(map)
+		end
+		Polestar.Nav.SetTarget = function() attemptedTargets = attemptedTargets + 1 end
+		WorldMapFrame:Hide()
+		local place = { map = 9000, x = 42.5, y = 71.7, f = "e" }
+		local action = M.GuidePointMenuItem(place, "Quest giver")
+		action.onClick()
+		local pins = Polestar.Pins.GetLayer("maps.guidePoint")
+		local p = pins and pins[1] or {}
+		local first = { #pins, p.map, p.x, p.y, p.f, p.tooltip, p.state }
+		M.GuidePointMenuItem({ map = 9000, x = 12, y = 24 }, "Quest objective").onClick()
+		local after = Polestar.Pins.GetLayer("maps.guidePoint")
+		local second = { #after, after[1].x, after[1].y, after[1].tooltip }
+		WorldMapFrame:Hide()
+		local cleared = Polestar.Pins.GetLayer("maps.guidePoint") == nil
+		Polestar.Compat.InCombat = function() return true end
+		action.onClick()
+		Polestar.GamepadUI = function() return true end
+		emit({
+			opened = opened, first = first, second = second, cleared = cleared, noCombatPin = Polestar.Pins.GetLayer("maps.guidePoint") == nil,
+			noGamepadAction = M.GuidePointMenuItem(place, "Quest giver") == nil,
+			noLocation = M.GuidePointMenuItem({ map = 9000 }, "Unknown") == nil, targets = attemptedTargets,
+		})"#,
+		None,
+	);
+	assert_eq!(out["opened"], json!([9000, 9000]));
+	assert_eq!(out["first"], json!([1, 9000, 42.5, 71.7, "e", "Quest giver", "focus"]));
+	assert_eq!(out["second"], json!([1, 12, 24, "Quest objective"]));
+	assert_eq!(out["cleared"], true);
+	assert_eq!(out["noCombatPin"], true);
+	assert_eq!(out["noGamepadAction"], true);
+	assert_eq!(out["noLocation"], true);
+	assert_eq!(out["targets"], 0);
+}

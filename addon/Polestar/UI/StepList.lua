@@ -241,11 +241,17 @@ local function row(i)
 		if button == "RightButton" then
 			-- In Free mode (Lookup/Free.lua) a quest's card: pin it first or leave it out.
 			local E, F = ns.Engine, ns.Free
-			local v = F and E and E.GetStepView(self.psIndex, true)
+			local v = E and E.GetStepView and E.GetStepView(self.psIndex, true)
+			local map = GF().StepMapMenuItem(v)
+			local menu = map and { map } or {}
 			for _, g in ipairs(v and v.goals or {}) do
-				local items = g.quest and F.RowItems(g.quest)
-				if items then return W.ShowMenu(self, items) end
+				local items = F and g.quest and F.RowItems(g.quest)
+				if items then
+					for _, item in ipairs(items) do menu[#menu + 1] = item end
+					break
+				end
 			end
+			if #menu > 0 then W.ShowMenu(self, menu) end
 			return
 		end
 		GF().LookAt(self.psIndex)
