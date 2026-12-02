@@ -591,8 +591,7 @@ fn an_armed_pause_over_two_hours_old_resumes_on_the_way_into_a_dungeon_instead_o
 	let out = run_qol(
 		r#"stub.qol.instance = { map = 36, kind = "party" }"#,
 		&saved,
-		&[QOL_PRE, r#"local said = 0; for _, m in ipairs(stub.messages) do if m:find("Paused for 2 hours without a dungeon", 1, true) then said = said + 1 end end; emit({ mode(), said })"#]
-			.concat(),
+		&[QOL_PRE, r#"local said = 0; for _, m in ipairs(stub.messages) do if m:find("Paused for 2 hours without a dungeon", 1, true) then said = said + 1 end end; emit({ mode(), said })"#].concat(),
 	)
 	.remove(0);
 	assert_eq!(out, json!([false, 1]));
@@ -719,10 +718,8 @@ fn a_pause_outside_lasts_as_long_as_the_setting_says_and_never_ends_by_itself_wi
 		"1 hour: armed a second short of it, resumed after it with its own line; until I resume it: still armed a month on, \
 		 through a loading screen; then 8 hours, a month after arming: resumed at once"
 	);
-	let saved = format!(
-		"PolestarDB = {{ schema = 1, settings = {{ pause = {{ lasts = \"4h\" }} }} }} PolestarCharDB = {{ schema = 1, pause = {{ state = \"armed\", at = {} }} }}",
-		1791000000 - 3 * 3600
-	);
+	let saved =
+		format!("PolestarDB = {{ schema = 1, settings = {{ pause = {{ lasts = \"4h\" }} }} }} PolestarCharDB = {{ schema = 1, pause = {{ state = \"armed\", at = {} }} }}", 1791000000 - 3 * 3600);
 	let login = run_qol("", &saved, &[QOL_PRE, TIMER_PRE, r#"emit({ mode(), expired(4) }); jump(3601); emit({ mode(), expired(4) })"#].concat());
 	assert_eq!(login, vec![json!(["armed", 0]), json!([false, 1])], "4 hours: a login 3 hours after arming stays paused, and the timer ends it an hour on");
 }

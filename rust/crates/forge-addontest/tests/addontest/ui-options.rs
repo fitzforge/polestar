@@ -1468,9 +1468,15 @@ fn search_finds_the_shopping_list_and_how_long_a_pause_lasts_4274_4786() {
 		end
 		emit(out)"#,
 	);
-	for (q, want) in [("mats", "Shopping list"), ("materials", "Shopping list"), ("shopping", "Shopping list"), ("shopping list", "Shopping list"),
-		("pause timer", "pause.lasts"), ("how long pause", "pause.lasts"), ("auto resume", "pause.lasts")]
-	{
+	for (q, want) in [
+		("mats", "Shopping list"),
+		("materials", "Shopping list"),
+		("shopping", "Shopping list"),
+		("shopping list", "Shopping list"),
+		("pause timer", "pause.lasts"),
+		("how long pause", "pause.lasts"),
+		("auto resume", "pause.lasts"),
+	] {
 		let found: Vec<&str> = out[q].as_array().unwrap().iter().filter_map(|x| x.as_str()).collect();
 		assert!(found.contains(&want), "{q}: {want} not in {found:?}");
 	}
