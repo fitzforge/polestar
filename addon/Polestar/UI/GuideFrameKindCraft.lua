@@ -17,7 +17,8 @@
 -- and their switch;
 -- a craft step is "Craft Rough Sharpening Stone until 35" with the recipe's icon, the client's skill-up arrow,
 -- "about 42 to go" and Open <Profession> (the window's one secure button). Under it one folded row, the shopping
--- list: the section's materials, have / need, and "Buy the whole list". Reputation: the standing meter, the turn-in
+-- list: the section's materials, have / need, and "Buy the whole list"; its line's button opens the whole list's
+-- window (UI/AuctionBuys.lua). Reputation: the standing meter, the turn-in
 -- card, More reputation.
 --
 -- Compact mode: the skill line, the step's rows without the ways' rows (a gathering row: one line, its area's pin,
@@ -1874,6 +1875,11 @@ ns.UI.GuideFrame.Part(function(GF)
 			f.Head.Text = W.Text(f.Head, "label", "textDim")
 			f.Head.Text:SetText(L["Shopping list"])
 			f.Head.Right = W.Text(f.Head, "small", "textDim")
+			-- The whole shopping list in its own window (UI/AuctionBuys.lua: what is still to buy, with counts and
+			-- prices, and the arrow to an auctioneer), folded or open (#4274).
+			f.Head.Open = W.IconButton(f.Head, "icon-buy", 22, L["Open the shopping list"], function()
+				if UI.AuctionBuys and UI.AuctionBuys.Show then UI.AuctionBuys.Show() end
+			end, 14)
 			-- Folded or opened: the rows are written on a render (paint), so the card is filled again, not only laid out.
 			f.Head:SetScript("OnClick", function()
 				local id = guideId() or ""
@@ -1943,11 +1949,13 @@ ns.UI.GuideFrame.Part(function(GF)
 			h:SetHeight(hh)
 			h.Chev:ClearAllPoints()
 			h.Chev:SetPoint("LEFT", h, "LEFT", PAD + 2, 0)
+			h.Open:ClearAllPoints()
+			h.Open:SetPoint("RIGHT", h, "RIGHT", -PAD + 4, 0)
 			h.Right:ClearAllPoints()
-			h.Right:SetPoint("RIGHT", h, "RIGHT", -PAD, 0)
+			h.Right:SetPoint("RIGHT", h.Open, "LEFT", -4, 0)
 			h.Text:ClearAllPoints()
 			h.Text:SetPoint("LEFT", h, "LEFT", TEXT_X, 0)
-			h.Text:SetWidth(max(40, width - TEXT_X - PAD - h.Right:GetStringWidth() - 8))
+			h.Text:SetWidth(max(40, width - TEXT_X - PAD - h.Open:GetWidth() - h.Right:GetStringWidth() - 12))
 			y = y + hh
 			local rh = 24
 			for i = 1, f.psN or 0 do

@@ -2387,6 +2387,13 @@ GF.Part(function(GF)
 		empty.LeftOut:Show()
 	end
 
+	-- Whether the player stands in the zone of the guide the complete page offers to play next (its
+	-- Play next card's, empty.psNextZone: nil with none) -> bool; the page's heading follows it (#4836).
+	function GF.InNextZone()
+		local zone, C = rawget(empty, "psNextZone"), ns.Compat
+		return zone ~= nil and C.GetUnitZone ~= nil and C.GetUnitZone("player") == zone
+	end
+
 	local function setEmpty(kind)
 		state = kind
 		local E, G = Engine(), ns.Guides
@@ -2398,6 +2405,7 @@ GF.Part(function(GF)
 		if free then free:Hide() end
 		empty.LeftOut:Hide()
 		if GF.PlayNext then GF.PlayNext.Hide() end
+		empty.psNextZone = nil
 		local glyph, color = "emblem", "accent"
 		if kind == "noguides" and UI.Packs and UI.Packs.OursSwitchedOff() then
 			-- Our own guides switched off on the Community guides page: one
@@ -2573,6 +2581,14 @@ GF.Part(function(GF)
 			elseif nextGuide then
 				-- Play next: the next guide as a card with one Start (UI/GuideFramePlayNext.lua).
 				empty.Text:SetText(string.format(L["%s is done."], "|c" .. Theme.Hex("text") .. UI.GuideLabel(guide) .. "|r"))
+				-- In the next guide's zone (arrived there with the page up, #4836: Mount Hyjal after the
+				-- Plaguelands), the page is that guide's start: "You're in Mount Hyjal" over the card's Start.
+				empty.psNextZone = nextGuide.zone
+				empty.psInNext = GF.InNextZone()
+				if empty.psInNext then
+					glyph, color = "icon-goto", "accent"
+					empty.Title:SetText(string.format(L["You're in %s"], ns.Compat.MapName(nextGuide.zone) or nextGuide.zoneName or nextGuide.title))
+				end
 				GF.PlayNext.Paint(nextGuide, guide.id)
 			else
 				empty.Text:SetText(L["Nice work. Pick your next guide to keep going."])
@@ -3284,8 +3300,20 @@ GF.Part(function(GF)
 		-- are level 32-35") and what else there is: this guide's quests still
 		-- worth doing near the player (a click shows the first one's step), and
 		-- a dungeon at the character's level, one line that opens its page
-		-- (UI.DungeonToast.GrindLine, worked out once per step and level).
-		local function addGrind(goal)
+		-- (UI.DungeonToast.GrindLine, worked out once per step and level). A
+		-- grind of over an hour at the player's pace puts that dungeon first
+		-- (leadGrind, before the goal's row: UI.DungeonToast.GrindLead, #4948);
+		-- `led`: it did.
+		local function leadGrind(goal)
+			if goal.t ~= "level" or not GF.live then return false end
+			local DT = UI.DungeonToast
+			local d = DT and DT.GrindLead and DT.GrindLead(guide, view, goal)
+			if not d then return false end
+			local l = addLine("dungeon", "icon-dungeon", "dungeon", d.lead, nil, d.name, false)
+			l.psDungeon = d
+			return true
+		end
+		local function addGrind(goal, led)
 			if goal.t ~= "level" or not GF.live then return end
 			local h = goal.status ~= "done" and GF.On("leftOut") and E.GrindHint and E.GrindHint(view.index)
 			if h then
@@ -3311,6 +3339,7 @@ GF.Part(function(GF)
 				l.psBack = back
 				l.Chevron:SetTexture(Theme.Media("chevron-right"))
 			end
+			if led then return end
 			local DT = UI.DungeonToast
 			local d = DT and DT.GrindLine and DT.GrindLine(guide, view, goal)
 			if not d then return end
@@ -3343,8 +3372,9 @@ GF.Part(function(GF)
 			-- Every goal of the step in written order, the other persons' named
 			-- on their rows and stepped back while open.
 			for _, goal in ipairs(cardGoals(view, groups, focus)) do
+				local led = leadGrind(goal)
 				addRow(goal, rowWho(goal, groups, focus), focus ~= nil and goal.group ~= focus)
-				addGrind(goal)
+				addGrind(goal, led)
 			end
 		else
 			-- The focus person's other groups on the same visit (Thundris
@@ -3478,8 +3508,9 @@ GF.Part(function(GF)
 			for i, goal in ipairs(list) do
 				local k = kept[i]
 				if k == true then
+					local led = leadGrind(goal)
 					addRow(goal, nil, false)
-					addGrind(goal)
+					addGrind(goal, led)
 				elseif k then
 					addRow(goal, nil, false, k)
 				elseif model.doneOpen or inPlace then
@@ -4417,6 +4448,8 @@ GF.Part(function(GF)
 		empty.Glyph.Glow:SetPoint("CENTER", empty.Glyph, "CENTER", 0, 0)
 		empty.Title = T(empty, "display", "text")
 		empty.Title:SetJustifyH("CENTER")
+		-- Wrapped: a heading that names a place ("You're in Hillsbrad Foothills") outgrows a narrow window.
+		empty.Title:SetWordWrap(true)
 		empty.Text = T(empty, "note", "textDim")
 		empty.Text:SetJustifyH("CENTER")
 		empty.Text:SetWordWrap(true)
@@ -4668,6 +4701,12 @@ GF.Part(function(GF)
 		-- one taken, handed in or abandoned paints it afresh. Only on that card.
 		ns.RegisterEvent("QUEST_LOG_UPDATE", function()
 			if state == "complete" and F and F:IsShown() and ns.IsLoggedIn() then GF.Render() end
+		end)
+		-- Into or out of the zone of the guide the complete page offers next: its heading follows ("You're in
+		-- Mount Hyjal", #4836). Only on that page, and only when the answer changed.
+		ns.RegisterEvent("ZONE_CHANGED_NEW_AREA", function()
+			if state == "complete" and F and F:IsShown() and ns.IsLoggedIn() and rawget(empty, "psNextZone")
+				and GF.InNextZone() ~= (rawget(empty, "psInNext") == true) then GF.Render() end
 		end)
 		ns.On("GUIDES_REGISTERED", whenReady(GF.Render))
 		ns.On("PACKS_CHANGED", whenReady(GF.Render))
