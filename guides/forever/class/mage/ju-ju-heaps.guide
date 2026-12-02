@@ -7,8 +7,7 @@ faction Horde
 levels 10-12
 zone Durotar
 keywords Speak with Un'thuwa, Ju-Ju Heaps, Un'thuwa, Uthel'nay, Thurston Xane, Sen'jin Village, Echo Isles, Zalazane, Speak with Anastasia, The Balnir Farmstead, Balnir Snapdragons, Anastasia Hartwell, Cain Firesong, Brill, Ley Staff, Ley Orb, Arcane Staff, Arcane Orb, Mage, class weapon
-reward item 7508 9513
-reward item 7507 9514
+reward item 7508 9513 7507 9514
 why A staff or an off-hand orb at 10: Orcs and Trolls on the Echo Isles, the Undead at a Tirisfal farm.
 
 # The Horde mage weapon quests at level 10, two chains that shut each other

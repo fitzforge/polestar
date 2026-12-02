@@ -70,22 +70,21 @@ return {
 	["The untainted soil lies in the fields south and east of the outpost; Hyjal Stags graze there too, and their venison is for {npc:256222}'s stew.\nCareful: {npc:248709} (56), an elite treant, walks the fields to the south-east around 60,78: give him room."] = "Der unberührte Boden liegt auf den Feldern südlich und östlich des Außenpostens; Hyjalhirsche weiden dort auch, und ihr Fleisch ist für den Eintopf von {npc:256222}.\nVorsicht: {npc:248709} (56), ein Elite-Treant, läuft über die Felder südöstlich um 60,78: Lass ihm Raum.",
 
 	-- Step 11: The three wrecks
-	["The three wrecks"] = "",
+	["The three wrecks"] = "Die drei Wracks",
 	-- {npc:256222} Ketharas · {item:269944} Bag of Enchanted Seeds
-	["The three wrecks {npc:256222} named lie at the east end of the fields: use the {item:269944} beside each, the catapult and the flying machine first, then the ballista a little north of them."] = "",
+	["The three wrecks {npc:256222} named lie at the east end of the fields: use the {item:269944} beside each, the catapult and the flying machine first, then the ballista a little north of them."] = "Die drei von {npc:256222} genannten Wracks liegen am östlichen Ende der Felder: Benutze das {item:269944} bei jedem, zuerst beim Katapult und bei der Flugmaschine, dann bei der Ballista etwas nördlich davon.",
 	-- {item:269944} Bag of Enchanted Seeds · {npc:266887} Ruined Catapult
-	["{item:269944}: the {npc:266887}"] = "",
+	["{item:269944}: the {npc:266887}"] = "{item:269944}: der {npc:266887}",
 	-- {item:269944} Bag of Enchanted Seeds · {npc:266886} Ruined Flying Machine
-	["{item:269944}: the {npc:266886}"] = "",
+	["{item:269944}: the {npc:266886}"] = "{item:269944}: der {npc:266886}",
 	-- {item:269944} Bag of Enchanted Seeds · {npc:262036} Ruined Ballista
-	["{item:269944}: the {npc:262036}"] = "",
+	["{item:269944}: the {npc:262036}"] = "{item:269944}: der {npc:262036}",
 
 	-- Step 12: The shrub field
 	["The shrub field"] = "Das Strauchfeld",
 	-- {npc:248395} Tainted Shrubbery · {quest:91923} Celastrus the Bitter · {npc:248709} Sunderbark
 	-- plural, as words: Scarlet Dart Tubers = {item:267289} Scarlet Dart Tuber
-	-- was: ["North into the shrub field: the {npc:248395} drop the leaves, and the Scarlet Dart Tubers grow in the open ground, most of them in the field's western half. The ruined ballista stands at the field's north-eastern edge: plant the last seed there. Keep clear of {quest:91923} and {npc:248709}, the field's elites."] = "Nach Norden in das Strauchfeld: Die {npc:248395} lassen die Blätter fallen, und die Scharlachroten Dartknollen wachsen auf der offenen Fläche, die meisten in der westlichen Hälfte des Felds. Die zerstörte Balliste steht am nordöstlichen Rand des Felds: Pflanze den letzten Samen dort. Halte dich von {quest:91923} und {npc:248709} fern, den Eliten des Felds."
-	["North into the shrub field: the {npc:248395} drop the leaves, and the Scarlet Dart Tubers grow in the open ground, most of them in the field's western half. Keep clear of {quest:91923} and {npc:248709}, the field's elites."] = "",
+	["North into the shrub field: the {npc:248395} drop the leaves, and the Scarlet Dart Tubers grow in the open ground, most of them in the field's western half. Keep clear of {quest:91923} and {npc:248709}, the field's elites."] = "Nach Norden in das Buschfeld: Die {npc:248395} lassen die Blätter fallen, und die Scharlachroten Wurmknollen wachsen im offenen Gelände, die meisten in der westlichen Hälfte des Feldes. Halte dich von {quest:91923} und {npc:248709} fern, den Elites des Feldes.",
 
 	-- Step 13: Celastrus the Bitter
 	-- {quest:91923} Celastrus the Bitter
@@ -97,16 +96,15 @@ return {
 	-- Step 15: Ketharas's shrine
 	-- {npc:256222} Ketharas
 	["{npc:256222}'s shrine"] = "Der Schrein von {npc:256222}",
-	["The shrine is a pair of standing stones west of the Hermit's Abode, on the way back to the outpost: bury the remains there."] = "Der Schrein ist ein Paar aufrechter Steine westlich der Einsiedlerhütte, auf dem Weg zurück zum Außenposten: Begrab die Überreste dort.",
+	["The shrine is a pair of standing stones west of the Hermit's Abode."] = "",
 
 	-- Step 17: The ancients' outpost
-	["West to the outpost."] = "Nach Westen zum Außenposten.",
 	-- {npc:248366} Fraxinus
 	["put the poultice on {npc:248366}"] = "lege den Umschlag auf {npc:248366}",
 
 	-- Step 19: Fine Feathered Friend
 	-- {quest:91923} Celastrus the Bitter · {npc:248366} Fraxinus · {quest:95766} Fine Feathered Friend · {npc:257753} Curious Crow · {area:17050} Felblood Scar
-	["With {quest:91923} handed in, {npc:248366} offers {quest:95766}: the {npc:257753} at {area:17050} takes it later in this guide."] = "",
+	["With {quest:91923} handed in, {npc:248366} offers {quest:95766}: the {npc:257753} at {area:17050} takes it later in this guide."] = "Ist {quest:91923} abgegeben, bietet {npc:248366} {quest:95766} an: den {npc:257753} bei {area:17050} nimmt später in diesem Guide.",
 
 	-- Step 20: The Dying Ancients
 	-- {npc:248709} Sunderbark
@@ -154,7 +152,7 @@ return {
 	-- Step 33: The bone pile
 	["The bone pile"] = "Der Knochenhaufen",
 	-- {npc:264306} Awakened Fel Ash Slime
-	["West to the bone pile by the slime pools: throw the warlocks' bones on it, then hand the quest in at the pile itself. Handing it in wakes the {npc:264306}, an elite (level 58) that hits hard: unless you are grouped for it, hand in and ride clear at once."] = "Nach Westen zum Knochenhaufen bei den Schleimtümpeln: Wirf die Knochen der Hexenmeister darauf, dann gib den Quest am Haufen selbst ab. Beim Abgeben erwacht {npc:264306}, ein Elite (Stufe 58), der hart zuschlägt: Wenn du nicht in einer Gruppe dafür bist, gib ab und reite sofort davon.",
+	["Handing the quest in at the pile wakes the {npc:264306}, a level 58 elite that hits hard."] = "",
 
 	-- Step 34: Amalgamated Marrow
 	-- {npc:264306} Awakened Fel Ash Slime
@@ -174,7 +172,6 @@ return {
 
 	-- Step 40: The Ashen workstations
 	["The Ashen workstations"] = "Die Aschwerkstationen",
-	["Four workstations stand in the Ashen camp: throw a pinecone at each, from the south up."] = "Vier Werkstationen stehen im Aschcamp: Wirf einen Tannenzapfen auf jede, von Süden aus nach oben.",
 	["Slime Workstation"] = "Schleim-Werkstation",
 	["Alchemy Workstation"] = "Alchemie-Werkstation",
 	["Disease Workstation"] = "Seuchen-Werkstation",
@@ -273,7 +270,7 @@ return {
 
 	-- Step 59: Fenwick's survival pack
 	["Fenwick's survival pack"] = "Fenwicks Überlebensrucksack",
-	["His pack fell just north of the tree. Open it, then wait half a minute while its safety lock discharges before you open it again."] = "Sein Rucksack fiel knapp nördlich des Baums. Öffne ihn, dann wart eine halbe Minute, während seine Sicherheitssperre sich entlädt, bevor du ihn wieder öffnest.",
+	["His pack fell just north of the tree. Its safety lock takes half a minute to discharge between the two hand-ins."] = "",
 
 	-- Step 60: Brerufa
 	-- {npc:256978} Brerufa
@@ -292,8 +289,7 @@ return {
 	-- Step 64: Bear berries
 	["Bear berries"] = "Bärenbeeren",
 	-- {npc:256978} Brerufa
-	-- was: ["The bear berries grow on the slopes around the burrow: a few on the hill north of {npc:256978}, most of them east of the burrow.\nCareful: Grimmwurzel, an elite treant (level 60), walks the slopes west of the burrow, around 16-20,58-66: give him room."] = "Die Bärenbeeren wachsen auf den Hängen um den Bau: einige am Hügel nördlich von {npc:256978}, die meisten östlich des Baus.\nVorsicht: Grimmwurzel, ein Treant (Elite, Stufe 60), läuft die Hänge westlich des Baus entlang, um 16-20,58-66: Lass ihm Raum."
-	["The bear berries grow on the slopes around the burrow: a few on the hill north of {npc:256978}, most of them east of the burrow.\nCareful: Grimroot, an elite treant (level 60), walks the slopes west of the burrow, around 16-20,58-66: give him room."] = "",
+	["The bear berries grow on the slopes around the burrow: a few on the hill north of {npc:256978}, most of them east of the burrow.\nCareful: Grimroot, an elite treant (level 60), walks the slopes west of the burrow, around 16-20,58-66: give him room."] = "Die Bärenbeeren wachsen auf den Hängen um den Bau: einige am Hügel nördlich von {npc:256978}, die meisten östlich des Baus.\nVorsicht: Grimroot, ein Treant (Elite, Stufe 60), läuft die Hänge westlich des Baus entlang, um 16-20,58-66: Lass ihn in Ruhe.",
 
 	-- Step 65: Barkskin Burrow
 	["Barkskin Burrow"] = "Barkskin-Höhle",
@@ -344,8 +340,7 @@ return {
 	["Owl feathers"] = "Eulenschwingen",
 	-- {npc:264089} Eluneth · {area:16848} Elderwild
 	-- plural, as words: Hyjal Owls = {npc:249053} Hyjal Owl · Death Wailers = {npc:249226} Death Wailer
-	-- was: ["The Hyjal Owls roost on the slopes between {npc:264089} and Barkskin Burrow: their feathers are for {area:16848}.\nCareful: Death Wailers (61, rare elites) drift over the western slopes: give them a wide berth.\nCareful: Grimmwurzel, the elite treant (level 60), walks the western slopes here: pull the owls away from his path."] = "Die Hyjal-Eulen rasten auf den Hängen zwischen {npc:264089} und der Barkskin-Höhle: Ihre Schwingen sind für {area:16848}.\nVorsicht: Todesheuler (61, seltene Elite) treiben über die westlichen Hänge: Lass sie weit hinter dir.\nVorsicht: Grimmwurzel, der Treant (Elite, Stufe 60), läuft hier die westlichen Hänge entlang: Zieh die Eulen von seinem Weg weg."
-	["The Hyjal Owls roost on the slopes between {npc:264089} and Barkskin Burrow: their feathers are for {area:16848}.\nCareful: Death Wailers (61, rare elites) drift over the western slopes: give them a wide berth.\nCareful: Grimroot, an elite treant (level 60), walks the slopes beside {npc:264089}. He leaves you alone unless you hit him: don't, and pull the owls away from his path."] = "",
+	["The Hyjal Owls roost on the slopes between {npc:264089} and Barkskin Burrow: their feathers are for {area:16848}.\nCareful: Death Wailers (61, rare elites) drift over the western slopes: give them a wide berth.\nCareful: Grimroot, an elite treant (level 60), walks the slopes beside {npc:264089}. He leaves you alone unless you hit him: don't, and pull the owls away from his path."] = "Die Hyjal-Eulen nisten an den Hängen zwischen {npc:264089} und Barkskin Burrow: ihre Federn sind für {area:16848}.\nVorsicht: Todesheuler (61, seltene Elites) ziehen über die westlichen Hänge: geh ihnen aus dem Weg.\nVorsicht: Grimroot, ein Elite-Treant (Stufe 60), läuft an den Hängen neben {npc:264089} umher. Er lässt dich in Ruhe, solange du ihn nicht angreifst: tu es nicht und locke die Eulen von seinem Weg weg.",
 
 	-- Step 77: Unmarked Grave
 	-- {area:16868} Mourning's Rest
@@ -355,8 +350,7 @@ return {
 	-- Step 78: Mourning's Rest
 	-- {area:16868} Mourning's Rest · {area:16848} Elderwild
 	-- plural, as words: Fleshflay Raveners = {npc:249228} Fleshflay Ravener · Forgotten Soldiers = {npc:249247} Forgotten Soldier · Death Wailers = {npc:249226} Death Wailer
-	-- was: ["The Scourge hold the ruins of {area:16868}, east of {area:16848}: Fleshflay Raveners and Forgotten Soldiers everywhere, Eternal Sentries among them.\nCareful: Death Wailers (61, rare elites) drift over {area:16868}: keep out of their way.\nCareful: Grimmwurzel, the elite treant (level 60), walks the slopes on the way in: give him room."] = "Die Geißel hält die Ruinen von {area:16868}, östlich von {area:16848}: Fleischschinderräuber und Vergessene Soldaten überall, ewige Wächter unter ihnen.\nVorsicht: Todesheuler (61, seltene Elite) treiben über {area:16868}: Weiche ihnen aus.\nVorsicht: Grimmwurzel, der Treant (Elite, Stufe 60), läuft die Hänge auf dem Weg hinein entlang: Lass ihm Raum."
-	["The Scourge hold the ruins of {area:16868}, east of {area:16848}: Fleshflay Raveners and Forgotten Soldiers everywhere, Eternal Sentries among them.\nCareful: Death Wailers (61, rare elites) drift over {area:16868}: keep out of their way.\nCareful: Grimroot, the elite treant (level 60), walks the slopes on the way in. He leaves you alone unless you hit him: give him room."] = "",
+	["The Scourge hold the ruins of {area:16868}, east of {area:16848}: Fleshflay Raveners and Forgotten Soldiers everywhere, Eternal Sentries among them.\nCareful: Death Wailers (61, rare elites) drift over {area:16868}: keep out of their way.\nCareful: Grimroot, the elite treant (level 60), walks the slopes on the way in. He leaves you alone unless you hit him: give him room."] = "Die Scourge halten die Ruinen von {area:16868}, östlich von {area:16848}: Fleischschinderräuber und Vergessene Soldaten überall, Eternal Sentries darunter.\nVorsicht: Todesheuler (61, seltene Eliten) ziehen über {area:16868}: Geh ihnen aus dem Weg.\nVorsicht: Grimroot, der Elite-Treant (Stufe 60), läuft auf den Hängen auf dem Weg dorthin umher. Er lässt dich in Ruhe, es sei denn, du greifst ihn an: Gib ihm Raum.",
 
 	-- Step 79: Final Death
 	-- {area:16868} Mourning's Rest · {item:274411} Survivor's Torch · {npc:260148} Scourge Reanimator
@@ -370,7 +364,7 @@ return {
 	-- {npc:264089} Eluneth
 	["{npc:264089} and the veteran"] = "{npc:264089} und der Veteran",
 	-- {npc:264089} Eluneth · {npc:255009} Veteran of the Third War · {area:16868} Mourning's Rest
-	["Back to {npc:264089}, then the ghostly {npc:255009} at {area:16868}'s western edge, where the recording met him, on your way west."] = "Zurück zu {npc:264089}, dann zu dem geisterhaften {npc:255009} am westlichen Rand von {area:16868}, wo die Aufzeichnung ihn traf, auf dem Weg nach Westen.",
+	["Back to {npc:264089}, then the ghostly {npc:255009} on your way west. He doesn't keep to one spot: players have met him anywhere in {area:16868} from its western edge (20,60) north-east to about 25,51, so if he isn't at the arrow, look along that line."] = "Zurück zu {npc:264089}, dann auf dem Weg nach Westen zum Geist von {npc:255009}. Er bleibt nicht an einem Ort: Spieler haben ihn überall in {area:16868} gesehen, vom westlichen Rand (20,60) nach Nordosten bis etwa 25,51 — wenn er nicht am Pfeil ist, suche entlang dieser Linie.",
 
 	-- Step 82: Hyjal Silphium
 	-- {area:16868} Mourning's Rest · {npc:244512} Ortak Lomgok · {area:16848} Elderwild
@@ -410,7 +404,7 @@ return {
 
 	-- Step 90: The overlook
 	["The overlook"] = "Der Aussichtspunkt",
-	["West to the overlook above the valley: the veteran's old scabbard lies there. Hand his quest in at the scabbard and take the next from it, then use the scabbard in your bags to call his spirit and listen to his story."] = "Nach Westen zum Aussichtspunkt über dem Tal: Die alte Scheide des Veteranen liegt dort. Gib seinen Quest an der Scheide ab und nimm den nächsten von ihr, dann benutze die Scheide in deiner Tasche, um seinen Geist zu rufen und seine Geschichte zu hören.",
+	["The veteran's spirit appears only once the scabbard is used."] = "",
 
 	-- Step 91: Shalla'kal and Galvinquam Leafsyre
 	-- {npc:255683} Shalla'kal · {npc:267109} Galvinquam Leafsyre
@@ -430,8 +424,6 @@ return {
 
 	-- Step 94: The falls and the first kitten
 	["The falls and the first kitten"] = "Die Fälle und das erste Kätzchen",
-	-- {npc:267109} Galvinquam Leafsyre · {npc:255685} Solstice · {npc:255683} Shalla'kal
-	["Fill {npc:267109}'s gourd at the falls beside the bridge. {npc:255685}, one of {npc:255683}'s kittens, plays just west of the falls: walk up to her."] = "Füll die Kürbisflasche von {npc:267109} an den Fällen neben der Brücke. {npc:255685}, eines der Kätzchen von {npc:255683}, spielt knapp westlich der Fälle: Geh zu ihr.",
 	["fill the gourd"] = "füll die Kürbisflasche",
 
 	-- Step 95: Johun "Punchy" Dillas's camp
@@ -447,7 +439,7 @@ return {
 	-- Step 97: Foxes
 	["Foxes"] = "Füchse",
 	-- {npc:249234} Johun "Punchy" Dillas · {npc:255183} Jezerelle the Swaying · {npc:256830} Bannerwing Survivor
-	["The Rustleaf Foxes are thick in the woods around {npc:249234}'s camp.\nCareful: {npc:255183} (61, rare) walks the woods north of the camp, and a {npc:256830} (60, rare) can turn up there too: leave them be."] = "",
+	["The Rustleaf Foxes are thick in the woods around {npc:249234}'s camp.\nCareful: {npc:255183} (61, rare) walks the woods north of the camp, and a {npc:256830} (60, rare) can turn up there too: leave them be."] = "Die Rostblattfüchse sind zahlreich in den Wäldern um das Lager von {npc:249234}.\nVorsicht: {npc:255183} (61, selten) streift durch die Wälder nördlich des Lagers, und ein {npc:256830} (60, selten) kann dort ebenfalls auftauchen: lass sie in Ruhe.",
 
 	-- Step 99: Kala'th
 	-- {npc:255693} Kala'th
@@ -517,11 +509,11 @@ return {
 	["The Wormwing harpies nest on the slopes north-west of the shrine. They drop the pinfeathers and {npc:256660}'s amulets; the bangles lie in their nests, the {object:650219} in a nest on the western slope, and {npc:260826}, who has Omnuron's spear, is among them. The corrupted knots grow on the trees just north-west of the shrine."] = "Die Wurmflügel-Harpyien nisten auf den Hängen nordwestlich des Schreins. Sie lassen die Federspitzen und die Amulette von {npc:256660} fallen; die Armbänder liegen in ihren Nestern, das {object:650219} in einem Nest auf dem westlichen Hang, und {npc:260826}, der Omnurons Speer hat, ist unter ihnen. Die verderbten Knollen wachsen an den Bäumen knapp nordwestlich des Schreins.",
 
 	-- Step 117: The way into the Deadwood camps
-	["The way into the Deadwood camps"] = "",
+	["The way into the Deadwood camps"] = "Der Weg in die Totenwaldfell-Lager",
 	-- {area:17144} Malorne's Retreat · {area:16868} Mourning's Rest
-	["The Deadwood camps fill {area:17144}, a sunken valley whose northern end runs in under the cliffs: there is no way down into it from {area:16868}. Go round to the valley's mouth in the south-east and follow it west, then north up into the camps, as players do."] = "",
+	["The Deadwood camps fill {area:17144}, a sunken valley whose northern end runs in under the cliffs: there is no way down into it from {area:16868}. Go round to the valley's mouth in the south-east and follow it west, then north up into the camps, as players do."] = "Die Totenwaldfell-Lager füllen {area:17144}, ein eingesunkenes Tal, dessen Nordende unter die Klippen führt: von {area:16868} aus gibt es keinen Weg hinab. Geh um das Tal herum zum Eingang im Südosten, folge ihm nach Westen und dann nach Norden in die Lager, wie es die Spieler tun.",
 	-- {area:17144} Malorne's Retreat
-	["the mouth of the valley up into {area:17144}"] = "",
+	["the mouth of the valley up into {area:17144}"] = "der Taleingang hinauf nach {area:17144}",
 
 	-- Step 118: The Deadwood camps
 	["The Deadwood camps"] = "Die Deadwood-Lager",
@@ -561,7 +553,7 @@ return {
 	-- Step 125: Maerion Thaelemaches
 	-- {npc:267097} Maerion Thaelemaches · {area:16866} Dae'gun · {quest:97009} Maerion's Misery · {npc:267439} Doomguard Xarkul
 	-- plural, as words: Defiling Hounds = {npc:249230} Defiling Hound · Legion Hulks = {npc:249238} Legion Hulk
-	["North-east to {npc:267097} at the northern ruins of {area:16866}: take {quest:97009} so the Defiling Hounds drop their spikes while you work the other errands here.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps, and {npc:267439}, an elite (level 61), walks this corner: give them room."] = "",
+	["North-east to {npc:267097} at the northern ruins of {area:16866}: take {quest:97009} so the Defiling Hounds drop their spikes while you work the other errands here.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps, and {npc:267439}, an elite (level 61), walks this corner: give them room."] = "Nach Nordosten zu {npc:267097} bei den nördlichen Ruinen von {area:16866}: Nimm {quest:97009}, damit die Besudelnden Bluthunde ihre Stacheln fallen lassen, während du hier die anderen Aufgaben erledigst.\nVorsicht: Legion Hulks (60, seltene Elites) stapfen durch die Lager von {area:16866}, und {npc:267439}, ein Elite (Stufe 61), läuft in dieser Ecke: Gib ihnen Raum.",
 
 	-- Step 126: Renalard
 	-- {area:16866} Dae'gun · {npc:259695} Renalard
@@ -583,14 +575,14 @@ return {
 	["{npc:263394} and {npc:252457} are level 60 elites until {npc:263406}'s eye drains them: drain each one first, then fight it. Drained, they are no longer elite and you can take them alone; players in our recordings killed both once drained."] = "{npc:263394} und {npc:252457} sind Level-60-Elite, solange das Auge von {npc:263406} sie nicht entleert: entleere jede einzelne zuerst, dann kämpfe sie. Entleert, sind sie nicht mehr Elite und du kannst sie allein nehmen; Spieler in unseren Aufnahmen haben beide einmal entleert getötet.",
 
 	-- Step 131: Bethra'zel the Feeble
-	-- {npc:263394} Bethra'zel the Feeble · {npc:263406} Elaena Moonwhisper · {npc:252457} Mazzogore · {npc:267439} Doomguard Xarkul · {area:16866} Dae'gun
+	-- {npc:263394} Bethra'zel the Feeble · {npc:252457} Mazzogore · {npc:267439} Doomguard Xarkul · {area:16866} Dae'gun
 	-- plural, as words: Legion Hulks = {npc:249238} Legion Hulk
-	["North-east to {npc:263394}. Drain him first: use {npc:263406}'s eye on him, and only then fight him. Undrained, he and {npc:252457} are level 60 elites. {npc:267439}, an elite (level 61), walks this corner of {area:16866}: keep out of his way.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps: give them room."] = "Nach Nordosten zu {npc:263394}. Entleere ihn zuerst: Benutze das Auge von {npc:263406} auf ihn, und erst dann bekämpfe ihn. Unentleert sind er und {npc:252457} Eliten der Stufe 60. {npc:267439}, ein Elite (Stufe 61), läuft durch diese Ecke von {area:16866}: Weiche ihm aus.\nVorsicht: Legionskolosse (60, seltene Elite) stampfen durch die Lager von {area:16866}: Lass ihnen Raum.",
+	["{npc:263394} and {npc:252457} are level 60 elites until {npc:263394} is drained. {npc:267439}, a level 61 elite, patrols this corner of {area:16866}.\nLegion Hulks (level 60 rare elites) roam {area:16866}'s camps."] = "",
 
 	-- Step 132: Maerion Thaelemaches
 	-- {npc:267097} Maerion Thaelemaches · {area:16866} Dae'gun · {npc:263394} Bethra'zel the Feeble · {npc:267439} Doomguard Xarkul
 	-- plural, as words: Defiling Hounds = {npc:249230} Defiling Hound · Legion Hulks = {npc:249238} Legion Hulk
-	["North-east back to {npc:267097}, in the corner of {area:16866} where {npc:263394} stands: the Defiling Hounds around him drop any spikes you still need.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps, and {npc:267439}, an elite (level 61), walks this corner: give them room."] = "",
+	["North-east back to {npc:267097}, in the corner of {area:16866} where {npc:263394} stands: the Defiling Hounds around him drop any spikes you still need.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps, and {npc:267439}, an elite (level 61), walks this corner: give them room."] = "Zurück nach Nordosten zu {npc:267097}, in die Ecke von {area:16866}, in der {npc:263394} steht: Die Besudelnden Bluthunde um ihn herum lassen alle Dornen fallen, die du noch brauchst.\nVorsicht: Legion Hulks (60, seltene Eliten) stampfen durch die Lager von {area:16866}, und {npc:267439}, ein Elite (Stufe 61), läuft durch diese Ecke: Lass sie in Ruhe.",
 
 	-- Step 133: Mazzogore
 	-- {npc:263426} Mazzogore the Weak · {area:16866} Dae'gun · {npc:263394} Bethra'zel the Feeble
@@ -686,7 +678,8 @@ return {
 	-- Step 158: The Blackthorne camps
 	["The Blackthorne camps"] = "Die Blackthorne-Lager",
 	-- {npc:260674} Ve'han Talongrasp · {npc:40833} Tiala Whitemane
-	["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\nUse {npc:40833}'s staff on a Pact member to strip its ward, then kill it, ten times: pick Cultists and Adepts, whom Thisalee wants dead too. The Cultists carry the kris and the Adepts the staff; the thorn seeds lie in the woods there, and the hippogryphs and chimaeras roam the slopes all around. Not finished in our recordings yet: if something here is off, tell us."] = "Die Blackthorne-Kultisten lagern auf den Hängen nordöstlich des Gipfels (Stufe 60, mit Kundschafter der Blackthornen, Priestern und einem Kurier unter ihnen: Zieh vorsichtig). {npc:260674}, ein Elite (Stufe 60), der sie anführt, steht unter ihnen: Lass ihn in Ruhe. Ghansurok, eine Chimäre (Elite, Stufe 61), streift auch über den Grat nördlich der Lager.\nBenutze den Stab von {npc:40833} auf einem Mitglied des Pakts, um seine Schutzkraft zu brechen, dann töte es, zehnmal: Such dir Kultisten und Adepten, die Thisalee ebenfalls tot will. Die Kultisten tragen den Kris, die Adepten den Stab; die Dornensamen liegen in den Wäldern dort, und die Hippogryphen und Chimären streifen über die Hänge ringsum. In unseren Aufzeichnungen noch nicht abgeschlossen: Wenn hier etwas nicht stimmt, sag es uns.",
+	-- was: ["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\nUse {npc:40833}'s staff on a Pact member to strip its ward, then kill it, ten times: pick Cultists and Adepts, whom Thisalee wants dead too. The Cultists carry the kris and the Adepts the staff; the thorn seeds lie in the woods there, and the hippogryphs and chimaeras roam the slopes all around. Not finished in our recordings yet: if something here is off, tell us."] = "Die Blackthorne-Kultisten lagern auf den Hängen nordöstlich des Gipfels (Stufe 60, mit Kundschafter der Blackthornen, Priestern und einem Kurier unter ihnen: Zieh vorsichtig). {npc:260674}, ein Elite (Stufe 60), der sie anführt, steht unter ihnen: Lass ihn in Ruhe. Ghansurok, eine Chimäre (Elite, Stufe 61), streift auch über den Grat nördlich der Lager.\nBenutze den Stab von {npc:40833} auf einem Mitglied des Pakts, um seine Schutzkraft zu brechen, dann töte es, zehnmal: Such dir Kultisten und Adepten, die Thisalee ebenfalls tot will. Die Kultisten tragen den Kris, die Adepten den Stab; die Dornensamen liegen in den Wäldern dort, und die Hippogryphen und Chimären streifen über die Hänge ringsum. In unseren Aufzeichnungen noch nicht abgeschlossen: Wenn hier etwas nicht stimmt, sag es uns."
+	["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\n{npc:40833}'s staff strips a Pact member's ward, and Cultists and Adepts count for Thisalee too. The Cultists carry the kris and the Adepts the staff; the thorn seeds lie in the woods there, and the hippogryphs and chimaeras roam the slopes all around. Not finished in our recordings yet: if something here is off, tell us."] = "",
 
 	-- Step 159: The Blackthorne camps
 	-- {npc:260674} Ve'han Talongrasp
@@ -702,16 +695,26 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A group choice: {npc:263394} and {npc:252457} are level 60 elites until {npc:263406}'s eye drains them. Drain each one first, then fight it; players in our recordings killed both once drained. Grouping up is advised."] = "Eine Gruppenwahl: {npc:263394} und {npc:252457} sind Eliten der Stufe 60, bis {npc:263406} sie mit dem Auge entleert. Entleere jeweils einen zuerst, dann bekämpfe ihn; die Spieler in unseren Aufzeichnungen töteten beide, sobald sie entleert waren. Eine Gruppe ist ratsam.",
+	-- ["Back to {npc:264089}, then the ghostly {npc:255009} at {area:16868}'s western edge, where the recording met him, on your way west."] = "Zurück zu {npc:264089}, dann zu dem geisterhaften {npc:255009} am westlichen Rand von {area:16868}, wo die Aufzeichnung ihn traf, auf dem Weg nach Westen.",
+	-- ["Fill {npc:267109}'s gourd at the falls beside the bridge. {npc:255685}, one of {npc:255683}'s kittens, plays just west of the falls: walk up to her."] = "Füll die Kürbisflasche von {npc:267109} an den Fällen neben der Brücke. {npc:255685}, eines der Kätzchen von {npc:255683}, spielt knapp westlich der Fälle: Geh zu ihr.",
+	-- ["Four workstations stand in the Ashen camp: throw a pinecone at each, from the south up."] = "Vier Werkstationen stehen im Aschcamp: Wirf einen Tannenzapfen auf jede, von Süden aus nach oben.",
+	-- ["His pack fell just north of the tree. Open it, then wait half a minute while its safety lock discharges before you open it again."] = "Sein Rucksack fiel knapp nördlich des Baums. Öffne ihn, dann wart eine halbe Minute, während seine Sicherheitssperre sich entlädt, bevor du ihn wieder öffnest.",
 	-- ["North into the shrub field: the {npc:248395} drop the leaves, and the Scarlet Dart Tubers grow in the open ground, most of them in the field's western half. The ruined ballista stands at the field's north-eastern edge: plant the last seed there. Keep clear of {quest:91923} and {npc:248709}, the field's elites."] = "Nach Norden in das Strauchfeld: Die {npc:248395} lassen die Blätter fallen, und die Scharlachroten Dartknollen wachsen auf der offenen Fläche, die meisten in der westlichen Hälfte des Felds. Die zerstörte Balliste steht am nordöstlichen Rand des Felds: Pflanze den letzten Samen dort. Halte dich von {quest:91923} und {npc:248709} fern, den Eliten des Felds.",
+	-- ["North-east to {npc:263394}. Drain him first: use {npc:263406}'s eye on him, and only then fight him. Undrained, he and {npc:252457} are level 60 elites. {npc:267439}, an elite (level 61), walks this corner of {area:16866}: keep out of his way.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps: give them room."] = "Nach Nordosten zu {npc:263394}. Entleere ihn zuerst: Benutze das Auge von {npc:263406} auf ihn, und erst dann bekämpfe ihn. Unentleert sind er und {npc:252457} Eliten der Stufe 60. {npc:267439}, ein Elite (Stufe 61), läuft durch diese Ecke von {area:16866}: Weiche ihm aus.\nVorsicht: Legionskolosse (60, seltene Elite) stampfen durch die Lager von {area:16866}: Lass ihnen Raum.",
 	-- ["North-east to {npc:267097}, in the corner of {area:16866} where {npc:263394} stands. His Felhound Spikes come from the Defiling Hounds, and in the first recording about one hound in ten had one: kill the hounds around him while you are here, and leave his quest if the twelve spikes are slow to come.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps, and {npc:267439}, an elite (level 61), walks this corner: give them room."] = "Nach Nordosten zu {npc:267097}, in der Ecke von {area:16866}, wo {npc:263394} steht. Seine Teufelshundstacheln kommen von den Besudelnden Bluthunden, und in der ersten Aufzeichnung hatte etwa jeder zehnte Hund einen: Töte die Hunde um ihn herum, während du hier bist, und lass seinen Quest, wenn die zwölf Dornen nur langsam kommen.\nVorsicht: Legionskolosse (60, seltene Elite) stampfen durch die Lager von {area:16866}, und {npc:267439}, ein Elite (Stufe 61), läuft durch diese Ecke: Lass ihnen Raum.",
 	-- ["South Bonfire"] = "Südliches Freudenfeuer",
 	-- ["South down the west side of the shrub field to the ancients' outpost: kill the {npc:248395} you pass for {npc:249235}. {npc:260626}, the flight mistress, waits by the outpost; {npc:248367} and {npc:265586} stand with the ancient {npc:248366}."] = "Nach Süden die Westseite des Strauchfelds hinab zum Außenposten der Uralten: Töte die {npc:248395}, an denen du vorbeikommst, für {npc:249235}. {npc:260626}, die Flugmeisterin, wartet beim Außenposten; {npc:248367} und {npc:265586} stehen bei dem Uralten {npc:248366}.",
 	-- ["Southeast Bonfire"] = "Südöstliches Freudenfeuer",
+	-- ["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\nUse {npc:40833}'s staff on a Pact member to strip its ward, then kill it, ten times: pick Cultists and Adepts, whom Thisalee wants dead too. The Cultists carry the kris and the Adepts the staff; the thorn seeds lie in the woods there, and the hippogryphs and chimaeras roam the slopes all around. Not finished in our recordings yet: if something here is off, tell us."] = "Die Blackthorne-Kultisten lagern auf den Hängen nordöstlich des Gipfels (Stufe 60, mit Kundschafter der Blackthornen, Priestern und einem Kurier unter ihnen: Zieh vorsichtig). {npc:260674}, ein Elite (Stufe 60), der sie anführt, steht unter ihnen: Lass ihn in Ruhe. Ghansurok, eine Chimäre (Elite, Stufe 61), streift auch über den Grat nördlich der Lager.\nBenutze den Stab von {npc:40833} auf einem Mitglied des Pakts, um seine Schutzkraft zu brechen, dann töte es, zehnmal: Such dir Kultisten und Adepten, die Thisalee ebenfalls tot will. Die Kultisten tragen den Kris, die Adepten den Stab; die Dornensamen liegen in den Wäldern dort, und die Hippogryphen und Chimären streifen über die Hänge ringsum. In unseren Aufzeichnungen noch nicht abgeschlossen: Wenn hier etwas nicht stimmt, sag es uns.",
 	-- ["The Hyjal Owls roost on the slopes between {npc:264089} and Barkskin Burrow: their feathers are for {area:16848}.\nCareful: Death Wailers (61, rare elites) drift over the western slopes: give them a wide berth.\nCareful: Grimmwurzel, the elite treant (level 60), walks the western slopes here: pull the owls away from his path."] = "Die Hyjal-Eulen rasten auf den Hängen zwischen {npc:264089} und der Barkskin-Höhle: Ihre Schwingen sind für {area:16848}.\nVorsicht: Todesheuler (61, seltene Elite) treiben über die westlichen Hänge: Lass sie weit hinter dir.\nVorsicht: Grimmwurzel, der Treant (Elite, Stufe 60), läuft hier die westlichen Hänge entlang: Zieh die Eulen von seinem Weg weg.",
 	-- ["The Rustleaf Foxes are thick in the woods around {npc:249234}'s camp.\nCareful: {npc:255183} (61, rare) walks the woods north of the camp: leave her be."] = "Die Rostblattfüchse sind in den Wäldern um das Camp von {npc:249234} dicht.\nVorsicht: {npc:255183} (61, selten) läuft durch die Wälder nördlich des Camps: Lass sie in Ruhe.",
 	-- ["The Scourge hold the ruins of {area:16868}, east of {area:16848}: Fleshflay Raveners and Forgotten Soldiers everywhere, Eternal Sentries among them.\nCareful: Death Wailers (61, rare elites) drift over {area:16868}: keep out of their way.\nCareful: Grimmwurzel, the elite treant (level 60), walks the slopes on the way in: give him room."] = "Die Geißel hält die Ruinen von {area:16868}, östlich von {area:16848}: Fleischschinderräuber und Vergessene Soldaten überall, ewige Wächter unter ihnen.\nVorsicht: Todesheuler (61, seltene Elite) treiben über {area:16868}: Weiche ihnen aus.\nVorsicht: Grimmwurzel, der Treant (Elite, Stufe 60), läuft die Hänge auf dem Weg hinein entlang: Lass ihm Raum.",
 	-- ["The bear berries grow on the slopes around the burrow: a few on the hill north of {npc:256978}, most of them east of the burrow.\nCareful: Grimmwurzel, an elite treant (level 60), walks the slopes west of the burrow, around 16-20,58-66: give him room."] = "Die Bärenbeeren wachsen auf den Hängen um den Bau: einige am Hügel nördlich von {npc:256978}, die meisten östlich des Baus.\nVorsicht: Grimmwurzel, ein Treant (Elite, Stufe 60), läuft die Hänge westlich des Baus entlang, um 16-20,58-66: Lass ihm Raum.",
 	-- ["The ruined catapult and flying machine"] = "Die zerstörte Katapult- und Flugmaschine",
+	-- ["The shrine is a pair of standing stones west of the Hermit's Abode, on the way back to the outpost: bury the remains there."] = "Der Schrein ist ein Paar aufrechter Steine westlich der Einsiedlerhütte, auf dem Weg zurück zum Außenposten: Begrab die Überreste dort.",
 	-- ["Two of the wrecks {npc:256222} named lie at the east end of the fields: plant one of his seeds beside each."] = "Zwei der Wracks, die {npc:256222} nannte, liegen am Ostende der Felder: Pflanze neben jedem einen seiner Samen.",
+	-- ["West to the bone pile by the slime pools: throw the warlocks' bones on it, then hand the quest in at the pile itself. Handing it in wakes the {npc:264306}, an elite (level 58) that hits hard: unless you are grouped for it, hand in and ride clear at once."] = "Nach Westen zum Knochenhaufen bei den Schleimtümpeln: Wirf die Knochen der Hexenmeister darauf, dann gib den Quest am Haufen selbst ab. Beim Abgeben erwacht {npc:264306}, ein Elite (Stufe 58), der hart zuschlägt: Wenn du nicht in einer Gruppe dafür bist, gib ab und reite sofort davon.",
+	-- ["West to the outpost."] = "Nach Westen zum Außenposten.",
+	-- ["West to the overlook above the valley: the veteran's old scabbard lies there. Hand his quest in at the scabbard and take the next from it, then use the scabbard in your bags to call his spirit and listen to his story."] = "Nach Westen zum Aussichtspunkt über dem Tal: Die alte Scheide des Veteranen liegt dort. Gib seinen Quest an der Scheide ab und nimm den nächsten von ihr, dann benutze die Scheide in deiner Tasche, um seinen Geist zu rufen und seine Geschichte zu hören.",
 	-- ["the {npc:262036}"] = "der {npc:262036}",
 }
