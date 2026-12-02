@@ -797,7 +797,7 @@ local SPECS = {
 				{ value = "rail", label = L["On the timeline"] },
 				{ value = "foot", label = L["In the foot"] },
 			} },
-		{ kind = "dropdown", key = "guideWindow.cardsPlace", label = L["Cards"], new = "0.4.4",
+		{ kind = "dropdown", key = "guideWindow.cardsPlace", label = L["Cards"], new = "0.4.5",
 			-- Only a layout that stacks cards round the window (its defaults name it) offers it.
 			disabled = function()
 				local T = ns.Theme
