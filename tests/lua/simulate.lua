@@ -130,6 +130,9 @@ local function act(i, g, r)
 	elseif t == "learn" then
 		w.learnSpell(r.spell)
 		w.learnRecipe(r.spell)
+	elseif t == "spec" then
+		-- A specialisation: picked in the window (Engine.ToggleGoal), as a player clicks its row.
+		E.ToggleGoal(i, g.index)
 	elseif t == "craft" then
 		if r.untilSkill then
 			local line = r.skillLine or r.skill

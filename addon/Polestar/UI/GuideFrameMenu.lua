@@ -7,8 +7,9 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- The pin glyph the menu's pin rows wear (Media/UI has none of its own).
 	local PIN_ICON = "Interface\\AddOns\\" .. ADDON .. "\\Media\\Map\\icon-pin-small"
 
-	-- Is the header's button `key` (nav.Skip, nav.Report, nav.Lookup) on
-	-- screen? Its menu row then goes: the header already offers it.
+	-- Is the header's button `key` (nav.Skip, nav.Report, nav.Lookup,
+	-- nav.Settings...) on screen? Its menu row then goes: the header already
+	-- offers it.
 	local function inHeader(key)
 		local nav = GF.menuButton and GF.menuButton:GetParent()
 		local b = nav and nav[key]
@@ -26,7 +27,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			{ text = L["Transparent"], icon = "layers", checked = clear, onClick = function() ns.Set("ui.style", clear and "standard" or "transparent") end },
 			{ text = L["Lock window"], icon = "lock", checked = ns.Get("ui.locked") and true or false, onClick = function() ns.Set("ui.locked", not ns.Get("ui.locked")) end },
 			-- Pause (Core/Init.lua): the arrow, this window and its nudges step aside until you are back out of a dungeon alive.
-			{ text = L["Pause"], icon = "icon-dungeon", checked = paused, onClick = function() ns.TogglePaused() end },
+			{ text = L["Pause"], icon = "pause", checked = paused, onClick = function() ns.TogglePaused() end },
 		} }
 	end
 
@@ -64,19 +65,55 @@ ns.UI.GuideFrame.Part(function(GF)
 		local items = {
 			windowBar(clear),
 			{ separator = true },
-			{ text = L["Choose guide"], icon = "search", onClick = function() UI.ShowPicker() end },
-			several and { text = string.format(L["Open tabs (%d)"], #open) .. "  \226\128\186", icon = "guides", onClick = function() openTabsPage(button) end }
-				or { text = L["Open in new tab"], icon = "plus", disabled = not (E and E.OpenTab), onClick = function() UI.ShowPicker({ newTab = true }) end },
 		}
+		if not inHeader("ChooseGuide") then
+			items[#items + 1] = { text = L["Choose guide"], icon = "search", onClick = function() UI.ShowPicker() end }
+		end
+		items[#items + 1] = several and { text = string.format(L["Open tabs (%d)"], #open) .. "  \226\128\186", icon = "guides", onClick = function() openTabsPage(button) end }
+				or { text = L["Open in new tab"], icon = "plus", disabled = not (E and E.OpenTab), onClick = function() UI.ShowPicker({ newTab = true }) end }
 		local function add(it) items[#items + 1] = it end
 		local function group() if #items > 0 and not items[#items].separator then add({ separator = true }) end end
+		-- The guide's kind (Core/Guides.lua, GuideKinds) leaves entries out (a
+		-- profession guide has no Free mode or quest hand-ins) and puts its own
+		-- first: a profession guide's nearest trainer.
+		local K = ns.GuideKinds
+		local kind = E and E.GuideKind and E.GuideKind() or "leveling"
+		local function has(entry) return not K or K.Menu(kind, entry) end
+		local lead = {}
+		for _, entry in ipairs(K and K.Lead(kind) or {}) do
+			if entry == "trainer" then
+				local Nearby = ns.Nav and ns.Nav.nearby
+				-- One entry per skill the guide levels (a paired guide: both).
+				for _, line in ipairs({ K.SkillLine(hasGuide) }) do
+					if Nearby and Nearby.Go then
+						lead[#lead + 1] = { text = string.format(L["Nearest %s trainer"], Nearby.ProfessionName(line)), icon = "icon-skill",
+							onClick = function() Nearby.Go("trainer", line) end }
+					end
+				end
+			end
+		end
+		if #lead > 0 then
+			-- After the window's toggles and their separator.
+			for i, it in ipairs(lead) do table.insert(items, 2 + i, it) end
+			table.insert(items, 3 + #lead, { separator = true })
+		end
 		local reopen = not several and GF.ReopenItem()
 		if reopen then add(reopen) end
 		-- Free mode (Lookup/Free.lua): on or off, and while on its order and the quests left out.
-		for _, it in ipairs(ns.Free and ns.Free.MenuItems() or {}) do add(it) end
+		if has("free") then
+			for _, it in ipairs(ns.Free and ns.Free.MenuItems() or {}) do add(it) end
+		end
 		-- A header with no Lookup (a skin's layout hid it) has it here.
 		if not inHeader("Lookup") then
 			add({ text = L["Lookup"], icon = "search", onClick = function() UI.ShowLookup() end })
+		end
+		-- Nearby services and All steps, while the header does not show them:
+		-- Nearby's own page of services (openNearby), the step browser.
+		if not inHeader("Nearby") then
+			add({ text = L["Nearby services"] .. "  \226\128\186", icon = "icon-goto", onClick = function() GF.OpenNearby(button) end })
+		end
+		if hasGuide and UI.StepList and not inHeader("AllSteps") then
+			add({ text = L["All steps"], icon = "layers", checked = UI.StepList.On() or nil, onClick = function() UI.StepList.Toggle() end })
 		end
 		group()
 		-- No step on screen (a finished guide): nothing to skip, as with the navigator's Skip.
@@ -89,31 +126,35 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- Every ready quest, even with no guide or a hand-in already planned.
 		-- Count the live quest ids without building their recipient rows; the
 		-- shared Guide me action opens the one carried/log planner.
-		local ready = ns.Handins and ns.Handins.Ready()
-		if ready and #ready > 0 then
-			add({ text = L["Hand in finished quests (%d)"]:format(#ready), icon = "icon-turnin", onClick = function() UI.GuideCarried() end })
-		else
-			add({ text = L["None to hand in"], icon = "icon-turnin", disabled = true })
+		-- Not while the header's Hand in button shows.
+		if has("handins") and not inHeader("HandIn") then
+			local ready = ns.Handins and ns.Handins.Ready()
+			if ready and #ready > 0 then
+				add({ text = L["Hand in finished quests (%d)"]:format(#ready), icon = "icon-turnin", onClick = function() UI.GuideCarried() end })
+			else
+				add({ text = L["None to hand in"], icon = "icon-turnin", disabled = true })
+			end
 		end
 		-- The quest log cleanup (UI/QuestRoom.lua), over the quests it can list.
-		local unneeded = ns.RoutePlan and ns.RoutePlan.Unneeded() or nil
-		if unneeded and #unneeded > 0 then
-			add({ text = L["Clean up quest log (%d)"]:format(#unneeded), icon = "cross", onClick = function() UI.ShowQuestRoom() end })
-		else
-			add({ text = L["Quest log is clean"], icon = "cross", disabled = true })
+		if has("questLog") then
+			local unneeded = ns.RoutePlan and ns.RoutePlan.Unneeded() or nil
+			if unneeded and #unneeded > 0 then
+				add({ text = L["Clean up quest log (%d)"]:format(#unneeded), icon = "cross", onClick = function() UI.ShowQuestRoom() end })
+			else
+				add({ text = L["Quest log is clean"], icon = "cross", disabled = true })
+			end
 		end
 		-- The quest items to buy at the auction house (UI/AuctionBuys.lua), while there are any.
 		local ah = UI.AuctionBuys and UI.AuctionBuys.MenuItem()
 		if ah then add(ah) end
-		-- Gather, buy or mix, for a guide with a material to choose a way for (UI/Materials.lua).
-		local mats = UI.Materials and UI.Materials.MenuItems()
-		for _, it in ipairs(mats or {}) do add(it) end
 		group()
 		-- The few settings changed mid-play (UI/QuickSettings.lua), by the button, just before Settings.
-		if UI.QuickSettings then
+		if UI.QuickSettings and not inHeader("QuickSettings") then
 			add({ text = L["Quick settings"], icon = "sliders", onClick = function() UI.QuickSettings.Show(button) end })
 		end
-		add({ text = L["Settings"], icon = "gear", onClick = function() UI.ShowOptions() end })
+		if not inHeader("Settings") then
+			add({ text = L["Settings"], icon = "gear", onClick = function() UI.ShowOptions() end })
+		end
 		-- Width, scale and height cap back to their defaults (GF.ResetSize).
 		add({ text = L["Reset window size"], icon = "reset", disabled = not GF.SizeChanged(), onClick = function() GF.ResetSize() end })
 		if not inHeader("Report") then
