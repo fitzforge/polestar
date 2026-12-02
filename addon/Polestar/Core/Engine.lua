@@ -490,7 +490,10 @@ end
 -- still not complete: Own.abandonIfUndone), `starters`: a plain
 -- `collect` of an item (no quest) -> the accept after it in its step that
 -- the item starts (`accept <q> item <item>`, no giver: Ursangous's Paw
--- before The Hunt Continues), as Own.starterTaken pairs them, the goals
+-- before The Hunt Continues), as Own.starterTaken pairs them, `tools`: a
+-- plain `collect` (no quest) of an item one quest of the guide `use`s
+-- (`use <item> quest <q>`, any step) -> that use goal (#4703: the Flame in a
+-- Bottle from the Box of Incendiaries for Scarlet Diversions), the goals
 -- at each NPC (`at[npc]`) or object (`at[-object]`), the same entries,
 -- `needs[p]`: the quests whose accept here cannot be taken without p (p is
 -- in its `preAll`, or its one `pre`), and `escorts[q]`: the escorts the
@@ -519,8 +522,10 @@ end
 local function layoutOf(g)
 	local l = Own.layoutCache[g.steps]
 	if l then return l end
-	l = { stepOf = {}, accepts = {}, turnins = {}, abandons = {}, drops = {}, starters = {}, at = {}, needs = {} }
+	l = { stepOf = {}, accepts = {}, turnins = {}, abandons = {}, drops = {}, starters = {}, tools = {}, at = {}, needs = {} }
 	local firstCollect = {}
+	-- Item -> the one quest goal that uses it, false when several quests do.
+	local usedIn, untied = {}, {}
 	for s, step in ipairs(g.steps) do
 		for gi, goal in ipairs(step.goals) do
 			l.stepOf[goal] = s
@@ -563,6 +568,15 @@ local function layoutOf(g)
 					byQuest[goal.quest] = goal
 				end
 			end
+			if goal.t == "use" and goal.quest and goal.item then
+				local u = usedIn[goal.item]
+				if u == nil then
+					usedIn[goal.item] = goal
+				elseif u and u.quest ~= goal.quest then
+					usedIn[goal.item] = false
+				end
+			end
+			if goal.t == "collect" and not goal.quest and goal.item then untied[#untied + 1] = goal end
 			if goal.t == "collect" and not goal.quest and goal.item and (goal.count or 1) == 1 then
 				for j = gi + 1, #step.goals do
 					local a = step.goals[j]
@@ -582,6 +596,10 @@ local function layoutOf(g)
 				list[#list + 1] = { s = s, key = s .. ":" .. gi, step = step, goal = goal }
 			end
 		end
+	end
+	for _, goal in ipairs(untied) do
+		local u = not l.starters[goal] and usedIn[goal.item]
+		if u then l.tools[goal] = u end
 	end
 	-- An escort is a choice (#3439): a quest with a required accept carrying
 	-- the compiled `escort`, unless a step's `when` asks about it already
@@ -2205,14 +2223,24 @@ function Own.feederIndex(g)
 					seen[from] = true
 					further[#further + 1] = from
 					read[#read + 1] = from
-					local starters = layoutOf(fg).starters
+					local fl = layoutOf(fg)
+					local starters, tools = fl.starters, fl.tools
 					for s, step in ipairs(fg.steps) do
 						if not step.feeder and Guides.Matches(step.only, player) and Own.dungeonStepMayHold(step) then
 							for _, goal in ipairs(step.goals) do
 								-- The collect of an item that starts a quest goes with that quest's
-								-- accept (#2494: Margol's Horn before The Horn of the Beast).
-								local starts = starters[goal]
-								local q = goal.quest or (starts and starts.quest)
+								-- accept (#2494: Margol's Horn before The Horn of the Beast); the
+								-- collect of an item a quest uses goes with its work (#4703: the
+								-- Flame in a Bottle before Scarlet Diversions' tent), from the step
+								-- whose `when` holds now: the giver's for a character without the
+								-- quest, the crate's own (`when onquest`) for one who holds it; not
+								-- for a character who already carries it (its `when !has` would hide
+								-- the step, but filed here its cost would still count). Tied by the
+								-- guide's `use` rows, not Own.collectFor: the feeder plan is laid out
+								-- before the quest database may have loaded (layoutOf is cached).
+								local starts, tool = starters[goal], tools[goal]
+								if tool and (not Own.whenMayHold(step) or (Compat().GetItemCount(goal.item) or 0) >= (goal.count or 1)) then tool = nil end
+								local q = goal.quest or (starts and starts.quest) or (tool and tool.quest)
 								if q and Guides.Matches(goal.only, player) then
 									local list = idx.goals[q]
 									if not list then
@@ -15853,13 +15881,13 @@ function Own.stepView(i)
 			end
 		end
 	end
-	-- A quest that starts from an item reads as one line, the accept, with how
-	-- to get the item under it (`starter`). Until the item is in the bags the
-	-- collect's row stands for both (`starterOf` = the accept's index: the
-	-- window words it as the accept; its waypoint, spots and index stay the
-	-- collect's). After that, or once the quest is taken or out of reach, the
-	-- accept's own row ("in your bags, right-click it"). The other goal is
-	-- `folded`: not a row of its own. Statuses and verbs stay as they are.
+	-- A quest that starts from an item reads as one line (`starter`: the item,
+	-- how it is got). Until the item is in the bags the collect's row stands
+	-- for both (`starterOf` = the accept's index): the window reads it as the
+	-- collect, saying the item starts the quest (UI.ReadingGoal). After that,
+	-- or once the quest is taken or out of reach, the accept's own row ("in
+	-- your bags, right-click it"). The other goal is `folded`: not a row of
+	-- its own. Statuses and verbs stay as they are.
 	for a, av in ipairs(goals) do
 		local ag = step.goals[a]
 		if ag.t == "accept" and ag.item and not ag.npc and not ag.object and av.status ~= "na" then

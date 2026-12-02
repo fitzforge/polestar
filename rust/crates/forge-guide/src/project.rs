@@ -158,7 +158,13 @@ pub fn pack_refusal(errors: &[String]) -> String {
 /// not know is an error, a step title's object of the step's own goals before a lower-case word a warning; ->
 /// tokens.js's stats.
 pub fn localise(guides: &[V], data: &Data, diag: &mut Diagnostics) -> V {
-	let r = crate::tokens::tokenise_guides(guides, data);
+	localise_in(guides, data, crate::tokens::common_words(guides), diag)
+}
+
+/// [`localise`] for some guides of a pack, `common` the [`crate::tokens::common_words`] of all of it: each guide's
+/// `_localised` as localising the whole pack gives it.
+pub fn localise_in(guides: &[V], data: &Data, common: rustc_hash::FxHashSet<String>, diag: &mut Diagnostics) -> V {
+	let r = crate::tokens::tokenise_guides_in(guides, data, common);
 	let loc = r.get("guides");
 	for (i, g) in guides.iter().enumerate() {
 		g.set_hidden("_localised", loc.at(i));
