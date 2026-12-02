@@ -157,15 +157,20 @@ local function dungeonButton(r, quest, right)
 end
 
 -- A Make room or Not part of your route row: its plain-word worth
--- (RoutePlan.Worth) on the row, else why the route leaves it; the tooltip
--- has both and what it gives now. -> row line, tooltip lines
+-- (RoutePlan.Worth) on the row, else why the route leaves it; the XP it gives
+-- now in the row's right column; the tooltip has them all. -> row line,
+-- tooltip lines, XP text | nil
 local function worthWhy(quest, status)
 	local P, _, worth, xp = ns.RoutePlan
 	if P.Worth then _, worth, xp = P.Worth(quest) end
 	local tip = { status }
 	if worth and worth ~= status then tip[2] = worth end
-	if xp and xp > 0 then tip[#tip + 1] = L["%s XP"]:format(ns.Thousands(xp)) end
-	return worth or status, tip
+	local gives
+	if xp and xp > 0 then
+		gives = L["%s XP"]:format(ns.Thousands(xp))
+		tip[#tip + 1] = gives
+	end
+	return worth or status, tip, gives
 end
 
 local function row(i)
@@ -184,6 +189,12 @@ local function row(i)
 	r.Why:SetPoint("TOPLEFT", r.Title, "BOTTOMLEFT", 0, -2)
 	r.Why:SetJustifyH("LEFT")
 	r.Why:SetWordWrap(false)
+	-- The XP the quest gives (worthWhy), where known: in the right column,
+	-- left of the dungeon button and Abandon.
+	r.XP = W.Text(r, "note", "textDim")
+	r.XP:SetJustifyH("RIGHT")
+	r.XP:SetWordWrap(false)
+	r.XP:Hide()
 	r.Abandon = W.Button(r, L["Abandon"], function(self)
 		if not ns.Compat.AskAbandonQuest(self.psQuest) then ns.Print(L["Abandon it from your quest log."]) end
 	end, { ghost = true, danger = true, height = 24 })
@@ -287,13 +298,14 @@ function UI.LayoutQuestRoom()
 		r:SetWidth(rowW)
 		r.Title:SetText(u.title or ("#" .. u.quest))
 		r.psTip = nil
+		local xp
 		if mode == "later" then
 			-- A later guide hands it in: kept, no Abandon.
 			r.Why:SetText(laterWhy(u))
 			r.Abandon:Hide()
 		elseif mode == "offroute" then
 			local why
-			why, r.psTip = worthWhy(u.quest, u.ready and L["Finished: no guide of your route hands it in"] or L["Not in any guide of your route"])
+			why, r.psTip, xp = worthWhy(u.quest, u.ready and L["Finished: no guide of your route hands it in"] or L["Not in any guide of your route"])
 			r.Why:SetText(why)
 			r.Abandon:Show()
 		elseif carried then
@@ -308,13 +320,30 @@ function UI.LayoutQuestRoom()
 			r.Abandon:SetShown(u.grey)
 		else
 			local why
-			if u.status == "grey" then why = WHY.grey else why, r.psTip = worthWhy(u.quest, WHY[u.status]) end
+			if u.status == "grey" then
+				why = WHY.grey
+				xp = select(3, worthWhy(u.quest, why))
+			else
+				why, r.psTip, xp = worthWhy(u.quest, WHY[u.status])
+			end
 			r.Why:SetText(why)
 			r.Abandon:Show()
 		end
 		-- Both lines to the Abandon button, or the row's end without it: cut short past it (the tooltip has them whole).
 		local textW = rowW - (r.Abandon:IsShown() and (r.Abandon:GetWidth() + 8) or 0)
-		textW = textW - dungeonButton(r, u.quest, r.Abandon:IsShown() and r.Abandon or nil)
+		local markW = dungeonButton(r, u.quest, r.Abandon:IsShown() and r.Abandon or nil)
+		textW = textW - markW
+		-- The XP left of the dungeon button, else of Abandon, else at the row's end.
+		r.XP:ClearAllPoints()
+		r.XP:SetText(xp or "")
+		r.XP:SetShown(xp ~= nil)
+		if xp then
+			local right = markW > 0 and r.Dungeon or r.Abandon:IsShown() and r.Abandon or nil
+			if right then r.XP:SetPoint("RIGHT", right, "LEFT", -8, 0) else r.XP:SetPoint("RIGHT", r, "RIGHT", 0, 0) end
+			local xpW = math.ceil(r.XP:GetStringWidth())
+			r.XP:SetWidth(xpW)
+			textW = textW - xpW - 8
+		end
 		r.Title:SetWidth(textW)
 		r.Why:SetWidth(textW)
 		r.Abandon.psQuest, r.psQuest = u.quest, u.quest
