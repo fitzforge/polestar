@@ -2842,7 +2842,6 @@ L["Load it anyway? They stay in your log, and the guide lists who takes each in.
 L["This zone is new in Forever. Its guide is experimental and still a work in progress: thanks for trying it."] = "Cette zone est nouvelle dans Forever. Son guide est expérimental et encore en chantier : merci de l'essayer."
 L["This zone is new in Forever."] = "Cette zone est nouvelle dans Forever."
 L["Suggested"] = "Suggéré"
-L["The guides window only. Click to pick a size; right-click to reset."] = "La fenêtre des guides seulement. Cliquez pour choisir une taille ; clic droit pour réinitialiser."
 L["Quests in"] = "Quêtes dans"
 L["Passes through"] = "Traverse"
 L["Tools"] = "Outils"

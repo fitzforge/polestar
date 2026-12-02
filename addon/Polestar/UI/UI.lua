@@ -45,8 +45,8 @@ ns.RegisterDefaults("ui", {
 	-- layout: unset (Polestar's own) | a registered layout's id (Theme.SetLayout, Theme.RegisterLayout)
 	skin = "polestar", -- "polestar" (the house style, the default) | "halo" | "hearth" | "forever" | "blizzard" | "classic" (Polestar.Theme, "Skins")
 	font = "skin", -- "skin" (the game's in Polestar) | "opensans" | "game" | "inter" | "fira"
-	textSize = 1, -- 0.8..1.4: every text role's size against its own (Theme.FontSpec), apart from the window scale; the guide window has its own (guideTextSize)
-	guideTextSize = 1, -- 0.8..1.4: the same, for the guide window's text only (Theme.TextScope)
+	textSize = 1, -- 0.5..1.5: every text role's size against its own (Theme.FontSpec), apart from the window scale; the guide window has its own (guideTextSize)
+	guideTextSize = 1, -- 0.5..1.5: the same, for the guide window's text only (Theme.TextScope)
 	scheme = "dusk", -- "dusk" | "night" | "graphite" | "ellesmere" (Polestar.Theme.SCHEMES)
 	accent = false, -- false: the scheme's (or EllesmereUI's) accent; { r, g, b }: your own
 	bgColor = false, -- false: the scheme's ground; { r, g, b }: your own
@@ -55,6 +55,8 @@ ns.RegisterDefaults("ui", {
 	classAccent = false, -- the accent follows the player's class colour
 	matchFont = false, -- with EllesmereUI: follow its font
 	menuScale = 1, -- the settings window (drawn at this x W.SETTINGS_SCALE_BASE)
+	pickerTextSize = 1, -- 0.5..1.5: the guides window's text only (Theme.TextScope)
+	menuTextSize = 1, -- 0.5..1.5: the settings window's text, against ui.textSize (Theme.TextScale)
 	pickerScale = 1, -- the guides window (a profile from before keeps its menuScale: migration "pickerScale", Theme.lua)
 	-- Every window's frame (Theme.WindowBorder, the "windowBorder" token):
 	border = true, -- the window border

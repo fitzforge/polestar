@@ -4750,39 +4750,94 @@ function W.HeaderScale(f, path, label, tip)
 end
 
 -- The window's scale as a small button beside its close button (opts.scaleButton,
--- the guides window): a window glyph whose click opens the sizes, 70 % to 140 %
--- in steps of 10 (a saved size between them listed too), the current one ticked.
--- Right-click resets it, the wheel steps it. Beside the close button in the
+-- the guides window): a window glyph whose click opens a small panel under it
+-- with the scale as a slider, 70 % to 140 %, and, with textPath, the window's
+-- own text size (50 % to 150 %; Theme.TextScope). The scale is set when the
+-- slider is let go (the window resizes under it). Right-click resets the
+-- scale, the wheel steps it. Beside the close button in the
 -- header, or where the shell holds that button out of the header, in the shell's
 -- own place for it (f.psPlaceScale(t, true); f.psPlaceScale(t, false) when the
 -- close button comes back). -> the button (control:Place() after the close
 -- button comes or goes)
-function W.HeaderScaleButton(f, path, label, tip)
-	local head = f.Header
+-- The size button's panel (no main-chunk locals here: the file is at its limit).
+function W.SizePopover(t, path, label, textPath, textLabel, textTip)
+	local SIZE_POP_W = 300
+	-- Named so Escape closes it (ns.CloseOnEscape).
+	W.psSizePops = (rawget(W, "psSizePops") or 0) + 1
+	local name = "PolestarSizes" .. W.psSizePops
+	local pop = CreateFrame("Frame", name, ns.UIParent)
+	pop:SetFrameStrata("DIALOG")
+	pop:SetFrameLevel(30)
+	pop:SetClampedToScreen(true)
+	pop:EnableMouse(true)
+	pop.psMenu = true
+	Theme.Skin(pop, "panel")
+	pop.rows = {}
+	local y = 6
+	local function add(key, w)
+		W.CompactRow(w, { height = 32 })
+		w:SetPoint("TOPLEFT", pop, "TOPLEFT", 0, -y)
+		y = y + W.LayoutRow(w, SIZE_POP_W)
+		pop.rows[key] = w
+	end
+	add("scale", W.Slider(pop, label or L["Scale"], path, SCALE_LO, SCALE_HI, SCALE_STEP, scaleText, nil, nil, { release = true }))
+	if textPath then
+		add("text", W.Slider(pop, textLabel or L["Text size"], textPath, 0.5, 1.5, 0.05, scaleText, textTip))
+	end
+	pop:SetSize(SIZE_POP_W, y + 6)
+	-- A click anywhere else closes it.
+	local catcher = CreateFrame("Button", nil, ns.UIParent)
+	catcher:SetAllPoints(UIParent)
+	catcher:SetFrameStrata("DIALOG")
+	catcher:SetFrameLevel(29)
+	catcher:RegisterForClicks("AnyUp")
+	catcher:SetScript("OnClick", function() pop:Hide() end)
+	catcher:Hide()
+	pop.Catcher = catcher
+	pop:SetScript("OnHide", function() catcher:Hide() end)
+	pop:Hide()
+	ns.CloseOnEscape(name)
+	return pop
+end
+
+-- The size button itself (W.HeaderScaleButton's, the settings window's in its
+-- header tools): `box` and `glyph` its sizes, `f` the window it goes with
+-- (its panel hides with it), `textTip` its text size slider's tooltip. -> the button
+function W.SizeButton(parent, box, glyph, f, path, label, tip, textPath, textLabel, textTip)
 	local function set(v) ns.Set(path, math.abs(v - 1) < 0.001 and nil or v) end
-	local t = W.IconButton(head, "window", 28, label, nil, 14)
+	local t = W.IconButton(parent, "window", box, label, nil, glyph)
 	t:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 	t.psTipLines = { tip }
+	-- The panel goes with the window.
+	f:HookScript("OnHide", function()
+		local pop = rawget(t, "Sizes")
+		if pop then pop:Hide() end
+	end)
 	t:SetScript("OnClick", function(self, button)
 		if button == "RightButton" then return ns.Set(path, nil) end
-		local cur = W.ScaleSetting(path)
-		local list, items = {}, {}
-		for v = 7, 14 do list[#list + 1] = v / 10 end
-		local listed = false
-		for _, v in ipairs(list) do if math.abs(v - cur) < 0.001 then listed = true end end
-		if not listed then
-			list[#list + 1] = cur
-			table.sort(list)
+		local pop = rawget(self, "Sizes")
+		if not pop then
+			pop = W.SizePopover(self, path, label, textPath, textLabel, textTip)
+			self.Sizes = pop
 		end
-		for _, v in ipairs(list) do
-			items[#items + 1] = { text = scaleText(v), checked = math.abs(v - cur) < 0.001, onClick = function() set(v) end }
-		end
-		W.ShowMenu(self, items, { point = "TOPRIGHT", relPoint = "BOTTOMRIGHT", y = -4, minWidth = 96, current = true })
+		if pop:IsShown() then return pop:Hide() end
+		W.HideMenu()
+		pop:ClearAllPoints()
+		pop:SetPoint("TOPRIGHT", self, "BOTTOMRIGHT", 0, -4)
+		pop.Catcher:Show()
+		pop:Show()
+		pop:Raise()
 	end)
 	t:EnableMouseWheel(true)
 	t:SetScript("OnMouseWheel", function(_, delta)
 		set(min(SCALE_HI, max(SCALE_LO, roundTo(W.ScaleSetting(path) + delta * SCALE_STEP, SCALE_STEP))))
 	end)
+	return t
+end
+
+function W.HeaderScaleButton(f, path, label, tip, textPath, textLabel)
+	local head = f.Header
+	local t = W.SizeButton(head, 28, 14, f, path, label, tip, textPath, textLabel)
 	function t.Place()
 		local inHeader = f.Close:GetParent() == head
 		local hold = rawget(f, "psPlaceScale")
@@ -4834,7 +4889,9 @@ end
 --         scaleBase = 1 (the window draws at setting x scaleBase),
 --         scaleLabel, scaleTip (the header slider's label and tooltip line),
 --         scaleButton = true (the scale as a button of sizes beside the close
---         button, W.HeaderScaleButton, instead of the slider) }
+--         button, W.HeaderScaleButton, instead of the slider),
+--         textPath, textLabel (with scaleButton: the window's own text size
+--         beside the scale in its panel) }
 --
 -- The grid every shell shares, top down: the header band (0-112: brand in
 -- the sidebar, page title in the main column), the tab band (112-152: the
@@ -5017,7 +5074,7 @@ function W.Shell(name, opts)
 		if rawget(f, "HeaderTools") then f.HeaderTools:Place() end
 	end)
 	if opts.scalePath and opts.scaleButton then
-		f.HeaderTools = W.HeaderScaleButton(f, opts.scalePath, opts.scaleLabel, opts.scaleTip)
+		f.HeaderTools = W.HeaderScaleButton(f, opts.scalePath, opts.scaleLabel, opts.scaleTip, opts.textPath, opts.textLabel)
 		f.HeaderTools.Place()
 	elseif opts.scalePath then
 		f.HeaderTools = W.HeaderScale(f, opts.scalePath, opts.scaleLabel, opts.scaleTip)

@@ -3129,9 +3129,11 @@ local function build()
 	win = W.Shell("PolestarPicker", {
 		width = WIN_W, height = WIN_H, sidebar = SIDE_W,
 		rail = true, title = L["Guides"], scalePath = "ui.pickerScale", scaleButton = true, scaleLabel = L["Guides scale"],
-		scaleTip = L["The guides window only. Click to pick a size; right-click to reset."], searchPlaceholder = HUB_SEARCH,
-		onSearch = onSearch,
+		scaleTip = L["The guides window only: its scale and its text size. Right-click resets the scale."], searchPlaceholder = HUB_SEARCH,
+		onSearch = onSearch, textPath = "ui.pickerTextSize", textLabel = L["Text size"],
 	})
+	-- Its text follows its own size (ui.pickerTextSize), as the guide window's does.
+	Theme.TextScope(win, "ui.pickerTextSize")
 	P.frame = win
 	UI.Report.SidebarLink(win)
 	-- Special thanks to: a name drawn anew each time the window opens, at the
