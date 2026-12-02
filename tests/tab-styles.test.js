@@ -244,3 +244,132 @@ emit({ n = strip.psCount, tabs = tabs })`);
 		if (t.range) assert.ok(t.title >= Math.min(t.full, 30), `a range shows only beside a few letters of the title: ${JSON.stringify(t)}`);
 	}
 });
+
+// A game look leaves its frame open on the window's side of the side strip
+// (Theme.KitOpen), and in Classic stretches its tile there. In the
+// transparent style the tabs are bare like the window, in every skin: no
+// ground, no frame, on the strip, its unlit tabs and the edge tabs; the lit
+// tab keeps only its mark.
+test('transparent: the side strip and edge tabs draw no ground or frame in any skin', () => {
+	const fs = require('node:fs');
+	const path = require('node:path');
+	// Our skins are folders of Polestar_Skins since 0.4.3 (#3507): one add-on, every skin inside.
+	const ownSkins = fs.readdirSync(path.join(__dirname, '..', 'addon', 'Polestar_Skins', 'Skins')).sort();
+	const script = SCRIPT.replace(/Polestar\.Set\("guideWindow\.tabStyle", "edge"\)[\s\S]*$/, `
+Polestar.RegisterGuide({ id = "test/tabs2", pack = "test", title = "Tabs two", minLevel = 1, maxLevel = 20,
+	steps = { { goals = { { t = "accept", quest = 33, title = "Wolves Across the Border" } } } } })
+Polestar.Engine.OpenTab("test/tabs2", false)
+stub.advance(0.6)
+Polestar.Theme._testShowHidden = true
+-- Every texture under f that would draw: shown up the chain, not clear.
+local function painted(f, out, name)
+	if not f:IsShown() then return end
+	for _, r in ipairs({ f:GetRegions() }) do
+		if r:GetObjectType() == "Texture" and r:IsShown() and (r:GetDrawLayer() == "BACKGROUND" or r:GetDrawLayer() == "BORDER") then
+			local a = r:GetAlpha() * (select(4, r:GetVertexColor()) or 1)
+			if a > 0.01 then out[#out + 1] = name .. ":" .. tostring(r:GetTexture()) end
+		end
+	end
+	-- The lit tab keeps its mark (the accent bar, or a skin's own: Lanterns' pill).
+	for i, c in ipairs({ f:GetChildren() }) do if not c.psActive then painted(c, out, name .. "." .. i) end end
+end
+local res = {}
+for _, c in ipairs(Polestar.Theme.SkinChoices()) do
+	Polestar.Set("ui.skin", c.value)
+	for _, style in ipairs({ "standard", "transparent" }) do
+		Polestar.Set("ui.style", style)
+		for _, tabs in ipairs({ "strip", "edge" }) do
+			Polestar.Set("guideWindow.tabStyle", tabs); draw(); draw()
+			local fr = GF.TabStyleFrames()
+			local f = tabs == "strip" and fr.side or fr.edge
+			local out, own = {}, {}
+			painted(f, out, tabs)
+			-- What the window itself still draws (a skin's marks of its
+			-- extent while transparent: Lumen's corner ticks): the tabs may
+			-- draw that too, nothing else.
+			local win = {}
+			for _, r in ipairs({ F:GetRegions() }) do
+				if r:GetObjectType() == "Texture" and r:IsShown() and (r:GetDrawLayer() == "BACKGROUND" or r:GetDrawLayer() == "BORDER") then
+					local a = r:GetAlpha() * (select(4, r:GetVertexColor()) or 1)
+					if a > 0.01 then win[tostring(r:GetTexture())] = true end
+				end
+			end
+			for _, k in ipairs(out) do
+				if not win[k:match(":(.*)$")] then own[#own + 1] = k end
+			end
+			res[#res + 1] = { skin = c.value, style = style, tabs = tabs, shown = f:IsShown(), bare = F.psBare and true or false, painted = out, own = own }
+		end
+	end
+end
+emit(res)`);
+	const [out] = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar', 'Polestar_Skins'], script }).emitted;
+	const skins = new Set(out.map((r) => r.skin));
+	for (const k of ['polestar', 'classic', 'forever']) assert.ok(skins.has(k), `${k} among the skins: ${[...skins]}`);
+	assert.ok(skins.size >= 4 + ownSkins.length, `every skin of Polestar_Skins: ${[...skins]}`);
+	for (const r of out) {
+		const at = `${r.skin} ${r.style} ${r.tabs}`;
+		assert.equal(r.shown, true, `${at}: shown`);
+		if (r.style === 'transparent') {
+			assert.equal(r.bare, true, at);
+			assert.deepEqual(Object.values(r.own), [], `${at}: nothing painted under the tabs the window does not paint`);
+		}
+	}
+	// The opaque look has its ground (the check sees a painted ground).
+	assert.ok(out.some((r) => r.style === 'standard' && Object.values(r.painted).length > 0), 'an opaque strip draws its ground');
+});
+
+// A tab's menu moves it along its strip: up and down in the side strip,
+// left and right in the styles along the top.
+test('the tab menu moves a side-strip tab up and down, other tabs left and right', () => {
+	const script = SCRIPT.replace(/Polestar\.Set\("guideWindow\.tabStyle", "edge"\)[\s\S]*$/, `
+Polestar.RegisterGuide({ id = "test/tabs2", pack = "test", title = "Tabs two", minLevel = 1, maxLevel = 20,
+	steps = { { goals = { { t = "accept", quest = 33, title = "Wolves Across the Border" } } } } })
+Polestar.Engine.OpenTab("test/tabs2", false)
+stub.advance(0.6)
+Polestar.Widgets.ShowMenu = function(anchor, items) stub.lastMenu = items end
+local function moves(tab)
+	GF.TabMenu(tab)
+	local out = {}
+	for _, it in ipairs(stub.lastMenu or {}) do
+		if it.text:find("^Move") then out[#out + 1] = { text = it.text, icon = it.icon } end
+	end
+	return out
+end
+Polestar.Set("guideWindow.tabStyle", "strip"); draw()
+local strip = moves(GF.TabStyleFrames().side.tabs[1])
+Polestar.Set("guideWindow.tabStyle", "edge"); draw()
+local edge = moves(GF.TabStyleFrames().edge.tabs[1])
+Polestar.Set("guideWindow.tabStyle", "underline"); draw()
+local underline = moves(GF.tabs[1])
+emit({ strip = strip, edge = edge, underline = underline })`);
+	const [out] = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script }).emitted;
+	const across = [{ text: 'Move left', icon: 'chevron-left' }, { text: 'Move right', icon: 'chevron-right' }];
+	assert.deepEqual(out.strip, [{ text: 'Move up', icon: 'chevron-up' }, { text: 'Move down', icon: 'chevron-down' }]);
+	assert.deepEqual(out.edge, across);
+	assert.deepEqual(out.underline, across);
+});
+
+// The settings preview's copy over a stand-in engine with no step total (tests/lua/stub_ui.lua's) draws its
+// navigator's count, a profession tab's section counter included, without an error.
+test('a copy of the window draws its tabs and step count over an engine with no step total', () => {
+	const [out] = runAddon({
+		stubs: ['stub_ui.lua'],
+		addons: [{ name: 'Polestar', files: ['Core/Core.xml', 'Theme/Theme.xml', 'UI/UI.xml'] }],
+		script: `uistub.install()
+stub.login()
+Polestar.UI.LoadOptions()
+local GF = Polestar.UI.GuideFrame
+uistub.openTabs({ { uistub.elwynn, 3 }, { uistub.tailoring, 2 }, { uistub.stormwindRep, 2 } }, 2)
+stub.advance(1)
+local content = {}
+for _, k in ipairs(GF.CONTENT) do
+	content[k] = function(...) local E = Polestar.Engine; if E[k] then return E[k](...) end end
+end
+local copy = GF.Copy(UIParent, content)
+Polestar.Set("guideWindow.tabStyle", "strip"); stub.advance(1)
+copy.Draw()
+emit({ count = copy.parts.nav.Steps.Count:GetText(), side = copy.parts.tabSide ~= nil and copy.parts.tabSide:IsShown() })`,
+	}).emitted;
+	assert.equal(typeof out.count, 'string');
+	assert.equal(out.side, true);
+});

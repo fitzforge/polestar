@@ -139,8 +139,10 @@
 				},
 				"entrance": {
 					"map": 1453,
-					"x": 52.4,
-					"y": 70.0
+					"x": 50.8,
+					"y": 67.0,
+					"frame": "live",
+					"source": "players' recordings: the most-used way in, 88 of the 235 entries on Stormwind's map, about 5 yd from Warden Thelwater; the old 52.4,70.0 was read in the Era frame, some 210 yd away"
 				},
 				"objectives": [
 					387,

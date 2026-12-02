@@ -180,7 +180,7 @@ return {
 	-- Step 34: Henze Faulk
 	-- {npc:6172} Henze Faulk · {quest:1786} The Tome of Divinity · {area:86} Stone Cairn Lake · {item:6846} Defias Script
 	-- plural, as words: Defias Rogue Wizards = {npc:474} Defias Rogue Wizard
-	["{npc:6172} is already raised: take the next part of {quest:1786} from him, south of {area:86}. The Defias Rogue Wizards around him carry the {item:6846}."] = "",
+	["{npc:6172} is already raised: take the next part of {quest:1786} from him, south of {area:86}. The Defias Rogue Wizards around him carry the {item:6846}."] = "{npc:6172}은(는) 이미 되살아났습니다: {area:86} 남쪽에서 그에게 {quest:1786}의 다음 부분을 받으십시오. 그 주변의 데피아즈단 마법사({npc:474})들이 {item:6846}을(를) 지니고 있습니다.",
 
 	-- Step 35: Three Corners
 	-- {area:1002} Three Corners · {npc:464} Guard Parker
@@ -389,7 +389,8 @@ return {
 
 	-- Step 69: Fly to Stormwind
 	-- {area:442} Auberdine · {zone:1439} Darkshore · {zone:1453} Stormwind
-	["Back to {area:442} for {zone:1439}'s southern loops: the gryphon to {zone:1453}, then the boat from the harbour. Hearthstone ready (bound in {area:442} since the first {zone:1439} visit)? Use it instead: these steps drop once you are in {zone:1439}."] = "{zone:1439}의 남부 순환을 위해 {area:442}로 돌아가세요: 그리폰으로 {zone:1453}(으)로 가고, 이어서 항구에서 배를 타세요. 귀환석 준비됐나요(첫 {zone:1439} 방문 때 {area:442}에 묶였습니다)? 대신 사용하세요: 이 단계들은 {zone:1439}에 들어오면 사라집니다.",
+	-- was: ["Back to {area:442} for {zone:1439}'s southern loops: the gryphon to {zone:1453}, then the boat from the harbour. Hearthstone ready (bound in {area:442} since the first {zone:1439} visit)? Use it instead: these steps drop once you are in {zone:1439}."] = "{zone:1439}의 남부 순환을 위해 {area:442}로 돌아가세요: 그리폰으로 {zone:1453}(으)로 가고, 이어서 항구에서 배를 타세요. 귀환석 준비됐나요(첫 {zone:1439} 방문 때 {area:442}에 묶였습니다)? 대신 사용하세요: 이 단계들은 {zone:1439}에 들어오면 사라집니다."
+	["Back to {area:442} for {zone:1439}'s southern loops: the gryphon to {zone:1453}, then the boat from the harbour. The hearthstone is bound in {area:442} since the first {zone:1439} visit, and these steps drop once you are in {zone:1439}."] = "",
 	-- {area:69} Lakeshire
 	["{area:69} flight master"] = "{area:69} 비행 조련사",
 
@@ -403,7 +404,7 @@ return {
 
 	-- Step 72: Baros Alexston
 	-- {npc:1646} Baros Alexston · {object:2098} Cathedral Square
-	["Thundris' letter is already with {npc:1646}: his reply waits at the east side of {object:2098}."] = "",
+	["Thundris' letter is already with {npc:1646}: his reply waits at the east side of {object:2098}."] = "썬드리스의 편지는 이미 {npc:1646}에게 있습니다: 그의 답장은 {object:2098} 동쪽에서 기다립니다.",
 
 	-- Step 73: Gazin Tenorm
 	-- {npc:6173} Gazin Tenorm · {npc:6171} Duthorian Rall · {object:2098} Cathedral Square
@@ -432,6 +433,7 @@ return {
 	["On the way to the harbour: {npc:4984}'s message goes to {npc:8997} in {area:442}, beside Terenthis, where the boat lands."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Back to {area:442} for {zone:1439}'s southern loops: the gryphon to {zone:1453}, then the boat from the harbour. Hearthstone ready (bound in {area:442} since the first {zone:1439} visit)? Use it instead: these steps drop once you are in {zone:1439}."] = "{zone:1439}의 남부 순환을 위해 {area:442}로 돌아가세요: 그리폰으로 {zone:1453}(으)로 가고, 이어서 항구에서 배를 타세요. 귀환석 준비됐나요(첫 {zone:1439} 방문 때 {area:442}에 묶였습니다)? 대신 사용하세요: 이 단계들은 {zone:1439}에 들어오면 사라집니다.",
 	-- ["No Defias Brotherhood from Wiley (it starts with {npc:234}'s letter in {zone:1436}): skip {zone:1436}. North along the road from {area:87} to {zone:1453}: {npc:466} sits on his horse at the far end of the bridge outside the main gate. Then the gryphons in the {object:2096}, back to {area:69}."] = "와일리에게는 데피아즈단 결사대가 없습니다({zone:1436}, {npc:234}의 편지에서 시작): {zone:1436}은(는) 건너뛰세요. {area:87}에서 {zone:1453}으로 가는 길을 따라 북쪽으로 가세요: {npc:466}은(는) 정문 밖 다리 맞은편 끝에 말을 타고 앉아 있습니다. 이어서 {object:2096}의 그리폰으로 {area:69}까지 돌아가세요.",
 	-- ["{npc:332} is upstairs in the SI:7 building in {object:2100}: the stairs are hard to see at first. {npc:466} sits on his horse at the far end of the bridge outside the main gate, then back to the gryphons in the {object:2096}."] = "{npc:332}은(는) {object:2100}의 SI:7 건물 위층에 있습니다: 계단은 처음에 잘 보이지 않습니다. {npc:466}은(는) 정문 밖 다리 맞은편 끝에 말을 타고 앉아 있고, 이어서 {object:2096}의 그리폰으로 돌아가세요.",
 }
