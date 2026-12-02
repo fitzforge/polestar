@@ -263,7 +263,7 @@ end
 -- The player's world position from UnitPosition: wx (north), wy (west), z
 -- (nil when there is no height to use: see heightMode above) and the instance
 -- map id, or nil while the client keeps it secret or hides it. The one place
--- UnitPosition is read.
+-- its height is read (Compat.PlayerSpot reads the rest).
 function Compat.GetPlayerUnitPosition()
 	if not UnitPosition then return nil end
 	local ok, x, y, z, instance = pcall(UnitPosition, "player")
@@ -271,6 +271,19 @@ function Compat.GetPlayerUnitPosition()
 	x, y, z, instance = readable(x), readable(y), readable(z), readable(instance)
 	if type(x) ~= "number" or type(y) ~= "number" or instance == nil then return nil end
 	return x, y, usableHeight(x, y, z, instance), instance
+end
+
+-- UnitPosition's wx, wy and instance map id as they are, no height kept
+-- (above): for telling whether the player moved since a reading, with no map
+-- position read (each of those makes a table). nil while the client keeps
+-- it secret or hides it (an instance).
+function Compat.PlayerSpot()
+	if not UnitPosition then return nil end
+	local ok, x, y, _, instance = pcall(UnitPosition, "player")
+	if not ok then return nil end
+	x, y, instance = readable(x), readable(y), readable(instance)
+	if type(x) ~= "number" or type(y) ~= "number" or instance == nil then return nil end
+	return x, y, instance
 end
 
 -- What the last UnitPosition reading gave for the height: "real", "none",
