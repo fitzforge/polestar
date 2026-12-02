@@ -2769,6 +2769,7 @@ do
 		for i = 1, #TL.rows do
 			if TL.rows[i].applied and paintRowFace(TL.rows[i], units) then wait = true end
 		end
+		TL.hearHealth()
 		-- A model waiting for its creature: the faces again in a second.
 		if wait and not TL.faceRetry then
 			TL.faceRetry = true
@@ -2806,14 +2807,25 @@ do
 		local row = TL.rows[1]
 		if row and row:IsVisible() and characterModel and characterModel:IsVisible() then paintFacesSoon() end
 	end)
-	for _, event in ipairs({ "PLAYER_TARGET_CHANGED", "NAME_PLATE_UNIT_ADDED", "NAME_PLATE_UNIT_REMOVED", "UNIT_NAME_UPDATE" }) do
-		ns.RegisterEvent(event, paintFacesSoon)
+	ns.RegisterEvent("PLAYER_TARGET_CHANGED", paintFacesSoon)
+	-- A player's nameplate or name changes nothing the rows show (closeUnits
+	-- passes players over); a crowded town sends one for every player walking
+	-- by. A unit the client keeps secret repaints.
+	local function unitChanged(_, unit)
+		if type(unit) == "string" and UnitIsPlayer then
+			local player = UnitIsPlayer(unit)
+			if not ns.Compat.IsSecret(player) and player then return end
+		end
+		paintFacesSoon()
+	end
+	for _, event in ipairs({ "NAME_PLATE_UNIT_ADDED", "NAME_PLATE_UNIT_REMOVED", "UNIT_NAME_UPDATE" }) do
+		ns.RegisterEvent(event, unitChanged)
 	end
 	-- A mob that dies stays the target (or keeps its nameplate a moment), and no
 	-- event above says so; its health does. Only for a unit that makes a row close,
 	-- and only once it reads dead: a living one's health changes every frame of a
 	-- fight and changes nothing the rows show (an unreadable answer repaints).
-	ns.RegisterEvent("UNIT_HEALTH", function(_, unit)
+	local function healthChanged(_, unit)
 		unit = ns.Compat.Readable(unit)
 		if not unit then return end
 		for i = 1, #TL.rows do
@@ -2822,7 +2834,27 @@ do
 				return paintFacesSoon()
 			end
 		end
-	end)
+	end
+	-- Heard only while a row has a close unit (paintRowFace, after each paint of
+	-- the faces): with none, no unit's health repaints anything, and a crowded
+	-- town's every unit sends its own.
+	local hearing = false
+	function TL.hearHealth()
+		local any = false
+		for i = 1, #TL.rows do
+			if TL.rows[i].closeUnit then
+				any = true
+				break
+			end
+		end
+		if any == hearing then return end
+		hearing = any
+		if any then
+			ns.RegisterEvent("UNIT_HEALTH", healthChanged)
+		else
+			ns.UnregisterEvent("UNIT_HEALTH", healthChanged)
+		end
+	end
 
 	-- A goal's have/need count ("3/8"), or nil.
 	local function countText(info)
