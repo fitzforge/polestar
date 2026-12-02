@@ -708,7 +708,9 @@ How each surface hides:
   opening the game menu.
 - Not under the layer: the secure buttons (the quest item, target, step,
   Hearthstone, bag, travel, rare and name-target buttons; a protected child would
-  make the layer protected in a fight): each follows `GuideShown()` or
+  make the layer protected in a fight): each follows `GuideShown()` (the
+  action set through `QoL.Buttons.Shown`, which with
+  `qol.hideButtonsWithGuide` off keeps it while only the window is hidden) or
   `ArrowHidden()` and changes out of combat, as before, so in a fight the
   rest goes at once and they go when it ends (back the same way). The arrow
   (`Nav/Arrow.lua`, `shouldShow`: `not ArrowHidden()`), which "Keep the arrow
@@ -1921,7 +1923,8 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   reserved for Polestar): Guides' `Own.trainZones` lists a community pack's or an imported guide's `train class` goals
   in `Guides.AnyTrainer` as their steps come in, since those can't know the player's race, and they go to the nearest
   trainer. The goal keeps its zone as written (a shared string carries it, #1364). It re-picks on step start, zone change and landing, never per
-  frame. The goal view then carries the chosen `npc`, `npcName`, `map`, `x`, `y`,
+  frame. In a tab behind the one shown, a goal (a gathering area's aside) is ranked by distance alone, without the
+  route plans; once that tab is the one shown it is ranked again in full. The goal view then carries the chosen `npc`, `npcName`, `map`, `x`, `y`,
   `f`, plus `alternatives = n`; `Polestar.Engine.CycleCandidate(stepIndex, goalIndex)`
   moves to the next-best one. Profession `train` goals are done when the
   profession's max rank reaches that rank's cap (75/150/225/300), so a trainer
@@ -3092,7 +3095,10 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   for 0 to -4, 2.0 below that, 2.5 for grey, scaled by `min(1, spawns / 8)`
   (missing `rate` = 1, missing `spawns` = 8): mobs at or below the player
   farm faster, then the denser camps and better rates, then the nearer. The
-  pick is made again on zone changes and level-ups (`Own.onContextEvent`). A
+  pick is made again on zone changes and level-ups (`Own.onContextEvent`); a
+  subzone or indoor change on the same map within 50 yd of where the last one
+  re-picked does not (a doorway's events, #5019), though the step is still
+  evaluated on it. A
   goal with a usable spot always has a target; the view carries the chosen
   spot's `map`, `x`, `y`, `f`, `npcName`, `lvl` and `alternatives`, and, for
   an open goal with items still missing, `farm` (`Own.farmView`): `kills`
@@ -3593,15 +3599,20 @@ and both of its values start on `"ask"`.
   whole); `GUIDE_END` fires after the evaluation and the guide-end window
   (`UI/GuideEnd.lua`, frame `PolestarGuideEnd`) says "You've completed
   <guide>" or "You've reached the end of <guide>" with the open steps left,
-  and names the next guide; it is a summary, its one button (Close, or Back
-  to step N) keeps the guide. For `GUIDE_STEPS_LEFT` the same window says
+  and names the next guide, with where the character stands against its
+  levels under it (`GE.Standing`: "Level 40.9: right on time" from a level
+  under its start through its top level, "N levels ahead" past that, "N
+  levels behind: …" further under); its footer offers Start <next guide>
+  (`StartNext`, #4836) as the main action when there is one, beside Close (or
+  Back to step N), which keeps the guide; a route choice or the route's end
+  keeps the one button. For `GUIDE_STEPS_LEFT` the same window says
   "2 steps left in <guide>" and what follows once they are done or skipped
   (the next guide, a route choice, or the guide's end), with Back to step N
-  (the guide's tab at its live step), no next guide shown, no quest lists
-  and no chime; it closes once the live step moves on. The guide window owns
-  the next guide's button: while steps are open its banner offers the next
-  guide (`GF.EndOffer`) until dismissed, and a finished guide's completed
-  state offers it.
+  (the guide's tab at its live step), no next guide shown or started, no
+  quest lists and no chime; it closes once the live step moves on. The guide
+  window offers the next guide too, for a player who closed this one: while
+  steps are open its banner (`GF.EndOffer`) until dismissed, and a finished
+  guide's completed state.
 - **Continue:** the hand-off at completion as under "At completion", and
   `GUIDE_CONTINUED(fromId, toId, carried)`: the guide window's banner reads
   "Durotar complete — continuing with The Barrens" for 20 seconds (chat while
@@ -5750,7 +5761,9 @@ A new goal (more than 1 yd away from the searched one) cancels the search
 in flight and drops the path; more than 25 yd off the path asks again, unless
 the aim is in sight as above (at
 most every 2 s, every 10 s while more than 2,000 yd of the walk are left:
-each ask searches the whole walk; the old path kept meanwhile); a failed search (`nodata`,
+each ask searches the whole walk; the old path kept meanwhile; walking on away from the goal, each stray
+that finds the player farther along the walk than its start doubles the wait, up to 10 s, and turning back 5 yd
+along it, or a new goal, brings back the 2 s, #4873); a failed search (`nodata`,
 `outside`, `offmesh`, `unreachable`, `no safe walking route`, `error`, `Path.Available(map)` false,
 or `Find` raising) is asked again after 15 s once the player stands 5 yd (the router's arrival distance) from
 where it was asked; a `no safe walking route` that no policy gave (no `blockedReason`: the router's departure
@@ -6317,7 +6330,10 @@ Hearthstone coming off cooldown, binding, the flight map opening, a flight
 path learned (`UI_INFO_MESSAGE` `ERR_NEWTAXIPATH`: the flight master within
 60 yd is marked known), and, with crossing data, on arriving at a crossing or
 chain waypoint and on moving more than 50 yd from where a plan at least 30 s
-old was made (checked at most once a second). A plan made again for a zone or
+old was made (checked at most once a second). A subzone or indoor change on
+the map the plan was made on, within 50 yd of where it was made, plans nothing
+(`Travel.SameSpot`: a doorway or a building's stairs send both events with each
+step in or out, #5019). A plan made again for a zone or
 subzone change or for walking on keeps the live route while its current leg is
 a walk the player follows (not a crossing's own walk; within 25 yd of the
 arrow's path to it and 50 yd or more from its end) unless the fresh plan goes
@@ -6584,9 +6600,10 @@ targets are server-side, so their landings come from players' recordings,
 #1674; 5 s each) are one-way links a -> b for the planner. A portal may be
 for one faction (`faction`, 1 Alliance, 2 Horde) and one race (`race`, as
 UnitRace names it): Dalaran's Skyborne Portal to Stormwind, which sets a
-player down in the Wizard's Sanctum's chamber, and the one in the chamber
-back (#4382; 6.5 s, the click and the loading screen), are for High Order
-Skyborne only, the one race recorded using them.
+player down in the Wizard's Sanctum's chamber (#4382; 6.5 s, the click and
+the loading screen), is for High Order Skyborne only, the one race recorded
+using it. The chamber's Skyborne Portal to Dalaran is left out: no one is
+recorded using it, and a player sent there found none (#4933).
 
 `travel build` makes this data (`tools/lib/travel/timetable.js`, after
 Shortest Path Forever's generators). Boats and zeppelins: the CMaNGOS
@@ -6965,11 +6982,38 @@ whether an end lies indoors, from the `FLAG.INDOOR` surfaces of the grid at
 `data/local/nav4`, the capitals apart as the packer's indoor city class);
 `compare.js` judges a candidate folder against `--baseline` (a folder, or
 an earlier `--out` report, its indoor yards measured again) on the acceptance
-checks A1-A8. A5 holds the building routes (Stormwind's streets, a line
+checks A1-A8, A10 and A11. A5 holds the building routes (Stormwind's streets, a line
 through Goldshire's inn) and every route found with both ends outdoors to no
 indoor yards; like A4's climbs, each route with some is listed beside the
 baseline's yards, and the baseline's own, for a person to judge the only-way
 ones (a tunnel 0.2.4 walks too).
+
+**Lines through walls, and the floor while walking (#4953).** The route line
+and the arrow draw straight segments between the router's kept points, which
+are straightened over 4.17 yd cells; at the grid's own 2.08 yd such a segment
+can clip a door frame, a corner or a stair edge. `nav eval --walls`
+(`walls.js`) cuts every drawn segment into 2 yd samples, each on its column's
+surface nearest the line (one step from the previous sample's), and counts
+the segments where two consecutive samples stand on surfaces the grid does
+not join within 2 x their distance + 2 yd: through a wall, or onto another
+floor with no stair, door, lift or fall (`drawnWalls`; `modelWalls` where a
+side is a building, cave or city surface). Every place the line passes
+between indoor and outdoor ground is checked the same way 4 yd either side
+(`doorMisses`: in or out through a wall, not an opening). A10 and A11 hold a
+candidate to no more of either than its baseline on the routes found in
+both. `pathing.json` is 0.4.5's corpus for them: slopes and long walks from
+players' reports, walks between NPCs on different floors of inns, keeps,
+towers and cities (in, out, up and down; ends at the NPCs' spawns), and walks
+from where players stood when they reported a line through a wall or past an
+entrance. Its `walk` routes are walked in the addon too
+(`nav-e2e.rs`'s floorwalk test): the player steps along the engine's line
+every 2 yd with no height from the game, as on Forever, and each step's
+floor from `Walk.Floor` is held to the floor walked on (within 4 yd, RISE);
+the test fails when a walk has fewer steps on the right floor, more on a
+wrong one, or no longer arrives than `floorwalk-known.json` records.
+`floorwalk.js` judges the steps it writes (`POLESTAR_FLOORWALK_OUT`), the
+arrow's legs too (player to aim, as a drawn segment). `judge-pr.sh` runs
+both on a pull request against today's maps.
 
 **Licence.** The folder is GPL-3.0-or-later with his copyright (`LICENSE`,
 `CREDITS.md`). It is code and data of a GPL program, not reference data:
@@ -8125,7 +8169,7 @@ the mark stands in for the hidden button: it joins the mode (`QuickBind.Add`
 with `command = "CLICK PolestarTargetButton:LeftButton"`), so hovering it
 binds the button's key; with no names it shows dimmed with the binding's name
 on its `Label` until the window closes. Hiding Polestar hides the rows and the
-mark with the button (`ns.GuideShown`): the mark at once, the rows out of
+mark with the button (`Buttons.Shown`): the mark at once, the rows out of
 combat. A row's model takes the id the list holds for its name (the arrow's
 goal's, when two goals share the name). The button joins only with
 `qol.targetSimple`. The rows do not join: their clicks are not bindings. A
