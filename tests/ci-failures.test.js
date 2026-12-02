@@ -129,3 +129,39 @@ test('ci-tests.sh: a failure the baseline has not run is run again in the base c
 	assert.equal(r.status, 0, r.stdout + r.stderr);
 	assert.match(r.stdout, /1 failure\(s\) next has too/);
 });
+
+test('ci-tests.sh CI_TEST_SHARD: the parts run every file exactly once, and a part\'s rerun in the base runs its whole list', () => {
+	const tmp = tmpdir('ci-tests-shard-');
+	const checkout = (dir, files) => {
+		fs.mkdirSync(path.join(dir, 'tests', 'sub'), { recursive: true });
+		for (const [file, ok] of files) fs.writeFileSync(path.join(dir, 'tests', file), `require('node:test').test(${JSON.stringify(file)}, () => { ${ok ? '' : "throw new Error('no');"} });\n`);
+		return dir;
+	};
+	const head = (files) => {
+		const dir = checkout(fs.mkdtempSync(path.join(tmp, 'head-')), files);
+		fs.mkdirSync(path.join(dir, 'tools'));
+		for (const f of ['ci-tests.sh', 'ci-failures.js']) fs.copyFileSync(path.join(ROOT, 'tools', f), path.join(dir, 'tools', f));
+		return dir;
+	};
+	const env = { ...process.env, RUNNER_TEMP: tmp };
+	for (const k of ['NODE_TEST_CONTEXT', 'GITHUB_ACTIONS', 'CI_UNSEEN_OK', 'CI_BASE', 'CI_TEST_SHARD']) delete env[k];
+	const names = ['a.test.js', 'b.test.js', 'c.test.js', 'd.test.js', 'e.test.js', 'sub/f.test.js', 'sub/g.test.js'];
+	const all = head(names.map((n) => [n, true]));
+	const ran = (out) => [...out.matchAll(/✔ (\S+\.test\.js)/g)].map((m) => m[1]);
+	const parts = [1, 2, 3, 4].map((i) => {
+		const r = spawnSync('bash', ['tools/ci-tests.sh', '', 'tests/**/*.test.js'], { cwd: all, env: { ...env, CI_TEST_SHARD: `${i}/4` }, encoding: 'utf8' });
+		assert.equal(r.status, 0, r.stdout + r.stderr);
+		return ran(r.stdout);
+	});
+	for (const p of parts) assert.ok(p.length > 0, JSON.stringify(parts));
+	assert.deepEqual(parts.flat().sort(), [...names].sort(), 'every file once across the parts');
+	const whole = spawnSync('bash', ['tools/ci-tests.sh', '', 'tests/**/*.test.js'], { cwd: all, env, encoding: 'utf8' });
+	assert.deepEqual(ran(whole.stdout).sort(), parts.flat().sort(), 'the parts together are the unsharded run');
+	// The second of two parts holds b.test.js, failing on this data; next fails it too, though the baseline predates it.
+	const base = checkout(path.join(tmp, 'base'), [['a.test.js', true], ['b.test.js', false]]);
+	const baseline = path.join(tmp, 'baseline.jsonl');
+	fs.writeFileSync(baseline, `${JSON.stringify({ file: 'tests/a.test.js', name: 'a.test.js', ok: true })}\n`);
+	const r = spawnSync('bash', ['tools/ci-tests.sh', baseline, 'tests/*.test.js'], { cwd: head([['a.test.js', true], ['b.test.js', false]]), env: { ...env, CI_BASE: base, CI_TEST_SHARD: '2/2' }, encoding: 'utf8' });
+	assert.equal(r.status, 0, r.stdout + r.stderr);
+	assert.match(r.stdout, /1 failure\(s\) next has too/);
+});
