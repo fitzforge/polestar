@@ -145,6 +145,7 @@ const ALLOWED: &[(&str, usize, &str)] = &[
 	("Polestar/Nav/Journey.lua", 8, "the map's canvas click handler and /way, neither with the gamepad interface, and the same handler on the maps MapCanvas.Add hands over; wayTaken only reads"),
 	("Polestar/Nav/Nearby.lua", 3, "the tracking menus, not with the gamepad interface"),
 	("Polestar/Maps/Services.lua", 3, "the service tracking menus, not with the gamepad interface"),
+	("Polestar/Maps/WorldMap.lua", 1, "Show on map opens the guide point through Compat.OpenWorldMap, never with the gamepad interface"),
 	("Polestar/UI/QuestLinks.lua", 5, "the quest menus and quest details button, not with the gamepad interface"),
 	("Polestar/UI/GuideFrameMenu.lua", 2, "the quest log menu's pin entry, not with the gamepad interface"),
 	("Polestar/UI/GuideFrameBanner.lua", 3, "the question before skipping a grind that leaves you behind (GF.SkipStep, #4948), a popup only without the gamepad interface (with it, chat and a second skip)"),
