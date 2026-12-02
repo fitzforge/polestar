@@ -1146,6 +1146,49 @@ fn empty_states_no_guides_no_guide_open_with_suggestion_guide_complete() {
 	);
 }
 
+// #4836 (a player on CurseForge: "Went to Mount Hyjal for the first time, and the addon told me it was already
+// completed"): the finished guide's page stays up while the player travels on, and arriving in the zone of the
+// guide it offers next turns it into that guide's start, "You're in Westfall" over the card's Start, the finished
+// guide's line under it. Out of that zone again it is "Guide complete"; a zone change that changes neither leaves
+// the page as it is (no redraw).
+#[test]
+fn arriving_in_the_next_guide_s_zone_turns_the_complete_page_into_that_guide_s_start_4836() {
+	let out = run(r#"
+		local zone = 1429
+		Polestar.Compat.GetUnitZone = function(unit) return unit == "player" and zone or nil end
+		Polestar.Engine.StartNext = function(from) uistub.calls[#uistub.calls + 1] = { "StartNext", from } end
+		local renders, render = 0, GF.Render
+		GF.Render = function(...) renders = renders + 1; return render(...) end
+		local function state()
+			local e, pn = GF.parts.empty, GF.PlayNext.card()
+			return { title = e.Title:GetText(), text = (e.Text:GetText():gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")),
+				glyph = e.Glyph:GetTexture():match("([%w-]+)$"), playNext = pn:IsShown() and pn.Start:IsShown() and pn.Title:GetText() or false,
+				renders = renders }
+		end
+		local function go(z) zone = z; stub.fire("ZONE_CHANGED_NEW_AREA"); return state() end
+		uistub.setGuide(uistub.elwynn, 3)
+		uistub.complete()
+		renders = 0
+		local r = { done = state(), elsewhere = go(1426), arrived = go(1436), within = go(1436) }
+		GF.PlayNext.card().Start:Click()
+		r.start = lastCall("StartNext") or false
+		r.left = go(1429)
+		emit(r)"#)
+	.remove(0);
+	assert_eq!(out["done"]["title"], "Guide complete", "{out}");
+	assert_eq!(out["done"]["glyph"], "check", "{out}");
+	assert_eq!(out["elsewhere"], out["done"], "another zone: the page as it was, not drawn again: {out}");
+	let arrived = &out["arrived"];
+	assert_eq!(arrived["title"], "You're in Westfall", "{out}");
+	assert_eq!(arrived["text"], "Elwynn Forest (1–13) is done.", "the finished guide's line stays under it: {out}");
+	assert_eq!(arrived["glyph"], "icon-goto", "{out}");
+	assert!(is_match(text(&arrived["playNext"]), r"^Westfall"), "the card with its Start: {out}");
+	assert_eq!(arrived["renders"], 1, "drawn once on arrival: {out}");
+	assert_eq!(out["within"]["renders"], 1, "a zone change inside it: not drawn again: {out}");
+	assert_eq!(out["start"], json!(["StartNext", "forever/alliance/human/01-elwynn-forest"]), "{out}");
+	assert_eq!(out["left"]["title"], "Guide complete", "out of the zone: the complete page again: {out}");
+}
+
 #[test]
 fn tab_strip_one_tab_per_open_guide_select_close_move_and_opens_the_picker_for_a_new_tab() {
 	let out = run(r#"
