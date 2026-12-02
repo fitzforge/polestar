@@ -150,10 +150,6 @@ local function ranksOf(list)
 	return r
 end
 
-local function craftName(goal)
-	return goal.item and itemName(goal.item, goal.itemName) or goal.spellName or ""
-end
-
 -- The colour a recipe is at skill k: "orange" | "yellow" | "green" | "grey"; green from (yellow + grey) / 2.
 function KC.Colour(goal, k)
 	local y, grey = goal.yellow, goal.grey
@@ -708,7 +704,8 @@ M.stretch = function(view, kind)
 	if type(rec) == "table" and type(rec.n) == "number" then made = rec.n end
 	local gv = view.goals and view.goals[st.g]
 	local covers = coverTypes(view, {}, { st.g }, true)
-	return { item = goal.item, recipe = goal.spell, name = craftName(goal), quality = goal.item and quality(goal.item), colour = colour,
+	local name = goal.item and itemName(goal.item, goal.itemName) or (gv and gv.subject) or goal.spellName or ""
+	return { item = goal.item, recipe = goal.spell, name = name, quality = goal.item and quality(goal.item), colour = colour,
 		yellow = goal.yellow, green = green, grey = goal.grey, made = made, left = left, moveOn = goal.untilSkill, rank = rank,
 		learned = learned, spell = KC.SkillName(own.b.line), step = st.s, goalIndex = st.g, done = gv and gv.status == "done" or false,
 		covers = covers }
