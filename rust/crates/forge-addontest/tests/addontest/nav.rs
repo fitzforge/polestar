@@ -2958,6 +2958,28 @@ fn a_step_aheads_number_draws_over_the_arrows_target_at_the_same_place_4127() {
 	assert!(num(&l["nav.upcoming"]) > num(&l["nav.target"]), "minimap: the number's frame level is over the target's: {out}");
 }
 
+// #2993 (imp): the arrow's target at the place of a travel route's stop (the flight master by the target) showed two pin
+// glyphs on one medallion. Every world-map pin was at one frame level, so which glyph and medallion won where two pins
+// met was the game's to say. A frame level a priority now, as the minimap's: the pin of a higher priority is a level
+// over every lower one, pins of one priority share a level.
+#[test]
+fn world_map_pins_stack_a_frame_level_a_priority_so_the_target_covers_the_route_stop_2993() {
+	let out = run(r#"
+		local m, x, y = nav.mapPoint(40, 0)
+		local at = function(priority) return { map = m, x = x, y = y, icon = "map:stop", priority = priority } end
+		Pins.SetLayer("test.stop", { at(50) }, { world = true })
+		Pins.SetLayer("test.other", { at(50) }, { world = true })
+		N.SetTarget(m, x, y, "Kobolds")
+		stub.advance(0.1)
+		nav.showWorldMap(m)
+		local level = {}
+		for _, f in ipairs(Pins.GetWorldFrames()) do level[f.data.layer.name] = f:GetFrameLevel() end
+		emit(level)"#);
+	assert!(out["test.stop"].is_number() && out["nav.target"].is_number(), "both on the world map: {out}");
+	assert!(num(&out["nav.target"]) > num(&out["test.stop"]), "the target's frame is over the route stop's: {out}");
+	assert_eq!(out["test.stop"], out["test.other"], "pins of one priority share a level: {out}");
+}
+
 // #3631 (imp): While you're here handed in step 90's quest while the guide was at step 86, and step 90's numbered
 // pin stayed on the map: the layer was redrawn only when the guide's own step changed. A quest-log event redraws it
 // (debounced); with the pins off nothing is asked.
