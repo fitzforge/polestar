@@ -374,6 +374,12 @@ local BUILTIN = {
 					search = "repair, durability, broken, worn, gear, threshold",
 					disabled = function() return not (ns.Get("behavior.whileHere") and ns.Get("behavior.whileHereVendors")) end },
 			} },
+		-- 0.4.5's items for your other guides (Engine Own.hereTab, #4942): on by default. Last, the right half beside
+		-- the sell and repair reminders, whose two sliders open under them.
+		{ kind = "toggle", key = "behavior.whileHereOtherTabs", label = L["Items for your other guides"], new = "0.4.5",
+			help = L["Also an item another open guide tab asks for on its current step (a Cooking guide's meat, a quest's item), when creatures near you drop it. What you loot counts there."],
+			search = "other tabs, other guides, background tab, items for other guides, cooking meat, cook what I kill, profession materials, drops, loot, collect, meat, along the way",
+			disabled = function() return not ns.Get("behavior.whileHere") end },
 	} },
 	-- Pause (Core/Init.lua, Core/Pause.lua): per character, like hiding; its extras are
 	-- account settings. A section of its own, so its rows stay together.

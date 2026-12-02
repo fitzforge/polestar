@@ -1159,6 +1159,9 @@ L["South %s"] = "남쪽 %s"
 L["Southwest %s"] = "남서쪽 %s"
 L["West %s"] = "서쪽 %s"
 L["Northwest %s"] = "북서쪽 %s"
+L["%s: %s %d/%d"] = "%s: %s %d/%d"
+L["%s drops it"] = "%s에게서 획득"
+L["Your %s guide asks for it: what you loot counts there."] = "%s 가이드에 필요한 아이템입니다: 획득한 만큼 그 가이드에 반영됩니다."
 L["Back into"] = "재입장"
 
 -- Core/Automation.lua
@@ -3709,6 +3712,8 @@ L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one,
 -- L["Also a dungeon's quest, or the first quest of its chain, when you walk by its giver: for a dungeon up to 10 levels ahead, while your quest log has 5 free slots. Taken now, it is in your log when you get there."] = ""
 -- L["Hide the pins with the guide"] = ""
 -- L["When the guide window is hidden, hide the guide's pins and route lines on the world map and the minimap too."] = ""
+L["Items for your other guides"] = "다른 가이드용 아이템"
+L["Also an item another open guide tab asks for on its current step (a Cooking guide's meat, a quest's item), when creatures near you drop it. What you loot counts there."] = "열려 있는 다른 가이드 탭의 현재 단계에 필요한 아이템(요리 가이드의 고기, 퀘스트 아이템)을 근처의 생물이 떨어뜨리면 함께 알려 줍니다. 획득한 만큼 그 가이드에 반영됩니다."
 -- L["A pause outside a dungeon lasts"] = ""
 -- L["How long a pause waits for you to go into a dungeon before Polestar resumes by itself. Inside, it lasts until you are back out alive. With \"Until I resume it\", only you end it."] = ""
 -- L["Until I resume it"] = ""
