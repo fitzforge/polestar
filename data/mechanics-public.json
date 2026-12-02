@@ -1013,6 +1013,12 @@
 			"note": "Fire Plume Forged (5802, the Horde's Scholomance key): as 5801. Source: the game's quest text ('Take the Skeleton Key Mold and 2 Thorium Bars to the top of Fire Plume Ridge in Un'Goro Crater. Use the Skeleton Key Mold by the lava lake'); the server data has the mold's use at the lava lake (objects 4004, 177306)."
 		},
 		"5097": {
+			"kinds": [
+				{ "kind": "use-item-on-mob", "confidence": "high" }
+			],
+			"params": [
+				{ "kind": "use-item-on-mob", "item": 12815, "npcs": [10902, 10903, 10904, 10905] }
+			],
 			"steps": [
 				{
 					"n": 1,
@@ -1022,9 +1028,15 @@
 					"confidence": "high"
 				}
 			],
-			"note": "All Along the Watchtowers (5097, the Alliance's Scholomance key): its four objectives are tower markers marked with the Beacon Torch (12815). Source: the game's quest text ('Using the Beacon Torch, mark each tower in Andorhal; you will need to stand in the doorway of the tower'); the server data has the torch's use at the four towers."
+			"note": "All Along the Watchtowers (5097, the Alliance's Scholomance key): its four objectives are tower markers marked with the Beacon Torch (12815). Source: the game's quest text ('Using the Beacon Torch, mark each tower in Andorhal; you will need to stand in the doorway of the tower'); the server data has the torch's use at the four towers. The game stores each mark as a kill credit of the tower's marker (Andorhal Tower One to Four, 10902-10905), so Lookup's Key to Scholomance and Scholomance pick-up guides said \"Kill Andorhal Tower One\" (#4346, Aireil; #4896); the use-item-on-mob kind and its params make each line a use of the torch at that tower, as the maintainer confirmed on #4346."
 		},
 		"5098": {
+			"kinds": [
+				{ "kind": "use-item-on-mob", "confidence": "high" }
+			],
+			"params": [
+				{ "kind": "use-item-on-mob", "item": 12815, "npcs": [10902, 10903, 10904, 10905] }
+			],
 			"steps": [
 				{
 					"n": 1,
@@ -1034,7 +1046,7 @@
 					"confidence": "high"
 				}
 			],
-			"note": "All Along the Watchtowers (5098, the Horde's Scholomance key): as 5097. Source: the game's quest text ('Using the Beacon Torch, mark each tower in Andorhal; you will need to stand in the doorway of the tower'); the server data has the torch's use at the four towers."
+			"note": "All Along the Watchtowers (5098, the Horde's Scholomance key): as 5097. Source: the game's quest text ('Using the Beacon Torch, mark each tower in Andorhal; you will need to stand in the doorway of the tower'); the server data has the torch's use at the four towers. Its kind and params are 5097's: each tower's kill credit is a use of the torch there (#4346)."
 		},
 		"4241": {
 			"steps": [
@@ -1141,6 +1153,137 @@
 				{ "n": 2, "action": "talk", "target": { "type": "npc", "id": 4700 }, "fact": "Walk the tamed kodo back to Smeed's camp and talk to it there: that counts it. Five kodos, one at a time.", "place": { "map": 1443, "x": 60.6, "y": 61.6, "f": "l" }, "confidence": "high" }
 			],
 			"note": "Kodo Roundup (5561): the five kodos are tamed with the Kodo Kombobulator (13892, given with the quest) and each counts once talked to at Smeed Scrabblescrew's camp; the game stores the objective as a kill credit (Aged, Dying or Ancient Kodo), so Lookup's quest guide said \"Kill Aged Kodo\" (#4188). Source: players' in-game recordings to 2026-11-10: 8 people ran it and the line ticked as they talked to a tamed Aged (13 times), Dying (19) or Ancient Kodo (9), never on a kill (correction 5561, #1614)."
+		},
+		"95198": {
+			"steps": [
+				{
+					"n": 1,
+					"action": "use-item",
+					"item": {
+						"id": 269000
+					},
+					"fact": "Use the SI:7 Disguise Kit before you go up to the Theramore Mage Tower.",
+					"confidence": "medium"
+				},
+				{
+					"n": 2,
+					"action": "talk",
+					"fact": "In disguise, talk to the Theramore Guard at the tower's door to take his place and listen in on Jaina and her inner circle.",
+					"place": {
+						"map": 1445,
+						"x": 66.3,
+						"y": 49,
+						"f": "e"
+					},
+					"confidence": "medium"
+				}
+			],
+			"note": "The Return of the King? (95198, Sully McCleary in Theramore, the Alliance's Alcaz Prison chain): the eavesdropping is done in the SI:7 Disguise Kit (269000), relieving the guard at the Theramore Mage Tower. Lookup's pick-up guide only showed the objective's line and place, with no word on the kit or the guard (#4455). Source: the quest's own text (\"Use the SI:7 Disguise Kit to eavesdrop on Jaina and her inner circle at the Theramore Mage Tower\"); the in-game report #4455 (imp, 0.4.3.1: the Theramore Guard is relieved in the disguise); players' in-game recordings to 2026-11-27: 40 people ticked the line 1/1 before handing the quest in to Sully (correction 95198, #3739)."
+		},
+		"654": {
+			"kinds": [
+				{
+					"kind": "crafted",
+					"confidence": "high"
+				}
+			],
+			"params": [
+				{ "kind": "crafted", "item": 9440, "fromItem": 9437, "how": "use item", "spell": 11759 },
+				{ "kind": "crafted", "item": 9441, "fromItem": 9439, "how": "use item", "spell": 11760 },
+				{ "kind": "crafted", "item": 9438, "fromItem": 9442, "how": "use item", "spell": 11761 }
+			],
+			"steps": [
+				{ "n": 1, "action": "kill", "target": { "type": "npc", "id": 5426 }, "fact": "Kill the Blisterpaw hyenas, Glasshide basilisks and scorpids on the dunes south of Gadgetzan: each kind drops its own Untested Sample.", "confidence": "high" },
+				{ "n": 2, "action": "use-item", "item": { "id": 9439 }, "fact": "Use each Untested Hyena Sample: it becomes an Acceptable Hyena Sample (objective 2) or is lost.", "confidence": "high" },
+				{ "n": 3, "action": "use-item", "item": { "id": 9437 }, "fact": "Use each Untested Basilisk Sample: it becomes an Acceptable Basilisk Sample (objective 1) or is lost.", "confidence": "high" },
+				{ "n": 4, "action": "use-item", "item": { "id": 9442 }, "fact": "Use each Untested Scorpid Sample: it becomes an Acceptable Scorpid Sample (objective 3) or is lost.", "confidence": "high" }
+			],
+			"note": "Tanaris Field Sampling (654): nothing drops the acceptable samples it counts; each is made by using an Untested Sample (9437, 9439, 9442), whose use spell (11759, 11760, 11761) creates the acceptable one (the client's ItemEffect and SpellEffect tables, 1.60.1.70532), and players' in-game recordings to 2026-11-27 show the three lines ticking on those casts (530 ticks, 527 within 3 seconds of one, 23-24 people per line), with 1,503 casts by 25 people: a sample often fails. The Field Testing Kit (8523) the quest hands over is never used itself."
+		},
+		"7067": {
+			"steps": [
+				{ "n": 2, "action": "kill", "target": { "type": "npc", "id": 13718 }, "item": { "id": 17757 }, "fact": "Kill the Nameless Prophet in Maraudon's outer caves first, for the Amulet of Spirits: it drops only while you have the quest.", "place": { "map": 1443, "x": 28.1, "y": 63, "f": "e" }, "confidence": "high" },
+				{ "n": 3, "action": "use-item", "item": { "id": 17757 }, "fact": "Use the amulet on each Khan's spirit: the spirit then fights you and drops its gem. The first, second and third Khans' spirits are in the outer caves; the fourth and fifth Khans, Maraudos and Veng, are inside Maraudon.", "confidence": "high" },
+				{ "n": 5, "action": "use-item", "item": { "id": 17761 }, "fact": "With all five gems and the amulet in your bags, use one of the gems: it joins them into the Amulet of Union.", "confidence": "high" }
+			],
+			"note": "The Pariah's Instructions (7067): the Amulet of Union is made, never dropped, from the five Khans' gems and the Amulet of Spirits (the game's data: spell 21957, Create Amulet of Union, with those six reagents, cast from a gem). Our data has the Amulet of Spirits drop from the Nameless Prophet (13718) in the outer caves, the first three gems from the Khans' spirits there (12240, 12239, 12241) and the fourth and fifth from Maraudos and Veng inside the instance. The pick-up guide listed the gems before the amulet and said nothing on how they are had (a player's report on Discord, 0.4.3.1)."
+		},
+		"7029": {
+			"steps": [
+				{ "n": 1, "action": "use-item", "target": { "type": "object", "id": 178907 }, "item": { "id": 17693 }, "fact": "Use the Coated Cerulean Vial at the orange crystal pool in Maraudon's outer caves, by the orange portal: it becomes the Filled Cerulean Vial.", "place": { "map": 1443, "x": 33.22, "y": 65.67, "f": "e" }, "confidence": "high" },
+				{ "n": 2, "action": "use-item", "item": { "id": 17696 }, "fact": "Inside Maraudon, use the Filled Cerulean Vial by a Vylestem Vine to call up a Noxxious Scion, and kill it: each one heals a vine, eight in all.", "confidence": "high" }
+			],
+			"note": "Vyletongue Corruption (7029, the Horde's; 7041 the Alliance's): the quest's own text (\"Fill the Coated Cerulean Vial at the orange crystal pool in Maraudon. Use the Filled Cerulean Vial on the Vylestem Vines to force the corrupted Noxxious Scion to emerge\"); our data places the Maraudon Orange Crystal Pool (178907) in the outer caves, outside the instance, and the Noxxious Scion (13696) inside it. The pick-up guide's step at the pool said only to collect the Filled Cerulean Vial (a player's report on Discord, 0.4.3.1)."
+		},
+		"7041": {
+			"steps": [
+				{ "n": 1, "action": "use-item", "target": { "type": "object", "id": 178907 }, "item": { "id": 17693 }, "fact": "Use the Coated Cerulean Vial at the orange crystal pool in Maraudon's outer caves, by the orange portal: it becomes the Filled Cerulean Vial.", "place": { "map": 1443, "x": 33.22, "y": 65.67, "f": "e" }, "confidence": "high" },
+				{ "n": 2, "action": "use-item", "item": { "id": 17696 }, "fact": "Inside Maraudon, use the Filled Cerulean Vial by a Vylestem Vine to call up a Noxxious Scion, and kill it: each one heals a vine, eight in all.", "confidence": "high" }
+			],
+			"note": "Vyletongue Corruption (7041, the Alliance's; 7029 the Horde's): as 7029, the same quest text and places."
+		},
+		"2930": {
+			"steps": [
+				{ "n": 1, "action": "loot", "item": { "id": 9279 }, "fact": "The White Punch Card drops from the mobs in Gnomeregan's outer halls, outside the instance.", "confidence": "medium" },
+				{ "n": 2, "action": "use-item", "item": { "id": 9279 }, "fact": "Use it at Matrix Punchograph 3005-A, in the hall outside the instance, for the Yellow Punch Card.", "confidence": "high" },
+				{ "n": 3, "action": "use-item", "item": { "id": 9280 }, "fact": "Inside Gnomeregan, the Yellow card at Punchograph 3005-B gives the Blue one,", "confidence": "high" },
+				{ "n": 4, "action": "use-item", "item": { "id": 9282 }, "fact": "the Blue at 3005-C the Red,", "confidence": "high" },
+				{ "n": 5, "action": "use-item", "item": { "id": 9281 }, "fact": "and the Red at 3005-D, before Mekgineer Thermaplugg, the Prismatic Punch Card.", "confidence": "high" }
+			],
+			"note": "Data Rescue (2930): the Prismatic Punch Card is made in four steps at the Matrix Punchograph terminals 3005-A to 3005-D, each card turning into the next (the quest's own text and the game's data: the cards 9279, 9280, 9282, 9281 and 9316); the first terminal stands in the outer halls, outside the instance, the others inside. Nothing in the guides said so."
+		},
+		"4201": {
+			"steps": [
+				{ "n": 2, "action": "loot", "target": { "type": "npc", "id": 6146 }, "item": { "id": 11405 }, "fact": "The Giant Silver Veins drop from the elite cliff giants on the clifftops of southern Azshara.", "confidence": "high" },
+				{ "n": 3, "action": "use-item", "target": { "type": "object", "id": 165678 }, "item": { "id": 11412 }, "fact": "Use Nagmara's Vial, given with the quest, at the small spring of Golakka Crater on the hill by the Golakka Hot Springs in Un'Goro Crater: it becomes Nagmara's Filled Vial.", "place": { "map": 1449, "x": 31.96, "y": 49.63, "f": "e" }, "confidence": "high" },
+				{ "n": 4, "action": "collect", "item": { "id": 8846 }, "fact": "Gromsblood is an herb: gather it with Herbalism or buy it.", "confidence": "high" },
+				{ "n": 5, "action": "turnin", "target": { "type": "npc", "id": 9500 }, "fact": "Hand everything to Mistress Nagmara, inside Blackrock Depths.", "confidence": "high" }
+			],
+			"note": "The Love Potion (4201): the quest's own text (\"Bring 4 Gromsblood, 10 Giant Silver Veins and Nagmara's Filled Vial to Mistress Nagmara in Blackrock Depths\"); the game's data: Nagmara's Vial (11412) used at Golakka Crater (object 165678) makes Nagmara's Filled Vial (11413); our data has the veins (11405) drop from the cliff giants (6146) of Azshara. The steps for its work out in the world gave only the rows."
+		},
+		"4743": {
+			"steps": [
+				{ "n": 1, "action": "use-item", "item": { "id": 12339 }, "fact": "Open Vaelan's Gift, given with the quest: it holds the Orb of Draconic Energy and the Unforged Seal of Ascension.", "confidence": "high" },
+				{ "n": 2, "action": "kill", "target": { "type": "npc", "id": 10321 }, "fact": "With a group, bring Emberstrife in the Wyrmbog of Dustwallow Marsh down to about a tenth of his health, then stop attacking.", "confidence": "high" },
+				{ "n": 3, "action": "use-item", "item": { "id": 12323 }, "fact": "Put the Unforged Seal on the ground before him,", "confidence": "high" },
+				{ "n": 4, "action": "use-item", "target": { "type": "npc", "id": 10321 }, "item": { "id": 12300 }, "fact": "then use the Orb of Draconic Energy on him to take control, and cast his flame on the seal from the pet bar.", "confidence": "high" },
+				{ "n": 5, "action": "collect", "item": { "id": 12324 }, "fact": "Loot the Forged Seal of Ascension from the ground and take it back to Vaelan inside Lower Blackrock Spire.", "confidence": "high" }
+			],
+			"note": "Seal of Ascension (4743): the quest's own text (\"place the Unforged Seal of Ascension before the great beast ... use the Orb of Draconic Energy on his weakened form ... force the Flames of the Black Dragonflight upon the Unforged Seal\"); the game's data: Vaelan's Gift (12339) holds the Orb (12300) and the Unforged Seal (12323), whose use places an object; the forged seal (12324) is looted from object 175322. The step for its work out in the world gave only the row."
+		},
+		"2926": {
+			"steps": [
+				{ "n": 1, "action": "use-item", "target": { "type": "npc", "id": 6213 }, "item": { "id": 9283 }, "fact": "Use the Empty Leaden Collection Phial Ozzie gives you on a living Irradiated Invader: the troggs stand outside Gnomeregan's door as well as inside. It becomes the Full Leaden Collection Phial.", "confidence": "high" },
+				{ "n": 2, "action": "turnin", "target": { "type": "npc", "id": 1268 }, "fact": "Bring it to Ozzie Togglevolt in Kharanos, who then gives The Only Cure is More Green Glow, done inside.", "confidence": "high" }
+			],
+			"note": "Gnogaine (2926): the game's data (the Empty Leaden Collection Phial, 9283, is used on an Irradiated Invader, 6213, or Pillager, 6329, and becomes the Full Leaden Collection Phial, 9284); our data places Irradiated Invaders outside Gnomeregan's entrance (1426, three spawns) and Ozzie Togglevolt (1268) in Kharanos, who gives and takes Gnogaine and The Only Cure is More Green Glow (2962). The pick-up guide now has it done before the way in, so 2962 is taken in time for the same run."
+		},
+		"4866": {
+			"kinds": [
+				{
+					"kind": "timed",
+					"confidence": "medium"
+				}
+			],
+			"steps": [
+				{
+					"n": 2,
+					"action": "turn-in",
+					"target": { "type": "npc", "id": 9563 },
+					"fact": "Go to Ragged John while the poison is still on you: the line ticks only then, and when the poison ends it webs you in place.",
+					"confidence": "high"
+				}
+			],
+			"note": "Mother's Milk (4866): the quest's own text sends the player, once Mother Smolderweb has poisoned them in Blackrock Spire, back to Ragged John (9563) to be milked; our mechanics notes say the poison must still be on at Ragged John and that it webs the player in place when it ends. So after the run the hand-in guide leads to him first: before, an Alliance player was sent to Kargath and Helendis Riverhorn first."
+		},
+		"5163": {
+			"kinds": [
+				{ "kind": "use-item-on-mob", "confidence": "high" }
+			],
+			"params": [
+				{ "kind": "use-item-on-mob", "item": 12928, "npcs": [10978, 7583, 10977] }
+			],
+			"note": "Are We There, Yeti? (5163): its three objectives are kill credits of Legacki (10978), Sprinkle (7583) and Quixxil (10977), each given by releasing Umi's Mechanical Yeti (12928, the quest's source item; its use is spell 17166, Release Umi's Yeti, in the client's item tables) beside them. Source: players' in-game recordings to 2026-11-27, as in the guide-fixes records for Legacki and Quixxil: every tick of each line came within 3 s of a cast of 17166; the maintainer confirmed on #4408 that Legacki is scared, not killed. Lookup's quest page said \"Kill Legacki\"; the kind and params make each line a use of the yeti."
 		}
 	}
 }

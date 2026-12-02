@@ -170,6 +170,45 @@ fn every_profession_guide_starts_at_the_range_the_skill_is_in_at_0_mid_way_and_n
 	}
 }
 
+// #4938 (Cip1337, 0.4.4.1): Herbalism + Alchemy opened at "Train Expert Herbalism" for a character with Herbalism 88:
+// the steps raising Herbalism sit under Alchemy's sections, and Alchemy past a section passed them as well, so the
+// guide went on to the Expert trainer, who asks 125. A paired guide's steps raising its gathering skill are done by
+// that skill alone: with the crafting skill ahead, the guide starts on the gathering still to do.
+#[test]
+fn a_paired_guide_with_its_crafting_skill_ahead_starts_on_the_gathering_still_to_do_4938() {
+	let dir = forge_addontest::run::addons_dir();
+	for (file, (gl, gn), (cl, cn)) in [
+		("herbalism-alchemy", (182, "Herbalism"), (171, "Alchemy")),
+		("mining-blacksmithing", (186, "Mining"), (164, "Blacksmithing")),
+		("mining-engineering", (186, "Mining"), (202, "Engineering")),
+		("skinning-leatherworking", (393, "Skinning"), (165, "Leatherworking")),
+	] {
+		let v = emitted(&RunAddon {
+			stubs: vec!["stub_world.lua"],
+			before: format!(
+				"local w = stub.world\nw.race, w.faction, w.class, w.className, w.level = \"Orc\", \"Horde\", \"WARRIOR\", \"Warrior\", 45\nw.learnSkill({gl}, \"{gn}\", 88, 150)\nw.learnSkill({cl}, \"{cn}\", 130, 150)"
+			),
+			addons: vec![Addon::files("Polestar", &["Core/Core.xml"]), Addon::dir("Polestar_Guides", dir.join("Polestar_Guides")), Addon::dir("Polestar_Guides_Horde", dir.join("Polestar_Guides_Horde"))],
+			script: format!(
+				r#"
+E = Polestar.Engine
+for id, b in pairs(Polestar.MapFrames.era) do stub.world.addMap(id, b) end
+stub.login(); stub.advance(0.25)
+E.SetGuide("forever/professions/{file}"); stub.advance(1)
+local at = E.GetStepIndex()
+local step = at and E.GetGuide().steps[at]
+local lines = {{}}
+for _, g in ipairs(step and step.goals or {{}}) do lines[#lines + 1] = g.t .. " " .. tostring(g.skillLine) .. " " .. tostring(g.level or g.rank) end
+emit({{ title = step and step.title or false, goals = lines }})"#
+			),
+			..Default::default()
+		})
+		.remove(0);
+		let raising = v["goals"].as_array().unwrap().iter().any(|g| g.as_str().is_some_and(|g| g.starts_with(&format!("skill {gl} "))));
+		assert!(raising, "{file} with {gn} 88 and {cn} 130: the live step raises {gn}: {v}");
+	}
+}
+
 #[test]
 fn resetting_guide_progress_clears_section_demand_memo_2611() {
 	let out = run(r#"

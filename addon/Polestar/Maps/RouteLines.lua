@@ -29,9 +29,12 @@
 -- the facing, the zoom, its size or shape), as the game redraws the minimap
 -- (a slower rate lags the terrain and jitters): Polestar.Pins reports those
 -- frames (Pins.WatchMinimapView) from its own sampling, so the line reads
--- nothing more and sleeps with the pins' driver. A 10 Hz driver (20 Hz for
--- flowing dots, 30 Hz for sparkles) redraws for the route and the animation,
--- and only when something changed since the last draw. No draw allocates.
+-- nothing more and sleeps with the pins' driver. A route, setting or theme
+-- change draws it at once. Its own driver runs only while the line moves on
+-- its own: 20 Hz for flowing dots, 30 Hz for sparkles and the draw-in, from
+-- the view Pins last handed over (no read); a flow tick moves the dots along
+-- the kept layout (Strokes.Flow) and projects nothing. A still line on a
+-- still minimap costs no per-frame work. No draw allocates.
 --
 -- nav.routeLines turns the lines on; nav.worldPins and nav.minimapPins pick
 -- the surfaces, as for Nav's pins, and nav.minimapRoute takes the line (not
@@ -74,8 +77,9 @@
 -- (Maps/RouteSparkle.lua: where each one sits and how it twinkles), on the
 -- same two frames, each from its own pool of star and halo textures. They
 -- move, so both surfaces redraw them about 30 times a second while they
--- show; with OpenMap's stitched world map on, the world map places them
--- through OpenMapAPI.CanvasFromWorldPos, above OpenMap's art. A draw looks
+-- show. With OpenMap's stitched world map on, the world map places every
+-- style (lines, dots, sparkles) through OpenMapAPI.CanvasFromWorldPos, past
+-- the map under the view's centre and above OpenMap's art. A sparkle draw looks
 -- only along the stretches of the route that reach the minimap's face or the
 -- map's canvas (Sparkle.Spans; the route projected on the map once per
 -- route, map or size), so its cost follows the sparkles shown, not the
@@ -519,6 +523,16 @@ end
 -- reapply their appearance even if the theme returned the same RGB values.
 local themeRevision = 0
 
+-- A pooled line's ends, set only when they moved (a flow tick moves the
+-- dots; the strokes around them hold still).
+local function place(region, owner, x1, y1, x2, y2)
+	if x1 ~= region.psRouteX1 or y1 ~= region.psRouteY1 or x2 ~= region.psRouteX2 or y2 ~= region.psRouteY2 then
+		region.psRouteX1, region.psRouteY1, region.psRouteX2, region.psRouteY2 = x1, y1, x2, y2
+		region:SetStartPoint("TOPLEFT", owner, x1, y1)
+		region:SetEndPoint("TOPLEFT", owner, x2, y2)
+	end
+end
+
 -- owner.opacity (nav.worldRouteAlpha, nav.minimapRouteAlpha) fades every
 -- stroke; nav.lineOutline sets how strongly the outline (or the line's soft
 -- shadow) shows under it, none at 0. count: the strokes to show (default:
@@ -550,8 +564,7 @@ local function paint(owner, strokes, count)
 		if thickness > 0 and outlineK > 0 then
 			local k = (soft and SOFT_ALPHA or UNDER_ALPHA) * outlineK
 			strokeLook(outline, under, alpha * (k < 1 and k or 1), thickness, true)
-			outline:SetStartPoint("TOPLEFT", owner, x1 - ux, y1 - uy)
-			outline:SetEndPoint("TOPLEFT", owner, x2 + ux, y2 + uy)
+			place(outline, owner, x1 - ux, y1 - uy, x2 + ux, y2 + uy)
 			if not outline.psRouteVisible then
 				outline:Show()
 				outline.psRouteVisible = true
@@ -562,8 +575,7 @@ local function paint(owner, strokes, count)
 			outline.psRouteVisible = false
 		end
 		strokeLook(line, strokes.color[index], alpha, strokes.width[index], false)
-		line:SetStartPoint("TOPLEFT", owner, x1, y1)
-		line:SetEndPoint("TOPLEFT", owner, x2, y2)
+		place(line, owner, x1, y1, x2, y2)
 		if themeChanged or index > owner.used then line:Show() end
 	end
 	for index = n + 1, owner.used do
@@ -791,22 +803,40 @@ local function openMap()
 	return ok and stitched and O or nil
 end
 
+-- A world point on OpenMap's stitched map (stitched: OpenMap's API, while it
+-- stitches) as fractions of the world map's canvas, or nil; drawn from LO to
+-- HI of them, past the map where the view shows beyond it.
+local stitched
+local STITCHED_LO, STITCHED_HI = -1, 2
+local function stitchedPoint(c, x, y)
+	local ok, u, v = pcall(stitched.CanvasFromWorldPos, c, x, y)
+	if ok and type(u) == "number" and type(v) == "number" then return u, v end
+end
+
+-- The level of a world map frame of the route's (view: its map's view; O:
+-- OpenMap's API while it stitches): under every pin, above OpenMap's art.
+local function pinLevel(view, O)
+	local level = view:Level("PIN_FRAME_LEVEL_QUEST_BLOB")
+	if O and type(O.ArtTopLevel) == "function" then
+		local ok, top = pcall(O.ArtTopLevel)
+		if ok and type(top) == "number" and top + 1 > level then level = top + 1 end
+	end
+	return level
+end
+
 -- What the open map shows as a projector (O: OpenMap's API while it
 -- stitches): project(c, wx, wy) -> canvas fractions u, v or nil; the canvas
 -- units a yard spans near (c, wx, wy); the range of u, v worth drawing in.
 local function projector(O, mapID, c, wx, wy, width, height)
 	if O then
-		local project = function(pc, x, y)
-			local ok, u, v = pcall(O.CanvasFromWorldPos, pc, x, y)
-			if ok and type(u) == "number" and type(v) == "number" then return u, v end
-		end
-		local u1, v1 = project(c, wx, wy)
-		local u2, v2 = project(c, wx + 100, wy)
+		stitched = O
+		local u1, v1 = stitchedPoint(c, wx, wy)
+		local u2, v2 = stitchedPoint(c, wx + 100, wy)
 		if not (u1 and u2) then return nil end
 		local du, dv = (u2 - u1) * width, (v2 - v1) * height
 		local perYard = math.sqrt(du * du + dv * dv) / 100
 		if perYard <= 0 then return nil end
-		return project, perYard, -1, 2
+		return stitchedPoint, perYard, STITCHED_LO, STITCHED_HI
 	end
 	local b = mapID and boundsOf(mapID)
 	if not b then return nil end
@@ -907,12 +937,7 @@ local function drawWorldSparkles(pin)
 		return
 	end
 	pin:SetSize(width, height)
-	local level = view:Level("PIN_FRAME_LEVEL_QUEST_BLOB")
-	local O = P.O
-	if O and type(O.ArtTopLevel) == "function" then
-		local ok, top = pcall(O.ArtTopLevel)
-		if ok and type(top) == "number" and top + 1 > level then level = top + 1 end
-	end
+	local level = pinLevel(view, P.O)
 	if pin:GetFrameLevel() ~= level then pin:SetFrameLevel(level) end
 	local zoom = view.scale and view.scale > 0 and view.scale or 1
 	mapSparkles(pin, runs, runFrom, P, width, height, zoom, (view.alpha or 1) * worldAlpha)
@@ -936,8 +961,14 @@ local function drawWorld(pin)
 		finishSparkles(pin, 0)
 	end
 	local mapID = view.mapID
-	local b = mapID and boundsOf(mapID)
-	if not b then
+	-- On OpenMap's stitched map the world map frame's map is only the zone under
+	-- the view's centre, the zones around it OpenMap's: the route is placed
+	-- through OpenMap and drawn past that map, the whole of it in view (clipped
+	-- to that zone, the rest of a flight showed only once the map under the
+	-- view held it all).
+	local O = view.map == WorldMapFrame and openMap() or nil
+	local b = not O and mapID and boundsOf(mapID)
+	if not (O or b) then
 		worldStrokes.n = 0
 		paint(pin, worldStrokes)
 		paintLabels(pin, nil)
@@ -945,18 +976,29 @@ local function drawWorld(pin)
 	end
 	local width, height = view.width, view.height
 	pin:SetSize(width, height)
+	local level = pinLevel(view, O)
+	if pin:GetFrameLevel() ~= level then pin:SetFrameLevel(level) end
 	local zoom = view.scale
 	local v = mapView
-	v.c, v.left, v.top, v.kx, v.ky = b.c, b.left, b.top, b.kx, b.ky
+	if O then
+		stitched = O
+		v.c, v.project, v.lo, v.hi = nil, stitchedPoint, STITCHED_LO, STITCHED_HI
+	else
+		v.c, v.left, v.top, v.kx, v.ky, v.project = b.c, b.left, b.top, b.kx, b.ky, nil
+	end
 	v.width, v.height, v.small = width, height, isSmall(mapID)
 	pin.opacity = look(v, "world", pin:GetEffectiveScale())
 	-- Polestar's pins keep their size on screen while the canvas zooms under them.
 	local vm, n = v.marks, 0
 	for i = 1, markCount * 4, 4 do
-		if marks[i] == b.c then
-			vm[n * 3 + 1] = (marks[i + 2] - b.left) * b.kx
-			vm[n * 3 + 2] = (marks[i + 1] - b.top) * b.ky
-			vm[n * 3 + 3] = marks[i + 3] / zoom
+		local fx, fy
+		if O then
+			fx, fy = stitchedPoint(marks[i], marks[i + 1], marks[i + 2])
+		elseif marks[i] == b.c then
+			fx, fy = (marks[i + 2] - b.left) * b.kx, (marks[i + 1] - b.top) * b.ky
+		end
+		if fx then
+			vm[n * 3 + 1], vm[n * 3 + 2], vm[n * 3 + 3] = fx, fy, marks[i + 3] / zoom
 			n = n + 1
 		end
 	end
@@ -977,6 +1019,8 @@ end
 -- player has walked on along the current walk.
 local WORLD_INTERVAL, WORLD_MOVED = 0.25, 10
 local function worldTick(pin, elapsed)
+	-- (Under OpenMap's own view the map's canvas doesn't show: its stand-in map's pin draws instead, Nav/MapCanvas.lua.)
+	if pin.view.covered then return end
 	pin.elapsed = (pin.elapsed or 0) + elapsed
 	if sparkling then
 		if pin.elapsed < SPARKLE_INTERVAL then return end
@@ -1146,6 +1190,10 @@ local function trailPhase()
 	return (sparkleClock() * trailPace / dotSpacing) % 1
 end
 
+-- The minimap's view as last read or handed over (Pins.WatchMinimapView
+-- hands over every change): the driver's ticks draw from it and read nothing.
+local seen = { ok = false }
+
 -- given: pc .. square come from Pins' sampling of the view (WatchMinimapView).
 local function drawMinimap(force, given, pc, px, py, radius, facing, square)
 	local C = ns.Compat
@@ -1153,6 +1201,7 @@ local function drawMinimap(force, given, pc, px, py, radius, facing, square)
 		if C and C.GetPlayerWorldPosition then pc, px, py = C.GetPlayerWorldPosition() end
 		radius, facing, square = ns.Pins.MinimapView()
 	end
+	seen.ok, seen.c, seen.x, seen.y, seen.radius, seen.facing, seen.square = pc ~= nil, pc, px, py, radius, facing, square
 	-- An unreadable (secret) position or facing hides the line, with no error (NAV_QA C5).
 	local secret = C and C.IsSecret
 	if secret and (secret(pc) or secret(px) or secret(py) or secret(radius) or secret(facing)) then
@@ -1198,10 +1247,20 @@ local function drawMinimap(force, given, pc, px, py, radius, facing, square)
 	v.width, v.height = width, height
 	mm.opacity = look(v, "minimap", scale)
 	v.goalC, v.goalX, v.goalY, v.goalRadius = not sparkling and goalC or nil, goalX, goalY, MINIMAP_GOAL
-	v.phase = phase
+	-- The flowing dots: their segments kept, so a flow tick only moves them (Strokes.Flow).
+	v.phase, v.record = phase, crawling()
 	v.from, v.fromIndex, v.fromC, v.fromX, v.fromY = live ~= nil and (not sparkling or guesses[1] == paths[1]), live, liveC, liveX, liveY
 	Strokes.Minimap(minimapStrokes, sparkling and guesses or paths, v)
 	paint(mm, minimapStrokes, sparkling and minimapStrokes.n or nil)
+end
+
+-- Whether the minimap's line moves on its own (the sparkles, the draw-in,
+-- the flowing dots): only then does the driver run. Everything else it
+-- shows changes with the minimap's view (WatchMinimapView), the route or a
+-- setting, each of which draws it at once: standing still with a still line
+-- costs no per-frame work.
+local function animating()
+	return sparkling or drawingIn() or crawling()
 end
 
 local function tick(_, elapsed)
@@ -1216,9 +1275,21 @@ local function tick(_, elapsed)
 			progressAt = now
 			sparkleProgress()
 		end
+	elseif not growing and crawling() and last.revision == revision then
+		-- Nothing but the flow changed since the layout (a change to the view, the
+		-- route or a setting lays it out at once): the dots move along it.
+		local phase = trailPhase()
+		if phase == last.phase then return end
+		if Strokes.Flow(minimapStrokes, phase) then
+			last.phase = phase
+			paint(mm, minimapStrokes)
+			return
+		end
 	end
-	drawMinimap(false)
+	drawMinimap(false, seen.ok, seen.c, seen.x, seen.y, seen.radius, seen.facing, seen.square)
 	if growing and mm:IsShown() then paint(mm, minimapStrokes) end
+	-- The draw-in over (or the style changed under it): the driver sleeps.
+	if not animating() then driver:Hide() end
 end
 
 local function ensureMinimap()
@@ -1229,6 +1300,7 @@ local function ensureMinimap()
 	mm:EnableMouse(false)
 	driver = ns.CreateFrameUnder("Frame", nil, mm)
 	driver:SetScript("OnUpdate", ns.Safe(tick))
+	driver:Hide()
 	return true
 end
 
@@ -1254,6 +1326,8 @@ local function refreshMinimap()
 	if not ensureMinimap() then return end
 	mm:Show()
 	drawMinimap(true)
+	elapsedSince = 0
+	driver:SetShown(animating())
 	ns.Pins.WatchMinimapView("routeLines", onMinimapView)
 end
 
@@ -1455,7 +1529,7 @@ ns.OnLogin(function()
 			if not v then return end
 			views[#views + 1] = v
 			refreshView(v)
-		end)
+		end, true)
 	end
 	-- Blizzard_WorldMap may load after login: watch the map when it does,
 	-- as Polestar.Pins does (review P3-8).
