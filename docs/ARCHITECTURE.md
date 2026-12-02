@@ -9535,7 +9535,14 @@ guide in the tab of the dungeon's pick-up guide when that one is finished or
 at its last step (its job ends at the entrance; with six tabs open that tab
 is closed first to make room), else in a new tab. A
 finished pick-up guide's "Guide complete" panel (UI/GuideFrame.lua) offers
-"Hand in the quests" while the dungeon has quests in the log.
+"Hand in the quests" while the dungeon has quests in the log. Its way in (the
+entrance `goto`, `run` = the dungeon's key) is done inside the dungeon however
+the player got in, and while `Dungeons.Run.BackIn(key)` holds (out of the
+dungeon before the run is over: its last encounter boss alive, a quest of its
+page with objectives open, out less than `Run.RESUME`, the instance not reset,
+no other guide opened since) it is live again whatever arrival or latch stood,
+"Back into Shadowfang Keep" with the arrow to the entrance (#4869); the player's
+own tick still counts.
 
 Attunements and keys (`addon/Polestar/Dungeons/Attune.lua`, planner kind
 `attune`, `lookup/attune/<key>:<id>`). A page's `attunement` list (Codex,
@@ -10376,7 +10383,8 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   with a Dungeons page, `Dungeons.Run` notes the bosses that die (ENCOUNTER_END won, by
   `encounter`; UNIT_DIED for a boss without one, listened to only then, never the combat
   log, which Forever closes to addons), keeps them per character for the run (`CharState().dungeonRun`, a new run of
-  Maps' instance tracker starts over) and raises loot reminders for a dead boss's
+  Maps' instance tracker starts over; without its record, one entered more than `Run.RESUME` after the last was
+  left; `left` and `gone` there answer `Run.BackIn`, the pick-up guide's way back in) and raises loot reminders for a dead boss's
   `item` ties to quests still short of the item (`starts` ties: a quest neither done
   nor held), gone at the item's count, after `Run.LOOT_SECONDS` (180) or at the next
   ENCOUNTER_START; `Run.Model()` is the `tracker` model (nil while no quest here is
