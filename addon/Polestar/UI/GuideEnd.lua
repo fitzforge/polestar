@@ -26,7 +26,7 @@
 -- Then "Not part of your route": the quests in the log no guide of the route
 -- takes, works or hands in (RoutePlan.OffRoute, read when the window opens),
 -- six at most, and "Keep or abandon them", which opens their list with an
--- Abandon button each (UI.ShowQuestRoom "offroute"); nothing is abandoned
+-- Abandon button each (UI.ShowQuestRoom "end"); nothing is abandoned
 -- without the game's own confirmation.
 -- The footer holds Close (a finished guide) or Back to step 13 (the guide
 -- stays) and, with a next guide, Start The Barrens on its right, the main
@@ -314,7 +314,7 @@ local function build()
 	F.Off:SetWordWrap(true)
 	F.Off:SetSpacing(3)
 	F.OffLink = W.Link(F, L["Keep or abandon them"], function()
-		if shown then UI.ShowQuestRoom("offroute", shown.id) end
+		if shown then UI.ShowQuestRoom("end", shown.id) end
 	end, { role = "note" })
 	F.OffLink.psTip = L["Each with its Abandon button, which asks in the game's own window first."]
 

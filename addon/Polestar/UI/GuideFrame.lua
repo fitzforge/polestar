@@ -2327,8 +2327,8 @@ GF.Part(function(GF)
 	-- The end card's lines under its text, for the leveling guide `id` that
 	-- ended (Guide complete): "10 quests in your log carry on to later guides"
 	-- (Engine.CarriedQuests) and "2 quests aren't part of your route"
-	-- (RoutePlan.OffRoute), each only with a count, each opening its list
-	-- (UI.ShowQuestRoom "later" / "offroute"). Read when the card is painted,
+	-- (RoutePlan.OffRoute), each only with a count, each opening the one list
+	-- of both (UI.ShowQuestRoom "end", #5156). Read when the card is painted,
 	-- never on a frame tick. The second is off with the quest log notices
 	-- (guideWindow.questLogNotices, #4112). Under them, what the guide's
 	-- quest chains left out (Engine.WhenPassed, #4158): a line per reason,
@@ -2342,15 +2342,15 @@ GF.Part(function(GF)
 		local carried = E and E.CarriedQuests and #E.CarriedQuests(id) or 0
 		local off = GF.On("questLogNotices") and P and P.OffRoute and P.OffRoute(id)
 		local stray = off and #off or 0
-		local function line(link, n, text, mode)
+		local function line(link, n, text)
 			if n == 0 then return end
 			W.SetLinkText(link, text)
-			link.psAction = function() UI.ShowQuestRoom(mode, id) end
+			link.psAction = function() UI.ShowQuestRoom("end", id) end
 			link:Show()
 		end
 		line(empty.Carried, carried, carried == 1 and L["1 quest in your log carries on to a later guide"]
-			or L["%d quests in your log carry on to later guides"]:format(carried), "later")
-		line(empty.Stray, stray, stray == 1 and L["1 quest isn't part of your route"] or L["%d quests aren't part of your route"]:format(stray), "offroute")
+			or L["%d quests in your log carry on to later guides"]:format(carried))
+		line(empty.Stray, stray, stray == 1 and L["1 quest isn't part of your route"] or L["%d quests aren't part of your route"]:format(stray))
 		local reasons, of = {}, {}
 		for _, e in ipairs(E and E.WhenPassed and E.WhenPassed() or {}) do
 			local r = of[e.text]
