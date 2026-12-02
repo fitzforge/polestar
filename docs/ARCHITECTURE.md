@@ -2917,7 +2917,20 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   them. Other open work of the step leads; with none, the arrow leads to the
   quest's giver (`Own.failedAim`: its accept nearest before the step).
   Abandoning it (`Own.wasFailed`) sends the route back to the giver without
-  asking, whatever `behavior.lostQuests` says, with the chat line.
+  asking, whatever `behavior.lostQuests` says, with the chat line. An
+  escort's giver (its accept with `escort`) is led to with the waypoint's
+  `warning`, "Escort: if the NPC is not there, wait for it to respawn", from
+  the failure until the quest is taken again (`Own.escortFailed`).
+- **An escort under way** (#5009, `Own.escortAim`): while the live step's
+  current goal is an escort's work (compiled `escort`, not the accept) and
+  its quest is in the log, the waypoint's label is "Escort <NPC>" (the NPC of
+  the quest's accept, by `Names.Npc`) and it carries `escort`, that NPC's id.
+  It leads to where the walk ends: the quest's event objective in the quest
+  database (`Own.escortEnd`, `QuestDB.GetQuest`'s `event` place), else the
+  goal's own place, else its quest's fallback place (`Own.questPlace`: the
+  escort's start). No via takes it (`Own.viaAim`). Done, the step goes on as
+  before; failed, its goals are lost as above. The arrow's part is under
+  Nav ("Escorts").
 - **Room in the quest log** (`Core/RoutePlan.lua`; nothing is ever
   abandoned for the player). `RoutePlan.Unneeded()` lists the log's quests
   no open route hands in (`GetTurnIn` status `missed`, `skipped`
@@ -4464,6 +4477,19 @@ for Durotar Tigers and Scorpids", two names at most, then "and 2 more", over "Lo
 both wrapped at the arrow's width. A step is named one way wherever it is said: the arrow's and the journey's label
 on the way ("Mine Copper Veins in Red Cloud Mesa", `Own.areaLabel`) and the roam line take the action row's words
 (`KindCraft.GatherAction` / `GatherObject`: the kinds or beasts the step's areas offer the character).
+
+Escorts (#5009): while the target is an escort under way (the Engine's waypoint with `escort`, the escorted NPC's id:
+Engine "An escort under way"), the arrow's label is "Escort Lakota Windsong" after the follow glyph (Media/UI
+`icon-group`, the step's group mark, in the arrow's colour), and the route's leg is the line under it ("Cross the
+bridge to Darkcloud Pinnacle"); the dart points at where the walk ends. The client gives no NPC's position
+(`UnitPosition` answers for the player and the group only), so while the NPC is in sight (`Nav/Escort.lua`,
+`Escort.InSight(npc)`: its nameplate up, or it is the target and visible, the mouseover or a soft target,
+`softinteract` / `softfriend`; nameplates off, the others suffice) the arrow does not point: mode "escort", the
+dial at rest with the follow glyph in the arrival colour, "Escort Lakota Windsong" over "Stay with her" ("him" by
+`UnitSex`, else "Stay close") and the yards left to the end ("850 yd to go"). Unseen for `Escort.LOST` (3) seconds
+it is out of sight; each state holds `Escort.HOLD` (2) seconds at least. The units are looked at every
+`Escort.CHECK` (0.25) seconds at most, only while the target is an escort; the nameplate and mouseover events note
+only the watched NPC (`Escort.Stop` when the target is no escort).
 
 Node spawn markers (`Nav/Nodes.lua`, data `Core/NodeData.lua` from `profession gathering spawns`): while any
 gathering guide's tab is open, active or not, `Engine.TabNodeWants()` gives each tab's current step's wants (its

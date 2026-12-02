@@ -4,7 +4,10 @@
 -- you close in and becomes a pulsing ring on arrival. On another continent
 -- it shows the target's zone instead; where the client gives no player
 -- position (the Deeprun Tram) it says so over the label, or keeps showing the
--- route's ride, until a position returns.
+-- route's ride, until a position returns. During an escort (the target's
+-- `escort`) it says "Escort <NPC>" with the follow glyph, the route's leg
+-- under it, and while the NPC is in sight (Nav/Escort.lua) it stops pointing:
+-- the glyph in the dial, "Stay with her" and the yards left (mode "escort").
 --
 -- Colour comes from Theme through Nav.RGB / Nav.Wash (repainted in OnTheme):
 -- the arrow in "arrow" far away and "arrowNear" up close and on arrival (the
@@ -741,7 +744,7 @@ Nav.arrow = Arrow
 -- State (all scalars: nothing is allocated per frame)
 ---------------------------------------------------------------------------
 
-local mode            -- "travel" | "arrived" | "search" | "far" | "instruction" | "nopos" | "idle" | nil
+local mode            -- "travel" | "arrived" | "search" | "far" | "instruction" | "nopos" | "idle" | "roam" | "escort" | nil
 local accum = 0       -- time since the last world sample
 local curAngle = 0    -- displayed rotation (bearing less facing)
 local goalAngle = 0   -- bearing (or, without a facing, rotation) the turn moves toward
@@ -838,10 +841,34 @@ local function withTargetWarning(text)
 	return text ~= "" and (text .. "\n" .. tw) or tw
 end
 
+-- An escort under way (the target's `escort`, the NPC's id: the Engine's Own.escortAim, #5009) is said with the
+-- follow glyph the step's group mark uses (Media/UI icon-group), in the arrow's colour, before the target's label
+-- ("Escort Lakota Windsong"). Built when the label is set, not per frame.
+local ESCORT_GLYPH = "icon-group"
+local function escortGlyph()
+	local r, g, b = Nav.RGB("arrow")
+	return ("|T%s%s:0:0:0:0:32:32:0:32:0:32:%d:%d:%d|t"):format(UI_MEDIA, ESCORT_GLYPH, floor(r * 255 + 0.5), floor(g * 255 + 0.5), floor(b * 255 + 0.5))
+end
+
+-- The target's label as the arrow says it: an escort's with its glyph.
+local function ownLabel(t)
+	local label = t and t.label or ""
+	if t and t.escort and label ~= "" then return escortGlyph() .. " " .. label end
+	return label
+end
+
 -- The route's label line: the current leg's instruction, and under it the
--- walk's "Hostile town" warning while it is being said.
+-- walk's "Hostile town" warning while it is being said. During an escort the
+-- escort comes first and the leg is the line under it ("Escort Lakota
+-- Windsong" over "Cross the bridge to Darkcloud Pinnacle").
 local function routeLabel(T)
-	local text = withTargetWarning(T.CurrentLabel() or "")
+	local text = T.CurrentLabel() or ""
+	local t = Nav.GetTarget()
+	if t and t.escort then
+		local own = ownLabel(t)
+		text = text ~= "" and own ~= "" and (own .. "\n" .. text) or own .. text
+	end
+	text = withTargetWarning(text)
 	if not warning then return text end
 	return text ~= "" and (text .. "\n" .. warning) or warning
 end
@@ -1014,13 +1041,43 @@ end
 
 local routingPointed = false -- in the "routing" mode, the arrow shown on its straight bearing
 
+-- The dial at rest wearing a glyph (Media/UI `name`): the ring alone (arrived-ring) with the glyph in the core's
+-- place, in the arrival colour; a skin's arrival check, which would stand on the glyph, stays off.
+local function restGlyph(name)
+	ring:SetTexture(MEDIA .. "arrived-ring")
+	legIcon:SetTexture(UI_MEDIA .. name)
+	legIcon:SetSize(DIAL * Arrow.ROAM_GLYPH, DIAL * Arrow.ROAM_GLYPH)
+	legIcon:SetTexCoord(0, 1, 0, 1)
+	legIcon:SetVertexColor(Nav.RGB("arrowNear"))
+	legIcon:SetAlpha(1)
+	legIcon:Show()
+	skinCheck:Hide()
+	D.noCheck = true
+end
+
+-- The modes whose lines say what to do in the label's place (the label hidden, the lines wrapped at the arrow's width).
+local function ownLines(m) return m == "roam" or m == "escort" end
+
+-- The escorted NPC in sight (mode "escort", Nav/Escort.lua): "Stay with her" over the yards left to where the walk
+-- ends, set again only as the whole yards or the NPC's known sex change.
+local escortSex = -1
+local function syncEscort(dist)
+	local yards = dist and floor(dist + 0.5) or nil
+	local E = Nav.escort
+	local sex = E and E.Sex() or nil
+	if yards == lastYards and sex == escortSex then return end
+	lastYards, escortSex = yards, sex
+	local stay = sex == 3 and L["Stay with her"] or sex == 2 and L["Stay with him"] or L["Stay close"]
+	etaText:SetText(yards and (stay .. "\n" .. L["%s to go"]:format(ns.FormatDistance(yards))) or stay)
+end
+
 local function setMode(m)
 	if m == mode then return end
 	mode = m
 	if m == "travel" then D.near = nil end -- repaint after a mode or theme change
 	turnVel = 0 -- a speed from before an arrival or an instruction does not carry into the next walk
-	if roamWide and m ~= "roam" then roamWidth(false) end
-	local travel, done, act, idle = m == "travel", m == "arrived" or m == "arrived-underwater" or m == "search" or m == "roam", m == "instruction", m == "idle"
+	if roamWide and not ownLines(m) then roamWidth(false) end
+	local travel, done, act, idle = m == "travel", m == "arrived" or m == "arrived-underwater" or m == "search" or ownLines(m), m == "instruction", m == "idle"
 	-- Waiting for a walking route, the arrow points straight at what the walk will lead to.
 	local routing = m == "routing"
 	dial:SetShown(travel or done or act or idle or routing)
@@ -1069,18 +1126,21 @@ local function setMode(m)
 			local roam = E and E.AreaRoam and E.AreaRoam()
 			local glyph = Arrow.RoamGlyph(roam and roam.verb)
 			if glyph then
-				ring:SetTexture(MEDIA .. "arrived-ring")
-				legIcon:SetTexture(UI_MEDIA .. glyph)
-				legIcon:SetSize(DIAL * Arrow.ROAM_GLYPH, DIAL * Arrow.ROAM_GLYPH)
-				legIcon:SetTexCoord(0, 1, 0, 1)
-				legIcon:SetVertexColor(Nav.RGB("arrowNear"))
-				legIcon:SetAlpha(1)
-				legIcon:Show()
-				-- A skin's arrival check would stand on the glyph: none at rest in an area.
-				skinCheck:Hide()
-				D.noCheck = true
+				restGlyph(glyph)
 				Arrow.roamT = 0
 			end
+		elseif m == "escort" then
+			-- The escorted NPC in sight (#5009): no direction to give (the client tells no NPC's position), so the
+			-- dial wears the follow glyph and the lines say whom and how far is left (syncEscort).
+			roamWidth(true)
+			dialLayout(D, look, true, true)
+			local t = Nav.GetTarget()
+			distText:SetText(t and t.label or "")
+			etaColor()
+			escortSex = -1
+			syncEscort(nil)
+			etaText:Show()
+			restGlyph(ESCORT_GLYPH)
 		end
 	elseif m == "far" then
 		local r, g, b = Nav.RGB("place")
@@ -1178,14 +1238,14 @@ end
 local function applyLook()
 	readLook(look)
 	dialText(D, look)
-	dialLayout(D, look, mode ~= "travel" or look.distance, mode == "roam")
+	dialLayout(D, look, mode ~= "travel" or look.distance, ownLines(mode))
 	grabArea(grabOnDial)
 	etaColor()
 	if mode == "travel" then
 		showArrow(true)
 		tint(tintR, tintG, tintB)
 		travelDistColor()
-	elseif mode == "arrived" or mode == "arrived-underwater" or mode == "submerged" or mode == "water-depth" or mode == "search" or mode == "instruction" or mode == "idle" or mode == "roam" then
+	elseif mode == "arrived" or mode == "arrived-underwater" or mode == "submerged" or mode == "water-depth" or mode == "search" or mode == "instruction" or mode == "idle" or ownLines(mode) then
 		local m = mode
 		mode = nil
 		setMode(m)
@@ -1267,7 +1327,7 @@ local function syncLabel(T, routed)
 	if routeSeen ~= -1 then
 		routeSeen = -1
 		local target = Nav.GetTarget()
-		local text = withTargetWarning(target and target.label or "")
+		local text = withTargetWarning(ownLabel(target))
 		if warning then text = text ~= "" and (text .. "\n" .. warning) or warning end
 		labelText:SetText(text)
 	end
@@ -1313,9 +1373,17 @@ local function sample(elapsed)
 		return true
 	end
 	syncLabel(T, routed)
+	-- The escorted NPC in sight (the target's `escort`, Nav/Escort.lua): stay with it, the yards left to where the
+	-- walk ends under that.
+	local t = Nav.GetTarget()
+	local E = Nav.escort
+	if t and t.escort and E and (state == "travel" or state == "routing" or state == "arrived" or state == "unmapped") and E.InSight(t.escort) then
+		setMode("escort")
+		syncEscort(dist or Nav.GetDistance())
+		return true
+	end
 	-- Resting inside a gathering area (Nav's target.roam): the roam line, not "Arrived".
 	if state == "arrived" then
-		local t = Nav.GetTarget()
 		if t and t.roam and roamLines() then
 			setMode("roam")
 			return true
@@ -1584,7 +1652,7 @@ local function syncTimer()
 	if was ~= (text ~= nil) then
 		timerText:SetShown(text ~= nil)
 		D.timerOn = text ~= nil
-		dialLayout(D, look, mode ~= "travel" or look.distance, mode == "roam")
+		dialLayout(D, look, mode ~= "travel" or look.distance, ownLines(mode))
 	end
 end
 Arrow.SyncTimer = syncTimer
@@ -1612,7 +1680,9 @@ function Arrow:OnTheme()
 end
 
 function Arrow:OnTarget(target)
-	labelText:SetText(target and target.label or "")
+	labelText:SetText(withTargetWarning(ownLabel(target)))
+	-- No escort to look for any more: the NPC's nameplates are not noted (Nav/Escort.lua).
+	if not (target and target.escort) and Nav.escort then Nav.escort.Stop() end
 	mode, hasAngle, routeSeen, loneSeen, warning = nil, false, -1, -1, nil
 	syncTimer()
 	self:Refresh()
