@@ -17,9 +17,12 @@
 --   - Two solo players: the lower sid invites; the other, when it is the one
 --     that found the match, whispers "G" so the lower sid's addon invites.
 --   - Two groups: nobody (merging groups is not automatic).
--- An invitation is accepted only from a player we expect: one who searched
--- with auto-group on and we answered (or asked with G), and only while the
--- option is on. Nothing is ever accepted from a stranger.
+-- Everything here needs a search of our own running (a click): an invitation
+-- is accepted only from a player we expect (one who searched for a quest of
+-- that search with auto-group on and we answered, or we asked with G), a G
+-- is followed only from a player that search lists, for one of its quests,
+-- under the session id they listed with. The search ending forgets them all.
+-- No invitation is ever sent to, or accepted from, a stranger.
 
 local _, ns = ...
 local L = ns.L
@@ -117,13 +120,20 @@ function Group.Consider(e)
 	if who == "me" then invite(e) elseif who == "peer" then ask(e) end
 end
 
--- "G": a player we replied to (or found) asks us to invite them.
+-- "G": a player we found asks us to invite them. Only while our own search
+-- runs, and only for a quest of it: a G from anyone else, or naming none of
+-- our search's quests, is dropped.
 function Group.OnRequest(sender, m)
-	if not (ns.Get("autoGroup") and ns.Get("enabled")) then return end
+	if not (ns.Get("autoGroup") and ns.Get("enabled") and ns.Session.Active()) then return end
 	if IsInInstance and IsInInstance() then return end
+	local shared = false
+	for _, q in ipairs(m.quests or {}) do
+		if ns.Session.Has(q.id) then shared = true break end
+	end
+	if not shared then return end
 	local e = ns.Matcher.Get(sender)
-	if not (e and e.autoGroup) then return end
-	if not (ns.Session.Active() or expected(sender)) then return end
+	-- The same player as the one listed: the G's session id is theirs.
+	if not (e and e.autoGroup and e.sid == m.sid) then return end
 	if ns.Matcher.InGroup(sender) then return end
 	local k = key(sender)
 	if tried[k] and ns.Now() - tried[k] < RETRY_GAP then return end
@@ -134,7 +144,7 @@ end
 local function onInviteRequest(_, inviter)
 	inviter = ns.Readable(inviter)
 	if type(inviter) ~= "string" then return end
-	if not (ns.Get("enabled") and ns.Get("autoGroup") and expected(inviter)) then return end
+	if not (ns.Get("enabled") and ns.Get("autoGroup") and ns.Session.Active() and expected(inviter)) then return end
 	if IsInInstance and IsInInstance() then return end
 	if partySize() > 0 then return end -- already grouped: leave that choice to the player
 	-- With the gamepad interface its focus owns the invitation popup: the player answers it.
@@ -168,7 +178,8 @@ ns.RegisterEvent("GROUP_ROSTER_UPDATE", function()
 	end
 end)
 
+-- The search over: nobody is expected any more, and nothing pending.
 ns.On("SESSION", function()
-	if not ns.Session.Active() then wipe(pending) end
+	if not ns.Session.Active() then wipe(pending) wipe(expect) end
 end)
 ns.On("ENABLED", function(on) if not on then wipe(expect) wipe(tried) wipe(pending) end end)

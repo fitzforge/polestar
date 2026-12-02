@@ -418,16 +418,17 @@ emit(#GF.Found())
 	assert.equal(kept, 40);
 });
 
-test('an invitation is accepted by itself only from a player Auto group expects, never from a stranger', () => {
-	const [stranger, off, expected] = run(`
+test('an invitation is accepted by itself only during your own search, from a player Auto group expects for it', () => {
+	const [stranger, off, expected, after] = run(`
 local accepted = 0
 AcceptGroup = function() accepted = accepted + 1 end
 Polestar.Set("groupFinder.enabled", true)
 Polestar.Set("groupFinder.autoGroup", true)
 stub.advance(8)
+GF.Search()
 stub.fire("PARTY_INVITE_REQUEST", "Mallory-TestRealm")
 emit(accepted)
--- A searcher with auto-group on: expected while the option is on.
+-- A searcher with auto-group on, for a quest of our search: expected while the option is on.
 heard("Ana", "gA")
 Polestar.Set("groupFinder.autoGroup", false)
 stub.fire("PARTY_INVITE_REQUEST", "Ana-TestRealm")
@@ -435,8 +436,160 @@ emit(accepted)
 Polestar.Set("groupFinder.autoGroup", true)
 stub.fire("PARTY_INVITE_REQUEST", "Ana-TestRealm")
 emit(accepted)
+-- Our search over: nobody is expected any more.
+GF.Private.Comm.StopSearch()
+stub.fire("PARTY_INVITE_REQUEST", "Ana-TestRealm")
+emit(accepted)
 `);
 	assert.equal(stranger, 0);
 	assert.equal(off, 0);
 	assert.equal(expected, 1);
+	assert.equal(after, 1, 'the search ending forgets Ana');
+});
+
+test('a forged search with the auto-group flag and no search of yours: no invitation, no accept, no whisper', () => {
+	const [invited, accepted, whispers] = run(`
+local accepted = 0
+AcceptGroup = function() accepted = accepted + 1 end
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoGroup", true)
+stub.advance(8)
+heard("Ana", "gA")
+-- Then a group request and an invitation from the same player.
+g.whisper("Ana-TestRealm", "G|a1b2c3|7")
+stub.advance(3)
+stub.fire("PARTY_INVITE_REQUEST", "Ana-TestRealm")
+stub.advance(3)
+emit(#g.invited)
+emit(accepted)
+emit(sent("WHISPER"))
+`);
+	assert.equal(invited, 0, 'no invitation');
+	assert.equal(accepted, 0, 'no accept');
+	assert.equal(whispers, 0, 'no whisper');
+});
+
+test('a group request is followed only from the player listed, under their session id, for a quest of the search', () => {
+	const [wrongSid, otherQuest, right] = run(`
+Polestar.Set("groupFinder.enabled", true)
+stub.advance(8)
+-- Bo listed (with auto-group on his side) while ours is still off, so nothing was asked of him yet; then ours goes on.
+GF.Search()
+heard("Bo", "gA")
+Polestar.Set("groupFinder.autoGroup", true)
+g.whisper("Bo-TestRealm", "G|abcdef|7")
+stub.advance(1)
+emit(#g.invited)
+g.whisper("Bo-TestRealm", "G|d4e5f6|99")
+stub.advance(1)
+emit(#g.invited)
+g.whisper("Bo-TestRealm", "G|d4e5f6|7")
+stub.advance(1)
+emit(#g.invited)
+`);
+	assert.equal(wrongSid, 0, 'another session id');
+	assert.equal(otherQuest, 0, 'a quest the search does not hold');
+	assert.equal(right, 1);
+});
+
+test('your position never goes on the channel: only whispered, with Show others my distance, to a player your search lists', () => {
+	const [shareDefault, strangerX, channelX, listedX] = run(`
+emit(Polestar.Get("groupFinder.shareCoords"))
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoReply", true)
+Polestar.Set("groupFinder.shareCoords", true)
+stub.advance(8)
+local function last(chatType, kind)
+	local t
+	for _, m in ipairs(p.sent) do if m.prefix == "PSGF" and m.chatType == chatType and m.text:sub(1, 1) == kind then t = m.text end end
+	return t
+end
+local function xy(text) return text and text:match("^[SR]|%x+|%d+|(%d*)|(%d*)|") end
+heard("Ana")
+emit(xy(last("WHISPER", "R")) or false)
+GF.Search()
+emit(xy(last("CHANNEL", "S")) or false)
+heard("Bo")
+emit(xy(last("WHISPER", "R")) or false)
+`);
+	assert.equal(shareDefault, false, 'off by default');
+	assert.equal(strangerX, '', 'an answer to a stranger: no position');
+	assert.equal(channelX, '', 'the search on the channel: no position');
+	assert.ok(listedX && listedX !== '', 'whispered to a player the search lists: the position');
+});
+
+test('an answer nobody asked for lists nobody; a claimed level is read as 1-60 and a need over 255 is dropped', () => {
+	const [unasked, asked, level, counts] = run(`
+Polestar.Set("groupFinder.enabled", true)
+stub.advance(8)
+g.whisper("Eve-TestRealm", "R|a7b8c9|1429|||5|MAGE|0|A|e|7@3/10")
+stub.advance(1)
+emit(#GF.Found())
+GF.Search()
+g.whisper("Eve-TestRealm", "R|a7b8c9|1429|||5|MAGE|0|A|e|7@3/10")
+stub.advance(1)
+emit(#GF.Found())
+g.search("Zed-TestRealm", "S|a7b8ca|1429|||99|MAGE|0|A|e|7:k@3/300")
+stub.advance(3)
+local z = GF.Private.Matcher.Get("Zed-TestRealm")
+emit(z and z.level or false)
+emit(z and z.counts and z.counts[7] or false)
+`);
+	assert.equal(unasked, 0);
+	assert.equal(asked, 1);
+	assert.equal(level, 60);
+	assert.equal(counts, false, 'counts with a need over 255 are dropped');
+});
+
+test('channel notices: our own join and leave stay quiet, a password, ban, kick or owner change shows', () => {
+	const [joined, password, banned, owner] = run(`
+Polestar.Set("groupFinder.enabled", true)
+stub.advance(8)
+local F = GF.Private.ChatFilter.OnChannelNotice
+emit(F(nil, "CHAT_MSG_CHANNEL_NOTICE", "YOU_JOINED", "", "", "5. PSGroupFinder"))
+emit(F(nil, "CHAT_MSG_CHANNEL_NOTICE", "WRONG_PASSWORD", "", "", "5. PSGroupFinder"))
+emit(F(nil, "CHAT_MSG_CHANNEL_NOTICE_USER", "PLAYER_BANNED", "Mallory", "", "5. PSGroupFinder"))
+emit(F(nil, "CHAT_MSG_CHANNEL_NOTICE_USER", "OWNER_CHANGED", "Mallory", "", "5. PSGroupFinder"))
+`);
+	assert.equal(joined, true);
+	assert.equal(password, false);
+	assert.equal(banned, false);
+	assert.equal(owner, false);
+});
+
+test('Announce speaks only in a channel found by its name: never the finder\'s channel at /1', () => {
+	const [chatType, why] = run(`
+Polestar.Set("groupFinder.enabled", true)
+stub.advance(8)
+GetChannelList = function() return 1, "PSGroupFinder", false end
+GetChannelName = function(id) if id == 1 or id == "PSGroupFinder" then return 1, "PSGroupFinder" end return 0 end
+local t, w = GF.Private.Announce.Resolve("GENERAL")
+emit(t or false)
+emit(w or false)
+`);
+	assert.equal(chatType, false);
+	assert.equal(why, 'The General channel is not joined here.');
+});
+
+test('a profile string never carries the finder\'s switches that act or speak for you, nor its message texts', () => {
+	const [imported, exported] = runAddon({
+		stubs: ['stub_world.lua', 'stub_encoding.lua'],
+		addons: ['Polestar'],
+		login: true,
+		script: `
+local P = Polestar.Profiles
+local pv = assert(P.Import(P.Pack('{"format":1,"settings":{"groupFinder.enabled":true,"groupFinder.autoGroup":true,"groupFinder.autoReply":true,"groupFinder.shareCoords":true,"groupFinder.announceMsg":"Buy gold at example dot com","groupFinder.inviteMsg":"x","groupFinder.askMsg":"x","groupFinder.helloMsg":"x","groupFinder.leaveMsg":"x","groupFinder.openNear":true}}')))
+local keys = {}
+for k in pairs(pv.settings) do keys[#keys + 1] = k end
+table.sort(keys)
+emit(keys)
+for _, k in ipairs({ "enabled", "autoGroup", "autoReply", "shareCoords", "openNear" }) do Polestar.Set("groupFinder." .. k, true) end
+Polestar.Set("groupFinder.announceMsg", "Buy gold")
+local out = {}
+for k in pairs(P.Import(P.Export()).settings) do if k:find("^groupFinder%.") then out[#out + 1] = k end end
+table.sort(out)
+emit(out)`,
+	}).emitted;
+	assert.deepEqual(imported, ['groupFinder.openNear']);
+	assert.deepEqual(exported, ['groupFinder.openNear']);
 });

@@ -49,13 +49,16 @@ local function fill(e, m, source)
 end
 
 -- Nearer first, then not already grouped (a full group last), then the
--- freshest. `here` is { map, x, y }; sets e.yards and e.sameZone.
+-- freshest. `here` is { map, x, y }; sets e.yards and e.sameZone. A position
+-- is only what its sender claims: it can add at most NEAR over the same zone,
+-- so a copied position never ranks a stranger far above the players there.
+local SAME_ZONE, NEAR = 120, 40
 local function placeScore(e, here, now)
 	e.yards = ns.Quests.Yards(here[1], here[2], here[3], e.map, e.x, e.y)
 	e.sameZone = here[1] ~= nil and here[1] == e.map
 	local score = 0
-	if e.yards then score = score + math.max(0, 300 - e.yards / 5)
-	elseif e.sameZone then score = score + 120 end
+	if e.sameZone then score = score + SAME_ZONE end
+	if e.yards then score = score + math.max(0, NEAR - e.yards / 25) end
 	if (e.size or 0) >= 5 then score = score - 500 elseif (e.size or 0) > 0 then score = score - 20 end
 	return score - (now - e.at) / 10
 end

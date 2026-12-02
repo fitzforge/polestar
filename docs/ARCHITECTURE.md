@@ -7572,18 +7572,29 @@ or only ever runs on a click or a key.
   then every 10 s while nobody is found for 5 minutes with
   `groupFinder.autoRetry`, off by default): the quests of the live step first,
   then the log's worth a group (kill, named, loot, group), each with its
-  objective counts, the map and position (`shareCoords`), level, class,
-  group size, flags (auto-group, faction) and the client's language. It goes
-  over the finder's hidden channel, `PSGroupFinder`, joined 6 s after the
-  finder turns on and taken out of every chat window; answers (`R`) and the
-  search's updates (a quest done, the search over) are whispered. The
+  objective counts, the map, level, class, group size, flags (auto-group,
+  faction) and the client's language; never the position. It goes over the
+  finder's channel, `PSGroupFinder`, joined 6 s after the finder turns on and
+  taken out of every chat window. The channel is hidden, not private: anyone
+  can join it and read the searches said there (name, level, class, zone,
+  quests). Answers (`R`) and the search's updates (a quest done, the search
+  over) are whispered; the position (`shareCoords`, off by default) goes
+  only in those whispers, and only to players our own search lists. The
   messages are below; the prefix is `PSGF`. **This
   is the one place Polestar sends CHANNEL addon messages** (Party.lua's rule
   above keeps to the group, the guild and whispers): strangers can't be
   reached otherwise, and the channel exists only while the player has the
   finder on. Another player's search is answered by itself only with
-  `autoReply` ("Let others find me", off by default), or between two players
-  who both turned auto-group on.
+  `autoReply` ("Let others find me", off by default), or, while our own
+  search runs, for one of its quests, between two players who both turned
+  auto-group on.
+- **The channel can be taken.** A custom channel belongs to whoever made it
+  first, who can set a password, ban or kick: one player can lock the finder
+  out for everyone on the realm. The finder can't prevent it; it shows it:
+  the channel's notices other than our own join, leave and change (a wrong
+  password, a ban, a kick, a new owner, a password set) stay in the chat
+  (`ChatFilter.lua`), and a failed join prints a line 3 s after it
+  (`Channels.Join`).
 - **The list** (`Matcher.lua`): players who share a quest, best first (more
   quests in common, the live step's, nearer, not grouped, fresh), filtered by
   the languages searched (`langs.<letter>`, `acceptAll`; the door offers the
@@ -7591,8 +7602,9 @@ or only ever runs on a click or a key.
   whispers the ask message instead. In a group, only its leader with room
   invites; the list folds when you can't.
 - **Grouping** (`Group.lua`): with `autoGroup` (off by default) on both
-  sides, the player found is invited, or asked to invite (`G`), and an
-  invitation is accepted only from a player the finder expects.
+  sides and our own search running, the player found is invited, or asked
+  to invite (`G`), and an invitation is accepted only from a player the
+  finder expects for a quest of that search.
 - **Messages** (`Messages.lua`): announce, invite, ask, hello, goodbye, each
   a switch (`<kind>On`) and a text (`announceMsg`, ..., in English for every
   client, Options' text rows); `{quests}` and `{progress}` are filled when
@@ -7629,51 +7641,64 @@ client throttles is tried again, three times at most). Chat lines a player can r
 
 | Kind | Carries | Sent | When, and on whose word |
 |---|---|---|---|
-| `S` search | the header; `<list>`: quest ids, each with its kind (`g` group, `n` named, `k` kill, `l` loot) and objective counts (`@have/need;...`, numbers only, 4 at most) | the hidden channel | Find a group, its key, a goal row's button or a quest menu's row: a click. Again every 10 s while nobody is found, 5 minutes at most, only with Keep searching (`autoRetry`, off). Never more than once per 10 s from a click. |
-| `S` update | the same, with the quests left | the channel, and whispered to at most 8 players found | an objective of the search is done, while that search runs |
+| `S` search | the header with no position; `<list>`: quest ids, each with its kind (`g` group, `n` named, `k` kill, `l` loot) and objective counts (`@have/need;...`, numbers only, 4 at most) | the channel | Find a group, its key, a goal row's button or a quest menu's row: a click. Again every 10 s while nobody is found, 5 minutes at most, only with Keep searching (`autoRetry`, off). Never more than once per 10 s from a click. |
+| `S` update | the same, with the quests left; the whispered copies carry the position with `shareCoords` | the channel, and whispered to at most 8 players found | an objective of the search is done, while that search runs |
 | `X` over | `X\|<sid>` | as an update | the search ends: its quests done, the group full, or Stop |
-| `R` answer | the header; `<list>`: the quests both players have, with counts | whisper to the searcher | someone else's search, only with Let others find me (`autoReply`, off), or when both players turned Auto group on. Once per player per 20 s, after 0.5-2.5 s at random; never to a whispered search. |
+| `R` answer | the header (the position only to a player our own search lists, with `shareCoords`); `<list>`: the quests both players have, with counts | whisper to the searcher | someone else's search, only with Let others find me (`autoReply`, off), or, while our search runs and theirs names one of its quests, when both players turned Auto group on. Once per player per 20 s, after 0.5-2.5 s at random; never to a whispered search. |
 | `G` group request | `G\|<sid>\|<quest ids>` | whisper | Auto group (`autoGroup`, off) on both sides, while our search runs, when the other player is the one to invite (they are in a group, or both are solo and theirs is the lower session id). Once per player per 90 s. |
 | `T` probe | `T\|<sid>\|<nonce>` | the channel | the channel test (`/polestar finder test`) only; nobody answers it |
 
 `<sid>` is a random id drawn at each login (a message carrying ours is our
-own echo). `<x>`, `<y>` are 0-1000 on `<map>`, empty when Show others my
-distance (`shareCoords`) is off. `<flags>`: `g` when Auto group is on, `A` or
-`H` the faction. `<lang>`: the client's language, one letter. Nothing else
-leaves: no name typed by the player, no free text, no item, no money.
+own echo). `<x>`, `<y>` are 0-1000 on `<map>`, empty on the channel and
+whenever Show others my distance (`shareCoords`, off by default) is off.
+`<flags>`: `g` when Auto group is on, `A` or `H` the faction. `<lang>`: the
+client's language, one letter. Nothing else leaves: no name typed by the
+player, no free text, no item, no money. Profile strings never carry the
+finder's switches that act or speak for the player (`enabled`, `autoGroup`,
+`autoReply`, `shareCoords`) nor its message texts (Core/Profiles.lua,
+`NOT_SHARED`).
 
 **What a received message may do** (`Comm.lua`, `onMessage`). Read only
 while the finder is on, only from `CHANNEL` and `WHISPER`, only with the
 prefix `PSGF`; the sender and the text pass `ns.Readable` (no secret values).
 `Protocol.Decode` takes a message only if it matches its kind's whole
 pattern (digits, hex, one uppercase class token, the known flags and kinds;
-counts are numbers, 4 at most); anything else is dropped. Then, in order:
+counts are numbers, 4 at most, each need 255 at most; a level is read as
+1-60, a group size as 0-5); anything else is dropped. Then, in order:
 our own echo only marks the channel as working; a probe is ignored; a player
 on the ignore list, or any message while we are in an instance, is dropped;
 `X` takes its sender off the list; `G` is handled as below; a player of the
 other faction, or whose language is not searched, is dropped (and taken off
 the list). A quest id counts only if that quest is in our own log and not
 done: the panel names it, and its objectives, from our log, never from the
-message. What a message adds to the screen is the sender's name (the
-game's), a level, a class colour, a distance, "in a group" and objective
-counts. The list holds a player for 5 minutes after their search and 10
-after their answer, and at most 40 players. A whispered `S` updates a
-player already listed and is never answered.
+message. An `R` lists its sender only while our own search runs: an answer
+nobody asked for lists nobody. What a message adds to the screen is the
+sender's name (the game's), a level, a class colour, a distance, "in a
+group" and objective counts. Everything in it is the sender's claim: a
+claimed position ranks a player at most a little above the same zone
+(`Matcher.lua`, `placeScore`). The list holds a player for 5 minutes after
+their search and 10 after their answer, and at most 40 players. A
+whispered `S` updates a player already listed and is never answered.
 
 **Group invitations** (`Group.lua`). An invitation goes out from Invite on a
 row (a click), or, with Auto group on and while our search runs, to a player
 found whose message said `g` too, when we are the one to invite (solo with the
-lower session id, or the leader with room), once per player per 90 s.
-An invitation is accepted without a click only when all hold: Auto group is
-on, the inviter is a player we answered or asked within the last 3 minutes
-because their search said `g`, we are solo, not in an instance, and not on
-the gamepad interface. Any other invitation is left to the game's popup.
+lower session id, or the leader with room), once per player per 90 s; or on a
+`G` from a player that search lists, under the session id they listed with,
+naming one of its quests. An invitation is accepted without a click only when
+all hold: Auto group is on, our own search runs, the inviter is a player we
+answered or asked within the last 3 minutes because their search said `g`
+and named a quest of ours, we are solo, not in an instance, and not on the
+gamepad interface. The search ending forgets every expected player. Any
+other invitation is left to the game's popup.
 
 **Chat lines** (`Messages.lua`): Announce (one line in General,
-LookingForGroup, Say or Yell; at most once a minute), the Invite and Ask
-whispers, Say hello and Goodbye: each only from its button, its row's click
-or its key, never from a received message. Each has a switch and a text; one
-switch (`partyBox`) turns them all off with the message box.
+LookingForGroup, Say or Yell, each channel found by its name, never whatever
+is at /1: without General joined it says so and stays quiet; at most once a
+minute), the Invite and Ask whispers, Say hello and Goodbye: each only from
+its button, its row's click or its key, never from a received message. Each
+has a switch and a text; one switch (`partyBox`) turns them all off with the
+message box.
 
 
 ## Gear — item stats, stat weights, upgrade tooltips, reward picks

@@ -64,14 +64,11 @@ local function findChannel(names)
 end
 
 -- chatType, channel id for `target`; nil plus why when it cannot be used.
+-- Only a channel found by its name: never whatever sits at /1, which may be
+-- the finder's own channel or a private one.
 function Announce.Resolve(target)
 	if target == "SAY" or target == "YELL" then return target end
 	local id = findChannel(CHANNEL_NAMES[target] or {})
-	if not id and target == "GENERAL" and GetChannelName then
-		-- General is the first channel the game joins.
-		local first = ns.Readable(GetChannelName(1))
-		if type(first) == "number" and first > 0 then id = first end
-	end
 	if not id then return nil, target == "LFG" and L["The looking-for-group channel is not joined (join it in the chat options)."] or L["The General channel is not joined here."] end
 	return "CHANNEL", id
 end

@@ -58,11 +58,20 @@ local function hideChannel()
 	end
 end
 
+-- Joins the hidden channel. A custom channel belongs to whoever made it
+-- first, who can set a password on it, ban or kick: then the join fails, and
+-- the game's notice says why (ChatFilter.lua leaves those in the chat). A
+-- moment later, a line says the finder could not join, so it never fails unseen.
 function Channels.Join()
 	if Channels.ChannelId() then hideChannel() return end
 	local join = JoinTemporaryChannel or JoinChannelByName
 	if join then pcall(join, Channels.NAME) end
 	ns.After(1, hideChannel)
+	ns.After(3, function()
+		if ns.Get("enabled") and not Channels.ChannelId() then
+			ns.Print(L["The group finder could not join its channel %s. If the game said why above (a password, a ban), the finder can't search until that is lifted."], Channels.NAME)
+		end
+	end)
 end
 
 function Channels.Leave()
@@ -110,13 +119,14 @@ function Channels.SendPublic(text)
 end
 
 -- An update of your own search (a quest left it, or it ended): on the
--- channel, and by whisper to each player found.
-function Channels.SendQuiet(text)
+-- channel, and by whisper to each player found. `whispered`: the text for
+-- the players found (our position goes only to them), else `text`.
+function Channels.SendQuiet(text, whispered)
 	Channels.RegisterPrefix()
 	local sent = trySend("CHANNEL", text)
 	local names = ns.Matcher.Names()
 	for i = 1, math.min(#names, MAX_WHISPERS) do
-		Channels.Whisper(text, names[i])
+		Channels.Whisper(whispered or text, names[i])
 		sent = true
 	end
 	return sent

@@ -113,10 +113,12 @@ function Comm.Retry(id)
 	end)
 end
 
--- The search changed (an objective is done): say what is left.
+-- The search changed (an objective is done): say what is left. The channel's
+-- copy never carries our position; the players found get it whispered.
 function Comm.Update()
 	if not (ns.Get("enabled") and ns.Session.Active()) then return end
-	Channels.SendQuiet((Protocol.Search(ns.Session.List())))
+	local list = ns.Session.List()
+	Channels.SendQuiet((Protocol.Search(list)), (Protocol.Search(list, true)))
 end
 
 -- The search is over: tell the players who listed us.
@@ -167,17 +169,23 @@ end
 
 -- S and R. `listed`: quests of my active search (else any open one) they
 -- share; `answer`: every open quest of mine they look for.
+-- What a stranger's message can make this client do is bounded by the
+-- player's own search: an R is taken only while a search of ours runs (an
+-- answer nobody asked for lists nobody), and auto-group (an expected
+-- invitation, an answer without autoReply) only for a quest of that search.
 local function onSearchOrReply(sender, m, chatType)
-	local Matcher = ns.Matcher
+	local Matcher, Session = ns.Matcher, ns.Session
 	local listed, answer = {}, {}
+	local searching, shared = Session.Active(), false
 	for _, q in ipairs(m.quests) do
 		if ns.Quests.Pending(q.id) then
 			answer[#answer + 1] = q.id
 			if Matcher.Mine(q.id) then listed[#listed + 1] = q.id end
+			if searching and Session.Has(q.id) then shared = true end
 		end
 	end
 	if m.kind == "R" then
-		if #listed > 0 then Matcher.Add(sender, m, listed, "reply") end
+		if searching and #listed > 0 then Matcher.Add(sender, m, listed, "reply") end
 		return
 	end
 	if #listed == 0 then
@@ -187,15 +195,18 @@ local function onSearchOrReply(sender, m, chatType)
 		Matcher.Add(sender, m, listed, "asking")
 	end
 	if #answer == 0 then return end
-	if ns.Get("autoGroup") and m.flags:find("g", 1, true) then ns.Group.Expect(sender) end
 	-- A whispered search is an update to a player already found: no new answer.
-	-- Two players with auto-group on group without a click: the answer goes
-	-- even with autoReply off.
-	local wantsGroup = ns.Get("autoGroup") and m.flags:find("g", 1, true)
+	-- Two players with auto-group on, searching for the same quest, group
+	-- without a click: then the answer goes even with autoReply off, and the
+	-- searcher is expected to invite us. Without a search of ours, only
+	-- autoReply answers, and nobody is expected.
+	local wantsGroup = shared and ns.Get("autoGroup") and m.flags:find("g", 1, true) ~= nil
 	if (ns.Get("autoReply") or wantsGroup) and chatType ~= "WHISPER" and ns.Now() - (lastReply[sender] or -math.huge) >= REPLY_GAP then
 		pruneReplies(ns.Now())
 		lastReply[sender] = ns.Now()
-		answerLater(Protocol.Reply(answer), sender)
+		if wantsGroup then ns.Group.Expect(sender) end
+		-- Our position only to a player our own search lists.
+		answerLater(Protocol.Reply(answer, searching and Matcher.Get(sender) ~= nil), sender)
 	end
 end
 

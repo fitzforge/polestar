@@ -95,9 +95,18 @@ return {
 	probes = {
 		["groupFinder.enabled"] = function() return listed(heard()) end,
 		["groupFinder.autoReply"] = { with = ON, probe = function() return (whispered(heard())) > 0 end },
-		["groupFinder.autoGroup"] = { with = ON, probe = function() return (whispered(heard("gA"))) > 0 end },
+		-- Auto group answers and expects only for a quest of a search of ours (a click), as shareCoords
+		-- whispers the position only to a player that search lists.
+		["groupFinder.autoGroup"] = { with = ON, probe = function()
+			GF.Search()
+			local k = (whispered(heard("gA")))
+			ns.Comm.StopSearch()
+			return k > 0
+		end },
 		["groupFinder.shareCoords"] = { with = with({ ["groupFinder.autoReply"] = true }), probe = function()
+			GF.Search()
 			local _, text = whispered(heard())
+			ns.Comm.StopSearch()
 			return text and text:match("^R|%x+|%d+|(%d*)|") ~= "" or false
 		end },
 		["groupFinder.openNear"] = { with = ON, probe = function()

@@ -24,7 +24,9 @@
 --   T|<sid>|<nonce>     a channel probe: nobody answers, we listen for our echo
 --
 -- <sid> is a random id for this session: a message carrying ours is our own
--- echo. <x>, <y> are 0-1000, empty when the player does not share them.
+-- echo. <x>, <y> are 0-1000, and empty on the public channel: they go only in
+-- a whisper to a player our own search lists, with shareCoords on (off by
+-- default). <level> is read as 1-60, <group size> as 0-5.
 -- <flags>: "g" auto-group on, "A" / "H" the faction. <lang>: the client's
 -- language as one letter (Lang.lua). Quest kinds: g group, n named, k kill,
 -- l loot (Quests.lua).
@@ -40,8 +42,10 @@ Protocol.sid = string.format("%06x", math.random(0, 0xffffff))
 
 local sid = Protocol.sid
 
-local function coords(v)
-	if not (v and ns.Get("shareCoords")) then return "" end
+-- Our position, only in a message whispered to a player our own search lists
+-- (`with`), and only with shareCoords on: never on the public channel.
+local function coords(v, with)
+	if not (with and v and ns.Get("shareCoords")) then return "" end
 	return tostring(math.floor(v * 1000 + 0.5))
 end
 
@@ -53,13 +57,14 @@ function Protocol.Flags()
 	return f
 end
 
--- The shared header of S and R, ending with "|".
-local function header(kind)
+-- The shared header of S and R, ending with "|". `withCoords`: the message
+-- is whispered to a player we listed (coords).
+local function header(kind, withCoords)
 	local map, x, y = ns.Quests.Position()
 	local level = UnitLevel and UnitLevel("player") or 0
 	local class = UnitClass and select(2, UnitClass("player")) or ""
 	local size = (GetNumGroupMembers and GetNumGroupMembers()) or 0
-	return table.concat({ kind, sid, tostring(map or 0), coords(x), coords(y), tostring(level or 0),
+	return table.concat({ kind, sid, tostring(map or 0), coords(x, withCoords), coords(y, withCoords), tostring(level or 0),
 		class or "", tostring(size), Protocol.Flags(), ns.Lang.Encode() }, "|") .. "|"
 end
 
@@ -97,17 +102,18 @@ function Protocol.Counts(id)
 	return #parts > 0 and ("@" .. table.concat(parts, ";")) or ""
 end
 
--- `quests`: { { id, kind } }.
-function Protocol.Search(quests)
+-- `quests`: { { id, kind } }. `withCoords`: only for the whispered copy of an
+-- update to the players found (Channels.SendQuiet).
+function Protocol.Search(quests, withCoords)
 	local entries = {}
 	for i, q in ipairs(quests) do entries[i] = q.id .. ":" .. q.kind .. Protocol.Counts(q.id) end
-	return fit(header("S"), entries)
+	return fit(header("S", withCoords), entries)
 end
 
-function Protocol.Reply(questIDs)
+function Protocol.Reply(questIDs, withCoords)
 	local entries = {}
 	for i, id in ipairs(questIDs) do entries[i] = id .. Protocol.Counts(id) end
-	return (fit(header("R"), entries))
+	return (fit(header("R", withCoords), entries))
 end
 
 function Protocol.GroupRequest(questIDs)
@@ -122,13 +128,17 @@ function Protocol.Probe(nonce)
 	return "T|" .. sid .. "|" .. nonce
 end
 
--- { { have, need }, ... } from "4/12;0/1", nil for none.
+-- { { have, need }, ... } from "4/12;0/1", nil for none. A need over 255 (no
+-- quest asks that many) drops the whole list; have is held to need.
+local MAX_NEED = 255
 function Protocol.DecodeCounts(text)
 	if type(text) ~= "string" or text == "" then return nil end
 	local out = {}
 	for h, n in text:gmatch("(%d+)/(%d+)") do
 		if #out >= MAX_COUNTS then break end
-		out[#out + 1] = { tonumber(h), tonumber(n) }
+		h, n = tonumber(h), tonumber(n)
+		if n > MAX_NEED then return nil end
+		out[#out + 1] = { math.min(h, n), n }
 	end
 	return #out > 0 and out or nil
 end
@@ -153,10 +163,10 @@ function Protocol.Decode(text)
 	end
 	-- The list holds quest ids, kinds and counts, nothing else: any other character drops the whole message.
 	if list:find("[^%d:gnkl@/;,]") then return nil end
-	local m = { kind = kind, sid = msid, map = tonumber(map), level = tonumber(lvl), class = class,
-		size = tonumber(size), flags = fl, langs = ns.Lang.Decode(lang), quests = {} }
+	local m = { kind = kind, sid = msid, map = tonumber(map), level = math.max(1, math.min(60, tonumber(lvl))), class = class,
+		size = math.min(5, tonumber(size)), flags = fl, langs = ns.Lang.Decode(lang), quests = {} }
 	if m.map == 0 then m.map = nil end
-	if x ~= "" and y ~= "" then m.x, m.y = tonumber(x) / 1000, tonumber(y) / 1000 end
+	if x ~= "" and y ~= "" then m.x, m.y = math.min(1000, tonumber(x)) / 1000, math.min(1000, tonumber(y)) / 1000 end
 	for entry in list:gmatch("[^,]+") do
 		local id, k, counts = entry:match("^(%d+):?([gnkl]?)@?([%d/;]*)$")
 		id = tonumber(id)
