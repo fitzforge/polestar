@@ -26,7 +26,7 @@ return {
 
 	-- Step 4: Rorian the Dayseeker
 	-- {spell:1259416} Walk on Air · {npc:251361} Rorian the Dayseeker
-	["{spell:1259416} floats down from the top of the watchtower to {npc:251361}, west of the tower."] = "",
+	["{spell:1259416} floats down from the top of the watchtower to {npc:251361}, west of the tower."] = "{spell:1259416} baja flotando desde lo alto de la atalaya hasta {npc:251361}, al oeste de la torre.",
 	-- {npc:251361} Rorian the Dayseeker · {item:4100} Crumpled Note
 	["{npc:251361}: the {item:4100}"] = "{npc:251361}: la {item:4100}",
 	-- {npc:251361} Rorian the Dayseeker
@@ -561,7 +561,7 @@ return {
 
 	-- Step 120: Mirror Lake
 	-- {quest:1861} Mirror Lake · {zone:1453} Stormwind · {zone:1436} Westfall
-	["The {quest:1861} waterfall is south-west of {zone:1453}'s main gate, on the way west to {zone:1436}."] = "",
+	["The {quest:1861} waterfall is south-west of {zone:1453}'s main gate, on the way west to {zone:1436}."] = "La cascada de {quest:1861} está al suroeste de la puerta principal de {zone:1453}, de camino al oeste hacia {zone:1436}.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back to Shen'dar"] = "Regresa a Shen'dar",

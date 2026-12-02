@@ -388,7 +388,7 @@ return {
 	-- Step 69: Fly to Stormwind
 	-- {area:442} Auberdine · {zone:1439} Darkshore · {zone:1453} Stormwind
 	-- was: ["Back to {area:442} for {zone:1439}'s southern loops: the gryphon to {zone:1453}, then the boat from the harbour. Hearthstone ready (bound in {area:442} since the first {zone:1439} visit)? Use it instead: these steps drop once you are in {zone:1439}."] = "De vuelta a {area:442} para los circuitos del sur de {zone:1439}: el grifo a {zone:1453} y luego el barco desde el puerto. ¿Piedra de hogar lista (vinculada en {area:442} desde la primera visita a {zone:1439})? Úsala en su lugar: estos pasos desaparecen una vez que estés en {zone:1439}."
-	["Back to {area:442} for {zone:1439}'s southern loops: the gryphon to {zone:1453}, then the boat from the harbour. The hearthstone is bound in {area:442} since the first {zone:1439} visit, and these steps drop once you are in {zone:1439}."] = "",
+	["Back to {area:442} for {zone:1439}'s southern loops: the gryphon to {zone:1453}, then the boat from the harbour. The hearthstone is bound in {area:442} since the first {zone:1439} visit, and these steps drop once you are in {zone:1439}."] = "De vuelta a {area:442} para los circuitos del sur de {zone:1439}: el grifo a {zone:1453} y luego el barco desde el puerto. La piedra de hogar está vinculada a {area:442} desde la primera visita a {zone:1439}, y estos pasos desaparecen una vez que estás en {zone:1439}.",
 	-- {area:69} Lakeshire
 	["{area:69} flight master"] = "Maestro de vuelo de {area:69}",
 

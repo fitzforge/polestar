@@ -55,7 +55,7 @@ return {
 	["Plagued bears"] = "Osos apestados",
 	-- {area:442} Auberdine
 	-- plural, as words: Rabid Thistle Bears = {npc:2164} Rabid Thistle Bear
-	["Rabid Thistle Bears roam the hills just east of {area:442}."] = "",
+	["Rabid Thistle Bears roam the hills just east of {area:442}."] = "Los osos cardo rabiosos rondan las colinas justo al este de {area:442}.",
 	-- {npc:3701} Tharnariun Treetender
 	-- plural, as words: Rabid Thistle Bears = {npc:2164} Rabid Thistle Bear
 	["the Rabid Thistle Bears nearest {npc:3701}"] = "los osos cardo rabiosos más cercanos a {npc:3701}",
@@ -83,7 +83,7 @@ return {
 	-- Step 11: The red crystal
 	["The red crystal"] = "El cristal rojo",
 	-- {object:175524} Mysterious Red Crystal · {area:447} Ameth'Aran
-	["The {object:175524} sits on a ledge in the mountains east of {area:447}."] = "",
+	["The {object:175524} sits on a ledge in the mountains east of {area:447}."] = "{object:175524} está en una cornisa de las montañas al este de {area:447}.",
 
 	-- Step 13: Bashal'Aran
 	-- {npc:3650} Asterion · {quest:954} Bashal'Aran · {quest:1001} Buzzbox 411 · {quest:4723} Beached Sea Creature
@@ -138,7 +138,7 @@ return {
 
 	-- Step 23: Cliffspring Falls
 	-- {area:443} Ruins of Mathystra · {quest:954} Bashal'Aran
-	["Two more beached remains lie on the north shore, near the {area:443} and north of {quest:954}."] = "",
+	["Two more beached remains lie on the north shore, near the {area:443} and north of {quest:954}."] = "Hay dos restos varados más en la costa norte, cerca de {area:443} y al norte de {quest:954}.",
 	-- {item:12349} Cliffspring River Sample
 	["{item:12349}, at the waterfall"] = "{item:12349}, en la cascada",
 	-- {item:15845} Filled Cliffspring Falls Sampler

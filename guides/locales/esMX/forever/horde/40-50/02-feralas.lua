@@ -125,7 +125,7 @@ return {
 	-- Step 26: Unfinished Wild Shore errands
 	-- {area:43} Wild Shore
 	["Unfinished {area:43} errands"] = "Encargos pendientes de {area:43}",
-	["At 42 with pirate work still owed, the shore tents are the place, not the ships."] = "",
+	["At 42 with pirate work still owed, the shore tents are the place, not the ships."] = "A nivel 42, con trabajo pirata pendiente, el lugar son las tiendas de la orilla, no los barcos.",
 
 	-- Step 30: Fly to Grom'gol
 	-- {area:35} Booty Bay

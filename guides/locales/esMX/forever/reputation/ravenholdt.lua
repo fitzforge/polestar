@@ -103,7 +103,7 @@ return {
 	-- {quest:8234} Sealed Azure Bag
 	-- plural, as words: Timbermaw Shamans = {npc:6188} Timbermaw Shaman
 	["{quest:8234}: Timbermaw Shamans"] = "{quest:8234}: chamanes Fauces de Madera",
-	["his teleport up to Xylem's tower"] = "",
+	["his teleport up to Xylem's tower"] = "su teletransporte hasta la torre de Xylem",
 	-- {item:20023} Encoded Fragment
 	-- plural, as words: Forest Oozes = {npc:8766} Forest Ooze
 	["{item:20023}: Forest Oozes"] = "{item:20023}: mocos del bosque",

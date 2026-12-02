@@ -32,7 +32,7 @@ return {
 
 	-- Step 3: Boars, weapons and peons
 	["Boars, weapons and peons"] = "Jabalíes, armas y peones",
-	["The training weapons lie on the ground in the Den and among the boars to the north."] = "",
+	["The training weapons lie on the ground in the Den and among the boars to the north."] = "Las armas de entrenamiento están en el suelo de La Guarida y entre los jabalíes al norte.",
 	-- {npc:10556} Lazy Peon · {item:16114} Foreman's Blackjack
 	["{npc:10556}: hit it with the {item:16114}"] = "{npc:10556}: golpéalo con la {item:16114}",
 	-- {npc:10556} Lazy Peon
@@ -106,7 +106,7 @@ return {
 	-- {faction:76} Orgrimmar · {npc:4949} Thrall · {npc:3216} Neeru Fireblade
 	["{faction:76}: {npc:4949} and {npc:3216}"] = "{faction:76}: {npc:4949} y {npc:3216}",
 	-- {npc:3216} Neeru Fireblade · {object:172960} Cleft of Shadow
-	["{npc:3216} is in the {object:172960}, and his whole story counts once he is told he may speak openly."] = "",
+	["{npc:3216} is in the {object:172960}, and his whole story counts once he is told he may speak openly."] = "{npc:3216} está en {object:172960}, y su historia completa cuenta una vez que le dices que puede hablar con franqueza.",
 	-- {npc:3216} Neeru Fireblade
 	["{npc:3216}: hear him out"] = "{npc:3216}: escúchalo",
 
@@ -206,7 +206,7 @@ return {
 	["Around the Crossroads"] = "Alrededor del Cruce",
 	-- {npc:267307} Chol'aruk · {area:1699} Thorn Hill · {npc:10668} Beaten Corpse · {area:378} Camp Taurajo
 	-- was: ["The Razormane camps and the supply crates are north-east of the town; {npc:267307}, an elite boar, sits deep in the {area:1699} cave there. The Witchwing harpies nest far to the north-west. The {npc:10668} lies north-east of {area:378}, in the south: right-click it. Raptors and plainstriders are everywhere."] = "Los campamentos Crines de Acero y las cajas de suministros están al noreste del pueblo; {npc:267307}, un jabalí élite, está en lo más hondo de la cueva de {area:1699}, allí. Las arpías Alabruja anidan lejos, al noroeste. El {npc:10668} yace al noreste de {area:378}, en el sur: haz clic derecho en él. Hay raptores y zancudos por todas partes."
-	["The Razormane camps and the supply crates are north-east of the town; {npc:267307}, an elite boar, sits deep in the {area:1699} cave there. The Witchwing harpies nest far to the north-west. The {npc:10668} lies north-east of {area:378}, in the south. Raptors and plainstriders are everywhere."] = "",
+	["The Razormane camps and the supply crates are north-east of the town; {npc:267307}, an elite boar, sits deep in the {area:1699} cave there. The Witchwing harpies nest far to the north-west. The {npc:10668} lies north-east of {area:378}, in the south. Raptors and plainstriders are everywhere."] = "Los campamentos Crines de Acero y las cajas de suministros están al noreste del pueblo; {npc:267307}, un jabalí élite, está en lo más hondo de la cueva de {area:1699}, allí. Las arpías Alabruja anidan lejos, al noroeste. El {npc:10668} yace al noreste de {area:378}, en el sur. Hay raptores y zancudos por todas partes.",
 	-- {npc:10668} Beaten Corpse
 	["{npc:10668}: right-click it"] = "{npc:10668}: haz clic derecho en él",
 
@@ -230,7 +230,7 @@ return {
 	["Prowlers, {npc:3452} and {quest:881}"] = "Merodeadores, {npc:3452} y {quest:881}",
 	-- {quest:876} Serena Bloodfeather · {quest:881} Echeyakee · {object:147524} Echeyakee's Lair
 	-- plural, as words: Savannah Prowlers = {npc:3425} Savannah Prowler
-	["Savannah Prowlers roam west and north of the Crossroads, and {quest:876} leads the Witchwing harpies in the far north-west. {quest:881}, a white lion, appears at the kodo bones of {object:147524}, north of the town."] = "",
+	["Savannah Prowlers roam west and north of the Crossroads, and {quest:876} leads the Witchwing harpies in the far north-west. {quest:881}, a white lion, appears at the kodo bones of {object:147524}, north of the town."] = "Los merodeadores de la sabana recorren el oeste y el norte de Crossroads, y {quest:876} dirige a las arpías Alabruja del extremo noroeste. {quest:881}, un león blanco, aparece en los huesos de kodo de {object:147524}, al norte del pueblo.",
 
 	-- Step 39: Chen's Empty Keg (optional hub)
 	-- {quest:819} Chen's Empty Keg
@@ -335,7 +335,7 @@ return {
 	-- {npc:8578} Magus Rimtori
 	["{npc:8578}'s camp"] = "Campamento de {npc:8578}",
 	-- {object:151286} Kaldorei Tome of Summoning · {quest:3505} Betrayed · {npc:8578} Magus Rimtori
-	["The {object:151286} is the book inside the ring of stone pillars. For {quest:3505}, breaking the crystals around the circle brings a guard, then {npc:8578}."] = "",
+	["The {object:151286} is the book inside the ring of stone pillars. For {quest:3505}, breaking the crystals around the circle brings a guard, then {npc:8578}."] = "{object:151286} es el libro dentro del anillo de pilares de piedra. Para {quest:3505}, romper los cristales alrededor del círculo trae un guardia y luego a {npc:8578}.",
 	-- {npc:8578} Magus Rimtori
 	["Find {npc:8578}'s camp"] = "Encuentra el campamento de {npc:8578}",
 	-- {object:151286} Kaldorei Tome of Summoning

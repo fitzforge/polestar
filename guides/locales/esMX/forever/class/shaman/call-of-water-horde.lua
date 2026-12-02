@@ -98,7 +98,7 @@ return {
 	-- {npc:5895} Minor Manifestation of Water
 	["The {npc:5895}"] = "La {npc:5895}",
 	-- {object:113791} Brazier of Everfount · {npc:5895} Minor Manifestation of Water · {spell:8202} Sapta Sight · {item:7813} Shard of Water · {npc:5901} Islen Waterseer · {quest:63} Call of Water · {item:6637} Water Sapta · {npc:7007} Tiev Mordune
-	["The {object:113791} takes the bracers and the drops. A few seconds later the pure {npc:5895} rises on the stone in the middle of the pool: seen only while the {spell:8202} lasts, and it gives the {item:7813} for {npc:5901}. If it is gone first, {npc:5901}'s {quest:63} gives a fresh {item:6637} for {npc:7007}, just west of the shrine, who calls the spirit back."] = "",
+	["The {object:113791} takes the bracers and the drops. A few seconds later the pure {npc:5895} rises on the stone in the middle of the pool: seen only while the {spell:8202} lasts, and it gives the {item:7813} for {npc:5901}. If it is gone first, {npc:5901}'s {quest:63} gives a fresh {item:6637} for {npc:7007}, just west of the shrine, who calls the spirit back."] = "{object:113791} recibe los brazales y las gotas. Unos segundos después, la {npc:5895} pura se levanta sobre la piedra en el centro de la poza: solo se ve mientras dura {spell:8202}, y da {item:7813} para {npc:5901}. Si se va antes, {quest:63} de {npc:5901} da un {item:6637} nuevo para {npc:7007}, justo al oeste del santuario, que vuelve a llamar al espíritu.",
 
 	-- Step 20: Islen Waterseer
 	-- {npc:5901} Islen Waterseer · {area:392} Ratchet · {item:5177} Water Totem

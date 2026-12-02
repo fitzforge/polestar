@@ -35,7 +35,7 @@ return {
 	["Cast, then right-click the bobber when it splashes."] = "",
 
 	-- Step 6: Reach level 10
-	["Reach level 10"] = "",
+	["Reach level 10"] = "Llega a nivel 10",
 	-- {skill:356} Fishing
 	["Journeyman {skill:356} needs level 10."] = "",
 

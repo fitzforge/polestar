@@ -40,7 +40,7 @@ return {
 	-- Step 6: The Master's Glaive
 	-- {object:12666} Twilight Tome · {item:5251} Phial of Scrying · {object:10076} Scrying Bowl · {quest:948} Onu
 	-- plural, as words: Moonstalker Sires = {npc:2237} Moonstalker Sire
-	["Moonstalker Sires prowl the woods around the glaive. The {object:12666} is at the bottom of the crater, and the {item:5251} makes the {object:10076} that takes {quest:948}'s quest."] = "",
+	["Moonstalker Sires prowl the woods around the glaive. The {object:12666} is at the bottom of the crater, and the {item:5251} makes the {object:10076} that takes {quest:948}'s quest."] = "Los patriarcas Acechalunas merodean por el bosque alrededor de la guja. {object:12666} está en el fondo del cráter, y el {item:5251} crea {object:10076}, que recibe la misión de {quest:948}.",
 	-- plural, as words: Fine Moonstalker Pelts = {item:5386} Fine Moonstalker Pelt
 	["Fine Moonstalker Pelts"] = "Pelambres de Acechalunas refinadas",
 	-- {item:5352} Book: The Powers Below
@@ -119,7 +119,7 @@ return {
 
 	-- Step 21: Volcor
 	-- {area:455} Blackwood Den · {area:449} Master's Glaive
-	["{area:455} is in the hills east of the {area:449}."] = "",
+	["{area:455} is in the hills east of the {area:449}."] = "{area:455} está en las colinas al este de {area:449}.",
 	-- {npc:3692} Volcor · {area:455} Blackwood Den
 	["{npc:3692}, inside {area:455}"] = "{npc:3692}, dentro de {area:455}",
 	-- {npc:12298} Sickly Deer · {item:15826} Curative Animal Salve · {zone:1439} Darkshore
@@ -173,7 +173,7 @@ return {
 
 	-- Step 34: Pendant of the Sea Lion
 	-- {npc:11802} Dendrite Starblaze
-	["{npc:11802} is upstairs in his building, and the arrow cannot tell the floors apart."] = "",
+	["{npc:11802} is upstairs in his building, and the arrow cannot tell the floors apart."] = "{npc:11802} está en el piso de arriba de su edificio, y la flecha no distingue los pisos.",
 
 	-- Step 35: Dendrite Starblaze
 	-- {item:15885} Pendant of the Sea Lion · {npc:11802} Dendrite Starblaze · {quest:5061} Aquatic Form
