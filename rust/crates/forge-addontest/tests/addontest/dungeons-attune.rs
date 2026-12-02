@@ -949,6 +949,37 @@ emit({ why = why or false, goals = goals, note = def and def.steps[1].note or fa
 	assert_eq!(out[0]["note"], json!("Head of Kresh: inside Wailing Caverns."), "the step says what is inside where");
 }
 
+// The God Hakkar: Lookup's guide for the quest left the arrow on Yeh'kinya for "Collect Filled Egg of Hakkar"; no
+// source gives the egg, it is filled with the Essence of Hakkar, which drops inside the Sunken Temple (#4148). An
+// item objective the Codex says is made from an item the quest needs (madeFrom) goes where that item comes from:
+// the instance's entrance, the step saying what is inside.
+#[test]
+fn issue_4148_a_lookup_quest_guide_sends_an_item_made_from_a_drop_inside_an_instance_to_its_entrance() {
+	let f = Fx::new();
+	let mut c = f.codex.clone();
+	c["items"]["90061"] =
+		json!({ "id": 90061, "name": "Essence of Kresh", "quality": 1, "kind": "item", "spell": null, "reqLevel": null, "sources": [{ "type": "drop", "npc": 3653, "chance": 100 }] });
+	c["items"]["90063"] = json!({ "id": 90063, "name": "Filled Egg", "quality": 1, "kind": "item", "spell": null, "reqLevel": null, "sources": [] });
+	c["quests"]["90062"] = json!({ "id": 90062, "title": "The God Kresh", "level": 18, "minLevel": 10, "faction": null, "races": null, "classes": null,
+		"start": { "npc": [3448], "object": [], "item": [] }, "end": { "npc": [3448], "object": [] },
+		"objectives": [{ "type": "item", "id": 90063, "count": 1, "text": "Filled Egg", "madeFrom": [90061] }], "pre": [], "preAny": [], "rewards": [], "choices": [] });
+	let pk = pack_of(&c, &f.inputs);
+	let out = f.run(
+		&pk,
+		r#"
+Polestar.Set("lookup.enabled", true)
+local def, why = Polestar.Lookup.BuildGuide("quest", 90062)
+local goals = {}
+for i, goal in ipairs(def and def.steps[1].goals or {}) do goals[i] = goal.t .. " " .. (goal.map and table.concat({ goal.map, goal.x, goal.y }, " ") or "nowhere") end
+emit({ why = why or false, goals = goals, note = def and def.steps[1].note or false })"#,
+		"Horde",
+		"Tauren",
+	);
+	assert_eq!(out[0]["why"], json!(false));
+	assert_eq!(out[0]["goals"], json!(["accept 1413 52.2 31.9", "collect 1413 46 36.4", "turnin 1413 52.2 31.9"]), "the egg at the caverns' entrance, not the giver");
+	assert_eq!(out[0]["note"], json!("Essence of Kresh: inside Wailing Caverns."), "the step says what is inside where");
+}
+
 #[test]
 fn the_other_side_s_attunement_builds_no_guide() {
 	let f = Fx::new();
@@ -993,7 +1024,7 @@ fn keys_fixture(codex: &Value, inputs: &Value) -> (Value, Value) {
 	let mut table = inputs["attunementTable"].clone();
 	let list = table["attunements"].as_array_mut().unwrap();
 	list.push(json!({ "key": "wailing-caverns", "id": "sewer", "name": "Sewer Key", "kind": "key", "need": "one", "item": 90063, "goal": [90061], "onAccept": true, "note": "Opens the sewer." }));
-	list.push(json!({ "key": "wailing-caverns", "id": "tome", "name": "Tome of Secrets", "kind": "item", "need": "one", "item": 90066, "via": 90064, "useAt": { "kind": "npc", "id": 3448 }, "note": "Calls up a secret." }));
+	list.push(json!({ "key": "wailing-caverns", "id": "tome", "name": "Tome of Secrets", "kind": "item", "need": "one", "item": 90066, "via": 90064, "useAt": { "kind": "npc", "id": 3448 }, "viaWhere": "It lies on a table up the stairs.", "note": "Calls up a secret." }));
 	list.push(json!({ "key": "wailing-caverns", "id": "brand", "name": "The Serpent's Brand", "kind": "attunement", "need": "each", "goal": [90069], "note": "Lets you in." }));
 	let mut inp = inputs.clone();
 	inp["attunementTable"] = table;
@@ -1020,7 +1051,7 @@ stub.world.addItem(90063)
 emit(states("wailing-caverns", "sewer"))
 local tome = D.AttuneGuide("wailing-caverns", "tome")
 emit({ steps = describe(tome), chest = at(tome.steps[1].goals[1]), chestNote = tome.steps[1].goals[2].text,
-	use = at(tome.steps[2].goals[1]), made = at(tome.steps[2].goals[2]), useNote = tome.steps[2].note })
+	chestWhere = tome.steps[1].note or false, use = at(tome.steps[2].goals[1]), made = at(tome.steps[2].goals[2]), useNote = tome.steps[2].note })
 stub.world.addItem(90066)
 emit(states("wailing-caverns", "tome"))
 local brand = D.AttuneGuide("wailing-caverns", "brand")
@@ -1051,6 +1082,7 @@ emit({ steps = describe(brand), turnin = at(brand.steps[1].goals[2]), note = bra
 		])
 	);
 	assert_eq!(json!([tome["chest"], tome["chestNote"]]), json!(["1436 42.5 71.7", "Black Tome: inside The Deadmines."]), "a chest with no object name, at its instance's entrance");
+	assert_eq!(tome["chestWhere"], "It lies on a table up the stairs.", "#4424: the chest's step says where in the instance the tome lies");
 	assert_eq!(json!([tome["use"], tome["made"]]), json!(["1413 52.2 31.9", "1413 52.2 31.9"]), "used where Tonga stands");
 	assert_eq!(tome["useNote"], "Use Black Tome beside Tonga Runetotem: it becomes Tome of Secrets.");
 	assert_eq!(json!([made["done"], made["states"]]), json!([true, ["skip", "done"]]), "the made item owned: done");
@@ -1141,6 +1173,41 @@ emit(Polestar.UI.Attunements.StepWords(step, "open"))"#,
 		&fake_locale("itIT", &[("%s from %s", "%s da %s")]),
 	);
 	assert_eq!(out, vec![json!("Black Tome da Black Tome"), json!("Black Tome da Tomo nero")]);
+}
+
+#[test]
+fn the_next_step_uses_client_names_for_quest_givers_items_and_their_sources() {
+	let f = Fx::new();
+	let out = f.run_ui(
+		r#"
+local stepWords, names = Polestar.UI.Attunements.StepWords, Polestar.Names
+local npc = { kind = "npc", id = 31, name = "Elizabeth" }
+local item = { id = 42, name = "Key" }
+local object = { kind = "object", id = 53, name = "Door" }
+local quest = { kind = "quest", id = 64, title = "The quest", start = npc }
+local function lines()
+	return {
+		stepWords(quest, "open"),
+		stepWords({ kind = "drop", item = item, npc = npc }, "open"),
+		stepWords({ kind = "gift", item = item, npc = npc }, "open"),
+		stepWords({ kind = "use", from = item, at = object }, "open"),
+	}
+end
+emit(lines())
+names.AddChunk("itIT", "npc", 31, 31, "\n31\tElisabetta\n")
+names.AddChunk("itIT", "item", 42, 42, "\n42\tChiave\n")
+names.AddChunk("itIT", "object", 53, 53, "\n53\tPorta\n")
+names.AddChunk("itIT", "quest", 64, 64, "\n64\tLa missione\n")
+emit(lines())"#,
+		&fake_locale("itIT", &[("Pick up %s from %s", "Accetta %s da %s"), ("%s from %s", "%s da %s"), ("%s gives you %s", "%s ti dà %s"), ("Use %s beside %s", "Usa %s accanto a %s")]),
+	);
+	assert_eq!(
+		out,
+		vec![
+			json!(["Accetta The quest da Elizabeth", "Key da Elizabeth", "Elizabeth ti dà Key", "Usa Key accanto a Door"]),
+			json!(["Accetta La missione da Elisabetta", "Chiave da Elisabetta", "Elisabetta ti dà Chiave", "Usa Chiave accanto a Porta"]),
+		]
+	);
 }
 
 // ---------------------------------------------------------------------------

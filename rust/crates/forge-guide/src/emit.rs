@@ -39,7 +39,7 @@ pub fn header(lang: &str, command: &str, sources: &str) -> String {
 
 // ------------------------------------------------------------ emit.js
 
-pub const GUIDE_KEYS: [&str; 31] = [
+pub const GUIDE_KEYS: [&str; 33] = [
 	"id",
 	"pack",
 	"title",
@@ -50,6 +50,8 @@ pub const GUIDE_KEYS: [&str; 31] = [
 	"maxLevel",
 	"factionLevels",
 	"category",
+	"kind",
+	"skillLines",
 	"folder",
 	"keywords",
 	"collects",
@@ -72,25 +74,52 @@ pub const GUIDE_KEYS: [&str; 31] = [
 	"fresh",
 	"steps",
 ];
-/// `image` follows note, so a step without one is emitted as before; so does `section`.
-pub const STEP_KEYS: [&str; 10] = ["title", "note", "image", "label", "only", "when", "along", "skipto", "section", "goals"];
+/// `image` follows note, so a step without one is emitted as before; so does `section`. `via` (a leveling step of
+/// places only, a hidden hint on the way to the next step: resolve.rs, mark_vias) and `keep` (one kept as a step, its
+/// kind) come after `skipto`, so a step with neither is emitted as before.
+pub const STEP_KEYS: [&str; 12] = ["title", "note", "image", "label", "only", "when", "along", "skipto", "via", "keep", "section", "goals"];
 /// A step's picture: its path in the pack's addon folder (no extension) and its size in pixels.
 pub const IMAGE_KEYS: [&str; 3] = ["file", "w", "h"];
 /// A step's `when` predicates and a `next` option's (`nextWhen`, format 4), in this key order (`node`, a
 /// `taxi` predicate's flight master, sits where no other predicate has a value).
-pub const WHEN_KEYS: [&str; 22] =
-	["k", "neg", "op", "n", "frac", "q", "item", "spell", "name", "label", "area", "node", "map", "skillLine", "minLevel", "pre", "preAll", "closedBy", "parent", "faction", "standing", "points"];
+pub const WHEN_KEYS: [&str; 23] = [
+	"k",
+	"neg",
+	"op",
+	"n",
+	"frac",
+	"q",
+	"item",
+	"spell",
+	"name",
+	"label",
+	"area",
+	"node",
+	"map",
+	"skillLine",
+	"minLevel",
+	"pre",
+	"preAll",
+	"closedBy",
+	"parent",
+	"faction",
+	"standing",
+	"points",
+	"specs",
+];
 // Keys only the profession/reputation/exploration/achievement verbs use sit
 // where no other goal has a value, so adding them left older output unchanged.
 // `z` (heights.js) follows y, `node` and `area` (places.js) precede map: a
 // goal without them is emitted as before.
-pub const GOAL_KEYS: [&str; 93] = [
+pub const GOAL_KEYS: [&str; 96] = [
 	"t",
 	"class",
 	// `train class`: its step's zone (uiMapID), whose trainers the Engine ranks first (#1357).
 	"zone",
 	"spell",
 	"spellName",
+	// A `spec` goal's spells, of which a character learns one (format 12).
+	"specs",
 	// A `buff` or `equip` goal the other way round: done while the aura is gone or the item is not worn (format 11).
 	"off",
 	"faction",
@@ -112,6 +141,8 @@ pub const GOAL_KEYS: [&str; 93] = [
 	"objName",
 	"item",
 	"itemName",
+	// A `learn` goal's recipe makes this item: the profession window draws its icon.
+	"makes",
 	"count",
 	// A `collect … gather`: the item's gather way, true or { max, min, rank, skill, skillLine } (Core/Materials.lua).
 	"gather",
@@ -166,6 +197,8 @@ pub const GOAL_KEYS: [&str; 93] = [
 	"optional",
 	// One of its step's `either` set (format 11).
 	"either",
+	// A fishing lure's row: shown only at the step's waters while the pole wears none.
+	"lure",
 	"only",
 	"profLine",
 	"profName",
@@ -205,8 +238,14 @@ pub const GOAL_KEYS: [&str; 93] = [
 const REAGENT_KEYS: [&str; 3] = ["item", "itemName", "count"];
 /// A `complete` goal's `objs`: each objective's text and count.
 const OBJ_KEYS: [&str; 2] = ["text", "count"];
-/// `z` (heights.js) follows y in candidates and spawn areas as in goals.
-pub const CANDIDATE_KEYS: [&str; 13] = ["npc", "npcName", "map", "x", "y", "z", "f", "faction", "races", "classes", "lvl", "rate", "spawns"];
+/// `z` (heights.js) follows y in candidates and spawn areas as in goals. A gathering area (`area <zone> "<name>" …`)
+/// adds `lap` (seconds a sweep), `gain` (skill points) or `yield` (items) a sweep, its `respawn`, `starter`, name
+/// (`area`, `aid`, `near`), `count`, beasts' `levels`, `items`, the rank it asks (`skill`), the node kinds gathered
+/// there (`nodes`), the creatures skinned there (`beasts`), outline (`poly`) and a water's fishing `stands`.
+pub const CANDIDATE_KEYS: [&str; 29] = [
+	"npc", "npcName", "map", "x", "y", "z", "f", "faction", "races", "classes", "lvl", "rate", "spawns", "lap", "gain", "yield", "respawn", "starter", "area", "aid", "near", "count", "levels",
+	"items", "skill", "nodes", "beasts", "poly", "stands",
+];
 /// A collect's `fromNpcs`: the creatures its point and spawn areas belong to.
 const SOURCE_NPC_KEYS: [&str; 2] = ["npc", "npcName"];
 /// Spawn areas: map-percent centre in the goal's map and frame, its height,
@@ -216,8 +255,9 @@ const SOURCE_NPC_KEYS: [&str; 2] = ["npc", "npcName"];
 const SPOT_KEYS: [&str; 7] = ["x", "y", "z", "r", "n", "alt", "lvl"];
 /// A turn-in's `rewards = { choices, items, money, xp }`: item lists in this order.
 const REWARD_KEYS: [&str; 3] = ["item", "itemName", "quality"];
-/// A guide's `reward = { ... }`: an item (`choice` when one of several), a spell or words.
-const GUIDE_REWARD_KEYS: [&str; 7] = ["item", "itemName", "quality", "choice", "spell", "spellName", "text"];
+/// A guide's `reward = { ... }`: an item (`choice` when one of several, `group` its choice line when there are
+/// several), a spell or words.
+const GUIDE_REWARD_KEYS: [&str; 8] = ["item", "itemName", "quality", "choice", "group", "spell", "spellName", "text"];
 /// A profession guide's `sections` (`section <Profession> <from>-<to>`): its skill-range headings.
 const SECTION_KEYS: [&str; 4] = ["skill", "skillLine", "from", "to"];
 
@@ -638,7 +678,8 @@ enum Steps {
 	/// In the guide's table.
 	Inline,
 	/// Deferred: one source string (`stepsSrc`, `return { ... }`, run on first read) with
-	/// `stepCount`; the guide registers for every character (a side shelf of our pack).
+	/// `stepCount`; the guide registers for every character (a side shelf of our pack, or any guide
+	/// of a pack that loads on demand).
 	Shelf,
 	/// Deferred, and the guide registers only for a character of one of its classes
 	/// (Polestar.PartWants): a race part's guide.
@@ -868,6 +909,13 @@ pub fn emit_own_guides(entries: &[V]) -> String {
 	emit_sorted(entries, |g| if crate::project::shelf(g) { Steps::Shelf } else { Steps::Inline }, true)
 }
 
+/// Guides.lua of a community pack that loads on demand (pack.json `load`) and of its faction parts: as
+/// our pack's (emit_own_guides), with every guide's steps deferred, read in when the guide is opened and
+/// given back (Guides.Release) when no tab shows it.
+pub fn emit_on_demand_guides(entries: &[V]) -> String {
+	emit_sorted(entries, |_| Steps::Shelf, true)
+}
+
 fn emit_sorted(entries: &[V], steps: impl Fn(&V) -> Steps, packed: bool) -> String {
 	let mut sorted: Vec<&V> = entries.iter().collect();
 	sorted.sort_by(|a, b| {
@@ -1058,10 +1106,24 @@ pub fn emit_faction_toc(manifest: &V, faction: &str, iface: &str, races: &[&str]
 }
 
 /// The ids of guides a cutover retired (retired.json), after the pack's guides
-/// in Guides.lua: Polestar opens a saved tab of one as its successor.
-pub fn emit_retired(pack_id: &str, ids: &[String]) -> String {
-	let lines: Vec<String> = ids.iter().map(|id| format!("\t{},", lua_string(id))).collect();
+/// in Guides.lua: Polestar opens a saved tab of one as its successor. Every id
+/// is in the list part; one with a `to` names it in the hash part too
+/// (`["<old id>"] = "<new id>"`), which a Polestar from before targets reads past.
+pub fn emit_retired(pack_id: &str, ids: &[crate::project::Retired]) -> String {
+	let mut lines: Vec<String> = ids.iter().map(|r| format!("\t{},", lua_string(&r.id))).collect();
+	lines.extend(ids.iter().filter_map(|r| r.to.as_ref().map(|to| format!("\t[{}] = {},", lua_string(&r.id), lua_string(to)))));
 	format!("\nPolestar.RetireGuides({}, {{\n{}\n}})\n", lua_string(pack_id), lines.join("\n"))
+}
+
+/// Polestar's own pack: the guide ids each faction part registers, after the
+/// guides in Guides.lua, one string per part key ("Alliance": every race's,
+/// "Alliance_Human": one race's), each id on a line of its own between
+/// newlines. Polestar loads the other faction's part for a saved tab only when
+/// its key for the character lists the tab's id (Core/Guides.lua PartGuides, #3924).
+/// Called only when the Polestar reading it has it (one from before has not).
+pub fn emit_part_index(pack_id: &str, index: &[(String, Vec<String>)]) -> String {
+	let lines: Vec<String> = index.iter().map(|(k, ids)| format!("\t[{}] = {},", lua_string(k), lua_string(&format!("\n{}\n", ids.join("\n"))))).collect();
+	format!("\nif Polestar.PartGuides then Polestar.PartGuides({}, {{\n{}\n}}) end\n", lua_string(pack_id), lines.join("\n"))
 }
 
 /// A point of an experimental index entry (`start`, `focus`).

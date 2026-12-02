@@ -436,7 +436,8 @@ emit({ worst = worst / 100000, budget = Path.budget, pumps = pumps, decodes = (P
 
 // A search leaves its decoded clusters for the next one (a walk or measure from nearby reads the same clusters): a
 // second search over them, once the first is done and the queue empty, decodes nothing. After Path.restSeconds with
-// no search they are dropped (but the one the player stands in), and the same search decodes them again.
+// no search they are dropped (but the one the player stands in), and the same search decodes them again. Five minutes
+// since 0.4.4 (Fitz's pick): a walk asked 4 minutes after the last search (a craft between two trainers) decodes nothing.
 #[test]
 fn a_search_s_clusters_stay_decoded_for_the_next_search_until_the_router_has_rested_path_restseconds() {
 	let got = run(
@@ -452,19 +453,22 @@ local function walk()
 	return { found = got ~= nil and #got > 1, decodes = (Path.decodes or 0) - d0 }
 end
 local first = walk()
+stub.advance(240)
+local four = walk()
 stub.advance(Path.restSeconds - 5)
 local again = walk()
 stub.advance(Path.restSeconds + 1)
 local rested = walk()
-emit({ first = first, again = again, rested = rested, restSeconds = Path.restSeconds })"#,
+emit({ first = first, four = four, again = again, rested = rested, restSeconds = Path.restSeconds })"#,
 		"",
 		vec![Addon::name("Polestar_Nav")],
 	);
-	assert_eq!(got["restSeconds"], 60);
-	for k in ["first", "again", "rested"] {
+	assert_eq!(got["restSeconds"], 300);
+	for k in ["first", "four", "again", "rested"] {
 		assert_eq!(got[k]["found"], true, "{k}: {got}");
 	}
 	assert!(got["first"]["decodes"].as_i64().unwrap() > 0, "{got}");
+	assert_eq!(got["four"]["decodes"], 0, "the same walk 4 minutes later decodes nothing: {got}");
 	assert_eq!(got["again"]["decodes"], 0, "the same walk again within the rest decodes nothing: {got}");
 	assert!(got["rested"]["decodes"].as_i64().unwrap() > 0, "after the rest the clusters were dropped: {got}");
 }

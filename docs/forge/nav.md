@@ -694,7 +694,10 @@ import: one command, `tools/nav/repack.sh`, with `--check` to repack and check t
   out comes back as a one-way arc down, so walks still go down the face, never up it. The cut clusters' entrance
   edges are priced again where the cut changed their walk (dearer by the way round, gone with no way left); the
   others keep their costs. PACK.json's `cuts` counts them. Add a cut only where players' recordings or a report show
-  the face can't be climbed (Ghost Walker Post's east face, #2316).
+  the face can't be climbed (Ghost Walker Post's east face, #2316). A cut marked `"wall": true` closes its line both
+  ways: every move across it inside the band goes, level ones too, and none comes back as an arc, so no walk passes
+  it and the ground on each side is still walked to it. Walls keep walks out of a passage no player on their own
+  should take (the Terrorweb Tunnel between the Plaguelands, #4239).
 - Ground no player reaches is left out of his maps (`pack/reach.rs`, Shortest Path Forever v1.33's rule,
   ported): a walk is followed from every fixed place (flight masters and inns by their NPC's spawn in
   `data/forever/spawnz.json`, boat, zeppelin, tram and lift landings and portal ends from `travel.json`, the travel
@@ -771,6 +774,18 @@ forge nav layers hubs --dir data/local/nav4
   the client's FactionTemplate table and named by the AreaTable area under them (the grid's area
   ids; the tables cached for the grid's build under `data/sources/wago`). It writes
   `nav-layers/hubs.json`.
+
+  A **road passage** (`rust/crates/forge-nav/src/hub-passages.json`, compiled in) is a hostile post the
+  only road between two parts of a continent runs through. Every hub of the passage's side whose disks
+  its `road` line crosses is written with `"passage": true`: it stays listed (a walk through it still
+  reads "Hostile town" in the journey), but its disks price no walk, in the walking maps' hub bits
+  (`forge nav pack`) and in the walk graphs (`forge nav prepare`), so the walk keeps to the road
+  instead of going round many times as far. Add one only for the only road through a hostile post:
+  the sweep of guide walks near hostile hubs, routed with the side's price and with none, shows walks
+  many times their hub-free length that all go round that post, and there is no other way through. A
+  post with a way round, however long, is no passage. The one passage: the Dun Algaz pass (Alliance
+  posts on the road from the Wetlands into Loch Modan), the Horde's only road between the Eastern
+  Kingdoms' north and south, which they walked round by the coast past Stormwind.
 - Both are ports of the Node layers (tools/lib/nav/layers): byte-identical on
   rust/tests/golden/nav-layers, and `hubs.json` on the 1.60.1.70425 grid.
 
