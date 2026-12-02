@@ -535,16 +535,25 @@ fn item_timers(q: &V, items: &V) -> Vec<String> {
 		}
 		let it = items.get(&id);
 		let secs = it.get("duration").num();
-		let Some(name) = it.get("name").as_str() else { continue };
+		let name = it.get("name");
+		let Some(name) = name.as_str() else { continue };
 		if !(secs >= 60.0) {
 			continue;
 		}
 		let span = if secs >= 3600.0 && secs % 3600.0 == 0.0 {
 			let h = (secs / 3600.0) as i64;
-			if h == 1 { "1 hour".to_string() } else { format!("{h} hours") }
+			if h == 1 {
+				"1 hour".to_string()
+			} else {
+				format!("{h} hours")
+			}
 		} else {
 			let m = (secs / 60.0).round() as i64;
-			if m == 1 { "1 minute".to_string() } else { format!("{m} minutes") }
+			if m == 1 {
+				"1 minute".to_string()
+			} else {
+				format!("{m} minutes")
+			}
 		};
 		out.push(format!("{name} leaves your bags {span} after you get it."));
 	}
