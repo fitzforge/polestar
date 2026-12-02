@@ -9,130 +9,130 @@ return {
 	-- Step 1: Learn Fishing
 	-- {skill:356} Fishing
 	["Learn {skill:356}"] = "Aprende {skill:356}",
-	["No character level needed."] = "",
+	["No character level needed."] = "No hace falta nivel de personaje.",
 
 	-- Step 2: Buy a Fishing Pole
 	-- {item:6256} Fishing Pole
-	["Buy a {item:6256}"] = "",
-	["Equipped like a weapon while you fish."] = "",
+	["Buy a {item:6256}"] = "Compra un {item:6256}",
+	["Equipped like a weapon while you fish."] = "Se equipa como un arma mientras pescas.",
 
 	-- Step 3: Buy 2 Shiny Baubles
 	-- plural, as words: Shiny Baubles = {item:6529} Shiny Bauble
-	["Buy 2 Shiny Baubles"] = "",
+	["Buy 2 Shiny Baubles"] = "Compra 2 adornos lustrosos",
 	-- {skill:356} Fishing
-	["A lure: +25 {skill:356} for ten minutes."] = "",
+	["A lure: +25 {skill:356} for ten minutes."] = "Un cebo: +25 de {skill:356} durante diez minutos.",
 
 	-- Step 4: Equip the Fishing Pole
 	-- {item:6256} Fishing Pole
-	["Equip the {item:6256}"] = "",
+	["Equip the {item:6256}"] = "Equípate {item:6256}",
 	-- {skill:356} Fishing
-	["{skill:356} needs the pole in your hands."] = "",
+	["{skill:356} needs the pole in your hands."] = "{skill:356} necesita la caña en tus manos.",
 
 	-- Step 5: Fish lakes and coasts until 75 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
-	["Fish lakes and coasts until 75 · {skill:356}: Professions tab (K by default)"] = "",
-	["Every catch gives a point below 75."] = "",
-	["Cast, then right-click the bobber when it splashes."] = "",
+	["Fish lakes and coasts until 75 · {skill:356}: Professions tab (K by default)"] = "Pesca en lagos y costas hasta 75 · {skill:356}: pestaña de Profesiones (K por defecto)",
+	["Every catch gives a point below 75."] = "Cada captura da un punto por debajo de 75.",
+	["Cast, then right-click the bobber when it splashes."] = "Lanza y luego haz clic derecho en el corcho cuando salpique.",
 
 	-- Step 6: Reach level 10
-	["Reach level 10"] = "",
+	["Reach level 10"] = "Llega a nivel 10",
 	-- {skill:356} Fishing
-	["Journeyman {skill:356} needs level 10."] = "",
+	["Journeyman {skill:356} needs level 10."] = "{skill:356} de oficial requiere nivel 10.",
 
 	-- Step 7: Train Journeyman Fishing
 	-- {skill:356} Fishing
-	["Train Journeyman {skill:356}"] = "",
+	["Train Journeyman {skill:356}"] = "Entrena {skill:356} de oficial",
 	-- {skill:356} Fishing
-	["Needs {skill:356} skill 50 and level 10."] = "",
+	["Needs {skill:356} skill 50 and level 10."] = "Requiere {skill:356} 50 y nivel 10.",
 
 	-- Step 8: Buy 5 Nightcrawlers
 	-- {item:6530} Nightcrawlers
-	["Buy 5 {item:6530}"] = "",
+	["Buy 5 {item:6530}"] = "Compra 5 {item:6530}",
 	-- {skill:356} Fishing
-	["A lure: +50 {skill:356} for ten minutes."] = "",
+	["A lure: +50 {skill:356} for ten minutes."] = "Un cebo: +50 de {skill:356} durante diez minutos.",
 
 	-- Step 9: Fish lakes and coasts until 150 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
-	["Fish lakes and coasts until 150 · {skill:356}: Professions tab (K by default)"] = "",
-	["With the lure on, these waters lose no fish."] = "",
+	["Fish lakes and coasts until 150 · {skill:356}: Professions tab (K by default)"] = "Pesca en lagos y costas hasta 150 · {skill:356}: pestaña de Profesiones (K por defecto)",
+	["With the lure on, these waters lose no fish."] = "Con el cebo puesto, en estas aguas no se escapan peces.",
 
 	-- Step 10: Reach level 20
-	["Reach level 20"] = "",
+	["Reach level 20"] = "Llega a nivel 20",
 	-- {skill:356} Fishing
-	["Expert {skill:356} needs level 20."] = "",
+	["Expert {skill:356} needs level 20."] = "{skill:356} de experto requiere nivel 20.",
 
 	-- Step 11: Buy Expert Fishing - The Bass and You · Old Man Heming, Booty Bay
 	-- {item:16083} Expert Fishing - The Bass and You · {npc:2626} Old Man Heming · {area:35} Booty Bay
-	["Buy {item:16083} · {npc:2626}, {area:35}"] = "",
-	["Sold there only, or at the Auction House."] = "",
+	["Buy {item:16083} · {npc:2626}, {area:35}"] = "Compra {item:16083} · {npc:2626}, {area:35}",
+	["Sold there only, or at the Auction House."] = "Solo se vende ahí, o en la casa de subastas.",
 
 	-- Step 12: Read Expert Fishing - The Bass and You
 	-- {item:16083} Expert Fishing - The Bass and You
 	-- was: ["Buy and read {item:16083} (Expert {skill:356})"] = "Compra y lee {item:16083} (Experto de {skill:356})"
-	["Read {item:16083}"] = "",
+	["Read {item:16083}"] = "Lee {item:16083}",
 	-- {skill:356} Fishing
-	["Teaches Expert {skill:356}: skill 125, level 20."] = "",
+	["Teaches Expert {skill:356}: skill 125, level 20."] = "Enseña {skill:356} de experto: habilidad 125, nivel 20.",
 
 	-- Step 13: Buy 11 Bright Baubles
 	-- {item:6532} Bright Baubles
-	["Buy 11 {item:6532}"] = "",
+	["Buy 11 {item:6532}"] = "Compra 11 {item:6532}",
 	-- {skill:356} Fishing
-	["A lure: +75 {skill:356} for ten minutes."] = "",
+	["A lure: +75 {skill:356} for ten minutes."] = "Un cebo: +75 de {skill:356} durante diez minutos.",
 
 	-- Step 14: Fish lakes and coasts until 225 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
-	["Fish lakes and coasts until 225 · {skill:356}: Professions tab (K by default)"] = "",
+	["Fish lakes and coasts until 225 · {skill:356}: Professions tab (K by default)"] = "Pesca en lagos y costas hasta 225 · {skill:356}: pestaña de Profesiones (K por defecto)",
 
 	-- Step 15: Reach level 35
-	["Reach level 35"] = "",
+	["Reach level 35"] = "Llega a nivel 35",
 	-- {npc:12919} Nat Pagle
-	["{npc:12919}'s quest needs level 35."] = "",
+	["{npc:12919}'s quest needs level 35."] = "La misión de {npc:12919} requiere nivel 35.",
 
 	-- Step 16: Accept Nat Pagle, Angler Extreme · Nat Pagle, Dustwallow Marsh
 	-- {quest:6607} Nat Pagle, Angler Extreme · {npc:12919} Nat Pagle · {zone:1445} Dustwallow Marsh
-	["Accept {quest:6607} · {npc:12919}, {zone:1445}"] = "",
-	["His island lies off the coast south of Theramore."] = "",
+	["Accept {quest:6607} · {npc:12919}, {zone:1445}"] = "Acepta {quest:6607} · {npc:12919}, {zone:1445}",
+	["His island lies off the coast south of Theramore."] = "Su isla está frente a la costa, al sur de Theramore.",
 
 	-- Step 17: Fish a Sar'theris Striker · Desolace · Fishing: Professions tab (K by default)
 	-- {item:16968} Sar'theris Striker · {zone:1443} Desolace · {skill:356} Fishing
-	["Fish a {item:16968} · {zone:1443} · {skill:356}: Professions tab (K by default)"] = "",
-	["It bites only here, about one catch in five."] = "",
+	["Fish a {item:16968} · {zone:1443} · {skill:356}: Professions tab (K by default)"] = "Pesca un {item:16968} · {zone:1443} · {skill:356}: pestaña de Profesiones (K por defecto)",
+	["It bites only here, about one catch in five."] = "Solo pica aquí, más o menos una captura de cada cinco.",
 
 	-- Step 18: Buy 2 Bright Baubles
 	-- {item:6532} Bright Baubles
-	["Buy 2 {item:6532}"] = "",
+	["Buy 2 {item:6532}"] = "Compra 2 {item:6532}",
 	-- {zone:1444} Feralas
-	["Fish get away in {zone:1444} below 300."] = "",
+	["Fish get away in {zone:1444} below 300."] = "En {zone:1444} los peces se escapan por debajo de 300.",
 
 	-- Step 19: Fish a Feralas Ahi · Feralas · Fishing: Professions tab (K by default)
 	-- {item:16967} Feralas Ahi · {zone:1444} Feralas · {skill:356} Fishing
-	["Fish a {item:16967} · {zone:1444} · {skill:356}: Professions tab (K by default)"] = "",
+	["Fish a {item:16967} · {zone:1444} · {skill:356}: Professions tab (K by default)"] = "Pesca un {item:16967} · {zone:1444} · {skill:356}: pestaña de Profesiones (K por defecto)",
 
 	-- Step 20: Fish a Savage Coast Blue Sailfin · Stranglethorn Vale · Fishing: Professions tab (K by default)
 	-- {item:16969} Savage Coast Blue Sailfin · {zone:1434} Stranglethorn Vale · {skill:356} Fishing
-	["Fish a {item:16969} · {zone:1434} · {skill:356}: Professions tab (K by default)"] = "",
+	["Fish a {item:16969} · {zone:1434} · {skill:356}: Professions tab (K by default)"] = "Pesca un {item:16969} · {zone:1434} · {skill:356}: pestaña de Profesiones (K por defecto)",
 
 	-- Step 21: Fish a Misty Reed Mahi Mahi · Swamp of Sorrows · Fishing: Professions tab (K by default)
 	-- {item:16970} Misty Reed Mahi Mahi · {zone:1435} Swamp of Sorrows · {skill:356} Fishing
-	["Fish a {item:16970} · {zone:1435} · {skill:356}: Professions tab (K by default)"] = "",
+	["Fish a {item:16970} · {zone:1435} · {skill:356}: Professions tab (K by default)"] = "Pesca un {item:16970} · {zone:1435} · {skill:356}: pestaña de Profesiones (K por defecto)",
 
 	-- Step 22: Hand in Nat Pagle, Angler Extreme · Nat Pagle, Dustwallow Marsh
 	-- {quest:6607} Nat Pagle, Angler Extreme · {npc:12919} Nat Pagle · {zone:1445} Dustwallow Marsh
-	["Hand in {quest:6607} · {npc:12919}, {zone:1445}"] = "",
+	["Hand in {quest:6607} · {npc:12919}, {zone:1445}"] = "Entrega {quest:6607} · {npc:12919}, {zone:1445}",
 
 	-- Step 23: Train Artisan Fishing
 	-- {skill:356} Fishing
-	["Train Artisan {skill:356}"] = "",
+	["Train Artisan {skill:356}"] = "Entrena {skill:356} de artesano",
 	-- {npc:12919} Nat Pagle
-	["{npc:12919} teaches it after his quest."] = "",
+	["{npc:12919} teaches it after his quest."] = "{npc:12919} la enseña después de su misión.",
 
 	-- Step 24: Buy 16 Bright Baubles
 	-- {item:6532} Bright Baubles
-	["Buy 16 {item:6532}"] = "",
+	["Buy 16 {item:6532}"] = "Compra 16 {item:6532}",
 
 	-- Step 25: Fish lakes and coasts until 300 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
-	["Fish lakes and coasts until 300 · {skill:356}: Professions tab (K by default)"] = "",
+	["Fish lakes and coasts until 300 · {skill:356}: Professions tab (K by default)"] = "Pesca en lagos y costas hasta 300 · {skill:356}: pestaña de Profesiones (K por defecto)",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Any {skill:356} trainer of your faction teaches Apprentice {skill:356} (character level 5); the arrow picks the nearest. Buy a {item:6256} from a trade goods or fishing vendor and equip it."] = "Cualquier instructor de {skill:356} de tu facción enseña Aprendiz de {skill:356} (nivel de personaje 5); la flecha elige el más cercano. Compra una {item:6256} a un mercader de suministros comerciales o de pesca y equípala.",
