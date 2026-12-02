@@ -1881,6 +1881,7 @@ Polestar.Engine.GetStepView(i, shared?) -> view | nil   -- built afresh; shared 
 Polestar.Engine.GetSection(i) -> { index, title, skill, skillLine, from, to, rank, state } | nil   -- the skill range step i of a profession guide is under (GUIDE_FORMAT.md, "Sections"): title "First Aid 1-40" (the client's profession name), state "done" (the player's skill reached `to`), "current" (the first range it has not) or "ahead"; the view's `section`. The steps of a done range are done unless one trains a rank the player lacks, and a range's counted collect/buy goals ask for their count less what its `craft … until` goals would have used from `from` to the skill (Own.needOf)
 Polestar.Engine.Next() / Prev() / Goto(i)    -- look at another step; changes nothing (Goto un-skips its target)
 Polestar.Engine.Skip() -> stepIndex         -- skip the step shown, saved; fires PLAYER_SKIPPED_STEP
+Polestar.Engine.SkipWarning() -> { level, you } | nil   -- the step shown grinds to a level and skipping it leaves the player more than a level under the quests after it (#4948): the window asks before it skips
 Polestar.Engine.Unskip(i) -> bool           -- undo a skip
 Polestar.Engine.SkipUpTo(i) -> n             -- party sync accepted: skip the open steps from the live one up to i (ticks, skips kept); one undo of the first takes all back
 Polestar.Engine.GetLiveStep() -> i | nil    -- the first open step, whatever step is shown
@@ -2882,7 +2883,15 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   step's quests by hand brings the rest back too (#1372). A leveling guide
   skipped to its end finishes, hands off and asks as before. With no step
   open, the guide menu's Skip this step is off and `/polestar skip` says
-  there is nothing to skip.
+  there is nothing to skip. A grind step that would leave the player more
+  than a level under the quests the guide takes after it
+  (`Engine.SkipWarning()`: `Engine.GrindHint`'s lowest level against the
+  player's level and its share, `Own.SKIP_BEHIND` 1; #4948) asks before the
+  window's Skip, the menu's or `/polestar skip` skips it (`GF.SkipStep`:
+  "Skip this grind? The next quests are level 44, you are 42.", Skip it or
+  Cancel; the answer skips only the step it was asked for). The gamepad
+  interface has no such window: it says so in chat, and a second skip within
+  10 seconds skips.
 - **Quests that leave the log** after the route has passed their accept
   (abandoned, failed): the live step does not jump back to the giver
   unasked. A quest that left the log this session (`QUEST_REMOVED`, until it
@@ -11466,7 +11475,18 @@ levels or more ahead, "Level with <leveling guide> meanwhile: this guide picks
 up at level N" (`GF.LevelBack`: the tab the class quest heads-up opened it
 from, else an open leveling guide's tab, else `Engine.StartingGuide()` for a
 new tab; a click shows that tab or opens it, the guide waiting keeps its own),
-before the dungeon line; and
+before the dungeon line (`UI.DungeonToast.GrindLine`: "Or run Wailing
+Caverns (17–24) with a group: 2 quests to pick up first."). When the grind
+would take over an hour at the XP tracker's rate (`DT.GrindSeconds`: the
+goal's XP to go less what the finished quests give; #4948) the dungeon leads
+instead (`DT.GrindLead`): its line comes above the level goal's row and says
+what its quests to take now give (`Dungeons.QuestXP`'s ready ones, in
+`UI.LevelTip.Text`'s words: "Run <dungeon> (<its levels>) with a group: 4
+quests, +1.4 levels toward level 44."; shorter than the line under the goal,
+so it holds its two lines), and the goal's row follows with the grind's time
+("4,200 XP to go · grind ≈1h 24m at your pace", `DT.GrindLeadSeconds`); once it leads
+it keeps leading down to 50 minutes (`DT.LEAD_BACK`). With no rate, or no
+dungeon, the step reads as before. And
 with `GF.OFF_ROUTE_NUDGE` (3) or more quests in the log off the route
 (`RoutePlan.OffRoute`, worked out when the step changes) a line that opens
 the quest room on them (`UI.ShowQuestRoom("offroute")`); off with
