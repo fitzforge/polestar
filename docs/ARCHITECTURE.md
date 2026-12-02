@@ -98,6 +98,24 @@ installed and cleared when it stands down; "Nav API").
 Everything else is `local` or lives on the `Polestar` table. Named frames must
 be prefixed `Polestar`.
 
+### Events and functions the game refuses
+
+`rust/crates/forge-addontest/tests/addontest/restricted-api.rs` fails a build
+whose addon code names an event Forever closes to addons (its API
+documentation's `CallbackEvent` events: the combat log, `ENCOUNTER_STATE_CHANGED`,
+`MINIMAP_PING` and the rest; registering one draws the blocked-action popup,
+#4862), calls a function the game refuses addon code (`SetRaidTarget` and the
+other raid mark and targeting functions, #4449), or calls one it refuses in a
+fight (`SetPassThroughButtons`, `SetPropagateMouseClicks`,
+`SetPropagateMouseMotion`, `SetPropagateKeyboardInput`, the key binding
+functions) with no combat check before it in the same function: a call of
+`InCombatLockdown` or of a function that makes one (`Compat.InCombat`,
+`QoL.Secure`, a file's own `combat()`). A function handed to `QoL.Secure` or
+registered for `PLAYER_REGEN_ENABLED` is checked; a file's local helper is
+checked when every call of it is. A call that runs only out of combat for a
+reason the test cannot see says why on its line or the line above:
+`-- out of combat: <why>`.
+
 ## Core
 
 `local ADDON, ns = ...` in every file; `Polestar = ns` is set once in
