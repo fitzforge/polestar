@@ -582,7 +582,7 @@ async function sweep({ navDir, places, geo, walked = null, travel = {}, spawnz =
 		}
 		p.starts = chosen.slice(0, 3).map(({ s, r }) => {
 			const dry = r.surfaces.filter((x) => !(x.marks & 1));
-			return { x: s.x, y: s.y, z: dry.length === 1 ? dry[0].z : null, voters: s.voters, d: s.d };
+			return { x: s.x, y: s.y, z: dry.length === 1 ? dry[0].z : null, zs: dry.map((x) => x.z), voters: s.voters, d: s.d };
 		});
 		p.people = walked ? walked.near(p.c, p.x, p.y, 5, 'ground') : null;
 	}
@@ -809,13 +809,18 @@ function judge(p) {
 		const s = p.starts[k];
 		const straight = Math.hypot(s.x - p.x, s.y - p.y);
 		const w = ways[k];
-		const climb = s.z === null ? 0 : CLIMB * Math.abs(a.node[2] - s.z);
-		const e = w ? { k, yards: r.yards, players: w.yards, excess: r.yards - (DETOUR * w.yards + DETOUR_YD + climb) } : { k, yards: r.yards, straight, excess: r.yards - (STRAIGHT * straight + STRAIGHT_YD + climb) };
+		// the climb from the start's floor (a start without a height: its floor furthest from the place's, as the
+		// players' 2D way runs under a platform or round a stair the maps walk up), allowed for: the players' yards
+		// are then a lower bound, never a detour by themselves
+		const zs = s.z === null ? s.zs || [] : [s.z];
+		const dz = zs.length ? Math.max(...zs.map((z) => Math.abs(a.node[2] - z))) : 0;
+		const climb = CLIMB * dz;
+		const e = w ? { k, yards: r.yards, players: w.yards, climb: dz, excess: r.yards - (DETOUR * w.yards + DETOUR_YD + climb) } : { k, yards: r.yards, straight, climb: dz, excess: r.yards - (STRAIGHT * straight + STRAIGHT_YD + climb) };
 		// a start with the players' way first; then the least excess
 		if (!best || (!!w && !best.players) || (!!w === !!best.players && e.excess < best.excess)) best = e;
 	});
 	p.route = { yards: Math.round(best.yards), start: best.k };
-	p.detour = best.players ? { yards: Math.round(best.yards), players: best.players, ratio: +(best.yards / best.players).toFixed(2) } : { yards: Math.round(best.yards), straight: Math.round(best.straight), ratio: +(best.yards / Math.max(1, best.straight)).toFixed(2) };
+	p.detour = best.players ? { yards: Math.round(best.yards), players: best.players, ratio: +(best.yards / best.players).toFixed(2), climb: Math.round(best.climb) } : { yards: Math.round(best.yards), straight: Math.round(best.straight), ratio: +(best.yards / Math.max(1, best.straight)).toFixed(2), climb: Math.round(best.climb) };
 	p.way = best.players ? best.k : null;
 	if (best.excess > 0) p.verdict = 'detour';
 }
