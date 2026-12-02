@@ -140,6 +140,7 @@ Messages:
 | `NAME_LEARNED` | kind ("npc" \| "object"), id | Names, when a name learned in play is new or changed (the Codex, Dungeons and ItemDB caches drop their copy) |
 | `STEP_SKIPPED` | fromStep, toStep or nil, `{ { quest, title, reason, text }, ... }` | Engine, active tab, just before `STEP_CHANGED` (or `STEP_UPDATED`): the live step, or the step the player looks at as it follows forward, moved past a step whose open quest goals became unavailable (reasons as in "Unavailable quests"); while the player looks at another step the notice waits and fires once they are back on the live step, toStep being it |
 | `PLAYER_SKIPPED_STEP` | guideId, stepIndex | Engine, after `Skip()` (the window, the menu, `/polestar skip`): the guide window offers the undo |
+| `PLAYER_CHOSE_STEP` | guideId, stepIndex | Engine, after `Goto(i)` (a click on a step in the list) leaves the view on another step than the live one: Free mode pins that step's quest |
 | `PLAYER_SKIPPED_QUEST` | questID, title or nil, ownUndo or nil | Engine, after `SkipQuest(questID)` (a quest's line, right-clicked): the guide window offers the undo; not with `ownUndo` (`SkipQuest(questID, true, true)`: the hand-in trip's "Left out: …" carries it) |
 | `PLAYER_UNSKIPPED_QUEST` | questID | Engine, after `SkipQuest(questID, false)` (a quest's line, the banner's Undo, the step list's Unskip it): the open step list redraws |
 | `WAYPOINT_CHANGED` | waypoint or nil | Engine (and Nav when an override is set/cleared) |
@@ -9154,7 +9155,10 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   XP times 60 over the travel and the work left. The last plan's first quest
   stays first while it scores within 1.2 times the best and 6 s (nearest;
   balanced and most XP: a rate within a fifth), so a few yards never flip the
-  arrow. A pinned quest (`CharState().free.pin`) comes first; quests left out
+  arrow. A pinned quest (`CharState().free.pin`) comes first, with no zone hint
+  before it however far it is; a quest's step the player picks in the list
+  (`Engine.Goto`, `PLAYER_CHOSE_STEP`) is pinned, so it stays first through
+  every plan until it is handed in, abandoned or unpinned. Quests left out
   (`CharState().free.out`) are not listed. Both go when the quest leaves the
   log. The straight lines a plan measures read each place's world position
   once a plan.
@@ -9195,6 +9199,15 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   generated guides reopen: placed from the quest log, the first open quest
   live. While no Free mode tab is open the quest log's
   events cost one flag test (`TABS_CHANGED` keeps it).
+- **Skips.** A quest whose step the player skips (`Engine.Skip`) stays skipped
+  through every plan, a zone change and a /reload, and comes last in the list,
+  so the arrow never goes back to it: the character keeps the skipped quests
+  (`CharState().free.skip`, read off the Engine's skips of the guide in the tab
+  at each plan, at the skip and at logout), and each build says which of its
+  steps are skipped (the guide's `skipped`; with `reorders` the Engine takes
+  that in place of matching the steps by number, and matches its other saved
+  state by each step's key wherever it moved, `Own.matchKeys`). A click on the
+  step (which pins it), the skip's Undo or a pin brings it back.
 - **The window.** The guide menu's "Turn on Free mode" row starts it; while it
   is on the menu holds "Free mode page" (the page's Your quests), "Turn off
   Free mode" (its tooltip the guide it goes back to), the three orders
@@ -9251,8 +9264,10 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   the tooltip has them all), its progress (the objective counts summed, "3/8"
   and a slim bar; "Ready"; the count column is as wide as the widest of "Ready"
   and "888/888" in the look's number font, measured on every draw, so it is
-  never cut), its walk ("4 min"), its XP and zone, then a quiet flag
-  (`Free.Pin`) and tick (leaving it out, `Free.LeaveOut`); a click on the row
+  never cut), its walk ("4 min"), its XP and zone, then a pushpin (`Free.Pin`:
+  `pin-open`, its outline in the icon colour, until the quest is pinned, then
+  `pin`, filled in the accent; "Pin to the top" / "Unpin", as on the quest
+  line's right-click menu) and tick (leaving it out, `Free.LeaveOut`); a click on the row
   pins it. Finished quests one after another for the same NPC stand under
   "Hand in to <NPC> · <zone>". Then "Left out (N)", folded, a row each with
   Bring back, and at its right the quick actions Leave out a zone (a menu of

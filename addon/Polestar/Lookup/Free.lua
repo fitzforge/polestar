@@ -17,7 +17,7 @@
 --   Free.MenuItems() ; Free.RowItems(q) ; Free.ReturnTitle() ; Free.Stop()
 --   Free.Pinned() ; Free.Pin(q, on)                   -- the quest Free mode takes first (the world map's click)
 --   Free.Say(reason)                                  -- why it could not start, in chat
---   Free.State() -> CharState().free                  -- { pin, out = { [questID] = true }, from = guideId }
+--   Free.State() -> CharState().free                  -- { pin, out = { [questID] = true }, skip = { [questID] = true } | nil, from = guideId }
 --   Free.IsBackTarget(guideId) -> bool                -- a guide of a pack, not one Polestar builds
 --
 -- The way back: while any tab is active, the last guide of a pack the player
