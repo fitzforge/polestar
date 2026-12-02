@@ -2285,7 +2285,6 @@ L["or the Auction House"] = "或拍卖行"
 L["or %s"] = "或%s"
 L["Optional: buy at the auction house (/polestar ah)"] = "可选：在拍卖行购买（/polestar ah）"
 L["%s, outside the instance"] = "%s（副本外）"
--- L["%s, outside the instance"] = ""
 -- L["Starts the quest %s"] = ""
 
 -- UI/GuideFrame.lua
