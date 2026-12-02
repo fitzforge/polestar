@@ -73,7 +73,7 @@ when one did not pass. Pushes to `main` and `next` run everything on
 |---|---|---|---|
 | Documentation only (`docs/CI.md`, `CONTRIBUTING.md`, an issue form) | docs | skip | `Base branch`, `Public text`, `Generated guides` |
 | A document a Node test reads (`docs/GUIDE_CHEATSHEET.md`) | part | skip | as above |
-| A document a Rust test reads (`docs/FORGE.md`, `docs/forge/`, `docs/API.md`, `docs/GUIDE_FORMAT.md`, `docs/PACK_FORMAT.md`, `docs/PACKS.md`, `README.md`, `THIRD_PARTY.md`) | docs | run | as above |
+| A document a Rust test reads (`docs/FORGE.md`, `docs/forge/`, `docs/API.md`, `docs/GUIDE_FORMAT.md`, `docs/PACK_FORMAT.md`, `docs/PACKS.md`, `README.md`, `THIRD_PARTY.md`, `CHANGELOG.md`: the settings coverage test reads a retired setting's release notes) | docs | run | as above |
 | Addon Lua (`addon/`, `tests/lua/`) | part | addon | `Textures` for `addon/Polestar/Theme/` |
 | A guide with its compile (`guides/`, `addon/Polestar_Guides*/`, `Texts.lua`) | part | addon | `Release data` (the guide texts check) |
 | Data (`data/`, `forever-db/`) | part | addon | `Data corrections`, `Release data` |

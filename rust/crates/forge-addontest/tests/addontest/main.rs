@@ -40,6 +40,7 @@ mod core;
 mod data_addons;
 #[path = "death-arrow.rs"]
 mod death_arrow;
+mod diagnostics;
 #[path = "docs-packs.rs"]
 mod docs_packs;
 #[path = "dsl-areas.rs"]
@@ -349,6 +350,8 @@ mod nav_arrow_look;
 mod nav_crossings;
 #[path = "nav-e2e.rs"]
 mod nav_e2e;
+#[path = "nav-escort.rs"]
+mod nav_escort;
 #[path = "nav-handoff.rs"]
 mod nav_handoff;
 #[path = "nav-hearth.rs"]
@@ -480,6 +483,8 @@ mod recorder_progress;
 #[path = "recorder-route.rs"]
 mod recorder_route;
 mod release;
+#[path = "restricted-api.rs"]
+mod restricted_api;
 mod riding;
 #[path = "route-cast.rs"]
 mod route_cast;

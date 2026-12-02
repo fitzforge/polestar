@@ -5671,10 +5671,12 @@ end
 -- Whether quest q is in the log and failed. Noted (Own.wasFailed) so that
 -- abandoning it to take it again sends the route back to its giver without
 -- asking (Own.holdLost): that is what the failed line told the player to do.
-Own.wasFailed = {}
+-- Also noted until it is taken again (Own.escortFailed): an escort's giver
+-- then says the escorted NPC may still be away (waypointOf's `warning`).
+Own.wasFailed, Own.escortFailed = {}, {}
 function Own.failedQuest(q)
 	if not Compat().IsQuestFailed(q) then return false end
-	Own.wasFailed[q] = true
+	Own.wasFailed[q], Own.escortFailed[q] = true, true
 	return true
 end
 
@@ -8343,7 +8345,17 @@ local function waypointOf(g, goal, at, s, held)
 		search = area and (goal.spread or exact) or nil,
 		spots = many and goal.spots or nil, spot = many and Spots.index(goal) or nil, exact = many and exact or nil,
 		areaCand = ac, place = ac and Own.areaPlace(ac) or nil,
+		-- An escort's giver after the escort failed (Own.escortFailed, #5009): the NPC walked off and may not be back yet.
+		warning = goal.t == "accept" and goal.escort and Own.escortFailed[goal.quest] and Own.respawnNote(goal) or nil,
 	}
+end
+
+-- The arrow's note at an escort's giver after the escort failed: "If Lakota Windsong isn't there, wait for the
+-- respawn" (the accept's NPC by name), else the window's escort line in plain words.
+function Own.respawnNote(goal)
+	local name = goal.npc and ns.Names.Npc(goal.npc) or goal.npcName
+	if not name then return L["Escort: if the NPC is not there, wait for it to respawn"] end
+	return L["If %s isn't there, wait for the respawn"]:format(name)
 end
 
 -- A gathering area's place as a journey's last walk names it ("Walk to Red Cloud Mesa"): its subzone, open ground's
@@ -8688,6 +8700,9 @@ function Own.workWaypoint()
 	local grp = focus and groups[focus]
 	if not grp then return current == computed and Own.failedAim(current) or nil end
 	local cg, header = Own.currentGoal(current, groups, focus)
+	-- An escort under way leads to where its walk ends, saying whom to escort (Own.escortAim, #5009).
+	local escort = cg and Own.escortAim(cg, goals, groups, focus)
+	if escort then return escort end
 	if cg and goals[cg].t == "turnin" then
 		local wp = Own.alongAim(goals[cg].quest) or Own.behindAim(goals[cg].quest)
 		if wp then return wp end
@@ -8728,19 +8743,74 @@ function Own.workWaypoint()
 	end
 	-- Nothing open in the focus group has a place (a bare `complete` after its
 	-- giver's goals, #256): a quest's goal takes the place of its group's work
-	-- (a goto already reached), else of the nearest group before it that
-	-- deals with the same quest (the giver, an escort's start). Never a later
-	-- group's: the window does not show it yet, and a turn-in's place does not
-	-- lead to the objective.
-	local quest = cg and goals[cg].quest
-	if quest then
-		if grp.map then return waypointOf(cg, goals[cg], grp) end
-		for i = focus - 1, 1, -1 do
-			local before = groups[i]
-			if before.map and Own.dealsWith(before, goals, quest) then return waypointOf(cg, goals[cg], before) end
-		end
+	-- (Own.questPlace).
+	return cg and goals[cg].quest and Own.questPlace(cg, goals, groups, focus) or nil
+end
+
+-- The place of quest goal cg of the live step (`goals` its goals) that has
+-- none of its own: its group's (a goto already reached), else the nearest
+-- group's before it that deals with the same quest (the giver, an escort's
+-- start). Never a later group's: the window does not show it yet, and a
+-- turn-in's place does not lead to the objective. Nil without one.
+function Own.questPlace(cg, goals, groups, focus)
+	local grp, quest = groups[focus], goals[cg].quest
+	if grp.map then return waypointOf(cg, goals[cg], grp) end
+	for i = focus - 1, 1, -1 do
+		local before = groups[i]
+		if before.map and Own.dealsWith(before, goals, quest) then return waypointOf(cg, goals[cg], before) end
 	end
 	return nil
+end
+
+-- An escort under way (#5009): the live step's current goal cg (of `goals`)
+-- is an escort's work (compiled `escort`, not its accept), its quest in the
+-- log (a failed one's goals are never current: Own.lostGoal). The arrow says
+-- whom, "Escort Lakota Windsong" (the NPC of the quest's accept), and leads
+-- to where the walk ends: the quest's event objective in the quest database
+-- (Own.escortEnd), else the goal's own place, else the one its quest falls
+-- back to (Own.questPlace: the escort's start). The waypoint's `escort` is
+-- the NPC's id: while that NPC is in sight the arrow says to stay with it
+-- instead of pointing (Nav/Escort.lua). Nil otherwise.
+function Own.escortAim(cg, goals, groups, focus)
+	local goal = goals[cg]
+	local q = goal.quest
+	if not (goal.escort and q and goal.t ~= "accept" and Compat().IsOnQuest(q)) then return nil end
+	local npc, name
+	for _, a in ipairs(layoutOf(guide).accepts[q] or NONE) do
+		if a.goal.npc then
+			npc, name = a.goal.npc, a.goal.npcName
+			break
+		end
+	end
+	name = npc and ns.Names.Npc(npc) or name
+	if not name then return nil end
+	local e = Own.escortEnd(q)
+	local wp = (e and waypointOf(cg, goal, e)) or waypointOf(cg, goal) or Own.questPlace(cg, goals, groups, focus)
+	if not wp then return nil end
+	wp.label, wp.escort = L["Escort %s"]:format(name), npc
+	return wp
+end
+
+-- Where escort quest q's walk ends: its event objective's place in the quest
+-- database (the spot the game counts the escort done at, as the quest map's
+-- marker shows it) -> { map, x, y, f }, or nil (no database loaded, no place).
+-- Kept per quest once the database has answered.
+Own.escortEnds = {}
+function Own.escortEnd(q)
+	local e = Own.escortEnds[q]
+	if e ~= nil then return e or nil end
+	local Q = ns.QuestDB
+	if not (Q and Q.IsLoaded()) then return nil end
+	local rec = Q.GetQuest(q)
+	e = false
+	for _, o in ipairs(rec and rec.objectives or NONE) do
+		if o.kind == "event" and o.map and o.x and o.y then
+			e = { map = o.map, x = o.x, y = o.y, f = o.f }
+			break
+		end
+	end
+	Own.escortEnds[q] = e
+	return e or nil
 end
 
 -- The arrow's waypoint: the live step's work, or a via on the way to it
@@ -8758,6 +8828,7 @@ local function sameWaypoint(a, b)
 		and a.label == b.label and a.kind == b.kind and a.r == b.r
 		and a.z == b.z and a.area == b.area and a.search == b.search and a.placeGoal == b.placeGoal
 		and a.travel == b.travel and a.keepHearth == b.keepHearth and a.via == b.via and a.rest == b.rest
+		and a.escort == b.escort and a.warning == b.warning
 end
 
 local worldOf = setmetatable({}, { __mode = "k" }) -- goal -> { c, wx, wy }
@@ -14636,9 +14707,10 @@ end
 -- (Nav.ViaPick), or nil: the via's place and height, the work's label, step
 -- and goal; `rest`, the yards from the via on to the work, so the arrow's
 -- number counts to the work (Nav.Sample). Not for a travel waypoint of a kept
--- step (Own.flyAim, Own.crossAim) or a step the player pages to.
+-- step (Own.flyAim, Own.crossAim), a step the player pages to, or an escort
+-- under way (Own.escortAim: the escorted NPC sets the way).
 function Own.viaAim(wp)
-	if not (wp and current and current == computed and wp.stepIndex == current and not wp.travel) then return nil end
+	if not (wp and current and current == computed and wp.stepIndex == current and not wp.travel and not wp.escort) then return nil end
 	local vias = Own.viasOf(current)
 	local nav = ns.Nav
 	if not (vias and nav and nav.ViaPick) then return nil end
@@ -20303,6 +20375,26 @@ function Engine.Skip()
 	return s
 end
 
+-- Before the step on screen is skipped (the window's Skip, #4948): when it
+-- grinds to a level (an open `level` goal for the character) and the
+-- player, with their share of the level, is more than SKIP_BEHIND levels
+-- under the quests the guide takes after it (Engine.GrindHint's lowest),
+-- { level = those quests' level, you = the player's level }: skipped, the
+-- route would send them on to quests that are too much for them (a
+-- Riverglades player at 42.7 skipping "Level 44 on the Eastsea pirates"
+-- into level 44 quests). Else nil.
+Own.SKIP_BEHIND = 1
+function Engine.SkipWarning()
+	if not (guide and current) then return nil end
+	refreshPlayer()
+	local h = Engine.GrindHint(current)
+	if not (h and h.lo) then return nil end
+	local lvl, max = player.level or 1, player.xpMax or 0
+	local at = lvl + (max > 0 and (player.xp or 0) / max or 0)
+	if h.lo - at <= Own.SKIP_BEHIND then return nil end
+	return { level = h.lo, you = lvl }
+end
+
 -- A feeder step skipped stays out of the guide's next prefix
 -- (Own.feederChain): its quests join CharState().feedSkips, and those new
 -- there are added to `feed` (what the skip's undo gives back).
@@ -21399,7 +21491,7 @@ end)
 ns.RegisterEvent("QUEST_ACCEPTED", function(_, a, b)
 	local q = type(b) == "number" and b or a
 	if type(q) ~= "number" then return end
-	Own.removed[q], Own.wasFailed[q] = nil, nil
+	Own.removed[q], Own.wasFailed[q], Own.escortFailed[q] = nil, nil, nil
 	-- The cast belongs to the previous attempt. Keep the player's own ticks.
 	local cast = "item-cast:" .. q
 	for _, marks in pairs(ns.CharState().manual) do
