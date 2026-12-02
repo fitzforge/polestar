@@ -59,7 +59,8 @@ return {
 
 	-- Step 10: PvP: battleground reputations (Alliance)
 	["PvP: battleground reputations (Alliance)"] = "PvP: Schlachtfeld-Ruf (Allianz)",
-	["Exalted with each of the four battleground factions is worth a point. Follow the Polestar Reputation guides Warsong Gulch Reputation, Arathi Basin Reputation, Alterac Valley Reputation and Darkspear Islands Reputation (Forever's new battleground, open from level 30). The Diplomat Legacy perk increases reputation gains."] = "Ehrfürchtig bei jeder der vier Schlachtfeld-Fraktionen ist einen Punkt wert. Folge den Polestar-Ruf-Guides Ruf: Warsongschlucht, Ruf: Arathibecken, Ruf: Alteractal und Ruf: Darkspear-Inseln (das neue Schlachtfeld von Forever, ab Stufe 30 offen). Der Vermächtnis-Vorteil „Diplomat“ erhöht den Rufgewinn.",
+	-- was: ["Exalted with each of the four battleground factions is worth a point. Follow the Polestar Reputation guides Warsong Gulch Reputation, Arathi Basin Reputation, Alterac Valley Reputation and Darkspear Islands Reputation (Forever's new battleground, open from level 30). The Diplomat Legacy perk increases reputation gains."] = "Ehrfürchtig bei jeder der vier Schlachtfeld-Fraktionen ist einen Punkt wert. Folge den Polestar-Ruf-Guides Ruf: Warsongschlucht, Ruf: Arathibecken, Ruf: Alteractal und Ruf: Darkspear-Inseln (das neue Schlachtfeld von Forever, ab Stufe 30 offen). Der Vermächtnis-Vorteil „Diplomat“ erhöht den Rufgewinn."
+	["Exalted with each of the four battleground factions is worth a point. Polestar's Reputation guides Warsong Gulch Reputation, Arathi Basin Reputation, Alterac Valley Reputation and Darkspear Islands Reputation (Forever's new battleground, from level 30) cover them, and the Diplomat Legacy perk increases reputation gains."] = "",
 
 	-- Step 11: PvP: battleground reputations (Horde)
 	["PvP: battleground reputations (Horde)"] = "PvP: Schlachtfeld-Ruf (Horde)",
@@ -90,29 +91,24 @@ return {
 	-- Step 15: Adventure: Lord Valthalak
 	-- {npc:16042} Lord Valthalak
 	["Adventure: {npc:16042}"] = "Abenteuer: {npc:16042}",
-	-- {npc:16042} Lord Valthalak · {quest:9001} Saving the Best for Last · {npc:16013} Deliana · {zone:1455} Ironforge · {npc:16012} Mokvar · {zone:1454} Orgrimmar · {npc:16033} Bodley · {area:254} Blackrock Mountain · {quest:8995} Mea Culpa, Lord Valthalak · {quest:8996} Return to Bodley · {quest:8997} Back to the Beginning
-	-- was: ["The {npc:16042} questline is a point. It is the level 60 dungeon-set chain, from An Earnest Proposition to your class's {quest:8999}: {npc:16013} ({zone:1455}) or {npc:16012} ({zone:1454}) send you through In Search of Anthion and Anthion's Parting Words to {npc:16033} at {area:254}, whose Three Kings of Flame, the Left and Right Pieces of Lord Valthalak's Amulet, Final Preparations and {quest:8995} end with {quest:8996}. {quest:8997} then leads to {quest:8999}."] = "Die Questreihe von {npc:16042} ist einen Punkt wert. Es ist die Kette zum Dungeon-Set der Stufe 60, von An Earnest Proposition bis zur {quest:8999} deiner Klasse: {npc:16013} ({zone:1455}) oder {npc:16012} ({zone:1454}) schicken dich über In Search of Anthion und Anthion's Parting Words zu {npc:16033} am {area:254}, dessen Aufträge Three Kings of Flame, die linke und rechte Hälfte von Lord Valthalak's Amulet, Final Preparations und {quest:8995} mit {quest:8996} enden. {quest:8997} führt dich dann zu {quest:8999}."
-	["The {npc:16042} questline is a point. It is the level 60 dungeon-set chain, from An Earnest Proposition to your class's {quest:9001}: {npc:16013} ({zone:1455}) or {npc:16012} ({zone:1454}) send you through In Search of Anthion and Anthion's Parting Words to {npc:16033} at {area:254}, whose Three Kings of Flame, the Left and Right Pieces of Lord Valthalak's Amulet, Final Preparations and {quest:8995} end with {quest:8996}. {quest:8997} then leads to {quest:9001}."] = "",
+	-- {npc:16042} Lord Valthalak · {quest:84195} Saving the Best for Last · {npc:16013} Deliana · {zone:1455} Ironforge · {npc:16012} Mokvar · {zone:1454} Orgrimmar · {npc:16033} Bodley · {area:254} Blackrock Mountain · {quest:8995} Mea Culpa, Lord Valthalak · {quest:8996} Return to Bodley · {quest:8997} Back to the Beginning
+	["The {npc:16042} questline is a point. It is the level 60 dungeon-set chain, from An Earnest Proposition to your class's {quest:84195}: {npc:16013} ({zone:1455}) or {npc:16012} ({zone:1454}) send you through In Search of Anthion and Anthion's Parting Words to {npc:16033} at {area:254}, whose Three Kings of Flame, the Left and Right Pieces of Lord Valthalak's Amulet, Final Preparations and {quest:8995} end with {quest:8996}. {quest:8997} then leads to {quest:84195}."] = "Die Questreihe von {npc:16042} ist einen Punkt wert. Es ist die Kette zum Dungeon-Set der Stufe 60, von An Earnest Proposition bis zur {quest:84195} deiner Klasse: {npc:16013} ({zone:1455}) oder {npc:16012} ({zone:1454}) schicken dich über In Search of Anthion und Anthion's Parting Words zu {npc:16033} am {area:254}, dessen Aufträge Three Kings of Flame, die linke und rechte Hälfte von Lord Valthalak's Amulet, Final Preparations und {quest:8995} mit {quest:8996} enden. {quest:8997} führt dich dann zu {quest:84195}.",
 	-- {npc:16073} Spirit of Lord Valthalak · {npc:16033} Bodley · {area:254} Blackrock Mountain
 	["{npc:16073}, inside Upper Blackrock Spire after Mea Culpa (no spawn in the data: the arrow leads to {npc:16033}'s {area:254})"] = "{npc:16073}, in der Oberen Blackrockspitze nach Mea Culpa (kein Fundort in den Daten: Der Pfeil führt zu {npc:16033} am {area:254})",
 	-- {npc:16033} Bodley · {quest:8996} Return to Bodley
 	["{npc:16033} offers it once {quest:8996} is turned in"] = "{npc:16033} bietet sie an, sobald {quest:8996} abgegeben ist",
 
 	-- Step 16: Adventure: Saving the Best for Last (Alliance)
-	-- {quest:9001} Saving the Best for Last
-	-- was: ["Adventure: {quest:8999} (Alliance)"] = "Abenteuer: {quest:8999} (Allianz)"
-	["Adventure: {quest:9001} (Alliance)"] = "",
-	-- {npc:16013} Deliana · {quest:9001} Saving the Best for Last
-	-- was: ["{npc:16013} then offers your class's {quest:8999}, the last quest of the challenge: it takes your class's dungeon-set helm and chest and upgrades them."] = "{npc:16013} bietet dir dann die {quest:8999} deiner Klasse an, die letzte Quest der Herausforderung: Sie nimmt den Dungeon-Set-Helm und die Brustplatte deiner Klasse und wertet sie auf."
-	["{npc:16013} then offers your class's {quest:9001}, the last quest of the challenge: it takes your class's dungeon-set helm and chest and upgrades them."] = "",
+	-- {quest:84195} Saving the Best for Last
+	["Adventure: {quest:84195} (Alliance)"] = "Abenteuer: {quest:84195} (Allianz)",
+	-- {npc:16013} Deliana · {quest:84195} Saving the Best for Last
+	["{npc:16013} then offers your class's {quest:84195}, the last quest of the challenge: it takes your class's dungeon-set helm and chest and upgrades them."] = "{npc:16013} bietet dir dann die {quest:84195} deiner Klasse an, die letzte Quest der Herausforderung: Sie nimmt den Dungeon-Set-Helm und die Brustplatte deiner Klasse und wertet sie auf.",
 
 	-- Step 17: Adventure: Saving the Best for Last (Horde)
-	-- {quest:9008} Saving the Best for Last
-	-- was: ["Adventure: {quest:9007} (Horde)"] = "Abenteuer: {quest:9007} (Horde)"
-	["Adventure: {quest:9008} (Horde)"] = "",
-	-- {npc:16012} Mokvar · {quest:9008} Saving the Best for Last
-	-- was: ["{npc:16012} then offers your class's {quest:9007}, the last quest of the challenge: it takes your class's dungeon-set helm and chest and upgrades them."] = "{npc:16012} bietet dir dann die {quest:9007} deiner Klasse an, die letzte Quest der Herausforderung: Sie nimmt den Dungeon-Set-Helm und die Brustplatte deiner Klasse und wertet sie auf."
-	["{npc:16012} then offers your class's {quest:9008}, the last quest of the challenge: it takes your class's dungeon-set helm and chest and upgrades them."] = "",
+	-- {quest:84203} Saving the Best for Last
+	["Adventure: {quest:84203} (Horde)"] = "Abenteuer: {quest:84203} (Horde)",
+	-- {npc:16012} Mokvar · {quest:84203} Saving the Best for Last
+	["{npc:16012} then offers your class's {quest:84203}, the last quest of the challenge: it takes your class's dungeon-set helm and chest and upgrades them."] = "{npc:16012} bietet dir dann die {quest:84203} deiner Klasse an, die letzte Quest der Herausforderung: Sie nimmt den Dungeon-Set-Helm und die Brustplatte deiner Klasse und wertet sie auf.",
 
 	-- Step 18: Dungeons: level 15-25
 	["Dungeons: level 15-25"] = "Dungeons: Stufe 15-25",
@@ -197,6 +193,7 @@ return {
 	-- ["All 8 Barrow Deeps bosses are a point. Barrow Deeps is a new Forever raid; its bosses are not in our data, so tick it off once all 8 are down."] = "Alle 8 Bosse der Barrow Deeps sind einen Punkt wert. Barrow Deeps ist ein neuer Forever-Schlachtzug; seine Bosse sind nicht in unseren Daten, hak ihn also ab, sobald alle 8 besiegt sind.",
 	-- ["Blizzard counts four battleground reputations, but our faction data has three per side ({zone:1460}, {zone:1461}, {zone:1459}). The fourth is likely tied to Forever's new PvP content; check the in-game Legacy panel."] = "Blizzard zählt vier Schlachtfeld-Rufe, aber unsere Fraktionsdaten haben drei pro Seite ({zone:1460}, {zone:1461}, {zone:1459}). Der vierte hängt wohl mit den neuen PvP-Inhalten von Forever zusammen; sieh im Vermächtnis-Fenster im Spiel nach.",
 	-- ["Exalted with each battleground faction is worth a point (4 in all; this page shows three, see the note). Follow the Polestar Reputation guides Warsong Gulch Reputation, Arathi Basin Reputation and Alterac Valley Reputation. The Diplomat Legacy perk increases reputation gains."] = "Ehrfürchtig bei jeder Schlachtfeldfraktion ist einen Punkt wert (insgesamt 4; diese Seite zeigt drei, siehe Hinweis). Folge den Polestar-Rufguides Ruf: Warsongschlucht, Ruf: Arathibecken und Ruf: Alteractal. Der Vermächtnis-Vorteil „Diplomat“ erhöht den Rufgewinn.",
+	-- ["Exalted with each of the four battleground factions is worth a point. Follow the Polestar Reputation guides Warsong Gulch Reputation, Arathi Basin Reputation, Alterac Valley Reputation and Darkspear Islands Reputation (Forever's new battleground, open from level 30). The Diplomat Legacy perk increases reputation gains."] = "Ehrfürchtig bei jeder der vier Schlachtfeld-Fraktionen ist einen Punkt wert. Folge den Polestar-Ruf-Guides Ruf: Warsongschlucht, Ruf: Arathibecken, Ruf: Alteractal und Ruf: Darkspear-Inseln (das neue Schlachtfeld von Forever, ab Stufe 30 offen). Der Vermächtnis-Vorteil „Diplomat“ erhöht den Rufgewinn.",
 	-- ["Exploring the entire world map on one character is a point, and it can also unlock the Legacy System. It must all be on the same character."] = "Die ganze Weltkarte mit einem Charakter zu erkunden ist einen Punkt wert und kann auch das Vermächtnissystem freischalten. Alles muss mit demselben Charakter geschehen.",
 	-- ["Follow the Polestar Exploration guides: Exploration: Eastern Kingdoms 1-30, 30-45 and 45-60, and Exploration: Kalimdor 1-30, 30-45 and 45-60. They track every area as you discover it."] = "Folge den Polestar-Erkundungsguides: Erkundung: Östliche Königreiche 1-30, 30-45 und 45-60, und Erkundung: Kalimdor 1-30, 30-45 und 45-60. Sie verfolgen jedes Gebiet, sobald du es entdeckst.",
 	-- ["Forever adds the dungeons {area:16919} and {area:153}; their bosses and brackets are not in our data yet."] = "Forever fügt die Dungeons {area:16919} und {area:153} hinzu; ihre Bosse und Stufenbereiche sind noch nicht in unseren Daten.",

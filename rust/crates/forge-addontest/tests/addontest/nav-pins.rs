@@ -62,6 +62,34 @@ fn zone_only_layers_hide_on_continent_and_world_maps_return_in_narrower_views_an
 	assert_eq!(out, json!({ "world": [2, 1, 1, 2, 1, 2], "minimap": 1 }));
 }
 
+// A dense layer (rares, treasures, a target's spawn spots: many pins) is a zone-and-narrower layer on the world map
+// and as present as any on the minimap; the target, the route and the layers that are not dense stay on a continent,
+// the world and the cosmos, and a dense pin's area goes with its pin. A view whose type the client does not say
+// (9005) shows the dense layer rather than lose it for no reason.
+#[test]
+fn dense_layers_show_on_zone_maps_and_the_minimap_never_on_a_continent_the_world_or_the_cosmos() {
+	let out = run(r#"
+		local kinds={ [9000]=3, [9002]=2, [9003]=1, [9004]=5, [9006]=0 }
+		for _,map in ipairs({9002,9003,9004,9005,9006}) do nav.maps[map]=nav.maps[9000] end
+		C_Map.GetMapInfo=function(map) return kinds[map] and {mapType=kinds[map]} end
+		Pins.SetLayer("rares.rare", {at(0,0), at(40,0,{area=40})}, {dense=true})
+		Pins.SetLayer("nav.target", {at(0,50)})
+		Pins.SetLayer("nav.route", {at(0,100)}, {minimap=false})
+		local seen={}
+		for _,map in ipairs({9000,9002,9003,9006,9004,9005,9000}) do
+			nav.showWorldMap(map)
+			local names={}
+			for _,f in ipairs(nav.pins()) do names[#names+1]=f.data.layer.name end
+			table.sort(names)
+			seen[#seen+1]={map,table.concat(names," "),#nav.pins("areas")}
+		end
+		emit({world=seen,minimap=frames("rares.rare")})
+	"#);
+	let zone = "nav.route nav.target rares.rare rares.rare";
+	let wide = "nav.route nav.target";
+	assert_eq!(out, json!({ "world": [[9000, zone, 1], [9002, wide, 0], [9003, wide, 0], [9006, wide, 0], [9004, zone, 1], [9005, zone, 1], [9000, zone, 1]], "minimap": 2 }));
+}
+
 // #2973: on a continent's map the quest layers' pins (summary layers) are one pin per zone, its badge their count and
 // its tooltip each layer's; a cave's pins count for its zone, areas wait for the zone's map, a layer without a
 // summary keeps its pins, and a click opens the zone's map. On the zone's map every pin is back.
@@ -337,6 +365,47 @@ fn a_pin_s_area_draws_a_disc_of_its_radius_in_yards_under_the_world_map_pins() {
 	let alpha = num(&out["alpha"]);
 	assert!(alpha > 0.0 && alpha < 0.5, "a faint disc");
 	assert_eq!(out["cleared"], 0);
+}
+
+// The objective areas of held quests (Quests/Tracker.lua) are no frames the mouse reads: a left click released within
+// a few pixels of its press, on the map and on no pin or button, goes to the pin of the disc or hull under it.
+#[test]
+fn a_left_click_on_an_area_or_a_hull_whose_pin_has_a_click_is_that_pin_s_click_a_drag_and_the_right_button_are_not() {
+	let out = run(r#"
+		WorldMapFrame.Child:SetSize(1000, 1000)
+		local clicks = {}
+		local function named(name) return function(button, owner) clicks[#clicks + 1] = name .. ":" .. tostring(button) .. ":" .. tostring(owner) end end
+		local function yards(wx, wy) local _, x, y = nav.mapPoint(wx, wy); return x, y end
+		local dx, dy = yards(400, -400)
+		Pins.SetLayer("quests.objectives", {
+			{ map = 9000, x = 30, y = 30, area = 60, areaOnly = true, onClick = named("disc") },
+			{ map = 9000, x = dx, y = dy, area = 1, areaOnly = true, hull = { 360, -360, 440, -360, 440, -440, 360, -440 }, onClick = named("hull") },
+			{ map = 9000, x = 80, y = 80, area = 60, areaOnly = true },
+		})
+		nav.showWorldMap(9000)
+		WorldMapFrame.ScrollContainer.IsMouseOver = function() return true end
+		local c = WorldMapFrame.Child
+		local l, t, s = c:GetLeft() or 0, c:GetTop() or 0, c:GetEffectiveScale() or 1
+		local function at(px, py, up)
+			stub.cursor = { (l + px / 100 * 1000) * s, (t - py / 100 * 1000) * s }
+			stub.fire("GLOBAL_MOUSE_DOWN", "LeftButton")
+			if up then stub.cursor = { stub.cursor[1] + up, stub.cursor[2] } end
+			stub.fire("GLOBAL_MOUSE_UP", "LeftButton")
+		end
+		at(30, 30)                      -- the disc's centre
+		at(31, 30)                      -- inside the disc
+		at(36, 30)                      -- outside it
+		at(dx, dy)                      -- the hull's centre
+		at(dx + 6, dy)                  -- beyond its edge
+		at(80, 80)                      -- an area with no click
+		at(30, 30, 10)                  -- a drag
+		local drag = #clicks
+		stub.fire("GLOBAL_MOUSE_DOWN", "RightButton"); stub.fire("GLOBAL_MOUSE_UP", "RightButton")
+		emit({ clicks = clicks, drag = drag, after = #clicks })"#);
+	let clicks: Vec<String> = out["clicks"].as_array().unwrap_or(&vec![]).iter().map(|c| c.as_str().unwrap().to_string()).collect();
+	assert_eq!(clicks, vec!["disc:LeftButton:nil", "disc:LeftButton:nil", "hull:LeftButton:nil"], "{out}");
+	assert_eq!(out["drag"], 3, "a drag is the map's panning");
+	assert_eq!(out["after"], 3, "so is the right button");
 }
 
 #[test]
