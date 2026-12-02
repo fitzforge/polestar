@@ -700,7 +700,7 @@ GF.Part(function(GF)
 			lines[#lines + 1] = { left = L["Item"], right = "#" .. goal.item }
 		end
 		if goal.map and goal.x then
-			lines[#lines + 1] = { left = L["Location"], right = string.format("%s  %.1f, %.1f", UI.MapName(goal.map) or "", goal.x, goal.y) }
+			lines[#lines + 1] = { left = L["Location"], right = UI.PlaceLocation(goal) or "" }
 		end
 		-- An accept: the level the quest needs (red while the character is below
 		-- it) and the prerequisites not handed in yet (Engine.AcceptGate, #1247).
@@ -1243,7 +1243,15 @@ GF.Part(function(GF)
 	-- A region's goal row (GF.NewGoalRow) painted as the goals area paints one:
 	-- its goal view (a step's own, or one with the same fields), `current` the
 	-- arrow's target. The party, escort and finder lines are the step's rows' to say.
-	function GF.PaintGoalRow(r, goal, current)
+	-- `title`: the row is the step's title, its action, where the step's header steps aside (a profession guide's
+	-- head row: GF.TitleRow); a skin's guideRow reads it as info.title.
+	function GF.PaintGoalRow(r, goal, current, title)
+		local info = r.psRowInfo
+		if not info then
+			info = {}
+			r.psRowInfo = info
+		end
+		info.title = title and true or nil
 		paintRow(r, goal, false, false, current, true, true, true, nil, nil, nil, true)
 	end
 
@@ -2001,7 +2009,7 @@ GF.Part(function(GF)
 		person.psMark, person.psMarkWhy = mark, reason
 		W.Color(person.Name, kind == "here" and "text" or (kind == "object" and "object" or "npc"))
 		local place = groupPlace(group)
-		local where = place and UI.MapName(place.map) or nil
+		local where = place and UI.PlaceName(place) or nil
 		if spellWhere then where = where and (spellWhere .. " \194\183 " .. where) or spellWhere end
 		person.Where:SetText(where or "")
 		person.Where:SetShown(where ~= nil)
@@ -2018,7 +2026,7 @@ GF.Part(function(GF)
 		self.Hover:Show()
 		local lines = {}
 		if self.psPlace then
-			lines[#lines + 1] = { left = L["Location"], right = string.format("%s  %.1f, %.1f", UI.MapName(self.psPlace.map) or "", self.psPlace.x, self.psPlace.y) }
+			lines[#lines + 1] = { left = L["Location"], right = UI.PlaceLocation(self.psPlace) or "" }
 			local r, g, b = Theme.Accent()
 			lines[#lines + 1] = { L["Click to point the arrow here"], r, g, b }
 		end
@@ -3236,6 +3244,8 @@ GF.Part(function(GF)
 			local raw = classHex and step and step.goals[goal.index]
 			local hex = raw and CC.Colours(raw) and classHex or nil
 			local reason = goal.unavailable and goal.quest or nil
+			-- The step's title only where its header folds into it (below).
+			if r.psRowInfo then r.psRowInfo.title = nil end
 			paintRow(r, goal, pop and true or false, sameFocus, isCurrent, party and partySaid[party], goal.quest and missingSaid[goal.quest], escort and escortSaid, who, aside, hex, finder and finderSaid, reason and reasonSaid[reason])
 			if reason then reasonSaid[reason] = true end
 			if party then partySaid[party] = true end
@@ -3582,13 +3592,14 @@ GF.Part(function(GF)
 			-- Read afresh once the line is back on.
 			model.offRoute = nil
 		end
-		-- With the regions standing for every goal, the step's header goes too; a step none of whose goals a region
+		-- With the regions standing for every goal, the step's header goes too, unless one keeps it (the hand-in trip's
+		-- next-run choice, at the NPC who gives the quest); a step none of whose goals a region
 		-- stands for keeps it (every goal left out for this character: its title, never an empty card). A gathering
 		-- step's action row says its title (GF.PaintGatherRow; an Enchanting guide's disenchanting step's head row too):
 		-- the header would say it again over a note left beside it.
 		local sm, am, dm = GF.RegionModel("stretch"), GF.RegionModel("areas"), GF.RegionModel("disenchant")
 		local titled = (sm and sm.skill and sm.title) or (am and am.title) or (dm and dm.title)
-		if (n == 0 and GF.RegionsActive() and GF.RegionsCoverAny()) or titled then person:Hide() end
+		if (n == 0 and GF.RegionsActive() and GF.RegionsCoverAny() and not GF.RegionsKeepHeader()) or titled then person:Hide() end
 		-- A profession guide's step that is one action out in the open (no one to talk to) with one row: the header and
 		-- the row said it twice ("Go to a forge" over "Go to Forge", "Turn on Find Minerals" over "Cast Find Minerals",
 		-- "Use Recipe: X" twice). One row says it, in the step's own words with the row's count, icon, tick and tooltip;
@@ -3650,6 +3661,10 @@ GF.Part(function(GF)
 				foldedTrain = train
 				person:Hide()
 				GF.ShowMark(r, isTarget(goal, t))
+				-- The row is the step's title now, as a get step's head row is (GF.TitleRow): a skin dresses it again
+				-- as one, in its new words (GF.PaintGoalRow's `title`).
+				r.psRowInfo.title = true
+				GF.Hook("guideRow", r, goal, r.psRowInfo)
 			end
 		end
 		for gi, goal in ipairs(view.goals) do model.last[gi] = goal.status end
@@ -3679,11 +3694,10 @@ GF.Part(function(GF)
 		card.Tip.psNote = note
 		card.Tip.Text:SetText(note or (pic and L["Picture of this spot"]) or "")
 		card.Tip:SetShown(note ~= nil or pic ~= nil)
-		-- A profession guide's tip is one short line under the step, never opened: the whole text is its tooltip.
+		-- A profession guide's tip is always in full under its "i": no fold, no tooltip (the user, 2026-11-29).
 		card.Tip.psLine = E and E.GuideKind and E.GuideKind() == "profession" and true or nil
 		card.Tip.psNote = note
-		card.Tip.Toggle:SetShown(not card.Tip.psLine)
-		W.SetIcon(card.Tip.Toggle, tipOpen and "chevron-up" or "chevron-down")
+		W.SetIcon(card.Tip.Toggle, card.Tip.psLine and "info" or tipOpen and "chevron-up" or "chevron-down")
 		return groups, focus
 	end
 
@@ -4243,7 +4257,6 @@ GF.Part(function(GF)
 		end)
 		tip:SetScript("OnEnter", function()
 			GF.HoverIn()
-			if tip.psLine and tip.psNote then W.Tooltip(tip, "ANCHOR_TOP", tip.psNote) end
 		end)
 		tip:SetScript("OnLeave", function() W.HideTooltip(tip) end)
 		card.Tip = tip

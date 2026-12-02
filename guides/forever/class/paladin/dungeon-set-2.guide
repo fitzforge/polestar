@@ -6,8 +6,20 @@ folder Paladin
 levels 58-60
 zone Ironforge
 keywords Dungeon Set 2, Tier 0.5, T0.5, Soulforge Armor, Lightforge Armor, Dungeon Set 1, Deliana, Mokvar, An Earnest Proposition, A Supernatural Device, Mux Manascrambler, Ectoplasmic Distiller, Extra-Dimensional Ghost Revealer, Just Compensation, Anthion Harmon, Dead Man's Plea, Ysida Harmon, Falrin Treeshaper, The Challenge, Theldren, Anthion's Parting Words, Bodley, Three Kings of Flame, Lord Valthalak, Brazier of Beckoning, Saving the Best for Last, Stratholme, Dire Maul, Blackrock Depths, Blackrock Spire, Scholomance
-reward text Soulforge Armor: your class's Dungeon Set 2, eight pieces, each traded for its Lightforge Armor piece
+reward item 226981 226976 226989
+reward item 226979 226969 226987
+reward item 226984 226973 226992
+reward item 226977 226970 226985
+reward item 226982 226975 226990
+reward item 226978 226971 226986
+reward item 226980 226972 226988
+reward item 226983 226974 226991
 why The level 60 upgrade of your Lightforge Armor: a long chain, most of it dungeon runs for a group.
+
+# Reward: the eight pieces, helm to boots, one line per slot. Each line holds the slot's three cuts in the
+# order Anthion's Parting Words offers them (Merciful, Radiant, Divine Will): each hand-in gives the cut you pick.
+# Ids: items.json, the set pieces Deliana and Mokvar sell, grouped by cut as the hand-ins' reward bags
+# hold them; each piece's slot from the client's Item table.
 
 # The Dungeon Set 2 chain, Forever's copies for this class on each side (data/forever quests.json with
 # forever-db/corrections): An Earnest Proposition, A Supernatural Device (8922/8923), The Ectoplasmic

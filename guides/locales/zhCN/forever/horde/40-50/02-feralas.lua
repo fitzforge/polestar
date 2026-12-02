@@ -125,7 +125,7 @@ return {
 	-- Step 26: Unfinished Wild Shore errands
 	-- {area:43} Wild Shore
 	["Unfinished {area:43} errands"] = "补做{area:43}的任务",
-	["At 42 with pirate work still owed, the shore tents are the place, not the ships."] = "",
+	["At 42 with pirate work still owed, the shore tents are the place, not the ships."] = "42级如果还有海盗任务没做完，留在岸边的帐篷区完成。",
 
 	-- Step 30: Fly to Grom'gol
 	-- {area:35} Booty Bay
