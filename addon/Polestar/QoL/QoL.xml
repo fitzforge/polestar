@@ -9,6 +9,7 @@
 	<Script file="QuestLoot.lua"/>
 	<Script file="DisenchantBag.lua"/>
 	<Script file="Buttons.lua"/>
+	<Script file="TargetAccountMacro.lua"/>
 	<Script file="BagGlow.lua"/>
 	<Script file="Hearth.lua"/>
 	<Script file="XP.lua"/>

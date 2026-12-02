@@ -1965,6 +1965,80 @@ function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 	return names, nameVerb, nameNpc, nameSpecial, TL.more
 end
 
+-- Names for the General-tab PolestarTarget macro. Its five candidates are ordered
+-- independently of the target button: all current-step names first, then
+-- Along the way, then the visible While you're here rows. Within each group,
+-- the arrow's goal leads and each goal gets one name before extra creatures.
+-- This uses the same name resolution as TargetNames but does not change the
+-- button's clicked-row, radius or NPC fallback rules.
+function Buttons.AccountTargetNames(view, raw)
+	TL.cap, TL.keep = MAX_NAMES, false
+	wipe(names)
+	wipe(nameVerb)
+	wipe(nameNpc)
+	wipe(nameSpecial)
+	wipe(nameSeen)
+	goalCount = 0
+	if not view then view, raw = QoL.CurrentStep() end
+	if not view then return names end
+	local qdb, E = loadedQuestDB(), ns.Engine
+	local stepIndex = view.index or (E and E.GetStepIndex and E.GetStepIndex())
+	local goals, raws = view.goals or {}, raw
+	local own = #goals
+	if E and E.GetAlong and E.AlongGoal then
+		local all, allRaw = {}, {}
+		for g = 1, own do all[g], allRaw[g] = goals[g], raw and raw[g] or goals[g] end
+		for _, s in ipairs(E.GetAlong()) do
+			for _, gv in ipairs(s.goals) do
+				all[#all + 1] = gv
+				allRaw[#all] = E.AlongGoal(gv.step, gv.index) or gv
+			end
+		end
+		goals, raws = all, allRaw
+	end
+	for g = 1, own do
+		local gv, rg = goals[g], raws and raws[g] or goals[g]
+		if QoL.Open(gv) and (mobGoal(gv, rg) or NPC_VERBS[gv.t]) then
+			newGoal(gv.t, stepIndex, g)
+			if NPC_VERBS[gv.t] then
+				local N, id = ns.Names, gv.npc or rg.npc
+				addName((id and N and N.Npc(id)) or gv.npcName or rg.npcName, id)
+			else addGoalNames(gv, rg, qdb) end
+		end
+	end
+	arrowFirst(1)
+	interleave(1, names, nameVerb, nameNpc, nameSpecial, nameSeen)
+	local first = goalCount + 1
+	for g = own + 1, #goals do
+		local gv, rg = goals[g], raws and raws[g] or goals[g]
+		if QoL.Open(gv) and (mobGoal(gv, rg) or NPC_VERBS[gv.t]) then
+			newGoal(gv.t, gv.step, gv.index)
+			if NPC_VERBS[gv.t] then
+				local N, id = ns.Names, gv.npc or rg.npc
+				addName((id and N and N.Npc(id)) or gv.npcName or rg.npcName, id)
+			else addGoalNames(gv, rg, qdb) end
+		end
+	end
+	arrowFirst(first)
+	interleave(first, names, nameVerb, nameNpc, nameSpecial, nameSeen)
+	first = goalCount + 1
+	if E and E.GetWhileHereList and E.AlongGoal then
+		for _, gv in ipairs(E.GetWhileHereList()) do
+			local rg = E.AlongGoal(gv.step, gv.index) or gv
+			if QoL.Open(gv) and (mobGoal(gv, rg) or NPC_VERBS[gv.t]) then
+				newGoal(gv.t, gv.step, gv.index)
+				if NPC_VERBS[gv.t] then
+					local N, id = ns.Names, gv.npc or rg.npc
+					addName((id and N and N.Npc(id)) or gv.npcName or rg.npcName, id)
+				else addGoalNames(gv, rg, qdb) end
+			end
+		end
+	end
+	arrowFirst(first)
+	interleave(first, names, nameVerb, nameNpc, nameSpecial, nameSeen)
+	return names
+end
+
 -- The mobs of the While you're here rows alone, the way TargetNames adds
 -- them (own reused lists): for the step key (#1316).
 local hereNames, hereVerb, hereNpc, hereSpecial, hereSeen = {}, {}, {}, {}, {}
@@ -4094,6 +4168,7 @@ local function refresh()
 		if fresh then info.progress, info.chance = fresh.progress, fresh.chance end
 	end
 	TL.paintCountsChanged()
+	if QoL.UpdateTargetAccountMacro then QoL.UpdateTargetAccountMacro(view, raw) end
 
 	-- Not tied to the step: a rare can turn up on any of them.
 	local R = ns.Rares
