@@ -6,8 +6,8 @@
 //
 //   evaluateExpectations(route) -> [{ type, pass: true | false | null (n/a), detail }]
 //   summarize(report) -> { style, routes, ok, pass, fail, na, blockedShare, medianMs, wallSegments, drawnWalls,
-//     modelWalls, doorCrossings, doorMisses, walkedShare (by yards), unwalkedYards, sweep: { <profile>: { zones, targets,
-//     reachable } } }
+//     modelWalls, doorCrossings, doorMisses, walkedShare (by yards), unwalkedYards, wallsAtDoors, doorsRecorded, sweep:
+//     { <profile>: { zones, targets, reachable } } }
 //     (pass/fail/na: routes whose expectations all hold / one fails / none fails and one is n/a, a route without
 //     expectations passing when found; the wall and door
 //     sums over the routes found, null unless every route found was measured with --walls)
@@ -247,6 +247,8 @@ function summarize(report) {
 		doorMisses: total('doorMisses'),
 		walkedShare: walkedShare(found),
 		unwalkedYards: total('unwalkedYards'),
+		wallsAtDoors: total('wallsAtDoors'),
+		doorsRecorded: total('doorsRecorded'),
 		sweep,
 	};
 }

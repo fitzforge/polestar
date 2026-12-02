@@ -399,7 +399,7 @@ async function evalCmd(argv) {
 	const fmtSummary = (label, s) => {
 		const sides = Object.entries(s.sweep).map(([p, v]) => `${p} ${v.reachable}/${v.targets} goals in ${v.zones} zones`).join(', ');
 		const walls = s.drawnWalls === null || s.drawnWalls === undefined ? '' : `, drawn segments through a wall ${s.drawnWalls}/${s.wallSegments} (${s.modelWalls} at a building, cave or city), doors missed ${s.doorMisses}/${s.doorCrossings}`;
-		const walkedText = s.walkedShare === null || s.walkedShare === undefined ? '' : `, on walked ground ${(100 * s.walkedShare).toFixed(1)}%, ${s.unwalkedYards} yd nobody walks`;
+		const walkedText = s.walkedShare === null || s.walkedShare === undefined ? '' : `, on walked ground ${(100 * s.walkedShare).toFixed(1)}%, ${s.unwalkedYards} yd nobody walks${s.doorsRecorded === null || s.doorsRecorded === undefined ? '' : `, ${s.doorsRecorded} entries and ${s.wallsAtDoors} walls at doors players use`}`;
 		return `${s.style || 'balanced'} ${label}: routes ${s.ok}/${s.routes} found, expectations ${s.pass} pass ${s.fail} fail ${s.na} n/a, blocked share ${s.blockedShare === null ? 'n/a' : `${(100 * s.blockedShare).toFixed(1)}%`}${walls}${walkedText}, median cold search ${s.medianMs} ms${sides ? `; sweep: ${sides}` : ''}`;
 	};
 	const report = evaluate({ navDir, ...common });

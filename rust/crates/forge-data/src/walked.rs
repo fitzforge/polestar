@@ -15,15 +15,18 @@
 //!   ground   the columns of every such line;
 //!   tight    of the lines at most [`TIGHT_MAX`] yd long (the Recorder's trail mode, a slow walk): a cut corner of a
 //!            25 yd breadcrumb pair can't mark a column there, so the grid's agreement reads this one;
-//!   door     the column at the middle of a tight line whose ends differ in the client's indoors flag;
+//!   door     the column at the middle of a tight line whose ends differ in the client's indoors flag (the minimap
+//!            going indoors);
+//!   subzone  the column at the middle of a tight line during which the subzone changed (a `zone` event: an inn,
+//!            a keep or a hall with its own area);
 //! and the steps: per column and direction (grid.rs DIRS), the voters whose line of at most [`STEP_MAX`] yd went
 //! from that column to its neighbour, in that direction (one-way where players only go down), and of them those whose
 //! line was tight (a step a cut corner can't make: what a join through a wall or a threshold needs).
 //!
 //! Files (`<out>/`): `index.json` (what was read and counted: sessions, voters, builds; no contributor, cohort or
 //! character) and `<c>/<col>_<row>.walk.gz` per tile walked: "PSWK", u32 version, u32 c, u16 col, u16 row, u8[65536]
-//! ground, u8[65536] tight, u8[65536] door (column k = j * 256 + i), u32 n, then n steps (u16 k, u8 direction,
-//! u8 voters, u8 tight voters), by k then direction.
+//! ground, u8[65536] tight, u8[65536] door, u8[65536] subzone (column k = j * 256 + i), u32 n, then n steps (u16 k,
+//! u8 direction, u8 voters, u8 tight voters), by k then direction.
 
 use std::io::Write as _;
 use std::path::{Path, PathBuf};
@@ -48,8 +51,10 @@ const SWIMMING: u8 = 2;
 const INDOORS: u8 = 4;
 const FLYING: u8 = 8;
 const DEAD: u8 = 32;
+/// A breadcrumb's own mark (no Recorder flag uses it): the subzone changed since the breadcrumb before.
+const SUBZONE_FLIP: u8 = 128;
 const MAGIC: &[u8; 4] = b"PSWK";
-pub const VERSION: u32 = 2;
+pub const VERSION: u32 = 3;
 
 pub struct Options {
 	pub archive: PathBuf,
@@ -110,14 +115,26 @@ fn read_session(text: &str, cfg_min_build: Option<f64>, builds: (Option<i64>, Op
 		}
 	}
 	let mut crumbs = Vec::new();
+	let (mut subzone, mut flipped) = (None::<String>, false);
 	for ev in rec.get("events").items() {
+		if ev.get("e").as_str() == Some("zone") {
+			let now = ev.get("subzone").as_str().map(str::to_string);
+			if now.is_some() && subzone.is_some() && now != subzone {
+				flipped = true;
+			}
+			if now.is_some() {
+				subzone = now;
+			}
+			continue;
+		}
 		if ev.get("e").as_str() != Some("pos") {
 			continue;
 		}
 		let num = |k: &str| ev.get(k).as_num().filter(|x| x.is_finite());
 		let (Some(t), Some(m), Some(x), Some(y)) = (num("t"), num("map"), num("x"), num("y")) else { continue };
 		let Some(&(c, l, r, top, b)) = frames.get(&(m as i64)) else { continue };
-		let flags = num("flags").map_or(0, |f| f as u8);
+		let flags = num("flags").map_or(0, |f| f as u8 & !SUBZONE_FLIP) | if flipped { SUBZONE_FLIP } else { 0 };
+		flipped = false;
 		crumbs.push(Crumb { t: t as f32, wx: (top + (b - top) * (y / 100.0)) as f32, wy: (l + (r - l) * (x / 100.0)) as f32, c, flags });
 	}
 	Read::Session(Sess { head, build, crumbs })
@@ -133,6 +150,7 @@ struct Mine {
 	ground: Vec<u64>,
 	tight: Vec<u64>,
 	door: Vec<u64>,
+	subzone: Vec<u64>,
 	/// per column, a bit per direction stepped; on a tight line
 	steps: Vec<u8>,
 	tight_steps: Vec<u8>,
@@ -140,7 +158,7 @@ struct Mine {
 
 impl Mine {
 	fn new() -> Mine {
-		Mine { ground: vec![0; COLUMNS / 64], tight: vec![0; COLUMNS / 64], door: vec![0; COLUMNS / 64], steps: vec![0; COLUMNS], tight_steps: vec![0; COLUMNS] }
+		Mine { ground: vec![0; COLUMNS / 64], tight: vec![0; COLUMNS / 64], door: vec![0; COLUMNS / 64], subzone: vec![0; COLUMNS / 64], steps: vec![0; COLUMNS], tight_steps: vec![0; COLUMNS] }
 	}
 }
 
@@ -149,6 +167,7 @@ pub struct Tile {
 	pub ground: Vec<u8>,
 	pub tight: Vec<u8>,
 	pub door: Vec<u8>,
+	pub subzone: Vec<u8>,
 	/// per column * 8 + direction; on tight lines
 	pub steps: Vec<u8>,
 	pub tight_steps: Vec<u8>,
@@ -156,7 +175,7 @@ pub struct Tile {
 
 impl Tile {
 	fn new() -> Tile {
-		Tile { ground: vec![0; COLUMNS], tight: vec![0; COLUMNS], door: vec![0; COLUMNS], steps: vec![0; COLUMNS * 8], tight_steps: vec![0; COLUMNS * 8] }
+		Tile { ground: vec![0; COLUMNS], tight: vec![0; COLUMNS], door: vec![0; COLUMNS], subzone: vec![0; COLUMNS], steps: vec![0; COLUMNS * 8], tight_steps: vec![0; COLUMNS * 8] }
 	}
 }
 
@@ -188,6 +207,10 @@ fn walk(sessions: &[&Sess], mine: &mut FxHashMap<u32, Mine>) {
 			if tight && (a.flags ^ b.flags) & INDOORS != 0 {
 				let (key, k, _, _) = column(a.c, a.wx as f64 + dx / 2.0, a.wy as f64 + dy / 2.0);
 				set(&mut mine.entry(key).or_insert_with(Mine::new).door, k);
+			}
+			if tight && b.flags & SUBZONE_FLIP != 0 {
+				let (key, k, _, _) = column(a.c, a.wx as f64 + dx / 2.0, a.wy as f64 + dy / 2.0);
+				set(&mut mine.entry(key).or_insert_with(Mine::new).subzone, k);
 			}
 			let n = d.ceil().max(1.0) as usize;
 			let mut prev: Option<(u32, usize, i64, i64)> = None;
@@ -233,6 +256,9 @@ fn add(all: &mut FxHashMap<u32, Tile>, mine: FxHashMap<u32, Mine>) {
 			if bit(&m.door) {
 				t.door[k] = t.door[k].saturating_add(1);
 			}
+			if bit(&m.subzone) {
+				t.subzone[k] = t.subzone[k].saturating_add(1);
+			}
 			for (bits, out) in [(m.steps[k], &mut t.steps), (m.tight_steps[k], &mut t.tight_steps)] {
 				for dir in (0..8).filter(|d| bits >> d & 1 == 1) {
 					out[k * 8 + dir] = out[k * 8 + dir].saturating_add(1);
@@ -244,7 +270,7 @@ fn add(all: &mut FxHashMap<u32, Tile>, mine: FxHashMap<u32, Mine>) {
 
 /// A tile's file.
 pub fn encode_tile(key: u32, t: &Tile) -> Vec<u8> {
-	let mut raw = Vec::with_capacity(16 + 3 * COLUMNS + 4);
+	let mut raw = Vec::with_capacity(16 + 4 * COLUMNS + 4);
 	raw.extend_from_slice(MAGIC);
 	raw.extend_from_slice(&VERSION.to_le_bytes());
 	raw.extend_from_slice(&(key >> 16).to_le_bytes());
@@ -253,6 +279,7 @@ pub fn encode_tile(key: u32, t: &Tile) -> Vec<u8> {
 	raw.extend_from_slice(&t.ground);
 	raw.extend_from_slice(&t.tight);
 	raw.extend_from_slice(&t.door);
+	raw.extend_from_slice(&t.subzone);
 	let steps: Vec<(usize, u8, u8)> = t.steps.iter().enumerate().filter(|(_, v)| **v > 0).map(|(x, v)| (x, *v, t.tight_steps[x])).collect();
 	raw.extend_from_slice(&(steps.len() as u32).to_le_bytes());
 	for (x, v, tv) in steps {
@@ -486,6 +513,27 @@ mod tests {
 	}
 
 	#[test]
+	fn a_subzone_change_between_two_breadcrumbs_marks_its_line_s_middle() {
+		let dir = archive("subzone");
+		// along wy at map y 40 (wx -400): the subzone goes from the village to the inn between x 10 and 10.4
+		for who in ["sent-a", "sent-b", "sent-c"] {
+			let text = format!(
+				r#"{{"schema":2,"session":"{who}","contributor":"{who}","build":71139,"maps":{MAPS},"events":[{{"t":0,"e":"zone","map":1,"x":9.6,"y":40,"zone":"Elwynn","subzone":"Goldshire"}},{{"t":0,"e":"pos","map":1,"x":9.6,"y":40,"flags":0}},{{"t":1,"e":"pos","map":1,"x":10.0,"y":40,"flags":0}},{{"t":1.5,"e":"zone","map":1,"x":10.2,"y":40,"zone":"Elwynn","subzone":"Lion's Pride Inn"}},{{"t":2,"e":"pos","map":1,"x":10.4,"y":40,"flags":0}}]}}"#
+			);
+			std::fs::write(dir.join(format!("{who}.json")), text).unwrap();
+		}
+		run(&opts(&dir), &|_| {}).unwrap();
+		let raw = tile(&dir.join("out"));
+		let sub = |wx: f64, wy: f64| {
+			let (_, _, i, j) = cell_of(wx, wy);
+			raw[16 + 3 * COLUMNS + j as usize * TILE_CELLS + i as usize]
+		};
+		assert_eq!(sub(-400.0, -102.0), 3, "the line from x 10 to 10.4 (wy -100 to -104): its middle");
+		assert_eq!(sub(-400.0, -98.0), 0, "the line before the change");
+		std::fs::remove_dir_all(&dir).unwrap();
+	}
+
+	#[test]
 	fn steps_count_the_direction_walked_so_a_way_only_walked_down_is_one_way() {
 		let dir = archive("steps");
 		// east only (wy decreasing: i increasing, DIRS[0] = (1, 0)): a 10 yd line (tight), then a 20 yd one (not)
@@ -495,7 +543,7 @@ mod tests {
 		}
 		run(&opts(&dir), &|_| {}).unwrap();
 		let raw = tile(&dir.join("out"));
-		let at = 16 + 3 * COLUMNS;
+		let at = 16 + 4 * COLUMNS;
 		let n = u32::from_le_bytes(raw[at..at + 4].try_into().unwrap()) as usize;
 		let steps: Vec<(u16, u8, u8, u8)> = (0..n).map(|x| raw[at + 4 + 5 * x..at + 9 + 5 * x].to_vec()).map(|e| (u16::from_le_bytes([e[0], e[1]]), e[2], e[3], e[4])).collect();
 		assert!(!steps.is_empty());

@@ -5,7 +5,7 @@
 //
 //   const w = openWalked(dir)            null when dir has no index.json
 //   w.dir, w.index                       the folder, its index.json (what was read and counted)
-//   w.at(c, wx, wy) -> { ground, tight, door }   voters at the point's column (zeros off the walked tiles)
+//   w.at(c, wx, wy) -> { ground, tight, door, subzone }   voters at the point's column (zeros off the walked tiles)
 //   w.near(c, wx, wy, R, layer = 'ground') -> the most voters of a column within R yd
 //   w.steps(c, col, row) -> Map(k * 8 + direction -> [voters, tight voters]) of a tile
 //   lineCover(w, c, pts, { R, min }) -> { yards, covered, unwalked: [{ yards, from, to }] }: how much of a drawn
@@ -17,7 +17,7 @@ const zlib = require('node:zlib');
 const { ADT, CELL, TILE_CELLS, COLUMNS } = require('./grid/format');
 
 const MAGIC = 0x4b575350; // "PSWK" little-endian
-const VERSION = 2;
+const VERSION = 3;
 const MIN_VOTERS = 3; // the quorum (forge record learn's minVoters): fewer is a lead, never proof
 const UNWALKED_RUN = 60; // yd of a line with no walked column near it that make a stretch
 
@@ -32,6 +32,7 @@ function decodeTile(buf) {
 	t.ground = raw.subarray(o, (o += COLUMNS));
 	t.tight = raw.subarray(o, (o += COLUMNS));
 	t.door = raw.subarray(o, (o += COLUMNS));
+	t.subzone = raw.subarray(o, (o += COLUMNS));
 	const n = dv.getUint32(o, true);
 	o += 4;
 	t.steps = new Map();
@@ -61,7 +62,7 @@ function openWalked(dir) {
 		index,
 		at(c, wx, wy) {
 			const [gi, gj] = cell(wx, wy);
-			return { ground: voters(c, gi, gj, 'ground'), tight: voters(c, gi, gj, 'tight'), door: voters(c, gi, gj, 'door') };
+			return { ground: voters(c, gi, gj, 'ground'), tight: voters(c, gi, gj, 'tight'), door: voters(c, gi, gj, 'door'), subzone: voters(c, gi, gj, 'subzone') };
 		},
 		near(c, wx, wy, R, layer = 'ground') {
 			const [gi, gj] = cell(wx, wy);

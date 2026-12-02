@@ -22,11 +22,11 @@ function walkedDir(voters) {
 	}
 	const head = Buffer.alloc(16);
 	head.write('PSWK', 0, 'latin1');
-	head.writeUInt32LE(2, 4);
+	head.writeUInt32LE(3, 4);
 	head.writeUInt32LE(0, 8);
 	head.writeUInt16LE(col, 12);
 	head.writeUInt16LE(row, 14);
-	const raw = Buffer.concat([head, ground, new Uint8Array(COLUMNS), new Uint8Array(COLUMNS), Buffer.alloc(4)]);
+	const raw = Buffer.concat([head, ground, new Uint8Array(COLUMNS), new Uint8Array(COLUMNS), new Uint8Array(COLUMNS), Buffer.alloc(4)]);
 	fs.mkdirSync(path.join(dir, '0'));
 	fs.writeFileSync(path.join(dir, '0', `${col}_${row}.walk.gz`), zlib.gzipSync(raw));
 	fs.writeFileSync(path.join(dir, 'index.json'), JSON.stringify({ format: 1, countedVoters: voters, continents: { 0: [`${col}_${row}`] } }));
