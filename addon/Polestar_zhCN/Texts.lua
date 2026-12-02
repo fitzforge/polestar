@@ -2494,7 +2494,6 @@ t.guides["forever/alliance/40-50/07-un-goro-crater"] = (function() return {
 		["{zone:1446} first ({area:976} hand-ins), then into Un'Goro. For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. This first visit keeps to the crater's eastern half, where the beasts are 48-52, so pull them one at a time; the pylons, the bones and the hive wait for the later Un'Goro visit at about 54."] = "先去{zone:1446}（在{area:976}交任务），再进入安戈洛。适合49到50级的角色，但这里的大多数任务是51-53级：这是有意安排的，为了它们的经验值。第一次来只在环形山东半部活动，那里的野兽为48-52级，所以一次拉一只；水晶塔、骨头和虫巢留到约54级再来安戈洛时完成。",
 } end)()
 t.guides["forever/alliance/50-60/01-burning-steppes"] = (function() return {
-		["A {zone:1419} mob dropped a {item:8244}: Kum'isha pays for it too."] = "在{zone:1419}打到的{item:8244}也可以交给库米沙换奖励。",
 		["Archesonus stands beside King Magni in the {object:171709}."] = "阿克瑟努斯站在{object:171709}中麦格尼国王旁边。",
 		["Archesonus stands beside King Magni in the {object:171709}: the relics you read in the Steppes are his."] = "阿克瑟努斯站在{object:171709}中麦格尼国王旁边：你在燃烧平原阅读的圣物都是他要的。",
 		["Ardalan is inside {area:1438}."] = "阿尔达兰在{area:1438}里面。",

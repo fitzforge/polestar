@@ -2490,7 +2490,6 @@ t.guides["forever/alliance/40-50/07-un-goro-crater"] = (function() return {
 		["{zone:1446} first ({area:976} hand-ins), then into Un'Goro. For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. This first visit keeps to the crater's eastern half, where the beasts are 48-52, so pull them one at a time; the pylons, the bones and the hive wait for the later Un'Goro visit at about 54."] = "Primero {zone:1446} (entregas en {area:976}), luego a Un'Goro. Para personajes de nivel 49 a 50, pero la mayoría de las misiones de aquí son de nivel 51-53: a propósito, por su experiencia. Esta primera visita se limita a la mitad este del cráter, donde las bestias son de nivel 48-52, así que atráelas de una en una; los pilones, los huesos y la colmena esperan a la siguiente visita a Un'Goro, hacia el nivel 54.",
 } end)()
 t.guides["forever/alliance/50-60/01-burning-steppes"] = (function() return {
-		["A {zone:1419} mob dropped a {item:8244}: Kum'isha pays for it too."] = "Un enemigo de {zone:1419} te soltó una {item:8244}: Kum'isha también paga por ella.",
 		["Archesonus stands beside King Magni in the {object:171709}."] = "Archesonus está junto al rey Magni en {object:171709}.",
 		["Archesonus stands beside King Magni in the {object:171709}: the relics you read in the Steppes are his."] = "Archesonus está junto al rey Magni en {object:171709}: las reliquias que leíste en las Estepas son suyas.",
 		["Ardalan is inside {area:1438}."] = "Ardalan está dentro de {area:1438}.",
