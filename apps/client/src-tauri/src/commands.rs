@@ -71,12 +71,13 @@ pub async fn check_addons(engine: Engine_<'_>) -> Result<(), String> {
 	error.map_or(Ok(()), Err)
 }
 
-/// `install`, `update`, `repair` or `uninstall` one addon.
+/// `install`, `update`, `replace` (a folder of its name that isn't it), `repair` or `uninstall` one addon.
 #[tauri::command]
 pub async fn addon_action(engine: Engine_<'_>, id: String, action: String) -> Result<String, String> {
 	let action = match action.as_str() {
 		"install" => "install",
 		"update" => "update",
+		"replace" => "replace",
 		"repair" => "repair",
 		"uninstall" => "uninstall",
 		_ => return Err(format!("Unknown action {action}.")),
