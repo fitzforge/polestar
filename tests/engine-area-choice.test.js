@@ -158,11 +158,12 @@ test('an area across a zone too high comes once the character knows a flight to 
 Polestar.Nav.RegisterTravelData({ taxi = { { 1, 1, -4000, -2250, 1412, 45, 80, 3, "Thunder Bluff" }, { 2, 1, -1000, -12000, 1411, 40, 20, 3, "Durotar" } } }, true)
 local known = { [1] = true }
 Polestar.CharState().flags.taxi = known
-stub.fire("ZONE_CHANGED")
+-- A zone change ranks the areas again (a subzone change where the last one was made does not: #5019).
+stub.fire("ZONE_CHANGED_NEW_AREA")
 stub.advance(0.6)
 local one = choices()
 known[2] = true
-stub.fire("ZONE_CHANGED")
+stub.fire("ZONE_CHANGED_NEW_AREA")
 stub.advance(0.6)
 emit({ before = before, one = one, both = choices() })`;
 	const out = engine([RIDGE, RED_CLOUD], { level: 7, at: [1412, 45, 84] }, script);
@@ -178,6 +179,20 @@ test('a level 26 in Durotar sees several Durotar and Barrens areas, never the Va
 	assert.ok(!out.names.includes('Valley of Trials'), 'a starting area past its band goes while others are left');
 	assert.ok(out.names.includes('Skull Rock') && out.names.includes('Thunder Ridge') && out.names.includes('The Forgotten Pools'), `${out.names}`);
 	assert.equal(out.best, 1);
+});
+
+// The builder marks `starter` only on areas of level 5 or less; a cut of the Valley of Trials whose veins ask level 6
+// (`aid` 363, no `starter`) was offered first to a level 16 at the Crossroads. An area in a starting valley is a
+// starting area's own whatever its level: kept while the character is new (a level 8 at Razor Hill), gone past it.
+test('an area in a starting valley without the builder\'s starter mark (Valley of Trials, level 6) is for new characters only', () => {
+	const VALLEY6 = withMiddle(area(1411, 'Valley of Trials', 6, box(40, 40, 50, 75), ', aid = 363'));
+	const past = engine([VALLEY6, SKULL, BARRENS], { level: 16, at: [1413, 52, 30], race: 'Orc' });
+	assert.ok(past.names.length >= 2, `${past.names}`);
+	assert.ok(!past.names.includes('Valley of Trials'), `a level 16 at the Crossroads: ${past.names}`);
+	const fresh = engine([VALLEY6, SKULL, BARRENS], { level: 8, at: [1411, 52, 41], race: 'Orc' });
+	assert.deepEqual(fresh.names, ['Valley of Trials'], 'a level 8 at Razor Hill: the Valley, the others not safe yet');
+	const tauren = engine([VALLEY6, BARRENS], { level: 16, at: [1413, 52, 30], race: 'Tauren' });
+	assert.ok(!tauren.names.includes('Valley of Trials'), `another race's starting valley: ${tauren.names}`);
 });
 
 test('safe level: no area above the character; with none, the level the first opens at and its zone', () => {

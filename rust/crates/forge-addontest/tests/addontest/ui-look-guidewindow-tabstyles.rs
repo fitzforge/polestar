@@ -468,3 +468,59 @@ fn transparent_takes_every_style_s_tab_ground_away() {
 		assert!((o["side"]["ground"].as_f64().unwrap() - 0.8).abs() < 1e-6, "the side strip at the window's opacity: {o}");
 	}
 }
+
+// Transparent, the bar under the cursor: the side strip and the edge row stand outside the window's frame, and the
+// cursor on one of their tabs (or the +) is on the window, so the title and the tabs stay; off them they fade. The
+// edge row's empty rest past the + is not a tab (#4687). The cursor's place is each frame's IsMouseOver: the tab it
+// is on and the strip or row holding it, never the window's frame.
+#[test]
+fn transparent_keeps_the_bar_while_the_cursor_is_on_tabs_outside_the_window() {
+	let out = run(r#"
+		uistub.openTabs(THREE, 1)
+		stub.advance(1)
+		Polestar.Set("ui.style", "transparent")
+		Polestar.Set("ui.barShown", false)
+		stub.advance(1)
+		local no = function() return false end
+		F.IsMouseOver = no
+		local function at(frames)
+			for _, f in ipairs(frames) do f.IsMouseOver = function() return true end end
+			return function() for _, f in ipairs(frames) do f.IsMouseOver = no end end
+		end
+		-- Enter `b` with the cursor on `frames`, a while on it, then off everything.
+		local function hover(b, frames, holder)
+			local away = at(frames)
+			stub.RunScript(b, "OnEnter")
+			stub.advance(0.5)
+			local on = { title = nav.Title:GetAlpha(), tabs = holder:GetAlpha(), hovering = GF.IsHovering() }
+			away()
+			stub.RunScript(b, "OnLeave")
+			stub.advance(0.5)
+			return { on = on, off = { title = nav.Title:GetAlpha(), tabs = holder:GetAlpha(), hovering = GF.IsHovering() } }
+		end
+		local out = {}
+		style("strip")
+		local s = P.tabSide
+		out.sideTab = hover(s.tabs[2], { s.tabs[2], s }, s)
+		out.sideAdd = hover(s.Add, { s.Add, s }, s)
+		style("edge")
+		local e = P.tabEdge
+		out.edgeTab = hover(e.tabs[2], { e.tabs[2], e }, e)
+		out.edgeAdd = hover(e.Add, { e.Add, e }, e)
+		-- The row past the +: the bar came up on a tab, the cursor went on into the empty rest.
+		local away = at({ e.tabs[3], e })
+		stub.RunScript(e.tabs[3], "OnEnter")
+		e.tabs[3].IsMouseOver = no
+		stub.advance(0.5)
+		out.edgeRest = { title = nav.Title:GetAlpha(), tabs = e:GetAlpha(), hovering = GF.IsHovering() }
+		away()
+		Polestar.Set("ui.style", "standard")
+		emit(out)"#);
+	let on = json!({ "title": 1, "tabs": 1, "hovering": true });
+	let off = json!({ "title": 0, "tabs": 0, "hovering": false });
+	for k in ["sideTab", "sideAdd", "edgeTab", "edgeAdd"] {
+		assert_eq!(out[k]["on"], on, "{k}: the title and tabs stay while the cursor is on it");
+		assert_eq!(out[k]["off"], off, "{k}: they fade once the cursor leaves");
+	}
+	assert_eq!(out["edgeRest"], off, "the edge row's empty rest is not the window");
+}

@@ -2,9 +2,10 @@
 // The dungeon kind (docs/DESIGN.md, "The Guide Window" and "The Dungeon Tracker"): outside, the window's
 // regions (Core/KindDungeon.lua: the picture and name, one line only under the dungeon's floor, the way in
 // with a key still missing; no range chip, group row or "Quests for the run"); inside, the run
-// (Dungeons/Run.lua: bosses checked off as they die, "Loot <item> from <boss>" until it is in the bags,
-// three minutes pass or the next boss is pulled) and the tracker (UI/DungeonTracker.lua: it shows while
-// the guide window waits out the dungeon, docks into the window when that is shown, hides on leaving).
+// (Dungeons/Run.lua: the bosses that died, "Loot <item> from <boss>" until it is in the bags, three
+// minutes pass or the next boss is pulled) and the tracker (UI/DungeonTracker.lua: only the quests here and
+// what to loot, no boss list; it shows while the guide window waits out the dungeon, docks into the window
+// when that is shown, hides on leaving, and is not there when nothing here is for a quest).
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
@@ -107,13 +108,11 @@ w.onQuest(914, { { text = "Gem of Cobrahn: 0/1", type = "item", required = 1 }, 
 enter()
 local R = Polestar.Dungeons.Run
 local function pick(m)
-	local b = {}
-	for _, x in ipairs(m.bosses) do b[#b + 1] = x.name .. ":" .. x.state end
 	local loot = {}
 	for _, e in ipairs(m.loot) do loot[#loot + 1] = e.itemName .. " from " .. e.boss .. " for " .. e.questTitle end
 	local o = {}
 	for _, q in ipairs(m.quests) do for _, x in ipairs(q.objectives) do o[#o + 1] = x.text .. " " .. x.cur .. "/" .. x.max .. " " .. tostring(x.boss) .. (x.pending and " pending" or "") end end
-	return { bosses = b, loot = loot, done = m.bossesDone, total = m.bossesTotal, obj = o }
+	return { loot = loot, obj = o, bossList = m.bosses ~= nil or m.bossesDone ~= nil or m.bossesTotal ~= nil }
 end
 emit(pick(R.Model()))
 stub.fire("ENCOUNTER_END", 586, "Lord Cobrahn", 1, 5, 1)
@@ -122,17 +121,14 @@ w.items[9738] = 1
 stub.fire("BAG_UPDATE_DELAYED")
 emit(pick(R.Model()))
 `);
-	assert.deepEqual(m0.bosses, ['Lady Anacondra:next', 'Lord Cobrahn:ahead', 'Skum:ahead', 'Mutanus the Devourer:ahead', 'Deviate Faerie Dragon:ahead']);
-	assert.equal(m0.total, 4, 'the rare after the encounters does not count');
+	assert.equal(m0.bossList, false, 'no boss list or boss count in the model: the tracker is only the quests here');
 	assert.deepEqual(m0.obj, ['Gem of Cobrahn 0/1 Lord Cobrahn', 'Gem of Anacondra 0/1 Lady Anacondra']);
 	assert.deepEqual(m1.loot, ['Gem of Cobrahn from Lord Cobrahn for Leaders of the Fang']);
-	assert.equal(m1.done, 1);
-	assert.ok(m1.bosses.includes('Lord Cobrahn:dead'));
 	assert.ok(m1.obj.includes('Gem of Cobrahn 0/1 Lord Cobrahn pending'));
 	assert.equal(Object.keys(m2.loot).length, 0, 'looted: the reminder goes');
 });
 
-test('inside: the reminder goes after three minutes, or when the next boss is pulled; a boss without an encounter id dies in the combat log', () => {
+test('inside: the reminder goes after three minutes, or when the next boss is pulled; a boss without an encounter id dies by UNIT_DIED', () => {
 	const [timed, pulled, skum] = run(`
 w.onQuest(914, { { text = "Gem of Cobrahn: 0/1", type = "item", required = 1 }, { text = "Gem of Anacondra: 0/1", type = "item", required = 1 } }, "Leaders of the Fang")
 w.onQuest(7001, { { text = "Skum slain: 0/1", type = "monster", required = 1 } }, "Skum's Fin")
@@ -145,16 +141,30 @@ stub.fire("ENCOUNTER_END", 585, "Lady Anacondra", 1, 5, 1)
 local before = #R.Model().loot
 stub.fire("ENCOUNTER_START", 593, "Mutanus the Devourer", 1, 5)
 emit({ before = before, after = #R.Model().loot })
-CombatLogGetCurrentEventInfo = function() return 0, "UNIT_DIED", false, nil, nil, 0, 0, "Creature-0-1-43-1-3674-000000AB" end
-stub.fire("COMBAT_LOG_EVENT_UNFILTERED")
-local states = {}
-for _, b in ipairs(R.Model().bosses) do states[b.name] = b.state end
-emit(states)
+stub.fire("UNIT_DIED", "Creature-0-1-43-1-3674-000000AB")
+local dead = Polestar.CharState().dungeonRun.dead
+emit({ skum = dead[3] or false, anacondra = dead[1] or false })
 `);
 	assert.equal(timed, 0);
 	assert.deepEqual(pulled, { before: 1, after: 0 });
-	assert.equal(skum.Skum, 'dead');
-	assert.equal(skum['Lady Anacondra'], 'dead');
+	assert.deepEqual(skum, { skum: true, anacondra: true });
+});
+
+// Forever closes the combat log to addons: registering COMBAT_LOG_EVENT_UNFILTERED drew the game's "Polestar has
+// been blocked from an action only available to the Blizzard UI" on entering Uldaman (0.4.4: a boss without an
+// encounter id listened for its death there), with or without a quest held.
+test('entering a dungeon with a boss without an encounter id registers no event the game forbids', () => {
+	const [held, none] = run(`
+w.onQuest(914, { { text = "Gem of Cobrahn: 0/1", type = "item", required = 1 }, { text = "Gem of Anacondra: 0/1", type = "item", required = 1 } }, "Leaders of the Fang")
+enter()
+emit(table.concat(stub.forbidden, ", "))
+leave()
+w.abandon(914)
+enter()
+emit(table.concat(stub.forbidden, ", "))
+`);
+	assert.equal(held, '', 'with a quest held for the run');
+	assert.equal(none, '', 'with none');
 });
 
 test('inside: no quest held for the instance, no tracker; the kills are kept over a reload of the same run', () => {
@@ -166,9 +176,44 @@ w.onQuest(914, { { text = "Gem of Cobrahn: 0/1", type = "item", required = 1 }, 
 stub.fire("ENCOUNTER_END", 585, "Lady Anacondra", 1, 5, 1)
 stub.fire("PLAYER_ENTERING_WORLD", false, true)
 stub.advance(0.3)
-emit(R.Model().bossesDone)
+emit(Polestar.CharState().dungeonRun.dead[1] or false)
 `);
-	assert.deepEqual(out, [true, 1]);
+	assert.deepEqual(out, [true, true]);
+});
+
+// Nothing here for a quest (none held, no loot reminder): no tracker, floating or docked, whatever the settings
+// (the try builds' "Without quests too" showed the boss list alone). A boss that drops what starts a quest is quest
+// information: its reminder alone shows the tracker, with no quests part.
+test('inside with no quest held: no tracker, floating or docked; a "starts a quest" loot reminder alone shows it', () => {
+	const [none, docked, starts] = run(`
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide({ id = "test/barrens", pack = "test", title = "The Barrens", minLevel = 17, maxLevel = 21,
+	steps = { { goals = { { t = "accept", quest = 7, title = "Kobold Camp Cleanup", npc = 197, npcName = "Marshal McBride" } } } } })
+Polestar.Engine.SetGuide("test/barrens")
+Polestar.Set("trackers.dungeon.bossesAlone", true)
+Polestar.Set("ui.shown", false)
+enter()
+stub.advance(0.5)
+local GF = Polestar.UI.GuideFrame
+local function shown() local T = _G.PolestarDungeonTracker; return T ~= nil and T:IsShown() end
+emit({ model = Polestar.Dungeons.Run.Model() ~= nil, tracker = shown() })
+Polestar.Set("ui.shown", true)
+stub.advance(0.5)
+GF.Render()
+emit({ docked = GF.RegionShown("tracker") and true or false })
+Polestar.Set("ui.shown", false)
+stub.advance(0.3)
+-- Mutanus drops the Glowing Shard, which starts a quest not held or done.
+stub.fire("ENCOUNTER_END", 593, "Mutanus the Devourer", 1, 5, 1)
+stub.advance(0.5)
+local m = Polestar.Dungeons.Run.Model()
+local view
+for _, c in ipairs({ _G.PolestarDungeonTracker:GetChildren() }) do if rawget(c, "Label") then view = c end end
+emit({ loot = m and #m.loot or 0, quests = m and #m.quests or -1, tracker = shown(), questsPart = view ~= nil and view:IsShown() })
+`);
+	assert.deepEqual(none, { model: false, tracker: false });
+	assert.deepEqual(docked, { docked: false });
+	assert.deepEqual(starts, { loot: 1, quests: 0, tracker: true, questsPart: false });
 });
 
 test('the tracker shows inside while the guide window waits out the dungeon, docks into the window when it is shown, and hides on leaving', () => {
@@ -318,6 +363,32 @@ emit(ready())
 	assert.equal(atFloor.shown, false, 'level 17 is the floor itself: not under it');
 });
 
+// The Codex's floor is to a tenth of a level (Maraudon 48.1, Gnomeregan 31.4: players' recorded entries): a level 48
+// was told "Level 48: come back at 48". The line names the first whole level at or over the floor.
+test('outside: a floor inside a level (17.4) is "come back at 18" under it, and no line from 18', () => {
+	const [under, below, at] = run(OUTSIDE + `
+PAGE.floor = 17.4
+Polestar.Set("ui.shown", true)
+Polestar.Dungeons.PickUp("wailing-caverns")
+stub.advance(0.5)
+local GF = Polestar.UI.GuideFrame
+local function ready()
+	GF.Render() GF.Layout()
+	local f = GF.RegionFrame("ready")
+	return { shown = GF.RegionShown("ready"), text = f and GF.RegionShown("ready") and plain(f.Level.Text:GetText()) or false }
+end
+w.level = 17
+emit(ready())
+w.level = 15
+emit(ready())
+w.level = 18
+emit(ready())
+`);
+	assert.deepEqual(under, { shown: true, text: 'Level 17: come back at 18' });
+	assert.deepEqual(below, { shown: true, text: 'Level 15: come back at 18' });
+	assert.deepEqual(at, { shown: false, text: false }, 'level 18 is past the floor of 17.4');
+});
+
 test('outside, Atlas: the steps before stand 3 into the room over the step\'s title under the picture and name, as on a leveling step', () => {
 	const [out] = run(OUTSIDE + `
 Polestar.Set("ui.shown", true)
@@ -431,7 +502,7 @@ emit(E.KindModel("ready", { guide = { dungeon = "wailing-caverns" } }, "dungeon"
 	assert.deepEqual(ready, { level: 15, floor: 17 });
 });
 
-test('docked: the head names the dungeon unless the open guide is its own; an item boss row shows its glyph and names the item on hover', () => {
+test('docked: the head names the dungeon unless the open guide is its own; no boss list, no boss count', () => {
 	const [other, own] = run(`
 Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
 Polestar.RegisterGuide({ id = "test/barrens", pack = "test", title = "The Barrens", minLevel = 17, maxLevel = 21,
@@ -442,14 +513,21 @@ local GF = Polestar.UI.GuideFrame
 Polestar.UI.DungeonTracker.ShowSample(true)
 stub.advance(0.5)
 GF.Render()
+local function plain(s) return ((s or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
 local function look()
-	local v = GF.RegionFrame("tracker").psView
-	local rows = {}
-	for i = 1, v.Bosses.n do
-		local r = v.Bosses.Lines[i]
-		rows[i] = { text = r.Right:GetText() or "", glyph = r.RightIcon:IsShown(), hit = r.Hit:IsShown(), tip = r.Hit.psTip }
+	local f = GF.RegionFrame("tracker")
+	local v = f.psView
+	-- Every text the docked tracker shows.
+	local texts = {}
+	local function walk(x)
+		if not x:IsShown() then return end
+		for _, r in ipairs({ x:GetRegions() }) do
+			if r:IsShown() and r.GetText and r:GetText() and r:GetText() ~= "" then texts[#texts + 1] = plain(r:GetText()) end
+		end
+		for _, c in ipairs({ x:GetChildren() }) do walk(c) end
 	end
-	return { head = v.Head:IsShown(), name = v.Head.Name:GetText(), right = v.Bosses.Right:GetText(), rows = rows }
+	walk(f)
+	return { head = v.Head:IsShown(), name = v.Head.Name:GetText(), bosses = v.Bosses ~= nil, texts = table.concat(texts, " | ") }
 end
 emit(look())
 Polestar.Dungeons.PickUp("wailing-caverns")
@@ -459,12 +537,38 @@ emit(look())
 `);
 	assert.equal(other.head, true, 'a leveling guide open: the head says which dungeon the list is');
 	assert.equal(other.name, 'Wailing Caverns');
-	assert.match(other.right, /in kill order/);
 	assert.equal(own.head, false, "the dungeon's own guide names it in its tab");
-	assert.match(own.right, /^2 \/ 8/, 'and the count and time move to the bosses heading');
-	// Anacondra (dead, item): the glyph alone, the item on hover; Cobrahn (loot pending) and Mutanus (starts a quest) say it.
-	assert.deepEqual(other.rows[0], { text: '', glyph: true, hit: true, tip: 'Gem of Anacondra' });
-	assert.match(other.rows[1].text, /loot it/);
-	assert.equal(other.rows[1].hit, false);
-	assert.match(other.rows[7].text, /starts a quest/);
+	for (const v of [other, own]) {
+		assert.equal(v.bosses, false, 'no Bosses part');
+		assert.doesNotMatch(v.texts, /Bosses|bosses|kill order|Kresh|Skum|Verdan/, v.texts);
+		assert.match(v.texts, /Quests here/);
+	}
+});
+
+// A skin written for the try builds' tracker still answers trackerPlace for "bosses" (its boss list): it is never
+// asked for it, and the tracker draws its two parts with no error.
+test('a skin whose trackerPlace still handles "bosses" is never asked for it', () => {
+	const [out] = run(`
+local asked = {}
+local T = Polestar.Theme
+local ok = T.RegisterSkin("oldboss", { name = "Old boss", addon = "Test_OldBoss", api = 2, base = "polestar",
+	hooks = { trackerPlace = function(name, frame)
+		asked[#asked + 1] = name
+		if name == "bosses" then error("asked for the boss list") end
+	end } })
+Polestar.Set("ui.skin", "oldboss")
+stub.advance(0.3)
+Polestar.Set("ui.shown", false)
+Polestar.UI.DungeonTracker.ShowSample()
+stub.advance(0.5)
+local T2 = _G.PolestarDungeonTracker
+emit({ registered = ok and true or false, asked = table.concat(asked, ","), shown = T2 ~= nil and T2:IsShown(), failed = Polestar.Theme.SkinInfo("oldboss").failed or false })
+`);
+	assert.equal(out.registered, true);
+	assert.ok(out.asked.length > 0, 'the skin was asked for its parts');
+	assert.doesNotMatch(out.asked, /bosses/);
+	assert.match(out.asked, /loot/);
+	assert.match(out.asked, /quests/);
+	assert.equal(out.shown, true);
+	assert.equal(out.failed, false);
 });
