@@ -24,7 +24,8 @@
 --   {"type":"many","id","ok","reason","costs":[cost|false,...],"yards":[..]|null,"ms","kb","reached"}
 --   {"type":"walkcheck","id","r":[..],"na":[..],"nb":[..],"za":[..],"zb":[..]} per step: r 1 the maps walk straight from a surface at the
 --   start to the end (Path.Sight with walls passing: only walls, cliffs, floor changes, water and hostile towns block),
---   2 not straight but a search reaches the end within 3 x the step + 12 yd (a detour, a drop or a jump), 0 neither,
+--   2 not straight but a search (as either side walks) reaches the end within 3 x the step + 12 yd of walk (a
+--   detour, a drop or a jump), 0 neither,
 --   -1 no surface at the start or the end, -2 no data; na, nb the surfaces at the start and the end; za the start's
 --   surface the walk was tried from (the first one when none walks), zb the end's surface nearest it (false where
 --   there is none)
@@ -524,8 +525,20 @@ local function walkcheck(q)
 		local x1, y1, x2, y2 = P[i], P[i + 1], P[i + 2], P[i + 3]
 		decode(x1, y1)
 		decode(x2, y2)
-		local n = Path.SurfacesAt(map, x1, y1, t, a) or 0
-		local m = Path.SurfacesAt(map, x2, y2, u, b) or 0
+		-- nil: a cluster not decoded yet (the map's part loading on its first use): decode and ask again
+		local n = Path.SurfacesAt(map, x1, y1, t, a)
+		if n == nil then
+			drain()
+			decode(x1, y1)
+			n = Path.SurfacesAt(map, x1, y1, t, a)
+		end
+		local m = Path.SurfacesAt(map, x2, y2, u, b)
+		if m == nil then
+			drain()
+			decode(x2, y2)
+			m = Path.SurfacesAt(map, x2, y2, u, b)
+		end
+		n, m = n or 0, m or 0
 		local r, from = -1, nil
 		if n > 0 and m > 0 then
 			from = t[1]
@@ -545,13 +558,22 @@ local function walkcheck(q)
 					end
 				end
 				if r ~= 1 then
+					-- a walk of at most 3 x the step + 12 yd, as either side walks (a town's ground is priced by profile)
 					local d = math.sqrt((x2 - x1) ^ 2 + (y2 - y1) ^ 2)
 					for s = 1, n do
-						local ok, pts, cost = pcall(Path.FindSync, map, { map = map, x = x1, y = y1, z = t[s] }, { map = map, x = x2, y = y2 }, nil)
-						if ok and pts and cost and cost <= 3 * d + 12 then
-							r, from = 2, t[s]
-							break
+						local to = nil
+						for q = 1, m do
+							if to == nil or math.abs(u[q] - t[s]) < math.abs(to - t[s]) then to = u[q] end
 						end
+						for _, side in ipairs({ "Alliance", "Horde" }) do
+							local ok, pts, cost, _, job = pcall(Path.FindSync, map, { map = map, x = x1, y = y1, z = t[s] }, { map = map, x = x2, y = y2, z = to }, opts(side, "balanced"))
+							local yards = ok and pts and cost and (type(job) == "table" and type(job.yards) == "number" and job.yards or cost)
+							if yards and yards <= 3 * d + 12 then
+								r, from = 2, t[s]
+								break
+							end
+						end
+						if r == 2 then break end
 					end
 				end
 			end
