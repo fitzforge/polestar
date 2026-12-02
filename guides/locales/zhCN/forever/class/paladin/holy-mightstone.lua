@@ -61,7 +61,6 @@ return {
 
 	-- Step 9: Forging the Mightstone
 	-- {area:3197} Chillwind Camp · {item:20620} Holy Mightstone · {item:20505} Chivalrous Signet · {item:20504} Lightforged Blade · {item:20512} Sanctified Orb · {area:2279} Stratholme · {area:2057} Scholomance
-	-- was: ["Back to Ashlam in {area:3197}: he forges the {item:20620}. Look at the reward window before you hand in: Classic also offered the {item:20505}, the {item:20504} or the {item:20512}, and Forever's notes say that choice may be gone. Use the stone before a fight against undead ({area:2279}, {area:2057}): it lasts ten minutes and is gone after one use."] = "回到 {area:3197} 找阿什拉姆：他会铸成 {item:20620}。交还前先查看奖励窗口：经典怀旧服还可以选择 {item:20505}、{item:20504} 或 {item:20512}，而无限的说明称这项选择可能已取消。与亡灵作战前使用这块石头（{area:2279}、{area:2057}）：效果持续十分钟，使用一次就会消失。"
 	["Back to Ashlam in {area:3197}: he forges the {item:20620}. Classic also offered the {item:20505}, the {item:20504} or the {item:20512}, and Forever's notes say that choice may be gone. The stone is for a fight against undead ({area:2279}, {area:2057}): it lasts ten minutes and is gone after one use."] = "回到 {area:3197} 找阿什拉姆，他会铸造 {item:20620}。经典怀旧服还可选 {item:20505}、{item:20504} 或 {item:20512}，无限服的说明提到这项选择可能已经取消。这块石头用于对抗亡灵（如在 {area:2279}、{area:2057} 作战），效果持续 10 分钟，使用一次后就会消失。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.

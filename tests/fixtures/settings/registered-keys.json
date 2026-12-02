@@ -19,6 +19,7 @@
 	"behavior.warnClosing",
 	"behavior.whileHere",
 	"behavior.whileHereDungeons",
+	"behavior.whileHereFlightSeconds",
 	"behavior.whileHereFlights",
 	"behavior.whileHereGather",
 	"behavior.whileHereRadius",

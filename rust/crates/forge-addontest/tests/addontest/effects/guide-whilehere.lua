@@ -80,6 +80,9 @@ return {
 		end,
 		-- 10 yd from the flight master, far from the guide's own work: its line.
 		["behavior.whileHereFlights"] = function() return panel(30, 60.5) end,
+		-- 450 yd east of the flight master, the wolves (60,60) further east: there and back is 160 s out of the way,
+		-- within 180 s; at 60 s it is past reach and goes (#4965).
+		["behavior.whileHereFlightSeconds"] = function() return panel(45, 60) end,
 		-- The toast that says a suggestion while the window is hidden (UI/WhileHere.lua), shown afresh: still there
 		-- 10 s on.
 		["toasts.whilehere.seconds"] = function()

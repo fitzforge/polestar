@@ -2491,6 +2491,65 @@ fn of_the_dungeons_with_quests_the_line_prefers_the_one_whose_quest_givers_are_n
 	assert_eq!(out[0], json!({ "deadminesNearer": "deadmines:1", "cavernsNearer": "wailing-caverns:2", "onlyQuests": "wailing-caverns:1" }));
 }
 
+// #4948 (Riverglades, "Level 44 at the pirates": about 5,800 XP an hour, nearly 23 hours to go): when the grind would
+// take over an hour at the player's pace (the XP tracker's rate), the dungeon leads the step, its line above the level
+// goal's row with what its quests give toward the level, and the goal's row follows with the grind's time. A short
+// grind stays as it was: the goal's row, then "Or run ...", no time. Once it leads it keeps leading down to 50
+// minutes, so a rate moving a little around the hour does not swap the rows at every kill. With no rate (the
+// tracker off, or nothing earned yet), as it was. The step's 4,200 XP to go: at 3,000 XP an hour 1h 24m.
+#[test]
+fn t_4948_a_grind_of_over_an_hour_leads_with_the_dungeon_and_the_grind_follows_with_its_time() {
+	let mut files: Vec<&str> = FILES.to_vec();
+	files.push("QoL/QoL.xml");
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_ui.lua"],
+		before: pack().stub_lua,
+		addons: vec![Addon::files("Polestar", &files)],
+		script: format!(
+			r#"uistub.install()
+stub.login()
+{SETUP}
+{GRIND}
+Polestar.Codex.Load()
+grindGuide("t/grind")
+local rate = 3000
+Polestar.QoL.GetXPStats = function() return rate and {{ rate = rate }} or nil end
+-- The level goal's row: what it reads under it, and whether the dungeon line sits above it (the row hangs under it).
+local function card()
+	show("t/grind")
+	local d = dungeonLine()
+	for _, r in ipairs(GF.rows) do
+		if r:IsShown() and r.psGoal and r.psGoal.t == "level" then
+			local _, over = r:GetPoint(1)
+			return {{ line = d and d.Text:GetText() or false, first = d ~= nil and over == d, sub = r.Sub:IsShown() and r.Sub:GetText() or false }}
+		end
+	end
+end
+local out = {{ long = card() }}
+rate = 6000; out.short = card()
+rate = 4500; out.under = card()
+rate = 3000; card(); rate = 4500; out.kept = card()
+rate = 5500; out.back = card()
+rate = nil; out.none = card()
+emit(out)"#
+		),
+		..Default::default()
+	});
+	let long = &out[0]["long"];
+	let line = long["line"].as_str().unwrap().to_string();
+	assert!(line.starts_with("Run Wailing Caverns (17–24) with a group: 2 quests, +"), "{line}");
+	assert!(line.ends_with(" toward level 21."), "{line}");
+	assert_eq!(long["first"], json!(true), "the dungeon leads: its line above the level goal's row");
+	assert_eq!(long["sub"], json!("4,200 XP to go  ·  grind ≈1h 24m at your pace"));
+	let as_today = json!({ "line": WC_LINE, "first": false, "sub": "4,200 XP to go" });
+	assert_eq!(out[0]["short"], as_today, "42 minutes: the grind first, then Or run, no time");
+	assert_eq!(out[0]["under"], as_today, "56 minutes, not leading before: as today");
+	assert_eq!(out[0]["kept"]["first"], json!(true), "56 minutes after leading: it keeps leading");
+	assert_eq!(out[0]["kept"]["sub"], json!("4,200 XP to go  ·  grind ≈56m at your pace"));
+	assert_eq!(out[0]["back"], as_today, "46 minutes: back as it was");
+	assert_eq!(out[0]["none"], as_today, "no rate");
+}
+
 // #3063 (Swiftfyre, 0.4.1.1): Maraudon's Corruption of Earth and Seed is given from 45, but the heads-up's "Pick up the
 // quests" held it back until 50 (one level under its quest level): the heads-up opened the pick-up guide by its own
 // offer rule. Since 0.4.3 that rule only decides when the heads-up is due; its button opens the guide the dungeon's
