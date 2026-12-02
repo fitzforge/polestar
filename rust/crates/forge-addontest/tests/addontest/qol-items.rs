@@ -80,6 +80,49 @@ fn bag_space_counts_free_slots_of_ordinary_bags_only_and_the_bag_button_comes_up
 	assert_eq!(out[2], false, "off with qol.bagSpace");
 }
 
+// The Materials layer's price (Materials.Price: a search, Auctionator's, Forever Profiteer's, TSM's) counts as the
+// stack's worth when it is more than the merchant pays: the 3c shell that fetches 5s at the auction house is no
+// longer the cheapest junk, and the pick follows the price when a scan changes it.
+#[test]
+fn bag_space_worth_is_the_higher_of_the_vendor_and_the_auction_price_and_follows_new_prices() {
+	let out = run(&[
+		BAGS,
+		r#"
+		local S = QoL.Space
+		local auction = {}
+		local asked = {}
+		Polestar.Materials = { Price = function(id, count)
+			asked[#asked + 1] = id .. "x" .. count
+			return auction[id] and auction[id] * count or nil
+		end }
+		fill(0)
+		bagsChanged()
+		emit({ id = S.Junk().id, value = S.Junk().value })
+
+		auction[2] = 500
+		bagsChanged()
+		emit({ id = S.Junk().id, value = S.Junk().value })
+
+		auction[2] = nil
+		Polestar.Fire("MATERIALS_PRICES")
+		stub.advance(0.1)
+		emit({ id = S.Junk().id, value = S.Junk().value })
+
+		auction[1] = 100
+		Polestar.Fire("MATERIALS_PRICES")
+		stub.advance(0.1)
+		local j = S.Junk()
+		emit({ id = j.id, value = j.value, asked = asked[#asked] ~= nil })
+		set("bagSpace", false)
+	"#,
+	]
+	.concat());
+	assert_eq!(out[0], json!({ "id": 2, "value": 3 }), "no auction price: the shell sells for 3c");
+	assert_eq!(out[1], json!({ "id": 1, "value": 14 }), "the shell fetches 5s at the auction house, so the two fangs (14c) are cheaper");
+	assert_eq!(out[2], json!({ "id": 2, "value": 3 }), "a price update that drops it brings the shell back");
+	assert_eq!(out[3], json!({ "id": 2, "value": 3, "asked": true }), "the fangs' stack is priced for both (200c): the shell is cheaper again");
+}
+
 #[test]
 fn bag_button_deletes_only_on_a_second_press_within_five_seconds_and_only_the_item_it_armed() {
 	let out = run(&[

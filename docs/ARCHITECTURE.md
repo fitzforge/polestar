@@ -8852,8 +8852,11 @@ Polestar.QoL.Space.Dismiss()                              -- the banner, until t
   before it sells, as before.
 - **Junk to delete**: a grey item, or a junk-marked one of common quality or
   below (an uncommon one sells instead), never a protected one nor a quest's
-  item or quest starter (`Client.SlotQuest`). Cheapest by
-  vendor price × stack; no value is 0, an uncached price goes last.
+  item or quest starter (`Client.SlotQuest`). Cheapest by worth: the higher of
+  vendor price × stack and `Materials.Price(item, count)` (the auction price
+  for that many: a search the player made, else Auctionator's and the other
+  price addons that layer reads); no vendor value is 0, an uncached vendor price
+  goes last. `MATERIALS_PRICES` refreshes the pick.
 - **A spare bag first** (#2369; `qol.spareBag`, off by default: Quality of
   Life > Vendors > Bags, Equip a spare bag first): while the bags are low, a bag that takes
   any item (`Enum.ItemClass.Container`, subclass 0; never a soul,
@@ -8884,7 +8887,7 @@ Polestar.QoL.Space.Dismiss()                              -- the banner, until t
   clears both. Once per character (`bagButtonOwn`), a set moved before the
   bag button had its own spot hands it that old slot (the set's position
   plus 88), so it stays where it was on screen.
-- **Updates**: `BAG_UPDATE_DELAYED` and `ITEM_MARKS`, coalesced; the free
+- **Updates**: `BAG_UPDATE_DELAYED`, `ITEM_MARKS` and `MATERIALS_PRICES`, coalesced; the free
   count always, the cheapest junk only while the bags are low. `BAG_SPACE`
   goes out when the count, the junk or the armed state changes (the button
   and the guide window listen).
