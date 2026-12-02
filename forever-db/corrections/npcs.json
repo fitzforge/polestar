@@ -810,6 +810,30 @@
 		},
 		"note": "Fallen Necromancer is Elite on Forever; QuestieDB's Forever store gives every Forever npc rank 0."
 	},
+	"256438": {
+		"addSpawns": {
+			"2548": {
+				"f": "l",
+				"pts": [
+					[
+						41.2,
+						62.9
+					]
+				]
+			}
+		},
+		"source": [
+			{
+				"kind": "in-game-check",
+				"ref": "#4944: the reporter stood at him at 41.15,62.94 live"
+			},
+			{
+				"kind": "recording",
+				"ref": "data/npc-floors.json: all 41 people who opened his window stood at world -8502,-3886, which is 41.12,62.95 live on map 2548"
+			}
+		],
+		"note": "Halligan Turner (npc 256438), the foreman at Turner's Logging Camp who gives Unsavory Plant Food (94842), Stolen Saws (94931) and From Seed to Sprout (94843), stands at 41.2,62.9 in the live map frame (Riverglades, map 2548). The compiled Riverglades guide put him at 40.71,63.43, about 25 yards south-west, so the arrow stopped short of him (#4944). Replaces the map's existing points."
+	},
 	"256734": {
 		"addSpawns": {
 			"1433": {

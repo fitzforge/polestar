@@ -16,7 +16,7 @@ return {
 	-- {area:1583} Blackrock Spire
 	["Lower {area:1583}: Halycon's pups"] = "{area:1583} 下层：哈雷肯的幼崽",
 	-- {npc:10584} Urok Doomhowl
-	["Halycon's pups are deep in Lower Blackrock Spire (not Upper), beyond {npc:10584}'s ogres: a group dungeon for five, level 55-60. The cage works only on a living pup, and taking damage interrupts it."] = "",
+	["Halycon's pups are deep in Lower Blackrock Spire (not Upper), beyond {npc:10584}'s ogres: a group dungeon for five, level 55-60. The cage works only on a living pup, and taking damage interrupts it."] = "哈雷肯的幼崽在黑石塔下层深处，越过 {npc:10584} 手下的食人魔就能找到。下层是55-60级的五人地下城。笼子只能对活着的幼崽使用，受到伤害会打断捕捉。",
 	-- {area:1583} Blackrock Spire
 	["Lower {area:1583}"] = "{area:1583}下层",
 
