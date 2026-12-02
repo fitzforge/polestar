@@ -3746,14 +3746,21 @@ statuses and verbs unchanged (the Engine and every other reader still see
 each goal):
 - **A quest started by an item** (an `accept` with an `item` and no giver,
   after a `collect` of that item outside a quest objective, in the same
-  group) is one line, the quest. Until the item is in the bags the collect
-  stands for it: `starterOf = <accept's index>` and `starter = { item,
-  source, note }`; the accept is `folded`. The window words the collect's
-  row as the accept (`UI.ReadingGoal`) and keeps its index, waypoint and
-  spots. Then (item held, quest taken or out of reach) the collect is
-  `folded` and the accept carries `starter` (`held = true` until taken).
-  The line under it: "Runed Scroll: kill Aean Swiftriver (rare elite)", then
-  "Runed Scroll: in your bags, right-click it".
+  group) is one line. Until the item is in the bags the collect stands for
+  it: `starterOf = <accept's index>` and `starter = { item, source, note }`;
+  the accept is `folded`. The row reads as the collect it is, with its verb,
+  text, counter and icon ("Kill Shadumbra for Shadumbra's Head"), never as
+  "Accept": there is no quest to take until the item drops. The line under
+  it says the item starts the quest ("Starts the quest “Shadumbra's Head”",
+  then the accept's note). `UI.ReadingGoal` gives the row the accept's quest
+  (its menu, tooltip and skip) and title; the index, waypoint and spots stay
+  the collect's. Then (item held, quest taken or out of reach) the collect is
+  `folded` and the accept is the row, carrying `starter` (`held = true` until
+  taken): "Shadumbra's Head: in your bags, right-click it". With the collect
+  skipped, the accept says how the item is got ("Runed Scroll: kill Aean
+  Swiftriver (rare elite)"). `tests/guides-item-starts.test.js` holds every
+  guide to it: an accept an item starts follows the collect of its item, or
+  its step shows only with the item (`when has`), or the test says why not.
 - **A "Go to" naming the step's own place** in a field group is
   `header = true`: the group's header already says it, so the window shows
   no row for it while the group has others, and the header carries the

@@ -2424,6 +2424,7 @@ L["or the Auction House"] = "o la casa de subastas"
 L["or %s"] = "o %s"
 L["Optional: buy at the auction house (/polestar ah)"] = "Opcional: compra en la casa de subastas (/polestar ah)"
 -- L["%s, outside the instance"] = ""
+-- L["Starts the quest %s"] = ""
 
 -- UI/GuideFrame.lua
 L["Location"] = "Ubicación"

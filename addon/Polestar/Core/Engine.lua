@@ -15820,13 +15820,13 @@ function Own.stepView(i)
 			end
 		end
 	end
-	-- A quest that starts from an item reads as one line, the accept, with how
-	-- to get the item under it (`starter`). Until the item is in the bags the
-	-- collect's row stands for both (`starterOf` = the accept's index: the
-	-- window words it as the accept; its waypoint, spots and index stay the
-	-- collect's). After that, or once the quest is taken or out of reach, the
-	-- accept's own row ("in your bags, right-click it"). The other goal is
-	-- `folded`: not a row of its own. Statuses and verbs stay as they are.
+	-- A quest that starts from an item reads as one line (`starter`: the item,
+	-- how it is got). Until the item is in the bags the collect's row stands
+	-- for both (`starterOf` = the accept's index): the window reads it as the
+	-- collect, saying the item starts the quest (UI.ReadingGoal). After that,
+	-- or once the quest is taken or out of reach, the accept's own row ("in
+	-- your bags, right-click it"). The other goal is `folded`: not a row of
+	-- its own. Statuses and verbs stay as they are.
 	for a, av in ipairs(goals) do
 		local ag = step.goals[a]
 		if ag.t == "accept" and ag.item and not ag.npc and not ag.object and av.status ~= "na" then
