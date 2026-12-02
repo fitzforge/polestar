@@ -234,3 +234,27 @@ test('the profession routes credit passes in the About credits and nowhere else'
 	assert.equal(msg.status, 1);
 	assert.match(msg.out, /public-text rule site-name/);
 });
+
+// The node spawn points' MIT credit (public-text.json `allow`): the two sources' names pass in THIRD_PARTY.md and the
+// notice shipped beside the data, and stay hits anywhere else and in every message. Built from parts: this file is
+// in the tree.
+test('the node spawn points\' sources are named in their credit and nowhere else', () => {
+	const names = [['Forever', 'Nodes'].join(' '), ['Gather', 'Lite'].join('')];
+	const rules = loadRules();
+	const rulesOf = (text, f) => hits(text, rules, undefined, f).map((h) => h.rule);
+	for (const name of names) {
+		for (const f of ['THIRD_PARTY.md', 'addon/Polestar/LICENSE-NODES.txt']) assert.deepEqual(rulesOf(`Points from ${name}.`, f), [], `${f} may name it`);
+		for (const f of ['addon/Polestar/Nav/Nodes.lua', 'tools/lib/professions/gathering/import.js', 'changes/x.md', null]) {
+			assert.deepEqual(rulesOf(`Points from ${name}.`, f), ['node-source-name'], `${f} still flags it`);
+		}
+	}
+	for (const f of ['THIRD_PARTY.md', 'addon/Polestar/LICENSE-NODES.txt']) {
+		const text = fs.readFileSync(path.join(ROOT, f), 'utf8');
+		assert.ok(names.every((n) => text.includes(n)), `${f} credits both`);
+		assert.deepEqual(hits(text, rules, ['tree'], f), [], f);
+	}
+	const msg = run(['--commit-msg', file('node-msg', `Data\n\nfrom ${names[1]}\n`)]);
+	assert.equal(msg.status, 1);
+	assert.match(msg.out, /public-text rule node-source-name/);
+	silent(msg.out, names[1]);
+});

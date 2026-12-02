@@ -56,7 +56,6 @@ module.exports = {
 	guide: { id: skins.guide.id },
 	settings: skins.settings,
 	window: skins.window,
-	stubs: skins.stubs,
 	art: skins.art,
 	capture: ['PolestarGuideFrame'],
 	shots,
