@@ -133,6 +133,8 @@ const TRAVEL_AND_ARROW: &str = r#"
 local P, Nav = Polestar.Nav.prompts, Polestar.Nav
 stub.nav.items[6948] = 1
 Nav.GetRoute = function() return { { kind = "hearth" }, { kind = "walk" } }, 1 end
+-- The arrow on the hearth leg shows its icon on the dial ("instruction"): the travel button lies on it (#4975).
+Nav.arrow.GetMode = function() return Nav.arrow.frame:IsShown() and "instruction" or nil end
 local function shown()
 	stub.runTimers()
 	emit({ P.Wanted() ~= nil, P.button ~= nil and P.button:IsShown(), Nav.arrow.frame:IsShown() })

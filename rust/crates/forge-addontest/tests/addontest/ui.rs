@@ -2907,10 +2907,11 @@ fn a_goal_of_exact_points_says_how_many_known_places_and_that_the_arrow_leads_to
 }
 
 // The Engine flags a quest started by an item (the collect stands for it, `starterOf`; the accept is `folded`)
-// and a "Go to" that names the step (`header`). The window shows one line, the quest, saying how the item is
-// got; the header stands for the Go to and carries the arrow's mark.
+// and a "Go to" that names the step (`header`). The window shows one line: until the item is in the bags the
+// work for it, as the collect reads anywhere, and that the item starts the quest; then the quest's accept, saying
+// to right-click the item. The header stands for the Go to and carries the arrow's mark.
 #[test]
-fn a_quest_started_by_a_dropped_item_reads_as_one_line_the_quest_the_go_to_naming_the_step_is_the_header() {
+fn a_quest_started_by_a_dropped_item_reads_as_one_line_the_work_for_the_item_then_the_quest_the_go_to_naming_the_step_is_the_header() {
 	let out = run(r#"
 		local scroll = { item = "Runed Scroll", note = "Aean Swiftriver", source = { name = "Aean Swiftriver", kind = "npc", rank = 2, enemy = true } }
 		local fog = { id = "t/fog", pack = "guides", title = "Southern Barrens", minLevel = 20, maxLevel = 30, steps = {
@@ -2942,12 +2943,84 @@ fn a_quest_started_by_a_dropped_item_reads_as_one_line_the_quest_the_go_to_namin
 	.remove(0);
 	assert_eq!(
 		out["rows"],
-		json!([{ "text": "Accept “The Runed Scroll”  optional", "sub": "Runed Scroll: kill Aean Swiftriver (rare elite)  \u{b7}  Keep it: Kadrak", "icon": "icon-accept", "index": 2 }]),
-		"one row: the quest, worded as the accept and tagged optional, acting as the collect (index 2)"
+		json!([{ "text": "Collect Runed Scroll  optional", "sub": "Kill Aean Swiftriver (rare elite)  \u{b7}  Starts the quest “The Runed Scroll”  \u{b7}  Keep it: Kadrak", "icon": "icon-collect", "index": 2 }]),
+		"one row: the collect as it reads anywhere, saying the item starts the quest, acting as the collect (index 2)"
 	);
 	assert_eq!(out["header"], "Field of Giants");
 	assert_eq!(out["headerMark"], true, "the arrow on the Go to marks the header");
 	assert_eq!(out["held"], json!(["Runed Scroll: in your bags, right-click it  \u{b7}  Keep it: Kadrak"]));
+}
+
+// Fitz in Ashenvale (Horde, step "Shadumbra"): the head that starts "Shadumbra's Head" drops from Shadumbra. Before
+// the drop the row is the kill, never "Accept" (which sent him looking for a quest giver), with the line saying the
+// head starts the quest; with the head in the bags the row is the accept, saying to right-click it.
+#[test]
+fn a_quest_started_by_a_drop_reads_as_the_kill_until_the_item_is_in_the_bags_then_as_the_accept() {
+	let out = run(r#"
+		local function plain(s) return (s:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
+		local src = { name = "Shadumbra", kind = "npc", enemy = true, inText = true }
+		local head = { item = "Shadumbra's Head", source = src }
+		local g = { id = "t/shadumbra", pack = "guides", title = "Ashenvale", minLevel = 25, maxLevel = 30, steps = {
+			{ title = "Shadumbra", goals = {
+				{ t = "collect", verb = "Collect", subject = "Shadumbra's Head", subjectKind = "item", item = 16304, text = "Kill Shadumbra for Shadumbra's Head",
+					map = 1440, x = 60.4, y = 52.2, status = "active", progress = { cur = 0, max = 1 }, source = src, starter = head, starterOf = 2 },
+				{ t = "accept", verb = "Accept", subject = "Shadumbra's Head", subjectKind = "quest", quest = 24, item = 16304, text = "Accept “Shadumbra's Head”",
+					folded = true, status = "active" },
+			} },
+		} }
+		uistub.guides[g.id] = g
+		uistub.setGuide(g.id, 1)
+		uistub.update()
+		local function rows()
+			local out = {}
+			for _, r in ipairs(visibleRows()) do
+				out[#out + 1] = { text = plain(r.Text:GetText()), sub = r.Sub:GetText() or false, icon = r.Icon:GetTexture():match("([%w-]+)$"), index = r.psGoal.index }
+			end
+			return out
+		end
+		local before = rows()
+		local g1, g2 = uistub.goal(1, 1), uistub.goal(1, 2)
+		g1.status, g1.starter, g1.starterOf, g1.folded, g1.progress = "done", nil, nil, true, { cur = 1, max = 1 }
+		g2.folded, g2.starter = nil, { item = "Shadumbra's Head", source = src, held = true }
+		uistub.update()
+		emit({ before = before, held = rows() })"#)
+	.remove(0);
+	assert_eq!(
+		out["before"],
+		json!([{ "text": "Kill Shadumbra for Shadumbra's Head", "sub": "Starts the quest “Shadumbra's Head”", "icon": "icon-collect", "index": 1 }]),
+		"the kill, as any collect reads (a lone 0/1 shows no counter), saying the head starts the quest"
+	);
+	assert_eq!(
+		out["held"],
+		json!([{ "text": "Accept “Shadumbra's Head”", "sub": "Shadumbra's Head: in your bags, right-click it", "icon": "icon-accept", "index": 2 }]),
+		"with the head in the bags: the accept"
+	);
+}
+
+// The collect standing for a quest started by its item reads as the guide wrote it, whatever the item's source: an
+// item lying there ("Pick up Dirt-stained Map") or one without a known source (its note says where), each saying
+// that the item starts the quest. Done or skipped, it says no more.
+#[test]
+fn a_quest_started_by_an_item_lying_there_or_of_unknown_source_reads_as_the_collect_saying_it_starts_the_quest() {
+	let out = run(r#"
+		local function read(collect, accept)
+			local goal = UI.ReadingGoal({ goals = { collect, accept } }, collect)
+			return { text = UI.PlainGoalText(goal), sub = UI.GoalSubline(goal) or false, t = goal.t }
+		end
+		local map = { item = "Dirt-stained Map", source = { name = "Dirt-stained Map", kind = "object" } }
+		local mapAccept = { t = "accept", verb = "Accept", subject = "The Dirt-stained Map", subjectKind = "quest", quest = 9, item = 1, folded = true, status = "active" }
+		local mapCollect = { t = "collect", verb = "Collect", subject = "Dirt-stained Map", subjectKind = "item", item = 1, text = "Pick up Dirt-stained Map",
+			status = "active", source = map.source, starter = map, starterOf = 2 }
+		local letter = { item = "Sealed Letter", note = "from the bandits on the road" }
+		local letterAccept = { t = "accept", verb = "Accept", subject = "A Sealed Letter", subjectKind = "quest", quest = 10, item = 2, folded = true, status = "active" }
+		local letterCollect = { t = "collect", verb = "Collect", subject = "Sealed Letter", subjectKind = "item", item = 2, note = "from the bandits on the road",
+			status = "active", starter = letter, starterOf = 2 }
+		local skipped = { t = "collect", verb = "Collect", subject = "Sealed Letter", subjectKind = "item", item = 2, status = "skipped", starter = letter, starterOf = 2 }
+		emit({ object = read(mapCollect, mapAccept), unknown = read(letterCollect, letterAccept), skipped = read(skipped, letterAccept) })"#)
+	.remove(0);
+	assert_eq!(out["object"], json!({ "text": "Pick up Dirt-stained Map", "sub": "Starts the quest “The Dirt-stained Map”", "t": "collect" }));
+	assert_eq!(out["unknown"], json!({ "text": "Collect Sealed Letter", "sub": "from the bandits on the road  \u{b7}  Starts the quest “A Sealed Letter”", "t": "collect" }));
+	assert_eq!(out["skipped"], json!({ "text": "Collect Sealed Letter", "sub": false, "t": "collect" }));
 }
 
 // `when group` (Engine.GroupQuestion): the banner asks at the group quest the live step waits on; Skip it is
@@ -3454,7 +3527,7 @@ fn an_escort_quest_s_open_goal_says_the_npc_may_have_to_respawn_in_the_dungeon_c
 			done = line({ t = "accept", quest = 309, status = "done", escort = true }),
 			skipped = line({ t = "complete", quest = 309, status = "skipped", escort = true }),
 			plain = line({ t = "accept", quest = 7, status = "active" }),
-			starter = UI.ReadingGoal({ goals = { open } }, { t = "collect", status = "active", starterOf = 1 }).escort,
+			starter = line(UI.ReadingGoal({ goals = { open } }, { t = "collect", status = "active", starterOf = 1 })),
 		})"#)
 	.remove(0);
 	assert_eq!(out["open"], format!("|c{}Escort: if the NPC is not there, wait for it to respawn|r", text(&out["hex"])).as_str());
@@ -3462,7 +3535,7 @@ fn an_escort_quest_s_open_goal_says_the_npc_may_have_to_respawn_in_the_dungeon_c
 	assert_eq!(out["done"], false);
 	assert_eq!(out["skipped"], false);
 	assert_eq!(out["plain"], false);
-	assert_eq!(out["starter"], true, "an item-started escort reads as its accept, line included");
+	assert_eq!(out["starter"], false, "an item-started escort says so on its accept, with the item in the bags, not while the item is still to get");
 }
 
 // 0.3.7 (Fitz, option 4A): a dungeon's way in says where to find a group, with the player's key for the client's group
