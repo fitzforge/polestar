@@ -8,7 +8,7 @@ name: Forge
 # pull_request only: a pull request's code never runs with this repository's secrets or write token.
 # The addon's Lua tests (forge-addontest: addon/ on the client stub tests/lua) read the addon, the
 # stub, the guides and the committed data (data/, forever-db/); they run from one set of test
-# binaries in four shards at once. The binaries are cached by the code they are built from, so a
+# binaries in three shards at once. The binaries are cached by the code they are built from, so a
 # pull request that changes no Rust runs the ones next's run built and builds none.
 # Every pull request and merge group (the merge queue's run on top of next, docs/CI.md "Merge queue")
 # runs this workflow: "Format, lints, tests" is a required check, so it always reports.
@@ -154,7 +154,10 @@ jobs:
 
       - name: Cache key
         id: key
-        run: echo "key=addontest-bin-${{ runner.os }}-${{ hashFiles('rust/**', 'tests/lua/simulate.lua') }}" >> "$GITHUB_OUTPUT"
+        run: |
+          rust=$(git rev-parse HEAD:rust)
+          stub=$(git rev-parse HEAD:tests/lua/simulate.lua)
+          echo "key=addontest-bin-${{ runner.os }}-$rust-$stub" >> "$GITHUB_OUTPUT"
 
       - name: Test binaries (cache)
         id: cache
@@ -200,18 +203,18 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
-  # The addon's Lua tests in four shards: the crate's unit tests and the scenes in the first (about three
-  # minutes on their own), addontest's tests dealt out in turn (its --list order) over the other three. Run
-  # from the crate's folder, as cargo test does.
+  # The addon's Lua tests in three shards: addontest's tests dealt out in turn (its --list order), so each
+  # runs in exactly one, and the crate's unit tests and the scenes in the first as well (seconds in CI: the
+  # scenes skip without a release build of the addon). Run from the crate's folder, as cargo test does.
   addontest:
-    name: Addon tests ${{ matrix.shard }}/4
+    name: Addon tests ${{ matrix.shard }}/3
     needs: [lane, addontest-bin]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3]
     defaults:
       run:
         shell: bash
@@ -232,16 +235,17 @@ jobs:
         run: |
           bin=../../target/addontest-bin
           chmod +x "$bin"/*
+          rc=0
           if [ "$SHARD" = 1 ]; then
             for t in "$bin"/*; do
-              case "${t##*/}" in addontest) ;; *) "$t" ;; esac
+              case "${t##*/}" in addontest) ;; *) "$t" || rc=1 ;; esac
             done
-            exit 0
           fi
           mapfile -t names < <("$bin/addontest" --list --format terse | sed -n 's/: test$//p' | awk -v k="$SHARD" 'NR % 3 == k % 3')
           echo "addontest: ${#names[@]} tests in shard $SHARD"
           test "${#names[@]}" -gt 0
-          "$bin/addontest" --exact "${names[@]}"
+          "$bin/addontest" --exact "${names[@]}" || rc=1
+          exit "$rc"
 
   # The required check. It runs whatever the lane job did, so it always reports: it fails when the lane
   # job did not finish or a job its lane runs did not pass, and passes at once when the lane is skip.
@@ -340,9 +344,11 @@ jobs:
           -p forge-writer -p forge-gamedata -p forge-wasm
 
       # The browser planner's package (forge-wasm's wasm-bindgen glue, wasm-opt), as www-build/build.sh
-      # makes it; the page itself needs local data and is not built here.
-      - name: Install wasm-pack
-        run: cargo install --locked wasm-pack --version 0.15.1
+      # makes it; the page itself needs local data and is not built here. wasm-pack is the release's
+      # prebuilt binary, checksum-checked by install-action, not built from source.
+      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
+        with:
+          tool: wasm-pack@0.15.1
 
       - name: wasm-pack
         working-directory: rust/crates/forge-wasm
