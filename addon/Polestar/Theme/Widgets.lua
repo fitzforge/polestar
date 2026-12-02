@@ -5170,7 +5170,9 @@ end
 
 -- Section rail buttons: the icon over its 11px label; the active one gets
 -- the selection wash, a 2px accent bar at the window's edge and the accent
--- icon.
+-- icon. A row is RAIL_ROW tall while every section fits; shorter, the icon
+-- and label stay centred in it, and under a floor the icon stands alone (its
+-- tooltip names it; W.ShellRail).
 local RAIL_ROW = 56
 
 local function railButton(f, i)
@@ -5237,12 +5239,15 @@ end
 
 -- items: { { key, label, icon, tip }, ... } stacked from the content line
 -- down; bottom: the same, stacked up from the rail's foot (Options). The
--- active key is marked. -> the number of top items that fit.
+-- active key is marked. Every item is shown: when the window is too short
+-- for every row at RAIL_ROW, the rows share the room between the content
+-- line and the foot. -> the number of top items (all of them).
 function W.ShellRail(f, items, bottom, active, onSelect)
 	if not rawget(f, "Rail") then return 0 end
+	-- The row under which the label goes, the icon, the gap under it, the label's line.
+	local LABEL_MIN, ICON, GAP, LABEL = 40, 18, 6, 12
 	fitRail(f, items, bottom)
-	local n = 0
-	local function place(item, i, y, fromBottom)
+	local function place(item, i, y, fromBottom, h)
 		local b = railButton(f, i)
 		b.psKey, b.psOnClick = item.key, item.onClick or onSelect
 		b.psTip = item.tip or item.label
@@ -5253,6 +5258,11 @@ function W.ShellRail(f, items, bottom, active, onSelect)
 		b.Bar:SetShown(on)
 		W.Color(b.Icon, on and "accent" or "textDim")
 		W.Color(b.Label, on and "text" or "textDim")
+		b:SetHeight(h)
+		local labelled = h >= LABEL_MIN
+		b.Label:SetShown(labelled)
+		local block = labelled and (ICON + GAP + LABEL) or ICON
+		b.Icon:SetPoint("TOP", b, "TOP", 0, -floor((h - block) / 2))
 		b:ClearAllPoints()
 		if fromBottom then
 			b:SetPoint("BOTTOMLEFT", f.Rail, "BOTTOMLEFT", 0, y)
@@ -5265,21 +5275,20 @@ function W.ShellRail(f, items, bottom, active, onSelect)
 	local y = 12
 	for k = 1, #(bottom or {}) do
 		i = i + 1
-		place(bottom[k], i, y, true)
+		place(bottom[k], i, y, true, RAIL_ROW)
 		y = y + RAIL_ROW
 	end
 	local limit = f:GetHeight() - 2 - y -- the top of the bottom group
 	y = f.psNavTop -- the first section level with the sidebar's first row
+	local row = #items > 0 and min(RAIL_ROW, floor((limit - y) / #items)) or RAIL_ROW
 	for k = 1, #items do
-		if y + RAIL_ROW > limit then break end
 		i = i + 1
-		n = n + 1
-		place(items[k], i, y)
-		y = y + RAIL_ROW
+		place(items[k], i, y, false, row)
+		y = y + row
 	end
 	for k = i + 1, #f.railButtons do f.railButtons[k]:Hide() end
 	f.psRailFloor = limit
-	return n
+	return #items
 end
 
 -- Page title and subtitle. The title keeps its place with or without a

@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn Leatherworking
 	-- {skill:165} Leatherworking
 	["Learn {skill:165}"] = "Lerne {skill:165}",
-	["No character level needed."] = "",
+	["No character level needed."] = "Es ist keine Charakterstufe erforderlich.",
 
 	-- Step 2: Buy 10 Salt
 	["Buy 10 Salt"] = "",
@@ -312,18 +312,18 @@ return {
 	["No points past 225 until Artisan is trained."] = "Nach 225 gibt es keine Punkte mehr, bis du die Ausbildung zum Fachmann abgeschlossen hast.",
 
 	-- Step 65: Choose your specialisation
-	["Choose your specialisation"] = "",
+	["Choose your specialisation"] = "Wähle deine Spezialisierung",
 	["Mail for hunters and shamans"] = "",
 	["Fire and nature resistance"] = "",
 	-- {item:8345} Wolfshead Helm
 	["Druid leather, {item:8345}"] = "",
-	["Not now"] = "",
+	["Not now"] = "Noch nicht",
 	-- {skill:165} Leatherworking
 	["Final once you finish its quest. Unlearning {skill:165} resets it."] = "Endgültig, sobald du ihre Quest abschließt. {skill:165} zu verlernen setzt es zurück.",
 
 	-- Step 66: Reach level 40
-	["Reach level 40"] = "",
-	["The quests ask for level 40."] = "",
+	["Reach level 40"] = "Erreiche Stufe 40",
+	["The quests ask for level 40."] = "Die Quests verlangen Stufe 40.",
 
 	-- Step 67: Accept Dragonscale Leatherworking
 	-- {quest:5141} Dragonscale Leatherworking

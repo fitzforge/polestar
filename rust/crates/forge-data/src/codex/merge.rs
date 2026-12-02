@@ -512,6 +512,13 @@ fn public_how(public: &V, quest_id: f64) -> Option<String> {
 	(!steps.is_empty()).then(|| steps.into_iter().map(|(_, f)| f).collect::<Vec<_>>().join(" "))
 }
 
+/// Whether a quest's objective must be done before something wears off, by our public mechanics (a `timed` kind in
+/// data/mechanics-public.json: Mother's Milk, whose line ticks at Ragged John only while Mother Smolderweb's poison is
+/// still on the player): the hand-in guide leads it first after the run.
+fn public_timed(public: &V, quest_id: f64) -> bool {
+	mechanics_entry(public, quest_id).get("kinds").items().iter().any(|k| k.get("kind").as_str() == Some("timed"))
+}
+
 /// What a quest's event objectives are done with, and what that spends (#4270: Powering the Pylons' Pile of Pylon
 /// Parts, whose Repair and Recharge Pylon takes four Coalesced Mana Crystals gathered from the Unstable Mana Rifts):
 /// data/mechanics-public.json's `collect` step that names the NPC, the item and the count, followed in step order by
@@ -2355,10 +2362,18 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			if let Some(how) = public_how(&inputs.mechanics_public, idf) {
 				o.set("how", how);
 			}
+			if public_timed(&inputs.mechanics_public, idf) {
+				o.set("timed", true);
+			}
 			// One Forever hands in at one talk, never in the log (quests.json `direct`: Bloodpetal Sprouts, #2686), so
 			// the hand-in guides never take it as an accept.
 			if q.get("direct").truthy() {
 				o.set("direct", true);
+			}
+			// One the game offers again once handed in (quests.json `repeatable`: A Broken Trap), so the dungeon pick-up
+			// guide never counts it a chain that needs another run.
+			if q.get("repeatable").truthy() {
+				o.set("repeatable", true);
 			}
 			// One of a set the game offers one at a time (quests.json `rotation`: Pix's weekly In Demand quests, #3601).
 			let rot = q.get("rotation");
@@ -2702,6 +2717,32 @@ mod tests {
 		assert!(obj("88004").get("useItem").is_nullish(), "the kind names no item");
 	}
 
+	// #4346 (Aireil), #4896: The Key to Scholomance's and Scholomance's pick-up guides said "Kill Andorhal Tower
+	// One" for All Along the Watchtowers, though each tower is marked with the Beacon Torch; Are We There, Yeti?'s
+	// three are scared with Umi's Mechanical Yeti. The shipped public mechanics make each of those kills a use of
+	// the item, which Lookup's steps word as a use.
+	#[test]
+	fn the_andorhal_towers_and_umi_s_friends_are_a_use_of_the_item_from_the_shipped_public_mechanics_4346() {
+		let public = include_str!("../../../../../data/mechanics-public.json");
+		let towers = r#"[{ "type": "kill", "id": 10902, "count": 1 }, { "type": "kill", "id": 10903, "count": 1 },
+			{ "type": "kill", "id": 10904, "count": 1 }, { "type": "kill", "id": 10905, "count": 1 }]"#;
+		let quests = format!(
+			r#"{{ "5097": {{ "id": 5097, "title": "All Along the Watchtowers", "objectives": {towers} }},
+			"5098": {{ "id": 5098, "title": "All Along the Watchtowers", "objectives": {towers} }},
+			"5163": {{ "id": 5163, "title": "Are We There, Yeti?", "objectives": [{{ "type": "kill", "id": 10978, "count": 1 }},
+				{{ "type": "kill", "id": 7583, "count": 1 }}, {{ "type": "kill", "id": 10977, "count": 1 }}] }} }}"#
+		);
+		let mut i = inputs(&quests, public);
+		i.mechanics_public = parse_json(public).unwrap();
+		let codex = merge_codex(&i);
+		for (q, item, n) in [("5097", 12815.0, 4), ("5098", 12815.0, 4), ("5163", 12928.0, 3)] {
+			let o = codex.quests.get(q).get("objectives");
+			for k in 0..n {
+				assert_eq!(o.at(k).get("useItem").num(), item, "quest {q} objective {}", k + 1);
+			}
+		}
+	}
+
 	// #2929 #2942: an NPC on a player faction's side is never a rare in the Codex, whatever made it one (a
 	// rare rank, the source's rare role); a hostile rare stays one.
 	#[test]
@@ -2843,6 +2884,23 @@ mod tests {
 		let codex = merge_codex(&i);
 		assert_eq!(codex.quests.get("96018").get("how").as_str(), Some("Gather mana with the Mana Sieve first. Then use Repair and Recharge Pylon at each pylon."));
 		assert!(codex.quests.get("88010").get("how").is_nullish(), "private text never ships");
+	}
+
+	// Mother's Milk (4866): its line ticks at Ragged John only while Mother Smolderweb's poison is still on the player,
+	// so after the run the hand-in guide goes there first. A `timed` kind in the public mechanics marks it; one only
+	// the private layers have does not ship.
+	#[test]
+	fn a_quest_done_before_something_wears_off_is_timed_from_the_public_mechanics_only() {
+		let quests = r#"{
+			"4866": { "id": 4866, "title": "Mother's Milk", "objectives": [{ "type": "event", "count": 1, "text": "Milked" }] },
+			"88010": { "id": 88010, "title": "Private only", "objectives": [{ "type": "event", "count": 1, "text": "Done" }] }
+		}"#;
+		let private = r#"{ "quests": { "88010": { "kinds": [{ "kind": "timed", "confidence": "high" }] } } }"#;
+		let mut i = inputs(quests, private);
+		i.mechanics_public = parse_json(r#"{ "quests": { "4866": { "kinds": [{ "kind": "timed", "confidence": "medium" }] } } }"#).unwrap();
+		let codex = merge_codex(&i);
+		assert!(codex.quests.get("4866").get("timed").truthy());
+		assert!(codex.quests.get("88010").get("timed").is_nullish(), "the private layers' kinds never ship");
 	}
 
 	// #2831 (Dorebellious): Doctor's Orderly is done by using the Makeshift Bandages on the Wounded Soldiers, which

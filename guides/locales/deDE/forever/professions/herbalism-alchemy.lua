@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn Alchemy
 	-- {skill:171} Alchemy
 	["Learn {skill:171}"] = "{skill:171} lernen",
-	["No character level needed."] = "",
+	["No character level needed."] = "Es ist keine Charakterstufe erforderlich.",
 
 	-- Step 2: Learn Herbalism
 	-- {skill:182} Herbalism
@@ -31,7 +31,7 @@ return {
 	-- Step 6: Gather Peacebloom and Silverleaf until Herbalism 15
 	-- {item:2447} Peacebloom · {item:765} Silverleaf · {skill:182} Herbalism
 	["Gather {item:2447} and {item:765} until {skill:182} 15"] = "",
-	["Part of what the next crafts need; the rest after."] = "",
+	["Part of what the next crafts need; the rest after."] = "Ein Teil dessen, was die nächsten Herstellungen brauchen; den Rest danach.",
 
 	-- Step 7: Gather Peacebloom, Silverleaf and Earthroot until Herbalism 50
 	-- {item:2447} Peacebloom · {item:765} Silverleaf · {item:2449} Earthroot · {skill:182} Herbalism

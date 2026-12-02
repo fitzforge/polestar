@@ -18,12 +18,20 @@
 --     layout = function(frame, model, width, mode) -> height,  measures and anchors only
 --   })                                             mode "standard" | "compact"
 --
---   GF.LayoutRegions(width, y) -> y        the regions before "step" (all of them without it)
+--   GF.REGIONS_TOP[kind] = { [id] = true }  regions that head the card, over the steps before (a
+--       profession guide's skill line: it always shows, the step under it)
+--   GF.LayoutRegions(width, y[, top]) -> y   the regions before "step" (all of them without it); `top`:
+--       those of GF.REGIONS_TOP alone, else the others
+--   GF.TitleRow() -> row | nil              the step's title row: the head row of the first region under
+--       the top ones, painted with GF.PaintGoalRow's `title`; with no such region, the step's one row its
+--       header folds into (a craft, a station, a tool to buy) (a layout's rail node goes on it)
 --   GF.LayoutRegionsAfter(width, y, below) -> y   those after it, under the frame `below`
 --
 -- A model may name the step's goals it stands for (`covers`: their indexes,
 -- as a list or a set): their rows leave the card. With every open goal of
--- the step covered, the step's header goes too. Models come from
+-- the step covered, the step's header goes too, unless a model shown says
+-- `header = true` (the hand-in trip's next-run choice: the NPC is where the
+-- choice is taken). Models come from
 -- Engine.KindModel(id, view, kind) (pure data: the tests and the preview read
 -- the same); a region's frame is a part in Theme.GuideParts() by its id and is
 -- offered to the layout's guidePlace hook by its id (true: the layout places
@@ -37,7 +45,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		profession = { "meter", "stretch", "get", "areas", "disenchant", "choice", "step", "shopping" },
 		reputation = { "meter", "turnin", "step", "more" },
 		dungeon = { "brief", "ready", "skipped", "step" },
+		handin = { "step", "nextrun" },
 	}
+	GF.REGIONS_TOP = { profession = { meter = true } }
 
 	function GF.RegionsFor(view, kind)
 		return (GF.RegionOverride and GF.RegionOverride(view, kind)) or GF.REGIONS[kind]
@@ -96,6 +106,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		active.n = 0
 		local n, m = 0, mode()
 		local after = false
+		local tops = GF.REGIONS_TOP[kind] or EMPTY
 		for _, id in ipairs(list) do
 			if id == "step" then after = true end
 			local def = defs[id]
@@ -105,7 +116,7 @@ ns.UI.GuideFrame.Part(function(GF)
 				n = n + 1
 				local a = active[n] or {}
 				active[n] = a
-				a.id, a.def, a.frame, a.model, a.after = id, def, f, model, after
+				a.id, a.def, a.frame, a.model, a.after, a.top = id, def, f, model, after, tops[id] or nil
 				-- A later region may read an earlier one's model as it paints (GF.RegionModel).
 				active.n = n
 				cover(model)
@@ -128,6 +139,14 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 	-- Whether the regions shown stand for any goal of the step on the card.
 	function GF.RegionsCoverAny() return next(covered) ~= nil end
+	-- Whether a region shown keeps the step's header over the goals it covers (its model's `header`).
+	function GF.RegionsKeepHeader()
+		for i = 1, active.n do
+			local m = active[i].model
+			if type(m) == "table" and m.header == true then return true end
+		end
+		return false
+	end
 
 	-- Whether region `id` shows now; its model.
 	function GF.RegionShown(id)
@@ -180,11 +199,12 @@ ns.UI.GuideFrame.Part(function(GF)
 
 	-- Lays the regions before the step's own rows out in the card from y down,
 	-- `width` wide (GF.Layout's layoutCard). -> y under the last region
-	function GF.LayoutRegions(width, y)
+	function GF.LayoutRegions(width, y, top)
 		local m = mode()
+		top = top and true or nil
 		for i = 1, active.n do
 			local a = active[i]
-			if not a.after then
+			if not a.after and a.top == top then
 				local h = measure(a, width, m)
 				if h > 0 then
 					a.frame:SetPoint("TOPLEFT", card, "TOPLEFT", 0, -y)
@@ -216,13 +236,34 @@ ns.UI.GuideFrame.Part(function(GF)
 		return y + off
 	end
 
-	-- The shown regions in the card, for GF.Placed: { id, frame } in order.
+	-- The shown regions in the card, for GF.Placed: { id, frame, after, top } in order; after: under the step (after
+	-- "step"); top: over the steps before (GF.REGIONS_TOP).
 	function GF.PlacedRegions()
 		local out = {}
 		for i = 1, active.n do
 			local f = active[i].frame
-			if f:IsShown() and f:GetParent() == card then out[#out + 1] = { active[i].id, f } end
+			if f:IsShown() and f:GetParent() == card then out[#out + 1] = { active[i].id, f, active[i].after, active[i].top or false } end
 		end
 		return out
+	end
+
+	-- The step's title row: the first region under the top ones, shown in the card, when its head row was painted
+	-- as the title (GF.PaintGoalRow's `title`); with none, the step's own row its header folded into (UI/GuideFrame.lua).
+	function GF.TitleRow()
+		for i = 1, active.n do
+			local a = active[i]
+			if not a.top and not a.after then
+				local f = a.frame
+				if not (f:IsShown() and f:GetParent() == card) then return nil end
+				local r = rawget(f, "Row") or (rawget(f, "List") and f.List[1])
+				local info = r and r.psRowInfo
+				if r and r:IsShown() and info and info.title then return r end
+				return nil
+			end
+		end
+		local r = GF.rows[1]
+		local info = r and r.psRowInfo
+		if r and r:IsShown() and info and info.title then return r end
+		return nil
 	end
 end)

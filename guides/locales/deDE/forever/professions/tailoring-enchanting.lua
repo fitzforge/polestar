@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn Tailoring
 	-- {skill:197} Tailoring
 	["Learn {skill:197}"] = "Lerne {skill:197}",
-	["No character level needed."] = "",
+	["No character level needed."] = "Es ist keine Charakterstufe erforderlich.",
 
 	-- Step 2: Learn Enchanting
 	-- {skill:333} Enchanting
@@ -650,7 +650,7 @@ return {
 	-- {item:14504} Pattern: Runecloth Shoulders
 	["Buy {item:14504} at the Auction House"] = "Kaufe {item:14504} im Auktionshaus",
 	["A world drop: with it, the shoulders reach 300."] = "Ein Welt-Drop: Damit erreichen die Schultern 300.",
-	["None listed, or too dear"] = "",
+	["None listed, or too dear"] = "Nicht aufgeführt oder zu teuer",
 
 	-- Step 145: Buy Pattern: Wizardweave Turban at the Auction House
 	-- {item:14505} Pattern: Wizardweave Turban
