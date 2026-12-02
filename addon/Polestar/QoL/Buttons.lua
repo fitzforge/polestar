@@ -1907,6 +1907,23 @@ function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 			newGoal(gv.t, stepIndex, g)
 			addGoalNames(gv, rg, qdb)
 			named = named or #goalNames[goalCount] > 0
+		elseif npcs and QoL.Open(gv) and gv.t == "skill" and tonumber(rg.skillLine) == 393 then
+			local wp = E and E.GetWaypoint and E.GetWaypoint()
+			local area = wp and wp.stepIndex == stepIndex and wp.goalIndex == g and wp.areaCand
+			local rank = ns.Compat.GetSkillRank and ns.Compat.GetSkillRank(393)
+			local beasts = ns.NodeData and ns.NodeData.beasts or {}
+			local list = {}
+			for id, count in tostring(area and area.beasts or ""):gmatch("(%d+):(%d+)") do
+				id, count = tonumber(id), tonumber(count)
+				local b = beasts[id]
+				local level = b and tonumber(b[2])
+				local need = level and (level <= 10 and 1 or level <= 20 and (level - 10) * 10 or level * 5)
+				if rank and need and rank >= need then list[#list + 1] = { id = id, count = count, name = b[1] } end
+			end
+			table.sort(list, function(a, b) return a.count > b.count or (a.count == b.count and a.id < b.id) end)
+			newGoal("kill", stepIndex, g)
+			for _, b in ipairs(list) do addName((ns.Names and ns.Names.Npc(b.id)) or b.name, b.id) end
+			named = named or #goalNames[goalCount] > 0
 		end
 	end
 	-- No mob to name: the NPCs of the step's own talk, accept, turn-in...
@@ -4385,6 +4402,7 @@ ns.On("QUEST_LOOT_CHANGED", refreshSoon)
 ns.On("DUNGEON_RUN_CHANGED", refreshSoon)
 -- The target button names the arrow's goal first.
 ns.On("WAYPOINT_CHANGED", refreshSoon)
+ns.RegisterEvent("SKILL_LINES_CHANGED", refreshSoon)
 ns.On("SETTING_CHANGED", function(path)
 	if not itemButton or type(path) ~= "string" then return end
 	local all = path == ""
