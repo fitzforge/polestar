@@ -302,10 +302,8 @@ end
 
 -- The task's glyph and its tint (qol.nameplateIcons): a sword for a mob to
 -- kill, a bag for one that drops a quest item, as the guide's steps draw them.
--- With Questie installed, Questie's own sword and bag from its folder (the
--- ones its map and tooltips show), in their colours: nothing of it is copied.
+-- Always Polestar's own icons: nothing is read from another addon's folder.
 local TASK_ICON = { [1] = { "icon-kill", "danger" }, [2] = { "icon-collect", "quest" } }
-local QUESTIE_ICON = { [1] = "Interface\\AddOns\\Questie\\Icons\\slay", [2] = "Interface\\AddOns\\Questie\\Icons\\loot" }
 
 -- What a plate shows (qol.nameplateShow): the icon and the progress, one of them.
 local SHOWS = { both = true, icon = true, count = true }
@@ -624,13 +622,8 @@ local function updatePlate(unit)
 	-- Every objective on a nameplate is a mob to kill or loot: its task's glyph.
 	local shows = plateShows()
 	local T = ns.Theme
-	local questie = QUESTIE_ICON[o.kind] or QUESTIE_ICON[1]
 	if shows == "count" then
 		f.tex:Hide()
-	elseif ns.Compat.AddOnPresent("Questie") then
-		f.tex:SetTexture(questie)
-		f.tex:SetVertexColor(1, 1, 1, 1)
-		f.tex:Show()
 	elseif T and T.Media and T.Color then
 		local look = TASK_ICON[o.kind] or TASK_ICON[1]
 		f.tex:SetTexture(T.Media(look[1]))

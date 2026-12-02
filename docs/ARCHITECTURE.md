@@ -7132,8 +7132,8 @@ it whole. While-you're-here lines say it after their step (`UI.HereStep`).
 
 Nameplate icons (`qol.nameplateIcons`): a mob an open objective still needs
 gets a 16px icon of its task (14–20; `icon-kill`'s sword in danger for a
-kill, before `icon-collect`'s bag in quest gold for a loot; with Questie
-installed, its own `Icons\slay` and `Icons\loot` from its folder, untinted) 3px from the health bar the player
+kill, before `icon-collect`'s bag in quest gold for a loot; always Polestar's
+own, whatever else is installed) 3px from the health bar the player
 sees: EllesmereUI Nameplates' unit frame, Plater/ElvUI/oUF, KuiNameplates or
 Threat Plates when present, else the shown child of the base plate holding
 the largest status bar, else Blizzard's health bar, else the plate itself;

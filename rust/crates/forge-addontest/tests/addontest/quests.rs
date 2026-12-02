@@ -1541,7 +1541,7 @@ emit(Q.NameplateCount("nameplate1"))
 // a bag for one that drops a quest item, the sword when it counts for both.
 // qol.nameplateShow leaves out the progress ("icon") or the icon ("count",
 // the progress in the icon's place; a plate with no progress carries nothing).
-// With Questie installed, Questie's own slay and loot icons from its folder.
+// With Questie installed the icons stay Polestar's own: nothing is read from its folder.
 #[test]
 fn nameplate_icons_show_the_task_and_the_progress_or_one_of_them() {
 	let db = fixture();
@@ -1587,7 +1587,7 @@ stub.advance(0.3)
 emit(seen())
 Polestar.Set("qol.nameplateShow", "both")
 emit(seen())
--- Questie installed: its own sword and bag, from its folder
+-- Questie installed: still Polestar's own sword and bag
 local loaded = C_AddOns.IsAddOnLoaded
 C_AddOns.IsAddOnLoaded = function(name) return name == "Questie" or loaded(name) end
 emit(seen())
@@ -1606,8 +1606,8 @@ emit(seen())
 	assert_eq!(out[5], json!({ "icon": "no icon", "count": "3/10 · 0/8", "at": "LEFT icon LEFT 0" }), "right of the bar");
 	assert_eq!(out[6], json!("none"), "progress only and none to show");
 	assert_eq!(out[7], json!({ "icon": "icon-kill", "count": "no count", "at": "LEFT icon RIGHT 2" }));
-	assert_eq!(out[8]["icon"], json!("slay"), "Questie's sword");
-	assert_eq!(out[9]["icon"], json!("loot"), "Questie's bag");
+	assert_eq!(out[8]["icon"], json!("icon-kill"), "Polestar's sword, Questie or not");
+	assert_eq!(out[9]["icon"], json!("icon-collect"), "Polestar's bag, Questie or not");
 }
 
 #[test]
