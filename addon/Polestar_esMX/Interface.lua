@@ -6337,6 +6337,9 @@ L["%s spawns on your map"] = "Puntos de aparición de %s en tu mapa"
 -- L["Run %d of %d: %s is done inside %s."] = ""
 -- L["%s is done inside %s."] = ""
 
+-- UI/RowItems.lua
+-- L["Click to use it."] = ""
+
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Volver a %s"
 -- L["Your own quests as a guide, in a tab of its own: the arrow takes them in the order that gets the most done for the walk, or nearest first, or the most XP a minute (/polestar free). Press again to go back to your guide."] = "Tus propias misiones como guía, en una pestaña propia: la flecha las toma en el orden que más avanza por el camino, o la más cercana primero, o más PE por minuto (/polestar free). Pulsa de nuevo para volver a tu guía."

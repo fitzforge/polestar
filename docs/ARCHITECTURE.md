@@ -8054,6 +8054,48 @@ A left-click that finds no living target reports the NPC name through
 The overlay sets `type1`, so a Shift-, Ctrl- or Alt-click runs no macro: it
 is only the ordinary row click, with no report and no mark-cycle advance.
 
+### Items on guide rows (`UI/RowItems.lua`)
+
+A goal row that names an item (#4991) wears the item's own icon in place of
+its verb's glyph (`GF.GoalIcon` asks `RowItems.Art`), in every guide: a Use
+row the item it uses, a collect row the item it collects (the collect
+standing for an item-started quest, `starterOf`, included), and the accept
+of a quest an item starts (`starter`) that item. The icon is desaturated and
+at 45% alpha while `Compat.GetItemCount` finds none in the bags, and an open
+Use row says "Not in your bags" first on its line under it
+(`RowItems.Missing`); a bag change that brings or takes a Use row's item
+repaints the card (`BAG_UPDATE_DELAYED`). `RowItems.Dress(row, goal, live)` puts a plain
+hit area (`row.ItemHit`, a child of the row) over `row.Icon`: hovering it
+shows the game's item tooltip (`W.ItemTip`) with "Not in your bags", "Click
+to use it." or the Shift-click line; a modified click is the bags' own
+(`W.ItemClick`: Shift links it); the right and middle buttons and any click
+with nothing to use are the row's own `OnClick`; a left click on a Use or
+accept icon whose item is missing does nothing. A Shift-click on the row's
+text links the item instead of the quest when the row's subject is the item
+(`RowItems.NameClick`, before `ns.QuestRowClick`). The guide window's goal
+rows (compact mode included) and Atlas's Optional card rows dress
+themselves; the name targets' row overlay lists the hit area among the
+row's controls, so it wins hit testing.
+
+Using the item is a click on a secure item button (`type1` `item`, `item1`
+`item:<id>`, so only an unmodified left click acts; `PolestarRowItem<n>`,
+pooled) made, changed and placed only out of combat, in UIParent's own
+coordinates, never anchored to the guide's frames, as the name targets' are.
+Out of combat a button covers an icon only while the pointer is on it: the
+hit area's `OnEnter` places one, the button's own `OnLeave` lets it go, so nothing runs
+while the window merely shows. `PLAYER_REGEN_DISABLED` (before the lockdown)
+covers every usable icon in sight of the live window, unless `ui.combat` is
+`hide`; those stay through the fight. The guide repaints and moves freely
+meanwhile, so a watch (every 0.1 s, only in a fight with a button up)
+compares each button's icon with what it was placed for: one whose row now
+names another goal, or whose icon moved or hid, is covered by a plain frame
+that hands its clicks and hover to the row under the pointer, so a stale
+button never uses the old item. `PLAYER_REGEN_ENABLED` lets every button go.
+A row that appears in a fight gets its button after it. The gamepad's focus
+mode redirects A on such a row to `PolestarRowItemPad`, a button of its own
+that is never shown (`RowItems.PadButton`; not with the game's gamepad
+interface).
+
 ### Target list
 
 The target button (`QoL/Buttons.lua`) shows its names (`Buttons.TargetNames`)
