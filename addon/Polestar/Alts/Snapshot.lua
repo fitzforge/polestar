@@ -298,7 +298,7 @@ local function schedule(delay)
 	if C_Timer and C_Timer.After then
 		pending = true
 		local mine = gen
-		C_Timer.After(delay, function()
+		ns.After(delay, function()
 			if mine ~= gen or not pending then return end
 			pending = false
 			Alts.Write()

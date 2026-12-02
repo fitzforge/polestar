@@ -354,13 +354,22 @@ fn build_one(entry: &V, codex: &V, warn: &mut Vec<String>, inside: &[V]) -> V {
 	// Jintha'Alor's altar, becomes the Mallet of Zul'Farrak). Its drops and chests come first; the note says how it
 	// turns into the goal item. `useAt` names the NPC standing where it is used (Archmage Ataeric by the Ambermill
 	// Leyline Focus, where the Black Tome becomes the Tome of Dalaran): a use step there follows the drops.
+	// `viaWhere` says where in its instance that item lies (the Black Tome's table behind Archmage Arugal, #4424): its
+	// drop and chest steps carry it as `where`.
 	let via = entry.get("via");
 	let use_at = entry.get("useAt");
+	let via_where = entry.get("viaWhere");
 	if via.truthy() {
 		if !codex.get("items").get(&kstr(&via)).truthy() {
 			warn.push(format!("{eid}: via item {} is not in the Codex", kstr(&via)));
 		}
-		steps.extend(source_steps(&via, codex, true, false));
+		let sources = source_steps(&via, codex, true, false);
+		if let Some(w) = via_where.as_str().filter(|w| !w.is_empty()) {
+			for s in &sources {
+				s.set("where", w);
+			}
+		}
+		steps.extend(sources);
 		if use_at.truthy() {
 			let kind = if use_at.get("kind").as_str() == Some("object") { "object" } else { "npc" };
 			let at = place_of(kind, &use_at.get("id"), codex);
@@ -375,8 +384,13 @@ fn build_one(entry: &V, codex: &V, warn: &mut Vec<String>, inside: &[V]) -> V {
 				warn.push(format!("{eid}: useAt {} {} has no spawn in the Codex", use_at.get("kind").to_js_string(), kstr(&use_at.get("id"))));
 			}
 		}
-	} else if use_at.truthy() {
-		warn.push(format!("{eid}: useAt without via"));
+	} else {
+		if use_at.truthy() {
+			warn.push(format!("{eid}: useAt without via"));
+		}
+		if via_where.truthy() {
+			warn.push(format!("{eid}: viaWhere without via"));
+		}
 	}
 	let item = entry.get("item");
 	if item.truthy() {
@@ -535,6 +549,35 @@ mod tests {
 		let (by_key, warnings) = attunements_of(&codex, &table(r#", "useAt": { "kind": "npc", "id": 9 }"#));
 		assert_eq!(warnings, vec!["tome: useAt npc 9 has no spawn in the Codex".to_string()]);
 		assert_eq!(by_key[0].1[0].get("steps").items().len(), 1, "the chest stays, no use without a place");
+	}
+
+	// #4424: the Black Tome's step said only "inside Shadowfang Keep". `viaWhere` says where in it the tome lies, on
+	// its chest step; the use step does not carry it, and without `via` it warns.
+	#[test]
+	fn via_where_says_where_the_via_item_lies_on_its_chest_step_4424() {
+		let codex = parse_json(
+			r#"{ "quests": {}, "instances": { "city-of-dalaran": {} },
+				"items": { "275989": { "name": "Tome of Dalaran", "quality": 2, "sources": [] },
+					"276561": { "name": "Black Tome", "quality": 1, "sources": [{ "type": "object", "object": 659376, "instance": "shadowfang-keep" }] } },
+				"objects": { "659376": { "name": "Black Tome", "spawns": [] } },
+				"npcs": { "2120": { "name": "Archmage Ataeric", "spawns": [{ "map": 1421, "x": 63.4, "y": 64.3, "f": "e" }] } } }"#,
+		)
+		.unwrap();
+		let table = |rest: &str| {
+			parse_json(&format!(r#"{{ "attunements": [{{ "key": "city-of-dalaran", "id": "tome", "name": "Tome of Dalaran", "kind": "item", "need": "one", "item": 275989{rest}, "note": "n" }}] }}"#))
+				.unwrap()
+		};
+		let (by_key, warnings) = attunements_of(&codex, &table(r#", "via": 276561, "useAt": { "kind": "npc", "id": 2120 }, "viaWhere": "On a table""#));
+		assert!(warnings.is_empty(), "{warnings:?}");
+		let steps = by_key[0].1[0].get("steps").items();
+		assert_eq!(steps[0].get("where").as_str(), Some("On a table"), "the chest step says where the tome lies");
+		assert!(steps[1].get("where").is_nullish(), "the use step does not");
+
+		let (by_key, _) = attunements_of(&codex, &table(r#", "via": 276561"#));
+		assert!(by_key[0].1[0].get("steps").items()[0].get("where").is_nullish(), "no `where` without viaWhere");
+
+		let (_, warnings) = attunements_of(&codex, &table(r#", "viaWhere": "On a table""#));
+		assert!(warnings.contains(&"tome: viaWhere without via".to_string()), "{warnings:?}");
 	}
 
 	// Heart of Disruption hands over the Dalaran Sewer Key as it is taken and takes it back if it is dropped:

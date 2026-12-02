@@ -158,6 +158,7 @@ const SEARCHED = {
 	'who it targets': 'qol.targetPlate',
 	'flash taskbar': 'nav.alertFlash',
 	'hide with guide': 'nav.hideArrowWithGuide',
+	'keep buttons': 'qol.hideButtonsWithGuide',
 	'alert in combat': 'rares.combatAlerts',
 	'transport banner countdown': 'nav.alertBanner',
 };
@@ -306,7 +307,8 @@ test('pages and sections follow the player journey order', () => {
 	assert.deepEqual(out.tree.qol, ['qualityoflife']);
 	assert.equal(out.tree.look[0], 'guidewindow');
 	assert.deepEqual(out.tree.look, ['guidewindow', 'theme', 'arrow', 'mappins', 'routelines', 'buttons', 'alerts', 'trackers']);
-	assert.deepEqual(out.tree.setup, ['language', 'profiles', 'integrations', 'guidepacks', 'gamepad', 'recorder']);
+	assert.deepEqual(out.tree.setup, ['language', 'profiles', 'gamepad']);
+	assert.deepEqual(out.tree.addons, ['integrations', 'guidepacks', 'recorder']);
 	assert.deepEqual(out.tree.about, ['about', 'thanks']);
 	// By name: pr/settings-essentials puts an Essentials tab before them.
 	assert.deepEqual(out.questingTabs.filter((n) => n !== 'Essentials'), ['Quests', 'Rewards & gear', 'Buttons', 'Group']);
@@ -318,7 +320,7 @@ test('pages and sections follow the player journey order', () => {
 	assert.deepEqual(sectionsOf(out, 'guide', 'Arrow & routes'), ['Arrow', 'Routes', 'Along the route', 'Getting around', 'Other waypoints']);
 
 	assert.deepEqual(tabsOf(out, 'questing'), ['Quests', 'Rewards & gear', 'Buttons', 'Group']);
-	assert.deepEqual(sectionsOf(out, 'questing', 'Quests'), ['Faster questing', 'Quest log', 'Quest data', 'Quest items']);
+	assert.deepEqual(sectionsOf(out, 'questing', 'Quests'), ['Faster questing', 'Quest log', 'Quest data', 'Quest items', 'Free mode']);
 	assert.deepEqual(sectionsOf(out, 'questing', 'Buttons'), ['Action buttons', 'Targeting']);
 	assert.deepEqual(sectionsOf(out, 'questing', 'Group'), ['Group', 'Party chat']);
 
@@ -333,7 +335,7 @@ test('pages and sections follow the player journey order', () => {
 	assert.deepEqual(tabsOf(out, 'guidewindow'), ['Essentials', 'Window', 'Parts']);
 	assert.deepEqual(sectionsOf(out, 'guidewindow', 'Window'), ['Window', 'Behaviour', 'Show and hide', 'Position', 'Background']);
 	assert.deepEqual(sectionsOf(out, 'guidewindow', 'Parts'),
-		['Bars', 'Step text', 'Step spacing', 'Target bar', 'Step tips', 'Up next', 'Still to do', 'Progress & pace']);
+		['Bars', 'Step text', 'Step spacing', 'Target bar', 'Step tips', 'Up next', 'Still to do', 'Quest log notices', 'Progress & pace']);
 
 	assert.deepEqual(tabsOf(out, 'alerts'), ['Essentials', 'Rare alert', 'Heads-up card', 'Transport alert', 'Class quest card']);
 	assert.deepEqual(sectionsOf(out, 'alerts', 'Essentials'), ['Presets', 'All alerts', 'Alerts', 'Sound']);
@@ -356,7 +358,7 @@ test('misplaced settings sit in their new home', () => {
 	assert.equal(out.sectionOf['qol.questSellWarning'], 'Quest items');
 	assert.equal(out.sectionOf['qol.auctionBuys'], 'Quest items');
 	assert.equal(has('guide', 'Professions'), false);
-	assert.equal(out.home['professions.materials'], 'guide › Automation › Profession guides');
+	assert.equal(out.home['professions.materials'], undefined, 'no default way for profession guides: each get step asks');
 	assert.equal(out.home['professions.altMaterials'], 'guide › Automation › Profession guides');
 });
 
