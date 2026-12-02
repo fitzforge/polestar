@@ -4,13 +4,14 @@
 // GF.EndQuestLines: "10 quests in your log carry on to later guides" and
 // "2 quests aren't part of your route" under "Up next"), the guide-end
 // window (UI/GuideEnd.lua: "Carried to later guides", then "Not part of your
-// route" and "Keep or abandon them"), and the two lists they open (the Quest
-// room's "later" and "offroute"). A level 33 Human Warrior at the end of
+// route" and "Keep or abandon them"), and the list they open (the Quest
+// room's "end": "Carried on", then "Not part of your route", #5156; and its
+// "offroute" alone, the step's cleanup nudge). A level 33 Human Warrior at the end of
 // Wetlands & Hillsbrad Foothills (alliance 30-40/01), carrying every quest
 // the guide hands on to a later guide (its compiled `carriedTo`) and two it
 // never uses, Tharil'zun (19) and A Grim Task (304). The shot reads the
 // guide as finished (no live step), as the engine does at its end. Shots:
-// <look>-card, <look>-popup, <look>-offroute, <look>-later (studio
+// <look>-card, <look>-popup, <look>-offroute, <look>-end (studio
 // guide-end-quests/hearth-card ...), and <look>-left: the same window for a
 // last step done early with two steps left (GUIDE_STEPS_LEFT, #3517).
 
@@ -60,7 +61,7 @@ for (const [name, [id, folder, variant]] of Object.entries(LOOKS)) {
 	shots[`${name}-popup`] = { title: `${name}: the guide-end window, carried and not part of the route`, capture: ['PolestarGuideEnd'], lua: `${base}\n${POPUP}` };
 	shots[`${name}-left`] = { title: `${name}: the last step done early, two steps left`, capture: ['PolestarGuideEnd'], lua: `${base}\n${LEFT}` };
 	shots[`${name}-offroute`] = { title: `${name}: "Not part of your route", each with Abandon`, capture: ['PolestarQuestRoom'], lua: `${base}\n${LIST('offroute')}` };
-	shots[`${name}-later`] = { title: `${name}: "Carried to later guides", each with its guide`, capture: ['PolestarQuestRoom'], lua: `${base}\n${LIST('later')}` };
+	shots[`${name}-end`] = { title: `${name}: "Quests in your log": carried on, each with its guide, then not part of your route`, capture: ['PolestarQuestRoom'], lua: `${base}\n${LIST('end')}` };
 }
 
 module.exports = {

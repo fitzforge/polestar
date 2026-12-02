@@ -3619,11 +3619,18 @@ and both of its values start on `"ask"`.
   the window is hidden), and chat names the quests still in the log that a
   later guide hands in (`carried`, `Engine.CarriedQuests(fromId)`).
 - **Carried quests:** `Engine.CarriedQuests(id)` -> `{ { quest, title,
-  guideId } }`, the guide's quests still in the log whose quest work carries
-  `carriedTo` for this character, in step order; the guide-end window lists
-  them under "Carried to later guides", and the guide window's end card says
-  how many ("10 quests in your log carry on to later guides", a link opening
-  that list in the Quest room, `UI.ShowQuestRoom("later", id)`).
+  guideId } }` (`RoutePlan.CarriedOn(id)`), the quests in the log that a
+  guide after `id` in its route hands in (`guideId`), guide `id` done: the
+  route plan's hand-ins in the guides after it, else the compiled
+  `carriedTo` of its quest work where the plan does not reach that guide; an
+  accept kept for a later guide counts as well as quest work (#5156:
+  Stranglethorn Vale (35-36)'s Raptor Mastery and Troll Witchery), in log
+  order. The guide-end window lists them under "Carried to later guides",
+  and the guide window's end card says how many ("10 quests in your log
+  carry on to later guides", a link opening the Quest room's
+  `UI.ShowQuestRoom("end", id)`: "Quests in your log", the section "Carried
+  on", each with "Finished in <zone> (<levels>)" and no Abandon, then "Not
+  part of your route" below; a section with no quests is left out).
 - **Quests not part of the route:** `RoutePlan.OffRoute(id)` -> `{ { quest,
   title, ready } }` | nil, the quests in the log that no guide of the route
   of guide `id` (its unambiguous predecessors, it, and every guide after it,
@@ -3636,7 +3643,7 @@ and both of its values start on `"ask"`.
   `DUNGEON_ANSWERED` and a change of `behavior.dungeons`). Read when the end
   card is painted and when the guide-end window opens, never on a frame
   tick: the card's second line ("2 quests aren't part of your route") opens
-  `UI.ShowQuestRoom("offroute", id)`, each row with its Abandon button (the
+  the same `UI.ShowQuestRoom("end", id)`, each of these rows with its Abandon button (the
   game's own confirmation; the line off with `guideWindow.questLogNotices`,
   #4112); the guide-end window lists them under "Not part
   of your route" with "Keep or abandon them". Nothing is abandoned by itself.
