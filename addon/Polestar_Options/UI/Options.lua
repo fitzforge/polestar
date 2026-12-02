@@ -301,9 +301,17 @@ local BUILTIN = {
 			help = L["Suggests objectives from later steps when you are near them, from your quest log and what is around you. They show under the step in a \"While you're here\" panel: click one to point the arrow there; right-click to dismiss it around here (dismissed twice, it stays away for the zone)."],
 			search = "while you're here, nearby objective, grab it now, on the way, later step, opportunistic, detour" },
 		controls = {
+		-- In this order so each parent's children stand right under it (layoutRows opens them under the parent's
+		-- line from the left column, #4965): hand-ins and flight paths, one child each, are left halves; sell and
+		-- repair, two children, comes last with nothing beside it.
 		{ kind = "slider", key = "behavior.whileHereRadius", label = L["How close"], min = 60, max = 400, step = 10,
 			format = function(v) return ns.FormatDistance(v) end,
 			help = L["How near the middle of its spawn area you must be for a suggestion to show. It goes again a little further out."],
+			disabled = function() return not ns.Get("behavior.whileHere") end },
+		-- Dungeon quests you pass (Engine Own.hereDungeons, Dungeons/Nearby.lua): off by default.
+		{ kind = "toggle", key = "behavior.whileHereDungeons", label = L["Dungeon quests you pass"], new = "0.4.4",
+			help = L["Also a dungeon's quest, or the first quest of its chain, when you walk by its giver: for a dungeon up to 10 levels ahead, while your quest log has 5 free slots. Taken now, it is in your log when you get there."],
+			search = "dungeon quests, dungeon pick up, prerequisite, chain, carry, later, instance quests",
 			disabled = function() return not ns.Get("behavior.whileHere") end },
 		{ kind = "toggle", key = "behavior.whileHereTurnins", label = L["Include nearby hand-ins"],
 			help = L["Also a quest ready to hand in whose NPC is a little out of your way, when the guide hands it in later."],
@@ -315,10 +323,10 @@ local BUILTIN = {
 					search = "hand in, turn in, detour, out of the way, seconds, nearby hand-ins",
 					disabled = function() return not (ns.Get("behavior.whileHere") and ns.Get("behavior.whileHereTurnins")) end },
 			} },
-		-- Dungeon quests you pass (Engine Own.hereDungeons, Dungeons/Nearby.lua): off by default.
-		{ kind = "toggle", key = "behavior.whileHereDungeons", label = L["Dungeon quests you pass"], new = "0.4.4",
-			help = L["Also a dungeon's quest, or the first quest of its chain, when you walk by its giver: for a dungeon up to 10 levels ahead, while your quest log has 5 free slots. Taken now, it is in your log when you get there."],
-			search = "dungeon quests, dungeon pick up, prerequisite, chain, carry, later, instance quests",
+		-- 0.4.0's gathering spots (Engine Own.hereGather, Core/Gather.lua): off by default.
+		{ kind = "toggle", key = "behavior.whileHereGather", label = L["Gathering spots"], new = "0.4.0",
+			help = L["Also a spot near you where a herb, ore vein or fishing pool you can gather can spawn: one may be up there, or gathered already. With Find Herbs or Find Minerals on, the line says so; it says one is up when the Interact Key picks it."],
+			search = "herbs, herbalism, ore, mining, fishing pools, nodes, gathering, farm, spots, tracking, find herbs, find minerals, interact key",
 			disabled = function() return not ns.Get("behavior.whileHere") end },
 		-- 0.3.7's flight paths you pass (Engine Own.hereBuild); 0.4.5's seconds out of the way of their own (#4965).
 		{ kind = "toggle", key = "behavior.whileHereFlights", label = L["Flight paths you pass"],
@@ -332,10 +340,20 @@ local BUILTIN = {
 					search = "flight path distance, flight master detour, flight path, flight master, taxi, detour, distance, out of the way, how far, seconds, getfp",
 					disabled = function() return not (ns.Get("behavior.whileHere") and ns.Get("behavior.whileHereFlights")) end },
 			} },
-		-- 0.4.0's gathering spots (Engine Own.hereGather, Core/Gather.lua): off by default.
-		{ kind = "toggle", key = "behavior.whileHereGather", label = L["Gathering spots"], new = "0.4.0",
-			help = L["Also a spot near you where a herb, ore vein or fishing pool you can gather can spawn: one may be up there, or gathered already. With Find Herbs or Find Minerals on, the line says so; it says one is up when the Interact Key picks it."],
-			search = "herbs, herbalism, ore, mining, fishing pools, nodes, gathering, farm, spots, tracking, find herbs, find minerals, interact key",
+		{ kind = "toggle", key = "behavior.whileHereSound", label = L["Sound for a new suggestion"],
+			help = L["A soft chime for each new suggestion (once when several come together), at the game's sound effects volume."],
+			search = "chime, sound, audio, ding, alert",
+			disabled = function() return not ns.Get("behavior.whileHere") end },
+		{ kind = "toggle", key = "behavior.whileHereStepKey", label = L["Step key targets their mobs"],
+			help = L["The step key also targets the mobs of the suggestions, nearest first, after the current step's own. It changes only out of combat."],
+			search = "step key, target, targetexact, keybind, binding",
+			disabled = function() return not ns.Get("behavior.whileHere") end },
+		-- The toast that says a new suggestion while the guide window is hidden (UI/WhileHere.lua): how long it
+		-- stays. It has no look of its own (the theme's, the shared toast style).
+		{ kind = "slider", key = "toasts.whilehere.seconds", label = L["Suggestion stays for"], min = 3, max = 30, step = 1, new = "0.3.8", move = "whileHere",
+			format = function(v) return L["%d s"]:format(v) end,
+			help = L["How long the toast stays while the guide window is hidden. Hovering it holds it."],
+			search = "duration, how long, seconds, time on screen, stays, timeout, toast, while you're here, dynamic questing",
 			disabled = function() return not ns.Get("behavior.whileHere") end },
 		-- 0.4.0's sell and repair reminders (Engine Own.hereVendor, #2344): on by default. The rune stop
 		-- (Nav/RuneStop.lua, #3547) needs it on too, so its sentence is here: off, a Mage would not know why.
@@ -356,21 +374,6 @@ local BUILTIN = {
 					search = "repair, durability, broken, worn, gear, threshold",
 					disabled = function() return not (ns.Get("behavior.whileHere") and ns.Get("behavior.whileHereVendors")) end },
 			} },
-		{ kind = "toggle", key = "behavior.whileHereSound", label = L["Sound for a new suggestion"],
-			help = L["A soft chime for each new suggestion (once when several come together), at the game's sound effects volume."],
-			search = "chime, sound, audio, ding, alert",
-			disabled = function() return not ns.Get("behavior.whileHere") end },
-		-- The toast that says a new suggestion while the guide window is hidden (UI/WhileHere.lua): how long it
-		-- stays. It has no look of its own (the theme's, the shared toast style).
-		{ kind = "slider", key = "toasts.whilehere.seconds", label = L["Suggestion stays for"], min = 3, max = 30, step = 1, new = "0.3.8", move = "whileHere",
-			format = function(v) return L["%d s"]:format(v) end,
-			help = L["How long the toast stays while the guide window is hidden. Hovering it holds it."],
-			search = "duration, how long, seconds, time on screen, stays, timeout, toast, while you're here, dynamic questing",
-			disabled = function() return not ns.Get("behavior.whileHere") end },
-		{ kind = "toggle", key = "behavior.whileHereStepKey", label = L["Step key targets their mobs"],
-			help = L["The step key also targets the mobs of the suggestions, nearest first, after the current step's own. It changes only out of combat."],
-			search = "step key, target, targetexact, keybind, binding",
-			disabled = function() return not ns.Get("behavior.whileHere") end },
 	} },
 	-- Pause (Core/Init.lua, Core/Pause.lua): per character, like hiding; its two extras are
 	-- account settings. A section of its own, so its rows stay together.
