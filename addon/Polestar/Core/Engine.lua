@@ -9560,6 +9560,25 @@ function Own.matchSteps(old, new)
 	return map
 end
 
+-- Old step index -> new index for a guide that orders its steps anew on each
+-- build (`reorders`: Free mode's plan, one step per quest): each step whose
+-- key is the only one of its kind in both lists, wherever it moved, so a
+-- skip or a tick goes with its quest.
+function Own.matchKeys(old, new)
+	local seen, at = {}, {}
+	for j, k in ipairs(new) do
+		seen[k] = (seen[k] or 0) + 1
+		at[k] = j
+	end
+	local once = {}
+	for _, k in ipairs(old) do once[k] = (once[k] or 0) + 1 end
+	local map = {}
+	for i, k in ipairs(old) do
+		if once[k] == 1 and seen[k] == 1 then map[i] = at[k] end
+	end
+	return map
+end
+
 -- Polestar.API.ReplaceSteps' match (Engine.ReplaceSteps) of guide `from`'s
 -- steps with the new list `g`'s, by their keys (verbs and ids), never by
 -- number. The steps before the live step `live` (done, skipped, or not for
@@ -10011,7 +10030,7 @@ local function checkShape(g)
 	if stored ~= nil and stored ~= h then
 		local old = s.stepKeys[g.id]
 		-- Saved before step keys existed: nothing to match them by, all dropped.
-		local map = type(old) == "table" and Own.matchSteps(old, Own.stepKeys(g)) or {}
+		local map = type(old) == "table" and (g.reorders and Own.matchKeys or Own.matchSteps)(old, Own.stepKeys(g)) or {}
 		-- An update that changed the guide (Own.updated): its new steps behind
 		-- the player pass for them (Own.passAdded). Once: the save is stamped
 		-- with this version below. Any error in that mapping puts the save
@@ -10042,6 +10061,15 @@ local function checkShape(g)
 		if type(s.guideEnds) == "table" then s.guideEnds[g.id] = nil end
 		-- Its finish in the guide list is the old guide's too (checkShape, 0.3.5 reused ids).
 		if type(s.guideDone) == "table" then s.guideDone[g.id] = nil end
+	end
+	-- A guide that orders its steps anew on each build (`reorders`) says which
+	-- of them are skipped itself (`skipped`, { [step] = true }): Free mode keeps
+	-- the player's skips by quest, so they hold across its plans and a /reload,
+	-- whatever number each quest's step has now.
+	if g.reorders and stored ~= h then
+		local sk = {}
+		for i, v in pairs(type(g.skipped) == "table" and g.skipped or NONE) do sk[i] = v end
+		s.skipped[g.id] = next(sk) and sk or nil
 	end
 	s.shapes[g.id] = h
 	s.shapeVersions[g.id] = Own.packVersion(g)
@@ -20339,7 +20367,9 @@ function Engine.Next()
 end
 
 -- Look at step i: a jump back or ahead that changes nothing, except that a
--- skipped step jumped to is open again.
+-- skipped step jumped to is open again. Fires PLAYER_CHOSE_STEP(guideId,
+-- step) after the evaluation when the view is on another step than the live
+-- one: the player picked it (Free mode takes its quest first).
 function Engine.Goto(i)
 	if not guide or type(i) ~= "number" or not guide.steps[i] then return end
 	refreshPlayer()
@@ -20359,6 +20389,7 @@ function Engine.Goto(i)
 	computed = comp
 	Own.view(i)
 	evaluate()
+	if pin and guide then ns.Fire("PLAYER_CHOSE_STEP", guide.id, pin) end
 end
 
 -- One applicable step back, done, skipped or open alike: a look at it like

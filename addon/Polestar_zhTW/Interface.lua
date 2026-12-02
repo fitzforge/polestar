@@ -650,7 +650,6 @@
 --   With your %d quests, Free mode starts with %s.
 --   With your quest, Free mode starts with %s.
 --   You pick up quests
---   You're in Free mode: your own quests, planned for you.
 --   Your own quests, planned for you.
 --   Your own quests, planned for you: pick up what you like, Polestar orders them and the arrow leads.
 --   Your quests in Free mode
@@ -1624,13 +1623,17 @@ L["Replace the game's quest lines"] = "取代遊戲的任務行"
 L["On mobs and objects, leave out the game's own lines for the quests these tooltips name, so each quest shows once. In a group the game's lines stay: they show your party's progress."] = "在怪物和物件上，略過遊戲自身針對這些滑鼠提示所列任務的行，讓每個任務只顯示一次。在小隊中遊戲的行會保留：它們會顯示隊伍的進度。"
 L["Which quest first"] = "先做哪個任務"
 L["Zone hints"] = "地區提示"
-L["With no quest near, the zone with the most quests for your level comes first, the arrow to its givers."] = "附近沒有任務時，適合你等級任務最多的地區排在最前，箭頭指向發布任務的人。"
 L["XP and drop rates"] = "經驗和掉落率"
 L["The XP each hand-in pays, and a collect whose items rarely drop says so."] = "每次交任務獲得的經驗，以及物品很少掉落的收集目標會註明。"
 L["Your own quests as a guide, in a tab of its own: the arrow takes them in the order that gets the most done for the walk, or nearest first, or the most XP a minute. Turn it on and off on its Main page, from the guide window's menu or with /polestar free."] = "把你自己的任務當作指南，在單獨的分頁中：箭頭按路程上完成最多的順序帶你去，或最近的優先，或每分鐘經驗最多的優先。可在它的主頁、指南視窗的選單中或用 /polestar free 開啟和關閉。"
-L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes."] = "均衡：任務給的經驗與路程和剩餘工作相比；已經開始的任務、地點或怪物相同的任務、以及順路繳交的任務排得更前。最近的優先：最快能到達的任務，然後是它附近的任務。每分鐘經驗最多的優先：任務給的經驗與路程和所需工作相比。"
 -- L["Guides for each quest"] = ""
 -- L["Name the Polestar guides that pick up, work or hand in a quest: on its tooltips, under its details, and as a mark after its title in the quest log, the tracker and quest givers' lists."] = ""
+-- L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes. At level 60 XP is worth nothing: Balanced weighs the rewards (gold, reputation, gear upgrades) instead, and Best rewards first takes the place of Most XP."] = ""
+-- L["Group and dungeon quests"] = ""
+-- L["Only first in a group"] = ""
+-- L["Order normally"] = ""
+-- L["Only first in a group: a dungeon, raid or group quest comes after the quests you can do alone, until someone in your party has it too. Order normally: it takes its place like any other quest. A quest you pin comes first either way."] = ""
+-- L["With no quest in your log to lead to, the zone with the most quests for your level comes first, the arrow to its givers. Never ahead of your own quests, and not at level 60."] = ""
 
 -- Quests/Party.lua
 L["%s done"] = "%s 已完成"
@@ -5856,7 +5859,6 @@ L["Escort: %s"] = "護送：%s"
 L["Do it"] = "去做"
 L["Nearest first"] = "最近的優先"
 L["Most XP a minute first"] = "每分鐘經驗最多的優先"
-L["You're in Free mode: your own quests, planned for you."] = "你正處於自由模式：為你規劃的你自己的任務。"
 
 -- Core/Pause.lua
 L["Press %s to resume, or open the guide window."] = "按 %s 恢復，或打開指南視窗。"
@@ -6187,11 +6189,14 @@ L["The hand-in guide could not load. Check that the Polestar_FreeMode addon is i
 L["Free mode starts after combat."] = "自由模式將在戰鬥結束後啟動。"
 L["Free mode can't start: its folder Polestar_FreeMode or the Codex is missing or turned off."] = "自由模式無法啟動：它的資料夾 Polestar_FreeMode 或 Codex 遺失或已關閉。"
 L["Free mode"] = "自由模式"
-L["Free mode: follow your own quests (on, off, balanced, nearest, xp)"] = "自由模式：跟隨你自己的任務（on、off、balanced、nearest、xp）"
 L["Your own quests, planned for you: pick up what you like, Polestar orders them and the arrow leads."] = "為你規劃的你自己的任務：想接什麼就接什麼，Polestar 排好順序，箭頭帶路。"
 L["The best trip first: XP for the walk, quests started and stops shared."] = "最佳路線優先：依路程算經驗、已開始的任務和共用的地點。"
 L["The most XP for each minute of walking and work first."] = "每分鐘路程和工作經驗最多的優先。"
 L["The quest you reach soonest first, its neighbours after it."] = "最快能到達的任務優先，然後是附近的任務。"
+-- L["Best rewards first"] = ""
+-- L["The best trip first: rewards for the walk, quests started and stops shared."] = ""
+-- L["The best rewards (gold, reputation, gear upgrades) for each minute of walking and work first."] = ""
+-- L["Free mode: follow your own quests (on, off, balanced, nearest, xp, rewards)"] = ""
 
 -- UI/QuestLinks.lua
 L["Start quest guide"] = "開始任務指南"
@@ -6238,6 +6243,15 @@ L["Turn on Free mode"] = "開啟自由模式"
 L["Turn off Free mode"] = "關閉自由模式"
 L["Takes you back to %s"] = "將帶你回到%s"
 L["Leaves you with no guide open: pick one under Guides."] = "關閉後不會開啟任何指南：請在「指南」中選擇一個。"
+-- L["Needs a group"] = ""
+-- L["A gear upgrade among its rewards"] = ""
+-- L["+%s rep"] = ""
+-- L["+%s reputation with %s"] = ""
+-- L["What its rewards sell for"] = ""
+-- L["Reward not known yet"] = ""
+-- L["No gold, reputation or gear upgrade"] = ""
+-- L["best rewards for the trip"] = ""
+-- L["Order: best rewards first"] = ""
 
 -- Page.lua
 L["Hand in finished quests"] = "繳交已完成的任務"
@@ -6962,3 +6976,7 @@ L["%s spawns on your map"] = "%s重生點顯示在地圖上"
 -- L["%s next: start looking for a group."] = "下一個是%s：開始找小隊吧。"
 -- L["%s in %d steps: start looking for a group."] = "%s還有 %d 步：開始找小隊吧。"
 -- L["Some of this guide's quests follow on from %s. Start there for the full set, or carry on here; the guide fills in with nearby quests."] = "本指南的部分任務接續自 %s。從那裡開始可取得全部任務，或在這裡繼續；指南會用附近的任務補足。"
+-- L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes."] = "均衡：任務給的經驗與路程和剩餘工作相比；已經開始的任務、地點或怪物相同的任務、以及順路繳交的任務排得更前。最近的優先：最快能到達的任務，然後是它附近的任務。每分鐘經驗最多的優先：任務給的經驗與路程和所需工作相比。"
+-- L["Free mode: follow your own quests (on, off, balanced, nearest, xp)"] = "自由模式：跟隨你自己的任務（on、off、balanced、nearest、xp）"
+-- L["With no quest near, the zone with the most quests for your level comes first, the arrow to its givers."] = "附近沒有任務時，適合你等級任務最多的地區排在最前，箭頭指向發布任務的人。"
+-- L["You're in Free mode: your own quests, planned for you."] = "你正處於自由模式：為你規劃的你自己的任務。"
