@@ -20369,6 +20369,29 @@ test("forever/horde/50-60/01-un-goro-crater.guide: PierreAnken's report: Velarok
 	assert.equal(shown(52, 'w.onQuest(3452, { 1 }); w.finish(3452)').handIn, true, 'at 52 with the Symbol: Velarok');
 });
 
+// #4924 (PierreAnken, 0.4.4.1): Thal'trak Proudtusk asked a level 52 Orc Hunter to hand in Krom'Grul (3822) at 0/1. The
+// game offers it from 48 in Sha'ni Proudtusk's window right after Dreadmaul Rock (3821) is handed in, while the guide
+// takes it from 53: taken there under 53, the guide had passed Krom'Grul's step (`when onquest`) and showed the hand-in.
+// Krom'Grul's step now waits for 53 as the accept does, and the hand-in for the quest ready. Sweep: every leveling
+// guide's level-gated accept of a quest the game offers below the gate, with later work or a hand-in of it not gated
+// the same way: the other four are deliveries with no work to miss (269, 292, 5048, 2).
+test("forever/horde/50-60/01-un-goro-crater.guide: PierreAnken's report: Krom'Grul waits for 53 and Thal'trak's hand-in for the quest ready (#4924)", { skip }, (t) => {
+	const guide = 'forever/horde/50-60/01-un-goro-crater.guide';
+	const list = goals(guide);
+	const work = list[at(list, 'collect 11058 quest 3822', (g) => g.t === 'collect' && g.quest === 3822)];
+	const handIn = list[at(list, 'turnin 3822', is('turnin', 3822))];
+	assert.ok(work.s < handIn.s, "Krom'Grul before Thal'trak");
+	const file = path.join(OFFICIAL_DIR, guide);
+	const { diag } = compileSources([{ file, text: fs.readFileSync(file, 'utf8') }], (data = data || loadData(DATA)));
+	const missing = diag.errors.filter((e) => / is not in data/.test(e.message));
+	if (missing.length) return t.skip(`this data lacks what ${guide} names (${missing[0].message.replace(/;.*$/, '')}, ${missing.length} lines): the Engine cannot open it`);
+	const who = { race: 'Orc', raceName: 'Orc', faction: 'Horde', cls: 'HUNTER', className: 'Hunter' };
+	const shown = (level, before) => engineRun(guide, { ...who, level }, { before: `w.complete({ 3821 }); ${before}`, script: `emit({ work = E.Applies(${work.s}), handIn = E.Applies(${handIn.s}) })` });
+	assert.deepEqual(shown(52, 'w.onQuest(3822, { 1 })'), { work: false, handIn: false }, "at 52 with the quest at 0/1: neither Krom'Grul nor Thal'trak");
+	assert.deepEqual(shown(53, 'w.onQuest(3822, { 1 })'), { work: true, handIn: false }, "at 53 at 0/1: Krom'Grul, not yet Thal'trak");
+	assert.equal(shown(53, 'w.onQuest(3822, { 1 }); w.finish(3822)').handIn, true, "with Sha'ni's nose-ring: Thal'trak");
+});
+
 // #4863 (utricularian, 0.4.3.1): the Horde Plaguelands guide's "Go to Light's Hope Chapel" point was 71.0,52.0 typed
 // in the guide's Era frame, though they are Forever-frame numbers (the map the game shows): read in the Era frame they
 // lie some 450 yd west-north-west of the chapel. The point is the chapel itself, from the spawns of Duke Nicholas
@@ -20387,4 +20410,46 @@ test("forever/horde/50-60/05-eastern-plaguelands.guide: utricularian's report: t
 	assert.equal(go.goal.map, duke.goal.map, 'the same map as the Duke');
 	const yd = dist(where(go.goal), where(duke.goal));
 	assert.ok(yd <= 15, `within 15 yd of Duke Nicholas Zverenhoff inside the chapel (${yd.toFixed(0)} yd)`);
+});
+
+// #4773 (a player's report, 0.4.3.1): the Duskwood Chest in Klaven's Tower needs 80 Lockpicking in game (the guide's
+// tips said about 70-75), and a Rogue under it cannot open the chest. Both tower ways (group and solo) now say 80.
+test("forever/class/rogue/poisons-alliance.guide: both ways through Klaven's Tower say the Duskwood Chest needs 80 Lockpicking (#4773)", { skip }, () => {
+	const steps = compiled('forever/class/rogue/poisons-alliance.guide').steps.filter((s) => s.goals.some((g) => g.t === 'collect' && g.item === 7908));
+	assert.equal(steps.length, 2, 'the group way and the solo way');
+	for (const step of steps) {
+		const text = [step.note, step.tip].flat().filter(Boolean).join(' ');
+		assert.match(text, /80 Lockpicking/, `${step.title} names the 80 Lockpicking`);
+		assert.doesNotMatch(text, /70-75/, `${step.title} no longer says 70-75`);
+	}
+});
+
+// #4819 (Endecs, 0.4.3.1, via Discord): the Thunder Bluff guide's Shy-Rotam step marked the Sacred Frostsaber Meat
+// optional, though the quest cannot be done without it: Shy-Rotam is summoned by the meat (forever-db's mechanics:
+// summon-by-item for quest 5056; quests.json lists 12733 under its requiredItems), used at the Stone of Shy-Rotam
+// (object 103819, a spell focus, spawned at 49.67,9.76 in Winterspring). The step now holds for the meat and has its
+// use at the stone before the kill, as the Barrens guide does for Ishamuhale's Fresh Zhevra Carcass; once used, the
+// use is latched and the collect goes with it (Engine Own.usedLaterDone), so the spent meat never sends the player back.
+// Parsed from the source, so it runs without the reference data.
+test('forever/reputation/thunder-bluff.guide: Endecs\'s report: Shy-Rotam needs the Sacred Frostsaber Meat, used at the stone (#4819)', () => {
+	const file = path.join(OFFICIAL_DIR, 'forever/reputation/thunder-bluff.guide');
+	const diag = new Diagnostics();
+	const ast = parseGuide(fs.readFileSync(file, 'utf8'), file, diag);
+	assert.deepEqual(diag.errors, []);
+	const step = ast.steps.find((s) => s.goals.some((g) => g.verb === 'kill' && g.npc === 10737));
+	assert.ok(step, 'a step kills Shy-Rotam');
+	const at = (pred, what) => {
+		const i = step.goals.findIndex(pred);
+		assert.ok(i >= 0, what);
+		return i;
+	};
+	const meat = at((g) => g.verb === 'collect' && g.item === 12733, 'the step collects the meat');
+	const use = at((g) => g.verb === 'use' && g.item === 12733, 'the step uses the meat');
+	const kill = at((g) => g.verb === 'kill' && g.npc === 10737, 'the step kills Shy-Rotam');
+	assert.ok(!step.goals[meat].optional, 'the meat holds the step');
+	assert.ok(meat < use && use < kill, 'meat, then its use, then the kill');
+	const u = step.goals[use];
+	assert.equal(u.quest, 5056, 'the use counts for Shy-Rotam');
+	assert.ok(!u.optional, 'the use holds the step');
+	assert.ok(Math.abs(u.x - 49.67) < 0.5 && Math.abs(u.y - 9.76) < 0.5, `the use is at the Stone of Shy-Rotam (${u.x},${u.y})`);
 });

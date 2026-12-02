@@ -196,7 +196,8 @@ end
 -- Terrain evidence needs the start's height, which Forever's client does not
 -- report, and it never covers the platforms and decks the maps leave out. So a
 -- start without it still departs from TravelData's own places (a flight master,
--- a dock or deck, the tram's ends, a portal's ends: the table is the evidence),
+-- a dock or deck, the tram's ends, a portal's ends, a class teleport's landing:
+-- the table is the evidence),
 -- and on open ground from a cell beside the player's on their storey: the node
 -- is not indoor ground (floors and walls stack there: a lift shaft's top, the
 -- Undercity's ring), no farther than the centre of a diagonal neighbour, no
