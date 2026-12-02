@@ -17,10 +17,10 @@ return {
 	["{npc:5887} stands just outside the Den, the cave in the middle of the {area:363}. The quest opens at level 4."] = "{npc:5887} steht direkt vor dem Den, der Höhle mitten im {area:363}. Die Quest wird mit Stufe 4 frei.",
 
 	-- Step 2: Felstalker Hooves
-	["Felstalker Hooves"] = "Felstalker-Hufe",
+	["Felstalker Hooves"] = "Teufelspirscher-Hufe",
 	-- {area:365} Burning Blade Coven · {npc:3102} Felstalker
 	-- plural, as words: Felstalkers = {npc:3102} Felstalker · Vile Familiars = {npc:3101} Vile Familiar
-	["Felstalkers (level 3-4) prowl the slope below the {area:365}, the cave in the north of the valley, and just inside its mouth among the Vile Familiars. Nearly every {npc:3102} drops a hoof (four kills in five); they respawn in a little over three minutes."] = "Felstalkers (Stufe 3-4) streifen über den Hang unterhalb von {area:365}, der Höhle im Norden des Tals, und direkt hinter ihrem Eingang zwischen den Vile Familiars. Fast jeder {npc:3102} lässt einen Huf fallen (vier von fünf Kills); sie respawnen nach etwas über drei Minuten.",
+	["Felstalkers (level 3-4) prowl the slope below the {area:365}, the cave in the north of the valley, and just inside its mouth among the Vile Familiars. Nearly every {npc:3102} drops a hoof (four kills in five); they respawn in a little over three minutes."] = "Teufelspirscher (Stufe 3-4) streifen über den Hang unterhalb von {area:365}, der Höhle im Norden des Tals, und direkt hinter ihrem Eingang zwischen den Üblen Familiaren. Fast jeder {npc:3102} lässt einen Huf fallen (vier von fünf Kills); sie respawnen nach etwas über drei Minuten.",
 
 	-- Step 3: Canaga Earthcaller
 	-- {npc:5887} Canaga Earthcaller · {quest:1462} Earth Sapta
@@ -56,7 +56,7 @@ return {
 	-- Step 8: Ritual Salve
 	-- {area:358} Brambleblade Ravine · {spell:403} Lightning Bolt
 	-- plural, as words: Bristleback Shamans = {npc:2953} Bristleback Shaman
-	["The Bristleback Shamans (level 3-4) stand among the quilboar huts of {area:358}, east of the camp, and throw the odd {spell:403}. Four kills in five drop a salve; they respawn in about four minutes."] = "Die Bristleback Shamans (Stufe 3-4) stehen zwischen den Quilboar-Hütten von {area:358}, östlich des Lagers, und werfen gelegentlich {spell:403}. Vier von fünf Kills lassen eine Salbe fallen; sie respawnen nach etwa vier Minuten.",
+	["The Bristleback Shamans (level 3-4) stand among the quilboar huts of {area:358}, east of the camp, and throw the odd {spell:403}. Four kills in five drop a salve; they respawn in about four minutes."] = "Die Schamanen der Borstennacken (Stufe 3-4) stehen zwischen den Quilboar-Hütten von {area:358}, östlich des Lagers, und werfen gelegentlich {spell:403}. Vier von fünf Kills lassen eine Salbe fallen; sie respawnen nach etwa vier Minuten.",
 
 	-- Step 9: Seer Ravenfeather
 	-- {area:221} Camp Narache · {quest:1462} Earth Sapta

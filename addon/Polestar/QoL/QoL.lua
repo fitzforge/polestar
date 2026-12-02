@@ -50,8 +50,9 @@ local defaults = {
 	guideNameTarget = false, -- opt in: extend navigation clicks to targeting, with shared marking settings
 	rareButton = true,       -- target button for a rare the addon spotted
 	hearthButton = true,     -- Hearthstone button while a hearth goal is active
+	hideButtonsWithGuide = true, -- the action buttons go with the guide window; off keeps them while it is hidden (QoL/Buttons.lua, Buttons.Shown)
 	markTarget = true,       -- raid icon on what the target button, step key and objective clicks target
-	pingTarget = false,      -- /ping the mob the target button and step key target (QoL/Buttons.lua)
+	pingTarget = false,      -- the left click and the step key /ping what they target too (QoL/Buttons.lua)
 	markMob = "8",           -- its icon on mobs (1-8, "cycle"): skull
 	markNpc = "1",           -- and on NPCs: star
 	stepInteract = false,    -- the step key talks to, loots and accepts with its target (QoL/Buttons.lua)
@@ -487,6 +488,30 @@ end
 function Client.UseSlot(bag, slot)
 	local C = C_Container
 	if C and C.UseContainerItem then C.UseContainerItem(bag, slot) end
+end
+
+-- What a merchant pays for each item in a bag slot, in copper: the price the
+-- slot's tooltip gives (a damaged item sells for less than its vendor price,
+-- by its durability: a Frayed Robe of 4c at 32/35 sells for 2c, #3997), else
+-- the item's vendor price (Client.SellPrice); nil while uncached. A stack
+-- keeps the vendor price: nothing that stacks wears.
+-- Client: C_TooltipInfo.GetBagItem, its SellPrice line (TooltipDataLineType 11).
+local SELL_PRICE_LINE = (Enum and Enum.TooltipDataLineType and Enum.TooltipDataLineType.SellPrice) or 11
+function Client.SlotSellPrice(bag, slot, itemID, count)
+	local T = C_TooltipInfo
+	if (count or 1) == 1 and T and T.GetBagItem then
+		local ok, data = pcall(T.GetBagItem, bag, slot)
+		local lines = ok and type(data) == "table" and data.lines
+		if type(lines) == "table" then
+			for _, l in ipairs(lines) do
+				if type(l) == "table" and readable(l.type) == SELL_PRICE_LINE then
+					local price = readable(l.price)
+					if type(price) == "number" then return price end
+				end
+			end
+		end
+	end
+	return Client.SellPrice(itemID)
 end
 
 -- Free slots in one bag and its family: 0 (or nil) for a bag that holds

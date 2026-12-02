@@ -150,7 +150,7 @@ step The Cape of Stranglethorn: kill these as you meet them
   tip Follow the coast south. If you still need the Wild Shore pirates, take the road past the Booty Bay tunnel to the beach before going into town.
   collect 4029 quest 617.1
   kill 1907 quest 573.1
-  collect 737 quest 573.2 @29.0,61.9
+  collect 737 quest 573.2 @28.9,61.96
 
 step The Wild Shore
   zone Stranglethorn Vale
@@ -242,7 +242,7 @@ step Fleet Master Seahorn
 
 step Unfinished Wild Shore errands
   zone Stranglethorn Vale
-  tip If the town rewards just brought you to 42 and you still owe pirate work, use the shore tents, not the ships.
+  tip At 42 with pirate work still owed, the shore tents are the place, not the ships.
   when level>=42
   when onquest 604,576,587
   loop
@@ -605,6 +605,7 @@ step Woodpaw battle map
   accept 2903
 
 step Camp Mojache
+  tip Carrying Tabetha's Task? Hadoken doesn't offer Stinglasher while it is in your quest log: hand it in to Tabetha in Dustwallow Marsh or abandon it first.
   turnin 2974                           -- Krueg Skullsplitter
   accept 2976                           -- for Orgrimmar, around level 47
   turnin 2903                           -- Hadoken Swiftstrider

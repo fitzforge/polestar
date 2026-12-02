@@ -389,6 +389,55 @@ fn a_walked_trail_reads_decoded_clusters_only_and_decodes_nothing_itself_3451() 
 	assert_eq!(got["warmDecodes"].as_f64(), Some(0.0), "{got}");
 }
 
+// #3451 (0.4.3's arrow audit, Zephras step 52): every walk the arrow asks hands the router the player's last minute
+// of steps again, and Path.SetTrail snapped all of them (up to 300) to the grid in that frame: half of a step
+// change's cost on a kill-as-you-meet tour, where the target changes every few seconds. Between two asks the trail
+// only moves on by a few places, so a place snapped before keeps its node: N new places cost N snaps (and the new
+// first place one more, the height before it gone), and the joins are the ones a fresh trail makes.
+#[test]
+fn a_walked_trail_set_again_snaps_only_its_new_places_and_joins_as_a_fresh_one_3451() {
+	let tmp = TempDir::new("polestar-nav-snaps-");
+	let count = tmp.path().join("count-snaps.lua");
+	std::fs::write(&count, "local _, ns = ...\nstub.navNs = ns\nlocal snap = ns.PathGrid.snap\nstub.snaps = 0\nns.PathGrid.snap = function(...) stub.snaps = stub.snaps + 1 return snap(...) end\n")
+		.unwrap();
+	let mut files: Vec<String> = toc_entries(&addons_dir().join("Polestar_Nav")).unwrap().into_iter().filter(|f| !f.ends_with(".xml")).collect();
+	let at_grid = files.iter().position(|f| f.ends_with("PathGrid.lua")).unwrap();
+	files.insert(at_grid + 1, count.to_string_lossy().into_owned());
+	let mut cells = layout(4, Cls::default(), Cls::default());
+	cells.remove(&((X0 + S / 2) * C + Y0));
+	let (a, b) = (from(), to());
+	let n = ((b.x - a.x) / 2.0).ceil() as usize;
+	let samples: Vec<String> = (0..=n).map(|i| format!("{}, {}, false", js(a.x + (b.x - a.x) * i as f64 / n as f64), js(a.y))).collect();
+	let set = |id: &str, from: usize, to: usize| {
+		q(id, "lua", &format!("local s = stub.snaps; out.{id} = {{ Path.SetTrail({MAP}, {{ {} }}) }}; out.{id}Snaps = stub.snaps - s", samples[from..to].join(", ")))
+	};
+	let got = route_with(
+		Addon::Files("Polestar_Nav".into(), files),
+		&map_files(&cells, true, Opts::default()),
+		&[
+			q("before", "find", r#"{ profile = "Horde" }"#),
+			q("drain", "lua", "while #frames > 0 do table.remove(frames, 1)() end"),
+			set("first", 0, n - 9),
+			set("grown", 0, n - 6),
+			set("moved", 2, n - 4),
+			q("with", "find", r#"{ profile = "Horde" }"#),
+			q("forget", "lua", &format!("stub.navNs.PathGrid.State({MAP}).trailMemo = nil")),
+			set("fresh", 2, n - 4),
+		],
+		a,
+		b,
+		"",
+	);
+	assert!(got["first"][0].as_f64().unwrap() >= 1.0, "the hole the trail crossed is a gap: {got}");
+	assert_eq!(got["firstSnaps"].as_u64(), Some((n - 9) as u64), "a first trail: every place snapped: {got}");
+	assert_eq!(got["grownSnaps"].as_u64(), Some(3), "3 places added: 3 snapped: {got}");
+	assert_eq!(got["movedSnaps"].as_u64(), Some(3), "2 dropped, 2 added: the 2 and the new first place snapped: {got}");
+	assert_eq!(got["freshSnaps"].as_u64(), Some((n - 6) as u64), "{got}");
+	assert_eq!(got["moved"], got["fresh"], "the same joins as a fresh trail's: {got}");
+	assert!(straight(&got["with"]), "with the trail: along it, through the hole: {got}");
+	close(&got["with"], STRAIGHT, "with");
+}
+
 // Two searches queued together, the second marked urgent (Routing/PathJobs.lua: the walk the arrow is on,
 // Nav/Walk.lua), one slice a frame (a zero budget): which one answers first, and the frames each took.
 fn urgent_order(urgent: bool) -> Value {
@@ -452,6 +501,101 @@ emit({{ order = order, sketchFrame = sketchFrame }})"#,
 	let got = emitted(&RunAddon { stubs: vec!["stub_encoding.lua"], before: map.dofiles(), addons: vec![ours()], script, ..Default::default() }).remove(0);
 	assert_eq!(got["order"], json!(["sketch", "walk"]), "{got}");
 	assert!(got["sketchFrame"].as_i64().unwrap() <= 2, "the sketch's answer within a frame of its slice: {got}");
+}
+
+// #4149: a pump the router armed (Path.after) and never ran left every search waiting until a reload, "Finding a
+// walking route" for good: Routing/PathJobs.lua's flag said a pump was coming, so no search armed another. Each
+// case: two searches, one job a frame (a zero budget), frames as the client runs them (OnUpdate scripts, then the
+// timers the frame before armed, each in its own protected call); `setup` breaks one thing first.
+fn stall(setup: &str) -> Value {
+	let map = map_files(&layout(3, Cls::default(), Cls::default()), true, Opts::default());
+	let script = format!(
+		r#"
+local Path = Polestar_NavEngine
+local frames, arms, lose, fail, held = {{}}, 0, 0, 0, nil
+Path.after = function(fn)
+	arms = arms + 1
+	if fail > 0 then fail = fail - 1 error("Path.after failed") end
+	if lose > 0 then lose = lose - 1 held = fn return end
+	frames[#frames + 1] = fn
+end
+local errors = {{}}
+geterrorhandler = function() return function(e) errors[#errors + 1] = tostring(e) end end
+local function frame()
+	local due = frames
+	frames = {{}}
+	stub.advance(0.05)
+	for _, fn in ipairs(due) do
+		local ok, e = pcall(fn)
+		if not ok then errors[#errors + 1] = tostring(e) end
+	end
+end
+Path.budget = 0
+local A, B = {a}, {b}
+local t0 = stub.now
+local first, second, at
+local function ask()
+	return Path.Find({MAP}, A, B, function(points, reason) first, at = points and "walk" or tostring(reason), stub.now - t0 end, nil)
+end
+local function also()
+	return Path.Find({MAP}, B, A, function(points, reason) second = points and "walk" or tostring(reason) end, nil)
+end
+local late, most = nil, 0
+{setup}
+for _ = 1, 200 do
+	frame()
+	if late then most = math.max(most, #frames) end
+	if held and not late and arms > 1 then late = true frames[#frames + 1] = held end
+	if first and second then break end
+end
+Path.Busy()
+emit({{ first = first, second = second, seconds = at, errors = errors, asked = asked, most = most, late = late, idle = not Path.Busy() }})"#,
+		a = lua(from()),
+		b = lua(to()),
+	);
+	emitted(&RunAddon { stubs: vec!["stub_encoding.lua"], before: map.dofiles(), addons: vec![ours()], script, ..Default::default() }).remove(0)
+}
+
+#[test]
+fn a_pump_whose_timer_never_fires_is_armed_again_and_the_walk_still_arrives_4149() {
+	let got = stall("lose = 1\nask()\nalso()");
+	assert_eq!((got["first"].as_str(), got["second"].as_str()), (Some("walk"), Some("walk")), "both walks arrive: {got}");
+	let s = got["seconds"].as_f64().unwrap();
+	assert!(s <= 2.0, "within a second or two of the ask: {s} s, {got}");
+	assert_eq!(got["late"], true, "the lost timer turned up after all, after the pump was armed again: {got}");
+	assert_eq!(got["most"], 1, "it ran nothing: one pump a frame, never two: {got}");
+	assert_eq!(got["idle"], true, "the queue empties: {got}");
+}
+
+#[test]
+fn path_after_failing_once_is_reported_and_the_walk_still_arrives_4149() {
+	// Nav/Walk.lua asks under pcall: a failure thrown back to it was lost without a word.
+	let got = stall("fail = 1\nasked = pcall(ask)\nalso()");
+	assert_eq!(got["asked"], true, "the ask itself doesn't fail: {got}");
+	assert_eq!((got["first"].as_str(), got["second"].as_str()), (Some("walk"), Some("walk")), "both walks arrive: {got}");
+	assert!(got["seconds"].as_f64().unwrap() <= 2.0, "within a second or two: {got}");
+	let errors = got["errors"].as_array().unwrap();
+	assert!(errors.len() == 1 && errors[0].as_str().unwrap().contains("Path.after failed"), "reported once to the error frame: {got}");
+	assert_eq!(got["idle"], true, "{got}");
+}
+
+#[test]
+fn a_pump_failing_between_a_job_s_slice_and_its_answer_answers_it_and_runs_the_rest_4149() {
+	// The failure comes in the pump's own bookkeeping after a slice (Path.clock, outside any search's coroutine).
+	let got = stall(
+		r#"local job, real = nil, Path.clock
+Path.clock = function()
+	if job and job.frames >= 1 and not coroutine.running() then job = nil error("slice bookkeeping failed") end
+	return real()
+end
+job = ask()
+also()"#,
+	);
+	assert_eq!(got["first"], "error", "the search it was slicing is answered, as one failing in its slice: {got}");
+	assert_eq!(got["second"], "walk", "the one queued behind it still runs: {got}");
+	let errors = got["errors"].as_array().unwrap();
+	assert!(errors.len() == 1 && errors[0].as_str().unwrap().contains("slice bookkeeping failed"), "the error still reaches the error frame: {got}");
+	assert_eq!(got["idle"], true, "{got}");
 }
 
 #[test]

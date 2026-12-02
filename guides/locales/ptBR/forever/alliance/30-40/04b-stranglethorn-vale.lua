@@ -27,7 +27,7 @@ return {
 
 	-- Step 4: Clerk Daltry
 	-- {npc:267} Clerk Daltry · {area:42} Darkshire · {npc:661} Jonathan Carevin
-	["{npc:267} works in {area:42}'s town hall; {npc:661} stands just east of it."] = "",
+	["{npc:267} works in {area:42}'s town hall; {npc:661} stands just east of it."] = "{npc:267} trabalha na prefeitura de {area:42}; {npc:661} fica logo a leste.",
 
 	-- Step 5: Stranglethorn Vale
 	-- {zone:1434} Stranglethorn Vale
@@ -56,7 +56,7 @@ return {
 
 	-- Step 9: Bookie Herod
 	-- {area:101} Kurzen's Compound · {quest:328} The Hidden Key
-	["Herod's records lie in a hut on the west side of {area:101}: take {quest:328} there."] = "",
+	["Herod's records lie in a hut on the west side of {area:101}: take {quest:328} there."] = "Os registros de Herod ficam numa cabana no lado oeste de {area:101}: pegue {quest:328} lá.",
 
 	-- Step 10: Kurzen's Compound
 	-- {npc:218230} Wendel Mathers · {spell:7964} Smoke Bomb · {npc:813} Colonel Kurzen
@@ -84,8 +84,7 @@ return {
 	["The {area:102}"] = "{area:102}",
 	-- {npc:268992} Zimmix Sputterspark · {item:277957} Primitive Key
 	-- plural, as words: Stolen Shipments = {item:277953} Stolen Shipment · Bloodscalp Berserkers = {npc:597} Bloodscalp Berserker
-	-- was: ["North along the coast to the ruins on the hill: the last two tablets lie there. {npc:268992}, a goblin, is caged beside the third tablet: any Bloodscalp can drop his {item:277957}, then lead him out of the ruins. The Stolen Shipments lie at the ruins' east edge. Pick up Green Hills pages as they drop.\nCareful: the Bloodscalp Berserkers, Headhunters and Witch Doctors (36-37) hold the ruins' core: pull them one at a time."] = "Para o norte pela costa até as ruínas na colina: as duas últimas tabuletas ficam lá. {npc:268992}, um goblin, está engaiolado ao lado da terceira tabuleta: qualquer Sanguescalpo pode deixar cair a {item:277957}; depois, guie-o para fora das ruínas. Os Carregamentos Roubados ficam na borda leste das ruínas. Pegue as páginas de Grande Espinhaço: Veredas conforme caírem.\nCuidado: os Berserkers, Caçadores de Cabeças e Mandingueiros Sanguescalpo (36-37) dominam o centro das ruínas: puxe-os um de cada vez."
-	["North along the coast to the ruins on the hill: the last two tablets lie there. {npc:268992}, a goblin, is caged beside the third tablet: any Bloodscalp can drop his {item:277957}. The Stolen Shipments lie at the ruins' east edge. Pick up Green Hills pages as they drop.\nCareful: the Bloodscalp Berserkers, Headhunters and Witch Doctors (36-37) hold the ruins' core: pull them one at a time."] = "",
+	["North along the coast to the ruins on the hill: the last two tablets lie there. {npc:268992}, a goblin, is caged beside the third tablet: any Bloodscalp can drop his {item:277957}. The Stolen Shipments lie at the ruins' east edge. Pick up Green Hills pages as they drop.\nCareful: the Bloodscalp Berserkers, Headhunters and Witch Doctors (36-37) hold the ruins' core: pull them one at a time."] = "Para o norte pela costa até as ruínas na colina: as duas últimas tábuas estão lá. {npc:268992}, um goblin, está numa jaula ao lado da terceira tábua: qualquer Escalpo Sangrento pode soltar a {item:277957} dele. As cargas roubadas ficam na borda leste das ruínas. Pegue as páginas das Colinas Verdes quando caírem.\nCuidado: os berserkers, caçadores de cabeças e mandingueiros Escalpo Sangrento (36-37) ocupam o centro das ruínas: puxe um de cada vez.",
 	-- {npc:268992} Zimmix Sputterspark
 	["{npc:268992}, in his cage beside the third tablet"] = "{npc:268992}, na gaiola ao lado da terceira tabuleta",
 	-- {item:277957} Primitive Key
@@ -93,9 +92,9 @@ return {
 
 	-- Step 14: Escort Zimmix Sputterspark
 	-- {npc:268992} Zimmix Sputterspark
-	["Escort {npc:268992}"] = "",
+	["Escort {npc:268992}"] = "Escolte {npc:268992}",
 	-- {npc:268992} Zimmix Sputterspark · {npc:4631} Wharfmaster Lozgil · {area:35} Booty Bay
-	["Lead {npc:268992} out of the ruins and keep him alive: {npc:4631} in {area:35} takes the news at the end of this loop."] = "",
+	["Lead {npc:268992} out of the ruins and keep him alive: {npc:4631} in {area:35} takes the news at the end of this loop."] = "Leve {npc:268992} para fora das ruínas e mantenha-o vivo: {npc:4631} em {area:35} recebe a notícia no fim desta volta.",
 	-- {npc:4631} Wharfmaster Lozgil · {area:35} Booty Bay
 	["For {npc:4631} in {area:35}, at the end of this loop"] = "Para o {npc:4631}, em {area:35}, no fim deste circuito",
 
@@ -137,7 +136,7 @@ return {
 	["Snapjaw Crocolisks"] = "Crocoliscos Arapuca",
 	-- {area:35} Booty Bay
 	-- plural, as words: Snapjaw Crocolisks = {npc:1152} Snapjaw Crocolisk
-	["Snapjaw Crocolisks bask along the river in the middle of the jungle, on the way south to {area:35}."] = "Crocoliscos Arapuca tomam sol ao longo do rio no meio da selva, no caminho para o sul até {area:35}.",
+	["Snapjaw Crocolisks bask along the river in the middle of the jungle, on the way south to {area:35}. Then hearth back to {area:35}: the hearthstone is still bound there from the first loop."] = "",
 
 	-- Step 21: Tokal
 	-- {npc:215643} Tokal · {object:56910} Salty Sailor Tavern (no name in this language: may be words) · {item:4600} Cherry Grog · {npc:2832} Nixxrax Fillamug
@@ -179,6 +178,7 @@ return {
 	-- ["North along the coast to the ruins on the hill: the last two tablets lie there. {npc:268992}, a goblin, is caged beside the third tablet: any Bloodscalp can drop his {item:277957}, then lead him out of the ruins. The Stolen Shipments lie at the ruins' east edge. Pick up Green Hills pages as they drop.\nCareful: the Bloodscalp Berserkers, Headhunters and Witch Doctors (36-37) hold the ruins' core: pull them one at a time."] = "Para o norte pela costa até as ruínas na colina: as duas últimas tabuletas ficam lá. {npc:268992}, um goblin, está engaiolado ao lado da terceira tabuleta: qualquer Sanguescalpo pode deixar cair a {item:277957}; depois, guie-o para fora das ruínas. Os Carregamentos Roubados ficam na borda leste das ruínas. Pegue as páginas de Grande Espinhaço: Veredas conforme caírem.\nCuidado: os Berserkers, Caçadores de Cabeças e Mandingueiros Sanguescalpo (36-37) dominam o centro das ruínas: puxe-os um de cada vez.",
 	-- ["Skullsplitter trolls"] = "Trolls Rachacrânio",
 	-- ["Snapjaw Crocolisks bask along the river in the middle of the jungle, on the way south to the Skullsplitter ruins."] = "Crocolíscos Arapuca tomam sol ao longo do rio no meio da selva, no caminho para o sul até as ruínas Rachacrânio.",
+	-- ["Snapjaw Crocolisks bask along the river in the middle of the jungle, on the way south to {area:35}."] = "Crocoliscos Arapuca tomam sol ao longo do rio no meio da selva, no caminho para o sul até {area:35}.",
 	-- ["South along the road: the hunters' tents stand just west of it."] = "Para o sul pela estrada: as barracas dos caçadores ficam logo a oeste dela.",
 	-- ["South from the compound to {area:37}: the Venture Co. Geologists in the camps on its shore carry the Tumbled Crystals, and the Shadowmaw Panthers prowl stealthed in the jungle south and east of it."] = "Do complexo, siga para o sul até {area:37}: os Geólogos da Empreendimentos S.A. nos acampamentos da margem carregam os Cristais Rolados, e as Panteras Umbragorja rondam furtivas na selva ao sul e a leste dele.",
 	-- ["South from the compound to {area:37}: the Venture Co. Geologists in the camps on its shore carry the Tumbled Crystals. Careful: Venture Co. Agents (39) walk among them: take the Geologists on the camps' edges, one at a time. Shadowmaw Panthers (37-38) prowl stealthed in the jungle south and east of the lake: keep to the shore camps."] = "Do complexo, siga para o sul até {area:37}: os Geólogos da Empreendimentos S.A. nos acampamentos da margem carregam os Cristais Rolados. Cuidado: Agentes da Empreendimentos S.A. (39) andam entre eles: ataque os Geólogos nas bordas dos acampamentos, um de cada vez. Panteras Umbragorja (37-38) rondam furtivas na selva ao sul e a leste do lago: fique nos acampamentos da margem.",

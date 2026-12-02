@@ -704,14 +704,7 @@ fn a_target_a_floor_above_or_below_is_not_arrived_at_and_the_arrow_shows_up_or_d
 		emit(seen)"#);
 	assert_eq!(
 		out,
-		json!([
-			["unmapped", "up", true, false, "The last steps here aren't mapped", false, 0],
-			["unmapped", "down"],
-			["unmapped", false, false, 0],
-			["arrived", true, false, true, 1],
-			["arrived", true, 1],
-			["arrived", true, 1]
-		])
+		json!([["unmapped", "up", true, false, "5 yd", false, 0], ["unmapped", "down"], ["unmapped", false, false, 0], ["arrived", true, false, true, 1], ["arrived", true, 1], ["arrived", true, 1]])
 	);
 }
 
@@ -1506,6 +1499,32 @@ fn the_world_map_marks_every_other_spot_of_an_area_objective_clicking_one_search
 	assert_eq!(out["spot"], 3);
 	assert_eq!(out["after"], 2, "marks rebuilt around the new spot");
 	assert_eq!(out["off"], 0);
+}
+
+// The target's other spots are a dense layer (Pins' `dense`): a continent's map shows the target and not every spot,
+// the zone's map shows them all.
+#[test]
+fn a_continent_map_shows_the_target_and_not_every_other_spot_of_an_area_objective() {
+	let out = run(&[
+		SEARCH,
+		r#"
+		nav.maps[9010] = { c = 0, top = 3000, bottom = -3000, left = 3000, right = -3000, name = "Mainland" }
+		nav.setWaypoint(searchWp(1))
+		C_Map.GetMapInfo = function(map) return { mapID = map, mapType = map == 9010 and 2 or 3 } end
+		local function layers()
+			local names = {}
+			for _, pin in ipairs(nav.pins()) do names[#names + 1] = pin.data.layer.name end
+			table.sort(names)
+			return table.concat(names, " ")
+		end
+		nav.showWorldMap(9010)
+		local r = { continent = layers() }
+		nav.showWorldMap(9000)
+		r.zone = layers()
+		emit(r)"#,
+	]
+	.concat());
+	assert_eq!(out, json!({ "continent": "nav.target", "zone": "nav.spots nav.spots nav.target" }));
 }
 
 #[test]
@@ -2783,8 +2802,9 @@ fn the_eta_closing_speed_ignores_out_of_band_refreshes() {
 	);
 	let secs: Vec<f64> = out["etas"].as_array().unwrap().iter().map(|t| mmss(text(t))).collect();
 	let expected = num(&out["dist"]) / 7.0;
+	// Over a minute the time is shown in 5 s steps (#4209): within one step.
 	for s in &secs {
-		assert!((s - expected).abs() <= 4.0, "ETA {s} s vs {expected:.0} s ({})", out["etas"]);
+		assert!((s - expected).abs() <= 5.0, "ETA {s} s vs {expected:.0} s ({})", out["etas"]);
 	}
 }
 
@@ -2893,7 +2913,7 @@ end"#;
 
 // #3197 (Vesper): with the guide's pins on too, a later step's numbered pin sat under the pin of the same place (the
 // numbered layer drew lowest of all). It draws over the guide's own pins (the step's goals 10, spawn spots 15-20, While
-// you're here 40, Nav/Layers.lua) and under the travel route's stops (50) and the arrow's target (100).
+// you're here 40, Nav/Layers.lua), and since #4127 over the travel route's stops (50) and the arrow's target (100) too.
 #[test]
 fn the_numbered_pins_draw_over_the_guide_pins_of_the_same_place_3197() {
 	let out = run(r#"
@@ -2905,7 +2925,59 @@ fn the_numbered_pins_draw_over_the_guide_pins_of_the_same_place_3197() {
 		local pins = N.upcoming.Build()
 		emit({ priority = pins[1].priority })"#);
 	let p = out["priority"].as_f64().unwrap();
-	assert!(p > 40.0 && p < 50.0, "over the goal, spot and While you're here pins, under the route's stops: {p}");
+	assert!(p > 100.0, "over the goal, spot, While you're here, route stop and target pins: {p}");
+}
+
+// #4127 (Vesper): the arrow's target on the place of a step ahead (the next step at the same place) covered that
+// step's number: the numbered layer drew under the target. Drawn on both surfaces, the number lands over the target.
+#[test]
+fn a_step_aheads_number_draws_over_the_arrows_target_at_the_same_place_4127() {
+	let out = run(r#"
+		local m, x, y = nav.mapPoint(40, 0)
+		local views = {
+			[1] = { status = "current", goals = { { map = 1429, x = 10, y = 10, status = "active" } } },
+			[2] = { title = "Kobolds", status = "upcoming", goals = { { map = m, x = x, y = y, status = "pending" } } },
+		}
+		Polestar.Engine = { GetLiveStep = function() return 1 end, GetStepCount = function() return 2 end, GetStepView = function(i) return views[i] end }
+		Polestar.Set("nav.upcomingPins", true)
+		N.SetTarget(m, x, y, "Kobolds")
+		stub.advance(0.1)
+		nav.showWorldMap(m)
+		local order = {}
+		for i, f in ipairs(Pins.GetWorldFrames()) do order[f.data.layer.name] = i end
+		local level = {}
+		for _, name in ipairs({ "nav.target", "nav.upcoming" }) do
+			local f = Pins.GetMinimapFrames(name)[1]
+			level[name] = f and f:GetFrameLevel() or false
+		end
+		emit({ order = order, level = level })"#);
+	let (o, l) = (&out["order"], &out["level"]);
+	assert!(o["nav.target"].is_number() && o["nav.upcoming"].is_number(), "both on the world map: {out}");
+	assert!(num(&o["nav.upcoming"]) > num(&o["nav.target"]), "world map: the number draws after the target: {out}");
+	assert!(l["nav.target"].is_number() && l["nav.upcoming"].is_number(), "both on the minimap: {out}");
+	assert!(num(&l["nav.upcoming"]) > num(&l["nav.target"]), "minimap: the number's frame level is over the target's: {out}");
+}
+
+// #2993 (imp): the arrow's target at the place of a travel route's stop (the flight master by the target) showed two pin
+// glyphs on one medallion. Every world-map pin was at one frame level, so which glyph and medallion won where two pins
+// met was the game's to say. A frame level a priority now, as the minimap's: the pin of a higher priority is a level
+// over every lower one, pins of one priority share a level.
+#[test]
+fn world_map_pins_stack_a_frame_level_a_priority_so_the_target_covers_the_route_stop_2993() {
+	let out = run(r#"
+		local m, x, y = nav.mapPoint(40, 0)
+		local at = function(priority) return { map = m, x = x, y = y, icon = "map:stop", priority = priority } end
+		Pins.SetLayer("test.stop", { at(50) }, { world = true })
+		Pins.SetLayer("test.other", { at(50) }, { world = true })
+		N.SetTarget(m, x, y, "Kobolds")
+		stub.advance(0.1)
+		nav.showWorldMap(m)
+		local level = {}
+		for _, f in ipairs(Pins.GetWorldFrames()) do level[f.data.layer.name] = f:GetFrameLevel() end
+		emit(level)"#);
+	assert!(out["test.stop"].is_number() && out["nav.target"].is_number(), "both on the world map: {out}");
+	assert!(num(&out["nav.target"]) > num(&out["test.stop"]), "the target's frame is over the route stop's: {out}");
+	assert_eq!(out["test.stop"], out["test.other"], "pins of one priority share a level: {out}");
 }
 
 // #3631 (imp): While you're here handed in step 90's quest while the guide was at step 86, and step 90's numbered

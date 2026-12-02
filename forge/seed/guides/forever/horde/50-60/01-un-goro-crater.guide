@@ -178,6 +178,7 @@ step A Wrecked Raft
   accept 3844
   turnin 3844                         -- Underwater
   accept 3845
+  use 11107 quest 3845.1 @63.1,69.1
   collect 11104 quest 3845 @63.1,69.1
   collect 11105 quest 3845 @63.1,69.1
   collect 11106 quest 3845 @63.1,69.1
@@ -257,8 +258,8 @@ step Krakle
   accept 974
 
 step Krakle's Thermometer
-  tip Ride east to Fire Plume Ridge, climb it and use Krakle's Thermometer at the lava vent near the top, then ride back west to Krakle.
-  tip Careful: Living Blazes (54-55) and Scorching Elementals (53-54) burn on the slopes: ride up the path and pull only what stands on it.
+  tip Living Blazes (54-55) and Scorching Elementals (53-54) roam the slopes of Fire Plume Ridge, and the path up has the fewest.
+  use 12472 quest 974.1 @49.7,45.6
   complete 974 @49.7,45.6
 
 step Krakle
@@ -272,8 +273,9 @@ step Ringo
   accept 4491
 
 step Escort Ringo
-  tip Lead Ringo north to Marshal's Refuge. When he faints, use Spraggle's Canteen on him to wake him.
+  tip Ringo faints along the way to Marshal's Refuge, and Spraggle's Canteen wakes him.
   goto 43.7,8.3
+  use 11804 quest 4491.1 @51.8,49.9 map 1449
   complete 4491
 
 step J.D. Collie
@@ -353,15 +355,18 @@ step The Flame's Casing
   collect 10552 quest 3452.1 @23.5,36.5 map 1427
 
 step Velarok Windblade
+  when level>=52
   turnin 3452
   accept 3453
 
 step The Torch of Retribution
   when onquest 3453
+  when level>=52
   tip Listen to Velarok's story once more.
   talk 8479 quest 3453.1 @39.1,39.0 map 1427
 
 step Velarok Windblade
+  when level>=52
   tip The Torch of Retribution lies on the ground at Velarok's feet; Squire Maltrake stands beside him.
   turnin 3453
   accept 3454
@@ -371,13 +376,18 @@ step Velarok Windblade
   accept 3463                         -- Squire Maltrake
 
 step Sentry Braziers
-  tip Carry the Torch of Retribution south along the rim of the Cauldron and light the four Sentry Braziers, from the south-west round to the east.
+  when level>=52
+  use 10515 quest 3463.4 @33.3,54.5 map 1427
   interact 149032 quest 3463.4 @33.3,54.5 map 1427
+  use 10515 quest 3463.1 @35.7,60.7 map 1427
   interact 149025 quest 3463.1 @35.7,60.7 map 1427
+  use 10515 quest 3463.2 @44.0,60.9 map 1427
   interact 149030 quest 3463.2 @44.0,60.9 map 1427
+  use 10515 quest 3463.3 @50.1,54.8 map 1427
   interact 149031 quest 3463.3 @50.1,54.8 map 1427
 
 step Squire Maltrake
+  when level>=52
   tip Back north to Squire Maltrake beside Velarok.
   turnin 3463
   accept 3481 object 149502
@@ -411,8 +421,10 @@ step Sha'ni Proudtusk
   accept 3822
 
 step Krom'Grul
-  tip Krom'Grul walks the caves and mine tunnels of Dreadmaul Rock; if he isn't home, clear the ogres around the entrances until he comes back.
-  collect 11058 quest 3822            -- Below ground
+  when level>=53
+  tip Krom'Grul walks the caves and mine tunnels of Dreadmaul Rock, not the hill above them: go in at the cave mouth on its north side. If he isn't home, clear the ogres around the entrances until he comes back.
+  goto 82.7,38.9 map 1428 era "Dreadmaul Rock cave"
+  collect 11058 quest 3822 @79.7,47.4 map 1428 era -- Below ground
 
 step Cyrus Therepentous
   when turnedin 3481
@@ -484,7 +496,8 @@ step Oran Snakewrithe
 
 step Undercity
   zone Undercity
-  accept 3568                         -- Chemist Cuely, the Apothecarium: the vials fill in Azshara later
+  tip Andron Gant stands just outside the Apothecarium, on the way to the Royal Quarter.
+  accept 3568 -- Chemist Cuely, the Apothecarium: a Box of Empty Vials comes with the quest. Keep four bag slots free and open it for Empty Vials Labeled #1 to #4, filled in Azshara later
   turnin 864                          -- Apothecary Zinge, near Cuely in the Apothecarium
   train class only Warrior,Paladin,Rogue,Priest,Mage,Warlock
   turnin 3542                         -- Andron Gant, the Rogues' Quarter
@@ -516,9 +529,11 @@ step Janice Felstone
   note Keep the parcel: Royal Overseer Bauhaus is in the Undercity.
 
 step Scarlet forward camp
-  tip The Scarlet Crusade's tents stand between Felstone Field and Dalson's Tears. Torch the command tent with the Box of Incendiaries and plant the Scourge banner.
+  tip The Scarlets around the tents reach level 54, and the Invokers are casters.
   goto 40.7,52.0
   interact 176088
+  use 12814 quest 5096.1 @40.7,51.9 map 1422
+  use 12807 quest 5096.1 @40.7,51.9 map 1422
   complete 5096
 
 step Eastern Plaguelands

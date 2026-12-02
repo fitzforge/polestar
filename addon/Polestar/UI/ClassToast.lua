@@ -17,7 +17,7 @@
 -- are the player's (Options > Alerts & toasts, UI/Looks/Toasts.lua), and so
 -- is where it goes (toasts.headsup.place: "above" the window, the default;
 -- "below" it, flipping above when the screen has no room below; or "free",
--- a spot of its own, toasts.headsup.pos, moved with Move frames) and its
+-- a spot of its own, toasts.headsup.pos, moved with Move frames or by dragging the card) and its
 -- compact style (toasts.headsup.compact, off by default: one line, its icon,
 -- its title and its action, the rest in a tooltip and a menu). The class
 -- quest card is one of the heads-ups this card carries (CT.ShowCard): the
@@ -29,8 +29,10 @@
 -- a level-1 chain (learned at the start), opening at the new level
 -- (PLAYER_LEVEL_UP) or within the last two levels (login), its reward not
 -- known or owned (IsPlayerSpell / IsSpellKnown; GetItemCount with the bank),
--- no quest of its chain done or in the log, once per chain per character
--- (CharState().classToastSeen). The chime follows ui.classCardSound.
+-- no quest of its chain done or in the log, not an optional chain (its Class
+-- guide listed optional in Core/ClassQuestList.lua, #3925: CT.Optional),
+-- once per chain per character (CharState().classToastSeen). The chime
+-- follows ui.classCardSound.
 --
 --   UI.ClassToast.Candidates(level, mode)  mode "levelup" | "login" | "any"
 --   UI.ClassToast.Check(level, mode)       show the best candidate
@@ -247,6 +249,8 @@ end
 
 -- The chain's own Class guide for this character: one that takes quest q,
 -- else one that takes another quest of its chain. -> guide id | nil
+-- A side-shelf guide's steps are read in for the search and given back
+-- (Guides.Peek).
 function CT.ClassGuide(q)
 	local G, C = ns.Guides, CC()
 	local p = C and C.Player()
@@ -254,13 +258,16 @@ function CT.ClassGuide(q)
 	local chain, other = C.ChainOf(q), nil
 	for _, h in ipairs(G.List()) do
 		if h.category == "Class" and (not G.GuideMatches or G.GuideMatches(h, p)) then
-			local g = G.Get(h.id)
-			for _, step in ipairs(g and g.steps or {}) do
+			local steps, fresh = G.Peek(h.id)
+			local takes = false
+			for _, step in ipairs(steps or {}) do
 				for _, goal in ipairs(step.goals or {}) do
-					if goal.quest == q then return h.id end
+					if goal.quest == q then takes = true end
 					if not other and ofChain(goal, q, chain) then other = h.id end
 				end
 			end
+			G.Unpeek(h.id, fresh)
+			if takes then return h.id end
 		end
 	end
 	return other
@@ -335,10 +342,30 @@ function CT.Model(q)
 	return m
 end
 
+-- Whether the chain of quest q is an optional one (Core/ClassQuestList.lua,
+-- #3925): its Class guide (CT.ClassGuide) is listed optional, or it has no
+-- Class guide and gives only an item (no spell, pet or mount: the reward's
+-- kind in UI/ClassRewards.lua). No heads-up tells of it; the guide menu
+-- lists the guided ones under "Optional class quests".
+function CT.Optional(q, guideId)
+	local list = ns.ClassQuestList
+	if not (list and list.OptionalGuide) then return false end
+	if guideId == nil then guideId = CT.ClassGuide(q) end
+	if guideId == nil then
+		local d = data()
+		local e = d and d.quests and d.quests[q]
+		local reward = e and e[3] > 0 and d.rewards[e[3]] or nil
+		local kind = reward and reward.kind
+		return kind ~= "ability" and kind ~= "pet" and kind ~= "mount"
+	end
+	return list.OptionalGuide(guideId)
+end
+
 -- The chain starts to tell the character about now, best first: the highest
 -- level, then one the loaded guide takes, then the lowest quest id. mode
 -- "levelup": opening at `level`; "login": opened within the last
--- LOGIN_LEVELS levels; "any": any reached, seen ones too. -> { quest, ... }
+-- LOGIN_LEVELS levels; "any": any reached, seen ones too. An optional chain
+-- (CT.Optional) never. -> { quest, ... }
 function CT.Candidates(level, mode)
 	local d, C = data(), CC()
 	local p = C and C.Player()
@@ -352,9 +379,12 @@ function CT.Candidates(level, mode)
 		local due = (mode == "levelup" and at == level) or (mode == "login" and at <= level and at >= level - LOGIN_LEVELS)
 			or (mode == "any" and at <= level)
 		if due and at > 1 and e and e[3] > 0 and hasBit(e[1], cbit) and giverFor(s, p) and (mode == "any" or not done[q])
-			and not CT.RewardKnown(d.rewards[e[3]]) and not CT.ChainTaken(q) and CT.Model(q) then
-			out[#out + 1] = q
-			onRoute[q] = routeStep(q, C.ChainOf(q), p) ~= nil
+			and not CT.RewardKnown(d.rewards[e[3]]) and not CT.ChainTaken(q) then
+			local m = CT.Model(q)
+			if m and not CT.Optional(q, m.guideId) then
+				out[#out + 1] = q
+				onRoute[q] = routeStep(q, C.ChainOf(q), p) ~= nil
+			end
 		end
 	end
 	table.sort(out, function(a, b)
@@ -484,6 +514,18 @@ end
 local function build()
 	f = newCard(ns.UIParent, "PolestarClassToast")
 	f:Hide()
+	f:SetMovable(true)
+	ns.DragWindow(f, f, {
+		locked = function() return ns.DragLocked() end,
+		onStop = function(self)
+			local p = ns.Get("toasts.headsup.pos")
+			local point = type(p) == "table" and type(p[1]) == "string" and p[1] or CT.FREE_AT[1]
+			local x, y = ns.PointOffsets(self, point)
+			ns.Set("toasts.headsup.place", "free")
+			ns.Set("toasts.headsup.pos", { point, floor(x + 0.5), floor(y + 0.5) })
+			CT.Place(false)
+		end,
+	})
 	CT.frame = f
 
 	local w = window()
@@ -512,6 +554,8 @@ local placedCovers -- Buttons.Covers() as CT.Place last read it (nil: it read no
 -- The room the card took above or below the edge it sits on, gap included,
 -- in the edge's units, as CT.Place last placed it (0: free or beside it).
 local placedRoom = 0
+-- The frame the card sat on as CT.Place last placed it (nil: free).
+local placedEdge
 local function sameCovers(a, b)
 	if #a ~= #b then return false end
 	for i = 1, #a do
@@ -763,16 +807,13 @@ function layout(f, width)
 	-- ("Open in Dungeons"), Later and its "stop these". When they don't all
 	-- fit in the card's width, Later and the rest start a row of their own,
 	-- and a button that still doesn't fit starts the next row. A heads-up
-	-- with nothing to do (m.noAct) starts with Later. A question with three
-	-- answers (m.answers: UI/Materials.lua's Mix, Gather and Buy) keeps its
-	-- third one (`off`) beside the others, before Later.
+	-- with nothing to do (m.noAct) starts with Later.
 	local act = (f.Act:IsShown() and f.Act) or (f.Open:IsShown() and f.Open) or (f.ShowMe:IsShown() and f.ShowMe) or nil
 	local row = { act }
 	local avail = width - 2 * PAD - stripe
 	if act then fitButton(act, avail) end
 	local total = act and act:GetWidth() or 0
-	local m = f.psModel
-	for _, b in ipairs(m and m.answers and { f.More, f.Off, f.Later } or { f.More, f.Later, f.Off }) do
+	for _, b in ipairs({ f.More, f.Later, f.Off }) do
 		if b:IsShown() then
 			fitButton(b, avail)
 			if #row > 0 then total = total + (row[#row] == act and 8 or 4) end
@@ -877,6 +918,12 @@ local function reach(o)
 end
 CT.Reach = reach
 
+-- The frame the card sits on: a skin's own (guideAnchor), else the window.
+local function anchorEdge(w)
+	local ran, own = Theme.SkinHookValue("guideAnchor")
+	return ran and type(own) == "table" and own.GetTop and own or w
+end
+
 -- The room between the card and the window's drawing.
 local GAP = 4
 
@@ -918,25 +965,29 @@ function CT.Place(animate)
 	if place == "free" then
 		local p = ns.Get("toasts.headsup.pos")
 		if type(p) ~= "table" or type(p[1]) ~= "string" then p = CT.FREE_AT end
-		CT.side, placedCovers, placedRoom = "free", nil, 0
+		CT.side, placedCovers, placedRoom, placedEdge = "free", nil, 0, nil
 		f:SetClampedToScreen(true)
 		Anim.Anchor(f, p[1], UIParent, p[1], tonumber(p[2]) or 0, tonumber(p[3]) or 0)
 		dy = 18
 	else
 		f:SetClampedToScreen(false)
 		-- A skin's own frame around the window (its cards above it: Skin API 2,
-		-- hooks.guideAnchor) is the edge the card sits on instead.
-		local ran, own = Theme.SkinHookValue("guideAnchor")
-		local edge = ran and type(own) == "table" and own.GetTop and own or w
+		-- hooks.guideAnchor) is the edge the card sits on instead; under the
+		-- window it is always the window's own foot. Under the skin's cards
+		-- the card lay on the window, behind it, its buttons out of reach
+		-- (#4212: Atlas's stack, the window near the screen's top).
+		local edge = anchorEdge(w)
+		placedEdge = edge
 		-- The gaps in the edge's units; the card's anchors take them in its own (k).
 		local r = reach(edge)
+		local rw = edge == w and r or reach(w)
 		-- The window's own parts past its edges (the edge tab style's tabs).
 		if edge == w then
 			r.top = math.max(r.top, tonumber(w.psTopReach) or 0)
-			r.bottom = math.max(r.bottom, tonumber(w.psBottomReach) or 0)
 		end
-		local gap = { above = r.top + GAP, below = r.bottom + GAP, left = r.left + GAP, right = r.right + GAP }
-		local top, bottom, left, right = edge:GetTop(), edge:GetBottom(), edge:GetLeft(), edge:GetRight()
+		local under = math.max(rw.bottom, tonumber(w.psBottomReach) or 0)
+		local gap = { above = r.top + GAP, below = under + GAP, left = r.left + GAP, right = r.right + GAP }
+		local top, bottom, left, right = edge:GetTop(), w:GetBottom(), edge:GetLeft(), edge:GetRight()
 		local s, us = w:GetEffectiveScale() or 1, UIParent:GetEffectiveScale() or 1
 		local sw, sh = UIParent:GetRight(), UIParent:GetTop()
 		local cw = f:GetWidth() * k
@@ -989,7 +1040,7 @@ function CT.Place(animate)
 			Anim.Anchor(f, "BOTTOMLEFT", edge, "TOPLEFT", 0, g)
 			dy = -(h + g)
 		elseif side == "below" then
-			Anim.Anchor(f, "TOPLEFT", edge, "BOTTOMLEFT", 0, -g)
+			Anim.Anchor(f, "TOPLEFT", w, "BOTTOMLEFT", 0, -g)
 			dy = h + g
 		elseif side == "left" then
 			Anim.Anchor(f, "TOPRIGHT", edge, "TOPLEFT", -g, 0)
@@ -1010,6 +1061,16 @@ function CT.Place(animate)
 			Anim.To(f, "alpha", 0, 1, SLIDE, "out")
 		end
 	end
+end
+
+-- The window laid out again (GF.Layout): the skin's edge may have come or
+-- gone with it (Atlas's stack shows with its first card, hides with its
+-- last), where the window's size stayed. The card, still on the old edge,
+-- lay behind the stack's cards, its buttons under While you're here.
+function CT.Refit()
+	if not (f and f:IsShown() and CT.current and placedEdge) then return end
+	local w = window()
+	if w and anchorEdge(w) ~= placedEdge then CT.Place(false) end
 end
 
 -- The height the card takes above or below the window while it shows there,
@@ -1049,6 +1110,7 @@ function CT.CompactTip(c)
 	if m.badge then lines[#lines + 1] = { m.badge, Theme.Accent() } end
 	if m.giver then lines[#lines + 1] = m.giver end
 	if m.route then lines[#lines + 1] = m.route end
+	lines[#lines + 1] = ns.Get("ui.lockHud") and L["Shift-drag to move."] or L["Drag to move."]
 	W.Tooltip(c, CT.side == "below" and "ANCHOR_BOTTOM" or "ANCHOR_TOP", m.title or "", lines)
 end
 
