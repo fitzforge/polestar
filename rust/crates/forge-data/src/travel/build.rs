@@ -355,6 +355,8 @@ fn portal_v(p: &Portal) -> V {
 		("seconds", p.seconds.into()),
 		("item", opt(p.item)),
 		("npc", opt(p.npc.as_deref())),
+		("faction", opt(p.faction)),
+		("race", opt(p.race.as_deref())),
 		("source", p.source.as_str().into()),
 	])
 }
@@ -366,7 +368,7 @@ fn teleport_v(t: &Teleport, lua_to: bool) -> V {
 		pairs.push(("bind", true.into()));
 	}
 	if let Some(to) = &t.to {
-		pairs.push(("to", if lua_to { to_lua_end(to, false) } else { end_v(to) }));
+		pairs.push(("to", if lua_to { to_lua_end(to, true) } else { end_v(to) }));
 	}
 	obj(pairs)
 }
@@ -433,7 +435,7 @@ fn transit_lua(t: &Timetables) -> Result<Vec<String>, String> {
 		"--   (a, b: indices into the route's stops, from 1)",
 		"--   (ends = the a and b names, areas = their AreaTable areas; area: the tram's or the lift's, dir: which of",
 		"--   that place's lifts; lifts: a = top, b = bottom, with c, wx, wy and the top and bottom z)",
-		"-- teleports: class teleports { spell, name, cast (s), reagents = { item, count, ... }, to = end | bind = true }",
+		"-- teleports: class teleports { spell, name, cast (s), reagents = { item, count, ... }, to = end (then the height it lands on) | bind = true }",
 		"if ns.Transit and ns.Transit.Register then",
 		"\tns.Transit.Register({",
 		"\t\troutes = {",
@@ -580,7 +582,7 @@ fn emit_lua(t: &Emit) -> Result<String, String> {
 		lines.push(format!("\t\t{},", lua_val(&v)?));
 	}
 	lines.push("\t},".into());
-	lines.push("\t-- walk-in portals, one way a -> b: id, destination name and area, ends as transports (with z), seconds (the loading screen), item (one the player must carry, else none), npc (the NPC who teleports the player who asks, else none)".into());
+	lines.push("\t-- walk-in portals, one way a -> b: id, destination name and area, ends as transports (with z), seconds (the loading screen), item (one the player must carry, else none), npc (the NPC who teleports the player who asks, else none), faction (1 Alliance, 2 Horde, else both), race (the one race that may take it, else any)".into());
 	lines.push("\tportals = {".into());
 	for p in &t.transit.portals {
 		let v = obj(vec![
@@ -592,6 +594,8 @@ fn emit_lua(t: &Emit) -> Result<String, String> {
 			("seconds", p.seconds.into()),
 			("item", opt(p.item)),
 			("npc", opt(p.npc.as_deref())),
+			("faction", opt(p.faction)),
+			("race", opt(p.race.as_deref())),
 		]);
 		lines.push(format!("\t\t{},", lua_val(&v)?));
 	}
