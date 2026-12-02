@@ -1,5 +1,66 @@
 # Changelog
 
+## 0.4.4.2 (2026-12-01)
+
+### For players
+
+- Searing Gorge (Horde): Velarok Windblade no longer asks for The Flame's
+  Casing before you have the Symbol of Ragnaros. Like the Symbol, his hand-in
+  and the rest of his chain wait for level 52; under it the guide rides on to
+  Blackrock Mountain with the quest kept (thanks PierreAnken, #4850).
+- Western & Eastern Plaguelands & Felwood (Horde): the "Go to Light's Hope
+  Chapel" arrow now ends inside the chapel instead of about 450 yards west of
+  it (thanks utricularian, #4863).
+- Some arrows on the Stormwind, Eastern Plaguelands and Mulgore maps now lead
+  to their place instead of 90 to 460 yards away: the Camping 101 trainers in
+  Stormwind (Westfall), the Stockade's gate (Wetlands), The Blightcaller
+  Uncovered at the Marris Stead (Alliance Western Plaguelands), Quartermaster
+  Miranda Breechlock's Valor Tokens (Argent Dawn) and Kodo Rock (Tauren
+  shaman's Call of Earth). Found while fixing #4863.
+- Burning Steppes (Horde): Thal'trak Proudtusk no longer asks for Krom'Grul
+  before you have Sha'ni's nose-ring. Taken from Sha'ni under level 53,
+  Krom'Grul now waits for 53 as the guide's own pick-up does, and the hand-in
+  waits until the quest is ready (thanks PierreAnken, #4924).
+- Stormwind (High Order Skyborne): the arrow no longer sends you into the
+  Wizard's Sanctum's chamber for a portal to Dalaran that isn't there; it
+  goes by flight path instead. The Skyborne Portal from Dalaran to Stormwind
+  is still used (thanks Tankid, #4933).
+- Paired profession guides (Herbalism + Alchemy, Mining + Blacksmithing,
+  Mining + Engineering, Skinning + Leatherworking): with the crafting skill
+  ahead of the gathering one, the guide no longer jumps to the gathering
+  skill's Expert trainer before you have the skill for it; it starts on the
+  gathering still to do (thanks Cip1337, #4938).
+- Target button and step key: the "Ping what they target" setting is back
+  (Settings > Questing > Buttons > Targeting). With it on, the left click and
+  the step key ping again, as before 0.4.4; the right-click always pings. If
+  you had it on before 0.4.4, turn it on again.
+- Updating from 0.4.3.1 in the middle of a profession guide no longer marks
+  the rest of it as done. If that already happened to you, open the guide and
+  choose Reset guide progress in the guide window's menu (thanks CwH).
+- Looting, selling and moving items no longer refresh the guide window again
+  and again while the quest auction buys have nothing new to show: the work
+  Polestar does on a burst of bag and quest-log updates is back to half of
+  what 0.4.4 spent.
+- Settings search: "ping" finds "Ping what they target" and the two key
+  bindings "Target and ping" and "Step button and ping", now listed under it.
+  A word that names a setting no longer also lists the settings that hold it
+  only inside a longer word, such as "shopping" for "ping".
+- Spawn markers drawn during a fight, on the minimap or the world map, no
+  longer show a blocked-action warning; right-clicks pass through them to the
+  map once the fight ends (thanks Endecs).
+- On a step that sends you to an NPC, the target button and the target list
+  name that NPC again when an Along the way objective has mobs to kill or
+  loot: once you're within the While you're here radius of the NPC, the NPC
+  comes first and the mobs after; farther away, the mobs come first (thanks
+  to a player on Discord).
+
+## 0.4.4.1 (2026-12-01)
+
+### For players
+
+- Entering some dungeons no longer shows a blocked-action warning about
+  Polestar.
+
 ## 0.4.4 (2026-11-30)
 
 ### For players

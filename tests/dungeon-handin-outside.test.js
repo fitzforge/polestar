@@ -718,3 +718,41 @@ for (const [faction, race, key, log, want, setup] of [
 		assert.deepEqual(trip(faction, race, key, log, true, setup).map(([id]) => id), want);
 	});
 }
+
+// A follow-up's errand names where an item comes from, but not an object that has the item's own name: that
+// object is the item lying there (#4929, YamanNekon, from the Lookup's quest guides: 从 Bundle of Hay 收集 一捆干草).
+// On a zhCN client the item reads in Chinese and an object no names pack has stays English, so the names are
+// compared in English (Codex.EnglishName), as Lookup/Guide.lua does.
+test("a follow-up's errand names no object that has the item's own name, in any language (#4929, YamanNekon)", () => {
+	const [froms] = run(`${FAR_DESOLACE}
+OBJECTS[90202] = { id = 90202, name = "Bundle of Hay", spawns = { { map = 1443, x = 60, y = 42 } } }
+OBJECTS[90203] = { id = 90203, name = "Sack of Oats", spawns = { { map = 1443, x = 61, y = 41 } } }
+ITEMS[90302] = { id = 90302, name = "一捆干草", sources = { { type = "object", object = 90202, chance = 100 } } }
+ITEMS[90303] = { id = 90303, name = "燕麦", sources = { { type = "object", object = 90203, chance = 100 } } }
+local ENGLISH = { item = { [90302] = "Bundle of Hay", [90303] = "Oats" }, object = { [90202] = "Bundle of Hay", [90203] = "Sack of Oats" } }
+Polestar.Codex.EnglishName = function(kind, id) return ENGLISH[kind] and ENGLISH[kind][id] end
+QUESTS[90701] = quest(90701, "Stuffed Scarecrows", 90103, { { type = "item", id = 90302, count = 3, text = "一捆干草" },
+	{ type = "item", id = 90303, count = 2, text = "燕麦" } })
+QUESTS[90701].pre = { 7028 }
+-- One of the page's quests, as Unending Torment's errand is (#2173).
+local pageQuest = Polestar.Dungeons.Quest
+Polestar.Dungeons.Quest = function(key, id)
+	if key == "maraudon" and id == 90701 then return { id = 90701, title = "Stuffed Scarecrows", faction = "Horde", level = 45, minLevel = 38, chain = {} } end
+	return pageQuest(key, id)
+end
+Polestar.Codex.FollowUps = function(id) return id == 7028 and { QUESTS[90701] } or {} end
+local id, reason = Polestar.Lookup.Guide("handin", "maraudon")
+assert(id, "not opened: " .. tostring(reason))
+local E, out = Polestar.Engine, {}
+for s, step in ipairs(E.GetGuide().steps) do
+	for g, goal in ipairs(step.goals) do
+		if goal.t == "collect" and goal.quest == 90701 then
+			out[#out + 1] = { E.GetStepView(s).goals[g].text, goal.fromId or false, goal.fromKind or false }
+		end
+	end
+end
+emit(out)
+`);
+	// The object's id and kind stay (Dungeons/Pickup.lua atGiver, Engine latchCast); only the line leaves it out.
+	assert.deepEqual(froms, [["Collect 一捆干草", 90202, "object"], ["Collect 燕麦 from Sack of Oats", 90203, "object"]]);
+});

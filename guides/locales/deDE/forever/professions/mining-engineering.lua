@@ -9,12 +9,12 @@ return {
 	-- Step 1: Learn Engineering
 	-- {skill:202} Engineering
 	["Learn {skill:202}"] = "{skill:202} lernen",
-	["No character level needed."] = "",
+	["No character level needed."] = "Es ist keine Charakterstufe erforderlich.",
 
 	-- Step 2: Buy a Blacksmith Hammer
 	-- {item:5956} Blacksmith Hammer
-	["Buy a {item:5956}"] = "",
-	["A tool: it stays in your bags; most recipes need it."] = "",
+	["Buy a {item:5956}"] = "Kaufe einen {item:5956}",
+	["A tool: it stays in your bags; most recipes need it."] = "Ein Werkzeug: Es bleibt in deinen Taschen; die meisten Rezepte brauchen es.",
 
 	-- Step 3: Learn Mining
 	-- {skill:186} Mining
@@ -22,13 +22,13 @@ return {
 
 	-- Step 4: Buy a Mining Pick
 	-- {item:2901} Mining Pick
-	["Buy a {item:2901}"] = "",
-	["A tool: it stays in your bags, and mining needs it."] = "",
+	["Buy a {item:2901}"] = "Kaufe eine {item:2901}",
+	["A tool: it stays in your bags, and mining needs it."] = "Ein Werkzeug: Es bleibt in deinen Taschen, und du brauchst es für den Bergbau.",
 
 	-- Step 5: Mine Chunk of Amber and Copper until Mining 50
 	-- {skill:186} Mining
-	["Mine Chunk of Amber and Copper until {skill:186} 50"] = "",
-	["Part of what the next crafts need; the rest after."] = "",
+	["Mine Chunk of Amber and Copper until {skill:186} 50"] = "Baue Bernstein- und Kupferbrocken ab, bis du {skill:186} 50 erreichst",
+	["Part of what the next crafts need; the rest after."] = "Ein Teil dessen, was die nächsten Herstellungen brauchen; den Rest danach.",
 
 	-- Step 6: Mine 56 Rough Stone
 	-- {item:2835} Rough Stone
@@ -49,9 +49,9 @@ return {
 	["For 28 Handfuls of Copper Bolts and 1 {item:6219}."] = "",
 
 	-- Step 9: Go to a forge
-	["Go to a forge"] = "",
-	["Smelting needs a forge."] = "",
-	["Forge"] = "",
+	["Go to a forge"] = "Gehe zu einem Schmiede",
+	["Smelting needs a forge."] = "Zum Schmelzen brauchst du eine Schmiede.",
+	["Forge"] = "Schmiede",
 
 	-- Step 10: Smelt 34 Copper Bars · Professions tab (K by default)
 	-- plural, as words: Copper Bars = {item:2840} Copper Bar
@@ -63,11 +63,11 @@ return {
 
 	-- Step 12: Train Journeyman Mining
 	-- {skill:186} Mining
-	["Train Journeyman {skill:186}"] = "",
+	["Train Journeyman {skill:186}"] = "Ausbildung zum Gesellen: {skill:186}",
 
 	-- Step 13: Go to an anvil
-	["Go to an anvil"] = "",
-	["Anvil"] = "",
+	["Go to an anvil"] = "Geh zu einem Amboss",
+	["Anvil"] = "Amboss",
 
 	-- Step 14: Craft 28 Handfuls of Copper Bolts · keep them for the bombs at 56
 	["Craft 28 Handfuls of Copper Bolts · keep them for the bombs at 56"] = "",
@@ -117,29 +117,29 @@ return {
 
 	-- Step 27: Mine Chunk of Amber and Copper until Mining 65
 	-- {skill:186} Mining
-	["Mine Chunk of Amber and Copper until {skill:186} 65"] = "",
+	["Mine Chunk of Amber and Copper until {skill:186} 65"] = "Baue Bernsteinbrocken und Kupfer ab, bis {skill:186} 65",
 	-- {skill:186} Mining
 	["The next crafts need {skill:186} 65."] = "",
 
 	-- Step 28: Mine Copper and Tin until Mining 125
 	-- {skill:186} Mining
-	["Mine Copper and Tin until {skill:186} 125"] = "",
+	["Mine Copper and Tin until {skill:186} 125"] = "Baue Kupfer und Zinn ab, bis {skill:186} 125",
 
 	-- Step 29: Learn Smelt Bronze
 	-- {spell:2659} Smelt Bronze
-	["Learn {spell:2659}"] = "",
+	["Learn {spell:2659}"] = "Lerne {spell:2659}",
 
 	-- Step 30: Learn Smelt Tin
 	-- {spell:3304} Smelt Tin
-	["Learn {spell:3304}"] = "",
+	["Learn {spell:3304}"] = "Lerne {spell:3304}",
 
 	-- Step 31: Train Expert Mining
 	-- {skill:186} Mining
-	["Train Expert {skill:186}"] = "",
+	["Train Expert {skill:186}"] = "Ausbildung zum Experten: {skill:186}",
 
 	-- Step 32: Learn Smelt Iron
 	-- {spell:3307} Smelt Iron
-	["Learn {spell:3307}"] = "",
+	["Learn {spell:3307}"] = "Lerne {spell:3307}",
 
 	-- Step 33: Mine 51 Coarse Stone
 	-- {item:2836} Coarse Stone
@@ -193,23 +193,23 @@ return {
 
 	-- Step 43: Mine 25 Copper Ore and 25 Tin Ore
 	-- {item:2770} Copper Ore · {item:2771} Tin Ore
-	["Mine 25 {item:2770} and 25 {item:2771}"] = "",
+	["Mine 25 {item:2770} and 25 {item:2771}"] = "Baue 25 {item:2770} und 25 {item:2771} ab",
 
 	-- Step 44: Learn Smelt Tin
 	-- {skill:186} Mining
-	["Taught at {skill:186} 65, earlier in the guide."] = "",
+	["Taught at {skill:186} 65, earlier in the guide."] = "Du lernst das schon früher im Guide bei {skill:186} 65.",
 
 	-- Step 47: Smelt 25 Copper Bars · Professions tab (K by default)
 	-- plural, as words: Copper Bars = {item:2840} Copper Bar
-	["Smelt 25 Copper Bars · Professions tab (K by default)"] = "",
+	["Smelt 25 Copper Bars · Professions tab (K by default)"] = "Schmelze 25 Kupferbarren · Berufe-Reiter (standardmäßig K)",
 
 	-- Step 48: Smelt 25 Tin Bars · Professions tab (K by default)
 	-- plural, as words: Tin Bars = {item:3576} Tin Bar
-	["Smelt 25 Tin Bars · Professions tab (K by default)"] = "",
+	["Smelt 25 Tin Bars · Professions tab (K by default)"] = "Schmelze 25 Zinnbarren · Berufe-Reiter (Standard: K)",
 
 	-- Step 49: Smelt 25 Bronze Bars · Professions tab (K by default)
 	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
-	["Smelt 25 Bronze Bars · Professions tab (K by default)"] = "",
+	["Smelt 25 Bronze Bars · Professions tab (K by default)"] = "Schmelze 25 Bronzebarren · Berufe-Reiter (standardmäßig K)",
 
 	-- Step 50: Learn Bronze Tube
 	-- {spell:3938} Bronze Tube
@@ -247,7 +247,7 @@ return {
 
 	-- Step 58: Mine Tin, Silver and Iron until Mining 155
 	-- {skill:186} Mining
-	["Mine Tin, Silver and Iron until {skill:186} 155"] = "",
+	["Mine Tin, Silver and Iron until {skill:186} 155"] = "Baue Zinn, Silber und Eisen ab, bis {skill:186} 155",
 
 	-- Step 59: Mine 40 Heavy Stone
 	-- {item:2838} Heavy Stone
@@ -282,7 +282,7 @@ return {
 
 	-- Step 69: Learn Smelt Gold
 	-- {spell:3308} Smelt Gold
-	["Learn {spell:3308}"] = "",
+	["Learn {spell:3308}"] = "Lerne {spell:3308}",
 
 	-- Step 70: Craft 40 Heavy Blasting Powder · keep them for the sheep and grenades
 	-- {spell:3945} Heavy Blasting Powder
@@ -337,21 +337,21 @@ return {
 
 	-- Step 91: Mine Tin, Silver and Iron until Mining 175
 	-- {skill:186} Mining
-	["Mine Tin, Silver and Iron until {skill:186} 175"] = "",
+	["Mine Tin, Silver and Iron until {skill:186} 175"] = "Baue Zinn, Silber und Eisen ab, bis {skill:186} 175 erreicht ist",
 	-- {skill:186} Mining
 	["The next crafts need {skill:186} 175."] = "",
 
 	-- Step 92: Mine Iron, Gold and Mithril until Mining 200
 	-- {skill:186} Mining
-	["Mine Iron, Gold and Mithril until {skill:186} 200"] = "",
+	["Mine Iron, Gold and Mithril until {skill:186} 200"] = "Baue Eisen, Gold und Mithril ab, bis {skill:186} 200",
 
 	-- Step 93: Train Artisan Mining
 	-- {skill:186} Mining
-	["Train Artisan {skill:186}"] = "",
+	["Train Artisan {skill:186}"] = "Ausbildung zum Fachmann: {skill:186}",
 
 	-- Step 94: Mine Iron, Gold and Mithril until Mining 230
 	-- {skill:186} Mining
-	["Mine Iron, Gold and Mithril until {skill:186} 230"] = "",
+	["Mine Iron, Gold and Mithril until {skill:186} 230"] = "Baue Eisen, Gold und Mithril ab, bis du {skill:186} 230 erreichst",
 
 	-- Step 95: Mine 122 Solid Stone
 	-- {item:7912} Solid Stone
@@ -382,12 +382,12 @@ return {
 	-- Step 100: Buy 4 Coal
 	["Buy 4 Coal"] = "",
 	-- {item:3859} Steel Bar
-	["Smelting {item:3859} takes 1 Coal a bar."] = "",
+	["Smelting {item:3859} takes 1 Coal a bar."] = "Zum Schmelzen von {item:3859} brauchst du 1 Kohle je Barren.",
 
 	-- Step 101: Learn Smelt Steel
 	-- {spell:3569} Smelt Steel
-	["Learn {spell:3569}"] = "",
-	["The bars next are smelted from what you mine."] = "",
+	["Learn {spell:3569}"] = "Lerne {spell:3569}",
+	["The bars next are smelted from what you mine."] = "Die nächsten Barren schmelzt du aus dem Erz, das du selbst abbaust.",
 
 	-- Step 102: Mine 4 Iron Ore
 	-- {item:2772} Iron Ore
@@ -397,11 +397,11 @@ return {
 
 	-- Step 103: Learn Smelt Iron
 	-- {skill:186} Mining
-	["Taught at {skill:186} 125, earlier in the guide."] = "",
+	["Taught at {skill:186} 125, earlier in the guide."] = "Wird bei {skill:186} 125 gelehrt, weiter vorne im Ratgeber.",
 
 	-- Step 104: Learn Smelt Steel
 	-- {skill:186} Mining
-	["Taught at {skill:186} 165, earlier in the guide."] = "",
+	["Taught at {skill:186} 165, earlier in the guide."] = "Wird bereits früher im Guide bei {skill:186} 165 gelehrt.",
 
 	-- Step 106: Smelt 4 Iron Bars · Professions tab (K by default)
 	-- plural, as words: Iron Bars = {item:3575} Iron Bar
@@ -412,7 +412,7 @@ return {
 	["Smelt 4 Steel Bars · Professions tab (K by default)"] = "",
 
 	-- Step 108: Learn Gyromatic Micro-Adjustor
-	["Taught at 175, earlier in the guide."] = "",
+	["Taught at 175, earlier in the guide."] = "Wird bei 175 beigebracht, weiter vorne im Guide.",
 
 	-- Step 110: Craft 1 Gyromatic Micro-Adjustor until 194
 	-- {item:10498} Gyromatic Micro-Adjustor
@@ -440,7 +440,7 @@ return {
 
 	-- Step 119: Learn Smelt Mithril
 	-- {spell:10097} Smelt Mithril
-	["Learn {spell:10097}"] = "",
+	["Learn {spell:10097}"] = "Lerne {spell:10097}",
 
 	-- Step 120: Mine 18 Mithril Ore
 	-- {item:3858} Mithril Ore
@@ -450,7 +450,7 @@ return {
 
 	-- Step 121: Learn Smelt Mithril
 	-- {skill:186} Mining
-	["Taught at {skill:186} 175, earlier in the guide."] = "",
+	["Taught at {skill:186} 175, earlier in the guide."] = "Wird bei {skill:186} 175 beigebracht, weiter vorne im Guide.",
 
 	-- Step 123: Smelt 18 Mithril Bars · Professions tab (K by default)
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
@@ -467,12 +467,12 @@ return {
 	["{spell:20220} at 200 asks for 6 of these."] = "",
 
 	-- Step 127: Choose your specialisation
-	["Choose your specialisation"] = "",
+	["Choose your specialisation"] = "Wähle deine Spezialisierung",
 	-- {area:976} Gadgetzan
 	["Gadgets, {area:976} teleporter"] = "",
 	-- {area:2255} Everlook
 	["Bombs, {area:2255} teleporter"] = "",
-	["Not now"] = "",
+	["Not now"] = "Noch nicht",
 	-- {skill:202} Engineering
 	["Final once you finish its quest. Unlearning {skill:202} resets it."] = "Endgültig, sobald du ihre Quest abschließt. {skill:202} zu verlernen setzt es zurück.",
 
@@ -802,7 +802,7 @@ return {
 
 	-- Step 225: Mine Gold, Mithril and Truesilver until Mining 245
 	-- {skill:186} Mining
-	["Mine Gold, Mithril and Truesilver until {skill:186} 245"] = "",
+	["Mine Gold, Mithril and Truesilver until {skill:186} 245"] = "Baue Gold, Mithril und Echtsilber ab, bis {skill:186} 245 erreicht ist",
 
 	-- Step 226: Mine 120 Mithril Ore
 	-- {item:3858} Mithril Ore
@@ -835,11 +835,11 @@ return {
 
 	-- Step 236: Mine Mithril, Truesilver and Small Thorium until Mining 275
 	-- {skill:186} Mining
-	["Mine Mithril, Truesilver and Small Thorium until {skill:186} 275"] = "",
+	["Mine Mithril, Truesilver and Small Thorium until {skill:186} 275"] = "Baue Mithril, Echtsilber und Kleines Thorium ab, bis du {skill:186} 275 erreichst",
 
 	-- Step 237: Mine Truesilver, Small Thorium and Rich Thorium until Mining 300
 	-- {skill:186} Mining
-	["Mine Truesilver, Small Thorium and Rich Thorium until {skill:186} 300"] = "",
+	["Mine Truesilver, Small Thorium and Rich Thorium until {skill:186} 300"] = "Baue Echtsilber, Kleines Thorium und Reichhaltiges Thorium ab, bis {skill:186} 300",
 
 	-- Step 238: Mine 88 Dense Stone
 	-- {item:12365} Dense Stone
@@ -859,7 +859,7 @@ return {
 
 	-- Step 241: Learn Smelt Thorium
 	-- {spell:16153} Smelt Thorium
-	["Learn {spell:16153}"] = "",
+	["Learn {spell:16153}"] = "Lerne {spell:16153}",
 
 	-- Step 242: Mine 84 Thorium Ore
 	-- {item:10620} Thorium Ore
@@ -869,7 +869,7 @@ return {
 
 	-- Step 243: Learn Smelt Thorium
 	-- {skill:186} Mining
-	["Taught at {skill:186} 250, earlier in the guide."] = "",
+	["Taught at {skill:186} 250, earlier in the guide."] = "Du lernst das schon früher im Guide bei {skill:186} 250.",
 
 	-- Step 245: Smelt 84 Thorium Bars · Professions tab (K by default)
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
@@ -902,7 +902,7 @@ return {
 	["Buy {item:16051} at the Auction House"] = "",
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
 	["Saves 62 Thorium Bars; each craft makes 200 shells."] = "",
-	["None listed, or too dear"] = "",
+	["None listed, or too dear"] = "Nicht aufgeführt oder zu teuer",
 
 	-- Step 253: Use Schematic: Thorium Shells
 	-- {item:16051} Schematic: Thorium Shells

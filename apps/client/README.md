@@ -101,7 +101,16 @@ the upload API, and the public list of what is never collected.
   says (docs/client/sweep-0.4.3.md). Other `Polestar_Skin_*` and
   `Polestar_Layout_*` folders are skins and layouts, the example included,
   and never Polestar's. An update also removes the ones its new release no
-  longer has; never another addon. Updates are
+  longer has; never another addon. A `Polestar` folder is Polestar only
+  when its .toc says `## Author: Polestar` and it holds `Core/Init.lua`, as
+  every release and a git checkout's `addon/Polestar` do. Any other folder
+  of that name (another addon's stand-in that claims Polestar's saved data,
+  say) is not taken for Polestar, whatever version its .toc gives: the page
+  says "A folder named Polestar that isn't Polestar was found" and offers
+  one action, **Replace with Polestar**, which moves that folder whole into
+  its own `AddOns/.polestar-client-backup-<time>` (kept like the one above;
+  the message names it) and installs Polestar. Until then the client writes
+  nothing into it and an uninstall leaves it alone. Updates are
   looked for every 6 hours (off in Settings) and announced in the tray;
   they install by themselves only if you turn that on, and never while the
   game is running. The Stable channel offers releases, Beta pre-releases too.
@@ -296,7 +305,7 @@ In a plain browser `pnpm dev` answers the backend's commands from
 `home`, `running`, `registering`, `uploading`, `offline`, `paused`,
 `attention`, `empty`, `update` (a Client update waiting: the banner; its
 install fails after a moment, to show the retry), `notice` (the sharing
-notice)); addon installs there run through their phases with
+notice), `foreign` (a folder named Polestar that isn't Polestar)); addon installs there run through their phases with
 made-up timing. The mock is imported only behind `import.meta.env.DEV`, so it is
 not in production builds.
 
