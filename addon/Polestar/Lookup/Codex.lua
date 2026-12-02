@@ -15,17 +15,20 @@
 --       (a quest's `xp`: its full XP reward, nil when not known or the pack predates it;
 --       a child quest's `parent`: the quest its giver wants in the log, nil when none or
 --       the pack predates it; a quest's `direct`: true when it is handed in at
---       one talk, never in the log (Bloodpetal Sprouts, #2686);
+--       one talk, never in the log (Bloodpetal Sprouts, #2686); its `repeatable`: true
+--       when the game offers it again once handed in (A Broken Trap), nil otherwise or
+--       when the pack predates it;
 --       an event objective's `map`, `x`, `y`, `f`: where it is done, when known;
 --       a talk objective's `id`: the NPC to speak to, absent from packs before it;
 --       an NPC's or object's spawns { map, x, y, f, z }: z the height of its
 --       spawn there, nil when not known or the pack predates it)
 --   Codex.FollowUps(questId) -> { quest, ... }   -- the quests whose pre or preAny names it
 --   Codex.Spell(spellId) -> { id, kind, item, name, class } | nil
---   Codex.Profession(skillLine) -> { id, name, ranks = { { minSkill, max, A = { npc, ... }, H = { ... } } x4 },
---       trainerSkill = { [npc] = skill } } | nil   -- nil for a profession without rank lists, or a pack from before #3784
+--   Codex.Profession(skillLine) -> { id, name, ranks = { { minSkill, max, A = { npc, ... }, H = { ... } } },
+--       trainerSkill = { [npc] = skill } } | nil   -- ranks may be empty when the pack records only recipe teachers
 --   Codex.RecipeItems(spellId) -> { itemId, ... } | nil   -- the recipe items that teach a craft
 --       (each recipe item's record names its spell), in pack order; built on the first ask (#2505)
+--   Codex.RecipeTrainers(spellId) -> { npcId, ... } | nil -- exact teachers; absent in older packs
 --   Codex.Name(kind, id) -> name | nil   -- no decoding; "item" spans every item kind,
 --                                           "npc" npc + rare, "object" object + treasure
 --   Codex.EnglishName(kind, id) -> name | nil   -- as Name, always the pack's English (a
@@ -433,6 +436,13 @@ local function decodeQuest(group, id, s)
 		elseif f == "n" then
 			-- No recording has shown it on Forever yet (the Nightmare Incursion missions).
 			rec.unseen = true
+		elseif f == "y" then
+			-- Offered again once handed in (A Broken Trap).
+			rec.repeatable = true
+		elseif f == "w" then
+			-- Its objective must be done before something wears off (Mother's
+			-- Milk: Mother Smolderweb's poison): the hand-in guide leads it first.
+			rec.timed = true
 		elseif f == "t" then
 			-- The kill objective before it is a beast to tame (Taming the Beast).
 			local o = rec.objectives[#rec.objectives]
@@ -787,6 +797,13 @@ function Codex.Profession(line)
 	line = tonumber(line)
 	if not (line and ready()) then return nil end
 	return get("profession", line)
+end
+
+function Codex.RecipeTrainers(spell)
+	spell = tonumber(spell)
+	if not (spell and ready()) then return nil end
+	local teachers = nameOf("recipeTrainer", spell)
+	return teachers and numbers(teachers) or nil
 end
 
 -- spellId -> the recipe items whose record names it (field 3 of an item record:

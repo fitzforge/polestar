@@ -11,8 +11,8 @@ return {
 	["Cast {spell:18960}"] = "Wirke {spell:18960}",
 
 	-- Step 2: Trial of the Sea Lion
-	-- {spell:18960} Teleport: Moonglade · {area:2362} Shrine of Remulos · {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven
-	["Cast {spell:18960}. With both half pendants in your bags, stand by the {area:2362} on the north-west shore of the lake and use a half to join them, then go to {npc:11802} in {area:2361}. {npc:11802} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "Wirke {spell:18960}. Wenn du beide Amulett-Hälften in deinen Taschen hast, stell dich zum {area:2362} am Nordwestufer des Sees und benutze eine Hälfte, um sie zusammenzufügen. Geh dann zu {npc:11802} in {area:2361}. {npc:11802} steht im Obergeschoss seines Gebäudes: Geh drinnen nach oben, der Pfeil kann die Stockwerke nicht unterscheiden.",
+	-- {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven
+	["{npc:11802} is upstairs in his building in {area:2361}, and the arrow cannot tell the floors apart."] = "",
 	-- {item:15885} Pendant of the Sea Lion · {area:2362} Shrine of Remulos
 	["{item:15885}: join the halves at the {area:2362}"] = "{item:15885}: Füge die Hälften am {area:2362} zusammen",
 
@@ -95,7 +95,7 @@ return {
 	-- plural, as words: Lightforge Ingots = {item:2702} Lightforge Ingot
 	["Lightforge Ingots"] = "Lichtschmiedeblöcke",
 	-- plural, as words: Bluegill Raiders = {npc:1418} Bluegill Raider
-	["The Bluegill Raiders (28-29) on the beach south-west of Menethil carry the ingots."] = "Die Bluegill Raiders (28-29) am Strand südwestlich von Menethil tragen die Ingots.",
+	["The Bluegill Raiders (28-29) on the beach south-west of Menethil carry the ingots."] = "Die Räuber der Blaukiemen (28-29) am Strand südwestlich von Menethil tragen die Lichtschmiedeblöcke.",
 	-- {item:2702} Lightforge Ingot
 	["{item:2702}; underwater"] = "{item:2702}; unter Wasser",
 
@@ -115,7 +115,7 @@ return {
 	["{area:1039}: kill these as you meet them"] = "{area:1039}: Töte diese, sobald sie dir begegnen",
 	-- {npc:1159} First Mate Snellig
 	-- plural, as words: Cursed Sailors = {npc:1157} Cursed Sailor · Cursed Marines = {npc:1158} Cursed Marine · Giant Wetlands Crocolisks = {npc:2089} Giant Wetlands Crocolisk · Fen Creepers = {npc:1040} Fen Creeper
-	["Follow the coast north to the wrecked ship. Cursed Sailors walk the beach, Cursed Marines the deck; {npc:1159} stands on the beach by the bow. Giant Wetlands Crocolisks lurk on the coast just north of it.\nCareful: Fen Creepers hide in stealth where the river splits close to the ghost ship, and they can join a fight."] = "Folge der Küste nach Norden zum Schiffswrack. Cursed Sailors laufen am Strand, Cursed Marines auf dem Deck; {npc:1159} steht am Strand beim Bug. Giant Wetlands Crocolisks lauern an der Küste direkt nördlich davon.\nVorsicht: Fen Creepers verstecken sich getarnt dort, wo sich der Fluss nahe dem Geisterschiff teilt, und können in einen Kampf eingreifen.",
+	["Follow the coast north to the wrecked ship. Cursed Sailors walk the beach, Cursed Marines the deck; {npc:1159} stands on the beach by the bow. Giant Wetlands Crocolisks lurk on the coast just north of it.\nCareful: Fen Creepers hide in stealth where the river splits close to the ghost ship, and they can join a fight."] = "Folge der Küste nach Norden zum Schiffswrack. Verfluchte Seeleute laufen am Strand, verfluchte Marinesoldaten auf dem Deck; {npc:1159} steht am Strand beim Bug. Riesige Sumpflandkrokiliske lauern an der Küste direkt nördlich davon.\nVorsicht: Moorkrabbler verstecken sich getarnt dort, wo sich der Fluss nahe dem Geisterschiff teilt, und können in einen Kampf eingreifen.",
 	-- {npc:1158} Cursed Marine · {npc:270589} Nightveiled Rotheap
 	["{npc:1158}; careful: {npc:270589}, a level 31 elite, roams this coast"] = "{npc:1158}; Vorsicht: {npc:270589}, ein Elite der Stufe 31, streift an dieser Küste umher",
 
@@ -158,14 +158,14 @@ return {
 	["{npc:1078} and Whelgar"] = "{npc:1078} und Whelgar",
 	-- {npc:1077} Prospector Whelgar · {item:279993} Titanic Keystone
 	-- plural, as words: Goaz Warders = {npc:270892} Goaz Warder
-	["{npc:1077}, below ground: the {item:279993}, from the elite Goaz Warders"] = "{npc:1077}, unter der Erde: {item:279993}, von den Elite-Goaz Warders",
+	["{npc:1077}, below ground: the {item:279993}, from the elite Goaz Warders"] = "{npc:1077}, unter der Erde: {item:279993}, von den Elite-Goazwärter",
 
 	-- Step 30: Goaz Warders
 	-- plural, as words: Goaz Warders = {npc:270892} Goaz Warder
 	["Goaz Warders"] = "Goazwärter",
 	-- {item:279996} Goaz Stone · {npc:270892} Goaz Warder
 	-- plural, as words: Goaz Warders = {npc:270892} Goaz Warder
-	["The Goaz Warders stand just west of Whelgar's camp: use the {item:279996} he gave you beside one.\n{npc:270892} is elite: grouping up is advised."] = "Die Goaz Warders stehen direkt westlich von Whelgars Lager: Benutze den {item:279996}, den er dir gegeben hat, neben einem von ihnen.\n{npc:270892} ist ein Elite: Eine Gruppe wird empfohlen.",
+	["The Goaz Warders stand just west of Whelgar's camp, and his {item:279996} works beside one.\n{npc:270892} is elite: grouping up is advised."] = "",
 
 	-- Step 31: Prospector Whelgar
 	["Below ground"] = "Unter der Erde",
@@ -207,10 +207,10 @@ return {
 
 	-- Step 38: Fen Creepers along the river
 	-- plural, as words: Fen Creepers = {npc:1040} Fen Creeper
-	["Fen Creepers along the river"] = "Fen Creepers am Fluss",
+	["Fen Creepers along the river"] = "Moorkrabbler am Fluss",
 	-- {npc:2093} Einar Stonegrip · {area:1024} Sundown Marsh · {npc:1244} Rethiel the Greenwarden
 	-- plural, as words: Fen Creepers = {npc:1040} Fen Creeper
-	["North-west from {npc:2093} to the river: Fen Creepers hide in its pools and along its banks all the way west to {area:1024}. Work west along it until you have twelve, then back east to {npc:1244}.\nCareful: When out of combat, Fen Creepers cast Sneak from time to time, so they are stealthed and hard to see."] = "Nordwestlich von {npc:2093} zum Fluss: Fen Creepers verstecken sich in seinen Tümpeln und an seinen Ufern, den ganzen Weg nach Westen bis {area:1024}. Arbeite dich daran entlang nach Westen, bis du zwölf hast, und geh dann zurück nach Osten zu {npc:1244}.\nVorsicht: Außerhalb des Kampfes wirken Fen Creepers von Zeit zu Zeit Schleichen, sodass sie getarnt und schwer zu sehen sind.",
+	["North-west from {npc:2093} to the river: Fen Creepers hide in its pools and along its banks all the way west to {area:1024}. Work west along it until you have twelve, then back east to {npc:1244}.\nCareful: When out of combat, Fen Creepers cast Sneak from time to time, so they are stealthed and hard to see."] = "Nordwestlich von {npc:2093} zum Fluss: Moorkrabbler verstecken sich in seinen Tümpeln und an seinen Ufern, den ganzen Weg nach Westen bis {area:1024}. Arbeite dich daran entlang nach Westen, bis du zwölf hast, und geh dann zurück nach Osten zu {npc:1244}.\nVorsicht: Außerhalb des Kampfes wirken Moorkrabbler von Zeit zu Zeit Schleichen, sodass sie getarnt und schwer zu sehen sind.",
 
 	-- Step 39: Rethiel the Greenwarden
 	-- {quest:98283} Carnage · {npc:271334} Maddened Rotclaw · {zone:1437} Wetlands · {zone:1424} Hillsbrad Foothills
@@ -316,7 +316,7 @@ return {
 	["Level 28"] = "Stufe 28",
 	-- {zone:1437} Wetlands · {zone:1440} Ashenvale
 	-- plural, as words: Bluegill Raiders = {npc:1418} Bluegill Raider
-	["Still below level 28? That happens when you start this guide here without the {zone:1437} and {zone:1440} quests of the guides before it: top up on the Bluegill Raiders along the coast just south of Menethil before the boat, so {zone:1440}'s level 28-32 quests aren't too hard."] = "Noch unter Stufe 28? Das passiert, wenn du diesen Guide hier beginnst, ohne die Quests in {zone:1437} und {zone:1440} aus den Guides davor: Hol dir vor dem Boot den Rest an den Bluegill Raiders entlang der Küste gleich südlich von Menethil, damit die Quests der Stufe 28-32 in {zone:1440} nicht zu schwer sind.",
+	["Still below level 28? That happens when you start this guide here without the {zone:1437} and {zone:1440} quests of the guides before it: top up on the Bluegill Raiders along the coast just south of Menethil before the boat, so {zone:1440}'s level 28-32 quests aren't too hard."] = "Noch unter Stufe 28? Das passiert, wenn du diesen Guide hier beginnst, ohne die Quests in {zone:1437} und {zone:1440} aus den Guides davor: Hol dir vor dem Boot den Rest an den Räubern der Blaukiemen entlang der Küste gleich südlich von Menethil, damit die Quests der Stufe 28-32 in {zone:1440} nicht zu schwer sind.",
 	-- {npc:1418} Bluegill Raider
 	["grind on {npc:1418}"] = "Grinde an {npc:1418}",
 
@@ -513,14 +513,14 @@ return {
 	-- Step 96: Mystral Lake
 	-- {npc:3885} Sentinel Velene Starstrike · {area:420} Silverwind Refuge · {area:421} Mystral Lake · {npc:3897} Krolg · {npc:12759} Tideress
 	-- plural, as words: Befouled Water Elementals = {npc:3917} Befouled Water Elemental
-	["{npc:3885} stands at the {area:420} on the east shore of {area:421}, just north of the road to {npc:3897}. Befouled Water Elementals wade in the lake; {npc:12759}, a level 27 water elemental, walks among them and drops the bracers too."] = "{npc:3885} steht bei {area:420} am Ostufer von {area:421}, gleich nördlich der Straße zu {npc:3897}. Beschmutzte Wasserelementare waten im See; {npc:12759}, ein Wasserelementar der Stufe 27, läuft zwischen ihnen umher und lässt die Armschienen ebenfalls fallen.",
+	["{npc:3885} is at {area:420} on the east shore of {area:421}, just north of the road to {npc:3897}. Befouled Water Elementals wade in the lake, and {npc:12759}, a level 27 water elemental among them, also drops the bracers."] = "",
 	-- {item:5456} Divining Scroll
 	-- plural, as words: Intact Elemental Bracers = {item:12220} Intact Elemental Bracer
 	["Kill the elementals for 5 Intact Elemental Bracers, then use the {item:5456}"] = "Töte die Elementare für 5 intakte Elementararmschienen und benutze dann {item:5456}",
 
 	-- Step 97: Krolg
 	-- {npc:3897} Krolg · {area:421} Mystral Lake · {item:5462} Dartol's Rod of Transformation
-	["{npc:3897}, a furbolg untouched by the corruption, sits south of the road below {area:421}. Use {item:5462} near him first: he only speaks to you in furbolg form."] = "{npc:3897}, ein Furbolg, den die Verderbnis nicht berührt hat, sitzt südlich der Straße unterhalb vom {area:421}. Benutze zuerst {item:5462} in seiner Nähe: Er spricht nur in Furbolggestalt mit dir.",
+	["{npc:3897}, a furbolg untouched by the corruption, sits south of the road below {area:421}. He only speaks to a furbolg, and {item:5462} makes you one."] = "",
 
 	-- Step 98: Ran Bloodtooth
 	-- {npc:3696} Ran Bloodtooth · {npc:3897} Krolg
@@ -695,6 +695,7 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Alexston's reply, if you still carry it (the route hands it in on 03-darkshore-return's first {area:442} stop)"] = "Alexstons Antwort, falls du sie noch bei dir hast (die Route gibt sie beim ersten Halt in {area:442} von 03-darkshore-return ab)",
+	-- ["Cast {spell:18960}. With both half pendants in your bags, stand by the {area:2362} on the north-west shore of the lake and use a half to join them, then go to {npc:11802} in {area:2361}. {npc:11802} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "Wirke {spell:18960}. Wenn du beide Amulett-Hälften in deinen Taschen hast, stell dich zum {area:2362} am Nordwestufer des Sees und benutze eine Hälfte, um sie zusammenzufügen. Geh dann zu {npc:11802} in {area:2361}. {npc:11802} steht im Obergeschoss seines Gebäudes: Geh drinnen nach oben, der Pfeil kann die Stockwerke nicht unterscheiden.",
 	-- ["Flagon of Dwarven Honeymead, from {npc:1464}"] = "Flagon of Dwarven Honeymead, von {npc:1464}",
 	-- ["For the Dragonmaw catapult, on the {zone:1437} loop of 30-40/01-hillsbrad-foothills"] = "Für die Drachenmaul-Katapulte, auf der Runde durch {zone:1437} in 30-40/01-hillsbrad-foothills",
 	-- ["Hearth back to {area:150} if you bound at the {area:2104}, or walk west along the road: {npc:2104} stands on the top floor of {area:2103}, {npc:1217} in the {area:2104} south of it, {npc:2094} by the docks on the way to the boat."] = "Nutze den Ruhestein zurück nach {area:150}, wenn du im {area:2104} gebunden bist, oder geh die Straße nach Westen: {npc:2104} steht im obersten Stockwerk von {area:2103}, {npc:1217} im {area:2104} südlich davon, {npc:2094} bei den Docks auf dem Weg zum Boot.",
@@ -704,6 +705,7 @@ return {
 	-- ["South-east along the road to {area:415}: {npc:3691} in the inn, the flight master at the west end."] = "Nach Südosten entlang der Straße nach {area:415}: {npc:3691} im Gasthaus, der Flugmeister am Westende.",
 	-- ["Take the tunnel into the {area:419}; the tome lies in the ruins at its west end. Careful: Terrowulf Fleshrippers and Shadow Weavers (28-30) stand in tight packs around the tome, and the {npc:3792}, a level 32 rare, walks the vale. Pull the wolves one at a time from the tunnel and let the Packlord pass first."] = "Nimm den Tunnel ins Gebiet {area:419}; der Foliant liegt in den Ruinen an seinem Westende. Vorsicht: Terrowulf-Fleischreißer und -Schattenwirker (28-30) stehen in dichten Rudeln um den Folianten, und der {npc:3792}, ein seltener Gegner der Stufe 32, streift durch das Tal. Zieh die Wölfe einzeln vom Tunnel aus und lass den Rudelführer zuerst vorbeiziehen.",
 	-- ["The Forsaken's camp lies in the woods south of {area:2358}.\nRusty chests lie around the Shadethicket furbolg camps west of the Forsaken; open them until one holds the pommel.\nCareful: Non-elite Forsaken of about level 28-30 guard the camp. Some of them are stealthed, and the ones around the table often aggro together."] = "Das Lager der Verlassenen liegt im Wald südlich von {area:2358}.\nRostige Truhen liegen rund um die Shadethicket-Furbolglager westlich der Verlassenen; öffne sie, bis eine den Knauf enthält.\nVorsicht: Nicht-Elite-Verlassene von etwa Stufe 28-30 bewachen das Lager. Einige von ihnen sind getarnt, und die am Tisch greifen oft gemeinsam an.",
+	-- ["The Goaz Warders stand just west of Whelgar's camp: use the {item:279996} he gave you beside one.\n{npc:270892} is elite: grouping up is advised."] = "Die Goazwärter stehen direkt westlich von Whelgars Lager: Benutze den {item:279996}, den er dir gegeben hat, neben einem von ihnen.\n{npc:270892} ist ein Elite: Eine Gruppe wird empfohlen.",
 	-- ["The captain walks the deck of the wrecked ship; his strongbox sits in the hold."] = "Der Kapitän wandelt auf dem Deck des Schiffswracks; seine Geldkassette steht im Laderaum.",
 	-- ["The relics lie in the dig itself. {npc:1353}, a big Razormaw, prowls the raptor valley just west of it."] = "Die Relikte liegen in der Ausgrabung selbst. {npc:1353}, ein großer Scharfzahn, streift durch das Raptorental gleich westlich davon.",
 	-- ["The relics lie in the dig itself. {npc:1353}, a big Razormaw, prowls the raptor valley just west of it.\nGoaz Warders (elite, 32) stand among the relics and the {object:331}: pull them away one at a time, or work around them."] = "Die Relikte liegen in der Grabung selbst. {npc:1353}, ein großer Razormaw, streift durch das Raptorental direkt westlich davon.\nGoaz Warders (Elite, 32) stehen zwischen den Relikten und der {object:331}: Zieh sie einzeln weg oder umgeh sie.",
@@ -719,7 +721,9 @@ return {
 	-- ["{npc:3691}: {quest:1054}, {npc:3987} on the way back from {area:413}"] = "{npc:3691}: {quest:1054}, {npc:3987} auf dem Rückweg von {area:413}",
 	-- ["{npc:3693} stands by the flight master."] = "{npc:3693} steht beim Flugmeister.",
 	-- ["{npc:3845} stands by {area:415}'s flight master."] = "{npc:3845} steht beim Flugmeister von {area:415}.",
+	-- ["{npc:3885} stands at the {area:420} on the east shore of {area:421}, just north of the road to {npc:3897}. Befouled Water Elementals wade in the lake; {npc:12759}, a level 27 water elemental, walks among them and drops the bracers too."] = "{npc:3885} steht bei {area:420} am Ostufer von {area:421}, gleich nördlich der Straße zu {npc:3897}. Beschmutzte Wasserelementare waten im See; {npc:12759}, ein Wasserelementar der Stufe 27, läuft zwischen ihnen umher und lässt die Armschienen ebenfalls fallen.",
 	-- ["{npc:3897}, a furbolg untouched by the corruption, sits south of the road below {area:421}."] = "{npc:3897}, ein Furbolg, den die Verderbnis nicht berührt hat, sitzt südlich der Straße unterhalb vom {area:421}.",
+	-- ["{npc:3897}, a furbolg untouched by the corruption, sits south of the road below {area:421}. Use {item:5462} near him first: he only speaks to you in furbolg form."] = "{npc:3897}, ein Furbolg, den die Verderbnis nicht berührt hat, sitzt südlich der Straße unterhalb vom {area:421}. Benutze zuerst {item:5462} in seiner Nähe: Er spricht nur in Furbolggestalt mit dir.",
 	-- ["{npc:4619} leads the {area:429} satyrs; he carries the branch."] = "{npc:4619} führt die Satyrn von {area:429} an; er trägt den Zweig.",
 	-- ["{quest:98246}: the Razormaw eggs, on the same loop"] = "{quest:98246}: die Razormaw-Eier, auf derselben Runde",
 	-- ["{quest:98283}, an elite raptor, on the {zone:1437} loop of 30-40/01-hillsbrad-foothills"] = "{quest:98283}, ein Elite-Raptor, auf der Runde durch {zone:1437} in 30-40/01-hillsbrad-foothills",

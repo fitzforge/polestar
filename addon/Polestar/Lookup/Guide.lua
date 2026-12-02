@@ -344,7 +344,18 @@ local function itemFrom(goal, itemId)
 	local few = #located <= 2
 	local top, second = located[1], located[2]
 	if not (few or top.chance >= NAMED_CHANCE) then return goal end
-	goal.from, goal.fromId, goal.fromKind = top.rec.name, top.id, top.kind
+	-- An object with the item's own name is the item lying there (#4929, the
+	-- Bundle of Hay): the line names no source. Engine's goalText leaves it
+	-- out when `from` is the item's name, as in a compiled guide; the names
+	-- are compared here in English, since the item reads in the client's
+	-- language and an object no names pack has stays English. Its id and
+	-- kind stay: the pick-up guide reads an object source by the giver
+	-- (Dungeons/Pickup.lua atGiver, #2439) and a summon's cast ticks it
+	-- (Engine latchCast). (A mob of the item's name stays named: the target
+	-- button and free mode lead to it by its id.)
+	local english = top.kind == "object" and goal.itemName and C.EnglishName and C.EnglishName("object", top.id)
+	local itself = english and english == C.EnglishName("item", itemId)
+	goal.from, goal.fromId, goal.fromKind = itself and goal.itemName or top.rec.name, top.id, top.kind
 	if top.kind == "npc" then
 		local r = top.rec
 		goal.fromRank = (r.boss and 3) or (r.rare and r.elite and 2) or (r.elite and 1) or (r.rare and 4) or nil
@@ -1348,7 +1359,8 @@ builders.quest = function(ctx, row)
 	local steps, err = questSteps(row.src.quest, ctx.player, ctx.from)
 	if not steps then return nil, err end
 	local last = steps[#steps]
-	last.goals[#last.goals + 1] = { t = "collect", item = ctx.id, itemName = ctx.name, count = 1 }
+	-- The reward waits with its quest (`rewardOf`, Engine's unavailableFor, #4505).
+	last.goals[#last.goals + 1] = { t = "collect", item = ctx.id, itemName = ctx.name, count = 1, rewardOf = row.src.quest }
 	if row.src.choice then
 		last.note = L["Choose this reward:"] .. " " .. ctx.name
 	end
@@ -1392,9 +1404,12 @@ builders.craft = function(ctx, row)
 				for _, s in ipairs(more or {}) do steps[#steps + 1] = s end
 			end
 			note = format(L["Use %s to learn it."], recipeName)
-		elseif trainer then
-			g.npc, g.npcName = trainer.id, trainer.name
-			at(g, trainerAt)
+		elseif row.recipeTrainer then
+			local teacher = C.Npc(row.recipeTrainer)
+			if teacher then
+				g.npc, g.npcName = teacher.id, teacher.name
+				at(g, row.recipeTrainerAt)
+			end
 		end
 		goals[#goals + 1] = g
 	end

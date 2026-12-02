@@ -1025,6 +1025,31 @@ fn straying_more_than_25_yards_from_the_path_asks_again_at_most_every_2_seconds_
 	heads(&out["after"], (60.0, -200.0), (60.0, -600.0), "along the new path");
 }
 
+// 0.4.4 perf: a walk whose path starts away from the player (the maps snapped the start elsewhere: in a building, on a
+// ledge) left them "off the path" where they stood, and the same search was asked again every 2 seconds for as long as
+// they stayed. Standing where the last ask started, nothing is asked again; a few yards' walk asks at once.
+#[test]
+fn standing_where_the_last_search_started_asks_nothing_again_however_far_off_its_path() {
+	let out = run(r#"
+		local r = {}
+		nav.place(60, -200)
+		target(0, -600)
+		N.Sample()
+		-- The answer starts 60 yd away from the player: off the path from the first sample.
+		fake.resolve(0, -200, 0, -400, 0, -600)
+		for _ = 1, 10 do stub.advance(1); aim() end
+		r.still = calls()
+		nav.place(70, -200)
+		aim()
+		r.moved = calls()
+		local job = fake.last()
+		r.from = { floor(job.from.x), floor(job.from.y) }
+		emit(r)"#);
+	assert_eq!(out["still"], 1, "ten seconds standing where it was asked from: no search again");
+	assert_eq!(out["moved"], 2, "10 yards on: asked again at once");
+	assert_eq!(out["from"], json!([70, -200]));
+}
+
 // 0.3.5: on a walk of more than 2,000 yd a stray asks again at most every 10 seconds (each ask searches the whole walk;
 // a mounted player cutting corners re-asked every 2 s, ~1 MB of garbage a second); a stray long after the last ask
 // still asks at once, and a shorter walk keeps the 2 seconds (above).
@@ -1060,6 +1085,76 @@ fn on_a_walk_of_more_than_2000_yards_a_stray_asks_again_at_most_every_10_seconds
 	assert_eq!(out["three"], 2, "3 s later on a 2,800 yd walk: not yet");
 	assert_eq!(out["eleven"], 3, "11 s after the last ask: asked again");
 	assert_eq!(out["from"], json!([120, -300]));
+}
+
+// The arrow's own walk, the player running straight away from its goal (#4873): each walk asked lands behind them,
+// so every 25 yd on they stray from it again. `go(seconds, dx, dy)` runs on in half-second steps, `dx, dy` yards a step,
+// answering each search at once with a walk from where it was asked to the goal; it returns the GetTime of each ask.
+const AWAY: &str = r#"
+Polestar.Set("nav.travel", false)
+local px, py = 0, 0
+local asks, answered = {}, {}
+local function settle()
+	local job = fake.last()
+	if job and not answered[job] then
+		answered[job] = true
+		asks[#asks + 1] = GetTime()
+		fake.resolve(job.from.x, job.from.y, 0, -600)
+	end
+end
+local function go(seconds, dx, dy)
+	for _ = 1, seconds * 2 do
+		stub.advance(0.5)
+		px, py = px + dx, py + dy
+		nav.place(px, py)
+		aim()
+		settle()
+	end
+end
+nav.place(0, 0)
+target(0, -600)
+N.Sample()
+settle()
+"#;
+
+// #4873: running straight away from the arrow's goal for a minute, a walk was asked every time the player was 25 yd
+// past the last one's start (every 4 s at 7 yd/s: 16 walks), each a longer search than the one before. Walking on away, the
+// wait between asks doubles from 2 s up to 10 s (the long walk's ASK_FAR_EVERY); the first stray still asks at 2 s.
+#[test]
+fn running_away_from_the_goal_the_walk_is_asked_again_less_and_less_often_up_to_every_10_seconds() {
+	let out = run(&format!(
+		r#"{AWAY}
+		go(60, 0, 3.5)
+		emit({{ asks = asks }})"#
+	));
+	let asks: Vec<f64> = out["asks"].as_array().unwrap().iter().map(num).collect();
+	let gaps: Vec<f64> = asks.windows(2).map(|w| w[1] - w[0]).collect();
+	assert!(asks.len() <= 9, "a minute running away: at most 9 walks asked, not one each 25 yd (asks at {asks:?})");
+	assert!(gaps[0] <= 4.0, "the first stray asks as before, as soon as it is 25 yd off (gaps {gaps:?})");
+	assert!(gaps[gaps.len() - 3..].iter().all(|&g| g >= 9.5), "running on away, the wait has grown to 10 s (gaps {gaps:?})");
+	assert!(gaps.iter().all(|&g| g <= 10.5), "never more than 10 s between asks while off the walk (gaps {gaps:?})");
+}
+
+// #4873: the longer waits are only for walking on away. Turning back toward the goal, off the last walk, asks again as
+// soon as a stray would have before: the arrow is not left on a walk from where the player turned.
+#[test]
+fn turning_back_toward_the_goal_after_running_away_asks_again_within_the_usual_2_seconds() {
+	let out = run(&format!(
+		r#"{AWAY}
+		-- Away until the waits have grown to 10 s, stopping just after an ask.
+		while #asks < 6 do go(0.5, 0, 3.5) end
+		local turned, before = GetTime(), #asks
+		-- Back toward the goal, 60 yd to the side of the walk just asked.
+		go(1, 30, 0)
+		local back
+		for _ = 1, 20 do
+			go(0.5, 0, -3.5)
+			if #asks > before then back = asks[before + 1] - turned break end
+		end
+		emit({{ waits = {{ asks[6] - asks[5], asks[5] - asks[4] }}, back = back }})"#
+	));
+	assert!(num(&out["waits"][0]) >= 8.0, "walking away the waits had grown ({out})");
+	assert!(num(&out["back"]) <= 3.0, "turned back, a walk is asked within the usual 2 s of straying, not 10 ({out})");
 }
 
 #[test]
@@ -1251,6 +1346,7 @@ fn a_guide_goal_after_a_reached_guide_goto_keeps_the_straight_arrow_from_the_mou
 		aim()
 		r.ahead = calls()
 		reached = true
+		nav.place(0, -400)                          -- at the mouth, where the goto was reached
 		nav.setWaypoint({ map = m, x = ix, y = iy, label = "Inside", stepIndex = 2, goalIndex = 2, kind = "collect", r = 5 })
 		r.inside = aim()
 		r.insideCalls = calls()
@@ -1260,7 +1356,7 @@ fn a_guide_goal_after_a_reached_guide_goto_keeps_the_straight_arrow_from_the_mou
 		emit(r)"#);
 	assert_eq!(out["mouth"], 1, "the goto is a goal like any other");
 	assert_eq!(out["ahead"], 2, "before the goto is reached, the goal after it is walked by the engine");
-	assert_eq!(out["inside"], json!(["travel", 450, 0, -450]), "once it is reached, the goal after it is straight");
+	assert_eq!(out["inside"], json!(["travel", 50, 0, -450]), "once it is reached, the goal after it is straight from there");
 	assert_eq!(out["insideCalls"], 2);
 	assert_eq!(out["afterTalk"], 3, "after a located goal that is no goto, the engine walks again");
 }
@@ -2856,6 +2952,32 @@ fn a_reached_way_in_keeps_the_straight_line_only_while_nothing_blocks_it_3488() 
 		emit(r)"#,
 	);
 	assert_eq!(out, json!({ "clear": true, "wall": false, "stays": false, "grind": true, "noFloor": true }));
+}
+
+// The Sapphires of Aku'Mai (Fitz's in-game check): the way in, a cave's mouth 80 yd from the target, had been reached,
+// and the player walked off 700 yd: the arrow stayed a straight line from wherever they stood, over the ground above
+// the cave. A reached way in counts only while the player is no farther from the target than it is, plus 100 yd.
+#[test]
+fn a_reached_way_in_no_longer_holds_the_straight_line_once_the_player_has_left_it() {
+	let out = run_many(
+		r#"
+		local m, tx, ty = nav.mapPoint(0, 0)          -- the target, in the cave
+		local _, dx, dy = nav.mapPoint(0, 80)         -- the cave's mouth, a guide goto, reached
+		local guide = { steps = {
+			{ goals = { { t = "goto", map = m, x = dx, y = dy } } },
+			{ goals = { { t = "collect", map = m, x = tx, y = ty } } },
+		} }
+		Polestar.Engine.GetGuide = function() return guide end
+		Polestar.Engine.GoalDone = function(s, g) return s == 1 and g == 1 end
+		local t = { map = m, x = tx, y = ty, stepIndex = 2, goalIndex = 1, kind = "collect" }
+		local r = {}
+		nav.place(0, 80); r.atMouth = N.walk.FollowsGoto(t)
+		nav.place(0, 30); r.inside = N.walk.FollowsGoto(t)
+		nav.place(0, 170); r.nearBy = N.walk.FollowsGoto(t)
+		nav.place(0, 700); r.left = N.walk.FollowsGoto(t)
+		emit(r)"#,
+	);
+	assert_eq!(out, json!({ "atMouth": true, "inside": true, "nearBy": true, "left": false }));
 }
 
 // A boat from Testshire Docks (-900, 0) to Farland Pier (c1: 400, 0); on Farland,

@@ -65,6 +65,25 @@ ns.UI.GuideFrame.Part(function(GF)
 		if E.SelectTab and not self.psActive then E.SelectTab(self.psIndex) end
 	end
 
+	-- The tab strip's tooltips (a tab's, its close, New tab) open above their
+	-- owner, and under it where the screen's top would cut them: the game
+	-- pushes a tooltip that does not fit above down over its owner (#4369).
+	local function tipFitsAbove(owner)
+		local top, screenTop = owner:GetTop(), UIParent:GetTop()
+		if not (top and screenTop and GameTooltip) then return true end
+		return top * owner:GetEffectiveScale() + GameTooltip:GetHeight() * GameTooltip:GetEffectiveScale()
+			<= screenTop * UIParent:GetEffectiveScale()
+	end
+	local function tipAbove(owner, title, lines)
+		W.Tooltip(owner, "ANCHOR_TOP", title, lines)
+		if not tipFitsAbove(owner) then W.Tooltip(owner, "ANCHOR_BOTTOM", title, lines) end
+	end
+	-- A W.IconButton's own tooltip (psTip, which W.SimpleTip opens above it), from its psOnEnter.
+	local function iconTipAbove(b)
+		if b.psTip and not tipFitsAbove(b) then W.Tooltip(b, "ANCHOR_BOTTOM", b.psTip, b.psTipLines) end
+	end
+	GF.TipAbove, GF.IconTipAbove = tipAbove, iconTipAbove
+
 	local function tabTip(self, anchor)
 		local lines = {}
 		if self.psMeta and self.psMeta ~= "" then lines[#lines + 1] = self.psMeta end
@@ -74,7 +93,11 @@ ns.UI.GuideFrame.Part(function(GF)
 		local total = t and (t.total or t.stepCount)
 		if t and t.done and total and total > 0 then lines[#lines + 1] = string.format(L["%d of %d steps done"], t.done, total) end
 		lines[#lines + 1] = { L["Right-click for tab options"], Theme.Accent() }
-		W.Tooltip(self, anchor or "ANCHOR_TOP", self.psTitle or "", lines)
+		if (anchor or "ANCHOR_TOP") == "ANCHOR_TOP" then
+			tipAbove(self, self.psTitle or "", lines)
+		else
+			W.Tooltip(self, anchor, self.psTitle or "", lines)
+		end
 		GF.HoverIn()
 	end
 	GF.TabMenu, GF.TabClick, GF.TabTip = tabMenu, tabClick, tabTip
@@ -153,7 +176,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		b.Close.psTabClose = true
 		Theme.KitIconButton(b.Close)
 		b.Close:SetAlpha(closeRest())
-		b.Close.psOnEnter = function(c) c:SetAlpha(1) end
+		b.Close.psOnEnter = function(c) c:SetAlpha(1); iconTipAbove(c) end
 		b.Close.psOnLeave = function(c) if not c:GetParent():IsMouseOver() then c:SetAlpha(closeRest()) end end
 		-- Its parts for a skin's hooks.guideTab (Skin API 2), made once.
 		b.psParts = { selected = b.Selected, bar = b.Bar, label = b.Label, range = b.Range, icon = b.Icon, close = b.Close }
@@ -170,9 +193,14 @@ ns.UI.GuideFrame.Part(function(GF)
 		return b
 	end
 
-	-- A tab's glyph: its guide's category glyph, as the picker draws it.
+	-- A tab's glyph (chrome, the house style): a planned guide's own (UI.GuideGlyph, where the addon has it), a
+	-- profession guide's (UI.ProfessionGlyph; a paired guide's carries the second profession as a corner badge),
+	-- else its guide's category glyph, as the picker draws it.
 	local function tabIcon(t, guide)
-		return UI.CategoryIcon(guide or (ns.Guides and ns.Guides.Get and ns.Guides.Get(t.guideId)) or t.category, true)
+		local own = UI.GuideGlyph and UI.GuideGlyph(t.guideId)
+		if own then return own end
+		guide = guide or (ns.Guides and ns.Guides.Get and ns.Guides.Get(t.guideId)) or nil
+		return UI.ProfessionGlyph(guide) or UI.CategoryIcon(guide or t.category, true)
 	end
 
 	-- A tab's facts on its button `b`, from the tab `t` (Engine.GetTabs):
@@ -185,9 +213,15 @@ ns.UI.GuideFrame.Part(function(GF)
 		local guide = G and G.Get and G.Get(t.guideId) or (t.minLevel and t) or nil
 		b.psMeta = guide and UI.GuideMeta(guide) or nil
 		b.psExperimental = G and G.IsExperimental and G.IsExperimental(guide) or nil
-		local lv = guide and UI.GuideLevels(guide)
+		local lv = guide and UI.GuideRange(guide)
 		b.psRange = lv and ("(" .. lv .. ")") or nil
 		b.psIcon = tabIcon(t, guide)
+	end
+
+	-- A tab's glyph (texture t of tab b), in the accent on the active tab.
+	function GF.PaintTabIcon(t, b, active)
+		t:SetTexture(Theme.Media(b.psIcon))
+		W.Color(t, active and "accent" or "textMuted")
 	end
 
 	-- The underline style's strip (guideWindow.tabStyle "underline"); the
@@ -225,10 +259,9 @@ ns.UI.GuideFrame.Part(function(GF)
 			b.psTitleW = floor(b.Label:GetStringWidth() + 1)
 			b:SetHeight(tabH)
 			b.Range:SetText(b.psRange or "")
-			b.Icon:SetTexture(Theme.Media(b.psIcon))
 			W.Color(b.Label, b.psActive and "text" or "textMuted")
 			W.Color(b.Range, b.psActive and "textDim" or "textMuted")
-			W.Color(b.Icon, b.psActive and "accent" or "textMuted")
+			GF.PaintTabIcon(b.Icon, b, b.psActive)
 			b.Selected:SetShown(b.psActive and not GF.Transparent())
 			b.Bar:SetShown(b.psActive)
 			GF.PaintTab(b)
@@ -268,7 +301,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		local items, G = {}, ns.Guides
 		for i, t in ipairs(tabs or {}) do
 			local guide = G and G.Get and G.Get(t.guideId) or (t.minLevel and t) or nil
-			local lv = guide and UI.GuideLevels(guide)
+			local lv = guide and UI.GuideRange(guide)
 			local text = (t.title or t.guideId) .. (lv and ("  |c" .. Theme.Hex("textMuted") .. "(" .. lv .. ")|r") or "")
 			items[#items + 1] = { text = text, icon = tabIcon(t, guide), checked = i == active,
 				onClick = function() if E.SelectTab and i ~= active then E.SelectTab(i) end end }

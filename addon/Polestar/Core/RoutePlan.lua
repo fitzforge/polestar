@@ -358,6 +358,64 @@ function Plan.Unneeded()
 	return out
 end
 
+-- Whether guide g has an accept of quest q for this character: the title
+-- the accept gives q (false when it gives none), else nil.
+local function acceptIn(g, q, player)
+	local G = ns.Guides
+	for _, step in ipairs(g and g.steps or {}) do
+		if G.Matches(step.only, player) then
+			for _, goal in ipairs(step.goals or {}) do
+				if goal.t == "accept" and goal.quest == q and G.Matches(goal.only, player) then return goal.title or false end
+			end
+		end
+	end
+	return nil
+end
+
+-- The guide of the active tab's route that takes quest q (the Engine's
+-- "Not for you" line, #4158): the active guide when it has an accept of q,
+-- else the nearest guide before it on the route that does, else the first
+-- one after it. Looked up when asked, once per quest until Plan.Invalidate.
+-- -> its id, its title (its id when it has none) and the title its accept
+-- gives q (nil when it gives none), or nil (no guide of the route takes q,
+-- or no guide open).
+function Plan.TakenIn(q)
+	local E, G = ns.Engine, ns.Guides
+	local active = E and E.GetGuide and E.GetGuide()
+	if not (active and q) then return nil end
+	local plan = planOf(active)
+	plan.taken = plan.taken or {}
+	local hit = plan.taken[q]
+	if hit == nil then
+		hit = false
+		local here = plan.chapter or 0
+		local order = {}
+		for id, ch in pairs(plan.seen) do
+			if id ~= active.id then order[#order + 1] = { id = id, ch = ch } end
+		end
+		-- Before the active guide nearest first, then after it in route order.
+		table.sort(order, function(a, b)
+			local ab, bb = a.ch < here, b.ch < here
+			if ab ~= bb then return ab end
+			if ab then return a.ch > b.ch end
+			return a.ch < b.ch
+		end)
+		table.insert(order, 1, { id = active.id })
+		local player = ns.Compat.GetPlayerInfo() or {}
+		for _, o in ipairs(order) do
+			local g = o.id == active.id and active or G.Get(o.id)
+			local title = g and acceptIn(g, q, player)
+			if title ~= nil then
+				hit = { guide = o.id, title = g.title or o.id, quest = title or nil }
+				break
+			end
+		end
+		plan.taken[q] = hit
+	end
+	if not hit then return nil end
+	return hit.guide, hit.title, hit.quest
+end
+
 -- Whether an accept on the active tab's route, at its live step or after it,
 -- needs quest q first (the accept's `pre` or `preAny`).
 function Plan.OpensAhead(q)
@@ -734,7 +792,7 @@ function Plan.OffRoute(id)
 	return out
 end
 
-for _, event in ipairs({ "GUIDES_REGISTERED", "PACKS_CHANGED", "GUIDE_CHANGED", "ROUTE_CHOSEN", "CODEX_LOADED", "DUNGEON_ANSWERED" }) do
+for _, event in ipairs({ "GUIDES_REGISTERED", "PACKS_CHANGED", "ROUTE_CHOSEN", "CODEX_LOADED", "DUNGEON_ANSWERED" }) do
 	ns.On(event, Plan.Invalidate)
 end
 -- TABS_CHANGED comes after every step update of a tab (each goal ticked: a
@@ -752,6 +810,23 @@ ns.On("TABS_CHANGED", function(list)
 		if now[i] ~= tabGuides[i] then same = false; break end
 	end
 	tabGuides = now
+	if same then others = nil else Plan.Invalidate() end
+end)
+-- GUIDE_CHANGED: another tab came to the front, or a tab took another guide.
+-- A switch between the same open guides changes only which route is the
+-- active one (elsewhere); the routes and chain quests stay, as for
+-- TABS_CHANGED above. Rebuilding them on every switch walked every guide
+-- of each open tab's chain again: 17-24 ms of each tab switch.
+ns.On("GUIDE_CHANGED", function()
+	local E, G = ns.Engine, ns.Guides
+	local open = E and E.TabIds and E.TabIds() or {}
+	local n = 0
+	for _ in pairs(open) do n = n + 1 end
+	local same = n == #tabGuides
+	for i = 1, #tabGuides do
+		local g = tabGuides[i]
+		if not (g and open[g.id] and G.Get(g.id) == g) then same = false; break end
+	end
 	if same then others = nil else Plan.Invalidate() end
 end)
 -- "Dungeons in my route" (behavior.dungeons; a profile switch changes every setting).
