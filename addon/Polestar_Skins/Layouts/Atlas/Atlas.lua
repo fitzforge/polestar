@@ -3546,3 +3546,53 @@ if not ok and tostring(message):find("is a skin's", 1, true) then
 	ok, message = Theme.RegisterLayout("atlas", spec(hooksOf(false)))
 end
 check("layout atlas", ok, message)
+
+-- Atlas settings (QS.RegisterPanel, on a Polestar that has it): the settings
+-- only Atlas draws, and the step card's air it sets, in a dialog from Quick
+-- settings and the guide menu while Atlas is the layout in use. They
+-- stay in the settings window too. A row whose setting this Polestar lacks
+-- (Cards, before it has it) is left out. In a function of its own, so its
+-- locals stay out of the main chunk's (syntax.rs: 190 at most).
+;(function()
+	local QS = P and P.UI and P.UI.QuickSettings
+	if QS and QS.RegisterPanel then
+		local function px(v) return tostring(math.floor((tonumber(v) or 0) + 0.5)) .. " px" end
+		QS.RegisterPanel("atlas", {
+			label = tr("Atlas settings"),
+			icon = "palette",
+			page = "guidewindow",
+			shown = function() return Theme.LayoutId and Theme.LayoutId() == "atlas" end,
+			-- One entry a setting, under its section's header; a new Atlas setting is a row here.
+			rows = {
+				{ kind = "header", label = tr("Journey") },
+				{ kind = "dropdown", key = "guideWindow.journeyStyle", label = tr("Journey style"),
+					help = tr("Where the travel route shows while you travel: under the step, in a card under the window, folded to the leg you are on, as nodes on the timeline, or as chips in the window's foot."),
+					choices = {
+						{ value = "inside", label = tr("Under the step") },
+						{ value = "joined", label = tr("Under the window") },
+						{ value = "folded", label = tr("Under the window, folded") },
+						{ value = "rail", label = tr("On the timeline") },
+						{ value = "foot", label = tr("In the foot") },
+					} },
+				{ kind = "header", label = tr("Cards") },
+				{ kind = "dropdown", key = "guideWindow.cardsPlace", label = tr("Place"),
+					help = tr("Where the cards stand: above the guide window or below it."),
+					choices = {
+						{ value = "above", label = tr("Above the window") },
+						{ value = "below", label = tr("Below the window") },
+					} },
+				{ kind = "header", label = tr("Step card spacing") },
+				{ kind = "slider", key = "guideWindow.stepSpace", label = tr("Above the title"), min = 0, max = 30, step = 1, format = px,
+					help = tr("Out of compact mode: the room over the step's title.") },
+				{ kind = "slider", key = "guideWindow.titleSpace", label = tr("Under the title"), min = 0, max = 20, step = 1, format = px,
+					help = tr("Out of compact mode: the room between the title and the line under it.") },
+				{ kind = "slider", key = "guideWindow.tipSpace", label = tr("Above the tip"), min = 0, max = 20, step = 1, format = px,
+					help = tr("Out of compact mode: the room over the step's tip.") },
+				{ kind = "slider", key = "guideWindow.tipPadding", label = tr("Tip padding"), min = 0, max = 16, step = 1, format = px,
+					help = tr("Out of compact mode: the room round the tip's text.") },
+				{ kind = "slider", key = "guideWindow.xpRowHeight", label = tr("XP row height"), min = 16, max = 40, step = 1, format = px,
+					help = tr("Out of compact mode: the XP row's height.") },
+			},
+		})
+	end
+end)()
