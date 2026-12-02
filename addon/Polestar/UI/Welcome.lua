@@ -87,7 +87,8 @@
 -- Per account: PolestarDB.welcomeSeen, the account has had its Install. The
 -- settings are the account's (the profile in use), so a later character
 -- shown it at login gets the welcome, the choices that are its own (the
--- stat weights, kept per class) and the last page. The page set is fixed
+-- stat weights, kept per class) and the last page, unless the player turns
+-- off Install for later characters. The page set is fixed
 -- when a showing starts. Any close (Skip install, Finish, Start guide,
 -- Browse guides, the ✕, Escape) sets both flags. The beta notice's old flag
 -- (betaNoticeSeen) is dropped.
@@ -130,6 +131,7 @@ local atan2 = math.atan2 or math.atan
 
 local WEL = {}
 UI.Welcome = WEL
+ns.RegisterDefaults("ui", { installForAlts = true })
 
 local SEEN = 1 -- Install's version (the welcome's, kept so no one who saw it gets it again); a later one raises it
 local WIDTH = 600
@@ -3450,7 +3452,7 @@ end)
 ns.OnLogin(function()
 	local db = ns.DB()
 	db.betaNoticeSeen = nil -- the beta notice's flag; Install has its own
-	if seen() then return end
+	if seen() or (accountSeen() and not ns.Get("ui.installForAlts")) then return end
 	pending = "login"
 	if C_Timer and C_Timer.After then ns.After(DELAY, try) else try() end
 end)

@@ -565,6 +565,7 @@
 	"ui.headingFont",
 	"ui.headingSize",
 	"ui.heightMode",
+	"ui.installForAlts",
 	"ui.instance",
 	"ui.launcher",
 	"ui.launcherAlpha",
