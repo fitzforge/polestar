@@ -1076,6 +1076,9 @@ L["South %s"] = "%s, sul"
 L["Southwest %s"] = "%s, sudoeste"
 L["West %s"] = "%s, oeste"
 L["Northwest %s"] = "%s, noroeste"
+L["%s: %s %d/%d"] = "%s: %s %d/%d"
+L["%s drops it"] = "%s deixa cair"
+L["Your %s guide asks for it: what you loot counts there."] = "Seu guia de %s pede isto: o que você saquear conta lá."
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "Escolha uma recompensa para concluir a entrega."
@@ -3612,6 +3615,8 @@ L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one,
 -- L["Also a dungeon's quest, or the first quest of its chain, when you walk by its giver: for a dungeon up to 10 levels ahead, while your quest log has 5 free slots. Taken now, it is in your log when you get there."] = ""
 -- L["Hide the pins with the guide"] = ""
 -- L["When the guide window is hidden, hide the guide's pins and route lines on the world map and the minimap too."] = ""
+L["Items for your other guides"] = "Itens para seus outros guias"
+L["Also an item another open guide tab asks for on its current step (a Cooking guide's meat, a quest's item), when creatures near you drop it. What you loot counts there."] = "Também um item que outra aba de guia aberta pede na etapa atual (a carne de um guia de Culinária, o item de uma missão), quando criaturas perto de você o deixam cair. O que você saquear conta lá."
 
 -- Rares/Rares.lua
 L["Raid warning"] = "Aviso do raide"
