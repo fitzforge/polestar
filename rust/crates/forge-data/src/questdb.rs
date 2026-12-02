@@ -257,13 +257,7 @@ fn placed_creature(npcs: &V, id: f64) -> bool {
 /// best chance first, ties by id.
 fn top_sources(drops: &V, cap: usize, keep: impl Fn(f64) -> bool, placed: impl Fn(f64) -> bool) -> Vec<(f64, f64)> {
 	let mut out: Vec<(f64, f64, bool)> = if drops.is_object() {
-		drops
-			.entries()
-			.into_iter()
-			.map(|(k, c)| (forge_guide::js::str_to_num(&k), round_chance(c.num())))
-			.filter(|(id, _)| id.is_finite() && keep(*id))
-			.map(|(id, c)| (id, c, placed(id)))
-			.collect()
+		drops.entries().into_iter().map(|(k, c)| (forge_guide::js::str_to_num(&k), round_chance(c.num()))).filter(|(id, _)| id.is_finite() && keep(*id)).map(|(id, c)| (id, c, placed(id))).collect()
 	} else {
 		Vec::new()
 	};
