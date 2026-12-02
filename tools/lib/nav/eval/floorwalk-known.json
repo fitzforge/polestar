@@ -1,0 +1,170 @@
+{
+	"note": [
+		"The floor while walking each walk route of pathing.json may not get worse than this (nav-e2e.rs floorwalk; written by floorwalk.js --write-known): right, wrong as floorwalk.js counts them; arrived; line false where the engine finds no line."
+	],
+	"routes": {
+		"dreadmaul-kromgrul-3996": {
+			"right": 61,
+			"wrong": 48,
+			"arrived": true
+		},
+		"b-goldshire-dughan-crowe": {
+			"right": 61,
+			"wrong": 0,
+			"arrived": true
+		},
+		"b-goldshire-crowe-dughan": {
+			"right": 39,
+			"wrong": 22,
+			"arrived": true
+		},
+		"b-goldshire-dughan-zaldimar": {
+			"right": 46,
+			"wrong": 4,
+			"arrived": true
+		},
+		"b-crossroads-boorand-devrak": {
+			"right": 38,
+			"wrong": 0,
+			"arrived": true
+		},
+		"b-bootybay-gringer-skindle": {
+			"right": 9,
+			"wrong": 33,
+			"arrived": false
+		},
+		"b-bootybay-skindle-gringer": {
+			"right": 35,
+			"wrong": 19,
+			"arrived": false
+		},
+		"b-feathermoon-shyria-ginro": {
+			"right": 58,
+			"wrong": 8,
+			"arrived": false
+		},
+		"b-feathermoon-ginro-shyria": {
+			"right": 36,
+			"wrong": 11,
+			"arrived": true
+		},
+		"b-uc-norman-zinge": {
+			"right": 278,
+			"wrong": 0,
+			"arrived": true
+		},
+		"b-uc-zinge-norman": {
+			"right": 200,
+			"wrong": 78,
+			"arrived": false
+		},
+		"b-northshire-willem-khelden": {
+			"right": 46,
+			"wrong": 40,
+			"arrived": false
+		},
+		"b-northshire-khelden-willem": {
+			"right": 44,
+			"wrong": 43,
+			"arrived": true
+		},
+		"b-sw-dungar-bolvar": {
+			"right": 352,
+			"wrong": 0,
+			"arrived": true
+		},
+		"b-if-gryth-magni": {
+			"right": 96,
+			"wrong": 0,
+			"arrived": true
+		},
+		"b-org-gryshka-frezza": {
+			"right": 353,
+			"wrong": 0,
+			"arrived": true
+		},
+		"b-brill-renee-zapetta": {
+			"right": 217,
+			"wrong": 0,
+			"arrived": true
+		},
+		"b-ratchet-bragok-gazlowe": {
+			"right": 46,
+			"wrong": 7,
+			"arrived": false
+		},
+		"b-ratchet-gazlowe-bragok": {
+			"right": 43,
+			"wrong": 7,
+			"arrived": true
+		},
+		"oldtown-flightmaster-1238": {
+			"right": 225,
+			"wrong": 0,
+			"arrived": true
+		},
+		"org-rilli-2143": {
+			"right": 389,
+			"wrong": 0,
+			"arrived": true
+		},
+		"uc-apothecarium-fm-2244": {
+			"right": 144,
+			"wrong": 57,
+			"arrived": false
+		},
+		"dalaran-paige-3560": {
+			"right": 0,
+			"wrong": 0,
+			"arrived": true
+		},
+		"dalaran-paige-ground-3560": {
+			"line": false
+		},
+		"if-forge-gretta-4133": {
+			"right": 13,
+			"wrong": 0,
+			"arrived": true
+		},
+		"if-cooking-3142": {
+			"right": 174,
+			"wrong": 13,
+			"arrived": false
+		},
+		"if-thomfilch-4094": {
+			"right": 229,
+			"wrong": 33,
+			"arrived": true
+		},
+		"barrowdens-out-1919": {
+			"right": 331,
+			"wrong": 0,
+			"arrived": true
+		},
+		"bandarion-upstairs-874": {
+			"right": 41,
+			"wrong": 25,
+			"arrived": false
+		},
+		"darnassus-mathrengyl-1338": {
+			"right": 0,
+			"wrong": 43,
+			"arrived": false
+		},
+		"uc-zinge-4721": {
+			"right": 143,
+			"wrong": 0,
+			"arrived": true
+		},
+		"feathermoon-ginro-4400": {
+			"right": 0,
+			"wrong": 0,
+			"arrived": false
+		},
+		"goldshire-crowe-2856": {
+			"right": 65,
+			"wrong": 0,
+			"arrived": true
+		}
+	}
+}

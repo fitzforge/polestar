@@ -10,7 +10,7 @@ return {
 	-- {skill:186} Mining
 	["Learn {skill:186}"] = "学习{skill:186}",
 	-- {zone:2521} Zephras Isle
-	["No level needed; a {zone:2521} book teaches it too."] = "",
+	["No level needed; a {zone:2521} book teaches it too."] = "无角色等级要求。也可用{zone:2521}的书学习。",
 
 	-- Step 2: Buy a Mining Pick
 	-- {item:2901} Mining Pick
@@ -45,7 +45,7 @@ return {
 	-- Step 8: Train Journeyman Mining
 	-- {skill:186} Mining
 	["Train Journeyman {skill:186}"] = "",
-	["Needs skill 50; starting-area trainers stop at 75."] = "",
+	["Needs skill 50; starting-area trainers stop at 75."] = "需要技能达到 50。新手区的训练师只教到 75。",
 
 	-- Step 9: Learn Smelt Tin
 	-- {spell:3304} Smelt Tin
