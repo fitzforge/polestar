@@ -4491,6 +4491,7 @@ do
 					title = "{quest:516}",
 					note = "The Ravenclaw undead haunt the ruins of {quest:516}, east of the road in the south-east of the forest; a {npc:1973} drops the {item:271343} that leads to the {object:645153}.\nAn elite spirit (20) often stands beside the {object:645153}: pull the Ravenclaws away from the stone before you fight them.",
 					goals = {
+						{ t = "collect", item = 271343, itemName = "Note Scrap", map = 1421, x = 59.66, y = 69.88, z = 130.7, f = "e", spotsPacked = "59.5,71.1,131.8,38,8;57.6,70.7,117.7,48,11;60.5,73.2,132,24,2,,20", lvl = 21, from = "Ravenclaw Guardian", fromKind = "npc", fromAlso = "Ravenclaw Drudger", fromId = 1973, fromAlsoId = 1974, fromNpcs = { { npc = 1973, npcName = "Ravenclaw Guardian" }, { npc = 1974, npcName = "Ravenclaw Drudger" } } },
 						{ t = "accept", quest = 95884, title = "The Offering Stone", item = 271343, itemName = "Note Scrap", minLevel = 20, qlvl = 23, note = "{item:271343}, from a {npc:1973}" },
 						{ t = "turnin", quest = 95884, title = "The Offering Stone", object = 645153, objName = "Offering Stone", map = 1421, x = 58.1, y = 69.8, z = 113.5, f = "e" },
 						{ t = "accept", quest = 95883, title = "The Tortured Soul", object = 645153, objName = "Offering Stone", minLevel = 20, qlvl = 23, pre = { 95884 }, preTitles = { [95884] = "The Offering Stone" }, map = 1421, x = 57.96, y = 69.78, z = 113.5, note = "the {object:645153} offers {quest:95883} once the {item:271343} is in; below ground" },
@@ -11442,6 +11443,7 @@ do
 					goals = {
 						{ t = "collect", item = 8623, itemName = "OOX-17/TN Distress Beacon", map = 1446, x = 49.76, y = 69.2, z = 9.6, f = "e", spotsPacked = "49.8,69.2,9.6,40,1,,49;50.7,90.8,,40,2;54.1,93,,40,2;54.5,95.1,,40,2;53.1,95.9,,40,2;55.6,92.3,,40,2;30.4,77.7,12.9,40,1,,49;44.8,27.9,,40,1,,43;48.7,27.8,,40,1,,43;50,30.6,,40,1,,43;56.7,32.4,,40,1,,43;56.5,25.4,,40,1,,43;52.2,94.4,,40,2,1", spread = true, lvl = 45, optional = true, note = "{item:8623}, a rare drop", fromNpcs = { { npc = 9397, npcName = "Living Storm" }, { npc = 7803, npcName = "Scorpid Duneburrower" }, { npc = 7899, npcName = "Treasure Hunting Pirate" }, { npc = 7902, npcName = "Treasure Hunting Buccaneer" }, { npc = 9396, npcName = "Ground Pounder" } } },
 						{ t = "collect", quest = 2605, title = "The Thirsty Goblin", item = 8428, itemName = "Laden Dew Gland", count = 1, oi = 1, map = 1446, x = 29.2, y = 66.1, z = 9, f = "e", spotsPacked = "29.2,66.1,9,81,3;28.57,64.02,9.8,30,1;30.7,67.3,11.8,15,1;27.9,68.5,11.7,37,3;30.8,64.5,18.2,33,3,1", lvl = 48, from = "Thistleshrub Dew Collector", fromKind = "npc", fromId = 5481, fromNpcs = { { npc = 5481, npcName = "Thistleshrub Dew Collector" } } },
+						{ t = "accept", quest = 351, title = "Find OOX-17/TN!", item = 8623, itemName = "OOX-17/TN Distress Beacon", minLevel = 43, qlvl = 48, optional = true },
 					},
 				},
 				{
@@ -11521,8 +11523,8 @@ do
 				{
 					title = "OOX-17/TN",
 					note = "Only with the distress beacon: OOX-17/TN sits south-east of Scrimshank's hive. Escort it north to {area:977}; its reward waits with Oglethorpe in {area:35}.\nCareful: The escort has two ambushes. Three level 47 scorpids attack near the start. Near the end, by the beach, three Wastewander humans attack: one mage and two assassins, around level 44.",
+					when = { { k = "onquest", q = { 351 } } },
 					goals = {
-						{ t = "accept", quest = 351, title = "Find OOX-17/TN!", item = 8623, itemName = "OOX-17/TN Distress Beacon", minLevel = 43, qlvl = 48, optional = true },
 						{ t = "turnin", quest = 351, title = "Find OOX-17/TN!", npc = 7784, npcName = "Homing Robot OOX-17/TN", map = 1446, x = 60.16, y = 64.66, z = 44.6, optional = true },
 						{ t = "accept", quest = 648, title = "Rescue OOX-17/TN!", npc = 7784, npcName = "Homing Robot OOX-17/TN", minLevel = 43, qlvl = 48, pre = { 351 }, preTitles = { [351] = "Find OOX-17/TN!" }, map = 1446, x = 60.16, y = 64.66, z = 44.6, optional = true, escort = true },
 						{ t = "complete", quest = 648, title = "Rescue OOX-17/TN!", optional = true, escort = true, objs = { { text = "Escort OOX-17/TN to Steamwheedle Port", count = 1 } }, carriedTo = "forever/horde/40-50/06-azshara" },
@@ -11647,6 +11649,7 @@ do
 					goals = {
 						{ t = "collect", item = 11818, itemName = "Grimesilt Outhouse Key", map = 1427, x = 39.14, y = 37.86, z = 182.4, f = "e", spotsPacked = "38.3,36.9,182.8,74,4;44.1,38.6,241,48,6;49.2,41.3,242.4,50,3;58,41.9,194.3,40,2;68.9,34.1,244.4,40,10,,45;46.4,26.5,212.1,40,3;35.1,44.5,185.6,47,4;33,54,240.1,40,4;35.9,60.5,241.8,40,3;42.7,62.8,242.1,40,2;43.7,51.9,243,40,3;52.1,58,242,60,5;39.8,44.5,182.5,40,4,1;42.9,31.6,208.7,60,11,1;39.8,51.4,176.5,54,12,1;42.3,23.7,180.9,40,2,1;46.3,49.2,169.4,40,1,1,46;41.7,56.2,146.3,40,1,1,46", spread = true, lvl = 48, optional = true, note = "{item:11818}, a rare drop", fromNpcs = { { npc = 5844, npcName = "Dark Iron Slaver" }, { npc = 5840, npcName = "Dark Iron Steamsmith" }, { npc = 5846, npcName = "Dark Iron Taskmaster" }, { npc = 8566, npcName = "Dark Iron Lookout" }, { npc = 15692, npcName = "Dark Iron Kidnapper" } } },
 						{ t = "collect", quest = 3442, title = "The Flawless Flame", item = 10509, itemName = "Heart of Flame", count = 4, oi = 1, map = 1427, x = 40.69, y = 36.73, z = 248.8, f = "e", spotsPacked = "41.6,37.7,239.6,47,2;50.6,38,245.5,47,1;52.6,47.8,176.9,47,3;54.3,54.4,190.9,48,3;51.81,63.62,239,29,1,,49;46.2,61.8,239.5,47,1;40.2,57.09,144.5,26,2,,49;47.7,49.6,169.8,57,3;56.9,44.4,189.6,64,6;57.7,76.4,272.8,47,3;30.5,75.9,242.2,47,2,,49;28.12,63.74,264.1,22,1,,49;25.56,54,251,33,1;32.14,43.79,237.9,37,1,,49;37,40.6,240.4,47,2,1;35.6,76,246.8,47,2,1", spread = true, lvl = 48, fromNpcs = { { npc = 5850, npcName = "Blazing Elemental" }, { npc = 5855, npcName = "Magma Elemental" }, { npc = 5852, npcName = "Inferno Elemental" } } },
+						{ t = "accept", quest = 4451, title = "The Key to Freedom", item = 11818, itemName = "Grimesilt Outhouse Key", minLevel = 43, qlvl = 47, optional = true },
 						{ t = "collect", quest = 3442, title = "The Flawless Flame", item = 10511, itemName = "Golem Oil", count = 4, oi = 2, map = 1427, x = 42.49, y = 38.61, z = 239.6, f = "e", spotsPacked = "44.6,40.3,200.6,70,7;37.3,42.3,240.4,64,5;38.3,48,239.9,44,1;33.8,48.6,242.7,67,3;32.5,45.9,240.8,44,1;24.3,53.9,251,44,1,,48;30.3,62.1,242.2,44,2,,48;36.4,61.1,242.3,44,3;44.2,63,248.8,58,3;52.1,52.6,193.4,57,4,,48;56.4,54.5,243.9,44,1,,48;55.29,43.54,195.5,31,1,,48;63.1,61.4,243.3,60,5,,47;57.3,76.2,272.5,44,2,,48;31.47,73.66,240.1,42,1,,48;69,32.8,245.1,44,2,,47;50.7,38.4,245.5,44,2,1;40.8,55.9,144.5,44,2,1;45.9,55.7,166.9,44,1,1;51.7,59.3,241.8,44,1,1;35.6,76,246.8,44,2,1,48", spread = true, lvl = 49, fromNpcs = { { npc = 5855, npcName = "Magma Elemental" }, { npc = 5853, npcName = "Tempered War Golem" }, { npc = 5854, npcName = "Heavy War Golem" } } },
 						{ t = "kill", quest = 7724, title = "Fiery Menace!", target = "Searing Lava Spider", npc = 5858, count = 20, oi = 1, map = 1427, x = 38.01, y = 33.34, z = 273.4, f = "e", spotsPacked = "37.13,34.78,,24;31.6,40.3,243.6,40,2,,49;28.5,44,243.3,40,3,,49;27.1,50,242.6,40,3,,49;28.9,55.9,241.3,40,2,,49;30.2,61.9,251.2,40,2,,49;30.9,69.4,242,40,2,,49;27,68,269.6,40,2,,49;24,76.1,292.2,55,4,,49;29,76.9,256.1,40,2,,49;42.59,67.96,258.4,36,1,,49;27.1,37.3,263.6,40,1,,49", spread = true },
 						{ t = "kill", quest = 7727, title = "Incendosaurs? Whateverosaur is More Like It", target = "Incendosaur", npc = 9318, count = 20, oi = 1, map = 1427, x = 43.38, y = 28.26, z = 137, f = "e", spotsPacked = "45.4,23.2,136.1,88,5;49.5,25.3,151.4,30,3;50.8,31.9,166.3,41,3;50.8,38.2,168.1,24,2", lvl = 49, note = "Below ground" },
@@ -11697,9 +11700,9 @@ do
 				{
 					title = "{quest:4451}",
 					note = "Only with the {item:11818}: back east to the {object:173265} at the dig site.",
+					when = { { k = "onquest", q = { 4451 } } },
 					goals = {
-						{ t = "accept", quest = 4451, title = "The Key to Freedom", item = 11818, itemName = "Grimesilt Outhouse Key", minLevel = 43, qlvl = 47, optional = true },
-						{ t = "turnin", quest = 4451, title = "The Key to Freedom", object = 173265, objName = "Wooden Outhouse", map = 1427, x = 65.29, y = 62.24, z = 265.8, spotsPacked = "65.5,62.2,265.8,15,4", optional = true },
+						{ t = "turnin", quest = 4451, title = "The Key to Freedom", object = 173265, objName = "Wooden Outhouse", map = 1427, x = 65.29, y = 62.24, z = 265.8, spotsPacked = "65.5,62.2,265.8,15,4" },
 					},
 				},
 				{
@@ -11815,6 +11818,7 @@ do
 						{ t = "kill", quest = 7815, title = "Snapjaws, Mon!", target = "Saltwater Snapjaw", npc = 2505, count = 15, oi = 1, map = 1425, x = 76.17, y = 83.97, z = 10.3, f = "e", spotsPacked = "76.8,85.2,-18.7,40,2;80.6,77.3,-8.9,40,1;80.7,69.4,-6.7,40,1;79.8,65.8,-8.8,40,1;77.5,64.9,13.2,55,5;77.8,69.3,12.3,48,5;75.1,70.1,11.3,50,4;78.7,60.8,11,59,5;81.6,60.5,-4.4,52,3;84.3,58.2,-4.7,40,3;85.1,63.3,-4.7,53,4;82.1,52.4,8,61,6;84.9,45.4,-23.1,40,1;82.5,39,-9.6,46,3;80.2,73.5,-7,40,3,1;80,58,12.1,40,1,1;82.2,55,7.5,50,3,1;85.1,55,-19.1,40,1,1;82.8,48.2,-16,58,4,1;82.4,43.1,-4.1,61,6,1;85.3,41.9,-13.3,40,1,1", spread = true, lvl = 50 },
 						{ t = "collect", quest = 580, title = "Whiskey Slim's Lost Grog", item = 3900, itemName = "Pupellyverbos Port", count = 12, oi = 1, map = 1425, x = 75.94, y = 83.14, z = 11.2, f = "e", spotsPacked = "76.5,82.7,11.2,40,3;78.8,80.8,9.7,50,4;77.14,74.91,6.9,67,6;77.37,70.15,11.5,15,1;79,70,9.9,41,4;75.55,70.24,11,15,1;75.77,64.33,13,15,1;77.7,62.64,11.7,15,1;79.5,59.5,8.8,69,6;77.96,58.36,11.2,15,1;81.5,54.9,8.5,63,4;81.57,50.09,14.9,30,3;75.4,86.7,9.3,48,3;73.5,94.4,3,40,2;73.6,91.6,9.6,40,2,1", spread = true, note = "{object:2068}, on the beaches", from = "Pupellyverbos Port", fromKind = "object", fromId = 2068, carriedTo = "forever/horde/40-50/06-azshara" },
 						{ t = "collect", item = 8704, itemName = "OOX-09/HL Distress Beacon", map = 1425, x = 69.33, y = 62.4, f = "e", spotsPacked = "30.25,47.95,116.4,0,,,49;32.42,56.9,120.5,0;58.76,51.05,,0,,,46;69.33,62.4,,0,,,47", lvl = 43, optional = true, note = "{item:8704}, a rare drop", fromNpcs = { { npc = 7809, npcName = "Vilebranch Ambusher" }, { npc = 8214, npcName = "Jalinde Summerdrake" }, { npc = 8219, npcName = "Zul'arek Hatefowler" }, { npc = 7808, npcName = "Marauding Owlbeast" } } },
+						{ t = "accept", quest = 485, title = "Find OOX-09/HL!", item = 8704, itemName = "OOX-09/HL Distress Beacon", minLevel = 43, qlvl = 48, optional = true },
 					},
 				},
 				{
@@ -11888,8 +11892,8 @@ do
 				{
 					title = "OOX-09/HL",
 					note = "Only with the distress beacon: the robot sits at the head of the river west of {area:351}. Escort it east to the shore beyond the {area:307}; its reward waits with Oglethorpe in {area:35}.\nCareful: Two ambushes spawn during the escort: first three wildkin owlbeasts, then three trolls. Before each, the robot halts and announces it senses danger. Oozes, stealthed wolves and a large turtle along the path can join fights, and they respawn even if cleared beforehand.",
+					when = { { k = "onquest", q = { 485 } } },
 					goals = {
-						{ t = "accept", quest = 485, title = "Find OOX-09/HL!", item = 8704, itemName = "OOX-09/HL Distress Beacon", minLevel = 43, qlvl = 48, optional = true },
 						{ t = "turnin", quest = 485, title = "Find OOX-09/HL!", npc = 7806, npcName = "Homing Robot OOX-09/HL", map = 1425, x = 49.32, y = 37.67, z = 116.5, optional = true },
 						{ t = "accept", quest = 836, title = "Rescue OOX-09/HL!", npc = 7806, npcName = "Homing Robot OOX-09/HL", minLevel = 43, qlvl = 48, pre = { 485 }, preTitles = { [485] = "Find OOX-09/HL!" }, map = 1425, x = 49.32, y = 37.67, z = 116.5, optional = true, escort = true },
 						{ t = "complete", quest = 836, title = "Rescue OOX-09/HL!", optional = true, escort = true, objs = { { text = "Escort OOX-09/HL to the shoreline beyond Overlook Cliff", count = 1 } }, carriedTo = "forever/horde/40-50/06-azshara" },
