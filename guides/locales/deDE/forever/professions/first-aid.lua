@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn First Aid
 	-- {skill:129} First Aid
 	["Learn {skill:129}"] = "Lerne {skill:129}",
-	["No character level needed."] = "",
+	["No character level needed."] = "Es ist keine Charakterstufe erforderlich.",
 
 	-- Step 2: Get 144 Linen Cloth
 	-- {item:2589} Linen Cloth
@@ -146,7 +146,7 @@ return {
 	["For the crafts to 260."] = "",
 
 	-- Step 31: Reach level 35
-	["Reach level 35"] = "",
+	["Reach level 35"] = "Erreiche Stufe 35",
 	-- {quest:6622} Triage
 	["{quest:6622} asks for level 35."] = "",
 

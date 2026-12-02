@@ -217,6 +217,37 @@ fn an_item_picked_from_objects_marks_the_objects_with_the_pickup_bag() {
 	assert_eq!(out[1], json!([loot, loot]), "not the skull");
 }
 
+// #4386 (Grim Message): a quest whose only objective is an event, planting a pike, works with an item no objective
+// counts (the Witherbark Skulls), which the guide's step collects on its own line, with no quest. The step's quest
+// uses the item (the quest database's UsesOnly), so the mobs that drop it are marked while the step still collects
+// it, with "Only the current step's quests" on or off, and drop off once the collect is done.
+#[test]
+fn the_mobs_that_drop_an_item_the_steps_quest_uses_are_marked_while_the_step_collects_it_4386() {
+	let out = run(r#"
+		stub.world.accept(600, { { text = "Plant the pike.", required = 1 } })
+		Polestar.QuestDB = { IsLoaded = function() return true end, UsesOnly = function(q, item) return q == 600 and item == 70 end }
+		local skulls = { t = "collect", item = 70, status = "active" }
+		Polestar.Engine.GetStepIndex = function() return 1 end
+		Polestar.Engine.GetStepView = function() return { goals = { skulls, { quest = 600, t = "complete", status = "active" } } } end
+		Polestar.Fire("STEP_CHANGED")
+		open()
+		emit(state())
+		local names = {}
+		for _, f in ipairs({ Polestar.MapCanvas.Get(WorldMapFrame).frame:GetChildren() }) do
+			if f.skull and f:IsShown() and f.m then names[#names + 1] = f.m[6] .. ": " .. tostring(f.m[9]) end
+		end
+		emit(names)
+		Polestar.Set("mobMarkers.stepOnly", false)
+		emit(state())
+		skulls.status = "done"
+		Polestar.Fire("STEP_UPDATED")
+		emit(state())"#);
+	assert_eq!(out[0], json!([1, 2, 2]), "quest 600 is marked with both Troll spawns: {out:?}");
+	assert_eq!(out[1], json!(["Troll: Troll Skull", "Troll: Troll Skull"]), "the trolls, with the skull they drop");
+	assert_eq!(out[2], json!([3, 8, 7]), "the whole log: 100 and 200 as before, and 600's trolls");
+	assert_eq!(out[3], json!([2, 6, 5]), "all the skulls in the bags: the trolls drop off, 600 has nothing left to mark");
+}
+
 // The legend's click turns a quest's markers off for this character; they come back with a second click, and a quest
 // turned in leaves the hidden list.
 #[test]
@@ -267,4 +298,40 @@ fn the_markers_wait_for_the_codex_and_build_when_something_loads_it() {
 		emit({ Polestar.Codex.IsLoaded(), s[1], s[3] })"#,
 	);
 	assert_eq!(out, vec![json!([false, 0]), json!([true, 2, 5])]);
+}
+
+// Forever restricts SetPassThroughButtons in combat, and a pcall round it still shows the blocked-action popup
+// (#4819: "blockiert in Polestar: UNKNOWN() Polestar/Maps/MobMarkers.lua"). Markers made in a fight (the minimap's as
+// the player moves, the world map's and the legend's as it opens) make no such call; they let the right button through
+// once the fight ends.
+#[test]
+fn markers_made_in_combat_set_the_right_button_passthrough_only_once_combat_ends() {
+	let out = run(r#"
+		local blocked = 0
+		function stub.Methods.SetPassThroughButtons(self, ...)
+			if stub.inCombat then blocked = blocked + 1; return end
+			self.passThrough = { ... }
+		end
+		local function markers()
+			local made, set = 0, 0
+			for _, f in ipairs(stub.frames) do
+				if f.skull and f.medal then
+					made = made + 1
+					if f.passThrough and f.passThrough[1] == "RightButton" then set = set + 1 end
+				end
+			end
+			return made, set
+		end
+		stub.inCombat = true
+		stub.world.moveTo(1429, 10, 10)
+		open()
+		local s = M.State()
+		local made, set = markers()
+		emit({ s.drawn > 0 and s.minimap > 0, made > set, blocked })
+		stub.inCombat = false
+		stub.fire("PLAYER_REGEN_ENABLED")
+		made, set = markers()
+		emit({ made > 0 and made == set, blocked })"#);
+	assert_eq!(out[0], json!([true, true, 0]), "markers drawn in combat, waiting, no restricted call: {out:?}");
+	assert_eq!(out[1], json!([true, 0]), "every marker lets the right button through after combat: {out:?}");
 }

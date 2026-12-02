@@ -83,13 +83,14 @@ const SMITHING = `{ id = "test/smithing", pack = "test", title = "Blacksmithing 
 const LEVELING = `{ id = "test/level", pack = "test", title = "Mulgore 1-10", minLevel = 1, maxLevel = 10,
 	steps = { { title = "Go to Bloodhoof Village", goals = { { t = "goto", map = 1412, x = 47, y = 59 } } } } }`;
 
-const script = (body) => `
+// `who`: the character before the login (a race, a level), in place of the default level 9 one.
+const script = (body, who = 'w.setLevel(9)') => `
 w = stub.world
 w.addMap(1412, { name = "Mulgore", c = 1, left = 2047.917, right = -3089.583, top = -272.917, bottom = -3697.917, parent = 1414 })
 w.addMap(1414, { name = "Kalimdor", c = 1, left = 12000, right = -12000, top = 12000, bottom = -12000, mapType = 2 })
 w.moveTo(1412, 44, 82)
 w.setZone("Mulgore", "Red Cloud Mesa")
-w.setLevel(9)
+${who}
 ${NODE_DATA}
 Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
 for _, g in ipairs({ ${MINING}, ${HERBS}, ${FISHING}, ${SKINNING}, ${SMITHING}, ${LEVELING} }) do Polestar.RegisterGuide(g) end
@@ -135,7 +136,7 @@ function dump(v)
 end
 ${body}`;
 
-const run = (body, saved) => runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], saved: saved ? { Polestar: saved } : undefined, script: script(body) }).emitted[0];
+const run = (body, saved, who) => runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], saved: saved ? { Polestar: saved } : undefined, script: script(body, who) }).emitted[0];
 
 test('an open Mining tab in the background shows its Copper step\'s veins on the zone map and the minimap, none on the continent', () => {
 	const out = run(`open({ "test/mining", "test/level" }, "test/level")
@@ -190,6 +191,43 @@ test('zoom: a zone map at its scale shows the markers, the same map zoomed far o
 emit({ near = mapOn(1412, 1), far = mapOn(1412, 0.02) })`);
 	assert.equal(out.near, 312);
 	assert.equal(out.far, 0, 'more than 22 yards a unit on screen: no carpet of dots');
+});
+
+// Fitz, 0.4.4: "On the normal map, these icons are way too big (I have this zoomed in all the way)". The zone map's
+// spawn icons stay smaller than the guide's own pins (15.4 px zoomed out), never grow as the map zooms in (where the
+// spawns spread out), and follow "World map size" (nav.worldIconSize) as the guide's pins do, at once.
+test('a spawn icon on the zone map: smaller than the guide\'s pins, never larger zoomed in, and it follows World map size', () => {
+	const out = run(`open({ "test/mining" }, "test/mining")
+-- The first shown spawn icon's size on screen (its canvas's scale times its own), the map at zoom \`z\` (0..1), scale \`s\`.
+function iconPx(z, s)
+	if z then WorldMapFrame.ScrollContainer.zoomPercent = z; mapOn(1412, s) end
+	stub.runMapFrame(WorldMapFrame, 0.05)
+	local function find(f)
+		local shadow, icon = false, nil
+		for _, r in ipairs({ f:GetRegions() }) do
+			if r:IsShown() then
+				if tostring(r:GetTexture() or ""):find("node%-shadow") then shadow = true
+				elseif r:GetDrawLayer() == "ARTWORK" then icon = icon or r end
+			end
+		end
+		if shadow and icon then return icon end
+		for _, c in ipairs({ f:GetChildren() }) do
+			local hit = find(c)
+			if hit then return hit end
+		end
+	end
+	local icon = find(WorldMapFrame:GetCanvas())
+	return icon and icon:GetWidth() * WorldMapFrame:GetCanvasScale() or false
+end
+local r = { out = iconPx(0, 1), zin = iconPx(1, 2.5) }
+iconPx(0, 1)
+Polestar.Set("nav.worldIconSize", 1.5)
+r.big = iconPx()
+emit(r)`);
+	assert.ok(out.out, 'a spawn icon on the zone map');
+	assert.ok(out.out < 15.4, `zoomed out ${out.out} px: smaller than the guide's pins`);
+	assert.ok(out.zin <= out.out, `zoomed in ${out.zin} px, never larger than zoomed out (${out.out} px)`);
+	assert.ok(Math.abs(out.big - out.out * 1.5) < 1e-6, `World map size 150%: ${out.big} px, 1.5 times ${out.out}, at once`);
 });
 
 test('the minimap visits only the grid squares around the player, shows at most its cap, and redraws only when its view changes', () => {
@@ -285,7 +323,7 @@ local function look()
 		if not first and math.ceil(row.Text:GetUnboundedStringWidth()) <= row.Text:GetWidth() then first = i end
 	end
 	row.Text:SetText(text)
-	return { at = at or false, first = first or #texts, wraps = row.Text:GetWordWrap(), edge = -bx, h = row:GetHeight(), w = row.Text:GetWidth() }
+	return { at = at or false, first = first or #texts, wraps = row.Text:GetWordWrap(), edge = -bx * b:GetScale(), scale = b:GetScale(), h = row:GetHeight(), w = row.Text:GetWidth() }
 end
 local wide = look()
 GF.frame:SetWidth(Polestar.UI.MIN_WIDTH)
@@ -295,7 +333,8 @@ emit({ wide = wide, narrow = look(), n = #texts })`);
 	assert.ok(out.narrow.w < out.wide.w && out.narrow.at >= out.wide.at, 'narrower words for a narrower column');
 	assert.equal(out.narrow.wraps, false, 'one line');
 	assert.equal(out.wide.edge, 10, 'the switch\'s right edge where a row\'s count ends (the count column)');
-	assert.ok(out.wide.h < 40, `a one-line row, not a button's: ${out.wide.h}`);
+	assert.ok(out.wide.h <= 26, `one small line beside the switch, no goal row's least height: ${out.wide.h}`);
+	assert.equal(out.wide.scale, 0.8, 'a smaller switch than a settings row\'s');
 });
 
 // Every AREA_CHANGED once rebuilt the markers (Layers.Update -> Nodes.Update: the tabs' wants read
@@ -430,4 +469,57 @@ emit({ out = E.AreaChoices(1, 1).out or false })`).out;
 	const big = swept(900);
 	assert.ok(big && big.name === 'Red Cloud Mesa', `a 15-minute sweep: the west half still counts 10 minutes on, mined out: ${JSON.stringify(big)}`);
 	assert.equal(swept(300), false, 'a 5-minute sweep: the west half no longer counts, not mined out');
+});
+
+// Fitz's try12.1 (a Tauren at Mulgore's south rim, Mining 13, "Get Copper Ore"): the "Brambleblade Ravine" area grew
+// from the ravine's veins and a patch on Red Cloud Mesa's south rim, so its outline reached the rim. With it picked,
+// the arrow led 11 yards to its outline's corner, in empty ground, and never arrived: the client named the spot Red
+// Cloud Mesa, another of the step's areas. The arrow leads to the nearest cluster of the area's own veins, and standing
+// by its veins is arriving there whatever the subzone.
+test('Guide me leads to the nearest cluster of the area\'s own veins, never an empty edge; by its veins the arrow rests; unpicked, the area stood in leads', () => {
+	const cluster = (x0, y0) => {
+		let s = '';
+		for (let i = 0; i < 16; i++) s += enc(x0 + (i % 4) * 0.4) + enc(y0 + Math.floor(i / 4) * 0.4);
+		return s;
+	};
+	// The mesa's own veins (M), the rim patch (Y: in the mesa's subzone, inside both outlines), the ravine (X).
+	const veins = `${cluster(44, 84)}${cluster(51, 92.5)}${cluster(59, 81)}`;
+	const mesa = `{ map = 1412, x = 48, y = 86, faction = "AH", lvl = { min = 1, max = 1 }, lap = 552, count = 8, area = "Red Cloud Mesa", aid = 220, yield = 7.8, items = "2770,2835", nodes = "Copper Vein", poly = "40,78;56,78;56,95.5;40,95.5" }`;
+	const ravine = `{ map = 1412, x = 54, y = 87.5, faction = "AH", lvl = { min = 1, max = 1 }, lap = 416, count = 6, area = "Brambleblade Ravine", aid = 358, yield = 6.1, items = "2770,2835", nodes = "Copper Vein", poly = "46,80;62,80;62,95.5;46,95.5" }`;
+	const guide = `{ id = "test/rim", pack = "test", title = "Mining", minLevel = 1, maxLevel = 60, category = "Professions",
+	sections = { { skill = "Mining", skillLine = 186, from = 1, to = 300 } },
+	steps = { { title = "Mine 140 Copper Ore", section = 1, goals = {
+		{ t = "collect", item = 2770, itemName = "Copper Ore", count = 140, gather = { rank = 1, skill = "Mining", skillLine = 186 }, candidates = { ${ravine}, ${mesa} } } } } } }`;
+	const setup = `Polestar.NodeData.maps[1412] = "l;1:${veins}"
+local names = { [220] = "Red Cloud Mesa", [358] = "Brambleblade Ravine" }
+C_Map.GetAreaInfo = function(id) return names[id] end
+Polestar.RegisterGuide(${guide})
+w.moveTo(1412, 55, 95); w.setZone("Mulgore", "Red Cloud Mesa")
+open({ "test/rim" }, "test/rim")
+local C = Polestar.Compat
+local function at()
+	local t = N.GetTarget()
+	local pc, px, py = C.GetPlayerWorldPosition()
+	local tc, tx, ty = C.MapToWorld(t.map, t.x, t.y, t.f)
+	local state = N.Sample()
+	local v = E.AreaChoices(1, 1)
+	return { state = state, yd = math.floor(((tx - px) ^ 2 + (ty - py) ^ 2) ^ 0.5 + 0.5), label = t.label or false, first = v.list[1].name,
+		here = v.list[1].here, x = t.x, y = t.y }
+end
+`;
+	const out = run(`${setup}
+local r = { unpicked = at() }
+E.PickArea(1, 1, 1); stub.advance(1)
+r.picked = at()
+w.moveTo(1412, 52, 93.5); stub.advance(1.5)
+r.byVeins = at()
+emit(r)`, undefined, `-- A new Tauren (Mining 13): Red Cloud Mesa is a starting valley (Core/Engine.lua Own.starterArea), theirs up to level 6.
+w.race, w.raceName, w.faction = "Tauren", "Tauren", "Horde"
+w.setLevel(5)`);
+	assert.equal(out.unpicked.first, 'Red Cloud Mesa', 'unpicked, the area the player stands in stays first (Brambleblade is only a little faster on paper)');
+	assert.equal(out.unpicked.here, true);
+	assert.notEqual(out.picked.state, 'arrived', 'picked from the rim corner: not there yet');
+	assert.ok(out.picked.yd > 40, `the arrow leads to the rim veins, not 10 yards to the outline's corner: ${JSON.stringify(out.picked)}`);
+	assert.ok(out.picked.x > 50.5 && out.picked.x < 53 && out.picked.y > 92 && out.picked.y < 94.5, `to the nearest cluster of its veins (the rim patch): ${out.picked.x},${out.picked.y}`);
+	assert.equal(out.byVeins.state, 'arrived', `by the area's veins the arrow rests, though the client names Red Cloud Mesa: ${JSON.stringify(out.byVeins)}`);
 });
