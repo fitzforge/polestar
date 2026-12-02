@@ -3522,14 +3522,15 @@ end
 -- Each place's search has a share of what the batch has left: Path.manyShare times an even split of the expansions
 -- under Path.manyCap among the places still to search (this one, those after it, those stopped), never under
 -- Path.manyShareMin (the most an ordinary walk's search takes, PathJobs.lua). A search past its share stops (job.stopAt
--- in run; job.stopHit) and the place waits: once every other place has had its turn, the waiting ones are searched
--- again in their order, each with a share of what is left, until none waits or the cap is spent (the places still
--- waiting then are left unpriced, job.capped). No share for the last place to search, a `first` or `bound` one (each
--- searched early for what it starts: the route offered while the batch goes on, the pruning and the ceiling), or any
--- place while a source at a height has no place priced yet (the source's floor may join no walk: the rule above asks
--- that of a search that ran dry, which a share would stop first). A stopped search prices nothing, so every walk
--- priced is the one the full search finds; a place still waiting at the cap keeps its estimate, even one no walk
--- joins. #4208 (a goal at Mourning's Rest in Mount Hyjal): both ends of the Ashenvale-Felwood road crossing, which no
+-- in run; job.stopHit) and the place waits. Once every place has had its turn: with some place priced, a waiting one is
+-- priced as no walk (false), not left to a straight-line estimate the planner could pick (a crossing no walk joins), and
+-- the batch ends there, so no search is paid twice and the route does not change again near the cap; with none priced,
+-- the waiting ones are searched again in their order without a share, as before shares (the cap still ends them,
+-- job.capped). No share for the last place to search, a `first` or `bound` one (each searched early for what it
+-- starts: the route offered while the batch goes on, the pruning and the ceiling), or any place while a source at a
+-- height has no place priced yet (the source's floor may join no walk: the rule above asks that of a search that ran
+-- dry, which a share would stop first). A stopped search prices nothing, so every walk priced is the one the full search
+-- finds. #4208 (a goal at Mourning's Rest in Mount Hyjal): both ends of the Ashenvale-Felwood road crossing, which no
 -- walk joins to the goal, spent 753,000 of the batch's expansions before the cap, and the places after them
 -- (Moonglade's flight master among them) kept their straight-line estimates.
 Path.manyCap = 1000000
@@ -3623,7 +3624,7 @@ function Safe.many(job)
 				if other.stopHit then child = other end
 			end
 			if child.stopHit then
-				-- Past its share: searched again once every other place has had its turn.
+				-- Past its share: waits for the end of the turn.
 				waiting[i], later[#later + 1] = true, n
 			elseif not cost and child.ceilingHit then
 				-- No walk from there costs at most the bound.
@@ -3644,20 +3645,31 @@ function Safe.many(job)
 		if job.costs[i] then any, job.valid = true, true end
 		tick()
 	end
-	local turn = {}
-	for n = 1, #order do turn[n] = n end
-	repeat
-		later = {}
-		for k, n in ipairs(turn) do
-			-- The places still to search: this one, those after it in this turn, those it has stopped.
-			local left = 1 + #later
-			for m = k + 1, #turn do
-				if open(order[turn[m]]) then left = left + 1 end
-			end
-			measure(n, left)
+	later = {}
+	for n = 1, #order do
+		-- The places still to search: this one, those after it, those stopped.
+		local left = 1 + #later
+		for m = n + 1, #order do
+			if open(order[m]) then left = left + 1 end
 		end
-		turn = later
-	until #turn == 0 or job.capped
+		measure(n, left)
+	end
+	if any then
+		-- A walk is priced: a place past its share is no walk here (Safe.many's note above).
+		for _, n in ipairs(later) do
+			local i = order[n]
+			waiting[i] = nil
+			job.costs[i], job.yards[i] = false, false
+		end
+		if #later > 0 then job.revision = job.revision + 1 end
+	else
+		local turn = later
+		later = {}
+		for _, n in ipairs(turn) do
+			if job.capped then break end
+			measure(n, 1)
+		end
+	end
 	job.radius = huge
 	if not any and not job.unjoined and not job.capped then return job.costs, Safe.refusal, job.yards end
 	return job.costs, nil, job.yards

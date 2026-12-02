@@ -1,7 +1,8 @@
 //! The travel planner's measure into a far goal (Nav/Walk.lua Walk.Measure: one Path.FindMany of up to 16 places,
 //! each its own search, Routing/Path.lua Safe.many) gives each place a share of the batch's expansions
-//! (Path.manyShare): a place whose search runs past it is stopped and searched again once every other place has had
-//! its turn, so a place no walk joins to the goal can't spend the batch that the places after it need (#4208).
+//! (Path.manyShare): a place whose search runs past it is stopped, and once every place has had its turn it is priced
+//! as no walk when some other place is priced, so a place no walk joins to the goal can't spend the batch that the
+//! places after it need, nor stay a straight-line estimate the planner could pick (#4208).
 //!
 //! The batch is like #4208's, on the shipped Kalimdor walking maps: a goal at Mourning's Rest in Mount Hyjal (26.8,
 //! 57.8 on its map; in world yards through the frame the two Mount Hyjal flight masters' entries in Nav/TravelData.lua
@@ -14,7 +15,7 @@
 //!
 //!   - every place but the two crossing ends is priced, within the same cap,
 //!   - each at the price the batch without the crossing ends gives it (a stopped search never prices a place);
-//!   - the crossing ends are never priced, and the batch is not a refusal.
+//!   - the crossing ends are priced as no walk (false), and the batch is not a refusal.
 
 use forge_addontest::run::{addons_dir, dir_files, lua_string};
 use forge_addontest::{emitted, Addon, RunAddon};
@@ -88,9 +89,9 @@ fn a_batch_whose_crossing_ends_no_walk_joins_still_prices_every_other_place_with
 		let i = at.as_u64().unwrap_or(0) as usize - 1;
 		assert_eq!(costs[i], full[k], "place {} priced as the full search prices it: {out}", i + 1);
 	}
-	assert!(!costs[1].is_number(), "the Felwood end: no walk priced: {out}");
-	assert!(!costs[4].is_number(), "the Ashenvale end: no walk priced: {out}");
-	// The cap is read between places (and between turns): the last search may run on past it, as before.
+	assert_eq!(costs[1], json!(false), "the Felwood end: no walk, not an estimate: {out}");
+	assert_eq!(costs[4], json!(false), "the Ashenvale end: no walk, not an estimate: {out}");
+	// The cap is read between places: the last search may run on past it, as before.
 	let (cap, exp) = (out["cap"].as_f64().unwrap_or(0.0), batch["exp"].as_f64().unwrap_or(f64::MAX));
 	assert!(exp <= cap * 1.1, "within the batch's cap ({exp} expansions, cap {cap}): {out}");
 }
