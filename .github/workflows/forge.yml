@@ -154,7 +154,10 @@ jobs:
 
       - name: Cache key
         id: key
-        run: echo "key=addontest-bin-${{ runner.os }}-${{ hashFiles('rust/**', 'tests/lua/simulate.lua') }}" >> "$GITHUB_OUTPUT"
+        run: |
+          rust=$(git rev-parse HEAD:rust)
+          stub=$(git rev-parse HEAD:tests/lua/simulate.lua)
+          echo "key=addontest-bin-${{ runner.os }}-$rust-$stub" >> "$GITHUB_OUTPUT"
 
       - name: Test binaries (cache)
         id: cache
