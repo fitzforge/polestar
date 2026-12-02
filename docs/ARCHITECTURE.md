@@ -9255,8 +9255,10 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   the tooltip has them all), its progress (the objective counts summed, "3/8"
   and a slim bar; "Ready"; the count column is as wide as the widest of "Ready"
   and "888/888" in the look's number font, measured on every draw, so it is
-  never cut), its walk ("4 min"), its XP and zone, then a quiet flag
-  (`Free.Pin`) and tick (leaving it out, `Free.LeaveOut`); a click on the row
+  never cut), its walk ("4 min"), its XP and zone, then a pushpin (`Free.Pin`:
+  `pin-open`, its outline in the icon colour, until the quest is pinned, then
+  `pin`, filled in the accent; "Pin to the top" / "Unpin", as on the quest
+  line's right-click menu) and tick (leaving it out, `Free.LeaveOut`); a click on the row
   pins it. Finished quests one after another for the same NPC stand under
   "Hand in to <NPC> · <zone>". Then "Left out (N)", folded, a row each with
   Bring back, and at its right the quick actions Leave out a zone (a menu of

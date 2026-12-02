@@ -1061,7 +1061,7 @@ function Free.RowItems(q)
 	if not (g and g.id == GID) then return nil end
 	local pinned = saved().pin == q
 	return {
-		{ text = pinned and L["Unpin"] or L["Pin to the top"], icon = "flag", tip = L["Free mode takes this quest first, whatever the order."],
+		{ text = pinned and L["Unpin"] or L["Pin to the top"], icon = "pin", tip = L["Free mode takes this quest first, whatever the order."],
 			onClick = function() Free.Pin(q, not pinned) end },
 		{ text = L["Leave out of Free mode"], icon = "close", tip = L["Free mode stops listing this quest. The menu's Bring back left-out quests lists it again."],
 			onClick = function() Free.LeaveOut(q, true) end },
