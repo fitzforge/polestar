@@ -5487,8 +5487,8 @@ L["Accepts the guide's quests when you talk to their givers."] = "Nimmt die Ques
 L["Hands in the guide's quests when you talk to their NPCs."] = "Gibt die Quests des Guides ab, wenn du mit ihren NPCs sprichst."
 L["The way to the goal on the world map and the minimap."] = "Der Weg zum Ziel auf der Weltkarte und der Minikarte."
 L["All settings…"] = "Alle Einstellungen…"
--- L["Auto-accept guide quests"] = ""
--- L["Auto turn-in guide quests"] = ""
+L["Auto-accept guide quests"] = "Guide-Quests automatisch annehmen"
+L["Auto turn-in guide quests"] = "Guide-Quests automatisch abgeben"
 
 -- UI/OptionsLoader.lua
 L["Polestar's settings open when combat ends."] = "Polestars Einstellungen öffnen sich, wenn der Kampf endet."

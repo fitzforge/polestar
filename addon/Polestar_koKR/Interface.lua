@@ -5731,8 +5731,8 @@ L["Accepts the guide's quests when you talk to their givers."] = "퀘스트 제�
 L["Hands in the guide's quests when you talk to their NPCs."] = "NPC와 대화하면 가이드 퀘스트를 제출합니다."
 L["The way to the goal on the world map and the minimap."] = "지도와 미니맵에 표시되는 목표까지의 길."
 L["All settings…"] = "모든 설정…"
--- L["Auto-accept guide quests"] = ""
--- L["Auto turn-in guide quests"] = ""
+L["Auto-accept guide quests"] = "가이드 퀘스트 자동 수락"
+L["Auto turn-in guide quests"] = "가이드 퀘스트 자동 제출"
 
 -- UI/OptionsLoader.lua
 L["Polestar's settings open when combat ends."] = "Polestar 설정은 전투가 끝나면 열립니다."

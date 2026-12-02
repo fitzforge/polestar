@@ -5731,8 +5731,8 @@ L["Accepts the guide's quests when you talk to their givers."] = "與任務給�
 L["Hands in the guide's quests when you talk to their NPCs."] = "與 NPC 交談時繳交指南的任務。"
 L["The way to the goal on the world map and the minimap."] = "在世界地圖與小地圖上通往目標的路。"
 L["All settings…"] = "所有設定…"
--- L["Auto-accept guide quests"] = ""
--- L["Auto turn-in guide quests"] = ""
+L["Auto-accept guide quests"] = "自動接受指南任務"
+L["Auto turn-in guide quests"] = "自動繳交指南任務"
 
 -- UI/OptionsLoader.lua
 L["Polestar's settings open when combat ends."] = "Polestar 的設定會在戰鬥結束後開啟。"
