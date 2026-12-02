@@ -161,6 +161,7 @@ const ALLOWED: &[(&str, usize, &str)] = &[
 	("Polestar/QoL/Buttons.lua", 5, "the step key's interact stage binds its keys over, never with the gamepad interface; Buttons.PingLine and Buttons.MarkCommand only read the client's /ping and target marker words (SLASH_PING1, SLASH_TARGET_MARKER1-4, strings) for a macro the player's own click runs"),
 	("Polestar_Recorder/Commands.lua", 3, "/psrec, not with the gamepad interface"),
 	("Polestar_Recorder/Panel.lua", 1, "the Recorder window's Escape entry, not with the gamepad interface"),
+	("Polestar_Diagnostics/Diagnostics.lua", 2, "/psdiag, not with the gamepad interface"),
 ];
 
 fn lua_files(dir: &Path) -> Vec<PathBuf> {

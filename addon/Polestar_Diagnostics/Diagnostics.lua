@@ -17,8 +17,8 @@
 -- row and a mark are the rest); the work a frame of it does is timed (debugprofilestop) into the session's `own`, and a hitch notes this addon's own
 -- share. A session is one load of the UI (a /reload starts the next); the last five are kept.
 --
--- /psdiag: how the session goes. /psdiag mark <text>: a note in the session. /psdiag clear: forget the
--- saved sessions (this one starts over).
+-- /psdiag (not with the gamepad interface): how the session goes. /psdiag mark <text>: a note in the session.
+-- /psdiag clear: forget the saved sessions (this one goes on).
 --
 -- PolestarDiagnosticsDB = { sessions = { session, ... } }, a session:
 --   v = 1, start = time(), stop = time() at logout, client = "1.60.1 (71139)", polestar = version
@@ -384,8 +384,18 @@ local function status()
 		:format(floor(clock / 60), s.frames, over, HITCH_MS, worst, profiler and "" or "; the addon profiler is off, so no addon's share is known"))
 end
 
-SLASH_POLESTARDIAG1 = "/psdiag"
-SlashCmdList.POLESTARDIAG = function(msg)
+-- /psdiag is not registered with Forever's gamepad interface on: the chat box calls a command and then closes
+-- itself in the command's taint, which blocks the gamepad's actions until a reload (as the Recorder's /psrec).
+local function gamepadUI()
+	local E = Enum and Enum.InputDeviceInterfaceType
+	if not (E and E.Gamepad) then return false end
+	local S = C_InputInterfaceStyle
+	if S and S.GetCurrentStyle then return S.GetCurrentStyle() == E.Gamepad end
+	local get = (C_CVar and C_CVar.GetCVar) or GetCVar
+	return get and tonumber(get("InputDeviceInterfaceStyle")) == E.Gamepad or false
+end
+
+local function command(msg)
 	if not session then return end
 	local cmd, rest = (msg or ""):match("^%s*(%S*)%s*(.-)%s*$")
 	cmd = cmd:lower()
@@ -398,4 +408,9 @@ SlashCmdList.POLESTARDIAG = function(msg)
 	else
 		status()
 	end
+end
+
+if not gamepadUI() then
+	SLASH_POLESTARDIAG1 = "/psdiag"
+	SlashCmdList.POLESTARDIAG = command
 end
