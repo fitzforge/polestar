@@ -339,6 +339,8 @@ mod names_memory;
 #[path = "names-shown.rs"]
 mod names_shown;
 mod nav;
+#[path = "nav-arrival-trainer.rs"]
+mod nav_arrival_trainer;
 #[path = "nav-arrow-eta.rs"]
 mod nav_arrow_eta;
 #[path = "nav-arrow-look.rs"]

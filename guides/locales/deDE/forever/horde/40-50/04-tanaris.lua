@@ -35,7 +35,7 @@ return {
 
 	-- Step 7: Sandsorrow Watch
 	-- {area:976} Gadgetzan
-	["The water hole is in the Sandfury troll camp west of {area:976}."] = "",
+	["The water hole is in the Sandfury troll camp west of {area:976}."] = "Das Wasserloch liegt im Trolllager der Sandfury westlich von {area:976}.",
 
 	-- Step 8: Zul'Farrak
 	-- {area:978} Zul'Farrak · {quest:3042} Troll Temper · {npc:7604} Sergeant Bly · {quest:2768} Divino-matic Rod
@@ -132,15 +132,15 @@ return {
 	["Only with the distress beacon: OOX-17/TN sits south-east of Scrimshank's hive. Escort it north to {area:977}; its reward waits with Oglethorpe in {area:35}.\nCareful: The escort has two ambushes. Three level 47 scorpids attack near the start. Near the end, by the beach, three Wastewander humans attack: one mage and two assassins, around level 44."] = "Nur mit dem Notsignal: OOX-17/TN sitzt südöstlich von Scrimshanks Bau. Eskortiere ihn nach Norden zu {area:977}; seine Belohnung wartet bei Oglethorpe in {area:35}.\nVorsicht: Die Eskorte hat zwei Hinterhalte. Drei Skorpide der Stufe 47 greifen nahe dem Anfang an. Gegen Ende, am Strand, greifen drei Menschen der Wastewander an: ein Magier und zwei Assassinen, ungefähr Stufe 44.",
 
 	-- Step 29: Tanaris Field Sampling
-	["A sample can fail, so it can take several tries to get eight of each."] = "",
+	["A sample can fail, so it can take several tries to get eight of each."] = "Eine Probe kann misslingen, also braucht es mehrere Versuche, um acht von jeder Sorte zu bekommen.",
 	-- {quest:654} Tanaris Field Sampling · {npc:7407} Chief Engineer Bilgewhizzle
-	["Only without a power source ({quest:654} abandoned, or its two hours ran out): {npc:7407}"] = "",
+	["Only without a power source ({quest:654} abandoned, or its two hours ran out): {npc:7407}"] = "Nur ohne Energiequelle ({quest:654} abgebrochen oder ihre zwei Stunden abgelaufen): {npc:7407}",
 	-- {area:976} Gadgetzan
-	["Wastewander Water Pouches, from the Wastewander camps east of {area:976}"] = "",
+	["Wastewander Water Pouches, from the Wastewander camps east of {area:976}"] = "Wastewander-Wasserbeutel aus den Wastewander-Lagern östlich von {area:976}",
 	-- {npc:7407} Chief Engineer Bilgewhizzle · {item:8524} Model 4711-FTZ Power Source
-	["{npc:7407}: a new {item:8524}"] = "",
+	["{npc:7407}: a new {item:8524}"] = "{npc:7407}: eine neue {item:8524}",
 	-- {item:8524} Model 4711-FTZ Power Source · {quest:841} Another Power Source? · {npc:7407} Chief Engineer Bilgewhizzle · {area:976} Gadgetzan · {quest:654} Tanaris Field Sampling
-	["Use the {item:8524}: it starts the quest and its two-hour timer. No power source, or the timer ran out? {quest:841} from {npc:7407} trades a new one for ten Wastewander Water Pouches, from the Wastewander camps east of {area:976}, once {quest:654} is out of your log."] = "",
+	["Use the {item:8524}: it starts the quest and its two-hour timer. No power source, or the timer ran out? {quest:841} from {npc:7407} trades a new one for ten Wastewander Water Pouches, from the Wastewander camps east of {area:976}, once {quest:654} is out of your log."] = "Benutze {item:8524}: Es startet die Quest und den Zwei-Stunden-Timer. Keine Energiequelle oder der Timer abgelaufen? {quest:841} bei {npc:7407} tauscht eine neue gegen zehn Wastewander-Wasserbeutel aus den Wastewander-Lagern östlich von {area:976}, sobald {quest:654} aus deinem Questlog ist.",
 
 	-- Step 30: Gadgetzan
 	-- {npc:5204} Apothecary Zinge · {zone:1458} Undercity
