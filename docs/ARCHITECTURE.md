@@ -1369,8 +1369,9 @@ Compat.GetPlayerFaction()       -> "Alliance" | "Horde" | nil  (UnitFactionGroup
                                    -- the walking router's profile, Nav/Walk.lua)
 Compat.GetPlayerMapPosition()   -> uiMapID, x, y | nil      (nil in instances / unknown)
 Compat.GetPlayerWorldPosition() -> continentID, wx, wy | nil  (via MapToWorld of the above)
-Compat.GetPlayerUnitPosition()  -> wx, wy, z | nil, instanceID | nil  (UnitPosition; the one place it is read; nil while secret;
+Compat.GetPlayerUnitPosition()  -> wx, wy, z | nil, instanceID | nil  (UnitPosition; the one place its height is read; nil while secret;
                                    -- z nil also when the client reports exactly 0, as Forever's does)
+Compat.PlayerSpot()             -> wx, wy, instanceID | nil  (UnitPosition without the height: has the player moved? No map position read)
 Compat.MapToWorld(uiMapID, x, y, frame) -> continentID, wx, wy | nil
                                    -- frame "e": use registered Era frame for uiMapID (see Map frames); nil: live client
 Compat.WorldToMap(continentID, wx, wy, uiMapID) -> x, y | nil
@@ -7915,7 +7916,7 @@ flight timer and the instance tracker are set under Quality of Life.
 - Coordinates: the world map's info bar shows the player and the cursor
   (`maps.coords`, `Maps/WorldMap.lua`). `maps.minimapCoords` adds a readout at
   the bottom of the minimap (`Maps/Coords.lua`, 5 Hz, repainted only when the
-  tenth changes). Both use `Maps.FormatCoords`.
+  tenth changes; standing still (`Compat.PlayerSpot`), not read again). Both use `Maps.FormatCoords`.
 - Minimap button (`maps.minimapButton`, on by default for every account;
   turning it off stores `false`, so it stays off; `undoMinimapButtonKept` in
   `Maps/Maps.lua` clears, once, the `false` the 0.3.6 test builds stored with
