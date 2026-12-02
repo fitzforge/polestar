@@ -49,7 +49,8 @@ ns.RegisterDefaults("behavior", {
 	whileHereTurnins = true, -- also a quest ready to hand in whose NPC is little out of the way (Own.hereDetour)
 	whileHereTurninSeconds = 20, -- seconds of extra walking a hand-in may cost (0-60); an NPC in the town the player rests in counts whatever it costs
 	whileHereDungeons = false, -- also a dungeon quest (or the first open quest of its chain) the character can take now, at its giver on the way (Own.hereDungeons, Dungeons/Nearby.lua)
-	whileHereFlights = true, -- also a friendly flight master within the radius whose flight path the character has not learned (Own.hereFlights)
+	whileHereFlights = true, -- also a friendly flight master little out of the way whose flight path the character has not learned (Own.hereFly)
+	whileHereFlightSeconds = 60, -- seconds of extra walking a flight master may cost (0-180), as a hand-in's; one in the town the player rests in counts whatever it costs (#4965)
 	whileHereGather = false, -- also a spot within the radius where a herb, ore vein or fishing pool the character gathers can spawn (Own.hereGather, Core/Gather.lua)
 	whileHereVendors = true, -- also a merchant or repairer on the way when the route heads out with the bags nearly full or the gear worn (Own.hereVendor, #2344)
 	whileHereSellSlots = 4, -- ... sell when fewer bag slots are free than this or than the next steps' loot (0-16; 0: the loot alone)
@@ -17838,15 +17839,15 @@ function Own.hereResting()
 end
 
 -- Whether candidate e, d yards off (Own.hereDistance's), is in reach: an
--- objective or a flight master (HERE_RADIAL) within
--- behavior.whileHereRadius yards; a hand-in or a pick-up in the player's
--- town or at most its seconds out of the way (0: in town only), never past
--- HERE_FAR.
-Own.HERE_RADIAL = { work = true, flight = true, gather = true }
+-- objective or a gathering spot (HERE_RADIAL) within
+-- behavior.whileHereRadius yards; a hand-in, a pick-up or a flight master in
+-- the player's town or at most its seconds out of the way (0: in town only),
+-- never past HERE_FAR (a flight master: e.far, Own.hereFlyBuild).
+Own.HERE_RADIAL = { work = true, gather = true }
 function Own.hereIn(e, d)
 	if not Own.HERE_RADIAL[e.kind] then
 		if Own.hereAt(e, d) then return true end
-		return not e.soon and d <= Own.HERE_FAR and (e.town or (e.budget > 0 and e.detour <= e.budget))
+		return not e.soon and d <= (e.far or Own.HERE_FAR) and (e.town or (e.budget > 0 and e.detour <= e.budget))
 	end
 	return d <= (Own.hereRadius or 180)
 end
@@ -17858,18 +17859,18 @@ function Own.hereAt(e, d)
 	return d <= Own.HERE_AT and (e.budget > 0 or e.town)
 end
 
--- Whether a shown line, d yards off, goes: an objective or a flight master
--- past HERE_CLEAR times the radius; a hand-in or a pick-up never at its NPC
--- (Own.hereAt), one the route reaches anyway (e.soon) past HERE_CLEAR times
--- HERE_AT, else past HERE_CLEAR times HERE_FAR, or out of town with its
--- detour past HERE_CLEAR times its seconds and HERE_SLACK more; never
--- further than HERE_CLEAR_MAX.
+-- Whether a shown line, d yards off, goes: an objective or a gathering spot
+-- past HERE_CLEAR times the radius; a hand-in, a pick-up or a flight master
+-- never at its NPC (Own.hereAt), one the route reaches anyway (e.soon) past
+-- HERE_CLEAR times HERE_AT, else past HERE_CLEAR times HERE_FAR (e.far), or
+-- out of town with its detour past HERE_CLEAR times its seconds and
+-- HERE_SLACK more; never further than HERE_CLEAR_MAX.
 function Own.herePast(e, d)
 	local clear, top = Own.HERE_CLEAR, Own.HERE_CLEAR_MAX
 	if not Own.HERE_RADIAL[e.kind] then
 		if Own.hereAt(e, d) then return false end
 		if e.soon then return d > Own.HERE_AT * clear end
-		return d > math.min(Own.HERE_FAR * clear, top) or (not e.town and e.detour > e.budget * clear + Own.HERE_SLACK)
+		return d > math.min((e.far or Own.HERE_FAR) * clear, top) or (not e.town and e.detour > e.budget * clear + Own.HERE_SLACK)
 	end
 	return d > math.min((Own.hereRadius or 180) * clear, top)
 end
@@ -18566,8 +18567,8 @@ ns.On("SETTING_CHANGED", function(path)
 	local all = path == "" or path == "behavior"
 	if all or path == "behavior.groupQuests" or path:sub(1, 18) == "behavior.whileHere" then
 		Own.hereDirty = true
-		-- A hand-in turned away for its detour is weighed again at the new seconds.
-		if all or path == "behavior.whileHereTurninSeconds" then
+		-- A hand-in or a flight master turned away for its detour is weighed again at the new seconds.
+		if all or path == "behavior.whileHereTurninSeconds" or path == "behavior.whileHereFlightSeconds" then
 			for goal in pairs(Own.hereWalked) do Own.hereWalked[goal] = nil end
 		end
 		if (all or path == "behavior.whileHere") and not ns.Get("behavior.whileHere") and Own.hereClear(false) then evaluate() end
@@ -18577,7 +18578,7 @@ end)
 
 ---------------------------------------------------------------------------
 -- Flight paths you pass (Fitz, 2026-11-10; behavior.whileHereFlights): a
--- friendly flight master within the While-here radius whose flight path
+-- friendly flight master little out of the way whose flight path
 -- the character has not learned (Nav.UnknownTaxiOn: its faction's or
 -- neutral, on the player's continent, never a class's own flight such as the
 -- Druids' at Nighthaven, #2079; once a flight map has opened there: before
@@ -18586,8 +18587,14 @@ end)
 -- path at Thelsamar"; a click leads the arrow to it. One at a time, after
 -- the quest lines (it never takes a place they fill), with their rules: not
 -- in combat, an instance or on a taxi, nor while a timed quest's clock
--- runs; a dismiss mutes it around here (twice: for the zone); it goes past
--- HERE_CLEAR times the radius. Learning it ends the line (the flight map and
+-- runs; a dismiss mutes it around here (twice: for the zone). "Little out
+-- of the way" is a hand-in's measure with seconds of its own (#4965: a
+-- player goes further out of the way for a flight path than for 10 mobs):
+-- its detour (Own.hereDetour) at most behavior.whileHereFlightSeconds, or
+-- any detour within HERE_TOWN yards while the player rests in a town; never
+-- past e.far (HERE_FAR, or further for the seconds' walk there and back);
+-- the walk check and its "checked again later" are a hand-in's
+-- (Own.hereMayShow). Learning it ends the line (the flight map and
 -- "New flight path discovered" mark the node known: a build follows) and
 -- ticks any later getfp goal of the loaded guide for that flight master
 -- (Own.fpKnown), as an early pick-up does. The candidates are
@@ -18610,7 +18617,7 @@ function Own.hereFlyOf(node)
 		-- map frames are loaded.
 		if node.c and node.wx and node.wy then worldOf[goal] = { node.c, node.wx, node.wy } end
 		e = { s = Own.FLY_STEP, g = node.id, goal = goal, kind = "flight", left = 0, places = 1, npcs = false, seen = false, spot = false,
-			d = false, pick = 0, budget = 0, xp = false, soon = false, visit = false, detour = 0, town = false, near = false,
+			d = false, pick = 0, budget = 0, far = Own.HERE_FAR, xp = false, soon = false, visit = false, detour = 0, town = false, near = false,
 			on = false, since = 0, yards = 0, serial = 0, view = false }
 		Own.hereFlyEntries[node] = e
 	end
@@ -18624,10 +18631,15 @@ end
 function Own.hereFlyBuild(c)
 	local fly, n, nav = Own.hereFly, 0, ns.Nav
 	if c and ns.Get("behavior.whileHereFlights") and nav and nav.UnknownTaxiOn then
+		-- The seconds, and how far out they reach: a walk there and back in them.
+		local budget = tonumber(ns.Get("behavior.whileHereFlightSeconds")) or 60
+		local far = math.max(Own.HERE_FAR, budget * Own.HERE_SPEED / (2 * Own.HERE_WINDING))
 		for _, node in ipairs(nav.UnknownTaxiOn(c, Own.hereFlyNodes)) do
 			if node.map and node.x and node.y and not Own.hereFlyLive(node) then
 				n = n + 1
-				fly[n] = Own.hereFlyOf(node)
+				local e = Own.hereFlyOf(node)
+				e.budget, e.far = budget, far
+				fly[n] = e
 			end
 		end
 	end
@@ -18660,8 +18672,9 @@ end
 
 -- The poll's flight path line (Own.hereTick, after the quest lines): while
 -- fewer than HERE_SHOW lines show and none is a flight path's, the nearest
--- flight master in reach shows, once the walk there is no long way round
--- (Own.hereMayShow; else it stays away for the zone). Allocation-free.
+-- flight master in reach shows, once the walk there is neither on another
+-- floor nor too far out of the way (Own.hereMayShow; else checked again
+-- later, as a hand-in is: Own.hereWalkWait). Allocation-free.
 function Own.hereFlyTick(c, px, py, timedOnly)
 	if Own.hereFlyN == 0 or timedOnly or Own.hereOnN >= Own.HERE_SHOW then return end
 	local on = Own.hereOn
@@ -18672,13 +18685,12 @@ function Own.hereFlyTick(c, px, py, timedOnly)
 	for j = 1, Own.hereFlyN do
 		local e = Own.hereFly[j]
 		local d = not quiet[e.goal] and Own.hereDistance(e, c, px, py)
-		if d and Own.hereIn(e, d) and Own.hereAgain(e) and not Own.hereMuted(e) and (not bestD or d < bestD) then best, bestD = e, d end
+		if d and (not bestD or d < bestD) and Own.hereIn(e, d) and Own.hereAgain(e) and not Own.hereMuted(e)
+			and not Own.hereWalkWait(e, c, px, py, d) then
+			best, bestD = e, d
+		end
 	end
-	if not best then return end
-	if not Own.hereMayShow(best, bestD) then
-		Own.hereQuiet[best.goal], Own.herePickC = true, nil
-		return
-	end
+	if not best or not Own.hereMayShow(best, bestD) then return end
 	-- Nearest first among the lines shown, after the route's next steps'.
 	local n, at = Own.hereOnN, Own.hereOnN + 1
 	for j = 1, n do

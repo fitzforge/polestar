@@ -3587,6 +3587,8 @@ L["Hiding Polestar leaves the arrow, its travel button and its arrival sound. Th
 L["How near the middle of its spawn area you must be for a suggestion to show. It goes again a little further out."] = "제안이 표시되려면 등장 지역의 중심에 얼마나 가까이 있어야 하는지입니다. 조금 더 멀어지면 다시 사라집니다."
 L["Flight paths you pass"] = "지나가는 비행 경로"
 L["Also a friendly flight master near you whose flight path you haven't learned yet. Learning it ticks the guide's later step for it too."] = "아직 배우지 않은 비행 경로가 있는 근처의 우호적인 비행 조련사도 포함합니다. 배우면 가이드의 이후 해당 단계도 완료됩니다."
+L["Flight paths: how far out of your way"] = "비행 경로: 경로에서 벗어나는 거리"
+L["The seconds of extra walking a flight master whose flight path you haven't learned may cost, to it and back on your way. One in the town you are in always shows; 0 keeps to those."] = "아직 배우지 않은 비행 경로가 있는 비행 조련사까지 갔다가 경로로 돌아오는 데 더 걸어도 되는 시간(초)입니다. 지금 있는 마을의 비행 조련사는 항상 표시되며, 0이면 그것만 표시합니다."
 L["Detour captions"] = "우회 설명"
 L["Under a walk in the journey, say when it goes round a town of the other faction: \"Detour around Southshore\". It only says so: the route and the arrow stay as they are."] = "여정의 걷기 구간 아래에 상대 진영 마을을 돌아갈 때 알려 줍니다: '사우스쇼어 우회'. 알려 주기만 할 뿐, 경로와 화살표는 그대로입니다."
 L["Manual check-offs and skips, current guide, from your last quest progress on."] = "현재 가이드의 수동 체크와 건너뛰기, 마지막 퀘스트 진행 지점부터."

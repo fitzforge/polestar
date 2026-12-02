@@ -3587,6 +3587,8 @@ L["Hiding Polestar leaves the arrow, its travel button and its arrival sound. Th
 L["How near the middle of its spawn area you must be for a suggestion to show. It goes again a little further out."] = "Lo cerca que debes estar del centro de su zona de aparición para que se muestre una sugerencia. Se retira un poco más lejos."
 L["Flight paths you pass"] = "Rutas de vuelo de paso"
 L["Also a friendly flight master near you whose flight path you haven't learned yet. Learning it ticks the guide's later step for it too."] = "También un maestro de vuelo amistoso cerca de ti cuya ruta de vuelo aún no has aprendido. Al aprenderla también se marca el paso posterior de la guía para ella."
+L["Flight paths: how far out of your way"] = "Ruta de vuelo: cuánto desvío"
+L["The seconds of extra walking a flight master whose flight path you haven't learned may cost, to it and back on your way. One in the town you are in always shows; 0 keeps to those."] = "Los segundos de caminata extra que puede costar un maestro de vuelo cuya ruta de vuelo aún no has aprendido, hasta él y de vuelta a tu camino. Uno en la ciudad en la que estás siempre se muestra; 0 se limita a esos."
 L["Detour captions"] = "Avisos de rodeo"
 L["Under a walk in the journey, say when it goes round a town of the other faction: \"Detour around Southshore\". It only says so: the route and the arrow stay as they are."] = "Bajo un tramo a pie del trayecto, indica cuándo rodea un pueblo de la otra facción: «Rodeo para evitar Costasur». Solo lo indica: la ruta y la flecha no cambian."
 L["Manual check-offs and skips, current guide, from your last quest progress on."] = "Marcas manuales y pasos saltados, guía actual, a partir de tu último progreso en misiones."
