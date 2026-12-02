@@ -3262,8 +3262,20 @@ GF.Part(function(GF)
 		-- are level 32-35") and what else there is: this guide's quests still
 		-- worth doing near the player (a click shows the first one's step), and
 		-- a dungeon at the character's level, one line that opens its page
-		-- (UI.DungeonToast.GrindLine, worked out once per step and level).
-		local function addGrind(goal)
+		-- (UI.DungeonToast.GrindLine, worked out once per step and level). A
+		-- grind of over an hour at the player's pace puts that dungeon first
+		-- (leadGrind, before the goal's row: UI.DungeonToast.GrindLead, #4948);
+		-- `led`: it did.
+		local function leadGrind(goal)
+			if goal.t ~= "level" or not GF.live then return false end
+			local DT = UI.DungeonToast
+			local d = DT and DT.GrindLead and DT.GrindLead(guide, view, goal)
+			if not d then return false end
+			local l = addLine("dungeon", "icon-dungeon", "dungeon", d.lead, nil, d.name, false)
+			l.psDungeon = d
+			return true
+		end
+		local function addGrind(goal, led)
 			if goal.t ~= "level" or not GF.live then return end
 			local h = goal.status ~= "done" and GF.On("leftOut") and E.GrindHint and E.GrindHint(view.index)
 			if h then
@@ -3289,6 +3301,7 @@ GF.Part(function(GF)
 				l.psBack = back
 				l.Chevron:SetTexture(Theme.Media("chevron-right"))
 			end
+			if led then return end
 			local DT = UI.DungeonToast
 			local d = DT and DT.GrindLine and DT.GrindLine(guide, view, goal)
 			if not d then return end
@@ -3321,8 +3334,9 @@ GF.Part(function(GF)
 			-- Every goal of the step in written order, the other persons' named
 			-- on their rows and stepped back while open.
 			for _, goal in ipairs(cardGoals(view, groups, focus)) do
+				local led = leadGrind(goal)
 				addRow(goal, rowWho(goal, groups, focus), focus ~= nil and goal.group ~= focus)
-				addGrind(goal)
+				addGrind(goal, led)
 			end
 		else
 			-- The focus person's other groups on the same visit (Thundris
@@ -3456,8 +3470,9 @@ GF.Part(function(GF)
 			for i, goal in ipairs(list) do
 				local k = kept[i]
 				if k == true then
+					local led = leadGrind(goal)
 					addRow(goal, nil, false)
-					addGrind(goal)
+					addGrind(goal, led)
 				elseif k then
 					addRow(goal, nil, false, k)
 				elseif model.doneOpen or inPlace then

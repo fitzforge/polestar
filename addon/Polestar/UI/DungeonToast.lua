@@ -559,6 +559,74 @@ function DT.GrindLine(guide, view, goal)
 	return c.pick
 end
 
+-- When the grind would take long (#4948, a player 1.3 levels behind the
+-- route at 5,800 XP an hour: nearly 23 hours to level 44), the dungeon leads
+-- the step: its line comes before the level goal's row and says what its
+-- quests give toward the level ("Run Wailing Caverns (17–24) with a group: 2
+-- quests, +1.4 levels toward level 21."), and the goal's row follows with the
+-- grind's time at the player's pace (UI.GoalSubline,
+-- DT.GrindLeadSeconds). Long: the XP still to grind (the goal's XP to go less
+-- what the finished quests give) at the XP tracker's rate (QoL.GetXPStats:
+-- none while it is off or has no rate yet) takes over LEAD seconds; once it
+-- leads for a goal, it keeps leading until under LEAD_BACK, so a rate that
+-- moves a little around the hour does not swap the rows at every kill. Under
+-- that, or with no dungeon to run, the step stays as it was: the grind, then
+-- "Or run ...".
+--
+--   UI.DungeonToast.GrindSeconds(goal) -> seconds | nil     the grind's time at the player's pace
+--   UI.DungeonToast.GrindLead(guide, view, goal) -> pick | nil   pick.lead: the leading line's text
+--   UI.DungeonToast.GrindLeadSeconds(goal) -> seconds | nil  the time, for the goal GrindLead last led with
+DT.LEAD, DT.LEAD_BACK = 3600, 3000
+
+function DT.GrindSeconds(goal)
+	if type(goal) ~= "table" or goal.t ~= "level" or type(goal.xpLeft) ~= "number" then return nil end
+	local xp = goal.xpLeft - (goal.readyXp or 0)
+	local Q = ns.QoL
+	if xp <= 0 or not (Q and Q.GetXPStats) then return nil end
+	local st = Q.GetXPStats()
+	local rate = type(st) == "table" and type(st.rate) == "number" and st.rate or 0
+	if rate <= 0 then return nil end
+	return xp / rate * 3600
+end
+
+-- The leading line's text for pick, grinding to level `to`: what the
+-- quests to take now give (Dungeons.QuestXP's ready ones, as the dungeon's
+-- page counts them), when known.
+local function leadText(pick, to)
+	local Dg, LT = D(), UI.LevelTip
+	local range = UI.LevelRange(pick.minLevel, pick.maxLevel)
+	if pick.take == 0 then return format(L["Run %s (%s) with a group for a faster climb to level %d."], pick.name, range, to) end
+	local xs = Dg.QuestXP and Dg.QuestXP(pick.key)
+	local levels = xs and not xs.maxed and xs.ready and xs.ready.levels or 0
+	if levels > 0 and LT and LT.Text then
+		local worth = LT.Text(levels)
+		if pick.take == 1 then return format(L["Run %s (%s) with a group: 1 quest, %s toward level %d."], pick.name, range, worth, to) end
+		return format(L["Run %s (%s) with a group: %d quests, %s toward level %d."], pick.name, range, pick.take, worth, to)
+	end
+	if pick.take == 1 then return format(L["Run %s (%s) with a group: 1 quest to pick up first."], pick.name, range) end
+	return format(L["Run %s (%s) with a group: %d quests to pick up first."], pick.name, range, pick.take)
+end
+
+function DT.GrindLead(guide, view, goal)
+	local c = grind
+	local pick = DT.GrindLine(guide, view, goal)
+	local to = tonumber(goal.level)
+	local seconds = pick and to and DT.GrindSeconds(goal)
+	local led = c.ledGoal ~= nil and c.ledStep == c.step and c.ledIndex == c.goal and c.ledGuide == c.guide
+	if not (seconds and seconds > (led and DT.LEAD_BACK or DT.LEAD)) then
+		c.ledGoal, c.ledSeconds = nil, nil
+		return nil
+	end
+	if pick.lead == nil or pick.leadTo ~= to then pick.lead, pick.leadTo = leadText(pick, to), to end
+	c.ledGoal, c.ledSeconds, c.ledGuide, c.ledStep, c.ledIndex = goal, seconds, c.guide, c.step, c.goal
+	return pick
+end
+
+function DT.GrindLeadSeconds(goal)
+	local c = grind
+	return goal ~= nil and c.ledGoal == goal and c.ledSeconds or nil
+end
+
 function DT.GrindOpen(key)
 	local Dg = D()
 	return Dg and Dg.Open and Dg.Open(key) or false

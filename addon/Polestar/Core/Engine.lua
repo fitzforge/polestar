@@ -19907,6 +19907,26 @@ function Engine.Skip()
 	return s
 end
 
+-- Before the step on screen is skipped (the window's Skip, #4948): when it
+-- grinds to a level (an open `level` goal for the character) and the
+-- player, with their share of the level, is more than SKIP_BEHIND levels
+-- under the quests the guide takes after it (Engine.GrindHint's lowest),
+-- { level = those quests' level, you = the player's level }: skipped, the
+-- route would send them on to quests that are too much for them (a
+-- Riverglades player at 42.7 skipping "Level 44 on the Eastsea pirates"
+-- into level 44 quests). Else nil.
+Own.SKIP_BEHIND = 1
+function Engine.SkipWarning()
+	if not (guide and current) then return nil end
+	refreshPlayer()
+	local h = Engine.GrindHint(current)
+	if not (h and h.lo) then return nil end
+	local lvl, max = player.level or 1, player.xpMax or 0
+	local at = lvl + (max > 0 and (player.xp or 0) / max or 0)
+	if h.lo - at <= Own.SKIP_BEHIND then return nil end
+	return { level = h.lo, you = lvl }
+end
+
 -- A feeder step skipped stays out of the guide's next prefix
 -- (Own.feederChain): its quests join CharState().feedSkips, and those new
 -- there are added to `feed` (what the skip's undo gives back).
