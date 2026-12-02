@@ -316,6 +316,7 @@
 	"qol.autoBind",
 	"qol.autoReleasePvP",
 	"qol.autoRepair",
+	"qol.autoReplaceEnchant",
 	"qol.availableQuests",
 	"qol.bagGlow",
 	"qol.bagSpace",
