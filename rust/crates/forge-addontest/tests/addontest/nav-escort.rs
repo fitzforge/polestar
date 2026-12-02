@@ -158,10 +158,7 @@ fn out_of_sight_after_three_seconds_unseen_and_each_state_holds_two_seconds() {
 		stub.advance(1.0); r.plateGone = arrow().mode
 		emit(r)"#,
 	);
-	assert_eq!(
-		out,
-		json!({ "seen": "escort", "within": "escort", "gone": "travel", "held": "travel", "back": "escort", "plate": "escort", "plateWithin": "escort", "plateGone": "travel" })
-	);
+	assert_eq!(out, json!({ "seen": "escort", "within": "escort", "gone": "travel", "held": "travel", "back": "escort", "plate": "escort", "plateWithin": "escort", "plateGone": "travel" }));
 }
 
 #[test]
