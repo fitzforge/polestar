@@ -937,7 +937,7 @@ step The Stockade
   zone Stormwind City
   tip The Stockade is a dungeon for a group of five, about levels 23 to 29, and a run takes under an hour. Its gate is Warden Thelwater's, south of the Cathedral Square.
   tip Inside: the Defias prisoners, convicts and insurgents for Thelwater, Dextren Ward's hand for Millstipe, and Bazil Thredd at the far end.
-  enter "The Stockade" @52.4,70.0
+  enter "The Stockade" @50.8,67.0 live
   complete 387                            -- Quell the Uprising
   complete 377                            -- Crime and Punishment: Dextren Ward
   complete 391                            -- The Stockade Riots: Bazil Thredd

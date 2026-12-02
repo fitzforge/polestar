@@ -355,15 +355,18 @@ step The Flame's Casing
   collect 10552 quest 3452.1 @23.5,36.5 map 1427
 
 step Velarok Windblade
+  when level>=52
   turnin 3452
   accept 3453
 
 step The Torch of Retribution
   when onquest 3453
+  when level>=52
   tip Listen to Velarok's story once more.
   talk 8479 quest 3453.1 @39.1,39.0 map 1427
 
 step Velarok Windblade
+  when level>=52
   tip The Torch of Retribution lies on the ground at Velarok's feet; Squire Maltrake stands beside him.
   turnin 3453
   accept 3454
@@ -373,6 +376,7 @@ step Velarok Windblade
   accept 3463                         -- Squire Maltrake
 
 step Sentry Braziers
+  when level>=52
   use 10515 quest 3463.4 @33.3,54.5 map 1427
   interact 149032 quest 3463.4 @33.3,54.5 map 1427
   use 10515 quest 3463.1 @35.7,60.7 map 1427
@@ -383,6 +387,7 @@ step Sentry Braziers
   interact 149031 quest 3463.3 @50.1,54.8 map 1427
 
 step Squire Maltrake
+  when level>=52
   tip Back north to Squire Maltrake beside Velarok.
   turnin 3463
   accept 3481 object 149502
@@ -416,6 +421,7 @@ step Sha'ni Proudtusk
   accept 3822
 
 step Krom'Grul
+  when level>=53
   tip Krom'Grul walks the caves and mine tunnels of Dreadmaul Rock; if he isn't home, clear the ogres around the entrances until he comes back.
   collect 11058 quest 3822            -- Below ground
 
