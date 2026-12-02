@@ -2,9 +2,9 @@ name: Forge
 
 # The Rust pipeline (rust/): format, lints, tests, the minimum Rust version, the wasm32 build of
 # the crates the addon's browser tools use, and release builds of the forge binary on Linux,
-# Windows and macOS (on pushes to main and next and on tags only, not on pull requests: they test
-# nothing the check job doesn't, and the Windows build added 10-15 minutes to every pull request). A
-# tag `forge-v*` also attaches the builds to a GitHub release. push and
+# Windows and macOS (on pushes to main and on tags only: they test nothing the check job doesn't, the
+# Windows build added 10-15 minutes to every pull request, and on next a macOS build waited hours for a
+# hosted runner after every merge). A tag `forge-v*` also attaches the builds to a GitHub release. push and
 # pull_request only: a pull request's code never runs with this repository's secrets or write token.
 # The addon's Lua tests (forge-addontest: addon/ on the client stub tests/lua) read the addon, the
 # stub, the guides and the committed data (data/, forever-db/); they run from one set of test
@@ -357,7 +357,7 @@ jobs:
   build:
     name: Build ${{ matrix.name }}
     needs: check
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && github.ref != 'refs/heads/next'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     strategy:
