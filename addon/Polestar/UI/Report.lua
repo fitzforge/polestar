@@ -52,9 +52,12 @@ local UI_SEP = "  \194\183  "
 ---------------------------------------------------------------------------
 
 -- Text as it reads: the client's colour and texture codes out, escaped
--- pipes kept.
+-- pipes kept. A coin icon (ns.CoinSymbols) becomes its letter, so an amount
+-- keeps its units.
+local COIN_LETTER = { Gold = "g", Silver = "s", Copper = "c" }
 local function plain(s)
 	s = tostring(s or ""):gsub("||", "\1")
+	s = s:gsub("|TInterface\\MoneyFrame\\UI%-(%a+)Icon[^|]*|t", COIN_LETTER)
 	s = s:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("|T.-|t", "")
 	return (s:gsub("\1", "||"))
 end
@@ -606,7 +609,8 @@ for rank, keys in ipairs({
 		"qol.questBagMarks", "qol.questLevels", "qol.questTimerAlerts", "qol.instanceTrack", "qol.hideQuestTracker",
 		"qol.guideHighlight", "qol.guideDim", "qol.nameplateIcons", "ui.newInForever" },
 	{ "qol.targetButton", "qol.targetPlate", "qol.targetAnnounce", "qol.guideNameTarget", "qol.markTarget", "qol.pingTarget",
-		"qol.markMob", "qol.markNpc", "qol.itemButton", "qol.questLoot", "qol.bagGlow", "qol.rareButton", "qol.hearthButton" },
+		"qol.markMob", "qol.markNpc", "qol.itemButton", "qol.questLoot", "qol.bagGlow", "qol.rareButton", "qol.hearthButton",
+		"qol.hideButtonsWithGuide" },
 	{ "qol.wearOffer", "qol.rewardHighlight" },
 }) do
 	for _, k in ipairs(keys) do RANK_KEY[k] = rank end

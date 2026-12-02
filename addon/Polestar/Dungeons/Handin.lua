@@ -494,8 +494,15 @@ local function errandGoals(key, rec, from, p, direct)
 		-- A direct one's items are counted in the bags: its quest never enters the log.
 		local goal = { t = "collect", quest = not direct and rec.id or nil, oi = not direct and oi or nil, title = rec.title, item = o.id,
 			itemName = item.name or o.text, count = o.count or 1, map = spot.map, x = spot.x, y = spot.y, f = spot.f == "e" and "e" or nil }
+		-- An object with the item's own name is the item lying there (#4929):
+		-- `from` is the item's name, which Engine's goalText leaves out, as in
+		-- a compiled guide. Compared in English, as Lookup/Guide.lua's itemFrom
+		-- does: the item reads in the client's language, an object no names
+		-- pack has stays English. Its id and kind stay.
+		local english = kind == "object" and src and goal.itemName and C.EnglishName and C.EnglishName("object", src.id)
+		local itself = english and english == C.EnglishName("item", o.id)
 		if src and src.name then
-			goal.from, goal.fromId, goal.fromKind = src.name, src.id, kind
+			goal.from, goal.fromId, goal.fromKind = itself and goal.itemName or src.name, src.id, kind
 			-- A seller (one of the character's side, Lookup.QuestEnd) is no kill.
 			local fac = src.faction
 			if fac == "A" or fac == "H" or fac == "AH" then
