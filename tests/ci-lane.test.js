@@ -243,3 +243,20 @@ test('every check next requires reports for a merge group, from a workflow that 
 	assert.doesNotMatch(mq, /actions\/checkout|uses:/, 'merge-queue.yml runs no code from the repository');
 	assert.match(workflow('forge.yml'), /^ {4}if: github\.event_name == 'push'$/m, 'the release builds run on pushes only, not for merge groups');
 });
+
+// The forge and addon test binary caches are keyed by git's ids of the rust/ tree and the client stub's
+// simulate.lua, read from the checked-out commit: instant, where hashFiles('rust/**') read every file and timed
+// out at 120 s on a busy self-hosted runner. Every workflow computes them alike, so one run's cache serves the others.
+test('the forge and addon test binary cache keys are git object ids of rust/ and the stub, alike in every workflow', () => {
+	const want = (prefix) => `run: |\n${' '.repeat(10)}rust=$(git rev-parse HEAD:rust)\n${' '.repeat(10)}stub=$(git rev-parse HEAD:tests/lua/simulate.lua)\n${' '.repeat(10)}echo "key=${prefix}-$rust-$stub" >> "$GITHUB_OUTPUT"\n`;
+	const seen = [];
+	for (const f of fs.readdirSync(WORKFLOWS).filter((n) => /\.ya?ml$/.test(n))) {
+		const text = workflow(f);
+		assert.doesNotMatch(text, /hashFiles\('rust\/\*\*'/, `${f}: no hashFiles walk over rust/`);
+		for (const m of text.matchAll(/key=(forge-quick|addontest-bin)-(\$\{\{ runner\.os \}\}|Linux)-/g)) {
+			assert.ok(text.includes(want(`${m[1]}-${m[2]}`)), `${f}: the ${m[1]} key from git's ids`);
+			seen.push(`${f} ${m[1]}`);
+		}
+	}
+	for (const f of ['ci.yml forge-quick', 'ci-data.yml forge-quick', 'next-gates.yml forge-quick', 'forge.yml addontest-bin', 'next-gates.yml addontest-bin']) assert.ok(seen.includes(f), `${f}: ${seen}`);
+});
