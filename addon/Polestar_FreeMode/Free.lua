@@ -292,10 +292,92 @@ local function questXP(rec, qlvl, level)
 	return floor(rec.xp * (share and share(level, qlvl) or 1) + 0.5)
 end
 
--- One held quest -> its row { quest, title, step, ready, xp, effort, qlvl,
--- hard, started, place, travel, open, mobs, ender } (Order.lua's row): its
--- step is Lookup's quest step (the giver's accept left out: it is held) with
--- the open goals' places measured from `from`.
+-- Whether reputation with faction `id` is Exalted already (more is worth nothing).
+local function exalted(id)
+	if not (GetFactionInfoByID and type(id) == "number") then return false end
+	local _, _, standing = GetFactionInfoByID(id)
+	return standing == 8
+end
+
+-- What a quest's rewards are worth at the level cap, in copper (Order.REWARDS)
+-- -> { known (the base and its items), items (what they are worth: an
+-- upgrade's worth or their sell price), upgrade (one of them is a gear
+-- upgrade), money, rep (copper), repPoints, repFaction (the faction most of
+-- it is with) }: money and rep nil when the data does not know them
+-- (Free.Steps counts the median of the rest then). Items: a gear upgrade
+-- among the choices or the fixed rewards (ns.Gear), else what the best
+-- choice and the fixed rewards sell for, as far as the client knows the
+-- items yet.
+local function rewardValue(rec)
+	local R, G = Order.REWARDS, ns.Gear
+	local w = { items = 0 }
+	if rec and G and G.IsUpgrade and G.SellPrice then
+		local function worth(id)
+			if G.IsUpgrade("item:" .. id) then
+				w.upgrade = true
+				return R.upgrade
+			end
+			return tonumber(G.SellPrice(id)) or 0
+		end
+		local best = 0
+		for _, id in ipairs(rec.choices or {}) do best = max(best, worth(id)) end
+		w.items = best
+		for _, id in ipairs(rec.rewards or {}) do w.items = w.items + worth(id) end
+	end
+	w.known = R.base + w.items
+	w.money = rec and tonumber(rec.money) or nil
+	if rec and type(rec.rep) == "table" then
+		local points, most = 0, 0
+		for _, e in ipairs(rec.rep) do
+			local amount = tonumber(e.value) or 0
+			if amount > 0 and not exalted(e.faction) then
+				points = points + amount
+				if amount > most then w.repFaction, most = e.faction, amount end
+			end
+		end
+		w.repPoints, w.rep = points, points * R.rep
+	end
+	return w
+end
+
+-- The reward a level-cap row shows in place of its XP: the part of its worth
+-- that counts most -> text, tooltip line | nil. Money ("1g 20s"),
+-- reputation ("+250 rep", the faction in the tooltip), a gear upgrade (the
+-- upgrade arrow) or what its items sell for; "—" when nothing is known yet,
+-- or nothing is given. Nil below the cap.
+function Free.Reward(row)
+	local w = row and row.worth
+	if not w then return nil end
+	local R = Order.REWARDS
+	local best, bestV = nil, 0
+	local function consider(kind, v)
+		if v and v > bestV then best, bestV = kind, v end
+	end
+	consider("upgrade", w.upgrade and R.upgrade or nil)
+	consider("money", w.money)
+	consider("rep", w.rep)
+	if not w.upgrade then consider("items", w.items) end
+	if best == "upgrade" then
+		local T = ns.Theme
+		return "|T" .. T.Media("qol-upgrade") .. ":0|t " .. L["upgrade"], L["A gear upgrade among its rewards"]
+	elseif best == "money" then
+		return ns.MoneyText(w.money), nil
+	elseif best == "rep" then
+		local name = GetFactionInfoByID and w.repFaction and GetFactionInfoByID(w.repFaction)
+		return format(L["+%s rep"], ns.Thousands(w.repPoints)), name and format(L["+%s reputation with %s"], ns.Thousands(w.repPoints), name) or nil
+	elseif best == "items" then
+		return ns.MoneyText(w.items), L["What its rewards sell for"]
+	end
+	if w.money == nil and w.rep == nil then return "\226\128\148", L["Reward not known yet"] end
+	return "\226\128\148", L["No gold, reputation or gear upgrade"]
+end
+
+-- One held quest -> its row { quest, title, step, ready, xp, gain, effort,
+-- qlvl, hard, started, place, travel, open, mobs, ender } (Order.lua's row):
+-- its step is Lookup's quest step (the giver's accept left out: it is held)
+-- with the open goals' places measured from `from`. Its gain is its XP; at
+-- the level cap (Free.Maxed) its rewards' worth (`worth`: known, money, rep;
+-- Free.Steps fills in the gaps) and no XP.
 local function questRow(q, from, p, details)
 	local C, K = Codex(), ns.Compat
 	local rec = C and C.Quest(q)
@@ -304,7 +386,13 @@ local function questRow(q, from, p, details)
 	local lines = not ready and K.GetQuestObjectives(q) or nil
 	local qlvl = K.GetQuestLevel(q) or (rec and rec.level)
 	local row = { quest = q, title = title, ready = ready, qlvl = qlvl, effort = Order.Effort(lines, ready, p.level) }
-	row.xp = questXP(rec, qlvl, p.level)
+	if Free.Maxed() then
+		row.worth = rewardValue(rec)
+		row.money = row.worth.money
+	else
+		row.xp = questXP(rec, qlvl, p.level)
+		row.gain = row.xp
+	end
 	row.hard = (qlvl and qlvl >= p.level + HARD_ABOVE) and true or false
 	for _, line in ipairs(lines or {}) do
 		if line.finished or (line.numFulfilled or 0) > 0 then row.started = true end
@@ -343,6 +431,7 @@ local function questRow(q, from, p, details)
 			end
 		end
 		if details and g.t == "turnin" and row.xp then g.rewards = { xp = row.xp } end
+		if details and g.t == "turnin" and row.money and row.money > 0 then g.rewards = { money = row.money } end
 	end
 	if not hasEnd then
 		-- No place for its hand-in (or none of it in the data): the quest's
@@ -404,7 +493,7 @@ local WHY = {
 	way = function() return L["hand-in on the way"] end,
 	started = function() return L["started"] end,
 	nearest = function() return L["nearest"] end,
-	xp = function() return L["most XP for the trip"] end,
+	xp = function() return Free.Maxed() and L["best rewards for the trip"] or L["most XP for the trip"] end,
 	held = function() return L["kept while you walk"] end,
 }
 
@@ -628,6 +717,30 @@ local function skippedQuests()
 	return f.skip or {}
 end
 
+-- At the level cap, each row's gain: its rewards' known worth, plus its money
+-- and reputation, each the median of the rows that know it where the data
+-- does not (a quest with unknown rewards never sinks below one known to
+-- give nothing). Below the cap the gain is the XP, set already.
+local function fillWorth(...)
+	local all, money, rep = {}, {}, {}
+	for _, list in ipairs({ ... }) do
+		for _, r in ipairs(list) do
+			if r.worth then
+				all[#all + 1] = r
+				if r.worth.money then money[#money + 1] = r.worth.money end
+				if r.worth.rep then rep[#rep + 1] = r.worth.rep end
+			end
+		end
+	end
+	sort(money)
+	sort(rep)
+	local mMoney = money[floor((#money + 1) / 2)] or 0
+	local mRep = rep[floor((#rep + 1) / 2)] or 0
+	for _, r in ipairs(all) do
+		r.gain = r.worth.known + (r.worth.money or mMoney) + (r.worth.rep or mRep)
+	end
+end
+
 function Free.Steps(from)
 	from = from or ns.PlayerPoint()
 	worldAt = {}
@@ -641,6 +754,7 @@ function Free.Steps(from)
 			if skip[q] and q ~= f.pin then skipped[#skipped + 1] = r else rows[#rows + 1] = r end
 		end
 	end
+	fillWorth(rows, skipped)
 	local rule = pick()
 	rows = Order.Sort(rows, rule, f.pin, lastFirst, direct)
 	local steps, info = {}, { rows = rows, why = whyText(rows, rule, f.pin), quests = {} }
@@ -657,7 +771,7 @@ function Free.Steps(from)
 		end
 	end
 	for i, r in ipairs(rows) do
-		if rule == "xp" and r.rate and r.rate > 0 then
+		if rule == "xp" and r.xp and r.rate and r.rate > 0 then
 			local text = format(L["About %s XP a minute"], ns.Thousands(floor(r.rate + 0.5)))
 			r.step.note = r.step.note and (text .. ". " .. r.step.note) or text
 		end
@@ -1175,7 +1289,8 @@ function Free.MenuItems()
 	items[2] = { text = L["Turn off Free mode"], icon = "close", onClick = Free.Stop,
 		tip = back and format(L["Takes you back to %s"], back) or L["Leaves you with no guide open: pick one under Guides."] }
 	local rule = Free.Pick()
-	local ORDER_ROW = { balanced = L["Order: balanced"], near = L["Order: nearest first"], xp = L["Order: most XP a minute first"] }
+	local ORDER_ROW = { balanced = L["Order: balanced"], near = L["Order: nearest first"],
+		xp = Free.Maxed() and L["Order: best rewards first"] or L["Order: most XP a minute first"] }
 	for _, r in ipairs(Free.ORDERS) do
 		items[#items + 1] = { text = ORDER_ROW[r], icon = "sliders", checked = r == rule, tip = Free.PickRule(r), onClick = function() Free.SetPick(r) end }
 	end
@@ -1207,7 +1322,8 @@ function Free.Command(arg)
 	if arg == "off" or arg == "back" then return Free.Stop() end
 	if arg == "balanced" then return Free.SetPick("balanced") end
 	if arg == "nearest" or arg == "near" then return Free.SetPick("near") end
-	if arg == "xp" then return Free.SetPick("xp") end
+	-- At the level cap the third order is the best rewards: either word picks it.
+	if arg == "xp" or arg == "rewards" then return Free.SetPick("xp") end
 	if arg == "on" then
 		local ok, why = Free.Start()
 		if not ok then Free.Say(why) end
