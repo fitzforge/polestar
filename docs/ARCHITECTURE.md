@@ -4637,8 +4637,11 @@ Polestar.Nav.API.Estimate(fromMap, fromX, fromY, toMap, toX, toY) -> seconds | n
     -- (up to its 40 ms cap). Once a frame has spent 25 ms planning estimates (Polestar's own
     -- included) no new plan starts for the API and the answer is nil, "busy": ask again next frame
 Polestar.Nav.API.Navigate(owner, map, x, y, title) -> true | false   -- owner: a non-empty string
-Polestar.Nav.API.Cancel(owner) -> true | false  -- that owner's target, while it is the one shown, lets go
+Polestar.Nav.API.Cancel(owner) -> true | false  -- releases that owner's override, even while a hold is shown
 Polestar.Nav.API.Active() -> active, owner      -- anything guided to; owner while an API caller's target shows
+-- Minor 2: keep the Engine waypoint out of the arrow until every suppressing owner releases it.
+Polestar.Nav.API.SuppressEngine(owner, on) -> true | false  -- on: boolean; owner: non-empty string
+    -- Holds and explicit overrides still show, and Engine progression continues.
 -- Minor 1 (Polestar.Nav.API.minor): for an addon that shows Polestar's target itself (a world pin, a bar)
 Polestar.Nav.API.Target() -> t | nil            -- a new table each call: { map, x, y, title, kind, quest, area,
     -- search, handedOff, next }; map, x, y in C_Map's terms (0-1 of the map's live frame, Nav.LiveCoords);

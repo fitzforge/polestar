@@ -21,7 +21,8 @@
 --           (no new plan starts once this frame has spent 25 ms on estimates; ask
 --           again next frame)
 --       API.Navigate(owner, map, x, y, title) -> true | false   point the arrow there
---       API.Cancel(owner) -> true | false   the owner's target, while shown, lets go
+--       API.Cancel(owner) -> true | false   releases the owner's override, including under a hold
+--       API.SuppressEngine(owner, on) -> true | false   keep the Engine target out until all owners release it
 --       API.Active() -> active, owner       anything guided to; owner when an API caller set it
 --     While the death helper holds the arrow (Nav.Hold) an owner's target waits underneath, theirs again once it lets go.
 --     Minor 1, for an addon that shows the target itself:
@@ -406,9 +407,10 @@ function API.Navigate(owner, map, x, y, title)
 end
 
 function API.Cancel(owner)
-	if not (owned and owned.owner == owner and Nav.GetTarget() == owned.target) then return false end
-	owned = nil
-	Nav.ReleaseTarget()
+	if not (owned and owned.owner == owner) then return false end
+	local previous = owned
+	if not Nav.ReleaseTarget(previous.target) then return false end
+	if owned == previous then owned = nil end
 	return true
 end
 
@@ -420,7 +422,14 @@ end
 
 -- Minor 1: Target, Follow, Unfollow and Dismiss, for an addon that shows
 -- Polestar's target itself (a world pin, a bar with its name and distance).
-API.minor = 1
+API.minor = 2
+
+-- Minor 2: suppress only the Engine target, independently for each owner.
+function API.SuppressEngine(owner, on)
+	if not ownerName(owner) or type(on) ~= "boolean" then return false end
+	Nav.SuppressEngine(owner, on)
+	return true
+end
 
 -- A point in 0-1 of `map`'s live frame (as C_Map takes it), from a route
 -- point in world space; nil when it lies outside the map.
