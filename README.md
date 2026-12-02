@@ -454,9 +454,9 @@ from authors you trust.
 ### Import strings
 
 A short guide shared as a single line of text (a quest chain, an item, a
-mount, an errand) can be pasted on the **Import page** without installing
-anything: `/polestar import` opens it, or follow the foot of the hub's left
-rail above Options. Polestar shows what the guide is before saving it, says
+mount, an errand) can be pasted under **Settings, Community guides, Import a guide**
+without installing anything: `/polestar import` opens it, or follow the last
+row of the guide menu's Community guides list. Polestar shows what the guide is before saving it, says
 why when it turns one down, offers **Update** for a newer version and keeps
 your progress, and lists your imported guides with **Delete**. Imported guides
 appear in the guide menu under **Community guides > Imported**, credited to
@@ -498,7 +498,7 @@ site walks through every step.
 ## Polestar Client
 
 The [Polestar Client](https://polestar.guide/client) is a small desktop app for
-Windows, macOS and Linux (beta, 0.1.9). It finds WoW: Forever on your
+Windows, macOS and Linux (beta, 0.1.10). It finds WoW: Forever on your
 computer and:
 
 - **installs and updates Polestar's addons**: Polestar, the Recorder and
@@ -519,7 +519,7 @@ computer and:
   info").
 
 Download it from [polestar.guide/client](https://polestar.guide/client) or the
-[Client's GitHub release](https://github.com/fitzforge/polestar/releases/tag/client-v0.1.9);
+[Client's GitHub release](https://github.com/fitzforge/polestar/releases/tag/client-v0.1.10);
 its source is in [apps/client](apps/client).
 
 <p align="center">
@@ -642,16 +642,15 @@ its source is in [apps/client](apps/client).
   goal's cycle button picks another. In the starting zones, a character who
   already has a profession gets its Camping 101 quest at the campfire too,
   handed in at the trainer on the way.
-- **Materials and the Auction House.** A crafting, Cooking or First Aid
-  guide asks once how to get its materials: Mix, Gather, Buy or Later. Every
-  skill range has an Auction House step for what it can buy there, gather
-  steps name the skill they need, and counts include your bank, mail and
-  what you bought. The Materials window (`/polestar materials`) lists every
-  material ahead with what is still to get, and a shopping list stands
-  beside the game's Auction House window (`/polestar ah`), sent to
-  Auctionator when it is installed. Quest items better bought than farmed
-  get a reminder in cities with an Auction House. The default for new
-  guides is under Options > Guide > Professions.
+- **Materials and the Auction House.** In a crafting, Cooking or First Aid
+  guide each material's step shows its ways (farm it, gather it, the Auction
+  House, a vendor) and you pick one per material, any time; until you do,
+  the guide gathers what you can and buys the rest. Every skill range has an
+  Auction House step for what it can buy there, gather steps name the skill
+  they need, and counts include your bank, mail and what you bought. A
+  shopping list stands beside the game's Auction House window
+  (`/polestar ah`), sent to Auctionator when it is installed. Quest items
+  better bought than farmed get a reminder in cities with an Auction House.
 - **Class training reminder** every two levels (configurable): when your
   guide trains you within a few steps it says so, else it names the class
   trainer that fits your route. At
@@ -1153,7 +1152,9 @@ each section says what is missing.
 <summary>Quest item, target and Hearthstone buttons, XP per hour, selling greys and repairing, training, the best quest reward, instant quest text, answers to summons and invitations; Shift skips any of them once.</summary>
 
 
-Quest item, target and Hearthstone buttons; an item you loot that starts a
+Quest item, target and Hearthstone buttons (when the route casts a class
+teleport or hearths, the Hearthstone button offers that cast, and the step
+key casts it once it is off cooldown); an item you loot that starts a
 quest you can take shows on the quest item button, glowing, until you read
 it (the step's own item comes first); inside a dungeon or raid the quest
 tracker shows only that instance's quests and gives you your list back when
@@ -1306,7 +1307,13 @@ With the game's gamepad interface on (Options, Gamepad, Enable Gamepad UI)
 there are no slash commands: the game blocks gamepad actions after any
 addon command typed in chat, until the game freezes. Polestar's minimap
 button (on by default) and its key bindings open the guide and the
-settings instead, and Polestar keeps out of the game's own windows.
+settings instead, and Polestar keeps out of the game's own windows. To run
+a command anyway, use **Run a command**: it is in the minimap button's menu
+and on the Gamepad page of the settings, a small box of Polestar's own, not
+the chat. Type a command as you would after `/polestar` (`next`, `options`,
+`way 52 40`, `tetris`; `/ps options` and `/psrec on` work too), then press
+Enter. Escape, or B on the gamepad, closes it. It takes the keyboard while
+the gamepad interface is on.
 
 <details>
 <summary><b>Every slash command</b></summary>
@@ -1314,7 +1321,7 @@ settings instead, and Polestar keeps out of the game's own windows.
 | Command | What it does |
 |---|---|
 | `help` | List every command |
-| `show` | Show the guide window, and Polestar with it when it is hidden. `/polestar` alone shows or hides the window, with the action buttons and the rare and transport alerts; the arrow too only with **Hide the arrow with the guide** (Options, Guide, Arrow & routes), and never the arrow back to your corpse or a Spirit Healer |
+| `show` | Show the guide window, and Polestar with it when it is hidden. `/polestar` alone shows or hides the window, with the rare and transport alerts and the action buttons (these unless **Hide the buttons with the guide** is off: Options, Questing, Buttons); the arrow too only with **Hide the arrow with the guide** (Options, Guide, Arrow & routes), and never the arrow back to your corpse or a Spirit Healer |
 | `hide` | Hide everything Polestar shows, or bring it back, as a click on the minimap button does; `hide arrow` turns **Keep the arrow when hidden** on or off |
 | `guides` | Open the hub on Guides |
 | `options [page]` | Open the settings, optionally on a page |
@@ -1338,7 +1345,6 @@ settings instead, and Polestar keeps out of the game's own windows.
 | `bags` | Free bag slots and the cheapest junk |
 | `restock` | Amounts to restock at merchants: drink, food, ammo or an item |
 | `questlog` | List the quests in your log the route never hands in, each with Abandon |
-| `materials` | Show how the profession guide gets its materials (the Materials window) |
 | `ah` | Show the quest items and materials to buy at the Auction House |
 | `party [debug]` | Show or hide the party panel: each party member who also runs Polestar (level, step, what they still need); `debug` prints what party sync sends and hears, for a report |
 | `gear [item link]` | Gear advice: the weights in use, or compare an item |
@@ -1356,7 +1362,7 @@ settings instead, and Polestar keeps out of the game's own windows.
 | `talents` | Open the Talents section (talent plans: coming soon) |
 | `questdb` | Quest database status |
 | `packs` | Open Options > Community guides |
-| `import` | Open the Import page: paste a shared guide string to save it without installing an addon; `import clear` or `import delete` to remove it |
+| `import` | Open Settings, Community guides, Import a guide: paste a shared guide string to save it without installing an addon; `import clear` or `import delete` to remove it |
 | `gamepad` | Open Options > Gamepad: button names and key bindings |
 | `install` | Set Polestar up again, a page at a time (Install) |
 | `welcome` | Opens Install, as `install` does |
@@ -1797,6 +1803,8 @@ the guide-pack permission below does not cover them.
 The walks baked into the guides are drawn on Leffe's navigation maps (and on
 Polestar's own maps where his have no way), used with Leffe's full
 permission; his map files are not part of the addon.
+
+Profession routes: based on the guides by Peter at WoW-Professions.com.
 
 [LICENSE-EXCEPTION.md](LICENSE-EXCEPTION.md) adds a permission under section
 7: guide packs produced by Polestar's compiler and import strings produced by

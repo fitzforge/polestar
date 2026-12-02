@@ -116,19 +116,19 @@ function C.stepInteract()
 		search = "interact, interact key, talk, loot, one button, keybind, hotkey" }
 end
 -- The Hearthstone's two buttons, each its own switch, side by side wherever
--- both show (the action set's Hearthstone, the travel button under the
+-- both show (the action set's Hearthstone, the travel button on the
 -- arrow): their labels say which is which. The travel button's row is the
 -- Nav module's setting (Nav/Prompts.lua), here when it is loaded.
-local HEARTH_HELP = L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth. Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."]
-local TRAVEL_HELP = L["Under the arrow, while the route's next leg is your Hearthstone, a teleport or a portal: a button that casts it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."]
+local HEARTH_HELP = L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the arrow's icon casts it too). Bindable. The travel button on the arrow is a switch of its own: turning this one off leaves that one on."]
+local TRAVEL_HELP = L["While the route's next leg is your Hearthstone, a teleport or an item, the arrow shows its icon: click the icon to cast it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."]
 function C.hearthButton()
 	return { kind = "toggle", key = "qol.hearthButton", label = L["Hearthstone in the button set"], help = HEARTH_HELP,
-		search = "hearth, hearthstone, hs, hs button, hearth button, action button, keybind, hotkey" }
+		search = "hearth, hearthstone, hs, hs button, hearth button, action button, keybind, hotkey, teleport, astral recall, moonglade" }
 end
 function C.castPrompt()
 	local Nav = ns.Nav
 	if not (Nav and Nav.prompts) then return nil end
-	local c = { kind = "toggle", key = "nav.castPrompt", label = L["Travel button under the arrow"], help = TRAVEL_HELP,
+	local c = { kind = "toggle", key = "nav.castPrompt", label = L["Travel button on the arrow"], help = TRAVEL_HELP,
 		search = "hearth, hearthstone, hs, hs button, teleport, portal, cast button, travel spell, arrow" }
 	return Nav.HandoffOption and Nav.HandoffOption(c) or c
 end
@@ -151,6 +151,10 @@ for _, c in ipairs({
 	{ kind = "toggle", key = "qol.rareButton", label = L["Rare button"],
 		help = L["Shows a button that targets a rare Polestar spotted nearby, until it dies or is out of sight. Bindable."], search = "rare elite, target rare, keybind, hotkey, rare button, show, hide" },
 	C.stepInteract(),
+	-- Mirrors the arrow's "Hide the arrow with the guide" (nav.hideArrowWithGuide), on by default.
+	{ kind = "toggle", key = "qol.hideButtonsWithGuide", label = L["Hide the buttons with the guide"], new = "0.4.5",
+		help = L["When the guide window is hidden, hide the quest item, Hearthstone, target, rare and bag buttons too. Off, they stay on screen and keep following the guide's steps. Hiding Polestar hides them either way."],
+		search = "hide with guide, guide hidden, window closed, keep buttons, action buttons, target button, quest item, rare button, show, hide" },
 	-- How they look (size, layout, text, opacity...) is the Buttons page's (QoL/ButtonsOptions.lua).
 	{ kind = "button", icon = "palette", button = L["Open"], label = L["Button look"], new = "0.3.8",
 		help = L["Size, spacing, layout, backing, text, opacity and glow of these buttons, with a live preview, on the Buttons page."],
@@ -195,7 +199,7 @@ register(QUESTING, L["Buttons"], L["Targeting"], {
 		help = L["When the target button's names change, one line in chat lists them (\"Targeting: ...\"). Only you see it."],
 		search = "target chat, announce target, targeting" },
 	{ kind = "toggle", key = "qol.guideNameTarget", label = L["Click objectives to target"],
-		help = L["Clicking an objective row or NPC heading also targets its NPC outside combat, using the same marking settings as the Target button. This replaces your current target; a failed search clears it."] },
+		help = L["Clicking an objective row, an NPC heading or a While you're here line also targets its mob or NPC outside combat, using the Target button's marking settings. This replaces your current target. A failed search clears it."] },
 	{ kind = "toggle", key = "qol.markTarget", label = L["Mark what they target"],
 		help = L["The target button and the step key put a raid icon on the mob and the NPC they target; out of combat, a press that finds neither clears your target. Pressing again never takes an icon off. In a party you don't lead, only a unit with no icon gets one; in a raid, only when you lead or assist."],
 		search = "raid marker, raid icon, skull, star, mark target" },
@@ -205,8 +209,15 @@ register(QUESTING, L["Buttons"], L["Targeting"], {
 	{ kind = "dropdown", key = "qol.markNpc", label = L["Icon on NPCs"], choices = markChoices, disabled = markOff, child = true,
 		help = L["A new one each press, so the last few NPCs keep theirs. Every press counts, even one that marks nothing."], search = "raid marker, raid icon, star" },
 	{ kind = "toggle", key = "qol.pingTarget", label = L["Ping what they target"],
-		help = L["The target button and the step key ping the mob or NPC they target, so your group sees it behind rocks and buildings. Never in a raid unless you lead or assist. The rare buttons always ping."],
-		search = "ping, ping target, group ping" },
+		help = L["On, the target button's left click and the step key also ping the mob or NPC they target, so your group sees it behind rocks and buildings. Never in a raid unless you lead or assist. A right-click on the target button or on a name in its list always pings, and so do the key bindings \"Target and ping\" and \"Step button and ping\" below. The rare buttons always ping."],
+		search = "ping, pings, pinging, ping target, ping mob, ping npc, ping quest, group ping, party ping, point out, callout, show my group, right click ping" },
+	-- The right click's ping as keys (Bindings.xml): unbound until the player picks one.
+	{ kind = "binding", action = "CLICK PolestarTargetButton:RightButton", label = L["Target and ping"],
+		help = L["A key that targets what the target button finds and pings it for your group, as a right-click on the button does."],
+		search = "ping, keybind, key binding, hotkey" },
+	{ kind = "binding", action = "CLICK PolestarStepButton:RightButton", label = L["Step button and ping"],
+		help = L["A key that does what the step key does and pings the mob or NPC it targets for your group."],
+		search = "ping, keybind, key binding, hotkey" },
 })
 
 -- Questing > Rewards & gear: the reward panel, and gear offered after a kill, a chest or a merchant.

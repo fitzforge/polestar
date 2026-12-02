@@ -54,8 +54,8 @@ return {
 	-- Step 8: A hundred paces north
 	["A hundred paces north"] = "向北一百步",
 	-- {object:424005} Pocket Litter · {object:424012} Mound of Dirt
-	["From the {object:424005} walk to the camp's western edge, where the arrow points first, and drop carefully down the steep slope north to the {object:424012} on the ledge below. A missed jump only slides you down: hug the cliff and walk back up."] = "",
-	["The drop to the ledge"] = "",
+	["From the {object:424005} walk to the camp's western edge, where the arrow points first, and drop carefully down the steep slope north to the {object:424012} on the ledge below. A missed jump only slides you down: hug the cliff and walk back up."] = "从{object:424005}走到营地西边缘，先跟着箭头走。再小心沿北侧陡坡下去，到下方岩架上找{object:424012}。跳偏了会滑下去，贴着崖壁走回上面即可。",
+	["The drop to the ledge"] = "下到岩架",
 
 	-- Step 9: Tarren Mill on the way
 	-- {area:272} Tarren Mill
@@ -69,24 +69,35 @@ return {
 	-- {area:146} Stonewrought Dam
 	["The figurine is on a ledge just below the top of the {area:146}, on its north face. Step off slowly; walking backwards keeps you from overshooting the ledge."] = "雕像位于{area:146}北侧、接近坝顶的岩台上。慢慢挪下边缘，倒退走可以避免冲过头。",
 
-	-- Step 11: Out of the river
+	-- Step 11: The dam in Loch Modan
+	-- {area:836} Dun Algaz
+	["Careful: Mountaineers (level 30) guard both ends of the {area:836} pass and stand along the top of the dam, and they attack Horde. Most Horde players below level 27 died to them here: come at 27 or later and run straight through without stopping. The figurine is on a ledge just below the top of the dam, on its north face. Step off slowly; walking backwards keeps you from overshooting the ledge."] = "小心，30级巡山人把守着 {area:836} 山口的两端，也沿大坝顶部驻守，会攻击部落玩家。27级以下的部落玩家大多在这里被他们杀死。建议27级或以上再来，一路跑过去，中途别停。小雕像在大坝北面、紧挨坝顶下方的岩台上。慢慢迈下坝顶，倒着走可以避免越过岩台。",
+
+	-- Step 12: Out of the river
 	["Out of the river"] = "离开河流",
-	-- {zone:1437} Wetlands · {area:880} Thandol Span · {area:272} Tarren Mill
-	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "小心：从大坝的岩台下来，你会落入下方{zone:1437}的河中。在约65,77处的瀑布之前尽早从西岸爬上去：掉下瀑布会摔死。然后向西北走到道路上，沿路向北经过{area:880}进入阿拉希；如果炉石绑定在{area:272}，也可以直接用炉石。",
+	-- {zone:1437} Wetlands · {area:880} Thandol Span
+	-- was: ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "小心：从大坝的岩台下来，你会落入下方{zone:1437}的河中。在约65,77处的瀑布之前尽早从西岸爬上去：掉下瀑布会摔死。然后向西北走到道路上，沿路向北经过{area:880}进入阿拉希；如果炉石绑定在{area:272}，也可以直接用炉石。"
+	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi."] = "小心，从大坝的岩台下去后，会落入下方 {zone:1437} 的河里。务必在约65,77处的瀑布之前尽早爬上西岸，掉下瀑布会摔死。随后向西北走到大路上，再沿路向北，经过 {area:880} 进入阿拉希高地。",
 	["West bank, before the waterfall"] = "西岸，瀑布之前",
 	["West bank"] = "西岸",
 
-	-- Step 12: Thoradin's Wall
+	-- Step 13: Out of the river
+	-- {zone:1437} Wetlands · {area:880} Thandol Span · {area:272} Tarren Mill
+	-- was: ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "小心：从大坝的岩台下来，你会落入下方{zone:1437}的河中。在约65,77处的瀑布之前尽早从西岸爬上去：掉下瀑布会摔死。然后向西北走到道路上，沿路向北经过{area:880}进入阿拉希；如果炉石绑定在{area:272}，也可以直接用炉石。"
+	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Your Hearthstone isn't ready yet: head north-west to the road and follow it north over {area:880} into Arathi, or hearth to {area:272} once it is."] = "小心，从大坝的岩台下去后，会落入下方 {zone:1437} 的河里。务必在约65,77处的瀑布之前尽早爬上西岸，掉下瀑布会摔死。你的炉石还在冷却。可以向西北走到大路上，再沿路向北，经过 {area:880} 进入阿拉希高地，也可以等炉石冷却后传送到 {area:272}。",
+
+	-- Step 14: Thoradin's Wall
 	-- {area:1057} Thoradin's Wall · {area:287} Hillsbrad
 	["At the gate in {area:1057} between Arathi and {area:287}, turn north and follow the wall on the {area:287} side to a fallen cart leaning against it. Jump up the cart and its ladder onto the wall, then over the rocks to the hidden camp. Some characters cannot fit under the cargo netting at the camp; another race or a smaller form gets through."] = "在阿拉希与{area:287}之间的{area:1057}关口转向北，沿{area:287}这一侧的城墙走，找到倚在墙边的翻倒货车。跳上货车，再沿梯子登上城墙，越过岩石到达隐蔽营地。部分角色的体型无法穿过营地的货网；其他种族或较小的形态可以通过。",
 	["Fallen cart"] = "翻倒的货车",
 
-	-- Step 13: The hidden camp
+	-- Step 15: The hidden camp
 	["The hidden camp"] = "隐蔽营地",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A burned-out campfire in the southern {zone:1413}, with a nailed plank beside it."] = "{zone:1413}南部一堆燃尽的营火旁，有一块钉着纸条的木板。",
 	-- ["A burned-out campfire in western {zone:1436}, with a nailed plank beside it."] = "{zone:1436}西部一堆燃尽的营火旁，有一块钉着纸条的木板。",
+	-- ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "小心：从大坝的岩台下来，你会落入下方{zone:1437}的河中。在约65,77处的瀑布之前尽早从西岸爬上去：掉下瀑布会摔死。然后向西北走到道路上，沿路向北经过{area:880}进入阿拉希；如果炉石绑定在{area:272}，也可以直接用炉石。",
 	-- ["North of Honor's Stand"] = "荣耀岗哨以北",
 	-- ["Round {area:1702}"] = "绕过{area:1702}",
 	-- ["The next hideout is a small camp in the hills of eastern Stonetalon. Leave the road where a path climbs into the hills and follow it to the camp; the {object:424005} lies on a crate beside its tent."] = "下一处藏物点在石爪山脉东部山丘上的小营地。从道路旁上山的小径攀上山丘，沿小径走到营地；{object:424005}就在帐篷旁的箱子上。",

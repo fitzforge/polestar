@@ -499,7 +499,10 @@ fn the_shipped_names_the_client_showed_load_and_each_language_file_is_its_own() 
 		src::load_observed_names(&dir, l).unwrap_or_else(|e| panic!("{e}"));
 	}
 	let zh = src::load_observed_names(&dir, "zhCN").unwrap();
-	assert_eq!(zh.refs.iter().copied().collect::<Vec<_>>(), [1448, 3005, 3133, 3162, 3226, 3236, 3237]);
+	// Each record names the issue or pull request it came from; the list grows with every translation PR, so it is
+	// not pinned here: #1448's records (checked below) are among them.
+	assert!(zh.refs.iter().all(|&r| r > 0), "every ref is an issue number: {:?}", zh.refs);
+	assert!(zh.refs.contains(&1448), "#1448's records load: {:?}", zh.refs);
 	// The client's own names where the web's differ (#1448): Forever renamed both quests "Chastise".
 	assert_eq!(zh.names[0].get(&5641).map(String::as_str), Some("惩击"));
 	assert_eq!(zh.names[0].get(&5645).map(String::as_str), Some("惩击"));

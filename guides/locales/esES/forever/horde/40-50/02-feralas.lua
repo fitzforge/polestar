@@ -127,7 +127,7 @@ return {
 	-- Step 26: Unfinished Wild Shore errands
 	-- {area:43} Wild Shore
 	["Unfinished {area:43} errands"] = "",
-	["If the town rewards just brought you to 42 and you still owe pirate work, use the shore tents, not the ships."] = "",
+	["At 42 with pirate work still owed, the shore tents are the place, not the ships."] = "",
 
 	-- Step 30: Fly to Grom'gol
 	-- {area:35} Booty Bay
@@ -415,6 +415,8 @@ return {
 	["The battle map lies in the Woodpaw camp south of Mojache."] = "El mapa de batalla está en el campamento Zarpaleña al sur de Mojache.",
 
 	-- Step 98: Camp Mojache
+	-- {npc:7875} Hadoken Swiftstrider · {quest:7731} Stinglasher · {zone:1445} Dustwallow Marsh
+	["Carrying Tabetha's Task? {npc:7875} doesn't offer {quest:7731} while it is in your quest log: hand it in to Tabetha in {zone:1445} or abandon it first."] = "",
 	-- {zone:1454} Orgrimmar
 	["for {zone:1454}, around level 47"] = "",
 

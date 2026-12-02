@@ -35,7 +35,6 @@ module.exports = {
 	place: { map: 1436, x: 53.8, y: 32.4, zone: 'Westfall', subzone: 'The Jansen Stead' },
 	guide: { id: 'forever/alliance/02-westfall', play: 16 },
 	window: [1440, 690],
-	stubs: skins.stubs,
 	art: skins.art,
 	capture: ['PolestarGuideFrame'],
 	LOOKS,

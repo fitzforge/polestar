@@ -30,6 +30,12 @@ or none.
   `.github/ISSUE_TEMPLATE/`, a `.md` at the root or under `.github/`) that
   no Node test and no check of `ci.yml` reads runs only the checks every
   tracked file gets (wording, names, SVGs: about a minute and a half).
+- **bot**: the Discord bot alone (`tools/discord-bot/`, `tests/discord-*.test.js`,
+  `tests/helpers/discord-fakes.js`, `changes/*bot*`, `.github/workflows/discord-*.yml`)
+  runs only this GitHub-hosted job: the bot's Node tests and the checks every
+  tracked file gets. Every other step is skipped, and `Format, lints, tests`
+  skips as for documentation; `Base branch` and the public-text check run as
+  always.
 - **part**: guides, Lua, data, fragments, Node test files and documentation
   only. forge comes
   from the Actions cache (keyed by `rust/` and the Lua it embeds; next's
@@ -160,6 +166,29 @@ same (KiB):
 | Guide pack Horde resident | 13,812 | 13,400 | 14,230 | 3.0 % |
 | Guide pack Horde peak | 25,972 | 25,660 | 26,760 | 3.0 % |
 | Guide pack Horde read | 19,880 | 19,650 | 20,480 | 3.0 % |
+
+At the 0.4.4 code freeze (2026-11-29; Fitz, 28 Nov: "+2 MB areas memory is
+fine for 0.4.4", the areas' load-on-demand pack follows in 0.4.5). The guide
+pack grew by the profession guides' gathering areas and fishing waters (about
+2.1 MB a faction) and the new guides and item rows; the core at login by the
+node spawn data for the markers (334 KiB with its code), the danger hubs
+(+128), the node markers (+75) and the profession guide window (+81), the
+travel tables 124 smaller. The login is the local figure plus the runner's
+25 KiB. Measured (KiB):
+
+| Budget | Measured | Old budget | New budget | Headroom |
+|---|---:|---:|---:|---:|
+| Guide pack Alliance resident | 17,669 | 15,200 | 18,200 | 3.0 % |
+| Guide pack Alliance peak | 31,513 | 29,160 | 32,460 | 3.0 % |
+| Guide pack Alliance read | 24,011 | 21,240 | 24,740 | 3.0 % |
+| Guide pack Horde resident | 16,743 | 14,230 | 17,250 | 3.0 % |
+| Guide pack Horde peak | 29,116 | 26,760 | 29,990 | 3.0 % |
+| Guide pack Horde read | 23,404 | 20,480 | 24,110 | 3.0 % |
+| Core at login (runner) | 16,240 | 15,330 | 16,728 | 3.0 % |
+| Settings loaded | 2,733 | 2,522 | 2,815 | 3.0 % |
+| Settings opened | 4,510 | 4,319 | 4,646 | 3.0 % |
+| Settings peak | 5,882 | 5,763 | 6,059 | 3.0 % |
+| Session, two rounds over login | 75,717 | 75,000 | 78,000 | 3.0 % |
 
 The login figure depends on where the checkout is: the harness loads every
 file by its absolute path, and each file's chunk name and the loader's file
