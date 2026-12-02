@@ -143,8 +143,8 @@ step Dran Droffers
 
 step Orgrimmar
   zone Orgrimmar
-  tip Jes'rimon, in the Cleft of Shadow, has Bone-Bladed Weapons for later; then your class trainer before you leave for Azshara.
-  accept 4300                           -- Jes'rimon, the Cleft of Shadow
+  tip Jes'rimon, in The Drag, upstairs in one of its tallest buildings, has Bone-Bladed Weapons for later; then your class trainer before you leave for Azshara.
+  accept 4300 -- Jes'rimon, upstairs in The Drag
   train class only Warrior,Hunter,Rogue,Priest,Shaman,Mage,Warlock
 
 step Zor Lonetree
@@ -335,7 +335,9 @@ step Northspring harpies
 
 step Edana Hatetalon
   when group 3062
-  tip Edana Hatetalon (level 50, elite) roosts on the cliff just north of the harpies' nests. Clear the harpies around her first.
+  tip Edana Hatetalon (level 50, elite) roosts on the cliff just north of the harpies' nests, with harpies around her.
+  collect 9530
+  use 9530 quest 3062.1 @40.5,8.6 map 1444
   collect 9528 quest 3062.1 @40.5,8.6 map 1444
 
 step Rage Scar yetis
@@ -354,6 +356,7 @@ step Back to Camp Mojache
 
 step Talo Thornhoof
   when onquest 3062
+  when complete 3062
   turnin 3062
 
 step Fly to Gadgetzan

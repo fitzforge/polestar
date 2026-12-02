@@ -311,7 +311,7 @@ local function view(i)
 		goals[g] = v
 	end
 	local out = { index = i, title = step.title, note = step.note, image = step.image, status = stepStatus(i), goals = goals, skipped = uistub.skipped[i] or false,
-		along = step.along, label = step.label, why = step.why }
+		along = step.along, label = step.label, why = step.why, chosen = step.chosen }
 	out.groups, out.focus = groupsOf(goals)
 	out.current = currentOf(out)
 	return out
@@ -682,6 +682,12 @@ function Engine.GroupQuestion()
 	if not g or Polestar.CharState().groupQuests[g.quest] ~= nil then return nil end
 	return g.quest, g.title
 end
+-- Engine.GroupDoing: the stub's group question while it is answered "do".
+function Engine.GroupDoing()
+	local g = uistub.groupQuestion
+	if g and Polestar.CharState().groupQuests[g.quest] == "do" then return g.quest, g.title end
+	return nil
+end
 function Engine.GroupAnswer(q) return Polestar.CharState().groupQuests[q] end
 function Engine.AnswerGroup(q, answer)
 	record("AnswerGroup", q, answer)
@@ -733,6 +739,13 @@ function Guides.Levels(g, faction) return uistub.realGuides.Levels(g, faction or
 -- Experimental guides and guides in Forever's new zones (the Forever mark): the real registry's rules.
 function Guides.IsExperimental(g) return uistub.realGuides.IsExperimental(g) end
 function Guides.InForeverZone(g) return uistub.realGuides.InForeverZone(g) end
+-- The scenes' guides carry their steps: a look reads nothing in (Guides.Peek).
+function Guides.Peek(id)
+	local g = Guides.Get(id)
+	return g and g.steps, false
+end
+function Guides.Unpeek() end
+function Guides.StepsDeferred() return false end
 
 local Nav = {}
 function Nav.SetTarget(map, x, y, label, f, stop, z)
@@ -804,6 +817,9 @@ local MAPS = {
 -- Anything the real Core asks that the UI scenes do not model answers nil
 -- (no position, no quest state), the way an unknown client value would.
 local Compat = setmetatable({}, { __index = function() return function() return nil end end })
+-- No secret values here: a value reads as itself, as the real Compat passes a readable one through.
+function Compat.IsSecret() return false end
+function Compat.Readable(v) return v end
 function Compat.GetItemCount() return 0 end
 function Compat.IsQuestCompleted() return false end
 function Compat.IsOnQuest() return false end

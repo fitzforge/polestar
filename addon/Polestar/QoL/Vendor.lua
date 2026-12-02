@@ -44,7 +44,7 @@ local ticker
 -- A slot holding a grey item, or one marked as junk, worth money that no
 -- keep mark or later step protects (Marks.Protected covers QoL.Kept), no quest
 -- needs, and that is no quest's item or quest starter: itemID, stack count,
--- price per item.
+-- what a merchant pays for each (Client.SlotSellPrice: less when damaged).
 local function junkAt(bag, slot)
 	local info = Client.SlotInfo(bag, slot)
 	if not info or info.isLocked or info.hasNoValue then return nil end
@@ -59,7 +59,7 @@ local function junkAt(bag, slot)
 	-- A grey item a guide ahead uses is kept; one the player marked as junk goes.
 	local E = ns.Engine
 	if not Marks.Junk(id) and E and E.ItemGuides and E.ItemGuides(id) then return nil end
-	local price = Client.SellPrice(id)
+	local price = Client.SlotSellPrice(bag, slot, id, info.stackCount or 1)
 	if not price or price <= 0 then return nil end
 	return id, info.stackCount or 1, price
 end

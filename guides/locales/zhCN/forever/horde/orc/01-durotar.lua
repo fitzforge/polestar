@@ -100,8 +100,8 @@ return {
 	["the {object:654925} on the ground beside her"] = "她身旁地上的{object:654925}",
 
 	-- Step 19: Call of Earth
-	-- {npc:5887} Canaga Earthcaller · {area:639} Spirit Rock · {item:6635} Earth Sapta · {npc:5891} Minor Manifestation of Earth · {item:6656} Rough Quartz
-	["{npc:5887} stands outside the Den. {area:639} is the hill just south of it: drink the {item:6635} there to see the {npc:5891}, then take the {item:6656} back to {npc:5887}."] = "{npc:5887}站在洞穴外。{area:639}是洞穴南边的小山：在那里喝下{item:6635}以看到{npc:5891}，然后把{item:6656}带回给{npc:5887}。",
+	-- {item:6635} Earth Sapta · {npc:5891} Minor Manifestation of Earth · {area:639} Spirit Rock
+	["Only the {item:6635} shows the {npc:5891} on {area:639}."] = "",
 	-- {npc:5891} Minor Manifestation of Earth · {area:639} Spirit Rock
 	["{npc:5891}, on {area:639}"] = "{npc:5891}，在{area:639}",
 	-- {npc:5887} Canaga Earthcaller · {npc:5873} Stoneskin Totem · {item:5175} Earth Totem
@@ -124,8 +124,7 @@ return {
 	-- {npc:265809} Brakk
 	["{npc:265809}'s campfire"] = "{npc:265809}的营火",
 	-- {npc:265809} Brakk · {area:362} Razor Hill · {spell:1229451} Boosted Rest · {area:367} Sen'jin Village · {zone:1454} Orgrimmar
-	-- was: ["{npc:265809} camps just south of {area:362}. Sit by his campfire (/sit) until the {spell:1229451} buff appears. With a profession learned, {npc:265809} also offers its Camping 101, which its trainer takes: in {area:362} or in {zone:1454} at the start of the next guide."] = "{npc:265809}在{area:362}南面不远处扎营。坐在他的营火旁（/sit），直到出现{spell:1229451}增益效果。学会一项专业技能后，{npc:265809}还会提供对应的露营 101 任务，交给该专业的训练师：在{area:362}，或在下一篇指南开头的{zone:1454}。"
-	["{npc:265809} camps just south of {area:362}. Sit by his campfire (/sit) until the {spell:1229451} buff appears. With a profession learned, {npc:265809} also offers its Camping 101, which its trainer takes: in {area:362}, by {area:367} for fishing, or in {zone:1454} at the start of the next guide."] = "",
+	["{npc:265809} camps just south of {area:362}. Sit by his campfire (/sit) until the {spell:1229451} buff appears. With a profession learned, {npc:265809} also offers its Camping 101, which its trainer takes: in {area:362}, by {area:367} for fishing, or in {zone:1454} at the start of the next guide."] = "{npc:265809}在{area:362}南边不远处扎营。坐在他的营火旁（/sit），直到出现{spell:1229451}增益效果。学会一项专业后，{npc:265809}还会提供该专业的露营 101，由其训练师接收：在{area:362}，钓鱼找{area:367}，或在下一篇指南开始时的{zone:1454}。",
 
 	-- Step 23: Camping 101: Mining
 	-- {npc:3175} Krunn · {skill:186} Mining
@@ -167,9 +166,9 @@ return {
 
 	-- Step 31: Camping 101: Fishing
 	-- {npc:5941} Lau'Tiki · {skill:356} Fishing
-	["{npc:5941} takes it once your {skill:356} skill is 20: gather or craft until then, the guide carries on meanwhile."] = "",
+	["{npc:5941} takes it once your {skill:356} skill is 20: gather or craft until then, the guide carries on meanwhile."] = "你的{skill:356}技能达到20时，{npc:5941}会接收它：在此之前采集或制作，指南同时继续进行。",
 	-- {npc:265809} Brakk · {npc:5941} Lau'Tiki
-	["{npc:265809}: for {npc:5941}, on the shore south of Sen'jin"] = "",
+	["{npc:265809}: for {npc:5941}, on the shore south of Sen'jin"] = "{npc:265809}：交给{npc:5941}，在森金村以南的岸边",
 
 	-- Step 32: Razor Hill
 	-- {npc:266940} Turroc
@@ -189,9 +188,9 @@ return {
 
 	-- Step 38: Camping 101: Blacksmithing
 	-- {npc:3174} Dwukk · {skill:164} Blacksmithing
-	["{npc:3174} takes it once your {skill:164} skill is 20: gather or craft until then, the guide carries on meanwhile."] = "",
+	["{npc:3174} takes it once your {skill:164} skill is 20: gather or craft until then, the guide carries on meanwhile."] = "你的{skill:164}技能达到20时，{npc:3174}会接收它：在此之前采集或制作，指南同时继续进行。",
 	-- {npc:265809} Brakk · {npc:3174} Dwukk
-	["{npc:265809}: for {npc:3174}"] = "",
+	["{npc:265809}: for {npc:3174}"] = "{npc:265809}：交给{npc:3174}",
 
 	-- Step 39: Tiragarde Keep
 	-- {area:362} Razor Hill · {item:4870} Canvas Scraps
@@ -264,14 +263,13 @@ return {
 	-- Step 56: Level 10
 	["Level 10"] = "等级 10",
 	-- {area:362} Razor Hill · {quest:96825} This Fruit Could Bite Back
-	-- was: ["Top up here to level 10: {quest:840}, at {area:362}, needs level 10.\nThe prickly pears for {quest:96825} grow by these huts: pick them while you grind."] = "在这里补足经验到10级：{area:362}的{quest:840}需要10级。\n{quest:96825}所需的仙人掌果长在这些小屋旁：刷怪时顺手采集。"
-	["Top up here to level 10: your class quest at {area:362} needs level 10.\nThe prickly pears for {quest:96825} grow by these huts: pick them while you grind."] = "",
+	["Top up here to level 10: your class quest at {area:362} needs level 10.\nThe prickly pears for {quest:96825} grow by these huts: pick them while you grind."] = "在这里刷怪升到10级，{area:362}的职业任务需要10级才能接。\n{quest:96825}需要的仙人掌果长在小屋旁，刷怪时顺手采集。",
 	-- {npc:3111} Razormane Quilboar
 	["grind on {npc:3111}"] = "击杀{npc:3111}刷经验",
 
 	-- Step 57: Razor Hill
 	-- {npc:3336} Takrin Pathseeker · {npc:3337} Kargal Battlescar · {npc:5907} Kranal Fiss
-	["{npc:3336}: {npc:3337} is on the way to {npc:5907}"] = "",
+	["{npc:3336}: {npc:3337} is on the way to {npc:5907}"] = "{npc:3336}：去找{npc:5907}时，会经过{npc:3337}",
 
 	-- Step 58: Far Watch Post
 	-- {area:814} Southfury River · {npc:3337} Kargal Battlescar · {area:379} Far Watch Post · {npc:5907} Kranal Fiss
@@ -343,11 +341,11 @@ return {
 	-- {area:362} Razor Hill · {npc:3139} Gar'Thok · {npc:3142} Orgnil Soulscar
 	["Back to {area:362}: {npc:3139}, then {npc:3142}."] = "返回{area:362}，先找{npc:3139}，再找{npc:3142}。",
 	-- {npc:3169} Tarshaw Jaggedscar · {npc:5810} Uzzek · {area:379} Far Watch Post
-	["{npc:3169}, inside: for {npc:5810} at {area:379}, on the way out"] = "",
+	["{npc:3169}, inside: for {npc:5810} at {area:379}, on the way out"] = "{npc:3169}在屋里。任务顺路交给{area:379}的{npc:5810}",
 	-- {npc:3294} Ophek · {npc:5875} Gan'rul Bloodeye · {zone:1454} Orgrimmar
-	["{npc:3294}, by the inn: for {npc:5875} in {zone:1454}"] = "",
+	["{npc:3294}, by the inn: for {npc:5875} in {zone:1454}"] = "{npc:3294}在旅店旁边。任务交给{zone:1454}的{npc:5875}",
 	-- {npc:3336} Takrin Pathseeker · {npc:3337} Kargal Battlescar · {area:379} Far Watch Post · {zone:1413} The Barrens
-	["{npc:3336}: {npc:3337} stands at {area:379}, on the {zone:1413} guide's road"] = "",
+	["{npc:3336}: {npc:3337} stands at {area:379}, on the {zone:1413} guide's road"] = "{npc:3336}：去{zone:1413}时会在{area:379}遇到{npc:3337}",
 
 	-- Step 81: Spitelash naga
 	["Spitelash naga"] = "恶鞭纳迦",
@@ -369,11 +367,11 @@ return {
 
 	-- Step 86: Valley of Strength
 	-- {zone:1454} Orgrimmar · {area:817} Skull Rock · {npc:268701} Thatog · {object:172982} Valley of Strength · {object:173016} Borstan's Firepit
-	["{zone:1454}'s main gate is just west of {area:817}. {npc:268701} stands by the bank in the {object:172982}; {object:173016} is a few steps north."] = "",
+	["{zone:1454}'s main gate is just west of {area:817}. {npc:268701} stands by the bank in the {object:172982}; {object:173016} is a few steps north."] = "{zone:1454}正门就在{area:817}西边。{npc:268701}在{object:172982}的银行旁边，{object:173016}就在北边几步远。",
 
 	-- Step 87: The Drag
 	-- {npc:3348} Kor'geld · {npc:3347} Yelmak · {npc:11046} Whuut
-	["On through the Drag: {npc:3348} and {npc:3347} run the alchemy shop; {npc:11046} is next door."] = "",
+	["On through the Drag: {npc:3348} and {npc:3347} run the alchemy shop; {npc:11046} is next door."] = "继续穿过暗巷区。{npc:3348}和{npc:3347}在炼金店，{npc:11046}就在隔壁。",
 
 	-- Step 88: Valley of Honor
 	-- {object:172958} Valley of Honor
@@ -381,14 +379,14 @@ return {
 
 	-- Step 90: Thrall
 	-- {object:172957} Valley of Wisdom · {npc:4949} Thrall · {npc:3230} Nazgrel
-	["Grommash Hold stands in the {object:172957} at the end of the Drag: {npc:4949} sits on his throne, {npc:3230} stands beside the door."] = "",
+	["Grommash Hold stands in the {object:172957} at the end of the Drag: {npc:4949} sits on his throne, {npc:3230} stands beside the door."] = "格罗玛什要塞位于暗巷区尽头的{object:172957}。{npc:4949}坐在王座上，{npc:3230}站在门边。",
 	-- {npc:3230} Nazgrel · {quest:831} The Admiral's Orders
-	["{npc:3230}, in Grommash Hold: {quest:831}"] = "",
+	["{npc:3230}, in Grommash Hold: {quest:831}"] = "{npc:3230}在格罗玛什要塞，接取{quest:831}",
 
 	-- Step 91: Valley of Wisdom
 	-- {npc:268684} Thra · {npc:268682} Migi
 	-- plural, as words: Smooth Boulders = {item:277952} Smooth Boulder
-	["{npc:268684} and {npc:268682} sit behind Grommash Hold; the Smooth Boulders lie around them."] = "",
+	["{npc:268684} and {npc:268682} sit behind Grommash Hold; the Smooth Boulders lie around them."] = "{npc:268684}和{npc:268682}坐在格罗玛什要塞后面，光滑的巨石就在他们周围。",
 
 	-- Step 92: Back to Durotar
 	-- {zone:1411} Durotar
@@ -402,7 +400,7 @@ return {
 	-- {quest:827} Skull Rock · {item:4871} Searing Collar · {npc:3204} Gazz'uz · {item:4903} Eye of Burning Shadow
 	["Burning Blade cultists hold the caves of {quest:827}; any of them drops a {item:4871}. {npc:3204}, a level 14 warlock, stands deep inside and drops the {item:4903}.\nCareful: voidwalkers fight beside the Burning Blade cultists in {quest:827} and {npc:3204} (14) waits at the back with his own: pull one cultist at a time near the entrance for the collars. The {item:4903} is optional: leave {npc:3204} unless you are 13 or have a friend."] = "火刃氏族祭司占据着{quest:827}的洞穴；任何一个都会掉落{item:4871}。{npc:3204}是14级术士，站在洞穴深处，掉落{item:4903}。\n小心：在{quest:827}里，虚空行者与火刃祭司并肩作战，{npc:3204}（14级）带着他自己的虚空行者在最深处等着：在入口附近一次引一个祭司来收集项圈。{item:4903}是可选的：除非你已13级或有朋友同行，否则别碰{npc:3204}。",
 	-- {item:14544} Lieutenant's Insignia
-	["{item:14544}, from the same cultists; below ground"] = "",
+	["{item:14544}, from the same cultists; below ground"] = "在地下击杀同一批邪教徒，收集{item:14544}",
 
 	-- Step 95: Tablet of Verga
 	-- {object:58595} Burning Blade Stash · {area:817} Skull Rock
@@ -410,11 +408,11 @@ return {
 
 	-- Step 97: Razor Hill
 	-- {area:362} Razor Hill · {npc:3171} Thotar · {npc:5810} Uzzek · {area:379} Far Watch Post · {quest:99051} Threat from Below · {npc:3142} Orgnil Soulscar · {zone:1413} The Barrens
-	["Back to {area:362}: {npc:3171}'s next beast and {npc:5810}'s road to {area:379} start here. Everyone else hands {quest:99051} to {npc:3142} when the {zone:1413} guide passes {area:362} on its way out."] = "",
+	["Back to {area:362}: {npc:3171}'s next beast and {npc:5810}'s road to {area:379} start here. Everyone else hands {quest:99051} to {npc:3142} when the {zone:1413} guide passes {area:362} on its way out."] = "回到{area:362}。这里可以接{npc:3171}的下一个驯兽任务，以及{npc:5810}前往{area:379}的任务。其他职业等{zone:1413}路线出发时经过{area:362}，顺路把{quest:99051}交给{npc:3142}。",
 
 	-- Step 98: Razor Hill
 	-- {npc:3142} Orgnil Soulscar · {quest:99051} Threat from Below
-	["{npc:3142}: {quest:99051}, if not handed in yet"] = "",
+	["{npc:3142}: {quest:99051}, if not handed in yet"] = "如果还没交{quest:99051}，就交给{npc:3142}",
 	-- {npc:3142} Orgnil Soulscar · {npc:275666} Aggor the Young
 	["{npc:3142}: {npc:275666}, an elite sea giant"] = "{npc:3142}：{npc:275666}，一个精英海巨人",
 
@@ -443,8 +441,7 @@ return {
 
 	-- Step 104: Ormak Grimshot
 	-- {zone:1454} Orgrimmar · {area:817} Skull Rock · {npc:3352} Ormak Grimshot · {object:172958} Valley of Honor
-	-- was: ["Follow the road north from {area:362} to {zone:1454}'s main gate, just west of {area:817}. {npc:3352} stands with the hunter trainers in the {object:172958}."] = "沿道路从{area:362}向北到{zone:1454}的正门，就在{area:817}西边。{npc:3352}和猎人训练师一起站在{object:172958}。"
-	["Head to {zone:1454}'s main gate, just west of {area:817}. {npc:3352} stands with the hunter trainers in the {object:172958}."] = "",
+	["Head to {zone:1454}'s main gate, just west of {area:817}. {npc:3352} stands with the hunter trainers in the {object:172958}."] = "前往{zone:1454}正门，就在{area:817}西边。{npc:3352}和其他猎人训练师在{object:172958}。",
 
 	-- Step 105: Hanashi
 	-- {npc:2704} Hanashi · {object:172958} Valley of Honor
@@ -454,8 +451,7 @@ return {
 	-- {zone:1454} Orgrimmar
 	["To {zone:1454}"] = "前往{zone:1454}",
 	-- {zone:1454} Orgrimmar · {area:817} Skull Rock · {area:379} Far Watch Post · {quest:829} Neeru Fireblade · {zone:1420} Tirisfal Glades · {zone:1421} Silverpine Forest · {zone:1413} The Barrens
-	-- was: ["Follow the road north from {area:379} to {zone:1454}'s main gate. The next guide starts in {zone:1454}: {quest:829} takes the cultists' quest, the trainers teach your new ranks, and the zeppelin leaves from the towers outside the gate for {zone:1420} and {zone:1421}. {zone:1413} come after Silverpine."] = "从 {area:379} 沿路向北到 {zone:1454} 正门。下一篇指南从 {zone:1454} 开始：将邪教徒任务交给 {quest:829}，向训练师学习新等级技能，再从城门外的飞艇塔乘飞艇前往 {zone:1420} 和 {zone:1421}。银松森林之后再去 {zone:1413}。"
-	["Head to {zone:1454}'s main gate, just west of {area:817} (Warriors: north along the road from {area:379}). The next guide starts in {zone:1454}: {quest:829} takes the cultists' quest, the trainers teach your new ranks, and the zeppelin leaves from the towers outside the gate for {zone:1420} and {zone:1421}. {zone:1413} come after Silverpine."] = "",
+	["Head to {zone:1454}'s main gate, just west of {area:817} (Warriors: north along the road from {area:379}). The next guide starts in {zone:1454}: {quest:829} takes the cultists' quest, the trainers teach your new ranks, and the zeppelin leaves from the towers outside the gate for {zone:1420} and {zone:1421}. {zone:1413} come after Silverpine."] = "前往{zone:1454}正门，就在{area:817}西边（战士从{area:379}沿路向北）。下一段路线从{zone:1454}开始：把邪教徒任务交给{quest:829}，找训练师学习新等级的技能，再到城门外的飞艇塔乘飞艇前往{zone:1420}和{zone:1421}。做完银松森林的路线再去{zone:1413}。",
 	-- {zone:1454} Orgrimmar · {object:172982} Valley of Strength
 	["{zone:1454}'s {object:172982}"] = "{zone:1454}的{object:172982}",
 
@@ -507,5 +503,6 @@ return {
 	-- ["{npc:3294}, by the inn"] = "{npc:3294}，在旅店旁",
 	-- ["{npc:3337}, beside {npc:5810}"] = "{npc:3337}，在{npc:5810}旁边",
 	-- ["{npc:5884} in {zone:1411}; {area:362} has no mage trainer"] = "{zone:1411} 的 {npc:5884}；{area:362} 没有法师训练师",
+	-- ["{npc:5887} stands outside the Den. {area:639} is the hill just south of it: drink the {item:6635} there to see the {npc:5891}, then take the {item:6656} back to {npc:5887}."] = "{npc:5887}站在洞穴外。{area:639}是洞穴南边的小山：在那里喝下{item:6635}以看到{npc:5891}，然后把{item:6656}带回给{npc:5887}。",
 	-- ["{quest:790}, a large scorpid, prowls the slope south of {npc:3287} among the Scorpid Workers; pick the Cactus Apples by the cactuses on the way.\nThe {quest:792} swarm the slope below the {area:365}, the cave on the valley's north side."] = "{quest:790}是一只大型蝎子，在{npc:3287}南方的山坡上、蝎子群中游荡；沿途捡起仙人掌旁的仙人掌果。\n{quest:792}聚集在山谷北侧洞穴{area:365}下方的山坡上。",
 }

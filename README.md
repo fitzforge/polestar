@@ -59,7 +59,7 @@
 </table>
 
 <p align="center">
-  <a href="#new-in-040">New in 0.4.0</a> ·
+  <a href="#new-in-043">New in 0.4.3</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#what-it-is">What it is</a> ·
   <a href="#a-look-inside">A look inside</a> ·
@@ -83,68 +83,35 @@
   </tr>
 </table>
 
-## New in 0.4.0
+## New in 0.4.3
 
-Polestar 0.4.0 puts the Riverglades and Shen'dralas into the route to 60 for
-both factions, and both routes were walked through again zone by zone. The
-[release notes](https://github.com/fitzforge/polestar/releases/tag/v0.4.0)
+Polestar 0.4.3 reworks how the arrow walks, makes escorts and hard fights your choice, and adds an optional Atlas
+layout, an optional new settings page and a Language setting. The
+[release notes](https://github.com/fitzforge/polestar/releases/tag/v0.4.3)
 and [CHANGELOG.md](CHANGELOG.md) list every change.
 
-- **The Riverglades and Shen'dralas are in the main route.** One Riverglades
-  guide per side (Alliance 41 to 45, Horde 41 to 44) and one Shen'dralas
-  guide for both (Alliance 45 to 46, Horde 46 to 47), placed where they fit
-  your level, with warnings for the zones' elites. There is no extra choice
-  to make. Mount Hyjal (Alliance, 57 to 60) is an optional Experimental
-  guide. The whole road is in [The route, guide by guide](#the-route-guide-by-guide).
-- **Both routes reworked.** Every leveling guide's level range was worked
-  out again, and the Alliance's 50 to 60 Silithus guide is folded into the
-  last guide. In our route tests (simulated 1 to 60 runs counting rested
-  experience), hours to 60 went from 134.7 to 127.5 for the Alliance and
-  from 127.4 to 120.9 for the Horde, and spots with mobs 2 or more levels
-  above you from 106 to 58 and from 102 to 47.
-- **Dungeons.** The Dungeons window uses the game's Group Finder ranges and
-  group sizes, and every grind step suggests a dungeon that fits you right
-  now.
-- **Finished quests stay found.** The guide hands them in where it passes
-  their NPC, "Still to do" lists the ones no step ahead takes, and a
-  finished guide says which quests carry on and which aren't part of your
-  route. Nothing is abandoned unless you choose.
-- **A new settings window, Install and Profiles.** Grouped pages, a live
-  preview on every Look page, a search that understands questions, a short
-  Install on each new character, and profiles as picture cards with a Share
-  tab.
-- **Nine new skins** (Vellum, Lumen, Beacon, Aurora, Hairline, Umbra,
-  Waymark, Lanterns, Sheen), each loaded only when you pick it, and WoW
-  Forever, Blizzard, Classic and Hearth rebuilt with their own arrow and map
-  pins.
-- **And more:** the target list with portraits, open guides as tabs in
-  compact mode, sell and repair reminders, a materials list with an Auction
-  House shopping list, gear advice that reads Forever's ratings, German
-  leveling guides and Latin American Spanish for every leveling, class,
-  profession and reputation guide.
-
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <img src="docs/assets/screenshots/040-routes.webp" width="418" alt="Safer roads to 60, in our route tests: Alliance hours to 60 from 134.7 to 127.5, minutes of grinding from 2703 to 1997, spots with mobs 2 or more levels above you from 106 to 58; Horde from 127.4 to 120.9 hours, 2471 to 1810 minutes and 102 to 47 spots">
-      <br><sub><b>Both routes reworked.</b> In our route tests, 0.3.7.2 against 0.4.0 with the same model.</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="docs/assets/screenshots/040-skins.webp" width="418" alt="Nine new skins on the same Riverglades step: Vellum, Lumen, Beacon, Aurora, Hairline, Umbra, Waymark, Lanterns and Sheen">
-      <br><sub><b>Nine new skins.</b> Each one a small addon that loads only when you pick it.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <img src="docs/assets/screenshots/040-settings.webp" width="418" alt="The new settings window on its Theme page: grouped pages in the sidebar, the search box asking how do I hide the arrow, a live preview of the guide window, heads-up card and rare alert, and the looks as picture cards">
-      <br><sub><b>A new settings window.</b> Live previews, search that understands questions.</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="docs/assets/screenshots/040-dungeon-hint.webp" width="418" alt="A Reach level 28 step in Thousand Needles suggesting Blackfathom Deeps (24 to 32) with a group, beside the Dungeons window listing levels 20 to 30">
-      <br><sub><b>A dungeon instead of the grind.</b> Grind steps suggest a dungeon that fits you.</sub>
-    </td>
-  </tr>
-</table>
+- **The arrow follows your own walk.** Walks are drawn straighter round buildings, fences and orchards, and where the
+  walking maps miss a gap the arrow follows the one you just walked through. It knows when a boat, zeppelin or airship
+  has left the dock, which side of the lifts a goal is on, and forgets your flight paths far less. The route line has
+  its own switch, and new walks lead up to places that were a straight line before, such as Telf Joolam's shrine, the
+  Hinterlands egg cave and the Thandol Span.
+- **Escorts and hard fights are your choice.** The guide asks Do it or Skip it before an escort and says how long
+  players' runs take and how often they fail; steps for a group or with a hard fight carry a two-heads mark.
+- **Attunements.** A section of the guide menu next to Dungeons: every attunement and key for your faction, with a
+  progress bar, the next step in words and Guide me.
+- **Atlas, tab styles and a new settings page.** Atlas is an optional layout for the guide window, with four tab
+  styles; after updating, a section of the What's new window lets you try it on your own guide and puts everything
+  back if you close the window.
+  The new settings page (the switch in the settings window's header) has a sidebar, search first and live previews.
+- **A Language setting.** Settings > General > Language shows Polestar in another language than your game's.
+- **Gear and gathering data.** Gear advice reads Forever's own item stats; the Mining, Herbalism and Skinning guides
+  follow newer node and beast data.
+- **Newer quest data.** The quest data is rebuilt on a newer copy of the quest database and players' recordings, and
+  guides are named for the zones they quest in, in walking order.
+- **22 folders instead of 45.** The looks, the skins and the Atlas layout, and each faction's guides and walks, are
+  inside fewer folders; Polestar names the old ones at login (see [Quick start](#quick-start)).
+- **And more:** German, French, Spanish, Portuguese, Korean, Russian and Chinese texts for what is new, a class guide
+  for the Forsaken paladin's warhorse, and Sky Jewels and Tetris on flights.
 
 ## Quick start
 
@@ -158,26 +125,26 @@ and [CHANGELOG.md](CHANGELOG.md) list every change.
    - **By hand:** download `Polestar-<version>.zip` from the
      [newest release](https://github.com/fitzforge/polestar/releases/latest),
      under *Assets* (not "Source code").
-2. **Unzip it into the game's AddOns folder**, so the Polestar folders
-   (`Polestar`, `Polestar_Guides`, `Polestar_Codex`, `Polestar_Nav`,
-   `Polestar_Options` and the others, with one `Polestar_<language>` folder
-   per client language such as `Polestar_deDE`) sit directly inside it:
+2. **Unzip it into the game's AddOns folder**, so the 23 Polestar folders (`Polestar`, `Polestar_Options`,
+   `Polestar_FreeMode`, `Polestar_Skins`, `Polestar_Guides` with `Polestar_Guides_Alliance` and `Polestar_Guides_Horde`, `Polestar_Codex`,
+   `Polestar_Nav` with its two walking maps, the item and quest data packs, `Polestar_Arcade`, and one
+   `Polestar_<language>` folder per client language such as `Polestar_deDE`) sit directly inside it:
    `World of Warcraft/_classic_beta_/Interface/AddOns/` on the beta client,
    `_forever_/Interface/AddOns/` on the `_forever_` client. The same zip
    works for both; if you have both clients installed, unzip into each one.
    In the game's AddOns list they all sit under one "Polestar" heading,
-   which its arrow folds away. Updating by hand from 0.4.2 or older: Polestar
-   names the old folders it no longer uses at login (`Polestar_Looks`, the
-   `Polestar_Skin_*` skins, the race parts such as `Polestar_Guides_Orc`...);
-   delete them while the game is closed.
+   which its arrow folds away. Updating by hand from 0.4.2.2 or older: Polestar
+   names the old folders it no longer uses at login (`Polestar_Looks`, `Polestar_SkinAPI`, `Polestar_TabStyles`,
+   `Polestar_Experimental`, `Polestar_Layout_Atlas`, the `Polestar_Skin_*` skins and the race parts such as
+   `Polestar_Guides_Orc`); delete them while the game is closed.
 3. **Restart the game completely** (a `/reload` does not load new addons) and
    log in. The guide window opens with a guide for your race, level and zone:
    follow the arrow, and the goals tick themselves off as you play.
 
 Good to know:
 
-- `/polestar guides` opens the hub: every guide, Lookup, Dungeons and
-  Rares. `/polestar options` holds every setting; quest markers on the map
+- `/polestar guides` opens the hub: every guide, Lookup, Dungeons,
+  Attunements and Rares. `/polestar options` holds every setting; quest markers on the map
   are off until you turn them on under **Map**. A click on the Polestar button
   on the minimap's edge hides everything Polestar shows, and a second click
   brings it all back; right-click it for a short menu (the guide window, the
@@ -264,7 +231,7 @@ one guide for both factions.
 |---|---|---|
 | Elwynn Forest (Human) | 1 to 11 | |
 | Dun Morogh (Dwarf, Gnome) | 1 to 14 | |
-| Teldrassil, then Darkshore (Night Elf) | 1 to 13, 12 to 15 | |
+| Teldrassil, then Darkshore (Night Elf) | 1 to 13, 13 to 16 | |
 | Zephras Isle (Skyborne) | 1 to 15 | 1 to 15 |
 | Durotar (Orc, Troll) | | 1 to 12 |
 | Mulgore (Tauren) | | 1 to 13 |
@@ -275,69 +242,69 @@ one guide for both factions.
 | # | Guide | Levels |
 |---|---|---|
 | 1 | Westfall | 11 to 18 |
-| 2 | Darkshore | 15 to 20 |
+| 2 | Darkshore | 16 to 20 |
 | 3 | Loch Modan, Redridge Mountains & Westfall | 18 to 22 |
 | 4 | Darkshore | 21 to 23 |
-| 5 | Ashenvale, Stonetalon Mountains & Wetlands | 22 to 25 |
-| 6 | Duskwood & Redridge Mountains | 24 to 27 |
-| 7 | Duskwood | 27 to 28 |
-| 8 | Wetlands & Ashenvale | 27 to 30 |
-| 9 | Duskwood | 29 to 31 |
-| 10 | Wetlands & Hillsbrad Foothills | 30 to 32 |
-| 11 | Wetlands, Dustwallow Marsh & Thousand Needles | 31 to 33 |
-| 12 | Stranglethorn Vale | 32 to 34 |
-| 13 | Desolace | 33 to 35 |
+| 5 | Ashenvale, Stonetalon Mountains & Wetlands | 23 to 26 |
+| 6 | Duskwood & Redridge Mountains | 25 to 28 |
+| 7 | Duskwood | 27 to 29 |
+| 8 | Wetlands & Ashenvale | 29 to 31 |
+| 9 | Duskwood | 30 to 31 |
+| 10 | Wetlands & Hillsbrad Foothills | 31 to 32 |
+| 11 | Wetlands, Dustwallow Marsh & Thousand Needles | 32 to 33 |
+| 12 | Stranglethorn Vale | 33 to 34 |
+| 13 | Desolace | 34 to 35 |
 | 14 | Stranglethorn Vale | 35 to 36 |
-| 15 | Swamp of Sorrows, Hillsbrad Foothills, Alterac Mountains & Arathi Highlands | 35 to 37 |
+| 15 | Swamp of Sorrows, Hillsbrad Foothills, Alterac Mountains & Arathi Highlands | 36 to 38 |
 | 16 | Badlands | 37 to 38 |
 | 17 | Desolace | 38 to 39 |
 | 18 | Dustwallow Marsh, Stranglethorn Vale & Swamp of Sorrows | 39 to 41 |
 | 19 | **Riverglades** | 41 to 45 |
 | 20 | Badlands & The Hinterlands | 44 to 45 |
-| 21 | **Shen'dralas** | 45 to 46 |
+| 21 | **Shen'dralas** | 45 |
 | 22 | Feralas | 45 to 46 |
 | 23 | Tanaris | 46 to 48 |
 | 24 | The Hinterlands & Stranglethorn Vale | 47 to 48 |
 | 25 | Searing Gorge | 48 to 49 |
 | 26 | Tanaris & Un'Goro Crater | 49 to 50 |
-| 27 | Western Plaguelands, Burning Steppes, Blasted Lands & Azshara | 50 to 53 |
-| 28 | Felwood & Feralas | 52 to 54 |
-| 29 | Winterspring, Felwood, Tanaris & Un'Goro Crater | 53 to 56 |
-| 30 | Western & Eastern Plaguelands | 55 to 58 |
-| 31 | **Mount Hyjal** | 57 to 59 |
-| 32 | Silithus | 59 to 60 |
+| 27 | Western Plaguelands, Burning Steppes, Blasted Lands & Azshara | 50 to 51 |
+| 28 | Felwood & Feralas | 51 to 53 |
+| 29 | Winterspring, Felwood, Tanaris & Un'Goro Crater | 53 to 55 |
+| 30 | Western & Eastern Plaguelands | 55 to 56 |
+| 31 | **Mount Hyjal** | 56 to 58 |
+| 32 | Silithus | 58 to 60 |
 
 **Horde, from Silverpine Forest**
 
 | # | Guide | Levels |
 |---|---|---|
-| 1 | Silverpine Forest | 12 to 16 |
+| 1 | Silverpine Forest | 12 to 17 |
 | 2 | The Barrens | 14 to 23 |
 | 3 | Ashenvale & Silverpine Forest | 22 to 23 |
-| 4 | Hillsbrad Foothills | 22 to 25 |
+| 4 | Hillsbrad Foothills | 23 to 25 |
 | 5 | The Barrens & Stonetalon Mountains | 24 to 27 |
 | 6 | Ashenvale & Thousand Needles | 27 to 29 |
 | 7 | Hillsbrad Foothills | 29 to 31 |
-| 8 | Thousand Needles & Desolace | 30 to 33 |
-| 9 | Stranglethorn Vale | 33 to 36 |
-| 10 | Dustwallow Marsh & Desolace | 36 to 38 |
+| 8 | Thousand Needles & Desolace | 30 to 34 |
+| 9 | Stranglethorn Vale | 34 to 36 |
+| 10 | Dustwallow Marsh & Desolace | 36 to 37 |
 | 11 | Alterac Mountains & Arathi Highlands | 37 to 39 |
-| 12 | Badlands | 38 to 40 |
+| 12 | Badlands | 38 to 39 |
 | 13 | Stranglethorn Vale & Swamp of Sorrows | 39 to 42 |
 | 14 | **Riverglades** | 41 to 44 |
 | 15 | Stranglethorn Vale, Swamp of Sorrows, Tanaris & Feralas | 44 to 47 |
 | 16 | **Shen'dralas** | 46 to 47 |
-| 17 | Dustwallow Marsh | 46 to 48 |
-| 18 | Tanaris & Searing Gorge | 48 to 49 |
-| 19 | The Hinterlands & Swamp of Sorrows | 49 to 51 |
+| 17 | Dustwallow Marsh | 47 |
+| 18 | Tanaris & Searing Gorge | 47 to 49 |
+| 19 | The Hinterlands & Swamp of Sorrows | 49 to 50 |
 | 20 | Stranglethorn Vale, Azshara, Feralas & Tanaris | 50 to 51 |
 | 21 | Un'Goro Crater, Badlands, Searing Gorge & Burning Steppes | 51 to 53 |
-| 22 | Azshara & Felwood | 52 to 55 |
-| 23 | Winterspring & Felwood | 55 to 56 |
-| 24 | The Barrens & Western Plaguelands | 55 to 56 |
-| 25 | Western & Eastern Plaguelands & Felwood | 56 to 57 |
-| 26 | **Mount Hyjal** | 57 to 58 |
-| 27 | Tanaris, Un'Goro Crater & Silithus | 58 to 60 |
+| 22 | Azshara & Felwood | 53 to 54 |
+| 23 | Winterspring & Felwood | 53 to 54 |
+| 24 | The Barrens & Western Plaguelands | 54 to 55 |
+| 25 | Western & Eastern Plaguelands & Felwood | 55 to 56 |
+| 26 | **Mount Hyjal** | 56 to 58 |
+| 27 | Tanaris, Un'Goro Crater & Silithus | 58 to 59 |
 | 28 | Felwood, Moonglade & Winterspring | 59 to 60 |
 
 Mount Hyjal, Forever's new endgame zone, comes in both routes before the
@@ -487,9 +454,9 @@ from authors you trust.
 ### Import strings
 
 A short guide shared as a single line of text (a quest chain, an item, a
-mount, an errand) can be pasted on the **Import page** without installing
-anything: `/polestar import` opens it, or follow the foot of the hub's left
-rail above Options. Polestar shows what the guide is before saving it, says
+mount, an errand) can be pasted under **Settings, Community guides, Import a guide**
+without installing anything: `/polestar import` opens it, or follow the last
+row of the guide menu's Community guides list. Polestar shows what the guide is before saving it, says
 why when it turns one down, offers **Update** for a newer version and keeps
 your progress, and lists your imported guides with **Delete**. Imported guides
 appear in the guide menu under **Community guides > Imported**, credited to
@@ -531,7 +498,7 @@ site walks through every step.
 ## Polestar Client
 
 The [Polestar Client](https://polestar.guide/client) is a small desktop app for
-Windows, macOS and Linux (beta, 0.1.8). It finds WoW: Forever on your
+Windows, macOS and Linux (beta, 0.1.10). It finds WoW: Forever on your
 computer and:
 
 - **installs and updates Polestar's addons**: Polestar, the Recorder and
@@ -552,7 +519,7 @@ computer and:
   info").
 
 Download it from [polestar.guide/client](https://polestar.guide/client) or the
-[Client's GitHub release](https://github.com/fitzforge/polestar/releases/tag/client-v0.1.8);
+[Client's GitHub release](https://github.com/fitzforge/polestar/releases/tag/client-v0.1.10);
 its source is in [apps/client](apps/client).
 
 <p align="center">
@@ -624,7 +591,14 @@ its source is in [apps/client](apps/client).
 - **Finished quests stay found.** Quests the route takes are handed in where
   it passes their NPC. Finished quests no step ahead hands in get one row in
   "Still to do" ("2 finished quests to hand in elsewhere (900 XP)"), and a
-  click lists who takes each in. When you finish a guide, its end window
+  click lists those quests. Choose **Hand in finished quests (N)**
+  in the guide window's menu to open a guide for every completed quest in your log,
+  including those another guide hands in, with stops ordered by estimated
+  travel time. Known places keep their waypoints when a travel estimate is
+  missing; unknown places are listed for manual hand-in. When the count is
+  zero, the menu shows **None to hand in**. You can also open `/polestar questlog`,
+  choose **Finished quests you're still carrying**, then **Guide me**.
+  When you finish a guide, its end window
   says which quests in your log carry on to later guides and which aren't
   part of your route at all, each with Abandon a click away. Nothing is
   abandoned unless you choose.
@@ -668,16 +642,15 @@ its source is in [apps/client](apps/client).
   goal's cycle button picks another. In the starting zones, a character who
   already has a profession gets its Camping 101 quest at the campfire too,
   handed in at the trainer on the way.
-- **Materials and the Auction House.** A crafting, Cooking or First Aid
-  guide asks once how to get its materials: Mix, Gather, Buy or Later. Every
-  skill range has an Auction House step for what it can buy there, gather
-  steps name the skill they need, and counts include your bank, mail and
-  what you bought. The Materials window (`/polestar materials`) lists every
-  material ahead with what is still to get, and a shopping list stands
-  beside the game's Auction House window (`/polestar ah`), sent to
-  Auctionator when it is installed. Quest items better bought than farmed
-  get a reminder in cities with an Auction House. The default for new
-  guides is under Options > Guide > Professions.
+- **Materials and the Auction House.** In a crafting, Cooking or First Aid
+  guide each material's step shows its ways (farm it, gather it, the Auction
+  House, a vendor) and you pick one per material, any time; until you do,
+  the guide gathers what you can and buys the rest. Every skill range has an
+  Auction House step for what it can buy there, gather steps name the skill
+  they need, and counts include your bank, mail and what you bought. A
+  shopping list stands beside the game's Auction House window
+  (`/polestar ah`), sent to Auctionator when it is installed. Quest items
+  better bought than farmed get a reminder in cities with an Auction House.
 - **Class training reminder** every two levels (configurable): when your
   guide trains you within a few steps it says so, else it names the class
   trainer that fits your route. At
@@ -1072,7 +1045,7 @@ runs solo or in a raid.
 ### Lookup, Dungeons and Rares
 
 <details>
-<summary>Where anything comes from, every dungeon's quests, rare alerts, and the Characters page.</summary>
+<summary>Where anything comes from, every dungeon's quests, what lets you into each raid and dungeon, rare alerts, and the Characters page.</summary>
 
 
 - **Lookup** searches guides, items, mounts, pets, NPCs, quests, zones,
@@ -1097,12 +1070,16 @@ runs solo or in a raid.
   "Hand in the quests" guides you to where they are turned in, starting
   from the givers nearest the way out, and takes the follow-ups there.
   Profession quests are left out when you lack the profession.
+- **Attunements**: a section of the guide menu next to Dungeons with a card for each attunement and key your faction
+  can earn, drawn with the instance's loading-screen picture: a progress bar, the next step in words and Guide me,
+  raids first and done ones dimmed at the end. A dungeon's Attunement tab links to the list. Molten Core, Blackwing
+  Lair and Naxxramas say "Not open on Forever yet" until they open; their guides still work for when they do.
 - **Rares**: rares and treasures by zone with their spawns and signature
   drop, and an alert when one shows up on your minimap, nameplates or target.
   A **Rare button** appears under the Target button when Polestar spots a rare
   nearby and targets it by name (Options, Questing, Buttons, Rare button).
 - **Characters** (`/polestar alts`): every character on the account with its
-  level, zone, guide, gold and an estimate of its rested XP.
+  level, zone, guide, gold and an estimate of its rested experience.
   Forever's client no longer tells addons the realm name: each character
   keeps its entry, materials, boat timings and rares met, and if two saved
   characters share your name the page says so and keeps both.
@@ -1175,7 +1152,9 @@ each section says what is missing.
 <summary>Quest item, target and Hearthstone buttons, XP per hour, selling greys and repairing, training, the best quest reward, instant quest text, answers to summons and invitations; Shift skips any of them once.</summary>
 
 
-Quest item, target and Hearthstone buttons; an item you loot that starts a
+Quest item, target and Hearthstone buttons (when the route casts a class
+teleport or hearths, the Hearthstone button offers that cast, and the step
+key casts it once it is off cooldown); an item you loot that starts a
 quest you can take shows on the quest item button, glowing, until you read
 it (the step's own item comes first); inside a dungeon or raid the quest
 tracker shows only that instance's quests and gives you your list back when
@@ -1328,7 +1307,13 @@ With the game's gamepad interface on (Options, Gamepad, Enable Gamepad UI)
 there are no slash commands: the game blocks gamepad actions after any
 addon command typed in chat, until the game freezes. Polestar's minimap
 button (on by default) and its key bindings open the guide and the
-settings instead, and Polestar keeps out of the game's own windows.
+settings instead, and Polestar keeps out of the game's own windows. To run
+a command anyway, use **Run a command**: it is in the minimap button's menu
+and on the Gamepad page of the settings, a small box of Polestar's own, not
+the chat. Type a command as you would after `/polestar` (`next`, `options`,
+`way 52 40`, `tetris`; `/ps options` and `/psrec on` work too), then press
+Enter. Escape, or B on the gamepad, closes it. It takes the keyboard while
+the gamepad interface is on.
 
 <details>
 <summary><b>Every slash command</b></summary>
@@ -1336,7 +1321,7 @@ settings instead, and Polestar keeps out of the game's own windows.
 | Command | What it does |
 |---|---|
 | `help` | List every command |
-| `show` | Show the guide window, and Polestar with it when it is hidden. `/polestar` alone shows or hides the window, with the action buttons and the rare and transport alerts; the arrow too only with **Hide the arrow with the guide** (Options, Guide, Arrow & routes), and never the arrow back to your corpse or a Spirit Healer |
+| `show` | Show the guide window, and Polestar with it when it is hidden. `/polestar` alone shows or hides the window, with the rare and transport alerts and the action buttons (these unless **Hide the buttons with the guide** is off: Options, Questing, Buttons); the arrow too only with **Hide the arrow with the guide** (Options, Guide, Arrow & routes), and never the arrow back to your corpse or a Spirit Healer |
 | `hide` | Hide everything Polestar shows, or bring it back, as a click on the minimap button does; `hide arrow` turns **Keep the arrow when hidden** on or off |
 | `guides` | Open the hub on Guides |
 | `options [page]` | Open the settings, optionally on a page |
@@ -1360,7 +1345,6 @@ settings instead, and Polestar keeps out of the game's own windows.
 | `bags` | Free bag slots and the cheapest junk |
 | `restock` | Amounts to restock at merchants: drink, food, ammo or an item |
 | `questlog` | List the quests in your log the route never hands in, each with Abandon |
-| `materials` | Show how the profession guide gets its materials (the Materials window) |
 | `ah` | Show the quest items and materials to buy at the Auction House |
 | `party [debug]` | Show or hide the party panel: each party member who also runs Polestar (level, step, what they still need); `debug` prints what party sync sends and hears, for a report |
 | `gear [item link]` | Gear advice: the weights in use, or compare an item |
@@ -1378,7 +1362,7 @@ settings instead, and Polestar keeps out of the game's own windows.
 | `talents` | Open the Talents section (talent plans: coming soon) |
 | `questdb` | Quest database status |
 | `packs` | Open Options > Community guides |
-| `import` | Open the Import page: paste a shared guide string to save it without installing an addon; `import clear` or `import delete` to remove it |
+| `import` | Open Settings, Community guides, Import a guide: paste a shared guide string to save it without installing an addon; `import clear` or `import delete` to remove it |
 | `gamepad` | Open Options > Gamepad: button names and key bindings |
 | `install` | Set Polestar up again, a page at a time (Install) |
 | `welcome` | Opens Install, as `install` does |
@@ -1736,13 +1720,14 @@ these recordings.
 | [`addon/Polestar`](addon/Polestar) | The addon: engine, navigation, UI, modules, textures drawn in code ([addon/README.md](addon/README.md); every addon: [docs/ARCHITECTURE.md, "Overview"](docs/ARCHITECTURE.md#overview)) |
 | [`addon/Polestar_Guides`](addon/Polestar_Guides) | The compiled guides (generated by `compile`); the per-faction parts (`Polestar_Guides_Alliance`, `Polestar_Guides_Horde`, each with its races' guides and walks) load on demand for your character |
 | [`addon/Polestar_Options`](addon/Polestar_Options) | Loaded on demand: the settings window with its looks pages and previews; the WoW Forever, Blizzard, Classic and Hearth looks and the checks for skins from other addons are in `Polestar` (`Theme/Looks`, `Theme/SkinCheck.lua`) |
+| [`addon/Polestar_FreeMode`](addon/Polestar_FreeMode) | Loaded on demand: Free mode, your own quest log as a guide (`/polestar free`), and the guide that hands in your finished quests |
 | [`addon/Polestar_Skins`](addon/Polestar_Skins) | Loaded on demand: the ten skins that ship (`Skins/`: Vellum, Lumen, Beacon, Aurora, Hairline, Umbra, Waymark, Lanterns, Sheen and Atlas) and the Atlas layout (`Layouts/Atlas`), when one is in use or the settings list them |
 | `addon/Polestar_Skin_Example` | The Skin API's example skin addon; it never ships ([docs/SKINS-API.md](docs/SKINS-API.md)) |
 | [`addon/Polestar_ItemDB`](addon/Polestar_ItemDB) | Item stats for gear advice: `Items.lua` from `forge data itemdb`, `Forever.lua` from `forge data gear` |
 | [`addon/Polestar_Nav`](addon/Polestar_Nav) | The arrow's walking routes: Polestar's walking router, started from Shortest Path Forever's by Cillian Berragan (GPL-3.0-or-later), on Polestar's walking maps of Eastern Kingdoms, Kalimdor and Zephras Isle, grown from his format (`nav pack`; [CREDITS.md](addon/Polestar_Nav/CREDITS.md)) |
 | [`addon/Polestar_Recorder`](addon/Polestar_Recorder) | The optional session recorder |
 | [`guides/forever`](guides/forever) | The guide sources: leveling (with the Riverglades, Shen'dralas and Mount Hyjal), class, professions, reputation, exploration, Legacy, collectibles |
-| [`experimental`](experimental) | Polestar Experimental's guide sources (none at the moment: Mount Hyjal joined both routes in 0.4.3), compiled into `addon/Polestar/Experimental` |
+| [`experimental`](experimental) | Polestar Experimental's guide sources (none at the moment: Mount Hyjal joined both routes in 0.4.2), compiled into `addon/Polestar/Experimental` |
 | [`tools`](tools) | The command line (`polestar.js`), the guide compiler, the simulator, data importers, texture and preview renderers, the playground ([tools/README.md](tools/README.md)) |
 | [`rust`](rust) | Polestar Forge, the Rust pipeline behind the data, the walks and walking legs, the level model, the route checks, the guide compiler and the releases: one `forge` program ([docs/FORGE.md](docs/FORGE.md)) |
 | [`apps/client`](apps/client) | The Polestar Client, the desktop app that installs and updates the addons and community guides and sends recordings ([apps/client/README.md](apps/client/README.md)) |
@@ -1818,6 +1803,8 @@ the guide-pack permission below does not cover them.
 The walks baked into the guides are drawn on Leffe's navigation maps (and on
 Polestar's own maps where his have no way), used with Leffe's full
 permission; his map files are not part of the addon.
+
+Profession routes: based on the guides by Peter at WoW-Professions.com.
 
 [LICENSE-EXCEPTION.md](LICENSE-EXCEPTION.md) adds a permission under section
 7: guide packs produced by Polestar's compiler and import strings produced by

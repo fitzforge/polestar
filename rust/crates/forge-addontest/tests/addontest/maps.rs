@@ -335,6 +335,64 @@ fn a_flight_that_does_not_end_at_its_destination_is_not_learned_the_timer_counts
 	assert_eq!(out["during"], 3, "the flight in progress is saved for a reload");
 }
 
+// #4757, #4727: Nighthaven's flight masters fly Druids from their gossip, so no flight map opens and no TakeTaxiNode
+// names the destination. On the addon's own travel data (Nav/TravelData.lua: 63 -> 22, 16313 yd; 62 -> 27), boarding
+// beside the node of the player's class and side times its one flight, long enough for the arcade's card, and the
+// landing learns it. Another class, or a Druid boarding away from the node, gets no destination.
+fn nighthaven_flight(race: &str, class: &str, faction: &str, at: (f64, f64), land: (f64, f64)) -> Value {
+	emitted(&RunAddon {
+		stubs: vec!["stub_world.lua", "stub_maps.lua"],
+		before: format!("local w = stub.world; w.faction, w.race, w.raceName = \"{faction}\", \"{race}\", \"{race}\"; w.class = \"{class}\""),
+		addons: vec![Addon::files("Polestar", &FILES)],
+		saved: vec![],
+		login: true,
+		script: format!(
+			r#"
+		local M, m, w = Polestar.Maps, stub.maps, stub.world
+		-- One map over all of Kalimdor (c 1), to stand at world points.
+		w.addMap(9100, {{ name = "Kalimdor", c = 1, top = 10000, bottom = -10000, left = 5000, right = -5000 }})
+		local function stand(wx, wy) w.moveTo(9100, (wy - 5000) / -10000 * 100, (wx - 10000) / -20000 * 100) end
+		Polestar.CharState().flags.taxi, Polestar.CharState().flags.taxiSeen = {{ [22] = true, [27] = true }}, {{ [1] = true }}
+		stand({}, {})
+		m.board()
+		stub.advance(0.5)
+		local dest, left, source = M.GetFlight()
+		local now = Polestar.CharState().flightNow or {{}}
+		stub.advance(30)
+		stand({}, {})
+		m.land()
+		stub.advance(0.5)
+		emit({{ dest = dest or false, left = left and math.floor(left + 0.5) or false, source = source or false,
+			arcade = left ~= nil and left >= Polestar.Arcade.MIN_LEFT, saved = {{ now.from or false, now.to or false }}, learned = Polestar.CharState().flightTimes or {{}} }})"#,
+			at.0, at.1, land.0, land.1
+		),
+	})
+	.remove(0)
+}
+
+#[test]
+fn a_druid_s_nighthaven_flight_from_the_flight_master_s_gossip_is_timed() {
+	let bunthen = (7787.7, -2404.1);
+	let thunder_bluff = (-1197.2, 29.7);
+	let tauren = nighthaven_flight("Tauren", "DRUID", "Horde", bunthen, thunder_bluff);
+	assert_eq!(tauren["dest"], "Thunder Bluff", "{tauren}");
+	assert_eq!(tauren["source"], "estimate");
+	assert_eq!(tauren["left"], 546, "16313 yd / 30 yd/s + 2 s");
+	assert_eq!(tauren["arcade"], true, "long enough for the arcade's card");
+	assert_eq!(tauren["saved"], json!([63, 22]), "saved for a reload mid-flight");
+	assert!(tauren["learned"]["63>22"].is_number(), "the landing learns it: {tauren}");
+
+	let silva = (7793.6, -2403.5);
+	let night_elf = nighthaven_flight("NightElf", "DRUID", "Alliance", silva, (8643.6, 841.0));
+	assert_eq!(night_elf["dest"], "Rut'theran Village", "{night_elf}");
+	assert_eq!(night_elf["source"], "estimate");
+
+	let warrior = nighthaven_flight("Tauren", "WARRIOR", "Horde", bunthen, thunder_bluff);
+	assert_eq!(warrior["dest"], false, "not a Druid: {warrior}");
+	let far = nighthaven_flight("Tauren", "DRUID", "Horde", (7470.4, -2123.4), thunder_bluff);
+	assert_eq!(far["dest"], false, "a Druid boarding at Moonglade's own flight master: {far}");
+}
+
 #[test]
 fn the_flight_timer_stays_out_of_the_way_when_disabled() {
 	let out = run(&[

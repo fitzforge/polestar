@@ -1025,6 +1025,31 @@ fn straying_more_than_25_yards_from_the_path_asks_again_at_most_every_2_seconds_
 	heads(&out["after"], (60.0, -200.0), (60.0, -600.0), "along the new path");
 }
 
+// 0.4.4 perf: a walk whose path starts away from the player (the maps snapped the start elsewhere: in a building, on a
+// ledge) left them "off the path" where they stood, and the same search was asked again every 2 seconds for as long as
+// they stayed. Standing where the last ask started, nothing is asked again; a few yards' walk asks at once.
+#[test]
+fn standing_where_the_last_search_started_asks_nothing_again_however_far_off_its_path() {
+	let out = run(r#"
+		local r = {}
+		nav.place(60, -200)
+		target(0, -600)
+		N.Sample()
+		-- The answer starts 60 yd away from the player: off the path from the first sample.
+		fake.resolve(0, -200, 0, -400, 0, -600)
+		for _ = 1, 10 do stub.advance(1); aim() end
+		r.still = calls()
+		nav.place(70, -200)
+		aim()
+		r.moved = calls()
+		local job = fake.last()
+		r.from = { floor(job.from.x), floor(job.from.y) }
+		emit(r)"#);
+	assert_eq!(out["still"], 1, "ten seconds standing where it was asked from: no search again");
+	assert_eq!(out["moved"], 2, "10 yards on: asked again at once");
+	assert_eq!(out["from"], json!([70, -200]));
+}
+
 // 0.3.5: on a walk of more than 2,000 yd a stray asks again at most every 10 seconds (each ask searches the whole walk;
 // a mounted player cutting corners re-asked every 2 s, ~1 MB of garbage a second); a stray long after the last ask
 // still asks at once, and a shorter walk keeps the 2 seconds (above).
@@ -1060,6 +1085,76 @@ fn on_a_walk_of_more_than_2000_yards_a_stray_asks_again_at_most_every_10_seconds
 	assert_eq!(out["three"], 2, "3 s later on a 2,800 yd walk: not yet");
 	assert_eq!(out["eleven"], 3, "11 s after the last ask: asked again");
 	assert_eq!(out["from"], json!([120, -300]));
+}
+
+// The arrow's own walk, the player running straight away from its goal (#4873): each walk asked lands behind them,
+// so every 25 yd on they stray from it again. `go(seconds, dx, dy)` runs on in half-second steps, `dx, dy` yards a step,
+// answering each search at once with a walk from where it was asked to the goal; it returns the GetTime of each ask.
+const AWAY: &str = r#"
+Polestar.Set("nav.travel", false)
+local px, py = 0, 0
+local asks, answered = {}, {}
+local function settle()
+	local job = fake.last()
+	if job and not answered[job] then
+		answered[job] = true
+		asks[#asks + 1] = GetTime()
+		fake.resolve(job.from.x, job.from.y, 0, -600)
+	end
+end
+local function go(seconds, dx, dy)
+	for _ = 1, seconds * 2 do
+		stub.advance(0.5)
+		px, py = px + dx, py + dy
+		nav.place(px, py)
+		aim()
+		settle()
+	end
+end
+nav.place(0, 0)
+target(0, -600)
+N.Sample()
+settle()
+"#;
+
+// #4873: running straight away from the arrow's goal for a minute, a walk was asked every time the player was 25 yd
+// past the last one's start (every 4 s at 7 yd/s: 16 walks), each a longer search than the one before. Walking on away, the
+// wait between asks doubles from 2 s up to 10 s (the long walk's ASK_FAR_EVERY); the first stray still asks at 2 s.
+#[test]
+fn running_away_from_the_goal_the_walk_is_asked_again_less_and_less_often_up_to_every_10_seconds() {
+	let out = run(&format!(
+		r#"{AWAY}
+		go(60, 0, 3.5)
+		emit({{ asks = asks }})"#
+	));
+	let asks: Vec<f64> = out["asks"].as_array().unwrap().iter().map(num).collect();
+	let gaps: Vec<f64> = asks.windows(2).map(|w| w[1] - w[0]).collect();
+	assert!(asks.len() <= 9, "a minute running away: at most 9 walks asked, not one each 25 yd (asks at {asks:?})");
+	assert!(gaps[0] <= 4.0, "the first stray asks as before, as soon as it is 25 yd off (gaps {gaps:?})");
+	assert!(gaps[gaps.len() - 3..].iter().all(|&g| g >= 9.5), "running on away, the wait has grown to 10 s (gaps {gaps:?})");
+	assert!(gaps.iter().all(|&g| g <= 10.5), "never more than 10 s between asks while off the walk (gaps {gaps:?})");
+}
+
+// #4873: the longer waits are only for walking on away. Turning back toward the goal, off the last walk, asks again as
+// soon as a stray would have before: the arrow is not left on a walk from where the player turned.
+#[test]
+fn turning_back_toward_the_goal_after_running_away_asks_again_within_the_usual_2_seconds() {
+	let out = run(&format!(
+		r#"{AWAY}
+		-- Away until the waits have grown to 10 s, stopping just after an ask.
+		while #asks < 6 do go(0.5, 0, 3.5) end
+		local turned, before = GetTime(), #asks
+		-- Back toward the goal, 60 yd to the side of the walk just asked.
+		go(1, 30, 0)
+		local back
+		for _ = 1, 20 do
+			go(0.5, 0, -3.5)
+			if #asks > before then back = asks[before + 1] - turned break end
+		end
+		emit({{ waits = {{ asks[6] - asks[5], asks[5] - asks[4] }}, back = back }})"#
+	));
+	assert!(num(&out["waits"][0]) >= 8.0, "walking away the waits had grown ({out})");
+	assert!(num(&out["back"]) <= 3.0, "turned back, a walk is asked within the usual 2 s of straying, not 10 ({out})");
 }
 
 #[test]
@@ -1251,6 +1346,7 @@ fn a_guide_goal_after_a_reached_guide_goto_keeps_the_straight_arrow_from_the_mou
 		aim()
 		r.ahead = calls()
 		reached = true
+		nav.place(0, -400)                          -- at the mouth, where the goto was reached
 		nav.setWaypoint({ map = m, x = ix, y = iy, label = "Inside", stepIndex = 2, goalIndex = 2, kind = "collect", r = 5 })
 		r.inside = aim()
 		r.insideCalls = calls()
@@ -1260,7 +1356,7 @@ fn a_guide_goal_after_a_reached_guide_goto_keeps_the_straight_arrow_from_the_mou
 		emit(r)"#);
 	assert_eq!(out["mouth"], 1, "the goto is a goal like any other");
 	assert_eq!(out["ahead"], 2, "before the goto is reached, the goal after it is walked by the engine");
-	assert_eq!(out["inside"], json!(["travel", 450, 0, -450]), "once it is reached, the goal after it is straight");
+	assert_eq!(out["inside"], json!(["travel", 50, 0, -450]), "once it is reached, the goal after it is straight from there");
 	assert_eq!(out["insideCalls"], 2);
 	assert_eq!(out["afterTalk"], 3, "after a located goal that is no goto, the engine walks again");
 }
@@ -1275,7 +1371,7 @@ fn unavailable_and_failed_walks_point_straight_and_are_asked_again_later() {
 		false,
 		false,
 	);
-	// #3409, Fitz's ruling: wherever no walk is found the arrow points straight and says why, as before 0.4.2.
+	// #3409, Fitz's ruling: wherever no walk is found the arrow points straight, as before 0.4.2.
 	assert_eq!(none, json!([["travel", 600, 0, -600], true]));
 
 	let out = run(r#"
@@ -1300,7 +1396,7 @@ fn unavailable_and_failed_walks_point_straight_and_are_asked_again_later() {
 		target(0, 400)
 		r.error = aim()
 		emit(r)"#);
-	// #3409, Fitz's ruling: wherever no walk is found the arrow points straight and says why, as before 0.4.2.
+	// #3409, Fitz's ruling: wherever no walk is found the arrow points straight, as before 0.4.2.
 	assert_eq!(out["nodata"], json!([["travel", 600, 0, -600], 0]));
 	assert_eq!(out["unreachable"], json!(["travel", 500, 0, -500]));
 	assert_eq!(out["soon"], 1, "a failed search is not repeated at once");
@@ -1308,7 +1404,7 @@ fn unavailable_and_failed_walks_point_straight_and_are_asked_again_later() {
 	assert_eq!(out["error"], json!(["travel", 440, 0, 400]));
 }
 
-// #3409, Fitz's ruling: wherever no walk is found the arrow points straight, as before 0.4.2, and says why under
+// #3409, Fitz's ruling: wherever no walk is found the arrow points straight, as before 0.4.2, with nothing said under
 // its label; the line is drawn straight. Here a walk refused with a reason (Safe's blockedReason). Main, 2026-11-21,
 // Fitz: "go back to our original danger pathing": no reason is the other faction's ground any more, and the arrow
 // says what it says for any walk it did not find (0.4.2: "No safe walking route").
@@ -1332,7 +1428,7 @@ fn a_walk_refused_with_a_reason_points_straight_says_why_and_draws_its_line() {
 		r.drawn = { leg and leg.straight or false, leg and #leg.pts or 0 }
 		emit(r)"#);
 	assert_eq!(out["aim"], json!(["travel", 500, 0, -500]), "straight at the target");
-	assert!(out["label"].as_str().unwrap_or("").contains("The last steps here aren't mapped"), "and why: {}", out["label"]);
+	assert!(!out["label"].as_str().unwrap_or("").contains("aren't mapped"), "nothing says the steps aren't mapped: {}", out["label"]);
 	assert_eq!(out["line"], true);
 	assert_eq!(out["drawn"], json!([true, 2]), "its line straight from the player");
 }
@@ -1376,7 +1472,7 @@ fn a_refusal_no_policy_gave_is_asked_again_once_after_2_s_standing_still_a_polic
 
 // #3553: a goal whose floor no walk reaches though no policy says no (Foggy MacKreel on a broken section of the
 // Thandol Span: the maps hold the deck above him and the water below, not his ledge) is asked once more without its
-// height, as before strict searches, and the arrow says the last steps aren't mapped. A policy refusal stays final.
+// height, as before strict searches, and the last steps are unmapped (kept in the debug log, not said). A policy refusal stays final.
 #[test]
 fn a_goal_floor_no_walk_reaches_is_walked_to_without_its_height_a_policy_refusal_is_not() {
 	let out = run(r#"
@@ -1406,7 +1502,7 @@ fn a_goal_floor_no_walk_reaches_is_walked_to_without_its_height_a_policy_refusal
 	assert_eq!(out["again"], json!([2, "nil"]), "asked again without it");
 	assert_eq!(head(&out["aim"], 2), json!(["travel", 500]), "and walked: {}", out["aim"]);
 	heads(&out["aim"], (0.0, 0.0), (0.0, -500.0), "along the walk to the goal's spot");
-	assert!(out["label"].as_str().unwrap_or("").contains("The last steps here aren't mapped"), "saying so: {}", out["label"]);
+	assert!(!out["label"].as_str().unwrap_or("").contains("aren't mapped"), "nothing said: {}", out["label"]);
 	assert_eq!(out["policy"], true, "a policy refusal is not asked again without the height");
 }
 
@@ -1993,7 +2089,7 @@ fn t_180_a_target_set_by_hand_at_an_npc_with_its_height_nav_settarget_s_z_a_clas
 }
 
 // Z2: a goal's height that finds no walk at all is asked once more without it (the maps miss its floor's join: a walk
-// to the spot beats the straight arrow), and the arrow says the last steps aren't mapped.
+// to the spot beats the straight arrow), and the last steps are unmapped (kept in the debug log, not said).
 #[test]
 fn z2_a_search_with_the_height_that_fails_is_asked_once_more_without_it_and_that_answer_stands() {
 	let out = run(&[
@@ -2038,7 +2134,7 @@ fn z2_a_failure_without_the_height_too_points_straight_with_no_third_search() {
 		emit({ aim(), calls() })"#,
 	]
 	.concat());
-	// #3409, Fitz's ruling: wherever no walk is found the arrow points straight and says why, as before 0.4.2.
+	// #3409, Fitz's ruling: wherever no walk is found the arrow points straight, as before 0.4.2.
 	assert_eq!(out, json!([["travel", 600, 0, -600], 2]));
 }
 
@@ -2858,6 +2954,32 @@ fn a_reached_way_in_keeps_the_straight_line_only_while_nothing_blocks_it_3488() 
 	assert_eq!(out, json!({ "clear": true, "wall": false, "stays": false, "grind": true, "noFloor": true }));
 }
 
+// The Sapphires of Aku'Mai (Fitz's in-game check): the way in, a cave's mouth 80 yd from the target, had been reached,
+// and the player walked off 700 yd: the arrow stayed a straight line from wherever they stood, over the ground above
+// the cave. A reached way in counts only while the player is no farther from the target than it is, plus 100 yd.
+#[test]
+fn a_reached_way_in_no_longer_holds_the_straight_line_once_the_player_has_left_it() {
+	let out = run_many(
+		r#"
+		local m, tx, ty = nav.mapPoint(0, 0)          -- the target, in the cave
+		local _, dx, dy = nav.mapPoint(0, 80)         -- the cave's mouth, a guide goto, reached
+		local guide = { steps = {
+			{ goals = { { t = "goto", map = m, x = dx, y = dy } } },
+			{ goals = { { t = "collect", map = m, x = tx, y = ty } } },
+		} }
+		Polestar.Engine.GetGuide = function() return guide end
+		Polestar.Engine.GoalDone = function(s, g) return s == 1 and g == 1 end
+		local t = { map = m, x = tx, y = ty, stepIndex = 2, goalIndex = 1, kind = "collect" }
+		local r = {}
+		nav.place(0, 80); r.atMouth = N.walk.FollowsGoto(t)
+		nav.place(0, 30); r.inside = N.walk.FollowsGoto(t)
+		nav.place(0, 170); r.nearBy = N.walk.FollowsGoto(t)
+		nav.place(0, 700); r.left = N.walk.FollowsGoto(t)
+		emit(r)"#,
+	);
+	assert_eq!(out, json!({ "atMouth": true, "inside": true, "nearBy": true, "left": false }));
+}
+
 // A boat from Testshire Docks (-900, 0) to Farland Pier (c1: 400, 0); on Farland,
 // Pier Roost (300, 0) flies to Far Roost (-400, 0); the target (-400, -300).
 const BOAT: &str = r#"
@@ -3362,6 +3484,103 @@ fn a_strict_batch_past_its_expansion_cap_leaves_the_rest_of_its_places_unpriced_
 	assert_eq!(out["capped"], json!([["nil", "priced", "nil"], "nil"]), "past it: the nearest (the second) priced, the rest unpriced, no refusal");
 }
 
+// Fitz's 0.4.3-rc probe (the Charred Vale's kill-as-you-meet step completed, the arrow up to Sun Rock's turn-ins): the
+// planner's measure into the turn-in searched each of its 16 places on its own, the flight masters and inns of
+// Desolace and the Barrens 3,500-7,200 yd of walk away while the player's own walk was 1,476: 571,000 expansions, 19 s
+// of 3 ms slices every frame. A batch's `bound` place (the player's, Nav/Walk.lua) is searched after any `first` one;
+// once it is priced, a place whose walk can't cost less (Path.LowerBound over its gap) is left unpriced, never
+// refused, and never searched. A place at the same point as one searched takes its answer.
+#[test]
+fn a_batch_leaves_unpriced_every_place_whose_walk_cannot_beat_its_bound_place_and_searches_a_repeated_place_once() {
+	let out = run_priced(
+		r#"
+		local o = { profile = Polestar.Compat.GetPlayerFaction(), walkLevel = N.danger.Level() or 1 }
+		local function many(pts)
+			local costs, reason, expansions = solver.FindManySync(0, { x = -890, y = 10, z = 5.9, reach = 10 }, pts, o, true)
+			local c = {}
+			for i = 1, #pts do c[i] = type(costs[i]) == "number" and "priced" or tostring(costs[i]) end
+			return { c, tostring(reason), expansions, costs }
+		end
+		-- far: on another tile (no walk joins it), well past the bound's cost; run with its bound first, on cold caches.
+		local far, near, mid = { x = 100, y = 100 }, { x = -800, y = 60 }, { x = -760, y = -40 }
+		local bound = many({ far, near, { x = -760, y = -40, bound = true } })
+		local whole = many({ far, near, mid })
+		local once = many({ near })
+		local twice = many({ near, { x = -800, y = 60 } })
+		emit({ whole = { whole[1], whole[2] }, bound = { bound[1], bound[2] }, boundExp = bound[3], wholeExp = whole[3],
+			midSame = bound[4][3] == whole[4][3], farLeast = solver.LowerBound(0, { x = -890, y = 10 }, far), mid = whole[4][3],
+			twice = twice[1], same = twice[4][1] == twice[4][2], twiceExp = twice[3], onceExp = once[3] })"#,
+	);
+	assert_eq!(out["whole"], json!([["false", "priced", "priced"], "nil"]), "no bound: every place searched, the far one refused: {out}");
+	assert!(num(&out["farLeast"]) > num(&out["mid"]), "the far place's least cost is over the bound's: {out}");
+	assert_eq!(out["bound"], json!([["nil", "priced", "priced"], "nil"]), "past the bound: unpriced, never refused; a nearer place still priced: {out}");
+	assert_eq!(out["midSame"], true, "the bound place priced as in the whole batch");
+	assert!(num(&out["boundExp"]) < num(&out["wholeExp"]), "the far place never searched, though the bound batch ran first: {out}");
+	assert_eq!(out["twice"], json!(["priced", "priced"]), "a repeated place priced");
+	assert_eq!(out["same"], true, "with its twin's answer");
+	assert!(num(&out["twiceExp"]) < 1.5 * num(&out["onceExp"]), "searched once, not twice: {out}");
+}
+
+// The planner's measure (Walk.Measure) bounds its batch by the player's own walk: the player's place is the batch's
+// `bound`. A batch that left places unpriced against it keeps their estimates and is not asked again; once the player
+// has walked away and their walk, measured again alone, costs more than the bound the batch was cut by, the next plan
+// measures the whole batch again.
+#[test]
+fn the_planner_s_measure_is_bounded_by_the_player_s_walk_and_measured_whole_again_once_that_walk_costs_more() {
+	let out = run_priced(
+		r#"
+		N.RegisterTravelData({ build = "test",
+			taxi = {
+				{ 1, 0, 900, 900, 9000, 5, 5, 3, "Home Roost, Testshire" },
+				{ 2, 0, -700, 0, 9000, 50, 85, 3, "Dock Roost, Testshire" },
+			},
+			taxiZ = { [2] = 5.9 },
+			flights = { 1, 2, 1700, 2, 1, 1700 },
+		}, true)
+		Polestar.CharState().flags.taxi = { [1] = true, [2] = true }
+		local r = {}
+		nav.place(900, 800)
+		local m, x, y = nav.mapPoint(-890, 10)
+		N.SetTarget(m, x, y, "Pier")
+		N.Sample()
+		local batch = assert(fake.of(true)[1], "the walks into the target are measured")
+		local bound, bi = 0, nil
+		for i, p in ipairs(batch.targets) do if p.bound then bound, bi = bound + 1, i end end
+		r.bound = { bound, bi and batch.targets[bi].x, bi and batch.targets[bi].y }
+		-- The router's answer: the player's walk and the landing's priced, the rest left past the bound.
+		local costs, yards = {}, {}
+		for i, p in ipairs(batch.targets) do
+			if i == bi then costs[i] = 1800 elseif p.first then costs[i] = 200 end
+			yards[i] = costs[i]
+		end
+		batch.yards, batch.walkChecked, batch.pruned = yards, true, true
+		batch.callback(costs, nil, batch)
+		for i = 1, 10 do N.Sample(); stub.advance(0.1) end
+		r.batches = #fake.of(true)
+		r.held = N.travel.Waiting()
+		-- Walked away: the next plan measures the player's walk alone, dearer than the bound.
+		nav.place(1000, 860)
+		N.travel.Replan()
+		for i = 1, 10 do N.Sample(); stub.advance(0.1) end
+		local again = fake.of(true)
+		local one = again[#again]
+		r.alone = #again == 2 and #one.targets
+		if #again == 2 then
+			one.yards, one.walkChecked = { 2100 }, true
+			one.callback({ 2100 }, nil, one)
+			for i = 1, 10 do N.Sample(); stub.advance(0.1) end
+		end
+		local last = fake.of(true)
+		r.whole = #last == 3 and #last[3].targets
+		emit(r)"#,
+	);
+	assert_eq!(out["bound"], json!([1, 900, 800]), "one bound place, the player's: {out}");
+	assert_eq!(out["batches"], 1, "a batch cut by its bound is not asked again: {out}");
+	assert_eq!(out["held"], false, "and holds no route: {out}");
+	assert_eq!(out["alone"], 1, "walked away: the player's walk measured alone: {out}");
+	assert!(out["whole"].as_i64().unwrap_or(0) > 1, "dearer than the bound: the whole batch again: {out}");
+}
+
 // #3553 and #3605: a batch that leaves its places their estimates (the target's floor joins no walk) and lands before
 // the planner's 2 s hold is up has decided: the held route is offered at once, by the estimates. Before, nothing
 // planned again when such a batch landed, so the arrow went for its own walk and no flight was offered (Foggy
@@ -3550,7 +3769,7 @@ fn searches_carry_the_player_faction_and_an_unknown_faction_gets_the_straight_be
 	assert_eq!(out["hordeAim"], "travel");
 	assert_eq!(out["pending"], json!(["routing", true, "routing", true, "Finding a walking route"]), "straight at the target meanwhile");
 	assert_eq!(out["reason"], "unknown faction");
-	// #3409, Fitz's ruling: wherever no walk is found the arrow points straight and says why, as before 0.4.2.
+	// #3409, Fitz's ruling: wherever no walk is found the arrow points straight, as before 0.4.2.
 	assert_eq!(out["settled"], json!(["travel", true, "travel", true, "200 yd"]));
 	assert_eq!(out["batch"], "Alliance", "the planner's measure too");
 }
@@ -5629,7 +5848,7 @@ fn city_a1_a_goal_without_a_height_in_a_capital_ends_on_the_trail_floor_with_the
 // (3,515 yd for a 356 yd walk). In a capital the goal's height stays: the router's reach (10 yd) ends the walk at the
 // nearest surface on its level it reaches. With none, the walk without his height is asked once (#2143) and kept only
 // when it is no detour (city.FLAT times the straight way plus city.SLACK): over the mountain it is not, so the arrow
-// says the last steps aren't mapped and the walk is not marked unreachable (the plan would go round it).
+// keeps the last steps unmapped (debug log only) and the walk is not marked unreachable (the plan would go round it).
 #[test]
 fn city_a2_a_capital_s_goal_keeps_its_height_with_the_reach_and_says_the_last_steps_are_not_mapped_2860() {
 	let out = run(&[
@@ -5663,6 +5882,9 @@ fn city_a2_a_capital_s_goal_keeps_its_height_with_the_reach_and_says_the_last_st
 		N.Sample()
 		stub.advance(0.3)
 		r.failed = { aim()[1], (N.walk.Unmapped()), said(), r.unreachable or false }
+		-- The fact is kept for the report: one line in the debug log.
+		r.logged = 0
+		for _, line in ipairs(Polestar.DebugLog()) do if line:find("the last steps here aren't mapped", 1, true) then r.logged = r.logged + 1 end end
 		-- Found through the reach (job.reached): its walk is the arrow's, said.
 		N.SetTarget(m, x, y, "Daryl Riknussun", nil, "trainer", 65)
 		N.Sample()
@@ -5694,12 +5916,13 @@ fn city_a2_a_capital_s_goal_keeps_its_height_with_the_reach_and_says_the_last_st
 	assert_eq!(out["asked"], json!([66, 10]), "at his height, with the router's reach");
 	assert_eq!(out["startRetry"], json!([1, "none", 40, 66, 10]), "the tracked start's retry: from the surfaces near its floor, his height kept");
 	assert_eq!(out["flatRetry"], json!([2, "none", false, 66]), "then from no start height, his height kept");
-	// #3409, Fitz's ruling: wherever no walk is found the arrow points straight and says why, as before 0.4.2.
+	// #3409, Fitz's ruling: wherever no walk is found the arrow points straight, as before 0.4.2.
 	assert_eq!(out["flatAsk"], json!([1, "none"]), "once more without his height (#2143)");
-	assert_eq!(out["failed"], json!(["travel", true, true, false]), "a detour over the mountain is not kept: the straight bearing, the missing walk explained");
-	assert_eq!(out["reached"], json!([0, "travel", true, true]), "the walk to the nearest reachable surface on his level, said");
+	assert_eq!(out["failed"], json!(["travel", true, false, false]), "a detour over the mountain is not kept: the straight bearing, nothing said");
+	assert_eq!(out["logged"], 1, "the report's debug log has the unmapped spot, once");
+	assert_eq!(out["reached"], json!([0, "travel", true, false]), "the walk to the nearest reachable surface on his level, nothing said");
 	assert_eq!(out["onFloor"], json!([false, false]));
-	assert_eq!(out["offFloor"], json!([0, true]), "kept, said");
+	assert_eq!(out["offFloor"], json!([0, true]), "kept, nothing said");
 }
 
 // #2143 (Rilli Greasygob in the Valley of Honor): the floor players walk at her spot is one the maps don't join, so
@@ -6099,4 +6322,75 @@ fn world_outside_the_capitals_the_npc_talked_to_seeds_an_unknown_floor_a_namepla
 	]
 	.concat());
 	assert_eq!(out, json!({ "plate": "none", "talked": 25 }));
+}
+
+// #3451's open half (Fitz's 0.4.3-rc probe): a search that can't finish took 3-4 ms of every frame for as long as it
+// ran. Every search and batch has a whole budget (Path.jobBudget, expansions): past it, a search answers
+// (nil, "budget") and a batch completes with what it priced, the rest unpriced (capped), never refused.
+#[test]
+fn a_search_or_batch_past_its_whole_budget_gives_up_a_batch_keeping_what_it_priced() {
+	let out = run_priced(
+		r#"
+		local o = { profile = Polestar.Compat.GetPlayerFaction(), walkLevel = N.danger.Level() or 1 }
+		-- Corner to corner of the tile: a search of many slices at the smallest slice.
+		local from, to = { x = -1060, y = -390, z = 5.9 }, { x = -540, y = 120 }
+		local function run(fn)
+			local got
+			fn(function(...) got = { ... } end)
+			local n = 0
+			while not got and #frames > 0 and n < 10000 do n = n + 1; table.remove(frames, 1)() end
+			return got, n
+		end
+		local function find(budget, slices)
+			solver.jobBudget, solver.budget, solver.sliceMin = budget, slices, slices
+			local got = run(function(cb) solver.Find(0, from, to, cb, o) end)
+			return got and { type(got[1]) == "table" and "path" or tostring(got[1]), tostring(got[2]) } or "none"
+		end
+		local function many(budget, slices)
+			solver.jobBudget, solver.budget, solver.sliceMin = budget, slices, slices
+			local got = run(function(cb) solver.FindMany(0, from, { { x = -1050, y = -380 }, to }, cb, o, true) end)
+			if not got then return "none" end
+			local c = {}
+			for i = 1, 2 do c[i] = type(got[1][i]) == "number" and "priced" or tostring(got[1][i]) end
+			return { c, tostring(got[2]), got[3].capped == true }
+		end
+		local budget, slice, sliceMin = solver.jobBudget, solver.budget, solver.sliceMin
+		local r = { whole = find(1e9, slice), over = find(-1, -1), manyWhole = many(1e9, slice), manyOver = many(-1, -1) }
+		solver.jobBudget, solver.budget, solver.sliceMin = budget, slice, sliceMin
+		r.budget = type(budget) == "number" and budget >= 500000 and budget <= 2000000
+		emit(r)"#,
+	);
+	assert_eq!(out["budget"], true, "a budget in expansions, over what ordinary searches take: {out}");
+	assert_eq!(out["whole"][0], "path", "within it: the path: {out}");
+	assert_eq!(out["over"], json!(["nil", "budget"]), "past it: no path, the reason why: {out}");
+	assert_eq!(out["manyWhole"][0], json!(["priced", "priced"]), "{out}");
+	assert_eq!(out["manyWhole"][2], false, "{out}");
+	assert_eq!(out["manyOver"][1], "nil", "a batch past it is no refusal: {out}");
+	assert_eq!(out["manyOver"][2], true, "and says it was capped: {out}");
+	assert!(out["manyOver"][0].as_array().unwrap().iter().all(|v| v != "false"), "its unpriced places never refused: {out}");
+}
+
+// The arrow's walk past its budget: the straight arrow (its line dashed, #3418), and the goal held unasked for
+// Walk.budgetHold seconds even as the player walks on (a failure for any other reason is asked again after 15 s and 5
+// yards): the same search never restarts every frame or every few seconds.
+#[test]
+fn a_walk_past_its_budget_points_straight_and_is_not_asked_again_for_a_minute() {
+	let out = run(r#"
+		local r = {}
+		nav.place(0, 0)
+		target(0, -500)
+		aim()
+		fake.fail("budget")
+		r.straight = aim()
+		nav.place(0, -40)
+		stub.advance(20); aim(); r.at20 = calls()
+		stub.advance(30); aim(); r.at50 = calls()
+		stub.advance(15); aim(); r.at65 = calls()
+		r.hold = Polestar.Nav.walk.budgetHold
+		emit(r)"#);
+	assert_eq!(out["straight"], json!(["travel", 500, 0, -500]), "the straight arrow: {out}");
+	assert_eq!(out["hold"], 60);
+	assert_eq!(out["at20"], 1, "not asked again after 20 s: {out}");
+	assert_eq!(out["at50"], 1, "nor after 50 s: {out}");
+	assert_eq!(out["at65"], 2, "asked again once the hold is over and the player has moved: {out}");
 }

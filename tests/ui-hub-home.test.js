@@ -189,6 +189,8 @@ test('suggestions say why they are listed: the level they fit, or the open tab t
 for (const [narrow, kept] of [[900, false], [1000, true]]) test(`a suggestion with a Group chip and a long note: nothing overlaps, the note gives way first (pickerW ${narrow})`, () => {
 	const [out] = run(`
 		uistub.guides[${JSON.stringify(LONG)}].next = uistub.elwynn
+		-- Not a Leveling guide: those never wear the Group chip.
+		uistub.guides[uistub.elwynn].category = "Dungeons"
 		uistub.guides[uistub.elwynn].group = true
 		uistub.suggestions = { ${JSON.stringify(EXPLORE)} }
 		uistub.openTabs({ { ${JSON.stringify(LONG)}, 1 } }, 1)
@@ -273,8 +275,8 @@ test('a new character: Start here with Load guide, the other guides for the leve
 		['Exploration: Eastern Kingdoms 1-30', 'Fits level 4'],
 		['Legacy Challenges', 'Fits level 4'],
 	]);
-	assert.deepEqual(out.acts.map((a) => [a.text, a.count]), [['Leveling', '6'], ['Professions', '3'], ['Import', false]],
-		'the categories with guides for this character (the scenes have no Class guide), then Import');
+	assert.deepEqual(out.acts.map((a) => [a.text, a.count]), [['Leveling', '6'], ['Professions', '3'], ['Import a guide', false]],
+		'the categories with guides for this character (the scenes have no Class guide), then Import a guide (Settings)');
 	assert.ok(out.acts.every((a) => a.x >= 32), 'on the text column');
 	const find = out.labels.find((l) => l.text === 'Find more');
 	assert.equal(out.acts[0].y, find.y + 16 + 8);
@@ -336,6 +338,40 @@ test('a name cut short reads whole in its tooltip: the tab card, a row, the Pass
 	assert.ok(out.pack.cut);
 	assert.deepEqual(out.pack.tip, ['A Very Long Community Pack Title  ·  Its Author']);
 	assert.ok(!out.pack.shortTip.length, 'a name that fits has no tooltip');
+});
+
+// A zone is under Quests in when the title names it (the guide writer's rule: its quest goals) or six steps
+// carry a quest goal there for this character; the rest under Passes through, in route order.
+const TITLED_GUIDE = `
+do
+	local steps = {}
+	local function leg(map, n)
+		for i = 1, n do
+			steps[#steps + 1] = { title = "Leg " .. #steps, goals = { { t = "accept", quest = 9500 + #steps, map = map, status = "pending", text = "Accept" } } }
+		end
+	end
+	leg(1441, 2) -- not in the title, two steps: passes through
+	leg(1421, 1) -- "Silverpine & Elwynn Forest" names Silverpine Forest: quests in
+	leg(1426, 6) -- not in the title, six steps: quests in
+	leg(1440, 1) -- in the title: quests in
+	leg(1420, 5) -- not in the title, five steps: passes through
+	uistub.guides["test/alliance/titled"] = { id = "test/alliance/titled", pack = "guides", title = "Silverpine & Elwynn Forest, Ashenvale & Stranglethorn",
+		faction = "Alliance", minLevel = 1, maxLevel = 20, category = "Leveling", zone = 1421, zoneName = "Silverpine Forest", author = "Polestar", version = 1, steps = steps }
+	table.insert(uistub.order, "test/alliance/titled")
+end`;
+
+test('Quests in: the zones the title names and those with six quest steps; Passes through the rest, in route order', () => {
+	const [out] = run(`
+		uistub.suggestions = { "test/alliance/titled", uistub.elwynn }
+		open()
+		P.Select("test/alliance/titled")
+		local facts = {}
+		for _, f in ipairs(P.details.Facts) do
+			if f.Label:IsShown() then facts[f.Label:GetText()] = f.Value:GetText() end
+		end
+		emit(facts)`, TITLED_GUIDE);
+	assert.equal(out['Quests in'], 'Silverpine Forest › Dun Morogh › Ashenvale');
+	assert.equal(out['Passes through'], 'Thousand Needles › Tirisfal Glades');
 });
 
 test('Special thanks is in the header on Home and every page, a new name each time the window opens; the hub is built on first open, not at login', () => {

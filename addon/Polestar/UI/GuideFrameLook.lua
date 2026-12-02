@@ -5,6 +5,8 @@ local ADDON, ns = ...
 ns.UI.GuideFrame.Part(function(GF)
 	local UI, Theme, W, Anim, floor, max, min = ns.UI, ns.Theme, ns.Widgets, ns.Anim, math.floor, math.max, math.min
 	local transparent, placeCheck, CARD, twoLines, rows = GF.Transparent, GF.PlaceCheck, GF.CARD, GF.TwoLines, GF.rows
+	-- Every goal row: the goals area's and the guide kinds' regions' (GF.NewGoalRow).
+	local ROW_POOLS = { rows, GF.kindRows }
 	local tabButtons, lines, texts, chrome = GF.tabs, GF.lines, GF.texts, GF.chrome
 
 	-- The window's parts and sizes, handed over by the core (GF.Bind).
@@ -46,8 +48,10 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- The cursor left: the transparent chrome fades, and the window to
 	-- guideWindow.idleAlpha when the player set one.
 	local function watch()
-		-- With Grow upward the grip stands just over the window (GF.PlaceGrip): over it is over the window.
+		-- Fixed or Automatic with Grow upward: the grip stands just over the window (GF.PlaceGrip); over it is over the window.
 		if F:IsMouseOver(4, -4, -4, 4) or (GF.grip and GF.grip:IsMouseOver()) then return end
+		-- The tabs a style draws outside the window (the side strip, the edge row) are the window too (#4687).
+		if GF.TabStyleMouseOver and GF.TabStyleMouseOver() then return end
 		hovering = false
 		watcher:SetScript("OnUpdate", nil)
 		if transparent() then fadeChrome(0) end
@@ -244,10 +248,12 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- Tick boxes on the world: a scrim inside and an ink edge. The house
 		-- look's lit goal goes with the ground (GF.PaintMark).
 		if person.Mark.psLit then GF.PaintMark(person.Mark) end
-		for _, r in ipairs(rows) do
-			r.Check.psOnWorld = clear
-			Theme.Repaint(r.Check)
-			if r.Mark.psLit then GF.PaintMark(r.Mark) end
+		for _, pool in ipairs(ROW_POOLS) do
+			for _, r in ipairs(pool) do
+				r.Check.psOnWorld = clear
+				Theme.Repaint(r.Check)
+				if r.Mark.psLit then GF.PaintMark(r.Mark) end
+			end
 		end
 		if not clear and GF.Num("idleAlpha") >= 1 then
 			watcher:SetScript("OnUpdate", nil)
@@ -265,9 +271,12 @@ ns.UI.GuideFrame.Part(function(GF)
 	GF.LOOK_STYLE = { tabStyle = true, outline = true, bgColor = true, bgOpacity = true, border = true, veil = true, shade = true, rules = true }
 	GF.LOOK_PAINT = { targetBar = true, targetBarColor = true, targetBarWidth = true, progressColor = true }
 	GF.LOOK_LATER = { stepAnim = true, animSpeed = true, foldAnim = true } -- read when they play
+	GF.LOOK_HEADER = { lookupButton = true, settingsButton = true, quickSettingsButton = true, handInButton = true, chooseGuideButton = true }
 	function GF.ApplyLook(key)
 		if not F or (key and GF.LOOK_LATER[key]) then return end
 		if key == "hideTaxi" then return GF.ApplyVisibility() end
+		-- A header action moved between the header and the menu.
+		if not key or GF.LOOK_HEADER[key] then GF.ApplyHeader() end
 		-- The XP line and its pace part (#3304; #2371, #2379): the XP row's text
 		-- read anew, also when every setting changes at once (a profile switch,
 		-- Reset all).
@@ -280,7 +289,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		if not key or GF.LOOK_PAINT[key] then
 			GF.PaintMark(person.Mark)
-			for _, r in ipairs(rows) do GF.PaintMark(r.Mark) end
+			for _, pool in ipairs(ROW_POOLS) do
+				for _, r in ipairs(pool) do GF.PaintMark(r.Mark) end
+			end
 			GF.PaintProgressFill(foot.Line.Fill)
 			if key then return end
 		end
@@ -432,7 +443,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		nav.Next:SetPoint("LEFT", nav.Steps.Count, "RIGHT", gap, 0)
 		local iw, ih, ig = Theme.Metric("guideIconBtnW", 24), Theme.Metric("guideIconBtnH", 24), Theme.Metric("guideIcon", 14)
 		-- The icon buttons right of Skip share the skin's sizes.
-		for _, key in ipairs({ "Menu", "Lookup", "Report", "Nearby", "AllSteps" }) do
+		for _, key in ipairs({ "Menu", "Lookup", "Report", "Nearby", "AllSteps", "Settings", "QuickSettings", "HandIn", "ChooseGuide" }) do
 			local b = rawget(nav, key)
 			if b then
 				b:SetSize(iw, ih)
@@ -482,12 +493,14 @@ ns.UI.GuideFrame.Part(function(GF)
 			l.Text:SetPoint("TOPLEFT", l, "TOPLEFT", TEXT_X, -twoLines(l.Text, lh))
 			l.Chevron:SetPoint("CENTER", l, "TOPRIGHT", -PAD - 5, -lh / 2)
 		end
-		for _, r in ipairs(rows) do
-			r.Icon:SetPoint("CENTER", r, "TOPLEFT", PAD + ICON / 2, -GF.GlyphY())
-			r.Text:SetPoint("TOPLEFT", r, "TOPLEFT", TEXT_X, -4 - ROW_PAD)
-			r.Check:SetSize(CHECK, CHECK)
-			placeCheck(r)
-			Theme.Repaint(r.Check)
+		for _, pool in ipairs(ROW_POOLS) do
+			for _, r in ipairs(pool) do
+				r.Icon:SetPoint("CENTER", r, "TOPLEFT", PAD + ICON / 2, -GF.GlyphY())
+				r.Text:SetPoint("TOPLEFT", r, "TOPLEFT", TEXT_X, -4 - ROW_PAD)
+				r.Check:SetSize(CHECK, CHECK)
+				placeCheck(r)
+				Theme.Repaint(r.Check)
+			end
 		end
 		-- The progress bar: the game's status bar in Hearth and the game's looks.
 		local bliz = Theme.GameSkin()
