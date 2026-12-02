@@ -645,6 +645,7 @@
 		{"token": "object:660489", "name": "木质长椅", "source": "client-wdb", "build": "1.60.1.70862", "sha256": "74e024b20b07913b67f8a2e0cb49de6a89fec4952def635c6eb721e77ede15d7", "ref": 1448},
 		{"token": "object:660490", "name": "钟", "source": "client-wdb", "build": "1.60.1.70862", "sha256": "74e024b20b07913b67f8a2e0cb49de6a89fec4952def635c6eb721e77ede15d7", "ref": 1448},
 		{"token": "object:660931", "name": "风之井漩涡", "source": "client-wdb", "build": "1.60.1.70862", "sha256": "b1751d162d01a9d90045c2977be71eb35c0a35b38e173e9b014b8c787e223943", "ref": 1448},
+		{"token": "object:670774", "name": "卡兹莫丹铁矿", "source": "client-wdb", "build": "1.60.1.71139", "sha256": "b46d030d76a6b2d6ebd6562d9ade58edf32d3d6fc7560b1e5bd32679d90ce90d", "ref": 4974},
 		{"token": "object:671518", "name": "破损的法术书", "source": "client-wdb", "build": "1.60.1.70938", "sha256": "5d88e689a2f34075d35feebdaeee1c000afa46f7b76a7ff3d09af7d7169ef2ae", "ref": 3236},
 		{"token": "object:672525", "name": "公会银行", "source": "client-wdb", "build": "1.60.1.70862", "sha256": "b1751d162d01a9d90045c2977be71eb35c0a35b38e173e9b014b8c787e223943", "ref": 1448},
 		{"token": "object:673378", "name": "神谕树皮", "source": "client-wdb", "build": "1.60.1.70938", "sha256": "95cd11cce55c7346504924c6611a02f5014150baf7ab5adc09a987886621c1ae", "ref": 3237},
