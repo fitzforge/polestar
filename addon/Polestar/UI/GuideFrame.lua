@@ -1243,7 +1243,15 @@ GF.Part(function(GF)
 	-- A region's goal row (GF.NewGoalRow) painted as the goals area paints one:
 	-- its goal view (a step's own, or one with the same fields), `current` the
 	-- arrow's target. The party, escort and finder lines are the step's rows' to say.
-	function GF.PaintGoalRow(r, goal, current)
+	-- `title`: the row is the step's title, its action, where the step's header steps aside (a profession guide's
+	-- head row: GF.TitleRow); a skin's guideRow reads it as info.title.
+	function GF.PaintGoalRow(r, goal, current, title)
+		local info = r.psRowInfo
+		if not info then
+			info = {}
+			r.psRowInfo = info
+		end
+		info.title = title and true or nil
 		paintRow(r, goal, false, false, current, true, true, true, nil, nil, nil, true)
 	end
 
@@ -3219,6 +3227,8 @@ GF.Part(function(GF)
 			local raw = classHex and step and step.goals[goal.index]
 			local hex = raw and CC.Colours(raw) and classHex or nil
 			local reason = goal.unavailable and goal.quest or nil
+			-- The step's title only where its header folds into it (below).
+			if r.psRowInfo then r.psRowInfo.title = nil end
 			paintRow(r, goal, pop and true or false, sameFocus, isCurrent, party and partySaid[party], goal.quest and missingSaid[goal.quest], escort and escortSaid, who, aside, hex, finder and finderSaid, reason and reasonSaid[reason])
 			if reason then reasonSaid[reason] = true end
 			if party then partySaid[party] = true end
@@ -3634,6 +3644,10 @@ GF.Part(function(GF)
 				foldedTrain = train
 				person:Hide()
 				GF.ShowMark(r, isTarget(goal, t))
+				-- The row is the step's title now, as a get step's head row is (GF.TitleRow): a skin dresses it again
+				-- as one, in its new words (GF.PaintGoalRow's `title`).
+				r.psRowInfo.title = true
+				GF.Hook("guideRow", r, goal, r.psRowInfo)
 			end
 		end
 		for gi, goal in ipairs(view.goals) do model.last[gi] = goal.status end
@@ -3663,11 +3677,10 @@ GF.Part(function(GF)
 		card.Tip.psNote = note
 		card.Tip.Text:SetText(note or (pic and L["Picture of this spot"]) or "")
 		card.Tip:SetShown(note ~= nil or pic ~= nil)
-		-- A profession guide's tip is one short line under the step, never opened: the whole text is its tooltip.
+		-- A profession guide's tip is always in full under its "i": no fold, no tooltip (the user, 2026-11-29).
 		card.Tip.psLine = E and E.GuideKind and E.GuideKind() == "profession" and true or nil
 		card.Tip.psNote = note
-		card.Tip.Toggle:SetShown(not card.Tip.psLine)
-		W.SetIcon(card.Tip.Toggle, tipOpen and "chevron-up" or "chevron-down")
+		W.SetIcon(card.Tip.Toggle, card.Tip.psLine and "info" or tipOpen and "chevron-up" or "chevron-down")
 		return groups, focus
 	end
 
@@ -4202,7 +4215,6 @@ GF.Part(function(GF)
 		end)
 		tip:SetScript("OnEnter", function()
 			GF.HoverIn()
-			if tip.psLine and tip.psNote then W.Tooltip(tip, "ANCHOR_TOP", tip.psNote) end
 		end)
 		tip:SetScript("OnLeave", function() W.HideTooltip(tip) end)
 		card.Tip = tip

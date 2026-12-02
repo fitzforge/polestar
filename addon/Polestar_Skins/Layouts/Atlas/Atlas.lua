@@ -2518,6 +2518,8 @@ local function goalRow(row, goal, info)
 	local path, size, flags = row.Text:GetFont()
 	if live and path and size then
 		own._font = { path, size, flags }
+		-- The step's title row (Polestar's info.title: a profession guide's task): the step title's size.
+		if info.title then size = math.floor((size + TITLE_UP) * Core.scale("titleSize") + 0.5) end
 		own._set = { semibold() or path, size }
 		row.Text:SetFont(own._set[1], size, flags)
 	end
@@ -2595,6 +2597,17 @@ local function countColumn(row, goal, info)
 	own.count:Show()
 	row.psSkinCount, row.psSkinCountInset = own.count, right
 end
+
+-- A profession guide's skill line heads the window: its name and rank 1 px over the step title's, its weight.
+on("guideMeter", function(f, info)
+	if not (info and info.kind == "skill" and not info.pair and rawget(f, "Name") and rawget(f, "Value")) then return end
+	local _, goalSize, flags = probe("goal")
+	local path = semibold() or (f.Name:GetFont())
+	if not (path and goalSize) then return end
+	local size = math.floor((goalSize + TITLE_UP + 1) * Core.scale("titleSize") + 0.5)
+	f.Name:SetFont(path, size, flags)
+	f.Value:SetFont(path, size, flags)
+end)
 
 on("guideRow", function(row, goal, info)
 	if not (row.Text and goal and info) then return end
@@ -2857,8 +2870,9 @@ end
 -- compact mode and where no step comes before): on the rail, each row's
 -- number, icon and text in Up next's columns, its first goal in the goal's
 -- words, "skipped" after a skipped step. Polestar places them again at
--- every layout. -> the rows shown
-local function lastLines(last, person)
+-- every layout. `title`: the step's title row (Polestar's GF.TitleRow), if
+-- any. -> the rows shown
+local function lastLines(last, person, title)
 	local rows = {}
 	local n = tonumber(rawget(last, "psCount")) or 0
 	local pool = rawget(last, "Rows")
@@ -2874,14 +2888,17 @@ local function lastLines(last, person)
 	-- Out of compact mode they stand LAST_DOWN lower, into the room over the
 	-- title: their text as clear of the bars as of the title.
 	local up = compact() and 0 or -LAST_DOWN
-	-- A guide kind's regions over the step's header (UI/GuideFrameRegions.lua): the rows go over the first; those
-	-- under the step (the hand-in trip's next-run choice) leave the header the top.
+	-- A guide kind's regions stand over the step's header (UI/GuideFrameRegions.lua): the rows go over the first,
+	-- under those that head the card (the 4th field: a profession guide's skill line); those under the step (3rd:
+	-- the hand-in trip's next-run choice) leave the header the top.
 	local G = frame()
-	local placed = G and G.PlacedRegions and G.PlacedRegions()
 	local top = person
-	for _, p in ipairs(placed or {}) do
-		if not p[3] then top = p[2] break end
+	for _, p in ipairs(G and G.PlacedRegions and G.PlacedRegions() or {}) do
+		if not p[3] and not p[4] then top = p[2]; break end
 	end
+	-- A title row (a profession guide's task, at its region's top or its header folded into it) has no room over it:
+	-- none to stand into. Other regions (a dungeon's picture and name) leave the rows LAST_DOWN lower, as a header.
+	if title then up = 0 end
 	last:SetPoint("BOTTOMLEFT", top, "TOPLEFT", -(CARD_X - UP_X), up)
 	last:SetPoint("BOTTOMRIGHT", top, "TOPRIGHT", 0, up)
 	local w = last:GetWidth()
@@ -3062,7 +3079,11 @@ local function rail(parts)
 	local layer = own.rail
 	layer:SetFrameLevel(window:GetFrameLevel() + 8)
 	local parent = person and person:GetParent()
-	if not (onRail() and person and person:IsShown() and parent and parent:IsShown() and person.Name) then
+	-- With the step's header aside, its title row (a profession guide's task, Polestar's GF.TitleRow) takes the node.
+	local G = frame()
+	local title = G and G.TitleRow and G.TitleRow() or nil
+	local head = person and not person:IsShown() and title or nil
+	if not (onRail() and person and (head or person:IsShown()) and parent and parent:IsShown() and person.Name) then
 		layer:Hide()
 		railMark(person, nil)
 		for _, r in ipairs(upRows(parts.upnext)) do numColumn(r, false) end
@@ -3070,8 +3091,19 @@ local function rail(parts)
 		return
 	end
 	layer:Show()
+	-- The regions that head the card (Polestar's PlacedRegions, fourth field: a profession guide's skill line) stand
+	-- out of the card's inset, their glyph on the rail's column: the window's heading, not a step's line.
+	for _, p in ipairs(G and G.PlacedRegions and G.PlacedRegions() or {}) do
+		local f, pt, rel, rp, x, y = p[2], p[2]:GetPoint(1)
+		local glyph = p[4] and rawget(f, "Glyph")
+		if glyph and pt and x == 0 then
+			local gl, cl = glyph:GetLeft(), parent:GetLeft()
+			local out = gl and cl and (gl + glyph:GetWidth() / 2) - (cl - CARD_X + RAIL) or 28
+			f:SetPoint(pt, rel, rp, -math.max(0, math.floor(out + 0.5)), y)
+		end
+	end
 	local last = parts.last
-	local past = (last and last:IsShown()) and lastLines(last, person) or {}
+	local past = (last and last:IsShown()) and lastLines(last, head or person, title) or {}
 	if not layer.pasts then layer.pasts = {} end
 	local top
 	for i = 1, math.max(#past, #layer.pasts) do
@@ -3088,9 +3120,17 @@ local function rail(parts)
 	end
 	local cn = node(layer, "cur", layer)
 	paintNode(cn, true, 1)
-	local titleTop = stores[person] and stores[person].titleTop or TITLE_PAD
-	placeNode(cn, person, "TOPLEFT", RAIL - CARD_X, -(titleTop + person.Name:GetStringHeight() / 2))
-	railMark(person, cn)
+	if head then
+		-- On the title row's text, its middle; the rail's x from the card's left (the row may be set in).
+		local tl, rl = head.Text:GetLeft(), parent:GetLeft()
+		placeNode(cn, head.Text, "LEFT", tl and rl and RAIL - CARD_X - (tl - rl) or RAIL - CARD_X - 30, 0)
+		cn.psAimed = false
+		railMark(person, nil)
+	else
+		local titleTop = stores[person] and stores[person].titleTop or TITLE_PAD
+		placeNode(cn, person, "TOPLEFT", RAIL - CARD_X, -(titleTop + person.Name:GetStringHeight() / 2))
+		railMark(person, cn)
+	end
 	local bottom = cn.disc
 	-- "rail": the Journey's legs as nodes between the step and Up next.
 	local jf
@@ -3321,6 +3361,8 @@ on("guideSpace", function(name, px, width)
 	-- A look's lit card on the goal to do now (Theme.KitRowLit) fills the
 	-- row as Atlas's own wash does: the layout sets where it stands.
 	if name == "litInset" then return 0 end
+	-- Room over a profession guide's skill line, the window's heading.
+	if name == "headTop" then return 8 end
 	if name ~= "xpRoom" or not (has("guideInset") and type(width) == "number" and width > 0) then return nil end
 	return math.max(1, width - (CARD_X + 11) - OPT_PAD)
 end)

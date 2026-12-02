@@ -123,8 +123,8 @@
 --       only at MIN_DROP percent or more (Glacial Cloak's Bolt of Runecloth at 0.24%: none).
 --   Dungeons.RunPlan(key[, plan]) -> { key, one = { n, xp }, more = { { title, quest, quests, xp, dungeon } } } | nil
 --       what one run does and the chains it opens out in the world that need an
---       instance again (The Fate of the Kingdom after Blackrock Depths); the pick-up
---       guide and the hand-in trip's end show the same numbers. See its definition.
+--       instance again (The Fate of the Kingdom after Blackrock Depths), counted as
+--       ChainRun counts the hand-in trip's choice. See its definition.
 --   Dungeons.MarkOpens(step, quest, opens, breadcrumb)
 --       puts OpensNote's line on the step's accept of `quest` (else its first
 --       goal) as that goal's note, before the goal's own: the guide window
@@ -1916,8 +1916,8 @@ end
 -- to that instance again (through at most CHAIN_GAP quests that do not); their XP; `runs`, how many more
 -- runs of `dungeon`, the instance key, the chain needs (this one's: after the first; another's: all of
 -- them). Scholomance's Krastinov's Bag of Horrors: three more, to The Lich, Ras Frostwhisper. A repeatable
--- (the Codex's `repeatable`: A Broken Trap) is no chain and no part of one. The pick-up guide says it before
--- the run; the hand-in trip's end offers the same chains with the same numbers.
+-- (the Codex's `repeatable`: A Broken Trap) is no chain and no part of one. The hand-in trip's end offers the
+-- same chains with the same numbers (ChainRun).
 local CHAIN_GAP, CHAIN_MAX = 6, 40
 function Dungeons.RunPlan(key, plan)
 	plan = plan or Dungeons.PickupPlan(key)
@@ -2080,8 +2080,7 @@ function Dungeons.RunPlan(key, plan)
 						seen[r.id] = true
 					end
 				end
-				local final = ids[#ids]
-				more[#more + 1] = { title = title, quest = a.r.id, final = final, finalTitle = ns.Compat.GetQuestTitle(final) or C.Quest(final).title,
+				more[#more + 1] = { title = title, quest = a.r.id, final = ids[#ids],
 					quests = ids, xp = xp, runs = runs, dungeon = where }
 			end
 		end
@@ -2096,7 +2095,7 @@ end
 -- (preAny's first), and its follow-ups that lead to that instance again (through at most CHAIN_GAP that do
 -- not). The Lich, Ras Frostwhisper: run 4 of 4 of Scholomance. rest = { quests = { id, ... }, xp }: the
 -- chain from this quest on as RunPlan's chain holds it (this quest and the follow-ups that lead to `where`
--- again), whatever is done, so the hand-in trip's choice gives the pick-up guide's figures (The Fate of the
+-- again), whatever is done, so the hand-in trip's choice gives RunPlan's figures (The Fate of the
 -- Kingdom: it and The Princess's Surprise). nil for a quest that needs no instance, a repeatable, or one not
 -- of this character's side, race or class.
 local CHAIN_BACK = 30
@@ -2187,7 +2186,7 @@ function Dungeons.ChainRun(questId)
 	return mineRun, last, where, rest
 end
 
--- About how much XP, for the runs' lines (the pick-up guide's heads-up, the hand-in trip's choice): whole
+-- About how much XP, for the hand-in trip's choice ("+2 quests, about 9k XP"): whole
 -- thousands from 1,000 ("24k": "about" and a decimal fight), hundreds under it ("600"); nil for none (0 or
 -- unknown: the lines without XP then, never "about 0 XP").
 function Dungeons.RunXP(n)
@@ -2962,10 +2961,8 @@ function Dungeons.PickupGuide(key)
 		local head = format(L["Prerequisite quests first, about %s."], Dungeons.PrereqTime(pre.seconds))
 		first.note = first.note and (head .. " " .. first.note) or head
 	end
-	-- kind "dungeon" (Core/Guides.lua, GuideKinds): the window shows the run's regions (UI/GuideFrameKindDungeon.lua),
-	-- the chains that need another run among them ("runs", from runPlan: Dungeons.RunPlan of this plan).
-	return { title = format(L["%s: pick up the quests"], d.name), steps = steps, dungeon = key, kind = "dungeon",
-		runPlan = Dungeons.RunPlan(key, plan) }
+	-- kind "dungeon" (Core/Guides.lua, GuideKinds): the window shows the run's regions (UI/GuideFrameKindDungeon.lua).
+	return { title = format(L["%s: pick up the quests"], d.name), steps = steps, dungeon = key, kind = "dungeon" }
 end
 
 function Dungeons.PickUp(key)

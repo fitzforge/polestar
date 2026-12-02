@@ -23,7 +23,8 @@ pitch Un'Goro first, then Kargath, the Searing Gorge and the Burning Steppes.
 # Beasts (50-51) and Creepers (51-52) too. The Rise of the Machines (4061, War Reavers 53-55) is left out (no later
 # Burning Steppes visit). No grind opens the crater any more (the Horde route arrives at about 51); the Trappers and
 # Gorishi (52-53) get Careful tips. Krom'Grul (3822, level 54 alone in his
-# caves) is offered from level 53, with no top-up for it. Bungle in the Jungle (4496) needs March of the Silithid from
+# caves) is offered from level 53, with no top-up for it; his step waits for 53 too and Thal'trak's hand-in for the
+# quest ready, so a character who takes it from Sha'ni's window under 53 carries it (#4924). Bungle in the Jungle (4496) needs March of the Silithid from
 # 40-50/06 (level 50); without it, 50-60/04-06 take both later. The Jediga deliveries are taken in 50-60/02's Azshara
 # (Andron Gant takes his in 50-60/04).
 
@@ -96,8 +97,9 @@ step Un'Goro Crater
 # Searing Gorge (2026-11-20): the route crosses the gorge from Kargath to Blackrock Mountain at about 52.6, so
 # Velarok's chain (3452, 3453, 3454, 3462, 3463, 3481; 18,410 XP) is done on the way: the Symbol of Ragnaros drops
 # from elite Twilight cultists of 47-50, two to five levels under the player there (elites 2+ levels under the
-# player are solo content). The steps from the gorge to Velarok's chain hold `when level>=52` (Geomancers 50 + 2;
-# the Idolaters, 49-51 and the rarest droppers, stand apart at the altar the tip says to leave): under 52 the
+# player are solo content). The steps from the gorge to the end of Velarok's chain (the Hoard, 3481) hold `when level>=52`
+# (Geomancers 50 + 2; the Idolaters, 49-51 and the rarest droppers, stand apart at the altar the tip says to leave), the
+# hand-in too, so a character carrying 3452 from Tanaris is not sent to Velarok without the Symbol (#4850): under 52 the
 # route rides on to Blackrock Mountain and the chain is carried or skipped. Its Hoard gives the Black Dragonflight Molt, so Cyrus Therepentous' A Taste of Flame
 # (4022, 5,450 XP) is a talk in his cave east of Dreadmaul Rock. Needs Velarok's earlier chain (3441-3443, 40-50/04).
 #
@@ -418,15 +420,18 @@ step The Flame's Casing
   collect 10552 quest 3452.1 @23.5,36.5 map 1427
 
 step Velarok Windblade
+  when level>=52
   turnin 3452
   accept 3453
 
 step The Torch of Retribution
   when onquest 3453
+  when level>=52
   tip Listen to Velarok's story once more.
   talk 8479 quest 3453.1 @39.1,39.0 map 1427
 
 step Velarok Windblade
+  when level>=52
   tip The Torch of Retribution lies on the ground at Velarok's feet; Squire Maltrake stands beside him.
   turnin 3453
   accept 3454
@@ -436,6 +441,7 @@ step Velarok Windblade
   accept 3463                         -- Squire Maltrake
 
 step Sentry Braziers
+  when level>=52
   use 10515 quest 3463.4 @33.3,54.5 map 1427
   interact 149032 quest 3463.4 @33.3,54.5 map 1427
   use 10515 quest 3463.1 @35.7,60.7 map 1427
@@ -446,6 +452,7 @@ step Sentry Braziers
   interact 149031 quest 3463.3 @50.1,54.8 map 1427
 
 step Squire Maltrake
+  when level>=52
   tip Back north to Squire Maltrake beside Velarok.
   turnin 3463
   accept 3481 object 149502
@@ -494,6 +501,7 @@ step Sha'ni Proudtusk
 
 step Krom'Grul
   when onquest 3822
+  when level>=53
   tip Krom'Grul walks the caves and mine tunnels of Dreadmaul Rock; if he isn't home, clear the ogres around the entrances until he comes back.
   collect 11058 quest 3822            -- Below ground
 
@@ -529,6 +537,7 @@ step Kargath
 
 step Thal'trak Proudtusk
   when onquest 3822
+  when complete 3822
   zone Badlands
   turnin 3822                         -- Thal'trak Proudtusk
 

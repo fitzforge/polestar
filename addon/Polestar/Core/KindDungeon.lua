@@ -7,15 +7,11 @@
 --
 --   brief    = { key, name, art }
 --   ready    = { level, floor }                    nil unless the character is below the
---       dungeon's floor (the region is left out then): come back at `floor`
+--       dungeon's floor (the region is left out then): come back at `floor`, the first whole level at or over
+--       the Codex's floor (to a tenth of a level: Maraudon's 48.1 is 49), as the hub's "For your level"
 --   skipped  = { key, count, items = { { quest, title, by, byTitle } } }   nil without one: the dungeon's quests left out
 --       of the plan because the player skipped them (Dungeons.PickupPlan's `skipped`); by: the quest id to
 --       unskip (the quest itself, or the start of its chain: byTitle names it)
---   runs     = { key, one = { n, xp } | nil, chains = { { title, n, xp, runs, other } } }   nil unless the pick-up
---       guide's plan opens a chain that needs another run (its runPlan: Dungeons.RunPlan), and only on the step
---       the guide opened at: one, what one run does (nil when it does nothing); each chain named by its last
---       quest (title), its quests after the run (n) and their XP, the runs it needs after this one (of `other`,
---       another dungeon's name, all of them)
 --   tracker  = Dungeons.Run.Model()
 --   nextrun  = { key, npc, object, open = { chain, ... }, left = { chain, ... }, n, xp, other, covers }   the hand-in
 --       trip's ("handin" kind) stop that offers a quest for another run (its step's nextRun, Dungeons/Handin.lua):
@@ -28,10 +24,7 @@
 --
 --   KindDungeon.KeyOf(def) -> key | nil   -- the dungeon a guide is for: its `dungeon`, a
 --       Dungeons pick-up or hand-in guide's, else the dungeon its title names
---   KindDungeon.RunHead(one) -> text, fig | nil   "One run: 7 quests", "24k XP" (fig nil without XP)
---   KindDungeon.RunLine(chain, title) -> text, fig  "“The Fate of the Kingdom” needs a second run", "+9k XP";
---       title: the chain's title as the caller shows it (quoted, coloured)
---   KindDungeon.RunFig(xp) -> "+9k XP" | nil        KindDungeon.RunFacts(chain) -> "+2 quests, about 9k XP"
+--   KindDungeon.RunFacts(chain) -> "+2 quests, about 9k XP"
 --   KindDungeon.NextRunLine(chain, title) -> text   "“The Fate of the Kingdom” is done inside Blackrock Depths."; a
 --       chain of 3 runs or more says which first (a cut line keeps it): "Run 2 of 3: … inside Blackrock Depths."
 --   KindDungeon.PickNextRun(model)    the open chains' quests are picked (CharState().nextRunPicks, by quest id):
@@ -89,19 +82,35 @@ function M.ready(view)
 	if not key then return nil end
 	local d = D().Get(key)
 	local level = player().level or 1
-	local fl = d.floor or d.minLevel or 1
+	local fl = math.ceil(d.floor or d.minLevel or 1)
 	if level >= fl then return nil end
 	return { level = level, floor = fl }
 end
 
--- The plan behind `skipped`, kept STALE seconds (the plan is the costly part) or until the log or the
--- player's skips change.
-local STALE = 30
-local cached
-local function forget() cached = nil end
+-- The quests the plan leaves out because the player skipped them (Dungeons.PickupPlan's `skipped`), kept per
+-- dungeon with the level they were worked out at: the plan is the costly part (its travel estimates, 30-45 ms),
+-- and a 30 s expiry built it again on a pick-up tab's draws. The list reads the quest log, the quests done, the
+-- player's skips, the level, the professions' ranks (a quest for one) and the Codex and quest database, never a
+-- setting: each of those forgets it (the level is compared at the draw, UnitLevel lagging PLAYER_LEVEL_UP).
+local cached = {}
+local function forget() cached = {} end
 for _, e in ipairs({ "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN" }) do ns.RegisterEvent(e, forget) end
-ns.On("PLAYER_SKIPPED_QUEST", forget)
-ns.On("PLAYER_UNSKIPPED_QUEST", forget)
+for _, m in ipairs({ "PLAYER_SKIPPED_QUEST", "PLAYER_UNSKIPPED_QUEST", "CODEX_LOADED", "QUESTDB_LOADED" }) do ns.On(m, forget) end
+-- Every skill-up fires SKILL_LINES_CHANGED, a weapon's too: only a profession's rank forgets the lists.
+local ranks
+local function professionRanks()
+	local Lk, C, out = ns.Lookup, ns.Compat, {}
+	for line in pairs(Lk and Lk.PROFESSIONS or {}) do out[#out + 1] = line .. ":" .. tostring(C.GetSkillRank(line)) end
+	table.sort(out)
+	return table.concat(out, " ")
+end
+ns.RegisterEvent("SKILL_LINES_CHANGED", function()
+	local now = professionRanks()
+	if now ~= ranks then
+		ranks = now
+		forget()
+	end
+end)
 KD.Forget = forget
 
 -- The dungeon's quests the plan left out because the player skipped them (Dungeons.PickupPlan's `skipped`):
@@ -111,16 +120,19 @@ function M.skipped(view)
 	if not key then return nil end
 	local list = ns.CharState().skippedQuests
 	if type(list) ~= "table" or not next(list) then return nil end
-	local Dg = D()
-	local t = GetTime and GetTime() or 0
-	if not (cached and cached.key == key and t - cached.at < STALE) then
-		cached = { key = key, at = t, plan = Dg.PickupPlan(key) or false }
+	local level = player().level
+	local e = cached[key]
+	if not (e and e.level == level) then
+		local plan = D().PickupPlan(key)
+		-- No plan (no Codex yet, an unknown key) costs nothing and is not kept.
+		if not plan then return nil end
+		e = { list = plan.skipped or {}, level = level }
+		cached[key] = e
 	end
-	local plan = cached.plan
-	if not (plan and plan.skipped and #plan.skipped > 0) then return nil end
+	if #e.list == 0 then return nil end
 	local C, Cx = ns.Compat, ns.Codex
 	local items = {}
-	for i, s in ipairs(plan.skipped) do
+	for i, s in ipairs(e.list) do
 		local id = s.quest.id
 		local rec = s.by ~= id and Cx and Cx.Quest and Cx.Quest(s.by) or nil
 		items[i] = { quest = id, title = C.GetQuestTitle(id) or s.quest.title, by = s.by,
@@ -129,75 +141,13 @@ function M.skipped(view)
 	return { key = key, count = #items, items = items }
 end
 
--- The step each pick-up guide opened at (its first step the route does not pass over), by guide: the runs'
--- heads-up stays there, not on the steps after it.
-local openedAt = setmetatable({}, { __mode = "k" })
-local function openingStep(g)
-	local at = openedAt[g]
-	if at then return at end
-	local En = ns.Engine
-	at = 1
-	if En.GetGuide and En.GetGuide() == g and En.StepPasses then
-		for i = 1, #(g.steps or {}) do
-			if not En.StepPasses(i) then at = i; break end
-		end
-	end
-	openedAt[g] = at
-	return at
-end
-
-function M.runs(view)
-	local g = (view and view.guide) or openGuide()
-	local rp = type(g) == "table" and g.runPlan
-	if not (type(rp) == "table" and rp.more and #rp.more > 0) then return nil end
-	if not (view and view.index == openingStep(g)) then return nil end
-	local Dg = D()
-	local chains = {}
-	for i, m in ipairs(rp.more) do
-		local d = m.dungeon ~= rp.key and Dg.Get(m.dungeon) or nil
-		chains[i] = { title = m.finalTitle or m.title, n = #m.quests, xp = m.xp, runs = m.runs,
-			other = m.dungeon ~= rp.key and (d and d.name or m.dungeon) or nil }
-	end
-	return { key = rp.key, one = rp.one and rp.one.n > 0 and { n = rp.one.n, xp = rp.one.xp } or nil, chains = chains }
-end
-
 local function quests(n) return n == 1 and ns.L["1 quest"] or format(ns.L["%d quests"], n) end
 
--- The run's words and, apart, its XP for a right-hand column ("One run: 7 quests", "24k XP"): a figure kept
--- out of the sentence never breaks across its lines.
-function KD.RunHead(one)
-	if not (one and one.n > 0) then return nil end
-	local xp = D().RunXP(one.xp)
-	return format(ns.L["One run: %s"], quests(one.n)), xp and format(ns.L["%s XP"], xp) or nil
-end
-
-function KD.RunFig(n)
-	local xp = D().RunXP(n)
-	return xp and format(ns.L["+%s XP"], xp) or nil
-end
-
--- A chain's quests and XP in words (its tooltip; the hand-in trip's pick): "+2 quests, about 9k XP".
+-- A chain's quests and XP in words (the hand-in trip's pick): "+2 quests, about 9k XP".
 function KD.RunFacts(c)
 	local q, xp = quests(c.n), D().RunXP(c.xp)
 	if xp then return format(ns.L["+%s, about %s XP"], q, xp) end
 	return format(ns.L["+%s"], q)
-end
-
--- "a second run" for one more of this dungeon, "%d more runs" from two (no ordinals past second); another
--- dungeon's "a run of" / "%d runs of". Its XP apart (KD.RunFig), for the column.
-function KD.RunLine(c, title)
-	local L = ns.L
-	local text
-	if c.other and c.runs > 1 then
-		text = format(L["%s needs %d runs of %s"], title, c.runs, c.other)
-	elseif c.other then
-		text = format(L["%s needs a run of %s"], title, c.other)
-	elseif c.runs > 1 then
-		text = format(L["%s needs %d more runs"], title, c.runs)
-	else
-		text = format(L["%s needs a second run"], title)
-	end
-	return text, KD.RunFig(c.xp)
 end
 
 function M.tracker()

@@ -708,7 +708,9 @@ How each surface hides:
   opening the game menu.
 - Not under the layer: the secure buttons (the quest item, target, step,
   Hearthstone, bag, travel, rare and name-target buttons; a protected child would
-  make the layer protected in a fight): each follows `GuideShown()` or
+  make the layer protected in a fight): each follows `GuideShown()` (the
+  action set through `QoL.Buttons.Shown`, which with
+  `qol.hideButtonsWithGuide` off keeps it while only the window is hidden) or
   `ArrowHidden()` and changes out of combat, as before, so in a fight the
   rest goes at once and they go when it ends (back the same way). The arrow
   (`Nav/Arrow.lua`, `shouldShow`: `not ArrowHidden()`), which "Keep the arrow
@@ -1921,7 +1923,8 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   reserved for Polestar): Guides' `Own.trainZones` lists a community pack's or an imported guide's `train class` goals
   in `Guides.AnyTrainer` as their steps come in, since those can't know the player's race, and they go to the nearest
   trainer. The goal keeps its zone as written (a shared string carries it, #1364). It re-picks on step start, zone change and landing, never per
-  frame. The goal view then carries the chosen `npc`, `npcName`, `map`, `x`, `y`,
+  frame. In a tab behind the one shown, a goal (a gathering area's aside) is ranked by distance alone, without the
+  route plans; once that tab is the one shown it is ranked again in full. The goal view then carries the chosen `npc`, `npcName`, `map`, `x`, `y`,
   `f`, plus `alternatives = n`; `Polestar.Engine.CycleCandidate(stepIndex, goalIndex)`
   moves to the next-best one. Profession `train` goals are done when the
   profession's max rank reaches that rank's cap (75/150/225/300), so a trainer
@@ -3092,7 +3095,10 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   for 0 to -4, 2.0 below that, 2.5 for grey, scaled by `min(1, spawns / 8)`
   (missing `rate` = 1, missing `spawns` = 8): mobs at or below the player
   farm faster, then the denser camps and better rates, then the nearer. The
-  pick is made again on zone changes and level-ups (`Own.onContextEvent`). A
+  pick is made again on zone changes and level-ups (`Own.onContextEvent`); a
+  subzone or indoor change on the same map within 50 yd of where the last one
+  re-picked does not (a doorway's events, #5019), though the step is still
+  evaluated on it. A
   goal with a usable spot always has a target; the view carries the chosen
   spot's `map`, `x`, `y`, `f`, `npcName`, `lvl` and `alternatives`, and, for
   an open goal with items still missing, `farm` (`Own.farmView`): `kills`
@@ -3593,15 +3599,20 @@ and both of its values start on `"ask"`.
   whole); `GUIDE_END` fires after the evaluation and the guide-end window
   (`UI/GuideEnd.lua`, frame `PolestarGuideEnd`) says "You've completed
   <guide>" or "You've reached the end of <guide>" with the open steps left,
-  and names the next guide; it is a summary, its one button (Close, or Back
-  to step N) keeps the guide. For `GUIDE_STEPS_LEFT` the same window says
+  and names the next guide, with where the character stands against its
+  levels under it (`GE.Standing`: "Level 40.9: right on time" from a level
+  under its start through its top level, "N levels ahead" past that, "N
+  levels behind: …" further under); its footer offers Start <next guide>
+  (`StartNext`, #4836) as the main action when there is one, beside Close (or
+  Back to step N), which keeps the guide; a route choice or the route's end
+  keeps the one button. For `GUIDE_STEPS_LEFT` the same window says
   "2 steps left in <guide>" and what follows once they are done or skipped
   (the next guide, a route choice, or the guide's end), with Back to step N
-  (the guide's tab at its live step), no next guide shown, no quest lists
-  and no chime; it closes once the live step moves on. The guide window owns
-  the next guide's button: while steps are open its banner offers the next
-  guide (`GF.EndOffer`) until dismissed, and a finished guide's completed
-  state offers it.
+  (the guide's tab at its live step), no next guide shown or started, no
+  quest lists and no chime; it closes once the live step moves on. The guide
+  window offers the next guide too, for a player who closed this one: while
+  steps are open its banner (`GF.EndOffer`) until dismissed, and a finished
+  guide's completed state.
 - **Continue:** the hand-off at completion as under "At completion", and
   `GUIDE_CONTINUED(fromId, toId, carried)`: the guide window's banner reads
   "Durotar complete — continuing with The Barrens" for 20 seconds (chat while
@@ -5750,7 +5761,9 @@ A new goal (more than 1 yd away from the searched one) cancels the search
 in flight and drops the path; more than 25 yd off the path asks again, unless
 the aim is in sight as above (at
 most every 2 s, every 10 s while more than 2,000 yd of the walk are left:
-each ask searches the whole walk; the old path kept meanwhile); a failed search (`nodata`,
+each ask searches the whole walk; the old path kept meanwhile; walking on away from the goal, each stray
+that finds the player farther along the walk than its start doubles the wait, up to 10 s, and turning back 5 yd
+along it, or a new goal, brings back the 2 s, #4873); a failed search (`nodata`,
 `outside`, `offmesh`, `unreachable`, `no safe walking route`, `error`, `Path.Available(map)` false,
 or `Find` raising) is asked again after 15 s once the player stands 5 yd (the router's arrival distance) from
 where it was asked; a `no safe walking route` that no policy gave (no `blockedReason`: the router's departure
@@ -6317,7 +6330,10 @@ Hearthstone coming off cooldown, binding, the flight map opening, a flight
 path learned (`UI_INFO_MESSAGE` `ERR_NEWTAXIPATH`: the flight master within
 60 yd is marked known), and, with crossing data, on arriving at a crossing or
 chain waypoint and on moving more than 50 yd from where a plan at least 30 s
-old was made (checked at most once a second). A plan made again for a zone or
+old was made (checked at most once a second). A subzone or indoor change on
+the map the plan was made on, within 50 yd of where it was made, plans nothing
+(`Travel.SameSpot`: a doorway or a building's stairs send both events with each
+step in or out, #5019). A plan made again for a zone or
 subzone change or for walking on keeps the live route while its current leg is
 a walk the player follows (not a crossing's own walk; within 25 yd of the
 arrow's path to it and 50 yd or more from its end) unless the fresh plan goes
@@ -6584,9 +6600,10 @@ targets are server-side, so their landings come from players' recordings,
 #1674; 5 s each) are one-way links a -> b for the planner. A portal may be
 for one faction (`faction`, 1 Alliance, 2 Horde) and one race (`race`, as
 UnitRace names it): Dalaran's Skyborne Portal to Stormwind, which sets a
-player down in the Wizard's Sanctum's chamber, and the one in the chamber
-back (#4382; 6.5 s, the click and the loading screen), are for High Order
-Skyborne only, the one race recorded using them.
+player down in the Wizard's Sanctum's chamber (#4382; 6.5 s, the click and
+the loading screen), is for High Order Skyborne only, the one race recorded
+using it. The chamber's Skyborne Portal to Dalaran is left out: no one is
+recorded using it, and a player sent there found none (#4933).
 
 `travel build` makes this data (`tools/lib/travel/timetable.js`, after
 Shortest Path Forever's generators). Boats and zeppelins: the CMaNGOS
@@ -6965,11 +6982,38 @@ whether an end lies indoors, from the `FLAG.INDOOR` surfaces of the grid at
 `data/local/nav4`, the capitals apart as the packer's indoor city class);
 `compare.js` judges a candidate folder against `--baseline` (a folder, or
 an earlier `--out` report, its indoor yards measured again) on the acceptance
-checks A1-A8. A5 holds the building routes (Stormwind's streets, a line
+checks A1-A8, A10 and A11. A5 holds the building routes (Stormwind's streets, a line
 through Goldshire's inn) and every route found with both ends outdoors to no
 indoor yards; like A4's climbs, each route with some is listed beside the
 baseline's yards, and the baseline's own, for a person to judge the only-way
 ones (a tunnel 0.2.4 walks too).
+
+**Lines through walls, and the floor while walking (#4953).** The route line
+and the arrow draw straight segments between the router's kept points, which
+are straightened over 4.17 yd cells; at the grid's own 2.08 yd such a segment
+can clip a door frame, a corner or a stair edge. `nav eval --walls`
+(`walls.js`) cuts every drawn segment into 2 yd samples, each on its column's
+surface nearest the line (one step from the previous sample's), and counts
+the segments where two consecutive samples stand on surfaces the grid does
+not join within 2 x their distance + 2 yd: through a wall, or onto another
+floor with no stair, door, lift or fall (`drawnWalls`; `modelWalls` where a
+side is a building, cave or city surface). Every place the line passes
+between indoor and outdoor ground is checked the same way 4 yd either side
+(`doorMisses`: in or out through a wall, not an opening). A10 and A11 hold a
+candidate to no more of either than its baseline on the routes found in
+both. `pathing.json` is 0.4.5's corpus for them: slopes and long walks from
+players' reports, walks between NPCs on different floors of inns, keeps,
+towers and cities (in, out, up and down; ends at the NPCs' spawns), and walks
+from where players stood when they reported a line through a wall or past an
+entrance. Its `walk` routes are walked in the addon too
+(`nav-e2e.rs`'s floorwalk test): the player steps along the engine's line
+every 2 yd with no height from the game, as on Forever, and each step's
+floor from `Walk.Floor` is held to the floor walked on (within 4 yd, RISE);
+the test fails when a walk has fewer steps on the right floor, more on a
+wrong one, or no longer arrives than `floorwalk-known.json` records.
+`floorwalk.js` judges the steps it writes (`POLESTAR_FLOORWALK_OUT`), the
+arrow's legs too (player to aim, as a drawn segment). `judge-pr.sh` runs
+both on a pull request against today's maps.
 
 **Licence.** The folder is GPL-3.0-or-later with his copyright (`LICENSE`,
 `CREDITS.md`). It is code and data of a GPL program, not reference data:
@@ -7898,8 +7942,10 @@ flight timer and the instance tracker are set under Quality of Life.
 The Target button, the step key and a folded target list can try NPC goals and
 While you're here mobs in one press. `Buttons.MarkedMacro(list, first, kindOf,
 ping)` builds their macro: one block of names (`Buttons.TargetMacro`) with the
-ping (`ping` is `Buttons.PingLine()` for a right click's macro, nil for the left
-click's), then the mark of the first name's kind, or, when the names the macro holds
+ping (`ping` is `Buttons.PingLine()` for a right click's macro; for the left
+click's `Buttons.QuestPingLine()`: the ping with "Ping what they target",
+`qol.pingTarget`, off by default, and never from a raid member without lead or
+assist; else nil), then the mark of the first name's kind, or, when the names the macro holds
 are of both kinds, both kinds' lines (`Buttons.MixedMarkLines`):
 `/tm [@target,harm,nodead]` with the mob's icon, then `/tm [@target,noharm,nodead]`
 with the NPC's. They never both match, so a fallback mob gets the mob's icon and
@@ -7912,7 +7958,8 @@ attributes (`Buttons.SetMacros`: `type`/`macrotext` for the left click,
 `type2`/`macrotext2` for the right, which is the same names and mark with the
 ping line between them), so both work in a fight; a right-click binding exists
 for the two keys (`CLICK PolestarTargetButton:RightButton`, `CLICK
-PolestarStepButton:RightButton`). `Buttons.WireCycle` cycles a living target's
+PolestarStepButton:RightButton`; "Target and ping" and "Step button and ping",
+rows of Questing > Buttons > Targeting under Ping what they target). `Buttons.WireCycle` cycles a living target's
 name for either button (`macrotext2` on a right click). Every secure button of
 Polestar's registers for the left and the right button only: the game's ping
 key can be a mouse button, and any other button pressed over one used to fire
@@ -8028,8 +8075,9 @@ with no mob they are its NPC goals' NPCs, and the While you're here rows' mobs
 follow the step's own (before a far NPC, after a near one, #1623). Each row's
 macro is `Buttons.TargetMacro({ name }, 1, Buttons.MarkLine(kind))` with its
 own name's kind (`targetKind`), as the button's: a skull on a mob and a star on
-an NPC with `qol.markTarget` (on by default, #2036); its right click runs the
-same with the ping (`macrotext2`); a
+an NPC with `qol.markTarget` (on by default, #2036), the ping with
+`qol.pingTarget` (off by default, `Buttons.QuestPingLine`); its right click runs the
+same with the ping always (`macrotext2`); a
 release advances that kind's mark (`r.kind`).
 A row's name wears its kind's colour as the simple button's plate has it
 (`Buttons.TargetLook`: success for an NPC, quest for an elite, rare or boss,
@@ -8121,7 +8169,7 @@ the mark stands in for the hidden button: it joins the mode (`QuickBind.Add`
 with `command = "CLICK PolestarTargetButton:LeftButton"`), so hovering it
 binds the button's key; with no names it shows dimmed with the binding's name
 on its `Label` until the window closes. Hiding Polestar hides the rows and the
-mark with the button (`ns.GuideShown`): the mark at once, the rows out of
+mark with the button (`Buttons.Shown`): the mark at once, the rows out of
 combat. A row's model takes the id the list holds for its name (the arrow's
 goal's, when two goals share the name). The button joins only with
 `qol.targetSimple`. The rows do not join: their clicks are not bindings. A
@@ -9404,8 +9452,8 @@ Uldaman."), and the stop asks first what to do with its chain. The trip's
 guide is the `handin` guide kind (`GF.REGIONS.handin = { "step", "nextrun" }`);
 its step keeps `nextRun`, a chain each such accept (quest, title, the instance,
 the chain's quests from it on and their XP, and the run of the instance it is
-done in of how many, all from `Dungeons.ChainRun`, so the figures are the
-pick-up guide's heads-up's whatever the run already did). The region
+done in of how many, all from `Dungeons.ChainRun`, so the figures are
+`Dungeons.RunPlan`'s whatever the run already did). The region
 `nextrun` (`Engine.KindModels.nextrun`, Core/KindDungeon.lua) stands for the
 accept while the chain is undecided ("This chain continues in another run",
 "“The Fate of the Kingdom” is done inside Blackrock Depths.", "Run 2 of 3:" first
@@ -9843,7 +9891,11 @@ joined ("auto loot" gives "autoloot"). A query word matches a word whole,
 as its start, a typo off (optimal string alignment distance 1 for 4-7
 letters, 2 for 8 or more; not against help) or inside it (4 bytes or more,
 so "lag" is not found in "flag"; a query word still holding non-ASCII text
-after folding, such as one Chinese, Korean or Cyrillic letter, has no floor); filler words
+after folding, such as one Chinese, Korean or Cyrillic letter, has no floor;
+a query word that some control has whole or as a word's start, or through its
+stem or synonyms, leaves out the controls that hold it only inside a word, so
+"ping" never lists the settings that say "shopping", and with nothing better
+the inside matches stay, as they always do for a non-ASCII word); filler words
 only add to a match, the others must each match something. The filler is
 what a question or a request carries, so a player can ask: "how do I hide
 the arrow?", "where is the arrow size", "why does it close quest windows",
@@ -9914,7 +9966,7 @@ A query word that matches nothing of a control's own tries its **synonyms**
 words settings use (bigger, size, scale, huge, tiny; colour, tint, hue;
 transparent, opacity, alpha, see-through; font, text, letters; move,
 position, drag, unlock, anchor; pin, marker, icon, numbered; border, edge,
-frame; background, backing, ground; …), a whole word or a word's start of
+frame; background, backing, ground; ping, callout, signal; …), a whole word or a word's start of
 the control's (its help aside) at 60% of the score: "bigger pins" finds a pin
 size. Each result has a chevron in its gutter: `O.Jump(control)` opens its
 page and tab, scrolls its row to 40px under the top and lights it a moment
@@ -10172,7 +10224,7 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   GF.REGIONS = {
     profession = { "meter", "stretch", "get", "areas", "disenchant", "choice", "step", "shopping" },
     reputation = { "meter", "turnin", "step", "more" },
-    dungeon    = { "brief", "ready", "skipped", "runs", "step" },   -- outside its instance
+    dungeon    = { "brief", "ready", "skipped", "step" },   -- outside its instance
     -- "step": the card's own header and goal rows there, the leveling view's (GF.LayoutRegionsAfter
     -- lays the regions after it out under the goals area and the step's tip). A profession guide's
     -- train, learn, buy and go-to steps read there; its craft, get, gathering-area skill, disenchanting and
@@ -10183,6 +10235,11 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   GF.RegionOverride(view, kind) -> { id, ... } | nil   -- a part taking the card for any kind
                                                       -- (the docked dungeon tracker: { "tracker" })
   GF.RegionsFor(view, kind) = (GF.RegionOverride and GF.RegionOverride(view, kind)) or GF.REGIONS[kind]
+  GF.REGIONS_TOP = { profession = { meter = true } }  -- regions that head the card, over the steps before
+  GF.TitleRow() -> row | nil  -- the step's title row where its header steps aside: the first region's head
+                              -- row, painted with GF.PaintGoalRow(r, goal, current, title); with no region
+                              -- there, the step's one row its header folds into (a craft, a station, a tool)
+                              -- (a skin's guideRow reads info.title; Atlas puts its rail node on it)
   GF.RegisterRegion(id, {
     build  = function(parent) -> frame,                -- once; frames per window (live + settings copy)
     model  = function(view, kind) -> model | nil,      -- nil: the region is left out (and its height)
@@ -10225,9 +10282,8 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   turnin   = { quest, title, repeatable, items = { { item, count } }, rep, npc, map, ready }
   more     = { { quest, title, rep, once, progress = { cur, max }, from, current, step, goalIndex }, covers = { goal index, ... } }
   brief    = { key, name, art }      ready = { level, floor }      -- ready: only below the dungeon's floor
-  tracker  = { key, name, bossesDone, bossesTotal, elapsed, loot = { { item, boss, quest, how, until } },
+  tracker  = { key, name, loot = { { item, boss, quest, how, until } },
                quests = { { id, title, done, objectives = { { text, cur, max, done, boss, pending } } } },
-               bosses = { { order, name, npc, state = "dead"|"next"|"ahead", role, ties = { { how, item, quest } } } },
                use = { { item, quest } } }
   ```
 
@@ -10261,17 +10317,17 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   with the key owned the page says nothing to pick up.
 - **The dungeon run and its tracker** (`Dungeons/Run.lua`, `UI/DungeonTracker.lua`;
   design in docs/DESIGN.md, "The Dungeon Tracker"): inside a party or raid instance
-  with a Dungeons page, `Dungeons.Run` checks bosses off (ENCOUNTER_END won, by
-  `encounter`; UNIT_DIED in the combat log for a boss without one, listened to only
-  then), keeps them per character for the run (`CharState().dungeonRun`, a new run of
+  with a Dungeons page, `Dungeons.Run` notes the bosses that die (ENCOUNTER_END won, by
+  `encounter`; UNIT_DIED for a boss without one, listened to only then, never the combat
+  log, which Forever closes to addons), keeps them per character for the run (`CharState().dungeonRun`, a new run of
   Maps' instance tracker starts over) and raises loot reminders for a dead boss's
   `item` ties to quests still short of the item (`starts` ties: a quest neither done
   nor held), gone at the item's count, after `Run.LOOT_SECONDS` (180) or at the next
   ENCOUNTER_START; `Run.Model()` is the `tracker` model (nil while no quest here is
-  held, unless `trackers.dungeon.bossesAlone`). The tracker floats
+  held and no loot reminder waits: no boss list, no tracker without quest information). The tracker floats
   (`PolestarDungeonTracker`, `Maps.CompactFrame`, `UI.Trackers` kind `dungeon`) unless
   the guide window is shown, which takes it as the region `tracker` through
-  `GF.RegionOverride` for every guide kind. Its parts `loot`, `quests` and `bosses`
+  `GF.RegionOverride` for every guide kind. Its parts `loot` and `quests`
   are offered to `trackerPlace` (Atlas's cards: Polestar_Skins/Layouts/Atlas/AtlasDungeon.lua,
   handed Atlas's registry through `S.atlasParts`). A height change in a fight waits for
   its end. `UI.DungeonTracker.UseItem()` hands the run's quest item (a held quest's
@@ -11015,7 +11071,7 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   `qol.targetSimple` of the single button's face and plate,
   `Buttons.NewFace`, faint while it is off; `qol.targetSimple` and
   `qol.targetPlate` as its children, greyed while the button is off, who it
-  targets also while the single button is; `qol.markTarget`; a line that the step key targets the same names without
+  targets also while the single button is; `qol.markTarget`; `qol.pingTarget`; a line that the step key targets the same names without
   the button and that Move frames moves it); Groups and dungeons
   (`behavior.dungeons` as Skip them, Ask me and Run them once that setting
   exists, `ns.dungeonRoute` is on and `Engine.GuideDungeons()` has any; with
@@ -11712,9 +11768,11 @@ Polestar.Rares.FounderSighting(unit, source, guid)  -- a player unit from Detect
   whatever `ActionButtonUseKeyDown` says) over the card's own
   runs `QoL.Buttons.RareCardMacro` (`/targetexact` the name, `/ping
   [@target]` where the client has `SLASH_PING1`, always, as the rare button
-  does; the Target button, its rows and the step key ping only on a right
+  does; the Target button, its rows and the step key ping on a right
   click (`Buttons.SetMacros`: `type2`/`macrotext2` beside the left click's
-  `type`/`macrotext`; the left click never pings); the mob's `/tm` with `qol.markTarget`); for the founder it runs `Buttons.FounderMacro`.
+  `type`/`macrotext`), and on the left click too only with `qol.pingTarget`,
+  off by default, never for a raid member without lead or assist:
+  `Buttons.QuestPingLine`; the mob's `/tm` with `qol.markTarget`); for the founder it runs `Buttons.FounderMacro`.
   An `unnamed` alert has no Target until `RARE_NAMED` names it (the card keeps
   its time left; no second sound). Its
   macro and its anchor to the card are set only out of combat;

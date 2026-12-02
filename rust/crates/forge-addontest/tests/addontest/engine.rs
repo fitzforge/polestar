@@ -2336,6 +2336,24 @@ fn a_quest_to_complete_shows_its_objectives_count_and_reads_as_its_objective_lin
 	assert_eq!(*log, json!(["STEP_UPDATED 1", "STEP_UPDATED 1"]), "each count change redraws the step");
 }
 
+#[test]
+fn slash_status_breaks_down_a_multi_objective_quest_and_keeps_a_single_objective_compact() {
+	let out = run1(Run {
+		guides: HUNT,
+		before: r#"w.onQuest(747, { { text = "Plainstrider Meat", fulfilled = 3, required = 7 }, { text = "Plainstrider Feathers", required = 7 } })
+			w.onQuest(752, { { text = "Water Pitcher", required = 1 } })"#,
+		script: r#"
+			E.SetGuide("test/hunt"); flush()
+			stub.messages = {}
+			SlashCmdList.POLESTAR("status")
+			table.remove(stub.messages, 1)
+			emit(stub.messages)
+		"#,
+		..Default::default()
+	});
+	assert_eq!(out, json!(["  [ ] Complete “The Hunt Begins” (3/14)", "      Plainstrider Meat (3/7)", "      Plainstrider Feathers (0/7)", "  [ ] Complete “A Humble Task” (0/1)"]));
+}
+
 // The frFR client's kill line (#942's objective lines): "Jeune loup : 3/7 |4personnage tué:personnages tués;"
 // reads as "Jeune loup 3/7", never with the raw grammar escape.
 #[test]
