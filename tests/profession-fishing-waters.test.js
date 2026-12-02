@@ -194,3 +194,21 @@ test('fishing guides: from where each side levels, the nearest water its skill a
 		if (not) assert.notEqual(near[0].x.zone, not);
 	}
 });
+
+// #4968 (georg-nikola): Nat Pagle's fish bite only at their fishing location's spots, which carry no recorded stand,
+// so every water of a fish step tied at no catches and the first by name was taken: Stranglethorn's Blue Sailfin went
+// to the Gurubashi Arena shore, where no Sailfin is recorded, while the reporter caught it on the coast by Grom'gol
+// (31.9,32.1), the spot with the most recorded Sailfin. A water of those spots now counts that fish's recorded catches
+// within reach of them (fish-waters.js recordedCatches), and the most fished comes first.
+test('Nat Pagle\'s fish: a water of its fishing location counts that fish\'s recorded catches by its spots (#4968)', { skip }, () => {
+	const FW = require('../tools/lib/professions/gathering/fish-waters');
+	const { PAGLE_FISH } = require('../tools/lib/professions/gathering/fishing');
+	const { ctx } = world();
+	const f = PAGLE_FISH.find((x) => x.item === 16969);
+	const s = ctx.data.objects[String(f.object)].spawns[String(f.zone)];
+	const spots = (pts) => pts.map(([x, y]) => ({ pt: ctx.project.point(f.zone, x, y, s.f) }));
+	const gromgol = FW.recordedCatches(ctx, f.zone, spots([[31.9, 32.1]]), f.item);
+	const arena = FW.recordedCatches(ctx, f.zone, spots([[25.3, 45.2], [25.4, 49.3], [26.2, 48.5], [27, 39.7], [27.1, 40.5]]), f.item);
+	assert.ok(gromgol.catches >= 6 && gromgol.people > 0, `by Grom'gol: ${JSON.stringify(gromgol)}`);
+	assert.deepEqual(arena, { catches: 0, people: 0 }, 'the Gurubashi Arena shore');
+});
