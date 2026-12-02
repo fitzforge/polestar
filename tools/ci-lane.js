@@ -49,7 +49,7 @@ const NOT_READERS = ['tests/ci-lane.test.js'];
 // workflows. A pull request that changes only these takes the bot lane.
 const BOT_PATHS = ['tools/discord-bot/**', 'tests/discord-*.test.js', 'tests/helpers/discord-fakes.js', 'changes/*bot*', '.github/workflows/discord-*.yml'];
 // The documents the Rust tests read (tests/ci-lane.test.js holds this list to every document a Rust test reads).
-const RUST_DOCS = ['docs/FORGE.md', 'docs/forge/**', 'docs/API.md', 'docs/GUIDE_FORMAT.md', 'docs/PACK_FORMAT.md', 'docs/PACKS.md', 'README.md', 'THIRD_PARTY.md'];
+const RUST_DOCS = ['docs/FORGE.md', 'docs/forge/**', 'docs/API.md', 'docs/GUIDE_FORMAT.md', 'docs/PACK_FORMAT.md', 'docs/PACKS.md', 'README.md', 'THIRD_PARTY.md', 'CHANGELOG.md'];
 // What makes forge.yml run everything, as GitHub path globs (`*` within a folder, `**` across folders): the Rust
 // code, the compiler's fixtures, the documents the Rust tests read and the workflow itself.
 const RUST_PATHS = ['rust/**', 'tests/fixtures/dsl/**', ...RUST_DOCS, '.github/workflows/forge.yml'];
