@@ -137,10 +137,12 @@ jobs:
   # built from: rust/ and the stub's simulate.lua, which they embed (the tests read the data and the
   # guides when they run). A hit (any pull request that changes neither, once next's run has built
   # them) builds nothing. A miss builds them; pushes save them for the pull requests after.
+  # The tests lane (only addontest's own tests changed, under crates/forge-addontest/tests/): their format and
+  # Clippy run here too, in place of the Rust suites.
   addontest-bin:
     name: Addon tests build
     needs: lane
-    if: needs.lane.outputs.forge == 'run' || needs.lane.outputs.forge == 'addon'
+    if: needs.lane.outputs.forge == 'run' || needs.lane.outputs.forge == 'addon' || needs.lane.outputs.forge == 'tests'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     defaults:
@@ -167,15 +169,22 @@ jobs:
           key: ${{ steps.key.outputs.key }}
 
       - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
-        if: steps.cache.outputs.cache-hit != 'true'
+        if: steps.cache.outputs.cache-hit != 'true' || needs.lane.outputs.forge == 'tests'
         with:
           toolchain: stable
+          components: rustfmt, clippy
 
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-        if: steps.cache.outputs.cache-hit != 'true'
+        if: steps.cache.outputs.cache-hit != 'true' || needs.lane.outputs.forge == 'tests'
         with:
           workspaces: rust
           key: addontest
+
+      - name: Format and Clippy (the addon tests)
+        if: needs.lane.outputs.forge == 'tests'
+        run: |
+          cargo fmt -p forge-addontest --check
+          cargo clippy -p forge-addontest --all-targets --profile quick --locked -- -D warnings
 
       # The executables cargo test would run, each under its target's name (forge_addontest: the unit
       # tests; addontest; scenes).
@@ -277,6 +286,11 @@ jobs:
               need "Addon tests build" "$BIN"
               need "Addon tests" "$ADDON"
               printf '## Format, lints, tests: the Lua tests\n\nNo Rust changed: the Rust suites, MSRV and wasm32 are skipped.\n' >> "$GITHUB_STEP_SUMMARY"
+              ;;
+            tests)
+              need "Addon tests build (with the addon tests' format and Clippy)" "$BIN"
+              need "Addon tests" "$ADDON"
+              printf '## Format, lints, tests: the Lua tests\n\nOnly the addon tests under crates/forge-addontest/tests/ changed among the Rust: their format and Clippy, the addon tests; the Rust suites, MSRV and wasm32 are skipped.\n' >> "$GITHUB_STEP_SUMMARY"
               ;;
             *)
               need "Rust suites" "$RUST"
