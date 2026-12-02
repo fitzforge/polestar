@@ -193,12 +193,8 @@ fn spawn_reduction_rounds_dedupes_caps_evenly_and_loses_no_spawn() {
 // Thunder Bluff, pfQuest lists the same point under every map whose rectangle holds it, and the merge
 // took those copies, so the timed quest's off-route row named Desolace. pfQuest's copy now stays out
 // beside QuestieDB's spawn on a map of the other kind (a city's or a zone's) or on a continent's; a
-// spawn left on a continent's map and a zone's keeps the zone's.
-// #2875: the Ancient Egg (175889) lies in The Hinterlands, where QuestieDB places it (area 47) and
-// players loot it; pfQuest also lists it under Arathi Highlands, whose rectangle reaches over the
-// border, and the Sunken Temple pick-up guide sent players near Hammerfall. A copy on another zone's
-// map now stays out too, also when one zone's box lies inside the other's (Mulgore's inside The
-// Barrens'): QuestieDB names the area the spawn stands in.
+// spawn left on a continent's map and a zone's keeps the zone's. Two zones keep both copies, as
+// before, even when one's box lies inside the other's (Mulgore's inside The Barrens').
 #[test]
 fn pfquest_copies_of_a_questiedb_spawn_stay_off_a_city_s_zone_its_neighbours_and_the_continent() {
 	use forge_data::maps::Frame;
@@ -226,22 +222,26 @@ fn pfquest_copies_of_a_questiedb_spawn_stay_off_a_city_s_zone_its_neighbours_and
 	let ctx = Ctx { area_to_ui_map: &|_| None, live_maps: &|_| false, spawn_options: DEFAULTS, to_world: &to_world, instance_of_area: &|_| None, quest_counts: None, sim: false, item_rules: true };
 	let json = |v: &V| serde_json::from_str::<Value>(&stringify(v, None)).unwrap();
 	let merge = |pf: &str, q: &str, nodes: bool| json(&merge_spawns(&parse_json(pf).unwrap(), &parse_json(q).unwrap(), &ctx, nodes));
-	let pass = |spawns: &Value| drop_map_copies(&parse_json(&spawns.to_string()).unwrap(), &frame_of).map(|(s, n)| (json(&s), n));
+	let pass = |spawns: &Value| drop_map_copies(&parse_json(&spawns.to_string()).unwrap(), &frame_of, None).map(|(s, n)| (json(&s), n));
 	let (zone, city) = (r#"{ "1412": { "f": "e", "pts": [[20, 25]] } }"#, r#"{ "1456": { "f": "e", "pts": [[30, 50]] } }"#);
 	let copies = r#"{ "1412": { "f": "e", "pts": [[20, 25]] }, "1443": { "f": "e", "pts": [[95, 25]] } }"#;
 	assert_eq!(merge(copies, city, false), json!({ "1456": { "f": "e", "pts": [[30, 50]] } }), "Zamah in Thunder Bluff alone");
 	assert_eq!(merge(city, zone, false), json(&parse_json(zone).unwrap()), "QuestieDB's zone point keeps its zone: a city's rectangle reaches past its walls");
 	assert_eq!(
 		merge(r#"{ "1443": { "f": "e", "pts": [[95, 25], [50, 50]] } }"#, zone, false),
-		json(&parse_json(zone).unwrap()),
-		"the copy on an overlapping zone's map stays out (the Ancient Egg off Arathi Highlands); a pfQuest point that is no copy stays out"
+		json!({ "1412": { "f": "e", "pts": [[20, 25]] }, "1443": { "f": "e", "pts": [[95, 25]] } }),
+		"two overlapping zones keep both copies; a pfQuest point that is no copy stays out"
 	);
 	assert_eq!(
 		merge(r#"{ "1456": { "f": "e", "pts": [[30, 50], [60, 60]] } }"#, zone, true),
 		json!({ "1412": { "f": "e", "pts": [[20, 25]] }, "1456": { "f": "e", "pts": [[60, 60]] } }),
 		"a gathering node's other maps keep the nodes QuestieDB lacks"
 	);
-	assert_eq!(merge(r#"{ "1413": { "f": "e", "pts": [[38, 60]] } }"#, zone, false), json(&parse_json(zone).unwrap()), "nor on a zone's whose box holds the other's");
+	assert_eq!(
+		merge(r#"{ "1413": { "f": "e", "pts": [[38, 60]] } }"#, zone, false),
+		json!({ "1412": { "f": "e", "pts": [[20, 25]] }, "1413": { "f": "e", "pts": [[38, 60]] } }),
+		"a zone whose box holds another zone's is no continent"
+	);
 	// QuestieDB's continent point and pfQuest's zone copy: the merge keeps both, then the zone's stays alone.
 	let both = merge(zone, r#"{ "1414": { "f": "e", "pts": [[42, 50]] } }"#, false);
 	assert_eq!(both, json!({ "1412": { "f": "e", "pts": [[20, 25]] }, "1414": { "f": "e", "pts": [[42, 50]] } }));
@@ -253,6 +253,15 @@ fn pfquest_copies_of_a_questiedb_spawn_stay_off_a_city_s_zone_its_neighbours_and
 	let zones = json!({ "1412": { "f": "e", "pts": [[20, 25]] }, "1413": { "f": "e", "pts": [[38, 60]] }, "1443": { "f": "e", "pts": [[95, 25]] }, "1456": { "f": "e", "pts": [[30, 50]] } });
 	assert_eq!(pass(&zones), None);
 	assert_eq!(pass(&json!({ "1412": { "f": "e", "pts": [[20, 25], [20.1, 25]] } })), None);
+	// #2875: with the ground's zone at the spot (the navigation grid's area there), one spot on two zones' maps
+	// stays on that zone's map alone (the Ancient Egg on The Hinterlands', not Arathi Highlands'); where the ground
+	// names neither map, or there is no grid, both stay.
+	let ground = |spawns: &Value, z: &dyn Fn(f64, f64, f64) -> Option<i64>| drop_map_copies(&parse_json(&spawns.to_string()).unwrap(), &frame_of, Some(z)).map(|(s, n)| (json(&s), n));
+	let two = json!({ "1412": { "f": "e", "pts": [[20, 25]] }, "1443": { "f": "e", "pts": [[95, 25]] } });
+	assert_eq!(ground(&two, &|_, _, _| Some(1412)), Some((json!({ "1412": { "f": "e", "pts": [[20, 25]] } }), 1)), "the ground is map 1412's zone");
+	assert_eq!(ground(&two, &|_, _, _| Some(1443)), Some((json!({ "1443": { "f": "e", "pts": [[95, 25]] } }), 1)), "the ground is map 1443's zone");
+	assert_eq!(ground(&two, &|_, _, _| Some(1417)), None, "the ground names neither map");
+	assert_eq!(ground(&two, &|_, _, _| None), None, "no ground there");
 }
 
 #[test]
