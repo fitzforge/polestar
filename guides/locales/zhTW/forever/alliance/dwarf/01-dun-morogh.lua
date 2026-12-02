@@ -133,7 +133,7 @@ return {
 
 	-- Step 20: The Great Outdoors
 	-- {npc:1241} Tognus Flintfire · {skill:129} First Aid · {npc:2326} Thamner Pol · {area:131} Kharanos · {area:189} Steelgrill's Depot · {npc:1700} Paxton Ganter · {area:137} Brewnall Village · {zone:1455} Ironforge
-	["Sit by Eric's campfire (type /sit) and wait for the buff. With a profession learned, Eric also offers its Camping 101, which its trainer takes: blacksmithing with {npc:1241} and {skill:129} with {npc:2326} in {area:131}, mining and engineering at {area:189}, fishing with {npc:1700} by {area:137}, herbalism, skinning, leatherworking and tailoring in {zone:1455}. In {zone:1455} the alchemy and enchanting trainers give their own."] = "",
+	["Sit by Eric's campfire (type /sit) and wait for the buff. With a profession learned, Eric also offers its Camping 101, which its trainer takes: blacksmithing with {npc:1241} and {skill:129} with {npc:2326} in {area:131}, mining and engineering at {area:189}, fishing with {npc:1700} by {area:137}, herbalism, skinning, leatherworking and tailoring in {zone:1455}. In {zone:1455} the alchemy and enchanting trainers give their own."] = "坐在埃裡克的營火旁（輸入/sit）等待增益效果。學會一項專業後，埃裡克還會提供該專業的露營 101，由其訓練師接收：鍛造找{npc:1241}，{skill:129}找{area:131}的{npc:2326}，採礦和工程學在{area:189}，釣魚找{area:137}旁的{npc:1700}，草藥學、剝皮、製皮和裁縫在{zone:1455}。在{zone:1455}，鍊金術和附魔訓練師會給出自己的任務。",
 
 	-- Step 21: Camping 101: First Aid
 	-- {npc:2326} Thamner Pol · {skill:129} First Aid
@@ -155,33 +155,33 @@ return {
 
 	-- Step 24: Camping 101: Herbalism
 	-- {npc:5137} Reyna Stonebranch · {skill:182} Herbalism
-	["{npc:5137} takes it once your {skill:182} skill is 20: gather or craft until then, the guide carries on meanwhile."] = "",
+	["{npc:5137} takes it once your {skill:182} skill is 20: gather or craft until then, the guide carries on meanwhile."] = "你的{skill:182}技能達到20時，{npc:5137}會接收它：在此之前採集或製作，指南同時繼續進行。",
 	-- {npc:265813} Eric Brighthammer · {npc:5137} Reyna Stonebranch · {zone:1455} Ironforge
-	["{npc:265813}: for {npc:5137} in {zone:1455}"] = "",
+	["{npc:265813}: for {npc:5137} in {zone:1455}"] = "{npc:265813}：交給{zone:1455}的{npc:5137}",
 
 	-- Step 25: Camping 101: Skinning
 	-- {npc:6291} Balthus Stoneflayer · {skill:393} Skinning
-	["{npc:6291} takes it once your {skill:393} skill is 20: gather or craft until then, the guide carries on meanwhile."] = "",
+	["{npc:6291} takes it once your {skill:393} skill is 20: gather or craft until then, the guide carries on meanwhile."] = "你的{skill:393}技能達到20時，{npc:6291}會接收它：在此之前採集或製作，指南同時繼續進行。",
 	-- {npc:265813} Eric Brighthammer · {npc:6291} Balthus Stoneflayer · {zone:1455} Ironforge
-	["{npc:265813}: for {npc:6291} in {zone:1455}"] = "",
+	["{npc:265813}: for {npc:6291} in {zone:1455}"] = "{npc:265813}：交給{zone:1455}的{npc:6291}",
 
 	-- Step 26: Camping 101: Leatherworking
 	-- {npc:1466} Gretta Finespindle · {skill:165} Leatherworking
-	["{npc:1466} takes it once your {skill:165} skill is 20: gather or craft until then, the guide carries on meanwhile."] = "",
+	["{npc:1466} takes it once your {skill:165} skill is 20: gather or craft until then, the guide carries on meanwhile."] = "你的{skill:165}技能達到20時，{npc:1466}會接收它：在此之前採集或製作，指南同時繼續進行。",
 	-- {npc:265813} Eric Brighthammer · {npc:1466} Gretta Finespindle · {zone:1455} Ironforge
-	["{npc:265813}: for {npc:1466} in {zone:1455}"] = "",
+	["{npc:265813}: for {npc:1466} in {zone:1455}"] = "{npc:265813}：交給{zone:1455}的{npc:1466}",
 
 	-- Step 27: Camping 101: Tailoring
 	-- {npc:1703} Uthrar Threx · {skill:197} Tailoring
-	["{npc:1703} takes it once your {skill:197} skill is 20: gather or craft until then, the guide carries on meanwhile."] = "",
+	["{npc:1703} takes it once your {skill:197} skill is 20: gather or craft until then, the guide carries on meanwhile."] = "你的{skill:197}技能達到20時，{npc:1703}會接收它：在此之前採集或製作，指南同時繼續進行。",
 	-- {npc:265813} Eric Brighthammer · {npc:1703} Uthrar Threx · {zone:1455} Ironforge
-	["{npc:265813}: for {npc:1703} in {zone:1455}"] = "",
+	["{npc:265813}: for {npc:1703} in {zone:1455}"] = "{npc:265813}：交給{zone:1455}的{npc:1703}",
 
 	-- Step 28: Camping 101: Fishing
 	-- {npc:1700} Paxton Ganter · {skill:356} Fishing
-	["{npc:1700} takes it once your {skill:356} skill is 20: gather or craft until then, the guide carries on meanwhile."] = "",
+	["{npc:1700} takes it once your {skill:356} skill is 20: gather or craft until then, the guide carries on meanwhile."] = "你的{skill:356}技能達到20時，{npc:1700}會接收它：在此之前採集或製作，指南同時繼續進行。",
 	-- {npc:265813} Eric Brighthammer · {npc:1700} Paxton Ganter · {area:137} Brewnall Village
-	["{npc:265813}: for {npc:1700} by {area:137}"] = "",
+	["{npc:265813}: for {npc:1700} by {area:137}"] = "{npc:265813}：交給{area:137}旁的{npc:1700}",
 
 	-- Step 29: Kharanos
 	-- {npc:1872} Tharek Blackstone · {npc:6806} Tannok Frosthammer · {npc:1226} Maxan Anvol · {npc:1267} Ragnar Thunderbrew · {npc:1699} Gremlock Pilsnor · {skill:185} Cooking
@@ -383,7 +383,7 @@ return {
 	-- Step 66: Taming the Beast
 	-- {item:15908} Taming Rod · {area:131} Kharanos
 	-- plural, as words: Large Crag Boars = {npc:1126} Large Crag Boar · Snow Leopards = {npc:1201} Snow Leopard · Ice Claw Bears = {npc:1196} Ice Claw Bear
-	["Each of Grif Wildheart's quests hands you a {item:15908}: use it on the beast he names, then bring the rod back to him at the {area:131} smithy. Large Crag Boars, Snow Leopards and Ice Claw Bears all roam the fields just south and east of {area:131}."] = "格瑞夫的每個任務都會給你一根{item:15908}：對他指定的野獸使用，然後把馴獸棒帶回{area:131}鐵匠舖交給他。大峭壁野豬、雪豹和冰爪熊都在{area:131}南邊和東邊的原野上遊蕩。",
+	["Each of Grif Wildheart's quests comes with a {item:15908} for the beast he names, and the rod goes back to him at the {area:131} smithy. Large Crag Boars, Snow Leopards and Ice Claw Bears all roam the fields just south and east of {area:131}."] = "",
 	-- {npc:1231} Grif Wildheart
 	["{npc:1231}, at the smithy"] = "{npc:1231}，在鐵匠舖",
 	-- {npc:1126} Large Crag Boar · {item:15908} Taming Rod
@@ -434,11 +434,11 @@ return {
 
 	-- Step 84: North Gate Outpost
 	-- {area:808} North Gate Outpost · {npc:1960} Pilot Hammerfoot · {area:38} Loch Modan
-	["Follow the road east and take its northern fork to the {area:808}: {npc:1960} waits there, and the dwarven corpse lies up the pass to the west of him. The South Gate and its tunnel into {area:38} come next, down the road to the south."] = "",
+	["Follow the road east and take its northern fork to the {area:808}: {npc:1960} waits there, and the dwarven corpse lies up the pass to the west of him. The South Gate and its tunnel into {area:38} come next, down the road to the south."] = "沿路向東，走北邊的岔路到{area:808}：{npc:1960}在那裡等候，矮人的屍體在他西邊山口的上方。接下來是南門和通往{area:38}的隧道，沿路向南。",
 
 	-- Step 85: South Gate Outpost
 	-- {area:806} South Gate Outpost · {area:38} Loch Modan
-	["Back south down the road to the {area:806} at the {area:38} tunnel."] = "",
+	["Back south down the road to the {area:806} at the {area:38} tunnel."] = "沿路向南回到{area:38}隧道口的{area:806}。",
 
 	-- Step 86: Bruegs Kindleborn
 	-- {npc:257597} Bruegs Kindleborn · {area:806} South Gate Outpost
@@ -551,23 +551,23 @@ return {
 
 	-- Step 104: Gretta Finespindle
 	-- {npc:1466} Gretta Finespindle · {npc:6291} Balthus Stoneflayer · {quest:96031} Camping 101: Leatherworking
-	["{npc:1466}, beside {npc:6291}: {quest:96031}"] = "",
+	["{npc:1466}, beside {npc:6291}: {quest:96031}"] = "{npc:1466}，在{npc:6291}旁邊：{quest:96031}",
 
 	-- Step 106: Camping 101: Alchemy
 	-- {npc:1246} Vosur Brakthel · {skill:171} Alchemy
-	["{npc:1246} gives it and takes it back once your {skill:171} skill is 20: gather or craft until then, the guide carries on meanwhile."] = "",
+	["{npc:1246} gives it and takes it back once your {skill:171} skill is 20: gather or craft until then, the guide carries on meanwhile."] = "{npc:1246}給出任務，並在你的{skill:171}技能達到20時收回：在此之前採集或製作，指南同時繼續進行。",
 
 	-- Step 107: Vosur Brakthel
 	-- {npc:1246} Vosur Brakthel
-	["{npc:1246}, who gave it"] = "",
+	["{npc:1246}, who gave it"] = "{npc:1246}，給你任務的人",
 
 	-- Step 108: Camping 101: Enchanting
 	-- {npc:11065} Thonys Pillarstone · {skill:333} Enchanting
-	["{npc:11065} gives it and takes it back once your {skill:333} skill is 20: gather or craft until then, the guide carries on meanwhile."] = "",
+	["{npc:11065} gives it and takes it back once your {skill:333} skill is 20: gather or craft until then, the guide carries on meanwhile."] = "{npc:11065}給出任務，並在你的{skill:333}技能達到20時收回：在此之前採集或製作，指南同時繼續進行。",
 
 	-- Step 109: Thonys Pillarstone
 	-- {npc:11065} Thonys Pillarstone
-	["{npc:11065}, who gave it"] = "",
+	["{npc:11065}, who gave it"] = "{npc:11065}，給你任務的人",
 
 	-- Step 110: Tinker Town
 	-- {object:32372} Great Forge · {object:171524} Tinker Town · {object:660964} Misplaced Packages · {object:32383} Forlorn Cavern · {object:32362} Mystic Ward · {object:171709} High Seat · {object:32359} Military Ward
@@ -657,10 +657,8 @@ return {
 	-- Step 127: Tram to Stormwind
 	-- {zone:1453} Stormwind
 	["Tram to {zone:1453}"] = "搭地鐵前往{zone:1453}",
-	-- {zone:1455} Ironforge · {area:2257} Deeprun Tram · {npc:12997} Monty · {item:17117} Rat Catcher's Flute · {npc:13018} Nipsy · {zone:1453} Stormwind
-	-- plural, as words: Deeprun Rats = {npc:13016} Deeprun Rat
-	-- was: ["On the {zone:1455} platform of the {area:2257}, {npc:12997} asks for help with the rats: use his {item:17117} on the Deeprun Rats around the platform, hand them in, then take his letter to his brother {npc:13018} at the {zone:1453} end."] = "在{area:2257}的{zone:1455}站臺，{npc:12997}請你幫忙滅鼠：用他的{item:17117}對付站臺周圍的礦道鼠，交掉之後，再把他的信帶給{zone:1453}那頭的兄弟{npc:13018}。"
-	["On the {zone:1455} platform of the {area:2257}, {npc:12997} asks for help with the rats: use his {item:17117} on the Deeprun Rats around the platform, hand them in, then take his letter to his brother {npc:13018} at the {zone:1453} end. The tram has no map inside. The city markers show the entrances, not the two brothers."] = "",
+	-- {npc:12997} Monty · {zone:1455} Ironforge · {area:2257} Deeprun Tram · {npc:13018} Nipsy · {zone:1453} Stormwind
+	["{npc:12997} is on the {zone:1455} platform of the {area:2257}, and his brother {npc:13018} is at the {zone:1453} end. The tram has no map inside, so the city markers show the entrances, not the brothers."] = "",
 	-- {npc:12997} Monty · {zone:1455} Ironforge
 	["{npc:12997}, on the {zone:1455} platform"] = "{npc:12997}，在{zone:1455}站臺",
 	-- {npc:13016} Deeprun Rat · {item:17117} Rat Catcher's Flute
@@ -722,6 +720,7 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back through the tunnel to {npc:257597}' cave above the farm."] = "穿過隧道回到農場上方{npc:257597}的洞穴。",
+	-- ["Each of Grif Wildheart's quests hands you a {item:15908}: use it on the beast he names, then bring the rod back to him at the {area:131} smithy. Large Crag Boars, Snow Leopards and Ice Claw Bears all roam the fields just south and east of {area:131}."] = "格瑞夫的每個任務都會給你一根{item:15908}：對他指定的野獸使用，然後把馴獸棒帶回{area:131}鐵匠舖交給他。大峭壁野豬、雪豹和冰爪熊都在{area:131}南邊和東邊的原野上遊蕩。",
 	-- ["East through the South Gate tunnel into {zone:1432}. {npc:1089} and {npc:1092} stand at the dwarven post just past it."] = "向東穿過南門隧道，進入 {zone:1432}。{npc:1089} 和 {npc:1092} 站在隧道出口附近的矮人哨站。",
 	-- ["Follow the road all the way east to the {area:806} at the {zone:1432} tunnel."] = "沿路一直向東，前往{zone:1432}隧道口的{area:806}。",
 	-- ["Follow the road north-east from {area:131} to the depot: the whole east of {zone:1426} is one sweep from here."] = "從{area:131}沿路向東北前往補給站，從這裡開始一輪走完{zone:1426}整個東部。",

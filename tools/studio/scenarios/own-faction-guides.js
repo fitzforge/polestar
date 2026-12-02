@@ -55,7 +55,6 @@ module.exports = {
 	place: { map: 1433, x: 26.7, y: 44.5, zone: 'Redridge Mountains', subzone: 'Lakeshire' },
 	settings: { 'behavior.offerClassQuests': false, 'dungeons.headsUp': false },
 	window: [1440, 690],
-	stubs: skins.stubs,
 	art: skins.art,
 	capture: ['PolestarPicker', 'PolestarGuideFrame'],
 	shots,

@@ -315,6 +315,11 @@ local BUILTIN = {
 					search = "hand in, turn in, detour, out of the way, seconds, nearby hand-ins",
 					disabled = function() return not (ns.Get("behavior.whileHere") and ns.Get("behavior.whileHereTurnins")) end },
 			} },
+		-- Dungeon quests you pass (Engine Own.hereDungeons, Dungeons/Nearby.lua): off by default.
+		{ kind = "toggle", key = "behavior.whileHereDungeons", label = L["Dungeon quests you pass"], new = "0.4.4",
+			help = L["Also a dungeon's quest, or the first quest of its chain, when you walk by its giver: for a dungeon up to 10 levels ahead, while your quest log has 5 free slots. Taken now, it is in your log when you get there."],
+			search = "dungeon quests, dungeon pick up, prerequisite, chain, carry, later, instance quests",
+			disabled = function() return not ns.Get("behavior.whileHere") end },
 		-- 0.3.7's flight paths you pass (Engine Own.hereBuild).
 		{ kind = "toggle", key = "behavior.whileHereFlights", label = L["Flight paths you pass"],
 			help = L["Also a friendly flight master near you whose flight path you haven't learned yet. Learning it ticks the guide's later step for it too."],
@@ -325,10 +330,12 @@ local BUILTIN = {
 			help = L["Also a spot near you where a herb, ore vein or fishing pool you can gather can spawn: one may be up there, or gathered already. With Find Herbs or Find Minerals on, the line says so; it says one is up when the Interact Key picks it."],
 			search = "herbs, herbalism, ore, mining, fishing pools, nodes, gathering, farm, spots, tracking, find herbs, find minerals, interact key",
 			disabled = function() return not ns.Get("behavior.whileHere") end },
-		-- 0.4.0's sell and repair reminders (Engine Own.hereVendor, #2344): on by default.
+		-- 0.4.0's sell and repair reminders (Engine Own.hereVendor, #2344): on by default. The rune stop
+		-- (Nav/RuneStop.lua, #3547) needs it on too, so its sentence is here: off, a Mage would not know why.
 		{ kind = "toggle", key = "behavior.whileHereVendors", label = L["Sell and repair reminders"], new = "0.4.0",
-			help = L["When the guide is about to head out of town with your bags nearly full or your gear worn, a merchant or repairer on the way, once per visit. Click it to point the arrow there."],
-			search = "sell, repair, vendor, merchant, repairer, durability, broken gear, bags full, bag space, free slots, junk, before heading out",
+			help = L["When the guide is about to head out of town with your bags nearly full or your gear worn, a merchant or repairer on the way, once per visit. Click it to point the arrow there."]
+				.. " " .. L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one, when buying it and teleporting beats the route."],
+			search = "sell, repair, vendor, merchant, repairer, durability, broken gear, bags full, bag space, free slots, junk, before heading out, mage, rune of teleportation, teleport, reagent",
 			disabled = function() return not ns.Get("behavior.whileHere") end,
 			children = {
 				{ kind = "slider", key = "behavior.whileHereSellSlots", label = L["Sell: fewer free bag slots than"], min = 0, max = 16, step = 1, new = "0.4.0",
@@ -436,23 +443,12 @@ local BUILTIN = {
 			search = "dungeon, dungeons, instance, group, run, deadmines, wailing caverns, zul'farrak, blackrock depths",
 			needs = function() local E = ns.Engine; return ns.dungeonRoute and E and E.GuideDungeons and next(E.GuideDungeons()) ~= nil end },
 	} },
-	-- Gather, buy or mix (Core/Materials.lua, UI/Materials.lua): a profession guide's materials. Each guide's own
-	-- answer is the player's, per character (its card, the guide window's menu, the Materials window, which the
-	-- last row opens); this is the way of a guide never answered.
+	-- A profession guide's materials (Core/Materials.lua): each get step asks how, per material.
 	-- In Automation, after the leveling guides' own choices (a tab of its own held two keys).
 	{ page = GUIDE, tab = L["Automation"], section = L["Profession guides"], controls = {
-		{ kind = "dropdown", key = "professions.materials", label = L["Materials in profession guides"], new = "0.4.0",
-			help = L["How a profession guide gets a material it can gather or buy, until you answer for that guide. Ask me: a card asks when the guide opens and Mix applies meanwhile. Mix gathers what your level and professions allow and buys the rest at the Auction House. Vendor goods stay vendor steps."],
-			search = "materials, reagents, gather, farm, buy, auction house, mix, crafting, professions, tailoring, shopping",
-			choices = { { value = "ask", label = L["Ask me"] }, { value = "mix", label = L["Mix"] }, { value = "gather", label = L["Gather"] }, { value = "buy", label = L["Buy"] } } },
 		{ kind = "toggle", key = "professions.altMaterials", label = L["Count my other characters' materials"], new = "0.4.0",
 			help = L["What your other characters of this realm and side hold counts toward what is still to get. Their counts show under a material either way; mail them over yourself."],
 			search = "alts, other characters, bank, mail, materials, reagents, count" },
-		{ kind = "button", button = L["Show"], label = L["Materials window"], new = "0.4.0",
-			help = L["Show how the profession guide gets its materials"],
-			search = "materials window, shopping list, reagents, gather, buy, mix, prices, /polestar materials",
-			onClick = function() ns.UI.Materials.Show() end,
-			needs = function() return ns.UI and ns.UI.Materials end },
 	} },
 	{ page = GUIDE, tab = L["Arrow & routes"], section = L["Arrow"], controls = {
 		H({ kind = "toggle", key = "nav.arrow", label = L["Show arrow"], move = "arrow", help = L["Points to the current goal. Off hides only the arrow: the route lines have their own switch, under Routes. Its look and colours are on the Arrow page."],
@@ -517,6 +513,10 @@ local BUILTIN = {
 		{ kind = "toggle", key = "nav.worldPins", label = L["Guide pins on the world map"], search = "map pins, icons, markers, waypoint, world map, guide pins, target, on the world map",
 			help = L["The arrow's target, the stops of its travel route, the step's other goals, the areas their mobs and objects spawn in, and the route lines."] },
 		{ kind = "toggle", key = "nav.minimapPins", label = L["Guide pin on the minimap"], help = L["The arrow's target, the areas it spawns in, and the route line."], search = "map pins, icons, markers, waypoint, minimap, guide pins, target, on the minimap" },
+		{ kind = "toggle", key = "nav.hidePinsWithGuide", label = L["Hide the pins with the guide"],
+			help = L["When the guide window is hidden, hide the guide's pins and route lines on the world map and the minimap too."],
+			search = "hide with guide, guide hidden, window closed, map pins, route lines, minimap, world map, clutter",
+			disabled = function() return not ns.Get("nav.worldPins") and not ns.Get("nav.minimapPins") end },
 		H({ kind = "toggle", key = "nav.minimapRoute", label = L["Route line on the minimap"],
 			help = L["The way to the goal on the minimap. Off keeps the guide pin there and the line on the world map. Its colour, opacity and size: the gear beside Guide > Arrow & routes > Route lines."],
 			search = "route line, path, dots, minimap, herbs, gathering, mining, clutter, route on the minimap, radar",
@@ -865,7 +865,8 @@ local function buildAbout(view)
 		.. L["Freedoom Arcade by petllama (GPL-2.0 or later) plays three levels of Freedoom by the Freedoom project (BSD License), from the Polestar_Arcade folder."] .. "\n"
 		.. L["Discord and its logo are trademarks of Discord Inc.; the logo marks the link to the Polestar Discord."] .. "\n"
 		.. L["With EllesmereUI installed, Polestar can follow its accent, font and panel colour through its public skinning API."] .. "\n"
-		.. L["Gear scores from Forever Leveling BiS by Timearc when it is installed, through its public API."])
+		.. L["Gear scores from Forever Leveling BiS by Timearc when it is installed, through its public API."] .. "\n"
+		.. L["Profession routes: based on the guides by Peter at WoW-Professions.com."])
 	-- Special thanks (UI/Thanks.lua), under the credits: one supporter or
 	-- contributor a time the page opens, a link to Guiding Stars.
 	local thanksLead = W.Text(view, "note", "textDim")
@@ -2668,6 +2669,7 @@ local SYNONYMS = {
 	"toast toasts alert alerts notification notifications popup banner",
 	"thickness thick thicker thin width wider",
 	"glow shine light",
+	"ping pings pinging callout signal",
 }
 for _, group in ipairs(SYNONYMS) do
 	local words = {}
@@ -3088,6 +3090,11 @@ end
 -- changed builds it again): those with a word it matches (kindOf > 0) or one
 -- of its other forms or synonyms names whole (>= 3). A control without such
 -- a word scores 0 for a word it needs (scoreOf), so it is not scored at all.
+-- A word that some control has whole or as a word's start (or through its
+-- other forms or synonyms) leaves out the controls that hold it only inside
+-- a word: "ping" finds the ping settings, not those that say "shopping" or
+-- "sleeping". With nothing better, a match inside a word stays (a compound word);
+-- a query word outside ASCII always keeps them (Chinese writes no spaces).
 -- Each word's set is kept on its memo, across keystrokes. Index.prepare(nw)
 -- for a parsed query; Index.scoreHeld(c, c, nw) then puts the best of c and
 -- what it holds (its extras, what its cog holds, each while available) into
@@ -3125,14 +3132,15 @@ do
 		local m = qwords[i]
 		local words = wordIndex()
 		if m.cands and m.candsVersion == S.version then return m.cands end
-		local set = {}
+		local set, inside, said = {}, nil, false
 		for t, list in pairs(words) do
-			local hit = kindOf(m, t) > 0
+			local k = kindOf(m, t)
+			local hit = k >= 2
 			if not hit then
 				for _, forms in ipairs(qforms) do
-					local said = forms[i]
-					if said then
-						for _, sm in ipairs(said) do
+					local own = forms[i]
+					if own then
+						for _, sm in ipairs(own) do
 							if kindOf(sm, t) >= 3 then hit = true break end
 						end
 					end
@@ -3140,7 +3148,16 @@ do
 				end
 			end
 			if hit then
-				for k = 1, #list do set[list[k]] = true end
+				if k ~= 2 then said = true end
+				for x = 1, #list do set[list[x]] = true end
+			elseif k == 1 then
+				inside = inside or {}
+				inside[#inside + 1] = list
+			end
+		end
+		if inside and (m.nonAscii or not said) then
+			for _, list in ipairs(inside) do
+				for x = 1, #list do set[list[x]] = true end
 			end
 		end
 		m.cands, m.candsVersion = set, S.version
@@ -3900,7 +3917,13 @@ function Undo.rowLinks(on)
 				w.UndoB = b
 			end
 			b:ClearAllPoints()
-			b:SetPoint("LEFT", w.Label, "LEFT", math.ceil(w.Label:GetStringWidth()) + 8, 0)
+			-- After the row's (i) when it has one, not on top of it.
+			local info = rawget(w, "Info")
+			if info and info:IsShown() then
+				b:SetPoint("LEFT", info, "RIGHT", 6, 0)
+			else
+				b:SetPoint("LEFT", w.Label, "LEFT", math.ceil(w.Label:GetStringWidth()) + 8, 0)
+			end
 			b:Show()
 			Undo.links[w] = true
 		end

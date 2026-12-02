@@ -1,0 +1,130 @@
+{
+	"profession": "Lockpicking",
+	"kind": "gathering",
+	"title": "Lockpicking 1-300",
+	"class": "Rogue",
+	"levels": "16-60",
+	"zone": "Azeroth",
+	"levelCap": 5,
+	"intro": [
+		"Lockpicking is a Rogue skill: Pick Lock opens locked boxes, chests and doors, and every lock that is not too easy for you raises the skill. The skill can never go past five times your level (100 at level 20, 150 at 30, 225 at 45, 300 at 60), so the guide asks for those levels as it goes.",
+		"Pick Lock comes from your class trainer at level 16 and needs Thieves' Tools in your bags. Boxes that mobs drop or that you pickpocket raise the skill too, but the boxes here come back fast."
+	],
+	"sections": [
+		{
+			"from": 1,
+			"to": 100,
+			"steps": [
+				{ "spell": 1804,
+					"name": "Pick Lock",
+					"minLevel": 16,
+					"levelTip": "Pick Lock needs level 16.",
+					"tip": "Any Rogue trainer teaches it; it starts Lockpicking."
+				},
+				{ "tool": 5060,
+					"tip": "A tool: Pick Lock needs it in your bags."
+				},
+				{
+					"pick": 80,
+					"at": [
+						{
+							"object": 123330,
+							"map": 1413,
+							"boxes": "Buccaneer's Strongboxes",
+							"place": "the pirate ship near Ratchet",
+							"only": "Horde",
+							"tip": "Back in seconds; the hold's Jewel spawns a deadly mob."
+						},
+						{
+							"object": 178245,
+							"map": 1433,
+							"boxes": "Practice Lockboxes",
+							"place": "north of Lake Everstill, Redridge",
+							"only": "Alliance",
+							"tip": "They come back within seconds."
+						}
+					]
+				},
+				{
+					"pick": 100,
+					"at": [
+						{
+							"object": 123330,
+							"map": 1413,
+							"boxes": "Buccaneer's Strongboxes",
+							"place": "the pirate ship near Ratchet",
+							"only": "Horde"
+						},
+						{
+							"object": 178245,
+							"map": 1433,
+							"boxes": "Practice Lockboxes",
+							"place": "north of Lake Everstill, Redridge",
+							"only": "Alliance"
+						}
+					]
+				}
+			]
+		},
+		{
+			"from": 100,
+			"to": 150,
+			"steps": [
+				{
+					"pick": 150,
+					"at": [
+						{
+							"object": 179487,
+							"map": 1440,
+							"boxes": "Waterlogged Footlockers",
+							"place": "Zoram Strand shore, Ashenvale"
+						}
+					],
+					"tip": "From 110 the ones in the water work too."
+				}
+			]
+		},
+		{
+			"from": 150,
+			"to": 225,
+			"steps": [
+				{
+					"pick": 225,
+					"at": [
+						{
+							"object": 179490,
+							"map": 1418,
+							"boxes": "Battered Footlockers",
+							"place": "Angor Fortress, Badlands"
+						}
+					],
+					"tip": "From 175 Dented ones count too, a point each to 215."
+				}
+			]
+		},
+		{
+			"from": 225,
+			"to": 300,
+			"steps": [
+				{
+					"pick": 300,
+					"at": [
+						{
+							"object": 179496,
+							"map": 1427,
+							"boxes": "Dented Footlockers",
+							"place": "The Slag Pit, Searing Gorge"
+						},
+						{
+							"object": 179496,
+							"map": 1446,
+							"boxes": "Dented Footlockers",
+							"place": "Lost Rigger Cove, Tanaris"
+						}
+					],
+					"tip": "Points to 300; past 290 they come less often."
+				}
+			]
+		}
+	]
+}

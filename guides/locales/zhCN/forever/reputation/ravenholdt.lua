@@ -47,8 +47,7 @@ return {
 	-- {item:275706} Syndicate Uniform · {npc:266847} Anastasia Miller
 	["Put on the {item:275706} and go into Stromgarde. {npc:266847} waits on a ledge just outside the castle; players reach her by jumping from the roof of the house beside the ledge. Her stash is upstairs in a house near the keep."] = "穿上{item:275706}后进入激流堡。{npc:266847}在城堡外侧的一处台沿等候；玩家可从台沿旁房屋的屋顶跳过去。她的藏品在要塞附近一栋房子的楼上。",
 	-- {item:275709} Stolen Funds · {object:656405} Anastasia's Stash (no name in this language: may be words)
-	-- was: ["{item:275709}, in Anastasia's Stash upstairs"] = "{item:275709}，在她位于楼上的藏匿处内"
-	["{item:275709}, in {object:656405} upstairs"] = "",
+	["{item:275709}, in {object:656405} upstairs"] = "{item:275709}，在楼上的{object:656405}里",
 
 	-- Step 7: Thoradin's Wall: the shipment
 	-- {area:1057} Thoradin's Wall
@@ -104,6 +103,7 @@ return {
 	-- {quest:8234} Sealed Azure Bag
 	-- plural, as words: Timbermaw Shamans = {npc:6188} Timbermaw Shaman
 	["{quest:8234}: Timbermaw Shamans"] = "{quest:8234}：木喉萨满祭司。",
+	["his teleport up to Xylem's tower"] = "由他把你传送到克希雷姆的高塔",
 	-- {item:20023} Encoded Fragment
 	-- plural, as words: Forest Oozes = {npc:8766} Forest Ooze
 	["{item:20023}: Forest Oozes"] = "{item:20023}：森林软泥怪",

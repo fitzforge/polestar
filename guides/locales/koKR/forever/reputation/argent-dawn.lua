@@ -16,13 +16,13 @@ return {
 	-- {quest:5401} Argent Dawn Commission
 	["{quest:5401} (Alliance)"] = "{quest:5401} (얼라이언스)",
 	-- {npc:10840} Argent Officer Pureheart · {area:3197} Chillwind Camp · {zone:1422} Western Plaguelands · {object:2160} The Argent Dawn · {npc:11039} Duke Nicholas Zverenhoff · {area:2268} Light's Hope Chapel
-	["{npc:10840} stands in {area:3197}, in the south of the {zone:1422}. {object:2160} starts at Neutral 200 for everyone. Wear the Commission trinket while you fight the Scourge: Scourgestones only drop while you wear it. {npc:11039} at {area:2268} gives the same Commission; you can only take one."] = "{npc:10840}은(는) {zone:1422} 남부의 {area:3197}에 서 있습니다. {object:2160}은(는) 모두에게 중립 200에서 시작합니다. 스컬지와 싸울 때는 위임장 장신구를 착용하세요. 스컬지석은 착용하는 동안에만 떨어집니다. {area:2268}의 {npc:11039}도 같은 위임장을 주며, 하나만 받을 수 있습니다.",
+	["{npc:10840} stands in {area:3197}, in the south of the {zone:1422}. {object:2160} starts at Neutral 200 for everyone. Scourgestones only drop while the Commission trinket is worn. {npc:11039} at {area:2268} gives the same Commission; only one can be taken."] = "",
 
 	-- Step 2: Argent Dawn Commission (Horde)
 	-- {quest:5405} Argent Dawn Commission
 	["{quest:5405} (Horde)"] = "{quest:5405} (호드)",
 	-- {npc:10839} Argent Officer Garush · {area:152} Bulwark · {zone:1420} Tirisfal Glades · {zone:1422} Western Plaguelands · {object:2160} The Argent Dawn · {npc:11039} Duke Nicholas Zverenhoff · {area:2268} Light's Hope Chapel
-	["{npc:10839} stands at the {area:152}, on the road from {zone:1420} into the {zone:1422}. {object:2160} starts at Neutral 200 for everyone. Wear the Commission trinket while you fight the Scourge: Scourgestones only drop while you wear it. {npc:11039} at {area:2268} gives the same Commission; you can only take one."] = "{npc:10839}은(는) {area:152}, {zone:1420}에서 {zone:1422}로 들어가는 길에 서 있습니다. {object:2160}은(는) 모두에게 중립 200에서 시작합니다. 스컬지와 싸울 때는 위임장 장신구를 착용하세요. 스컬지석은 착용하는 동안에만 떨어집니다. {area:2268}의 {npc:11039}도 같은 위임장을 주며, 하나만 받을 수 있습니다.",
+	["{npc:10839} stands at the {area:152}, on the road from {zone:1420} into the {zone:1422}. {object:2160} starts at Neutral 200 for everyone. Scourgestones only drop while the Commission trinket is worn. {npc:11039} at {area:2268} gives the same Commission; only one can be taken."] = "",
 
 	-- Step 3: Neutral to Friendly: Scourge of the Western Plaguelands
 	-- {zone:1422} Western Plaguelands
@@ -89,12 +89,12 @@ return {
 	-- Step 9: Friendly to Honored: stones and named Scourge
 	["Friendly to Honored: stones and named Scourge"] = "약간 우호적에서 우호적: 돌과 이름 있는 스컬지",
 	-- {npc:10826} Lord Darkscythe · {npc:10821} Hed'mush the Rotting · {npc:10825} Gish the Unmoving · {area:2057} Scholomance · {area:2279} Stratholme · {npc:11039} Duke Nicholas Zverenhoff · {area:2268} Light's Hope Chapel · {area:3197} Chillwind Camp · {area:152} Bulwark · {item:12844} Argent Dawn Valor Token · {quest:5509} Invader's Scourgestones · {area:2272} Northdale · {item:12843} Corruptor's Scourgestone · {npc:1850} Putridius
-	-- plural, as words: Dark Adepts = {npc:8546} Dark Adept · Shadowmages = {npc:8550} Shadowmage · Dread Weavers = {npc:8528} Dread Weaver · Scourge Champions = {npc:8529} Scourge Champion · Enriched Manna Biscuits = {item:13724} Enriched Manna Biscuit
+	-- plural, as words: Dark Adepts = {npc:8546} Dark Adept · Dread Weavers = {npc:8528} Dread Weaver · Scourge Champions = {npc:8529} Scourge Champion · Enriched Manna Biscuits = {item:13724} Enriched Manna Biscuit
 	["Normal Scourge outside the dungeons stop giving reputation halfway through Friendly (3,000 of 6,000); {npc:10826}, {npc:10821} and {npc:10825} stop at the end of Friendly. After that only Araj, the {area:2057} and {area:2279} mobs, the cauldron deliveries and Scourgestones count. Now turn in the stones you saved: {npc:11039} at {area:2268} takes all three kinds, and so do the officers at {area:3197} and the {area:152}. Every turn-in pays 25 and an {item:12844}: keep 35 tokens for the mantles at Revered and Exalted. {quest:5509} are worth twice as much per stone: the Dark Adepts, Shadowmages, Dread Weavers and Scourge Champions (level 58-60) at {area:2272}, just north of {area:2268}, drop them about a third of the time or more, next to the turn-in. The named Scourge below drop a {item:12843} half the time or more ({npc:1850} two times in three, Araj and {npc:10821} half the time) and give 15 a kill, Araj until Exalted; {npc:1850} gives no reputation, only the stone. Friendly opens the Enriched Manna Biscuits (60 silver) at the quartermasters."] = "던전 밖의 일반 스컬지는 약간 우호적 한복판(6,000 중 3,000)에서 평판을 주지 않게 되고, {npc:10826}, {npc:10821}, {npc:10825}은(는) 약간 우호적 끝에서 멈춥니다. 그 뒤로는 아라즈, {area:2057}과 {area:2279} 몹, 가마솥 배달, 스컬지석만 인정됩니다. 이제 아껴 둔 돌을 제출하세요. {area:2268}의 {npc:11039}은(는) 세 종류를 모두 받고, {area:3197}과 {area:152}의 장교들도 같습니다. 제출마다 25와 {item:12844}을(를) 주며, 매우 우호적과 확고한 동맹의 어깨 방어구를 위해 토큰 35개를 아껴 두세요. {quest:5509}은(는) 돌당 두 배입니다. {area:2268} 바로 북쪽 {area:2272}의 암흑의 수행사제, 어둠마법사, 공포술사, 스컬지 용사(58-60레벨)이 삼분의 일 이상 확률로 떨어뜨립니다. 아래의 이름 있는 스컬지는 절반 이상 확률로 {item:12843}을(를) 떨어뜨리고({npc:1850}은 3분의 2, 아라즈와 {npc:10821}은 절반), 처치당 15를 주고, 아라즈는 확고한 동맹까지 줍니다. {npc:1850}은(는) 평판을 주지 않고 돌만 줍니다. 약간 우호적이 되면 병참장교에게 맛 좋은 만나빵(60실버)이 열립니다.",
 	-- {item:12843} Corruptor's Scourgestone
 	["{item:12843}: the named Scourge below, and dungeon bosses"] = "{item:12843}: 아래의 이름 있는 스컬지와 던전 우두머리",
 	-- {area:2272} Northdale
-	-- plural, as words: Dark Adepts = {npc:8546} Dark Adept · Shadowmages = {npc:8550} Shadowmage
+	-- plural, as words: Dark Adepts = {npc:8546} Dark Adept
 	["Dark Adepts and Shadowmages at {area:2272}"] = "{area:2272}의 암흑의 수행사제와 어둠마법사",
 	-- {npc:1852} Araj the Summoner
 	["{npc:1852}, Andorhal"] = "{npc:1852}, 안도랄",
@@ -162,6 +162,8 @@ return {
 	-- ["Minion's Scourgestones to Friendly"] = "{item:12840}: 약간 우호적까지",
 	-- ["Run {area:2279} (both wings) and {area:2057}, killing every Scourge you pass."] = "{area:2279}(양쪽 구역)와(과) {area:2057}을(를) 돌며 지나가는 스컬지를 모두 처치하세요.",
 	-- ["{faction:529} to Exalted"] = "{faction:529}: 확고한 동맹까지",
+	-- ["{npc:10839} stands at the {area:152}, on the road from {zone:1420} into the {zone:1422}. {object:2160} starts at Neutral 200 for everyone. Wear the Commission trinket while you fight the Scourge: Scourgestones only drop while you wear it. {npc:11039} at {area:2268} gives the same Commission; you can only take one."] = "{npc:10839}은(는) {area:152}, {zone:1420}에서 {zone:1422}로 들어가는 길에 서 있습니다. {object:2160}은(는) 모두에게 중립 200에서 시작합니다. 스컬지와 싸울 때는 위임장 장신구를 착용하세요. 스컬지석은 착용하는 동안에만 떨어집니다. {area:2268}의 {npc:11039}도 같은 위임장을 주며, 하나만 받을 수 있습니다.",
+	-- ["{npc:10840} stands in {area:3197}, in the south of the {zone:1422}. {object:2160} starts at Neutral 200 for everyone. Wear the Commission trinket while you fight the Scourge: Scourgestones only drop while you wear it. {npc:11039} at {area:2268} gives the same Commission; you can only take one."] = "{npc:10840}은(는) {zone:1422} 남부의 {area:3197}에 서 있습니다. {object:2160}은(는) 모두에게 중립 200에서 시작합니다. 스컬지와 싸울 때는 위임장 장신구를 착용하세요. 스컬지석은 착용하는 동안에만 떨어집니다. {area:2268}의 {npc:11039}도 같은 위임장을 주며, 하나만 받을 수 있습니다.",
 	-- ["{object:2160} starts out Neutral. Take the Commission from {npc:10839} at {area:152} and wear it: in Classic, Scourgestones only drop while the {quest:5401} trinket is equipped. Forever's Legacy Diplomat perk increases reputation gains."] = "{object:2160}은(는) 중립에서 시작합니다. {area:152}의 {npc:10839}에게서 위임장을 받아 착용하세요. 클래식에서는 {quest:5401} 장신구를 착용해야만 스컬지석이 떨어집니다. Forever의 외교관 유산 특전은 평판 획득량을 늘려 줍니다.",
 	-- ["{object:2160} starts out Neutral. Take the Commission from {npc:10840} at {area:3197} and wear it: in Classic, Scourgestones only drop while the {quest:5401} trinket is equipped. Forever's Legacy Diplomat perk increases reputation gains."] = "{object:2160}은(는) 중립에서 시작합니다. {area:3197}의 {npc:10840}에게서 위임장을 받아 착용하세요. 클래식에서는 {quest:5401} 장신구를 착용해야만 스컬지석이 떨어집니다. Forever의 외교관 유산 특전은 평판 획득량을 늘려 줍니다.",
 	-- ["{quest:5401} (Horde)"] = "{quest:5401} (호드)",

@@ -55,10 +55,10 @@ step Grazle
 # ---------------------------------------------------------------- The south
 
 step Jadefire Glen
-  tip The Jadefire satyrs hold the glen west of the road, with Xavathras at its back.
-  tip Careful: Jadefire Shadowstalkers (level 51-52) use Sneak and Slowing Poison and are stealthed, so they often join fights uninvited.
-  tip Cursed Oozes slide about the glen's streams: kill them and use Laris's Empty Ooze Jar on their remains.
+  tip The Jadefire satyrs hold the glen west of the road, with Xavathras at its back, and Cursed Oozes roam its streams. Jadefire Shadowstalkers (level 51-52) are stealthed and use Sneak and Slowing Poison, so they often join fights uninvited.
   kill 7109 quest 4421.1              -- Jadefire Felsworn
+  use 11912 @40.4,72.5 map 1448
+  use 11914 quest 4512.1 @40.4,72.5 map 1448
   collect 11947 quest 4512.1          -- Filled Cursed Ooze Jar
 
 step Ruins of Constellas
@@ -68,12 +68,12 @@ step Ruins of Constellas
   kill 9454 quest 4421.4              -- Xavathras
 
 step Jaedenar
-  tip Jaedenar is the ruined temple north of the glen.
-  tip Careful: the Spirit of Trey Lightforge (53, elite) haunts the west end of Jaedenar, around 35,60: work the south-east, where the arrow points, and pull the cultists and hounds away from him.
+  tip Jaedenar is the ruined temple north of the glen, and Tainted Oozes slide around its fel pools. Careful: the Spirit of Trey Lightforge (53, elite) haunts the west end around 35,60.
   kill 7125 quest 5155.1 @38.7,61.9   -- Jaedenar Hound
   kill 7113 quest 5155.2 @38.5,61.1   -- Jaedenar Guardian
   kill 7115 quest 5155.3 @38.2,61.5   -- Jaedenar Adept
   kill 7112 quest 5155.4 @38.2,61.1   -- Jaedenar Cultist
+  use 11948 quest 4512.2 @40.3,58.9 map 1448
   collect 11949 quest 4512.2          -- Filled Tainted Ooze Jar: Tainted Oozes slide about Jaedenar's fel pools
 
 step Putrescent organs: kill these as you meet them
@@ -256,6 +256,7 @@ step Jenal
 # (#1338). Before each of them, a goto at the building's door on its south side, 35.8,11.6 (players' recordings walk
 # in there), makes the arrow point straight at him from there.
 step Cenarion Enclave
+  keep door the walking maps have no way up inside the druids' building: its south door first (#1338)
   zone Darnassus
   goto 35.8,11.6 "Cenarion Enclave"
 
@@ -265,6 +266,7 @@ step Arch Druid Fandral Staghelm
   accept 3781                         -- Arch Druid Fandral Staghelm, upstairs
 
 step Cenarion Enclave
+  keep door the walking maps have no way up inside the druids' building: its south door first (#1338)
   zone Darnassus
   goto 35.8,11.6 "Cenarion Enclave"
 
@@ -326,6 +328,7 @@ step Rockbiter
 
 step Evoroot
   tip The Evoroot grows inside a ruined building north of Rockbiter: climb in through the break in its wall from the ledge beside it.
+  tip Or the front door: Miblon Snarltooth guards it, and the Bait Gregan sells draws him off when you use it beside him. Half the players in our recordings went in that way, half through the wall.
   collect 11242 @44.5,10.2 map 1444 -- Evoroot
 
 step Shay Leafrunner
