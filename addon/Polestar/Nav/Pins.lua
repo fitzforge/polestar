@@ -1203,7 +1203,8 @@ end
 --               dots counter-scaled with SetScalingLimits(1, 1, 1.25)
 -- A kind's frames are used in order, made in that order: the i-th pin of a
 -- draw is always the i-th frame, so a redraw hands every frame back the pin
--- it showed, and higher priorities, drawn last, sit on top. Layer changes
+-- it showed, and higher priorities, drawn last, sit on top (each priority's pins
+-- a frame level over the last's, as the minimap's). Layer changes
 -- while the map is open are drawn once, on its next frame.
 ---------------------------------------------------------------------------
 
@@ -1613,6 +1614,7 @@ do
 	end
 
 	-- Higher priority draws last, so it lands on top.
+	local MAX_TIERS = 30 -- levels over the pins' own: the most distinct priorities that still step up
 	local queue, qPin, qLayer, qX, qY, qPri = {}, {}, {}, {}, {}, {}
 	local function byPriority(a, b)
 		if qPri[a] ~= qPri[b] then return qPri[a] < qPri[b] end
@@ -1788,6 +1790,10 @@ do
 			end
 			for i = #queue, n + 1, -1 do queue[i] = nil end
 			table.sort(queue, byPriority)
+			-- One frame level a priority (as the minimap's, below), not one for all: pin frames at one level
+			-- draw in no order the game promises across their layers, so a lower pin's glyph could show on a
+			-- higher pin's medallion at the same place (#2993). Pins of one priority still share a level.
+			local tier, tierPri = 0, nil
 			for k = 1, n do
 				local i = queue[k]
 				local f = worldPin(k)
@@ -1795,7 +1801,9 @@ do
 				d.pin, d.layer, d.x, d.y = qPin[i], qLayer[i], qX[i], qY[i]
 				applyLook(f, d.pin, Pins.WorldPinSize(d.pin, d.layer.scale))
 				stackLook(f, d.pin)
-				f:SetFrameLevel(pinLevel)
+				if tierPri and qPri[i] > tierPri and tier < MAX_TIERS then tier = tier + 1 end
+				tierPri = qPri[i]
+				f:SetFrameLevel(pinLevel + tier)
 				placePin(f, v)
 				if f.alphaK ~= look.worldAlpha then
 					f.alphaK = look.worldAlpha

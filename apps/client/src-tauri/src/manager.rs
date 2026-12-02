@@ -3,6 +3,7 @@
 //! the tray and (when the player asked for it) installing them unattended.
 //! Every change lands in the Activity log.
 
+use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
@@ -38,10 +39,10 @@ pub struct ProductView {
 	pub blurb: &'static str,
 	pub installed: Option<String>,
 	pub latest: Option<Release>,
-	/// `noGame`, `unknown` (not checked yet), `unavailable` (no release
-	/// published), `install`, `update` or `upToDate`.
+	/// `noGame`, `foreign` (a folder of its name that isn't it, addons::foreign), `unknown` (not
+	/// checked yet), `unavailable` (no release published), `install`, `update` or `upToDate`.
 	pub status: &'static str,
-	/// What is being done to it right now (`install`, `update`, `repair`, `uninstall`).
+	/// What is being done to it right now (`install`, `update`, `replace`, `repair`, `uninstall`).
 	pub busy: Option<&'static str>,
 	/// How far that has got.
 	pub progress: Option<addons::Progress>,
@@ -58,21 +59,30 @@ pub struct Changelog {
 	pub page_url: String,
 }
 
+/// A product's status (ProductView::status): whether the game was found, a folder of its name isn't it
+/// (then only replacing it is offered, whatever that folder's version says), whether GitHub was checked,
+/// the newest release and the version installed.
+pub(crate) fn status(game: bool, foreign: bool, checked: bool, latest: Option<&str>, installed: Option<&str>) -> &'static str {
+	match (latest, installed) {
+		_ if !game => "noGame",
+		_ if foreign => "foreign",
+		_ if !checked => "unknown",
+		(None, _) => "unavailable",
+		(Some(_), None) => "install",
+		(Some(l), Some(have)) if addons::newer(l, have) => "update",
+		_ => "upToDate",
+	}
+}
+
 pub fn view(state: &State) -> AddonsView {
 	let addons_dir = state.install.as_ref().map(|i| i.addons_dir());
 	let products = PRODUCTS
 		.iter()
 		.map(|p| {
+			let foreign = addons_dir.as_deref().is_some_and(|d| addons::foreign(d, p));
 			let installed = addons_dir.as_deref().and_then(|d| addons::installed_version(d, p));
 			let latest = state.catalog.as_ref().and_then(|c| c.latest(p.id)).cloned();
-			let status = match (&addons_dir, &state.catalog, &latest, &installed) {
-				(None, ..) => "noGame",
-				(_, None, _, _) => "unknown",
-				(_, Some(_), None, _) => "unavailable",
-				(_, _, Some(_), None) => "install",
-				(_, _, Some(l), Some(have)) if addons::newer(&l.version, have) => "update",
-				_ => "upToDate",
-			};
+			let status = status(addons_dir.is_some(), foreign, state.catalog.is_some(), latest.as_ref().map(|l| l.version.as_str()), installed.as_deref());
 			ProductView { id: p.id, name: p.name, blurb: p.blurb, installed, latest, status, busy: state.busy.get(p.id).copied(), progress: state.addon_progress.get(p.id).copied() }
 		})
 		.collect();
@@ -149,19 +159,25 @@ impl Engine {
 		self.publish();
 	}
 
-	/// Installs, updates, repairs or removes one product. Returns what was done.
+	/// Installs, updates, replaces (a foreign folder of its name), repairs or removes one product.
+	/// Returns what was done.
 	pub async fn addon_action(self: &Arc<Self>, id: &str, action: &'static str) -> Result<String, String> {
 		let product: &'static Product = addons::product(id).ok_or("No such addon.")?;
-		let version = self.addon_run(product, action).await?;
-		Ok(match action {
+		let (version, set_aside) = self.addon_run(product, action).await?;
+		let done = match action {
 			"uninstall" => format!("{} removed.", product.name),
 			"repair" => format!("{} {version} re-installed.", product.name),
 			_ => installed(&[format!("{} {version}", product.name)]),
+		};
+		Ok(match set_aside {
+			Some(kept) => format!("{done} {}", set_aside_note(product, &kept)),
+			None => done,
 		})
 	}
 
-	/// `addon_action`'s work. Returns the version installed.
-	async fn addon_run(self: &Arc<Self>, product: &'static Product, action: &'static str) -> Result<String, String> {
+	/// `addon_action`'s work. Returns the version installed, and the backup a foreign folder of the
+	/// product's name went to.
+	async fn addon_run(self: &Arc<Self>, product: &'static Product, action: &'static str) -> Result<(String, Option<PathBuf>), String> {
 		if self.lock().catalog.is_none() && action != "uninstall" {
 			self.fetch_catalog().await;
 		}
@@ -199,11 +215,11 @@ impl Engine {
 			}
 		};
 		let result = match &release {
-			Some(release) => addons::install(&self.http(), product, release, &dir, &report).await.map(|_| release.version.clone()),
+			Some(release) => addons::install(&self.http(), product, release, &dir, &report).await.map(|(_, set_aside)| (release.version.clone(), set_aside)),
 			None => {
 				report(addons::Progress::step("remove"));
 				let dir = dir.clone();
-				tauri::async_runtime::spawn_blocking(move || addons::uninstall(product, &dir)).await.map_err(|e| e.to_string()).and_then(|r| r).map(|_| String::new())
+				tauri::async_runtime::spawn_blocking(move || addons::uninstall(product, &dir)).await.map_err(|e| e.to_string()).and_then(|r| r).map(|_| (String::new(), None))
 			}
 		};
 		{
@@ -251,13 +267,17 @@ impl Engine {
 		}
 		let mut done = Vec::new();
 		let mut failed = Vec::new();
+		let mut notes = Vec::new();
 		for id in ids {
 			let Some(product) = addons::product(id) else {
 				failed.push("No such addon.".to_owned());
 				continue;
 			};
 			match self.addon_run(product, "update").await {
-				Ok(version) => done.push(format!("{} {version}", product.name)),
+				Ok((version, set_aside)) => {
+					done.push(format!("{} {version}", product.name));
+					notes.extend(set_aside.map(|kept| set_aside_note(product, &kept)));
+				}
 				Err(e) => failed.push(e),
 			}
 		}
@@ -271,7 +291,7 @@ impl Engine {
 		if failed.is_empty() && done.is_empty() {
 			Ok("Everything is up to date.".to_owned())
 		} else if failed.is_empty() {
-			Ok(installed(&done))
+			Ok([installed(&done)].into_iter().chain(notes).collect::<Vec<_>>().join(" "))
 		} else {
 			Err(failed.join(" "))
 		}
@@ -303,6 +323,11 @@ pub(crate) fn installed(names: &[String]) -> String {
 	};
 	let them = if names.len() == 1 { "it" } else { "them" };
 	format!("{list} installed. Restart the game (or /reload) to load {them}.")
+}
+
+/// Where the folder of a product's name that wasn't the product went, for the message after the install.
+fn set_aside_note(product: &Product, kept: &Path) -> String {
+	format!("The folder named {} that wasn't {} is kept in {}.", product.main, product.name, kept.display())
 }
 
 #[cfg(test)]
