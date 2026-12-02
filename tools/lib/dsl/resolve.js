@@ -1060,6 +1060,10 @@ function resolveGuide(ast, data, diag, opts = {}) {
 	// shown in the guide menu. Display only: an item's name from the line,
 	// else items.json (an id with neither is an error); a spell needs its name.
 	if (h.reward) {
+		// A guide with more than one choice line (one piece of each slot, a cut per spec) numbers its choice
+		// entries by line (`group`), so the guide menu shows each line as a row of its own; with one choice
+		// line they stay one list, as before.
+		const choiceLines = [...new Set(h.reward.filter((e) => e.choice).map((e) => e.line))];
 		guide.reward = h.reward.map((e) => {
 			if (e.text !== undefined) return { text: e.text };
 			if (e.spell !== undefined) {
@@ -1072,7 +1076,10 @@ function resolveGuide(ast, data, diag, opts = {}) {
 			if (!name) err(e.line, `reward item ${e.item} is not in data; give its name: \`${e.item} "Item name"\``, FIND_ID_HINT);
 			else out.itemName = name;
 			setIf(out, 'quality', e.quality);
-			if (e.choice) out.choice = true;
+			if (e.choice) {
+				out.choice = true;
+				if (choiceLines.length > 1) out.group = choiceLines.indexOf(e.line) + 1;
+			}
 			return out;
 		});
 	}

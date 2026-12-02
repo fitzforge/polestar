@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn First Aid
 	-- {skill:129} First Aid
 	["Learn {skill:129}"] = "学习{skill:129}",
-	["No character level needed."] = "",
+	["No character level needed."] = "无角色等级要求。",
 
 	-- Step 2: Get 144 Linen Cloth
 	-- {item:2589} Linen Cloth
@@ -41,7 +41,7 @@ return {
 	["Train Journeyman {skill:129}"] = "学习中级{skill:129}",
 
 	-- Step 8: Learn Heavy Linen Bandage
-	["Taught at 40, earlier in the guide."] = "",
+	["Taught at 40, earlier in the guide."] = "指南前面已安排在 40 点时学习。",
 
 	-- Step 9: Craft 13 Heavy Linen Bandages until 80
 	-- plural, as words: Heavy Linen Bandages = {item:2581} Heavy Linen Bandage
@@ -78,7 +78,7 @@ return {
 	-- Step 16: Learn Silk Bandage
 	-- {spell:7928} Silk Bandage
 	["Learn {spell:7928}"] = "学习{spell:7928}",
-	["The trainers teach it, not the book's seller."] = "",
+	["The trainers teach it, not the book's seller."] = "这道菜由烹饪训练师教授，教材则向售书商购买。",
 
 	-- Step 17: Buy Expert First Aid - Under Wraps · Deneb Walker
 	-- {item:16084} Expert First Aid - Under Wraps · {npc:2805} Deneb Walker
@@ -146,7 +146,7 @@ return {
 	["For the crafts to 260."] = "用于将技能练到 260 点。",
 
 	-- Step 31: Reach level 35
-	["Reach level 35"] = "",
+	["Reach level 35"] = "角色达到 35 级",
 	-- {quest:6622} Triage
 	["{quest:6622} asks for level 35."] = "{quest:6622}要求角色达到 35 级。",
 
@@ -196,7 +196,7 @@ return {
 	-- Step 42: Get 71 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
 	["Get 71 Runecloths"] = "获取 71 块符文布",
-	["For the crafts to 300."] = "",
+	["For the crafts to 300."] = "用于把炼金术练到 300 点。",
 
 	-- Step 43: Learn Runecloth Bandage
 	-- {spell:18629} Runecloth Bandage

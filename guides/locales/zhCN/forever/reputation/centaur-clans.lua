@@ -119,7 +119,7 @@ return {
 	["Gelkis: {quest:93045}"] = "吉尔吉斯：{quest:93045}",
 	-- {npc:5397} Uthek the Wise · {item:6071} Draenethyst Crystal · {item:258661} Uthek's Draenethyst Staff · {item:255945} Accursed Skull · {npc:253177} Nerlokh
 	-- was: ["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:256061}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "根据任务数据：{npc:5397}会给你她的法杖和一颗{item:6071}。把它们组合成{item:256061}，带到村子东边不远处水池旁的仪式地点，驱散{item:255945}上的诅咒。然后再向东去找{npc:253177}。"
-	["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:258661}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "",
+	["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:258661}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "根据任务数据，{npc:5397} 会给你她的法杖和一颗 {item:6071}。把两者组合成 {item:258661}，带到村子正东边不远的池塘旁，在仪式地点解除 {item:255945} 上的诅咒。然后继续向东找 {npc:253177}。",
 	-- {item:255945} Accursed Skull
 	["dispel the {item:255945} by the pond"] = "在水池旁驱散{item:255945}的诅咒",
 
@@ -133,7 +133,7 @@ return {
 	["Gelkis: the heart of the valley"] = "吉尔吉斯：山谷中心",
 	-- {npc:253446} Haggard Bones
 	-- plural, as words: Magram Necrokhans = {npc:253274} Magram Necrokhan
-	["The {npc:253446} are failed summons stuck in the ground. Corpsefeeders and Magram Necrokhans, level 45 elites, patrol the valley and attack friends of the Gelkis."] = "",
+	["The {npc:253446} are failed summons stuck in the ground. Corpsefeeders and Magram Necrokhans, level 45 elites, patrol the valley and attack friends of the Gelkis."] = "{npc:253446} 是召唤失败后卡在地里的骸骨。食尸者 和 玛格拉姆死灵可汗 都是45级精英，会在山谷里巡逻，并攻击吉尔吉斯的盟友。",
 	-- {npc:253446} Haggard Bones
 	["Lay {npc:253446} to rest"] = "让{npc:253446}安息",
 	-- plural, as words: Gelkis Captives = {npc:253431} Gelkis Captive
@@ -247,7 +247,7 @@ return {
 	["Magram: {quest:92873}"] = "玛格拉姆：{quest:92873}",
 	-- {npc:253136} Orgrul · {item:254870} Rudimentary Necromancy Staff
 	-- plural, as words: Nascent Undead Ravagers = {npc:253360} Nascent Undead Ravager · Well Cursed Bones = {item:254842} Well Cursed Bone
-	["From the quest data: {npc:253136}'s {item:254870} raises the two skeletons he laid out on the hill just east of his post, and the Nascent Undead Ravagers give the Well Cursed Bones."] = "",
+	["From the quest data: {npc:253136}'s {item:254870} raises the two skeletons he laid out on the hill just east of his post, and the Nascent Undead Ravagers give the Well Cursed Bones."] = "根据任务数据，用 {npc:253136} 的 {item:254870} 唤起他摆在哨点正东边不远的山丘上的两具骷髅。从新生的亡灵劫掠者身上获取被强力诅咒的骨头。",
 	-- plural, as words: Well Cursed Bones = {item:254842} Well Cursed Bone · Nascent Undead Ravagers = {npc:253360} Nascent Undead Ravager
 	["Well Cursed Bones: Nascent Undead Ravagers"] = "精心诅咒的骨头：新生的亡灵劫掠者",
 
@@ -261,7 +261,7 @@ return {
 	["Magram: the heart of the valley"] = "玛格拉姆：山谷中心",
 	-- {npc:253446} Haggard Bones
 	-- plural, as words: Magram Necrokhans = {npc:253274} Magram Necrokhan
-	["The {npc:253446} are failed summons stuck in the ground, and some fight back once raised. Corpsefeeders (level 45 elites) attack anyone, while the elite Magram Necrokhans leave friends of the Magram alone."] = "",
+	["The {npc:253446} are failed summons stuck in the ground, and some fight back once raised. Corpsefeeders (level 45 elites) attack anyone, while the elite Magram Necrokhans leave friends of the Magram alone."] = "{npc:253446} 是召唤失败后卡在地里的骸骨，有些被唤起后会反击。食尸者（45级精英）会攻击任何人，精英 玛格拉姆死灵可汗 则会放过玛格拉姆的盟友。",
 	-- {npc:253446} Haggard Bones
 	["Raise or slay {npc:253446}"] = "复活或杀死{npc:253446}",
 

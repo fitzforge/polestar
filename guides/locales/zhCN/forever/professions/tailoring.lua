@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn Tailoring
 	-- {skill:197} Tailoring
 	["Learn {skill:197}"] = "学习{skill:197}",
-	["No character level needed."] = "",
+	["No character level needed."] = "无角色等级要求。",
 
 	-- Step 2: Buy 28 Coarse Thread
 	-- {item:2320} Coarse Thread
@@ -69,7 +69,7 @@ return {
 	["No points past 75 until Journeyman."] = "学会中级裁缝后，技能才能超过 75 点。",
 
 	-- Step 14: Learn Woolen Cape
-	["Taught at 55, earlier in the guide."] = "",
+	["Taught at 55, earlier in the guide."] = "指南前面已安排在 55 点时学习。",
 
 	-- Step 15: Craft 22 Woolen Capes until 95
 	-- plural, as words: Woolen Capes = {spell:2402} Woolen Cape
@@ -307,7 +307,7 @@ return {
 	-- Step 71: Craft 24 Runecloth Belts until 240
 	-- plural, as words: Runecloth Belts = {item:13856} Runecloth Belt
 	["Craft 24 Runecloth Belts until 240"] = "制作 24 条符文布腰带 至 240",
-	["No points past 225 until Artisan is trained."] = "",
+	["No points past 225 until Artisan is trained."] = "学会专家级制皮后，技能才能超过 225 点。",
 
 	-- Step 72: Get 220 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
@@ -375,7 +375,7 @@ return {
 	-- {item:14504} Pattern: Runecloth Shoulders
 	["Buy {item:14504} at the Auction House"] = "在拍卖行购买{item:14504}",
 	["A world drop: with it, the shoulders reach 300."] = "图样为世界掉落，做护肩可以练到 300 点。",
-	["None listed, or too dear"] = "",
+	["None listed, or too dear"] = "拍卖行没货或太贵",
 
 	-- Step 87: Buy Pattern: Wizardweave Turban at the Auction House
 	-- {item:14505} Pattern: Wizardweave Turban
