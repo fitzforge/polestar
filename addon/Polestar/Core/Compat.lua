@@ -580,9 +580,9 @@ end
 function Compat.ObjectiveLabel(text)
 	if type(text) ~= "string" then return "" end
 	local s = text:gsub("|4[^|;]*;", ""):gsub("\194\160", " ")
-	s = s:gsub("^%s*%d+%s*/%s*%d+%s+", ""):gsub("%s*:%s*%d+%s*/%s*%d+%s*$", "")
+	s = s:gsub("^%s*%d+%s*/%s*%d+%s+", ""):gsub("[%s:]+%d+%s*/%s*%d+%s*$", "")
 	s = s:gsub("^%s+", ""):gsub("%s+$", "")
-	if s == "slain" then return "" end
+	if s == "slain" or s:match("^%d+%s*/%s*%d+$") then return "" end
 	return (s:gsub("%s+slain$", ""))
 end
 
@@ -964,12 +964,22 @@ function Compat.ItemIcon(itemID)
 	return nil
 end
 
--- A spell's icon from its id, or nil.
+-- A spell's icon from its id (or, for a spell the player knows, its name: a profession's), or nil.
 function Compat.SpellIcon(spellID)
-	local fn = type(spellID) == "number" and ((C_Spell and C_Spell.GetSpellTexture) or GetSpellTexture)
+	local fn = (type(spellID) == "number" or (type(spellID) == "string" and spellID ~= "")) and ((C_Spell and C_Spell.GetSpellTexture) or GetSpellTexture)
 	if not fn then return nil end
 	local ok, icon = pcall(fn, spellID)
 	if ok and icon and not isSecret(icon) then return icon end
+	return nil
+end
+
+-- A spell's name in the client's language from its id, or nil when the client does not know it.
+function Compat.SpellName(spellID)
+	if type(spellID) ~= "number" then return nil end
+	local fn = (C_Spell and C_Spell.GetSpellName) or (GetSpellInfo and function(id) return (GetSpellInfo(id)) end)
+	if not fn then return nil end
+	local ok, name = pcall(fn, spellID)
+	if ok and type(name) == "string" and name ~= "" and not isSecret(name) then return name end
 	return nil
 end
 
@@ -991,6 +1001,16 @@ function Compat.ItemKind(itemID)
 	local ok, id, _, _, _, _, classID, subclassID = pcall(fn, itemID)
 	if not (ok and id) then return nil end
 	return classID, subclassID
+end
+
+-- An item's level (C_Item.GetItemInfo's itemLevel) from its id or link, or
+-- nil while the item is not cached.
+function Compat.ItemLevel(item)
+	local fn = (type(item) == "number" or type(item) == "string") and ((C_Item and C_Item.GetItemInfo) or GetItemInfo)
+	if not fn then return nil end
+	local ok, name, _, _, level = pcall(fn, item)
+	if not (ok and name and type(level) == "number" and not isSecret(level)) then return nil end
+	return level
 end
 
 -- How an item binds (C_Item.GetItemInfo's bindType: 0 not at all, 1 when
@@ -1330,7 +1350,7 @@ local SKILL_LINES = {
 	alchemy = 171, blacksmithing = 164, enchanting = 333, engineering = 202,
 	herbalism = 182, leatherworking = 165, mining = 186, skinning = 393,
 	tailoring = 197, cooking = 185, fishing = 356, ["first aid"] = 129,
-	riding = 762,
+	riding = 762, lockpicking = 633,
 }
 Compat.SKILL_LINES = SKILL_LINES
 
@@ -1385,6 +1405,15 @@ function Compat.IsItemEquipped(itemID)
 	local ok, worn = pcall(fn, itemID)
 	if not ok then return nil end
 	return worn and true or false
+end
+
+-- Whether the main hand wears a temporary enchant (a fishing lure on the pole, a poison, a sharpening stone):
+-- GetWeaponEnchantInfo's first return; nil when the client cannot say.
+function Compat.MainHandEnchanted()
+	if not GetWeaponEnchantInfo then return nil end
+	local ok, has = pcall(GetWeaponEnchantInfo)
+	if not ok then return nil end
+	return has and true or false
 end
 
 local function learnedRank(info)

@@ -4,7 +4,31 @@
 
 use crate::common;
 
-use forge_data::professions::{build, require_trainer_costs, Options};
+use forge_data::professions::{build, require_trainer_costs, stale, Options};
+
+// The release guard: data whose professions.json another forge or other sources made (an older forge's
+// file can name the teachers of 4 recipes where this build names 425) is refused, naming the professions
+// that differ; the data folder's own build of it passes.
+#[test]
+fn stale_names_the_professions_a_data_folder_s_professions_json_does_not_match() {
+	let fixture = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../tests/fixtures/professions");
+	let root = common::scratch("profession-stale");
+	common::copy_tree(&fixture, &root);
+	let mut o = Options::new(&root);
+	o.sources = root.clone();
+	o.data = root.join("data");
+	o.tdb = root.join("no-tdb.sqlite");
+	let out = build(&o).unwrap();
+	assert_eq!(stale(&o.data, &out), None, "the fixture's professions.json is this build");
+	let file = o.data.join("professions.json");
+	let mut p: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(&file).unwrap()).unwrap();
+	p["197"]["recipes"][0]["learnedAt"] = serde_json::json!(40);
+	std::fs::write(&file, p.to_string()).unwrap();
+	let why = stale(&o.data, &out).unwrap();
+	assert!(why.contains("(differs in Tailoring)") && why.contains("`forge data professions`"), "{why}");
+	std::fs::remove_file(&file).unwrap();
+	assert!(stale(&o.data, &out).unwrap().starts_with("there is no "));
+}
 
 #[test]
 fn exact_recipe_teachers_use_forever_lists_and_teaching_wrappers_4214() {

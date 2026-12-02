@@ -389,6 +389,7 @@ step Curator Thorius
 
 step Royal Historian Archesonus
   when onquest 3701
+  when complete 3701
   zone Ironforge
   tip Archesonus stands beside King Magni in the High Seat: the relics you read in the Steppes are his.
   turnin 3701
@@ -487,9 +488,12 @@ step Archmage Xylem
   accept 8251                         -- The blood elves are at the Thalassian Base Camp, on the way to Kim'jael
 
 step The Ruins of Eldarath
-  tip The Spitelash naga of the Ruins of Eldarath carry Some Rune. Tymor's runes stand among the ruins: use his Drawing Kit on each.
+  tip Spitelash naga guard the Ruins of Eldarath.
+  use 10445 quest 3449.1 @36.9,53.2 map 1447
   collect 10563 quest 3449.1          -- Rune of Beth'Amara
+  use 10445 quest 3449.2 @39.6,50.2 map 1447
   collect 10564 quest 3449.2          -- Rune of Jin'yael
+  use 10445 quest 3449.3 @39.4,55.5 map 1447
   collect 10565 quest 3449.3          -- Rune of Markri
 
 step Lord Sarthiss
@@ -547,10 +551,12 @@ step Ekkal
   turnin 86746
 
 step Rubbing: Rune of Sael'hai
+  use 10445 quest 3449.4 @42.4,64.2 map 1447
   collect 10566 quest 3449.4          -- Rune of Sael'hai
   collect 7972 quest 8256.1 only Priest -- Ichor of Undeath: the Lingering Highborne, about 10%
 
 step Sanath Lim-yo
+  keep boarding Sanath teleports you up to Xylem's tower: no walk reaches it
   zone Azshara
   only Mage
   when onquest 8251
@@ -588,6 +594,7 @@ step Ogtinc
   turnin 8256 only Priest -- Ogtinc
 
 step Ravencrest Monument
+  when turnedin 3451
   tip Swim to the small island off the southern tip of Azshara. If Pilot Xiggs Fuselighter isn't there, fire your Standard Issue Flare Gun to signal him, and wait for him to land.
   turnin 3449
   accept 3461                         -- Tymor in Ironforge, on the Western Plaguelands guide's Ironforge stop: keep it

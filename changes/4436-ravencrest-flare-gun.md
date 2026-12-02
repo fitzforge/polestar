@@ -2,5 +2,6 @@
 section: players
 ---
 - Azshara (Alliance 50-51): the Ravencrest Monument hand-in for Arcane Runes
-  now checks that you carry the Standard Issue Flare Gun before sending you
-  out to the island (thanks Feeshy, #4436).
+  now waits until you have Signal for Pickup's Standard Issue Flare Gun from
+  Ironforge, instead of sending you out to the island without it (thanks
+  Feeshy, and PGrayCS for #4737).
