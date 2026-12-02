@@ -22,9 +22,9 @@
 				"closedSteps": 151,
 				"areaSurfaces": 310548,
 				"hubBits": {
-					"nodes": 101461,
-					"clusters": 114,
-					"edges": 22882
+					"nodes": 97508,
+					"clusters": 113,
+					"edges": 23010
 				},
 				"joins": {
 					"ways": 290,
@@ -58,8 +58,8 @@
 			"components": 2665,
 			"clampedCosts": 0,
 			"maxDegree": 63,
-			"rawBytes": 40903257,
-			"packedBytes": 20845875,
+			"rawBytes": 40902176,
+			"packedBytes": 20844095,
 			"files": 42,
 			"hubs": 111,
 			"roads": {
@@ -73,7 +73,7 @@
 			},
 			"areas": 1894,
 			"occupiedFloor": {
-				"sourceManifestSha256": "56d03a5904aca6cf707af346cb5c50607f0ac137fb17f0752307ce193183441a",
+				"sourceManifestSha256": "49f2dfbc82be24a3886ace787ee8e962c0dc7a4a61cee91dbf7f80d36f8fd108",
 				"cluster": 471,
 				"cell": 15594,
 				"layer": 1,
@@ -331,8 +331,8 @@
 		"Polestar_Nav_EK/Nav0_19.lua": "b1f45a6c2f8e13ceea20d697db7f6d0af546bfd70ed955bf5573b990104a1841",
 		"Polestar_Nav_EK/Nav0_20.lua": "8e7ce47db5c1c2f3801b2955053439aa70700f9493e23d7cf17b48650cb3fad5",
 		"Polestar_Nav_EK/Nav0_21.lua": "73a6b9fe1cb82749c9d29881c6466e0d37732436949fffb1ce966f93e1d0cc21",
-		"Polestar_Nav_EK/Nav0_22.lua": "d35dfed26ccb0fb8dff9b68d9f058814af9e441fdbb72e9f6ba2ca3f7914f903",
-		"Polestar_Nav_EK/Nav0_23.lua": "f482266f852c20a857ba7b68ea932a3e88a7aa0ed630f228a3f3b0306f7e9d1e",
+		"Polestar_Nav_EK/Nav0_22.lua": "384e280cd8e14f081f9b999d94a74a5f99f3bb8a4862d10ca941286c7915628a",
+		"Polestar_Nav_EK/Nav0_23.lua": "697df38386718d84ffdafb2bc8730b48390eabbe7cb07af69c83ac48eb32195a",
 		"Polestar_Nav_EK/Nav0_24.lua": "a054ebab9e63cb8ef9614d39c23c0d97eec46161910084e6fd75d718b83b1559",
 		"Polestar_Nav_EK/Nav0_25.lua": "1cb20f0050823263bad367ac6ea530419d6cd5f461a4d3b7c6fbc7d4e5c8297d",
 		"Polestar_Nav_EK/Nav0_26.lua": "234a0cd4984da7d3e7fdff9ed702112f821e629b46376225743c51cf0989be92",
@@ -542,7 +542,7 @@
 	},
 	"import": {
 		"command": "node tools/lib/nav/import-regions.js",
-		"manifestSha256": "07d3396d8060502af1b9c39c7955809aebb111553cf3440f40d40d970bec4549",
+		"manifestSha256": "8ed5dd6254819a4739b023656b599d8a16d6da75d5f598c7ec2dc7aa7be95d55",
 		"terminalSha256": {
 			"0": "38288a037e6fb2397f1cd26f36cd9f8bfa74a743508c3408e12db62ff40cff7a",
 			"1": "823b7365bf07629fc79c187decf2921f18e6dd518255b9ad1266d5814e842a75",
@@ -557,7 +557,7 @@
 			"grid/aids.json": "5a9622d56df6ec7d55ff5d861233e1dbe54bb9bd91bb9e46e7502b0ba0d7c7a2",
 			"grid/areas.json": "0ca4375dc9b8c4c756214cf84b5ad7d45061ff8f33fb9c145f18a5e450caef51",
 			"grid/lifts.json": "1c60811ed31ccb9ae36ed86c0b1db37cda2e41e8e74605eb68737b2dac6482ae",
-			"layers/hubs.json": "1c5df0bd0714ad6b74d662ac82efaa6fd8fc366b6357aa72433f018efdd4540f",
+			"layers/hubs.json": "09e671d38ab631d127f88e88bc1b3f218743934d9055d885c3a51ec525c1d796",
 			"layers/roads/index.json": "d4fc608aaa978ede94fd5bca621442f83aedd60687e2455c7b5c7c82580d4cf0",
 			"data/forever/zones.json": "673cff30379593a4a3cf9b6ca218c7884c4a9c5a6c9f44c85aea250dbefc28b7",
 			"data/forever/map-frames.json": "f8878dcac7c4553e9213afe481a781be0b8d1c993d38bc45f193b546207fe0d4",
@@ -567,7 +567,7 @@
 			"data/crossings.json": "b8933295a66c97794cefc5521c979e7c03f429bdbb475320cedd06c5c93ffec2",
 			"joins.json": "42dbe8328b5a853aaed807283431f0717be2520907fdf73d28463406fc6739d9"
 		},
-		"packManifestSha256": "e08c94a2964650312edcfbf6aff0e123817b372f4200275bc9ea43810b53cd62",
+		"packManifestSha256": "18677634eeb111834042c3d465d7a8bbce312262c64a806f9a29b088347160cc",
 		"graft": {
 			"baseManifestSha256": "bcbe88bbe5a93e8d483150433273ca606721c35d84570d8c8525825f2bec3088",
 			"plainManifestSha256": "03b28056dafa3619f6241105d73b2a42a18ff454cd3fa54720b04242572db1db",
@@ -577,7 +577,7 @@
 				"Polestar_Nav_Kalimdor/TerminalGround.lua"
 			]
 		},
-		"derivedManifestSha256": "56d03a5904aca6cf707af346cb5c50607f0ac137fb17f0752307ce193183441a",
-		"rebuiltManifestSha256": "07d3396d8060502af1b9c39c7955809aebb111553cf3440f40d40d970bec4549"
+		"derivedManifestSha256": "49f2dfbc82be24a3886ace787ee8e962c0dc7a4a61cee91dbf7f80d36f8fd108",
+		"rebuiltManifestSha256": "8ed5dd6254819a4739b023656b599d8a16d6da75d5f598c7ec2dc7aa7be95d55"
 	}
 }
