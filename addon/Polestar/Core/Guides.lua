@@ -2356,6 +2356,8 @@ end
 -- (Hand in finished quests), "questLog" (Clean up quest log), "trainer" (the
 -- profession's nearest trainer).
 -- A part's own setting (guideWindow.xpLine, .pace, .stillToDo) still turns it off for every kind (GF.KindHas).
+-- "handin" is a dungeon's hand-in trip's (Dungeons/Handin.lua), not a guide header's: the parts a Lookup guide
+-- has, and the next-run choice on the stop that offers a quest for another run (UI/GuideFrameKindDungeon.lua).
 ---------------------------------------------------------------------------
 
 local GuideKinds = {}
@@ -2375,6 +2377,7 @@ GuideKinds.KINDS = {
 	collectible = { parts = { pace = false } },
 	exploration = { parts = { pace = false } },
 	misc = { parts = { pace = false } },
+	handin = { parts = { pace = false } },
 }
 -- Parts a kind shows only when it says so.
 GuideKinds.OFF_BY_DEFAULT = { skillBar = true }

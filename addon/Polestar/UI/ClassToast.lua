@@ -554,6 +554,8 @@ local placedCovers -- Buttons.Covers() as CT.Place last read it (nil: it read no
 -- The room the card took above or below the edge it sits on, gap included,
 -- in the edge's units, as CT.Place last placed it (0: free or beside it).
 local placedRoom = 0
+-- The frame the card sat on as CT.Place last placed it (nil: free).
+local placedEdge
 local function sameCovers(a, b)
 	if #a ~= #b then return false end
 	for i = 1, #a do
@@ -916,6 +918,12 @@ local function reach(o)
 end
 CT.Reach = reach
 
+-- The frame the card sits on: a skin's own (guideAnchor), else the window.
+local function anchorEdge(w)
+	local ran, own = Theme.SkinHookValue("guideAnchor")
+	return ran and type(own) == "table" and own.GetTop and own or w
+end
+
 -- The room between the card and the window's drawing.
 local GAP = 4
 
@@ -957,7 +965,7 @@ function CT.Place(animate)
 	if place == "free" then
 		local p = ns.Get("toasts.headsup.pos")
 		if type(p) ~= "table" or type(p[1]) ~= "string" then p = CT.FREE_AT end
-		CT.side, placedCovers, placedRoom = "free", nil, 0
+		CT.side, placedCovers, placedRoom, placedEdge = "free", nil, 0, nil
 		f:SetClampedToScreen(true)
 		Anim.Anchor(f, p[1], UIParent, p[1], tonumber(p[2]) or 0, tonumber(p[3]) or 0)
 		dy = 18
@@ -968,8 +976,8 @@ function CT.Place(animate)
 		-- window it is always the window's own foot. Under the skin's cards
 		-- the card lay on the window, behind it, its buttons out of reach
 		-- (#4212: Atlas's stack, the window near the screen's top).
-		local ran, own = Theme.SkinHookValue("guideAnchor")
-		local edge = ran and type(own) == "table" and own.GetTop and own or w
+		local edge = anchorEdge(w)
+		placedEdge = edge
 		-- The gaps in the edge's units; the card's anchors take them in its own (k).
 		local r = reach(edge)
 		local rw = edge == w and r or reach(w)
@@ -1053,6 +1061,16 @@ function CT.Place(animate)
 			Anim.To(f, "alpha", 0, 1, SLIDE, "out")
 		end
 	end
+end
+
+-- The window laid out again (GF.Layout): the skin's edge may have come or
+-- gone with it (Atlas's stack shows with its first card, hides with its
+-- last), where the window's size stayed. The card, still on the old edge,
+-- lay behind the stack's cards, its buttons under While you're here.
+function CT.Refit()
+	if not (f and f:IsShown() and CT.current and placedEdge) then return end
+	local w = window()
+	if w and anchorEdge(w) ~= placedEdge then CT.Place(false) end
 end
 
 -- The height the card takes above or below the window while it shows there,
