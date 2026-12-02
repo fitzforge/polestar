@@ -4634,7 +4634,11 @@ GF.Part(function(GF)
 		end))
 		ns.On("STEP_CHANGED", whenReady(GF.Render))
 		ns.On("STEP_UPDATED", whenReady(GF.Update))
-		ns.On("AUCTION_BUYS_CHANGED", whenReady(GF.Refill))
+		-- Not when every auction list reads as it did (`same`): a step change
+		-- judges them again, and they mostly read the same (a card refill each).
+		ns.On("AUCTION_BUYS_CHANGED", whenReady(function(arrived, same)
+			if not same then GF.Refill(arrived) end
+		end))
 		ns.On("PARTY_PROGRESS", whenReady(GF.Update))
 		-- The finished quests to hand in elsewhere changed off the step (RoutePlan, #3568): the row follows.
 		ns.On("CARRIED_CHANGED", whenReady(GF.Update))
