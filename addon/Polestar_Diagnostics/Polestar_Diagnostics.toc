@@ -1,6 +1,24 @@
 ## Interface: 16001
 ## Title: Polestar Diagnostics
 ## Notes: Records frame times, every addon's CPU and memory, garbage collection and game events through a play session, to find what causes hitches. /psdiag
+## Title-deDE: Polestar: Diagnose
+## Notes-deDE: Zeichnet während einer Spielsitzung Bildzeiten, CPU und Speicher jedes Addons, Garbage Collection und Spielereignisse auf, um die Ursache von Rucklern zu finden. /psdiag
+## Title-esES: Polestar: diagnóstico
+## Notes-esES: Registra durante una sesión de juego los tiempos de fotograma, la CPU y la memoria de cada addon, la recolección de basura y los eventos del juego, para encontrar la causa de los tirones. /psdiag
+## Title-esMX: Polestar: diagnóstico
+## Notes-esMX: Registra durante una sesión de juego los tiempos de fotograma, la CPU y la memoria de cada addon, la recolección de basura y los eventos del juego, para encontrar la causa de los tirones. /psdiag
+## Title-frFR: Polestar : diagnostic
+## Notes-frFR: Enregistre pendant une session de jeu la durée des images, le processeur et la mémoire de chaque addon, le ramasse-miettes et les événements du jeu, pour trouver la cause des saccades. /psdiag
+## Title-koKR: Polestar 진단
+## Notes-koKR: 플레이 세션 동안 프레임 시간, 애드온별 CPU와 메모리, 가비지 컬렉션, 게임 이벤트를 기록해 끊김의 원인을 찾습니다. /psdiag
+## Title-ptBR: Polestar: diagnóstico
+## Notes-ptBR: Grava durante uma sessão de jogo os tempos de quadro, a CPU e a memória de cada addon, a coleta de lixo e os eventos do jogo, para achar a causa dos travamentos. /psdiag
+## Title-ruRU: Polestar: диагностика
+## Notes-ruRU: Записывает за игровую сессию время кадров, процессор и память каждого аддона, сборку мусора и игровые события, чтобы найти причину подтормаживаний. /psdiag
+## Title-zhCN: Polestar 诊断
+## Notes-zhCN: 在一次游戏过程中记录帧时间、每个插件的 CPU 和内存、垃圾回收和游戏事件，用于找出卡顿的原因。/psdiag
+## Title-zhTW: Polestar 診斷
+## Notes-zhTW: 在一次遊戲過程中記錄影格時間、每個插件的 CPU 與記憶體、垃圾回收和遊戲事件，用於找出卡頓的原因。/psdiag
 # Not "## Author: Polestar": Polestar Client takes the folders with that author for its own and removes
 # those its release lacks, and this addon is not in the release.
 ## Author: Polestar maintainers
