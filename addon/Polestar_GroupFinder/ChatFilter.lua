@@ -7,10 +7,10 @@
 --     only for a name we whispered in the last WHISPER_TTL seconds, so a
 --     whisper the player typed still reports normally.
 --   * The routine notices of the hidden PSGroupFinder channel: we joined it,
---     left it, or it changed (YOU_JOINED, YOU_LEFT, YOU_CHANGED). Anything
---     else about it stays in the chat: a wrong password, a ban or a kick, a
---     new owner, a password set (a custom channel belongs to whoever made it
---     first, and that player can lock the finder out for everyone).
+--     left it, or it changed (Channels.ROUTINE). Nothing else about it is
+--     hidden here; as the game may not show a hidden channel's notices at
+--     all, the finder says the others itself (a wrong password, a ban or a
+--     kick, a new owner, a password set: Channels.OnNotice).
 -- With /polestar finder debug on, nothing is hidden.
 
 local _, ns = ...
@@ -49,21 +49,12 @@ local function onSystem(_, _, text)
 	return quiet() and ChatFilter.IsOurNotFound(text)
 end
 
--- The channel's own notices that are only our traffic; every other kind
--- (CHAT_MSG_CHANNEL_NOTICE_USER's owner, ban, kick, password; a refused join)
--- is shown.
-local ROUTINE = { YOU_JOINED = true, YOU_LEFT = true, YOU_CHANGED = true }
-
--- Channel notices name the channel in one of their arguments ("5. PSGroupFinder"
--- or the base name, depending on the client): look at every string.
+-- The channel's own notices that are only our traffic; every other kind is
+-- left alone (and said by Channels.OnNotice).
 local function onChannelNotice(_, event, kind, ...)
 	if not quiet() then return false end
-	if event ~= "CHAT_MSG_CHANNEL_NOTICE" or not ROUTINE[kind] then return false end
-	for i = 1, select("#", ...) do
-		local v = select(i, ...)
-		if type(v) == "string" and v:find(ns.Channels.NAME, 1, true) then return true end
-	end
-	return false
+	if event ~= "CHAT_MSG_CHANNEL_NOTICE" or not ns.Channels.ROUTINE[kind] then return false end
+	return ns.Channels.Names(...)
 end
 
 -- The Mainline client's ChatFrameUtil, else the older global (as Quests/PartyChat.lua).

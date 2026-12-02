@@ -25,7 +25,7 @@
 --
 -- <sid> is a random id for this session: a message carrying ours is our own
 -- echo. <x>, <y> are 0-1000, and empty on the public channel: they go only in
--- a whisper to a player our own search lists, with shareCoords on (off by
+-- a whisper to any player who says they are on a quest of our search, with shareCoords on (off by
 -- default). <level> is read as 1-60, <group size> as 0-5.
 -- <flags>: "g" auto-group on, "A" / "H" the faction. <lang>: the client's
 -- language as one letter (Lang.lua). Quest kinds: g group, n named, k kill,
@@ -42,7 +42,7 @@ Protocol.sid = string.format("%06x", math.random(0, 0xffffff))
 
 local sid = Protocol.sid
 
--- Our position, only in a message whispered to a player our own search lists
+-- Our position, only in a message whispered to a player who says they are on a quest of our search
 -- (`with`), and only with shareCoords on: never on the public channel.
 local function coords(v, with)
 	if not (with and v and ns.Get("shareCoords")) then return "" end

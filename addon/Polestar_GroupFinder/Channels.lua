@@ -60,8 +60,8 @@ end
 
 -- Joins the hidden channel. A custom channel belongs to whoever made it
 -- first, who can set a password on it, ban or kick: then the join fails, and
--- the game's notice says why (ChatFilter.lua leaves those in the chat). A
--- moment later, a line says the finder could not join, so it never fails unseen.
+-- the finder says why (Channels.OnNotice). A moment later, a line says the
+-- finder could not join, so it never fails unseen.
 function Channels.Join()
 	if Channels.ChannelId() then hideChannel() return end
 	local join = JoinTemporaryChannel or JoinChannelByName
@@ -69,10 +69,56 @@ function Channels.Join()
 	ns.After(1, hideChannel)
 	ns.After(3, function()
 		if ns.Get("enabled") and not Channels.ChannelId() then
-			ns.Print(L["The group finder could not join its channel %s. If the game said why above (a password, a ban), the finder can't search until that is lifted."], Channels.NAME)
+			ns.Print(L["The group finder could not join its channel %s. If a line above says why (a password, a ban), the finder can't search until that is lifted."], Channels.NAME)
 		end
 	end)
 end
+
+---------------------------------------------------------------------------
+-- The channel's notices
+---------------------------------------------------------------------------
+
+-- Our own join, leave and change: only our traffic (ChatFilter.lua hides them).
+Channels.ROUTINE = { YOU_JOINED = true, YOU_LEFT = true, YOU_CHANGED = true }
+
+-- True when a notice's arguments name the finder's channel ("5. PSGroupFinder"
+-- or the base name, depending on the client).
+function Channels.Names(...)
+	for i = 1, select("#", ...) do
+		local v = select(i, ...)
+		if type(v) == "string" and v:find(Channels.NAME, 1, true) then return true end
+	end
+	return false
+end
+
+local NOTICE = {
+	WRONG_PASSWORD = L["it has a password: the finder can't join it"],
+	PASSWORD_CHANGED = L["a password was set on it"],
+	BANNED = L["you are banned from it: the finder can't search there"],
+	PLAYER_BANNED = L["a player was banned"],
+	PLAYER_KICKED = L["a player was kicked"],
+	OWNER_CHANGED = L["it has a new owner"],
+}
+local SAID_EVERY = 10 -- seconds: the same notice about the same player is said once
+local said = {}
+
+-- Every other notice about the channel (a password, a ban, a kick, a new
+-- owner): whoever owns a custom channel can lock the finder out for everyone,
+-- and the game may not show it, as no chat window lists the hidden channel.
+-- So the finder says it itself, once per SAID_EVERY seconds for the same one.
+function Channels.OnNotice(event, kind, who, ...)
+	if not ns.Get("enabled") or type(kind) ~= "string" or Channels.ROUTINE[kind] then return end
+	if not Channels.Names(who, ...) then return end
+	local player = event == "CHAT_MSG_CHANNEL_NOTICE_USER" and type(who) == "string" and who ~= "" and who or nil
+	local key, now = kind .. "|" .. (player or ""), ns.Now()
+	if said[key] and now - said[key] < SAID_EVERY then return end
+	said[key] = now
+	local what = NOTICE[kind] or kind:lower():gsub("_", " ")
+	if player then what = what .. " (" .. player .. ")" end
+	ns.Print(L["The group finder's channel %s: %s."], Channels.NAME, what)
+end
+ns.RegisterEvent("CHAT_MSG_CHANNEL_NOTICE", Channels.OnNotice)
+ns.RegisterEvent("CHAT_MSG_CHANNEL_NOTICE_USER", Channels.OnNotice)
 
 function Channels.Leave()
 	if Channels.ChannelId() and LeaveChannelByName then pcall(LeaveChannelByName, Channels.NAME) end

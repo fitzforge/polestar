@@ -89,17 +89,21 @@ Comm.RETRY_EVERY, Comm.SEARCH_FOR = RETRY_EVERY, SEARCH_FOR
 
 -- With the option autoRetry (off by default), the search you started asks
 -- again every RETRY_EVERY seconds while nobody is found, for SEARCH_FOR at
--- most; without it, it asks once. Then, with nobody found, it looks over. It
--- stops asking once someone is found (the search stays, for its updates),
--- at Stop, at a new search, in an instance or with the finder off.
+-- most; without it, it asks once. Then, with nobody found, the search is
+-- over: the session stops, and with it everything a stranger's message could
+-- make this client do for it (auto-group's answer, an expected invitation, a
+-- followed G). Once someone is found it stops asking but the search stays,
+-- for its updates, until its quests are done or Stop, in an instance or with
+-- the finder off.
 function Comm.Retry(id)
 	ns.After(RETRY_EVERY, function()
 		if id ~= run or not ns.Session.Active() or not ns.Get("enabled") then return end
 		if #ns.Matcher.List() > 0 then return end
-		-- Asked out: no more asking. The search itself stays (its updates
-		-- reach whoever listed you) until its quests are done or Stop.
+		-- Asked out with nobody found: the search ends.
 		if ns.Now() - (searchStart or 0) >= askFor() then
 			if ns.Get("autoRetry") then ns.Debug(L["No one found in 5 minutes: no more asking. Press Find a group to try again."]) end
+			Comm.Stop()
+			ns.Session.Stop("asked")
 			ns.Fire("SEARCH_RETRY")
 			return
 		end
@@ -205,7 +209,7 @@ local function onSearchOrReply(sender, m, chatType)
 		pruneReplies(ns.Now())
 		lastReply[sender] = ns.Now()
 		if wantsGroup then ns.Group.Expect(sender) end
-		-- Our position only to a player our own search lists.
+		-- Our position only to a player who says they are on a quest of our search (anyone can claim one).
 		answerLater(Protocol.Reply(answer, searching and Matcher.Get(sender) ~= nil), sender)
 	end
 end

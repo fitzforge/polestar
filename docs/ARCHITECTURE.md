@@ -7570,7 +7570,9 @@ or only ever runs on a click or a key.
   nothing listened to or sent.
 - **Finding.** A search (`S`) leaves only on Find a group (a click or the key,
   then every 10 s while nobody is found for 5 minutes with
-  `groupFinder.autoRetry`, off by default): the quests of the live step first,
+  `groupFinder.autoRetry`, off by default; asked out with nobody found, the
+  search ends, and with it auto-group's answers and expected invitations):
+  the quests of the live step first,
   then the log's worth a group (kill, named, loot, group), each with its
   objective counts, the map, level, class, group size, flags (auto-group,
   faction) and the client's language; never the position. It goes over the
@@ -7579,8 +7581,9 @@ or only ever runs on a click or a key.
   can join it and read the searches said there (name, level, class, zone,
   quests). Answers (`R`) and the search's updates (a quest done, the search
   over) are whispered; the position (`shareCoords`, off by default) goes
-  only in those whispers, and only to players our own search lists. The
-  messages are below; the prefix is `PSGF`. **This
+  only in those whispers, to any player who says they are on a quest of our
+  search (anyone can claim one). The messages are below; the prefix is
+  `PSGF`. **This
   is the one place Polestar sends CHANNEL addon messages** (Party.lua's rule
   above keeps to the group, the guild and whispers): strangers can't be
   reached otherwise, and the channel exists only while the player has the
@@ -7590,11 +7593,12 @@ or only ever runs on a click or a key.
   auto-group on.
 - **The channel can be taken.** A custom channel belongs to whoever made it
   first, who can set a password, ban or kick: one player can lock the finder
-  out for everyone on the realm. The finder can't prevent it; it shows it:
-  the channel's notices other than our own join, leave and change (a wrong
-  password, a ban, a kick, a new owner, a password set) stay in the chat
-  (`ChatFilter.lua`), and a failed join prints a line 3 s after it
-  (`Channels.Join`).
+  out for everyone on the realm. The finder can't prevent it; it says it:
+  `ChatFilter.lua` hides only our own join, leave and change, and as the game
+  may not show notices for a channel no chat window lists, the finder prints
+  every other one itself (a wrong password, a ban, a kick, a new owner, a
+  password set: `Channels.OnNotice`), and a failed join prints a line 3 s
+  after it (`Channels.Join`).
 - **The list** (`Matcher.lua`): players who share a quest, best first (more
   quests in common, the live step's, nearer, not grouped, fresh), filtered by
   the languages searched (`langs.<letter>`, `acceptAll`; the door offers the
@@ -7644,7 +7648,7 @@ client throttles is tried again, three times at most). Chat lines a player can r
 | `S` search | the header with no position; `<list>`: quest ids, each with its kind (`g` group, `n` named, `k` kill, `l` loot) and objective counts (`@have/need;...`, numbers only, 4 at most) | the channel | Find a group, its key, a goal row's button or a quest menu's row: a click. Again every 10 s while nobody is found, 5 minutes at most, only with Keep searching (`autoRetry`, off). Never more than once per 10 s from a click. |
 | `S` update | the same, with the quests left; the whispered copies carry the position with `shareCoords` | the channel, and whispered to at most 8 players found | an objective of the search is done, while that search runs |
 | `X` over | `X\|<sid>` | as an update | the search ends: its quests done, the group full, or Stop |
-| `R` answer | the header (the position only to a player our own search lists, with `shareCoords`); `<list>`: the quests both players have, with counts | whisper to the searcher | someone else's search, only with Let others find me (`autoReply`, off), or, while our search runs and theirs names one of its quests, when both players turned Auto group on. Once per player per 20 s, after 0.5-2.5 s at random; never to a whispered search. |
+| `R` answer | the header (the position only to a player who says they are on a quest of our search, with `shareCoords`); `<list>`: the quests both players have, with counts | whisper to the searcher | someone else's search, only with Let others find me (`autoReply`, off), or, while our search runs and theirs names one of its quests, when both players turned Auto group on. Once per player per 20 s, after 0.5-2.5 s at random; never to a whispered search. |
 | `G` group request | `G\|<sid>\|<quest ids>` | whisper | Auto group (`autoGroup`, off) on both sides, while our search runs, when the other player is the one to invite (they are in a group, or both are solo and theirs is the lower session id). Once per player per 90 s. |
 | `T` probe | `T\|<sid>\|<nonce>` | the channel | the channel test (`/polestar finder test`) only; nobody answers it |
 

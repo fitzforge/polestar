@@ -469,6 +469,52 @@ emit(sent("WHISPER"))
 	assert.equal(whispers, 0, 'no whisper');
 });
 
+test('a search that asked out with nobody found is over: a forged search with the auto-group flag then gets no whisper and no accept', () => {
+	const [during, after, whispers, accepted] = run(`
+local accepted = 0
+AcceptGroup = function() accepted = accepted + 1 end
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoGroup", true)
+stub.advance(8)
+GF.Search()
+emit(GF.Private.Session.Active())
+stub.advance(11)
+emit(GF.Private.Session.Active())
+local before = sent("WHISPER")
+heard("Ana", "gA")
+stub.fire("PARTY_INVITE_REQUEST", "Ana-TestRealm")
+stub.advance(3)
+emit(sent("WHISPER") - before)
+emit(accepted)
+`);
+	assert.equal(during, true);
+	assert.equal(after, false, 'asked out with nobody found: the search ends');
+	assert.equal(whispers, 0, 'no whisper');
+	assert.equal(accepted, 0, 'no accept');
+});
+
+test('the channel\'s notices other than our own join and leave are said in the chat by the finder, once each', () => {
+	const lines = run(`
+Polestar.Set("groupFinder.enabled", true)
+stub.advance(8)
+local printed = {}
+local P = Polestar.Print
+Polestar.Print = function(fmt, ...) printed[#printed + 1] = select("#", ...) > 0 and fmt:format(...) or fmt end
+stub.fire("CHAT_MSG_CHANNEL_NOTICE", "YOU_JOINED", "", "", "5. PSGroupFinder")
+stub.fire("CHAT_MSG_CHANNEL_NOTICE", "WRONG_PASSWORD", "", "", "5. PSGroupFinder")
+stub.fire("CHAT_MSG_CHANNEL_NOTICE_USER", "PLAYER_BANNED", "Mallory", "", "5. PSGroupFinder")
+stub.fire("CHAT_MSG_CHANNEL_NOTICE_USER", "PLAYER_BANNED", "Mallory", "", "5. PSGroupFinder")
+stub.fire("CHAT_MSG_CHANNEL_NOTICE_USER", "OWNER_CHANGED", "Mallory", "", "5. PSGroupFinder")
+stub.fire("CHAT_MSG_CHANNEL_NOTICE_USER", "OWNER_CHANGED", "Mallory", "", "4. Trade")
+Polestar.Print = P
+emit(printed)
+`)[0];
+	assert.equal(lines.length, 3, JSON.stringify(lines));
+	assert.match(lines[0], /PSGroupFinder: it has a password/);
+	assert.match(lines[1], /a player was banned \(Mallory\)/);
+	assert.match(lines[2], /a new owner \(Mallory\)/);
+});
+
 test('a group request is followed only from the player listed, under their session id, for a quest of the search', () => {
 	const [wrongSid, otherQuest, right] = run(`
 Polestar.Set("groupFinder.enabled", true)

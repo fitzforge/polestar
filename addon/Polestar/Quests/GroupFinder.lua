@@ -40,7 +40,7 @@ ns.RegisterDefaults("groupFinder", {
 	autoReply = false,      -- answer other players' searches for quests you have, without a click
 	autoGroup = false,      -- invite / accept a player who shares a quest, after a search, both sides on
 	autoRetry = false,      -- ask the search again every 10 s while nobody is found, 5 minutes at most
-	shareCoords = false,    -- your map position, whispered only to the players your own search lists (never on the channel)
+	shareCoords = false,    -- your map position, whispered only to players who say they are on a quest of your search (never on the channel)
 	openNear = false,       -- open the panel near the live step's objective, once per step
 	-- The players listed, by their game's language: those ticked (one letter each, as the finder's messages
 	-- carry it: GroupFinder.LANGUAGES; your own by default), or every language.
