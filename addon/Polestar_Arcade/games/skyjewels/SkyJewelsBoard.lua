@@ -7,6 +7,7 @@ local SIZE, COUNT = 7, 49
 local STEPS = { 1, SIZE }
 local SWEEP_ROW, SWEEP_COL, BURST = 1, 2, 3
 local RNG_LIMIT = 2147483647
+local SAVE_VERSION = 2
 local levels = {
 	{ moves = 12, goal = 360, colors = 5 },
 	{ moves = 12, goal = 460, colors = 5 },
@@ -19,6 +20,10 @@ local levels = {
 }
 
 for _, rules in ipairs(ns.SkyJewelsLevels or {}) do levels[#levels + 1] = rules end
+for _, rules in ipairs(levels) do
+	rules.baseMoves = rules.moves
+	rules.moves = math.floor(rules.moves * 1.2 + 0.5)
+end
 
 local Board = { size = SIZE, count = COUNT, levels = levels, row = SWEEP_ROW, column = SWEEP_COL, burst = BURST }
 ns.SkyJewelsBoard = Board
@@ -140,7 +145,7 @@ end
 
 function Board.Start(level)
 	local rules = levels[level]
-	local state = { version = 1, level = level, moves = rules.moves, score = 0, collected = 0, rng = rules.seed }
+	local state = { version = SAVE_VERSION, level = level, moves = rules.moves, score = 0, collected = 0, rng = rules.seed }
 	if rules.bonuses then state.bonuses = 0 end
 	state.tiles = fill(state, rules.colors)
 	return state
@@ -151,9 +156,11 @@ local function integer(value, min, max)
 end
 
 function Board.Valid(state)
-	if type(state) ~= "table" or state.version ~= 1 or not integer(state.level, 1, #levels) then return false end
+	if type(state) ~= "table" or not integer(state.level, 1, #levels) then return false end
+	if state.version ~= 1 and state.version ~= SAVE_VERSION then return false end
 	local rules = levels[state.level]
-	if not integer(state.moves, 0, rules.moves) or not integer(state.score, 0, math.huge)
+	local moveLimit = state.version == 1 and rules.baseMoves or rules.moves
+	if not integer(state.moves, 0, moveLimit) or not integer(state.score, 0, math.huge)
 		or not integer(state.collected, 0, rules.count or 0) or type(state.tiles) ~= "table" then return false end
 	if rules.seed and not integer(state.rng, 1, RNG_LIMIT - 1) then return false end
 	if rules.bonuses and not integer(state.bonuses, 0, rules.bonuses) then return false end
@@ -163,6 +170,16 @@ function Board.Valid(state)
 	end
 	local matched = scan(state.tiles)
 	return not next(matched) and playable(state.tiles)
+end
+
+function Board.Restore(state)
+	if not Board.Valid(state) then return false end
+	if state.version == 1 then
+		local rules = levels[state.level]
+		state.moves = state.moves + rules.moves - (rules.baseMoves or rules.moves)
+		state.version = SAVE_VERSION
+	end
+	return true
 end
 
 function Board.Won(state)
