@@ -193,7 +193,7 @@ fn failed_the_arrow_leads_back_to_her_with_the_respawn_note_until_taken_again() 
 		r[3] = arrow()
 		emit(r)"#,
 	);
-	const NOTE: &str = "Escort: if the NPC is not there, wait for it to respawn";
+	const NOTE: &str = "If Lakota Windsong isn't there, wait for the respawn";
 	for v in &out.as_array().unwrap()[..2] {
 		assert_eq!(v["wp"]["at"], "1:1", "the giver: {v}");
 		assert_eq!(v["wp"]["warning"], NOTE, "{v}");

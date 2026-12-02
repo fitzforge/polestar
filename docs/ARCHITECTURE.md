@@ -2919,8 +2919,10 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   Abandoning it (`Own.wasFailed`) sends the route back to the giver without
   asking, whatever `behavior.lostQuests` says, with the chat line. An
   escort's giver (its accept with `escort`) is led to with the waypoint's
-  `warning`, "Escort: if the NPC is not there, wait for it to respawn", from
-  the failure until the quest is taken again (`Own.escortFailed`).
+  `warning`, "If Lakota Windsong isn't there, wait for the respawn" (its NPC by
+  name, `Own.respawnNote`), from the failure until the quest is taken again
+  (`Own.escortFailed`). The arrow wraps a target's warning at its own width
+  with two more lines for it.
 - **An escort under way** (#5009, `Own.escortAim`): while the live step's
   current goal is an escort's work (compiled `escort`, not the accept) and
   its quest is in the log, the waypoint's label is "Escort <NPC>" (the NPC of

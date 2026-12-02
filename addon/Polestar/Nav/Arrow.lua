@@ -981,6 +981,17 @@ local function roamLines()
 	roam.what = what
 	return Arrow.RoamLines(roam)
 end
+-- The label's lines and width: the look's (nav.arrowLabelLines, nav.arrowLabelWidth); while the target carries a
+-- warning under its label (an escort's respawn note, a dungeon's way in through the other faction's land) it wraps at
+-- the arrow's own width with two lines more, so the note stays over the arrow and a long name or another language
+-- wraps instead of being cut off.
+local function labelLines()
+	local t = Nav.GetTarget()
+	local warned = t and t.warning
+	labelText:SetWidth(warned and min(look.labelWidth, WIDTH) or look.labelWidth)
+	labelText:SetMaxLines(max(1, look.lines) + (warned and 2 or 0))
+end
+
 -- The roam lines wrap at the arrow's own width (the distance's and the ETA's lines are one line otherwise), so the
 -- longer text stays over the arrow's place rather than spreading across the screen; the first in the label's face a
 -- step up, not the distance's large figures. Off: the look's own faces again (dialText).
@@ -997,6 +1008,7 @@ local function roamWidth(on)
 		hudFont(distText, "body", "semibold", textSize(14, look.labelSize), look)
 	else
 		dialText(D, look)
+		labelLines()
 	end
 end
 
@@ -1238,6 +1250,7 @@ end
 local function applyLook()
 	readLook(look)
 	dialText(D, look)
+	labelLines()
 	dialLayout(D, look, mode ~= "travel" or look.distance, ownLines(mode))
 	grabArea(grabOnDial)
 	etaColor()
@@ -1663,6 +1676,7 @@ function Arrow:OnTheme()
 	applyStyle(Arrow.StyleFor(ns.Get("nav.arrowStyle")))
 	readLook(look)
 	dialText(D, look)
+	labelLines()
 	etaColor()
 	Nav.SetHudFont(timerText, "small", skinStyle() and 11 or 12)
 	-- Its colours are the theme's: set it afresh.
@@ -1680,6 +1694,7 @@ function Arrow:OnTheme()
 end
 
 function Arrow:OnTarget(target)
+	labelLines()
 	labelText:SetText(withTargetWarning(ownLabel(target)))
 	-- No escort to look for any more: the NPC's nameplates are not noted (Nav/Escort.lua).
 	if not (target and target.escort) and Nav.escort then Nav.escort.Stop() end

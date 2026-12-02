@@ -8257,8 +8257,16 @@ local function waypointOf(g, goal, at, s, held)
 		spots = many and goal.spots or nil, spot = many and Spots.index(goal) or nil, exact = many and exact or nil,
 		areaCand = ac, place = ac and Own.areaPlace(ac) or nil,
 		-- An escort's giver after the escort failed (Own.escortFailed, #5009): the NPC walked off and may not be back yet.
-		warning = goal.t == "accept" and goal.escort and Own.escortFailed[goal.quest] and L["Escort: if the NPC is not there, wait for it to respawn"] or nil,
+		warning = goal.t == "accept" and goal.escort and Own.escortFailed[goal.quest] and Own.respawnNote(goal) or nil,
 	}
+end
+
+-- The arrow's note at an escort's giver after the escort failed: "If Lakota Windsong isn't there, wait for the
+-- respawn" (the accept's NPC by name), else the window's escort line in plain words.
+function Own.respawnNote(goal)
+	local name = goal.npc and ns.Names.Npc(goal.npc) or goal.npcName
+	if not name then return L["Escort: if the NPC is not there, wait for it to respawn"] end
+	return L["If %s isn't there, wait for the respawn"]:format(name)
 end
 
 -- A gathering area's place as a journey's last walk names it ("Walk to Red Cloud Mesa"): its subzone, open ground's
