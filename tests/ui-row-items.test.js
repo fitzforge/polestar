@@ -61,11 +61,28 @@ test('Use and collect rows wear their item\'s icon and tooltip; one not in the b
 		q.mouseClick(use.ItemHit)
 		local after = callCount("AimGoal")
 		q.mouseClick(collect.ItemHit)
-		emit({ use = { icon = use.Icon:GetTexture(), grey = use.Icon.desaturated, hit = use.ItemHit:IsShown() },
+		local plain = function(s) return (s or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "") end
+		local missing = { icon = use.Icon:GetTexture(), grey = use.Icon.desaturated, alpha = use.Icon:GetAlpha(), hit = use.ItemHit:IsShown(),
+			sub = use.Sub:IsShown() and plain(use.Sub:GetText()) or false }
+		local collectSub = collect.Sub:GetText() or ""
+		-- The item arrives: the icon lights up and the line goes.
+		q.have[900] = 1
+		stub.fire("BAG_UPDATE_DELAYED")
+		use = rowFor("Toxin Extractor")
+		local arrived = { grey = use.Icon.desaturated, alpha = use.Icon:GetAlpha(), sub = use.Sub:IsShown() and plain(use.Sub:GetText()) or false }
+		emit({ use = missing, arrived = arrived, collectSays = collectSub:find("Not in your bags", 1, true) ~= nil,
 			collect = { icon = collect.Icon:GetTexture(), grey = collect.Icon.desaturated },
 			kill = rowFor("Kobold Vermin").Icon:GetTexture(), tip = tip, buttons = #shown(), ran = #q.ran,
 			useClickAims = after - aimed, collectClickAims = callCount("AimGoal") - after })`);
-	assert.deepEqual(out.use, { icon: 'item900', grey: true, hit: true });
+	assert.equal(out.use.icon, 'item900');
+	assert.equal(out.use.grey, true);
+	assert.ok(Math.abs(out.use.alpha - 0.45) < 0.001, 'greyed and faint');
+	assert.equal(out.use.hit, true);
+	assert.match(out.use.sub, /^Not in your bags/, 'the Use row says it under its line');
+	assert.equal(out.arrived.grey, false);
+	assert.equal(out.arrived.alpha, 1);
+	assert.ok(!out.arrived.sub || !/Not in your bags/.test(out.arrived.sub), 'the line goes with the item in the bags');
+	assert.equal(out.collectSays, false, 'a collect row does not: collecting it is the goal');
 	assert.deepEqual(out.collect, { icon: 'item750', grey: true });
 	assert.match(out.kill, /icon-kill$/, 'a kill keeps its verb glyph');
 	assert.match(out.tip, /Not in your bags/);

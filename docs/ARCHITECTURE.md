@@ -8032,9 +8032,11 @@ A goal row that names an item (#4991) wears the item's own icon in place of
 its verb's glyph (`GF.GoalIcon` asks `RowItems.Art`), in every guide: a Use
 row the item it uses, a collect row the item it collects (the collect
 standing for an item-started quest, `starterOf`, included), and the accept
-of a quest an item starts (`starter`) that item. The icon is desaturated
-while `Compat.GetItemCount` finds none in the bags (repainted on
-`BAG_UPDATE_DELAYED` too). `RowItems.Dress(row, goal, live)` puts a plain
+of a quest an item starts (`starter`) that item. The icon is desaturated and
+at 45% alpha while `Compat.GetItemCount` finds none in the bags, and an open
+Use row says "Not in your bags" first on its line under it
+(`RowItems.Missing`); a bag change that brings or takes a Use row's item
+repaints the card (`BAG_UPDATE_DELAYED`). `RowItems.Dress(row, goal, live)` puts a plain
 hit area (`row.ItemHit`, a child of the row) over `row.Icon`: hovering it
 shows the game's item tooltip (`W.ItemTip`) with "Not in your bags", "Click
 to use it." or the Shift-click line; a modified click is the bags' own

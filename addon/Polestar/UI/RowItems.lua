@@ -354,12 +354,26 @@ local function newHit(row)
 	return hit
 end
 
+-- An item not in the bags: its icon all grey and faint. The row's repaint has just set the icon's colour (its alpha
+-- with it), so lighting it again only undoes a grey this file put there.
+local MISSING_ALPHA = 0.45
+local function grey(icon, missing)
+	icon:SetDesaturated(missing)
+	if missing then
+		icon:SetAlpha(MISSING_ALPHA)
+	elseif icon.psGreyed then
+		icon:SetAlpha(1)
+	end
+	icon.psGreyed = missing or nil
+end
+
 function RowItems.Dress(row, goal, live)
 	local item, use = RowItems.Of(goal)
 	local hit = rawget(row, "ItemHit")
 	if live then RowItems.rows[row] = true end
 	if not item then
 		row.Icon:SetDesaturated(false)
+		row.Icon.psGreyed = nil
 		if hit then
 			hit.psItem, hit.psUse, hit.psHave = nil, nil, nil
 			hit:Hide()
@@ -369,21 +383,37 @@ function RowItems.Dress(row, goal, live)
 	hit = hit or newHit(row)
 	local have = count(item) > 0
 	hit.psItem, hit.psUse, hit.psHave, hit.psLive = item, use, have, live and true or nil
-	row.Icon:SetDesaturated(not have)
+	grey(row.Icon, not have)
 	hit:Show()
 	-- In a fight a button over this icon that no longer names the item is blocked at once.
 	if fighting and watcher and watcher:IsShown() then check() end
 end
 
--- A bag change greys or lights the icons in sight.
+-- The line a Use row says while its item is not in the bags ("Not in your bags"), or nil. Not on a goal still
+-- waiting for one before it (`pending`: the turn-in that hands the item over comes first).
+function RowItems.Missing(goal)
+	local item, use = RowItems.Of(goal)
+	if not (use and goal.t == "use") or goal.status == "pending" or count(item) > 0 then return nil end
+	return L["Not in your bags"]
+end
+
+-- A bag change greys or lights the icons in sight; a Use row whose item came or went is painted again (its "Not in
+-- your bags" line).
 ns.RegisterEvent("BAG_UPDATE_DELAYED", function()
+	local flipped = false
 	for row in pairs(RowItems.rows) do
 		local hit = rawget(row, "ItemHit")
 		if hit and hit.psItem and hit:IsVisible() then
-			hit.psHave = count(hit.psItem) > 0
-			row.Icon:SetDesaturated(not hit.psHave)
+			local have = count(hit.psItem) > 0
+			if have ~= hit.psHave then
+				hit.psHave = have
+				grey(row.Icon, not have)
+				if hit.psUse then flipped = true end
+			end
 		end
 	end
+	local GF = UI.GuideFrame
+	if flipped and GF and GF.Update then GF.Update() end
 end)
 
 -- Hiding Polestar out of combat takes the buttons with the window.

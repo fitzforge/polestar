@@ -1177,6 +1177,12 @@ GF.Part(function(GF)
 		end
 		-- An unavailable quest's reason names its giver already.
 		if who and not goal.unavailable then sub = sub and (who .. "  \194\183  " .. sub) or who end
+		-- A Use row whose item is not in the bags says so first (UI/RowItems.lua): its greyed icon does nothing.
+		local missing = UI.RowItems and UI.RowItems.Missing(goal)
+		if missing then
+			missing = "|c" .. Theme.Hex("warning") .. missing .. "|r"
+			sub = sub and (missing .. "\n" .. sub) or missing
+		end
 		UI.SetCounted(r.Sub, sub or "")
 		r.Sub:SetShown(sub ~= nil)
 		-- An unavailable quest's reason, or an accept's notice, is the point of the line: keep it readable.
