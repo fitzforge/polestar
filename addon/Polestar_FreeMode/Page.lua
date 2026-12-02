@@ -168,6 +168,7 @@ local function questTip(r)
 		if where then lines[#lines + 1] = { where, Theme.TipColor("place") } end
 		local why = e.whyAll or e.why
 		if why then lines[#lines + 1] = { why, Theme.TipColor("textDim") } end
+		if e.rewardTip then lines[#lines + 1] = { e.rewardTip, Theme.TipColor("textDim") } end
 		for _, l in ipairs(e.lines or {}) do
 			if type(l.text) == "string" and l.text ~= "" then
 				lines[#lines + 1] = { l.text, Theme.TipColor(l.finished and "success" or "text") }
@@ -458,7 +459,8 @@ local function paintRow(r, e, width)
 	if zoned then right = right - ZONE_W - 12 end
 	r.XP:ClearAllPoints()
 	r.XP:SetPoint("TOPRIGHT", r, "TOPLEFT", right, -10 - dy)
-	r.XP:SetText(e.xp and format(L["%s XP"], ns.Thousands(e.xp)) or "")
+	-- At the level cap a quest pays no XP: the reward that weighs most in its place (Free.Reward), same width.
+	r.XP:SetText((e.xp and format(L["%s XP"], ns.Thousands(e.xp))) or e.reward or "")
 	right = right - XP_W - 8
 	r.Walk:ClearAllPoints()
 	r.Walk:SetPoint("TOPRIGHT", r, "TOPLEFT", right, -10 - dy)
@@ -537,11 +539,12 @@ local function entries(list, byQuest, on, info, visible)
 		local done, total, lines = progressOf(row.quest)
 		-- A group's quest says so first ("Dungeon: Blackrock Spire", "Needs a group").
 		local w = why[i]
+		local reward, rewardTip = Free.Reward(row)
 		if row.tag then w = w and (row.tag .. " \194\183 " .. w) or row.tag end
 		out[i] = {
 			n = i, quest = row.quest, title = row.title, level = row.qlvl or q.level, plevel = plevel,
 			why = w, whyAll = Free.Reasons(list, i), ready = row.ready, done = done, total = total, lines = lines,
-			travel = row.travel, xp = row.xp, zone = q.zoneName, pinned = pin == row.quest,
+			travel = row.travel, xp = row.xp, reward = reward, rewardTip = rewardTip, zone = q.zoneName, pinned = pin == row.quest,
 			current = on and i == 1 and not info.hint or false, ender = row.ender, enderName = row.enderName,
 			placeZone = row.ready and row.place and row.place.map and ns.Compat.MapName(row.place.map) or nil,
 		}
@@ -566,6 +569,10 @@ local function layOrder(x, y, pick)
 	parts.PickLabel:SetPoint("LEFT", body, "TOPLEFT", x, -(y + SEG_H / 2))
 	parts.PickLabel:Show()
 	local sx = x + math.ceil(W.TextWidth(parts.PickLabel)) + 14
+	-- The third order is the best rewards at the level cap (the door's Free.PickLabel).
+	W.SetButtonText(parts.XP, Free.PickLabel("xp"))
+	parts.XP.psTip, parts.XP.psTipLines = Free.PickLabel("xp"), { Free.PickRule("xp") }
+	parts.Balanced.psTipLines = { Free.PickRule("balanced") }
 	for _, b in ipairs({ parts.Balanced, parts.Near, parts.XP }) do
 		paintSegment(b, b.psKey == pick)
 		at(b, sx, y)
@@ -630,7 +637,8 @@ local function layRoute(list, first, last, x, y, width)
 			y = y + ROW_H
 			local s = list[k]
 			shown[#shown + 1] = { n = s.n, quest = s.quest, title = s.title, why = s.why, current = s.current, pinned = s.pinned, ready = s.ready,
-				progress = s.ready and "ready" or (s.total and format("%d/%d", s.done, s.total)) or nil, travel = s.travel, xp = s.xp, zone = s.zone }
+				progress = s.ready and "ready" or (s.total and format("%d/%d", s.done, s.total)) or nil, travel = s.travel, xp = s.xp, reward = s.reward,
+				rewardTip = s.rewardTip, zone = s.zone }
 		end
 		i = j + 1
 	end

@@ -660,7 +660,8 @@ end
 open.onClick()
 stub.advance(1)
 local choices = {}
-for _, ch in ipairs(c.choices) do choices[#choices + 1] = ch.value end
+-- The order's choices follow the level (its third is Best rewards first at the cap): a function.
+for _, ch in ipairs(type(c.choices) == "function" and c.choices() or c.choices) do choices[#choices + 1] = ch.value end
 emit({ page = c.page.key, tab = c.tab, hints = rows["free.hints"] ~= nil, details = rows["free.details"] ~= nil, button = open.button,
 	section = Polestar.UI.Picker.Section(), shown = PolestarPicker:IsShown(), freePage = F.Page and F.Page.Current() or false, on = F.IsOn(),
 	choices = choices, default = Polestar.GetDefault("free.pick") })
