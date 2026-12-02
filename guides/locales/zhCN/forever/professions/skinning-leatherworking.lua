@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn Leatherworking
 	-- {skill:165} Leatherworking
 	["Learn {skill:165}"] = "学习{skill:165}",
-	["No character level needed."] = "",
+	["No character level needed."] = "无角色等级要求。",
 
 	-- Step 2: Learn Skinning
 	-- {skill:393} Skinning
@@ -34,7 +34,7 @@ return {
 	-- Step 6: Skin beasts of level 1-10 until Skinning 50
 	-- {skill:393} Skinning
 	["Skin beasts of level 1-10 until {skill:393} 50"] = "给 1-10 级野兽剥皮 至 {skill:393} 50",
-	["Part of what the next crafts need; the rest after."] = "",
+	["Part of what the next crafts need; the rest after."] = "先采一部分后续制作所需的材料，剩下的稍后再采。",
 
 	-- Step 7: Skin beasts of level 1-15 until Skinning 75
 	-- {skill:393} Skinning
@@ -85,7 +85,7 @@ return {
 	-- Step 17: Buy 84 Coarse Thread
 	-- {item:2320} Coarse Thread
 	["Buy 84 {item:2320}"] = "购买{item:2320} ×84",
-	["For the crafts to 150."] = "",
+	["For the crafts to 150."] = "用于把炼金术练到 150 点。",
 
 	-- Step 18: Buy 95 Salt
 	["Buy 95 Salt"] = "购买 95 份盐",
@@ -136,7 +136,7 @@ return {
 	-- Step 28: Craft 10 Embossed Leather Pants until 80
 	-- {spell:3759} Embossed Leather Pants
 	["Craft 10 {spell:3759} until 80"] = "制作{spell:3759} ×10 至 80",
-	["No points past 75 until Journeyman is trained."] = "",
+	["No points past 75 until Journeyman is trained."] = "学会中级炼金术后，技能才能超过 75 点。",
 
 	-- Step 29: Get 20 Medium Hides
 	-- plural, as words: Medium Hides = {item:4232} Medium Hide
@@ -222,7 +222,7 @@ return {
 	["For 25 Cured Heavy Hides."] = "用于制作 25 张熟化重毛皮。",
 
 	-- Step 46: Learn Cured Heavy Hide
-	["Taught at 125, earlier in the guide."] = "",
+	["Taught at 125, earlier in the guide."] = "指南前面已安排在 125 时学习。",
 
 	-- Step 47: Craft 25 Cured Heavy Hides · keep them for the shoulders and gloves
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
@@ -351,7 +351,7 @@ return {
 	-- Step 74: Buy 85 Rune Thread
 	-- {item:14341} Rune Thread
 	["Buy 85 {item:14341}"] = "购买{item:14341} ×85",
-	["For the crafts to 300."] = "",
+	["For the crafts to 300."] = "用于把炼金术练到 300 点。",
 
 	-- Step 75: Skin beasts of level 41-50 until Skinning 275
 	-- {skill:393} Skinning
@@ -379,18 +379,18 @@ return {
 	["No points past 225 until Artisan is trained."] = "学会专家级制皮后，技能才能超过 225 点。",
 
 	-- Step 81: Choose your specialisation
-	["Choose your specialisation"] = "",
+	["Choose your specialisation"] = "选择专精",
 	["Mail for hunters and shamans"] = "猎人和萨满的锁甲",
 	["Fire and nature resistance"] = "火焰和自然抗性",
 	-- {item:8345} Wolfshead Helm
 	["Druid leather, {item:8345}"] = "德鲁伊皮甲，包括{item:8345}",
-	["Not now"] = "",
+	["Not now"] = "暂不选择",
 	-- {skill:165} Leatherworking
 	["Final once you finish its quest. Unlearning {skill:165} resets it."] = "完成其任务后即为最终选择。遗忘{skill:165}可将其重置。",
 
 	-- Step 82: Reach level 40
-	["Reach level 40"] = "",
-	["The quests ask for level 40."] = "",
+	["Reach level 40"] = "角色达到 40 级",
+	["The quests ask for level 40."] = "这些任务要求角色达到 40 级。",
 
 	-- Step 83: Accept Dragonscale Leatherworking
 	-- {quest:5141} Dragonscale Leatherworking
@@ -789,7 +789,7 @@ return {
 	-- Step 222: Buy Pattern: Wicked Leather Gauntlets · Leonard Porter
 	-- {item:15725} Pattern: Wicked Leather Gauntlets · {npc:12942} Leonard Porter
 	["Buy {item:15725} · {npc:12942}"] = "购买{item:15725} · {npc:12942}",
-	["It binds when picked up."] = "",
+	["It binds when picked up."] = "拾取后绑定。",
 
 	-- Step 223: Buy Pattern: Wicked Leather Gauntlets · Werg Thickblade
 	-- {item:15725} Pattern: Wicked Leather Gauntlets · {npc:12943} Werg Thickblade

@@ -10,7 +10,7 @@ return {
 	-- {skill:393} Skinning
 	["Learn {skill:393}"] = "学习{skill:393}",
 	-- {zone:2521} Zephras Isle
-	["No level needed; a {zone:2521} book teaches it too."] = "",
+	["No level needed; a {zone:2521} book teaches it too."] = "无角色等级要求。也可用{zone:2521}的书学习。",
 
 	-- Step 2: Buy a Skinning Knife
 	-- {item:7005} Skinning Knife
@@ -24,7 +24,7 @@ return {
 	-- Step 4: Train Journeyman Skinning
 	-- {skill:393} Skinning
 	["Train Journeyman {skill:393}"] = "学习中级{skill:393}",
-	["Needs skill 50; starting-area trainers stop at 75."] = "",
+	["Needs skill 50; starting-area trainers stop at 75."] = "需要技能达到 50。新手区的训练师只教到 75。",
 
 	-- Step 5: Skin beasts of level 1-15 until 75
 	["Skin beasts of level 1-15 until 75"] = "给 1-15 级野兽剥皮 至 75",
@@ -39,7 +39,7 @@ return {
 	-- Step 8: Train Expert Skinning
 	-- {skill:393} Skinning
 	["Train Expert {skill:393}"] = "学习高级{skill:393}",
-	["Needs skill 125; no points past 150 without it."] = "",
+	["Needs skill 125; no points past 150 without it."] = "需要技能达到 125。学会后技能才能超过 150。",
 
 	-- Step 9: Skin beasts of level 13-25 until 150
 	["Skin beasts of level 13-25 until 150"] = "给 13-25 级野兽剥皮 至 150",
@@ -55,7 +55,7 @@ return {
 	-- Step 12: Train Artisan Skinning
 	-- {skill:393} Skinning
 	["Train Artisan {skill:393}"] = "学习专家级{skill:393}",
-	["Needs skill 200; no points past 225 without it."] = "",
+	["Needs skill 200; no points past 225 without it."] = "需要技能达到 200，学习后才能突破 225。",
 
 	-- Step 13: Skin beasts of level 21-40 until 225
 	["Skin beasts of level 21-40 until 225"] = "给 21-40 级野兽剥皮 至 225",
