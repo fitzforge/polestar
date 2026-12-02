@@ -1297,8 +1297,8 @@ travel button's secure action button
 (`SecureActionButtonTemplate`, `CooldownFrameTemplate`), its item and spell
 icons, names and cooldowns (`C_Item.GetItemIconByID`, `GetItemIcon`,
 `C_Spell.GetSpellName`, `GetSpellInfo`, `C_Spell.GetSpellTexture`,
-`GetSpellTexture`, `C_Container.GetItemCooldown`, `GetItemCooldown`) and
-`IsPlayerSpell` when Compat has no `IsSpellKnown` (`Nav/Prompts.lua`), the
+`GetSpellTexture`, `C_Container.GetItemCooldown`, `GetItemCooldown`)
+(`Nav/Prompts.lua`), the
 transport alerts' game sound and taskbar flash (`PlaySoundFile` on the Master
 channel, `FlashClientIcon`; `Nav/Alerts.lua`), and the flight map's node
 slots and hop lines (`GetTaxiMapID`, `C_TaxiMap.GetAllTaxiNodes`,
@@ -3746,14 +3746,21 @@ statuses and verbs unchanged (the Engine and every other reader still see
 each goal):
 - **A quest started by an item** (an `accept` with an `item` and no giver,
   after a `collect` of that item outside a quest objective, in the same
-  group) is one line, the quest. Until the item is in the bags the collect
-  stands for it: `starterOf = <accept's index>` and `starter = { item,
-  source, note }`; the accept is `folded`. The window words the collect's
-  row as the accept (`UI.ReadingGoal`) and keeps its index, waypoint and
-  spots. Then (item held, quest taken or out of reach) the collect is
-  `folded` and the accept carries `starter` (`held = true` until taken).
-  The line under it: "Runed Scroll: kill Aean Swiftriver (rare elite)", then
-  "Runed Scroll: in your bags, right-click it".
+  group) is one line. Until the item is in the bags the collect stands for
+  it: `starterOf = <accept's index>` and `starter = { item, source, note }`;
+  the accept is `folded`. The row reads as the collect it is, with its verb,
+  text, counter and icon ("Kill Shadumbra for Shadumbra's Head"), never as
+  "Accept": there is no quest to take until the item drops. The line under
+  it says the item starts the quest ("Starts the quest “Shadumbra's Head”",
+  then the accept's note). `UI.ReadingGoal` gives the row the accept's quest
+  (its menu, tooltip and skip) and title; the index, waypoint and spots stay
+  the collect's. Then (item held, quest taken or out of reach) the collect is
+  `folded` and the accept is the row, carrying `starter` (`held = true` until
+  taken): "Shadumbra's Head: in your bags, right-click it". With the collect
+  skipped, the accept says how the item is got ("Runed Scroll: kill Aean
+  Swiftriver (rare elite)"). `tests/guides-item-starts.test.js` holds every
+  guide to it: an accept an item starts follows the collect of its item, or
+  its step shows only with the item (`when has`), or the test says why not.
 - **A "Go to" naming the step's own place** in a field group is
   `header = true`: the group's header already says it, so the window shows
   no row for it while the group has others, and the header carries the
@@ -6355,7 +6362,14 @@ hearth to Razor Hill"; `Travel.WaitText`: "Hearthstone ready in 4:12"). A
 hearth or teleport leg shows the Hearthstone's or the spell's own icon in the
 Journey and the arrow (`Travel.LegIcon`), and the Hearthstone button's slot
 offers its cast (QoL/Buttons.lua `Buttons.RouteCast`; a guide's `hearth`
-goal first), where the travel button under the arrow then stands aside.
+goal first). The arrow's icon casts it too: the travel button
+(`Nav/Prompts.lua`, #4975) is a see-through secure button over the dial's
+icon while the arrow is in its "instruction" mode, castable by the same rule as
+the slot (`Transit.Teleports`: known, with the reagent or a talent that does
+away with it), and stays when the slot offers the same cast. While the dial
+doesn't show the leg's icon (another addon's arrow guiding, an instance, the
+arrow not shown) it is a tile of its own just under the arrow's spot, so the
+button and its "Use the travel button" binding work on every cast leg.
 
 **Data.** `node tools/polestar.js travel build` writes TravelData.lua
 (committed: flight masters and flight times, boats, zeppelins, the tram and
@@ -10042,7 +10056,7 @@ Gear and Talents fill Questing; Lookup, Alts, Dungeons and Rares fill Discovery 
 Dungeons and Characters sections stand on Lookup, beside Lookup's own); QoL, Maps
 (flight timer, instances, coordinates, minimap button), Nav (transport alerts, nearby
 services) and the options window (trainer reminders) fill Quality of Life. The Hearthstone's two buttons, each
-its own switch (`qol.hearthButton`, the one in the action set; `nav.castPrompt`, the travel button under the
+its own switch (`qol.hearthButton`, the one in the action set; `nav.castPrompt`, the travel button on the
 arrow, which also goes with the arrow: off with `nav.arrow`, #2009), sit side by side wherever both show: the Buttons page, Questing > Buttons and Quality of Life > Travel
 (QoL/Options.lua's pair, `QoL.HearthOptions` for the Buttons page); a settings search for "hearth", "HS" or
 "hearthstone" finds the Buttons page's pair first. On the **Map** page (Guide &

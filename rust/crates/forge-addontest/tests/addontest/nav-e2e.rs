@@ -5044,6 +5044,60 @@ fn travel_4227_a_flight_master_left_behind_stays_out_while_the_player_is_away_fr
 	assert!(legs.iter().all(|l| !l.contains("Southshore")), "no leg names Southshore: {}", legs.join(" / "));
 }
 
+/// #4413 (cjtylr), an Alliance level 54 Hunter at Talrendis Point (Azshara 11.41,76.45) to hand in Haze of Evil to
+/// Muigin at Marshal's Refuge (Un'Goro Crater 42.90,9.60), with the 13 flight paths the report lists on Kalimdor. The
+/// target is set at Gadgetzan's flight master and the player flies away to Talrendis Point (Travel.TakeOff and
+/// Travel.Landed, as the taxi's start and end call them), so Gadgetzan is left behind for that target (#1890).
+/// Gadgetzan was then left out of the plans whole, and with it every flight to Marshal's Refuge, which the Alliance
+/// reach only by way of Gadgetzan: the reported travel line was "Fly to Thalanaar 6:48 · Ride to Thousand Needles … ·
+/// Ride to Tanaris 10:16 … · Ride to Un'Goro Crater …". The flight to Marshal's Refuge passes over Gadgetzan; it never
+/// lands there or leaves from it.
+#[test]
+fn travel_4413_a_flight_master_left_behind_is_still_flown_over_talrendis_point_flies_to_marshals_refuge() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.faction = "Alliance"
+		w.setLevel(54)
+		w.learnSkill(762, "Riding", 75, 75)
+		local known = {}
+		for _, id in ipairs({ 26, 27, 28, 31, 32, 33, 37, 39, 41, 49, 64, 79, 80 }) do known[id] = true end
+		Polestar.CharState().flags.taxi = known
+		Polestar.CharState().flags.taxiSeen = { [1] = true }
+		local T = N.travel
+		local gadgetzan, talrendis = N.GetTaxiNode(39), N.GetTaxiNode(64)
+		local function settle()
+			T.Replan()
+			for _ = 1, 400 do stub.advance(0.05); aim() end
+			local legs, ci = N.GetRoute()
+			local list = {}
+			for i = ci or 1, #(legs or {}) do
+				local l, stops = legs[i], {}
+				for _, s in ipairs(l.stops or {}) do stops[#stops + 1] = s.id end
+				list[#list + 1] = { leg = l.kind .. "|" .. tostring(l.label), stops = stops }
+			end
+			return list
+		end
+		place(1446, gadgetzan.wx, gadgetzan.wy, gadgetzan.z)
+		N.SetTarget(1449, 42.90, 9.60, "Muigin", "l")
+		T.TakeOff()
+		place(1447, talrendis.wx, talrendis.wy, talrendis.z)
+		T.Landed()
+		w.moveTo(1447, 11.41, 76.45)
+		w.z = nil
+		emit(settle())"#,
+		true,
+	);
+	let legs: Vec<String> = out.as_array().expect("a route").iter().map(|l| l["leg"].as_str().unwrap_or("").to_string()).collect();
+	assert!(legs.iter().all(|l| !l.contains("Thalanaar") && !l.starts_with("walk|Ride to Tanaris")), "no flight to Thalanaar, no ride through Tanaris: {}", legs.join(" / "));
+	let fly = out.as_array().unwrap().iter().find(|l| l["leg"].as_str().is_some_and(|s| s.starts_with("fly|"))).unwrap_or_else(|| panic!("a flight: {}", legs.join(" / ")));
+	assert_eq!(fly["leg"], "fly|Fly to Marshal's Refuge", "{}", legs.join(" / "));
+	let stops: Vec<i64> = fly["stops"].as_array().unwrap().iter().map(|s| s.as_i64().unwrap()).collect();
+	assert_eq!((stops.first(), stops.last()), (Some(&64), Some(&79)), "from Talrendis Point to Marshal's Refuge: {stops:?}");
+	assert!(stops[1..stops.len() - 1].contains(&39), "over Gadgetzan: {stops:?}");
+	assert_eq!(legs.last().map(String::as_str), Some("walk|Muigin"), "then the walk to Muigin: {}", legs.join(" / "));
+}
+
 /// #4035 (Dillon, Human Priest 45, 0.4.2.2): the Magenta Cap Clusters grow in the Uldaman dig's tunnels under the
 /// Badlands' northern edge, below ground the walking maps give to Loch Modan (the hills above them). 0.4.2.2's planner
 /// put such a target in Loch Modan, so from the Badlands it sent the player up the pass into Loch Modan and back

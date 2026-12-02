@@ -450,6 +450,9 @@ fn keep_the_arrow_when_hidden_keeps_the_arrow_its_travel_button_and_chime_and_ta
 		nav.items[6948] = 1
 		local route = N.GetRoute
 		N.GetRoute = function() return { { kind = "hearth" }, { kind = "walk" } }, 1 end
+		-- The arrow on the hearth leg shows its icon on the dial ("instruction"): the travel button lies on it (#4975).
+		local mode = N.arrow.GetMode
+		N.arrow.GetMode = function() return N.arrow.frame:IsShown() and "instruction" or nil end
 		local function look()
 			stub.runTimers()
 			return { P.Wanted() ~= nil, P.button ~= nil and P.button:IsShown(), N.arrow.frame:IsShown() }
@@ -465,7 +468,7 @@ fn keep_the_arrow_when_hidden_keeps_the_arrow_its_travel_button_and_chime_and_ta
 		emit(look())
 		Polestar.SetHidden(false)
 		emit(look())
-		N.GetRoute = route
+		N.GetRoute, N.arrow.GetMode = route, mode
 		-- The chime: none from a hidden arrow, one from a kept one; every other sound stays silent.
 		local function target(wx, wy) local m, x, y = nav.mapPoint(wx, wy); N.SetTarget(m, x, y, "T") end
 		Polestar.SetHidden(true)
