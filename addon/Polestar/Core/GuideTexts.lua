@@ -97,9 +97,9 @@ local function localName(kind, id, en)
 	if kind == "skill" then
 		local name = ns.Names.Native() and ns.Compat.GetSkillLineName(id)
 		if name then return name end
-		-- Keep a translated name for Lockpicking when the client has none.
-		if en == "Lockpicking" then return L["Lockpicking"] end
-		return L[en]
+		-- L[en] translates every skill; Lockpicking is named here as well
+		-- because no profession list declares it for the translators.
+		return en == "Lockpicking" and L["Lockpicking"] or L[en]
 	end
 	if kind == "spell" or kind == "faction" or kind == "area" then return ns.Names.Get(kind, id) end
 	return ns.Names.Cached(kind, id)
