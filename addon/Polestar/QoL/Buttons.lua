@@ -1306,7 +1306,7 @@ local function applyItem(b, itemID, glowID, spellID, de)
 			b:Hide()
 		end
 		paintGlow(b)
-		-- The travel button under the arrow steps aside for the same cast here (Nav/Prompts.lua).
+		-- The travel button on the arrow (Nav/Prompts.lua) looks again: it no longer steps aside for the same cast.
 		if b.psKind == "hearth" then
 			local prompts = ns.Nav and ns.Nav.prompts
 			if prompts and prompts.Refresh then prompts:Refresh() end
