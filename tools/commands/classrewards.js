@@ -167,10 +167,13 @@ function eraPoint(frames, m, pt) {
 // recorded: data/codex/recorded.json `rewards` ({ quest: { items, choices, voters, trusted } }): what players were
 // handed at the turn-in, in their recordings; a trusted row wins over the quest data's `web` items. frames:
 // data/forever/map-frames.json, to place a giver the data knows only on the live frame.
-// A guide's `reward item` lines are a set when every item is in one ItemSparse set (Dungeon Set 2's pieces), not
-// several items of no set (Call of Fire's totems) (#4856). `itemSet`: item -> its ItemSet (0: none).
-function isItemSet(lines, itemSet) {
+// A guide's `reward item` lines are a set when every item is in one ItemSparse set, or, where the client's ItemSparse
+// has none of them (Dungeon Set 2's pieces, added after the client's build), when every one is armour; not several
+// items of no set (Call of Fire's totems) (#4856). itemSet: item -> its ItemSet (0: none; no entry: no row);
+// armour(item) -> whether the Item table calls it armour.
+function isItemSet(lines, itemSet, armour = () => false) {
 	if (!lines || lines.length < 2) return false;
+	if (lines.every((i) => !itemSet.has(i))) return lines.every(armour);
 	const s = itemSet.get(lines[0]);
 	return s > 0 && lines.every((i) => itemSet.get(i) === s);
 }
@@ -289,6 +292,7 @@ function buildClassRewards({ quests, tdb, table, guides, npcs = {}, objects = {}
 	// guide's own (Dungeon Set 2's Components of Importance, one quest for a
 	// group of classes) takes no guide's reward: it would show one class's on
 	// the others' cards (#4856).
+	const isSet = (g) => !!g.reward && isItemSet(g.reward.lines, itemSet, (i) => (items.get(i) || {}).cls === ITEM_ARMOR);
 	const ours = (q, g) => mask.has(q) && (mask.get(q) & g.mask) !== 0 && (mask.get(q) & ~g.mask) === 0;
 	const gives = (q, g) => {
 		const r = own.get(q);
@@ -299,7 +303,7 @@ function buildClassRewards({ quests, tdb, table, guides, npcs = {}, objects = {}
 	const guideGiver = new Map(); // guide -> quest
 	for (const g of guides) {
 		if (!g.reward) continue;
-		if (isItemSet(g.reward.lines, itemSet)) continue;
+		if (isSet(g)) continue;
 		const mine = g.quests.filter((q) => ours(q, g));
 		if (!mine.length) continue;
 		const want = g.reward.spell ? { spell: resolve(g.reward.spell), teach: g.reward.spell } : { items: g.reward.items, choice: g.reward.choice && g.reward.items.length > 1 };
@@ -378,6 +382,9 @@ function buildClassRewards({ quests, tdb, table, guides, npcs = {}, objects = {}
 		const n = nearest(q);
 		if (n) giverOf.set(q, n);
 	}
+	// A set's quests show no reward: each pays one piece, or several at once, and the card would name one piece
+	// as the chain's reward (Dungeon Set 2's "Earn Sorcerer's Crown" on all of a Mage's quests, #4856).
+	for (const g of guides) if (isSet(g)) for (const q of g.quests) if (ours(q, g)) giverOf.delete(q);
 	// A class guide's quests no link leads to a reward (Forever's own chains,
 	// such as Cat Form): the guide's reward, in its giver's chain.
 	for (const [g, q] of guideGiver) {

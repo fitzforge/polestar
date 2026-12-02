@@ -10517,8 +10517,10 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   guide quest that gives it; a spell no quest's data teaches, or an item no
   class quest's data pays (Benediction, Atiesh), on its last quest; an item
   another quest pays never on a guide quest that does not give it; a set
-  (several `reward item` lines whose items are one ItemSparse item set) and
-  a quest shared with classes beyond the guide's take no guide reward (#4856).
+  (several `reward item` lines whose items are one ItemSparse item set, or
+  all armour where ItemSparse has no row for them: Dungeon Set 2) and a quest
+  shared with classes beyond the guide's take no guide reward, and a set's
+  own quests show no reward at all: one piece is not the chain's (#4856).
   The step's class accept folds into the card ("Accept from <giver>, <zone>"
   with the step's tick box, `ClassCard.Fold`); GuideFrame lists no row for it.
   A step that also hands in another class quest still in the log (Brine in

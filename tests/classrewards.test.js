@@ -227,6 +227,10 @@ test('a set reward (several `reward item` lines of one item set) is no guide rew
 	assert.equal(isItemSet([1101, 1103], sets), false, 'two sets are no single set');
 	assert.equal(isItemSet([1101], sets), false, 'one line is no set');
 	assert.equal(isItemSet(undefined, sets), false);
+	// Pieces the client's ItemSparse has no row for (Dungeon Set 2's, added after its build): a set when all are armour.
+	const armour = (i) => i < 3000;
+	assert.equal(isItemSet([2001, 2002], sets, armour), true, 'no rows, all armour: a set');
+	assert.equal(isItemSet([2001, 4001], sets, armour), false, 'no rows, not all armour: no set');
 });
 
 // #4856: `classrewards build --check` builds in memory and exits 1, writing nothing, when the file differs.
