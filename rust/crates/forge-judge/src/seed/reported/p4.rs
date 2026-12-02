@@ -225,7 +225,13 @@ fn typed_coords_frame(ctx: &Ctx, c: &mut Check) {
 	c.eq(offenders, vec![], "typed coordinates written in the other map frame");
 }
 
-const AWAY_FROM_ITS_OBJECTS: [&str; 3] = ["forever/professions/fishing.guide 16968", "forever/professions/fishing.guide 16969", "forever/professions/fishing.guide 16970"];
+/// A collect gathered with Fishing (`collect … gather Fishing <rank>`): the fish is caught from the water,
+/// so the step points at where you fish, not at the objects (the schools) the data also drops it from
+/// (#4853: the Fishing and Fishing + Cooking guides' Desolace, Stranglethorn and Swamp of Sorrows fish).
+fn fished(goal: &V) -> bool {
+	let way = goal.get("gather");
+	num_is(&way, "skillLine", 356.0) || str_is(&way, "skill", "Fishing")
+}
 
 fn object_items_at_spawns(ctx: &Ctx, c: &mut Check) {
 	let p = projector(ctx);
@@ -233,7 +239,7 @@ fn object_items_at_spawns(ctx: &Ctx, c: &mut Check) {
 	for guide in ctx.all_guides() {
 		let Some(list) = goals(ctx, c, &guide) else { return };
 		for Row { step, goal, .. } in list {
-			if !str_is(&goal, "t", "collect") || goal.get("map").is_nullish() || goal.get("x").is_nullish() {
+			if !str_is(&goal, "t", "collect") || goal.get("map").is_nullish() || goal.get("x").is_nullish() || fished(&goal) {
 				continue;
 			}
 			let item = ctx.data.item(&goal.get("item"));
@@ -257,8 +263,7 @@ fn object_items_at_spawns(ctx: &Ctx, c: &mut Check) {
 					near = near.min((s.x - q.x).hypot(s.y - q.y));
 				}
 			}
-			let key = format!("{guide} {}", goal.get("item").to_js_string());
-			if near > 1.0 && !AWAY_FROM_ITS_OBJECTS.contains(&key.as_str()) {
+			if near > 1.0 {
 				offenders.push(format!(
 					"{guide} collect {} @{},{} (step {}) is {near:.2} from its objects",
 					goal.get("item").to_js_string(),

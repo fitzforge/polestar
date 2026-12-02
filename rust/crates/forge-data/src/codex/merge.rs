@@ -8,6 +8,7 @@ use forge_guide::js::{str_to_num, Obj, V};
 use forge_guide::races::CLASSES;
 use rustc_hash::{FxHashMap, FxHashSet};
 
+use super::client::ClientItem;
 use super::instances::{build_instances, Ctx};
 use super::spawns::{spawns_of, spawns_v};
 use super::util::{by_num, int, junk, key, kstr, math_round, norm_name, nums, oentries, opt, or_m1, ord, round1, slug};
@@ -510,6 +511,13 @@ fn public_how(public: &V, quest_id: f64) -> Option<String> {
 		mechanics_entry(public, quest_id).get("steps").items().iter().filter_map(|s| s.get("fact").as_str().map(|f| (s.get("n").num(), f.trim().to_string()))).filter(|(_, f)| !f.is_empty()).collect();
 	steps.sort_by(|a, b| ord(a.0 - b.0));
 	(!steps.is_empty()).then(|| steps.into_iter().map(|(_, f)| f).collect::<Vec<_>>().join(" "))
+}
+
+/// Whether a quest's objective must be done before something wears off, by our public mechanics (a `timed` kind in
+/// data/mechanics-public.json: Mother's Milk, whose line ticks at Ragged John only while Mother Smolderweb's poison is
+/// still on the player): the hand-in guide leads it first after the run.
+fn public_timed(public: &V, quest_id: f64) -> bool {
+	mechanics_entry(public, quest_id).get("kinds").items().iter().any(|k| k.get("kind").as_str() == Some("timed"))
 }
 
 /// What a quest's event objectives are done with, and what that spends (#4270: Powering the Pylons' Pile of Pylon
@@ -1762,6 +1770,7 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 	}
 
 	// Collectible classification.
+	let is_companion_pet = |it: &ClientItem| it.class_id == Some(15.0) && it.subclass_id == Some(2.0);
 	let mut mount_items: FxHashSet<i64> = FxHashSet::default();
 	let mut pet_items: FxHashSet<i64> = FxHashSet::default();
 	let mut tabard_items: FxHashSet<i64> = FxHashSet::default();
@@ -1812,9 +1821,12 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 				if !names.get(&ids).truthy() && !it.era {
 					names.set(&ids, it.name.as_deref().map(V::str).unwrap_or(V::Null));
 				}
-			} else if (it.class_id == Some(15.0) && it.subclass_id == Some(2.0) && learn.is_some()) || spell.is_some_and(|s| cl.pet_spells.contains(&s)) {
-				pet_items.insert(id);
-				if !names.get(&ids).truthy() && !it.era {
+			} else {
+				let pet_by_spell = spell.is_some_and(|s| cl.pet_spells.contains(&s));
+				if pet_by_spell {
+					pet_items.insert(id);
+				}
+				if (pet_by_spell || is_companion_pet(it)) && !names.get(&ids).truthy() && !it.era {
 					names.set(&ids, it.name.as_deref().map(V::str).unwrap_or(V::Null));
 				}
 			}
@@ -2005,9 +2017,13 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 				source.set("requiresQuests", V::from(quests.items()));
 			}
 		}
+		let sparse = c.filter(|c| !c.era);
+		let item = cl.and_then(|cl| cl.item_only.get(&id)).or(sparse);
+		let companion = item.or(c).is_some_and(is_companion_pet);
+		let known_pet = pet_items.contains(&id);
 		let kind = if mount_items.contains(&id) {
 			"mount"
-		} else if pet_items.contains(&id) {
+		} else if known_pet || companion {
 			"pet"
 		} else if c.is_some_and(|c| c.class_id == Some(9.0)) || recipe_spell.get(&ids).truthy() {
 			"recipe"
@@ -2017,6 +2033,8 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			"item"
 		};
 		let spell = match kind {
+			// Class-only companions keep the learn spell from the detail record, if it has one.
+			"pet" if !known_pet => opt(c.and_then(|c| c.learn)),
 			"mount" | "pet" => opt(c.and_then(|c| c.learn.or(c.use_))),
 			"recipe" => {
 				let r = recipe_spell.get(&ids);
@@ -2335,7 +2353,7 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 				}
 			}
 			o.set("objectives", V::from(objectives));
-			let pre = forge_guide::prereqs::blocking_prereqs(&q, &quest_of);
+			let pre = forge_guide::prereqs::codex_prereqs(&q, &quest_of);
 			o.set("pre", pre.get("all"));
 			o.set("preAny", pre.get("any"));
 			// The quests whose taking closes it for good (a breadcrumb's target, an exclusive quest), so Lookup's
@@ -2355,10 +2373,18 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			if let Some(how) = public_how(&inputs.mechanics_public, idf) {
 				o.set("how", how);
 			}
+			if public_timed(&inputs.mechanics_public, idf) {
+				o.set("timed", true);
+			}
 			// One Forever hands in at one talk, never in the log (quests.json `direct`: Bloodpetal Sprouts, #2686), so
 			// the hand-in guides never take it as an accept.
 			if q.get("direct").truthy() {
 				o.set("direct", true);
+			}
+			// One the game offers again once handed in (quests.json `repeatable`: A Broken Trap), so the dungeon pick-up
+			// guide never counts it a chain that needs another run.
+			if q.get("repeatable").truthy() {
+				o.set("repeatable", true);
 			}
 			// One of a set the game offers one at a time (quests.json `rotation`: Pix's weekly In Demand quests, #3601).
 			let rot = q.get("rotation");
@@ -2635,7 +2661,9 @@ impl OrObj for V {
 #[cfg(test)]
 mod tests {
 	use super::*;
+	use crate::codex::client::{client_facts, Tables};
 	use crate::codex::Forever;
+	use crate::tables::parse_csv;
 	use forge_guide::js::parse_json;
 
 	fn inputs(quests: &str, mechanics: &str) -> Inputs {
@@ -2679,6 +2707,38 @@ mod tests {
 	}
 
 	#[test]
+	fn companion_pet_without_a_spell_is_a_pet() {
+		let mut tables = Tables::default();
+		tables.insert("Item", parse_csv("ID,ClassID,SubclassID,InventoryType\n1,15,2,0\n2,15,2,0\n3,15,2,0\n").unwrap());
+		tables.insert("ItemSparse", parse_csv("ID,Display_lang\n1,Companion Pet\n3,Companion With Use Spell\n").unwrap());
+		tables.insert("ItemEffect", parse_csv("ID,ParentItemID,SpellID,TriggerType\n1,3,42,0\n2,2,43,6\n").unwrap());
+		let mut i = inputs("{}", "{}");
+		i.client = Some(client_facts(&tables, "fixture"));
+		i.forever.items = parse_json(r#"{ "2": { "name": "Companion Without Sparse Data" } }"#).unwrap();
+
+		let items = merge_codex(&i).items;
+		for id in ["1", "2", "3"] {
+			let item = items.get(id);
+			assert_eq!(item.get("kind").as_str(), Some("pet"), "item {id}");
+			assert!(matches!(item.get("spell"), V::Null), "item {id}");
+		}
+	}
+
+	#[test]
+	fn companion_pet_with_a_learn_spell_keeps_it() {
+		let mut tables = Tables::default();
+		tables.insert("Item", parse_csv("ID,ClassID,SubclassID,InventoryType\n1,15,2,0\n").unwrap());
+		tables.insert("ItemSparse", parse_csv("ID,Display_lang\n1,Companion With Learn Spell\n").unwrap());
+		tables.insert("ItemEffect", parse_csv("ID,ParentItemID,SpellID,TriggerType\n1,1,44,6\n2,1,45,0\n").unwrap());
+		let mut i = inputs("{}", "{}");
+		i.client = Some(client_facts(&tables, "fixture"));
+
+		let item = merge_codex(&i).items.get("1");
+		assert_eq!(item.get("kind").as_str(), Some("pet"));
+		assert!(item.get("spell").strict_eq(&V::Num(44.0)), "spell: {:?}", item.get("spell"));
+	}
+
+	#[test]
 	fn a_kill_done_with_an_item_keeps_use_item_and_a_tame_or_a_plain_kill_does_not() {
 		let quests = r#"{
 			"88001": { "id": 88001, "title": "Stab", "objectives": [{ "type": "kill", "id": 6498, "count": 1, "text": "Devilsaur" }] },
@@ -2700,6 +2760,32 @@ mod tests {
 		assert!(obj("88003").get("tame").truthy());
 		assert!(obj("88003").get("useItem").is_nullish(), "a tame stays a tame");
 		assert!(obj("88004").get("useItem").is_nullish(), "the kind names no item");
+	}
+
+	// #4346 (Aireil), #4896: The Key to Scholomance's and Scholomance's pick-up guides said "Kill Andorhal Tower
+	// One" for All Along the Watchtowers, though each tower is marked with the Beacon Torch; Are We There, Yeti?'s
+	// three are scared with Umi's Mechanical Yeti. The shipped public mechanics make each of those kills a use of
+	// the item, which Lookup's steps word as a use.
+	#[test]
+	fn the_andorhal_towers_and_umi_s_friends_are_a_use_of_the_item_from_the_shipped_public_mechanics_4346() {
+		let public = include_str!("../../../../../data/mechanics-public.json");
+		let towers = r#"[{ "type": "kill", "id": 10902, "count": 1 }, { "type": "kill", "id": 10903, "count": 1 },
+			{ "type": "kill", "id": 10904, "count": 1 }, { "type": "kill", "id": 10905, "count": 1 }]"#;
+		let quests = format!(
+			r#"{{ "5097": {{ "id": 5097, "title": "All Along the Watchtowers", "objectives": {towers} }},
+			"5098": {{ "id": 5098, "title": "All Along the Watchtowers", "objectives": {towers} }},
+			"5163": {{ "id": 5163, "title": "Are We There, Yeti?", "objectives": [{{ "type": "kill", "id": 10978, "count": 1 }},
+				{{ "type": "kill", "id": 7583, "count": 1 }}, {{ "type": "kill", "id": 10977, "count": 1 }}] }} }}"#
+		);
+		let mut i = inputs(&quests, public);
+		i.mechanics_public = parse_json(public).unwrap();
+		let codex = merge_codex(&i);
+		for (q, item, n) in [("5097", 12815.0, 4), ("5098", 12815.0, 4), ("5163", 12928.0, 3)] {
+			let o = codex.quests.get(q).get("objectives");
+			for k in 0..n {
+				assert_eq!(o.at(k).get("useItem").num(), item, "quest {q} objective {}", k + 1);
+			}
+		}
 	}
 
 	// #2929 #2942: an NPC on a player faction's side is never a rare in the Codex, whatever made it one (a
@@ -2845,6 +2931,23 @@ mod tests {
 		assert!(codex.quests.get("88010").get("how").is_nullish(), "private text never ships");
 	}
 
+	// Mother's Milk (4866): its line ticks at Ragged John only while Mother Smolderweb's poison is still on the player,
+	// so after the run the hand-in guide goes there first. A `timed` kind in the public mechanics marks it; one only
+	// the private layers have does not ship.
+	#[test]
+	fn a_quest_done_before_something_wears_off_is_timed_from_the_public_mechanics_only() {
+		let quests = r#"{
+			"4866": { "id": 4866, "title": "Mother's Milk", "objectives": [{ "type": "event", "count": 1, "text": "Milked" }] },
+			"88010": { "id": 88010, "title": "Private only", "objectives": [{ "type": "event", "count": 1, "text": "Done" }] }
+		}"#;
+		let private = r#"{ "quests": { "88010": { "kinds": [{ "kind": "timed", "confidence": "high" }] } } }"#;
+		let mut i = inputs(quests, private);
+		i.mechanics_public = parse_json(r#"{ "quests": { "4866": { "kinds": [{ "kind": "timed", "confidence": "medium" }] } } }"#).unwrap();
+		let codex = merge_codex(&i);
+		assert!(codex.quests.get("4866").get("timed").truthy());
+		assert!(codex.quests.get("88010").get("timed").is_nullish(), "the private layers' kinds never ship");
+	}
+
 	// #2831 (Dorebellious): Doctor's Orderly is done by using the Makeshift Bandages on the Wounded Soldiers, which
 	// the game stores as a kill credit, so Lookup's step said "Kill Wounded Soldier". The shipped public mechanics
 	// (data/mechanics-public.json, merged into mechanics.json by the data build) make the kill a use of the
@@ -2959,5 +3062,29 @@ mod tests {
 		assert_eq!(objects, vec![672508.0, 7983211.0]);
 		assert_eq!(codex.objects.get("7983211").get("name").as_str(), Some("Unnamed object"));
 		assert!(codex.warnings.iter().any(|w| w.contains("object 7983211") && w.contains("no name")), "{:?}", codex.warnings);
+	}
+
+	// #4492: a prerequisite no NPC gives (Somber News starts inside Alcaz Island's prison, from no known giver) stays in
+	// the Codex's pre, so FollowUps(Somber News) holds Shaw Needs To Know and the hand-in guide offers it. One an
+	// object or an item starts stays too, as before; one exclusive with the quest, a breadcrumb and the quest itself
+	// still never block.
+	#[test]
+	fn a_prerequisite_with_no_known_starter_stays_in_the_codex_pre_4492() {
+		let quests = r#"{
+			"95263": { "id": 95263, "title": "Somber News", "start": { "npc": [], "object": [], "item": [] }, "end": { "npc": [100], "object": [] }, "objectives": [] },
+			"95264": { "id": 95264, "title": "Shaw Needs To Know", "start": { "npc": [100], "object": [], "item": [] }, "end": { "npc": [332], "object": [] }, "pre": [95263], "preAny": [95263], "objectives": [] },
+			"95265": { "id": 95265, "title": "From A Crate", "start": { "npc": [], "object": [7], "item": [] }, "end": { "npc": [100], "object": [] }, "objectives": [] },
+			"95266": { "id": 95266, "title": "After The Crate", "start": { "npc": [100], "object": [], "item": [] }, "end": { "npc": [100], "object": [] }, "pre": [95265], "preAny": [95265], "objectives": [] },
+			"95267": { "id": 95267, "title": "A Rival Of The Quest", "start": { "npc": [], "object": [], "item": [] }, "end": { "npc": [100], "object": [] }, "excl": [95268], "objectives": [] },
+			"95268": { "id": 95268, "title": "Rival Taken", "start": { "npc": [100], "object": [], "item": [] }, "end": { "npc": [100], "object": [] }, "pre": [95267], "preAny": [95267], "objectives": [] },
+			"95269": { "id": 95269, "title": "A Starterless Parent", "start": { "npc": [], "object": [], "item": [] }, "end": { "npc": [100], "object": [] }, "objectives": [] },
+			"95270": { "id": 95270, "title": "Its Child", "start": { "npc": [100], "object": [], "item": [] }, "end": { "npc": [100], "object": [] }, "parent": 95269, "objectives": [] }
+		}"#;
+		let codex = merge_codex(&inputs(quests, "{}"));
+		let ids = |id: &str, field: &str| -> Vec<f64> { codex.quests.get(id).get(field).items().iter().map(|n| n.num()).collect() };
+		assert_eq!(ids("95264", "preAny"), vec![95263.0], "Shaw Needs To Know follows Somber News");
+		assert_eq!(ids("95266", "preAny"), vec![95265.0], "a prerequisite an object starts stays");
+		assert!(ids("95268", "preAny").is_empty(), "a prerequisite exclusive with the quest never blocks");
+		assert_eq!(codex.quests.get("95270").get("parent").num(), 95269.0, "a parent nobody gives stays the quest that must be in the log");
 	}
 }

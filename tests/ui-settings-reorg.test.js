@@ -158,6 +158,7 @@ const SEARCHED = {
 	'who it targets': 'qol.targetPlate',
 	'flash taskbar': 'nav.alertFlash',
 	'hide with guide': 'nav.hideArrowWithGuide',
+	'keep buttons': 'qol.hideButtonsWithGuide',
 	'alert in combat': 'rares.combatAlerts',
 	'transport banner countdown': 'nav.alertBanner',
 };
@@ -357,7 +358,7 @@ test('misplaced settings sit in their new home', () => {
 	assert.equal(out.sectionOf['qol.questSellWarning'], 'Quest items');
 	assert.equal(out.sectionOf['qol.auctionBuys'], 'Quest items');
 	assert.equal(has('guide', 'Professions'), false);
-	assert.equal(out.home['professions.materials'], 'guide › Automation › Profession guides');
+	assert.equal(out.home['professions.materials'], undefined, 'no default way for profession guides: each get step asks');
 	assert.equal(out.home['professions.altMaterials'], 'guide › Automation › Profession guides');
 });
 

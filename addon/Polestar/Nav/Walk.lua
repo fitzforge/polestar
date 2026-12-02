@@ -13,7 +13,8 @@
 -- or to the target) is searched asynchronously with Path.Find on the
 -- player's continent; once the path arrives the arrow aims at its next point.
 -- Straying more than STRAY yards from it (asked again at most every ASK_EVERY
--- seconds, ASK_FAR_EVERY on a walk of more than ASK_FAR yards), or a new goal, asks again (a stale
+-- seconds, ASK_FAR_EVERY on a walk of more than ASK_FAR yards; walking on away from the goal, twice as long
+-- after each stray up to ASK_FAR_EVERY, #4873), or a new goal, asks again (a stale
 -- search is cancelled); nothing is asked for in combat, nor while something
 -- the game gives no taxi for carries the player (Transit.Carried: the
 -- skycutter from Zephras Isle to Dalaran, a search a second would start from
@@ -362,6 +363,9 @@ Walk.dropped = {}
 local wanted = false         -- a search is owed (deferred in combat)
 local landX, landY           -- the path just in was searched from here: Walk.Aim catches the follower up to the player (Follow.Catch)
 local askedAt = -huge
+-- Strays while walking away (Walk.Aim, #4873): n the wait's doublings; len the walk's yards from its start (left[1]),
+-- worst the most yards left on that walk. (A field, not locals, as Walk.dropped.)
+Walk.away = { n = 0 }
 local failed = false
 local failAt, failX, failY = 0, 0, 0
 local failAgain = false -- false: the goal's quick re-ask (FAIL_AGAIN) unused; true: owed; nil: spent
@@ -1377,6 +1381,7 @@ local function ask(P, pc, px, py, flat, terminal)
 	if X and X.Carried and X.Carried() then return end
 	wanted = false
 	askedAt, failed = GetTime(), false
+	Walk.askX, Walk.askY = px, py
 	cancel()
 	walked.Use(P, pc)
 	if P.Available and not P.Available(pc) then
@@ -1757,6 +1762,7 @@ function Walk.Aim(pc, px, py, goalC, goalX, goalY, handmade, goalZ, stop, checke
 		gzFor, gz = tz, tz or (city.goal and city.GoalZ(P, goalC, goalX, goalY)) or nil
 		city.Note(false)
 		askedAt = -huge
+		Walk.away.n, Walk.away.len, Walk.away.worst = 0, nil, nil
 		if had then changed() end
 		if checkedOnly or not takeBaked(pc, px, py) then
 			if P.Rush then P.Rush(true) end
@@ -1872,8 +1878,25 @@ function Walk.Aim(pc, px, py, goalC, goalX, goalY, handmade, goalZ, stop, checke
 	-- Asked again from where the player stands, his own steps open (walked.Use). (0.4.3 asked again too when a wall
 	-- stood between him and the aim within STRAY; that kept Oben Rageclaw's way out of Ban'ethil Barrow Den from
 	-- leading out, #3449, and is left out until it can tell a barrow's levels apart.)
+	-- Not while the player stands where the last ask started (within FAIL_MOVED yards): the same start and goal
+	-- give the same walk, so a path that begins away from them (a start the maps snap elsewhere: in a building, on
+	-- a ledge) was searched again every ASK_EVERY seconds for as long as they stood there.
+	-- Walking on away from the goal (#4873: every walk asked lands behind him, so he strays from each 25 yd on, and
+	-- each search is longer than the last): the wait doubles from ASK_EVERY, up to ASK_FAR_EVERY, with each stray
+	-- that finds him farther along the walk than where it began (Walk.away.n). Turning back (FAIL_MOVED yards nearer
+	-- along the walk than the farthest he has been on it) asks at the usual rate again; so does a new goal.
+	local away = Walk.away
+	if away.len ~= left[1] then away.len, away.worst = left[1], lastLeft end
+	if lastLeft > away.worst then away.worst = lastLeft end
+	if lastLeft < away.worst - FAIL_MOVED then away.n = 0 end
 	local every = lastLeft > ASK_FAR and ASK_FAR_EVERY or ASK_EVERY
-	if fstate.off > STRAY and not fstate.sighted and token == nil and not wanted and GetTime() - askedAt >= every then ask(P, pc, px, py) end
+	if away.n > 0 then every = math.min(math.max(every, ASK_EVERY * 2 ^ away.n), ASK_FAR_EVERY) end
+	local ax0, ay0 = Walk.askX, Walk.askY
+	local moved = not ax0 or (px - ax0) * (px - ax0) + (py - ay0) * (py - ay0) > FAIL_MOVED * FAIL_MOVED
+	if moved and fstate.off > STRAY and not fstate.sighted and token == nil and not wanted and GetTime() - askedAt >= every then
+		away.n = lastLeft >= left[1] and away.n + 1 or 0
+		ask(P, pc, px, py)
+	end
 	return pc, ax, ay, lastLeft
 end
 
@@ -2132,7 +2155,10 @@ end
 -- The walk from (c, wx, wy) to the measure's target (the player's walk when
 -- start): its cost (chooses) and its yards (times it; FindMany's job.yards[i],
 -- the cost itself from a router without them), false when the engine found
--- no walk from there, or nil when the route has no measure from this pose.
+-- no walk from there, or nil when the route has no measure from this pose. A
+-- place the batch left at a floor (e.floors[i], Routing/Path.lua Safe.many: its
+-- walk costs more than the player's own) is priced at that floor, which no
+-- route ending in that walk can beat the player's walk with.
 local function measuredCost(e, c, wx, wy, start, z)
 	if c ~= e.c or (e.goalZ and e.z ~= e.goalZ) then return nil end
 	local costs, yards = e.costs, e.yards
@@ -2148,6 +2174,7 @@ local function measuredCost(e, c, wx, wy, start, z)
 	end
 	local m = i and costs[i]
 	if m == false then return false, nil, true end
+	if m == nil and i and e.floors and e.floors[i] and e.checked then return e.floors[i], e.floors[i], e.o end
 	if type(m) ~= "number" then return nil end
 	local y = yards and yards[i]
 	if type(y) ~= "number" then y = m end
@@ -2185,7 +2212,7 @@ end
 local function batch(P, mine, z)
 	local pts, water = mine.pts, mine.water
 	mine.z, mine.o = z, mine.o or opts(water, mine.c, nil, nil, mine.x, mine.y, mine.sx, mine.sy)
-	mine.partial, mine.firstPriced, mine.unjoined, mine.capped, mine.pruned = nil, false, nil, nil, nil
+	mine.partial, mine.firstPriced, mine.unjoined, mine.capped, mine.pruned, mine.floors = nil, false, nil, nil, nil, nil
 	local inCity = z ~= nil and mine.city
 	local first
 	for i = 1, #pts do
@@ -2211,8 +2238,9 @@ local function batch(P, mine, z)
 		mine.checked = type(answer) == "table" and answer.walkChecked == true
 		mine.unjoined, mine.capped = type(answer) == "table" and answer.unjoined or nil, type(answer) == "table" and answer.capped or nil
 		-- Places left unpriced because their walk can't beat the player's (answer.pruned): mine.bound is the player's
-		-- cost they were compared with (remeasureStart).
+		-- cost they were compared with (remeasureStart); answer.floors, those a search found dearer than it.
 		mine.pruned = type(answer) == "table" and answer.pruned or nil
+		mine.floors = mine.pruned and answer.floors or nil
 		mine.bound = mine.pruned and mine.si and type(costs[mine.si]) == "number" and costs[mine.si] or nil
 		local found, refused = false, false
 		for i = 1, #pts do
@@ -2279,7 +2307,7 @@ local function remeasureStart(P, e, c, x, y, water, p)
 	pts[si], costs[si] = pt, nil
 	if yards then yards[si] = nil end
 	local mine = { c = c, x = x, y = y, water = water, pts = pts, si = si, sx = pt.x, sy = pt.y, z = e.z, goalZ = e.goalZ, o = o, costs = costs, yards = yards, city = e.city,
-		pruned = e.pruned, bound = e.bound }
+		pruned = e.pruned, bound = e.bound, floors = e.floors }
 	measuring = mine
 	local ok, handle = pcall(P.FindMany, c, { x = x, y = y, z = e.z, reach = e.z and city.GOAL or nil }, { pt }, function(got, _, answer)
 		if measuring ~= mine then return end
@@ -2495,9 +2523,9 @@ function Walk.LegPath(from, to)
 	return e.yards, e.hubs
 end
 
--- Leg i of the route is the last walk to a target after a guide `goto`: straight.
+-- Leg i of the route is the last walk to a target after a guide `goto`, starting at or past it: straight.
 local function afterGoto(legs, i)
-	return i == #legs and Walk.FollowsGoto(Nav.GetTarget())
+	return i == #legs and Walk.FollowsGoto(Nav.GetTarget(), legs[i].from)
 end
 
 -- Leg i is a walk drawn from its own search: not a piece of a split walk,
@@ -2958,7 +2986,12 @@ end
 -- Hand-made guide waypoints
 ---------------------------------------------------------------------------
 
-local gotoTarget, gotoStep, gotoGoal
+-- The way in found for a target (Walk.FollowsGoto): target, step, goal, yd (the goto's yards from the target), and
+-- the target's point c, x, y. One table: the file's main chunk is at its locals' limit.
+-- REACH: yards: a walk starting farther from the target than its way in is, by more than this, starts where the
+-- player has left the way in (walked off, died, flown elsewhere since reaching it): the straight line from there no
+-- longer applies (the Sapphires of Aku'Mai: a straight line north over the Zoram Strand from 700 yd away).
+local wayIn = { REACH = 100 }
 -- yards: a way in this far or nearer the target leads into it (a cave's
 -- mouth and the cave); a goto farther off, or on another continent, is the
 -- last trip's end, not a way in (the zeppelin tower before the Barrens, #1128)
@@ -2991,17 +3024,24 @@ end
 -- (city.GotoClear); a blocked one is walked like any other target. A kill or
 -- collect goal's spots stay straight: walked round, the nearest spot changes
 -- under the player and the arrow flips between two (the Elwynn stretch).
-function Walk.FollowsGoto(target)
-	if target ~= gotoTarget then
-		gotoTarget, gotoStep, gotoGoal = target, nil, nil
+-- A reached way in counts only while the walk starts no farther from the
+-- target than it is, plus wayIn.REACH: one who left it after reaching it is
+-- walked to the target like any other, by the approach chain where the target
+-- lies in one (the Blackfathom tunnels: back to the stairs into the ruins), never
+-- the straight line from wherever they now stand, which no plan replaced.
+function Walk.FollowsGoto(target, from)
+	local w = wayIn
+	if target ~= w.target then
+		w.target, w.step, w.goal, w.yd = target, nil, nil, nil
 		if type(target) ~= "table" or not (target.stepIndex and target.goalIndex) then return false end
 		local E = ns.Engine
 		local guide = E and E.GetGuide and E.GetGuide()
 		local steps = type(guide) == "table" and guide.steps
 		if type(steps) ~= "table" then return false end
 		local bc, bx, by = worldOf(target)
+		w.c, w.x, w.y = bc, bx, by
 		local s, g = target.stepIndex, target.goalIndex - 1
-		while s >= 1 and not gotoStep do
+		while s >= 1 and not w.step do
 			local goals = steps[s] and steps[s].goals
 			if type(goals) == "table" then
 				if g == nil then g = #goals end
@@ -3011,7 +3051,7 @@ function Walk.FollowsGoto(target)
 						local ac, ax, ay = worldOf(goal)
 						local d2 = ac and ac == bc and (ax - bx) ^ 2 + (ay - by) ^ 2 or nil
 						if goal.t == "goto" or not (d2 and d2 <= SAME_SPOT_YD * SAME_SPOT_YD) then
-							if goal.t == "goto" and d2 and d2 <= WAY_IN_YD * WAY_IN_YD then gotoStep, gotoGoal = s, k end
+							if goal.t == "goto" and d2 and d2 <= WAY_IN_YD * WAY_IN_YD then w.step, w.goal, w.yd = s, k, math.sqrt(d2) end
 							s = 0
 							break
 						end
@@ -3021,9 +3061,18 @@ function Walk.FollowsGoto(target)
 			s, g = s - 1, nil
 		end
 	end
-	if not gotoStep then return false end
+	if not w.step then return false end
 	local E = ns.Engine
-	if not (E and E.GoalDone and E.GoalDone(gotoStep, gotoGoal) == true) then return false end
+	if not (E and E.GoalDone and E.GoalDone(w.step, w.goal) == true) then return false end
+	-- From where the walk starts: a later leg's start (a flight's landing by the way in) when given, else the player.
+	local pc, px, py
+	if from then
+		pc, px, py = from.c, from.wx, from.wy
+	else
+		local C = ns.Compat
+		if C and C.GetPlayerWorldPosition then pc, px, py = C.GetPlayerWorldPosition() end
+	end
+	if pc and px and w.x and pc == w.c and (px - w.x) ^ 2 + (py - w.y) ^ 2 > (w.yd + w.REACH) ^ 2 then return false end
 	if not city.NPC_KIND[target.kind] or target.spots or target.spot or target.area or target.search then return true end
 	return city.GotoClear(target)
 end
