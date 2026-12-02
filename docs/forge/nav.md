@@ -613,6 +613,15 @@ forge record walked --out ~/work/<you>/walked-71139 --builds 71139-
   `pack/joins.json`, for review: the join goes in only once the place is checked (the recordings, the walk it
   fixes). A stacked cell is listed, never joined: without heights the recordings can't say which floor players
   walk there.
+- **Layer:** `node tools/polestar.js nav walked layer --walked <dir> --out <layers>/walked` writes the walked
+  layer the walking maps carry (#4960): per map cell (4.17 yd) whether 3+ established players walked it (the ground
+  layer of any of its four columns), for each cluster with 200+ such cells, as `walked/<map>.json` beside the ground
+  layers. A lift's landing (12 yd round it) counts as walked: a ride's breadcrumbs are no walk. That aggregate is all
+  it keeps: a cell 1-2 people walked reads as not walked, and no path, count or player goes in. `forge nav pack`
+  writes it as each cluster's `walked` field and prices every entrance edge of those clusters again with it
+  (`pack/leffe.rs` our_walked); the router (`Routing/Path.lua`) prices a step onto a cell of such a cluster nobody
+  walks `Costs.lua`'s `WALKED[0]` times (Balanced 1.2, Fastest 1.05), so a walk keeps to the ways players take where
+  one is near. The repack records the layer's files among its inputs.
 
 ## Rebuilding the grid
 

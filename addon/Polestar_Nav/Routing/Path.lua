@@ -10,7 +10,8 @@ local ns = select(2, ...)
 -- Walking searches over PathGrid.lua's decoded maps: HPA* between ADT-tile clusters, an 8 yd grid inside them, and
 -- FindMany's abstract Dijkstra. PathJobs.lua slices them over frames. On a map with ground classes (format 2) a grid
 -- step costs its length times Costs.Mult(the class of the node it enters, the player's profile, the route style),
--- times the swim factor in water, a graph edge its profile's cost (costNone without a profile; Balanced's baked cost
+-- times the swim factor in water, times Costs.Walked(style)[0] onto a cell of the maps' walked layer nobody walks
+-- (#4960: PathGrid's walkedCells; the pack prices the edges with Balanced's), a graph edge its profile's cost (costNone without a profile; Balanced's baked cost
 -- in every style), and the A* heuristics scale by the smallest multiplier they may meet (Costs.MIN or the style's,
 -- whichever is smaller); a map without them (format 1) routes as before classes, one edge cost for every profile and
 -- style. Format 2 edges carry no walking-on-water cost: with waterWalking the graph reads the profile's (water at
@@ -102,7 +103,7 @@ local function weights(st, profile, style, danger)
 		if multCount >= 32 then
 			mults, multCount = {}, 0
 		end
-		mult = { tag = tag, min = Costs.Min(style), danger = kept }
+		mult = { tag = tag, min = Costs.Min(style), danger = kept, walked = Costs.Walked(style) }
 		for c = 0, 47 do -- every byte a run-length literal can hold
 			mult[c] = Costs.Mult(c, Costs.Profile(profile), style)
 		end
@@ -396,7 +397,7 @@ function Safe.weights(st, profile, style, danger, job, from, to)
 	local base, hmin = weights(st, profile, style, danger)
 	if not job.check then return base, hmin end
 	local policy = tostring(job.report or profile)
-	return { min = base and base.min or 1, kinds = kindMults(base), danger = base and base.danger,
+	return { min = base and base.min or 1, kinds = kindMults(base), danger = base and base.danger, walked = base and base.walked,
 		tag = (base and base.tag or tostring(profile)) .. ":strict:" .. policy .. ":" .. tostring(job.policy)
 			.. (job.filtered and ":checked" or ":candidate"),
 		check = job.filtered and job.check, policy = job.policy, from = from, to = to }, hmin
@@ -431,6 +432,9 @@ local function search(st, k, swim, mult, source, tree, goal, targets, left, back
 	-- Per chunk the zone multiplier of a step into it; nil when the cluster has no dangerous chunk (every search
 	-- without danger).
 	local dz = mult and mult.danger and chunkDanger(st, k, mult.danger)
+	-- The walked layer (PathGrid's walkedCells): per local cell 1 where players walk; a step off it costs WK[0] times.
+	local ws = mult and c.walked
+	local WK = ws and mult.walked
 	local weighted = mult ~= nil
 	local trail = st.trail and st.trail.arcs[k] -- the walked trail's steps in this cluster (Path.SetTrail)
 	tree.gen = tree.gen + 1
@@ -477,15 +481,19 @@ local function search(st, k, swim, mult, source, tree, goal, targets, left, back
 		local kb = byte(kind, i)
 		local gv
 		local cell = v
-		if v >= N and (dz or goal or gate) then
+		if v >= N and (dz or goal or gate or ws) then
 			local a, b = byte(fl, 2 * (v - N) + 1, 2 * (v - N) + 2)
 			cell = a * 256 + b
 		end
 		if dz then
-			gv = gu + length * cs * WM[kb] * WS[kb] * dz[floor(floor(cell / C) * 16 / C) * 16 + floor(cell % C * 16 / C) + 1]
+			gv = length * cs * WM[kb] * WS[kb] * dz[floor(floor(cell / C) * 16 / C) * 16 + floor(cell % C * 16 / C) + 1]
 		else
-			gv = gu + length * cs * WM[kb] * WS[kb]
+			gv = length * cs * WM[kb] * WS[kb]
 		end
+		if ws then
+			gv = gv * WK[byte(ws, cell + 1)]
+		end
+		gv = gu + gv
 		local j = v % PAGE
 		local key = (v - j) / PAGE + 1
 		local page = tree[key]

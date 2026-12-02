@@ -62,6 +62,9 @@ pub const PROFILES: [Option<&str>; 3] = [Some("Alliance"), Some("Horde"), None];
 pub const NONE: usize = 2;
 /// gen_nav.py: a swum yard counts as three running ones.
 pub const SWIM: f64 = 3.0;
+/// Routing/Costs.lua's Balanced WALKED[0]: a step onto ground of the walked layer nobody walks costs this many times
+/// (#4960; the graph's edges are priced as Balanced's).
+pub const WALKED_OFF: f64 = 1.2;
 /// The maps `forge nav pack` writes: Eastern Kingdoms, Kalimdor, Zephras Isle.
 pub const MAPS: [u32; 3] = [0, 1, 2991];
 /// The load-on-demand addon a continent's map parts ship in when its maps are Leffe's (maps format 5: too big
@@ -75,6 +78,20 @@ pub fn part_of(map: u32) -> Option<&'static str> {
 }
 pub const PACK_JSON: &str = "PACK.json";
 pub const B64: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+
+/// A walked layer file (`nav walked layer`: { note, map, cells, clusters: { "<k>": field } }), None when there is none.
+fn read_walked(file: &Path) -> Result<Option<std::collections::BTreeMap<u32, String>>, String> {
+	if !file.is_file() {
+		return Ok(None);
+	}
+	let v: Value = serde_json::from_slice(&std::fs::read(file).map_err(|e| format!("{}: {e}", file.display()))?).map_err(|e| format!("{}: {e}", file.display()))?;
+	let mut out = std::collections::BTreeMap::new();
+	for (k, s) in v["clusters"].as_object().ok_or_else(|| format!("{}: no clusters", file.display()))? {
+		let k: u32 = k.parse().map_err(|_| format!("{}: cluster {k}", file.display()))?;
+		out.insert(k, s.as_str().ok_or_else(|| format!("{}: cluster {k} not a string", file.display()))?.to_string());
+	}
+	Ok(Some(out))
+}
 
 /// costs.js mult: the multiplier of a step into a node of class byte `cls` under a profile.
 pub fn mult(cls: u8, profile: Option<&str>) -> f64 {
@@ -421,7 +438,9 @@ pub fn pack_nav(i: &PackIn) -> Result<Pack, String> {
 				// the Ruins of Lordaeron over it were lost.
 				let in_city = |x: f64, y: f64| city(c, x, y, 0) && !undercity.is_some_and(|(uc, x0, x1, y0, y1)| uc == c && x >= x0 && x <= x1 && y >= y0 && y <= y1);
 				let only: Option<&(dyn Fn(f64, f64) -> bool + Sync)> = if i.ground_cities { Some(&in_city) } else { None };
-				let extras = leffe::Extras { places: i.places, only, drops: drops.as_ref(), spawns: i.spawns };
+				// The walked layer (#4960: `nav walked layer`), when the ground layers hold one for this map.
+				let walked = read_walked(&i.layers.join("walked").join(format!("{c}.json")))?;
+				let extras = leffe::Extras { places: i.places, only, drops: drops.as_ref(), spawns: i.spawns, walked: walked.as_ref() };
 				let hubs = i.layers.join("hubs.json");
 				let ways = joins::ways(i.grid, c, hubs.is_file().then_some(hubs.as_path()), log)?;
 				let (maps, used, s, j) = leffe::leffe_maps(dir, c, &cg, &extras, &ways, log)?;
@@ -434,6 +453,9 @@ pub fn pack_nav(i: &PackIn) -> Result<Pack, String> {
 					j.ways, j.walkable, j.refused, j.falls, j.floors, j.arcs, j.entrances, j.edges, j.merged, j.clusters
 				));
 				log(&format!("hub bits {c}: {} nodes take ours (hubs.json), in {} clusters, {} entrance edges priced again", s.hub_nodes, s.hub_clusters, s.hub_edges));
+				if walked.is_some() {
+					log(&format!("walked layer {c}: {} clusters, {} entrance edges priced again", s.walked_clusters, s.walked_edges));
+				}
 				cg.areas = used;
 				let mut lj = json!({ "floors": s.floors, "droppedFloors": s.dropped_floors, "jumps": s.jumps, "drops": s.drops, "climbs": s.climbs, "arcs": s.arcs, "droppedEdges": s.dropped, "closedSteps": s.closed, "areaSurfaces": s.areas });
 				if s.hub_nodes > 0 {

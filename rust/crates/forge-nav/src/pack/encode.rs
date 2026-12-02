@@ -33,6 +33,8 @@ pub struct Maps {
 	pub arc: Option<BTreeMap<u32, String>>,
 	/// Format 5 with spawn heights (pack/spawns.rs): per cluster the spawns that stand where floors overlap.
 	pub spawn: Option<BTreeMap<u32, String>>,
+	/// Format 5 with spawns and the walked layer (pack/leffe.rs our_walked): per cluster where players walk.
+	pub walked: Option<BTreeMap<u32, String>>,
 	pub components: usize,
 	pub clamped: usize,
 	pub max_degree: usize,
@@ -49,17 +51,21 @@ impl Maps {
 			"area" => self.area.as_ref().expect("area field"),
 			"arc" => self.arc.as_ref().expect("arc field"),
 			"spawn" => self.spawn.as_ref().expect("spawn field"),
+			"walked" => self.walked.as_ref().expect("walked field"),
 			_ => panic!("field {f}"),
 		}
 	}
 
-	/// The packed fields, in pack order: format 1's, format 2's class, format 3's area, format 5's arc.
+	/// The packed fields, in pack order: format 1's, format 2's class, format 3's area, format 5's arc (and spawn),
+	/// the walked layer's.
 	pub fn fields(&self) -> &'static [&'static str] {
 		match (self.class.is_some(), self.area.is_some(), self.arc.is_some(), self.spawn.is_some()) {
 			(false, _, _, _) => &FIELDS,
 			(true, false, _, _) => &CLASS_FIELDS,
 			(true, true, false, _) => &AREA_FIELDS,
+			(true, true, true, false) if self.walked.is_some() => &ARC_WALKED_FIELDS,
 			(true, true, true, false) => &ARC_FIELDS,
+			(true, true, true, true) if self.walked.is_some() => &WALKED_FIELDS,
 			(true, true, true, true) => &SPAWN_FIELDS,
 		}
 	}
@@ -463,6 +469,10 @@ const HEADER: &[&str] = &[
 	"--   client's subzone on that floor: the Undercity's Canals, Trade Quarter, the Ruins above), 0 for none: a 3-symbol",
 	"--   number, a symbol >= 48 repeating the previous one (symbol - 47) more times; nodes past the end are 0, and so is",
 	"--   every node of a cluster without one. areaNames[id]: each row id's subzone name (English, as GetSubZoneText).",
+	"-- walked[k + 1] (format 5, optional, packed as class is): the walked layer (#4960), where 3+ established players",
+	"--   walked: a byte per local cell in the grid field's order, 1 walked, 0 not. A cluster without one has too few",
+	"--   recordings: its steps cost as without the layer. The router prices a step onto a cell nobody walks",
+	"--   Costs.lua's WALKED[0] times, and the graph's edges are priced with it.",
 	"-- Packed (pack_nav.py's layout): data.packed.<field>[k + 1] = { base64(zlib(16 KB block)), ... } in the parts.",
 ];
 
@@ -471,6 +481,8 @@ pub const CLASS_FIELDS: [&str; 5] = ["graph", "grid", "height", "floor", "class"
 pub const AREA_FIELDS: [&str; 6] = ["graph", "grid", "height", "floor", "class", "area"];
 pub const ARC_FIELDS: [&str; 7] = ["graph", "grid", "height", "floor", "class", "area", "arc"];
 pub const SPAWN_FIELDS: [&str; 8] = ["graph", "grid", "height", "floor", "class", "area", "arc", "spawn"];
+pub const ARC_WALKED_FIELDS: [&str; 8] = ["graph", "grid", "height", "floor", "class", "area", "arc", "walked"];
+pub const WALKED_FIELDS: [&str; 9] = ["graph", "grid", "height", "floor", "class", "area", "arc", "spawn", "walked"];
 /// The format 5 header lines (Leffe's navigation maps; a pack without them keeps its bytes).
 const ARC_HEADER: &[&str] = &[
 	"-- Format 5: Leffe's navigation maps (forge nav pack --leffe): his surfaces, floors, classes and zones in the fields",

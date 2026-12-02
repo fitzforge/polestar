@@ -26,6 +26,7 @@ const usage = `usage: node tools/polestar.js nav build [--continents 0,1] [--for
        node tools/polestar.js nav aids [--out <file>] [--lua <file>] [--report] [--continents 0,1] [--workers N] [--reference <file>] [--dir <dir>]
        node tools/polestar.js nav eval [--nav <Polestar_Nav dir>] [--baseline <dir or eval .json>] [--routes <file>] [--sweep] [--walls] [--walked <dir>] [--style fastest|balanced|roads] [--out <file.json>]
        node tools/polestar.js nav walked joins --walked <dir> --out <file.json> [--nav <Polestar_Nav dir>] [--maps 0,1] [--people 5] [--grid <dir>]
+       node tools/polestar.js nav walked layer --walked <dir> --out <layers dir>/walked [--nav <Polestar_Nav dir>] [--maps 0,1]
        node tools/polestar.js nav prepare [--dir <grid dir>] [--continents 0,1,2991] [--workers N]
        node tools/polestar.js nav city extract --recordings <archive> --private <dir> [--maps 1453,...]
        node tools/polestar.js nav city match --private <dir> [--maps ...] [--grid <dir>]
@@ -125,7 +126,10 @@ walked  where players walk against the walking maps (the walked ground of
         breadcrumbs, between cells with one floor each, rising no steeper
         than the walk slope, a "step" join
         for pack/joins.json, for review. --out: the places and the joins
-        (map positions and counts of people only).
+        (map positions and counts of people only). layer: per map cell
+        whether 3+ established players walked it, for the clusters with 200+
+        such cells, as <--out>/<map>.json (the ground layers' walked/ folder:
+        forge nav pack writes the walked field the router prices steps by).
 
 Retired for Forge (docs/forge/nav.md): pack (forge nav pack), check (forge
 nav check), layers (forge nav layers roads|hubs).`;
@@ -563,8 +567,26 @@ async function walkedCmd(argv) {
 	const [step, ...rest] = argv;
 	const { opts: o, positional, error } = parseArgs(rest, { options: ['--walked', '--out', '--nav', '--maps', '--people', '--grid'] });
 	if (error || positional.length) throw usageError(error || `unexpected argument "${positional[0]}"`);
-	if (step !== 'joins') throw usageError(`unknown nav walked step "${step}" (joins)`);
+	if (step !== 'joins' && step !== 'layer') throw usageError(`unknown nav walked step "${step}" (joins, layer)`);
 	const dir = o.walked || process.env.POLESTAR_WALKED;
+	if (step === 'layer') {
+		if (!dir) throw usageError('nav walked layer: --walked <dir> (forge record walked) is required');
+		if (!o.out) throw usageError('nav walked layer: --out <layers dir>/walked is required');
+		const { openWalked } = require('../lib/nav/walked');
+		if (!openWalked(path.resolve(dir))) throw Object.assign(new Error(`nav walked: no walked ground at ${dir}`), { exit: 1 });
+		const L = require('../lib/nav/walked-layer');
+		const navDir = path.resolve(o.nav || NAV_ADDON);
+		fs.mkdirSync(o.out, { recursive: true });
+		for (const c of o.maps ? String(o.maps).split(',').map(Number) : [0, 1]) {
+			const meta = L.readMeta(navDir, c);
+			const layer = L.buildLayer(() => openWalked(path.resolve(dir)), { c, ...meta });
+			const doc = L.layerFile(layer, c, meta.cells);
+			fs.writeFileSync(path.join(o.out, `${c}.json`), JSON.stringify(doc, null, '\t') + '\n');
+			const bytes = Object.values(doc.clusters).reduce((a, s) => a + s.length, 0);
+			console.log(`nav walked layer ${c}: ${layer.clusterCount} clusters, ${layer.walkedCells} cells walked by 3+, ${bytes} bytes of fields -> ${path.join(o.out, `${c}.json`)}`);
+		}
+		return 0;
+	}
 	if (!dir) throw usageError('nav walked joins: --walked <dir> (forge record walked) is required');
 	if (!o.out) throw usageError('nav walked joins: --out <file.json> is required');
 	const walked = require('../lib/nav/walked').openWalked(path.resolve(dir));

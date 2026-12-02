@@ -101,3 +101,15 @@ test('a step join only where 5+ people step both ways between single floors the 
 	// every place the maps disagree with is listed, joined or not
 	assert.equal(places.length, 4);
 });
+
+test('the walked layer field reads back cell by cell, long runs included', () => {
+	const { encodeCluster, decodeCluster } = require('../tools/lib/nav/walked-layer');
+	const bits = new Uint8Array(128 * 128);
+	bits.fill(1, 100, 103);
+	bits.fill(1, 5000, 9000);
+	const s = encodeCluster(bits);
+	assert.match(s, /^[A-Za-z0-9+/]+$/);
+	assert.deepEqual(decodeCluster(s, 128), bits);
+	assert.equal(encodeCluster(new Uint8Array(16)), 'Q', '16 cells nobody walks: one run');
+	assert.equal(encodeCluster(Uint8Array.from([0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0])), 'FDI');
+});

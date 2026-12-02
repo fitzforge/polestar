@@ -73,6 +73,9 @@ pub struct LeffeStats {
 	pub hub_nodes: usize,
 	pub hub_clusters: usize,
 	pub hub_edges: usize,
+	/// Clusters given the walked layer (our_walked), and the entrance edges priced again there.
+	pub walked_clusters: usize,
+	pub walked_edges: usize,
 }
 
 /// What the walking maps take from the fixed places and from our grid besides his maps.
@@ -89,6 +92,9 @@ pub struct Extras<'a> {
 	/// The NPC and quest object spawns (pack/spawns.rs spawn_points, every map's): the spawn field holds the heights of
 	/// those where floors overlap. None: no spawn field.
 	pub spawns: Option<&'a [Place]>,
+	/// The walked layer of this map (the ground layers' walked/<map>.json, `nav walked layer`): per cluster its walked
+	/// field. None: no walked field.
+	pub walked: Option<&'a BTreeMap<u32, String>>,
 }
 
 fn read_field(src: &NavDir, meta: &Meta, field: &str, k: u32) -> Result<Option<Vec<u8>>, String> {
@@ -151,6 +157,7 @@ pub(super) struct Out {
 	pub(super) arc: Option<String>,
 	pub(super) graph: Option<String>,
 	pub(super) spawn: Option<String>,
+	pub(super) walked: Option<String>,
 	pub(super) areas: BTreeSet<u32>,
 	pub(super) stats: LeffeStats,
 	pub(super) max_degree: usize,
@@ -898,12 +905,14 @@ pub fn leffe_maps(dir: &Path, map: u32, cg: &CellGrid, extras: &Extras, ways: &[
 	let (mut joined, join_areas) = super::joins::apply(&geo, &mut outs, ways, cg, log)?;
 	joined.cuts = super::cuts::apply(&geo, &mut outs, map, log)?;
 	let hubbed = our_hubs(&geo, &mut outs, cg)?;
+	let walked = extras.walked.map(|w| our_walked(&geo, &mut outs, w)).transpose()?;
 	let mut maps = Maps {
 		class: Some(BTreeMap::new()),
 		zone: Some(BTreeMap::new()),
 		area: Some(BTreeMap::new()),
 		arc: Some(BTreeMap::new()),
 		spawn: extras.spawns.map(|_| BTreeMap::new()),
+		walked: walked.map(|_| BTreeMap::new()),
 		..Default::default()
 	};
 	let mut used = join_areas;
@@ -924,6 +933,9 @@ pub fn leffe_maps(dir: &Path, map: u32, cg: &CellGrid, extras: &Extras, ways: &[
 		put(&mut maps.graph, o.graph);
 		if let Some(m) = maps.spawn.as_mut() {
 			put(m, o.spawn);
+		}
+		if let Some(m) = maps.walked.as_mut() {
+			put(m, o.walked);
 		}
 		used.extend(o.areas);
 		maps.max_degree = maps.max_degree.max(o.max_degree);
@@ -949,6 +961,7 @@ pub fn leffe_maps(dir: &Path, map: u32, cg: &CellGrid, extras: &Extras, ways: &[
 	}
 	(st.places, st.unplaced) = placed;
 	(st.hub_nodes, st.hub_clusters, st.hub_edges) = hubbed;
+	(st.walked_clusters, st.walked_edges) = walked.unwrap_or((0, 0));
 	// zone: his, as stored
 	if let Some(z) = &meta.zone {
 		for (k, s) in z.iter().enumerate() {
@@ -1017,9 +1030,69 @@ fn our_hubs(g: &Geo, outs: &mut [(u32, Out)], cg: &CellGrid) -> Result<(usize, u
 	Ok(per.iter().fold((0, 0, 0), |(n, c, e), &(dn, de)| (n + dn, c + usize::from(dn > 0), e + de)))
 }
 
+/// #4960: the walked layer (the ground layers' walked/<map>.json, from players' recordings: where 3+ established
+/// players walked, `nav walked layer`) on the clusters it covers: the walked field, and each entrance edge inside such
+/// a cluster priced again for every profile by what the layer adds to its walk (a step onto ground nobody walks costs
+/// WALKED_OFF times; the yards stay), so the graph keeps to the ways players take as the router's grid searches do.
+/// -> (clusters, entrance edges priced again).
+fn our_walked(g: &Geo, outs: &mut [(u32, Out)], layer: &BTreeMap<u32, String>) -> Result<(usize, usize), String> {
+	let per: Vec<(usize, usize)> = outs
+		.par_iter_mut()
+		.map(|(k, o)| -> Result<(usize, usize), String> {
+			let Some(field) = layer.get(k) else { return Ok((0, 0)) };
+			let (Some(grid), Some(height)) = (o.grid.as_deref(), o.height.as_deref()) else { return Ok((0, 0)) };
+			let walk = walked_cells(field, g.c * g.c).map_err(|e| format!("leffe: walked: cluster {k}: {e}"))?;
+			// the field: a byte a cell, as the router reads it (zlib packs the runs)
+			o.walked = Some(walk.iter().map(|&b| b as char).collect());
+			let Some(s) = o.graph.as_deref() else { return Ok((1, 0)) };
+			let before = ingame::Cluster::decode(g.c, g.cs, g.zstep, grid, height, o.floor.as_deref(), o.class.as_deref(), o.area.as_deref(), o.arc.as_deref())
+				.map_err(|e| format!("leffe: walked: cluster {k}: {e}"))?;
+			let mut after = before.clone();
+			after.walk = Some(walk);
+			let mut rows = ingame::decode_graph(s).map_err(|e| format!("leffe: walked: cluster {k}: {e}"))?;
+			let edges = reprice(&before, &after, &mut rows, g.swim, 0..=NONE);
+			o.graph = Some(ingame::encode_graph(&rows)?);
+			Ok((1, edges))
+		})
+		.collect::<Result<_, String>>()?;
+	Ok(per.iter().fold((0, 0), |(c, e), &(dc, de)| (c + dc, e + de)))
+}
+
+/// A walked layer's runs (`nav walked layer`) as one byte a cell: 1 walked, 0 not.
+fn walked_cells(s: &str, n: usize) -> Result<Vec<u8>, String> {
+	let mut out = Vec::with_capacity(n);
+	let mut b = s.bytes();
+	let mut value = 0u8;
+	while let Some(first) = b.next() {
+		let (mut run, mut scale, mut d) = (0usize, 1usize, first);
+		loop {
+			let v = B64.iter().position(|&c| c == d).ok_or_else(|| format!("walked field: symbol {}", d as char))?;
+			if v < 32 {
+				run += v * scale;
+				break;
+			}
+			run += (v - 32) * scale;
+			scale *= 32;
+			d = b.next().ok_or("walked field: a run cut short")?;
+		}
+		out.extend(std::iter::repeat_n(value, run));
+		value ^= 1;
+	}
+	if out.len() != n {
+		return Err(format!("walked field: {} cells, not {n}", out.len()));
+	}
+	Ok(out)
+}
+
 /// Each entrance edge inside the cluster whose walk the hub bits changed for a side's profile (Alliance, Horde: the
 /// profile-free walk prices no hub), its cost moved by the change (cuts.rs reprice's way, both ways). -> edges changed.
 fn reprice_hubs(before: &ingame::Cluster, after: &ingame::Cluster, rows: &mut [Row], swim: f64) -> usize {
+	reprice(before, after, rows, swim, 0..=NONE - 1)
+}
+
+/// Each entrance edge inside the cluster whose walk changed from before to after for a profile of `profiles`, its
+/// cost moved by the change. -> edges changed.
+fn reprice(before: &ingame::Cluster, after: &ingame::Cluster, rows: &mut [Row], swim: f64, profiles: std::ops::RangeInclusive<usize>) -> usize {
 	let ends: Vec<Option<usize>> = rows.iter().map(|r| before.surface(r.cell as usize, r.layer as i32, 0.0)).collect();
 	let mut changed = 0;
 	for (r, row) in rows.iter_mut().enumerate() {
@@ -1027,11 +1100,12 @@ fn reprice_hubs(before: &ingame::Cluster, after: &ingame::Cluster, rows: &mut [R
 		if !row.edges.iter().any(|e| e.off == HERE) {
 			continue;
 		}
-		let costs: Vec<(Vec<f64>, Vec<f64>)> = (0..NONE).map(|p| (before.dijkstra(&[(s, 0.0, 0.0)], p, swim, false).0, after.dijkstra(&[(s, 0.0, 0.0)], p, swim, false).0)).collect();
+		let costs: Vec<(usize, Vec<f64>, Vec<f64>)> = profiles.clone().map(|p| (p, before.dijkstra(&[(s, 0.0, 0.0)], p, swim, false).0, after.dijkstra(&[(s, 0.0, 0.0)], p, swim, false).0)).collect();
 		for e in &mut row.edges {
 			let Some(Some(t)) = (e.off == HERE).then(|| ends.get(e.ent as usize).copied().flatten()) else { continue };
 			let mut moved = false;
-			for (p, (b, a)) in costs.iter().enumerate() {
+			for (p, b, a) in &costs {
+				let p = *p;
 				let add = a[t] - b[t];
 				if add.is_finite() && add.abs() > 1.0 {
 					e.cost[p] = cost_value(e.cost[p] as f64 + add);
@@ -1051,6 +1125,16 @@ mod tests {
 	/// `--ground cities`: ground no walk reaches is dropped inside the capitals only. A cluster of 2x2 cells whose first
 	/// column lies in a capital (world x under 1) and second outside, with a floor in an outside cell: nothing was
 	/// reached; the outside cells' surfaces and the floor count as reached (kept), the capital's do not.
+	/// A walked field reads back cell by cell: runs alternately not walked and walked, a run of 32 or more in two
+	/// symbols (100 = 4 + 3 * 32: "k" then "D"), and a field whose runs miss the cluster's cells is refused.
+	#[test]
+	fn a_walked_field_reads_back_its_runs() {
+		let cells = walked_cells("FDI", 16).unwrap();
+		assert_eq!(cells, [vec![0; 5], vec![1; 3], vec![0; 8]].concat());
+		assert_eq!(walked_cells("kDA", 100).unwrap(), vec![0; 100], "100 not walked, then 0 walked");
+		assert!(walked_cells("FD", 16).is_err(), "8 cells, not 16");
+	}
+
 	#[test]
 	fn ground_outside_the_capitals_is_kept_whatever_the_walks_reach() {
 		let frame = reach::Frame { x0: 0.0, y0: 0.0, cs: 1.0, ny: 1, c: 2, gx: 2, gy: 2 };

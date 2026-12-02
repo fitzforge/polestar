@@ -6,7 +6,7 @@
 //! The base cells (grid and height fields) are never edited: their strings are kept as written.
 
 use super::encode::{encode_areas, run_length, COST_MAX, YARDS_MAX};
-use super::{b32, enc, js_round, mult, zigzag, B64, PROFILES};
+use super::{b32, enc, js_round, mult, zigzag, B64, PROFILES, WALKED_OFF};
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, BinaryHeap};
 
@@ -153,6 +153,9 @@ pub struct Cluster {
 	pub links: Vec<(u32, u8, u8)>,
 	/// One-way arcs (from, to) -> yards * 4.
 	pub arcs: BTreeMap<(u32, u32), u32>,
+	/// The walked layer (the walked field, #4960): per local cell 1 where players walk; a step onto a node of a cell
+	/// without costs WALKED_OFF times. None: no layer, every step as without it.
+	pub walk: Option<Vec<u8>>,
 	// Derived by `index`: per cell its first floor node and count; per node its step mask and other moves.
 	first: Vec<u32>,
 	count: Vec<u8>,
@@ -257,6 +260,7 @@ impl Cluster {
 			steps: Vec::new(),
 			links: Vec::new(),
 			arcs: BTreeMap::new(),
+			walk: None,
 			first: Vec::new(),
 			count: Vec::new(),
 			lm: Vec::new(),
@@ -592,9 +596,14 @@ impl Cluster {
 	}
 
 	/// A step's cost into node v for profile p (PROFILES' index) at the swim factor: its length (cells) * cs * the
-	/// class multiplier, times swim in water (Path.lua search's relax, Balanced).
+	/// class multiplier, times swim in water, times WALKED_OFF onto a cell of the walked layer nobody walks (Path.lua
+	/// search's relax, Balanced).
 	pub fn step_cost(&self, v: usize, length: f64, p: usize, swim: f64) -> f64 {
-		length * self.cs * mult(self.cls[v], PROFILES[p]) * if self.val[v] == 2 { swim } else { 1.0 }
+		let cost = length * self.cs * mult(self.cls[v], PROFILES[p]) * if self.val[v] == 2 { swim } else { 1.0 };
+		match &self.walk {
+			Some(w) if w[self.cell(v)] == 0 => cost * WALKED_OFF,
+			_ => cost,
+		}
 	}
 
 	/// Dijkstra over the cluster from sources (node, cost, yards) for profile p: every node's cost and yards along
@@ -870,5 +879,26 @@ mod tests {
 		assert!(!out.contains(&(0, 2.0)));
 		let (g, _) = c.dijkstra(&[(0, 0.0, 0.0)], 2, 3.0, false);
 		assert!((g[15] - 8.0).abs() < 1e-9, "the arc's 8 yd: {}", g[15]);
+	}
+
+	/// #4960: with the walked layer a step onto a cell nobody walks costs WALKED_OFF times, one onto a walked cell as
+	/// before, so the cheapest way keeps to the walked cells where they make a short detour.
+	#[test]
+	fn a_step_off_the_walked_ground_costs_more_and_the_walk_keeps_to_it() {
+		let mut c = base();
+		c.index();
+		let (before, _) = c.dijkstra(&[(0, 0.0, 0.0)], 2, 3.0, false);
+		// walked: the first column (x 0) and the last row (y 3); node 3 is x 0, y 3, node 15 x 3, y 3
+		let mut walk = vec![0u8; C * C];
+		for i in 0..C {
+			walk[i] = 1;
+			walk[i * C + C - 1] = 1;
+		}
+		c.walk = Some(walk);
+		let (after, _) = c.dijkstra(&[(0, 0.0, 0.0)], 2, 3.0, false);
+		assert!((after[3] - before[3]).abs() < 1e-9, "along the walked column: as before");
+		let off = (1..C).map(|i| i * C + i).collect::<Vec<_>>();
+		assert!(after[off[0]] > before[off[0]], "the diagonal's first step lands off the walked ground");
+		assert!(after[15] <= before[15] * WALKED_OFF + 1e-9);
 	}
 }

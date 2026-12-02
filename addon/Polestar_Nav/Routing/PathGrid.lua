@@ -1039,6 +1039,13 @@ local function trim(st, size)
 end
 
 -- Cluster k of st decoded (its strings, above), false when it has no data.
+-- The walked layer of cluster k (the maps' walked field, #4960): a byte per local cell, 1 where 3+ established
+-- players walked it, 0 elsewhere (Path.lua reads it with string.byte); nil for a cluster without one (too few
+-- recordings there: its steps cost as without the layer).
+local function walkedCells(D, k)
+	return unpackField(D, "walked", k + 1)
+end
+
 local function grid(st, k)
 	local c = st.cl[k]
 	if c == nil then
@@ -1053,7 +1060,8 @@ local function grid(st, k)
 			return false
 		end
 		local area = unpackField(st.D, "area", k + 1)
-		local size = (c.bytes + (area and #area or 0)) / 1024
+		c.walked = walkedCells(st.D, k) or false
+		local size = (c.bytes + (area and #area or 0) + (c.walked and #c.walked or 0)) / 1024
 		trim(st, size)
 		st.cl[k], st.area[k], st.areaMarks[k] = c, area or false, nil
 		st.sizes[k], st.decoded, decodedKB = size, st.decoded + 1, decodedKB + size
@@ -1068,6 +1076,9 @@ local function grid(st, k)
 			end
 			if st.D.arc then
 				st.D.arc[k + 1] = nil
+			end
+			if st.D.walked then
+				st.D.walked[k + 1] = nil
 			end
 		end
 	end

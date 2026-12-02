@@ -27,10 +27,12 @@ local Costs = {
 -- edges keep Balanced's baked costs in every style; the style prices every grid step (searches, connections,
 -- refinement) and straightening. Fastest: the shortest walk (steep ground at 1.2 breaks near ties). Roads: a road
 -- way is taken up to 1 / 0.5 = 2 times longer, and hills cost more.
+-- WALKED: on a map with the walked layer (#4960), a step onto a cell 3+ players walked costs WALKED[1] times, onto
+-- one nobody walks (or fewer) WALKED[0] times, so a walk keeps to the ways players take; at least 1, so MIN holds.
 Costs.STYLES = {
-	fastest = { MULT = { [0] = 1.0, 1.0, 1.0, 1.2, 2.0, 1.0 }, MIN = 1.0 },
-	balanced = { MULT = Costs.MULT, MIN = Costs.MIN },
-	roads = { MULT = { [0] = 1.0, 0.5, 1.6, 4.0, 2.0, 1.0 }, MIN = 0.5 },
+	fastest = { MULT = { [0] = 1.0, 1.0, 1.0, 1.2, 2.0, 1.0 }, MIN = 1.0, WALKED = { [0] = 1.05, 1.0 } },
+	balanced = { MULT = Costs.MULT, MIN = Costs.MIN, WALKED = { [0] = 1.2, 1.0 } },
+	roads = { MULT = { [0] = 1.0, 0.5, 1.6, 4.0, 2.0, 1.0 }, MIN = 0.5, WALKED = { [0] = 1.2, 1.0 } },
 }
 
 -- A style name: "fastest", "balanced" or "roads"; anything else (nil, an unknown name) is "balanced".
@@ -45,6 +47,13 @@ end
 ---@return number
 function Costs.Min(style)
 	return Costs.STYLES[Costs.Style(style)].MIN
+end
+
+-- The walked layer's multipliers of style: [0] off the ground players walk, [1] on it.
+---@param style string?
+---@return table
+function Costs.Walked(style)
+	return Costs.STYLES[Costs.Style(style)].WALKED
 end
 
 -- The profile of a UnitFactionGroup value: "Alliance" or "Horde"; nil for anything else (no faction yet, neutral),

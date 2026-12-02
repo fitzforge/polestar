@@ -135,6 +135,7 @@ inputs=("leffe/PACK.json=$leffe_manifest")
 for f in index.json aids.json areas.json lifts.json; do [[ -f $NAV_GRID/$f ]] && inputs+=("grid/$f=$NAV_GRID/$f"); done
 inputs+=("layers/hubs.json=$NAV_LAYERS/hubs.json")
 [[ -f $NAV_LAYERS/roads/index.json ]] && inputs+=("layers/roads/index.json=$NAV_LAYERS/roads/index.json")
+for f in "$NAV_LAYERS"/walked/*.json; do [[ -f $f ]] && inputs+=("layers/walked/${f##*/}=$f"); done
 for f in zones.json map-frames.json travel.json spawnz.json; do inputs+=("data/forever/$f=$NAV_DATA/forever/$f"); done
 inputs+=("data/sources/wago/$wago/AreaTable.csv=$NAV_DATA/sources/wago/$wago/AreaTable.csv")
 inputs+=("data/crossings.json=$ROOT/data/crossings.json" "joins.json=$ROOT/rust/crates/forge-nav/src/pack/joins.json")
