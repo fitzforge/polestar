@@ -26,7 +26,6 @@ return {
 	-- Step 2: Sentry Point
 	-- {area:503} Sentry Point · {quest:1265} The Missing Diplomat · {npc:4967} Archmage Tervosh
 	-- plural, as words: Mudrock Burrowers = {npc:4398} Mudrock Burrower
-	-- was: ["Follow the road north-west out of Theramore to the watchtower at {area:503}. Mudrock Burrowers roam the marsh around it.\n{npc:4967} waits at the foot of the tower: once you have looked around, hand the quest in to him there, not in Theramore."] = "沿道路向西北离开塞拉摩，前往{area:503}的瞭望塔。泥石穴居龟在周围的沼泽中游荡。\n{npc:4967}在塔脚下等候：四处查看后，直接在那里向他交任务，不用回塞拉摩。"
 	["Follow the road north-west out of Theramore to the watchtower at {area:503}. Mudrock Burrowers roam the marsh around it.\nIf {quest:1265} isn't done yet: {npc:4967} waits at the foot of the tower once you have looked around. Hand the quest in to him there, not in Theramore, and take his next errand on the spot."] = "沿道路向西北离开塞拉摩，前往{area:503}的瞭望塔。泥石穴居龟在周围的沼泽里游荡。\n如果还没完成{quest:1265}，四处查看后，{npc:4967}会在塔脚下等你。就在塔下向他交任务并当场接下一个任务，别回塞拉摩交。",
 	-- {npc:4967} Archmage Tervosh
 	["{npc:4967}, at the tower"] = "{npc:4967}，在塔旁",
@@ -105,7 +104,6 @@ return {
 
 	-- Step 20: The Affray
 	-- {area:720} Fray Island · {area:391} Merchant Coast · {area:392} Ratchet · {npc:6236} Klannoc Macleod · {npc:6238} Big Will
-	-- was: ["On the ride north to {area:392}, {area:720} lies off the {area:391} south of the town: wade over the sand bar shallows. {npc:6236} sends four challengers and then {npc:6238} (level 33) at you, one at a time."] = "向北骑往{area:392}的路上，{area:720}位于镇子南边的{area:391}近海：涉水穿过沙洲浅滩。{npc:6236}会让四名挑战者和{npc:6238}（33级）依次与你交战。"
 	["{area:720} lies off the {area:391} just south of {area:392}: wade over the sand bar shallows. {npc:6236} sends four challengers and then {npc:6238} (level 33) at you, one at a time."] = "{area:720}在{area:391}近海，紧邻{area:392}南边。涉水穿过沙洲浅滩即可到达。{npc:6236}会让四名挑战者逐个上场，最后是{npc:6238}（33级）。",
 	-- {npc:6238} Big Will
 	["Defeat the challengers and {npc:6238}"] = "击败挑战者和{npc:6238}",
@@ -208,7 +206,6 @@ return {
 	-- Step 37: Bloodsail pirates: kill these as you meet them
 	["Bloodsail pirates: kill these as you meet them"] = "血帆海盗：沿途击杀以下目标",
 	-- {npc:2493} Dizzy One-Eye · {area:43} Wild Shore
-	-- was: ["Every Bloodsail drops Snuff and one of them carries {npc:2493}'s eye: take them from the Raiders and Mages (39-41) at the Bloodsail camp on the beach just north of town, where you found the letter. Leave the {area:43} camp south of town (Warlocks and Swashbucklers 41-43) for the level-48 visit."] = "每个血帆海盗都会掉落鼻烟，其中一个带着{npc:2493}的眼睛：去镇子北边不远的沙滩血帆营地（就是找到信的地方），从血帆袭击者和血帆法师（39-41级）身上获取。镇子南边的{area:43}营地（术士和暴徒，41-43级）留到48级再去。"
 	["Every Bloodsail drops Snuff and one of them carries {npc:2493}'s eye: take them from the Raiders and Mages (39-41) at the Bloodsail camp on the beach just north of town, where you found the letter. Leave the {area:43} camp south of town (Warlocks and Swashbucklers 41-43) for the level-48 visit.\nCareful: Rippa (44, a rare crocolisk) swims the shore beside the camp: stay out of the water."] = "血帆海盗都会掉落鼻烟，其中一个还带着{npc:2493}的眼睛。去镇子北边不远的海滩，在找到信件的那个血帆营地击杀血帆袭击者和血帆法师（39-41级），收集这两样东西。镇南{area:43}的营地有41-43级的血帆术士和血帆流氓，留到48级再去。\n小心44级稀有鳄鱼瑞帕。它就在营地旁的近岸水域游动，别下水。",
 
 	-- Step 38: Gorilla hills

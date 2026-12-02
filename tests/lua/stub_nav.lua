@@ -86,7 +86,7 @@ function Compat.IsIndoors() return nav.indoors end
 function Compat.IsSwimming() return nav.swimming end
 function Compat.GetPlayerSpeed() return nav.speed or 0 end
 function Compat.GetMapName(map) return nav.maps[map] and nav.maps[map].name end
-function Compat.GetPlayerInfo() return { name = "Testchar", level = nav.level, faction = nav.faction, class = nav.class } end
+function Compat.GetPlayerInfo() return { name = "Testchar", level = nav.level, faction = nav.faction, class = nav.class, race = nav.race } end
 function Compat.GetPlayerLevel() return nav.level end
 function Compat.GetPlayerFaction() if nav.faction == "Alliance" or nav.faction == "Horde" then return nav.faction end end
 function Compat.GetItemCount(id) return nav.items[id] or 0 end
@@ -118,6 +118,8 @@ nav.hearthCooldown = nil -- { start, duration }
 nav.taxiMap = nil -- { mapID = n, nodes = { nodeID | { nodeID, state }, ... } } while the flight map is open (state 1 = Reachable)
 
 function GetUnitSpeed(unit) if unit == "player" then return nav.speed or 0, nav.runSpeed, 0, 0 end end
+-- GetUnitSpeed's run speed (a mount's while mounted), as Core/Compat.lua reads it.
+function Compat.GetRunSpeed() return select(2, GetUnitSpeed("player")) end
 C_Container = {}
 function C_Container.GetItemCooldown(id)
 	local cd = id == 6948 and nav.hearthCooldown

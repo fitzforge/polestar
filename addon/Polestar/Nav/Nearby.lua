@@ -275,7 +275,10 @@ end
 
 -- The spawns of the Codex NPCs with `role` on the player's side, outside
 -- instances. A class's own flight master (Nav.TaxiNpcClass: Nighthaven's fly
--- Druids only, from their gossip) is a flight master for that class alone.
+-- Druids only, from their gossip) is a flight master for that class alone,
+-- and of its taxi node's side alone (Nav.TaxiNpcSide), whatever side the
+-- Codex gives the NPC (#4609: Bunthen Plainswind, none, flies the Horde's
+-- Druids; an Alliance Druid beside him was sent to him, not to Silva).
 -- A rare whose spawns lie more than WANDER yards from their middle is no
 -- service place: it wanders between them and is often not up (#3432: Mount
 -- Hyjal's Pexmit, "Someone's Minion", a rare merchant with 8 spawns across the
@@ -313,11 +316,15 @@ local function rolePlaces(role)
 	local info = C.GetPlayerInfo and C.GetPlayerInfo()
 	local code = info and FACTION[info.faction]
 	local only = role == "flightmaster" and Nav.TaxiNpcClass
+	local side = role == "flightmaster" and Nav.TaxiNpcSide
+	local mask = info and (info.faction == "Alliance" and 1 or info.faction == "Horde" and 2) or nil
 	list = {}
 	for _, id in ipairs(X.WithRole(role)) do
 		local npc = X.Npc(id)
 		local class = only and only(id)
-		if npc and not npc.instance and friendly(npc.faction, code) and not (class and class ~= (info and info.class)) and not wanders(npc, C) then
+		local flies = side and side(id)
+		if npc and not npc.instance and friendly(npc.faction, code) and not (class and class ~= (info and info.class))
+			and not (flies and flies ~= 3 and flies ~= mask) and not wanders(npc, C) then
 			for _, s in ipairs(npc.spawns or {}) do
 				local c, wx, wy = C.MapToWorld(s.map, s.x, s.y, s.f)
 				if c then

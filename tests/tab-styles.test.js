@@ -348,3 +348,28 @@ emit({ strip = strip, edge = edge, underline = underline })`);
 	assert.deepEqual(out.edge, across);
 	assert.deepEqual(out.underline, across);
 });
+
+// The settings preview's copy over a stand-in engine with no step total (tests/lua/stub_ui.lua's) draws its
+// navigator's count, a profession tab's section counter included, without an error.
+test('a copy of the window draws its tabs and step count over an engine with no step total', () => {
+	const [out] = runAddon({
+		stubs: ['stub_ui.lua'],
+		addons: [{ name: 'Polestar', files: ['Core/Core.xml', 'Theme/Theme.xml', 'UI/UI.xml'] }],
+		script: `uistub.install()
+stub.login()
+Polestar.UI.LoadOptions()
+local GF = Polestar.UI.GuideFrame
+uistub.openTabs({ { uistub.elwynn, 3 }, { uistub.tailoring, 2 }, { uistub.stormwindRep, 2 } }, 2)
+stub.advance(1)
+local content = {}
+for _, k in ipairs(GF.CONTENT) do
+	content[k] = function(...) local E = Polestar.Engine; if E[k] then return E[k](...) end end
+end
+local copy = GF.Copy(UIParent, content)
+Polestar.Set("guideWindow.tabStyle", "strip"); stub.advance(1)
+copy.Draw()
+emit({ count = copy.parts.nav.Steps.Count:GetText(), side = copy.parts.tabSide ~= nil and copy.parts.tabSide:IsShown() })`,
+	}).emitted;
+	assert.equal(typeof out.count, 'string');
+	assert.equal(out.side, true);
+});
