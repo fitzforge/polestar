@@ -3559,10 +3559,10 @@ L["Routes may start with a Teleport spell you know when it is faster: a mage's c
 L["Say when I've outlevelled a guide"] = "我的等级超过指南时提醒"
 L["A notice in the guide window, once per guide each session, when your level is past the guide's, with a guide that fits your level. Off: no notice; the guide stays as it is."] = "当你的等级超过指南的等级时，在指南窗口显示提醒，每个指南每次登录一次，并附上适合你等级的指南。关闭：不提醒；指南保持不变。"
 L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one, when buying it and teleporting beats the route."] = "对于没有传送符文的法师，当购买并传送比路线更快时，也显示附近出售符文的商人。"
--- L["A pause outside a dungeon lasts"] = ""
--- L["How long a pause waits for you to go into a dungeon before Polestar resumes by itself. Inside, it lasts until you are back out alive. With \"Until I resume it\", only you end it."] = ""
--- L["Until I resume it"] = ""
--- L["What your profession guide still buys at the Auction House: each material, how many, and its price when known. The guide window's menu and the step's shopping list open it too."] = ""
+L["A pause outside a dungeon lasts"] = "地下城外暂停时长"
+L["How long a pause waits for you to go into a dungeon before Polestar resumes by itself. Inside, it lasts until you are back out alive. With \"Until I resume it\", only you end it."] = "如果在设定时间内没有进入地下城，Polestar 会自动恢复。进入地下城后，暂停会持续到你活着离开。选择“手动恢复”可取消地下城外的自动恢复倒计时。"
+L["Until I resume it"] = "手动恢复"
+L["What your profession guide still buys at the Auction House: each material, how many, and its price when known. The guide window's menu and the step's shopping list open it too."] = "列出专业指南仍需从拍卖行购买的材料，以及各自的数量和已知价格。也可从指南窗口菜单或步骤中的采购清单打开。"
 
 -- Rares/Rares.lua
 L["Raid warning"] = "团队通知"
@@ -5729,11 +5729,11 @@ L["Polestar is already paused."] = "Polestar 已处于暂停状态。"
 L["Usage: /polestar pause [on | off]"] = "用法：/polestar pause [on | off]"
 L["Pause the guide: the arrow and the guide window step aside, and it resumes by itself when you leave the dungeon alive (on, off)"] = "暂停指南：箭头和指南窗口会让位，你活着离开地下城后会自动恢复（on, off）"
 L["Resume a paused guide"] = "恢复已暂停的指南"
--- L["1 hour"] = ""
--- L["2 hours"] = ""
--- L["4 hours"] = ""
--- L["8 hours"] = ""
--- L["Paused for %s without a dungeon: Polestar resumed."] = ""
+L["1 hour"] = "1 小时"
+L["2 hours"] = "2 小时"
+L["4 hours"] = "4 小时"
+L["8 hours"] = "8 小时"
+L["Paused for %s without a dungeon: Polestar resumed."] = "已暂停 %s，期间未进入地下城。Polestar 已恢复。"
 
 -- UI/StepList.lua
 L["Skipped for you"] = "已为你跳过"
@@ -5788,9 +5788,9 @@ L["Partial estimate for remaining quest items: %s"] = "剩余任务物品的部�
 L["Estimated total for remaining quest items: %s"] = "剩余任务物品的估计总价：%s"
 L["Auction House busy, try again"] = "拍卖行繁忙，请重试"
 L["Wait…"] = "请稍候…"
--- L["Materials: about %s"] = ""
--- L["Materials: about %s for %d of %d (others not priced yet)"] = ""
--- L["Shopping list (%d)"] = ""
+L["Materials: about %s"] = "材料费用：约 %s"
+L["Materials: about %s for %d of %d (others not priced yet)"] = "材料费用：约 %s（%d/%d 种有价格）"
+L["Shopping list (%d)"] = "采购清单（%d）"
 
 -- UI/Materials.lua
 L["Open %s"] = "打开%s"
@@ -6284,7 +6284,7 @@ L["from level %d"] = "%d级起"
 L["Click to pick it"] = "点击选择"
 L["Off in Settings"] = "已在设置中关闭"
 L["Show this guide's node spawns"] = "显示此指南的刷新点"
--- L["Open the shopping list"] = ""
+L["Open the shopping list"] = "打开采购清单"
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "%2$s，%1$s附近"
@@ -6320,7 +6320,7 @@ L["%s spawns on your map"] = "%s刷新点显示在地图上"
 -- L["%s is done inside %s."] = ""
 
 -- UI/RowItems.lua
--- L["Click to use it."] = ""
+L["Click to use it."] = "点击使用。"
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "返回%s"
