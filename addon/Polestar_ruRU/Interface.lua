@@ -3587,6 +3587,8 @@ L["Hiding Polestar leaves the arrow, its travel button and its arrival sound. Th
 L["How near the middle of its spawn area you must be for a suggestion to show. It goes again a little further out."] = "Насколько близко к центру области появления нужно быть, чтобы показать подсказку. Она исчезает чуть дальше."
 L["Flight paths you pass"] = "Маршруты полета по пути"
 L["Also a friendly flight master near you whose flight path you haven't learned yet. Learning it ticks the guide's later step for it too."] = "Также дружественный распорядитель полетов рядом с вами, чей маршрут полета вы еще не изучили. Если изучить его, более поздний шаг гайда для него тоже будет отмечен."
+L["Flight paths: how far out of your way"] = "Маршруты полета: насколько в стороне"
+L["The seconds of extra walking a flight master whose flight path you haven't learned may cost, to it and back on your way. One in the town you are in always shows; 0 keeps to those."] = "Сколько секунд лишнего пути может стоить распорядитель полетов, чей маршрут полета вы еще не изучили: до него и обратно на маршрут. Распорядитель в городе, где вы находитесь, показывается всегда; 0 — только такие."
 L["Detour captions"] = "Подписи об обходе"
 L["Under a walk in the journey, say when it goes round a town of the other faction: \"Detour around Southshore\". It only says so: the route and the arrow stay as they are."] = "Под пешим участком пути пишет, когда он обходит город другой фракции: «Обход: Южнобережье». Только пишет: маршрут и стрелка не меняются."
 L["Manual check-offs and skips, current guide, from your last quest progress on."] = "Ручные отметки и пропуски, текущий гайд, начиная с последнего продвижения по заданиям."

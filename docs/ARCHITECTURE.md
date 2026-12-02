@@ -2466,16 +2466,25 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   for the character's faction or neutral, and its class, that Nav does not
   know, once a flight map has opened on that continent for the character,
   `flags.taxiSeen`, below; on another, none: one not known there may have
-  been learnt before Polestar ran, #1795) within the
-  radius is a line of its own, kind "flight": "Learn the flight path at
+  been learnt before Polestar ran, #1795) little out of the way
+  is a line of its own, kind "flight": "Learn the flight path at
   Thelsamar" (the node's name in the client's language before the comma),
   under it the later step whose `getfp` learns it ("Step 25"), else "Flight
   path"; a click leads the arrow there (the waypoint's step is `FLY_STEP`,
   -2, which no guide step has). One at a time, after the quest lines (it
   joins only while fewer than `HERE_SHOW` show), measured to the flight
-  master as an objective is (`HERE_RADIAL`: the radius, `HERE_CLEAR`, the
-  walk check), with the lines' dismiss, expiry and blocks; not while a timed
-  quest's clock runs. Candidates: `Own.hereFly` (`Own.hereFlyBuild`, with
+  master as a hand-in is (#4965: a player goes further out of the way for a
+  flight path than for ten mobs): its detour (`Own.hereDetour`) at most
+  `behavior.whileHereFlightSeconds` (60 s by default, 0 to 180, Options'
+  "Flight paths: how far out of your way" under "Flight paths you pass"),
+  or any detour within `HERE_TOWN` yards while the player rests in a town
+  (0: those only); never past `e.far` yards (`HERE_FAR`, or the walk there
+  and back in its seconds when that is further: 504 yd at 180 s); the
+  hand-in's walk check (`Own.hereTurninOk`: another floor, a long way round
+  in town, the router's detour), turned away checked again later
+  (`Own.hereWalkWait`); with the lines' dismiss, expiry and blocks; not
+  while a timed quest's clock runs. The kill and collect radius
+  (`behavior.whileHereRadius`) is not theirs. Candidates: `Own.hereFly` (`Own.hereFlyBuild`, with
   each build), each travel-data node's goal (at the node's own world point)
   and entry kept while the node is (`Own.hereFlyOf`, weak by node), so a
   dismiss holds across builds. Learning it (the flight map, "New flight path

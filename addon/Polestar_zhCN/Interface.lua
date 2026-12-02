@@ -3465,6 +3465,8 @@ L["Hiding Polestar leaves the arrow, its travel button and its arrival sound. Th
 L["How near the middle of its spawn area you must be for a suggestion to show. It goes again a little further out."] = "你需要离其刷新区域中心多近，推荐才会出现。稍微走远一点后它会再次消失。"
 L["Flight paths you pass"] = "途经的飞行路线"
 L["Also a friendly flight master near you whose flight path you haven't learned yet. Learning it ticks the guide's later step for it too."] = "也包括附近你尚未学会其飞行路线的友方飞行管理员。学会后，指南中之后对应的步骤也会一并完成。"
+L["Flight paths: how far out of your way"] = "飞行路线：可偏离路线多远"
+L["The seconds of extra walking a flight master whose flight path you haven't learned may cost, to it and back on your way. One in the town you are in always shows; 0 keeps to those."] = "前往你尚未学会其飞行路线的飞行管理员允许额外步行的秒数（前往再回到路线上）。你所在城镇中的总会显示；设为 0 则只显示这些。"
 L["Detour captions"] = "绕行说明"
 L["Under a walk in the journey, say when it goes round a town of the other faction: \"Detour around Southshore\". It only says so: the route and the arrow stay as they are."] = "在行程中的步行路段下方，说明它何时绕开敌对阵营的城镇：“绕开南海镇”。只是提示：路线和箭头保持不变。"
 L["Manual check-offs and skips, current guide, from your last quest progress on."] = "当前指南中，从最近一次任务进度起的手动勾选和跳过。"

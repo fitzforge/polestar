@@ -2399,6 +2399,14 @@
    "at": [
     "Guide > Automation > Quests"
    ]
+  },
+  {
+   "id": "behavior.whileHereFlightSeconds",
+   "kind": "slider",
+   "label": "Flight paths: how far out of your way",
+   "at": [
+    "Guide > Window > Dynamic Questing"
+   ]
   }
  ]
 }
