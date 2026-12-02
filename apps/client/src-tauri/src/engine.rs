@@ -740,13 +740,17 @@ impl Engine {
 	/// Puts Polestar's newest releases from the last check into the Polestar folder's ClientInfo.lua
 	/// (docs/RECORDING.md "Client info"), for the addon's update card. After each check, after
 	/// Polestar is installed or updated (the release ships the file empty) and after every look for
-	/// the game (which also catches a Polestar updated another way); only a changed file is written.
+	/// the game (which also catches a Polestar updated another way); only a changed file is written,
+	/// and never into a folder named Polestar that isn't Polestar.
 	pub fn sync_client_info(&self) {
 		let state = self.lock();
-		let Some(dir) = state.install.as_ref().map(|i| i.addons_dir().join("Polestar")) else { return };
+		let Some(addons_dir) = state.install.as_ref().map(|i| i.addons_dir()) else { return };
 		let Some(info) = state.catalog.as_ref().and_then(|c| crate::clientinfo::info(c.releases.get("polestar").into_iter().flatten(), c.at / 1000)) else { return };
 		drop(state);
-		if let Err(e) = crate::clientinfo::write(&dir, &info) {
+		if crate::addons::product("polestar").is_some_and(|p| crate::addons::foreign(&addons_dir, p)) {
+			return;
+		}
+		if let Err(e) = crate::clientinfo::write(&addons_dir.join("Polestar"), &info) {
 			eprintln!("could not write ClientInfo.lua: {e}");
 		}
 	}

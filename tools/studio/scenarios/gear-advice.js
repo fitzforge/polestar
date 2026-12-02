@@ -173,7 +173,6 @@ module.exports = {
 	place: { map: 1413, x: 62.29, y: 39.03, zone: 'The Barrens', subzone: 'Ratchet' },
 	settings: { 'behavior.offerClassQuests': false },
 	data: { items: CHOICES },
-	stubs: skins.stubs,
 	art: skins.art,
 	setup: SETUP,
 	capture: ['PolestarGuideFrame', 'GameTooltip'],

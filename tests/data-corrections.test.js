@@ -655,6 +655,14 @@ test('Daniel Stitchsong stands at the reported Three Corners spot in live coordi
 	}, 'replace the old Redridge point rather than keeping it as another destination');
 });
 
+// Shuurajou (#4944): Halligan Turner stands at 41.15,62.94 live in Turner's Logging Camp (all 41 people in
+// data/npc-floors.json opened his window there); the compiled Riverglades guide led to 40.71,63.43, about 25 yd off.
+test('Halligan Turner stands where players open his window at Turner\'s Logging Camp (#4944)', () => {
+	assert.deepEqual(corrections.npcs[256438]?.addSpawns, {
+		2548: { f: 'l', pts: [[41.2, 62.9]] },
+	}, 'replace the Riverglades point rather than keeping the old one as another destination');
+});
+
 // rockzors (#1235), JonnyDisco (#1250): Image of Archmage Modera offers Heart of Disruption only once the level 30 lead-in
 // is handed in to her: An Alarming Request (92432) for the Alliance, Blood in the Streets (92434) for the Horde. The data
 // had the lead-ins as optional, so the City of Dalaran pick-up guide sent level 28 characters to Silverpine for nothing.
@@ -1110,13 +1118,16 @@ test('Oasis comes after Tooga\'s Quest (#3546)', () => {
 	assert.deepEqual(corrections.quests[97540].set.pre, [1560]);
 });
 
-// #3171, #3392, #3522: the live server describes none of Duke Hydraxis's chain, nor Attunement to the Core, and two
+// #3171, #3392, #3522, #4979: the live server describes none of Duke Hydraxis's chain, nor Attunement to the Core, and two
 // players at 56 and 60 were offered nothing by him: the quests leave the data until the Molten Core opens.
-test('Duke Hydraxis\'s chain and Attunement to the Core leave the data while the Molten Core is closed (#3171, #3392, #3522)', () => {
+test('Duke Hydraxis\'s chain and Attunement to the Core (7848 and the Classic 7487) leave the data while the Molten Core is closed (#3171, #3392, #3522, #4979)', () => {
 	for (const q of [6804, 6805, 6821, 6822, 6823, 6824, 7486, 7848]) {
 		assert.equal(corrections.quests[q].remove, true, `quest ${q}`);
 		assert.ok(corrections.quests[q].source.some((s) => s.kind === 'eg'), `quest ${q}: the live scans`);
 	}
+	// 7487 is the Classic row 7848 replaced; Lookup built its guide from it (#4979), so it goes the same way.
+	assert.equal(corrections.quests[7487].remove, true, 'quest 7487');
+	assert.ok(corrections.quests[7487].source.some((s) => s.kind === 'recording'), 'quest 7487: the recordings');
 });
 
 // Zack (#3338): Scout Bloodfist and Rifleman Torrig are not in the world, and nobody has done their quests.
@@ -1187,12 +1198,14 @@ test('Horde Triage (6622) is completed at Doctor Gregory Victor in Hammerfall (#
 });
 
 // 司徒王朗 (#4157): Mother's Milk's line "Milked" ticks when Ragged John milks a player Mother Smolderweb has poisoned;
-// typed as a talk, the Blackrock Spire hand-in guide sent players to talk to him without the poison.
-test("Mother's Milk (4866) is an event, not a talk at Ragged John (#4157)", () => {
+// typed as a talk, the Blackrock Spire hand-in guide sent players to talk to him without the poison. With no place,
+// the hand-in guide after the run only said "Not finished yet" while the player, still poisoned, went elsewhere:
+// the event is at Ragged John, the quest's own giver and ender.
+test("Mother's Milk (4866) is an event at Ragged John, not a talk (#4157)", () => {
 	const objs = corrections.quests[4866].set.objectives;
 	assert.equal(objs.length, 1, 'one objective');
 	assert.deepEqual([objs[0].type, objs[0].id, objs[0].text], ['event', null, 'Milked']);
-	assert.ok(!('map' in objs[0]), 'no place: the hand-in guide lists it as not finished');
+	assert.deepEqual([objs[0].map, objs[0].f, objs[0].x, objs[0].y], [1428, 'l', 65.06, 23.69], "Ragged John's spot at Flame Crest");
 });
 
 // Moduki (#4188): Kodo Roundup's kodos are tamed with the Kodo Kombobulator and counted at Smeed's camp; the quest
@@ -1204,4 +1217,54 @@ test('Kodo Roundup (5561) is a use of the Kodo Kombobulator on the kodos, then a
 	assert.deepEqual([p.item, p.npcs], [13892, corrections.quests[5561].set.objectives[0].credit]);
 	assert.deepEqual(m.steps.map((s) => s.action), ['use-item', 'talk']);
 	assert.match(m.steps[0].fact, /Don't kill it/);
+});
+
+// imp (#4454): Watch Yer Back has a quest-log line, "Speak with Sully", that ticks at Sully McCleary's window before
+// the hand-in to him; with no objective in our data the Alcaz Prison pick-up guide only said to hand it in.
+test('Watch Yer Back (95196) is a talk with Sully McCleary before the hand-in (#4454)', () => {
+	const objs = corrections.quests[95196].set.objectives;
+	assert.equal(objs.length, 1, 'one objective');
+	assert.deepEqual([objs[0].type, objs[0].id, objs[0].count], ['talk', 260271, 1]);
+});
+
+// imp (#4455): The Return of the King?'s eavesdropping is done in the SI:7 Disguise Kit, relieving the guard at the
+// Theramore Mage Tower; the pick-up guide said nothing of either.
+test('The Return of the King? (95198) says to use the SI:7 Disguise Kit and relieve the guard (#4455)', () => {
+	const m = require('../data/mechanics-public.json').quests[95198];
+	assert.deepEqual(m.steps.map((s) => s.action), ['use-item', 'talk']);
+	assert.equal(m.steps[0].item.id, 269000);
+	assert.match(m.steps[1].fact, /Theramore Guard/);
+});
+
+// Pooker (#4508): Anastasia Hartwell refuses Tabetha's Task to a player who has taken Stinglasher (7731), which the
+// Horde route takes at Camp Mojache; Lookup's Zul'Farrak pick-up guide still sent such a player to her.
+test("Tabetha's Task (2861) is closed for good once Stinglasher (7731) is taken (#4508)", () => {
+	assert.deepEqual(corrections.quests[2861].set.excl, [7731]);
+	assert.ok(closedByOf(2861, { 2861: { id: 2861, breadcrumbFor: 2846, excl: [7731] } }).includes(7731), 'Lookup reads it as closing the lead-in');
+});
+
+// Maraudon's quests out in the caves (#4379): the pick-up guide's steps had the rows but not how they are done.
+test("The Pariah's Instructions and Vyletongue Corruption say how they are done, and what is left inside (#4379)", () => {
+	const { quests } = require('../data/mechanics-public.json');
+	const how = (id) => quests[id].steps.slice().sort((a, b) => a.n - b.n).map((s) => s.fact).join(' ');
+	assert.match(how(7067), /Nameless Prophet.*first.*Amulet of Spirits/);
+	assert.match(how(7067), /amulet on each Khan's spirit/);
+	assert.match(how(7067), /Maraudos and Veng, are inside/);
+	assert.match(how(7067), /use one of the gems/);
+	for (const id of [7029, 7041]) {
+		assert.match(how(id), /Coated Cerulean Vial at the orange crystal pool/);
+		assert.match(how(id), /Inside Maraudon/);
+	}
+	assert.match(how(2930), /3005-A.*outside the instance.*Inside Gnomeregan/);
+	assert.match(how(4201), /Nagmara's Vial.*Golakka Crater/);
+	assert.match(how(4743), /Unforged Seal.*Orb of Draconic Energy/);
+	assert.match(how(2926), /Irradiated Invader.*outside Gnomeregan's door/);
+});
+
+// #4454's sweep: the Horde's Alcaz Prison chain has the same kind of quest. Right Place, Wrong Time's one line,
+// "Speak with Sergeant Ulka", ticks at his window before the hand-in to him (25 people in players' recordings).
+test('Right Place, Wrong Time (95285) is a talk with Sergeant Ulka before the hand-in (#4454)', () => {
+	const objs = corrections.quests[95285].set.objectives;
+	assert.equal(objs.length, 1, 'one objective');
+	assert.deepEqual([objs[0].type, objs[0].id, objs[0].count], ['talk', 260383, 1]);
 });
