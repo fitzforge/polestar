@@ -490,7 +490,10 @@ end
 -- still not complete: Own.abandonIfUndone), `starters`: a plain
 -- `collect` of an item (no quest) -> the accept after it in its step that
 -- the item starts (`accept <q> item <item>`, no giver: Ursangous's Paw
--- before The Hunt Continues), as Own.starterTaken pairs them, the goals
+-- before The Hunt Continues), as Own.starterTaken pairs them, `tools`: a
+-- plain `collect` (no quest) of an item one quest of the guide `use`s
+-- (`use <item> quest <q>`, any step) -> that use goal (#4703: the Flame in a
+-- Bottle from the Box of Incendiaries for Scarlet Diversions), the goals
 -- at each NPC (`at[npc]`) or object (`at[-object]`), the same entries,
 -- `needs[p]`: the quests whose accept here cannot be taken without p (p is
 -- in its `preAll`, or its one `pre`), and `escorts[q]`: the escorts the
@@ -519,8 +522,10 @@ end
 local function layoutOf(g)
 	local l = Own.layoutCache[g.steps]
 	if l then return l end
-	l = { stepOf = {}, accepts = {}, turnins = {}, abandons = {}, drops = {}, starters = {}, at = {}, needs = {} }
+	l = { stepOf = {}, accepts = {}, turnins = {}, abandons = {}, drops = {}, starters = {}, tools = {}, at = {}, needs = {} }
 	local firstCollect = {}
+	-- Item -> the one quest goal that uses it, false when several quests do.
+	local usedIn, untied = {}, {}
 	for s, step in ipairs(g.steps) do
 		for gi, goal in ipairs(step.goals) do
 			l.stepOf[goal] = s
@@ -563,6 +568,15 @@ local function layoutOf(g)
 					byQuest[goal.quest] = goal
 				end
 			end
+			if goal.t == "use" and goal.quest and goal.item then
+				local u = usedIn[goal.item]
+				if u == nil then
+					usedIn[goal.item] = goal
+				elseif u and u.quest ~= goal.quest then
+					usedIn[goal.item] = false
+				end
+			end
+			if goal.t == "collect" and not goal.quest and goal.item then untied[#untied + 1] = goal end
 			if goal.t == "collect" and not goal.quest and goal.item and (goal.count or 1) == 1 then
 				for j = gi + 1, #step.goals do
 					local a = step.goals[j]
@@ -582,6 +596,10 @@ local function layoutOf(g)
 				list[#list + 1] = { s = s, key = s .. ":" .. gi, step = step, goal = goal }
 			end
 		end
+	end
+	for _, goal in ipairs(untied) do
+		local u = not l.starters[goal] and usedIn[goal.item]
+		if u then l.tools[goal] = u end
 	end
 	-- An escort is a choice (#3439): a quest with a required accept carrying
 	-- the compiled `escort`, unless a step's `when` asks about it already
@@ -1130,8 +1148,11 @@ end
 -- least the "minimum upgrade" better than what is worn) rates the item an
 -- upgrade. When it cannot judge (gear advice off, the item's stats or the
 -- spec's weights unknown) the item counts as one, so the step is shown and
--- the player decides.
+-- the player decides. The advice reads the bags and the gear as a whole
+-- (Own.upgradeAsked): once a guide has asked for it, every bag change and
+-- every new verdict (GEAR_UPDATED) is weighed.
 function Own.isUpgrade(item)
+	Own.upgradeAsked = true
 	local G, link = ns.Gear, "item:" .. item
 	if not (G and G.IsEnabled and G.IsEnabled() and G.CompareToEquipped(link)) then return true end
 	return G.IsUpgrade(link) and true or false
@@ -2205,14 +2226,24 @@ function Own.feederIndex(g)
 					seen[from] = true
 					further[#further + 1] = from
 					read[#read + 1] = from
-					local starters = layoutOf(fg).starters
+					local fl = layoutOf(fg)
+					local starters, tools = fl.starters, fl.tools
 					for s, step in ipairs(fg.steps) do
 						if not step.feeder and Guides.Matches(step.only, player) and Own.dungeonStepMayHold(step) then
 							for _, goal in ipairs(step.goals) do
 								-- The collect of an item that starts a quest goes with that quest's
-								-- accept (#2494: Margol's Horn before The Horn of the Beast).
-								local starts = starters[goal]
-								local q = goal.quest or (starts and starts.quest)
+								-- accept (#2494: Margol's Horn before The Horn of the Beast); the
+								-- collect of an item a quest uses goes with its work (#4703: the
+								-- Flame in a Bottle before Scarlet Diversions' tent), from the step
+								-- whose `when` holds now: the giver's for a character without the
+								-- quest, the crate's own (`when onquest`) for one who holds it; not
+								-- for a character who already carries it (its `when !has` would hide
+								-- the step, but filed here its cost would still count). Tied by the
+								-- guide's `use` rows, not Own.collectFor: the feeder plan is laid out
+								-- before the quest database may have loaded (layoutOf is cached).
+								local starts, tool = starters[goal], tools[goal]
+								if tool and (not Own.whenMayHold(step) or (Compat().GetItemCount(goal.item) or 0) >= (goal.count or 1)) then tool = nil end
+								local q = goal.quest or (starts and starts.quest) or (tool and tool.quest)
 								if q and Guides.Matches(goal.only, player) then
 									local list = idx.goals[q]
 									if not list then
@@ -5925,6 +5956,22 @@ goalDone = function(s, g, goal)
 	row[g] = { a, b, c, d, e, goal = goal }
 	return a, b, c, d, e
 end
+-- Where the player stands against the run of a dungeon pick-up guide's way in (goal.run, the
+-- dungeon's key): "in" inside that dungeon, "back" out of it before the run is over
+-- (Dungeons.Run.BackIn: the way leads back in), nil otherwise or for another goal.
+function Own.backIn(goal)
+	local R = goal.run and ns.Dungeons and ns.Dungeons.Run
+	if not R then return nil end
+	if R.Key() == goal.run then return "in" end
+	return R.BackIn(goal.run) and "back" or nil
+end
+
+-- The player's own tick on goal g of step s (not a result the Engine latched).
+function Own.ticked(s, g)
+	local m = ns.CharState().manual[guide.id]
+	return m ~= nil and m[Own.key(s, g)] == "tick"
+end
+
 function Own.goalDoneLive(s, g, goal)
 	local t = goal.t
 	local C = Compat()
@@ -5934,6 +5981,14 @@ function Own.goalDoneLive(s, g, goal)
 	-- earlier attempt is in completion history or has a stored check-off.
 	-- Keep questDone's history intact for prerequisites and predicates.
 	if t == "turnin" and goal.currentLog then return not C.IsOnQuest(goal.quest) end
+	-- A dungeon pick-up guide's way in (`run`: Dungeons/Pickup.lua): done inside the dungeon however the
+	-- player got in; out of it before the run is over it leads back in, whatever arrival or latch stood,
+	-- unless the player ticked it (Own.backIn, #4869).
+	if goal.run then
+		local back = Own.backIn(goal)
+		if back == "in" then return true end
+		if back == "back" and not Own.ticked(s, g) then return false end
+	end
 	if t ~= "accept" and checked(s, g) then return true end
 	local now = Own.passedNow[guide.id]
 	if now and now[Own.key(s, g)] then return true end
@@ -7657,8 +7712,9 @@ local function describe(goal, s)
 		local zone, onTo = Own.onThroughZone(s, goal)
 		if zone then return "", L["On through %s to %s"]:format(zone, onTo), "text", mapName end
 		-- A dungeon's way in (`entrance`: the dungeon guides' and Lookup's
-		-- generated goal, its text the dungeon's name): "Enter Wailing Caverns".
-		if goal.entrance and goal.text then return L["Enter"], goal.text, "place", mapName end
+		-- generated goal, its text the dungeon's name): "Enter Wailing Caverns"; out of it mid-run, a
+		-- pick-up guide's "Back into Shadowfang Keep" (Own.backIn).
+		if goal.entrance and goal.text then return Own.backIn(goal) == "back" and L["Back into"] or L["Enter"], goal.text, "place", mapName end
 		if place or goal.text then return L["Go to"], place or goal.text, "place", mapName end
 		local lx, ly = liveXY(goal)
 		return L["Go to"], ("%.1f, %.1f"):format(lx or goal.x, ly or goal.y), "place", mapName
@@ -15820,13 +15876,13 @@ function Own.stepView(i)
 			end
 		end
 	end
-	-- A quest that starts from an item reads as one line, the accept, with how
-	-- to get the item under it (`starter`). Until the item is in the bags the
-	-- collect's row stands for both (`starterOf` = the accept's index: the
-	-- window words it as the accept; its waypoint, spots and index stay the
-	-- collect's). After that, or once the quest is taken or out of reach, the
-	-- accept's own row ("in your bags, right-click it"). The other goal is
-	-- `folded`: not a row of its own. Statuses and verbs stay as they are.
+	-- A quest that starts from an item reads as one line (`starter`: the item,
+	-- how it is got). Until the item is in the bags the collect's row stands
+	-- for both (`starterOf` = the accept's index): the window reads it as the
+	-- collect, saying the item starts the quest (UI.ReadingGoal). After that,
+	-- or once the quest is taken or out of reach, the accept's own row ("in
+	-- your bags, right-click it"). The other goal is `folded`: not a row of
+	-- its own. Statuses and verbs stay as they are.
 	for a, av in ipairs(goals) do
 		local ag = step.goals[a]
 		if ag.t == "accept" and ag.item and not ag.npc and not ag.object and av.status ~= "na" then
@@ -18633,14 +18689,27 @@ end
 -- What changes the candidates: the quest log, a turn-in (it opens the
 -- quests after it: pick-ups), the level, the bags (the item a use or a
 -- click needs, or a step fetches for its own later goal: Own.hereCarries,
--- Own.hereAfterOwn), the player's pins, ticks and skips, a new
+-- Own.hereAfterOwn; Own.bagsChanged), the player's pins, ticks and skips, a new
 -- zone (which also ends the zone stay: dismissed lines may come back), the
 -- settings, and a spell or recipe learned (a pick-up's step `when !knows`: a
 -- camp item closes its Camping 101, #4613).
 function Own.hereChanged() Own.hereDirty = true end
-for _, event in ipairs({ "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "QUEST_LOG_UPDATE", "UNIT_QUEST_LOG_CHANGED", "PLAYER_LEVEL_UP", "BAG_UPDATE_DELAYED" }) do
+for _, event in ipairs({ "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "QUEST_LOG_UPDATE", "UNIT_QUEST_LOG_CHANGED", "PLAYER_LEVEL_UP" }) do
 	ns.RegisterEvent(event, Own.hereChanged)
 end
+-- The bags changed: an evaluation (and the candidates again) only when an
+-- item count or worn state something has read reads differently now
+-- (Compat.ItemsChanged), or once a guide reads the bags some way those do
+-- not cover (Own.upgradeAsked: `when upgrade`). Any other bag change leaves
+-- every answer the guide stands on as it was: an item no step asks about,
+-- looted, sold or moved, costs no evaluation (at Tailoring and Enchanting's
+-- step 28, about 100 ms of the harness's time each).
+function Own.bagsChanged()
+	if not (Compat().ItemsChanged() or Own.upgradeAsked) then return end
+	Own.hereDirty = true
+	requestUpdate()
+end
+ns.RegisterEvent("BAG_UPDATE_DELAYED", Own.bagsChanged)
 for _, event in ipairs({ "NEW_RECIPE_LEARNED", "LEARNED_SPELL_IN_SKILL_LINE" }) do
 	ns.RegisterEvent(event, function()
 		Own.hereDirty = true
@@ -20955,7 +21024,7 @@ end
 -- skips any a client build does not know.
 for _, event in ipairs({
 	"QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_LOG_UPDATE", "QUEST_WATCH_UPDATE",
-	"BAG_UPDATE_DELAYED", "PLAYER_ENTERING_WORLD", "PLAYER_MONEY",
+	"PLAYER_ENTERING_WORLD", "PLAYER_MONEY", -- the bags: Own.bagsChanged
 	-- level (a point inside a level: `level 12.5`)
 	"PLAYER_XP_UPDATE",
 	-- skill / craft
@@ -20996,7 +21065,11 @@ ns.On("QOL_HEARTH_CHANGED", onUpdateEvent)
 ns.On("TIMED_PULL", onUpdateEvent) -- a timed hand-in pulled forward or let go (Own.timedAim)
 
 -- New gear verdicts (equipment, spec, level, item data): `when upgrade`.
-ns.On("GEAR_UPDATED", onUpdateEvent)
+-- One for the bags is weighed through Own.bagsChanged (the verdicts read
+-- them only once a guide asked for one: Own.upgradeAsked).
+ns.On("GEAR_UPDATED", function(what)
+	if what ~= "bags" or Own.upgradeAsked then requestUpdate() end
+end)
 
 -- Party progress (Quests/Party.lua): the group's wait holds the live step,
 -- its turn-ins and the arrow (Own.partyHold, Own.partyAim).
