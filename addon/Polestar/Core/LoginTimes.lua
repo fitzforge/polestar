@@ -126,7 +126,7 @@ function LoginTimes.Lines()
 		local line = fmt("  first %d s in the world: %d frames, slowest %s at %.1f s, %d over 50 ms, %d over 100 ms · Lua %s",
 			WINDOW, w.frames, ms(w.worst), w.worstAt, w.over50, w.over100, mb(w.kb))
 		if w.afterKB then line = line .. " -> " .. mb(w.afterKB) end
-		if w.profiler then line = line .. fmt(" · profiler: Polestar peak %s, %d frames over 50 ms", ms(w.profiler.peak), w.profiler.over50) end
+		if w.profiler then line = line .. fmt(" · profiler: Polestar peak %s, %d frame%s over 50 ms", ms(w.profiler.peak), w.profiler.over50, w.profiler.over50 == 1 and "" or "s") end
 		if w.seconds < WINDOW then line = line .. " (still watching)" end
 		out[#out + 1] = line
 	end
