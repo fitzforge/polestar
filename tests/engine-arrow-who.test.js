@@ -82,6 +82,27 @@ w.accept(104, {})`);
 	assert.equal(out.who, 'at Marshal McBride');
 });
 
+test('a hand-in at an object carries it as who: "at Wanted Poster"', () => {
+	const out = run(`
+	{ title = "Start", goals = {
+		{ t = "turnin", quest = 106, title = "Wanted: Wolves", object = 555, objName = "Wanted Poster", map = 1429, x = 48, y = 42 },
+	} },`, `
+	local wp = E.GetWaypoint()
+	emit({ who = wp and wp.who })`, `
+w.accept(106, {})`);
+	assert.equal(out.who, 'at Wanted Poster');
+});
+
+test('an accept from an item carries it as who: "from Bloodstained Letter"', () => {
+	const out = run(`
+	{ title = "Start", goals = {
+		{ t = "accept", quest = 107, title = "The Letter", item = 777, itemName = "Bloodstained Letter", map = 1429, x = 48, y = 42 },
+	} },`, `
+	local wp = E.GetWaypoint()
+	emit({ who = wp and wp.who })`);
+	assert.equal(out.who, 'from Bloodstained Letter');
+});
+
 // The arrow itself: the who line rides under the label, the same newline the
 // warnings take. Real Nav manifest, the stub world map.
 test('the arrow says the who line under the label', () => {
