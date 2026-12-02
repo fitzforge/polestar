@@ -29,21 +29,27 @@ step Marshal McBride
 
 step First bend
   goto 47.0,15.0 "First bend"
+  keep safety the party card counts this walk as a step
 
 step Second bend
   goto 47.0,20.0 "Second bend"
+  keep safety the party card counts this walk as a step
 
 step Third bend
   goto 47.0,25.0 "Third bend"
+  keep safety the party card counts this walk as a step
 
 step Fourth bend
   goto 47.0,30.0 "Fourth bend"
+  keep safety the party card counts this walk as a step
 
 step Fifth bend
   goto 47.0,35.0 "Fifth bend"
+  keep safety the party card counts this walk as a step
 
 step Sixth bend
   goto 47.0,40.0 "Sixth bend"
+  keep safety the party card counts this walk as a step
 
 step Kobolds
   kill 6 x10 quest 7.1
