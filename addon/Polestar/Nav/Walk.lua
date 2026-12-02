@@ -2125,6 +2125,9 @@ end
 -- (#3553).
 function Walk.UnpricedTransfer(c, x, y, water, goalZ, from)
 	water = water or false
+	-- Owed while the targets settle (Walk.measureQuiet): nothing priced yet, as a measure just started.
+	local o = not measuring and measureOwed
+	if o and o.quiet and o.c == c and o.x == x and o.y == y and o.water == water and o.goalZ == goalZ then return true end
 	local e = measuring
 	if not (e and sameTarget(e, c, x, y, water, goalZ)) then e = findMeasure(c, x, y, water, goalZ) end
 	local i = e and placeIndex(e, from.wx, from.wy, from.z)
@@ -2381,7 +2384,7 @@ function Walk.Measure(c, x, y, water, places, goalZ)
 	local quiet = (Walk.quietUntil or 0) - GetTime()
 	if inCombat() or quiet > 0 then
 		local was = measureOwed
-		measureOwed = { c = c, x = x, y = y, goalZ = goalZ, places = places }
+		measureOwed = { c = c, x = x, y = y, water = water, goalZ = goalZ, places = places }
 		if inCombat() then return false end
 		measureOwed.quiet = true
 		if was and was.quiet and was.c == c and was.x == x and was.y == y and was.goalZ == goalZ then
@@ -3348,7 +3351,9 @@ end)
 -- for the target as it is now, if it is still the one owed.
 function Walk.MeasureOwed()
 	local o = measureOwed
-	if not o or inCombat() or GetTime() < (Walk.quietUntil or 0) or not engine() then return end
+	if not o or inCombat() or not engine() then return end
+	local left = (Walk.quietUntil or 0) - GetTime()
+	if left > 0 then return ns.After(left, Walk.MeasureOwed) end
 	measureOwed = nil
 	local tc, tx, ty, tz = Nav.GetTargetWorld()
 	-- An owed request has no checked profile yet. Measure under the current
