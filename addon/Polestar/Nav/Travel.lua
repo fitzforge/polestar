@@ -686,33 +686,6 @@ function Travel.InBox(a, wx, wy)
 	if l > r then l, r = r, l end
 	return wx >= t and wx <= b and wy >= l and wy <= r
 end
--- A target that the walking maps put in another zone than its map's (mapZoneOf's `target`, #1694) but within
--- BORDER_NEAR yards of its map zone's own ground (the walking maps' zone there, sampled on rings round it) lies on
--- their border: plain walks from its map's zone reach it too, besides those from the zone it is in. The walking
--- maps call the west end of the Misty Reed Strand (Swamp of Sorrows 62,83.3, 25 yd from the Swamp's ground) the
--- Blasted Lands: unmeasured, a trip across the swamp went by the pass into the Blasted Lands near Stonard and back
--- (#4515). Kargath's flight master (#1694) is 115 yd from Searing Gorge's ground and stays a Badlands target only.
--- Under the 60 yd the planner tests' made-up zone patches span. Never where either zone is a city (a frame at most
--- INNER_MAX across): the walking maps are flat, and Thunder Bluff's quest givers listed on Mulgore's map stand within
--- 45 yd of Mulgore's ground, a hundred yards below the bluff, which only the lifts join. (Fields, not locals: the main chunk's 200.)
-Travel.BORDER_NEAR = 45
-function Travel.OwnGroundNear(c, wx, wy, map, zone)
-	local D = Nav.danger
-	if not (D and D.ZoneAt) then return false end
-	for i = 1, 2 do
-		local z = zoneInfo[i == 1 and map or zone]
-		if not (z and z.left and z.right and z.top and z.bottom) or (math.abs(z.right - z.left) <= INNER_MAX and math.abs(z.bottom - z.top) <= INNER_MAX) then
-			return false
-		end
-	end
-	for r = 15, Travel.BORDER_NEAR, 15 do
-		for k = 0, 15 do
-			local a = k * math.pi / 8
-			if D.ZoneAt(c, wx + r * math.cos(a), wy + r * math.sin(a)) == map then return true end
-		end
-	end
-	return false
-end
 -- The cities whose floors only their lifts join (forge-nav f4/lifts.rs GROUPS, the walking maps' own rule): within
 -- LIFT_FOOTPRINT yards of one of a city's lift shafts a point is in the city on its side of `middle` (above it on
 -- Thunder Bluff's bluff, below it in the Undercity) and on the ground zone around it on the other, whatever the
@@ -1313,17 +1286,6 @@ local function planBody(p, S)
 			end
 		end
 	end
-	-- A target on the border of its map's zone (Travel.OwnGroundNear, #4515) is in that zone's list too.
-	local borderZone = tg.map
-	if not (zoned and borderZone and vzone[2] and borderZone ~= vzone[2] and zoneInfo[vzone[2]] and zoneInfo[borderZone]
-		and zoneInfo[borderZone].c == tg.c and covered[tg.c] and not sealed(2) and Travel.OwnGroundNear(tg.c, tg.wx, tg.wy, borderZone, vzone[2])) then
-		borderZone = nil
-	end
-	if borderZone then
-		local list = byZone[borderZone] or {}
-		byZone[borderZone] = list
-		list[#list + 1] = 2
-	end
 
 	-- The near walk (#1543): a target within reach straight yards of the start
 	-- over a zone border the crossing data closes is walked to straight all the
@@ -1519,8 +1481,8 @@ local function planBody(p, S)
 		for i = 1, #list do
 			if p.work and i % 32 == 0 then p.work() end
 			local v = list[i]
-			if back and (zonesWalk(vzone[back], vzone[v]) or (v == 2 and borderZone and zonesWalk(vzone[back], borderZone))) then
-				-- the walk into u goes there straight (a border target from its map's zone too)
+			if back and zonesWalk(vzone[back], vzone[v]) then
+				-- the walk into u goes there straight
 			elseif v == 2 and mu then
 				walk(u, 2, mu / speed, ty[u] / speed, du, tu)
 			elseif v == 2 and (stranded[u] or (nw[u] and not (u == 1 and unmeasured))) then

@@ -1017,41 +1017,6 @@ fn a_measured_walk_into_the_target_competes_across_a_closed_zone_border_splithoo
 	assert_ne!(out["estimate"], out["measured"], "without a measure the crossings' way stays: the zone lists hold no straight walk");
 }
 
-// #4515 (Malifax): the walking maps call the west end of the Misty Reed Strand (Swamp of Sorrows 62.00,83.30, a Marsh
-// Flesheater spot) the Blasted Lands, 25 yd from the Swamp's own ground. West of Stonard (35.55,62.39), before the
-// player's own walk was measured (the first plan, or one after moving on), the target was a Blasted Lands one and the
-// way in went through the pass to the Blasted Lands: "Ride to Blasted Lands 0:10 · Ride to Blasted Lands 0:11 · Kill
-// Marsh Flesheater 2:59". On the border of its map's zone it is walked to across the swamp. A target the walking maps
-// put deeper in the other zone (no Swamp ground within 45 yd) still goes through the crossing, as Kargath's (#1694).
-#[test]
-fn a_target_on_the_border_of_its_maps_zone_is_walked_to_from_that_zone_not_through_a_crossing_misty_reed_4515() {
-	let out = run_raw(
-		r#"
-			local N = Polestar.Nav
-			local target = { -10894.6, -3645.0 }
-			local patch
-			N.danger.ZoneAt = function(c, x, y)
-				if c ~= 0 then return nil end
-				if math.abs(x - target[1]) < patch and math.abs(y - target[2]) < patch then return 1419 end
-				return 1435
-			end
-			local function plan()
-				local legs = N.PlanRoute({ c = 0, map = 1435, wx = -10574.9, wy = -3038.3, z = 28, faction = 2, level = 47, speed = 7,
-					target = { c = 0, map = 1435, wx = target[1], wy = target[2], z = 12.1, label = "Kill Marsh Flesheater" } })
-				local out = {}
-				for _, l in ipairs(legs or {}) do out[#out + 1] = l.kind .. "|" .. l.label .. (l.crossing and ("|" .. l.crossing) or "") end
-				return out
-			end
-			patch = 20
-			local border = plan()
-			patch = 200
-			emit({ border = border, deep = plan() })"#,
-	);
-	assert_eq!(out["border"], json!(["walk|Kill Marsh Flesheater"]), "one walk across the swamp, not by the pass into the Blasted Lands");
-	let deep: Vec<&str> = out["deep"].as_array().unwrap().iter().map(|l| l.as_str().unwrap()).collect();
-	assert!(deep.iter().any(|l| l.ends_with("|carbonite-blasted-lands--swamp-of-sorrows")), "no Swamp ground within 45 yd: into the Blasted Lands through the crossing: {deep:?}");
-}
-
 // #1543's near walk (Nav.PlanRoute's p.nearWalk): a target within that many straight yards over a closed zone border
 // is walked to straight; with p.nearProbe instead the planner only says it would be (nearProbe.yards) and plans the
 // crossing's way. Beyond the reach, without either (an estimate; the live route with no walking engine to ask, as in

@@ -564,7 +564,7 @@
 			"data/forever/travel.json": "e5a99baf699f2ab62f2be02a56b6dcee93e09e402822524257e891f63f0b31fc",
 			"data/forever/spawnz.json": "266d149082242e4fd987107099ebfcf8ebbece8b4078349ca9af9f82dc214036",
 			"data/sources/wago/1.60.1.70888/AreaTable.csv": "6e34c93426bf9ba46dfc8f7dd1b140bb556c1bf2a6ace8a1a3556f434c8c6989",
-			"data/crossings.json": "b8933295a66c97794cefc5521c979e7c03f429bdbb475320cedd06c5c93ffec2",
+			"data/crossings.json": "e5d971ccd1c6f01b51fe0b5a12ce5e6e6610b0681954e93c939326b70ffd0e5a",
 			"joins.json": "06d271fb618317291bb1b467a896a4c9446df6122442dc7842cbbb396c4aea7c"
 		},
 		"packManifestSha256": "fcfc25e4f65f87047543d8e076419f41f7d8d527663d242602302063ac5706f0",

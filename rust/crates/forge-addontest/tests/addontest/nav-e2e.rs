@@ -1643,7 +1643,7 @@ emit(out)"#
 // #4515 (Malifax) on the shipped maps: they call the Marsh Flesheaters' spot at the west end of the Misty Reed Strand
 // (Swamp of Sorrows 62.00,83.30, z 12.1) the Blasted Lands, 25 yd from the Swamp's own ground. From west of Stonard
 // (35.55,62.39) a plan before the player's walk is measured (no walkCost: the first plan, or one after moving on) went
-// by the pass into the Blasted Lands and back; it is one walk across the swamp, measured or not.
+// by the pass into the Blasted Lands and back; with the strand's own crossing it walks across the swamp, measured or not.
 #[test]
 fn misty_reed_strand_from_west_of_stonard_is_one_walk_across_the_swamp_never_by_the_blasted_lands_pass_4515() {
 	skip_unless_ready!();
@@ -1673,8 +1673,13 @@ fn misty_reed_strand_from_west_of_stonard_is_one_walk_across_the_swamp_never_by_
 		true,
 	);
 	assert_eq!(out["zone"], 1419, "the walking maps put the spot in the Blasted Lands");
-	assert_eq!(out["estimate"], serde_json::json!(["walk|Kill Marsh Flesheater"]), "unmeasured: one walk across the swamp");
-	assert_eq!(out["measured"], serde_json::json!(["walk|Kill Marsh Flesheater"]), "measured: the same walk");
+	// Across the swamp to the strand's own crossing (data/crossings.json), never through the pass near Stonard.
+	for key in ["estimate", "measured"] {
+		let legs: Vec<&str> = out[key].as_array().unwrap().iter().map(|l| l.as_str().unwrap()).collect();
+		assert!(legs.iter().all(|l| l.starts_with("walk|")), "{key}: walks only: {legs:?}");
+		assert!(!legs.iter().any(|l| l.ends_with("|carbonite-blasted-lands--swamp-of-sorrows")), "{key}: not by the Blasted Lands pass: {legs:?}");
+		assert_eq!(legs.last().copied(), Some("walk|Kill Marsh Flesheater"), "{key}: {legs:?}");
+	}
 }
 
 // From the Crossroads to Ashenvale 40,70, Sun Rock looks close across the ridge.
