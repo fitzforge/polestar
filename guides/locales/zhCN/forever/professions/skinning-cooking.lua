@@ -8,12 +8,12 @@
 return {
 	-- Step 1: Learn Cooking
 	-- {skill:185} Cooking
-	["Learn {skill:185}"] = "",
-	["No character level needed."] = "",
+	["Learn {skill:185}"] = "学习{skill:185}",
+	["No character level needed."] = "无角色等级要求。",
 
 	-- Step 2: Learn Skinning
 	-- {skill:393} Skinning
-	["Learn {skill:393}"] = "",
+	["Learn {skill:393}"] = "学习{skill:393}",
 
 	-- Step 3: Buy a Skinning Knife
 	-- {item:7005} Skinning Knife
@@ -34,9 +34,9 @@ return {
 	["For 55 Roasted Boar Meats. {skill:393} 1 to 50 on the way."] = "",
 
 	-- Step 6: Go to a cooking fire
-	["Go to a cooking fire"] = "",
+	["Go to a cooking fire"] = "到烹饪用的火堆旁",
 	-- {item:279981} Basic Campfire Kit
-	["A {item:279981} placed from your bags counts too."] = "",
+	["A {item:279981} placed from your bags counts too."] = "也可以用背包里的{item:279981} 就地生火。",
 
 	-- Step 7: Cook 55 Roasted Boar Meats until 50
 	-- plural, as words: Roasted Boar Meats = {spell:2540} Roasted Boar Meat
@@ -102,7 +102,7 @@ return {
 
 	-- Step 21: Train Journeyman Cooking
 	-- {skill:185} Cooking
-	["Train Journeyman {skill:185}"] = "",
+	["Train Journeyman {skill:185}"] = "学习中级{skill:185}",
 
 	-- Step 23: Learn Coyote Steak
 	-- {spell:2541} Coyote Steak
@@ -228,7 +228,7 @@ return {
 
 	-- Step 53: Buy 83 Hot Spices
 	-- {item:2692} Hot Spices
-	["Buy 83 {item:2692}"] = "",
+	["Buy 83 {item:2692}"] = "购买 83 份{item:2692}",
 	-- plural, as words: Curiously Tasty Omelets = {spell:3376} Curiously Tasty Omelet · Roast Raptors = {item:12210} Roast Raptor
 	["For 28 Curiously Tasty Omelets and 55 Roast Raptors."] = "",
 
@@ -249,17 +249,17 @@ return {
 
 	-- Step 58: Buy Expert Cookbook · Shandrina
 	-- {item:16072} Expert Cookbook · {npc:3955} Shandrina
-	["Buy {item:16072} · {npc:3955}"] = "",
+	["Buy {item:16072} · {npc:3955}"] = "购买{item:16072} · {npc:3955}",
 
 	-- Step 59: Buy Expert Cookbook · Wulan
 	-- {item:16072} Expert Cookbook · {npc:12033} Wulan
-	["Buy {item:16072} · {npc:12033}"] = "",
+	["Buy {item:16072} · {npc:12033}"] = "购买{item:16072} · {npc:12033}",
 
 	-- Step 60: Read Expert Cookbook
 	-- {item:16072} Expert Cookbook
-	["Read {item:16072}"] = "",
+	["Read {item:16072}"] = "阅读{item:16072}",
 	-- {skill:185} Cooking
-	["It teaches Expert {skill:185} from your bags."] = "",
+	["It teaches Expert {skill:185} from your bags."] = "在背包里阅读这本书，即可学会高级{skill:185}。",
 
 	-- Step 62: Buy Recipe: Curiously Tasty Omelet · Kendor Kabonka
 	-- {item:3682} Recipe: Curiously Tasty Omelet · {npc:340} Kendor Kabonka
@@ -324,17 +324,17 @@ return {
 
 	-- Step 78: Buy Recipe: Roast Raptor · Hammon Karwn, Helenia Olden, Corporal Bluth or Vendor-Tron 1000
 	-- {item:12228} Recipe: Roast Raptor · {npc:2810} Hammon Karwn · {npc:4897} Helenia Olden · {npc:734} Corporal Bluth · {npc:12245} Vendor-Tron 1000
-	["Buy {item:12228} · {npc:2810}, {npc:4897}, {npc:734} or {npc:12245}"] = "",
+	["Buy {item:12228} · {npc:2810}, {npc:4897}, {npc:734} or {npc:12245}"] = "购买{item:12228} · {npc:2810}、{npc:4897}、{npc:734} 或{npc:12245}",
 
 	-- Step 79: Buy Recipe: Roast Raptor · Keena, Ogg'marr, Nerrist or Vendor-Tron 1000
 	-- {item:12228} Recipe: Roast Raptor · {npc:2821} Keena · {npc:4879} Ogg'marr · {npc:1148} Nerrist · {npc:12245} Vendor-Tron 1000
-	["Buy {item:12228} · {npc:2821}, {npc:4879}, {npc:1148} or {npc:12245}"] = "",
+	["Buy {item:12228} · {npc:2821}, {npc:4879}, {npc:1148} or {npc:12245}"] = "购买{item:12228} · {npc:2821}、{npc:4879}、{npc:1148} 或{npc:12245}",
 
 	-- Step 80: Use Recipe: Roast Raptor
 	-- {item:12228} Recipe: Roast Raptor
-	["Use {item:12228}"] = "",
+	["Use {item:12228}"] = "使用{item:12228}",
 	-- {item:12210} Roast Raptor
-	["It teaches {item:12210}."] = "",
+	["It teaches {item:12210}."] = "使用后学会制作{item:12210}。",
 
 	-- Step 81: Train Artisan Skinning
 	-- {skill:393} Skinning
@@ -342,7 +342,7 @@ return {
 
 	-- Step 83: Cook 55 Roast Raptors until 225
 	-- plural, as words: Roast Raptors = {item:12210} Roast Raptor
-	["Cook 55 Roast Raptors until 225"] = "",
+	["Cook 55 Roast Raptors until 225"] = "制作 55 份烤迅猛龙肉 至 225",
 	["Stranglethorn and Arathi raptors drop the flesh."] = "",
 
 	-- Step 84: Buy 227 Soothing Spices
@@ -365,32 +365,32 @@ return {
 
 	-- Step 87: Get 12 Giant Eggs
 	-- plural, as words: Giant Eggs = {item:12207} Giant Egg
-	["Get 12 Giant Eggs"] = "",
+	["Get 12 Giant Eggs"] = "获取 12 枚巨蛋",
 	-- {quest:6610} Clamlette Surprise · {skill:185} Cooking
-	["For {quest:6610}, which teaches Artisan {skill:185}."] = "",
+	["For {quest:6610}, which teaches Artisan {skill:185}."] = "用于任务{quest:6610}，完成后可学会专家级{skill:185}。",
 
 	-- Step 88: Get 10 Zesty Clam Meat
 	-- {item:7974} Zesty Clam Meat
-	["Get 10 {item:7974}"] = "",
+	["Get 10 {item:7974}"] = "获取 10 份{item:7974}",
 
 	-- Step 89: Get 20 Alterac Swiss
 	-- {item:8932} Alterac Swiss
-	["Get 20 {item:8932}"] = "",
+	["Get 20 {item:8932}"] = "获取 20 块{item:8932}",
 
 	-- Step 90: Reach level 35
-	["Reach level 35"] = "",
+	["Reach level 35"] = "角色达到 35 级",
 	-- {quest:6610} Clamlette Surprise
-	["{quest:6610} asks for level 35."] = "",
+	["{quest:6610} asks for level 35."] = "任务{quest:6610} 要求角色达到 35 级。",
 
 	-- Step 91: Accept Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise
-	["Accept {quest:6610}"] = "",
+	["Accept {quest:6610}"] = "接取任务{quest:6610}",
 
 	-- Step 92: Hand in Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise
-	["Hand in {quest:6610}"] = "",
+	["Hand in {quest:6610}"] = "交还任务{quest:6610}",
 	-- {skill:185} Cooking
-	["It teaches Artisan {skill:185}."] = "",
+	["It teaches Artisan {skill:185}."] = "交完任务后可学会专家级{skill:185}。",
 
 	-- Step 93: Buy Recipe: Tender Wolf Steak · Truk Wildbeard, Innkeeper Fizzgrimble, Dirge Quikcleave or Innkeeper Zizplink
 	-- {item:18046} Recipe: Tender Wolf Steak · {npc:4782} Truk Wildbeard · {npc:7733} Innkeeper Fizzgrimble · {npc:8125} Dirge Quikcleave · {npc:255894} Innkeeper Zizplink

@@ -10766,7 +10766,23 @@ t.guides["forever/professions/camping"] = (function() return {
 		["Learn {skill:185}"] = "Lerne {skill:185}",
 } end)()
 t.guides["forever/professions/cooking"] = (function() return {
+		["Accept {quest:6610}"] = "Nimm {quest:6610} an",
+		["For 53 {item:4593}."] = "Für 53 {item:4593}.",
+		["For {quest:6610}, which teaches Artisan {skill:185}."] = "Für {quest:6610}, das dich zum Fachmann in {skill:185} ausbildet.",
+		["Get 10 {item:7974}"] = "Besorge 10 {item:7974}",
+		["Get 12 Giant Eggs"] = "Besorge 12 Rieseneier",
+		["Go to a cooking fire"] = "Gehe zu einem Kochfeuer",
+		["Hand in {quest:6610}"] = "Gib {quest:6610} ab",
+		["It teaches Artisan {skill:185}."] = "Es bringt dir die Ausbildung zum Fachmann in {skill:185} bei.",
 		["Learn {skill:185}"] = "Lerne {skill:185}",
+		["No character level needed."] = "Es ist keine Charakterstufe erforderlich.",
+		["Reach level 35"] = "Erreiche Stufe 35",
+		["Read {item:16072}"] = "Lies {item:16072}",
+		["Train Journeyman {skill:185}"] = "Ausbildung zum Gesellen: {skill:185}",
+		["Use {item:13945}"] = "Benutze {item:13945}",
+		["Use {item:6325}"] = "Benutze {item:6325}",
+		["Use {item:6328}"] = "Benutze {item:6328}",
+		["Use {item:6330}"] = "Benutze {item:6330}",
 } end)()
 t.guides["forever/professions/enchanting"] = (function() return {
 		["Learn {skill:333}"] = "{skill:333} lernen",
@@ -10819,6 +10835,21 @@ t.guides["forever/professions/mining-engineering"] = (function() return {
 } end)()
 t.guides["forever/professions/skinning"] = (function() return {
 		["Learn {skill:393}"] = "Lerne {skill:393}",
+} end)()
+t.guides["forever/professions/skinning-cooking"] = (function() return {
+		["Accept {quest:6610}"] = "Nimm {quest:6610} an",
+		["For {quest:6610}, which teaches Artisan {skill:185}."] = "Für {quest:6610}, das dich zum Fachmann in {skill:185} ausbildet.",
+		["Get 10 {item:7974}"] = "Besorge 10 {item:7974}",
+		["Get 12 Giant Eggs"] = "Besorge 12 Rieseneier",
+		["Go to a cooking fire"] = "Gehe zu einem Kochfeuer",
+		["Hand in {quest:6610}"] = "Gib {quest:6610} ab",
+		["It teaches Artisan {skill:185}."] = "Es bringt dir die Ausbildung zum Fachmann in {skill:185} bei.",
+		["Learn {skill:185}"] = "Lerne {skill:185}",
+		["Learn {skill:393}"] = "Lerne {skill:393}",
+		["No character level needed."] = "Es ist keine Charakterstufe erforderlich.",
+		["Reach level 35"] = "Erreiche Stufe 35",
+		["Read {item:16072}"] = "Lies {item:16072}",
+		["Train Journeyman {skill:185}"] = "Ausbildung zum Gesellen: {skill:185}",
 } end)()
 t.guides["forever/professions/skinning-leatherworking"] = (function() return {
 		["Final once you finish its quest. Unlearning {skill:165} resets it."] = "Endgültig, sobald du ihre Quest abschließt. {skill:165} zu verlernen setzt es zurück.",

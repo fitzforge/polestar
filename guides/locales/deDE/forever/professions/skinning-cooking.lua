@@ -8,12 +8,12 @@
 return {
 	-- Step 1: Learn Cooking
 	-- {skill:185} Cooking
-	["Learn {skill:185}"] = "",
-	["No character level needed."] = "",
+	["Learn {skill:185}"] = "Lerne {skill:185}",
+	["No character level needed."] = "Es ist keine Charakterstufe erforderlich.",
 
 	-- Step 2: Learn Skinning
 	-- {skill:393} Skinning
-	["Learn {skill:393}"] = "",
+	["Learn {skill:393}"] = "Lerne {skill:393}",
 
 	-- Step 3: Buy a Skinning Knife
 	-- {item:7005} Skinning Knife
@@ -34,7 +34,7 @@ return {
 	["For 55 Roasted Boar Meats. {skill:393} 1 to 50 on the way."] = "",
 
 	-- Step 6: Go to a cooking fire
-	["Go to a cooking fire"] = "",
+	["Go to a cooking fire"] = "Gehe zu einem Kochfeuer",
 	-- {item:279981} Basic Campfire Kit
 	["A {item:279981} placed from your bags counts too."] = "",
 
@@ -102,7 +102,7 @@ return {
 
 	-- Step 21: Train Journeyman Cooking
 	-- {skill:185} Cooking
-	["Train Journeyman {skill:185}"] = "",
+	["Train Journeyman {skill:185}"] = "Ausbildung zum Gesellen: {skill:185}",
 
 	-- Step 23: Learn Coyote Steak
 	-- {spell:2541} Coyote Steak
@@ -257,7 +257,7 @@ return {
 
 	-- Step 60: Read Expert Cookbook
 	-- {item:16072} Expert Cookbook
-	["Read {item:16072}"] = "",
+	["Read {item:16072}"] = "Lies {item:16072}",
 	-- {skill:185} Cooking
 	["It teaches Expert {skill:185} from your bags."] = "",
 
@@ -365,32 +365,32 @@ return {
 
 	-- Step 87: Get 12 Giant Eggs
 	-- plural, as words: Giant Eggs = {item:12207} Giant Egg
-	["Get 12 Giant Eggs"] = "",
+	["Get 12 Giant Eggs"] = "Besorge 12 Rieseneier",
 	-- {quest:6610} Clamlette Surprise · {skill:185} Cooking
-	["For {quest:6610}, which teaches Artisan {skill:185}."] = "",
+	["For {quest:6610}, which teaches Artisan {skill:185}."] = "Für {quest:6610}, das dich zum Fachmann in {skill:185} ausbildet.",
 
 	-- Step 88: Get 10 Zesty Clam Meat
 	-- {item:7974} Zesty Clam Meat
-	["Get 10 {item:7974}"] = "",
+	["Get 10 {item:7974}"] = "Besorge 10 {item:7974}",
 
 	-- Step 89: Get 20 Alterac Swiss
 	-- {item:8932} Alterac Swiss
 	["Get 20 {item:8932}"] = "",
 
 	-- Step 90: Reach level 35
-	["Reach level 35"] = "",
+	["Reach level 35"] = "Erreiche Stufe 35",
 	-- {quest:6610} Clamlette Surprise
 	["{quest:6610} asks for level 35."] = "",
 
 	-- Step 91: Accept Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise
-	["Accept {quest:6610}"] = "",
+	["Accept {quest:6610}"] = "Nimm {quest:6610} an",
 
 	-- Step 92: Hand in Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise
-	["Hand in {quest:6610}"] = "",
+	["Hand in {quest:6610}"] = "Gib {quest:6610} ab",
 	-- {skill:185} Cooking
-	["It teaches Artisan {skill:185}."] = "",
+	["It teaches Artisan {skill:185}."] = "Es bringt dir die Ausbildung zum Fachmann in {skill:185} bei.",
 
 	-- Step 93: Buy Recipe: Tender Wolf Steak · Truk Wildbeard, Innkeeper Fizzgrimble, Dirge Quikcleave or Innkeeper Zizplink
 	-- {item:18046} Recipe: Tender Wolf Steak · {npc:4782} Truk Wildbeard · {npc:7733} Innkeeper Fizzgrimble · {npc:8125} Dirge Quikcleave · {npc:255894} Innkeeper Zizplink

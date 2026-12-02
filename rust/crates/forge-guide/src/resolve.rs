@@ -2077,7 +2077,9 @@ pub fn resolve_guide(ast: &V, data: &Data, diag: &mut Diagnostics, pack: Option<
 					r.err(&p.get("line"), "`done` checks a step of the guide being played: it cannot decide a `next` option", Some("use a predicate on the character, such as `turnedin <quest>`"))
 				}
 				Some("group") => r.err(&p.get("line"), "`group` asks the player at a step of the guide: it cannot decide a `next` option", Some("put `when group <quest>` on the steps of that quest")),
-				Some("way") => r.err(&p.get("line"), "`way` is the pick made in the guide being played: it cannot decide a `next` option", Some("offer the guides of each way with a predicate on the character")),
+				Some("way") => {
+					r.err(&p.get("line"), "`way` is the pick made in the guide being played: it cannot decide a `next` option", Some("offer the guides of each way with a predicate on the character"))
+				}
 				_ => {
 					let zid = if end_zone.truthy() { end_zone.get("id") } else { V::Null };
 					let w = resolve_when(&vec![p.clone()].into(), &zid, None, &guide_sides, r);
@@ -3672,8 +3674,7 @@ fn resolve_goal(g: &V, zone_map: &V, prev: &V, r: &mut R, ctx: &Ctx) -> V {
 					let maps_of = |s: &V| -> Vec<V> { data.spawns("npc", &s.get("id")).iter().map(|sp| sp.get("map")).collect() };
 					let known = srcs.iter().filter(|s| num(s, "chance") > 0.0).count();
 					let only = !srcs.is_empty()
-						&& srcs.len() <= 2
-						&& cands.len() == srcs.len()
+						&& srcs.len() <= 2 && cands.len() == srcs.len()
 						&& srcs.iter().all(|s| s.get("kind").as_str() == Some("npc"))
 						&& vendors_of(&it).is_empty()
 						&& (known == 0 || known == srcs.len())

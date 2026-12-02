@@ -7698,6 +7698,10 @@ t.guides["forever/professions/mining-engineering"] = (function() return {
 t.guides["forever/professions/skinning"] = (function() return {
 		["Learn {skill:393}"] = "Изучите: {skill:393}",
 } end)()
+t.guides["forever/professions/skinning-cooking"] = (function() return {
+		["Learn {skill:185}"] = "Изучите: {skill:185}",
+		["Learn {skill:393}"] = "Изучите: {skill:393}",
+} end)()
 t.guides["forever/professions/skinning-leatherworking"] = (function() return {
 		["Final once you finish its quest. Unlearning {skill:165} resets it."] = "Выбор окончателен после выполнения задания. Забыв {skill:165}, вы сбросите его.",
 		["Learn {skill:165}"] = "Изучите: {skill:165}",
