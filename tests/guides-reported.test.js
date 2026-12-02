@@ -9740,6 +9740,32 @@ test(`${HILLSBRAD_ALLIANCE}: J's report (#1643): James Hyal is not asked for onc
 	assert.deepEqual(accepts(''), ['pending - '], 'asked for while Smiling Jim is not done');
 });
 
+// --- fudgeyogurt's report (#4682): a Dwarf hunter who did Grif Wildheart's Taming the Beast in Dun Morogh came to
+// Goldshire, and the Elwynn Forest guide sent them to Josephine Carson for hers, which she refuses to hunters who did
+// their own start zone's chain (players' recordings). The correction makes her chain exclusive with the Dwarf, Night
+// Elf and Skyborne ones (forever-db/corrections/quests.json); with it applied, as `data build` does, her chain is
+// passed for that hunter and still asked of a hunter who did none.
+test(`${ELWYNN}: fudgeyogurt's report (#4682): Josephine Carson's Taming the Beast is not asked of a hunter who did their own start zone's`, { skip }, () => {
+	const corrected = loadData(DATA);
+	const fix = loadCorrections().quests['94792'];
+	assert.ok(fix, 'the corrections correct 94792');
+	Object.assign(corrected.quest(94792), fix.set);
+	const hunter = { race: 'Dwarf', raceName: 'Dwarf', faction: 'Alliance', cls: 'HUNTER', className: 'Hunter', level: 12 };
+	const chain = (before) => Object.values(engineRun(ELWYNN, hunter, {
+		data: corrected,
+		before,
+		script: `local out = {}
+			for i = 1, #E.GetGuide().steps do
+				for _, g in ipairs(E.GetStepView(i).goals) do
+					if g.quest == 94792 and (g.t == "accept" or g.t == "turnin") then out[#out + 1] = g.t .. " " .. g.status end
+				end
+			end
+			emit(out)`,
+	}));
+	assert.deepEqual(chain('w.complete({ 6064, 6084, 6085, 6086 })'), ['accept skipped', 'turnin skipped'], 'not asked after Grif Wildheart\'s chain');
+	assert.deepEqual(chain(''), ['accept pending', 'turnin pending'], 'asked of a hunter who did no other chain');
+});
+
 // --- Alliance 30-40 re-order (2026-11-07, zone order the quest levels fit): Wetlands & Hillsbrad 30-32, then one
 // crossing to Theramore for the Mirage Raceway and the Shady Rest quests (33-34; the Raceway was a crossing of its own
 // at 30 in 07-thousand-needles), Stranglethorn's first loop, Desolace's first visit (it was at 32, where the route
