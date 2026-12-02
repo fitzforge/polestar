@@ -70,6 +70,12 @@ local f
 local function CC() return UI.ClassCard end
 local function data() return ns.ClassRewards end
 local function window() return UI.GuideFrame and UI.GuideFrame.frame end
+-- Install up or due (UI/Welcome.lua): a card is kept as .current and shows
+-- once Install closes (WELCOME_CLOSED), never over it (#4738).
+local function installBusy()
+	local Wel = UI.Welcome
+	return Wel ~= nil and Wel.Busy ~= nil and Wel.Busy() or false
+end
 
 local function hasBit(mask, b)
 	return type(mask) == "number" and type(b) == "number" and b > 0 and floor(mask / b) % 2 == 1
@@ -942,7 +948,7 @@ local GAP = 4
 function CT.Place(animate)
 	local w = window()
 	if not (f and w and CT.current) then return end
-	if not w:IsShown() then
+	if not w:IsShown() or installBusy() then
 		f:Hide()
 		return
 	end
@@ -1245,9 +1251,21 @@ function CT.ShowCard(m)
 	local TS = looks()
 	local secs = m.hideAfter or (TS and tonumber(TS.Get("headsup", "seconds"))) or 0
 	if secs > 0 then
+		local held = false
 		local function expire()
 			if CT.current ~= m then return end
-			-- Held while the cursor is on it.
+			-- Held while the cursor is on it. Kept back by Install, it gets
+			-- its whole time again once it shows.
+			if installBusy() then
+				held = true
+				ns.After(1, expire)
+				return
+			end
+			if held then
+				held = false
+				ns.After(secs, expire)
+				return
+			end
 			if f:IsShown() and f.IsMouseOver and f:IsMouseOver() then
 				ns.After(5, expire)
 				return
@@ -1435,6 +1453,13 @@ end
 ns.RegisterEvent("PLAYER_LEVEL_UP", function(_, level)
 	local n = tonumber(level)
 	if n then ns.SafeCall(CT.Check, n, "levelup") end
+end)
+
+-- Install closed: the card it kept back shows now.
+ns.On("WELCOME_CLOSED", function()
+	if not (f and CT.current) or f:IsShown() then return end
+	CT.Place(true)
+	relayout()
 end)
 
 -- On login, a chain opened in the last levels and not taken; before the
