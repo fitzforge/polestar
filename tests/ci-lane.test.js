@@ -10,6 +10,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { lane, forgeLane, guideTextLocales, areaOf, isDocPath, globRe, DOCS_TESTS, FORGE_PATHS, RUST_PATHS } = require('../tools/ci-lane');
+const { tmpdir } = require('./helpers/tmp');
 
 const ROOT = path.join(__dirname, '..');
 const WORKFLOWS = path.join(ROOT, '.github', 'workflows');
@@ -242,4 +243,33 @@ test('every check next requires reports for a merge group, from a workflow that 
 	assert.match(mq, /^on:\n {2}merge_group:\n\n/m, 'merge-queue.yml starts on merge groups only');
 	assert.doesNotMatch(mq, /actions\/checkout|uses:/, 'merge-queue.yml runs no code from the repository');
 	assert.match(workflow('forge.yml'), /^ {4}if: github\.event_name == 'push'$/m, 'the release builds run on pushes only, not for merge groups');
+});
+
+// A guide edited without `forge i18n guides sync` leaves stale translations; on the public data a text can read
+// differently on both sides, so Tests cannot tell, and only the post-merge gates' release data did (#5065). Release
+// data (the self-hosted runner) now starts on a guide or texts change too and, when no data changed, runs the guide
+// texts check alone, failing on any error: its plan step, run here on a change list.
+test('Release data starts on guide and texts changes and runs only the guide texts check when no data changed', () => {
+	const text = workflow('ci-release-data.yml');
+	const paths = /^ {2}pull_request:\n(?: {4}.*\n)*? {4}paths:\n((?: {6}- .*\n)+)/m.exec(text)[1].split('\n').filter(Boolean).map((l) => JSON.parse(l.replace(/^ {6}- /, '')));
+	for (const p of ['data/**', 'forever-db/**', 'guides/**', 'experimental/**', 'addon/Polestar_*/Texts.lua']) assert.ok(paths.includes(p), `${p}: ${paths}`);
+	const plan = /^ {6}- name: What to run\n(?: {8}.*\n)*? {8}run: \|\n((?: {10}.*\n)+)/m.exec(text)[1].replace(/^ {10}/gm, '');
+	const tmp = tmpdir('release-data-plan-');
+	const run = (changed, env) => {
+		const out = path.join(tmp, 'out.txt');
+		fs.writeFileSync(out, '');
+		fs.writeFileSync(path.join(tmp, 'changed.txt'), changed.join('\n') + '\n');
+		const r = spawnSync('bash', ['-e', '-c', plan], { cwd: ROOT, env: { ...process.env, RUNNER_TEMP: tmp, GITHUB_OUTPUT: out, GITHUB_STEP_SUMMARY: path.join(tmp, 'summary.md'), ...env }, encoding: 'utf8' });
+		assert.equal(r.status, 0, r.stdout + r.stderr);
+		return Object.fromEntries(fs.readFileSync(out, 'utf8').trim().split('\n').map((l) => l.split(/=(.*)/s).slice(0, 2)));
+	};
+	const guide = run(['guides/forever/class/rogue/poisons-alliance.guide', 'changes/x.md'], { EVENT: 'pull_request', LANE: 'part', TESTS: 'tests/guides-reported.test.js', LOCALES: 'all' });
+	assert.deepEqual(guide, { data: 'no', files: '', run: 'yes' }, 'a guide alone: the texts check, no tests');
+	assert.deepEqual(run(['guides/locales/deDE/forever/horde/02-the-barrens.lua'], { EVENT: 'pull_request', LANE: 'part', TESTS: '', LOCALES: 'deDE' }), { data: 'no', files: '', run: 'yes' });
+	const data = run(['forever-db/corrections/quests.json', 'guides/forever/horde/02-the-barrens.guide'], { EVENT: 'pull_request', LANE: 'part', TESTS: 'tests/guides-reported.test.js', LOCALES: 'all' });
+	assert.equal(data.data, 'yes');
+	assert.equal(data.run, 'yes');
+	assert.equal(run(['guides/x.guide'], { EVENT: 'push', LANE: 'full', TESTS: '', LOCALES: 'all' }).data, 'yes', 'a push runs everything');
+	assert.match(text, /- name: Guide texts\n(?: {8}.*\n)*? {8}run: tools\/ci-guide-texts\.sh "" "\$LOCALES"\n/, 'the texts check fails on any error, as the post-merge gates');
+	assert.match(text, /- name: Route integrity\n {8}id: route\n {8}if: .*steps\.plan\.outputs\.data == 'yes'/, 'the route gate runs for data changes, as before');
 });

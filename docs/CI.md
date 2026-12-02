@@ -74,8 +74,8 @@ when one did not pass. Pushes to `main` and `next` run everything on
 | A document a Node test reads (`docs/GUIDE_CHEATSHEET.md`) | part | skip | as above |
 | A document a Rust test reads (`docs/FORGE.md`, `docs/forge/`, `docs/API.md`, `docs/GUIDE_FORMAT.md`, `docs/PACK_FORMAT.md`, `docs/PACKS.md`, `README.md`, `THIRD_PARTY.md`) | docs | run | as above |
 | Addon Lua (`addon/`, `tests/lua/`) | part | addon | `Textures` for `addon/Polestar/Theme/` |
-| A guide with its compile (`guides/`, `addon/Polestar_Guides*/`, `Texts.lua`) | part | addon | |
-| Data (`data/`, `forever-db/`) | part | addon | `Data corrections` |
+| A guide with its compile (`guides/`, `addon/Polestar_Guides*/`, `Texts.lua`) | part | addon | `Release data` (the guide texts check) |
+| Data (`data/`, `forever-db/`) | part | addon | `Data corrections`, `Release data` |
 | A changelog fragment (`changes/`) | part | skip | |
 | Rust (`rust/`) | full | run | `Client` for `rust/crates/polestar-recording/` |
 | A Node test file (`tests/*.test.js`) | part (the file itself) | skip | |
@@ -239,7 +239,7 @@ every pull request's tests run with reference data, in two places:
 | Where | Data | Who | Fails on |
 |---|---|---|---|
 | `Tests` (`ci.yml`, GitHub's runners) | the public data `ci-data.yml` built on `next` | every pull request, forks too | a failure next's run on the same data does not have |
-| `Release data` (`ci-release-data.yml`, the maintainers' self-hosted runner) | the release data | pull requests from this repository's own branches that change the data (`data/`, `forever-db/`), not drafts; each push to a `release/` branch (the freeze); a run started by hand | any failure |
+| `Release data` (`ci-release-data.yml`, the maintainers' self-hosted runner) | the release data | pull requests from this repository's own branches that change the data (`data/`, `forever-db/`), not drafts; each push to a `release/` branch (the freeze); a run started by hand. A pull request that changes guides or their texts (`guides/`, `experimental/`, a `Texts.lua`) and no data gets the guide texts check alone there ([Guide texts](#guide-texts)) | any failure |
 
 **Public data.** On every push to `next`, `ci-data.yml` builds the public
 data (below), runs the whole Node suite on it and saves both in the Actions
@@ -347,7 +347,7 @@ it runs where the data is:
 | Where | Languages | Fails on |
 |---|---|---|
 | `Tests` (public data) | those whose texts the pull request changes; every language when it changes a guide | an error the base's own texts do not have on the same data (`tools/ci-guide-texts.sh`) |
-| `Release data` | the same, for a pull request that changes the data; every language at freeze | any error |
+| `Release data` | the same, for a pull request from this repository's own branches that changes the data, a guide or a language's texts (alone when no data changed: on the public data a text can read differently on both sides, so `Tests` misses a guide edited without `forge i18n guides sync`); every language at freeze | any error |
 | Post-merge gates | every language | any error |
 
 The public-text rule (CONTRIBUTING.md, "Commits and pull requests") holds

@@ -3,17 +3,23 @@ name: Release data
 # The tests that read the reference data, on the release data, on the maintainers' self-hosted runner (labels
 # self-hosted, polestar-data; docs/CI.md "Reference data"), for the changes that can move what they read and once at
 # freeze: a pull request that changes the data (data/, forever-db/), each push to a release branch (the cut, then
-# any fix on the frozen tree) and a run started by hand. Every other pull request has the public data in ci.yml's
-# Tests and the post-merge gates; it never waits on this machine. The data never leaves that machine, so only this
-# repository's own branches run here: a fork's pull request skips this job (the runner refuses one too). A draft
-# skips it too, until it is marked ready. Its tests fail on any failure: the release data is the one the release
-# gates read. Not a required check: the runner is one machine that may be off.
+# any fix on the frozen tree) and a run started by hand. A pull request that changes guides or their texts but no
+# data gets the guide texts check alone here (on the public data a text can read differently on both sides, so
+# Tests cannot tell a guide edited without `forge i18n guides sync`). Every other pull request has the public data
+# in ci.yml's Tests and the post-merge gates; it never waits on this machine. The data never leaves that machine,
+# so only this repository's own branches run here: a fork's pull request skips this job (the runner refuses one
+# too). A draft skips it too, until it is marked ready. Its tests fail on any failure: the release data is the one
+# the release gates read. Not a required check: the runner is one machine that may be off.
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - "data/**"
       - "forever-db/**"
+      - "guides/**"
+      - "experimental/**"
+      - "addon/Polestar_*/Texts.lua"
+      - ".github/workflows/ci-release-data.yml"
   push:
     branches: ["release/**"]
   workflow_dispatch:
@@ -70,20 +76,27 @@ jobs:
             echo "locales=all" >> "$GITHUB_OUTPUT"
           fi
 
+      # A pull request that changes no data (guides or their texts alone): the guide texts check only; the tests a
+      # guide can break run in Tests on the public data and in the post-merge gates on this data.
       - name: What to run
         id: plan
         env:
+          EVENT: ${{ github.event_name }}
           LANE: ${{ steps.lane.outputs.lane }}
           TESTS: ${{ steps.lane.outputs.tests }}
           LOCALES: ${{ steps.lane.outputs.locales }}
         run: |
           set -f # the glob is node's to expand
-          files=
-          case "$LANE" in
-            docs) ;;
-            full) files=$(node tools/ci-data-tests.js "tests/**/*.test.js") ;;
-            *) files=$(node tools/ci-data-tests.js $TESTS) ;;
-          esac
+          changed=$RUNNER_TEMP/changed.txt data=yes files=
+          if [ "$EVENT" = pull_request ] && [ -f "$changed" ] && ! grep -qE '^(data|forever-db)/' "$changed"; then data=no; fi
+          echo "data=$data" >> "$GITHUB_OUTPUT"
+          if [ "$data" = yes ]; then
+            case "$LANE" in
+              docs) ;;
+              full) files=$(node tools/ci-data-tests.js "tests/**/*.test.js") ;;
+              *) files=$(node tools/ci-data-tests.js $TESTS) ;;
+            esac
+          fi
           echo "files=$files" >> "$GITHUB_OUTPUT"
           if [ -z "$files" ] && [ -z "$LOCALES" ]; then
             echo "run=no" >> "$GITHUB_OUTPUT"
@@ -144,7 +157,7 @@ jobs:
       # The table goes to the run's summary and to one comment on the pull request, kept up to date.
       - name: Route integrity
         id: route
-        if: ${{ !cancelled() && github.event_name == 'pull_request' && steps.plan.outputs.run == 'yes' && (steps.lane.outputs.lane == 'full' || contains(steps.lane.outputs.areas, 'guides')) }}
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && steps.plan.outputs.run == 'yes' && steps.plan.outputs.data == 'yes' && (steps.lane.outputs.lane == 'full' || contains(steps.lane.outputs.areas, 'guides')) }}
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
         run: |
