@@ -9715,6 +9715,153 @@ function Own.plannedSteps(g, map, old)
 	return found, now
 end
 
+-- The save's feeder steps of leveling guide g: the steps an earlier plan put
+-- in from the guides leading here (Own.feederPlan), whose keys are in no
+-- list, the guide's, Core/LegacySteps.lua's or Own.plannedSteps' (`planned`).
+-- A feeder step is a step of a guide leading here (as it is now, or as an
+-- earlier release listed it) cut to the goals of some of its quests: each
+-- quest whole (its accept, with the item that starts it), from its work on
+-- (no accept: a quest in the log, handed in on the way) or its work alone
+-- (Own.workChains); its other goals left out. Those cuts are hashed against
+-- the save's keys left over (#3465: 0.4.1.1 -> 0.4.2.1, Horde Stranglethorn
+-- Vale 40-50's feeder steps at Grom'gol read as unknown, so nothing the
+-- update added there counted as added, and its new accepts held the player
+-- 6 and 26 steps back). `map`: the steps kept (old index -> new); `old`: the
+-- save's step keys. -> { [key] = parts }, for Own.noteAdded only: a check-off
+-- or view on a feeder step is mapped as before (Own.remap).
+Own.feederOld = {}
+Own.FEEDER_MAX_QUESTS = 5
+function Own.feederSaved(g, map, old, planned)
+	local found = {}
+	if not (g.category == nil or g.category == "Leveling") then return found end
+	local base = g.base or g
+	local L = Own.legacy()
+	local listed = L and L[g.id] or NONE
+	local mine = {}
+	for _, src in ipairs({ g, base }) do
+		for _, key in ipairs(Own.stepKeys(src)) do mine[key] = true end
+	end
+	local want, left = {}, 0
+	for k, key in ipairs(old) do
+		if not map[k] and not mine[key] and listed[key] == nil and not (planned and planned[key]) and not want[key] then
+			want[key], left = true, left + 1
+		end
+	end
+	if left == 0 then return found end
+	if not player then refreshPlayer() end
+	local idx, read = Own.feederIndex(base)
+	-- Each source step's goals of quests, in its order: { x = part, q = quest,
+	-- k = "a" (accept, or the item that starts it), "t" (hand-in) or "w" }.
+	local sources = {}
+	local bySrc = {}
+	for q, list in pairs(idx.goals) do
+		for _, e in ipairs(list) do
+			local key = e.id .. ":" .. e.s
+			local src = bySrc[key]
+			if not src then
+				src = { step = e.step, has = {} }
+				bySrc[key] = src
+				sources[#sources + 1] = src
+			end
+			src.has[e.goal] = { q = q, k = (e.goal.t == "accept" or e.starter) and "a" or (e.goal.t == "turnin" and "t") or "w" }
+		end
+	end
+	for _, src in ipairs(sources) do
+		local entries = {}
+		for _, goal in ipairs(src.step.goals) do
+			local h = src.has[goal]
+			if h then
+				entries[#entries + 1] = { x = goal.t .. ":" .. tostring(goal.quest or goal.npc or goal.item or goal.spell or goal.object
+					or goal.faction or goal.achievement or goal.level or goal.location or goal.map or ""), q = h.q, k = h.k }
+			end
+		end
+		src.entries = entries
+	end
+	-- The steps earlier releases listed for those guides: a goal is of the quest
+	-- its id names, when some accept, hand-in or `complete` there names it.
+	local strings = {}
+	for _, id in ipairs(read or NONE) do
+		for key, p in pairs(L and L[id] or NONE) do
+			if type(key) == "number" and type(p) == "string" then strings[#strings + 1] = p end
+		end
+	end
+	local quests = {}
+	for _, p in ipairs(strings) do
+		for v, q in (p .. ","):gmatch("(%a+):(%d+),") do
+			if v == "accept" or v == "turnin" or v == "complete" then quests[q] = true end
+		end
+	end
+	for _, p in ipairs(strings) do
+		local entries = {}
+		for x in (p .. ","):gmatch("([^,]*),") do
+			local v, q = x:match("^(%a+):(%d+)$")
+			if q and quests[q] then entries[#entries + 1] = { x = x, q = q, k = v == "accept" and "a" or (v == "turnin" and "t") or "w" } end
+		end
+		sources[#sources + 1] = { entries = entries }
+	end
+	-- Each source step's cuts: per quest, left out or one of its three ways.
+	local WAYS = { { a = true, t = true, w = true }, { t = true, w = true }, { w = true } }
+	for _, src in ipairs(sources) do
+		local qs, ways, at = {}, {}, {}
+		for _, e in ipairs(src.entries) do
+			if not at[e.q] then
+				at[e.q] = #qs + 1
+				qs[#qs + 1] = e.q
+			end
+		end
+		if #qs > 0 and #qs <= Own.FEEDER_MAX_QUESTS then
+			-- A quest's ways that differ (a quest with no accept here has one).
+			for i, q in ipairs(qs) do
+				local list, seen = {}, {}
+				for _, way in ipairs(WAYS) do
+					local sig = {}
+					for n, e in ipairs(src.entries) do
+						if e.q == q and way[e.k] then sig[#sig + 1] = n end
+					end
+					local s = table.concat(sig, ",")
+					if s ~= "" and not seen[s] then
+						seen[s] = true
+						list[#list + 1] = way
+					end
+				end
+				ways[i] = list
+			end
+			-- Every choice: 0 leaves the quest out, else its way.
+			local pick = {}
+			for i = 1, #qs do pick[i] = 0 end
+			while true do
+				local i = 1
+				while i <= #qs and pick[i] == #ways[i] do
+					pick[i] = 0
+					i = i + 1
+				end
+				if i > #qs then break end
+				pick[i] = pick[i] + 1
+				local out = {}
+				for _, e in ipairs(src.entries) do
+					local n = pick[at[e.q]]
+					if n > 0 and ways[at[e.q]][n][e.k] then out[#out + 1] = e.x end
+				end
+				local p = table.concat(out, ",")
+				local key = Own.hash(p)
+				if want[key] and not found[key] then
+					found[key], left = p, left - 1
+					if left == 0 then break end
+				end
+			end
+		end
+		if left == 0 then break end
+	end
+	-- Read at login, before every saved tab is back: those stay too.
+	local keep = Engine.TabIds()
+	local saved = ns.CharState().tabs
+	for _, id in ipairs(type(saved) == "table" and saved or NONE) do keep[id] = true end
+	for _, id in ipairs(read or NONE) do
+		if not keep[id] then Guides.Release(id) end
+	end
+	return found
+end
+
 -- Old step -> new step, and old goal (step, index) -> new (step, index), for
 -- Own.remap. Kept steps keep their goals' places. A changed step goes to the
 -- new step that shares the most of its quest goals (a goal of a quest: verb
@@ -9921,6 +10068,9 @@ local function checkShape(g)
 			-- The save's steps as planned for the character, read as released
 			-- steps with quests left out (Own.plannedSteps).
 			Own.plannedOld[g.id] = Own.plannedSteps(g, map, old)
+			-- And the steps an earlier plan put in from the guides leading
+			-- here (Own.feederSaved).
+			Own.feederOld[g.id] = Own.feederSaved(g, map, old, Own.plannedOld[g.id])
 			-- A guide the update reworked keeps few of the save's steps, so
 			-- nearly all of it would read as added and pass: its tab is placed
 			-- from the quest log instead (Own.followReworked, Own.noteMovedBehind),
@@ -9935,7 +10085,7 @@ local function checkShape(g)
 			if snap then Own.snapRestore(g.id, snap) end
 			Own.remap(g.id, map, nil, g)
 		end
-		Own.plannedOld[g.id] = nil
+		Own.plannedOld[g.id], Own.feederOld[g.id] = nil, nil
 		-- Its end reached is the old guide's (0.3.5 reused ids for new
 		-- content): the new one says so again when the player gets there.
 		if type(s.guideEnds) == "table" then s.guideEnds[g.id] = nil end
@@ -10003,6 +10153,12 @@ function Own.noteAdded(g, map, old)
 				for x in ((parts[h] or "") .. ","):gmatch("([^,]*),") do list[#list + 1] = x end
 			else
 				list = Own.legacyGoals(g.id, old[k])
+				-- A feeder step an earlier plan put in (Own.feederSaved).
+				local fed = not list and Own.feederOld[g.id] and Own.feederOld[g.id][old[k]]
+				if fed then
+					list = {}
+					for x in (fed .. ","):gmatch("([^,]*),") do list[#list + 1] = x end
+				end
 			end
 			at = prev + 1
 			-- Its stretch runs to the next kept step, or to the guide's end
