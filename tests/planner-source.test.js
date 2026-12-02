@@ -65,6 +65,13 @@ test('formatGoal writes the canonical forms', () => {
 	assert.equal(f('collect 2589 anywhere x41'), 'collect 2589 x41 anywhere');
 	assert.equal(f('goto 39.5, 80 r 20'), 'goto 39.5,80.0 r 20');
 	assert.equal(f('kill "Wolf" npc 299 x8 @40,50 live'), 'kill "Wolf" @40.0,50.0 live npc 299 x8');
+	// A talk's gossip option, a learn's list of trainers, a use's place and lure, a spec's spell, a wait's seconds.
+	assert.equal(f('talk 9529 gossip 96156 optional -- Maybess'), 'talk 9529 gossip 96156 optional -- Maybess');
+	assert.equal(f('learn 2331 npc 5499,5177 nearest'), 'learn 2331 npc 5499,5177 nearest');
+	assert.equal(f('use 6529 optional lure'), 'use 6529 lure optional');
+	assert.equal(f('use 279981 anywhere'), 'use 279981 anywhere');
+	assert.equal(f('spec 9787 npc 5164 either'), 'spec 9787 npc 5164 either');
+	assert.equal(f('wait 30 "the boat"'), 'wait 30 "the boat"');
 	assert.equal(f('train Mining Expert'), 'train Mining Expert');
 	assert.equal(f('skill "First Aid" 150'), 'skill "First Aid" 150');
 	assert.equal(f('rep Stormwind Friendly optional'), 'rep Stormwind Friendly optional');

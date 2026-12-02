@@ -2,8 +2,12 @@
 -- Nav's own target). Contract: docs/ARCHITECTURE.md, "Pins".
 --
 --   Pins.SetLayer(layer, pins, opts)   replace a layer; opts = { world = true, minimap = true, edge = false, scale = 1,
---                                      minimapAreas = false, minMapType = nil, worldLayout = nil, summary = nil }
+--                                      minimapAreas = false, minMapType = nil, dense = false, worldLayout = nil, summary = nil }
 --   minMapType limits world-map pins to that UIMapType or narrower views; the minimap is unaffected.
+--   dense: a layer of many pins (every rare spawn, every treasure spot, a target's other spawn spots): it shows on
+--   zone maps and narrower views and on the minimap, never on a continent or the world map, where it buried the
+--   zone names and levels (reported on CurseForge). It is a minMapType of Zone, named for why a layer has it; a view
+--   whose type the client does not say shows it.
 --   worldLayout(projected, view) -> { { pin, x, y }, ... } lays out this layer on the world map only.
 --   summary: what the layer's pins are, as the player reads them ("Hand-ins"). On a continent or world map
 --   (wider than a zone) the pins of every summary layer are gathered into one pin per zone, its count on a badge
@@ -302,7 +306,10 @@ function Pins.SetLayer(name, pins, opts)
 	end
 	layer.pins = type(pins) == "table" and pins or {}
 	layer.world = opts.world ~= false
+	layer.dense = opts.dense == true
 	layer.minMapType = tonumber(opts.minMapType)
+	-- A dense layer's widest view is a zone's (Enum.UIMapType.Zone = 3).
+	if layer.dense and not (layer.minMapType and layer.minMapType >= 3) then layer.minMapType = 3 end
 	layer.worldLayout = type(opts.worldLayout) == "function" and opts.worldLayout or nil
 	layer.summary = type(opts.summary) == "string" and opts.summary ~= "" and opts.summary or nil
 	layer.minimap = opts.minimap ~= false
@@ -1248,13 +1255,14 @@ do
 	local wC, wLeft, wTop, wKx, wKy, wSpacing
 	local viewMap, drawTrail -- forward
 
-	-- What the map's scroll frame shows of the canvas, in percent of the
-	-- viewed map: x0, y0, x1, y1 (reads only: the canvas and its parent's place);
-	-- the whole map while the frame has no place or size yet.
+	-- What the map's scroll frame (or the frame the view shows through,
+	-- view.clip: OpenMap's view, Nav/MapCanvas.lua) shows of the canvas, in
+	-- percent of the viewed map: x0, y0, x1, y1 (reads only: the canvas and
+	-- that frame's place); the whole map while the frame has no place or size yet.
 	local function viewRect()
 		local v = wView
 		local canvas = v.canvas
-		local frame = canvas.GetParent and canvas:GetParent()
+		local frame = v.clip or canvas.GetParent and canvas:GetParent()
 		local w, h = v.width or 0, v.height or 0
 		if not frame or w <= 0 or h <= 0 then return 0, 0, 100, 100 end
 		local cl, ct, cs = canvas:GetLeft(), canvas:GetTop(), canvas:GetEffectiveScale()
@@ -1325,15 +1333,87 @@ do
 	-- Pins.OnWorldClick(fn): fn(pin, layer, button) -> true takes a click
 	-- on a world map pin before the pin's onClick (Nav/Journey.lua: Shift
 	-- lets the target go).
+	-- Areas and hulls whose pin has an onClick (the objective areas of
+	-- Quests/Tracker.lua) take a left click where no pin is: they are no
+	-- frames the mouse reads (a map click must still pass them), so the
+	-- release is tested against them, the cursor in percent of the viewed
+	-- map, when it lands within a few pixels of its press, over the map and
+	-- not on a button. (On `world`: the main chunk is at Lua's 200 locals.)
+	function world.cursor()
+		local v = wView
+		local canvas = v and v.canvas
+		local w, h = v and v.width or 0, v and v.height or 0
+		if not (canvas and w > 0 and h > 0 and GetCursorPosition) then return nil end
+		local cl, ct, cs = canvas:GetLeft(), canvas:GetTop(), canvas:GetEffectiveScale()
+		if not (cl and ct and cs and cs > 0) then return nil end
+		local mx, my = GetCursorPosition()
+		return (mx - cl * cs) / (w * cs) * 100, (ct * cs - my) / (h * cs) * 100, mx, my
+	end
+
+	-- The pin of the area or hull under (x, y) percent, or nil.
+	function world.areaAt(x, y)
+		local w, h = wView.width, wView.height
+		for i = 1, wAreas.n or 0 do
+			local f = wAreas[i]
+			local d = f:IsShown() and f.data
+			if d and d.pin and d.pin.onClick then
+				local dx, dy, r = (x - d.x) / 100 * w, (y - d.y) / 100 * h, d.dx / 100 * w
+				if dx * dx + dy * dy <= r * r then return d.pin end
+			end
+		end
+		for i = 1, wHulls.n or 0 do
+			local f = wHulls[i]
+			local d = f:IsShown() and f.data
+			if d and d.pin and d.pin.onClick and d.n and d.n >= 3 then
+				-- Inside a convex polygon: the point is on one side of every edge.
+				local side, inside = 0, true
+				for k = 1, d.n do
+					local a, b = k, k % d.n + 1
+					local cross = (d.xs[b] - d.xs[a]) * (y - d.ys[a]) - (d.ys[b] - d.ys[a]) * (x - d.xs[a])
+					local s = cross > 0 and 1 or cross < 0 and -1 or 0
+					if s ~= 0 then
+						if side == 0 then side = s elseif s ~= side then inside = false break end
+					end
+				end
+				if inside then return d.pin end
+			end
+		end
+		return nil
+	end
+
 	local mousePin, pressedPin, pressedButton
 	ns.RegisterEvent("GLOBAL_MOUSE_DOWN", function(_, button)
 		if button == "RightButton" then return end
 		pressedPin, pressedButton = mousePin, button
+		if not mousePin and GetCursorPosition then
+			world.downX, world.downY = GetCursorPosition()
+		else
+			world.downX = nil
+		end
 	end)
 	ns.RegisterEvent("GLOBAL_MOUSE_UP", function(_, button)
 		local f = pressedPin
 		pressedPin = nil
-		if not (f and f == mousePin and button == pressedButton and f:IsVisible()) then return end
+		if not f then
+			-- Not on a pin: an area or hull with a click.
+			local downX, downY = world.downX, world.downY
+			world.downX = nil
+			if not (downX and button == pressedButton and button == "LeftButton" and wView.frame:IsVisible()) then return end
+			local x, y, mx, my = world.cursor()
+			if not (x and math.abs(mx - downX) <= 4 and math.abs(my - downY) <= 4) then return end
+			local map = wView.map
+			local scroll = map and map.ScrollContainer
+			if scroll and scroll.IsMouseOver and not scroll:IsMouseOver() then return end
+			local foci = GetMouseFoci and GetMouseFoci() or { GetMouseFocus and GetMouseFocus() }
+			for i = 1, #foci do
+				local kind = foci[i].GetObjectType and foci[i]:GetObjectType()
+				if kind == "Button" or kind == "CheckButton" then return end
+			end
+			local p = world.areaAt(x, y)
+			if p then click(p, button, nil) end
+			return
+		end
+		if not (f == mousePin and button == pressedButton and f:IsVisible()) then return end
 		local d = f.data
 		for i = 1, #clickFilters do
 			if clickFilters[i](d.pin, d.layer, button) then return end
@@ -1487,6 +1567,15 @@ do
 		return layer.summary ~= nil and mapType ~= nil and mapType < ZONE_TYPE
 	end
 
+	-- A layer's minMapType against the viewed map's type. A view whose type the client does not say still shows a
+	-- dense layer (it must not vanish for no reason, as a clutter limit), and no other limited layer.
+	local function reaches(layer, mapType)
+		local min = layer.minMapType
+		if not min then return true end
+		if mapType then return mapType >= min end
+		return layer.dense == true
+	end
+
 	-- Every shown layer's hulls on the viewed map, inside the window around
 	-- the view as it is now (world.hullWin; mapType: the viewed map's, for minMapType).
 	function world.drawHulls(mapType)
@@ -1500,7 +1589,7 @@ do
 			for _, name in ipairs(order) do
 				local layer = layers[name]
 				if layer and layer.world and not hidden[name] and not summarized(layer, mapType)
-					and (not layer.minMapType or (mapType and mapType >= layer.minMapType)) then
+					and reaches(layer, mapType) then
 					if not layer.resolved then resolveLayer(layer) end
 					local pins = layer.pins
 					for i = 1, #pins do
@@ -1627,7 +1716,7 @@ do
 			for _, name in ipairs(order) do
 				local layer = layers[name]
 				if layer and layer.world and not hidden[name]
-					and (not layer.minMapType or (info and info.mapType and info.mapType >= layer.minMapType)) then
+					and reaches(layer, mapType) then
 					if not layer.resolved then resolveLayer(layer) end
 					local pins = layer.pins
 					local first = n + 1
@@ -1807,7 +1896,8 @@ do
 			return
 		end
 		local cursor = SoftCursor
-		if not (cursor and cursor:IsShown()) then
+		-- (Not on a map OpenMap's own view covers: its pins don't show there; the view's are on its stand-in map.)
+		if not (cursor and cursor:IsShown()) or wView.covered then
 			if hovered then unhover() end
 			padDown = false
 			return
@@ -2115,7 +2205,7 @@ do
 		ns.MapCanvas.OnAdd(function(map)
 			local w = newWorld()
 			if w.install(map) then worlds[#worlds + 1] = w end
-		end)
+		end, true)
 	end)
 end
 
