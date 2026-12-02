@@ -35,6 +35,7 @@ mod dsl_skipto;
 mod dsl_smart;
 mod dsl_spec;
 mod dsl_upto;
+mod dsl_way;
 mod dsl_validate;
 mod dsl_verbs;
 mod dsl_via;

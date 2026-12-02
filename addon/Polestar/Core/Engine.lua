@@ -1405,6 +1405,39 @@ function Own.specOpen(goals)
 	return any
 end
 
+-- A guide's choice of ways (the `way` goal and predicate, format 13; docs/GUIDE_FORMAT.md, "Ways"): the player's pick
+-- (a `way` goal's row, clicked: Engine.ToggleGoal), kept per character and guide in CharState().wayPicks[guideId], so
+-- a /reload or another session keeps it. nil until the player picks; the pick can be changed or taken back at any
+-- time, and the steps gated on it are never stored as they pass (Own.latchWhen), so the route follows a new pick.
+function Own.wayPick()
+	local picks = guide and ns.CharState().wayPicks
+	return type(picks) == "table" and picks[guide.id] or nil
+end
+
+-- "picked" (the way is the pick), "other" (another way is) or nil (no pick yet).
+function Own.wayState(way)
+	local pick = Own.wayPick()
+	if pick == nil then return nil end
+	return pick == way and "picked" or "other"
+end
+
+-- Whether goals (a step's) offer the guide's choice of ways with no pick yet: such a step leads the arrow nowhere.
+function Own.wayOpen(goals)
+	if Own.wayPick() ~= nil then return false end
+	for _, goal in ipairs(goals) do
+		if goal.t == "way" then return true end
+	end
+	return false
+end
+
+-- Whether step's `when` reads the way pick: never stored as it passes (Own.latchWhen).
+function Own.wayGated(step)
+	for _, p in ipairs(step.when or NONE) do
+		if p.k == "way" then return true end
+	end
+	return false
+end
+
 function Own.predicateHolds(p)
 	local C, k, ok = Compat(), p.k, false
 	if k == "level" then
@@ -1459,6 +1492,8 @@ function Own.predicateHolds(p)
 		ok = C.IsSpellKnown(p.spell) or C.IsPlayerSpell(p.spell) == true
 	elseif k == "spec" then
 		ok = Own.specHolds(p.spell, p.specs)
+	elseif k == "way" then
+		ok = Own.wayPick() == p.way
 	elseif k == "rep" then
 		ok = Own.standingAtLeast(p.faction, p.standing, p.points)
 	elseif k == "buff" then
@@ -1601,6 +1636,8 @@ end
 function Own.latchWhen(s, final)
 	local step = guide.steps[s]
 	if not logReady or not (step and step.when) or not Guides.Matches(step.only, player) then return end
+	-- A way's step follows the pick, which the player may change at any time (Own.wayPick): never stored.
+	if Own.wayGated(step) then return end
 	local state = ns.CharState()
 	local held, skipped = state.when[guide.id], state.skipped[guide.id]
 	if (held and held[s]) or (skipped and skipped[s]) then return end
@@ -6106,6 +6143,9 @@ function Own.goalDoneLive(s, g, goal)
 	elseif t == "spec" then
 		-- Known, or picked in the guide window before it is learned (Own.specState).
 		return Own.specHolds(goal.spell, goal.specs)
+	elseif t == "way" then
+		-- The player's pick of the guide's ways (Own.wayPick).
+		return Own.wayPick() == goal.way
 	elseif t == "craft" then
 		local mode = craftMode(goal)
 		if mode == "skill" then return skillState(goal, goal.untilSkill) end
@@ -8000,6 +8040,8 @@ local function goalView(s, g, goal, stepStatus, group)
 		skillLine = goal.skillLine, spell = goal.spell, faction = goal.faction,
 		-- A `spec` goal: "known", "picked", "other" (another of its group known or picked) or nil (Own.specState).
 		specState = goal.t == "spec" and Own.specState(goal.spell, goal.specs) or nil,
+		-- A `way` goal: "picked", "other" (another way is the pick) or nil (Own.wayState).
+		wayState = goal.t == "way" and Own.wayState(goal.way) or nil,
 		standing = goal.standing, standingName = goal.standing and standingName(goal.standing) or nil,
 		achievement = goal.achievement, criteria = goal.criteria,
 		rewards = goal.rewards,
@@ -8588,7 +8630,7 @@ function Own.workWaypoint()
 		wp = here and waypointOf(here.g, aim, nil, here.s)
 		if wp then return wp end
 	end
-	if Own.specOpen(goals) then return nil end
+	if Own.specOpen(goals) or Own.wayOpen(goals) then return nil end
 	if current == computed then
 		local wp = Own.lostAim() or Own.partyAim(current) or Own.timedAim()
 		if wp then return wp end
@@ -20177,6 +20219,17 @@ function Engine.ToggleGoal(stepIndex, goalIndex)
 	refreshPlayer()
 	-- A `spec` goal is the player's pick of a specialisation (Own.specState), kept per character for its group:
 	-- picked, or, picked already, cleared; never once the character knows a spell of the group.
+	-- A `way` goal is the player's pick of the guide's ways (Own.wayPick), kept per character and guide: picked,
+	-- or, picked already, taken back.
+	if goal.t == "way" then
+		local st = ns.CharState()
+		local picks = type(st.wayPicks) == "table" and st.wayPicks or {}
+		if picks[guide.id] == goal.way then picks[guide.id] = nil else picks[guide.id] = goal.way end
+		st.wayPicks = next(picks) and picks or nil
+		placing, Own.hereDirty = nil, true
+		evaluate()
+		return true
+	end
 	if goal.t == "spec" then
 		if Own.specKnown(goal.specs) then return false end
 		local st = ns.CharState()
