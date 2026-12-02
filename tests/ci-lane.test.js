@@ -285,7 +285,7 @@ test('every check next requires reports for a merge group, from a workflow that 
 	const mq = workflow('merge-queue.yml');
 	assert.match(mq, /^on:\n {2}merge_group:\n\n/m, 'merge-queue.yml starts on merge groups only');
 	assert.doesNotMatch(mq, /actions\/checkout|uses:/, 'merge-queue.yml runs no code from the repository');
-	assert.match(workflow('forge.yml'), /^ {4}if: github\.event_name == 'push'$/m, 'the release builds run on pushes only, not for merge groups');
+	assert.match(workflow('forge.yml'), /^ {4}if: github\.event_name == 'push' && github\.ref != 'refs\/heads\/next'$/m, 'the release builds run on pushes to main and tags only: not for merge groups, nor on next, where each merge waited hours for a macOS runner');
 });
 
 // A guide edited without `forge i18n guides sync` leaves stale translations; on the public data a text can read
