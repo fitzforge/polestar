@@ -2702,6 +2702,7 @@ L["After the run: hand them in and take the follow-ups."] = "副本結束後：�
 L["the same, until %d"] = "同上，直到%d"
 -- L["%s · %d of %d"] = ""
 -- L["%s · %d/%d"] = ""
+L["You're in %s"] = "你在%s"
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "前往 %s 的升降梯"

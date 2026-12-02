@@ -2608,6 +2608,7 @@ L["After the run: hand them in and take the follow-ups."] = "Tras la mazmorra: e
 L["the same, until %d"] = "lo mismo, hasta %d"
 -- L["%s · %d of %d"] = ""
 -- L["%s · %d/%d"] = ""
+L["You're in %s"] = "Estás en %s"
 
 -- UI/Lookup.lua
 L["Loading the Codex\226\128\166"] = "Cargando el Codex…"

@@ -2714,6 +2714,7 @@ L["After the run: hand them in and take the follow-ups."] = "Après le donjon : 
 L["the same, until %d"] = "la même chose, jusqu'à %d"
 -- L["%s · %d of %d"] = ""
 -- L["%s · %d/%d"] = ""
+L["You're in %s"] = "Vous êtes ici : %s"
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "Ascenseur vers %s"

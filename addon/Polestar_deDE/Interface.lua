@@ -1480,6 +1480,7 @@ L["After the run: hand them in and take the follow-ups."] = "Nach dem Durchlauf:
 L["the same, until %d"] = "dasselbe, bis %d"
 -- L["%s · %d of %d"] = ""
 -- L["%s · %d/%d"] = ""
+L["You're in %s"] = "Du bist in %s"
 
 -- UI/Lookup.lua
 L["Both factions"] = "Beide Fraktionen"
