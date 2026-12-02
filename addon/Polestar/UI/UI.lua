@@ -187,9 +187,10 @@ function UI.GuideRange(g)
 end
 
 -- Where players start and finish leveling guide g, on the side that plays it (its own faction, else the player's;
--- Core/RouteLevels.lua): what enough players' recordings show ("From 12 players' recordings: most start around
--- 46.7 and finish around 48.0."), else what the level model expects ("Expected from our route model: start around
--- 46.3, finish around 47.5."), or nil: not one of Polestar's own leveling guides, or neither is known for it.
+-- Core/RouteLevels.lua): what enough players' recordings show ("From players' recordings: most start around 46.4
+-- and finish around 48.1."; how many people is kept in the data, not said), else what the level model expects
+-- ("Expected from our route model: start around 46.3, finish around 47.5."), or nil: not one of Polestar's own
+-- leveling guides, or neither is known for it.
 function UI.GuideRouteLine(g)
 	local R = ns.RouteLevels
 	local side = R and type(g) == "table" and (g.faction or ns.Compat.GetPlayerFaction())
@@ -197,7 +198,7 @@ function UI.GuideRouteLine(g)
 	if not r then return nil end
 	local rec = r.rec
 	if rec then
-		return format(L["From %d players' recordings: most start around %s and finish around %s."], rec[3], ns.Decimal(rec[1], 1), ns.Decimal(rec[2], 1))
+		return format(L["From players' recordings: most start around %s and finish around %s."], ns.Decimal(rec[1], 1), ns.Decimal(rec[2], 1))
 	end
 	return format(L["Expected from our route model: start around %s, finish around %s."], ns.Decimal(r[1], 1), ns.Decimal(r[2], 1))
 end

@@ -63,7 +63,7 @@ const one = (x) => x.toFixed(1);
 // What the details say for guide `id` played by `faction`, from the snapshot.
 function expected(faction, id) {
 	const r = (snapshot.recorded || {})[faction]?.[id];
-	if (r) return `From ${r[2]} players' recordings: most start around ${one(r[0])} and finish around ${one(r[1])}.`;
+	if (r) return `From players' recordings: most start around ${one(r[0])} and finish around ${one(r[1])}.`;
 	const [a, e] = snapshot.routes[faction][id];
 	return `Expected from our route model: start around ${one(a)}, finish around ${one(e)}.`;
 }
@@ -88,7 +88,7 @@ test('recorded levels lead; the model\'s are said as the model\'s where the reco
 	const out = lines('Alliance', [A_TANARIS, SHARED], `
 Polestar.RouteLevels.Alliance[${JSON.stringify(A_TANARIS)}] = { 46.28, 47.52, rec = { 46.73, 48.03, 12 } }
 Polestar.RouteLevels.Alliance[${JSON.stringify(SHARED)}] = { 45.18, 45.46 }`);
-	assert.equal(out[A_TANARIS].text, 'From 12 players\' recordings: most start around 46.7 and finish around 48.0.');
+	assert.equal(out[A_TANARIS].text, 'From players\' recordings: most start around 46.7 and finish around 48.0.', 'how many people is not said');
 	assert.equal(out[SHARED].text, 'Expected from our route model: start around 45.2, finish around 45.5.');
 });
 
