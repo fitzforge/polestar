@@ -589,9 +589,11 @@ local REASK = 5           -- seconds after a flat ask within which a floor found
 --   city.Hint(P, c, x, y): where the walking floor has none, the floor there: the trail floor (Path.TrailFloor, the
 --     surface most walked within TRAIL yd, from the recordings: 3+ people) on the level of the NPC beside the player
 --     (Nav/NpcFloor.lua: talked to, targeted or in a nameplate within 15 s, its spawn within 30 yd), else the trail
---     floor, else that NPC's height; nil with none. Outside the capitals (no trail layer there): a flight's landing's
---     height, else the NPC whose window the player just opened (NpcFloor.Talked: Booty Bay's docks, huts and bank
---     stack 4-6 floors, #2215). The floor follow seeds on the read
+--     floor, else that NPC's height; nil with none. Outside the capitals: a flight's landing's height, else the NPC
+--     whose window the player just opened (NpcFloor.Talked: Booty Bay's docks, huts and bank stack 4-6 floors,
+--     #2215), else the trail floor where the layer holds the place (the buildings of nav city's areas, #4960) and has
+--     no other level 5-25 yd above or below it (city.UNSURE: with no NPC's height to choose by, the busiest of two
+--     floors is a guess: Finespindle's shop at 502-504 under the Great Forge's ring at 511). The floor follow seeds on the read
 --     surface nearest it (city.Pick, within ZTOL, on a candidate floor when any are followed); a search from the
 --     player starts from it (startZ, city.Start: read again after MOVE_HINT yd or EVERY s).
 --   A goal there without a height (a map click, a place) ends on the trail floor within TRAIL yd of it (city.GoalZ).
@@ -683,11 +685,22 @@ function city.LandZ(c, x, y)
 	return city.landZ
 end
 
+-- Outside the capitals, a trail floor with another level this far above or below it (each kept within TrailFloor's 10 yd
+-- of it: 5-25 yd) is no hint.
+city.UNSURE = 15
 -- (with a landing's or an NPC's height, the trail floor only within RISE of it: the trails' busiest level within ZTOL
 -- can be another one, the Undercity's ring 5 yd under Harbinger Balthazad's platform)
 function city.Hint(P, c, x, y)
 	local F = Nav.npcFloor
-	if not city.Here(c, x, y) then return city.LandZ(c, x, y) or (F and F.Talked and F.Talked(c, x, y)) or nil end
+	if not city.Here(c, x, y) then
+		local nz = city.LandZ(c, x, y) or (F and F.Talked and F.Talked(c, x, y)) or nil
+		if nz or not (P and P.TrailFloor) then return nz end
+		local ok, tz = pcall(P.TrailFloor, c, x, y, city.TRAIL)
+		if not (ok and type(tz) == "number") then return nil end
+		-- Another level 5-25 yd above or below (TrailFloor's near keeps those within 10 yd of it): no hint.
+		if P.TrailFloor(c, x, y, city.TRAIL, tz + city.UNSURE) or P.TrailFloor(c, x, y, city.TRAIL, tz - city.UNSURE) then return nil end
+		return tz
+	end
 	local nz = city.LandZ(c, x, y) or (F and F.Near and F.Near(c, x, y)) or nil
 	if P and P.TrailFloor then
 		local ok, tz = pcall(P.TrailFloor, c, x, y, city.TRAIL, nz)
@@ -1240,9 +1253,9 @@ end
 
 -- The height a walk from the player at (px, py) starts from: the client's,
 -- else the tracked floor (in a capital, the trail floor within 5 yd of it:
--- city.Settle), else in a capital (not while candidate floors are
--- followed indoors: the search starts on them) the floor the trails or an NPC
--- beside the player say (city.Start); nil, tracked (any but the client's: a
+-- city.Settle), else (not while candidate floors are followed indoors: the
+-- search starts on them) the floor a landing, the trails or an NPC beside the
+-- player say (city.Start); nil, tracked (any but the client's: a
 -- search with it that finds nothing is asked once more without it), hinted.
 local function startZ(pc, px, py)
 	local z = playerZ(pc)
