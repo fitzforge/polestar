@@ -69,18 +69,24 @@ fn t_1368_an_english_client_quotes_the_quest_in_the_step_line_its_for_detail_and
 	assert_eq!(text(&out["hogger"]), "Turn in Wanted: \"Hogger\"", "a name with quote marks of its own is not quoted again");
 	assert_eq!(text(&out["subject"]), "A Threat Within", "the view's subject stays the bare name (the class card's title, comparisons)");
 	assert_eq!(text(&out["waypoint"]), "Accept \u{201c}A Threat Within\u{201d}", "the waypoint the arrow and TomTom get");
-	assert_eq!(text(&out["arrow"]), "Accept \u{201c}A Threat Within\u{201d}", "the arrow's label");
+	assert_eq!(text(&out["arrow"]), "Accept \u{201c}A Threat Within\u{201d}\nfrom Deputy Willem", "the arrow's label, who to talk to under it (#4494)");
 }
 
 #[test]
 fn t_1368_a_german_client_quotes_the_quest_in_german_marks() {
 	let out = run("deDE");
 	let quoted = "\u{201e}A Threat Within\u{201c}";
-	for key in ["accept", "waypoint", "arrow"] {
+	for key in ["accept", "waypoint"] {
 		let t = text(&out[key]);
 		assert!(t.ends_with(&format!(" {quoted}")), "{key}: {t} ends with {quoted}");
 		assert!(!t.starts_with("Accept"), "{key}: {t} reads in German");
 	}
+	let arrow = text(&out["arrow"]);
+	let mut lines = arrow.lines();
+	let first = lines.next().unwrap_or("");
+	assert!(first.ends_with(&format!(" {quoted}")), "arrow: {arrow} ends its first line with {quoted}");
+	assert!(!first.starts_with("Accept"), "arrow: {arrow} reads in German");
+	assert_eq!(lines.next(), Some("von Deputy Willem"), "arrow: who to talk to under the label (#4494)");
 	let kill_for = text(&out["killFor"]);
 	assert!(kill_for.ends_with(" \u{201e}Kobold Camp Cleanup\u{201c}"), "{kill_for}");
 	assert!(!kill_for.contains('\u{201d}'), "no English closing mark: {kill_for}");
