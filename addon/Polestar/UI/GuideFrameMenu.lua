@@ -144,6 +144,8 @@ ns.UI.GuideFrame.Part(function(GF)
 				add({ text = L["Quest log is clean"], icon = "cross", disabled = true })
 			end
 		end
+		-- The group finder (Quests/GroupFinder.lua): its panel.
+		for _, it in ipairs(ns.GroupFinder and ns.GroupFinder.MenuItems() or {}) do add(it) end
 		-- The quest items to buy at the auction house (UI/AuctionBuys.lua), while there are any; a profession guide's
 		-- materials to buy in the same window, while one with materials runs (#4274).
 		local ah = UI.AuctionBuys and UI.AuctionBuys.MenuItem()

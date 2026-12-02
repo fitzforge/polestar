@@ -93,11 +93,15 @@ fn the_subzone_names_stay_within_their_memory_budget_2244() {
 
 /// A German client's whole addon at login, its language folder loaded as Core/Locale.lua loads it (the folder's
 /// `files`, in TOC order): { kib (two full collects), loads (the folder's), apothecarium (Names.Get of a row) }.
-fn german_login(files: &[std::path::PathBuf]) -> serde_json::Value {
+/// `left_out`, files of the folder not loaded, still go in the stub's own list of loaded files
+/// (stub.addonSources, one key a file): the two runs' lists then hold the same keys, so a table of the stub
+/// growing past a power of two with one more file (256 to 512 nodes, +10 KiB) is never counted as the addon's.
+fn german_login(files: &[std::path::PathBuf], left_out: &[std::path::PathBuf]) -> serde_json::Value {
 	let list = files.iter().map(|f| lua_string(&f.to_string_lossy())).collect::<Vec<_>>().join(", ");
+	let sources: String = left_out.iter().map(|f| format!("\nstub.addonSources[{}] = \"Polestar_deDE\"", lua_string(&format!("@{}", f.to_string_lossy())))).collect();
 	emitted(&RunAddon {
 		stubs: vec!["stub_world.lua", "stub_packs.lua"],
-		before: format!("function GetLocale() return \"deDE\" end\nstub.packs.Polestar_deDE = {{ {list} }}"),
+		before: format!("function GetLocale() return \"deDE\" end\nstub.packs.Polestar_deDE = {{ {list} }}{sources}"),
 		addons: vec![Addon::name("Polestar")],
 		login: true,
 		script: r#"
@@ -117,8 +121,8 @@ emit({ kib = full(), loads = stub.packLoads.Polestar_deDE or 0, apothecarium = P
 fn a_german_client_s_subzone_names_cost_at_most_their_budget_at_login_2244() {
 	let all = toc_files("Polestar_deDE").unwrap();
 	assert!(all.iter().any(|f| f.ends_with("Subzones.lua")), "the folder's TOC lists Subzones.lua");
-	let without: Vec<std::path::PathBuf> = all.iter().filter(|f| !f.ends_with("Subzones.lua")).cloned().collect();
-	let (with, none) = (german_login(&all), german_login(&without));
+	let (left_out, without): (Vec<std::path::PathBuf>, Vec<std::path::PathBuf>) = all.iter().cloned().partition(|f| f.ends_with("Subzones.lua"));
+	let (with, none) = (german_login(&all, &[]), german_login(&without, &left_out));
 	assert_eq!((&with["loads"], &none["loads"]), (&serde_json::json!(1), &serde_json::json!(1)), "the folder loads once at login");
 	assert_eq!(with["apothecarium"], "Das Apothekarium");
 	assert_eq!(none["apothecarium"], false);
