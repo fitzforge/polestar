@@ -2648,10 +2648,9 @@ on("guideLayout", function(parts)
 	end
 end)
 
--- The top bar fills as the guide goes: a soft wash in the accent, a 2px
--- accent edge along its foot, in place of Polestar's bar under the window
--- (GF.Shows "progressFoot"); the progress bar setting turns it off. The
--- transparent window has no bar to fill.
+-- The top bar fills as the guide goes, except in Journey's foot style where
+-- the accent edge runs along the window's bottom. The progress bar setting
+-- turns it off; the transparent window has no bar to fill.
 on("guideProgress", function(foot, frac)
 	local parts = Theme.GuideParts and Theme.GuideParts()
 	local nav = parts and parts.nav
@@ -2674,7 +2673,9 @@ on("guideProgress", function(foot, frac)
 	local nr, wr = nav:GetRight(), parts.window:GetRight()
 	local l = (nl and wl) and math.max(0, seam - (nl - wl)) or 0
 	local rt = (nr and wr) and math.max(0, seam - (wr - nr)) or 0
-	local w = math.max(0.01, ((nav:GetWidth() or 0) - l - rt) * math.min(1, math.max(0, tonumber(frac) or 0)))
+	local inFoot = journeyStyle() == "foot"
+	local width = inFoot and ((parts.window:GetWidth() or 0) - 2 * seam) or ((nav:GetWidth() or 0) - l - rt)
+	local w = math.max(0.01, width * math.min(1, math.max(0, tonumber(frac) or 0)))
 	local r, g, b = Theme.Accent()
 	own.fill:ClearAllPoints()
 	local nt, wt = nav:GetTop(), parts.window:GetTop()
@@ -2684,10 +2685,14 @@ on("guideProgress", function(foot, frac)
 	own.fill:SetWidth(w)
 	own.fill:SetVertexColor(r, g, b, 0.10)
 	own.edge:ClearAllPoints()
-	own.edge:SetPoint("BOTTOMLEFT", nav, "BOTTOMLEFT", l, 0)
+	if inFoot then
+		own.edge:SetPoint("BOTTOMLEFT", parts.window, "BOTTOMLEFT", seam, seam)
+	else
+		own.edge:SetPoint("BOTTOMLEFT", nav, "BOTTOMLEFT", l, 0)
+	end
 	own.edge:SetSize(w, 2 * pixel(nav))
 	own.edge:SetVertexColor(r, g, b, 1)
-	own.fill:Show()
+	if inFoot then own.fill:Hide() else own.fill:Show() end
 	own.edge:Show()
 end)
 

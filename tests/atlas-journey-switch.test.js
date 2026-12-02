@@ -103,3 +103,31 @@ test('Atlas guidePlace re-shows a Journey frame hidden by foot when switching ba
 	assert.equal(out.inJoined, true, 'joined shows the frame even without caller pre-showing');
 	assert.equal(out.inFolded, true, 'folded shows the frame even without caller pre-showing');
 });
+
+test('Atlas keeps progress at the window foot in Journey foot style', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua', 'stub_ui.lua'],
+		addons: ['Polestar', 'Polestar_Skins'],
+		script: `uistub.install()
+			stub.login()
+			Polestar.Set("ui.skin", "atlas")
+			Polestar.Theme.SetLayout("atlas")
+			uistub.setGuide("forever/alliance/human/01-elwynn-forest", 2)
+			local p = Polestar.Theme.GuideParts()
+			local function position(style)
+				Polestar.Set("guideWindow.journeyStyle", style)
+				stub.advance(0.2)
+				for _, r in ipairs({ p.nav:GetRegions() }) do
+					if r:GetObjectType() == "Texture" and r:IsShown() and r:GetHeight() == 2 then
+						local point, relative, relativePoint = r:GetPoint(1)
+						if point == "BOTTOMLEFT" then return relative == p.window and relativePoint == "BOTTOMLEFT" end
+					end
+				end
+				return false
+			end
+			emit({ foot = position("foot"), folded = position("folded"), again = position("foot") })`,
+	}).emitted;
+	assert.equal(out.foot, true, 'foot style draws progress at the window bottom');
+	assert.equal(out.folded, false, 'folded keeps the title progress');
+	assert.equal(out.again, true, 'switching back restores the bottom progress');
+});
