@@ -52,7 +52,7 @@ return {
 	-- Step 11: Buy 98 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
 	["Buy 98 Empty Vials"] = "",
-	["For the crafts to 150."] = "",
+	["For the crafts to 150."] = "Für die Herstellungen bis 150.",
 
 	-- Step 12: Gather 10 Mageroyal
 	-- {item:785} Mageroyal
@@ -99,11 +99,11 @@ return {
 	["Gather 56 {item:2449}"] = "",
 
 	-- Step 22: Learn Elixir of Minor Fortitude
-	["Taught at 55, earlier in the guide."] = "",
+	["Taught at 55, earlier in the guide."] = "Du lernst das schon früher im Guide bei 55.",
 
 	-- Step 23: Craft 28 Elixirs of Minor Fortitude until 90
 	["Craft 28 Elixirs of Minor Fortitude until 90"] = "",
-	["No points past 75 until Journeyman is trained."] = "",
+	["No points past 75 until Journeyman is trained."] = "Nach 75 gibt es keine Punkte mehr, bis du die Ausbildung zum Gesellen abgeschlossen hast.",
 
 	-- Step 24: Gather Peacebloom, Silverleaf, Earthroot and Mageroyal until Herbalism 100
 	-- {item:2447} Peacebloom · {item:765} Silverleaf · {item:2449} Earthroot · {item:785} Mageroyal · {skill:182} Herbalism
@@ -239,7 +239,7 @@ return {
 	-- Step 55: Buy Recipe: Nature Protection Potion · Alchemist Pestlezugg, Glyx Brewright or Logannas
 	-- {item:6057} Recipe: Nature Protection Potion · {npc:5594} Alchemist Pestlezugg · {npc:2848} Glyx Brewright · {npc:8157} Logannas
 	["Buy {item:6057} · {npc:5594}, {npc:2848} or {npc:8157}"] = "",
-	["It binds when picked up."] = "",
+	["It binds when picked up."] = "Es ist gebunden, sobald du es aufnimmst.",
 
 	-- Step 56: Buy Recipe: Nature Protection Potion · Alchemist Pestlezugg, Glyx Brewright or Bronk
 	-- {item:6057} Recipe: Nature Protection Potion · {npc:5594} Alchemist Pestlezugg · {npc:2848} Glyx Brewright · {npc:8158} Bronk
@@ -262,7 +262,7 @@ return {
 	-- Step 60: Buy 73 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
 	["Buy 73 Leaded Vials"] = "",
-	["For the crafts to 300."] = "",
+	["For the crafts to 300."] = "Für die Herstellungen bis 300.",
 
 	-- Step 61: Buy 69 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
