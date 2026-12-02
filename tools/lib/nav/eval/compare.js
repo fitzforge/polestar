@@ -5,7 +5,11 @@
 // the harness's kb figures and signed off by hand).
 //
 //   evaluateExpectations(route) -> [{ type, pass: true | false | null (n/a), detail }]
-//   summarize(report) -> { style, routes, ok, blockedShare, medianMs, sweep: { <profile>: { zones, targets, reachable } } }
+//   summarize(report) -> { style, routes, ok, pass, fail, na, blockedShare, medianMs, wallSegments, drawnWalls,
+//     modelWalls, doorCrossings, doorMisses, sweep: { <profile>: { zones, targets, reachable } } }
+//     (pass/fail/na: routes whose expectations all hold / one fails / none fails and one is n/a, a route without
+//     expectations passing when found; the wall and door
+//     sums over the routes found, null unless every route found was measured with --walls)
 //   compare(base, cand) -> { pass, checks: [{ id: 'A1'..'A8', pass: true | false | null, detail }] }
 //
 // Expectations (routes.json `expect`):
@@ -44,6 +48,9 @@
 //   A6 sweep: no target reachable in base unreachable in cand
 //   A7 weighted blocked share (by drawn length, routes ok in both) cand <= base
 //   A8 median cold search ms (routes ok in both) cand <= 1.5 x base
+//   A10 drawn segments through a wall (metrics drawnWalls, --walls), summed over the routes ok in both: cand <= base;
+//     each route with more than on the baseline is listed
+//   A11 indoor/outdoor crossings through a wall (metrics doorMisses, --walls), likewise
 
 const { lineLength } = require('./metrics');
 
@@ -216,12 +223,27 @@ function summarize(report) {
 	}
 	const blocked = blockedOf(routes);
 	const ms = median(routes.filter((r) => r.result.ok).map((r) => r.result.ms));
+	// (a route without expectations passes when it is found)
+	const states = routes.map((r) => {
+		const parts = (r.verdicts || evaluateExpectations(r)).map((v) => v.pass);
+		return parts.length ? verdict(parts) : !!r.result.ok;
+	});
+	const found = routes.filter((r) => r.result.ok && r.metrics);
+	const total = (k) => (found.length && found.every((r) => typeof r.metrics[k] === 'number') ? found.reduce((a, r) => a + r.metrics[k], 0) : null);
 	return {
 		style: report.style || 'balanced',
 		routes: routes.length,
 		ok: routes.filter((r) => r.result.ok).length,
+		pass: states.filter((p) => p === true).length,
+		fail: states.filter((p) => p === false).length,
+		na: states.filter((p) => p === null).length,
 		blockedShare: blocked === null ? null : +blocked.toFixed(4),
 		medianMs: ms === null ? null : +ms.toFixed(2),
+		wallSegments: total('wallSegments'),
+		drawnWalls: total('drawnWalls'),
+		modelWalls: total('modelWalls'),
+		doorCrossings: total('doorCrossings'),
+		doorMisses: total('doorMisses'),
 		sweep,
 	};
 }
@@ -356,6 +378,21 @@ function compare(base, cand) {
 		const b = median(both.map((r) => baseById.get(r.id).result.ms).filter((x) => typeof x === 'number'));
 		const c = median(both.map((r) => r.result.ms).filter((x) => typeof x === 'number'));
 		checks.push({ id: 'A8', pass: b === null || c === null ? null : c <= 1.5 * b, detail: b === null || c === null ? 'no timings' : `median ${c.toFixed(1)} ms (baseline ${b.toFixed(1)} ms, limit ${(1.5 * b).toFixed(1)})` });
+	}
+	// A10, A11: drawn segments through walls and building entries through walls, on the routes found in both.
+	for (const [id, key, label] of [
+		['A10', 'drawnWalls', 'drawn segments through a wall'],
+		['A11', 'doorMisses', 'building entries through a wall'],
+	]) {
+		const pairs = both.map((r) => [r, baseById.get(r.id)]).filter(([c, b]) => c.metrics && b.metrics && typeof c.metrics[key] === 'number' && typeof b.metrics[key] === 'number');
+		if (!pairs.length) {
+			checks.push({ id, pass: null, detail: `${label}: n/a (not measured on both: nav eval --walls)` });
+			continue;
+		}
+		const c = pairs.reduce((a, [r]) => a + r.metrics[key], 0);
+		const b = pairs.reduce((a, [, x]) => a + x.metrics[key], 0);
+		const worse = pairs.filter(([r, x]) => r.metrics[key] > x.metrics[key]).map(([r, x]) => `${r.id} ${x.metrics[key]} -> ${r.metrics[key]}`);
+		checks.push({ id, pass: c <= b, detail: `${label}: ${c} (baseline ${b}) over ${pairs.length} routes${worse.length ? `; more on ${worse.join(', ')}` : ''}` });
 	}
 	return { pass: !checks.some((c) => c.pass === false), checks };
 }
