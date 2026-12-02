@@ -589,9 +589,10 @@ local REASK = 5           -- seconds after a flat ask within which a floor found
 --   city.Hint(P, c, x, y): where the walking floor has none, the floor there: the trail floor (Path.TrailFloor, the
 --     surface most walked within TRAIL yd, from the recordings: 3+ people) on the level of the NPC beside the player
 --     (Nav/NpcFloor.lua: talked to, targeted or in a nameplate within 15 s, its spawn within 30 yd), else the trail
---     floor, else that NPC's height; nil with none. Outside the capitals (no trail layer there): a flight's landing's
---     height, else the NPC whose window the player just opened (NpcFloor.Talked: Booty Bay's docks, huts and bank
---     stack 4-6 floors, #2215). The floor follow seeds on the read
+--     floor, else that NPC's height; nil with none. Outside the capitals: a flight's landing's height, else the NPC
+--     whose window the player just opened (NpcFloor.Talked: Booty Bay's docks, huts and bank stack 4-6 floors,
+--     #2215), else the trail floor where the layer holds the place (the buildings of nav city's areas, #4960). The
+--     floor follow seeds on the read
 --     surface nearest it (city.Pick, within ZTOL, on a candidate floor when any are followed); a search from the
 --     player starts from it (startZ, city.Start: read again after MOVE_HINT yd or EVERY s).
 --   A goal there without a height (a map click, a place) ends on the trail floor within TRAIL yd of it (city.GoalZ).
@@ -687,7 +688,12 @@ end
 -- can be another one, the Undercity's ring 5 yd under Harbinger Balthazad's platform)
 function city.Hint(P, c, x, y)
 	local F = Nav.npcFloor
-	if not city.Here(c, x, y) then return city.LandZ(c, x, y) or (F and F.Talked and F.Talked(c, x, y)) or nil end
+	if not city.Here(c, x, y) then
+		local nz = city.LandZ(c, x, y) or (F and F.Talked and F.Talked(c, x, y)) or nil
+		if nz or not (P and P.TrailFloor) then return nz end
+		local ok, tz = pcall(P.TrailFloor, c, x, y, city.TRAIL)
+		return ok and type(tz) == "number" and tz or nil
+	end
 	local nz = city.LandZ(c, x, y) or (F and F.Near and F.Near(c, x, y)) or nil
 	if P and P.TrailFloor then
 		local ok, tz = pcall(P.TrailFloor, c, x, y, city.TRAIL, nz)
@@ -707,8 +713,8 @@ function city.Start(c, x, y)
 	return city.sz
 end
 
--- In a capital, a followed floor's start height for a search: the trail floor within SETTLE yd of it when there is
--- one (TrailFloor near it), else the floor. Leffe's maps can hold a pocket surface a few yards under the floor people
+-- A followed floor's start height for a search: the trail floor within SETTLE yd of it when there is one (TrailFloor
+-- near it: the capitals and the buildings the layer holds), else the floor. Leffe's maps can hold a pocket surface a few yards under the floor people
 -- walk (the Undercity's Trade Quarter: -47 under the walkway at -43, walked by 2 players against 75); the follower
 -- stays on what it reads, the search starts where the walk goes. Read again after MOVE_HINT yd or EVERY s.
 city.SETTLE = 5
@@ -718,7 +724,7 @@ function city.Settle(c, x, y, z)
 	if c ~= city.tc or z ~= city.tz or now - (city.tAt or -huge) > EVERY or not (dx * dx + dy * dy <= city.MOVE_HINT * city.MOVE_HINT) then
 		city.tc, city.tx, city.ty, city.tz, city.tAt, city.tOut = c, x, y, z, now, z
 		local P = Nav.Path
-		if P and P.TrailFloor and city.Here(c, x, y) then
+		if P and P.TrailFloor then
 			local ok, tz = pcall(P.TrailFloor, c, x, y, city.TRAIL, z)
 			if ok and type(tz) == "number" and abs(tz - z) <= city.SETTLE then city.tOut = tz end
 		end
@@ -1239,10 +1245,10 @@ local function trackedZ(pc, px, py)
 end
 
 -- The height a walk from the player at (px, py) starts from: the client's,
--- else the tracked floor (in a capital, the trail floor within 5 yd of it:
--- city.Settle), else in a capital (not while candidate floors are
--- followed indoors: the search starts on them) the floor the trails or an NPC
--- beside the player say (city.Start); nil, tracked (any but the client's: a
+-- else the tracked floor (where the trail layer holds the place, the trail
+-- floor within 5 yd of it: city.Settle), else (not while candidate floors are
+-- followed indoors: the search starts on them) the floor a landing, the trails
+-- or an NPC beside the player say (city.Start); nil, tracked (any but the client's: a
 -- search with it that finds nothing is asked once more without it), hinted.
 local function startZ(pc, px, py)
 	local z = playerZ(pc)
