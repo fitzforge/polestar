@@ -1051,8 +1051,9 @@ fn mark_target_switched_off_on_the_target_button_and_step_key_put_a_skull_on_a_l
 }
 
 // The target button, its rows and the step key: a left click targets (and marks), a right click does the same and
-// pings for the group (Fitz, 2026-11-27, from uNBEx's idea: it replaces the "Ping what they target" setting). Both
-// macros are attributes: macrotext / macrotext2. The rare button always pings.
+// pings for the group (Fitz, 2026-11-27, from uNBEx's idea), whatever "Ping what they target" says (off by default:
+// the left click pings too only with it on). Both macros are attributes: macrotext / macrotext2. The rare button
+// always pings.
 #[test]
 fn right_click_on_the_target_button_and_the_step_key_pings_mobs_and_npcs_the_left_click_never_does_the_rare_button_always_pings_the_mark_last() {
 	let script = r#"
@@ -1063,7 +1064,7 @@ fn right_click_on_the_target_button_and_the_step_key_pings_mobs_and_npcs_the_lef
 		Polestar.Fire("RARE_NEARBY")
 		stub.runTimers()
 		local function both(b) return { b:GetAttribute("macrotext"), b:GetAttribute("macrotext2"), b:GetAttribute("type"), b:GetAttribute("type2") } end
-		emit({ Polestar.GetDefault("qol.pingTarget") == nil, Polestar.GetDefault("qol.markTarget"), r:GetAttribute("macrotext"), r:GetAttribute("macrotext2") or false })
+		emit({ Polestar.GetDefault("qol.pingTarget"), Polestar.GetDefault("qol.markTarget"), r:GetAttribute("macrotext"), r:GetAttribute("macrotext2") or false })
 		emit({ both(t), both(s) })
 		set("markTarget", true)
 		emit({ both(t), both(s) })
@@ -1076,7 +1077,11 @@ fn right_click_on_the_target_button_and_the_step_key_pings_mobs_and_npcs_the_lef
 	let plain = |name: &str| format!("/cleartarget [nocombat][dead]\n/targetexact {name}\n/cleartarget [dead]");
 	let out = run_with(script, "SLASH_PING1 = \"/ping\"", None);
 	let ping = |name: &str| plain(name) + "\n/ping [@target]";
-	assert_eq!(out[0], json!([true, true, ping("Thuros Lightfingers"), false]), "the setting is gone, marking is on by default (Fitz, 2026-11-13), the rare button always pings on its left click");
+	assert_eq!(
+		out[0],
+		json!([false, true, ping("Thuros Lightfingers"), false]),
+		"Ping what they target is off by default, marking on (Fitz, 2026-11-13), the rare button always pings on its left click"
+	);
 	let both = |left: &str, right: &str| json!([[left, right, "macro", "macro"], [left, right, "macro", "macro"]]);
 	assert_eq!(out[1], both(&plain("Kobold Vermin"), &ping("Kobold Vermin")), "left: no ping; right: the same with the ping, at once (no setting)");
 	let marked = plain("Kobold Vermin") + "\n/tm [@target,harm,nodead] !8";
@@ -1260,41 +1265,28 @@ fn secure_buttons_answer_only_the_left_and_the_right_button_so_the_game_s_ping_k
 	assert_eq!(o["unchanged"], json!(true), "the macros are left alone");
 }
 
-// "Ping what they target" (qol.pingTarget) is gone, replaced by the right click: an old save that has it loads,
-// silently drops the value from the settings in use and from the saved profiles, keeps its other settings, and the
-// buttons work as new. (The whole addon: the migration registry is Core/Profiles.lua's.)
+// "Ping what they target" (qol.pingTarget) is back in 0.4.4.2 (0.4.4 had dropped it with a migration, which is gone
+// too): a 0.4.3.1 save that has it on keeps it, in the settings in use and in the saved profiles, and the left click
+// pings again. (The whole addon: the migration registry is Core/Profiles.lua's.)
 #[test]
-fn the_ping_what_they_target_setting_is_gone_an_old_save_loads_and_drops_its_value_silently() {
+fn a_saved_ping_what_they_target_survives_the_load_no_migration_drops_it() {
 	let out = emitted(&RunAddon {
 		stubs: vec!["stub_world.lua"],
+		before: "SLASH_PING1 = \"/ping\"".into(),
 		addons: vec![Addon::name("Polestar")],
-		saved: vec![(
-			"Polestar".into(),
-			"PolestarDB = { schema = 1, settings = { qol = { pingTarget = true, trainAll = true } }, profiles = { Alt = { qol = { pingTarget = false, trainAll = true } } } }".into(),
-		)],
+		saved: vec![("Polestar".into(), "PolestarDB = { schema = 1, settings = { qol = { pingTarget = true } }, profiles = { Alt = { qol = { pingTarget = true } } } }".into())],
 		login: true,
 		script: r#"
-			local s = PolestarDB.settings.qol
-			local alt = PolestarDB.profiles.Alt.qol
-			local said = false
-			for _, m in ipairs(stub.messages) do if m:find("[Pp]ing") then said = true end end
 			emit({
-				gone = Polestar.GetDefault("qol.pingTarget") == nil and s.pingTarget == nil and alt.pingTarget == nil,
-				kept = { s.trainAll, alt.trainAll },
-				ran = PolestarDB.migrations.pingTargetGone,
-				silent = not said,
-				button = PolestarTargetButton ~= nil,
+				on = Polestar.Get("qol.pingTarget"),
+				alt = PolestarDB.profiles.Alt.qol.pingTarget,
+				migration = PolestarDB.migrations and PolestarDB.migrations.pingTargetGone or false,
+				ping = Polestar.QoL.Buttons.QuestPingLine() or false,
 			})
 		"#
 		.into(),
-		..Default::default()
 	});
-	let o = &out[0];
-	assert_eq!(o["gone"], json!(true), "no default, and the saved value is dropped from the settings and the profiles");
-	assert_eq!(o["kept"], json!([true, true]), "the other settings stay");
-	assert_eq!(o["ran"], json!(true), "the migration ran once");
-	assert_eq!(o["silent"], json!(true), "without a word");
-	assert_eq!(o["button"], json!(true), "the buttons load");
+	assert_eq!(out[0], json!({ "on": true, "alt": true, "migration": false, "ping": "/ping [@target]" }), "the saved value stays, no migration ran");
 }
 
 #[test]
@@ -1898,17 +1890,19 @@ fn rare_button_the_founder_in_front_targets_him_by_full_name_then_first_name_and
 		Polestar.Rares = { Nearby = function() return nearby end, IsFounder = function(n) return n == "Fitz Polestar" end }
 		Polestar.Fire("RARE_NEARBY")
 		stub.runTimers()
-		emit({ b:GetAttribute("type"), b:GetAttribute("macrotext"), b:IsShown(), b.Label:GetText() })
+		-- The founder's wave is on type1 alone (a plain left click, #4987), a rare's macro on type.
+		local function types() return { b:GetAttribute("type") or false, b:GetAttribute("type1") or false } end
+		emit({ types(), b:GetAttribute("macrotext"), b:IsShown(), b.Label:GetText() })
 		q.click(b, false)
-		emit(b:GetAttribute("macrotext"))
+		emit({ types(), b:GetAttribute("macrotext") })
 		q.click(b, false)
-		emit(b:GetAttribute("macrotext"))
+		emit({ types(), b:GetAttribute("macrotext") })
 		emit({ Polestar.QoL.Buttons.FounderMacro("Bad\n/run X()") or "nil" })
 	"#);
 	let founder = "/cleartarget [nocombat]\n/targetexact Fitz Polestar\n/targetexact [noexists] Fitz\n/wave";
-	assert_eq!(out[0], json!(["macro", founder, true, "Fitz Polestar"]));
-	assert_eq!(out[1], "/cleartarget [nocombat][dead]\n/targetexact Hogger\n/cleartarget [dead]", "a rare in front: its own macro, the founder left out");
-	assert_eq!(out[2], founder, "and back to him");
+	assert_eq!(out[0], json!([[false, "macro"], founder, true, "Fitz Polestar"]));
+	assert_eq!(out[1], json!([["macro", false], "/cleartarget [nocombat][dead]\n/targetexact Hogger\n/cleartarget [dead]"]), "a rare in front: its own macro on type, the founder left out");
+	assert_eq!(out[2], json!([[false, "macro"], founder]), "and back to him");
 	assert_eq!(out[3], json!(["nil"]));
 }
 
