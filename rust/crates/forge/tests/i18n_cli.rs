@@ -280,3 +280,48 @@ fn audit_with_no_finding_is_exit_0_and_with_no_client_tables_exit_1() {
 	assert!(none.stderr.contains("no forever client tables"), "{}", none.stderr);
 	let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// `guides sync --only`: the named guides' files alone, each byte for byte as the whole sync writes it
+/// (a guide whose `next` names one left out still syncs: that check is the lint's); `_pack.lua` and the
+/// other guides' files are not written, an orphan file is not reported, and a name no guide file has is
+/// refused before anything is written.
+#[test]
+fn guides_sync_only_writes_the_named_guides_as_the_whole_sync_does() {
+	let dir = Path::new(env!("CARGO_TARGET_TMPDIR")).join(format!("i18n-only-{}", std::process::id()));
+	let _ = std::fs::remove_dir_all(&dir);
+	let second =
+		GUIDE.replace("guide texts/main", "guide texts/second").replace("title Elwynn Forest", "title Northshire").replace("-- a few Kobold Vermin at a time", "-- the Kobold Vermin by the mine");
+	let pack = |name: &str| {
+		let p = dir.join(name);
+		std::fs::create_dir_all(p.join("guides/more")).unwrap();
+		std::fs::write(p.join("pack.json"), r#"{"id":"texts","title":"Texts Pack","author":"Ann","version":"1.0.0","license":"CC0-1.0","folder":"PolestarPack_Texts"}"#).unwrap();
+		std::fs::write(p.join("guides/main.guide"), GUIDE.replace("folder Warrior\n", "folder Warrior\nnext texts/second\n")).unwrap();
+		std::fs::write(p.join("guides/more/second.guide"), &second).unwrap();
+		std::fs::create_dir_all(p.join("locales/frFR")).unwrap();
+		std::fs::write(p.join("locales/frFR/gone.lua"), "return {}\n").unwrap();
+		p.to_string_lossy().into_owned()
+	};
+	let (whole, only) = (pack("whole"), pack("only"));
+	let d = root().join("tests/fixtures/dsl/data").to_string_lossy().into_owned();
+	let all = forge(&["guides", "sync", "frFR", "--pack", &whole, "--data", &d]);
+	assert_eq!(all.status, 0, "{}", all.stderr);
+	assert!(all.stdout.contains("note: ") && all.stdout.contains("3 files written"), "{}", all.stdout);
+	let one = forge(&["guides", "sync", "frFR", "--pack", &only, "--data", &d, "--only", "guides/more/second"]);
+	assert_eq!(one.status, 0, "{}", one.stderr);
+	assert!(!one.stdout.contains("note: ") && one.stdout.contains("1 file written"), "{}", one.stdout);
+	let read = |p: &str, f: &str| std::fs::read_to_string(Path::new(p).join("locales/frFR").join(f)).ok();
+	assert!(read(&only, "guides/more/second.lua").is_some());
+	assert_eq!(read(&only, "guides/more/second.lua"), read(&whole, "guides/more/second.lua"));
+	assert_eq!(read(&only, "guides/main.lua"), None, "the other guide's file is not written");
+	assert_eq!(read(&only, "_pack.lua"), None, "nor the pack's own texts");
+	let first = forge(&["guides", "sync", "frFR", "--pack", &only, "--data", &d, "--only", "guides/main.guide"]);
+	assert_eq!(first.status, 0, "a guide whose next is left out: {}", first.stderr);
+	assert_eq!(read(&only, "guides/main.lua"), read(&whole, "guides/main.lua"));
+	let check = forge(&["guides", "check", "frFR", "--pack", &only, "--data", &d, "--only", "guides/main,guides/more/second"]);
+	assert_eq!(check.status, 0, "{}", check.stderr);
+	let bad = forge(&["guides", "sync", "frFR", "--pack", &only, "--data", &d, "--only", "guides/main,nowhere"]);
+	assert_eq!(bad.status, 2);
+	assert!(bad.stderr.contains("--only: no guide file nowhere.guide in "), "{}", bad.stderr);
+	assert_eq!(forge(&["guides", "stats", "--pack", &only, "--data", &d, "--only", "guides/main"]).status, 2);
+	let _ = std::fs::remove_dir_all(&dir);
+}
