@@ -3531,14 +3531,13 @@ for (const [G, q, solo] of [['forever/class/rogue/poisons-horde.guide', 2478, 25
 
 // RyxY's report (#4597): the Burning Steppes guide asked for To Serve Kum'isha (2521) when a Flawless Draenethyst
 // Sphere dropped, but Kum'isha never gives that old copy (players' recordings): her Forever version (93685) comes after
-// The Found One (93684), a chain the route does not take. No guide asks for 2521 or 2522, and the data drops them.
-test('RyxY\'s report (#4597): no guide asks for the old To Serve Kum\'isha, and the data drops it', { skip }, () => {
+// The Found One (93684), a chain the route does not take. No guide asks for 2521 or 2522. The old copies stay in the
+// data: the old Kum'isha's Endeavors (2522) follows 2521 and is the Emerald Encrusted Chest's only quest source until
+// the rewards of its Forever copy (93686) are known.
+test('RyxY\'s report (#4597): no guide asks for the old To Serve Kum\'isha', { skip }, () => {
 	for (const G of allGuides()) {
 		for (const { goal } of goals(G)) assert.ok(![2521, 2522].includes(goal.quest), `${G}: ${goal.t} ${goal.quest}`);
 	}
-	const fix = loadCorrections().quests;
-	assert.equal(fix['2521']?.remove, true, '2521 leaves the data');
-	assert.equal(fix['2522']?.remove, true, '2522 leaves the data');
 });
 
 // Ensvey's report (#4710): Call of Water (Horde) held Islen Waterseer's letter and first errand at 22, two levels past

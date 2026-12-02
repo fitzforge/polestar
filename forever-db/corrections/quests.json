@@ -23213,22 +23213,6 @@
 		],
 		"note": "Josephine Carson's Taming the Beast in Goldshire is one of the hunter chains that teach Tame Beast: a hunter who did their own start zone's chain (Grif Wildheart's in Dun Morogh, Dazalar's in Teldrassil, the Skyborne one on Zephras Isle) is refused it, and one who did none can take it at 10 whatever their race. Our data had no exclusion, so the Elwynn Forest guide sent Dwarf and Night Elf hunters to her for a quest she would not give (#4682)."
 	},
-	"2521": {
-		"remove": true,
-		"source": {
-			"kind": "recording",
-			"ref": "players' recordings to 2026-12-01 (excluded contributors left out): Kum'isha the Collector (7363) refused To Serve Kum'isha (2521) and Kum'isha's Endeavors (2522) to 51 people of level 45 or more (38 established) and offered neither to anyone; the one person who took To Serve Kum'isha was given Forever's version (93685) after handing in The Found One (93684)"
-		},
-		"note": "To Serve Kum'isha (2521): the old copy of the quest, which Kum'isha never gives on Forever. Her Forever versions are To Serve Kum'isha (93685, after The Found One, 93684) and Kum'isha's Endeavors (93686). It leaves the data so no guide or Lookup page asks for it (#4597)."
-	},
-	"2522": {
-		"remove": true,
-		"source": {
-			"kind": "recording",
-			"ref": "players' recordings to 2026-12-01 (excluded contributors left out): Kum'isha the Collector (7363) refused To Serve Kum'isha (2521) and Kum'isha's Endeavors (2522) to 51 people of level 45 or more (38 established) and offered neither to anyone; the one person who took To Serve Kum'isha was given Forever's version (93685) after handing in The Found One (93684)"
-		},
-		"note": "Kum'isha's Endeavors (2522): the old copy of the quest, which Kum'isha never gives on Forever. Her Forever versions are To Serve Kum'isha (93685, after The Found One, 93684) and Kum'isha's Endeavors (93686). It leaves the data so no guide or Lookup page asks for it (#4597)."
-	},
 	"97029": {
 		"set": {
 			"direct": true
