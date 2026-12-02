@@ -255,6 +255,12 @@ step Bring your writ to Grembly · north-east of Splintertree Post, Ashenvale
   zone Ashenvale
   turnin 94231 npc 257317     -- Moonsight Rifle, 75 reputation
 
+step Buy the Heavy Quiver for your writ
+  tip Vendors in Stormwind, Ironforge and the Undercity sell it; leatherworkers make it; the Auction House has it.
+  when onquest 94243
+  when !has 7371
+  buy 7371 nearest            -- Heavy Quiver
+
 step Get the Heavy Quiver for your writ
   tip Any player's craft counts, so the Auction House works; you need not know the profession.
   when onquest 94243
@@ -509,6 +515,12 @@ step Bring your writ to Grembly · north-east of Splintertree Post, Ashenvale
   when onquest 94231
   zone Ashenvale
   turnin 94231 npc 257317     -- Moonsight Rifle, 75 reputation
+
+step Buy the Heavy Quiver for your writ
+  tip Vendors in Stormwind, Ironforge and the Undercity sell it; leatherworkers make it; the Auction House has it.
+  when onquest 94243
+  when !has 7371
+  buy 7371 nearest            -- Heavy Quiver
 
 step Get the Heavy Quiver for your writ
   tip Any player's craft counts, so the Auction House works; you need not know the profession.

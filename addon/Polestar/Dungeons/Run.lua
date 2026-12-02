@@ -1,25 +1,20 @@
 -- Polestar.Dungeons, the run inside: which of the instance's bosses died this
--- run, what a dead boss dropped that a quest in the log still needs, and the
+-- run, what a dead boss dropped that a quest still needs or starts, and the
 -- instance's quests with their live counts. The dungeon tracker's model
 -- (UI/DungeonTracker.lua; docs/DESIGN.md, "The Dungeon Tracker").
 --
 --   Dungeons.Run.Key() -> key | nil   -- the dungeon or raid the player is inside (a party or raid
 --       instance with a page, Dungeons.ForMap), nil outside
 --   Dungeons.Run.Model([now]) -> tracker | nil   -- nil outside, and inside while the log holds no
---       quest for the instance (unless trackers.dungeon.bossesAlone):
---       tracker = { key, name, bossesDone, bossesTotal, elapsed,
+--       quest for the instance and no loot reminder waits (nothing for a quest here):
+--       tracker = { key, name,
 --         loot = { { item, itemName, boss, quest, questTitle, how, need, untilAt } },   -- newest first
 --         quests = { { id, title, done, objectives = { { text, cur, max, done, boss, pending } } } },
---         bosses = { { order, name, npc, state = "dead"|"next"|"ahead", role,
---                      ties = { { how, item, itemName, quest, pending } } } },
 --         use = { { item, quest } } }
 --       quests: Dungeons.Quests(key) in the log, and the log's other quests whose objectives
 --       name this instance's bosses or the items they drop; objectives from the quest log
 --       (its lines, live), each with the boss that serves it (by the page's objective facts,
---       else the Codex quest's). bossesTotal: the encounters (the bosses without a role);
---       the rare and optional ones follow them. ties: what the boss gives the quests you hold:
---       "kill", "item" (it drops an objective's item), "starts" (it drops the item that starts
---       a quest you haven't done). use: the items the held quests' objectives are used with
+--       else the Codex quest's). use: the items the held quests' objectives are used with
 --       (the Codex's `useItem`) that are in the bags.
 --   Dungeons.Run.Killed(boss[, now])   -- a boss died: checks it off and, for each of its `item`
 --       ties to a quest in the log that still needs that item (and each `starts` tie to a
@@ -27,8 +22,11 @@
 --   Dungeons.Run.LOOT_SECONDS, Dungeons.Run.LOOT_MAX
 --
 -- A boss dies: ENCOUNTER_END with success, by its `encounter` id; a boss
--- without one: UNIT_DIED of its npc in the combat log (listened to only inside
--- an instance whose page has such a boss). A reminder goes when the bags hold
+-- without one: UNIT_DIED of its npc (listened to only inside an instance whose
+-- page has such a boss; its GUID is secret where the client keeps unit
+-- identity, and then the boss stays unchecked). Never the combat log: Forever
+-- closes it to addons (a callback event), and registering it draws the game's
+-- "blocked from an action" warning. A reminder goes when the bags hold
 -- what the quest needs (BAG_UPDATE, QUEST_LOG_UPDATE), after LOOT_SECONDS, or
 -- when the next boss is pulled (ENCOUNTER_START). Kept per character:
 -- CharState().dungeonRun = { key, entered, dead = { [order] = true } }, so a
@@ -242,46 +240,16 @@ function build(t)
 	prune(t)
 	local bosses = Dungeons.Bosses(key)
 	local hs = heldQuests(bosses)
-	local UI = ns.UI
-	if #hs == 0 and not (UI and UI.Trackers and UI.Trackers.Get("dungeon", "bossesAlone")) then return nil end
-	local m = { key = key, name = d.name, bossesDone = 0, bossesTotal = 0, loot = loot, quests = {}, bosses = {}, use = {} }
-	local St = ns.Maps and ns.Maps.GetInstanceStatus and ns.Maps.GetInstanceStatus()
-	m.elapsed = St and St.run and ns.Maps.RunSeconds(St.run, St.now) or nil
-	local open = {}
+	if #hs == 0 and #loot == 0 then return nil end
+	local m = { key = key, name = d.name, loot = loot, quests = {}, use = {} }
 	for _, h in ipairs(hs) do
 		local done = C().IsQuestReadyForTurnIn(h.id) and true or false
 		m.quests[#m.quests + 1] = { id = h.id, title = titleOf(h.id, h.q), done = done, objectives = objectives(h, bosses) }
 		if not done then
-			open[h.id] = true
 			for _, f in ipairs(facts(h.q)) do
 				if f.useItem and itemCount(f.useItem) > 0 then m.use[#m.use + 1] = { item = f.useItem, quest = h.id } end
 			end
 		end
-	end
-	-- Encounters first in kill order, then the rare and optional ones.
-	local dead, nextSet = state().dead, false
-	local ordered = {}
-	for _, b in ipairs(bosses) do if not b.role then ordered[#ordered + 1] = b end end
-	for _, b in ipairs(bosses) do if b.role then ordered[#ordered + 1] = b end end
-	for _, b in ipairs(ordered) do
-		local isDead = dead[b.order] and true or false
-		local st = "ahead"
-		if isDead then st = "dead" elseif not nextSet and not b.role then st, nextSet = "next", true end
-		if not b.role then
-			m.bossesTotal = m.bossesTotal + 1
-			if isDead then m.bossesDone = m.bossesDone + 1 end
-		end
-		local ties = {}
-		for _, tie in ipairs(b.quests or {}) do
-			local id = tie.id
-			local mine = ((tie.how == "item" or tie.how == "kill") and open[id])
-				or (tie.how == "starts" and not (held(id) or C().IsQuestCompleted(id)))
-			if mine then
-				ties[#ties + 1] = { how = tie.how, item = tie.item, itemName = tie.item and (C().GetItemName(tie.item) or tie.itemName) or nil,
-					quest = id, pending = tie.item and pendingFor(id, tie.item) or false }
-			end
-		end
-		m.bosses[#m.bosses + 1] = { order = b.order, name = b.name, npc = b.npc, state = st, role = b.role, ties = ties }
 	end
 	return m
 end
@@ -298,9 +266,8 @@ local function bossBy(field, value)
 	return nil
 end
 
-local function onDied()
-	local _, sub, _, _, _, _, _, guid = CombatLogGetCurrentEventInfo()
-	if sub ~= "UNIT_DIED" or type(guid) ~= "string" or (issecretvalue and issecretvalue(guid)) then return end
+local function onDied(_, guid)
+	if type(guid) ~= "string" or (issecretvalue and issecretvalue(guid)) then return end
 	local kind, _, _, _, _, id = strsplit("-", guid)
 	if kind ~= "Creature" then return end
 	local b = bossBy("npc", tonumber(id))
@@ -311,7 +278,7 @@ local listening = false
 local function listen(on)
 	if on == listening then return end
 	listening = on
-	if on then ns.RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED", onDied) else ns.UnregisterEvent("COMBAT_LOG_EVENT_UNFILTERED", onDied) end
+	if on then ns.RegisterEvent("UNIT_DIED", onDied) else ns.UnregisterEvent("UNIT_DIED", onDied) end
 end
 
 local function where()
@@ -332,11 +299,11 @@ local function check()
 			s.key, s.entered, s.dead = key, entered, {}
 			loot = {}
 		end
-		local needLog = false
+		local needDeaths = false
 		for _, b in ipairs(Dungeons.Bosses(key)) do
-			if b.npc and not b.encounter then needLog = true; break end
+			if b.npc and not b.encounter then needDeaths = true; break end
 		end
-		listen(needLog)
+		listen(needDeaths)
 	else
 		listen(false)
 		loot = {}
@@ -366,7 +333,3 @@ local function recount()
 end
 ns.RegisterEvent("BAG_UPDATE_DELAYED", recount)
 ns.RegisterEvent("QUEST_LOG_UPDATE", recount)
--- A tracker setting (bossesAlone) changes what the model holds.
-ns.On("SETTING_CHANGED", function(path)
-	if path == "" or path == "trackers" or (type(path) == "string" and path:sub(1, 17) == "trackers.dungeon.") then rev = rev + 1 end
-end)
