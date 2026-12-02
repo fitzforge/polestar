@@ -897,6 +897,41 @@ fn a_walk_measure_deferred_in_combat_starts_with_the_current_policy_and_goal_flo
 	assert_eq!(out, json!([true, 1, "Horde", 27, 30]));
 }
 
+// Next clicked again and again (or hand-ins one after another): each new target cut the running measure short and
+// started its own batch, a few slices each, thrown away at the next click. A target that cuts a measure short now
+// waits until the targets have held still Walk.measureQuiet seconds; the plan keeps its estimates meanwhile, and only
+// the last target is measured. A target that cuts nothing short is measured at once, as before.
+#[test]
+fn targets_changing_fast_measure_only_the_last_one_and_a_single_target_at_once() {
+	let out = run(r#"
+		local W = N.walk
+		local places = { { wx = 0, wy = 0, start = true }, { wx = 50, wy = 0 } }
+		local asks, cancels, done = {}, 0, nil
+		N.Path = { FindMany = function(_, from, _, cb) asks[#asks + 1], done = from.x, cb return {} end, Cancel = function() cancels = cancels + 1 end }
+		local function click(wx)
+			target(wx, 0)
+			local c, gx, gy = N.GetTargetWorld()
+			W.Measure(c, gx, gy, false, places)
+			return gx
+		end
+		click(600)
+		local single = #asks
+		local last
+		for i = 1, 4 do
+			stub.advance(0.1)
+			last = click(600 + i * 100)
+		end
+		local during = #asks
+		stub.advance(0.6)
+		local after = #asks
+		-- The last one's measure lands; the next click cuts nothing short and is measured at once.
+		stub.advance(2)
+		done({ 50, 40 }, nil, { yards = { 50, 40 } })
+		click(2000)
+		emit({ single, during, after, asks[after] == last, cancels, #asks - after })"#);
+	assert_eq!(out, json!([1, 1, 2, true, 1, 1]), "one batch for the first target, none while the targets change, one for the last");
+}
+
 #[test]
 fn an_empty_walking_batch_is_not_a_refusal_and_does_not_ask_or_replan_again() {
 	let out = run(r#"

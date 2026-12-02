@@ -2060,6 +2060,10 @@ end
 ---------------------------------------------------------------------------
 
 Walk.measureRange = 3000  -- straight yards from the target: places farther keep the estimate
+-- Seconds the target must hold still before a measure starts, after a new target cut a measure short (Next clicked
+-- again and again, hand-ins one after another): only the last target is measured, its batch whole, not every target
+-- in between for a few slices each. A target that cuts nothing short is measured at once.
+Walk.measureQuiet = 0.5
 local MEASURE_MAX = 16      -- places measured, nearest first
 local MEASURE_CHOSEN = 6000 -- straight yards: a place the plan rides to and walks on from is measured up to this far
 local MEASURE_KEEP = 4      -- targets whose measures are kept
@@ -2343,7 +2347,10 @@ end
 -- -> true while a measure of this target is being taken.
 function Walk.Measure(c, x, y, water, places, goalZ)
 	water = water or false
-	if measuring and not sameTarget(measuring, c, x, y, water, goalZ) then cancelMeasure() end
+	if measuring and not sameTarget(measuring, c, x, y, water, goalZ) then
+		cancelMeasure()
+		Walk.quietUntil = GetTime() + Walk.measureQuiet
+	end
 	local P = engine()
 	if not (P and P.FindMany) or type(places) ~= "table" or not canSearch(P, c) then return false end
 	-- A near target: the straight estimates (the player's place is the plan's start).
@@ -2357,8 +2364,12 @@ function Walk.Measure(c, x, y, water, places, goalZ)
 			break
 		end
 	end
-	if inCombat() then
+	-- In a fight, or while the targets have not held still since one cut a measure short (Walk.measureQuiet): owed,
+	-- the plan keeps its estimates until it starts (Walk.MeasureOwed).
+	local quiet = (Walk.quietUntil or 0) - GetTime()
+	if inCombat() or quiet > 0 then
 		measureOwed = { c = c, x = x, y = y, goalZ = goalZ, places = places }
+		if quiet > 0 then ns.After(quiet, Walk.MeasureOwed) end
 		return false
 	end
 	measureOwed = nil
@@ -3313,6 +3324,21 @@ ns.RegisterEvent("PLAYER_LEVEL_UP", function()
 	searchAgain()
 end)
 
+-- The measure owed (a fight, or targets changing fast: Walk.Measure), once neither holds and the engine is on:
+-- for the target as it is now, if it is still the one owed.
+function Walk.MeasureOwed()
+	local o = measureOwed
+	if not o or inCombat() or GetTime() < (Walk.quietUntil or 0) or not engine() then return end
+	measureOwed = nil
+	local tc, tx, ty, tz = Nav.GetTargetWorld()
+	-- An owed request has no checked profile yet. Measure under the current
+	-- character policy; only finished measures can be reused as evidence.
+	if tc == o.c and tx == o.x and ty == o.y and tz == o.goalZ then
+		local T = Nav.travel
+		Walk.Measure(tc, tx, ty, T and T.IsGhost and T.IsGhost() or false, o.places, tz)
+	end
+end
+
 function Walk:Refresh()
 	if ns.Get("nav.navRouting") and not Nav.Path and not loadTried then load() end
 	-- No arrow update for FRESH seconds (a taxi, an instance, arrived): the floor's cluster may go.
@@ -3327,17 +3353,7 @@ function Walk:Refresh()
 	-- Carried: the measure under way (asked before the ride was seen) has the player's walk from a point it has left.
 	local X = ns.Transit
 	if measuring and X and X.Carried and X.Carried() then cancelMeasure() end
-	local o = measureOwed
-	if o and not inCombat() then
-		measureOwed = nil
-		local tc, tx, ty, tz = Nav.GetTargetWorld()
-		-- An owed request has no checked profile yet. Measure under the current
-		-- character policy; only finished measures can be reused as evidence.
-		if tc == o.c and tx == o.x and ty == o.y and tz == o.goalZ then
-			local T = Nav.travel
-			Walk.Measure(tc, tx, ty, T and T.IsGhost and T.IsGhost() or false, o.places, tz)
-		end
-	end
+	Walk.MeasureOwed()
 	if shapesOwed and not shapeToken then pumpShapes() end
 	if legsWanted then pumpLegs() end
 end
