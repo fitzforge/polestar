@@ -589,7 +589,7 @@ do
 					only = { classes = { "PALADIN" }, races = { "Human" } },
 					goals = {
 						{ t = "turnin", quest = 1641, title = "The Tome of Divinity", npc = 6171, npcName = "Duthorian Rall", minLevel = 12, qlvl = 12, map = 1453, x = 50.57, y = 47.35, z = 106.6, spotsPacked = "50.5,47.4,106.6,15,4", only = { races = { "Human" } }, direct = true },
-						{ t = "accept", quest = 1642, title = "The Tome of Divinity", npc = 6171, npcName = "Duthorian Rall", minLevel = 12, qlvl = 12, crumbs = { 2998, 3681 }, preTitles = { [2998] = "Tome of Divinity", [3681] = "Tome of Divinity" }, map = 1453, x = 50.57, y = 47.35, z = 106.6, spotsPacked = "50.5,47.4,106.6,15,4", only = { races = { "Human" } }, note = "Right-click the {quest:2998} he gives you" },
+						{ t = "accept", quest = 1642, title = "The Tome of Divinity", item = 6775, itemName = "Tome of Divinity", minLevel = 12, qlvl = 12, crumbs = { 2998, 3681 }, preTitles = { [2998] = "Tome of Divinity", [3681] = "Tome of Divinity" }, only = { races = { "Human" } }, note = "Right-click the {quest:2998} he gives you" },
 						{ t = "turnin", quest = 1642, title = "The Tome of Divinity", npc = 6171, npcName = "Duthorian Rall", map = 1453, x = 50.57, y = 47.35, z = 106.6, spotsPacked = "50.5,47.4,106.6,15,4", only = { races = { "Human" } } },
 						{ t = "accept", quest = 1643, title = "The Tome of Divinity", npc = 6171, npcName = "Duthorian Rall", minLevel = 12, qlvl = 12, pre = { 1642 }, preTitles = { [1642] = "The Tome of Divinity" }, map = 1453, x = 50.57, y = 47.35, z = 106.6, spotsPacked = "50.5,47.4,106.6,15,4", only = { races = { "Human" } } },
 						{ t = "turnin", quest = 1643, title = "The Tome of Divinity", npc = 6174, npcName = "Stephanie Turner", map = 1453, x = 63.54, y = 72.05, z = 94.3, spotsPacked = "63.7,72.1,94.3,15,3", only = { races = { "Human" } }, note = "{npc:6174}, {object:2096}" },
@@ -6915,6 +6915,7 @@ do
 					title = "{item:5791}",
 					note = "Down the {area:485} into {zone:1441}. Careful: wait on the platform until the lift is level with it before you step on, and stay on it until it stops; the drop beside it kills. {item:5791} lies a couple of hundred yards north-east of the lift's foot, in {area:2097}, where the Grimtotems (25-27) camp.",
 					goals = {
+						{ t = "collect", item = 5791, itemName = "Henrig Lonebrow's Journal", map = 1441, x = 31.3, y = 28.1, f = "e", from = "Henrig Lonebrow's Journal", fromKind = "object", fromId = 19861 },
 						{ t = "accept", quest = 1100, title = "Lonebrow's Journal", item = 5791, itemName = "Henrig Lonebrow's Journal", minLevel = 29, qlvl = 34, map = 1441, x = 31.3, y = 28.1, f = "e", note = "{item:5791}: for {npc:4048}, just past {area:482}" },
 					},
 				},

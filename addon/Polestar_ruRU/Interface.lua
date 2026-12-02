@@ -2411,6 +2411,7 @@ L["or the Auction House"] = "или аукцион"
 L["or %s"] = "или %s"
 L["Optional: buy at the auction house (/polestar ah)"] = "Необязательно: купить на аукционе (/polestar ah)"
 -- L["%s, outside the instance"] = ""
+-- L["Starts the quest %s"] = ""
 
 -- UI/GuideFrame.lua
 L["Location"] = "Место"
@@ -3723,6 +3724,7 @@ L["The card can't target during a fight. Use the rare button or its key (%s)."] 
 L["The card can't target during a fight. Use the rare button."] = "Карточка не может выбрать цель в бою. Используйте кнопку редкой цели."
 L["Wave"] = "Помахать"
 L["Click Target again to target the rare, or use the rare button."] = "Нажмите «Цель» еще раз, чтобы выбрать редкого противника целью, или используйте кнопку редкой цели."
+-- L["Waved"] = ""
 
 -- Rares/Options.lua
 L["1 minute"] = "1 минута"
@@ -6924,3 +6926,4 @@ L["%s spawns on your map"] = "Места появления: %s — на кар�
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "Камень возвращения среди кнопок действий, рядом с кнопками предмета задания и цели, когда гайд велит им воспользоваться; а когда следующий отрезок маршрута — классовый телепорт или камень возвращения, именно он (кнопка пути под стрелкой тогда уступает место). Можно назначить клавишу. У кнопки пути под стрелкой свой переключатель: если выключить этот, тот останется включён."
 -- L["The quest item, Hearthstone, target and rare buttons, the travel button under the arrow, the floating button and the minimap button."] = "Кнопки предмета задания, камня возвращения, цели и редкой цели, кнопка пути под стрелкой, плавающая кнопка и кнопка у миникарты."
 -- L["Paused for two hours without a dungeon: Polestar resumed."] = "Два часа на паузе без подземелья: Polestar снова работает."
+-- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "Камень возвращения среди кнопок действий, рядом с кнопками предмета задания и цели, когда гайд велит им воспользоваться; а когда следующий отрезок маршрута — классовый телепорт или камень возвращения, именно он (кнопка пути под стрелкой тогда уступает место). Можно назначить клавишу. У кнопки пути под стрелкой свой переключатель: если выключить этот, тот останется включён."

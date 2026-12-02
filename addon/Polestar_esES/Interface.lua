@@ -2427,6 +2427,7 @@ L["or the Auction House"] = "o la casa de subastas"
 L["or %s"] = "o %s"
 L["Optional: buy at the auction house (/polestar ah)"] = "Opcional: compra en la casa de subastas (/polestar ah)"
 -- L["%s, outside the instance"] = ""
+-- L["Starts the quest %s"] = ""
 
 -- UI/GuideFrame.lua
 L["Location"] = "Ubicación"
@@ -3739,6 +3740,7 @@ L["The card can't target during a fight. Use the rare button or its key (%s)."] 
 L["The card can't target during a fight. Use the rare button."] = "La tarjeta no puede seleccionar durante un combate. Usa el botón de raros."
 L["Wave"] = "Saludar"
 L["Click Target again to target the rare, or use the rare button."] = "Haz clic otra vez en Objetivo para seleccionar al raro, o usa el botón de raros."
+-- L["Waved"] = ""
 
 -- Rares/Options.lua
 L["1 minute"] = "1 minuto"
@@ -6929,3 +6931,4 @@ L["%s spawns on your map"] = "Puntos de aparición de %s en tu mapa"
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "Tu piedra de hogar entre los botones de acción, junto a los botones de objeto de misión y de objetivo, cuando la guía dice que la uses; y, cuando el siguiente tramo de la ruta es un teletransporte de clase o la piedra de hogar, ese lanzamiento (el botón de viaje bajo la flecha se aparta entonces). Se le puede asignar una tecla. El botón de viaje bajo la flecha tiene su propio interruptor: apagar este deja aquel encendido."
 -- L["The quest item, Hearthstone, target and rare buttons, the travel button under the arrow, the floating button and the minimap button."] = "Los botones de objeto de misión, piedra de hogar, objetivo y raros, el botón de viaje bajo la flecha, el botón flotante y el botón del minimapa."
 -- L["Paused for two hours without a dungeon: Polestar resumed."] = "Dos horas en pausa sin mazmorra: Polestar se ha reanudado."
+-- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "Tu piedra de hogar entre los botones de acción, junto a los botones de objeto de misión y de objetivo, cuando la guía dice que la uses; y, cuando el siguiente tramo de la ruta es un teletransporte de clase o la piedra de hogar, ese lanzamiento (el botón de viaje bajo la flecha se aparta entonces). Se le puede asignar una tecla. El botón de viaje bajo la flecha tiene su propio interruptor: apagar este deja aquel encendido."

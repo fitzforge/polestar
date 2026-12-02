@@ -3748,14 +3748,21 @@ statuses and verbs unchanged (the Engine and every other reader still see
 each goal):
 - **A quest started by an item** (an `accept` with an `item` and no giver,
   after a `collect` of that item outside a quest objective, in the same
-  group) is one line, the quest. Until the item is in the bags the collect
-  stands for it: `starterOf = <accept's index>` and `starter = { item,
-  source, note }`; the accept is `folded`. The window words the collect's
-  row as the accept (`UI.ReadingGoal`) and keeps its index, waypoint and
-  spots. Then (item held, quest taken or out of reach) the collect is
-  `folded` and the accept carries `starter` (`held = true` until taken).
-  The line under it: "Runed Scroll: kill Aean Swiftriver (rare elite)", then
-  "Runed Scroll: in your bags, right-click it".
+  group) is one line. Until the item is in the bags the collect stands for
+  it: `starterOf = <accept's index>` and `starter = { item, source, note }`;
+  the accept is `folded`. The row reads as the collect it is, with its verb,
+  text, counter and icon ("Kill Shadumbra for Shadumbra's Head"), never as
+  "Accept": there is no quest to take until the item drops. The line under
+  it says the item starts the quest ("Starts the quest “Shadumbra's Head”",
+  then the accept's note). `UI.ReadingGoal` gives the row the accept's quest
+  (its menu, tooltip and skip) and title; the index, waypoint and spots stay
+  the collect's. Then (item held, quest taken or out of reach) the collect is
+  `folded` and the accept is the row, carrying `starter` (`held = true` until
+  taken): "Shadumbra's Head: in your bags, right-click it". With the collect
+  skipped, the accept says how the item is got ("Runed Scroll: kill Aean
+  Swiftriver (rare elite)"). `tests/guides-item-starts.test.js` holds every
+  guide to it: an accept an item starts follows the collect of its item, or
+  its step shows only with the item (`when has`), or the test says why not.
 - **A "Go to" naming the step's own place** in a field group is
   `header = true`: the group's header already says it, so the window shows
   no row for it while the group has others, and the header carries the
@@ -10567,7 +10574,13 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   quest from it on along the links that teaches a spell (TDB RewardSpell, a
   "teach" spell resolved through SpellEffect), else the nearest that gives a
   weapon, armour or totem; a class guide's first `reward` line goes on the
-  guide quest that gives it, else its last quest.
+  guide quest that gives it; a spell no quest's data teaches, or an item no
+  class quest's data pays (Benediction, Atiesh), on its last quest; an item
+  another quest pays never on a guide quest that does not give it; a set
+  (several `reward item` lines whose items are one ItemSparse item set, or
+  all armour where ItemSparse has no row for them: Dungeon Set 2) and a quest
+  shared with classes beyond the guide's take no guide reward, and a set's
+  own quests show no reward at all: one piece is not the chain's (#4856).
   The step's class accept folds into the card ("Accept from <giver>, <zone>"
   with the step's tick box, `ClassCard.Fold`); GuideFrame lists no row for it.
   A step that also hands in another class quest still in the log (Brine in
@@ -11811,6 +11824,22 @@ Polestar.Rares.FounderSighting(unit, source, guid)  -- a player unit from Detect
   `/targetexact Fitz Polestar`, `/targetexact [noexists] Fitz` (Forever's
   own unit menu targets a surnamed player by first name when regional
   unique names are off), `/wave`. Only the player's click runs it.
+  One wave and done (#4987): the founder's macro is on `type1` (the card's
+  secure button and the rare button; a rare's macro stays on `type`, and
+  `applyRare` clears the other one as the name in front changes), so only a
+  plain left click or the key runs it; a modified or right click finds no
+  action. A key binding with a modifier as the rare button's left click
+  (Shift-E, say) holds that modifier, so it doesn't wave either. The click
+  that waved (out of combat, on the event the secure handler acted on) calls
+  `Rares.FounderWaved`: his card stays up and closes on its own, its button a
+  disabled "Waved" holding no macro (`Toast.Waved`); he leaves `Nearby()` and
+  the rare button, whose release of that click doesn't move the cycle on (the
+  first rare stays in front); and `CharState().founderWaved` (`time()`, per
+  character, so a /reload keeps it) makes `DecideFounder` skip with `waved`
+  while the wave is after the account's last alert and that alert's day isn't
+  up, before `stillHere`, so no button offers him again until his next alert.
+  In combat a click still waves (the macro is secure) but doesn't count: the
+  card and the rare button keep him, as before.
 - **Pins**: layers `rares.rare` and `rares.treasure` through `Polestar.Pins`,
   zone views of the world map and the minimap per kind (`rares.worldRares`, `worldTreasures`,
   `minimapRares`, `minimapTreasures`; all off by default, Map → Rares, travel & zones →

@@ -1454,8 +1454,12 @@ function emit(v) io.write("@@JSON ", stub.json(v), "\n") end
 -- its mouse arguments for an addon's button (SecureTemplates.xml), so mouse
 -- and key alike act on the press when useOnKeyDown -- the attribute, else the
 -- ActionButtonUseKeyDown CVar (stub.cvars) -- is true, else on the release;
--- "type1".."typeN" answers only that button, "type" any. Each action goes in
--- ran as { type, macrotext or item or spell }; PreClick and PostClick run on
+-- Attributes are looked up as SecureButton_GetModifiedAttribute does, with
+-- the held modifiers (stub.keys, "alt-ctrl-shift-") and the button's digit:
+-- "<mod>type1", "*type1", "<mod>type*", "*type*", then "type". So "type1"
+-- alone answers only that button with no modifier held, "type" any click.
+-- Each action goes in ran as { type, macrotext or item or spell }; PreClick
+-- and PostClick run on
 -- every event delivered. A plain button gets OnClick per event while enabled.
 -- A mouse click enters the button first (OnEnter; the cursor stays on it).
 local registerForClicks = Methods.RegisterForClicks
@@ -1477,9 +1481,16 @@ local function deliver(f, ran, mouse)
 				local onDown
 				if attr == nil then onDown = GetCVarBool("ActionButtonUseKeyDown") else onDown = attr and true or false end
 				if onDown == down then
-					local kind = f:GetAttribute("type" .. (digit or "")) or f:GetAttribute("type")
+					local prefix = (stub.keys.alt and "alt-" or "") .. (stub.keys.ctrl and "ctrl-" or "") .. (stub.keys.shift and "shift-" or "")
+					local suffix = digit or ""
+					local function attr(k)
+						for _, name in ipairs({ prefix .. k .. suffix, "*" .. k .. suffix, prefix .. k .. "*", "*" .. k .. "*", k }) do
+							local v = f:GetAttribute(name)
+							if v ~= nil then return v end
+						end
+					end
+					local kind = attr("type")
 					if kind then
-						local function attr(k) return digit and f:GetAttribute(k .. digit) or f:GetAttribute(k) end
 						ran[#ran + 1] = { kind, attr("macrotext") or attr("item") or attr("spell") or false }
 					end
 				end

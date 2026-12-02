@@ -2285,6 +2285,7 @@ L["or the Auction House"] = "或拍卖行"
 L["or %s"] = "或%s"
 L["Optional: buy at the auction house (/polestar ah)"] = "可选：在拍卖行购买（/polestar ah）"
 -- L["%s, outside the instance"] = ""
+-- L["Starts the quest %s"] = ""
 
 -- UI/GuideFrame.lua
 L["Left out: %s"] = "此处略过：%s"
@@ -3597,6 +3598,7 @@ L["The card can't target during a fight. Use the rare button or its key (%s)."] 
 L["The card can't target during a fight. Use the rare button."] = "战斗中卡片无法选中目标。请使用稀有怪按钮。"
 L["Wave"] = "挥手"
 L["Click Target again to target the rare, or use the rare button."] = "再次点击“目标”以选中稀有怪，或使用稀有怪按钮。"
+-- L["Waved"] = ""
 
 -- Rares/Options.lua
 L["1 minute"] = "1分钟"
@@ -6800,3 +6802,4 @@ L["%s spawns on your map"] = "%s刷新点显示在地图上"
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "指南要求使用炉石时，以及路线的下一段是职业传送或炉石时，在动作按钮中、任务物品按钮和目标按钮旁显示该施放（此时箭头下方的旅行按钮会让开）。可绑定按键。箭头下方的旅行按钮有自己的开关：关闭这个不会关闭那个。"
 -- L["The quest item, Hearthstone, target and rare buttons, the travel button under the arrow, the floating button and the minimap button."] = "任务物品、炉石、目标和稀有怪按钮，箭头下方的旅行按钮，浮动按钮和小地图按钮。"
 -- L["Paused for two hours without a dungeon: Polestar resumed."] = "已暂停两小时且未进入地下城：Polestar 已恢复。"
+-- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "指南要求使用炉石时，以及路线的下一段是职业传送或炉石时，在动作按钮中、任务物品按钮和目标按钮旁显示该施放（此时箭头下方的旅行按钮会让开）。可绑定按键。箭头下方的旅行按钮有自己的开关：关闭这个不会关闭那个。"
