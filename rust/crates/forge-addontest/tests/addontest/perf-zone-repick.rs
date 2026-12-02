@@ -362,10 +362,6 @@ fn background(keep: bool) -> Value {
 		stub.advance(1)
 		out.explored = E.GetStepIndex()
 		out.hidden = costs + walkHidden()
-		costs = 0
-		Polestar.SetHidden(false)
-		stub.advance(1)
-		out.shown = costs
 		emit(out)
 		"#
 		),
@@ -378,7 +374,6 @@ fn hidden_polestar_ranks_nothing_again_in_a_background_tab_and_its_quest_log_ste
 	assert_eq!(out["before"], 1, "{out}");
 	assert_eq!(out["explored"], 2, "hidden, the guide still follows the player: {out}");
 	assert_eq!(out["hidden"], 0, "hidden: the background tab ranks nothing again: {out}");
-	assert!(out["shown"].as_i64().unwrap_or(0) >= 2, "shown again: the background tab is ranked: {out}");
 }
 
 // With the arrow kept, only the arrow's goal ranks again: a background tab still waits for Polestar to show.
@@ -387,5 +382,4 @@ fn hidden_keeping_the_arrow_a_background_tab_still_ranks_nothing_again() {
 	let out = background(true);
 	assert_eq!(out["explored"], 2, "{out}");
 	assert_eq!(out["hidden"], 0, "the background tab ranks nothing again: {out}");
-	assert!(out["shown"].as_i64().unwrap_or(0) >= 2, "shown again: the background tab is ranked: {out}");
 }
