@@ -203,8 +203,10 @@ end
 -- Whether (wx, wy) on continent c is one of TravelData's own places a walk starts or ends at: a flight master, a
 -- transport's end or the deck it is boarded from (the tram's ends among them), a portal's end or deck, a class
 -- teleport's landing (the server's own spot: Teleport: Orgrimmar's and Teleport: Ironforge's, which the walking maps'
--- terrain does not bear out, #4992). Routing/Path.lua departs from one without terrain evidence: the walking maps
--- often lack the platform, deck or tower top it is on.
+-- terrain does not bear out, #4992), an inn (where the Hearthstone lands: the Salty Sailor Tavern's spot in Booty Bay
+-- was refused, so the route to Krazek upstairs rode through the pass instead of hearthing, #4180). Routing/Path.lua
+-- departs from one without terrain evidence: the walking maps often lack the platform, deck, tower top or inn floor it
+-- is on.
 function Travel.IsEnd(p, c, wx, wy)
 	return p ~= nil and p.c == c and math.abs(p.wx - wx) < .05 and math.abs(p.wy - wy) < .05
 end
@@ -212,6 +214,9 @@ function Travel.CuratedEnd(c, wx, wy)
 	local at = Travel.IsEnd
 	for _, n in ipairs(taxiList) do
 		if at(n, c, wx, wy) then return true end
+	end
+	for _, inn in ipairs(inns) do
+		if at(inn, c, wx, wy) then return true end
 	end
 	for pass = 1, 2 do
 		for _, t in ipairs(pass == 1 and transports or portals) do
@@ -932,13 +937,22 @@ local function planBody(p, S)
 	-- has opened on yet, p.seen, #1795, in a place the character has been), on the start's or the target's
 	-- continent: flown to and from like a known one, each landing there costing more (MAYBE, below), never
 	-- forbidden; the first flight map there settles it. One where the character has never been is a learnV one.
-	local taxiV, learnV, maybeV = {}, {}, {}
+	-- passV[v]: a known flight master skipped or left behind for this target (p.skip), the start not back at it:
+	-- never walked to, flown from or landed at, but a flight may pass over it on its way on. Left out of the plans
+	-- whole, it took every flight beyond it too: Gadgetzan flown away from with Muigin the target, the route from
+	-- Talrendis Point flew to Thalanaar and rode through Tanaris into Un'Goro Crater (#4413), where the flight to
+	-- Marshal's Refuge, by Theramore and Gadgetzan, lands beside him.
+	local taxiV, learnV, maybeV, passV = {}, {}, {}, {}
 	local skip, maybe, seen, level = p.skip, p.maybe, p.seen, p.level
 	for _, node in ipairs((walkOnly or p.noFlights) and {} or taxiList) do
 		if skip and (skip.taxi[node.id] or (skip.behind and skip.behind[node.id]
 			and yards(p.c, p.wx, p.wy, node.c, node.wx, node.wy) > Travel.LEARN_FP
 			and yards(tg.c, tg.wx, tg.wy, node.c, node.wx, node.wy) > Travel.TARGET_FP)) then
-			-- skipped, or left behind, the start not back at it and the target not by it: never flown from or through
+			-- skipped, or left behind, the start not back at it and the target not by it: flown over only
+			if known[node.id] and allowed(node.faction, faction, node.class) then
+				local v = add(TAXI, node.c, node.wx, node.wy, node, node.map, node)
+				taxiV[node.id], passV[v] = v, true
+			end
 		elseif not allowed(node.faction, faction, node.class) then
 			-- the other faction's, or another class's
 		elseif known[node.id] or node.class then
@@ -953,7 +967,7 @@ local function planBody(p, S)
 		end
 	end
 	local boarding = p.liveTaxi and not walkOnly and not p.noFlights and Travel.BoardingAt(p.c, p.wx, p.wy, p.z, faction)
-	if boarding and not taxiV[boarding.node.id] then boarding = nil end
+	if boarding and not (taxiV[boarding.node.id] and not passV[taxiV[boarding.node.id]]) then boarding = nil end
 	local rideTo, rideCost, dockEnd, dockOf, dockSide, portalV = {}, {}, {}, {}, {}, {}
 	for _, t in ipairs(walkOnly and {} or transports) do
 		if allowed(t.faction, faction) and not (skip and skip.transports[t]) then
@@ -1183,7 +1197,7 @@ local function planBody(p, S)
 		for v = 1, keys do
 			-- A place only portals reach has no floor on the walking maps: its walks are drawn straight, never measured.
 			-- The start is measured inside a chain too: its measured walk to the target is offered beside the chain.
-			if v ~= 2 and vc[v] == tg.c and (not sealed(v) or v == 1) and not learnV[v] and not Travel.places[vzone[v]] then
+			if v ~= 2 and vc[v] == tg.c and (not sealed(v) or v == 1) and not learnV[v] and not passV[v] and not Travel.places[vzone[v]] then
 				-- Keep the player's floor and each authored landing/waypoint floor in
 				-- both the measurement request and the lookup. XY can name two decks.
 				local ref = dockEnd[v] or vref[v]
@@ -1412,7 +1426,7 @@ local function planBody(p, S)
 		return false
 	end
 	local function relax(v, d, t, how)
-		if d >= dist[v] then return end
+		if d >= dist[v] or (passV[v] and how ~= FLY) then return end
 		local s = v
 		if how == WALK then
 			s = v + n
@@ -1556,6 +1570,8 @@ local function planBody(p, S)
 				end
 			elseif learnV[u] then
 				-- a flight master not learnt yet: flown out of only, never walked on from (#989's portal stays the way up)
+			elseif passV[u] then
+				-- skipped or left behind: flown over only (below), never walked on from
 			elseif sealed(u) then
 				-- explicit links only (below); a start inside a chain also the walking engine's own walk to the
 				-- target when it measured one (#3449: in Ban'ethil Barrow Den, whose walking maps join it now, the
@@ -1601,14 +1617,14 @@ local function planBody(p, S)
 				if tw[u] and not back and mapZone and zu == mapZone then walk(u, 2, tw[u] / speed, ty[u] / speed, du, tu) end
 			end
 			along = true
-			local ex = extra[u]
+			local ex = not passV[u] and extra[u]
 			if ex then
 				for i = 1, #ex - 1, 2 do
 					if not (ex[i] == 2 and stranded[u]) then straight(u, ex[i], ex[i + 1] * walkRate, du, tu) end
 				end
 			end
 			local lk = links[u]
-			if lk and not learnV[u] then
+			if lk and not learnV[u] and not passV[u] then
 				for i = 1, #lk - 1, 2 do
 					if not (lk[i] == 2 and stranded[u]) then straight(u, lk[i], lk[i + 1] * walkRate, du, tu) end
 				end
@@ -1655,7 +1671,7 @@ local function planBody(p, S)
 					for i = 1, #fl - 1, 2 do direct[fl[i]] = fl[i + 1] end
 					for id in pairs(boarding.reachable) do
 						local v = taxiV[id]
-						if v then
+						if v and not passV[v] then
 							local s
 							if direct[id] then
 								s = Travel.FlightLegSeconds(direct[id])
@@ -4127,7 +4143,8 @@ end
 -- route leaves from the flight master within LEARN_FP yards of where it took off. Travel.Landed leaves it out, but
 -- not after a flight that came down within LEARN_FP yards of it: one that never got away), a ride's boat, zeppelin,
 -- tram or portal once it has arrived (Travel.Aim). From Stormwind the route flew to Sentinel Hill, and on landing it
--- planned the flight back, and there the flight to Sentinel Hill again (#1890). Another target may use them again. A
+-- planned the flight back, and there the flight to Sentinel Hill again (#1890). A flight master left out is still flown
+-- over on a flight beyond it, never landed at or left from (planBody's passV, #4413). Another target may use them again. A
 -- flight master left behind counts again once the player is back at it: landed there (Travel.Landed, and with it
 -- every flight master the trip left behind, #4651), or standing within LEARN_FP yards of it (planBody: from there,
 -- flying from it goes nowhere it has been). From Southshore a flight to Menethil Harbor and back left Southshore out,

@@ -485,7 +485,9 @@ end
 
 -- Per guide, by its steps table (deferred steps read in again are new
 -- tables): each goal's step index, each quest's accept, turn-in and
--- abandon goals ({ s, key = "s:g", step, goal }), `starters`: a plain
+-- abandon goals ({ s, key = "s:g", step, goal }), `drops`: the quests a
+-- step abandons whatever they are doing (not one only when the quest is
+-- still not complete: Own.abandonIfUndone), `starters`: a plain
 -- `collect` of an item (no quest) -> the accept after it in its step that
 -- the item starts (`accept <q> item <item>`, no giver: Ursangous's Paw
 -- before The Hunt Continues), as Own.starterTaken pairs them, the goals
@@ -495,10 +497,29 @@ end
 -- player chooses to do or skip (Own.escortChoice, #3439).
 local NONE = {}
 Own.layoutCache = setmetatable({}, { __mode = "k" })
+
+-- Whether `step` abandons quest q only while it is not complete (`when !complete q`:
+-- Final Death's "still under 58 after the second pass"): a way out for the one who
+-- could not finish it, not a plan to drop it. Such a quest is still one the route
+-- takes, so taking it ahead (Own.aheadOk) and While you're here's pick-up are fine.
+function Own.abandonIfUndone(step, q)
+	for _, p in ipairs(step.when or NONE) do
+		if p.k == "complete" and p.neg then
+			if p.q == q then return true end
+			if type(p.q) == "table" then
+				for _, x in ipairs(p.q) do
+					if x == q then return true end
+				end
+			end
+		end
+	end
+	return false
+end
+
 local function layoutOf(g)
 	local l = Own.layoutCache[g.steps]
 	if l then return l end
-	l = { stepOf = {}, accepts = {}, turnins = {}, abandons = {}, starters = {}, at = {}, needs = {} }
+	l = { stepOf = {}, accepts = {}, turnins = {}, abandons = {}, drops = {}, starters = {}, at = {}, needs = {} }
 	local firstCollect = {}
 	for s, step in ipairs(g.steps) do
 		for gi, goal in ipairs(step.goals) do
@@ -511,6 +532,7 @@ local function layoutOf(g)
 					by[goal.quest] = list
 				end
 				list[#list + 1] = { s = s, key = s .. ":" .. gi, step = step, goal = goal }
+				if goal.t == "abandon" and not Own.abandonIfUndone(step, goal.quest) then l.drops[goal.quest] = true end
 			end
 			if goal.t == "accept" and goal.quest then
 				local pre, all = type(goal.pre) == "table" and goal.pre or NONE, type(goal.preAll) == "table" and goal.preAll or NONE
@@ -16438,7 +16460,9 @@ end
 -- skipped, the accept is no `optional` or group/elite (`group`) one the
 -- player has not chosen yet, its quest is not skipped, closed, below the
 -- level it needs, more than HERE_ABOVE levels over the player (Fitz: no
--- quests far above) or dropped by a later `abandon`, and the log keeps
+-- quests far above) or dropped by a later `abandon` (not one that waits for
+-- the quest to be unfinished, `when !complete`: Own.abandonIfUndone, Final
+-- Death's, #4816), and the log keeps
 -- LOG_SPARE slots free (Compat.GetLogCap). A timed quest (`limit`, seconds)
 -- is never a pick-up line nor taken for a step past the route's next AHEAD
 -- (its clock would run on the way); in those, only when the route's walk
@@ -16580,7 +16604,7 @@ function Own.aheadOk(i, j, a, ready, near)
 	if C.IsOnQuest(q) then return false, "in the log" end
 	if questDone(q) then return false, "done" end
 	if Own.questSkipped(q) then return false, "quest skipped" end
-	if layoutOf(guide).abandons[q] then return false, "abandoned later" end
+	if layoutOf(guide).drops[q] then return false, "abandoned later" end
 	local lvl = tonumber(a.minLevel)
 	if lvl and (player.level or 1) < lvl then return false, "needs level " .. lvl end
 	local qlvl = tonumber(a.qlvl)
@@ -16718,7 +16742,7 @@ end
 -- guide and its accept goal (Engine.LaterAcceptGuide).
 function Own.laterWants(q, npc)
 	local later, past = Own.laterGuides()
-	local dropped = layoutOf(guide).abandons[q] and guide.id or nil
+	local dropped = layoutOf(guide).drops[q] and guide.id or nil
 	for _, g in ipairs(later) do
 		local l = layoutOf(g)
 		for _, t in ipairs(l.accepts[q] or NONE) do
@@ -16733,7 +16757,7 @@ function Own.laterWants(q, npc)
 				return true, nil, g, t.goal
 			end
 		end
-		if l.abandons[q] then dropped = dropped or g.id end
+		if l.drops[q] then dropped = dropped or g.id end
 	end
 	if past then
 		for _, t in ipairs(layoutOf(past).accepts[q] or NONE) do
@@ -17323,7 +17347,7 @@ function Own.hereNext(list, n)
 	if not c then return n end
 	local level = player.level or 1
 	local topQ, mine = level + Own.HERE_ABOVE, layoutOf(guide)
-	local dropped, have, room = mine.abandons, nil, nil
+	local dropped, have, room = mine.drops, nil, nil
 	for _, g in ipairs(later) do
 		local idx = Own.inGuide(g, Own.hereGoalsOn, c)
 		for i = 1, idx and #idx or 0, 2 do
@@ -17353,7 +17377,7 @@ function Own.hereNext(list, n)
 			end
 		end
 		-- What this guide drops is no pick-up for a guide after it.
-		local abandons = layoutOf(g).abandons
+		local abandons = layoutOf(g).drops
 		if next(abandons) then
 			local both = {}
 			for q in pairs(dropped) do both[q] = true end
