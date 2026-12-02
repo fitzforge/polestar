@@ -3875,6 +3875,32 @@ emit({ got = got, other = other, rotation = Polestar.Codex.Quest(90900).rotation
 	assert_eq!(out["other"], false, "a quest of no rotation stays required");
 }
 
+// #4898: the fact about taking a quest (Rabine Saturna offers A Reliquary of Purity only after a visit inside Dire
+// Maul) reaches the addon through the pack as the quest's `howAccept`, its own field: a quest that also has `how` and
+// is `direct` (#2686) keeps all three.
+#[test]
+fn the_fact_about_taking_a_quest_comes_through_the_pack_beside_its_other_fields_4898() {
+	let (codex, inputs) = fixture_parts();
+	let mut c = codex.clone();
+	let mut i = inputs.clone();
+	c["npcs"]["9090"] = sideless_npc(9090, "Pix Xizzix", 1421, 60, 40);
+	c["quests"]["90900"] = page_quest(90900, "A Reliquary of Purity", Value::Null, 9090, 9090);
+	c["quests"]["90900"]["howAccept"] = json!("Offered only after a visit inside the dungeon.");
+	c["quests"]["90900"]["how"] = json!("Use the relic at the altar.");
+	c["quests"]["90900"]["direct"] = json!(true);
+	i["forever"]["quests"]["90900"] = json!({ "area": 209 });
+	let own = pack_of(&c, &i);
+	let out = run(
+		&own,
+		&k(r#"
+local q = Polestar.Codex.Quest(90900)
+emit({ howAccept = q.howAccept or false, how = q.how or false, direct = q.direct or false })"#),
+		Opts::default(),
+	)
+	.remove(0);
+	assert_eq!(out, json!({ "howAccept": "Offered only after a visit inside the dungeon.", "how": "Use the relic at the altar.", "direct": true }));
+}
+
 // #3138 (Meta): Zorbin Fandazzle sells only once Zapped Giants is handed in, and the bags-full stop sent a player to
 // him before that. Codex.WithRole("vendor") and ("repair") leave out an NPC whose `vendorAfter` quest isn't done, and
 // take him back after the hand-in.
