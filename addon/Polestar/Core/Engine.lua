@@ -12859,8 +12859,12 @@ end
 
 -- Whether the character `p` (level, faction) has outgrown guide g: Engine.OUTGROWN
 -- levels past its top; a Class guide Engine.CLASS_OUTGROWN past it, and only once
--- they know every spell it rewards (Compat.KnowsSpell). False with no top.
+-- they know every spell it rewards (Compat.KnowsSpell). False with no top, and for
+-- a guide that isn't about levels (only leveling and Class guides are): an item
+-- hunt such as the Cozy Sleeping Bag, a reputation or a collectible stays worth
+-- doing above its quests' levels (#4284).
 function Engine.Outgrown(g, p)
+	if g.category ~= nil and g.category ~= "Leveling" and g.category ~= "Class" then return false end
 	local _, top = Guides.Levels(g, p.faction)
 	if not top then return false end
 	local level = p.level or 1
