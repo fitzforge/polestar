@@ -20412,6 +20412,72 @@ test("forever/horde/50-60/05-eastern-plaguelands.guide: utricularian's report: t
 	assert.ok(yd <= 15, `within 15 yd of Duke Nicholas Zverenhoff inside the chapel (${yd.toFixed(0)} yd)`);
 });
 
+// #4825 (Petsq, 0.4.3.1): Feathers in Flight's goal read "Collect Hyjal Owl Feather from Hyjal Owl Nest", and the
+// player found the nests hard to spot and the feathers coming from the owls. Both give it: players' loot recordings
+// (data/codex/recorded.json) have the nest (object 577746) at 100% and the Hyjal Owl (npc 249053) at about 41%, 15
+// players each. The goal names one source only (an object and a creature are never named side by side), so the step's
+// tip names the owls as droppers too, for both factions' quests (Alliance 95027, Horde 92609).
+test("forever/50-60/mount-hyjal.guide: Petsq's report: the owl feathers step says the Hyjal Owls drop them too (#4825)", { skip }, () => {
+	const list = goals('forever/50-60/mount-hyjal.guide');
+	for (const quest of [95027, 92609]) {
+		const { step } = list[at(list, `collect 253341 for ${quest}`, (g) => g.t === 'collect' && g.item === 253341 && g.quest === quest)];
+		const text = [step.note, step.tip].flat().filter(Boolean).join(' ');
+		assert.match(text, /Hyjal Owls[^.:]*\bdrop\b/, `${quest}: the step says the owls drop the feather: "${text}"`);
+	}
+});
+
+// #4773 (a player's report, 0.4.3.1): the Duskwood Chest in Klaven's Tower needs 80 Lockpicking in game (the guide's
+// tips said about 70-75), and a Rogue under it cannot open the chest. Both tower ways (group and solo) now say 80.
+test("forever/class/rogue/poisons-alliance.guide: both ways through Klaven's Tower say the Duskwood Chest needs 80 Lockpicking (#4773)", { skip }, () => {
+	const steps = compiled('forever/class/rogue/poisons-alliance.guide').steps.filter((s) => s.goals.some((g) => g.t === 'collect' && g.item === 7908));
+	assert.equal(steps.length, 2, 'the group way and the solo way');
+	for (const step of steps) {
+		const text = [step.note, step.tip].flat().filter(Boolean).join(' ');
+		assert.match(text, /80 Lockpicking/, `${step.title} names the 80 Lockpicking`);
+		assert.doesNotMatch(text, /70-75/, `${step.title} no longer says 70-75`);
+	}
+});
+
+// #4819 (Endecs, 0.4.3.1, via Discord): the Thunder Bluff guide's Shy-Rotam step marked the Sacred Frostsaber Meat
+// optional, though the quest cannot be done without it: Shy-Rotam is summoned by the meat (forever-db's mechanics:
+// summon-by-item for quest 5056; quests.json lists 12733 under its requiredItems), used at the Stone of Shy-Rotam
+// (object 103819, a spell focus, spawned at 49.67,9.76 in Winterspring). The step now holds for the meat and has its
+// use at the stone before the kill, as the Barrens guide does for Ishamuhale's Fresh Zhevra Carcass; once used, the
+// use is latched and the collect goes with it (Engine Own.usedLaterDone), so the spent meat never sends the player back.
+// Parsed from the source, so it runs without the reference data.
+test('forever/reputation/thunder-bluff.guide: Endecs\'s report: Shy-Rotam needs the Sacred Frostsaber Meat, used at the stone (#4819)', () => {
+	const file = path.join(OFFICIAL_DIR, 'forever/reputation/thunder-bluff.guide');
+	const diag = new Diagnostics();
+	const ast = parseGuide(fs.readFileSync(file, 'utf8'), file, diag);
+	assert.deepEqual(diag.errors, []);
+	const step = ast.steps.find((s) => s.goals.some((g) => g.verb === 'kill' && g.npc === 10737));
+	assert.ok(step, 'a step kills Shy-Rotam');
+	const at = (pred, what) => {
+		const i = step.goals.findIndex(pred);
+		assert.ok(i >= 0, what);
+		return i;
+	};
+	const meat = at((g) => g.verb === 'collect' && g.item === 12733, 'the step collects the meat');
+	const use = at((g) => g.verb === 'use' && g.item === 12733, 'the step uses the meat');
+	const kill = at((g) => g.verb === 'kill' && g.npc === 10737, 'the step kills Shy-Rotam');
+	assert.ok(!step.goals[meat].optional, 'the meat holds the step');
+	assert.ok(meat < use && use < kill, 'meat, then its use, then the kill');
+	const u = step.goals[use];
+	assert.equal(u.quest, 5056, 'the use counts for Shy-Rotam');
+	assert.ok(!u.optional, 'the use holds the step');
+	assert.ok(Math.abs(u.x - 49.67) < 0.5 && Math.abs(u.y - 9.76) < 0.5, `the use is at the Stone of Shy-Rotam (${u.x},${u.y})`);
+});
+
+// #5004 (YamanNekon, in game): quest 600's Singing Blue Crystals had no point of their own, so the arrow took one of the
+// item's droppers, Foreman Cozzle on the Lake Nazferiti shore (42.6,18.4), where no crystals drop. They drop from the
+// Venture Co. Strip Miners, Surveyors, Foremen and Tinkerers at the Crystalvein Mine (places.json
+// 5004-venture-co-singing-blue-crystals).
+for (const STV of ['forever/alliance/40-50/01-stranglethorn-vale.guide', 'forever/horde/40-50/01-stranglethorn-vale.guide']) test(`${STV}: YamanNekon's report: the Singing Blue Crystals are collected at the Crystalvein Mine (#5004)`, { skip }, () => {
+	const list = goals(STV);
+	const { goal } = list[at(list, 'collect 3917 (Singing Blue Crystal)', (g) => g.t === 'collect' && g.item === 3917)];
+	assert.ok(yards(goal, { map: 1434, x: 41.7, y: 43.9 }) < 60, `at the Venture Co. camp (${goal.x},${goal.y})`);
+});
+
 // The OOX robots (Fitz, 0.4.5): Find OOX-…! starts from a distress beacon, a rare drop, and the robot's step holds only
 // a player on that quest (`when onquest <beacon quest>,<escort>`). Its goals were all `optional`, and a step of optional
 // goals only is done at once, so a player holding the quest was never led to the robot: the route went straight past

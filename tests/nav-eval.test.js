@@ -323,6 +323,109 @@ test('the acceptance corpus: ids unique, each route has an issue or a reporter, 
 	for (const r of resolveRoutes(corpus.routes, geo)) assert.ok([0, 1].includes(r.map), `${r.id} on a continent`);
 });
 
+test('the pathing corpus: ids unique across the three corpora, an issue or a building, slope or road walk, an outcome and expectations; every walk route ends at a height and is in floorwalk-known.json', { skip: needs('map-frames.json', 'zones.json') }, () => {
+	const { loadCorpus, resolveRoutes } = require('../tools/lib/nav/eval/run');
+	const { Geo } = require('../tools/lib/planner/geo');
+	const dir = path.join(ROOT, 'tools', 'lib', 'nav', 'eval');
+	const corpus = loadCorpus(path.join(dir, 'pathing.json'));
+	const others = new Set([...loadCorpus().routes, ...loadCorpus(path.join(dir, 'acceptance.json')).routes].map((r) => r.id));
+	const ids = corpus.routes.map((r) => r.id);
+	assert.equal(new Set(ids).size, ids.length);
+	for (const r of corpus.routes) {
+		assert.ok(!others.has(r.id), `${r.id}: also in routes.json or acceptance.json`);
+		assert.ok(r.issue || ['building', 'slope', 'road'].includes(r.kind), `${r.id}: an issue, or a building, slope or road walk`);
+		assert.ok(r.outcome && r.expect.length, `${r.id}: an outcome and expectations`);
+	}
+	const geo = new Geo(JSON.parse(fs.readFileSync(path.join(DATA, 'map-frames.json'), 'utf8')), JSON.parse(fs.readFileSync(path.join(DATA, 'zones.json'), 'utf8')));
+	const walks = resolveRoutes(corpus.routes, geo).filter((r, i) => corpus.routes[i].walk);
+	assert.ok(walks.length >= 20);
+	for (const r of walks) assert.equal(typeof r.to[2], 'number', `${r.id}: a walk ends at a height (the NPC's floor)`);
+	const known = JSON.parse(fs.readFileSync(path.join(dir, 'floorwalk-known.json'), 'utf8')).routes;
+	assert.deepEqual(Object.keys(known).sort(), walks.map((r) => r.id).sort(), 'floorwalk-known.json lists the walk routes');
+});
+
+// A grid of columns 2 yd wide along x (AreaGraph's shape for walls.tight): each column's surfaces { z, wmo }, joins
+// between surfaces of neighbouring columns (each 2 yd).
+function fakeGrid(columns, joins) {
+	const nz = [];
+	const nflags = [];
+	const col = [];
+	columns.forEach((surfaces, ci) => {
+		col[ci] = surfaces.map((s) => {
+			nz.push(s.z);
+			nflags.push(s.wmo ? 2 : 1);
+			return nz.length - 1;
+		});
+	});
+	const adj = new Map();
+	for (const [a, b] of joins) {
+		adj.set(a, [...(adj.get(a) || []), b]);
+		adj.set(b, [...(adj.get(b) || []), a]);
+	}
+	let dist = new Map();
+	return {
+		nz,
+		nflags,
+		colIndex: (x) => (x >= 0 && x < 2 * columns.length ? Math.floor(x / 2) : -1),
+		colNodes: (ci) => col[ci],
+		search(sources, targets, { bound }) {
+			dist = new Map(sources.map(([v, d]) => [v, d]));
+			const queue = sources.map(([v]) => v);
+			while (queue.length) {
+				const v = queue.shift();
+				for (const u of adj.get(v) || []) {
+					if (dist.has(u) || dist.get(v) + 2 > bound) continue;
+					dist.set(u, dist.get(v) + 2);
+					queue.push(u);
+				}
+			}
+		},
+		d: (v) => (dist.has(v) ? dist.get(v) : Infinity),
+	};
+}
+
+test('walls: a drawn piece on joined ground crosses no wall; across surfaces the grid does not join it does (a building wall when either is a model surface); no surface near the line is void', () => {
+	const { tight } = require('../tools/lib/nav/eval/walls');
+	// Five columns of ground at z 0, every neighbour joined; column 2 also holds a floor at z 1 (a stair tread) joined
+	// to the ground beside it, and column 3 a model floor at z 2 joined to nothing.
+	const columns = [[{ z: 0 }], [{ z: 0 }], [{ z: 0 }, { z: 1 }], [{ z: 0 }, { z: 2, wmo: true }], [{ z: 0 }]];
+	const joins = [[0, 1], [1, 2], [2, 4], [4, 6], [1, 3], [3, 4]];
+	const g = fakeGrid(columns, joins);
+	assert.deepEqual(tight(g, [1, 0, 0], [9, 0, 0]), { walls: 0, modelWalls: 0, opened: 0, voids: 0, at: null, modelAt: null });
+	assert.equal(tight(g, [1, 0, 0], [5, 0, 1]).walls, 0, 'onto the tread: joined');
+	const wall = tight(g, [5, 0, 1.5], [7, 0, 2]);
+	assert.equal(wall.walls, 1, 'onto the model floor: not joined');
+	assert.equal(wall.modelWalls, 1);
+	assert.deepEqual(wall.at.slice(2), [2]);
+	assert.equal(tight(g, [1, 0, 30], [9, 0, 30]).voids, 5, '30 yd above every surface: void, never a wall');
+	// where players go in and out (a recorded door) the same step is a doorway the grid closes, not a wall
+	const door = tight(g, [5, 0, 1.5], [7, 0, 2], () => true);
+	assert.deepEqual([door.walls, door.modelWalls, door.opened], [0, 0, 1]);
+});
+
+test('compare: A10 and A11 fail when a route found in both draws more segments through a wall or enters a building through one, and list it', () => {
+	const { compare } = require('../tools/lib/nav/eval/compare');
+	const route = (id, walls, doors) => ({ id, kind: 'building', profile: null, expect: [], result: { ok: true, cost: 70, ms: 10, pts: [[0, 0, 0], [70, 0, 0]] }, metrics: { yards: 70, seconds: 10, blocked: 0, offRoad: null, hubYards: null, maxClimbDeg: 0, indoorYards: null, drawnWalls: walls, doorMisses: doors } });
+	const base = { routes: [route('a', 2, 1), route('b', 0, 0)], sweep: [] };
+	const worse = compare(base, { routes: [route('a', 1, 1), route('b', 3, 1)], sweep: [] }).checks;
+	assert.equal(worse.find((c) => c.id === 'A10').pass, false);
+	assert.match(worse.find((c) => c.id === 'A10').detail, /4 \(baseline 2\) over 2 routes; more on b 0 -> 3/);
+	assert.equal(worse.find((c) => c.id === 'A11').pass, false);
+	const better = compare(base, { routes: [route('a', 0, 0), route('b', 1, 0)], sweep: [] }).checks;
+	assert.equal(better.find((c) => c.id === 'A10').pass, true, 'fewer in all, though b has one more');
+	assert.equal(better.find((c) => c.id === 'A11').pass, true);
+});
+
+test('the floor while walking: a step is right within 4 yd of the floor walked on, wrong beyond, unknown without a tracked floor; the totals', () => {
+	const { judge } = require('../tools/lib/nav/eval/floorwalk');
+	const steps = [{ x: 0, y: 0, z: 10, fz: 12 }, { x: 2, y: 0, z: 10, fz: 20 }, { x: 4, y: 0, z: 10 }, { x: 6, y: 0, z: 10, fz: 6 }];
+	const res = judge({ inn: { line: true, c: 0, steps, finds: 2, final: 'arrived' }, gate: { line: false } });
+	assert.deepEqual(res.routes.inn, { line: true, steps: 4, right: 2, wrong: 1, unknown: 1, arrived: true, searches: 2 });
+	assert.deepEqual(res.routes.gate, { line: false });
+	assert.equal(res.total.routes, 2);
+	assert.equal(res.total.allRight, 0);
+});
+
 test('metrics: yards from the drawn line, the steepest climb between points; blocked, roads, hubs and indoor null without grid and layers', () => {
 	const { metrics } = require('../tools/lib/nav/eval/metrics');
 	const m = metrics({ ok: true, cost: 70, yards: null, pts: [[0, 0, 0], [30, 40, 0], [30, 50, 10], [30, 60, 0]] }, { grid: null, layers: {} });
@@ -377,7 +480,8 @@ test('compare: A1 fails when a route that was ok becomes unreachable; the same m
 	const report = (ok) => ({ routes: [route(ok)], sweep: [] });
 	const same = compare(report(true), report(true));
 	assert.equal(same.pass, true, JSON.stringify(same.checks));
-	assert.deepEqual(same.checks.map((c) => c.id), ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8']);
+	assert.deepEqual(same.checks.map((c) => c.id), ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A10', 'A11']);
+	assert.equal(same.checks.find((c) => c.id === 'A10').pass, null, 'not measured with --walls: n/a');
 	assert.equal(same.checks.find((c) => c.id === 'A2').pass, null, 'no hub layer: n/a');
 	const lost = compare(report(true), report(false));
 	assert.equal(lost.pass, false);

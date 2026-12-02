@@ -32,7 +32,7 @@ return {
 
 	-- Step 3: Boars, weapons and peons
 	["Boars, weapons and peons"] = "野猪、武器与苦工",
-	["The training weapons lie on the ground in the Den and among the boars to the north."] = "",
+	["The training weapons lie on the ground in the Den and among the boars to the north."] = "训练武器散落在大兽穴的地上，北边野猪出没的地方也有。",
 	-- {npc:10556} Lazy Peon · {item:16114} Foreman's Blackjack
 	["{npc:10556}: hit it with the {item:16114}"] = "{npc:10556}：用 {item:16114} 击中它",
 	-- {npc:10556} Lazy Peon

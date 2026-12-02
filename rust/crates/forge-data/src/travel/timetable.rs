@@ -1015,10 +1015,14 @@ fn build_teleports(transit: &super::sources::Loaded, db: &V, frames: &Frames, li
 		} else {
 			let pos = db.get("positions").get(&spell.to_string());
 			let to = if pos.truthy() { place(after_colon(&name), pos.get("map").num(), pos.get("x").num(), pos.get("y").num(), frames, live, teleport_area(sp)) } else { None };
-			let Some(to) = to else {
+			let Some(mut to) = to else {
 				warnings.push(format!("teleport {name} ({spell}): no destination on a mapped continent, skipped"));
 				continue;
 			};
+			// The height it lands on, the server's own: Teleport: Stormwind puts the Mage in the Wizard's Sanctum's
+			// chamber, 76 yd under the Mage Quarter and on no walking map (#4992); a landing without it was planned as
+			// the street above, which the walking maps could not leave.
+			to.z = pos.get("z").as_num().map(|z| round(z, 1));
 			entry.to = Some(to);
 		}
 		out.push(entry);

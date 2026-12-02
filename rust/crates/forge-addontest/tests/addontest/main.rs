@@ -339,6 +339,8 @@ mod names_memory;
 #[path = "names-shown.rs"]
 mod names_shown;
 mod nav;
+#[path = "nav-arrival-trainer.rs"]
+mod nav_arrival_trainer;
 #[path = "nav-arrow-eta.rs"]
 mod nav_arrow_eta;
 #[path = "nav-arrow-look.rs"]
@@ -349,6 +351,8 @@ mod nav_crossings;
 mod nav_e2e;
 #[path = "nav-handoff.rs"]
 mod nav_handoff;
+#[path = "nav-hearth.rs"]
+mod nav_hearth;
 #[path = "nav-journey.rs"]
 mod nav_journey;
 #[path = "nav-load.rs"]
@@ -415,6 +419,8 @@ mod party_pair;
 #[path = "party-sync.rs"]
 mod party_sync;
 mod pause;
+#[path = "perf-batch-share.rs"]
+mod perf_batch_share;
 #[path = "perf-guide-switch.rs"]
 mod perf_guide_switch;
 #[path = "perf-measure-ceiling.rs"]
