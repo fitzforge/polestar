@@ -16,10 +16,18 @@
 --   level within reach yards when no walk reaches its own floor; reverse: the batch's walks from the targets to from)
 --   {"type":"surfaces","id":..,"map":0,"at":[x,y]}  (Path.SurfacesAt: {"n","format","surfaces":[{"z","marks","area","name"}]})
 --   {"type":"trailfloor","id":..,"map":0,"at":[x,y],"reach":4,"near":z|null}  (Path.TrailFloor: {"z","weight"}, null without a trail layer)
+--   {"type":"walkcheck","id":..,"map":0,"pts":[x1,y1,x2,y2,...]}  (steps between neighbouring places, or a place alone
+--   with x2 == x1 and y2 == y1: can the maps walk them? tools/lib/nav/walked-joins.js)
 -- out.jsonl: an init line ({"type":"init","files":n,"loadMs":..,"packedKB":..,"profiles":bool}), then one line per
 -- query:
 --   {"type":"route","id","ok","reason","cost","yards","ms","warmMs","kb","pts":[[x,y,z],...],"hubs","wet","zones","endZones","reached","goal"}
 --   {"type":"many","id","ok","reason","costs":[cost|false,...],"yards":[..]|null,"ms","kb","reached"}
+--   {"type":"walkcheck","id","r":[..],"na":[..],"nb":[..],"za":[..],"zb":[..]} per step: r 1 the maps walk straight from a surface at the
+--   start to the end (Path.Sight with walls passing: only walls, cliffs, floor changes, water and hostile towns block),
+--   2 not straight but a search reaches the end within 3 x the step + 12 yd (a detour, a drop or a jump), 0 neither,
+--   -1 no surface at the start or the end, -2 no data; na, nb the surfaces at the start and the end; za the start's
+--   surface the walk was tried from (the first one when none walks), zb the end's surface nearest it (false where
+--   there is none)
 -- reached: [x, y, z] where a walk with a reach ended instead of its point's own floor (job.reached), else null.
 -- yards and hubs are the router's own (job.yards, job.hubs) when it returns them, null otherwise. A search runs
 -- through Path.Find / Path.FindMany with the frame pump driven here and no frame budget, from cleared caches: ms is
@@ -502,6 +510,66 @@ local function trailFloor(q)
 	return string.format('{"type":"trailfloor","id":%s,"z":%s,"weight":%s}', quote(q.id), num(z, "%.2f"), num(w, "%d"))
 end
 
+
+-- Players' walked steps against the maps (walkcheck above): the clusters each step touches are decoded first (Sight
+-- and SurfacesAt read decoded clusters only).
+local function walkcheck(q)
+	local map, P = q.map, q.pts
+	local rs, na, nb, za, zb = {}, {}, {}, {}, {}
+	local t, a, u, b = {}, {}, {}, {}
+	local function decode(x, y)
+		if Path.Prefetch(map, x, y) then drain() end
+	end
+	for i = 1, #P, 4 do
+		local x1, y1, x2, y2 = P[i], P[i + 1], P[i + 2], P[i + 3]
+		decode(x1, y1)
+		decode(x2, y2)
+		local n = Path.SurfacesAt(map, x1, y1, t, a) or 0
+		local m = Path.SurfacesAt(map, x2, y2, u, b) or 0
+		local r, from = -1, nil
+		if n > 0 and m > 0 then
+			from = t[1]
+			if x1 == x2 and y1 == y2 then
+				r = 1
+			else
+				r = 0
+				for s = 1, n do
+					decode(x1, y1)
+					decode(x2, y2)
+					local ok = Path.Sight(map, x1, y1, t[s], x2, y2, nil, nil, true)
+					if ok then
+						r, from = 1, t[s]
+						break
+					elseif ok == nil then
+						r = -2
+					end
+				end
+				if r ~= 1 then
+					local d = math.sqrt((x2 - x1) ^ 2 + (y2 - y1) ^ 2)
+					for s = 1, n do
+						local ok, pts, cost = pcall(Path.FindSync, map, { map = map, x = x1, y = y1, z = t[s] }, { map = map, x = x2, y = y2 }, nil)
+						if ok and pts and cost and cost <= 3 * d + 12 then
+							r, from = 2, t[s]
+							break
+						end
+					end
+				end
+			end
+		end
+		local near = false
+		if from then
+			for s = 1, m do
+				if near == false or math.abs(u[s] - from) < math.abs(near - from) then near = u[s] end
+			end
+		end
+		local k = #rs + 1
+		rs[k], na[k], nb[k] = r, n, m
+		za[k], zb[k] = from and num(from, "%.2f") or "false", near and num(near, "%.2f") or "false"
+	end
+	return string.format('{"type":"walkcheck","id":%s,"r":[%s],"na":[%s],"nb":[%s],"za":[%s],"zb":[%s]}', quote(q.id), table.concat(rs, ","),
+		table.concat(na, ","), table.concat(nb, ","), table.concat(za, ","), table.concat(zb, ","))
+end
+
 local out = assert(io.open(OUT, "w"))
 out:write(string.format('{"type":"init","files":%d,"loadMs":%.0f,"packedKB":%.0f,"profiles":%s}\n', nfiles, loadMs, packedKB, tostring(profiles)))
 out:flush()
@@ -517,6 +585,8 @@ for line in io.lines(QUERIES) do
 			text = surfaces(q)
 		elseif q.type == "trailfloor" then
 			text = trailFloor(q)
+		elseif q.type == "walkcheck" then
+			text = walkcheck(q)
 		else
 			text = string.format('{"type":"error","id":%s,"reason":%s}', quote(q.id), quote("unknown query type " .. tostring(q.type)))
 		end

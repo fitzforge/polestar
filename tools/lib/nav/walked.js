@@ -4,10 +4,10 @@
 // checkout; what reads it here publishes aggregates only (shares of a line's yards, counts of places).
 //
 //   const w = openWalked(dir)            null when dir has no index.json
-//   w.index                              index.json (what was read and counted)
+//   w.dir, w.index                       the folder, its index.json (what was read and counted)
 //   w.at(c, wx, wy) -> { ground, tight, door }   voters at the point's column (zeros off the walked tiles)
 //   w.near(c, wx, wy, R, layer = 'ground') -> the most voters of a column within R yd
-//   w.steps(c, col, row) -> Map(k * 8 + direction -> voters) of a tile
+//   w.steps(c, col, row) -> Map(k * 8 + direction -> [voters, tight voters]) of a tile
 //   lineCover(w, c, pts, { R, min }) -> { yards, covered, unwalked: [{ yards, from, to }] }: how much of a drawn
 //     line lies within R yd of a column min+ voters walked, and its stretches of UNWALKED_RUN yd or more nobody did
 
@@ -17,7 +17,7 @@ const zlib = require('node:zlib');
 const { ADT, CELL, TILE_CELLS, COLUMNS } = require('./grid/format');
 
 const MAGIC = 0x4b575350; // "PSWK" little-endian
-const VERSION = 1;
+const VERSION = 2;
 const MIN_VOTERS = 3; // the quorum (forge record learn's minVoters): fewer is a lead, never proof
 const UNWALKED_RUN = 60; // yd of a line with no walked column near it that make a stretch
 
@@ -35,7 +35,7 @@ function decodeTile(buf) {
 	const n = dv.getUint32(o, true);
 	o += 4;
 	t.steps = new Map();
-	for (let x = 0; x < n; x++, o += 4) t.steps.set(dv.getUint16(o, true) * 8 + raw[o + 2], raw[o + 3]);
+	for (let x = 0; x < n; x++, o += 5) t.steps.set(dv.getUint16(o, true) * 8 + raw[o + 2], [raw[o + 3], raw[o + 4]]);
 	return t;
 }
 
@@ -57,6 +57,7 @@ function openWalked(dir) {
 		return t ? t[layer][(gj % TILE_CELLS) * TILE_CELLS + (gi % TILE_CELLS)] : 0;
 	};
 	return {
+		dir,
 		index,
 		at(c, wx, wy) {
 			const [gi, gj] = cell(wx, wy);

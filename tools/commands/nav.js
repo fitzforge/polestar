@@ -24,7 +24,8 @@ const NAV_ADDON = path.join(ROOT, 'addon', 'Polestar_Nav');
 const usage = `usage: node tools/polestar.js nav build [--continents 0,1] [--force] [--offline] [--workers N] [--out <dir>] [--product <p>]
        node tools/polestar.js nav path <map> <x>,<y> <map> <x>,<y> [--class C] [--level N] [--frame era|forever] [--json] [--dir <dir>]
        node tools/polestar.js nav aids [--out <file>] [--lua <file>] [--report] [--continents 0,1] [--workers N] [--reference <file>] [--dir <dir>]
-       node tools/polestar.js nav eval [--nav <Polestar_Nav dir>] [--baseline <dir or eval .json>] [--routes <file>] [--sweep] [--walls] [--style fastest|balanced|roads] [--out <file.json>]
+       node tools/polestar.js nav eval [--nav <Polestar_Nav dir>] [--baseline <dir or eval .json>] [--routes <file>] [--sweep] [--walls] [--walked <dir>] [--style fastest|balanced|roads] [--out <file.json>]
+       node tools/polestar.js nav walked joins --walked <dir> --out <file.json> [--nav <Polestar_Nav dir>] [--maps 0,1] [--people 5] [--grid <dir>]
        node tools/polestar.js nav prepare [--dir <grid dir>] [--continents 0,1,2991] [--workers N]
        node tools/polestar.js nav city extract --recordings <archive> --private <dir> [--maps 1453,...]
        node tools/polestar.js nav city match --private <dir> [--maps ...] [--grid <dir>]
@@ -112,6 +113,18 @@ city    the capitals' walks against players' recordings (tools/lib/nav/city).
         world: stratified held-out walks), across the capitals' entrances
         (boundary) and through the places of open walking-map issues
         (reported: tools/lib/nav/city/reported.json).
+
+walked  where players walk against the walking maps (the walked ground of
+        \`forge record walked\`, a PRIVATE folder: --walked or
+        $POLESTAR_WALKED). joins: every map cell 3+ established players walk
+        that --nav's maps (default addon/Polestar_Nav) have no floor in, and
+        every step between neighbouring such cells they take that the maps
+        make no move for (nav eval's harness: walkcheck), grouped by place
+        (24 yd); where 5+ (--people) took the step both ways on short
+        breadcrumbs, between cells with one floor each, rising no steeper
+        than the walk slope, a "step" join
+        for pack/joins.json, for review. --out: the places and the joins
+        (map positions and counts of people only).
 
 Retired for Forge (docs/forge/nav.md): pack (forge nav pack), check (forge
 nav check), layers (forge nav layers roads|hubs).`;
@@ -544,7 +557,64 @@ async function cityCmd(argv) {
 	throw usageError(`unknown nav city step "${step}" (extract, match, freeze, trails, gate, world-sample, world-match, world-gate)`);
 }
 
-const SUBCOMMANDS = { build, path: route, aids, eval: evalCmd, prepare: prepareCmd, city: cityCmd };
+// Where players walk against the walking maps (tools/lib/nav/walked-joins.js).
+async function walkedCmd(argv) {
+	const [step, ...rest] = argv;
+	const { opts: o, positional, error } = parseArgs(rest, { options: ['--walked', '--out', '--nav', '--maps', '--people', '--grid'] });
+	if (error || positional.length) throw usageError(error || `unexpected argument "${positional[0]}"`);
+	if (step !== 'joins') throw usageError(`unknown nav walked step "${step}" (joins)`);
+	const dir = o.walked || process.env.POLESTAR_WALKED;
+	if (!dir) throw usageError('nav walked joins: --walked <dir> (forge record walked) is required');
+	if (!o.out) throw usageError('nav walked joins: --out <file.json> is required');
+	const walked = require('../lib/nav/walked').openWalked(path.resolve(dir));
+	if (!walked) throw Object.assign(new Error(`nav walked: no walked ground at ${dir}`), { exit: 1 });
+	const { checkWalked, joinCandidates } = require('../lib/nav/walked-joins');
+	const maps = o.maps ? String(o.maps).split(',').map(Number) : [0, 1];
+	const navDir = path.resolve(o.nav || NAV_ADDON);
+	const check = checkWalked({ walked, navDir, maps, log: (m) => console.error(m) });
+	// a place's zone: the grid chunk's area through the client's AreaTable (nav aids' rule), at the zone's map percent
+	const F = require('../lib/nav/grid/format');
+	const { Frames } = require('../lib/travel/geo');
+	const { Geo } = require('../lib/planner/geo');
+	const { loadZoneResolver } = require('../lib/nav/aids');
+	const grid = path.resolve(o.grid || process.env.POLESTAR_GRID || path.join(ROOT, 'data', 'local', 'nav4'));
+	const mapFrames = JSON.parse(fs.readFileSync(path.join(DATA, 'map-frames.json'), 'utf8'));
+	const zonesJson = JSON.parse(fs.readFileSync(path.join(DATA, 'zones.json'), 'utf8'));
+	const geo = new Geo(mapFrames, zonesJson);
+	const build = JSON.parse(fs.readFileSync(path.join(grid, 'index.json'), 'utf8')).build;
+	const zoneOfArea = loadZoneResolver({ dataDir: DATA, sourcesDir: SOURCES, build, frames: new Frames(mapFrames.era, zonesJson) });
+	const areas = new Map();
+	const zoneName = (c, x, y) => {
+		const k = F.cellOf(x, y);
+		const key = `${c}/${k.col}_${k.row}`;
+		if (!areas.has(key)) {
+			const f = path.join(grid, 'tiles', String(c), `${k.col}_${k.row}.nav.gz`);
+			areas.set(key, fs.existsSync(f) ? F.decodeTile(fs.readFileSync(f)).areas : null);
+		}
+		const a = areas.get(key);
+		const m = (a && zoneOfArea(c, a[(k.j >> 4) * 16 + (k.i >> 4)])) || (geo.containing(c, x, y, 'l')[0] || {}).map;
+		if (!m || !zonesJson[String(m)]) return null;
+		const p = geo.toMap(m, c, x, y, 'l');
+		return { name: zonesJson[String(m)].name, at: p ? `${p.x.toFixed(1)}, ${p.y.toFixed(1)}` : '' };
+	};
+	const { joins, places } = joinCandidates(check, { zoneName, people: o.people ? Number(o.people) : undefined });
+	const count = (list, k) => list.filter((e) => e.r === k).length;
+	const summary = {
+		cells: check.cells.length,
+		noFloor: count(check.cells, -1),
+		steps: check.steps.length,
+		straight: count(check.steps, 1),
+		detour: count(check.steps, 2),
+		noMove: count(check.steps, 0),
+		places: places.length,
+		joins: joins.length,
+	};
+	fs.writeFileSync(path.resolve(o.out), JSON.stringify({ walked: { countedVoters: walked.index.countedVoters, countedSessions: walked.index.countedSessions }, summary, joins, places }, null, 1) + '\n');
+	console.log(`nav walked joins: ${summary.cells} cells walked (${summary.noFloor} with no floor on the maps), ${summary.steps} steps (${summary.noMove} no move, ${summary.detour} only round), ${summary.places} places, ${summary.joins} step joins -> ${o.out}`);
+	return 0;
+}
+
+const SUBCOMMANDS = { build, path: route, aids, eval: evalCmd, prepare: prepareCmd, city: cityCmd, walked: walkedCmd };
 
 // Subcommands retired for Forge (docs/forge/nav.md); each prints its replacement.
 const RETIRED = {

@@ -598,6 +598,14 @@ forge record walked --out ~/work/<you>/walked-71139 --builds 71139-
 - **Checks:** `nav eval --walked <dir>` (or `$POLESTAR_WALKED`) gives each route the share of its drawn line within
   10 yd of ground 3+ people walked and the yards of its 60+ yd stretches nobody walked: a long stretch nobody walks
   is a way players don't take (a face, a detour round a slope they go down).
+- **Joins:** `node tools/polestar.js nav walked joins --walked <dir> --out <file>` checks the walked ground against
+  the walking maps through the router (nav eval's harness, `walkcheck`): every map cell 3+ players walk that the
+  maps have no floor in, and every step between neighbouring such cells they take that the maps make no move for,
+  grouped by place (24 yd). Where 5+ people (`--people`) took a step both ways on short breadcrumbs, between cells
+  with one floor each on the maps, rising no steeper than the walk slope, it writes a `step` join for
+  `pack/joins.json`, for review: the join goes in only once the place is checked (the recordings, the walk it
+  fixes). A stacked cell is listed, never joined: without heights the recordings can't say which floor players
+  walk there.
 
 ## Rebuilding the grid
 

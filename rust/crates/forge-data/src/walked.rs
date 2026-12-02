@@ -17,12 +17,13 @@
 //!            25 yd breadcrumb pair can't mark a column there, so the grid's agreement reads this one;
 //!   door     the column at the middle of a tight line whose ends differ in the client's indoors flag;
 //! and the steps: per column and direction (grid.rs DIRS), the voters whose line of at most [`STEP_MAX`] yd went
-//! from that column to its neighbour, in that direction (one-way where players only go down).
+//! from that column to its neighbour, in that direction (one-way where players only go down), and of them those whose
+//! line was tight (a step a cut corner can't make: what a join through a wall or a threshold needs).
 //!
 //! Files (`<out>/`): `index.json` (what was read and counted: sessions, voters, builds; no contributor, cohort or
 //! character) and `<c>/<col>_<row>.walk.gz` per tile walked: "PSWK", u32 version, u32 c, u16 col, u16 row, u8[65536]
 //! ground, u8[65536] tight, u8[65536] door (column k = j * 256 + i), u32 n, then n steps (u16 k, u8 direction,
-//! u8 voters), by k then direction.
+//! u8 voters, u8 tight voters), by k then direction.
 
 use std::io::Write as _;
 use std::path::{Path, PathBuf};
@@ -48,7 +49,7 @@ const INDOORS: u8 = 4;
 const FLYING: u8 = 8;
 const DEAD: u8 = 32;
 const MAGIC: &[u8; 4] = b"PSWK";
-pub const VERSION: u32 = 1;
+pub const VERSION: u32 = 2;
 
 pub struct Options {
 	pub archive: PathBuf,
@@ -132,13 +133,14 @@ struct Mine {
 	ground: Vec<u64>,
 	tight: Vec<u64>,
 	door: Vec<u64>,
-	/// per column, a bit per direction stepped
+	/// per column, a bit per direction stepped; on a tight line
 	steps: Vec<u8>,
+	tight_steps: Vec<u8>,
 }
 
 impl Mine {
 	fn new() -> Mine {
-		Mine { ground: vec![0; COLUMNS / 64], tight: vec![0; COLUMNS / 64], door: vec![0; COLUMNS / 64], steps: vec![0; COLUMNS] }
+		Mine { ground: vec![0; COLUMNS / 64], tight: vec![0; COLUMNS / 64], door: vec![0; COLUMNS / 64], steps: vec![0; COLUMNS], tight_steps: vec![0; COLUMNS] }
 	}
 }
 
@@ -147,13 +149,14 @@ pub struct Tile {
 	pub ground: Vec<u8>,
 	pub tight: Vec<u8>,
 	pub door: Vec<u8>,
-	/// per column * 8 + direction
+	/// per column * 8 + direction; on tight lines
 	pub steps: Vec<u8>,
+	pub tight_steps: Vec<u8>,
 }
 
 impl Tile {
 	fn new() -> Tile {
-		Tile { ground: vec![0; COLUMNS], tight: vec![0; COLUMNS], door: vec![0; COLUMNS], steps: vec![0; COLUMNS * 8] }
+		Tile { ground: vec![0; COLUMNS], tight: vec![0; COLUMNS], door: vec![0; COLUMNS], steps: vec![0; COLUMNS * 8], tight_steps: vec![0; COLUMNS * 8] }
 	}
 }
 
@@ -202,7 +205,11 @@ fn walk(sessions: &[&Sess], mine: &mut FxHashMap<u32, Mine>) {
 				if let Some(p) = prev.filter(|_| d <= STEP_MAX) {
 					let (di, dj) = ((cur.2 - p.2) as i32, (cur.3 - p.3) as i32);
 					if let Some(dir) = DIRS.iter().position(|&(x, y)| x == di && y == dj) {
-						mine.entry(p.0).or_insert_with(Mine::new).steps[p.1] |= 1 << dir;
+						let m = mine.entry(p.0).or_insert_with(Mine::new);
+						m.steps[p.1] |= 1 << dir;
+						if tight {
+							m.tight_steps[p.1] |= 1 << dir;
+						}
 					}
 				}
 				prev = Some(cur);
@@ -226,12 +233,9 @@ fn add(all: &mut FxHashMap<u32, Tile>, mine: FxHashMap<u32, Mine>) {
 			if bit(&m.door) {
 				t.door[k] = t.door[k].saturating_add(1);
 			}
-			let s = m.steps[k];
-			if s != 0 {
-				for dir in 0..8 {
-					if s >> dir & 1 == 1 {
-						t.steps[k * 8 + dir] = t.steps[k * 8 + dir].saturating_add(1);
-					}
+			for (bits, out) in [(m.steps[k], &mut t.steps), (m.tight_steps[k], &mut t.tight_steps)] {
+				for dir in (0..8).filter(|d| bits >> d & 1 == 1) {
+					out[k * 8 + dir] = out[k * 8 + dir].saturating_add(1);
 				}
 			}
 		}
@@ -249,12 +253,13 @@ pub fn encode_tile(key: u32, t: &Tile) -> Vec<u8> {
 	raw.extend_from_slice(&t.ground);
 	raw.extend_from_slice(&t.tight);
 	raw.extend_from_slice(&t.door);
-	let steps: Vec<(usize, u8)> = t.steps.iter().enumerate().filter(|(_, v)| **v > 0).map(|(x, v)| (x, *v)).collect();
+	let steps: Vec<(usize, u8, u8)> = t.steps.iter().enumerate().filter(|(_, v)| **v > 0).map(|(x, v)| (x, *v, t.tight_steps[x])).collect();
 	raw.extend_from_slice(&(steps.len() as u32).to_le_bytes());
-	for (x, v) in steps {
+	for (x, v, tv) in steps {
 		raw.extend_from_slice(&((x / 8) as u16).to_le_bytes());
 		raw.push((x % 8) as u8);
 		raw.push(v);
+		raw.push(tv);
 	}
 	let mut z = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::default());
 	z.write_all(&raw).expect("gzip to memory");
@@ -483,8 +488,8 @@ mod tests {
 	#[test]
 	fn steps_count_the_direction_walked_so_a_way_only_walked_down_is_one_way() {
 		let dir = archive("steps");
-		// east only (wy decreasing: i increasing, DIRS[0] = (1, 0))
-		let walk = [(0.0, 10.0, 30.0, 0u8), (2.0, 11.0, 30.0, 0)];
+		// east only (wy decreasing: i increasing, DIRS[0] = (1, 0)): a 10 yd line (tight), then a 20 yd one (not)
+		let walk = [(0.0, 10.0, 30.0, 0u8), (2.0, 11.0, 30.0, 0), (6.0, 13.0, 30.0, 0)];
 		for who in ["sent-a", "sent-b", "sent-c"] {
 			session(&dir, who, who, &walk);
 		}
@@ -492,9 +497,16 @@ mod tests {
 		let raw = tile(&dir.join("out"));
 		let at = 16 + 3 * COLUMNS;
 		let n = u32::from_le_bytes(raw[at..at + 4].try_into().unwrap()) as usize;
-		let steps: Vec<(u16, u8, u8)> = (0..n).map(|x| raw[at + 4 + 4 * x..at + 8 + 4 * x].to_vec()).map(|e| (u16::from_le_bytes([e[0], e[1]]), e[2], e[3])).collect();
+		let steps: Vec<(u16, u8, u8, u8)> = (0..n).map(|x| raw[at + 4 + 5 * x..at + 9 + 5 * x].to_vec()).map(|e| (u16::from_le_bytes([e[0], e[1]]), e[2], e[3], e[4])).collect();
 		assert!(!steps.is_empty());
-		assert!(steps.iter().all(|&(_, dir, voters)| dir == 0 && voters == 3), "{steps:?}");
+		assert!(steps.iter().all(|&(_, dir, voters, _)| dir == 0 && voters == 3), "{steps:?}");
+		// the tight line's steps (wy -100 to -110) count as tight, the long line's (wy -110 to -130) don't
+		let (_, _, i, j) = cell_of(-300.0, -105.0);
+		let k = (j as usize * TILE_CELLS + i as usize) as u16;
+		assert_eq!(steps.iter().find(|s| s.0 == k).map(|s| s.3), Some(3));
+		let (_, _, i, j) = cell_of(-300.0, -120.0);
+		let k = (j as usize * TILE_CELLS + i as usize) as u16;
+		assert_eq!(steps.iter().find(|s| s.0 == k).map(|s| s.3), Some(0));
 		std::fs::remove_dir_all(&dir).unwrap();
 	}
 }
