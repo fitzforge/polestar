@@ -750,6 +750,26 @@
 		},
 		"note": "Ayessa Dawnsinger is Elite on Forever; QuestieDB's Forever store gives every Forever npc rank 0."
 	},
+	"251997": {
+		"set": {
+			"faction": "A"
+		},
+		"source": [
+			{
+				"kind": "tdb",
+				"ref": "creature_template faction 3562, the faction of the City of Dalaran's people: 28 of them (Dominique Stefano, Charles Worth, Harold Winston and others) are Alliance in the merged data"
+			},
+			{
+				"kind": "recording",
+				"ref": "players' recordings to 2026-11-28: Norvin Alderman's merchant window opened by 7 people, all Alliance (Human, Gnome, Night Elf); no Horde character met him"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4569 (Strider, 0.4.3.1): a Horde character can't get into Dalaran to buy Pattern: Azure Silk Cloak from him"
+			}
+		],
+		"note": "Norvin Alderman, the cloak vendor in the City of Dalaran, serves the Alliance like the city's other people. The merged data had no side for him, so the Tailoring guide offered him to the Horde for Pattern: Azure Silk Cloak (#4569)."
+	},
 	"252475": {
 		"set": {
 			"rank": 1
@@ -789,6 +809,30 @@
 			"ref": "creature_template Classification"
 		},
 		"note": "Fallen Necromancer is Elite on Forever; QuestieDB's Forever store gives every Forever npc rank 0."
+	},
+	"256438": {
+		"addSpawns": {
+			"2548": {
+				"f": "l",
+				"pts": [
+					[
+						41.2,
+						62.9
+					]
+				]
+			}
+		},
+		"source": [
+			{
+				"kind": "in-game-check",
+				"ref": "#4944: the reporter stood at him at 41.15,62.94 live"
+			},
+			{
+				"kind": "recording",
+				"ref": "data/npc-floors.json: all 41 people who opened his window stood at world -8502,-3886, which is 41.12,62.95 live on map 2548"
+			}
+		],
+		"note": "Halligan Turner (npc 256438), the foreman at Turner's Logging Camp who gives Unsavory Plant Food (94842), Stolen Saws (94931) and From Seed to Sprout (94843), stands at 41.2,62.9 in the live map frame (Riverglades, map 2548). The compiled Riverglades guide put him at 40.71,63.43, about 25 yards south-west, so the arrow stopped short of him (#4944). Replaces the map's existing points."
 	},
 	"256734": {
 		"addSpawns": {

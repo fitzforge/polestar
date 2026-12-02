@@ -42,6 +42,8 @@ return {
 
 	-- Step 7: Back to Xylem
 	["Back to Xylem"] = "De vuelta con Xylem",
+	-- {npc:8395} Sanath Lim-yo
+	["Back to {npc:8395} and up to the tower."] = "Vuelve con {npc:8395} y sube a la torre.",
 
 	-- Step 8: Morphaz in the Sunken Temple
 	-- {area:1417} Sunken Temple
