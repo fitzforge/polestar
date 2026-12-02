@@ -22,18 +22,19 @@ const maps = Object.entries(codex.frames)
 	.map(([id, f]) => `w.addMap(${id}, { name = ${JSON.stringify(codex.zones[id].name)}, c = ${f.c}, left = ${f.left}, right = ${f.right}, top = ${f.top}, bottom = ${f.bottom} })`)
 	.join('\n');
 
-function run(script) {
+function run(script, ui = false) {
 	return runAddon({
-		stubs: ['stub_world.lua'],
+		stubs: ui ? ['stub_world.lua', 'stub_ui.lua'] : ['stub_world.lua'],
 		before: `${pack.stubLua}
 local w = stub.world
 ${maps}
 w.level, w.race, w.raceName, w.faction = 20, "Human", "Human", "Alliance"
 w.class, w.className = "WARRIOR", "Warrior"
 w.moveTo(9001, 50, 50)`,
-		addons: [{ name: 'Polestar', files: ['Core/Core.xml', 'Theme/Theme.xml', 'Lookup/Lookup.xml'] }],
-		login: true,
-		script: `local E, F, w = Polestar.Engine, Polestar.Free, stub.world
+		addons: [{ name: 'Polestar', files: ['Core/Core.xml', 'Theme/Theme.xml', 'Lookup/Lookup.xml', ...(ui ? ['UI/UI.xml'] : [])] }],
+		login: !ui,
+		script: `${ui ? "Polestar.DB().welcomeSeen = 1; Polestar.CharState().welcomeSeen = 1; stub.login()" : ""}
+local E, F, w = Polestar.Engine, Polestar.Free, stub.world
 local Q = {
 	[7001] = { { text = "Ridge Gnoll slain: 0/5", required = 5 } },
 	[7002] = { { text = "Boar Tusk: 0/4", required = 4, type = "item" } },
@@ -127,4 +128,68 @@ emit(state())`);
 	assert.equal(turned.step, 1, 'placed afresh: its first open quest live');
 	assert.ok(!turned.titles.includes('Gnoll Trouble'), `the handed-in quest left the plan: ${turned.titles}`);
 	assert.equal(turned.titles.split(' | ').length, before.titles.split(' | ').length - 1);
+});
+
+test('a changed first quest reports the reason once, not a replan of the same quest (#5117)', () => {
+	const [out] = run(`
+F.Pin(7001, true)
+stub.advance(1)
+local notices = {}
+Polestar.On("FREE_QUEST_CHANGED", function(text) notices[#notices + 1] = text end)
+F.Plan(true)
+stub.advance(1)
+local same = #notices
+w.progress(7001, 1, 5)
+w.turnIn(7001)
+stub.advance(1)
+F.Plan(true)
+stub.advance(1)
+emit({ same = same, notices = notices })`);
+	assert.equal(out.same, 0);
+	assert.equal(out.notices.length, 1);
+	assert.match(out.notices[0], /^Next: .*Gnoll Trouble handed in$/);
+});
+
+test('the Free mode quest change appears in the banner and expires', () => {
+	const [out] = run(`
+local GF = Polestar.UI.GuideFrame
+F.Pin(7001, true)
+stub.advance(1)
+w.progress(7001, 1, 5)
+w.turnIn(7001)
+stub.advance(1)
+local kind, n = GF.BannerNotice()
+stub.advance(6)
+emit({ kind = kind or false, text = n and n.text or false, after = GF.BannerNotice() or false })`, true);
+	assert.equal(out.kind, 'freeQuest');
+	assert.match(out.text, /^Next: .*Gnoll Trouble handed in$/);
+	assert.notEqual(out.after, 'freeQuest');
+});
+
+test('a new quest says it was taken, and pinning an already held quest does not', () => {
+	const [out] = run(`
+local notices = {}
+Polestar.On("FREE_QUEST_CHANGED", function(text) notices[#notices + 1] = text end)
+w.accept(7007, {{ text = "Gnoll slain: 0/5", required = 5 }}, "Gnoll Bounty")
+F.Pin(7007, true)
+stub.advance(1)
+F.Pin(7002, true)
+stub.advance(1)
+emit(notices)`);
+	assert.match(out[0], /^Next: Gnoll Bounty · you took it$/);
+	assert.match(out[1], /^Next: Boar Hunt · /);
+	assert.doesNotMatch(out[1], /you took it/);
+});
+
+test('a newly ready quest is identified as ready to hand in', () => {
+	const [out] = run(`
+F.Pin(7001, true)
+stub.advance(1)
+local notices = {}
+Polestar.On("FREE_QUEST_CHANGED", function(text) notices[#notices + 1] = text end)
+w.progress(7002, 1, 4)
+F.Pin(7002, true)
+stub.advance(1)
+emit(notices)`);
+	assert.match(out[0], /^Next: Boar Hunt · Boar Hunt is ready to hand in$/);
 });
