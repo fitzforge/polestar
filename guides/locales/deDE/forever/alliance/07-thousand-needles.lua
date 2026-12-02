@@ -14,16 +14,16 @@ return {
 
 	-- Step 3: Commander Althea Ebonlocke
 	-- {quest:57} The Night Watch · {zone:1431} Duskwood
-	["{quest:57}'s skeletons, from your last {zone:1431} visit: Commander Althea is in the town hall."] = "{quest:57}s Skelette, von deinem letzten Besuch in {zone:1431}: Befehlshaberin Althea ist in {area:2270}, vor dem Heiligtum des Sonnenden, westlich der Korallenruinen. Nimm sie in Reihenfolge zu ihr: ihre Belohnung ist der {quest:57}B-Überrest-Schlüssel.",
+	["{quest:57}'s skeletons, from your last {zone:1431} visit: Commander Althea is in the town hall."] = "Die Skelette für {quest:57}, von deinem letzten Besuch in {zone:1431}: Kommandantin Althea ist im Rathaus.",
 
 	-- Step 4: Commander Althea Ebonlocke
 	-- {quest:57} The Night Watch
-	["once {quest:57}'s skeletons are handed in"] = "Sobald {quest:57}s Skelette übergeben sind, ruhen die drei Rochen des {area:2270}-Stopps: {npc:7743}, {npc:7744}, {npc:7745} (die {zone:1086}-Epoche). Patrouillen aus tödlichen Schwel-Tentakeln setzen sich wieder frei.",
+	["once {quest:57}'s skeletons are handed in"] = "sobald die Skelette für {quest:57} abgegeben sind",
 
 	-- Step 5: Commander Althea Ebonlocke
 	-- {quest:58} The Night Watch · {zone:1431} Duskwood
 	-- plural, as words: Plague Spreaders = {npc:604} Plague Spreader
-[ "{quest:58}'s Plague Spreaders, from your last {zone:1431} visit: Commander Althea is in the town hall." ] = "{quest:58}'s Pest-Verteiler, von deinem letzten {zone:1431}-Besuch: Kommandant Althe...",
+	["{quest:58}'s Plague Spreaders, from your last {zone:1431} visit: Commander Althea is in the town hall."] = "{quest:58}s Pest-Verteiler von deinem letzten Besuch in {zone:1431}: Kommandant Althea ist im Rathaus.",
 
 	-- Step 6: Councilman Millstipe
 	-- {quest:377} Crime and Punishment · {area:717} Stockade · {npc:270} Councilman Millstipe
@@ -51,7 +51,7 @@ return {
 	["The {npc:511}"] = "{npc:511}",
 	-- {npc:511} Insane Ghoul · {area:121} Tranquil Gardens Cemetery · {area:42} Darkshire · {npc:663} Calor
 	-- plural, as words: Nightbane Vile Fangs = {npc:206} Nightbane Vile Fang
-	["The {npc:511} hides in the small crypt by the {area:121}, south of {area:42}. {npc:663}'s Nightbane Vile Fangs and Tainted Ones (level 26-26) roam the woods around it: they come at the end of this guide, a level later."] = "{npc:511} versteckt sich in der kleinen Gruft am {area:121}, südlich von {area:42}. {npc:663}s Faulreißer der Nachtheuler und Verderbte (Stufe 26-26) streifen durch die Wälder darum herum: Sie kommen am Ende dieses Guides, eine Stufe später.",
+	["The {npc:511} hides in the small crypt by the {area:121}, south of {area:42}. {npc:663}'s Nightbane Vile Fangs and Tainted Ones (level 29-31) roam the woods around it: they come at the end of this guide, a level later."] = "{npc:511} versteckt sich in der kleinen Gruft am {area:121}, südlich von {area:42}. {npc:663}s Faulreißer der Nachtheuler und Verderbte (Stufe 29-31) streifen durch die Wälder darum herum: Sie kommen am Ende dieses Guides, eine Stufe später.",
 	-- {item:1946} Mary's Looking Glass
 	["{item:1946}; inside"] = "{item:1946}; drinnen",
 

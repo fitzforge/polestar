@@ -51,9 +51,9 @@ return {
 
 	-- Step 9: Sar'theris Strand
 	-- {area:598} Sar'theris Strand · {item:15881} Rackmore's Golden Key
-	["Keep north to {area:598} for {item:15881}: any Slitherblade can drop it. Work the Naga, Sorceresses and Warriors (32-34) of the strand's southern half until it drops.\nCareful: the Myrmidons (34-35) hold the beach's northern half with the Sea Witches and Oracles (34-36, casters), and Tidehunters (36-37) swim off the northern tip: on the way to the chest, keep to the beach and swim straight across."] = "Fahre nach Norden bis {area:598} für {item:15881}: jeder Schlangen-Geier kann das ablegen. Arbeite die Felder südlich der Straße, wo die Schlangen-Geier liegen.",
+	["Keep north to {area:598} for {item:15881}: any Slitherblade can drop it. Work the Naga, Sorceresses and Warriors (32-34) of the strand's southern half until it drops.\nCareful: the Myrmidons (34-35) hold the beach's northern half with the Sea Witches and Oracles (34-36, casters), and Tidehunters (36-37) swim off the northern tip: on the way to the chest, keep to the beach and swim straight across."] = "Geh weiter nach Norden bis {area:598}, um {item:15881} zu bekommen: Jede Slitherblade kann ihn fallen lassen. Bearbeite die Naga, Sorceresses und Warriors (32-34) der südlichen Hälfte des Ufers, bis er fällt.\nVorsicht: Die Myrmidons (34-35) halten die Nordhälfte des Strands mit den Sea Witches und Oracles (34-36, Zauberwirker), und Tidehunters (36-37) schwimmen vor der Nordspitze: Auf dem Weg zur Truhe bleib am Strand und schwimm direkt hindurch.",
 	-- {item:15881} Rackmore's Golden Key
-	["{item:15881}, from the Slitherblade naga"] = "{item:15881}, von der Schlangenbouzotte",
+	["{item:15881}, from the Slitherblade naga"] = "{item:15881}, von den Schlangenschuppen-Naga",
 
 	-- Step 10: Rackmore's Chest
 	-- {area:2406} Ranazjar Isle · {object:177786} Rackmore's Chest · {object:177673} Serpent Statue
@@ -68,7 +68,7 @@ return {
 	-- {npc:5643} Tyranis Malem
 	["{npc:5643} and the Seer"] = "{npc:5643} und der Seher",
 	-- {npc:5643} Tyranis Malem · {npc:13019} Burning Blade Seer · {npc:5642} Vahlarriel Demonslayer
-	["Her brother {npc:5643} (36) walks the fortress with the Burning Blade cultists (33-33): pull him alone. The {npc:13019} keeps the sceptre in the fortress's main building. {npc:5642} wants four of each kind of cultist on the way."] = "Ihr Bruder {npc:5643} (36) läuft mit den Kultisten der Brennenden Klinge (33-33) durch die Festung: Zieh ihn allein. Der {npc:13019} hält das Zepter im Hauptgebäude der Festung. {npc:5642} will vier von jeder Art Kultist auf dem Weg.",
+	["Her brother {npc:5643} (36) walks the fortress with the Burning Blade cultists (30-33): pull him alone. The {npc:13019} keeps the sceptre in the fortress's main building. {npc:5642} wants four of each kind of cultist on the way."] = "Ihr Bruder {npc:5643} (36) läuft mit den Kultisten der Brennenden Klinge (30-33) durch die Festung: Zieh ihn allein. Der {npc:13019} hält das Zepter im Hauptgebäude der Festung. {npc:5642} will vier von jeder Art Kultist auf dem Weg.",
 	-- {item:6767} Tyranis' Pendant
 	["{item:6767}; inside"] = "{item:6767}; drinnen",
 	-- {quest:5741} Sceptre of Light
@@ -87,7 +87,7 @@ return {
 	-- {npc:11863} Azore Aldamort · {area:2407} Kormek's Hut
 	["Back west up the hill to {npc:11863}'s tower with the sceptre, then south along the road to {area:2407}."] = "Rückwärts westlich auf den Hügel zum Tränkenstab von {npc:11863}, dann südlich der Straße zu {area:2407}.",
 	-- {npc:11863} Azore Aldamort · {npc:12369} Lord Kragaru · {object:177673} Serpent Statue
-	["{npc:11863}: {npc:12369} (38) rises at the {object:177673}, for the south loop at the end of 60-60 (06b): keep it"] = "{npc:11863}: {npc:12369} (38) steht auf dem {object:177673}, für den Süden-Loop am Ende von 60-60 (06b): behalte es",
+	["{npc:11863}: {npc:12369} (38) rises at the {object:177673}, for the south loop at the end of 30-40 (06b): keep it"] = "{npc:11863}: {npc:12369} (38) erscheint am {object:177673}, für die Südschleife am Ende von 30-40 (06b): behalte es",
 
 	-- Step 15: Bibbly F'utzbuckle
 	-- {area:2407} Kormek's Hut · {npc:11596} Smeed Scrabblescrew · {npc:11438} Bibbly F'utzbuckle · {object:176751} Kodo Bones · {area:596} Kodo Graveyard
@@ -108,7 +108,7 @@ return {
 	-- Step 18: Kodo Graveyard
 	-- {npc:11596} Smeed Scrabblescrew · {item:13892} Kodo Kombobulator · {npc:4702} Ancient Kodo
 	-- plural, as words: Ancient Kodos = {npc:4702} Ancient Kodo
-	["Use {npc:11596}'s {item:13892} on an Aged, Dying or {npc:4702}: it becomes a tamed kodo that follows you. Walk it back to {npc:11596}'s camp; there, talk to the kodo: that counts it and lets you tame the next. Five kodos, one at a time. Careful: the Ancient Kodos (45-45) hit hard: tame them, don't fight them."] = "Nutze {npc:11596}'s {item:13892} auf einen Alterten, Sterbenden oder {npc:4702}: es wird ein bemähtes Kudo, das dich folgt. Geh es zurück zu {npc:11596}'s Lager; dort sprich mit dem Kudo: das zählt es und lässt dich das nächste tame. Fünf Kodos, eine nach der anderen. Vorsicht: die Aged-Kodos (45-45) schlagen hart: tame sie, jagd sie nicht.",
+	["Use {npc:11596}'s {item:13892} on an Aged, Dying or {npc:4702}: it becomes a tamed kodo that follows you. Walk it back to {npc:11596}'s camp; there, talk to the kodo: that counts it and lets you tame the next. Five kodos, one at a time. Careful: the Ancient Kodos (36-37) hit hard: tame them, don't fight them."] = "Benutze {item:13892} von {npc:11596} an einem alten, sterbenden oder {npc:4702}: Er wird zu einem gezähmten Kodo, der dir folgt. Bring ihn zurück zum Lager von {npc:11596}; sprich dort mit dem Kodo: Das zählt ihn, und du kannst den nächsten zähmen. Fünf Kodos, einer nach dem anderen. Vorsicht: Die uralten Kodos (36-37) schlagen hart zu: Zähme sie, kämpf nicht mit ihnen.",
 	-- {npc:4702} Ancient Kodo
 	["on an Aged, Dying or {npc:4702} in the graveyard; don't kill it"] = "an einem Aged Kodo, Dying Kodo oder {npc:4702} auf dem Friedhof; töte es nicht",
 	-- {npc:11596} Smeed Scrabblescrew
@@ -123,7 +123,7 @@ return {
 	-- Step 21: Kolkar Village
 	-- {npc:11596} Smeed Scrabblescrew · {area:609} Kolkar Village · {area:608} Nijel's Point · {npc:5752} Corporal Melkins · {quest:93224} Carved Centaur Totems · {npc:5396} Captain Pentigast
 	-- plural, as words: Centaur Ears = {item:6067} Centaur Ear
-	["North-east from {npc:11596}'s camp to {area:609}, on the way back to {area:608}: every Kolkar drops Centaur Ears for {npc:5752} and {quest:93224} for {npc:5396}. The Magram south-east of {npc:11596}'s camp drop them too, but their village holds Necromancers (40) and Guardians (40): stay with the Kolkar (45-45)."] = "Nordöstlich vom Lager von {npc:11596} zu {area:609}, auf dem Rückweg nach {area:608}: jeder Kolkar fallt Zentauren-Ohre für {npc:5752} und {quest:93224} für {npc:5396}. Die Magram östlich von {npc:11596}'s Lager fallen die auch, aber ihre Dörfer halten Nichtsucher (40) und Wächter (40): bleibe mit den Kolkar (45-45).",
+	["North-east from {npc:11596}'s camp to {area:609}, on the way back to {area:608}: every Kolkar drops Centaur Ears for {npc:5752} and {quest:93224} for {npc:5396}. The Magram south-east of {npc:11596}'s camp drop them too, but their village holds Necromancers (42-43) and Guardians (39-41): stay with the Kolkar (30-35)."] = "Nach Nordosten von {npc:11596}s Lager nach {area:609}, auf dem Weg zurück nach {area:608}: Jeder Kolkar lässt Zentaurenohren für {npc:5752} und {quest:93224} für {npc:5396} fallen. Auch die Magram südöstlich von {npc:11596}s Lager lassen sie fallen, aber ihr Dorf beherbergt Nekromanten (42-43) und Wächter (39-41): Bleibe bei den Kolkar (30-35).",
 
 	-- Step 22: Kormek's Hut
 	-- {area:609} Kolkar Village · {area:608} Nijel's Point · {npc:11438} Bibbly F'utzbuckle · {area:2407} Kormek's Hut · {area:35} Booty Bay
@@ -133,8 +133,7 @@ return {
 
 	-- Step 23: Nijel's Point
 	-- {npc:5638} Kreldig Ungor · {zone:1443} Desolace
-	-- alt: ["{npc:5638}: the satchel lies off the north-west coast, on the south loop at the end of 30-40 (06-badlands): keep it"] = "{npc:5638}: Die Tasche liegt vor der Nordwestküste, auf der Südschleife am Ende von 30-40 (06-badlands): Behalte sie"
-	["{npc:5638}: the satchel lies off the north-west coast, on {zone:1443}'s south loop at the end of 35-35: keep it"] = "{npc:5638}: die Tasche liegt westlich der Küste, auf dem Süden-Loop von {zone:1443} am Ende von 35-35: behalte es",
+	["{npc:5638}: the satchel lies off the north-west coast, on {zone:1443}'s south loop at the end of 30-40: keep it"] = "{npc:5638}: Die Tasche liegt vor der Nordwestküste, auf der Südschleife von {zone:1443} am Ende von 30-40: Behalte sie",
 
 	-- Step 24: Fly to Auberdine
 	-- {area:442} Auberdine

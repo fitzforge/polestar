@@ -18,7 +18,6 @@ return {
 	-- {area:2255} Everlook · {npc:11754} Meggi Peppinrocker
 	["The flight lands in {area:2255}: {npc:11754} and Umi stand around the town before you ride west."] = "Der Flug landet in {area:2255}: {npc:11754} und Umi stehen um die Stadt herum, ehe du nach Westen reitest.",
 	-- {npc:11754} Meggi Peppinrocker · {npc:9298} Donova Snowden · {area:2255} Everlook
-	-- alt: ["{npc:11754} walks around {area:2255}: look inside the circle on the map"] = "{npc:11754} läuft um {area:2255} umher: Schau in den Kreis auf der Karte"
 	["{npc:11754}, for {npc:9298}: walks around {area:2255}, look inside the circle on the map"] = "{npc:11754}, für {npc:9298}: wandert um {area:2255} herum, schau im Kreis auf der Landkarte",
 	-- {npc:10305} Umi Rumplesnicker
 	-- plural, as words: Rogue Ice Thistles = {npc:7457} Rogue Ice Thistle
@@ -28,9 +27,7 @@ return {
 	["The road west: feathers, furs and horns"] = "Die westliche Straße: Federn, Pelze und Hörner",
 	-- {npc:9298} Donova Snowden · {item:12366} Thick Yeti Fur · {item:12444} Uncracked Chillwind Horn · {npc:10468} Felnok Steelspring
 	-- plural, as words: Moontouched Feathers = {item:12383} Moontouched Feather · Ragged Owlbeasts = {npc:7450} Ragged Owlbeast · Rogue Ice Thistles = {npc:7457} Rogue Ice Thistle · Fledgling Chillwinds = {npc:7447} Fledgling Chillwind
-	["Moontouched Feathers lie on the ground all along the road west to {npc:9298}, where the Ragged Owlbeasts (53) roam: pick them up as you ride.\nThe same road crosses the Rogue Ice Thistles' ground (about one in three drops a {item:12366} for Umi) and the Fledgling Chillwinds' (about one in five drops an {item:12444} for {npc:10468}): work both here, around the road's middle.\nCareful: both are 54-54: pull the lower ones and take them one at a time."] = "Moontouched-Federn liegen die Erde entlang der westlichen Straße zu {npc:9298}, wo die Raubwiesel (53) herumstreifen: nimm sie auf, während du reitest.
-Die gleiche Straße durchquert das Terrain der bösen Eiszapfen (von denen etwa 1 von 3 ein {item:12366} für Umi liefert) und jene der Welpen Kältewindhunde (von denen etwa 1 von 5 ein {item:12444} für {npc:10468} liefert): suche an beiden, um die Mitte der Straße herum, was du findest.
-Vorsicht: beide sind 53–55: nimm die niedrigeren und jaged sie eine nach der anderen.",
+	["Moontouched Feathers lie on the ground all along the road west to {npc:9298}, where the Ragged Owlbeasts (53) roam: pick them up as you ride.\nThe same road crosses the Rogue Ice Thistles' ground (about one in three drops a {item:12366} for Umi) and the Fledgling Chillwinds' (about one in five drops an {item:12444} for {npc:10468}): work both here, around the road's middle.\nCareful: both are 53-55: pull the lower ones and take them one at a time."] = "Mondberührte Federn liegen überall entlang der Straße nach Westen zu {npc:9298}, wo die Struppigen Eulenbestien (53) umherstreifen: Sammle sie beim Reiten auf.\nDieselbe Straße führt durch das Gebiet der Wilden Eisdistelyetis (etwa einer von drei lässt {item:12366} für Umi fallen) und der Eiswindjunge (etwa einer von fünf lässt {item:12444} für {npc:10468} fallen): Erledige beides hier, in der Mitte der Straße.\nVorsicht: Beide sind 53-55: Ziehe die schwächeren und nimm sie einzeln.",
 	-- {item:12366} Thick Yeti Fur
 	-- plural, as words: Rogue Ice Thistles = {npc:7457} Rogue Ice Thistle
 	["{item:12366}, from the Rogue Ice Thistles"] = "{item:12366} von den bösen Eiszapfen",
@@ -53,8 +50,7 @@ Vorsicht: beide sind 53–55: nimm die niedrigeren und jaged sie eine nach der a
 	["{area:2246}: kill these as you meet them"] = "{area:2246}: Töte sie, wenn du ihnen begegnest",
 	-- {npc:9298} Donova Snowden · {item:12771} Empty Firewater Flask · {item:14047} Runecloth · {npc:11557} Meilosh
 	-- plural, as words: Winterfall Ritual Totems = {quest:8471} Winterfall Ritual Totem
-	["The western Winterfall camp sits in the hills between {npc:9298} and the tunnel. Any furbolg here can drop an {item:12771} (about one in ten: it comes within the kills these quests need): right-click it. They also drop Winterfall Ritual Totems (about one in thirty) and {item:14047}, which only matter if you are Neutral (the totem) or Friendly ({npc:11557}'s {item:14047}) with the Timbermaw: keep them then.\nCareful: the Pathfinders are 53 and the Totemics 54, but the Den Watchers inside the camp are 55: take the camp from its edge and pull one at a time."] = "Das westliche Winterfall-Lager steht in den Hügeln zwischen {npc:9298} und dem Tunnel. Jeder Furbolg hier kann ein {item:12771} lassen (ca. 1 von 10: es liegt in den Tötungen, die diese Quests brauchen): klicke rechts drauf. Auch die Winterfall-Ritualtotems (ca. 1 von 30) und {item:14047} werden erbeutet, und diese sind nur relevant, wenn du Neutral (das Totem) oder Freundlich mit den Timbermaw bist ({npc:11557}'s {item:14047}): behalte sie dann.
-Vorsicht: Die Pathfinders sind 53, die Totemkünstler 54, aber die Lagerwächter im Inneren des Lagers sind 55: nimm das Lager von seiner Spitze und jaged sie eine nach der anderen.",
+	["The western Winterfall camp sits in the hills between {npc:9298} and the tunnel. Any furbolg here can drop an {item:12771} (about one in ten: it comes within the kills these quests need): right-click it. They also drop Winterfall Ritual Totems (about one in thirty) and {item:14047}, which only matter if you are Neutral (the totem) or Friendly ({npc:11557}'s {item:14047}) with the Timbermaw: keep them then.\nCareful: the Pathfinders are 53 and the Totemics 54, but the Den Watchers inside the camp are 55: take the camp from its edge and pull one at a time."] = "Das westliche Winterfall-Lager liegt in den Hügeln zwischen {npc:9298} und dem Tunnel. Jeder Furbolg hier kann einen {item:12771} fallen lassen (etwa bei jedem zehnten: Er kommt innerhalb der Kills, die diese Quests brauchen): Klicke mit der rechten Maustaste darauf. Sie lassen auch Ritualtoteme der Winterfelle (etwa bei jedem dreißigsten) und {item:14047} fallen, die nur wichtig sind, wenn du bei den Timbermaw Neutral (das Totem) oder Freundlich ({npc:11557}s {item:14047}) bist: Behalte sie dann.\nVorsicht: Die Pathfinders sind 53 und die Totemics 54, aber die Den Watchers im Lager sind 55: Nimm das Lager vom Rand her und zieh einen nach dem anderen.",
 	-- {item:14047} Runecloth · {npc:11557} Meilosh
 	["{item:14047}, for {npc:11557}, if you are Friendly with the Timbermaw"] = "{item:14047} für {npc:11557}, falls du Freundlich mit den Timbermaw bist",
 
@@ -154,8 +150,7 @@ Vorsicht: Die Pathfinders sind 53, die Totemkünstler 54, aber die Lagerwächter
 	-- Step 25: Northern Pylon
 	["Northern Pylon"] = "Nördlicher Kristallpylon",
 	-- {npc:9166} Pterrordax · {npc:9997} Spraggle Frock · {npc:6584} King Mosh
-	["The pylon stands on the slope east of the refuge. {npc:9166} circle the slopes around it: they count for {npc:9997}.\nCareful: {npc:6584} (60), a rare devilsaur, roams the crater's west around 27,46: if you meet him, ride away."] = "Die Pyramide steht auf dem Hangsüdost vom Refuges. {npc:9166} kreist die Hänge um es herum: sie zählen für {npc:9997}.
-Vorsicht: {npc:6584} (60), eine seltene Teufelsechse, wagt sich am Westrand des Kraters um 27,46 um: trefft du ihn, reite weg.",
+	["The pylon stands on the slope east of the refuge. {npc:9166} circle the slopes around it: they count for {npc:9997}.\nCareful: {npc:6584} (60), a rare devilsaur, roams the crater's west around 27,46: if you meet him, ride away."] = "Der Pylon steht am Hang östlich des Refugiums. {npc:9166} kreisen die Hänge darum: sie zählen für {npc:9997}.\nVorsicht: {npc:6584} (60), ein seltener Devilsaur, streift im Westen des Kraters um 27,46 umher: wenn du ihm begegnest, reite weg.",
 
 	-- Step 26: A-Me 01
 	-- {area:1943} Ironstone Plateau
@@ -167,7 +162,7 @@ Vorsicht: {npc:6584} (60), eine seltene Teufelsechse, wagt sich am Westrand des 
 	["{area:1943}: kill these as you meet them"] = "{area:1943}: Töte diese, wenn du ihnen begegnest",
 	-- {area:1943} Ironstone Plateau · {npc:9619} Torwa Pathfinder · {npc:9622} U'cha
 	-- plural, as words: Un'Goro Gorillas = {npc:6514} Un'Goro Gorilla
-	["The gorillas live on {area:1943}, just east of the pylon: take the pelts for {npc:9619} now, while you are up here. Stay out of the deepest cave: {npc:9622} is level 55.\nCareful: Un'Goro Gorillas (level 55-55) call for help from allies within 20 yd once they drop to 25% health. There is a cave full of apes in the area, and fighting there brings many adds."] = "Die Gorillas leben auf dem {area:1943}, gleich östlich des Pylons: Sammle die Felle für {npc:9619} jetzt, solange du hier oben bist. Halte dich von der tiefsten Höhle fern: {npc:9622} ist Stufe 55.\nVorsicht: Un'Goro-Gorillas (Stufe 55-55) rufen Verbündete im Umkreis von 20 Metern zu Hilfe, sobald sie auf 25 % Gesundheit fallen. In der Gegend gibt es eine Höhle voller Affen, und Kämpfe dort ziehen viele zusätzliche Gegner an.",
+	["The gorillas live on {area:1943}, just east of the pylon: take the pelts for {npc:9619} now, while you are up here. Stay out of the deepest cave: {npc:9622} is level 55.\nCareful: Un'Goro Gorillas (level 50-51) call for help from allies within 20 yd once they drop to 25% health. There is a cave full of apes in the area, and fighting there brings many adds."] = "Die Gorillas leben auf dem {area:1943}, gleich östlich des Pylons: Sammle die Felle für {npc:9619} jetzt, solange du hier oben bist. Halte dich von der tiefsten Höhle fern: {npc:9622} ist Stufe 55.\nVorsicht: Un'Goro-Gorillas (Stufe 50-51) rufen Verbündete im Umkreis von 20 Metern zu Hilfe, sobald sie auf 25 % Gesundheit fallen. In der Gegend gibt es eine Höhle voller Affen, und Kämpfe dort ziehen viele zusätzliche Gegner an.",
 	-- {item:11478} Un'Goro Gorilla Pelt
 	["{item:11478}; below ground"] = "{item:11478}; unterirdisch",
 	-- {item:11479} Un'Goro Stomper Pelt
@@ -186,7 +181,7 @@ Vorsicht: {npc:6584} (60), eine seltene Teufelsechse, wagt sich am Westrand des 
 	["The crater"] = "Der Krater",
 	-- {area:538} Lakkari Tar Pits · {area:537} Fire Plume Ridge · {area:540} Slithering Scar · {item:11018} Un'Goro Soil
 	-- plural, as words: Tar Beasts = {npc:6517} Tar Beast · Gorishi Workers = {npc:6552} Gorishi Worker
-	["Tar Beasts wallow in the {area:538}; the fire elementals of {area:537} in the middle carry the ash; the Gorishi wasps of the {area:540} in the south carry the gland. Every creature in the crater can drop {item:11018}.\nCareful: Gorishi Workers that drop below 45% health have a 50% chance to call for help from allies within 25 yd."] = "Tar Beasts suhlen sich im {area:538}; die Feuerelementare von {area:537} in der Mitte tragen die Asche; die Gorishi-Wespen des {area:540} im Süden tragen die Drüse. Jede Kreatur im Krater kann {item:11018} fallen lassen.\nVorsicht: Gorishi Workers, die unter 45 % Gesundheit fallen, rufen mit 50 % Wahrscheinlichkeit Verbündete in 25 yd Umkreis zu Hilfe.",
+	["Tar Beasts wallow in the {area:538}; the fire elementals of {area:537} in the middle carry the ash; the Gorishi wasps of the {area:540} in the south carry the gland. Every creature in the crater can drop {item:11018}.\nCareful: Gorishi Workers that drop below 45% health have a 50% chance to call for help from allies within 25 yd."] = "Teerbestien suhlen sich im {area:538}; die Feuerelementare von {area:537} in der Mitte tragen die Asche; die Gorishi-Wespen des {area:540} im Süden tragen die Drüse. Jede Kreatur im Krater kann {item:11018} fallen lassen.\nVorsicht: Arbeiter der Gorishi, die unter 45 % Gesundheit fallen, rufen mit 50 % Wahrscheinlichkeit Verbündete in 25 yd Umkreis zu Hilfe.",
 
 	-- Step 31: Torwa Pathfinder
 	-- {npc:9619} Torwa Pathfinder
@@ -205,16 +200,15 @@ Vorsicht: {npc:6584} (60), eine seltene Teufelsechse, wagt sich am Westrand des 
 	-- Step 35: Ironstone Plateau: kill these as you meet them
 	-- {area:1943} Ironstone Plateau · {area:541} Marshal's Refuge · {npc:9619} Torwa Pathfinder · {npc:9622} U'cha
 	-- plural, as words: Un'Goro Gorillas = {npc:6514} Un'Goro Gorilla
-	["The gorillas live on {area:1943}, east of {area:541}. Keep their pelts for {npc:9619}. Stay out of the deepest cave: {npc:9622} is level 55.\nCareful: Un'Goro Gorillas (level 51-51) call for help from allies within 20 yd once they drop to 25% health. There is a cave full of apes in the area, and fighting there brings many adds."] = "Die Gorillas leben auf {area:1943}, östlich von {area:541}. Behalte ihre Felle für {npc:9619}. Halte dich aus der tiefsten Höhle fern: {npc:9622} ist Stufe 55.\nVorsicht: Un'Goro Gorillas (Stufe 51-51) rufen Verbündete in 20 yd Umkreis zu Hilfe, sobald sie auf 25 % Gesundheit fallen. In der Gegend gibt es eine Höhle voller Affen, und ein Kampf dort bringt viele Adds.",
+	["The gorillas live on {area:1943}, east of {area:541}. Keep their pelts for {npc:9619}. Stay out of the deepest cave: {npc:9622} is level 55.\nCareful: Un'Goro Gorillas (level 50-51) call for help from allies within 20 yd once they drop to 25% health. There is a cave full of apes in the area, and fighting there brings many adds."] = "Die Gorillas leben auf {area:1943}, östlich von {area:541}. Behalte ihre Felle für {npc:9619}. Halte dich aus der tiefsten Höhle fern: {npc:9622} ist Stufe 55.\nVorsicht: Un'Goro-Gorillas (Stufe 50-51) rufen Verbündete in 20 yd Umkreis zu Hilfe, sobald sie auf 25 % Gesundheit fallen. In der Gegend gibt es eine Höhle voller Affen, und ein Kampf dort bringt viele Adds.",
 
 	-- Step 37: U'cha
 	-- {npc:9622} U'cha
 	["Ride north along the east side to the gorilla plateau. {npc:9622}, a level 55 gorilla, sits in its deepest cave: clear the gorillas at the cave mouth first."] = "Reite an der Ostseite nach Norden zum Gorillaplateau. {npc:9622}, ein Gorilla der Stufe 55, sitzt in dessen tiefster Höhle: Säubere zuerst die Gorillas am Höhleneingang.",
 
 	-- Step 38: Lar'korwi
-	-- {npc:9684} Lar'korwi · {npc:9619} Torwa Pathfinder · {item:11568} Torwa's Pouch
-	["{npc:9684}'s lair lies in the jungle north of {npc:9619}, below the eastern cliffs: use {item:11568} there.\nCareful: {npc:9684} is level 56, a level or two over you here: start at full health, and clear the raptors around the lair first."] = "{npc:9684} liegt im Überschreitung des Dschungels nördlich von {npc:9619}, unter den östlichen Klippen: benutze dort {item:11568}.
-Vorsicht: {npc:9684} ist Stufe 56, eine Stufe oder zwei über dir hier: beginne mit voller Gesundheit und kläre die Raptor um das Versteck zuerst.",
+	-- {npc:9684} Lar'korwi
+	["{npc:9684} is level 56, a level or two above you here, and raptors surround his lair."] = "",
 
 	-- Step 39: Eastern Pylon and the crate
 	["Eastern Pylon and the crate"] = "Östlicher Pylon und die Kiste",
@@ -230,15 +224,14 @@ Vorsicht: {npc:9684} ist Stufe 56, eine Stufe oder zwei über dir hier: beginne 
 	["{area:1942}: kill these as you meet them"] = "{area:1942}: Töte sie, wenn du ihnen begegnest",
 
 	-- Step 42: The Gorishi hive
-	["The Gorishi hive"] = "Der Gorishi-Stock",
+	["The Gorishi hive"] = "Der Schwarm der Gorishi",
 	["West along the south of the crater: the Gorishi hive fills it. Use the Scraping Vial on a hatchery, a chamber with hanging larvae."] = "Nach Westen am Südrand des Kraters entlang: Der Gorishi-Bau füllt ihn. Benutze die Schabphiole an einer Brutstätte, einer Kammer mit hängenden Larven.",
 
 	-- Step 43: Bones and equipment
 	["Bones and equipment"] = "Knochen und Ausrüstung",
 	-- {item:11112} Research Equipment
 	-- plural, as words: Dinosaur Bones = {item:11114} Dinosaur Bone
-	["West across the south of the crater: Dinosaur Bones lie on the ground in the south-west, among the stegodons: those are elite, pick the bones up around them and take the rest from the Diemetradons. The expedition's {item:11112} lies in the south-west jungle.\nCareful: Gruff (57), a rare devilsaur, prowls the south around 38,75: if you meet him, ride away."] = "Westlich der Südexstrofia des Kraters: Dinosaurierknochen liegen auf dem Boden im Südwesten unter den Stegodonen: das sind Elite, nimm die Knochen in der Nähe und nimm den Rest bei den Diemetradons. Die Expedition{...} {item:11112} liegt im Südwesten des Dschungels.
-Vorsicht: Gruff (57), ein seltene Teufelsechse, wagt sich am Süden um 38,75 auf: trefft du ihn, reite weg.",
+	["West across the south of the crater: Dinosaur Bones lie on the ground in the south-west, among the stegodons: those are elite, pick the bones up around them and take the rest from the Diemetradons. The expedition's {item:11112} lies in the south-west jungle.\nCareful: Gruff (57), a rare devilsaur, prowls the south around 38,75: if you meet him, ride away."] = "Nach Westen durch den Süden des Kraters: Dinosaurierknochen liegen im Südwesten auf dem Boden, zwischen den Stegodonten: die sind Elite, sammle die Knochen um sie herum auf und nimm den Rest von den Diemetradonen. Der {item:11112} der Expedition liegt im Südwesten des Dschungels.\nVorsicht: Gruff (57), ein seltener Teufelssaurier, pirscht im Süden um 38,75 herum: wenn du ihm begegnest, reite weg.",
 
 	-- Step 44: Western Pylon
 	["Western Pylon"] = "Westlicher Kristallpylon",
@@ -249,8 +242,8 @@ Vorsicht: Gruff (57), ein seltene Teufelsechse, wagt sich am Süden um 38,75 auf
 	["North-east from the pylon to {area:543}: {npc:10302} the goblin sits by the water."] = "Nordostlich vom Pyramide zu {area:543}: {npc:10302} die Goblin sitzt am Wasser.",
 
 	-- Step 46: Krakle's Thermometer
-	-- {area:537} Fire Plume Ridge · {npc:10541} Krakle's Thermometer
-	["Ride east to {area:537}, climb it and use {npc:10541} at the lava vents near the top."] = "Reite nach Osten zum {area:537}, klettere hinauf und benutze {npc:10541} an den Lavaschloten nahe dem Gipfel.",
+	-- {area:537} Fire Plume Ridge
+	["The lava vents are near the top of {area:537}, to the east."] = "",
 
 	-- Step 47: Krakle
 	-- {npc:10302} Krakle
@@ -266,7 +259,7 @@ Vorsicht: Gruff (57), ein seltene Teufelsechse, wagt sich am Süden um 38,75 auf
 	-- {npc:9999} Ringo
 	["Escort {npc:9999}"] = "Eskortiere {npc:9999}",
 	-- {npc:9999} Ringo · {area:541} Marshal's Refuge · {item:11804} Spraggle's Canteen
-	["Lead {npc:9999} north to {area:541}. When he faints, use {item:11804} on him to wake him."] = "Führ {npc:9999} nach Norden nach {area:541}. Wenn er ohnmächtig wird, benutze {item:11804} an ihm, um ihn zu wecken.",
+	["{npc:9999} faints along the way to {area:541}, and {item:11804} wakes him."] = "",
 
 	-- Step 51: Fly to Gadgetzan
 	-- {area:541} Marshal's Refuge
@@ -301,8 +294,8 @@ Vorsicht: Gruff (57), ein seltene Teufelsechse, wagt sich am Süden um 38,75 auf
 	["{npc:10924}: for {npc:11079} in {area:2253}, later in this guide; keep it"] = "{npc:10924}: für {npc:11079} in {area:2253}, später in diesem Guide; behalte es",
 	-- {npc:9116} Eridan Bluewind
 	["Wait a moment for {npc:9116}"] = "Warte kurz auf {npc:9116}",
-	-- {npc:9116} Eridan Bluewind · {npc:222647} Ancient Spirit · {npc:3848} Kayneth Stillwind · {area:2358} Forest Song · {zone:1448} Felwood
-	["{npc:9116}'s next task, {npc:222647}, ends with {npc:3848} at {area:2358}, south of the route once {zone:1448} is done: skip it."] = "{npc:9116}'s nächste Aufgabe, {npc:222647}, endet mit {npc:3848} in {area:2358}, südlich der Route, sobald {zone:1448} erledigt ist: überspringe es.",
+	-- {npc:9116} Eridan Bluewind · {quest:4261} Ancient Spirit · {npc:3848} Kayneth Stillwind · {area:2358} Forest Song · {zone:1448} Felwood
+	["{npc:9116}'s next task, {quest:4261}, ends with {npc:3848} at {area:2358}, south of the route once {zone:1448} is done: skip it."] = "{npc:9116}'s nächste Aufgabe, {quest:4261}, endet mit {npc:3848} in {area:2358}, südlich der Route, sobald {zone:1448} erledigt ist: überspringe es.",
 	-- {npc:9116} Eridan Bluewind
 	-- plural, as words: Irontree Stompers = {npc:7139} Irontree Stomper
 	["{npc:9116}'s next task, Silver Heart, sends you to the Irontree Stompers in the north and back here: skip it."] = "{npc:9116}'s nächste Aufgabe, Silver Heart, sendet dich nach Norden zu den Irontree-Stompern und zurück zu hier: überspringe es.",
@@ -310,11 +303,8 @@ Vorsicht: Gruff (57), ein seltene Teufelsechse, wagt sich am Süden um 38,75 auf
 	-- Step 59: Shadow Hold braziers
 	-- {area:1770} Shadow Hold
 	["{area:1770} braziers"] = "Kohlenbecken in {area:1770}",
-	-- {area:1770} Shadow Hold · {area:1763} Jaedenar · {item:12906} Purified Moonwell Water · {item:13140} Blood Red Key · {npc:11018} Arko'narin
-	-- plural, as words: Jaedenar Darkweavers = {npc:7118} Jaedenar Darkweaver
-	["{area:1770} is the cave at the back of {area:1763}, west of the road. Use the {item:12906} on the four braziers inside.\nCareful: Shadow Council mobs of level 48-48 fill the cave and often come in large linked groups, many with stuns: pull at the edge of each group and fight one pack at a time.\nThe Jaedenar Darkweavers, Warlocks and Enforcers in here drop a {item:13140}, about one kill in thirty: keep killing them until it drops. It opens the cell of {npc:11018}, the night elf held in the cave."] = "{area:1770} ist die Höhle am Ende von {area:1763}, westlich der Straße. Benutze dort das {item:12906} auf den vier Brandemerzen.
-Vorsicht: Schattenrat-Mobs der Stufe 53–55 füllen die Höhle und kommen oft in großen verknüpften Gruppen, viele mit Betäubungen: nimm die Kante jede Gruppe und kämpfe ein Rudel auf einmal.
-Die Jaedenar-Dunkelzauber, Hexen und Wächter lassen hier ein {item:13140}, etwa 1 von 30 Tötungen: kämpfe weiter bis es fällt. Öffnet die Zelle von {npc:11018}, dem nächtlichen Elf, der im Loch gehalten wird.",
+	-- {area:1770} Shadow Hold · {item:13140} Blood Red Key · {npc:11018} Arko'narin
+	["{area:1770} is full of level 53-55 Shadow Council mobs in large linked groups, many with stuns. The Darkweavers, Warlocks and Enforcers drop the {item:13140} about once in thirty kills, and it opens {npc:11018}'s cell."] = "",
 	-- {object:176159} Brazier of Malice
 	["{object:176159}, below ground"] = "{object:176159}, unterirdisch",
 	-- {object:176160} Brazier of Suffering
@@ -338,8 +328,7 @@ Die Jaedenar-Dunkelzauber, Hexen und Wächter lassen hier ein {item:13140}, etwa
 
 	-- Step 63: Rakaiah
 	-- {area:1770} Shadow Hold · {npc:9518} Rakaiah
-	["Back into {area:1770}: the succubus {npc:9518} (56) waits on the way to its deepest chamber, with Trey Lightforge's remains beside her.\nCareful: {npc:9518} is level 56: clear the cultists around her first and fight her at full health."] = "Hinein in {area:1770}: die Succubus {npc:9518} (56) wartet auf dem Weg zu ihrer tiefsten Kammer, bei ihren Überresten von Trey Lightforge.
-Vorsicht: {npc:9518} ist Stufe 56: kläre die Hexen um sie zuerst und kämpfe bei voller Gesundheit.",
+	["Back into {area:1770}: the succubus {npc:9518} (56) waits on the way to its deepest chamber, with Trey Lightforge's remains beside her.\nCareful: {npc:9518} is level 56: clear the cultists around her first and fight her at full health."] = "Zurück in {area:1770}: Die Succubus {npc:9518} (56) wartet auf dem Weg zur tiefsten Kammer, mit Trey Lightfords Überresten neben ihr.\nVorsicht: {npc:9518} ist Stufe 56: Räum zuerst die Kultisten um sie herum weg und kämpfe mit voller Gesundheit gegen sie.",
 	-- {npc:9518} Rakaiah
 	["{npc:9518}, below ground"] = "{npc:9518}, unterirdisch",
 	-- {npc:11020} Remains of Trey Lightforge
@@ -347,8 +336,7 @@ Vorsicht: {npc:9518} ist Stufe 56: kläre die Hexen um sie zuerst und kämpfe be
 
 	-- Step 64: A Final Blow
 	-- {npc:9861} Moora · {npc:9860} Salia · {npc:9517} Shadow Lord Fel'dan · {area:1770} Shadow Hold · {npc:9518} Rakaiah
-	["{npc:9861} and {npc:9860} guard {npc:9517} in {area:1770}'s deepest chamber, just past {npc:9518}.\nCareful: The three bosses fight as a group. Kill the nearby mobs first so you don't pull extra enemies."] = "{npc:9861} und {npc:9860} schützen {npc:9517} in der tiefsten Kammer von {area:1770}, direkt hinter {npc:9518}.
-Vorsicht: Die drei Bösewichte kämpfen als Gruppe. Töte die nahegelegenen Kreaturen zuerst, damit du keine Extra-Gegner pullst.",
+	["{npc:9861} and {npc:9860} guard {npc:9517} in {area:1770}'s deepest chamber, just past {npc:9518}.\nCareful: The three bosses fight as a group. Kill the nearby mobs first so you don't pull extra enemies."] = "{npc:9861} und {npc:9860} bewachen {npc:9517} in der tiefsten Kammer von {area:1770}, direkt hinter {npc:9518}.\nVorsicht: Die drei Bosse kämpfen als Gruppe. Töte zuerst die Mobs in der Nähe, damit du keine zusätzlichen Gegner ziehst.",
 	-- {npc:9861} Moora
 	["{npc:9861}, below ground"] = "{npc:9861}, unterirdisch",
 	-- {npc:9860} Salia
@@ -396,7 +384,7 @@ Vorsicht: Die drei Bösewichte kämpfen als Gruppe. Töte die nahegelegenen Krea
 
 	-- Step 74: Felwood
 	-- {zone:1448} Felwood · {area:1998} Talonbranch Glade · {quest:5086} Toxic Horrors · {area:1767} Irontree Woods
-	["Back through the tunnel to {zone:1448} and south past {area:1998}: the {quest:5086} (53) roam the north-eastern tip of {area:1767}."] = "Durch den tunnel zurück zu {zone:1448} und südlich von {area:1998 vorbei: die {quest:5086} (53) herrschen am nordöstlichen Spitz von {area:1767}.",
+	["Back through the tunnel to {zone:1448} and south past {area:1998}: the {quest:5086} (53) roam the north-eastern tip of {area:1767}."] = "Zurück durch den Tunnel nach {zone:1448} und nach Süden an {area:1998} vorbei: Die {quest:5086} (53) streifen durch die nordöstliche Spitze von {area:1767}.",
 	-- {quest:5086} Toxic Horrors
 	["The {quest:5086}"] = "{quest:5086}",
 
@@ -413,9 +401,7 @@ Vorsicht: Die drei Bösewichte kämpfen als Gruppe. Töte die nahegelegenen Krea
 	-- {zone:1452} Winterspring
 	["{zone:1452}: kill these as you meet them"] = "{zone:1452}: Töte sie, wenn du ihnen begegnest",
 	-- {quest:5087} Winterfall Runners · {area:2246} Frostfire Hot Springs · {zone:1448} Felwood · {spell:5384} Feign Death
-	["The {quest:5087} (57) carry their crates along the road between {area:2246} and {zone:1448}'s tunnel.\nCareful: Turning in spawns three or four level 56-57 Winterfall ambushers that attack you; you can escape them while mounted, in stealth or with {spell:5384}, and they then gather by the lake so you can take the next quest.\nCareful: the {quest:5087} are 57, over you here: pull one at a time, away from the camp."] = "Die {quest:5087} (57) tragen ihre Kisten entlang der Straße zwischen {area:2246} und dem tunnel von {zone:1448}.
-Vorsicht: Beim Einliefern entstehen drei oder vier Winterfall-Helle-Fallen, die dich angreifen; du kannst sie reitend, im Untucht oder mit {spell:5384} entkommen, und sie sammeln sich dann am See, damit du die nächste Quest nimmst.
-Vorsicht: die {quest:5087} sind 57, eine Stufe oder zwei über dir hier: nimm eine nach der anderen, fern des Lagers.",
+	["The {quest:5087} (57) carry their crates along the road between {area:2246} and {zone:1448}'s tunnel.\nCareful: Turning in spawns three or four level 56-57 Winterfall ambushers that attack you; you can escape them while mounted, in stealth or with {spell:5384}, and they then gather by the lake so you can take the next quest.\nCareful: the {quest:5087} are 57, over you here: pull one at a time, away from the camp."] = "Die {quest:5087} (57) tragen ihre Kisten entlang der Straße zwischen {area:2246} und dem Tunnel von {zone:1448}.\nVorsicht: Bei der Abgabe erscheinen drei oder vier Winterfelle-Hinterhalter der Stufe 56-57, die dich angreifen; du kannst ihnen zu Pferde, in Tarnung oder mit {spell:5384} entkommen, und dann sammeln sie sich am See, damit du die nächste Quest annehmen kannst.\nVorsicht: Die {quest:5087} sind 57, hier über dir: zieh einen nach dem anderen weg vom Lager.",
 
 	-- Step 80: Everlook
 	-- {area:2255} Everlook
@@ -432,22 +418,22 @@ Vorsicht: die {quest:5087} sind 57, eine Stufe oder zwei über dir hier: nimm ei
 	["The relics are in the ruins just south of {quest:5250}"] = "Die Reliquien liegen in den Ruinen direkt südlich von {quest:5250}",
 
 	-- Step 82: The Ruins of Kel'Theril
-	-- {area:2253} Starfall Village · {npc:10304} Aurora Skycaller · {zone:1423} Eastern Plaguelands
-	["The ruins lie around the frozen lake south of {area:2253}. Pick up the four relic fragments lying in the ruins: {npc:10304} in the {zone:1423} takes them, on the next guide."] = "Die Ruinen liegen um den gefrorenen See südlich von {area:2253}. Erhebe die vier Reliquiendeschlag in den Ruinen: {npc:10304} in {zone:1423} nimmt sie, auf dem nächsten Guide.",
+	-- {npc:10304} Aurora Skycaller · {zone:1423} Eastern Plaguelands
+	["{npc:10304} in the {zone:1423} takes the four relic fragments, in the next guide."] = "",
 
 	-- Step 83: The road to Everlook: furs and horns
 	-- {area:2255} Everlook
 	["The road to {area:2255}: furs and horns"] = "Die Straße zu {area:2255}: Pelze und Hörner",
 	-- {area:2255} Everlook · {npc:9298} Donova Snowden
 	-- plural, as words: Thick Yeti Furs = {item:12366} Thick Yeti Fur · Uncracked Chillwind Horns = {item:12444} Uncracked Chillwind Horn · Rogue Ice Thistles = {npc:7457} Rogue Ice Thistle · Fledgling Chillwinds = {npc:7447} Fledgling Chillwind · Ice Thistle Yetis = {npc:7458} Ice Thistle Yeti · Chillwind Chimaeras = {npc:7448} Chillwind Chimaera
-	["Still short of Thick Yeti Furs or Uncracked Chillwind Horns? The Rogue Ice Thistles and the Fledgling Chillwinds (both 50-50) live along the road west of {area:2255}, toward {npc:9298}. The hills east of {area:2255} hold only the Ice Thistle Yetis (50-50), Matriarchs and Patriarchs, and the Chillwind Chimaeras (50-50) and Ravagers (50-50): don't hunt the furs and horns there."] = "Noch knapp an Dicke Yeti-Felle oder Ungeschlagene Kältewindhundenhörner? Die bösen Eiszapfen und die Welpen Kältewindhunde (beide 53–55) leben entlang der Straße westlich von {area:2255}, Richtung {npc:9298}. Die Hügel östlich von {area:2255} halten nur die Ice Thistle Yetis (55–56), Matriarchs und Patriarchs sowie die Kältewindchimaeras (55–57) und Ravager (57–59): jagde dort nicht nach Fell und Hornen.",
+	["Still short of Thick Yeti Furs or Uncracked Chillwind Horns? The Rogue Ice Thistles and the Fledgling Chillwinds (both 53-55) live along the road west of {area:2255}, toward {npc:9298}. The hills east of {area:2255} hold only the Ice Thistle Yetis (55-56), Matriarchs and Patriarchs, and the Chillwind Chimaeras (55-57) and Ravagers (57-59): don't hunt the furs and horns there."] = "Fehlen dir noch Dicke Yetifelle oder Unversehrte Chillwindhörner? Die Wilden Eisdistelyetis und die Eiswindjunge (beide 53-55) leben entlang der Straße westlich von {area:2255}, Richtung {npc:9298}. In den Hügeln östlich von {area:2255} gibt es nur die Eisdistelyetis (55-56), Matriarchinnen und Patriarchen, sowie die Eiswindschimären (55-57) und Ravagers (57-59): Jage dort nicht nach Fellen und Hörnern.",
 
 	-- Step 85: Pristine Yeti Horns
 	-- plural, as words: Pristine Yeti Horns = {item:12367} Pristine Yeti Horn
 	["Pristine Yeti Horns"] = "Makellose Yetihörner",
 	["Check the two outdoor Matriarchs (56) on the western slope of the yetis' hills. Leave the Patriarchs (57) and the cave alone. If you don't get both horns on this pass, skip the hunt and Umi's hand-in."] = "Schaue die zwei ausgebauten Matriarchs (56) auf dem westlichen Hang der Yetishügel an. Lass die Patriarchs (57) und das Loch in Ruhe. Falls du nicht beide Hörner auf diesem Pass erhältst, überspringe die Jäger und Umi's Einlieferung.",
 	-- plural, as words: Ice Thistle Matriarchs = {npc:7459} Ice Thistle Matriarch
-	["Loot the horns from Ice Thistle Matriarchs"] = "Erobere die Hörner von Ice Thistle Matriarchs",
+	["Loot the horns from Ice Thistle Matriarchs"] = "Erobere die Hörner von Eisdistelmatriarchinnen",
 
 	-- Step 86: Everlook
 	-- {area:2255} Everlook · {area:976} Gadgetzan
@@ -457,7 +443,6 @@ Vorsicht: die {quest:5087} sind 57, eine Stufe oder zwei über dir hier: nimm ei
 	-- {npc:10301} Jaron Stoneshaper
 	["{npc:10301}'s camp"] = "{npc:10301}s Lager",
 	-- {area:2255} Everlook · {npc:10301} Jaron Stoneshaper · {area:2245} Mazthoril
-	-- alt: ["Ride south-east down the valley to {npc:10301}'s damaged crate in the snow at {area:2245}, with his wrecked wagon just east of it."] = "Reite nach Südosten das Tal hinunter zu {npc:10301}s beschädigter Kiste im Schnee bei {area:2245}; sein zerstörter Wagen steht gleich östlich davon."
 	["Ride south-east from {area:2255} down the valley to {npc:10301}'s damaged crate in the snow at {area:2245}, with his wrecked wagon just east of it."] = "Reite südöstlich von {area:2255} die Talgegend zu {npc:10301}'s beschädigtem Kistenlager in der Schnee bei {area:2245}, mit seinem zerstörten Wegzeugs gerade östlich.",
 
 	-- Step 88: Sindrayl
@@ -487,6 +472,7 @@ Vorsicht: die {quest:5087} sind 57, eine Stufe oder zwei über dir hier: nimm ei
 	-- ["Into {zone:1423}"] = "Nach {zone:1423}",
 	-- ["Its jars are filled on the {zone:1451} guide's Un'Goro visit: keep it"] = "Die Gefäße werden beim Besuch in Un'Goro im {zone:1451}-Guide gefüllt: Behalten",
 	-- ["Keep it: Gregan in {zone:1444} brews the elixir later"] = "Behalten: Gregan in {zone:1444} braut das Elixier später",
+	-- ["Lead {npc:9999} north to {area:541}. When he faints, use {item:11804} on him to wake him."] = "Führ {npc:9999} nach Norden nach {area:541}. Wenn er ohnmächtig wird, benutze {item:11804} an ihm, um ihn zu wecken.",
 	-- ["Level 55 at {area:2246}"] = "Stufe 55 bei {area:2246}",
 	-- ["Level 55.05"] = "Stufe 55,05",
 	-- ["North-west out of the camp to {area:199}, west of Andorhal: {npc:11075} (53) guards the cauldron among the Jabbering Ghouls (54)."] = "Nach Nordwesten aus dem Lager zu {area:199}, westlich von Andorhal: {npc:11075} (53) bewacht den Kessel zwischen den Plappernden Ghulen (54).",
@@ -496,6 +482,7 @@ Vorsicht: die {quest:5087} sind 57, eine Stufe oder zwei über dir hier: nimm ei
 	-- ["Pick up the supplies around the wagon and take {npc:10301}'s amulet back from the owlbeasts nearby."] = "Sammle die Vorräte um den Wagen auf und hol dir {npc:10301}s Amulett von den Eulenbestien in der Nähe zurück.",
 	-- ["Pristine Yeti Horns"] = "Makellose Yetihörner",
 	-- ["Pureheart, Dumah, Valorfist and MacDonnell stand around the middle of the camp, by the flight master."] = "Reinherz, Dumah, Tapferfaust und MacDonnell stehen in der Mitte des Lagers, beim Flugmeister.",
+	-- ["Ride east to {area:537}, climb it and use {npc:10541} at the lava vents near the top."] = "Reite nach Osten zum {area:537}, klettere hinauf und benutze {npc:10541} an den Lavaschloten nahe dem Gipfel.",
 	-- ["Ride north to {area:2627}. {npc:12384} lives in the ruined hut, and his receipt book lies in the ruined inn nearby."] = "Reite nach Norden nach {area:2627}. {npc:12384} lebt in der zerstörten Hütte, sein Quittungsbuch liegt im zerstörten Gasthaus in der Nähe.",
 	-- ["Ride north up the valley, past {area:2255}, to {area:2253}."] = "Reite das Tal nach Norden hinauf, an {area:2255} vorbei, bis {area:2253}.",
 	-- ["Ride north-west back to the village."] = "Reite nach Nordwesten zurück ins Dorf.",
@@ -511,6 +498,7 @@ Vorsicht: die {quest:5087} sind 57, eine Stufe oder zwei über dir hier: nimm ei
 	-- ["The Winterfall furbolg village lies east of {area:2255}: Shaman (56-57), Den Watchers (55-56) and Ursa (57-58), all above you. Kill the Shaman first, they heal, and pull from the edge. {npc:10738} in the cave at the back is elite: stay out."] = "Das Furbolgdorf der Winterfelle liegt östlich von {area:2255}: Schamanen (56-57), Höhlenbehüter (55-56) und Ursas (57-58), alle über deiner Stufe. Töte zuerst die Schamanen, sie heilen, und lock vom Rand aus. {npc:10738} in der Höhle hinten ist Elite: Bleib draußen.",
 	-- ["The next guide starts here and flies to {area:3197}."] = "Der nächste Guide beginnt hier und fliegt nach {area:3197}.",
 	-- ["The ruins lie around the frozen lake south of {area:2253}. Pick up the four relic fragments lying in the ruins and the Moontouched Feathers on the ground where the wildkin roam."] = "Die Ruinen liegen um den gefrorenen See südlich von {area:2253}. Sammle die vier Reliktfragmente in den Ruinen und die Mondbestrahlten Federn am Boden, wo die Wildekin umherstreifen.",
+	-- ["The ruins lie around the frozen lake south of {area:2253}. Pick up the four relic fragments lying in the ruins: {npc:10304} in the {zone:1423} takes them, on the next guide."] = "Die Ruinen liegen um den gefrorenen See südlich von {area:2253}. Erhebe die vier Reliquiendeschlag in den Ruinen: {npc:10304} in {zone:1423} nimmt sie, auf dem nächsten Guide.",
 	-- ["The three pieces of the doll lie in the ruined houses of {area:2262}; picking one up can call out ghosts. Combine them into the doll."] = "Die drei Teile der Puppe liegen in den zerstörten Häusern von {area:2262}; beim Aufheben können Geister erscheinen. Füge sie zur Puppe zusammen.",
 	-- ["The western Winterfall camp sits in the hills between {npc:11556} and {npc:9298}. Any furbolg here can drop an {item:12771} (about one in ten) and, rarely, a {quest:8471}: right-click whichever drops. Keep the {quest:6031} the furbolgs drop for Meilosh."] = "Das westliche Lager der Winterfelle liegt in den Hügeln zwischen {npc:11556} und {npc:9298}. Jeder Furbolg hier kann {item:12771} (etwa einer von zehn) und selten {quest:8471} fallen lassen: Rechtsklicke, was immer fällt. Behalte {quest:6031}, das die Furbolgs fallen lassen, für Meilosh.",
 	-- ["The western Winterfall camp sits in the hills between {npc:11556} and {npc:9298}. Any furbolg here can drop an {item:12771} (about one in ten: it comes within the kills these quests need) and a {quest:8471} (about one in thirty: it comes within the top-ups): right-click whichever drops. Keep the {item:14047} the furbolgs drop for Meilosh.\nThe rest of {zone:1452}'s work is level 55-58: stay on this camp until level 54, so your first kills also count for {npc:9298} and {npc:11556}."] = "Das westliche Lager der Winterquell liegt in den Hügeln zwischen {npc:11556} und {npc:9298}. Jeder Furbolg hier kann einen {item:12771} fallen lassen (etwa bei jedem zehnten: Er kommt innerhalb der Kills, die diese Quests brauchen) und ein {quest:8471} (etwa bei jedem dreißigsten: Es kommt innerhalb der Grind-Runden): Klicke mit Rechtsklick an, was auch immer fällt. Behalte die {item:14047}, die die Furbolgs fallen lassen, für Meilosh.\nDie übrige Arbeit in {zone:1452} ist Stufe 55-58: Bleib bis Stufe 54 in diesem Lager, damit deine ersten Kills auch für {npc:9298} und {npc:11556} zählen.",
@@ -528,6 +516,7 @@ Vorsicht: die {quest:5087} sind 57, eine Stufe oder zwei über dir hier: nimm ei
 	-- ["grind on {npc:7442}"] = "Grinde an {npc:7442}",
 	-- ["grind on {npc:7460} at the {area:2247}, {zone:1452}"] = "grinde {npc:7460} bei {area:2247}, {zone:1452}",
 	-- ["{area:150} flight master"] = "Flugmeister von {area:150}",
+	-- ["{area:1770} is the cave at the back of {area:1763}, west of the road. Use the {item:12906} on the four braziers inside.\nCareful: Shadow Council mobs of level 53-55 fill the cave and often come in large linked groups, many with stuns: pull at the edge of each group and fight one pack at a time.\nThe Jaedenar Darkweavers, Warlocks and Enforcers in here drop a {item:13140}, about one kill in thirty: keep killing them until it drops. It opens the cell of {npc:11018}, the night elf held in the cave."] = "{area:1770} ist die Höhle am hinteren Ende von {area:1763}, westlich der Straße. Benutze {item:12906} an den vier Wachkohlenbecken drinnen.\nVorsicht: Mobs des Shadow Council der Stufen 53-55 füllen die Höhle und kommen oft in großen verbundenen Gruppen, viele mit Betäubungen: Ziehe am Rand jeder Gruppe und bekämpfe eine Gruppe nach der anderen.\nDie Dunkelwirker von Jaedenar, Warlocks und Enforcers hier lassen {item:13140} fallen, etwa eine von dreißig Tötungen: Töte sie weiter, bis es fällt. Es öffnet die Zelle von {npc:11018}, der Nachtelfe, die in der Höhle festgehalten wird.",
 	-- ["{area:199} cauldron"] = "Kessel im {area:199}",
 	-- ["{area:2247}: kill these as you meet them"] = "{area:2247}: Töte sie, wenn du ihnen begegnest",
 	-- ["{area:2255} flight master"] = "Flugmeister in {area:2255}",
@@ -559,7 +548,9 @@ Vorsicht: die {quest:5087} sind 57, eine Stufe oder zwei über dir hier: nimm ei
 	-- ["{npc:11629}: keep it for {area:2262}; inside"] = "{npc:11629}: Behalte es für {area:2262}; drinnen",
 	-- ["{npc:11754} walks around {area:2255}: look inside the circle on the map"] = "{npc:11754} läuft um {area:2255} umher: Schau in den Kreis auf der Karte",
 	-- ["{npc:12250} is elite: grouping up is advised. He waits at the bottom of the {area:2261}, the crypt in the south-west of the zone."] = "{npc:12250} ist Elite: Eine Gruppe wird empfohlen. Er wartet ganz unten im {area:2261}, der Krypta im Südwesten des Gebiets.",
+	-- ["{npc:9116}'s next task, {npc:222647}, ends with {npc:3848} at {area:2358}, south of the route once {zone:1448} is done: skip it."] = "{npc:9116}'s nächste Aufgabe, {npc:222647}, endet mit {npc:3848} in {area:2358}, südlich der Route, sobald {zone:1448} erledigt ist: überspringe es.",
 	-- ["{npc:9616} works in the {object:32356}: hand him {zone:1448}'s ooze jars now, on your way through."] = "{npc:9616} arbeitet in {object:32356}: Gib ihm jetzt auf dem Weg die Schlammgefäße aus {zone:1448}.",
+	-- ["{npc:9684}'s lair lies in the jungle north of {npc:9619}, below the eastern cliffs: use {item:11568} there.\nCareful: {npc:9684} is level 56, a level or two over you here: start at full health, and clear the raptors around the lair first."] = "{npc:9684}s Höhle liegt im Dschungel nördlich von {npc:9619}, unter den östlichen Klippen: Benutze {item:11568} dort.\nVorsicht: {npc:9684} ist Stufe 56, hier eine oder zwei Stufen über dir: Beginne mit voller Gesundheit und beseitige zuerst die Raptoren um die Höhle.",
 	-- ["{object:175894}, inside"] = "{object:175894}, drinnen",
 	-- ["{quest:5152}, in the {area:28}: keep it"] = "{quest:5152}, in {area:28}: behalten",
 	-- ["{quest:5152}, in the {zone:1422}: keep it"] = "{quest:5152}, in {zone:1422}: behalten",

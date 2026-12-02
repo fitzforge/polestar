@@ -580,9 +580,9 @@ end
 function Compat.ObjectiveLabel(text)
 	if type(text) ~= "string" then return "" end
 	local s = text:gsub("|4[^|;]*;", ""):gsub("\194\160", " ")
-	s = s:gsub("^%s*%d+%s*/%s*%d+%s+", ""):gsub("%s*:%s*%d+%s*/%s*%d+%s*$", "")
+	s = s:gsub("^%s*%d+%s*/%s*%d+%s+", ""):gsub("[%s:]+%d+%s*/%s*%d+%s*$", "")
 	s = s:gsub("^%s+", ""):gsub("%s+$", "")
-	if s == "slain" then return "" end
+	if s == "slain" or s:match("^%d+%s*/%s*%d+$") then return "" end
 	return (s:gsub("%s+slain$", ""))
 end
 
@@ -595,13 +595,31 @@ function Compat.GetQuestTitle(questID)
 end
 
 -- The quests in the log, in log order (headers and hidden entries left out).
-function Compat.GetLogQuests()
+-- An optional set of quest IDs lets a reader interested in one quest use its
+-- index without asking the client for every entry.
+function Compat.GetLogQuests(only)
 	local out, QL = {}, C_QuestLog
 	if not (QL and QL.GetNumQuestLogEntries and QL.GetInfo) then return out end
+	if only then
+		local quest = next(only)
+		if not quest then return out end
+		if QL.GetLogIndexForQuestID and not next(only, quest) then
+			local i = readable(QL.GetLogIndexForQuestID(quest))
+			if type(i) == "number" and i > 0 then
+				local info = QL.GetInfo(i)
+				if info and readable(info.questID) == quest then
+					if not info.isHeader and not info.isHidden then out[1] = quest end
+					return out
+				end
+			elseif QL.IsOnQuest and not Compat.IsOnQuest(quest) then
+				return out
+			end
+		end
+	end
 	for i = 1, QL.GetNumQuestLogEntries() or 0 do
 		local info = QL.GetInfo(i)
 		local q = info and not info.isHeader and not info.isHidden and Compat.Readable(info.questID)
-		if type(q) == "number" and q > 0 then out[#out + 1] = q end
+		if type(q) == "number" and q > 0 and (not only or only[q]) then out[#out + 1] = q end
 	end
 	return out
 end
@@ -946,12 +964,22 @@ function Compat.ItemIcon(itemID)
 	return nil
 end
 
--- A spell's icon from its id, or nil.
+-- A spell's icon from its id (or, for a spell the player knows, its name: a profession's), or nil.
 function Compat.SpellIcon(spellID)
-	local fn = type(spellID) == "number" and ((C_Spell and C_Spell.GetSpellTexture) or GetSpellTexture)
+	local fn = (type(spellID) == "number" or (type(spellID) == "string" and spellID ~= "")) and ((C_Spell and C_Spell.GetSpellTexture) or GetSpellTexture)
 	if not fn then return nil end
 	local ok, icon = pcall(fn, spellID)
 	if ok and icon and not isSecret(icon) then return icon end
+	return nil
+end
+
+-- A spell's name in the client's language from its id, or nil when the client does not know it.
+function Compat.SpellName(spellID)
+	if type(spellID) ~= "number" then return nil end
+	local fn = (C_Spell and C_Spell.GetSpellName) or (GetSpellInfo and function(id) return (GetSpellInfo(id)) end)
+	if not fn then return nil end
+	local ok, name = pcall(fn, spellID)
+	if ok and type(name) == "string" and name ~= "" and not isSecret(name) then return name end
 	return nil
 end
 
@@ -973,6 +1001,16 @@ function Compat.ItemKind(itemID)
 	local ok, id, _, _, _, _, classID, subclassID = pcall(fn, itemID)
 	if not (ok and id) then return nil end
 	return classID, subclassID
+end
+
+-- An item's level (C_Item.GetItemInfo's itemLevel) from its id or link, or
+-- nil while the item is not cached.
+function Compat.ItemLevel(item)
+	local fn = (type(item) == "number" or type(item) == "string") and ((C_Item and C_Item.GetItemInfo) or GetItemInfo)
+	if not fn then return nil end
+	local ok, name, _, _, level = pcall(fn, item)
+	if not (ok and name and type(level) == "number" and not isSecret(level)) then return nil end
+	return level
 end
 
 -- How an item binds (C_Item.GetItemInfo's bindType: 0 not at all, 1 when
@@ -1175,6 +1213,16 @@ function Compat.GetContinentMap(uiMapID)
 	return result or nil
 end
 
+-- Whether a map is a continent or wider (Enum.UIMapType Continent = 2, World = 1, Cosmic = 0): the views where
+-- dense layers (rare and treasure pins, spawn markers) stay off. False for a zone or narrower, and when the client
+-- does not say.
+local ZONE_MAP_TYPE = 3
+function Compat.IsWideMap(uiMapID)
+	local info = uiMapID and C_Map and C_Map.GetMapInfo and C_Map.GetMapInfo(uiMapID)
+	local mapType = info and info.mapType
+	return type(mapType) == "number" and mapType < ZONE_MAP_TYPE
+end
+
 -- A unit's position on its best map (map, x and y in 0-100); nil where the
 -- client does not say or keeps the map or the position secret (#2533: the
 -- percent was worked out on a secret value, which the client blocks and logs
@@ -1302,7 +1350,7 @@ local SKILL_LINES = {
 	alchemy = 171, blacksmithing = 164, enchanting = 333, engineering = 202,
 	herbalism = 182, leatherworking = 165, mining = 186, skinning = 393,
 	tailoring = 197, cooking = 185, fishing = 356, ["first aid"] = 129,
-	riding = 762,
+	riding = 762, lockpicking = 633,
 }
 Compat.SKILL_LINES = SKILL_LINES
 
@@ -1357,6 +1405,15 @@ function Compat.IsItemEquipped(itemID)
 	local ok, worn = pcall(fn, itemID)
 	if not ok then return nil end
 	return worn and true or false
+end
+
+-- Whether the main hand wears a temporary enchant (a fishing lure on the pole, a poison, a sharpening stone):
+-- GetWeaponEnchantInfo's first return; nil when the client cannot say.
+function Compat.MainHandEnchanted()
+	if not GetWeaponEnchantInfo then return nil end
+	local ok, has = pcall(GetWeaponEnchantInfo)
+	if not ok then return nil end
+	return has and true or false
 end
 
 local function learnedRank(info)

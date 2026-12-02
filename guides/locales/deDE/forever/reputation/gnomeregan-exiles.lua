@@ -13,7 +13,7 @@ return {
 	-- {faction:54} Gnomeregan Exiles
 	["Exalted with {faction:54}: in Classic, other races may buy the mechanostriders"] = "Ehrfürchtig bei {faction:54}: In Classic dürfen andere Rassen die Mechanostrider kaufen",
 	-- {area:133} Gnomeregan · {npc:9616} Laris Geardawdle · {quest:4262} Overmaster Pyron
-	["400 {area:133} reputation from {npc:9616}'s ooze jars and {quest:4262} (level 52)"] = "400 Ruf bei {area:133} aus den Schleimgläsern von {npc:9616} und {quest:4262} (Stufe 52)",
+	["400 {area:133} reputation from {npc:9616}'s ooze jars and {quest:4262} (level 52-54)"] = "400 Ruf bei {area:133} aus den Schleimgläsern von {npc:9616} und {quest:4262} (Stufe 52-54)",
 	-- {area:133} Gnomeregan · {zone:1426} Dun Morogh · {zone:1455} Ironforge
 	["About 3,000 {area:133} reputation from low-level quests in {zone:1426}, paid to {zone:1455} too"] = "Etwa 3.000 Ruf bei {area:133} aus Quests niedriger Stufe in {zone:1426}, auch an {zone:1455} gezahlt",
 
@@ -21,7 +21,7 @@ return {
 	-- {npc:14724} Bubulo Acerbus
 	["{npc:14724}, the cloth quartermaster"] = "{npc:14724}, der Stoff-Rüstmeister",
 	-- {npc:14724} Bubulo Acerbus · {faction:54} Gnomeregan Exiles · {object:171524} Tinker Town · {zone:1455} Ironforge · {item:14047} Runecloth · {quest:7812} Additional Runecloth · {zone:1426} Dun Morogh · {npc:4077} Gaxim Rustfizzle · {npc:9616} Laris Geardawdle · {quest:4262} Overmaster Pyron · {area:132} Coldridge Valley · {area:131} Kharanos · {area:133} Gnomeregan · {zone:1453} Stormwind · {zone:1457} Darnassus
-	["{npc:14724} takes cloth for the {faction:54}; he stands in {object:171524} in {zone:1455}, by the tram. Each first donation of 60 Wool, Silk, Mageweave and {item:14047} pays 150 reputation once; after the {item:14047} one, {quest:7812} pays 50 for every 20 {item:14047}, as often as you like. The Auction House in the Commons is the quickest source of cloth. In Classic, quests pay full reputation while they are at most 5 levels below you, so do {zone:1426} (levels 1-12) and {npc:4077}'s quests in Stonetalon (60) while you level. After the donations come {npc:9616}'s ooze quests and {quest:4262} (400), then the optional {zone:1426} hubs, best rate first: {area:132} (about 38 a minute at full value), {area:131} (26), the quarry (17). Every {area:133} gain also gives a quarter as much to {zone:1453}, {zone:1455} and {zone:1457}, except quests in the level 1-10 start areas. Legacy Diplomat adds up to 10% to every gain."] = "{npc:14724} nimmt Stoff für die {faction:54} an; er steht in {object:171524} in {zone:1455}, bei der Tram. Jede erste Spende von 60 Wollstoff, Seide, Magiestoff und {item:14047} bringt einmalig 150 Ruf; nach der {item:14047}-Spende zahlt {quest:7812} 50 für je 20 {item:14047}, beliebig oft. Das Auktionshaus in den Commons ist die schnellste Quelle für Stoff. In Classic zahlen Quests vollen Ruf, solange sie höchstens 5 Stufen unter dir liegen, mache also {zone:1426} (Stufe 1-12) und die Quests von {npc:4077} im Steinkrallengebirge (60), während du levelst. Nach den Spenden kommen die Schleim-Quests von {npc:9616} und {quest:4262} (400), dann die optionalen Hubs von {zone:1426}, beste Rate zuerst: {area:132} (etwa 38 pro Minute bei vollem Wert), {area:131} (26), der Steinbruch (17). Jeder Ruf-Gewinn bei {area:133} gibt außerdem ein Viertel davon an {zone:1453}, {zone:1455} und {zone:1457}, außer bei Quests in den Startgebieten der Stufen 1-10. Das Vermächtnis „Diplomat“ fügt jedem Gewinn bis zu 10% hinzu.",
+	["{npc:14724} takes cloth for the {faction:54}; he stands in {object:171524} in {zone:1455}, by the tram. Each first donation of 60 Wool, Silk, Mageweave and {item:14047} pays 150 reputation once; after the {item:14047} one, {quest:7812} pays 50 for every 20 {item:14047}, as often as you like. The Auction House in the Commons is the quickest source of cloth. In Classic, quests pay full reputation while they are at most 5 levels below you, so do {zone:1426} (levels 1-12) and {npc:4077}'s quests in Stonetalon (20-25) while you level. After the donations come {npc:9616}'s ooze quests and {quest:4262} (400), then the optional {zone:1426} hubs, best rate first: {area:132} (about 38 a minute at full value), {area:131} (26), the quarry (17). Every {area:133} gain also gives a quarter as much to {zone:1453}, {zone:1455} and {zone:1457}, except quests in the level 1-10 start areas. Legacy Diplomat adds up to 10% to every gain."] = "{npc:14724} nimmt Stoff für die {faction:54} an; er steht in {object:171524} in {zone:1455}, bei der Tram. Jede erste Spende von 60 Wollstoff, Seide, Magiestoff und {item:14047} bringt einmalig 150 Ruf; nach der {item:14047}-Spende zahlt {quest:7812} 50 für je 20 {item:14047}, beliebig oft. Das Auktionshaus in den Commons ist die schnellste Quelle für Stoff. In Classic zahlen Quests vollen Ruf, solange sie höchstens 5 Stufen unter dir liegen, mache also {zone:1426} (Stufe 1-12) und die Quests von {npc:4077} im Steinkrallengebirge (20-25), während du levelst. Nach den Spenden kommen die Schleim-Quests von {npc:9616} und {quest:4262} (400), dann die optionalen Hubs von {zone:1426}, beste Rate zuerst: {area:132} (etwa 38 pro Minute bei vollem Wert), {area:131} (26), der Steinbruch (17). Jeder Ruf-Gewinn bei {area:133} gibt außerdem ein Viertel davon an {zone:1453}, {zone:1455} und {zone:1457}, außer bei Quests in den Startgebieten der Stufen 1-10. Das Vermächtnis „Diplomat“ fügt jedem Gewinn bis zu 10% hinzu.",
 	-- {item:2592} Wool Cloth · {zone:1432} Loch Modan · {zone:1437} Wetlands
 	["{item:2592}: troggs, gnolls and kobolds in {zone:1432} and the {zone:1437}"] = "{item:2592}: Troggs, Gnolle und Kobolde in {zone:1432} und der {zone:1437}",
 
@@ -93,7 +93,7 @@ return {
 	-- {npc:1388} Vagash
 	["The quarry: troggs, spies and {npc:1388}"] = "Der Steinbruch: Troggs, Spione und {npc:1388}",
 	-- {area:134} Gol'Bolar Quarry · {npc:1388} Vagash · {area:803} Amberstill Ranch
-	["The Dark Iron Spies lurk around Farsen's camp; the troggs dig in the {area:134}; {npc:1388}, a big snow leopard, prowls the hills above {area:803}."] = "Die Dark Iron Spies lauern um Farsens Lager; die Troggs graben im {area:134}; {npc:1388}, ein großer Schneeleopard, streift durch die Hügel oberhalb von {area:803}.",
+	["The Dark Iron Spies lurk around Farsen's camp; the troggs dig in the {area:134}; {npc:1388}, a big snow leopard, prowls the hills above {area:803}."] = "Die Spione der Dunkeleisenzwerge lauern um Farsens Lager; die Troggs graben im {area:134}; {npc:1388}, ein großer Schneeleopard, streift durch die Hügel oberhalb von {area:803}.",
 
 	-- Step 15: The Reports
 	-- {npc:1274} Senator Barin Redstone
@@ -118,10 +118,10 @@ return {
 	-- Step 20: Felwood: Cursed and Tainted Oozes
 	-- {zone:1448} Felwood
 	-- plural, as words: Tainted Oozes = {npc:7092} Tainted Ooze
-	["{zone:1448}: Cursed and Tainted Oozes"] = "{zone:1448}: Cursed und Tainted Oozes",
+	["{zone:1448}: Cursed and Tainted Oozes"] = "{zone:1448}: Verfluchte und besudelte Brühschlammer",
 	-- {area:1763} Jaedenar · {area:1765} Bloodvenom Falls
 	-- plural, as words: Tainted Oozes = {npc:7092} Tainted Ooze
-	["The Cursed and Tainted Oozes slide about the streams and fel pools around {area:1763} and {area:1765}: kill one and use an empty jar on its remains."] = "Die Cursed und Tainted Oozes gleiten durch die Bäche und Teufelspfützen um {area:1763} und {area:1765}: Töte eines und benutze ein leeres Glas an seinen Überresten.",
+	["Cursed and Tainted Oozes are found around the streams and fel pools near {area:1763} and {area:1765}."] = "",
 
 	-- Step 21: Tinker Town: the second jars
 	-- {object:171524} Tinker Town
@@ -130,10 +130,10 @@ return {
 	-- Step 22: Un'Goro Crater: Primal Oozes
 	-- {zone:1449} Un'Goro Crater
 	-- plural, as words: Primal Oozes = {npc:6557} Primal Ooze
-	["{zone:1449}: Primal Oozes"] = "{zone:1449}: Primal Oozes",
+	["{zone:1449}: Primal Oozes"] = "{zone:1449}: Urzeitbrühschlammer",
 	-- {area:537} Fire Plume Ridge
 	-- plural, as words: Primal Oozes = {npc:6557} Primal Ooze · Glutinous Oozes = {npc:6559} Glutinous Ooze
-	["The Primal Oozes live in the pools around {area:537} in the middle of the crater; the Muculent and Glutinous Oozes fill the jars too. Kill one and use a jar on its remains."] = "Die Primal Oozes leben in den Teichen um {area:537} in der Mitte des Kraters; auch die Muculent und Glutinous Oozes füllen die Gläser. Töte eines und benutze ein Glas an seinen Überresten.",
+	["Primal Oozes live in the pools around {area:537} in the middle of the crater. Muculent and Glutinous Oozes also fill the jars."] = "",
 
 	-- Step 23: Tinker Town: hand in
 	-- {object:171524} Tinker Town
@@ -176,6 +176,8 @@ return {
 	-- ["Keep handing in {quest:7812}, 20 {item:14047} at a time. {item:14047}: Dark Adepts and Shadowmages (level 58-60) in {zone:1423}, or the Auction House."] = "Gib weiter {quest:7812} ab, je 20 {item:14047}. {item:14047}: Dunkle Adepten und Schattenmagier (Stufe 58-60) in den {zone:1423} oder das Auktionshaus.",
 	-- ["Riverpaw Bandits and Taskmasters (level 16-18) drop it here. The Auction House works too."] = "Bandits und Zuchtmeister der Flusspfoten (Stufe 16-18) lassen ihn hier fallen. Das Auktionshaus geht auch.",
 	-- ["Syndicate Mercenaries at Stromgarde (level 31-32) drop it here. The Auction House works too."] = "Söldner des Syndikats bei Burg Stromgarde (Stufe 31-32) lassen ihn hier fallen. Das Auktionshaus geht auch.",
+	-- ["The Cursed and Tainted Oozes slide about the streams and fel pools around {area:1763} and {area:1765}: kill one and use an empty jar on its remains."] = "Die verfluchten und besudelten Brühschlammer gleiten durch die Bäche und Teufelspfützen um {area:1763} und {area:1765}: Töte eines und benutze ein leeres Glas an seinen Überresten.",
+	-- ["The Primal Oozes live in the pools around {area:537} in the middle of the crater; the Muculent and Glutinous Oozes fill the jars too. Kill one and use a jar on its remains."] = "Die Urzeitbrühschlammer leben in den Teichen um {area:537} in der Mitte des Kraters; auch die dickflüssigen und klebrigen Brühschlammer füllen die Gläser. Töte eines und benutze ein Glas an seinen Überresten.",
 	-- ["{npc:14724} takes cloth for {faction:54} in {object:171524}, {zone:1455}. The first donations of Wool, Silk, Mageweave and {item:14047} (60 cloth each) are done once and give the most reputation per cloth; after them, {quest:7812} repeats until Exalted. Exalted with another race's city lets you buy that race's mounts. Forever's Legacy Diplomat perk increases reputation gains."] = "{npc:14724} nimmt in {object:171524}, {zone:1455}, Stoff für {faction:54} an. Die ersten Spenden von Wollstoff, Seidenstoff, Magiestoff und {item:14047} (je 60 Stoff) gibt es nur einmal, und sie bringen den meisten Ruf pro Stoff; danach ist {quest:7812} bis Ehrfürchtig wiederholbar. Ehrfürchtig bei der Stadt eines anderen Volkes erlaubt dir, dessen Reittiere zu kaufen. Forevers Vermächtnis-Vorteil „Diplomat“ erhöht den Rufgewinn.",
 	-- ["{npc:14724}: {item:14047} delivered"] = "{npc:14724}: {item:14047} abgeliefert",
 	-- ["{quest:7812} takes 20 {item:14047} per turn-in and repeats as often as you like. Bring {item:14047} in multiples of 20 and hand them all in at once, one turn-in after another. {item:14047}: Dark Adepts and Shadowmages (level 58-60) in {zone:1423}, or the Auction House."] = "{quest:7812} nimmt 20 {item:14047} pro Abgabe und ist beliebig oft wiederholbar. Bring {item:14047} in Vielfachen von 20 mit und gib alles auf einmal ab, eine Abgabe nach der anderen. {item:14047}: Dunkle Adepten und Schattenmagier (Stufe 58-60) in den {zone:1423} oder das Auktionshaus.",

@@ -57,7 +57,7 @@ pub enum Folders {
 	One(&'static str),
 	/// `Polestar` and the `Polestar_*` folders whose .toc says `## Author: Polestar` (and 0.4.2's walking-map
 	/// region folders, which had no author line), except the Recorder (its own product): the main addon, guides,
-	/// maps and languages.
+	/// maps and languages. `Polestar` itself must also be the real thing (`polestar_main`).
 	Polestar,
 }
 
@@ -237,10 +237,64 @@ pub(crate) fn toc_file(folder: &Path) -> Option<PathBuf> {
 	tocs.into_iter().next()
 }
 
-/// Is `name` one of Polestar's own addon folders (by name and its .toc's author, or a walking-map region folder)?
+/// The folders Polestar 0.4.3 folded into `Polestar`, `Polestar_Guides_Alliance`, `Polestar_Guides_Horde` and
+/// `Polestar_Skins` (docs/client/sweep-0.4.3.md; the same list as FOLDED_ADDONS in
+/// rust/crates/forge-release/src/addons.rs). Polestar's by name, whatever their .toc says: the 0.4.3 previews'
+/// Atlas folders name the skin's author, and every one of them must go on an update.
+const FOLDED: [&str; 24] = [
+	"Polestar_Looks",
+	"Polestar_SkinAPI",
+	"Polestar_TabStyles",
+	"Polestar_Experimental",
+	"Polestar_Layout_Atlas",
+	"Polestar_Skin_Vellum",
+	"Polestar_Skin_Lumen",
+	"Polestar_Skin_Beacon",
+	"Polestar_Skin_Aurora",
+	"Polestar_Skin_Hairline",
+	"Polestar_Skin_Umbra",
+	"Polestar_Skin_Waymark",
+	"Polestar_Skin_Lanterns",
+	"Polestar_Skin_Sheen",
+	"Polestar_Skin_Atlas",
+	"Polestar_Guides_Human",
+	"Polestar_Guides_Orc",
+	"Polestar_Guides_Dwarf",
+	"Polestar_Guides_NightElf",
+	"Polestar_Guides_Scourge",
+	"Polestar_Guides_Tauren",
+	"Polestar_Guides_Gnome",
+	"Polestar_Guides_Troll",
+	"Polestar_Guides_Skyborne",
+];
+
+/// Is `name` one of Polestar's own addon folders (a folded one, or by name and its .toc's author, or a
+/// walking-map region folder)? Other `Polestar_Skin_*` and `Polestar_Layout_*` folders are skins and layouts
+/// (the Skin API's names, docs/skins/publishing.md), the example included, never Polestar's whatever their
+/// .toc says or how the name is cased (Windows and macOS find `Polestar_skin_Joes` all the same).
 fn polestar_folder(addons: &Path, name: &str) -> bool {
-	(name == "Polestar" || (name.starts_with("Polestar_") && name != "Polestar_Recorder"))
-		&& (toc_field(&addons.join(name), "Author").is_some_and(|a| a == "Polestar" || a.starts_with("Polestar;")) || nav_region_folder(addons, name))
+	if FOLDED.contains(&name) {
+		return true;
+	}
+	if name == "Polestar" {
+		return polestar_main(&addons.join(name));
+	}
+	let lower = name.to_ascii_lowercase();
+	if lower.starts_with("polestar_skin_") || lower.starts_with("polestar_layout_") {
+		return false;
+	}
+	name.starts_with("Polestar_") && name != "Polestar_Recorder" && (polestar_author(&addons.join(name)) || nav_region_folder(addons, name))
+}
+
+fn polestar_author(folder: &Path) -> bool {
+	toc_field(folder, "Author").is_some_and(|a| a == "Polestar" || a.starts_with("Polestar;"))
+}
+
+/// Is `folder` Polestar's main addon? Its .toc says `## Author: Polestar` and it has `Core/Init.lua`, as every
+/// release since 0.1.0 and a git checkout's `addon/Polestar` do. A folder that only has the name (another
+/// addon's stand-in that claims Polestar's saved-data names, say) is not Polestar, whatever its `## Version:`.
+fn polestar_main(folder: &Path) -> bool {
+	polestar_author(folder) && folder.join("Core").join("Init.lua").is_file()
 }
 
 /// Polestar 0.4.2's walking-map region folders, `Polestar_Nav_R<map>_<row>_<col>` with a .toc titled
@@ -273,7 +327,18 @@ pub fn installed_folders(addons: &Path, product: &Product) -> Vec<String> {
 	}
 }
 
+/// Is there a folder of the product's main name in `addons` that is not the product? Only Polestar can
+/// tell (`polestar_main`): a folder named Polestar that isn't Polestar. Its version is not Polestar's, an
+/// install moves it into a kept backup instead of replacing it, and nothing else touches it.
+pub fn foreign(addons: &Path, product: &Product) -> bool {
+	product.folders == Folders::Polestar && addons.join(product.main).is_dir() && !polestar_main(&addons.join(product.main))
+}
+
+/// The version in the main folder's .toc; none when the product isn't there or the folder is [`foreign`].
 pub fn installed_version(addons: &Path, product: &Product) -> Option<String> {
+	if foreign(addons, product) {
+		return None;
+	}
 	toc_version(&addons.join(product.main))
 }
 
@@ -351,29 +416,46 @@ async fn verify(http: &reqwest::Client, release: &Release, bytes: &[u8]) -> Resu
 	}
 }
 
-/// Downloads, checks and installs a product's release, telling `report` how far it has got;
-/// returns the folders installed.
-pub async fn install(http: &reqwest::Client, product: &'static Product, release: &Release, addons: &Path, report: &(dyn Fn(Progress) + Sync)) -> Result<Vec<String>, String> {
+/// Downloads, checks and installs a product's release, telling `report` how far it has got; returns the
+/// folders installed and the kept backup a [`foreign`] folder of the product's name was moved into, if any.
+pub async fn install(http: &reqwest::Client, product: &'static Product, release: &Release, addons: &Path, report: &(dyn Fn(Progress) + Sync)) -> Result<(Vec<String>, Option<PathBuf>), String> {
 	let bytes = download(http, &release.asset, &|done, total| report(Progress { phase: "download", done, total })).await?;
 	report(Progress::step("verify"));
 	verify(http, release, &bytes).await?;
 	report(Progress::step("install"));
 	let addons = addons.to_owned();
-	tauri::async_runtime::spawn_blocking(move || {
-		fs::create_dir_all(&addons).map_err(|e| format!("Could not create {}: {e}", addons.display()))?;
-		let staging = fresh_dir(&addons, STAGING).map_err(|e| format!("Could not prepare the install: {e}"))?;
-		let result = unpack(&bytes, &staging).and_then(|folders| {
-			check(&staging, product, &folders)?;
-			// Polestar's update also clears its folders the new release no longer has.
-			let obsolete: Vec<String> = installed_folders(&addons, product).into_iter().filter(|f| !folders.contains(f)).collect();
-			swap(&addons, &staging, &folders, &obsolete)?;
-			Ok(folders)
-		});
-		let _ = fs::remove_dir_all(&staging);
-		result
-	})
-	.await
-	.map_err(|e| e.to_string())?
+	tauri::async_runtime::spawn_blocking(move || install_zip(&bytes, product, &addons)).await.map_err(|e| e.to_string())?
+}
+
+/// Unpacks a checked zip and swaps the product's folders in. A [`foreign`] folder of the product's name is
+/// first moved into a backup of its own, which is kept (it is not the client's to delete) and put back if
+/// the swap fails.
+fn install_zip(bytes: &[u8], product: &Product, addons: &Path) -> Result<(Vec<String>, Option<PathBuf>), String> {
+	fs::create_dir_all(addons).map_err(|e| format!("Could not create {}: {e}", addons.display()))?;
+	let staging = fresh_dir(addons, STAGING).map_err(|e| format!("Could not prepare the install: {e}"))?;
+	let result = unpack(bytes, &staging).and_then(|folders| {
+		check(&staging, product, &folders)?;
+		let set_aside = if foreign(addons, product) {
+			Some(set_aside(addons, product.main).map_err(|e| format!("Could not move the folder named {} that isn't {} to a backup ({e}); nothing was changed.", product.main, product.name))?)
+		} else {
+			None
+		};
+		// Polestar's update also clears its folders the new release no longer has.
+		let obsolete: Vec<String> = installed_folders(addons, product).into_iter().filter(|f| !folders.contains(f)).collect();
+		if let Err(e) = swap(addons, &staging, &folders, &obsolete) {
+			return Err(match &set_aside {
+				Some(kept) if fs::rename(kept.join(product.main), addons.join(product.main)).is_ok() => {
+					let _ = fs::remove_dir(kept);
+					e
+				}
+				Some(kept) => format!("{e} The folder named {} that was there is in {}.", product.main, kept.display()),
+				None => e,
+			});
+		}
+		Ok((folders, set_aside))
+	});
+	let _ = fs::remove_dir_all(&staging);
+	result
 }
 
 /// Removes a product's folders (and nothing else).
@@ -477,20 +559,37 @@ fn check(staging: &Path, product: &Product, folders: &[String]) -> Result<(), St
 	Ok(())
 }
 
-/// Moves a backup out of the way under a unique `.polestar-client-backup-<unix time>`
-/// name in AddOns (never deleted: it holds folders a failed restore left); returns it.
-fn keep_backup(addons: &Path, backup: &Path) -> io::Result<PathBuf> {
+/// A `.polestar-client-backup-<unix time>` path in AddOns that is not taken yet.
+fn backup_path(addons: &Path) -> PathBuf {
 	let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
 	let mut n = 0;
 	loop {
 		let name = if n == 0 { format!("{BACKUP}-{secs}") } else { format!("{BACKUP}-{secs}-{n}") };
-		let kept = addons.join(name);
-		if !kept.exists() {
-			fs::rename(backup, &kept)?;
-			return Ok(kept);
+		let path = addons.join(name);
+		if !path.exists() {
+			return path;
 		}
 		n += 1;
 	}
+}
+
+/// Moves a backup out of the way under a unique `.polestar-client-backup-<unix time>`
+/// name in AddOns (never deleted: it holds folders a failed restore left); returns it.
+fn keep_backup(addons: &Path, backup: &Path) -> io::Result<PathBuf> {
+	let kept = backup_path(addons);
+	fs::rename(backup, &kept)?;
+	Ok(kept)
+}
+
+/// Moves `AddOns/<name>` into a new backup kept like a failed restore's,
+/// `.polestar-client-backup-<unix time>/<name>`; returns the backup.
+fn set_aside(addons: &Path, name: &str) -> io::Result<PathBuf> {
+	let kept = backup_path(addons);
+	fs::create_dir(&kept)?;
+	fs::rename(addons.join(name), kept.join(name)).inspect_err(|_| {
+		let _ = fs::remove_dir(&kept);
+	})?;
+	Ok(kept)
 }
 
 /// The working backup folder, empty. One left with folders in it (a restore that
@@ -616,7 +715,7 @@ mod tests {
 			fs::write(addons.join(dir).join(format!("{dir}.toc")), format!("## Version: 0.1.0\n## Author: {author}\n")).unwrap();
 		}
 		let staging = fresh_dir(&addons, STAGING).unwrap();
-		let zip = zip_of(&[("Polestar/Polestar.toc", "## Version: 0.2.0\n## Author: Polestar\n"), ("Polestar_Nav/Polestar_Nav.toc", "## Author: Polestar\n"), ("README.txt", "hi")]);
+		let zip = zip_of(&[("Polestar/Polestar.toc", "## Version: 0.2.0\n## Author: Polestar\n"), ("Polestar/Core/Init.lua", ""), ("Polestar_Nav/Polestar_Nav.toc", "## Author: Polestar\n"), ("README.txt", "hi")]);
 		let folders = unpack(&zip, &staging).unwrap();
 		assert_eq!(folders, ["Polestar", "Polestar_Nav"]);
 		let product = product("polestar").unwrap();
@@ -673,6 +772,76 @@ mod tests {
 	}
 
 	#[test]
+	fn an_update_to_0_4_3_clears_the_folded_folders_whatever_their_author_3818() {
+		let addons = temp("folded");
+		let toc = |dir: &str, author: &str| {
+			fs::create_dir_all(addons.join(dir)).unwrap();
+			fs::write(addons.join(dir).join(format!("{dir}.toc")), format!("## Version: 0.4.2.2\n## Author: {author}\n")).unwrap();
+		};
+		// A 0.4.2.2 install, plus a 0.4.3 preview's Atlas folders (their TOCs name the skin's author).
+		toc("Polestar", "Polestar");
+		toc("Polestar_Guides_Alliance", "Polestar");
+		for name in FOLDED {
+			toc(name, if name.ends_with("_Atlas") { "TTik3r" } else { "Polestar" });
+		}
+		// A folded folder whose .toc is gone still goes.
+		fs::remove_file(addons.join("Polestar_Looks").join("Polestar_Looks.toc")).unwrap();
+		let staging = fresh_dir(&addons, STAGING).unwrap();
+		let zip = zip_of(&[
+			("Polestar/Polestar.toc", "## Version: 0.4.3\n## Author: Polestar\n"),
+			("Polestar/Core/Init.lua", ""),
+			("Polestar_Guides_Alliance/Polestar_Guides_Alliance.toc", "## Author: Polestar\n"),
+			("Polestar_Guides_Horde/Polestar_Guides_Horde.toc", "## Author: Polestar\n"),
+			("Polestar_Skins/Polestar_Skins.toc", "## Author: Polestar\n"),
+		]);
+		let folders = unpack(&zip, &staging).unwrap();
+		let product = product("polestar").unwrap();
+		check(&staging, product, &folders).unwrap();
+		let obsolete: Vec<String> = installed_folders(&addons, product).into_iter().filter(|f| !folders.contains(f)).collect();
+		let mut folded: Vec<String> = FOLDED.iter().map(|s| s.to_string()).collect();
+		folded.sort();
+		assert_eq!(obsolete, folded);
+		swap(&addons, &staging, &folders, &obsolete).unwrap();
+		for gone in FOLDED {
+			assert!(!addons.join(gone).exists(), "{gone} must be cleared");
+		}
+		assert_eq!(installed_version(&addons, product).as_deref(), Some("0.4.3"));
+		assert!(addons.join("Polestar_Skins").is_dir());
+		let _ = fs::remove_dir_all(&addons);
+	}
+
+	#[test]
+	fn skins_and_layouts_by_others_stay_whatever_their_author_3818() {
+		let addons = temp("skins");
+		for dir in ["Polestar", "Polestar_Skin_Example", "Polestar_Skin_Joes", "Polestar_Layout_Joes", "Polestar_skin_Ann"] {
+			fs::create_dir_all(addons.join(dir)).unwrap();
+			fs::write(addons.join(dir).join(format!("{dir}.toc")), "## Version: 0.4.2.2\n## Author: Polestar\n").unwrap();
+		}
+		fs::create_dir_all(addons.join("Polestar/Core")).unwrap();
+		fs::write(addons.join("Polestar/Core/Init.lua"), "").unwrap();
+		let product = product("polestar").unwrap();
+		// Not Polestar's: neither an update nor an uninstall touches them.
+		assert_eq!(installed_folders(&addons, product), ["Polestar"]);
+		let staging = fresh_dir(&addons, STAGING).unwrap();
+		let folders = unpack(&zip_of(&[("Polestar/Polestar.toc", "## Version: 0.4.3\n## Author: Polestar\n")]), &staging).unwrap();
+		let obsolete: Vec<String> = installed_folders(&addons, product).into_iter().filter(|f| !folders.contains(f)).collect();
+		assert!(obsolete.is_empty(), "{obsolete:?}");
+		swap(&addons, &staging, &folders, &obsolete).unwrap();
+		for keep in ["Polestar_Skin_Example", "Polestar_Skin_Joes", "Polestar_Layout_Joes", "Polestar_skin_Ann"] {
+			assert!(addons.join(keep).is_dir(), "{keep} must stay");
+		}
+		let _ = fs::remove_dir_all(&addons);
+	}
+
+	#[test]
+	fn the_folded_list_is_the_release_tools() {
+		let source = include_str!("../../../../rust/crates/forge-release/src/addons.rs");
+		let list = source.split("pub const FOLDED_ADDONS: &[&str] = &[").nth(1).and_then(|rest| rest.split("];").next()).expect("FOLDED_ADDONS in forge-release");
+		let names: Vec<&str> = list.lines().map(|l| l.trim().trim_end_matches(',').trim_matches('"')).filter(|l| !l.is_empty()).collect();
+		assert_eq!(names, FOLDED);
+	}
+
+	#[test]
 	fn zip_slip_and_foreign_folders_are_refused() {
 		let dir = temp("slip");
 		let staging = fresh_dir(&dir, STAGING).unwrap();
@@ -710,6 +879,136 @@ mod tests {
 		let _ = fs::remove_dir_all(&addons);
 	}
 
+	/// A folder named Polestar that isn't Polestar, as another addon left one in AddOns: its .toc names
+	/// Polestar's saved data and a version ahead of Polestar's, and it runs no code.
+	const FOREIGN_TOC: &str = "## Interface: 16001, 16002\n## Title: Another Addon (saved guide progress)\n## Notes: Keeps the guide progress saved by earlier versions loading. Runs no code.\n## Author: Another Addon\n## X-Publisher: Someone Else\n## Version: 0.9.9.4\n## X-License: GPL-3.0-only\n## SavedVariables: PolestarDB\n## SavedVariablesPerCharacter: PolestarCharDB\n## X-Another-StandIn: 1\n\nStandIn.lua\n";
+
+	fn foreign_polestar(addons: &Path) {
+		let dir = addons.join("Polestar");
+		fs::create_dir_all(&dir).unwrap();
+		fs::write(dir.join("Polestar.toc"), FOREIGN_TOC).unwrap();
+		fs::write(dir.join("StandIn.lua"), "-- Runs no code: keeps the saved data loading.\n").unwrap();
+		fs::write(dir.join("README.md"), "# Another Addon (saved guide progress)\n").unwrap();
+	}
+
+	/// A Polestar release's zip, cut down: the main folder's .toc as releases write it, the file every
+	/// release ships and one more folder.
+	fn polestar_zip(version: &str) -> Vec<u8> {
+		let toc = format!("## Interface: 16001\n## Title: Polestar\n## Author: Polestar\n## X-License: GPL-3.0-only\n## X-Website: https://github.com/fitzforge/polestar\n## Version: {version}\n## SavedVariables: PolestarDB, PolestarLanguage, PolestarFlightsDB\n## SavedVariablesPerCharacter: PolestarCharDB\n\nCore\\Core.xml\n");
+		zip_of(&[("Polestar/Polestar.toc", &toc), ("Polestar/Core/Core.xml", "<Ui/>"), ("Polestar/Core/Init.lua", "local _, Polestar = ...\n"), ("Polestar_Guides/Polestar_Guides.toc", "## Author: Polestar\n")])
+	}
+
+	fn kept_backups(addons: &Path) -> Vec<String> {
+		fs::read_dir(addons).unwrap().filter_map(|e| e.ok()).map(|e| e.file_name().into_string().unwrap()).filter(|n| n.starts_with(&format!("{BACKUP}-"))).collect()
+	}
+
+	/// What the Addons page says, from what is on disk, with `latest` published.
+	fn status_of(addons: &Path, latest: &str) -> &'static str {
+		let product = product("polestar").unwrap();
+		crate::manager::status(true, foreign(addons, product), true, Some(latest), installed_version(addons, product).as_deref())
+	}
+
+	#[test]
+	fn a_folder_named_polestar_that_isnt_polestar_is_not_taken_for_it() {
+		let addons = temp("foreign");
+		foreign_polestar(&addons);
+		let product = product("polestar").unwrap();
+		assert!(foreign(&addons, product));
+		// Its 0.9.9.4 is not Polestar's version: not "up to date", Replace is offered.
+		assert_eq!(installed_version(&addons, product), None);
+		assert_eq!(status_of(&addons, "0.4.4.2"), "foreign");
+		// Neither Polestar's update nor its uninstall counts it among Polestar's folders.
+		assert!(installed_folders(&addons, product).is_empty());
+		assert!(uninstall(product, &addons).unwrap().is_empty());
+		assert_eq!(fs::read_to_string(addons.join("Polestar/Polestar.toc")).unwrap(), FOREIGN_TOC);
+		// Polestar's author line alone (a .toc copied over) is not enough, nor is the file without it.
+		fs::write(addons.join("Polestar/Polestar.toc"), "## Title: Polestar\n## Author: Polestar\n## Version: 0.9.9.4\n").unwrap();
+		assert!(foreign(&addons, product));
+		fs::create_dir_all(addons.join("Polestar/Core")).unwrap();
+		fs::write(addons.join("Polestar/Core/Init.lua"), "").unwrap();
+		fs::write(addons.join("Polestar/Polestar.toc"), FOREIGN_TOC).unwrap();
+		assert!(foreign(&addons, product));
+		// The other products have no such check.
+		assert!(!foreign(&addons, super::product("recorder").unwrap()));
+		let _ = fs::remove_dir_all(&addons);
+	}
+
+	#[test]
+	fn replacing_a_foreign_polestar_folder_installs_polestar_and_keeps_the_folder_in_a_backup() {
+		let root = temp("replace");
+		let addons = root.join("Interface/AddOns");
+		let saved = root.join("WTF/Account/ACCOUNT/SavedVariables");
+		fs::create_dir_all(&saved).unwrap();
+		fs::write(saved.join("Polestar.lua"), "PolestarDB = { old = true }\n").unwrap();
+		foreign_polestar(&addons);
+		fs::create_dir_all(addons.join("Questie")).unwrap();
+		fs::write(addons.join("Questie/Questie.toc"), "## Author: Aero\n").unwrap();
+		let product = product("polestar").unwrap();
+		// A download that fails its checks changes nothing, the foreign folder included.
+		assert!(install_zip(&zip_of(&[("Polestar_Guides/Polestar_Guides.toc", "## Author: Polestar\n")]), product, &addons).is_err());
+		assert_eq!(fs::read_to_string(addons.join("Polestar/Polestar.toc")).unwrap(), FOREIGN_TOC);
+		assert!(kept_backups(&addons).is_empty());
+
+		let (folders, set_aside) = install_zip(&polestar_zip("0.4.4.2"), product, &addons).unwrap();
+		assert_eq!(folders, ["Polestar", "Polestar_Guides"]);
+		assert!(!foreign(&addons, product));
+		assert_eq!(installed_version(&addons, product).as_deref(), Some("0.4.4.2"));
+		assert_eq!(status_of(&addons, "0.4.4.2"), "upToDate");
+		// The folder that was there is kept whole in the client's backup, outside the game's reach.
+		let kept = kept_backups(&addons);
+		assert_eq!(kept.len(), 1, "{kept:?}");
+		assert_eq!(set_aside.as_deref(), Some(addons.join(&kept[0]).as_path()));
+		let backed = addons.join(&kept[0]).join("Polestar");
+		assert_eq!(fs::read_to_string(backed.join("Polestar.toc")).unwrap(), FOREIGN_TOC);
+		assert!(backed.join("StandIn.lua").is_file() && backed.join("README.md").is_file());
+		// Other addons and the saved data are not touched.
+		assert!(addons.join("Questie/Questie.toc").is_file());
+		assert_eq!(fs::read_to_string(saved.join("Polestar.lua")).unwrap(), "PolestarDB = { old = true }\n");
+		assert!(!addons.join(STAGING).exists() && !addons.join(BACKUP).exists());
+
+		// The next update replaces Polestar as before, with no new backup.
+		let again = install_zip(&polestar_zip("0.4.5"), product, &addons).unwrap();
+		assert_eq!(again.1, None);
+		assert_eq!(installed_version(&addons, product).as_deref(), Some("0.4.5"));
+		assert_eq!(kept_backups(&addons), kept);
+		let _ = fs::remove_dir_all(&root);
+	}
+
+	#[test]
+	fn polestar_old_and_new_and_a_git_checkout_are_polestar() {
+		let product = product("polestar").unwrap();
+		// 0.1.0 as it was released: no X-Website line yet.
+		let old = temp("genuine-old");
+		fs::create_dir_all(old.join("Polestar/Core")).unwrap();
+		fs::write(old.join("Polestar/Polestar.toc"), "## Interface: 11508\n## Title: Polestar\n## Author: Polestar\n## Version: 0.1.0\n").unwrap();
+		fs::write(old.join("Polestar/Core/Init.lua"), "").unwrap();
+		assert!(!foreign(&old, product));
+		assert_eq!(installed_version(&old, product).as_deref(), Some("0.1.0"));
+		assert_eq!(installed_folders(&old, product), ["Polestar"]);
+		assert_eq!(status_of(&old, "0.4.4.2"), "update");
+		let _ = fs::remove_dir_all(&old);
+
+		let new = temp("genuine-new");
+		assert_eq!(install_zip(&polestar_zip("0.4.4.2"), product, &new).unwrap().1, None);
+		assert_eq!(status_of(&new, "0.4.4.2"), "upToDate");
+		let _ = fs::remove_dir_all(&new);
+
+		// This repository's own addon folder, as a developer's AddOns links it.
+		let checkout = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../addon");
+		let version = toc_version(&checkout.join("Polestar")).expect("the checkout's Polestar.toc has a version");
+		assert!(!foreign(&checkout, product));
+		assert_eq!(installed_version(&checkout, product), Some(version.clone()));
+		#[cfg(unix)]
+		{
+			let linked = temp("genuine-link");
+			std::os::unix::fs::symlink(checkout.join("Polestar").canonicalize().unwrap(), linked.join("Polestar")).unwrap();
+			assert!(!foreign(&linked, product));
+			assert_eq!(installed_version(&linked, product), Some(version));
+			assert_eq!(installed_folders(&linked, product), ["Polestar"]);
+			let _ = fs::remove_dir_all(&linked);
+		}
+	}
+
 	#[test]
 	fn versions_compare() {
 		assert!(newer("0.3.10", "0.3.9"));
@@ -732,7 +1031,7 @@ mod tests {
 			for product in &PRODUCTS {
 				let Some(release) = releases.get(product.id).and_then(|r| r.first()) else { continue };
 				let phases = std::sync::Mutex::new(Vec::new());
-				let folders = install(&http, product, release, &addons, &|p| phases.lock().unwrap().push(p)).await.unwrap();
+				let (folders, _) = install(&http, product, release, &addons, &|p| phases.lock().unwrap().push(p)).await.unwrap();
 				let phases = phases.into_inner().unwrap();
 				let last_download = phases.iter().rfind(|p| p.phase == "download").expect("download progress");
 				assert_eq!(Some(last_download.done), last_download.total, "the download reports its whole size");

@@ -23,12 +23,12 @@ return {
 	-- {area:392} Ratchet
 	["Fly to {area:392}"] = "Flieg nach {area:392}",
 	-- {npc:7771} Marvon Rivetseeker · {item:10556} Stone Circle · {area:392} Ratchet · {area:976} Gadgetzan
-[ "{npc:7771}'s {item:10556} stands in {area:392}: fly there first, then on to {area:976}." ] = "{npc:7771}'s {item:10556} steht in {area:392}: fliege dort zuerst, dann...",
+	["{npc:7771}'s {item:10556} stands in {area:392}: fly there first, then on to {area:976}."] = "{npc:7771}s {item:10556} steht in {area:392}: Flieg zuerst dorthin und dann weiter nach {area:976}.",
 	["Theramore flight master"] = "Flugmeister von Theramore",
 
 	-- Step 5: The Stone Circle
 	-- {quest:3444} The Stone Circle
-[ "{quest:3444} stands on the hill just south-west of the flight master." ] = "{quest:3444} steht auf dem Hügel direkt südwestlich des Flugmeisters",
+	["{quest:3444} stands on the hill just south-west of the flight master."] = "{quest:3444} steht auf dem Hügel direkt südwestlich des Flugmeisters.",
 
 	-- Step 6: Fly to Gadgetzan
 	-- {area:976} Gadgetzan
@@ -38,7 +38,7 @@ return {
 
 	-- Step 8: Gadgetzan
 	-- {area:976} Gadgetzan
-[ "The flight lands in {area:976}." ] = "Der Flug landet in {area:976}",
+	["The flight lands in {area:976}."] = "Der Flug landet in {area:976}.",
 
 	-- Step 9: Marin Noggenfogger
 	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it."] = "Das hast du beim früheren Besuch der Route hier verpasst: Es kommt jetzt zuerst. Es geht schnell und öffnet die Quests danach.",
@@ -50,7 +50,7 @@ return {
 
 	-- Step 12: Dunemaul Compound
 	-- {npc:12046} Gor'marok the Ravager
-	["Ride south to the ogre compound. Brutes and Enforcers (49-49) fill it; {npc:12046} (49) stands in the middle with guards around him: clear them first."] = "Reite nach Süden zum Ogergelände. Schläger und Vollstrecker (49-49) füllen es; {npc:12046} (49) steht in der Mitte mit Wachen um sich: Räum diese zuerst.",
+	["Ride south to the ogre compound. Brutes and Enforcers (46-48) fill it; {npc:12046} (49) stands in the middle with guards around him: clear them first."] = "Reite nach Süden zum Ogergelände. Schläger und Vollstrecker (46-48) füllen es; {npc:12046} (49) steht in der Mitte mit Wachen um sich: Räum diese zuerst.",
 	-- {npc:12046} Gor'marok the Ravager
 	["{npc:12046}, below ground"] = "{npc:12046}, unter der Erde",
 
@@ -69,9 +69,9 @@ return {
 
 	-- Step 15: Broken Pillar
 	-- {npc:7771} Marvon Rivetseeker · {area:1938} Broken Pillar · {item:10556} Stone Circle
-[ "On the ride south, {npc:7771}'s dig camp stands at the {area:1938}: hand him the {item:10556}." ] = "Auf dem Rundweg nach Süden steht das Grabungslager von {npc:7771} am {area:1938}: ha...",
+	["On the ride south, {npc:7771}'s dig camp stands at the {area:1938}: hand him the {item:10556}."] = "Auf dem Ritt nach Süden steht {npc:7771}s Grabungslager am {area:1938}: Gib ihm den {item:10556}.",
 	-- {npc:7771} Marvon Rivetseeker · {area:1417} Sunken Temple
-[ "{npc:7771}'s next task, Into the Depths, is inside the {area:1417}: skip it." ] = "{npc:7771}'s nächte Aufgabe, Into the Depths, liegt im {area:1417}: sk...",
+	["{npc:7771}'s next task, Into the Depths, is inside the {area:1417}: skip it."] = "{npc:7771}'s nächste Aufgabe, Into the Depths, ist in {area:1417}: überspringe es.",
 
 	-- Step 16: The Gaping Chasm
 	-- {area:1938} Broken Pillar · {area:981} The Gaping Chasm
@@ -81,7 +81,7 @@ return {
 
 	-- Step 17: Gadgetzan
 	-- {npc:7740} Gracina Spiritmight · {zone:1457} Darnassus · {zone:1448} Felwood
-[ "For {npc:7740} in {zone:1457}, on the {zone:1448} guide's {zone:1457} stop: keep it" ] = "Für {npc:7740} in {zone:1457}, auf dem {zone:1448} Guide's {zone:1457...",
+	["For {npc:7740} in {zone:1457}, on the {zone:1448} guide's {zone:1457} stop: keep it"] = "Für {npc:7740} in {zone:1457}, auf dem Stopp des {zone:1448}-Guides in {zone:1457}: behalte es",
 
 	-- Step 19: Torwa Pathfinder
 	-- {area:976} Gadgetzan · {zone:1449} Un'Goro Crater · {npc:9619} Torwa Pathfinder
@@ -90,14 +90,13 @@ return {
 	-- Step 20: Fresh Threshadon Carcass
 	-- {npc:9619} Torwa Pathfinder · {item:280459} Crystal Infused Scale
 	-- plural, as words: Venomhide Ravasaurs = {npc:6508} Venomhide Ravasaur
-	["The dead Threshadon lies by the water north of {npc:9619}.\nCareful: Venomhide Ravasaurs (51-51) hunt along the water there: pull them one at a time before you loot the carcass.\nAny ravasaur may drop a {item:280459}: right-click it, {npc:9619} takes it."] = "Der tote Dreschadon liegt am Wasser nördlich von {npc:9619}.\nVorsicht: Gifthautravasaurier (51-51) jagen dort am Wasser: Zieh sie einzeln, bevor du den Kadaver plünderst.\nJeder Ravasaurus kann eine {item:280459} droppen: Rechtsklick darauf, {npc:9619} nimmt sie an.",
+	["The dead Threshadon lies by the water north of {npc:9619}.\nCareful: Venomhide Ravasaurs (50-51) hunt along the water there: pull them one at a time before you loot the carcass.\nAny ravasaur may drop a {item:280459}: right-click it, {npc:9619} takes it."] = "Der tote Dreschadon liegt am Wasser nördlich von {npc:9619}.\nVorsicht: Gifthautravasaurier (50-51) jagen dort am Wasser: Zieh sie einzeln, bevor du den Kadaver plünderst.\nJeder Ravasaurus kann eine {item:280459} droppen: Rechtsklick darauf, {npc:9619} nimmt sie an.",
 
 	-- Step 21: Torwa Pathfinder
 	-- {quest:87494} Microcrystal Contamination
 	["{quest:87494}, if a ravasaur dropped the scale"] = "{quest:87494}, falls ein Ravasaurus die Schuppe gedroppt hat",
 	-- {area:1943} Ironstone Plateau
-	-- alt: ["The gorillas on {area:1943} carry the pelts: keep it for the second Un'Goro visit, around 56"] = "Die Gorillas auf dem {area:1943} tragen die Felle: Behalte es für den zweiten Besuch im Un'Goro, etwa auf Stufe 56"
-[ "The gorillas on {area:1943} carry the pelts: keep it for the second Un'Goro visit, around 54" ] = "Die Gorillas auf {area:1943} tragen die Pelze: behalte es für den zweiten Un...",
+	["The gorillas on {area:1943} carry the pelts: keep it for the second Un'Goro visit, around 54"] = "Die Gorillas auf {area:1943} tragen die Felle: Behalte es für den zweiten Besuch in Un'Goro, mit etwa 54",
 
 	-- Step 22: Lar'korwi Mates and the raft
 	-- plural, as words: Lar'korwi Mates = {npc:9683} Lar'korwi Mate
@@ -105,8 +104,8 @@ return {
 	-- {npc:9619} Torwa Pathfinder · {npc:8737} Linken · {item:11116} A Mangled Journal
 	-- plural, as words: Lar'korwi Mates = {npc:9683} Lar'korwi Mate
 	["The Lar'korwi Mates prowl the jungle west of {npc:9619}. The wrecked raft lies on the shore of the lake there; the small pack sits in the water beside it. Keep the compass, map and key for {npc:8737}. Any beast in the crater may drop {item:11116}: right-click it."] = "Die Lar'korwi-Weibchen streifen durch den Dschungel westlich von {npc:9619}. Das zerstörte Floß liegt dort am Seeufer; das kleine Bündel liegt daneben im Wasser. Behalte Kompass, Karte und Schlüssel für {npc:8737}. Jedes Wildtier im Krater kann {item:11116} fallen lassen: Rechtsklick darauf.",
-	-- {object:161504} A Small Pack
-	["{object:161504}, underwater"] = "{object:161504}, unter Wasser",
+	-- {item:11107} A Small Pack
+	["{item:11107}, underwater"] = "",
 
 	-- Step 23: Torwa Pathfinder
 	-- {npc:9619} Torwa Pathfinder
@@ -124,15 +123,14 @@ return {
 	-- {npc:9117} J.D. Collie
 	["{npc:9117}, at the back of the cave; below ground"] = "{npc:9117}, hinten in der Höhle; unter der Erde",
 	-- {npc:9272} Spark Nilminer · {npc:9271} Hol'anyee Marshal · {npc:9270} Williden Marshal · {npc:9618} Karna Remtravel
-	-- alt: ["{npc:9272}, {npc:9271}, {npc:9270} and {npc:9618} have quests among mobs of 51-55: leave them for the later Un'Goro visit, at about 56."] = "{npc:9272}, {npc:9271}, {npc:9270} und {npc:9618} haben Quests bei Mobs der Stufe 51-55: Heb sie dir für den späteren Besuch im Un'Goro auf, etwa auf Stufe 56."
-[ "{npc:9272}, {npc:9271}, {npc:9270} and {npc:9618} have quests among mobs of 45-45: leave them for the later Un'Goro visit, at about 54." ] = "{npc:9272}, {npc:9271}, {npc:9270} und {npc:9618} haben Quests unter Mo...",
+	["{npc:9272}, {npc:9271}, {npc:9270} and {npc:9618} have quests among mobs of 51-55: leave them for the later Un'Goro visit, at about 54."] = "{npc:9272}, {npc:9271}, {npc:9270} und {npc:9618} haben Quests bei Mobs der Stufe 51-55: Heb sie dir für den späteren Un'Goro-Besuch auf, bei etwa Stufe 54.",
 
 	-- Step 25: Fire Plume Ridge and the eastern jungle
 	-- {area:537} Fire Plume Ridge
 	["{area:537} and the eastern jungle"] = "{area:537} und der östliche Dschungel",
 	-- {quest:3764} Un'Goro Soil · {area:537} Fire Plume Ridge · {npc:9998} Shizzle · {npc:9165} Fledgling Pterrordax
 	-- plural, as words: Bloodpetal Lashers = {npc:6509} Bloodpetal Lasher · Living Blazes = {npc:6521} Living Blaze · Bloodpetal Flayers = {npc:6510} Bloodpetal Flayer · Young Diemetradons = {npc:9162} Young Diemetradon
-	["Ride east into the eastern jungle: Bloodpetal Lashers and Threshers (50) drop the petals and {quest:3764}. Crystal clusters stand all over the crater, many around the foot of {area:537}: take a few extra of each colour.\nCareful: the Living Blazes (50) walk the top of {area:537}, and the Bloodpetal Flayers and Trappers (40-40) hold the jungle's south: take your crystals from the ridge's foot and your petals in the north.\n{npc:9998}'s scales: the {npc:9165} (50) glide over the north-east of the jungle and the Young Diemetradons (40-40) graze beside them. There are only ten of those: the Diemetradons (51) on the jungle's western edge, a short way west of the Threshers, drop the scales too. They are a level over you: take them one at a time."] = "Reite nach Osten in den östlichen Dschungel: Blutblütenpeitscher und -drescher (50) lassen die Blüten und {quest:3764} fallen. Kristallansammlungen stehen überall im Krater, viele am Fuß des {area:537}: Nimm von jeder Farbe ein paar mehr mit.\nVorsicht: Lebendige Feuer (50) laufen oben auf dem {area:537} umher, und Blutblütenschinder und -fallensteller (40-40) halten den Süden des Dschungels: Hol dir die Kristalle am Fuß des Kamms und die Blüten im Norden.\nSchuppen für {npc:9998}: {npc:9165} (50) gleiten über den Nordosten des Dschungels, und Junge Dimetrodons (40-40) grasen daneben. Davon gibt es nur zehn: Die Dimetrodons (51) am Westrand des Dschungels, ein Stück westlich der Drescher, lassen die Schuppen auch fallen. Sie sind eine Stufe über dir: Nimm sie einzeln.",
+	["Ride east into the eastern jungle: Bloodpetal Lashers and Threshers (48-50) drop the petals and {quest:3764}. Crystal clusters stand all over the crater, many around the foot of {area:537}: take a few extra of each colour.\nCareful: the Living Blazes (54-55) walk the top of {area:537}, and the Bloodpetal Flayers and Trappers (51-53) hold the jungle's south: take your crystals from the ridge's foot and your petals in the north.\n{npc:9998}'s scales: the {npc:9165} (48-50) glide over the north-east of the jungle and the Young Diemetradons (49-50) graze beside them. There are only ten of those: the Diemetradons (51) on the jungle's western edge, a short way west of the Threshers, drop the scales too. They are a level over you: take them one at a time."] = "Reite nach Osten in den östlichen Dschungel: Blutblütenpeitscher und -drescher (48-50) lassen die Blüten und {quest:3764} fallen. Kristallansammlungen stehen überall im Krater, viele am Fuß des {area:537}: Nimm von jeder Farbe ein paar mehr mit.\nVorsicht: Lebendige Feuer (54-55) laufen oben auf dem {area:537} umher, und Blutblütenschinder und -fallensteller (51-53) halten den Süden des Dschungels: Hol dir die Kristalle am Fuß des Kamms und die Blüten im Norden.\nSchuppen für {npc:9998}: {npc:9165} (48-50) gleiten über den Nordosten des Dschungels, und Junge Dimetrodons (49-50) grasen daneben. Davon gibt es nur zehn: Die Dimetrodons (51) am Westrand des Dschungels, ein Stück westlich der Drescher, lassen die Schuppen auch fallen. Sie sind eine Stufe über dir: Nimm sie einzeln.",
 	-- {item:11316} Bloodpetal
 	["{item:11316}, from the Lashers and Threshers"] = "{item:11316}, von den Peitschern und Dreschern",
 	-- {quest:3764} Un'Goro Soil
@@ -152,7 +150,7 @@ return {
 	["Level 50"] = "Stufe 50",
 	-- {zone:1455} Ironforge
 	-- plural, as words: Bloodpetal Lashers = {npc:6509} Bloodpetal Lasher
-[ "Still short of level 50 after the refuge's hand-ins? The next guide opens in {zone:1455} with quests that need level 50: top up on the Bloodpetal Lashers and Threshers (48-50) of the eastern jungle, where you took the petals, before you leave the crater." ] = "Noch kurz hinter Level 50 nach den Handins des Refugiums? Der nächste Guide öff...",
+	["Still short of level 50 after the refuge's hand-ins? The next guide opens in {zone:1455} with quests that need level 50: top up on the Bloodpetal Lashers and Threshers (48-50) of the eastern jungle, where you took the petals, before you leave the crater."] = "Noch immer unter Stufe 50 nach den Abgaben im Refugium? Der nächste Guide beginnt in {zone:1455} mit Quests, die Stufe 50 erfordern: sammle noch Levels bei den Blutblütenpeitschern und Threshers (48-50) im östlichen Dschungel, wo du die Blütenblätter geholt hast, bevor du den Krater verlässt.",
 	-- {npc:6511} Bloodpetal Thresher
 	["grind on {npc:6511}"] = "grinde {npc:6511}",
 
@@ -247,5 +245,6 @@ return {
 	-- ["{npc:9998}, at the refuge entrance"] = "{npc:9998}, am Eingang der Zuflucht",
 	-- ["{npc:9998}, at the refuge's entrance"] = "{npc:9998}, am Eingang der Zuflucht",
 	-- ["{npc:9999} sits on the south-east slope of {area:537}, in the middle of the crater."] = "{npc:9999} sitzt am Südosthang des {area:537}, in der Mitte des Kraters.",
+	-- ["{object:161504}, underwater"] = "{object:161504}, unter Wasser",
 	-- ["{zone:1455} flight master"] = "Flugmeister von {zone:1455}",
 }

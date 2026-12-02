@@ -21,9 +21,10 @@
 --
 -- What's new opens at login while its notes are new or the section is due
 -- (LC.Due: Atlas installed, the account not past this choice), once: one
--- card, not two. A fresh install never sees the section at login: Install's
--- look step offers the same choice (UI/Welcome.lua). Per account:
--- PolestarDB.layoutCardSeen. /polestar whatsnew shows it again.
+-- card, not two. The section is in What's new only while it is due, so an
+-- account that made the choice reads later releases' notes without it. A
+-- fresh install never sees the section at login: Install's look step offers
+-- the same choice (UI/Welcome.lua). Per account: PolestarDB.layoutCardSeen.
 --
 -- Look snapshots (also taken by the Presets row before a card replaces the
 -- player's own look, Polestar_Options/UI/Presets.lua): the stored values of
@@ -36,7 +37,7 @@
 --   LC.SnapshotKeys() -> { path, ... }
 --   LC.Take(name) -> snapshot     { name, at, keys = { path, ... }, values = { [path] = stored } }
 --   LC.Restore(snapshot)          LC.Snapshots() -> { snapshot, ... }
---   LC.Offered(), LC.Due()        the section shown / due at login
+--   LC.Offered(), LC.Due()        the section shown in What's new / due at login (the same: while due)
 --   LC.Section(parent) -> frame   LC.LayoutSection(width) -> height
 --   LC.Begin(), LC.End(keep)      What's new opened with it / closed
 --   LC.IsShown(), LC.State()      (what the section shows)
@@ -188,9 +189,10 @@ local function atlasOn() return ns.Theme and ns.Theme.LayoutId and ns.Theme.Layo
 local function guideWindow() return _G.PolestarGuideFrame end
 
 -- Without Atlas there is nothing to choose: no section, and it stays due for
--- when Atlas is installed.
-function LC.Offered() return atlasInstalled() end
+-- when Atlas is installed. Made once (Keep this, the ✕ or Escape), the choice
+-- is not offered again: 0.4.4's notes and later show without it.
 function LC.Due() return not seen() and atlasInstalled() end
+LC.Offered = LC.Due
 
 -- The layout the player had when What's new opened: "atlas" or nil (Standard).
 local function ownLayout()

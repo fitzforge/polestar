@@ -98,8 +98,7 @@ return {
 
 	-- Step 17: High Executor Darthalia
 	-- {area:287} Hillsbrad · {quest:527} Battle of Hillsbrad
-	-- alt: ["You missed Darthalia's first errands, from the 22-25 {area:287} guide: they come first now. They are a few levels below you and quick, and they open the rest of the {quest:527} in this guide."] = "Du hast Darthalias erste Aufträge aus dem Guide {area:287} 22-25 verpasst: Sie kommen jetzt zuerst. Sie liegen ein paar Stufen unter dir, gehen schnell und öffnen den Rest von {quest:527} in diesem Guide."
-	["You missed Darthalia's first errands, from the 24 {area:287} guide: they come first now. They are a few levels below you and quick, and they open the rest of the {quest:527} in this guide."] = "Du hast Darthalias erste Aufgaben übersehen, von dem {area:287}-Guide Level 24: sie kommen jetzt zuerst. Sie liegen ein paar Level unter dir und sind schnell, und sie öffnen den Rest von {quest:527} in diesem Guide.",
+	["You missed Darthalia's first errands, from the 23-25 {area:287} guide: they come first now. They are a few levels below you and quick, and they open the rest of the {quest:527} in this guide."] = "Du hast Darthalias erste Aufträge aus dem {area:287}-Guide für 23-25 verpasst: Sie kommen jetzt zuerst. Sie sind ein paar Stufen unter dir und schnell erledigt, und sie öffnen den Rest der {quest:527} in diesem Guide.",
 
 	-- Step 18: Krusk
 	-- {npc:2229} Krusk · {area:275} Durnholde Keep
@@ -140,7 +139,6 @@ return {
 	-- {area:272} Tarren Mill
 	["The river south of {area:272}: kill these as you meet them"] = "Der Fluss südlich von {area:272}: Töte diese, wenn sie dir begegnen",
 	-- {area:272} Tarren Mill · {area:271} Southshore · {item:3712} Turtle Meat
-	-- alt: ["South from {area:272} along the river: Snapjaws (29) sun themselves on its banks all the way down to the hills above {area:271}. Some of them carry {item:3712}."] = "Von {area:272} nach Süden den Fluss entlang: Schnappkiefer (29) sonnen sich an seinen Ufern bis hinunter zu den Hügeln oberhalb von {area:271}. Manche haben {item:3712} dabei."
 	["South from {area:272} along the river: Snapjaws (29-31) sun themselves on its banks all the way down to the hills above {area:271}. Some of them carry {item:3712}."] = "Südlich von {area:272} entlang des Flusses: Snapjaws (29-31) sunnen sich an seinen Ufern bis zum Hügel oberhalb von {area:271}. Einige tragen {item:3712}.",
 	-- {item:3712} Turtle Meat
 	["{item:3712}, from the Snapjaws"] = "{item:3712}, von den Schnappkiefern",
@@ -179,7 +177,6 @@ return {
 	-- Step 32: Town hall
 	["Town hall"] = "Rathaus",
 	-- {area:287} Hillsbrad · {npc:2335} Magistrate Burnside · {npc:2448} Clerk Horrace Whitesteed
-	-- alt: ["On to {area:287} town, south-west of the yeti caves. The town hall is on the town's west side: {npc:2335} (30) and {npc:2448} are inside with the Town Registry; the Proclamation is pinned up beside it. Councilmen walk the town."] = "Weiter zur Stadt {area:287}, südwestlich der Yetihöhlen. Das Rathaus liegt auf der Westseite der Stadt: {npc:2335} (30) und {npc:2448} sind mit dem Stadtregister drinnen; die Proklamation hängt daneben. Stadträte laufen durch die Stadt."
 	["On to {area:287} town, south-west of the yeti caves. The town hall is on the town's west side: {npc:2335} (30) and {npc:2448} are inside with the Town Registry; the Proclamation is pinned up beside it. Councilmen walk the town. Every {area:287} human you kill from here on can drop a skull for Samsa: keep them."] = "Zum Dorf {area:287} südlichwestlich der Yeti-Höhlen. Das Rathaus steht auf der westlichen Seite des Dorfes: {npc:2335} (30) und {npc:2448} sind innen mit dem Dorfregister; die Erklärung hängt daneben. Ratsmannsleute gehen das Dorf. Jeder {area:287}-Mensch, den du ab hier tötest, kann einen Schädel für Samsa zur Fallen bringen: behalte sie.",
 	-- {object:1761} Hillsbrad Proclamation
 	["{object:1761}, inside"] = "{object:1761}, drinnen",
@@ -202,7 +199,7 @@ return {
 
 	-- Step 36: Azurelode Mine
 	-- {area:287} Hillsbrad · {area:288} Azurelode Mine · {npc:2305} Foreman Bonds · {npc:2450} Miner Hackett
-	["Head south-west past {area:287} town to the {area:288}. The miners work inside the {area:288}, below the hill: go in at its mouth on the west side, where the arrow leads first. Miners (30-30) work the tunnels; {npc:2305} (30) and {npc:2450} (29) are deep inside. Keep killing Miners until Samsa's thirty skulls are in your bags: most {area:287} humans drop one."] = "Nach Südwesten vorbei an {area:287} town zu {area:288}. Die Bergleute arbeiten im {area:288}, unter dem Hügel: gehe an seiner Mündung auf der westlichen Seite herein, wo der Pfeil als erster führt. Bergleute (30-30) arbeiten die Tunnel, {npc:2305} (30) und {npc:2450} (29) sind tief drin. Jage Bergleute, bis Samsas dreißig Schädel in deinen Taschen sind: die meisten {area:287}-Menschen geben einen ab.",
+	["Head south-west past {area:287} town to the {area:288}. The miners work inside the {area:288}, below the hill: go in at its mouth on the west side, where the arrow leads first. Miners (26-27) work the tunnels; {npc:2305} (30) and {npc:2450} (29) are deep inside. Keep killing Miners until Samsa's thirty skulls are in your bags: most {area:287} humans drop one."] = "Nach Südwesten an der Stadt {area:287} vorbei zur {area:288}. Die Bergarbeiter arbeiten in der {area:288}, unter dem Hügel: Geh durch den Eingang auf der Westseite hinein, wohin der Pfeil zuerst führt. Bergarbeiter (26-27) arbeiten in den Tunneln; {npc:2305} (30) und {npc:2450} (29) sind tief drinnen. Töte Bergarbeiter, bis Samsas dreißig Schädel in deinen Taschen sind: Die meisten Menschen von {area:287} lassen einen fallen.",
 	-- {area:288} Azurelode Mine
 	["Inside {area:288}"] = "In der {area:288}",
 	-- {item:3692} Hillsbrad Human Skull · {area:287} Hillsbrad
@@ -220,14 +217,14 @@ return {
 	-- {npc:2215} High Executor Darthalia · {quest:539} Battle of Hillsbrad · {npc:2419} Deathguard Humbert · {area:290} Dun Garok
 	["{npc:2215}: her next {quest:539}, and {npc:2419}'s sword, are elite group quests at {area:290}: take them only with a group"] = "{npc:2215}: Ihr nächster Teil von {quest:539} und das Schwert von {npc:2419} sind Elite-Gruppenquests bei {area:290}: Nimm sie nur mit einer Gruppe an",
 	-- {npc:2229} Krusk
-	["{npc:2229}, inside: Infiltration, worked on the 25-25 visit (its Syndicate are 25-25)"] = "{npc:2229} drinnen: Infiltration, erledigt beim Besuch mit 25-25 (das Syndikat dort ist 25-25)",
+	["{npc:2229}, inside: Infiltration, worked on the 38-39 visit (its Syndicate are 32-35)"] = "{npc:2229} drinnen: Infiltration, erledigt beim Besuch mit 38-39 (das Syndikat dort ist 32-35)",
 	-- {area:272} Tarren Mill
 	["Keep Infiltration in your log: its Syndicate (32-35) are over you now, and the 38-39 guide (Alterac and Arathi) works it on its first {area:272} loop."] = "Behalte Infiltration im Questlog: Das Syndikat (32-35) liegt jetzt über dir, und der Guide 38-39 (Alterac und Arathi) erledigt sie auf seiner ersten Runde in {area:272}.",
 
 	-- Step 39: Level 30
 	["Level 30"] = "Stufe 30",
 	-- {npc:2410} Magus Wordeen Voidglare · {zone:1454} Orgrimmar · {area:272} Tarren Mill · {zone:1437} Wetlands
-	["{npc:2410}'s quests in the inn and Alliance Relations in {zone:1454}, the next guide's first stop, are offered from level 30. Still short of 30 after these hand-ins? The Snapjaws (42-42) line the river just east and south of {area:272}: kill them until level 30, then walk back into town. Or, with a group, run the Excavation Site dungeon (in the {zone:1437}) instead."] = "{npc:2410}'s Quests im Gasthaus und Allianz-Relationen in {zone:1454}, dem nächsten Guides ersten Stop, sind ab Level 30 verfügbar. Noch kurz von 30 nach diesen Hand-ins? Die Snapjaws (42-42) stehen an der Fluss direkt östlich und südlich von {area:272}: jage sie bis Level 30, dann geh zurück in die Stadt. Oder, in einer Gruppe, mach das Excavation-Site-Dungeon (im {zone:1437}) stattdessen.",
+	["{npc:2410}'s quests in the inn and Alliance Relations in {zone:1454}, the next guide's first stop, are offered from level 30. Still short of 30 after these hand-ins? The Snapjaws (29-31) line the river just east and south of {area:272}: kill them until level 30, then walk back into town. Or, with a group, run the Excavation Site dungeon (in the {zone:1437}) instead."] = "{npc:2410}s Quests im Gasthaus und Alliance Relations in {zone:1454}, dem ersten Halt des nächsten Guides, werden ab Stufe 30 angeboten. Noch nicht 30 nach diesen Abgaben? Die Snapjaws (29-31) säumen den Fluss gleich östlich und südlich von {area:272}: Töte sie bis Stufe 30 und geh dann zurück in die Stadt. Oder lauf mit einer Gruppe stattdessen den Dungeon Excavation Site (im {zone:1437}).",
 	["Snapjaws"] = "Schnappkiefer",
 	["grind on Snapjaw"] = "Ertüchtigung auf Snapjaw",
 
@@ -235,15 +232,15 @@ return {
 	-- {npc:2770} Tallow
 	["Voidglare, Bel'varil and {npc:2770}"] = "Voidglare, Bel'varil und {npc:2770}",
 	-- {npc:2410} Magus Wordeen Voidglare · {npc:2437} Keeper Bel'varil · {npc:2770} Tallow · {area:272} Tarren Mill
-	["{npc:2410} and {npc:2437} are inside the inn, {npc:2770} just outside it. Their quests are offered from level 30; below it, the 42-42 guide's first {area:272} stop takes them."] = "{npc:2410} und {npc:2437} sind im Gasthaus, {npc:2770} gleich davor. Ihre Quests gibt es ab Stufe 30; darunter nimmt sie der erste Halt in {area:272} im Guide 42-42 an.",
+	["{npc:2410} and {npc:2437} are inside the inn, {npc:2770} just outside it. Their quests are offered from level 30; below it, the 38-39 guide's first {area:272} stop takes them."] = "{npc:2410} und {npc:2437} sind im Gasthaus, {npc:2770} gleich davor. Ihre Quests gibt es ab Stufe 30; darunter nimmt sie der erste Halt in {area:272} im Guide 38-39 an.",
 	-- {npc:2410} Magus Wordeen Voidglare · {quest:544} Prison Break In · {area:279} Dalaran
-	["{npc:2410}, inside: {quest:544}, for the 33 visit (the {area:279} crater's traitors are 33)"] = "{npc:2410} drinnen: {quest:544}, für den Besuch mit 33 (die Verräter im Krater von {area:279} sind 33)",
+	["{npc:2410}, inside: {quest:544}, for the 38-39 visit (the {area:279} crater's traitors are 33-35)"] = "{npc:2410} drinnen: {quest:544}, für den Besuch mit 38-39 (die Verräter im Krater von {area:279} sind 33-35)",
 	-- {npc:2410} Magus Wordeen Voidglare · {quest:93680} Key to the City · {quest:544} Prison Break In
-	["{npc:2410}: {quest:93680}, with {quest:544} on the 33 visit"] = "{npc:2410}: {quest:93680}, zusammen mit {quest:544} beim Besuch mit 33",
+	["{npc:2410}: {quest:93680}, with {quest:544} on the 38-39 visit"] = "{npc:2410}: {quest:93680}, zusammen mit {quest:544} beim Besuch mit 38-39",
 	-- {npc:2437} Keeper Bel'varil · {quest:556} Stone Tokens
-	["{npc:2437}, inside: {quest:556}, with the crater on the 33 visit"] = "{npc:2437} drinnen: {quest:556}, zusammen mit dem Krater beim Besuch mit 33",
+	["{npc:2437}, inside: {quest:556}, with the crater on the 38-39 visit"] = "{npc:2437} drinnen: {quest:556}, zusammen mit dem Krater beim Besuch mit 38-39",
 	-- {npc:2770} Tallow
-	["{npc:2770}, outside the inn: the Boulderfist ogres (27-27) on the 27-27 Arathi visit"] = "{npc:2770} vor dem Gasthaus: die Oger der Felsfäuste (27-27) beim Besuch im Arathihochland mit 27-27",
+	["{npc:2770}, outside the inn: the Boulderfist ogres (32-34) on the 38-39 Arathi visit"] = "{npc:2770} vor dem Gasthaus: die Oger der Felsfäuste (32-34) beim Besuch im Arathihochland mit 38-39",
 	-- {area:272} Tarren Mill · {area:321} Hammerfall
 	["Keep these in your log: their camps are two to four levels over you now, and the 38-39 guide works them on its first {area:272} loop and in {area:321}."] = "Behalte diese im Questlog: Ihre Lager liegen jetzt zwei bis vier Stufen über dir, und der Guide 38-39 erledigt sie auf seiner ersten Runde in {area:272} und in {area:321}.",
 
@@ -255,7 +252,7 @@ return {
 	-- {quest:539} Battle of Hillsbrad
 	["{quest:539} with a group"] = "{quest:539} mit einer Gruppe",
 	-- {area:290} Dun Garok · {area:271} Southshore · {npc:2304} Captain Ironhill
-	["Darthalia's last battle is at {area:290}, the dwarven keep south-east of {area:271}: every dwarf there is elite (32-32), {npc:2304} too. Great XP if you have a group for it."] = "Darthalias letzte Schlacht findet bei {area:290} statt, der Zwergenfestung südöstlich von {area:271}: Jeder Zwerg dort ist Elite (32-32), {npc:2304} auch. Tolle EP, wenn du eine Gruppe dafür hast.",
+	["Darthalia's last battle is at {area:290}, the dwarven keep south-east of {area:271}: every dwarf there is elite (28-32), {npc:2304} too. Great XP if you have a group for it."] = "Darthalias letzte Schlacht findet bei {area:290} statt, der Zwergenfestung südöstlich von {area:271}: Jeder Zwerg dort ist Elite (28-32), {npc:2304} auch. Tolle EP, wenn du eine Gruppe dafür hast.",
 
 	-- Step 43: Humbert's Sword with a group
 	-- {quest:547} Humbert's Sword

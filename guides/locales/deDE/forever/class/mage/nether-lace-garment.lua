@@ -33,7 +33,7 @@ return {
 	-- {quest:1945} Laughing Sisters
 	["The {quest:1945}"] = "Die {quest:1945}",
 	-- {quest:1945} Laughing Sisters · {area:426} Raynewood Retreat · {zone:1440} Ashenvale
-	["The {quest:1945}, dryads of level 26, roam around the {area:426} in central {zone:1440}; every one drops a hair and they come back after 5 minutes. They often resist fire (and some frost and shadow): arcane spells land best. Each runs for help at low health. Keep clear of the guards by the white tower of the retreat, who hit hard."] = "Die {quest:1945}, Dryaden der Stufe 26, streifen um das {area:426} in der Mitte von {zone:1440}; jede lässt ein Haar fallen, und sie kommen nach 5 Minuten wieder. Sie widerstehen oft Feuer (und manche Frost und Schatten): Arkane Zauber treffen am besten. Jede holt bei niedriger Gesundheit Hilfe. Halte Abstand zu den Wachen am weißen Turm des Rückzugsorts, sie schlagen hart zu.",
+	["The {quest:1945}, dryads of level 24-25, roam around the {area:426} in central {zone:1440}; every one drops a hair and they come back after 5 minutes. They often resist fire (and some frost and shadow): arcane spells land best. Each runs for help at low health. Keep clear of the guards by the white tower of the retreat, who hit hard."] = "Die {quest:1945}, Dryaden der Stufe 24-25, streifen um das {area:426} in der Mitte von {zone:1440}; jede lässt ein Haar fallen, und sie kommen nach 5 Minuten wieder. Sie widerstehen oft Feuer (und manche Frost und Schatten): Arkane Zauber treffen am besten. Jede holt bei niedriger Gesundheit Hilfe. Halte Abstand zu den Wachen am weißen Turm des Rückzugsorts, sie schlagen hart zu.",
 
 	-- Step 6: Kil'hala
 	-- {npc:3484} Kil'hala

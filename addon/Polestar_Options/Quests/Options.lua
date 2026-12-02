@@ -116,6 +116,8 @@ if Q then
 			controls = {
 				{ kind = "toggle", key = "qol.questLevels", label = L["Quest levels"], search = "quest log, level numbers, show level",
 					help = L["Show quest levels, like [12], wherever the game lists quests without them."] },
+				{ kind = "toggle", key = "qol.questGuides", label = L["Guides for each quest"], search = "which guide, guides, quest log, tracker, tooltip, pre-quest, later, drop, abandon",
+					help = L["Name the Polestar guides that pick up, work or hand in a quest: on its tooltips, under its details, and as a mark after its title in the quest log, the tracker and quest givers' lists."] },
 				{ kind = "toggle", key = "qol.questTimerAlerts", label = L["Timed quest alerts"], search = "timer, timed quest, countdown, time limit, time left, alarm",
 					help = L["A chat line and a sound when a timed quest has 5 minutes left, again at 1 minute, and if it fails. The guide window always shows the time left."] },
 			},
@@ -123,6 +125,29 @@ if Q then
 	}) do
 		ns.RegisterOptions(spec)
 	end
+end
+
+-- Free mode (Lookup/Free.lua): its Main page (where it is turned on and off), the order and what it shows.
+if ns.Free then
+	local SEARCH = "free mode, no guide, own quests, quest log, balanced, nearest quest, xp per minute"
+	-- Its button opens the Main page: Free mode is turned on and off there (and in the guide window's menu), one place
+	-- that always says which it is.
+	local ok, err = ns.RegisterOptions({
+		page = L["Questing"], tab = L["Quests"], section = L["Free mode"],
+		controls = {
+			{ kind = "button", icon = "icon-freemode", button = L["Open"], label = L["Free mode"], search = SEARCH,
+				help = L["Your own quests as a guide, in a tab of its own: the arrow takes them in the order that gets the most done for the walk, or nearest first, or the most XP a minute. Turn it on and off on its Main page, from the guide window's menu or with /polestar free."],
+				onClick = function() if ns.UI.ShowFreeMode then ns.UI.ShowFreeMode("main") end end },
+			{ kind = "dropdown", key = "free.pick", label = L["Which quest first"], search = SEARCH,
+				choices = { { value = "balanced", label = L["Balanced"] }, { value = "near", label = L["Nearest first"] }, { value = "xp", label = L["Most XP a minute first"] } },
+				help = L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes."] },
+			{ kind = "toggle", key = "free.hints", label = L["Zone hints"], search = SEARCH .. ", zone, where to quest",
+				help = L["With no quest near, the zone with the most quests for your level comes first, the arrow to its givers."] },
+			{ kind = "toggle", key = "free.details", label = L["XP and drop rates"], search = SEARCH .. ", drop chance",
+				help = L["The XP each hand-in pays, and a collect whose items rarely drop says so."] },
+		},
+	})
+	if not ok and geterrorhandler then geterrorhandler()(err) end
 end
 
 -- The Group and Party chat sections of the Questing page, its Group tab. `search`: more words the settings search finds

@@ -22,6 +22,7 @@ page says which part is which.
 | `Polestar_Nav_EK`, `Polestar_Nav_Kalimdor` | Each continent's map parts of Leffe's maps; Polestar_Nav's router loads the player's continent's the first time it searches there (never in combat). | `forge nav pack --leffe` | yes (generated) | yes, in `Polestar-<version>.zip` |
 | `Polestar_Travel` | Zone crossings for the travel planner, from the optional local crossings file `data/local/crossings.json`. Loads with Polestar. | `travel build` | no (gitignored, built locally) | no: `install` copies it when built, `pack` never packages it |
 | `Polestar_Options` | The settings window: its pages, the Look pages with their previews and presets, the Profiles page and profile strings, Move frames. Loaded on demand the first time the settings open (`UI/OptionsLoader.lua` in `Polestar` is its door). | Hand-written | yes | yes, in `Polestar-<version>.zip` |
+| `Polestar_FreeMode` | The quest-log modes: Free mode (#3701: the character's own quest log as a guide in a tab of its own, the pick rule (`Order.lua`: balanced, nearest or most XP a minute, and why the first quest is first), pins and quests left out, zone hints; `Free.lua`) and the finished-quest guide's planner (#2486: finished quests grouped by recipient, their stops ordered by estimated travel time; `Route.lua`, `Handins.lua`). Loaded on demand when either guide opens or a saved tab of one comes back (`Lookup/Free.lua` and `Lookup/Handins.lua` in `Polestar` are their doors). | Hand-written | yes | yes, in `Polestar-<version>.zip` |
 | `Polestar_Skins` | The ten skins that ship with Polestar (`Skins/<Name>`: Vellum, Lumen, Beacon, Aurora, Hairline, Umbra, Waymark, Lanterns, Sheen, Atlas, named in its TOC's `## X-Polestar-Skin`) and the Atlas layout (`Layouts/Atlas`), each its own addon before 0.4.3. Loaded on demand when one of them is wanted: at login when one is in use, on a pick, and when the settings list the skins. | Hand-written | yes | yes, in `Polestar-<version>.zip` |
 | `Polestar_Recorder` | An optional, standalone recorder (no dependency on Polestar): quests, routes, world data and, while Polestar runs, guide progress, as compact records into `PolestarRecorderDB` (schema 2, [docs/RECORDING.md](../docs/RECORDING.md)). Off until turned on (`/psrec on`, or Polestar Client's share flag: sharing is on by default in the client; `/psrec off` always wins). Polestar Client sends it; `forge record import` reads what it wrote. `Ack.lua` is the client's acknowledgement and share flag, shipped empty. | Hand-written | yes | yes, as its own `Polestar_Recorder-<version>.zip`; `install --recorder` |
 | `Polestar_Skin_Example` | The Skin API's example ([docs/SKINS-API.md](../docs/SKINS-API.md)): "Moonlit", a colour scheme and a skin registered from an addon of its own, for skin authors to copy. Depends on Polestar. | Hand-written | yes | no: never packed or installed; copy it into `Interface/AddOns` by hand to try it |
@@ -90,7 +91,7 @@ never in saved variables.
 | `Search.lua` | `Search` | One search over guides and every Codex entity, for the hub's search box and Lookup |
 | `Engine.lua` | `Engine` | The guide engine: the current step, each goal's status, where the waypoint points; progress recomputed from live client state |
 | `API.lua` | `API` | What other addons may build on, versioned by `API.version` ([docs/API.md](../docs/API.md)); `ReplaceSteps` gives a registered guide new steps in its own tab |
-| `Materials.lua` | `Materials` | A profession guide's materials gathered or bought, one way at a time (Gather, Buy or Mix per character and guide), what the character holds (bags, bank, mail, purchases on their way, other characters), prices, and the Auction House search |
+| `Materials.lua` | `Materials` | A profession guide's materials gathered or bought, one way at a time (the player's pick per character, guide and material, else gathered when the character can), what the character holds (bags, bank, mail, purchases on their way, other characters), prices, and the Auction House search |
 | `Gather.lua` | `Gather` | While you're here's gathering spots: where each herb, ore vein and fishing pool the character gathers can spawn, the minimap's tracking and the Interact Key's pick |
 | `GatherData.lua` | (registers data) | Generated: each gathering node kind's spots and the skill it asks |
 | `ClassTrainers.lua` | (registers data) | Generated: one class trainer per town and class, for the class-training reminder |
@@ -239,6 +240,7 @@ never in saved variables.
 | `Codex.lua` | `Codex` | Reads `Polestar_Codex`, chunk by chunk |
 | `Sources.lua` | `Lookup` | Where an item, mount or pet comes from (and where an NPC, quest, dungeon or treasure is), ranked for this character |
 | `Guide.lua` | `Lookup` | Opens the curated guide for an item, or builds one from a ranked source |
+| `Handins.lua` | `Handins` | Counts ready quests for the menu and loads `Polestar_FreeMode` on first open or saved-tab restore |
 | `Spotter.lua` | `Lookup` | What mount another player rides; where-from lines on tooltips |
 | `Options.lua` | (registers options) | The Lookup settings |
 
@@ -252,7 +254,8 @@ never in saved variables.
 | `Attune.lua` | `Dungeons` | Attunements and keys: this character's progress through each, and a guide through what is left |
 | `Mark.lua` | `Dungeons` | The dungeon glyph after a quest's name when it belongs to a dungeon or leads to one |
 | `XP.lua` | `Dungeons` | How far a dungeon's quests take this character, for the page's level chip |
-| `Art.lua` | `Dungeons` | Each dungeon's loading screen art, cropped for the dungeon heads-up |
+| `ArtFiles.lua` | `Dungeons` | Each dungeon's and raid's loading screen file (generated: `forge data maps art`) |
+| `Art.lua` | `Dungeons` | Each dungeon's loading screen: crops for the list cards, the page header and the dungeon heads-up |
 
 ### UI
 
@@ -278,7 +281,8 @@ never in saved variables.
 | `Movers.lua` | `Movers` | `/polestar unlock` and `lock`; the Move frames mode itself is in `Polestar_Options` |
 | `GameMenu.lua` | `UI.GameMenu` | The Polestar button in the game menu (Esc) |
 | `Gamepad.lua`, `GamepadGuide.lua` | `Gamepad` | Playing Polestar with a gamepad (adapted from Ding! by Yendi, GPL-3.0) |
-| `Import.lua` | `UI.Import` | The Import page at the foot of the hub's rail |
+| `Import.lua` | `UI.Import` | Import a guide, a section of Settings > Community guides |
+| `FreeMode.lua` | `UI.ShowFreeMode` | The Free mode section of the hub (its page is in `Polestar_FreeMode`) |
 | `QuestieTurnIns.lua` | `QuestieTurnIns` | Optional captions on Questie's tracker (Options > Integrations, off by default) |
 | `Thanks.lua` | `UI.Thanks` | Guiding Stars: the people behind Polestar, an options page |
 | `Launcher.lua` | `UI.Launcher` | The optional floating Polestar button: show or hide the window, menu, drag |
@@ -286,7 +290,7 @@ never in saved variables.
 | `GearScales.lua` | `UI.ShowScales` | The custom stat weights window |
 | `GearAdjust.lua` | `UI.ShowAdjust` | The Adjust weights window |
 | `Picker.lua` | `UI.Picker` | The hub: its section rail, sidebar and search, and its built-in Guides section (the guide menu); defines `UI.RegisterSection` |
-| `QuestLinks.lua` | (local) | Quest log and objective tracker menu entries: open the guide search at that quest, with its matching steps |
+| `QuestLinks.lua` | (local) | Quest actions in the quest log and objective tracker menus and behind the round button in the quest details header: open guide search or start a quest guide, falling back to search if needed |
 | `Lookup.lua` | `UI.Lookup` | The hub's Lookup section |
 | `Dungeons.lua` | `UI.DungeonsSection` | The hub's Dungeons section |
 | `RouteChoice.lua` | `UI.RouteChoice` | "Choose your path": one card per zone where a guide offers several next guides |
@@ -294,7 +298,6 @@ never in saved variables.
 | `WhatsNew.lua` | `UI.WhatsNew` | What's new: the release's notes, once per account on the first login after an update |
 | `Copy.lua` | `UI.ShowCopy` | A small window holding text to copy |
 | `AuctionBuys.lua` | `UI.AuctionBuys` | Auction house buys on screen: the card when a guide opens, the reminder in a town with an auction house, the list (`/polestar ah`, the guide window's menu) with the profession guide's materials, beside the Auction House while it is open |
-| `Materials.lua` | `UI.Materials` | Gather, buy or mix on screen: the card a profession guide shows once, the Materials window (`/polestar materials`), the guide window's menu rows |
 | `Report.lua` | `UI.Report` | "Report a problem" (the guide window's bug button, `/polestar report`): a report on the step on screen to copy for the Polestar Discord; `UI.ShowDiscord`, the invite on its own |
 | `Packs.lua` | `UI.Packs` | The Community guides page of the options window |
 | `OptionsLoader.lua` | `UI.ShowOptions` | The settings window's door: loads `Polestar_Options` the first time the settings open |

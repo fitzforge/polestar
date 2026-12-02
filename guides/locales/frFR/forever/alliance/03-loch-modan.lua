@@ -180,7 +180,7 @@ return {
 	-- Step 34: Henze Faulk
 	-- {npc:6172} Henze Faulk · {quest:1786} The Tome of Divinity · {area:86} Stone Cairn Lake · {item:6846} Defias Script
 	-- plural, as words: Defias Rogue Wizards = {npc:474} Defias Rogue Wizard
-	["{npc:6172} is already raised: take the next part of {quest:1786} from him, south of {area:86}. The Defias Rogue Wizards around him carry the {item:6846}."] = "",
+	["{npc:6172} is already raised: take the next part of {quest:1786} from him, south of {area:86}. The Defias Rogue Wizards around him carry the {item:6846}."] = "{npc:6172} est déjà relevé : prenez la suite de {quest:1786} auprès de lui, au sud de {area:86}. Les sorciers renégats Défias ({npc:474}) autour de lui portent {item:6846}.",
 
 	-- Step 35: Three Corners
 	-- {area:1002} Three Corners · {npc:464} Guard Parker
@@ -389,7 +389,8 @@ return {
 
 	-- Step 69: Fly to Stormwind
 	-- {area:442} Auberdine · {zone:1439} Darkshore · {zone:1453} Stormwind
-	["Back to {area:442} for {zone:1439}'s southern loops: the gryphon to {zone:1453}, then the boat from the harbour. Hearthstone ready (bound in {area:442} since the first {zone:1439} visit)? Use it instead: these steps drop once you are in {zone:1439}."] = "Retour à {area:442} pour les boucles du sud de {zone:1439} : le griffon jusqu'à {zone:1453}, puis le bateau au port. Pierre de foyer disponible (liée à {area:442} depuis votre première visite à {zone:1439}) ? Utilisez-la plutôt : ces étapes disparaissent dès que vous êtes à {zone:1439}.",
+	-- was: ["Back to {area:442} for {zone:1439}'s southern loops: the gryphon to {zone:1453}, then the boat from the harbour. Hearthstone ready (bound in {area:442} since the first {zone:1439} visit)? Use it instead: these steps drop once you are in {zone:1439}."] = "Retour à {area:442} pour les boucles du sud de {zone:1439} : le griffon jusqu'à {zone:1453}, puis le bateau au port. Pierre de foyer disponible (liée à {area:442} depuis votre première visite à {zone:1439}) ? Utilisez-la plutôt : ces étapes disparaissent dès que vous êtes à {zone:1439}."
+	["Back to {area:442} for {zone:1439}'s southern loops: the gryphon to {zone:1453}, then the boat from the harbour. The hearthstone is bound in {area:442} since the first {zone:1439} visit, and these steps drop once you are in {zone:1439}."] = "",
 	-- {area:69} Lakeshire
 	["{area:69} flight master"] = "Maître de vol de {area:69}",
 
@@ -403,7 +404,7 @@ return {
 
 	-- Step 72: Baros Alexston
 	-- {npc:1646} Baros Alexston · {object:2098} Cathedral Square
-	["Thundris' letter is already with {npc:1646}: his reply waits at the east side of {object:2098}."] = "",
+	["Thundris' letter is already with {npc:1646}: his reply waits at the east side of {object:2098}."] = "La lettre de Thundris est déjà chez {npc:1646} : sa réponse attend du côté est de {object:2098}.",
 
 	-- Step 73: Gazin Tenorm
 	-- {npc:6173} Gazin Tenorm · {npc:6171} Duthorian Rall · {object:2098} Cathedral Square
@@ -432,6 +433,7 @@ return {
 	["On the way to the harbour: {npc:4984}'s message goes to {npc:8997} in {area:442}, beside Terenthis, where the boat lands."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Back to {area:442} for {zone:1439}'s southern loops: the gryphon to {zone:1453}, then the boat from the harbour. Hearthstone ready (bound in {area:442} since the first {zone:1439} visit)? Use it instead: these steps drop once you are in {zone:1439}."] = "Retour à {area:442} pour les boucles du sud de {zone:1439} : le griffon jusqu'à {zone:1453}, puis le bateau au port. Pierre de foyer disponible (liée à {area:442} depuis votre première visite à {zone:1439}) ? Utilisez-la plutôt : ces étapes disparaissent dès que vous êtes à {zone:1439}.",
 	-- ["Back toward town, swim east from the bridge into {area:68}; the chest lies on the lake bed beside a sunken boat. Murloc Flesheaters and Tidecallers line the south shore around it: any of them can carry a {item:1467}."] = "En revenant vers la ville, nagez vers l'est depuis le pont dans le {area:68} ; le coffre repose au fond du lac à côté d'une barque coulée. Des Dévoreurs murlocs et des Mande-flots murlocs bordent la rive sud autour : n'importe lequel peut porter un {item:1467}.",
 	-- ["No Defias Brotherhood from Wiley (it starts with {npc:234}'s letter in {zone:1436}): skip {zone:1436}. North along the road from {area:87} to {zone:1453}: {npc:466} sits on his horse at the far end of the bridge outside the main gate. Then the gryphons in the {object:2096}, back to {area:69}."] = "Pas de Confrérie défias chez Wiley (elle commence avec la lettre de {npc:234} à {zone:1436}) : passez {zone:1436}. Au nord par la route, de {area:87} jusqu'à {zone:1453} : {npc:466} est à cheval au bout du pont, devant la porte principale. Puis les griffons de {object:2096}, retour à {area:69}.",
 	-- ["{npc:332} is upstairs in the SI:7 building in {object:2100}: the stairs are hard to see at first. {npc:466} sits on his horse at the far end of the bridge outside the main gate, then back to the gryphons in the {object:2096}."] = "{npc:332} est à l'étage du bâtiment du SI:7 dans {object:2100} : l'escalier est difficile à voir au début. {npc:466} est à cheval au bout du pont, devant la porte principale, puis retour aux griffons de {object:2096}.",

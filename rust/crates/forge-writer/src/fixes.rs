@@ -3,7 +3,7 @@
 //! survives a re-cut, a re-seed or a new writer. Each record comes back with its state for this start.
 //!
 //! - **places**: where an objective is done, or where the arrow leads for a quest's giver or ender:
-//!   `{ id, quest, objective: N | "giver" | "ender", at: { map, x, y, frame: "era" | "live" } }`, or
+//!   `{ id, quest, objective: N | "giver" | "ender" | "complete", at: { map, x, y, frame: "era" | "live" } }`, or
 //!   `path: { map, frame, points: [[x, y], ...] }` for a target that walks a road (written as a
 //!   `loop` of `goto`s before the goal). The point goes on the goal line (`@x,y map M frame`), or on
 //!   the `goto` right before it when the step leads the arrow there with one. An objective without a
@@ -11,6 +11,9 @@
 //!   own goal line from the data (`kill`, `talk`, `interact` or `collect` with `quest Q.N`) before
 //!   that `complete`, which goes once every objective has its line. `at` is optional then: the
 //!   compiler places a written objective from the data. `label` sets the objective line's goal text.
+//!   `"complete"` anchors on the quest's `complete` line itself, for a quest finished away from the
+//!   line that claims its objective (Corrupted Sabers, #4095: the kitten is let go at the moonwell,
+//!   `use … quest 4506.1`, and the saber is clicked beside Winna).
 //! - **guide-fixes**: step content that is neither data nor route, at a goal's step:
 //!   `{ id, at: { quest, goal: "accept" | "turnin" | "complete" | "objective", objective? }, tip }`
 //!   A `collect` anchor names `quest` and `item` for a `goalNote` on that item's collection line.
@@ -24,6 +27,7 @@
 //!   `at: { guide, goal: "fly", fly }` anchors on a flight step instead (`fly "<fly>"` in the guide
 //!   whose `guide` line is `guide`; #1676): a `when` there shows the flight only while it holds
 //!   (`when onquest 1094,874`: the trip is for those quests).
+//!   `at: { goal: "sethome", sethome, guide? }` anchors a `goalNote` on binds at that inn.
 //!   `races` sets who a goal is for by race: the race part of each anchored goal line's own `only`
 //!   list (`"all"`: every race, so the race part goes; `"Dwarf,Gnome"`: those races; classes stay). A
 //!   line with no race in its own `only` keeps none: its step's `only` decides. `at: { quest, goal:
@@ -97,6 +101,8 @@ enum Anchor {
 	Quest(u32),
 	/// A `fly "<place>"` step (in the record's `at.guide` only).
 	Fly(String),
+	/// A hearthstone bind at the named inn.
+	SetHome(String),
 	/// The guide's header `levels` line (a `levels` record, in its `at.guide`).
 	Levels,
 }
@@ -106,7 +112,7 @@ impl Anchor {
 	fn quest(&self) -> Option<u32> {
 		match *self {
 			Anchor::Collect(q, _) | Anchor::Giver(q) | Anchor::Ender(q) | Anchor::Complete(q) | Anchor::Objective(q, _) | Anchor::Quest(q) => Some(q),
-			Anchor::Fly(_) | Anchor::Levels => None,
+			Anchor::Fly(_) | Anchor::SetHome(_) | Anchor::Levels => None,
 		}
 	}
 	fn describe(&self) -> String {
@@ -118,6 +124,7 @@ impl Anchor {
 			Anchor::Objective(q, n) => format!("objective {q}.{n}"),
 			Anchor::Quest(q) => format!("quest {q}"),
 			Anchor::Fly(p) => format!("fly \"{p}\""),
+			Anchor::SetHome(p) => format!("sethome \"{p}\""),
 			Anchor::Levels => "levels".into(),
 		}
 	}
@@ -134,6 +141,7 @@ fn place_anchor(r: &Value) -> Option<Anchor> {
 	match &r["objective"] {
 		Value::String(s) if s == "giver" => Some(Anchor::Giver(q)),
 		Value::String(s) if s == "ender" => Some(Anchor::Ender(q)),
+		Value::String(s) if s == "complete" => Some(Anchor::Complete(q)),
 		Value::Number(n) => Some(Anchor::Objective(q, n.as_u64()? as u32)),
 		_ => None,
 	}
@@ -143,6 +151,9 @@ fn fix_anchor(r: &Value) -> Option<Anchor> {
 	let at = &r["at"];
 	if at["goal"].as_str() == Some("fly") {
 		return at["fly"].as_str().filter(|p| !p.is_empty()).map(|p| Anchor::Fly(p.to_string()));
+	}
+	if at["goal"].as_str() == Some("sethome") {
+		return at["sethome"].as_str().filter(|p| !p.is_empty()).map(|p| Anchor::SetHome(p.to_string()));
 	}
 	if at["goal"].as_str() == Some("levels") {
 		return at["guide"].as_str().filter(|g| !g.is_empty()).map(|_| Anchor::Levels);
@@ -177,6 +188,7 @@ fn anchor_lines(lines: &[String], a: &Anchor) -> Vec<usize> {
 		Anchor::Ender(q) => find(&|c| re!(r"^\s+turnin\s+(\d+)(?:\s|$)").captures(c).is_some_and(|m| m[1] == *q.to_string())),
 		Anchor::Complete(q) => find(&|c| re!(r"^\s+complete\s+(\d+)(?:\.\d+)?(?:\s|$)").captures(c).is_some_and(|m| m[1] == *q.to_string())),
 		Anchor::Fly(p) => find(&|c| re!(r#"^\s+fly\s+"([^"]*)""#).captures(c).is_some_and(|m| m[1] == **p)),
+		Anchor::SetHome(p) => find(&|c| re!(r#"^\s+sethome\s+"([^"]*)"(?:\s|$)"#).captures(c).is_some_and(|m| m[1] == **p)),
 		Anchor::Levels => lines.iter().take_while(|l| !is_step(l.as_str())).position(|l| l.starts_with("levels ")).into_iter().collect(),
 		&Anchor::Quest(q) => find(&|c| crate::guide::is_goal(c) && crate::apply::quest_of(c) == Some(q)),
 		&Anchor::Objective(q, n) => {
@@ -914,6 +926,12 @@ fn ways_before(lines: &[String], st: (usize, usize)) -> Vec<(usize, usize)> {
 	out
 }
 
+/// The travel-only step right before the step `st`, whoever it is for (a `way.keep`), or None.
+fn walk_right_before(lines: &[String], st: (usize, usize)) -> Option<(usize, usize)> {
+	let prev = (0..st.0).rev().find(|&k| !trim(&lines[k]).is_empty() && !trim(&lines[k]).starts_with('#'))?;
+	step_body(lines, prev).filter(|p| p.1 == prev + 1 && travel_only(lines, *p))
+}
+
 /// A step's lines (`step` title first) with `tip` its one tip: in place of its tips, else after its
 /// `only`, `zone` and `when` lines.
 fn with_tip(mut step: Vec<String>, tip: &str) -> Vec<String> {
@@ -1146,7 +1164,10 @@ fn apply_step(tree: &mut BTreeMap<String, String>, files: &[String], r: &Value, 
 /// not Ricter's spawn among linked guards). With `way.when` (a condition, or a list) every travel-only
 /// step of that walk gets the conditions, after its `only` and `when` lines: a class's walk to a class
 /// quest taken in an earlier guide, made only by whoever carries it (`onquest 94774`, Laurena in
-/// Stormwind's cathedral).
+/// Stormwind's cathedral). With `way.keep` ({ kind, reason }) the travel-only step right before the goal's
+/// step, whoever it is for, stays a step of its own: a `keep <kind> <reason>` line after its `only` and
+/// `when` lines (#4467: the compiler makes every other leveling step of places only a hidden via; a
+/// door the walking maps can't see, an NPC's teleport, a spot to pull to stay steps).
 /// -> the changed lines.
 fn apply_way(lines: &mut Vec<String>, found: &[usize], r: &Value) -> Vec<usize> {
 	let w = &r["way"];
@@ -1155,12 +1176,25 @@ fn apply_way(lines: &mut Vec<String>, found: &[usize], r: &Value) -> Vec<usize> 
 		Value::Array(a) => a.iter().filter_map(Value::as_str).collect(),
 		v => v.as_str().into_iter().collect(),
 	};
+	let keep = w["keep"]["kind"].as_str().zip(w["keep"]["reason"].as_str());
 	let mut seen: FxHashSet<usize> = FxHashSet::default();
 	// (From the last step, so a `when` put in leaves the steps before where they are.)
 	let mut steps: Vec<(usize, usize)> = found.iter().filter_map(|&i| step_body(lines, i)).filter(|st| seen.insert(st.0)).collect();
 	steps.sort_unstable_by(|a, b| b.cmp(a));
 	let mut changed = Vec::new();
-	for st in steps {
+	for mut st in steps {
+		if let Some((kind, reason)) = keep {
+			if let Some((s, e)) = walk_right_before(lines, st).filter(|&(s, e)| !(s + 1..e).any(|k| re!(r"^\s+keep\s").is_match(&lines[k]))) {
+				let ind = goals_in(lines, (s, e)).first().map_or("  ".to_string(), |&k| lines[k][..lines[k].len() - lines[k].trim_start().len()].to_string());
+				let mut k = s + 1;
+				while k < e && re!(r"^\s+(only|when)\s").is_match(&lines[k]) {
+					k += 1;
+				}
+				lines.insert(k, format!("{ind}keep {kind} {reason}"));
+				changed.push(k);
+				st = (st.0 + 1, st.1 + 1);
+			}
+		}
 		let walks = ways_before(lines, st);
 		if let (Some(at), Some(&walk)) = (&at, walks.last()) {
 			if let Some(g) = (walk.0 + 1..walk.1).rev().find(|&k| re!(r"^\s+goto\s").is_match(&lines[k])) {
@@ -1215,6 +1249,36 @@ fn apply_levels(lines: &mut [String], found: &[usize], r: &Value) -> Vec<usize> 
 			lines[i] = format!("levels {lo}-{top}");
 			changed.push(i);
 		}
+	}
+	changed
+}
+
+/// A `rows` record: its goal lines right before (`before`) and right after (`after`) the anchored goal line,
+/// in the anchor's own step (an along step's copy keeps its lines unless the goal has no other), at the
+/// anchor's indent; a line the step already holds (its code, the note aside) is not added again. The
+/// action a tip used to describe as a goal of its own: Tanaris Field Sampling's untested samples looted
+/// and used before each sample count. -> the changed lines.
+fn apply_rows(lines: &mut Vec<String>, found: &[usize], r: &Value) -> Vec<usize> {
+	let list = |k: &str| -> Vec<String> { r["rows"][k].as_array().into_iter().flatten().filter_map(|v| v.as_str()).map(|s| trim(s).to_string()).filter(|s| !s.is_empty()).collect() };
+	let (before, after) = (list("before"), list("after"));
+	let own: Vec<usize> = found.iter().copied().filter(|&i| !step_of(lines, i).is_some_and(|s| along_step(lines, s))).collect();
+	let found = if own.is_empty() { found.to_vec() } else { own };
+	let mut changed = Vec::new();
+	for &i in found.iter().rev() {
+		let Some(step) = step_of(lines, i) else { continue };
+		let ind = lines[i][..lines[i].len() - lines[i].trim_start().len()].to_string();
+		let held: Vec<String> = (step.0 + 1..step.1).map(|k| trim(split_comment(&lines[k]).0).to_string()).collect();
+		let new = |rows: &[String]| -> Vec<String> { rows.iter().filter(|l| !held.iter().any(|h| *h == trim(split_comment(l).0))).map(|l| format!("{ind}{l}")).collect() };
+		let (b, a) = (new(&before), new(&after));
+		let (nb, na) = (b.len(), a.len());
+		for (k, l) in a.into_iter().enumerate() {
+			lines.insert(i + 1 + k, l);
+		}
+		for (k, l) in b.into_iter().enumerate() {
+			lines.insert(i + k, l);
+		}
+		changed.extend(i..i + nb);
+		changed.extend(i + nb + 1..i + nb + 1 + na);
 	}
 	changed
 }
@@ -1350,6 +1414,8 @@ pub fn apply(tree: &mut BTreeMap<String, String>, files: &[String], quests: &Has
 			"way"
 		} else if r.get("levels").is_some() {
 			"levels"
+		} else if r.get("rows").is_some() {
+			"rows"
 		} else {
 			"level"
 		};
@@ -1360,7 +1426,7 @@ pub fn apply(tree: &mut BTreeMap<String, String>, files: &[String], quests: &Has
 			r,
 			slot: format!("{anchor:?} {kind}{}{to}", r["at"]["guide"].as_str().map_or(String::new(), |g| format!(" in {g}"))),
 			want: format!(
-				"{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}",
+				"{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}{}",
 				r["tip"],
 				r["level"],
 				r["only"],
@@ -1375,7 +1441,8 @@ pub fn apply(tree: &mut BTreeMap<String, String>, files: &[String], quests: &Has
 				r["split"],
 				r["step"],
 				r["way"],
-				r["levels"]
+				r["levels"],
+				r["rows"]
 			),
 			anchor,
 		});
@@ -1435,7 +1502,8 @@ pub fn apply(tree: &mut BTreeMap<String, String>, files: &[String], quests: &Has
 			if goal_anchor(&x.r["follows"]).is_some_and(|a| anchor_lines(&lines, &a).is_empty()) {
 				found.clear();
 			}
-			if x.r.get("way").is_some() && !found.iter().any(|&i| step_body(&lines, i).is_some_and(|st| !ways_before(&lines, st).is_empty())) {
+			let keeps = x.r.get("way").is_some_and(|w| w.get("keep").is_some());
+			if x.r.get("way").is_some() && !found.iter().any(|&i| step_body(&lines, i).is_some_and(|st| !ways_before(&lines, st).is_empty() || (keeps && walk_right_before(&lines, st).is_some()))) {
 				found.clear();
 			}
 			if found.is_empty() {
@@ -1463,6 +1531,8 @@ pub fn apply(tree: &mut BTreeMap<String, String>, files: &[String], quests: &Has
 				apply_way(&mut lines, &found, x.r)
 			} else if x.r.get("levels").is_some() {
 				apply_levels(&mut lines, &found, x.r)
+			} else if x.r.get("rows").is_some() {
+				apply_rows(&mut lines, &found, x.r)
 			} else {
 				apply_fix(&mut lines, &found, x.r)
 			};
@@ -1471,12 +1541,11 @@ pub fn apply(tree: &mut BTreeMap<String, String>, files: &[String], quests: &Has
 				tree.insert(f.clone(), lines.join("\n"));
 			}
 		}
-		// No line to anchor on: stale when the route takes the quest (a flight step: when its guide is
-		// written), else not this start's (a line the written guides keep, a class quest's say, is fixed
-		// whether the route counts it or not).
+		// A missing anchor is stale when its quest is in the route or its named guide was written.
+		// An inn without a named guide can be absent from a start that binds elsewhere.
 		let in_route = match anchor.quest() {
 			Some(q) => quests.is_empty() || quests.contains(&q),
-			None => guide_here,
+			None => guide_here && x.r["at"]["guide"].is_string(),
 		};
 		row.state = if !found_any && !in_route {
 			"not for this start"
@@ -1491,7 +1560,7 @@ pub fn apply(tree: &mut BTreeMap<String, String>, files: &[String], quests: &Has
 		if !found_any && !in_route {
 			row.detail = match anchor.quest() {
 				Some(q) => format!("quest {q} is not in the route"),
-				None => format!("guide {} is not written here", x.r["at"]["guide"].as_str().unwrap_or("?")),
+				None => x.r["at"]["guide"].as_str().map_or_else(|| format!("{} is not in this start", anchor.describe()), |guide| format!("guide {guide} is not written here")),
 			};
 		} else if !found_any {
 			row.detail = format!("the written guides have no {} line", anchor.describe());
@@ -1555,6 +1624,29 @@ mod tests {
 		let (again, rows) = run(&out, places, json!({}), &[3505, 90902, 99141, 1]);
 		assert_eq!(again, out);
 		assert_eq!(rows.iter().map(|r| r.state.as_str()).collect::<Vec<_>>(), ["redundant", "redundant", "redundant", "stale", "not for this start"]);
+	}
+
+	// Corrupted Sabers (#4095): the kitten is let go at the moonwell by a `use` that claims the quest's only
+	// objective, and the saber is clicked beside Winna. A record for objective 1 lands on that `use`; one for
+	// "complete" puts the point on the quest's `complete` line, where the arrow leads once the kitten is free.
+	#[test]
+	fn a_complete_place_lands_on_the_complete_line_not_the_line_claiming_the_objective() {
+		let seed = "guide forever/w\nzone Felwood\n\nstep Winna's kitten\n  use 12565 quest 4506.1 @32.3,66.6 map 1448 -- Winna's Kitten Carrier\n  complete 4506 -- Bring the Corrupted Saber to Winna Hazzard\n\nstep Winna Hazzard\n  turnin 4506\n";
+		let at = json!({ "map": 1448, "x": 34.26, "y": 52.32, "frame": "era" });
+		let (out, rows) = run(seed, json!({ "places": [{ "id": "4095-winna", "quest": 4506, "objective": "complete", "at": at }] }), json!({}), &[4506]);
+		assert!(
+			out.contains("  use 12565 quest 4506.1 @32.3,66.6 map 1448 -- Winna's Kitten Carrier\n  complete 4506 @34.26,52.32 map 1448 era -- Bring the Corrupted Saber to Winna Hazzard\n"),
+			"{out}"
+		);
+		assert_eq!(rows.iter().map(|r| r.state.as_str()).collect::<Vec<_>>(), ["applied"]);
+		let (objective, _) = run(seed, json!({ "places": [{ "id": "4095-objective", "quest": 4506, "objective": 1, "at": at }] }), json!({}), &[4506]);
+		assert!(objective.contains("  use 12565 quest 4506.1 @34.26,52.32 map 1448 era"), "objective 1 is the use's: {objective}");
+		// The checkout's record on the seed's copy of the step (Felwood 50-60/02): the guide already says it.
+		let all: Value = serde_json::from_str(include_str!("../../../../data/places.json")).unwrap();
+		let places = json!({ "places": all["places"].as_array().unwrap().iter().filter(|r| r["quest"] == 4506).collect::<Vec<_>>() });
+		let (shipped, rows) = run(include_str!("../../../../forge/seed/guides/forever/horde/50-60/02-felwood.guide"), places, json!({}), &[4506]);
+		assert_eq!(rows.iter().map(|r| r.state.as_str()).collect::<Vec<_>>(), ["redundant"], "{shipped}");
+		assert!(shipped.lines().any(|l| l.starts_with("  complete 4506 @34.26,52.32 map 1448 era")), "{shipped}");
 	}
 
 	#[test]
@@ -1685,6 +1777,58 @@ mod tests {
 		let (again, rows) = run(&out, json!({}), fixes, &[627]);
 		assert_eq!(again, out);
 		assert_eq!(rows[0].state, "redundant");
+	}
+
+	#[test]
+	fn booty_bay_bind_goals_point_downstairs() {
+		let all: Value = serde_json::from_str(include_str!("../../../../data/guide-fixes.json")).unwrap();
+		let record = all["fixes"].as_array().unwrap().iter().find(|r| r["id"] == "booty-bay-innkeeper-floor").unwrap();
+		let fixes = json!({ "fixes": [record] });
+		for seed in [
+			include_str!("../../../../forge/seed/guides/forever/alliance/30-40/04-stranglethorn-vale.guide"),
+			include_str!("../../../../forge/seed/guides/forever/alliance/40-50/01-stranglethorn-vale.guide"),
+		] {
+			let (out, rows) = run(seed, json!({}), fixes.clone(), &[]);
+			let old = seed.lines().find(|l| l.starts_with("  sethome \"Booty Bay\"")).unwrap();
+			let new = "  sethome \"Booty Bay\" -- Innkeeper Skindle, at the bar on the Salty Sailor's main floor, one floor below Krazek and Kebok";
+			assert_eq!(out, seed.replace(old, new));
+			assert_eq!(rows[0].state, "applied");
+		}
+		let seed = "step On the docks\n  getfp \"Booty Bay\"\n  sethome \"Ratchet\" only Human -- At the inn\n";
+		let (out, rows) = run(seed, json!({}), fixes, &[]);
+		assert_eq!(out, seed);
+		assert_eq!(rows[0].state, "not for this start");
+	}
+
+	#[test]
+	fn booty_bay_hand_in_note_names_the_main_floor() {
+		let all: Value = serde_json::from_str(include_str!("../../../../data/guide-fixes.json")).unwrap();
+		let record = all["fixes"].as_array().unwrap().iter().find(|r| r["id"] == "booty-bay-nixxrax-floor").unwrap();
+		let seed = include_str!("../../../../forge/seed/guides/forever/alliance/30-40/04-stranglethorn-vale.guide");
+		let (out, rows) = run(seed, json!({}), json!({ "fixes": [record] }), &[]);
+		let line = out.lines().find(|l| l.starts_with("  turnin 98463 ")).unwrap();
+		assert!(line.ends_with("-- Nixxrax Fillamug, at the bar on the Salty Sailor's main floor, one floor below Krazek and Kebok"), "{line}");
+		assert_eq!(rows[0].state, "applied");
+	}
+
+	#[test]
+	fn a_rows_fix_adds_its_goal_lines_around_the_anchor_once() {
+		// Tanaris Field Sampling: each untested sample is looted and used before its acceptable sample's count.
+		let seed = "step Tanaris Field Sampling\n  tip Old tip.\n  accept 654\n  collect 9441 quest 654.2 @50.2,31.6 map 1446\n  collect 9440 quest 654.1 @49.4,31.0 map 1446\n\nstep Gadgetzan\n  turnin 654\n";
+		let fixes = json!({ "fixes": [
+			{ "id": "hyena", "at": { "quest": 654, "goal": "objective", "objective": 2 }, "rows": { "before": ["collect 9439 @50.2,31.6 map 1446", "use 9439 quest 654.2 @50.2,31.6 map 1446 -- Untested Hyena Sample"] } },
+			{ "id": "kit", "at": { "quest": 654, "goal": "turnin" }, "rows": { "after": ["note The kit goes back."] } }
+		] });
+		let (out, rows) = run(seed, json!({}), fixes.clone(), &[654]);
+		assert!(
+			out.contains("  accept 654\n  collect 9439 @50.2,31.6 map 1446\n  use 9439 quest 654.2 @50.2,31.6 map 1446 -- Untested Hyena Sample\n  collect 9441 quest 654.2 @50.2,31.6 map 1446\n  collect 9440 quest 654.1"),
+			"{out}"
+		);
+		assert!(out.contains("  turnin 654\n  note The kit goes back.\n"), "{out}");
+		assert!(rows.iter().all(|r| r.state == "applied"), "{rows:?}");
+		let (again, rows) = run(&out, json!({}), fixes, &[654]);
+		assert_eq!(again, out, "each line once");
+		assert!(rows.iter().all(|r| r.state == "redundant"), "{rows:?}");
 	}
 
 	#[test]
@@ -2259,6 +2403,26 @@ mod tests {
 		] });
 		let (out, states) = fix_all(&[("forever/a.guide", seed)], &fixes);
 		assert_eq!(out[0], seed.replacen("  only Human,Priest\n  zone Stormwind City", "  only Human,Priest\n  when onquest 94774\n  zone Stormwind City", 1));
+		assert_eq!(states, ["applied"]);
+		let (again, states) = fix_all(&[("forever/a.guide", &out[0])], &fixes);
+		assert_eq!(again[0], out[0]);
+		assert_eq!(states, ["redundant"]);
+	}
+
+	#[test]
+	fn a_way_fix_keeps_the_door_before_a_hand_in_a_step_of_its_own() {
+		// #4467: the compiler makes a leveling step of places only a hidden via; the druids' building's south
+		// door before Mathrengyl, upstairs where the walking maps have no way, stays a step (`keep door`), for
+		// whoever it is for, after its `only` line. A door already kept is left as it is.
+		let seed = "guide forever/a\nzone Darnassus\n\nstep Darnassus\n  only NightElf,Druid\n  zone Darnassus\n  goto 35.8,11.6 \"Mathrengyl Bearwalker\"\n\nstep Mathrengyl Bearwalker\n  only Druid\n  turnin 5061\n";
+		let fixes = json!({ "fixes": [
+			{ "id": "enclave-door", "at": { "quest": 5061, "goal": "turnin" }, "way": { "keep": { "kind": "door", "reason": "the walking maps have no way up inside the druids' building: its south door first (#1338)" } } }
+		] });
+		let (out, states) = fix_all(&[("forever/a.guide", seed)], &fixes);
+		assert_eq!(
+			out[0],
+			seed.replacen("  only NightElf,Druid\n", "  only NightElf,Druid\n  keep door the walking maps have no way up inside the druids' building: its south door first (#1338)\n", 1)
+		);
 		assert_eq!(states, ["applied"]);
 		let (again, states) = fix_all(&[("forever/a.guide", &out[0])], &fixes);
 		assert_eq!(again[0], out[0]);

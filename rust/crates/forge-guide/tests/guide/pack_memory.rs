@@ -35,7 +35,7 @@ fn our_pack_ships_each_faction_s_guides_in_a_part_and_packs_spawn_spots_in_forma
 	let files = pack_files(&guides(), &manifest("guides", "Polestar_Guides"), &fixture_data());
 	let main = &files["Guides.lua"];
 	assert_match(main, r#"id = "forever/class/any""#);
-	assert_no_match(main, "forever/alliance/elwynn|forever/horde/durotar");
+	assert_no_match(main, r#"id = "forever/(alliance/elwynn|horde/durotar)""#);
 	assert_match(&files["../Polestar_Guides_Alliance/Guides.lua"], r#"id = "forever/alliance/elwynn""#);
 	assert_no_match(&files["../Polestar_Guides_Alliance/Guides.lua"], "forever/horde|forever/class");
 	assert_match(&files["../Polestar_Guides_Horde/Guides.lua"], r#"id = "forever/horde/durotar""#);
@@ -54,6 +54,26 @@ fn our_pack_ships_each_faction_s_guides_in_a_part_and_packs_spawn_spots_in_forma
 	assert_match(&files["Pack.lua"], r"format = 8,");
 }
 
+// The ids each faction part registers are listed in the pack's Guides.lua (Polestar.PartGuides), per faction
+// and per faction and race, so a saved tab loads the other faction's part only for a guide it has (#3924). A
+// community pack has no faction part and no index.
+#[test]
+fn our_pack_lists_each_faction_part_s_guide_ids_in_its_guides_lua_3924() {
+	let mut list = guides();
+	let warrior = guide("forever/alliance/human-warrior", Some("Alliance"));
+	warrior.set("races", v(&json!(["Human"])));
+	warrior.set("classes", v(&json!(["Warrior"])));
+	list.push(warrior);
+	let files = pack_files(&list, &manifest("guides", "Polestar_Guides"), &fixture_data());
+	assert_match(
+		&files["Guides.lua"],
+		r#"\nif Polestar\.PartGuides then Polestar\.PartGuides\("guides", \{\n\t\["Alliance"\] = "\\nforever/alliance/elwynn\\n",\n\t\["Alliance_Human"\] = "\\nforever/alliance/human-warrior\\n",\n\t\["Horde"\] = "\\nforever/horde/durotar\\n",\n\}\) end\n"#,
+	);
+	assert_match(&files["../Polestar_Guides_Alliance/Guides_Human.lua"], r#"id = "forever/alliance/human-warrior""#);
+	let community = pack_files(&list, &manifest("joe-routes", "PolestarPack_JoesRoutes"), &fixture_data());
+	assert_no_match(&community["Guides.lua"], "PartGuides");
+}
+
 #[test]
 fn a_community_pack_keeps_its_guides_together_and_its_spots_as_tables() {
 	let files = pack_files(&guides(), &manifest("joe-routes", "PolestarPack_JoesRoutes"), &fixture_data());
@@ -63,6 +83,34 @@ fn a_community_pack_keeps_its_guides_together_and_its_spots_as_tables() {
 	assert_match(main, r"spots = \{ \{ x = 43\.5, y = 9\.2, r = 110, n = 19 \}, \{ x = 47\.4, y = 9\.7, z = -12\.5, r = 4, alt = true \}");
 	assert_no_match(main, "spotsPacked");
 	assert_no_match(&files["PolestarPack_JoesRoutes.toc"], "X-Polestar-Format: 8");
+}
+
+// Side shelves (format 8): a guide of our pack that is not a leveling guide (class, profession, reputation,
+// collectible, ...) carries its steps as source, read in only when it is opened (Guides.Steps), in the pack
+// and in a faction part alike. It registers for every character (the guide menu lists it for anyone, so no
+// Polestar.PartWants), and its packed spots are inside the source. Leveling guides and a community pack's
+// guides keep their steps as tables.
+#[test]
+fn our_pack_s_side_shelf_guides_ship_their_steps_as_source_read_when_opened() {
+	let shelf = |id: &str, category: &str, faction: Option<&str>| {
+		let g = guide(id, faction);
+		g.set("category", v(&json!(category)));
+		g.set("classes", v(&json!(["DRUID"])));
+		g
+	};
+	let list = vec![guide("forever/alliance/elwynn", Some("Alliance")), shelf("forever/class/druid/bear-form", "Class", None), shelf("forever/professions/mining", "Professions", Some("Alliance"))];
+	let files = pack_files(&list, &manifest("guides", "Polestar_Guides"), &fixture_data());
+	let (main, part) = (&files["Guides.lua"], &files["../Polestar_Guides_Alliance/Guides.lua"]);
+	for text in [main, part] {
+		assert_match(text, r#"stepCount = 1,\n\t\t\tstepsSrc = "return \{\\n\\t\{\\n\\t\\ttitle = \\"Wolves\\""#);
+		assert_match(text, r#"spotsPacked = \\"43\.5,9\.2,,110,19;47\.4,9\.7,-12\.5,4,,1;50,50\.25,,15,2\\""#);
+		assert_no_match(text, "PartWants");
+	}
+	assert_match(main, r#"id = "forever/class/druid/bear-form""#);
+	assert_no_match(main, r"\n\t\t\tsteps = \{");
+	assert_match(part, r#"(?s)id = "forever/alliance/elwynn".*?\n\t\t\tsteps = \{\n.*?id = "forever/professions/mining".*?stepsSrc = "#);
+	let community = pack_files(&list, &manifest("joe-routes", "PolestarPack_JoesRoutes"), &fixture_data());
+	assert_no_match(&community["Guides.lua"], "stepsSrc");
 }
 
 #[test]
@@ -104,4 +152,37 @@ fn a_faction_part_the_build_no_longer_has_is_removed_another_folder_of_that_name
 	std::fs::create_dir(addons.join("Polestar_Guides_Horde")).unwrap();
 	std::fs::write(addons.join("Polestar_Guides_Horde/mine.lua"), "-- someone else").unwrap();
 	assert_match(&write(&guides()).unwrap_err(), "not a generated faction part");
+}
+
+#[test]
+fn a_community_pack_that_asks_loads_on_demand_faction_parts_and_steps_read_when_opened() {
+	let mut m = json!({ "id": "joe-routes", "title": "Joe's Routes", "author": "Joe", "version": "1.0.0", "license": "CC-BY-4.0", "folder": "PolestarPack_JoesRoutes" });
+	m["load"] = json!("on-demand");
+	let files = pack_files(&guides(), &v(&m), &fixture_data());
+	let main = &files["Guides.lua"];
+	assert_match(main, r#"id = "forever/class/any""#);
+	assert_no_match(main, "forever/alliance/elwynn|forever/horde/durotar");
+	let horde = &files["../PolestarPack_JoesRoutes_Horde/Guides.lua"];
+	assert_match(horde, r#"id = "forever/horde/durotar""#);
+	assert_match(&files["../PolestarPack_JoesRoutes_Alliance/Guides.lua"], r#"id = "forever/alliance/elwynn""#);
+	assert_match(
+		&files["../PolestarPack_JoesRoutes_Horde/PolestarPack_JoesRoutes_Horde.toc"],
+		r"## LoadOnDemand: 1\n## Dependencies: Polestar, PolestarPack_JoesRoutes\n## X-Polestar-Part: joe-routes\n## X-Polestar-Faction: Horde\n",
+	);
+	// Every guide's steps are source, read when the guide is opened; spots are packed (format 8).
+	for text in [main, horde] {
+		assert_match(text, r#"stepCount = 1,\n\t\t\tstepsSrc = "#);
+		assert_no_match(text, r"\n\t\t\tsteps = \{");
+		assert_match(text, "spotsPacked = ");
+	}
+	assert_match(&files["PolestarPack_JoesRoutes.toc"], r"## X-Polestar-Format: 8\n");
+}
+
+#[test]
+fn load_takes_only_on_demand() {
+	let d = forge_guide::manifest::validate_manifest(&v(&json!({ "id": "joe-routes", "title": "T", "author": "Joe", "version": "1", "license": "MIT", "load": "lazy" })), "pack.json", false, None);
+	assert!(d.iter().any(|d| d.severity == "error" && d.message.contains("load \"lazy\"")), "{:?}", d.iter().map(|d| &d.message).collect::<Vec<_>>());
+	let d =
+		forge_guide::manifest::validate_manifest(&v(&json!({ "id": "joe-routes", "title": "T", "author": "Joe", "version": "1", "license": "MIT", "load": "on-demand" })), "pack.json", false, None);
+	assert!(d.is_empty(), "{:?}", d.iter().map(|d| &d.message).collect::<Vec<_>>());
 }

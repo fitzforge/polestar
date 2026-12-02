@@ -19,7 +19,7 @@ return {
 
 	-- Step 3: Tabetha
 	-- {npc:6546} Tabetha · {area:508} Stonemaul Ruins · {zone:1413} Barrens
-	["{npc:6546}, a hermit, lives in a cottage deep in the marsh west of Theramore, just north of the {area:508}. Level 62-62 elites roam the east side of her farm, and swimming in passes level 42 Muckshells: come in from the west along the road from the {zone:1413}. Her cottage is no refuge: mobs follow you inside. Take both her quests."] = "{npc:6546}, eine Einsiedlerin, lebt in einem Häuschen tief im Sumpf westlich von Theramore, direkt nördlich der {area:508}. Elite der Stufe 62-62 streift durch die Ostseite ihrer Farm, und wer hineinschwimmt, kommt an Muckshells der Stufe 42 vorbei: Komm von Westen auf der Straße aus {zone:1413}. Ihr Häuschen ist kein Zufluchtsort: Mobs folgen dir hinein. Nimm beide ihrer Quests an.",
+	["{npc:6546}, a hermit, lives in a cottage deep in the marsh west of Theramore, just north of the {area:508}. Level 38-41 elites roam the east side of her farm, and swimming in passes level 42 Muckshells: come in from the west along the road from the {zone:1413}. Her cottage is no refuge: mobs follow you inside. Take both her quests."] = "{npc:6546}, eine Einsiedlerin, lebt in einem Häuschen tief im Sumpf westlich von Theramore, direkt nördlich der {area:508}. Elite der Stufe 38-41 streift durch die Ostseite ihrer Farm, und wer hineinschwimmt, kommt an Muckshells der Stufe 42 vorbei: Komm von Westen auf der Straße aus {zone:1413}. Ihr Häuschen ist kein Zufluchtsort: Mobs folgen dir hinein. Nimm beide ihrer Quests an.",
 
 	-- Step 4: Magus Tirth
 	-- {npc:6548} Magus Tirth · {area:439} Shimmering Flats · {zone:1441} Thousand Needles

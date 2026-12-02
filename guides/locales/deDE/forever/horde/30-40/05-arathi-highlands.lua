@@ -26,9 +26,9 @@ return {
 	-- {area:272} Tarren Mill
 	["Fly to {area:272}"] = "Flieg nach {area:272}",
 	-- {npc:4486} Genavie Callow · {area:340} Kargath
-[ "Warriors, Paladins, Rogues, Priests, Mages and Warlocks (not Hunters, Shamans or Druids): {npc:4486} stands beside the flight master. The Dabyrie family's farm lies on the road east through Arathi later in this guide, and your level 40 training brings you back to this flight master from {area:340}: she takes the heads then." ] = "Krieger, Paladine, Schurken, Priester, Zauberer und Hexen (nicht Jäger,...",
+	["Warriors, Paladins, Rogues, Priests, Mages and Warlocks (not Hunters, Shamans or Druids): {npc:4486} stands beside the flight master. The Dabyrie family's farm lies on the road east through Arathi later in this guide, and your level 40 training brings you back to this flight master from {area:340}: she takes the heads then."] = "Krieger, Paladine, Schurken, Priester, Magier und Hexenmeister (keine Jäger, Schamanen oder Druiden): {npc:4486} steht neben dem Flugmeister. Der Hof der Dabyries liegt später in diesem Guide an der Straße nach Osten durch Arathi, und dein Training auf Stufe 40 bringt dich von {area:340} zu diesem Flugmeister zurück: Dann nimmt sie die Köpfe entgegen.",
 	-- {npc:4486} Genavie Callow
-[ "{npc:4486}, beside the flight master" ] = "{npc:4486}, neben dem Flugmeister",
+	["{npc:4486}, beside the flight master"] = "{npc:4486}, neben dem Flugmeister",
 	-- {zone:1458} Undercity
 	["{zone:1458} flight master"] = "Flugmeister der {zone:1458}",
 
@@ -71,7 +71,7 @@ return {
 	["The {area:279} crater"] = "Der Krater von {area:279}",
 	-- {area:279} Dalaran · {npc:2411} Ricter · {npc:2412} Alina · {npc:2413} Dermot · {npc:2414} Kegan Darkmar
 	-- plural, as words: Worn Stone Tokens = {item:3714} Worn Stone Token · Kirin Tor Guards = {npc:246848} Kirin Tor Guard · Kirin Tor Enforcers = {npc:276215} Kirin Tor Enforcer
-	["From the south, walk up into the camp below the violet dome of {area:279}. {npc:2411}, {npc:2412} and {npc:2413} (33-33) stand together in the camp, {npc:2414} (35) a little west of them; each carries one Bloodstone piece. The Shield Guards and Theurgists (33-33) around them drop the Worn Stone Tokens: the ones on the camp's west side are furthest from the Guard's road.\nCareful: Kirin Tor Guards (55) attack the Horde on sight, and one of them patrols the road that comes down into the camp from the north-east and walks right up to the traitors: he has killed many players here. Watch for him, let him walk back up the road, then pull the traitors. Many of the camp's guards stand in linked pairs and others patrol alone. Arcane Sentries (55, elite) and Kirin Tor Enforcers (55) stand around the violet dome itself: keep to the camp below the rim."] = "Geh von Süden hinauf ins Lager unter der violetten Kuppel von {area:279}. {npc:2411}, {npc:2412} und {npc:2413} (33-33) stehen zusammen im Lager, {npc:2414} (35) etwas westlich von ihnen; jeder trägt ein Blutsteinstück. Die Schildwachen und Theurgen (33-33) um sie herum lassen die Abgenutzten Steinmarken fallen: Die auf der Westseite des Lagers sind am weitesten von der Straße der Wache entfernt.\nVorsicht: Wachen der Kirin Tor (55) greifen die Horde sofort an, und eine davon patrouilliert die Straße, die von Nordosten ins Lager herunterkommt, und läuft direkt bis zu den Verrätern: Sie hat hier schon viele Spieler getötet. Achte auf sie, lass sie die Straße wieder hinauflaufen, dann zieh die Verräter. Viele Wachen des Lagers stehen in verbundenen Paaren, andere patrouillieren allein. Arkane Wächter (55, Elite) und Vollstrecker der Kirin Tor (55) stehen um die violette Kuppel selbst: Bleib im Lager unterhalb des Rands.",
+	["From the south, walk up into the camp below the violet dome of {area:279}. {npc:2411}, {npc:2412} and {npc:2413} (33-34) stand together in the camp, {npc:2414} (35) a little west of them; each carries one Bloodstone piece. The Shield Guards and Theurgists (31-33) around them drop the Worn Stone Tokens: the ones on the camp's west side are furthest from the Guard's road.\nCareful: Kirin Tor Guards (55) attack the Horde on sight, and one of them patrols the road that comes down into the camp from the north-east and walks right up to the traitors: he has killed many players here. Watch for him, let him walk back up the road, then pull the traitors. Many of the camp's guards stand in linked pairs and others patrol alone. Arcane Sentries (55, elite) and Kirin Tor Enforcers (55) stand around the violet dome itself: keep to the camp below the rim."] = "Geh von Süden hinauf ins Lager unter der violetten Kuppel von {area:279}. {npc:2411}, {npc:2412} und {npc:2413} (33-34) stehen zusammen im Lager, {npc:2414} (35) etwas westlich von ihnen; jeder trägt ein Blutsteinstück. Die Schildwachen und Theurgen (31-33) um sie herum lassen die Abgenutzten Steinmarken fallen: Die auf der Westseite des Lagers sind am weitesten von der Straße der Wache entfernt.\nVorsicht: Wachen der Kirin Tor (55) greifen die Horde sofort an, und eine davon patrouilliert die Straße, die von Nordosten ins Lager herunterkommt, und läuft direkt bis zu den Verrätern: Sie hat hier schon viele Spieler getötet. Achte auf sie, lass sie die Straße wieder hinauflaufen, dann zieh die Verräter. Viele Wachen des Lagers stehen in verbundenen Paaren, andere patrouillieren allein. Arkane Wächter (55, Elite) und Vollstrecker der Kirin Tor (55) stehen um die violette Kuppel selbst: Bleib im Lager unterhalb des Rands.",
 	-- {item:279469} Grimy Key
 	["{item:279469}: an object to loot, by the traitors"] = "{item:279469}: ein Objekt zum Plündern, bei den Verrätern",
 	-- plural, as words: Worn Stone Tokens = {item:3714} Worn Stone Token
@@ -83,7 +83,7 @@ return {
 
 	-- Step 14: Gol'dir
 	-- {quest:535} Valik · {area:280} Strahnbrad · {npc:2431} Jailor Borhuin · {item:3704} Rusted Iron Key · {quest:503} Gol'dir
-	["Head north up the road past {quest:535}'s camp to {area:280}, the Syndicate-held village (34). {npc:2431} carries the {item:3704}; {quest:503} sits in a cage in the house on the north side.\nCareful: Stealthed Syndicate spies roam {area:280}, and the buildings hold many Syndicate mobs, mages among them."] = "Geh die Straße nach Norden hinauf am Lager von {quest:535} vorbei nach {area:280}, dem vom Syndikat gehaltenen Dorf (34). {npc:2431} trägt den {item:3704}; {quest:503} sitzt in einem Käfig im Haus an der Nordseite.\nVorsicht: Getarnte Syndikat-Spione streifen durch {area:280}, und die Gebäude beherbergen viele Syndikat-Mobs, darunter Magier.",
+	["Head north up the road past {quest:535}'s camp to {area:280}, the Syndicate-held village (35-37). {npc:2431} carries the {item:3704}; {quest:503} sits in a cage in the house on the north side.\nCareful: Stealthed Syndicate spies roam {area:280}, and the buildings hold many Syndicate mobs, mages among them."] = "Geh die Straße nach Norden hinauf am Lager von {quest:535} vorbei nach {area:280}, dem vom Syndikat gehaltenen Dorf (35-37). {npc:2431} trägt den {item:3704}; {quest:503} sitzt in einem Käfig im Haus an der Nordseite.\nVorsicht: Getarnte Syndikat-Spione streifen durch {area:280}, und die Gebäude beherbergen viele Syndikat-Mobs, darunter Magier.",
 	["Inside"] = "Drinnen",
 	-- {quest:503} Gol'dir
 	["Find where {quest:503} is held, on the top floor"] = "Finde heraus, wo {quest:503} festgehalten wird, im obersten Stockwerk",
@@ -123,13 +123,13 @@ return {
 
 	-- Step 20: Dabyrie's Farmstead
 	-- {npc:4481} Marcel Dabyrie · {npc:4479} Fardel Dabyrie · {npc:4480} Kenata Dabyrie
-[ "On along the road east: the Dabyrie farm lies just north of it. {npc:4481} (34) and {npc:4479} (33) Dabyrie walk the farm's western yard among their Laborers and Militia (35-35); {npc:4480} (35) stands at the farm's north-eastern edge." ] = "Entlang der Straße östlich: das Dabyrie-Hof liegt direkt nördlich...",
+	["On along the road east: the Dabyrie farm lies just north of it. {npc:4481} (34) and {npc:4479} (33) Dabyrie walk the farm's western yard among their Laborers and Militia (30-32); {npc:4480} (35) stands at the farm's north-eastern edge."] = "Weiter entlang der Straße nach Osten: die Dabyrie-Farm liegt direkt nördlich davon. {npc:4481} (34) und {npc:4479} (33) Dabyrie laufen im westlichen Hof der Farm zwischen ihren Laborers und Militia (30-32) umher; {npc:4480} (35) steht am nordöstlichen Rand der Farm.",
 	-- {item:5832} Marcel's Head · {npc:4481} Marcel Dabyrie
-[ "{item:5832}, from {npc:4481}" ] = "{item:5832}, von {npc:4481}",
+	["{item:5832}, from {npc:4481}"] = "{item:5832}, von {npc:4481}",
 	-- {item:5831} Fardel's Head · {npc:4479} Fardel Dabyrie
-[ "{item:5831}, from {npc:4479}" ] = "{item:5831}, von {npc:4479}",
+	["{item:5831}, from {npc:4479}"] = "{item:5831}, von {npc:4479}",
 	-- {item:5830} Kenata's Head · {npc:4480} Kenata Dabyrie
-[ "{item:5830}, from {npc:4480}" ] = "{item:5830}, von {npc:4480}",
+	["{item:5830}, from {npc:4480}"] = "{item:5830}, von {npc:4480}",
 
 	-- Step 21: The Shards of Myzrael
 	-- {object:138492} Shards of Myzrael
@@ -148,7 +148,7 @@ return {
 	-- Step 23: Stromgarde quests for a group
 	["Stromgarde quests for a group"] = "Stromgarde-Quests für eine Gruppe",
 	-- {npc:2703} Zengu · {quest:639} Sigil of Strom
-	["{npc:2703}'s {quest:639} drops from the elite Syndicate (37) in Stromgarde's ruins, the west of the highlands. Great XP if you have a group for it: the route passes Stromgarde on its way to the inner circle."] = "{quest:639} von {npc:2703} fällt von den Elite-Syndikatsleuten (37) in den Ruinen von Stromgarde, im Westen des Hochlands. Tolle EP, wenn du eine Gruppe dafür hast: Die Route kommt auf dem Weg zum inneren Kreis an Stromgarde vorbei.",
+	["{npc:2703}'s {quest:639} drops from the elite Syndicate (35-38) in Stromgarde's ruins, the west of the highlands. Great XP if you have a group for it: the route passes Stromgarde on its way to the inner circle."] = "{quest:639} von {npc:2703} fällt von den Elite-Syndikatsleuten (35-38) in den Ruinen von Stromgarde, im Westen des Hochlands. Tolle EP, wenn du eine Gruppe dafür hast: Die Route kommt auf dem Weg zum inneren Kreis an Stromgarde vorbei.",
 
 	-- Step 24: Drywhisker Gorge
 	["North-east of Hammerfall the Drywhisker kobolds mine the gorge; the Kobolds at the mouth and the Diggers and Surveyors deeper in all drop the Motes of Myzrael.\nCareful: Every kobold type runs off for help when low on health (Kobolds at 30%, Surveyors and Diggers at 15%), which can pull more of them."] = "Nordöstlich von Hammerfall bauen die Drywhisker-Kobolde in der Schlucht ab; die Kobolde am Eingang und die Gräber und Landvermesser weiter drinnen lassen alle die Myzrael-Splitter fallen.\nVorsicht: Jede Koboldart rennt bei niedriger Gesundheit los, um Hilfe zu holen (Kobolde bei 30%, Landvermesser und Gräber bei 15%), was weitere von ihnen heranziehen kann.",
@@ -210,7 +210,7 @@ return {
 	-- Step 34: Boulderfist quests for a group
 	["Boulderfist quests for a group"] = "Boulderfist-Quests für eine Gruppe",
 	-- {npc:2771} Drum Fel · {quest:678} Call to Arms · {npc:2772} Korin Fel · {quest:680} The Real Threat
-	["{npc:2771}'s next {quest:678} and {npc:2772}'s {quest:680} are the elite ogres (38) in Stromgarde's ogre quarter, on the same group trip as the Sigil."] = "Die nächste {quest:678} von {npc:2771} und {quest:680} von {npc:2772} sind die Elite-Oger (38) im Ogerviertel von Stromgarde, auf demselben Gruppenausflug wie das Siegel.",
+	["{npc:2771}'s next {quest:678} and {npc:2772}'s {quest:680} are the elite ogres (38-40) in Stromgarde's ogre quarter, on the same group trip as the Sigil."] = "Die nächste {quest:678} von {npc:2771} und {quest:680} von {npc:2772} sind die Elite-Oger (38-40) im Ogerviertel von Stromgarde, auf demselben Gruppenausflug wie das Siegel.",
 	-- {npc:2772} Korin Fel
 	["{npc:2772}, beside him"] = "{npc:2772}, neben ihm",
 
@@ -246,7 +246,7 @@ return {
 	-- {area:328} The Drowned Reef
 	["{area:328}: kill these as you meet them"] = "{area:328}: Töte diese, sobald sie dir begegnen",
 	-- plural, as words: Daggerspine Raiders = {npc:2595} Daggerspine Raider
-[ "Careful: west of the cove the Daggerspine Raiders and Sorceresses (38-40) stand close together on the shore: pull them one at a time. The two wrecks lie in the shallows off it, the charts and logs inside them; the gems lie on the sea floor around the wrecks.\nCareful: the charts and logs lie deep inside the wrecks: watch your breath bar and come up between them; a water breathing potion makes it easy." ] = "Achtung: westlich der Bucht halten die Messerstacheln-Räuber und Zauberhexe...",
+	["Careful: west of the cove the Daggerspine Raiders and Sorceresses (38-40) stand close together on the shore: pull them one at a time. The two wrecks lie in the shallows off it, the charts and logs inside them; the gems lie on the sea floor around the wrecks.\nCareful: the charts and logs lie deep inside the wrecks: watch your breath bar and come up between them; a water breathing potion makes it easy."] = "Vorsicht: Westlich der Bucht stehen die Daggerspine Räuber und Zauberhexerinnen (38-40) dicht gedrängt am Ufer: Zieh sie einzeln. Die beiden Wracks liegen in den Untiefen davor, die Karten und Logbücher darin; die Edelsteine liegen auf dem Meeresboden um die Wracks herum.\nVorsicht: Die Karten und Logbücher liegen tief in den Wracks: Achte auf deine Atemleiste und komm zwischen ihnen wieder hoch; ein Unterwasseratmungstrank macht es leicht.",
 	["Underwater"] = "Unter Wasser",
 
 	-- Step 43: Faldir's Cove

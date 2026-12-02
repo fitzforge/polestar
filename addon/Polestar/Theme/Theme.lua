@@ -584,6 +584,19 @@ local function lightestOf(pal)
 	return { p[1] + (w[1] - p[1]) * a, p[2] + (w[2] - p[2]) * a, p[3] + (w[3] - p[3]) * a }
 end
 
+-- The guide kinds' colours (docs/skins/reference.md, "Tokens"): a recipe's skill-up colour (craftOrange,
+-- craftYellow, craftGreen, craftGrey). A skin's own, else the game's colour held to the subject colours' 4.5:1 on
+-- the lightest place a name sits: a light look's darken toward its ink.
+Theme.KIND_COLOURS = { craftOrange = { 1, 0.502, 0.251 }, craftYellow = { 1, 0.882, 0.302 }, craftGreen = { 0.251, 0.749, 0.251 },
+	craftGrey = { 0.627, 0.627, 0.627 } }
+function Theme.kindColours(out)
+	local lightest = lightestOf(out)
+	for name, c in pairs(Theme.KIND_COLOURS) do
+		if not out[name] then out[name] = { liftTo(lightest, out.text, c) } end
+		out[name][4] = 1
+	end
+end
+
 -- The subject and status colours a player may set their own of
 -- (ui.colors.<name>), in the order the options list them.
 Theme.SUBJECTS = { "npc", "quest", "item", "place", "object", "area", "dungeon", "rare", "skill", "spell", "faction",
@@ -939,6 +952,7 @@ local function resolveSkin(skin)
 	out.arrowText = copy(out.arrow)
 	out.arrowNearText = copy(out.arrowNear)
 	out.arrowGlow = copy(stoks and stoks.glow or out.arrowNear)
+	Theme.kindColours(out)
 	return out
 end
 
@@ -1057,6 +1071,7 @@ local function resolve(id, schemeKey)
 	derived("inputBg", { out.shade[1], out.shade[2], out.shade[3], 0.35 })
 	derived("accent2", { r, g, b, 1 })
 	out.arrowGlow = copy(stoks and stoks.glow or out.arrowNear)
+	Theme.kindColours(out)
 	out.skin, out.skinId = "polestar", id
 	return out
 end
@@ -1575,7 +1590,12 @@ do
 	end
 	-- The children as GetChildren returns them, with no table made: a lookup
 	-- that misses walks every scoped window, and the settings window's rows miss
-	-- often as they are built.
+	-- often as they are built. Within a pass over every string (Fonts.pass:
+	-- false until its walk, true after it) the frames stand still, so the pass
+	-- walks once and a parent the walk did not reach is outside: a look
+	-- setting changed with the settings window open walked the scoped windows
+	-- once for each of its hundreds of rows' parents (Fitz's 0.4.3-rc probe,
+	-- 427 ms frames).
 	function markChildren(key, ...)
 		for i = 1, select("#", ...) do markScope((select(i, ...)), key) end
 	end
@@ -1585,7 +1605,10 @@ do
 		local key = Fonts.frames[p]
 		if key ~= nil then return key or nil end
 		if Fonts.outside[p] then return nil end
-		for frame, k in pairs(Fonts.scopes) do markScope(frame, k) end
+		if Fonts.pass ~= true then
+			for frame, k in pairs(Fonts.scopes) do markScope(frame, k) end
+			if Fonts.pass == false then Fonts.pass = true end
+		end
 		key = Fonts.frames[p]
 		if key == nil then Fonts.outside[p] = true end
 		return key or nil
@@ -1722,6 +1745,83 @@ function Theme.Approx(face)
 	return file and APPROX_FACES[file:lower()] and "\226\137\136" or "~"
 end
 
+-- The middle dot "·" (U+00B7) joins Polestar's text everywhere ("3/10 · 1/8",
+-- "Level 14  ·  New spells"), in its own strings, the translations and the
+-- guide texts. A face without it draws a box (#4015): the ruRU client font
+-- (FRIZQT___CYR), and on a Russian client a face Polestar does not know (a
+-- picked or EllesmereUI's font is often the client's own there). Such a face
+-- gets "-" in its place, which every font has. Precomputed from each file's
+-- cmap: Polestar's faces and the bundled skins' (tests/separator-glyph.test.js
+-- checks them), the enUS client font, and the Chinese and Korean client fonts
+-- (their character sets, GB2312, Big5 and KS X 1001, all have the dot).
+-- (One table: the file's main chunk is near Lua's limit of locals.)
+local Dot = {
+	CHAR = "\194\183",
+	FACES = {},
+	NONE = { ["frizqt___cyr.ttf"] = true },
+	SIDES = { "TextLeft", "TextRight" },
+	-- Theme.Font's strings drawn in a face without it (Dot.undo).
+	less = setmetatable({}, { __mode = "k" }),
+}
+for _, file in ipairs({
+	"inter-regular.ttf", "inter-medium.ttf", "inter-semibold.ttf",
+	"firasans-regular.ttf", "firasans-medium.ttf", "firasans-semibold.ttf",
+	"opensans-regular.ttf", "opensans-bold.ttf",
+	"barlowsemicondensed-light.ttf", "barlowsemicondensed-regular.ttf", "barlowsemicondensed-medium.ttf",
+	"frizqt__.ttf", "arkai_t.ttf", "arkai_c.ttf", "arhei.ttf", "2002.ttf",
+}) do Dot.FACES[file] = true end
+Theme.DOT_FACES = Dot.FACES
+
+-- Whether the font file `face` (a path; nil: the face Polestar's text is
+-- drawn in now) has "·".
+function Theme.HasDot(face)
+	if face == nil then face = Theme.FontSpec("body") end
+	local file = type(face) == "string" and face:match("([^\\/]+)$")
+	file = file and file:lower()
+	if file and Dot.FACES[file] then return true end
+	if file and Dot.NONE[file] then return false end
+	return not (GetLocale and GetLocale() == "ruRU")
+end
+
+-- -> "·" | "-": the separator for text drawn in `face` (nil: Polestar's).
+function Theme.Dot(face)
+	return Theme.HasDot(face) and Dot.CHAR or "-"
+end
+
+-- `text` as drawn in `face`: each "·" a "-" when the face has none.
+function Theme.DotText(text, face)
+	if type(text) ~= "string" or not text:find(Dot.CHAR, 1, true) or Theme.HasDot(face) then return text end
+	return (text:gsub(Dot.CHAR, "-"))
+end
+
+-- `text` as the game's tooltip font draws it (Theme.DotText), for a line
+-- Polestar adds to a game tooltip. -> text (nil and non-strings as given)
+function Theme.TipText(text)
+	if type(text) ~= "string" or not text:find(Dot.CHAR, 1, true) then return text end
+	local face = GameTooltipText and GameTooltipText.GetFont and (GameTooltipText:GetFont()) or STANDARD_TEXT_FONT
+	return Theme.DotText(text, face)
+end
+
+-- The game tooltip's lines (or another tooltip of the game's kind) as their
+-- face draws them (Theme.DotText): Polestar's tooltips take it before they
+-- show. The game's tooltip font on a Russian client has no "·".
+function Theme.TipDots(tip)
+	local name = tip and tip.NumLines and tip.GetName and tip:GetName()
+	if not name then return end
+	local n = tip:NumLines()
+	if type(n) ~= "number" then return end
+	for i = 1, n do
+		for _, side in ipairs(Dot.SIDES) do
+			local fs = _G[name .. side .. i]
+			local text = fs and fs.GetText and fs:GetText()
+			if text and text:find(Dot.CHAR, 1, true) and fs.GetFont then
+				local shown = Theme.DotText(text, (fs:GetFont()))
+				if shown ~= text then fs:SetText(shown) end
+			end
+		end
+	end
+end
+
 -- An edit box made without a template draws with a font object it shares
 -- (the chat box's, as #1896's report has it), and its font calls can write
 -- through to that object: Polestar's text size then sized the text being
@@ -1746,6 +1846,54 @@ function Theme.OwnFont(region)
 	ownFonts[region] = font
 end
 
+-- Forever leaves a string blank after a new font until its text changes
+-- (the options' values and tiles after a skin change): set it again. Not an
+-- edit box the player is in: setting its text again drops their cursor and
+-- selection (#1753: the report box selected for Ctrl+C).
+local function textAgain(fs)
+	if fs.HasFocus and fs:HasFocus() then return end
+	local text = fs.GetText and fs:GetText()
+	if text and text ~= "" then
+		fs:SetText(text .. " ")
+		fs:SetText(text)
+	end
+end
+
+-- A face shipped in an addon's folder (Polestar's own, a skin's, EllesmereUI's)
+-- may not be loaded yet where the first string takes it, at the first login
+-- of a session: the text set in it stays blank until it is set again (#4560).
+-- So the strings that take such a face before its first frame is out set
+-- their text again a frame later, once per face: the face is ready after
+-- that, and strings that take it later are left alone. The client's own
+-- fonts are always loaded. Font strings only: an edit box's text set again
+-- would run its search.
+Fonts.ready = {} -- addon font file -> true: its first frame has passed
+Fonts.waiting = {} -- addon font file -> true: strings wait for it
+Fonts.strings = setmetatable({}, { __mode = "k" }) -- fontString -> true: its text to set again
+Fonts.queued = false
+function Fonts.again()
+	Fonts.queued = false
+	for path in pairs(Fonts.waiting) do
+		Fonts.ready[path] = true
+		Fonts.waiting[path] = nil
+	end
+	local waiting = Fonts.strings
+	Fonts.strings = setmetatable({}, { __mode = "k" })
+	for fs in pairs(waiting) do
+		if fs.GetObjectType and fs:GetObjectType() == "FontString" then textAgain(fs) end
+	end
+end
+function Fonts.later(fs, path)
+	if type(path) ~= "string" or Fonts.ready[path] or not path:find("^Interface\\AddOns\\") then return end
+	if not Fonts.queued then
+		if not (C_Timer and C_Timer.After) then return end
+		Fonts.queued = true
+		ns.After(0, Fonts.again)
+	end
+	Fonts.waiting[path] = true
+	Fonts.strings[fs] = true
+end
+
 -- Keep a widget's typography when the face already matches (e.g. a colour
 -- refresh or a reused map pin). A missing font may return false or raise.
 -- -> true when the string took a new font
@@ -1756,7 +1904,10 @@ function Theme.SetFace(fs, path, size, flags)
 	local fallback = gameFont()
 	if path ~= fallback then
 		local ok, loaded = pcall(fs.SetFont, fs, path, size, flags)
-		if ok and loaded then return true end
+		if ok and loaded then
+			Fonts.later(fs, path)
+			return true
+		end
 	end
 	fs:SetFont(fallback, size, flags)
 	return true
@@ -1876,20 +2027,16 @@ do
 	end
 end
 
--- Forever leaves a string blank after a new font until its text changes
--- (the options' values and tiles after a skin change): set it again. Not an
--- edit box the player is in: setting its text again drops their cursor and
--- selection (#1753: the report box selected for Ctrl+C).
-local function textAgain(fs)
-	if fs.HasFocus and fs:HasFocus() then return end
-	local text = fs.GetText and fs:GetText()
-	if text and text ~= "" then
-		fs:SetText(text .. " ")
-		fs:SetText(text)
-	end
-end
-
 local retextQueued = false
+
+-- A string drawn in a face without "·" (Theme.HasDot): each "·" its text gets
+-- is drawn as "-" (#4015), whoever set it (a join, a translation, a guide
+-- text). Not an edit box: the text there is the player's, or one they copy.
+function Dot.undo(fs)
+	if not Dot.less[fs] then return end
+	local text = fs:GetText()
+	if type(text) == "string" and text:find(Dot.CHAR, 1, true) then fs:SetText((text:gsub(Dot.CHAR, "-"))) end
+end
 
 local function paintFont(fs, role)
 	local scope = Fonts.scopeOf(fs)
@@ -1907,8 +2054,10 @@ local function paintFont(fs, role)
 	if flat[fs] and flags then flags = flags:gsub("THICKOUTLINE", ""):gsub("OUTLINE", ""):gsub("^,+", ""):gsub(",+$", ""):gsub(",,+", ",") end
 	local changed = Theme.SetFace(fs, path, size, flags)
 	paintShadow(fs)
+	Dot.less[fs] = (not (fs.GetObjectType and fs:GetObjectType() == "EditBox") and not Theme.HasDot(path)) or nil
 	-- Its text again only after a new font (the string it drew stays as it was otherwise).
 	if changed then textAgain(fs) end
+	Dot.undo(fs)
 end
 
 -- New text in another script than the font drawn (a name in Chinese, #353):
@@ -1916,6 +2065,7 @@ end
 local function retext(fs)
 	local role = fonted[fs]
 	if role and (Theme.ScriptFont(fs:GetText()) or false) ~= scripted[fs] then paintFont(fs, role) end
+	Dot.undo(fs)
 end
 
 function Theme.Font(fs, role)
@@ -2991,7 +3141,10 @@ do
 		walked = nil
 		if not ok then error(err, 0) end
 		if Fonts.moved() then
-			for fs, role in pairs(fonted) do paintFont(fs, role) end
+			Fonts.pass = false
+			local ok2, err2 = pcall(function() for fs, role in pairs(fonted) do paintFont(fs, role) end end)
+			Fonts.pass = nil
+			if not ok2 then error(err2, 0) end
 		end
 	end
 end
@@ -3311,17 +3464,20 @@ if ns.RegisterMigration then
 	end)
 end
 
--- The settings window drew at 0.8 x ui.menuScale and draws at 0.92 x it now
--- (W.SETTINGS_SCALE_BASE, 0.8 x 1.15): a scale the player set is divided by
--- 1.15 once, to the nearest 1 % within the slider's 70-140 %, so the window
--- keeps the size they chose (115 % reads 100 %). Runs after "pickerScale",
--- which copies the old number to the guides window.
+-- The settings window draws at 0.92 x ui.menuScale now (W.SETTINGS_SCALE_BASE).
+-- A release (0.4.2 and before) drew it at 1 x the setting, so a scale saved
+-- there is divided by 0.92; a 0.4.3 preview drew it at 0.8 x (a profile that
+-- ran "pickerScale" before this pass is one), so its scale is divided by 1.15.
+-- Either way the window draws at the scale its player chose, within the
+-- slider's 70-140 % (a release's 130 % and 140 % draw at 0.92 x 140 %, the
+-- most there is). Runs after "pickerScale", which copies the old number to
+-- the guides window.
 if ns.RegisterMigration then
-	ns.RegisterMigration("menuScale092", function(s)
+	ns.RegisterMigration("menuScale092", function(s, ran)
 		local ui = s.ui
 		local v = type(ui) == "table" and tonumber(ui.menuScale)
 		if not v then return end
-		v = math.min(1.4, math.max(0.7, math.floor(v / 1.15 * 100 + 0.5) / 100))
+		v = math.min(1.4, math.max(0.7, v / (ran.pickerScale and 1.15 or 0.92)))
 		ui.menuScale = v ~= 1 and v or nil
 	end)
 end
