@@ -122,7 +122,12 @@ end
 -- <prefix>DB, <prefix>. The buttons are children of the menu from login (they
 -- are shown and placed only in EllesmereUI's own layout hook, after ours has
 -- chosen), so they are found there by the end of their names, and the prefix
--- is what is left of it. ElvUI's button ends alike and is its own case.
+-- is what is left of it: EllesmereUI, or a standalone build's (it starts
+-- EUI), so another addon's *_GameMenuButton (ElvUI's among them) is not
+-- taken for it.
+local function euiPrefix(p)
+	return p ~= nil and (p == "EllesmereUI" or p:find("^EUI") ~= nil)
+end
 local function ellesmere()
 	local menu = _G.GameMenuFrame
 	local main, unlock, prefix
@@ -131,9 +136,9 @@ local function ellesmere()
 			local name = c ~= button and c ~= spacer and c.GetName and c:GetName()
 			if type(name) == "string" then
 				local p = name:match("^(.+)_GameMenuButton$")
-				if p and p ~= "ElvUI" then main, prefix = c, p end
+				if euiPrefix(p) then main, prefix = c, p end
 				p = name:match("^(.+)_UnlockMenuButton$")
-				if p and p ~= "ElvUI" then unlock, prefix = c, p end
+				if euiPrefix(p) then unlock, prefix = c, p end
 			end
 		end
 	end
