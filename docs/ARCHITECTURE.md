@@ -2217,7 +2217,13 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   (`Own.remap`). The live state they read already re-evaluates the guide
   (quest log, `BAG_UPDATE_DELAYED`, zone changes, `PLAYER_LEVEL_UP`,
   `PLAYER_XP_UPDATE`, `HEARTHSTONE_BOUND`, `PLAYER_MONEY`, `GEAR_UPDATED`), and `Engine.ChooseDungeon`
-  asks for an update itself. A `level` predicate with `frac`
+  asks for an update itself. A bag change re-evaluates only when an item
+  count or worn state Polestar has read (`Compat.GetItemCount`,
+  `Compat.IsItemEquipped`) reads differently now (`Compat.ItemsChanged`,
+  `Own.bagsChanged`), or once a guide has asked for a `when upgrade` verdict
+  (`Own.upgradeAsked`, which reads the bags as a whole; the bags' own
+  `GEAR_UPDATED` waits for it too): an item no step reads, looted, sold or
+  moved, costs no evaluation (`perf-bag-eval.rs`). A `level` predicate with `frac`
   (`when level>=12.5`) compares the level plus the share of it done
   (XP / XPMax) with `n + frac`.
 - **Along the way.** A step with `along` (format 4; GUIDE_FORMAT, "Along
