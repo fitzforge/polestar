@@ -141,6 +141,31 @@ function fishOf(map, on) {
 	return fish;
 }
 
+// The fish that bites at a fishing-location object's spots (fishing.js PAGLE_FISH), or null.
+function objectItem(object) {
+	const f = require('./fishing').PAGLE_FISH.find((x) => x.object === Number(object));
+	return f ? f.item : null;
+}
+
+// Nat Pagle's fish at a water of its fishing location's spots `on` (pointsOf with `object`: no stand of their own):
+// the catches of `item` recorded at the zone's stands (fishing-waters.json) within STAND_REACH yards of a spot, and
+// the people at those stands. -> { catches, people }. Without it the waters of a step tie at no catches and the
+// first by name is taken: Stranglethorn's Blue Sailfin went to the Gurubashi Arena shore, where no Sailfin is
+// recorded, ahead of the coast by Grom'gol, where the most are (#4968).
+function recordedCatches(ctx, map, on, item) {
+	let catches = 0;
+	let people = 0;
+	for (const s of (W.load()[map] || {}).stands || []) {
+		const n = (s.fish || {})[item] || 0;
+		if (!n) continue;
+		const pt = ctx.project.point(map, s.x, s.y, s.f || 'e');
+		if (!on.some((p) => dist(p.pt, pt) <= STAND_REACH)) continue;
+		catches += n;
+		people += s.people;
+	}
+	return { catches, people };
+}
+
 const waterCache = new WeakMap();
 function waters(ctx, map, faction, object = null) {
 	let byKey = waterCache.get(ctx.data);
@@ -159,10 +184,12 @@ function waters(ctx, map, faction, object = null) {
 		const zoneName = ((ctx.data.zones || {})[String(map)] || {}).name;
 		const near = (a) => a.near || a.name === zoneName || !WATER_NAME.test(a.name);
 		const byName = new Map();
+		// A fishing location's spots carry no stand: their water counts that fish's recorded catches by them.
+		const item = object ? objectItem(object) : null;
 		for (const a of found) {
 			const k = `${a.name}|${near(a)}`;
 			const b = byName.get(k);
-			const catches = (x) => x.on.reduce((s, p) => s + (p.stand ? p.stand.catches : 0), 0);
+			const catches = (x) => (item ? recordedCatches(ctx, map, x.on, item).catches : x.on.reduce((s, p) => s + (p.stand ? p.stand.catches : 0), 0));
 			if (!b || a.level < b.level || (a.level === b.level && catches(a) > catches(b))) byName.set(k, a);
 		}
 		const subs = subzonesOf(ctx, map);
@@ -220,6 +247,8 @@ function waters(ctx, map, faction, object = null) {
 			const named = best && areaNamed(ctx.data.areas, best.name, ((ctx.data.zones || {})[String(map)] || {}).areaId);
 			if (named) w.full = Math.max(w.full, fullOf(map, named.id));
 		}
+		// Nat Pagle's fish: the waters players caught it at come first (most fished), not the first by name (#4968).
+		if (item) for (const w of out) Object.assign(w, recordedCatches(ctx, map, w.on, item));
 	}
 	// A water the arrow can lead to: its outline safe (outlineSafe) and a fishing stand at its shore (standsOf).
 	const safe = out.filter((w) => outlineSafe(ctx, w, faction) && (w.stands = standsOf(ctx, w)).length > 0);
@@ -533,4 +562,4 @@ function waterLine(ctx, rec) {
 	return line;
 }
 
-module.exports = { waters, pickWaters, pickAll, startGuard, homeWaters, standsOf, waterRecord, waterLine, bites, poolsFor, fullOf, perCatch, sideOf, POOL_FISH, FULL_BY_AREA, FULL_ASSUMED, CATCHES_A_LAP, LAP_SECONDS, BITES };
+module.exports = { waters, pickWaters, pickAll, startGuard, homeWaters, standsOf, recordedCatches,waterRecord, waterLine, bites, poolsFor, fullOf, perCatch, sideOf, POOL_FISH, FULL_BY_AREA, FULL_ASSUMED, CATCHES_A_LAP, LAP_SECONDS, BITES };
