@@ -111,3 +111,58 @@ emit({ labels = labels, plain = Polestar.UI.GuideLabel({ title = "Early Zone", m
 	assert.deepEqual(out.labels, ['6-11 Elwynn Forest · Test', '6-11 Elwynn Forest · Other Pack']);
 	assert.match(out.plain, /^Early Zone \(10.12\)$/);
 });
+
+// Our guides as shipped: the index (each guide read once, as its source
+// writes it, and not at all without a quest) is the one reading every guide
+// in full gives, for a character of each side; no guide is left read in.
+test('our guides: the index is the one reading every guide in full gives, and leaves no guide read in', () => {
+	for (const [faction, race] of [['Horde', 'Orc'], ['Alliance', 'Human']]) {
+		const [out] = runAddon({
+			stubs: ['stub_world.lua'],
+			before: `stub.world.faction, stub.world.race, stub.world.raceName = "${faction}", "${race}", "${race}"`,
+			addons: ['Polestar', 'Polestar_Guides'],
+			login: true,
+			script: `
+local QG, G, C = Polestar.QuestGuides, Polestar.Guides, Polestar.Compat
+QG.BuildNow()
+local player = C.GetPlayerInfo()
+local tabs = Polestar.Engine.TabIds()
+local stray, want, got = {}, {}, {}
+for _, h in ipairs(G.List()) do
+	local def = G.Get(h.id)
+	if G.StepsDeferred(def) and rawget(def, "steps") ~= nil and not tabs[h.id] then stray[#stray + 1] = h.id end
+end
+for _, h in ipairs(G.List()) do
+	if G.GuideMatches(h, player) then
+		local steps, fresh = G.Peek(h.id)
+		for _, step in ipairs(steps or {}) do
+			if G.Matches(step.only, player) then
+				for _, goal in ipairs(step.goals) do
+					local q = goal.quest
+					if type(q) == "number" and G.Matches(goal.only, player) then
+						local bit = goal.t == "accept" and QG.ACCEPT or goal.t == "turnin" and QG.TURNIN or QG.WORK
+						local k = q .. " " .. h.id
+						local had = want[k] or 0
+						if had % (bit * 2) < bit then want[k] = had + bit end
+					end
+				end
+			end
+		end
+		G.Unpeek(h.id, fresh)
+	end
+end
+local qs = {}
+for k in pairs(want) do qs[tonumber(k:match("^%d+"))] = true end
+for q in pairs(qs) do
+	for _, e in ipairs(QG.For(q) or {}) do got[q .. " " .. e.guide.id] = e.roles end
+end
+local diff, n = {}, 0
+for k, v in pairs(want) do n = n + 1 if got[k] ~= v then diff[#diff + 1] = k end end
+for k in pairs(got) do if not want[k] then diff[#diff + 1] = k end end
+emit({ n = n, diffs = #diff, diff = table.concat(diff, ", "):sub(1, 300), strays = #stray, stray = table.concat(stray, ", ") })`,
+		}).emitted;
+		assert.ok(out.n > 100, `${faction}: our guides' quests are indexed (${out.n})`);
+		assert.equal(out.diffs, 0, `${faction}: the index differs from reading every guide in full: ${out.diff}`);
+		assert.equal(out.strays, 0, `${faction}: guides left read in by the index: ${out.stray}`);
+	}
+});
