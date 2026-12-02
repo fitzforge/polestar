@@ -20,5 +20,6 @@ mod mutants_cases;
 mod mutants_honest;
 mod mutants_walk;
 mod report_parity;
+mod seed_object_items;
 mod seed_parity;
 mod seeded;
