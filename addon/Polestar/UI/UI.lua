@@ -91,6 +91,44 @@ function UI.MapName(map)
 	return mapName(map) or (map and format(L["Map %d"], map)) or nil
 end
 
+-- Where a place is, as the guide window names it (the line under a step's person, the Location tooltips): its
+-- map's name. A place the data puts on a continent's own map, having no zone map of its own (Maraudon's outer
+-- caves, Techbot outside Gnomeregan, the Deadmines' outer mine), never reads "Kalimdor" or "Eastern Kingdoms":
+-- near the way in of the open dungeon guide's dungeon it is "Maraudon, outside the instance"; elsewhere, the zone
+-- the client finds at that spot. Its continent coordinates are not the ones the game shows a player there, so
+-- the Location line leaves them out. -> name, coordinates (true: show the place's x, y with it)
+local OUTSIDE_YARDS = 800 -- how far from a dungeon's way in its outer caves and mines reach
+function UI.PlaceName(place)
+	local map = type(place) == "table" and place.map
+	if not map then return nil end
+	local C = ns.Compat
+	if not (C.IsWideMap and C.IsWideMap(map)) then return UI.MapName(map), true end
+	local E, KD, D = ns.Engine, ns.KindDungeon, ns.Dungeons
+	local key = KD and KD.KeyOf and E and E.GetGuide and KD.KeyOf(E.GetGuide())
+	local d = key and D and D.Get and D.Get(key)
+	local e = d and d.entrance
+	if e and e.map and C.MapToWorld and place.x and place.y then
+		local i1, a1, b1 = C.MapToWorld(map, place.x, place.y, place.f)
+		local i2, a2, b2 = C.MapToWorld(e.map, e.x, e.y, e.f)
+		if i1 and i1 == i2 and a1 and a2 and ((a1 - a2) ^ 2 + (b1 - b2) ^ 2) ^ 0.5 <= OUTSIDE_YARDS then
+			return format(L["%s, outside the instance"], d.name), false
+		end
+	end
+	local info = C_Map and C_Map.GetMapInfoAtPosition and place.x and place.y
+		and C_Map.GetMapInfoAtPosition(map, place.x / 100, place.y / 100)
+	if info and info.name and info.name ~= "" and info.mapID ~= map then return info.name, false end
+	return UI.MapName(map), true
+end
+
+-- A tooltip's Location line for a place: "Desolace  29.0, 62.0", or the name alone where its coordinates would
+-- mislead (UI.PlaceName).
+function UI.PlaceLocation(place)
+	local name, xy = UI.PlaceName(place)
+	if not name then return nil end
+	if xy and place.x and place.y then return format("%s  %.1f, %.1f", name, place.x, place.y) end
+	return name
+end
+
 function UI.QuestTitle(quest)
 	local C = ns.Compat
 	if quest and C and C.GetQuestTitle then
@@ -138,6 +176,104 @@ end
 -- them (Guides.Levels: a guide both factions play may give each its own).
 function UI.GuideLevels(g)
 	return UI.LevelRange(ns.Guides.Levels(g))
+end
+
+-- A guide's level range as its list row and tab show it after the title ("(1-10)"), or nil. A profession guide shows
+-- none: its title carries the skill range ("Mining 1-300"), and the character's levels after it read as a second
+-- skill range; its details keep "Levels 5-60".
+function UI.GuideRange(g)
+	if UI.Category(g) == "Professions" then return nil end
+	return UI.GuideLevels(g)
+end
+
+-- A profession's own icon, the client's art (its Apprentice spell's: Mining's pickaxe, Alchemy's flask), by its
+-- skill line, or nil. Lockpicking's is Pick Lock's.
+UI.PROFESSION_SPELL = {
+	[171] = 2259, [164] = 2018, [333] = 7411, [202] = 4036, [165] = 2108, [197] = 3908, [185] = 2550, [129] = 3273,
+	[186] = 2575, [182] = 2366, [393] = 8613, [356] = 7620, [633] = 1804,
+}
+function UI.ProfessionIcon(line)
+	local spell = UI.PROFESSION_SPELL[line]
+	local C = ns.Compat
+	return spell and C.SpellIcon and C.SpellIcon(spell) or nil
+end
+
+-- A profession guide's professions by skill line: a paired guide's two (`skillLines`, the gathering one first), else
+-- its first section's; nil for one with none (Camping) or another kind of guide.
+local function guideLines(g)
+	if type(g) ~= "table" or UI.Category(g) ~= "Professions" then return nil end
+	local two = type(g.skillLines) == "table" and #g.skillLines == 2 and g.skillLines or nil
+	if two then return two[1], two[2] end
+	local sec = type(g.sections) == "table" and g.sections[1]
+	return type(sec) == "table" and sec.skillLine or nil
+end
+
+-- A guide's own art in the guide lists and Lookup (content: the game's icons), or nil (its category's glyph): a
+-- profession guide's profession, a paired guide's two (art, art2: the gathering one's, then the crafting one's),
+-- else the item it is about (`collects`: Camping's Basic Campfire Kit).
+function UI.GuideArt(g)
+	local a, b = guideLines(g)
+	local icon = a and UI.ProfessionIcon(a)
+	if icon then return icon, b and UI.ProfessionIcon(b) or nil end
+	if type(g) ~= "table" or UI.Category(g) ~= "Professions" then return nil end
+	local item = type(g.collects) == "table" and g.collects[1]
+	local C = ns.Compat
+	return type(item) == "number" and C.ItemIcon and C.ItemIcon(item) or nil
+end
+
+-- A guide's glyph on its tab (chrome: the house style, Media/UI's prof-* glyphs drawn by tools/media/ui.js), or nil
+-- (its category's): a profession's own; a paired guide's its crafting profession's alone (the second of its
+-- `skillLines`; Tailoring's beside Enchanting), the tab's title naming both; a pair of two gathering professions
+-- (Herbalism + Mining) its first's, the one its sections and steps lead with; Camping's campfire. -> media name
+UI.PROFESSION_GLYPH = {
+	[186] = "mining", [182] = "herbalism", [393] = "skinning", [197] = "tailoring", [164] = "blacksmithing", [171] = "alchemy",
+	[202] = "engineering", [129] = "first-aid", [185] = "cooking", [356] = "fishing", [333] = "enchanting", [165] = "leatherworking",
+	[633] = "lockpicking",
+}
+local GUIDE_ITEM_GLYPH = { [279981] = "prof-camping" } -- Camping's Basic Campfire Kit
+function UI.ProfessionGlyph(g)
+	local a, b = guideLines(g)
+	local K = ns.GuideKinds
+	local craft = b and b ~= 333 and not (K and K.GATHERING and K.GATHERING[b]) and b or nil
+	local name = UI.PROFESSION_GLYPH[(craft or a) or 0]
+	if name then return "prof-" .. name end
+	local item = type(g) == "table" and UI.Category(g) == "Professions" and type(g.collects) == "table" and g.collects[1]
+	return item and GUIDE_ITEM_GLYPH[item] or nil
+end
+
+-- Where a profession guide is listed among them (the Professions folders in Browse): 1 "Gathering" (Mining,
+-- Herbalism, Skinning, Fishing), 2 "Crafting", 3 "Secondary" (Cooking, First Aid, Lockpicking, Camping and any other
+-- profession), 4 "Paired guides" (two professions). -> rank, label (English: L[] it) | nil for another kind of guide
+-- or one naming no profession (listed in the Professions folder)
+local PROFESSION_GROUP = {
+	[186] = 1, [182] = 1, [393] = 1, [356] = 1,
+	[171] = 2, [164] = 2, [333] = 2, [202] = 2, [165] = 2, [197] = 2,
+}
+local PROFESSION_GROUPS = { "Gathering", "Crafting", "Secondary", "Paired guides" }
+function UI.ProfessionGroup(g)
+	if type(g) ~= "table" or UI.Category(g) ~= "Professions" then return nil end
+	local a, b = guideLines(g)
+	-- A guide that names no profession (a guide pack's without a skill line) keeps the one Professions folder players
+	-- know; Camping, with none, is known by what it makes (`collects`, as UI.GuideArt).
+	if not a and type(g.collects) ~= "table" then return nil end
+	local rank = b and 4 or PROFESSION_GROUP[a or 0] or 3
+	return rank, PROFESSION_GROUPS[rank]
+end
+
+-- Texture t wears `art` (the client's, in its own colours, the rim cropped) or else glyph `glyph` (a Media/UI name) in
+-- the colour token `token`.
+function UI.SetArtOrGlyph(t, art, glyph, token)
+	local W = ns.Widgets
+	if art then
+		W.Uncolor(t)
+		t:SetTexture(art)
+		t:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+		t:SetVertexColor(1, 1, 1, 1)
+	else
+		t:SetTexture(Theme.Media(glyph))
+		t:SetTexCoord(0, 1, 0, 1)
+		W.Color(t, token)
+	end
 end
 
 -- Player-facing race names for the client's race files: the client's own
@@ -200,6 +336,37 @@ function UI.Category(guide)
 	return c
 end
 
+-- The client's difficulty colour for a quest level against the player's, as
+-- the quest log draws it (GetQuestDifficultyColor; its QuestDifficultyColors
+-- by level gap otherwise), moved toward the text colour until it reads at
+-- 4.5:1 on the lightest ground (Theme.Legible) -> r, g, b. The quest colour
+-- for a quest of no known level.
+function UI.QuestDifficulty(level, plevel)
+	local r, g, b
+	if type(level) == "number" then
+		if GetQuestDifficultyColor then
+			local ok, c = pcall(GetQuestDifficultyColor, level)
+			if ok and type(c) == "table" and type(c.r) == "number" and not ns.Compat.IsSecret(c.r) then r, g, b = c.r, c.g, c.b end
+		end
+		local t = not r and QuestDifficultyColors
+		if type(t) == "table" and type(plevel) == "number" then
+			local d = level - plevel
+			local key
+			if d >= 5 then key = "impossible"
+			elseif d >= 3 then key = "verydifficult"
+			elseif d >= -4 then key = "difficult"
+			else
+				local C = ns.Compat
+				key = (C and C.IsQuestTrivial and C.IsQuestTrivial(level, plevel)) and "trivial" or "standard"
+			end
+			local c = t[key]
+			if type(c) == "table" and type(c.r) == "number" then r, g, b = c.r, c.g, c.b end
+		end
+	end
+	if not r then r, g, b = Theme.Color("quest") end
+	return Theme.Legible(r, g, b)
+end
+
 -- The glyph (a Media/UI name) each guide category wears: in the picker's
 -- list of categories and on a guide's tab. Dungeons is the dungeon guides'
 -- own mark (the hub's), Favorites and Lookup the picker's two extra entries.
@@ -213,11 +380,34 @@ UI.CATEGORY_ICON = {
 -- Leveling's chevrons, since a magnifier there reads as a search control.
 local PICKER_ONLY = { Favorites = true, Lookup = true }
 
+-- The guides Polestar plans as it goes that wear a glyph of their own, by
+-- planner kind (Lookup.GuideId): Free mode the running figure, the hand-in
+-- route the "?" of a quest to hand in.
+local PLANNER_ICON = { free = "icon-freemode", carried = "icon-turnin" }
+
+-- A guide's own glyph (on its tab and in the window's header), or nil: a
+-- guide id, a guide, or none for the guide in the window.
+function UI.GuideGlyph(guide)
+	if guide == nil then
+		local E = ns.Engine
+		guide = E and E.GetGuide and E.GetGuide()
+	end
+	local id = type(guide) == "table" and guide.id or guide
+	local Lk = ns.Lookup
+	local kind = Lk and Lk.ParseGuideId and Lk.ParseGuideId(id)
+	return kind and PLANNER_ICON[kind] or nil
+end
+
 -- The glyph of a category name ("Class"), or of a guide (its category, the
--- dungeon mark for a dungeon guide, whatever its category); an unknown
--- category wears Leveling's. `onTab`: for a guide's tab (PICKER_ONLY left out).
+-- dungeon mark for a dungeon guide, whatever its category; a planned guide's
+-- own, UI.GuideGlyph); an unknown category wears Leveling's. `onTab`: for a
+-- guide's tab (PICKER_ONLY left out).
 function UI.CategoryIcon(c, onTab)
-	if type(c) == "table" then c = c.dungeon and "Dungeons" or UI.Category(c) end
+	if type(c) == "table" then
+		local own = UI.GuideGlyph(c)
+		if own then return own end
+		c = c.dungeon and "Dungeons" or UI.Category(c)
+	end
 	if onTab and PICKER_ONLY[c] then c = nil end
 	return UI.CATEGORY_ICON[c] or UI.CATEGORY_ICON.Leveling
 end
@@ -415,16 +605,28 @@ end
 -- first ("1 level above you: careful"; with no spot at their level, "No farm
 -- at your level: 3 levels above you"), then the kills and minutes the items
 -- still missing take there, then the second choice ("or Riverpaw Gnoll
--- (Westfall)"). Nil without one.
+-- (Westfall)"). A farm longer than UI.FARM_LONG minutes is no plan to send a
+-- player on: it says where the rest really comes from instead ("Most of it
+-- drops as you level 15-30  ·  or the Auction House"), no kills, minutes or
+-- second farm. Nil without one, and for a gathering area goal (the view's
+-- farm `area`): its areas are the profession window's rows
+-- (UI/GuideFrameKindCraft.lua).
+UI.FARM_LONG = 60
 function UI.FarmLine(goal)
 	local f = type(goal.farm) == "table" and goal.farm
-	if not f then return nil end
+	if not f or f.area then return nil end
 	local parts = {}
 	local above = tonumber(f.above)
 	if above and above >= 2 then
 		parts[#parts + 1] = string.format(L["No farm at your level: %d levels above you"], above)
 	elseif above and above > 0 then
 		parts[#parts + 1] = L["1 level above you: careful"]
+	end
+	if f.minutes and f.minutes > UI.FARM_LONG then
+		local lv = type(f.levels) == "table" and UI.LevelRange(f.levels[1], f.levels[2])
+		parts[#parts + 1] = lv and string.format(L["Most of it drops as you level %s"], lv) or L["A long farm: most of it drops as you level"]
+		if f.market then parts[#parts + 1] = L["or the Auction House"] end
+		return table.concat(parts, "  \194\183  ")
 	end
 	if f.kills and f.minutes then
 		parts[#parts + 1] = string.format(L["about %d kills, %d min"], f.kills, f.minutes)
@@ -454,9 +656,9 @@ function UI.GoalDetail(goal)
 	local farm = farmSpot(goal)
 	if farm then parts[#parts + 1] = farm end
 	local d = goal.detail
-	if goal.optional then d = d and (d .. " \194\183 " .. L["optional"]) or L["Optional"] end
+	if goal.optional and not goal.lure then d = d and (d .. " \194\183 " .. L["optional"]) or L["Optional"] end
 	if d then parts[#parts + 1] = d end
-	local chosen = farm or (type(goal.alternatives) == "number" and goal.alternatives > 0)
+	local chosen = farm or (type(goal.alternatives) == "number" and goal.alternatives > 0 and not (type(goal.farm) == "table" and goal.farm.area))
 	if chosen and goal.map then
 		local zone = UI.MapName(goal.map)
 		if zone and not (d and d:find(zone, 1, true)) then parts[#parts + 1] = zone end
@@ -719,11 +921,35 @@ function UI.FinderLine(goal)
 	return "|c" .. Theme.Hex("dungeon") .. text .. "|r"
 end
 
+-- The way in's instance count (Maps/Instances.lua): "Instances this hour: 4/5", a counter like a goal's, only
+-- at one short of the hourly cap or more (the warning colour at the cap), and only for a dungeon's way in
+-- (`entrance`) that is still to do. Nil otherwise. UI.GoalSubline puts it on a line of its own.
+function UI.InstanceCapLine(goal)
+	if goal.entrance ~= true or goal.status == "done" or goal.status == "skipped" then return nil end
+	local M = ns.Maps
+	local st = M and M.GetInstanceStatus and M.GetInstanceStatus()
+	if not (st and (st.perHour or 0) > 0 and st.inHour >= st.perHour - 1) then return nil end
+	local text = format(L["Instances this hour: %d/%d"], st.inHour, st.perHour)
+	return "|c" .. Theme.Hex(st.inHour >= st.perHour and "warning" or "textMuted") .. text .. "|r"
+end
+
 -- A guide as the guide list names it, with its levels: "Badlands &
--- Desolace (37–38)"; just the title (or id) when it has none.
+-- Desolace (37–38)"; just the title (or id) when it has none, or when the
+-- title already says them ("6-11 Elwynn Forest", a pack's own naming).
+local function titleHasLevels(title, lo, hi)
+	if not lo then return false end
+	hi = hi or lo
+	if lo == hi then return title:find("%f[%d]" .. lo .. "%f[%D]") ~= nil end
+	for _, dash in ipairs({ "%-", "\226\128\147" }) do
+		if title:find("%f[%d]" .. lo .. "%s*" .. dash .. "%s*" .. hi .. "%f[%D]") then return true end
+	end
+	return false
+end
+
 function UI.GuideLabel(g)
 	local title = g.title or g.id
 	local lv = UI.GuideLevels(g)
+	if lv and titleHasLevels(tostring(title), ns.Guides.Levels(g)) then lv = nil end
 	return lv and (title .. " (" .. lv .. ")") or title
 end
 
@@ -842,6 +1068,8 @@ function UI.GoalSubline(goal, shownMap, noParty, noMissing, noEscort, noFinder)
 	if escort then parts[#parts + 1] = escort end
 	local finder = not noFinder and UI.FinderLine(goal)
 	if finder then parts[#parts + 1] = finder end
+	-- The instance count, never joined to the finder line: a line of its own, after the rest.
+	local cap = UI.InstanceCapLine(goal)
 	local starter = UI.StarterLine(goal)
 	if starter then parts[#parts + 1] = starter end
 	-- A `direct` hand-in: its giver offers it and takes it back in one talk.
@@ -882,6 +1110,8 @@ function UI.GoalSubline(goal, shownMap, noParty, noMissing, noEscort, noFinder)
 	local note = goal.note
 	if note and source and (note == goal.source.name or note == goal.subject) then note = nil end
 	if note then parts[#parts + 1] = note end
+	local AU = UI.AuctionBuys
+	if AU and AU.CanBuyGoal(goal) then parts[#parts + 1] = L["Optional: buy at the auction house (/polestar ah)"] end
 	-- Party members' counts on this quest (Quests/Party.lua).
 	local together = ns.Party and ns.Party.Line(goal, noMissing)
 	if together then parts[#parts + 1] = together end
@@ -896,6 +1126,7 @@ function UI.GoalSubline(goal, shownMap, noParty, noMissing, noEscort, noFinder)
 	-- To keep the quest: a line of its own, after the rest.
 	local carried = UI.CarriedLine(goal)
 	if carried then line = line and (line .. "\n" .. carried) or carried end
+	if cap then line = line and (line .. "\n" .. cap) or cap end
 	return line
 end
 
@@ -912,13 +1143,14 @@ end
 -- the dungeon mark after the quest's name too (Dungeons/Mark.lua: the goal
 -- rows and While you're here rows, not the "Then:" lines, along-the-way rows
 -- or step list). A `complete` goal: a line per objective, each with its own
--- counter (objectiveText).
-function UI.GoalLine(goal, questHex, dungeon)
+-- counter (objectiveText). `noCount`: the count left off (a row that shows it in
+-- its own column: a profession guide's).
+function UI.GoalLine(goal, questHex, dungeon, noCount)
 	local plain = goal.status == "done" or goal.status == "skipped"
 	local text = objectiveText(goal, goal.status ~= "skipped")
 	if not text then
 		text = plain and UI.MarkQuestName(goal, UI.PlainGoalText(goal), dungeon) or UI.GoalText(goal, questHex, dungeon)
-		local count = UI.GoalProgress(goal)
+		local count = not noCount and UI.GoalProgress(goal)
 		if count and goal.status ~= "skipped" then
 			local p = goal.progress
 			local full = goal.status == "done" or (p.cur or 0) >= p.max
@@ -930,7 +1162,7 @@ function UI.GoalLine(goal, questHex, dungeon)
 	if timer then text = text .. "  " .. timer end
 	if goal.dismissed then
 		text = text .. "  |c" .. Theme.Hex("textMuted") .. L["skipped"] .. "|r"
-	elseif goal.optional and not plain and goal.t ~= "note" then
+	elseif goal.optional and not goal.lure and not plain and goal.t ~= "note" then
 		text = text .. "  |c" .. Theme.Hex("warning") .. L["optional"] .. "|r"
 	end
 	return text

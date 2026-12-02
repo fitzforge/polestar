@@ -102,7 +102,7 @@ fn each_verb_completes_from_live_client_state_driven_by_its_events_with_progress
 	assert_eq!(
 		g("craft3"),
 		json!({
-			"status": "active", "text": "Craft Minor Healing Potion", "verb": "Craft", "subject": "Minor Healing Potion", "kind": "spell",
+			"status": "active", "text": "Craft Minor Healing Potion", "verb": "Craft", "subject": "Minor Healing Potion", "kind": "item",
 			"detail": false, "progress": { "cur": 3, "max": 5, "kind": "count" }, "manual": false,
 		})
 	);

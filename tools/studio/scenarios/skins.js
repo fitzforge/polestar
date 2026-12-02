@@ -149,10 +149,6 @@ module.exports = {
 	guide: { id: 'forever/horde/02-the-barrens', play: 39, hours: 1 },
 	settings: {},
 	window: [1440, 690],
-	// The client's map tree (the studio's maps carry no parent): a skin that
-	// reads the continent (Waymark, the Skin API's resolve context) sees
-	// Kalimdor here.
-	stubs: [path.join(__dirname, '..', 'continents.lua')],
 	// Waymark's pictures: the continents' loading screens, Forever's and the
 	// older ones (the local art cache only; never in the repository).
 	art: [7963776, 7963779, 131839, 131848],
