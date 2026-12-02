@@ -23206,5 +23206,41 @@
 		"source": [{"kind": "tdb", "ref": "creature_queststarter: Tirion Fordring (1855) only; creature: no spawn of Lord Tirion Fordring (12126)"},
 			{"kind": "recording", "ref": "players' in-game recordings (to 2026-11-28; excluded contributors left out): Blood Tinged Skies (5543), taken with this quest, 25 accepts at Tirion Fordring's house, 7 at Lord Tirion Fordring in Hearthglen"},
 			{"kind": "in-game-check", "ref": "#4636 (ScottJ, 0.4.3.1): Lookup's pick-up step sent him to Hearthglen, where no one gave it; he names Tirion's house as the place"}],
-		"note": "Carrion Grubbage: starts with Tirion Fordring (npc 1855) at his house by the Thondroril River, where it ends. The merged data also listed Lord Tirion Fordring (npc 12126), who appears in Hearthglen for In Dreams' ending and has no spawn of his own in the server's data, and Lookup sent players there." }
+		"note": "Carrion Grubbage: starts with Tirion Fordring (npc 1855) at his house by the Thondroril River, where it ends. The merged data also listed Lord Tirion Fordring (npc 12126), who appears in Hearthglen for In Dreams' ending and has no spawn of his own in the server's data, and Lookup sent players there." },
+	"94792": {
+		"set": {
+			"excl": [
+				6063,
+				6064,
+				94978
+			]
+		},
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "players' recordings to 2026-12-01 (excluded contributors left out): Josephine Carson (251507) offered Taming the Beast (94792) to every hunter of level 10 or more who had no other Taming the Beast chain behind them (16 Human, 1 Dwarf, 1 Night Elf and 1 Skyborne person) and refused it to 16 Dwarf, Night Elf and Skyborne people at levels 10-29; 8 of those had the Dwarf (6064-6086), Night Elf (6063-6103) or Skyborne (94978-94050) chain handed in on record, and nobody with one of those chains was ever offered it"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4682"
+			}
+		],
+		"note": "Josephine Carson's Taming the Beast in Goldshire is one of the hunter chains that teach Tame Beast: a hunter who did their own start zone's chain (Grif Wildheart's in Dun Morogh, Dazalar's in Teldrassil, the Skyborne one on Zephras Isle) is refused it, and one who did none can take it at 10 whatever their race. Our data had no exclusion, so the Elwynn Forest guide sent Dwarf and Night Elf hunters to her for a quest she would not give (#4682)."
+	},
+	"97029": {
+		"set": {
+			"direct": true
+		},
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "players' recordings to 2026-12-01 (excluded contributors left out): 3 people (2 established) handed Eluvi'ana in to Ealaane Nimbuswalker (259012) with no accept and the quest never in the log; her window offered it only once they carried the Ancient Skyborne Blade, and refused it right after The Ancient Hilt's hand-in"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4581"
+			}
+		],
+		"note": "Eluvi'ana (97029, Zephras Isle) is handed in at one talk with Ealaane Nimbuswalker while carrying the Ancient Skyborne Blade (264501, from an Ancient Sword), and never enters the log; she offers it only with the blade in the bags. The quest's guide in Lookup asked players to accept it first, after The Ancient Hilt (#4581)."
+	}
 }
