@@ -11,7 +11,8 @@ const { tmpdir } = require('./helpers/tmp');
 const { openWalked, lineCover } = require('../tools/lib/nav/walked');
 const { cellOf, COLUMNS } = require('../tools/lib/nav/grid/format');
 
-// One tile of continent 0 whose ground layer counts `voters` along wx = -10 from wy -10 to wy -150.
+// One tile of continent 0 whose ground layer counts `voters` along wx = -10 from wy -10 to wy -150, and one step east
+// (DIRS[0]) at wy -50 that `voters` took on short lines.
 function walkedDir(voters) {
 	const dir = tmpdir('polestar-walked-');
 	const { col, row } = cellOf(-10, -10);
@@ -22,11 +23,18 @@ function walkedDir(voters) {
 	}
 	const head = Buffer.alloc(16);
 	head.write('PSWK', 0, 'latin1');
-	head.writeUInt32LE(2, 4);
+	head.writeUInt32LE(3, 4);
 	head.writeUInt32LE(0, 8);
 	head.writeUInt16LE(col, 12);
 	head.writeUInt16LE(row, 14);
-	const raw = Buffer.concat([head, ground, new Uint8Array(COLUMNS), new Uint8Array(COLUMNS), Buffer.alloc(4)]);
+	const s = cellOf(-10, -50);
+	const steps = Buffer.alloc(9);
+	steps.writeUInt32LE(1, 0);
+	steps.writeUInt16LE(s.j * 256 + s.i, 4);
+	steps[6] = 0;
+	steps[7] = voters;
+	steps[8] = voters;
+	const raw = Buffer.concat([head, ground, new Uint8Array(COLUMNS), new Uint8Array(COLUMNS), new Uint8Array(COLUMNS), steps]);
 	fs.mkdirSync(path.join(dir, '0'));
 	fs.writeFileSync(path.join(dir, '0', `${col}_${row}.walk.gz`), zlib.gzipSync(raw));
 	fs.writeFileSync(path.join(dir, 'index.json'), JSON.stringify({ format: 1, countedVoters: voters, continents: { 0: [`${col}_${row}`] } }));
@@ -51,6 +59,16 @@ test('two people are a lead, not walked ground: the whole line is a stretch nobo
 	assert.equal(r.covered, 0);
 	assert.equal(r.unwalked.length, 1);
 	assert.equal(r.unwalked[0].yards, 290);
+});
+
+test('a step people took between two columns reads either way, never across a column or within one', () => {
+	const w = openWalked(walkedDir(3));
+	const CELL = 1600 / 3 / 256;
+	// east is wy decreasing: from the step's column to the next one west of it in wy
+	assert.equal(w.tightStep(0, -10, -50, -10, -50 - CELL), 3);
+	assert.equal(w.tightStep(0, -10, -50 - CELL, -10, -50), 3, 'the other way');
+	assert.equal(w.tightStep(0, -10, -50, -10, -50 - 2 * CELL), 0, 'two columns over');
+	assert.equal(w.tightStep(0, -10, -50, -10, -50.1), 0, 'one column');
 });
 
 test('a folder without walked ground reads as none', () => {

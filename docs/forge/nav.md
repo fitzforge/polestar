@@ -591,13 +591,20 @@ forge record walked --out ~/work/<you>/walked-71139 --builds 71139-
   dead, at most 45 yd and 20 yd/s apart (a boat, a lift or a loading screen is not walked), drawn straight onto
   the columns at 1 yd steps. Layers: `ground` (every such line), `tight` (lines of 12 yd at most: a cut corner of a
   25 yd breadcrumb pair can't mark a column, so agreement with the grid reads this one), `door` (the middle of a
-  tight line whose ends differ in the indoors flag) and the steps (per column and direction, who stepped to the
+  tight line whose ends differ in the indoors flag: the minimap going indoors), `subzone` (the middle of a tight
+  line during which the subzone changed: an inn, a keep or a hall with its own area; Classic keeps buildings on
+  their zone's map, so these two are the client's own switches at a door) and the steps (per column and direction, who stepped to the
   neighbour on a line of 30 yd at most: a slope walked only down is one way).
 - Files: `<out>/index.json` (sessions read and counted, voters, client builds; no contributor, cohort or character)
   and `<out>/<c>/<col>_<row>.walk.gz` per tile (format in forge-data's walked.rs; read by tools/lib/nav/walked.js).
 - **Checks:** `nav eval --walked <dir>` (or `$POLESTAR_WALKED`) gives each route the share of its drawn line within
   10 yd of ground 3+ people walked and the yards of its 60+ yd stretches nobody walked: a long stretch nobody walks
-  is a way players don't take (a face, a detour round a slope they go down).
+  is a way players don't take (a face, a detour round a slope they go down). With `--walls` too, a wall or a
+  building entry within 3 yd of a door 3+ players use (the door or subzone layer), or a wall step 3+ of them take on
+  short breadcrumbs (the steps' tight voters), is walked through: our grid closes some doorways and partitions (a
+  frame lower than its agent, a door modelled shut), so it is counted apart (`wallsAtDoors`, `doorsRecorded`), not
+  as a wall or a door missed. Compare such a run with a baseline run the
+  same way. `floorwalk.js --legs --walked <dir>` does the same for the arrow's legs.
 - **Joins:** `node tools/polestar.js nav walked joins --walked <dir> --out <file>` checks the walked ground against
   the walking maps through the router (nav eval's harness, `walkcheck`): every map cell 3+ players walk that the
   maps have no floor in, and every step between neighbouring such cells they take that the maps make no move for,

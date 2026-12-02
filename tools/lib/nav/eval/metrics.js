@@ -6,13 +6,15 @@
 //     { yards, seconds, blocked, offRoad, hubYards: { Alliance, Horde }, hubYardsAway: { Alliance, Horde },
 //       endHubs: { Alliance: [name], Horde: [name] }, maxClimbDeg, indoorYards, endIndoor, zoneYards, swumYards,
 //       lastLeg: { yards, blocked }, wallSegments, drawnWalls, modelWalls, wallAt, doorCrossings, doorMisses,
-//       doorMissAt, walkedShare, unwalkedYards, unwalkedAt }
+//       doorMissAt, wallsAtDoors, doorsRecorded, walkedShare, unwalkedYards, unwalkedAt }
 //     walls: a grid folder (`nav eval --walls`: data/local/nav4) the drawn line is checked on at 2.08 yd (walls.js):
 //     wallSegments the drawn segments judged, drawnWalls those through a wall or onto another floor with no stair,
 //     door, lift or fall, modelWalls those at a building, cave or city surface, wallAt the first such place; with
 //     layers.indoor also doorCrossings (the line passes between indoor and outdoor ground) and doorMisses (of those,
 //     through a wall, not an opening). Each null without walls (doors also without layers.indoor).
-//     walked: the walked ground (`nav eval --walked`: tools/lib/nav/walked.js openWalked, PRIVATE input):
+//     walked: the walked ground (`nav eval --walked`: tools/lib/nav/walked.js openWalked, PRIVATE input): with
+//     --walls, a wall or a building entry within 3 yd of a door players use (3+ went in or out there) is through
+//     that door, not a wall: wallsAtDoors the drawn segments with one, doorsRecorded the entries there;
 //     walkedShare the share of the drawn line within 10 yd of a column 3+ established players walked,
 //     unwalkedYards the yards of its stretches of 60+ yd nobody walked within 10 yd (unwalkedAt the first one's
 //     start); null without walked.
@@ -52,7 +54,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { ROOT } = require('../../paths');
 const { cellOf, tileKey, TILE_CELLS, CELL, FLAG } = require('../grid/format');
-const { lineWalls, doors } = require('./walls');
+const { lineWalls, doors, openingOf } = require('./walls');
 const { lineCover } = require('../walked');
 
 const LAYERS = path.join(ROOT, 'data', 'local', 'nav-layers');
@@ -186,8 +188,10 @@ function metrics(result, { grid = null, layers = {}, map = result.map, walls = n
 		endIndoor = (pts.length ? [pts[0], pts[pts.length - 1]] : []).some((p) => !!layers.indoor(map, p[0], p[1], p[2]));
 	}
 	const last = lastLeg(pts, result.goal);
-	const w = walls ? lineWalls(walls, map, pts) : null;
-	const d = walls && layers.indoor ? doors(walls, map, pts, layers.indoor) : null;
+	// with the walked ground, players' recorded doors are openings the grid may close (walls.js openingOf)
+	const opening = openingOf(walked, map);
+	const w = walls ? lineWalls(walls, map, pts, opening) : null;
+	const d = walls && layers.indoor ? doors(walls, map, pts, layers.indoor, opening) : null;
 	const wk = walked ? lineCover(walked, map, pts) : null;
 	return {
 		yards: +(typeof result.yards === 'number' ? result.yards : drawn).toFixed(1),
@@ -210,6 +214,8 @@ function metrics(result, { grid = null, layers = {}, map = result.map, walls = n
 		doorCrossings: d ? d.crossings : null,
 		doorMisses: d ? d.misses : null,
 		doorMissAt: d ? d.missAt : null,
+		wallsAtDoors: w && walked ? w.opened : null,
+		doorsRecorded: d && walked ? d.recorded : null,
 		walkedShare: wk ? (wk.yards ? +(wk.covered / wk.yards).toFixed(3) : 1) : null,
 		unwalkedYards: wk ? wk.unwalked.reduce((a, u) => a + u.yards, 0) : null,
 		unwalkedAt: wk && wk.unwalked.length ? wk.unwalked[0].from : null,
