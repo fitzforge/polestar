@@ -947,6 +947,7 @@ L["Northwest %s"] = "%s, Nordwest"
 L["%s: %s %d/%d"] = "%s: %s %d/%d"
 L["%s drops it"] = "%s lässt es fallen"
 L["Your %s guide asks for it: what you loot counts there."] = "Dein Guide %s braucht es: Was du erbeutest, zählt dort."
+L["Back into"] = "Zurück in"
 
 -- Core/Guides.lua
 L["Needs Polestar %s or newer."] = "Benötigt Polestar %s oder neuer."
@@ -1176,6 +1177,7 @@ L["The card can't target during a fight. Use the rare button or its key (%s)."] 
 L["The card can't target during a fight. Use the rare button."] = "Die Karte kann im Kampf kein Ziel anvisieren. Nimm den Rare-Knopf."
 L["Wave"] = "Winken"
 L["Click Target again to target the rare, or use the rare button."] = "Klick noch mal auf Ziel, um das Rare anzuvisieren, oder nimm den Rare-Knopf."
+-- L["Waved"] = ""
 
 -- Rares/View.lua
 L["Search"] = "Suchen"
@@ -1483,6 +1485,7 @@ L["After the run: hand them in and take the follow-ups."] = "Nach dem Durchlauf:
 L["the same, until %d"] = "dasselbe, bis %d"
 -- L["%s · %d of %d"] = ""
 -- L["%s · %d/%d"] = ""
+L["You're in %s"] = "Du bist in %s"
 
 -- UI/Lookup.lua
 L["Both factions"] = "Beide Fraktionen"
@@ -1689,6 +1692,7 @@ L["or the Auction House"] = "oder das Auktionshaus"
 L["or %s"] = "oder %s"
 L["Optional: buy at the auction house (/polestar ah)"] = "Optional: im Auktionshaus kaufen (/polestar ah)"
 -- L["%s, outside the instance"] = ""
+-- L["Starts the quest %s"] = ""
 
 -- UI/Welcome.lua
 L["level %d %s"] = "Stufe %d, %s"
@@ -2387,6 +2391,10 @@ L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one,
 -- L["When the guide window is hidden, hide the guide's pins and route lines on the world map and the minimap too."] = ""
 L["Items for your other guides"] = "Gegenstände für deine anderen Guides"
 L["Also an item another open guide tab asks for on its current step (a Cooking guide's meat, a quest's item), when creatures near you drop it. What you loot counts there."] = "Auch ein Gegenstand, den ein anderer offener Guide-Tab in seinem aktuellen Schritt verlangt (das Fleisch eines Kochkunst-Guides, der Gegenstand einer Quest), wenn Kreaturen in deiner Nähe ihn fallen lassen. Was du erbeutest, zählt dort."
+-- L["A pause outside a dungeon lasts"] = ""
+-- L["How long a pause waits for you to go into a dungeon before Polestar resumes by itself. Inside, it lasts until you are back out alive. With \"Until I resume it\", only you end it."] = ""
+-- L["Until I resume it"] = ""
+-- L["What your profession guide still buys at the Auction House: each material, how many, and its price when known. The guide window's menu and the step's shopping list open it too."] = ""
 
 -- UI/Dungeons.lua
 L["Ready to turn in"] = "Bereit zur Abgabe"
@@ -2761,6 +2769,8 @@ L["Level pace"] = "Stufentempo"
 -- L["On, the target button's left click and the step key also ping the mob or NPC they target, so your group sees it behind rocks and buildings. Never in a raid unless you lead or assist. A right-click on the target button or on a name in its list always pings, and so do the key bindings \"Target and ping\" and \"Step button and ping\" below. The rare buttons always ping."] = ""
 -- L["A key that targets what the target button finds and pings it for your group, as a right-click on the button does."] = ""
 -- L["A key that does what the step key does and pings the mob or NPC it targets for your group."] = ""
+-- L["Hide the buttons with the guide"] = ""
+-- L["When the guide window is hidden, hide the quest item, Hearthstone, target, rare and bag buttons too. Off, they stay on screen and keep following the guide's steps. Hiding Polestar hides them either way."] = ""
 
 -- Rares/View.lua, Rares/Options.lua
 L["Seen"] = "Gesehen"
@@ -3437,6 +3447,7 @@ L["Party sync is on: you and your party see each other's quest progress. Turn it
 L["Up to 10 hidden addon whispers a session, to players of your faction you target or mouse over outside cities, combat and dungeons, and an answer to theirs: only the version number, so Polestar can tell you when a newer one is out. Off: none sent or answered."] = "Bis zu 10 versteckte Addon-Flüsternachrichten pro Sitzung an Spieler deiner Fraktion, die du außerhalb von Städten, Kämpfen und Dungeons anvisierst oder mit der Maus berührst, und eine Antwort auf ihre: nur die Versionsnummer, damit Polestar dir sagen kann, wenn eine neuere erschienen ist. Aus: Es wird nichts gesendet oder beantwortet."
 L["You asked a moment ago: wait 1 second."] = "Du hast gerade erst gefragt: Warte 1 Sekunde."
 L["With %s"] = "Mit %s"
+-- L["Your guide is built for your character (a dungeon's pick-up run, a Lookup guide or Free mode), so your party can't sync to it: each of them opens their own."] = ""
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "Aufzug nach %s"
@@ -4386,6 +4397,10 @@ L["1 step left in %s"] = "Noch 1 Schritt in %s"
 L["Do or skip what's left, and you choose where to go next."] = "Erledige oder überspringe den Rest, dann wählst du, wohin es weitergeht."
 L["Do or skip what's left, and the next guide follows."] = "Erledige oder überspringe den Rest, dann folgt der nächste Guide."
 L["Do or skip what's left, and the guide ends."] = "Erledige oder überspringe den Rest, dann endet der Guide."
+-- L["Level %s: right on time"] = ""
+-- L["1 level ahead"] = ""
+-- L["%s levels ahead"] = ""
+-- L["%s levels behind: the next guide's quests will be harder"] = ""
 
 -- UI/NameTargets.lua
 L["Click to target and mark %s (out of combat)."] = "Klicken, um %s anzuvisieren und zu markieren (außerhalb des Kampfes)."
@@ -5614,7 +5629,6 @@ L["Open the guide window to resume."] = "Öffne das Guide-Fenster, um fortzusetz
 L["Type /polestar resume, or open the guide window."] = "Gib /polestar resume ein oder öffne das Guide-Fenster."
 L["Polestar is paused: the arrow and the guide window step aside. It resumes by itself when you leave the dungeon alive."] = "Polestar ist pausiert: Der Pfeil und das Guide-Fenster treten zur Seite. Es läuft von selbst weiter, wenn du den Dungeon lebend verlässt."
 L["Polestar is paused"] = "Polestar ist pausiert"
-L["Paused for two hours without a dungeon: Polestar resumed."] = "Zwei Stunden pausiert ohne Dungeon: Polestar läuft wieder."
 L["Polestar resumed: the guide window is back."] = "Polestar läuft wieder: Das Guide-Fenster ist zurück."
 L["Polestar resumed."] = "Polestar läuft wieder."
 L["Polestar resumed: you are back out of the dungeon."] = "Polestar läuft wieder: Du bist wieder aus dem Dungeon heraus."
@@ -5624,6 +5638,11 @@ L["Polestar is already paused."] = "Polestar ist bereits pausiert."
 L["Usage: /polestar pause [on | off]"] = "Verwendung: /polestar pause [on | off]"
 L["Pause the guide: the arrow and the guide window step aside, and it resumes by itself when you leave the dungeon alive (on, off)"] = "Guide pausieren: Der Pfeil und das Guide-Fenster treten zur Seite, und er läuft von selbst weiter, wenn du den Dungeon lebend verlässt (on, off)"
 L["Resume a paused guide"] = "Einen pausierten Guide fortsetzen"
+-- L["1 hour"] = ""
+-- L["2 hours"] = ""
+-- L["4 hours"] = ""
+-- L["8 hours"] = ""
+-- L["Paused for %s without a dungeon: Polestar resumed."] = ""
 
 -- UI/StepList.lua
 L["Skipped for you"] = "Für dich übersprungen"
@@ -5678,6 +5697,9 @@ L["Partial estimate for remaining quest items: %s"] = "Teilschätzung für die r
 L["Estimated total for remaining quest items: %s"] = "Geschätzte Summe für die restlichen Questgegenstände: %s"
 -- L["Auction House busy, try again"] = ""
 -- L["Wait…"] = ""
+-- L["Materials: about %s"] = ""
+-- L["Materials: about %s for %d of %d (others not priced yet)"] = ""
+-- L["Shopping list (%d)"] = ""
 
 -- UI/Materials.lua
 L["Open %s"] = "%s öffnen"
@@ -6184,6 +6206,7 @@ L["from level %d"] = "ab Stufe %d"
 -- L["Click to pick it"] = ""
 L["Off in Settings"] = "In den Einstellungen aus"
 L["Show this guide's node spawns"] = "Fundorte dieses Guides zeigen"
+-- L["Open the shopping list"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "Nahe %s, %s"
@@ -6217,6 +6240,9 @@ L["%s spawns on your map"] = "%s-Fundorte auf deiner Karte"
 -- Dungeons/Handin.lua
 -- L["Next run: %s in %s."] = ""
 -- L["Hand it in to %s."] = ""
+
+-- UI/RowItems.lua
+-- L["Click to use it."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Zurück zu %s"
@@ -6741,3 +6767,5 @@ L["%s spawns on your map"] = "%s-Fundorte auf deiner Karte"
 -- L["Travel button under the arrow"] = "Reise-Button unter dem Pfeil"
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "Dein Ruhestein bei den Aktions-Buttons, neben dem Questgegenstand- und dem Ziel-Button, solange der Guide dich zum Ruhestein schickt; und solange die nächste Etappe der Route ein Klassenteleport oder der Ruhestein ist, genau dieser (der Reise-Button unter dem Pfeil tritt dann zurück). Belegbar. Der Reise-Button unter dem Pfeil hat einen eigenen Schalter: Schaltest du diesen hier aus, bleibt jener an."
 -- L["The quest item, Hearthstone, target and rare buttons, the travel button under the arrow, the floating button and the minimap button."] = "Die Buttons für Questgegenstand, Ruhestein, Ziel und Rares, der Reise-Button unter dem Pfeil, der schwebende Button und der Minikarten-Button."
+-- L["Paused for two hours without a dungeon: Polestar resumed."] = "Zwei Stunden pausiert ohne Dungeon: Polestar läuft wieder."
+-- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "Dein Ruhestein bei den Aktions-Buttons, neben dem Questgegenstand- und dem Ziel-Button, solange der Guide dich zum Ruhestein schickt; und solange die nächste Etappe der Route ein Klassenteleport oder der Ruhestein ist, genau dieser (der Reise-Button unter dem Pfeil tritt dann zurück). Belegbar. Der Reise-Button unter dem Pfeil hat einen eigenen Schalter: Schaltest du diesen hier aus, bleibt jener an."

@@ -242,6 +242,7 @@ local function clearData()
 	Travel.places = {}
 	pathZone, zoneVersion = {}, zoneVersion + 1
 	Travel.zoneOfPoint, Travel.dockChain = {}, {}
+	Travel.exploredTaxi = {}
 end
 
 -- replace: drop what was registered before (tests and tools use it).
@@ -933,8 +934,9 @@ local function planBody(p, S)
 	-- (its flights go only to known ones): Ironforge's beside a player who has Menethil Harbor (#1174). Its flight
 	-- leg reads "Learn the flight path at X, then fly to Y".
 	-- maybeV[v]: one the player may have though Polestar doesn't know it (p.maybe: on a continent no flight map
-	-- has opened on yet, p.seen, #1795), on the start's or the target's continent: flown to and from like a known
-	-- one, each landing there costing more (MAYBE, below), never forbidden; the first flight map there settles it.
+	-- has opened on yet, p.seen, #1795, in a place the character has been), on the start's or the target's
+	-- continent: flown to and from like a known one, each landing there costing more (MAYBE, below), never
+	-- forbidden; the first flight map there settles it. One where the character has never been is a learnV one.
 	-- passV[v]: a known flight master skipped or left behind for this target (p.skip), the start not back at it:
 	-- never walked to, flown from or landed at, but a flight may pass over it on its way on. Left out of the plans
 	-- whole, it took every flight beyond it too: Gadgetzan flown away from with Muigin the target, the route from
@@ -2002,16 +2004,43 @@ local function seenSet()
 	return flags.taxiSeen
 end
 
+-- The capitals' own maps have no explored areas (no world map overlays): their zone's map has one for the city.
+Travel.CITY_ZONE = { [1453] = 1429, [1454] = 1411, [1455] = 1426, [1456] = 1412, [1457] = 1438, [1458] = 1420 }
+-- Node id -> whether its spot is explored (true stays; anything else is asked again after a zone change, onZone).
+Travel.exploredTaxi = {}
+
+-- Whether the character has been where flight master `node` stands: its spot explored on the world map
+-- (C_MapExplorationInfo, through Compat.IsAreaExploredAt). -> true, false, or nil when the client can't tell.
+function Travel.TaxiExplored(node)
+	local cache = Travel.exploredTaxi
+	local e = cache[node.id]
+	if e == nil then
+		local C = ns.Compat
+		local map = Travel.CITY_ZONE[node.map] or node.map
+		local x, y
+		if C and C.IsAreaExploredAt and C.WorldToMap then x, y = C.WorldToMap(node.c, node.wx, node.wy, map) end
+		if x then e = C.IsAreaExploredAt(map, x, y) end
+		if e == nil then e = "unknown" end
+		cache[node.id] = e
+	end
+	if e == "unknown" then return nil end
+	return e
+end
+
 -- A flight master the character may have though Polestar doesn't know it (#1795): on a
 -- continent no flight map has opened on yet for it (`seen` lacks it), in a zone whose level
--- range starts at most 5 levels above the character's (a capital's has none), so never one
--- far beyond where it has been. The planner flies to it at a cost (planRoute's maybeV) and
--- the first flight map on that continent settles it. Faction and class are the caller's.
+-- range starts at most 5 levels above the character's (a capital's has none), and where the
+-- character has been (Travel.TaxiExplored; a client that can't tell: anywhere). A flight master
+-- in a place the character has never been is one it can't have: until 0.4.5 a character with no
+-- flight paths was sent from Stormwind by the tram to Ironforge to fly to Menethil Harbor. The
+-- planner flies to it at a cost (planRoute's maybeV) and the first flight map on that continent
+-- settles it. Faction and class are the caller's.
 local function maybeTaxi(node, seen, level)
 	if seen[node.c] then return false end
 	local M = ns.Maps
 	local min = level and M and M.GetZoneLevels and M.GetZoneLevels(node.map)
-	return not min or min <= level + 5
+	if min and min > level + 5 then return false end
+	return Travel.TaxiExplored(node) ~= false
 end
 
 local playerFaction = 0
@@ -4743,6 +4772,11 @@ function Travel.SameSpot(event)
 end
 
 local function onZone(event)
+	-- A new subzone may be newly explored: flight masters not explored yet are asked again (Travel.TaxiExplored).
+	local explored = Travel.exploredTaxi
+	for id, e in pairs(explored) do
+		if e ~= true then explored[id] = nil end
+	end
 	if riding() then return end
 	-- A subzone change on a lift ride (the ride leg current, the player within LIFT_LEAVE of its boarding landing) is the
 	-- ride itself. Planned again there, with no height from the client the walk started on the boarding floor, a few

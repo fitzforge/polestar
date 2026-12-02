@@ -381,7 +381,7 @@ local BUILTIN = {
 			search = "other tabs, other guides, background tab, items for other guides, cooking meat, cook what I kill, profession materials, drops, loot, collect, meat, along the way",
 			disabled = function() return not ns.Get("behavior.whileHere") end },
 	} },
-	-- Pause (Core/Init.lua, Core/Pause.lua): per character, like hiding; its two extras are
+	-- Pause (Core/Init.lua, Core/Pause.lua): per character, like hiding; its extras are
 	-- account settings. A section of its own, so its rows stay together.
 	{ page = GUIDE, tab = WHILE_YOU_PLAY, section = L["Pause"], controls = {
 		{ kind = "toggle", label = L["Pause"],
@@ -394,6 +394,12 @@ local BUILTIN = {
 		{ kind = "toggle", key = "pause.automation", label = L["No quest automation while paused"],
 			help = L["While paused, quests are not accepted or turned in for you, no reward is picked, and flight masters do not open the flight map or fly you off, until Polestar resumes."],
 			search = "pause the guide, paused, automation, flight, taxi, flight master", child = true },
+		-- How long a pause outside lasts (Core/Pause.lua's pause.lasts, #4786).
+		{ kind = "dropdown", key = "pause.lasts", label = L["A pause outside a dungeon lasts"], child = true, new = "0.4.5",
+			help = L["How long a pause waits for you to go into a dungeon before Polestar resumes by itself. Inside, it lasts until you are back out alive. With \"Until I resume it\", only you end it."],
+			search = "pause the guide, paused, how long, duration, length, hours, timer, resume by itself, auto resume, never, off",
+			choices = { { value = "1h", label = L["1 hour"] }, { value = "2h", label = L["2 hours"] }, { value = "4h", label = L["4 hours"] },
+				{ value = "8h", label = L["8 hours"] }, { value = "never", label = L["Until I resume it"] } } },
 		{ kind = "binding", action = "POLESTAR_PAUSE", label = L["Pause the guide"],
 			help = L["A key or gamepad button that pauses Polestar or resumes it. It also resumes by itself when you leave a dungeon alive."] },
 	} },
@@ -465,6 +471,11 @@ local BUILTIN = {
 		{ kind = "toggle", key = "professions.altMaterials", label = L["Count my other characters' materials"], new = "0.4.0",
 			help = L["What your other characters of this realm and side hold counts toward what is still to get. Their counts show under a material either way; mail them over yourself."],
 			search = "alts, other characters, bank, mail, materials, reagents, count" },
+		-- The shopping list's window (UI/AuctionBuys.lua), also in the guide window's menu and on the step (#4274).
+		{ kind = "button", button = L["Show"], label = L["Shopping list"], new = "0.4.5",
+			help = L["What your profession guide still buys at the Auction House: each material, how many, and its price when known. The guide window's menu and the step's shopping list open it too."],
+			search = "shopping list, shopping, mats, materials, mats to buy, reagents, buy list, auction house, ah, profession, crafting",
+			onClick = function() if UI.AuctionBuys and UI.AuctionBuys.Show then UI.AuctionBuys.Show() end end },
 	} },
 	{ page = GUIDE, tab = L["Arrow & routes"], section = L["Arrow"], controls = {
 		H({ kind = "toggle", key = "nav.arrow", label = L["Show arrow"], move = "arrow", help = L["Points to the current goal. Off hides only the arrow: the route lines have their own switch, under Routes. Its look and colours are on the Arrow page."],
