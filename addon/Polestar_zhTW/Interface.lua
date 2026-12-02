@@ -1698,6 +1698,7 @@ L["Party sync is on: you and your party see each other's quest progress. Turn it
 L["Up to 10 hidden addon whispers a session, to players of your faction you target or mouse over outside cities, combat and dungeons, and an answer to theirs: only the version number, so Polestar can tell you when a newer one is out. Off: none sent or answered."] = "每次登入最多傳送 10 則隱藏的插件密語，對象是你在主城、戰鬥和地城之外選取或滑鼠指向的同陣營玩家，並回覆他們的詢問：只包含版本號，讓 Polestar 能在有新版本時告訴你。關閉：不傳送也不回覆。"
 L["You asked a moment ago: wait 1 second."] = "你剛才已詢問過：請等待 1 秒。"
 L["With %s"] = "與 %s 一起"
+-- L["Your guide is built for your character (a dungeon's pick-up run, a Lookup guide or Free mode), so your party can't sync to it: each of them opens their own."] = ""
 
 -- Gear/Gear.lua
 L["big upgrade"] = "大幅提升"
@@ -2171,6 +2172,8 @@ L["Level pace"] = "升級節奏"
 -- L["On, the target button's left click and the step key also ping the mob or NPC they target, so your group sees it behind rocks and buildings. Never in a raid unless you lead or assist. A right-click on the target button or on a name in its list always pings, and so do the key bindings \"Target and ping\" and \"Step button and ping\" below. The rare buttons always ping."] = ""
 -- L["A key that targets what the target button finds and pings it for your group, as a right-click on the button does."] = ""
 -- L["A key that does what the step key does and pings the mob or NPC it targets for your group."] = ""
+-- L["Hide the buttons with the guide"] = ""
+-- L["When the guide window is hidden, hide the quest item, Hearthstone, target, rare and bag buttons too. Off, they stay on screen and keep following the guide's steps. Hiding Polestar hides them either way."] = ""
 
 -- Lookup/Sources.lua
 L["Alliance only"] = "僅限聯盟"
@@ -3733,6 +3736,7 @@ L["The card can't target during a fight. Use the rare button or its key (%s)."] 
 L["The card can't target during a fight. Use the rare button."] = "戰鬥中卡片無法選取目標。請使用稀有按鈕。"
 L["Wave"] = "揮手"
 L["Click Target again to target the rare, or use the rare button."] = "再次點擊「目標」以選取稀有怪，或使用稀有按鈕。"
+-- L["Waved"] = ""
 
 -- Rares/Options.lua
 L["1 minute"] = "1 分鐘"
@@ -4647,6 +4651,10 @@ L["1 step left in %s"] = "%s 還剩 1 個步驟"
 L["Do or skip what's left, and you choose where to go next."] = "完成或跳過剩下的內容，然後由你選擇下一步去哪。"
 L["Do or skip what's left, and the next guide follows."] = "完成或跳過剩下的內容，然後進入下一個指南。"
 L["Do or skip what's left, and the guide ends."] = "完成或跳過剩下的內容，然後指南結束。"
+-- L["Level %s: right on time"] = ""
+-- L["1 level ahead"] = ""
+-- L["%s levels ahead"] = ""
+-- L["%s levels behind: the next guide's quests will be harder"] = ""
 
 -- UI/NameTargets.lua
 L["Click to target and mark %s (out of combat)."] = "點擊選取並標記 %s（戰鬥外）。"
@@ -6440,6 +6448,9 @@ L["%s spawns on your map"] = "%s重生點顯示在地圖上"
 -- L["Run %d of %d: %s is done inside %s."] = ""
 -- L["%s is done inside %s."] = ""
 
+-- UI/RowItems.lua
+-- L["Click to use it."] = ""
+
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "返回%s"
 -- L["Your own quests as a guide, in a tab of its own: the arrow takes them in the order that gets the most done for the walk, or nearest first, or the most XP a minute (/polestar free). Press again to go back to your guide."] = "把你自己的任務當作指南，在單獨的分頁中：箭頭按路程上完成最多的順序帶你去，或最近的優先，或每分鐘經驗最多的優先（/polestar free）。再按一次回到你的指南。"
@@ -6915,3 +6926,4 @@ L["%s spawns on your map"] = "%s重生點顯示在地圖上"
 -- L["Travel button under the arrow"] = "箭頭下方的旅行按鈕"
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "指南要你使用爐石時，以及路線的下一段是職業傳送或爐石時，在動作按鈕中、任務物品按鈕和目標按鈕旁顯示該施放（此時箭頭下方的旅行按鈕會讓開）。可綁定。箭頭下方的旅行按鈕有自己的開關：關閉這個不會關閉那個。"
 -- L["The quest item, Hearthstone, target and rare buttons, the travel button under the arrow, the floating button and the minimap button."] = "任務物品、爐石、目標和稀有按鈕，箭頭下方的旅行按鈕，浮動按鈕和小地圖按鈕。"
+-- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "指南要你使用爐石時，以及路線的下一段是職業傳送或爐石時，在動作按鈕中、任務物品按鈕和目標按鈕旁顯示該施放（此時箭頭下方的旅行按鈕會讓開）。可綁定。箭頭下方的旅行按鈕有自己的開關：關閉這個不會關閉那個。"

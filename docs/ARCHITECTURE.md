@@ -8054,6 +8054,48 @@ A left-click that finds no living target reports the NPC name through
 The overlay sets `type1`, so a Shift-, Ctrl- or Alt-click runs no macro: it
 is only the ordinary row click, with no report and no mark-cycle advance.
 
+### Items on guide rows (`UI/RowItems.lua`)
+
+A goal row that names an item (#4991) wears the item's own icon in place of
+its verb's glyph (`GF.GoalIcon` asks `RowItems.Art`), in every guide: a Use
+row the item it uses, a collect row the item it collects (the collect
+standing for an item-started quest, `starterOf`, included), and the accept
+of a quest an item starts (`starter`) that item. The icon is desaturated and
+at 45% alpha while `Compat.GetItemCount` finds none in the bags, and an open
+Use row says "Not in your bags" first on its line under it
+(`RowItems.Missing`); a bag change that brings or takes a Use row's item
+repaints the card (`BAG_UPDATE_DELAYED`). `RowItems.Dress(row, goal, live)` puts a plain
+hit area (`row.ItemHit`, a child of the row) over `row.Icon`: hovering it
+shows the game's item tooltip (`W.ItemTip`) with "Not in your bags", "Click
+to use it." or the Shift-click line; a modified click is the bags' own
+(`W.ItemClick`: Shift links it); the right and middle buttons and any click
+with nothing to use are the row's own `OnClick`; a left click on a Use or
+accept icon whose item is missing does nothing. A Shift-click on the row's
+text links the item instead of the quest when the row's subject is the item
+(`RowItems.NameClick`, before `ns.QuestRowClick`). The guide window's goal
+rows (compact mode included) and Atlas's Optional card rows dress
+themselves; the name targets' row overlay lists the hit area among the
+row's controls, so it wins hit testing.
+
+Using the item is a click on a secure item button (`type1` `item`, `item1`
+`item:<id>`, so only an unmodified left click acts; `PolestarRowItem<n>`,
+pooled) made, changed and placed only out of combat, in UIParent's own
+coordinates, never anchored to the guide's frames, as the name targets' are.
+Out of combat a button covers an icon only while the pointer is on it: the
+hit area's `OnEnter` places one, the button's own `OnLeave` lets it go, so nothing runs
+while the window merely shows. `PLAYER_REGEN_DISABLED` (before the lockdown)
+covers every usable icon in sight of the live window, unless `ui.combat` is
+`hide`; those stay through the fight. The guide repaints and moves freely
+meanwhile, so a watch (every 0.1 s, only in a fight with a button up)
+compares each button's icon with what it was placed for: one whose row now
+names another goal, or whose icon moved or hid, is covered by a plain frame
+that hands its clicks and hover to the row under the pointer, so a stale
+button never uses the old item. `PLAYER_REGEN_ENABLED` lets every button go.
+A row that appears in a fight gets its button after it. The gamepad's focus
+mode redirects A on such a row to `PolestarRowItemPad`, a button of its own
+that is never shown (`RowItems.PadButton`; not with the game's gamepad
+interface).
+
 ### Target list
 
 The target button (`QoL/Buttons.lua`) shows its names (`Buttons.TargetNames`)
@@ -10572,7 +10614,13 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   quest from it on along the links that teaches a spell (TDB RewardSpell, a
   "teach" spell resolved through SpellEffect), else the nearest that gives a
   weapon, armour or totem; a class guide's first `reward` line goes on the
-  guide quest that gives it, else its last quest.
+  guide quest that gives it; a spell no quest's data teaches, or an item no
+  class quest's data pays (Benediction, Atiesh), on its last quest; an item
+  another quest pays never on a guide quest that does not give it; a set
+  (several `reward item` lines whose items are one ItemSparse item set, or
+  all armour where ItemSparse has no row for them: Dungeon Set 2) and a quest
+  shared with classes beyond the guide's take no guide reward, and a set's
+  own quests show no reward at all: one piece is not the chain's (#4856).
   The step's class accept folds into the card ("Accept from <giver>, <zone>"
   with the step's tick box, `ClassCard.Fold`); GuideFrame lists no row for it.
   A step that also hands in another class quest still in the log (Brine in
@@ -11816,6 +11864,22 @@ Polestar.Rares.FounderSighting(unit, source, guid)  -- a player unit from Detect
   `/targetexact Fitz Polestar`, `/targetexact [noexists] Fitz` (Forever's
   own unit menu targets a surnamed player by first name when regional
   unique names are off), `/wave`. Only the player's click runs it.
+  One wave and done (#4987): the founder's macro is on `type1` (the card's
+  secure button and the rare button; a rare's macro stays on `type`, and
+  `applyRare` clears the other one as the name in front changes), so only a
+  plain left click or the key runs it; a modified or right click finds no
+  action. A key binding with a modifier as the rare button's left click
+  (Shift-E, say) holds that modifier, so it doesn't wave either. The click
+  that waved (out of combat, on the event the secure handler acted on) calls
+  `Rares.FounderWaved`: his card stays up and closes on its own, its button a
+  disabled "Waved" holding no macro (`Toast.Waved`); he leaves `Nearby()` and
+  the rare button, whose release of that click doesn't move the cycle on (the
+  first rare stays in front); and `CharState().founderWaved` (`time()`, per
+  character, so a /reload keeps it) makes `DecideFounder` skip with `waved`
+  while the wave is after the account's last alert and that alert's day isn't
+  up, before `stillHere`, so no button offers him again until his next alert.
+  In combat a click still waves (the macro is secure) but doesn't count: the
+  card and the rare button keep him, as before.
 - **Pins**: layers `rares.rare` and `rares.treasure` through `Polestar.Pins`,
   zone views of the world map and the minimap per kind (`rares.worldRares`, `worldTreasures`,
   `minimapRares`, `minimapTreasures`; all off by default, Map → Rares, travel & zones →
