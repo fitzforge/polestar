@@ -35,7 +35,7 @@ ns.RegisterDefaults("free", {
 	-- "balanced": the XP for the trip, quests started and stops shared (Polestar_FreeMode/Order.lua);
 	-- "near": the nearest quest first; "xp": the most XP a minute first
 	pick = "balanced",
-	hints = true, -- with no quest near, the zone with the most quests for your level first
+	hints = true, -- with no quest in the log to lead to, the zone with the most quests for your level first
 	details = true, -- the XP of each hand-in and a collect's low drop rate on its line
 	-- Dungeon, raid and group quests: "party" (first only while a party member has it too, else after the
 	-- quests one player does) or "normal" (ordered as any other)
