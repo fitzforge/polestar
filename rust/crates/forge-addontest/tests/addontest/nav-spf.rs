@@ -5786,10 +5786,11 @@ end
 // Phase A1 (CityPaths, 2026-11-18): with no height (a loading screen into the city, a cell whose levels lie apart) a
 // walk in a capital started on whichever surface was cheapest at the spot: 33-66% of recorded city walks started or
 // ended on another floor or under the city. There the floor people walk on (the trail floor within 4 yd) picks the
-// surface; outside the capitals so does a building's the trail layer holds (nav city's areas, #4960), and where it has
-// none nothing changes.
+// surface. Outside the capitals so does a building's the trail layer holds (nav city's areas, #4960), where it holds one
+// level there: with another 5-25 yd above or below and no NPC's height to choose by, nothing; where it has none,
+// nothing changes.
 #[test]
-fn city_a1_a_walk_from_an_unknown_floor_starts_on_the_trail_floor_where_the_layer_has_one() {
+fn city_a1_a_walk_from_an_unknown_floor_starts_on_the_trail_floor_in_a_capital_and_in_a_building_with_one_level() {
 	let out = run(&[
 		FLOORS,
 		CITY,
@@ -5805,11 +5806,25 @@ fn city_a1_a_walk_from_an_unknown_floor_starts_on_the_trail_floor_where_the_laye
 		nav.place(600, 50)
 		stub.advance(3)
 		r.outside = startZ()
-		-- A building outside the capitals the trail layer holds: its trail floor, as in a capital.
-		fake.trail = function() return 72.5, 3 end
+		-- A building outside the capitals the trail layer holds on one level: its trail floor, as in a capital.
+		local function levels(list)
+			return function(map, x, y, reach, near)
+				local best
+				for _, z in ipairs(list) do
+					if (not near or math.abs(z - near) <= 10) and not best then best = z end
+				end
+				return best, best and 3 or nil
+			end
+		end
+		fake.trail = levels({ 72.5 })
 		nav.place(640, 50)
 		stub.advance(3)
 		r.building = startZ()
+		-- One whose trails hold two levels 14 yd apart (a shop under a gallery): no guess.
+		fake.trail = levels({ 72.5, 86.5 })
+		nav.place(680, 50)
+		stub.advance(3)
+		r.twoLevels = startZ()
 		-- The trails silent in the capital: as before.
 		fake.trail = nil
 		nav.place(0, 60)
@@ -5821,7 +5836,8 @@ fn city_a1_a_walk_from_an_unknown_floor_starts_on_the_trail_floor_where_the_laye
 	assert_eq!(out["city"], 72.5, "the surface the trail floor (72.5) says, the search from the trail floor itself");
 	assert_eq!(out["reach"], 4, "the floor people walk on within 4 yd");
 	assert_eq!(out["outside"], "none");
-	assert_eq!(out["building"], 72.5, "a building's trail floor outside the capitals");
+	assert_eq!(out["building"], 72, "outside the capitals, a building's one trail level (72.5) seeds the floor on the surface at it");
+	assert_eq!(out["twoLevels"], "none", "two levels and no NPC to choose by: no hint");
 	assert_eq!(out["silent"], "none");
 }
 
@@ -6193,9 +6209,8 @@ fn city_after_a_flight_lands_in_a_capital_the_floor_is_the_flight_point_s_height
 
 // CityLifts, 2026-11-18 (the Undercity's Trade Quarter by the south lift): Leffe's maps hold a pocket surface at -47 a
 // few yards under the walkway people walk at -43 (75 recorded players against 2), and the floor followed there reads
-// the pocket. Where the trail layer holds the place (the capitals, the buildings of nav city's areas) a search from a
-// followed floor starts on the trail floor within 5 yd of it; the follower keeps what it reads. Farther, or where the
-// layer has nothing, the followed floor.
+// the pocket. In a capital a search from a followed floor starts on the trail floor within 5 yd of it; the follower
+// keeps what it reads. Farther, or outside the capitals, the followed floor.
 #[test]
 fn city_a1_in_a_capital_a_followed_floor_starts_its_search_on_the_trail_floor_within_5_yd() {
 	let out = run(&[
@@ -6210,23 +6225,18 @@ fn city_a1_in_a_capital_a_followed_floor_starts_its_search_on_the_trail_floor_wi
 		fake.trail = function(map, x, y, reach, near) return near and near + 6 or 46, 2 end
 		stub.advance(1)
 		r.far = startZ()
-		fake.trail = function(map, x, y, reach, near) if x > 500 then return nil end return near and near + 4.5 or 44.5, 2 end
+		fake.trail = function(map, x, y, reach, near) return near and near + 4.5 or 44.5, 2 end
 		nav.place(600, 50)
 		stub.advance(3)
 		r.outside = startZ()
-		fake.trail = function(map, x, y, reach, near) return near and near + 4.5 or 44.5, 2 end
-		nav.place(640, 50)
-		stub.advance(3)
-		r.building = startZ()
 		emit(r)"#,
 	]
 	.concat());
-	assert_eq!(out, json!({ "near": 44.5, "far": 40, "outside": 40, "building": 44.5 }));
+	assert_eq!(out, json!({ "near": 44.5, "far": 40, "outside": 40 }));
 }
 
 // The Undercity lies under Tirisfal Glades (CityLifts2, 2026-11-18): the zone a point there reads is Tirisfal's, so no
-// capital rule ran in it. A point in the Undercity's own map frame is in the capital. (Tirisfal's ground here has no
-// trails: a capital's rules, not the layer's, decide.)
+// capital rule ran in it. A point in the Undercity's own map frame is in the capital.
 #[test]
 fn city_the_undercity_under_tirisfal_s_ground_is_a_capital_by_its_own_map_frame() {
 	let out = run(&[
@@ -6235,7 +6245,7 @@ fn city_the_undercity_under_tirisfal_s_ground_is_a_capital_by_its_own_map_frame(
 		local r = {}
 		nav.maps[1458] = { c = 0, top = 300, bottom = -300, left = 300, right = -700, name = "Undercity" }
 		N.RegisterCrossings({ zones = { [1420] = { name = "Tirisfal Glades", c = 0, top = 900, bottom = -900, left = 900, right = -900 } } })
-		Polestar_NavEngine.TrailFloor = function(map, x, y, reach, near) if x > 500 then return nil end return 72.5, 3 end
+		Polestar_NavEngine.TrailFloor = function(map, x, y, reach, near) return 72.5, 3 end
 		fake.surfaces = function() return { 40, 72 } end
 		nav.place(0, 50)
 		r.inside = startZ()
