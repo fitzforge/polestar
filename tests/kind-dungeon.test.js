@@ -128,7 +128,7 @@ emit(pick(R.Model()))
 	assert.equal(Object.keys(m2.loot).length, 0, 'looted: the reminder goes');
 });
 
-test('inside: the reminder goes after three minutes, or when the next boss is pulled; a boss without an encounter id dies in the combat log', () => {
+test('inside: the reminder goes after three minutes, or when the next boss is pulled; a boss without an encounter id dies by UNIT_DIED', () => {
 	const [timed, pulled, skum] = run(`
 w.onQuest(914, { { text = "Gem of Cobrahn: 0/1", type = "item", required = 1 }, { text = "Gem of Anacondra: 0/1", type = "item", required = 1 } }, "Leaders of the Fang")
 w.onQuest(7001, { { text = "Skum slain: 0/1", type = "monster", required = 1 } }, "Skum's Fin")
@@ -141,14 +141,30 @@ stub.fire("ENCOUNTER_END", 585, "Lady Anacondra", 1, 5, 1)
 local before = #R.Model().loot
 stub.fire("ENCOUNTER_START", 593, "Mutanus the Devourer", 1, 5)
 emit({ before = before, after = #R.Model().loot })
-CombatLogGetCurrentEventInfo = function() return 0, "UNIT_DIED", false, nil, nil, 0, 0, "Creature-0-1-43-1-3674-000000AB" end
-stub.fire("COMBAT_LOG_EVENT_UNFILTERED")
+stub.fire("UNIT_DIED", "Creature-0-1-43-1-3674-000000AB")
 local dead = Polestar.CharState().dungeonRun.dead
 emit({ skum = dead[3] or false, anacondra = dead[1] or false })
 `);
 	assert.equal(timed, 0);
 	assert.deepEqual(pulled, { before: 1, after: 0 });
 	assert.deepEqual(skum, { skum: true, anacondra: true });
+});
+
+// Forever closes the combat log to addons: registering COMBAT_LOG_EVENT_UNFILTERED drew the game's "Polestar has
+// been blocked from an action only available to the Blizzard UI" on entering Uldaman (0.4.4: a boss without an
+// encounter id listened for its death there), with or without a quest held.
+test('entering a dungeon with a boss without an encounter id registers no event the game forbids', () => {
+	const [held, none] = run(`
+w.onQuest(914, { { text = "Gem of Cobrahn: 0/1", type = "item", required = 1 }, { text = "Gem of Anacondra: 0/1", type = "item", required = 1 } }, "Leaders of the Fang")
+enter()
+emit(table.concat(stub.forbidden, ", "))
+leave()
+w.abandon(914)
+enter()
+emit(table.concat(stub.forbidden, ", "))
+`);
+	assert.equal(held, '', 'with a quest held for the run');
+	assert.equal(none, '', 'with none');
 });
 
 test('inside: no quest held for the instance, no tracker; the kills are kept over a reload of the same run', () => {
