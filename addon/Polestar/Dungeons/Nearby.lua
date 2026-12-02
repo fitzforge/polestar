@@ -15,9 +15,13 @@
 --       (Dungeons.PickupPlan): a planned quest itself when nothing comes
 --       before it, else the first open quest of its chain. A quest the game
 --       gives only from a higher level waits for it: no "!" over the giver.
---       Built once per level and kept until the quest log changes (an
---       accept, a hand-in, an abandon) or the level does: the While you're
---       here poll only reads it.
+--       Built one dungeon a call (each dungeon's plan is a pick-up guide's
+--       worth of work: all at once, the rebuilds after an auto accept or
+--       hand-in held the game for seconds, #5045), started again when the
+--       quest log changes (an accept, a hand-in, an abandon) or the level
+--       does; until a build finishes, the last finished list stands (the
+--       While you're here poll checks each quest against the log itself),
+--       empty before the first.
 --   Dungeons.TAKE_AHEAD = 10   -- levels a dungeon's floor may be above the character
 --   Dungeons.TAKE_ROOM = 5     -- free quest log slots (Own.logRoom) a dungeon pick-up leaves
 
@@ -28,9 +32,10 @@ Dungeons.TAKE_AHEAD = 10
 Dungeons.TAKE_ROOM = 5
 
 local SIDE = { Alliance = "A", Horde = "H" }
-local cache, cacheLevel -- TakeNow's list and the level it was built at
+local cache -- TakeNow's last finished list
+local work -- the build under way: { level, side, from, dungeons, i, out, seen }, nil when none is
 
-local function dirty() cache = nil end
+local function dirty() cache, work = cache and { stale = true, list = cache.list } or nil, nil end
 ns.RegisterEvent("QUEST_ACCEPTED", dirty)
 ns.RegisterEvent("QUEST_TURNED_IN", dirty)
 ns.RegisterEvent("QUEST_REMOVED", dirty)
@@ -41,48 +46,62 @@ local function open(id)
 	return not (C.IsOnQuest(id) or C.IsQuestCompleted(id))
 end
 
-local function build(level)
-	local out, seen = {}, {}
-	local side = SIDE[UnitFactionGroup("player") or ""]
-	if not (side and Dungeons.IsEnabled() and Dungeons.PickupPlan and Dungeons.PreDone) then return out end
-	local from = ns.PlayerPoint()
+-- The dungeons whose quests `level` may take, in Dungeons.List()'s order, as a build to step through.
+local function begin(level)
+	local w = { level = level, side = SIDE[UnitFactionGroup("player") or ""], dungeons = {}, i = 1, out = {}, seen = {} }
+	if not (w.side and Dungeons.IsEnabled() and Dungeons.PickupPlan and Dungeons.PreDone) then return w end
+	w.from = ns.PlayerPoint()
 	for _, d in ipairs(Dungeons.List()) do
 		local floor = d.floor or d.minLevel
 		if d.kind == "dungeon" and floor and floor <= level + Dungeons.TAKE_AHEAD and not (d.maxLevel and level > d.maxLevel)
-			and (d.quests and d.quests[side] or 0) > 0 and not (Dungeons.EnemyCapital and Dungeons.EnemyCapital(d.key, side)) then
-			local plan = Dungeons.PickupPlan(d.key)
-			for _, t in ipairs(plan and plan.take or {}) do
-				-- The first open quest of its chain, else the planned quest itself.
-				local id, rec, giver, first
-				for _, r in ipairs(t.pre or {}) do
-					if open(r.id) then
-						first = r
-						break
-					end
-				end
-				if first then
-					id, rec = first.id, first
-					if Dungeons.PreDone(first) then giver = Dungeons.Giver({ id = id }, from, first) end
-				else
-					id, rec, giver = t.quest.id, t.rec, t.giver
-				end
-				local lowest = (rec and rec.minLevel) or (not first and t.quest.minLevel) or 1
-				if giver and giver.kind ~= "drop" and giver.map and giver.x and giver.y and lowest <= level and not seen[id] and open(id) then
-					seen[id] = true
-					out[#out + 1] = { quest = id, title = (rec and rec.title) or (not first and t.quest.title) or nil, key = d.key, name = d.name,
-						minLevel = d.minLevel, maxLevel = d.maxLevel, giver = giver, forQuest = first and t.quest or nil }
-				end
-			end
+			and (d.quests and d.quests[w.side] or 0) > 0 and not (Dungeons.EnemyCapital and Dungeons.EnemyCapital(d.key, w.side)) then
+			w.dungeons[#w.dungeons + 1] = d
 		end
 	end
-	return out
+	return w
+end
+
+-- The build's next dungeon: its pick-up plan's quests into w.out.
+local function step(w)
+	local d = w.dungeons[w.i]
+	w.i = w.i + 1
+	if not d then return end
+	local level, seen, out = w.level, w.seen, w.out
+	local plan = Dungeons.PickupPlan(d.key)
+	for _, t in ipairs(plan and plan.take or {}) do
+		-- The first open quest of its chain, else the planned quest itself.
+		local id, rec, giver, first
+		for _, r in ipairs(t.pre or {}) do
+			if open(r.id) then
+				first = r
+				break
+			end
+		end
+		if first then
+			id, rec = first.id, first
+			if Dungeons.PreDone(first) then giver = Dungeons.Giver({ id = id }, w.from, first) end
+		else
+			id, rec, giver = t.quest.id, t.rec, t.giver
+		end
+		local lowest = (rec and rec.minLevel) or (not first and t.quest.minLevel) or 1
+		if giver and giver.kind ~= "drop" and giver.map and giver.x and giver.y and lowest <= level and not seen[id] and open(id) then
+			seen[id] = true
+			out[#out + 1] = { quest = id, title = (rec and rec.title) or (not first and t.quest.title) or nil, key = d.key, name = d.name,
+				minLevel = d.minLevel, maxLevel = d.maxLevel, giver = giver, forQuest = first and t.quest or nil }
+		end
+	end
 end
 
 function Dungeons.TakeNow(level)
 	if type(level) ~= "number" then return {} end
-	if not cache or cacheLevel ~= level then
-		local ok, got = pcall(build, level)
-		cache, cacheLevel = ok and got or {}, level
+	if cache and not cache.stale and cache.level == level then return cache.list end
+	if not (work and work.level == level) then
+		local ok, w = pcall(begin, level)
+		work = ok and w or { level = level, dungeons = {}, i = 1, out = {} }
 	end
-	return cache
+	local ok = pcall(step, work)
+	if not ok or work.i > #work.dungeons then
+		cache, work = { level = level, list = ok and work.out or {} }, nil
+	end
+	return cache and cache.list or {}
 end
