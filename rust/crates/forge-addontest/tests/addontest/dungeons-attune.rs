@@ -1024,7 +1024,7 @@ fn keys_fixture(codex: &Value, inputs: &Value) -> (Value, Value) {
 	let mut table = inputs["attunementTable"].clone();
 	let list = table["attunements"].as_array_mut().unwrap();
 	list.push(json!({ "key": "wailing-caverns", "id": "sewer", "name": "Sewer Key", "kind": "key", "need": "one", "item": 90063, "goal": [90061], "onAccept": true, "note": "Opens the sewer." }));
-	list.push(json!({ "key": "wailing-caverns", "id": "tome", "name": "Tome of Secrets", "kind": "item", "need": "one", "item": 90066, "via": 90064, "useAt": { "kind": "npc", "id": 3448 }, "note": "Calls up a secret." }));
+	list.push(json!({ "key": "wailing-caverns", "id": "tome", "name": "Tome of Secrets", "kind": "item", "need": "one", "item": 90066, "via": 90064, "useAt": { "kind": "npc", "id": 3448 }, "viaWhere": "It lies on a table up the stairs.", "note": "Calls up a secret." }));
 	list.push(json!({ "key": "wailing-caverns", "id": "brand", "name": "The Serpent's Brand", "kind": "attunement", "need": "each", "goal": [90069], "note": "Lets you in." }));
 	let mut inp = inputs.clone();
 	inp["attunementTable"] = table;
@@ -1051,7 +1051,7 @@ stub.world.addItem(90063)
 emit(states("wailing-caverns", "sewer"))
 local tome = D.AttuneGuide("wailing-caverns", "tome")
 emit({ steps = describe(tome), chest = at(tome.steps[1].goals[1]), chestNote = tome.steps[1].goals[2].text,
-	use = at(tome.steps[2].goals[1]), made = at(tome.steps[2].goals[2]), useNote = tome.steps[2].note })
+	chestWhere = tome.steps[1].note or false, use = at(tome.steps[2].goals[1]), made = at(tome.steps[2].goals[2]), useNote = tome.steps[2].note })
 stub.world.addItem(90066)
 emit(states("wailing-caverns", "tome"))
 local brand = D.AttuneGuide("wailing-caverns", "brand")
@@ -1082,6 +1082,7 @@ emit({ steps = describe(brand), turnin = at(brand.steps[1].goals[2]), note = bra
 		])
 	);
 	assert_eq!(json!([tome["chest"], tome["chestNote"]]), json!(["1436 42.5 71.7", "Black Tome: inside The Deadmines."]), "a chest with no object name, at its instance's entrance");
+	assert_eq!(tome["chestWhere"], "It lies on a table up the stairs.", "#4424: the chest's step says where in the instance the tome lies");
 	assert_eq!(json!([tome["use"], tome["made"]]), json!(["1413 52.2 31.9", "1413 52.2 31.9"]), "used where Tonga stands");
 	assert_eq!(tome["useNote"], "Use Black Tome beside Tonga Runetotem: it becomes Tome of Secrets.");
 	assert_eq!(json!([made["done"], made["states"]]), json!([true, ["skip", "done"]]), "the made item owned: done");
