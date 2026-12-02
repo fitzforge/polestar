@@ -2089,10 +2089,7 @@ fn t_4965_at_0_seconds_only_a_flight_master_in_the_town_you_rest_in_shows() {
 		at(45.1667, 50); emit(fly())
 	"#,
 	);
-	assert_eq!(
-		out,
-		vec![json!("none"), json!("none"), json!([[1, -2, 7, "getfp", "Learn the flight path at Lakeshore Post", "Flight path"]])]
-	);
+	assert_eq!(out, vec![json!("none"), json!("none"), json!([[1, -2, 7, "getfp", "Learn the flight path at Lakeshore Post", "Flight path"]])]);
 }
 
 // A flight path already learned (the flight map, or the world map's nodes after a login: Nav's known set) never
