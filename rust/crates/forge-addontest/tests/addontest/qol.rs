@@ -1891,17 +1891,19 @@ fn rare_button_the_founder_in_front_targets_him_by_full_name_then_first_name_and
 		Polestar.Rares = { Nearby = function() return nearby end, IsFounder = function(n) return n == "Fitz Polestar" end }
 		Polestar.Fire("RARE_NEARBY")
 		stub.runTimers()
-		emit({ b:GetAttribute("type"), b:GetAttribute("macrotext"), b:IsShown(), b.Label:GetText() })
+		-- The founder's wave is on type1 alone (a plain left click, #4987), a rare's macro on type.
+		local function types() return { b:GetAttribute("type") or false, b:GetAttribute("type1") or false } end
+		emit({ types(), b:GetAttribute("macrotext"), b:IsShown(), b.Label:GetText() })
 		q.click(b, false)
-		emit(b:GetAttribute("macrotext"))
+		emit({ types(), b:GetAttribute("macrotext") })
 		q.click(b, false)
-		emit(b:GetAttribute("macrotext"))
+		emit({ types(), b:GetAttribute("macrotext") })
 		emit({ Polestar.QoL.Buttons.FounderMacro("Bad\n/run X()") or "nil" })
 	"#);
 	let founder = "/cleartarget [nocombat]\n/targetexact Fitz Polestar\n/targetexact [noexists] Fitz\n/wave";
-	assert_eq!(out[0], json!(["macro", founder, true, "Fitz Polestar"]));
-	assert_eq!(out[1], "/cleartarget [nocombat][dead]\n/targetexact Hogger\n/cleartarget [dead]", "a rare in front: its own macro, the founder left out");
-	assert_eq!(out[2], founder, "and back to him");
+	assert_eq!(out[0], json!([[false, "macro"], founder, true, "Fitz Polestar"]));
+	assert_eq!(out[1], json!([["macro", false], "/cleartarget [nocombat][dead]\n/targetexact Hogger\n/cleartarget [dead]"]), "a rare in front: its own macro on type, the founder left out");
+	assert_eq!(out[2], json!([[false, "macro"], founder]), "and back to him");
 	assert_eq!(out[3], json!(["nil"]));
 }
 

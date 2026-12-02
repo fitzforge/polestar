@@ -32,7 +32,7 @@ stub.advance(0.1)`;
 
 test('the Buttons page shows the Hearthstone beside the travel button under the arrow, and its band picks the travel button', () => {
 	const t = texts('settings-buttons.svg', 1, PICK_TRAVEL);
-	for (const s of ['Hearthstone', 'Travel button under the arrow', 'Travel button']) {
+	for (const s of ['Hearthstone', 'Travel button on the arrow', 'Travel button']) {
 		assert.ok(t.includes(s), `"${s}" on the Action buttons tab: ${t.join(' | ')}`);
 	}
 });
