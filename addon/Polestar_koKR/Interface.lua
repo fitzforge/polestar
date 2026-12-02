@@ -1158,6 +1158,7 @@ L["South %s"] = "남쪽 %s"
 L["Southwest %s"] = "남서쪽 %s"
 L["West %s"] = "서쪽 %s"
 L["Northwest %s"] = "북서쪽 %s"
+L["Back into"] = "재입장"
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "보상을 선택해 제출을 마치십시오."
@@ -1698,6 +1699,7 @@ L["Party sync is on: you and your party see each other's quest progress. Turn it
 L["Up to 10 hidden addon whispers a session, to players of your faction you target or mouse over outside cities, combat and dungeons, and an answer to theirs: only the version number, so Polestar can tell you when a newer one is out. Off: none sent or answered."] = "도시, 전투, 던전 밖에서 대상으로 지정하거나 마우스를 올린 같은 진영 플레이어에게 접속당 최대 10번 숨겨진 애드온 귓속말을 보내고, 그들의 귓속말에 답합니다. 버전 번호만 주고받으므로 Polestar가 새 버전이 나왔을 때 알려 줄 수 있습니다. 끄면 보내지도 답하지도 않습니다."
 L["You asked a moment ago: wait 1 second."] = "방금 요청했습니다: 1초 기다리십시오."
 L["With %s"] = "함께: %s"
+-- L["Your guide is built for your character (a dungeon's pick-up run, a Lookup guide or Free mode), so your party can't sync to it: each of them opens their own."] = ""
 
 -- Gear/Gear.lua
 L["big upgrade"] = "큰 향상"
@@ -2134,9 +2136,7 @@ L["Button look"] = "버튼 모양"
 L["Size, spacing, layout, backing, text, opacity and glow of these buttons, with a live preview, on the Buttons page."] = "이 버튼들의 크기, 간격, 배치, 받침, 글자, 불투명도, 빛나는 효과를 버튼 페이지에서 실시간 미리보기와 함께 설정합니다."
 L["Targeting"] = "대상 지정"
 L["Rewards, buttons and tracker"] = "보상, 버튼, 추적기"
-L["Under the arrow, while the route's next leg is your Hearthstone, a teleport or a portal: a button that casts it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = "경로의 다음 구간이 귀환석, 순간이동 또는 차원문일 때 화살표 아래에 나타나 그것을 시전하는 버튼입니다. 화살표를 오른쪽 클릭하면 구간을 건너뜁니다. 행동 버튼 묶음의 귀환석은 따로 켜고 끕니다: 이것을 꺼도 그쪽은 켜진 채로 남습니다."
 L["Hearthstone in the button set"] = "행동 버튼 묶음의 귀환석"
-L["Travel button under the arrow"] = "화살표 아래 이동 버튼"
 L["Game"] = "게임"
 L["Game options"] = "게임 설정"
 L["Increase game image quality"] = "게임 화질 향상"
@@ -2167,7 +2167,14 @@ L["When your bags are nearly full and a bag sits in them while a bag slot is emp
 L["Step errands"] = "단계 심부름"
 L["Level pace"] = "레벨 속도"
 -- L["Clicking an objective row, an NPC heading or a While you're here line also targets its mob or NPC outside combat, using the Target button's marking settings. This replaces your current target. A failed search clears it."] = ""
-L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "가이드가 귀환석 사용을 지시하는 동안, 그리고 경로의 다음 구간이 직업 순간이동이나 귀환석인 동안 그 시전을, 퀘스트 아이템 버튼과 대상 버튼 옆 행동 버튼 묶음에 표시합니다(그때 화살표 아래 이동 버튼은 물러납니다). 단축키 지정 가능. 화살표 아래 이동 버튼은 따로 켜고 끕니다: 이것을 꺼도 그쪽은 켜진 채로 남습니다."
+-- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the arrow's icon casts it too). Bindable. The travel button on the arrow is a switch of its own: turning this one off leaves that one on."] = ""
+-- L["While the route's next leg is your Hearthstone, a teleport or an item, the arrow shows its icon: click the icon to cast it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = ""
+-- L["Travel button on the arrow"] = ""
+-- L["On, the target button's left click and the step key also ping the mob or NPC they target, so your group sees it behind rocks and buildings. Never in a raid unless you lead or assist. A right-click on the target button or on a name in its list always pings, and so do the key bindings \"Target and ping\" and \"Step button and ping\" below. The rare buttons always ping."] = ""
+-- L["A key that targets what the target button finds and pings it for your group, as a right-click on the button does."] = ""
+-- L["A key that does what the step key does and pings the mob or NPC it targets for your group."] = ""
+-- L["Hide the buttons with the guide"] = ""
+-- L["When the guide window is hidden, hide the quest item, Hearthstone, target, rare and bag buttons too. Off, they stay on screen and keep following the guide's steps. Hiding Polestar hides them either way."] = ""
 
 -- Lookup/Sources.lua
 L["Alliance only"] = "얼라이언스 전용"
@@ -2421,6 +2428,7 @@ L["or the Auction House"] = "또는 경매장"
 L["or %s"] = "또는 %s"
 L["Optional: buy at the auction house (/polestar ah)"] = "선택: 경매장에서 구매 (/polestar ah)"
 -- L["%s, outside the instance"] = ""
+-- L["Starts the quest %s"] = ""
 
 -- UI/GuideFrame.lua
 L["Location"] = "위치"
@@ -2702,6 +2710,7 @@ L["After the run: hand them in and take the follow-ups."] = "던전 후: 제출�
 L["the same, until %d"] = "동일, %d까지"
 -- L["%s · %d of %d"] = ""
 -- L["%s · %d/%d"] = ""
+L["You're in %s"] = "%s에 있습니다"
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "%s행 승강기"
@@ -2827,6 +2836,7 @@ L["Passes through"] = "지나가는 지역"
 L["Tools"] = "도구"
 L["%s: optional class quests"] = "%s: 선택 직업 퀘스트"
 L["Import a guide"] = "가이드 가져오기"
+-- L["Choose one per row"] = ""
 
 -- UI/Lookup.lua
 L["Companion"] = "애완동물"
@@ -3691,6 +3701,10 @@ L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one,
 -- L["Also a dungeon's quest, or the first quest of its chain, when you walk by its giver: for a dungeon up to 10 levels ahead, while your quest log has 5 free slots. Taken now, it is in your log when you get there."] = ""
 -- L["Hide the pins with the guide"] = ""
 -- L["When the guide window is hidden, hide the guide's pins and route lines on the world map and the minimap too."] = ""
+-- L["A pause outside a dungeon lasts"] = ""
+-- L["How long a pause waits for you to go into a dungeon before Polestar resumes by itself. Inside, it lasts until you are back out alive. With \"Until I resume it\", only you end it."] = ""
+-- L["Until I resume it"] = ""
+-- L["What your profession guide still buys at the Auction House: each material, how many, and its price when known. The guide window's menu and the step's shopping list open it too."] = ""
 
 -- Rares/Rares.lua
 L["Raid warning"] = "공격대 경보"
@@ -3728,6 +3742,7 @@ L["The card can't target during a fight. Use the rare button or its key (%s)."] 
 L["The card can't target during a fight. Use the rare button."] = "카드는 전투 중에 대상을 지정할 수 없습니다. 희귀 버튼을 사용하십시오."
 L["Wave"] = "손 흔들기"
 L["Click Target again to target the rare, or use the rare button."] = "희귀 몬스터를 대상으로 잡으려면 대상을 다시 클릭하거나 희귀 버튼을 사용하세요."
+-- L["Waved"] = ""
 
 -- Rares/Options.lua
 L["1 minute"] = "1분"
@@ -4642,6 +4657,10 @@ L["1 step left in %s"] = "%s에 1단계 남음"
 L["Do or skip what's left, and you choose where to go next."] = "남은 것을 하거나 건너뛰면 다음에 갈 곳을 고릅니다."
 L["Do or skip what's left, and the next guide follows."] = "남은 것을 하거나 건너뛰면 다음 가이드가 이어집니다."
 L["Do or skip what's left, and the guide ends."] = "남은 것을 하거나 건너뛰면 가이드가 끝납니다."
+-- L["Level %s: right on time"] = ""
+-- L["1 level ahead"] = ""
+-- L["%s levels ahead"] = ""
+-- L["%s levels behind: the next guide's quests will be harder"] = ""
 
 -- UI/NameTargets.lua
 L["Click to target and mark %s (out of combat)."] = "클릭: %s 대상 지정 및 징표 표시 (전투 중이 아닐 때)."
@@ -5188,8 +5207,8 @@ L["Bigger buttons with bigger names and key bindings."] = "더 큰 버튼, 더 �
 L["The buttons side by side, their names below them."] = "버튼을 나란히 놓고 이름은 아래에."
 L["Quiet"] = "조용히"
 L["Half seen out of combat, no glow and no background plate."] = "전투 외에는 반투명, 빛과 배경 받침 없음."
-L["The quest item, Hearthstone, target and rare buttons, the travel button under the arrow, the floating button and the minimap button."] = "퀘스트 아이템, 귀환석, 대상, 희귀 버튼, 화살표 아래 이동 버튼, 떠 있는 버튼과 미니맵 버튼."
 L["The floating button's size. The switch beside it shows it: a small Polestar button you can put anywhere on the screen. Click to hide or show Polestar, right-click for a menu, drag to move it."] = "떠 있는 버튼 크기. 옆의 스위치로 표시합니다: 화면 어디에나 둘 수 있는 작은 Polestar 버튼입니다. 클릭하면 Polestar를 숨기거나 표시하고, 오른쪽 클릭하면 메뉴, 끌면 이동합니다."
+-- L["The quest item, Hearthstone, target and rare buttons, the travel button on the arrow, the floating button and the minimap button."] = ""
 
 -- UI/Profiles.lua
 L["Imported as %s, now in use."] = "%s(으)로 가져왔으며 지금 사용 중입니다."
@@ -5844,7 +5863,6 @@ L["Open the guide window to resume."] = "가이드 창을 열어 다시 시작�
 L["Type /polestar resume, or open the guide window."] = "/polestar resume을 입력하거나 가이드 창을 여십시오."
 L["Polestar is paused: the arrow and the guide window step aside. It resumes by itself when you leave the dungeon alive."] = "Polestar가 일시 정지되었습니다: 화살표와 가이드 창이 물러납니다. 던전에서 살아서 나오면 자동으로 다시 시작합니다."
 L["Polestar is paused"] = "Polestar 일시 정지됨"
-L["Paused for two hours without a dungeon: Polestar resumed."] = "던전 없이 2시간 동안 일시 정지되어 Polestar가 다시 시작했습니다."
 L["Polestar resumed: the guide window is back."] = "Polestar가 다시 시작했습니다: 가이드 창이 돌아왔습니다."
 L["Polestar resumed."] = "Polestar가 다시 시작했습니다."
 L["Polestar resumed: you are back out of the dungeon."] = "Polestar가 다시 시작했습니다: 던전에서 나왔습니다."
@@ -5854,6 +5872,11 @@ L["Polestar is already paused."] = "Polestar가 이미 일시 정지되어 있�
 L["Usage: /polestar pause [on | off]"] = "사용법: /polestar pause [on | off]"
 L["Pause the guide: the arrow and the guide window step aside, and it resumes by itself when you leave the dungeon alive (on, off)"] = "가이드 일시 정지: 화살표와 가이드 창이 물러나며, 던전에서 살아서 나오면 자동으로 다시 시작합니다 (on, off)"
 L["Resume a paused guide"] = "일시 정지된 가이드 다시 시작"
+-- L["1 hour"] = ""
+-- L["2 hours"] = ""
+-- L["4 hours"] = ""
+-- L["8 hours"] = ""
+-- L["Paused for %s without a dungeon: Polestar resumed."] = ""
 
 -- UI/StepList.lua
 L["Skipped for you"] = "자동으로 건너뜀"
@@ -5908,6 +5931,9 @@ L["Partial estimate for remaining quest items: %s"] = "남은 퀘스트 아이�
 L["Estimated total for remaining quest items: %s"] = "남은 퀘스트 아이템의 예상 합계: %s"
 -- L["Auction House busy, try again"] = ""
 -- L["Wait…"] = ""
+-- L["Materials: about %s"] = ""
+-- L["Materials: about %s for %d of %d (others not priced yet)"] = ""
+-- L["Shopping list (%d)"] = ""
 
 -- UI/Materials.lua
 L["Open %s"] = "%s 열기"
@@ -6405,6 +6431,7 @@ L["from level %d"] = "레벨 %d부터"
 -- L["Click to pick it"] = ""
 L["Off in Settings"] = "설정에서 꺼짐"
 L["Show this guide's node spawns"] = "이 가이드의 생성 위치 표시"
+-- L["Open the shopping list"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "%2$s, %1$s 근처"
@@ -6434,6 +6461,9 @@ L["%s spawns on your map"] = "%s 생성 위치가 지도에 표시됨"
 -- L["+%s"] = ""
 -- L["Run %d of %d: %s is done inside %s."] = ""
 -- L["%s is done inside %s."] = ""
+
+-- UI/RowItems.lua
+-- L["Click to use it."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "%s(으)로 돌아가기"
@@ -6906,3 +6936,9 @@ L["%s spawns on your map"] = "%s 생성 위치가 지도에 표시됨"
 -- L["in kill order"] = "처치 순서"
 -- L["loot it"] = "획득하세요"
 -- L["starts a quest"] = "퀘스트 시작"
+-- L["Under the arrow, while the route's next leg is your Hearthstone, a teleport or a portal: a button that casts it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = "경로의 다음 구간이 귀환석, 순간이동 또는 차원문일 때 화살표 아래에 나타나 그것을 시전하는 버튼입니다. 화살표를 오른쪽 클릭하면 구간을 건너뜁니다. 행동 버튼 묶음의 귀환석은 따로 켜고 끕니다: 이것을 꺼도 그쪽은 켜진 채로 남습니다."
+-- L["Travel button under the arrow"] = "화살표 아래 이동 버튼"
+-- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "가이드가 귀환석 사용을 지시하는 동안, 그리고 경로의 다음 구간이 직업 순간이동이나 귀환석인 동안 그 시전을, 퀘스트 아이템 버튼과 대상 버튼 옆 행동 버튼 묶음에 표시합니다(그때 화살표 아래 이동 버튼은 물러납니다). 단축키 지정 가능. 화살표 아래 이동 버튼은 따로 켜고 끕니다: 이것을 꺼도 그쪽은 켜진 채로 남습니다."
+-- L["The quest item, Hearthstone, target and rare buttons, the travel button under the arrow, the floating button and the minimap button."] = "퀘스트 아이템, 귀환석, 대상, 희귀 버튼, 화살표 아래 이동 버튼, 떠 있는 버튼과 미니맵 버튼."
+-- L["Paused for two hours without a dungeon: Polestar resumed."] = "던전 없이 2시간 동안 일시 정지되어 Polestar가 다시 시작했습니다."
+-- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "가이드가 귀환석 사용을 지시하는 동안, 그리고 경로의 다음 구간이 직업 순간이동이나 귀환석인 동안 그 시전을, 퀘스트 아이템 버튼과 대상 버튼 옆 행동 버튼 묶음에 표시합니다(그때 화살표 아래 이동 버튼은 물러납니다). 단축키 지정 가능. 화살표 아래 이동 버튼은 따로 켜고 끕니다: 이것을 꺼도 그쪽은 켜진 채로 남습니다."

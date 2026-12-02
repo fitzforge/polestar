@@ -2405,6 +2405,9 @@ fn terrain_a_new_target_cancels_the_stale_measure_a_measured_target_is_kept_and_
 		local first = fake.of(true)[1]
 		target(0, -100)
 		r.cancelled = first.cancelled == true
+		-- A target that cut a measure short is measured once the targets have held still (Walk.measureQuiet).
+		r.quiet = fake.of(true)[2] == nil
+		stub.advance(0.6)
 		local second = fake.of(true)[2]
 		-- The stale batch's late answer is dropped.
 		local before = changes
@@ -2424,6 +2427,7 @@ fn terrain_a_new_target_cancels_the_stale_measure_a_measured_target_is_kept_and_
 		.concat(),
 	);
 	assert_eq!(out["cancelled"], true);
+	assert_eq!(out["quiet"], true, "not measured until the targets hold still");
 	assert_eq!(out["staleDropped"], true, "the late answer neither caches a price nor publishes a route");
 	assert_eq!(out["priced"], json!({ "lands": "Ridge Roost, Testshire", "yards": 440, "seconds": 63, "engine": "cost" }));
 	assert_eq!(out["back"], 3, "the first target, never measured, is asked again");
@@ -3062,6 +3066,9 @@ fn a_walk_to_a_boat_whose_end_has_a_board_point_is_searched_to_the_deck_with_the
 		fake.calls = {}
 		nav.place(-400, -20, 1)
 		N.SetTarget(9000, 60, 90, "Testshire")
+		N.Sample()
+		-- (It cut the first target's measure short: measured once the targets have held still.)
+		stub.advance(0.6)
 		N.Sample()
 		local legs, ci = N.GetRoute()
 		local kinds = {}

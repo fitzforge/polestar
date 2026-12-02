@@ -1615,6 +1615,12 @@ local function run(map, from, to, waterWalking, costOnly, profile, job, style, d
 	if not st then
 		return nil, "nodata"
 	end
+	-- A batch's place past its share of the batch (job.stopAt, Safe.many): stopped (job.stopHit), as at the ceiling
+	-- below, before another of its searches begins. (Grid.Expansions: run holds as many upvalues as Lua allows.)
+	if job and job.stopAt and Grid.Expansions() >= job.stopAt then
+		job.stopHit = true
+		return nil, "unreachable"
+	end
 	-- Walking on water is running, so the search weights water by 1 (and a format 1 map reads each edge's second
 	-- cost).
 	local swim = waterWalking and 1 or st.swim
@@ -1910,6 +1916,10 @@ local function run(map, from, to, waterWalking, costOnly, profile, job, style, d
 							if not job.ceilingFloor or f < job.ceilingFloor then job.ceilingFloor = f end
 							return nil, "unreachable"
 						end
+					end
+					if job.stopAt and Grid.Expansions() >= job.stopAt then
+						job.stopHit = true
+						return nil, "unreachable"
 					end
 					if u == GOAL then
 						found = true
@@ -3449,7 +3459,7 @@ end
 -- search where a walk past the detour could cost less than the ceiling, solve.ceilingDetour): Safe.many then knows
 -- either that no walk costs at most the ceiling, or searches the place again without one.
 local function done(job, solve, ...)
-	job.ceilingHit, job.ceilingFloor = solve.ceilingHit, solve.ceilingFloor
+	job.ceilingHit, job.ceilingFloor, job.stopHit = solve.ceilingHit, solve.ceilingFloor, solve.stopHit
 	return ...
 end
 
@@ -3463,7 +3473,8 @@ function Safe.find(job)
 	-- untouched (the scheduler uses it for priority between coroutine slices).
 	local solve = { map = job.map, from = from, to = to, waterWalking = job.waterWalking,
 		profile = job.profile, report = job.report or job.profile, style = job.style, danger = job.danger,
-		walkLevel = job.walkLevel, check = job.check, policy = job.policy, skipReport = job.costOnly, ceiling = job.ceiling }
+		walkLevel = job.walkLevel, check = job.check, policy = job.policy, skipReport = job.costOnly, ceiling = job.ceiling,
+		stopAt = job.stopAt }
 	repeat
 		solve.replan = nil
 		solve.endMiss, solve.endFloor, solve.yards, solve.reached, solve.localWalk = nil, nil, nil, nil, nil
@@ -3503,7 +3514,7 @@ function Safe.find(job)
 			end
 		end
 		job.blockedReason = solve.blockedReason or job.blockedReason
-		if not solve.replan and (solve.filtered or not (solve.blockedReason or solve.ceilingDetour)) then break end
+		if solve.stopHit or not solve.replan and (solve.filtered or not (solve.blockedReason or solve.ceilingDetour)) then break end
 		solve.filtered = true
 		solve.vertices = solve.vertices or {}
 		tick()
@@ -3539,8 +3550,23 @@ end
 -- filtered search) is searched again without the ceiling, so every walk priced is the one the full search finds.
 -- Fitz's 0.4.4 probe (Red Cloud Mesa to the Thunder Bluff trainer, the player's walk 2,548): three places' walks of
 -- 2,595 to 5,762 were searched to their ends; with the ceiling the batch searches about 15% less, the same route.
+-- Each place's search has a share of what the batch has left: Path.manyShare times an even split of the expansions
+-- under Path.manyCap among the places still to search (this one, those after it, those stopped), never under
+-- Path.manyShareMin (the most an ordinary walk's search takes, PathJobs.lua). A search past its share stops (job.stopAt
+-- in run; job.stopHit) and the place waits: once every other place has had its turn, the waiting ones are searched
+-- again in their order, each with a share of what is left, until none waits or the cap is spent (the places still
+-- waiting then are left unpriced, job.capped). No share for the last place to search, a `first` or `bound` one (each
+-- searched early for what it starts: the route offered while the batch goes on, the pruning and the ceiling), or any
+-- place while a source at a height has no place priced yet (the source's floor may join no walk: the rule above asks
+-- that of a search that ran dry, which a share would stop first). A stopped search prices nothing, so every walk
+-- priced is the one the full search finds; a place still waiting at the cap keeps its estimate, even one no walk
+-- joins. #4208 (a goal at Mourning's Rest in Mount Hyjal): both ends of the Ashenvale-Felwood road crossing, which no
+-- walk joins to the goal, spent 753,000 of the batch's expansions before the cap, and the places after them
+-- (Moonglade's flight master among them) kept their straight-line estimates.
 Path.manyCap = 1000000
 Path.manyCeiling = true
+Path.manyShare = 2
+Path.manyShareMin = 60000
 function Safe.many(job)
 	local why = Safe.setup(job)
 	local from = job.from
@@ -3568,12 +3594,13 @@ function Safe.many(job)
 		if lead[a] ~= lead[b] then return lead[a] < lead[b] end
 		return dist[a] < dist[b] or (dist[a] == dist[b] and a < b)
 	end)
-	local function search(target, source, ceiling)
+	local function search(target, source, ceiling, stopAt)
 		local child = { map = job.map, from = job.reverse and target or source, to = job.reverse and source or target,
 			profile = job.profile, report = job.report, walkLevel = job.walkLevel, style = job.style, danger = job.danger,
-			waterWalking = job.waterWalking, costOnly = true, check = job.check, policy = job.policy, ceiling = ceiling }
+			waterWalking = job.waterWalking, costOnly = true, check = job.check, policy = job.policy, ceiling = ceiling,
+			stopAt = stopAt }
 		local cost = Safe.find(child)
-		if cost and child.ceilingHit then return search(target, source, nil) end
+		if cost and child.ceilingHit and not child.stopHit then return search(target, source, nil, stopAt) end
 		return cost, child
 	end
 	local floors = job.floors
@@ -3588,46 +3615,80 @@ function Safe.many(job)
 		local least = Path.LowerBound(job.map, from, target, job.style)
 		return least > bound and least / cheapest > boundYards
 	end
-	-- An earlier target at the same point, already answered (or left at a floor): its index.
+	-- The places a share stopped (job.stopAt), waiting for their next turn (by target index).
+	local waiting, later = {}, nil
+	-- An earlier target at the same point, already answered (or left at a floor, or waiting): its index.
 	local function twin(n, target)
 		if target.floors or target.reach then return nil end
 		for k = 1, n - 1 do
 			local j = order[k]
 			local q = job.targets[j]
-			if (job.costs[j] ~= nil or (floors and floors[j])) and q.x == target.x and q.y == target.y and q.z == target.z and not q.floors and not q.reach then return j end
+			if (job.costs[j] ~= nil or (floors and floors[j]) or waiting[j]) and q.x == target.x and q.y == target.y and q.z == target.z and not q.floors and not q.reach then return j end
 		end
 		return nil
 	end
-	for n, i in ipairs(order) do
+	local function measure(n, left)
+		local i = order[n]
 		local target = job.targets[i]
+		waiting[i] = nil
 		if open(i) and Expansions() >= Path.manyCap then job.capped = true end
 		local same = open(i) and twin(n, target)
-		if same then
+		if same and waiting[same] then
+			waiting[i], later[#later + 1] = true, n
+		elseif same then
 			job.costs[i], job.yards[i] = job.costs[same], job.yards[same]
 			if floors and floors[same] then floors[i] = floors[same] end
 			job.revision = job.revision + 1
 		elseif open(i) and beyond(target) then
 			job.pruned = true
 		elseif open(i) then
+			local spent = Expansions()
+			local shared = left > 1 and not target.first and not target.bound and not (from.z and not any)
+			local stopAt = shared and spent + max(Path.manyShare * (Path.manyCap - spent) / left, Path.manyShareMin) or nil
 			local ceiling = Path.manyCeiling and bound and not target.first and not target.bound and bound or nil
-			local cost, child = search(target, from, ceiling)
-			if not cost and child.ceilingHit then
+			local cost, child = search(target, from, ceiling, stopAt)
+			local unjoined
+			if not (cost or child.stopHit or child.ceilingHit) and from.z and not any and not child.blockedReason then
+				local other
+				unjoined, other = search(target, { x = from.x, y = from.y }, nil, stopAt)
+				if other.stopHit then child = other end
+			end
+			if child.stopHit then
+				-- Past its share: searched again once every other place has had its turn.
+				waiting[i], later[#later + 1] = true, n
+			elseif not cost and child.ceilingHit then
 				-- No walk from there costs at most the bound.
 				floors = floors or {}
 				job.floors, floors[i], job.pruned = floors, child.ceilingFloor, true
-			elseif not cost and from.z and not any and not child.blockedReason and search(target, { x = from.x, y = from.y }) then
+				job.revision = job.revision + 1
+			elseif unjoined then
 				job.unjoined = true
+				job.revision = job.revision + 1
 			else
 				if child.walkChecked then job.walkChecked = true end
 				job.costs[i], job.yards[i] = cost or false, cost and child.yards or false
 				if not cost then job.blockedReason = child.blockedReason or job.blockedReason end
 				if target.bound and cost then bound, boundYards = cost, child.yards or cost end
+				job.revision = job.revision + 1
 			end
-			job.revision = job.revision + 1
 		end
 		if job.costs[i] then any, job.valid = true, true end
 		tick()
 	end
+	local turn = {}
+	for n = 1, #order do turn[n] = n end
+	repeat
+		later = {}
+		for k, n in ipairs(turn) do
+			-- The places still to search: this one, those after it in this turn, those it has stopped.
+			local left = 1 + #later
+			for m = k + 1, #turn do
+				if open(order[turn[m]]) then left = left + 1 end
+			end
+			measure(n, left)
+		end
+		turn = later
+	until #turn == 0 or job.capped
 	job.radius = huge
 	if not any and not job.unjoined and not job.capped then return job.costs, Safe.refusal, job.yards end
 	return job.costs, nil, job.yards
