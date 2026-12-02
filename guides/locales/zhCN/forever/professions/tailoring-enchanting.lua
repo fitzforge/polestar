@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn Tailoring
 	-- {skill:197} Tailoring
 	["Learn {skill:197}"] = "学习{skill:197}",
-	["No character level needed."] = "",
+	["No character level needed."] = "无角色等级要求。",
 
 	-- Step 2: Learn Enchanting
 	-- {skill:333} Enchanting
@@ -122,7 +122,7 @@ return {
 	["No points past 75 until Journeyman."] = "",
 
 	-- Step 24: Learn Woolen Cape
-	["Taught at 55, earlier in the guide."] = "",
+	["Taught at 55, earlier in the guide."] = "指南前面已安排在 55 点时学习。",
 
 	-- Step 25: Craft 22 Woolen Capes until 95
 	-- plural, as words: Woolen Capes = {spell:2402} Woolen Cape

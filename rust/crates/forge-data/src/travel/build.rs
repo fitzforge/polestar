@@ -368,7 +368,7 @@ fn teleport_v(t: &Teleport, lua_to: bool) -> V {
 		pairs.push(("bind", true.into()));
 	}
 	if let Some(to) = &t.to {
-		pairs.push(("to", if lua_to { to_lua_end(to, false) } else { end_v(to) }));
+		pairs.push(("to", if lua_to { to_lua_end(to, true) } else { end_v(to) }));
 	}
 	obj(pairs)
 }
@@ -435,7 +435,7 @@ fn transit_lua(t: &Timetables) -> Result<Vec<String>, String> {
 		"--   (a, b: indices into the route's stops, from 1)",
 		"--   (ends = the a and b names, areas = their AreaTable areas; area: the tram's or the lift's, dir: which of",
 		"--   that place's lifts; lifts: a = top, b = bottom, with c, wx, wy and the top and bottom z)",
-		"-- teleports: class teleports { spell, name, cast (s), reagents = { item, count, ... }, to = end | bind = true }",
+		"-- teleports: class teleports { spell, name, cast (s), reagents = { item, count, ... }, to = end (then the height it lands on) | bind = true }",
 		"if ns.Transit and ns.Transit.Register then",
 		"\tns.Transit.Register({",
 		"\t\troutes = {",
