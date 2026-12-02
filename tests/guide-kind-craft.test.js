@@ -454,25 +454,29 @@ emit({ line = line, sub = plain(r.Sub:GetText()), open = r.psOpen:IsShown(), tex
 	assert.doesNotMatch(out.text, /\|A:|\|T/, 'no colour before it is learned');
 });
 
-test('a train step is the step\'s own rows (the trainer, the arrow on them); its tip is one line, the rest in its tooltip', () => {
+test('a train step is the step\'s own rows (the trainer, the arrow on them); its tip is in full under its "i", no fold', () => {
 	const out = run('', `
 at(5); GF.Layout(); stub.advance(1)
 local person, tip = GF.parts.person, GF.parts.tip
 local trainLine = GF.RegionFrame("trainer") ~= nil
 at(1); GF.Layout(); stub.advance(1)
 tip = GF.parts.tip
-local open = GF.TipOpen()
+local first = { text = tip.Text:GetText(), wraps = tip.psOpen, h = tip:GetHeight() }
 tip:Click()
 stub.advance(0.2)
 tip:GetScript("OnEnter")(tip)
-emit({ person = person:IsShown() or false, trainLine = trainLine, tipShown = tip:IsShown(), toggle = tip.Toggle:IsShown(), wraps = tip.psOpen,
-	stillShut = GF.TipOpen() == open, tooltip = GameTooltip:IsShown() and GameTooltip:GetOwner() == tip and GameTooltip.lines and GameTooltip.lines[1] or false })`);
+emit({ person = person:IsShown() or false, trainLine = trainLine, tipShown = tip:IsShown(), toggle = tip.Toggle:IsShown(),
+	icon = tip.Toggle.psIconName, first = first, after = { wraps = tip.psOpen, h = tip:GetHeight() }, x = select(4, tip:GetPoint(1)),
+	tooltip = GameTooltip:IsShown() and GameTooltip:GetOwner() == tip or false })`);
 	assert.equal(out.trainLine, false, 'no trainer line: training is a step');
 	assert.equal(out.tipShown, true);
-	assert.equal(out.toggle, false, 'no expander');
-	assert.equal(out.wraps, false, 'one line');
-	assert.equal(out.stillShut, true, 'a click does not open it');
-	assert.match(String(out.tooltip), /^Wool Cloth drops from humanoids of level 15-30\. The arrow/);
+	assert.equal(out.toggle, true, 'its "i" shows');
+	assert.equal(out.icon, 'info');
+	assert.equal(out.first.wraps, true, 'in full');
+	assert.match(String(out.first.text), /^Wool Cloth drops from humanoids of level 15-30\. The arrow/);
+	assert.deepEqual(out.after, { wraps: true, h: out.first.h }, 'a click does not fold it');
+	assert.equal(out.tooltip, false, 'no tooltip: the words are on the card');
+	assert.equal(out.x, 16, 'set in by the areas\' indent: part of the step\'s task');
 });
 
 test('a train step is its one row in the step\'s place, in the step\'s words (the level it needs met)', () => {
@@ -1185,4 +1189,55 @@ emit({ words = slot.Label:IsShown(), icon = slot.Icon:GetTexture(), tip = GameTo
 	assert.equal(out.tip, 'Open Tailoring');
 	const none = run(`${ICONS}\nSPELL_ICON.Tailoring = nil; Polestar.Set("ui.compact", true)`, body);
 	assert.equal(none.icon, none.glyph, 'the anvil is the last resort');
+});
+
+test('Atlas: the rail\'s node goes on the step\'s title row where the header steps aside, the row in the title\'s size; the skill line heads the window out of the card\'s inset, over the title\'s size, room over it; in compact mode too', () => {
+	const atlas = ['Polestar', { name: 'Polestar_Skins', files: ['Layouts/Atlas/Atlas.lua'] }];
+	for (const [name, setup] of [['Atlas', 'Polestar.Set("ui.layout", "atlas")'], ['Atlas compact', 'Polestar.Set("ui.layout", "atlas"); Polestar.Set("ui.compact", true)']]) {
+		const out = runAddon({ stubs: ['stub_world.lua'], addons: atlas, script: script(setup, `
+GF.Layout(); stub.advance(1); GF.Layout()
+local head = GF.TitleRow()
+local window = Polestar.Theme.GuideParts().window
+local node = false
+for _, child in ipairs({ window:GetChildren() }) do
+	for _, t in ipairs({ child:GetRegions() }) do
+		local _, rel = t:GetPoint(1)
+		if head and rel == head.Text and t:IsShown() then node = true end
+	end
+end
+local other = GF.RegionFrame("get").List[2]
+local _, size = head.Text:GetFont()
+local otherSize = other and other:IsShown() and select(2, other.Text:GetFont()) or 0
+local meter = GF.RegionFrame("meter")
+local _, nameSize = meter.Name:GetFont()
+emit({ head = head == GF.RegionFrame("get").List[1], person = GF.parts.person:IsShown(), node = node, bigger = size > otherSize,
+	meterOut = select(4, meter:GetPoint(1)) < 0, meterTitle = nameSize > size, meterTop = select(5, meter:GetPoint(1)) })`) }).emitted[0];
+		assert.deepEqual(out, { head: true, person: false, node: true, bigger: true, meterOut: true, meterTitle: true, meterTop: -8 }, name);
+	}
+});
+
+test('Atlas: a craft step\'s one row is its title too (the header folded into it): the rail\'s node on it, the title\'s size, the skill line out on the rail; in compact mode too', () => {
+	const atlas = ['Polestar', { name: 'Polestar_Skins', files: ['Layouts/Atlas/Atlas.lua'] }];
+	for (const [name, setup] of [['Atlas', 'Polestar.Set("ui.layout", "atlas")'], ['Atlas compact', 'Polestar.Set("ui.layout", "atlas"); Polestar.Set("ui.compact", true)']]) {
+		const out = runAddon({ stubs: ['stub_world.lua'], addons: atlas, script: script(setup, `
+GF.Layout(); stub.advance(1); GF.Layout()
+local _, getSize = GF.TitleRow().Text:GetFont()
+at(3); GF.Layout(); stub.advance(1); GF.Layout()
+local row, head = GF.rows[1], GF.TitleRow()
+local window = Polestar.Theme.GuideParts().window
+local node = false
+for _, child in ipairs({ window:GetChildren() }) do
+	for _, t in ipairs({ child:GetRegions() }) do
+		local _, rel = t:GetPoint(1)
+		if rel == row.Text and t:IsShown() then node = true end
+	end
+end
+local _, size = row.Text:GetFont()
+local meter = GF.RegionFrame("meter")
+emit({ text = plain(row.Text:GetText()), person = GF.parts.person:IsShown(), head = head == row, node = node, titleSize = size == getSize,
+	meterOut = select(4, meter:GetPoint(1)) < 0, meterTop = select(5, meter:GetPoint(1)) })`) }).emitted[0];
+		const { text, ...rest } = out;
+		assert.match(text, /^Bolts/, `${name}: the step's one row says the step`);
+		assert.deepEqual(rest, { person: false, head: true, node: true, titleSize: true, meterOut: true, meterTop: -8 }, name);
+	}
 });

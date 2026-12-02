@@ -6,8 +6,20 @@ folder Druid
 levels 58-60
 zone Ironforge
 keywords Dungeon Set 2, Tier 0.5, T0.5, Feralheart Raiment, Wildheart Raiment, Dungeon Set 1, Deliana, Mokvar, An Earnest Proposition, A Supernatural Device, Mux Manascrambler, Ectoplasmic Distiller, Extra-Dimensional Ghost Revealer, Just Compensation, Anthion Harmon, Dead Man's Plea, Ysida Harmon, Falrin Treeshaper, The Challenge, Theldren, Anthion's Parting Words, Bodley, Three Kings of Flame, Lord Valthalak, Brazier of Beckoning, Saving the Best for Last, Stratholme, Dire Maul, Blackrock Depths, Blackrock Spire, Scholomance
-reward text Feralheart Raiment: your class's Dungeon Set 2, eight pieces, each traded for its Wildheart Raiment piece
+reward item 226792 226773 226801 226786
+reward item 226790 226778 226798 226785
+reward item 226795 226776 226804 226783
+reward item 226788 226775 226796 226782
+reward item 226793 226777 226802 226784
+reward item 226789 226772 226797 226780
+reward item 226791 226779 226799 226787
+reward item 226794 226774 226803 226781
 why The level 60 upgrade of your Wildheart Raiment: a long chain, most of it dungeon runs for a group.
+
+# Reward: the eight pieces, helm to boots, one line per slot. Each line holds the slot's four cuts in the
+# order Anthion's Parting Words offers them (Feline, Astral, Guardian's, Mender's): each hand-in gives the cut you pick.
+# Ids: items.json, the set pieces Deliana and Mokvar sell, grouped by cut as the hand-ins' reward bags
+# hold them; each piece's slot from the client's Item table.
 
 # The Dungeon Set 2 chain, Forever's copies for this class on each side (data/forever quests.json with
 # forever-db/corrections): An Earnest Proposition, A Supernatural Device (8922/8923), The Ectoplasmic

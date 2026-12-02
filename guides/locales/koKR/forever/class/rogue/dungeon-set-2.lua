@@ -9,7 +9,6 @@ return {
 	-- Guide
 	["Darkmantle Armor (Dungeon Set 2)"] = "어둠망토 갑옷 (던전 세트 2)",
 	["The level 60 upgrade of your Shadowcraft Armor: a long chain, most of it dungeon runs for a group."] = "어둠매듭 갑옷의 60레벨 강화: 긴 연계 퀘스트이며 대부분 파티로 도는 던전입니다.",
-	["Darkmantle Armor: your class's Dungeon Set 2, eight pieces, each traded for its Shadowcraft Armor piece"] = "어둠망토 갑옷: 내 직업의 던전 세트 2입니다. 8부위이며 각각 해당 부위의 어둠매듭 갑옷과 교환합니다",
 
 	-- Step 1: Deliana
 	-- {zone:1446} Tanaris · {area:254} Blackrock Mountain · {area:976} Gadgetzan · {zone:1428} Burning Steppes · {zone:1451} Silithus · {zone:1452} Winterspring · {zone:1423} Eastern Plaguelands · {area:2279} Stratholme · {area:2577} Dire Maul · {area:1584} Blackrock Depths · {area:2057} Scholomance · {npc:16042} Lord Valthalak · {npc:230319} Deliana · {object:171709} High Seat
@@ -257,6 +256,7 @@ return {
 	["{quest:84207} takes your {item:16707}: {npc:1853} in {area:2057} (about 11%), and your {item:16721}: {npc:10363} in Upper Blackrock Spire (about 10%)."] = "{quest:84207}에는 {item:16707}({area:2057}의 {npc:1853}, 약 11%)과 {item:16721}(검은바위 첨탑 상층의 {npc:10363}, 약 10%)이(가) 필요합니다.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Darkmantle Armor: your class's Dungeon Set 2, eight pieces, each traded for its Shadowcraft Armor piece"] = "어둠망토 갑옷: 내 직업의 던전 세트 2입니다. 8부위이며 각각 해당 부위의 어둠매듭 갑옷과 교환합니다",
 	-- ["Polestar's quest data doesn't know Forever's {quest:84200} for the {npc:235044} yet, so this guide can't track it: {npc:230317} should offer it now. Take it from him and give him your {item:16707} and {item:16721}."] = "Polestar의 퀘스트 데이터가 아직 {npc:235044}용 Forever의 {quest:84200}을(를) 모르므로 이 가이드가 추적할 수 없습니다. 이제 {npc:230317}이(가) 퀘스트를 줄 것입니다. 그에게 받고 {item:16707}과(와) {item:16721}을(를) 건네세요.",
 	-- ["The Tortured Druids and Sentinels haunt {area:2738} in {zone:1451} (level 55-57, not elite; silithid can join when they die). Place the {item:21946} among the ghosts, pull them into its glow and kill them there, standing in it yourself: ectoplasm only drops from a ghost that dies inside the glow. It lasts a few minutes, then place it again."] = "{zone:1451}의 {area:2738}에 고통받는 드루이드와 파수꾼이 출몰합니다(55-57레벨, 비정예. 죽을 때 실리시드가 합류할 수 있음). 유령들 사이에 {item:21946}을(를) 설치하고 그 빛 안으로 끌어와 처치하세요. 본인도 빛 안에 서 있어야 합니다. 원형질은 빛 안에서 죽은 유령에게서만 떨어집니다. 몇 분 지속되니 끝나면 다시 설치하세요.",
 	-- ["The ghosts and banshees of the {zone:1423} (Unseen Servants, Eyeless Watchers, Death Singers, Hate Shriekers; level 55-59, not elite) drop it; {area:2272} in the north-east is a good spot. The shriekers fear: fight close to the distiller. Place the {item:21946} among the ghosts, pull them into its glow and kill them there, standing in it yourself: ectoplasm only drops from a ghost that dies inside the glow. It lasts a few minutes, then place it again."] = "{zone:1423}의 유령과 밴시(보이지 않는 하인, 눈 없는 감시자, 죽음의 가수, 증오의 비명자. 55-59레벨, 비정예)가 떨어뜨립니다. 북동쪽 {area:2272}이(가) 좋은 장소입니다. 비명자는 공포를 거니 증류기 가까이에서 싸우세요. 유령들 사이에 {item:21946}을(를) 설치하고 그 빛 안으로 끌어와 처치하세요. 본인도 빛 안에 서 있어야 합니다. 원형질은 빛 안에서 죽은 유령에게서만 떨어집니다. 몇 분 지속되니 끝나면 다시 설치하세요.",

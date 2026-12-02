@@ -115,6 +115,9 @@ local BIND_MATCH = 60
 local REPLAN_AFTER, REPLAN_MOVED = 30, 50 -- seconds, yards: moved this far since a plan this old, plan again
 local LEARN_FP = 60          -- yards: a flight path learned this close to a flight master is that one
 Travel.LEARN_FP = LEARN_FP -- the planner's copy (planBody is at Lua 5.1's upvalue limit)
+-- yards: a flight master this close to the target is the target's own, the one a trip there lands at. A flight away
+-- from it never leaves it behind for that target (#5001): flying back to it is no going round in circles.
+Travel.TARGET_FP = 300
 -- The near walk over a zone border the crossing data closes (Nav.PlanRoute's p.nearWalk, #1543): a target within
 -- CROSS straight yards (Walk.lua's MEASURE_NEAR: so near, no walk is measured) is walked to straight once the walking
 -- engine has found that walk at most SLACK x the straight yards + PAD long, or longer but within the hold all the way
@@ -198,8 +201,10 @@ local function withBoard(e, b)
 end
 
 -- Whether (wx, wy) on continent c is one of TravelData's own places a walk starts or ends at: a flight master, a
--- transport's end or the deck it is boarded from (the tram's ends among them), a portal's end or deck. Routing/Path.lua
--- departs from one without terrain evidence: the walking maps often lack the platform, deck or tower top it is on.
+-- transport's end or the deck it is boarded from (the tram's ends among them), a portal's end or deck, a class
+-- teleport's landing (the server's own spot: Teleport: Orgrimmar's and Teleport: Ironforge's, which the walking maps'
+-- terrain does not bear out, #4992). Routing/Path.lua departs from one without terrain evidence: the walking maps
+-- often lack the platform, deck or tower top it is on.
 function Travel.IsEnd(p, c, wx, wy)
 	return p ~= nil and p.c == c and math.abs(p.wx - wx) < .05 and math.abs(p.wy - wy) < .05
 end
@@ -212,6 +217,11 @@ function Travel.CuratedEnd(c, wx, wy)
 		for _, t in ipairs(pass == 1 and transports or portals) do
 			if at(t.a, c, wx, wy) or at(t.b, c, wx, wy) or at(t.a.board, c, wx, wy) or at(t.b.board, c, wx, wy) then return true end
 		end
+	end
+	local X = ns.Transit
+	local landings = X and X.Landings and X.Landings()
+	for i = 1, landings and #landings or 0 do
+		if at(landings[i], c, wx, wy) then return true end
 	end
 	return false
 end
@@ -481,8 +491,9 @@ end
 --         behind = { [nodeID] = true }, cross = { [crossing end] = true } }: left out for this target (skipped
 --         legs; behind: flight masters flown from that the trip has left behind (Travel.Behind), left out
 --         except while the start stands within LEARN_FP yards of one: back there, flying from it is no
---         going back (#4227); a skipped crossing end lets a start nearer the partner than the ends
---         are to each other walk straight to the partner),
+--         going back (#4227), and except the one within TARGET_FP yards of the target (#5001); a skipped
+--         crossing end lets a start nearer the partner than the ends are to each other walk straight to the
+--         partner),
 --       teleports = { { spell, name, to = point, cast, ready, bind, length }, ... } or nil
 --         (`bind`: lands at `hearth`, weighed as the Hearthstone is),
 --       items = { [itemID] = true } or nil: the items portals ask for that the player carries (a portal
@@ -923,8 +934,9 @@ local function planBody(p, S)
 	local skip, maybe, seen, level = p.skip, p.maybe, p.seen, p.level
 	for _, node in ipairs((walkOnly or p.noFlights) and {} or taxiList) do
 		if skip and (skip.taxi[node.id] or (skip.behind and skip.behind[node.id]
-			and yards(p.c, p.wx, p.wy, node.c, node.wx, node.wy) > Travel.LEARN_FP)) then
-			-- skipped, or left behind and the start is not back at it: never flown from or through
+			and yards(p.c, p.wx, p.wy, node.c, node.wx, node.wy) > Travel.LEARN_FP
+			and yards(tg.c, tg.wx, tg.wy, node.c, node.wx, node.wy) > Travel.TARGET_FP)) then
+			-- skipped, or left behind, the start not back at it and the target not by it: never flown from or through
 		elseif not allowed(node.faction, faction, node.class) then
 			-- the other faction's, or another class's
 		elseif known[node.id] or node.class then
@@ -1888,6 +1900,9 @@ local function planBody(p, S)
 			leg.bind = bindV[to] and true or nil
 			leg.spellName = spellName(e.spell, e.name) or ""
 			leg.label = format(L["Cast %s"], leg.spellName)
+			-- Into a place only portals reach (Teleport: Stormwind, the Wizard's Sanctum's chamber, #4992): over when
+			-- the player is seen in it (Travel.Placed), as a portal's ride there is.
+			if Travel.places[vzone[to]] then leg.place = vzone[to] end
 		else
 			leg.kind = "hearth"
 			leg.item = 6948 -- the Hearthstone
@@ -2896,7 +2911,7 @@ function Travel.Replan()
 		-- (floorless too: the fresh plan made without the player's floor is not the one kept, and planning once more
 		-- with the floor would take it after all.)
 		legs, ci, boarded, progressYards, legSince, remeasureOwed, floorless = old, oldCi, oldBoarded, oldProgress, oldSince, oldOwed, oldFloorless
-		if pc then planAt, planC, planX, planY = GetTime(), pc, px, py end
+		if pc then planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py) end
 		return
 	end
 	-- The same way as the live route (a zone or a building crossed on the way): the live route stays and takes the
@@ -2905,7 +2920,7 @@ function Travel.Replan()
 	if soft and Travel.KeepSame(old, oldCi, legs, target) then
 		local fresh = legs
 		legs, ci, boarded, progressYards, legSince, remeasureOwed, floorless = old, oldCi, oldBoarded, oldProgress, oldSince, oldOwed, oldFloorless
-		if pc then planAt, planC, planX, planY = GetTime(), pc, px, py end
+		if pc then planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py) end
 		if Travel.TakePrices(fresh) then
 			Travel.version = Travel.version + 1
 			ns.Fire("ROUTE_CHANGED", legs)
@@ -2913,7 +2928,7 @@ function Travel.Replan()
 		return
 	end
 	legsFor = target
-	if pc then planAt, planC, planX, planY = GetTime(), pc, px, py end
+	if pc then planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py) end
 	pricePaths()
 	Travel.version = Travel.version + 1
 	if old or legs then ns.Fire("ROUTE_CHANGED", legs) end
@@ -3020,24 +3035,28 @@ end
 
 -- from, to = { map, x, y, f } (from = nil: the player); budgeted = true: the public API's call;
 -- noHearth = true: the way without the Hearthstone (the Engine's hearth goal weighs the two).
+-- later = true: from `from` as the player will be there later on a route, the Hearthstone (its cooldown as it
+-- stands now, the route's own rule) and class teleports weighed as from where the player stands (a dungeon's
+-- hand-in trip: Eitrigg's Wisdom from Kargath to Thrall with the hearth bound in Orgrimmar); not cached.
 -- While a quest timer runs, the player's own estimates leave out the Hearthstone and teleports, as the route does.
 --   -> seconds | nil (unknown position or unreachable) | nil, "busy" (budgeted, this frame's budget is spent)
-function Nav.EstimateTravel(from, to, budgeted, noHearth, work)
+function Nav.EstimateTravel(from, to, budgeted, noHearth, work, later)
 	local key, fc, fwx, fwy, tc, twx, twy, timed, ghost, fz, offer = Travel.EstimateKey(from, to, noHearth)
 	if not fc then return nil end
 	local now = GetTime()
 	-- Cooperative requests belong to the background job, which keeps its own
 	-- sparse costs. They neither evict foreground cache entries nor spend the
 	-- public API's per-frame estimate allowance.
-	local hit = not work and estimates[key]
+	local hit = not work and not later and estimates[key]
 	if hit and now - hit.at < CACHE_SECONDS then return hit.seconds end
 	if not work and budgetFrame ~= now then budgetFrame, budgetSpent = now, 0 end
 	if not work and budgeted and budgetSpent >= ESTIMATE_MS then return nil, "busy" end
 	local clock = not work and debugprofilestop
 	local t0 = clock and clock()
 	local inn, bindName
-	local wait = from == nil and not ghost and not timed and not noHearth and hearthWait() or nil
-	local teleports = from == nil and not ghost and not timed and teleportList() or nil
+	local mine = from == nil or later
+	local wait = mine and not ghost and not timed and not noHearth and hearthWait() or nil
+	local teleports = mine and not ghost and not timed and teleportList() or nil
 	local recall = false
 	if teleports and not noHearth then
 		for _, e in ipairs(teleports) do
@@ -3070,7 +3089,7 @@ function Nav.EstimateTravel(from, to, budgeted, noHearth, work)
 	if t0 then budgetSpent = budgetSpent + (clock() - t0) end
 	local seconds
 	if plan then seconds = plan[1] and (plan[1].seconds + plan[1].rest) or 0 end
-	if work or offer then return seconds end -- background estimates and live interactions bypass the shared cache
+	if work or offer or later then return seconds end -- background, live and later-on-a-route estimates bypass the shared cache
 	if not hit then
 		if #estimateOrder >= CACHE_MAX then estimates[table.remove(estimateOrder, 1)] = nil end
 		estimateOrder[#estimateOrder + 1] = key
@@ -4083,7 +4102,9 @@ end
 -- flight master left behind counts again once the player is back at it: landed there (Travel.Landed, and with it
 -- every flight master the trip left behind, #4651), or standing within LEARN_FP yards of it (planBody: from there,
 -- flying from it goes nowhere it has been). From Southshore a flight to Menethil Harbor and back left Southshore out,
--- and the route rode round into the Hinterlands instead of flying to Aerie Peak (#4227).
+-- and the route rode round into the Hinterlands instead of flying to Aerie Peak (#4227). The flight master by the
+-- target (within TARGET_FP yards of it) is never left out: after a flight away from Brackenwall Village, the route to
+-- a quest giver there rode from Freewind Post through the Barrens instead of flying back (#5001).
 -- (Fields, not locals: the file's main chunk keeps clear of Lua 5.1's 200.)
 function Travel.Behind(node, transport)
 	local target = Nav.GetTarget()
@@ -4166,9 +4187,11 @@ end
 -- Observe portals to identify places the client cannot identify by subzone. A portal moves the player JUMP yards
 -- or more between two of the arrow's samples (20 a second), faster than any mount (FAST), onto its landing
 -- (within LAND yards: the game puts them on
--- the spot): the landing of a portal into a place puts them in it, the landing of one out of it takes them out. Any
--- other step (a Mage's Blink in the chamber, the top room's floor round the portal) changes nothing; walking out of
--- the place's box takes them out (a hearth, a death). A sample after a GAP (the arrow hidden) only starts again.
+-- the spot): the landing of a portal into a place puts them in it, the landing of one out of it takes them out. A
+-- class teleport's landing in a place puts them in it too (Teleport: Stormwind, in the Wizard's Sanctum's chamber,
+-- #4992). Any other step (a Mage's Blink in the chamber, the top room's floor round the portal) changes nothing;
+-- walking out of the place's box takes them out (a hearth, a death). A sample after a GAP (the arrow hidden) only
+-- starts again.
 -- -> true when the place changed.
 function Travel.Placed(pc, px, py)
 	local JUMP, FAST, LAND, GAP = 3, 40, 2, 1
@@ -4186,6 +4209,15 @@ function Travel.Placed(pc, px, py)
 					elseif Travel.places[Travel.ZoneOf(a.map, a.c, a.wx, a.wy, nil, a.z, a.area)] then
 						Travel.place = nil
 					end
+				end
+			end
+			local X = ns.Transit
+			local landings = X and X.Landings and X.Landings()
+			for i = 1, landings and #landings or 0 do
+				local b = landings[i]
+				if b.c == pc and yards(pc, px, py, b.c, b.wx, b.wy) <= LAND then
+					local into = Travel.ZoneOf(b.map, b.c, b.wx, b.wy, nil, b.z, b.area)
+					if Travel.places[into] then Travel.place = into end
 				end
 			end
 		end
@@ -4320,7 +4352,12 @@ function Travel.Aim(pc, px, py)
 		else
 			local to = leg.to
 			local placed = leg.place
-			if (placed ~= nil and Travel.place == (placed or nil)) or (placed == nil and yards(pc, px, py, to.c, to.wx, to.wy) <= DOCK_ARRIVE) then
+			if kind == "teleport" and placed and yards(pc, px, py, to.c, to.wx, to.wy) <= DOCK_ARRIVE then
+				-- The teleport puts the player on its spot, in the place only portals reach (#4992), most often after a
+				-- loading screen, where Travel.Placed sees no jump: the leg's own landing places them.
+				Travel.place = placed
+				advance()
+			elseif (placed ~= nil and Travel.place == (placed or nil)) or (placed == nil and yards(pc, px, py, to.c, to.wx, to.wy) <= DOCK_ARRIVE) then
 				Travel.Behind(nil, leg.transport)
 				advance()
 			elseif kind == "hearth" or kind == "teleport" then
@@ -4539,7 +4576,7 @@ function Travel.Remeasured()
 		return false
 	else
 		legs, ci, boarded, progressYards, legSince = fresh, 1, false, nil, GetTime()
-		planAt, planC, planX, planY = GetTime(), pc, px, py
+		planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py)
 		legsFor = target
 		pricePaths()
 	end
@@ -4668,7 +4705,27 @@ local function onInfoMessage(_, _, message)
 	Travel.LearnAt(pc, px, py)
 end
 
-local function onZone()
+-- A subzone or indoor change in the zone the route was planned from (Travel.Spot), within REPLAN_MOVED of where it was planned: a
+-- doorway or a building's stairs, where both events come with each step in or out (#5019: Southshore's Town Hall,
+-- the whole journey to Silverpine planned twice a step). The route stands; walking on past REPLAN_MOVED, another map
+-- or any other reason to plan (Travel:Refresh) plans as before.
+-- The player's zone as a plan starts from it there: the map the client puts them on (playerMap) and the walking maps'
+-- zone at the spot (Nav.danger.ZoneAt); a change in either is a change of where the plan starts (#1359).
+function Travel.Spot(pc, px, py)
+	local D = Nav.danger
+	local at = pc and D and D.ZoneAt and D.ZoneAt(pc, px, py)
+	return tostring(playerMap()) .. ":" .. tostring(at)
+end
+function Travel.SameSpot(event)
+	if event ~= "ZONE_CHANGED" and event ~= "ZONE_CHANGED_INDOORS" then return false end
+	if not (legs and planC and Travel.planSpot) then return false end
+	local C = ns.Compat
+	local pc, px, py
+	if C and C.GetPlayerWorldPosition then pc, px, py = C.GetPlayerWorldPosition() end
+	return pc ~= nil and yards(pc, px, py, planC, planX, planY) < REPLAN_MOVED and Travel.Spot(pc, px, py) == Travel.planSpot
+end
+
+local function onZone(event)
 	if riding() then return end
 	-- A subzone change on a lift ride (the ride leg current, the player within LIFT_LEAVE of its boarding landing) is the
 	-- ride itself. Planned again there, with no height from the client the walk started on the boarding floor, a few
@@ -4682,7 +4739,7 @@ local function onZone()
 			return
 		end
 	end
-	if not dirty then dirty = "zone" end
+	if not dirty and not Travel.SameSpot(event) then dirty = "zone" end
 	Travel:Refresh()
 end
 

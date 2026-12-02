@@ -98,7 +98,7 @@ return {
 	-- {npc:5895} Minor Manifestation of Water
 	["The {npc:5895}"] = "{npc:5895}",
 	-- {object:113791} Brazier of Everfount · {npc:5895} Minor Manifestation of Water · {spell:8202} Sapta Sight · {item:7813} Shard of Water · {npc:5901} Islen Waterseer · {quest:63} Call of Water · {item:6637} Water Sapta · {npc:7007} Tiev Mordune
-	["The {object:113791} takes the bracers and the drops. A few seconds later the pure {npc:5895} rises on the stone in the middle of the pool: seen only while the {spell:8202} lasts, and it gives the {item:7813} for {npc:5901}. If it is gone first, {npc:5901}'s {quest:63} gives a fresh {item:6637} for {npc:7007}, just west of the shrine, who calls the spirit back."] = "",
+	["The {object:113791} takes the bracers and the drops. A few seconds later the pure {npc:5895} rises on the stone in the middle of the pool: seen only while the {spell:8202} lasts, and it gives the {item:7813} for {npc:5901}. If it is gone first, {npc:5901}'s {quest:63} gives a fresh {item:6637} for {npc:7007}, just west of the shrine, who calls the spirit back."] = "把护腕和掉落物交到 {object:113791}。几秒后，纯净的 {npc:5895} 会出现在池中央的石头上。只有 {spell:8202} 生效时才能看见它。它会给你 {item:7813}，带回去交给 {npc:5901}。如果水之魂先消失了，可以接取 {npc:5901} 的 {quest:63} 取得新的 {item:6637}，再交给神殿西边不远处的 {npc:7007}，对方会把水之魂召回来。",
 
 	-- Step 20: Islen Waterseer
 	-- {npc:5901} Islen Waterseer · {area:392} Ratchet · {item:5177} Water Totem

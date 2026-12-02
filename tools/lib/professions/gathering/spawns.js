@@ -23,11 +23,11 @@ const S = require('./skinning');
 
 // The beasts: [{ id, name, level, maps: [{ map, f, pts: [[x, y], …] }] }], by id.
 function beastsOf(ctx) {
-	const names = new Set(Object.values(S.BEASTS).flat());
+	const ids = new Set(Object.values(S.BEASTS).flat());
 	const can = S.skinnable();
 	const out = [];
 	for (const n of Object.values(ctx.data.npcs || {})) {
-		if (!n || !names.has(n.name) || !can.has(Number(n.id))) continue;
+		if (!n || !ids.has(Number(n.id)) || !can.has(Number(n.id))) continue;
 		if (n.faction !== null && n.faction !== undefined) continue;
 		if (n.rank && n.rank !== 'normal' && n.rank !== 0) continue;
 		const maps = [];

@@ -214,7 +214,6 @@ module.exports = {
 	place: { map: 1412, x: 45.5, y: 80.5, zone: 'Mulgore', subzone: 'Red Cloud Mesa' },
 	settings: { 'behavior.offerClassQuests': false, 'dungeons.headsUp': false },
 	window: [1440, 690],
-	stubs: skins.stubs,
 	art: skins.art,
 	// The kinds' items (their icons mark the zone maps): ores, herbs, leathers, the Barrens' pools' fish; Fishing's row
 	// item (Raw Brilliant Smallfish). The professions' spells: the skill lines wear their icons (UI.ProfessionIcon).
