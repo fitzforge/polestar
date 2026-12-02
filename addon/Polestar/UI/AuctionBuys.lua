@@ -327,6 +327,11 @@ local function build()
 	F.MatHead = W.Text(F.Body, "caption", "textDim")
 	F.MatHead:SetJustifyH("LEFT")
 	F.MatHead:SetWordWrap(false)
+	-- What the materials to buy come to, under the list (#4274).
+	F.MatTotal = W.Text(F, "label", "text")
+	F.MatTotal:SetWidth(WIDTH - PAD * 2)
+	F.MatTotal:SetJustifyH("LEFT")
+	F.MatTotal:SetWordWrap(true)
 
 	F.rows, F.mrows = {}, {}
 	F:SetScript("OnShow", function(self) Anim.To(self, "alpha", 0, 1, Anim.FAST, "out") end)
@@ -504,6 +509,22 @@ function AU.Layout()
 	F.Scroll:SetShown(view > 0)
 	W.SetScrollContent(F.Scroll, y, view)
 	y = top + view
+	-- The materials' total, from the prices Polestar has seen (Materials.Price: the searches made through this
+	-- list, or Auctionator's): every one priced, "about" the sum; some not yet, the sum of those priced and how
+	-- many they are. A material priced for only part of its count (`short`) counts as not priced. None: no line.
+	local matCost, matPriced = 0, 0
+	for _, e in ipairs(mats) do
+		if e.price and not (e.info and e.info.short) then matCost, matPriced = matCost + e.price, matPriced + 1 end
+	end
+	F.MatTotal:SetShown(matPriced > 0)
+	if matPriced > 0 then
+		local money = ns.MoneyText(matCost)
+		F.MatTotal:SetText(matPriced == #mats and format(L["Materials: about %s"], money)
+			or format(L["Materials: about %s for %d of %d (others not priced yet)"], money, matPriced, #mats))
+		F.MatTotal:ClearAllPoints()
+		F.MatTotal:SetPoint("TOPLEFT", F, "TOPLEFT", PAD, -(y + 10))
+		y = y + 10 + F.MatTotal:GetStringHeight() + 6
+	end
 	-- At the Auction House already, nothing to point the arrow at.
 	local go = (#list + #mats) > 0 and not open
 	F.Go:ClearAllPoints()

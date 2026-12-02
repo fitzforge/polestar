@@ -195,3 +195,25 @@ fn the_shopping_list_opens_from_the_guide_menu_and_the_craft_steps_shopping_line
 	assert_eq!(out["fromStep"], want);
 	assert_eq!(out["plain"], json!(false), "no entry for a guide without materials");
 }
+
+// #4274 (Main's review): under the materials, what they come to from the prices Polestar has seen (the searches made
+// through the list): all priced, "about" their sum; some not yet, the sum for how many of them; none, no line.
+#[test]
+fn the_shopping_list_totals_the_materials_it_has_prices_for_4274() {
+	let out = run(r#"
+		local AU = Polestar.UI.AuctionBuys
+		AU.Show(); stub.advance(0.5)
+		local F = PolestarAuctionBuys
+		local function line() return F.MatTotal:IsShown() and plain(F.MatTotal:GetText()) or false end
+		r.none = line()
+		M.NoteSearch(2318, { { price = 100, quantity = 20 } }); AU.Layout()
+		r.some = line()
+		M.NoteSearch(2592, { { price = 50, quantity = 60 } }); AU.Layout()
+		r.all = line()
+		"#);
+	assert_eq!(out["none"], json!(false), "no price seen: no line");
+	let some = out["some"].as_str().unwrap();
+	assert!(some.starts_with("Materials: about ") && some.ends_with(" for 1 of 2 (others not priced yet)"), "{some}");
+	let all = out["all"].as_str().unwrap();
+	assert!(all.starts_with("Materials: about ") && !all.contains(" of "), "{all}");
+}
