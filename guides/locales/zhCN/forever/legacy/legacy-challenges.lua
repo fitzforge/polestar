@@ -59,6 +59,7 @@ return {
 
 	-- Step 10: PvP: battleground reputations (Alliance)
 	["PvP: battleground reputations (Alliance)"] = "PvP：战场声望（联盟）",
+	-- was: ["Exalted with each of the four battleground factions is worth a point. Follow the Polestar Reputation guides Warsong Gulch Reputation, Arathi Basin Reputation, Alterac Valley Reputation and Darkspear Islands Reputation (Forever's new battleground, open from level 30). The Diplomat Legacy perk increases reputation gains."] = "四个战场阵营的声望每达到一个崇拜，就能获得一点。按照 Polestar 的“战歌峡谷声望”“阿拉希盆地声望”“奥特兰克山谷声望”和“暗矛群岛声望”指南进行（暗矛群岛是无限新增战场，30 级起开放）。传承天赋“外交家”可以提高声望获取量。"
 	["Exalted with each of the four battleground factions is worth a point. Polestar's Reputation guides Warsong Gulch Reputation, Arathi Basin Reputation, Alterac Valley Reputation and Darkspear Islands Reputation (Forever's new battleground, from level 30) cover them, and the Diplomat Legacy perk increases reputation gains."] = "四个战场阵营中，每有一个声望达到崇拜，就能获得一个传承点。Polestar 声望分类下的《战歌峡谷声望》《阿拉希盆地声望》《奥特兰克山谷声望》和《暗矛群岛声望》指南介绍了这些声望。暗矛群岛是无限服新增的战场，30级起开放。传承天赋“外交家”可以提高声望获取量。",
 
 	-- Step 11: PvP: battleground reputations (Horde)

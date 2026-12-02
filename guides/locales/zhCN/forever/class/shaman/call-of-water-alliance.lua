@@ -27,6 +27,7 @@ return {
 	-- Step 4: The brown waterskin
 	["The brown waterskin"] = "棕色水袋",
 	-- {npc:258203} Hervdana Saegrund · {object:147516} Dark Iron
+	-- was: ["Fill the {item:265732} at the bottom of the waterfalls below {npc:258203}'s cave, where the fresh water meets the brackish. {object:147516} dwarves roam near the falls."] = "在 {npc:258203} 洞穴下方瀑布底部、淡水与咸淡混合水交会处，装满 {item:265732}。瀑布附近有 {object:147516} 矮人游荡。"
 	["The water source is at the bottom of the waterfalls below {npc:258203}'s cave, where the fresh water meets the brackish. {object:147516} dwarves roam near the falls."] = "取水点在 {npc:258203} 洞穴下方的瀑布底部，淡水和咸淡水交汇的地方。瀑布附近有 {object:147516} 矮人游荡。",
 
 	-- Step 6: The red waterskin

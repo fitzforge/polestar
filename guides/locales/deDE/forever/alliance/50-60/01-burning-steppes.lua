@@ -193,46 +193,50 @@ return {
 	-- {npc:7363} Kum'isha the Collector
 	["{npc:7363} walks around here: look inside the circle on the map"] = "{npc:7363} läuft hier umher: Schau in den Kreis auf der Karte",
 
-	-- Step 40: Sergeant Danneth
+	-- Step 40: Kum'isha the Collector
+	-- {zone:1419} Blasted Lands · {item:8244} Flawless Draenethyst Sphere
+	["A {zone:1419} mob dropped a {item:8244}: Kum'isha pays for it too."] = "Ein Mob aus {zone:1419} hat einen {item:8244} fallen lassen: Kum'isha zahlt dafür ebenfalls.",
+
+	-- Step 41: Sergeant Danneth
 	-- {area:1440} Serpent's Coil · {area:1438} Nethergarde Keep · {npc:7728} Kirith the Damned · {npc:7666} Archmage Allistarj
 	-- plural, as words: Snickerfang Matriarchs = {npc:272386} Snickerfang Matriarch · Shadowsworn Cultists = {npc:6004} Shadowsworn Cultist
 	["Ride east from Kum'isha's hill to the mouth of the {area:1440} caverns, due south of {area:1438}: Danneth hides just inside.\nCareful: Snickerfang Matriarchs (60) roam the ground between Kum'isha's hill and the caverns: watch for them on the ride and go round them, there and back.\nCareful: Shadowsworn Cultists, Thugs and Adepts (51-52) guard the caves, and the deeper chambers hold {npc:7728} (55, elite) and {npc:7666} (58, elite): stay near the mouth, pull one at a time, and lead Danneth straight out.\nWalk him out of the caves and north to {area:1438}: Connar takes him there."] = "Reite von Kum'ishas Hügel nach Osten zum Eingang der Höhlen von {area:1440}, direkt südlich von {area:1438}: Danneth versteckt sich gleich drinnen.\nVorsicht: Snickerfang-Matriarchinnen (60) streifen zwischen Kum'ishas Hügel und den Höhlen umher: Achte auf dem Ritt auf sie und reite ihnen aus dem Weg, hin und zurück.\nVorsicht: Kultisten der Schattenanbeter, Thugs und Adepts (51-52) bewachen die Höhlen, und in den tieferen Kammern halten sich {npc:7728} (55, Elite) und {npc:7666} (58, Elite) auf: Bleibe in der Nähe des Eingangs, ziehe einen nach dem anderen und führe Danneth direkt hinaus.\nGeh mit ihm aus den Höhlen und nach Norden nach {area:1438}: Dort nimmt Connar ihn entgegen.",
 
-	-- Step 41: Nethergarde Keep
+	-- Step 42: Nethergarde Keep
 	-- {area:1438} Nethergarde Keep · {npc:3546} Bernie Heisten
 	["Back north into {area:1438}: Connar, then Danneth again once he is home. {npc:3546} takes his scales here too."] = "Zurück nach Norden in {area:1438}: Connar, dann noch einmal Danneth, sobald er zu Hause ist. {npc:3546} nimmt hier ebenfalls seine Schuppen entgegen.",
 	-- {npc:34365} Orphan Matron Aria · {zone:1423} Eastern Plaguelands · {area:3197} Chillwind Camp
 	["For {npc:34365} in Alterac, on the Western & {zone:1423} guide's ride to {area:3197}: keep it"] = "Für {npc:34365} in Alterac, auf dem Western- & {zone:1423}-Guide-Ritt nach {area:3197}: behalte es",
 
-	-- Step 42: The bloodmages
+	-- Step 43: The bloodmages
 	["The bloodmages"] = "Die Blutmagier",
 	-- {zone:1419} Blasted Lands
 	["Ride west out of the keep to the bloodmages' camp beside the road into the {zone:1419}."] = "Reite nach Westen aus der Festung zum Lager der Blutmagier an der Straße in den {zone:1419}.",
 	["The bloodmages' second tier pays for the same parts with a buff item and no experience: skip it."] = "Die zweite Stufe der Blutmagier bezahlt dieselben Teile mit einem Buff-Gegenstand und ohne Erfahrung: Überspring sie.",
 
-	-- Step 43: To Ironforge
+	-- Step 44: To Ironforge
 	-- {zone:1455} Ironforge
 	["Hearth back to {zone:1455}'s inn."] = "Ruhestein zurück zum Gasthaus von {zone:1455}.",
 
-	-- Step 44: Fly to Thelsamar
+	-- Step 45: Fly to Thelsamar
 	-- {area:144} Thelsamar
 	["Fly to {area:144}"] = "Flieg nach {area:144}",
 
-	-- Step 47: Fly to Ironforge
+	-- Step 48: Fly to Ironforge
 	-- {area:1537} Ironforge
 	["Fly to {area:1537}"] = "Flieg nach {area:1537}",
 	-- {area:144} Thelsamar
 	["{area:144} flight master"] = "Flugmeister in {area:144}",
 
-	-- Step 49: Royal Historian Archesonus
+	-- Step 50: Royal Historian Archesonus
 	-- {object:171709} High Seat
 	["Archesonus stands beside King Magni in the {object:171709}: the relics you read in the Steppes are his."] = "Archesonus steht neben König Magni im {object:171709}: Die Relikte, die du in der Steppe gelesen hast, gehören ihm.",
 
-	-- Step 50: Fly to Menethil Harbor
+	-- Step 51: Fly to Menethil Harbor
 	-- {area:150} Menethil Harbor
 	["Fly to {area:150}"] = "Flieg nach {area:150}",
 
-	-- Step 52: Fly to Astranaar
+	-- Step 53: Fly to Astranaar
 	-- {area:415} Astranaar
 	["Fly to {area:415}"] = "Flieg nach {area:415}",
 	-- {area:442} Auberdine · {area:415} Astranaar · {zone:1448} Felwood · {zone:1457} Darnassus
@@ -240,7 +244,7 @@ return {
 	-- {area:442} Auberdine
 	["{area:442} flight master"] = "Flugmeister von {area:442}",
 
-	-- Step 53: Into Azshara
+	-- Step 54: Into Azshara
 	-- {zone:1447} Azshara
 	["Into {zone:1447}"] = "Nach {zone:1447}",
 	-- {area:415} Astranaar · {area:2358} Forest Song · {zone:1447} Azshara · {area:1235} Shadowsong Shrine
@@ -248,22 +252,22 @@ return {
 	-- {area:1235} Shadowsong Shrine
 	["East along the road to {area:1235}"] = "Nach Osten die Straße entlang zu {area:1235}",
 
-	-- Step 54: Shadowsong Shrine
+	-- Step 55: Shadowsong Shrine
 	-- {zone:1447} Azshara · {area:3137} Talrendis Point
 	["The shrine lies in the south-west corner of {zone:1447}, south of {area:3137}."] = "Der Schrein liegt in der Südwestecke von {zone:1447}, südlich von {area:3137}.",
 
-	-- Step 55: Talrendis Point
+	-- Step 56: Talrendis Point
 	-- {npc:239822} Commander Truesong · {npc:240482} Berdun Cliffbrew · {area:3137} Talrendis Point
 	["Just north-east of the shrine: {npc:239822} and {npc:240482} keep the Alliance camp at {area:3137}."] = "Gleich nordöstlich des Schreins: {npc:239822} und {npc:240482} halten das Lager der Allianz an der {area:3137}.",
 
-	-- Step 56: Mosshoof Runners
+	-- Step 57: Mosshoof Runners
 	-- plural, as words: Mosshoof Runners = {npc:8759} Mosshoof Runner
 	["Mosshoof Runners"] = "Mooshufläufer",
 	-- {area:3137} Talrendis Point
 	-- plural, as words: Mosshoof Runners = {npc:8759} Mosshoof Runner
 	["The Mosshoof Runners (45-47) graze the hills north of {area:3137}, on the way to the satyrs."] = "Die Mooshufläufer (45-47) grasen in den Hügeln nördlich der {area:3137}, auf dem Weg zu den Satyrn.",
 
-	-- Step 57: Azshara: kill these as you meet them
+	-- Step 58: Azshara: kill these as you meet them
 	-- {zone:1447} Azshara
 	["{zone:1447}: kill these as you meet them"] = "{zone:1447}: Töte sie, wenn du ihnen begegnest",
 	-- {npc:222478} Sentinel Keldara Sunblade
@@ -271,12 +275,12 @@ return {
 	-- {npc:222478} Sentinel Keldara Sunblade
 	["{npc:222478}, in the camp"] = "{npc:222478}, im Lager",
 
-	-- Step 58: The western shore
+	-- Step 59: The western shore
 	["The western shore"] = "Die Westküste",
 	-- plural, as words: Spitelash Warriors = {npc:6190} Spitelash Warrior
 	["The Spitelash Warriors (46-47) and Screamers (47-48) hold the western shore north-east of the satyrs."] = "Die Krieger der Grollflossen (46-47) und Kreischer (47-48) halten die Westküste nordöstlich der Satyrn.",
 
-	-- Step 59: Talrendis Point
+	-- Step 60: Talrendis Point
 	-- {area:3137} Talrendis Point
 	["Back south-west to {area:3137}."] = "Zurück nach Südwesten zur {area:3137}.",
 	-- {npc:239822} Commander Truesong · {quest:88809} Preserving Eldarath · {area:1221} Ruins of Eldarath
@@ -284,89 +288,88 @@ return {
 	-- {npc:239822} Commander Truesong · {quest:92345} Beneath Nordrassil · {npc:4217} Mathrengyl Bearwalker · {zone:1457} Darnassus · {zone:1448} Felwood
 	["{npc:239822}: {quest:92345}, for {npc:4217} in {zone:1457}, on the {zone:1448} guide: keep it"] = "{npc:239822}: {quest:92345}, für {npc:4217} in {zone:1457}, im Guide für {zone:1448}: Behalte es",
 
-	-- Step 62: Ogtinc
+	-- Step 63: Ogtinc
 	-- {npc:8405} Ogtinc · {area:1224} Bear's Head
 	["Ride north-east from the shrine: {npc:8405} camps at the {area:1224}, in the hills above the road."] = "Reite vom Schrein nach Nordosten: {npc:8405} lagert beim {area:1224}, in den Hügeln über der Straße.",
 
-	-- Step 63: Sanath Lim-yo
+	-- Step 64: Sanath Lim-yo
 	-- {npc:8395} Sanath Lim-yo · {npc:8379} Archmage Xylem
 	["Get off your mount before you talk to {npc:8395}: he teleports you up to {npc:8379}'s tower on the cliff above his camp."] = "Steig von deinem Reittier ab, bevor du mit {npc:8395} sprichst: Er teleportiert dich hinauf zum Turm von {npc:8379} auf der Klippe über seinem Lager.",
 
-	-- Step 64: Archmage Xylem
+	-- Step 65: Archmage Xylem
 	["The apprentice at the top of the tower sends you back down."] = "Der Lehrling oben im Turm schickt dich wieder nach unten.",
 	-- {area:1220} Thalassian Base Camp · {npc:8420} Kim'jael
 	["The blood elves are at the {area:1220}, on the way to {npc:8420}"] = "Die Blutelfen sind im {area:1220}, auf dem Weg zu {npc:8420}",
 
-	-- Step 65: The Ruins of Eldarath
+	-- Step 66: The Ruins of Eldarath
 	-- {area:1221} Ruins of Eldarath
 	["The {area:1221}"] = "{area:1221}",
 	-- {area:1221} Ruins of Eldarath
 	["Spitelash naga guard the {area:1221}."] = "",
 
-	-- Step 66: Lord Sarthiss
+	-- Step 67: Lord Sarthiss
 	-- {npc:239939} Lord Sarthiss
 	-- plural, as words: Eldarath Relics = {item:280608} Eldarath Relic
 	["The Spitelash naga of these ruins drop Truesong's Eldarath Relics. {npc:239939} (52) stands in the ruins of Eldarath, south-west of the Myrmidons: pull him alone."] = "Die Spitelash-Naga dieser Ruinen lassen Truesong's Relikte von Eldarath fallen. {npc:239939} (52) steht in den Ruinen von Eldarath, südwestlich der Myrmidons: Ziehe ihn allein.",
 
-	-- Step 67: Ekkal
+	-- Step 68: Ekkal
 	-- {npc:235903} Ekkal · {npc:8420} Kim'jael
 	["{npc:235903} camps by the road north to {npc:8420}: his satyrs are in {npc:8420}'s camp."] = "{npc:235903} lagert an der Straße nach Norden zu {npc:8420}: Seine Satyrn sind im Lager von {npc:8420}.",
 
-	-- Step 68: Mosshoof Coursers
+	-- Step 69: Mosshoof Coursers
 	-- plural, as words: Mosshoof Coursers = {npc:8761} Mosshoof Courser
 	["Mosshoof Coursers"] = "Mooshufrenner",
 	-- {area:1224} Bear's Head · {area:1219} Legashi Encampment
 	-- plural, as words: Mosshoof Coursers = {npc:8761} Mosshoof Courser
 	["The nearest Mosshoof Coursers graze the hills north-east of the {area:1224}, toward the {area:1219}; a larger herd roams the open ground to the south.\nCareful: the Mosshoof Coursers are 52-53: pull them one at a time from the herd's edge."] = "Die nächsten Mooshufrenner grasen an den Hügeln nordöstlich des {area:1224}, Richtung {area:1219}; eine größere Herde zieht im offenen Gelände im Süden umher.\nVorsicht: Die Mooshufrenner sind 52-53: zieh sie einzeln vom Rand der Herde.",
 
-	-- Step 71: Kim'jael
+	-- Step 72: Kim'jael
 	-- {npc:8420} Kim'jael · {area:1219} Legashi Encampment · {area:1220} Thalassian Base Camp · {npc:6647} Magister Hawkhelm · {npc:235903} Ekkal
 	-- plural, as words: Blood Elf Surveyors = {npc:6198} Blood Elf Surveyor · Legashi Soulstealers = {npc:236867} Legashi Soulstealer
 	["{npc:8420} camps at the {area:1219} in the north; his equipment lies all over the {area:1220} just south-east of him.\nCareful: the Blood Elf Surveyors are 51-52 and the Reclaimers 52-53, with {npc:6647} (53) among them: take the equipment from the camp's edge and pull the elves one at a time.\n{npc:235903}'s satyrs, rogues and hellcallers (51-53) are the Legashi around {npc:8420}'s camp; the Legashi Soulstealers, Hellraisers and Blackguards (53) further east are not part of it: stay west of them."] = "{npc:8420} lagert am {area:1219} im Norden; seine Ausrüstung liegt überall im {area:1220} gleich südöstlich von ihm.\nVorsicht: Die Blutelfenfeldmesser sind 51-52 und die Rückeroberer 52-53, mit {npc:6647} (53) unter ihnen: Nimm die Ausrüstung vom Rand des Lagers und zieh die Elfen einzeln.\nDie Satyrn, Schurken und Höllenrufer (51-53) für {npc:235903} sind die Legashi um das Lager von {npc:8420}; die Seelenräuber, Höllenschürer und Schwarzgardisten der Legashi (53) weiter östlich gehören nicht dazu: Bleib westlich von ihnen.",
 	-- {item:20028} Glittering Dust
 	["{item:20028}, from the blood elf surveyors and reclaimers"] = "{item:20028}, von den Blutelfen-Vermessern und -Rückgewinnern",
 
-	-- Step 74: Ekkal
+	-- Step 75: Ekkal
 	-- {npc:235903} Ekkal
 	["On the road back south, {npc:235903} takes the satyrs."] = "Auf der Straße zurück nach Süden nimmt {npc:235903} die Satyrn an.",
 
-	-- Step 75: Rubbing: Rune of Sael'hai
+	-- Step 76: Rubbing: Rune of Sael'hai
 	-- {item:7972} Ichor of Undeath · {npc:7864} Lingering Highborne
 	["{item:7972}: the {npc:7864}, about 10%"] = "{item:7972}: der {npc:7864}, etwa 10%",
 
-	-- Step 76: Sanath Lim-yo
+	-- Step 77: Sanath Lim-yo
 	-- {npc:8395} Sanath Lim-yo
 	["Ride back west to {npc:8395}'s camp and get off your mount: he teleports you up to Xylem again."] = "Reite zurück nach Westen zum Lager von {npc:8395} und steig von deinem Reittier ab: Er teleportiert dich wieder zu Xylem hinauf.",
 
-	-- Step 78: The Temple of Zin-Malor
+	-- Step 79: The Temple of Zin-Malor
 	-- {area:1223} Temple of Zin-Malor
 	["The {area:1223}"] = "{area:1223}",
 	-- {area:1223} Temple of Zin-Malor · {npc:8395} Sanath Lim-yo
 	-- plural, as words: Spitelash Sirens = {npc:6195} Spitelash Siren
 	["The Spitelash Sirens wander the ruins and the beach around the {area:1223}, just south of {npc:8395}. Only the Sirens carry the coral, not the Screamers."] = "Die Spitelash Sirens streifen durch die Ruinen und über den Strand um {area:1223}, gleich südlich von {npc:8395}. Nur die Sirens tragen die Koralle, nicht die Screamers.",
 
-	-- Step 79: Sanath Lim-yo
+	-- Step 80: Sanath Lim-yo
 	-- {npc:8395} Sanath Lim-yo
 	["Back north to {npc:8395}'s camp at the foot of the cliff and get off your mount: he teleports you up to Xylem again."] = "Zurück nach Norden zum Lager von {npc:8395} am Fuß der Klippe und steig vom Reittier: Er teleportiert dich wieder zu Xylem hinauf.",
 
-	-- Step 80: Archmage Xylem
+	-- Step 81: Archmage Xylem
 	-- {npc:8395} Sanath Lim-yo
 	["Back up through {npc:8395}'s teleport."] = "Wieder hinauf durch den Teleport von {npc:8395}.",
 	-- {area:1417} Sunken Temple
 	["Xylem's last task, Destroy Morphaz, is in the {area:1417}: skip it."] = "Xylems letzte Aufgabe, Destroy Morphaz, liegt im {area:1417}: Überspring sie.",
 
-	-- Step 82: Ravencrest Monument
+	-- Step 83: Ravencrest Monument
 	-- {zone:1447} Azshara · {npc:8392} Pilot Xiggs Fuselighter · {item:10444} Standard Issue Flare Gun
 	["Swim to the small island off the southern tip of {zone:1447}. If {npc:8392} isn't there, fire your {item:10444} to signal him, and wait for him to land."] = "Schwimm zur kleinen Insel vor der Südspitze von {zone:1447}. Ist {npc:8392} nicht da, feuere deine {item:10444} ab, um ihm ein Signal zu geben, und warte, bis er landet.",
 	-- {zone:1455} Ironforge · {zone:1422} Western Plaguelands
 	["Tymor in {zone:1455}, on the {zone:1422} guide's {zone:1455} stop: keep it"] = "Tymor in {zone:1455}, im {zone:1422}-Guide an dessen {zone:1455}-Stopp: Behalte es",
 
-	-- Step 83: Talrendis Point
+	-- Step 84: Talrendis Point
 	-- {area:3137} Talrendis Point · {zone:1448} Felwood
 	["Back to Truesong at {area:3137}: {zone:1448}, the next guide, is a short ride west."] = "Zurück zu Truesong bei {area:3137}: {zone:1448}, der nächste Guide, ist ein kurzer Ritt nach Westen.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
-	-- ["A {zone:1419} mob dropped a {item:8244}: Kum'isha pays for it too."] = "Ein Mob aus {zone:1419} hat einen {item:8244} fallen lassen: Kum'isha zahlt dafür ebenfalls.",
 	-- ["Back to Truesong at {area:3137} before you hearth."] = "Zurück zu Truesong in {area:3137}, bevor du den Ruhestein benutzt.",
 	-- ["Back to {npc:3546} in {area:1438} before you hearth."] = "Zurück zu {npc:3546} in {area:1438}, bevor du den Ruhestein benutzt.",
 	-- ["Bloodmages' camp"] = "Lager der Blutmagier",

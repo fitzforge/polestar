@@ -76,12 +76,14 @@ return {
 	-- Step 12: Out of the river
 	["Out of the river"] = "离开河流",
 	-- {zone:1437} Wetlands · {area:880} Thandol Span
+	-- was: ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "小心：从大坝的岩台下来，你会落入下方{zone:1437}的河中。在约65,77处的瀑布之前尽早从西岸爬上去：掉下瀑布会摔死。然后向西北走到道路上，沿路向北经过{area:880}进入阿拉希；如果炉石绑定在{area:272}，也可以直接用炉石。"
 	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi."] = "小心，从大坝的岩台下去后，会落入下方 {zone:1437} 的河里。务必在约65,77处的瀑布之前尽早爬上西岸，掉下瀑布会摔死。随后向西北走到大路上，再沿路向北，经过 {area:880} 进入阿拉希高地。",
 	["West bank, before the waterfall"] = "西岸，瀑布之前",
 	["West bank"] = "西岸",
 
 	-- Step 13: Out of the river
 	-- {zone:1437} Wetlands · {area:880} Thandol Span · {area:272} Tarren Mill
+	-- was: ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "小心：从大坝的岩台下来，你会落入下方{zone:1437}的河中。在约65,77处的瀑布之前尽早从西岸爬上去：掉下瀑布会摔死。然后向西北走到道路上，沿路向北经过{area:880}进入阿拉希；如果炉石绑定在{area:272}，也可以直接用炉石。"
 	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Your Hearthstone isn't ready yet: head north-west to the road and follow it north over {area:880} into Arathi, or hearth to {area:272} once it is."] = "小心，从大坝的岩台下去后，会落入下方 {zone:1437} 的河里。务必在约65,77处的瀑布之前尽早爬上西岸，掉下瀑布会摔死。你的炉石还在冷却。可以向西北走到大路上，再沿路向北，经过 {area:880} 进入阿拉希高地，也可以等炉石冷却后传送到 {area:272}。",
 
 	-- Step 14: Thoradin's Wall

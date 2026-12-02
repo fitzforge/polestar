@@ -225,6 +225,7 @@ return {
 	-- {area:978} Zul'Farrak · {object:142715} Tablet of Theka
 	["{area:978}: the {object:142715}"] = "{area:978}：{object:142715}",
 	-- {area:978} Zul'Farrak · {zone:1446} Tanaris · {npc:7272} Theka the Martyr · {object:142715} Tablet of Theka
+	-- was: ["{area:978} is a level 44 to 54 dungeon in northern {zone:1446}; a level 60 can clear the way alone, or bring a group. {npc:7272}, an elite troll, guards his tomb in the instance: kill him and read the {object:142715} there."] = "{area:978} 是位于 {zone:1446} 北部的44至54级地下城；60级角色可以独自清出道路，也可以带小队。精英巨魔 {npc:7272} 在副本中守着自己的墓穴：击杀他，阅读那里的 {object:142715}。"
 	["{area:978} is a level 44 to 54 dungeon in northern {zone:1446}; a level 60 can clear the way alone, or bring a group. {npc:7272}, an elite troll, guards his tomb and the {object:142715} in the instance."] = "{area:978} 是 {zone:1446} 北部的44至54级地下城。60级角色可以独自清出一条路，也可以组队前往。副本里的精英巨魔 {npc:7272} 看守着自己的墓穴和 {object:142715}。",
 	-- {object:142715} Tablet of Theka
 	["read the {object:142715}"] = "阅读 {object:142715}",

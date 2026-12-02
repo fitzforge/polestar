@@ -34,6 +34,7 @@ return {
 
 	-- Step 5: Portal: Thunder Bluff
 	-- {npc:5957} Birgitte Cranston · {area:2197} Pools of Vision · {area:1640} Spirit Rise · {zone:1456} Thunder Bluff · {spell:11420} Portal: Thunder Bluff · {spell:3566} Teleport: Thunder Bluff
+	-- was: ["At 50 {npc:5957}, down in the {area:2197} under {area:1640} in {zone:1456}, teaches the last one, {spell:11420}, for 3 gold 20 silver. Use your {spell:3566} to get there."] = "50级时，{zone:1456}{area:1640}下方{area:2197}里的{npc:5957}教授最后一个法术{spell:11420}，花费3金20银。用你的{spell:3566}过去。"
 	["At 50 {npc:5957}, down in the {area:2197} under {area:1640} in {zone:1456}, teaches the last one, {spell:11420}, for 3 gold 20 silver. {spell:3566} gets there."] = "50 级时，可以找 {zone:1456} 的 {npc:5957} 学习最后一个传送门技能 {spell:11420}，学费 3 金 20 银。训练师在 {area:1640} 下方的 {area:2197} 里，可以用 {spell:3566} 前往那里。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.

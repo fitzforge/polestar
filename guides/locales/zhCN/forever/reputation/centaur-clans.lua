@@ -118,6 +118,7 @@ return {
 	-- {quest:93045} Test Your Theory
 	["Gelkis: {quest:93045}"] = "吉尔吉斯：{quest:93045}",
 	-- {npc:5397} Uthek the Wise · {item:6071} Draenethyst Crystal · {item:258661} Uthek's Draenethyst Staff · {item:255945} Accursed Skull · {npc:253177} Nerlokh
+	-- was: ["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:256061}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "根据任务数据：{npc:5397}会给你她的法杖和一颗{item:6071}。把它们组合成{item:256061}，带到村子东边不远处水池旁的仪式地点，驱散{item:255945}上的诅咒。然后再向东去找{npc:253177}。"
 	["From the quest data: {npc:5397} gives you her staff and a {item:6071}. Put them together into {item:258661}, take it to the ritual site by the pond just east of the village and dispel the curse on the {item:255945}. Then east again to {npc:253177}."] = "根据任务数据，{npc:5397} 会给你她的法杖和一颗 {item:6071}。把两者组合成 {item:258661}，带到村子正东边不远的池塘旁，在仪式地点解除 {item:255945} 上的诅咒。然后继续向东找 {npc:253177}。",
 	-- {item:255945} Accursed Skull
 	["dispel the {item:255945} by the pond"] = "在水池旁驱散{item:255945}的诅咒",
