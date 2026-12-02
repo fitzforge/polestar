@@ -436,7 +436,7 @@ function SkyJewels.Open()
 	if not frame then frame = build() end
 	local player = ns.CharState()
 	state = player.skyJewels
-	if not Board.Restore(state) then
+	if not Board.Valid(state) then
 		local level = type(state) == "table" and state.level
 		start(type(level) == "number" and Board.levels[level] and level or 1)
 	end

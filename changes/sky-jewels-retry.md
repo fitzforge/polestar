@@ -1,5 +1,5 @@
 ---
 section: players
 ---
-- Sky Jewels adds a restart button and gives every level 20% more moves
+- Sky Jewels has a Retry level button: it starts the level you are on again
   (thanks RikyZ90).

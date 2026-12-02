@@ -114,29 +114,7 @@ assert(#saved.tiles == 49 and saved.moves > 0 and saved.score == 0, "the saved b
 	});
 });
 
-test('Sky Jewels grants the move increase on every level and restores old games only once', { skip }, () => {
-	runAddon({
-		script: `
-local path = "addon/Polestar_Arcade/games/skyjewels/"
-local game = {}
-assert(loadfile(path .. "SkyJewelsLevels.lua"))("Polestar_Arcade", game)
-assert(loadfile(path .. "SkyJewelsBoard.lua"))("Polestar_Arcade", game)
-local board = game.SkyJewelsBoard
-assert(#board.levels == 60)
-for level, rules in ipairs(board.levels) do
-	local state = board.Start(level)
-	local extra = math.floor(rules.baseMoves * 0.2 + 0.5)
-	assert(state.moves == rules.baseMoves + extra and board.Valid(state), "new move budget at level " .. level)
-	local tiles = state.tiles
-	state.version, state.moves, state.score = 1, 2, 17
-	assert(board.Restore(state) and state.version == 2 and state.moves == 2 + extra)
-	assert(state.tiles == tiles and state.score == 17 and state.level == level)
-	assert(board.Restore(state) and state.moves == 2 + extra, "each old save gets the bonus once")
-end`,
-	});
-});
-
-test('Sky Jewels restart puts the current level back at its new move limit', { skip }, () => {
+test('Sky Jewels Retry level puts the current level back at its move limit', { skip }, () => {
 	runAddon({
 		...login,
 		saved: { Polestar: 'PolestarCharDB = { skyJewels = { version = 1, level = 27, tiles = {} } }' },
@@ -145,15 +123,15 @@ ${ARCADE}
 Polestar.RunCommand("jewels")
 local frame = assert(PolestarSkyJewels)
 local saved = Polestar.CharState().skyJewels
-assert(saved.level == 27 and saved.moves == 16, "level 27 gets 16 moves")
+assert(saved.level == 27 and saved.moves == 13, "level 27 has 13 moves")
 saved.moves, saved.score = 4, 100
 frame.Restart:Click()
 local restarted = Polestar.CharState().skyJewels
-assert(restarted ~= saved and restarted.level == 27 and restarted.moves == 16 and restarted.score == 0)
-assert(not frame.Result:IsShown() and frame.Moves:GetText() == "Moves left: 16")
+assert(restarted ~= saved and restarted.level == 27 and restarted.moves == 13 and restarted.score == 0)
+assert(not frame.Result:IsShown() and frame.Moves:GetText() == "Moves left: 13")
 assert(Polestar.Arcade.PutAway() and not frame:IsShown())
 Polestar.RunCommand("jewels")
-assert(Polestar.CharState().skyJewels == restarted and restarted.moves == 16, "the restarted game is saved")`,
+assert(Polestar.CharState().skyJewels == restarted and restarted.moves == 13, "the restarted game is saved")`,
 	});
 });
 
