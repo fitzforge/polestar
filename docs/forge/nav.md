@@ -569,6 +569,36 @@ Four `forge-nav` examples look at the grid itself (`cargo build --profile quick 
 - `snapcheck <grid> walks.jsonl follow.jsonl`: how often a place without a height is put on another
   floor than the recorded walk was on.
 
+## Walked ground (forge record walked)
+
+Where players walk, per column of our grid, from the recordings archive. Recordings carry no height (Forever's
+UnitPosition gives none), so this is ground, not floors: it says that people walk a column, go in or out of a
+building there, or step from it to a neighbour, never on which floor. It feeds the checks below and the joins
+(`pack/joins.json`) players' walks call for.
+
+```sh
+forge record walked --out ~/work/<you>/walked                 # every client build
+forge record walked --out ~/work/<you>/walked-71139 --builds 71139-
+```
+
+- **Private.** Counts per 2.08 yd column come from players' positions: the folder must be outside the checkout
+  (the command refuses one inside), and nothing in it is committed, packed or released. What reads it publishes
+  aggregates only: shares of a line's yards, numbers of places.
+- **Who counts** is `forge record learn`'s ([learn.md](learn.md), "Who counts"): established players only, one
+  per person the recordings audit merges, `exclude` and `suspect` contributors never. A column's number is how many
+  such people walked it; 3 or more is the quorum, fewer a lead.
+- **What a walk is:** consecutive `pos` breadcrumbs of a session on one continent, none of them swimming, flying or
+  dead, at most 45 yd and 20 yd/s apart (a boat, a lift or a loading screen is not walked), drawn straight onto
+  the columns at 1 yd steps. Layers: `ground` (every such line), `tight` (lines of 12 yd at most: a cut corner of a
+  25 yd breadcrumb pair can't mark a column, so agreement with the grid reads this one), `door` (the middle of a
+  tight line whose ends differ in the indoors flag) and the steps (per column and direction, who stepped to the
+  neighbour on a line of 30 yd at most: a slope walked only down is one way).
+- Files: `<out>/index.json` (sessions read and counted, voters, client builds; no contributor, cohort or character)
+  and `<out>/<c>/<col>_<row>.walk.gz` per tile (format in forge-data's walked.rs; read by tools/lib/nav/walked.js).
+- **Checks:** `nav eval --walked <dir>` (or `$POLESTAR_WALKED`) gives each route the share of its drawn line within
+  10 yd of ground 3+ people walked and the yards of its 60+ yd stretches nobody walked: a long stretch nobody walks
+  is a way players don't take (a face, a detour round a slope they go down).
+
 ## Rebuilding the grid
 
 You need the grid once per client build. `forge build` builds it itself from the installed game

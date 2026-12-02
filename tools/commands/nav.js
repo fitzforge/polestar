@@ -80,6 +80,11 @@ eval    the walking router run standalone (LuaJIT, else Lua 5.1; a folder
         cave or city), and where the line goes in or out of a building,
         whether it passes an opening (doorMisses; tools/lib/nav/eval/walls.js).
         Slow: a few minutes for the whole corpus.
+        --walked <dir> (or $POLESTAR_WALKED) reads the walked ground
+        (\`forge record walked\`, a PRIVATE folder outside the checkout):
+        the share of each drawn line within 10 yd of ground 3+ established
+        players walked (walkedShare) and the yards of its 60+ yd stretches
+        nobody walked (unwalkedYards).
         --baseline runs the same on another folder (or
         reads an earlier --out report) and judges the acceptance checks
         A1-A8, A10 and A11; exit 1 when one fails. --style prices every
@@ -342,7 +347,7 @@ function zoneLookup() {
 // The walking router on a folder's maps: the route corpus, the goal sweep, and the acceptance checks against a
 // baseline (tools/lib/nav/eval).
 async function evalCmd(argv) {
-	const { opts: o, positional, error } = parseArgs(argv, { flags: ['--sweep', '--walls'], options: ['--nav', '--baseline', '--routes', '--out', '--style'] });
+	const { opts: o, positional, error } = parseArgs(argv, { flags: ['--sweep', '--walls'], options: ['--nav', '--baseline', '--routes', '--out', '--style', '--walked'] });
 	if (error || positional.length) throw usageError(error || `unexpected argument "${positional[0]}"`);
 	const style = o.style === undefined ? 'balanced' : o.style;
 	if (!['fastest', 'balanced', 'roads'].includes(style)) throw usageError('--style: fastest, balanced or roads');
@@ -374,11 +379,15 @@ async function evalCmd(argv) {
 		: null;
 	// Routes with a level are priced with zone danger from each zone's lowest level (the addon's ZoneLevels.lua source).
 	const zoneLevels = corpus.routes.some((r) => r.level !== undefined && r.level !== null) ? require('../lib/maps/zonelevels').buildZoneLevels().levels : null;
-	const common = { corpus, sweep: !!o.sweep, style, geo, taxi, guides, grid, layers: loadLayers(undefined, { indoorGrid, city }), walls: o.walls ? indoorDir : null, lua: findInterpreter(), zoneLevels, log: (m) => console.error(m) };
+	const walkedDir = o.walked || process.env.POLESTAR_WALKED || null;
+	const walked = walkedDir ? require('../lib/nav/walked').openWalked(path.resolve(walkedDir)) : null;
+	if (walkedDir && !walked) throw Object.assign(new Error(`nav eval --walked: no walked ground at ${walkedDir} (forge record walked --out <dir>)`), { exit: 1 });
+	const common = { corpus, sweep: !!o.sweep, style, geo, taxi, guides, grid, layers: loadLayers(undefined, { indoorGrid, city }), walls: o.walls ? indoorDir : null, walked, lua: findInterpreter(), zoneLevels, log: (m) => console.error(m) };
 	const fmtSummary = (label, s) => {
 		const sides = Object.entries(s.sweep).map(([p, v]) => `${p} ${v.reachable}/${v.targets} goals in ${v.zones} zones`).join(', ');
 		const walls = s.drawnWalls === null || s.drawnWalls === undefined ? '' : `, drawn segments through a wall ${s.drawnWalls}/${s.wallSegments} (${s.modelWalls} at a building, cave or city), doors missed ${s.doorMisses}/${s.doorCrossings}`;
-		return `${s.style || 'balanced'} ${label}: routes ${s.ok}/${s.routes} found, expectations ${s.pass} pass ${s.fail} fail ${s.na} n/a, blocked share ${s.blockedShare === null ? 'n/a' : `${(100 * s.blockedShare).toFixed(1)}%`}${walls}, median cold search ${s.medianMs} ms${sides ? `; sweep: ${sides}` : ''}`;
+		const walkedText = s.walkedShare === null || s.walkedShare === undefined ? '' : `, on walked ground ${(100 * s.walkedShare).toFixed(1)}%, ${s.unwalkedYards} yd nobody walks`;
+		return `${s.style || 'balanced'} ${label}: routes ${s.ok}/${s.routes} found, expectations ${s.pass} pass ${s.fail} fail ${s.na} n/a, blocked share ${s.blockedShare === null ? 'n/a' : `${(100 * s.blockedShare).toFixed(1)}%`}${walls}${walkedText}, median cold search ${s.medianMs} ms${sides ? `; sweep: ${sides}` : ''}`;
 	};
 	const report = evaluate({ navDir, ...common });
 	for (const r of report.routes) {
@@ -386,7 +395,8 @@ async function evalCmd(argv) {
 		const verdicts = r.verdicts.map((v) => `${v.pass === null ? 'n/a' : v.pass ? 'ok' : 'FAIL'} ${v.detail}`).join('; ');
 		const indoor = r.result.ok && m.indoorYards !== null ? `, indoor ${m.indoorYards} yd${m.endIndoor ? ' (an end indoors)' : ''}` : '';
 		const walls = r.result.ok && m.drawnWalls !== null ? `, walls ${m.drawnWalls}/${m.wallSegments}${m.wallAt ? ` (first at ${m.wallAt.join(',')})` : ''}${m.doorMisses === null ? '' : `, doors missed ${m.doorMisses}/${m.doorCrossings}`}` : '';
-		console.log(`${r.kind.padEnd(9)} ${r.id}: ${r.result.ok ? `${m.yards} yd, ${m.seconds} s, blocked ${m.blocked === null ? 'n/a' : `${(100 * m.blocked).toFixed(1)}%`}, climb ${m.maxClimbDeg} deg${indoor}${walls}, ${r.result.ms} ms` : `not found (${r.result.reason})`}${verdicts ? ` [${verdicts}]` : ''}`);
+		const walkedText = r.result.ok && m.walkedShare !== null ? `, walked ${(100 * m.walkedShare).toFixed(0)}%${m.unwalkedYards ? ` (${m.unwalkedYards} yd nobody walks, from ${m.unwalkedAt.join(',')})` : ''}` : '';
+		console.log(`${r.kind.padEnd(9)} ${r.id}: ${r.result.ok ? `${m.yards} yd, ${m.seconds} s, blocked ${m.blocked === null ? 'n/a' : `${(100 * m.blocked).toFixed(1)}%`}, climb ${m.maxClimbDeg} deg${indoor}${walls}${walkedText}, ${r.result.ms} ms` : `not found (${r.result.reason})`}${verdicts ? ` [${verdicts}]` : ''}`);
 	}
 	console.log(fmtSummary(path.relative(process.cwd(), navDir) || '.', report.summary));
 	let code = 0;
