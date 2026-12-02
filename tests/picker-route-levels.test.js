@@ -86,8 +86,7 @@ test('a Horde guide reads the Horde levels; a guide both factions play reads the
 
 test('recorded levels lead; the model\'s are said as the model\'s where the recordings are too few', () => {
 	const out = lines('Alliance', [A_TANARIS, SHARED], `
-Polestar.RouteLevels.Alliance[${JSON.stringify(A_TANARIS)}] = { 46.28, 47.52, rec = { 46.73, 48.03, 12 } }
-Polestar.RouteLevels.Alliance[${JSON.stringify(SHARED)}] = { 45.18, 45.46 }`);
+Polestar.RouteLevels.Alliance = " ${A_TANARIS}=46.28,47.52,46.73,48.03 ${SHARED}=45.18,45.46 "`);
 	assert.equal(out[A_TANARIS].text, 'From players\' recordings: most start around 46.7 and finish around 48.0.', 'how many people is not said');
 	assert.equal(out[SHARED].text, 'Expected from our route model: start around 45.2, finish around 45.5.');
 });

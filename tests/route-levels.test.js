@@ -86,23 +86,32 @@ test('every recorded row is a route guide of its faction, from 3 people or more,
 	}
 });
 
-test('the addon\'s copy: recorded levels with their people, the model\'s beside them, a kept header\'s model left out', () => {
+test('the addon\'s copy: the model\'s and the recorded levels per guide, a kept header\'s model left out, no people count', () => {
+	const { tmpdir } = require('./helpers/tmp');
+	const { runAddon } = require('./helpers/lua');
 	const snap = {
 		keep: [{ faction: 'Horde', guide: 'g/kept', levels: [29, 31] }],
-		routes: { Alliance: { 'g/b': [45.18, 45.46], 'g/a': [46.28, 47.52] }, Horde: { 'g/kept': [29.16, 30.11], 'g/c': [1, 2] } },
+		routes: { Alliance: { 'g/b': [45.18, 45.46], 'g/a': [46.28, 47.52], 'g/a2': [1, 2] }, Horde: { 'g/kept': [29.16, 30.11], 'g/c': [1, 2] } },
 		recorded: { Alliance: { 'g/a': [46.73, 48.03, 12] }, Horde: { 'g/kept': [30.32, 33.08, 29] } },
 	};
-	const body = toLua(snap).split('\n').filter((l) => l.startsWith('\t'));
-	assert.deepEqual(body, [
-		'\tAlliance = {',
-		'\t\t["g/a"] = { 46.28, 47.52, rec = { 46.73, 48.03, 12 } },',
-		'\t\t["g/b"] = { 45.18, 45.46 },',
-		'\t},',
-		'\tHorde = {',
-		'\t\t["g/c"] = { 1, 2 },',
-		'\t\t["g/kept"] = { rec = { 30.32, 33.08, 29 } },',
-		'\t},',
-	]);
+	const lua = toLua(snap);
+	assert.ok(!/\b12\b|\b29\b/.test(lua.split('\n').filter((l) => l.startsWith('\t\t')).join('\n')), 'the people counts stay in the JSON');
+	const file = path.join(tmpdir('polestar-route-lua-'), 'RouteLevels.lua');
+	fs.writeFileSync(file, lua);
+	const [out] = runAddon({
+		addons: [{ name: 'Polestar', files: ['Core/Init.lua', file] }],
+		script: `local R = Polestar.RouteLevels
+local function get(f, id) local a, e, s, x = R.Get(f, id) return { a or false, e or false, s or false, x or false } end
+emit({ a = get("Alliance", "g/a"), b = get("Alliance", "g/b"), a2 = get("Alliance", "g/a2"), kept = get("Horde", "g/kept"),
+	c = get("Horde", "g/c"), other = get("Horde", "g/a"), none = get("Alliance", "g"), bad = get("Neutral", "g/a") })`,
+	}).emitted;
+	assert.deepEqual(out.a, [46.28, 47.52, 46.73, 48.03]);
+	assert.deepEqual(out.b, [45.18, 45.46, false, false], 'too few recordings: the model\'s alone');
+	assert.deepEqual(out.a2, [1, 2, false, false], 'an id that starts with another\'s is its own');
+	assert.deepEqual(out.kept, [false, false, 30.32, 33.08], 'a kept header: its recorded levels only');
+	assert.deepEqual(out.c, [1, 2, false, false]);
+	const nothing = [false, false, false, false];
+	assert.deepEqual([out.other, out.none, out.bad], [nothing, nothing, nothing], 'the other side\'s guide, a prefix of an id, no side: nothing');
 });
 
 test('recorded levels: established people only, one vote per person, sessions since the window, 3 people or more', () => {

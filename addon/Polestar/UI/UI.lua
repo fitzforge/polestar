@@ -194,13 +194,13 @@ end
 function UI.GuideRouteLine(g)
 	local R = ns.RouteLevels
 	local side = R and type(g) == "table" and (g.faction or ns.Compat.GetPlayerFaction())
-	local r = side and R[side] and R[side][g.id]
-	if not r then return nil end
-	local rec = r.rec
-	if rec then
-		return format(L["From players' recordings: most start around %s and finish around %s."], ns.Decimal(rec[1], 1), ns.Decimal(rec[2], 1))
+	if not side then return nil end
+	local arrive, exit, start, finish = R.Get(side, g.id)
+	if start and finish then
+		return format(L["From players' recordings: most start around %s and finish around %s."], ns.Decimal(start, 1), ns.Decimal(finish, 1))
 	end
-	return format(L["Expected from our route model: start around %s, finish around %s."], ns.Decimal(r[1], 1), ns.Decimal(r[2], 1))
+	if not (arrive and exit) then return nil end
+	return format(L["Expected from our route model: start around %s, finish around %s."], ns.Decimal(arrive, 1), ns.Decimal(exit, 1))
 end
 
 -- A profession's own icon, the client's art (its Apprentice spell's: Mining's pickaxe, Alchemy's flask), by its
