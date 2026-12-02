@@ -349,6 +349,8 @@ mod nav_arrow_look;
 mod nav_crossings;
 #[path = "nav-e2e.rs"]
 mod nav_e2e;
+#[path = "nav-escort.rs"]
+mod nav_escort;
 #[path = "nav-handoff.rs"]
 mod nav_handoff;
 #[path = "nav-hearth.rs"]
