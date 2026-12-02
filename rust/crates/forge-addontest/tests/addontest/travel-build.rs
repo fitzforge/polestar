@@ -531,12 +531,13 @@ fn from_lorthunas_terrace_to_elaadrin_in_valanaar_the_route_takes_the_portal_dow
 	assert!(portals.contains(&json!("portal-rohashi-spires")), "the shrine's portal up is known too ({portals:?})");
 }
 
-// Dalaran's Skyborne Portals (reported on CurseForge: a High Order Skyborne in Dalaran sent to Stormwind was told to run
+// Dalaran's Skyborne Portal (reported on CurseForge: a High Order Skyborne in Dalaran sent to Stormwind was told to run
 // to Southshore and on). The Skyborne Portal to Stormwind (Forever's world DB gameobject 631299, Alterac Mountains
 // 12.04,56.21) sets a player down in the Wizard's Sanctum's chamber (49.87,86.67 on the live map; 52 recorded uses by 35
-// High Order Skyborne, none by any other race), and the one in the chamber (654168) leads back. Only a High Order
-// Skyborne (Alliance, race Skyborne) is sent through them. Alterac Mountains on its Era frame, Stormwind City on its
-// live frame (data/forever/map-frames.json), nothing bound, no flights known.
+// High Order Skyborne, none by any other race). Only a High Order Skyborne (Alliance, race Skyborne) is sent through it.
+// The world DB's Skyborne Portal to Dalaran in the chamber (654168) is not a way back: no one is recorded using it, and a
+// High Order Skyborne sent there found none (#4933). Alterac Mountains on its Era frame, Stormwind City on its live
+// frame (data/forever/map-frames.json), nothing bound, no flights known.
 fn skyborne_route(faction: &str, race: &str, from: (u32, f64, f64, &str), to: (u32, f64, f64, &str)) -> Vec<String> {
 	let out = emitted(&RunAddon {
 		stubs: vec!["stub_nav.lua"],
@@ -585,13 +586,13 @@ fn from_dalaran_a_high_order_skyborne_bound_for_stormwind_takes_the_skyborne_por
 }
 
 #[test]
-fn from_stormwind_a_high_order_skyborne_bound_for_dalaran_takes_the_chamber_portals_and_the_skyborne_portal_back() {
+fn from_stormwind_a_high_order_skyborne_bound_for_dalaran_is_not_sent_into_the_chamber_for_a_portal_back() {
+	// #4933: "Take the portal to Dalaran" in the Wizard's Sanctum's chamber, where a High Order Skyborne found no portal.
 	let inn = (1453, 60.39, 75.27, "l");
 	let dalaran = (1416, 12.9, 52.01, "e");
-	assert_eq!(skyborne_route("Alliance", "Skyborne", inn, dalaran), ["portal-sanctum-chamber", "portal-skyborne-dalaran"]);
-	for (faction, race) in [("Alliance", "Human"), ("Horde", "Skyborne"), ("Horde", "Orc")] {
+	for (faction, race) in [("Alliance", "Skyborne"), ("Alliance", "Human"), ("Horde", "Skyborne"), ("Horde", "Orc")] {
 		let route = skyborne_route(faction, race, inn, dalaran);
-		assert!(!route.iter().any(|id| id.starts_with("portal-skyborne")), "{faction} {race}: {route:?}");
+		assert!(!route.iter().any(|id| id.starts_with("portal-skyborne") || id == "portal-sanctum-chamber"), "{faction} {race}: {route:?}");
 	}
 }
 
