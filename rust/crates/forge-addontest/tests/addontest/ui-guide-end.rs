@@ -33,7 +33,7 @@ function view()
 	return {
 		shown = F:IsShown(), title = F.Title:GetText(), undone = F.Undone:IsShown() and F.Undone:GetText() or false,
 		next = F.Art:IsShown() and F.Next:GetText() or false, text = F.Text:IsShown() and F.Text:GetText() or false,
-		go = rawget(F, "Go") ~= nil, later = F.Later.Label:GetText(),
+		go = F.Go:IsShown() and F.Go.Label:GetText() or false, later = F.Later.Label:GetText(),
 		strata = F:GetFrameStrata(), point = point, alpha = F:GetAlpha(),
 	}
 end
@@ -81,7 +81,7 @@ fn the_end_with_steps_left_open_names_the_guide_the_steps_and_the_next_guide_bac
 	assert!(out["title"].as_str().unwrap().contains("|c"), "the guide's name in the accent");
 	assert_eq!(out["undone"], "3 steps were left undone.");
 	assert_eq!(out["next"], "Next: Westfall (12–17)");
-	assert_eq!(out["go"], false, "no Start button: the guide window owns the next guide's button");
+	assert_eq!(out["go"], "Start Westfall", "the next guide's button, with the steps still open beside it");
 	assert_eq!(out["later"], "Back to step 3");
 	assert_eq!(out["strata"], "DIALOG");
 	assert_eq!(out["point"], "CENTER");
@@ -149,7 +149,7 @@ fn the_last_step_done_early_says_how_many_steps_are_left_with_back_to_the_live_s
 }
 
 #[test]
-fn a_guide_done_whole_says_completed_and_its_one_button_closes_it_without_starting_the_next_guide() {
+fn a_guide_done_whole_says_completed_and_close_closes_it_without_starting_the_next_guide() {
 	let out = run(r#"
 		uistub.setGuide(uistub.elwynn, 1); uistub.complete()
 		Polestar.Fire("GUIDE_END", uistub.elwynn, info({ undone = 0, next = NEXT }))
@@ -163,7 +163,7 @@ fn a_guide_done_whole_says_completed_and_its_one_button_closes_it_without_starti
 	assert_eq!(plain(&out["title"]), "You've completed\nElwynn Forest (1–13)");
 	assert_eq!(out["undone"], false);
 	assert_eq!(out["later"], "Close");
-	assert_eq!(out["start"], false, "the button closes, the guide window offers the next guide");
+	assert_eq!(out["start"], false, "Close closes, the guide window still offers the next guide");
 	assert_eq!(out["after"], false);
 	assert_eq!(out["again"], json!({ "shown": false, "goto": false }));
 }
@@ -216,6 +216,79 @@ fn back_on_the_guide_its_banner_offers_the_next_guide_until_dismissed_and_contin
 	assert_eq!(out["dismissed"], false);
 	assert_eq!(out["continued"], "Elwynn Forest complete — continuing with Westfall");
 	assert_eq!(out["gone"], false);
+}
+
+// The window in front of the player at the end offers the next guide (#4836): Start <guide> as the main action, Close
+// beside it; it starts the next guide in the guide's tab, shows the guide window and closes. A route choice or no next
+// guide keeps Close alone (the other tests).
+#[test]
+fn a_finished_guide_with_a_next_guide_offers_start_beside_close_and_start_starts_it() {
+	let out = run(r#"
+		uistub.setGuide(uistub.elwynn, 1); uistub.complete()
+		Polestar.Set("ui.shown", false)
+		Polestar.Fire("GUIDE_END", uistub.elwynn, info({ undone = 0, next = NEXT }))
+		local r = view()
+		local F = PolestarGuideEnd
+		r.beside = select(2, F.Later:GetPoint(1)) == F.Go
+		F.Go:Click()
+		r.start, r.after, r.guideWindow = lastCall("StartNext"), F:IsShown(), Polestar.Get("ui.shown")
+		emit(r)"#);
+	assert_eq!(out["go"], "Start Westfall");
+	assert_eq!(out["later"], "Close");
+	assert_eq!(out["beside"], true, "Close beside it, Start on the right");
+	assert_eq!(out["start"], json!(["StartNext", "forever/alliance/human/01-elwynn-forest"]));
+	assert_eq!(out["after"], false);
+	assert_eq!(out["guideWindow"], true);
+}
+
+// Under "Next: Westfall (12–17)", where the character stands against it (#4836), from their level with the XP bar's
+// part, floored to a tenth as the guide window writes a level: right on time from a level under its start through its
+// top level, ahead past that, behind (in the warning colour) further under its start. None at level 60, and none
+// without a next guide.
+#[test]
+fn under_the_next_guide_the_end_says_where_the_character_stands_against_its_levels() {
+	let out = run(r#"
+		uistub.setGuide(uistub.elwynn, 1); uistub.complete()
+		local P = uistub.player
+		P.xpMax = 1000
+		local function at(level, xp)
+			P.level, P.xp = level, xp
+			Polestar.UI.GuideEnd.Hide()
+			Polestar.Fire("GUIDE_END", uistub.elwynn, info({ undone = 0, next = NEXT }))
+			local F = PolestarGuideEnd
+			stub.advance(1)
+			return F.Standing:IsShown() and F.Standing:GetText() or false
+		end
+		local r = {
+			under = at(11, 880), start = at(12, 0), top = at(17, 999), aLevelUnder = at(11, 0),
+			pastTop = at(18, 0), behind = at(9, 500), ahead = at(18, 500), oneAhead = at(19, 0),
+		}
+		r.tall = PolestarGuideEnd:GetHeight()
+		r.maxed = at(60, 0)
+		r.short = PolestarGuideEnd:GetHeight()
+		P.level, P.xp = 11, 500
+		CHOICE = true
+		Polestar.Fire("GUIDE_END", uistub.elwynn, info({ undone = 0, choose = true }))
+		stub.advance(1)
+		r.choice = PolestarGuideEnd.Standing:IsShown()
+		CHOICE = false
+		Polestar.Fire("GUIDE_STEPS_LEFT", uistub.elwynn, info({ left = 2, live = 1, next = NEXT }))
+		stub.advance(1)
+		r.left = PolestarGuideEnd.Standing:IsShown()
+		emit(r)"#);
+	assert_eq!(out["under"], "Level 11.8: right on time", "88% of level 11 is 11.8, under the start by less than a level");
+	assert_eq!(out["start"], "Level 12: right on time");
+	assert_eq!(out["top"], "Level 17.9: right on time", "inside its levels");
+	assert_eq!(out["pastTop"], "Level 18: right on time", "just past its top level");
+	assert_eq!(out["aLevelUnder"], "Level 11: right on time");
+	assert_eq!(plain(&out["behind"]), "2.5 levels behind: the next guide's quests will be harder");
+	assert!(out["behind"].as_str().unwrap().starts_with("|c"), "behind is a warning");
+	assert_eq!(out["ahead"], "0.5 levels ahead", "past its top level");
+	assert_eq!(out["oneAhead"], "1 level ahead");
+	assert_eq!(out["maxed"], false, "none at level 60");
+	assert!(out["tall"].as_f64().unwrap() > out["short"].as_f64().unwrap(), "the line makes the window taller");
+	assert_eq!(out["choice"], false);
+	assert_eq!(out["left"], false);
 }
 
 // The quests still in the log that a later guide hands in (Engine.CarriedQuests): listed under "Carried to later
