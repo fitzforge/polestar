@@ -842,13 +842,15 @@ has none), "inside" in a dungeon, raid, battleground or arena (the
 guide window's instance kinds; `map`: the instance's map id). The watcher
 (Core/Pause.lua) looks one frame after `PLAYER_ENTERING_WORLD`,
 `ZONE_CHANGED_NEW_AREA`, `PLAYER_UNGHOST` and `PLAYER_ALIVE`. An armed pause
-that never went in resumes two hours after it was armed, wherever the player
-is: each arming, and an armed pause loaded at login or a `/reload`
-(`Polestar.OnInit`, as the load fires no `POLESTAR_PAUSED`), sets one
-`C_Timer.After` for the time it has left, which does nothing if that arming
-has since resumed or gone inside. Every look checks the age first too, so a
-login after more than two hours away resumes before a dungeon is taken for it.
-"Inside" never expires.
+that never went in resumes `pause.lasts` after it was armed (1, 2, 4 or 8
+hours, two by default, or `never`: then only the player ends it, #4786),
+wherever the player is: each arming, and an armed pause loaded at login or a
+`/reload` (`Polestar.OnInit`, as the load fires no `POLESTAR_PAUSED`), sets
+one `C_Timer.After` for the time it has left, which does nothing if that
+arming has since resumed or gone inside, or the length has changed since (a
+new length counts from the arming: past it, the pause resumes at once; else
+a new timer is set). Every look checks the age first too, so a login after
+longer away resumes before a dungeon is taken for it. "Inside" never expires.
 In an instance it is "inside" there (another instance moves it on); outside
 after being in, it resumes once the player is alive (a Spirit Healer's
 resurrection too), and stays paused while dead or a ghost, so a wipe and the
@@ -1367,8 +1369,9 @@ Compat.GetPlayerFaction()       -> "Alliance" | "Horde" | nil  (UnitFactionGroup
                                    -- the walking router's profile, Nav/Walk.lua)
 Compat.GetPlayerMapPosition()   -> uiMapID, x, y | nil      (nil in instances / unknown)
 Compat.GetPlayerWorldPosition() -> continentID, wx, wy | nil  (via MapToWorld of the above)
-Compat.GetPlayerUnitPosition()  -> wx, wy, z | nil, instanceID | nil  (UnitPosition; the one place it is read; nil while secret;
+Compat.GetPlayerUnitPosition()  -> wx, wy, z | nil, instanceID | nil  (UnitPosition; the one place its height is read; nil while secret;
                                    -- z nil also when the client reports exactly 0, as Forever's does)
+Compat.PlayerSpot()             -> wx, wy, instanceID | nil  (UnitPosition without the height: has the player moved? No map position read)
 Compat.MapToWorld(uiMapID, x, y, frame) -> continentID, wx, wy | nil
                                    -- frame "e": use registered Era frame for uiMapID (see Map frames); nil: live client
 Compat.WorldToMap(continentID, wx, wy, uiMapID) -> x, y | nil
@@ -2215,7 +2218,13 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   (`Own.remap`). The live state they read already re-evaluates the guide
   (quest log, `BAG_UPDATE_DELAYED`, zone changes, `PLAYER_LEVEL_UP`,
   `PLAYER_XP_UPDATE`, `HEARTHSTONE_BOUND`, `PLAYER_MONEY`, `GEAR_UPDATED`), and `Engine.ChooseDungeon`
-  asks for an update itself. A `level` predicate with `frac`
+  asks for an update itself. A bag change re-evaluates only when an item
+  count or worn state Polestar has read (`Compat.GetItemCount`,
+  `Compat.IsItemEquipped`) reads differently now (`Compat.ItemsChanged`,
+  `Own.bagsChanged`), or once a guide has asked for a `when upgrade` verdict
+  (`Own.upgradeAsked`, which reads the bags as a whole; the bags' own
+  `GEAR_UPDATED` waits for it too): an item no step reads, looted, sold or
+  moved, costs no evaluation (`perf-bag-eval.rs`). A `level` predicate with `frac`
   (`when level>=12.5`) compares the level plus the share of it done
   (XP / XPMax) with `n + frac`.
 - **Along the way.** A step with `along` (format 4; GUIDE_FORMAT, "Along
@@ -6035,7 +6044,12 @@ the portal's landing, #1564) until a ride, a flight or the Hearthstone takes
 the player off that ground; a place farther or beyond the nearest 16 keeps it too; a target
 within 400 yd of the player is not measured at all (its plan keeps the
 straight estimates, the arrow its own search: a batch is about a second of
-router work, and a guide sets such a waypoint at every turn-in); the
+router work, and a guide sets such a waypoint at every turn-in). A new target
+that cuts a measure short (Next clicked again and again, hand-ins one after
+another) is owed, as in a fight, until the targets have held still
+`Walk.measureQuiet` (0.5 s): only the last one is measured, and the plans keep
+their estimates meanwhile; a target that cuts nothing short is measured at
+once (the arrow's own walk, `Walk.Aim`, is never held). The
 player's measure holds within 50 yd of where it was taken. Farther, the
 player's walk counts as missing from the measure, so the next plan (at most
 once per replan) measures it again: alone (a batch of one from the target,
@@ -7907,7 +7921,7 @@ flight timer and the instance tracker are set under Quality of Life.
 - Coordinates: the world map's info bar shows the player and the cursor
   (`maps.coords`, `Maps/WorldMap.lua`). `maps.minimapCoords` adds a readout at
   the bottom of the minimap (`Maps/Coords.lua`, 5 Hz, repainted only when the
-  tenth changes). Both use `Maps.FormatCoords`.
+  tenth changes; standing still (`Compat.PlayerSpot`), not read again). Both use `Maps.FormatCoords`.
 - Minimap button (`maps.minimapButton`, on by default for every account;
   turning it off stores `false`, so it stays off; `undoMinimapButtonKept` in
   `Maps/Maps.lua` clears, once, the `false` the 0.3.6 test builds stored with
@@ -8053,6 +8067,48 @@ A left-click that finds no living target reports the NPC name through
 `UIErrorsFrame` (chat fallback), before navigation can reuse the button.
 The overlay sets `type1`, so a Shift-, Ctrl- or Alt-click runs no macro: it
 is only the ordinary row click, with no report and no mark-cycle advance.
+
+### Items on guide rows (`UI/RowItems.lua`)
+
+A goal row that names an item (#4991) wears the item's own icon in place of
+its verb's glyph (`GF.GoalIcon` asks `RowItems.Art`), in every guide: a Use
+row the item it uses, a collect row the item it collects (the collect
+standing for an item-started quest, `starterOf`, included), and the accept
+of a quest an item starts (`starter`) that item. The icon is desaturated and
+at 45% alpha while `Compat.GetItemCount` finds none in the bags, and an open
+Use row says "Not in your bags" first on its line under it
+(`RowItems.Missing`); a bag change that brings or takes a Use row's item
+repaints the card (`BAG_UPDATE_DELAYED`). `RowItems.Dress(row, goal, live)` puts a plain
+hit area (`row.ItemHit`, a child of the row) over `row.Icon`: hovering it
+shows the game's item tooltip (`W.ItemTip`) with "Not in your bags", "Click
+to use it." or the Shift-click line; a modified click is the bags' own
+(`W.ItemClick`: Shift links it); the right and middle buttons and any click
+with nothing to use are the row's own `OnClick`; a left click on a Use or
+accept icon whose item is missing does nothing. A Shift-click on the row's
+text links the item instead of the quest when the row's subject is the item
+(`RowItems.NameClick`, before `ns.QuestRowClick`). The guide window's goal
+rows (compact mode included) and Atlas's Optional card rows dress
+themselves; the name targets' row overlay lists the hit area among the
+row's controls, so it wins hit testing.
+
+Using the item is a click on a secure item button (`type1` `item`, `item1`
+`item:<id>`, so only an unmodified left click acts; `PolestarRowItem<n>`,
+pooled) made, changed and placed only out of combat, in UIParent's own
+coordinates, never anchored to the guide's frames, as the name targets' are.
+Out of combat a button covers an icon only while the pointer is on it: the
+hit area's `OnEnter` places one, the button's own `OnLeave` lets it go, so nothing runs
+while the window merely shows. `PLAYER_REGEN_DISABLED` (before the lockdown)
+covers every usable icon in sight of the live window, unless `ui.combat` is
+`hide`; those stay through the fight. The guide repaints and moves freely
+meanwhile, so a watch (every 0.1 s, only in a fight with a button up)
+compares each button's icon with what it was placed for: one whose row now
+names another goal, or whose icon moved or hid, is covered by a plain frame
+that hands its clicks and hover to the row under the pointer, so a stale
+button never uses the old item. `PLAYER_REGEN_ENABLED` lets every button go.
+A row that appears in a fight gets its button after it. The gamepad's focus
+mode redirects A on such a row to `PolestarRowItemPad`, a button of its own
+that is never shown (`RowItems.PadButton`; not with the game's gamepad
+interface).
 
 ### Target list
 
@@ -9508,7 +9564,14 @@ guide in the tab of the dungeon's pick-up guide when that one is finished or
 at its last step (its job ends at the entrance; with six tabs open that tab
 is closed first to make room), else in a new tab. A
 finished pick-up guide's "Guide complete" panel (UI/GuideFrame.lua) offers
-"Hand in the quests" while the dungeon has quests in the log.
+"Hand in the quests" while the dungeon has quests in the log. Its way in (the
+entrance `goto`, `run` = the dungeon's key) is done inside the dungeon however
+the player got in, and while `Dungeons.Run.BackIn(key)` holds (out of the
+dungeon before the run is over: its last encounter boss alive, a quest of its
+page with objectives open, out less than `Run.RESUME`, the instance not reset,
+no other guide opened since) it is live again whatever arrival or latch stood,
+"Back into Shadowfang Keep" with the arrow to the entrance (#4869); the player's
+own tick still counts.
 Several dungeons' hand-in trip (`Dungeons.HandinsGuide(id)`, planner kind
 `handins`, `Dungeons.HandInAll(keys)`, in the place of their pick-up guide's
 tab when that one is open) is built by the same code (`handinSteps(keys)`;
@@ -10357,7 +10420,8 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   with a Dungeons page, `Dungeons.Run` notes the bosses that die (ENCOUNTER_END won, by
   `encounter`; UNIT_DIED for a boss without one, listened to only then, never the combat
   log, which Forever closes to addons), keeps them per character for the run (`CharState().dungeonRun`, a new run of
-  Maps' instance tracker starts over) and raises loot reminders for a dead boss's
+  Maps' instance tracker starts over; without its record, one entered more than `Run.RESUME` after the last was
+  left; `left` and `gone` there answer `Run.BackIn`, the pick-up guide's way back in) and raises loot reminders for a dead boss's
   `item` ties to quests still short of the item (`starts` ties: a quest neither done
   nor held), gone at the item's count, after `Run.LOOT_SECONDS` (180) or at the next
   ENCOUNTER_START; `Run.Model()` is the `tracker` model (nil while no quest here is
