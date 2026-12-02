@@ -196,7 +196,7 @@ return {
 	-- Step 42: Get 71 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
 	["Get 71 Runecloths"] = "",
-	["For the crafts to 300."] = "",
+	["For the crafts to 300."] = "用于把炼金术练到 300 点。",
 
 	-- Step 43: Learn Runecloth Bandage
 	-- {spell:18629} Runecloth Bandage
