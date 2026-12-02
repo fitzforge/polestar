@@ -9913,6 +9913,7 @@ local function checkShape(g)
 		if type(s.guideEnds) == "table" then s.guideEnds[g.id] = nil end
 		-- Its finish in the guide list is the old guide's too (checkShape, 0.3.5 reused ids).
 		if type(s.guideDone) == "table" then s.guideDone[g.id] = nil end
+		if type(s.guideMarked) == "table" then s.guideMarked[g.id] = nil end
 	end
 	s.shapes[g.id] = h
 	s.shapeVersions[g.id] = Own.packVersion(g)
@@ -12692,7 +12693,8 @@ local function evaluateLoaded(active)
 			-- A guide the catch-up passed whole is no finish until every quest the character can take in it
 			-- is turned in: not for its quests left out.
 			if not (Own.passedWhole[id] and Own.allQuestsDone(guide) == false) then
-				ns.CharState().guideDone[id] = true
+				local cs = ns.CharState()
+				cs.guideDone[id], cs.guideMarked[id] = true, nil
 			end
 			if active then
 				ns.Fire("GUIDE_COMPLETED", id)
@@ -13214,7 +13216,9 @@ function Engine.GuideTally(id)
 	for s, v in pairs(skippedFor(id) or NONE) do
 		if type(s) == "number" and v == true then skipped = skipped + 1 end
 	end
-	local out = { quests = quests, questsDone = qdone, skipped = skipped }
+	-- Marked finished by hand (SetGuideFinished), its end not reached: the details say so.
+	local out = { quests = quests, questsDone = qdone, skipped = skipped,
+		marked = ns.CharState().guideMarked[id] == true and not completedFired[id] }
 	if tabIndexOf(id) then
 		local _, done, total = Engine.GetGuideState(id)
 		out.steps, out.stepsDone = total, done
@@ -13232,9 +13236,9 @@ function Engine.SetGuideFinished(id, finished)
 	if not (id and Guides.Get(id)) or tabIndexOf(id) then return false end
 	local s = ns.CharState()
 	if finished then
-		s.guideDone[id] = true
+		s.guideDone[id], s.guideMarked[id] = true, true
 	else
-		s.guideDone[id] = nil
+		s.guideDone[id], s.guideMarked[id] = nil, nil
 		if type(s.guideEnds) == "table" then s.guideEnds[id] = nil end
 		completedFired[id] = nil
 	end
@@ -20960,7 +20964,7 @@ function Engine.ResetProgress()
 		end
 	end
 	state.guideEnds[id] = nil
-	state.guideDone[id] = nil
+	state.guideDone[id], state.guideMarked[id] = nil, nil
 	Own.endOpen[id], Own.lastOpen[id], Own.leftTold[id] = nil, nil, nil
 	pin, pinDone, aim, passedUpTo, placing = nil, nil, nil, 0, GetTime() + PLACE_SECONDS
 	for _, p in pairs(Own.sectionPlans) do

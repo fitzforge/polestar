@@ -37,6 +37,8 @@ local out = { before = E.GetGuideState("test/b"), menuNew = menu("test/b") }
 items[1].onClick()
 out.marked = E.GetGuideState("test/b")
 out.saved = Polestar.CharState().guideDone["test/b"] == true
+P.Select("test/b"); P.Render()
+out.markedPane = { P.detail.label, P.detail.tally or false }
 out.menuDone = menu("test/b")
 items[1].onClick()
 out.unmarked = E.GetGuideState("test/b")
@@ -56,6 +58,7 @@ test('a guide in no tab is marked finished and back from its right-click', () =>
 	assert.deepEqual(out.menuNew, ['Mark as finished', false]);
 	assert.equal(out.marked, 'done');
 	assert.equal(out.saved, true, 'kept in the save, as the end of a guide keeps it');
+	assert.deepEqual(out.markedPane, ['Marked as finished', '0 of 1 quests done'], 'marked by hand: said so, beside a tally that is not done');
 	assert.deepEqual(out.menuDone, ['Mark as not finished', false]);
 	assert.equal(out.unmarked, 'new');
 	assert.deepEqual(out.pane, ['0 of 1 quests done', 'Mark as finished'], 'the tally and the button over Load guide');
