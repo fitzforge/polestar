@@ -384,11 +384,15 @@ function W.Tooltip(owner, anchor, title, lines)
 	GameTooltip:SetOwner(owner, anchor or "ANCHOR_RIGHT")
 	GameTooltip:SetText(title or "", 1, 1, 1, 1, true)
 	W.TooltipLines(GameTooltip, lines)
+	Theme.TipDots(GameTooltip)
 	GameTooltip:Show()
 end
 
+-- Hide the game's tooltip (only `owner`'s, when given), and Polestar's own tip with it: a hover target's
+-- OnLeave hides whichever of the two it showed.
 function W.HideTooltip(owner)
 	if GameTooltip and (not owner or GameTooltip:GetOwner() == owner) then GameTooltip:Hide() end
+	if W.TipHide then W.TipHide(owner) end
 end
 
 ---------------------------------------------------------------------------
@@ -398,7 +402,9 @@ end
 -- lines in Small at 80% (a line given as { text, r, g, b } keeps its
 -- colour), 3 apart. Centred 4 over the
 -- anchor (the row's label), under it where the screen ends; no delay, a
--- 0.2s fade in and out. Its owner's scale is its own (the Menu scale).
+-- 0.2s fade in; gone at once when the cursor leaves its owner, or when the
+-- owner hides under it (a repaint that reuses the row). Its owner's scale is
+-- its own (the Menu scale).
 ---------------------------------------------------------------------------
 
 local TIP_PAD, TIP_MAX, TIP_GAP, TIP_LINE, TIP_FADE = 8, 250, 4, 3, 0.2
@@ -411,6 +417,11 @@ local function tipFrame()
 	tip:SetClampedToScreen(true)
 	tip:EnableMouse(false)
 	tip:Hide()
+	-- The owner hidden under the cursor (a repaint, the window closing) sends no OnLeave: the tip goes with it.
+	tip:SetScript("OnUpdate", function(self)
+		local o = self.psOwner
+		if not (o and o.IsVisible and o:IsVisible()) then W.TipHide() end
+	end)
 	tip.Ground = tip:CreateTexture(nil, "BACKGROUND")
 	tip.Ground:SetTexture(WHITE)
 	tip.Ground:SetAllPoints(tip)
@@ -502,14 +513,15 @@ function W.Tip(owner, title, lines, anchor)
 	return f
 end
 
--- Fade the tip out (only `owner`'s, when given).
+-- Hide the tip at once (only `owner`'s, when given), and the game's tooltip `owner` showed (an item tile's).
 function W.TipHide(owner)
+	if owner and GameTooltip and GameTooltip:IsShown() and GameTooltip:GetOwner() == owner then GameTooltip:Hide() end
 	if not (tip and tip:IsShown()) then return end
 	if owner and tip.psOwner ~= owner then return end
 	tip.psOwner = nil
-	Anim.To(tip, "alpha", tip:GetAlpha() or 1, 0, TIP_FADE, "out", function()
-		if not tip.psOwner then tip:Hide() end
-	end)
+	Anim.Stop(tip, "alpha")
+	tip:Hide()
+	tip:SetAlpha(0)
 end
 
 -- The tip on screen, for tests: { owner, title, lines = { text, ... } } | nil
@@ -527,9 +539,13 @@ local function hideTip(self) self.psHover = nil; W.HideTooltip(self); W.TipHide(
 W.SimpleTip, W.HideTip = simpleTip, hideTip
 
 -- The game's own item and spell tooltips on Polestar's buttons (reward
--- tiles, loot tiles, gear picks, rare drops), and their modified clicks.
+-- tiles, loot tiles, gear picks, rare drops, a profession guide's recipes),
+-- and their modified clicks.
 --   W.ItemTip(owner, item, extra?, place?)     -- extra(tooltip): lines after the game's
 --   W.SpellTip(owner, spellID, extra?, place?) -- place(tooltip): anchors it (default: right of owner)
+--   W.RecipeTip(owner, spellID, extra?, place?) -- a profession recipe with no item of its own (an
+--                                      enchant, a smelt, a transmute): the client's recipe tooltip
+--                                      (the enchant: link), the spell's where it has none
 --   W.ItemClick(item) -> handled       -- Shift links, Ctrl tries on, Alt guides
 --   W.SpellClick(spellID) -> handled   -- Shift links
 --   W.PrefetchItem(itemID), W.PrefetchSpell(spellID)
@@ -548,7 +564,7 @@ local function setGameTip(owner, kind, id, extra, place)
 	local C = ns.Compat
 	if kind == "item" then
 		if not link and C.RequestItem then C.RequestItem(id) end
-	elseif not tip.SetSpellByID then
+	elseif not (tip.SetSpellByID or (kind == "recipe" and tip.SetHyperlink)) then
 		return
 	elseif C.RequestSpell then
 		C.RequestSpell(id)
@@ -561,14 +577,46 @@ local function setGameTip(owner, kind, id, extra, place)
 		tip:ClearAllPoints()
 		place(tip)
 	end
-	if kind == "item" then tip:SetHyperlink(link or ("item:" .. id)) else tip:SetSpellByID(id) end
+	if kind == "item" then
+		tip:SetHyperlink(link or ("item:" .. id))
+	elseif kind == "recipe" then
+		-- The enchant: link is what a chat link of a recipe opens (reagents and all); a spell it does not know
+		-- (yet) leaves the tooltip empty: the spell's own.
+		if tip.SetHyperlink then tip:SetHyperlink("enchant:" .. id) end
+		if tip.SetSpellByID and not (tip.NumLines and (tip:NumLines() or 0) > 0) then tip:SetSpellByID(id) end
+	else
+		tip:SetSpellByID(id)
+	end
 	if extra then extra(tip) end
+	Theme.TipDots(tip)
 	tip:Show()
 	gameTip = { owner = owner, kind = kind, id = id, extra = extra, place = anchor or place }
 end
 
 function W.ItemTip(owner, itemID, extra, place) setGameTip(owner, "item", itemID, extra, place) end
 function W.SpellTip(owner, spellID, extra, place) setGameTip(owner, "spell", spellID, extra, place) end
+function W.RecipeTip(owner, spellID, extra, place) setGameTip(owner, "recipe", spellID, extra, place) end
+
+-- The game's own tooltip of a quest in the log (its link: title, the
+-- objectives as the client words them), then extra(tooltip)'s lines.
+--   W.QuestTip(owner, questID, extra?, place?)
+function W.QuestTip(owner, questID, extra, place)
+	local tip = GameTooltip
+	if not (tip and owner and type(questID) == "number") then return end
+	local C = ns.Compat
+	local link = GetQuestLink and GetQuestLink(questID)
+	if type(link) ~= "string" or link == "" or C.IsSecret(link) then link = "quest:" .. questID end
+	local anchor = type(place) == "string" and place or nil
+	tip:SetOwner(owner, anchor or (place and "ANCHOR_NONE") or "ANCHOR_RIGHT")
+	if place and not anchor then
+		tip:ClearAllPoints()
+		place(tip)
+	end
+	tip:SetHyperlink(link)
+	if extra then extra(tip) end
+	Theme.TipDots(tip)
+	tip:Show()
+end
 
 local function owns(owner)
 	local tip = GameTooltip
@@ -579,10 +627,10 @@ end
 
 local function arrived(kind, id)
 	local g = gameTip
-	if not (g and g.kind == kind and (id == nil or id == g.id)) then return end
+	if not (g and (g.kind == kind or (kind == "spell" and g.kind == "recipe")) and (id == nil or id == g.id)) then return end
 	if GameTooltip and GameTooltip.IsShown and not GameTooltip:IsShown() then gameTip = nil return end
 	if not owns(g.owner) then gameTip = nil return end
-	setGameTip(g.owner, kind, g.id, g.extra, g.place)
+	setGameTip(g.owner, g.kind, g.id, g.extra, g.place)
 end
 
 if ns.RegisterEvent then
@@ -829,7 +877,12 @@ function W.Button(parent, text, onClick, opts)
 	b:SetScript("OnMouseUp", function(self) self.Label:SetPoint("CENTER", self, "CENTER", self.psLabelX or 0, 0) end)
 	b:SetScript("OnEnter", simpleTip)
 	b:SetScript("OnLeave", hideTip)
-	if onClick then b:SetScript("OnClick", onClick) end
+	-- Through ns.SafeCall, so the perf probe times a click by the button's label: the game's addon profiler leaves
+	-- clicks out, so a slow one is a hitch no figure names.
+	if onClick then
+		b.psClick = true
+		b:SetScript("OnClick", function(self, ...) ns.SafeCall(onClick, self, ...) end)
+	end
 	W.SetButtonText(b, text)
 	return b
 end
@@ -2466,6 +2519,7 @@ function layoutMenu()
 	-- opts.short: a menu of actions, every row shown, never a filtered list.
 	local long = not opts.short and total > MENU_MAX
 	local sc = long and menuLong() or rawget(menu, "Scroll")
+	local room = long and W.ScrollBarRoom(sc) or 0
 	-- Rows hang from the menu, or from the scroll area's child in a long list.
 	local holder = long and sc.Child or menu
 	local needle = long and (menu.Filter:GetText() or ""):lower() or ""
@@ -2562,13 +2616,13 @@ function layoutMenu()
 			row.Check:ClearAllPoints()
 			row.Check:SetPoint("RIGHT", row, "RIGHT", item.preview and -32 or -10, 0)
 			local shownText = (item.font and face) or row.Text
-			width = max(width, shownText:GetStringWidth() + textX + 36 + extra + (anyPreview and 26 or 0) + (long and 10 or 0))
+			width = max(width, shownText:GetStringWidth() + textX + 36 + extra + (anyPreview and 26 or 0) + room)
 			if holds(item, needle) then
 				row:ClearAllPoints()
 				row:SetHeight(rowH)
 				-- In a long list, clear of its scroll bar.
 				row:SetPoint("TOPLEFT", holder, "TOPLEFT", 1, y)
-				row:SetPoint("TOPRIGHT", holder, "TOPRIGHT", long and -10 or -1, y)
+				row:SetPoint("TOPRIGHT", holder, "TOPRIGHT", -1 - room, y)
 				row:Show()
 				shownRows = shownRows + 1
 				if item.checked then menu.psCheckedY = -y end
@@ -2577,7 +2631,7 @@ function layoutMenu()
 		end
 	end
 	width = floor(width + 0.5)
-	if barY then Bar.place(bar, holder, barY, width - (long and 10 or 0)) end
+	if barY then Bar.place(bar, holder, barY, width - room) end
 	if long then
 		local f = menu.Filter
 		f:ClearAllPoints()
@@ -5116,7 +5170,9 @@ end
 
 -- Section rail buttons: the icon over its 11px label; the active one gets
 -- the selection wash, a 2px accent bar at the window's edge and the accent
--- icon.
+-- icon. A row is RAIL_ROW tall while every section fits; shorter, the icon
+-- and label stay centred in it, and under a floor the icon stands alone (its
+-- tooltip names it; W.ShellRail).
 local RAIL_ROW = 56
 
 local function railButton(f, i)
@@ -5183,12 +5239,15 @@ end
 
 -- items: { { key, label, icon, tip }, ... } stacked from the content line
 -- down; bottom: the same, stacked up from the rail's foot (Options). The
--- active key is marked. -> the number of top items that fit.
+-- active key is marked. Every item is shown: when the window is too short
+-- for every row at RAIL_ROW, the rows share the room between the content
+-- line and the foot. -> the number of top items (all of them).
 function W.ShellRail(f, items, bottom, active, onSelect)
 	if not rawget(f, "Rail") then return 0 end
+	-- The row under which the label goes, the icon, the gap under it, the label's line.
+	local LABEL_MIN, ICON, GAP, LABEL = 40, 18, 6, 12
 	fitRail(f, items, bottom)
-	local n = 0
-	local function place(item, i, y, fromBottom)
+	local function place(item, i, y, fromBottom, h)
 		local b = railButton(f, i)
 		b.psKey, b.psOnClick = item.key, item.onClick or onSelect
 		b.psTip = item.tip or item.label
@@ -5199,6 +5258,11 @@ function W.ShellRail(f, items, bottom, active, onSelect)
 		b.Bar:SetShown(on)
 		W.Color(b.Icon, on and "accent" or "textDim")
 		W.Color(b.Label, on and "text" or "textDim")
+		b:SetHeight(h)
+		local labelled = h >= LABEL_MIN
+		b.Label:SetShown(labelled)
+		local block = labelled and (ICON + GAP + LABEL) or ICON
+		b.Icon:SetPoint("TOP", b, "TOP", 0, -floor((h - block) / 2))
 		b:ClearAllPoints()
 		if fromBottom then
 			b:SetPoint("BOTTOMLEFT", f.Rail, "BOTTOMLEFT", 0, y)
@@ -5211,21 +5275,20 @@ function W.ShellRail(f, items, bottom, active, onSelect)
 	local y = 12
 	for k = 1, #(bottom or {}) do
 		i = i + 1
-		place(bottom[k], i, y, true)
+		place(bottom[k], i, y, true, RAIL_ROW)
 		y = y + RAIL_ROW
 	end
 	local limit = f:GetHeight() - 2 - y -- the top of the bottom group
 	y = f.psNavTop -- the first section level with the sidebar's first row
+	local row = #items > 0 and min(RAIL_ROW, floor((limit - y) / #items)) or RAIL_ROW
 	for k = 1, #items do
-		if y + RAIL_ROW > limit then break end
 		i = i + 1
-		n = n + 1
-		place(items[k], i, y)
-		y = y + RAIL_ROW
+		place(items[k], i, y, false, row)
+		y = y + row
 	end
 	for k = i + 1, #f.railButtons do f.railButtons[k]:Hide() end
 	f.psRailFloor = limit
-	return n
+	return #items
 end
 
 -- Page title and subtitle. The title keeps its place with or without a

@@ -103,8 +103,9 @@ class Heap {
 }
 
 class AreaGraph {
-	// box: { c, wxMin, wxMax, wyMin, wyMax } in world yards; grid: a `nav build` grid folder.
-	constructor({ c, wxMin, wxMax, wyMin, wyMax }, { grid }) {
+	// box: { c, wxMin, wxMax, wyMin, wyMax } in world yards; grid: a `nav build` grid folder; tiles: a Map-like cache
+	// (has, get, set) of decoded tiles shared between graphs (nav eval --walls builds one per drawn piece), else own.
+	constructor({ c, wxMin, wxMax, wyMin, wyMax }, { grid, tiles = new Map() }) {
 		this.c = c;
 		const [gi0, gj0] = colOf(wxMax, wyMax);
 		const [gi1, gj1] = colOf(wxMin, wyMin);
@@ -113,14 +114,16 @@ class AreaGraph {
 		const W = (this.W = gi1 - gi0 + 1);
 		const H = (this.H = gj1 - gj0 + 1);
 		const NC = W * H;
-		const tiles = new Map();
+		const used = new Map(); // this graph's tiles
 		const tileAt = (col, row) => {
-			const key = col * 64 + row;
+			const key = (c * 64 + col) * 64 + row;
+			if (used.has(key)) return used.get(key);
 			if (!tiles.has(key)) {
 				const p = path.join(grid, 'tiles', String(c), `${col}_${row}.nav.gz`);
 				tiles.set(key, fs.existsSync(p) ? F.decodeTile(fs.readFileSync(p)) : null);
 			}
-			return tiles.get(key);
+			used.set(key, tiles.get(key));
+			return used.get(key);
 		};
 		const colFirst = new Uint32Array(NC + 1);
 		const colTile = new Array(NC);
@@ -180,7 +183,7 @@ class AreaGraph {
 			}
 		}
 		// falls: per tile, its fallFrom entries
-		for (const t of tiles.values()) {
+		for (const t of used.values()) {
 			if (!t || !t.fallFrom) continue;
 			const tc = t.col * TILE_CELLS;
 			const tr = t.row * TILE_CELLS;
