@@ -9,7 +9,6 @@ return {
 	-- Guide
 	["Darkmantle Armor (Dungeon Set 2)"] = "暗幕甲（地下城套装2）",
 	["The level 60 upgrade of your Shadowcraft Armor: a long chain, most of it dungeon runs for a group."] = "暗影护甲的60级升级：一条长任务链，大部分需要小队刷地下城。",
-	["Darkmantle Armor: your class's Dungeon Set 2, eight pieces, each traded for its Shadowcraft Armor piece"] = "暗幕甲：你职业的地下城套装2，共八件，每件用对应的迅影甲部件兑换",
 
 	-- Step 1: Deliana
 	-- {zone:1446} Tanaris · {area:254} Blackrock Mountain · {area:976} Gadgetzan · {zone:1428} Burning Steppes · {zone:1451} Silithus · {zone:1452} Winterspring · {zone:1423} Eastern Plaguelands · {area:2279} Stratholme · {area:2577} Dire Maul · {area:1584} Blackrock Depths · {area:2057} Scholomance · {npc:16042} Lord Valthalak · {npc:230319} Deliana · {object:171709} High Seat
@@ -257,6 +256,7 @@ return {
 	["{quest:84207} takes your {item:16707}: {npc:1853} in {area:2057} (about 11%), and your {item:16721}: {npc:10363} in Upper Blackrock Spire (about 10%)."] = "{quest:84207} 需要你的 {item:16707}：{area:2057} 的 {npc:1853} 掉落（约 11%），以及你的 {item:16721}：黑石塔上层的 {npc:10363} 掉落（约 10%）。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Darkmantle Armor: your class's Dungeon Set 2, eight pieces, each traded for its Shadowcraft Armor piece"] = "暗幕甲：你职业的地下城套装2，共八件，每件用对应的迅影甲部件兑换",
 	-- ["Polestar's quest data doesn't know Forever's {quest:84200} for the {npc:235044} yet, so this guide can't track it: {npc:230317} should offer it now. Take it from him and give him your {item:16707} and {item:16721}."] = "北极星的任务数据还不认识无限服中 {npc:235044} 的 {quest:84200}，所以本指南无法追踪：{npc:230317} 现在应该会提供该任务。从他那里接受，并把你的 {item:16707} 和 {item:16721} 交给他。",
 	-- ["The Tortured Druids and Sentinels haunt {area:2738} in {zone:1451} (level 55-57, not elite; silithid can join when they die). Place the {item:21946} among the ghosts, pull them into its glow and kill them there, standing in it yourself: ectoplasm only drops from a ghost that dies inside the glow. It lasts a few minutes, then place it again."] = "被折磨的德鲁伊和哨兵徘徊在 {zone:1451} 的 {area:2738}（55-57级，非精英；它们死亡时可能会有异种虫加入）。把 {item:21946} 放在鬼魂之间，把它们拉进光晕里击杀，你自己也站在光晕中：只有死在光晕内的鬼魂才会掉落灵质。它持续几分钟，之后再放置一次。",
 	-- ["The ghosts and banshees of the {zone:1423} (Unseen Servants, Eyeless Watchers, Death Singers, Hate Shriekers; level 55-59, not elite) drop it; {area:2272} in the north-east is a good spot. The shriekers fear: fight close to the distiller. Place the {item:21946} among the ghosts, pull them into its glow and kill them there, standing in it yourself: ectoplasm only drops from a ghost that dies inside the glow. It lasts a few minutes, then place it again."] = "{zone:1423} 的鬼魂和女妖（无影仆从、无眼观察者、死亡歌手、憎恨吟唱者；55-59级，非精英）会掉落它；东北部的 {area:2272} 是个好地点。憎恨吟唱者会恐惧：靠近蒸馏器作战。把 {item:21946} 放在鬼魂之间，把它们拉进光晕里击杀，你自己也站在光晕中：只有死在光晕内的鬼魂才会掉落灵质。它持续几分钟，之后再放置一次。",

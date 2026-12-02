@@ -6,8 +6,7 @@ folder Warlock
 levels 35-40
 zone The Barrens
 keywords The Orb of Orahil, Knowledge of the Orb of Orahil, Fragments of the Orb of Orahil, Cleansing of the Orb of Orahil, Returning the Cleansed Orb, Menara Voidrender, Infernal Orb, Tabetha, Demon of the Orb, Shard of a Felhound, Acolyte Wytula, Felhas Ruby, Imprisoned Felhound Spirit, Mana Eater, Shard of an Infernal, Acolyte Magaz, Infus Emerald, Imprisoned Infernal Spirit, Lesser Infernal, Burning Blade Summoner, Mannoroc Coven, The Orb of Dar'Orahil, The Orb of Noh'Orahil, Orb of Dar'Orahil, Orb of Noh'Orahil, Staff of Dar'Orahil, Staff of Noh'Orahil, Warlock, class weapon
-reward item 15108 15106
-reward item 15107 15105
+reward item 15108 15106 15107 15105
 why An off-hand orb or a staff for your late 30s, down the felhound's or the infernal's path, your pick.
 
 # The Orb of Orahil: Knowledge of the Orb of Orahil (4965 Briarthorn,

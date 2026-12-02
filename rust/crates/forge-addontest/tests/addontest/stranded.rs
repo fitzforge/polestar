@@ -644,3 +644,38 @@ fn a_held_quest_the_route_does_not_work_shows_its_work_while_here_from_the_quest
 	assert_eq!(out["loaded"], json!([[-4, "Kill Prowler, 1 more", "Not handed in on the route ahead"]]), "{out}");
 	assert_eq!(out["done"], json!({}), "{out}");
 }
+
+// #4408: a held quest's kill objective that is done by using an item on the NPC (Are We There, Yeti?: Legacki is
+// scared with Umi's Mechanical Yeti, the kill credit comes from the yeti) read "Kill Legacki" while here. The
+// Codex marks such an objective with `useItem`; the line built from the quest database says to use the item, at
+// the NPC's places, as Lookup's step does. A plain kill (no `useItem`, or no Codex record) stays a kill.
+#[test]
+fn a_held_quest_s_kill_done_with_an_item_reads_as_its_use_while_here_4408() {
+	let out = run(r#"
+		local r = {}
+		local function rows()
+			local out = {}
+			for _, v in ipairs(E.GetWhileHereList()) do
+				if v.quest == 42 then out[#out + 1] = { v.t, v.hereText, v.item or false, v.npc or false } end
+			end
+			return out
+		end
+		local QDB = Polestar.QuestDB
+		QDB.IsLoaded = function() return true end
+		QDB.GetQuest = function(q) if q == 42 then return { title = "Not Done Yet", objectives = { { kind = "kill", id = 300 } } } end end
+		QDB.GetNpc = function(id)
+			if id == 300 then return { name = "Legacki", spawns = { { map = 1429, x = 43.0, y = 36.5 } } } end
+		end
+		local quest = X.Quest
+		X.Quest = function(id)
+			local rec = quest(id)
+			if id == 42 then rec.objectives = { { type = "kill", id = 300, count = 1, text = "Legacki", useItem = 12928 } } end
+			return rec
+		end
+		Polestar.Names.Item = function(id) if id == 12928 then return "Umi's Mechanical Yeti" end end
+		stub.fire("QUEST_LOG_UPDATE"); flush(); flush()
+		r.use = rows()
+		emit(r)
+	"#);
+	assert_eq!(out["use"], json!([["use", "Use Umi's Mechanical Yeti, 1 more", 12928, 300]]), "{out}");
+}

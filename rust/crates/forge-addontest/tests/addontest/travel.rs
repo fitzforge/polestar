@@ -940,6 +940,33 @@ fn back_where_the_trip_flew_from_the_route_flies_again_to_where_it_had_been_4651
 	assert_eq!(out["back"], flown, "back at West Hold: the flight to East Hold again");
 }
 
+// #5001 (Feels, Skyborne Druid 54, 0.4.4.2): at Freewind Post, bound for Nazeer Bloodpike at Brackenwall Village, the
+// route rode through the Barrens into Dustwallow Marsh though he knew Brackenwall's flight path ("Ride to The Barrens
+// 0:04 · Ride to The Barrens 0:18 · Ride to Dustwallow Marsh 1:36 ..."). A flight away from Brackenwall with that target
+// set leaves Brackenwall's flight master behind (#1890), and a flight master left behind was never flown to again for
+// that target, the one the target stands by included. Here: the Kobolds by East Hold, the player's own flight from East
+// Hold to West Hold, then the walk away from West Hold's flight master.
+#[test]
+fn the_flight_master_by_the_target_is_flown_to_again_after_a_flight_away_from_it_5001() {
+	let out = run(r#"
+		known(1, 2)
+		nav.place(0, -700)
+		target(0, -780, "Kobolds")
+		local r = { start = route() }
+		nav.place(0, -795)
+		nav.taxi = true
+		stub.advance(1.5)
+		nav.place(0, 790)
+		nav.taxi = false
+		stub.advance(1.5)
+		nav.place(0, 600)
+		N.travel.Replan()
+		r.away = route()
+		emit(r)"#);
+	assert_eq!(out["start"], json!(["walk|Kobolds"]), "{out}");
+	assert_eq!(out["away"], json!(["walk|Walk to the flight master", "fly|Fly to East Hold", "walk|Kobolds"]), "flown back to the Kobolds' own flight master, not walked: {out}");
+}
+
 // A flight map forgets a known flight path only where it proves it missing: a node one flight from one it lists, on its
 // continent, that it doesn't list (#3290: known nodes were only ever added). The other faction's stays.
 #[test]
