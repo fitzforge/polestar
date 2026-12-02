@@ -148,8 +148,6 @@ mod engine_held_quests;
 mod engine_keep;
 #[path = "engine-l10n.rs"]
 mod engine_l10n;
-#[path = "engine-late-pickup.rs"]
-mod engine_late_pickup;
 #[path = "engine-left-out.rs"]
 mod engine_left_out;
 #[path = "engine-level.rs"]

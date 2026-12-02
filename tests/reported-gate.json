@@ -1825,10 +1825,6 @@
 		] },
 		"4124": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-direct.rs", "test": "t_4124_without_news_for_fizzle_zameks_distraction_is_passed_with_keeping_pace" }
-		] },
-		"4928": { "tests": [
-			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-late-pickup.rs", "test": "the_hinterlands_altar_of_zul_taken_at_aerie_peak_leads_the_arrow_to_the_altar_4928" },
-			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-late-pickup.rs", "test": "a_quest_taken_at_its_hand_in_after_the_route_passed_its_work_leads_the_arrow_to_that_work_4928" }
 		] }
 	},
 	"seedDrift": {

@@ -2200,13 +2200,7 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   where nothing ahead works them (`Own.noteBehind`: the "Still to do" row and
   While you're here), and leaves a level-gated step's accepts waiting
   (`Own.waitsOf`); the guide's end stores the rest (`Own.endPending`, from
-  `Own.noteEnd` and the completion). A step already stored as passed by the
-  route (`Own.passedBy`) whose `when` holds later, its quest taken off the
-  route behind the live step (#4928: The Altar of Zul taken at the Aerie Peak
-  step that hands it in), has its work noted behind the same way
-  (`Own.noteLatePassed`, in `evaluateLoaded`), so the hand-in's arrow leads
-  to it (`Own.behindAim`); a step the player skipped is left alone. Nothing
-  is stored before
+  `Own.noteEnd` and the completion). Nothing is stored before
   `QUEST_LOG_UPDATE` (`logReady`; the log lags `PLAYER_LOGIN`):
   `Own.latchCaughtUp` stores the steps passed meanwhile once it can. A step
   stored as skipped can leave out work after it (the prerequisite it handed

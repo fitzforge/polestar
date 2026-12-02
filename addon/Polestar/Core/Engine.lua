@@ -7105,48 +7105,6 @@ function Own.noteBehind(s, live)
 	end
 end
 
--- A step behind the live one that the route passed (Own.passedBy: its `when`
--- failed as the route reached it, stored as skipped) whose `when` holds now
--- with its quest in the log: its work is noted behind the player
--- (Own.noteBehind), so the "Still to do" row offers it and the arrow leads to
--- it from the quest's hand-in that is not ready (Own.behindAim), never a jump
--- back. #4928 (mzry): The Altar of Zul, worked on the Hinterlands guide's
--- first step `when onquest 2989` for players who took it in the guide before,
--- taken late at the Aerie Peak step that hands it in: the hand-in showed 0/1
--- with the arrow on Gryphon Master Talonaxe. A character saved with the step
--- passed already gets it at login. Each step's quest once while it is in the
--- log (Own.lateSeen, for the session).
-Own.lateSeen = setmetatable({}, { __mode = "k" })
-function Own.noteLatePassed(live)
-	local wp = logReady and live and ns.CharState().whenPassed[guide.id]
-	if not wp then return end
-	local C, seen = Compat(), Own.lateSeen[guide]
-	if not seen then
-		seen = {}
-		Own.lateSeen[guide] = seen
-	end
-	for s in pairs(wp) do
-		local step = guide.steps[s]
-		if step and s < live and step.when and Own.passedBy(s) and Guides.Matches(step.only, player) and Own.whenFails(step) == nil then
-			local arrived
-			for _, goal in ipairs(step.goals) do
-				local q = goal.quest
-				if q and goal.t ~= "accept" and goal.t ~= "turnin" then
-					local key = s .. ":" .. q
-					if not C.IsOnQuest(q) then
-						seen[key] = nil
-					elseif not seen[key] then
-						seen[key] = true
-						arrived = true
-					end
-				end
-			end
-			-- Own.noteBehind notes all the step's work, so once per step.
-			if arrived then Own.noteBehind(s, live) end
-		end
-	end
-end
-
 -- The guide's end: the steps still waiting on their `when` (Own.whenPending)
 -- are stored, as skipped where it fails (Own.latchWhen `final`).
 function Own.endPending()
@@ -12585,8 +12543,6 @@ local function evaluateLoaded(active)
 		stored = passed > passedUpTo and latchPassed(passedUpTo + 1, passed)
 		passedUpTo = passed
 	end
-	-- A passed step whose quest came into the log since: its work still to do (#4928).
-	if not gate then Own.noteLatePassed(computed or #guide.steps + 1) end
 	if computed then
 		sawIncomplete = true
 		Own.startWaits(computed)
