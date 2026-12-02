@@ -34,13 +34,14 @@ local function targetOff() return not QoL.On("targetButton") end
 local function itemButtonOff() return not QoL.On("itemButton") end
 local function flightMarkOff() return not QoL.On("flightHighlight") end
 
--- The eight raid icons, by the client's names, then a new one each press.
+-- The eight raid icons, by the client's names, then a new one each press, then none.
 local function markChoices()
 	local list = {}
 	for i = 1, 8 do
 		list[i] = { value = tostring(i), label = "|TInterface\\TargetingFrame\\UI-RaidTargetingIcon_" .. i .. ":0|t " .. (_G["RAID_TARGET_" .. i] or i) }
 	end
 	list[9] = { value = "cycle", label = L["A new one each press"] }
+	list[10] = { value = "none", label = L["None"] }
 	return list
 end
 
