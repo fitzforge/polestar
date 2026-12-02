@@ -842,13 +842,15 @@ has none), "inside" in a dungeon, raid, battleground or arena (the
 guide window's instance kinds; `map`: the instance's map id). The watcher
 (Core/Pause.lua) looks one frame after `PLAYER_ENTERING_WORLD`,
 `ZONE_CHANGED_NEW_AREA`, `PLAYER_UNGHOST` and `PLAYER_ALIVE`. An armed pause
-that never went in resumes two hours after it was armed, wherever the player
-is: each arming, and an armed pause loaded at login or a `/reload`
-(`Polestar.OnInit`, as the load fires no `POLESTAR_PAUSED`), sets one
-`C_Timer.After` for the time it has left, which does nothing if that arming
-has since resumed or gone inside. Every look checks the age first too, so a
-login after more than two hours away resumes before a dungeon is taken for it.
-"Inside" never expires.
+that never went in resumes `pause.lasts` after it was armed (1, 2, 4 or 8
+hours, two by default, or `never`: then only the player ends it, #4786),
+wherever the player is: each arming, and an armed pause loaded at login or a
+`/reload` (`Polestar.OnInit`, as the load fires no `POLESTAR_PAUSED`), sets
+one `C_Timer.After` for the time it has left, which does nothing if that
+arming has since resumed or gone inside, or the length has changed since (a
+new length counts from the arming: past it, the pause resumes at once; else
+a new timer is set). Every look checks the age first too, so a login after
+longer away resumes before a dungeon is taken for it. "Inside" never expires.
 In an instance it is "inside" there (another instance moves it on); outside
 after being in, it resumes once the player is alive (a Spirit Healer's
 resurrection too), and stays paused while dead or a ghost, so a wipe and the
