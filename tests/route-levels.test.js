@@ -9,7 +9,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { guideHeaders } = require('./helpers/guide-levels');
-const { check, matches } = require('../tools/lib/route-levels');
+const { check, matches, recordedLevels, toLua } = require('../tools/lib/route-levels');
 
 const snapshot = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'route-levels.json'), 'utf8'));
 const headers = guideHeaders(path.join(__dirname, '..', 'guides'));
@@ -69,4 +69,68 @@ test('the first level reads the arrival floor or rounded, the last the exit, nev
 	assert.ok(ok([29.96, 30.4], 30, 30), '29.96 is read as 30');
 	assert.ok(!ok([29.96, 30.4], 29, 30), 'not 29');
 	assert.ok(ok([45.55, 45.9], 45, 46) && ok([45.55, 45.9], 46, 46), 'a guide inside one level');
+});
+
+test('the addon\'s copy (Core/RouteLevels.lua) is the snapshot\'s', () => {
+	const lua = fs.readFileSync(path.join(__dirname, '..', 'addon', 'Polestar', 'Core', 'RouteLevels.lua'), 'utf8');
+	assert.equal(lua, toLua(snapshot), 'run node tools/route-levels.js');
+});
+
+test('every recorded row is a route guide of its faction, from 3 people or more, finishing at or after it starts', () => {
+	for (const [f, rows] of Object.entries(snapshot.recorded || {})) {
+		for (const [id, [start, finish, people]] of Object.entries(rows)) {
+			assert.ok(snapshot.routes[f]?.[id], `${f} ${id}: recorded but not in the route`);
+			assert.ok(Number.isInteger(people) && people >= 3, `${f} ${id}: ${people} people`);
+			assert.ok(start >= 1 && finish >= start && finish <= 60, `${f} ${id}: ${start} -> ${finish}`);
+		}
+	}
+});
+
+test('the addon\'s copy: recorded levels with their people, the model\'s beside them, a kept header\'s model left out', () => {
+	const snap = {
+		keep: [{ faction: 'Horde', guide: 'g/kept', levels: [29, 31] }],
+		routes: { Alliance: { 'g/b': [45.18, 45.46], 'g/a': [46.28, 47.52] }, Horde: { 'g/kept': [29.16, 30.11], 'g/c': [1, 2] } },
+		recorded: { Alliance: { 'g/a': [46.73, 48.03, 12] }, Horde: { 'g/kept': [30.32, 33.08, 29] } },
+	};
+	const body = toLua(snap).split('\n').filter((l) => l.startsWith('\t'));
+	assert.deepEqual(body, [
+		'\tAlliance = {',
+		'\t\t["g/a"] = { 46.28, 47.52, rec = { 46.73, 48.03, 12 } },',
+		'\t\t["g/b"] = { 45.18, 45.46 },',
+		'\t},',
+		'\tHorde = {',
+		'\t\t["g/c"] = { 1, 2 },',
+		'\t\t["g/kept"] = { rec = { 30.32, 33.08, 29 } },',
+		'\t},',
+	]);
+});
+
+test('recorded levels: established people only, one vote per person, sessions since the window, 3 people or more', () => {
+	const { tmpdir } = require('./helpers/tmp');
+	const dir = tmpdir('polestar-route-rec-');
+	// A session of `c` (install, character) on Polestar `v`: step 1 of g/x at `from`, its completion at `to` (level and
+	// a share of the XP bar).
+	let t = 0;
+	const session = (c, install, char, v, from, to, faction = 'Alliance') => {
+		t++;
+		const step = (reason, step, [lvl, share]) => ({ e: 'step', guide: 'g/x', step, reason, how: 'auto', lvl, xp: share * 1000, xpMax: 1000 });
+		fs.writeFileSync(path.join(dir, `2026110${t}T000000Z-${c}-${install}-${char}.json`), JSON.stringify({
+			contributor: c, charId: char, started: t, versions: { polestar: v }, char: { faction },
+			events: [step('guide', 1, from), step('step', 2, [from[0], from[1] + 0.1]), step('complete', 9, to)],
+		}));
+	};
+	session('aaaa', 'i1', 'c1', '0.4.1', [40, 0.2], [42, 0.0]);
+	session('aaab', 'i1', 'c2', '0.4.2', [40, 0.6], [42, 0.4]); // the same install: one person with aaaa (40.4 -> 42.2)
+	session('bbbb', 'i2', 'c3', '0.4.0', [41, 0.0], [43, 0.0]);
+	session('cccc', 'i3', 'c4', '0.4.4.2', [39, 0.5], [41, 0.5]);
+	session('dddd', 'i4', 'c5', '0.3.9', [30, 0.0], [31, 0.0]); // before the window
+	session('eeee', 'i5', 'c6', '0.4.1', [10, 0.0], [11, 0.0]); // suspect
+	session('ffff', 'i6', 'c7', '0.4.1', [20, 0.0], [21, 0.0]); // not established
+	session('gggg', 'i7', 'c8', '0.4.1', [44, 0.0], [45, 0.0], 'Horde'); // the other side
+	fs.writeFileSync(path.join(dir, 'config.json'), '{"exclude":[]}');
+	const verdicts = path.join(dir, 'verdict.json.txt');
+	const ok = { status: 'ok', established: true };
+	fs.writeFileSync(verdicts, JSON.stringify({ contributors: { aaaa: ok, aaab: ok, bbbb: ok, cccc: ok, dddd: ok, eeee: { status: 'suspect', established: true }, ffff: { status: 'ok', established: false }, gggg: ok } }));
+	const routes = { Alliance: { 'g/x': [40, 42], 'g/y': [42, 44] }, Horde: { 'g/x': [44, 45] } };
+	assert.deepEqual(recordedLevels(dir, verdicts, routes, '0.4.0'), { Alliance: { 'g/x': [40.4, 42.2, 3] }, Horde: {} });
 });

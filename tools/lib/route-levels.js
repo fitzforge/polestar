@@ -8,6 +8,7 @@
 // the exit as a player would: floor or rounded (57.7 may read 57 or 58, 37.5 may read 37 or 38), hi never below lo.
 
 const fs = require('node:fs');
+const path = require('node:path');
 
 const FACTIONS = ['Alliance', 'Horde'];
 const EPS = 1e-9;
@@ -90,4 +91,136 @@ function check(headers, snapshot) {
 	return bad;
 }
 
-module.exports = { FACTIONS, summarize, allowed, matches, check };
+// Version strings ("0.4.4.2") compared part by part.
+function versionAtLeast(v, min) {
+	const a = String(v || '0').split('.').map(Number);
+	const b = String(min).split('.').map(Number);
+	for (let i = 0; i < Math.max(a.length, b.length); i++) {
+		const d = (a[i] || 0) - (b[i] || 0);
+		if (d) return d > 0;
+	}
+	return true;
+}
+
+const MIN_PEOPLE = 3;
+const round2 = (x) => Math.round(x * 100) / 100;
+
+// Where players' recordings start and finish each guide of `routes` ({ faction: { guide: ... } }), from the
+// recordings archive `dir` (its session files <time>-<contributor>-<install>-<character>.json, raw/contributors.json's
+// cohorts, config.json's `exclude`) and the recordings audit's verdicts (verdict.json: contributors' `status`,
+// `established` and `person`). Only established people count; an `exclude` or `suspect` contributor never does. A
+// person is every contributor sharing an install, a character, a cohort or the verdicts' person (as rec.py and the
+// audit count them). Per character, from sessions of Polestar `since` on: its level, with the XP bar's share, at the
+// guide's step 1 and when the guide completes; characters with both. Each person's median, then the median over
+// people. -> { faction: { guide: [start, finish, people] } }, guides with MIN_PEOPLE or more. Nothing else of the
+// recordings leaves this function.
+function recordedLevels(dir, verdicts, routes, since) {
+	const readJson = (f, empty) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : empty);
+	const exclude = new Set(readJson(path.join(dir, 'config.json'), {}).exclude || []);
+	const contributors = readJson(path.join(dir, 'raw', 'contributors.json'), {});
+	const verdict = readJson(verdicts, {}).contributors || {};
+	const parent = new Map();
+	const find = (a) => {
+		while (parent.has(a) && parent.get(a) !== a) {
+			parent.set(a, parent.get(parent.get(a)) ?? parent.get(a));
+			a = parent.get(a);
+		}
+		return a;
+	};
+	const union = (a, b) => {
+		const [ra, rb] = [find(a), find(b)];
+		if (ra !== rb) parent.set(ra < rb ? rb : ra, ra < rb ? ra : rb);
+	};
+	const counts = (c) => !exclude.has(c) && verdict[c]?.established === true && !['exclude', 'suspect'].includes(verdict[c]?.status);
+	const sessions = [];
+	for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'config.json').sort()) {
+		const parts = file.slice(0, -5).split('-');
+		if (parts.length !== 4) continue;
+		const [, c, install, char] = parts;
+		union(c, `i:${install}`);
+		union(c, `h:${char}`);
+		if (!counts(c)) continue;
+		let s;
+		try {
+			s = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
+		} catch {
+			continue;
+		}
+		if (!s || !Array.isArray(s.events) || !versionAtLeast(s.versions?.polestar, since)) continue;
+		const steps = s.events.filter((e) => e && e.e === 'step' && e.guide && e.lvl > 0);
+		if (steps.length) sessions.push({ started: s.started || 0, c, char: s.charId || file, faction: s.char?.faction, steps });
+	}
+	for (const [c, m] of Object.entries(contributors)) if (m.cohort) union(c, `k:${m.cohort}`);
+	for (const [c, v] of Object.entries(verdict)) if (v.person) union(c, v.person);
+	sessions.sort((a, b) => a.started - b.started);
+	// character -> { person, faction, start: Map(guide -> level), finish: Map(guide -> level) }
+	const chars = new Map();
+	for (const s of sessions) {
+		if (!chars.has(s.char)) chars.set(s.char, { start: new Map(), finish: new Map() });
+		const ch = Object.assign(chars.get(s.char), { person: find(s.c), faction: s.faction });
+		for (const e of s.steps) {
+			const level = e.lvl + (e.xpMax > 0 ? Math.min(Math.max((e.xp || 0) / e.xpMax, 0), 0.999) : 0);
+			if (e.step === 1 && !ch.start.has(e.guide)) ch.start.set(e.guide, level);
+			if (e.reason === 'complete' && !ch.finish.has(e.guide)) ch.finish.set(e.guide, level);
+		}
+	}
+	// faction -> guide -> person -> [[starts], [finishes]]
+	const by = new Map();
+	for (const ch of chars.values()) {
+		for (const [guide, start] of ch.start) {
+			const finish = ch.finish.get(guide);
+			if (finish == null || finish < start) continue;
+			const key = `${ch.faction} ${guide}`;
+			if (!by.has(key)) by.set(key, new Map());
+			const people = by.get(key);
+			if (!people.has(ch.person)) people.set(ch.person, [[], []]);
+			people.get(ch.person)[0].push(start);
+			people.get(ch.person)[1].push(finish);
+		}
+	}
+	const out = {};
+	for (const f of FACTIONS) {
+		out[f] = {};
+		for (const guide of Object.keys(routes[f] || {}).sort()) {
+			const people = [...(by.get(`${f} ${guide}`) || new Map()).values()];
+			if (people.length < MIN_PEOPLE) continue;
+			out[f][guide] = [round2(median(people.map((p) => median(p[0])))), round2(median(people.map((p) => median(p[1])))), people.length];
+		}
+	}
+	return out;
+}
+
+// The addon's copy of the snapshot (addon/Polestar/Core/RouteLevels.lua, ns.RouteLevels), which the guide menu's
+// details say under a leveling guide's levels: per faction, each guide's model [arrival, exit] and, where the
+// snapshot's `recorded` has it (enough established players' recordings), rec = { start, finish, people }. A guide
+// whose header `keep` holds against the route keeps only its recorded levels: there the model is not what players
+// see.
+function toLua(snapshot) {
+	const kept = new Set(snapshot.keep.map((k) => `${k.faction} ${k.guide}`));
+	const out = [
+		'-- Generated by `node tools/route-levels.js` from data/route-levels.json. Do not edit: rebuild with that command.',
+		'-- Where players start and finish each leveling guide of Polestar\'s own, per faction: the level model\'s { arrival,',
+		'-- exit } (tools/lib/route-levels.js) and, with enough players\' recordings, rec = { start, finish, people }. A guide',
+		'-- whose header is kept on purpose against the route has its recorded levels only. Read by UI.GuideRouteLine',
+		'-- (UI/UI.lua) for the guide menu\'s details.',
+		'',
+		'local ADDON, ns = ...',
+		'',
+		'ns.RouteLevels = {',
+	];
+	const recorded = snapshot.recorded || {};
+	for (const f of FACTIONS) {
+		out.push(`\t${f} = {`);
+		for (const [id, [a, e]] of Object.entries(snapshot.routes[f] || {}).sort(([x], [y]) => (x < y ? -1 : x > y ? 1 : 0))) {
+			const r = (recorded[f] || {})[id];
+			const parts = kept.has(`${f} ${id}`) ? [] : [a, e];
+			if (r) parts.push(`rec = { ${r.join(', ')} }`);
+			if (parts.length) out.push(`\t\t[${JSON.stringify(id)}] = { ${parts.join(', ')} },`);
+		}
+		out.push('\t},');
+	}
+	out.push('}', '');
+	return out.join('\n');
+}
+
+module.exports = { FACTIONS, summarize, allowed, matches, check, recordedLevels, toLua };
