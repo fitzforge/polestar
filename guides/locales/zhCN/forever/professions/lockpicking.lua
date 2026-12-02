@@ -38,7 +38,7 @@ return {
 	["north of {area:68}, Redridge"] = "",
 
 	-- Step 6: Reach level 20
-	["Reach level 20"] = "",
+	["Reach level 20"] = "角色达到 20 级",
 	["Needs level 20: the skill stops at 5 times it."] = "",
 
 	-- Step 7: Pick the Buccaneer's Strongboxes until 100 · the pirate ship near Ratchet · Pick Lock: Spellbook (P by default)
