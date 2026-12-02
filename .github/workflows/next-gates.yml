@@ -50,7 +50,10 @@ jobs:
 
       - name: Forge cache key
         id: forgekey
-        run: echo "key=forge-quick-Linux-${{ hashFiles('rust/**', 'tests/lua/simulate.lua') }}" >> "$GITHUB_OUTPUT"
+        run: |
+          rust=$(git rev-parse HEAD:rust)
+          stub=$(git rev-parse HEAD:tests/lua/simulate.lua)
+          echo "key=forge-quick-Linux-$rust-$stub" >> "$GITHUB_OUTPUT"
 
       - name: Forge (cache)
         id: forgecache
@@ -101,7 +104,10 @@ jobs:
       # The addon's Lua tests, all of them, with the test binaries forge.yml caches (built on a miss).
       - name: Addon test binaries key
         id: addonkey
-        run: echo "key=addontest-bin-Linux-${{ hashFiles('rust/**', 'tests/lua/simulate.lua') }}" >> "$GITHUB_OUTPUT"
+        run: |
+          rust=$(git rev-parse HEAD:rust)
+          stub=$(git rev-parse HEAD:tests/lua/simulate.lua)
+          echo "key=addontest-bin-Linux-$rust-$stub" >> "$GITHUB_OUTPUT"
 
       - name: Addon test binaries (cache)
         id: addoncache

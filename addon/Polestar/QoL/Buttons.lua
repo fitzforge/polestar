@@ -57,7 +57,9 @@
 --     button comes up when the addon spots one and goes when it dies or is
 --     out of sight; every click moves the next name to the front. When the
 --     name in front is the founder's (Rares.IsFounder), its macro targets him
---     and waves instead (Buttons.FounderMacro).
+--     and waves instead (Buttons.FounderMacro); the plain left click or key
+--     press that waved, out of combat, tells Rares.FounderWaved (one wave
+--     and done, #4987).
 --   Bag: while the bags are nearly full (QoL/Space.lua), the cheapest junk
 --     in them with the free slot count; a press arms it, a second press
 --     within a few seconds deletes it. It has no secure action: the delete
@@ -1306,7 +1308,7 @@ local function applyItem(b, itemID, glowID, spellID, de)
 			b:Hide()
 		end
 		paintGlow(b)
-		-- The travel button under the arrow steps aside for the same cast here (Nav/Prompts.lua).
+		-- The travel button on the arrow (Nav/Prompts.lua) looks again: it no longer steps aside for the same cast.
 		if b.psKind == "hearth" then
 			local prompts = ns.Nav and ns.Nav.prompts
 			if prompts and prompts.Refresh then prompts:Refresh() end
@@ -3620,7 +3622,12 @@ local function applyRare(b)
 	QoL.Secure("rare", function()
 		local list = rare.list
 		local text = rareMacro(list, rare.cycle)
-		b:SetAttribute("type", text and "macro" or nil)
+		-- The founder's wave answers only a plain left click or key (`type1`:
+		-- a modified or right click finds no action, #4987); a rare's macro
+		-- keeps `type`, as before.
+		local founder = text and isFounder(list[rare.cycle]) or false
+		b:SetAttribute("type", (text and not founder) and "macro" or nil)
+		b:SetAttribute("type1", founder and "macro" or nil)
 		b:SetAttribute("macrotext", text)
 		b.applied = list[rare.cycle]
 		b.Label:SetText(b.applied or "")
@@ -4177,8 +4184,33 @@ local function create()
 	end)
 	Buttons.WireCycle(targetButton)
 	rareButton = newButton("PolestarRareButton", "rare", rareTooltip)
-	rareButton:HookScript("PostClick", function(self, _, down)
+	rareButton:HookScript("PostClick", function(self, button, down)
+		-- A wave's mark lasts from its press to that press's release only.
+		if down then self.psWaved = nil end
+		-- The founder's wave ran on the press or the release, as the secure
+		-- handler picks it (useOnKeyDown, else ActionButtonUseKeyDown): that
+		-- one event, from a plain left click or the key, out of combat.
+		if not self.dragging and button == "LeftButton" and isFounder(self.applied) and not QoL.InLockdown()
+			and not (IsModifierKeyDown and IsModifierKeyDown()) then
+			local onDown = self:GetAttribute("useOnKeyDown")
+			if onDown == nil then
+				local get = (C_CVar and C_CVar.GetCVarBool) or GetCVarBool
+				onDown = get and get("ActionButtonUseKeyDown") or false
+			end
+			local R = ns.Rares
+			if (onDown and true or false) == (down and true or false) and R and R.FounderWaved then
+				R.FounderWaved()
+				-- The list just changed under this click (when the press
+				-- waved, it is rebuilt before the release comes): the release
+				-- doesn't move the cycle on, so the first rare stays in front.
+				self.psWaved = true
+			end
+		end
 		if down or self.dragging then return end
+		if self.psWaved then
+			self.psWaved = nil
+			return
+		end
 		local n = #rare.list
 		if n > 1 then
 			rare.cycle = rare.cycle % n + 1

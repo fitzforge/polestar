@@ -432,7 +432,7 @@ fn the_hearthstone_s_two_buttons_sit_side_by_side_each_lights_its_own_and_a_sear
 		end
 		emit(out)"#);
 	assert_eq!(out["places"], json!({ "buttons": true, "questing": true, "qualityoflife": true }), "side by side on one line: {out}");
-	assert_eq!(out["labels"], json!({ "qol.hearthButton": "Hearthstone in the button set", "nav.castPrompt": "Travel button under the arrow" }));
+	assert_eq!(out["labels"], json!({ "qol.hearthButton": "Hearthstone in the button set", "nav.castPrompt": "Travel button on the arrow" }));
 	assert_eq!(out["lights"], json!({ "hearth": true, "hearthNotTravel": true, "travel": true, "travelNotHearth": true }));
 	for q in ["hearth", "HS", "hearthstone"] {
 		let s = &out["search"][q];
