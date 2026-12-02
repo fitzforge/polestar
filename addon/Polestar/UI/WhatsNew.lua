@@ -49,6 +49,38 @@ end
 -- (`setting`, a settings key: the note opens the settings on it).
 local NOTES = {
 	{
+		version = "0.4.4",
+		notes = {
+			{ glyph = "icon-craft", color = "accent", head = L["Profession guides rebuilt"], text = function()
+				return L["21 guides, 7 of them pairs: simple steps, pick how to get each material, a shopping list, specialisations."]
+			end },
+			{ glyph = "prof-mining", color = "accent", head = L["Where to gather"], setting = "nav.gatherNodes", text = function()
+				return L["Spawn points on your map and minimap; the arrow leads into areas safe at your level, or to the water's edge."]
+			end },
+			{ glyph = "icon-freemode", color = "accent", head = L["Free mode"], text = function()
+				return L["Take any quests and Polestar orders them and leads you. Type %s; turn it off to go back to your guide."]:format(cmd("/polestar free"))
+			end },
+			{ glyph = "icon-dungeon", color = "accent", head = L["Dungeons, inside and out"], text = function()
+				return L["Inside, a tracker shows what your quests need and which boss drops it; pick-up guides lead the work outside."]
+			end },
+			{ glyph = "icon-achieve", color = "accent", head = L["Dungeon Set 2"], text = function()
+				return L["A Tier 0.5 guide for every class on both sides, in your class quests: what to buy, where each part drops."]
+			end },
+			{ glyph = "icon-hearth", color = "accent", head = L["Quicker ways there"], text = function()
+				return L["The route takes your Hearthstone or class teleport, one click to cast; flight paths kept per character."]
+			end },
+			{ glyph = "bolt", color = "accent", head = L["Smoother play"], text = function()
+				return L["Switching guide tabs takes about half the time; the minimap route line rests while you stand still."]
+			end },
+			{ glyph = "eye", color = "accent", head = L["Hide quest log notices"], setting = "guideWindow.questLogNotices", text = function()
+				return L["Turn off the \"quests aren't part of your route\" line and the guide window's other quest log notices."]
+			end },
+			{ glyph = "check", color = "success", head = L["Fixes from your reports"], text = function()
+				return L["Steps, floors, cave mouths and flights fixed. Found something off? Type %s."]:format(cmd("/polestar report"))
+			end },
+		},
+	},
+	{
 		version = "0.4.3",
 		notes = {
 			{ glyph = "dart", color = "accent", head = L["A smarter arrow"], text = function()

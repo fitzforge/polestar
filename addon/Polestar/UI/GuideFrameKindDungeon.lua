@@ -16,7 +16,13 @@
 --             page quest's work out in the world (Dungeons.OutsideWork), the key
 --             or attunement still missing, the way in
 -- Compact: one line each. The regions' own rows are goal-like (24px) and painted
--- as goal rows; a skin's guideKindRow hook dresses each (info.kind "ready" | "skipped").
+-- as goal rows; a skin's guideKindRow hook dresses each (info.kind "ready" | "skipped" | "nextrun").
+-- The hand-in trip (the "handin" kind: GF.REGIONS.handin, the step, then this):
+--   nextrun   on the stop that offers a quest done in another run, under its turn-in, standing for its
+--             accept until the player chooses: "This chain continues in another run", a line a chain,
+--             Pick it up for my next run (+2 quests, about 9k XP) and I'm done with this dungeon; once
+--             left out, "Left out: “…”" with Unskip it (info.option "pick" | "done" | "left").
+--             Compact: the head and the options' labels.
 
 local ADDON, ns = ...
 ns.UI.GuideFrame.Part(function(GF)
@@ -273,6 +279,176 @@ ns.UI.GuideFrame.Part(function(GF)
 				end
 			end
 			return y
+		end,
+	})
+
+	---------------------------------------------------------------------------
+	-- nextrun (the hand-in trip's "handin" kind)
+	---------------------------------------------------------------------------
+
+	-- An option row: the whole row is the button (the profession choice's grammar), 16 in, its glyph, its label
+	-- and, for Pick, a small line under it of what picking gives.
+	local OPT = 16
+	local function option(f, onClick)
+		local r = CreateFrame("Button", nil, f)
+		r.Icon = W.Tex(r, "ARTWORK")
+		r.Text = W.Text(r, "goal", "text")
+		r.Text:SetWordWrap(true)
+		if r.Text.SetMaxLines then r.Text:SetMaxLines(2) end
+		r.Sub = W.Text(r, "small", "textMuted")
+		W.Hover(r, 0.7)
+		r:SetScript("OnClick", onClick)
+		r:SetScript("OnEnter", W.SimpleTip)
+		r:SetScript("OnLeave", W.HideTip)
+		return r
+	end
+	local function act(fn)
+		return function(r)
+			local KD, m = ns.KindDungeon, r:GetParent().psModel
+			if m then fn(KD, m) end
+			GF.Update()
+		end
+	end
+
+	-- On the stop that offers a quest done in another run, under its turn-in: "This chain continues in another
+	-- run", a line a chain ("“The Fate of the Kingdom” is done inside Blackrock Depths."), then Pick it up for
+	-- my next run (what it gives under it) and I'm done with this dungeon (this chain, for another dungeon's).
+	-- It stands for the quest's accept until one is chosen: Pick shows the accept again, Done leaves the
+	-- chain out ("Left out: “…”", with Unskip it). Compact: the head and the options' labels.
+	GF.RegisterRegion("nextrun", {
+		build = function(parent)
+			local f = CreateFrame("Frame", nil, parent)
+			f.Head = row(f)
+			f.Lines, f.Left = {}, {}
+			f.Pick = option(f, act(function(KD, m) KD.PickNextRun(m) end))
+			f.Done = option(f, act(function(KD, m) KD.LeaveNextRun(m) end))
+			return f
+		end,
+		model = model("nextrun"),
+		paint = function(f, m, mode)
+			local KD = ns.KindDungeon
+			local compact = mode == "compact"
+			f.psModel = m
+			local open = #m.open > 0
+			local h = f.Head
+			if open then
+				glyph(h, "icon-dungeon", "dungeon")
+				h.Text:SetText(L["This chain continues in another run"])
+				h.Right:SetText("")
+				hook(h, m, { kind = "nextrun", current = true })
+			end
+			for i, c in ipairs(m.open) do
+				local l = f.Lines[i]
+				if not l then
+					l = W.Text(f, "small", "textDim")
+					l:SetWordWrap(true)
+					l:SetJustifyH("LEFT")
+					if l.SetMaxLines then l:SetMaxLines(2) end
+					f.Lines[i] = l
+				end
+				l:SetText(col("textDim", KD.NextRunLine(c, col("quest", ns.Quoted(c.title) or c.title or ""))))
+			end
+			f.psLines = compact and 0 or #m.open
+			for i = f.psLines + 1, #f.Lines do f.Lines[i]:Hide() end
+			local p, d = f.Pick, f.Done
+			p.Icon:SetTexture(Theme.VerbIcon("accept"))
+			W.Color(p.Icon, "quest")
+			p.Text:SetText(L["Pick it up for my next run"])
+			p.Sub:SetText(open and KD.RunFacts(m) or "")
+			p.psSub = not compact
+			-- A poster or another object gives it: "here" (the stop's header names it already).
+			p.psTip, p.psTipLines = m.object and L["Take it here now."] or format(L["Take it from %s now."], col("npc", m.npc or "")), nil
+			p.psPadLabel = L["Pick it up for my next run"]
+			glyph(d, "skip", "textMuted")
+			local doneLabel = m.other and L["I'm done with this chain"] or L["I'm done with this dungeon"]
+			d.Text:SetText(doneLabel)
+			d.psTip, d.psTipLines = L["You can bring it back in the pick-up guide."], nil
+			d.psPadLabel = doneLabel
+			if open then
+				hook(p, m, { kind = "nextrun", option = "pick", current = false })
+				hook(d, m, { kind = "nextrun", option = "done", current = false })
+			end
+			for i, c in ipairs(m.left) do
+				local r = f.Left[i]
+				if not r then
+					r = row(f)
+					r.Link = W.Link(r, L["Unskip it"], function()
+						local En = E()
+						if r.psQuest and En and En.SkipQuest then En.SkipQuest(r.psQuest, false) end
+						GF.Update()
+					end)
+					r.Link.psTip = nil
+					f.Left[i] = r
+				end
+				r.psQuest = c.quest
+				glyph(r, "skip", "textMuted")
+				r.Text:SetText(col("textMuted", format(L["Left out: %s"], col("quest", ns.Quoted(c.title) or c.title or ""))))
+				r.Right:SetText("")
+				W.SetLinkText(r.Link, L["Unskip it"])
+				hook(r, c, { kind = "nextrun", option = "left", current = false })
+			end
+			for i = #m.left + 1, #f.Left do f.Left[i]:Hide() end
+		end,
+		layout = function(f, m, width)
+			-- A row of the region whose words may need two lines (the head at 260, "Left out: “…”" beside
+			-- Unskip it): its text from the row's top, the row as tall as they are; never cut at one line.
+			local function wrapRow(r, y, rw)
+				place(r, f, y, width)
+				r.Text:SetWordWrap(true)
+				if r.Text.SetMaxLines then r.Text:SetMaxLines(2) end
+				r.Text:ClearAllPoints()
+				r.Text:SetPoint("TOPLEFT", r, "TOPLEFT", TEXT_X, -5)
+				r.Text:SetWidth(max(20, width - TEXT_X - PAD - rw))
+				local rh = max(ROW, floor(r.Text:GetStringHeight() + 0.5) + 10)
+				r:SetHeight(rh)
+				return rh
+			end
+			local y = 0
+			local open = #m.open > 0
+			f.Head:SetShown(open)
+			f.Pick:SetShown(open)
+			f.Done:SetShown(open)
+			if open then
+				y = wrapRow(f.Head, 0, 0)
+				for i = 1, f.psLines or 0 do
+					local l = f.Lines[i]
+					l:ClearAllPoints()
+					l:SetPoint("TOPLEFT", f, "TOPLEFT", TEXT_X, -y)
+					l:SetWidth(max(20, width - TEXT_X - PAD))
+					l:Show()
+					y = y + floor(l:GetStringHeight() + 0.5) + 4
+				end
+				for _, r in ipairs({ f.Pick, f.Done }) do
+					local tw = max(20, width - TEXT_X - OPT - PAD)
+					r:ClearAllPoints()
+					r:SetPoint("TOPLEFT", f, "TOPLEFT", 0, -y)
+					r:SetPoint("TOPRIGHT", f, "TOPRIGHT", 0, -y)
+					r.Icon:SetSize(ICON, ICON)
+					r.Icon:ClearAllPoints()
+					r.Icon:SetPoint("TOPLEFT", r, "TOPLEFT", PAD + OPT, -(ROW - ICON) / 2)
+					r.Text:ClearAllPoints()
+					r.Text:SetPoint("TOPLEFT", r, "TOPLEFT", TEXT_X + OPT, -5)
+					r.Text:SetWidth(tw)
+					local rh = max(ROW, floor(r.Text:GetStringHeight() + 0.5) + 10)
+					local sub = r.psSub and r.Sub:GetText() ~= nil and r.Sub:GetText() ~= ""
+					r.Sub:SetShown(sub and true or false)
+					if sub then
+						r.Sub:ClearAllPoints()
+						r.Sub:SetPoint("TOPLEFT", r, "TOPLEFT", TEXT_X + OPT, -(rh - 4))
+						r.Sub:SetWidth(tw)
+						rh = rh - 4 + floor(r.Sub:GetStringHeight() + 0.5) + 4
+					end
+					r:SetHeight(rh)
+					y = y + rh
+				end
+			end
+			for i = 1, #m.left do
+				local r = f.Left[i]
+				y = y + wrapRow(r, y, r.Link:GetWidth() + 8)
+				r.Link:ClearAllPoints()
+				r.Link:SetPoint("RIGHT", r, "TOPRIGHT", -PAD, -ROW / 2)
+			end
+			return y + 4
 		end,
 	})
 end)

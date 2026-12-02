@@ -22,6 +22,7 @@
 --   stub.json(value)         encode a value for emit()
 --   stub.mouseClick(f, ran[, mouse]) the client's mouse click: OnEnter, then the press and the release
 --   stub.keyClick(f, ran)    a CLICK binding's key press and release (no hover)
+--   stub.forbidden           every RegisterEvent the client forbids addon code ("RegisterEvent:<event>")
 --
 -- Animation groups finish synchronously: Play() runs OnPlay then OnFinished.
 -- WoW's global trig helpers (sin, cos, atan2, ...) take and return degrees, as
@@ -47,6 +48,7 @@ stub = {
 	enabledAddOns = {}, -- names passed to C_AddOns.EnableAddOn
 	inCombat = false,
 	cursor = { 960, 540 },
+	forbidden = {},
 }
 
 local function noop() end
@@ -127,11 +129,30 @@ function Methods.HookScript(self, name, fn)
 end
 
 -- Events
+-- Forever closes its callback events to addons (the client's API documentation,
+-- Blizzard_APIDocumentationGenerated: CallbackEvent), the combat log's among them. RegisterEvent of one from
+-- addon code draws the game's ADDON_ACTION_FORBIDDEN popup ("blocked from an action only available to the
+-- Blizzard UI") and registers nothing; the stub notes each try in stub.forbidden.
+local CALLBACK_EVENTS = {}
+for _, ev in ipairs({ "CLASS_TALENTS_SWITCH_TO_LOADOUT_BY_INDEX", "CLASS_TALENTS_SWITCH_TO_LOADOUT_BY_NAME",
+	"CLASS_TALENTS_SWITCH_TO_SPECIALIZATION_BY_INDEX", "CLASS_TALENTS_SWITCH_TO_SPECIALIZATION_BY_NAME",
+	"COMBAT_LOG_APPLY_FILTER_SETTINGS", "COMBAT_LOG_EVENT", "COMBAT_LOG_EVENT_INTERNAL_UNFILTERED",
+	"COMBAT_LOG_EVENT_UNFILTERED", "COMBAT_LOG_REFILTER_ENTRIES", "ENCOUNTER_STATE_CHANGED", "MINIMAP_PING",
+	"TOOLTIP_SHOW_ITEM_COMPARISON" }) do
+	CALLBACK_EVENTS[ev] = true
+end
+local function forbidden(ev)
+	if not CALLBACK_EVENTS[ev] then return false end
+	stub.forbidden[#stub.forbidden + 1] = "RegisterEvent:" .. ev
+	return true
+end
 function Methods.RegisterEvent(self, ev)
+	if forbidden(ev) then return end
 	self.events[ev] = true
 	if self.eventUnits then self.eventUnits[ev] = nil end
 end
 function Methods.RegisterUnitEvent(self, ev, ...)
+	if forbidden(ev) then return end
 	self.events[ev] = true
 	self.eventUnits = self.eventUnits or {}
 	local units = {}
