@@ -1110,8 +1110,13 @@ function Dungeons.HandinsGuide(id)
 		local d = Dungeons.Get(k)
 		names[i] = d and d.name or k
 	end
-	local title = #names <= 3 and concat(names, ", ") or format(L["%d dungeons"], #names)
-	return { title = format(L["%s: hand in the quests"], title), steps = steps, dungeons = keys, kind = "handin" }
+	-- "3 dungeons: hand in the quests", and the dungeons by name on the first goal (as the pick-up's).
+	local first = steps[1] and steps[1].goals and steps[1].goals[1]
+	if first then
+		local text = format(L["Dungeons: %s."], concat(names, ", "))
+		first.note = first.note and (text .. " " .. first.note) or text
+	end
+	return { title = format(L["%s: hand in the quests"], format(L["%d dungeons"], #names)), steps = steps, dungeons = keys, kind = "handin" }
 end
 
 -- Why a plan has nothing to hand in, in one line.

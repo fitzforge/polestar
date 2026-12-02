@@ -130,9 +130,10 @@ function acceptsInOrder(steps) {
 test('the chosen dungeons are one route: their givers in the cheapest order, not one dungeon after the other', () => {
 	const out = runPickups(`
 local def = D.PickupsGuide("dungeon-a,dungeon-b")
-emit({ title = def and def.title, steps = shape(def) })
+emit({ title = def and def.title, steps = shape(def), first = def and def.steps[1].goals[1].note })
 `);
-	assert.equal(out.title, 'Dungeon A, Dungeon B: pick up the quests');
+	assert.equal(out.title, '2 dungeons: pick up the quests', 'how many, never read as one dungeon\'s guide');
+	assert.match(out.first, /^Dungeons: Dungeon A, Dungeon B\./, 'the dungeons by name on the first goal');
 	assert.deepEqual(out.steps.map((s) => s.title), ['Giver Ten', 'Giver Twenty', 'Giver Thirty', 'Giver Forty', 'Giver Fifty']);
 	assert.deepEqual(acceptsInOrder(out.steps).slice().sort(), [99011, 99014, 99015, 99022, 99023, 99025, 99026]);
 });
@@ -202,9 +203,10 @@ test('after the runs, the chosen dungeons\' quests are handed in on one route, a
 	const out = runPickups(`
 ${AFTER_RUNS}
 local def = D.HandinsGuide("dungeon-a,dungeon-b")
-emit({ title = def and def.title, kind = def and def.kind, steps = shape(def) })
+emit({ title = def and def.title, kind = def and def.kind, steps = shape(def), first = def and def.steps[1].goals[1].note })
 `);
-	assert.equal(out.title, 'Dungeon A, Dungeon B: hand in the quests');
+	assert.equal(out.title, '2 dungeons: hand in the quests');
+	assert.match(out.first, /^Dungeons: Dungeon A, Dungeon B\./);
 	assert.equal(out.kind, 'handin');
 	assert.deepEqual(out.steps.map((s) => s.title), ['Giver Ten', 'Giver Twenty', 'Giver Thirty', 'Giver Forty', 'Giver Fifty']);
 	assert.deepEqual(out.steps.at(-1).turnins.slice().sort(), [99015, 99025]);

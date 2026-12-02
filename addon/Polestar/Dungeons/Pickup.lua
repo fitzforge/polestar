@@ -3104,7 +3104,8 @@ function Dungeons.PickupsGuide(id)
 	-- The first goal: the prerequisites and their time, as the pick-up guide's, and a log too small for the takes.
 	local first = steps[1] and steps[1].goals and steps[1].goals[1]
 	if first then
-		local head = {}
+		-- The dungeons it is for, by name: its title and tab say only how many.
+		local head = { format(L["Dungeons: %s."], table.concat(names, ", ")) }
 		local C = ns.Compat
 		local room = (C.GetLogCap and C.GetLogCap() or 20) - #(C.GetLogQuests and C.GetLogQuests() or {})
 		if #merged.take > room then head[#head + 1] = format(L["These are %d quests; your quest log has room for %d."], #merged.take, math.max(room, 0)) end
@@ -3114,8 +3115,8 @@ function Dungeons.PickupsGuide(id)
 			first.note = first.note and (text .. " " .. first.note) or text
 		end
 	end
-	local title = #names <= 3 and table.concat(names, ", ") or format(L["%d dungeons"], #names)
-	return { title = format(L["%s: pick up the quests"], title), steps = steps, dungeons = keys }
+	-- "3 dungeons: pick up the quests": never read as one dungeon's own guide (its tab shows the start only).
+	return { title = format(L["%s: pick up the quests"], format(L["%d dungeons"], #names)), steps = steps, dungeons = keys }
 end
 
 -- keys (a list, the hub's order) -> guideId | nil, reason: the several dungeons' pick-up guide, built, registered

@@ -2993,6 +2993,7 @@ L["%d dungeons  ·  every quest, where it starts and what it gives"] = "%d donjo
 L["Levels %s"] = "Niveaux %s"
 L["1 dungeon"] = "1 donjon"
 L["%d dungeons"] = "%d donjons"
+L["Dungeons: %s."] = "Donjons : %s."
 L["Level not known"] = "Niveau inconnu"
 L["No dungeon by that name"] = "Aucun donjon de ce nom"
 L["Nothing here yet"] = "Rien ici pour l'instant"
