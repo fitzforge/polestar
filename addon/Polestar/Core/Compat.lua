@@ -878,7 +878,7 @@ end
 -- GetItemCount counts the keyring, so when the keyring holds the item, the
 -- bags' own slots are read too and the keyring's count is added only when
 -- GetItemCount left it out (never counted twice).
-function Compat.GetItemCount(itemID, includeBank)
+local function itemCount(itemID, includeBank)
 	local fn = (C_Item and C_Item.GetItemCount) or GetItemCount
 	if not fn then return 0 end
 	local n = fn(itemID, includeBank and true or nil) or 0
@@ -890,6 +890,42 @@ function Compat.GetItemCount(itemID, includeBank)
 	local inBags = includeBank and (fn(itemID) or 0) or n
 	if inBags >= (bags[itemID] or 0) + keys then return n end
 	return n + keys
+end
+
+-- What Polestar has read of the bags: each item's count (in the bags; with
+-- the bank) and whether it is worn, as first read, or as Compat.ItemsChanged
+-- last found it. Whatever Polestar worked out from the bags stands on these
+-- answers alone, so a bag change that leaves every one of them as it was
+-- changes none of it (the Engine weighs the guide again only after a change
+-- that does: a looted item no step asks about costs no evaluation).
+local seenBags, seenBank, seenWorn = {}, {}, {}
+local UNSAID = {} -- a worn state the client would not give
+
+function Compat.GetItemCount(itemID, includeBank)
+	local n = itemCount(itemID, includeBank)
+	local seen = includeBank and seenBank or seenBags
+	if itemID ~= nil and seen[itemID] == nil then seen[itemID] = n end
+	return n
+end
+
+-- Whether any answer read so far (above) reads differently now; each one is
+-- kept as it reads now. Asked once for each bag change (BAG_UPDATE_DELAYED).
+function Compat.ItemsChanged()
+	local changed = false
+	for id, n in pairs(seenBags) do
+		local now = itemCount(id)
+		if now ~= n then seenBags[id], changed = now, true end
+	end
+	for id, n in pairs(seenBank) do
+		local now = itemCount(id, true)
+		if now ~= n then seenBank[id], changed = now, true end
+	end
+	for id, worn in pairs(seenWorn) do
+		local now = Compat.IsItemEquipped(id)
+		if now == nil then now = UNSAID end
+		if now ~= worn then seenWorn[id], changed = now, true end
+	end
+	return changed
 end
 
 -- Whether an item does something when used (it has a spell): Tharnariun's
@@ -1402,9 +1438,13 @@ end
 function Compat.IsItemEquipped(itemID)
 	local fn = (C_Item and C_Item.IsEquippedItem) or IsEquippedItem
 	if not (fn and itemID) then return nil end
-	local ok, worn = pcall(fn, itemID)
-	if not ok then return nil end
-	return worn and true or false
+	local ok, r = pcall(fn, itemID)
+	local worn
+	if ok then worn = r and true or false end
+	if seenWorn[itemID] == nil then
+		if worn == nil then seenWorn[itemID] = UNSAID else seenWorn[itemID] = worn end
+	end
+	return worn
 end
 
 -- Whether the main hand wears a temporary enchant (a fishing lure on the pole, a poison, a sharpening stone):
