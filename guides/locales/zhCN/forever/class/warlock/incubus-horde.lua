@@ -53,7 +53,7 @@ return {
 	-- {quest:65604} The Binding · {zone:1454} Orgrimmar
 	["{quest:65604}: incubus ({zone:1454})"] = "{quest:65604}：梦魇（{zone:1454}）",
 	-- {npc:5875} Gan'rul Bloodeye
-	["The incubus is level 20 and not elite. {npc:5875} takes the scarf back afterward."] = "",
+	["The incubus is level 20 and not elite. {npc:5875} takes the scarf back afterward."] = "夜魔为 20 级，非精英。之后 {npc:5875} 会收回围巾。",
 	-- {npc:185335} Summoned Incubus
 	["{npc:185335}, at the circle in Neeru's tent"] = "{npc:185335}，在尼尔鲁帐篷里的法阵处",
 
@@ -87,7 +87,7 @@ return {
 	-- {quest:65597} The Binding · {zone:1458} Undercity
 	["{quest:65597}: incubus ({zone:1458})"] = "{quest:65597}：梦魇（{zone:1458}）",
 	-- {npc:5675} Carendin Halgar
-	["The incubus is level 20 and not elite, but it can charm you. {npc:5675} takes the hearts back at turn-in."] = "",
+	["The incubus is level 20 and not elite, but it can charm you. {npc:5675} takes the hearts back at turn-in."] = "夜魔为 20 级，非精英，会魅惑你。交任务时，{npc:5675} 会收回那些心脏。",
 	-- {npc:185335} Summoned Incubus · {npc:5675} Carendin Halgar
 	["{npc:185335}, at the circle below {npc:5675}"] = "{npc:185335}，在 {npc:5675} 下方法阵处",
 
