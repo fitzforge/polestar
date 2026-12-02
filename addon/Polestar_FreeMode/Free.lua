@@ -71,7 +71,8 @@ local function Engine() return ns.Engine end
 
 ---------------------------------------------------------------------------
 -- Saved: CharState().free = { pin = questID, out = { [questID] = true },
--- from = guideId (the guide Stop goes back to) }, the door's Free.State
+-- skip = { [questID] = true } | nil (skipped in the list), from = guideId
+-- (the guide Stop goes back to) }, the door's Free.State
 ---------------------------------------------------------------------------
 
 local saved = Free.State
@@ -527,14 +528,46 @@ end
 local lastFirst, lastWhy -- the first quest of the last plan (the hold), and why it is first
 local lastRows, lastInfo -- the last plan built: its quests in order (the page's route)
 
+-- The quest a step of Free mode's guide is for (none for a hint).
+local function stepQuest(step)
+	for _, g in ipairs(step and step.goals or {}) do
+		if g.quest then return g.quest end
+	end
+	return nil
+end
+
+-- The quests whose step the player skipped in Free mode's list (Engine.Skip),
+-- a set kept for the character (CharState().free.skip). A quest with a step in
+-- the guide in the tab is skipped as the Engine says there (CharState().
+-- skipped, by step: a skip, or its Undo, since the last plan); the rest keep
+-- what was saved (a /reload's first plans, before the log is read). Each
+-- build says which of its steps are skipped (the guide's `skipped`, read by
+-- the Engine for a guide that `reorders`). A pinned quest is never skipped.
+local function skippedQuests()
+	local f, held = saved(), ns.Guides.Get(GID)
+	if held and held.reorders then
+		local sk, skip = ns.CharState().skipped[GID], f.skip or {}
+		for s, step in ipairs(held.steps) do
+			local q = stepQuest(step)
+			if q then skip[q] = (type(sk) == "table" and sk[s] == true) or nil end
+		end
+		f.skip = next(skip) and skip or nil
+	end
+	return f.skip or {}
+end
+
 function Free.Steps(from)
 	from = from or ns.PlayerPoint()
 	worldAt = {}
 	local f, p = saved(), Lookup.PlayerInfo()
 	local details = ns.Get("free.details") and true or false
-	local rows = {}
+	local skip = skippedQuests()
+	local rows, skipped = {}, {}
 	for _, q in ipairs(heldQuests()) do
-		if not f.out[q] then rows[#rows + 1] = questRow(q, from, p, details) end
+		if not f.out[q] then
+			local r = questRow(q, from, p, details)
+			if skip[q] and q ~= f.pin then skipped[#skipped + 1] = r else rows[#rows + 1] = r end
+		end
 	end
 	local rule = pick()
 	rows = Order.Sort(rows, rule, f.pin, lastFirst, direct)
@@ -563,6 +596,15 @@ function Free.Steps(from)
 		end
 		steps[#steps + 1] = r.step
 		info.quests[#steps] = r.quest
+	end
+	-- The quests skipped come last, in the log's order, still skipped: the
+	-- arrow never goes back to one, and a click on it (or the skip's Undo)
+	-- brings it back.
+	info.skipped = {}
+	for _, r in ipairs(skipped) do
+		steps[#steps + 1] = r.step
+		info.quests[#steps] = r.quest
+		info.skipped[#steps] = true
 	end
 	if #steps == 0 then
 		steps[1] = { title = L["Free mode"], goals = { { t = "note", text = L["Pick up quests and Free mode leads you to them."] } } }
@@ -601,8 +643,12 @@ function Free.Build()
 	local steps, info = Free.Steps()
 	lastFirst, lastWhy = info.first, info.why
 	lastRows, lastInfo = info.rows, info
-	local def = { title = L["Free mode"], steps = steps, category = "Lookup" }
-	builtAs[def] = fieldsOf(steps, 1)
+	-- `reorders`: each plan orders the steps anew and says which are skipped (Engine checkShape).
+	local def = { title = L["Free mode"], steps = steps, category = "Lookup", reorders = true, skipped = info.skipped }
+	local sk = {}
+	for s in pairs(info.skipped) do sk[#sk + 1] = s end
+	sort(sk)
+	builtAs[def] = fieldsOf(steps, 1) .. "|" .. concat(sk, ",")
 	questsOf[def] = info.quests
 	return def
 end
@@ -745,6 +791,10 @@ local function forget()
 	for q in pairs(f.out) do
 		if not K.IsOnQuest(q) then f.out[q] = nil end
 	end
+	for q in pairs(f.skip or {}) do
+		if not K.IsOnQuest(q) then f.skip[q] = nil end
+	end
+	if f.skip and not next(f.skip) then f.skip = nil end
 end
 
 local pending = false
@@ -778,6 +828,12 @@ end)
 for _, event in ipairs({ "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "ZONE_CHANGED_NEW_AREA", "PLAYER_ENTERING_WORLD", "PLAYER_LEVEL_UP" }) do
 	ns.RegisterEvent(event, changed)
 end
+-- The skips (and their Undo) since the last plan, saved for the character
+-- now: a /reload's first plan has nothing else to read them from.
+ns.On("PLAYER_SKIPPED_STEP", function(guideId)
+	if guideId == GID then skippedQuests() end
+end)
+ns.RegisterEvent("PLAYER_LOGOUT", function() skippedQuests() end)
 -- A free.* setting, or many at once ("": a profile switched, a page reset).
 ns.On("SETTING_CHANGED", function(path)
 	if open and type(path) == "string" and (path == "" or path:find("^free")) then Free.Plan(true) end
@@ -870,11 +926,25 @@ local function changed()
 	ns.Fire("FREE_CHANGED")
 end
 
+-- A skipped quest's step skipped no more (the Engine's skip of it in the
+-- guide in the tab, CharState().skipped by step).
+local function unskip(q)
+	local f, held = saved(), ns.Guides.Get(GID)
+	if f.skip then f.skip[q] = nil end
+	local sk = held and ns.CharState().skipped[GID]
+	if type(sk) ~= "table" then return end
+	for s, step in ipairs(held.steps) do
+		if stepQuest(step) == q then sk[s] = nil end
+	end
+	if not next(sk) then ns.CharState().skipped[GID] = nil end
+end
+
 function Free.Pin(q, on)
 	local f = saved()
 	if on then
 		f.pin = q
 		f.out[q] = nil
+		unskip(q)
 	elseif f.pin == q then
 		f.pin = nil
 	end
