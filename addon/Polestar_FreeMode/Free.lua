@@ -268,12 +268,13 @@ end
 -- without Polestar is not known to have it, so a group forming or breaking
 -- moves nothing else). Else it ranks after the quests one player does
 -- (Order.lua's last tier), pinned or not: a pin goes first whatever it is.
+-- -> may come first, and "party" when that is a party member's doing.
 local function groupFirst(q)
 	if ns.Get("free.group") == "normal" then return true end
 	local P = ns.Party
 	if not (P and P.Members and IsInGroup and IsInGroup()) then return false end
 	for _, m in ipairs(P.Members()) do
-		if type(m.quests) == "table" and m.quests[q] then return true end
+		if type(m.quests) == "table" and m.quests[q] then return true, "party" end
 	end
 	return false
 end
@@ -444,7 +445,10 @@ local function questRow(q, from, p, details)
 		local kind, name = groupKind(q, rec)
 		if kind then
 			row.group, row.tag = kind, groupTag(kind, name)
-			row.later = not groupFirst(q) or nil
+			local first, why = groupFirst(q)
+			row.later = not first or nil
+			-- Its why line says what lifted it, or that it waits (Order.Why "party", "later").
+			row.party = why == "party" or nil
 			local note = row.step.note
 			row.step.note = note and (row.tag .. ". " .. note) or row.tag
 		end
@@ -491,6 +495,8 @@ local WHY = {
 	shared = function(n) return format(L["%d of your quests here"], n) end,
 	way = function() return L["hand-in on the way"] end,
 	started = function() return L["started"] end,
+	party = function() return L["in your party too"] end,
+	later = function() return L["waits for a group"] end,
 	nearest = function() return L["nearest"] end,
 	xp = function() return Free.Maxed() and L["best rewards for the trip"] or L["most XP for the trip"] end,
 	held = function() return L["kept while you walk"] end,
@@ -502,7 +508,10 @@ local function reasonList(rows, i, rule, pin)
 	local rest = {}
 	for k = i, #rows do rest[#rest + 1] = rows[k] end
 	local out = {}
-	for _, e in ipairs(Order.Why(rest, rule, pin)) do out[#out + 1] = { key = e.key, text = WHY[e.key](e.n) } end
+	for _, e in ipairs(Order.Why(rest, rule, pin)) do
+		-- The first quest is first: it waits for nothing (all that is left are group quests).
+		if not (i == 1 and e.key == "later") then out[#out + 1] = { key = e.key, text = WHY[e.key](e.n) } end
+	end
 	return out
 end
 
