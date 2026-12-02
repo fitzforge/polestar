@@ -26,6 +26,10 @@ next forever/horde/40-50/01b-riverglades
 # Tran'rek (2864) is taken, so this guide makes no Booty Bay flight of its own for them.
 # Riding at 40: the Grom'gol stop after Zul'Kunda (about 41) offers each race's riding trainer by zeppelin, before the
 # Riverglades, a zone you cross on foot otherwise.
+# Mistvale gorillas (#4850's sweep): Mok'thardin's Enchantment (571) and Scaring Shaky (606) are worked on the gorilla
+# steps from level 39 (the elders are 40-41), so their hand-ins, at Grom'gol and on Shaky Phillipe's own step at the
+# Booty Bay docks, show from 39 too: under it both quests are carried, not handed in at 0/1. Return to MacKinley's
+# hand-in follows the stop on a step of its own, for whoever has the quest.
 
 step Fly to the Undercity
   only Warrior,Paladin,Rogue,Priest,Mage,Warlock
@@ -272,6 +276,7 @@ step Shadowmaw Panthers
   kill 684 quest 192 @41.3,34.8 map 1434
 
 step Grom'gol Base Camp
+  when level>=39
   turnin 571                          -- Far Seer Mok'thardin
   accept 573                            -- Far Seer Mok'thardin
 
@@ -435,21 +440,27 @@ step Jungle stalkers
   kill 687 quest 196.1
   note The naga explorers on the coast south of here (43-44) are for Bloads and Mok'thardin: keep both quests for your Stranglethorn stop at about 45.
 
-step Booty Bay
+step Shaky Phillipe
+  when level>=39
   tip Head south to Booty Bay. Shaky Phillipe waits on the docks.
   turnin 606                            -- "Shaky" Phillipe
   accept 607
+
+step Booty Bay
   turnin 600                          -- Inside
   turnin 1182                         -- Baron Revilgaz, on the balcony
   accept 1183                         -- Baron Revilgaz: for Pozzik at the Mirage Raceway, on the Feralas & Tanaris guide's way
   accept 209                            -- Kebok, upstairs: the tusks come from the Skullsplitters, later on this loop
-  turnin 607                            -- "Sea Wolf" MacKinley, on the top floor
-  accept 609                            -- MacKinley: keep it, the ghost pirates (43-44) wait for your Stranglethorn stop at about 45
   turnin 628 optional                   -- Drizzlik, inside: the Elder Crocolisk Skin
   accept 576                            -- Dizzy One-Eye: keep it for the Wild Shore at about 45
   accept 604                            -- Fleet Master Seahorn: keep it for the Wild Shore at about 45
   accept 587                            -- Deeg, on the top floor: keep it for the Wild Shore at about 45
   vendor nearest
+
+step "Sea Wolf" MacKinley
+  when onquest 607
+  turnin 607                            -- "Sea Wolf" MacKinley, on the top floor
+  accept 609                            -- MacKinley: keep it, the ghost pirates (43-44) wait for your Stranglethorn stop at about 45
 
 step Whiskey Slim and Fin Fizracket
   when level>=40

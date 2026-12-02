@@ -14425,7 +14425,7 @@ test('Horde Stranglethorn 40: Excelsior from Drizzlik, the elder crocolisk on th
 	assert.equal(stv[skin].s, stv[at(stv, 'collect 2007', (g) => g.t === 'collect' && g.quest === 95748)].s, "on the Zul'Kunda step");
 	const tin = at(stv, 'turnin 628', is('turnin', 628));
 	assert.ok(tin > skin && stv[tin].goal.optional, 'handed in on the next Booty Bay stop, optional');
-	assert.equal(stv[tin].s, stv[at(stv, 'turnin 606', is('turnin', 606))].s, "on Shaky Phillipe's stop");
+	assert.equal(stv[tin].s, stv[at(stv, 'turnin 606', is('turnin', 606))].s + 1, "on the Booty Bay stop, right after Shaky Phillipe's step (#4850's sweep)");
 });
 
 // Horde 12-30 bracket review (0.3.6), #1559: the start campfires' Camping 101 profession quests (Brakk in Durotar,
@@ -20270,6 +20270,46 @@ test("forever/horde/50-60/05-eastern-plaguelands.guide: Scarylucky's report: A F
 	assert.ok(shards.step.goals.some((g) => g.quest === 5242), 'on A Final Blow\'s step');
 	const tip = [shards.step.tip, shards.step.note].flat().filter(Boolean).join(' ');
 	assert.match(tip, /Cenarion Beacon, which Maybess Riverbreeze hands out on request once Cleansing Felwood is done/, tip);
+});
+
+// #4850's sweep (Velarok's hand-in under the Symbol of Ragnaros' level): in Stranglethorn (Horde 40-50/01) Mok'thardin's
+// Enchantment (571) and Scaring Shaky (606) are worked only on the Mistvale gorilla steps, shown from level 39 (the elders
+// are 40-41), but their hand-ins had no gate: under 39 the guide sent the player to Mok'thardin at Grom'gol with the
+// sinew at 0/1, and Shaky's hand-in held the whole Booty Bay stop at 0/5. Both hand-ins show from 39, Shaky's on a step
+// of its own at the docks, and Return to MacKinley's hand-in on one for whoever has the quest, so under 39 the stop's
+// other goals go on and the two quests are carried. Such a player has no Voodoo Dues (609) either, so 40-50/02's pirate
+// ghosts and its hand-in are only for whoever has it, and Zanzil's camps have a step of their own for the others.
+test("forever/horde/40-50/01-stranglethorn-vale.guide: Mok'thardin's and Shaky's hand-ins wait for level 39, as the gorilla steps do (#4850's sweep)", { skip }, () => {
+	const guide = 'forever/horde/40-50/01-stranglethorn-vale.guide';
+	const list = goals(guide);
+	const work = list.filter(({ goal }) => goal.t === 'collect' && (goal.quest === 571 || goal.quest === 606));
+	assert.ok(work.length, 'the gorilla steps are in the guide');
+	assert.equal(Math.min(...work.map(({ step }) => levelFrom(step))), 39, 'the gorilla work from level 39');
+	const mok = list[at(list, 'turnin 571', is('turnin', 571))];
+	const shaky = list[at(list, 'turnin 606', is('turnin', 606))];
+	const mac = list[at(list, 'turnin 607', is('turnin', 607))];
+	const bay = list[at(list, 'turnin 628', is('turnin', 628))];
+	assert.equal(levelFrom(mok.step), 39, "Mok'thardin's hand-in from level 39");
+	assert.equal(levelFrom(shaky.step), 39, "Shaky's hand-in from level 39");
+	assert.ok(shaky.s !== bay.s && mac.s !== bay.s, "Shaky's and MacKinley's hand-ins are steps of their own");
+	assert.ok(holdsQuest(mac.step, 607), "MacKinley's hand-in only with Return to MacKinley in the log");
+	assert.equal(levelFrom(bay.step), 0, "the Booty Bay stop's other goals at any level");
+	const who = { race: 'Orc', raceName: 'Orc', faction: 'Horde', cls: 'HUNTER', className: 'Hunter' };
+	const run = (level) => engineRun(guide, { ...who, level }, {
+		before: 'w.onQuest(571, { 1 }); w.onQuest(606, { 1 })',
+		script: `local out = { mok = E.Applies(${mok.s}), shaky = E.Applies(${shaky.s}), mac = E.Applies(${mac.s}), bay = E.Applies(${bay.s}), held = {} }
+			for _, g in ipairs(E.GetStepView(${bay.s}).goals) do
+				if g.status == "pending" and (g.quest == 606 or g.quest == 607 or g.quest == 609) then out.held[#out.held + 1] = g.t .. " " .. g.quest end
+			end
+			emit(out)`,
+	});
+	assert.deepEqual(run(38), { mok: false, shaky: false, mac: false, bay: true, held: {} }, 'at 38 with both quests unfinished: no hand-in, and nothing of their chain holds the Booty Bay stop');
+	const at39 = run(39);
+	assert.deepEqual([at39.mok, at39.shaky], [true, true], 'at 39: both hand-ins');
+	const fer = goals('forever/horde/40-50/02-feralas.guide');
+	for (const { goal, step, s } of fer.filter(({ goal: g }) => g.quest === 609 && (g.t === 'collect' || g.t === 'turnin'))) assert.ok(holdsQuest(step, 609), `40-50/02 step ${s}: ${goal.t} for 609 only with it in the log`);
+	const zanzil = fer.filter(({ goal }) => goal.t === 'collect' && goal.quest === 621);
+	assert.ok(zanzil.some(({ step }) => !holdsQuest(step, 609)), "40-50/02: Zanzil's camps for a player without 609 too");
 });
 
 // #4583 (king_iix, 0.4.3.1): Riverglades sent a player to Neza Bloodsnout to hand in WANTED: Scoutmaster Vargas (95882)
