@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn Enchanting
 	-- {skill:333} Enchanting
 	["Learn {skill:333}"] = "学习{skill:333}",
-	["No character level needed."] = "",
+	["No character level needed."] = "无角色等级要求。",
 
 	-- Step 2: Buy 1 Copper Rod
 	-- {item:6217} Copper Rod
@@ -121,7 +121,7 @@ return {
 	-- Step 24: Get 138 Strange Dust · Disenchant: Professions tab (K by default)
 	-- {item:10940} Strange Dust
 	["Get 138 {item:10940} · Disenchant: Professions tab (K by default)"] = "",
-	["For the crafts to 150."] = "",
+	["For the crafts to 150."] = "用于把炼金术练到 150 点。",
 
 	-- Step 25: Learn Enchant Cloak - Minor Protection
 	["Taught at 70, earlier in the guide."] = "",
@@ -251,7 +251,7 @@ return {
 	-- Step 52: Get 30 Vision Dust · Disenchant: Professions tab (K by default)
 	-- {item:11137} Vision Dust
 	["Get 30 {item:11137} · Disenchant: Professions tab (K by default)"] = "",
-	["For the crafts to 225."] = "",
+	["For the crafts to 225."] = "用于把炼金术练到 225 点。",
 
 	-- Step 53: Buy Formula: Lesser Wizard Oil · Jessara Cordell, Vaean, Tilli Thistlefuzz, Kania or Nasalanna Windsinger
 	-- {item:20753} Formula: Lesser Wizard Oil · {npc:1318} Jessara Cordell · {npc:4228} Vaean · {npc:5158} Tilli Thistlefuzz · {npc:15419} Kania · {npc:257020} Nasalanna Windsinger

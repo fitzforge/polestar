@@ -17,7 +17,7 @@ return {
 	-- Step 2: Learn Cooking
 	-- {skill:185} Cooking
 	["Learn {skill:185}"] = "Lerne {skill:185}",
-	["No character level needed."] = "",
+	["No character level needed."] = "Es ist keine Charakterstufe erforderlich.",
 
 	-- Step 3: Buy 55 Mild Spices
 	-- {item:2678} Mild Spices
@@ -31,7 +31,7 @@ return {
 	["For 55 Roasted Boar Meats."] = "",
 
 	-- Step 5: Go to a cooking fire
-	["Go to a cooking fire"] = "",
+	["Go to a cooking fire"] = "Gehe zu einem Kochfeuer",
 	-- {item:279981} Basic Campfire Kit
 	["A {item:279981} placed from your bags counts too."] = "",
 
@@ -77,7 +77,7 @@ return {
 
 	-- Step 16: Use Recipe: Brilliant Smallfish
 	-- {item:6325} Recipe: Brilliant Smallfish
-	["Use {item:6325}"] = "",
+	["Use {item:6325}"] = "Benutze {item:6325}",
 	-- {item:6290} Brilliant Smallfish
 	["It teaches {item:6290}."] = "",
 
@@ -87,7 +87,7 @@ return {
 
 	-- Step 19: Train Journeyman Cooking
 	-- {skill:185} Cooking
-	["Train Journeyman {skill:185}"] = "",
+	["Train Journeyman {skill:185}"] = "Ausbildung zum Gesellen: {skill:185}",
 
 	-- Step 20: Buy 37 Mild Spices
 	-- {item:2678} Mild Spices
@@ -219,7 +219,7 @@ return {
 
 	-- Step 50: Use Recipe: Longjaw Mud Snapper
 	-- {item:6328} Recipe: Longjaw Mud Snapper
-	["Use {item:6328}"] = "",
+	["Use {item:6328}"] = "Benutze {item:6328}",
 	-- {item:4592} Longjaw Mud Snapper
 	["It teaches {item:4592}."] = "",
 
@@ -231,7 +231,7 @@ return {
 	-- {item:6308} Raw Bristle Whisker Catfish
 	["Get 53 {item:6308}"] = "",
 	-- {item:4593} Bristle Whisker Catfish
-	["For 53 {item:4593}."] = "",
+	["For 53 {item:4593}."] = "Für 53 {item:4593}.",
 
 	-- Step 54: Buy Recipe: Bristle Whisker Catfish · Catherine Leland, Lindea Rabonne, Kilxx or Gritta Chumwater
 	-- {item:6330} Recipe: Bristle Whisker Catfish · {npc:5494} Catherine Leland · {npc:2383} Lindea Rabonne · {npc:3497} Kilxx · {npc:260487} Gritta Chumwater
@@ -243,7 +243,7 @@ return {
 
 	-- Step 56: Use Recipe: Bristle Whisker Catfish
 	-- {item:6330} Recipe: Bristle Whisker Catfish
-	["Use {item:6330}"] = "",
+	["Use {item:6330}"] = "Benutze {item:6330}",
 	-- {item:4593} Bristle Whisker Catfish
 	["It teaches {item:4593}."] = "",
 
@@ -261,7 +261,7 @@ return {
 
 	-- Step 61: Read Expert Cookbook
 	-- {item:16072} Expert Cookbook
-	["Read {item:16072}"] = "",
+	["Read {item:16072}"] = "Lies {item:16072}",
 	-- {skill:185} Cooking
 	["It teaches Expert {skill:185} from your bags."] = "",
 
@@ -365,32 +365,32 @@ return {
 
 	-- Step 91: Get 12 Giant Eggs
 	-- plural, as words: Giant Eggs = {item:12207} Giant Egg
-	["Get 12 Giant Eggs"] = "",
+	["Get 12 Giant Eggs"] = "Besorge 12 Rieseneier",
 	-- {quest:6610} Clamlette Surprise · {skill:185} Cooking
-	["For {quest:6610}, which teaches Artisan {skill:185}."] = "",
+	["For {quest:6610}, which teaches Artisan {skill:185}."] = "Für {quest:6610}, das dich zum Fachmann in {skill:185} ausbildet.",
 
 	-- Step 92: Get 10 Zesty Clam Meat
 	-- {item:7974} Zesty Clam Meat
-	["Get 10 {item:7974}"] = "",
+	["Get 10 {item:7974}"] = "Besorge 10 {item:7974}",
 
 	-- Step 93: Get 20 Alterac Swiss
 	-- {item:8932} Alterac Swiss
 	["Get 20 {item:8932}"] = "",
 
 	-- Step 94: Reach level 35
-	["Reach level 35"] = "",
+	["Reach level 35"] = "Erreiche Stufe 35",
 	-- {quest:6610} Clamlette Surprise
 	["{quest:6610} asks for level 35."] = "",
 
 	-- Step 95: Accept Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise
-	["Accept {quest:6610}"] = "",
+	["Accept {quest:6610}"] = "Nimm {quest:6610} an",
 
 	-- Step 96: Hand in Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise
-	["Hand in {quest:6610}"] = "",
+	["Hand in {quest:6610}"] = "Gib {quest:6610} ab",
 	-- {skill:185} Cooking
-	["It teaches Artisan {skill:185}."] = "",
+	["It teaches Artisan {skill:185}."] = "Es bringt dir die Ausbildung zum Fachmann in {skill:185} bei.",
 
 	-- Step 97: Buy 227 Soothing Spices
 	-- {item:3713} Soothing Spices
@@ -486,7 +486,7 @@ return {
 
 	-- Step 118: Use Recipe: Nightfin Soup
 	-- {item:13945} Recipe: Nightfin Soup
-	["Use {item:13945}"] = "",
+	["Use {item:13945}"] = "Benutze {item:13945}",
 	-- {item:13931} Nightfin Soup
 	["It teaches {item:13931}."] = "",
 
