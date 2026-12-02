@@ -200,13 +200,14 @@ local function row(i)
 end
 
 -- One row's second line in the "carried" list: who takes it in and where,
--- and what it gives now (or that it is grey).
+-- and what it gives now (or that it is grey). -> line, whether the hand-in's
+-- place is known (the row's arrow shows only then)
 local function carriedWhy(c)
 	local e = ns.RoutePlan.Ender(c.quest)
 	local where = e and (e.zone and L["%s, %s"]:format(e.name or "", e.zone) or e.name) or L["Where it is turned in is not known"]
-	if c.grey then return L["Grey: no XP any more"] .. "  \194\183  " .. where end
-	if c.xp and c.xp > 0 then return where .. "  \194\183  " .. L["%s XP"]:format(ns.Thousands(c.xp)) end
-	return where
+	if c.grey then return L["Grey: no XP any more"] .. "  \194\183  " .. where, e ~= nil end
+	if c.xp and c.xp > 0 then return where .. "  \194\183  " .. L["%s XP"]:format(ns.Thousands(c.xp)), e ~= nil end
+	return where, e ~= nil
 end
 
 -- One row's second line in the "later" list: the guide that hands it in.
@@ -287,6 +288,7 @@ function UI.LayoutQuestRoom()
 		r:SetWidth(rowW)
 		r.Title:SetText(u.title or ("#" .. u.quest))
 		r.psTip = nil
+		local known = false
 		if mode == "later" then
 			-- A later guide hands it in: kept, no Abandon.
 			r.Why:SetText(laterWhy(u))
@@ -297,7 +299,8 @@ function UI.LayoutQuestRoom()
 			r.Why:SetText(why)
 			r.Abandon:Show()
 		elseif carried then
-			local where = carriedWhy(u)
+			local where
+			where, known = carriedWhy(u)
 			if u.keptFor then
 				local why = L["Kept for %s: the route hands it in there."]:format(u.keptFor)
 				r.Why:SetText(why)
@@ -313,10 +316,11 @@ function UI.LayoutQuestRoom()
 			r.Abandon:Show()
 		end
 		-- The visible buttons, right to left: on the finished-quest lists the
-		-- quest's Guide me always takes the right edge and other icons go to
-		-- its left, then Abandon. Both lines fit to the left of them all.
+		-- quest's Guide me (only where its hand-in's place is known: no arrow
+		-- that leads nowhere) takes the right edge and other icons go to its
+		-- left, then Abandon. Both lines fit to the left of them all.
 		dungeonButton(r, u.quest)
-		r.GuideMe:SetShown(carried)
+		r.GuideMe:SetShown(carried and known)
 		local right, buttonW = nil, 0
 		for _, b in ipairs(carried and { r.GuideMe, r.Dungeon, r.Abandon } or { r.Abandon, r.Dungeon }) do
 			b:ClearAllPoints()

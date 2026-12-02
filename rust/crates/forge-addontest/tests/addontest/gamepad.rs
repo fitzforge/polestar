@@ -949,6 +949,8 @@ fn the_quest_room_switch_and_a_grey_quests_guide_button_respond_to_the_gamepad()
 	let out = run(r#"
 		Polestar.RoutePlan.Unneeded = function() return {} end
 		Polestar.RoutePlan.Carried = function() return { { quest = 9005, title = "Quest", grey = true } } end
+		-- A known recipient: the row's Guide me shows only then.
+		Polestar.RoutePlan.Ender = function() return { name = "Marshal McBride", zone = "Elwynn Forest" } end
 		local selected
 		UI.GuideCarried = function(quest) selected = quest; return "lookup/carried/" .. quest end
 		UI.ShowQuestRoom()
