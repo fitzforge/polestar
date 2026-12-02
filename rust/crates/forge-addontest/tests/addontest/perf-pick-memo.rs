@@ -53,7 +53,8 @@ local function picks()
 	end
 	return r, n
 end
-local function repick() stub.fire("ZONE_CHANGED"); stub.advance(0.3) end
+-- A zone change ranks every pick again (a subzone change where the last one was made does not: #5019).
+local function repick() stub.fire("ZONE_CHANGED_NEW_AREA"); stub.advance(0.3) end
 local sample
 for _, id in ipairs(guides) do
 	E.SetGuide(id)

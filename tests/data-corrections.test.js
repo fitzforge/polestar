@@ -1118,13 +1118,16 @@ test('Oasis comes after Tooga\'s Quest (#3546)', () => {
 	assert.deepEqual(corrections.quests[97540].set.pre, [1560]);
 });
 
-// #3171, #3392, #3522: the live server describes none of Duke Hydraxis's chain, nor Attunement to the Core, and two
+// #3171, #3392, #3522, #4979: the live server describes none of Duke Hydraxis's chain, nor Attunement to the Core, and two
 // players at 56 and 60 were offered nothing by him: the quests leave the data until the Molten Core opens.
-test('Duke Hydraxis\'s chain and Attunement to the Core leave the data while the Molten Core is closed (#3171, #3392, #3522)', () => {
+test('Duke Hydraxis\'s chain and Attunement to the Core (7848 and the Classic 7487) leave the data while the Molten Core is closed (#3171, #3392, #3522, #4979)', () => {
 	for (const q of [6804, 6805, 6821, 6822, 6823, 6824, 7486, 7848]) {
 		assert.equal(corrections.quests[q].remove, true, `quest ${q}`);
 		assert.ok(corrections.quests[q].source.some((s) => s.kind === 'eg'), `quest ${q}: the live scans`);
 	}
+	// 7487 is the Classic row 7848 replaced; Lookup built its guide from it (#4979), so it goes the same way.
+	assert.equal(corrections.quests[7487].remove, true, 'quest 7487');
+	assert.ok(corrections.quests[7487].source.some((s) => s.kind === 'recording'), 'quest 7487: the recordings');
 });
 
 // Zack (#3338): Scout Bloodfist and Rifleman Torrig are not in the world, and nobody has done their quests.
