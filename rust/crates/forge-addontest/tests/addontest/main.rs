@@ -40,6 +40,7 @@ mod core;
 mod data_addons;
 #[path = "death-arrow.rs"]
 mod death_arrow;
+mod diagnostics;
 #[path = "docs-packs.rs"]
 mod docs_packs;
 #[path = "dsl-areas.rs"]

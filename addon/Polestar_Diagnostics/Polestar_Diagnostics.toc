@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: Polestar Diagnostics
+## Notes: Records frame times, every addon's CPU and memory, garbage collection and game events through a play session, to find what causes hitches. /psdiag
+# Not "## Author: Polestar": Polestar Client takes the folders with that author for its own and removes
+# those its release lacks, and this addon is not in the release.
+## Author: Polestar maintainers
+## X-License: GPL-3.0-only
+## Version: 0.4.4.2
+## Category: Polestar
+## Group: Polestar
+## SavedVariables: PolestarDiagnosticsDB
+
+Diagnostics.lua
