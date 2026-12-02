@@ -214,3 +214,44 @@ fn t_693_polestar_nav_stays_within_its_memory_budget_loading_the_maps_searching_
 	}
 	assert!(over.is_empty(), "over budget: {over:?}");
 }
+
+/// The grid trees the searches grow (Path.treesMade; a tree is 2-4 MB grown key by key, most of the router's
+/// garbage): a walk, then the planner's batch into its goal, a second apart, five times over. The trees a finished
+/// search's scratch gives up when the next one takes its place, and the endpoint trees, wait in the pool (POOL, 4)
+/// for the next tree asked. 21 grown before (POOL 1, a replaced scratch's trees dropped), 15 now; the answers are the
+/// same (every search answered here; the walks' points and the batches' costs byte for byte on a longer session).
+#[test]
+fn walks_and_batches_a_second_apart_reuse_the_grid_trees_given_up() {
+	if !addons_dir().join("Polestar_Nav/Nav/Nav.xml").exists() {
+		eprintln!("skipped: addon/Polestar_Nav has no walking maps");
+		return;
+	}
+	let places: Vec<String> = PLACES.iter().map(point).collect();
+	let script = format!(
+		r#"
+local Path = Polestar_NavEngine
+local part = PolestarPathData[0] and PolestarPathData[0].part
+if part then C_AddOns.LoadAddOn(part) end
+local frames = {{}}
+Path.after = function(fn) frames[#frames + 1] = fn end
+local now = 0
+Path.clock = function() now = now + {CLOCK_STEP} return now end
+local function drain() while #frames > 0 do table.remove(frames, 1)() end end
+local places = {{ {places} }}
+local answers, made = 0, Path.treesMade
+for i = 1, 5 do
+	local a, b = places[i], places[i + 5]
+	Path.Find(0, {{ x = a.x, y = a.y }}, {{ x = b.x, y = b.y }}, function(points) if points then answers = answers + 1 end end, {{ profile = "Horde" }})
+	drain()
+	stub.advance(1)
+	Path.FindMany(0, {{ x = b.x, y = b.y }}, places, function(costs) if costs then answers = answers + 1 end end, {{ profile = "Horde" }}, true)
+	drain()
+	stub.advance(1)
+end
+emit({{ answers = answers, trees = Path.treesMade - made }})"#,
+		places = places.join(", "),
+	);
+	let got = emitted(&RunAddon { stubs: vec!["stub_encoding.lua"], addons: vec![Addon::name("Polestar_Nav")], script, ..Default::default() }).remove(0);
+	assert_eq!(got["answers"], 10, "every walk and batch answered: {got}");
+	assert!(got["trees"].as_i64().unwrap_or(99) <= 15, "grid trees grown: {got} (21 with a pool of one)");
+}

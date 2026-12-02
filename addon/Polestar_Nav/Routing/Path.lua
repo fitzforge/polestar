@@ -356,7 +356,12 @@ end
 function Grid.costAt(tree, node)
 	return label(tree, node, PAGE + 1)
 end
-local pool, POOL = {}, 1
+-- Grid trees given up wait in the pool (POOL of them) for the next tree asked: an endpoint connection's, or a new
+-- search scratch's. A tree's pages are filled again, not grown key by key (a tree is 2-4 MB). Fitz's 0.4.4 probe at
+-- Red Cloud Mesa: the router grew 21 trees in two minutes of walking (13 endpoint trees, 6 for a new scratch), most
+-- of its 49 MB of garbage. The pool goes with the spare scratch (Search.Spare(nil): Path.spareSeconds after the router
+-- rests) and when it idles.
+local pool, POOL = {}, 4
 Path.treesMade = 0
 local function Tree()
 	local tree = table.remove(pool)
@@ -366,7 +371,7 @@ local function Tree()
 	end
 	return tree
 end
--- A tree given up (an endpoint tree st.endTrees no longer keeps) goes to the pool while it has room.
+-- A tree given up (an endpoint tree st.endTrees no longer keeps, a spare scratch's) goes to the pool while it has room.
 local function Release(tree)
 	if tree and #pool < POOL then
 		pool[#pool + 1] = tree
@@ -3755,18 +3760,20 @@ ns.PathSearch = {
 	start = start,
 	options = options,
 	scratch = scratch,
-	-- saved: a finished search's scratch, kept for the next; nil once the router is idle.
+	-- saved: a finished search's scratch, kept for the next; nil once the router is idle (the pool goes with it). A
+	-- spare another finished search's takes the place of gives its grid trees to the pool.
 	Spare = function(saved)
+		local old = spare
 		spare = saved
 		if not saved then
 			pool = {}
+		elseif old and old ~= saved then
+			local t = old[4]
+			Release(t.S)
+			Release(t.G)
+			Release(t.R)
+			for _, b in ipairs(t.B) do Release(b) end
 		end
-	end,
-	-- The queue emptied (PathJobs.lua's rest): what the pool holds goes (it fills while a run gives up more endpoint
-	-- trees than st.endTrees keeps: a batch, a start on several floors; a tree is 2-4 MB), and Grid.Rest then hands it
-	-- the newest start's tree (Release), one of the Path.restTrees kept between searches.
-	Rest = function()
-		pool = {}
 	end,
 	Release = Release,
 }
