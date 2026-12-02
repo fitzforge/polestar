@@ -26,6 +26,7 @@ const usage = `usage: node tools/polestar.js nav build [--continents 0,1] [--for
        node tools/polestar.js nav aids [--out <file>] [--lua <file>] [--report] [--continents 0,1] [--workers N] [--reference <file>] [--dir <dir>]
        node tools/polestar.js nav eval [--nav <Polestar_Nav dir>] [--baseline <dir or eval .json>] [--routes <file>] [--sweep] [--walls] [--walked <dir>] [--style fastest|balanced|roads] [--out <file.json>]
        node tools/polestar.js nav walked joins --walked <dir> --out <file.json> [--nav <Polestar_Nav dir>] [--maps 0,1] [--people 5] [--grid <dir>]
+       node tools/polestar.js nav walked cuts --walked <dir> --report <eval.json>[,...] --out <file.json> [--grid <dir>]
        node tools/polestar.js nav prepare [--dir <grid dir>] [--continents 0,1,2991] [--workers N]
        node tools/polestar.js nav city extract --recordings <archive> --private <dir> [--maps 1453,...]
        node tools/polestar.js nav city match --private <dir> [--maps ...] [--grid <dir>]
@@ -561,10 +562,22 @@ async function cityCmd(argv) {
 // Where players walk against the walking maps (tools/lib/nav/walked-joins.js).
 async function walkedCmd(argv) {
 	const [step, ...rest] = argv;
-	const { opts: o, positional, error } = parseArgs(rest, { options: ['--walked', '--out', '--nav', '--maps', '--people', '--grid'] });
+	const { opts: o, positional, error } = parseArgs(rest, { options: ['--walked', '--out', '--nav', '--maps', '--people', '--grid', '--report'] });
 	if (error || positional.length) throw usageError(error || `unexpected argument "${positional[0]}"`);
-	if (step !== 'joins') throw usageError(`unknown nav walked step "${step}" (joins)`);
+	if (step !== 'joins' && step !== 'cuts') throw usageError(`unknown nav walked step "${step}" (joins, cuts)`);
 	const dir = o.walked || process.env.POLESTAR_WALKED;
+	if (step === 'cuts') {
+		if (!dir || !o.report || !o.out) throw usageError('nav walked cuts: --walked <dir>, --report <eval.json>[,<eval.json>...] and --out <file.json> are required');
+		const walked = require('../lib/nav/walked').openWalked(path.resolve(dir));
+		if (!walked) throw Object.assign(new Error(`nav walked: no walked ground at ${dir}`), { exit: 1 });
+		const gridDir = path.resolve(o.grid || process.env.POLESTAR_GRID || path.join(ROOT, 'data', 'local', 'nav4'));
+		const reports = String(o.report).split(',').map((f) => JSON.parse(fs.readFileSync(path.resolve(f), 'utf8')));
+		const res = require('../lib/nav/walked-cuts').faceCuts({ walked, gridDir, reports });
+		fs.writeFileSync(o.out, JSON.stringify(res, null, '\t') + '\n');
+		for (const f of res.faces) console.log(`${f.cut ? 'CUT ' : 'keep'} ${f.id}: ${f.cells} steep columns, up ${f.up}, down ${f.down}, ${f.near} near; a ${f.a.join(',')} b ${f.b.join(',')} z ${f.z.join('-')} (seed ${f.seed.deg} deg at ${f.seed.at.map(Math.round).join(',')})`);
+		console.log(`nav walked cuts: ${res.seeds} climbs of ${require('../lib/nav/walked-cuts').SEED_DEG}+ deg, ${res.faces.length} faces, ${res.faces.filter((f) => f.cut).length} to cut -> ${o.out}`);
+		return 0;
+	}
 	if (!dir) throw usageError('nav walked joins: --walked <dir> (forge record walked) is required');
 	if (!o.out) throw usageError('nav walked joins: --out <file.json> is required');
 	const walked = require('../lib/nav/walked').openWalked(path.resolve(dir));
