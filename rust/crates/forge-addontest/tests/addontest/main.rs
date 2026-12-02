@@ -351,6 +351,8 @@ mod nav_crossings;
 mod nav_e2e;
 #[path = "nav-handoff.rs"]
 mod nav_handoff;
+#[path = "nav-hearth.rs"]
+mod nav_hearth;
 #[path = "nav-journey.rs"]
 mod nav_journey;
 #[path = "nav-load.rs"]

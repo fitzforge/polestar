@@ -36,8 +36,8 @@ return {
 
 	-- Step 7: The Affray
 	-- {npc:6248} Twiggy Flathead · {npc:6238} Big Will · {spell:1160} Demoralizing Shout
-	["There are 10 minutes, and the grate in the middle of the crowd starts it: {npc:6248} announces the challengers (level 26-27), who come one at a time, 15-20 seconds apart, and only while you stand near the grate. Off the grate between kills there is time to eat or bandage. Six of them, then {npc:6238} (level 33, not elite) walks out; he stays neutral until attacked. {spell:1160} sends the challengers running and more of them pile in at once. If nothing starts, stepping off and on the grate again, or taking the quest again, restarts it."] = "",
-	["the grate"] = "",
+	["There are 10 minutes, and the grate in the middle of the crowd starts it: {npc:6248} announces the challengers (level 26-27), who come one at a time, 15-20 seconds apart, and only while you stand near the grate. Off the grate between kills there is time to eat or bandage. Six of them, then {npc:6238} (level 33, not elite) walks out; he stays neutral until attacked. {spell:1160} sends the challengers running and more of them pile in at once. If nothing starts, stepping off and on the grate again, or taking the quest again, restarts it."] = "限时 10 分钟。踩上人群中央的格栅即可开始，{npc:6248} 会宣告挑战者（26-27 级）入场。挑战者每次来 1 名，间隔 15-20 秒，而且只有你站在格栅附近时才会出场。打倒一名后，可以走下格栅，趁间隙吃东西或打绷带。打完 6 名挑战者，{npc:6238}（33 级，非精英）就会出来。你主动攻击前，他会保持中立。{spell:1160} 会让挑战者逃跑，导致更多挑战者同时涌上来。如果挑战没有开始，先走下格栅再踩上去，或重新接任务。",
+	["the grate"] = "格栅",
 
 	-- Step 8: Bath'rah the Windwatcher
 	-- {npc:6176} Bath'rah the Windwatcher · {area:272} Tarren Mill · {zone:1416} Alterac Mountains · {area:271} Southshore · {quest:1712} Cyclonian · {item:6929} Bath'rah's Parchment · {item:3357} Liferoot · {item:6851} Essence of the Exile

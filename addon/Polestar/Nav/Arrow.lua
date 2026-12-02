@@ -736,6 +736,11 @@ Arrow.skinParts = {
 	distance = distText, label = labelText, eta = etaText, timer = timerText, travel = legIcon,
 }
 Nav.arrow = Arrow
+-- The dial's side and a leg's icon in it (a share of the dial): the travel button lies over that icon
+-- (Nav/Prompts.lua), and whether the text is over the dial (which edge of the frame holds the dial).
+Arrow.DIAL = DIAL
+Arrow.LEG_ICON_SIZE = 0.6
+function Arrow.TextAbove() return look.above and true or false end
 
 ---------------------------------------------------------------------------
 -- State (all scalars: nothing is allocated per frame)
@@ -1017,6 +1022,9 @@ local routingPointed = false -- in the "routing" mode, the arrow shown on its st
 local function setMode(m)
 	if m == mode then return end
 	mode = m
+	-- The travel button lies on the dial only while it shows a leg to act on (Nav/Prompts.lua).
+	local P = Nav.prompts
+	if P and P.Update then P.Update() end
 	if m == "travel" then D.near = nil end -- repaint after a mode or theme change
 	turnVel = 0 -- a speed from before an arrival or an instruction does not carry into the next walk
 	if roamWide and m ~= "roam" then roamWidth(false) end
@@ -1109,7 +1117,7 @@ local function setMode(m)
 		-- Act here: "Fly to Lakeshire", "Take the zeppelin to Undercity", "Hearth to Goldshire".
 		local T = Nav.travel
 		local leg = T and T.CurrentLeg and T.CurrentLeg()
-		legIcon:SetSize(DIAL * 0.6, DIAL * 0.6)
+		legIcon:SetSize(DIAL * Arrow.LEG_ICON_SIZE, DIAL * Arrow.LEG_ICON_SIZE)
 		local r, g, b = Nav.RGB("arrow")
 		-- A hearth or teleport: the Hearthstone's or the spell's own icon (Travel.LegIcon), the glyph without one.
 		local icon = leg and T.LegIcon and T.LegIcon(leg)

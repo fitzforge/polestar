@@ -35,7 +35,7 @@ return {
 	-- {object:177525} Moonkin Stone
 	["The {object:177525}"] = "{object:177525}",
 	-- {object:177525} Moonkin Stone · {area:442} Auberdine · {item:15208} Cenarion Moondust
-	["The {object:177525} stands inside the nearest moonkin cave east of {area:442}: the northern of two small rock-pile caves where the {area:442} road meets the main north-south road. Moonkin (level 11-13) stand outside, and the cave is empty. The {item:15208} calls Lunaclaw (level 12-13), who stays three minutes, and the talk with her spirit afterwards, asking for the strength of her body and heart, is the credit. Another druid's Lunaclaw gives you the spirit too."] = "",
+	["The {object:177525} stands inside the nearest moonkin cave east of {area:442}: the northern of two small rock-pile caves where the {area:442} road meets the main north-south road. Moonkin (level 11-13) stand outside, and the cave is empty. The {item:15208} calls Lunaclaw (level 12-13), who stays three minutes, and the talk with her spirit afterwards, asking for the strength of her body and heart, is the credit. Another druid's Lunaclaw gives you the spirit too."] = "{object:177525} 位于 {area:442} 东边最近的枭兽洞穴里。{area:442} 通出的道路与南北向主路交会处有两个小石堆洞穴，目标在北边那个。洞外有 11-13 级的枭兽，洞内是空的。用 {item:15208} 召唤月爪枭兽（12-13 级），她会停留 3 分钟。之后和她的灵魂交谈，请求获得她身体和心灵的力量，才算完成目标。其他德鲁伊召唤的月爪枭兽也会留下可交谈的灵魂。",
 
 	-- Step 11: Body and Heart
 	-- {area:702} Rut'theran Village · {npc:4217} Mathrengyl Bearwalker
@@ -59,7 +59,7 @@ return {
 
 	-- Step 18: The Moonkin Stone
 	-- {object:177525} Moonkin Stone · {zone:1413} Barrens · {area:378} Camp Taurajo · {zone:1412} Mulgore · {item:15710} Cenarion Lunardust
-	["The {object:177525} stands in the {zone:1413} just south-west of {area:378}, by the road out of {zone:1412}. Level 20 Thunderheads roam close by. The {item:15710} calls Lunaclaw (level 12-13) for three minutes, and the talk with her spirit afterwards, asking for the strength of her body and heart, is the credit. After a death in the fight, Lunaclaw stays by the stone."] = "",
+	["The {object:177525} stands in the {zone:1413} just south-west of {area:378}, by the road out of {zone:1412}. Level 20 Thunderheads roam close by. The {item:15710} calls Lunaclaw (level 12-13) for three minutes, and the talk with her spirit afterwards, asking for the strength of her body and heart, is the credit. After a death in the fight, Lunaclaw stays by the stone."] = "{object:177525} 位于 {zone:1413} 的 {area:378} 西南不远处，就在离开 {zone:1412} 的路旁。附近有 20 级的电角蜥蜴游荡。用 {item:15710} 召唤月爪枭兽（12-13 级），她会停留 3 分钟。之后和她的灵魂交谈，请求获得她身体和心灵的力量，才算完成目标。如果你在战斗中死亡，月爪枭兽仍会留在石头旁。",
 
 	-- Step 19: Body and Heart
 	-- {npc:3033} Turak Runetotem · {area:1639} Elder Rise

@@ -1315,8 +1315,8 @@ travel button's secure action button
 (`SecureActionButtonTemplate`, `CooldownFrameTemplate`), its item and spell
 icons, names and cooldowns (`C_Item.GetItemIconByID`, `GetItemIcon`,
 `C_Spell.GetSpellName`, `GetSpellInfo`, `C_Spell.GetSpellTexture`,
-`GetSpellTexture`, `C_Container.GetItemCooldown`, `GetItemCooldown`) and
-`IsPlayerSpell` when Compat has no `IsSpellKnown` (`Nav/Prompts.lua`), the
+`GetSpellTexture`, `C_Container.GetItemCooldown`, `GetItemCooldown`)
+(`Nav/Prompts.lua`), the
 transport alerts' game sound and taskbar flash (`PlaySoundFile` on the Master
 channel, `FlashClientIcon`; `Nav/Alerts.lua`), and the flight map's node
 slots and hop lines (`GetTaxiMapID`, `C_TaxiMap.GetAllTaxiNodes`,
@@ -1941,7 +1941,8 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   reserved for Polestar): Guides' `Own.trainZones` lists a community pack's or an imported guide's `train class` goals
   in `Guides.AnyTrainer` as their steps come in, since those can't know the player's race, and they go to the nearest
   trainer. The goal keeps its zone as written (a shared string carries it, #1364). It re-picks on step start, zone change and landing, never per
-  frame. The goal view then carries the chosen `npc`, `npcName`, `map`, `x`, `y`,
+  frame. In a tab behind the one shown, a goal (a gathering area's aside) is ranked by distance alone, without the
+  route plans; once that tab is the one shown it is ranked again in full. The goal view then carries the chosen `npc`, `npcName`, `map`, `x`, `y`,
   `f`, plus `alternatives = n`; `Polestar.Engine.CycleCandidate(stepIndex, goalIndex)`
   moves to the next-best one. Profession `train` goals are done when the
   profession's max rank reaches that rank's cap (75/150/225/300), so a trainer
@@ -3112,7 +3113,10 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   for 0 to -4, 2.0 below that, 2.5 for grey, scaled by `min(1, spawns / 8)`
   (missing `rate` = 1, missing `spawns` = 8): mobs at or below the player
   farm faster, then the denser camps and better rates, then the nearer. The
-  pick is made again on zone changes and level-ups (`Own.onContextEvent`). A
+  pick is made again on zone changes and level-ups (`Own.onContextEvent`); a
+  subzone or indoor change on the same map within 50 yd of where the last one
+  re-picked does not (a doorway's events, #5019), though the step is still
+  evaluated on it. A
   goal with a usable spot always has a target; the view carries the chosen
   spot's `map`, `x`, `y`, `f`, `npcName`, `lvl` and `alternatives`, and, for
   an open goal with items still missing, `farm` (`Own.farmView`): `kills`
@@ -3613,15 +3617,20 @@ and both of its values start on `"ask"`.
   whole); `GUIDE_END` fires after the evaluation and the guide-end window
   (`UI/GuideEnd.lua`, frame `PolestarGuideEnd`) says "You've completed
   <guide>" or "You've reached the end of <guide>" with the open steps left,
-  and names the next guide; it is a summary, its one button (Close, or Back
-  to step N) keeps the guide. For `GUIDE_STEPS_LEFT` the same window says
+  and names the next guide, with where the character stands against its
+  levels under it (`GE.Standing`: "Level 40.9: right on time" from a level
+  under its start through its top level, "N levels ahead" past that, "N
+  levels behind: …" further under); its footer offers Start <next guide>
+  (`StartNext`, #4836) as the main action when there is one, beside Close (or
+  Back to step N), which keeps the guide; a route choice or the route's end
+  keeps the one button. For `GUIDE_STEPS_LEFT` the same window says
   "2 steps left in <guide>" and what follows once they are done or skipped
   (the next guide, a route choice, or the guide's end), with Back to step N
-  (the guide's tab at its live step), no next guide shown, no quest lists
-  and no chime; it closes once the live step moves on. The guide window owns
-  the next guide's button: while steps are open its banner offers the next
-  guide (`GF.EndOffer`) until dismissed, and a finished guide's completed
-  state offers it.
+  (the guide's tab at its live step), no next guide shown or started, no
+  quest lists and no chime; it closes once the live step moves on. The guide
+  window offers the next guide too, for a player who closed this one: while
+  steps are open its banner (`GF.EndOffer`) until dismissed, and a finished
+  guide's completed state.
 - **Continue:** the hand-off at completion as under "At completion", and
   `GUIDE_CONTINUED(fromId, toId, carried)`: the guide window's banner reads
   "Durotar complete — continuing with The Barrens" for 20 seconds (chat while
@@ -5770,7 +5779,9 @@ A new goal (more than 1 yd away from the searched one) cancels the search
 in flight and drops the path; more than 25 yd off the path asks again, unless
 the aim is in sight as above (at
 most every 2 s, every 10 s while more than 2,000 yd of the walk are left:
-each ask searches the whole walk; the old path kept meanwhile); a failed search (`nodata`,
+each ask searches the whole walk; the old path kept meanwhile; walking on away from the goal, each stray
+that finds the player farther along the walk than its start doubles the wait, up to 10 s, and turning back 5 yd
+along it, or a new goal, brings back the 2 s, #4873); a failed search (`nodata`,
 `outside`, `offmesh`, `unreachable`, `no safe walking route`, `error`, `Path.Available(map)` false,
 or `Find` raising) is asked again after 15 s once the player stands 5 yd (the router's arrival distance) from
 where it was asked; a `no safe walking route` that no policy gave (no `blockedReason`: the router's departure
@@ -6337,7 +6348,10 @@ Hearthstone coming off cooldown, binding, the flight map opening, a flight
 path learned (`UI_INFO_MESSAGE` `ERR_NEWTAXIPATH`: the flight master within
 60 yd is marked known), and, with crossing data, on arriving at a crossing or
 chain waypoint and on moving more than 50 yd from where a plan at least 30 s
-old was made (checked at most once a second). A plan made again for a zone or
+old was made (checked at most once a second). A subzone or indoor change on
+the map the plan was made on, within 50 yd of where it was made, plans nothing
+(`Travel.SameSpot`: a doorway or a building's stairs send both events with each
+step in or out, #5019). A plan made again for a zone or
 subzone change or for walking on keeps the live route while its current leg is
 a walk the player follows (not a crossing's own walk; within 25 yd of the
 arrow's path to it and 50 yd or more from its end) unless the fresh plan goes
@@ -6359,7 +6373,14 @@ hearth to Razor Hill"; `Travel.WaitText`: "Hearthstone ready in 4:12"). A
 hearth or teleport leg shows the Hearthstone's or the spell's own icon in the
 Journey and the arrow (`Travel.LegIcon`), and the Hearthstone button's slot
 offers its cast (QoL/Buttons.lua `Buttons.RouteCast`; a guide's `hearth`
-goal first), where the travel button under the arrow then stands aside.
+goal first). The arrow's icon casts it too: the travel button
+(`Nav/Prompts.lua`, #4975) is a see-through secure button over the dial's
+icon while the arrow is in its "instruction" mode, castable by the same rule as
+the slot (`Transit.Teleports`: known, with the reagent or a talent that does
+away with it), and stays when the slot offers the same cast. While the dial
+doesn't show the leg's icon (another addon's arrow guiding, an instance, the
+arrow not shown) it is a tile of its own just under the arrow's spot, so the
+button and its "Use the travel button" binding work on every cast leg.
 
 **Data.** `node tools/polestar.js travel build` writes TravelData.lua
 (committed: flight masters and flight times, boats, zeppelins, the tram and
@@ -10046,7 +10067,7 @@ Gear and Talents fill Questing; Lookup, Alts, Dungeons and Rares fill Discovery 
 Dungeons and Characters sections stand on Lookup, beside Lookup's own); QoL, Maps
 (flight timer, instances, coordinates, minimap button), Nav (transport alerts, nearby
 services) and the options window (trainer reminders) fill Quality of Life. The Hearthstone's two buttons, each
-its own switch (`qol.hearthButton`, the one in the action set; `nav.castPrompt`, the travel button under the
+its own switch (`qol.hearthButton`, the one in the action set; `nav.castPrompt`, the travel button on the
 arrow, which also goes with the arrow: off with `nav.arrow`, #2009), sit side by side wherever both show: the Buttons page, Questing > Buttons and Quality of Life > Travel
 (QoL/Options.lua's pair, `QoL.HearthOptions` for the Buttons page); a settings search for "hearth", "HS" or
 "hearthstone" finds the Buttons page's pair first. On the **Map** page (Guide &
