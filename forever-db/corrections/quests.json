@@ -23228,5 +23228,21 @@
 			"ref": "players' recordings to 2026-12-01 (excluded contributors left out): Kum'isha the Collector (7363) refused To Serve Kum'isha (2521) and Kum'isha's Endeavors (2522) to 51 people of level 45 or more (38 established) and offered neither to anyone; the one person who took To Serve Kum'isha was given Forever's version (93685) after handing in The Found One (93684)"
 		},
 		"note": "Kum'isha's Endeavors (2522): the old copy of the quest, which Kum'isha never gives on Forever. Her Forever versions are To Serve Kum'isha (93685, after The Found One, 93684) and Kum'isha's Endeavors (93686). It leaves the data so no guide or Lookup page asks for it (#4597)."
+	},
+	"97029": {
+		"set": {
+			"direct": true
+		},
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "players' recordings to 2026-12-01 (excluded contributors left out): 3 people (2 established) handed Eluvi'ana in to Ealaane Nimbuswalker (259012) with no accept and the quest never in the log; her window offered it only once they carried the Ancient Skyborne Blade, and refused it right after The Ancient Hilt's hand-in"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#4581"
+			}
+		],
+		"note": "Eluvi'ana (97029, Zephras Isle) is handed in at one talk with Ealaane Nimbuswalker while carrying the Ancient Skyborne Blade (264501, from an Ancient Sword), and never enters the log; she offers it only with the blade in the bags. The quest's guide in Lookup asked players to accept it first, after The Ancient Hilt (#4581)."
 	}
 }
