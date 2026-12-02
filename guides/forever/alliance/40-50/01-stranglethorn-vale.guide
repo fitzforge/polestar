@@ -226,15 +226,35 @@ step Riding at 40
   only Human
   zone Elwynn Forest
   when level>=40
-  tip At 40 with 100 gold you can learn to ride, and learning it gives you a mount. Randal Hunter teaches Humans at Eastvale Logging Camp in eastern Elwynn Forest, beside Katie Hunter's horses. Forever may let any race learn from any riding trainer (unconfirmed). Collectibles, Mounts · Level 40 lists every colour.
+  tip At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, Learning to Ride, as you train, then the mount quest at the stables beside the trainer. Randal Hunter teaches Humans at Eastvale Logging Camp in eastern Elwynn Forest, beside Katie Hunter's horses. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour.
+  accept 97170 optional               -- Learning to Ride: take it as you train
   train 4732 optional                 -- Randal Hunter
   vendor 384 optional                 -- Katie Hunter: other colours, 20g
+
+step Learning to Ride to Katie Hunter
+  only Human
+  zone Elwynn Forest
+  when complete 97170
+  tip Katie Hunter takes Learning to Ride once you have trained, then gives you your first horse for free through the next quest.
+  turnin 97170                        -- Katie Hunter
+
+step Your free horse
+  only Human
+  zone Elwynn Forest
+  when turnedin 97170
+  when !turnedin 97045
+  tip Katie Hunter's Your First Horse: talk to each horse on show, then go back to Katie Hunter and pick the one you like as your reward. It's free, one first mount per character. For the Black Stallion, skip it and take Unger Statforth's Your First Horse in Menethil Harbor instead (Collectibles, Mounts · Level 40, Horse).
+  accept 97045                        -- Katie Hunter: Your First Horse
+  talk 267678 quest 97045.1           -- Pinto
+  talk 267674 quest 97045.2           -- Brown Horse
+  talk 267677 quest 97045.3           -- Chestnut Mare
+  turnin 97045                        -- pick your horse
 
 step Riding at 40
   only Skyborne
   zone Elwynn Forest
   when level>=40
-  tip At 40 with 100 gold you can learn to ride, and learning it gives you a mount. Skyborne learn it from Genn Fairweather, the stablemaster and riding trainer at the Fairweather Stables in Valanaar on Zephras Isle, who also sells the Galestriders: the skyboat to the isle leaves the north side of Dalaran about every five minutes. Collectibles, Mounts · Level 40 lists the Galestriders.
+  tip At 40 with 100 gold you can learn to ride, and your first Galestrider is free. Skyborne learn it from Genn Fairweather, the stablemaster and riding trainer at the Fairweather Stables in Valanaar on Zephras Isle, who gives your first Galestrider through his quests, Learning to Ride and then the mount quest, and sells the other colours: the skyboat to the isle leaves the north side of Dalaran about every five minutes. Collectibles, Mounts · Level 40 lists the Galestriders.
   note "Riding and Galestriders: Genn Fairweather, at the Fairweather Stables in Valanaar on Zephras Isle."
   note "Skyboat to Zephras Isle: the north side of Dalaran, about every five minutes."
 
@@ -548,9 +568,30 @@ step Riding at 40
   only NightElf
   zone Darnassus
   when level>=40
-  tip At 40 with 100 gold you can learn to ride, and learning it gives you a mount. Jartsam teaches Night Elves in Darnassus, beside Lelanai's sabers: the boat from Stormwind Harbor to Auberdine, then the flight to Rut'theran Village. Forever may let any race learn from any riding trainer (unconfirmed), such as Randal Hunter at Eastvale Logging Camp in Elwynn Forest. Collectibles, Mounts · Level 40 lists every colour.
+  tip At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, Learning to Ride, as you train, then the mount quest at the stables beside the trainer. Jartsam teaches Night Elves in Darnassus, beside Lelanai's sabers: the boat from Stormwind Harbor to Auberdine, then the flight to Rut'theran Village. Forever may let any race learn from any riding trainer (unconfirmed), such as Randal Hunter at Eastvale Logging Camp in Elwynn Forest, but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour.
+  accept 97074 optional               -- Learning to Ride: take it as you train
   train 4753 optional                 -- Jartsam
   vendor 4730 optional                -- Lelanai: other colours, 20g
+
+step Learning to Ride to Lelanai
+  only NightElf
+  zone Darnassus
+  when complete 97074
+  tip Lelanai takes Learning to Ride once you have trained, then gives you your first saber for free through the next quest.
+  turnin 97074                        -- Lelanai
+
+step Your free saber
+  only NightElf
+  zone Darnassus
+  when turnedin 97074
+  when !turnedin 95511
+  tip Lelanai's Your First Feline Friend: talk to each saber on show, then go back to Lelanai and pick the one you like as your reward. It's free, one first mount per character.
+  accept 95511                        -- Lelanai: Your First Feline Friend
+  talk 261529 quest 95511.1           -- Striped Frostsaber
+  talk 261578 quest 95511.2           -- Striped Nightsaber
+  talk 261579 quest 95511.3           -- Spotted Frostsaber
+  talk 265472 quest 95511.4           -- Striped Dawnsaber
+  turnin 95511                        -- pick your saber
 
 step Teldrassil
   only NightElf
@@ -671,9 +712,29 @@ step Riding at 40
   only Dwarf
   zone Dun Morogh
   when level>=40
-  tip At 40 with 100 gold you can learn to ride, and learning it gives you a mount. Ultham Ironhorn teaches Dwarves at Amberstill Ranch, east of Kharanos on the road to Loch Modan, beside Veron Amberstill's rams. Forever may let any race learn from any riding trainer (unconfirmed). Collectibles, Mounts · Level 40 lists every colour.
+  tip At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, Learning to Ride, as you train, then the mount quest at the stables beside the trainer. Ultham Ironhorn teaches Dwarves at Amberstill Ranch, east of Kharanos on the road to Loch Modan, beside Veron Amberstill's rams. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour.
+  accept 97018 optional               -- Learning to Ride: take it as you train
   train 4772 optional                 -- Ultham Ironhorn
   vendor 1261 optional                -- Veron Amberstill: other colours, 20g
+
+step Learning to Ride to Veron Amberstill
+  only Dwarf
+  zone Dun Morogh
+  when complete 97018
+  tip Veron Amberstill takes Learning to Ride once you have trained, then gives you your first ram for free through the next quest.
+  turnin 97018                        -- Veron Amberstill
+
+step Your free ram
+  only Dwarf
+  zone Dun Morogh
+  when turnedin 97018
+  when !turnedin 97017
+  tip Veron Amberstill's Your First Riding Ram: talk to each ram on show, then go back to Veron Amberstill and pick the one you like as your reward. It's free, one first mount per character.
+  accept 97017                        -- Veron Amberstill: Your First Riding Ram
+  talk 267474 quest 97017.1           -- White Ram
+  talk 267473 quest 97017.2           -- Brown Ram
+  talk 267475 quest 97017.3           -- Gray Ram
+  turnin 97017                        -- pick your ram
 
 step Dun Morogh
   only Gnome
@@ -685,6 +746,27 @@ step Riding at 40
   only Gnome
   zone Dun Morogh
   when level>=40
-  tip At 40 with 100 gold you can learn to ride, and learning it gives you a mount. Binjy Featherwhistle teaches Gnomes at Steelgrill's Depot, just east of Kharanos, beside Milli Featherwhistle's mechanostriders. Forever may let any race learn from any riding trainer (unconfirmed). Collectibles, Mounts · Level 40 lists every colour.
+  tip At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, Learning to Ride, as you train, then the mount quest at the stables beside the trainer. Binjy Featherwhistle teaches Gnomes at Steelgrill's Depot, just east of Kharanos, beside Milli Featherwhistle's mechanostriders. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour.
+  accept 97188 optional               -- Learning to Ride: take it as you train
   train 7954 optional                 -- Binjy Featherwhistle
   vendor 7955 optional                -- Milli Featherwhistle: other colours, 20g
+
+step Learning to Ride to Milli Featherwhistle
+  only Gnome
+  zone Dun Morogh
+  when complete 97188
+  tip Milli Featherwhistle takes Learning to Ride once you have trained, then gives you your first mechanostrider for free through the next quest.
+  turnin 97188                        -- Milli Featherwhistle
+
+step Your free mechanostrider
+  only Gnome
+  zone Dun Morogh
+  when turnedin 97188
+  when !turnedin 97046
+  tip Milli Featherwhistle's Your First Mechanostrider: talk to each mechanostrider on show, then go back to Milli Featherwhistle and pick the one you like as your reward. It's free, one first mount per character.
+  accept 97046                        -- Milli Featherwhistle: Your First Mechanostrider
+  talk 267688 quest 97046.1           -- Unpainted Mechanostrider
+  talk 267684 quest 97046.2           -- Green Mechanostrider
+  talk 267687 quest 97046.3           -- Blue Mechanostrider
+  talk 267683 quest 97046.4           -- Red Mechanostrider
+  turnin 97046                        -- pick your mechanostrider
