@@ -8823,6 +8823,9 @@ Polestar.QoL.Marks.Get(itemID) -> "junk" | "keep" | nil   -- the player's own ma
 Polestar.QoL.Marks.Set(itemID, mark)                      -- "junk", "keep" or nil; fires ITEM_MARKS(itemID, mark)
 Polestar.QoL.Marks.Protected(itemID) -> bool              -- marked keep, or QoL.Kept(itemID) (a later step needs it)
 Polestar.QoL.Marks.Junk(itemID) -> bool                   -- marked junk and not protected
+Polestar.QoL.Marks.List() -> { junk = { { id, link, needed } }, keep = { { id, link } } } -- by item ID; needed: a later step overrules the junk mark
+Polestar.QoL.Marks.Clear(kind) -> n                       -- "junk", "keep" or nil (all); how many marks went
+Polestar.QoL.Marks.Show()                                 -- the list in chat (/polestar marks, the Marked items button)
 Polestar.QoL.Space.Count() -> free, total                 -- slots of bags whose family is 0 (no quivers, soul or profession bags)
 Polestar.QoL.Space.Cheapest() -> { bag, slot, id, count, value, link } | nil
 Polestar.QoL.Space.SpareBag() -> { bag, slot, id, link, into } | nil -- a bag that takes any item, with a bag slot empty
@@ -8844,7 +8847,10 @@ Polestar.QoL.Space.Dismiss()                              -- the banner, until t
   they say to point at one. Key or click, `Hooks.RefreshItem` rebuilds the
   tooltip when it shows the marked item (`RefreshData`). The tooltip line
   comes from `Hooks.ItemLines` and names the bound key that clears the mark.
-  Per character, by item ID.
+  Per character, by item ID. `/polestar marks` and the Show button under Junk and
+  keep marks (Quality of Life > Vendors > Bags) list them in chat as links, junk
+  first, with a note on a junk mark a later step overrules; `/polestar marks
+  clear junk|keep|all` takes them off.
 - **Selling** (`QoL/Vendor.lua`): a slot sells when it is grey or marked
   junk, has a vendor price, and is not protected, needed by a quest, or a
   quest's item or quest starter (`Client.SlotQuest`, from

@@ -391,6 +391,56 @@ fn a_damaged_item_is_priced_at_what_the_merchant_pays_for_it_3997() {
 	assert_eq!(out[1], json!({ "money": 19, "said": true }), "two fangs (14c), the shell (3c) and the worn robe (2c)");
 }
 
+// /polestar marks (and the Show button under Junk and keep marks): what this character marked, junk then keep, each
+// as a link by item ID; a junk mark a later step overrules says so; `clear junk|keep|all` takes marks off.
+#[test]
+fn marks_command_lists_junk_then_keep_by_link_says_what_a_step_overrules_and_clears_by_kind() {
+	let out = run(&[
+		BAGS,
+		r#"
+		local M = QoL.Marks
+		local function lines(from)
+			local out = {}
+			for i = from + 1, #stub.messages do out[#out + 1] = (stub.messages[i]:gsub("^|c%x+Polestar|r: ", ""):gsub("|c%x+(.-)|r", "%1")) end
+			return out
+		end
+		local function run(cmd)
+			local from = #stub.messages
+			Polestar.RunCommand(cmd)
+			return lines(from)
+		end
+		emit(run("marks")[1])
+
+		M.Set(3, "junk"); M.Set(1, "junk"); M.Set(2, "keep"); M.Set(5, "keep")
+		QoL.Kept = function(id) if id == 3 then return 1 end end
+		local listed = run("marks")
+		listed[#listed] = nil
+		emit(listed)
+
+		QoL.Kept = nil
+		emit({ run("marks clear junk")[1], M.Get(1) or false, M.Get(3) or false, M.Get(2) })
+		emit({ run("marks clear")[1], M.Get(2) })
+		emit({ run("marks clear all")[1], M.Get(2) or false, M.Get(5) or false })
+	"#,
+	]
+	.concat());
+	assert_eq!(out[0], "No items are marked. Ctrl+Alt-click an item in your bags to mark it as junk, again to keep it.");
+	assert_eq!(
+		out[1],
+		json!([
+			"Marked as junk (2):",
+			"  |Hitem:1|h[Broken Fang]|h",
+			"  |Hitem:3|h[Linen Cloth]|h  kept for now: a later step needs it",
+			"Marked to keep (2):",
+			"  |Hitem:2|h[Cracked Shell]|h",
+			"  |Hitem:5|h[Jade Ring]|h"
+		])
+	);
+	assert_eq!(out[2], json!(["Cleared 2 marks.", false, false, "keep"]), "only the junk marks went");
+	assert_eq!(out[3], json!(["Say which marks to clear: /polestar marks clear junk, keep or all.", "keep"]), "no kind clears nothing");
+	assert_eq!(out[4], json!(["Cleared 2 marks.", false, false]));
+}
+
 #[test]
 fn marks_ctrl_alt_click_cycles_junk_keep_and_clear_junk_is_sold_kept_greys_are_not_and_never_deleted() {
 	let out = run(&[
