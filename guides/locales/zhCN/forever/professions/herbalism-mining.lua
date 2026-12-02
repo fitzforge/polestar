@@ -10,7 +10,7 @@ return {
 	-- {skill:182} Herbalism
 	["Learn {skill:182}"] = "学习{skill:182}",
 	-- {zone:2521} Zephras Isle
-	["No level needed; a {zone:2521} book teaches it too."] = "",
+	["No level needed; a {zone:2521} book teaches it too."] = "无角色等级要求。也可用{zone:2521}的书学习。",
 
 	-- Step 2: Learn Mining
 	-- {skill:186} Mining
@@ -39,8 +39,8 @@ return {
 
 	-- Step 7: Train Journeyman Herbalism
 	-- {skill:182} Herbalism
-	["Train Journeyman {skill:182}"] = "",
-	["Needs skill 50; starting-area trainers stop at 75."] = "",
+	["Train Journeyman {skill:182}"] = "学习中级{skill:182}",
+	["Needs skill 50; starting-area trainers stop at 75."] = "需要技能达到 50。新手区的训练师只教到 75。",
 
 	-- Step 8: Train Journeyman Mining
 	-- {skill:186} Mining
@@ -70,8 +70,8 @@ return {
 
 	-- Step 13: Train Expert Herbalism
 	-- {skill:182} Herbalism
-	["Train Expert {skill:182}"] = "",
-	["Needs skill 125; no points past 150 without it."] = "",
+	["Train Expert {skill:182}"] = "学习高级{skill:182}",
+	["Needs skill 125; no points past 150 without it."] = "需要技能达到 125。学会后技能才能超过 150。",
 
 	-- Step 14: Train Expert Mining
 	-- {skill:186} Mining
@@ -101,7 +101,7 @@ return {
 
 	-- Step 19: Train Artisan Herbalism
 	-- {skill:182} Herbalism
-	["Train Artisan {skill:182}"] = "",
+	["Train Artisan {skill:182}"] = "学习专家级{skill:182}",
 	["Needs skill 200; no points past 225 without it."] = "需要技能达到 200，学习后才能突破 225。",
 
 	-- Step 20: Train Artisan Mining
