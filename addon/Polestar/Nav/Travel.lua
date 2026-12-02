@@ -203,8 +203,10 @@ end
 -- Whether (wx, wy) on continent c is one of TravelData's own places a walk starts or ends at: a flight master, a
 -- transport's end or the deck it is boarded from (the tram's ends among them), a portal's end or deck, a class
 -- teleport's landing (the server's own spot: Teleport: Orgrimmar's and Teleport: Ironforge's, which the walking maps'
--- terrain does not bear out, #4992). Routing/Path.lua departs from one without terrain evidence: the walking maps
--- often lack the platform, deck or tower top it is on.
+-- terrain does not bear out, #4992), an inn (where the Hearthstone lands: the Salty Sailor Tavern's spot in Booty Bay
+-- was refused, so the route to Krazek upstairs rode through the pass instead of hearthing, #4180). Routing/Path.lua
+-- departs from one without terrain evidence: the walking maps often lack the platform, deck, tower top or inn floor it
+-- is on.
 function Travel.IsEnd(p, c, wx, wy)
 	return p ~= nil and p.c == c and math.abs(p.wx - wx) < .05 and math.abs(p.wy - wy) < .05
 end
@@ -212,6 +214,9 @@ function Travel.CuratedEnd(c, wx, wy)
 	local at = Travel.IsEnd
 	for _, n in ipairs(taxiList) do
 		if at(n, c, wx, wy) then return true end
+	end
+	for _, inn in ipairs(inns) do
+		if at(inn, c, wx, wy) then return true end
 	end
 	for pass = 1, 2 do
 		for _, t in ipairs(pass == 1 and transports or portals) do
