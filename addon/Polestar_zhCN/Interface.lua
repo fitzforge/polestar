@@ -5674,6 +5674,8 @@ L["Tab: %s"] = "标签页：%s"
 L["Section: %s"] = "分区：%s"
 L["See 1 result"] = "查看 1 个结果"
 L["See all %d results"] = "查看全部 %d 个结果"
+L["Related"] = "相关"
+L["%d related"] = "%d 个相关"
 
 -- UI/GuideFrameHere.lua
 L["Right-click: show in quest log, or not now around here (twice: for the rest of this zone)."] = "右键：在任务日志中显示，或在这附近忽略（忽略两次后，本地区内不再提示）。"

@@ -5800,6 +5800,8 @@ L["Tab: %s"] = "Вкладка: %s"
 L["Section: %s"] = "Раздел: %s"
 L["See 1 result"] = "Показать 1 результат"
 L["See all %d results"] = "Показать все результаты: %d"
+L["Related"] = "Похожие"
+L["%d related"] = "похожих: %d"
 
 -- UI/GuideFrameHere.lua
 L["Right-click: show in quest log, or not now around here (twice: for the rest of this zone)."] = "ПКМ: показать в журнале заданий или не сейчас, в этих местах (дважды: до конца этой зоны)."

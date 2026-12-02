@@ -505,6 +505,8 @@ mod settings_migration;
 mod settings_perf;
 #[path = "settings-roundtrip.rs"]
 mod settings_roundtrip;
+#[path = "settings-search.rs"]
+mod settings_search;
 #[path = "settings-session.rs"]
 mod settings_session;
 #[path = "settings-smoke.rs"]

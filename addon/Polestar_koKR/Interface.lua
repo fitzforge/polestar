@@ -5817,6 +5817,8 @@ L["Tab: %s"] = "탭: %s"
 L["Section: %s"] = "섹션: %s"
 L["See 1 result"] = "결과 1개 보기"
 L["See all %d results"] = "결과 %d개 모두 보기"
+L["Related"] = "관련 항목"
+L["%d related"] = "관련 %d개"
 
 -- UI/GuideFrameHere.lua
 L["Right-click: show in quest log, or not now around here (twice: for the rest of this zone)."] = "오른쪽 클릭: 퀘스트 목록에서 보기, 또는 이 근처에서는 나중에 (두 번: 이 지역 동안)."
