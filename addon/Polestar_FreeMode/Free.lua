@@ -241,11 +241,12 @@ local function questRow(q, from, p, details)
 	local ready = K.IsQuestReadyForTurnIn(q) and true or false
 	local lines = not ready and K.GetQuestObjectives(q) or nil
 	local qlvl = K.GetQuestLevel(q) or (rec and rec.level)
-	local row = { quest = q, title = title, ready = ready, qlvl = qlvl, effort = Order.Effort(lines, ready, p.level) }
+	local row = { quest = q, title = title, ready = ready, qlvl = qlvl, effort = Order.Effort(lines, ready, p.level), finished = 0 }
 	row.xp = questXP(rec, qlvl, p.level)
 	row.hard = (qlvl and qlvl >= p.level + HARD_ABOVE) and true or false
 	for _, line in ipairs(lines or {}) do
 		if line.finished or (line.numFulfilled or 0) > 0 then row.started = true end
+		if line.finished then row.finished = row.finished + 1 end
 	end
 	local goals = {}
 	-- A target, drop or hand-in the Codex puts inside an instance is at its
@@ -532,13 +533,14 @@ function Free.Steps(from)
 	worldAt = {}
 	local f, p = saved(), Lookup.PlayerInfo()
 	local details = ns.Get("free.details") and true or false
-	local rows = {}
+	local rows, held = {}, {}
 	for _, q in ipairs(heldQuests()) do
+		held[q] = true
 		if not f.out[q] then rows[#rows + 1] = questRow(q, from, p, details) end
 	end
 	local rule = pick()
 	rows = Order.Sort(rows, rule, f.pin, lastFirst, direct)
-	local steps, info = {}, { rows = rows, why = whyText(rows, rule, f.pin) }
+	local steps, info = {}, { rows = rows, held = held, why = whyText(rows, rule, f.pin) }
 	local first = rows[1]
 	local far = not (first and first.place and first.travel and first.travel <= FAR_SECONDS)
 	if far and ns.Get("free.hints") then
@@ -701,6 +703,33 @@ end
 
 local planned -- the signature of the guide as built last
 
+-- Compare the two plans, not the waypoint's coordinates: a quest moving
+-- between its own spots or a replan keeping the first quest needs no line.
+local function switchNotice(before, after)
+	if not (before and after and before.first and after.first and before.first ~= after.first) or before.hint or after.hint then return end
+	local old, new = before.rows[1], after.rows[1]
+	local prior, remaining
+	for _, r in ipairs(before.rows) do if r.quest == new.quest then prior = r; break end end
+	for _, r in ipairs(after.rows) do if r.quest == old.quest then remaining = r; break end end
+	local reason
+	if not remaining and ns.Compat.IsQuestCompleted(old.quest) then
+		reason = format(L["%s handed in"], old.title)
+	elseif not remaining and not ns.Compat.IsOnQuest(old.quest) then
+		reason = format(L["%s left the quest log"], old.title)
+	elseif not before.held[new.quest] then
+		reason = L["you took it"]
+	elseif new.ready and prior and not prior.ready then
+		reason = format(L["%s is ready to hand in"], new.title)
+	elseif remaining and remaining.ready and not old.ready then
+		reason = format(L["%s is ready to hand in"], old.title)
+	elseif remaining and remaining.finished > old.finished then
+		reason = format(L["%s: objective finished"], old.title)
+	else
+		reason = Free.Reasons(after.rows, 1) or L["the route changed"]
+	end
+	ns.Fire("FREE_QUEST_CHANGED", format(L["Next: %s · %s"], new.title, reason))
+end
+
 -- Builds the guide anew and gives it its tab in place (Engine.ReloadTab:
 -- placed from the quest log, its first open quest live, as Lookup's generated
 -- guides reopen). A build that holds what the guide in the tab holds already
@@ -709,6 +738,7 @@ local planned -- the signature of the guide as built last
 local function rebuild()
 	local E = Engine()
 	if not tabIndex() then return false end
+	local before = lastInfo
 	local def = Lookup.BuildGuide(KIND, ID)
 	if not def then return false end
 	local held = ns.Guides.Get(GID)
@@ -719,7 +749,9 @@ local function rebuild()
 	local ok = ns.RegisterGuide(def)
 	if not ok then return false end
 	planned = signature()
-	return E.ReloadTab(GID) ~= nil
+	local reloaded = E.ReloadTab(GID) ~= nil
+	if reloaded and E.GetGuide() and E.GetGuide().id == GID then switchNotice(before, lastInfo) end
+	return reloaded
 end
 
 -- Plans again when what a plan reads moved (force: whatever it reads).

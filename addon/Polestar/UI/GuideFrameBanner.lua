@@ -237,8 +237,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- closed; gone until the next start (FREE_MODE). The way back and the
 		-- order are in the window's menu and on the Free mode page.
 		local FM = ns.Free
-		if FM and g ~= nil and FM.IsGuide(g.id) and notices.freeWelcome then
-			return "free", true
+		if FM and g ~= nil and FM.IsGuide(g.id) then
+			if notices.freeQuest then return "freeQuest", notices.freeQuest end
+			if notices.freeWelcome then return "free", true end
 		end
 		-- A newer Polestar (UI/UpdateCard.lua): last, so it waits for every other.
 		local UC = UI.UpdateCard
@@ -814,11 +815,11 @@ ns.UI.GuideFrame.Part(function(GF)
 			local w = placeLink(banner.Jump, L["Wear it"], 0, -4)
 			placeLink(banner.Later, L["Not this one"], w + 10, -4)
 			banner.Close:Show()
-		elseif kind == "free" then
+		elseif kind == "free" or kind == "freeQuest" then
 			-- Free mode just started: what it is, once; no links (the way back
 			-- and the order are in the menu and on the Free mode page).
 			banner.Icon:SetTexture(Theme.Media("icon-freemode"))
-			banner.Text:SetText(L["You're in Free mode: your own quests, planned for you."])
+			banner.Text:SetText(kind == "freeQuest" and n.text or L["You're in Free mode: your own quests, planned for you."])
 			banner.Jump:Hide()
 			banner.Later:Hide()
 			banner.Close:Show()
@@ -1154,7 +1155,19 @@ ns.UI.GuideFrame.Part(function(GF)
 		ns.On("FREE_MODE", function(on)
 			if not F then return end
 			notices.freeWelcome = on and true or nil
+			notices.freeQuest = nil
 			if ns.IsLoggedIn() then GF.Layout() end
+		end)
+		ns.On("FREE_QUEST_CHANGED", function(text)
+			if not F then return end
+			local notice = { text = text }
+			notices.freeQuest, notices.freeWelcome = notice, nil
+			if ns.IsLoggedIn() then GF.Layout() end
+			ns.After(5, function()
+				if notices.freeQuest ~= notice then return end
+				notices.freeQuest = nil
+				if ns.IsLoggedIn() then GF.Layout() end
+			end)
 		end)
 		-- ROUTE_CHANGED(legs): a flight the route takes from, through or to a flight
 		-- master the character may have on this continent brings the flight map
