@@ -17,7 +17,6 @@ return {
 
 	-- Step 2: Agent Kearnen
 	-- {npc:7053} Klaven Mortwake · {zone:1436} Westfall · {zone:1431} Duskwood · {item:8046} Kearnen's Journal
-	-- was: ["Kearnen hides stealthed against the west side of a big tree with two small trees in front of it, just north of {npc:7053}'s Defias tower in the far east of {zone:1436}, by the {zone:1431} border. Read {item:8046} for the tower's layout if you like."] = "密探吉尔妮潜行藏在一棵大树的西侧，树前有两棵小树；位置在{zone:1436}最东面、{npc:7053}的迪菲亚塔楼正北方，靠近{zone:1431}边界。想了解塔楼内部布局，可以阅读{item:8046}。"
 	["Kearnen hides stealthed against the west side of a big tree with two small trees in front of it, just north of {npc:7053}'s Defias tower in the far east of {zone:1436}, by the {zone:1431} border. {item:8046} describes the tower's layout."] = "密探吉尔妮潜行藏在一棵大树的西侧，树前有两棵小树。位置在 {zone:1436} 最东面、{npc:7053} 的迪菲亚塔楼正北方，靠近 {zone:1431} 边界。{item:8046} 记载了塔楼的布局。",
 
 	-- Step 3: Klaven's Tower, with a group

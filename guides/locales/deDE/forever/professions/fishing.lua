@@ -68,7 +68,6 @@ return {
 
 	-- Step 12: Read Expert Fishing - The Bass and You
 	-- {item:16083} Expert Fishing - The Bass and You
-	-- was: ["Buy and read {item:16083} (Expert {skill:356})"] = "{item:16083} kaufen und lesen ({skill:356}, Experte)"
 	["Read {item:16083}"] = "Lies {item:16083}",
 	-- {skill:356} Fishing
 	["Teaches Expert {skill:356}: skill 125, level 20."] = "",
