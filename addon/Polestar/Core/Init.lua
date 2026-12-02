@@ -643,8 +643,9 @@ end
 -- paused outside (at: ns.Now() then), "inside" in a dungeon, raid,
 -- battleground or arena (map: its instance map id, when the client gives
 -- it); nil not paused. Core/Pause.lua watches the way in and out and
--- resumes, and ends an armed pause two hours after `at` wherever the player
--- is (a timer); POLESTAR_PAUSED(state | nil, why) says it changed.
+-- resumes, and ends an armed pause pause.lasts after `at` (two hours unless
+-- the player picked another length, or never) wherever the player is (a
+-- timer); POLESTAR_PAUSED(state | nil, why) says it changed.
 ---------------------------------------------------------------------------
 
 -- Instances that count, as the guide window's instance rule has them.

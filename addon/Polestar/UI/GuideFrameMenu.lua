@@ -146,9 +146,12 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		-- The group finder (Quests/GroupFinder.lua): its panel.
 		for _, it in ipairs(ns.GroupFinder and ns.GroupFinder.MenuItems() or {}) do add(it) end
-		-- The quest items to buy at the auction house (UI/AuctionBuys.lua), while there are any.
+		-- The quest items to buy at the auction house (UI/AuctionBuys.lua), while there are any; a profession guide's
+		-- materials to buy in the same window, while one with materials runs (#4274).
 		local ah = UI.AuctionBuys and UI.AuctionBuys.MenuItem()
 		if ah then add(ah) end
+		local shopping = UI.AuctionBuys and UI.AuctionBuys.ShoppingMenuItem()
+		if shopping then add(shopping) end
 		group()
 		-- The few settings changed mid-play (UI/QuickSettings.lua), by the button, just before Settings.
 		if UI.QuickSettings and not inHeader("QuickSettings") then

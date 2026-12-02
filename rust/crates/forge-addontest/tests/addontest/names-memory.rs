@@ -26,8 +26,10 @@ const BUDGET: [(&str, f64, f64); 2] = [("deDE", 1131.0, 1162.0), ("ruRU", 1971.0
 const SUBZONE_BUDGET: [(&str, f64, f64); 2] = [("deDE", 68.0, 73.0), ("ruRU", 115.0, 119.0)];
 /// KiB a German client holds at login for its folder's Subzones.lua (the whole addon at login with the folder
 /// and without that file), measured here on 2026-11-14: 15,946 with it, 15,881 without, +66; the budget is that
-/// and about 5 % (+64 on 2026-11-26, #4143: it stays).
-const SUBZONE_LOGIN: f64 = 70.0;
+/// and about 5 % (+64 on 2026-11-26, #4143: it stays). The difference moves in steps of a table's growth, not with
+/// the subzones alone: on 2026-12-02 the same tree measured +64 without UI/RowItems.lua and +74 with it (#4991),
+/// code that has nothing to do with subzones; 80 leaves room for one such step.
+const SUBZONE_LOGIN: f64 = 80.0;
 
 /// Loads the committed `file` of locale's language folder on a client of that language, as its TOC does, and
 /// emits { resident, peak, probe } (`probe`: a Lua expression read after the load).
