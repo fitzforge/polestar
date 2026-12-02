@@ -507,7 +507,7 @@ end
 local hooked = false
 local function hook()
 	if hooked or not (hooksecurefunc and QuestInfo_Display) then return end
-	hooksecurefunc("QuestInfo_Display", schedule)
+	hooksecurefunc("QuestInfo_Display", ns.Hooked(schedule))
 	hooked = true
 end
 hook()

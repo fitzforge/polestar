@@ -122,21 +122,21 @@ end
 local SURFACES = {
 	{
 		ready = function() return type(QuestLogQuests_Update) == "function" and QuestScrollFrame ~= nil end,
-		install = function() hooksecurefunc("QuestLogQuests_Update", onLogUpdate) end,
+		install = function() hooksecurefunc("QuestLogQuests_Update", ns.Hooked(onLogUpdate)) end,
 	},
 	{
 		ready = function() return type(QuestObjectiveTracker) == "table" and QuestObjectiveTracker.UpdateSingle ~= nil end,
-		install = function() hooksecurefunc(QuestObjectiveTracker, "UpdateSingle", onTrackerUpdate) end,
+		install = function() hooksecurefunc(QuestObjectiveTracker, "UpdateSingle", ns.Hooked(onTrackerUpdate)) end,
 	},
 	{
 		ready = function()
 			return type(CampaignQuestObjectiveTracker) == "table" and CampaignQuestObjectiveTracker.UpdateSingle ~= nil
 		end,
-		install = function() hooksecurefunc(CampaignQuestObjectiveTracker, "UpdateSingle", onTrackerUpdate) end,
+		install = function() hooksecurefunc(CampaignQuestObjectiveTracker, "UpdateSingle", ns.Hooked(onTrackerUpdate)) end,
 	},
 	{
 		ready = function() return type(QuestMapLogTitleButton_OnEnter) == "function" end,
-		install = function() hooksecurefunc("QuestMapLogTitleButton_OnEnter", onLogEnter) end,
+		install = function() hooksecurefunc("QuestMapLogTitleButton_OnEnter", ns.Hooked(onLogEnter)) end,
 	},
 }
 

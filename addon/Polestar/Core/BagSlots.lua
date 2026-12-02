@@ -106,7 +106,7 @@ local function hook()
 	if not hooksecurefunc then return end
 	for _, frame in ipairs(containerFrames()) do
 		if not hooked[frame] and type(frame.UpdateItems) == "function" then
-			hooksecurefunc(frame, "UpdateItems", onUpdateItems)
+			hooksecurefunc(frame, "UpdateItems", ns.Hooked(onUpdateItems))
 			hooked[frame] = true
 		end
 	end

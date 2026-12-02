@@ -264,25 +264,25 @@ local SURFACES = {
 		ready = function()
 			return type(QuestLogQuests_Update) == "function" and QuestScrollFrame ~= nil
 		end,
-		install = function() hooksecurefunc("QuestLogQuests_Update", onLogUpdate) end,
+		install = function() hooksecurefunc("QuestLogQuests_Update", ns.Hooked(onLogUpdate)) end,
 	},
 	{
 		ready = function() return type(QuestObjectiveTracker) == "table" and QuestObjectiveTracker.UpdateSingle ~= nil end,
-		install = function() hooksecurefunc(QuestObjectiveTracker, "UpdateSingle", onTrackerUpdate) end,
+		install = function() hooksecurefunc(QuestObjectiveTracker, "UpdateSingle", ns.Hooked(onTrackerUpdate)) end,
 	},
 	{
 		ready = function()
 			return type(CampaignQuestObjectiveTracker) == "table" and CampaignQuestObjectiveTracker.UpdateSingle ~= nil
 		end,
-		install = function() hooksecurefunc(CampaignQuestObjectiveTracker, "UpdateSingle", onTrackerUpdate) end,
+		install = function() hooksecurefunc(CampaignQuestObjectiveTracker, "UpdateSingle", ns.Hooked(onTrackerUpdate)) end,
 	},
 	{
 		ready = function()
 			return type(GossipAvailableQuestButtonMixin) == "table" and type(GossipActiveQuestButtonMixin) == "table"
 		end,
 		install = function()
-			hooksecurefunc(GossipAvailableQuestButtonMixin, "Setup", onGossipSetup)
-			hooksecurefunc(GossipActiveQuestButtonMixin, "Setup", onGossipSetup)
+			hooksecurefunc(GossipAvailableQuestButtonMixin, "Setup", ns.Hooked(onGossipSetup))
+			hooksecurefunc(GossipActiveQuestButtonMixin, "Setup", ns.Hooked(onGossipSetup))
 		end,
 	},
 	{
@@ -290,13 +290,13 @@ local SURFACES = {
 			return QuestFrameGreetingPanel ~= nil and type(QuestFrameGreetingPanel_OnShow) == "function"
 		end,
 		install = function()
-			QuestFrameGreetingPanel:HookScript("OnShow", onGreetingShow)
-			hooksecurefunc("QuestFrameGreetingPanel_OnShow", onGreetingShow)
+			QuestFrameGreetingPanel:HookScript("OnShow", ns.Hooked(onGreetingShow))
+			hooksecurefunc("QuestFrameGreetingPanel_OnShow", ns.Hooked(onGreetingShow))
 		end,
 	},
 	{
 		ready = function() return type(QuestInfo_Display) == "function" end,
-		install = function() hooksecurefunc("QuestInfo_Display", onInfoDisplay) end,
+		install = function() hooksecurefunc("QuestInfo_Display", ns.Hooked(onInfoDisplay)) end,
 	},
 }
 

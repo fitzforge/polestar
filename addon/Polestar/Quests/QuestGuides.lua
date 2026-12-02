@@ -399,7 +399,7 @@ end
 local function hoverable(frame, get)
 	if type(frame) ~= "table" or not frame.HookScript then return end
 	if not hovered[frame] then
-		frame:HookScript("OnEnter", onEnter)
+		frame:HookScript("OnEnter", ns.Hooked(onEnter))
 		frame:HookScript("OnLeave", onLeave)
 	end
 	hovered[frame] = get
@@ -535,41 +535,41 @@ end
 local SURFACES = {
 	{
 		ready = function() return type(QuestLogQuests_Update) == "function" and QuestScrollFrame ~= nil end,
-		install = function() hooksecurefunc("QuestLogQuests_Update", onLogUpdate) end,
+		install = function() hooksecurefunc("QuestLogQuests_Update", ns.Hooked(onLogUpdate)) end,
 	},
 	{
 		ready = function() return type(QuestObjectiveTracker) == "table" and QuestObjectiveTracker.UpdateSingle ~= nil end,
-		install = function() hooksecurefunc(QuestObjectiveTracker, "UpdateSingle", onTrackerUpdate) end,
+		install = function() hooksecurefunc(QuestObjectiveTracker, "UpdateSingle", ns.Hooked(onTrackerUpdate)) end,
 	},
 	{
 		ready = function()
 			return type(CampaignQuestObjectiveTracker) == "table" and CampaignQuestObjectiveTracker.UpdateSingle ~= nil
 		end,
-		install = function() hooksecurefunc(CampaignQuestObjectiveTracker, "UpdateSingle", onTrackerUpdate) end,
+		install = function() hooksecurefunc(CampaignQuestObjectiveTracker, "UpdateSingle", ns.Hooked(onTrackerUpdate)) end,
 	},
 	{
 		ready = function() return type(QuestMapLogTitleButton_OnEnter) == "function" end,
-		install = function() hooksecurefunc("QuestMapLogTitleButton_OnEnter", onLogEnter) end,
+		install = function() hooksecurefunc("QuestMapLogTitleButton_OnEnter", ns.Hooked(onLogEnter)) end,
 	},
 	{
 		ready = function()
 			return type(GossipAvailableQuestButtonMixin) == "table" and type(GossipActiveQuestButtonMixin) == "table"
 		end,
 		install = function()
-			hooksecurefunc(GossipAvailableQuestButtonMixin, "Setup", onGossipSetup)
-			hooksecurefunc(GossipActiveQuestButtonMixin, "Setup", onGossipSetup)
+			hooksecurefunc(GossipAvailableQuestButtonMixin, "Setup", ns.Hooked(onGossipSetup))
+			hooksecurefunc(GossipActiveQuestButtonMixin, "Setup", ns.Hooked(onGossipSetup))
 		end,
 	},
 	{
 		ready = function() return QuestFrameGreetingPanel ~= nil and type(QuestFrameGreetingPanel_OnShow) == "function" end,
 		install = function()
-			QuestFrameGreetingPanel:HookScript("OnShow", onGreetingShow)
-			hooksecurefunc("QuestFrameGreetingPanel_OnShow", onGreetingShow)
+			QuestFrameGreetingPanel:HookScript("OnShow", ns.Hooked(onGreetingShow))
+			hooksecurefunc("QuestFrameGreetingPanel_OnShow", ns.Hooked(onGreetingShow))
 		end,
 	},
 	{
 		ready = function() return type(QuestInfo_Display) == "function" end,
-		install = function() hooksecurefunc("QuestInfo_Display", onInfoDisplay) end,
+		install = function() hooksecurefunc("QuestInfo_Display", ns.Hooked(onInfoDisplay)) end,
 	},
 }
 
