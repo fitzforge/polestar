@@ -2399,6 +2399,14 @@
    "at": [
     "Guide > Automation > Quests"
    ]
+  },
+  {
+   "id": "behavior.whileHereToast",
+   "kind": "toggle",
+   "label": "Toast for a new suggestion",
+   "at": [
+    "Guide > Window > Dynamic Questing"
+   ]
   }
  ]
 }

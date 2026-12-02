@@ -306,8 +306,8 @@ out.back = at(1411, "Durotar")
 -- A heads-up card over the guide window: its card hook's small rose at the foot, none of the window's in the
 -- corner (under the card's badge and close box).
 local CT = Polestar.UI.ClassToast
-local q = CT.Candidates(stub.world.level, "any")
-out.card = q[1] and CT.Show(q[1]) and true or false
+out.card = CT.ShowCard({ head = "LEVEL 18 · DUNGEON", title = "Ragefire Chasm is open to you", giver = "4 quests to pick up",
+	icon = "Interface\\Icons\\INV_Misc_QuestionMark", iconColor = "dungeon", act = { label = "Pick up the quests" }, quiet = true }) and true or false
 stub.advance(1)
 local own = T.SkinKit.store(PolestarClassToast)
 local foot = own.overlay and T.SkinKit.store(own.overlay).rose

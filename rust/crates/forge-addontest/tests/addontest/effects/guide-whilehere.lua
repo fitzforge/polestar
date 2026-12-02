@@ -63,6 +63,21 @@ return {
 			panel(47.6, 37.6)
 			return chimes() - before
 		end,
+		-- The window hidden, walking up to the vermin in a new stay in the zone (a line comes afresh): the toast says it,
+		-- or nothing does.
+		["behavior.whileHereToast"] = function()
+			stub.advance(31)
+			w.setZone("Westfall")
+			w.setZone("Elwynn Forest", "")
+			Polestar.Set("ui.shown", false)
+			at(47.6, 37.6)
+			local out = PolestarWhileHereToast ~= nil and PolestarWhileHereToast:IsShown() or false
+			Polestar.UI.WhileHereToast.Hide()
+			stub.advance(1)
+			Polestar.Set("ui.shown", true)
+			at(47.6, 70.0)
+			return out
+		end,
 		-- 10 yd from the flight master, far from the guide's own work: its line.
 		["behavior.whileHereFlights"] = function() return panel(30, 60.5) end,
 		-- The toast that says a suggestion while the window is hidden (UI/WhileHere.lua), shown afresh: still there

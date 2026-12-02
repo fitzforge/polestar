@@ -124,13 +124,45 @@ local function classQuest(goal, class)
 end
 CC.ClassQuest = classQuest
 
+-- The reward's spell known: by its id, else by its name in the spellbook
+-- (Compat.KnowsSpellNamed): a chain of another race teaches the same ability
+-- under another id (#3020: a Highborne hunter who knew Tame Beast; #1935: a
+-- Skyborne druid with Bear Form).
+local function spellKnown(id, english)
+	if IsPlayerSpell and IsPlayerSpell(id) then return true end
+	if IsSpellKnown and IsSpellKnown(id) then return true end
+	local C = ns.Compat
+	if not (C and C.KnowsSpellNamed) then return false end
+	local name = C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(id)
+	if type(name) ~= "string" or name == "" then name = english end
+	return C.KnowsSpellNamed(name) and true or false
+end
+
+local function itemOwned(id)
+	local n
+	if C_Item and C_Item.GetItemCount then n = C_Item.GetItemCount(id, true) end
+	if not n and GetItemCount then n = GetItemCount(id, true) end
+	return (tonumber(n) or 0) > 0
+end
+
+-- Whether the character already has the reward: the spell (a pet's summon
+-- too) known, or one of the items in the bags, the bank or worn.
+function CC.RewardKnown(reward)
+	if not reward then return false end
+	if reward.spell and spellKnown(reward.spell, reward.spellName) then return true end
+	for _, id in ipairs(reward.items or {}) do
+		if itemOwned(id) then return true end
+	end
+	return false
+end
+
 -- Whether the chain of class quest `quest` gives what the character already
--- knows or owns (CT.RewardKnown): a Skyborne Druid who learned Bear Form on
+-- knows or owns (CC.RewardKnown): a Skyborne Druid who learned Bear Form on
 -- Zephras Isle is not told to learn it at Child of Nature.
 local function rewardKnown(quest)
-	local e, d, CT = entry(quest), ns.ClassRewards, UI.ClassToast
+	local e, d = entry(quest), ns.ClassRewards
 	local reward = e and e[3] and e[3] > 0 and d and d.rewards and d.rewards[e[3]] or nil
-	return reward ~= nil and CT ~= nil and CT.RewardKnown ~= nil and CT.RewardKnown(reward) or false
+	return CC.RewardKnown(reward)
 end
 
 -- Whether class quest `quest` is of an optional chain (Core/ClassQuestList.lua,
@@ -384,8 +416,8 @@ function CC.RewardName(reward)
 	return nil
 end
 
--- Exposed for the level-up heads-up (UI/ClassToast.lua).
-CC.Entry, CC.ChainOf, CC.Player, CC.Matches, CC.TextColor = entry, chainOf, player, matches, textColor
+-- The class colour's text shade, for the heads-up card's header (UI/ClassToast.lua).
+CC.TextColor = textColor
 
 -- The reward line: "Learn Cat Form", "Earn the Whirlwind Axe, Sword or
 -- Warhammer", "Earn Verigan's Fist"; nil without a reward.
@@ -429,7 +461,7 @@ local paint -- below
 
 -- The game's tooltip of the reward card c shows (c.psReward; a sandbox card
 -- has none), over `hit`: beside the guide window, never over the card's
--- lines, as the class heads-up places its spell icons' (CT.PlaceTip).
+-- lines, as the heads-up card places its spell icons' (CT.PlaceTip).
 -- In the guide window it keeps the window's hover look (GF.HoverIn), as
 -- every part that takes the pointer does.
 local function rewardHit(c)
@@ -469,7 +501,7 @@ local function newCard(parent)
 	local F = CreateFrame("Frame", nil, parent)
 	F:Hide()
 	-- Its text keeps Polestar's general size (ui.textSize), not the guide
-	-- window's it sits in: the class quest heads-up it pairs with can sit
+	-- window's it sits in: the heads-up card beside it can sit
 	-- free of the window (toasts.headsup.place).
 	Theme.TextScope(F, false)
 	F.Glow = F:CreateTexture(nil, "BACKGROUND", nil, 1)

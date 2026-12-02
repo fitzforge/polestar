@@ -1355,16 +1355,13 @@ emit({ D.Quest("wailing-caverns", 1486).start.name, C.Npc(639).name })"#
 }
 
 // ---------------------------------------------------------------------------
-// The dungeon heads-up (UI/DungeonToast.lua, #836) on the class quest heads-up's card
+// The dungeon heads-up (UI/DungeonToast.lua, #836) on the heads-up card (UI/ClassToast.lua)
 // ---------------------------------------------------------------------------
 
 // The level 20 Tauren: Wailing Caverns (17-24) has its two Horde quests to take now and none for later
 // levels; the Deadmines has none for the Horde; Blackmaw Hold is 55-60.
 const HEADS_UP: &str = r#"
 local DT, CT = Polestar.UI.DungeonToast, Polestar.UI.ClassToast
--- The Druid's own class quest heads-up (Cat Form at 20) stays out of these; the card waiting for
--- one is tested with a card shown by hand.
-CT.Check = function() return false end
 local asked, pickUp = {}, Polestar.Dungeons.PickUp
 Polestar.Dungeons.PickUp = function(key) asked[#asked + 1] = key return "lookup/pickup/" .. key end
 local function card()
@@ -1373,8 +1370,7 @@ local function card()
 	if not on then return { shown = false } end
 	return { shown = true, dungeon = CT.current and CT.current.dungeon, head = f.Head:GetText(), title = f.Title:GetText(), line = f.Giver:GetText(),
 		badge = f.Badge:IsShown() and f.Badge.Text:GetText() or false, act = f.Act:IsShown() and f.Act.Label:GetText() or false,
-		more = f.More:IsShown() and f.More.Label:GetText() or false, off = f.Off:IsShown() and f.Off.Label:GetText() or false, later = f.Later:IsShown(),
-		open = f.Open:IsShown(), showMe = f.ShowMe:IsShown() }
+		more = f.More:IsShown() and f.More.Label:GetText() or false, off = f.Off:IsShown() and f.Off.Label:GetText() or false, later = f.Later:IsShown() }
 end
 local function levelUp(level)
 	stub.fire("PLAYER_LEVEL_UP", level)
@@ -1415,8 +1411,6 @@ fn a_level_up_tells_once_that_wailing_caverns_is_open_and_its_button_picks_up_th
 			"more": "Open in Dungeons",
 			"off": "Turn these off",
 			"later": true,
-			"open": false,
-			"showMe": false,
 		}),
 		"the Deadmines has no Horde quests and Blackmaw Hold is out of range"
 	);
@@ -1527,7 +1521,7 @@ fn the_dungeon_heads_up_wears_the_dungeons_own_picture_and_the_dungeon_glyph_wit
 }
 
 #[test]
-fn turn_these_off_stops_the_heads_ups_and_it_waits_for_combat_and_for_a_class_quest_card() {
+fn turn_these_off_stops_the_heads_ups_and_it_waits_for_combat_and_for_another_card() {
 	let out = run(&format!(
 		r#"{HEADS_UP}
 		local combat = true
@@ -1538,14 +1532,14 @@ fn turn_these_off_stops_the_heads_ups_and_it_waits_for_combat_and_for_a_class_qu
 		stub.fire("PLAYER_REGEN_ENABLED")
 		stub.advance(1)
 		emit({{ afterCombat = card().dungeon or false }})
-		-- A class quest card first: the dungeon one waits until it is dismissed.
+		-- Another heads-up first (the spells to train at the level): the dungeon one waits until it is dismissed.
 		Polestar.CharState().dungeonToastSeen = nil
-		CT.ShowCard({{ head = "LEVEL 20 · DRUID", title = "Cat Form ready", class = "DRUID", guideId = "x" }})
+		CT.ShowCard({{ head = "LEVEL 20 · DRUID", title = "3 new spells to train", class = "DRUID", act = {{ label = "Show me" }} }})
 		levelUp(20)
 		local class = card()
 		CT.Hide()
 		stub.advance(1)
-		emit({{ waited = class.title, open = class.open, act = class.act, thenShown = card().dungeon or false }})
+		emit({{ waited = class.title, act = class.act, thenShown = card().dungeon or false }})
 		CT.frame.Off:Click()
 		Polestar.CharState().dungeonToastSeen = nil
 		levelUp(20)
@@ -1553,7 +1547,7 @@ fn turn_these_off_stops_the_heads_ups_and_it_waits_for_combat_and_for_a_class_qu
 	));
 	assert_eq!(out[0], json!({ "inCombat": false }));
 	assert_eq!(out[1], json!({ "afterCombat": "wailing-caverns" }), "shown once combat ends");
-	assert_eq!(out[2], json!({ "waited": "Cat Form ready", "open": true, "act": false, "thenShown": "wailing-caverns" }));
+	assert_eq!(out[2], json!({ "waited": "3 new spells to train", "act": "Show me", "thenShown": "wailing-caverns" }));
 	assert_eq!(out[3], json!({ "setting": false, "shown": false, "candidates": 0 }));
 }
 
@@ -1821,7 +1815,7 @@ local function buttonBounds()
 		rects[o] = result
 		return result
 	end
-	for _, name in ipairs({ "Act", "Open", "ShowMe", "More", "Later", "Off" }) do
+	for _, name in ipairs({ "Act", "More", "Later", "Off" }) do
 		local b = f[name]
 		if b:IsShown() then
 			local r, label = rect(b), rect(b.Label)
@@ -1861,15 +1855,13 @@ fn heads_up_action_and_secondary_buttons_keep_complete_labels_in_every_look_and_
 					Polestar.Set("ui.textSize", scale)
 					for _, width in ipairs({{ 260, 620 }}) do
 						w:SetWidth(width)
-						for _, kind in ipairs({{ "dungeon", "class-guide", "class-giver", "no-action" }}) do
+						for _, kind in ipairs({{ "dungeon", "no-action" }}) do
 							local m = {{ head = "LEVEL 17 · DUNGEON", title = "Wailing Caverns is open to you", badge = "+1.4 LEVELS",
 								giver = "5 quests to pick up · Levels 17–22 · The Barrens", route = "Your route takes you there soon.",
 								more = {{ label = "Open these quests and rewards in Dungeons" }},
 								off = {{ label = "Turn off these dungeon heads-up reminders" }},
 								later = {{ label = "Remind me after I have finished these quests" }} }}
-							if kind == "dungeon" then m.act = {{ label = "Pick up the quests (5 now · 2 from level 20)" }}
-							elseif kind == "class-guide" then m.guideId = "class/druid"
-							elseif kind == "no-action" then m.noAct = true end
+							if kind == "dungeon" then m.act = {{ label = "Pick up the quests (5 now · 2 from level 20)" }} end
 							CT.ShowCard(m)
 							local errors = buttonBounds()
 							cases = cases + 1
@@ -1882,7 +1874,7 @@ fn heads_up_action_and_secondary_buttons_keep_complete_labels_in_every_look_and_
 		),
 		false,
 	);
-	assert_eq!(out[0]["cases"], 144);
+	assert_eq!(out[0]["cases"], 72);
 	assert_eq!(out[0]["failures"], json!({}), "each visible button and complete label must stay inside the full card, without overlaps");
 }
 
@@ -2443,6 +2435,8 @@ fn the_dungeon_line_is_worked_out_once_per_step_and_level_not_at_each_repaint() 
 		Polestar.Codex.Load()
 		grindGuide("t/grind")
 		local Dg = Polestar.Dungeons
+		-- The dungeon heads-up's own checks (at login, at a level-up) read the list too: kept out of this count.
+		DT.Candidates = function() return {{}} end
 		local list, plan = Dg.List, Dg.PickupPlan
 		local n = {{ list = 0, plan = 0 }}
 		Dg.List = function(...) n.list = n.list + 1 return list(...) end

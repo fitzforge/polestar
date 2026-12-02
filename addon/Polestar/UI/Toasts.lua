@@ -4,8 +4,8 @@
 --
 -- The toasts: the rare alert (Rares/Toast.lua), the transport banner and
 -- Polestar's notices in it (Nav/Alerts.lua), the "While you're here" toast
--- (UI/WhileHere.lua), the heads-up card on the guide window for a class
--- quest or a dungeon (UI/ClassToast.lua, UI/DungeonToast.lua), and the class
+-- (UI/WhileHere.lua), the heads-up card on the guide window for a dungeon,
+-- the spells to train and the rest (UI/ClassToast.lua, UI/DungeonToast.lua), and the class
 -- quest card inside the guide window (UI/ClassCard.lua). Each builds its
 -- frame and hands it here (TS.Attach) with its title and body strings; from
 -- then on its scale, opacity, type sizes, ground, border and entrance follow

@@ -1,5 +1,5 @@
 'use strict';
-// The class quest heads-up (UI/ClassToast.lua) and the guide window share the
+// The heads-up card (UI/ClassToast.lua) and the guide window share the
 // height cap: the card sits a small gap off the window's edge, counts against
 // ui.maxHeight while it shows, and the goals area under the cap scrolls in
 // whole rows (UI/GuideFrame.lua). Against the real Core + Theme + UI manifests
@@ -13,6 +13,10 @@ uistub.install()
 stub.login()
 local GF = Polestar.UI.GuideFrame
 local CT = Polestar.UI.ClassToast
+-- A heads-up as the dungeon one says it (UI/DungeonToast.lua).
+local CARD = { head = "LEVEL 18 · DUNGEON", title = "Ragefire Chasm is open to you", giver = "4 quests to pick up · Orgrimmar",
+	icon = "Interface\\\\Icons\\\\INV_Misc_QuestionMark", iconColor = "dungeon", titleColor = "text",
+	act = { label = "Pick up the quests", run = function() end }, quiet = true }
 local F = PolestarGuideFrame
 GetSpellTexture = function(id) return "Interface\\\\Icons\\\\spell-" .. id end
 Polestar.Compat.GetMapName = function(id) return ({ [1411] = "Durotar", [1454] = "Orgrimmar" })[id] end
@@ -62,10 +66,10 @@ function run(script) {
 	}).emitted;
 }
 
-test('the class card sits a gap off the window edge and counts against the height cap only while it shows', () => {
+test('the heads-up card sits a gap off the window edge and counts against the height cap only while it shows', () => {
 	const [before, shown, gone] = run(`
 		emit({ h = F:GetHeight(), cap = GF.CapHeight(), over = goals.psOver })
-		CT.Show(1506)
+		CT.ShowCard(CARD)
 		stub.advance(1)
 		local point, rel, relPoint, x, y = CT.frame:GetPoint(1)
 		emit({ shown = CT.frame:IsShown(), side = CT.side, point = point, relPoint = relPoint, y = y, rel = rel == F,

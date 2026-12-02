@@ -1771,30 +1771,28 @@ fn on_the_way_to_your_own_map_point_a_banner_offers_the_way_back_to_the_guide() 
 }
 
 // #3878: with the action on the right (guideWindow.bannerLinks "right", Atlas's), a notice whose text would wrap
-// beside it (Fresh start's two sentences) keeps the text's full width and puts the action on its own line under it at
+// beside it (a closed tab's long title) keeps the text's full width and puts the action on its own line under it at
 // the right; a short one (Looking back.) keeps the action on its line.
 #[test]
 fn a_banner_s_action_on_the_right_takes_its_own_line_when_the_text_would_wrap_beside_it() {
 	let out = run(r#"
 		Polestar.Set("guideWindow.bannerLinks", "right")
 		local B = GF.parts.banner
-		local E = Polestar.Engine
-		E.FreshStart = function() return { guideId = uistub.elwynn, share = 42, fromTitle = "The Barrens", minutes = 25 } end
+		GF.notices.closedTab = { guideId = "test/closed", title = "The Barrens, from the Crossroads down to Camp Taurajo and back up to Ratchet" }
 		uistub.setGuide(uistub.elwynn, 3)
 		local full = B:GetWidth()
 		local point, rel, relPoint = B.Jump:GetPoint(1)
-		local fresh = { B.psKind, B.Text:GetWidth(), point, rel == B.Text, relPoint }
+		local long = { B.psKind, B.Text:GetWidth(), point, rel == B.Text, relPoint }
 		B.Close:Click()
-		E.FreshStart = function() return nil end
 		uistub.live = 4
 		uistub.setStep(3)
 		local p2, r2 = B.Jump:GetPoint(1)
 		local short = { B.psKind, p2, r2 == B, B.Text:GetText() }
-		emit({ full = full, fresh = fresh, short = short })"#)
+		emit({ full = full, long = long, short = short })"#)
 	.remove(0);
-	assert_eq!(out["fresh"][0], "fresh", "{out}");
-	assert_eq!(json!([out["fresh"][2], out["fresh"][3], out["fresh"][4]]), json!(["TOPRIGHT", true, "BOTTOMRIGHT"]), "the action under the text, at its right: {out}");
-	assert!(out["fresh"][1].as_f64().unwrap() > out["full"].as_f64().unwrap() * 0.7, "the text keeps the card's width: {out}");
+	assert_eq!(out["long"][0], "closedTab", "{out}");
+	assert_eq!(json!([out["long"][2], out["long"][3], out["long"][4]]), json!(["TOPRIGHT", true, "BOTTOMRIGHT"]), "the action under the text, at its right: {out}");
+	assert!(out["long"][1].as_f64().unwrap() > out["full"].as_f64().unwrap() * 0.7, "the text keeps the card's width: {out}");
 	assert_eq!(out["short"], json!(["away", "TOPRIGHT", true, "Looking back."]), "a one-line notice keeps its action on its line: {out}");
 }
 
@@ -3100,36 +3098,8 @@ fn a_group_quest_banner_asks_skip_it_or_do_it_with_a_group_and_cannot_be_dismiss
 	]
 	.concat())
 	.remove(0);
-	assert_eq!(group, json!({ "call": ["AnswerGroup", 6284, "do"], "after": "groupDo" }));
-}
-
-// "Do it with a group" is never final: at the group quest's step the banner offers "No group? Skip it", which
-// skips it with the usual undo; closed, it stays away for that quest this session.
-#[test]
-fn a_group_quest_answered_do_offers_no_group_skip_it_at_its_step() {
-	let out = run(&[
-		ASK,
-		r#"
-		B.Later:Click()
-		local doing = { kind = GF.BannerNotice() or false, text = B.Text:GetText(), link = B.Jump.Label:GetText(), close = B.Close:IsShown() }
-		B.Jump:Click()
-		local skipped = { call = lastCall("AnswerGroup"), kind = GF.BannerNotice() or false }
-		B.Jump:Click()
-		B.Later:Click()
-		GF.DismissBanner()
-		emit({ doing = doing, skipped = skipped, closed = GF.BannerNotice() or false, answer = Polestar.CharState().groupQuests[6284] or false })"#,
-	]
-	.concat())
-	.remove(0);
-	assert_eq!(
-		out["doing"],
-		json!({ "kind": "groupDo", "text": "Group quest: “Arachnophobia”
-In your route: the guide takes you to it. Bring a group.", "link": "No group? Skip it", "close": true }),
-		"{out}"
-	);
-	assert_eq!(out["skipped"], json!({ "call": ["AnswerGroup", 6284, "skip"], "kind": "groupSkip" }), "{out}");
-	assert_eq!(out["closed"], false, "{out}");
-	assert_eq!(out["answer"], "do", "{out}");
+	// Answered "do", the guide takes the player to it and says nothing more there (0.4.5: no "No group? Skip it").
+	assert_eq!(group, json!({ "call": ["AnswerGroup", 6284, "do"], "after": false }));
 }
 
 // The group quest's skip, undone from the banner (#2404): the quest is unanswered again, so the step asks once more.
@@ -3205,15 +3175,13 @@ fn dungeon_route_ask_banner_offers_run_it_or_skip_it_and_cannot_be_dismissed() {
 }
 
 // At a chosen dungeon's run, outside it (Engine.DungeonRun), the banner's link is "No group? Skip it"
-// (Engine.SkipDungeon); the quests kept in the log are named once after, until closed. Inside the instance the
-// link is gone. A few steps before a run (Engine.DungeonSoon) the window says to start looking for a group, until
-// closed for that dungeon.
+// (Engine.SkipDungeon), and the banner goes with the answer (0.4.5: no list of the quests kept after it). Inside the
+// instance the link is gone.
 #[test]
-fn dungeon_route_no_group_skip_it_at_the_run_names_the_quests_kept_soon_says_to_look_for_a_group() {
+fn dungeon_route_no_group_skip_it_at_the_run_skips_it_and_says_nothing_more() {
 	let out = run(r#"
 		Polestar.dungeonRoute = true
 		uistub.dungeonRun = { map = 36, name = "The Deadmines" }
-		uistub.dungeonKept = { "Oh Brother. . .", "Red Silk Bandanas" }
 		uistub.openTabs(TABS, 1)
 		local B = GF.parts.banner
 		local atRun = { B.Text:GetText(), B.Jump.Label:GetText(), B.Close:IsShown(), B.Jump.psDefault == true }
@@ -3224,19 +3192,7 @@ fn dungeon_route_no_group_skip_it_at_the_run_names_the_quests_kept_soon_says_to_
 		Polestar.Compat.IsInInstance = realInside
 		GF.Layout()
 		B.Jump:Click()
-		local call = lastCall("SkipDungeon")
-		local keptText, keptClose = B:IsShown() and B.Text:GetText(), B.Close:IsShown()
-		B.Close:Click()
-		local gone = B:IsShown()
-		uistub.dungeonRun = nil
-		uistub.dungeonSoon = { map = 43, name = "Wailing Caverns", steps = 3 }
-		GF.Layout()
-		local soon = { B:IsShown(), B.Text:GetText(), B.Jump:IsShown(), B.Close:IsShown() }
-		uistub.dungeonSoon = { map = 43, name = "Wailing Caverns", steps = 1 }
-		GF.Layout()
-		local oneAhead = B.Text:GetText()
-		B.Close:Click()
-		emit({ atRun = atRun, inside = inside, call = call, kept = keptText, keptClose = keptClose, gone = gone, soon = soon, oneAhead = oneAhead, soonAfter = B:IsShown() })"#)
+		emit({ atRun = atRun, inside = inside, call = lastCall("SkipDungeon"), after = B:IsShown() and B.psKind or false })"#)
 	.remove(0);
 	assert_eq!(
 		out["atRun"],
@@ -3249,24 +3205,17 @@ fn dungeon_route_no_group_skip_it_at_the_run_names_the_quests_kept_soon_says_to_
 	);
 	assert_eq!(out["inside"], false, "inside the instance the run's banner is gone");
 	assert_eq!(out["call"], json!(["SkipDungeon", 36]));
-	assert_eq!(out["kept"], "Kept in your log: “Oh Brother. . .”, “Red Silk Bandanas”\nIf you run it later, the dungeon's page has a hand-in guide for them.");
-	assert_eq!(out["keptClose"], true);
-	assert_eq!(out["gone"], false);
-	assert_eq!(out["soon"], json!([true, "Wailing Caverns in 3 steps: start looking for a group.", false, true]));
-	assert_eq!(out["oneAhead"], "Wailing Caverns next: start looking for a group.");
-	assert_eq!(out["soonAfter"], false, "closed for this dungeon");
+	assert_eq!(out["after"], false, "nothing follows the answer");
 }
 
-// Held back (Core/Init.lua's switch off, as it ships): whatever the engine says about a dungeon (a question, a run,
-// one soon) and a kept-quests notice left from before, the guide window shows none of the dungeon notices.
+// Held back (Core/Init.lua's switch off, as it ships): whatever the engine says about a dungeon (a question, a run),
+// the guide window shows none of the dungeon notices.
 #[test]
 fn held_back_the_guide_window_shows_no_dungeon_notice() {
 	let out = run(r#"
 		uistub.dungeonQuestion = { map = 36, name = "The Deadmines", quests = 2, runIn = 4 }
 		uistub.dungeonRun = { map = 36, name = "The Deadmines" }
-		uistub.dungeonSoon = { map = 43, name = "Wailing Caverns", steps = 1 }
 		uistub.openTabs(TABS, 1)
-		GF.notices.dungeonKept = { map = 36, titles = { "Red Silk Bandanas" } }
 		GF.Layout()
 		local B = GF.parts.banner
 		emit({ on = Polestar.dungeonRoute, kind = B:IsShown() and B.psKind or false })"#)
