@@ -2135,25 +2135,35 @@ function Walk.UnpricedTransfer(c, x, y, water, goalZ, from)
 end
 
 -- A measure is being taken (Nav/Travel.lua Travel.Waiting: a route held for its landing's walk).
+-- The measure the planner holds its route for: the one being taken, or one owed while the targets settle
+-- (Walk.measureQuiet), whose hold the measure then taken carries on.
+local function heldMeasure()
+	if measuring then return measuring end
+	local o = measureOwed
+	return o and o.quiet and o or nil
+end
+
 function Walk.MeasureBusy()
-	return measuring ~= nil
+	return heldMeasure() ~= nil
 end
 
 -- Seconds the planner has held its route for the measure being taken, counted from the first time it asks
 -- (Travel.Waiting): each measure has its own count, so a new measure of the same target holds afresh. 0 without one.
 function Walk.HeldFor()
-	if not measuring then return 0 end
-	measuring.heldAt = measuring.heldAt or GetTime()
-	return GetTime() - measuring.heldAt
+	local e = heldMeasure()
+	if not e then return 0 end
+	e.heldAt = e.heldAt or GetTime()
+	return GetTime() - e.heldAt
 end
 
 -- The planner stops holding its route for the measure being taken (Travel.Waiting, after 2 s of it): the places
 -- it has not priced yet keep their estimates until it lands (UnpricedTransfer), and the measure never holds the
 -- route again (Travel.lua plan). With `ask`, only whether it has: -> true once the measure being taken gave up.
 function Walk.GiveUp(ask)
-	if not measuring then return false end
-	if not ask then measuring.gaveUp = true end
-	return measuring.gaveUp == true
+	local e = heldMeasure()
+	if not e then return false end
+	if not ask then e.gaveUp = true end
+	return e.gaveUp == true
 end
 
 -- The walk from (c, wx, wy) to the measure's target (the player's walk when
@@ -2366,13 +2376,22 @@ function Walk.Measure(c, x, y, water, places, goalZ)
 	end
 	-- In a fight, or while the targets have not held still since one cut a measure short (Walk.measureQuiet): owed,
 	-- the plan keeps its estimates until it starts (Walk.MeasureOwed).
+	-- While the targets settle the route is held as for a measure being taken (Travel.Waiting), its hold carried on
+	-- by the measure once taken.
 	local quiet = (Walk.quietUntil or 0) - GetTime()
 	if inCombat() or quiet > 0 then
+		local was = measureOwed
 		measureOwed = { c = c, x = x, y = y, goalZ = goalZ, places = places }
-		if quiet > 0 then ns.After(quiet, Walk.MeasureOwed) end
-		return false
+		if inCombat() then return false end
+		measureOwed.quiet = true
+		if was and was.quiet and was.c == c and was.x == x and was.y == y and was.goalZ == goalZ then
+			measureOwed.heldAt, measureOwed.gaveUp = was.heldAt, was.gaveUp
+		end
+		ns.After(quiet, Walk.MeasureOwed)
+		return true
 	end
-	measureOwed = nil
+	local owed = Walk.owedHold or measureOwed
+	measureOwed, Walk.owedHold = nil, nil
 	-- Carried (Transit.Carried): nothing measured from a point the ride leaves (Walk:Refresh drops a measure under
 	-- way); the first plan once off measures.
 	local X = ns.Transit
@@ -2448,6 +2467,7 @@ function Walk.Measure(c, x, y, water, places, goalZ)
 		end
 	end
 	local mine = { c = c, x = x, y = y, goalZ = goalZ, water = water, pts = pts, si = si, sx = si and pts[si].x, sy = si and pts[si].y, city = city.At(c, x, y) }
+	if owed and owed.quiet then mine.heldAt, mine.gaveUp = owed.heldAt, owed.gaveUp end
 	measuring = mine
 	batch(P, mine, city.MeasureZ(P, c, x, y, goalZ))
 	return measuring == mine
@@ -3335,7 +3355,9 @@ function Walk.MeasureOwed()
 	-- character policy; only finished measures can be reused as evidence.
 	if tc == o.c and tx == o.x and ty == o.y and tz == o.goalZ then
 		local T = Nav.travel
+		Walk.owedHold = o
 		Walk.Measure(tc, tx, ty, T and T.IsGhost and T.IsGhost() or false, o.places, tz)
+		Walk.owedHold = nil
 	end
 end
 
