@@ -154,3 +154,44 @@ fn a_materials_tooltip_counts_what_the_material_rows_count() {
 	assert_eq!(out["wool"], json!([[0, 50, "Tailoring 75-150"]]));
 	assert_eq!(out["untracked"], json!(false));
 }
+
+// #4274: the shopping list opens away from the Auction House too: the guide window's menu has "Shopping list (N)"
+// while a profession guide with materials runs (N its materials still to buy), and the craft step's shopping list
+// line a button; both open the same window with the guide's materials. A guide with no materials has no entry.
+#[test]
+fn the_shopping_list_opens_from_the_guide_menu_and_the_craft_steps_shopping_line_4274() {
+	let out = run_in(
+		WORLD,
+		GUIDE,
+		r#"
+		local AU, GF, F = Polestar.UI.AuctionBuys, Polestar.UI.GuideFrame
+		local function shown()
+			F = PolestarAuctionBuys
+			local rows = {}
+			for _, row in ipairs(F and F.mrows or {}) do if row:IsShown() then rows[#rows + 1] = plain(row.Title:GetText()) end end
+			return { F ~= nil and F:IsShown(), rows }
+		end
+		local item = AU.ShoppingMenuItem()
+		r.menu = item and item.text or false
+		item.onClick(); stub.advance(0.5)
+		r.fromMenu = shown()
+		F:Hide()
+		E.Goto(4); stub.advance(0.5)
+		GF.Render(); GF.Layout()
+		local shopping = GF.RegionFrame("shopping")
+		r.button = shopping and shopping:IsShown() and shopping.Head.Open:IsShown() or false
+		if shopping then shopping.Head.Open:Click(); stub.advance(0.5) end
+		r.fromStep = shown()
+		Polestar.RegisterGuide({ id = "test/plain", pack = "test", title = "Plain", minLevel = 1, maxLevel = 10,
+			steps = { { goals = { { t = "accept", quest = 783, title = "A Threat Within" } } } } })
+		E.SetGuide("test/plain"); stub.advance(1)
+		r.plain = AU.ShoppingMenuItem() or false
+		"#,
+	);
+	assert_eq!(out["menu"], "Shopping list (2)", "Light Leather in 1-75 and Wool Cloth in 75-150: the Linen Cloth is gathered");
+	let want = json!([true, ["10 Light Leather", "50 Wool Cloth"]]);
+	assert_eq!(out["fromMenu"], want);
+	assert_eq!(out["button"], true, "the craft step's shopping list line has the button");
+	assert_eq!(out["fromStep"], want);
+	assert_eq!(out["plain"], json!(false), "no entry for a guide without materials");
+}

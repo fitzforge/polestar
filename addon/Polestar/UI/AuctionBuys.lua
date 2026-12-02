@@ -28,7 +28,9 @@
 --   the auction house". Under them, the running profession guide's materials
 --   to buy (Materials.BuyRows: their way is Buy, still to get after the bags,
 --   bank and mail), each with its range and price. Opened from the cards, the
---   guide window's menu and /polestar ah; at the Auction House it opens
+--   guide window's menu ("Auction house buys (N)", and "Shopping list" while a
+--   profession guide with materials runs), the profession step's shopping list
+--   line, Settings (Profession guides) and /polestar ah; at the Auction House it opens
 --   beside the game's window while either group has something to buy and goes
 --   with it. When supported, Search opens the native buy view or Auctionator
 --   with the count filled in (Materials.Search). One search is out at a time:
@@ -545,6 +547,15 @@ function AU.MenuItem()
 	local n = #AB().List("all")
 	if n == 0 then return nil end
 	return { text = format(L["Auction house buys (%d)"], n), icon = "icon-buy", onClick = AU.Show }
+end
+
+-- The guide window's menu while a profession guide with materials runs (Engine.MaterialRows): "Shopping list (N)",
+-- N the materials still to buy (Materials.BuyRows), or "Shopping list" with none left; the same window (#4274).
+function AU.ShoppingMenuItem()
+	local E = ns.Engine
+	if not (E and E.MaterialRows and E.MaterialRows()[1]) then return nil end
+	local n = #materials()
+	return { text = n > 0 and format(L["Shopping list (%d)"], n) or L["Shopping list"], icon = "icon-buy", onClick = AU.Show }
 end
 
 ---------------------------------------------------------------------------

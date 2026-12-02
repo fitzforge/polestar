@@ -455,6 +455,11 @@ local BUILTIN = {
 		{ kind = "toggle", key = "professions.altMaterials", label = L["Count my other characters' materials"], new = "0.4.0",
 			help = L["What your other characters of this realm and side hold counts toward what is still to get. Their counts show under a material either way; mail them over yourself."],
 			search = "alts, other characters, bank, mail, materials, reagents, count" },
+		-- The shopping list's window (UI/AuctionBuys.lua), also in the guide window's menu and on the step (#4274).
+		{ kind = "button", button = L["Show"], label = L["Shopping list"], new = "0.4.5",
+			help = L["What your profession guide still buys at the Auction House: each material, how many, and its price when known. The guide window's menu and the step's shopping list open it too."],
+			search = "shopping list, shopping, mats, materials, mats to buy, reagents, buy list, auction house, ah, profession, crafting",
+			onClick = function() if UI.AuctionBuys and UI.AuctionBuys.Show then UI.AuctionBuys.Show() end end },
 	} },
 	{ page = GUIDE, tab = L["Arrow & routes"], section = L["Arrow"], controls = {
 		H({ kind = "toggle", key = "nav.arrow", label = L["Show arrow"], move = "arrow", help = L["Points to the current goal. Off hides only the arrow: the route lines have their own switch, under Routes. Its look and colours are on the Arrow page."],
