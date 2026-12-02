@@ -10,6 +10,11 @@ Polestar's profession guides (`guides/forever/professions/`) are generated, neve
 | Herbalism + Alchemy, Mining + Blacksmithing, Mining + Engineering, Skinning + Leatherworking, Skinning + Cooking, Fishing + Cooking, Tailoring + Enchanting | `node tools/polestar.js profession gathering build` | `tools/lib/professions/pairs.js` over the two above (Fishing + Cooking: `pair-fishing.js` over `gathering/fish-rounds.js`) |
 | Herbalism + Mining | `node tools/polestar.js profession gathering build` | `tools/lib/professions/gathering/pair-gathering.js`: bands of both skills, the areas over both kinds' nodes (`areas.js`), ranked by the time both skills take to their targets; one skill goal per profession sharing a step's areas (`tests/profession-herbalism-mining.test.js`) |
 
+`profession gathering build --only fishing,skinning` (or `check --only ...`) builds just the guides named,
+by file name without `.guide`, each exactly as the whole build writes it, and leaves the others alone:
+the quick loop while changing one profession's route or areas (`tests/profession-only.test.js`). Run the
+whole build before committing a change to a shared generator file, which can move every guide.
+
 Every rule below is held by a test (`tests/profession-route.test.js`, `tests/profession-audit.test.js`,
 `tests/profession-pairs.test.js`, `tests/profession-gathering.test.js`, `tests/profession-getit.test.js`)
 or by the generator throwing at build time. A new profession guide, or a change to a generator, keeps all
