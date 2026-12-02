@@ -117,6 +117,7 @@ step Thistleshrub Valley
   kill 5485 quest 3362.2
   collect 8428 quest 2605.1 @29.2,66.1
   collect 8623 optional                 -- OOX-17/TN Distress Beacon, a rare drop
+  accept 351 optional
 
 step Tooga
   tip Tooga, a little turtle, wanders the west edge of the Thistleshrub Valley between several spots: the arrow goes from one to the next until you find him. Leave the Thistleshrubs (48-50) alone.
@@ -155,8 +156,8 @@ step Scrimshank's gear
   collect 8593 quest 10.1 @56.0,71.2
 
 step OOX-17/TN
+  when onquest 351
   tip Only with the distress beacon: OOX-17/TN sits south-east of Scrimshank's hive. Escort it north to Steamwheedle Port; its reward waits with Oglethorpe in Booty Bay.
-  accept 351 optional
   turnin 351 optional                   -- Homing Robot OOX-17/TN
   accept 648 optional
   complete 648 optional
@@ -235,6 +236,7 @@ step The Cauldron
   kill 5846 quest 7729.1
   kill 5844 quest 7729.2
   collect 11818 optional                -- Grimesilt Outhouse Key, a rare drop
+  accept 4451 optional
 
 step Kalaran Windblade
   turnin 3442
@@ -265,9 +267,9 @@ step Dark Iron Lookouts
   collect 18960 quest 7728.2
 
 step The Key to Freedom
+  when onquest 4451
   tip Only with the Grimesilt Outhouse Key: back east to the Wooden Outhouse at the dig site.
-  accept 4451 optional
-  turnin 4451 optional object 173265
+  turnin 4451 object 173265
 
 step Thorium Point
   tip Ride back north to Thorium Point.
