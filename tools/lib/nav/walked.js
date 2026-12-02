@@ -8,13 +8,15 @@
 //   w.at(c, wx, wy) -> { ground, tight, door, subzone }   voters at the point's column (zeros off the walked tiles)
 //   w.near(c, wx, wy, R, layer = 'ground') -> the most voters of a column within R yd
 //   w.steps(c, col, row) -> Map(k * 8 + direction -> [voters, tight voters]) of a tile
+//   w.tightStep(c, x1, y1, x2, y2) -> the voters who stepped between the two points' columns (neighbours) on short
+//     breadcrumb lines, either way; 0 for one column or columns apart
 //   lineCover(w, c, pts, { R, min }) -> { yards, covered, unwalked: [{ yards, from, to }] }: how much of a drawn
 //     line lies within R yd of a column min+ voters walked, and its stretches of UNWALKED_RUN yd or more nobody did
 
 const fs = require('node:fs');
 const path = require('node:path');
 const zlib = require('node:zlib');
-const { ADT, CELL, TILE_CELLS, COLUMNS } = require('./grid/format');
+const { ADT, CELL, TILE_CELLS, COLUMNS, DIRS } = require('./grid/format');
 
 const MAGIC = 0x4b575350; // "PSWK" little-endian
 const VERSION = 3;
@@ -79,6 +81,20 @@ function openWalked(dir) {
 		steps(c, col, row) {
 			const t = tile(c, col, row);
 			return t ? t.steps : new Map();
+		},
+		tightStep(c, x1, y1, x2, y2) {
+			const [gi, gj] = cell(x1, y1);
+			const [hi, hj] = cell(x2, y2);
+			const di = hi - gi;
+			const dj = hj - gj;
+			if ((!di && !dj) || Math.abs(di) > 1 || Math.abs(dj) > 1) return 0;
+			const one = (i, j, a, b) => {
+				const t = tile(c, Math.floor(i / TILE_CELLS), Math.floor(j / TILE_CELLS));
+				const d = DIRS.findIndex(([x, y]) => x === a && y === b);
+				const e = t && t.steps.get(((j % TILE_CELLS) * TILE_CELLS + (i % TILE_CELLS)) * 8 + d);
+				return e ? e[1] : 0;
+			};
+			return Math.max(one(gi, gj, di, dj), one(hi, hj, -di, -dj));
 		},
 	};
 }

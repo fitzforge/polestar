@@ -10,8 +10,9 @@
 //     2 x their distance + 2 yd (its links: walk, steps, stairs, falls, lifts) are a wall: through a wall, or onto
 //     another floor with no stair, door, lift or fall. modelWalls: those where either side is a model surface
 //     (FLAG.WMO: a building, a cave, a city). A sample with no surface near the chord is void (it is never a wall).
-//     opening(x, y): true where players go in and out (a recorded door: openingOf); a wall there is a doorway the
-//     grid closes (its frame lower than the grid's agent, a door it models shut), counted in opened, not walls.
+//     opening(x, y, px, py): true where players walk through (openingOf: a recorded door, or a step from the previous
+//     sample (px, py) players take); a wall there is a way the grid closes (a doorway whose frame is lower than the
+//     grid's agent, a door or a partition it models shut), counted in opened, not walls.
 //   onGrid(gridDir, c, a, b, opening) -> tight on the grid round that piece
 //   lineWalls(gridDir, c, pts, opening) -> { segments, walls, modelWalls, opened, wallAt, modelWallAt }   segments:
 //     the drawn segments judged (both ends with a height, 0.5 yd or longer: a lift ride or a fall is drawn in place);
@@ -20,9 +21,10 @@
 //     between indoor and outdoor ground (indoor(c, x, y, z): metrics.js indoorLayer, capitals apart), 1 yd samples;
 //     a miss is one whose 4 yd either side (tight) holds a wall: the line goes in or out through a wall, not a door.
 //     recorded: the crossings within OPEN_YD of a recorded door (never a miss).
-//   openingOf(walked, c) -> opening(x, y) for map c, or null without walked ground: a column within OPEN_YD where
-//     3+ established players went in or out (the walked ground's door layer: the indoors flag flipped; or its
-//     subzone layer: the subzone changed)
+//   openingOf(walked, c) -> opening(x, y, px, py) for map c, or null without walked ground: a column within OPEN_YD
+//     where 3+ established players went in or out (the walked ground's door layer: the indoors flag flipped; or its
+//     subzone layer: the subzone changed), or a step from (px, py) to (x, y) between neighbouring columns 3+ of them
+//     took on short breadcrumb lines (a line that short can't cut a wall's corner)
 // The grid is read per piece of at most PIECE yd with PAD yd round it, so a 7 km walk needs no 7 km graph.
 
 const STEP = 2; // yd between samples
@@ -39,6 +41,8 @@ function tight(g, a, b, opening = null) {
 	const n = Math.max(1, Math.ceil(L / STEP));
 	const bound = 2 * (L / n) + 2;
 	let prev = -1;
+	let px = null;
+	let py = null;
 	const out = { walls: 0, modelWalls: 0, opened: 0, voids: 0, at: null, modelAt: null };
 	for (let k = 0; k <= n; k++) {
 		const t = k / n;
@@ -59,7 +63,7 @@ function tight(g, a, b, opening = null) {
 		}
 		if (prev >= 0 && prev !== best) {
 			g.search([[prev, 0]], [best], { bound });
-			if (!(g.d(best) <= bound) && opening && opening(x, y)) out.opened++;
+			if (!(g.d(best) <= bound) && opening && opening(x, y, px, py)) out.opened++;
 			else if (!(g.d(best) <= bound)) {
 				const where = [+x.toFixed(1), +y.toFixed(1), +g.nz[best].toFixed(1)];
 				out.walls++;
@@ -71,6 +75,8 @@ function tight(g, a, b, opening = null) {
 			}
 		}
 		prev = best;
+		px = x;
+		py = y;
 	}
 	return out;
 }
@@ -158,7 +164,7 @@ function doors(gridDir, c, pts, indoor, opening = null) {
 			const hi = samples[Math.min(samples.length - 1, k + DOOR)].p;
 			const mid = samples[k].p;
 			if (opening && opening(mid[0], mid[1])) out.recorded++;
-			else if (onGrid(gridDir, c, lo, mid).walls || onGrid(gridDir, c, mid, hi).walls) {
+			else if (onGrid(gridDir, c, lo, mid, opening).walls || onGrid(gridDir, c, mid, hi, opening).walls) {
 				out.misses++;
 				out.missAt.push(mid.map((v) => +v.toFixed(1)));
 			}
@@ -171,7 +177,10 @@ function doors(gridDir, c, pts, indoor, opening = null) {
 function openingOf(walked, c) {
 	if (!walked) return null;
 	const { MIN_VOTERS } = require('../walked');
-	return (x, y) => walked.near(c, x, y, OPEN_YD, 'door') >= MIN_VOTERS || walked.near(c, x, y, OPEN_YD, 'subzone') >= MIN_VOTERS;
+	return (x, y, px = null, py = null) =>
+		walked.near(c, x, y, OPEN_YD, 'door') >= MIN_VOTERS ||
+		walked.near(c, x, y, OPEN_YD, 'subzone') >= MIN_VOTERS ||
+		(px !== null && walked.tightStep(c, px, py, x, y) >= MIN_VOTERS);
 }
 
 module.exports = { tight, onGrid, lineWalls, doors, openingOf, OPEN_YD };

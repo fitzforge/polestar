@@ -600,9 +600,10 @@ forge record walked --out ~/work/<you>/walked-71139 --builds 71139-
 - **Checks:** `nav eval --walked <dir>` (or `$POLESTAR_WALKED`) gives each route the share of its drawn line within
   10 yd of ground 3+ people walked and the yards of its 60+ yd stretches nobody walked: a long stretch nobody walks
   is a way players don't take (a face, a detour round a slope they go down). With `--walls` too, a wall or a
-  building entry within 3 yd of a door 3+ players use (the door or subzone layer) goes through that door: our grid
-  closes some doorways (a frame lower than its agent, a door modelled shut), so it is counted apart
-  (`wallsAtDoors`, `doorsRecorded`), not as a wall or a door missed. Compare such a run with a baseline run the
+  building entry within 3 yd of a door 3+ players use (the door or subzone layer), or a wall step 3+ of them take on
+  short breadcrumbs (the steps' tight voters), is walked through: our grid closes some doorways and partitions (a
+  frame lower than its agent, a door modelled shut), so it is counted apart (`wallsAtDoors`, `doorsRecorded`), not
+  as a wall or a door missed. Compare such a run with a baseline run the
   same way. `floorwalk.js --legs --walked <dir>` does the same for the arrow's legs.
 - **Joins:** `node tools/polestar.js nav walked joins --walked <dir> --out <file>` checks the walked ground against
   the walking maps through the router (nav eval's harness, `walkcheck`): every map cell 3+ players walk that the
