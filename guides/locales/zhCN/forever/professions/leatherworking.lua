@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn Leatherworking
 	-- {skill:165} Leatherworking
 	["Learn {skill:165}"] = "学习{skill:165}",
-	["No character level needed."] = "无需角色等级。",
+	["No character level needed."] = "无角色等级要求。",
 
 	-- Step 2: Buy 10 Salt
 	["Buy 10 Salt"] = "",
@@ -63,7 +63,7 @@ return {
 	-- Step 12: Buy 84 Coarse Thread
 	-- {item:2320} Coarse Thread
 	["Buy 84 {item:2320}"] = "",
-	["For the crafts to 150."] = "",
+	["For the crafts to 150."] = "用于把炼金术练到 150 点。",
 
 	-- Step 13: Buy 95 Salt
 	["Buy 95 Salt"] = "",
@@ -109,7 +109,7 @@ return {
 	-- Step 22: Craft 10 Embossed Leather Pants until 80
 	-- {spell:3759} Embossed Leather Pants
 	["Craft 10 {spell:3759} until 80"] = "",
-	["No points past 75 until Journeyman is trained."] = "",
+	["No points past 75 until Journeyman is trained."] = "学会中级炼金术后，技能才能超过 75 点。",
 
 	-- Step 23: Get 20 Medium Hides
 	-- plural, as words: Medium Hides = {item:4232} Medium Hide
@@ -292,7 +292,7 @@ return {
 	-- Step 60: Buy 85 Rune Thread
 	-- {item:14341} Rune Thread
 	["Buy 85 {item:14341}"] = "",
-	["For the crafts to 300."] = "用于后续制作（到300）。",
+	["For the crafts to 300."] = "用于把炼金术练到 300 点。",
 
 	-- Step 61: Get 504 Thick Leather
 	-- {item:4304} Thick Leather
@@ -722,7 +722,7 @@ return {
 	-- Step 206: Buy Pattern: Wicked Leather Gauntlets · Leonard Porter
 	-- {item:15725} Pattern: Wicked Leather Gauntlets · {npc:12942} Leonard Porter
 	["Buy {item:15725} · {npc:12942}"] = "",
-	["It binds when picked up."] = "",
+	["It binds when picked up."] = "拾取后绑定。",
 
 	-- Step 207: Buy Pattern: Wicked Leather Gauntlets · Werg Thickblade
 	-- {item:15725} Pattern: Wicked Leather Gauntlets · {npc:12943} Werg Thickblade

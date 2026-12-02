@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn Blacksmithing
 	-- {skill:164} Blacksmithing
 	["Learn {skill:164}"] = "学习{skill:164}",
-	["No character level needed."] = "无需角色等级。",
+	["No character level needed."] = "无角色等级要求。",
 
 	-- Step 2: Buy a Blacksmith Hammer
 	-- {item:5956} Blacksmith Hammer

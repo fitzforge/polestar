@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn Engineering
 	-- {skill:202} Engineering
 	["Learn {skill:202}"] = "学习{skill:202}",
-	["No character level needed."] = "无需角色等级。",
+	["No character level needed."] = "无角色等级要求。",
 
 	-- Step 2: Buy a Blacksmith Hammer
 	-- {item:5956} Blacksmith Hammer
@@ -28,7 +28,7 @@ return {
 	-- Step 5: Mine Chunk of Amber and Copper until Mining 50
 	-- {skill:186} Mining
 	["Mine Chunk of Amber and Copper until {skill:186} 50"] = "",
-	["Part of what the next crafts need; the rest after."] = "",
+	["Part of what the next crafts need; the rest after."] = "先采一部分后续制作所需的材料，剩下的稍后再采。",
 
 	-- Step 6: Mine 56 Rough Stone
 	-- {item:2835} Rough Stone

@@ -101,11 +101,11 @@ return {
 	["{area:442}: the coast and the woods"] = "{area:442}：海岸和树林",
 	-- {area:445} Cliffspring Falls
 	-- plural, as words: Rabid Thistle Bears = {npc:2164} Rabid Thistle Bear
-	["The furbolg camp and the Rabid Thistle Bears are in the woods south of town, and the bones lie on the beach south of town. The relics come from the Highborne ghosts of the Ruins of Ameth'Aran to the south-east, where Anaya's ghost also walks, and the mushrooms grow in the {area:445} cave to the north-east."] = "",
+	["The furbolg camp and the Rabid Thistle Bears are in the woods south of town, and the bones lie on the beach south of town. The relics come from the Highborne ghosts of the Ruins of Ameth'Aran to the south-east, where Anaya's ghost also walks, and the mushrooms grow in the {area:445} cave to the north-east."] = "熊怪营地和狂暴蓟熊都在镇南的树林里，骸骨在镇南的海滩上。遗物由镇东南方亚米萨兰废墟里的上层精灵幽灵掉落，安娜雅的幽灵也在那里游荡。蘑菇长在东北方 {area:445} 的洞穴里。",
 	["the corrupt furbolg camp south of town"] = "镇子南边被腐化的熊怪营地",
 	-- {npc:2164} Rabid Thistle Bear · {item:7586} Tharnariun's Hope · {npc:3701} Tharnariun Treetender
 	-- was: ["{npc:2164}: use {quest:2139} on it and lead it back to {npc:3701}"] = "{npc:2164}：对它使用{quest:2139}，再将它带回{npc:3701}处"
-	["{npc:2164}: use {item:7586} on it and lead it back to {npc:3701}"] = "",
+	["{npc:2164}: use {item:7586} on it and lead it back to {npc:3701}"] = "对 {npc:2164} 使用 {item:7586}，再把它带回 {npc:3701} 身边",
 	-- {npc:2164} Rabid Thistle Bear
 	["Capture a {npc:2164}"] = "捕捉一只{npc:2164}",
 	-- {quest:954} Bashal'Aran
@@ -130,7 +130,7 @@ return {
 	["{area:442}: the seal, the {npc:6788} and the pelts"] = "{area:442}：封印、{npc:6788} 和毛皮",
 	-- {item:5338} Ancient Moonstone Seal · {quest:956} Bashal'Aran · {npc:6788} Den Mother · {zone:1439} Darkshore
 	-- plural, as words: Moonstalker Sires = {npc:2237} Moonstalker Sire
-	["The {item:5338} drops from the satyrs of {quest:956}. The {npc:6788} lairs north-east of {quest:956}, and Moonstalker Sires and Matriarchs roam southern {zone:1439}."] = "",
+	["The {item:5338} drops from the satyrs of {quest:956}. The {npc:6788} lairs north-east of {quest:956}, and Moonstalker Sires and Matriarchs roam southern {zone:1439}."] = "{item:5338} 由 {quest:956} 一带的萨特掉落。{npc:6788} 的巢穴在 {quest:956} 东北方。月夜雄虎和月夜雌虎在 {zone:1439} 南部游荡。",
 	["the seal at the ancient flame"] = "远古火焰处的封印。",
 
 	-- Step 20: A Donation of Silk
@@ -166,11 +166,11 @@ return {
 
 	-- Step 29: Darnassus: Morrowgrain Research
 	-- {npc:9047} Jenal · {area:1658} Cenarion Enclave
-	["{npc:9047}, beside Fandral in the {area:1658}, takes the soil."] = "",
+	["{npc:9047}, beside Fandral in the {area:1658}, takes the soil."] = "{npc:9047} 在 {area:1658} 的范达尔身边，泥土交给他。",
 
 	-- Step 33: Darnassus: Morrowgrain Research
 	-- {quest:3764} Un'Goro Soil · {item:11040} Morrowgrain
-	["Each casing needs a seed packet and 2 {quest:3764}, only about one in three holds {item:11040} (1 to 5), and the pouch works once every 10 minutes."] = "",
+	["Each casing needs a seed packet and 2 {quest:3764}, only about one in three holds {item:11040} (1 to 5), and the pouch works once every 10 minutes."] = "每个草药包需要一包种子和2份 {quest:3764}。大约每三包中只有一包能开出 {item:11040}（1至5份）。袋子每10分钟只能使用一次。",
 	-- {item:11040} Morrowgrain
 	["{item:11040}: grow it here and open the casings"] = "{item:11040}：在这里种植，并打开外壳",
 

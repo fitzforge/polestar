@@ -9,130 +9,130 @@ return {
 	-- Step 1: Learn Fishing
 	-- {skill:356} Fishing
 	["Learn {skill:356}"] = "学习{skill:356}",
-	["No character level needed."] = "无需角色等级。",
+	["No character level needed."] = "无角色等级要求。",
 
 	-- Step 2: Buy a Fishing Pole
 	-- {item:6256} Fishing Pole
-	["Buy a {item:6256}"] = "",
-	["Equipped like a weapon while you fish."] = "",
+	["Buy a {item:6256}"] = "购买一根{item:6256}",
+	["Equipped like a weapon while you fish."] = "钓鱼时要像装备武器一样把鱼竿装备在手上。",
 
 	-- Step 3: Buy 2 Shiny Baubles
 	-- plural, as words: Shiny Baubles = {item:6529} Shiny Bauble
-	["Buy 2 Shiny Baubles"] = "",
+	["Buy 2 Shiny Baubles"] = "购买 2 个闪光的小珠",
 	-- {skill:356} Fishing
-	["A lure: +25 {skill:356} for ten minutes."] = "",
+	["A lure: +25 {skill:356} for ten minutes."] = "使用鱼饵后，{skill:356} +25，持续 10 分钟。",
 
 	-- Step 4: Equip the Fishing Pole
 	-- {item:6256} Fishing Pole
-	["Equip the {item:6256}"] = "",
+	["Equip the {item:6256}"] = "装备{item:6256}",
 	-- {skill:356} Fishing
-	["{skill:356} needs the pole in your hands."] = "",
+	["{skill:356} needs the pole in your hands."] = "手持鱼竿才能{skill:356}。",
 
 	-- Step 5: Fish lakes and coasts until 75 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
-	["Fish lakes and coasts until 75 · {skill:356}: Professions tab (K by default)"] = "",
-	["Every catch gives a point below 75."] = "",
-	["Cast, then right-click the bobber when it splashes."] = "",
+	["Fish lakes and coasts until 75 · {skill:356}: Professions tab (K by default)"] = "在湖泊或海岸钓鱼 至 75 · {skill:356}：专业技能页（默认 K 键）",
+	["Every catch gives a point below 75."] = "技能低于 75 时，每次钓上鱼都涨 1 点。",
+	["Cast, then right-click the bobber when it splashes."] = "先抛竿，等浮标溅起水花时右键点击浮标。",
 
 	-- Step 6: Reach level 10
-	["Reach level 10"] = "",
+	["Reach level 10"] = "角色达到 10 级",
 	-- {skill:356} Fishing
-	["Journeyman {skill:356} needs level 10."] = "",
+	["Journeyman {skill:356} needs level 10."] = "学习中级{skill:356}需要角色达到 10 级。",
 
 	-- Step 7: Train Journeyman Fishing
 	-- {skill:356} Fishing
-	["Train Journeyman {skill:356}"] = "",
+	["Train Journeyman {skill:356}"] = "学习中级{skill:356}",
 	-- {skill:356} Fishing
-	["Needs {skill:356} skill 50 and level 10."] = "",
+	["Needs {skill:356} skill 50 and level 10."] = "需要{skill:356}技能 50 点，且角色达到 10 级。",
 
 	-- Step 8: Buy 5 Nightcrawlers
 	-- {item:6530} Nightcrawlers
-	["Buy 5 {item:6530}"] = "",
+	["Buy 5 {item:6530}"] = "购买 5 份{item:6530}",
 	-- {skill:356} Fishing
-	["A lure: +50 {skill:356} for ten minutes."] = "",
+	["A lure: +50 {skill:356} for ten minutes."] = "使用鱼饵后，{skill:356} +50，持续 10 分钟。",
 
 	-- Step 9: Fish lakes and coasts until 150 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
-	["Fish lakes and coasts until 150 · {skill:356}: Professions tab (K by default)"] = "",
-	["With the lure on, these waters lose no fish."] = "",
+	["Fish lakes and coasts until 150 · {skill:356}: Professions tab (K by default)"] = "在湖泊或海岸钓鱼 至 150 · {skill:356}：专业技能页（默认 K 键）",
+	["With the lure on, these waters lose no fish."] = "给鱼竿装上鱼饵后，在这些水域钓鱼鱼就不会脱钩。",
 
 	-- Step 10: Reach level 20
-	["Reach level 20"] = "",
+	["Reach level 20"] = "角色达到 20 级",
 	-- {skill:356} Fishing
-	["Expert {skill:356} needs level 20."] = "",
+	["Expert {skill:356} needs level 20."] = "学习高级{skill:356}需要角色达到 20 级。",
 
 	-- Step 11: Buy Expert Fishing - The Bass and You · Old Man Heming, Booty Bay
 	-- {item:16083} Expert Fishing - The Bass and You · {npc:2626} Old Man Heming · {area:35} Booty Bay
-	["Buy {item:16083} · {npc:2626}, {area:35}"] = "",
-	["Sold there only, or at the Auction House."] = "",
+	["Buy {item:16083} · {npc:2626}, {area:35}"] = "购买{item:16083} · {npc:2626}，{area:35}",
+	["Sold there only, or at the Auction House."] = "只有这里的商人出售这本书，也可在拍卖行购买。",
 
 	-- Step 12: Read Expert Fishing - The Bass and You
 	-- {item:16083} Expert Fishing - The Bass and You
 	-- was: ["Buy and read {item:16083} (Expert {skill:356})"] = "购买并阅读{item:16083}（高级{skill:356}）"
-	["Read {item:16083}"] = "",
+	["Read {item:16083}"] = "阅读{item:16083}",
 	-- {skill:356} Fishing
-	["Teaches Expert {skill:356}: skill 125, level 20."] = "",
+	["Teaches Expert {skill:356}: skill 125, level 20."] = "阅读后可学会高级{skill:356}，需要技能 125 点、角色 20 级。",
 
 	-- Step 13: Buy 11 Bright Baubles
 	-- {item:6532} Bright Baubles
-	["Buy 11 {item:6532}"] = "",
+	["Buy 11 {item:6532}"] = "购买 11 份{item:6532}",
 	-- {skill:356} Fishing
-	["A lure: +75 {skill:356} for ten minutes."] = "",
+	["A lure: +75 {skill:356} for ten minutes."] = "使用鱼饵后，{skill:356} +75，持续 10 分钟。",
 
 	-- Step 14: Fish lakes and coasts until 225 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
-	["Fish lakes and coasts until 225 · {skill:356}: Professions tab (K by default)"] = "",
+	["Fish lakes and coasts until 225 · {skill:356}: Professions tab (K by default)"] = "在湖泊或海岸钓鱼 至 225 · {skill:356}：专业技能页（默认 K 键）",
 
 	-- Step 15: Reach level 35
-	["Reach level 35"] = "达到35级",
+	["Reach level 35"] = "角色达到 35 级",
 	-- {npc:12919} Nat Pagle
-	["{npc:12919}'s quest needs level 35."] = "",
+	["{npc:12919}'s quest needs level 35."] = "接取{npc:12919}的任务需要角色达到 35 级。",
 
 	-- Step 16: Accept Nat Pagle, Angler Extreme · Nat Pagle, Dustwallow Marsh
 	-- {quest:6607} Nat Pagle, Angler Extreme · {npc:12919} Nat Pagle · {zone:1445} Dustwallow Marsh
-	["Accept {quest:6607} · {npc:12919}, {zone:1445}"] = "",
-	["His island lies off the coast south of Theramore."] = "",
+	["Accept {quest:6607} · {npc:12919}, {zone:1445}"] = "接取{quest:6607} · {npc:12919}，{zone:1445}",
+	["His island lies off the coast south of Theramore."] = "他在塞拉摩岛南面近海的小岛上。",
 
 	-- Step 17: Fish a Sar'theris Striker · Desolace · Fishing: Professions tab (K by default)
 	-- {item:16968} Sar'theris Striker · {zone:1443} Desolace · {skill:356} Fishing
-	["Fish a {item:16968} · {zone:1443} · {skill:356}: Professions tab (K by default)"] = "",
-	["It bites only here, about one catch in five."] = "",
+	["Fish a {item:16968} · {zone:1443} · {skill:356}: Professions tab (K by default)"] = "钓一条{item:16968} · {zone:1443} · {skill:356}：专业技能页（默认 K 键）",
+	["It bites only here, about one catch in five."] = "这种鱼只能在这里钓到，约每五次上钩就有一次。",
 
 	-- Step 18: Buy 2 Bright Baubles
 	-- {item:6532} Bright Baubles
-	["Buy 2 {item:6532}"] = "",
+	["Buy 2 {item:6532}"] = "购买 2 份{item:6532}",
 	-- {zone:1444} Feralas
-	["Fish get away in {zone:1444} below 300."] = "",
+	["Fish get away in {zone:1444} below 300."] = "钓鱼技能低于 300 时，在{zone:1444}钓鱼会有鱼脱钩。",
 
 	-- Step 19: Fish a Feralas Ahi · Feralas · Fishing: Professions tab (K by default)
 	-- {item:16967} Feralas Ahi · {zone:1444} Feralas · {skill:356} Fishing
-	["Fish a {item:16967} · {zone:1444} · {skill:356}: Professions tab (K by default)"] = "",
+	["Fish a {item:16967} · {zone:1444} · {skill:356}: Professions tab (K by default)"] = "钓一条{item:16967} · {zone:1444} · {skill:356}：专业技能页（默认 K 键）",
 
 	-- Step 20: Fish a Savage Coast Blue Sailfin · Stranglethorn Vale · Fishing: Professions tab (K by default)
 	-- {item:16969} Savage Coast Blue Sailfin · {zone:1434} Stranglethorn Vale · {skill:356} Fishing
-	["Fish a {item:16969} · {zone:1434} · {skill:356}: Professions tab (K by default)"] = "",
+	["Fish a {item:16969} · {zone:1434} · {skill:356}: Professions tab (K by default)"] = "钓一条{item:16969} · {zone:1434} · {skill:356}：专业技能页（默认 K 键）",
 
 	-- Step 21: Fish a Misty Reed Mahi Mahi · Swamp of Sorrows · Fishing: Professions tab (K by default)
 	-- {item:16970} Misty Reed Mahi Mahi · {zone:1435} Swamp of Sorrows · {skill:356} Fishing
-	["Fish a {item:16970} · {zone:1435} · {skill:356}: Professions tab (K by default)"] = "",
+	["Fish a {item:16970} · {zone:1435} · {skill:356}: Professions tab (K by default)"] = "钓一条{item:16970} · {zone:1435} · {skill:356}：专业技能页（默认 K 键）",
 
 	-- Step 22: Hand in Nat Pagle, Angler Extreme · Nat Pagle, Dustwallow Marsh
 	-- {quest:6607} Nat Pagle, Angler Extreme · {npc:12919} Nat Pagle · {zone:1445} Dustwallow Marsh
-	["Hand in {quest:6607} · {npc:12919}, {zone:1445}"] = "",
+	["Hand in {quest:6607} · {npc:12919}, {zone:1445}"] = "交还{quest:6607} · {npc:12919}，{zone:1445}",
 
 	-- Step 23: Train Artisan Fishing
 	-- {skill:356} Fishing
-	["Train Artisan {skill:356}"] = "",
+	["Train Artisan {skill:356}"] = "学习专家级{skill:356}",
 	-- {npc:12919} Nat Pagle
-	["{npc:12919} teaches it after his quest."] = "",
+	["{npc:12919} teaches it after his quest."] = "交完任务后，{npc:12919}会传授这项技能。",
 
 	-- Step 24: Buy 16 Bright Baubles
 	-- {item:6532} Bright Baubles
-	["Buy 16 {item:6532}"] = "",
+	["Buy 16 {item:6532}"] = "购买 16 份{item:6532}",
 
 	-- Step 25: Fish lakes and coasts until 300 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
-	["Fish lakes and coasts until 300 · {skill:356}: Professions tab (K by default)"] = "",
+	["Fish lakes and coasts until 300 · {skill:356}: Professions tab (K by default)"] = "在湖泊或海岸钓鱼 至 300 · {skill:356}：专业技能页（默认 K 键）",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Any {skill:356} trainer of your faction teaches Apprentice {skill:356} (character level 5); the arrow picks the nearest. Buy a {item:6256} from a trade goods or fishing vendor and equip it."] = "本阵营任何{skill:356}训练师都能传授初级{skill:356}（角色等级5）；箭头会指向最近的一位。从商品商人或钓鱼商人处购买一根{item:6256}并装备。",
