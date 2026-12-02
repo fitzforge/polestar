@@ -1783,7 +1783,7 @@ fn founder_a_wave_from_the_rare_button_leaves_it_on_the_first_rare() {
 	// click's release must not move the cycle on, so the button shows the first rare, Narg. The game runs a frame
 	// between the press and the release, so when the press waved (the key, ActionButtonUseKeyDown on) the rebuilt
 	// list is in place when the release comes; a mouse click over the button acts on the release.
-	for (cvar, click) in [("1", "q.mouseClick(PolestarRareButton)"), ("1", "q.keyClick(PolestarRareButton)"), ("0", "q.mouseClick(PolestarRareButton)")] {
+	for (cvar, click) in [("1", "q.mouseClick(PolestarRareButton)"), ("1", "q.keyClick(PolestarRareButton)"), ("0", "q.mouseClick(PolestarRareButton)"), ("0", "q.keyClick(PolestarRareButton)")] {
 		let out = founder_wave_run(
 			&format!(
 				r#"
