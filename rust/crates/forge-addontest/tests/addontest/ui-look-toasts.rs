@@ -19,7 +19,12 @@ local HERE = { t = "kill", hereText = "Kill Kobold Vermin  8/10", yards = 50, st
 "#;
 
 fn run(script: &str) -> Vec<Value> {
-	emitted(&RunAddon { stubs: vec!["stub_world.lua"], addons: vec![Addon::name("Polestar")], script: format!("Polestar.CharState().welcomeSeen = 1 -- had Install: no card waits for it\nstub.login()\nPolestar.UI.LoadOptions()\n{HELPERS}\n{script}"), ..Default::default() })
+	emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		addons: vec![Addon::name("Polestar")],
+		script: format!("Polestar.CharState().welcomeSeen = 1 -- had Install: no card waits for it\nstub.login()\nPolestar.UI.LoadOptions()\n{HELPERS}\n{script}"),
+		..Default::default()
+	})
 }
 
 #[test]
