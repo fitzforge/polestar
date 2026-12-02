@@ -690,6 +690,7 @@ ns.RegisterCommand("perf", function(rest)
 		local text = ns.LoginTimes and ns.LoginTimes.Text()
 		if text then ns.Fire("SHOW_COPY", L["Polestar login times"], text) end
 	else
-		ns.Print(L["/polestar perf: on, off, report, reset or login"])
+		ns.Print(L["/polestar perf: on, off, report or reset"])
+		ns.Print(L["/polestar perf login: what this login or /reload cost Polestar"])
 	end
-end, L["Find what makes your game stutter: times Polestar's own work (on, off, report, reset; login: what this login cost)"], true)
+end, L["Find what makes your game stutter: times Polestar's own work (on, off, report, reset)"], true)
