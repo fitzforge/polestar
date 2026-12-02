@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn Leatherworking
 	-- {skill:165} Leatherworking
 	["Learn {skill:165}"] = "Lerne {skill:165}",
-	["No character level needed."] = "",
+	["No character level needed."] = "Es ist keine Charakterstufe erforderlich.",
 
 	-- Step 2: Learn Skinning
 	-- {skill:393} Skinning
@@ -34,7 +34,7 @@ return {
 	-- Step 6: Skin beasts of level 1-10 until Skinning 50
 	-- {skill:393} Skinning
 	["Skin beasts of level 1-10 until {skill:393} 50"] = "",
-	["Part of what the next crafts need; the rest after."] = "",
+	["Part of what the next crafts need; the rest after."] = "Ein Teil dessen, was die nächsten Herstellungen brauchen; den Rest danach.",
 
 	-- Step 7: Skin beasts of level 1-15 until Skinning 75
 	-- {skill:393} Skinning
@@ -379,18 +379,18 @@ return {
 	["No points past 225 until Artisan is trained."] = "",
 
 	-- Step 81: Choose your specialisation
-	["Choose your specialisation"] = "",
+	["Choose your specialisation"] = "Wähle deine Spezialisierung",
 	["Mail for hunters and shamans"] = "",
 	["Fire and nature resistance"] = "",
 	-- {item:8345} Wolfshead Helm
 	["Druid leather, {item:8345}"] = "",
-	["Not now"] = "",
+	["Not now"] = "Noch nicht",
 	-- {skill:165} Leatherworking
 	["Final once you finish its quest. Unlearning {skill:165} resets it."] = "Endgültig, sobald du ihre Quest abschließt. {skill:165} zu verlernen setzt es zurück.",
 
 	-- Step 82: Reach level 40
-	["Reach level 40"] = "",
-	["The quests ask for level 40."] = "",
+	["Reach level 40"] = "Erreiche Stufe 40",
+	["The quests ask for level 40."] = "Die Quests verlangen Stufe 40.",
 
 	-- Step 83: Accept Dragonscale Leatherworking
 	-- {quest:5141} Dragonscale Leatherworking
