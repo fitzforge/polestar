@@ -38,6 +38,7 @@ Polestar.Lookup.BuildGuide(kind, id) -> guide | nil, reason
 Polestar.RegisterGuide(guide) -> true | false, reason
 Polestar.Engine.SetGuide(guideId) -> true | false
 Polestar.API.ReplaceSteps(guideId, steps) -> true | false, reason
+Polestar.API.HeadsUpLine(owner, fn) -> true | false
 Polestar.Compat.IsOnQuest(questID) -> boolean
 Polestar.Compat.IsQuestCompleted(questID) -> boolean
 Polestar.Compat.IsQuestReadyForTurnIn(questID) -> boolean
@@ -118,6 +119,29 @@ when the guide is in the active tab, and `STEP_CHANGED` when the step shown
 changes; for a guide in another tab only `TABS_CHANGED`. After a `/reload`
 the guide is what your addon registers again, and the ticks and skips saved
 on it carry over to the steps it kept, as for any guide that changed.
+
+### A line on a dungeon heads-up
+
+`Polestar.API.HeadsUpLine(owner, fn)` registers one provider for your addon.
+`owner` is a nonempty string unique to your addon. Polestar calls
+`fn(dungeonKey)` when it builds a dungeon heads-up; return a short line of
+text, or `nil` for no line. Providers are called in owner-name order. A
+provider error or a non-string result leaves its line out without stopping
+the card or other providers. Only the first line of a string is shown.
+Registering the same owner replaces its provider; pass `nil` as `fn` to
+remove it. Returns `true`, or `false` for an invalid owner or provider. The
+registration lasts until reload. It does not show or refresh a card itself.
+Check that `API.HeadsUpLine` exists as well as `API.version`, since new calls
+can be added without raising the version.
+
+```lua
+local API = Polestar and Polestar.API
+if API and API.version == 1 and API.HeadsUpLine then
+    API.HeadsUpLine("MyGuildAddon", function(dungeonKey)
+        return guildDungeonLine(dungeonKey) -- a short string, or nil
+    end)
+end
+```
 
 ### Quest state
 

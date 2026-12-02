@@ -6,6 +6,8 @@
 -- test that pins them all is forge-addontest's api.rs.
 --
 --   API.version -> 1
+--   API.HeadsUpLine(owner, fn | nil) -> true | false
+--       add, replace or remove an addon's dungeon heads-up line provider
 --   API.ReplaceSteps(guideId, steps) -> true | false, reason
 --       a registered guide takes `steps` in place and for the session: same
 --       id, same tab, the player's place, done steps and skips kept
@@ -20,4 +22,28 @@ ns.API = API
 function API.ReplaceSteps(guideId, steps)
 	if ns.Dispatching() then return false, "busy" end
 	return ns.Engine.ReplaceSteps(guideId, steps)
+end
+
+-- One provider per addon owner; registering again replaces it, nil removes it.
+local headsUpLines = {}
+function API.HeadsUpLine(owner, fn)
+	if type(owner) ~= "string" or owner == "" or (fn ~= nil and type(fn) ~= "function") then return false end
+	headsUpLines[owner] = fn
+	return true
+end
+
+-- Providers are isolated: one addon's error cannot prevent the card or the
+-- other addons' lines from showing. Order stays stable across reloads.
+function ns.DungeonHeadsUpLines(key)
+	local owners, lines = {}, {}
+	for owner in pairs(headsUpLines) do owners[#owners + 1] = owner end
+	table.sort(owners)
+	for _, owner in ipairs(owners) do
+		local ok, line = pcall(headsUpLines[owner], key)
+		if ok and type(line) == "string" and line ~= "" then
+			line = line:match("^[^\r\n]+")
+			if line then lines[#lines + 1] = line end
+		end
+	end
+	return lines
 end
