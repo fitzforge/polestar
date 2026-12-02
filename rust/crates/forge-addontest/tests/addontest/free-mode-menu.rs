@@ -993,7 +993,8 @@ emit({ menuOff = menuOff, menuOn = menuOn, banner = banner, section = section, s
 }
 
 // While Free mode is on, a click on a held quest's pin on the world map pins it first; off, the pins carry no line for
-// it and a click does nothing of Free mode's (free when unused).
+// it and a click does nothing of Free mode's (free when unused). The minimap's copy of a pin takes no such click, so
+// its tooltip offers none.
 #[test]
 fn a_click_on_a_held_quest_s_pin_on_the_world_map_makes_it_free_mode_s_first_quest_and_again_unpins_it() {
 	let db = build_db(&fixture_dir());
@@ -1020,9 +1021,9 @@ local function pinOf(q)
 	end
 end
 local p7, p18 = pinOf(7), pinOf(18)
-local function lines(p)
+local function lines(p, owner)
 	local out = {}
-	local tt = { AddLine = function(_, text) out[#out + 1] = text end }
+	local tt = { AddLine = function(_, text) out[#out + 1] = text end, GetOwner = function() return owner end }
 	p.tooltip(tt)
 	return out[#out]
 end
@@ -1034,6 +1035,7 @@ local off = F.Pinned() or false
 F.Load()
 F.IsOn = function() return true end
 local hint = lines(p7)
+local hintMinimap = lines(p7, Minimap)
 p7.onClick("LeftButton")
 local first = F.Pinned()
 local hintPinned = lines(p7)
@@ -1048,7 +1050,7 @@ p7.onClick("LeftButton")
 local shifted = F.Pinned() or false
 IsShiftKeyDown = function() return false end
 p7.onClick("LeftButton", {})
-emit({ hintOff = hintOff, off = off, hint = hint, hintPinned = hintPinned, first = first, second = second, third = third, right = right, shifted = shifted, minimap = F.Pinned() or false })
+emit({ hintOff = hintOff, off = off, hint = hint, hintMinimap = hintMinimap, hintPinned = hintPinned, first = first, second = second, third = third, right = right, shifted = shifted, minimap = F.Pinned() or false })
 "#
 		.into(),
 		..Default::default()
@@ -1057,6 +1059,7 @@ emit({ hintOff = hintOff, off = off, hint = hint, hintPinned = hintPinned, first
 	assert_eq!(text(&o["hintOff"]), "  Kobold Vermin: 0/10", "off: the pin's tooltip ends at its progress");
 	assert_eq!(o["off"], false, "off: a click pins nothing");
 	assert_eq!(text(&o["hint"]), "Click to make it Free mode's first quest");
+	assert_eq!(text(&o["hintMinimap"]), "  Kobold Vermin: 0/10", "on the minimap, where a click does not pin, the tooltip offers none");
 	assert_eq!(o["first"], 7, "a click pins the quest");
 	assert_eq!(text(&o["hintPinned"]), "Click to unpin it from Free mode");
 	assert_eq!(o["second"], 18, "another quest's pin takes the first place");
