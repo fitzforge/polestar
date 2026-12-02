@@ -940,7 +940,7 @@ function R.Details()
 	for i, line in ipairs(ns.Perf and ns.Perf.ReportLines() or {}) do
 		add(d, i == 1 and "perfhead" or "perf", cut(line, LINE_MAX * 2))
 	end
-	-- What this session's login cost, when it was slow (Core/LoginTimes.lua).
+	-- What this session's login cost, when it was slow (Core/Perf.lua's login times).
 	local LT = ns.LoginTimes
 	for _, line in ipairs(LT and LT.Slow() and LT.Lines() or {}) do
 		add(d, "login", cut(line, LINE_MAX * 2))

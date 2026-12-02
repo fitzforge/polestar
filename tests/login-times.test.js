@@ -1,5 +1,5 @@
 'use strict';
-// What a login cost Polestar (addon/Polestar/Core/LoginTimes.lua, taken by
+// What a login cost Polestar (addon/Polestar/Core/Perf.lua's login times, taken by
 // Core/Init.lua every session): Polestar's files, the setup and login stages
 // with their slowest callbacks by file and line, the addons it loaded, and
 // the first 10 s in the world; /polestar perf login shows it to copy and

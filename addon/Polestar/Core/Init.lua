@@ -9,7 +9,7 @@
 
 local ADDON, ns = ...
 Polestar = ns
--- What the login costs Polestar, taken every session (Core/LoginTimes.lua
+-- What the login costs Polestar, taken every session (Core/Perf.lua's login times
 -- reads it): when its files began to load (debugprofilestop) and the Lua
 -- heap then; below, each lifecycle stage and its slowest callbacks, and the
 -- addons Polestar loads (ns.NoteLoad).
