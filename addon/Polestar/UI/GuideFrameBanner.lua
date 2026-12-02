@@ -193,8 +193,10 @@ ns.UI.GuideFrame.Part(function(GF)
 		if dq then return "dungeon", dq end
 		-- After "No group? Skip it": the quests kept in the log, until closed.
 		if ns.dungeonRoute and notices.dungeonKept then return "dungeonKept", notices.dungeonKept end
+		-- Its step still the one skipped: Free mode's next plan may put another quest at that number.
 		local k = notices.stepSkip
-		if k and g ~= nil and g.id == k.guideId and (not view or view.index ~= k.step) then return "stepSkip", k end
+		local kstep = k and g ~= nil and g.id == k.guideId and g.steps and g.steps[k.step]
+		if kstep and kstep.title == k.title and (not view or view.index ~= k.step) then return "stepSkip", k end
 		local s = notices.skipped
 		if s and g ~= nil and g.id == s.guideId and E.GetStepIndex() == s.to then return "skipped", s end
 		-- At the live step's group quest answered "do": "No group? Skip it" (closed: for that quest, this session).
