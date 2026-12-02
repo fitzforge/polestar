@@ -1452,6 +1452,9 @@ builders.spawn = function(ctx, row)
 	local e = ctx.entity
 	if ctx.kind == "rare" or (e and e.rare) then
 		goals[2] = at({ t = "kill", target = e.name, npc = e.id, optional = true }, row)
+	elseif ctx.kind == "npc" and e and Lookup.HostileNpc(e, ctx.player) then
+		-- A manual kill keeps the farm open after reaching the spawn.
+		goals[2] = at({ t = "kill", target = e.name, npc = e.id }, row)
 	elseif ctx.kind == "object" or ctx.kind == "treasure" then
 		goals[2] = at({ t = "interact", object = e.id, objName = e.name, optional = true }, row)
 	end
