@@ -3074,7 +3074,7 @@ function Dungeons.PickupsGuide(id)
 			if #carried > 0 then note(format(L["%s: %s"], name, format(L["In your log already: %s"], table.concat(carried, ", ")))) end
 			local watched = {}
 			for _, w in ipairs(plan.waiting) do
-				note(format(L["Comes back at level %d: %s"], w.level, ns.Quoted(w.quest.title) or ""), true)
+				note(format(L["%s: %s"], name, format(L["Comes back at level %d: %s"], w.level, ns.Quoted(w.quest.title) or "")), true)
 				watched[#watched + 1] = { id = w.quest.id, title = w.quest.title, level = w.level }
 			end
 			Dungeons.watch[key] = watched
