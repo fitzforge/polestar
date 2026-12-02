@@ -543,6 +543,8 @@ Polestar.HandlerPlace(kind, where, fn) -> at, of | nil   -- fn's place among the
 Polestar.NoteMadeAt(fn, from) -> fn / MadeAt(fn) -> site | nil   -- where a callback run through a shared function was made (past Init.lua and `from`), for the perf probe's names
 Polestar.Perf.Start() / Stop() / Reset() / IsOn() / Ran() / Cost()   -- the perf probe (/polestar perf); Cost: ms a call
 Polestar.Perf.ReportText() / ReportLines()   -- all it measured / the report's section; nil when it has not run this session
+Polestar.LoginTimes.Lines() / Text() / Slow()   -- what this session's login cost (Core/Perf.lua's login times, always taken): /polestar perf login; the report's lines when Slow()
+Polestar.LoadNoted(load, name) -> pcall's returns   -- LoadAddOn(name) timed for the login times (Polestar's on-demand loads, Polestar_Nav's continent parts)
 Polestar.DiscordURL           -- the Polestar Discord's invite
 ```
 
