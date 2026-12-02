@@ -1,7 +1,7 @@
 {
   "about": "Guides written by forge build (`forge guide publish`), each with its SHA-256. Never edit them, or this file: CI fails a pull request that does (tests/generated-guides.test.js). docs/FORGE.md, \"Fixing a generated guide\", says where a fix goes.",
   "files": {
-    "forever/alliance/02-westfall.guide": "bade49fa00604687ba9d7cc97788a16ed75245934b06921943a41911b3776e27",
+    "forever/alliance/02-westfall.guide": "495187f19d21a194a4e7e870e3a484f78d343963b9b916ac8f19a350f15ff468",
     "forever/alliance/03-darkshore-return.guide": "d21b86658ee22b0ffd8c99e9a364c7e4f2cd9883cd19a120e7e59355d6340875",
     "forever/alliance/03-darkshore.guide": "def17e88c50fee6b7bce1a02fc3e620d4d7e73f4223a66354b19152b9efefdfc",
     "forever/alliance/03-loch-modan.guide": "94915127f3f2f4c2ba1380a25be98566e1cd7465f48e2c53b310f618757be97e",
@@ -12,13 +12,13 @@
     "forever/alliance/07-thousand-needles.guide": "cf621da2eb2adc11d311b827b93e42750cb53a5f89b6887f7626a75aa9943fc1",
     "forever/alliance/30-40/01-hillsbrad-foothills.guide": "10629d052404d1642901c7e10a5678df13d8ef740420bfb5e4732b8a9e7e4aef",
     "forever/alliance/30-40/02-desolace.guide": "e7bdab21843f1e85be32b5eecf59bd49d655afb964b5de881014051b075d6dc3",
-    "forever/alliance/30-40/03-ashenvale.guide": "65102b5a177127c825d535b45778cf7f2bab1240bf175f143c5d1c20ff22afe5",
+    "forever/alliance/30-40/03-ashenvale.guide": "a71cbbe744baa50c22f767b87e8d7c4df4a168f18c8685d3570bca0662ab1074",
     "forever/alliance/30-40/04-stranglethorn-vale.guide": "d7b8c3870994c162607e2ce851ee8650b70461c20527c9ef00d11127578210ae",
     "forever/alliance/30-40/04b-stranglethorn-vale.guide": "dcd0e546e04ef5b8fafde845065968a507c66850996d1c79b6d9034e037fb9d2",
     "forever/alliance/30-40/05-arathi-highlands.guide": "da88aa18491b5961841236672a74ba3e00dea71d2cbe5202b8c57d58d026da88",
     "forever/alliance/30-40/06-badlands.guide": "bc7eadead14f11528032b82ca144ee6c0849da3397b043170ac6227a8bb47f4f",
     "forever/alliance/30-40/06b-desolace.guide": "c92bf538a4477fd97f17856ec4d4c12090c8fdd6ade1f0c70f6f2e3fc9cfbfe1",
-    "forever/alliance/40-50/01-stranglethorn-vale.guide": "00847925816fa5fc10e145b9d584cc01cdee2dfde20780e55a01ce380fabd12d",
+    "forever/alliance/40-50/01-stranglethorn-vale.guide": "80ef7868ab0fffd76006d7558da16f9961a724b3020f71c30ca5eefbb39adbc9",
     "forever/alliance/40-50/01b-riverglades.guide": "11b0578170fb0b087324053d1016140b95010a8ce95c431023ce779523632f31",
     "forever/alliance/40-50/02-badlands.guide": "d3136fbadf8dc9e55b555fe01c0ddc5f69ac397eda132cb5e9708d1e18e33841",
     "forever/alliance/40-50/03-feralas.guide": "2668562273b9b3348b921cb37111afdb678e42bb80168d46d5a810dbfc80e4c0",
@@ -40,7 +40,7 @@
     "forever/horde/02-the-barrens.guide": "7b6754c9542af0881b5ea179ad0275c91e8eb0e0c8e2fd42d97d643070cef6ef",
     "forever/horde/03-silverpine-forest.guide": "f323c5e9ee06ab1179818ef9d163e193686670c70fef03f9bec3aa9d5f027b1a",
     "forever/horde/04-the-barrens.guide": "da05eb273f629bada0526d768ea67b363d2b7915e8bdb5a260b06a01fd3d1ec4",
-    "forever/horde/05-stonetalon-mountains.guide": "b306622ea71547337dd476ed061223e39ee90b3be02f4cec40e102e406dea5b6",
+    "forever/horde/05-stonetalon-mountains.guide": "e5569f0e1fcc626fbe5428dd989810a2a40cdeb881d6c1569911689d5560bf2f",
     "forever/horde/06-hillsbrad-foothills.guide": "5d3856fa9daec610b7818a0fb447083987fb83344c1a0025fcb6f51d01629b81",
     "forever/horde/07-ashenvale.guide": "8f01a06c558921b3523af68cb13eb6ccedb5596aca223e5a710b12de643313f2",
     "forever/horde/30-40/01-hillsbrad-foothills.guide": "3bbfe7831199d396947d9a6b4a7ff206cd382851b24a201a40f149f21ffd6799",
@@ -49,12 +49,12 @@
     "forever/horde/30-40/04-dustwallow-marsh.guide": "f78d07b5a8c11aaf08d4306a50c639bfd4522deee38bbec4712f97a7e4b54402",
     "forever/horde/30-40/05-arathi-highlands.guide": "fbd5c62cfd50b0e360d525fbc321ea5779fadc712ed82ca68954c799c5dad59d",
     "forever/horde/30-40/06-badlands.guide": "de875a43265f28268d62439325554a7f798a1b2baedb29a4bfa0b80de98ce555",
-    "forever/horde/40-50/01-stranglethorn-vale.guide": "db1495fe496356cbae1df5141355548492b0bc381e0aa889295c11bd0efaaf41",
+    "forever/horde/40-50/01-stranglethorn-vale.guide": "15fa1926b6d5388e0e195392eb6aa0bf179aa5c3f745471bb20fec9ba67c9b02",
     "forever/horde/40-50/01b-riverglades.guide": "5c2ba608f8ae8b21a80951b7b475711a26bc64c2e263cc833871f577c43bb413",
     "forever/horde/40-50/02-feralas.guide": "2921e2e2e21b4ea86586d0cfac91dec72c60af85e98f0c33756827b4b023fce2",
     "forever/horde/40-50/03-feralas.guide": "2beb2417b86b216fd38899ea04acf3412266b37c204d0fb4cb4b167a7135442c",
-    "forever/horde/40-50/04-tanaris.guide": "8b18bc8ff92e926e8f99e48c656c46f3f217bc8efef9498d33ef5c539028782d",
-    "forever/horde/40-50/05-the-hinterlands.guide": "fcb129cacf4f3e21239918599f18bd1bd4f4a45ba9b473da90b39f4175749548",
+    "forever/horde/40-50/04-tanaris.guide": "9fee2a273cc8dbe97f1d2c1c28b52fac447a245b447f65a0f6795b9d18b2293e",
+    "forever/horde/40-50/05-the-hinterlands.guide": "2d8c7a60d44545f8ce72874e180b83845dc19be2a54a15982d34919f4c9be152",
     "forever/horde/40-50/06-azshara.guide": "abd54b06a6e73c3b38e2400996625f96f955b136dd67afd2cb717ff8f5eb0cfc",
     "forever/horde/50-60/01-un-goro-crater.guide": "9324691424012601c68673ffa50c352d77ced3f7adc581bcc913057584a191dd",
     "forever/horde/50-60/02-felwood.guide": "8c2890c3dbe34516c9d71e7e6a7247379801c2d50a457c51804f7acd3ef900c8",
@@ -68,6 +68,6 @@
     "forever/horde/tauren/01-mulgore.guide": "a81a390d064b217c6ed1bb544f73479acf69970a6b3c9c3112813c45d1706d1e",
     "forever/horde/troll/01-durotar.guide": "1baabf31887f15d024e5fabc4e4f3e9f29dd81d7c94ab61ab003f72792af7225",
     "forever/horde/undead/01-tirisfal-glades.guide": "ef0d1d66d269ff8dfd0c9bc768d6505f895841e445cb1ee37d30e2f1759526d5",
-    "legs.json": "7baedd1ab4c4100b9e744da67f743505735e7e8b6da7a85cf1373e85c8ee9317"
+    "legs.json": "16aa2af405ad13dd04bbd9e809dd35373bcd4b15eef94a28598a1461b94f5276"
   }
 }

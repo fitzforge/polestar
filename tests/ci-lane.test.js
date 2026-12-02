@@ -1,8 +1,8 @@
 'use strict';
 // tools/ci-lane.js and the pull request workflows it serves (docs/CI.md, "Lanes"): which changes take ci.yml's
 // docs, part or full lane and forge.yml's run, addon or skip lane, that the Tests and Format, lints, tests jobs
-// report on every pull request and run every step in a lane, that the Rust suites run on every document their
-// tests read, and that a newer push cancels a pull request's older run.
+// report on every pull request and run every step in a lane, that the addon test shards run every test once, that
+// the Rust suites run on every document their tests read, and that a newer push cancels a pull request's older run.
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
@@ -10,10 +10,17 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { lane, forgeLane, guideTextLocales, areaOf, isDocPath, globRe, DOCS_TESTS, FORGE_PATHS, RUST_PATHS } = require('../tools/ci-lane');
+const { tmpdir } = require('./helpers/tmp');
 
 const ROOT = path.join(__dirname, '..');
 const WORKFLOWS = path.join(ROOT, '.github', 'workflows');
 const workflow = (name) => fs.readFileSync(path.join(WORKFLOWS, name), 'utf8');
+// A workflow's job by its id: the lines under it, four spaces in.
+const jobOf = (text, name) => {
+	const m = new RegExp(`^ {2}${name}:\\n((?: {4}.*\\n|\\s*\\n)*)`, 'm').exec(text);
+	assert.ok(m, `a ${name} job`);
+	return m[1];
+};
 
 test('documentation alone takes the docs lane; guides, Lua, data and fragments the part lane; anything else the full lane', () => {
 	const docs = lane(['README.md', 'docs/CI.md', 'docs/preview/settings-theme.svg', '.github/ISSUE_TEMPLATE/bug.yml', '.github/pull_request_template.md']);
@@ -187,11 +194,7 @@ test("forge.yml's Format, lints, tests: reports on every pull request, the base'
 	assert.match(text, /^ {2}pull_request:\s*$/m, 'every pull request starts forge.yml');
 	assert.match(text, /^ {4}name: Format, lints, tests$/m, 'the required check keeps its name');
 	assert.match(text, /node "\$base\/tools\/ci-lane\.js" --forge --github/, "the lane comes from the base's copy of the script");
-	const job = (name) => {
-		const m = new RegExp(`^ {2}${name}:\\n((?: {4}.*\\n|\\s*\\n)*)`, 'm').exec(text);
-		assert.ok(m, `forge.yml has a ${name} job`);
-		return m[1];
-	};
+	const job = (name) => jobOf(text, name);
 	const check = job('check');
 	assert.match(check, /^ {4}needs: \[lane, rust, addontest-bin, addontest\]$/m, 'the check waits for every job a lane runs');
 	assert.match(check, /^ {4}if: \$\{\{ !cancelled\(\) \}\}$/m, 'the check runs whatever the other jobs did, so it always reports');
@@ -202,6 +205,47 @@ test("forge.yml's Format, lints, tests: reports on every pull request, the base'
 	assert.match(job('addontest-bin'), /^ {4}if: needs\.lane\.outputs\.forge == 'run' \|\| needs\.lane\.outputs\.forge == 'addon'$/m);
 	assert.match(job('addontest'), /^ {4}needs: \[lane, addontest-bin\]$/m);
 	assert.match(job('rust'), /--exclude forge-addontest/, 'the Rust suites leave the Lua tests to the addontest jobs');
+});
+
+// The addon's Lua tests: as few jobs as cover them (each job waits in the queue and checks out on its own), so the
+// crate's unit tests and the scenes share the first shard with its part of addontest's tests. The Test step's
+// script, run on stand-in binaries: every addontest test in exactly one shard, the unit tests and scenes once, and
+// a failing unit test still lets the shard's addontest tests run (and fails the shard).
+test("forge.yml's addon test shards: three jobs, every test in exactly one, the unit tests and scenes in the first", () => {
+	const job = jobOf(workflow('forge.yml'), 'addontest');
+	const shards = JSON.parse(/^ {8}shard: (\[.*\])$/m.exec(job)[1]);
+	assert.deepEqual(shards, [1, 2, 3], 'three addon test jobs');
+	assert.match(job, new RegExp(`^ {4}name: Addon tests \\$\\{\\{ matrix\\.shard \\}\\}/${shards.length}$`, 'm'));
+	const script = /^ {8}run: \|\n((?: {10}.*\n)+)/m.exec(job)[1].replace(/^ {10}/gm, '');
+	const tmp = tmpdir('addontest-shards-');
+	const bin = path.join(tmp, 'target', 'addontest-bin');
+	const crate = path.join(tmp, 'crates', 'forge-addontest');
+	fs.mkdirSync(bin, { recursive: true });
+	fs.mkdirSync(crate, { recursive: true });
+	const log = path.join(tmp, 'ran.txt');
+	const names = Array.from({ length: 50 }, (_, i) => `mod${i % 7}::test_${i}`);
+	fs.writeFileSync(path.join(bin, 'addontest'), `#!/usr/bin/env bash\nif [ "$1" = --list ]; then printf '%s: test\\n' ${names.join(' ')}; echo; echo '50 tests, 0 benchmarks'; exit 0; fi\nshift; for n in "$@"; do echo "addontest $n" >> "${log}"; done\n`);
+	for (const unit of ['forge_addontest', 'scenes']) fs.writeFileSync(path.join(bin, unit), `#!/usr/bin/env bash\necho ${unit} >> "${log}"\nexit "\${FAIL_UNIT:-0}"\n`);
+	const run = (shard, env = {}) => spawnSync('bash', ['-e', '-o', 'pipefail', '-c', script], { cwd: crate, env: { ...process.env, SHARD: String(shard), ...env }, encoding: 'utf8' });
+	for (const k of shards) {
+		const r = run(k);
+		assert.equal(r.status, 0, r.stdout + r.stderr);
+	}
+	const ran = fs.readFileSync(log, 'utf8').trim().split('\n');
+	assert.deepEqual(ran.filter((l) => l.startsWith('addontest ')).map((l) => l.slice(10)).sort(), [...names].sort(), 'every addontest test once');
+	assert.deepEqual(ran.filter((l) => !l.startsWith('addontest ')).sort(), ['forge_addontest', 'scenes'], 'the unit tests and the scenes once');
+	fs.rmSync(log);
+	const r = run(1, { FAIL_UNIT: '1' });
+	assert.equal(r.status, 1, 'a failing unit test fails the shard');
+	assert.ok(fs.readFileSync(log, 'utf8').includes('addontest mod'), "and the shard's addontest tests still run");
+});
+
+test("forge.yml builds no tool from source: wasm-pack is the release's prebuilt binary at a pinned version", () => {
+	const text = workflow('forge.yml');
+	assert.doesNotMatch(text, /cargo install/);
+	const wasm = jobOf(text, 'wasm');
+	assert.match(wasm, /^ {6}- uses: taiki-e\/install-action@[0-9a-f]{40} # v[\d.]+\n {8}with:\n {10}tool: wasm-pack@\d+\.\d+\.\d+$/m);
+	assert.match(wasm, /run: wasm-pack build /);
 });
 
 test('every pull request workflow cancels its run for the same pull request when a newer push comes', () => {
@@ -242,4 +286,21 @@ test('every check next requires reports for a merge group, from a workflow that 
 	assert.match(mq, /^on:\n {2}merge_group:\n\n/m, 'merge-queue.yml starts on merge groups only');
 	assert.doesNotMatch(mq, /actions\/checkout|uses:/, 'merge-queue.yml runs no code from the repository');
 	assert.match(workflow('forge.yml'), /^ {4}if: github\.event_name == 'push'$/m, 'the release builds run on pushes only, not for merge groups');
+});
+
+// The forge and addon test binary caches are keyed by git's ids of the rust/ tree and the client stub's
+// simulate.lua, read from the checked-out commit: instant, where hashFiles('rust/**') read every file and timed
+// out at 120 s on a busy self-hosted runner. Every workflow computes them alike, so one run's cache serves the others.
+test('the forge and addon test binary cache keys are git object ids of rust/ and the stub, alike in every workflow', () => {
+	const want = (prefix) => `run: |\n${' '.repeat(10)}rust=$(git rev-parse HEAD:rust)\n${' '.repeat(10)}stub=$(git rev-parse HEAD:tests/lua/simulate.lua)\n${' '.repeat(10)}echo "key=${prefix}-$rust-$stub" >> "$GITHUB_OUTPUT"\n`;
+	const seen = [];
+	for (const f of fs.readdirSync(WORKFLOWS).filter((n) => /\.ya?ml$/.test(n))) {
+		const text = workflow(f);
+		assert.doesNotMatch(text, /hashFiles\('rust\/\*\*'/, `${f}: no hashFiles walk over rust/`);
+		for (const m of text.matchAll(/key=(forge-quick|addontest-bin)-(\$\{\{ runner\.os \}\}|Linux)-/g)) {
+			assert.ok(text.includes(want(`${m[1]}-${m[2]}`)), `${f}: the ${m[1]} key from git's ids`);
+			seen.push(`${f} ${m[1]}`);
+		}
+	}
+	for (const f of ['ci.yml forge-quick', 'ci-data.yml forge-quick', 'next-gates.yml forge-quick', 'forge.yml addontest-bin', 'next-gates.yml addontest-bin']) assert.ok(seen.includes(f), `${f}: ${seen}`);
 });

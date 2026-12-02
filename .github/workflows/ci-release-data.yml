@@ -107,7 +107,10 @@ jobs:
       - name: Forge cache key
         id: forgekey
         if: steps.plan.outputs.run == 'yes'
-        run: echo "key=forge-quick-Linux-${{ hashFiles('rust/**', 'tests/lua/simulate.lua') }}" >> "$GITHUB_OUTPUT"
+        run: |
+          rust=$(git rev-parse HEAD:rust)
+          stub=$(git rev-parse HEAD:tests/lua/simulate.lua)
+          echo "key=forge-quick-Linux-$rust-$stub" >> "$GITHUB_OUTPUT"
 
       - name: Forge (cache)
         id: forgecache
