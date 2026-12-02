@@ -115,6 +115,20 @@ test('nav eval --reach: guide goals within 3 yd and 3 yd of height are one place
 	assert.deepEqual(places.find((p) => p.z === 30).steps, { Alliance: 1, Horde: 1 });
 });
 
+test('nav eval --reach: an area goal carries the radius of its spawn place nearest its point as its spread; an explore goal 25 yd; an NPC none', () => {
+	const { collectPlaces } = require('../tools/lib/nav/eval/reach');
+	const geo = { toWorld: (map, x, y) => ({ c: 0, wx: x * 100, wy: y * 100 }), toMap: () => null, containing: () => [], zoneName: () => null };
+	const guides = [{ id: 'g', steps: [{ goals: [
+		{ t: 'kill', map: 1, x: 10, y: 10, spotsPacked: '10.1,10,,40,5;30,30,,90,2' },
+		{ t: 'explore', map: 1, x: 50, y: 50 },
+		{ t: 'turnin', map: 1, x: 70, y: 70, z: 1, npc: 1, npcName: 'N' },
+	] }] }];
+	const spread = (x) => collectPlaces({ guides, geo, spawnz: { npc: {}, object: {} } }).find((p) => p.x === x * 100).spread;
+	assert.equal(spread(10), 40);
+	assert.equal(spread(50), 25);
+	assert.equal(spread(70), 0);
+});
+
 test('eval harness: an error reported during a query makes that query not ok and never reaches the next one', { skip: noLua }, () => {
 	const { runRoutes } = require('../tools/lib/nav/eval/run');
 	const navDir = twoClusterFolder();
