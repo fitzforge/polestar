@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn Alchemy
 	-- {skill:171} Alchemy
 	["Learn {skill:171}"] = "{skill:171} lernen",
-	["No character level needed."] = "",
+	["No character level needed."] = "Es ist keine Charakterstufe erforderlich.",
 
 	-- Step 2: Buy 54 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
@@ -78,7 +78,7 @@ return {
 	["Get 56 {item:2449}"] = "",
 
 	-- Step 17: Learn Elixir of Minor Fortitude
-	["Taught at 55, earlier in the guide."] = "",
+	["Taught at 55, earlier in the guide."] = "Du lernst das schon früher im Guide bei 55.",
 
 	-- Step 18: Craft 28 Elixirs of Minor Fortitude until 90
 	["Craft 28 Elixirs of Minor Fortitude until 90"] = "",

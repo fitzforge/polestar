@@ -262,11 +262,8 @@ local function lightTracker(s, kind, f, fight)
 	s:Light(k .. "outline", unpack(titles))
 	s:Light(k .. "bodySize", unpack(bodies))
 	if kind == "flight" then s:Light("trackers.flight.format", t.titles[1]) end
-	-- The dungeon tracker's list (what is left, the bosses with no quests): the whole panel.
-	if kind == "dungeon" then
-		s:Light("trackers.dungeon.compact", f)
-		s:Light("trackers.dungeon.bossesAlone", f)
-	end
+	-- The dungeon tracker's list (what is left): the whole panel.
+	if kind == "dungeon" then s:Light("trackers.dungeon.compact", f) end
 end
 
 -- A band of trackers (UI.Preview.Band): kinds (their sandbox panels), with
@@ -584,15 +581,12 @@ local function dungeonOff() return TR.Get("dungeon", "enabled") == false end
 panelPage(DUNGEON, "dungeon", L["dungeon tracker"], {
 	section = L["Dungeon tracker"], preview = function(view) return TR.Preview(view, "dungeon") end, move = "dungeonTracker",
 	toggle = { kind = "toggle", key = "trackers.dungeon.enabled", label = L["Dungeon tracker"], new = "0.4.4",
-		help = L["Inside a dungeon or raid where you hold its quests: what is left for them, the bosses in kill order, and what to loot. It docks into the guide window when that is shown."],
-		search = "dungeon, raid, instance, quests, bosses, loot, tracker, objectives" },
+		help = L["Inside a dungeon or raid where you hold its quests: what is left for them and what to loot. It docks into the guide window when that is shown."],
+		search = "dungeon, raid, instance, quests, loot, tracker, objectives" },
 	controls = {
 		{ kind = "toggle", key = "trackers.dungeon.compact", label = L["Only what's left"], new = "0.4.4", disabled = dungeonOff,
-			help = L["Only the objectives still open and the next two bosses."],
-			search = "compact, small, short, objectives, bosses, dungeon tracker" },
-		{ kind = "toggle", key = "trackers.dungeon.bossesAlone", label = L["Without quests too"], new = "0.4.4", disabled = dungeonOff,
-			help = L["Also show it, with its bosses alone, in a dungeon where you hold none of its quests."],
-			search = "bosses, no quests, always, dungeon tracker" },
+			help = L["Only the objectives still open."],
+			search = "compact, small, short, objectives, dungeon tracker" },
 	},
 }, { minW = 220, maxW = 460, titleLabel = L["Heading size"], titleHelp = L["The size of the dungeon's name and the headings against Polestar's text size."] })
 

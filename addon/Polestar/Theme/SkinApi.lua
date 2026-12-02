@@ -70,17 +70,18 @@ local LAYOUTS, LAYOUT_FAILED = {}, {}
 I.PAINT_KINDS, I.HOOKS, I.LAYOUT_HOOKS, I.LAYOUTS = PAINT_KINDS, HOOKS, LAYOUT_HOOKS, LAYOUTS
 -- The dungeon tracker's parts a layout places itself (UI/DungeonTracker.lua,
 -- floating or docked in the guide window): trackerPlace(name, frame, width,
--- height), name "loot" | "quests" | "bosses"; true: the hook placed it (its
--- cards), anything else: the tracker keeps it. The layout's hook, else the skin's.
+-- height), name "loot" | "quests"; true: the hook placed it (its cards),
+-- anything else: the tracker keeps it. The layout's hook, else the skin's. No other
+-- name is asked: a hook that still handles "bosses" (the try builds' boss list) is harmless.
 -- Placing "quests" takes the tracker's head away too (its cards say it).
 HOOKS.trackerPlace, LAYOUT_HOOKS.trackerPlace = true, true
 -- The guide kinds' regions (UI/GuideFrameRegions.lua, docs/skins/reference.md): a kind's row once painted
--- (guideKindRow(row, item, info): info.kind "supply" | "ready" | "skipped" | "more" | "boss" | "objective", done,
--- current, way) and its skill or standing meter (guideMeter(meter, info): info.kind "skill" | "rep", frac, seg,
+-- (guideKindRow(row, item, info): info.kind "supply" | "ready" | "skipped" | "nextrun" | "more" | "objective", done,
+-- current, way, option: a "nextrun" row's "pick" | "done" | "left") and its skill or standing meter (guideMeter(meter, info): info.kind "skill" | "rep", frac, seg,
 -- bar; a paired guide's two skills call it once each, info.pair 1 | 2). A skin or a layout may set them; their parts
 -- are in Theme.GuideParts() (capability "guideParts.kind"). guidePlace is also asked for each region by its id
 -- ("meter", "stretch", "get", "areas", "disenchant", "choice", "shopping", "turnin", "more", "brief", "ready", "skipped",
--- ...), guideSpace for "bossRow".
+-- "nextrun", ...).
 HOOKS.guideKindRow, HOOKS.guideMeter = true, true
 LAYOUT_HOOKS.guideKindRow, LAYOUT_HOOKS.guideMeter = true, true
 

@@ -72,7 +72,7 @@ Every line before the first `step`.
 | `folder` | no | the guide menu folder this guide is listed under, any category (e.g. `Mounts · Level 40`, `Companion pets · Vendors`). Guides sharing a folder sort by faction (yours first), then level. Without it: the category's folder (Leveling: by faction and level band). |
 | `keywords` | no | comma list of extra words the guide menu search matches (e.g. the colours a mount guide covers); an empty entry is an error, a repeated one a warning |
 | `collects` | no | comma list of item ids this guide obtains (a mount guide: every colour it sells). Compiled as `collects = { ... }`; the Lookup module opens this guide for those items instead of building one. Malformed or repeated ids are errors; an id missing from `items.json` is a warning. |
-| `reward` | no (a warning on a `Class` guide without it) | what the guide's goal gives, shown first in the guide menu's details with its icon and the game's tooltip. Repeatable, one entry per line: `reward item <item> ["Name"] [quality] ...` (entries as in `choose`; several on one line are a choice of one), `reward spell <spellId> "Spell name"` (a mount, a form, a demon, an ability; the name is required; the id is the spell the player ends up with, as the Forever client's `SpellName` table has it: `reward spell 691 "Summon Felhunter"`, not the quest's "Teach" spell) or `reward text <words>` (anything without an id: reputation, experience). A spell written as `reward text` shows a glyph instead of its icon and no tooltip, and tests/guides-class.test.js fails on one for the guide's class. The details list the entries given outright under "Reward", then the choices under "Choose one", each group in header order. An item's name defaults to `items.json`; an id missing there needs its name. Compiled as `reward = { { item, itemName, quality, choice }, { spell, spellName }, { text } }`. |
+| `reward` | no (a warning on a `Class` guide without it) | what the guide's goal gives, shown first in the guide menu's details with its icon and the game's tooltip. Repeatable, one entry per line: `reward item <item> ["Name"] [quality] ...` (entries as in `choose`; several on one line are a choice of one), `reward spell <spellId> "Spell name"` (a mount, a form, a demon, an ability; the name is required; the id is the spell the player ends up with, as the Forever client's `SpellName` table has it: `reward spell 691 "Summon Felhunter"`, not the quest's "Teach" spell) or `reward text <words>` (anything without an id: reputation, experience). A spell written as `reward text` shows a glyph instead of its icon and no tooltip, and tests/guides-class.test.js fails on one for the guide's class. The details list the entries given outright under "Reward", then the choices under "Choose one", each group in header order; a guide with several choice lines (a piece of each slot, a cut per spec: `reward item 226869 226860` for the helm, then a line for each other slot) shows them under "Choose one per row", a row each, its tiles side by side, so lines that are alternatives to each other belong on one line. An item's name defaults to `items.json`; an id missing there needs its name. Compiled as `reward = { { item, itemName, quality, choice, group }, { spell, spellName }, { text } }` (`group`: the choice line, only when there are several). |
 | `why` | no (a warning on a `Class` guide without it) | one short line in the guide menu's details: why the goal is worth doing, in the author's words |
 | `author` | no | default: the pack's author (`pack.json`) |
 | `version` | no | integer, default `1` |
@@ -1310,11 +1310,13 @@ gets no `spots`, except an NPC who walks around:
   areas with one name the largest safe one. Each row has the area's nodes, the
   level it is safe from, the travel time ("here" in it) and a Guide me; the
   player's pick is kept (per character, guide and step) while it stays safe for
-  them. The arrow leads into the area the fastest way: to the nearest point of
-  its edge, or by a flight, boat or zeppelin landing inside it. The player is in
-  the area while the game puts them in its subzone (open ground: within 150
-  yards of its outline), and out of it again 15 yards past where they last were
-  in it; in it the arrow rests with the profession's glyph and one line ("Roam
+  them. The arrow leads into the area the fastest way: to the nearest cluster of
+  its own veins (without spawn data, the nearest point of its edge), or by a
+  flight, boat or zeppelin landing inside it. The player is in the area while
+  the game puts them in its subzone or they stand within 60 yards of its veins
+  (open ground: within 150 yards of its outline), and out of it again 15 yards
+  past where they last were in it; in it the arrow rests with the profession's
+  glyph and one line ("Roam
   Red Cloud Mesa for Copper Ore · Veins show on your minimap";
   a water: "Fish here until 150"). While any gathering guide is open, its step's
   `nodes` (Skinning: `beasts`) show every known spawn on zone maps and the
@@ -2272,7 +2274,7 @@ step Ratchet
 ```
 
 Inside, the dungeon tracker shows the quests the character holds there,
-with live counts and the bosses in kill order, whatever guide is open. After
+with live counts and what to loot for them, whatever guide is open. After
 the run the Dungeons page's **Hand in the quests** leads to every finished
 quest of that dungeon, whichever guide took it. A dungeon run inside a
 leveling guide is written differently, behind `when dungeon "<Name>"` (see

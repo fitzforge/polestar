@@ -339,6 +339,8 @@ mod names_memory;
 #[path = "names-shown.rs"]
 mod names_shown;
 mod nav;
+#[path = "nav-arrival-trainer.rs"]
+mod nav_arrival_trainer;
 #[path = "nav-arrow-eta.rs"]
 mod nav_arrow_eta;
 #[path = "nav-arrow-look.rs"]
@@ -425,6 +427,8 @@ mod perf_pick_memo;
 mod perf_probe;
 #[path = "perf-router.rs"]
 mod perf_router;
+#[path = "perf-zone-repick.rs"]
+mod perf_zone_repick;
 mod placeholders;
 mod profiles;
 mod qol;
