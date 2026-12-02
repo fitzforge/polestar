@@ -13,7 +13,8 @@
 -- or to the target) is searched asynchronously with Path.Find on the
 -- player's continent; once the path arrives the arrow aims at its next point.
 -- Straying more than STRAY yards from it (asked again at most every ASK_EVERY
--- seconds, ASK_FAR_EVERY on a walk of more than ASK_FAR yards), or a new goal, asks again (a stale
+-- seconds, ASK_FAR_EVERY on a walk of more than ASK_FAR yards; walking on away from the goal, twice as long
+-- after each stray up to ASK_FAR_EVERY, #4873), or a new goal, asks again (a stale
 -- search is cancelled); nothing is asked for in combat, nor while something
 -- the game gives no taxi for carries the player (Transit.Carried: the
 -- skycutter from Zephras Isle to Dalaran, a search a second would start from
@@ -362,6 +363,9 @@ Walk.dropped = {}
 local wanted = false         -- a search is owed (deferred in combat)
 local landX, landY           -- the path just in was searched from here: Walk.Aim catches the follower up to the player (Follow.Catch)
 local askedAt = -huge
+-- Strays while walking away (Walk.Aim, #4873): n the wait's doublings; len the walk's yards from its start (left[1]),
+-- worst the most yards left on that walk. (A field, not locals, as Walk.dropped.)
+Walk.away = { n = 0 }
 local failed = false
 local failAt, failX, failY = 0, 0, 0
 local failAgain = false -- false: the goal's quick re-ask (FAIL_AGAIN) unused; true: owed; nil: spent
@@ -1759,6 +1763,7 @@ function Walk.Aim(pc, px, py, goalC, goalX, goalY, handmade, goalZ, stop, checke
 		gzFor, gz = tz, tz or (city.goal and city.GoalZ(P, goalC, goalX, goalY)) or nil
 		city.Note(false)
 		askedAt = -huge
+		Walk.away.n, Walk.away.len, Walk.away.worst = 0, nil, nil
 		if had then changed() end
 		if checkedOnly or not takeBaked(pc, px, py) then
 			if P.Rush then P.Rush(true) end
@@ -1877,10 +1882,22 @@ function Walk.Aim(pc, px, py, goalC, goalX, goalY, handmade, goalZ, stop, checke
 	-- Not while the player stands where the last ask started (within FAIL_MOVED yards): the same start and goal
 	-- give the same walk, so a path that begins away from them (a start the maps snap elsewhere: in a building, on
 	-- a ledge) was searched again every ASK_EVERY seconds for as long as they stood there.
+	-- Walking on away from the goal (#4873: every walk asked lands behind him, so he strays from each 25 yd on, and
+	-- each search is longer than the last): the wait doubles from ASK_EVERY, up to ASK_FAR_EVERY, with each stray
+	-- that finds him farther along the walk than where it began (Walk.away.n). Turning back (FAIL_MOVED yards nearer
+	-- along the walk than the farthest he has been on it) asks at the usual rate again; so does a new goal.
+	local away = Walk.away
+	if away.len ~= left[1] then away.len, away.worst = left[1], lastLeft end
+	if lastLeft > away.worst then away.worst = lastLeft end
+	if lastLeft < away.worst - FAIL_MOVED then away.n = 0 end
 	local every = lastLeft > ASK_FAR and ASK_FAR_EVERY or ASK_EVERY
+	if away.n > 0 then every = math.min(math.max(every, ASK_EVERY * 2 ^ away.n), ASK_FAR_EVERY) end
 	local ax0, ay0 = Walk.askX, Walk.askY
 	local moved = not ax0 or (px - ax0) * (px - ax0) + (py - ay0) * (py - ay0) > FAIL_MOVED * FAIL_MOVED
-	if moved and fstate.off > STRAY and not fstate.sighted and token == nil and not wanted and GetTime() - askedAt >= every then ask(P, pc, px, py) end
+	if moved and fstate.off > STRAY and not fstate.sighted and token == nil and not wanted and GetTime() - askedAt >= every then
+		away.n = lastLeft >= left[1] and away.n + 1 or 0
+		ask(P, pc, px, py)
+	end
 	return pc, ax, ay, lastLeft
 end
 

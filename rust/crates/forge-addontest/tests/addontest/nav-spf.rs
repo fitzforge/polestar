@@ -1087,6 +1087,76 @@ fn on_a_walk_of_more_than_2000_yards_a_stray_asks_again_at_most_every_10_seconds
 	assert_eq!(out["from"], json!([120, -300]));
 }
 
+// The arrow's own walk, the player running straight away from its goal (#4873): each walk asked lands behind them,
+// so every 25 yd on they stray from it again. `go(seconds, dx, dy)` runs on in half-second steps, `dx, dy` yards a step,
+// answering each search at once with a walk from where it was asked to the goal; it returns the GetTime of each ask.
+const AWAY: &str = r#"
+Polestar.Set("nav.travel", false)
+local px, py = 0, 0
+local asks, answered = {}, {}
+local function settle()
+	local job = fake.last()
+	if job and not answered[job] then
+		answered[job] = true
+		asks[#asks + 1] = GetTime()
+		fake.resolve(job.from.x, job.from.y, 0, -600)
+	end
+end
+local function go(seconds, dx, dy)
+	for _ = 1, seconds * 2 do
+		stub.advance(0.5)
+		px, py = px + dx, py + dy
+		nav.place(px, py)
+		aim()
+		settle()
+	end
+end
+nav.place(0, 0)
+target(0, -600)
+N.Sample()
+settle()
+"#;
+
+// #4873: running straight away from the arrow's goal for a minute, a walk was asked every time the player was 25 yd
+// past the last one's start (every 4 s at 7 yd/s: 16 walks), each a longer search than the one before. Walking on away, the
+// wait between asks doubles from 2 s up to 10 s (the long walk's ASK_FAR_EVERY); the first stray still asks at 2 s.
+#[test]
+fn running_away_from_the_goal_the_walk_is_asked_again_less_and_less_often_up_to_every_10_seconds() {
+	let out = run(&format!(
+		r#"{AWAY}
+		go(60, 0, 3.5)
+		emit({{ asks = asks }})"#
+	));
+	let asks: Vec<f64> = out["asks"].as_array().unwrap().iter().map(num).collect();
+	let gaps: Vec<f64> = asks.windows(2).map(|w| w[1] - w[0]).collect();
+	assert!(asks.len() <= 9, "a minute running away: at most 9 walks asked, not one each 25 yd (asks at {asks:?})");
+	assert!(gaps[0] <= 4.0, "the first stray asks as before, as soon as it is 25 yd off (gaps {gaps:?})");
+	assert!(gaps[gaps.len() - 3..].iter().all(|&g| g >= 9.5), "running on away, the wait has grown to 10 s (gaps {gaps:?})");
+	assert!(gaps.iter().all(|&g| g <= 10.5), "never more than 10 s between asks while off the walk (gaps {gaps:?})");
+}
+
+// #4873: the longer waits are only for walking on away. Turning back toward the goal, off the last walk, asks again as
+// soon as a stray would have before: the arrow is not left on a walk from where the player turned.
+#[test]
+fn turning_back_toward_the_goal_after_running_away_asks_again_within_the_usual_2_seconds() {
+	let out = run(&format!(
+		r#"{AWAY}
+		-- Away until the waits have grown to 10 s, stopping just after an ask.
+		while #asks < 6 do go(0.5, 0, 3.5) end
+		local turned, before = GetTime(), #asks
+		-- Back toward the goal, 60 yd to the side of the walk just asked.
+		go(1, 30, 0)
+		local back
+		for _ = 1, 20 do
+			go(0.5, 0, -3.5)
+			if #asks > before then back = asks[before + 1] - turned break end
+		end
+		emit({{ waits = {{ asks[6] - asks[5], asks[5] - asks[4] }}, back = back }})"#
+	));
+	assert!(num(&out["waits"][0]) >= 8.0, "walking away the waits had grown ({out})");
+	assert!(num(&out["back"]) <= 3.0, "turned back, a walk is asked within the usual 2 s of straying, not 10 ({out})");
+}
+
 #[test]
 fn c1_c2_a_new_target_cancels_the_stale_search_whose_late_answer_is_dropped_never_reviving_the_old_target() {
 	let out = run(r#"
