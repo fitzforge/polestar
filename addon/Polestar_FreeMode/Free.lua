@@ -58,7 +58,6 @@ local GID = Free.GUIDE
 -- The pick rule is Order.lua's (ns.FreeOrder): its numbers, every order's.
 local Order = ns.FreeOrder
 local RUN = Order.RUN
-local FAR_SECONDS = 300 -- the nearest quest further than this: a zone hint first
 local LOW_CHANCE = 20 -- a collect whose best source gives it under this percent says so
 local HARD_ABOVE = 3 -- a quest this many levels above the player ranks after the rest
 local HINT_ABOVE = 3 -- a zone hint counts quests up to this many levels above the player
@@ -759,9 +758,16 @@ function Free.Steps(from)
 	rows = Order.Sort(rows, rule, f.pin, lastFirst, direct)
 	local steps, info = {}, { rows = rows, why = whyText(rows, rule, f.pin), quests = {} }
 	local first = rows[1]
-	-- A quest the player pinned (or picked in the list) leads, however far: no hint before it.
-	local far = not (first and first.place and first.travel and first.travel <= FAR_SECONDS)
-	if far and ns.Get("free.hints") and not (first and first.quest == f.pin) then
+	-- The zone hint is a walk somewhere, never ahead of the player's own quests
+	-- (the arrow's journey already takes them there, the hearth, a teleport
+	-- and flights included): only while no quest in the log has a place to
+	-- lead to, and not at the level cap, where "quests for your level" means
+	-- nothing.
+	local placed = false
+	for _, r in ipairs(rows) do
+		if r.place then placed = true break end
+	end
+	if not placed and ns.Get("free.hints") and not Free.Maxed() then
 		local h = hintStep(from)
 		if h then
 			steps[1] = h

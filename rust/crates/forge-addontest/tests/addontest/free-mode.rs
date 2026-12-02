@@ -325,7 +325,7 @@ emit({ count = E.GetStepCount(), live = E.GetStepIndex(), title = E.GetStepView(
 }
 
 #[test]
-fn far_quests_put_the_zone_hint_first_and_near_ones_never_do() {
+fn a_far_quest_leads_with_no_zone_hint_before_it() {
 	let out = run_with(
 		r#"
 w.moveTo(9001, 95, 95)
@@ -333,12 +333,14 @@ stub.advance(1)
 take(7003)
 assert(F.Start())
 stub.advance(2)
-emit({ titles = titles() })
+emit({ titles = titles(), live = live() })
 "#,
 		&Opts { setup: "w.complete({ 7001, 7002, 7004, 7005, 7106, 7110 })", ..Default::default() },
 	);
-	// Lurkers in the Marsh is about 2,260 yards off (over five minutes): the hint comes first.
-	assert_eq!(strs(&out[0]["titles"]), ["Quests for your level", "Lurkers in the Marsh"]);
+	// Lurkers in the Marsh is about 2,260 yards off (over five minutes): still the player's own quest first, the
+	// arrow's journey taking them there; the hint walk is only for a log with nothing to lead to.
+	assert_eq!(strs(&out[0]["titles"]), ["Lurkers in the Marsh"]);
+	assert_eq!(text(&out[0]["live"]), "Lurkers in the Marsh");
 }
 
 #[test]
