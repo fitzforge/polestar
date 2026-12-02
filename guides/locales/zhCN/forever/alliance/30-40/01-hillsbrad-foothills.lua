@@ -31,7 +31,7 @@ return {
 	["{area:1038}: kill these as you meet them"] = "{area:1038}：沿途击杀以下目标",
 	-- {area:1036} Angerfang Encampment · {area:205} Dun Modr · {area:1025} Green Belt · {item:280331} Malignant Rotclaw Flesh · {quest:98283} Carnage
 	-- plural, as words: Maddened Rotclaws = {npc:271334} Maddened Rotclaw
-	["The whelps nest in the hills north-east of the {area:1036}, and the Razormaw raptors hunt the highlands on the way north to {area:205}. The Maddened Rotclaws that roam these hills and the {area:1025} drop the {item:280331} that calls {quest:98283} out.\n{quest:98283} is elite: grouping up is advised."] = "幼龙在{area:1036}东北方的山丘中筑巢，剃刀之喉迅猛龙在向北前往{area:205}途中的高地上狩猎。在这些山丘和{area:1025}游荡的疯狂的腐爪（{npc:271334}）会掉落{item:280331}，用来召唤{quest:98283}。\n{quest:98283}是精英：建议组队。",
+	["The whelps nest in the hills north-east of the {area:1036}, and the Razormaw raptors hunt the highlands on the way north to {area:205}. The Maddened Rotclaws that roam these hills and the {area:1025} drop the {item:280331} that calls {quest:98283} out.\n{quest:98283} is elite: grouping up is advised."] = "幼龙在{area:1036}东北方的山丘中筑巢，剃刀之喉迅猛龙在向北前往{area:205}途中的高地上狩猎。在这些山丘和{area:1025}游荡的{npc:271334}会掉落{item:280331}，用来召唤{quest:98283}。\n{quest:98283}是精英：建议组队。",
 	-- {item:280331} Malignant Rotclaw Flesh · {quest:98283} Carnage
 	["{item:280331}, for {quest:98283}"] = "{item:280331}，用于{quest:98283}",
 
@@ -95,7 +95,7 @@ return {
 	["Ebenezer Rustlocke"] = "伊贝尼瑟的尸体",
 	-- {area:205} Dun Modr · {area:880} Thandol Span · {npc:1075} Rhag Garmason
 	-- plural, as words: Dark Iron Saboteurs = {npc:1052} Dark Iron Saboteur
-	["North along the road from {area:205} towards the {area:880}: Ebenezer Rustlocke's corpse lies under the span. Rustlocke's parchment goes back to {npc:1075}.\nTwo elite Dark Iron Saboteurs stand by the corpse inside the span: pull them one at a time, or loot the corpse and run out."] = "沿道路从{area:205}向{area:880}方向走：伊贝尼瑟的尸体就躺在大桥下方。他留下的羊皮纸要带回给{npc:1075}。\n桥内尸体旁守着两名精英{npc:1052}：逐个拉出来打，或者拾取尸体后直接跑出去。",
+	["North along the road from {area:205} towards the {area:880}: Ebenezer Rustlocke's corpse lies under the span. Rustlocke's parchment goes back to {npc:1075}.\nTwo elite Dark Iron Saboteurs stand by the corpse inside the span: pull them one at a time, or loot the corpse and run out."] = "沿道路从{area:205}向北前往{area:880}：伊贝尼瑟的尸体就躺在大桥下方。他留下的羊皮纸要带回给{npc:1075}。\n桥内尸体旁守着两名精英{npc:1052}：逐个拉出来打，或者拾取尸体后直接跑出去。",
 	-- {object:2652} Ebenezer Rustlocke's Corpse
 	["{object:2652}, inside"] = "{object:2652}，在里面",
 	["the same corpse"] = "同一具尸体",
@@ -211,7 +211,7 @@ return {
 
 	-- Step 44: Southshore
 	-- {npc:2711} Phin Odelic · {npc:2430} Chef Jessen · {npc:2382} Darren Malvew · {npc:2381} Micha Yance · {npc:2438} Bartolo Ginsetti · {npc:2366} Barkeep Kelly · {quest:98463} Talk of the Town
-	["Off the boat, walk up the pier into town: {npc:2711} and Lieutenant Farren stand by the inn, {npc:2430} upstairs, {npc:2382} east of it; the flight master is at the north end, {npc:2381} and {npc:2438} between her and the inn, Maleb in the town hall at the west side.\n{npc:2366} may not offer {quest:98463} on Forever: if she doesn't, skip it."] = "下船后沿码头走进镇子：{npc:2711}和法尔林中尉站在旅店旁，{npc:2430}在楼上，{npc:2382}在旅店东边；飞行管理员在镇子北端，{npc:2381}和{npc:2438}在她与旅店之间，马雷布在西侧的市政厅里。\n{npc:2366}在Forever上可能不提供{quest:98463}：如果她不给，就跳过。",
+	["Off the boat, walk up the pier into town: {npc:2711} and Lieutenant Farren stand by the inn, {npc:2430} upstairs, {npc:2382} east of it; the flight master is at the north end, {npc:2381} and {npc:2438} between her and the inn, Maleb in the town hall at the west side.\n{npc:2366} may not offer {quest:98463} on Forever: if she doesn't, skip it."] = "下船后沿码头走进镇子：{npc:2711}和法尔林中尉站在旅店旁，{npc:2430}在楼上，{npc:2382}在旅店东边；飞行管理员在镇子北端，{npc:2381}和{npc:2438}在她与旅店之间，马雷布在西侧的市政厅里。\n{npc:2366}在无限服可能不提供{quest:98463}：如果她不给，就跳过。",
 	-- {npc:2711} Phin Odelic
 	["{npc:2711}: his trail leads to Arathi"] = "{npc:2711}：他的线索指向阿拉希高地",
 	-- {npc:2228} Lieutenant Farren Orinelle
