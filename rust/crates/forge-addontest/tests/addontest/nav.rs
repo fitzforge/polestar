@@ -3015,3 +3015,36 @@ fn a_later_step_done_out_of_turn_loses_its_numbered_pin_on_the_quest_log_event_3
 	assert_eq!(out["after"], json!(["3"]), "the done step's pin goes without a step change");
 	assert_eq!(out["offBuilds"], 0, "pins off: the quest log's events build nothing");
 }
+
+#[test]
+fn hide_only_the_number_of_an_upcoming_pin_exactly_on_the_target_4282() {
+	let out = run(r#"
+		local views = {
+			[1] = { status = "current", goals = {} },
+			[2] = { title = "Here", status = "upcoming", goals = { { map = 1429, x = 42, y = 65, status = "pending" } } },
+			[3] = { title = "There", status = "upcoming", goals = { { map = 1429, x = 60, y = 20, status = "pending" } } },
+		}
+		Polestar.Engine = { GetLiveStep = function() return 1 end, GetStepCount = function() return 3 end, GetStepView = function(i) return views[i] end }
+		N.SetTarget(1429, 42, 65, "Target")
+		local function snap()
+			local p = N.upcoming.Build()
+			return { p[1].text or false, p[2].text or false, p[1].tooltip, p[1].priority }
+		end
+		local before = snap()
+		Polestar.Set("nav.hideTargetOverlapNumber", true)
+		local hidden = snap()
+		Polestar.Set("nav.upcomingPins", true)
+		N.SetTarget(1429, 42, 65, "Target")
+		stub.runTimers()
+		local layer = Pins.GetLayer("nav.upcoming")
+		local first = layer[1].text or false
+		N.SetTarget(1429, 42.01, 65, "Nearby")
+		stub.runTimers()
+		layer = Pins.GetLayer("nav.upcoming")
+		local nearby = snap()
+		emit({ before = before, hidden = hidden, nearby = nearby, refresh = { first, layer[1].text or false } })"#);
+	assert_eq!(out["before"], json!(["2", "3", "Step 2: Here", 110]));
+	assert_eq!(out["hidden"], json!([false, "3", "Step 2: Here", 110]));
+	assert_eq!(out["nearby"], json!(["2", "3", "Step 2: Here", 110]));
+	assert_eq!(out["refresh"], json!([false, "2"]));
+}
