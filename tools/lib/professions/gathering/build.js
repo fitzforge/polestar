@@ -5,6 +5,7 @@
 //
 //   node tools/polestar.js profession gathering build    # rewrite guides/forever/professions/<those>.guide
 //   node tools/polestar.js profession gathering check    # exit 1 when a guide is out of date
+//   ... build|check --only fishing,skinning               # those guides alone, as the whole build writes them
 //
 // Herbalism, Mining and Skinning: each skill range is one step whose skill goal
 // carries several gathering areas (`area <zone> "<name>" …`, docs/GUIDE_FORMAT.md
@@ -755,10 +756,31 @@ function gatherAreas(ctx) {
 	return out;
 }
 
+// The gathering route files with no spec (Lockpicking: the route says everything), by file name.
+function specless(SPECS, loadRoute) {
+	const dir = path.join(__dirname, '..', 'routes');
+	const out = [];
+	for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
+		const file = f.slice(0, -5);
+		if (SPECS.some((p) => p.file === file)) continue;
+		const route = loadRoute(file);
+		if (route.kind === 'gathering') out.push({ file, route });
+	}
+	return out;
+}
+
+// The names of the guides buildAll writes, without `.guide`, in its order.
+function guideNames() {
+	const { SPECS } = require('./specs');
+	const { loadRoute } = require('../route');
+	return [...SPECS.map((p) => p.file), ...specless(SPECS, loadRoute).map((s) => s.file)];
+}
+
 // Every generated profession guide: { 'mining.guide': text, ... }. A profession with a gathering route file
 // (routes/<file>.json, `"kind": "gathering"`) is written from it (steps.js), and so is a gathering route with
 // no spec (Lockpicking: the route says everything); `notes` collects the route zones that have no safe area.
-function buildAll(ctx, notes = []) {
+// `only`: a Set of guide names (guideNames) to build, the others left out; each is built as in the whole build.
+function buildAll(ctx, notes = [], only = null) {
 	const { SPECS } = require('./specs');
 	const { loadRoute } = require('../route');
 	const { renderRoute } = require('./steps');
@@ -769,16 +791,13 @@ function buildAll(ctx, notes = []) {
 		out[`${prof.file}.guide`] = r.text;
 	};
 	for (const prof of SPECS) {
+		if (only && !only.has(prof.file)) continue;
 		const route = prof.skill && prof.file ? loadRoute(prof.file) : null;
 		if (route && route.kind === 'gathering') put(prof, route);
 		else out[`${prof.file}.guide`] = prof.render ? prof.render(ctx) : render(ctx, prof);
 	}
-	const dir = path.join(__dirname, '..', 'routes');
-	for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
-		const file = f.slice(0, -5);
-		if (SPECS.some((p) => p.file === file)) continue;
-		const route = loadRoute(file);
-		if (route.kind === 'gathering') put({ file, skill: route.profession }, route);
+	for (const { file, route } of specless(SPECS, loadRoute)) {
+		if (!only || only.has(file)) put({ file, skill: route.profession }, route);
 	}
 	// Every spell step's row says where the spell is (describe.js withSpellWhere).
 	const { withSpellWhere } = require('../describe');
@@ -786,4 +805,4 @@ function buildAll(ctx, notes = []) {
 	return out;
 }
 
-module.exports = { START_MAPS, zoneAreas, partLevels, areaOnly, plan, render, buildAll, gatherAreas, zonePicks, partAreas, starterAreas, partPoints, pointsOf, areasFor, rareKinds, startParts, bandYield, coversTop, areaLine, areaRecord, distinctRecords, starterSafe, nodeSummary, continentOf, STARTER_LEVEL, OUT_DIR };
+module.exports = { START_MAPS, zoneAreas, partLevels, areaOnly, plan, render, buildAll, guideNames, gatherAreas, zonePicks, partAreas, starterAreas, partPoints, pointsOf, areasFor, rareKinds, startParts, bandYield, coversTop, areaLine, areaRecord, distinctRecords, starterSafe, nodeSummary, continentOf, STARTER_LEVEL, OUT_DIR };
