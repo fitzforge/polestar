@@ -584,3 +584,20 @@ emit({ alt = r.Alt:IsShown(), text = plain(r.Text:GetText()) })`);
 	assert.match(out.text, /^Mine Copper Veins/);
 	assert.equal(out.alt, false, 'one control per choice: no ↻ beside the rows that pick the area');
 });
+
+test('the skill line heads the card, over the steps before; the step\'s first row is its title (GF.TitleRow)', () => {
+	const out = run('Polestar.Set("guideWindow.lastSteps", 1)', `at(2)
+local meter, get = GF.RegionFrame("meter"), GF.RegionFrame("get")
+local last = Polestar.Theme.GuideParts().last
+local function y(f) return select(5, f:GetPoint(1)) end
+local second = get.List[2]
+emit({ meterY = y(meter), getY = y(get), lastShown = last:IsShown(), lastY = y(last),
+	title = GF.TitleRow() == get.List[1], info = get.List[1].psRowInfo.title or false,
+	secondTitle = second and second.psRowInfo and second.psRowInfo.title or false })`);
+	assert.equal(out.lastShown, true, 'step 1 is listed before');
+	assert.ok(out.meterY > out.lastY, `the skill line over the steps before: ${out.meterY} > ${out.lastY}`);
+	assert.ok(out.lastY > out.getY, `the steps before over the step: ${out.lastY} > ${out.getY}`);
+	assert.equal(out.title, true, 'the item\'s row is the title row');
+	assert.equal(out.info, true);
+	assert.equal(out.secondTitle, false, 'only the first row');
+});

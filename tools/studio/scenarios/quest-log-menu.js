@@ -77,7 +77,6 @@ module.exports = {
 	guide: skins.guide,
 	settings: { 'behavior.offerClassQuests': false, 'dungeons.headsUp': false },
 	window: skins.window,
-	stubs: skins.stubs,
 	art: skins.art,
 	capture: ['PolestarGuideFrame'],
 	shots,

@@ -1970,6 +1970,16 @@ pub fn resolve_guide(ast: &V, data: &Data, diag: &mut Diagnostics, pack: Option<
 		}
 	}
 	if h.get("reward").truthy() {
+		// A guide with more than one choice line (one piece of each slot, a cut per spec) numbers its choice
+		// entries by line (`group`), so the guide menu shows each line as a row of its own; with one choice
+		// line they stay one list, as before.
+		let mut choice_lines: Vec<f64> = Vec::new();
+		for e in h.get("reward").items() {
+			let line = e.get("line").num();
+			if e.get("choice").truthy() && !choice_lines.contains(&line) {
+				choice_lines.push(line);
+			}
+		}
 		let mut list = Vec::new();
 		for e in h.get("reward").items() {
 			if !e.get("text").is_undef() {
@@ -2000,6 +2010,10 @@ pub fn resolve_guide(ast: &V, data: &Data, diag: &mut Diagnostics, pack: Option<
 			set_if(&out, "quality", e.get("quality"));
 			if e.get("choice").truthy() {
 				out.set("choice", true);
+				if choice_lines.len() > 1 {
+					let line = e.get("line").num();
+					out.set("group", (choice_lines.iter().position(|&l| l == line).unwrap_or(0) + 1) as f64);
+				}
 			}
 			list.push(out);
 		}
