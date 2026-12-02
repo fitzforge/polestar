@@ -10,7 +10,7 @@ in this repository.
 | Recording library | `rust/crates/polestar-recording/` | Reads the SavedVariables file, decodes and validates records, finds WoW installs, scrubs text, writes the ack file, summarises. Shared by the three below. |
 | Polestar Client | `apps/client/` (Tauri) | Desktop app for Windows, macOS and Linux: finds the game, installs the Recorder, uploads new chunks, shows exactly what was sent. |
 | Ingest server | `services/ingest/` | Receives uploads, validates them with the library, stores them, serves stats, deletion and the maintainer export. |
-| forge | `forge record import`, `forge record pull`, `forge record resession`, `forge record learn` | Turns local files or the server export into `data/recordings/<session>.json` for the data build, one archive at a time per worker (`--jobs`, at most 12). `resession` rewrites them from the archived chunks after a forge update; an archive whose sessions this forge already made from the same chunks (the stamp in its `install.json`) is left as it is, and `--all` does every archive. `import` marks this PC's own installs' contributor `local`. A file someone sent in needs `import --vouch <name>` (contributor `sent-<name>`, a name the maintainer chooses; trusted like the maintainer's own) or `import --anonymize` (contributor `anon-<16 hex>`; never used for the data). `learn` turns the archive into the committed snapshot `data/recorded/` (counts of players only; [forge/learn.md](forge/learn.md)). |
+| forge | `forge record import`, `forge record pull`, `forge record resession`, `forge record learn`, `forge record walked` | Turns local files or the server export into `data/recordings/<session>.json` for the data build, one archive at a time per worker (`--jobs`, at most 12). `resession` rewrites them from the archived chunks after a forge update; an archive whose sessions this forge already made from the same chunks (the stamp in its `install.json`) is left as it is, and `--all` does every archive. `import` marks this PC's own installs' contributor `local`. A file someone sent in needs `import --vouch <name>` (contributor `sent-<name>`, a name the maintainer chooses; trusted like the maintainer's own) or `import --anonymize` (contributor `anon-<16 hex>`; never used for the data). `learn` turns the archive into the committed snapshot `data/recorded/` (counts of players only; [forge/learn.md](forge/learn.md)). |
 
 ## What is never collected
 
@@ -481,6 +481,11 @@ their own client, so nothing trusts a single upload.
   recorded is provisional: the Codex and guides may use it, the public
   database never does. Corrections still win. The committed snapshot
   (`data/recorded/`) holds counts of voters only, never who they are.
+- **In the walked ground** (`forge record walked`, [forge/nav.md](forge/nav.md),
+  "Walked ground"). The learned layer's voters and rules; per column of the
+  walking grid, how many counted voters walked it. Its files stay on the
+  maintainer's machine, outside the repository; what the walking maps take
+  from it (a step or a drop players walk) is reviewed and counts voters only.
 - **What the server keeps.** Rows per contributor are capped: 5,000 quests,
   8 installs, about 1,000 remembered seqs per install, and 30 days of
   per-day counts. Backups are encrypted, hold neither the day's network salt

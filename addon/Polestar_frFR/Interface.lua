@@ -1170,6 +1170,7 @@ L["South %s"] = "%s, sud"
 L["Southwest %s"] = "%s, sud-ouest"
 L["West %s"] = "%s, ouest"
 L["Northwest %s"] = "%s, nord-ouest"
+L["Back into"] = "Retourner dans"
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "Choisissez une récompense pour rendre la quête."
@@ -1710,6 +1711,7 @@ L["Party sync is on: you and your party see each other's quest progress. Turn it
 L["Up to 10 hidden addon whispers a session, to players of your faction you target or mouse over outside cities, combat and dungeons, and an answer to theirs: only the version number, so Polestar can tell you when a newer one is out. Off: none sent or answered."] = "Jusqu'à 10 chuchotements d'addon invisibles par session, aux joueurs de votre faction que vous ciblez ou survolez hors des villes, des combats et des donjons, et une réponse aux leurs : seulement le numéro de version, pour que Polestar puisse vous dire quand une version plus récente est sortie. Désactivé : rien n'est envoyé ni répondu."
 L["You asked a moment ago: wait 1 second."] = "Vous avez demandé il y a un instant : attendez 1 seconde."
 L["With %s"] = "Avec %s"
+-- L["Your guide is built for your character (a dungeon's pick-up run, a Lookup guide or Free mode), so your party can't sync to it: each of them opens their own."] = ""
 
 -- Gear/Gear.lua
 L["big upgrade"] = "grosse amélioration"
@@ -2146,9 +2148,7 @@ L["Button look"] = "Apparence des boutons"
 L["Size, spacing, layout, backing, text, opacity and glow of these buttons, with a live preview, on the Buttons page."] = "Taille, espacement, disposition, fond, texte, opacité et lueur de ces boutons, avec un aperçu en direct, sur la page Boutons."
 L["Targeting"] = "Ciblage"
 L["Rewards, buttons and tracker"] = "Récompenses, boutons et suivi"
-L["Under the arrow, while the route's next leg is your Hearthstone, a teleport or a portal: a button that casts it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = "Sous la flèche, quand le prochain tronçon de l'itinéraire est votre pierre de foyer, une téléportation ou un portail : un bouton qui le lance. Clic droit sur la flèche pour passer le tronçon. La pierre de foyer des boutons d'action a son propre interrupteur : désactiver celui-ci laisse l'autre actif."
 L["Hearthstone in the button set"] = "Pierre de foyer parmi les boutons d'action"
-L["Travel button under the arrow"] = "Bouton de voyage sous la flèche"
 L["Game"] = "Jeu"
 L["Game options"] = "Options du jeu"
 L["Increase game image quality"] = "Améliorer la qualité d'image du jeu"
@@ -2179,7 +2179,14 @@ L["When your bags are nearly full and a bag sits in them while a bag slot is emp
 L["Step errands"] = "Courses de l'étape"
 L["Level pace"] = "Rythme de niveau"
 -- L["Clicking an objective row, an NPC heading or a While you're here line also targets its mob or NPC outside combat, using the Target button's marking settings. This replaces your current target. A failed search clears it."] = ""
-L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "Votre pierre de foyer parmi les boutons d'action, à côté des boutons d'objet de quête et de ciblage, quand le guide demande de l'utiliser ; et, quand la prochaine étape de l'itinéraire est une téléportation de classe ou la pierre de foyer, ce sort (le bouton de voyage sous la flèche s'efface alors). Raccourci possible. Le bouton de voyage sous la flèche a son propre interrupteur : désactiver celui-ci laisse l'autre actif."
+-- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the arrow's icon casts it too). Bindable. The travel button on the arrow is a switch of its own: turning this one off leaves that one on."] = ""
+-- L["While the route's next leg is your Hearthstone, a teleport or an item, the arrow shows its icon: click the icon to cast it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = ""
+-- L["Travel button on the arrow"] = ""
+-- L["On, the target button's left click and the step key also ping the mob or NPC they target, so your group sees it behind rocks and buildings. Never in a raid unless you lead or assist. A right-click on the target button or on a name in its list always pings, and so do the key bindings \"Target and ping\" and \"Step button and ping\" below. The rare buttons always ping."] = ""
+-- L["A key that targets what the target button finds and pings it for your group, as a right-click on the button does."] = ""
+-- L["A key that does what the step key does and pings the mob or NPC it targets for your group."] = ""
+-- L["Hide the buttons with the guide"] = ""
+-- L["When the guide window is hidden, hide the quest item, Hearthstone, target, rare and bag buttons too. Off, they stay on screen and keep following the guide's steps. Hiding Polestar hides them either way."] = ""
 
 -- Lookup/Sources.lua
 L["Alliance only"] = "Alliance uniquement"
@@ -2433,6 +2440,7 @@ L["or the Auction House"] = "ou l'hôtel des ventes"
 L["or %s"] = "ou %s"
 L["Optional: buy at the auction house (/polestar ah)"] = "Facultatif : acheter à l'hôtel des ventes (/polestar ah)"
 -- L["%s, outside the instance"] = ""
+-- L["Starts the quest %s"] = ""
 
 -- UI/GuideFrame.lua
 L["Location"] = "Lieu"
@@ -2714,6 +2722,7 @@ L["After the run: hand them in and take the follow-ups."] = "Après le donjon : 
 L["the same, until %d"] = "la même chose, jusqu'à %d"
 -- L["%s · %d of %d"] = ""
 -- L["%s · %d/%d"] = ""
+L["You're in %s"] = "Vous êtes ici : %s"
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "Ascenseur vers %s"
@@ -2838,6 +2847,7 @@ L["Passes through"] = "Traverse"
 L["Tools"] = "Outils"
 L["%s: optional class quests"] = "%s : quêtes de classe facultatives"
 L["Import a guide"] = "Importer un guide"
+-- L["Choose one per row"] = ""
 
 -- UI/Lookup.lua
 L["Companion"] = "Mascotte"
@@ -3702,6 +3712,10 @@ L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one,
 -- L["Also a dungeon's quest, or the first quest of its chain, when you walk by its giver: for a dungeon up to 10 levels ahead, while your quest log has 5 free slots. Taken now, it is in your log when you get there."] = ""
 -- L["Hide the pins with the guide"] = ""
 -- L["When the guide window is hidden, hide the guide's pins and route lines on the world map and the minimap too."] = ""
+-- L["A pause outside a dungeon lasts"] = ""
+-- L["How long a pause waits for you to go into a dungeon before Polestar resumes by itself. Inside, it lasts until you are back out alive. With \"Until I resume it\", only you end it."] = ""
+-- L["Until I resume it"] = ""
+-- L["What your profession guide still buys at the Auction House: each material, how many, and its price when known. The guide window's menu and the step's shopping list open it too."] = ""
 
 -- Rares/Rares.lua
 L["Raid warning"] = "Avertissement de raid"
@@ -3739,6 +3753,7 @@ L["The card can't target during a fight. Use the rare button or its key (%s)."] 
 L["The card can't target during a fight. Use the rare button."] = "La carte ne peut pas cibler pendant un combat. Utilisez le bouton de rare."
 L["Wave"] = "Saluer"
 L["Click Target again to target the rare, or use the rare button."] = "Cliquez à nouveau sur Cibler pour cibler le rare, ou utilisez le bouton de rare."
+-- L["Waved"] = ""
 
 -- Rares/Options.lua
 L["1 minute"] = "1 minute"
@@ -4653,6 +4668,10 @@ L["1 step left in %s"] = "1 étape restante dans %s"
 L["Do or skip what's left, and you choose where to go next."] = "Faites ou passez ce qui reste, puis choisissez où aller ensuite."
 L["Do or skip what's left, and the next guide follows."] = "Faites ou passez ce qui reste, et le guide suivant prend le relais."
 L["Do or skip what's left, and the guide ends."] = "Faites ou passez ce qui reste, et le guide se termine."
+-- L["Level %s: right on time"] = ""
+-- L["1 level ahead"] = ""
+-- L["%s levels ahead"] = ""
+-- L["%s levels behind: the next guide's quests will be harder"] = ""
 
 -- UI/NameTargets.lua
 L["Click to target and mark %s (out of combat)."] = "Cliquez pour cibler et marquer %s (hors combat)."
@@ -5199,8 +5218,8 @@ L["Bigger buttons with bigger names and key bindings."] = "Des boutons plus gran
 L["The buttons side by side, their names below them."] = "Les boutons côte à côte, leurs noms en dessous."
 L["Quiet"] = "Discrets"
 L["Half seen out of combat, no glow and no background plate."] = "À demi visibles hors combat, sans lueur ni plaque de fond."
-L["The quest item, Hearthstone, target and rare buttons, the travel button under the arrow, the floating button and the minimap button."] = "Les boutons d'objet de quête, de pierre de foyer, de ciblage et de rare, le bouton de voyage sous la flèche, le bouton flottant et le bouton de la minicarte."
 L["The floating button's size. The switch beside it shows it: a small Polestar button you can put anywhere on the screen. Click to hide or show Polestar, right-click for a menu, drag to move it."] = "La taille du bouton flottant. L'interrupteur à côté l'affiche : un petit bouton Polestar que vous pouvez placer n'importe où à l'écran. Cliquez pour masquer ou afficher Polestar, clic droit pour un menu, faites-le glisser pour le déplacer."
+-- L["The quest item, Hearthstone, target and rare buttons, the travel button on the arrow, the floating button and the minimap button."] = ""
 
 -- UI/Profiles.lua
 L["Imported as %s, now in use."] = "Importé sous le nom %s, désormais utilisé."
@@ -5855,7 +5874,6 @@ L["Open the guide window to resume."] = "Ouvrez la fenêtre du guide pour repren
 L["Type /polestar resume, or open the guide window."] = "Tapez /polestar resume, ou ouvrez la fenêtre du guide."
 L["Polestar is paused: the arrow and the guide window step aside. It resumes by itself when you leave the dungeon alive."] = "Polestar est en pause : la flèche et la fenêtre du guide s'effacent. Il reprend tout seul quand vous quittez le donjon en vie."
 L["Polestar is paused"] = "Polestar est en pause"
-L["Paused for two hours without a dungeon: Polestar resumed."] = "En pause depuis deux heures sans donjon : Polestar a repris."
 L["Polestar resumed: the guide window is back."] = "Polestar a repris : la fenêtre du guide est de retour."
 L["Polestar resumed."] = "Polestar a repris."
 L["Polestar resumed: you are back out of the dungeon."] = "Polestar a repris : vous êtes sorti du donjon."
@@ -5865,6 +5883,11 @@ L["Polestar is already paused."] = "Polestar est déjà en pause."
 L["Usage: /polestar pause [on | off]"] = "Usage : /polestar pause [on | off]"
 L["Pause the guide: the arrow and the guide window step aside, and it resumes by itself when you leave the dungeon alive (on, off)"] = "Mettre le guide en pause : la flèche et la fenêtre du guide s'effacent, et il reprend tout seul quand vous quittez le donjon en vie (on, off)"
 L["Resume a paused guide"] = "Reprendre un guide en pause"
+-- L["1 hour"] = ""
+-- L["2 hours"] = ""
+-- L["4 hours"] = ""
+-- L["8 hours"] = ""
+-- L["Paused for %s without a dungeon: Polestar resumed."] = ""
 
 -- UI/StepList.lua
 L["Skipped for you"] = "Passées pour vous"
@@ -5919,6 +5942,9 @@ L["Partial estimate for remaining quest items: %s"] = "Estimation partielle des 
 L["Estimated total for remaining quest items: %s"] = "Total estimé des objets de quête restants : %s"
 -- L["Auction House busy, try again"] = ""
 -- L["Wait…"] = ""
+-- L["Materials: about %s"] = ""
+-- L["Materials: about %s for %d of %d (others not priced yet)"] = ""
+-- L["Shopping list (%d)"] = ""
 
 -- UI/Materials.lua
 L["Open %s"] = "Ouvrir %s"
@@ -6416,6 +6442,7 @@ L["from level %d"] = "dès le niveau %d"
 -- L["Click to pick it"] = ""
 L["Off in Settings"] = "Désactivé dans les réglages"
 L["Show this guide's node spawns"] = "Afficher les points d'apparition de ce guide"
+-- L["Open the shopping list"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "Près de %s, %s"
@@ -6445,6 +6472,9 @@ L["%s spawns on your map"] = "Points d'apparition de %s sur votre carte"
 -- L["+%s"] = ""
 -- L["Run %d of %d: %s is done inside %s."] = ""
 -- L["%s is done inside %s."] = ""
+
+-- UI/RowItems.lua
+-- L["Click to use it."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Retour à %s"
@@ -6964,3 +6994,9 @@ L["%s spawns on your map"] = "Points d'apparition de %s sur votre carte"
 -- L["in kill order"] = "dans l'ordre"
 -- L["loot it"] = "à ramasser"
 -- L["starts a quest"] = "lance une quête"
+-- L["Under the arrow, while the route's next leg is your Hearthstone, a teleport or a portal: a button that casts it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = "Sous la flèche, quand le prochain tronçon de l'itinéraire est votre pierre de foyer, une téléportation ou un portail : un bouton qui le lance. Clic droit sur la flèche pour passer le tronçon. La pierre de foyer des boutons d'action a son propre interrupteur : désactiver celui-ci laisse l'autre actif."
+-- L["Travel button under the arrow"] = "Bouton de voyage sous la flèche"
+-- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "Votre pierre de foyer parmi les boutons d'action, à côté des boutons d'objet de quête et de ciblage, quand le guide demande de l'utiliser ; et, quand la prochaine étape de l'itinéraire est une téléportation de classe ou la pierre de foyer, ce sort (le bouton de voyage sous la flèche s'efface alors). Raccourci possible. Le bouton de voyage sous la flèche a son propre interrupteur : désactiver celui-ci laisse l'autre actif."
+-- L["The quest item, Hearthstone, target and rare buttons, the travel button under the arrow, the floating button and the minimap button."] = "Les boutons d'objet de quête, de pierre de foyer, de ciblage et de rare, le bouton de voyage sous la flèche, le bouton flottant et le bouton de la minicarte."
+-- L["Paused for two hours without a dungeon: Polestar resumed."] = "En pause depuis deux heures sans donjon : Polestar a repris."
+-- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "Votre pierre de foyer parmi les boutons d'action, à côté des boutons d'objet de quête et de ciblage, quand le guide demande de l'utiliser ; et, quand la prochaine étape de l'itinéraire est une téléportation de classe ou la pierre de foyer, ce sort (le bouton de voyage sous la flèche s'efface alors). Raccourci possible. Le bouton de voyage sous la flèche a son propre interrupteur : désactiver celui-ci laisse l'autre actif."

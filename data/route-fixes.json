@@ -13154,6 +13154,12 @@
 				"faction": "Alliance",
 				"reason": "Crimson Crate Delivery (29, 1,200 XP) is James Halloran's breadcrumb to Howin Kindfeather, whose follow-up is Razormaw Needling (98245). Three players on 0.4.2.2 (#3782, #3783, #3786) found Halloran no longer offers it once Needling is done, and the route takes and hands in Needling at Howin on 06-wetlands' east loop before Crocs of the Sky (98072, its prerequisite) is handed in. Taking it before Needling would mean leaving Howin's raptors until after the last Menethil stop and walking back east, so it is left out of 06-wetlands and 30-40/01-hillsbrad-foothills.",
 				"issue": "#3782"
+			},
+			{
+				"q": 2521,
+				"faction": "Alliance",
+				"reason": "To Serve Kum'isha (2521) is the old version of the quest: in players' recordings Kum'isha the Collector refused it to 51 people of level 45 or more (38 established) and gave her Forever version (93685) only after The Found One (93684, from Magtoor in the Swamp of Sorrows). The Burning Steppes guide asked for 2521 when a Flawless Draenethyst Sphere dropped, a quest she never gives; the chain behind 93685 is not on the route.",
+				"issue": "#4597"
 			}
 		],
 		"revert": [
