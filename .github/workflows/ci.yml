@@ -99,7 +99,7 @@ jobs:
         id: forgekey
         if: steps.lane.outputs.lane != 'docs' && steps.lane.outputs.lane != 'bot'
         run: |
-          rust=$(git rev-parse HEAD:rust)
+          rust=$(git ls-tree -r --full-tree HEAD rust | grep -vF rust/crates/forge-addontest/tests/ | git hash-object --stdin)
           stub=$(git rev-parse HEAD:tests/lua/simulate.lua)
           echo "key=forge-quick-${{ runner.os }}-$rust-$stub" >> "$GITHUB_OUTPUT"
 

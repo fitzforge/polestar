@@ -23,8 +23,8 @@ address (read through the API; contributors' own addresses are not checked).
 (`tools/ci-lane.js`, run from the base branch's copy so a pull request cannot
 pick its own). Each changed file falls in an area: documentation, a guide
 (with its compile output: the guide packs, each language's `Texts.lua`),
-the addon's Lua, data (`data/`, `forever-db/`), Rust, a changelog fragment,
-or none.
+the addon's Lua, data (`data/`, `forever-db/`), the addon's Rust tests, Rust,
+a changelog fragment, or none.
 
 - **docs**: documentation alone (anything under `docs/` or
   `.github/ISSUE_TEMPLATE/`, a `.md` at the root or under `.github/`) that
@@ -36,13 +36,15 @@ or none.
   tracked file gets. Every other step is skipped, and `Format, lints, tests`
   skips as for documentation; `Base branch` and the public-text check run as
   always.
-- **part**: guides, Lua, data, fragments, Node test files and documentation
-  only. forge comes
-  from the Actions cache (keyed by `rust/` and the Lua it embeds; next's
-  runs fill it), and the job runs the Node test files those changes can
-  break (`tools/testsel.js`'s selection, from the base's copy), the
-  changelog and translation checks, `forge guide check-generated` for a
-  guide and the preview renders for Lua.
+- **part**: guides, Lua, data, the addon's Rust tests
+  (`rust/crates/forge-addontest/tests/`, which forge does not build),
+  fragments, Node test files and documentation only. forge comes
+  from the Actions cache (keyed by `rust/` without the addon's Rust tests
+  and the Lua it embeds; next's runs fill it), and the job runs the Node
+  test files those changes can break (`tools/testsel.js`'s selection, from
+  the base's copy), the changelog and translation checks, `forge guide
+  check-generated` for a guide and the preview renders for Lua. Any other
+  Rust beside the addon's tests takes the full lane.
 - **full**: Rust (the Node tests check what forge's commands answer), the
   Node tools and tests, workflows, anything unsure, and every push to
   `main` or `next`: forge built on a cache miss, the whole Node suite and
