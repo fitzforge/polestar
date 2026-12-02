@@ -613,6 +613,14 @@ forge record walked --out ~/work/<you>/walked-71139 --builds 71139-
   `pack/joins.json`, for review: the join goes in only once the place is checked (the recordings, the walk it
   fixes). A stacked cell is listed, never joined: without heights the recordings can't say which floor players
   walk there.
+- **Cuts:** `node tools/polestar.js nav walked cuts --walked <dir> --report <eval.json>[,...] --out <file>` finds the
+  faces the walking maps walk up that players don't (#4955), for `pack/joins.json`'s `cuts`. Every stretch of a
+  drawn line in the reports that climbs 40 degrees or more by 4 yd or more is a seed; its face is the grid's ground
+  joined to it within 30 yd and the climb's heights whose steepest terrain triangle is 45 degrees or more. The
+  walked ground gives the most players who stepped up the face and down it (the steps' tight voters, by the grid's
+  heights). A face fewer than 3 step up, where 3+ step down or walk within 30 yd, is a candidate: a line along the
+  face (its columns' principal axis) and the band of its heights. Review each against the report and the
+  recordings, and put the line where the drawn climb crosses it: a cut takes out only the moves across its line.
 
 ## Rebuilding the grid
 

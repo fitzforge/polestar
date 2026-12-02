@@ -101,3 +101,17 @@ test('a step join only where 5+ people step both ways between single floors the 
 	// every place the maps disagree with is listed, joined or not
 	assert.equal(places.length, 4);
 });
+
+test('a face cut: a drawn climb of 40 degrees or more by 4 yd is a seed, and the cut runs along the face', () => {
+	const { seedsOf, lineOf } = require('../tools/lib/nav/walked-cuts');
+	// 10 yd at 3 yd up (17 deg), 5 yd at 6 yd up (50 deg), 3 yd at 3 yd up (45 deg but under 4 yd), a fall
+	const seeds = seedsOf([[0, 0, 0], [10, 0, 3], [15, 0, 9], [18, 0, 12], [18, 0, 2]]);
+	assert.deepEqual(seeds.map((s) => [s.at, s.z, Math.round(s.deg)]), [[[12.5, 0], [3, 9], 50]]);
+	// a face whose columns run along y at x 0 to 2: the line runs along y, past its ends by a column, over its heights
+	const cells = [];
+	for (let y = 0; y <= 20; y += 2) cells.push([0, y, 10], [2, y, 14]);
+	const line = lineOf(cells);
+	assert.ok(Math.abs(line.a[0] - 1) < 0.2 && Math.abs(line.b[0] - 1) < 0.2, JSON.stringify(line));
+	assert.ok(Math.min(line.a[1], line.b[1]) < 0 && Math.max(line.a[1], line.b[1]) > 20);
+	assert.deepEqual(line.z, [8, 16]);
+});
