@@ -482,6 +482,8 @@ mod recorder_progress;
 #[path = "recorder-route.rs"]
 mod recorder_route;
 mod release;
+#[path = "restricted-api.rs"]
+mod restricted_api;
 mod riding;
 #[path = "route-cast.rs"]
 mod route_cast;
