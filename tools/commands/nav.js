@@ -79,7 +79,8 @@ eval    the walking router run standalone (LuaJIT, else Lua 5.1; a folder
         2.08 yd: segments through a wall or onto another floor with no
         stair, door, lift or fall (drawnWalls; modelWalls at a building,
         cave or city), and where the line goes in or out of a building,
-        whether it passes an opening (doorMisses; tools/lib/nav/eval/walls.js).
+        whether it passes an opening (doorMisses; exitMisses of those on the
+        way out; tools/lib/nav/eval/walls.js).
         Slow: a few minutes for the whole corpus.
         --walked <dir> (or $POLESTAR_WALKED) reads the walked ground
         (\`forge record walked\`, a PRIVATE folder outside the checkout):
@@ -398,7 +399,7 @@ async function evalCmd(argv) {
 	const common = { corpus, sweep: !!o.sweep, style, geo, taxi, guides, grid, layers: loadLayers(undefined, { indoorGrid, city }), walls: o.walls ? indoorDir : null, walked, lua: findInterpreter(), zoneLevels, log: (m) => console.error(m) };
 	const fmtSummary = (label, s) => {
 		const sides = Object.entries(s.sweep).map(([p, v]) => `${p} ${v.reachable}/${v.targets} goals in ${v.zones} zones`).join(', ');
-		const walls = s.drawnWalls === null || s.drawnWalls === undefined ? '' : `, drawn segments through a wall ${s.drawnWalls}/${s.wallSegments} (${s.modelWalls} at a building, cave or city), doors missed ${s.doorMisses}/${s.doorCrossings}`;
+		const walls = s.drawnWalls === null || s.drawnWalls === undefined ? '' : `, drawn segments through a wall ${s.drawnWalls}/${s.wallSegments} (${s.modelWalls} at a building, cave or city), doors missed ${s.doorMisses}/${s.doorCrossings}${s.exitMisses === null || s.exitMisses === undefined ? '' : ` (on the way out ${s.exitMisses}/${s.doorExits})`}`;
 		const walkedText = s.walkedShare === null || s.walkedShare === undefined ? '' : `, on walked ground ${(100 * s.walkedShare).toFixed(1)}%, ${s.unwalkedYards} yd nobody walks${s.doorsRecorded === null || s.doorsRecorded === undefined ? '' : `, ${s.doorsRecorded} entries and ${s.wallsAtDoors} walls at doors players use`}`;
 		return `${s.style || 'balanced'} ${label}: routes ${s.ok}/${s.routes} found, expectations ${s.pass} pass ${s.fail} fail ${s.na} n/a, blocked share ${s.blockedShare === null ? 'n/a' : `${(100 * s.blockedShare).toFixed(1)}%`}${walls}${walkedText}, median cold search ${s.medianMs} ms${sides ? `; sweep: ${sides}` : ''}`;
 	};
