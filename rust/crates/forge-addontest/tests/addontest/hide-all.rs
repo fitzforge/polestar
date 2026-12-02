@@ -557,6 +557,13 @@ const SURFACES: &[(&str, &str, usize, &str, &str)] = &[
 	("Polestar/Rares/Toast.lua", "UIParent", 1, "POLESTAR_HIDDEN", "the rare card's secure Target button: let go of with the card"),
 	("Polestar/UI/NameTargets.lua", "UIParent", 1, "POLESTAR_HIDDEN", "the guide's clickable names (secure): hidden with the window, out of combat (in a fight their driver hides them)"),
 	(
+		"Polestar/UI/RowItems.lua",
+		"UIParent",
+		2,
+		"POLESTAR_HIDDEN",
+		"the guide rows' item buttons (secure) and the frames blocking a stale one in a fight: over the icon under the pointer, let go of with the window out of combat",
+	),
+	(
 		"Polestar/UI/GuideFrameKindCraft.lua",
 		"UIParent",
 		1,
