@@ -1634,13 +1634,10 @@ Written only from 10%; there is nothing to write in the guide.
 In the game the share left to a character is `share` scaled by the part of
 `needs` they have neither done, nor in the log, nor taken on the way (a
 lead-in step Polestar put in), nor grey for them. From 30% (in whole
-percent), below the guide's top level and with `from` a guide for them, the
-guide window says while the guide's live step is in its first third: "Some
-of this guide's quests follow on from <guide>. Start there for the full set,
-or carry on here; the guide fills in with nearby quests.", with "Open
-<guide>", which opens that guide in a new tab. Taken or dismissed, it
-is gone for that guide until the next session. "Suggested for you" lists
-such a guide after the others of its zone and travel band.
+percent), below the guide's top level and with `from` a guide for them,
+"Suggested for you" lists such a guide after the others of its zone and
+travel band. (Up to 0.4.4 the guide window also said so near the guide's
+start, with a button to `from`; 0.4.5 took that note out.)
 
 ## Validation
 

@@ -1464,6 +1464,8 @@ function ns.CharState()
 	-- evaluateLoaded), kept over a reload or relog for the guide list's check (Engine.GetGuideState); a
 	-- reset forgets it, and so does a pack update that changes the guide's steps (checkShape).
 	if type(s.guideDone) ~= "table" then s.guideDone = {} end
+	-- Retired in 0.4.5 with the class quest heads-up card: the chains it had told of and the tabs its Class guides were opened from.
+	s.classToastSeen, s.classReturn = nil, nil
 	checkedChar = s
 	return s
 end
