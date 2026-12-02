@@ -3230,6 +3230,8 @@ GF.Part(function(GF)
 			local raw = classHex and step and step.goals[goal.index]
 			local hex = raw and CC.Colours(raw) and classHex or nil
 			local reason = goal.unavailable and goal.quest or nil
+			-- The step's title only where its header folds into it (below).
+			if r.psRowInfo then r.psRowInfo.title = nil end
 			paintRow(r, goal, pop and true or false, sameFocus, isCurrent, party and partySaid[party], goal.quest and missingSaid[goal.quest], escort and escortSaid, who, aside, hex, finder and finderSaid, reason and reasonSaid[reason])
 			if reason then reasonSaid[reason] = true end
 			if party then partySaid[party] = true end
@@ -3645,6 +3647,10 @@ GF.Part(function(GF)
 				foldedTrain = train
 				person:Hide()
 				GF.ShowMark(r, isTarget(goal, t))
+				-- The row is the step's title now, as a get step's head row is (GF.TitleRow): a skin dresses it again
+				-- as one, in its new words (GF.PaintGoalRow's `title`).
+				r.psRowInfo.title = true
+				GF.Hook("guideRow", r, goal, r.psRowInfo)
 			end
 		end
 		for gi, goal in ipairs(view.goals) do model.last[gi] = goal.status end

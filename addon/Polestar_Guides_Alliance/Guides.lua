@@ -729,7 +729,7 @@ do
 					title = "{npc:5513}",
 					when = { { k = "onquest", q = { 97923 } }, { k = "complete", q = 97923 } },
 					goals = {
-						{ t = "complete", quest = 97923, title = "Camping 101: Mining", map = 1453, x = 58.95, y = 37.79, f = "e", profLine = 186, profName = "Mining", profRank = 1, note = "talk to the trainer", objs = { { text = "Raise your mining skill to 20", count = 1 } } },
+						{ t = "complete", quest = 97923, title = "Camping 101: Mining", map = 1453, x = 58.95, y = 37.79, profLine = 186, profName = "Mining", profRank = 1, note = "talk to the trainer", objs = { { text = "Raise your mining skill to 20", count = 1 } } },
 						{ t = "turnin", quest = 97923, title = "Camping 101: Mining", npc = 5513, npcName = "Gelman Stonehand", map = 1453, x = 58.95, y = 37.79, z = 103.4, spotsPacked = "59.1,37.7,103.4,15,2", profLine = 186, profName = "Mining", profRank = 1, note = "{npc:5513}, {object:28027}: {quest:97923}" },
 					},
 				},
@@ -737,7 +737,7 @@ do
 					title = "{npc:11026}",
 					when = { { k = "onquest", q = { 97918 } }, { k = "complete", q = 97918 } },
 					goals = {
-						{ t = "complete", quest = 97918, title = "Camping 101: Engineering", map = 1453, x = 61.76, y = 30.48, f = "e", profLine = 202, profName = "Engineering", profRank = 1, note = "talk to the trainer", objs = { { text = "Raise your engineering skill to 20", count = 1 } } },
+						{ t = "complete", quest = 97918, title = "Camping 101: Engineering", map = 1453, x = 61.76, y = 30.48, profLine = 202, profName = "Engineering", profRank = 1, note = "talk to the trainer", objs = { { text = "Raise your engineering skill to 20", count = 1 } } },
 						{ t = "turnin", quest = 97918, title = "Camping 101: Engineering", npc = 11026, npcName = "Sprite Jumpsprocket", map = 1453, x = 61.76, y = 30.48, z = 95.9, spotsPacked = "61.8,30.8,95.9,15,3", profLine = 202, profName = "Engineering", profRank = 1, note = "{npc:11026}, {object:28027}: {quest:97918}" },
 					},
 				},
@@ -745,7 +745,7 @@ do
 					title = "{npc:11068}",
 					when = { { k = "onquest", q = { 97917 } }, { k = "complete", q = 97917 } },
 					goals = {
-						{ t = "complete", quest = 97917, title = "Camping 101: Enchanting", map = 1453, x = 52.92, y = 73.96, f = "e", profLine = 333, profName = "Enchanting", profRank = 1, note = "talk to the trainer", objs = { { text = "Raise your enchanting skill to 20", count = 1 } } },
+						{ t = "complete", quest = 97917, title = "Camping 101: Enchanting", map = 1453, x = 52.92, y = 73.96, profLine = 333, profName = "Enchanting", profRank = 1, note = "talk to the trainer", objs = { { text = "Raise your enchanting skill to 20", count = 1 } } },
 						{ t = "turnin", quest = 97917, title = "Camping 101: Enchanting", npc = 11068, npcName = "Betty Quin", map = 1453, x = 52.92, y = 73.96, z = 96.4, spotsPacked = "53,73.9,96.4,15,2", profLine = 333, profName = "Enchanting", profRank = 1, note = "{npc:11068}: {quest:97917}" },
 					},
 				},
@@ -5656,7 +5656,7 @@ do
 					note = "{area:717} is a dungeon for a group of five, about levels 23 to 29, and a run takes under an hour. Its gate is {npc:1719}'s, south of the {object:2098}.\nInside: the Defias prisoners, convicts and insurgents for Thelwater, {npc:1663}'s hand for Millstipe, and {quest:389} at the far end.",
 					when = { { k = "dungeon", name = "The Stockade", map = 34 }, { k = "onquest", q = { 387, 377, 391 } } },
 					goals = {
-						{ t = "enter", location = "The Stockade", area = 717, map = 1453, x = 52.4, y = 70, f = "e" },
+						{ t = "enter", location = "The Stockade", area = 717, map = 1453, x = 50.8, y = 67 },
 						{ t = "complete", quest = 387, title = "Quell the Uprising", note = "{quest:387}", group = { kind = "dungeon", map = 34, name = "Stormwind Stockade" }, objs = { { text = "Defias Prisoner", count = 10 }, { text = "Defias Convict", count = 8 }, { text = "Defias Insurgent", count = 8 } } },
 						{ t = "complete", quest = 377, title = "Crime and Punishment", note = "{quest:377}: {npc:1663}", group = { kind = "dungeon", map = 34, name = "Stormwind Stockade" }, objs = { { text = "Hand of Dextren Ward", count = 1 } }, carriedTo = "forever/alliance/07-thousand-needles" },
 						{ t = "complete", quest = 391, title = "The Stockade Riots", note = "{quest:391}: {quest:389}", group = { kind = "dungeon", map = 34, name = "Stormwind Stockade" }, objs = { { text = "Head of Bazil Thredd", count = 1 } } },
@@ -5666,14 +5666,14 @@ do
 					title = "{npc:1719}",
 					when = { { k = "dungeon", name = "The Stockade", map = 34 }, { k = "complete", q = 387 } },
 					goals = {
-						{ t = "turnin", quest = 387, title = "Quell the Uprising", npc = 1719, npcName = "Warden Thelwater", map = 1453, x = 51.66, y = 69.28, z = 97.6, spotsPacked = "51.3,68.7,97.6,18,7", note = "{npc:1719}, at the gate", group = { kind = "dungeon", map = 34, name = "Stormwind Stockade" } },
+						{ t = "turnin", quest = 387, title = "Quell the Uprising", npc = 1719, npcName = "Warden Thelwater", map = 1453, x = 50.54, y = 67.14, z = 97.6, spotsPacked = "51.3,68.7,97.6,18,7", note = "{npc:1719}, at the gate", group = { kind = "dungeon", map = 34, name = "Stormwind Stockade" } },
 					},
 				},
 				{
 					title = "{npc:1719}",
 					when = { { k = "dungeon", name = "The Stockade", map = 34 }, { k = "complete", q = 391 } },
 					goals = {
-						{ t = "turnin", quest = 391, title = "The Stockade Riots", npc = 1719, npcName = "Warden Thelwater", map = 1453, x = 51.66, y = 69.28, z = 97.6, spotsPacked = "51.3,68.7,97.6,18,7", note = "{npc:1719}, at the gate", group = { kind = "dungeon", map = 34, name = "Stormwind Stockade" } },
+						{ t = "turnin", quest = 391, title = "The Stockade Riots", npc = 1719, npcName = "Warden Thelwater", map = 1453, x = 50.54, y = 67.14, z = 97.6, spotsPacked = "51.3,68.7,97.6,18,7", note = "{npc:1719}, at the gate", group = { kind = "dungeon", map = 34, name = "Stormwind Stockade" } },
 					},
 				},
 				{
@@ -15558,7 +15558,7 @@ do
 						{ t = "collect", quest = 6185, title = "The Eastern Plagues", item = 16003, itemName = "SI:7 Insignia (Rutger)", count = 1, oi = 1, map = 1423, x = 24.28, y = 68.11, z = 97.7, from = "Mangled Human Remains", fromKind = "object", fromId = 177806, group = { kind = "elite", lvl = 60, near = true, rank = 1 } },
 						{ t = "collect", quest = 6185, title = "The Eastern Plagues", item = 16002, itemName = "SI:7 Insignia (Turyen)", count = 1, oi = 3, map = 1423, x = 24.28, y = 63.65, z = 124.8, from = "Mangled Human Remains", fromKind = "object", fromId = 177805 },
 						{ t = "collect", quest = 6185, title = "The Eastern Plagues", item = 16001, itemName = "SI:7 Insignia (Fredo)", count = 1, oi = 2, map = 1423, x = 22.79, y = 63.72, z = 125.5, from = "Mangled Human Remains", fromKind = "object", fromId = 177804, group = { kind = "elite", lvl = 62, near = true, rank = 1 } },
-						{ t = "complete", quest = 6185, title = "The Eastern Plagues", map = 1423, x = 22.49, y = 63.58, f = "e", note = "Close enough to see the Blightcaller in front of the house", objs = { { text = "SI:7 Insignia (Rutger)", count = 1 }, { text = "SI:7 Insignia (Fredo)", count = 1 }, { text = "SI:7 Insignia (Turyen)", count = 1 }, { text = "The Blightcaller Uncovered", count = 1 } } },
+						{ t = "complete", quest = 6185, title = "The Eastern Plagues", map = 1423, x = 22.49, y = 63.58, note = "Close enough to see the Blightcaller in front of the house", objs = { { text = "SI:7 Insignia (Rutger)", count = 1 }, { text = "SI:7 Insignia (Fredo)", count = 1 }, { text = "SI:7 Insignia (Turyen)", count = 1 }, { text = "The Blightcaller Uncovered", count = 1 } } },
 					},
 				},
 				{

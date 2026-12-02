@@ -400,7 +400,7 @@ dungeon's. Title the guide with the dungeon's name as the Dungeons page
 writes it ("Wailing Caverns"). Pick up the quests, end the way there with
 `enter "<Dungeon>" @x,y` at its entrance, then the run's objectives and the
 hand-ins. Inside, the dungeon tracker shows the quests you hold there and
-the bosses, whatever guide is open. After the run, the Dungeons page's
+what to loot for them, whatever guide is open. After the run, the Dungeons page's
 **Hand in the quests** leads to every finished quest of that dungeon,
 whichever guide took it. The
 example is in the [Cookbook](GUIDE_FORMAT.md#dungeon-guides).

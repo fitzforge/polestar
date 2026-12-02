@@ -23,7 +23,8 @@
 --   GF.LayoutRegions(width, y[, top]) -> y   the regions before "step" (all of them without it); `top`:
 --       those of GF.REGIONS_TOP alone, else the others
 --   GF.TitleRow() -> row | nil              the step's title row: the head row of the first region under
---       the top ones, painted with GF.PaintGoalRow's `title` (a layout's rail node goes on it)
+--       the top ones, painted with GF.PaintGoalRow's `title`; with no such region, the step's one row its
+--       header folds into (a craft, a station, a tool to buy) (a layout's rail node goes on it)
 --   GF.LayoutRegionsAfter(width, y, below) -> y   those after it, under the frame `below`
 --
 -- A model may name the step's goals it stands for (`covers`: their indexes,
@@ -247,7 +248,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 
 	-- The step's title row: the first region under the top ones, shown in the card, when its head row was painted
-	-- as the title (GF.PaintGoalRow's `title`).
+	-- as the title (GF.PaintGoalRow's `title`); with none, the step's own row its header folded into (UI/GuideFrame.lua).
 	function GF.TitleRow()
 		for i = 1, active.n do
 			local a = active[i]
@@ -260,6 +261,9 @@ ns.UI.GuideFrame.Part(function(GF)
 				return nil
 			end
 		end
+		local r = GF.rows[1]
+		local info = r and r.psRowInfo
+		if r and r:IsShown() and info and info.title then return r end
 		return nil
 	end
 end)

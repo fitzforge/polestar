@@ -183,6 +183,19 @@ end
 -- New at a level
 ---------------------------------------------------------------------------
 
+-- Whether the rank below (`prev`, a spell id) is known or will be by `level`: known now, or a
+-- trainer entry at or below `level` for this race whose own rank below holds the same way. A
+-- rank that comes from a talent (a previous id the trainer does not list) stays out until the
+-- talent is known, so a rank 3 does not show for a talent the player never took (#4700).
+local function priorOk(d, prev, level, rid, seen)
+	if known(prev) then return true end
+	local p = d.byId[prev]
+	if not p or p.level > level or not raceOk(p, rid) or seen[prev] then return false end
+	if p.prev == 0 then return true end
+	seen[prev] = true
+	return priorOk(d, p.prev, level, rid, seen)
+end
+
 -- The spells the class trainer has for the character at exactly `level`:
 -- { { id, rank, cost } }, by spell id.
 function Spells.NewAt(level, class)
@@ -196,9 +209,8 @@ function Spells.NewAt(level, class)
 		if raceOk(e, rid) and not known(e.id) then
 			local ok = true
 			if e.rank > 1 then
-				local p = e.prev ~= 0 and d.byId[e.prev]
 				if e.prev ~= 0 then
-					ok = known(e.prev) or (p and p.level <= level and raceOk(p, rid)) or false
+					ok = priorOk(d, e.prev, level, rid, {})
 				else
 					book = book or Spells.BookBest()
 					local name = spellName(e.id)
