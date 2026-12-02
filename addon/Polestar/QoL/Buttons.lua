@@ -3715,7 +3715,8 @@ function bagTooltip(b, tip)
 		tip:AddLine(string.format(L["Spare bag: %s"], s.link or (L["Item"] .. " " .. s.id)), 1, 1, 1)
 		tip:AddLine(L["Press to equip it."], 0.6, 0.6, 0.6)
 	elseif j then
-		tip:AddLine(string.format(L["Cheapest junk: %s (%s)"], Space.ItemText(j), j.value < math.huge and QoL.Money(j.value) or "?"), 1, 1, 1)
+		tip:AddLine(Space.ItemText(j), 1, 1, 1)
+		tip:AddDoubleLine(L["Vendor price"], Space.ValueText(j, true), 1, 1, 1, 1, 1, 1)
 		tip:AddLine(L["Press twice to delete it."], 0.6, 0.6, 0.6)
 	end
 	tip:AddLine(ns.Get("ui.lockHud") and L["Shift-drag to move."] or L["Drag to move."], 0.6, 0.6, 0.6)

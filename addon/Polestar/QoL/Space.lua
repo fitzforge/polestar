@@ -5,12 +5,11 @@
 --   * the bag button (QoL/Buttons.lua, bindable) comes up, showing the free
 --     slots and the cheapest junk in all the bags, the reagent bag too: a
 --     grey item, or one marked as junk (QoL/Marks.lua) of common quality or
---     below; never one marked to keep, one a later step needs, or a quest's
---     item or one that begins a quest (Client.SlotQuest). Its worth
---     is what a merchant pays for the stack (Client.SlotSellPrice: less for a
---     damaged item, #3997; an item without a price is worth
---     nothing; one whose price the client
---     has not loaded yet goes last).
+--     below, with grey items first. It skips quest items, quest starters,
+--     and items marked to keep or needed by the guide. Within each quality,
+--     the cheapest stack at a vendor comes first. Damaged items can sell
+--     for less (#3997), items with no sell value are worth nothing, and
+--     items with unknown prices go last within their quality.
 --   * while the live step has an open collect goal, the guide window's
 --     banner says so and offers the same delete (Space.Banner).
 --   * a spare bag comes first (qol.spareBag, off by default; #2369): when a
@@ -76,6 +75,7 @@ end
 -- The cheapest junk in the bags: { bag, slot, id, count, value, link } or nil.
 function Space.Cheapest(pending)
 	local best, bestValue
+	local bestQuality
 	for bag = 0, Client.NumBags() do
 		for slot = 1, Client.NumSlots(bag) do
 			local info = Client.SlotInfo(bag, slot)
@@ -89,9 +89,10 @@ function Space.Cheapest(pending)
 					value = price and price * count or huge
 					if price == nil and pending then pending[info.itemID] = true end
 				end
-				if not best or value < bestValue then
+				local quality = info.quality
+				if not best or quality < bestQuality or (quality == bestQuality and value < bestValue) then
 					best = { bag = bag, slot = slot, id = info.itemID, count = count, value = value, link = info.hyperlink }
-					bestValue = value
+					bestValue, bestQuality = value, quality
 				end
 			end
 		end
@@ -174,6 +175,10 @@ local function itemText(j)
 	return name
 end
 Space.ItemText = itemText
+
+function Space.ValueText(j, withIcons)
+	return j.value < huge and QoL.Money(j.value, withIcons) or "?"
+end
 
 -- The one press: equip a spare bag when there is one; else arm the cheapest
 -- junk, or delete it when it is armed already. -> "equipped", "armed",
@@ -270,7 +275,7 @@ if ns.RegisterCommand then
 		if b then ns.Print(format(L["Spare bag: %s"], b.link or (L["Item"] .. " " .. b.id))) end
 		local j = Space.Cheapest()
 		if j then
-			ns.Print(format(L["Cheapest junk: %s (%s)"], itemText(j), j.value < huge and QoL.Money(j.value) or "?"))
+			ns.Print(format(L["Cheapest junk: %s (%s)"], itemText(j), Space.ValueText(j)))
 		end
 	end, L["Free bag slots and the cheapest junk"], true)
 end
