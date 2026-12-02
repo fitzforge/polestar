@@ -103,6 +103,28 @@ fn a_ding_with_three_new_spells_tells_those_three_with_their_cost() {
 }
 
 #[test]
+fn a_higher_rank_of_a_talent_spell_waits_for_the_talent_however_many_ranks_up() {
+	// Binding Heal: rank 1 is the talent (401937), ranks 2 to 4 the trainer's at 32, 38 and 44 (#4700).
+	let out = run_qol(
+		r#"
+		Polestar.QoL.SetClassSpells({ PRIEST = "32=1240770:100:2:401937;38=1240771:100:3:1240770;44=1240772:100:4:1240771" })
+		levelUp(38)
+		emit(#cards)
+		KNOWN[401937] = true
+		cards = {}
+		levelUp(38)
+		emit(ids(cards[1] and cards[1].spells))
+		KNOWN[1240770] = true
+		cards = {}
+		levelUp(38)
+		emit(ids(cards[1] and cards[1].spells))"#,
+	);
+	assert_eq!(out[0], 0, "no talent: rank 3 is not offered");
+	assert_eq!(out[1], json!([1240771]), "talent known, rank 2 not trained yet: rank 3 counts");
+	assert_eq!(out[2], json!([1240771]), "rank 2 known: rank 3");
+}
+
+#[test]
 fn a_level_with_nothing_new_shows_no_card_and_a_rank_after_a_missed_one_still_counts() {
 	let out = run_qol(
 		r#"

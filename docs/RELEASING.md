@@ -175,7 +175,7 @@ version throughout.
    forge data build --kb --strict-placeholders --questie <AddOns folder of the QuestieDB to use> --recordings <the recordings archive>   # fetches the sources first (forge data sources); stops on a placeholder name a player would read
    forge data questdb
    forge data itemdb && forge data gear
-   forge data sources --only builders && forge data codex   # release-safe inputs only
+   forge data sources --only builders && forge data professions && forge data codex   # release-safe inputs only; professions.json before the Codex, which reads it
    forge release credits                     # Guiding Stars: data/credits.json + merged or folded PRs + issues (needs gh) + translators; --release-ref <branch> when HEAD isn't the release
    forge guide lint
    forge guide compile
@@ -192,6 +192,16 @@ version throughout.
    compile` reads it too: Polestar_Guides carries the index of the
    experimental guides our route choices offer, so compile both after an
    edit to either.
+
+   `forge data build` does not build `data/forever/professions.json`: it
+   keeps the one the data folder holds, which may come from another forge
+   or other sources. `forge data professions` builds it from this checkout's
+   forge, the data just built and the source cache, before the Codex reads
+   it (the Lookup's recipes and the trainers who teach each one, #4214) and
+   the guides compile against it. `forge release pack` refuses data whose
+   `professions.json` is not that build, naming the professions that
+   differ, and `forge data professions --check` runs the same check on
+   its own (on the signed data too, before it ships).
 
    `Polestar_QuestDB` is not in the repository (it is ignored, like the
    Codex): build it with `forge data questdb` on every release machine
@@ -441,7 +451,7 @@ version throughout.
 4. Pack and check the archives:
 
    ```sh
-   rm -rf dist && forge release pack     # stops naming any leveling guide whose legs are stale or missing; add --bake --grid <canon grid> --leffe <Leffe's maps> to bake them
+   rm -rf dist && forge release pack     # stops naming any leveling guide whose legs are stale or missing (add --bake --grid <canon grid> --leffe <Leffe's maps> to bake them), and on a professions.json this forge does not build from the data (step 2)
    (cd dist && sha256sum -c SHA256SUMS)
    unzip -l dist/Polestar-0.2.0.zip      # Polestar_Codex/ with its LICENSE-DATA.txt, Polestar_Nav/ with its LICENSE and CREDITS.md, and Polestar/Experimental/ are listed
    forge nav check                       # Polestar_Nav's walking maps match its PACK.json

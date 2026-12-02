@@ -104,7 +104,6 @@ module.exports = {
 	guide: { id: 'forever/horde/02-the-barrens', step: 40 },
 	settings: {},
 	window: skins.window,
-	stubs: skins.stubs,
 	art: skins.art,
 	capture: ['PolestarGuideFrame'],
 	shots,
