@@ -27,6 +27,8 @@ const NAV_PRE: &str = r#"
 local P, N, nav = Polestar.Nav.prompts, Polestar.Nav, stub.nav
 nav.items[6948] = 1
 N.GetRoute = function() return { { kind = "hearth" }, { kind = "walk" } }, 1 end
+-- The arrow on the hearth leg shows its icon on the dial ("instruction"): the travel button lies on it (#4975).
+N.arrow.GetMode = function() return N.arrow.frame:IsShown() and "instruction" or nil end
 local wp = { map = 9000, x = 50, y = 20, label = "Somewhere", stepIndex = 1, goalIndex = 1, kind = "goto", r = 8 }
 local function look()
 	stub.runTimers()

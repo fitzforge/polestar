@@ -1691,7 +1691,9 @@ local function optRow(c, i)
 	r = CreateFrame("Button", nil, c)
 	r:EnableMouse(true)
 	r:RegisterForClicks("LeftButtonUp")
-	r:SetScript("OnClick", function(self)
+	-- The left button only: the item icon (Polestar's UI/RowItems.lua) hands the row its other clicks too.
+	r:SetScript("OnClick", function(self, mouse)
+		if mouse and mouse ~= "LeftButton" then return end
 		local goal = self._goal
 		if not goal or goal.previewOnly or goal.dismissed or goal.status == "done" or goal.status == "skipped" then return end
 		self._point = Core.aim(goal)
@@ -1803,10 +1805,22 @@ local function layoutOptional(stack, window, step)
 		r:SetPoint("TOPLEFT", c, "TOPLEFT", 0, -lh)
 		r:SetPoint("TOPRIGHT", c, "TOPRIGHT", 0, -lh)
 		r:SetHeight(OPT_ROW)
-		r.Icon:SetTexture(done and Theme.Media("check") or (dismissed and Theme.Media("skip")) or Theme.VerbIcon(goal.t))
-		if done then r.Icon:SetVertexColor(Theme.Color("success"))
-		elseif dismissed then r.Icon:SetVertexColor(Theme.Color("textMuted"))
-		else r.Icon:SetVertexColor(Theme.Accent()) end
+		-- The item a Use or collect goal names wears its own icon, greyed while not in the bags, with its tooltip, link
+		-- and (on the live window) its use on the icon: Polestar's UI/RowItems.lua, as on the goal rows.
+		local RI = P.UI and P.UI.RowItems
+		local art = not (done or dismissed) and RI and RI.Art(goal)
+		if art then
+			r.Icon:SetTexture(art)
+			r.Icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+			r.Icon:SetVertexColor(1, 1, 1)
+		else
+			r.Icon:SetTexture(done and Theme.Media("check") or (dismissed and Theme.Media("skip")) or Theme.VerbIcon(goal.t))
+			r.Icon:SetTexCoord(0, 1, 0, 1)
+			if done then r.Icon:SetVertexColor(Theme.Color("success"))
+			elseif dismissed then r.Icon:SetVertexColor(Theme.Color("textMuted"))
+			else r.Icon:SetVertexColor(Theme.Accent()) end
+		end
+		if RI then RI.Dress(r, goal, window == rawget(_G, "PolestarGuideFrame")) end
 		rowFont(r.Text)
 		r.Text:SetText((done or dismissed) and Core.plainGoalText(goal) or Core.goalText(goal))
 		r.Text:SetTextColor(Theme.Color((done or dismissed) and "textMuted" or "text"))
