@@ -265,8 +265,8 @@ fn k(s: &str) -> String {
 fn one_at_a_time() -> Vec<Value> {
 	vec![
 		json!({ "title": "Orders from the Undercity", "goals": "accept:1010 turnin:1010" }),
-		json!({ "title": "The Dalaran Inquiry", "goals": "accept:1011 turnin:1011" }),
-		json!({ "title": "Dalar Dawnweaver", "goals": "accept:1014" }),
+		// Handed in to Dalar Dawnweaver, who gives the next quest: one stop, one step.
+		json!({ "title": "The Dalaran Inquiry", "goals": "accept:1011 turnin:1011 accept:1014" }),
 		json!({ "title": "Doan Karhan", "goals": "accept:1740" }),
 		json!({ "title": "Shadowfang Keep", "goals": "goto note" }),
 	]
@@ -281,15 +281,14 @@ fn from_undercity() -> Vec<Value> {
 		json!({ "title": "Bethor Iceshard", "goals": "accept:1010" }),
 		json!({ "title": "Doan Karhan", "goals": "accept:1740" }),
 		json!({ "title": "Apothecary Renferrel", "goals": "turnin:1010" }),
-		json!({ "title": "The Dalaran Inquiry", "goals": "accept:1011 turnin:1011" }),
-		json!({ "title": "Dalar Dawnweaver", "goals": "accept:1014" }),
+		json!({ "title": "The Dalaran Inquiry", "goals": "accept:1011 turnin:1011 accept:1014" }),
 		json!({ "title": "Shadowfang Keep", "goals": "goto note" }),
 	]
 }
 
 fn barrens_first() -> Value {
 	let f = one_at_a_time();
-	json!([f[3], f[0], f[1], f[2], f[4]])
+	json!([f[2], f[0], f[1], f[3]])
 }
 
 #[test]
@@ -315,15 +314,16 @@ emit({ take = take, carried = carried, title = def.title, steps = describe(def),
 	assert_eq!(out["steps"], json!(from_undercity()));
 	assert_eq!(out["note"], "In your log already: “The Book of Ur”");
 	assert_eq!(out["entrance"], json!([1421, 44.8, 67.8, "Shadowfang Keep"]), "the dungeon's name: the window reads it as Enter Shadowfang Keep");
-	assert_eq!(out["after"], "After the run: choose Hand in the quests at the end of this guide or on the dungeon's page.");
+	assert_eq!(out["after"], "After the run: Hand in the quests");
 }
 
-// The pick-up guide's last step in the real guide window (the whole addon): the entrance is its own row, "Enter
-// Shadowfang Keep" (not "Go to Enter …", and not folded into the step's heading though its text is the step's
-// title), with "Need a group? Press I for the group finder." under it; the after-the-run line names no slash
-// command. Inside the instance the finder line goes.
+// The pick-up guide's last step in the real guide window (the whole addon): a dungeon guide (kind "dungeon",
+// UI/GuideFrameKindDungeon.lua), so the way in is a goal row of the last step like any other ("Enter Shadowfang
+// Keep", never folded into the step's heading though its text is the step's title), with "Need a group? Press I
+// for the group finder." under it, gone inside the instance; the window has no entrance region, group row or range
+// chip (the Dungeons hub shows both); the after-the-run line names no slash command.
 #[test]
-fn the_last_pick_up_step_shows_the_entrance_row_enter_x_with_the_group_finder_line_under_it() {
+fn the_last_pick_up_step_shows_the_way_in_as_a_goal_row_with_the_group_finder_line_under_it() {
 	let pack = default_pack();
 	let out = run(
 		&pack,
@@ -335,32 +335,39 @@ D.PickUp("{KEY}")
 local E, GF = Polestar.Engine, Polestar.UI.GuideFrame
 E.Goto(E.GetStepCount())
 stub.advance(0.6)
+local function plain(s) return ((s or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
 local function rows()
 	local out = {}
 	for _, r in ipairs(GF.rows) do
 		if r:IsShown() then
-			local function plain(s) return ((s or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
 			out[#out + 1] = { t = r.psGoal.t, text = plain(r.Text:GetText()), sub = r.Sub:IsShown() and plain(r.Sub:GetText()) or false }
 		end
 	end
 	return out
 end
 local view = E.GetStepView(E.GetStepIndex())
+local ready, brief = GF.RegionFrame("ready"), GF.RegionFrame("brief")
 local outside = rows()
 inside = true
 GF.Render()
-emit({ step = E.GetStepIndex(), count = E.GetStepCount(), header = view.goals[2].header or false, outside = outside, inside = rows() })"#),
+emit({ step = E.GetStepIndex(), count = E.GetStepCount(), header = view.goals[2].header or false, outside = outside, inside = rows(),
+	way = GF.RegionShown("entrance"), entrance = GF.RegionFrame("entrance") ~= nil,
+	group = ready ~= nil and rawget(ready, "Group") ~= nil, chip = brief ~= nil and (rawget(brief, "Range") ~= nil or rawget(brief, "Facts") ~= nil), pickups = GF.RegionShown("pickups") })"#),
 		Opts { whole: true, ..Default::default() },
 	)
 	.remove(0);
 	assert_eq!(out["step"], out["count"], "the last step: {out}");
 	assert_eq!(out["header"], false, "the entrance is not folded into the heading: {out}");
-	let enter = out["outside"].as_array().unwrap().iter().find(|r| r["t"] == "goto").unwrap_or_else(|| panic!("no entrance row: {out}"));
-	assert_eq!(enter["text"], "Enter Shadowfang Keep", "{out}");
-	assert_eq!(enter["sub"], "Need a group? Press I for the group finder.", "{out}");
-	assert!(out["outside"].as_array().unwrap().iter().any(|r| r["text"] == "After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."), "{out}");
-	let inside = out["inside"].as_array().unwrap().iter().find(|r| r["t"] == "goto").unwrap_or_else(|| panic!("no entrance row inside: {out}"));
-	assert_eq!(inside["sub"], false, "inside the instance, no finder line: {out}");
+	let goto = |key: &str| out[key].as_array().unwrap().iter().find(|r| r["t"] == "goto").cloned();
+	let way = goto("outside").unwrap_or_else(|| panic!("the way in is a row: {out}"));
+	assert_eq!(way["sub"], "Need a group? Press I for the group finder.", "{out}");
+	assert!(goto("inside").is_none_or(|r| r["sub"] == false), "inside the instance, no finder line: {out}");
+	assert_eq!(out["way"], false, "no entrance region: {out}");
+	assert_eq!(out["entrance"], false, "{out}");
+	assert_eq!(out["group"], false, "no group row: {out}");
+	assert_eq!(out["chip"], false, "no range chip or group facts under the name: {out}");
+	assert_eq!(out["pickups"], false, "no pick-ups region: {out}");
+	assert!(out["outside"].as_array().unwrap().iter().any(|r| r["text"] == "After the run: Hand in the quests"), "{out}");
 }
 
 #[test]
@@ -371,7 +378,7 @@ fn the_route_starts_where_the_player_stands_another_class_gets_no_class_quest() 
 	assert_eq!(barrens, barrens_first(), "Doan Karhan first from the Barrens");
 	let mage = run(&pack, &script, Opts { cls: "MAGE", ..Default::default() }).remove(0);
 	let f = one_at_a_time();
-	assert_eq!(mage, json!([f[0], f[1], f[2], f[4]]));
+	assert_eq!(mage, json!([f[0], f[1], f[3]]));
 }
 
 // #1024 (Pilk, Tauren Druid, Wailing Caverns): the arrow to Apothecary Zamah led up out of the Pools of Vision,
@@ -736,13 +743,9 @@ fn a_page_quest_is_not_picked_up_below_the_profession_rank_it_needs_2752_snakest
 	assert_eq!(master[1], json!({ "why": false, "text": false }));
 }
 
-// #2439 (Onrevax, Razorfen Kraul's pick-up guide): Blueleaf Tubers asks for a Crate with Holes, the Snufflenose
-// Owner's Manual and a Snufflenose Command Stick, each taken from an object at Mebok Mizzyrix's feet in Ratchet
-// (65 people's recordings tick those lines there), and the guide only said to take the quest, so players went into
-// the dungeon without them. An item objective of a page quest whose item comes from an object at the giver (within
-// a few yards) is collected in the giver's step, right after the accept; one found inside the dungeon is not.
-#[test]
-fn the_items_a_page_quest_needs_from_objects_at_its_giver_are_collected_with_the_accept_2439_blueleaf_tubers() {
+/// #2439's page: Blueleaf Tubers (90730) from Mebok in Ratchet, its crate (8100) from an object at his feet, a far
+/// item (8101) and the tubers (8102, found inside).
+fn blueleaf_pack() -> CodexPack {
 	let (codex, inputs) = fixture_parts();
 	let mut c = codex.clone();
 	let mut i = inputs.clone();
@@ -762,7 +765,18 @@ fn the_items_a_page_quest_needs_from_objects_at_its_giver_are_collected_with_the
 		{ "type": "item", "id": 8101, "count": 1, "text": "Far Thing" },
 	]);
 	i["forever"]["quests"]["90730"] = json!({ "area": 209, "xp": 2000 });
-	let own = pack_of(&c, &i);
+	pack_of(&c, &i)
+}
+
+// #2439 (Onrevax, Razorfen Kraul's pick-up guide): Blueleaf Tubers asks for a Crate with Holes, the Snufflenose
+// Owner's Manual and a Snufflenose Command Stick, each taken from an object at Mebok Mizzyrix's feet in Ratchet
+// (65 people's recordings tick those lines there), and the guide only said to take the quest, so players went into
+// the dungeon without them. An item objective of a page quest whose item comes from an object at the giver (within
+// a few yards) is collected in the giver's step, right after the accept; one found inside the dungeon is not. One
+// from an object farther off out in the world is work before the way in (#4379): a step of its own after the accept.
+#[test]
+fn the_items_a_page_quest_needs_from_objects_at_its_giver_are_collected_with_the_accept_2439_blueleaf_tubers() {
+	let own = blueleaf_pack();
 	let out = run(
 		&own,
 		&k(r#"
@@ -780,7 +794,42 @@ emit(out)"#),
 		Opts::default(),
 	)
 	.remove(0);
-	assert_eq!(out, json!(["accept:90730@60 collect:8100@60.2"]), "the crate at the giver's feet with the accept; neither the tubers inside nor the far crate");
+	assert_eq!(out, json!(["accept:90730@60 collect:8100@60.2", "collect:8101@70"]), "the crate at the giver's feet with the accept, not the tubers inside; the far crate a step of its own");
+}
+
+// #4042 (Iriael, Razorfen Kraul's pick-up guide): with Blueleaf Tubers taken long before, the guide only named it as
+// in the log, so the crate, manual and stick stayed in Ratchet; with every quest of the page in the log the page
+// had nothing to pick up at all. A quest in the log whose items at its giver are not in the bags gets that giver's
+// stop with the items and no accept, the guide is built for it alone too, and once the bags hold them (or the
+// quest is ready to hand in) it goes.
+#[test]
+fn a_quest_in_the_log_whose_items_at_its_giver_are_not_in_the_bags_gets_that_stop_4042_blueleaf_tubers() {
+	let own = blueleaf_pack();
+	let script = k(r#"
+local function guide()
+	local def, why = D.PickupGuide("{KEY}")
+	local out = {}
+	for _, s in ipairs(def and def.steps or {}) do
+		local verbs = {}
+		for _, g in ipairs(s.goals) do
+			-- The far crate out in the world is work of its own (#4379, pinned above), not this stop's.
+			if g.quest == 90730 and g.item ~= 8101 then verbs[#verbs + 1] = g.t .. ":" .. (g.item or g.quest) end
+		end
+		if #verbs > 0 then out[#out + 1] = s.title .. " " .. table.concat(verbs, " ") end
+	end
+	return { why = why or false, steps = table.concat(out, " | "), fetch = #D.PickupPlan("{KEY}").fetch }
+end
+emit(guide())
+stub.world.addItem(8100, 1)
+emit(guide())"#);
+	let alone = run(&own, &script, Opts { done: vec![1098, 1740, 1014, 1016], log: vec![1013, 90730], ..Default::default() });
+	assert_eq!(alone[0], json!({ "why": false, "steps": "Mebok collect:8100", "fetch": 1 }), "every quest in the log: a guide to the crate");
+	assert_eq!(alone[1], json!({ "why": false, "steps": "", "fetch": 0 }), "the crate in the bags: its stop goes (the far crate's own step stays)");
+	let with_takes = run(&own, &script, Opts { log: vec![1013, 90730], ..Default::default() });
+	assert_eq!(with_takes[0]["steps"], json!("Mebok collect:8100"), "among the quests to take: the stop, no accept");
+	assert_eq!(with_takes[1]["steps"], json!(""), "the crate in the bags: no stop");
+	let ready = run(&own, &script, Opts { done: vec![1098, 1740, 1014, 1016], log: vec![1013], ready: vec![90730], ..Default::default() });
+	assert_eq!(ready[0], json!({ "why": "nothing", "steps": "", "fetch": 0 }), "ready to hand in: no items needed");
 }
 
 // #2092 (Fyurie, Uldaman's pick-up guide): Indurium Ore pays six silver, no experience and no item, and the guide
@@ -827,7 +876,7 @@ stub.world.abandon(1010)
 emit(links)
 stub.advance(0.6)
 {SIMULATE}"#)
-	.replace("{SIMULATE}", SIMULATE);
+	.replace("{SIMULATE}", SIMULATE.as_str());
 	let r = run(&pack, &script, Opts::default());
 	let (opened, links, out) = (&r[0], &r[1], &r[2]);
 	assert_eq!(opened["id"], GID, "built ({})", js(&opened["why"]));
@@ -983,7 +1032,7 @@ emit({ id = id or false, why = why or false, guide = Polestar.Guides.Get("{GID}"
 fn a_follow_up_of_a_dungeon_quest_is_picked_up_once_that_quest_is_done() {
 	let pack = default_pack();
 	let out = run(&pack, &k(r#"emit(describe(D.PickupGuide("{KEY}")))"#), Opts { done: vec![1098, 1740, 1014], log: vec![1013], ..Default::default() }).remove(0);
-	assert_eq!(out, json!([{ "title": "Dalar Dawnweaver", "goals": "accept:1016" }, one_at_a_time()[4]]));
+	assert_eq!(out, json!([{ "title": "Dalar Dawnweaver", "goals": "accept:1016" }, one_at_a_time()[3]]));
 }
 
 #[test]
@@ -1079,7 +1128,7 @@ emit({ take = take, pre = pre, carried = carried, steps = steps })"#);
 	let open = run(&own, &script, Opts { done: vec![1098], ..Default::default() }).remove(0);
 	assert!(takes(&open, 90901) && !takes(&open, 90900), "the breadcrumb is no take of its own: {}", open["take"]);
 	assert_eq!(open["pre"], json!([90900]), "it is on Gnogaine's way");
-	assert_eq!(open["steps"], json!(["accept:90900 turnin:90900", "accept:90901"]), "handed in to Ozzie before Gnogaine is asked for");
+	assert_eq!(open["steps"], json!(["accept:90900 turnin:90900 accept:90901"]), "handed in to Ozzie before Gnogaine is asked for, on one step");
 	// Already in the log: handed in first, not carried into the run.
 	let carried = run(&own, &script, Opts { done: vec![1098], log: vec![1013, 90900], ..Default::default() }).remove(0);
 	assert_eq!(carried["pre"], json!([90900]));
@@ -1223,8 +1272,8 @@ emit({ take = take, carried = carried, pre = pre, steps = steps, notes = notes, 
 	assert_eq!(open["pre"], json!([90401, 90402]), "Leaders of the Fang's open prerequisites: Hamuul Runetotem, Nara Wildmane");
 	assert_eq!(
 		open["steps"],
-		json!(["accept:90401", "turnin:90401", "accept:90402 turnin:90402", "accept:90403"]),
-		"both errands done on the way (the first carried past the stops between), then the giver of Leaders of the Fang, before the entrance"
+		json!(["accept:90401", "turnin:90401", "accept:90402 turnin:90402 accept:90403"]),
+		"both errands done on the way (the first carried past the stops between), then Leaders of the Fang from Nara Wildmane, on the step handed in to her, before the entrance"
 	);
 
 	let with_log = run(&own, &script, Opts { done: vec![1098, 90400], log: vec![1013, 90401], ..Default::default() }).remove(0);
@@ -1245,8 +1294,11 @@ emit({ take = take, carried = carried, pre = pre, steps = steps, notes = notes, 
 
 	// A variant where an item starts Nara Wildmane (as Nefarian's head starts The Lord of Blackrock), a giver
 	// listed beside it: no errand either, though it asks for nothing, so it still blocks Leaders of the Fang.
+	// The item drops (a start item nothing gives, beside a giver, is no item start: Warlord's Command).
 	let mut c3 = c.clone();
 	c3["quests"]["90402"]["start"] = json!({ "npc": [90411], "object": [], "item": [90422] });
+	c3["items"]["90422"] = json!({ "id": 90422, "name": "Severed Head", "quality": 1, "kind": "item", "spell": null, "reqLevel": null,
+		"sources": [{ "type": "drop", "npc": 90412, "chance": 100.0 }] });
 	let by_item = pack_of(&c3, &i);
 	let blocked = run(&by_item, &script, Opts { done: vec![1098, 90400], ..Default::default() }).remove(0);
 	assert!(!takes(&blocked, 90403), "an item starts Nara Wildmane: Leaders of the Fang is left for after the run");
@@ -1593,7 +1645,11 @@ emit({ pre = pre, steps = steps, closedBy = closedBy, chain = chain })"#);
 	let open = run(&own, &script, Opts { done: vec![1098], ..Default::default() }).remove(0);
 	assert_eq!(open["chain"], json!([90701, 90700]), "the page lists the breadcrumb before Tramping Paws");
 	assert_eq!(open["pre"], json!([90701, 90700]), "The Greenwarden right before Tramping Paws");
-	assert_eq!(open["steps"], json!(["accept:90701 turnin:90701", "accept:90700 kill:90700 turnin:90700", "accept:90702"]), "the breadcrumb on the way to Rethiel, then his chain");
+	assert_eq!(
+		open["steps"],
+		json!(["accept:90701 turnin:90701", "accept:90700 kill:90700 turnin:90700 accept:90702"]),
+		"the breadcrumb on the way to Rethiel, then his chain (its next quest on the step handed in to him)"
+	);
 	assert_eq!(open["closedBy"], json!({ "90701": "90700" }), "taking Tramping Paws first closes the breadcrumb");
 
 	let taken = run(&own, &script, Opts { done: vec![1098], log: vec![1013, 90700], ..Default::default() }).remove(0);
@@ -1657,10 +1713,12 @@ local pre = {}
 for _, t in ipairs(D.PickupPlan("{KEY}").take) do
 	if t.quest.id == 90509 then for _, r in ipairs(t.pre) do pre[#pre + 1] = r.id end end
 end
-local first, cut = {}, 0
+-- Every quest the guide's steps name, in the order they first come (a step may hold the turn-in of one and the
+-- accept of the next).
+local first, seen, cut = {}, {}, 0
 for _, s in ipairs(D.PickupGuide("{KEY}").steps) do
 	for _, g in ipairs(s.goals) do
-		if g.quest and g.quest >= 90500 then first[#first + 1] = g.quest; break end
+		if g.quest and g.quest >= 90500 and not seen[g.quest] then seen[g.quest] = true; first[#first + 1] = g.quest end
 	end
 	if s.note and s.note:find("not listed") then cut = cut + 1 end
 end
@@ -1668,7 +1726,7 @@ emit({ pre = pre, first = first, cut = cut })"#);
 	let ten = pack_of(&c, &i);
 	let open = run(&ten, &script, Opts::default()).remove(0);
 	assert_eq!(open["pre"], json!((90500..=90508).collect::<Vec<_>>()), "all nine prerequisites, Testing the Wells first");
-	assert_eq!(open["first"], json!((90500..=90509).collect::<Vec<_>>()), "the guide starts at the first quest of the chain");
+	assert_eq!(open["first"], json!((90500..=90509).collect::<Vec<_>>()), "the guide starts at the first quest of the chain and names all ten in order");
 	assert_eq!(open["cut"], 0, "nothing left out");
 	let wells_done = run(&ten, &script, Opts { done: vec![1098, 90500], ..Default::default() }).remove(0);
 	assert_eq!(wells_done["pre"], json!((90501..=90508).collect::<Vec<_>>()), "Testing the Wells done: the chain starts at the next quest");
@@ -2402,7 +2460,7 @@ emit({ early = early[1] or false, kept = kept, id = id or false, tabs = tabIds()
 	order = s.dungeonHandin and s.dungeonHandin["{KEY}"] or false, saved = s.tabs })
 stub.advance(0.6)
 {SIMULATE}"#)
-	.replace("{SIMULATE}", SIMULATE);
+	.replace("{SIMULATE}", SIMULATE.as_str());
 	let r = run(&pack, &script, opts());
 	let (first, out) = (&r[0], &r[1]);
 	assert_eq!(first["early"], "lookup/handin/shadowfang-keep", "built while the pick-up guide still has a quest to take");
@@ -2837,15 +2895,15 @@ emit({ steps = describe(def), notes = notes, accepts = accepts, groups = groups,
 	assert_eq!(plain["steps"], json!(from_undercity()));
 	assert_eq!(
 		plain["notes"],
-		json!([false, false, false, false, false, "In your log already: “The Book of Ur”"]),
+		json!([false, false, false, false, "In your log already: “The Book of Ur”"]),
 		"the steps' own notes (their folded tips) keep only what they had; the entrance its own (#1591)"
 	);
-	// The count reads as the guide's makeup, never as progress: "Prerequisite quests: 7 of 10 steps" was read as
-	// "you are at step 7" (#2709).
+	// One short why, no counts: "Prerequisite quests: 7 of 10 steps" was read as "you are at step 7" (#2709), and a
+	// count inline in a line is never shown.
 	let head = |v: &Value| {
 		let s = v.as_str().unwrap_or_default().to_string();
-		let rest = s.strip_prefix("3 of this guide's 6 steps are prerequisite quests (about ").unwrap_or_else(|| panic!("the count first: {s}"));
-		let (time, tail) = rest.split_once("). ").unwrap_or_else(|| panic!("then the time: {s}"));
+		let rest = s.strip_prefix("Prerequisite quests first, about ").unwrap_or_else(|| panic!("what the way starts with: {s}"));
+		let (time, tail) = rest.split_once(". ").unwrap_or_else(|| panic!("then the time: {s}"));
 		assert!(time.ends_with(" min") && time.split(' ').next().unwrap().parse::<u32>().is_ok_and(|m| m >= 5 && m % 5 == 0), "about whole 5 minutes: {s}");
 		tail.to_string()
 	};
@@ -3770,8 +3828,8 @@ stub.world.addItem(8200, 1)
 emit(lines())"#);
 	let out = run(&own, &script, Opts::default());
 	assert_eq!(out[0]["via"], "drop:8201@9080", "the page's step: the via item's drop");
-	assert_eq!(out[0]["lines"], json!(["Summoning Mallet: Use the Plain Mallet at the altar.", "After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."]));
-	assert_eq!(out[1], json!(["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."]), "carried: no line");
+	assert_eq!(out[0]["lines"], json!(["Summoning Mallet: Use the Plain Mallet at the altar.", "After the run: Hand in the quests"]));
+	assert_eq!(out[1], json!(["After the run: Hand in the quests"]), "carried: no line");
 }
 
 // #558 (Blackrock Depths' pick-up guide): Franclorn Forgewright gives Dark Iron Legacy and takes it back, and only a
@@ -3940,4 +3998,184 @@ emit({{ hand = hand, unfinished = unfinished, steps = steps, event = event }})"#
 	let unknown = r#"{ text = "Something else: 0/1", required = 1, fulfilled = 0 }"#;
 	let odd = run(&own, &script(&format!("{{ {fire}, {vial}, {unknown} }}")), Opts { at: Some(BARRENS), ..Default::default() }).remove(0);
 	assert_eq!(odd["unfinished"], json!([90603]), "an open line the Codex does not know still leaves it unfinished");
+}
+
+// Discord (Horde players, 29 Nov): under-levelled Horde reach Gnomeregan by Scooty's pad in Booty Bay, which takes a
+// player carrying the Goblin Transponder (Gnomer-gooooone!'s reward) to the Train Depot (#2156: the arrow takes the
+// pad once the item is in the bags). The pick-up guide took Gnomer-gooooone! like any page quest, an accept handed
+// in after the run, so the Transponder never came before the trip. A page quest whose reward is the item a walk-in
+// portal into the entrance's zone asks for is now done whole before the way in (accept, Scooty's calibration,
+// turn-in), after its errand, and both say why. Fixture: a Gnomeregan stand-in for Shadowfang Keep, Sovik in the
+// Undercity giving the errand to Scooty in the Barrens, whose quest rewards item 9173; a portal from Ratchet into
+// Silverpine asks for it. The travel estimate: 1500 s into Silverpine from elsewhere (the way without the pad), 400 s
+// into the Barrens, 30 s and 20 s within each: the pad saves 1500 - (400 + 5 + 30) s, about 18 minutes.
+const PAD: &str = r#"
+Polestar.Nav = Polestar.Nav or {}
+Polestar.Nav.travel = Polestar.Nav.travel or { PlaceName = function(p) return p.name end }
+Polestar.Nav.GetTravelData = function()
+	return { portals = { { id = "pad", kind = "portal", name = "Shadowfang Keep", item = 9173, seconds = 5,
+		a = { name = "Ratchet", map = 1413, x = 62, y = 39 }, b = { name = "Shadowfang Keep", map = 1421, x = 45, y = 67 } } } }
+end
+Polestar.Nav.EstimateTravel = function(a, b)
+	a = a or Polestar.PlayerPoint()
+	if b.map == 1421 then return a.map == 1421 and 30 or 1500 end
+	if b.map == 1413 then return a.map == 1413 and 20 or 400 end
+	return 300
+end"#;
+
+fn transponder_pack() -> CodexPack {
+	let (mut c, mut i) = fixture_parts();
+	let npc = |id: i32, name: &str, map: i32, x: i32, y: i32| {
+		json!({ "id": id, "name": name, "level": 30, "levelMax": null, "faction": "H", "rare": false, "elite": false, "boss": false,
+			"instance": null, "roles": [], "spawns": [{ "map": map, "x": x, "y": y, "f": "e" }] })
+	};
+	c["npcs"]["90831"] = npc(90831, "Sovik", 1458, 60, 40);
+	c["npcs"]["90832"] = npc(90832, "Scooty", 1413, 62, 38);
+	c["items"]["9173"] = json!({ "id": 9173, "name": "Goblin Transponder", "quality": 1 });
+	c["quests"]["90830"] = json!({
+		"id": 90830, "title": "Chief Engineer Scooty", "level": 35, "minLevel": 20, "faction": "H", "races": null, "classes": null,
+		"start": { "npc": [90831], "object": [], "item": [] }, "end": { "npc": [90832], "object": [] },
+		"objectives": [], "pre": [], "zone": 1458, "rewards": [], "choices": [], "preAny": [],
+	});
+	c["quests"]["90833"] = json!({
+		"id": 90833, "title": "Gnomer-gooooone!", "level": 35, "minLevel": 20, "faction": "H", "races": null, "classes": null,
+		"start": { "npc": [90832], "object": [], "item": [] }, "end": { "npc": [90832], "object": [] },
+		"objectives": [{ "type": "talk", "id": 90832, "count": 1, "text": "Scooty" }],
+		"pre": [90830], "zone": 1413, "rewards": [9173], "choices": [], "preAny": [90830],
+	});
+	i["forever"]["quests"]["90833"] = json!({ "area": 209 });
+	pack_of(&c, &i)
+}
+
+const PAD_SCRIPT: &str = r#"
+local plan = D.PickupPlan("{KEY}")
+local way = false
+for _, t in ipairs(plan.take) do if t.quest.id == 90833 then way = t.way or "none" end end
+local def = D.PickupGuide("{KEY}")
+local rows = {}
+for i, s in ipairs(def and def.steps or {}) do
+	for _, g in ipairs(s.goals) do
+		if g.quest == 90830 or g.quest == 90833 then rows[#rows + 1] = i .. " " .. g.t .. ":" .. g.quest .. (g.note and (" | " .. g.note) or "") end
+	end
+end
+emit({ way = way, rows = rows, steps = def and #def.steps or 0 })"#;
+
+#[test]
+fn the_goblin_transponder_quest_is_done_whole_before_the_way_in_its_errand_first_both_saying_why() {
+	let pack = transponder_pack();
+	let with_pad = run(&pack, &k(&format!("{PAD}\n{PAD_SCRIPT}")), Opts::default()).remove(0);
+	let show = serde_json::to_string(&with_pad).unwrap();
+	assert_eq!(with_pad["way"], json!({ "to": "Shadowfang Keep", "from": "Ratchet", "item": "Goblin Transponder", "saves": 1065 }), "{show}");
+	let rows: Vec<String> = strs(&with_pad["rows"]);
+	let at = |what: &str| rows.iter().position(|r| r.split(' ').nth(1) == Some(what)).unwrap_or_else(|| panic!("{what}: {show}"));
+	assert!(at("accept:90830") < at("turnin:90830") && at("turnin:90830") < at("accept:90833") && at("accept:90833") < at("turnin:90833"), "errand, then the quest whole: {show}");
+	let last = with_pad["steps"].as_i64().unwrap();
+	let step_of = |what: &str| rows[at(what)].split(' ').next().unwrap().parse::<i64>().unwrap();
+	assert!(step_of("turnin:90833") < last, "turned in before the way in (the last step): {show}");
+	assert!(
+		rows[at("accept:90830")].ends_with("Unlocks a teleport to Shadowfang Keep from Ratchet. Saves about 18 min."),
+		"the errand says why, and what it saves (after the guide's head line when it comes first): {show}"
+	);
+	assert!(rows[at("accept:90833")].ends_with("| Get the Goblin Transponder for the pad to Shadowfang Keep"), "the quest says why: {show}");
+	assert!(!show.contains("Needed for"), "the why, not \"Needed for\": {show}");
+
+	// No portal asks for the item: the quest is a pick-up as before, its errand marked "Needed for".
+	let plain = run(&pack, &k(PAD_SCRIPT), Opts::default()).remove(0);
+	let show = serde_json::to_string(&plain).unwrap();
+	assert_eq!(plain["way"], "none", "{show}");
+	assert!(!strs(&plain["rows"]).iter().any(|r| r.contains("turnin:90833")), "handed in after the run: {show}");
+
+	// The Transponder's quest done (the item in the bags): no unlock steps.
+	let done = run(&pack, &k(&format!("{PAD}\n{PAD_SCRIPT}")), Opts { done: vec![1098, 90830, 90833], ..Default::default() }).remove(0);
+	assert!(strs(&done["rows"]).is_empty(), "no unlock steps: {}", serde_json::to_string(&done).unwrap());
+}
+
+fn strs(v: &Value) -> Vec<String> {
+	v.as_array().map(|a| a.iter().map(|x| x.as_str().unwrap_or("").to_string()).collect()).unwrap_or_default()
+}
+
+// The guide window's skipped-quests region (Core/KindDungeon.lua M.skipped) lists what Dungeons.PickupPlan left out
+// because the player skipped it. The plan is the costly part (its travel estimates: 30-45 ms in Fitz's 0.4.4-rc2.4
+// probe), so the list is kept per dungeon until something it reads changes; it was built again every 30 s. One change
+// at a time, each made without the others' events: the list after it (a kept list would be wrong), and the plans
+// built for it.
+#[test]
+fn the_skipped_quests_list_is_kept_until_what_it_reads_changes() {
+	let pack = default_pack();
+	let out = &run(
+		&pack,
+		&k(r#"
+local E, w = Polestar.Engine, stub.world
+local view = { guide = { lookup = { kind = "pickup", id = "{KEY}" } } }
+local builds = 0
+local plan = D.PickupPlan
+D.PickupPlan = function(...) builds = builds + 1; return plan(...) end
+local function region()
+	builds = 0
+	local m = E.KindModel("skipped", view, "dungeon")
+	local ids = {}
+	for i, it in ipairs(m and m.items or {}) do ids[i] = it.quest end
+	table.sort(ids)
+	return { ids = ids, builds = builds }
+end
+local out = { none = region() }
+E.SkipQuest(1740); stub.advance(0.1)
+out.skip = region()
+stub.advance(60)
+out.later = region()
+-- Skipping a prerequisite (The Dalaran Inquiry) leaves out the page quests after it.
+E.SkipQuest(1011); stub.advance(0.1)
+out.skipChain = region()
+E.SkipQuest(1740, false); stub.advance(0.1)
+out.unskip = region()
+-- One of them taken: no longer left out, its follow-up still is (QUEST_ACCEPTED).
+w.accept(1014); stub.advance(0.1)
+out.accepted = region()
+-- Abandoned: left out again (QUEST_REMOVED).
+w.abandon(1014); stub.advance(0.1)
+out.abandoned = region()
+-- The prerequisite handed in (QUEST_TURNED_IN alone): the quests after it are no longer left out by it.
+w.completed[1011] = true
+stub.fire("QUEST_TURNED_IN", 1011, 0, 0); stub.advance(0.1)
+out.turnedIn = region()
+E.SkipQuest(1740); stub.advance(0.1)
+region()
+out.kept = region()
+-- A level (the chain's one-of prerequisites are chosen by it), compared at the draw: no event needed.
+w.level = 22
+out.level = region()
+-- A profession's rank (a quest for one); a weapon's skill-up changes nothing.
+w.learnSkill(43, "Swords", 50, 135); stub.advance(0.1)
+region()
+w.skillUp(43, 51); stub.advance(0.1)
+out.weapon = region()
+w.learnSkill(197, "Tailoring", 1, 75); stub.advance(0.1)
+out.profession = region()
+-- The quest database or the Codex loading (sides, profession lines the Codex lacks).
+Polestar.Fire("QUESTDB_LOADED"); stub.advance(0.1)
+out.questdb = region()
+Polestar.Fire("CODEX_LOADED"); stub.advance(0.1)
+out.codex = region()
+emit(out)"#),
+		Opts::default(),
+	)[0];
+	// An empty Lua table comes out as {}.
+	let at = |k: &str| {
+		let ids = &out[k]["ids"];
+		(if ids.as_object().is_some_and(|o| o.is_empty()) { json!([]) } else { ids.clone() }, out[k]["builds"].as_i64().unwrap_or(-1))
+	};
+	assert_eq!(at("none"), (json!([]), 0), "no skip: no plan built: {out}");
+	assert_eq!(at("skip"), (json!([1740]), 1), "skipped: {out}");
+	assert_eq!(at("later"), (json!([1740]), 0), "a minute on, nothing changed: kept: {out}");
+	assert_eq!(at("skipChain"), (json!([1014, 1016, 1740]), 1), "a prerequisite skipped: the quests after it too: {out}");
+	assert_eq!(at("unskip"), (json!([1014, 1016]), 1), "unskipped: {out}");
+	assert_eq!(at("accepted"), (json!([1016]), 1), "one taken, its follow-up still left out: {out}");
+	assert_eq!(at("abandoned"), (json!([1014, 1016]), 1), "abandoned again: {out}");
+	assert_eq!(at("turnedIn"), (json!([]), 1), "the prerequisite handed in: {out}");
+	assert_eq!(at("kept"), (json!([1740]), 0), "{out}");
+	assert_eq!(at("level"), (json!([1740]), 1), "a level: built again: {out}");
+	assert_eq!(at("weapon"), (json!([1740]), 0), "a weapon's skill-up: kept: {out}");
+	assert_eq!(at("profession"), (json!([1740]), 1), "a profession learned: built again: {out}");
+	assert_eq!(at("questdb"), (json!([1740]), 1), "the quest database loaded: built again: {out}");
+	assert_eq!(at("codex"), (json!([1740]), 1), "the Codex loaded: built again: {out}");
 }

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { flip } from 'svelte/animate';
 	import { crossfade } from 'svelte/transition';
-	import { updateAllCount } from '../lib/addons';
+	import { updateAllCount, updateAllTitle } from '../lib/addons';
 	import { app } from '../lib/app.svelte';
 	import { api, message } from '../lib/backend';
 	import { ago } from '../lib/format';
@@ -17,7 +17,7 @@
 
 	const RELEASES = 'https://github.com/fitzforge/polestar/releases';
 	const GLYPHS: Record<string, string> = { recorder: 'record', libforeverdata: 'layers' };
-	const DONE: Record<AddonAction, string> = { install: 'Installed', update: 'Updated', repair: 'Repaired', uninstall: 'Removed' };
+	const DONE: Record<AddonAction, string> = { install: 'Installed', update: 'Updated', replace: 'Replaced', repair: 'Repaired', uninstall: 'Removed' };
 	const PHASE: Record<string, string> = { download: 'Downloading', verify: 'Checking', install: 'Installing', remove: 'Removing' };
 
 	let menu = $state<string | null>(null);
@@ -156,6 +156,7 @@
 				class:primary={!addons.gameRunning}
 				class:armed={armed === 'all'}
 				disabled={updatingAll || !addons.gameFound}
+				title={addons.gameFound ? updateAllTitle(snapshot) : 'Find the game folder first (Settings > Game).'}
 				onclick={() => (addons.gameRunning ? confirm('all', updateAll) : updateAll())}
 				in:swap
 			>
@@ -210,14 +211,16 @@
 					<span class="name">{p.name}{#if p.latest?.prerelease}<span class="chip warning">Beta</span>{/if}</span>
 					<span class="small muted blurb" title={p.blurb}>{p.blurb}</span>
 					<span class="small versions">
-						{#if p.status === 'update' && p.installed && p.latest}
+						{#if p.status === 'foreign'}
+							<span class="bad found" title="The folder named {p.name} in AddOns is not {p.name} (another addon may have left it), so {p.name} is not installed.">A folder named {p.name} that isn't {p.name} was found</span>
+						{:else if p.status === 'update' && p.installed && p.latest}
 							<span class="num muted">{p.installed}</span><span class="arrow">→</span><span class="num">{p.latest.version}</span>
 						{:else if p.installed}
 							<span class="num dim">{p.installed}</span>
 						{:else if p.latest}
 							<span class="num dim">{p.latest.version}</span>
 						{/if}
-						{#if p.latest}
+						{#if p.latest && p.status !== 'foreign'}
 							{#if released(p)}<span class="sep">·</span><span class="muted">{released(p)}</span>{/if}
 							<span class="sep">·</span><button class="link small-link" onclick={(e) => openNotes(p, e)}>What's new</button>
 						{/if}
@@ -240,6 +243,8 @@
 						<button class="link" onclick={() => api.openLink(RELEASES)}>Not published yet</button>
 					{:else if p.status === 'upToDate'}
 						<span class="chip success" in:swap>Up to date</span>
+					{:else if p.status === 'foreign'}
+						<button class="btn" title="Moves that folder to a backup in AddOns (.polestar-client-backup-…), then installs {p.name}" onclick={() => act(p, 'replace')} in:swap>Replace with {p.name}</button>
 					{:else}
 						{@const action = p.status === 'install' ? 'install' : 'update'}
 						{#if addons.gameRunning && action === 'update'}
@@ -321,6 +326,10 @@
 	}
 	.bad {
 		color: var(--warning);
+	}
+	.found {
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 	.turn {
 		display: inline-grid;
