@@ -24,6 +24,9 @@
 -- only if the slot, item, stack count and value still match. A changed
 -- suggestion needs a fresh confirmation.
 --
+-- The pick is read again when the step or guide changes too: a step that needed an item protects it
+-- (QoL.Kept), and the item is offered again once the step is done.
+--
 -- Fires BAG_SPACE when the free count, the spare bag, the cheapest junk or
 -- the armed item changes.
 --
@@ -270,6 +273,8 @@ ns.RegisterEvent("GET_ITEM_INFO_RECEIVED", function(_, id, success)
 	refreshSoon()
 end)
 ns.On("ITEM_MARKS", refreshSoon)
+-- What a later step needs (QoL.Kept) is never junk, and changes with the step, not with the bags.
+QoL.OnStep(refreshSoon)
 -- A search the player made, or Auctionator's scan, changed what a stack fetches.
 ns.On("MATERIALS_PRICES", refreshSoon)
 ns.On("SETTING_CHANGED", function(path)

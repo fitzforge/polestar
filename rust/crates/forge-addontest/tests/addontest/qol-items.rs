@@ -123,6 +123,36 @@ fn bag_space_worth_is_the_higher_of_the_vendor_and_the_auction_price_and_follows
 	assert_eq!(out[3], json!({ "id": 2, "value": 3, "asked": true }), "the fangs' stack is priced for both (200c): the shell is cheaper again");
 }
 
+// The pick reads what a later step needs (QoL.Kept), which changes with the step, not with the bags: once the step
+// that needed the shell is done, the button offers the shell (3c) again instead of holding to the fangs (14c).
+#[test]
+fn bag_space_pick_follows_the_step_not_only_the_bags() {
+	let out = run(&[
+		BAGS,
+		r#"
+		local S = QoL.Space
+		QoL.Kept = function(id) if id == 2 then return 1 end end
+		fill(0)
+		bagsChanged()
+		emit(S.Junk().id)
+
+		QoL.Kept = nil
+		Polestar.Fire("STEP_CHANGED", 2)
+		stub.advance(0.1)
+		emit(S.Junk().id)
+
+		QoL.Kept = function(id) if id == 2 then return 1 end end
+		Polestar.Fire("GUIDE_CHANGED", "x")
+		stub.advance(0.1)
+		emit(S.Junk().id)
+	"#,
+	]
+	.concat());
+	assert_eq!(out[0], 1, "the step needs the shell: the fangs are offered");
+	assert_eq!(out[1], 2, "the step is done: the shell (3c) is the cheapest again");
+	assert_eq!(out[2], 1, "a new guide that needs it protects it again");
+}
+
 #[test]
 fn bag_button_deletes_only_on_a_second_press_within_five_seconds_and_only_the_item_it_armed() {
 	let out = run(&[
