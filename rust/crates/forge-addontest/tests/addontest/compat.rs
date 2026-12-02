@@ -782,3 +782,19 @@ fn an_frfr_kill_objective_labels_as_its_name_without_the_counts_or_the_grammar_e
 	})"#);
 	assert_eq!(out, json!(["Jeune loup", "Jeune loup", "Voyant novice des Sculpte-vents tué", "", "Peau de sanglier", "Kobold Vermin"]));
 }
+
+#[test]
+fn an_objective_label_without_a_colon_leaves_its_count_to_the_guide_window() {
+	let out = run(r#"emit({
+		C.ObjectiveLabel("Explora a conciencia el Poblado Peloescarcha 0/1"),
+		C.ObjectiveLabel("Explora a conciencia el Poblado Peloescarcha\194\1601 / 1 "),
+		C.ObjectiveLabel("3/5 Rebanacabezas Peloescarcha"),
+		C.ObjectiveLabel("0/1"),
+		C.ObjectiveLabel("Read page 2/5 of the journal"),
+		C.ObjectiveLabel("Find model X2/5"),
+	})"#);
+	assert_eq!(
+		out,
+		json!(["Explora a conciencia el Poblado Peloescarcha", "Explora a conciencia el Poblado Peloescarcha", "Rebanacabezas Peloescarcha", "", "Read page 2/5 of the journal", "Find model X2/5"])
+	);
+}

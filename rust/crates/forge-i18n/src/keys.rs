@@ -117,7 +117,8 @@ fn talent_specs(addon_dir: &Path) -> Vec<String> {
 }
 
 /// The attunement table's notes (`root`/data/codex/attunements.json `note`), shown through L[a.note]
-/// on the Dungeons Attunement tab and in its guide.
+/// on the Dungeons Attunement tab and in its guide, and its `viaWhere` texts, shown through L[s.where] on the
+/// guide's item step.
 fn attunement_notes(root: &Path, addon_dir: &Path) -> Result<Vec<String>, String> {
 	let file = root.join("data/codex/attunements.json");
 	if !addon_dir.join("Dungeons/Attune.lua").exists() {
@@ -127,9 +128,11 @@ fn attunement_notes(root: &Path, addon_dir: &Path) -> Result<Vec<String>, String
 	let doc = parse_json(&text).map_err(|e| format!("{}: {e}", file.display()))?;
 	let mut out: Vec<String> = Vec::new();
 	for a in doc.get("attunements").items() {
-		if let Some(n) = a.get("note").as_str().filter(|n| !n.is_empty()) {
-			if !out.iter().any(|x| x == n) {
-				out.push(n.to_string());
+		for field in ["note", "viaWhere"] {
+			if let Some(n) = a.get(field).as_str().filter(|n| !n.is_empty()) {
+				if !out.iter().any(|x| x == n) {
+					out.push(n.to_string());
+				}
 			}
 		}
 	}
