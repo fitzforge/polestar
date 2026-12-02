@@ -146,7 +146,7 @@ step Tirion Fordring
 
 step Eastern Plaguelands
   zone Eastern Plaguelands
-  goto 71.0,52.0 "Light's Hope Chapel"
+  goto 81.4,59.7 map 1423 era "Light's Hope Chapel"
 
 step Light's Hope Chapel
   tip Follow the road east from the Western Plaguelands, over the river and across the whole Eastern Plaguelands, to the Argent Dawn's chapel in the far east.

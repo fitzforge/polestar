@@ -101,8 +101,8 @@ return {
 
 	-- Step 19: Dragonmaw Shinbones
 	-- {spell:686} Shadow Bolt · {area:150} Menethil Harbor
-	["Shinbones drop only while the quest is in your log, and only about one in four tests sturdy, so 8 can take 30 or more kills. The Dragonmaw (26-30) run for help at 15%: Raiders net, Centurions shield-bash, Shadowwarders cast {spell:686} and Bonewarders raise skeletons. {area:150} is Alliance."] = "",
-	["from the Dragonmaw orcs"] = "",
+	["Shinbones drop only while the quest is in your log, and only about one in four tests sturdy, so 8 can take 30 or more kills. The Dragonmaw (26-30) run for help at 15%: Raiders net, Centurions shield-bash, Shadowwarders cast {spell:686} and Bonewarders raise skeletons. {area:150} is Alliance."] = "任务在日志中时才会掉落龙喉胫骨，约每 4 根只有 1 根检验后是结实的，凑齐 8 根可能要杀 30 只甚至更多。龙喉兽人（26-30 级）生命值降至 15% 时会逃跑求援。龙喉袭击者会撒网，龙喉百夫长会盾击，龙喉暗影守卫会施放 {spell:686}，龙喉白骨守卫会复活骷髅。{area:150} 属于联盟。",
+	["from the Dragonmaw orcs"] = "从龙喉兽人身上取得",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back to {npc:5878} beside the road east of the {area:380}. {quest:1848} is the first piece; he then sends you to three crafters for the rest."] = "回到{area:380}以东路边的{npc:5878}处。{quest:1848}是第一件；之后他会让你去找三位工匠制作其余部件。",

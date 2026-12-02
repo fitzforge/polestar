@@ -338,11 +338,12 @@ ns.UI.GuideFrame.Part(function(GF)
 			end)
 		end)
 
-		-- PLAYER_SKIPPED_QUEST(questID, title): a quest skipped from its line's
+		-- PLAYER_SKIPPED_QUEST(questID, title, ownUndo): a quest skipped from its line's
 		-- menu; the card has moved on, so the banner offers the undo for
-		-- SKIPPED_SECONDS (the quest's accept keeps its own Undo).
-		ns.On("PLAYER_SKIPPED_QUEST", function(questID, title)
-			if not F or type(questID) ~= "number" then return end
+		-- SKIPPED_SECONDS (the quest's accept keeps its own Undo). Not for a skip
+		-- whose caller shows its own undo (ownUndo: the hand-in trip's "Left out: …").
+		ns.On("PLAYER_SKIPPED_QUEST", function(questID, title, ownUndo)
+			if not F or type(questID) ~= "number" or ownUndo then return end
 			local notice = { quest = questID, title = title }
 			notices.questSkip = notice
 			if ns.IsLoggedIn() then GF.Layout() end

@@ -866,7 +866,7 @@ test('every leveling guide: no travel-only step is labelled with just a zone nam
 		for (const s of fs.readFileSync(path.join(OFFICIAL_DIR, f), 'utf8').split(/\n(?=step\b)/)) {
 			if (!s.startsWith('step')) continue;
 			const goals = s.split('\n').filter((l) => GOAL.test(l));
-			const m = goals.length === 1 && goals[0].match(/^\s+goto [\d.]+,[\d.]+(?: map \d+)?(?: "([^"]*)")?/);
+			const m = goals.length === 1 && goals[0].match(/^\s+goto [\d.]+,[\d.]+(?: map \d+)?(?: (?:era|live))?(?: "([^"]*)")?/);
 			if (!m) continue;
 			const label = m[1] || s.split('\n')[0].slice(4).trim();
 			if (zones.has(label.replace(/^(Back to|To) /, '')) && !ZONE_GOTO_ALLOW[`${f}|${label}`]) bad.push(`${f}: ${s.split('\n')[0]} -> "${label}"`);
@@ -20298,6 +20298,34 @@ test('a hand-in of a quest worked only in group steps waits for the quest to be 
 	assert.ok(has(neza.step, 'complete', 95882), 'Neza Bloodsnout: when complete 95882');
 });
 
+// Found while fixing #4863: these points were the game map's own numbers (the live frame), typed with no frame, so the
+// guides read them in the Era frame. On Stormwind, the Eastern Plaguelands and Mulgore the two frames differ, and the
+// arrows ended 90 to 460 yd from the place. Each point is now where our data has its NPC, object or objective, in the
+// live frame, and must lie within 15 yd of that spawn. (Two other suspects of the sweep, Mulgore's Winterhoof Water Well
+// and Kyle the Frenzied, are right as typed or match neither frame: left as they are.)
+const FRAME_CASES = [
+	['forever/reputation/argent-dawn.guide', 'the Valor Tokens at Quartermaster Miranda Breechlock', (g) => g.t === 'collect' && g.item === 12844, 2, ['npcs', 11536]],
+	['forever/alliance/02-westfall.guide', 'Camping 101: Mining at Gelman Stonehand', (g) => g.t === 'complete' && g.quest === 97923, 1, ['npcs', 5513]],
+	['forever/alliance/02-westfall.guide', 'Camping 101: Engineering at Sprite Jumpsprocket', (g) => g.t === 'complete' && g.quest === 97918, 1, ['npcs', 11026]],
+	['forever/alliance/02-westfall.guide', 'Camping 101: Enchanting at Betty Quin', (g) => g.t === 'complete' && g.quest === 97917, 1, ['npcs', 11068]],
+	['forever/alliance/06-wetlands.guide', "the Stockade's way in at Warden Thelwater", (g) => g.t === 'enter' && g.location === 'The Stockade', 1, ['npcs', 1719]],
+	['forever/alliance/50-60/04-western-plaguelands.guide', 'The Blightcaller Uncovered in front of Nathanos Blightcaller', (g) => g.t === 'complete' && g.quest === 6185, 1, ['npcs', 11878]],
+	['forever/class/shaman/call-of-earth-horde.guide', "Kodo Rock's Earth Sapta at the Minor Manifestation of Earth", (g) => g.t === 'use' && g.item === 6635 && g.map === 1412, 1, ['npcs', 5891]],
+];
+for (const [guide, what, pred, count, [kind, id]] of FRAME_CASES) test(`${guide}: ${what}: the point is read in the game map's frame (#4863's sweep)`, { skip }, () => {
+	const found = goals(guide).filter(({ goal }) => pred(goal));
+	assert.equal(found.length, count, `${count} such goal(s)`);
+	const { point } = makeProjector(data.mapFrames);
+	// A compiled goal's point is in the Era frame with `f: "e"` (typed in the guide), else in the live frame.
+	const where = (g) => point(g.map, g.x, g.y, g.f === 'e' ? null : 'l');
+	for (const { goal, s } of found) {
+		const spawn = data[kind][id].spawns[goal.map];
+		assert.ok(spawn, `${kind} ${id} has spawns on map ${goal.map}`);
+		const yd = Math.min(...spawn.pts.map(([x, y]) => dist(where(goal), point(goal.map, x, y, spawn.f === 'e' ? null : 'l'))));
+		assert.ok(yd <= 15, `step ${s}: within 15 yd of ${kind} ${id} (${yd.toFixed(0)} yd)`);
+	}
+});
+
 // #4644, #4645 (FurkanZhlp's notes on #4310): on Corin's Crossing's step the three kills that leave Darrowshire
 // Spirits carried no quest, so the Engine ticked them once any later quest goal of the step was done (the Mortar and
 // Pestle's 6022.1): the rows went at 2 of 15 spirits. They belong to Defenders of Darrowshire (5211) and stay until it
@@ -20311,4 +20339,117 @@ test("forever/horde/50-60/05-eastern-plaguelands.guide: Corin's Crossing's spiri
 	assert.deepEqual(kills.map((g) => [g.npc, g.quest, g.oi, g.optional]), [8530, 8531, 8532].map((npc) => [npc, 5211, undefined, true]));
 	const go = talk.step.goals.find((g) => g.t === 'goto');
 	assert.equal(go.r, 150, "the goto counts within 150 yd of Corin's Crossing's middle");
+});
+
+// #4850 (PierreAnken, 0.4.3.1): Velarok Windblade asked a level 51 Orc Hunter to hand in The Flame's Casing (3452,
+// carried from Tanaris) at 0/1. The Symbol of Ragnaros step is shown from level 52 (its elite cultists, 47-50, two or
+// more under the player), but the hand-in had no gate, so under 52 the guide went straight to it. The hand-in and the
+// rest of Velarok's chain, through the Hoard (3481), are shown from 52 too; under it the route rides on to Blackrock
+// Mountain with the quest carried. Sweep: Mok'thardin's and Shaky's hand-ins in 40-50/01 (571, 606) follow gorilla steps
+// gated at 39-40 the same way, listed on the issue.
+test("forever/horde/50-60/01-un-goro-crater.guide: PierreAnken's report: Velarok's hand-in and chain wait for level 52, as the Symbol of Ragnaros does (#4850)", { skip }, (t) => {
+	const guide = 'forever/horde/50-60/01-un-goro-crater.guide';
+	const list = goals(guide);
+	const symbol = list[at(list, 'collect 10552 quest 3452.1 (Symbol of Ragnaros)', (g) => g.t === 'collect' && g.item === 10552)];
+	const handIn = at(list, 'turnin 3452', is('turnin', 3452));
+	const hoard = at(list, 'turnin 3481', is('turnin', 3481));
+	assert.equal(levelFrom(symbol.step), 52, 'the Symbol from level 52');
+	assert.ok(symbol.s < list[handIn].s, 'the Symbol before the hand-in');
+	for (const { step, s } of list.slice(handIn, hoard + 1)) assert.equal(levelFrom(step), 52, `step ${s} "${step.title}" from level 52`);
+	// CI's public data lacks quests this guide names (Forever-only ones: 87492, 87494): there the Engine opens no guide
+	// and both read false at any level. Skip on such data, saying so; the release data has them.
+	const file = path.join(OFFICIAL_DIR, guide);
+	const { diag } = compileSources([{ file, text: fs.readFileSync(file, 'utf8') }], (data = data || loadData(DATA)));
+	const missing = diag.errors.filter((e) => / is not in data/.test(e.message));
+	if (missing.length) return t.skip(`this data lacks what ${guide} names (${missing[0].message.replace(/;.*$/, '')}, ${missing.length} lines): the Engine cannot open it`);
+	const who = { race: 'Orc', raceName: 'Orc', faction: 'Horde', cls: 'HUNTER', className: 'Hunter' };
+	const shown = (level, before) => engineRun(guide, { ...who, level }, { before: `w.complete({ 3441, 3442, 3443 }); ${before}`, script: `emit({ symbol = E.Applies(${symbol.s}), handIn = E.Applies(${list[handIn].s}) })` });
+	assert.deepEqual(shown(51, 'w.onQuest(3452, { 1 })'), { symbol: false, handIn: false }, 'at 51 with the quest at 0/1: neither the Symbol nor Velarok');
+	assert.deepEqual(shown(52, 'w.onQuest(3452, { 1 })'), { symbol: true, handIn: true }, 'at 52: the Symbol, then Velarok');
+	assert.equal(shown(52, 'w.onQuest(3452, { 1 }); w.finish(3452)').handIn, true, 'at 52 with the Symbol: Velarok');
+});
+
+// #4924 (PierreAnken, 0.4.4.1): Thal'trak Proudtusk asked a level 52 Orc Hunter to hand in Krom'Grul (3822) at 0/1. The
+// game offers it from 48 in Sha'ni Proudtusk's window right after Dreadmaul Rock (3821) is handed in, while the guide
+// takes it from 53: taken there under 53, the guide had passed Krom'Grul's step (`when onquest`) and showed the hand-in.
+// Krom'Grul's step now waits for 53 as the accept does, and the hand-in for the quest ready. Sweep: every leveling
+// guide's level-gated accept of a quest the game offers below the gate, with later work or a hand-in of it not gated
+// the same way: the other four are deliveries with no work to miss (269, 292, 5048, 2).
+test("forever/horde/50-60/01-un-goro-crater.guide: PierreAnken's report: Krom'Grul waits for 53 and Thal'trak's hand-in for the quest ready (#4924)", { skip }, (t) => {
+	const guide = 'forever/horde/50-60/01-un-goro-crater.guide';
+	const list = goals(guide);
+	const work = list[at(list, 'collect 11058 quest 3822', (g) => g.t === 'collect' && g.quest === 3822)];
+	const handIn = list[at(list, 'turnin 3822', is('turnin', 3822))];
+	assert.ok(work.s < handIn.s, "Krom'Grul before Thal'trak");
+	const file = path.join(OFFICIAL_DIR, guide);
+	const { diag } = compileSources([{ file, text: fs.readFileSync(file, 'utf8') }], (data = data || loadData(DATA)));
+	const missing = diag.errors.filter((e) => / is not in data/.test(e.message));
+	if (missing.length) return t.skip(`this data lacks what ${guide} names (${missing[0].message.replace(/;.*$/, '')}, ${missing.length} lines): the Engine cannot open it`);
+	const who = { race: 'Orc', raceName: 'Orc', faction: 'Horde', cls: 'HUNTER', className: 'Hunter' };
+	const shown = (level, before) => engineRun(guide, { ...who, level }, { before: `w.complete({ 3821 }); ${before}`, script: `emit({ work = E.Applies(${work.s}), handIn = E.Applies(${handIn.s}) })` });
+	assert.deepEqual(shown(52, 'w.onQuest(3822, { 1 })'), { work: false, handIn: false }, "at 52 with the quest at 0/1: neither Krom'Grul nor Thal'trak");
+	assert.deepEqual(shown(53, 'w.onQuest(3822, { 1 })'), { work: true, handIn: false }, "at 53 at 0/1: Krom'Grul, not yet Thal'trak");
+	assert.equal(shown(53, 'w.onQuest(3822, { 1 }); w.finish(3822)').handIn, true, "with Sha'ni's nose-ring: Thal'trak");
+});
+
+// #4863 (utricularian, 0.4.3.1): the Horde Plaguelands guide's "Go to Light's Hope Chapel" point was 71.0,52.0 typed
+// in the guide's Era frame, though they are Forever-frame numbers (the map the game shows): read in the Era frame they
+// lie some 450 yd west-north-west of the chapel. The point is the chapel itself, from the spawns of Duke Nicholas
+// Zverenhoff, Carlin Redpath and Betina Bigglezink inside it (npcs.json, Forever frame 71.54-71.6,49.95-50.04; Era
+// 81.3-81.4,59.7-59.8). Sweep: the two frames differ on four maps (Mulgore, the Eastern Plaguelands, Redridge, Stormwind);
+// no other typed Era-frame goto of any guide reads nearer the NPCs and objects of its own and the next step, or a flight
+// point its label names, in the Forever frame.
+test("forever/horde/50-60/05-eastern-plaguelands.guide: utricularian's report: the Light's Hope Chapel point is inside the chapel (#4863)", { skip }, () => {
+	const list = goals('forever/horde/50-60/05-eastern-plaguelands.guide');
+	const duke = list[at(list, 'turnin 6030 (Duke Nicholas Zverenhoff)', is('turnin', 6030))];
+	const go = list.find(({ goal, s }) => goal.t === 'goto' && s === duke.s - 1);
+	assert.ok(go, 'the walk to the chapel is the step before the chapel stop');
+	const { point } = makeProjector(data.mapFrames);
+	// A compiled goal's point is in the Era frame with `f: "e"` (typed in the guide), else in the Forever frame (the data's).
+	const where = (g) => point(g.map, g.x, g.y, g.f === 'e' ? null : 'l');
+	assert.equal(go.goal.map, duke.goal.map, 'the same map as the Duke');
+	const yd = dist(where(go.goal), where(duke.goal));
+	assert.ok(yd <= 15, `within 15 yd of Duke Nicholas Zverenhoff inside the chapel (${yd.toFixed(0)} yd)`);
+});
+
+// #4773 (a player's report, 0.4.3.1): the Duskwood Chest in Klaven's Tower needs 80 Lockpicking in game (the guide's
+// tips said about 70-75), and a Rogue under it cannot open the chest. Both tower ways (group and solo) now say 80.
+test("forever/class/rogue/poisons-alliance.guide: both ways through Klaven's Tower say the Duskwood Chest needs 80 Lockpicking (#4773)", { skip }, () => {
+	const steps = compiled('forever/class/rogue/poisons-alliance.guide').steps.filter((s) => s.goals.some((g) => g.t === 'collect' && g.item === 7908));
+	assert.equal(steps.length, 2, 'the group way and the solo way');
+	for (const step of steps) {
+		const text = [step.note, step.tip].flat().filter(Boolean).join(' ');
+		assert.match(text, /80 Lockpicking/, `${step.title} names the 80 Lockpicking`);
+		assert.doesNotMatch(text, /70-75/, `${step.title} no longer says 70-75`);
+	}
+});
+
+// #4819 (Endecs, 0.4.3.1, via Discord): the Thunder Bluff guide's Shy-Rotam step marked the Sacred Frostsaber Meat
+// optional, though the quest cannot be done without it: Shy-Rotam is summoned by the meat (forever-db's mechanics:
+// summon-by-item for quest 5056; quests.json lists 12733 under its requiredItems), used at the Stone of Shy-Rotam
+// (object 103819, a spell focus, spawned at 49.67,9.76 in Winterspring). The step now holds for the meat and has its
+// use at the stone before the kill, as the Barrens guide does for Ishamuhale's Fresh Zhevra Carcass; once used, the
+// use is latched and the collect goes with it (Engine Own.usedLaterDone), so the spent meat never sends the player back.
+// Parsed from the source, so it runs without the reference data.
+test('forever/reputation/thunder-bluff.guide: Endecs\'s report: Shy-Rotam needs the Sacred Frostsaber Meat, used at the stone (#4819)', () => {
+	const file = path.join(OFFICIAL_DIR, 'forever/reputation/thunder-bluff.guide');
+	const diag = new Diagnostics();
+	const ast = parseGuide(fs.readFileSync(file, 'utf8'), file, diag);
+	assert.deepEqual(diag.errors, []);
+	const step = ast.steps.find((s) => s.goals.some((g) => g.verb === 'kill' && g.npc === 10737));
+	assert.ok(step, 'a step kills Shy-Rotam');
+	const at = (pred, what) => {
+		const i = step.goals.findIndex(pred);
+		assert.ok(i >= 0, what);
+		return i;
+	};
+	const meat = at((g) => g.verb === 'collect' && g.item === 12733, 'the step collects the meat');
+	const use = at((g) => g.verb === 'use' && g.item === 12733, 'the step uses the meat');
+	const kill = at((g) => g.verb === 'kill' && g.npc === 10737, 'the step kills Shy-Rotam');
+	assert.ok(!step.goals[meat].optional, 'the meat holds the step');
+	assert.ok(meat < use && use < kill, 'meat, then its use, then the kill');
+	const u = step.goals[use];
+	assert.equal(u.quest, 5056, 'the use counts for Shy-Rotam');
+	assert.ok(!u.optional, 'the use holds the step');
+	assert.ok(Math.abs(u.x - 49.67) < 0.5 && Math.abs(u.y - 9.76) < 0.5, `the use is at the Stone of Shy-Rotam (${u.x},${u.y})`);
 });

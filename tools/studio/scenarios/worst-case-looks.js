@@ -82,7 +82,6 @@ module.exports = {
 	place: { map: 1443, x: 66.2, y: 6.6, zone: 'Desolace', subzone: "Nijel's Point" },
 	guide: { id: 'forever/alliance/30-40/02-desolace' },
 	settings: { 'behavior.offerClassQuests': false },
-	stubs: skins.stubs,
 	art: skins.art,
 	capture: ['PolestarQuestRoom', 'GameTooltip'],
 	shots,
