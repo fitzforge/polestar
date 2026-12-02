@@ -30,6 +30,11 @@ const MACROS = String.raw`
     stub.fire('UPDATE_MACROS')
     return index
   end
+  function DeleteMacro(index)
+    if stub.inCombat then error('DeleteMacro in combat') end
+    table.remove(m.account, index)
+    stub.fire('UPDATE_MACROS')
+  end
   MacroFrame = CreateFrame('Frame', 'MacroFrame', UIParent)
   MacroFrame:Hide()
 `;
@@ -40,6 +45,7 @@ function run(script) {
 
 test('creates one account macro with current-step NPC and mob fallbacks before secondary goals', () => {
   const [row] = run(String.raw`
+    Polestar.Set('qol.targetMacro', true)
     local q, m = stub.qol, stub.macros
     q.Engine.GetAlong = function() return { { goals = { { t = 'talk', npcName = 'Along Friend', step = 20, index = 1, status = 'active' } } } } end
     q.Engine.AlongGoal = function(s, g) if s == 20 then return { t = 'talk', npcName = 'Along Friend' } end end
@@ -59,6 +65,7 @@ test('creates one account macro with current-step NPC and mob fallbacks before s
 
 test('current-step extra creatures fill all five candidate slots before secondary goals', () => {
   const [row] = run(String.raw`
+    Polestar.Set('qol.targetMacro', true)
     local q, m = stub.qol, stub.macros
     q.Engine.GetAlong = function() return { { goals = { { t = 'talk', npcName = 'Along Friend', step = 20, index = 1, status = 'active' } } } } end
     q.Engine.AlongGoal = function() return { t = 'talk', npcName = 'Along Friend' } end
@@ -76,6 +83,7 @@ test('current-step extra creatures fill all five candidate slots before secondar
 
 test('macro takes one current-step name per goal before extra creatures and then adds secondary goals', () => {
   const [body] = run(String.raw`
+    Polestar.Set('qol.targetMacro', true)
     local q, m = stub.qol, stub.macros
     q.Engine.GetAlong = function() return { { goals = { { t = 'kill', target = 'Along Enemy', step = 20, index = 1, status = 'active' } } } } end
     q.Engine.AlongGoal = function() return { t = 'kill', target = 'Along Enemy' } end
@@ -90,6 +98,7 @@ test('macro takes one current-step name per goal before extra creatures and then
 
 test('macro considers hostile and friendly Along the way and While you\'re here targets', () => {
   const [row] = run(String.raw`
+    Polestar.Set('qol.targetMacro', true)
     local q, m = stub.qol, stub.macros
     q.Engine.GetAlong = function() return { { goals = {
       { t = 'kill', target = 'Along Enemy', step = 20, index = 1, status = 'active' },
@@ -116,6 +125,7 @@ test('macro considers hostile and friendly Along the way and While you\'re here 
 
 test('uses account slot only, updates independently of button visibility, and retains last targets', () => {
   const [row] = run(String.raw`
+    Polestar.Set('qol.targetMacro', true)
     local q, m = stub.qol, stub.macros
     m.character[1] = { name = 'PolestarTarget', icon = 1, body = '/say untouched' }
     Polestar.Set('qol.targetButton', false)
@@ -132,6 +142,7 @@ test('uses account slot only, updates independently of button visibility, and re
 
 test('defers edits through combat and the open macro editor, then restores managed text', () => {
   const [row] = run(String.raw`
+    Polestar.Set('qol.targetMacro', true)
     local q, m = stub.qol, stub.macros
     q.step({ { t = 'kill', target = 'Wolf' } })
     local first = m.account[1].body
@@ -152,28 +163,52 @@ test('defers edits through combat and the open macro editor, then restores manag
   assert.match(row[4], /Bear/);
 });
 
-test('silently waits for a free account slot', () => {
+test('with no free account slot it says so once and takes none; a slot freed later gets the macro', () => {
   const [row] = runAddon({ stubs: ['stub_qol.lua'], addons: [FILES], before: MACROS, script: String.raw`
     local q, m = stub.qol, stub.macros
     for i = 1, 120 do m.account[i] = { name = 'Other' .. i, icon = 1, body = '/say kept' } end
+    Polestar.Set('qol.targetMacro', true)
     stub.login()
     q.step({ { t = 'kill', target = 'Wolf' } })
-    local full = { #m.account, m.creates }
+    q.step({ { t = 'kill', target = 'Bear' } })
+    local function said(word) local n = 0 for _, s in ipairs(stub.messages) do if s:find(word, 1, true) then n = n + 1 end end return n end
+    local full = { #m.account, m.creates, said('No free account macro slot') }
     m.account[120] = nil
     stub.fire('UPDATE_MACROS'); stub.runTimers()
-    emit({ full, #m.account, m.account[120].name, m.account[120].body, m.account[1].body })
+    emit({ full, #m.account, m.account[120].name, m.account[120].body, m.account[1].body, said('Made the PolestarTarget macro') })
   ` }).emitted;
-  assert.deepEqual(row[0], [120, 0]);
+  assert.deepEqual(row[0], [120, 0, 1], 'nothing taken, and told once');
   assert.equal(row[1], 120);
   assert.equal(row[2], 'PolestarTarget');
-  assert.match(row[3], /Wolf/);
+  assert.match(row[3], /Bear/);
   assert.equal(row[4], '/say kept');
+  assert.equal(row[5], 1, 'making it is said in chat');
+});
+
+test('off by default: no macro is ever made; turned off, the macro is taken away', () => {
+  const [row] = runAddon({ stubs: ['stub_qol.lua'], addons: [FILES], before: MACROS, script: String.raw`
+    local q, m = stub.qol, stub.macros
+    stub.login()
+    q.step({ { t = 'kill', target = 'Wolf' } })
+    stub.fire('UPDATE_MACROS'); stub.runTimers()
+    local off = { #m.account, m.creates }
+    Polestar.Set('qol.targetMacro', true)
+    stub.runTimers()
+    local on = #m.account
+    Polestar.Set('qol.targetMacro', false)
+    stub.runTimers()
+    emit({ off, on, #m.account })
+  ` }).emitted;
+  assert.deepEqual(row[0], [0, 0]);
+  assert.equal(row[1], 1);
+  assert.equal(row[2], 0);
 });
 
 test('uses the standard icon when the client rejects the compass icon', () => {
   const [row] = runAddon({ stubs: ['stub_qol.lua'], addons: [FILES], before: MACROS, script: String.raw`
     local m = stub.macros
     m.rejectIcon = true
+    Polestar.Set('qol.targetMacro', true)
     stub.login()
     emit({ m.account[1].name, m.account[1].icon, m.creates })
   ` }).emitted;
@@ -182,6 +217,7 @@ test('uses the standard icon when the client rejects the compass icon', () => {
 
 test('creates the macro with the explorer compass icon by default', () => {
   const [row] = run(String.raw`
+    Polestar.Set('qol.targetMacro', true)
     emit({ stub.macros.account[1].name, stub.macros.account[1].icon })
   `);
   assert.deepEqual(row, ['PolestarTarget', 4635196]);
@@ -191,6 +227,7 @@ test('reuses and restores an edited account macro without redundant writes', () 
   const [row] = runAddon({ stubs: ['stub_qol.lua'], addons: [FILES], before: MACROS, script: String.raw`
     local q, m = stub.qol, stub.macros
     m.account[1] = { name = 'PolestarTarget', icon = 1, body = '/say old' }
+    Polestar.Set('qol.targetMacro', true)
     stub.login()
     q.step({ { t = 'kill', target = 'Wolf' } })
     local first, edits = m.account[1].body, m.edits
@@ -210,6 +247,7 @@ test('reuses and restores an edited account macro without redundant writes', () 
 
 test('arrow goal leads the current step; action macro stays target-only while the bound button remains secure', () => {
   const [row] = run(String.raw`
+    Polestar.Set('qol.targetMacro', true)
     local q, m = stub.qol, stub.macros
     q.engine.waypoint = { stepIndex = 10, goalIndex = 2 }
     Polestar.Set('qol.markTarget', true)
@@ -226,6 +264,7 @@ test('arrow goal leads the current step; action macro stays target-only while th
 
 test('skips unsafe and oversized names while retaining usable fallback lines', () => {
   const [row] = run(String.raw`
+    Polestar.Set('qol.targetMacro', true)
     local q, m = stub.qol, stub.macros
     q.step({ { t = 'kill', target = string.rep('L', 240) },
       { t = 'kill', target = 'Unsafe\n/run bad()' }, { t = 'kill', target = 'Wolf' } })
