@@ -24,7 +24,7 @@ const NAV_ADDON = path.join(ROOT, 'addon', 'Polestar_Nav');
 const usage = `usage: node tools/polestar.js nav build [--continents 0,1] [--force] [--offline] [--workers N] [--out <dir>] [--product <p>]
        node tools/polestar.js nav path <map> <x>,<y> <map> <x>,<y> [--class C] [--level N] [--frame era|forever] [--json] [--dir <dir>]
        node tools/polestar.js nav aids [--out <file>] [--lua <file>] [--report] [--continents 0,1] [--workers N] [--reference <file>] [--dir <dir>]
-       node tools/polestar.js nav eval [--nav <Polestar_Nav dir>] [--baseline <dir or eval .json>] [--routes <file>] [--sweep] [--style fastest|balanced|roads] [--out <file.json>]
+       node tools/polestar.js nav eval [--nav <Polestar_Nav dir>] [--baseline <dir or eval .json>] [--routes <file>] [--sweep] [--walls] [--style fastest|balanced|roads] [--out <file.json>]
        node tools/polestar.js nav prepare [--dir <grid dir>] [--continents 0,1,2991] [--workers N]
        node tools/polestar.js nav city extract --recordings <archive> --private <dir> [--maps 1453,...]
        node tools/polestar.js nav city match --private <dir> [--maps ...] [--grid <dir>]
@@ -74,11 +74,19 @@ eval    the walking router run standalone (LuaJIT, else Lua 5.1; a folder
         --sweep also
         searches, per zone with located guide goals and per side, from the
         zone's flight master (else its first goal) to every goal.
+        --walls checks every drawn segment on data/local/nav4 at its own
+        2.08 yd: segments through a wall or onto another floor with no
+        stair, door, lift or fall (drawnWalls; modelWalls at a building,
+        cave or city), and where the line goes in or out of a building,
+        whether it passes an opening (doorMisses; tools/lib/nav/eval/walls.js).
+        Slow: a few minutes for the whole corpus.
         --baseline runs the same on another folder (or
         reads an earlier --out report) and judges the acceptance checks
-        A1-A8; exit 1 when one fails. --style prices every search in a
-        route style (fastest, balanced or roads; default balanced), the
-        baseline's too. --out writes the whole report.
+        A1-A8, A10 and A11; exit 1 when one fails. --style prices every
+        search in a route style (fastest, balanced or roads; default
+        balanced), the baseline's too. --out writes the whole report.
+        The corpora: routes.json (the default), acceptance.json and
+        pathing.json (0.4.5's buildings, wall and entrance reports, slopes).
 prepare what the node router (tools/lib/nav/router.js) routes on beside a grid
         (--dir, default data/local/nav4 or $POLESTAR_GRID): per continent the
         road mask and, for the cost model (edgecost.js), one walk graph per
@@ -334,7 +342,7 @@ function zoneLookup() {
 // The walking router on a folder's maps: the route corpus, the goal sweep, and the acceptance checks against a
 // baseline (tools/lib/nav/eval).
 async function evalCmd(argv) {
-	const { opts: o, positional, error } = parseArgs(argv, { flags: ['--sweep'], options: ['--nav', '--baseline', '--routes', '--out', '--style'] });
+	const { opts: o, positional, error } = parseArgs(argv, { flags: ['--sweep', '--walls'], options: ['--nav', '--baseline', '--routes', '--out', '--style'] });
 	if (error || positional.length) throw usageError(error || `unexpected argument "${positional[0]}"`);
 	const style = o.style === undefined ? 'balanced' : o.style;
 	if (!['fastest', 'balanced', 'roads'].includes(style)) throw usageError('--style: fastest, balanced or roads');
@@ -358,6 +366,7 @@ async function evalCmd(argv) {
 	const indoorGrid = fs.existsSync(path.join(indoorDir, 'index.json')) ? openNav({ dir: indoorDir, cacheTiles: 64 }) : null;
 	if (!indoorGrid) console.error(`nav eval: no grid at ${path.relative(ROOT, indoorDir)}: indoor yards are n/a`);
 	const city = indoorGrid ? require('../lib/nav/pack').cityTest({ areaTable: areaTableRows(), zoneAt: zoneLookup() }) : undefined;
+	if (o.walls && !indoorGrid) throw Object.assign(new Error(`nav eval --walls: no grid at ${path.relative(ROOT, indoorDir)}`), { exit: 1 });
 	const taxi = o.sweep ? readJson(path.join(DATA, 'travel.json')).taxi.nodes : null;
 	// Our guides and their faction parts (format 8), read as one text.
 	const guides = o.sweep
@@ -365,17 +374,19 @@ async function evalCmd(argv) {
 		: null;
 	// Routes with a level are priced with zone danger from each zone's lowest level (the addon's ZoneLevels.lua source).
 	const zoneLevels = corpus.routes.some((r) => r.level !== undefined && r.level !== null) ? require('../lib/maps/zonelevels').buildZoneLevels().levels : null;
-	const common = { corpus, sweep: !!o.sweep, style, geo, taxi, guides, grid, layers: loadLayers(undefined, { indoorGrid, city }), lua: findInterpreter(), zoneLevels, log: (m) => console.error(m) };
+	const common = { corpus, sweep: !!o.sweep, style, geo, taxi, guides, grid, layers: loadLayers(undefined, { indoorGrid, city }), walls: o.walls ? indoorDir : null, lua: findInterpreter(), zoneLevels, log: (m) => console.error(m) };
 	const fmtSummary = (label, s) => {
 		const sides = Object.entries(s.sweep).map(([p, v]) => `${p} ${v.reachable}/${v.targets} goals in ${v.zones} zones`).join(', ');
-		return `${s.style || 'balanced'} ${label}: routes ${s.ok}/${s.routes} found, blocked share ${s.blockedShare === null ? 'n/a' : `${(100 * s.blockedShare).toFixed(1)}%`}, median cold search ${s.medianMs} ms${sides ? `; sweep: ${sides}` : ''}`;
+		const walls = s.drawnWalls === null || s.drawnWalls === undefined ? '' : `, drawn segments through a wall ${s.drawnWalls}/${s.wallSegments} (${s.modelWalls} at a building, cave or city), doors missed ${s.doorMisses}/${s.doorCrossings}`;
+		return `${s.style || 'balanced'} ${label}: routes ${s.ok}/${s.routes} found, expectations ${s.pass} pass ${s.fail} fail ${s.na} n/a, blocked share ${s.blockedShare === null ? 'n/a' : `${(100 * s.blockedShare).toFixed(1)}%`}${walls}, median cold search ${s.medianMs} ms${sides ? `; sweep: ${sides}` : ''}`;
 	};
 	const report = evaluate({ navDir, ...common });
 	for (const r of report.routes) {
 		const m = r.metrics;
 		const verdicts = r.verdicts.map((v) => `${v.pass === null ? 'n/a' : v.pass ? 'ok' : 'FAIL'} ${v.detail}`).join('; ');
 		const indoor = r.result.ok && m.indoorYards !== null ? `, indoor ${m.indoorYards} yd${m.endIndoor ? ' (an end indoors)' : ''}` : '';
-		console.log(`${r.kind.padEnd(9)} ${r.id}: ${r.result.ok ? `${m.yards} yd, ${m.seconds} s, blocked ${m.blocked === null ? 'n/a' : `${(100 * m.blocked).toFixed(1)}%`}, climb ${m.maxClimbDeg} deg${indoor}, ${r.result.ms} ms` : `not found (${r.result.reason})`}${verdicts ? ` [${verdicts}]` : ''}`);
+		const walls = r.result.ok && m.drawnWalls !== null ? `, walls ${m.drawnWalls}/${m.wallSegments}${m.wallAt ? ` (first at ${m.wallAt.join(',')})` : ''}${m.doorMisses === null ? '' : `, doors missed ${m.doorMisses}/${m.doorCrossings}`}` : '';
+		console.log(`${r.kind.padEnd(9)} ${r.id}: ${r.result.ok ? `${m.yards} yd, ${m.seconds} s, blocked ${m.blocked === null ? 'n/a' : `${(100 * m.blocked).toFixed(1)}%`}, climb ${m.maxClimbDeg} deg${indoor}${walls}, ${r.result.ms} ms` : `not found (${r.result.reason})`}${verdicts ? ` [${verdicts}]` : ''}`);
 	}
 	console.log(fmtSummary(path.relative(process.cwd(), navDir) || '.', report.summary));
 	let code = 0;

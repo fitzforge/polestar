@@ -584,6 +584,19 @@ local function lightestOf(pal)
 	return { p[1] + (w[1] - p[1]) * a, p[2] + (w[2] - p[2]) * a, p[3] + (w[3] - p[3]) * a }
 end
 
+-- The guide kinds' colours (docs/skins/reference.md, "Tokens"): a recipe's skill-up colour (craftOrange,
+-- craftYellow, craftGreen, craftGrey). A skin's own, else the game's colour held to the subject colours' 4.5:1 on
+-- the lightest place a name sits: a light look's darken toward its ink.
+Theme.KIND_COLOURS = { craftOrange = { 1, 0.502, 0.251 }, craftYellow = { 1, 0.882, 0.302 }, craftGreen = { 0.251, 0.749, 0.251 },
+	craftGrey = { 0.627, 0.627, 0.627 } }
+function Theme.kindColours(out)
+	local lightest = lightestOf(out)
+	for name, c in pairs(Theme.KIND_COLOURS) do
+		if not out[name] then out[name] = { liftTo(lightest, out.text, c) } end
+		out[name][4] = 1
+	end
+end
+
 -- The subject and status colours a player may set their own of
 -- (ui.colors.<name>), in the order the options list them.
 Theme.SUBJECTS = { "npc", "quest", "item", "place", "object", "area", "dungeon", "rare", "skill", "spell", "faction",
@@ -939,6 +952,7 @@ local function resolveSkin(skin)
 	out.arrowText = copy(out.arrow)
 	out.arrowNearText = copy(out.arrowNear)
 	out.arrowGlow = copy(stoks and stoks.glow or out.arrowNear)
+	Theme.kindColours(out)
 	return out
 end
 
@@ -1057,6 +1071,7 @@ local function resolve(id, schemeKey)
 	derived("inputBg", { out.shade[1], out.shade[2], out.shade[3], 0.35 })
 	derived("accent2", { r, g, b, 1 })
 	out.arrowGlow = copy(stoks and stoks.glow or out.arrowNear)
+	Theme.kindColours(out)
 	out.skin, out.skinId = "polestar", id
 	return out
 end
@@ -1831,6 +1846,54 @@ function Theme.OwnFont(region)
 	ownFonts[region] = font
 end
 
+-- Forever leaves a string blank after a new font until its text changes
+-- (the options' values and tiles after a skin change): set it again. Not an
+-- edit box the player is in: setting its text again drops their cursor and
+-- selection (#1753: the report box selected for Ctrl+C).
+local function textAgain(fs)
+	if fs.HasFocus and fs:HasFocus() then return end
+	local text = fs.GetText and fs:GetText()
+	if text and text ~= "" then
+		fs:SetText(text .. " ")
+		fs:SetText(text)
+	end
+end
+
+-- A face shipped in an addon's folder (Polestar's own, a skin's, EllesmereUI's)
+-- may not be loaded yet where the first string takes it, at the first login
+-- of a session: the text set in it stays blank until it is set again (#4560).
+-- So the strings that take such a face before its first frame is out set
+-- their text again a frame later, once per face: the face is ready after
+-- that, and strings that take it later are left alone. The client's own
+-- fonts are always loaded. Font strings only: an edit box's text set again
+-- would run its search.
+Fonts.ready = {} -- addon font file -> true: its first frame has passed
+Fonts.waiting = {} -- addon font file -> true: strings wait for it
+Fonts.strings = setmetatable({}, { __mode = "k" }) -- fontString -> true: its text to set again
+Fonts.queued = false
+function Fonts.again()
+	Fonts.queued = false
+	for path in pairs(Fonts.waiting) do
+		Fonts.ready[path] = true
+		Fonts.waiting[path] = nil
+	end
+	local waiting = Fonts.strings
+	Fonts.strings = setmetatable({}, { __mode = "k" })
+	for fs in pairs(waiting) do
+		if fs.GetObjectType and fs:GetObjectType() == "FontString" then textAgain(fs) end
+	end
+end
+function Fonts.later(fs, path)
+	if type(path) ~= "string" or Fonts.ready[path] or not path:find("^Interface\\AddOns\\") then return end
+	if not Fonts.queued then
+		if not (C_Timer and C_Timer.After) then return end
+		Fonts.queued = true
+		ns.After(0, Fonts.again)
+	end
+	Fonts.waiting[path] = true
+	Fonts.strings[fs] = true
+end
+
 -- Keep a widget's typography when the face already matches (e.g. a colour
 -- refresh or a reused map pin). A missing font may return false or raise.
 -- -> true when the string took a new font
@@ -1841,7 +1904,10 @@ function Theme.SetFace(fs, path, size, flags)
 	local fallback = gameFont()
 	if path ~= fallback then
 		local ok, loaded = pcall(fs.SetFont, fs, path, size, flags)
-		if ok and loaded then return true end
+		if ok and loaded then
+			Fonts.later(fs, path)
+			return true
+		end
 	end
 	fs:SetFont(fallback, size, flags)
 	return true
@@ -1958,19 +2024,6 @@ do
 			end
 		end
 		return moved
-	end
-end
-
--- Forever leaves a string blank after a new font until its text changes
--- (the options' values and tiles after a skin change): set it again. Not an
--- edit box the player is in: setting its text again drops their cursor and
--- selection (#1753: the report box selected for Ctrl+C).
-local function textAgain(fs)
-	if fs.HasFocus and fs:HasFocus() then return end
-	local text = fs.GetText and fs:GetText()
-	if text and text ~= "" then
-		fs:SetText(text .. " ")
-		fs:SetText(text)
 	end
 end
 
