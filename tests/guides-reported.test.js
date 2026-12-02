@@ -3529,6 +3529,18 @@ for (const [G, q, solo] of [['forever/class/rogue/poisons-horde.guide', 2478, 25
 	assert.deepEqual(group[0].goals.filter((g) => g.quest === q).map((g) => `${g.t} ${g.item || g.npc}`), alone[0].goals.filter((g) => g.quest === q).map((g) => `${g.t} ${g.item || g.npc}`), 'both ways do the same objectives');
 });
 
+// RyxY's report (#4597): the Burning Steppes guide asked for To Serve Kum'isha (2521) when a Flawless Draenethyst
+// Sphere dropped, but Kum'isha never gives that old copy (players' recordings): her Forever version (93685) comes after
+// The Found One (93684), a chain the route does not take. No guide asks for 2521 or 2522, and the data drops them.
+test('RyxY\'s report (#4597): no guide asks for the old To Serve Kum\'isha, and the data drops it', { skip }, () => {
+	for (const G of allGuides()) {
+		for (const { goal } of goals(G)) assert.ok(![2521, 2522].includes(goal.quest), `${G}: ${goal.t} ${goal.quest}`);
+	}
+	const fix = loadCorrections().quests;
+	assert.equal(fix['2521']?.remove, true, '2521 leaves the data');
+	assert.equal(fix['2522']?.remove, true, '2522 leaves the data');
+});
+
 // Ensvey's report (#4710): Call of Water (Horde) held Islen Waterseer's letter and first errand at 22, two levels past
 // where the chain opens. The class guides' rule above holds a step only to one level under its quest: the letters and
 // Call of Water (1530) wait for nothing past 20, the Watering Hole (1535, 22) for 21, and only the level 23 quests (the
