@@ -6044,7 +6044,12 @@ the portal's landing, #1564) until a ride, a flight or the Hearthstone takes
 the player off that ground; a place farther or beyond the nearest 16 keeps it too; a target
 within 400 yd of the player is not measured at all (its plan keeps the
 straight estimates, the arrow its own search: a batch is about a second of
-router work, and a guide sets such a waypoint at every turn-in); the
+router work, and a guide sets such a waypoint at every turn-in). A new target
+that cuts a measure short (Next clicked again and again, hand-ins one after
+another) is owed, as in a fight, until the targets have held still
+`Walk.measureQuiet` (0.5 s): only the last one is measured, and the plans keep
+their estimates meanwhile; a target that cuts nothing short is measured at
+once (the arrow's own walk, `Walk.Aim`, is never held). The
 player's measure holds within 50 yd of where it was taken. Farther, the
 player's walk counts as missing from the measure, so the next plan (at most
 once per replan) measures it again: alone (a batch of one from the target,
