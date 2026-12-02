@@ -20204,6 +20204,45 @@ function Engine.Unskip(i)
 	return true
 end
 
+-- The steps of the loaded guide the player skipped (the window's "You
+-- skipped this step"; not a `skipto` jump, nor a `when` step the route passed:
+-- Own.passedBy), ascending. -> { step, ... }
+function Engine.SkippedSteps()
+	local out = {}
+	local sk = guide and skippedFor(guide.id)
+	if not sk then return out end
+	-- A step the route passed for the character (Own.passedBy, #4158) is the step browser's "Not for you", not a
+	-- skip of the player's.
+	for s in ipairs(guide.steps) do
+		if sk[s] == true and not Own.passedBy(s) then out[#out + 1] = s end
+	end
+	return out
+end
+
+-- Every skipped step back at once (the "You skipped this step" line's
+-- Unskip all): each skip and what it stored go (Own.skipRestore), and, unlike
+-- Unskip, no step is kept: each `when` is read afresh, so a step that applies
+-- now comes back and a branch the route passed stays out (it is stored again
+-- once passed). Returns how many skips it took back.
+function Engine.UnskipAll()
+	local list = Engine.SkippedSteps()
+	if #list == 0 then return 0 end
+	refreshPlayer()
+	placing = nil
+	local id = guide.id
+	for _, i in ipairs(list) do
+		local sk = skippedFor(id)
+		if sk and sk[i] == true then
+			sk[i] = nil
+			Own.skipRestore(id, i)
+		end
+	end
+	local sk = skippedFor(id)
+	if sk and not next(sk) then ns.CharState().skipped[id] = nil end
+	evaluate()
+	return #list
+end
+
 -- The player's step skip that left the rest of the loaded guide out
 -- (#1372): with no live step, the first step skipped by hand (a skip of a
 -- step with `when` may be a failed condition stored as one, and a `skipto`
