@@ -40,6 +40,7 @@ return {
 	["Your free Galestrider"] = "",
 	-- {npc:265756} Genn Fairweather · {quest:97205} Learning to Ride · {quest:96996} Your First Riding Galestrider
 	["{npc:265756} takes {quest:97205} and offers {quest:96996}: talk to each Galestrider at his stables, then go back to him and pick the one you like as your reward. It's one free mount per character."] = "",
+	["talk to each Galestrider at the stables"] = "",
 	["pick your Galestrider"] = "",
 
 	-- Step 6: Galestrider Riding for other races

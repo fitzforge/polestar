@@ -62,9 +62,7 @@ step Your free Galestrider
   tip Genn Fairweather takes Learning to Ride and offers Your First Riding Galestrider: talk to each Galestrider at his stables, then go back to him and pick the one you like as your reward. It's one free mount per character.
   turnin 97205                        -- Genn Fairweather
   accept 96996                        -- Genn Fairweather: Your First Riding Galestrider
-  talk 267304 quest 96996.1           -- Empyrean Galestrider
-  talk 267305 quest 96996.2           -- Stormy Galestrider
-  talk 267306 quest 96996.3           -- Umber Galestrider
+  complete 96996 @54.0,80.6 live      -- talk to each Galestrider at the stables
   turnin 96996                        -- pick your Galestrider
 
 step Galestrider Riding for other races

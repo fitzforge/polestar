@@ -5318,5 +5318,17 @@
 			{ "kind": "questie", "ref": "QuestieDB 1.1.5: rank 2 (1.1.2: none)" }
 		],
 		"note": "Sabella No-Eyes is not a rare players meet on Forever: no recorded player saw it, the data has no place for it, and only QuestieDB 1.1.5 ranks it rare, so it stays out of the rare list."
+	},
+	"267304": {
+		"set": {
+			"faction": "AH"
+		},
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings (to 2026-11-19; excluded contributors left out): 8 Horde Skyborne and 8 Alliance Skyborne talked to it for Your First Riding Galestrider (96996, line 1) at Genn Fairweather's stables"
+			}
+		],
+		"note": "Empyrean Galestrider, one of the Galestriders on show at Genn Fairweather's stables in Valanaar, is there for every Skyborne, Horde and Alliance; the merged data had it as an Alliance NPC, so a guide for both sides could not send a Horde Skyborne to it."
 	}
 }

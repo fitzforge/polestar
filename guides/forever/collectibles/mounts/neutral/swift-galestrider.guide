@@ -62,9 +62,7 @@ step Your free Swift Galestrider
   tip Genn Fairweather takes Swift as the Wind and offers An Epic Ride: talk to each armored Galestrider at his stables, then go back to him and pick the one you like as your reward.
   turnin 99203                        -- Genn Fairweather
   accept 99216 npc 265756             -- Genn Fairweather: An Epic Ride
-  talk 265762 quest 99216.1           -- Swift Empyrean Galestrider
-  talk 265761 quest 99216.2           -- Swift Stormy Galestrider
-  talk 265760 quest 99216.3           -- Swift Umber Galestrider
+  complete 99216 @54.1,80.6 live      -- talk to each armored Galestrider at the stables
   turnin 99216 npc 265756             -- pick your Swift Galestrider
 
 step Galestrider Riding for other races

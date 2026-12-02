@@ -41,6 +41,7 @@ return {
 	["Your free Swift Galestrider"] = "",
 	-- {npc:265756} Genn Fairweather · {quest:99203} Swift as the Wind · {quest:99216} An Epic Ride
 	["{npc:265756} takes {quest:99203} and offers {quest:99216}: talk to each armored Galestrider at his stables, then go back to him and pick the one you like as your reward."] = "",
+	["talk to each armored Galestrider at the stables"] = "",
 	["pick your Swift Galestrider"] = "",
 
 	-- Step 6: Galestrider Riding for other races

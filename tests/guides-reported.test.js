@@ -20489,8 +20489,10 @@ for (const guide of ['forever/alliance/40-50/01-stranglethorn-vale.guide', 'fore
 			const accept = where((g) => is('accept', fq)(g) && g.npc === vendor, 'the mount quest taken at the vendor');
 			const pick = where((g) => is('turnin', fq)(g) && g.npc === vendor, 'the mount quest handed in');
 			assert.ok(handIn < accept && accept < pick, `${race}: hand-in, then the mount quest`);
-			const talks = list.slice(accept, pick).filter(({ goal }) => goal.t === 'talk' && goal.quest === fq);
-			assert.ok(talks.length >= 3 && talks.every(({ goal }) => goal.oi), `${race}: each mount on show is a talk row of the quest`);
+			// The mounts on show are talk rows of the quest; in the Galestrider guide, for both sides' Skyborne, the quest's
+			// `complete` at the stables (the data has two of the Galestriders on show as Alliance NPCs).
+			const work = list.slice(accept, pick).filter(({ goal }) => goal.quest === fq && (goal.t === 'talk' || goal.t === 'complete'));
+			assert.ok(work.some(({ goal }) => goal.t === 'complete') || (work.length >= 3 && work.every(({ goal }) => goal.oi)), `${race}: each mount on show is a talk row of the quest, or the quest is completed there`);
 			// A riding step gated on not having Riding drops out as the player trains: the vendor's steps must not be in it.
 			const gatedOnRiding = (step) => (step.when || []).some((p) => p.k === 'skill' && p.neg);
 			assert.ok(![handIn, accept, pick].some((i) => gatedOnRiding(list[i].step)), `${race}: the vendor's goals outlive the riding gate`);
