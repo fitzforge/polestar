@@ -7,11 +7,13 @@
 		"NoName742",
 		"defect",
 		"Tor",
+		"Dr. St Nicholas 'Nicky' Burrus",
 		"Av",
 		"Kodikat",
 		"DevOpsMage",
 		"vblinden",
 		"MrBackus",
+		"Lonestar Maverick",
 		"Hiegard",
 		"EpicTibbles",
 		"Bob",
@@ -35,6 +37,8 @@
 		"WMX",
 		"Kevin S",
 		"Jim Clark",
+		"Bastekz",
+		"Derobi",
 		"asymptotic1",
 		"FurTrade",
 		"Thomas Barre",
@@ -68,7 +72,13 @@
 		"Qky34",
 		"Cach",
 		"abesster",
-		"Dave"
+		"Dave",
+		"Mowhi",
+		"rumlefisk",
+		"Max",
+		"CSM",
+		"Eskro",
+		"Pirlo"
 	],
 	"exclude": [
 		"fitzforge",
@@ -109,6 +119,22 @@
 		{
 			"name": "petllama",
 			"ref": 2228
+		},
+		{
+			"name": "HumiD",
+			"ref": 4112
+		},
+		{
+			"name": "Swiftfyre",
+			"ref": 4248
+		},
+		{
+			"name": "uNBEx",
+			"ref": 4503
+		},
+		{
+			"name": "AreChen",
+			"ref": 4104
 		}
 	]
 }

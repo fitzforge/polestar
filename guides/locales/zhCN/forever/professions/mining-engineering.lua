@@ -9,12 +9,12 @@ return {
 	-- Step 1: Learn Engineering
 	-- {skill:202} Engineering
 	["Learn {skill:202}"] = "学习{skill:202}",
-	["No character level needed."] = "",
+	["No character level needed."] = "无角色等级要求。",
 
 	-- Step 2: Buy a Blacksmith Hammer
 	-- {item:5956} Blacksmith Hammer
-	["Buy a {item:5956}"] = "",
-	["A tool: it stays in your bags; most recipes need it."] = "",
+	["Buy a {item:5956}"] = "购买{item:5956}",
+	["A tool: it stays in your bags; most recipes need it."] = "这件工具放在背包里即可，大多数配方都需要它。",
 
 	-- Step 3: Learn Mining
 	-- {skill:186} Mining
@@ -22,13 +22,13 @@ return {
 
 	-- Step 4: Buy a Mining Pick
 	-- {item:2901} Mining Pick
-	["Buy a {item:2901}"] = "",
-	["A tool: it stays in your bags, and mining needs it."] = "",
+	["Buy a {item:2901}"] = "购买{item:2901}",
+	["A tool: it stays in your bags, and mining needs it."] = "采矿需要这件工具，放在背包里即可。",
 
 	-- Step 5: Mine Chunk of Amber and Copper until Mining 50
 	-- {skill:186} Mining
-	["Mine Chunk of Amber and Copper until {skill:186} 50"] = "",
-	["Part of what the next crafts need; the rest after."] = "",
+	["Mine Chunk of Amber and Copper until {skill:186} 50"] = "开采琥珀块和铜矿 至 {skill:186} 50",
+	["Part of what the next crafts need; the rest after."] = "先采一部分后续制作所需的材料，剩下的稍后再采。",
 
 	-- Step 6: Mine 56 Rough Stone
 	-- {item:2835} Rough Stone
@@ -49,9 +49,9 @@ return {
 	["For 28 Handfuls of Copper Bolts and 1 {item:6219}."] = "用于制作 28 份「一把螺栓」和 1 把{item:6219}。",
 
 	-- Step 9: Go to a forge
-	["Go to a forge"] = "",
-	["Smelting needs a forge."] = "",
-	["Forge"] = "",
+	["Go to a forge"] = "前往熔炉",
+	["Smelting needs a forge."] = "熔炼需要在熔炉旁进行。",
+	["Forge"] = "熔炉",
 
 	-- Step 10: Smelt 34 Copper Bars · Professions tab (K by default)
 	-- plural, as words: Copper Bars = {item:2840} Copper Bar
@@ -63,11 +63,11 @@ return {
 
 	-- Step 12: Train Journeyman Mining
 	-- {skill:186} Mining
-	["Train Journeyman {skill:186}"] = "",
+	["Train Journeyman {skill:186}"] = "学习中级{skill:186}",
 
 	-- Step 13: Go to an anvil
-	["Go to an anvil"] = "",
-	["Anvil"] = "",
+	["Go to an anvil"] = "前往铁砧",
+	["Anvil"] = "铁砧",
 
 	-- Step 14: Craft 28 Handfuls of Copper Bolts · keep them for the bombs at 56
 	["Craft 28 Handfuls of Copper Bolts · keep them for the bombs at 56"] = "制作一把螺栓 ×28 · 留到 56 做炸弹",
@@ -117,29 +117,29 @@ return {
 
 	-- Step 27: Mine Chunk of Amber and Copper until Mining 65
 	-- {skill:186} Mining
-	["Mine Chunk of Amber and Copper until {skill:186} 65"] = "",
+	["Mine Chunk of Amber and Copper until {skill:186} 65"] = "开采琥珀块和铜矿 至 {skill:186} 65",
 	-- {skill:186} Mining
 	["The next crafts need {skill:186} 65."] = "接下来的制作步骤需要{skill:186}达到 65。",
 
 	-- Step 28: Mine Copper and Tin until Mining 125
 	-- {skill:186} Mining
-	["Mine Copper and Tin until {skill:186} 125"] = "",
+	["Mine Copper and Tin until {skill:186} 125"] = "开采铜矿和锡矿 至 {skill:186} 125",
 
 	-- Step 29: Learn Smelt Bronze
 	-- {spell:2659} Smelt Bronze
-	["Learn {spell:2659}"] = "",
+	["Learn {spell:2659}"] = "学习{spell:2659}",
 
 	-- Step 30: Learn Smelt Tin
 	-- {spell:3304} Smelt Tin
-	["Learn {spell:3304}"] = "",
+	["Learn {spell:3304}"] = "学习{spell:3304}",
 
 	-- Step 31: Train Expert Mining
 	-- {skill:186} Mining
-	["Train Expert {skill:186}"] = "",
+	["Train Expert {skill:186}"] = "学习高级{skill:186}",
 
 	-- Step 32: Learn Smelt Iron
 	-- {spell:3307} Smelt Iron
-	["Learn {spell:3307}"] = "",
+	["Learn {spell:3307}"] = "学习{spell:3307}",
 
 	-- Step 33: Mine 51 Coarse Stone
 	-- {item:2836} Coarse Stone
@@ -193,23 +193,23 @@ return {
 
 	-- Step 43: Mine 25 Copper Ore and 25 Tin Ore
 	-- {item:2770} Copper Ore · {item:2771} Tin Ore
-	["Mine 25 {item:2770} and 25 {item:2771}"] = "",
+	["Mine 25 {item:2770} and 25 {item:2771}"] = "开采{item:2770} ×25 和{item:2771} ×25",
 
 	-- Step 44: Learn Smelt Tin
 	-- {skill:186} Mining
-	["Taught at {skill:186} 65, earlier in the guide."] = "",
+	["Taught at {skill:186} 65, earlier in the guide."] = "指南前面已提示，{skill:186} 达到 65 时可学。",
 
 	-- Step 47: Smelt 25 Copper Bars · Professions tab (K by default)
 	-- plural, as words: Copper Bars = {item:2840} Copper Bar
-	["Smelt 25 Copper Bars · Professions tab (K by default)"] = "",
+	["Smelt 25 Copper Bars · Professions tab (K by default)"] = "熔炼铜锭 ×25 · 专业标签页（默认快捷键 K）",
 
 	-- Step 48: Smelt 25 Tin Bars · Professions tab (K by default)
 	-- plural, as words: Tin Bars = {item:3576} Tin Bar
-	["Smelt 25 Tin Bars · Professions tab (K by default)"] = "",
+	["Smelt 25 Tin Bars · Professions tab (K by default)"] = "熔炼锡锭 ×25 · 专业标签页（默认快捷键 K）",
 
 	-- Step 49: Smelt 25 Bronze Bars · Professions tab (K by default)
 	-- plural, as words: Bronze Bars = {item:2841} Bronze Bar
-	["Smelt 25 Bronze Bars · Professions tab (K by default)"] = "",
+	["Smelt 25 Bronze Bars · Professions tab (K by default)"] = "熔炼青铜锭 ×25 · 专业标签页（默认快捷键 K）",
 
 	-- Step 50: Learn Bronze Tube
 	-- {spell:3938} Bronze Tube
@@ -247,7 +247,7 @@ return {
 
 	-- Step 58: Mine Tin, Silver and Iron until Mining 155
 	-- {skill:186} Mining
-	["Mine Tin, Silver and Iron until {skill:186} 155"] = "",
+	["Mine Tin, Silver and Iron until {skill:186} 155"] = "开采锡矿、银矿和铁矿 至 {skill:186} 155",
 
 	-- Step 59: Mine 40 Heavy Stone
 	-- {item:2838} Heavy Stone
@@ -282,7 +282,7 @@ return {
 
 	-- Step 69: Learn Smelt Gold
 	-- {spell:3308} Smelt Gold
-	["Learn {spell:3308}"] = "",
+	["Learn {spell:3308}"] = "学习{spell:3308}",
 
 	-- Step 70: Craft 40 Heavy Blasting Powder · keep them for the sheep and grenades
 	-- {spell:3945} Heavy Blasting Powder
@@ -337,21 +337,21 @@ return {
 
 	-- Step 91: Mine Tin, Silver and Iron until Mining 175
 	-- {skill:186} Mining
-	["Mine Tin, Silver and Iron until {skill:186} 175"] = "",
+	["Mine Tin, Silver and Iron until {skill:186} 175"] = "开采锡矿、银矿和铁矿 至 {skill:186} 175",
 	-- {skill:186} Mining
 	["The next crafts need {skill:186} 175."] = "接下来的制作步骤需要{skill:186}达到 175。",
 
 	-- Step 92: Mine Iron, Gold and Mithril until Mining 200
 	-- {skill:186} Mining
-	["Mine Iron, Gold and Mithril until {skill:186} 200"] = "",
+	["Mine Iron, Gold and Mithril until {skill:186} 200"] = "开采铁矿、金矿和秘银矿 至 {skill:186} 200",
 
 	-- Step 93: Train Artisan Mining
 	-- {skill:186} Mining
-	["Train Artisan {skill:186}"] = "",
+	["Train Artisan {skill:186}"] = "学习专家级{skill:186}",
 
 	-- Step 94: Mine Iron, Gold and Mithril until Mining 230
 	-- {skill:186} Mining
-	["Mine Iron, Gold and Mithril until {skill:186} 230"] = "",
+	["Mine Iron, Gold and Mithril until {skill:186} 230"] = "开采铁矿、金矿和秘银矿 至 {skill:186} 230",
 
 	-- Step 95: Mine 122 Solid Stone
 	-- {item:7912} Solid Stone
@@ -382,12 +382,12 @@ return {
 	-- Step 100: Buy 4 Coal
 	["Buy 4 Coal"] = "购买煤块 ×4",
 	-- {item:3859} Steel Bar
-	["Smelting {item:3859} takes 1 Coal a bar."] = "",
+	["Smelting {item:3859} takes 1 Coal a bar."] = "每熔炼一块{item:3859}，消耗 1 块煤块。",
 
 	-- Step 101: Learn Smelt Steel
 	-- {spell:3569} Smelt Steel
-	["Learn {spell:3569}"] = "",
-	["The bars next are smelted from what you mine."] = "",
+	["Learn {spell:3569}"] = "学习{spell:3569}",
+	["The bars next are smelted from what you mine."] = "接下来用采到的矿石熔炼所需的锭。",
 
 	-- Step 102: Mine 4 Iron Ore
 	-- {item:2772} Iron Ore
@@ -397,11 +397,11 @@ return {
 
 	-- Step 103: Learn Smelt Iron
 	-- {skill:186} Mining
-	["Taught at {skill:186} 125, earlier in the guide."] = "",
+	["Taught at {skill:186} 125, earlier in the guide."] = "指南前面已提示，{skill:186} 达到 125 时可学。",
 
 	-- Step 104: Learn Smelt Steel
 	-- {skill:186} Mining
-	["Taught at {skill:186} 165, earlier in the guide."] = "",
+	["Taught at {skill:186} 165, earlier in the guide."] = "指南前面已提示，{skill:186} 达到 165 时可学。",
 
 	-- Step 106: Smelt 4 Iron Bars · Professions tab (K by default)
 	-- plural, as words: Iron Bars = {item:3575} Iron Bar
@@ -412,7 +412,7 @@ return {
 	["Smelt 4 Steel Bars · Professions tab (K by default)"] = "熔炼钢锭 ×4 · 专业页（默认 K 键）",
 
 	-- Step 108: Learn Gyromatic Micro-Adjustor
-	["Taught at 175, earlier in the guide."] = "",
+	["Taught at 175, earlier in the guide."] = "指南前面已在技能达到 175 时安排学习。",
 
 	-- Step 110: Craft 1 Gyromatic Micro-Adjustor until 194
 	-- {item:10498} Gyromatic Micro-Adjustor
@@ -440,7 +440,7 @@ return {
 
 	-- Step 119: Learn Smelt Mithril
 	-- {spell:10097} Smelt Mithril
-	["Learn {spell:10097}"] = "",
+	["Learn {spell:10097}"] = "学习{spell:10097}",
 
 	-- Step 120: Mine 18 Mithril Ore
 	-- {item:3858} Mithril Ore
@@ -450,7 +450,7 @@ return {
 
 	-- Step 121: Learn Smelt Mithril
 	-- {skill:186} Mining
-	["Taught at {skill:186} 175, earlier in the guide."] = "",
+	["Taught at {skill:186} 175, earlier in the guide."] = "指南前面已提示，{skill:186} 达到 175 时可学。",
 
 	-- Step 123: Smelt 18 Mithril Bars · Professions tab (K by default)
 	-- plural, as words: Mithril Bars = {item:3860} Mithril Bar
@@ -467,12 +467,12 @@ return {
 	["{spell:20220} at 200 asks for 6 of these."] = "200 时，学习{spell:20220}需要 6 根。",
 
 	-- Step 127: Choose your specialisation
-	["Choose your specialisation"] = "",
+	["Choose your specialisation"] = "选择专精",
 	-- {area:976} Gadgetzan
 	["Gadgets, {area:976} teleporter"] = "装置和{area:976}传送器",
 	-- {area:2255} Everlook
 	["Bombs, {area:2255} teleporter"] = "炸弹和{area:2255}传送器",
-	["Not now"] = "",
+	["Not now"] = "暂不选择",
 	-- {skill:202} Engineering
 	["Final once you finish its quest. Unlearning {skill:202} resets it."] = "完成其任务后即为最终选择。遗忘{skill:202}可将其重置。",
 
@@ -802,7 +802,7 @@ return {
 
 	-- Step 225: Mine Gold, Mithril and Truesilver until Mining 245
 	-- {skill:186} Mining
-	["Mine Gold, Mithril and Truesilver until {skill:186} 245"] = "",
+	["Mine Gold, Mithril and Truesilver until {skill:186} 245"] = "开采金矿、秘银矿和真银矿 至 {skill:186} 245",
 
 	-- Step 226: Mine 120 Mithril Ore
 	-- {item:3858} Mithril Ore
@@ -835,11 +835,11 @@ return {
 
 	-- Step 236: Mine Mithril, Truesilver and Small Thorium until Mining 275
 	-- {skill:186} Mining
-	["Mine Mithril, Truesilver and Small Thorium until {skill:186} 275"] = "",
+	["Mine Mithril, Truesilver and Small Thorium until {skill:186} 275"] = "开采秘银矿、真银矿和瑟银矿脉 至 {skill:186} 275",
 
 	-- Step 237: Mine Truesilver, Small Thorium and Rich Thorium until Mining 300
 	-- {skill:186} Mining
-	["Mine Truesilver, Small Thorium and Rich Thorium until {skill:186} 300"] = "",
+	["Mine Truesilver, Small Thorium and Rich Thorium until {skill:186} 300"] = "开采真银矿、瑟银矿脉和富瑟银矿 至 {skill:186} 300",
 
 	-- Step 238: Mine 88 Dense Stone
 	-- {item:12365} Dense Stone
@@ -859,7 +859,7 @@ return {
 
 	-- Step 241: Learn Smelt Thorium
 	-- {spell:16153} Smelt Thorium
-	["Learn {spell:16153}"] = "",
+	["Learn {spell:16153}"] = "学习{spell:16153}",
 
 	-- Step 242: Mine 84 Thorium Ore
 	-- {item:10620} Thorium Ore
@@ -869,7 +869,7 @@ return {
 
 	-- Step 243: Learn Smelt Thorium
 	-- {skill:186} Mining
-	["Taught at {skill:186} 250, earlier in the guide."] = "",
+	["Taught at {skill:186} 250, earlier in the guide."] = "指南前面已提示，{skill:186} 达到 250 时可学。",
 
 	-- Step 245: Smelt 84 Thorium Bars · Professions tab (K by default)
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
@@ -902,7 +902,7 @@ return {
 	["Buy {item:16051} at the Auction House"] = "在拍卖行购买{item:16051}",
 	-- plural, as words: Thorium Bars = {item:12359} Thorium Bar
 	["Saves 62 Thorium Bars; each craft makes 200 shells."] = "可省 62 块瑟银锭，每次制作产出 200 发。",
-	["None listed, or too dear"] = "",
+	["None listed, or too dear"] = "拍卖行没货或太贵",
 
 	-- Step 253: Use Schematic: Thorium Shells
 	-- {item:16051} Schematic: Thorium Shells
