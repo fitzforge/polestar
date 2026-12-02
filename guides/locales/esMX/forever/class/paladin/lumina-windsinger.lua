@@ -38,7 +38,7 @@ return {
 	-- {npc:248755} Lumina Windsinger
 	["Free {npc:248755}"] = "Libera a {npc:248755}",
 	-- {npc:248755} Lumina Windsinger · {area:228} Sepulcher
-	["The key goes in first: starting the escort before that gives the key quest no credit. Once she is out of her cage, {npc:248755} walks out through the keep and its courtyard while the gnolls attack, then runs for the dock and makes her own way back to the {area:228}. If she dies, the quest can be taken again when she is back in her cage."] = "",
+	["The key goes in first: starting the escort before that gives the key quest no credit. Once she is out of her cage, {npc:248755} walks out through the keep and its courtyard while the gnolls attack, then runs for the dock and makes her own way back to the {area:228}. If she dies, the quest can be taken again when she is back in her cage."] = "La llave va primero: empezar la escolta antes no le da crédito a la misión de la llave. Una vez fuera de su jaula, {npc:248755} sale caminando por el castillo y su patio mientras los gnolls atacan, luego corre hacia el muelle y vuelve sola a {area:228}. Si muere, puedes volver a tomar la misión cuando esté otra vez en su jaula.",
 
 	-- Step 6: Back to the Sepulcher
 	-- {area:228} Sepulcher
@@ -117,7 +117,7 @@ return {
 
 	-- Step 18: Old Fire-Eye
 	-- {quest:95140} Old Fire-Eye · {area:228} Sepulcher · {area:17065} Gilneas · {item:268484} Moonsilver Blade
-	["{quest:95140}, the great worgen, roams the woods south of the {area:228} toward the gates of {area:17065}. He is elite (level 25): players have killed him from 22 up, one needed a second, another soloed him at 25. A purple shield guards him until the first swing with the {item:268484} lands, and a message says when it breaks."] = "",
+	["{quest:95140}, the great worgen, roams the woods south of the {area:228} toward the gates of {area:17065}. He is elite (level 25): players have killed him from 22 up, one needed a second, another soloed him at 25. A purple shield guards him until the first swing with the {item:268484} lands, and a message says when it breaks."] = "{quest:95140}, el gran huargen, recorre los bosques al sur de {area:228} hacia las puertas de {area:17065}. Es élite (nivel 25): hay jugadores que lo mataron desde el 22, uno necesitó a un segundo jugador y otro lo mató solo a nivel 25. Un escudo morado lo protege hasta que conecta el primer golpe con el {item:268484}, y un mensaje avisa cuando se rompe.",
 	-- {npc:259620} Lumina Windsinger · {area:228} Sepulcher
 	["{npc:259620}, the {area:228}"] = "{npc:259620}, {area:228}",
 	-- {quest:95140} Old Fire-Eye · {item:268484} Moonsilver Blade
