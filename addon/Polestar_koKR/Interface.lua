@@ -1985,6 +1985,7 @@ L["Run back to %s, your corpse is inside: %s (%s)."] = "%s(으)로 달려가십�
 L["%s (your corpse is inside)"] = "%s (시체가 안에 있음)"
 L["the dungeon"] = "던전"
 L["Your corpse is inside %s: run back in through its entrance."] = "시체가 %s 안에 있습니다: 입구를 통해 다시 달려 들어가십시오."
+-- L["%s is seen only by the dead: the arrow leads there first. Your corpse is marked on the map."] = ""
 
 -- QoL/Social.lua
 L["Accepted a summon from %s to %s."] = "%s의 소환을 수락했습니다: %s."

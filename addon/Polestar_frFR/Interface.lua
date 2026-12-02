@@ -1997,6 +1997,7 @@ L["Run back to %s, your corpse is inside: %s (%s)."] = "Retournez vers %s, votre
 L["%s (your corpse is inside)"] = "%s (votre cadavre est à l'intérieur)"
 L["the dungeon"] = "le donjon"
 L["Your corpse is inside %s: run back in through its entrance."] = "Votre cadavre est à l'intérieur (%s) : rentrez en courant par l'entrée."
+-- L["%s is seen only by the dead: the arrow leads there first. Your corpse is marked on the map."] = ""
 
 -- QoL/Social.lua
 L["Accepted a summon from %s to %s."] = "Invocation de %s vers %s acceptée."
