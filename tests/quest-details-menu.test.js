@@ -42,6 +42,8 @@ test('quest details show the existing Polestar actions for the currently viewed 
 					SetScript = function(_, _, fn) click = fn end }
 			end,
 			OnLogin = function(fn) fn() end,
+			-- Core/Init.lua's timer (loaded before UI/ in the TOC), through the stub C_Timer.
+			After = function(seconds, fn) return C_Timer.After(seconds, fn) end,
 		}
 		local loadQuestLinks = assert(loadfile("addon/Polestar/UI/QuestLinks.lua"))
 		loadQuestLinks("Polestar", ns)

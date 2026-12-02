@@ -2,7 +2,9 @@
 // Every texture shipped in addon/Polestar/Media is used: its name appears in
 // the Lua, XML or TOC of the addon or of the settings window (Polestar_Options,
 // which draws with core's Media), as a quoted name or the end of a path, or it
-// is a goal verb's icon, which Theme.lua builds as "icon-" .. verb, or a map
+// is a goal verb's icon, which Theme.lua builds as "icon-" .. verb, or a
+// profession's glyph, which UI.lua builds as "prof-" .. name from
+// UI.PROFESSION_GLYPH (the guide tabs, the arrow's rest glyph), or a map
 // mark (Media/Map/icon-<name>) named as "map:<name>" or by its bare name (a
 // service category's glyph), or one size of an art family Theme.SharpMedia
 // picks from (UI/<family>-<size>, a size of Theme.lua's SHARP_SIZES, the
@@ -32,6 +34,9 @@ test('every texture in Media is named by the addon', () => {
 	const verbs = /for _, v in ipairs\(\{([^}]*)\}\) do\s+VERB_ICON\[v\]/.exec(theme);
 	assert.ok(verbs, 'Theme.lua builds VERB_ICON from a verb list');
 	const verbIcons = new Set([...verbs[1].matchAll(/"([a-z]+)"/g)].map((m) => `icon-${m[1]}`));
+	const profGlyphs = /UI\.PROFESSION_GLYPH = \{([^}]*)\}/.exec(fs.readFileSync(path.join(ADDON, 'UI', 'UI.lua'), 'utf8'));
+	assert.ok(profGlyphs, 'UI.lua names the profession glyphs (UI.PROFESSION_GLYPH)');
+	const profIcons = new Set([...profGlyphs[1].matchAll(/= "([a-z-]+)"/g)].map((m) => `prof-${m[1]}`));
 	const sharp = /local SHARP_SIZES = \{([^}]*)\}/.exec(theme);
 	assert.ok(sharp, 'Theme.lua lists the sizes Theme.SharpMedia picks from (SHARP_SIZES)');
 	const sharpSizes = new Set([...sharp[1].matchAll(/\d+/g)].map((m) => m[0]));
@@ -44,7 +49,7 @@ test('every texture in Media is named by the addon', () => {
 				&& new RegExp(`[":]${name.slice(5).replace(/[-.]/g, '\\$&')}"`).test(text);
 			const family = sub === 'UI' && /^(.+)-(\d+)$/.exec(name);
 			const sized = family && sharpSizes.has(family[2]) && text.includes(`"${family[1]}"`);
-			if (!verbIcons.has(name) && !named.test(text) && !mark && !sized) unused.push(`${sub}/${file}`);
+			if (!verbIcons.has(name) && !profIcons.has(name) && !named.test(text) && !mark && !sized) unused.push(`${sub}/${file}`);
 		}
 	}
 	assert.deepEqual(unused, []);

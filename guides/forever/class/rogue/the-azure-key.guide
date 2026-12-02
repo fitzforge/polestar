@@ -72,6 +72,7 @@ step Sealed Azure Bag
 step Archmage Xylem
   tip Sanath Lim-yo, camped below the cliffs just east of Valormok, teleports you up (dismount first); a trail leads to Xylem's tower.
   level 51
+  goto 28.1,50.1 map 1447 "Sanath Lim-yo"
   turnin 8234                                 -- Archmage Xylem
   accept 8235
 
@@ -81,7 +82,9 @@ step Encoded Fragments
   collect 20023 x10 quest 8235.1              -- Encoded Fragment: Forest Ooze
 
 step Back to Xylem
+  tip Back to Sanath Lim-yo and up to the tower.
   level 51
+  goto 28.1,50.1 map 1447 "Sanath Lim-yo"
   turnin 8235                                 -- Archmage Xylem
   accept 8236
 

@@ -359,11 +359,15 @@ fn in0k_s_report_a_skipped_defias_traitor_escort_leaves_gryan_s_and_riell_s_acce
 	assert_eq!(out["at"], 1);
 	assert!(steps[0].starts_with("accept:155:active"), "the escort first: {steps:?}");
 	let skipped = strs(&out["skipped"]["steps"]);
-	let gryan = skipped.iter().find(|s| s.starts_with("accept:166:")).expect("Gryan's The Defias Brotherhood");
-	let riell = skipped.iter().find(|s| s.starts_with("accept:214:")).expect("Scout Riell's Red Silk Bandanas");
-	assert_eq!(gryan, "accept:166:skipped:Requires \u{201c}The Defias Brotherhood\u{201d} first");
-	assert_eq!(riell, "accept:214:skipped:Requires \u{201c}The Defias Brotherhood\u{201d} first");
-	assert_eq!(out["skipped"]["at"].as_u64(), Some(skipped.len() as u64), "on at the entrance: {skipped:?}");
+	// Gryan and Scout Riell stand together, so their accepts are two goals of one stop (#4375); the escort is
+	// handed in to Gryan, so that stop joins the escort's step (one stop, one step): its two accepts close it.
+	let stop = skipped.iter().find(|s| s.contains("accept:166:")).expect("Gryan's The Defias Brotherhood");
+	assert!(stop.starts_with("accept:155:"), "Gryan's and Riell's accepts on the escort's step: {stop}");
+	assert!(stop.ends_with(" accept:166:skipped:Requires \u{201c}The Defias Brotherhood\u{201d} first accept:214:skipped:Requires \u{201c}The Defias Brotherhood\u{201d} first"), "{stop}");
+	// On to the first step with something left to do: the work out in the world the guide keeps before the way in
+	// (the held quests' collect steps, #4375), else the entrance.
+	let open = skipped.iter().position(|s| s.starts_with("collect:167:")).map_or(skipped.len(), |i| i + 1);
+	assert_eq!(out["skipped"]["at"].as_u64(), Some(open as u64), "on to the first step with work left: {skipped:?}");
 }
 
 const TABETHA: &str = r#"
@@ -597,7 +601,8 @@ fn dungeon_quests(key: &str, who: &Dq) -> Value {
 
 // Issue #50 (Arachnit): Unending Torment (97288-97292, Horde) starts from the Abominable Head The Baron drops in
 // the Ruins of Lordaeron; Master Apothecary Faranell gives the rest of it in the Undercity once the head is hers
-// (Forever's Series box and quest texts; forever-db/corrections).
+// (Forever's Series box and quest texts; forever-db/corrections). The hand-in trip offers each follow-up the one
+// it hands in opens, so the chain goes on to its end.
 #[test]
 fn arachnit_s_report_the_ruins_of_lordaeron_pick_up_guide_of_a_level_23_orc_warrior_takes_no_unending_torment_before_the_run_after_it_the_abominable_head_goes_to_faranell_who_gives_the_next_one() {
 	if skip() {
@@ -613,7 +618,7 @@ fn arachnit_s_report_the_ruins_of_lordaeron_pick_up_guide_of_a_level_23_orc_warr
 	assert_eq!(accepts.iter().filter(|id| TORMENT.contains(id)).collect::<Vec<_>>(), Vec::<&i64>::new(), "no Unending Torment accept in the guide: {}", js_string(&before["accepts"]));
 	let after = dungeon_quests("ruins-of-lordaeron", &Dq { ready: vec![97288], ..orc.clone() });
 	assert_eq!(after["hand"], json!([97288]), "the Abominable Head is handed in after the run");
-	assert_eq!(after["follow"], json!([97289]), "Faranell then gives the next Unending Torment");
+	assert_eq!(after["follow"], json!([97289, 97290, 97291, 97292]), "Faranell then gives the rest of Unending Torment, to its end");
 }
 
 // #999 (lif3l3ss): Deathguard Kristof offers The Wrath of Rath'mael (92422) only after Rear Guard Patrol (99156,
