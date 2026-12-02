@@ -190,7 +190,7 @@ return {
 	-- Step 37: Portals of the Legion
 	-- {item:14547} Hand of Iruxos · {npc:11937} Demon Portal Guardian
 	-- plural, as words: Burning Blade Summoners = {npc:4668} Burning Blade Summoner
-	["The {item:14547} opens the six portals' rings, and each releases a {npc:11937} (38-39). Infernals, Doomguards and Burning Blade Summoners patrol near many portals and can join the fight."] = "",
+	["The {item:14547} opens the six portals' rings, and each releases a {npc:11937} (38-39). Infernals, Doomguards and Burning Blade Summoners patrol near many portals and can join the fight."] = "用 {item:14547} 打开六座传送门的圆环，每座都会放出一只 {npc:11937}（38-39级）。许多传送门附近有地狱火、末日守卫和火刃召唤师巡逻，它们可能加入战斗。",
 
 	-- Step 38: The Valley of Bones
 	-- {area:2657} Valley of Bones
