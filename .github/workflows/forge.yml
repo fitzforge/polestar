@@ -346,7 +346,7 @@ jobs:
       # The browser planner's package (forge-wasm's wasm-bindgen glue, wasm-opt), as www-build/build.sh
       # makes it; the page itself needs local data and is not built here. wasm-pack is the release's
       # prebuilt binary, checksum-checked by install-action, not built from source.
-      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
         with:
           tool: wasm-pack@0.15.1
 
@@ -397,7 +397,7 @@ jobs:
           cargo build --release --locked --target ${{ matrix.target }}
           --bin forge
 
-      - uses: taiki-e/install-action@86f7a0ffb25f40114606501a311ebcfaf882ea32 # v2.88.0
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
         with:
           tool: cargo-about@0.9.3
 
