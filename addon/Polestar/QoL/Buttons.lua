@@ -1825,6 +1825,39 @@ function TL.extras(n)
 	end
 end
 
+-- On the way to an NPC the player picked (Nav.Trip's npc: a nearby service
+-- such as Repair, a trainer), that NPC first among the names, as an NPC
+-- goal's (#4872): the arrow leads there, so the target button and the list
+-- name it. A name already there moves to the front; a new one takes the
+-- last place when the names are full.
+function TL.tripFirst()
+	local Nav = ns.Nav
+	local trip = Nav and Nav.Trip and Nav.Trip()
+	local who = trip and trip.npc
+	-- In the client's language by its id where Polestar.Names has it (a
+	-- nearby service's name is the Codex's).
+	local N = ns.Names
+	local name = who and ((who.id and N and N.Npc and N.Npc(who.id)) or who.name)
+	if not Buttons.MacroSafeName(name) then return end
+	local n, at = #names, nil
+	for k = 1, n do
+		if names[k] == name then at = k end
+	end
+	if not at then
+		at = math.min(n + 1, TL.cap)
+		names[at], nameVerb[at], nameNpc[at], nameSpecial[at] = name, "talk", who.id, false
+		-- No goal of its own: no names left over for its row.
+		TL.more[at] = wipe(TL.more[at] or {})
+		TL.moreMark[at] = wipe(TL.moreMark[at] or {})
+		if TL.keep and not TL.info[name] then TL.info[name] = { npc = who.id } end
+	end
+	for _, list in ipairs({ names, nameVerb, nameNpc, nameSpecial, TL.more, TL.moreMark }) do
+		local v = list[at]
+		for k = at, 2, -1 do list[k] = list[k - 1] end
+		list[1] = v
+	end
+end
+
 -- Names for the target button (reused lists): one from each open goal in
 -- guide order, the arrow's goal first, then the next from each, up to cap
 -- (default MAX_NAMES; the target list asks for qol.targetRows, at most
@@ -1833,8 +1866,9 @@ end
 -- when the caller has them. npcs: on a step with no mob of its own to name
 -- (the Along the way goals' do not count, #4884), the step's own NPC goals'
 -- NPCs (the target button; the step key and its loot check want mobs only),
--- then the Along the way goals' mobs. here: after the step's own mobs (or
--- with none), the mobs of the While you're here rows the same way, nearest
+-- then the Along the way goals' mobs; and in front of all of them, the NPC
+-- of a trip the player picked (TL.tripFirst, #4872). here: after the
+-- step's own mobs (or with none), the mobs of the While you're here rows the same way, nearest
 -- row first (the arrow's row first). After the step's NPCs too, while the
 -- player is within the While you're here radius of one of them; farther
 -- from all of them, the Along the way and the rows' mobs come first and the
@@ -1959,6 +1993,7 @@ function Buttons.TargetNames(view, raw, npcs, here, cap, info)
 		local firstStepNpc = aimedNpc and goalNames[1][1] and 2 or 1
 		if farWatch then moveBehind(firstStepNpc, npcEnd, #names, names, nameVerb, nameNpc, nameSpecial, TL.more, TL.moreMark) end
 	end
+	if npcs then TL.tripFirst() end
 	TL.keep = false
 	return names, nameVerb, nameNpc, nameSpecial, TL.more
 end
@@ -4321,6 +4356,8 @@ ns.On("QUEST_LOOT_CHANGED", refreshSoon)
 ns.On("DUNGEON_RUN_CHANGED", refreshSoon)
 -- The target button names the arrow's goal first.
 ns.On("WAYPOINT_CHANGED", refreshSoon)
+-- A trip's NPC goes first among the names, and leaves with it (#4872).
+ns.On("NAV_TRIP", refreshSoon)
 ns.On("SETTING_CHANGED", function(path)
 	if not itemButton or type(path) ~= "string" then return end
 	local all = path == ""
