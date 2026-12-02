@@ -465,6 +465,7 @@
 		{"token": "npc:264936", "name": "大地先知法森", "source": "client-wdb", "build": "1.60.1.70862", "sha256": "5492bfb4441d91c78565e1274420ccbba295b62edc1eaf7aa3e4844acf5af46d", "ref": 1448},
 		{"token": "npc:264937", "name": "法森的图腾", "source": "client-wdb", "build": "1.60.1.70862", "sha256": "5492bfb4441d91c78565e1274420ccbba295b62edc1eaf7aa3e4844acf5af46d", "ref": 1448},
 		{"token": "npc:265810", "name": "卡加·狂野之蹄", "source": "client-learning", "build": null, "sha256": "82c67e18019b6568d544d493262b3f59f8fe14addd6a779937ca199e686c54e8", "ref": 1448},
+		{"token": "npc:266901", "name": "佩克斯米特", "source": "client-learning", "build": null, "sha256": "2c1aa5412e710a0c573b7ac410767a4f211109ca7bee7aacdf5b1dcfa53bb7dd", "ref": 4824},
 		{"token": "npc:267216", "name": "白色科多兽坐骑", "source": "client-learning", "build": null, "sha256": "82c67e18019b6568d544d493262b3f59f8fe14addd6a779937ca199e686c54e8", "ref": 1448},
 		{"token": "npc:267227", "name": "棕色科多兽坐骑", "source": "client-learning", "build": null, "sha256": "82c67e18019b6568d544d493262b3f59f8fe14addd6a779937ca199e686c54e8", "ref": 1448},
 		{"token": "npc:267473", "name": "棕山羊", "source": "client-wdb", "build": "1.60.1.70862", "sha256": "5492bfb4441d91c78565e1274420ccbba295b62edc1eaf7aa3e4844acf5af46d", "ref": 1448},
