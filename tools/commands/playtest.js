@@ -107,6 +107,14 @@ options:
                         \`when skill\` it opens are played; on its own the
                         simulator takes no optional goal, so it learns none
                         (a profession taught by an item is not taken)
+  --skill <list>        play as a player who starts with these professions at
+                        the given rank (\`--skill Skinning=50,"First Aid=1"\`),
+                        whether the guide teaches them or not: the steps behind
+                        \`when skill\` play from the first step on. The cap is
+                        the first band the rank fits (50 is still capped at 75
+                        until the next training), and a started profession is
+                        a chosen one: the guide's optional \`train\` of it is
+                        taken, as with --learn
   --strict-start-gates  leave class guides waiting at their opening level or
                         prerequisite; normally the simulated player meets it
                         outside the guide and the play reports what it supplied
@@ -130,7 +138,7 @@ function dungeonsArg(v) {
 async function run(argv) {
 	const { opts, positional, error } = parseArgs(argv, {
 		flags: ['--honest', '--strict-start-gates'],
-		options: ['--filter', '--class', '--group', '--dungeon', '--pack', '--guides', '--data', '--context', '--context-data', '--format', '--kb', '--learn', '--persona', '--sample', '--points', '--from', '--level-offset'],
+		options: ['--filter', '--class', '--group', '--dungeon', '--pack', '--guides', '--data', '--context', '--context-data', '--format', '--kb', '--learn', '--skill', '--persona', '--sample', '--points', '--from', '--level-offset'],
 	});
 	if (opts.help) {
 		console.log(usage);
@@ -138,6 +146,7 @@ async function run(argv) {
 	}
 	const cls = opts.class ? CLASSES.find((c) => c === opts.class.toUpperCase()) : null;
 	const learn = opts.learn ? parseLearn(opts.learn) : null;
+	const skills = opts.skill ? parseSkills(opts.skill) : null;
 	const levelOffset = parseLevelOffset(opts.levelOffset);
 	const arg = error ? {} : packArgument(opts, positional);
 	const problem =
@@ -150,6 +159,8 @@ async function run(argv) {
 		(opts.kb && !opts.honest && '--kb needs --honest') ||
 		(learn && learn.error) ||
 		(learn && opts.honest && '--learn plays in the addon: it does not go with --honest') ||
+		(skills && skills.error) ||
+		(skills && opts.honest && '--skill plays in the addon: it does not go with --honest') ||
 		(opts.strictStartGates && opts.honest && '--strict-start-gates plays in the addon: it does not go with --honest') ||
 		levelOffset.error ||
 		(levelOffset && (opts.honest || opts.persona) && `--level-offset plays the simulated player: it does not go with ${opts.honest ? '--honest' : '--persona'}`);
@@ -184,6 +195,7 @@ async function run(argv) {
 		dataDir: resolvePath(opts.data, 'data/forever', ROOT),
 		...(pack.official ? {} : { contextDir: pack.contextDir, contextDataDir: pack.contextDataDir }),
 		learn,
+		skills,
 		levelOffset,
 		openStartGates: !opts.strictStartGates,
 		onResult: (r) => {
@@ -215,6 +227,20 @@ async function run(argv) {
 function parseLearn(text) {
 	const out = text.split(',').map((s) => s.trim().replace(/^"(.*)"$/, '$1'));
 	if (out.some((s) => !s)) return { error: `--learn takes profession names separated by commas, e.g. --learn Herbalism,Skinning (got "${text}")` };
+	return out;
+}
+
+// --skill 'Skinning=50,"First Aid=1"' -> [{ name, rank }], or { error }.
+function parseSkills(text) {
+	const out = [];
+	for (const part of text.split(',')) {
+		const piece = part.trim().replace(/^"(.*)"$/, '$1');
+		const m = piece.match(/^(.+?)\s*=\s*(\d+)$/);
+		if (!m) return { error: `--skill takes profession=rank pairs separated by commas, e.g. --skill Skinning=50,"First Aid=1" (got "${text}")` };
+		const rank = Number(m[2]);
+		if (rank < 1 || rank > 300) return { error: `--skill takes ranks from 1 to 300 (got ${m[2]} in "${piece}")` };
+		out.push({ name: m[1].trim(), rank });
+	}
 	return out;
 }
 

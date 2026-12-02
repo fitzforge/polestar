@@ -1,0 +1,21 @@
+# Fixture: a character starting with a profession, and no train goal anywhere
+# (tests/playtest-skill.test.js): `when skill` can only open because the play
+# started with the skill. Both nowhere steps are on a map the game has no
+# frame for: which one holds the play tells which rank band opened.
+guide skillstart/northshire
+title Skillstart Fixture
+faction Alliance
+race Human
+levels 1-6
+zone Elwynn Forest
+
+step Northshire Abbey
+  goto 48.2,42.0 "Northshire Abbey"
+
+step Rich veins
+  when skill Mining 75
+  goto 51,51 map 9999 "Far nowhere"
+
+step Veins
+  when skill Mining 1
+  goto 50,50 map 9999 "Nowhere"
