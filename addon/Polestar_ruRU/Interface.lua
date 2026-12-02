@@ -633,7 +633,6 @@
 --   With your %d quests, Free mode starts with %s.
 --   With your quest, Free mode starts with %s.
 --   You pick up quests
---   You're in Free mode: your own quests, planned for you.
 --   Your own quests, planned for you.
 --   Your own quests, planned for you: pick up what you like, Polestar orders them and the arrow leads.
 --   Your quests in Free mode
@@ -1602,13 +1601,17 @@ L["Replace the game's quest lines"] = "Заменять строки задан�
 L["On mobs and objects, leave out the game's own lines for the quests these tooltips name, so each quest shows once. In a group the game's lines stay: they show your party's progress."] = "На противниках и объектах убирать собственные строки игры для заданий, указанных в этих подсказках, чтобы каждое задание показывалось один раз. В группе строки игры остаются: они показывают прогресс группы."
 L["Which quest first"] = "Какое задание первым"
 L["Zone hints"] = "Подсказки по зонам"
-L["With no quest near, the zone with the most quests for your level comes first, the arrow to its givers."] = "Если рядом нет заданий, первой идет зона с наибольшим числом заданий для вашего уровня, а стрелка ведет к тем, кто их дает."
 L["XP and drop rates"] = "Опыт и шанс добычи"
 L["The XP each hand-in pays, and a collect whose items rarely drop says so."] = "Опыт, который дает каждая сдача, и пометка у задания на сбор, если предметы выпадают редко."
 L["Your own quests as a guide, in a tab of its own: the arrow takes them in the order that gets the most done for the walk, or nearest first, or the most XP a minute. Turn it on and off on its Main page, from the guide window's menu or with /polestar free."] = "Ваши задания как гайд, в отдельной вкладке: стрелка ведёт по ним в порядке, который даёт больше всего за дорогу, или ближайшее первым, или больше опыта в минуту. Включается и выключается на главной странице режима, через меню окна гайда или командой /polestar free."
-L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes."] = "Баланс: опыт за задание с учетом пути и оставшейся работы; выше для уже начатого задания, для заданий с общим местом или противниками и для сдачи по пути. Ближайшее — первым: задание, до которого быстрее всего добраться, затем соседние. Больше опыта в минуту — первым: опыт за задание с учетом пути и работы, которую оно требует."
 -- L["Guides for each quest"] = ""
 -- L["Name the Polestar guides that pick up, work or hand in a quest: on its tooltips, under its details, and as a mark after its title in the quest log, the tracker and quest givers' lists."] = ""
+-- L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes. At level 60 XP is worth nothing: Balanced weighs the rewards (gold, reputation, gear upgrades) instead, and Best rewards first takes the place of Most XP."] = ""
+-- L["Group and dungeon quests"] = ""
+-- L["Only first in a group"] = ""
+-- L["Order normally"] = ""
+-- L["Only first in a group: a dungeon, raid or group quest comes after the quests you can do alone, until someone in your party has it too. Order normally: it takes its place like any other quest. A quest you pin comes first either way."] = ""
+-- L["With no quest in your log to lead to, the zone with the most quests for your level comes first, the arrow to its givers. Never ahead of your own quests, and not at level 60."] = ""
 
 -- Quests/Party.lua
 L["%s done"] = "%s: готово"
@@ -5837,7 +5840,6 @@ L["Escort: %s"] = "Сопровождение: %s"
 L["Do it"] = "Выполнить"
 L["Nearest first"] = "Ближайшее — первым"
 L["Most XP a minute first"] = "Больше опыта в минуту — первым"
-L["You're in Free mode: your own quests, planned for you."] = "Включен свободный режим: ваши задания, спланированные для вас."
 
 -- Core/Pause.lua
 L["Press %s to resume, or open the guide window."] = "Нажмите %s, чтобы продолжить, или откройте окно гайда."
@@ -6168,11 +6170,14 @@ L["The hand-in guide could not load. Check that the Polestar_FreeMode addon is i
 L["Free mode starts after combat."] = "Свободный режим запустится после боя."
 L["Free mode can't start: its folder Polestar_FreeMode or the Codex is missing or turned off."] = "Свободный режим не может запуститься: папка Polestar_FreeMode или Codex отсутствует или отключена."
 L["Free mode"] = "Свободный режим"
-L["Free mode: follow your own quests (on, off, balanced, nearest, xp)"] = "Свободный режим: следовать своим заданиям (on, off, balanced, nearest, xp)"
 L["Your own quests, planned for you: pick up what you like, Polestar orders them and the arrow leads."] = "Ваши задания, спланированные для вас: берите что хотите, Polestar выстроит порядок, а стрелка поведет."
 L["The best trip first: XP for the walk, quests started and stops shared."] = "Сначала лучший маршрут: опыт за путь, начатые задания и общие остановки."
 L["The most XP for each minute of walking and work first."] = "Сначала больше всего опыта за минуту пути и работы."
 L["The quest you reach soonest first, its neighbours after it."] = "Сначала задание, до которого быстрее дойти, затем соседние."
+-- L["Best rewards first"] = ""
+-- L["The best trip first: rewards for the walk, quests started and stops shared."] = ""
+-- L["The best rewards (gold, reputation, gear upgrades) for each minute of walking and work first."] = ""
+-- L["Free mode: follow your own quests (on, off, balanced, nearest, xp, rewards)"] = ""
 
 -- UI/QuestLinks.lua
 L["Start quest guide"] = "Начать гайд по заданию"
@@ -6219,6 +6224,15 @@ L["Turn on Free mode"] = "Включить свободный режим"
 L["Turn off Free mode"] = "Выключить свободный режим"
 L["Takes you back to %s"] = "Вернёт вас в гайд: %s"
 L["Leaves you with no guide open: pick one under Guides."] = "Открытого гайда не останется: выберите его в разделе «Гайды»."
+-- L["Needs a group"] = ""
+-- L["A gear upgrade among its rewards"] = ""
+-- L["+%s rep"] = ""
+-- L["+%s reputation with %s"] = ""
+-- L["What its rewards sell for"] = ""
+-- L["Reward not known yet"] = ""
+-- L["No gold, reputation or gear upgrade"] = ""
+-- L["best rewards for the trip"] = ""
+-- L["Order: best rewards first"] = ""
 
 -- Page.lua
 L["Hand in finished quests"] = "Сдать выполненные задания"
@@ -6932,3 +6946,7 @@ L["%s spawns on your map"] = "Места появления: %s — на кар�
 -- L["The quest item, Hearthstone, target and rare buttons, the travel button under the arrow, the floating button and the minimap button."] = "Кнопки предмета задания, камня возвращения, цели и редкой цели, кнопка пути под стрелкой, плавающая кнопка и кнопка у миникарты."
 -- L["Paused for two hours without a dungeon: Polestar resumed."] = "Два часа на паузе без подземелья: Polestar снова работает."
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "Камень возвращения среди кнопок действий, рядом с кнопками предмета задания и цели, когда гайд велит им воспользоваться; а когда следующий отрезок маршрута — классовый телепорт или камень возвращения, именно он (кнопка пути под стрелкой тогда уступает место). Можно назначить клавишу. У кнопки пути под стрелкой свой переключатель: если выключить этот, тот останется включён."
+-- L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes."] = "Баланс: опыт за задание с учетом пути и оставшейся работы; выше для уже начатого задания, для заданий с общим местом или противниками и для сдачи по пути. Ближайшее — первым: задание, до которого быстрее всего добраться, затем соседние. Больше опыта в минуту — первым: опыт за задание с учетом пути и работы, которую оно требует."
+-- L["Free mode: follow your own quests (on, off, balanced, nearest, xp)"] = "Свободный режим: следовать своим заданиям (on, off, balanced, nearest, xp)"
+-- L["With no quest near, the zone with the most quests for your level comes first, the arrow to its givers."] = "Если рядом нет заданий, первой идет зона с наибольшим числом заданий для вашего уровня, а стрелка ведет к тем, кто их дает."
+-- L["You're in Free mode: your own quests, planned for you."] = "Включен свободный режим: ваши задания, спланированные для вас."

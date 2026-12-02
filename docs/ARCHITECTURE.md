@@ -140,6 +140,7 @@ Messages:
 | `NAME_LEARNED` | kind ("npc" \| "object"), id | Names, when a name learned in play is new or changed (the Codex, Dungeons and ItemDB caches drop their copy) |
 | `STEP_SKIPPED` | fromStep, toStep or nil, `{ { quest, title, reason, text }, ... }` | Engine, active tab, just before `STEP_CHANGED` (or `STEP_UPDATED`): the live step, or the step the player looks at as it follows forward, moved past a step whose open quest goals became unavailable (reasons as in "Unavailable quests"); while the player looks at another step the notice waits and fires once they are back on the live step, toStep being it |
 | `PLAYER_SKIPPED_STEP` | guideId, stepIndex | Engine, after `Skip()` (the window, the menu, `/polestar skip`): the guide window offers the undo |
+| `PLAYER_CHOSE_STEP` | guideId, stepIndex | Engine, after `Goto(i)` (a click on a step in the list) leaves the view on another step than the live one: Free mode pins that step's quest |
 | `PLAYER_SKIPPED_QUEST` | questID, title or nil, ownUndo or nil | Engine, after `SkipQuest(questID)` (a quest's line, right-clicked): the guide window offers the undo; not with `ownUndo` (`SkipQuest(questID, true, true)`: the hand-in trip's "Left out: …" carries it) |
 | `PLAYER_UNSKIPPED_QUEST` | questID | Engine, after `SkipQuest(questID, false)` (a quest's line, the banner's Undo, the step list's Unskip it): the open step list redraws |
 | `WAYPOINT_CHANGED` | waypoint or nil | Engine (and Nav when an override is set/cleared) |
@@ -9104,7 +9105,7 @@ Polestar.Free.State() -> CharState().free ; Polestar.Free.IsBackTarget(guideId) 
 Polestar.Free.Pin(questID, on) ; Polestar.Free.Pinned() -> questID | nil
 Polestar.Free.LeaveOut(questID, on) ; Polestar.Free.LeftOut() -> { questID, ... }
 Polestar.Free.SetPick("balanced" | "near" | "xp") -- setting free.pick
-Polestar.Free.Pick() -> rule ; Polestar.Free.NextPick(rule?) -> rule ; Polestar.Free.PickLabel(rule) -> text ; Polestar.Free.PickRule(rule) -> text
+Polestar.Free.Pick() -> rule ; Polestar.Free.NextPick(rule?) -> rule ; Polestar.Free.PickLabel(rule) -> text ; Polestar.Free.PickRule(rule) -> text  -- at the level cap (Free.Maxed() -> bool) the "xp" order is Best rewards first
 Polestar.Free.Why() -> text | nil              -- "Why <quest> first: <reasons>", the last plan's
 Polestar.Free.Reasons(rows, i) -> text | nil   -- why rows[i] comes where it does ("ready to hand in · most XP for the trip")
 Polestar.Free.Route() -> rows, info            -- the quests in Free mode's order: the last plan's while on, else the plan Start would make
@@ -9115,7 +9116,7 @@ Polestar.Free.Steps(from?) -> steps, info       -- a plan as it stands (info.row
 Polestar.Free.Plan(force?)                      -- plan again when what it reads moved
 Polestar.Free.MenuItems() ; Polestar.Free.RowItems(questID) -- the guide window's menu rows; a quest line's right-click rows
 Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .Effort(lines, ready, level) -- Order.lua, pure
-/polestar free [on | off | back | balanced | nearest | xp]
+/polestar free [on | off | back | balanced | nearest | xp | rewards]
 ```
 
 - **Steps.** One per held quest (the log as listed, plus quests under a folded
@@ -9135,7 +9136,18 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   straight line; its travel is the walking planner's (`Nav.EstimateTravel`,
   budgeted; else the straight line). Tiers first: at the player's level on
   this continent; then a quest 3+ levels above or with an elite target; then
-  another continent or nowhere placed. The work left: 15 s, then each count
+  another continent or nowhere placed; then a dungeon's, a raid's or a
+  group's quest still to do that may not come first now. Such a quest (the
+  Codex's `kind` "dungeon", "raid" or "group-elite"; else one of a dungeon's
+  own quests by the Dungeons mark, as Mother's Milk is Blackrock Spire's; else
+  an objective on an elite, a boss or an instance's creature) says so before
+  its step's note and on the page's why line ("Dungeon: Blackrock Spire",
+  "Raid: …", "Needs a group"). With `free.group` "party" (Only first in a
+  group, the default) it takes its place like any other only while a party
+  member running Polestar has it too (party sync's members; one without
+  Polestar is not known to have it, so a group forming or ending moves
+  nothing else); with "normal" (Order normally) always; pinned, first. Its
+  hand-in is anyone's. The work left: 15 s, then each count
   left of an open line at the seconds players' recordings show one takes at
   the player's level (a kill 23 s at levels 1-9 up to 48 s at 50-60, an item
   36 s up to 67 s), 12 s anything else; 6 s a hand-in.
@@ -9151,10 +9163,30 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   **Nearest first**: the travel less 10 s for each other quest's place within
   150 yd (at most 3) and 6 s for a hand-in; after the first, each next quest
   is the nearest to the last one's place, tier by tier. **Most XP a minute**:
-  XP times 60 over the travel and the work left. The last plan's first quest
+  XP times 60 over the travel and the work left. **At the level cap**
+  (`Free.Maxed`: the player at `Levels.MAX_LEVEL`) XP is worth nothing, so a
+  quest's gain (Order.lua's `gain`, its XP below the cap) is what its rewards
+  are worth there, in copper (`Order.REWARDS`): 50 silver for any quest done,
+  its money (the Codex's `money`), 20 copper a point of reputation (the
+  Codex's `rep`) with a faction not Exalted yet (`GetFactionInfoByID`), 5 gold
+  for a gear upgrade among its rewards (`Gear.IsUpgrade`), else what the best
+  choice and the fixed rewards sell for; money or reputation the data does
+  not know counts the median of the held quests that know it. Balanced then
+  weighs that with the time (with nothing known between them, the shortest
+  trip first), the third order reads "Best rewards first" (the setting's
+  value stays `xp`; `/polestar free rewards` picks it) with its why "best
+  rewards for the trip", no "About N XP a minute" note, a hand-in shows the
+  quest's money in place of its XP, and the page's XP column (the same width)
+  the reward that weighs most (`Free.Reward(row) -> text, tooltip line`): its
+  money ("1g 20s"), "+250 rep" (the faction in the row's tooltip), the
+  upgrade arrow and "upgrade", what its items sell for, or "—" ("Reward not
+  known yet", or nothing given). The last plan's first quest
   stays first while it scores within 1.2 times the best and 6 s (nearest;
   balanced and most XP: a rate within a fifth), so a few yards never flip the
-  arrow. A pinned quest (`CharState().free.pin`) comes first; quests left out
+  arrow. A pinned quest (`CharState().free.pin`) comes first, with no zone hint
+  before it however far it is; a quest's step the player picks in the list
+  (`Engine.Goto`, `PLAYER_CHOSE_STEP`) is pinned, so it stays first through
+  every plan until it is handed in, abandoned or unpinned. Quests left out
   (`CharState().free.out`) are not listed. Both go when the quest leaves the
   log. The straight lines a plan measures read each place's world position
   once a plan.
@@ -9175,8 +9207,9 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   names the guide it goes back to beside it ("Takes you back to <guide>", or
   "Leaves you with no guide open: pick one under Guides."), never on the
   button.
-- **Zone hints** (`free.hints`). With no quest placed, or the first more than
-  300 s away, the first step is "Quests for your level": a `goto` to the hub of
+- **Zone hints** (`free.hints`). While no quest in the log has a place to lead
+  to (an empty log, or none placed), and below the level cap, the first step
+  is "Quests for your level": a `goto` to the hub of
   the zone with the most quests for the trip (its count over 1 + the straight
   walk's minutes / 5, zones on the player's continent first) the character can
   take now (side, race, class,
@@ -9195,21 +9228,28 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   generated guides reopen: placed from the quest log, the first open quest
   live. While no Free mode tab is open the quest log's
   events cost one flag test (`TABS_CHANGED` keeps it).
+- **Skips.** A quest whose step the player skips (`Engine.Skip`) stays skipped
+  through every plan, a zone change and a /reload, and comes last in the list,
+  so the arrow never goes back to it: the character keeps the skipped quests
+  (`CharState().free.skip`, read off the Engine's skips of the guide in the tab
+  at each plan, at the skip and at logout), and each build says which of its
+  steps are skipped (the guide's `skipped`; with `reorders` the Engine takes
+  that in place of matching the steps by number, and matches its other saved
+  state by each step's key wherever it moved, `Own.matchKeys`). A click on the
+  step (which pins it), the skip's Undo or a pin brings it back.
 - **The window.** The guide menu's "Turn on Free mode" row starts it; while it
   is on the menu holds "Free mode page" (the page's Your quests), "Turn off
   Free mode" (its tooltip the guide it goes back to), the three orders
   ("Order: balanced", "Order: nearest first", "Order: most XP a minute first",
   the one in use checked) and "Bring back left-out quests (N)"; with no guide
   open, the empty card's "Or follow your own quests: Free mode".
-  When Free mode starts (`FREE_MODE` true) the banner says once "You're in Free
-  mode: your own quests, planned for you." with its × and no links; closed, it
-  is gone until the next start (a saved tab coming back after /reload is no
-  start). Free mode's tab and, in Atlas, the window's header glyph are the
+  Starting Free mode shows no banner: its tab and the step's "Why first:" line
+  say it. Free mode's tab and, in Atlas, the window's header glyph are the
   running figure (`icon-freemode`, `UI.GuideGlyph`); the hand-in route's tab
   wears the "?" (`icon-turnin`). A quest line's right-click has Pin to the top
   / Unpin and Leave out of Free mode in place of Skip this quest. Settings:
   Questing > Quests > Free mode (Open, which shows the section's Main page;
-  `free.pick`, `free.hints`, `free.details`). Free mode is turned on and off on
+  `free.pick`, `free.hints`, `free.details`, `free.group`). Free mode is turned on and off on
   the Main page, from the guide window's menu and with `/polestar free`.
 - **The section** (`Polestar_FreeMode/Page.lua`, door `UI/FreeMode.lua`, a hub
   section under Guides with the glyph `icon-freemode`; `Free.Page.Build(parent,
@@ -9251,8 +9291,10 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   the tooltip has them all), its progress (the objective counts summed, "3/8"
   and a slim bar; "Ready"; the count column is as wide as the widest of "Ready"
   and "888/888" in the look's number font, measured on every draw, so it is
-  never cut), its walk ("4 min"), its XP and zone, then a quiet flag
-  (`Free.Pin`) and tick (leaving it out, `Free.LeaveOut`); a click on the row
+  never cut), its walk ("4 min"), its XP and zone, then a pushpin (`Free.Pin`:
+  `pin-open`, its outline in the icon colour, until the quest is pinned, then
+  `pin`, filled in the accent; "Pin to the top" / "Unpin", as on the quest
+  line's right-click menu) and tick (leaving it out, `Free.LeaveOut`); a click on the row
   pins it. Finished quests one after another for the same NPC stand under
   "Hand in to <NPC> · <zone>". Then "Left out (N)", folded, a row each with
   Bring back, and at its right the quick actions Leave out a zone (a menu of
