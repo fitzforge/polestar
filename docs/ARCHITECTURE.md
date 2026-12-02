@@ -87,7 +87,8 @@ Only these globals may be assigned anywhere under `addon/` (enforced by
 `rust/crates/forge-addontest/tests/addontest/syntax.rs` via `luac -l`):
 
 `Polestar`, `PolestarDB`, `PolestarCharDB`, `PolestarRecorderDB`,
-`SLASH_POLESTAR<n>`, `SLASH_POLESTARREC<n>`, `SLASH_POLESTARWAY<n>` (`/way`,
+`PolestarDiagnosticsDB` (Polestar_Diagnostics, the maintainers' addon),
+`SLASH_POLESTAR<n>`, `SLASH_POLESTARREC<n>`, `SLASH_POLESTARDIAG<n>`, `SLASH_POLESTARWAY<n>` (`/way`,
 claimed only while no addon has it), `BINDING_NAME_POLESTAR_*`, in
 `Polestar_Nav` only `Polestar_NavEngine`
 (the engine's handoff), `PolestarPathData` (the walking maps) and, in
