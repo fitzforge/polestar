@@ -211,16 +211,16 @@ local function carriedWhy(c)
 end
 
 -- One row's second line in the end's "Carried on" section: where the guide that hands it in is, by its zone
--- and levels ("Handed in in Stranglethorn Vale (39–41)": a title of three zones is cut short in the row), and
+-- and levels ("Finished in Stranglethorn Vale (39–41)": a title of three zones is cut short in the row), and
 -- the tooltip's line with that guide's whole name. -> line, tooltip lines
 local function laterWhy(c)
 	local later = c.guideId and ns.Guides.Get(c.guideId)
 	if not later then return L["A later guide hands it in"] end
-	local full = L["Handed in in %s"]:format(UI.GuideLabel(later))
+	local full = L["Finished in %s"]:format(UI.GuideLabel(later))
 	local zone = later.zone and ns.Compat.MapName(later.zone) or later.zoneName
 	local lv = UI.GuideLevels(later)
 	if not (zone and lv) then return full end
-	return L["Handed in in %s"]:format(zone .. " (" .. lv .. ")"), { full }
+	return L["Finished in %s"]:format(zone .. " (" .. lv .. ")"), { full }
 end
 
 -- A section's head in the end's list: its name, and what to do with its quests under it.

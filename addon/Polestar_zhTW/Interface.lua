@@ -4589,7 +4589,6 @@ L["The route hands in every finished quest in your log."] = "路線會繳交日�
 L["Finished, and the route ahead never hands these in: here is who takes each. Guide me leads you to them, nearest first. A grey one gives almost no XP any more: abandon it if you won't pass by."] = "已完成，但後續路線不會繳交：這裡列出每個任務要交給誰。「指引我」會帶你前往，從最近的開始。灰色任務幾乎不再給予經驗值：如果不會路過，就放棄它。"
 L["Finished quests you're still carrying (%d)"] = "仍未繳交的已完成任務（%d）"
 L["Hand in your finished quests"] = "繳交已完成的任務"
-L["Handed in in %s"] = "在 %s 中繳交"
 L["A later guide hands it in"] = "由後續指南繳交"
 L["A later guide of your route hands these in: keep them."] = "路線中的後續指南會繳交這些任務：請保留。"
 L["Every quest in your log is part of your route."] = "任務日誌中的所有任務都在你的路線中。"
@@ -4601,6 +4600,7 @@ L["Every finished quest in your log, including those on your route. Guide me est
 -- L["Click to open its dungeon page."] = ""
 L["Quests in your log"] = "任務日誌中的任務"
 L["Carried on"] = "留待之後"
+L["Finished in %s"] = "在%s完成"
 
 -- UI/ClassCard.lua
 L["NEW ABILITY"] = "新技能"
@@ -6929,3 +6929,4 @@ L["%s spawns on your map"] = "%s重生點顯示在地圖上"
 -- L["The quest item, Hearthstone, target and rare buttons, the travel button under the arrow, the floating button and the minimap button."] = "任務物品、爐石、目標和稀有按鈕，箭頭下方的旅行按鈕，浮動按鈕和小地圖按鈕。"
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "指南要你使用爐石時，以及路線的下一段是職業傳送或爐石時，在動作按鈕中、任務物品按鈕和目標按鈕旁顯示該施放（此時箭頭下方的旅行按鈕會讓開）。可綁定。箭頭下方的旅行按鈕有自己的開關：關閉這個不會關閉那個。"
 -- L["No quest in your log waits for a later guide."] = "任務日誌中沒有等待後續指南的任務。"
+-- L["Handed in in %s"] = "在 %s 中繳交"

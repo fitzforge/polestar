@@ -4573,7 +4573,6 @@ L["The route hands in every finished quest in your log."] = "Маршрут сд
 L["Finished, and the route ahead never hands these in: here is who takes each. Guide me leads you to them, nearest first. A grey one gives almost no XP any more: abandon it if you won't pass by."] = "Выполнены, но маршрут впереди их не сдаёт: здесь указано, кому сдать каждое. «Вести меня» проведёт к ним, начиная с ближайшего. Серое задание почти не даёт опыта: отмените его, если не будете проходить мимо."
 L["Finished quests you're still carrying (%d)"] = "Выполненные задания, которые вы ещё не сдали (%d)"
 L["Hand in your finished quests"] = "Сдайте выполненные задания"
-L["Handed in in %s"] = "Сдается в гайде %s"
 L["A later guide hands it in"] = "Его сдаст один из следующих гайдов"
 L["A later guide of your route hands these in: keep them."] = "Их сдаст один из следующих гайдов вашего маршрута: не отказывайтесь от них."
 L["Every quest in your log is part of your route."] = "Все задания в журнале входят в ваш маршрут."
@@ -4585,6 +4584,7 @@ L["Every finished quest in your log, including those on your route. Guide me est
 -- L["Click to open its dungeon page."] = ""
 L["Quests in your log"] = "Задания в журнале"
 L["Carried on"] = "Переходят дальше"
+L["Finished in %s"] = "Завершается: %s"
 
 -- UI/ClassCard.lua
 L["NEW ABILITY"] = "НОВАЯ СПОСОБНОСТЬ"
@@ -6919,3 +6919,4 @@ L["%s spawns on your map"] = "Места появления: %s — на кар�
 -- L["The quest item, Hearthstone, target and rare buttons, the travel button under the arrow, the floating button and the minimap button."] = "Кнопки предмета задания, камня возвращения, цели и редкой цели, кнопка пути под стрелкой, плавающая кнопка и кнопка у миникарты."
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "Камень возвращения среди кнопок действий, рядом с кнопками предмета задания и цели, когда гайд велит им воспользоваться; а когда следующий отрезок маршрута — классовый телепорт или камень возвращения, именно он (кнопка пути под стрелкой тогда уступает место). Можно назначить клавишу. У кнопки пути под стрелкой свой переключатель: если выключить этот, тот останется включён."
 -- L["No quest in your log waits for a later guide."] = "В журнале нет заданий, которые ждут следующих гайдов."
+-- L["Handed in in %s"] = "Сдается в гайде %s"

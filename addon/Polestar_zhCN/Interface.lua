@@ -4448,7 +4448,6 @@ L["The route hands in every finished quest in your log."] = "路线会交还日�
 L["Finished, and the route ahead never hands these in: here is who takes each. Guide me leads you to them, nearest first. A grey one gives almost no XP any more: abandon it if you won't pass by."] = "已完成，但后续路线不会交还：这里列出每个任务交给谁。“指引我”会带你去，从最近的开始。灰色任务几乎不再给予经验：如果不会路过，就放弃它。"
 L["Finished quests you're still carrying (%d)"] = "仍未交还的已完成任务（%d）"
 L["Hand in your finished quests"] = "交还已完成的任务"
-L["Handed in in %s"] = "在%s中交还"
 L["A later guide hands it in"] = "由后续指南交还"
 L["A later guide of your route hands these in: keep them."] = "路线中的后续指南会交还这些任务：请保留。"
 L["Every quest in your log is part of your route."] = "任务日志中的所有任务都在你的路线中。"
@@ -4459,6 +4458,7 @@ L["Guide me opens a travel order for all finished quests in your log, including 
 L["Every finished quest in your log, including those on your route. Guide me estimates a travel order; quests with unknown locations stay listed for manual hand-in. A grey one gives almost no XP any more."] = "任务日志中每个已完成的任务，包括你路线上的任务。“指引我”会估算路线顺序；位置未知的任务仍留在列表中供手动交还。灰色任务几乎不再给经验。"
 L["Quests in your log"] = "任务日志中的任务"
 L["Carried on"] = "留待之后"
+L["Finished in %s"] = "在%s完成"
 
 -- UI/ClassCard.lua
 L["NEW ABILITY"] = "新技能"
@@ -6795,3 +6795,4 @@ L["%s spawns on your map"] = "%s刷新点显示在地图上"
 -- L["The quest item, Hearthstone, target and rare buttons, the travel button under the arrow, the floating button and the minimap button."] = "任务物品、炉石、目标和稀有怪按钮，箭头下方的旅行按钮，浮动按钮和小地图按钮。"
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "指南要求使用炉石时，以及路线的下一段是职业传送或炉石时，在动作按钮中、任务物品按钮和目标按钮旁显示该施放（此时箭头下方的旅行按钮会让开）。可绑定按键。箭头下方的旅行按钮有自己的开关：关闭这个不会关闭那个。"
 -- L["No quest in your log waits for a later guide."] = "任务日志中没有等待后续指南的任务。"
+-- L["Handed in in %s"] = "在%s中交还"

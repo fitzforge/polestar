@@ -3629,7 +3629,7 @@ and both of its values start on `"ask"`.
   and the guide window's end card says how many ("10 quests in your log
   carry on to later guides", a link opening the Quest room's
   `UI.ShowQuestRoom("end", id)`: "Quests in your log", the section "Carried
-  on", each with "Handed in in <guide> (<levels>)" and no Abandon, then "Not
+  on", each with "Finished in <zone> (<levels>)" and no Abandon, then "Not
   part of your route" below; a section with no quests is left out).
 - **Quests not part of the route:** `RoutePlan.OffRoute(id)` -> `{ { quest,
   title, ready } }` | nil, the quests in the log that no guide of the route

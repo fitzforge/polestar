@@ -4601,7 +4601,6 @@ L["The route hands in every finished quest in your log."] = "L'itinéraire rend 
 L["Finished, and the route ahead never hands these in: here is who takes each. Guide me leads you to them, nearest first. A grey one gives almost no XP any more: abandon it if you won't pass by."] = "Terminées, et l'itinéraire à venir ne les rend jamais : voici à qui rendre chacune. « Me guider » vous y mène, la plus proche d'abord. Une quête grise ne donne presque plus d'XP : abandonnez-la si vous ne passez pas par là."
 L["Finished quests you're still carrying (%d)"] = "Quêtes terminées que vous gardez encore (%d)"
 L["Hand in your finished quests"] = "Rendre vos quêtes terminées"
-L["Handed in in %s"] = "Rendue dans %s"
 L["A later guide hands it in"] = "Un guide ultérieur la rend"
 L["A later guide of your route hands these in: keep them."] = "Un guide ultérieur de votre itinéraire les rend : gardez-les."
 L["Every quest in your log is part of your route."] = "Chaque quête de votre journal fait partie de votre itinéraire."
@@ -4613,6 +4612,7 @@ L["Every finished quest in your log, including those on your route. Guide me est
 -- L["Click to open its dungeon page."] = ""
 L["Quests in your log"] = "Quêtes de votre journal"
 L["Carried on"] = "Reportées"
+L["Finished in %s"] = "Se termine dans %s"
 
 -- UI/ClassCard.lua
 L["NEW ABILITY"] = "NOUVELLE TECHNIQUE"
@@ -6988,3 +6988,4 @@ L["%s spawns on your map"] = "Points d'apparition de %s sur votre carte"
 -- L["The quest item, Hearthstone, target and rare buttons, the travel button under the arrow, the floating button and the minimap button."] = "Les boutons d'objet de quête, de pierre de foyer, de ciblage et de rare, le bouton de voyage sous la flèche, le bouton flottant et le bouton de la minicarte."
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "Votre pierre de foyer parmi les boutons d'action, à côté des boutons d'objet de quête et de ciblage, quand le guide demande de l'utiliser ; et, quand la prochaine étape de l'itinéraire est une téléportation de classe ou la pierre de foyer, ce sort (le bouton de voyage sous la flèche s'efface alors). Raccourci possible. Le bouton de voyage sous la flèche a son propre interrupteur : désactiver celui-ci laisse l'autre actif."
 -- L["No quest in your log waits for a later guide."] = "Aucune quête de votre journal n'attend un guide ultérieur."
+-- L["Handed in in %s"] = "Rendue dans %s"

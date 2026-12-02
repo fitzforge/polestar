@@ -4589,7 +4589,6 @@ L["The route hands in every finished quest in your log."] = "La ruta entrega tod
 L["Finished, and the route ahead never hands these in: here is who takes each. Guide me leads you to them, nearest first. A grey one gives almost no XP any more: abandon it if you won't pass by."] = "Terminadas, y la ruta por delante nunca las entrega: aquí tienes a quién entregar cada una. Guíame te lleva hasta ellos, del más cercano al más lejano. Una gris ya casi no da XP: abandónala si no vas a pasar por allí."
 L["Finished quests you're still carrying (%d)"] = "Misiones completadas que aún llevas (%d)"
 L["Hand in your finished quests"] = "Entrega tus misiones completadas"
-L["Handed in in %s"] = "Se entrega en %s"
 L["A later guide hands it in"] = "Una guía posterior la entrega"
 L["A later guide of your route hands these in: keep them."] = "Una guía posterior de tu ruta las entrega: consérvalas."
 L["Every quest in your log is part of your route."] = "Todas las misiones de tu registro forman parte de tu ruta."
@@ -4601,6 +4600,7 @@ L["Every finished quest in your log, including those on your route. Guide me est
 -- L["Click to open its dungeon page."] = ""
 L["Quests in your log"] = "Misiones de tu registro"
 L["Carried on"] = "Siguen adelante"
+L["Finished in %s"] = "Se termina en %s"
 
 -- UI/ClassCard.lua
 L["NEW ABILITY"] = "NUEVA HABILIDAD"
@@ -6924,3 +6924,4 @@ L["%s spawns on your map"] = "Puntos de aparición de %s en tu mapa"
 -- L["The quest item, Hearthstone, target and rare buttons, the travel button under the arrow, the floating button and the minimap button."] = "Los botones de objeto de misión, piedra de hogar, objetivo y raros, el botón de viaje bajo la flecha, el botón flotante y el botón del minimapa."
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "Tu piedra de hogar entre los botones de acción, junto a los botones de objeto de misión y de objetivo, cuando la guía dice que la uses; y, cuando el siguiente tramo de la ruta es un teletransporte de clase o la piedra de hogar, ese lanzamiento (el botón de viaje bajo la flecha se aparta entonces). Se le puede asignar una tecla. El botón de viaje bajo la flecha tiene su propio interruptor: apagar este deja aquel encendido."
 -- L["No quest in your log waits for a later guide."] = "Ninguna misión de tu registro espera a una guía posterior."
+-- L["Handed in in %s"] = "Se entrega en %s"

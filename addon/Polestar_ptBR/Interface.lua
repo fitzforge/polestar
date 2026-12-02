@@ -4508,7 +4508,6 @@ L["The route hands in every finished quest in your log."] = "A rota entrega toda
 L["Finished, and the route ahead never hands these in: here is who takes each. Guide me leads you to them, nearest first. A grey one gives almost no XP any more: abandon it if you won't pass by."] = "Concluídas, e a rota à frente nunca as entrega: aqui está a quem entregar cada uma. Guie-me leva você até eles, do mais próximo ao mais distante. Uma cinza quase não dá mais EXP: abandone-a se não for passar por lá."
 L["Finished quests you're still carrying (%d)"] = "Missões concluídas que você ainda carrega (%d)"
 L["Hand in your finished quests"] = "Entregue suas missões concluídas"
-L["Handed in in %s"] = "Entregue em %s"
 L["A later guide hands it in"] = "Um guia posterior a entrega"
 L["A later guide of your route hands these in: keep them."] = "Um guia posterior da sua rota as entrega: mantenha-as."
 L["Every quest in your log is part of your route."] = "Todas as missões do seu registro fazem parte da sua rota."
@@ -4520,6 +4519,7 @@ L["Every finished quest in your log, including those on your route. Guide me est
 -- L["Click to open its dungeon page."] = ""
 L["Quests in your log"] = "Missões no seu registro"
 L["Carried on"] = "Levadas adiante"
+L["Finished in %s"] = "Concluída em %s"
 
 -- UI/ClassCard.lua
 L["NEW ABILITY"] = "NOVA HABILIDADE"
@@ -6861,3 +6861,4 @@ L["%s spawns on your map"] = "Pontos de surgimento de %s no seu mapa"
 -- L["The quest item, Hearthstone, target and rare buttons, the travel button under the arrow, the floating button and the minimap button."] = "Os botões de item de missão, Pedra de Regresso, alvo e raro, o botão de viagem sob a seta, o botão flutuante e o botão do minimapa."
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "Sua Pedra de Regresso nos botões de ação, ao lado dos botões de item de missão e de alvo, quando o guia mandar usá-la; e, quando o próximo trecho da rota for um teleporte de classe ou a Pedra de Regresso, esse lançamento (o botão de viagem sob a seta então sai de cena). Aceita atalho. O botão de viagem sob a seta tem seu próprio interruptor: desligar este deixa aquele ligado."
 -- L["No quest in your log waits for a later guide."] = "Nenhuma missão do seu registro espera um guia posterior."
+-- L["Handed in in %s"] = "Entregue em %s"

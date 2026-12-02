@@ -4322,7 +4322,6 @@ L["The route hands in every finished quest in your log."] = "Die Route gibt jede
 L["Finished, and the route ahead never hands these in: here is who takes each. Guide me leads you to them, nearest first. A grey one gives almost no XP any more: abandon it if you won't pass by."] = "Erledigt, und die Route voraus gibt diese nie ab: Hier steht, bei wem du jede abgibst. „Führe mich“ bringt dich hin, die nächste zuerst. Eine graue gibt kaum noch EP: Brich sie ab, wenn du nicht vorbeikommst."
 L["Finished quests you're still carrying (%d)"] = "Erledigte Quests, die du noch dabeihast (%d)"
 L["Hand in your finished quests"] = "Erledigte Quests abgeben"
-L["Handed in in %s"] = "Abgabe in %s"
 L["A later guide hands it in"] = "Ein späterer Guide gibt sie ab"
 L["A later guide of your route hands these in: keep them."] = "Ein späterer Guide deiner Route gibt sie ab: Behalte sie."
 L["Every quest in your log is part of your route."] = "Jede Quest in deinem Questlog gehört zu deiner Route."
@@ -4334,6 +4333,7 @@ L["Every finished quest in your log, including those on your route. Guide me est
 -- L["Click to open its dungeon page."] = ""
 L["Quests in your log"] = "Quests in deinem Questlog"
 L["Carried on"] = "Mitgenommen"
+L["Finished in %s"] = "Abgeschlossen in %s"
 
 -- UI/ClassCard.lua
 L["NEW ABILITY"] = "NEUE FÄHIGKEIT"
@@ -6749,3 +6749,4 @@ L["%s spawns on your map"] = "%s-Fundorte auf deiner Karte"
 -- L["The quest item, Hearthstone, target and rare buttons, the travel button under the arrow, the floating button and the minimap button."] = "Die Buttons für Questgegenstand, Ruhestein, Ziel und Rares, der Reise-Button unter dem Pfeil, der schwebende Button und der Minikarten-Button."
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "Dein Ruhestein bei den Aktions-Buttons, neben dem Questgegenstand- und dem Ziel-Button, solange der Guide dich zum Ruhestein schickt; und solange die nächste Etappe der Route ein Klassenteleport oder der Ruhestein ist, genau dieser (der Reise-Button unter dem Pfeil tritt dann zurück). Belegbar. Der Reise-Button unter dem Pfeil hat einen eigenen Schalter: Schaltest du diesen hier aus, bleibt jener an."
 -- L["No quest in your log waits for a later guide."] = "Keine Quest in deinem Questlog wartet auf einen späteren Guide."
+-- L["Handed in in %s"] = "Abgabe in %s"

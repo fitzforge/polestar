@@ -181,8 +181,8 @@ fn the_end_card_counts_both_kinds_and_each_line_opens_its_list() {
 		json!({ "title": "Quests in your log", "heads": ["Carried on", "Not part of your route"], "switch": false, "guideMe": false, "rows": [
 			["A Grim Task", "Finished: no guide of your route hands it in", true],
 			["Deadmines Errand", "Not in any guide of your route", true],
-			["Kept Errand", "Handed in in C (11–15)", false],
-			["Next Guide's", "Handed in in B (8–11)", false],
+			["Kept Errand", "Finished in C (11–15)", false],
+			["Next Guide's", "Finished in B (8–11)", false],
 			["Tharil'zun", "Not in any guide of your route", true],
 			["Wolves Across the Border", "Not in any guide of your route", true],
 		] }),
@@ -334,7 +334,7 @@ emit(r)"#
 	let rows = room["rows"].as_array().unwrap();
 	let row = |title: &str| rows.iter().find(|r| r[0] == title).cloned().unwrap_or(Value::Null);
 	// The later guide by its zone and levels: its title of three zones would be cut short in the row.
-	let later = "Handed in in Stranglethorn Vale (39–41)";
+	let later = "Finished in Stranglethorn Vale (39–41)";
 	assert_eq!(row("Raptor Mastery"), json!(["Raptor Mastery", later, false]), "kept: no Abandon; {out}");
 	assert_eq!(row("Troll Witchery"), json!(["Troll Witchery", later, false]), "{out}");
 	let n: usize = line.split_whitespace().next().and_then(|w| w.parse().ok()).unwrap_or(0);

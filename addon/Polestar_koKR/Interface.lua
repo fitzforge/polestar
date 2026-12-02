@@ -4589,7 +4589,6 @@ L["The route hands in every finished quest in your log."] = "경로에서 퀘스
 L["Finished, and the route ahead never hands these in: here is who takes each. Guide me leads you to them, nearest first. A grey one gives almost no XP any more: abandon it if you won't pass by."] = "완료했지만 앞으로의 경로에서 제출하지 않는 퀘스트입니다. 각각 누구에게 제출하는지 보여 줍니다. '가이드 시작'을 누르면 가까운 곳부터 안내합니다. 회색 퀘스트는 경험치를 거의 주지 않으니, 지나갈 일이 없다면 포기하십시오."
 L["Finished quests you're still carrying (%d)"] = "아직 들고 있는 완료된 퀘스트 (%d)"
 L["Hand in your finished quests"] = "완료한 퀘스트 제출"
-L["Handed in in %s"] = "%s에서 제출"
 L["A later guide hands it in"] = "이후 가이드에서 제출합니다"
 L["A later guide of your route hands these in: keep them."] = "경로의 이후 가이드에서 제출합니다: 보관하십시오."
 L["Every quest in your log is part of your route."] = "목록의 모든 퀘스트가 경로에 포함됩니다."
@@ -4601,6 +4600,7 @@ L["Every finished quest in your log, including those on your route. Guide me est
 -- L["Click to open its dungeon page."] = ""
 L["Quests in your log"] = "퀘스트 목록의 퀘스트"
 L["Carried on"] = "이어지는 퀘스트"
+L["Finished in %s"] = "%s에서 완료"
 
 -- UI/ClassCard.lua
 L["NEW ABILITY"] = "새 능력"
@@ -6929,3 +6929,4 @@ L["%s spawns on your map"] = "%s 생성 위치가 지도에 표시됨"
 -- L["The quest item, Hearthstone, target and rare buttons, the travel button under the arrow, the floating button and the minimap button."] = "퀘스트 아이템, 귀환석, 대상, 희귀 버튼, 화살표 아래 이동 버튼, 떠 있는 버튼과 미니맵 버튼."
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "가이드가 귀환석 사용을 지시하는 동안, 그리고 경로의 다음 구간이 직업 순간이동이나 귀환석인 동안 그 시전을, 퀘스트 아이템 버튼과 대상 버튼 옆 행동 버튼 묶음에 표시합니다(그때 화살표 아래 이동 버튼은 물러납니다). 단축키 지정 가능. 화살표 아래 이동 버튼은 따로 켜고 끕니다: 이것을 꺼도 그쪽은 켜진 채로 남습니다."
 -- L["No quest in your log waits for a later guide."] = "이후 가이드를 기다리는 퀘스트가 목록에 없습니다."
+-- L["Handed in in %s"] = "%s에서 제출"
