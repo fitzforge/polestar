@@ -9136,7 +9136,18 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   straight line; its travel is the walking planner's (`Nav.EstimateTravel`,
   budgeted; else the straight line). Tiers first: at the player's level on
   this continent; then a quest 3+ levels above or with an elite target; then
-  another continent or nowhere placed. The work left: 15 s, then each count
+  another continent or nowhere placed; then a dungeon's, a raid's or a
+  group's quest still to do that may not come first now. Such a quest (the
+  Codex's `kind` "dungeon", "raid" or "group-elite"; else one of a dungeon's
+  own quests by the Dungeons mark, as Mother's Milk is Blackrock Spire's; else
+  an objective on an elite, a boss or an instance's creature) says so before
+  its step's note and on the page's why line ("Dungeon: Blackrock Spire",
+  "Raid: …", "Needs a group"). With `free.group` "party" (Only first in a
+  group, the default) it takes its place like any other only while a party
+  member running Polestar has it too (party sync's members; one without
+  Polestar is not known to have it, so a group forming or ending moves
+  nothing else); with "normal" (Order normally) always; pinned, first. Its
+  hand-in is anyone's. The work left: 15 s, then each count
   left of an open line at the seconds players' recordings show one takes at
   the player's level (a kill 23 s at levels 1-9 up to 48 s at 50-60, an item
   36 s up to 67 s), 12 s anything else; 6 s a hand-in.
@@ -9222,7 +9233,7 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   wears the "?" (`icon-turnin`). A quest line's right-click has Pin to the top
   / Unpin and Leave out of Free mode in place of Skip this quest. Settings:
   Questing > Quests > Free mode (Open, which shows the section's Main page;
-  `free.pick`, `free.hints`, `free.details`). Free mode is turned on and off on
+  `free.pick`, `free.hints`, `free.details`, `free.group`). Free mode is turned on and off on
   the Main page, from the guide window's menu and with `/polestar free`.
 - **The section** (`Polestar_FreeMode/Page.lua`, door `UI/FreeMode.lua`, a hub
   section under Guides with the glyph `icon-freemode`; `Free.Page.Build(parent,
