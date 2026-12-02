@@ -9,7 +9,7 @@ return {
 	-- Step 1: Learn First Aid
 	-- {skill:129} First Aid
 	["Learn {skill:129}"] = "Lerne {skill:129}",
-	["No character level needed."] = "",
+	["No character level needed."] = "Es ist keine Charakterstufe erforderlich.",
 
 	-- Step 2: Get 144 Linen Cloth
 	-- {item:2589} Linen Cloth
