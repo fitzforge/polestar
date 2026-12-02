@@ -98,12 +98,15 @@ return {
 		-- Auto group answers and expects only for a quest of a search of ours (a click), as shareCoords
 		-- whispers the position only to a player that search lists.
 		["groupFinder.autoGroup"] = { with = ON, probe = function()
+			-- Past the last search's wait and with the send bucket full again, as the autoRetry probe.
+			stub.advance(11)
 			GF.Search()
 			local k = (whispered(heard("gA")))
 			ns.Comm.StopSearch()
 			return k > 0
 		end },
 		["groupFinder.shareCoords"] = { with = with({ ["groupFinder.autoReply"] = true }), probe = function()
+			stub.advance(11)
 			GF.Search()
 			local _, text = whispered(heard())
 			ns.Comm.StopSearch()
