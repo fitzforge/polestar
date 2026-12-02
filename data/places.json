@@ -3313,6 +3313,54 @@
 				{ "kind": "in-game-check", "ref": "#4381 (GustavoCampos1999, 0.4.3.1): the quest is taken up on the tower, the reporter standing at 31.99,46.36" }
 			],
 			"issue": 4381
+		},
+		{
+			"id": "4863-sweep-camping-mining-gelman",
+			"faction": "Alliance",
+			"quest": 97923,
+			"objective": "complete",
+			"at": { "map": 1453, "x": 58.95, "y": 37.79, "frame": "live" },
+			"note": "Camping 101: Mining is finished by talking to Gelman Stonehand. His spawn's numbers were typed with no frame, so the guide read them in the Era frame, which differs from the game's map on Stormwind: the arrow led about 210 yd from him. The point is his spawn in the live frame.",
+			"source": [
+				{ "kind": "questie", "ref": "npcs.json: Gelman Stonehand 5513 at 58.95,37.79 on map 1453, live frame" }
+			],
+			"issue": 4863
+		},
+		{
+			"id": "4863-sweep-camping-engineering-sprite",
+			"faction": "Alliance",
+			"quest": 97918,
+			"objective": "complete",
+			"at": { "map": 1453, "x": 61.76, "y": 30.48, "frame": "live" },
+			"note": "Camping 101: Engineering is finished by talking to Sprite Jumpsprocket. His spawn's numbers were typed with no frame and read in the Era frame: the arrow led about 220 yd from him. The point is his spawn in the live frame.",
+			"source": [
+				{ "kind": "questie", "ref": "npcs.json: Sprite Jumpsprocket 11026 at 61.76,30.48 on map 1453, live frame" }
+			],
+			"issue": 4863
+		},
+		{
+			"id": "4863-sweep-camping-enchanting-betty",
+			"faction": "Alliance",
+			"quest": 97917,
+			"objective": "complete",
+			"at": { "map": 1453, "x": 52.92, "y": 73.96, "frame": "live" },
+			"note": "Camping 101: Enchanting is finished by talking to Betty Quin. Her spawn's numbers were typed with no frame and read in the Era frame: the arrow led about 160 yd from her. The point is her spawn in the live frame.",
+			"source": [
+				{ "kind": "questie", "ref": "npcs.json: Betty Quin 11068 at 52.92,73.96 on map 1453, live frame" }
+			],
+			"issue": 4863
+		},
+		{
+			"id": "4863-sweep-blightcaller-uncovered",
+			"faction": "Alliance",
+			"quest": 6185,
+			"objective": "complete",
+			"at": { "map": 1423, "x": 22.49, "y": 63.58, "frame": "live" },
+			"note": "The Eastern Plagues: The Blightcaller Uncovered is done in front of the Marris Stead's house, where Nathanos Blightcaller stands. The objective's point was typed with no frame and read in the Era frame, about 330 yd from him. The point is the objective's own place, in the live frame, about 11 yd from Nathanos.",
+			"source": [
+				{ "kind": "questie", "ref": "quests.json 6185 objective 4 (event 2726, The Blightcaller Uncovered) at 22.49,63.58 on map 1423, live frame; npcs.json Nathanos Blightcaller 11878 at 22.23,63.51, live frame" }
+			],
+			"issue": 4863
 		}
 	]
 }

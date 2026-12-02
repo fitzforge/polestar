@@ -22,8 +22,11 @@
 --   Dungeons.Run.LOOT_SECONDS, Dungeons.Run.LOOT_MAX
 --
 -- A boss dies: ENCOUNTER_END with success, by its `encounter` id; a boss
--- without one: UNIT_DIED of its npc in the combat log (listened to only inside
--- an instance whose page has such a boss). A reminder goes when the bags hold
+-- without one: UNIT_DIED of its npc (listened to only inside an instance whose
+-- page has such a boss; its GUID is secret where the client keeps unit
+-- identity, and then the boss stays unchecked). Never the combat log: Forever
+-- closes it to addons (a callback event), and registering it draws the game's
+-- "blocked from an action" warning. A reminder goes when the bags hold
 -- what the quest needs (BAG_UPDATE, QUEST_LOG_UPDATE), after LOOT_SECONDS, or
 -- when the next boss is pulled (ENCOUNTER_START). Kept per character:
 -- CharState().dungeonRun = { key, entered, dead = { [order] = true } }, so a
@@ -263,9 +266,8 @@ local function bossBy(field, value)
 	return nil
 end
 
-local function onDied()
-	local _, sub, _, _, _, _, _, guid = CombatLogGetCurrentEventInfo()
-	if sub ~= "UNIT_DIED" or type(guid) ~= "string" or (issecretvalue and issecretvalue(guid)) then return end
+local function onDied(_, guid)
+	if type(guid) ~= "string" or (issecretvalue and issecretvalue(guid)) then return end
 	local kind, _, _, _, _, id = strsplit("-", guid)
 	if kind ~= "Creature" then return end
 	local b = bossBy("npc", tonumber(id))
@@ -276,7 +278,7 @@ local listening = false
 local function listen(on)
 	if on == listening then return end
 	listening = on
-	if on then ns.RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED", onDied) else ns.UnregisterEvent("COMBAT_LOG_EVENT_UNFILTERED", onDied) end
+	if on then ns.RegisterEvent("UNIT_DIED", onDied) else ns.UnregisterEvent("UNIT_DIED", onDied) end
 end
 
 local function where()
@@ -297,11 +299,11 @@ local function check()
 			s.key, s.entered, s.dead = key, entered, {}
 			loot = {}
 		end
-		local needLog = false
+		local needDeaths = false
 		for _, b in ipairs(Dungeons.Bosses(key)) do
-			if b.npc and not b.encounter then needLog = true; break end
+			if b.npc and not b.encounter then needDeaths = true; break end
 		end
-		listen(needLog)
+		listen(needDeaths)
 	else
 		listen(false)
 		loot = {}
