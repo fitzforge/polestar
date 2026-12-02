@@ -239,9 +239,10 @@ function Names.Faction(id)
 		or fromPack("faction", id)
 end
 
--- Official zhCN dungeon names for Map or AreaTable names missing from the client.
+-- Forever dungeons the client's Map and AreaTable leave unnamed: the
+-- translation of "dungeon: <English>" in the language shown, else nil.
 local function dungeonFallback(id)
-	if shown ~= "zhCN" then return nil end
+	if not localised then return nil end
 	local name, english
 	if id == 2970 then
 		name, english = ns.LC("dungeon", "The Drowned City"), "The Drowned City"
