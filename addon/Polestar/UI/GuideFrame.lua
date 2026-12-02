@@ -623,9 +623,10 @@ GF.Part(function(GF)
 	end
 
 	-- The icon a goal row wears in place of its verb's glyph (the game's own art), or nil for the glyph: a craft's or
-	-- learn step's recipe item, or, with none, its recipe's spell; in a profession guide also its materials (collect,
-	-- buy, the Auction House), the item a use or equip step uses, the spell a cast or buff step casts, the profession's
-	-- own icon on a learn-the-profession step and a station's art (a gathering step's action row wears what it yields,
+	-- learn step's recipe item, or, with none, its recipe's spell; in every guide the item a Use row uses, a collect
+	-- collects and an item-started accept starts (UI/RowItems.lua); in a profession guide also its materials (buy, the
+	-- Auction House), the item an equip step equips, the spell a cast or buff step casts, the profession's own icon on
+	-- a learn-the-profession step and a station's art (a gathering step's action row wears what it yields,
 	-- GF.PaintGatherRow; the profession's icon is the skill line's). The glyph stays only where the client gives nothing.
 	function GF.GoalIcon(goal)
 		local C = ns.Compat
@@ -637,6 +638,8 @@ GF.Part(function(GF)
 			local item = GF.RecipeItem(goal)
 			return (item and C.ItemIcon and C.ItemIcon(item)) or (C.SpellIcon and C.SpellIcon(recipe)) or nil
 		end
+		local own = UI.RowItems and UI.RowItems.Art(goal)
+		if own then return own end
 		local E = Engine()
 		if not (E and E.GuideKind and E.GuideKind() == "profession") then return nil end
 		local t, item = goal.t, type(goal.item) == "number" and goal.item or nil
@@ -885,7 +888,9 @@ GF.Part(function(GF)
 	local function rowClick(row, button)
 		local goal = row.psGoal
 		if not goal then return end
-		-- A quest's line: a middle-click shows it in the quest log, a shift-click links it in chat (#2545).
+		-- A row naming an item: a shift-click links the item (UI/RowItems.lua). A quest's line: a middle-click shows it
+		-- in the quest log, a shift-click links it in chat (#2545).
+		if UI.RowItems and UI.RowItems.NameClick(goal, button) then return end
 		if ns.QuestRowClick and ns.QuestRowClick(goal.quest, button) then return end
 		if button == "RightButton" then
 			if not rowMenu(row) then toggleGoal(row) end
@@ -931,6 +936,8 @@ GF.Part(function(GF)
 		r.Icon = r:CreateTexture(nil, "ARTWORK")
 		r.Icon:SetSize(ICON, ICON)
 		r.Icon:SetPoint("CENTER", r, "TOPLEFT", PAD + ICON / 2, -GF.GlyphY())
+		-- The hit area of the item the row may name (UI/RowItems.lua), made with the row.
+		if UI.RowItems then UI.RowItems.Attach(r) end
 		r.Text = GF.SizeAs(T(r, "goal", "text"), "goal", 0)
 		r.Text:SetWordWrap(true)
 		r.Text:SetJustifyV("TOP")
@@ -1111,6 +1118,9 @@ GF.Part(function(GF)
 				W.Color(r.Icon, done and "success" or (current and "accent" or "textDim"))
 			end
 		end
+		-- The item a row names: its icon greyed while the item is not in the bags, the hit area over it (its tooltip,
+		-- its link, and on the live window its use).
+		if UI.RowItems then UI.RowItems.Dress(r, goal, GF.live) end
 		-- The game's looks light the goal to do now with their own art.
 		r.psKitLit = Theme.KitRowLit(r, current and not done and not skipped and not transparent(), nil, GF.LookSpace("litInset", Theme.Metric("guideLitInset", 4))) or nil
 		-- A profession guide's counted row (a skill row's "1/15": goal.countText, its text no "until 15"; a get's, a
@@ -1169,6 +1179,12 @@ GF.Part(function(GF)
 		end
 		-- An unavailable quest's reason names its giver already.
 		if who and not goal.unavailable then sub = sub and (who .. "  \194\183  " .. sub) or who end
+		-- A Use row whose item is not in the bags says so first (UI/RowItems.lua): its greyed icon does nothing.
+		local missing = UI.RowItems and UI.RowItems.Missing(goal)
+		if missing then
+			missing = "|c" .. Theme.Hex("warning") .. missing .. "|r"
+			sub = sub and (missing .. "\n" .. sub) or missing
+		end
 		UI.SetCounted(r.Sub, sub or "")
 		r.Sub:SetShown(sub ~= nil)
 		-- An unavailable quest's reason, or an accept's notice, is the point of the line: keep it readable.
@@ -4542,9 +4558,13 @@ GF.Part(function(GF)
 					-- Not a row scrolled out of sight (a folding row keeps its
 					-- target until the fold lands and the card refills).
 					if row:IsShown() and row.psGoal and inSight(row) then
+						-- The row's own controls win over the overlay: the tick, Skip, next spot, the item's icon, the gear pick.
+						local controls = { row.Check, row.Skip, row.Alt }
+						local hit = rawget(row, "ItemHit")
+						if hit and hit:IsShown() then controls[#controls + 1] = hit end
+						if row.psGearPick then controls[#controls + 1] = row.psGearPick end
 						entries[#entries + 1] = { owner = row, region = row, wholeRow = true, goal = row.psGoal, right = true,
-							controls = { row.Check, row.Skip, row.Alt, row.psGearPick },
-							raw = raw and raw.goals and raw.goals[row.psGoal.index] }
+							controls = controls, raw = raw and raw.goals and raw.goals[row.psGoal.index] }
 					end
 				end
 				-- The While you're here rows too (not an off-route timer's): the
