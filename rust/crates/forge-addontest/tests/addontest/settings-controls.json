@@ -2407,6 +2407,14 @@
    "at": [
     "Guide > Window > Dynamic Questing"
    ]
+  },
+  {
+   "id": "behavior.whileHereOtherTabs",
+   "kind": "toggle",
+   "label": "Items for your other guides",
+   "at": [
+    "Guide > Window > Dynamic Questing"
+   ]
   }
  ]
 }
