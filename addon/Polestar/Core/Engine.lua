@@ -485,7 +485,9 @@ end
 
 -- Per guide, by its steps table (deferred steps read in again are new
 -- tables): each goal's step index, each quest's accept, turn-in and
--- abandon goals ({ s, key = "s:g", step, goal }), `starters`: a plain
+-- abandon goals ({ s, key = "s:g", step, goal }), `drops`: the quests a
+-- step abandons whatever they are doing (not one only when the quest is
+-- still not complete: Own.abandonIfUndone), `starters`: a plain
 -- `collect` of an item (no quest) -> the accept after it in its step that
 -- the item starts (`accept <q> item <item>`, no giver: Ursangous's Paw
 -- before The Hunt Continues), as Own.starterTaken pairs them, the goals
@@ -495,10 +497,29 @@ end
 -- player chooses to do or skip (Own.escortChoice, #3439).
 local NONE = {}
 Own.layoutCache = setmetatable({}, { __mode = "k" })
+
+-- Whether `step` abandons quest q only while it is not complete (`when !complete q`:
+-- Final Death's "still under 58 after the second pass"): a way out for the one who
+-- could not finish it, not a plan to drop it. Such a quest is still one the route
+-- takes, so taking it ahead (Own.aheadOk) and While you're here's pick-up are fine.
+function Own.abandonIfUndone(step, q)
+	for _, p in ipairs(step.when or NONE) do
+		if p.k == "complete" and p.neg then
+			if p.q == q then return true end
+			if type(p.q) == "table" then
+				for _, x in ipairs(p.q) do
+					if x == q then return true end
+				end
+			end
+		end
+	end
+	return false
+end
+
 local function layoutOf(g)
 	local l = Own.layoutCache[g.steps]
 	if l then return l end
-	l = { stepOf = {}, accepts = {}, turnins = {}, abandons = {}, starters = {}, at = {}, needs = {} }
+	l = { stepOf = {}, accepts = {}, turnins = {}, abandons = {}, drops = {}, starters = {}, at = {}, needs = {} }
 	local firstCollect = {}
 	for s, step in ipairs(g.steps) do
 		for gi, goal in ipairs(step.goals) do
@@ -511,6 +532,7 @@ local function layoutOf(g)
 					by[goal.quest] = list
 				end
 				list[#list + 1] = { s = s, key = s .. ":" .. gi, step = step, goal = goal }
+				if goal.t == "abandon" and not Own.abandonIfUndone(step, goal.quest) then l.drops[goal.quest] = true end
 			end
 			if goal.t == "accept" and goal.quest then
 				local pre, all = type(goal.pre) == "table" and goal.pre or NONE, type(goal.preAll) == "table" and goal.preAll or NONE
@@ -3255,7 +3277,9 @@ end
 -- Candidate goals: `candidates` lists every NPC that would do; the Engine
 -- keeps those the character may use and picks the cheapest to reach. Picks
 -- are redone on step start, zone change and landing (contextGen), never per
--- frame; CycleCandidate moves to the next-best.
+-- frame; CycleCandidate moves to the next-best. In a tab behind the one
+-- shown they are ranked by distance alone (pickFor's `rough`), and in full
+-- once that tab is the one shown.
 ---------------------------------------------------------------------------
 
 local contextGen = 0
@@ -3413,7 +3437,14 @@ end
 
 local function pickFor(goal)
 	local p = picks[goal]
-	if p and p.gen == contextGen then return p end
+	-- A tab behind the one shown (Own.inBackground: evaluate's pass over the other tabs, the other-tab card, the map
+	-- layers) ranks a goal's places by distance alone, without the route plans below (`rough`): nobody is shown its
+	-- pick, and each zone change planned up to Own.PLANNED trips for every such goal of every tab (Fitz's 0.4.4.2
+	-- probe: 50-200 ms a subzone with two Tailoring guides behind the leveling guide). Once its tab is the one shown,
+	-- a rough pick is ranked again in full. A gathering area's ranking is its own (its way in, the area kept) and
+	-- stays as it is.
+	local rough = Own.inBackground() and not Own.isAreaGoal(goal)
+	if p and p.gen == contextGen and (rough or not p.rough) then return p end
 	local C = Compat()
 	local here = ns.PlayerPoint()
 	local hereCont = here and C.GetContinentMap and C.GetContinentMap(here.map)
@@ -3566,7 +3597,7 @@ local function pickFor(goal)
 		return cost[a] + extra[a] + order[a] < cost[b] + extra[b] + order[b]
 	end
 	table.sort(list, better)
-	if here then
+	if here and not rough then
 		for k = 1, math.min(Own.PLANNED, #list) do
 			local c = list[k]
 			-- From where the player stands: flights, boats, zeppelins, portals, the Hearthstone; kept for the next step that
@@ -3623,7 +3654,7 @@ local function pickFor(goal)
 		end
 	end
 	if areaGoal then Own.areaLead[goal] = why == "here" and lead and on or nil end
-	p = { list = list, i = #list > 0 and 1 or 0, gen = contextGen, tier = tier, safeFrom = safeFrom, safeMap = safeMap, skillFrom = skillFrom, cost = cost, extra = extra, best = best1 }
+	p = { list = list, i = #list > 0 and 1 or 0, gen = contextGen, tier = tier, safeFrom = safeFrom, safeMap = safeMap, skillFrom = skillFrom, cost = cost, extra = extra, best = best1, rough = rough or nil }
 	picks[goal] = p
 	if areaGoal then Own.applyArea(goal, list[p.i]) end
 	return p
@@ -9299,6 +9330,9 @@ local activeIndex = 0 -- 0 when no tab is open
 local loaded -- tab whose state is in the locals
 local tabsDirty = false -- TABS_CHANGED pending
 
+-- Whether the tab loaded is one behind the tab shown (pickFor ranks its places by distance alone).
+function Own.inBackground() return loaded ~= nil and loaded ~= tabs[activeIndex] end
+
 -- The loaded tab's view of another step than the live one, saved as
 -- CharState().pins[guideId] = { step, done } so a reload shows the step the
 -- player was looking at.
@@ -12853,19 +12887,125 @@ function Engine.Outgrown(g, p)
 	return true
 end
 
--- Evaluate every tab, the active one last. In combat, background tabs wait for
--- PLAYER_REGEN_ENABLED to avoid frame hitches.
+-- What an evaluation has to say once its tab is evaluated (and the active
+-- tab loaded again): the guides finished, the tab strip, the route choices,
+-- the hand-offs, the guide ends and the quests that left the log.
+function Own.announce()
+	if #pendingCompleted > 0 then
+		local list = pendingCompleted
+		pendingCompleted = {}
+		for i = 1, #list do ns.Fire("GUIDE_COMPLETED", list[i]) end
+	end
+	if tabsDirty then fireTabs() end
+	if #pendingChoices > 0 then
+		local list = pendingChoices
+		pendingChoices = {}
+		for i = 1, #list do ns.Fire("ROUTE_CHOICE", list[i]) end
+	end
+	if #Own.pendingContinued > 0 then
+		local list = Own.pendingContinued
+		Own.pendingContinued = {}
+		for i = 1, #list do ns.Fire("GUIDE_CONTINUED", list[i][1], list[i][2], list[i][3]) end
+	end
+	if #Own.pendingEnds > 0 then
+		local list = Own.pendingEnds
+		Own.pendingEnds = {}
+		for i = 1, #list do ns.Fire(list[i].left and "GUIDE_STEPS_LEFT" or "GUIDE_END", list[i].guideId, list[i]) end
+	end
+	-- A quest that left the log, answered by the setting (Own.holdLost): said
+	-- in chat; a skip also offers its undo (PLAYER_SKIPPED_QUEST).
+	if #Own.lostSaid > 0 then
+		local list = Own.lostSaid
+		Own.lostSaid = {}
+		for _, e in ipairs(list) do
+			if e[3] == "skip" then
+				ns.Print(L["%s is no longer in your quest log: the guide skips it and what follows."]:format(ns.Quoted(e[2])))
+				ns.Fire("PLAYER_SKIPPED_QUEST", e[1], e[2])
+			else
+				ns.Print(L["%s is no longer in your quest log: the guide goes back for it."]:format(ns.Quoted(e[2])))
+			end
+		end
+	end
+end
+
+-- The tabs behind the active one, each evaluated in a frame of its own after
+-- the evaluation that asked for it (Own.backgroundNext), one a frame: a frame
+-- never carries every open tab's evaluation (Fitz's 0.4.4.2 perf probe: five
+-- tabs open, every evaluation while running took them all at once). In
+-- combat they wait for PLAYER_REGEN_ENABLED to avoid frame hitches.
 Own.backgroundTabsDirty = false
-local function evaluate()
+Own.backgroundDue = {} -- tab -> true: still to evaluate since the last evaluation
+Own.backgroundQueued = false
+-- One tab behind the active one evaluated now (it owes nothing more to the
+-- frames after); `quiet`: what it has to say waits for the evaluation that
+-- follows (Engine.SelectTab's). An evaluation of its own: what the last one
+-- kept for its evaluation (generation) is read again.
+function Own.evaluateTab(tab, quiet)
+	Own.backgroundDue[tab] = nil
+	generation = generation + 1
+	refreshPlayer()
+	use(tab)
+	evaluateLoaded(false)
+	useActive()
+	if quiet then return end
+	updateTicker()
+	Own.announce()
+end
+function Own.backgroundNext()
+	Own.backgroundQueued = false
+	if Compat().InCombat() then
+		if next(Own.backgroundDue) then Own.backgroundTabsDirty = true end
+		Own.backgroundDue = {}
+		return
+	end
+	local tab, more
+	for i = 1, #tabs do
+		local t = tabs[i]
+		if Own.backgroundDue[t] and i ~= activeIndex then
+			if tab then
+				more = true
+				break
+			end
+			tab = t
+		end
+	end
+	if not more then Own.backgroundDue = {} end
+	if not tab then return end
+	Own.evaluateTab(tab)
+	if more and not Own.backgroundQueued then
+		Own.backgroundQueued = true
+		ns.After(0, Own.backgroundNext)
+	end
+end
+
+-- Evaluate the active tab; the tabs behind it follow, one a frame. In this
+-- pass all the same: a tab behind not evaluated since it was opened, reloaded
+-- or its steps replaced (no lastSig: its first look at the quest log and bags
+-- is what it saw open; sawIncomplete: a guide done in the same frame hands
+-- off in its tab), and `now` (a tab whose place a caller needs as it is now),
+-- said with the rest.
+local function evaluate(now)
 	lastEval = GetTime()
 	generation = generation + 1
 	refreshPlayer()
 	if not Compat().InCombat() then
 		for i = 1, #tabs do
+			local t = tabs[i]
 			if i ~= activeIndex then
-				use(tabs[i])
-				evaluateLoaded(false)
+				local sig = t.lastSig
+				if loaded == t then sig = lastSig end
+				if t == now or sig == nil then
+					Own.backgroundDue[t] = nil
+					use(t)
+					evaluateLoaded(false)
+				else
+					Own.backgroundDue[t] = true
+				end
 			end
+		end
+		if next(Own.backgroundDue) and not Own.backgroundQueued then
+			Own.backgroundQueued = true
+			ns.After(0, Own.backgroundNext)
 		end
 	elseif #tabs > 1 then
 		Own.backgroundTabsDirty = true
@@ -12903,41 +13043,7 @@ local function evaluate()
 		ns.After(0, Own.hereLater)
 	end
 	updateTicker()
-	if #pendingCompleted > 0 then
-		local list = pendingCompleted
-		pendingCompleted = {}
-		for i = 1, #list do ns.Fire("GUIDE_COMPLETED", list[i]) end
-	end
-	if tabsDirty then fireTabs() end
-	if #pendingChoices > 0 then
-		local list = pendingChoices
-		pendingChoices = {}
-		for i = 1, #list do ns.Fire("ROUTE_CHOICE", list[i]) end
-	end
-	if #Own.pendingContinued > 0 then
-		local list = Own.pendingContinued
-		Own.pendingContinued = {}
-		for i = 1, #list do ns.Fire("GUIDE_CONTINUED", list[i][1], list[i][2], list[i][3]) end
-	end
-	if #Own.pendingEnds > 0 then
-		local list = Own.pendingEnds
-		Own.pendingEnds = {}
-		for i = 1, #list do ns.Fire(list[i].left and "GUIDE_STEPS_LEFT" or "GUIDE_END", list[i].guideId, list[i]) end
-	end
-	-- A quest that left the log, answered by the setting (Own.holdLost): said
-	-- in chat; a skip also offers its undo (PLAYER_SKIPPED_QUEST).
-	if #Own.lostSaid > 0 then
-		local list = Own.lostSaid
-		Own.lostSaid = {}
-		for _, e in ipairs(list) do
-			if e[3] == "skip" then
-				ns.Print(L["%s is no longer in your quest log: the guide skips it and what follows."]:format(ns.Quoted(e[2])))
-				ns.Fire("PLAYER_SKIPPED_QUEST", e[1], e[2])
-			else
-				ns.Print(L["%s is no longer in your quest log: the guide goes back for it."]:format(ns.Quoted(e[2])))
-			end
-		end
-	end
+	Own.announce()
 end
 
 local scheduled = false
@@ -13008,7 +13114,8 @@ function Engine.OpenTab(id, activate, auto)
 	else
 		persist()
 	end
-	evaluate()
+	-- A tab opened behind the active one is evaluated in this pass, not a frame later (evaluate's `now`).
+	evaluate(tab)
 	return index
 end
 
@@ -13034,12 +13141,14 @@ function Engine.ReloadTab(id)
 	tabsDirty = true
 	persist()
 	if index == activeIndex then ns.Fire("GUIDE_CHANGED", id) end
-	evaluate()
+	evaluate(tabs[index])
 	return index
 end
 
 function Engine.SelectTab(index)
 	if type(index) ~= "number" or not tabs[index] or index == activeIndex then return end
+	-- A tab still waiting for its evaluation of the last change (Own.backgroundNext) has it now, before it is shown.
+	if Own.backgroundDue[tabs[index]] then Own.evaluateTab(tabs[index], true) end
 	activeIndex = index
 	useActive()
 	persist()
@@ -16423,7 +16532,9 @@ end
 -- skipped, the accept is no `optional` or group/elite (`group`) one the
 -- player has not chosen yet, its quest is not skipped, closed, below the
 -- level it needs, more than HERE_ABOVE levels over the player (Fitz: no
--- quests far above) or dropped by a later `abandon`, and the log keeps
+-- quests far above) or dropped by a later `abandon` (not one that waits for
+-- the quest to be unfinished, `when !complete`: Own.abandonIfUndone, Final
+-- Death's, #4816), and the log keeps
 -- LOG_SPARE slots free (Compat.GetLogCap). A timed quest (`limit`, seconds)
 -- is never a pick-up line nor taken for a step past the route's next AHEAD
 -- (its clock would run on the way); in those, only when the route's walk
@@ -16565,7 +16676,7 @@ function Own.aheadOk(i, j, a, ready, near)
 	if C.IsOnQuest(q) then return false, "in the log" end
 	if questDone(q) then return false, "done" end
 	if Own.questSkipped(q) then return false, "quest skipped" end
-	if layoutOf(guide).abandons[q] then return false, "abandoned later" end
+	if layoutOf(guide).drops[q] then return false, "abandoned later" end
 	local lvl = tonumber(a.minLevel)
 	if lvl and (player.level or 1) < lvl then return false, "needs level " .. lvl end
 	local qlvl = tonumber(a.qlvl)
@@ -16703,7 +16814,7 @@ end
 -- guide and its accept goal (Engine.LaterAcceptGuide).
 function Own.laterWants(q, npc)
 	local later, past = Own.laterGuides()
-	local dropped = layoutOf(guide).abandons[q] and guide.id or nil
+	local dropped = layoutOf(guide).drops[q] and guide.id or nil
 	for _, g in ipairs(later) do
 		local l = layoutOf(g)
 		for _, t in ipairs(l.accepts[q] or NONE) do
@@ -16718,7 +16829,7 @@ function Own.laterWants(q, npc)
 				return true, nil, g, t.goal
 			end
 		end
-		if l.abandons[q] then dropped = dropped or g.id end
+		if l.drops[q] then dropped = dropped or g.id end
 	end
 	if past then
 		for _, t in ipairs(layoutOf(past).accepts[q] or NONE) do
@@ -17308,7 +17419,7 @@ function Own.hereNext(list, n)
 	if not c then return n end
 	local level = player.level or 1
 	local topQ, mine = level + Own.HERE_ABOVE, layoutOf(guide)
-	local dropped, have, room = mine.abandons, nil, nil
+	local dropped, have, room = mine.drops, nil, nil
 	for _, g in ipairs(later) do
 		local idx = Own.inGuide(g, Own.hereGoalsOn, c)
 		for i = 1, idx and #idx or 0, 2 do
@@ -17338,7 +17449,7 @@ function Own.hereNext(list, n)
 			end
 		end
 		-- What this guide drops is no pick-up for a guide after it.
-		local abandons = layoutOf(g).abandons
+		local abandons = layoutOf(g).drops
 		if next(abandons) then
 			local both = {}
 			for q in pairs(dropped) do both[q] = true end
@@ -21002,9 +21113,28 @@ end
 -- landing (control comes back after a flight); and a level-up, past which a
 -- class trainer may be outgrown (#2477) and a farm spot's mobs fit otherwise.
 -- On a taxi the zones flown over re-pick nothing (nobody can act on a pick in
--- the air): landing does, for every tab.
+-- the air): landing does, for every tab. A subzone or indoor change on the
+-- map of the last re-pick, within Own.CONTEXT_MOVED yards of where it was
+-- made, re-picks nothing either: a doorway or a building's stairs send both
+-- events with each step in or out (#5019). Either way the evaluation runs:
+-- a goal that completes on entering a place still completes on the event.
+Own.CONTEXT_MOVED = 50
+Own.contextAt = nil -- { map, c, x, y }: where the last zone change re-picked
+function Own.sameContext(event)
+	if event ~= "ZONE_CHANGED" and event ~= "ZONE_CHANGED_INDOORS" then return false end
+	local at, C = Own.contextAt, Compat()
+	if not at or C.GetPlayerMapPosition() ~= at.map then return false end
+	local c, x, y = C.GetPlayerWorldPosition()
+	return c ~= nil and c == at.c and ((x - at.x) ^ 2 + (y - at.y) ^ 2) ^ 0.5 < Own.CONTEXT_MOVED
+end
 function Own.onContextEvent(event)
-	if not (event and event:find("^ZONE_CHANGED") and Compat().IsOnTaxi()) then contextGen = contextGen + 1 end
+	if not (event and event:find("^ZONE_CHANGED") and Compat().IsOnTaxi()) and not Own.sameContext(event) then
+		contextGen = contextGen + 1
+		local C = Compat()
+		local map = C.GetPlayerMapPosition()
+		local c, x, y = C.GetPlayerWorldPosition()
+		Own.contextAt = map and c and { map = map, c = c, x = x, y = y } or nil
+	end
 	requestUpdate()
 end
 for _, event in ipairs({ "ZONE_CHANGED", "ZONE_CHANGED_INDOORS", "ZONE_CHANGED_NEW_AREA", "PLAYER_CONTROL_GAINED", "PLAYER_LEVEL_UP" }) do
@@ -21796,10 +21926,10 @@ end
 function Engine.ReplaceSteps(id, steps)
 	local old = Guides.Get(id)
 	if not old then return false, "unknown guide" end
-	-- The player's place as it is now (a quest just handed in moves it).
+	-- The player's place as it is now (a quest just handed in moves it), in its tab whether shown or not.
 	local i = tabIndexOf(id)
 	if i then
-		evaluate()
+		evaluate(tabs[i])
 		i = tabIndexOf(id)
 	end
 	local g, err = Guides.ReplaceSteps(id, steps)
