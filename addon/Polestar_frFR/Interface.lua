@@ -147,7 +147,757 @@
 --   forever/horde/50-60/04-azshara
 --   forever/horde/50-60/05-eastern-plaguelands
 --   forever/horde/50-60/06-silithus
+--
+-- Machine-translated, to be reviewed (0.4.3, 25 Nov 2026): the interface and guide texts 0.4.3 added
+-- or reworded that this file still showed in English, translated by an AI model (Claude Opus 5.5)
+-- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
+-- it, and take it off this list. The interface texts:
+--   Took %s now for %s, later on your route: this saves a trip back.
+--   For %s, later on your route.
+--   kill %s as you meet them
+--   Escort, about %d min
+--   Escort
+--   %s; 1 in %d runs fails
+--   %s. Optional: the route doesn't need it.
+--   Kept for %s
+--   Hand in %s to %s, who walks around here: look inside the circle on the map
+--   A quest in your log with an objective nearby that the route doesn't do here.
+--   %s at %s
+--   Only visible while dead: die nearby and talk to them as a ghost.
+--   Under water nearby: swim down to it
+--   %d yd below you: swim down
+--   Known flight paths forgotten: open a flight map on each continent to settle them again.
+--   No flight paths known yet: open a flight map to record them.
+--   Known flight paths (%d): %s
+--   List the flight paths Polestar knows you have (reset: forget them)
+--   Faster if you have the flight path at %s
+--   Ask %s to teleport you to %s
+--   Riding the boat to %s
+--   Riding the zeppelin to %s
+--   Riding the airship to %s
+--   Riding the tram to %s
+--   %s is done.
+--   All steps
+--   Every step of the guide in one list. Click one to look at it.
+--   While you play
+--   What the window shows, when it hides and where it sits:
+--   Suggested
+--   The guides window only. Click to pick a size; right-click to reset.
+--   Elites nearby
+--   Group, or careful: a group quest, yours to do or skip
+--   Group, or careful: an escort that can go wrong
+--   Group, or careful: elites at your level or above
+--   Group, or careful: a group is advised
+--   Careful: elites nearby
+--   Careful: elites, below your level
+--   %s · kept for %s
+--   More concept looks are in Settings, Theme.
+--   Guide window layout
+--   How the guide window lays out the step. More in Settings, Guide window, Presets.
+--   %s: /reload after picking it.
+--   The step card, Up next under it.
+--   Alpha
+--   The arrow follows the route step you're on; to go to a quest you already have, open it in Lookup.
+--   New in %s
+--   New settings on this page
+--   Settings on this page changed from their default
+--   play Sky Jewels by RikyZ90
+--   play Tetris by beemerwt
+--   Points to the current goal. Off hides only the arrow: the route lines have their own switch, under Routes. Its look and colours are on the Arrow page.
+--   The way to the goal on the world map and the minimap, with the arrow on or off: a line or dots where you walk, lines where you fly, sail or ride, the legs after this one fainter. Drawn as Shortest Path Forever by Cillian Berragan draws them.
+--   Routes may start with a Teleport spell you know when it is faster: a mage's city teleports, a druid's Moonglade, or a shaman's Astral Recall (like a second Hearthstone). A city teleport needs a Rune of Teleportation in your bags, unless a talent does away with it (Reagent Economy).
+--   The language of Polestar's windows and guides. Follow the game: your game's language. Takes effect after a /reload.
+--   Reload now?
+--   Polestar shows the new language after a /reload.
+--   Follow the game
+--   English
+--   Simplified Chinese
+--   Traditional Chinese
+--   General
+--   The language Polestar shows.
+--   Say when I've outlevelled a guide
+--   A notice in the guide window, once per guide each session, when your level is past the guide's, with a guide that fits your level. Off: no notice; the guide stays as it is.
+--   Use %s beside %s
+--   All attunements and keys
+--   Every attunement and key, with how far you are
+--   Not open on Forever yet
+--   Step errands
+--   Level pace
+--   %s walks around here: look inside the circle on the map
+--   No %s for your side.
+--   With %s
+--   Opens the gate of the Horde's way into the City of Dalaran; one key opens it for the group. The Image of Archmage Modera gives it with Heart of Disruption: keep that quest in your log until you are inside. The Alliance walks in through the sewer pipe in Cantrips & Crows.
+--   Calls up Lyn the Ignored, a hidden boss, at the summoning circle in the City of Dalaran's Underbelly, in the small room past Atrexis the Grave Knight. The Black Tome lies on a table up the stairs behind Archmage Arugal in Shadowfang Keep; use it at the Ambermill Leyline Focus, the blue crystal beside Archmage Ataeric in Ambermill's town hall, and it becomes the Tome of Dalaran.
+--   Opens a portal from the first khan's spot in Maraudon's outer caves to Earth Song Falls in inner Maraudon; the group walks through it. Celebras the Redeemed makes it once Celebras the Cursed is dead inside.
+--   Opens the way into the upper area of Krol'dok Stronghold. Tunk, by the smithy near War Handler Ashka, drops the Krol'dok Moulding; Alphonse Dumas in Farholde Keep forges the key from it with 4 Thick Leather and 12 Iron Bars.
+--   Opens the way into the upper area of Krol'dok Stronghold. Tunk, by the smithy near War Handler Ashka, drops the Krol'dok Moulding; Kreza Darkthorn in Rog'mar forges the key from it with 4 Thick Leather and 12 Iron Bars.
+--   Use %s beside %s: it becomes %s.
+--   Keep %s in your quest log until you are inside: taking it gives you %s, and dropping the quest takes it back.
+--   Not open on Forever yet: the attunement is ready for when it opens.
+--   Click to open the zone's map
+--   %d steps left in %s
+--   1 step left in %s
+--   Do or skip what's left, and you choose where to go next.
+--   Do or skip what's left, and the next guide follows.
+--   Do or skip what's left, and the guide ends.
+--   Spawn markers
+--   Spawn markers for your quests
+--   A skull on the world map and the minimap at every spawn of the mobs your quests need, one colour per quest and a ring per mob; the things you pick up or use get the pickup bag. Their size and opacity are on the Icons tab.
+--   Off: the spawn markers show on the world map only.
+--   Legend on the world map
+--   Lists the quests and mobs on the shown map. Hover a row to highlight its markers, click it to turn them off or on.
+--   Only the current step's quests
+--   Marks only the quests the guide step you're on works on, not your whole quest log. With no guide running, the whole log shows.
+--   Quest colours
+--   The colours quests are given, in quest-log order: the skull's colour. The first quest keeps the skull's own colours.
+--   Mob colours
+--   The colours of the rings that tell a quest's mobs apart. A quest with one mob has no ring.
+--   Start from
+--   Your current settings
+--   Defaults
+--   Your current settings: the new profile is a copy of the one in use, window positions, skin and all. Defaults: every setting at its default.
+--   Northshire Abbey
+--   Echo Ridge Mine
+--   Northshire Vineyards
+--   Brother Paxton
+--   Goldshire
+--   Tab style
+--   How the tabs of the open guides show: a strip above the step bar, a menu on the guide's title, small tabs on the window's top edge, or a column down its left side. Default follows the layout.
+--   Above the step bar
+--   Title menu
+--   On the top edge
+--   Down the left side
+--   Default (%s)
+--   A button in the step bar that opens every step of the guide in one list. The step number and the guide menu open it too.
+--   Steps before
+--   How many of the steps before this one show over it, one dimmed line each, done or skipped; 0 turns them off. Click one to go back to it.
+--   Journey style
+--   Polestar's layout draws the Journey under the step. Pick a layout with more Journey styles, such as Atlas, in Presets.
+--   Where the travel route shows while you travel: under the step, in a card under the window, folded to the leg you are on, as nodes on the timeline, or as chips in the window's foot.
+--   Under the step
+--   Under the window
+--   Under the window, folded
+--   On the timeline
+--   In the foot
+--   Window height
+--   Fixed: the window is always the height below; drag its grip to resize it like any window. Follows the step: it grows with the step up to that height. Automatic: it grows into all the free room on screen.
+--   Fixed
+--   Follows the step
+--   Height
+--   In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. A longer step scrolls.
+--   With a Fixed height: right under the last goal, the free room past it (above the goals with Grow upward), or on the window's edge.
+--   Under the last goal
+--   On the window's edge
+--   Rows under the step for quests you still have to finish or hand in off the route: ones a guide update left behind you, and finished quests no guide ahead takes in. Off, the guide window's menu still lists the finished ones under Hand in finished quests.
+--   XP line
+--   The line under the steps: XP per hour, time to level and your pace. Boosted Rest keeps its own line.
+--   Flight arcade
+--   Game on flights
+--   None: don't offer a game
+--   On a flight with a minute or more to go, Polestar offers a game to play while you wait: Freedoom Arcade by petllama (three levels of Freedoom, or the whole game when the Freedoom Arcade addon is installed), Sky Jewels by RikyZ90, a match-three game, or Tetris by beemerwt. The card under the flight timer plays the one you pick. 10 seconds before you land, the game is saved, paused and closed. /polestar arcade, /polestar jewels and /polestar tetris open them any time.
+--   The layout %s could not be chosen: %s.
+--   Alpha: /reload after picking it.
+--   Beta: /reload after picking it.
+--   Any issues: @%s in a bug report or on Discord.
+--   Before %s (%s)
+--   Your setup as it was saved: a click puts back every window setting it holds.
+--   Looking ahead.
+--   Looking back.
+--   On the way to your map point (%s).
+--   Some of this guide's quests follow on from %s. Start there for the full set, or carry on here; the guide fills in with nearby quests.
+--   You are past this class quest's levels.
+--   Escort: %s
+--   Do it
+--   Freedoom Arcade
+--   Sky Jewels
+--   Sky Jewels by RikyZ90
+--   Play Sky Jewels
+--   Sky Jewels can't open: its folder Polestar_Arcade is missing or turned off.
+--   Sky Jewels opens after the fight.
+--   Sky Jewels is saved and paused for the fight: type %s to continue.
+--   Sky Jewels is saved and paused.
+--   Landed. Sky Jewels is saved and paused: type %s to continue.
+--   Play a game while you fly?
+--   Close the game that is open before you start another.
+--   Tetris
+--   Tetris by beemerwt
+--   Play Tetris
+--   Tetris can't open: its folder Polestar_Arcade is missing or turned off.
+--   Tetris opens after the fight.
+--   Tetris is saved and paused for the fight: type %s to continue.
+--   Tetris is saved and paused.
+--   Landed. Tetris is saved and paused: type %s to continue.
+--   Play next
+--   Start
+--   Other guides
+--   Review %d skipped
+--   Next in your route · your level %d
+--   Next in your route
+--   The guide window hides in dungeons and battlegrounds. %s Change it in Settings > Guide window.
+--   New settings in this group
+--   Language: %s. Change it with /polestar language <name>, one of: %s.
+--   No language '%s'. Choose one of: %s.
+--   Language: %s, from the next /reload.
+--   Choose Polestar's language (game, enUS, deDE...), from the next /reload
+--   Polestar rings
+--   Vivid
+--   Colour-blind safe
+--   Light & night
+--   Polestar pastels
+--   Gives %s
+--   Drops %s
+--   Quest spawns (preview)
+--   Quest spawns
+--   Spawn markers: preview on. Open the world map on a zone.
+--   Spawn markers: preview off, your quest log again.
+--   Spawn markers are off: Settings, Map pins, Spawn markers.
+--   Spawn markers: %d quests, %d spawns in world positions, %d zone marks on %d maps (%d on map %s), %d markers drawn.
+--   Spawn markers for your quests: what they found here (preview: 20 of this zone's quests)
+--   Nightbloom Glade
+--   Sunstone Canyon
+--   Frostglass Peaks
+--   Emberforge
+--   Stormspire Isles
+--   Astral Sanctum
+--   Row sweep
+--   Column sweep
+--   Burst
+--   Level %d / %d
+--   Objectives complete
+--   Moves left: %d
+--   Collect %d / %d
+--   Bonuses fired: %d / %d
+--   Out of moves
+--   Congratulations!\nAll %d levels complete!\nThanks for playing!
+--   Level %d complete!
+--   Play again
+--   Next level
+--   Retry level
+--   Line up at least three matching relics.
+--   %s activated!
+--   %s created. Swap the marked relic to activate it.
+--   Cascade x%d   +%d
+--   No moves left on the board. Relics reshuffled.
+--   Sky Jewels paused for combat. Type %s to continue.
+--   Swap adjacent relics to line up three.
+--   Sound off
+--   Sound on
+--   Score
+--   4 in a line: sweep\n5, T or L: burst\nSwap a bonus to fire it.
+--   Score %d\nLines %d\nLevel %d\nBest %d
+--   Game over — New game
+--   Paused — press P or Start
+--   New game
+--   Resume
+--   Polestar Tetris
+--   Hold
+--   Arrows move\nX/Z rotate  |  C hold\nSpace hard drop\nP pause  |  N new game
+--   D-pad move\nA/B rotate  |  Y hold\nX hard drop  |  Start pause
+--   Finish %s
+--   Pick up %s from %s
+--   Pick up %s
+--   Every step, on the dungeon's page
+--   %d of %d steps
+--   Attunements
+--   What lets you into each raid and opens a dungeon's doors, and how far you are
+--   No attunement or key is known for your faction.
+--   Before Atlas (%s)
+--   New in 0.4.3: the Atlas layout
+--   Try it on your own guide window: each button switches it now, as often as you like.
+--   Tabs are off in Settings > Guide window > Parts.
+--   Your current setup is saved; you can go back to it any time in Settings > Guide window > Presets.
+--   The guide window is hidden: open it to see each choice on your guide.
+--   Atlas layout and tab styles by %s
+--   Keep this
+--   (your current)
+--   Hand-ins
+--   Objectives
+--   kept for %s
+--   kept
+--   Kept for %s: the route hands it in there.
+-- and, in this language's folder of guides/locales/, the texts these guides still showed in English:
+--   forever/50-60/mount-hyjal
+--   forever/alliance/02-westfall
+--   forever/alliance/03-darkshore-return
+--   forever/alliance/03-loch-modan
+--   forever/alliance/05-duskwood
+--   forever/alliance/06-ashenvale
+--   forever/alliance/06-wetlands
+--   forever/alliance/07-thousand-needles
+--   forever/alliance/30-40/01-hillsbrad-foothills
+--   forever/alliance/30-40/02-desolace
+--   forever/alliance/30-40/04-stranglethorn-vale
+--   forever/alliance/30-40/04b-stranglethorn-vale
+--   forever/alliance/30-40/05-arathi-highlands
+--   forever/alliance/30-40/06b-desolace
+--   forever/alliance/40-50/01-stranglethorn-vale
+--   forever/alliance/40-50/01b-riverglades
+--   forever/alliance/40-50/04-tanaris
+--   forever/alliance/40-50/05-the-hinterlands
+--   forever/alliance/40-50/06-searing-gorge
+--   forever/alliance/50-60/03-winterspring
+--   forever/alliance/50-60/04-western-plaguelands
+--   forever/alliance/dwarf/01-dun-morogh
+--   forever/alliance/human/01-elwynn-forest
+--   forever/alliance/nightelf/01-teldrassil
+--   forever/alliance/nightelf/02-darkshore
+--   forever/alliance/skyborne/01-zephras-isle
+--   forever/class/druid/bear-form
+--   forever/class/rogue/the-eye-of-bhossca
+--   forever/class/shaman/spirit-totem
+--   forever/class/warlock/incubus-alliance
+--   forever/collectibles/pets/weevil-k-neevil
+--   forever/horde/02-the-barrens
+--   forever/horde/03-silverpine-forest
+--   forever/horde/04-the-barrens
+--   forever/horde/05-stonetalon-mountains
+--   forever/horde/07-ashenvale
+--   forever/horde/30-40/01-hillsbrad-foothills
+--   forever/horde/30-40/02-thousand-needles
+--   forever/horde/30-40/03-stranglethorn-vale
+--   forever/horde/30-40/04-dustwallow-marsh
+--   forever/horde/40-50/01-stranglethorn-vale
+--   forever/horde/40-50/01b-riverglades
+--   forever/horde/40-50/02-feralas
+--   forever/horde/40-50/03-feralas
+--   forever/horde/40-50/04-tanaris
+--   forever/horde/40-50/06-azshara
+--   forever/horde/50-60/01-un-goro-crater
+--   forever/horde/50-60/02-felwood
+--   forever/horde/50-60/03-winterspring
+--   forever/horde/50-60/04-azshara
+--   forever/horde/50-60/05-eastern-plaguelands
+--   forever/horde/50-60/06-silithus
+--   forever/horde/50-60/07-felwood
+--   forever/horde/orc/01-durotar
+--   forever/horde/skyborne/01-zephras-isle
+--   forever/horde/tauren/01-mulgore
+--   forever/horde/undead/01-tirisfal-glades
+--   forever/professions/alchemy
+--   forever/professions/blacksmithing
+--   forever/professions/enchanting
+--   forever/professions/engineering
+--   forever/professions/first-aid
+--   forever/professions/herbalism
+--   forever/professions/leatherworking
+--   forever/professions/mining
+--   forever/professions/skinning
+--   forever/professions/tailoring
+--   forever/reputation/centaur-clans
+--   forever/reputation/darkspear-islands
+--   forever/reputation/hydraxian-waterlords
+--   forever/reputation/ravenholdt
+-- Machine-translated, to be reviewed (0.4.3 What's new notes, 25 Nov 2026): translated by an AI model
+-- (Claude Sonnet 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing
+-- one: keep or fix it, and take it off this list:
+--   A smarter arrow
+--   Walks that follow your own trail, boats and lifts it understands, flights it remembers, enemy towns it goes round.
+--   Guides named for their zones
+--   Titles name the zones you quest in, in walking order. Camping 101 is in for every start-zone profession.
+--   Escorts are your choice
+--   Do it or Skip it, with how long other players' runs take and how often they fail.
+--   Windows your way
+--   Atlas or Standard layout; Settings and Guides have their own scale; switches for chat messages and the XP line.
+--   Every attunement and key for your faction in the guide menu, with a progress bar and %s.
+--   Polestar in your language
+--   Settings > General > Language shows Polestar in another language than the game's.
+--   Fewer folders
+--   Quit the game fully and start it again: Polestar is 22 folders now, not 45.
+--   Steps fixed in dozens of zones. Found something off? Type %s.
+--
+-- Machine-translated, to be reviewed (0.4.4 Dungeon Set 2 guides, 26 Nov 2026): translated by an AI model
+-- (Claude Opus 5.5) and waiting for a native speaker's check. Reviewing one: keep or fix it, and take it
+-- off this list. These guides' texts in guides/locales/frFR/:
+--   forever/class/druid/dungeon-set-2
+--   forever/class/hunter/dungeon-set-2
+--   forever/class/mage/dungeon-set-2
+--   forever/class/paladin/dungeon-set-2
+--   forever/class/priest/dungeon-set-2
+--   forever/class/rogue/dungeon-set-2
+--   forever/class/shaman/dungeon-set-2
+--   forever/class/warlock/dungeon-set-2
+--   forever/class/warrior/dungeon-set-2
+--
+-- Machine-translated, to be reviewed (0.4.4 Lookup, 26 Nov 2026): translated by an AI model (Claude Opus 5.5)
+-- and waiting for a native speaker's check. Reviewing one: keep or fix its line below, and take its key off this list.
+--   Not seen on Forever yet
+-- Machine-translated, to be reviewed (0.4.4, 26 Nov 2026): the interface texts the command box and
+-- Tetris with the gamepad interface added, translated by an AI model (Claude Sonnet 5.5) in this
+-- file's own wording, and waiting for a native speaker's check. For the flight game picker's help
+-- the sentence added at its end is the machine-translated part. Reviewing one: keep or fix its
+-- line below, and take its key off this list. The interface texts:
+--   Run a command
+--   Type a command, such as next, options or way 52 40, and press Enter. Escape or B closes.
+--   Type help to see every command.
+--   Commands: %s
+--   With the game's gamepad interface on, slash commands are off: the game blocks gamepad actions after any addon command typed in chat. This box runs the same commands, such as next, options or way 52 40, without the chat. It also opens from the minimap button's menu.
+--   %s needs the keyboard and mouse. With the game's gamepad interface on, Tetris is the game that plays.
+--   RB close
+--   On a flight with a minute or more to go, Polestar offers a game to play while you wait: Freedoom Arcade by petllama (three levels of Freedoom, or the whole game when the Freedoom Arcade addon is installed), Sky Jewels by RikyZ90, a match-three game, or Tetris by beemerwt. The card under the flight timer plays the one you pick. 10 seconds before you land, the game is saved, paused and closed. /polestar arcade, /polestar jewels and /polestar tetris open them any time.
+-- Machine-translated, to be reviewed (#3701 Free mode, the finished-quest guide #2486 and the other lines new on
+-- next since 0.4.3, 26 Nov 2026):
+-- translated by an AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native
+-- speaker's check. Reviewing one: keep or fix its line below, and take its key off this list.
+--   %d quests for your level, %d of them here.
+--   %d quests for your level, all here.
+--   1 quest for your level: %s gives it.
+--   About %s XP a minute
+--   Bring back left-out quests (%d)
+--   Free mode can't start: its folder Polestar_FreeMode or the Codex is missing or turned off.
+--   Free mode starts after combat.
+--   Free mode stops listing this quest. The menu's Bring back left-out quests lists it again.
+--   Free mode takes this quest first, whatever the order.
+--   Free mode
+--   Leave out of Free mode
+--   Low drop rate: %s
+--   Most XP a minute first
+--   Nearest first
+--   No quests to lead to
+--   Or follow your own quests: Free mode
+--   Order: most XP a minute first
+--   Order: nearest first
+--   Pick up quests and Free mode leads you to them.
+--   Pin to the top
+--   Quests for your level
+--   The XP each hand-in pays, and a collect whose items rarely drop says so.
+--   The hand-in guide could not load. Check that the Polestar_FreeMode addon is installed and enabled.
+--   Unpin
+--   Which quest first
+--   With no quest near, the zone with the most quests for your level comes first, the arrow to its givers.
+--   XP and drop rates
+--   Your own quests as a guide, in a tab of its own: the arrow leads to the nearest one, then the next (/polestar free). Press again to go back to your guide.
+--   Your own quests as a guide: the arrow leads to the nearest one, then the next.
+--   Zone hints
+--   No quests in your log are ready to hand in.
+--   Wait until combat ends to load the quest data.
+--   Travel time to this hand-in is unknown. Its location is still shown.
+--   Hand-ins without a known location
+--   Refining the travel order. Travel times are estimates.
+--   Travel estimates are incomplete. The order uses the estimates available and approximate distances.
+--   Waiting for your quest log.
+--   The hand-in guide could not load. Check that the Polestar_Codex addon is installed and enabled.
+--   Guide me opens a travel order for all finished quests in your log, including those kept for a later guide.
+--   Every finished quest in your log, including those on your route. Guide me estimates a travel order; quests with unknown locations stay listed for manual hand-in. A grey one gives almost no XP any more.
+--   Quest log notices
+--   The lines about your quest log: quests that aren't part of your route, on the step and when a guide is complete, and finished quests no guide ahead takes in. Off, the guide window's menu still has Clean up quest log and Hand in finished quests.
+--   Buy a rune at %s
+--   Buy a rune and cast %s to save about %s
+--   You are out of Runes of Teleportation and this vendor sells them: buying one and teleporting beats the flight on your route.
+--   %s: optional class quests
+--   For a Mage with no Rune of Teleportation, also a vendor nearby who sells one, when buying it and teleporting beats the route.
+--   Start quest guide
+--   Click to show quest guide actions.
+--   A guide to the items 1 quest in your log needs from where it is given, ending at the entrance.
+--   A guide to the items %d quests in your log need from where they are given, ending at the entrance.
+--   Profession routes: based on the guides by Peter at WoW-Professions.com.
+-- Machine-translated, to be reviewed (#2576 auction house prices, 27 Nov 2026): translated by an AI model (Claude Opus 5.5)
+-- and waiting for a native speaker's check. Reviewing one: keep or fix its line below, and take its key off this list.
+--   Optional: buy at the auction house (/polestar ah)
+--   Auctionator estimate: %s
+--   %s (%d still unpriced)
+--   The auction house is unavailable to Self-Found characters.
+--   No cached price
+--   No cached prices for the remaining quest items.
+--   Partial estimate for remaining quest items: %s
+--   Estimated total for remaining quest items: %s
+-- Machine-translated, to be reviewed (the Free mode page, the hand-in row and Import in Settings, 26 Nov 2026):
+-- Machine-translated, to be reviewed (the Free mode page and Import in Settings, 26 Nov 2026):
+-- translated by an AI model (Claude Sonnet 5.5) in this file's own wording, and waiting for a native
+-- speaker's check. Reviewing one: keep or fix its line below, and take its key off this list.
+--   Import a guide
+--   Click to unpin it from Free mode
+--   Click to make it Free mode's first quest
+--   Hand in finished quests
+--   The shortest trip through the hand-ins of every finished quest in your log, in a guide of its own.
+--   Leave out a zone
+--   Leave out group quests
+--   Quests that take a group: an elite, a boss or an instance.
+--   In Free mode. Click to leave it out.
+--   Bring back
+--   Leave out
+--   Your quests
+--   Open Settings, Community guides, Import a guide; import clear / import delete <id>: remove imports
+--   This is a guide import string: paste it under Settings, Community guides, Import a guide.
+-- Machine-translated, to be reviewed (Free mode's Balanced order and its why line, 0.4.4, 26 Nov 2026):
+-- translated by an AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native
+-- speaker's check. Reviewing one: keep or fix its line below, and take its key off this list.
+--   Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes.
+--   Free mode: follow your own quests (on, off, balanced, nearest, xp)
+--   pinned
+--   %d hand-ins at one stop
+--   %d of your quests here
+--   hand-in on the way
+--   started
+--   nearest
+--   most XP for the trip
+--   kept while you walk
+--   Why %s first: %s
+--   Order: balanced
+--   ready to hand in
+-- Machine-translated, to be reviewed (the Free mode page by who arrives, its start line, the way back and the running figure, 0.4.4, 26 Nov 2026):
+-- translated by an AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native
+-- speaker's check. Reviewing one: keep or fix its line below, and take its key off this list.
+--   About %s, %d stops
+--   About %s, 1 stop
+--   About Free mode
+--   Any quest, anywhere: Free mode follows your quest log, not a guide.
+--   Every quest of a zone at once. Bring one back from Left out.
+--   Free mode is on · following %d quests
+--   Free mode is on · following 1 quest
+--   Free mode page
+--   Hand in to %s
+--   Left out
+--   Pick up whatever quests you like. Free mode puts them in a smart order and the arrow takes you through them, one after another.
+--   Polestar plans the order
+--   Quest your own way
+--   Ready
+--   Start Free mode
+--   The arrow leads
+--   The best trip first: XP for the walk, quests started and stops shared.
+--   The best trip for the walk, planned again whenever your log changes.
+--   The most XP for each minute of walking and work first.
+--   The quest you reach soonest first, its neighbours after it.
+--   To each objective and hand-in in turn, as in any guide.
+--   Why first: %s
+--   With your %d quests, Free mode starts with %s.
+--   With your quest, Free mode starts with %s.
+--   You pick up quests
+--   You're in Free mode: your own quests, planned for you.
+--   Your own quests, planned for you.
+--   Your own quests, planned for you: pick up what you like, Polestar orders them and the arrow leads.
+--   Your quests in Free mode
+-- Machine-translated, to be reviewed (the Free mode section's three pages, Turn on and Turn off, 0.4.4, 27 Nov 2026):
+-- translated by an AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native
+-- speaker's check. Reviewing one: keep or fix its line below, and take its key off this list.
+--   Activate Free mode
+--   Back to your guide
+--   Doing your own thing
+--   Finished quests become stops on the trip: you hand them in as you pass.
+--   Free mode is leading you to %s
+--   Free mode is off · the order it would take
+--   Free mode would start with %s
+--   Hand in on the way
+--   How Free mode works
+--   Leaves you with no guide open: pick one under Guides.
+--   Main page
+--   No route to keep to: pick up what looks fun and Polestar finds the way.
+--   Off your guide's route
+--   Pick up anything
+--   Polestar orders it
+--   Questing with friends
+--   Quests your guide doesn't have, or a zone it skips: Free mode takes them all.
+--   Take what the group takes, and the arrow leads you through all of it.
+--   Takes you back to %s
+--   Then %s
+--   Then %s and %d more
+--   Turn Free mode off on its Main page or from the guide window's menu: the arrow goes back to the guide you had open, where you left it.
+--   Turn it off any time, here or from the guide window's menu.
+--   Turn off Free mode
+--   Turn on Free mode
+--   When to use it
+--   Your own quests as a guide, in a tab of its own: the arrow takes them in the order that gets the most done for the walk, or nearest first, or the most XP a minute. Turn it on and off on its Main page, from the guide window's menu or with /polestar free.
+--   Your quests in Free mode's order, which quest first and the quests left out.
+-- Machine-translated, to be reviewed (guide kinds and the long farm line, 26 Nov 2026): translated by an AI
+-- model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
+-- keep or fix its line below, and take its key off this list.
+--   next stretch to %d
+--   step %d needs level %d (%s)
+--   step %d needs level %d
+--   Nearest %s trainer
+--   Most of it drops as you level %s
+--   A long farm: most of it drops as you level
+--   or the Auction House
+-- Machine-translated, to be reviewed (dungeon guides and the dungeon tracker, 26 Nov 2026): translated by an AI
+-- model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
+-- keep or fix its line below, and take its key off this list.
+--   Level %d: come back at %d
+--   Needs %s
+--   A guide to the key or attunement you still need, ending at the entrance.
+--   1 of this dungeon's quests is left out because you skipped it
+--   %d of this dungeon's quests are left out because you skipped them
+--   Review
+--   instances this hour: %d of %d
+--   %d / %d bosses
+--   All %d quests ready to turn in: hand them in after the run
+--   Every boss is down
+--   Its quest is ready to turn in: hand it in after the run
+--   Loot %s
+--   Next: %s · then %s
+--   Quests here
+--   for your quest
+--   from %s: it starts a quest
+--   in kill order
+--   loot it
+--   starts a quest
+--   Loot now
+--   %s · quests
+--   Also show it, with its bosses alone, in a dungeon where you hold none of its quests.
+--   Dungeon tracker
+--   Inside a dungeon or raid where you hold its quests: what is left for them, the bosses in kill order, and what to loot. It docks into the guide window when that is shown.
+--   Only the objectives still open and the next two bosses.
+--   Only what's left
+--   The size of the dungeon's name and the headings against Polestar's text size.
+--   Without quests too
+--   dungeon tracker
+--   %s / %s for %s
 
+-- Machine-translated, to be reviewed (node spawn markers and fishing waters, 29 Nov 2026): translated by an AI model
+-- (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
+-- its line below, and take its key off this list.
+--   %s spawns on your map and minimap
+--   1 beast, level %d-%d
+--   1 beast, level %d
+--   1 beast
+--   1 herb
+--   1 pool
+--   1 vein
+--   Ore
+--   Herb
+--   Beast
+--   %s spawns on your map
+--   level %d-%d
+--   Herbs show on your minimap
+--   Veins show on your minimap
+--   %s, level %d-%d
+--   %s, level %d
+--   %d beasts, level %d-%d
+--   %d beasts, level %d
+--   %d beasts
+--   %d herbs
+--   %d pools
+--   %d veins
+--   About %s
+--   Fish for %s
+--   %s near %s, %s
+--   %s in %s
+--   %s spawns hidden
+--   Fishing pool
+--   Spawn point
+--   Show node spawns for my gathering guides
+--   While a gathering guide is open, its step's ore veins, herbs, fishing pools or beasts show where they spawn: their icons on zone maps, thin rings on the minimap (the game's tracking shows through them where one is up).
+--   Fish here until %d
+--   Fish here
+--   A water opens at Fishing %d
+--   No safe water yet
+--   No safe herbs yet
+--   No safe beasts yet
+--   No safe veins yet
+--   %s from level %d
+--   from level %d
+--   Off in Settings
+--   Show this guide's node spawns
+--   North %s
+--   Northeast %s
+--   East %s
+--   Southeast %s
+--   South %s
+--   Southwest %s
+--   West %s
+--   Northwest %s
+--   Gather and mine
+--   %s, %s and %d more
+--   %d herbs and veins
+--   No safe herbs or veins yet
+--   Herb and ore
+--   Herbs and veins show on your minimap
+--   the same, until %d
+-- Machine-translated, to be reviewed (gathering areas, 28 Nov 2026): translated by an AI model (Claude Opus 5.5)
+-- in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix its line below,
+-- and take its key off this list.
+--   Roam %s for beasts (level %d-%d)
+--   Roam %s for beasts (level %d)
+--   Roam %s for beasts
+--   Loot, then skin them
+--   Roam %s for %s
+--   Roam %s for herbs
+--   Roam %s for ore
+--   Kill and skin it
+--   safe from %d
+--   you're here
+--   %s is picked clean for now
+--   %s is hunted out for now
+--   %s is mined out for now
+--   Try %s next
+--   Best
+--   Roam near %s, %s, for beasts (level %d-%d)
+--   Roam near %s, %s, for beasts (level %d)
+--   Roam near %s, %s, for beasts
+--   Roam near %s, %s, for %s
+--   Roam near %s, %s, for herbs
+--   Roam near %s, %s, for ore
+--   Near %s, %s, is picked clean for now
+--   Near %s, %s, is hunted out for now
+--   Near %s, %s, is mined out for now
+--   Try near %s, %s, next
+--   Near %s, %s
+
+-- Machine-translated, to be reviewed (the profession and reputation guides' window, 26 Nov 2026): translated by an
+-- AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
+-- keep or fix its line below, and take its key off this list.
+--   Smelt
+--   %d made
+--   %d ready
+--   %s a turn-in
+--   about %d to go
+--   Learn %s first
+--   Orange: every craft gives a point
+--   Yellow: most crafts give a point
+--   Green: few crafts give a point
+--   Craft %s
+--   Get %s
+--   Mine %s
+--   Gather %s
+--   Skin %s
+--   Pick one way
+--   All bought
+--   %d to buy
+--   Step %s
+--   needs level %d
+--   about %s at your last search
+--   %s more
+--   %s more, about %s at your last search
+--   Buy it at the Auction House
+--   Buy it from %s
+--   Buy it from a vendor
+--   Buy list
+--   Buy the whole list
+--   Craft %s until %d
+--   Disenchant green armour
+--   Farm it
+--   Fish it
+--   Get %d %s
+--   Make it
+--   Mine it
+--   Not learned yet
+--   Gather it
+--   Pick one way:
+--   Requires Level %d-%d
+--   Shopping list
+--   about %d an hour
+--   about %d min for the rest
+--   %s reached
+--   %s to %s
+--   %s to %s  \194\183  about %d turn-ins
+--   +%d each
+--   +%d once
+--   +%d reputation
+--   A long farm: bought instead
+--   Expert
+--   Green
+--   More reputation
+--   Next turn-in: %d more %s
+--   Open list
+--   Repeatable
+--   Turn in %d now
+--   once
+--   repeats
+--   %d more
+--   About %s for %d at your level.
+--   %d %s already made
+
+-- Machine-translated, to be reviewed (a paired profession guide's two skill meters, 27 Nov 2026): translated by an
+-- AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
+-- keep or fix its line below, and take its key off this list.
 local ns = Polestar
 if not (ns and ns.Names and ns.Names.Language and ns.Names.Language() == "frFR") then return end
 local L = ns.L
@@ -247,6 +997,7 @@ L["Learn"] = "Apprendre"
 L["until %s %d"] = "jusqu'à %s %d"
 L["until skill %d"] = "jusqu'à la compétence %d"
 L["Craft"] = "Fabriquer"
+L["Smelt"] = "Fondre"
 L["Reach %s with"] = "Atteindre %s avec"
 L["Explore"] = "Explorer"
 L["elite"] = "élite"
@@ -329,7 +1080,7 @@ L["Only if you skip %s"] = "Seulement si vous passez %s"
 L["Only if you run %s in your route"] = "Seulement si vous faites %s dans votre itinéraire"
 L["No Auction House for self-found characters"] = "Pas d'hôtel des ventes pour les personnages autonomes"
 L["Gathering this yourself"] = "Vous le récoltez vous-même"
-L["Bought at the Auction House: needs %s %d"] = "Acheté à l'hôtel des ventes : nécessite %s %d"
+L["Bought at the Auction House: needs %s skill %d"] = "Acheté à l'hôtel des ventes : nécessite la compétence %s %d"
 L["Bought at the Auction House: it drops from level %d"] = "Acheté à l'hôtel des ventes : tombe à partir du niveau %d"
 L["Bought at the Auction House: you're past its levels"] = "Acheté à l'hôtel des ventes : vous avez dépassé ses niveaux"
 L["Buying it at the Auction House"] = "Vous l'achetez à l'hôtel des ventes"
@@ -375,21 +1126,55 @@ L["Ride to the flight master"] = "Chevauchez jusqu'au maître de vol"
 L["Requires level %d: the guide comes back for it then"] = "Nécessite le niveau %d : le guide y reviendra alors"
 L["Requires level %d: kept for a later guide"] = "Nécessite le niveau %d : gardée pour un guide ultérieur"
 L["A guide later on your route takes this quest here: taken now, its step is done when you get there."] = "Un guide plus loin sur votre itinéraire prend cette quête ici : prise maintenant, son étape sera faite quand vous y arriverez."
--- L["For %s, later on your route."] = ""
--- L["kill %s as you meet them"] = ""
--- L["Escort, about %d min"] = ""
--- L["Escort"] = ""
--- L["%s; 1 in %d runs fails"] = ""
--- L["%s. Optional: the route doesn't need it."] = ""
--- L["Kept for %s"] = ""
--- L["Hand in %s to %s, who walks around here: look inside the circle on the map"] = ""
--- L["A quest you carry that the route does not work here: its work is nearby."] = ""
--- L["%s at %s"] = ""
+L["For %s, later on your route."] = "Pour %s, plus loin sur votre itinéraire."
+L["kill %s as you meet them"] = "tuez %s quand vous les croisez"
+L["Escort, about %d min"] = "Escorte, environ %d min"
+L["Escort"] = "Escorte"
+L["%s; 1 in %d runs fails"] = "%s ; 1 tentative sur %d échoue"
+L["%s. Optional: the route doesn't need it."] = "%s. Facultative : l'itinéraire n'en a pas besoin."
+L["Kept for %s"] = "Gardée pour %s"
+L["Hand in %s to %s, who walks around here: look inside the circle on the map"] = "Rendez %s à %s, qui se promène par ici : cherchez dans le cercle sur la carte"
+L["A quest in your log with an objective nearby that the route doesn't do here."] = "Une quête que vous avez et que l'itinéraire ne fait pas ici : son objectif est tout près."
+L["%s at %s"] = "%s à %s"
+L["Buy a rune at %s"] = "Acheter une rune auprès de %s"
+L["Buy a rune and cast %s to save about %s"] = "Achetez une rune et lancez %s pour gagner environ %s"
+L["You are out of Runes of Teleportation and this vendor sells them: buying one and teleporting beats the flight on your route."] = "Vous n'avez plus de Runes de téléportation et ce marchand en vend : en acheter une et vous téléporter bat le vol de votre itinéraire."
+-- L["%s, then fly to %s"] = ""
+-- L["%s, then take the boat to %s"] = ""
+-- L["%s, then take the zeppelin to %s"] = ""
+-- L["%s, then take the airship to %s"] = ""
+-- L["%s, then take the tram to %s"] = ""
+-- L["%s, then take the portal to %s"] = ""
+-- L["%s, then ride to %s"] = ""
+-- L["%s, then walk to %s"] = ""
+-- L["needs %s handed in"] = ""
+-- L["needs %s ready to hand in"] = ""
+-- L["needs %s in your quest log"] = ""
+-- L["only before %s is handed in"] = ""
+-- L["only without %s in your quest log"] = ""
+-- L["%s (%s guide)"] = ""
+-- L["Not for you: %s"] = ""
+-- L["Passed by the guide: its condition did not hold when you got there"] = ""
+-- L["For %s (levels %s), to carry until then"] = ""
+-- L["It opens a quest for %s: take it as you pass, and the dungeon's quest is ready when you get there."] = ""
+-- L["A quest for %s: take it as you pass, and it is in your log when you get there."] = ""
+L["Fish for %s"] = "Pêcher : %s"
+L["%s near %s, %s"] = "%s près de %s, %s"
+L["%s in %s"] = "%s à %s"
+L["Put %s on the pole"] = "Mettez %s sur la canne"
+L["North %s"] = "%s, nord"
+L["Northeast %s"] = "%s, nord-est"
+L["East %s"] = "%s, est"
+L["Southeast %s"] = "%s, sud-est"
+L["South %s"] = "%s, sud"
+L["Southwest %s"] = "%s, sud-ouest"
+L["West %s"] = "%s, ouest"
+L["Northwest %s"] = "%s, nord-ouest"
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "Choisissez une récompense pour rendre la quête."
 L["%s is an escort: it starts as soon as it is taken. Accept it yourself when your group is ready."] = "%s est une escorte : elle commence dès qu'elle est acceptée. Acceptez-la vous-même quand votre groupe est prêt."
--- L["Took %s now for %s, later on your route: this saves a trip back."] = ""
+L["Took %s now for %s, later on your route: this saves a trip back."] = "%s acceptée maintenant pour %s, plus loin sur votre itinéraire : cela vous évite un aller-retour."
 
 -- Core/Commands.lua
 L["Toggle guide window"] = "Afficher/masquer la fenêtre du guide"
@@ -397,6 +1182,7 @@ L["Next step"] = "Étape suivante"
 L["Previous step"] = "Étape précédente"
 L["Use quest item"] = "Utiliser l'objet de quête"
 L["Target quest mob"] = "Cibler le monstre de quête"
+L["Target and ping"] = "Cibler et pinger"
 L["Use Hearthstone"] = "Utiliser la pierre de foyer"
 L["Step action: NPC, quest item, mob or Hearthstone"] = "Action de l'étape : PNJ, objet de quête, monstre ou pierre de foyer"
 L["Use the route's Hearthstone or teleport"] = "Utiliser la pierre de foyer ou la téléportation de l'itinéraire"
@@ -515,7 +1301,8 @@ L["Polestar is hidden, the arrow with it: \"Keep the arrow when hidden\" in the 
 L["Polestar is paused: the arrow follows the guide again once you leave the dungeon alive, or after /polestar resume."] = "Polestar est en pause : la flèche suit de nouveau le guide dès que vous quittez le donjon en vie, ou après /polestar resume."
 
 -- Nav/Arrow.lua
-L["The last steps here aren't mapped"] = "Les derniers pas ici ne sont pas cartographiés"
+L["Fish here until %d"] = "Pêchez ici jusqu'à %d"
+L["Fish here"] = "Pêchez ici"
 L["Search here"] = "Cherchez ici"
 L["Arrived"] = "Arrivé"
 L["Click the arrow for the next spot"] = "Cliquez sur la flèche pour le point suivant"
@@ -529,10 +1316,29 @@ L["Click for the next spot."] = "Cliquez pour le point suivant."
 L["Shift-drag to move."] = "Maj-glisser pour déplacer."
 L["No waypoint"] = "Aucun point de passage"
 L["Arrived underwater"] = "Arrivé sous l'eau"
--- L["Under water nearby: swim down to it"] = ""
--- L["%d yd below you: swim down"] = ""
+L["Under water nearby: swim down to it"] = "Sous l'eau, tout près : nagez jusqu'en bas"
+L["%d yd below you: swim down"] = "%d m sous vous : nagez vers le bas"
+L["Roam %s for beasts (level %d-%d)"] = "Parcourez %s à la recherche de bêtes (niveau %d-%d)"
+L["Roam %s for beasts (level %d)"] = "Parcourez %s à la recherche de bêtes (niveau %d)"
+L["Roam %s for beasts"] = "Parcourez %s à la recherche de bêtes"
+L["Loot, then skin them"] = "Fouillez-les, puis dépecez-les"
+L["Roam %s for %s"] = "Parcourez %s à la recherche de %s"
+L["Roam %s for herbs"] = "Parcourez %s à la recherche d'herbes"
+L["Roam %s for ore"] = "Parcourez %s à la recherche de minerai"
+L["Roam near %s, %s, for beasts (level %d-%d)"] = "Parcourez les environs de %s, %s, à la recherche de bêtes (niveau %d-%d)"
+L["Roam near %s, %s, for beasts (level %d)"] = "Parcourez les environs de %s, %s, à la recherche de bêtes (niveau %d)"
+L["Roam near %s, %s, for beasts"] = "Parcourez les environs de %s, %s, à la recherche de bêtes"
+L["Roam near %s, %s, for %s"] = "Parcourez les environs de %s, %s, à la recherche de %s"
+L["Roam near %s, %s, for herbs"] = "Parcourez les environs de %s, %s, à la recherche d'herbes"
+L["Roam near %s, %s, for ore"] = "Parcourez les environs de %s, %s, à la recherche de minerai"
+L["Herbs show on your minimap"] = "Les herbes apparaissent sur votre minicarte"
+L["Veins show on your minimap"] = "Les filons apparaissent sur votre minicarte"
+L["Herbs and veins show on your minimap"] = "Les herbes et les filons apparaissent sur votre minicarte"
 
 -- Nav/Layers.lua
+L["%s spawns hidden"] = "Points d'apparition de %s masqués"
+L["Fishing pool"] = "Banc de poissons"
+L["Spawn point"] = "Point d'apparition"
 L["Spot %d of %d"] = "Point %d sur %d"
 L["It also spawns here"] = "Il apparaît aussi ici"
 L["Click to search here next"] = "Cliquez pour chercher ici ensuite"
@@ -627,16 +1433,19 @@ L["Ride to the cave mouth in %s"] = "Chevauchez jusqu'à l'entrée de la grotte,
 L["Ride to the entrance in %s"] = "Chevauchez jusqu'à l'entrée, à %s"
 L["Ride to the cave mouth"] = "Chevauchez jusqu'à l'entrée de la grotte"
 L["Ride to the entrance"] = "Chevauchez jusqu'à l'entrée"
--- L["Known flight paths forgotten: open a flight map on each continent to settle them again."] = ""
--- L["No flight paths known yet: open a flight map to record them."] = ""
--- L["Known flight paths (%d): %s"] = ""
--- L["List the flight paths Polestar knows you have (reset: forget them)"] = ""
--- L["Faster if you have the flight path at %s"] = ""
--- L["Ask %s to teleport you to %s"] = ""
--- L["Riding the boat to %s"] = ""
--- L["Riding the zeppelin to %s"] = ""
--- L["Riding the airship to %s"] = ""
--- L["Riding the tram to %s"] = ""
+L["Known flight paths forgotten: open a flight map on each continent to settle them again."] = "Trajets aériens connus oubliés : ouvrez une carte de vol sur chaque continent pour les enregistrer de nouveau."
+L["No flight paths known yet: open a flight map to record them."] = "Aucun trajet aérien connu pour l'instant : ouvrez une carte de vol pour les enregistrer."
+L["Known flight paths (%d): %s"] = "Trajets aériens connus (%d) : %s"
+L["List the flight paths Polestar knows you have (reset: forget them)"] = "Lister les trajets aériens que Polestar vous connaît (reset : les oublier)"
+L["Faster if you have the flight path at %s"] = "Plus rapide si vous avez le trajet aérien de %s"
+L["Ask %s to teleport you to %s"] = "Demandez à %s de vous téléporter à %s"
+L["Riding the boat to %s"] = "En bateau vers %s"
+L["Riding the zeppelin to %s"] = "En zeppelin vers %s"
+L["Riding the airship to %s"] = "En aéronef vers %s"
+L["Riding the tram to %s"] = "En tram vers %s"
+L["Wait %s for your Hearthstone, then hearth to %s"] = "Attendez %s votre pierre de foyer, puis pierre de foyer vers %s"
+L["Wait %s, then cast %s"] = "Attendez %s, puis lancez %s"
+L["%s ready in %s"] = "%s prêt dans %s"
 
 -- Nav/Journey.lua
 L["%s %d, %d"] = "%s %d, %d"
@@ -715,7 +1524,7 @@ L["Bullets"] = "Balles"
 L["Bows & guns"] = "Arcs et armes à feu"
 L["Usage: /polestar near trainer [profession] | class | weapon | repair | reagents | vendor | food | general | arrows | bullets | ranged | innkeeper | bank | mailbox | auction | flight | stable"] = "Utilisation : /polestar near trainer [métier] | class | weapon | repair | reagents | vendor | food | general | arrows | bullets | ranged | innkeeper | bank | mailbox | auction | flight | stable"
 L["Transmogrifier"] = "Transmogrificateur"
--- L["No %s for your side."] = ""
+L["No %s for your side."] = "Aucun %s pour votre camp."
 
 -- Nav/Prompts.lua
 L["Right-click to skip this leg."] = "Clic droit pour passer ce tronçon."
@@ -750,8 +1559,10 @@ L["Airship to %s"] = "Aéronef pour %s"
 -- Quests/Tracker.lua
 L["Done"] = "Fait"
 L["Not done"] = "Non fait"
--- L["Hand-ins"] = ""
--- L["Objectives"] = ""
+L["Hand-ins"] = "Quêtes à rendre"
+L["Objectives"] = "Objectifs"
+L["Click to unpin it from Free mode"] = "Cliquez pour la désépingler du mode libre"
+L["Click to make it Free mode's first quest"] = "Cliquez pour que le mode libre prenne cette quête en premier"
 
 -- Quests/Tooltips.lua
 L["Starts a quest"] = "Débute une quête"
@@ -817,6 +1628,15 @@ L["Quest givers and turn-ins"] = "Donneurs de quêtes et quêtes à rendre"
 L["On an NPC, name the quests it has for you now and the finished quests you can hand in to it."] = "Sur un PNJ, nommer les quêtes qu'il a pour vous maintenant et les quêtes terminées que vous pouvez lui rendre."
 L["Replace the game's quest lines"] = "Remplacer les lignes de quête du jeu"
 L["On mobs and objects, leave out the game's own lines for the quests these tooltips name, so each quest shows once. In a group the game's lines stay: they show your party's progress."] = "Sur les monstres et les objets, omettre les lignes du jeu pour les quêtes que ces infobulles nomment, afin que chaque quête n'apparaisse qu'une fois. En groupe, les lignes du jeu restent : elles montrent la progression de votre groupe."
+L["Which quest first"] = "Quelle quête d'abord"
+L["Zone hints"] = "Indices de zone"
+L["With no quest near, the zone with the most quests for your level comes first, the arrow to its givers."] = "Sans quête à proximité, la zone qui a le plus de quêtes pour votre niveau passe en premier, la flèche vers ses donneurs de quêtes."
+L["XP and drop rates"] = "XP et taux de butin"
+L["The XP each hand-in pays, and a collect whose items rarely drop says so."] = "Les XP que rapporte chaque quête rendue, et un objectif de collecte dont les objets tombent rarement le signale."
+L["Your own quests as a guide, in a tab of its own: the arrow takes them in the order that gets the most done for the walk, or nearest first, or the most XP a minute. Turn it on and off on its Main page, from the guide window's menu or with /polestar free."] = "Vos propres quêtes comme guide, dans un onglet à part : la flèche les prend dans l'ordre qui avance le plus pour le trajet, ou la plus proche d'abord, ou le plus de XP par minute. Activez-le et désactivez-le sur sa page principale, depuis le menu de la fenêtre de guide ou avec /polestar free."
+L["Balanced: the XP a quest pays for the walk and the work left, more for a quest already started, quests sharing a place or mobs, and hand-ins on the way. Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes."] = "Équilibré : les XP d'une quête rapportés au trajet et au travail qui reste, davantage pour une quête déjà commencée, pour des quêtes qui partagent un lieu ou des ennemis et pour les rendus sur le chemin. La plus proche d'abord : la quête que vous atteignez le plus vite, puis ses voisines. Le plus de XP par minute d'abord : les XP d'une quête rapportés au trajet et au travail qu'elle demande."
+-- L["Guides for each quest"] = ""
+-- L["Name the Polestar guides that pick up, work or hand in a quest: on its tooltips, under its details, and as a mark after its title in the quest log, the tracker and quest givers' lists."] = ""
 
 -- Quests/Party.lua
 L["%s done"] = "%s : fait"
@@ -889,7 +1709,7 @@ L["%s is on Polestar %s: your guides can differ."] = "%s utilise Polestar %s : v
 L["Party sync is on: you and your party see each other's quest progress. Turn it off in Settings."] = "La synchro de groupe est active : vous et votre groupe voyez la progression de quêtes des uns et des autres. Désactivez-la dans les Réglages."
 L["Up to 10 hidden addon whispers a session, to players of your faction you target or mouse over outside cities, combat and dungeons, and an answer to theirs: only the version number, so Polestar can tell you when a newer one is out. Off: none sent or answered."] = "Jusqu'à 10 chuchotements d'addon invisibles par session, aux joueurs de votre faction que vous ciblez ou survolez hors des villes, des combats et des donjons, et une réponse aux leurs : seulement le numéro de version, pour que Polestar puisse vous dire quand une version plus récente est sortie. Désactivé : rien n'est envoyé ni répondu."
 L["You asked a moment ago: wait 1 second."] = "Vous avez demandé il y a un instant : attendez 1 seconde."
--- L["With %s"] = ""
+L["With %s"] = "Avec %s"
 
 -- Gear/Gear.lua
 L["big upgrade"] = "grosse amélioration"
@@ -1109,6 +1929,7 @@ L["You can take the quest this item starts. Click to read it."] = "Vous pouvez p
 L["Folded: targets the first of %d names that is close. Left-click the Polestar mark to show them all."] = "Repliée : cible le premier des %d noms qui est à proximité. Clic gauche sur la marque Polestar pour tous les afficher."
 L["Click to target it. Shift-drag to move."] = "Cliquez pour le cibler. Maj-glisser pour déplacer."
 L["Click to target it. Drag to move."] = "Cliquez pour le cibler. Glissez pour déplacer."
+L["Right-click: target and ping for your group."] = "Clic droit : cibler et pinger pour votre groupe."
 L["Target list"] = "Liste de cibles"
 L["%s targets the first name in the list that is close."] = "%s cible le premier nom de la liste qui est à proximité."
 L["Bind a key to the target button (Options > Keybindings > Polestar, or hover this mark in Quick Keybind Mode) to target the first name in the list that is close."] = "Attribuez une touche au bouton de ciblage (Options > Raccourcis > Polestar, ou survolez cette marque en mode Raccourcis rapides) pour cibler le premier nom de la liste qui est à proximité."
@@ -1122,6 +1943,7 @@ L["Targets the first name in the list that is close. Click a name to target that
 L["Dragging the Polestar mark in combat places the buttons after the fight."] = "Si vous faites glisser la marque Polestar en combat, les boutons sont placés après le combat."
 L["Press to equip"] = "Appuyez pour équiper"
 L["Press to equip it."] = "Appuyez pour l'équiper."
+-- L["Click to disenchant it."] = ""
 
 -- QoL/XP.lua
 L["Level %d"] = "Niveau %d"
@@ -1304,7 +2126,6 @@ L["Pick what the step asks for"] = "Choisir ce que demande l'étape"
 L["At the step's NPC, picks the chat option the guide names, or opens the goods or training the step needs. Only on the step the guide is at. Hold Shift to choose yourself."] = "Auprès du PNJ de l'étape, choisit l'option de dialogue indiquée par le guide, ou ouvre les marchandises ou l'apprentissage dont l'étape a besoin. Seulement à l'étape où se trouve le guide. Maintenez Maj pour choisir vous-même."
 L["Picks the only option of NPCs without quests. Hold Shift to read it. Off, the game still skips some itself, Pick what the step asks for still picks the step's option, and flight masters follow Open the flight map."] = "Choisit l'unique option des PNJ sans quête. Maintenez Maj pour la lire. Désactivé, le jeu en passe encore certaines lui-même, « Choisir ce que demande l'étape » choisit toujours l'option de l'étape, et les maîtres de vol suivent « Ouvrir la carte de vol »."
 L["Click objectives to target"] = "Cibler en cliquant sur les objectifs"
-L["Clicking an objective row or NPC heading also targets its NPC outside combat, using the same marking settings as the Target button. This replaces your current target; a failed search clears it."] = "Un clic sur une ligne d'objectif ou sur le nom d'un PNJ en tête cible aussi ce PNJ hors combat, avec les mêmes réglages de marquage que le bouton de ciblage. Cela remplace votre cible actuelle ; une recherche infructueuse la retire."
 L["The target button and the step key put a raid icon on the mob and the NPC they target; out of combat, a press that finds neither clears your target. Pressing again never takes an icon off. In a party you don't lead, only a unit with no icon gets one; in a raid, only when you lead or assist."] = "Le bouton de ciblage et la touche d'étape placent une icône de raid sur le monstre et le PNJ qu'ils ciblent ; hors combat, un appui qui ne trouve ni l'un ni l'autre retire votre cible. Un nouvel appui ne retire jamais d'icône. Dans un groupe que vous ne menez pas, seule une unité sans icône en reçoit une ; en raid, seulement si vous êtes chef ou assistant."
 L["Ping what they target"] = "Pinger leurs cibles"
 L["Show quest-starting loot"] = "Afficher le butin qui lance une quête"
@@ -1325,7 +2146,6 @@ L["Button look"] = "Apparence des boutons"
 L["Size, spacing, layout, backing, text, opacity and glow of these buttons, with a live preview, on the Buttons page."] = "Taille, espacement, disposition, fond, texte, opacité et lueur de ces boutons, avec un aperçu en direct, sur la page Boutons."
 L["Targeting"] = "Ciblage"
 L["Rewards, buttons and tracker"] = "Récompenses, boutons et suivi"
-L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth. Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "Votre pierre de foyer parmi les boutons d'action, à côté des boutons d'objet de quête et de ciblage, quand le guide demande de l'utiliser. Raccourci possible. Le bouton de voyage sous la flèche a son propre interrupteur : désactiver celui-ci laisse l'autre actif."
 L["Under the arrow, while the route's next leg is your Hearthstone, a teleport or a portal: a button that casts it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = "Sous la flèche, quand le prochain tronçon de l'itinéraire est votre pierre de foyer, une téléportation ou un portail : un bouton qui le lance. Clic droit sur la flèche pour passer le tronçon. La pierre de foyer des boutons d'action a son propre interrupteur : désactiver celui-ci laisse l'autre actif."
 L["Hearthstone in the button set"] = "Pierre de foyer parmi les boutons d'action"
 L["Travel button under the arrow"] = "Bouton de voyage sous la flèche"
@@ -1333,7 +2153,6 @@ L["Game"] = "Jeu"
 L["Game options"] = "Options du jeu"
 L["Increase game image quality"] = "Améliorer la qualité d'image du jeu"
 L["Sharpens the game's image. Most noticeable when Render Scale is below 100%. This is a game setting: it stays until you turn it off here or in the console."] = "Rend l'image du jeu plus nette. Surtout visible quand l'échelle de rendu est sous 100%. C'est un réglage du jeu : il reste actif jusqu'à ce que vous le désactiviez ici ou dans la console."
-L["The target button and the step key ping the mob or NPC they target, so your group sees it behind rocks and buildings. Never in a raid unless you lead or assist. The rare buttons always ping."] = "Le bouton de ciblage et la touche d'étape pinguent le monstre ou le PNJ qu'ils ciblent, pour que votre groupe le voie derrière les rochers et les bâtiments. Jamais en raid, sauf si vous êtes chef ou assistant. Les boutons de rare pinguent toujours."
 L["Or bind keys for it in Key Bindings, Polestar: Mark as junk and Mark to keep mark the item under the cursor, and take that mark off again."] = "Ou attribuez-leur des touches dans Raccourcis, Polestar : Marquer comme camelote et Marquer à conserver marquent l'objet sous le curseur, puis retirent cette marque."
 L["Ctrl+Alt-click cycles"] = "Ctrl+Alt-clic fait défiler"
 L["Ctrl+Alt-click an item to mark it as junk, again to keep it, and again to clear it. Turn it off to mark items only with the Mark as junk and Mark to keep keys."] = "Ctrl+Alt-clic sur un objet pour le marquer comme camelote, encore une fois pour le garder, et encore une fois pour effacer la marque. Désactivez-le pour ne marquer les objets qu'avec les touches Marquer comme camelote et Marquer à conserver."
@@ -1357,8 +2176,10 @@ L["Name the one that's close"] = "Nommer celle qui est proche"
 L["With portraits, the name of the one close enough to target shows beside its face in a column, under it in a row (above it when the list goes up over the buttons)."] = "Avec les portraits, le nom de celle qui est assez proche pour être ciblée s'affiche à côté de son visage en colonne, en dessous en rangée (au-dessus quand la liste monte par-dessus les boutons)."
 L["Equip a spare bag first"] = "Équiper d'abord un sac de rechange"
 L["When your bags are nearly full and a bag sits in them while a bag slot is empty, the bag button and the guide window offer to put it on before any junk. Nothing happens until you press."] = "Quand vos sacs sont presque pleins et qu'ils contiennent un sac alors qu'un emplacement de sac est vide, le bouton de sac et la fenêtre du guide proposent de l'équiper avant toute camelote. Rien ne se passe avant que vous appuyiez."
--- L["Step errands"] = ""
--- L["Level pace"] = ""
+L["Step errands"] = "Courses de l'étape"
+L["Level pace"] = "Rythme de niveau"
+-- L["Clicking an objective row, an NPC heading or a While you're here line also targets its mob or NPC outside combat, using the Target button's marking settings. This replaces your current target. A failed search clears it."] = ""
+L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "Votre pierre de foyer parmi les boutons d'action, à côté des boutons d'objet de quête et de ciblage, quand le guide demande de l'utiliser ; et, quand la prochaine étape de l'itinéraire est une téléportation de classe ou la pierre de foyer, ce sort (le bouton de voyage sous la flèche s'efface alors). Raccourci possible. Le bouton de voyage sous la flèche a son propre interrupteur : désactiver celui-ci laisse l'autre actif."
 
 -- Lookup/Sources.lua
 L["Alliance only"] = "Alliance uniquement"
@@ -1401,7 +2222,7 @@ L["Tailoring"] = "Couture"
 L["Cooking"] = "Cuisine"
 L["Fishing"] = "Pêche"
 L["First Aid"] = "Secourisme"
--- L["%s walks around here: look inside the circle on the map"] = ""
+L["%s walks around here: look inside the circle on the map"] = "%s se promène par ici : cherchez dans le cercle sur la carte"
 
 -- Lookup/Guide.lua
 L["Lookup is turned off (Settings > Discovery > Lookup)."] = "La recherche est désactivée (Réglages > Découverte > Recherche)."
@@ -1421,6 +2242,7 @@ L["Chain: finished, %d skipped"] = "Suite : terminée, %d passée(s)"
 L["Chain: all %d done"] = "Suite : les %d faites"
 L["Chain: %d of %d"] = "Suite : %d sur %d"
 L["Only visible while dead: die nearby and talk to them as a ghost, or skip this quest."] = "Visible seulement une fois mort : mourez à proximité et parlez-lui en fantôme, ou passez cette quête."
+L["Only visible while dead: die nearby and talk to them as a ghost."] = "Visible seulement une fois mort : mourez à proximité et parlez-lui en tant que fantôme."
 
 -- Lookup/Spotter.lua
 L["From"] = "Provenance"
@@ -1464,7 +2286,6 @@ L["Dungeons are turned off (Settings > Discovery > Lookup)."] = "Les donjons son
 -- Dungeons/Pickup.lua
 L["Quest giver"] = "Donneur de quête"
 L["In your log already: %s"] = "Déjà dans votre journal : %s"
-L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] = "Après le donjon : choisissez Rendre les quêtes à la fin de ce guide ou sur la page du donjon."
 L["%s: pick up the quests"] = "%s : prendre les quêtes"
 L["Pick up the quests from level %d"] = "Prendre les quêtes à partir du niveau %d"
 L["Pick up the quests (%d now · %d at level %d)"] = "Prendre les quêtes (%d maintenant · %d au niveau %d)"
@@ -1476,7 +2297,11 @@ L["Level %d: you can take %s now. Its giver is marked on your map; pick up the q
 L["Leads to %s."] = "Mène à %s."
 L["Needed for %s."] = "Requise pour %s."
 L["%s offers one of these a week: take it if it is this week's."] = "%s propose une de ces quêtes par semaine : prenez-la si c'est celle de cette semaine."
-L["%d of this guide's %d steps are prerequisite quests (about %s)."] = "%d des %d étapes de ce guide sont des quêtes prérequises (environ %s)."
+L["After the run: Hand in the quests"] = "Après le donjon : Rendre les quêtes"
+L["Prerequisite quests first, about %s."] = "D'abord des quêtes prérequises, environ %s."
+-- L["Get the %s for the pad to %s"] = ""
+-- L["Unlocks a teleport to %s from %s"] = ""
+-- L["Unlocks a teleport to %s from %s. Saves about %d min."] = ""
 
 -- Dungeons/Handin.lua
 L["Not finished yet: %s"] = "Pas encore terminée : %s"
@@ -1487,6 +2312,8 @@ L["None of this dungeon's quests is in your log."] = "Aucune quête de ce donjon
 L["Not finished yet: %s."] = "Pas encore terminée : %s."
 L["Turned in inside the dungeon: %s."] = "Rendue dans le donjon : %s."
 L["Where it is turned in is not known: %s."] = "Lieu de rendu inconnu : %s."
+-- L["Next run: %s in %s."] = ""
+-- L["Hand it in to %s."] = ""
 
 -- Dungeons/Attune.lua
 L["%s drops it inside %s."] = "%s le laisse tomber dans %s."
@@ -1504,14 +2331,14 @@ L["Opens the inner doors of Dire Maul's North and West wings."] = "Ouvre les por
 L["Opens Gnomeregan's back door, the Workshop entrance."] = "Ouvre la porte arrière de Gnomeregan, l'entrée de l'Atelier."
 L["Opens the doors of the Armory and the Cathedral."] = "Ouvre les portes de l'Armurerie et de la Cathédrale."
 L["Rings the gong by the sacred pool in Zul'Farrak to call Gahz'rilla; one mallet does it for the group. Qiaga the Keeper (elite) on top of the Altar of Zul in the Hinterlands drops the Sacred Mallet: use it at the altar at the very top of Jintha'Alor and it becomes the Mallet of Zul'Farrak. Both places are full of elites."] = "Fait sonner le gong près du bassin sacré de Zul'Farrak pour appeler Gahz'rilla ; un seul maillet suffit pour le groupe. Qiaga la Gardienne (élite), au sommet de l'autel de Zul dans les Hinterlands, lâche le Maillet sacré : utilisez-le sur l'autel tout en haut de Jintha'Alor et il devient le Maillet de Zul'Farrak. Les deux endroits sont pleins d'élites."
--- L["Opens the gate of the Horde's way into the City of Dalaran; one key opens it for the group. The Image of Archmage Modera gives it with Heart of Disruption: keep that quest in your log until you are inside. The Alliance walks in through the sewer pipe in Cantrips & Crows."] = ""
--- L["Calls up Lyn the Ignored, a hidden boss, at the summoning circle in the City of Dalaran's Underbelly, in the small room past Atrexis the Grave Knight. The Black Tome lies on a table up the stairs behind Archmage Arugal in Shadowfang Keep; use it at the Ambermill Leyline Focus, the blue crystal beside Archmage Ataeric in Ambermill's town hall, and it becomes the Tome of Dalaran."] = ""
--- L["Opens a portal from the first khan's spot in Maraudon's outer caves to Earth Song Falls in inner Maraudon; the group walks through it. Celebras the Redeemed makes it once Celebras the Cursed is dead inside."] = ""
--- L["Opens the way into the upper area of Krol'dok Stronghold. Tunk, by the smithy near War Handler Ashka, drops the Krol'dok Moulding; Alphonse Dumas in Farholde Keep forges the key from it with 4 Thick Leather and 12 Iron Bars."] = ""
--- L["Opens the way into the upper area of Krol'dok Stronghold. Tunk, by the smithy near War Handler Ashka, drops the Krol'dok Moulding; Kreza Darkthorn in Rog'mar forges the key from it with 4 Thick Leather and 12 Iron Bars."] = ""
--- L["Use %s beside %s: it becomes %s."] = ""
--- L["Keep %s in your quest log until you are inside: taking it gives you %s, and dropping the quest takes it back."] = ""
--- L["Not open on Forever yet: the attunement is ready for when it opens."] = ""
+L["Opens the gate of the Horde's way into the City of Dalaran; one key opens it for the group. The Image of Archmage Modera gives it with Heart of Disruption: keep that quest in your log until you are inside. The Alliance walks in through the sewer pipe in Cantrips & Crows."] = "Ouvre la grille de l'accès de la Horde à la Cité de Dalaran ; une clé l'ouvre pour tout le groupe. Image of Archmage Modera la donne avec Heart of Disruption : gardez cette quête dans votre journal jusqu'à ce que vous soyez à l'intérieur. L'Alliance entre par le tuyau des égouts dans Cantrips & Crows."
+L["Calls up Lyn the Ignored, a hidden boss, at the summoning circle in the City of Dalaran's Underbelly, in the small room past Atrexis the Grave Knight. The Black Tome lies on a table up the stairs behind Archmage Arugal in Shadowfang Keep; use it at the Ambermill Leyline Focus, the blue crystal beside Archmage Ataeric in Ambermill's town hall, and it becomes the Tome of Dalaran."] = "Fait apparaître Lyn l'Ignoré, un boss caché, au cercle d'invocation de l'Underbelly de la Cité de Dalaran, dans la petite salle après Atrexis le Chevalier de la tombe. Le Tome noir est posé sur une table en haut des escaliers derrière l'Archimage Arugal au Donjon d'Ombrecroc ; utilisez-le sur l'Ambermill Leyline Focus, le cristal bleu près de l'Archimage Ataeric dans la mairie de Moulin-de-l'Ambre, et il devient le Tome de Dalaran."
+L["Opens a portal from the first khan's spot in Maraudon's outer caves to Earth Song Falls in inner Maraudon; the group walks through it. Celebras the Redeemed makes it once Celebras the Cursed is dead inside."] = "Ouvre un portail depuis l'emplacement du premier khan, dans les grottes extérieures de Maraudon, jusqu'à Earth Song Falls, au cœur de Maraudon ; le groupe le traverse. Celebras le Racheté le crée une fois Celebras le Maudit mort à l'intérieur."
+L["Opens the way into the upper area of Krol'dok Stronghold. Tunk, by the smithy near War Handler Ashka, drops the Krol'dok Moulding; Alphonse Dumas in Farholde Keep forges the key from it with 4 Thick Leather and 12 Iron Bars."] = "Ouvre l'accès à la partie haute du Bastion Krol’dok. Tunk, près de la forge à côté de War Handler Ashka, laisse tomber le Moulage krol’dok ; Alphonse Dumas, au Donjon de Fort-Lointain, en forge la clé avec 4 Cuir épais et 12 Barre de fer."
+L["Opens the way into the upper area of Krol'dok Stronghold. Tunk, by the smithy near War Handler Ashka, drops the Krol'dok Moulding; Kreza Darkthorn in Rog'mar forges the key from it with 4 Thick Leather and 12 Iron Bars."] = "Ouvre l'accès à la partie haute du Bastion Krol’dok. Tunk, près de la forge à côté de War Handler Ashka, laisse tomber le Moulage krol’dok ; Kreza Sombreronce, à Rog’mar, en forge la clé avec 4 Cuir épais et 12 Barre de fer."
+L["Use %s beside %s: it becomes %s."] = "Utilisez %s près de %s : il devient %s."
+L["Keep %s in your quest log until you are inside: taking it gives you %s, and dropping the quest takes it back."] = "Gardez %s dans votre journal des quêtes jusqu'à ce que vous soyez à l'intérieur : l'accepter vous donne %s, et abandonner la quête vous le reprend."
+L["Not open on Forever yet: the attunement is ready for when it opens."] = "Pas encore ouvert sur Forever : l'accès est prêt pour son ouverture."
 
 -- UI/UI.lua
 L["Map %d"] = "Carte %d"
@@ -1587,14 +2414,25 @@ L["%s has %s"] = "%s en a %s"
 L["%s to buy"] = "%s à acheter"
 L["(only %s listed)"] = "(seulement %s en vente)"
 L["(old price)"] = "(ancien prix)"
--- L["Elites nearby"] = ""
--- L["Group, or careful: a group quest, yours to do or skip"] = ""
--- L["Group, or careful: an escort that can go wrong"] = ""
--- L["Group, or careful: elites at your level or above"] = ""
--- L["Group, or careful: a group is advised"] = ""
--- L["Careful: elites nearby"] = ""
--- L["Careful: elites, below your level"] = ""
--- L["%s · kept for %s"] = ""
+L["Elites nearby"] = "Élites à proximité"
+L["Group, or careful: a group quest, yours to do or skip"] = "Groupe, ou prudence : une quête de groupe, à faire ou à passer selon vous"
+L["Group, or careful: an escort that can go wrong"] = "Groupe, ou prudence : une escorte qui peut mal tourner"
+L["Group, or careful: elites at your level or above"] = "Groupe, ou prudence : des élites de votre niveau ou plus"
+L["Group, or careful: a group is advised"] = "Groupe, ou prudence : un groupe est conseillé"
+L["Careful: elites nearby"] = "Prudence : élites à proximité"
+L["Careful: elites, below your level"] = "Prudence : élites, sous votre niveau"
+L["%s · kept for %s"] = "%s · gardée pour %s"
+L["No farm at your level: %d levels above you"] = "Aucun lieu de farm à votre niveau : %d niveaux au-dessus"
+L["1 level above you: careful"] = "1 niveau au-dessus : prudence"
+L["about %d kills, %d min"] = "environ %d victimes, %d min"
+L["about %d kills"] = "environ %d victimes"
+L["or %s (%s)"] = "ou %s (%s)"
+L["Most of it drops as you level %s"] = "L'essentiel tombe pendant que vous montez les niveaux %s"
+L["A long farm: most of it drops as you level"] = "Farm long : l'essentiel tombe pendant que vous montez de niveau"
+L["or the Auction House"] = "ou l'hôtel des ventes"
+L["or %s"] = "ou %s"
+L["Optional: buy at the auction house (/polestar ah)"] = "Facultatif : acheter à l'hôtel des ventes (/polestar ah)"
+-- L["%s, outside the instance"] = ""
 
 -- UI/GuideFrame.lua
 L["Location"] = "Lieu"
@@ -1666,7 +2504,6 @@ L["Finish %s first: the guide picks up by itself then."] = "Terminez d'abord %s 
 L["Guide complete"] = "Guide terminé"
 L["Choose where to level next."] = "Choisissez où progresser ensuite."
 L["Choose your path"] = "Choisissez votre voie"
-L["After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there."] = "Après le donjon : un guide vers les lieux où rendre ses quêtes, et les suites sur place."
 L["Hand in the quests"] = "Rendre les quêtes"
 L["Up next"] = "À suivre"
 L["Continue"] = "Continuer"
@@ -1752,6 +2589,10 @@ L["Quest log full: this step takes %d, and there is room for %d."] = "Journal de
 L["Room to make: %s"] = "Place à faire : %s"
 L["Make room"] = "Faire de la place"
 L["On pace for level %s by step %d"] = "En bonne voie pour le niveau %s à l'étape %d"
+L["next stretch to %d"] = "prochaine étape jusqu'à %d"
+L["step %d needs level %d (%s)"] = "l'étape %d demande le niveau %d (%s)"
+L["step %d needs level %d"] = "l'étape %d demande le niveau %d"
+L["Nearest %s trainer"] = "Entraîneur de %s le plus proche"
 L["Your class quest is done. Back to %s."] = "Votre quête de classe est terminée. Retour à %s."
 L["Close and return"] = "Fermer et revenir"
 L["The guide has no class training ahead."] = "Le guide ne prévoit plus d'entraînement de classe."
@@ -1858,9 +2699,21 @@ L["Click to switch to its tab"] = "Cliquez pour passer à son onglet"
 L["Click to open it in a new tab"] = "Cliquez pour l'ouvrir dans un nouvel onglet"
 L["Hides this line until more quests are off your route."] = "Masque cette ligne jusqu'à ce que d'autres quêtes soient hors de votre itinéraire."
 L["Level with %s meanwhile: this guide picks up at level %d"] = "Montez de niveau avec %s en attendant : ce guide reprend au niveau %d"
--- L["%s is done."] = ""
--- L["All steps"] = ""
--- L["Every step of the guide in one list. Click one to look at it."] = ""
+L["%s is done."] = "%s est terminé."
+L["All steps"] = "Toutes les étapes"
+L["Every step of the guide in one list. Click one to look at it."] = "Toutes les étapes du guide dans une liste. Cliquez sur l'une d'elles pour la voir."
+L["Or follow your own quests: Free mode"] = "Ou suivez vos propres quêtes : mode libre"
+L["No quests to lead to"] = "Aucune quête où vous mener"
+L["Pick up quests and Free mode leads you to them."] = "Prenez des quêtes et le mode libre vous y mène."
+-- L["Left out: %s"] = ""
+-- L["+1 more step left out"] = ""
+-- L["+%d more steps left out"] = ""
+-- L["Points the arrow at every quest ready to hand in."] = ""
+L["Quests picked up"] = "Quêtes récupérées"
+L["After the run: hand them in and take the follow-ups."] = "Après le donjon : rendez-les et prenez les suites."
+L["the same, until %d"] = "la même chose, jusqu'à %d"
+-- L["%s · %d of %d"] = ""
+-- L["%s · %d/%d"] = ""
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "Ascenseur vers %s"
@@ -1979,10 +2832,13 @@ L["They stay in your log, and the guide lists who takes each in."] = "Elles rest
 L["Load it anyway? They stay in your log, and the guide lists who takes each in."] = "Le charger quand même ? Elles restent dans votre journal, et le guide indique à qui rendre chacune."
 L["This zone is new in Forever. Its guide is experimental and still a work in progress: thanks for trying it."] = "Cette zone est nouvelle dans Forever. Son guide est expérimental et encore en chantier : merci de l'essayer."
 L["This zone is new in Forever."] = "Cette zone est nouvelle dans Forever."
--- L["Suggested"] = ""
--- L["The guides window only. Click to pick a size; right-click to reset."] = ""
+L["Suggested"] = "Suggéré"
+L["The guides window only. Click to pick a size; right-click to reset."] = "La fenêtre des guides seulement. Cliquez pour choisir une taille ; clic droit pour réinitialiser."
 L["Quests in"] = "Quêtes dans"
 L["Passes through"] = "Traverse"
+L["Tools"] = "Outils"
+L["%s: optional class quests"] = "%s : quêtes de classe facultatives"
+L["Import a guide"] = "Importer un guide"
 
 -- UI/Lookup.lua
 L["Companion"] = "Mascotte"
@@ -2088,6 +2944,7 @@ L["Finished, %d skipped"] = "Terminée, %d passée(s)"
 L["All %d done"] = "Les %d faites"
 L["Click to open its page."] = "Cliquez pour ouvrir sa page."
 L["Then any of: %s"] = "Puis au choix : %s"
+L["Not seen on Forever yet"] = "Pas encore vu dans Forever"
 
 -- UI/Dungeons.lua
 L["Ready to turn in"] = "Prête à rendre"
@@ -2217,10 +3074,12 @@ L["The Dungeons section is turned off. Turn it on under Settings > Discovery > L
 L["%d-%d players"] = "%d-%d joueurs"
 L["No boss drops known"] = "Aucun butin de boss connu"
 L["Drops (%d)"] = "Butin (%d)"
--- L["Use %s beside %s"] = ""
--- L["All attunements and keys"] = ""
--- L["Every attunement and key, with how far you are"] = ""
--- L["Not open on Forever yet"] = ""
+L["Use %s beside %s"] = "Utilisez %s près de %s"
+L["All attunements and keys"] = "Tous les accès et clés"
+L["Every attunement and key, with how far you are"] = "Chaque accès et clé, avec votre progression"
+L["Not open on Forever yet"] = "Pas encore ouvert sur Forever"
+L["A guide to the items 1 quest in your log needs from where it is given, ending at the entrance."] = "Un guide vers les objets dont 1 quête de votre journal a besoin, là où on les obtient, jusqu'à l'entrée."
+L["A guide to the items %d quests in your log need from where they are given, ending at the entrance."] = "Un guide vers les objets dont %d quêtes de votre journal ont besoin, là où on les obtient, jusqu'à l'entrée."
 
 -- UI/RouteChoice.lua
 L["Right here"] = "Ici même"
@@ -2351,13 +3210,13 @@ L["For a party levelling together: every one is in the route."] = "Pour un group
 L["Point at a look to see it here; click it to wear it."] = "Survolez un habillage pour le voir ici ; cliquez dessus pour l'adopter."
 L["Built in"] = "Intégrés"
 L["Leaves out grey quests, and quests behind you that pay less than full XP when going back for them costs more time than they give. A quest still paying full XP stays, and so does one a later quest needs. The guide window says what it left out."] = "Laisse de côté les quêtes grises, et les quêtes derrière vous qui rapportent moins que toute l'XP quand y retourner coûte plus de temps qu'elles ne rapportent. Une quête qui rapporte encore toute l'XP reste, de même qu'une quête dont une suivante a besoin. La fenêtre du guide dit ce qu'il a laissé de côté."
--- L["More concept looks are in Settings, Theme."] = ""
--- L["Guide window layout"] = ""
--- L["How the guide window lays out the step. More in Settings, Guide window, Presets."] = ""
--- L["%s: /reload after picking it."] = ""
--- L["The step card, Up next under it."] = ""
--- L["Alpha"] = ""
--- L["The arrow follows the route step you're on; to go to a quest you already have, open it in Lookup."] = ""
+L["More concept looks are in Settings, Theme."] = "D'autres habillages expérimentaux sont dans Réglages, Thème."
+L["Guide window layout"] = "Disposition de la fenêtre du guide"
+L["How the guide window lays out the step. More in Settings, Guide window, Presets."] = "Comment la fenêtre du guide dispose l'étape. Plus dans Réglages, Fenêtre du guide, Préréglages."
+L["%s: /reload after picking it."] = "%s : /reload après l'avoir choisie."
+L["The step card, Up next under it."] = "La carte de l'étape, À suivre en dessous."
+L["Alpha"] = "Alpha"
+L["The arrow follows the route step you're on; to go to a quest you already have, open it in Lookup."] = "La flèche suit l'étape de l'itinéraire en cours ; pour aller à une quête que vous avez déjà, ouvrez-la dans Recherche."
 
 -- UI/Copy.lua
 L["Selected for you: copy it with Ctrl+C (Cmd+C on a Mac), then press Escape."] = "Sélectionné pour vous : copiez avec Ctrl+C (Cmd+C sur Mac), puis appuyez sur Échap."
@@ -2616,6 +3475,7 @@ L["Quest and map data includes pfQuest by shagu (MIT License)."] = "Les données
 L["Discord and its logo are trademarks of Discord Inc.; the logo marks the link to the Polestar Discord."] = "Discord et son logo sont des marques de Discord Inc. ; le logo signale le lien vers le Discord de Polestar."
 L["With EllesmereUI installed, Polestar can follow its accent, font and panel colour through its public skinning API."] = "Avec EllesmereUI installé, Polestar peut suivre son accent, sa police et sa couleur de panneau via son API publique d'habillage."
 L["Gear scores from Forever Leveling BiS by Timearc when it is installed, through its public API."] = "Scores d'équipement de Forever Leveling BiS par Timearc lorsqu'il est installé, via son API publique."
+L["Profession routes: based on the guides by Peter at WoW-Professions.com."] = "Itinéraires de métiers : d'après les guides de Peter sur WoW-Professions.com."
 L["Maintenance"] = "Maintenance"
 L["Reset all settings"] = "Réinitialiser tous les réglages"
 L["Every Polestar setting back to default. Progress is kept."] = "Tous les réglages de Polestar par défaut. La progression est conservée."
@@ -2796,11 +3656,8 @@ L["Match ErgoBars font"] = "Suivre la police d'ErgoBars"
 L["Follow ErgoBars' font, live. Choosing another font turns this off."] = "Suit la police d'ErgoBars en direct. Choisir une autre police désactive cette option."
 L["Gathering spots"] = "Points de récolte"
 L["Also a spot near you where a herb, ore vein or fishing pool you can gather can spawn: one may be up there, or gathered already. With Find Herbs or Find Minerals on, the line says so; it says one is up when the Interact Key picks it."] = "Aussi un endroit proche où peut apparaître une herbe, un filon ou un banc de poissons que vous pouvez récolter : il y en a peut-être un, ou il a déjà été récolté. Avec Découverte d'herbes ou Découverte de gisements actif, la ligne l'indique ; elle dit qu'il y en a un quand la touche d'interaction le cible."
-L["Materials in profession guides"] = "Matériaux des guides de métiers"
-L["How a profession guide gets a material it can gather or buy, until you answer for that guide. Ask me: a card asks when the guide opens and Mix applies meanwhile. Mix gathers what your level and professions allow and buys the rest at the Auction House. Vendor goods stay vendor steps."] = "Comment un guide de métier obtient un matériau qu'il peut récolter ou acheter, jusqu'à ce que vous répondiez pour ce guide. Me demander : une carte pose la question à l'ouverture du guide, et Mixte s'applique en attendant. Mixte récolte ce que votre niveau et vos métiers permettent et achète le reste à l'hôtel des ventes. Les articles de marchand restent des étapes de marchand."
 L["Count my other characters' materials"] = "Compter les matériaux de mes autres personnages"
 L["What your other characters of this realm and side hold counts toward what is still to get. Their counts show under a material either way; mail them over yourself."] = "Ce que vos autres personnages de ce royaume et de cette faction possèdent compte dans ce qui reste à obtenir. Leurs quantités s'affichent sous un matériau dans tous les cas ; envoyez-les vous-même par courrier."
-L["Materials window"] = "Fenêtre des matériaux"
 L["Ask or search: how do I hide the arrow?"] = "Demandez ou cherchez : comment masquer la flèche ?"
 L["Ask or search settings"] = "Demander ou chercher un réglage"
 L["Install's pages: questing, groups, your route and your look, a page at a time. Each choice works at once."] = "Les pages de l'installation : quêtes, groupes, votre itinéraire et votre apparence, une page à la fois. Chaque choix s'applique tout de suite."
@@ -2816,31 +3673,36 @@ L["Reminds you to repair when a piece of your gear is below this share of its du
 L["play Freedoom Arcade by petllama"] = "jouer à Freedoom Arcade de petllama"
 L["Freedoom Arcade by petllama (GPL-2.0 or later) plays three levels of Freedoom by the Freedoom project (BSD License), from the Polestar_Arcade folder."] = "Freedoom Arcade de petllama (GPL-2.0 ou ultérieure) fait jouer trois niveaux de Freedoom, du projet Freedoom (licence BSD), depuis le dossier Polestar_Arcade."
 L["While paused, quests are not accepted or turned in for you, no reward is picked, and flight masters do not open the flight map or fly you off, until Polestar resumes."] = "Pendant la pause, aucune quête n'est acceptée ni rendue pour vous, aucune récompense n'est choisie, et les maîtres de vol n'ouvrent pas la carte de vol et ne vous font pas décoller, jusqu'à ce que Polestar reprenne."
--- L["While you play"] = ""
--- L["What the window shows, when it hides and where it sits:"] = ""
--- L["New in %s"] = ""
+L["While you play"] = "Pendant le jeu"
+L["What the window shows, when it hides and where it sits:"] = "Ce que la fenêtre affiche, quand elle se cache et où elle se place :"
+L["New in %s"] = "Nouveau dans %s"
 L["%s is off. Turn it on to change its settings."] = "%s est désactivé. Activez-le pour modifier ses réglages."
--- L["New settings on this page"] = ""
--- L["Settings on this page changed from their default"] = ""
+L["New settings on this page"] = "Nouveaux réglages sur cette page"
+L["Settings on this page changed from their default"] = "Réglages de cette page modifiés par rapport à leur valeur par défaut"
 L["Every setting on %s goes back to its default. Other pages keep theirs."] = "Tous les réglages de %s reviennent à leur valeur par défaut. Les autres pages gardent les leurs."
 L["Nothing to reset"] = "Rien à réinitialiser"
 L["Drag the guide window, the arrow, the cards and the alerts where you want them. This window steps aside until you press Save and exit. Also /polestar unlock."] = "Faites glisser la fenêtre du guide, la flèche, les cartes et les alertes où vous voulez. Cette fenêtre s'efface jusqu'à ce que vous appuyiez sur Enregistrer et quitter. Aussi /polestar unlock."
--- L["play Sky Jewels by RikyZ90"] = ""
--- L["play Tetris by beemerwt"] = ""
--- L["Points to the current goal. Off hides only the arrow: the route lines have their own switch, under Routes. Its look and colours are on the Arrow page."] = ""
--- L["The way to the goal on the world map and the minimap, with the arrow on or off: a line or dots where you walk, lines where you fly, sail or ride, the legs after this one fainter. Drawn as Shortest Path Forever by Cillian Berragan draws them."] = ""
--- L["Routes may start with a Teleport spell you know when it is faster: a mage's city teleports, a druid's Moonglade, or a shaman's Astral Recall (like a second Hearthstone). A city teleport needs a Rune of Teleportation in your bags, unless a talent does away with it (Reagent Economy)."] = ""
--- L["The language of Polestar's windows and guides. Follow the game: your game's language. Takes effect after a /reload."] = ""
--- L["Reload now?"] = ""
--- L["Polestar shows the new language after a /reload."] = ""
--- L["Follow the game"] = ""
--- L["English"] = ""
--- L["Simplified Chinese"] = ""
--- L["Traditional Chinese"] = ""
--- L["General"] = ""
--- L["The language Polestar shows."] = ""
--- L["Say when I've outlevelled a guide"] = ""
--- L["A notice in the guide window, once per guide each session, when your level is past the guide's, with a guide that fits your level. Off: no notice; the guide stays as it is."] = ""
+L["play Sky Jewels by RikyZ90"] = "jouer à Sky Jewels de RikyZ90"
+L["play Tetris by beemerwt"] = "jouer à Tetris de beemerwt"
+L["Points to the current goal. Off hides only the arrow: the route lines have their own switch, under Routes. Its look and colours are on the Arrow page."] = "Indique l'objectif actuel. Désactivée, seule la flèche disparaît : les lignes de l'itinéraire ont leur propre interrupteur, dans Itinéraires. Son apparence et ses couleurs sont sur la page Flèche."
+L["The way to the goal on the world map and the minimap, with the arrow on or off: a line or dots where you walk, lines where you fly, sail or ride, the legs after this one fainter. Drawn as Shortest Path Forever by Cillian Berragan draws them."] = "Le chemin vers l'objectif sur la carte et la minicarte, flèche activée ou non : une ligne ou des points là où vous marchez, des lignes là où vous volez, naviguez ou chevauchez, les tronçons suivants plus pâles. Tracé comme le trace Shortest Path Forever de Cillian Berragan."
+L["Routes may start with a Teleport spell you know when it is faster: a mage's city teleports, a druid's Moonglade, or a shaman's Astral Recall (like a second Hearthstone). A city teleport needs a Rune of Teleportation in your bags, unless a talent does away with it (Reagent Economy)."] = "Les itinéraires peuvent commencer par un sort de téléportation que vous connaissez quand c'est plus rapide : les téléportations vers les villes du mage, Reflet-de-Lune pour le druide ou le Rappel astral du chaman (comme une seconde Pierre de foyer). Une téléportation vers une ville demande une Rune de téléportation dans vos sacs, sauf si un talent la rend inutile (Économie des composants)."
+L["The language of Polestar's windows and guides. Follow the game: your game's language. Takes effect after a /reload."] = "La langue des fenêtres et des guides de Polestar. Suivre le jeu : la langue de votre jeu. Prend effet après un /reload."
+L["Reload now?"] = "Recharger maintenant ?"
+L["Polestar shows the new language after a /reload."] = "Polestar affiche la nouvelle langue après un /reload."
+L["Follow the game"] = "Suivre le jeu"
+L["English"] = "Anglais"
+L["Simplified Chinese"] = "Chinois simplifié"
+L["Traditional Chinese"] = "Chinois traditionnel"
+L["General"] = "Général"
+L["The language Polestar shows."] = "La langue qu'affiche Polestar."
+L["Say when I've outlevelled a guide"] = "Signaler quand j'ai dépassé le niveau d'un guide"
+L["A notice in the guide window, once per guide each session, when your level is past the guide's, with a guide that fits your level. Off: no notice; the guide stays as it is."] = "Un avis dans la fenêtre du guide, une fois par guide à chaque session, quand votre niveau dépasse celui du guide, avec un guide adapté à votre niveau. Désactivé : pas d'avis ; le guide reste tel quel."
+L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one, when buying it and teleporting beats the route."] = "Pour un mage sans Rune de téléportation, aussi un marchand proche qui en vend, quand l'acheter et se téléporter bat l'itinéraire."
+-- L["Dungeon quests you pass"] = ""
+-- L["Also a dungeon's quest, or the first quest of its chain, when you walk by its giver: for a dungeon up to 10 levels ahead, while your quest log has 5 free slots. Taken now, it is in your log when you get there."] = ""
+-- L["Hide the pins with the guide"] = ""
+-- L["When the guide window is hidden, hide the guide's pins and route lines on the world map and the minimap too."] = ""
 
 -- Rares/Rares.lua
 L["Raid warning"] = "Avertissement de raid"
@@ -2906,9 +3768,9 @@ L["Your target"] = "Votre cible"
 L["Targeting a rare."] = "En ciblant un rare."
 L["Under the cursor"] = "Sous le curseur"
 L["Pointing at a rare in the world."] = "En pointant un rare dans le monde."
-L["Rares on the world map"] = "Rares sur la carte du monde"
+L["Rares on zone maps"] = "Rares sur les cartes de zone"
 L["Every known spawn point. Click one to see it in Rares; Shift-click for a waypoint."] = "Chaque point d'apparition connu. Cliquez sur l'un d'eux pour le voir dans Rares ; Maj-clic pour un point de passage."
-L["Treasures on the world map"] = "Trésors sur la carte du monde"
+L["Treasures on zone maps"] = "Trésors sur les cartes de zone"
 L["Every known treasure spot."] = "Chaque emplacement de trésor connu."
 L["Rares on the minimap"] = "Rares sur la minicarte"
 L["Loads the Codex at login."] = "Charge le Codex à la connexion."
@@ -3080,6 +3942,7 @@ L["Square"] = "Carré"
 L["Triangle"] = "Triangle"
 L["Options button"] = "Bouton Options"
 L["Use the step button"] = "Utiliser le bouton de l'étape"
+L["Step button and ping"] = "Bouton d'étape + ping"
 L["Use the travel button"] = "Utiliser le bouton de voyage"
 L["another addon"] = "un autre addon"
 L["%s again to bind it anyway."] = "%s à nouveau pour l'assigner quand même."
@@ -3135,6 +3998,7 @@ L["The guide window holds the gamepad until B: the D-pad picks a line, A points 
 L["Browsing the guide needs the game's gamepad interface (Options, Gamepad, Enable Gamepad UI), or Use with the keyboard and mouse on Polestar's Gamepad page with a gamepad plugged in."] = "Pour parcourir le guide, il faut l’interface manette du jeu (options du jeu, Manette) ou « Utiliser avec le clavier et la souris » sur la page Manette de Polestar, avec une manette branchée."
 L["Use with the keyboard and mouse"] = "Utiliser avec le clavier et la souris"
 L["Off, Polestar uses the gamepad only with the game's gamepad interface (Options, Gamepad, Enable Gamepad UI). On, also with the keyboard and mouse interface, while the gamepad is turned on in the game's options and plugged in."] = "Désactivé : Polestar n’utilise la manette qu’avec l’interface manette du jeu (options du jeu, Manette). Activé : aussi avec l’interface clavier et souris, tant que la manette est activée dans les options du jeu et branchée."
+L["With the game's gamepad interface on, slash commands are off: the game blocks gamepad actions after any addon command typed in chat. This box runs the same commands, such as next, options or way 52 40, without the chat. It also opens from the minimap button's menu."] = "Avec l'interface manette du jeu activée, les commandes slash sont désactivées : le jeu bloque les actions de la manette après toute commande d'addon saisie dans le chat. Cette fenêtre exécute les mêmes commandes, comme next, options ou way 52 40, sans passer par le chat. Elle s'ouvre aussi depuis le menu du bouton de la minicarte."
 
 -- Core/RoutePlan.lua
 L["step %d"] = "étape %d"
@@ -3385,8 +4249,8 @@ L["Removed %d imported guide(s)."] = "%d guide(s) importé(s) supprimé(s)."
 L["Usage: /polestar import delete <guide-id>"] = "Utilisation : /polestar import delete <guide-id>"
 L["Removed imported guide %s."] = "Guide importé %s supprimé."
 L["No imported guide with id %s."] = "Aucun guide importé avec l'identifiant %s."
-L["Open the Import page; import clear / import delete <id>: remove imports"] = "Ouvrir la page d'import ; import clear / import delete <id> : supprimer les imports"
 L["Its guide has %d entries in %s; an import string holds %d there at most."] = "Son guide a %d entrées dans %s ; un texte d'import en contient %d au plus à cet endroit."
+L["Open Settings, Community guides, Import a guide; import clear / import delete <id>: remove imports"] = "Ouvre Réglages, Guides de la communauté, Importer un guide ; import clear / import delete <id> : supprime les imports"
 
 -- UI/Import.lua
 L["by %s"] = "par %s"
@@ -3401,34 +4265,22 @@ L["Updated %s."] = "%s mis à jour."
 L["Imported %s. Find it in the guide menu under Community guides, Imported."] = "%s importé. Il se trouve dans le menu des guides, sous Guides de la communauté, Importés."
 L["Paste an import string here (Ctrl+V)"] = "Collez un texte d'import ici (Ctrl+V)"
 L["Delete"] = "Supprimer"
-L["Two ways to bring someone else's guides into Polestar. Pick the one that fits."] = "Deux façons d'ajouter à Polestar les guides de quelqu'un d'autre. Choisissez celle qui convient."
 L["Import string"] = "Texte d'import"
 L["One small guide: a quest chain, an item, a mount, an errand."] = "Un petit guide : une suite de quêtes, un objet, une monture, une course."
 L["Its author shares it as text, anywhere. Paste it below."] = "Son auteur le partage sous forme de texte, n'importe où. Collez-le ci-dessous."
 L["Updates: paste the newer string, then Update."] = "Mises à jour : collez le texte plus récent, puis Mettre à jour."
 L["One guide of up to %d steps."] = "Un guide de %d étapes au plus."
-L["Community addon"] = "Addon communautaire"
-L["A whole route or a set of guides: a leveling route, every profession."] = "Un itinéraire entier ou un ensemble de guides : un itinéraire de montée en niveau, tous les métiers."
-L["Install it like any addon, then restart the game."] = "Installez-le comme n'importe quel addon, puis redémarrez le jeu."
-L["Updates: your addon app updates it."] = "Mises à jour : votre application d'addons s'en charge."
-L["No size limit."] = "Pas de limite de taille."
-L["Paste a string"] = "Coller un texte"
 L["Import"] = "Importer"
 L["No imported guides yet."] = "Aucun guide importé pour l'instant."
-L["Want more than one guide?"] = "Plus d'un guide ?"
-L["A set of guides, or one too big for a string, comes as a community addon:"] = "Un ensemble de guides, ou un guide trop grand pour un texte, vient sous forme d'addon communautaire :"
-L["Get it from wherever its author publishes it."] = "Procurez-le là où son auteur le publie."
-L["Its guides appear in the guide menu under Community guides, with the author's name. Settings, Community guides turns it on or off."] = "Ses guides apparaissent dans le menu des guides sous Guides de la communauté, avec le nom de l'auteur. Réglages, Guides de la communauté l'active ou le désactive."
 L["Update"] = "Mettre à jour"
 L["Your imported guides"] = "Vos guides importés"
 L["version %s"] = "version %s"
-L["Guides someone shared with you, as an import string or a community addon."] = "Les guides que quelqu'un partage avec vous, en texte d'import ou en addon communautaire."
 L["The author differs from the stored guide's."] = "L'auteur diffère de celui du guide enregistré."
 L["The licence differs from the stored guide's."] = "La licence diffère de celle du guide enregistré."
 
 -- Nav/Pins.lua
 L["Polestar trail dots"] = "Points de piste de Polestar"
--- L["Click to open the zone's map"] = ""
+L["Click to open the zone's map"] = "Cliquez pour ouvrir la carte de la zone"
 
 -- UI/LineStyle.lua
 L["Dots"] = "Points"
@@ -3681,6 +4533,7 @@ L["Used in guides:"] = "Utilisé dans les guides :"
 L["Don't sell, used in guides:"] = "Ne pas vendre, utilisé dans les guides :"
 L["%s: step %d (%s)"] = "%s : étape %d (%s)"
 L["%s: step %d"] = "%s : étape %d"
+L["%s / %s for %s"] = "%s / %s pour %s"
 L["Keep %s: a later step of the guide needs it."] = "Gardez %s : une étape suivante du guide en a besoin."
 L["Keep %s: later steps of the guide need them."] = "Gardez %s : des étapes suivantes du guide en ont besoin."
 
@@ -3733,7 +4586,6 @@ L["Clean up quest log"] = "Nettoyer le journal des quêtes"
 L["Grey: no XP any more"] = "Grise : plus d'XP"
 L["The route doesn't need these: it never hands them in, or they give no XP any more. Abandon asks in the game's own window first."] = "L'itinéraire n'en a pas besoin : il ne les rend jamais, ou elles ne donnent plus d'XP. « Abandonner » demande d'abord confirmation dans la fenêtre du jeu."
 L["Lists the quests in your log the route doesn't need: those it never hands in, and grey ones that give no XP any more. Each has an Abandon button that asks first. The guide window's menu has it too while there are any."] = "Liste les quêtes de votre journal dont l'itinéraire n'a pas besoin : celles qu'il ne rend jamais, et les grises qui ne donnent plus d'XP. Chacune a un bouton Abandonner qui demande d'abord confirmation. Le menu de la fenêtre du guide le propose aussi tant qu'il y en a."
-L["None of these has a known place to hand it in."] = "Aucune n'a d'endroit connu où la rendre."
 L["Where it is turned in is not known"] = "On ne sait pas où la rendre"
 L["Finished quests you're still carrying"] = "Quêtes terminées que vous gardez encore"
 L["The route hands in every finished quest in your log."] = "L'itinéraire rend toutes les quêtes terminées de votre journal."
@@ -3748,6 +4600,9 @@ L["Every quest in your log is part of your route."] = "Chaque quête de votre jo
 L["No guide of your route takes, works or hands these in. Keep the ones you want; Abandon asks in the game's own window first."] = "Aucun guide de votre itinéraire ne les prend, ne les fait ni ne les rend. Gardez celles que vous voulez ; Abandonner demande d'abord dans la fenêtre du jeu."
 L["Finished: no guide of your route hands it in"] = "Terminée : aucun guide de votre itinéraire ne la rend"
 L["Not in any guide of your route"] = "Dans aucun guide de votre itinéraire"
+L["Guide me opens a travel order for all finished quests in your log, including those kept for a later guide."] = "« Me guider » ouvre un ordre de trajet pour toutes les quêtes terminées de votre journal, y compris celles gardées pour un guide ultérieur."
+L["Every finished quest in your log, including those on your route. Guide me estimates a travel order; quests with unknown locations stay listed for manual hand-in. A grey one gives almost no XP any more."] = "Chaque quête terminée de votre journal, y compris celles de votre itinéraire. « Me guider » estime un ordre de trajet ; les quêtes sans emplacement connu restent listées pour être rendues à la main. Une quête grise ne rapporte presque plus de XP."
+-- L["Click to open its dungeon page."] = ""
 
 -- UI/ClassCard.lua
 L["NEW ABILITY"] = "NOUVELLE TECHNIQUE"
@@ -3794,11 +4649,11 @@ L["Not part of your route"] = "Hors de votre itinéraire"
 L["Keep or abandon them"] = "Les garder ou les abandonner"
 L["Each with its Abandon button, which asks in the game's own window first."] = "Chacune avec son bouton Abandonner, qui demande d'abord dans la fenêtre du jeu."
 L["%s · at level %d"] = "%s · au niveau %d"
--- L["%d steps left in %s"] = ""
--- L["1 step left in %s"] = ""
--- L["Do or skip what's left, and you choose where to go next."] = ""
--- L["Do or skip what's left, and the next guide follows."] = ""
--- L["Do or skip what's left, and the guide ends."] = ""
+L["%d steps left in %s"] = "%d étapes restantes dans %s"
+L["1 step left in %s"] = "1 étape restante dans %s"
+L["Do or skip what's left, and you choose where to go next."] = "Faites ou passez ce qui reste, puis choisissez où aller ensuite."
+L["Do or skip what's left, and the next guide follows."] = "Faites ou passez ce qui reste, et le guide suivant prend le relais."
+L["Do or skip what's left, and the guide ends."] = "Faites ou passez ce qui reste, et le guide se termine."
 
 -- UI/NameTargets.lua
 L["Click to target and mark %s (out of combat)."] = "Cliquez pour cibler et marquer %s (hors combat)."
@@ -3926,6 +4781,36 @@ L["Small helpers"] = "Petits coups de main"
 L["Sell and repair reminders before you leave town; compact mode now has tabs."] = "Rappels de vente et de réparation avant de quitter la ville ; le mode compact a maintenant des onglets."
 L["In 9 languages, now with German and Latin American Spanish guides. Thanks, translators!"] = "En 9 langues, avec désormais des guides en allemand et en espagnol d'Amérique latine. Merci aux traducteurs !"
 L["Caves, cities, flights and more. Found something off? Type %s."] = "Grottes, villes, vols et plus. Un souci ? Tapez %s."
+L["A smarter arrow"] = "Une flèche plus maligne"
+L["Walks that follow your own trail, boats and lifts it understands, flights it remembers, enemy towns it goes round."] = "Des trajets qui suivent votre propre piste ; elle comprend bateaux et ascenseurs, retient vos vols et contourne les villes ennemies."
+L["Guides named for their zones"] = "Des guides nommés d'après leurs zones"
+L["Titles name the zones you quest in, in walking order. Camping 101 is in for every start-zone profession."] = "Les titres nomment les zones où vous faites des quêtes, dans l'ordre du trajet. Camping 101 y est pour chaque métier de départ."
+L["Escorts are your choice"] = "Les escortes, c'est votre choix"
+L["Do it or Skip it, with how long other players' runs take and how often they fail."] = "La faire ou la passer, avec la durée des parcours des autres joueurs et la fréquence des échecs."
+L["Windows your way"] = "Des fenêtres à votre façon"
+L["Atlas or Standard layout; Settings and Guides have their own scale; switches for chat messages and the XP line."] = "Disposition Atlas ou Standard ; Réglages et Guides ont chacun leur échelle ; options pour les messages du chat et la ligne d'XP."
+L["Every attunement and key for your faction in the guide menu, with a progress bar and %s."] = "Chaque accès et chaque clé de votre faction dans le menu des guides, avec barre de progression et %s."
+L["Polestar in your language"] = "Polestar dans votre langue"
+L["Settings > General > Language shows Polestar in another language than the game's."] = "Réglages > Général > Langue affiche Polestar dans une autre langue que celle du jeu."
+L["Fewer folders"] = "Moins de dossiers"
+L["Quit the game fully and start it again: Polestar is 22 folders now, not 45."] = "Quittez complètement le jeu et relancez-le : Polestar compte maintenant 22 dossiers, au lieu de 45."
+L["Steps fixed in dozens of zones. Found something off? Type %s."] = "Étapes corrigées dans des dizaines de zones. Un souci ? Tapez %s."
+-- L["Profession guides rebuilt"] = ""
+-- L["21 guides, 7 of them pairs: simple steps, pick how to get each material, a shopping list, specialisations."] = ""
+-- L["Where to gather"] = ""
+-- L["Spawn points on your map and minimap; the arrow leads into areas safe at your level, or to the water's edge."] = ""
+-- L["Take any quests and Polestar orders them and leads you. Type %s; turn it off to go back to your guide."] = ""
+-- L["Dungeons, inside and out"] = ""
+-- L["Inside, a tracker shows what your quests need and which boss drops it; pick-up guides lead the work outside."] = ""
+-- L["Dungeon Set 2"] = ""
+-- L["A Tier 0.5 guide for every class on both sides, in your class quests: what to buy, where each part drops."] = ""
+-- L["Quicker ways there"] = ""
+-- L["The route takes your Hearthstone or class teleport, one click to cast; flight paths kept per character."] = ""
+-- L["Smoother play"] = ""
+-- L["Switching guide tabs takes about half the time; the minimap route line rests while you stand still."] = ""
+-- L["Hide quest log notices"] = ""
+-- L["Turn off the \"quests aren't part of your route\" line and the guide window's other quest log notices."] = ""
+-- L["Steps, floors, cave mouths and flights fixed. Found something off? Type %s."] = ""
 
 -- QoL/ClassQuests.lua
 L["Long chain: %d quests across %d zones on %d continents"] = "Longue chaîne : %d quêtes dans %d zones sur %d continents"
@@ -4027,7 +4912,6 @@ L["This profile is in use. Switch to another one first."] = "Ce profil est utili
 L["This profile string is damaged or incomplete. Copy the whole string again."] = "Cette chaîne de profil est abîmée ou incomplète. Copiez à nouveau la chaîne entière."
 L["This profile string holds too much to be a Polestar profile."] = "Cette chaîne de profil contient trop de données pour être un profil Polestar."
 L["Paste a profile string."] = "Collez une chaîne de profil."
-L["This is a guide import string: paste it on the Import page."] = "C'est un texte d'import de guide : collez-le sur la page d'import."
 L["This is not a Polestar profile string."] = "Ce n'est pas une chaîne de profil Polestar."
 L["This profile string needs a newer Polestar."] = "Cette chaîne de profil nécessite une version plus récente de Polestar."
 L["Nothing to apply: every part of the string is unticked."] = "Rien à appliquer : toutes les parties de la chaîne sont décochées."
@@ -4104,6 +4988,8 @@ L["The goal's name or the route's next leg. Right-click to go back to the skin's
 L["The estimated time under the distance, and the arrow's last line, against the skin's size. The switch shows or hides the time."] = "Le temps estimé sous la distance et la dernière ligne de la flèche, par rapport à la taille de l'habillage. L'interrupteur affiche ou masque le temps."
 
 -- Nav/PinsOptions.lua
+L["Show node spawns for my gathering guides"] = "Afficher les points d'apparition pour mes guides de récolte"
+L["While a gathering guide is open, its step's ore veins, herbs, fishing pools or beasts show where they spawn: their icons on zone maps, thin rings on the minimap (the game's tracking shows through them where one is up)."] = "Tant qu'un guide de récolte est ouvert, les filons, herbes, bancs de poissons ou bêtes de son étape montrent où ils apparaissent : leurs icônes sur les cartes de zone, de fins anneaux sur la minicarte (le pistage du jeu se voit au travers là où il y en a un)."
 L["Map pins"] = "Repères de carte"
 L["%.1f s"] = "%.1f s"
 L["World map"] = "Carte du monde"
@@ -4145,7 +5031,7 @@ L["One breath of the pulse: shorter is faster."] = "La durée d'une pulsation : 
 L["On the minimap"] = "Sur la minicarte"
 L["The opacity of the soft tint over the places mobs and objects spawn, on the world map and the minimap, their outlines with it. The swatch gives every area one colour."] = "L'opacité de la teinte douce sur les lieux d'apparition des monstres et des objets, sur la carte du monde et la minicarte, contours compris. La pastille donne une seule couleur à toutes les zones."
 L["Spawn spots"] = "Points d'apparition"
-L["Small marks on the world map where the target also spawns, each numbered in its tooltip. Click one to search there next."] = "De petites marques sur la carte du monde là où la cible apparaît aussi, chacune numérotée dans son infobulle. Cliquez sur l'une pour y chercher ensuite."
+L["Small marks on zone maps where the target also spawns, each numbered in its tooltip. Click one to search there next."] = "De petites marques sur les cartes de zone là où la cible apparaît aussi, chacune numérotée dans son infobulle. Cliquez sur l'une pour y chercher ensuite."
 L["Moving dots from you to the target on both maps while route lines are off; the slider is their size. They wear the arrow's colour; their opacity is in the cog."] = "Des points mobiles de vous jusqu'à la cible sur les deux cartes quand les lignes d'itinéraire sont désactivées ; le curseur règle leur taille. Ils prennent la couleur de la flèche ; leur opacité se règle dans l'engrenage."
 L["The trail's dots on both maps."] = "Les points de piste sur les deux cartes."
 L["The numbered pins on the world map and the minimap. Bigger pins also grow past the usual limit on screen. Their rim colour is in the cog."] = "Les repères numérotés sur la carte du monde et la minicarte. Plus grands, ils dépassent aussi la limite habituelle à l'écran. La couleur de leur bord se règle dans l'engrenage."
@@ -4176,18 +5062,18 @@ L["Smaller, fainter pins that leave the map to the map."] = "Des repères plus p
 L["Colour per step"] = "Couleur par étape"
 L["Each step ahead in its own colour, none fainter, so the route reads at a glance."] = "Chaque étape à venir dans sa propre couleur, aucune plus pâle, pour lire l'itinéraire d'un coup d'œil."
 L["Icons and target"] = "Icônes et cible"
--- L["Spawn markers"] = ""
--- L["Spawn markers for your quests"] = ""
--- L["A skull on the world map and the minimap at every spawn of the mobs your quests need, one colour per quest and a ring per mob; the things you pick up or use get the pickup bag. Their size and opacity are on the Icons tab."] = ""
--- L["Off: the spawn markers show on the world map only."] = ""
--- L["Legend on the world map"] = ""
--- L["Lists the quests and mobs on the shown map. Hover a row to highlight its markers, click it to turn them off or on."] = ""
--- L["Only the current step's quests"] = ""
--- L["Marks only the quests the guide step you're on works on, not your whole quest log. With no guide running, the whole log shows."] = ""
--- L["Quest colours"] = ""
--- L["The colours quests are given, in quest-log order: the skull's colour. The first quest keeps the skull's own colours."] = ""
--- L["Mob colours"] = ""
--- L["The colours of the rings that tell a quest's mobs apart. A quest with one mob has no ring."] = ""
+L["Spawn markers"] = "Repères d'apparition"
+L["Spawn markers for your quests"] = "Repères d'apparition de vos quêtes"
+L["A skull on zone maps and the minimap at every spawn of the mobs your quests need, one colour per quest and a ring per mob; the things you pick up or use get the pickup bag. Their size and opacity are on the Icons tab."] = "Un crâne sur les cartes de zone et la minicarte à chaque point d'apparition des monstres que vos quêtes demandent, une couleur par quête et un anneau par monstre ; ce que vous ramassez ou utilisez porte le sac de ramassage. Leur taille et leur opacité sont dans l'onglet Icônes."
+L["Off: the spawn markers show on zone maps only."] = "Désactivé : les repères d'apparition ne s'affichent que sur les cartes de zone."
+L["Legend on the world map"] = "Légende sur la carte"
+L["Lists the quests and mobs on the shown map. Hover a row to highlight its markers, click it to turn them off or on."] = "Liste les quêtes et les monstres de la carte affichée. Survolez une ligne pour mettre ses repères en évidence, cliquez dessus pour les masquer ou les afficher."
+L["Only the current step's quests"] = "Seulement les quêtes de l'étape en cours"
+L["Marks only the quests the guide step you're on works on, not your whole quest log. With no guide running, the whole log shows."] = "Ne marque que les quêtes de l'étape du guide en cours, pas tout votre journal des quêtes. Sans guide en cours, tout le journal s'affiche."
+L["Quest colours"] = "Couleurs des quêtes"
+L["The colours quests are given, in quest-log order: the skull's colour. The first quest keeps the skull's own colours."] = "Les couleurs données aux quêtes, dans l'ordre du journal des quêtes : la couleur du crâne. La première quête garde les couleurs d'origine du crâne."
+L["Mob colours"] = "Couleurs des monstres"
+L["The colours of the rings that tell a quest's mobs apart. A quest with one mob has no ring."] = "Les couleurs des anneaux qui distinguent les monstres d'une quête. Une quête à un seul monstre n'a pas d'anneau."
 
 -- Maps/RouteOptions.lua
 L["Theme"] = "Thème"
@@ -4407,10 +5293,10 @@ L["%d changes"] = "%d modifications"
 L["Same as yours"] = "Identique au vôtre"
 L["Nothing here differs from yours."] = "Rien ici ne diffère du vôtre."
 L["The positions were made on another screen or UI scale, so Window positions starts unticked: tick it to take them anyway."] = "Les positions viennent d'un autre écran ou d'une autre échelle d'interface, donc Positions des fenêtres commence décoché : cochez-le pour les reprendre quand même."
--- L["Start from"] = ""
--- L["Your current settings"] = ""
--- L["Defaults"] = ""
--- L["Your current settings: the new profile is a copy of the one in use, window positions, skin and all. Defaults: every setting at its default."] = ""
+L["Start from"] = "Partir de"
+L["Your current settings"] = "Vos réglages actuels"
+L["Defaults"] = "Valeurs par défaut"
+L["Your current settings: the new profile is a copy of the one in use, window positions, skin and all. Defaults: every setting at its default."] = "Vos réglages actuels : le nouveau profil est une copie de celui en cours, positions des fenêtres, habillage et tout. Valeurs par défaut : chaque réglage à sa valeur par défaut."
 
 -- UI/Looks/Theme.lua
 L["Turn in %s"] = "Rendre %s"
@@ -4598,41 +5484,55 @@ L["Stonefield Farm"] = "Ferme des Stonefield"
 L["Jasperlode Mine"] = "Mine Veine-de-jaspe"
 L["A dim line where the guide passes over quests: open it to see each one and why, with a way to bring it back. Grind steps say what else is worth doing, and a line offers to clean up quests that aren't part of your route."] = "Une ligne discrète là où le guide passe des quêtes : ouvrez-la pour voir chacune et pourquoi, avec un moyen de la rétablir. Les étapes où l'on tue des monstres disent ce qui vaut encore la peine, et une ligne propose de faire le tri des quêtes hors de votre itinéraire."
 L["The size of the guide window's text, apart from its scale and the rest of Polestar's text (Theme > Text). The class quest card keeps that general size. Changes at once. Right-click to reset."] = "La taille du texte de la fenêtre du guide, indépendamment de son échelle et du reste du texte de Polestar (Thème > Texte). La carte de quête de classe garde cette taille générale. Change immédiatement. Clic droit pour réinitialiser."
--- L["Northshire Abbey"] = ""
--- L["Echo Ridge Mine"] = ""
--- L["Northshire Vineyards"] = ""
--- L["Brother Paxton"] = ""
--- L["Goldshire"] = ""
--- L["Tab style"] = ""
--- L["How the tabs of the open guides show: a strip above the step bar, a menu on the guide's title, small tabs on the window's top edge, or a column down its left side. Default follows the layout."] = ""
--- L["Above the step bar"] = ""
--- L["Title menu"] = ""
--- L["On the top edge"] = ""
--- L["Down the left side"] = ""
--- L["Default (%s)"] = ""
--- L["A button in the step bar that opens every step of the guide in one list. The step number and the guide menu open it too."] = ""
--- L["Steps before"] = ""
--- L["How many of the steps before this one show over it, one dimmed line each, done or skipped; 0 turns them off. Click one to go back to it."] = ""
--- L["Journey style"] = ""
--- L["Polestar's layout draws the Journey under the step. Pick a layout with more Journey styles, such as Atlas, in Presets."] = ""
--- L["Where the travel route shows while you travel: under the step, in a card under the window, folded to the leg you are on, as nodes on the timeline, or as chips in the window's foot."] = ""
--- L["Under the step"] = ""
--- L["Under the window"] = ""
--- L["Under the window, folded"] = ""
--- L["On the timeline"] = ""
--- L["In the foot"] = ""
--- L["Window height"] = ""
--- L["Fixed: the window is always the height below; drag its grip to resize it like any window. Follows the step: it grows with the step up to that height. Automatic: it grows into all the free room on screen."] = ""
--- L["Fixed"] = ""
--- L["Follows the step"] = ""
--- L["Height"] = ""
--- L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. A longer step scrolls."] = ""
--- L["With a Fixed height: right under the last goal, the free room past it (above the goals with Grow upward), or on the window's edge."] = ""
--- L["Under the last goal"] = ""
--- L["On the window's edge"] = ""
--- L["Rows under the step for quests you still have to finish or hand in off the route: ones a guide update left behind you, and finished quests no guide ahead takes in. Off, the guide window's menu still lists the finished ones under Hand in finished quests."] = ""
--- L["XP line"] = ""
--- L["The line under the steps: XP per hour, time to level and your pace. Boosted Rest keeps its own line."] = ""
+L["Northshire Abbey"] = "Abbaye de Comté-du-Nord"
+L["Echo Ridge Mine"] = "Mine de la Crête aux échos"
+L["Northshire Vineyards"] = "Vignoble de Comté-du-Nord"
+L["Brother Paxton"] = "Frère Paxton"
+L["Goldshire"] = "Comté-de-l’Or"
+L["Tab style"] = "Style des onglets"
+L["How the tabs of the open guides show: a strip above the step bar, a menu on the guide's title, small tabs on the window's top edge, or a column down its left side. Default follows the layout."] = "Comment s'affichent les onglets des guides ouverts : une bande au-dessus de la barre d'étape, un menu sur le titre du guide, de petits onglets sur le bord supérieur de la fenêtre ou une colonne sur son côté gauche. Par défaut suit la disposition."
+L["Above the step bar"] = "Au-dessus de la barre d'étape"
+L["Title menu"] = "Menu du titre"
+L["On the top edge"] = "Sur le bord supérieur"
+L["Down the left side"] = "Sur le côté gauche"
+L["Default (%s)"] = "Par défaut (%s)"
+L["Steps before"] = "Étapes précédentes"
+L["How many of the steps before this one show over it, one dimmed line each, done or skipped; 0 turns them off. Click one to go back to it."] = "Combien des étapes précédant celle-ci s'affichent au-dessus, une ligne estompée chacune, faites ou passées ; 0 les masque. Cliquez sur l'une d'elles pour y revenir."
+L["Journey style"] = "Style du trajet"
+L["Polestar's layout draws the Journey under the step. Pick a layout with more Journey styles, such as Atlas, in Presets."] = "La disposition Polestar affiche le Trajet sous l'étape. Choisissez une disposition avec plus de styles de Trajet, comme Atlas, dans Préréglages."
+L["Where the travel route shows while you travel: under the step, in a card under the window, folded to the leg you are on, as nodes on the timeline, or as chips in the window's foot."] = "Où l'itinéraire de voyage s'affiche pendant le trajet : sous l'étape, dans une carte sous la fenêtre, replié sur le tronçon en cours, en nœuds sur la frise ou en pastilles au pied de la fenêtre."
+L["Under the step"] = "Sous l'étape"
+L["Under the window"] = "Sous la fenêtre"
+L["Under the window, folded"] = "Sous la fenêtre, replié"
+L["On the timeline"] = "Sur la frise"
+L["In the foot"] = "Au pied"
+L["Window height"] = "Hauteur de la fenêtre"
+L["Fixed: the window is always the height below; drag its grip to resize it like any window. Follows the step: it grows with the step up to that height. Automatic: it grows into all the free room on screen."] = "Fixe : la fenêtre a toujours la hauteur ci-dessous ; faites glisser sa poignée pour la redimensionner comme toute fenêtre. Suit l'étape : elle grandit avec l'étape jusqu'à cette hauteur. Automatique : elle occupe toute la place libre à l'écran."
+L["Fixed"] = "Fixe"
+L["Follows the step"] = "Suit l'étape"
+L["Height"] = "Hauteur"
+L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. A longer step scrolls."] = "En pixels et en part de l'écran : cliquez sur le nombre pour saisir les pixels, ou faites glisser la poignée au coin de la fenêtre. La changer en mode Automatique passe en Fixe. Une étape plus longue défile."
+L["With a Fixed height: right under the last goal, the free room past it (above the goals with Grow upward), or on the window's edge."] = "Avec une hauteur Fixe : juste sous le dernier objectif, dans la place libre au-delà (au-dessus des objectifs avec Agrandir vers le haut), ou sur le bord de la fenêtre."
+L["Under the last goal"] = "Sous le dernier objectif"
+L["On the window's edge"] = "Sur le bord de la fenêtre"
+L["Rows under the step for quests you still have to finish or hand in off the route: ones a guide update left behind you, and finished quests no guide ahead takes in. Off, the guide window's menu still lists the finished ones under Hand in finished quests."] = "Des lignes sous l'étape pour les quêtes qu'il vous reste à terminer ou à rendre hors de l'itinéraire : celles qu'une mise à jour du guide a laissées derrière vous, et les quêtes terminées qu'aucun guide à venir ne rend. Désactivé, le menu de la fenêtre du guide liste toujours les terminées sous Rendre les quêtes terminées."
+L["XP line"] = "Ligne d'XP"
+L["The line under the steps: XP per hour, time to level and your pace. Boosted Rest keeps its own line."] = "La ligne sous les étapes : XP par heure, temps avant le niveau et votre rythme. Repos amplifié garde sa propre ligne."
+L["Quest log notices"] = "Notes du journal de quêtes"
+L["The lines about your quest log: quests that aren't part of your route, on the step and when a guide is complete, and finished quests no guide ahead takes in. Off, the guide window's menu still has Clean up quest log and Hand in finished quests."] = "Les lignes sur votre journal de quêtes : les quêtes hors de votre itinéraire, sur l'étape et quand un guide est terminé, et les quêtes terminées qu'aucun guide à venir ne reprend. Désactivé, le menu de la fenêtre du guide garde Nettoyer le journal des quêtes et Rendre les quêtes terminées."
+-- L["The game's looks keep their own bar."] = ""
+-- L["A button in the step bar that opens every step of the guide in one list. Off, the guide menu has it; the step number opens it too."] = ""
+-- L["The search button in the step bar. Off, the guide menu has it."] = ""
+-- L["The Nearby services button in the step bar. Off, the guide menu has it."] = ""
+-- L["A Settings button in the step bar. Off, the guide menu has it."] = ""
+-- L["A Quick settings button in the step bar. Off, the guide menu has it."] = ""
+-- L["A Hand in button in the step bar. Off, the guide menu has it."] = ""
+-- L["A Choose guide button in the step bar. Off, the guide menu has it."] = ""
+-- L["Fold finished goals"] = ""
+-- L["Polestar's layout always folds finished goals into one line. Pick a layout that keeps them, such as Atlas, in Presets."] = ""
+-- L["Finished goals fold into one \"✓ N done\" line, as in compact mode, instead of staying in place."] = ""
+-- L["Count dungeon quests"] = ""
+-- L["Dungeon quests, and the quests that lead to them, count among the quests that aren't part of your route. Off, they are left out of that line and its list: kept for a later run."] = ""
 
 -- UI/Looks/Toasts.lua
 L["Alert line"] = "File d'alertes"
@@ -4715,6 +5615,10 @@ L["Class quest chime"] = "Carillon des quêtes de classe"
 L["The rare alert, the transport banner, the heads-up card and the class quest card: their size, look, motion, sound and time on screen."] = "L'alerte de rare, le bandeau de transport, la carte d'avertissement et la carte de quête de classe : leur taille, leur apparence, leurs animations, leur son et leur durée à l'écran."
 
 -- UI/Looks/Trackers.lua
+L["Dungeon tracker"] = "Suivi de donjon"
+L["Only what's left"] = "Seulement ce qui reste"
+L["The size of the dungeon's name and the headings against Polestar's text size."] = "La taille du nom du donjon et des titres par rapport à la taille du texte de Polestar."
+L["dungeon tracker"] = "suivi de donjon"
 L["Aelindra"] = "Aelindra"
 L["The Defias Brotherhood"] = "La Confrérie défias"
 L["Brogan"] = "Brogan"
@@ -4767,6 +5671,8 @@ L["The size of the guide's level beside the mark; its outline: the cog."] = "La 
 L["Every tracker smaller, the flight timer without its bar."] = "Tous les suivis plus petits, le minuteur de vol sans sa barre."
 L["Every tracker bigger, its text with it."] = "Tous les suivis plus grands, texte compris."
 L["The time left (with %s while it is an estimate), how far along the flight is, or both."] = "Le temps restant (avec %s tant que c'est une estimation), l'avancement du vol, ou les deux."
+-- L["Inside a dungeon or raid where you hold its quests: what is left for them and what to loot. It docks into the guide window when that is shown."] = ""
+-- L["Only the objectives still open."] = ""
 
 -- UI/Movers.lua
 L["%d, %d"] = "%d, %d"
@@ -4849,10 +5755,10 @@ L["Hearth and travel"] = "Pierre de foyer et voyages"
 -- Maps/Options.lua
 L["Rares, travel & zones"] = "Rares, voyages et zones"
 L["Zones and coordinates"] = "Zones et coordonnées"
--- L["Flight arcade"] = ""
--- L["Game on flights"] = ""
--- L["None: don't offer a game"] = ""
--- L["On a flight with a minute or more to go, Polestar offers a game to play while you wait: Freedoom Arcade by petllama (three levels of Freedoom, or the whole game when the Freedoom Arcade addon is installed), Sky Jewels by RikyZ90, a match-three game, or Tetris by beemerwt. The card under the flight timer plays the one you pick. 10 seconds before you land, the game is saved, paused and closed. /polestar arcade, /polestar jewels and /polestar tetris open them any time."] = ""
+L["Flight arcade"] = "Arcade en vol"
+L["Game on flights"] = "Jeu pendant les vols"
+L["None: don't offer a game"] = "Aucun : ne pas proposer de jeu"
+L["On a flight with a minute or more to go, Polestar offers a game to play while you wait: Freedoom Arcade by petllama (three levels of Freedoom, or the whole game when the Freedoom Arcade addon is installed), Sky Jewels by RikyZ90, a match-three game, or Tetris by beemerwt. The card under the flight timer plays the one you pick. 10 seconds before you land, the game is saved, paused and closed. /polestar arcade, /polestar jewels and /polestar tetris open them any time. With the game's gamepad interface on, only Tetris is offered, because it plays with the gamepad: Freedoom Arcade and Sky Jewels need the keyboard and mouse. There, slash commands are off: open Tetris from the guide window's menu or the Run a command box."] = "Sur un vol d'une minute ou plus, Polestar propose un jeu pour patienter : Freedoom Arcade de petllama (trois niveaux de Freedoom, ou le jeu complet si l'addon Freedoom Arcade est installé), Sky Jewels de RikyZ90, un jeu de type trois à la suite, ou Tetris de beemerwt. La carte sous le minuteur de vol lance celui que vous choisissez. 10 secondes avant l'atterrissage, le jeu est sauvegardé, mis en pause et fermé. /polestar arcade, /polestar jewels et /polestar tetris les ouvrent à tout moment. Avec l'interface manette du jeu, seul Tetris est proposé, car il se joue à la manette : Freedoom Arcade et Sky Jewels demandent le clavier et la souris. Les commandes slash y sont désactivées : ouvrez Tetris depuis le menu de la fenêtre du guide ou la fenêtre « Exécuter une commande »."
 
 -- Dungeons/Options.lua
 L["As for all dungeons"] = "Comme pour tous les donjons"
@@ -4864,12 +5770,12 @@ L["When a level-up opens a dungeon's quests to this character, a card on the gui
 L["On"] = "Activé"
 L["Every setting here at its default."] = "Tous les réglages d'ici à leur valeur par défaut."
 L["A look in one click: it sets the settings it names and puts the others of these looks back to their defaults. Right-click goes back to the defaults."] = "Une apparence en un clic : elle applique les réglages qu'elle nomme et remet les autres réglages de ces apparences par défaut. Un clic droit revient aux valeurs par défaut."
--- L["The layout %s could not be chosen: %s."] = ""
--- L["Alpha: /reload after picking it."] = ""
--- L["Beta: /reload after picking it."] = ""
--- L["Any issues: @%s in a bug report or on Discord."] = ""
--- L["Before %s (%s)"] = ""
--- L["Your setup as it was saved: a click puts back every window setting it holds."] = ""
+L["The layout %s could not be chosen: %s."] = "La disposition %s n'a pas pu être choisie : %s."
+L["Alpha: /reload after picking it."] = "Alpha : /reload après l'avoir choisie."
+L["Beta: /reload after picking it."] = "Bêta : /reload après l'avoir choisie."
+L["Any issues: @%s in a bug report or on Discord."] = "Un problème ? @%s dans un rapport de bug ou sur Discord."
+L["Before %s (%s)"] = "Avant %s (%s)"
+L["Your setup as it was saved: a click puts back every window setting it holds."] = "Votre configuration telle qu'enregistrée : un clic rétablit chaque réglage de fenêtre qu'elle contient."
 
 -- Theme/SkinApi.lua
 L["The skin %s (from %s) could not be added: %s. Polestar's own look stands in."] = "Impossible d'ajouter l'habillage %s (de %s) : %s. L'apparence de Polestar le remplace."
@@ -4932,13 +5838,16 @@ L["Report to Danitha (Garen Largo, the Undercity), then A Paladin's Steed (Danit
 L["%s (level %d)"] = "%s (niveau %d)"
 L["%s takes these once you reach their level: %s"] = "%s prend celles-ci une fois leur niveau atteint : %s"
 L["Waiting for your level, taken where a later guide passes the giver: %s"] = "En attente de votre niveau, prises là où un guide ultérieur passe par le donneur : %s"
--- L["Looking ahead."] = ""
--- L["Looking back."] = ""
--- L["On the way to your map point (%s)."] = ""
--- L["Some of this guide's quests follow on from %s. Start there for the full set, or carry on here; the guide fills in with nearby quests."] = ""
--- L["You are past this class quest's levels."] = ""
--- L["Escort: %s"] = ""
--- L["Do it"] = ""
+L["Looking ahead."] = "Regard en avant."
+L["Looking back."] = "Regard en arrière."
+L["On the way to your map point (%s)."] = "En route vers votre point sur la carte (%s)."
+L["Some of this guide's quests follow on from %s. Start there for the full set, or carry on here; the guide fills in with nearby quests."] = "Certaines quêtes de ce guide font suite à %s. Commencez-y pour les avoir toutes, ou continuez ici ; le guide complète avec des quêtes proches."
+L["You are past this class quest's levels."] = "Vous avez dépassé les niveaux de cette quête de classe."
+L["Escort: %s"] = "Escorte : %s"
+L["Do it"] = "La faire"
+L["Nearest first"] = "La plus proche d'abord"
+L["Most XP a minute first"] = "Le plus de XP par minute d'abord"
+L["You're in Free mode: your own quests, planned for you."] = "Vous êtes en mode libre : vos propres quêtes, planifiées pour vous."
 
 -- Core/Pause.lua
 L["Press %s to resume, or open the guide window."] = "Appuyez sur %s pour reprendre, ou ouvrez la fenêtre du guide."
@@ -5002,53 +5911,17 @@ L["MATERIALS FOR %s"] = "MATÉRIAUX POUR %s"
 L["%s held"] = "%s en votre possession"
 L["Tracking is on"] = "Pistage activé"
 L["Tracking is on: your minimap shows the ones that are up."] = "Pistage activé : votre minicarte montre ceux qui sont présents."
+L["Auctionator estimate: %s"] = "Estimation Auctionator : %s"
+L["%s (%d still unpriced)"] = "%s (%d encore sans prix)"
+L["The auction house is unavailable to Self-Found characters."] = "L'hôtel des ventes n'est pas accessible aux personnages autonomes."
+L["No cached price"] = "Aucun prix en mémoire"
+L["No cached prices for the remaining quest items."] = "Aucun prix en mémoire pour les objets de quête restants."
+L["Partial estimate for remaining quest items: %s"] = "Estimation partielle des objets de quête restants : %s"
+L["Estimated total for remaining quest items: %s"] = "Total estimé des objets de quête restants : %s"
+-- L["Auction House busy, try again"] = ""
+-- L["Wait…"] = ""
 
 -- UI/Materials.lua
-L["Your choice"] = "Votre choix"
-L["Only from the Auction House"] = "Uniquement à l'hôtel des ventes"
-L["Not sold at the Auction House"] = "Pas en vente à l'hôtel des ventes"
-L["Needs %s %d"] = "Nécessite %s %d"
-L["Drops from level %d"] = "Tombe à partir du niveau %d"
-L["You're past its levels"] = "Vous avez dépassé ses niveaux"
-L["Buy all"] = "Tout acheter"
-L["Gather all"] = "Tout récolter"
-L["Mobs of level %d-%d"] = "Monstres de niveau %d-%d"
-L["You gather it"] = "Vous le récoltez"
-L["Mix gathers them all: your level and professions can."] = "Mixte les récolte tous : votre niveau et vos métiers le permettent."
-L["Mix buys them all: your level and professions gather none of them yet."] = "Mixte les achète tous : votre niveau et vos métiers ne permettent d'en récolter aucun pour l'instant."
-L["Mix gathers %s and buys %s."] = "Mixte récolte %s et achète %s."
-L["Buying it all: about %s."] = "Tout acheter : environ %s."
-L["MATERIALS"] = "MATÉRIAUX"
-L["How do you want to get them?"] = "Comment voulez-vous les obtenir ?"
-L["The rest of the guide takes %s."] = "La suite du guide demande %s."
-L["Mix"] = "Mixte"
-L["Gather"] = "Récolter"
-L["Gather materials"] = "Récolter les matériaux"
-L["Buy materials"] = "Acheter les matériaux"
-L["Mix: choose per material"] = "Mixte : choisir par matériau"
-L["Vendor goods (thread, dyes, vials) stay vendor steps in every mode."] = "Les articles de marchand (fil, teintures, fioles) restent des étapes de marchand dans tous les modes."
-L["%s still to get"] = "%s encore à obtenir"
-L["You have them all"] = "Vous les avez tous"
-L["Auctionator has the shopping list \"%s\"."] = "La liste d'achats « %s » est maintenant dans Auctionator."
-L["You gather every material you can. One that takes a profession you don't have is bought."] = "Vous récoltez tous les matériaux possibles. Celui qui demande un métier que vous n'avez pas est acheté."
-L["You buy every material the Auction House sells. The shopping list opens beside the Auction House."] = "Vous achetez tous les matériaux que vend l'hôtel des ventes. La liste d'achats s'ouvre à côté de l'hôtel des ventes."
-L["Mix gathers what your level and professions allow and buys the rest. Pick a way for any material; right-click it to go back to Mix's."] = "Mixte récolte ce que votre niveau et vos métiers permettent et achète le reste. Choisissez une façon pour n'importe quel matériau ; un clic droit dessus revient à celle de Mixte."
-L["Materials: %s"] = "Matériaux : %s"
-L["Materials"] = "Matériaux"
-L["This range"] = "Cette tranche"
-L["Rest of the guide"] = "Suite du guide"
-L["Open a profession guide to choose how it gets its materials: gather them, buy them or mix."] = "Ouvrez un guide de métier pour choisir comment il obtient ses matériaux : les récolter, les acheter ou mixte."
-L["No Auction House for self-found characters: you gather every material."] = "Pas d'hôtel des ventes pour les personnages autonomes : vous récoltez tous les matériaux."
-L["your skill %d"] = "votre compétence %d"
-L["Nothing left to get from your skill on."] = "Plus rien à obtenir à partir de votre compétence."
-L["Nothing to buy."] = "Rien à acheter."
-L["No prices yet: a search at the Auction House prices what it finds."] = "Pas encore de prix : une recherche à l'hôtel des ventes donne le prix de ce qu'elle trouve."
-L["Buying: about %s"] = "Achat : environ %s"
-L["(%d without a price yet)"] = "(%d encore sans prix)"
-L["You have %s"] = "Vous avez %s"
-L["Send to Auctionator"] = "Envoyer à Auctionator"
-L["Copy list"] = "Copier la liste"
-L["Show how the profession guide gets its materials"] = "Afficher comment le guide de métier obtient ses matériaux"
 L["Open %s"] = "Ouvrir %s"
 
 -- Core/ProfileStrings.lua
@@ -5076,6 +5949,7 @@ L["Moved"] = "Déplacé"
 L["Not moved"] = "Non déplacé"
 L["From the look"] = "Selon l'apparence"
 L["Nothing to apply: the parts ticked are the same as yours."] = "Rien à appliquer : les parties cochées sont identiques aux vôtres."
+L["This is a guide import string: paste it under Settings, Community guides, Import a guide."] = "C'est un texte d'import de guide : collez-le dans Réglages, Guides de la communauté, Importer un guide."
 
 -- Maps/Arcade.lua
 L["Freedoom Arcade can't open: its folder Polestar_Arcade is missing or turned off."] = "Freedoom Arcade ne peut pas s'ouvrir : son dossier Polestar_Arcade est absent ou désactivé."
@@ -5089,25 +5963,26 @@ L["Landing in 10 seconds"] = "Atterrissage dans 10 secondes"
 L["Freedoom Arcade is saved and paused."] = "Freedoom Arcade est sauvegardé et en pause."
 L["Close Freedoom Arcade to get your keys back."] = "Fermez Freedoom Arcade pour retrouver vos touches."
 L["Landed. Freedoom Arcade is saved and paused: type %s to continue."] = "Atterri. Freedoom Arcade est sauvegardé et en pause : tapez %s pour continuer."
--- L["Freedoom Arcade"] = ""
--- L["Sky Jewels"] = ""
--- L["Sky Jewels by RikyZ90"] = ""
--- L["Play Sky Jewels"] = ""
--- L["Sky Jewels can't open: its folder Polestar_Arcade is missing or turned off."] = ""
--- L["Sky Jewels opens after the fight."] = ""
--- L["Sky Jewels is saved and paused for the fight: type %s to continue."] = ""
--- L["Sky Jewels is saved and paused."] = ""
--- L["Landed. Sky Jewels is saved and paused: type %s to continue."] = ""
--- L["Play a game while you fly?"] = ""
--- L["Close the game that is open before you start another."] = ""
--- L["Tetris"] = ""
--- L["Tetris by beemerwt"] = ""
--- L["Play Tetris"] = ""
--- L["Tetris can't open: its folder Polestar_Arcade is missing or turned off."] = ""
--- L["Tetris opens after the fight."] = ""
--- L["Tetris is saved and paused for the fight: type %s to continue."] = ""
--- L["Tetris is saved and paused."] = ""
--- L["Landed. Tetris is saved and paused: type %s to continue."] = ""
+L["Freedoom Arcade"] = "Freedoom Arcade"
+L["Sky Jewels"] = "Sky Jewels"
+L["Sky Jewels by RikyZ90"] = "Sky Jewels de RikyZ90"
+L["Play Sky Jewels"] = "Jouer à Sky Jewels"
+L["Sky Jewels can't open: its folder Polestar_Arcade is missing or turned off."] = "Sky Jewels ne peut pas s'ouvrir : son dossier Polestar_Arcade est absent ou désactivé."
+L["Sky Jewels opens after the fight."] = "Sky Jewels s'ouvrira après le combat."
+L["Sky Jewels is saved and paused for the fight: type %s to continue."] = "Sky Jewels est sauvegardé et en pause pour le combat : tapez %s pour continuer."
+L["Sky Jewels is saved and paused."] = "Sky Jewels est sauvegardé et en pause."
+L["Landed. Sky Jewels is saved and paused: type %s to continue."] = "Atterri. Sky Jewels est sauvegardé et en pause : tapez %s pour continuer."
+L["Play a game while you fly?"] = "Jouer à un jeu pendant le vol ?"
+L["Close the game that is open before you start another."] = "Fermez le jeu ouvert avant d'en lancer un autre."
+L["Tetris"] = "Tetris"
+L["Tetris by beemerwt"] = "Tetris de beemerwt"
+L["Play Tetris"] = "Jouer à Tetris"
+L["Tetris can't open: its folder Polestar_Arcade is missing or turned off."] = "Tetris ne peut pas s'ouvrir : son dossier Polestar_Arcade est absent ou désactivé."
+L["Tetris opens after the fight."] = "Tetris s'ouvrira après le combat."
+L["Tetris is saved and paused for the fight: type %s to continue."] = "Tetris est sauvegardé et en pause pour le combat : tapez %s pour continuer."
+L["Tetris is saved and paused."] = "Tetris est sauvegardé et en pause."
+L["Landed. Tetris is saved and paused: type %s to continue."] = "Atterri. Tetris est sauvegardé et en pause : tapez %s pour continuer."
+L["%s needs the keyboard and mouse. With the game's gamepad interface on, Tetris is the game that plays."] = "%s demande le clavier et la souris. Avec l'interface manette du jeu, Tetris est le jeu jouable."
 
 -- QoL/QuestXP.lua
 L["+1 level"] = "+1 niveau"
@@ -5130,15 +6005,15 @@ L["/polestar perf: on, off, report or reset"] = "/polestar perf : on, off, repor
 L["Find what makes your game stutter: times Polestar's own work (on, off, report, reset)"] = "Trouver ce qui fait saccader votre jeu : chronomètre le travail de Polestar (on, off, report, reset)"
 
 -- UI/GuideFramePlayNext.lua
--- L["Play next"] = ""
--- L["Start"] = ""
--- L["Other guides"] = ""
--- L["Review %d skipped"] = ""
--- L["Next in your route · your level %d"] = ""
--- L["Next in your route"] = ""
+L["Play next"] = "Jouer ensuite"
+L["Start"] = "Commencer"
+L["Other guides"] = "Autres guides"
+L["Review %d skipped"] = "Revoir les %d passées"
+L["Next in your route · your level %d"] = "Suivant sur votre itinéraire · votre niveau %d"
+L["Next in your route"] = "Suivant sur votre itinéraire"
 
 -- UI/GuideFrameWindow.lua
--- L["The guide window hides in dungeons and battlegrounds. %s Change it in Settings > Guide window."] = ""
+L["The guide window hides in dungeons and battlegrounds. %s Change it in Settings > Guide window."] = "La fenêtre du guide se cache dans les donjons et les champs de bataille. %s Modifiez-le dans Réglages > Fenêtre du guide."
 
 -- UI/Kit.lua
 L["ON"] = "OUI"
@@ -5149,7 +6024,6 @@ L["%d changed"] = "%d modifiés"
 L["What Polestar does for you while you level: suggestions, quests, rewards, buttons, rares."] = "Ce que Polestar fait pour vous pendant la montée en niveau : suggestions, quêtes, récompenses, boutons, rares."
 L["The arrow, its routes, and what Polestar draws on the world map and the minimap."] = "La flèche, ses itinéraires et ce que Polestar dessine sur la carte du monde et la minicarte."
 L["The theme every Polestar window wears, the action buttons, the alert cards and the trackers."] = "Le thème de toutes les fenêtres de Polestar, les boutons d'action, les cartes d'alerte et les suivis."
-L["Profiles, other addons, community guides and gamepad."] = "Profils, autres addons, guides de la communauté et manette."
 L["Pinned"] = "Épinglés"
 L["Pinned, not available here: %d"] = "Épinglés, indisponibles ici : %d"
 L["Pin a setting with the flag on its row."] = "Épinglez un réglage avec le drapeau de sa ligne."
@@ -5174,109 +6048,413 @@ L["Reload to finish?"] = "Recharger pour terminer ?"
 L["Some guide window and look changes only show in full after a reload. Recommended."] = "Certains changements de la fenêtre de guide et de l'apparence ne s'affichent pleinement qu'après un rechargement. Recommandé."
 L["New settings page"] = "Nouvelle page des réglages"
 L["A preview of the settings in groups, with tabs, a filter and a preview beside the rows. The same settings; switch it off for the current page."] = "Un aperçu des réglages en groupes, avec des onglets, un filtre et un aperçu à côté des lignes. Les mêmes réglages ; désactivez-la pour la page actuelle."
--- L["New settings in this group"] = ""
+L["New settings in this group"] = "Nouveaux réglages dans ce groupe"
+-- L["Add-ons"] = ""
+-- L["Language, profiles and gamepad."] = ""
+-- L["Other addons, community guides and the recorder."] = ""
 
 -- UI/Essentials.lua
 L["Most used"] = "Les plus utilisés"
 
 -- Core/Locale.lua
--- L["Language: %s. Change it with /polestar language <name>, one of: %s."] = ""
--- L["No language '%s'. Choose one of: %s."] = ""
--- L["Language: %s, from the next /reload."] = ""
--- L["Choose Polestar's language (game, enUS, deDE...), from the next /reload"] = ""
+L["Language: %s. Change it with /polestar language <name>, one of: %s."] = "Langue : %s. Changez-la avec /polestar language <nom>, parmi : %s."
+L["No language '%s'. Choose one of: %s."] = "Pas de langue « %s ». Choisissez parmi : %s."
+L["Language: %s, from the next /reload."] = "Langue : %s, à partir du prochain /reload."
+L["Choose Polestar's language (game, enUS, deDE...), from the next /reload"] = "Choisir la langue de Polestar (game, enUS, deDE...), à partir du prochain /reload"
 
 -- Maps/MobMarkers.lua
--- L["Polestar rings"] = ""
--- L["Vivid"] = ""
--- L["Colour-blind safe"] = ""
--- L["Light & night"] = ""
--- L["Polestar pastels"] = ""
--- L["Gives %s"] = ""
--- L["Drops %s"] = ""
--- L["Quest spawns (preview)"] = ""
--- L["Quest spawns"] = ""
--- L["Spawn markers: preview on. Open the world map on a zone."] = ""
--- L["Spawn markers: preview off, your quest log again."] = ""
--- L["Spawn markers are off: Settings, Map pins, Spawn markers."] = ""
--- L["Spawn markers: %d quests, %d spawns in world positions, %d zone marks on %d maps (%d on map %s), %d markers drawn."] = ""
--- L["Spawn markers for your quests: what they found here (preview: 20 of this zone's quests)"] = ""
+L["Polestar rings"] = "Anneaux Polestar"
+L["Vivid"] = "Vives"
+L["Colour-blind safe"] = "Adapté aux daltoniens"
+L["Light & night"] = "Clair et nuit"
+L["Polestar pastels"] = "Pastels Polestar"
+L["Gives %s"] = "Donne %s"
+L["Drops %s"] = "Laisse tomber %s"
+L["Quest spawns (preview)"] = "Apparitions de quête (aperçu)"
+L["Quest spawns"] = "Apparitions de quête"
+L["Spawn markers: preview on. Open the world map on a zone."] = "Repères d'apparition : aperçu activé. Ouvrez la carte sur une zone."
+L["Spawn markers: preview off, your quest log again."] = "Repères d'apparition : aperçu désactivé, retour à votre journal des quêtes."
+L["Spawn markers are off: Settings, Map pins, Spawn markers."] = "Les repères d'apparition sont désactivés : Réglages, Repères de carte, Repères d'apparition."
+L["Spawn markers: %d quests, %d spawns in world positions, %d zone marks on %d maps (%d on map %s), %d markers drawn."] = "Repères d'apparition : %d quêtes, %d apparitions en positions du monde, %d marques de zone sur %d cartes (%d sur la carte %s), %d repères tracés."
+L["Spawn markers for your quests: what they found here (preview: 20 of this zone's quests)"] = "Repères d'apparition de vos quêtes : ce qu'ils ont trouvé ici (aperçu : 20 quêtes de cette zone)"
 
 -- games/skyjewels/SkyJewels.lua
--- L["Nightbloom Glade"] = ""
--- L["Sunstone Canyon"] = ""
--- L["Frostglass Peaks"] = ""
--- L["Emberforge"] = ""
--- L["Stormspire Isles"] = ""
--- L["Astral Sanctum"] = ""
--- L["Row sweep"] = ""
--- L["Column sweep"] = ""
--- L["Burst"] = ""
--- L["Level %d / %d"] = ""
--- L["Objectives complete"] = ""
--- L["Moves left: %d"] = ""
--- L["Collect %d / %d"] = ""
--- L["Bonuses fired: %d / %d"] = ""
--- L["Out of moves"] = ""
--- L["Congratulations!\nAll %d levels complete!\nThanks for playing!"] = ""
--- L["Level %d complete!"] = ""
--- L["Play again"] = ""
--- L["Next level"] = ""
--- L["Retry level"] = ""
--- L["Line up at least three matching relics."] = ""
--- L["%s activated!"] = ""
--- L["%s created. Swap the marked relic to activate it."] = ""
--- L["Cascade x%d   +%d"] = ""
--- L["No moves left on the board. Relics reshuffled."] = ""
--- L["Sky Jewels paused for combat. Type %s to continue."] = ""
--- L["Swap adjacent relics to line up three."] = ""
--- L["Sound off"] = ""
--- L["Sound on"] = ""
--- L["Score"] = ""
--- L["4 in a line: sweep\n5, T or L: burst\nSwap a bonus to fire it."] = ""
+L["Nightbloom Glade"] = "Clairière de Floraison-Nocturne"
+L["Sunstone Canyon"] = "Canyon de Pierre-Solaire"
+L["Frostglass Peaks"] = "Pics de Givreverre"
+L["Emberforge"] = "Forge-Braise"
+L["Stormspire Isles"] = "Îles de la Flèche-Tempête"
+L["Astral Sanctum"] = "Sanctum Astral"
+L["Row sweep"] = "Balayage de ligne"
+L["Column sweep"] = "Balayage de colonne"
+L["Burst"] = "Explosion"
+L["Level %d / %d"] = "Niveau %d / %d"
+L["Objectives complete"] = "Objectifs remplis"
+L["Moves left: %d"] = "Coups restants : %d"
+L["Collect %d / %d"] = "Collecter %d / %d"
+L["Bonuses fired: %d / %d"] = "Bonus déclenchés : %d / %d"
+L["Out of moves"] = "Plus de coups"
+L["Congratulations!\nAll %d levels complete!\nThanks for playing!"] = "Félicitations !\nLes %d niveaux sont terminés !\nMerci d'avoir joué !"
+L["Level %d complete!"] = "Niveau %d terminé !"
+L["Play again"] = "Rejouer"
+L["Next level"] = "Niveau suivant"
+L["Retry level"] = "Recommencer le niveau"
+L["Line up at least three matching relics."] = "Alignez au moins trois reliques identiques."
+L["%s activated!"] = "%s activé !"
+L["%s created. Swap the marked relic to activate it."] = "%s créé. Échangez la relique marquée pour l'activer."
+L["Cascade x%d   +%d"] = "Cascade x%d   +%d"
+L["No moves left on the board. Relics reshuffled."] = "Plus aucun coup possible sur le plateau. Reliques mélangées."
+L["Sky Jewels paused for combat. Type %s to continue."] = "Sky Jewels en pause pour le combat. Tapez %s pour continuer."
+L["Swap adjacent relics to line up three."] = "Échangez des reliques voisines pour en aligner trois."
+L["Sound off"] = "Son désactivé"
+L["Sound on"] = "Son activé"
+L["Score"] = "Score"
+L["4 in a line: sweep\n5, T or L: burst\nSwap a bonus to fire it."] = "4 en ligne : balayage\n5, T ou L : explosion\nÉchangez un bonus pour le déclencher."
 
 -- games/tetris/Window.lua
--- L["Score %d\nLines %d\nLevel %d\nBest %d"] = ""
--- L["Game over — New game"] = ""
--- L["Paused — press P or Start"] = ""
--- L["New game"] = ""
--- L["Resume"] = ""
--- L["Polestar Tetris"] = ""
--- L["Hold"] = ""
--- L["Arrows move\nX/Z rotate  |  C hold\nSpace hard drop\nP pause  |  N new game"] = ""
--- L["D-pad move\nA/B rotate  |  Y hold\nX hard drop  |  Start pause"] = ""
+L["Score %d\nLines %d\nLevel %d\nBest %d"] = "Score %d\nLignes %d\nNiveau %d\nRecord %d"
+L["Game over — New game"] = "Partie terminée — Nouvelle partie"
+L["Paused — press P or Start"] = "En pause — appuyez sur P ou Start"
+L["New game"] = "Nouvelle partie"
+L["Resume"] = "Reprendre"
+L["Polestar Tetris"] = "Polestar Tetris"
+L["Hold"] = "Réserve"
+L["Arrows move\nX/Z rotate  |  C hold\nSpace hard drop\nP pause  |  N new game"] = "Flèches : déplacer\nX/Z : tourner  |  C : réserve\nEspace : chute directe\nP : pause  |  N : nouvelle partie"
+L["D-pad move\nA/B rotate  |  Y hold\nX hard drop  |  Start pause"] = "Croix : déplacer\nA/B : tourner  |  Y : réserve\nX : chute directe  |  Start : pause"
+L["RB close"] = "RB : fermer"
 
 -- UI/TabStyles/TabStyles.lua
 L["Open guides"] = "Guides ouverts"
 L["%d of %d"] = "%d sur %d"
 
 -- UI/Attunements.lua
--- L["Finish %s"] = ""
--- L["Pick up %s from %s"] = ""
--- L["Pick up %s"] = ""
--- L["Every step, on the dungeon's page"] = ""
--- L["Opens %s"] = ""
--- L["%d of %d steps"] = ""
--- L["Attunements"] = ""
--- L["What lets you into each raid and opens a dungeon's doors, and how far you are"] = ""
--- L["No attunement or key is known for your faction."] = ""
+L["Finish %s"] = "Terminer %s"
+L["Pick up %s from %s"] = "Prendre %s auprès de %s"
+L["Pick up %s"] = "Prendre %s"
+L["Every step, on the dungeon's page"] = "Toutes les étapes, sur la page du donjon"
+L["%d of %d steps"] = "%d étapes sur %d"
+L["Attunements"] = "Accès"
+L["What lets you into each raid and opens a dungeon's doors, and how far you are"] = "Ce qui vous ouvre chaque raid et les portes d'un donjon, et où vous en êtes"
+L["No attunement or key is known for your faction."] = "Aucun accès ni aucune clé connus pour votre faction."
 
 -- UI/LayoutCard.lua
--- L["Before Atlas (%s)"] = ""
--- L["New in 0.4.3: the Atlas layout"] = ""
--- L["Try it on your own guide window: each button switches it now, as often as you like."] = ""
--- L["Tabs are off in Settings > Guide window > Parts."] = ""
--- L["Your current setup is saved; you can go back to it any time in Settings > Guide window > Presets."] = ""
--- L["The guide window is hidden: open it to see each choice on your guide."] = ""
--- L["Atlas layout and tab styles by %s"] = ""
--- L["Keep this"] = ""
--- L["(your current)"] = ""
+L["Before Atlas (%s)"] = "Avant Atlas (%s)"
+L["New in 0.4.3: the Atlas layout"] = "Nouveau dans 0.4.3 : la disposition Atlas"
+L["Try it on your own guide window: each button switches it now, as often as you like."] = "Essayez-la sur votre propre fenêtre du guide : chaque bouton la change tout de suite, aussi souvent que vous voulez."
+L["Tabs are off in Settings > Guide window > Parts."] = "Les onglets sont désactivés dans Réglages > Fenêtre du guide > Éléments."
+L["Your current setup is saved; you can go back to it any time in Settings > Guide window > Presets."] = "Votre configuration actuelle est enregistrée ; vous pouvez y revenir à tout moment dans Réglages > Fenêtre du guide > Préréglages."
+L["The guide window is hidden: open it to see each choice on your guide."] = "La fenêtre du guide est cachée : ouvrez-la pour voir chaque choix sur votre guide."
+L["Atlas layout and tab styles by %s"] = "Disposition Atlas et styles d'onglets par %s"
+L["Keep this"] = "Garder celle-ci"
+L["(your current)"] = "(la vôtre)"
 
 -- Quests/KeptFor.lua
--- L["kept for %s"] = ""
--- L["kept"] = ""
--- L["Kept for %s: the route hands it in there."] = ""
+L["kept for %s"] = "gardée pour %s"
+L["kept"] = "gardée"
+L["Kept for %s: the route hands it in there."] = "Gardée pour %s : l'itinéraire la rend là-bas."
+
+-- Handins.lua
+
+-- UI/CommandBox.lua
+L["Run a command"] = "Exécuter une commande"
+L["Type help to see every command."] = "Saisissez help pour voir toutes les commandes."
+L["Commands: %s"] = "Commandes : %s"
+L["Type a command, such as next, options or way 52 40, and press Enter. Escape or B closes."] = "Saisissez une commande, par exemple next, options ou way 52 40, puis appuyez sur Entrée. Échap ou B ferme la fenêtre."
+
+-- Lookup/Handins.lua
+L["No quests in your log are ready to hand in."] = "Aucune quête de votre journal n'est prête à être rendue."
+L["Wait until combat ends to load the quest data."] = "Attendez la fin du combat pour charger les données des quêtes."
+L["The hand-in guide could not load. Check that the Polestar_FreeMode addon is installed and enabled."] = "Le guide des quêtes à rendre n'a pas pu se charger. Vérifiez que l'addon Polestar_FreeMode est installé et activé."
+-- L["None of these has a known place to hand it in."] = ""
+
+-- Lookup/Free.lua
+L["Free mode starts after combat."] = "Le mode libre démarre après le combat."
+L["Free mode can't start: its folder Polestar_FreeMode or the Codex is missing or turned off."] = "Le mode libre ne peut pas démarrer : son dossier Polestar_FreeMode ou le Codex est absent ou désactivé."
+L["Free mode"] = "Mode libre"
+L["Free mode: follow your own quests (on, off, balanced, nearest, xp)"] = "Mode libre : suivez vos propres quêtes (on, off, balanced, nearest, xp)"
+L["Your own quests, planned for you: pick up what you like, Polestar orders them and the arrow leads."] = "Vos propres quêtes, planifiées pour vous : prenez ce que vous voulez, Polestar les ordonne et la flèche vous guide."
+L["The best trip first: XP for the walk, quests started and stops shared."] = "Le meilleur trajet d'abord : l'XP pour la marche, les quêtes entamées et les arrêts partagés."
+L["The most XP for each minute of walking and work first."] = "Le plus d'XP par minute de marche et de travail d'abord."
+L["The quest you reach soonest first, its neighbours after it."] = "La quête que vous atteignez le plus vite d'abord, ses voisines ensuite."
+
+-- UI/QuestLinks.lua
+L["Start quest guide"] = "Lancer le guide de quête"
+L["Click to show quest guide actions."] = "Cliquez pour afficher les actions du guide de quête."
+
+-- Handins.lua
+L["Travel time to this hand-in is unknown. Its location is still shown."] = "Le temps de trajet jusqu'à cette quête à rendre est inconnu. Son emplacement reste affiché."
+L["Hand-ins without a known location"] = "Quêtes à rendre sans emplacement connu"
+L["Refining the travel order. Travel times are estimates."] = "Affinage de l'ordre de trajet. Les temps de trajet sont des estimations."
+L["Travel estimates are incomplete. The order uses the estimates available and approximate distances."] = "Les estimations de trajet sont incomplètes. L'ordre utilise les estimations disponibles et des distances approximatives."
+L["Waiting for your quest log."] = "En attente de votre journal de quêtes."
+L["The hand-in guide could not load. Check that the Polestar_Codex addon is installed and enabled."] = "Le guide des quêtes à rendre n'a pas pu se charger. Vérifiez que l'addon Polestar_Codex est installé et activé."
+
+-- Free.lua
+L["Low drop rate: %s"] = "Butin rare : %s"
+L["1 quest for your level: %s gives it."] = "1 quête pour votre niveau : %s la donne."
+L["%d quests for your level, all here."] = "%d quêtes pour votre niveau, toutes ici."
+L["%d quests for your level, %d of them here."] = "%d quêtes pour votre niveau, dont %d ici."
+L["Quests for your level"] = "Quêtes pour votre niveau"
+L["About %s XP a minute"] = "Environ %s XP par minute"
+L["Order: nearest first"] = "Ordre : la plus proche d'abord"
+L["Order: most XP a minute first"] = "Ordre : le plus de XP par minute d'abord"
+L["Bring back left-out quests (%d)"] = "Rétablir les quêtes écartées (%d)"
+L["Unpin"] = "Désépingler"
+L["Pin to the top"] = "Épingler en haut"
+L["Free mode takes this quest first, whatever the order."] = "Le mode libre prend cette quête en premier, quel que soit l'ordre."
+L["Leave out of Free mode"] = "Écarter du mode libre"
+L["Free mode stops listing this quest. The menu's Bring back left-out quests lists it again."] = "Le mode libre n'affiche plus cette quête. « Rétablir les quêtes écartées » dans le menu la remet dans la liste."
+L["pinned"] = "épinglée"
+L["%d hand-ins at one stop"] = "%d rendus au même arrêt"
+L["%d of your quests here"] = "%d de vos quêtes ici"
+L["hand-in on the way"] = "rendu sur le chemin"
+L["started"] = "commencée"
+L["nearest"] = "la plus proche"
+L["most XP for the trip"] = "le plus de XP pour le trajet"
+L["kept while you walk"] = "gardée pendant que vous marchez"
+L["Why %s first: %s"] = "Pourquoi %s d'abord : %s"
+L["Order: balanced"] = "Ordre : équilibré"
+L["ready to hand in"] = "prête à rendre"
+L["Why first: %s"] = "Pourquoi d'abord : %s"
+L["Free mode page"] = "Page du mode libre"
+L["Your quests in Free mode's order, which quest first and the quests left out."] = "Vos quêtes dans l'ordre du mode libre, quelle quête d'abord et les quêtes écartées."
+L["Turn on Free mode"] = "Activer le mode libre"
+L["Turn off Free mode"] = "Désactiver le mode libre"
+L["Takes you back to %s"] = "Vous ramène à %s"
+L["Leaves you with no guide open: pick one under Guides."] = "Ne laisse aucun guide ouvert : choisissez-en un dans Guides."
+
+-- Page.lua
+L["Hand in finished quests"] = "Rendre les quêtes terminées"
+L["The shortest trip through the hand-ins of every finished quest in your log, in a guide of its own."] = "Le trajet le plus court entre les remises de toutes les quêtes terminées de votre journal, dans un guide à part."
+L["Leave out a zone"] = "Écarter une zone"
+L["Leave out group quests"] = "Écarter les quêtes de groupe"
+L["Quests that take a group: an elite, a boss or an instance."] = "Quêtes qui demandent un groupe : un élite, un boss ou une instance."
+L["In Free mode. Click to leave it out."] = "Dans le mode libre. Cliquez pour l'écarter."
+L["Bring back"] = "Rétablir"
+L["Leave out"] = "Écarter"
+L["Your quests"] = "Vos quêtes"
+L["Quest your own way"] = "Quêtez à votre façon"
+L["Pick up whatever quests you like. Free mode puts them in a smart order and the arrow takes you through them, one after another."] = "Prenez les quêtes que vous voulez. Le mode libre les range dans un ordre judicieux et la flèche vous y mène, l'une après l'autre."
+L["Any quest, anywhere: Free mode follows your quest log, not a guide."] = "N'importe quelle quête, n'importe où : le mode libre suit votre journal de quêtes, pas un guide."
+L["The best trip for the walk, planned again whenever your log changes."] = "Le meilleur trajet pour la marche, replanifié dès que votre journal change."
+L["The arrow leads"] = "La flèche vous guide"
+L["To each objective and hand-in in turn, as in any guide."] = "Vers chaque objectif et chaque rendu tour à tour, comme dans tout guide."
+L["Main page"] = "Page principale"
+L["Free mode is off · the order it would take"] = "Le mode libre est inactif · l'ordre qu'il suivrait"
+L["Left out"] = "Écartées"
+L["Every quest of a zone at once. Bring one back from Left out."] = "Toutes les quêtes d'une zone d'un coup. Rétablissez-en une depuis Écartées."
+L["Ready"] = "Prête"
+L["About %s, 1 stop"] = "Environ %s, 1 arrêt"
+L["About %s, %d stops"] = "Environ %s, %d arrêts"
+L["Hand in to %s"] = "À rendre à %s"
+L["About Free mode"] = "À propos du mode libre"
+L["Free mode is on"] = "Le mode libre est actif"
+
+-- UI/FreeMode.lua
+L["Your own quests, planned for you."] = "Vos propres quêtes, planifiées pour vous."
+
+-- Layouts/Atlas/Atlas.lua
+-- L["Get ahead, if possible"] = ""
+-- L["Still open from steps you have passed"] = ""
+-- L["1 quest off-guide"] = ""
+-- L["%d quests off-guide"] = ""
+-- L["View"] = ""
+-- L["Training due"] = ""
+-- L["New spells at your class trainer"] = ""
+-- L["Optional objectives during this step"] = ""
+-- L["Class quest"] = ""
+
+-- Hero.lua
+L["Activate Free mode"] = "Activer le mode libre"
+L["Free mode would start with %s"] = "Le mode libre commencerait par %s"
+L["Then %s and %d more"] = "Puis %s et %d de plus"
+L["Then %s"] = "Puis %s"
+L["Free mode is leading you to %s"] = "Le mode libre vous mène à %s"
+L["Turn it off any time, here or from the guide window's menu."] = "Désactivez-le à tout moment, ici ou depuis le menu de la fenêtre de guide."
+
+-- About.lua
+L["How Free mode works"] = "Comment fonctionne le mode libre"
+L["Pick up anything"] = "Prenez ce que vous voulez"
+L["Polestar orders it"] = "Polestar les ordonne"
+L["Hand in on the way"] = "Rendez en chemin"
+L["Finished quests become stops on the trip: you hand them in as you pass."] = "Les quêtes terminées deviennent des étapes du trajet : vous les rendez en passant."
+L["Off your guide's route"] = "Hors de l'itinéraire de votre guide"
+L["Quests your guide doesn't have, or a zone it skips: Free mode takes them all."] = "Des quêtes que votre guide n'a pas, ou une zone qu'il saute : le mode libre les prend toutes."
+L["Questing with friends"] = "Quêter entre amis"
+L["Take what the group takes, and the arrow leads you through all of it."] = "Prenez ce que prend le groupe, et la flèche vous guide à travers tout."
+L["Doing your own thing"] = "Faire à votre idée"
+L["No route to keep to: pick up what looks fun and Polestar finds the way."] = "Aucun itinéraire à suivre : prenez ce qui vous tente et Polestar trouve le chemin."
+L["When to use it"] = "Quand l'utiliser"
+L["Back to your guide"] = "Revenir à votre guide"
+L["Turn Free mode off on its Main page or from the guide window's menu: the arrow goes back to the guide you had open, where you left it."] = "Désactivez le mode libre sur sa page principale ou depuis le menu de la fenêtre de guide : la flèche revient au guide que vous aviez ouvert, là où vous l'aviez laissé."
+
+-- UI/GuideFrameTabs.lua
+-- L["Move up"] = ""
+-- L["Move down"] = ""
+
+-- UI/GuideFrameKindDungeon.lua
+L["Level %d: come back at %d"] = "Niveau %d : revenez au niveau %d"
+L["A guide to the key or attunement you still need, ending at the entrance."] = "Un guide pour la clé ou l'harmonisation qu'il vous manque encore, jusqu'à l'entrée."
+L["Review"] = "Voir"
+L["Left out: you skipped them"] = "Laissées de côté : vous les avez passées"
+-- L["This chain continues in another run"] = ""
+-- L["Pick it up for my next run"] = ""
+-- L["Take it from %s now."] = ""
+-- L["Take it here now."] = ""
+-- L["I'm done with this chain"] = ""
+-- L["I'm done with this dungeon"] = ""
+-- L["You can bring it back in the pick-up guide."] = ""
+
+-- UI/DungeonTracker.lua
+L["All %d quests ready to turn in: hand them in after the run"] = "Les %d quêtes sont prêtes à rendre : rendez-les après le donjon"
+L["Its quest is ready to turn in: hand it in after the run"] = "Sa quête est prête à rendre : rendez-la après le donjon"
+L["Loot %s"] = "Ramassez %s"
+L["Quests here"] = "Quêtes ici"
+L["from %s: it starts a quest"] = "de %s : il lance une quête"
+L["Loot now"] = "À ramasser"
+L["%s · quests"] = "%s · quêtes"
+
+-- UI/GuideFrameKindCraft.lua
+L["A water opens at Fishing %d"] = "Un point d'eau s'ouvre à Pêche %d"
+L["%d made"] = "%d fabriqués"
+L["%d ready"] = "%d prêtes"
+L["%s a turn-in"] = "%s par remise"
+L["about %d to go"] = "encore environ %d"
+L["Learn %s first"] = "Apprends d'abord %s"
+L["Orange: every craft gives a point"] = "Orange : chaque fabrication donne un point"
+L["Yellow: most crafts give a point"] = "Jaune : la plupart des fabrications donnent un point"
+L["Green: few crafts give a point"] = "Vert : peu de fabrications donnent un point"
+L["Craft %s"] = "Fabriquer %s"
+L["Get %s"] = "Obtenir %s"
+L["Mine %s"] = "Miner %s"
+L["Gather %s"] = "Cueillir %s"
+L["Gather and mine"] = "Cueillir et miner"
+L["%s, %s and %d more"] = "%s, %s et %d de plus"
+L["Skin %s"] = "Dépecer %s"
+L["Pick one way"] = "Choisis une façon"
+L["All bought"] = "Tout est acheté"
+L["%d to buy"] = "%d à acheter"
+L["Step %s"] = "Étape %s"
+L["needs level %d"] = "niveau %d requis"
+L["about %s at your last search"] = "environ %s à ta dernière recherche"
+L["%s more"] = "encore %s"
+L["%s more, about %s at your last search"] = "encore %s, environ %s à ta dernière recherche"
+L["Buy it at the Auction House"] = "L'acheter à l'hôtel des ventes"
+L["Buy it from %s"] = "L'acheter auprès de %s"
+L["Buy it from a vendor"] = "L'acheter chez un marchand"
+L["Buy list"] = "Liste d'achats"
+L["Buy the whole list"] = "Acheter toute la liste"
+L["Disenchant green armour"] = "Désenchanter des armures vertes"
+L["Farm it"] = "Le farmer"
+L["Fish it"] = "Le pêcher"
+L["Make it"] = "Le fabriquer"
+L["Mine it"] = "Le miner"
+L["Not learned yet"] = "Pas encore appris"
+L["Gather it"] = "Le récolter"
+L["Requires Level %d-%d"] = "Niveau %d-%d requis"
+L["Shopping list"] = "Liste de courses"
+L["about %d an hour"] = "environ %d par heure"
+L["about %d min for the rest"] = "environ %d min pour le reste"
+L["%s reached"] = "%s atteint"
+L["%s to %s"] = "%s jusqu'à %s"
+L["%s to %s  \194\183  about %d turn-ins"] = "%s jusqu'à %s  \194\183  environ %d remises"
+L["+%d each"] = "+%d à chaque fois"
+L["+%d once"] = "+%d une fois"
+L["+%d reputation"] = "+%d de réputation"
+L["More reputation"] = "Plus de réputation"
+L["Next turn-in: %d more %s"] = "Prochaine remise : encore %d %s"
+L["Open list"] = "Ouvrir la liste"
+L["Repeatable"] = "Répétable"
+L["Turn in %d now"] = "Rendre %d maintenant"
+L["once"] = "une fois"
+L["repeats"] = "répétable"
+L["%d more"] = "%d de plus"
+-- L["%d / %d"] = ""
+L["Kill and skin it"] = "Le tuer et le dépecer"
+L["safe from %d"] = "sûr dès le niveau %d"
+L["you're here"] = "vous y êtes"
+L["%s is picked clean for now"] = "%s est épuisé en herbes pour l'instant"
+L["%s is hunted out for now"] = "%s est vidé de ses bêtes pour l'instant"
+L["%s is mined out for now"] = "%s est épuisé en minerai pour l'instant"
+L["Try %s next"] = "Essayez %s ensuite"
+L["Best"] = "Meilleur"
+L["Near %s, %s, is picked clean for now"] = "Les environs de %s, %s, sont épuisés en herbes pour l'instant"
+L["Near %s, %s, is hunted out for now"] = "Les environs de %s, %s, sont vidés de leurs bêtes pour l'instant"
+L["Near %s, %s, is mined out for now"] = "Les environs de %s, %s, sont épuisés en minerai pour l'instant"
+L["Try near %s, %s, next"] = "Essayez ensuite les environs de %s, %s"
+-- L["Disenchant greens you have"] = ""
+-- L["Buy cheap greens at the Auction House"] = ""
+-- L["%d in your bags"] = ""
+-- L["None in your bags"] = ""
+-- L["Your item button and step key disenchant the first one."] = ""
+-- L["Guide me leads the arrow to the nearest auctioneer."] = ""
+-- L["Click to skip the step."] = ""
+-- L["Next \194\183 click its icon on your screen"] = ""
+L["%s, level %d-%d"] = "%s, niveau %d-%d"
+L["%s, level %d"] = "%s, niveau %d"
+L["%d beasts, level %d-%d"] = "%d bêtes, niveau %d-%d"
+L["%d beasts, level %d"] = "%d bêtes, niveau %d"
+L["%d beasts"] = "%d bêtes"
+L["%d herbs"] = "%d herbes"
+L["%d pools"] = "%d bancs"
+L["%d veins"] = "%d filons"
+L["%d herbs and veins"] = "%d herbes et filons"
+L["About %s"] = "Environ %s"
+L["1 beast, level %d-%d"] = "1 bête, niveau %d-%d"
+L["1 beast, level %d"] = "1 bête, niveau %d"
+L["1 beast"] = "1 bête"
+L["1 herb"] = "1 herbe"
+L["1 pool"] = "1 banc"
+L["1 vein"] = "1 filon"
+L["level %d-%d"] = "niveau %d-%d"
+L["No safe water yet"] = "Pas encore d'eau sûre"
+L["No safe herbs yet"] = "Pas encore d'herbes sûres"
+L["No safe beasts yet"] = "Pas encore de bêtes sûres"
+L["No safe veins yet"] = "Pas encore de filons sûrs"
+L["No safe herbs or veins yet"] = "Pas encore d'herbes ni de filons sûrs"
+L["%s from level %d"] = "%s dès le niveau %d"
+L["from level %d"] = "dès le niveau %d"
+-- L["Click to pick it"] = ""
+L["Off in Settings"] = "Désactivé dans les réglages"
+L["Show this guide's node spawns"] = "Afficher les points d'apparition de ce guide"
+
+-- Core/KindCraft.lua
+L["Near %s, %s"] = "Près de %s, %s"
+-- L["until"] = ""
+-- L["%s, %s and %s"] = ""
+
+-- QoL/Disenchant.lua
+L["%s (or %s)"] = "%s (ou %s)"
+L["Disenchants into: %s"] = "Désenchante en : %s"
+
+-- Quests/QuestGuides.lua
+-- L["picks up"] = ""
+-- L["works"] = ""
+-- L["hands in"] = ""
+-- L["Polestar guides"] = ""
+
+-- Nav/Nodes.lua
+L["%s spawns on your map and minimap"] = "Points d'apparition de %s sur votre carte et votre minicarte"
+L["Ore"] = "minerai"
+L["Herb"] = "herbes"
+L["Herb and ore"] = "herbes et minerai"
+L["Beast"] = "bêtes"
+L["%s spawns on your map"] = "Points d'apparition de %s sur votre carte"
+
+-- Core/KindDungeon.lua
+-- L["+%s, about %s XP"] = ""
+-- L["+%s"] = ""
+-- L["Run %d of %d: %s is done inside %s."] = ""
+-- L["%s is done inside %s."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
+-- L["Back to %s"] = "Retour à %s"
+-- L["Your own quests as a guide, in a tab of its own: the arrow takes them in the order that gets the most done for the walk, or nearest first, or the most XP a minute (/polestar free). Press again to go back to your guide."] = "Vos propres quêtes comme guide, dans un onglet à part : la flèche les prend dans l'ordre qui avance le plus pour le trajet, ou la plus proche d'abord, ou le plus de XP par minute (/polestar free). Appuyez de nouveau pour revenir à votre guide."
+-- L["Your route, the order and the quests left out."] = "Votre itinéraire, l'ordre et les quêtes écartées."
+-- L["Stop Free mode"] = "Arrêter le mode libre"
+-- L["Good for when you're off your guide's route, questing with friends, or doing your own thing."] = "Idéal quand vous sortez de l'itinéraire de votre guide, jouez avec des amis ou faites à votre idée."
+-- L["Back to your guide any time, from the guide window's menu or this page."] = "Revenez à votre guide à tout moment, depuis le menu de la fenêtre de guide ou cette page."
+-- L["What is Free mode?"] = "Qu'est-ce que le mode libre ?"
 -- L["Set Polestar up again, a page at a time. Each choice works at once."] = "Reconfigurer Polestar, une page à la fois. Chaque choix s'applique tout de suite."
 -- L["New"] = "Nouveau"
 -- L["The guide window hides in dungeons and battlegrounds. %s Change it in Options > Guide > Window."] = "La fenêtre du guide se masque dans les donjons et les champs de bataille. %s Modifiez-le dans Options > Guide > Fenêtre."
@@ -5590,3 +6768,200 @@ L["%d of %d"] = "%d sur %d"
 -- L["How tall the window may grow, as a share of the screen. A longer step scrolls."] = "Jusqu'où la fenêtre peut grandir, en part de l'écran. Une étape plus longue défile."
 -- L["Max height"] = "Hauteur max."
 -- L["%s: on this step"] = "%s : à cette étape"
+-- L["Your own quests as a guide, in a tab of its own: the arrow leads to the nearest one, then the next (/polestar free)."] = "Vos propres quêtes comme guide, dans un onglet à part : la flèche mène à la plus proche, puis à la suivante (/polestar free)."
+-- L["Clicking an objective row or NPC heading also targets its NPC outside combat, using the same marking settings as the Target button. This replaces your current target; a failed search clears it."] = "Un clic sur une ligne d'objectif ou sur le nom d'un PNJ en tête cible aussi ce PNJ hors combat, avec les mêmes réglages de marquage que le bouton de ciblage. Cela remplace votre cible actuelle ; une recherche infructueuse la retire."
+-- L["Two ways to bring someone else's guides into Polestar. Pick the one that fits."] = "Deux façons d'ajouter à Polestar les guides de quelqu'un d'autre. Choisissez celle qui convient."
+-- L["Community addon"] = "Addon communautaire"
+-- L["A whole route or a set of guides: a leveling route, every profession."] = "Un itinéraire entier ou un ensemble de guides : un itinéraire de montée en niveau, tous les métiers."
+-- L["Install it like any addon, then restart the game."] = "Installez-le comme n'importe quel addon, puis redémarrez le jeu."
+-- L["Updates: your addon app updates it."] = "Mises à jour : votre application d'addons s'en charge."
+-- L["No size limit."] = "Pas de limite de taille."
+-- L["Paste a string"] = "Coller un texte"
+-- L["Want more than one guide?"] = "Plus d'un guide ?"
+-- L["A set of guides, or one too big for a string, comes as a community addon:"] = "Un ensemble de guides, ou un guide trop grand pour un texte, vient sous forme d'addon communautaire :"
+-- L["Get it from wherever its author publishes it."] = "Procurez-le là où son auteur le publie."
+-- L["Its guides appear in the guide menu under Community guides, with the author's name. Settings, Community guides turns it on or off."] = "Ses guides apparaissent dans le menu des guides sous Guides de la communauté, avec le nom de l'auteur. Réglages, Guides de la communauté l'active ou le désactive."
+-- L["Guides someone shared with you, as an import string or a community addon."] = "Les guides que quelqu'un partage avec vous, en texte d'import ou en addon communautaire."
+-- L["Open the Import page; import clear / import delete <id>: remove imports"] = "Ouvrir la page d'import ; import clear / import delete <id> : supprimer les imports"
+-- L["This is a guide import string: paste it on the Import page."] = "C'est un texte d'import de guide : collez-le sur la page d'import."
+-- L["Your own quests as a guide, in a tab of its own: the arrow leads to the nearest one, then the next (/polestar free). Press again to go back to your guide."] = "Vos propres quêtes comme guide, dans un onglet à part : la flèche mène à la plus proche, puis à la suivante (/polestar free). Appuyez à nouveau pour revenir à votre guide."
+-- L["Your own quests as a guide: the arrow leads to the nearest one, then the next."] = "Vos propres quêtes comme guide : la flèche mène à la plus proche, puis à la suivante."
+-- L["Nearest first: the quest you reach soonest, its neighbours after it. Most XP a minute first: the XP a quest pays over the walk and the work it takes."] = "La plus proche d'abord : la quête que vous atteignez le plus vite, puis ses voisines. Le plus de XP par minute d'abord : les XP d'une quête rapportés au trajet et au travail qu'elle demande."
+-- L["Free mode: follow your own quests (on, off, nearest, xp)"] = "Mode libre : suivez vos propres quêtes (on, off, nearest, xp)"
+-- L["Your own quests as a guide, in a tab of its own: the arrow leads to the nearest one, then the next (/polestar free). Press again to go back to your guide."] = "Vos propres quêtes comme guide, dans un onglet à part : la flèche mène à la plus proche, puis à la suivante (/polestar free). Appuyez à nouveau pour revenir à votre guide."
+-- L["Return to %s"] = "Retour à %s"
+-- L["Free mode: the arrow takes your own quests, the most XP a minute first."] = "Mode libre : la flèche mène à vos propres quêtes, celle qui rapporte le plus de XP par minute d'abord."
+-- L["Free mode: the arrow takes your own quests, nearest first."] = "Mode libre : la flèche mène à vos propres quêtes, la plus proche d'abord."
+-- L["Free mode: the arrow takes your own quests, the best trip first: XP, progress and stops shared."] = "Mode libre : la flèche mène à vos propres quêtes, le meilleur trajet d'abord : XP, progression et arrêts partagés."
+-- L["Free mode: follow your own quests (on, off, nearest, xp)"] = "Mode libre : suivez vos propres quêtes (on, off, nearest, xp)"
+-- L["Your own quests as a guide: the arrow takes them in the order that gets the most done for the walk (or nearest first, or the most XP a minute)."] = "Vos propres quêtes comme guide : la flèche les prend dans l'ordre qui avance le plus pour le trajet (ou la plus proche d'abord, ou le plus de XP par minute)."
+-- L["Your own quests as a guide: the arrow leads to the nearest one, then the next."] = "Vos propres quêtes comme guide : la flèche mène à la plus proche, puis à la suivante."
+-- L["Every quest of a zone at once. Tick one again to bring it back."] = "Toutes les quêtes d'une zone d'un coup. Cochez-en une pour la rétablir."
+-- L["Ready to hand in"] = "Prête à rendre"
+-- L["Left out of Free mode. Click to bring it back."] = "Écartée du mode libre. Cliquez pour la rétablir."
+-- L["Stop"] = "Arrêter"
+-- L["The last steps here aren't mapped"] = "Les derniers pas ici ne sont pas cartographiés"
+-- L["None of these has a known place to hand it in."] = "Aucune n'a d'endroit connu où la rendre."
+-- L["Travel time to this hand-in is unknown. Its location is still shown."] = "Le temps de trajet jusqu'à cette quête à rendre est inconnu. Son emplacement reste affiché."
+-- L["Hand-ins without a known location"] = "Quêtes à rendre sans emplacement connu"
+-- L["Refining the travel order. Travel times are estimates."] = "Affinage de l'ordre de trajet. Les temps de trajet sont des estimations."
+-- L["Travel estimates are incomplete. The order uses the estimates available and approximate distances."] = "Les estimations de trajet sont incomplètes. L'ordre utilise les estimations disponibles et des distances approximatives."
+-- L["Waiting for your quest log."] = "En attente de votre journal de quêtes."
+-- L["The hand-in guide could not load. Check that the Polestar_Codex addon is installed and enabled."] = "Le guide des quêtes à rendre n'a pas pu se charger. Vérifiez que l'addon Polestar_Codex est installé et activé."
+-- L["Low drop rate: %s"] = "Butin rare : %s"
+-- L["1 quest for your level: %s gives it."] = "1 quête pour votre niveau : %s la donne."
+-- L["%d quests for your level, all here."] = "%d quêtes pour votre niveau, toutes ici."
+-- L["%d quests for your level, %d of them here."] = "%d quêtes pour votre niveau, dont %d ici."
+-- L["Quests for your level"] = "Quêtes pour votre niveau"
+-- L["About %s XP a minute"] = "Environ %s XP par minute"
+-- L["Order: nearest first"] = "Ordre : la plus proche d'abord"
+-- L["Order: most XP a minute first"] = "Ordre : le plus de XP par minute d'abord"
+-- L["Bring back left-out quests (%d)"] = "Rétablir les quêtes écartées (%d)"
+-- L["Unpin"] = "Désépingler"
+-- L["Pin to the top"] = "Épingler en haut"
+-- L["Free mode takes this quest first, whatever the order."] = "Le mode libre prend cette quête en premier, quel que soit l'ordre."
+-- L["Leave out of Free mode"] = "Écarter du mode libre"
+-- L["Free mode stops listing this quest. The menu's Bring back left-out quests lists it again."] = "Le mode libre n'affiche plus cette quête. « Rétablir les quêtes écartées » dans le menu la remet dans la liste."
+-- L["Start Free mode"] = "Lancer le mode libre"
+-- L["Your quests in Free mode"] = "Vos quêtes en mode libre"
+-- L["With your quest, Free mode starts with %s."] = "Avec votre quête, le mode libre commence par %s."
+-- L["With your %d quests, Free mode starts with %s."] = "Avec vos %d quêtes, le mode libre commence par %s."
+-- L["You pick up quests"] = "Vous prenez des quêtes"
+-- L["Polestar plans the order"] = "Polestar planifie l'ordre"
+-- L["Expert"] = "Expert"
+-- L["Green"] = "Vert"
+-- L["Every finished quest in your log, none of them part of this step."] = "Toutes les quêtes terminées de votre journal, aucune ne fait partie de cette étape."
+-- L["Click for the shortest trip through their hand-ins"] = "Cliquez pour le trajet le plus court entre leurs remises"
+-- L["Hides this line until the number of finished quests changes."] = "Masque cette ligne jusqu'à ce que le nombre de quêtes terminées change."
+-- L["%d quests ready to hand in"] = "%d quêtes prêtes à rendre"
+-- L["Finished quests"] = "Quêtes terminées"
+-- L["Materials in profession guides"] = "Matériaux des guides de métiers"
+-- L["How a profession guide gets a material it can gather or buy, until you answer for that guide. Ask me: a card asks when the guide opens and Mix applies meanwhile. Mix gathers what your level and professions allow and buys the rest at the Auction House. Vendor goods stay vendor steps."] = "Comment un guide de métier obtient un matériau qu'il peut récolter ou acheter, jusqu'à ce que vous répondiez pour ce guide. Me demander : une carte pose la question à l'ouverture du guide, et Mixte s'applique en attendant. Mixte récolte ce que votre niveau et vos métiers permettent et achète le reste à l'hôtel des ventes. Les articles de marchand restent des étapes de marchand."
+-- L["Materials window"] = "Fenêtre des matériaux"
+-- L["Your choice"] = "Votre choix"
+-- L["Only from the Auction House"] = "Uniquement à l'hôtel des ventes"
+-- L["Not sold at the Auction House"] = "Pas en vente à l'hôtel des ventes"
+-- L["Needs %s %d"] = "Nécessite %s %d"
+-- L["Drops from level %d"] = "Tombe à partir du niveau %d"
+-- L["You're past its levels"] = "Vous avez dépassé ses niveaux"
+-- L["Buy all"] = "Tout acheter"
+-- L["Gather all"] = "Tout récolter"
+-- L["Mobs of level %d-%d"] = "Monstres de niveau %d-%d"
+-- L["You gather it"] = "Vous le récoltez"
+-- L["Mix gathers them all: your level and professions can."] = "Mixte les récolte tous : votre niveau et vos métiers le permettent."
+-- L["Mix buys them all: your level and professions gather none of them yet."] = "Mixte les achète tous : votre niveau et vos métiers ne permettent d'en récolter aucun pour l'instant."
+-- L["Mix gathers %s and buys %s."] = "Mixte récolte %s et achète %s."
+-- L["Buying it all: about %s."] = "Tout acheter : environ %s."
+-- L["MATERIALS"] = "MATÉRIAUX"
+-- L["How do you want to get them?"] = "Comment voulez-vous les obtenir ?"
+-- L["The rest of the guide takes %s."] = "La suite du guide demande %s."
+-- L["Mix"] = "Mixte"
+-- L["Gather"] = "Récolter"
+-- L["Gather materials"] = "Récolter les matériaux"
+-- L["Buy materials"] = "Acheter les matériaux"
+-- L["Mix: choose per material"] = "Mixte : choisir par matériau"
+-- L["Vendor goods (thread, dyes, vials) stay vendor steps in every mode."] = "Les articles de marchand (fil, teintures, fioles) restent des étapes de marchand dans tous les modes."
+-- L["%s still to get"] = "%s encore à obtenir"
+-- L["You have them all"] = "Vous les avez tous"
+-- L["Auctionator has the shopping list \"%s\"."] = "La liste d'achats « %s » est maintenant dans Auctionator."
+-- L["You gather every material you can. One that takes a profession you don't have is bought."] = "Vous récoltez tous les matériaux possibles. Celui qui demande un métier que vous n'avez pas est acheté."
+-- L["You buy every material the Auction House sells. The shopping list opens beside the Auction House."] = "Vous achetez tous les matériaux que vend l'hôtel des ventes. La liste d'achats s'ouvre à côté de l'hôtel des ventes."
+-- L["Mix gathers what your level and professions allow and buys the rest. Pick a way for any material; right-click it to go back to Mix's."] = "Mixte récolte ce que votre niveau et vos métiers permettent et achète le reste. Choisissez une façon pour n'importe quel matériau ; un clic droit dessus revient à celle de Mixte."
+-- L["Materials: %s"] = "Matériaux : %s"
+-- L["Materials"] = "Matériaux"
+-- L["This range"] = "Cette tranche"
+-- L["Rest of the guide"] = "Suite du guide"
+-- L["Open a profession guide to choose how it gets its materials: gather them, buy them or mix."] = "Ouvrez un guide de métier pour choisir comment il obtient ses matériaux : les récolter, les acheter ou mixte."
+-- L["No Auction House for self-found characters: you gather every material."] = "Pas d'hôtel des ventes pour les personnages autonomes : vous récoltez tous les matériaux."
+-- L["your skill %d"] = "votre compétence %d"
+-- L["Nothing left to get from your skill on."] = "Plus rien à obtenir à partir de votre compétence."
+-- L["Nothing to buy."] = "Rien à acheter."
+-- L["No prices yet: a search at the Auction House prices what it finds."] = "Pas encore de prix : une recherche à l'hôtel des ventes donne le prix de ce qu'elle trouve."
+-- L["Buying: about %s"] = "Achat : environ %s"
+-- L["(%d without a price yet)"] = "(%d encore sans prix)"
+-- L["You have %s"] = "Vous avez %s"
+-- L["Send to Auctionator"] = "Envoyer à Auctionator"
+-- L["Copy list"] = "Copier la liste"
+-- L["Show how the profession guide gets its materials"] = "Afficher comment le guide de métier obtient ses matériaux"
+-- L["A long farm: bought instead"] = "Récolte longue : achetée à la place"
+-- L["Expert"] = "Expert"
+-- L["Green"] = "Vert"
+-- L["Your choice"] = "Votre choix"
+-- L["Only from the Auction House"] = "Uniquement à l'hôtel des ventes"
+-- L["Not sold at the Auction House"] = "Pas en vente à l'hôtel des ventes"
+-- L["Needs %s skill %d"] = "Nécessite la compétence %s %d"
+-- L["Drops from level %d"] = "Tombe à partir du niveau %d"
+-- L["You're past its levels"] = "Vous avez dépassé ses niveaux"
+-- L["Buy all"] = "Tout acheter"
+-- L["Gather all"] = "Tout récolter"
+-- L["Mobs of level %d-%d"] = "Monstres de niveau %d-%d"
+-- L["You gather it"] = "Vous le récoltez"
+-- L["Mix gathers them all: your level and professions can."] = "Mixte les récolte tous : votre niveau et vos métiers le permettent."
+-- L["Mix buys them all: your level and professions gather none of them yet."] = "Mixte les achète tous : votre niveau et vos métiers ne permettent d'en récolter aucun pour l'instant."
+-- L["Mix gathers %s and buys %s."] = "Mixte récolte %s et achète %s."
+-- L["Buying it all: about %s."] = "Tout acheter : environ %s."
+-- L["MATERIALS"] = "MATÉRIAUX"
+-- L["How do you want to get them?"] = "Comment voulez-vous les obtenir ?"
+-- L["The rest of the guide takes %s."] = "La suite du guide demande %s."
+-- L["Mix"] = "Mixte"
+-- L["Gather"] = "Récolter"
+-- L["Gather materials"] = "Récolter les matériaux"
+-- L["Buy materials"] = "Acheter les matériaux"
+-- L["Mix: choose per material"] = "Mixte : choisir par matériau"
+-- L["Vendor goods (thread, dyes, vials) stay vendor steps in every mode."] = "Les articles de marchand (fil, teintures, fioles) restent des étapes de marchand dans tous les modes."
+-- L["%s still to get"] = "%s encore à obtenir"
+-- L["You have them all"] = "Vous les avez tous"
+-- L["Auctionator has the shopping list \"%s\"."] = "La liste d'achats « %s » est maintenant dans Auctionator."
+-- L["You gather every material you can. One that takes a profession you don't have is bought."] = "Vous récoltez tous les matériaux possibles. Celui qui demande un métier que vous n'avez pas est acheté."
+-- L["You buy every material the Auction House sells. The shopping list opens beside the Auction House."] = "Vous achetez tous les matériaux que vend l'hôtel des ventes. La liste d'achats s'ouvre à côté de l'hôtel des ventes."
+-- L["Mix gathers what your level and professions allow and buys the rest. Pick a way for any material; right-click it to go back to Mix's."] = "Mixte récolte ce que votre niveau et vos métiers permettent et achète le reste. Choisissez une façon pour n'importe quel matériau ; un clic droit dessus revient à celle de Mixte."
+-- L["Materials: %s"] = "Matériaux : %s"
+-- L["Materials"] = "Matériaux"
+-- L["This range"] = "Cette tranche"
+-- L["Rest of the guide"] = "Suite du guide"
+-- L["Open a profession guide to choose how it gets its materials: gather them, buy them or mix."] = "Ouvrez un guide de métier pour choisir comment il obtient ses matériaux : les récolter, les acheter ou mixte."
+-- L["No Auction House for self-found characters: you gather every material."] = "Pas d'hôtel des ventes pour les personnages autonomes : vous récoltez tous les matériaux."
+-- L["your skill %d"] = "votre compétence %d"
+-- L["Nothing left to get from your skill on."] = "Plus rien à obtenir à partir de votre compétence."
+-- L["Nothing to buy."] = "Rien à acheter."
+-- L["No prices yet: a search at the Auction House prices what it finds."] = "Pas encore de prix : une recherche à l'hôtel des ventes donne le prix de ce qu'elle trouve."
+-- L["Buying: about %s"] = "Achat : environ %s"
+-- L["(%d without a price yet)"] = "(%d encore sans prix)"
+-- L["You have %s"] = "Vous avez %s"
+-- L["Send to Auctionator"] = "Envoyer à Auctionator"
+-- L["Copy list"] = "Copier la liste"
+-- L["Show how the profession guide gets its materials"] = "Afficher comment le guide de métier obtient ses matériaux"
+-- L["A long farm: bought instead"] = "Récolte longue : achetée à la place"
+-- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth. Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "Votre pierre de foyer parmi les boutons d'action, à côté des boutons d'objet de quête et de ciblage, quand le guide demande de l'utiliser. Raccourci possible. Le bouton de voyage sous la flèche a son propre interrupteur : désactiver celui-ci laisse l'autre actif."
+-- L["None of these has a known place to hand it in."] = "Aucune n'a d'endroit connu où la rendre."
+-- L["%s loop on your map"] = "circuit en %s sur ta carte"
+-- L["Skin it"] = "Le dépecer"
+-- L["Free mode is on · following 1 quest"] = "Le mode libre est actif · 1 quête suivie"
+-- L["Free mode is on · following %d quests"] = "Le mode libre est actif · %d quêtes suivies"
+-- L["After the run: choose Hand in the quests at the end of this guide or on the dungeon's page."] = "Après le donjon : choisissez Rendre les quêtes à la fin de ce guide ou sur la page du donjon."
+-- L["%d of this guide's %d steps are prerequisite quests (about %s)."] = "%d des %d étapes de ce guide sont des quêtes prérequises (environ %s)."
+-- L["After the run: a guide to where this dungeon's quests are turned in, and the follow-ups there."] = "Après le donjon : un guide vers les lieux où rendre ses quêtes, et les suites sur place."
+-- L["Needs %s"] = "Nécessite %s"
+-- L["1 of this dungeon's quests is left out because you skipped it"] = "1 quête de ce donjon est écartée car vous l'avez passée"
+-- L["%d of this dungeon's quests are left out because you skipped them"] = "%d quêtes de ce donjon sont écartées car vous les avez passées"
+-- L["instances this hour: %d of %d"] = "instances cette heure : %d sur %d"
+-- L["Expert"] = "Expert"
+-- L["Green"] = "Vert"
+-- L["Craft %s until %d"] = "Fabriquer %s jusqu'à %d"
+-- L["Get %d %s"] = "Obtenir %d %s"
+-- L["Pick one way:"] = "Choisis une façon :"
+-- L["The last steps here aren't mapped"] = "Les derniers pas ici ne sont pas cartographiés"
+-- L["Return to %s"] = "Retour à %s"
+-- L["A long farm: bought instead"] = "Récolte longue : achetée à la place"
+-- L["Return to %s"] = "Retour à %s"
+-- L["Also show it, with its bosses alone, in a dungeon where you hold none of its quests."] = "L'afficher aussi, avec ses boss seuls, dans un donjon dont vous n'avez aucune quête."
+-- L["Inside a dungeon or raid where you hold its quests: what is left for them, the bosses in kill order, and what to loot. It docks into the guide window when that is shown."] = "Dans un donjon ou un raid dont vous avez des quêtes : ce qu'il leur reste, les boss dans l'ordre et quoi ramasser. Il s'intègre à la fenêtre du guide quand elle est affichée."
+-- L["Only the objectives still open and the next two bosses."] = "Seulement les objectifs encore ouverts et les deux boss suivants."
+-- L["Without quests too"] = "Même sans quête"
+-- L["%d / %d bosses"] = "%d / %d boss"
+-- L["Every boss is down"] = "Tous les boss sont vaincus"
+-- L["Next: %s · then %s"] = "Ensuite : %s · puis %s"
+-- L["for your quest"] = "pour votre quête"
+-- L["in kill order"] = "dans l'ordre"
+-- L["loot it"] = "à ramasser"
+-- L["starts a quest"] = "lance une quête"

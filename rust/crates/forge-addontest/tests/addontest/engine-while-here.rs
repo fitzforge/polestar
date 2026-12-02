@@ -2571,3 +2571,78 @@ Polestar.RegisterGuide({
 	assert!(!after.contains("1:2:"), "the candles go once their quest is skipped: {after}");
 	assert!(after.contains("1:1:work"), "{after}");
 }
+
+// #4816 (gidi_ on 4.3.1, Discord): a Horde paladin at Mount Hyjal's Elderwild got "While you're here" lines for what
+// Zet'gan gives, but never Final Death (92592), which he offers too. The guide ends with a step that abandons Final
+// Death for a character still under 58 after the second pass (`when !complete 92592`): a way out for the one who
+// could not finish it. Pick-ups ahead (Own.aheadOk) read it as a plan to drop the quest ("abandoned later") and left
+// Final Death out for good, in the lines and in auto-accept at his window. Now only an abandon that does not wait for
+// the quest to be unfinished counts.
+// The guide as shipped (compiled with data/forever; skipped without it). With Blight No More, Feathers in Flight and
+// Herbs for the Bruised and Weary in the log, as in the report, their pick-up lines are gone and Final Death's shows
+// (two pick-ups at most share the lines, HERE_TAKES); with them still to take, it is the quest Zet'gan's window gives
+// that auto-accept takes. At 57 and a half the guide leaves it a group choice, so nothing is taken early.
+#[test]
+fn hyjal_final_death_is_taken_ahead_at_zet_gan_though_a_later_step_abandons_it_if_unfinished() {
+	use forge_addontest::dsl::{compile_with, our_manifest, write_test_pack};
+	use forge_addontest::run::root;
+	let data_dir = root().join("data/forever");
+	if !data_dir.join("quests.json").exists() {
+		eprintln!("skipped: no reference data at data/forever");
+		return;
+	}
+	let data = forge_guide::data::load_data(&data_dir).expect("data/forever");
+	let file = "guides/forever/50-60/mount-hyjal.guide";
+	let text = std::fs::read_to_string(root().join(file)).unwrap();
+	let compiled = compile_with(&[(file, &text)], &data, None);
+	let pack = write_test_pack(&compiled.guides, &data, &our_manifest());
+	let loads: Vec<String> = pack.scripts.iter().map(|f| format!("assert(loadfile({}))(\"Polestar_Guides\", ns)", serde_json::to_string(f).unwrap())).collect();
+	let f = data.map_frames.get("forever").get("2482");
+	// The paladin at `level` and half of the next, at Zet'gan (13.9, 54.8), with the Elderwild quests `taken` or not.
+	let run = |level: u32, taken: bool| {
+		let log = if taken { "w.onQuest(95026, { { required = 2, fulfilled = 0 } }); w.onQuest(92609, { 1 }); w.onQuest(96616, { 1 })" } else { "" };
+		let before = format!(
+			r#"local w = stub.world
+w.addMap(2482, {{ name = "Mount Hyjal", c = {}, left = {}, right = {}, top = {}, bottom = {} }})
+w.race, w.raceName, w.class, w.className, w.faction, w.level = "Scourge", "Undead", "PALADIN", "PALADIN", "Horde", {level}
+w.setXP(50, 100)
+w.zone, w.subzone = "Mount Hyjal", "Elderwild"
+w.moveTo(2482, 13.9, 54.8)
+{log}
+"#,
+			f.get("c").to_js_string(),
+			f.get("left").to_js_string(),
+			f.get("right").to_js_string(),
+			f.get("top").to_js_string(),
+			f.get("bottom").to_js_string()
+		);
+		let script = format!(
+			r#"do local ns = {{}}
+{}
+end
+stub.login()
+stub.fire("QUEST_LOG_UPDATE")
+{HELPERS}
+E.SetGuide("forever/50-60/mount-hyjal"); flush()
+stub.advance(0.6); stub.advance(0.6)
+local lines = {{}}
+for _, v in ipairs(E.GetWhileHereList()) do lines[#lines + 1] = v.hereText end
+w.gossip(244511, {{ available = {{ {{ questID = 92592 }} }} }}); flush()
+local calls = {{}}
+for _, x in ipairs(w.calls) do calls[#calls + 1] = tostring(x[1]) .. " " .. tostring(x[2]) end
+emit({{ lines = lines, calls = table.concat(calls, ", "), refusal = E.AcceptRefusal(92592) }})
+"#,
+			loads.join("\n")
+		);
+		emitted(&RunAddon { stubs: vec!["stub_world.lua"], before, addons: vec![Addon::name("Polestar")], script, ..Default::default() }).remove(0)
+	};
+	let has_take = |out: &Value| out["lines"].as_array().is_some_and(|a| a.iter().any(|l| l.as_str().is_some_and(|l| l.contains("Take “Final Death” from Zet'gan"))));
+	let line_58 = run(58, true);
+	assert!(has_take(&line_58), "58, the others taken: Final Death is a pick-up line at Zet'gan: {line_58}");
+	let fresh_58 = run(58, false);
+	assert!(fresh_58["calls"].as_str().unwrap().contains("AcceptQuest 92592"), "58: Zet'gan's window gives Final Death and auto-accept takes it: {fresh_58}");
+	let at_57 = run(57, true);
+	assert!(!has_take(&at_57), "57: the guide leaves it a group choice: {at_57}");
+	let fresh_57 = run(57, false);
+	assert!(!fresh_57["calls"].as_str().unwrap().contains("AcceptQuest 92592"), "57: not taken early: {fresh_57}");
+}

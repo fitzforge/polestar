@@ -1400,6 +1400,83 @@ fn search_forgives_joined_words_typos_prefixes_and_synonyms_and_puts_the_best_ma
 	assert!(includes(&out["repiar"], "qol.autoRepair"), "a swap of two letters is one typo");
 }
 
+// "ping" finds the ping controls of Questing > Buttons > Targeting first: Ping what they target and the two key
+// bindings "Target and ping" and "Step button and ping" (0.4.4 had none in Settings, and its search listed the
+// settings that say "shopping" or "sleeping" for "ping"). A word some control has whole or as a word's start lists no control that holds
+// it only inside a word; its forms, a question and a binding's words find them too.
+#[test]
+fn search_for_ping_finds_ping_what_they_target_and_the_two_ping_bindings_first_and_never_a_word_with_ping_inside() {
+	let out = run_mods(
+		"",
+		r#"
+		local function textOf(c)
+			local parts = {}
+			for _, v in ipairs({ type(c.label) == "function" and c.label() or c.label, c.help, c.search, c.section, c.tab }) do
+				if type(v) == "string" then parts[#parts + 1] = v end
+			end
+			return table.concat(parts, " "):lower()
+		end
+		-- By score across groups; the controls whose words hold "ping" only inside a word.
+		local function ranked(q)
+			local list = {}
+			for gi, g in ipairs((O.Search(q))) do for ci, c in ipairs(g.controls) do list[#list + 1] = { c.key or c.label, c.psScore, gi * 1000 + ci, c } end end
+			table.sort(list, function(a, b) if a[2] ~= b[2] then return a[2] > b[2] end return a[3] < b[3] end)
+			local ids, inside = {}, {}
+			for i, e in ipairs(list) do
+				ids[i] = e[1]
+				local t = textOf(e[4])
+				if t:find("%wping") and not t:find("%f[%w]ping") then inside[#inside + 1] = e[1] end
+			end
+			return { ids = ids, inside = inside }
+		end
+		local out = {}
+		for _, q in ipairs({ "ping", "ping quest", "pinging", "how do i ping my target", "keybind ping" }) do out[q] = ranked(q) end
+		emit(out)"#,
+	);
+	let ping = ["qol.pingTarget", "Target and ping", "Step button and ping"];
+	let ids = |q: &str| -> Vec<String> { out[q]["ids"].as_array().unwrap().iter().map(|x| x.as_str().unwrap().to_string()).collect() };
+	let mut top: Vec<String> = ids("ping").into_iter().take(3).collect();
+	top.sort();
+	let mut want: Vec<String> = ping.iter().map(|s| s.to_string()).collect();
+	want.sort();
+	assert_eq!(top, want, "\"ping\": the toggle and the two bindings lead: {:?}", ids("ping"));
+	let inside = &out["ping"]["inside"];
+	assert!(inside == &json!([]) || inside == &json!({}), "\"ping\" lists no control with ping only inside a word (shopping, sleeping): {inside}");
+	for q in ["ping quest", "pinging", "how do i ping my target"] {
+		let found = ids(q);
+		for id in ping {
+			assert!(found.iter().any(|x| x == id), "{q}: {id} not found in {found:?}");
+		}
+	}
+	let mut keys: Vec<String> = ids("keybind ping").into_iter().take(2).collect();
+	keys.sort();
+	assert_eq!(keys, ["Step button and ping", "Target and ping"], "\"keybind ping\": the two bindings lead: {:?}", ids("keybind ping"));
+}
+
+// Questing > Buttons > Targeting shows the right click's ping as two key binding rows, after Ping what they target, as
+// the Pause binding shows beside its switch (the key itself: settings-effects.rs, questing_bindings).
+#[test]
+fn the_targeting_section_shows_ping_what_they_target_and_its_two_binding_rows() {
+	let out = run_mods(
+		"",
+		r#"
+		UI.ShowOptions("questing")
+		O.Select("questing", "Buttons")
+		local c = O.Controls("questing", "Buttons")
+		local out = { toggle = c["qol.pingTarget"] ~= nil and c["qol.pingTarget"]:IsShown() or false }
+		for _, label in ipairs({ "Target and ping", "Step button and ping" }) do
+			local row = c[label]
+			out[label] = { shown = row ~= nil and row:IsShown() or false, action = row and row.psBinding or false }
+		end
+		emit(out)"#,
+	);
+	assert_eq!(
+		out,
+		json!({ "toggle": true, "Target and ping": { "shown": true, "action": "CLICK PolestarTargetButton:RightButton" },
+			"Step button and ping": { "shown": true, "action": "CLICK PolestarStepButton:RightButton" } })
+	);
+}
+
 // On a German client the German label and help match as before, accents optional, and so do the English search
 // terms and the English label: players often type English.
 #[test]
@@ -2861,6 +2938,11 @@ fn every_page_keeps_the_layout_rules_at_defaults() {
 		local ONE_ROW = { ["Level pace"] = true, ["Step errands"] = true, ["Along the route"] = true, ["Other waypoints"] = true,
 			["Step spacing"] = true, ["Up next"] = true, ["Still to do"] = true, ["All alerts"] = true, ["Experience"] = true, ["XP tracker"] = true,
 			["Dungeon Journal"] = true, ["Characters"] = true,
+			-- Guide window > Parts > Quest log notices (#4112): the off-route line and the finished quests' row.
+			["Quest log notices"] = true,
+			-- Guide > Automation > Profession guides (0.4.4): the other characters' counts, once the materials' default
+			-- way went to the get steps.
+			["Profession guides"] = true,
 			-- Setup > General > Language (#3643): the one setting players look for under that name.
 			["Language"] = true }
 		local bad, seen = {}, 0

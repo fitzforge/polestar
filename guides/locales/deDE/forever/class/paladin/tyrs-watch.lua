@@ -14,7 +14,7 @@ return {
 
 	-- Step 1: Aramis Hammerhand
 	-- {npc:1569} Shadow Priest Sarvis · {item:282423} Consecrated Scroll · {quest:364} The Mindless Ones · {npc:244808} Aramis Hammerhand · {npc:259377} Injured Deathguard · {area:154} Deathknell · {spell:635} Holy Light
-	["{npc:1569} gives you a {item:282423} after {quest:364}: read it, then bring it to {npc:244808} by the church. He asks you to heal five {npc:259377} lying around {area:154}. {spell:635} hurts a Forsaken paladin a little each time: watch your health."] = "{npc:1569} gibt dir nach {quest:364} {item:282423}: Lies es und bringe es dann zu {npc:244808} bei der Kirche. Er bittet dich, fünf {npc:259377} zu heilen, die um {area:154} herum liegen. {spell:635} schadet einem Verlassenen-Paladin jedes Mal ein wenig: Achte auf dein Leben.",
+	["{npc:1569}'s {item:282423}, after {quest:364}, goes to {npc:244808} by the church, who wants five {npc:259377} around {area:154} healed. {spell:635} hurts a Forsaken paladin a little each time."] = "",
 	-- {npc:259377} Injured Deathguard · {spell:635} Holy Light
 	["Heal 5 {npc:259377} with {spell:635}"] = "Heile 5 {npc:259377} mit {spell:635}",
 
@@ -40,9 +40,9 @@ return {
 	-- {area:16881} Shadowvale
 	["The Vile Fin murlocs (level 9-11) lurk on the bluffs along the road east of the keep and in the camps around the lake to the south-west, on the way down to {area:16881}."] = "Die Vile Fin Murlocs (Stufe 9-11) lauern auf den Klippen an der Straße östlich der Festung und in den Lagern rund um den See im Südwesten, auf dem Weg hinunter nach {area:16881}.",
 	-- plural, as words: Vile Fin Attackers = {npc:250283} Vile Fin Attacker
-	["Vile Fin Attackers x8"] = "Vile Fin Attackers x8",
+	["Vile Fin Attackers x8"] = "Angreifer der Finsterflossen x8",
 	-- plural, as words: Vile Fin Seers = {npc:250282} Vile Fin Seer
-	["Vile Fin Seers x8"] = "Vile Fin Seers x8",
+	["Vile Fin Seers x8"] = "Seher der Finsterflossen x8",
 
 	-- Step 7: Touring the Grounds
 	-- {npc:246349} Breton Samuels · {npc:246389} Hilda the Breaker · {npc:246394} Ander Solliden · {npc:246393} Jorin Croge · {npc:246378} Danitha Morr
@@ -58,26 +58,26 @@ return {
 	-- {quest:91317} The Tarnished · {area:16881} Shadowvale · {area:16616} Whispering Forest · {npc:259431} Rudolph Gelhardt
 	["{quest:91317} (level 8-9) hold the ruined village of {area:16881} in the {area:16616}, south-west of the keep. Commander {npc:259431} (level 10) stands on the upper floor of a house, with Drudges below him: clear the ground floor first."] = "{quest:91317} (Stufe 8-9) halten das zerstörte Dorf {area:16881} im {area:16616} südwestlich der Festung. Kommandant {npc:259431} (Stufe 10) steht im Obergeschoss eines Hauses, unter ihm Drudges: Räume zuerst das Erdgeschoss.",
 	-- plural, as words: Tarnished Drudges = {npc:259434} Tarnished Drudge
-	["Tarnished Drudges x8"] = "Tarnished Drudges x8",
+	["Tarnished Drudges x8"] = "Befleckte Akkordarbeiter x8",
 	-- plural, as words: Tarnished Zealots = {npc:259433} Tarnished Zealot
-	["Tarnished Zealots x6"] = "Tarnished Zealots x6",
+	["Tarnished Zealots x6"] = "Befleckte Fanatiker x6",
 
 	-- Step 10: The crypt under Shadowvale
 	-- {area:16881} Shadowvale
 	["The crypt under {area:16881}"] = "Die Gruft unter {area:16881}",
 	-- {item:246213} Sturdy Lumber · {npc:260396} Whispering Horror
 	-- plural, as words: Lumber Piles = {object:554626} Lumber Pile
-	["The cellar is under the village, not on the surface: the way down is inside a burned-out house, where the arrow points. Twelve Lumber Piles (stacked beams) lie in the cellar, each good for one {item:246213}. {npc:260396}, an elite (level 11-13), sits at the far end: leave it alone."] = "Der Keller liegt unter dem Dorf, nicht an der Oberfläche: Der Weg nach unten führt durch ein ausgebranntes Haus, dorthin zeigt der Pfeil. Im Keller liegen zwölf Lumber Piles (gestapelte Balken), jeder gut für ein {item:246213}. {npc:260396}, ein Elite (Stufe 11-13), sitzt am hinteren Ende: Lass ihn in Ruhe.",
+	["The cellar is under the village, not on the surface: the way down is inside a burned-out house, where the arrow points. Twelve Lumber Piles (stacked beams) lie in the cellar, each good for one {item:246213}. {npc:260396}, an elite (level 11-13), sits at the far end: leave it alone."] = "Der Keller liegt unter dem Dorf, nicht an der Oberfläche: Der Weg nach unten führt durch ein ausgebranntes Haus, dorthin zeigt der Pfeil. Im Keller liegen zwölf Holzstapel (gestapelte Balken), jeder gut für ein {item:246213}. {npc:260396}, ein Elite (Stufe 11-13), sitzt am hinteren Ende: Lass ihn in Ruhe.",
 	-- plural, as words: Lumber Piles = {object:554626} Lumber Pile
-	["Lumber Piles, in the cellar: the way down is here"] = "Lumber Piles, im Keller: Hier geht es nach unten",
+	["Lumber Piles, in the cellar: the way down is here"] = "Holzstapel, im Keller: Hier geht es nach unten",
 
 	-- Step 11: Hilda the Breaker's bones
 	-- {npc:246389} Hilda the Breaker
 	["{npc:246389}'s bones"] = "Die Knochen von {npc:246389}",
 	-- plural, as words: Shadowvale Lurchers = {npc:260428} Shadowvale Lurcher · Faintly Glowing Bones = {item:286259} Faintly Glowing Bone
-	["The Shadowvale Lurchers and Mystics (level 8-10) in the crypt drop the Faintly Glowing Bones: about one in two from Lurchers, more from one kind of Mystic, less from the other."] = "Die Shadowvale Lurchers und Mystics (Stufe 8-10) in der Gruft lassen die Faintly Glowing Bones fallen: etwa jeder zweite Lurcher, mehr von einer Art Mystic, weniger von der anderen.",
+	["The Shadowvale Lurchers and Mystics (level 8-10) in the crypt drop the Faintly Glowing Bones: about one in two from Lurchers, more from one kind of Mystic, less from the other."] = "Die Schattentalschlinger und Mystiker (Stufe 8-10) in der Gruft lassen die schwach leuchtenden Knochen fallen: etwa jeder zweite Lurcher, mehr von einer Art Mystic, weniger von der anderen.",
 	-- plural, as words: Faintly Glowing Bones = {item:286259} Faintly Glowing Bone
-	["Faintly Glowing Bones x6"] = "Faintly Glowing Bones x6",
+	["Faintly Glowing Bones x6"] = "Schwach leuchtende Knochen x6",
 
 	-- Step 12: Ephram Barbaro's crystal
 	-- {npc:259190} Ephram Barbaro
@@ -109,7 +109,7 @@ return {
 	-- Step 18: Linen Cloth
 	-- {npc:257648} Tanis Alderwood · {item:2589} Linen Cloth
 	-- plural, as words: Scarlet Zealots = {npc:1537} Scarlet Zealot
-	["{npc:257648} needs 10 {item:2589}. Humanoids drop it: the Scarlet Zealots and Friars of the glades about three kills in ten. The Undercity Auction House sells it too."] = "{npc:257648} braucht 10 {item:2589}. Humanoide lassen es fallen: die Scarlet Zealots und Friars der Lichtungen in etwa drei von zehn Kills. Das Auktionshaus von Undercity verkauft es auch.",
+	["{npc:257648} needs 10 {item:2589}. Humanoids drop it: the Scarlet Zealots and Friars of the glades about three kills in ten. The Undercity Auction House sells it too."] = "{npc:257648} braucht 10 {item:2589}. Humanoide lassen es fallen: die scharlachroten Zeloten und Mönche der Lichtungen in etwa drei von zehn Kills. Das Auktionshaus von Undercity verkauft es auch.",
 	-- {item:2589} Linen Cloth
 	["{item:2589} x10"] = "{item:2589} x10",
 
@@ -124,13 +124,13 @@ return {
 	-- Step 21: Deathguard Falgan
 	-- {area:812} Venomweb Vale · {item:6866} Symbol of Life
 	-- plural, as words: Scarlet Crusaders = {npc:238286} Scarlet Crusader
-	["{area:812} is at the far east end of the glades, a long walk. Falgan lies dead among the Scarlet Crusaders there: target his body and use the {item:6866}, then talk to him at once, as he does not stay alive long. If he is already up (another player), just talk to him; if he died again, raise him again."] = "{area:812} liegt am äußersten Ostende der Lichtungen, ein langer Marsch. Falgan liegt tot unter den Scarlet Crusaders dort: Wähle seinen Leichnam als Ziel und benutze {item:6866}, sprich dann sofort mit ihm, denn er bleibt nicht lange am Leben. Wenn er schon wieder steht (ein anderer Spieler), sprich einfach mit ihm; wenn er wieder gestorben ist, belebe ihn erneut wieder.",
+	["{area:812} is at the far east end of the glades, a long walk. Falgan lies dead among the Scarlet Crusaders there. Raised with the {item:6866}, he does not stay alive long, and another player may have raised him already."] = "",
 
 	-- Step 22: The Scarlet attack plans
 	["The Scarlet attack plans"] = "Die Angriffspläne des Scharlachroten Kreuzzugs",
 	-- {area:812} Venomweb Vale
 	-- plural, as words: Scarlet Zealots = {npc:1537} Scarlet Zealot
-	["The Scarlet Zealots (level 8-9), Friars (9-10) and Tarnished around {area:812} carry the attack plans. They run for help at low health and respawn in five minutes."] = "Die Scarlet Zealots (Stufe 8-9), Friars (9-10) und Tarnished um {area:812} tragen die Angriffspläne. Sie rufen bei wenig Leben um Hilfe und respawnen nach fünf Minuten.",
+	["The Scarlet Zealots (level 8-9), Friars (9-10) and Tarnished around {area:812} carry the attack plans. They run for help at low health and respawn in five minutes."] = "Die scharlachroten Zeloten (Stufe 8-9), Mönche (9-10) und Tarnished um {area:812} tragen die Angriffspläne. Sie rufen bei wenig Leben um Hilfe und respawnen nach fünf Minuten.",
 
 	-- Step 23: Redemption
 	-- {area:16602} Bandarion Keep · {npc:246378} Danitha Morr · {spell:7328} Redemption
@@ -150,8 +150,10 @@ return {
 	-- ["Vile Fin Attackers"] = "Angreifer der Finsterflossen",
 	-- ["Vile Fin Seers"] = "Seher der Finsterflossen",
 	-- ["{area:16602} stands on the bluffs north-west of the {area:156}. {npc:246349} waits at the gate."] = "{area:16602} steht auf den Klippen nordwestlich von {area:156}. {npc:246349} wartet am Tor.",
+	-- ["{area:812} is at the far east end of the glades, a long walk. Falgan lies dead among the Scarlet Crusaders there: target his body and use the {item:6866}, then talk to him at once, as he does not stay alive long. If he is already up (another player), just talk to him; if he died again, raise him again."] = "{area:812} liegt am äußersten Ostende der Lichtungen, ein langer Marsch. Falgan liegt tot unter den Scarlet Crusaders dort: Wähle seinen Leichnam als Ziel und benutze {item:6866}, sprich dann sofort mit ihm, denn er bleibt nicht lange am Leben. Wenn er schon wieder steht (ein anderer Spieler), sprich einfach mit ihm; wenn er wieder gestorben ist, belebe ihn erneut wieder.",
 	-- ["{area:812} is at the far east end of the glades. Use the {item:6866} on {npc:257663}, then speak to him. If you lose the symbol, {npc:246378} gives you another."] = "{area:812} liegt am äußersten Ostende der Lichtungen. Benutze {item:6866} an {npc:257663} und sprich dann mit ihm. Verlierst du das Symbol, gibt dir {npc:246378} ein neues.",
 	-- ["{npc:1569} gives you a {item:282423} after {quest:364}: read it, then bring it to {npc:244808} by the church. He asks you to heal five {npc:259377} lying around {area:154}. Holy Light hurts a Forsaken paladin a little each time: watch your health."] = "{npc:1569} gibt dir nach {quest:364} {item:282423}: Lies sie und bring sie dann zu {npc:244808} bei der Kirche. Er bittet dich, fünf {npc:259377} zu heilen, die um {area:154} herumliegen. Heiliges Licht schadet einem Verlassenen-Paladin jedes Mal ein wenig: Behalte deine Gesundheit im Auge.",
+	-- ["{npc:1569} gives you a {item:282423} after {quest:364}: read it, then bring it to {npc:244808} by the church. He asks you to heal five {npc:259377} lying around {area:154}. {spell:635} hurts a Forsaken paladin a little each time: watch your health."] = "{npc:1569} gibt dir nach {quest:364} {item:282423}: Lies es und bringe es dann zu {npc:244808} bei der Kirche. Er bittet dich, fünf {npc:259377} zu heilen, die um {area:154} herum liegen. {spell:635} schadet einem Verlassenen-Paladin jedes Mal ein wenig: Achte auf dein Leben.",
 	-- ["{npc:246152}, who trains Paladins in {area:159}, sends you to the order's keep on the west coast."] = "{npc:246152}, die in {area:159} Paladine ausbildet, schickt dich zur Feste des Ordens an der Westküste.",
 	-- ["{npc:246378} leads the order from inside the keep; {npc:246393} stands beside it."] = "{npc:246378} führt den Orden aus dem Inneren der Feste; {npc:246393} steht daneben.",
 	-- ["{npc:246378} offers the first Lesson in Divinity at level 12."] = "{npc:246378} bietet die erste Lektion in Sachen Göttlichkeit mit Stufe 12 an.",
