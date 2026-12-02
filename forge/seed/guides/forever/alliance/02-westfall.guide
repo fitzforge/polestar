@@ -401,7 +401,7 @@ step The Tome of Divinity
   zone Stormwind City
   tip Duthorian Rall and Gazin Tenorm are in the Cathedral of Light; Stephanie Turner stands in the Trade District and asks for ten Linen Cloth (humanoids drop it; the Auction House sells it).
   turnin 1641 direct only Human -- Duthorian Rall
-  accept 1642 only Human -- Right-click the Tome of Divinity he gives you
+  accept 1642 item 6775 only Human -- Right-click the Tome of Divinity he gives you
   turnin 1642 only Human -- Duthorian Rall
   accept 1643 only Human
   turnin 1643 only Human -- Stephanie Turner, Trade District
