@@ -833,12 +833,17 @@ local function hideEta()
 	etaText:Hide()
 end
 
--- A target's own warning (Nav.SetTarget's `warning`: a dungeon whose way in
--- lies in the other faction's land) stays under the label while it is the
--- target; the walk's hostile-town warning (`warning`) comes after it.
+-- A target's own lines under the label while it is the target: who to talk
+-- to first (an accept or hand-in goal's `who`, Engine's waypointOf: two
+-- quest givers a few yards apart read apart, #4494), then its own warning
+-- (Nav.SetTarget's `warning`: a dungeon whose way in lies in the other
+-- faction's land); the walk's hostile-town warning (`warning`) comes after.
 local function withTargetWarning(text)
 	local t = Nav.GetTarget()
-	local tw = t and t.warning
+	if not t then return text end
+	local who = t.who
+	if who then text = text ~= "" and (text .. "\n" .. who) or who end
+	local tw = t.warning
 	if not tw then return text end
 	return text ~= "" and (text .. "\n" .. tw) or tw
 end
@@ -1045,7 +1050,7 @@ local function setMode(m)
 	hideEta()
 	if m == "submerged" or m == "arrived-underwater" or m == "water-depth" then
 		local t = Nav.GetTarget()
-		labelText:SetText(t and t.label or "")
+		labelText:SetText(withTargetWarning(t and t.label or ""))
 		routeSeen = -2
 	end
 	if done then
@@ -1136,7 +1141,7 @@ local function setMode(m)
 		waitShown = -1
 		syncWait(T)
 		local target = Nav.GetTarget()
-		labelText:SetText(target and target.label or "")
+		labelText:SetText(withTargetWarning(target and target.label or ""))
 		etaColor()
 	elseif idle then
 		-- No target, with nav.arrowNoTarget "dim": a faint ring keeps the
@@ -1620,7 +1625,7 @@ function Arrow:OnTheme()
 end
 
 function Arrow:OnTarget(target)
-	labelText:SetText(target and target.label or "")
+	labelText:SetText(withTargetWarning(target and target.label or ""))
 	mode, hasAngle, routeSeen, loneSeen, warning = nil, false, -1, -1, nil
 	syncTimer()
 	self:Refresh()

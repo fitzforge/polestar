@@ -7646,17 +7646,19 @@ local function describe(goal, s)
 		local title = questTitle(goal)
 		local who = N.Npc(goal.npc) or goal.npcName or N.Object(goal.object) or goal.objName or N.Item(goal.item) or goal.itemName
 		local detail = not Own.namesake(title, who) and fmt(L["from %s"], who) or nil
+		local whoLine = detail
 		local lvl = tonumber(goal.minLevel)
 		if lvl and player and (player.level or 1) < lvl then
 			detail = detail and L["%s, from level %d"]:format(detail, lvl) or L["From level %d"]:format(lvl)
 		end
-		return L["Accept"], title, "quest", detail
+		return L["Accept"], title, "quest", detail, whoLine
 	elseif t == "turnin" then
 		local title = questTitle(goal)
 		local who = N.Npc(goal.npc) or goal.npcName or N.Object(goal.object) or goal.objName
 		-- `direct`: the giver offers it and takes it back in one talk, so it is
 		-- never in the log first: "Hand in", with Own.directText's sub-line.
-		return goal.direct and L["Hand in"] or L["Turn in"], title, "quest", not Own.namesake(title, who) and fmt(L["at %s"], who) or nil
+		local detail = not Own.namesake(title, who) and fmt(L["at %s"], who) or nil
+		return goal.direct and L["Hand in"] or L["Turn in"], title, "quest", detail, detail
 	elseif t == "complete" then
 		return L["Complete"], questTitle(goal), "quest", nil
 	elseif t == "abandon" then
@@ -8297,7 +8299,7 @@ local function waypointOf(g, goal, at, s, held)
 	end
 	if not (map and x and y) or not goalApplies(goal) or unavailableFor(goal) or Own.goalSkipped(s, g) or Own.lostGoal(goal)
 		or (not held and goalDone(s, g, goal)) then return nil end
-	local verb, subject, kind, detail = describe(goal, s)
+	local verb, subject, kind, detail, whoLine = describe(goal, s)
 	local many = area and #goal.spots > 1
 	local exact = area and Spots.exact(goal) or nil
 	-- A gathering area (Own.areaEntry): the area it leads into (`areaCand`), so the arrow arrives anywhere in it (its
@@ -8307,6 +8309,7 @@ local function waypointOf(g, goal, at, s, held)
 		map = map, x = x, y = y, f = f, z = z,
 		label = (ac and Own.areaLabel(goal, s, ac, subject))
 			or walk and (Own.rides() and L["Ride to %s"] or L["Walk to %s"]):format(subject) or (goalText(goal, verb, subject, detail, kind)),
+		who = whoLine,
 		stepIndex = s, goalIndex = g, kind = goal.t, quest = goal.quest,
 		r = goal.r or DEFAULT_RADIUS, area = area,
 		placeGoal = (at ~= nil or (goal.t == "goto" and goal.area ~= nil)) or nil,
@@ -14623,7 +14626,7 @@ function Own.viaAim(wp)
 	if not v then return nil end
 	local wc, wx, wy = C.MapToWorld(wp.map, wp.x, wp.y, wp.f)
 	return {
-		map = v.map, x = v.x, y = v.y, f = v.f, z = v.z, label = wp.label,
+		map = v.map, x = v.x, y = v.y, f = v.f, z = v.z, label = wp.label, who = wp.who,
 		stepIndex = wp.stepIndex, goalIndex = wp.goalIndex, kind = "goto", r = nav.travel and nav.travel.VIA_REACH or DEFAULT_RADIUS,
 		via = v.s, detour = v.detour, work = work,
 		rest = wc == v.c and math.sqrt((wx - v.wx) ^ 2 + (wy - v.wy) ^ 2) or nil,
