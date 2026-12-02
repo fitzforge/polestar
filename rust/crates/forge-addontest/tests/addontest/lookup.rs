@@ -718,6 +718,29 @@ fn a_kill_finished_by_using_an_item_says_use_and_the_same_kill_without_one_says_
 	assert_eq!(used, json!({ "t": "use", "item": 22432, "npc": 6498, "oi": 1, "verb": "Use" }));
 }
 
+// #4581 (Ghøsti): Ealaane offers Eluvi'ana only once the Ancient Skyborne Blade is in the bags and takes it at once;
+// it never enters the log. Its Lookup guide asked for an accept first. A quest the Codex marks `direct` is the item
+// gathered for no quest (counted in the bags), then a `direct` hand-in that carries the accept's prerequisites; the
+// same quest without the mark keeps its accept.
+#[test]
+fn a_direct_quest_s_lookup_step_gathers_its_item_then_hands_it_in_with_no_accept_4581() {
+	let [direct, logged] = first::<2>(run(r#"
+		local function goals(isDirect)
+			local q = { id = 88002, title = "Blade", direct = isDirect or nil, pre = { 88001 }, start = { npc = { 777001 } }, ["end"] = { npc = { 777001 } },
+				objectives = { { type = "item", id = 8015, count = 1, text = "Blade" } } }
+			local step = Polestar.Lookup.QuestStep(q, { map = 9001, x = 50, y = 50 }, { inside = function() return { map = 9001, x = 40, y = 40, name = "Inside" } end })
+			local out = {}
+			for i, g in ipairs(step.goals) do
+				out[i] = { g.t, g.quest or false, g.oi or false, g.direct or false, g.preAll and g.preAll[1] or false }
+			end
+			return out
+		end
+		emit(goals(true)); emit(goals(false))
+	"#));
+	assert_eq!(direct, json!([["collect", false, false, false, false], ["turnin", 88002, false, true, 88001]]));
+	assert_eq!(logged, json!([["accept", 88002, false, false, 88001], ["collect", 88002, 1, false, false], ["turnin", 88002, false, false, false]]));
+}
+
 // A guide built from a mount's best source would leave out level 40, riding and the gold: only a
 // curated mount guide (by `collects`, or a class mount's spell by `keywords`) is offered.
 const MOUNT_GUIDE_LUA: &str = r#"

@@ -419,6 +419,8 @@ mod party_pair;
 #[path = "party-sync.rs"]
 mod party_sync;
 mod pause;
+#[path = "perf-bag-eval.rs"]
+mod perf_bag_eval;
 #[path = "perf-batch-share.rs"]
 mod perf_batch_share;
 #[path = "perf-guide-switch.rs"]

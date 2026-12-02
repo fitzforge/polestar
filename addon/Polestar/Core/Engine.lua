@@ -1164,8 +1164,11 @@ end
 -- least the "minimum upgrade" better than what is worn) rates the item an
 -- upgrade. When it cannot judge (gear advice off, the item's stats or the
 -- spec's weights unknown) the item counts as one, so the step is shown and
--- the player decides.
+-- the player decides. The advice reads the bags and the gear as a whole
+-- (Own.upgradeAsked): once a guide has asked for it, every bag change and
+-- every new verdict (GEAR_UPDATED) is weighed.
 function Own.isUpgrade(item)
+	Own.upgradeAsked = true
 	local G, link = ns.Gear, "item:" .. item
 	if not (G and G.IsEnabled and G.IsEnabled() and G.CompareToEquipped(link)) then return true end
 	return G.IsUpgrade(link) and true or false
@@ -5976,6 +5979,22 @@ goalDone = function(s, g, goal)
 	row[g] = { a, b, c, d, e, goal = goal }
 	return a, b, c, d, e
 end
+-- Where the player stands against the run of a dungeon pick-up guide's way in (goal.run, the
+-- dungeon's key): "in" inside that dungeon, "back" out of it before the run is over
+-- (Dungeons.Run.BackIn: the way leads back in), nil otherwise or for another goal.
+function Own.backIn(goal)
+	local R = goal.run and ns.Dungeons and ns.Dungeons.Run
+	if not R then return nil end
+	if R.Key() == goal.run then return "in" end
+	return R.BackIn(goal.run) and "back" or nil
+end
+
+-- The player's own tick on goal g of step s (not a result the Engine latched).
+function Own.ticked(s, g)
+	local m = ns.CharState().manual[guide.id]
+	return m ~= nil and m[Own.key(s, g)] == "tick"
+end
+
 function Own.goalDoneLive(s, g, goal)
 	local t = goal.t
 	local C = Compat()
@@ -5985,6 +6004,14 @@ function Own.goalDoneLive(s, g, goal)
 	-- earlier attempt is in completion history or has a stored check-off.
 	-- Keep questDone's history intact for prerequisites and predicates.
 	if t == "turnin" and goal.currentLog then return not C.IsOnQuest(goal.quest) end
+	-- A dungeon pick-up guide's way in (`run`: Dungeons/Pickup.lua): done inside the dungeon however the
+	-- player got in; out of it before the run is over it leads back in, whatever arrival or latch stood,
+	-- unless the player ticked it (Own.backIn, #4869).
+	if goal.run then
+		local back = Own.backIn(goal)
+		if back == "in" then return true end
+		if back == "back" and not Own.ticked(s, g) then return false end
+	end
 	if t ~= "accept" and checked(s, g) then return true end
 	local now = Own.passedNow[guide.id]
 	if now and now[Own.key(s, g)] then return true end
@@ -7712,8 +7739,9 @@ local function describe(goal, s)
 		local zone, onTo = Own.onThroughZone(s, goal)
 		if zone then return "", L["On through %s to %s"]:format(zone, onTo), "text", mapName end
 		-- A dungeon's way in (`entrance`: the dungeon guides' and Lookup's
-		-- generated goal, its text the dungeon's name): "Enter Wailing Caverns".
-		if goal.entrance and goal.text then return L["Enter"], goal.text, "place", mapName end
+		-- generated goal, its text the dungeon's name): "Enter Wailing Caverns"; out of it mid-run, a
+		-- pick-up guide's "Back into Shadowfang Keep" (Own.backIn).
+		if goal.entrance and goal.text then return Own.backIn(goal) == "back" and L["Back into"] or L["Enter"], goal.text, "place", mapName end
 		if place or goal.text then return L["Go to"], place or goal.text, "place", mapName end
 		local lx, ly = liveXY(goal)
 		return L["Go to"], ("%.1f, %.1f"):format(lx or goal.x, ly or goal.y), "place", mapName
@@ -18714,14 +18742,27 @@ end
 -- What changes the candidates: the quest log, a turn-in (it opens the
 -- quests after it: pick-ups), the level, the bags (the item a use or a
 -- click needs, or a step fetches for its own later goal: Own.hereCarries,
--- Own.hereAfterOwn), the player's pins, ticks and skips, a new
+-- Own.hereAfterOwn; Own.bagsChanged), the player's pins, ticks and skips, a new
 -- zone (which also ends the zone stay: dismissed lines may come back), the
 -- settings, and a spell or recipe learned (a pick-up's step `when !knows`: a
 -- camp item closes its Camping 101, #4613).
 function Own.hereChanged() Own.hereDirty = true end
-for _, event in ipairs({ "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "QUEST_LOG_UPDATE", "UNIT_QUEST_LOG_CHANGED", "PLAYER_LEVEL_UP", "BAG_UPDATE_DELAYED" }) do
+for _, event in ipairs({ "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "QUEST_LOG_UPDATE", "UNIT_QUEST_LOG_CHANGED", "PLAYER_LEVEL_UP" }) do
 	ns.RegisterEvent(event, Own.hereChanged)
 end
+-- The bags changed: an evaluation (and the candidates again) only when an
+-- item count or worn state something has read reads differently now
+-- (Compat.ItemsChanged), or once a guide reads the bags some way those do
+-- not cover (Own.upgradeAsked: `when upgrade`). Any other bag change leaves
+-- every answer the guide stands on as it was: an item no step asks about,
+-- looted, sold or moved, costs no evaluation (at Tailoring and Enchanting's
+-- step 28, about 100 ms of the harness's time each).
+function Own.bagsChanged()
+	if not (Compat().ItemsChanged() or Own.upgradeAsked) then return end
+	Own.hereDirty = true
+	requestUpdate()
+end
+ns.RegisterEvent("BAG_UPDATE_DELAYED", Own.bagsChanged)
 for _, event in ipairs({ "NEW_RECIPE_LEARNED", "LEARNED_SPELL_IN_SKILL_LINE" }) do
 	ns.RegisterEvent(event, function()
 		Own.hereDirty = true
@@ -21044,7 +21085,7 @@ end
 -- skips any a client build does not know.
 for _, event in ipairs({
 	"QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_LOG_UPDATE", "QUEST_WATCH_UPDATE",
-	"BAG_UPDATE_DELAYED", "PLAYER_ENTERING_WORLD", "PLAYER_MONEY",
+	"PLAYER_ENTERING_WORLD", "PLAYER_MONEY", -- the bags: Own.bagsChanged
 	-- level (a point inside a level: `level 12.5`)
 	"PLAYER_XP_UPDATE",
 	-- skill / craft
@@ -21085,7 +21126,11 @@ ns.On("QOL_HEARTH_CHANGED", onUpdateEvent)
 ns.On("TIMED_PULL", onUpdateEvent) -- a timed hand-in pulled forward or let go (Own.timedAim)
 
 -- New gear verdicts (equipment, spec, level, item data): `when upgrade`.
-ns.On("GEAR_UPDATED", onUpdateEvent)
+-- One for the bags is weighed through Own.bagsChanged (the verdicts read
+-- them only once a guide asked for one: Own.upgradeAsked).
+ns.On("GEAR_UPDATED", function(what)
+	if what ~= "bags" or Own.upgradeAsked then requestUpdate() end
+end)
 
 -- Party progress (Quests/Party.lua): the group's wait holds the live step,
 -- its turn-ins and the arrow (Own.partyHold, Own.partyAim).
