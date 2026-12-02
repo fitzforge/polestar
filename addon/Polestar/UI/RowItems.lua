@@ -338,6 +338,7 @@ end)
 
 local function newHit(row)
 	local hit = CreateFrame("Button", nil, row)
+	hit:Hide()
 	hit.psRow = row
 	hit:RegisterForClicks("LeftButtonUp", "RightButtonUp", "MiddleButtonUp")
 	local w, h = row.Icon:GetSize()
@@ -352,6 +353,11 @@ local function newHit(row)
 	hit:SetScript("OnClick", function(self, mouse) click(self, mouse, false) end)
 	row.ItemHit = hit
 	return hit
+end
+
+-- The hit area made with its row (a pooled row that shows an item later makes no frame then: a fold, a refill).
+function RowItems.Attach(row)
+	return rawget(row, "ItemHit") or newHit(row)
 end
 
 -- An item not in the bags: its icon all grey and faint. The row's repaint has just set the icon's colour (its alpha
