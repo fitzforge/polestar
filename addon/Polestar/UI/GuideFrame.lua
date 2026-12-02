@@ -2812,6 +2812,12 @@ GF.Part(function(GF)
 			local g = groups[gi]
 			if not g.done then return UI.GroupName(view, g), g.kind end
 		end
+		-- A choice of ways with no pick yet (`way` goals, Own.wayState nil): the steps after it wait for the pick, so
+		-- no later step is named, never one that reads as if the choice could be passed by.
+		local live = E.GetStepView(index, true)
+		for _, gv in ipairs(live and live.goals or {}) do
+			if gv.t == "way" and gv.wayState == nil then return nil end
+		end
 		-- Past this step's people: the next step's, said as "Next step:".
 		local count = E.GetStepCount and E.GetStepCount() or 0
 		for s = index + 1, count do

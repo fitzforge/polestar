@@ -18,6 +18,7 @@ const GUIDE = `{ id = "test/cooking", pack = "test", title = "Cooking 1-300", mi
 				{ t = "note", text = "Switch any time: pick the other way on this step." } } },
 		{ title = "Get meat", section = 1, when = { { k = "way", way = "meat" } }, goals = { { t = "task", text = "Meat" } } },
 		{ title = "Get fish", section = 2, when = { { k = "way", way = "fish" } }, goals = { { t = "task", text = "Fish" } } },
+		{ title = "Train Journeyman Cooking", section = 2, goals = { { t = "task", text = "Journeyman" } } },
 	} }`;
 
 const ATLAS = { name: 'Polestar_Skins', files: ['Skins/Atlas/Atlas.lua', 'Layouts/Atlas/Atlas.lua'] };
@@ -119,4 +120,17 @@ stub.press("PAD1")
 stub.advance(0.5)
 emit({ focusing = G.IsFocusing(), last = seen[#seen], live = E.GetLiveStep(), pick = E.GetStepView(1).goals[2].wayState or "none" })`, { pad: true });
 	assert.deepEqual(out, { focusing: true, last: 'Fish or buy them', live: 3, pick: 'picked' });
+});
+
+test('no "Next step:" under the choice while no way is picked: the steps after it wait for the pick', () => {
+	const after = 'local a = GF.parts.after; return { shown = a:IsShown() and true or false, text = plain(a.Text:GetText()) or "" }';
+	const [open, picked] = run(`GF.Layout(); stub.advance(1)
+local function foot() ${after} end
+emit(foot())
+GF.RegionFrame("choice").List[3]:Click()
+stub.advance(0.5)
+E.Goto(1); stub.advance(0.5); GF.Layout(); stub.advance(0.5)
+emit(foot())`);
+	assert.deepEqual(open, { shown: false, text: '' }, 'never "Next step: Train Journeyman Cooking", as if the choice could be passed by');
+	assert.deepEqual(picked, { shown: true, text: 'Next step: Get meat' }, 'once picked, the way\'s next step');
 });
