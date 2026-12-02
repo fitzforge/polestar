@@ -720,6 +720,19 @@
 		{"token": "npc:263614", "name": "受伤的士兵", "source": "client-wdb", "build": "1.60.1.71139", "sha256": "4f6e6d1960b3ee7fc44c0e1f5cddb4e2dc05c5c054e0035699ff5ed990d0673e", "ref": 4579},
 		{"token": "npc:268558", "name": "查库亚克", "source": "client-wdb", "build": "1.60.1.71139", "sha256": "4f6e6d1960b3ee7fc44c0e1f5cddb4e2dc05c5c054e0035699ff5ed990d0673e", "ref": 4579},
 		{"token": "npc:268831", "name": "原野徘徊狮", "source": "client-wdb", "build": "1.60.1.71139", "sha256": "4f6e6d1960b3ee7fc44c0e1f5cddb4e2dc05c5c054e0035699ff5ed990d0673e", "ref": 4579},
-		{"token": "npc:270667", "name": "法霍德牧师", "source": "client-wdb", "build": "1.60.1.71139", "sha256": "4f6e6d1960b3ee7fc44c0e1f5cddb4e2dc05c5c054e0035699ff5ed990d0673e", "ref": 4579}
+		{"token": "npc:270667", "name": "法霍德牧师", "source": "client-wdb", "build": "1.60.1.71139", "sha256": "4f6e6d1960b3ee7fc44c0e1f5cddb4e2dc05c5c054e0035699ff5ed990d0673e", "ref": 4579},
+		{"token": "npc:243509", "name": "毒性软泥怪", "source": "client-wdb", "build": "1.60.1.71139", "sha256": "944795e6b4db702e1529756499e39890e1589084c277c022bc9243a2ef676c69", "ref": 4707},
+		{"token": "npc:255851", "name": "成年苍牙野猪", "source": "client-learning", "build": null, "sha256": "7c5a5f04d49143a5cb049169e1236d73017f3f7e09043e912b2d79708ac38b3c", "ref": 4707},
+		{"token": "npc:255901", "name": "沙行蟹", "source": "client-learning", "build": null, "sha256": "7c5a5f04d49143a5cb049169e1236d73017f3f7e09043e912b2d79708ac38b3c", "ref": 4707},
+		{"token": "npc:256383", "name": "草甸溪农场雇农", "source": "client-learning", "build": null, "sha256": "7c5a5f04d49143a5cb049169e1236d73017f3f7e09043e912b2d79708ac38b3c", "ref": 4707},
+		{"token": "npc:256807", "name": "滩行蟹", "source": "client-learning", "build": null, "sha256": "7c5a5f04d49143a5cb049169e1236d73017f3f7e09043e912b2d79708ac38b3c", "ref": 4707},
+		{"token": "npc:259050", "name": "埃莉诺·霍尔姆斯比", "source": "client-learning", "build": null, "sha256": "7c5a5f04d49143a5cb049169e1236d73017f3f7e09043e912b2d79708ac38b3c", "ref": 4707},
+		{"token": "npc:259269", "name": "高平原秃鹰", "source": "client-learning", "build": null, "sha256": "7c5a5f04d49143a5cb049169e1236d73017f3f7e09043e912b2d79708ac38b3c", "ref": 4707},
+		{"token": "npc:260443", "name": "达兹卡·影眠", "source": "client-wdb", "build": "1.60.1.71139", "sha256": "944795e6b4db702e1529756499e39890e1589084c277c022bc9243a2ef676c69", "ref": 4707},
+		{"token": "npc:260993", "name": "克拉格罗格", "source": "client-learning", "build": null, "sha256": "7c5a5f04d49143a5cb049169e1236d73017f3f7e09043e912b2d79708ac38b3c", "ref": 4707},
+		{"token": "npc:260995", "name": "食人魔矿工", "source": "client-learning", "build": null, "sha256": "7c5a5f04d49143a5cb049169e1236d73017f3f7e09043e912b2d79708ac38b3c", "ref": 4707},
+		{"token": "npc:264149", "name": "不稳定的法力裂隙", "source": "client-learning", "build": null, "sha256": "7c5a5f04d49143a5cb049169e1236d73017f3f7e09043e912b2d79708ac38b3c", "ref": 4707},
+		{"token": "npc:266862", "name": "青壮苍牙野猪", "source": "client-learning", "build": null, "sha256": "7c5a5f04d49143a5cb049169e1236d73017f3f7e09043e912b2d79708ac38b3c", "ref": 4707},
+		{"token": "npc:276009", "name": "阿瓦拉", "source": "client-wdb", "build": "1.60.1.71139", "sha256": "944795e6b4db702e1529756499e39890e1589084c277c022bc9243a2ef676c69", "ref": 4707}
 	]
 }
