@@ -234,6 +234,7 @@ step Riding at 40
 step Learning to Ride to Katie Hunter
   only Human
   zone Elwynn Forest
+  when level>=40
   when complete 97170
   tip Katie Hunter takes Learning to Ride once you have trained, then gives you your first horse for free through the next quest.
   turnin 97170                        -- Katie Hunter
@@ -241,6 +242,7 @@ step Learning to Ride to Katie Hunter
 step Your free horse
   only Human
   zone Elwynn Forest
+  when level>=40
   when turnedin 97170
   when !turnedin 97045
   tip Katie Hunter's Your First Horse: talk to each horse on show, then go back to Katie Hunter and pick the one you like as your reward. It's free, one first mount per character. For the Black Stallion, skip it and take Unger Statforth's Your First Horse in Menethil Harbor instead (Collectibles, Mounts · Level 40, Horse).
@@ -576,6 +578,7 @@ step Riding at 40
 step Learning to Ride to Lelanai
   only NightElf
   zone Darnassus
+  when level>=40
   when complete 97074
   tip Lelanai takes Learning to Ride once you have trained, then gives you your first saber for free through the next quest.
   turnin 97074                        -- Lelanai
@@ -583,6 +586,7 @@ step Learning to Ride to Lelanai
 step Your free saber
   only NightElf
   zone Darnassus
+  when level>=40
   when turnedin 97074
   when !turnedin 95511
   tip Lelanai's Your First Feline Friend: talk to each saber on show, then go back to Lelanai and pick the one you like as your reward. It's free, one first mount per character.
@@ -720,6 +724,7 @@ step Riding at 40
 step Learning to Ride to Veron Amberstill
   only Dwarf
   zone Dun Morogh
+  when level>=40
   when complete 97018
   tip Veron Amberstill takes Learning to Ride once you have trained, then gives you your first ram for free through the next quest.
   turnin 97018                        -- Veron Amberstill
@@ -727,6 +732,7 @@ step Learning to Ride to Veron Amberstill
 step Your free ram
   only Dwarf
   zone Dun Morogh
+  when level>=40
   when turnedin 97018
   when !turnedin 97017
   tip Veron Amberstill's Your First Riding Ram: talk to each ram on show, then go back to Veron Amberstill and pick the one you like as your reward. It's free, one first mount per character.
@@ -754,6 +760,7 @@ step Riding at 40
 step Learning to Ride to Milli Featherwhistle
   only Gnome
   zone Dun Morogh
+  when level>=40
   when complete 97188
   tip Milli Featherwhistle takes Learning to Ride once you have trained, then gives you your first mechanostrider for free through the next quest.
   turnin 97188                        -- Milli Featherwhistle
@@ -761,6 +768,7 @@ step Learning to Ride to Milli Featherwhistle
 step Your free mechanostrider
   only Gnome
   zone Dun Morogh
+  when level>=40
   when turnedin 97188
   when !turnedin 97046
   tip Milli Featherwhistle's Your First Mechanostrider: talk to each mechanostrider on show, then go back to Milli Featherwhistle and pick the one you like as your reward. It's free, one first mount per character.

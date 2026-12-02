@@ -8448,7 +8448,7 @@ do
 					title = "{quest:97203} to {npc:4731}",
 					note = "{npc:4731} takes {quest:97203} once you have trained, then gives you your first skeletal horse for free through the next quest.",
 					only = { classes = { "WARRIOR", "PALADIN", "ROGUE", "PRIEST", "MAGE" }, races = { "Scourge" } },
-					when = { { k = "complete", q = 97203 } },
+					when = { { k = "level", op = ">=", n = 40 }, { k = "complete", q = 97203 } },
 					goals = {
 						{ t = "turnin", quest = 97203, title = "Learning to Ride", npc = 4731, npcName = "Zachariah Post", map = 1420, x = 59.85, y = 52.65, z = 35.3 },
 					},
@@ -8457,7 +8457,7 @@ do
 					title = "Your free skeletal horse",
 					note = "{npc:4731}'s {quest:96997}: talk to each skeletal horse on show, then go back to {npc:4731} and pick the one you like as your reward. It's free, one first mount per character.",
 					only = { classes = { "WARRIOR", "PALADIN", "ROGUE", "PRIEST", "MAGE" }, races = { "Scourge" } },
-					when = { { k = "turnedin", q = 97203 }, { k = "turnedin", neg = true, q = 96997 } },
+					when = { { k = "level", op = ">=", n = 40 }, { k = "turnedin", q = 97203 }, { k = "turnedin", neg = true, q = 96997 } },
 					goals = {
 						{ t = "accept", quest = 96997, title = "A Steed in Death as They Were in Life", npc = 4731, npcName = "Zachariah Post", minLevel = 40, qlvl = 40, closedBy = { 95511, 96982, 96989, 96994, 96996, 97017, 97045, 97046, 97171, 97446, 98166, 99326 }, endNpcs = { 4731 }, preTitles = { [95511] = "Your First Feline Friend", [96982] = "Your First Riding Kodo", [96989] = "Your First Riding Raptor", [96994] = "Your First Riding Wolf", [96996] = "Your First Riding Galestrider", [97017] = "Your First Riding Ram", [97045] = "Your First Horse", [97046] = "Your First Mechanostrider", [97171] = "Your First Horse", [97446] = "Your First Riding Kodo", [98166] = "Your First Horse", [99326] = "Your First Horse" }, map = 1420, x = 59.85, y = 52.65, z = 35.3, note = "{npc:4731}: {quest:96997}" },
 						{ t = "talk", quest = 96997, title = "A Steed in Death as They Were in Life", npc = 267357, npcName = "Red Skeletal Horse", oi = 1, map = 1420, x = 59.92, y = 52.67, z = 35.3 },
@@ -8767,7 +8767,7 @@ do
 					title = "{quest:97194} to {npc:3362}",
 					note = "{npc:3362} takes {quest:97194} once you have trained, then gives you your first wolf for free through the next quest.",
 					only = { classes = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "DRUID" }, races = { "Orc" } },
-					when = { { k = "complete", q = 97194 } },
+					when = { { k = "level", op = ">=", n = 40 }, { k = "complete", q = 97194 } },
 					goals = {
 						{ t = "turnin", quest = 97194, title = "Learning to Ride", npc = 3362, npcName = "Ogunaro Wolfrunner", map = 1454, x = 69.39, y = 12.7, z = 49.7, spotsPacked = "69.4,12.4,49.7,15,3" },
 					},
@@ -8776,7 +8776,7 @@ do
 					title = "Your free wolf",
 					note = "{npc:3362}'s {quest:96994}: talk to each wolf on show, then go back to {npc:3362} and pick the one you like as your reward. It's free, one first mount per character.",
 					only = { classes = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "DRUID" }, races = { "Orc" } },
-					when = { { k = "turnedin", q = 97194 }, { k = "turnedin", neg = true, q = 96994 } },
+					when = { { k = "level", op = ">=", n = 40 }, { k = "turnedin", q = 97194 }, { k = "turnedin", neg = true, q = 96994 } },
 					goals = {
 						{ t = "accept", quest = 96994, title = "Your First Riding Wolf", npc = 3362, npcName = "Ogunaro Wolfrunner", minLevel = 40, qlvl = 40, closedBy = { 95511, 96982, 96989, 96996, 96997, 97017, 97045, 97046, 97171, 97446, 98166, 99326 }, endNpcs = { 3362 }, preTitles = { [95511] = "Your First Feline Friend", [96982] = "Your First Riding Kodo", [96989] = "Your First Riding Raptor", [96996] = "Your First Riding Galestrider", [96997] = "A Steed in Death as They Were in Life", [97017] = "Your First Riding Ram", [97045] = "Your First Horse", [97046] = "Your First Mechanostrider", [97171] = "Your First Horse", [97446] = "Your First Riding Kodo", [98166] = "Your First Horse", [99326] = "Your First Horse" }, map = 1454, x = 69.39, y = 12.7, z = 49.7, spotsPacked = "69.4,12.4,49.7,15,3", note = "{npc:3362}: {quest:96994}" },
 						{ t = "talk", quest = 96994, title = "Your First Riding Wolf", npc = 267299, npcName = "Brown Riding Wolf", oi = 1, map = 1454, x = 69.54, y = 12.24, z = 49.8 },
@@ -8800,7 +8800,7 @@ do
 					title = "{quest:97200} to {npc:7952}",
 					note = "{npc:7952} takes {quest:97200} once you have trained, then gives you your first raptor for free through the next quest.",
 					only = { classes = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "DRUID" }, races = { "Troll" } },
-					when = { { k = "complete", q = 97200 } },
+					when = { { k = "level", op = ">=", n = 40 }, { k = "complete", q = 97200 } },
 					goals = {
 						{ t = "turnin", quest = 97200, title = "Learning to Ride", npc = 7952, npcName = "Zjolnir", map = 1411, x = 55.17, y = 75.55, z = 22.1 },
 					},
@@ -8809,7 +8809,7 @@ do
 					title = "Your free raptor",
 					note = "{npc:7952}'s {quest:96989}: talk to each raptor on show, then go back to {npc:7952} and pick the one you like as your reward. It's free, one first mount per character.",
 					only = { classes = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "DRUID" }, races = { "Troll" } },
-					when = { { k = "turnedin", q = 97200 }, { k = "turnedin", neg = true, q = 96989 } },
+					when = { { k = "level", op = ">=", n = 40 }, { k = "turnedin", q = 97200 }, { k = "turnedin", neg = true, q = 96989 } },
 					goals = {
 						{ t = "accept", quest = 96989, title = "Your First Riding Raptor", npc = 7952, npcName = "Zjolnir", minLevel = 40, qlvl = 40, closedBy = { 95511, 96982, 96994, 96996, 96997, 97017, 97045, 97046, 97171, 97446, 98166, 99326 }, endNpcs = { 7952 }, preTitles = { [95511] = "Your First Feline Friend", [96982] = "Your First Riding Kodo", [96994] = "Your First Riding Wolf", [96996] = "Your First Riding Galestrider", [96997] = "A Steed in Death as They Were in Life", [97017] = "Your First Riding Ram", [97045] = "Your First Horse", [97046] = "Your First Mechanostrider", [97171] = "Your First Horse", [97446] = "Your First Riding Kodo", [98166] = "Your First Horse", [99326] = "Your First Horse" }, map = 1411, x = 55.17, y = 75.55, z = 22.1, note = "{npc:7952}: {quest:96989}" },
 						{ t = "talk", quest = 96989, title = "Your First Riding Raptor", npc = 267291, npcName = "Emerald Riding Raptor", oi = 1, map = 1411, x = 55.17, y = 75.69, z = 22.1 },
@@ -8832,7 +8832,7 @@ do
 					title = "{quest:97204} to {npc:3685}",
 					note = "{npc:3685} takes {quest:97204} once you have trained, then gives you your first kodo for free through the next quest.",
 					only = { races = { "Tauren" } },
-					when = { { k = "complete", q = 97204 } },
+					when = { { k = "level", op = ">=", n = 40 }, { k = "complete", q = 97204 } },
 					goals = {
 						{ t = "turnin", quest = 97204, title = "Learning to Ride", npc = 3685, npcName = "Harb Clawhoof", map = 1412, x = 46.58, y = 62.01, z = -9.3 },
 					},
@@ -8841,7 +8841,7 @@ do
 					title = "Your free kodo",
 					note = "{npc:3685}'s {quest:96982}: talk to each kodo on show, then go back to {npc:3685} and pick the one you like as your reward. It's free, one first mount per character.",
 					only = { races = { "Tauren" } },
-					when = { { k = "turnedin", q = 97204 }, { k = "turnedin", neg = true, q = 96982 } },
+					when = { { k = "level", op = ">=", n = 40 }, { k = "turnedin", q = 97204 }, { k = "turnedin", neg = true, q = 96982 } },
 					goals = {
 						{ t = "accept", quest = 96982, title = "Your First Riding Kodo", npc = 3685, npcName = "Harb Clawhoof", minLevel = 40, qlvl = 40, closedBy = { 95511, 96989, 96994, 96996, 96997, 97017, 97045, 97046, 97171, 97446, 98166, 99326 }, endNpcs = { 3685 }, preTitles = { [95511] = "Your First Feline Friend", [96989] = "Your First Riding Raptor", [96994] = "Your First Riding Wolf", [96996] = "Your First Riding Galestrider", [96997] = "A Steed in Death as They Were in Life", [97017] = "Your First Riding Ram", [97045] = "Your First Horse", [97046] = "Your First Mechanostrider", [97171] = "Your First Horse", [97446] = "Your First Riding Kodo", [98166] = "Your First Horse", [99326] = "Your First Horse" }, map = 1412, x = 46.58, y = 62.01, z = -9.3, note = "{npc:3685}: {quest:96982}" },
 						{ t = "talk", quest = 96982, title = "Your First Riding Kodo", npc = 267226, npcName = "Grey Riding Kodo", oi = 1, map = 1412, x = 46.87, y = 62.01 },
@@ -8873,7 +8873,7 @@ do
 					title = "{quest:97203} to {npc:4731}",
 					note = "{npc:4731} takes {quest:97203} once you have trained, then gives you your first skeletal horse for free through the next quest.",
 					only = { classes = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "DRUID" }, races = { "Scourge" } },
-					when = { { k = "complete", q = 97203 } },
+					when = { { k = "level", op = ">=", n = 40 }, { k = "complete", q = 97203 } },
 					goals = {
 						{ t = "turnin", quest = 97203, title = "Learning to Ride", npc = 4731, npcName = "Zachariah Post", map = 1420, x = 59.85, y = 52.65, z = 35.3 },
 					},
@@ -8882,7 +8882,7 @@ do
 					title = "Your free skeletal horse",
 					note = "{npc:4731}'s {quest:96997}: talk to each skeletal horse on show, then go back to {npc:4731} and pick the one you like as your reward. It's free, one first mount per character.",
 					only = { classes = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "DRUID" }, races = { "Scourge" } },
-					when = { { k = "turnedin", q = 97203 }, { k = "turnedin", neg = true, q = 96997 } },
+					when = { { k = "level", op = ">=", n = 40 }, { k = "turnedin", q = 97203 }, { k = "turnedin", neg = true, q = 96997 } },
 					goals = {
 						{ t = "accept", quest = 96997, title = "A Steed in Death as They Were in Life", npc = 4731, npcName = "Zachariah Post", minLevel = 40, qlvl = 40, closedBy = { 95511, 96982, 96989, 96994, 96996, 97017, 97045, 97046, 97171, 97446, 98166, 99326 }, endNpcs = { 4731 }, preTitles = { [95511] = "Your First Feline Friend", [96982] = "Your First Riding Kodo", [96989] = "Your First Riding Raptor", [96994] = "Your First Riding Wolf", [96996] = "Your First Riding Galestrider", [97017] = "Your First Riding Ram", [97045] = "Your First Horse", [97046] = "Your First Mechanostrider", [97171] = "Your First Horse", [97446] = "Your First Riding Kodo", [98166] = "Your First Horse", [99326] = "Your First Horse" }, map = 1420, x = 59.85, y = 52.65, z = 35.3, note = "{npc:4731}: {quest:96997}" },
 						{ t = "talk", quest = 96997, title = "A Steed in Death as They Were in Life", npc = 267357, npcName = "Red Skeletal Horse", oi = 1, map = 1420, x = 59.92, y = 52.67, z = 35.3 },
@@ -10630,7 +10630,7 @@ do
 					title = "{quest:97203} to {npc:4731}",
 					note = "{npc:4731} takes {quest:97203} once you have trained, then gives you your first skeletal horse for free through the next quest.",
 					only = { classes = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "DRUID" }, races = { "Scourge" } },
-					when = { { k = "complete", q = 97203 } },
+					when = { { k = "level", op = ">=", n = 40 }, { k = "complete", q = 97203 } },
 					goals = {
 						{ t = "turnin", quest = 97203, title = "Learning to Ride", npc = 4731, npcName = "Zachariah Post", map = 1420, x = 59.85, y = 52.65, z = 35.3 },
 					},
@@ -10639,7 +10639,7 @@ do
 					title = "Your free skeletal horse",
 					note = "{npc:4731}'s {quest:96997}: talk to each skeletal horse on show, then go back to {npc:4731} and pick the one you like as your reward. It's free, one first mount per character.",
 					only = { classes = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "DRUID" }, races = { "Scourge" } },
-					when = { { k = "turnedin", q = 97203 }, { k = "turnedin", neg = true, q = 96997 } },
+					when = { { k = "level", op = ">=", n = 40 }, { k = "turnedin", q = 97203 }, { k = "turnedin", neg = true, q = 96997 } },
 					goals = {
 						{ t = "accept", quest = 96997, title = "A Steed in Death as They Were in Life", npc = 4731, npcName = "Zachariah Post", minLevel = 40, qlvl = 40, closedBy = { 95511, 96982, 96989, 96994, 96996, 97017, 97045, 97046, 97171, 97446, 98166, 99326 }, endNpcs = { 4731 }, preTitles = { [95511] = "Your First Feline Friend", [96982] = "Your First Riding Kodo", [96989] = "Your First Riding Raptor", [96994] = "Your First Riding Wolf", [96996] = "Your First Riding Galestrider", [97017] = "Your First Riding Ram", [97045] = "Your First Horse", [97046] = "Your First Mechanostrider", [97171] = "Your First Horse", [97446] = "Your First Riding Kodo", [98166] = "Your First Horse", [99326] = "Your First Horse" }, map = 1420, x = 59.85, y = 52.65, z = 35.3, note = "{npc:4731}: {quest:96997}" },
 						{ t = "talk", quest = 96997, title = "A Steed in Death as They Were in Life", npc = 267357, npcName = "Red Skeletal Horse", oi = 1, map = 1420, x = 59.92, y = 52.67, z = 35.3 },
@@ -10687,7 +10687,7 @@ do
 					title = "{quest:97194} to {npc:3362}",
 					note = "{npc:3362} takes {quest:97194} once you have trained, then gives you your first wolf for free through the next quest.",
 					only = { classes = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "DRUID" }, races = { "Orc" } },
-					when = { { k = "complete", q = 97194 } },
+					when = { { k = "level", op = ">=", n = 40 }, { k = "complete", q = 97194 } },
 					goals = {
 						{ t = "turnin", quest = 97194, title = "Learning to Ride", npc = 3362, npcName = "Ogunaro Wolfrunner", map = 1454, x = 69.39, y = 12.7, z = 49.7, spotsPacked = "69.4,12.4,49.7,15,3" },
 					},
@@ -10696,7 +10696,7 @@ do
 					title = "Your free wolf",
 					note = "{npc:3362}'s {quest:96994}: talk to each wolf on show, then go back to {npc:3362} and pick the one you like as your reward. It's free, one first mount per character.",
 					only = { classes = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "DRUID" }, races = { "Orc" } },
-					when = { { k = "turnedin", q = 97194 }, { k = "turnedin", neg = true, q = 96994 } },
+					when = { { k = "level", op = ">=", n = 40 }, { k = "turnedin", q = 97194 }, { k = "turnedin", neg = true, q = 96994 } },
 					goals = {
 						{ t = "accept", quest = 96994, title = "Your First Riding Wolf", npc = 3362, npcName = "Ogunaro Wolfrunner", minLevel = 40, qlvl = 40, closedBy = { 95511, 96982, 96989, 96996, 96997, 97017, 97045, 97046, 97171, 97446, 98166, 99326 }, endNpcs = { 3362 }, preTitles = { [95511] = "Your First Feline Friend", [96982] = "Your First Riding Kodo", [96989] = "Your First Riding Raptor", [96996] = "Your First Riding Galestrider", [96997] = "A Steed in Death as They Were in Life", [97017] = "Your First Riding Ram", [97045] = "Your First Horse", [97046] = "Your First Mechanostrider", [97171] = "Your First Horse", [97446] = "Your First Riding Kodo", [98166] = "Your First Horse", [99326] = "Your First Horse" }, map = 1454, x = 69.39, y = 12.7, z = 49.7, spotsPacked = "69.4,12.4,49.7,15,3", note = "{npc:3362}: {quest:96994}" },
 						{ t = "talk", quest = 96994, title = "Your First Riding Wolf", npc = 267299, npcName = "Brown Riding Wolf", oi = 1, map = 1454, x = 69.54, y = 12.24, z = 49.8 },
@@ -10727,7 +10727,7 @@ do
 					title = "{quest:97200} to {npc:7952}",
 					note = "{npc:7952} takes {quest:97200} once you have trained, then gives you your first raptor for free through the next quest.",
 					only = { classes = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "DRUID" }, races = { "Troll" } },
-					when = { { k = "complete", q = 97200 } },
+					when = { { k = "level", op = ">=", n = 40 }, { k = "complete", q = 97200 } },
 					goals = {
 						{ t = "turnin", quest = 97200, title = "Learning to Ride", npc = 7952, npcName = "Zjolnir", map = 1411, x = 55.17, y = 75.55, z = 22.1 },
 					},
@@ -10736,7 +10736,7 @@ do
 					title = "Your free raptor",
 					note = "{npc:7952}'s {quest:96989}: talk to each raptor on show, then go back to {npc:7952} and pick the one you like as your reward. It's free, one first mount per character.",
 					only = { classes = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "DRUID" }, races = { "Troll" } },
-					when = { { k = "turnedin", q = 97200 }, { k = "turnedin", neg = true, q = 96989 } },
+					when = { { k = "level", op = ">=", n = 40 }, { k = "turnedin", q = 97200 }, { k = "turnedin", neg = true, q = 96989 } },
 					goals = {
 						{ t = "accept", quest = 96989, title = "Your First Riding Raptor", npc = 7952, npcName = "Zjolnir", minLevel = 40, qlvl = 40, closedBy = { 95511, 96982, 96994, 96996, 96997, 97017, 97045, 97046, 97171, 97446, 98166, 99326 }, endNpcs = { 7952 }, preTitles = { [95511] = "Your First Feline Friend", [96982] = "Your First Riding Kodo", [96994] = "Your First Riding Wolf", [96996] = "Your First Riding Galestrider", [96997] = "A Steed in Death as They Were in Life", [97017] = "Your First Riding Ram", [97045] = "Your First Horse", [97046] = "Your First Mechanostrider", [97171] = "Your First Horse", [97446] = "Your First Riding Kodo", [98166] = "Your First Horse", [99326] = "Your First Horse" }, map = 1411, x = 55.17, y = 75.55, z = 22.1, note = "{npc:7952}: {quest:96989}" },
 						{ t = "talk", quest = 96989, title = "Your First Riding Raptor", npc = 267291, npcName = "Emerald Riding Raptor", oi = 1, map = 1411, x = 55.17, y = 75.69, z = 22.1 },
@@ -10797,7 +10797,7 @@ do
 					title = "{quest:97204} to {npc:3685}",
 					note = "{npc:3685} takes {quest:97204} once you have trained, then gives you your first kodo for free through the next quest.",
 					only = { races = { "Tauren" } },
-					when = { { k = "complete", q = 97204 } },
+					when = { { k = "level", op = ">=", n = 40 }, { k = "complete", q = 97204 } },
 					goals = {
 						{ t = "turnin", quest = 97204, title = "Learning to Ride", npc = 3685, npcName = "Harb Clawhoof", map = 1412, x = 46.58, y = 62.01, z = -9.3 },
 					},
@@ -10806,7 +10806,7 @@ do
 					title = "Your free kodo",
 					note = "{npc:3685}'s {quest:96982}: talk to each kodo on show, then go back to {npc:3685} and pick the one you like as your reward. It's free, one first mount per character.",
 					only = { races = { "Tauren" } },
-					when = { { k = "turnedin", q = 97204 }, { k = "turnedin", neg = true, q = 96982 } },
+					when = { { k = "level", op = ">=", n = 40 }, { k = "turnedin", q = 97204 }, { k = "turnedin", neg = true, q = 96982 } },
 					goals = {
 						{ t = "accept", quest = 96982, title = "Your First Riding Kodo", npc = 3685, npcName = "Harb Clawhoof", minLevel = 40, qlvl = 40, closedBy = { 95511, 96989, 96994, 96996, 96997, 97017, 97045, 97046, 97171, 97446, 98166, 99326 }, endNpcs = { 3685 }, preTitles = { [95511] = "Your First Feline Friend", [96989] = "Your First Riding Raptor", [96994] = "Your First Riding Wolf", [96996] = "Your First Riding Galestrider", [96997] = "A Steed in Death as They Were in Life", [97017] = "Your First Riding Ram", [97045] = "Your First Horse", [97046] = "Your First Mechanostrider", [97171] = "Your First Horse", [97446] = "Your First Riding Kodo", [98166] = "Your First Horse", [99326] = "Your First Horse" }, map = 1412, x = 46.58, y = 62.01, z = -9.3, note = "{npc:3685}: {quest:96982}" },
 						{ t = "talk", quest = 96982, title = "Your First Riding Kodo", npc = 267226, npcName = "Grey Riding Kodo", oi = 1, map = 1412, x = 46.87, y = 62.01 },

@@ -55,7 +55,6 @@ return {
 
 	-- Step 7: Black Stallion in Menethil Harbor
 	-- {npc:268313} Black Stallion · {area:150} Menethil Harbor
-	-- was: ["{npc:5404} in {area:150}"] = "{npc:5404} em {area:150}"
 	["{npc:268313} in {area:150}"] = "",
 	-- {npc:268313} Black Stallion · {npc:384} Katie Hunter · {npc:1460} Unger Statforth · {area:150} Menethil Harbor · {zone:1437} Wetlands
 	-- was: ["The {npc:5404} is not at {npc:384}: {npc:1460} sells it, at the stables of {area:150} in the {zone:1437} (20g in the Forever client). Skip this unless you want that colour."] = "{npc:5404} não está com {npc:384}: {npc:1460} vende, nos estábulos de {area:150}, em {zone:1437} (20g no cliente do Forever). Pule, a menos que queira essa cor."

@@ -9051,7 +9051,7 @@ do
 					title = "{quest:97170} to {npc:384}",
 					note = "{npc:384} takes {quest:97170} once you have trained, then gives you your first horse for free through the next quest.",
 					only = { races = { "Human" } },
-					when = { { k = "complete", q = 97170 } },
+					when = { { k = "level", op = ">=", n = 40 }, { k = "complete", q = 97170 } },
 					goals = {
 						{ t = "turnin", quest = 97170, title = "Learning to Ride", npc = 384, npcName = "Katie Hunter", map = 1429, x = 84.06, y = 65.48, z = 47.2 },
 					},
@@ -9060,7 +9060,7 @@ do
 					title = "Your free horse",
 					note = "{npc:384}'s {quest:97045}: talk to each horse on show, then go back to {npc:384} and pick the one you like as your reward. It's free, one first mount per character. For the {npc:5404}, skip it and take {npc:1460}'s {quest:97045} in {area:150} instead (Collectibles, Mounts · Level 40, Horse).",
 					only = { races = { "Human" } },
-					when = { { k = "turnedin", q = 97170 }, { k = "turnedin", neg = true, q = 97045 } },
+					when = { { k = "level", op = ">=", n = 40 }, { k = "turnedin", q = 97170 }, { k = "turnedin", neg = true, q = 97045 } },
 					goals = {
 						{ t = "accept", quest = 97045, title = "Your First Horse", npc = 384, npcName = "Katie Hunter", minLevel = 40, qlvl = 40, closedBy = { 95511, 96982, 96989, 96994, 96996, 96997, 97017, 97046, 97171, 97446, 98166, 99326 }, endNpcs = { 384 }, preTitles = { [95511] = "Your First Feline Friend", [96982] = "Your First Riding Kodo", [96989] = "Your First Riding Raptor", [96994] = "Your First Riding Wolf", [96996] = "Your First Riding Galestrider", [96997] = "A Steed in Death as They Were in Life", [97017] = "Your First Riding Ram", [97046] = "Your First Mechanostrider", [97171] = "Your First Horse", [97446] = "Your First Riding Kodo", [98166] = "Your First Horse", [99326] = "Your First Horse" }, map = 1429, x = 84.06, y = 65.48, z = 47.2, note = "{npc:384}: {quest:97045}" },
 						{ t = "talk", quest = 97045, title = "Your First Horse", npc = 267678, npcName = "Pinto", oi = 1, map = 1429, x = 84.03, y = 64.89, f = "e" },
@@ -9514,7 +9514,7 @@ do
 					title = "{quest:97074} to {npc:4730}",
 					note = "{npc:4730} takes {quest:97074} once you have trained, then gives you your first saber for free through the next quest.",
 					only = { races = { "NightElf" } },
-					when = { { k = "complete", q = 97074 } },
+					when = { { k = "level", op = ">=", n = 40 }, { k = "complete", q = 97074 } },
 					goals = {
 						{ t = "turnin", quest = 97074, title = "Learning to Ride", npc = 4730, npcName = "Lelanai", map = 1457, x = 38.36, y = 15.91, z = 1323.4, spotsPacked = "38.1,15.6,1323.4,15,7" },
 					},
@@ -9523,7 +9523,7 @@ do
 					title = "Your free saber",
 					note = "{npc:4730}'s {quest:95511}: talk to each saber on show, then go back to {npc:4730} and pick the one you like as your reward. It's free, one first mount per character.",
 					only = { races = { "NightElf" } },
-					when = { { k = "turnedin", q = 97074 }, { k = "turnedin", neg = true, q = 95511 } },
+					when = { { k = "level", op = ">=", n = 40 }, { k = "turnedin", q = 97074 }, { k = "turnedin", neg = true, q = 95511 } },
 					goals = {
 						{ t = "accept", quest = 95511, title = "Your First Feline Friend", npc = 4730, npcName = "Lelanai", minLevel = 40, qlvl = 40, pre = { 97074 }, closedBy = { 96982, 96989, 96994, 96996, 96997, 97017, 97045, 97046, 97171, 97446, 98166, 99326 }, endNpcs = { 4730 }, xp = 1550, preTitles = { [96982] = "Your First Riding Kodo", [96989] = "Your First Riding Raptor", [96994] = "Your First Riding Wolf", [96996] = "Your First Riding Galestrider", [96997] = "A Steed in Death as They Were in Life", [97017] = "Your First Riding Ram", [97045] = "Your First Horse", [97046] = "Your First Mechanostrider", [97074] = "Learning to Ride", [97171] = "Your First Horse", [97446] = "Your First Riding Kodo", [98166] = "Your First Horse", [99326] = "Your First Horse" }, map = 1457, x = 38.36, y = 15.91, z = 1323.4, spotsPacked = "38.1,15.6,1323.4,15,7", note = "{npc:4730}: {quest:95511}" },
 						{ t = "talk", quest = 95511, title = "Your First Feline Friend", npc = 261529, npcName = "Riding Striped Frostsaber", oi = 1, map = 1457, x = 38.19, y = 15.64, spotsPacked = "38.5,15.5,,15,4", note = "{spell:8394}" },
@@ -9710,7 +9710,7 @@ do
 					title = "{quest:97018} to {npc:1261}",
 					note = "{npc:1261} takes {quest:97018} once you have trained, then gives you your first ram for free through the next quest.",
 					only = { races = { "Dwarf" } },
-					when = { { k = "complete", q = 97018 } },
+					when = { { k = "level", op = ">=", n = 40 }, { k = "complete", q = 97018 } },
 					goals = {
 						{ t = "turnin", quest = 97018, title = "Learning to Ride", npc = 1261, npcName = "Veron Amberstill", map = 1426, x = 63.35, y = 50.73, z = 399.2 },
 					},
@@ -9719,7 +9719,7 @@ do
 					title = "Your free ram",
 					note = "{npc:1261}'s {quest:97017}: talk to each ram on show, then go back to {npc:1261} and pick the one you like as your reward. It's free, one first mount per character.",
 					only = { races = { "Dwarf" } },
-					when = { { k = "turnedin", q = 97018 }, { k = "turnedin", neg = true, q = 97017 } },
+					when = { { k = "level", op = ">=", n = 40 }, { k = "turnedin", q = 97018 }, { k = "turnedin", neg = true, q = 97017 } },
 					goals = {
 						{ t = "accept", quest = 97017, title = "Your First Riding Ram", npc = 1261, npcName = "Veron Amberstill", minLevel = 40, qlvl = 40, closedBy = { 95511, 96982, 96989, 96994, 96996, 96997, 97045, 97046, 97171, 97446, 98166, 99326 }, endNpcs = { 1261 }, xp = 1550, preTitles = { [95511] = "Your First Feline Friend", [96982] = "Your First Riding Kodo", [96989] = "Your First Riding Raptor", [96994] = "Your First Riding Wolf", [96996] = "Your First Riding Galestrider", [96997] = "A Steed in Death as They Were in Life", [97045] = "Your First Horse", [97046] = "Your First Mechanostrider", [97171] = "Your First Horse", [97446] = "Your First Riding Kodo", [98166] = "Your First Horse", [99326] = "Your First Horse" }, map = 1426, x = 63.35, y = 50.73, z = 399.2, note = "{npc:1261}: {quest:97017}" },
 						{ t = "talk", quest = 97017, title = "Your First Riding Ram", npc = 267474, npcName = "White Ram", oi = 1, map = 1426, x = 64.22, y = 50.2 },
@@ -9752,7 +9752,7 @@ do
 					title = "{quest:97188} to {npc:7955}",
 					note = "{npc:7955} takes {quest:97188} once you have trained, then gives you your first mechanostrider for free through the next quest.",
 					only = { races = { "Gnome" } },
-					when = { { k = "complete", q = 97188 } },
+					when = { { k = "level", op = ">=", n = 40 }, { k = "complete", q = 97188 } },
 					goals = {
 						{ t = "turnin", quest = 97188, title = "Learning to Ride", npc = 7955, npcName = "Milli Featherwhistle", map = 1426, x = 49.09, y = 48, z = 394.5 },
 					},
@@ -9761,7 +9761,7 @@ do
 					title = "Your free mechanostrider",
 					note = "{npc:7955}'s {quest:97046}: talk to each mechanostrider on show, then go back to {npc:7955} and pick the one you like as your reward. It's free, one first mount per character.",
 					only = { races = { "Gnome" } },
-					when = { { k = "turnedin", q = 97188 }, { k = "turnedin", neg = true, q = 97046 } },
+					when = { { k = "level", op = ">=", n = 40 }, { k = "turnedin", q = 97188 }, { k = "turnedin", neg = true, q = 97046 } },
 					goals = {
 						{ t = "accept", quest = 97046, title = "Your First Mechanostrider", npc = 7955, npcName = "Milli Featherwhistle", minLevel = 40, qlvl = 40, closedBy = { 95511, 96982, 96989, 96994, 96996, 96997, 97017, 97045, 97171, 97446, 98166, 99326 }, endNpcs = { 7955 }, xp = 1550, preTitles = { [95511] = "Your First Feline Friend", [96982] = "Your First Riding Kodo", [96989] = "Your First Riding Raptor", [96994] = "Your First Riding Wolf", [96996] = "Your First Riding Galestrider", [96997] = "A Steed in Death as They Were in Life", [97017] = "Your First Riding Ram", [97045] = "Your First Horse", [97171] = "Your First Horse", [97446] = "Your First Riding Kodo", [98166] = "Your First Horse", [99326] = "Your First Horse" }, map = 1426, x = 49.09, y = 48, z = 394.5, note = "{npc:7955}: {quest:97046}" },
 						{ t = "talk", quest = 97046, title = "Your First Mechanostrider", npc = 267688, npcName = "Unpainted Mechanostrider", oi = 1, map = 1426, x = 49.01, y = 48.1, z = 394.5 },
