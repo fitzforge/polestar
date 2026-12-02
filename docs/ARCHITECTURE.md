@@ -11760,16 +11760,21 @@ Polestar.Rares.FounderSighting(unit, source, guid)  -- a player unit from Detect
   own unit menu targets a surnamed player by first name when regional
   unique names are off), `/wave`. Only the player's click runs it.
   One wave and done (#4987): the founder's macro is on `type1` (the card's
-  secure button and the rare button), so only a plain left click or the key
-  runs it; a modified or right click finds no action (a key binding with a
-  modifier too). The click that waved (out of combat, on the event the secure
-  handler acted on; in combat a click still waves but doesn't count) calls
+  secure button and the rare button; a rare's macro stays on `type`, and
+  `applyRare` clears the other one as the name in front changes), so only a
+  plain left click or the key runs it; a modified or right click finds no
+  action. A key binding with a modifier as the rare button's left click
+  (Shift-E, say) holds that modifier, so it doesn't wave either. The click
+  that waved (out of combat, on the event the secure handler acted on) calls
   `Rares.FounderWaved`: his card stays up and closes on its own, its button a
   disabled "Waved" holding no macro (`Toast.Waved`); he leaves `Nearby()` and
-  the rare button; and `CharState().founderWaved` (`time()`, per character, so
-  a /reload keeps it) makes `DecideFounder` skip with `waved` while the wave
-  is after the account's last alert and that alert's day isn't up, before
-  `stillHere`, so no button offers him again until his next alert.
+  the rare button, whose release of that click doesn't move the cycle on (the
+  first rare stays in front); and `CharState().founderWaved` (`time()`, per
+  character, so a /reload keeps it) makes `DecideFounder` skip with `waved`
+  while the wave is after the account's last alert and that alert's day isn't
+  up, before `stillHere`, so no button offers him again until his next alert.
+  In combat a click still waves (the macro is secure) but doesn't count: the
+  card and the rare button keep him, as before.
 - **Pins**: layers `rares.rare` and `rares.treasure` through `Polestar.Pins`,
   zone views of the world map and the minimap per kind (`rares.worldRares`, `worldTreasures`,
   `minimapRares`, `minimapTreasures`; all off by default, Map → Rares, travel & zones →

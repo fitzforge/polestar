@@ -4049,6 +4049,8 @@ local function create()
 	Buttons.WireCycle(targetButton)
 	rareButton = newButton("PolestarRareButton", "rare", rareTooltip)
 	rareButton:HookScript("PostClick", function(self, button, down)
+		-- A wave's mark lasts from its press to that press's release only.
+		if down then self.psWaved = nil end
 		-- The founder's wave ran on the press or the release, as the secure
 		-- handler picks it (useOnKeyDown, else ActionButtonUseKeyDown): that
 		-- one event, from a plain left click or the key, out of combat.
@@ -4062,8 +4064,9 @@ local function create()
 			local R = ns.Rares
 			if (onDown and true or false) == (down and true or false) and R and R.FounderWaved then
 				R.FounderWaved()
-				-- The list just changed under this click: its release doesn't
-				-- move the cycle on (the first rare stays in front).
+				-- The list just changed under this click (when the press
+				-- waved, it is rebuilt before the release comes): the release
+				-- doesn't move the cycle on, so the first rare stays in front.
 				self.psWaved = true
 			end
 		end

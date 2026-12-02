@@ -1744,6 +1744,84 @@ emit({{ #q.ran, card(), button(), PolestarCharDB.founderWaved or false }})"#
 	assert_eq!(quiet("stub.keys.shift = true\nq.mouseClick(PolestarRareCardTarget)\nstub.keys.shift = false"), up, "shift-click on the card");
 	assert_eq!(quiet("q.mouseClick(PolestarRareCardTarget, \"RightButton\")"), up, "right click on the card");
 	assert_eq!(quiet("stub.keys.ctrl = true\nq.mouseClick(PolestarRareButton)\nstub.keys.ctrl = false"), up, "ctrl-click on the rare button");
+	assert_eq!(quiet("stub.keys.alt = true\nq.mouseClick(PolestarRareButton)\nstub.keys.alt = false"), up, "alt-click on the rare button");
+	assert_eq!(quiet("q.mouseClick(PolestarRareButton, \"RightButton\")"), up, "right click on the rare button");
+	// A key binding with a modifier as the button's left click (Shift-E) holds that modifier: no wave either.
+	assert_eq!(quiet("stub.keys.shift = true\nq.keyClick(PolestarRareButton)\nstub.keys.shift = false"), up, "a Shift- key binding on the rare button");
+}
+
+#[test]
+fn founder_the_wave_is_on_type1_alone_and_a_rare_in_front_keeps_type() {
+	// Both buttons with real sightings: the founder's macro answers a plain left click only (`type1`), a rare's
+	// macro any click (`type`), and the rare button switches between them as the name in front changes. A
+	// shift-click moves past the founder without waving; a rare's click runs its macro and moves back to him.
+	let out = founder_wave_run(
+		r#"
+Polestar.Codex.Load()
+R.Sighting({ source = "nameplate", kind = "rare", classification = "rare", id = 61, guid = "Creature-0-1-0-1-61-0000ABC61", name = "Thuros Lightfingers" }, { map = 1429, x = 88, y = 78 })
+stub.advance(1)
+seen("nameplate1")
+local function types(b) return { b:GetAttribute("type") or false, b:GetAttribute("type1") or false } end
+emit({ button(), types(PolestarRareButton), types(PolestarRareCardTarget) })
+q.ran = {}
+stub.keys.shift = true
+q.mouseClick(PolestarRareButton)
+stub.keys.shift = false
+emit({ #q.ran, button(), types(PolestarRareButton) })
+q.mouseClick(PolestarRareButton)
+emit({ #q.ran, button(), types(PolestarRareButton), PolestarCharDB.founderWaved or false })"#,
+		None,
+	);
+	assert_eq!(out[0], json!(["Fitz Polestar", [false, "macro"], [false, "macro"]]), "the founder in front, and his card");
+	assert_eq!(out[1], json!([0, "Thuros Lightfingers", ["macro", false]]), "a rare in front: type, as before");
+	assert_eq!(out[2], json!([1, "Fitz Polestar", [false, "macro"], false]), "the rare's click, and back to him");
+}
+
+#[test]
+fn founder_a_wave_from_the_rare_button_leaves_it_on_the_first_rare() {
+	// The founder in front of two rares (the newest first: Narg, then Thuros). The wave takes him off the list; the
+	// click's release must not move the cycle on, so the button shows the first rare, Narg. The game runs a frame
+	// between the press and the release, so when the press waved (the key, ActionButtonUseKeyDown on) the rebuilt
+	// list is in place when the release comes; a mouse click over the button acts on the release.
+	for (cvar, click) in [("1", "q.mouseClick(PolestarRareButton)"), ("1", "q.keyClick(PolestarRareButton)"), ("0", "q.mouseClick(PolestarRareButton)")] {
+		let out = founder_wave_run(
+			&format!(
+				r#"
+stub.cvars.ActionButtonUseKeyDown = "{cvar}"
+Polestar.Codex.Load()
+R.Sighting({{ source = "nameplate", kind = "rare", classification = "rare", id = 61, guid = "Creature-0-1-0-1-61-0000ABC61", name = "Thuros Lightfingers" }}, {{ map = 1429, x = 88, y = 78 }})
+stub.advance(1)
+R.Sighting({{ source = "nameplate", kind = "rare", classification = "rare", id = 79, guid = "Creature-0-1-0-1-79-0000ABC79", name = "Narg the Taskmaster" }}, {{ map = 1429, x = 88, y = 78 }})
+stub.advance(1)
+seen("nameplate1")
+emit({{ button(), #R.Nearby() }})
+PolestarRareButton:HookScript("PreClick", function(_, _, down) if not down then stub.runTimers() end end)
+q.ran = {{}}
+{click}
+emit({{ #q.ran, button(), #R.Nearby(), type(PolestarCharDB.founderWaved) }})"#
+			),
+			None,
+		);
+		assert_eq!(out[0], json!(["Fitz Polestar", 3]), "ActionButtonUseKeyDown {cvar}, {click}: the founder in front");
+		assert_eq!(out[1], json!([1, "Narg the Taskmaster", 2, "number"]), "ActionButtonUseKeyDown {cvar}, {click}: one wave, the first rare in front");
+	}
+}
+
+#[test]
+fn founder_a_click_in_combat_still_waves_but_is_not_the_one_wave() {
+	// The macro is secure, so the rare button waves in a fight; the wave that counts is out of combat only, so he
+	// stays on the button and nothing is saved.
+	let out = founder_wave_run(
+		r#"
+seen("nameplate1")
+stub.fire("PLAYER_REGEN_DISABLED")
+stub.inCombat = true
+q.ran = {}
+q.mouseClick(PolestarRareButton)
+emit({ q.ran, button(), #R.Nearby(), PolestarCharDB.founderWaved or false })"#,
+		None,
+	);
+	assert_eq!(out[0], json!([[["macro", WAVE]], "Fitz Polestar", 1, false]));
 }
 
 #[test]

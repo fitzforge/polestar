@@ -105,17 +105,19 @@ function T.TargetMacro(a)
 	return B.RareCardMacro(a.name)
 end
 
--- Let go of the secure button: hidden, anchored nowhere and holding no
--- macro (a waved founder's card keeps none). Out of combat only
+-- Let go of the secure button: hidden and anchored nowhere; with `clear`
+-- (a waved founder's card) holding no macro either. Out of combat only
 -- (PLAYER_REGEN_DISABLED runs before the lockdown).
-local function disarm()
+local function disarm(clear)
 	local s = T.secure
 	if not s or lockdown() then return end
 	s:Hide()
 	s:ClearAllPoints()
-	s:SetAttribute("type", nil)
-	s:SetAttribute("type1", nil)
-	s:SetAttribute("macrotext", nil)
+	if clear then
+		s:SetAttribute("type", nil)
+		s:SetAttribute("type1", nil)
+		s:SetAttribute("macrotext", nil)
+	end
 end
 
 -- The card's Target button: shown for an alert with a macro; enabled once
@@ -154,8 +156,9 @@ end
 local function arm()
 	local text = current and not current.waved and T.TargetMacro(current)
 	if not text then
-		disarm()
-		paintTarget(current ~= nil and (current.waved or false), false)
+		local waved = current ~= nil and (current.waved or false)
+		disarm(waved)
+		paintTarget(waved, false)
 		return
 	end
 	if lockdown() then
