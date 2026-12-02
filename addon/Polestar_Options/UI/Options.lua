@@ -365,7 +365,7 @@ local BUILTIN = {
 			search = "step key, target, targetexact, keybind, binding",
 			disabled = function() return not ns.Get("behavior.whileHere") end },
 	} },
-	-- Pause (Core/Init.lua, Core/Pause.lua): per character, like hiding; its two extras are
+	-- Pause (Core/Init.lua, Core/Pause.lua): per character, like hiding; its extras are
 	-- account settings. A section of its own, so its rows stay together.
 	{ page = GUIDE, tab = WHILE_YOU_PLAY, section = L["Pause"], controls = {
 		{ kind = "toggle", label = L["Pause"],
@@ -378,6 +378,12 @@ local BUILTIN = {
 		{ kind = "toggle", key = "pause.automation", label = L["No quest automation while paused"],
 			help = L["While paused, quests are not accepted or turned in for you, no reward is picked, and flight masters do not open the flight map or fly you off, until Polestar resumes."],
 			search = "pause the guide, paused, automation, flight, taxi, flight master", child = true },
+		-- How long a pause outside lasts (Core/Pause.lua's pause.lasts, #4786).
+		{ kind = "dropdown", key = "pause.lasts", label = L["A pause outside a dungeon lasts"], child = true, new = "0.4.5",
+			help = L["How long a pause waits for you to go into a dungeon before Polestar resumes by itself. Inside, it lasts until you are back out alive. With \"Until I resume it\", only you end it."],
+			search = "pause the guide, paused, how long, duration, length, hours, timer, resume by itself, auto resume, never, off",
+			choices = { { value = "1h", label = L["1 hour"] }, { value = "2h", label = L["2 hours"] }, { value = "4h", label = L["4 hours"] },
+				{ value = "8h", label = L["8 hours"] }, { value = "never", label = L["Until I resume it"] } } },
 		{ kind = "binding", action = "POLESTAR_PAUSE", label = L["Pause the guide"],
 			help = L["A key or gamepad button that pauses Polestar or resumes it. It also resumes by itself when you leave a dungeon alive."] },
 	} },
