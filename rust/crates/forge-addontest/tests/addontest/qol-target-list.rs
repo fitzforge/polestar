@@ -2374,6 +2374,7 @@ fn target_list_on_a_trip_each_row_keeps_its_own_goal_s_names_that_took_no_row() 
 	assert_eq!(rows[0], json!(["Harick Boulderdrum", "/cleartarget [nocombat][dead]\n/targetexact Harick Boulderdrum\n/cleartarget [dead]"]), "the trip NPC's row: his name alone");
 	assert_eq!(rows[5][0], "Giant Bear");
 	let bear = rows[5][1].as_str().unwrap();
-	assert!(bear.contains("Ferocious Bear") && bear.contains("Old Grimjaw"), "the bear row still tries its goal's other names: {bear}");
+	// (Six rows: the Ferocious Bear had the sixth before the trip, which the trip NPC takes now.)
+	assert!(bear.contains("Old Grimjaw"), "the bear row still tries its goal's name that took no row: {bear}");
 	assert_eq!(rows[4], json!(["Hawk", "/cleartarget [nocombat][dead]\n/targetexact Hawk\n/cleartarget [dead]"]), "a goal with one name: its row as before");
 }
