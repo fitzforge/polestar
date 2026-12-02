@@ -32,6 +32,8 @@ ns.UI.GuideFrame.Part(function(GF)
 	local UI, Theme, W, L = ns.UI, ns.Theme, ns.Widgets, ns.L
 	local ceil, floor, max, min, format = math.ceil, math.floor, math.max, math.min, string.format
 	local DOT = "  \194\183  "
+	-- The addons a price can come from (Materials.Price's source), by their own names.
+	local PRICE_FROM = { auctionator = "Auctionator", profiteer = "Forever Profiteer", tsm = "TSM" }
 	local PAD, TEXT_X = 14, 38
 	GF.Bind(function(_, m) PAD, TEXT_X = m.PAD, m.TEXT_X end)
 
@@ -946,10 +948,15 @@ ns.UI.GuideFrame.Part(function(GF)
 		local parts = {}
 		if w.way == "buy" then
 			local n = w.toGet or toGet
+			-- A price from another addon names it; Polestar's own is "at your last search".
+			local from = w.copper and PRICE_FROM[w.priceFrom]
+			local money = w.copper and ns.MoneyText(w.copper)
 			if lone then
-				parts[1] = n > 0 and w.copper and format(L["about %s at your last search"], ns.MoneyText(w.copper)) or nil
+				parts[1] = n > 0 and money and (from and format(L["about %s from %s"], money, from)
+					or format(L["about %s at your last search"], money)) or nil
 			elseif n > 0 then
-				parts[1] = w.copper and format(L["%s more, about %s at your last search"], ns.Thousands(n), ns.MoneyText(w.copper))
+				parts[1] = money and (from and format(L["%s more, about %s from %s"], ns.Thousands(n), money, from)
+					or format(L["%s more, about %s at your last search"], ns.Thousands(n), money))
 					or format(L["%s more"], ns.Thousands(n))
 			end
 		else
