@@ -1698,6 +1698,7 @@ L["Party sync is on: you and your party see each other's quest progress. Turn it
 L["Up to 10 hidden addon whispers a session, to players of your faction you target or mouse over outside cities, combat and dungeons, and an answer to theirs: only the version number, so Polestar can tell you when a newer one is out. Off: none sent or answered."] = "도시, 전투, 던전 밖에서 대상으로 지정하거나 마우스를 올린 같은 진영 플레이어에게 접속당 최대 10번 숨겨진 애드온 귓속말을 보내고, 그들의 귓속말에 답합니다. 버전 번호만 주고받으므로 Polestar가 새 버전이 나왔을 때 알려 줄 수 있습니다. 끄면 보내지도 답하지도 않습니다."
 L["You asked a moment ago: wait 1 second."] = "방금 요청했습니다: 1초 기다리십시오."
 L["With %s"] = "함께: %s"
+-- L["Your guide is built for your character (a dungeon's pick-up run, a Lookup guide or Free mode), so your party can't sync to it: each of them opens their own."] = ""
 
 -- Gear/Gear.lua
 L["big upgrade"] = "큰 향상"
@@ -2165,13 +2166,14 @@ L["When your bags are nearly full and a bag sits in them while a bag slot is emp
 L["Step errands"] = "단계 심부름"
 L["Level pace"] = "레벨 속도"
 -- L["Clicking an objective row, an NPC heading or a While you're here line also targets its mob or NPC outside combat, using the Target button's marking settings. This replaces your current target. A failed search clears it."] = ""
-L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "가이드가 귀환석 사용을 지시하는 동안, 그리고 경로의 다음 구간이 직업 순간이동이나 귀환석인 동안 그 시전을, 퀘스트 아이템 버튼과 대상 버튼 옆 행동 버튼 묶음에 표시합니다(그때 화살표 아래 이동 버튼은 물러납니다). 단축키 지정 가능. 화살표 아래 이동 버튼은 따로 켜고 끕니다: 이것을 꺼도 그쪽은 켜진 채로 남습니다."
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the arrow's icon casts it too). Bindable. The travel button on the arrow is a switch of its own: turning this one off leaves that one on."] = ""
 -- L["While the route's next leg is your Hearthstone, a teleport or an item, the arrow shows its icon: click the icon to cast it. Right-click the arrow to skip the leg. The Hearthstone in the button set is a switch of its own: turning this one off leaves that one on."] = ""
 -- L["Travel button on the arrow"] = ""
 -- L["On, the target button's left click and the step key also ping the mob or NPC they target, so your group sees it behind rocks and buildings. Never in a raid unless you lead or assist. A right-click on the target button or on a name in its list always pings, and so do the key bindings \"Target and ping\" and \"Step button and ping\" below. The rare buttons always ping."] = ""
 -- L["A key that targets what the target button finds and pings it for your group, as a right-click on the button does."] = ""
 -- L["A key that does what the step key does and pings the mob or NPC it targets for your group."] = ""
+-- L["Hide the buttons with the guide"] = ""
+-- L["When the guide window is hidden, hide the quest item, Hearthstone, target, rare and bag buttons too. Off, they stay on screen and keep following the guide's steps. Hiding Polestar hides them either way."] = ""
 
 -- Lookup/Sources.lua
 L["Alliance only"] = "얼라이언스 전용"
@@ -4645,6 +4647,10 @@ L["1 step left in %s"] = "%s에 1단계 남음"
 L["Do or skip what's left, and you choose where to go next."] = "남은 것을 하거나 건너뛰면 다음에 갈 곳을 고릅니다."
 L["Do or skip what's left, and the next guide follows."] = "남은 것을 하거나 건너뛰면 다음 가이드가 이어집니다."
 L["Do or skip what's left, and the guide ends."] = "남은 것을 하거나 건너뛰면 가이드가 끝납니다."
+-- L["Level %s: right on time"] = ""
+-- L["1 level ahead"] = ""
+-- L["%s levels ahead"] = ""
+-- L["%s levels behind: the next guide's quests will be harder"] = ""
 
 -- UI/NameTargets.lua
 L["Click to target and mark %s (out of combat)."] = "클릭: %s 대상 지정 및 징표 표시 (전투 중이 아닐 때)."
@@ -6917,3 +6923,4 @@ L["%s spawns on your map"] = "%s 생성 위치가 지도에 표시됨"
 -- L["Travel button under the arrow"] = "화살표 아래 이동 버튼"
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "가이드가 귀환석 사용을 지시하는 동안, 그리고 경로의 다음 구간이 직업 순간이동이나 귀환석인 동안 그 시전을, 퀘스트 아이템 버튼과 대상 버튼 옆 행동 버튼 묶음에 표시합니다(그때 화살표 아래 이동 버튼은 물러납니다). 단축키 지정 가능. 화살표 아래 이동 버튼은 따로 켜고 끕니다: 이것을 꺼도 그쪽은 켜진 채로 남습니다."
 -- L["The quest item, Hearthstone, target and rare buttons, the travel button under the arrow, the floating button and the minimap button."] = "퀘스트 아이템, 귀환석, 대상, 희귀 버튼, 화살표 아래 이동 버튼, 떠 있는 버튼과 미니맵 버튼."
+-- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "가이드가 귀환석 사용을 지시하는 동안, 그리고 경로의 다음 구간이 직업 순간이동이나 귀환석인 동안 그 시전을, 퀘스트 아이템 버튼과 대상 버튼 옆 행동 버튼 묶음에 표시합니다(그때 화살표 아래 이동 버튼은 물러납니다). 단축키 지정 가능. 화살표 아래 이동 버튼은 따로 켜고 끕니다: 이것을 꺼도 그쪽은 켜진 채로 남습니다."
