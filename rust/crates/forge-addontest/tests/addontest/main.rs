@@ -98,6 +98,8 @@ mod engine_carried_work;
 mod engine_cast;
 #[path = "engine-catchup.rs"]
 mod engine_catchup;
+#[path = "engine-chain-only.rs"]
+mod engine_chain_only;
 #[path = "engine-current-log.rs"]
 mod engine_current_log;
 #[path = "engine-die.rs"]

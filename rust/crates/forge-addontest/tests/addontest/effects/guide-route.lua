@@ -42,6 +42,14 @@ return {
 			{ goals = { { t = "accept", quest = 104, title = "Current", qlvl = 19 } } },
 			{ goals = { { t = "level", level = 30 } } },
 		} })
+		-- Prerequisites (engine-chain-only.rs): Early leads to Later, whose quest needs Lead-in; Side leads nowhere.
+		Polestar.RegisterGuide({ id = "test/early", pack = "test", title = "Early", minLevel = 1, maxLevel = 10, next = "test/later", steps = {
+			{ goals = { { t = "accept", quest = 301, title = "Lead-in" } } },
+			{ goals = { { t = "accept", quest = 303, title = "Side" } } },
+		} })
+		Polestar.RegisterGuide({ id = "test/later", pack = "test", title = "Later", minLevel = 1, maxLevel = 10, steps = {
+			{ goals = { { t = "accept", quest = 401, title = "Onward", pre = { 301 } } } },
+		} })
 		Polestar.RegisterGuide({ id = "test/die", pack = "test", title = "Die", minLevel = 1, maxLevel = 10, steps = {
 			{ title = "Deathskip to Sen'jin Village", goals = { { t = "die", location = "Sen'jin Village", map = 1411, x = 57.2, y = 73.3, f = "e" } } },
 			{ title = "Razor Hill", goals = { { t = "accept", quest = 840, title = "Conscript of the Horde", npc = 3336, npcName = "Takrin Pathseeker", map = 1411, x = 50.8, y = 43.6 } } },
@@ -93,6 +101,17 @@ return {
 			w.setLevel(20)
 			open("test/grey")
 		end, probe = function() return E.GetLiveStep() end, cleanup = function() w.setLevel(level) end },
+		-- Early opened beside Later: Side left out, or the guide's.
+		["behavior.chainOnly"] = { prepare = function()
+			open("test/later")
+			E.OpenTab("test/early", true)
+			stub.fire("QUEST_LOG_UPDATE"); flush()
+		end, probe = function() return E.GetStepView(2).goals[1].status end, cleanup = function()
+			for i = #E.GetTabs(), 1, -1 do
+				if E.GetTabs()[i].guideId == "test/early" then E.CloseTab(i, true) end
+			end
+			flush()
+		end },
 		-- A deathskip to Sen'jin Village: the guide's step, or passed.
 		["behavior.deathskips"] = { prepare = function() open("test/die") end, probe = function()
 			return { at = E.GetLiveStep(), status = E.GetStepView(1).goals[1].status }

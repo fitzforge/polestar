@@ -4,6 +4,7 @@
 	"behavior.autoAccept",
 	"behavior.autoSelectGuide",
 	"behavior.autoTurnin",
+	"behavior.chainOnly",
 	"behavior.closeSkipped",
 	"behavior.deathskips",
 	"behavior.dungeons",
