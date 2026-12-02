@@ -61,7 +61,7 @@ return {
 	-- plural, as words: Adult Plainstriders = {npc:2956} Adult Plainstrider
 	["Adult Plainstriders (level 6-7) walk the plains south-west and north-west of {area:222}. The rod's channel only works on a living beast, standing still while it hits you; moving, fighting back or anyone else's help breaks it and costs one of the rod's few charges, and with none left the quest has to be taken again. A plainstrider flees at 25% health, so damaging it first loses it. Each rod goes back to Yaw."] = "Erwachsene Ebenenschreiter (Stufe 6-7) laufen über die Ebenen südwestlich und nordwestlich von {area:222}. Das Kanalisieren des Stabs wirkt nur auf ein lebendes Tier, du musst stillstehen, während es dich schlägt; Bewegen, Zurückschlagen oder fremde Hilfe unterbrechen es und kosten eine der wenigen Ladungen des Stabs; wenn keine übrig sind, musst du die Quest erneut annehmen. Ein Ebenenschreiter flieht bei 25 % Gesundheit, also beschädige ihn vorher nicht. Behalte jeden Stab: Er geht zurück an Yaw.",
 	-- {item:15914} Taming Rod
-	["Use the {item:15914} on a living plainstrider"] = "Benutze {item:15914} an einem lebenden Plainstrider",
+	["Use the {item:15914} on a living plainstrider"] = "Benutze {item:15914} an einem lebenden Ebenenschreiter",
 
 	-- Step 8: Prairie Stalker
 	-- {spell:2641} Dismiss Pet · {area:222} Bloodhoof Village
@@ -98,9 +98,9 @@ return {
 	-- Step 13: Windsong Crawler
 	-- {area:16638} Valanaar
 	-- plural, as words: Windsong Crawlers = {npc:254588} Windsong Crawler
-	["Windsong Crawlers live only by water: the nearest scuttle along the shore south-west of {area:16638}, among the crabs. The rod's channel only works on a living crawler, standing still while it hits you; moving, fighting back or anyone else's help breaks it and costs a charge. Killing one does not count."] = "Windweisenkriecher leben nur am Wasser: Die nächsten huschen am Ufer südwestlich von {area:16638} entlang, zwischen den Krabben. Das Kanalisieren des Stabs wirkt nur auf einen lebenden Kriecher, du musst stillstehen, während er dich schlägt; Bewegen, Zurückschlagen oder fremde Hilfe unterbrechen es und kostet eine Ladung. Ihn zu töten zählt nicht.",
+	["Windsong Crawlers live only by water: the nearest scuttle along the shore south-west of {area:16638}, among the crabs. The rod's channel only works on a living crawler, standing still while it hits you; moving, fighting back or anyone else's help breaks it and costs a charge. Killing one does not count."] = "Windweisenkriecher leben nur am Wasser: Die nächsten huschen am Ufer südwestlich von {area:16638} entlang, zwischen den Krabben. Das Kanalisieren des Stabs wirkt nur auf einen lebenden Kriecher, du musst stillstehen, während er dich schlägt; Bewegen, Zurückschlagen oder fremde Hilfe unterbrechen es und kosten eine Ladung. Ihn zu töten zählt nicht.",
 	-- {item:267272} Taming Rod
-	["Use the {item:267272} on a living crawler"] = "Benutze {item:267272} an einem lebenden Crawler",
+	["Use the {item:267272} on a living crawler"] = "Benutze {item:267272} an einem lebenden Kriecher",
 	-- {npc:254588} Windsong Crawler
 	["Tame {npc:254588}"] = "Zähme {npc:254588}",
 
