@@ -2762,6 +2762,34 @@ mod tests {
 		assert!(obj("88004").get("useItem").is_nullish(), "the kind names no item");
 	}
 
+	// #4833 (DANZR): Mana Mania's Lookup page said "Kill Nascent Pylon Protector", so a player patrolled the zone for
+	// it, but the Protector only comes out of an Unstable Mana Rift once the Depleted Crystal Heart is thrown in. The
+	// shipped public mechanics make the kill a summon by that item (high, and a public-only high kind drives in the
+	// build: `apply_public_mechanics`), which Lookup words as the item's use first, then the kill, and give the quest
+	// its how-it's-done line.
+	#[test]
+	fn mana_mania_s_protector_is_called_up_by_the_crystal_heart_from_the_shipped_public_mechanics_4833() {
+		let public = include_str!("../../../../../data/mechanics-public.json");
+		let quests = r#"{ "99258": { "id": 99258, "title": "Mana Mania", "objectives": [{ "type": "kill", "id": 276401, "count": 1, "text": "Nascent Pylon Protector" }] } }"#;
+		let shipped = parse_json(public).unwrap();
+		let entry = shipped.get("quests").get("99258");
+		let kinds = entry.get("kinds").items();
+		assert_eq!(kinds.len(), 1);
+		assert_eq!((kinds[0].get("kind").as_str(), kinds[0].get("confidence").as_str()), (Some("summon-by-item"), Some("high")));
+		let mechanics = format!(
+			r#"{{ "quests": {{ "99258": {{ "kinds": [{{ "kind": "summon-by-item", "confidence": "high", "drives": true }}], "params": {} }} }} }}"#,
+			forge_guide::js::stringify(&entry.get("params"), None)
+		);
+		let mut i = inputs(quests, &mechanics);
+		i.mechanics_public = shipped;
+		let codex = merge_codex(&i);
+		let q = codex.quests.get("99258");
+		let o = q.get("objectives").at(0);
+		assert_eq!(o.get("summonItem").num(), 286648.0, "the heart calls the Protector up");
+		assert!(o.get("useItem").is_nullish(), "the kill is not a use of the item on the Protector");
+		assert!(q.get("how").as_str().is_some_and(|h| h.contains("Unstable Mana Rift")), "the how-it's-done line names the rift");
+	}
+
 	// #4346 (Aireil), #4896: The Key to Scholomance's and Scholomance's pick-up guides said "Kill Andorhal Tower
 	// One" for All Along the Watchtowers, though each tower is marked with the Beacon Torch; Are We There, Yeti?'s
 	// three are scared with Umi's Mechanical Yeti. The shipped public mechanics make each of those kills a use of
