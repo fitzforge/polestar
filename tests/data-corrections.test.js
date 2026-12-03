@@ -517,6 +517,13 @@ test('Daily Delivery is closed by Young Crocolisk Skins, its breadcrumb target (
 	assert.deepEqual(closedByOf(469, quests), [484]);
 });
 
+// TadusPro's report (#5208): with Cutting Teeth done and The New Horde never taken, The New Horde could not be picked
+// up. The server names Cutting Teeth as the next quest of both The New Horde and Your Place in the World.
+test('The New Horde is closed by Cutting Teeth, its breadcrumb target (#5208)', () => {
+	const quests = { 787: { id: 787, ...corrections.quests[787].set }, 788: { id: 788 } };
+	assert.deepEqual(closedByOf(787, quests), [788]);
+});
+
 // J's report (#1643): Connor Rivers stops offering James Hyal once They Call Him Smiling Jim is handed in (the world
 // DB's quest conditions), so the correction closes it on 1282 as well as on the quest it leads to.
 test('James Hyal is closed by They Call Him Smiling Jim as well as by its second part (#1643)', () => {
