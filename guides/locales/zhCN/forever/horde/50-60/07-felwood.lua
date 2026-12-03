@@ -185,7 +185,7 @@ return {
 	-- {zone:1454} Orgrimmar · {area:431} Splintertree Post
 	["In {zone:1454}: fly from {area:431}"] = "从{area:431}飞往{zone:1454}",
 	-- {zone:1456} Thunder Bluff
-	["In {zone:1456}"] = "",
+	["In {zone:1456}"] = "在{zone:1456}",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A {item:13140} dropped: the Jaedenar Enforcers, Darkweavers, Warlocks and Legionnaires of Shadow Hold carry one now and then. Use it to start the quest, then free {npc:11018} from her cage in the cave's south end on your way out."] = "掉落了一把{item:13140}：暗影堡的加德纳尔执行者、织暗者、术士和军团士兵偶尔会携带。使用它接取任务，离开时顺便把{npc:11018}从洞穴南端的笼子里救出来。",

@@ -683,7 +683,7 @@ return {
 
 	-- Step 150: Go to Uldaman
 	-- {area:1517} Uldaman
-	["Go to {area:1517}"] = "",
+	["Go to {area:1517}"] = "前往{area:1517}",
 	-- {npc:11073} Annora
 	["Needs level 35. Only {npc:11073} trains Artisan."] = "",
 

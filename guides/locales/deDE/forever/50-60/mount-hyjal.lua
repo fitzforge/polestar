@@ -585,8 +585,8 @@ return {
 	["North-east back to {npc:267097}, in the corner of {area:16866} where {npc:263394} stands: the Defiling Hounds around him drop any spikes you still need.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps, and {npc:267439}, an elite (level 61), walks this corner: give them room."] = "Zurück nach Nordosten zu {npc:267097}, in die Ecke von {area:16866}, in der {npc:263394} steht: Die Besudelnden Bluthunde um ihn herum lassen alle Dornen fallen, die du noch brauchst.\nVorsicht: Legion Hulks (60, seltene Eliten) stampfen durch die Lager von {area:16866}, und {npc:267439}, ein Elite (Stufe 61), läuft durch diese Ecke: Lass sie in Ruhe.",
 
 	-- Step 133: Mazzogore
-	-- {npc:263426} Mazzogore the Weak · {area:16866} Dae'gun · {npc:263394} Bethra'zel the Feeble
-	["South-west to {npc:263426}, in the middle of {area:16866}: drain him with the eye first, as {npc:263394}, then kill him. Undrained, he is a level 60 elite.\nCareful: Doomguards (elites, 58-59) stand around him: pull him out to you."] = "Nach Südwesten zu {npc:263426}, in der Mitte von {area:16866}: Entleere ihn zuerst mit dem Auge, wie {npc:263394}, dann töte ihn. Unentleert ist er ein Elite der Stufe 60.\nVorsicht: Schreckenswächter (Elite, 58-59) stehen um ihn herum: Zieh ihn zu dir heraus.",
+	-- {npc:252457} Mazzogore · {area:16866} Dae'gun · {npc:263394} Bethra'zel the Feeble
+	["South-west to {npc:252457}, in the middle of {area:16866}: drain him with the eye first, as {npc:263394}, then kill him. Undrained, he is a level 60 elite.\nCareful: Doomguards (elites, 58-59) stand around him: pull him out to you."] = "Nach Südwesten zu {npc:252457}, in der Mitte von {area:16866}: Entleere ihn zuerst mit dem Auge, wie {npc:263394}, dann töte ihn. Unentleert ist er ein Elite der Stufe 60.\nVorsicht: Schreckenswächter (Elite, 58-59) stehen um ihn herum: Zieh ihn zu dir heraus.",
 
 	-- Step 134: Elaena Moonwhisper
 	-- {quest:96025} As the Crow Flies · {npc:254915} Thisalee Crow
