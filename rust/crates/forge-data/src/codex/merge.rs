@@ -520,6 +520,47 @@ fn public_timed(public: &V, quest_id: f64) -> bool {
 	mechanics_entry(public, quest_id).get("kinds").items().iter().any(|k| k.get("kind").as_str() == Some("timed"))
 }
 
+/// The quest's items that leave the bags a while after the player gets them (data/forever items.json `duration`, the
+/// client's DurationInInventory in seconds): an item objective, or the item the quest hands over. One line each, for
+/// the quest's `how` after any public how-it's-done text (#4691: the Undamaged Venom Sac, 30 minutes from looting).
+fn item_timers(q: &V, items: &V) -> Vec<String> {
+	let mut ids: Vec<String> = q.get("objectives").items().iter().filter(|o| o.get("type").as_str() == Some("item")).map(|o| kstr(&o.get("id"))).collect();
+	if !q.get("sourceItem").is_nullish() {
+		ids.push(kstr(&q.get("sourceItem")));
+	}
+	let mut seen: FxHashSet<String> = FxHashSet::default();
+	let mut out = Vec::new();
+	for id in ids {
+		if !seen.insert(id.clone()) {
+			continue;
+		}
+		let it = items.get(&id);
+		let secs = it.get("duration").num();
+		let name = it.get("name");
+		let Some(name) = name.as_str() else { continue };
+		if !(secs >= 60.0) {
+			continue;
+		}
+		let span = if secs >= 3600.0 && secs % 3600.0 == 0.0 {
+			let h = (secs / 3600.0) as i64;
+			if h == 1 {
+				"1 hour".to_string()
+			} else {
+				format!("{h} hours")
+			}
+		} else {
+			let m = (secs / 60.0).round() as i64;
+			if m == 1 {
+				"1 minute".to_string()
+			} else {
+				format!("{m} minutes")
+			}
+		};
+		out.push(format!("{name} leaves your bags {span} after you get it."));
+	}
+	out
+}
+
 /// What a quest's event objectives are done with, and what that spends (#4270: Powering the Pylons' Pile of Pylon
 /// Parts, whose Repair and Recharge Pylon takes four Coalesced Mana Crystals gathered from the Unstable Mana Rifts):
 /// data/mechanics-public.json's `collect` step that names the NPC, the item and the count, followed in step order by
@@ -2369,9 +2410,12 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			if !pre.get("parent").is_undef() {
 				o.set("parent", pre.get("parent"));
 			}
-			// How it is done beyond its objectives, our public words (#2714), for Lookup's quest steps.
-			if let Some(how) = public_how(&inputs.mechanics_public, idf) {
-				o.set("how", how);
+			// How it is done beyond its objectives, our public words (#2714), for Lookup's quest steps, then how long
+			// a quest item lasts in the bags (#4691).
+			let mut how: Vec<String> = public_how(&inputs.mechanics_public, idf).into_iter().collect();
+			how.extend(item_timers(&q, &fv.items));
+			if !how.is_empty() {
+				o.set("how", how.join(" "));
 			}
 			if public_timed(&inputs.mechanics_public, idf) {
 				o.set("timed", true);
@@ -2946,6 +2990,27 @@ mod tests {
 		let codex = merge_codex(&i);
 		assert!(codex.quests.get("4866").get("timed").truthy());
 		assert!(codex.quests.get("88010").get("timed").is_nullish(), "the private layers' kinds never ship");
+	}
+
+	// #4691 (LaboredGuineaPig): the Undamaged Venom Sac (9322) leaves the bags 30 minutes after it is looted (the
+	// client's ItemSparse DurationInInventory, 1800 seconds, our items' `duration`), and Lookup's Zul'Farrak pick-up step
+	// for Undamaged Venom Sac (2934) said only to turn it in. Every quest whose item objective or handed-over item has a
+	// duration says how long it lasts, after any public how-it's-done text; an item with none says nothing.
+	#[test]
+	fn a_quest_item_that_leaves_the_bags_says_how_long_it_lasts_4691() {
+		let quests = r#"{ "2934": { "id": 2934, "title": "Undamaged Venom Sac", "objectives": [{ "type": "item", "id": 9322, "count": 1 }] },
+			"5": { "id": 5, "title": "A Vial", "sourceItem": 50, "objectives": [{ "type": "item", "id": 51, "count": 2 }] },
+			"6": { "id": 6, "title": "No Clock", "objectives": [{ "type": "item", "id": 60, "count": 1 }] } }"#;
+		let mut i = inputs(quests, r#"{ "quests": {} }"#);
+		i.forever.items = parse_json(
+			r#"{ "9322": { "id": 9322, "name": "Undamaged Venom Sac", "duration": 1800 }, "50": { "id": 50, "name": "Glass Vial", "duration": 7200 },
+			"51": { "id": 51, "name": "Ink", "duration": 60 }, "60": { "id": 60, "name": "Rock" } }"#,
+		)
+		.unwrap();
+		let codex = merge_codex(&i);
+		assert_eq!(codex.quests.get("2934").get("how").as_str(), Some("Undamaged Venom Sac leaves your bags 30 minutes after you get it."));
+		assert_eq!(codex.quests.get("5").get("how").as_str(), Some("Ink leaves your bags 1 minute after you get it. Glass Vial leaves your bags 2 hours after you get it."));
+		assert!(codex.quests.get("6").get("how").is_nullish(), "an item with no duration says nothing");
 	}
 
 	// #2831 (Dorebellious): Doctor's Orderly is done by using the Makeshift Bandages on the Wounded Soldiers, which
