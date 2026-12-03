@@ -20463,6 +20463,26 @@ test("forever/horde/50-60/05-eastern-plaguelands.guide: utricularian's report: t
 	assert.ok(yd <= 15, `within 15 yd of Duke Nicholas Zverenhoff inside the chapel (${yd.toFixed(0)} yd)`);
 });
 
+// #4178 (mgbagwojuanya, 0.4.2.2): Grant's Shield (79362) and Silvia's Sword (79363), Forever's Duskwood quests from the
+// Lost Knights' and Lost Defenders' drops, were in no guide. Both are open to every Alliance race and class (forever-db
+// corrections) and only Sirra Von'Indi (268) in Darkshire takes them; the merged data also named Bath'rah the
+// Windwatcher (6176), the Shaman chain's npc in Alterac, as their giver and ender. The route takes both (route-fixes
+// include): taken on the Duskwood loops and handed to Sirra after. The guides change when Forge next builds.
+test("Duskwood (#4178): Grant's Shield and Silvia's Sword are taken in Duskwood and handed to Sirra Von'Indi", { skip }, () => {
+	const rf = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'route-fixes.json'), 'utf8'));
+	for (const q of [79362, 79363]) {
+		assert.ok(rf.overrides.include.some((s) => s.q === q && s.issue === '#4178'), `an include record for ${q}`);
+		assert.ok(!rf.overrides.skip.some((s) => s.q === q), `no skip record for ${q}`);
+	}
+	const duskwood = ['04-redridge-mountains', '05-duskwood', '07-thousand-needles'].flatMap((g) => goals(`forever/alliance/${g}.guide`));
+	for (const q of [79362, 79363]) {
+		const acc = at(duskwood, `accept ${q}`, is('accept', q));
+		const tin = at(duskwood, `turnin ${q}`, is('turnin', q));
+		assert.ok(acc < tin, `${q} is taken before it is handed in`);
+		assert.equal(duskwood[tin].goal.npc, 268, `${q} is handed to Sirra Von'Indi`);
+	}
+});
+
 // #4825 (Petsq, 0.4.3.1): Feathers in Flight's goal read "Collect Hyjal Owl Feather from Hyjal Owl Nest", and the
 // player found the nests hard to spot and the feathers coming from the owls. Both give it: players' loot recordings
 // (data/codex/recorded.json) have the nest (object 577746) at 100% and the Hyjal Owl (npc 249053) at about 41%, 15
