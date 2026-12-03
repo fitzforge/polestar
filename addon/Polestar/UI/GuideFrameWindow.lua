@@ -271,7 +271,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		if GF.live then GF.ApplyVisibility() end
 	end
 
-	if GF.live then
+	if GF.live and ns.API then
 		local api = { version = 1 }
 		ns.API.GuideDock = api
 
