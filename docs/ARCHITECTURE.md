@@ -9445,7 +9445,8 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
 - **The window.** The guide menu's "Turn on Free mode" row starts it; while it
   is on the menu holds "Free mode settings" (the page's Your quests), the
   order in use ("Order: balanced", "Order: nearest first" or "Order: most XP
-  a minute first"; a click moves on to the next, `Free.NextPick`), "Bring back
+  a minute first"; a click moves on to the next, `Free.NextPick`, the menu
+  kept open by the row's `keepOpen`), "Bring back
   left-out quests (N)" and "Turn off Free mode" (its tooltip the guide it
   goes back to); with no guide
   open, the empty card's "Or follow your own quests: Free mode".

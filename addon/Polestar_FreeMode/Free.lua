@@ -1281,9 +1281,9 @@ end
 ---------------------------------------------------------------------------
 
 -- The guide window menu's rows. Off: Turn on Free mode. On: its settings
--- (the Your quests page), the order in use, one click on to the next, the
--- quests left out, and Turn off Free mode (the guide it goes back to in its
--- tooltip).
+-- (the Your quests page), the order in use (a click moves on to the next,
+-- the menu kept open and the row relabelled), the quests left out, and Turn
+-- off Free mode (the guide it goes back to in its tooltip).
 function Free.MenuItems()
 	if not Free.IsOn() then
 		return { { text = L["Turn on Free mode"], icon = "icon-freemode", tip = L["Your own quests, planned for you: pick up what you like, Polestar orders them and the arrow leads."],
@@ -1291,11 +1291,18 @@ function Free.MenuItems()
 	end
 	local ORDER_ROW = { balanced = L["Order: balanced"], near = L["Order: nearest first"],
 		xp = Free.Maxed() and L["Order: best rewards first"] or L["Order: most XP a minute first"] }
-	local rule = Free.Pick()
+	local order = { icon = "reload", keepOpen = true }
+	local function show(rule) order.rule, order.text, order.tip = rule, ORDER_ROW[rule], Free.PickRule(rule) end
+	show(Free.Pick())
+	order.onClick = function()
+		local rule = Free.NextPick(order.rule)
+		Free.SetPick(rule)
+		show(rule)
+	end
 	local items = {
 		{ text = L["Free mode settings"], icon = "icon-freemode", tip = L["Your quests in Free mode's order, which quest first and the quests left out."],
 			onClick = function() if ns.UI.ShowFreeMode then ns.UI.ShowFreeMode("quests") end end },
-		{ text = ORDER_ROW[rule], icon = "reload", tip = Free.PickRule(rule), onClick = function() Free.SetPick(Free.NextPick(rule)) end },
+		order,
 	}
 	local out = Free.LeftOut()
 	if #out > 0 then
