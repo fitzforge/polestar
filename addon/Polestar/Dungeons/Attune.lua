@@ -285,6 +285,8 @@ local function itemStep(s, inside)
 			or format(L["%s: inside %s."], (where and where.name) or s.item.name or "?", instName)
 		step.goals[#step.goals + 1] = { t = "note", text = text }
 	end
+	-- Where in its instance the item lies (the attunement's viaWhere: the Black Tome's table behind Arugal, #4424).
+	if s.where then step.note = L[s.where] end
 	return step
 end
 

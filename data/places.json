@@ -3361,6 +3361,18 @@
 				{ "kind": "questie", "ref": "quests.json 6185 objective 4 (event 2726, The Blightcaller Uncovered) at 22.49,63.58 on map 1423, live frame; npcs.json Nathanos Blightcaller 11878 at 22.23,63.51, live frame" }
 			],
 			"issue": 4863
+		},
+		{
+			"id": "5004-venture-co-singing-blue-crystals",
+			"quest": 600,
+			"objective": 1,
+			"at": { "map": 1434, "x": 41.7, "y": 43.9, "frame": "era" },
+			"note": "The arrow the data derives lands on Foreman Cozzle's camp on the Lake Nazferiti shore (42.6, 18.4): the Geologists there drop Tumbled Crystals for quest 213, and no Singing Blue Crystals farm there. The crystals drop from the Venture Co. Strip Miners, Surveyors, Foremen and Tinkerers at the camp by the Crystalvein Mine.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "PR #5004 (YamanNekon, in game, 2026-12-02): quest 600's goal showed 42.6, 18.4 in Stranglethorn Vale and led to the Lake Nazferiti shore" },
+				{ "kind": "pfquest", "ref": "item 3917 drops: Venture Co. Strip Miner 674, Foreman 675, Surveyor 676 and Tinkerer 677 (about 40-44 % each); their spawns on map 1434 centre near 41.7, 43.9 by the Crystalvein Mine (era frame). Foreman Cozzle 4723 at 42.6, 18.4 is listed with no drop rate" }
+			],
+			"pr": 5004
 		}
 	]
 }

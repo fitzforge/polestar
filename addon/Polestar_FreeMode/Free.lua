@@ -248,7 +248,21 @@ local function questRow(q, from, p, details)
 		if line.finished or (line.numFulfilled or 0) > 0 then row.started = true end
 	end
 	local goals = {}
-	local built = rec and Lookup.QuestStep(rec, from, { direct = true })
+	-- A target, drop or hand-in the Codex puts inside an instance is at its
+	-- entrance, as in Lookup's quest guides (#4895: The Power to Destroy...'s
+	-- books, from inside Ragefire Chasm, went to the objective's own recorded
+	-- spot on Orgrimmar's map, the bank), while the player is outside that
+	-- instance: one already inside isn't sent back out to its door.
+	local D, Cx, C = ns.Dungeons, ns.Codex, ns.Compat
+	local here = D and D.ForMap and C.GetInstanceMapID and D.ForMap(C.GetInstanceMapID())
+	local inside = D and D.InsideEntrance and function(kind, id)
+		if here then
+			local r = Cx and (kind == "npc" and Cx.Npc and Cx.Npc(id) or kind == "object" and Cx.Object and Cx.Object(id)) or nil
+			if r and r.instance == here then return nil end
+		end
+		return D.InsideEntrance(kind, id)
+	end
+	local built = rec and Lookup.QuestStep(rec, from, { direct = true, inside = inside, entrances = inside and true or nil })
 	for _, g in ipairs(built and built.goals or {}) do
 		if g.t ~= "accept" and g.t ~= "note" then
 			g.title = title

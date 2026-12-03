@@ -1952,6 +1952,9 @@ Polestar.Nav.RegisterTravelData({ build = "test", taxi = {
 	{ 6, 0, 300, -1200, 1429, 90, 10, 1, "Stormwind, Elwynn Forest" },
 } }, true)
 Polestar.Set("behavior.whileHereRadius", 60)
+-- Flight masters at most 20 s out of the way (60 by default): Goldshire's, 26 s off where the player logs in, shows
+-- only where a test puts the player.
+Polestar.Set("behavior.whileHereFlightSeconds", 20)
 -- The travel data's points are on the game's frame ("e"): this world's Elwynn is that frame too.
 Polestar.MapFrames.era[1429] = { c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 }
 stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.6)
@@ -1974,12 +1977,16 @@ fn run_fly(script: &str) -> Vec<Value> {
 }
 
 fn run_fly_as(saved: &str, script: &str) -> Vec<Value> {
+	run_fly_guide(FLY_GUIDE, saved, script)
+}
+
+fn run_fly_guide(guide: &str, saved: &str, script: &str) -> Vec<Value> {
 	emitted(&RunAddon {
 		stubs: vec!["stub_world.lua"],
 		before: WORLD.into(),
 		addons: vec![Addon::files("Polestar", &["Core/Core.xml", "Theme/Theme.xml", "Nav/Nav.xml"])],
 		saved: vec![("Polestar".into(), saved.into())],
-		script: [TEST_PACK, TEST_SOURCE, FLY_GUIDE, HELPERS, "stub.login()", r#"stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.6)"#, FLY_NODES, script].join("\n"),
+		script: [TEST_PACK, TEST_SOURCE, guide, HELPERS, "stub.login()", r#"stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.6)"#, FLY_NODES, script].join("\n"),
 		..Default::default()
 	})
 }
@@ -2013,6 +2020,76 @@ fn a_flight_master_passed_whose_flight_path_is_not_learned_is_a_line_and_learnin
 	assert_eq!(out[1], json!({ "rows": "none", "done": true, "live": 1, "wp": "1:1" }), "learned: the line goes, step 2 is done, the arrow back on the guide");
 	assert_eq!(out[2], json!([[1, -2, 4, "getfp", "Learn the flight path at Neutral Post", "Flight path"]]));
 	assert_eq!(out[3], json!("none"), "the setting off");
+}
+
+// #4965: a flight master is weighed as a hand-in is, by the seconds of extra walking to it and back on the way, with
+// its own setting ("Flight paths: how far out of your way", 60 s by default, 0 to 180), not by the kill and collect
+// radius. The player at 50,50 (wx -500, wy 0) with the arrow on the wolves 800 yd south (50,90). Lakeshore Post's flight
+// master is 225 yd west (42.5,50): there, then on to the wolves, is 256 yd more than going straight, 46 s at 7 yd/s
+// with the straight lines 1.25 times longer. The spiders of the next step are 225 yd east (57.5,50), past the 180 yd
+// radius. Far Post is 420 yd west (36,50): 94 s out of the way, and further than 250 yd.
+const FLY_OUT: &str = r#"
+Polestar.RegisterGuide({ id = "test/fly", pack = "test", title = "Fly", minLevel = 1, maxLevel = 10, steps = {
+	{ title = "Wolves", goals = { { t = "kill", target = "Young Wolf", npc = 299, count = 8, quest = 33, oi = 1, map = 1429, x = 50, y = 90 } } },
+	{ title = "Spiders", goals = { { t = "kill", target = "Spider", npc = 42, count = 1, quest = 52, oi = 1, map = 1429, x = 57.5, y = 50 } } },
+} })
+"#;
+
+// `node` is the travel data's one flight master (FLY_OUT's Lakeshore Post or Far Post); the radius and the seconds
+// back at their defaults, then `setup`, all at 50,50 before the build (a line that shows stays until it goes past
+// its reach).
+fn run_fly_out(node: &str, setup: &str, script: &str) -> Vec<Value> {
+	run_fly_guide(
+		FLY_OUT,
+		SEEN,
+		&format!(
+			r#"Polestar.Nav.RegisterTravelData({{ build = "test", taxi = {{ {node} }} }}, true)
+Polestar.Set("behavior.whileHereRadius", nil)
+Polestar.Set("behavior.whileHereFlightSeconds", nil)
+w.moveTo(1429, 50, 50)
+{setup}
+stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.6)
+{script}"#
+		),
+	)
+}
+
+const LAKESHORE: &str = r#"{ 7, 0, -500, 225, 1429, 42.5, 50, 1, "Lakeshore Post, Elwynn Forest" }"#;
+const FAR_POST: &str = r#"{ 8, 0, -500, 420, 1429, 36, 50, 1, "Far Post, Elwynn Forest" }"#;
+
+#[test]
+fn t_4965_a_flight_master_a_minute_out_of_the_way_shows_where_a_kill_as_far_off_does_not() {
+	let row = json!([[1, -2, 7, "getfp", "Learn the flight path at Lakeshore Post", "Flight path"]]);
+	let out = run_fly_out(LAKESHORE, "", "at(50, 50)\nemit({ Polestar.Get(\"behavior.whileHereFlightSeconds\"), fly(), lines() })");
+	assert_eq!(out[0], json!([60, row, "-2:7:225"]), "the flight master 46 s out of the way; the spiders 225 yd off, past 180");
+	// The spiders are a candidate: a wider radius shows them.
+	let out = run_fly_out(LAKESHORE, r#"Polestar.Set("behavior.whileHereRadius", 240)"#, "at(50, 50)\nemit(lines())");
+	assert_eq!(out[0], json!("2:1:225 -2:7:225"));
+	// Its own seconds decide: under the 46 s, none.
+	let out = run_fly_out(LAKESHORE, r#"Polestar.Set("behavior.whileHereFlightSeconds", 40)"#, "at(50, 50)\nemit(fly())");
+	assert_eq!(out[0], json!("none"), "40 s");
+	// 180 s reaches further than a hand-in's 250 yd: Far Post, 420 yd off and 94 s out of the way.
+	let out = run_fly_out(FAR_POST, "", "at(50, 50)\nemit(fly())");
+	assert_eq!(out[0], json!("none"), "Far Post at the default 60 s");
+	let out = run_fly_out(FAR_POST, r#"Polestar.Set("behavior.whileHereFlightSeconds", 180)"#, "at(50, 50)\nemit(fly())");
+	assert_eq!(out[0], json!([[1, -2, 8, "getfp", "Learn the flight path at Far Post", "Flight path"]]), "Far Post at 180 s");
+}
+
+// The town rule, as hand-ins have it: a flight master within 100 yd of a player resting in a town shows whatever it
+// costs; at 0 s only those do. 80 yd east of Lakeshore Post's flight master (45.17,50) out of town, 150 yd in town,
+// then 80 yd in town.
+#[test]
+fn t_4965_at_0_seconds_only_a_flight_master_in_the_town_you_rest_in_shows() {
+	let out = run_fly_out(
+		LAKESHORE,
+		r#"Polestar.Set("behavior.whileHereFlightSeconds", 0)"#,
+		r#"
+		at(45.1667, 50); emit(fly())
+		w.resting = true; at(47.5, 50); emit(fly())
+		at(45.1667, 50); emit(fly())
+	"#,
+	);
+	assert_eq!(out, vec![json!("none"), json!("none"), json!([[1, -2, 7, "getfp", "Learn the flight path at Lakeshore Post", "Flight path"]])]);
 }
 
 // A flight path already learned (the flight map, or the world map's nodes after a login: Nav's known set) never
@@ -2570,4 +2647,79 @@ Polestar.RegisterGuide({
 	let after = out[1].as_str().unwrap().to_string();
 	assert!(!after.contains("1:2:"), "the candles go once their quest is skipped: {after}");
 	assert!(after.contains("1:1:work"), "{after}");
+}
+
+// #4816 (gidi_ on 4.3.1, Discord): a Horde paladin at Mount Hyjal's Elderwild got "While you're here" lines for what
+// Zet'gan gives, but never Final Death (92592), which he offers too. The guide ends with a step that abandons Final
+// Death for a character still under 58 after the second pass (`when !complete 92592`): a way out for the one who
+// could not finish it. Pick-ups ahead (Own.aheadOk) read it as a plan to drop the quest ("abandoned later") and left
+// Final Death out for good, in the lines and in auto-accept at his window. Now only an abandon that does not wait for
+// the quest to be unfinished counts.
+// The guide as shipped (compiled with data/forever; skipped without it). With Blight No More, Feathers in Flight and
+// Herbs for the Bruised and Weary in the log, as in the report, their pick-up lines are gone and Final Death's shows
+// (two pick-ups at most share the lines, HERE_TAKES); with them still to take, it is the quest Zet'gan's window gives
+// that auto-accept takes. At 57 and a half the guide leaves it a group choice, so nothing is taken early.
+#[test]
+fn hyjal_final_death_is_taken_ahead_at_zet_gan_though_a_later_step_abandons_it_if_unfinished() {
+	use forge_addontest::dsl::{compile_with, our_manifest, write_test_pack};
+	use forge_addontest::run::root;
+	let data_dir = root().join("data/forever");
+	if !data_dir.join("quests.json").exists() {
+		eprintln!("skipped: no reference data at data/forever");
+		return;
+	}
+	let data = forge_guide::data::load_data(&data_dir).expect("data/forever");
+	let file = "guides/forever/50-60/mount-hyjal.guide";
+	let text = std::fs::read_to_string(root().join(file)).unwrap();
+	let compiled = compile_with(&[(file, &text)], &data, None);
+	let pack = write_test_pack(&compiled.guides, &data, &our_manifest());
+	let loads: Vec<String> = pack.scripts.iter().map(|f| format!("assert(loadfile({}))(\"Polestar_Guides\", ns)", serde_json::to_string(f).unwrap())).collect();
+	let f = data.map_frames.get("forever").get("2482");
+	// The paladin at `level` and half of the next, at Zet'gan (13.9, 54.8), with the Elderwild quests `taken` or not.
+	let run = |level: u32, taken: bool| {
+		let log = if taken { "w.onQuest(95026, { { required = 2, fulfilled = 0 } }); w.onQuest(92609, { 1 }); w.onQuest(96616, { 1 })" } else { "" };
+		let before = format!(
+			r#"local w = stub.world
+w.addMap(2482, {{ name = "Mount Hyjal", c = {}, left = {}, right = {}, top = {}, bottom = {} }})
+w.race, w.raceName, w.class, w.className, w.faction, w.level = "Scourge", "Undead", "PALADIN", "PALADIN", "Horde", {level}
+w.setXP(50, 100)
+w.zone, w.subzone = "Mount Hyjal", "Elderwild"
+w.moveTo(2482, 13.9, 54.8)
+{log}
+"#,
+			f.get("c").to_js_string(),
+			f.get("left").to_js_string(),
+			f.get("right").to_js_string(),
+			f.get("top").to_js_string(),
+			f.get("bottom").to_js_string()
+		);
+		let script = format!(
+			r#"do local ns = {{}}
+{}
+end
+stub.login()
+stub.fire("QUEST_LOG_UPDATE")
+{HELPERS}
+E.SetGuide("forever/50-60/mount-hyjal"); flush()
+stub.advance(0.6); stub.advance(0.6)
+local lines = {{}}
+for _, v in ipairs(E.GetWhileHereList()) do lines[#lines + 1] = v.hereText end
+w.gossip(244511, {{ available = {{ {{ questID = 92592 }} }} }}); flush()
+local calls = {{}}
+for _, x in ipairs(w.calls) do calls[#calls + 1] = tostring(x[1]) .. " " .. tostring(x[2]) end
+emit({{ lines = lines, calls = table.concat(calls, ", "), refusal = E.AcceptRefusal(92592) }})
+"#,
+			loads.join("\n")
+		);
+		emitted(&RunAddon { stubs: vec!["stub_world.lua"], before, addons: vec![Addon::name("Polestar")], script, ..Default::default() }).remove(0)
+	};
+	let has_take = |out: &Value| out["lines"].as_array().is_some_and(|a| a.iter().any(|l| l.as_str().is_some_and(|l| l.contains("Take “Final Death” from Zet'gan"))));
+	let line_58 = run(58, true);
+	assert!(has_take(&line_58), "58, the others taken: Final Death is a pick-up line at Zet'gan: {line_58}");
+	let fresh_58 = run(58, false);
+	assert!(fresh_58["calls"].as_str().unwrap().contains("AcceptQuest 92592"), "58: Zet'gan's window gives Final Death and auto-accept takes it: {fresh_58}");
+	let at_57 = run(57, true);
+	assert!(!has_take(&at_57), "57: the guide leaves it a group choice: {at_57}");
+	let fresh_57 = run(57, false);
+	assert!(!fresh_57["calls"].as_str().unwrap().contains("AcceptQuest 92592"), "57: not taken early: {fresh_57}");
 }

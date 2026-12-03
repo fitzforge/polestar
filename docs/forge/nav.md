@@ -569,6 +569,59 @@ Four `forge-nav` examples look at the grid itself (`cargo build --profile quick 
 - `snapcheck <grid> walks.jsonl follow.jsonl`: how often a place without a height is put on another
   floor than the recorded walk was on.
 
+## Walked ground (forge record walked)
+
+Where players walk, per column of our grid, from the recordings archive. Recordings carry no height (Forever's
+UnitPosition gives none), so this is ground, not floors: it says that people walk a column, go in or out of a
+building there, or step from it to a neighbour, never on which floor. It feeds the checks below and the joins
+(`pack/joins.json`) players' walks call for.
+
+```sh
+forge record walked --out ~/work/<you>/walked                 # every client build
+forge record walked --out ~/work/<you>/walked-71139 --builds 71139-
+```
+
+- **Private.** Counts per 2.08 yd column come from players' positions: the folder must be outside the checkout
+  (the command refuses one inside), and nothing in it is committed, packed or released. What reads it publishes
+  aggregates only: shares of a line's yards, numbers of places.
+- **Who counts** is `forge record learn`'s ([learn.md](learn.md), "Who counts"): established players only, one
+  per person the recordings audit merges, `exclude` and `suspect` contributors never. A column's number is how many
+  such people walked it; 3 or more is the quorum, fewer a lead.
+- **What a walk is:** consecutive `pos` breadcrumbs of a session on one continent, none of them swimming, flying or
+  dead, at most 45 yd and 20 yd/s apart (a boat, a lift or a loading screen is not walked), drawn straight onto
+  the columns at 1 yd steps. Layers: `ground` (every such line), `tight` (lines of 12 yd at most: a cut corner of a
+  25 yd breadcrumb pair can't mark a column, so agreement with the grid reads this one), `door` (the middle of a
+  tight line whose ends differ in the indoors flag: the minimap going indoors), `subzone` (the middle of a tight
+  line during which the subzone changed: an inn, a keep or a hall with its own area; Classic keeps buildings on
+  their zone's map, so these two are the client's own switches at a door) and the steps (per column and direction, who stepped to the
+  neighbour on a line of 30 yd at most: a slope walked only down is one way).
+- Files: `<out>/index.json` (sessions read and counted, voters, client builds; no contributor, cohort or character)
+  and `<out>/<c>/<col>_<row>.walk.gz` per tile (format in forge-data's walked.rs; read by tools/lib/nav/walked.js).
+- **Checks:** `nav eval --walked <dir>` (or `$POLESTAR_WALKED`) gives each route the share of its drawn line within
+  10 yd of ground 3+ people walked and the yards of its 60+ yd stretches nobody walked: a long stretch nobody walks
+  is a way players don't take (a face, a detour round a slope they go down). With `--walls` too, a wall or a
+  building entry within 3 yd of a door 3+ players use (the door or subzone layer), or a wall step 3+ of them take on
+  short breadcrumbs (the steps' tight voters), is walked through: our grid closes some doorways and partitions (a
+  frame lower than its agent, a door modelled shut), so it is counted apart (`wallsAtDoors`, `doorsRecorded`), not
+  as a wall or a door missed. Compare such a run with a baseline run the
+  same way. `floorwalk.js --legs --walked <dir>` does the same for the arrow's legs.
+- **Joins:** `node tools/polestar.js nav walked joins --walked <dir> --out <file>` checks the walked ground against
+  the walking maps through the router (nav eval's harness, `walkcheck`): every map cell 3+ players walk that the
+  maps have no floor in, and every step between neighbouring such cells they take that the maps make no move for,
+  grouped by place (24 yd). Where 5+ people (`--people`) took a step both ways on short breadcrumbs, between cells
+  with one floor each on the maps, rising no steeper than the walk slope, it writes a `step` join for
+  `pack/joins.json`, for review: the join goes in only once the place is checked (the recordings, the walk it
+  fixes). A stacked cell is listed, never joined: without heights the recordings can't say which floor players
+  walk there.
+- **Cuts:** `node tools/polestar.js nav walked cuts --walked <dir> --report <eval.json>[,...] --out <file>` finds the
+  faces the walking maps walk up that players don't (#4955), for `pack/joins.json`'s `cuts`. Every stretch of a
+  drawn line in the reports that climbs 40 degrees or more by 4 yd or more is a seed; its face is the grid's ground
+  joined to it within 30 yd and the climb's heights whose steepest terrain triangle is 45 degrees or more. The
+  walked ground gives the most players who stepped up the face and down it (the steps' tight voters, by the grid's
+  heights). A face fewer than 3 step up, where 3+ step down or walk within 30 yd, is a candidate: a line along the
+  face (its columns' principal axis) and the band of its heights. Review each against the report and the
+  recordings, and put the line where the drawn climb crosses it: a cut takes out only the moves across its line.
+
 ## Rebuilding the grid
 
 You need the grid once per client build. `forge build` builds it itself from the installed game
