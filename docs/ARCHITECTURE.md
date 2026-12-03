@@ -7226,7 +7226,10 @@ it whole. While-you're-here lines say it after their step (`UI.HereStep`).
 (camelot is Forever's game type in Blizzard's UI source: the files the Forever client loads carry `AllowLoadGameType camelot`, and its own overrides sit in `Camelot/` folders.)
 
 Nameplate icons (`qol.nameplateIcons`): a mob an open objective still needs
-gets a 16px objective icon (14–20) 3px from the health bar the player
+gets a 16px icon of its task (14–20; `plate-kill`'s sword in danger for a
+kill, before `plate-collect`'s bag in quest gold for a loot: `icon-kill` and
+`icon-collect` with a dark rim baked in, so they read on bright ground; always
+Polestar's own, whatever else is installed) 3px from the health bar the player
 sees: EllesmereUI Nameplates' unit frame, Plater/ElvUI/oUF, KuiNameplates or
 Threat Plates when present, else the shown child of the base plate holding
 the largest status bar, else Blizzard's health bar, else the plate itself;
@@ -7241,7 +7244,9 @@ shows the progress of the open objectives with a count above 1
 (`Q.ProgressText`, by quest, joined with " · "), re-read on every
 `QUESTDB_UPDATED`; hidden when none has one. Every access is guarded;
 `Quests.NameplateIcon(unit)` returns the icon and `Quests.NameplateCount(unit)`
-the progress shown (tests).
+the progress shown (tests). `qol.nameplateShow`: `both` (default), `icon`
+(no progress) or `count` (no icon; the progress takes the icon's place, and a
+plate with no progress to show carries nothing).
 
 Settings (`qol.*`, Questing → Quests; the markers under Map → Guide & quests →
 Quest markers): `questDB`, `availableQuests`,
@@ -7250,7 +7255,7 @@ Quest markers): `questDB`, `availableQuests`,
 `objectiveAreaAlpha`, `turnInMarkers`, `minimapObjectives`, `questMarkerSize`,
 `guideHighlight`, `guideDim`, `questTooltips`, `questDropChance`, `questTooltipsReplace`,
 `questTooltipsNpc`, `nameplateIcons`,
-`nameplateIconSide` (`left` | `right` | `above`), `questLevels`.
+`nameplateIconSide` (`left` | `right` | `above`), `nameplateShow` (`both` | `icon` | `count`), `questLevels`.
 The four marker layers (`availableQuests`, `mapObjectives`, `turnInMarkers`,
 `minimapObjectives`) default to off (Map → Guide & quests → Quest markers);
 `guideHighlight` only restyles markers those layers draw.

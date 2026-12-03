@@ -457,6 +457,13 @@ function glyph(shape) {
 	return new Canvas(SIZE, SIZE).fill(shape, [1, 1, 1, 1]);
 }
 
+// A glyph with a dark rim baked in, for art over the game world (the nameplate
+// icons): the rim stays dark under SetVertexColor, so the tinted glyph reads
+// on bright ground (snow, sand, sky) as well as dark.
+function outlined(shape) {
+	return new Canvas(SIZE, SIZE).fill(sdf.offset(shape, 1.7), [0.04, 0.03, 0.02, 0.9]).fill(shape, [1, 1, 1, 1]);
+}
+
 // The Discord mark, only ever beside the link to the Polestar Discord: the
 // symbol from Discord's brand kit (discord.com/branding) exactly as it is
 // published, scaled whole to 21 grid units wide and centred, filled white
@@ -879,6 +886,8 @@ function generate(addonRoot) {
 	}
 	written.push(knobShadow().write(path.join(dir, 'knob-shadow.tga')));
 	for (const [name, shape] of Object.entries(GLYPHS)) written.push(glyph(shape).write(path.join(dir, `${name}.tga`)));
+	written.push(outlined(GLYPHS['icon-kill']).write(path.join(dir, 'plate-kill.tga')));
+	written.push(outlined(GLYPHS['icon-collect']).write(path.join(dir, 'plate-collect.tga')));
 	written.push(glyph(discordMark()).write(path.join(dir, 'discord.tga')));
 	written.push(glow().write(path.join(dir, 'glow.tga')));
 	written.push(shadow().write(path.join(dir, 'shadow.tga')));
