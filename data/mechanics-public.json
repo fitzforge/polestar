@@ -992,25 +992,41 @@
 			"steps": [
 				{
 					"n": 1,
+					"action": "collect",
+					"item": { "id": 12359, "name": "Thorium Bar" },
+					"count": 2,
+					"fact": "Have 2 Thorium Bars in your bags before you set off: the Skeleton Key Mold uses them up at the lava lake.",
+					"confidence": "high"
+				},
+				{
+					"n": 2,
 					"action": "use",
 					"target": { "type": "item", "id": 14644 },
-					"fact": "Bring the Skeleton Key Mold and 2 Thorium Bars to the top of Fire Plume Ridge in Un'Goro Crater and use the mold by the lava lake: it forges the Unfinished Skeleton Key.",
+					"fact": "Take the Skeleton Key Mold to the top of Fire Plume Ridge in Un'Goro Crater and use it by the lava lake: it forges the Unfinished Skeleton Key.",
 					"confidence": "high"
 				}
 			],
-			"note": "Fire Plume Forged (5801, the Alliance's Scholomance key): the objective, the Unfinished Skeleton Key (14645), is made by using the Skeleton Key Mold (14644) at Fire Plume Ridge's lava lake, and the 2 Thorium Bars are in no objective. Source: the game's quest text ('Take the Skeleton Key Mold and 2 Thorium Bars to the top of Fire Plume Ridge in Un'Goro Crater. Use the Skeleton Key Mold by the lava lake'); the server data has the mold's use at the lava lake (objects 4004, 177306)."
+			"note": "Fire Plume Forged (5801, the Alliance's Scholomance key): the objective, the Unfinished Skeleton Key (14645), is made by using the Skeleton Key Mold (14644) at Fire Plume Ridge's lava lake, and the 2 Thorium Bars are in no objective. Source: the game's quest text ('Take the Skeleton Key Mold and 2 Thorium Bars to the top of Fire Plume Ridge in Un'Goro Crater. Use the Skeleton Key Mold by the lava lake'); the server data has the mold's use at the lava lake (objects 4004, 177306). Step 1 names the 2 Thorium Bars (12359): the mold's use is spell 18711 (the client's item effect table), which takes two Thorium Bars as its reagent (the client's spell reagent table), so Lookup's guides have them gathered before the trip to Un'Goro (#4351, Aireil's report: the bars were only in the step's tip)."
 		},
 		"5802": {
 			"steps": [
 				{
 					"n": 1,
+					"action": "collect",
+					"item": { "id": 12359, "name": "Thorium Bar" },
+					"count": 2,
+					"fact": "Have 2 Thorium Bars in your bags before you set off: the Skeleton Key Mold uses them up at the lava lake.",
+					"confidence": "high"
+				},
+				{
+					"n": 2,
 					"action": "use",
 					"target": { "type": "item", "id": 14644 },
-					"fact": "Bring the Skeleton Key Mold and 2 Thorium Bars to the top of Fire Plume Ridge in Un'Goro Crater and use the mold by the lava lake: it forges the Unfinished Skeleton Key.",
+					"fact": "Take the Skeleton Key Mold to the top of Fire Plume Ridge in Un'Goro Crater and use it by the lava lake: it forges the Unfinished Skeleton Key.",
 					"confidence": "high"
 				}
 			],
-			"note": "Fire Plume Forged (5802, the Horde's Scholomance key): as 5801. Source: the game's quest text ('Take the Skeleton Key Mold and 2 Thorium Bars to the top of Fire Plume Ridge in Un'Goro Crater. Use the Skeleton Key Mold by the lava lake'); the server data has the mold's use at the lava lake (objects 4004, 177306)."
+			"note": "Fire Plume Forged (5802, the Horde's Scholomance key): as 5801. Source: the game's quest text ('Take the Skeleton Key Mold and 2 Thorium Bars to the top of Fire Plume Ridge in Un'Goro Crater. Use the Skeleton Key Mold by the lava lake'); the server data has the mold's use at the lava lake (objects 4004, 177306). Step 1 names the 2 Thorium Bars (12359): the mold's use is spell 18711 (the client's item effect table), which takes two Thorium Bars as its reagent (the client's spell reagent table), so Lookup's guides have them gathered before the trip to Un'Goro (#4351, Aireil's report: the bars were only in the step's tip)."
 		},
 		"5097": {
 			"kinds": [
@@ -1275,6 +1291,19 @@
 				}
 			],
 			"note": "Mother's Milk (4866): the quest's own text sends the player, once Mother Smolderweb has poisoned them in Blackrock Spire, back to Ragged John (9563) to be milked; our mechanics notes say the poison must still be on at Ragged John and that it webs the player in place when it ends. So after the run the hand-in guide leads to him first: before, an Alliance player was sent to Kargath and Helendis Riverhorn first."
+		},
+		"7631": {
+			"steps": [
+				{
+					"n": 50,
+					"action": "collect",
+					"item": { "id": 6265, "name": "Soul Shard" },
+					"count": 1,
+					"fact": "Have a Soul Shard in your bags before the ritual: the Black Lodestone's summoning uses one up.",
+					"confidence": "high"
+				}
+			],
+			"note": "Dreadsteed of Xoroth (7631, Warlocks): the summoning with the Black Lodestone (18629) is its spell 23061 (the client's item effect table), which takes a Soul Shard (6265) as its reagent (the client's spell reagent table), and no objective names the shard. Step 50 names it so Lookup's guides have it in the bags first (#4351's sweep); its number leaves the server's own steps 1-5 as they are."
 		},
 		"5163": {
 			"kinds": [

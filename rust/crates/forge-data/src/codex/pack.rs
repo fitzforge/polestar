@@ -487,6 +487,11 @@ fn encode_quest(rec: &V) -> Result<String, String> {
 	if rec.get("how").truthy() {
 		parts.push(format!("h{}", esc(&rec.get("how"))));
 	}
+	// What its work needs in the bags that no objective names (merge.rs `public_needs`, #4351: Fire Plume Forged's 2
+	// Thorium Bars): b<item>,<count>, one each. An older reader skips it (no objective kind is b).
+	for n in rec.get("needs").items() {
+		parts.push(format!("b{},{}", num(&n.get("item"))?, num(&n.get("count"))?));
+	}
 	// Handed in at one talk, never in the log (#2686: Bloodpetal Sprouts): `d`. An older reader skips it (no objective
 	// kind is d).
 	if rec.get("direct").truthy() {
@@ -1095,6 +1100,16 @@ mod tests {
 		.unwrap();
 		let line = encode_quest(&rec).unwrap();
 		assert!(line.ends_with(";e,1,Western pylon repaired;p2652,440,356,l;a271882;j255667,4,264149"), "{line}");
+	}
+
+	#[test]
+	fn a_quest_carries_what_its_work_needs_in_the_bags_4351() {
+		let rec = forge_guide::js::parse_json(
+			r#"{ "id": 5801, "level": 57, "minLevel": 55, "faction": "A", "races": null, "classes": null, "zone": 1446, "start": { "npc": [5411], "object": [], "item": [] }, "end": { "npc": [11056], "object": [] }, "pre": [], "rewards": [], "choices": [], "preAny": [], "objectives": [{ "type": "item", "id": 14645, "count": 1, "text": "Unfinished Skeleton Key" }], "needs": [{ "item": 12359, "count": 2 }] }"#,
+		)
+		.unwrap();
+		let line = encode_quest(&rec).unwrap();
+		assert!(line.ends_with(";i14645,1,Unfinished Skeleton Key;b12359,2"), "{line}");
 	}
 
 	#[test]
