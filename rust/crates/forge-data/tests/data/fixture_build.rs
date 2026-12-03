@@ -222,7 +222,7 @@ fn pfquest_copies_of_a_questiedb_spawn_stay_off_a_city_s_zone_its_neighbours_and
 	let ctx = Ctx { area_to_ui_map: &|_| None, live_maps: &|_| false, spawn_options: DEFAULTS, to_world: &to_world, instance_of_area: &|_| None, quest_counts: None, sim: false, item_rules: true };
 	let json = |v: &V| serde_json::from_str::<Value>(&stringify(v, None)).unwrap();
 	let merge = |pf: &str, q: &str, nodes: bool| json(&merge_spawns(&parse_json(pf).unwrap(), &parse_json(q).unwrap(), &ctx, nodes));
-	let pass = |spawns: &Value| drop_map_copies(&parse_json(&spawns.to_string()).unwrap(), &frame_of).map(|(s, n)| (json(&s), n));
+	let pass = |spawns: &Value| drop_map_copies(&parse_json(&spawns.to_string()).unwrap(), &frame_of, None).map(|(s, n)| (json(&s), n));
 	let (zone, city) = (r#"{ "1412": { "f": "e", "pts": [[20, 25]] } }"#, r#"{ "1456": { "f": "e", "pts": [[30, 50]] } }"#);
 	let copies = r#"{ "1412": { "f": "e", "pts": [[20, 25]] }, "1443": { "f": "e", "pts": [[95, 25]] } }"#;
 	assert_eq!(merge(copies, city, false), json!({ "1456": { "f": "e", "pts": [[30, 50]] } }), "Zamah in Thunder Bluff alone");
@@ -253,6 +253,15 @@ fn pfquest_copies_of_a_questiedb_spawn_stay_off_a_city_s_zone_its_neighbours_and
 	let zones = json!({ "1412": { "f": "e", "pts": [[20, 25]] }, "1413": { "f": "e", "pts": [[38, 60]] }, "1443": { "f": "e", "pts": [[95, 25]] }, "1456": { "f": "e", "pts": [[30, 50]] } });
 	assert_eq!(pass(&zones), None);
 	assert_eq!(pass(&json!({ "1412": { "f": "e", "pts": [[20, 25], [20.1, 25]] } })), None);
+	// #2875: with the ground's zone at the spot (the navigation grid's area there), one spot on two zones' maps
+	// stays on that zone's map alone (the Ancient Egg on The Hinterlands', not Arathi Highlands'); where the ground
+	// names neither map, or there is no grid, both stay.
+	let ground = |spawns: &Value, z: &dyn Fn(f64, f64, f64) -> Option<i64>| drop_map_copies(&parse_json(&spawns.to_string()).unwrap(), &frame_of, Some(z)).map(|(s, n)| (json(&s), n));
+	let two = json!({ "1412": { "f": "e", "pts": [[20, 25]] }, "1443": { "f": "e", "pts": [[95, 25]] } });
+	assert_eq!(ground(&two, &|_, _, _| Some(1412)), Some((json!({ "1412": { "f": "e", "pts": [[20, 25]] } }), 1)), "the ground is map 1412's zone");
+	assert_eq!(ground(&two, &|_, _, _| Some(1443)), Some((json!({ "1443": { "f": "e", "pts": [[95, 25]] } }), 1)), "the ground is map 1443's zone");
+	assert_eq!(ground(&two, &|_, _, _| Some(1417)), None, "the ground names neither map");
+	assert_eq!(ground(&two, &|_, _, _| None), None, "no ground there");
 }
 
 #[test]
