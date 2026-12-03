@@ -52,9 +52,12 @@ local UI_SEP = "  \194\183  "
 ---------------------------------------------------------------------------
 
 -- Text as it reads: the client's colour and texture codes out, escaped
--- pipes kept.
+-- pipes kept. A coin icon (ns.CoinSymbols) becomes its letter, so an amount
+-- keeps its units.
+local COIN_LETTER = { Gold = "g", Silver = "s", Copper = "c" }
 local function plain(s)
 	s = tostring(s or ""):gsub("||", "\1")
+	s = s:gsub("|TInterface\\MoneyFrame\\UI%-(%a+)Icon[^|]*|t", COIN_LETTER)
 	s = s:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("|T.-|t", "")
 	return (s:gsub("\1", "||"))
 end
@@ -596,7 +599,8 @@ for rank, keys in ipairs({
 		"qol.questBagMarks", "qol.questLevels", "qol.questTimerAlerts", "qol.instanceTrack", "qol.hideQuestTracker",
 		"qol.guideHighlight", "qol.guideDim", "qol.nameplateIcons", "ui.newInForever" },
 	{ "qol.targetButton", "qol.targetPlate", "qol.targetAnnounce", "qol.guideNameTarget", "qol.markTarget", "qol.pingTarget",
-		"qol.markMob", "qol.markNpc", "qol.itemButton", "qol.questLoot", "qol.bagGlow", "qol.rareButton", "qol.hearthButton" },
+		"qol.markMob", "qol.markNpc", "qol.itemButton", "qol.questLoot", "qol.bagGlow", "qol.rareButton", "qol.hearthButton",
+		"qol.hideButtonsWithGuide" },
 	{ "qol.wearOffer", "qol.rewardHighlight" },
 }) do
 	for _, k in ipairs(keys) do RANK_KEY[k] = rank end
@@ -936,6 +940,11 @@ function R.Details()
 	for i, line in ipairs(ns.Perf and ns.Perf.ReportLines() or {}) do
 		add(d, i == 1 and "perfhead" or "perf", cut(line, LINE_MAX * 2))
 	end
+	-- What this session's login cost, when it was slow (Core/Perf.lua's login times).
+	local LT = ns.LoginTimes
+	for _, line in ipairs(LT and LT.Slow() and LT.Lines() or {}) do
+		add(d, "login", cut(line, LINE_MAX * 2))
+	end
 	settingsSection(d)
 	d.tail = logTail()
 	if on.view then
@@ -997,9 +1006,11 @@ end
 -- window's current one, the two after it and the arrow's (the furthest
 -- after it first, then the ones before it), the looks line, the settings
 -- list (its last line first), the Packs line, the quest log, the errors but
--- the newest, the perf probe's lines but its first (its last line first);
+-- the newest, the perf probe's lines but its first (its last line first),
+-- the login times' lines but their first (their last first);
 -- then, so even the longest description fits, the planned and hidden lines,
 -- While here, Travel, Install, Routes, the perf probe's first line, the
+-- login times' first line, the
 -- Settings line and the newest error. Never the versions, the character,
 -- the guide and the step, the current goal, Arrow, Where or the Errors
 -- header: the lines the Discord bot finds the rest by and a fix starts from.
@@ -1028,6 +1039,7 @@ local function cutOrder(details)
 	all("questlog")
 	all("error", 1, -2)
 	all("perf", -1, 1, -1)
+	all("login", -1, 2, -1)
 	all("planned", -1, 1, -1)
 	all("leftout", -1, 1, -1)
 	all("flights")
@@ -1036,6 +1048,7 @@ local function cutOrder(details)
 	all("install")
 	all("routes")
 	all("perfhead")
+	all("login", 1, 1)
 	all("settings")
 	all("error", -1, -1)
 	return order
