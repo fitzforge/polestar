@@ -2,7 +2,7 @@
 section: players
 ---
 - Reporting a player from chat no longer throws a Lua error blamed on
-  Polestar. Polestar's party chat lines now show as the game sends them,
-  without Polestar's logo in place of the star: swapping the logo in left the
-  game's chat history unable to remove a reported player's lines (thanks
-  joshvette001, #4684).
+  Polestar. Polestar's logo on its party chat lines now sits beside the
+  sender's name, and the line itself shows as the game sends it, with the
+  game's star: swapping the logo into the line left the game's chat history
+  unable to remove a reported player's lines (thanks joshvette001, #4684).

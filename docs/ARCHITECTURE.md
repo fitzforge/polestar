@@ -8352,6 +8352,17 @@ asks Party.lua only whether every member runs Polestar.
   through addon code, the chat history keeps it tainted, and reporting any
   player (`FCF_RemoveAllMessagesFromChanSender`, on
   `PLAYER_REPORT_SUBMITTED`) fails comparing it.
+- Polestar's star instead goes beside the sender's name: a sender-name
+  filter (`ChatFrameUtil.AddSenderNameFilter`; none on a client without it)
+  gets `(event, name, text, author, …)`, the line's arguments after the
+  message filters (`ChatFrameUtil.GetDecoratedSenderName`, Mainline
+  `ChatFrameOverrides.lua`). The client runs it for every channel, so it
+  answers only on those four events and only for a line
+  `PartyChat.MarkerToken` knows, and returns `PartyChat.ICON`
+  (`Media/UI/logo`, `|T…:0|t`) before the name; for any other line, a
+  secret text or a secret name it returns nothing and the client keeps the
+  name. It hands back the name alone, never the line's arguments. The
+  message keeps the game's star for the token.
 
 ### Group Finder — Quests/GroupFinder.lua, the folder Polestar_GroupFinder
 

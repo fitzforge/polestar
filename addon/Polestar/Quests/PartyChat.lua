@@ -33,9 +33,11 @@
 -- never rewritten (#4684): a filter that returns arguments hands the client
 -- all of them back from addon code, the line's id among them, and that
 -- tainted id stays in the chat history, where reporting any player
--- (FCF_RemoveAllMessagesFromChanSender) compares it and fails.
+-- (FCF_RemoveAllMessagesFromChanSender) compares it and fails. Polestar's
+-- star (the addon's logo) goes beside the sender's name instead, through a
+-- sender-name filter that hands back only the name.
 
-local _, ns = ...
+local ADDON, ns = ...
 local L, LC = ns.L, ns.LC
 
 local ipairs, pairs, type, tonumber = ipairs, pairs, type, tonumber
@@ -359,13 +361,14 @@ local function apply()
 end
 
 ---------------------------------------------------------------------------
--- The chat filter: your own lines, and others' on request
+-- The chat filters: your own lines, others' on request, the star by the name
 ---------------------------------------------------------------------------
 
 -- The tokens the marker starts with in every language (the locales'
 -- L["{rt1} Polestar: "]: "{rt1} Polestar: ", frFR "{rt1} Polestar : ",
 -- ruRU "{звезда} Polestar: ").
 local TOKENS = { "{rt1}", "{звезда}" }
+PartyChat.ICON = "|TInterface\\AddOns\\" .. ADDON .. "\\Media\\UI\\logo:0|t"
 
 -- A line's marker token length, nil when it is no Polestar line.
 function PartyChat.MarkerToken(msg)
@@ -390,12 +393,26 @@ local function filter(_, _, msg, author)
 end
 
 local FILTERED = { "CHAT_MSG_PARTY", "CHAT_MSG_PARTY_LEADER", "CHAT_MSG_INSTANCE_CHAT", "CHAT_MSG_INSTANCE_CHAT_LEADER" }
+local NAMED = {}
+for _, ev in ipairs(FILTERED) do NAMED[ev] = true end
+
+-- ChatFrameUtil.AddSenderNameFilter's callback, (event, the name as the chat
+-- frame decorated it, then the line's arguments from the message filters:
+-- text first; Blizzard_ChatFrameBase ChatFrameUtil.GetDecoratedSenderName):
+-- Polestar's star before the name of a Polestar party or instance line, and
+-- nothing, the name kept, for every other line. It runs for every channel.
+local function senderName(event, name, msg)
+	if not NAMED[event] or type(name) ~= "string" or ns.Compat.IsSecret(name) or not PartyChat.MarkerToken(msg) then return nil end
+	return PartyChat.ICON .. name
+end
+
 local filtering = false
 local function addFilter()
 	local add = (ChatFrameUtil and ChatFrameUtil.AddMessageEventFilter) or ChatFrame_AddMessageEventFilter
 	if filtering or not add then return end
 	filtering = true
 	for _, ev in ipairs(FILTERED) do add(ev, filter) end
+	if ChatFrameUtil and ChatFrameUtil.AddSenderNameFilter then ChatFrameUtil.AddSenderNameFilter(senderName) end
 end
 
 ns.OnLogin(function()

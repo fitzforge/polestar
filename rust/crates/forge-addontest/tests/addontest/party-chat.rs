@@ -5,7 +5,8 @@
 //! tests/lua/stub_party.lua for the group, the chat API and the chat filters): nothing solo or in a raid,
 //! nothing on login, reload or zoning, never twice, a gap between lines, nothing while the client locks
 //! chat, no square brackets outside links, each line under 255 bytes, the marker in each language, and
-//! the options: own lines shown, others' hidden, quiet while everyone runs Polestar.
+//! the options: own lines shown, others' hidden, quiet while everyone runs Polestar; Polestar's star by the
+//! sender's name on its party lines (a sender-name filter), never by rewriting the line (#4684).
 
 use forge_addontest::{emitted, lua_string, Addon, RunAddon};
 use serde_json::{json, Value};
@@ -466,6 +467,58 @@ emit(returns("CHAT_MSG_INSTANCE_CHAT", "{rt1} pull now", "Ana-TestRealm"))"##;
 	assert!(kept(&out[2]), "a line that is not Polestar's: {:?}", out[2]);
 	let echo = with_settings(script, "chatEcho = true");
 	assert!(kept(&echo[1]), "your own line with chatEcho on: {:?}", echo[1]);
+}
+
+// The star by the sender's name instead (ChatFrameUtil.AddSenderNameFilter, which the client runs for every
+// channel): Polestar's logo before the name of a Polestar party or instance line, in any language; every other
+// line, channel or secret value keeps the name (nil back). It hands back the name alone, never the line.
+const ICON: &str = "|TInterface\\AddOns\\Polestar\\Media\\UI\\logo:0|t";
+
+const NAMES: &str = r#"
+emit(p.name("CHAT_MSG_PARTY", "{rt1} Polestar: x", "Ana-TestRealm", "|cff3fc7ebAna|r"))
+emit(p.name("CHAT_MSG_PARTY_LEADER", "{rt1} Polestar : x", "Ana-TestRealm"))
+emit(p.name("CHAT_MSG_INSTANCE_CHAT", "{звезда} Polestar: x", "Ana-TestRealm"))
+emit(p.name("CHAT_MSG_INSTANCE_CHAT_LEADER", "{rt1} Polestar: x", "Ana-TestRealm"))
+emit(p.name("CHAT_MSG_PARTY", "{rt1} Polestar: x", "Testchar"))
+emit(p.name("CHAT_MSG_PARTY", "{rt1} pull now", "Ana-TestRealm"))
+emit(p.name("CHAT_MSG_WHISPER", "{rt1} Polestar: x", "Ana-TestRealm"))
+emit(p.name("CHAT_MSG_SAY", "{rt1} Polestar: x", "Ana-TestRealm"))
+emit(p.name("CHAT_MSG_GUILD", "{rt1} Polestar: x", "Ana-TestRealm"))
+emit(p.name("CHAT_MSG_PARTY", p.SECRET, "Ana-TestRealm"))
+emit(p.name("CHAT_MSG_PARTY", "{rt1} Polestar: x", "Ana-TestRealm", p.SECRET) == p.SECRET)
+emit(p.show("CHAT_MSG_PARTY", "{rt1} Polestar: x", "Ana-TestRealm"))"#;
+
+#[test]
+fn party_chat_polestar_lines_show_the_star_by_the_senders_name() {
+	let out = live(NAMES);
+	assert_eq!(
+		out,
+		vec![
+			json!(format!("{ICON}|cff3fc7ebAna|r")),
+			json!(format!("{ICON}Ana-TestRealm")),
+			json!(format!("{ICON}Ana-TestRealm")),
+			json!(format!("{ICON}Ana-TestRealm")),
+			json!(format!("{ICON}Testchar")),
+			json!("Ana-TestRealm"),
+			json!("Ana-TestRealm"),
+			json!("Ana-TestRealm"),
+			json!("Ana-TestRealm"),
+			json!("Ana-TestRealm"),
+			json!(true),
+			json!("{rt1} Polestar: x"),
+		],
+		"the logo on Polestar's party and instance lines only; the message itself as sent"
+	);
+}
+
+// A client without ChatFrameUtil.AddSenderNameFilter: names as the client shows them, the message filter as before.
+#[test]
+fn party_chat_without_sender_name_filters_names_stay_and_lines_still_filter() {
+	let out = run_full(NAMES, true, DEFAULTS, "ChatFrameUtil.AddSenderNameFilter = nil");
+	assert_eq!(out[0], json!("|cff3fc7ebAna|r"));
+	assert_eq!(out[1], json!("Ana-TestRealm"));
+	assert_eq!(out[4], json!("Testchar"));
+	assert_eq!(out[11], json!("{rt1} Polestar: x"));
 }
 
 #[test]
