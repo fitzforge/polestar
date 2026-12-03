@@ -587,8 +587,8 @@ return {
 	["North-east back to {npc:267097}, in the corner of {area:16866} where {npc:263394} stands: the Defiling Hounds around him drop any spikes you still need.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps, and {npc:267439}, an elite (level 61), walks this corner: give them room."] = "",
 
 	-- Step 133: Mazzogore
-	-- {npc:263426} Mazzogore the Weak · {area:16866} Dae'gun · {npc:263394} Bethra'zel the Feeble
-	["South-west to {npc:263426}, in the middle of {area:16866}: drain him with the eye first, as {npc:263394}, then kill him. Undrained, he is a level 60 elite.\nCareful: Doomguards (elites, 58-59) stand around him: pull him out to you."] = "Al suroeste, hacia {npc:263426}, en medio de {area:16866}: drena a él primero con el ojo, como a {npc:263394}, luego mátalo. Sin drenar, es un élite de nivel 60.\nCuidado: los Guardias de la perdición (élites, 58-59) están a su alrededor: atráelo hacia ti.",
+	-- {npc:252457} Mazzogore · {area:16866} Dae'gun · {npc:263394} Bethra'zel the Feeble
+	["South-west to {npc:252457}, in the middle of {area:16866}: drain him with the eye first, as {npc:263394}, then kill him. Undrained, he is a level 60 elite.\nCareful: Doomguards (elites, 58-59) stand around him: pull him out to you."] = "Al suroeste, hacia {npc:252457}, en medio de {area:16866}: drena a él primero con el ojo, como a {npc:263394}, luego mátalo. Sin drenar, es un élite de nivel 60.\nCuidado: los Guardias de la perdición (élites, 58-59) están a su alrededor: atráelo hacia ti.",
 
 	-- Step 134: Elaena Moonwhisper
 	-- {quest:96025} As the Crow Flies · {npc:254915} Thisalee Crow
