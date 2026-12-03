@@ -815,6 +815,12 @@ function W.Button(parent, text, onClick, opts)
 	end
 	b.psPrimary, b.psGhost, b.psDanger = opts.primary, opts.ghost, opts.danger
 	b.psFixedWidth = opts.width
+	-- Set the button's own scripts before Theme.Skin so a skin's HookScript
+	-- (pressed art, hover highlight) is not wiped out by SetScript.
+	b:SetScript("OnMouseDown", function(self) if self:IsEnabled() then self.Label:SetPoint("CENTER", self, "CENTER", self.psLabelX or 0, -1) end end)
+	b:SetScript("OnMouseUp", function(self) self.Label:SetPoint("CENTER", self, "CENTER", self.psLabelX or 0, 0) end)
+	b:SetScript("OnEnter", simpleTip)
+	b:SetScript("OnLeave", hideTip)
 	if opts.ghost then
 		hoverTexture(b)
 	else
@@ -873,10 +879,6 @@ function W.Button(parent, text, onClick, opts)
 		end
 		Theme.SetShadow(self.Label, not self.psPrimary)
 	end)
-	b:SetScript("OnMouseDown", function(self) if self:IsEnabled() then self.Label:SetPoint("CENTER", self, "CENTER", self.psLabelX or 0, -1) end end)
-	b:SetScript("OnMouseUp", function(self) self.Label:SetPoint("CENTER", self, "CENTER", self.psLabelX or 0, 0) end)
-	b:SetScript("OnEnter", simpleTip)
-	b:SetScript("OnLeave", hideTip)
 	-- Through ns.SafeCall, so the perf probe times a click by the button's label: the game's addon profiler leaves
 	-- clicks out, so a slow one is a hitch no figure names.
 	if onClick then
@@ -2192,14 +2194,36 @@ local function paintMenuRow(row, lit)
 	if not item then return end
 	local off = item.disabled and 0.45 or 1
 	local on = (lit and not item.disabled) or item.checked
-	-- A disabled row's text is textMuted at full strength, not faded: a fade
-	-- left it near-invisible on the menu ground (the skin audit's contrast).
-	local ink = item.disabled and not item.color and "textMuted" or item.color or (on and "text" or "textDim")
+	local kit = Theme.Kit and Theme.Kit()
+	local whiteMenu = kit and kit.menuWhiteText
+	-- Pick the label colour token in priority order: disabled rows without an
+	-- explicit colour take textMuted (at full alpha, since textMuted is already
+	-- dimmed); explicit item colours (e.g. danger) win next; kits with
+	-- menuWhiteText (Forever) draw headings in gold ("title") and resting rows
+	-- in crisp white ("text") instead of dimmed textDim.
+	local ink
+	if item.disabled and not item.color then
+		ink = "textMuted"
+	elseif item.color then
+		ink = item.color
+	elseif item.heading and whiteMenu then
+		ink = "title"
+	elseif on or whiteMenu then
+		ink = "text"
+	else
+		ink = "textDim"
+	end
+	-- Avoid double-dimming when ink already switched to textMuted.
 	local textOff = (item.disabled and not item.color) and 1 or off
 	W.Color(row.Text, ink, textOff)
 	local face = rawget(row, "Face")
 	if face then W.Color(face, ink, textOff) end
-	if item.icon then W.Color(row.Icon, item.color or (on and "text" or "textDim"), off) end
+	-- Under menuWhiteText (Forever), icons take the gold icon/iconHover tokens
+	-- so they match vanilla menu glyphs rather than blending into white labels.
+	if item.icon then
+		local iconInk = item.color or (whiteMenu and (on and "iconHover" or "icon") or (on and "text" or "textDim"))
+		W.Color(row.Icon, iconInk, off)
+	end
 	if W.MenuRows then W.MenuRows.paint(row, item, lit) end
 end
 W.PaintMenuRow = paintMenuRow
@@ -2316,7 +2340,14 @@ local function menuRow(i)
 	if row then return row end
 	row = CreateFrame("Button", nil, menu)
 	row:SetHeight(MENU_ROW)
-	hoverTexture(row)
+	row.Hover = hoverTexture(row)
+	-- When a game kit provides its own menu hover art (e.g. Forever's golden
+	-- glow), silence the default flat hover wash so the two do not stack.
+	W.Painter(row, function(r)
+		if Theme.KitMenuRow and Theme.KitMenuRow(r) then
+			r.Hover:SetVertexColor(1, 1, 1, 0)
+		end
+	end)
 	row.Icon = row:CreateTexture(nil, "ARTWORK")
 	row.Icon:SetSize(14, 14)
 	row.Icon:SetPoint("LEFT", row, "LEFT", 10, 0)
@@ -2429,8 +2460,18 @@ function Bar.fill(bar, item)
 		b.psEntry = e
 		W.SetIcon(b, e.icon or "menu")
 		W.SetIconState(b, e.checked, not e.disabled)
-		W.Color(b.Lit, "accent", 0.16)
-		b.Lit:SetShown(e.checked and true or false)
+		-- Checked bar toggle: let a kit draw its own glow (uncoloured so W.Color
+		-- does not tint the atlas), or restore the flat accent fill when switching back.
+		if Theme.KitMenuToggle and Theme.KitMenuToggle(b.Lit, e.checked and true or false) then
+			W.Uncolor(b.Lit)
+		else
+			b.Lit:SetTexture(WHITE)
+			b.Lit:SetTexCoord(0, 1, 0, 1)
+			b.Lit:SetBlendMode("BLEND")
+			b.Lit:SetAlpha(1)
+			W.Color(b.Lit, "accent", 0.16)
+			b.Lit:SetShown(e.checked and true or false)
+		end
 		b:Show()
 		-- Room for the widest caption it can show.
 		bar.Caption:SetText(e.text or "")
@@ -2551,6 +2592,11 @@ function layoutMenu()
 					sep = menu:CreateTexture(nil, "BORDER")
 					sep:SetTexture(WHITE)
 					W.Painter(sep, function(tex)
+						-- Use the kit's fading divider when present; otherwise reset
+						-- back to a solid white hairline so atlas coords do not linger.
+						if Theme.KitDivider and Theme.KitDivider(tex) then return end
+						tex:SetTexture(WHITE)
+						tex:SetTexCoord(0, 1, 0, 1)
 						local r, g, b, a = Theme.Wash("divider")
 						if (a or 0) < 0.05 then r, g, b = Theme.Color("textMuted"); a = 0.22 end
 						tex:SetVertexColor(r, g, b, a)
@@ -2601,8 +2647,21 @@ function layoutMenu()
 			local textX, extra = anyIcon and 32 or 12, 0
 			if W.MenuRows then textX, extra = W.MenuRows.place(row, item, textX) end
 			paintMenuRow(row, false)
-			row.Check:SetShown(item.checked and true or false)
-			W.Color(row.Check, "accent")
+			-- Checked mark: use the kit's atlas untinted when provided, or
+			-- restore Polestar's accent-tinted check glyph on other skins.
+			if item.checked then
+				if Theme.KitMenuCheck and Theme.KitMenuCheck(row.Check) then
+					W.Uncolor(row.Check)
+				else
+					row.Check:SetTexture(Theme.Media("check"))
+					row.Check:SetTexCoord(0, 1, 0, 1)
+					row.Check:SetSize(12, 12)
+					W.Color(row.Check, "accent")
+					row.Check:Show()
+				end
+			else
+				row.Check:Hide()
+			end
 			-- A choice to hear first: its speaker at the right, the check left of it.
 			local speaker = rawget(row, "Speaker")
 			if item.preview then

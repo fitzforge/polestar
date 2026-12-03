@@ -1496,8 +1496,8 @@ fn in_the_game_looks_a_narrow_tab_s_text_ends_6_clear_of_its_close_and_classic_s
 			local hostIn = 0
 			if rel ~= b then local _, _, _, hx = rel:GetPoint(2); hostIn = hx end
 			local closeRight = b:GetWidth() + cx + hostIn
-			-- The close's ink: Blizzard's glyph, else the red button's 14, on the button's middle.
-			local ink = look == "blizzard" and c.Icon:GetWidth() or 14
+			-- The close's ink: bare glyph in Forever and Blizzard, red button's 14 in Classic.
+			local ink = (look == "blizzard" or look == "forever") and c.Icon:GetWidth() or 14
 			local inkLeft = closeRight - c:GetWidth() / 2 - ink / 2
 			out[look] = { gap = inkLeft - rangeRight, range = b.Range:IsShown(),
 				cut = b.Label:IsShown() and b.Label:GetStringWidth() < b.Label:GetUnboundedStringWidth(), rest = c:GetAlpha(),
@@ -1511,6 +1511,7 @@ fn in_the_game_looks_a_narrow_tab_s_text_ends_6_clear_of_its_close_and_classic_s
 		assert_eq!(m["cut"], true, "{look}: the title truncates (the tight case)");
 		assert!(f(&m["gap"]) >= 6.0, "{look}: the text ends {} before the close's ink: {m}", m["gap"]);
 	}
+	assert_eq!(out["forever"]["glyph"], 1.0, "Forever's close is its bare glyph");
 	assert_eq!(out["blizzard"]["glyph"], 1.0, "Blizzard's close is its glyph, as the meter's header buttons are");
 	assert_eq!(out["classic"]["rest"], 1.0, "Classic's red button at rest as the game draws it");
 	assert!(f(&out["forever"]["rest"]) < 0.6 && f(&out["blizzard"]["rest"]) < 0.6, "the others keep the faint rest");
@@ -3845,7 +3846,7 @@ fn an_icon_button_s_glyph_keeps_its_disabled_strength_and_stays_under_a_kit_s_ar
 		local veiled = alpha(arrow)
 		stub.RunScript(arrow, "OnLeave")
 		local left = alpha(arrow)
-		Polestar.Set("ui.skin", "forever")
+		-- Classic draws close-button art that veils the underlying glyph.
 		local close = W.IconButton(UIParent, "close", 22)
 		Polestar.Theme.Refresh()
 		stub.RunScript(close, "OnLeave")

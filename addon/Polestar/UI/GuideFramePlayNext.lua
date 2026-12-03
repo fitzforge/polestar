@@ -63,7 +63,11 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- and on a style change (GF.ApplyStyle).
 	function PN.Style()
 		if not card then return end
+		-- Only transparent mode strips the card to a bare scrim; frameless kits
+		-- (Forever) keep the card framed and translucent while still outlining
+		-- the "Other guides" and "Review skipped" links floating below it.
 		local clear = GF.Transparent and GF.Transparent() or false
+		local onWorld = clear or (GF.OnWorld and GF.OnWorld()) or false
 		card.psBare = clear or nil
 		Theme.Repaint(card)
 		card.Scrim:SetShown(clear)
@@ -72,7 +76,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			card.Scrim:SetVertexColor(r, g, b, Theme.House("clearShade") or 0.35)
 		end
 		for _, l in ipairs({ other, skips }) do
-			if l and l.Label then Theme.SetOutline(l.Label, clear and GF.Outline and GF.Outline() or nil) end
+			if l and l.Label then Theme.SetOutline(l.Label, onWorld and GF.Outline and GF.Outline() or nil) end
 		end
 	end
 
