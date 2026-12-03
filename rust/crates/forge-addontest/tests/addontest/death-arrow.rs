@@ -248,3 +248,40 @@ fn a_step_with_no_ghost_only_npc_leaves_the_arrow_on_the_corpse_4705() {
 	);
 	assert_eq!(out[0], "Your corpse");
 }
+
+#[test]
+fn a_ghost_s_arrow_held_on_the_npc_only_the_dead_see_is_not_held_again_each_tick_when_the_spirit_healer_wins_4705() {
+	let out = run_guide(
+		GHOST_GUIDE,
+		"test/ghostnpc",
+		r#"
+		local C = Polestar.Codex
+		local real = C.Npc
+		C.Npc = function(id)
+			if id == 9299 then return { id = id, name = "Gaeriyan", ghostOnly = true } end
+			return real(id)
+		end
+		-- The Spirit Healer wins: a healer next to the ghost, the corpse far off.
+		local D = Polestar.QoL.Death
+		D.NearestHealer = function(c, px, py) return c, px + 5, py + 5, 1429, 41, 61, 7 end
+		D.Decide = function() return "healer", 600, 1, 0 end
+		holds = 0
+		local hold = Nav.Hold
+		Nav.Hold = function(...) holds = holds + 1; return hold(...) end
+		stub.world.onQuest(7003, {})
+		stub.world.finish(7003)
+		stub.fire("QUEST_LOG_UPDATE"); flush()
+		corpseAt = { 46, 46 }
+		dead = true; stub.fire("PLAYER_DEAD"); flush()
+		dead, ghost = false, true; stub.world.moveTo(1429, 40, 60); stub.fire("PLAYER_ALIVE"); flush()
+		emit(look().target)
+		local before = holds
+		stub.advance(10)
+		emit({ target = look(), holds = holds - before })
+	"#,
+	);
+	assert_eq!(out[0], "Turn in “Meet”", "the ghost's arrow leads to Gaeriyan: {}", out[0]);
+	assert_eq!(out[1]["target"]["target"], "Turn in “Meet”", "and stays there: {}", out[1]);
+	assert_eq!(out[1]["target"]["shown"], false, "with no new target: {}", out[1]);
+	assert_eq!(out[1]["holds"], 0, "and no new hold each tick: {}", out[1]);
+}

@@ -293,7 +293,9 @@ local function point(a)
 	if not (Nav and Nav.Hold) then return end
 	local gg = a.ghost
 	local key = gg and (gg.index .. ":" .. gg.npc) or nil
-	if mine and a.choice == current and key == heldGhost and (a.choice ~= "healer" or (heldX == a.healerWX and heldY == a.healerWY)) then return end
+	-- Held on a ghost-only NPC, the Spirit Healer's position does not move the arrow.
+	if mine and a.choice == current and key == heldGhost
+		and (key or a.choice ~= "healer" or (heldX == a.healerWX and heldY == a.healerWY)) then return end
 	local C = ns.Compat
 	heldGhost = nil
 	if gg then
