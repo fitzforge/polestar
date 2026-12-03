@@ -210,6 +210,19 @@ version throughout.
    their names with `forge data names` when the data changed, and their
    subzone names with `forge data subzones` when the walking maps did.
 
+   After `forge release version`, record the release's settings window:
+   `(cd rust && SETTINGS_CONTROLS_RECORD=1 cargo test -p forge-addontest
+   --test addontest the_manifest_records)` lists every control the window
+   gained since the last release in
+   `rust/crates/forge-addontest/tests/addontest/settings-controls.json` under
+   this version, and commit it. The settings coverage test fails until it
+   is done, and from then on fails when a later build drops one of those
+   controls without retiring it there (`_retired`: the release, why, and
+   `to`, the control that took its place). A retired setting must still be
+   found where it went: a settings search for its old label lists `to`
+   first (put the old label in `to`'s `search` terms), and the release's
+   notes name the old label (#5080).
+
    Compile after `forge release version`, never before: `forge release
    version` writes the TOCs, but the guide pack's version in
    `Polestar_Guides/Pack.lua` comes from the compile. The Engine maps a save
@@ -244,6 +257,19 @@ version throughout.
    every flight point of the committed file (the Forever ones need the
    Forever build's TaxiNodes and TaxiPath in `data/sources`: `forge data
    sources --only builders`): check `git diff` before committing.
+
+   The class-quest cards' data, `addon/Polestar/UI/ClassRewards.lua`, is
+   built from the data and the Class guides' `reward` lines, and nothing
+   else rebuilds it: it went unchanged from 0.4.3.1 while 0.4.4 brought the
+   Dungeon Set 2 guides, which then had no card (#4856). After the data
+   build and the last change to a Class guide, check it:
+
+   ```sh
+   node tools/polestar.js classrewards build --check   # exit 1: out of date
+   ```
+
+   When it is out of date, rebuild it (`classrewards build`), read the
+   diff (only the chains whose data or guides changed move) and commit it.
 
    Pass `--recordings` with the maintainer's recordings archive (pulled and
    re-sessioned just before: `forge record pull`, `forge record resession`).
