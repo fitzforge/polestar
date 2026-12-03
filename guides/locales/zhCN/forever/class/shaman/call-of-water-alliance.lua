@@ -27,19 +27,18 @@ return {
 	-- Step 4: The brown waterskin
 	["The brown waterskin"] = "棕色水袋",
 	-- {npc:258203} Hervdana Saegrund · {object:147516} Dark Iron
-	-- was: ["Fill the {item:265732} at the bottom of the waterfalls below {npc:258203}'s cave, where the fresh water meets the brackish. {object:147516} dwarves roam near the falls."] = "在 {npc:258203} 洞穴下方瀑布底部、淡水与咸淡混合水交会处，装满 {item:265732}。瀑布附近有 {object:147516} 矮人游荡。"
-	["The water source is at the bottom of the waterfalls below {npc:258203}'s cave, where the fresh water meets the brackish. {object:147516} dwarves roam near the falls."] = "",
+	["The water source is at the bottom of the waterfalls below {npc:258203}'s cave, where the fresh water meets the brackish. {object:147516} dwarves roam near the falls."] = "取水点在 {npc:258203} 洞穴下方的瀑布底部，淡水和咸淡水交汇的地方。瀑布附近有 {object:147516} 矮人游荡。",
 
 	-- Step 6: The red waterskin
 	["The red waterskin"] = "红色水袋",
 	-- {area:71} Stonewatch Falls · {area:68} Lake Everstill · {npc:258203} Hervdana Saegrund
 	-- plural, as words: Murloc Nightcrawlers = {npc:544} Murloc Nightcrawler
-	["{area:71} pours out of {area:68} at the east end of Redridge, and Murloc Nightcrawlers gather at its foot. If the skin vanishes without counting, {npc:258203} gives a new one when the quest is taken again."] = "",
+	["{area:71} pours out of {area:68} at the east end of Redridge, and Murloc Nightcrawlers gather at its foot. If the skin vanishes without counting, {npc:258203} gives a new one when the quest is taken again."] = "{area:71} 从赤脊山东端的 {area:68} 奔流而下，鱼人夜行者聚集在瀑布脚下。如果水袋消失却没计入进度，找 {npc:258203} 重接任务就能拿到一个新的水袋。",
 
 	-- Step 8: The blue waterskin
 	["The blue waterskin"] = "蓝色水袋",
 	-- {area:150} Menethil Harbor · {area:442} Auberdine · {zone:1439} Darkshore · {zone:1440} Ashenvale
-	["The boat from {area:150} goes to {area:442} in {zone:1439}, north of {zone:1440}."] = "",
+	["The boat from {area:150} goes to {area:442} in {zone:1439}, north of {zone:1440}."] = "从 {area:150} 乘船前往 {zone:1439} 的 {area:442}，那里在 {zone:1440} 以北。",
 
 	-- Step 9: Hervdana Saegrund
 	-- {item:7810} Vial of Purest Water · {npc:258043} Norric Lochthane
