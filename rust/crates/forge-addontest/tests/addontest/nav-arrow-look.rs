@@ -405,3 +405,48 @@ fn the_backing_plate_is_as_wide_as_the_widest_line_it_backs_2588() {
 	assert_eq!(out["short"], json!({ "left": 0, "right": 0 }), "a short label: the frame's width");
 	assert_eq!(-out["above"]["left"].as_f64().unwrap(), left, "the same over the dial");
 }
+
+// #5248: with its combat opacity at 0 the arrow is gone in a fight, and so is its mouse: a panicked click goes through
+// it (no next spot, drag or tooltip), the tooltip and the move wash it showed go with it, and it takes the mouse
+// again after the fight. Any other combat opacity leaves the mouse on.
+#[test]
+fn an_arrow_faded_out_in_combat_lets_the_mouse_through_and_takes_it_back_after() {
+	let out = run(r#"
+		local out = {}
+		target(0, 300)
+		stub.advance(0.5)
+		local function hover() A.frame:GetScript("OnEnter")(A.frame) end
+		local function state()
+			return { alpha = A.frame:GetAlpha(), mouse = A.frame:IsMouseEnabled(), mover = A.mover:IsShown(),
+				tip = GameTooltip:IsShown() and GameTooltip:GetOwner() == A.frame }
+		end
+		local function fight(alpha)
+			Polestar.Set("nav.arrowCombatAlpha", alpha)
+			hover()
+			stub.inCombat = true
+			stub.fire("PLAYER_REGEN_DISABLED")
+			local during = state()
+			stub.inCombat = false
+			stub.fire("PLAYER_REGEN_ENABLED")
+			A.frame:GetScript("OnLeave")(A.frame)
+			return { during = during, after = state() }
+		end
+		out.hidden = fight(0)
+		out.faint = fight(0.5)
+		-- Already in a fight when the opacity is turned down to 0, and up again.
+		stub.inCombat = true
+		stub.fire("PLAYER_REGEN_DISABLED")
+		Polestar.Set("nav.arrowCombatAlpha", 0)
+		out.setInFight = A.frame:IsMouseEnabled()
+		Polestar.Set("nav.arrowCombatAlpha", 1)
+		out.backInFight = A.frame:IsMouseEnabled()
+		stub.inCombat = false
+		stub.fire("PLAYER_REGEN_ENABLED")
+		emit(out)"#);
+	assert_eq!(out["hidden"]["during"], json!({ "alpha": 0, "mouse": false, "mover": false, "tip": false }), "faded out: no mouse, no tooltip, no wash");
+	assert_eq!(out["hidden"]["after"]["mouse"], json!(true), "after the fight the arrow takes the mouse again");
+	assert_eq!(out["hidden"]["after"]["alpha"], json!(1));
+	assert_eq!(out["faint"]["during"]["mouse"], json!(true), "a faint arrow in combat still takes the mouse");
+	assert_eq!(out["faint"]["during"]["tip"], json!(true), "and keeps its tooltip");
+	assert_eq!((out["setInFight"].clone(), out["backInFight"].clone()), (json!(false), json!(true)), "the setting changed mid-fight applies at once");
+}
