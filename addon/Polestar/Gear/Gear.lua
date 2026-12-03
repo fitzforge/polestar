@@ -1050,7 +1050,9 @@ local function resolveSpec()
 		end
 	end
 	weights, weightsInfo = Gear.WeightsFor(class, specKey, player.level)
-	weights, weightTalents = withTalentStats(weights, class)
+	if not (weightsInfo and weightsInfo.includesTalents) then
+		weights, weightTalents = withTalentStats(weights, class)
+	end
 	-- The player's own changes on top (Adjust.lua), whichever band is in use.
 	adjusted = Gear.Adjust and Gear.Adjust.Count(class, specKey) or 0
 	if adjusted > 0 and weights then

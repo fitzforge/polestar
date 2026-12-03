@@ -1,6 +1,6 @@
 SpecData.lua: racial gear traits from the Forever client's racial spells (build 1.60.1.70790), game data (c) Blizzard Entertainment, used as facts.
 
-SpecData.lua: stat weights derived from wowsims (https://github.com/wowsims):
+SpecData.lua: stat weights simulated for WoW: Forever with PoleSim / wowsims-forever, derived from wowsims (https://github.com/wowsims):
 
 MIT License
 
