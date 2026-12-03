@@ -3613,7 +3613,7 @@ check("layout atlas", ok, message)
 
 -- Atlas settings (QS.RegisterPanel, on a Polestar that has it): the settings
 -- only Atlas draws, and the step card's air it sets, in a dialog from Quick
--- settings and the guide menu while Atlas is the layout in use. They
+-- settings while Atlas is the layout in use. They
 -- stay in the settings window too. A row whose setting this Polestar lacks
 -- (Cards, before it has it) is left out. In a function of its own, so its
 -- locals stay out of the main chunk's (syntax.rs: 190 at most).
@@ -3623,7 +3623,6 @@ check("layout atlas", ok, message)
 		local function px(v) return tostring(math.floor((tonumber(v) or 0) + 0.5)) .. " px" end
 		QS.RegisterPanel("atlas", {
 			label = tr("Atlas settings"),
-			icon = "palette",
 			page = "guidewindow",
 			shown = function() return Theme.LayoutId and Theme.LayoutId() == "atlas" end,
 			-- One entry a setting, under its section's header; a new Atlas setting is a row here.

@@ -196,16 +196,15 @@ The functions and messages are in the
 
 A layout or skin addon with settings of its own can put them one click from
 play: `Polestar.UI.QuickSettings.RegisterPanel(id, spec)` adds a button over
-Quick settings' "All settings…" and a row in the guide window's menu after
-Quick settings. Either opens the panel's rows in a dialog centred over the
-screen. Atlas registers its own this way (`Polestar_Skins/Layouts/Atlas`).
+Quick settings' "All settings…" that opens the panel's rows in a dialog
+centred over the screen. Atlas registers its own this way
+(`Polestar_Skins/Layouts/Atlas`).
 
 ```lua
 local QS = Polestar.UI and Polestar.UI.QuickSettings
 if QS and QS.RegisterPanel then -- an older Polestar has none: do without
 	QS.RegisterPanel("ledger", {
 		label = "Ledger settings",
-		icon = "palette",
 		page = "guidewindow",
 		shown = function() return Polestar.Theme.LayoutId() == "ledger" end,
 		rows = {
@@ -218,8 +217,7 @@ if QS and QS.RegisterPanel then -- an older Polestar has none: do without
 end
 ```
 
-- **`label`** (required): the button's and the menu row's text, and the
-  dialog's title.
+- **`label`** (required): the button's text and the dialog's title.
 - **`rows`** (required): the settings, in order, each a table as the
   settings window's: `toggle`, `slider` (`min`, `max`, `step`, optional
   `format(value)` for its readout) or `dropdown` (`choices = { { value,
@@ -229,12 +227,11 @@ end
 - **A row whose setting has no default is left out**: a key nothing
   registered a default for (its module not loaded, or a Polestar older than
   the setting) draws no row, so one panel works across versions.
-- **`shown`**: a function returning whether the button and the menu row
-  show now (read each time Quick settings or the menu opens), such as while
-  your layout is in use. Leave it out to show them always.
+- **`shown`**: a function returning whether the button shows now (read
+  each time Quick settings opens), such as while your layout is in use.
+  Leave it out to show it always.
 - **`page`**: a settings window page key; the dialog's foot then links to
   that page. Leave it out for no link.
-- **`icon`**: the menu row's glyph name; the sliders glyph when left out.
 - Registering again with the same `id` replaces the panel. It returns
   `true`, or `false` when `id` is not a string or `label` or `rows` is
   missing.
