@@ -102,6 +102,11 @@ struct Ctx {
 }
 
 fn ctx() -> Ctx {
+	ctx_with(|_| {})
+}
+
+/// ctx() with `edit` applied to the Codex before its pack is written.
+fn ctx_with(edit: impl FnOnce(&mut Value)) -> Ctx {
 	let mut codex = load_codex();
 	let home = codex["frames"].as_object().unwrap().keys().map(|k| k.parse::<i64>().unwrap()).min().unwrap();
 	let spawns: Vec<Value> = CREEPERS.iter().map(|(x, y)| json!({ "map": home, "x": x, "y": y, "f": "e" })).collect();
@@ -177,6 +182,7 @@ fn ctx() -> Ctx {
 		})
 		.collect::<Vec<_>>()
 		.join("\n");
+	edit(&mut codex);
 	let pack = write_codex_pack(&codex, &CodexOpts::default());
 	Ctx { codex, home, maps, pack }
 }
@@ -1028,6 +1034,36 @@ emit({ x = kill.x, y = kill.y, spread = kill.spread or false, spots = spots, arr
 	assert_eq!(spots.first().map(key).unwrap_or_default(), "50,52", "the search starts at the goal point");
 	assert_eq!(out["spread"], true, "places this far apart are searched one after another");
 	assert_eq!(out["arrow"], json!({ "kind": "kill", "x": 20, "y": 70 }), "the arrow takes the place the player stands at");
+}
+
+// #4433: a Lookup quest's kill goal carries its NPC's side from the Codex record (`npcFaction`, as the guide
+// compiler writes it), so the target button searches a friendly kill target by its plain name; a hostile one none.
+#[test]
+fn a_lookup_quest_kill_of_an_npc_friendly_to_a_side_carries_its_side_a_hostile_one_none_4433() {
+	let mut sides = Vec::new();
+	for faction in [json!("A"), json!("AH"), Value::Null] {
+		let c = ctx_with(|codex| codex["npcs"]["5014"]["faction"] = faction);
+		let tail = String::from("w.level = 20\n") + r#"w.onQuest(7010, { { text = "Marsh Creeper slain: 0/6", required = 6 } }, "Creepers in the Marsh")"#;
+		let out = emitted(&RunAddon {
+			stubs: vec!["stub_world.lua"],
+			before: world(&c, &tail),
+			addons: vec!["Polestar".into()],
+			script: r#"
+stub.login()
+local id = Polestar.Lookup.Guide("quest", 7010)
+local side = false
+for _, s in ipairs(Polestar.Guides.Get(id).steps) do
+	for _, g in ipairs(s.goals) do
+		if g.t == "kill" and g.npc == 5014 then side = g.npcFaction or "none" end
+	end
+end
+emit(side)"#
+				.into(),
+			..Default::default()
+		});
+		sides.push(out[0].clone());
+	}
+	assert_eq!(sides, vec![json!("A"), json!("AH"), json!("none")]);
 }
 
 // #2363 and #2445 (Hydro, Shinzle: the Deadmines pick-up guide's A Dynamite Plan): "Collect Rough Dynamite" had

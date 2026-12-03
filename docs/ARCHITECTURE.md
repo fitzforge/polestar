@@ -8081,6 +8081,54 @@ Polestar's registers for the left and the right button only: the game's ping
 key can be a mouse button, and any other button pressed over one used to fire
 its click, its PreClick/PostClick hooks and their calls (#4252).
 
+When the search starts with a kill, a second `/targetexact [noharm]` tries
+the same name while the friendly namesake is still selected. Whether the
+client cycles from an enslaved creature to its hostile namesake is unverified.
+Further leading kills are tried on `[dead][noharm]`, assuming `[noharm]`
+matches when there is no target. A final `/cleartarget [dead][noharm]`
+clears a rejected unit before the next name, ping or mark. The retry repeats
+the first kill's name, so a kill-first list on the single Target button, the
+step key or a target row (its goal's other names, #4126) can fit one fewer
+trailing name within 255 bytes. Clickable guide names target a single name.
+If even the first kill with its retry exceeds the limit, the whole list uses
+plain lookups. It also uses plain lookups if adding the second kind's mark
+would drop that kind's name from the retry macro. From the first non-kill
+onward the usual corpse checks apply. A friendly namesake of a later kill can
+stay selected. The harm-only mob mark skips it; a mixed macro also has the
+friendly NPC mark described above.
+
+A kill whose NPC is friendly to the character's side is not a leading kill:
+its name keeps the plain lookups, so a friendly unit alone is still targeted
+(Lazy Peon, Mountaineer Dolf). The side comes from the kill goal itself: the
+guide compiler writes `npcFaction` ("A", "H" or "AH") on a kill whose NPC the
+data marks friendly to Alliance, Horde or both (`resolve.rs`, the data's npc
+`faction`), and Lookup's guides do the same from the Codex record they are
+built from. `Buttons.KillVerb(verb, side)` gives no kill for "AH" or the
+character's own side and reads nothing else: the Codex is not loaded for it,
+so the first step after login has its answer. Each name carries its goal's
+side beside its NPC id (`addName`, `TL.goalSides`, `TL.nameSide`,
+`TL.hereSide`), and a reorder (`arrowFirst`, `moveBehind`) moves it with its
+name. Only a kill goal's own NPC, its first name, has one, so a target row's
+other names of its goal (#4126) never do. `Buttons.TargetNames` and
+`Buttons.HereNames` return the sides, and the target button
+(`target.sides`), its rows, the step key (`Buttons.stepSides`, its While
+you're here mobs too) and clickable guide names (the goal's own
+`npcFaction`) pass them to `KillVerb`.
+
+These kill goals carry no mark, so their names keep the retry:
+
+- a hostile NPC, and the other side's;
+- an NPC the data gives no faction (`merge_npc` and `npc_faction` in
+  `rust/crates/forge-data/src/merge.rs`: pfQuest's faction first; from
+  QuestieDB's `friendlyToFaction`, which reads wildlife as "AH", "AH" is left
+  out for an NPC with no services that starts or ends no quest);
+- a kill's other credited creatures (`fromNpcs`);
+- a pinned or own quest's objective (`Own.objectiveGoal`, Core/Engine.lua),
+  built from the QuestDB, which has no factions;
+- guides compiled by the Node compiler (`tools/lib/dsl`: export, install,
+  dev, play), which does not write `npcFaction`;
+- guides compiled without NPC data, and packs built by an older Forge.
+
 After a press, the icon cycle (`Buttons.AdvanceMark`) uses the kind of the name
 the press acquired (`Buttons.AcquiredIndex`: the target's readable name against
 the button's applied list), so a fallback advances its own kind's cycle; a step
@@ -8088,10 +8136,14 @@ change queued in combat while the old secure macro still runs does not change
 it. A missing, secret or unmatched name falls back to the applied first name's
 kind.
 
-In a fight the macro leaves a living target alone (clearing it cuts melee
-swings and Auto Shot), so a press that finds none of its names keeps the unit
-the player had, and the `/tm` line marks it (#2968: the skull on a Harvest
-Sentry); the skull stays. The mark is the secure macro's own `/tm` line: no
+In a fight a kill-first press with the retry clears the player's friendly
+target if it finds no quest mob. Once that target is cleared, later
+`[noexists]` lookups can target and mark a collect mob or the step NPC in
+combat. If only a friendly namesake is in range, its lookup also displaces
+a hostile target the player had, as the plain lookup did. A living opponent
+otherwise stays selected when no name matches, so melee swings and Auto Shot
+continue, and the `/tm` line marks that opponent (#2968: the skull on a
+Harvest Sentry); the skull stays. The mark is the secure macro's own `/tm` line: no
 Polestar code calls `SetRaidTarget`, which the game forbids to addon code in
 more cases than combat lockdown (#4201, #4449: `InCombatLockdown()` was false
 on a press that still drew ADDON_ACTION_FORBIDDEN). The put-back that did
@@ -8114,7 +8166,7 @@ the clear (`TargetMacro`'s `keep`), so it takes the next one of that name;
 the corpse lines, the other names, the ping and the mark stay. A corpse, a
 unit of another name or no target keeps the clear. `PostClick` puts the
 applied macro back. In a fight nothing changes: the attribute cannot, and the
-clear is `[nocombat][dead]` anyway (a living target stays). A row's mark kind
+opening clear is `[nocombat][dead]`. A row's mark kind
 for that press comes from the macro it ran (`pressedKind`, `pressedMixed`).
 
 ### Clickable objectives

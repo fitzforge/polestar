@@ -412,6 +412,26 @@ fn a_quest_collect_leads_to_the_droppers_near_the_quests_level_not_to_ones_3_or_
 	assert!(spot_list(&bark).iter().all(|s| near(s, 70.0, 70.0)), "{bark}");
 }
 
+// #4433: a kill's NPC friendly to Alliance, Horde or both carries that side (`npcFaction`, the data's npc `faction`),
+// so the target button searches it by its plain name (Lazy Peon, Mountaineer Dolf); a hostile one, one with another
+// faction value, and a kill named only by its target carry none.
+#[test]
+fn a_kill_of_an_npc_friendly_to_alliance_horde_or_both_carries_its_side_a_hostile_one_none_4433() {
+	let t = core_with(|t| {
+		let npcs = t.get_mut("npcs").unwrap();
+		for (id, side) in [("95001", json!("A")), ("95002", json!("H")), ("95003", json!("AH")), ("95004", Value::Null), ("704", json!("M"))] {
+			npcs[id]["faction"] = side;
+		}
+	});
+	let r =
+		compile_with(&guide_text(&["step One", "  kill 95001", "  kill 95002", "  kill 95003", "  kill 95004", "  kill 704", "  kill \"Nameless Thing\""]), &data_from(&t, Value::Null, Value::Null));
+	assert!(r.errors.is_empty(), "{}", r.text);
+	let g: Vec<Value> = r.steps().iter().flat_map(|s| s["goals"].as_array().cloned().unwrap_or_default()).collect();
+	let sides: Vec<Value> = g.iter().map(|g| get(g, "npcFaction")).collect();
+	assert_eq!(sides, json!(["A", "H", "AH", null, null, null]).as_array().unwrap().clone());
+	assert_match(&emit(&r.guides), r#"\{ t = "kill", target = "Lone Kobold", npc = 95002, npcFaction = "H", map = "#);
+}
+
 #[test]
 fn kill_goals_carry_the_spawn_areas_of_their_mob_nearest_to_the_chosen_point_first_every_other_place_as_an_alternative_single_spawns_get_none() {
 	let (g, _) = goals_of(&["step One", "  goto 41,71", "  kill 95021", "  goto 44,70", "  kill 95021", "  kill 823"]);
