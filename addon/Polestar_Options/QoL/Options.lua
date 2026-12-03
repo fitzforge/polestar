@@ -297,9 +297,9 @@ register(QOL, L["Travel"], L["Death"], {
 
 register(QOL, L["Social"], L["Requests"], {
 	{ kind = "toggle", key = "qol.acceptSummon", label = L["Accept summons"],
-		help = L["Takes a summon at once, unless you are in combat. Hold Shift to decide yourself."], search = "summon, auto accept summon, warlock, meeting stone" },
+		help = help("acceptSummon", L["Takes a summon at once, unless you are in combat. Hold Shift to decide yourself."]), search = "summon, auto accept summon, warlock, meeting stone" },
 	{ kind = "toggle", key = "qol.acceptResurrect", label = L["Accept resurrections"],
-		help = L["Takes a resurrection as soon as it can, unless the caster is in combat. Never in Hardcore. Hold Shift to decide yourself."], search = "rez, res, resurrect, revive, auto accept" },
+		help = help("acceptResurrect", L["Takes a resurrection as soon as it can, unless the caster is in combat. Never in Hardcore. Hold Shift to decide yourself."]), search = "rez, res, resurrect, revive, auto accept" },
 	{ kind = "toggle", key = "qol.acceptPartyFriends", label = L["Join friends' parties"],
 		help = help("acceptPartyFriends", L["Accepts party invitations from friends, Battle.net friends and your guild, unless joining would leave a queue. Hold Shift to decide yourself."]),
 		search = "invite, group, party, auto join, auto accept invite" },
@@ -347,7 +347,7 @@ end
 
 register(QOL, L["Vendors"], L["Bags"], {
 	{ kind = "toggle", key = "qol.bagSpace", label = L["Bag space"],
-		help = L["When your bags are nearly full, a button shows the free slots and the cheapest junk in them, and while the step collects something the guide window says so too. Press twice to delete that junk: grey items, or common ones you marked as junk. Bindable."],
+		help = help("bagSpace", L["When your bags are nearly full, a button shows the free slots and the cheapest junk in them, and while the step collects something the guide window says so too. Press twice to delete that junk: grey items, or common ones you marked as junk. Bindable."]),
 		search = "bags, full bags, free slots, inventory, delete junk, destroy" },
 	{ kind = "slider", key = "qol.bagsLow", label = L["Nearly full at"], min = 0, max = 10, step = 1, child = true, disabled = function() return not QoL.On("bagSpace") end,
 		format = function(v) return string.format(v == 1 and L["%d slot"] or L["%d slots"], math.floor(v + 0.5)) end,
@@ -413,7 +413,7 @@ register(GUIDE, L["While you play"], L["Level pace"], {
 local XP = L["Leveling"]
 register(QOL, XP, L["Experience"], {
 	{ kind = "toggle", key = "qol.questXPOverlay", label = L["Completed quest XP"],
-		help = L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip."], search = "quest xp, experience bar, turn in" },
+		help = help("questXPOverlay", L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip."]), search = "quest xp, experience bar, turn in" },
 	{ kind = "toggle", key = "qol.boostedRest", label = L["Boosted Rest timer"],
 		help = L["How long the campfire's Boosted Rest lasts and the Cozy Sleeping Bag's cooldown, under the guide window's XP line; your party's Boosted Rest in the party panel."],
 		search = "boosted rest, campfire, sit, rested, sleeping bag, camp, cozy sleeping bag" },
