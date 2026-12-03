@@ -492,6 +492,7 @@ function routeGuide(name, data, opts = {}) {
 	// the `when` line it replaces and its replacement).
 	const afterLearn = new Map();
 	const bandSteps = (b, sec) => {
+		catchUps(b);
 		const spell = b.recipe || b.make;
 		const fromQuest = recipes.get(spell).recipeItem && (b.quests || []).length;
 		if (!fromQuest) learnStep(b, sec);
@@ -641,8 +642,65 @@ function routeGuide(name, data, opts = {}) {
 			disenchantTo = null;
 		}
 		lastFocus = r.focus || null;
-		if (r.item) stock.set(r.item, (stock.get(r.item) || 0) + band.count * (r.itemCount || 1));
+		if (r.item) {
+			stock.set(r.item, (stock.get(r.item) || 0) + band.count * (r.itemCount || 1));
+			madeIn.set(r.item, sectionNo());
+		}
 		if (tool) tools.add(r.item);
+	};
+	// A part a band uses that an earlier section made and kept (Cured Light Hides from 30-40 for the pants at 70): a
+	// player who sold or used them, skipped those steps or loads the guide past that section has none, so the
+	// band's part is made again first: the maker's materials, its recipe if unknown, its station, its craft. Each
+	// step holds only while the bags hold fewer than the band needs (`!has`), so everyone who kept them never sees
+	// them (#4930). A part made from another kept part (Unstable Triggers from Solid Blasting Powder) makes that one
+	// first, under both conditions. A part also got (Light Leather) is the section's own get, not made again.
+	const madeIn = new Map(); // part -> the section that last crafted it
+	const catchUps = (band) => {
+		const here = sectionNo();
+		let any = false;
+		const again = (item, n, gate) => {
+			const r = recipes.get(madeHere(prof, item, route));
+			const crafts = Math.ceil(n / (r.itemCount || 1));
+			const also = [...gate, `!has ${item} x${n}`];
+			const why = `For ${D.crafts(crafts, r.name)}, if yours are gone.`;
+			const tip = why.length <= TIP_MAX ? why : 'Only if the ones made earlier are gone.';
+			for (const rg of r.reagents || []) {
+				const k = rg.item;
+				const need = rg.count * crafts;
+				if (route.materials[k]) {
+					if (vendorOnly(k)) step('catchup', `Buy ${countOf(need, k)}`, { tip, also, lines: [`  buy ${k} x${need} nearest`] });
+					else step('catchup', `Get ${countOf(need, k)}`, { tip, also, lines: getLines(k, need) });
+				} else if (madeHere(prof, k, route) !== undefined) again(k, need, also);
+				else throw new Error(`${P}: ${r.name} needs ${itemName(k)}, which the route neither gets nor makes`);
+			}
+			const first = taughtAt.get(r.spell);
+			// Not on a fork way that holds only while the recipe is known (as learnStep's repeat).
+			if (first && !when.includes(`knows ${r.spell}`)) step('catchup', first.lines.some((l) => /^ {2}use /.test(l)) ? `Use ${itemName(r.recipeItem)}` : `Learn ${r.name}`, { tip: `Taught at ${first.skill}, earlier in the guide.`, also: [...also, `!knows ${r.spell}`], lines: first.lines });
+			if (r.focus) {
+				const camp = r.focus === 'Cooking Fire';
+				const lines = camp ? [...stationLines(r.focus).map((l) => `${l} either`), `  use ${CAMPFIRE_KIT} either`] : stationLines(r.focus);
+				step('catchup', `Go to ${article(r.focus)} ${r.focus.toLowerCase()}`, { also, lines });
+			}
+			step('catchup', `Craft ${D.crafts(crafts, r.name)}`, { tip: 'Only if the ones made earlier are gone.', also, lines: [`  craft ${r.spell} x${crafts}`] });
+			any = true;
+		};
+		const parts = Object.entries(band.mats || {})
+			.map(([k, n]) => [Number(k), n])
+			.filter(([item]) => !route.materials[item] && madeHere(prof, item, route) !== undefined && madeIn.has(item) && madeIn.get(item) !== here);
+		// A part another of these parts is made from goes last (the bombs' Solid Blasting Powder after their Unstable
+		// Triggers): making the triggers uses powder, and the powder's own step then tops up what that left short.
+		const usedBy = (item, list) => list.some(([o]) => o !== item && recipes.get(madeHere(prof, o, route)).reagents.some((g) => g.item === item));
+		for (let left = parts; left.length; ) {
+			const next = left.filter(([i]) => !usedBy(i, left));
+			const now = next.length ? next : left;
+			for (const [item, n] of now) again(item, n, []);
+			left = left.filter((x) => !now.includes(x));
+		}
+		// The band's own craft goes to its station again: a player who kept the parts never stood at the catch-up's.
+		if (any) {
+			lastKind = null;
+			lastFocus = null;
+		}
 	};
 	const questSteps = (band, sec) => {
 		for (const q of band.quests || []) {
