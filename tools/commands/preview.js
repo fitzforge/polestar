@@ -586,6 +586,12 @@ const PAD_UI = ['PolestarPadRing', 'PolestarPadHints', 'PolestarPadBadge'];
 const PAD_GUIDE = [...GUIDE, ...PAD_UI];
 const PAD_OPTIONS = [...OPTIONS, ...PAD_UI];
 const HOVER = 'PolestarGuideFrame.IsMouseOver = function() return true end; Polestar.UI.GuideFrame.HoverIn()';
+// Step 3 with a Use row (the Toxin Extractor, `have` of them in the bags; the client's icons, item 750 none held):
+// the items' own icons on their rows (UI/RowItems.lua, #4991).
+const ROW_ITEMS = (have) => `table.insert(uistub.guides[uistub.elwynn].steps[3].goals, 4, { t = "use", verb = "Use", subject = "Toxin Extractor", subjectKind = "item", item = 900, quest = 7,
+	text = "Use Toxin Extractor", progress = { cur = 2, max = 5 }, map = 1429, x = 47.0, y = 36.0, status = "active" })
+Polestar.Compat.ItemIcon = function(id) return ({ [900] = 134776, [750] = 133970 })[id] end
+Polestar.Compat.GetItemCount = function(id) return id == 900 and ${have} or 0 end`;
 // One "While you're here" row: step 7's Kobold Workers, 60 yd away.
 const WHILE_HERE = 'local v = { step = 7, index = 1, here = "goal", yards = 60 }; for k, x in pairs(uistub.goal(7, 1)) do if v[k] == nil then v[k] = x end end; Polestar.Engine.GetWhileHereList = function() return { v } end; Polestar.UI.GuideFrame.HereChanged(); stub.advance(1)';
 const RECORDER = `stub.addonsLoaded.Polestar_Recorder = true
@@ -2070,6 +2076,16 @@ Polestar.Dungeons.AttuneGuide = function() return nil, "nothing" end`, { step: '
 			{ roots: GUIDE, script: `Polestar.Set("ui.style", "transparent"); Polestar.Set("ui.barShown", true); ${TABS}; ${WHILE_HERE}; Polestar.UI.GuideFrame.parts.tip:Click()` },
 			{ roots: GUIDE, script: `Polestar.Set("ui.style", "transparent"); Polestar.Set("ui.backing", "dark"); ${TABS}` },
 			{ roots: GUIDE, script: `Polestar.Set("ui.style", "transparent"); Polestar.Set("ui.backing", "none"); ${TABS}` },
+		],
+	},
+	{
+		file: 'guide-row-items.svg',
+		title: "Items on guide rows (#4991): a Use row wears the item's own icon (in the bags) and the collect row its item's, greyed while none is in the bags; the item gone, the Use row greyed too; compact; Atlas",
+		panels: [
+			{ roots: GUIDE, script: `${ROW_ITEMS(3)}; ${TABS}` },
+			{ roots: GUIDE, script: `${ROW_ITEMS(0)}; ${TABS}` },
+			{ roots: GUIDE, script: `Polestar.Set("ui.compact", true); ${ROW_ITEMS(3)}; ${TABS}` },
+			{ roots: GUIDE_CARDS, addons: ATLAS, script: `Polestar.Set("ui.layout", "atlas"); ${ROW_ITEMS(3)}; ${TABS}` },
 		],
 	},
 	{
