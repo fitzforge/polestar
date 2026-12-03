@@ -94,8 +94,9 @@ const LOG = [879, 97250, 869, 871, 1095];
 
 // log: questID, or [questID, objectives] (stub_world: counts or { required, fulfilled }).
 // open: how the guide gets loaded ("saved" from SavedVariables, "tab" in a new
-// tab, "set" with SetGuide when saved state was lost).
-function play({ persona = 'warlock', done = DONE, log = LOG, level = 20, at, saved, open = 'saved', script }) {
+// tab, "set" with SetGuide when saved state was lost). explored: zone maps the
+// character has explored whole.
+function play({ persona = 'warlock', done = DONE, log = LOG, level = 20, at, saved, open = 'saved', explored = [], script }) {
 	const p = PERSONAS[persona];
 	const pack = packOf(persona);
 	const load = open === 'tab' ? `E.OpenTab("${p.id}")`
@@ -112,6 +113,7 @@ function play({ persona = 'warlock', done = DONE, log = LOG, level = 20, at, sav
 			w.level = ${level}
 			w.complete(${luaValue(done)})
 			for q, objectives in pairs(${luaValue(Object.fromEntries(log.map((q) => (Array.isArray(q) ? q : [q, [1]]))))}) do w.onQuest(q, objectives) end
+			${explored.map((m, i) => `w.addArea(${m}, 0, 0, 100, 100, ${9900 + i}); w.explore(${9900 + i})`).join('\n')}
 			w.moveTo(${(at || p.at).join(', ')})`,
 		script: `
 			${pack.loads}
@@ -324,7 +326,9 @@ test('placement: accepts the character cannot take yet are not the start, and th
 	const [there] = play({ ...opts, at: [1454, 37.2, 59.6], script });
 	assert.deepEqual({ ...there, travel: undefined }, { at: orgrimmar, bat: 'done', zeppelin: 'done', travel: undefined });
 	assert.doesNotMatch(String(there.travel), /Undercity|zeppelin/, 'at the work: no trip');
-	const [tarren] = play({ ...opts, at: [1424, 56, 20], script });
+	// The bat lands at Undercity's flight master, one Polestar doesn't know this Undead has: it may have it, having
+	// been in Tirisfal Glades (Travel.TaxiExplored).
+	const [tarren] = play({ ...opts, at: [1424, 56, 20], explored: [1420], script });
 	assert.equal(tarren.at, orgrimmar, 'far from the work: still Orgrimmar\'s step, never a via');
 	assert.match(String(tarren.travel), /fly to Undercity.*zeppelin to Orgrimmar/, 'far from the work: the way there is the bat and the zeppelin');
 });

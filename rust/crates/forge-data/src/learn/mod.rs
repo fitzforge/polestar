@@ -776,50 +776,64 @@ fn corrected_fields(c: &V, q: i64) -> FxHashSet<String> {
 
 // ---------------------------------------------------------------- learning
 
+/// Who votes: per session its voter (dense, 0..voters), the server's cohort ([`Head::voter`]) merged with every
+/// contributor the verdicts' `person` says is the same person; `merged`: how many cohorts or contributors the merge
+/// folded into another. Call after [`establish_heads`] (it gives each contributor one cohort).
+pub struct Voters {
+	pub sess_voter: Vec<usize>,
+	pub voters: usize,
+	pub merged: usize,
+}
+
+pub fn voters(heads: &[Head], person: &FxHashMap<String, String>) -> Voters {
+	let mut names: FxHashMap<String, usize> = FxHashMap::default();
+	let mut parent: Vec<usize> = Vec::new();
+	let id = |names: &mut FxHashMap<String, usize>, parent: &mut Vec<usize>, s: String| -> usize {
+		*names.entry(s).or_insert_with(|| {
+			parent.push(parent.len());
+			parent.len() - 1
+		})
+	};
+	fn find(p: &mut [usize], mut i: usize) -> usize {
+		while p[i] != i {
+			p[i] = p[p[i]];
+			i = p[i];
+		}
+		i
+	}
+	let mut base: Vec<usize> = Vec::with_capacity(heads.len());
+	let mut base_voters: FxHashSet<usize> = FxHashSet::default();
+	for h in heads {
+		let a = id(&mut names, &mut parent, h.voter());
+		base_voters.insert(a);
+		if let Some(p) = person.get(&h.contributor) {
+			let b = id(&mut names, &mut parent, format!("person\0{p}"));
+			let (ra, rb) = (find(&mut parent, a), find(&mut parent, b));
+			if ra != rb {
+				parent[ra.max(rb)] = ra.min(rb);
+			}
+		}
+		base.push(a);
+	}
+	let mut dense: FxHashMap<usize, usize> = FxHashMap::default();
+	let sess_voter: Vec<usize> = base
+		.iter()
+		.map(|a| {
+			let r = find(&mut parent, *a);
+			let n = dense.len();
+			*dense.entry(r).or_insert(n)
+		})
+		.collect();
+	let nv = dense.len();
+	Voters { sess_voter, voters: nv, merged: base_voters.len() - nv }
+}
+
 impl Learner<'_> {
 	/// Combines what was read into the snapshot.
 	pub fn finish(mut self, data: &Data, verdicts_meta: (Option<String>, usize, usize), previous: Option<&V>) -> Output {
 		// Who counts: established players, one vote per merged person.
 		let counts = establish_heads(&mut self.heads, self.cfg.establish);
-		let mut names: FxHashMap<String, usize> = FxHashMap::default();
-		let mut parent: Vec<usize> = Vec::new();
-		let id = |names: &mut FxHashMap<String, usize>, parent: &mut Vec<usize>, s: String| -> usize {
-			*names.entry(s).or_insert_with(|| {
-				parent.push(parent.len());
-				parent.len() - 1
-			})
-		};
-		fn find(p: &mut [usize], mut i: usize) -> usize {
-			while p[i] != i {
-				p[i] = p[p[i]];
-				i = p[i];
-			}
-			i
-		}
-		let mut base: Vec<usize> = Vec::with_capacity(self.heads.len());
-		let mut base_voters: FxHashSet<usize> = FxHashSet::default();
-		for h in &self.heads {
-			let a = id(&mut names, &mut parent, h.voter());
-			base_voters.insert(a);
-			if let Some(p) = self.verdicts.person.get(&h.contributor) {
-				let b = id(&mut names, &mut parent, format!("person\0{p}"));
-				let (ra, rb) = (find(&mut parent, a), find(&mut parent, b));
-				if ra != rb {
-					parent[ra.max(rb)] = ra.min(rb);
-				}
-			}
-			base.push(a);
-		}
-		let mut dense: FxHashMap<usize, usize> = FxHashMap::default();
-		let sess_voter: Vec<usize> = base
-			.iter()
-			.map(|a| {
-				let r = find(&mut parent, *a);
-				let n = dense.len();
-				*dense.entry(r).or_insert(n)
-			})
-			.collect();
-		let nv = dense.len();
+		let Voters { sess_voter, voters: nv, merged } = voters(&self.heads, &self.verdicts.person);
 		// EG Link's positions vote as one more counted voter, never vouched (add_eg).
 		let eg_v = nv;
 		let mut counted = vec![false; nv + 1];
@@ -829,7 +843,7 @@ impl Learner<'_> {
 			counted[sess_voter[i]] |= counts[i];
 			is_vouched[sess_voter[i]] |= counts[i] && vouched(&h.voter());
 		}
-		let merged = base_voters.len() - nv;
+
 		let mut frames = self.session_frames.clone();
 		frames.extend(data.frames.iter().map(|(k, v)| (*k, *v)));
 		let ctx = Ctx { data, frames, vouched: is_vouched, min_voters: self.cfg.min_voters };
