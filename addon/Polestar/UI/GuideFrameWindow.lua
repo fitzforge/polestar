@@ -341,7 +341,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			collapsed = collapsed == true
 			if dock.collapsed == collapsed then return true end
 			dock.collapsed, dock.animate = collapsed, true
-			GF.LayoutNavigator(F:GetWidth())
+			if dock.embedded then GF.Layout() else GF.LayoutNavigator(F:GetWidth()) end
 			notifyDock()
 			return true
 		end

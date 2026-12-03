@@ -70,6 +70,10 @@ local f
 local function CC() return UI.ClassCard end
 local function data() return ns.ClassRewards end
 local function window() return UI.GuideFrame and UI.GuideFrame.frame end
+local function embedded()
+	local G = UI.GuideFrame
+	return G and G.Embedded and G.Embedded()
+end
 
 local function hasBit(mask, b)
 	return type(mask) == "number" and type(b) == "number" and b > 0 and floor(mask / b) % 2 == 1
@@ -516,7 +520,7 @@ local function build()
 	f:Hide()
 	f:SetMovable(true)
 	ns.DragWindow(f, f, {
-		locked = function() return ns.DragLocked() end,
+		locked = function() return embedded() or ns.DragLocked() end,
 		onStop = function(self)
 			local p = ns.Get("toasts.headsup.pos")
 			local point = type(p) == "table" and type(p[1]) == "string" and p[1] or CT.FREE_AT[1]
@@ -534,7 +538,9 @@ local function build()
 		-- layer, with the window still open) hides both and keeps the card.
 		w:HookScript("OnHide", function(self) if f and not self:IsShown() then f:Hide() end end)
 		w:HookScript("OnShow", function() if CT.current then CT.Place(true) end end)
-		w:HookScript("OnSizeChanged", function() if f:IsShown() then CT.Place(false) end end)
+		w:HookScript("OnSizeChanged", function()
+			if f:IsShown() and not embedded() then CT.Place(false) end
+		end)
 	end
 	-- The gamepad (UI/Gamepad.lua): a card shows on its own, so it waits for
 	-- the focus binding before it takes the gamepad; then the D-pad walks its
@@ -566,7 +572,7 @@ local function sameCovers(a, b)
 end
 ns.On("QUEST_BUTTONS_PLACED", function()
 	if not (f and f:IsShown()) then return end
-	if CT.side == "free" and CT.PlaceSetting() == "free" then return end
+	if CT.side == "embedded" or (CT.side == "free" and CT.PlaceSetting() == "free") then return end
 	local B = ns.QoL and ns.QoL.Buttons
 	if placedCovers and B and B.Covers and sameCovers(B.Covers(), placedCovers) then return end
 	CT.Place(false)
@@ -658,7 +664,7 @@ end
 -- these") and the close button; its other lines are the tooltip's
 -- (CT.CompactTip). Later is the close button's.
 local CPAD, CRING = 8, 24
-local function compactLayout(f, width)
+local function compactLayout(f, width, inline)
 	local m = f.psModel or {}
 	local stripe = Theme.House("cardFacts") and 0 or STRIPE
 	f:SetWidth(width)
@@ -667,12 +673,15 @@ local function compactLayout(f, width)
 	for _, p in ipairs({ f.Head, f.Giver, f.Route, f.Badge, f.Rule, f.Later, f.More, f.Off, f.SpellMore }) do p:Hide() end
 	-- The row of icons is the full card's: its spells and items are in the tooltip's lines.
 	for _, b in ipairs(f.SpellRow) do b:Hide() end
-	local act = (m.act and f.Act) or (m.guideId and f.Open) or f.ShowMe
+	local act = (m.act and f.Act) or (m.guideId and f.Open) or (not inline or not m.noAct) and f.ShowMe
 	for _, b in ipairs({ f.Act, f.Open, f.ShowMe }) do b:SetShown(b == act) end
 	-- The full card may have wrapped this button taller: back to one line.
-	fitButton(act, math.huge)
+	if act then fitButton(act, math.huge) end
 	f.Extra:SetShown(m.more ~= nil or m.off ~= nil)
-	local h = max(CRING, act:GetHeight(), f.Close:GetHeight())
+	local titleX = CPAD + stripe + CRING + 8
+	local rightW = 6 + f.Close:GetWidth() + (f.Extra:IsShown() and f.Close:GetWidth() + 2 or 0)
+	local secondRow = inline and act and width - rightW - act:GetWidth() - titleX - 14 < 80
+	local h = max(CRING, not secondRow and act and act:GetHeight() or 0, f.Close:GetHeight())
 	local mid = -(CPAD + h / 2)
 	f.Ring:ClearAllPoints()
 	f.Ring:SetPoint("LEFT", f, "TOPLEFT", CPAD + stripe, mid)
@@ -685,13 +694,22 @@ local function compactLayout(f, width)
 		f.Extra:SetPoint("RIGHT", f.Close, "LEFT", -2, 0)
 		right = f.Extra
 	end
-	act:ClearAllPoints()
-	act:SetPoint("RIGHT", right, "LEFT", -6, 0)
+	local extra = 0
+	if act then
+		act:ClearAllPoints()
+		if secondRow then
+			fitButton(act, width - CPAD * 2 - stripe)
+			act:SetPoint("TOPLEFT", f, "TOPLEFT", CPAD + stripe, -CPAD - h - 4)
+			extra = act:GetHeight() + 4
+		else
+			act:SetPoint("RIGHT", right, "LEFT", -6, 0)
+		end
+	end
 	f.Title:SetWordWrap(false)
 	f.Title:ClearAllPoints()
-	f.Title:SetPoint("LEFT", f, "TOPLEFT", CPAD + stripe + CRING + 8, mid)
-	f.Title:SetPoint("RIGHT", act, "LEFT", -8, 0)
-	f:SetHeight(floor(CPAD * 2 + h + 0.5))
+	f.Title:SetPoint("LEFT", f, "TOPLEFT", titleX, mid)
+	f.Title:SetPoint("RIGHT", not secondRow and act or right, "LEFT", -8, 0)
+	f:SetHeight(floor(CPAD * 2 + h + extra + 0.5))
 end
 
 function layout(f, width, forceCompact)
@@ -928,6 +946,52 @@ end
 
 -- The room between the card and the window's drawing.
 local GAP = 4
+local BANNER_INSET = 4
+
+-- An embedded host owns the drawer. Keep the heads-up inside the guide's
+-- frame so it shares the drawer's clipping and visibility, and return the
+-- exact height to the guide layout rather than reserving outside space.
+function CT.LayoutEmbedded(width)
+	if not f then return 0 end
+	if not embedded() then
+		if CT.side == "embedded" then
+			f:SetParent(ns.UIParent)
+			f.psBare = nil
+			f.psBannerBG:Hide()
+			CT.side = nil
+			Theme.Repaint(f)
+			if CT.current then CT.Place(false) end
+		end
+		return 0
+	end
+	local w = window()
+	local _, collapsed = UI.GuideFrame.DockToggle()
+	if not (CT.current and w and w:IsShown()) or collapsed then
+		f:Hide()
+		return 0
+	end
+	if CT.side ~= "embedded" then
+		CT.side, placedCovers, placedRoom, placedEdge = "embedded", nil, 0, nil
+		Anim.Stop(f, "offset")
+		Anim.Stop(f, "alpha")
+		f:SetParent(w)
+		f:SetScale(1)
+		f:SetClampedToScreen(false)
+		f.psBare = true
+		Theme.Repaint(f)
+		if not f.psBannerBG then f.psBannerBG = W.Fill(f, "panelAlt", "BACKGROUND") end
+		f.psBannerBG:Show()
+	end
+	f:SetFrameStrata(w:GetFrameStrata())
+	f:SetFrameLevel(w:GetFrameLevel() + 1)
+	local TS = looks()
+	f:SetAlpha(TS and TS.Alpha("headsup") or 1)
+	f.psCompactLayout = true
+	compactLayout(f, width - BANNER_INSET * 2, true)
+	Anim.Anchor(f, "TOPLEFT", w, "TOPLEFT", BANNER_INSET, -BANNER_INSET)
+	f:Show()
+	return f:GetHeight() + BANNER_INSET * 2
+end
 
 -- Put the card on the window: above its top edge, or under its bottom one
 -- when the screen has no room above (toasts.headsup.place "below": under it,
@@ -946,6 +1010,10 @@ function CT.Place(animate)
 	if not (f and w and CT.current) then return end
 	if not w:IsShown() then
 		f:Hide()
+		return
+	end
+	if embedded() then
+		UI.GuideFrame.Layout()
 		return
 	end
 	local TS = looks()
@@ -1092,10 +1160,11 @@ end
 local laidRoom = 0
 local function relayout()
 	local room = CT.Reserved()
-	if room == laidRoom then return end
+	if room == laidRoom and not embedded() then return end
 	laidRoom = room
 	local G = UI.GuideFrame
 	if not (G and G.Layout and G.frame) then return end
+	if embedded() then G.Layout(); return end
 	local goals = G.parts and G.parts.goals
 	local capped = goals and goals.psOver
 	if not capped and G.CapHeight and G.frame:GetHeight() + room <= G.CapHeight() + 0.5 then return end
@@ -1237,7 +1306,7 @@ function CT.ShowCard(m)
 	CT.current = m
 	fillCard(f, m)
 	CT.Place(not wasShown)
-	relayout()
+	if not embedded() then relayout() end
 	if not wasShown and f:IsShown() and not m.quiet then
 		local C = CC()
 		if ns.Get("ui.classCardSound") and C.GameSoundOn() then

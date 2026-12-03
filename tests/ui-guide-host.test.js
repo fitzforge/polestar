@@ -90,3 +90,69 @@ test('a narrow dock scrolls the active tab into view', () => {
 	`);
 	assert.deepEqual(out, { overflowing: true, scrolledToActive: true, clampedAtStart: true });
 });
+
+test('an embedded guide places its heads-up inside, above all guide controls', () => {
+	const out = run(`
+		local CT = Polestar.UI.ClassToast
+		host:SetPoint("TOPLEFT", UIParent, "TOPLEFT", 650, -300)
+		local calls, h = 0, 0
+		local function changed(height) calls, h = calls + 1, height end
+		Polestar.Set("ui.barsBottom", true)
+		Polestar.Set("ui.growUp", true)
+		CT.ShowCard({ title = "Defensive Stance", guideId = "class/warrior", quiet = true })
+		dock.Mount("test-host", host, 220, 280, changed, false, nil, true)
+		stub.advance(0.2)
+		local banner = CT.frame
+		local strip = GF.parts.strip
+		local _, stripParent, _, _, offset = strip:GetPoint(1)
+		local before = {
+			visible = banner:IsVisible(), inline = banner:GetParent() == F and CT.side == "embedded",
+			aboveBars = stripParent == F and offset <= -banner:GetHeight(),
+			reservation = CT.Reserved() == 0, measured = calls > 0 and h == F:GetHeight() and h <= 280,
+			action = banner.Open:IsShown()
+		}
+		host:Hide()
+		local hidden = not banner:IsVisible()
+		host:Show()
+		local restored = banner:IsVisible()
+		dock.Unmount("test-host")
+		local floating = banner:IsVisible() and banner:GetParent() ~= F and CT.side ~= "embedded"
+		dock.Mount("test-host", host, 220, 280, changed, false, nil, true)
+		stub.advance(0.2)
+		banner.Close:Click()
+		stub.advance(0.2)
+		local _, _, _, _, y = strip:GetPoint(1)
+		emit({ before = before, hidden = hidden, restored = restored, floating = floating,
+			dismissed = not banner:IsShown() and y == 0 })
+	`);
+	assert.deepEqual(out, { before: { visible: true, inline: true, aboveBars: true, reservation: true, measured: true,
+		action: true }, hidden: true, restored: true, floating: true, dismissed: true });
+});
+
+
+test('the narrow embedded banner fits a long action and gives its room back on collapse', () => {
+	const out = run(`
+		local CT = Polestar.UI.ClassToast
+		host:SetPoint("TOPLEFT", UIParent, "TOPLEFT", 650, -300)
+		dock.Mount("test-host", host, 200, 200, noChange, false, noChange, true)
+		CT.ShowCard({ title = "Defensive Stance", quiet = true,
+			act = { text = "In einer neuen Registerkarte öffnen und aktuelle Auswahl behalten", run = noChange } })
+		stub.advance(0.2)
+		local banner, strip = CT.frame, GF.parts.strip
+		local function offset()
+			local _, _, _, _, y = strip:GetPoint(1)
+			return y
+		end
+		local _, _, actionPoint = banner.Act:GetPoint(1)
+		local fits = banner.Act:IsShown() and actionPoint == "TOPLEFT"
+			and banner.Act:GetWidth() < banner:GetWidth() and offset() < -banner:GetHeight()
+		dock.Collapse("test-host", true)
+		local collapsed = not banner:IsShown() and offset() == 0
+		dock.Collapse("test-host", false)
+		local expanded = banner:IsShown() and offset() < 0
+		CT.ShowCard({ title = "Heads-up only", quiet = true, noAct = true })
+		local noAct = not banner.Act:IsShown() and not banner.Open:IsShown() and not banner.ShowMe:IsShown()
+		emit({ fits = fits, collapsed = collapsed, expanded = expanded, noAct = noAct })
+	`);
+	assert.deepEqual(out, { fits: true, collapsed: true, expanded: true, noAct: true });
+});

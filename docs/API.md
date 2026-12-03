@@ -157,7 +157,8 @@ unmounting are refused during combat lockdown. The host receives
 `changed(height, animate, naturalHeight)` when the visible or preferred
 height changes. A hidden guide reports zero. If supplied, `toggle` is the
 host's click handler for changing the collapsed state. `embedded` selects
-tighter in-window spacing.
+tighter in-window spacing and places heads-up alerts in a banner above the
+guide controls. The banner counts toward the reported height.
 
 The supported control IDs are `skip-grey-quests`, `accept-guide-quests`,
 `turn-in-guide-quests`, `arrow-to-follower` and `compact-guide`.
