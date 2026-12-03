@@ -1272,10 +1272,11 @@ function ns.StartDrag(handle, frame, opts, x0, y0)
 	return true
 end
 
--- ns.StopDrag(keepPosition): end the move at the pointer, or keep the last
--- position if the frame can no longer move (onStop after a move).
-function ns.StopDrag(keepPosition)
-	if not dragging then return end
+-- ns.StopDrag(keepPosition, handle): end the move at the pointer, or keep the
+-- last position if the frame can no longer move (onStop after a move, so a
+-- moved frame's spot is saved). With `handle`, only a move from that handle.
+function ns.StopDrag(keepPosition, handle)
+	if not dragging or (handle and dragging.handle ~= handle) then return end
 	if not keepPosition then dragTo(dragging) end
 	dragEnd()
 end

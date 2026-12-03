@@ -1625,6 +1625,7 @@ local function applyAlpha()
 	if takesMouse == frame:IsMouseEnabled() then return end
 	frame:EnableMouse(takesMouse)
 	if not takesMouse then
+		ns.StopDrag(true, frame) -- a move under way ends where it is, saved
 		mover:Hide()
 		if GameTooltip:GetOwner() == frame then GameTooltip:Hide() end
 	end
