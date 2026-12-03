@@ -104,7 +104,7 @@ test('Atlas guidePlace re-shows a Journey frame hidden by foot when switching ba
 	assert.equal(out.inFolded, true, 'folded shows the frame even without caller pre-showing');
 });
 
-test('Atlas keeps progress at the window foot in Journey foot style', () => {
+test('Atlas keeps progress at the visible foot through Journey and XP changes', () => {
 	const [out] = runAddon({
 		stubs: ['stub_world.lua', 'stub_ui.lua'],
 		addons: ['Polestar', 'Polestar_Skins'],
@@ -113,21 +113,48 @@ test('Atlas keeps progress at the window foot in Journey foot style', () => {
 			Polestar.Set("ui.skin", "atlas")
 			Polestar.Theme.SetLayout("atlas")
 			uistub.setGuide("forever/alliance/human/01-elwynn-forest", 2)
-			local p = Polestar.Theme.GuideParts()
-			local function position(style)
-				Polestar.Set("guideWindow.journeyStyle", style)
+			local p, GF = Polestar.Theme.GuideParts(), Polestar.UI.GuideFrame
+			local function position()
+				GF.Layout()
 				stub.advance(0.2)
 				for _, r in ipairs({ p.nav:GetRegions() }) do
 					if r:GetObjectType() == "Texture" and r:IsShown() and r:GetHeight() == 2 then
 						local point, relative, relativePoint = r:GetPoint(1)
-						if point == "BOTTOMLEFT" then return relative == p.window and relativePoint == "BOTTOMLEFT" end
+						local stripPoint, stripRelative, stripRelativePoint = relative:GetPoint(1)
+						if point == "BOTTOMLEFT" then
+							return { anchor = relative == p.window and "window" or relative == p.nav and "nav" or "strip",
+								below = p.window.psBelow or 0, stripHeight = relative ~= p.window and relative ~= p.nav and relative:GetHeight() or 0,
+								stripParent = relative:GetParent() == p.window, stripAttached = stripPoint == "TOPLEFT" and stripRelative == p.window and stripRelativePoint == "BOTTOMLEFT", relativePoint = relativePoint }
+						end
 					end
 				end
-				return false
+				return { anchor = "missing" }
 			end
-			emit({ foot = position("foot"), folded = position("folded"), again = position("foot") })`,
+			Polestar.Set("guideWindow.journeyStyle", "foot")
+			local noRoute = position()
+			${LEGS}
+			Polestar.Fire("ROUTE_CHANGED", LEGS)
+			Polestar.UI.GuideFrame.Render()
+			local strip = position()
+			GF.xp.psHas = true
+			local xp = position()
+			Polestar.Set("guideWindow.journeyStyle", "folded")
+			local folded = position()
+			Polestar.Set("guideWindow.journeyStyle", "foot")
+			GF.xp.psHas = false
+			local again = position()
+			emit({ noRoute = noRoute, strip = strip, xp = xp, folded = folded, again = again })`,
 	}).emitted;
-	assert.equal(out.foot, true, 'foot style draws progress at the window bottom');
-	assert.equal(out.folded, false, 'folded keeps the title progress');
-	assert.equal(out.again, true, 'switching back restores the bottom progress');
+	assert.equal(out.noRoute.anchor, 'window', 'without a route the edge stays on the window');
+	assert.equal(out.noRoute.below, 0);
+	assert.equal(out.strip.below, 28, 'the chips add a strip below the window');
+	assert.equal(out.strip.anchor, 'strip', 'the edge follows the chips strip');
+	assert.equal(out.strip.relativePoint, 'BOTTOMLEFT');
+	assert.equal(out.strip.stripHeight, 28, 'the anchored strip is 28 pixels high');
+	assert.equal(out.strip.stripParent, true, 'the strip belongs to the window');
+	assert.equal(out.strip.stripAttached, true, 'the strip hangs from the window bottom');
+	assert.equal(out.xp.below, 0, 'the XP row holds the chips without a strip');
+	assert.equal(out.xp.anchor, 'window', 'the edge returns to the window with an XP row');
+	assert.equal(out.folded.anchor, 'nav', 'folded shows progress on the title bar');
+	assert.equal(out.again.anchor, 'strip', 'switching back restores the strip edge');
 });

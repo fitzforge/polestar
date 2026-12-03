@@ -2649,7 +2649,7 @@ on("guideLayout", function(parts)
 end)
 
 -- The top bar fills as the guide goes, except in Journey's foot style where
--- the accent edge runs along the window's bottom. The progress bar setting
+-- the accent edge runs along the visible foot. The progress bar setting
 -- turns it off; the transparent window has no bar to fill.
 on("guideProgress", function(foot, frac)
 	local parts = Theme.GuideParts and Theme.GuideParts()
@@ -2686,7 +2686,9 @@ on("guideProgress", function(foot, frac)
 	own.fill:SetVertexColor(r, g, b, 0.10)
 	own.edge:ClearAllPoints()
 	if inFoot then
-		own.edge:SetPoint("BOTTOMLEFT", parts.window, "BOTTOMLEFT", seam, seam)
+		local bottom = store(parts.window).bottom
+		local visibleFoot = bottom and bottom:IsShown() and bottom or parts.window
+		own.edge:SetPoint("BOTTOMLEFT", visibleFoot, "BOTTOMLEFT", seam, seam)
 	else
 		own.edge:SetPoint("BOTTOMLEFT", nav, "BOTTOMLEFT", l, 0)
 	end
