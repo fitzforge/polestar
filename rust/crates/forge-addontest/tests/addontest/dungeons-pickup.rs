@@ -3875,6 +3875,47 @@ emit({ got = got, other = other, rotation = Polestar.Codex.Quest(90900).rotation
 	assert_eq!(out["other"], false, "a quest of no rotation stays required");
 }
 
+// #5228 (Besmer, Zul'Farrak's pick-up guide): Fahrad offers Fool Me Twice only once a letter has come, which arrives
+// in a capital city's mailbox after the earlier Rogue quests, and the guide sent a level 49 rogue to Ravenholdt with
+// nothing to take. A quest the Codex marks byLetter keeps its accept, required, and the goal itself says how the
+// letter comes; another quest's accept stays as it was.
+#[test]
+fn a_quest_offered_after_a_letter_says_so_on_its_accept_5228() {
+	let (codex, inputs) = fixture_parts();
+	let mut c = codex.clone();
+	let mut i = inputs.clone();
+	c["npcs"]["6707"] = sideless_npc(6707, "Fahrad", 1421, 60, 40);
+	c["quests"]["80526"] = page_quest(80526, "Fool Me Twice", Value::Null, 6707, 6707);
+	c["quests"]["80526"]["xp"] = json!(470);
+	c["quests"]["80526"]["byLetter"] = json!(true);
+	i["forever"]["quests"]["80526"] = json!({ "area": 209, "xp": 470 });
+	let own = pack_of(&c, &i);
+	let out = run(
+		&own,
+		&k(r#"
+local accept, other
+for _, s in ipairs((D.PickupGuide("{KEY}") or { steps = {} }).steps) do
+	for _, g in ipairs(s.goals) do
+		if g.t == "accept" and g.quest == 80526 then accept = g end
+		if g.t == "accept" and g.quest == 1010 then other = g end
+	end
+end
+local function lettered(g) return type(g.note) == "string" and g.note:find("letter", 1, true) ~= nil end
+emit({ found = accept ~= nil, optional = accept and accept.optional or false, note = accept and accept.note or false,
+	flag = Polestar.Codex.Quest(80526).byLetter or false, other = other == nil and "none" or lettered(other) })"#),
+		Opts::default(),
+	)
+	.remove(0);
+	assert_eq!(out["found"], true, "{out}");
+	assert_eq!(out["flag"], true, "the Codex carries the flag");
+	assert_eq!(out["optional"], false, "the quest stays to do");
+	assert_eq!(
+		out["note"], "Offered only after a letter: once you have the level and the earlier quests, visit a capital city and the letter arrives in its mailbox.",
+		"on the goal, which compact mode shows"
+	);
+	assert_eq!(out["other"], false, "a quest with no letter keeps its accept as it was");
+}
+
 // #3138 (Meta): Zorbin Fandazzle sells only once Zapped Giants is handed in, and the bags-full stop sent a player to
 // him before that. Codex.WithRole("vendor") and ("repair") leave out an NPC whose `vendorAfter` quest isn't done, and
 // take him back after the hand-in.

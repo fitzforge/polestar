@@ -5002,6 +5002,18 @@
 		],
 		"note": "The Eye of Bhossca (C's second job, the Dead Drop near Pyrewood Village) comes with C's letter, which arrives in a capital city's mailbox at level 30 once the horn job is done; only then does the Dead Drop offer it. The merged data lists a minimum of 25, so the Rogue guide and the class-quest heads-up offered it five levels early."
 	},
+	"80526": {
+		"set": {
+			"byLetter": true
+		},
+		"source": [
+			{
+				"kind": "in-game-check",
+				"ref": "#5228 (Besmer, 0.4.4.2): a level 49 Skyborne Rogue with C's jobs (The Horn of Xelthos 78307, The Eye of Bhossca 78699) handed in was not offered Fool Me Twice by Fahrad; after a visit to a capital city a letter arrived in the mailbox, and only then did Fahrad offer it. The minimum level of 45 in the data is right"
+			}
+		],
+		"note": "Fool Me Twice (Fahrad, Ravenholdt Manor; it leads to The Talisman of Kazdor 80411 in Zul'Farrak) comes after a letter, like C's jobs before it: once the earlier Rogue class quests are done, the letter arrives in the mailbox on the next visit to a capital city, and only then does Fahrad offer it. No game call tells whether the letter has come, so Zul'Farrak's pick-up guide and the combined dungeon pick-ups sent rogues to Ravenholdt with nothing to take; the flag puts that on the accept."
+	},
 	"78830": {
 		"set": {
 			"classes": null,

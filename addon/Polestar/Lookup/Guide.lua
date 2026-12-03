@@ -52,7 +52,9 @@
 --       preTitles), so the Engine tells "Requires X first" when the route no
 --       longer brings X, and a giver's window that does not list the quest
 --       for that reason passes it (#1406: Gryan Stoutmantle's The Defias
---       Brotherhood after The Defias Traitor's step was skipped)
+--       Brotherhood after The Defias Traitor's step was skipped); a quest
+--       offered only once a letter has come (byLetter, #5228) gets a note
+--       on the goal saying how the letter comes
 --   Lookup.SpawnZ(kind, id, point) -> z | nil
 --       the height of NPC or object `id`'s Codex spawn at point { map, x, y, f }
 --       (kind "npc" | "object"): its spawn on that map and frame nearest the
@@ -582,6 +584,15 @@ function Lookup.AcceptPre(goal, q)
 		title(parent)
 	end
 	goal.preTitles = titles
+	-- A quest its giver offers only once a letter has come (the Codex's
+	-- byLetter: Fahrad's Fool Me Twice, #5228): the letter reaches the
+	-- mailbox on a visit to a capital city after the level and the earlier
+	-- quests, which no game call shows, so the goal itself says so (compact
+	-- mode folds the step's tip away). The quest stays to do.
+	if q and q.byLetter then
+		local text = L["Offered only after a letter: once you have the level and the earlier quests, visit a capital city and the letter arrives in its mailbox."]
+		goal.note = goal.note and (text .. " " .. goal.note) or text
+	end
 	return goal
 end
 
