@@ -1305,29 +1305,16 @@ fn skins_forever_s_progress_bar_draws_its_own_fill_to_the_bar_s_value_the_frame_
 		local big = Polestar.Widgets.Checkbox(UIParent, function() end); big:SetSize(18, 18)
 		T.SKIN_PAINT.forever.checkbox(big)
 		out.tick = { small = small.psSkin.kit.check:GetWidth(), big = big.psSkin.kit.check:GetWidth() }
-		-- the border's frame under the window's content; the rows clear of it
+		-- Forever's guide window floats frameless (no outer edge frame, unboxed goals).
 		local F = PolestarGuideFrame
-		out.edgeLevel = F.psSkin.kit.edge:GetFrameLevel() - F:GetFrameLevel()
-		do
-			local p, rel, rp = F.psSkin.kit.edge:GetPoint(1)
-			out.edgeTop = { p, rel == F, rp }
-		end
+		out.edgeShown = F.psSkin and F.psSkin.kit and F.psSkin.kit.edge and F.psSkin.kit.edge:IsShown() or false
 		out.pad = { T.Metric("guidePad", 14), T.Metric("guideLitInset", 4) }
-		local lit, row
+		local lit
 		for _, r in ipairs(GF.rows or {}) do
 			local t = r.psSkin and r.psSkin.kit and r.psSkin.kit.rowLit
-			if t and t:IsShown() then lit, row = select(4, t:GetPoint(1)), r end
+			if t and t:IsShown() then lit = select(4, t:GetPoint(1)) end
 		end
 		out.lit = lit or false
-		-- the lit goal's tick box: its art's right edge, and the text's top, in the row
-		if row then
-			local cx = select(4, row.Check:GetPoint(1))
-			local art = row.Check.psSkin.kit.check:GetWidth()
-			out.tickRight = cx + (art - row.Check:GetWidth()) / 2
-			out.textTop = select(5, row.Text:GetPoint(1))
-			local p, _, rp, _, y = row.Check:GetPoint(1)
-			out.tickAnchor = { p, rp, y }
-		end
 		-- to Hearth: the game's bar put away, the house's slim line in its place, Hearth's own sizes
 		Polestar.Set("ui.skin", "hearth")
 		out.hearth = { bar = b:IsShown(), line = GF.parts.foot.Line:IsShown(), lineH = GF.parts.foot.Line:GetHeight(),
@@ -1347,13 +1334,9 @@ fn skins_forever_s_progress_bar_draws_its_own_fill_to_the_bar_s_value_the_frame_
 	assert_eq!(out["cap"], json!([16.5]), "the 33-pixel 2x cap drawn 16.5 wide");
 	assert_eq!(out["tick"]["big"], 26, "the Settings panel box as before");
 	assert!((out["tick"]["small"].as_f64().unwrap() - 15.0 * 26.0 / 18.0).abs() < 1e-9, "a 15 box: the art in the same proportion");
-	assert_eq!(out["edgeLevel"], 0, "the border's frame at the window's level: the content draws over its inner shade");
-	assert_eq!(out["edgeTop"], json!(["TOPLEFT", true, "TOPLEFT"]), "the border runs round the whole window, tab strip included (#312)");
-	assert_eq!(out["pad"], json!([18, 10]), "Forever pads its rows and the lit goal clear of the border");
-	assert_eq!(out["lit"], 10, "the current goal lit 10 in");
-	assert!(out["tickRight"].as_f64().unwrap() <= -(10.0 + 10.0), "the tick box's art ends 10 or more inside the lit goal's outline ({})", out["tickRight"]);
-	assert_eq!(out["tickAnchor"], json!(["RIGHT", "RIGHT", 0]), "the tick box on the row's middle");
-	assert_eq!(out["textTop"], -8, "the lit goal's lines start 8 below its top, not 4");
+	assert_eq!(out["edgeShown"], false, "Forever's guide window floats frameless with no outer edge frame");
+	assert_eq!(out["pad"], json!([10, 4]), "Forever uses compact Quest Tracker padding");
+	assert_eq!(out["lit"], false, "Forever's goal rows float unboxed");
 	assert_eq!(out["hearth"], json!({ "bar": false, "line": true, "lineH": 3, "pad": 12, "lit": 4 }), "Hearth: the game's bar put away, the house's slim line, its own sizes");
 }
 

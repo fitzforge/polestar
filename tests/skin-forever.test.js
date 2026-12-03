@@ -184,6 +184,14 @@ local gKit = grp.psSkin and grp.psSkin.kit or {}
 local _, _, _, grpAlpha = grp.psSkin.bg:GetVertexColor()
 local grpSlimTex = gKit.slim and gKit.slim[1] and gKit.slim[1]:GetTexture() or ""
 
+-- Search dropdown rows ("listLit") still light with Forever's Options_List_Active,
+-- while guide goal rows (nil / "rowLit") stay unboxed.
+local listRow = CreateFrame("Button", nil, win)
+local listLitOk = Theme.KitRowLit(listRow, true, "listLit", 4)
+local listLitTex = listRow.psSkin and listRow.psSkin.kit and listRow.psSkin.kit.listLit and listRow.psSkin.kit.listLit:GetTexture() or ""
+local goalRow = CreateFrame("Button", nil, win)
+local goalLitOk = Theme.KitRowLit(goalRow, true, nil, 4)
+
 -- Real Options shell tabs (flush = false) still draw Options_Tab art.
 W.ShellTabs(win, { { key = "a", label = "One" }, { key = "b", label = "Two" } }, "a", function() end)
 local bigTab = win.tabButtons and win.tabButtons[1]
@@ -211,6 +219,9 @@ emit({
 	pnMenuBgShown = pnMenuBgShown,
 	grpAlpha = grpAlpha or 0,
 	grpSlimTex = grpSlimTex,
+	listLitOk = listLitOk,
+	listLitTex = listLitTex,
+	goalLitOk = goalLitOk,
 	bigTabShown = btKit.tabArt and btKit.tabArt[1] and btKit.tabArt[1]:IsShown() or false,
 	legibility = Theme.Legibility(Theme.Palette()),
 })`,
@@ -236,6 +247,9 @@ emit({
 	assert.equal(out.pnMenuBgShown, false, 'Play next card does not wear chamfered menu art');
 	assert.ok(out.grpAlpha > 0 && out.grpAlpha < 0.5, `Settings group box uses subtle translucent tint (got alpha=${out.grpAlpha})`);
 	assert.match(out.grpSlimTex, /UI-Frame-Inner/, 'Settings group box uses thin UI-Frame-Inner border with no dark matte');
+	assert.equal(out.listLitOk, true, 'Search dropdown rows draw Forever list highlight');
+	assert.match(out.listLitTex, /Options_List_Active/, 'Search dropdown rows use Options_List_Active');
+	assert.equal(out.goalLitOk, false, 'Guide goal rows stay unboxed under Forever');
 	assert.equal(out.bigTabShown, true, 'big-window tabs keep Options_Tab art');
 	assert.ok(out.legibility >= 1, `Forever palette meets legibility floor (got ${out.legibility})`);
 });

@@ -1686,7 +1686,9 @@ function Theme.KitRowLit(r, shown, key, inset)
 		draw(t, kit, kit.navLit)
 		return true
 	end
-	local what = (key == "navLit" and kit.navLit) or kit.rowFlat or kit.rowLit
+	local what = (key == "navLit" and kit.navLit)
+		or (key == "listLit" and (kit.rowFlat or kit.navLit or kit.rowLit))
+		or kit.rowFlat or kit.rowLit
 	if not what then
 		hideKey(r, key)
 		return false
