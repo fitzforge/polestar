@@ -623,9 +623,10 @@ GF.Part(function(GF)
 	end
 
 	-- The icon a goal row wears in place of its verb's glyph (the game's own art), or nil for the glyph: a craft's or
-	-- learn step's recipe item, or, with none, its recipe's spell; in a profession guide also its materials (collect,
-	-- buy, the Auction House), the item a use or equip step uses, the spell a cast or buff step casts, the profession's
-	-- own icon on a learn-the-profession step and a station's art (a gathering step's action row wears what it yields,
+	-- learn step's recipe item, or, with none, its recipe's spell; in every guide the item a Use row uses, a collect
+	-- collects and an item-started accept starts (UI/RowItems.lua); in a profession guide also its materials (buy, the
+	-- Auction House), the item an equip step equips, the spell a cast or buff step casts, the profession's own icon on
+	-- a learn-the-profession step and a station's art (a gathering step's action row wears what it yields,
 	-- GF.PaintGatherRow; the profession's icon is the skill line's). The glyph stays only where the client gives nothing.
 	function GF.GoalIcon(goal)
 		local C = ns.Compat
@@ -637,6 +638,8 @@ GF.Part(function(GF)
 			local item = GF.RecipeItem(goal)
 			return (item and C.ItemIcon and C.ItemIcon(item)) or (C.SpellIcon and C.SpellIcon(recipe)) or nil
 		end
+		local own = UI.RowItems and UI.RowItems.Art(goal)
+		if own then return own end
 		local E = Engine()
 		if not (E and E.GuideKind and E.GuideKind() == "profession") then return nil end
 		local t, item = goal.t, type(goal.item) == "number" and goal.item or nil
@@ -885,7 +888,9 @@ GF.Part(function(GF)
 	local function rowClick(row, button)
 		local goal = row.psGoal
 		if not goal then return end
-		-- A quest's line: a middle-click shows it in the quest log, a shift-click links it in chat (#2545).
+		-- A row naming an item: a shift-click links the item (UI/RowItems.lua). A quest's line: a middle-click shows it
+		-- in the quest log, a shift-click links it in chat (#2545).
+		if UI.RowItems and UI.RowItems.NameClick(goal, button) then return end
 		if ns.QuestRowClick and ns.QuestRowClick(goal.quest, button) then return end
 		if button == "RightButton" then
 			if not rowMenu(row) then toggleGoal(row) end
@@ -931,6 +936,8 @@ GF.Part(function(GF)
 		r.Icon = r:CreateTexture(nil, "ARTWORK")
 		r.Icon:SetSize(ICON, ICON)
 		r.Icon:SetPoint("CENTER", r, "TOPLEFT", PAD + ICON / 2, -GF.GlyphY())
+		-- The hit area of the item the row may name (UI/RowItems.lua), made with the row.
+		if UI.RowItems then UI.RowItems.Attach(r) end
 		r.Text = GF.SizeAs(T(r, "goal", "text"), "goal", 0)
 		r.Text:SetWordWrap(true)
 		r.Text:SetJustifyV("TOP")
@@ -1111,6 +1118,9 @@ GF.Part(function(GF)
 				W.Color(r.Icon, done and "success" or (current and "accent" or "textDim"))
 			end
 		end
+		-- The item a row names: its icon greyed while the item is not in the bags, the hit area over it (its tooltip,
+		-- its link, and on the live window its use).
+		if UI.RowItems then UI.RowItems.Dress(r, goal, GF.live) end
 		-- The game's looks light the goal to do now with their own art.
 		r.psKitLit = Theme.KitRowLit(r, current and not done and not skipped and not transparent(), nil, GF.LookSpace("litInset", Theme.Metric("guideLitInset", 4))) or nil
 		-- A profession guide's counted row (a skill row's "1/15": goal.countText, its text no "until 15"; a get's, a
@@ -1169,6 +1179,12 @@ GF.Part(function(GF)
 		end
 		-- An unavailable quest's reason names its giver already.
 		if who and not goal.unavailable then sub = sub and (who .. "  \194\183  " .. sub) or who end
+		-- A Use row whose item is not in the bags says so first (UI/RowItems.lua): its greyed icon does nothing.
+		local missing = UI.RowItems and UI.RowItems.Missing(goal)
+		if missing then
+			missing = "|c" .. Theme.Hex("warning") .. missing .. "|r"
+			sub = sub and (missing .. "\n" .. sub) or missing
+		end
 		UI.SetCounted(r.Sub, sub or "")
 		r.Sub:SetShown(sub ~= nil)
 		-- An unavailable quest's reason, or an accept's notice, is the point of the line: keep it readable.
@@ -2371,6 +2387,13 @@ GF.Part(function(GF)
 		empty.LeftOut:Show()
 	end
 
+	-- Whether the player stands in the zone of the guide the complete page offers to play next (its
+	-- Play next card's, empty.psNextZone: nil with none) -> bool; the page's heading follows it (#4836).
+	function GF.InNextZone()
+		local zone, C = rawget(empty, "psNextZone"), ns.Compat
+		return zone ~= nil and C.GetUnitZone ~= nil and C.GetUnitZone("player") == zone
+	end
+
 	local function setEmpty(kind)
 		state = kind
 		local E, G = Engine(), ns.Guides
@@ -2382,6 +2405,7 @@ GF.Part(function(GF)
 		if free then free:Hide() end
 		empty.LeftOut:Hide()
 		if GF.PlayNext then GF.PlayNext.Hide() end
+		empty.psNextZone = nil
 		local glyph, color = "emblem", "accent"
 		if kind == "noguides" and UI.Packs and UI.Packs.OursSwitchedOff() then
 			-- Our own guides switched off on the Community guides page: one
@@ -2557,6 +2581,14 @@ GF.Part(function(GF)
 			elseif nextGuide then
 				-- Play next: the next guide as a card with one Start (UI/GuideFramePlayNext.lua).
 				empty.Text:SetText(string.format(L["%s is done."], "|c" .. Theme.Hex("text") .. UI.GuideLabel(guide) .. "|r"))
+				-- In the next guide's zone (arrived there with the page up, #4836: Mount Hyjal after the
+				-- Plaguelands), the page is that guide's start: "You're in Mount Hyjal" over the card's Start.
+				empty.psNextZone = nextGuide.zone
+				empty.psInNext = GF.InNextZone()
+				if empty.psInNext then
+					glyph, color = "icon-goto", "accent"
+					empty.Title:SetText(string.format(L["You're in %s"], ns.Compat.MapName(nextGuide.zone) or nextGuide.zoneName or nextGuide.title))
+				end
 				GF.PlayNext.Paint(nextGuide, guide.id)
 			else
 				empty.Text:SetText(L["Nice work. Pick your next guide to keep going."])
@@ -3262,8 +3294,20 @@ GF.Part(function(GF)
 		-- are level 32-35") and what else there is: this guide's quests still
 		-- worth doing near the player (a click shows the first one's step), and
 		-- a dungeon at the character's level, one line that opens its page
-		-- (UI.DungeonToast.GrindLine, worked out once per step and level).
-		local function addGrind(goal)
+		-- (UI.DungeonToast.GrindLine, worked out once per step and level). A
+		-- grind of over an hour at the player's pace puts that dungeon first
+		-- (leadGrind, before the goal's row: UI.DungeonToast.GrindLead, #4948);
+		-- `led`: it did.
+		local function leadGrind(goal)
+			if goal.t ~= "level" or not GF.live then return false end
+			local DT = UI.DungeonToast
+			local d = DT and DT.GrindLead and DT.GrindLead(guide, view, goal)
+			if not d then return false end
+			local l = addLine("dungeon", "icon-dungeon", "dungeon", d.lead, nil, d.name, false)
+			l.psDungeon = d
+			return true
+		end
+		local function addGrind(goal, led)
 			if goal.t ~= "level" or not GF.live then return end
 			local h = goal.status ~= "done" and GF.On("leftOut") and E.GrindHint and E.GrindHint(view.index)
 			if h then
@@ -3289,6 +3333,7 @@ GF.Part(function(GF)
 				l.psBack = back
 				l.Chevron:SetTexture(Theme.Media("chevron-right"))
 			end
+			if led then return end
 			local DT = UI.DungeonToast
 			local d = DT and DT.GrindLine and DT.GrindLine(guide, view, goal)
 			if not d then return end
@@ -3321,8 +3366,9 @@ GF.Part(function(GF)
 			-- Every goal of the step in written order, the other persons' named
 			-- on their rows and stepped back while open.
 			for _, goal in ipairs(cardGoals(view, groups, focus)) do
+				local led = leadGrind(goal)
 				addRow(goal, rowWho(goal, groups, focus), focus ~= nil and goal.group ~= focus)
-				addGrind(goal)
+				addGrind(goal, led)
 			end
 		else
 			-- The focus person's other groups on the same visit (Thundris
@@ -3456,8 +3502,9 @@ GF.Part(function(GF)
 			for i, goal in ipairs(list) do
 				local k = kept[i]
 				if k == true then
+					local led = leadGrind(goal)
 					addRow(goal, nil, false)
-					addGrind(goal)
+					addGrind(goal, led)
 				elseif k then
 					addRow(goal, nil, false, k)
 				elseif model.doneOpen or inPlace then
@@ -4395,6 +4442,8 @@ GF.Part(function(GF)
 		empty.Glyph.Glow:SetPoint("CENTER", empty.Glyph, "CENTER", 0, 0)
 		empty.Title = T(empty, "display", "text")
 		empty.Title:SetJustifyH("CENTER")
+		-- Wrapped: a heading that names a place ("You're in Hillsbrad Foothills") outgrows a narrow window.
+		empty.Title:SetWordWrap(true)
 		empty.Text = T(empty, "note", "textDim")
 		empty.Text:SetJustifyH("CENTER")
 		empty.Text:SetWordWrap(true)
@@ -4500,9 +4549,13 @@ GF.Part(function(GF)
 					-- Not a row scrolled out of sight (a folding row keeps its
 					-- target until the fold lands and the card refills).
 					if row:IsShown() and row.psGoal and inSight(row) then
+						-- The row's own controls win over the overlay: the tick, Skip, next spot, the item's icon, the gear pick.
+						local controls = { row.Check, row.Skip, row.Alt }
+						local hit = rawget(row, "ItemHit")
+						if hit and hit:IsShown() then controls[#controls + 1] = hit end
+						if row.psGearPick then controls[#controls + 1] = row.psGearPick end
 						entries[#entries + 1] = { owner = row, region = row, wholeRow = true, goal = row.psGoal, right = true,
-							controls = { row.Check, row.Skip, row.Alt, row.psGearPick },
-							raw = raw and raw.goals and raw.goals[row.psGoal.index] }
+							controls = controls, raw = raw and raw.goals and raw.goals[row.psGoal.index] }
 					end
 				end
 				-- The While you're here rows too (not an off-route timer's): the
@@ -4642,6 +4695,12 @@ GF.Part(function(GF)
 		-- one taken, handed in or abandoned paints it afresh. Only on that card.
 		ns.RegisterEvent("QUEST_LOG_UPDATE", function()
 			if state == "complete" and F and F:IsShown() and ns.IsLoggedIn() then GF.Render() end
+		end)
+		-- Into or out of the zone of the guide the complete page offers next: its heading follows ("You're in
+		-- Mount Hyjal", #4836). Only on that page, and only when the answer changed.
+		ns.RegisterEvent("ZONE_CHANGED_NEW_AREA", function()
+			if state == "complete" and F and F:IsShown() and ns.IsLoggedIn() and rawget(empty, "psNextZone")
+				and GF.InNextZone() ~= (rawget(empty, "psInNext") == true) then GF.Render() end
 		end)
 		ns.On("GUIDES_REGISTERED", whenReady(GF.Render))
 		ns.On("PACKS_CHANGED", whenReady(GF.Render))

@@ -87,7 +87,8 @@ Only these globals may be assigned anywhere under `addon/` (enforced by
 `rust/crates/forge-addontest/tests/addontest/syntax.rs` via `luac -l`):
 
 `Polestar`, `PolestarDB`, `PolestarCharDB`, `PolestarRecorderDB`,
-`SLASH_POLESTAR<n>`, `SLASH_POLESTARREC<n>`, `SLASH_POLESTARWAY<n>` (`/way`,
+`PolestarDiagnosticsDB` (Polestar_Diagnostics, the maintainers' addon),
+`SLASH_POLESTAR<n>`, `SLASH_POLESTARREC<n>`, `SLASH_POLESTARDIAG<n>`, `SLASH_POLESTARWAY<n>` (`/way`,
 claimed only while no addon has it), `BINDING_NAME_POLESTAR_*`, in
 `Polestar_Nav` only `Polestar_NavEngine`
 (the engine's handoff), `PolestarPathData` (the walking maps) and, in
@@ -97,6 +98,24 @@ installed and cleared when it stands down; "Nav API").
 
 Everything else is `local` or lives on the `Polestar` table. Named frames must
 be prefixed `Polestar`.
+
+### Events and functions the game refuses
+
+`rust/crates/forge-addontest/tests/addontest/restricted-api.rs` fails a build
+whose addon code names an event Forever closes to addons (its API
+documentation's `CallbackEvent` events: the combat log, `ENCOUNTER_STATE_CHANGED`,
+`MINIMAP_PING` and the rest; registering one draws the blocked-action popup,
+#4862), calls a function the game refuses addon code (`SetRaidTarget` and the
+other raid mark and targeting functions, #4449), or calls one it refuses in a
+fight (`SetPassThroughButtons`, `SetPropagateMouseClicks`,
+`SetPropagateMouseMotion`, `SetPropagateKeyboardInput`, the key binding
+functions) with no combat check before it in the same function: a call of
+`InCombatLockdown` or of a function that makes one (`Compat.InCombat`,
+`QoL.Secure`, a file's own `combat()`). A function handed to `QoL.Secure` or
+registered for `PLAYER_REGEN_ENABLED` is checked; a file's local helper is
+checked when every call of it is. A call that runs only out of combat for a
+reason the test cannot see says why on its line or the line above:
+`-- out of combat: <why>`.
 
 ## Core
 
@@ -543,6 +562,8 @@ Polestar.HandlerPlace(kind, where, fn) -> at, of | nil   -- fn's place among the
 Polestar.NoteMadeAt(fn, from) -> fn / MadeAt(fn) -> site | nil   -- where a callback run through a shared function was made (past Init.lua and `from`), for the perf probe's names
 Polestar.Perf.Start() / Stop() / Reset() / IsOn() / Ran() / Cost()   -- the perf probe (/polestar perf); Cost: ms a call
 Polestar.Perf.ReportText() / ReportLines()   -- all it measured / the report's section; nil when it has not run this session
+Polestar.LoginTimes.Lines() / Text() / Slow()   -- what this session's login cost (Core/Perf.lua's login times, always taken): /polestar perf login; the report's lines when Slow()
+Polestar.LoadNoted(load, name) -> pcall's returns   -- LoadAddOn(name) timed for the login times (Polestar's on-demand loads, Polestar_Nav's continent parts)
 Polestar.DiscordURL           -- the Polestar Discord's invite
 ```
 
@@ -859,13 +880,15 @@ has none), "inside" in a dungeon, raid, battleground or arena (the
 guide window's instance kinds; `map`: the instance's map id). The watcher
 (Core/Pause.lua) looks one frame after `PLAYER_ENTERING_WORLD`,
 `ZONE_CHANGED_NEW_AREA`, `PLAYER_UNGHOST` and `PLAYER_ALIVE`. An armed pause
-that never went in resumes two hours after it was armed, wherever the player
-is: each arming, and an armed pause loaded at login or a `/reload`
-(`Polestar.OnInit`, as the load fires no `POLESTAR_PAUSED`), sets one
-`C_Timer.After` for the time it has left, which does nothing if that arming
-has since resumed or gone inside. Every look checks the age first too, so a
-login after more than two hours away resumes before a dungeon is taken for it.
-"Inside" never expires.
+that never went in resumes `pause.lasts` after it was armed (1, 2, 4 or 8
+hours, two by default, or `never`: then only the player ends it, #4786),
+wherever the player is: each arming, and an armed pause loaded at login or a
+`/reload` (`Polestar.OnInit`, as the load fires no `POLESTAR_PAUSED`), sets
+one `C_Timer.After` for the time it has left, which does nothing if that
+arming has since resumed or gone inside, or the length has changed since (a
+new length counts from the arming: past it, the pause resumes at once; else
+a new timer is set). Every look checks the age first too, so a login after
+longer away resumes before a dungeon is taken for it. "Inside" never expires.
 In an instance it is "inside" there (another instance moves it on); outside
 after being in, it resumes once the player is alive (a Spirit Healer's
 resurrection too), and stays paused while dead or a ghost, so a wipe and the
@@ -1384,8 +1407,9 @@ Compat.GetPlayerFaction()       -> "Alliance" | "Horde" | nil  (UnitFactionGroup
                                    -- the walking router's profile, Nav/Walk.lua)
 Compat.GetPlayerMapPosition()   -> uiMapID, x, y | nil      (nil in instances / unknown)
 Compat.GetPlayerWorldPosition() -> continentID, wx, wy | nil  (via MapToWorld of the above)
-Compat.GetPlayerUnitPosition()  -> wx, wy, z | nil, instanceID | nil  (UnitPosition; the one place it is read; nil while secret;
+Compat.GetPlayerUnitPosition()  -> wx, wy, z | nil, instanceID | nil  (UnitPosition; the one place its height is read; nil while secret;
                                    -- z nil also when the client reports exactly 0, as Forever's does)
+Compat.PlayerSpot()             -> wx, wy, instanceID | nil  (UnitPosition without the height: has the player moved? No map position read)
 Compat.MapToWorld(uiMapID, x, y, frame) -> continentID, wx, wy | nil
                                    -- frame "e": use registered Era frame for uiMapID (see Map frames); nil: live client
 Compat.WorldToMap(continentID, wx, wy, uiMapID) -> x, y | nil
@@ -1893,6 +1917,7 @@ Polestar.Engine.GetStepView(i, shared?) -> view | nil   -- built afresh; shared 
 Polestar.Engine.GetSection(i) -> { index, title, skill, skillLine, from, to, rank, state } | nil   -- the skill range step i of a profession guide is under (GUIDE_FORMAT.md, "Sections"): title "First Aid 1-40" (the client's profession name), state "done" (the player's skill reached `to`), "current" (the first range it has not) or "ahead"; the view's `section`. The steps of a done range are done unless one trains a rank the player lacks, and a range's counted collect/buy goals ask for their count less what its `craft … until` goals would have used from `from` to the skill (Own.needOf)
 Polestar.Engine.Next() / Prev() / Goto(i)    -- look at another step; changes nothing (Goto un-skips its target)
 Polestar.Engine.Skip() -> stepIndex         -- skip the step shown, saved; fires PLAYER_SKIPPED_STEP
+Polestar.Engine.SkipWarning() -> { level, you } | nil   -- the step shown grinds to a level and skipping it leaves the player more than a level under the quests after it (#4948): the window asks before it skips
 Polestar.Engine.Unskip(i) -> bool           -- undo a skip
 Polestar.Engine.SkipUpTo(i) -> n             -- party sync accepted: skip the open steps from the live one up to i (ticks, skips kept); one undo of the first takes all back
 Polestar.Engine.GetLiveStep() -> i | nil    -- the first open step, whatever step is shown
@@ -2232,7 +2257,13 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   (`Own.remap`). The live state they read already re-evaluates the guide
   (quest log, `BAG_UPDATE_DELAYED`, zone changes, `PLAYER_LEVEL_UP`,
   `PLAYER_XP_UPDATE`, `HEARTHSTONE_BOUND`, `PLAYER_MONEY`, `GEAR_UPDATED`), and `Engine.ChooseDungeon`
-  asks for an update itself. A `level` predicate with `frac`
+  asks for an update itself. A bag change re-evaluates only when an item
+  count or worn state Polestar has read (`Compat.GetItemCount`,
+  `Compat.IsItemEquipped`) reads differently now (`Compat.ItemsChanged`,
+  `Own.bagsChanged`), or once a guide has asked for a `when upgrade` verdict
+  (`Own.upgradeAsked`, which reads the bags as a whole; the bags' own
+  `GEAR_UPDATED` waits for it too): an item no step reads, looted, sold or
+  moved, costs no evaluation (`perf-bag-eval.rs`). A `level` predicate with `frac`
   (`when level>=12.5`) compares the level plus the share of it done
   (XP / XPMax) with `n + frac`.
 - **Along the way.** A step with `along` (format 4; GUIDE_FORMAT, "Along
@@ -2472,16 +2503,25 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   for the character's faction or neutral, and its class, that Nav does not
   know, once a flight map has opened on that continent for the character,
   `flags.taxiSeen`, below; on another, none: one not known there may have
-  been learnt before Polestar ran, #1795) within the
-  radius is a line of its own, kind "flight": "Learn the flight path at
+  been learnt before Polestar ran, #1795) little out of the way
+  is a line of its own, kind "flight": "Learn the flight path at
   Thelsamar" (the node's name in the client's language before the comma),
   under it the later step whose `getfp` learns it ("Step 25"), else "Flight
   path"; a click leads the arrow there (the waypoint's step is `FLY_STEP`,
   -2, which no guide step has). One at a time, after the quest lines (it
   joins only while fewer than `HERE_SHOW` show), measured to the flight
-  master as an objective is (`HERE_RADIAL`: the radius, `HERE_CLEAR`, the
-  walk check), with the lines' dismiss, expiry and blocks; not while a timed
-  quest's clock runs. Candidates: `Own.hereFly` (`Own.hereFlyBuild`, with
+  master as a hand-in is (#4965: a player goes further out of the way for a
+  flight path than for ten mobs): its detour (`Own.hereDetour`) at most
+  `behavior.whileHereFlightSeconds` (60 s by default, 0 to 180, Options'
+  "Flight paths: how far out of your way" under "Flight paths you pass"),
+  or any detour within `HERE_TOWN` yards while the player rests in a town
+  (0: those only); never past `e.far` yards (`HERE_FAR`, or the walk there
+  and back in its seconds when that is further: 504 yd at 180 s); the
+  hand-in's walk check (`Own.hereTurninOk`: another floor, a long way round
+  in town, the router's detour), turned away checked again later
+  (`Own.hereWalkWait`); with the lines' dismiss, expiry and blocks; not
+  while a timed quest's clock runs. The kill and collect radius
+  (`behavior.whileHereRadius`) is not theirs. Candidates: `Own.hereFly` (`Own.hereFlyBuild`, with
   each build), each travel-data node's goal (at the node's own world point)
   and entry kept while the node is (`Own.hereFlyOf`, weak by node), so a
   dismiss holds across builds. Learning it (the flight map, "New flight path
@@ -2879,7 +2919,15 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   step's quests by hand brings the rest back too (#1372). A leveling guide
   skipped to its end finishes, hands off and asks as before. With no step
   open, the guide menu's Skip this step is off and `/polestar skip` says
-  there is nothing to skip.
+  there is nothing to skip. A grind step that would leave the player more
+  than a level under the quests the guide takes after it
+  (`Engine.SkipWarning()`: `Engine.GrindHint`'s lowest level against the
+  player's level and its share, `Own.SKIP_BEHIND` 1; #4948) asks before the
+  window's Skip, the menu's or `/polestar skip` skips it (`GF.SkipStep`:
+  "Skip this grind? The next quests are level 44, you are 42.", Skip it or
+  Cancel; the answer skips only the step it was asked for). The gamepad
+  interface has no such window: it says so in chat, and a second skip within
+  10 seconds skips.
 - **Quests that leave the log** after the route has passed their accept
   (abandoned, failed): the live step does not jump back to the giver
   unasked. A quest that left the log this session (`QUEST_REMOVED`, until it
@@ -2935,7 +2983,22 @@ Polestar.Engine.StepHiddenFor(step, who?) -> bool  -- no step of its own for who
   them. Other open work of the step leads; with none, the arrow leads to the
   quest's giver (`Own.failedAim`: its accept nearest before the step).
   Abandoning it (`Own.wasFailed`) sends the route back to the giver without
-  asking, whatever `behavior.lostQuests` says, with the chat line.
+  asking, whatever `behavior.lostQuests` says, with the chat line. An
+  escort's giver (its accept with `escort`) is led to with the waypoint's
+  `warning`, "If Lakota Windsong isn't there, wait for the respawn" (its NPC by
+  name, `Own.respawnNote`), from the failure until the quest is taken again
+  (`Own.escortFailed`). The arrow wraps a target's warning at its own width
+  with two more lines for it.
+- **An escort under way** (#5009, `Own.escortAim`): while the live step's
+  current goal is an escort's work (compiled `escort`, not the accept) and
+  its quest is in the log, the waypoint's label is "Escort <NPC>" (the NPC of
+  the quest's accept, by `Names.Npc`) and it carries `escort`, that NPC's id.
+  It leads to where the walk ends: the quest's event objective in the quest
+  database (`Own.escortEnd`, `QuestDB.GetQuest`'s `event` place), else the
+  goal's own place, else its quest's fallback place (`Own.questPlace`: the
+  escort's start). No via takes it (`Own.viaAim`). Done, the step goes on as
+  before; failed, its goals are lost as above. The arrow's part is under
+  Nav ("Escorts").
 - **Room in the quest log** (`Core/RoutePlan.lua`; nothing is ever
   abandoned for the player). `RoutePlan.Unneeded()` lists the log's quests
   no open route hands in (`GetTurnIn` status `missed`, `skipped`
@@ -4498,6 +4561,19 @@ both wrapped at the arrow's width. A step is named one way wherever it is said: 
 on the way ("Mine Copper Veins in Red Cloud Mesa", `Own.areaLabel`) and the roam line take the action row's words
 (`KindCraft.GatherAction` / `GatherObject`: the kinds or beasts the step's areas offer the character).
 
+Escorts (#5009): while the target is an escort under way (the Engine's waypoint with `escort`, the escorted NPC's id:
+Engine "An escort under way"), the arrow's label is "Escort Lakota Windsong" after the follow glyph (Media/UI
+`icon-group`, the step's group mark, in the arrow's colour), and the route's leg is the line under it ("Cross the
+bridge to Darkcloud Pinnacle"); the dart points at where the walk ends. The client gives no NPC's position
+(`UnitPosition` answers for the player and the group only), so while the NPC is in sight (`Nav/Escort.lua`,
+`Escort.InSight(npc)`: its nameplate up, or it is the target and visible, the mouseover or a soft target,
+`softinteract` / `softfriend`; nameplates off, the others suffice) the arrow does not point: mode "escort", the
+dial at rest with the follow glyph in the arrival colour, "Escort Lakota Windsong" over "Stay with her" ("him" by
+`UnitSex`, else "Stay close") and the yards left to the end ("850 yd to go"). Unseen for `Escort.LOST` (3) seconds
+it is out of sight; each state holds `Escort.HOLD` (2) seconds at least. The units are looked at every
+`Escort.CHECK` (0.25) seconds at most, only while the target is an escort; the nameplate and mouseover events note
+only the watched NPC (`Escort.Stop` when the target is no escort).
+
 Node spawn markers (`Nav/Nodes.lua`, data `Core/NodeData.lua` from `profession gathering spawns`): while any
 gathering guide's tab is open, active or not, `Engine.TabNodeWants()` gives each tab's current step's wants (its
 areas' `nodes`, Skinning's `beasts`, else a collect's item; Fishing every pool; none for a material bought) and
@@ -6052,7 +6128,12 @@ the portal's landing, #1564) until a ride, a flight or the Hearthstone takes
 the player off that ground; a place farther or beyond the nearest 16 keeps it too; a target
 within 400 yd of the player is not measured at all (its plan keeps the
 straight estimates, the arrow its own search: a batch is about a second of
-router work, and a guide sets such a waypoint at every turn-in); the
+router work, and a guide sets such a waypoint at every turn-in). A new target
+that cuts a measure short (Next clicked again and again, hand-ins one after
+another) is owed, as in a fight, until the targets have held still
+`Walk.measureQuiet` (0.5 s): only the last one is measured, and the plans keep
+their estimates meanwhile; a target that cuts nothing short is measured at
+once (the arrow's own walk, `Walk.Aim`, is never held). The
 player's measure holds within 50 yd of where it was taken. Farther, the
 player's walk counts as missing from the measure, so the next plan (at most
 once per replan) measures it again: alone (a batch of one from the target,
@@ -7924,7 +8005,7 @@ flight timer and the instance tracker are set under Quality of Life.
 - Coordinates: the world map's info bar shows the player and the cursor
   (`maps.coords`, `Maps/WorldMap.lua`). `maps.minimapCoords` adds a readout at
   the bottom of the minimap (`Maps/Coords.lua`, 5 Hz, repainted only when the
-  tenth changes). Both use `Maps.FormatCoords`.
+  tenth changes; standing still (`Compat.PlayerSpot`), not read again). Both use `Maps.FormatCoords`.
 - Minimap button (`maps.minimapButton`, on by default for every account;
   turning it off stores `false`, so it stays off; `undoMinimapButtonKept` in
   `Maps/Maps.lua` clears, once, the `false` the 0.3.6 test builds stored with
@@ -8070,6 +8151,48 @@ A left-click that finds no living target reports the NPC name through
 `UIErrorsFrame` (chat fallback), before navigation can reuse the button.
 The overlay sets `type1`, so a Shift-, Ctrl- or Alt-click runs no macro: it
 is only the ordinary row click, with no report and no mark-cycle advance.
+
+### Items on guide rows (`UI/RowItems.lua`)
+
+A goal row that names an item (#4991) wears the item's own icon in place of
+its verb's glyph (`GF.GoalIcon` asks `RowItems.Art`), in every guide: a Use
+row the item it uses, a collect row the item it collects (the collect
+standing for an item-started quest, `starterOf`, included), and the accept
+of a quest an item starts (`starter`) that item. The icon is desaturated and
+at 45% alpha while `Compat.GetItemCount` finds none in the bags, and an open
+Use row says "Not in your bags" first on its line under it
+(`RowItems.Missing`); a bag change that brings or takes a Use row's item
+repaints the card (`BAG_UPDATE_DELAYED`). `RowItems.Dress(row, goal, live)` puts a plain
+hit area (`row.ItemHit`, a child of the row) over `row.Icon`: hovering it
+shows the game's item tooltip (`W.ItemTip`) with "Not in your bags", "Click
+to use it." or the Shift-click line; a modified click is the bags' own
+(`W.ItemClick`: Shift links it); the right and middle buttons and any click
+with nothing to use are the row's own `OnClick`; a left click on a Use or
+accept icon whose item is missing does nothing. A Shift-click on the row's
+text links the item instead of the quest when the row's subject is the item
+(`RowItems.NameClick`, before `ns.QuestRowClick`). The guide window's goal
+rows (compact mode included) and Atlas's Optional card rows dress
+themselves; the name targets' row overlay lists the hit area among the
+row's controls, so it wins hit testing.
+
+Using the item is a click on a secure item button (`type1` `item`, `item1`
+`item:<id>`, so only an unmodified left click acts; `PolestarRowItem<n>`,
+pooled) made, changed and placed only out of combat, in UIParent's own
+coordinates, never anchored to the guide's frames, as the name targets' are.
+Out of combat a button covers an icon only while the pointer is on it: the
+hit area's `OnEnter` places one, the button's own `OnLeave` lets it go, so nothing runs
+while the window merely shows. `PLAYER_REGEN_DISABLED` (before the lockdown)
+covers every usable icon in sight of the live window, unless `ui.combat` is
+`hide`; those stay through the fight. The guide repaints and moves freely
+meanwhile, so a watch (every 0.1 s, only in a fight with a button up)
+compares each button's icon with what it was placed for: one whose row now
+names another goal, or whose icon moved or hid, is covered by a plain frame
+that hands its clicks and hover to the row under the pointer, so a stale
+button never uses the old item. `PLAYER_REGEN_ENABLED` lets every button go.
+A row that appears in a fight gets its button after it. The gamepad's focus
+mode redirects A on such a row to `PolestarRowItemPad`, a button of its own
+that is never shown (`RowItems.PadButton`; not with the game's gamepad
+interface).
 
 ### Target list
 
@@ -9510,7 +9633,14 @@ guide in the tab of the dungeon's pick-up guide when that one is finished or
 at its last step (its job ends at the entrance; with six tabs open that tab
 is closed first to make room), else in a new tab. A
 finished pick-up guide's "Guide complete" panel (UI/GuideFrame.lua) offers
-"Hand in the quests" while the dungeon has quests in the log.
+"Hand in the quests" while the dungeon has quests in the log. Its way in (the
+entrance `goto`, `run` = the dungeon's key) is done inside the dungeon however
+the player got in, and while `Dungeons.Run.BackIn(key)` holds (out of the
+dungeon before the run is over: its last encounter boss alive, a quest of its
+page with objectives open, out less than `Run.RESUME`, the instance not reset,
+no other guide opened since) it is live again whatever arrival or latch stood,
+"Back into Shadowfang Keep" with the arrow to the entrance (#4869); the player's
+own tick still counts.
 
 Attunements and keys (`addon/Polestar/Dungeons/Attune.lua`, planner kind
 `attune`, `lookup/attune/<key>:<id>`). A page's `attunement` list (Codex,
@@ -10351,7 +10481,8 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   with a Dungeons page, `Dungeons.Run` notes the bosses that die (ENCOUNTER_END won, by
   `encounter`; UNIT_DIED for a boss without one, listened to only then, never the combat
   log, which Forever closes to addons), keeps them per character for the run (`CharState().dungeonRun`, a new run of
-  Maps' instance tracker starts over) and raises loot reminders for a dead boss's
+  Maps' instance tracker starts over; without its record, one entered more than `Run.RESUME` after the last was
+  left; `left` and `gone` there answer `Run.BackIn`, the pick-up guide's way back in) and raises loot reminders for a dead boss's
   `item` ties to quests still short of the item (`starts` ties: a quest neither done
   nor held), gone at the item's count, after `Run.LOOT_SECONDS` (180) or at the next
   ENCOUNTER_START; `Run.Model()` is the `tracker` model (nil while no quest here is
@@ -10589,7 +10720,13 @@ Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").
   quest from it on along the links that teaches a spell (TDB RewardSpell, a
   "teach" spell resolved through SpellEffect), else the nearest that gives a
   weapon, armour or totem; a class guide's first `reward` line goes on the
-  guide quest that gives it, else its last quest.
+  guide quest that gives it; a spell no quest's data teaches, or an item no
+  class quest's data pays (Benediction, Atiesh), on its last quest; an item
+  another quest pays never on a guide quest that does not give it; a set
+  (several `reward item` lines whose items are one ItemSparse item set, or
+  all armour where ItemSparse has no row for them: Dungeon Set 2) and a quest
+  shared with classes beyond the guide's take no guide reward, and a set's
+  own quests show no reward at all: one piece is not the chain's (#4856).
   The step's class accept folds into the card ("Accept from <giver>, <zone>"
   with the step's tick box, `ClassCard.Fold`); GuideFrame lists no row for it.
   A step that also hands in another class quest still in the log (Brine in
@@ -11374,7 +11511,18 @@ levels or more ahead, "Level with <leveling guide> meanwhile: this guide picks
 up at level N" (`GF.LevelBack`: the tab the class quest heads-up opened it
 from, else an open leveling guide's tab, else `Engine.StartingGuide()` for a
 new tab; a click shows that tab or opens it, the guide waiting keeps its own),
-before the dungeon line; and
+before the dungeon line (`UI.DungeonToast.GrindLine`: "Or run Wailing
+Caverns (17–24) with a group: 2 quests to pick up first."). When the grind
+would take over an hour at the XP tracker's rate (`DT.GrindSeconds`: the
+goal's XP to go less what the finished quests give; #4948) the dungeon leads
+instead (`DT.GrindLead`): its line comes above the level goal's row and says
+what its quests to take now give (`Dungeons.QuestXP`'s ready ones, in
+`UI.LevelTip.Text`'s words: "Run <dungeon> (<its levels>) with a group: 4
+quests, +1.4 levels toward level 44."; shorter than the line under the goal,
+so it holds its two lines), and the goal's row follows with the grind's time
+("4,200 XP to go · grind ≈1h 24m at your pace", `DT.GrindLeadSeconds`); once it leads
+it keeps leading down to 50 minutes (`DT.LEAD_BACK`). With no rate, or no
+dungeon, the step reads as before. And
 with `GF.OFF_ROUTE_NUDGE` (3) or more quests in the log off the route
 (`RoutePlan.OffRoute`, worked out when the step changes) a line that opens
 the quest room on them (`UI.ShowQuestRoom("offroute")`); off with
@@ -11833,6 +11981,22 @@ Polestar.Rares.FounderSighting(unit, source, guid)  -- a player unit from Detect
   `/targetexact Fitz Polestar`, `/targetexact [noexists] Fitz` (Forever's
   own unit menu targets a surnamed player by first name when regional
   unique names are off), `/wave`. Only the player's click runs it.
+  One wave and done (#4987): the founder's macro is on `type1` (the card's
+  secure button and the rare button; a rare's macro stays on `type`, and
+  `applyRare` clears the other one as the name in front changes), so only a
+  plain left click or the key runs it; a modified or right click finds no
+  action. A key binding with a modifier as the rare button's left click
+  (Shift-E, say) holds that modifier, so it doesn't wave either. The click
+  that waved (out of combat, on the event the secure handler acted on) calls
+  `Rares.FounderWaved`: his card stays up and closes on its own, its button a
+  disabled "Waved" holding no macro (`Toast.Waved`); he leaves `Nearby()` and
+  the rare button, whose release of that click doesn't move the cycle on (the
+  first rare stays in front); and `CharState().founderWaved` (`time()`, per
+  character, so a /reload keeps it) makes `DecideFounder` skip with `waved`
+  while the wave is after the account's last alert and that alert's day isn't
+  up, before `stillHere`, so no button offers him again until his next alert.
+  In combat a click still waves (the macro is secure) but doesn't count: the
+  card and the rare button keep him, as before.
 - **Pins**: layers `rares.rare` and `rares.treasure` through `Polestar.Pins`,
   zone views of the world map and the minimap per kind (`rares.worldRares`, `worldTreasures`,
   `minimapRares`, `minimapTreasures`; all off by default, Map → Rares, travel & zones →
