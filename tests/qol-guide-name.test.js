@@ -22,7 +22,7 @@ test('guide name: one localized chosen NPC uses the shared macro, with the defau
 		Polestar.QoL.CurrentStep = function() error("must not inspect other goals") end
 		local function result(goal, raw)
 			local macro, name, kind = B.GuideNameMacro(goal, raw)
-			emit({ macro, name, kind, macro == B.TargetMacro({ name }, 1, B.MarkLine(kind)) })
+			emit({ macro, name, kind, macro == B.TargetMacro({ name }, 1, B.MarkLine(kind), nil, nil, goal.t) })
 		end
 		result({ t = "kill", npc = 10, subject = "Grey Wolf" }, { npc = 99, target = "Unrelated Wolf" })
 		result({ t = "talk", npc = 20, npcName = "Gryphon Master" })
@@ -34,8 +34,31 @@ test('guide name: one localized chosen NPC uses the shared macro, with the defau
 	]);
 	const marks = { mob: '/tm [@target,harm,nodead] !8', npc: '/tm [@target,exists,nodead,nocombat][@target,noharm,nodead] !1' };
 	for (const [macro, name, kind] of out.slice(1)) {
-		assert.equal(macro, `/cleartarget [nocombat][dead]\n/targetexact ${name}\n/cleartarget [dead]\n${marks[kind]}`);
+		const clear = kind === 'mob' ? `/targetexact [noharm] ${name}\n/cleartarget [dead][noharm]` : '/cleartarget [dead]';
+		assert.equal(macro, `/cleartarget [nocombat][dead]\n/targetexact ${name}\n${clear}\n${marks[kind]}`);
 	}
+});
+
+// #4433: a kill of an NPC friendly to the character's side by the goal's
+// compiled npcFaction (on the view or the raw goal) keeps the plain lookup;
+// the other side's NPC and a kill with no mark get the retry.
+test('guide name: a kill of an NPC friendly to the character keeps the plain lookup by its goal\'s mark (#4433)', () => {
+	const out = run(`
+		set("markTarget", false)
+		Polestar.Compat.GetPlayerFaction = function() return "Horde" end
+		local function retry(goal, raw)
+			local macro = B.GuideNameMacro(goal, raw)
+			emit(macro:find("[noharm]", 1, true) ~= nil)
+		end
+		retry({ t = "kill", npc = 10556, subject = "Lazy Peon", npcFaction = "H" })
+		retry({ t = "kill", subject = "Lazy Peon" }, { npc = 10556, target = "Lazy Peon", npcFaction = "H" })
+		retry({ t = "kill", npc = 10556, subject = "Lazy Peon", npcFaction = "AH" })
+		retry({ t = "kill", npc = 12427, subject = "Mountaineer Dolf", npcFaction = "A" })
+		retry({ t = "kill", npc = 10556, subject = "Lazy Peon" })
+		-- The raw goal's mark is its own NPC's, not a chosen other one's.
+		retry({ t = "kill", npc = 10, subject = "Grey Wolf" }, { npc = 10556, target = "Lazy Peon", npcFaction = "H" })
+	`);
+	assert.deepEqual(out, [false, false, false, true, true, true]);
 });
 
 test('guide name: collect resolves its chosen or explicit NPC source, never the item or other droppers', () => {
@@ -121,7 +144,7 @@ test('guide name: kills and collect sources use mob marks; all NPC verbs use NPC
 		set("markNpc", "4")
 		for _, verb in ipairs({ "kill", "collect", "accept", "turnin", "talk", "train", "vendor", "buy", "sethome", "getfp", "learn" }) do
 			local macro, name, kind = B.GuideNameMacro({ t = verb, npcName = "Chosen NPC" })
-			emit({ kind, macro:match("[~!]%d$"), macro == B.TargetMacro({ name }, 1, B.MarkLine(kind)) })
+			emit({ kind, macro:match("[~!]%d$"), macro == B.TargetMacro({ name }, 1, B.MarkLine(kind), nil, nil, verb) })
 		end
 		set("markTarget", false)
 		emit(B.GuideNameMacro({ t = "talk", npcName = "Chosen NPC" }))
