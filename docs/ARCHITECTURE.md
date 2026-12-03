@@ -7145,9 +7145,10 @@ it whole. While-you're-here lines say it after their step (`UI.HereStep`).
 (camelot is Forever's game type in Blizzard's UI source: the files the Forever client loads carry `AllowLoadGameType camelot`, and its own overrides sit in `Camelot/` folders.)
 
 Nameplate icons (`qol.nameplateIcons`): a mob an open objective still needs
-gets a 16px icon of its task (14–20; `icon-kill`'s sword in danger for a
-kill, before `icon-collect`'s bag in quest gold for a loot; always Polestar's
-own, whatever else is installed) 3px from the health bar the player
+gets a 16px icon of its task (14–20; `plate-kill`'s sword in danger for a
+kill, before `plate-collect`'s bag in quest gold for a loot: `icon-kill` and
+`icon-collect` with a dark rim baked in, so they read on bright ground; always
+Polestar's own, whatever else is installed) 3px from the health bar the player
 sees: EllesmereUI Nameplates' unit frame, Plater/ElvUI/oUF, KuiNameplates or
 Threat Plates when present, else the shown child of the base plate holding
 the largest status bar, else Blizzard's health bar, else the plate itself;

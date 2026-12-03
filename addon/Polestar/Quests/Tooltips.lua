@@ -301,9 +301,10 @@ local function needsKill(npcID)
 end
 
 -- The task's glyph and its tint (qol.nameplateIcons): a sword for a mob to
--- kill, a bag for one that drops a quest item, as the guide's steps draw them.
+-- kill, a bag for one that drops a quest item, as the guide's steps draw them,
+-- with a dark rim so they read on bright ground (plate-*, tools/media/ui.js).
 -- Always Polestar's own icons: nothing is read from another addon's folder.
-local TASK_ICON = { [1] = { "icon-kill", "danger" }, [2] = { "icon-collect", "quest" } }
+local TASK_ICON = { [1] = { "plate-kill", "danger" }, [2] = { "plate-collect", "quest" } }
 
 -- What a plate shows (qol.nameplateShow): the icon and the progress, one of them.
 local SHOWS = { both = true, icon = true, count = true }

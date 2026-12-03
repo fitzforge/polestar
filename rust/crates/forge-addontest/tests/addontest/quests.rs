@@ -1599,15 +1599,15 @@ emit(seen())
 		"w.complete({ 783 })",
 	);
 	assert_eq!(out[0], json!("both"));
-	assert_eq!(out[1], json!({ "icon": "icon-collect", "count": "0/8", "at": "RIGHT icon LEFT -2" }), "a loot: the bag");
-	assert_eq!(out[2], json!({ "icon": "icon-kill", "count": "3/10 · 0/8", "at": "RIGHT icon LEFT -2" }), "a kill and a loot: the sword");
-	assert_eq!(out[3], json!({ "icon": "icon-kill", "count": "no count", "at": "RIGHT icon LEFT -2" }), "icon only");
+	assert_eq!(out[1], json!({ "icon": "plate-collect", "count": "0/8", "at": "RIGHT icon LEFT -2" }), "a loot: the bag");
+	assert_eq!(out[2], json!({ "icon": "plate-kill", "count": "3/10 · 0/8", "at": "RIGHT icon LEFT -2" }), "a kill and a loot: the sword");
+	assert_eq!(out[3], json!({ "icon": "plate-kill", "count": "no count", "at": "RIGHT icon LEFT -2" }), "icon only");
 	assert_eq!(out[4], json!({ "icon": "no icon", "count": "3/10 · 0/8", "at": "RIGHT icon RIGHT 0" }), "progress only, in the icon's place");
 	assert_eq!(out[5], json!({ "icon": "no icon", "count": "3/10 · 0/8", "at": "LEFT icon LEFT 0" }), "right of the bar");
 	assert_eq!(out[6], json!("none"), "progress only and none to show");
-	assert_eq!(out[7], json!({ "icon": "icon-kill", "count": "no count", "at": "LEFT icon RIGHT 2" }));
-	assert_eq!(out[8]["icon"], json!("icon-kill"), "Polestar's sword, Questie or not");
-	assert_eq!(out[9]["icon"], json!("icon-collect"), "Polestar's bag, Questie or not");
+	assert_eq!(out[7], json!({ "icon": "plate-kill", "count": "no count", "at": "LEFT icon RIGHT 2" }));
+	assert_eq!(out[8]["icon"], json!("plate-kill"), "Polestar's sword, Questie or not");
+	assert_eq!(out[9]["icon"], json!("plate-collect"), "Polestar's bag, Questie or not");
 }
 
 #[test]
