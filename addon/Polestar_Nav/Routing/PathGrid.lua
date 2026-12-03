@@ -150,7 +150,9 @@ local function EnsurePart(map, D)
 		D.partTried = true
 		local load = C_AddOns and C_AddOns.LoadAddOn
 		if load then
-			pcall(load, D.part)
+			-- Polestar's login times list the load (Core/Init.lua ns.LoadNoted).
+			local P = Polestar
+			if type(P) == "table" and type(P.LoadNoted) == "function" then P.LoadNoted(load, D.part) else pcall(load, D.part) end
 		end
 		if not Whole(D) then
 			PolestarPathData[map] = nil
