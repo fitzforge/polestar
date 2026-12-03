@@ -4585,10 +4585,10 @@ fn rewards_with_the_real_gear_module_a_two_hander_stays_on_against_a_one_hander_
 			PRELUDE,
 			r#"
 			Polestar.ItemDB.Register({ schema = 1, build = "test" }, {
-				[9032] = "17 22 17 2 2 8 str10 dmin40 dmax60 speed3000",          -- two-hander: 126.9
-				[9033] = "13 22 17 2 2 7 agi3 dmin12 dmax22 speed1800",           -- weak one-hander: 67.6
-				[9034] = "14 30 25 3 4 6 sta20 armor3000",                        -- strong shield: 70
-				[9035] = "13 30 25 3 2 7 str20 dmin30 dmax50 speed2000",          -- strong one-hander: 160
+				[9032] = "17 22 17 2 2 8 str10 dmin40 dmax60 speed3000",          -- two-hander: 113.5
+				[9033] = "13 22 17 2 2 7 agi3 dmin12 dmax22 speed1800",           -- weak one-hander: 59.9
+				[9034] = "14 30 25 3 4 6 sta20 armor3000",                        -- strong shield: 88
+				[9035] = "13 30 25 3 2 7 str20 dmin30 dmax50 speed2000",          -- strong one-hander: 144
 				[9010] = "11 20 15 2 4 0 sta5", [9011] = "11 20 15 2 4 0 sta2",
 				[9012] = "11 20 15 2 4 0 sta4", [9013] = "11 25 20 3 4 0 sta6",
 			})
@@ -4616,7 +4616,7 @@ fn rewards_with_the_real_gear_module_a_two_hander_stays_on_against_a_one_hander_
 
 			q.calls = {}
 			turnIn({ { id = 9035 } }, {})
-			emit({ worn = worn(), main = q.worn[16], said = printed("Wearing |Hitem:9035|h%[Item 9035%]|h %(%+26%%%)") })
+			emit({ worn = worn(), main = q.worn[16], said = printed("Wearing |Hitem:9035|h%[Item 9035%]|h %(%+27%%%)") })
 
 			q.calls = {}
 			q.worn[11], q.worn[12] = 9013, 9011   -- 3 and 1

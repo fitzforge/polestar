@@ -39,8 +39,8 @@
 -- formula and the weights it gives at levels 10 to 60 are in
 -- docs/gear-weights.md). The tables below keep their own values for these as
 -- the reference the formulas replace:
---   * health = Stamina's weight / 10 (gametables/hppersta.txt: 10 health per
---     Stamina at every level).
+--   * health = Stamina's weight / 15 (Forever's 1 December 2026 hotfix:
+--     15 health per point of Stamina above 20, was 10).
 --   * mana = (Intellect's weight - spell crit's weight / Intellect per 1%
 --     spell crit at the level) / 15, for the classes with mana: what is left
 --     of a point of Intellect once its spell crit is taken out, over the 15
@@ -145,7 +145,7 @@ Gear.CLASSES = {
 }
 
 -- The game's numbers behind the formula weights (Gear.WeightsFor):
-Gear.HEALTH_PER_STA = 10 -- gametables/hppersta.txt, every level (1.60.1.70888)
+Gear.HEALTH_PER_STA = 15 -- Forever 1 December 2026 hotfix: 15 health per Stamina above 20 (was 10)
 Gear.MANA_PER_INT = 15 -- each point of Intellect past the first 20
 -- Intellect per 1% spell crit at level 60; at level L it takes
 -- (0.2 + 0.8 (L - 1) / 59) of that (Classic's formula, as the community
