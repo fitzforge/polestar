@@ -3001,6 +3001,27 @@ mod tests {
 		assert!(codex.quests.get("1950").get("how").as_str().is_some_and(|h| h.contains("/beckon")), "{:?}", codex.quests.get("1950").get("how"));
 	}
 
+	// #4686: Magistrate Marduke (11286), who gives and takes the Ras Frostwhisper quests at Caer Darrow, is a ghost a
+	// player sees only with the Spectral Essence trinket (13544) equipped, and Lookup's Stratholme pick-up list only
+	// said to talk to him. The shipped public mechanics give each of his quests that line as its how, which Lookup's
+	// step note leads with.
+	#[test]
+	fn marduke_s_quests_say_to_equip_the_spectral_essence_from_the_shipped_public_mechanics_4686() {
+		let public = include_str!("../../../../../data/mechanics-public.json");
+		let shipped = parse_json(public).unwrap();
+		for (id, title) in [(5461, "The Human, Ras Frostwhisper"), (5462, "The Dying, Ras Frostwhisper"), (5465, "Soulbound Keepsake"), (5466, "The Lich, Ras Frostwhisper")] {
+			let step = shipped.get("quests").get(&id.to_string()).get("steps").at(0);
+			assert_eq!(step.get("target").get("id").num(), 11286.0, "{title}: Magistrate Marduke");
+			assert_eq!(step.get("item").num(), 13544.0, "{title}: the Spectral Essence");
+			let quests = format!(r#"{{ "{id}": {{ "id": {id}, "title": "{title}", "objectives": [] }} }}"#);
+			let mut i = inputs(&quests, public);
+			i.mechanics_public = shipped.clone();
+			let codex = merge_codex(&i);
+			let how = codex.quests.get(&id.to_string()).get("how");
+			assert!(how.as_str().is_some_and(|h| h.contains("Spectral Essence") && h.contains("Magistrate Marduke")), "{title}: {how:?}");
+		}
+	}
+
 	// #4046's check: a quest done with an emote (a step of the merged mechanics, data/forever/mechanics.json, with
 	// action `emote`) has the emote in our public words too, or Lookup's steps for it never say it: the private
 	// layers' text never ships. Needs the built data; skipped without it.
