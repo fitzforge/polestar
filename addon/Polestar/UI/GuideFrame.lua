@@ -2748,6 +2748,12 @@ GF.Part(function(GF)
 		nav.Report:SetShown(nav.psHasGuide and GF.On("reportButton") and true or false)
 		nav.AllSteps:SetShown(nav.psHasGuide and UI.StepList and GF.On("allStepsButton") and true or false)
 		nav.Skip:SetShown(nav.psHasGuide and GF.On("skipButton") and true or false)
+		-- Preserve the floating navigator's native step widths and tab-style anchors.
+		if not GF.Docked() then
+			nav.psNearbyInMenu = nil
+			GF.AnchorHeader()
+			return
+		end
 		local cw = max(math.ceil(nav.Steps.Count:GetUnboundedStringWidth()), floor(40 * GF.Num("stepNumberSize") + 0.5))
 		nav.Steps.Count:SetWidth(cw)
 		nav.Steps:SetWidth(nav.Prev:GetWidth() + cw + nav.Next:GetWidth())
