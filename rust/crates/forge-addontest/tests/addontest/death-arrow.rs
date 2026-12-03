@@ -285,3 +285,73 @@ fn a_ghost_s_arrow_held_on_the_npc_only_the_dead_see_is_not_held_again_each_tick
 	assert_eq!(out[1]["target"]["shown"], false, "with no new target: {}", out[1]);
 	assert_eq!(out[1]["holds"], 0, "and no new hold each tick: {}", out[1]);
 }
+
+// While the arrow is held on the ghost-only NPC, the corpse-or-Spirit-Healer choice behind it changes nothing: it is
+// not held again each tick (a replan and a chime a second), and a swapped choice does not repeat the note.
+#[test]
+fn a_ghost_goal_is_held_once_whatever_the_spirit_healer_advice_says_4705() {
+	let out = run_guide(
+		GHOST_GUIDE,
+		"test/ghostnpc",
+		r#"
+		local C = Polestar.Codex
+		local real = C.Npc
+		C.Npc = function(id)
+			if id == 9299 then return { id = id, name = "Gaeriyan", ghostOnly = true } end
+			return real(id)
+		end
+		local c, wx, wy = Polestar.Compat.MapToWorld(1429, 35, 70)
+		Polestar.QoL.data.spiritHealers = { { c, wx, wy, 1429, 35, 70 } }
+		local choice = "healer"
+		Polestar.QoL.Death.Decide = function(cy) return choice, cy and cy / 7, 10, 0 end
+		stub.world.onQuest(7003, {})
+		stub.world.finish(7003)
+		stub.fire("QUEST_LOG_UPDATE"); flush()
+		corpseAt = { 46, 46 }
+		dead = true; stub.fire("PLAYER_DEAD"); flush()
+		dead, ghost = false, true; stub.world.moveTo(1429, 40, 60); stub.fire("PLAYER_ALIVE"); flush()
+		emit(look().target)
+		local holds, notes = 0, 0
+		local hold, say = Polestar.Nav.Hold, Polestar.Print
+		Polestar.Nav.Hold = function(...) holds = holds + 1; return hold(...) end
+		Polestar.Print = function(...) notes = notes + 1; return say(...) end
+		stub.advance(10)
+		choice = "corpse"; stub.advance(3)
+		choice = "healer"; stub.advance(3)
+		local seen = look()
+		emit({ holds = holds, notes = notes, target = seen.target, shown = seen.shown })
+		stub.world.turnIn(7003); stub.fire("QUEST_LOG_UPDATE"); stub.advance(3)
+		emit(look().target)
+	"#,
+	);
+	assert_eq!(out[0], "Turn in “Meet”");
+	assert_eq!(out[1], json!({ "holds": 0, "notes": 0, "target": "Turn in “Meet”", "shown": false }), "held once: {}", out[1]);
+	assert_eq!(out[2], "Spirit Healer", "handed in: back to what the advice says: {}", out[2]);
+}
+
+// A ghost cannot reach another continent: an open ghost-only goal over there leaves the arrow on the corpse.
+#[test]
+fn a_ghost_only_npc_on_another_continent_leaves_the_arrow_on_the_corpse_4705() {
+	let guide = GHOST_GUIDE.replace("map = 1429, x = 60, y = 20", "map = 1411, x = 60, y = 20");
+	let out = run_guide(
+		&guide,
+		"test/ghostnpc",
+		r#"
+		stub.world.addMap(1411, { name = "Durotar", c = 1414, left = -1962.5, right = -7249.9, top = 1808.3, bottom = -1716.7 })
+		local C = Polestar.Codex
+		local real = C.Npc
+		C.Npc = function(id)
+			if id == 9299 then return { id = id, name = "Gaeriyan", ghostOnly = true } end
+			return real(id)
+		end
+		stub.world.onQuest(7003, {})
+		stub.world.finish(7003)
+		stub.fire("QUEST_LOG_UPDATE"); flush()
+		corpseAt = { 46, 46 }
+		dead = true; stub.fire("PLAYER_DEAD"); flush()
+		dead, ghost = false, true; stub.fire("PLAYER_ALIVE"); flush()
+		emit(look().target)
+	"#,
+	);
+	assert_eq!(out[0], "Your corpse");
+}

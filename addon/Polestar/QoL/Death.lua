@@ -41,7 +41,9 @@
 -- its accept or hand-in is open: the ghost is there to talk to them, and the
 -- corpse waits on the map (#4705). Done, the arrow goes back to the corpse or the
 -- Spirit Healer. Only the live step's own goals count, so no other step takes
--- the arrow off the corpse (#1382).
+-- the arrow off the corpse (#1382), and only an NPC on the ghost's continent: a
+-- ghost cannot get to another. While it is held, the corpse-or-healer choice
+-- behind it moves nothing.
 --
 -- Client: UnitIsGhost, C_DeathInfo.GetCorpseMapPosition, GetUnitSpeed,
 -- C_UnitAuras.GetPlayerAuraBySpellID (AuraData.duration), IsInInstance,
@@ -272,7 +274,8 @@ end
 
 -- The open accept or hand-in of the current step at an NPC only the dead see
 -- (Codex ghostOnly), as its goal's row in the step's view: nil when there is none.
-local function ghostGoal()
+-- One on another continent than the ghost's (`pc`) is out of its reach.
+local function ghostGoal(pc)
 	local E, C = ns.Engine, ns.Codex
 	local step = E and E.GetStepIndex and E.GetStepIndex()
 	if not (step and C and C.Npc and E.GetStepView) then return nil end
@@ -282,7 +285,7 @@ local function ghostGoal()
 		if (g.t == "accept" or g.t == "turnin") and (g.status == "active" or g.status == "pending")
 			and g.npc and g.map and g.x and g.y then
 			local npc = C.Npc(g.npc)
-			if npc and npc.ghostOnly then return g end
+			if npc and npc.ghostOnly and ns.Compat.MapToWorld(g.map, g.x, g.y, g.f) == pc then return g end
 		end
 	end
 	return nil
@@ -293,9 +296,9 @@ local function point(a)
 	if not (Nav and Nav.Hold) then return end
 	local gg = a.ghost
 	local key = gg and (gg.index .. ":" .. gg.npc) or nil
-	-- Held on a ghost-only NPC, the Spirit Healer's position does not move the arrow.
-	if mine and a.choice == current and key == heldGhost
-		and (key or a.choice ~= "healer" or (heldX == a.healerWX and heldY == a.healerWY)) then return end
+	-- The same ghost-only NPC still held: the choice behind it may swap, the point stays.
+	if mine and key and key == heldGhost then current = a.choice; return end
+	if mine and a.choice == current and key == heldGhost and (a.choice ~= "healer" or (heldX == a.healerWX and heldY == a.healerWY)) then return end
 	local C = ns.Compat
 	heldGhost = nil
 	if gg then
@@ -358,6 +361,7 @@ local function insideAdvice(name)
 	advice.choice, advice.via = "inside", name
 	advice.note = format(L["Your corpse is inside %s: run back in through its entrance."], name)
 	local changed = current ~= "inside"
+	heldGhost = nil
 	local Nav = ns.Nav
 	if (changed or not mine) and Nav and Nav.HoldNothing then mine = Nav.HoldNothing() end
 	if ns.Pins and ns.Pins.ClearLayer then ns.Pins.ClearLayer(LAYER) end
@@ -404,11 +408,12 @@ function Death.Update()
 	advice.corpseZ = not via and cc and corpseFloor(cc, cwx, cwy) or nil
 	advice.healerC, advice.healerWX, advice.healerWY = hc, hwx, hwy
 	advice.healerMap, advice.healerEX, advice.healerEY = hmap, hx, hy
-	advice.ghost = ghostGoal()
+	advice.ghost = ghostGoal(pc)
 	advice.note = advice.ghost
 		and format(L["%s is seen only by the dead: the arrow leads there first. Your corpse is marked on the map."], advice.ghost.npcName or advice.ghost.subject or L["NPC"])
 		or noteFor(advice)
-	local changed = choice ~= current or (advice.ghost and advice.ghost.index .. ":" .. advice.ghost.npc or nil) ~= heldGhost
+	local key = advice.ghost and advice.ghost.index .. ":" .. advice.ghost.npc or nil
+	local changed = key ~= heldGhost or (not key and choice ~= current)
 	point(advice)
 	pins(advice)
 	if not noted or changed then
