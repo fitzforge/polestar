@@ -17,7 +17,8 @@
 --       the pack predates it; a quest's `direct`: true when it is handed in at
 --       one talk, never in the log (Bloodpetal Sprouts, #2686); its `repeatable`: true
 --       when the game offers it again once handed in (A Broken Trap), nil otherwise or
---       when the pack predates it;
+--       when the pack predates it; its `byLetter`: true when its giver offers it only
+--       once a letter has come, after a visit to a capital city (Fool Me Twice, #5228);
 --       an event objective's `map`, `x`, `y`, `f`: where it is done, when known;
 --       a talk objective's `id`: the NPC to speak to, absent from packs before it;
 --       an NPC's or object's spawns { map, x, y, f, z }: z the height of its
@@ -439,6 +440,10 @@ local function decodeQuest(group, id, s)
 		elseif f == "y" then
 			-- Offered again once handed in (A Broken Trap).
 			rec.repeatable = true
+		elseif f == "b" then
+			-- Offered only once a letter has come, after a visit to a capital
+			-- city (Fahrad's Fool Me Twice, #5228).
+			rec.byLetter = true
 		elseif f == "w" then
 			-- Its objective must be done before something wears off (Mother's
 			-- Milk: Mother Smolderweb's poison): the hand-in guide leads it first.
