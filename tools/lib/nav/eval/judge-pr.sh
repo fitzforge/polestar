@@ -7,8 +7,9 @@
 #    data/forever, data/sources, data/sim and data/local/{nav3,nav4,nav-layers} linked from the main checkout;
 # 2. the shipped size: addon/Polestar_Nav and every addon folder the PR adds (MB, files, the largest files), against
 #    next's;
-# 3. the nav eval corpus (routes.json, the 21 expectations, with A1-A8 against the baseline) and the acceptance set
-#    (acceptance.json: the reported walks, the underworld caves, the chokepoint walks) through the eval harness on the
+# 3. the nav eval corpus (routes.json, the 21 expectations, with A1-A8 against the baseline), the acceptance set
+#    (acceptance.json: the reported walks, the underworld caves, the chokepoint walks) and the pathing set (pathing.json,
+#    with --walls: buildings, wall and entrance reports, slopes; A10-A11 against today's) through the eval harness on the
 #    PR's Polestar_Nav: per route pass/fail against today's, the harness's load ms and Lua KB after loading both
 #    continents (packed) and during searches; today's maps are measured again in the same session, so the times
 #    compare;
@@ -18,7 +19,8 @@
 # 5. the PR's Nav/Chokepoints.lua (chokecheck.js): counts by kind against today's, lift pairs, bridge sides, entries
 #    off our grid, the curated passages players use, and today's passages the PR's drawn lines pass that it lacks;
 # 6. the nav tests in the PR's tree (forge-addontest's nav, travel and heights tests) and the planner acceptance cases
-#    (nav-e2e.rs's ignored "acceptance" tests, added to the PR's copy when it lacks them), against the baseline's failures.
+#    (nav-e2e.rs's ignored "acceptance" tests, added to the PR's copy when it lacks them), against the baseline's failures;
+#    with them the floor while walking (nav-e2e.rs floorwalk, judged by floorwalk.js --legs), against today's.
 # The tools come from the nav/acceptance worktree (TOOLS); when the PR changes tools/lib/nav/eval, the acceptance
 # branch's changes are applied onto the PR's tree and its own harness is used instead. Reports: $OUT (small JSON and
 # REPORT.md). Multi-worker steps run through $HEAVY (a nav folder over 200 MB, and the tests) or $LIGHT when those
@@ -56,8 +58,8 @@ note() { echo "judge: $*" >&2; }
 
 # The nav tests of the current tree (forge-addontest, the ignored acceptance cases included), one "<ok|FAILED|ignored>
 # <name>" line each, into <out>.
-navtests() { # <out>
-	(cd rust && $HEAVY cargo test --profile quick --locked -p forge-addontest --test addontest -- --include-ignored nav travel heights journey) 2>&1 |
+navtests() { # <out> [floorwalk report]
+	(cd rust && POLESTAR_FLOORWALK_OUT=${2:-} $HEAVY cargo test --profile quick --locked -p forge-addontest --test addontest -- --include-ignored nav travel heights journey) 2>&1 |
 		sed -nE 's/^test (.*) \.\.\. (ok|FAILED|ignored)$/\2 \1/p' | sort -u >"$1"
 }
 
@@ -79,7 +81,7 @@ baseline() {
 		if [ $REBASE = 1 ] || [ ! -s "$BASE/base-broad.json" ]; then $LIGHT node tools/lib/nav/eval/broad.js run --nav addon/Polestar_Nav --pairs "$BASE/pairs.json" --workers 4 --out "$BASE/base-broad.json" >"$BASE/base-broad.txt" 2>&1; fi
 	fi
 	if [ $SKIP_TESTS = 0 ] && { [ $REBASE = 1 ] || [ ! -s "$BASE/base-tests.txt" ]; }; then
-		navtests "$BASE/base-tests.txt"
+		navtests "$BASE/base-tests.txt" "$BASE/base-floorwalk.json"
 	fi
 }
 
@@ -153,12 +155,25 @@ note "nav eval on today's maps and on the PR (routes.json, acceptance.json)"
 $LANE sh -c "node tools/polestar.js nav eval --nav '$TOOLS/addon/Polestar_Nav' --out '$OUT/base-eval.json' >'$OUT/base-eval.txt' 2>&1; \
 	node tools/polestar.js nav eval --nav '$NAV' --baseline '$OUT/base-eval.json' --out '$OUT/eval.json' >'$OUT/eval.txt' 2>&1; \
 	node tools/polestar.js nav eval --nav '$TOOLS/addon/Polestar_Nav' --routes tools/lib/nav/eval/acceptance.json --out '$OUT/base-accept.json' >'$OUT/base-accept.txt' 2>&1; \
-	node tools/polestar.js nav eval --nav '$NAV' --routes tools/lib/nav/eval/acceptance.json --out '$OUT/accept.json' >'$OUT/accept.txt' 2>&1"
+	node tools/polestar.js nav eval --nav '$NAV' --routes tools/lib/nav/eval/acceptance.json --out '$OUT/accept.json' >'$OUT/accept.txt' 2>&1; \
+	node tools/polestar.js nav eval --nav '$TOOLS/addon/Polestar_Nav' --routes tools/lib/nav/eval/pathing.json --walls --out '$OUT/base-pathing.json' >'$OUT/base-pathing.txt' 2>&1; \
+	node tools/polestar.js nav eval --nav '$NAV' --routes tools/lib/nav/eval/pathing.json --walls --baseline '$OUT/base-pathing.json' --out '$OUT/pathing.json' >'$OUT/pathing.txt' 2>&1"
 [ -s "$OUT/base-eval.json" ] || cp "$BASE/base-eval.json" "$OUT/base-eval.json"
 [ -s "$OUT/base-accept.json" ] || cp "$BASE/base-accept.json" "$OUT/base-accept.json"
 say "## Acceptance set (reported walks, underworld caves)"
 say ""
 if [ -s "$OUT/accept.json" ]; then node tools/lib/nav/eval/verdicts.js "$OUT/base-accept.json" "$OUT/accept.json" | tee -a "$REPORT" >/dev/null; else say "The harness did not run on the PR's maps: $(tail -3 "$OUT/accept.txt")"; fi
+say ""
+say "## Pathing set (buildings, walls, entrances, slopes; A10-A11 against today's)"
+say ""
+if [ -s "$OUT/pathing.json" ]; then
+	node tools/lib/nav/eval/verdicts.js "$OUT/base-pathing.json" "$OUT/pathing.json" | tee -a "$REPORT" >/dev/null
+	say '```'
+	grep -E '^(A1[01]|balanced|nav eval: (no|an) acceptance)' "$OUT/pathing.txt" | tee -a "$REPORT" >/dev/null
+	say '```'
+else
+	say "The harness did not run on the pathing set: $(tail -3 "$OUT/pathing.txt")"
+fi
 say ""
 say "## nav eval corpus (the 21 expectations; A1-A8 against the baseline)"
 say ""
@@ -206,7 +221,7 @@ if [ $SKIP_TESTS = 0 ]; then
 		ADDED=" (the acceptance block added to the PR's copy)"
 	fi
 	note "nav tests in the PR's tree"
-	navtests "$OUT/tests.txt"
+	navtests "$OUT/tests.txt" "$OUT/floorwalk.json"
 	say "## Nav tests"
 	say ""
 	say "next: $(tapcount "$BASE/base-tests.txt"); PR: $(tapcount "$OUT/tests.txt")"
@@ -216,6 +231,13 @@ if [ $SKIP_TESTS = 0 ]; then
 	say "Failing on the PR, not on next: ${NEWFAIL:-none}"
 	say ""
 	say "Failing on next, passing on the PR: ${FIXED:-none}"
+	say ""
+	say "Floor while walking (today's, then the PR's):"
+	say '```'
+	for f in "$BASE/base-floorwalk.json" "$OUT/floorwalk.json"; do
+		if [ -s "$f" ]; then node "$TOOLS/tools/lib/nav/eval/floorwalk.js" "$f" --legs | tail -1 | tee -a "$REPORT" >/dev/null; else say "no report ($f): the PR's tree has no floorwalk test"; fi
+	done
+	say '```'
 	say ""
 	say "Planner acceptance cases${ADDED:-}:"
 	say '```'

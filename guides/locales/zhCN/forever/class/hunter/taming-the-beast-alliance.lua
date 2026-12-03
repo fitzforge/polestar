@@ -10,8 +10,7 @@ return {
 	-- {quest:6063} Taming the Beast
 	["{quest:6063} (Alliance)"] = "{quest:6063}（联盟）",
 	-- {item:15911} Taming Rod · {spell:1515} Tame Beast · {spell:5149} Beast Training
-	-- was: ["Your own pet at 10: three practice tames with a {item:15908} teach {spell:1515}, then {spell:5149}."] = "10级获得自己的宠物：用{item:15908}完成三次驯服练习，学会{spell:1515}，然后学会{spell:5149}。"
-	["Your own pet at 10: three practice tames with a {item:15911} teach {spell:1515}, then {spell:5149}."] = "",
+	["Your own pet at 10: three practice tames with a {item:15911} teach {spell:1515}, then {spell:5149}."] = "10级就能拥有自己的宠物。用{item:15911}完成三次驯服练习，先学会{spell:1515}，再学会{spell:5149}。",
 
 	-- Step 1: Elayaa Easewind
 	-- {npc:254084} Elayaa Easewind · {zone:2521} Zephras Isle · {area:16638} Valanaar · {quest:94007} Taming the Beast
@@ -23,14 +22,14 @@ return {
 	-- {npc:252389} Quel'ana Quickgale · {area:16638} Valanaar · {npc:254411} Quel'dora Quickgale
 	["{npc:252389} stands with the trainers by {area:16638}'s west gate, {npc:254411} beside her."] = "{npc:252389} 与训练师们一起站在 {area:16638} 西门旁，{npc:254411} 就在她身边。",
 	-- {npc:252389} Quel'ana Quickgale · {item:15911} Taming Rod
-	["{npc:252389}: the first {item:15911}"] = "",
+	["{npc:252389}: the first {item:15911}"] = "向{npc:252389}领取第一根{item:15911}",
 
 	-- Step 3: Windsong Crawler
 	-- {area:16638} Valanaar · {npc:252389} Quel'ana Quickgale
 	-- plural, as words: Windsong Crawlers = {npc:254588} Windsong Crawler
-	["Windsong Crawlers live only by water: the nearest scuttle along the shore south-west of {area:16638}, among the crabs. The rod's channel only works on a living crawler, standing still while it hits you; moving, fighting back or anyone else's help breaks it and costs one of the rod's few charges. Killing one does not count. Each rod goes back to {npc:252389}."] = "",
+	["Windsong Crawlers live only by water: the nearest scuttle along the shore south-west of {area:16638}, among the crabs. The rod's channel only works on a living crawler, standing still while it hits you; moving, fighting back or anyone else's help breaks it and costs one of the rod's few charges. Killing one does not count. Each rod goes back to {npc:252389}."] = "风歌爬行者只生活在水边。最近的一批在{area:16638}西南面的海岸上，混在螃蟹中爬行。驯兽棒只能对活着的风歌爬行者生效。引导时站着别动，任由它攻击你。驯兽棒的充能有限，移动、还击或他人协助都会打断引导，并消耗一次充能。击杀爬行者不计入进度。每根驯兽棒都要交还给{npc:252389}。",
 	-- {item:267272} Taming Rod
-	["Use the {item:267272} on a living crawler"] = "",
+	["Use the {item:267272} on a living crawler"] = "对活着的风歌爬行者使用{item:267272}",
 	-- {npc:254588} Windsong Crawler
 	["Tame {npc:254588}"] = "驯服{npc:254588}",
 
@@ -39,7 +38,7 @@ return {
 	-- plural, as words: Ornery Galestriders = {npc:251707} Ornery Galestrider
 	["Dismiss the crawler first (right-click the pet portrait, {spell:2641}). Ornery Galestriders graze in the {area:16626}, the fields a short walk west and south-west of {area:16638}."] = "先解散爬行者（右键点击宠物头像，选择{spell:2641}）。暴躁的疾风陆行鸟在{area:16626}觅食，那片田野位于{area:16638}以西及西南不远处。",
 	-- {item:15911} Taming Rod
-	["Use the {item:15911} on a living galestrider"] = "",
+	["Use the {item:15911} on a living galestrider"] = "对活着的「暴躁的疾风陆行鸟」使用{item:15911}",
 	-- {npc:251707} Ornery Galestrider
 	["Tame {npc:251707}"] = "驯服{npc:251707}",
 
@@ -48,7 +47,7 @@ return {
 	-- plural, as words: Vuldren Alphas = {npc:250874} Vuldren Alpha
 	["Dismiss the galestrider. Vuldren Alphas hunt in the same {area:16626}, a little further south."] = "解散疾风陆行鸟。瓦尔德伦头狼也在{area:16626}猎食，位置稍靠南。",
 	-- {item:15911} Taming Rod
-	["Use the {item:15911} on a living alpha"] = "",
+	["Use the {item:15911} on a living alpha"] = "对活着的瓦尔德伦头狼使用{item:15911}",
 	-- {npc:250874} Vuldren Alpha
 	["Tame {npc:250874}"] = "驯服{npc:250874}",
 	-- {npc:254411} Quel'dora Quickgale · {spell:5149} Beast Training
@@ -60,28 +59,28 @@ return {
 	-- {npc:1231} Grif Wildheart · {area:131} Kharanos · {quest:6074} The Hunter's Path · {npc:5116} Olmin Burningbeard · {zone:1455} Ironforge · {npc:11807} Tristane Shadowstone · {npc:5515} Einris Brightspear · {zone:1453} Stormwind · {npc:251507} Josephine Carson · {area:87} Goldshire
 	["At 10 go to {npc:1231}, the hunter trainer at the smithy in {area:131}. {quest:6074} from {npc:5116} in {zone:1455}, {npc:11807} north-west of {area:131} or {npc:5515} in {zone:1453} also leads here, for a little experience; it is only a pointer. In Elwynn at 10 instead? {npc:251507}'s chain in {area:87} teaches the same."] = "10级时，去找{area:131}铁匠铺里的猎人训练师{npc:1231}。{zone:1455}的{npc:5116}、{area:131}西北面的{npc:11807}或{zone:1453}的{npc:5515}给予的{quest:6074}也会指引你来这里，能额外获得少量经验；它只是引导任务。10级时人在艾尔文森林？{area:87}的{npc:251507}提供的任务链也教相同的技能。",
 	-- {npc:1231} Grif Wildheart · {item:15911} Taming Rod
-	["{npc:1231}: the first {item:15911}"] = "",
+	["{npc:1231}: the first {item:15911}"] = "向{npc:1231}领取第一根{item:15911}",
 
 	-- Step 7: Large Crag Boar
 	-- {area:131} Kharanos · {npc:1231} Grif Wildheart · {spell:6268} Rushing Charge · {spell:75} Auto Shot
 	-- plural, as words: Large Crag Boars = {npc:1126} Large Crag Boar
-	["Large Crag Boars (level 6-7) root around the fields west, south and north-west of {area:131} and respawn every 3 minutes. The rod's channel only works on a living beast, standing still while it hits you. Moving, fighting back, being out of range or anyone else's help breaks it and costs one of the rod's few charges; with none left, the quest has to be taken again from {npc:1231}. The boars use {spell:6268} from 25 yards, so the rod comes before {spell:75}. Each rod goes back to {npc:1231}."] = "",
+	["Large Crag Boars (level 6-7) root around the fields west, south and north-west of {area:131} and respawn every 3 minutes. The rod's channel only works on a living beast, standing still while it hits you. Moving, fighting back, being out of range or anyone else's help breaks it and costs one of the rod's few charges; with none left, the quest has to be taken again from {npc:1231}. The boars use {spell:6268} from 25 yards, so the rod comes before {spell:75}. Each rod goes back to {npc:1231}."] = "大峭壁野猪（6-7级）在{area:131}西面、南面和西北面的田野里拱土，每3分钟刷新一次。驯兽棒只能对活着的野兽生效。引导时站着别动，任由它攻击你。移动、还击、超出使用距离或他人协助都会打断引导，并消耗一次充能。驯兽棒的充能有限，用完后要找{npc:1231}重新接任务。野猪会在25码处使用{spell:6268}，所以要用驯兽棒起手，别先用{spell:75}。每根驯兽棒都要交还给{npc:1231}。",
 	-- {item:15911} Taming Rod
-	["Use the {item:15911} on a living boar"] = "",
+	["Use the {item:15911} on a living boar"] = "对活着的大峭壁野猪使用{item:15911}",
 
 	-- Step 8: Snow Leopard
 	-- {spell:2641} Dismiss Pet · {area:131} Kharanos
 	-- plural, as words: Snow Leopards = {npc:1201} Snow Leopard · Juvenile Snow Leopards = {npc:1199} Juvenile Snow Leopard
 	["Dismiss the boar first (right-click the pet portrait, {spell:2641}): a released practice pet can turn on you. Snow Leopards (level 7-8) prowl the slopes south-east of {area:131}, more north-west and west of it; the smaller Juvenile Snow Leopards do not count."] = "先解散野猪（右键点击宠物头像，选择{spell:2641}）：放出的练习宠物可能会攻击你。雪豹（7-8级）在{area:131}东南方的山坡上游荡，西北方和西侧也有；体型较小的雪豹幼崽不算数。",
 	-- {item:15911} Taming Rod
-	["Use the {item:15911} on a living leopard"] = "",
+	["Use the {item:15911} on a living leopard"] = "对活着的雪豹使用{item:15911}",
 
 	-- Step 9: Ice Claw Bear
 	-- {area:131} Kharanos · {area:77} Anvilmar · {spell:3130} Ice Claw
 	-- plural, as words: Ice Claw Bears = {npc:1196} Ice Claw Bear
 	["Dismiss the leopard. Ice Claw Bears (level 7-8) roam the hills around {area:131}, many south-east of it and more north-west toward {area:77}; their {spell:3130} hits hard, so start at full health."] = "解散豹子。冰爪熊（7-8级）在{area:131}周围的山丘游荡，东南面很多，西北往{area:77}方向也有；它们的{spell:3130}伤害很高，满血再开始。",
 	-- {item:15911} Taming Rod
-	["Use the {item:15911} on a living bear"] = "",
+	["Use the {item:15911} on a living bear"] = "对活着的熊使用{item:15911}",
 
 	-- Step 10: Belia Thundergranite in Ironforge
 	-- {npc:10090} Belia Thundergranite · {zone:1455} Ironforge
@@ -95,28 +94,28 @@ return {
 	-- {npc:3601} Dazalar · {area:186} Dolanaar · {quest:6071} The Hunter's Path · {npc:3596} Ayanna Everstride · {area:256} Aldrassil · {npc:4146} Jocaste · {zone:1457} Darnassus · {npc:5515} Einris Brightspear · {zone:1453} Stormwind · {npc:5116} Olmin Burningbeard · {zone:1455} Ironforge · {npc:1231} Grif Wildheart · {area:131} Kharanos · {npc:251507} Josephine Carson · {area:87} Goldshire
 	["At 10 go to {npc:3601}, the hunter trainer in {area:186}. {quest:6071} from {npc:3596} at {area:256}, {npc:4146} in {zone:1457}, {npc:5515} in {zone:1453}, {npc:5116} in {zone:1455} or {npc:1231} in {area:131} also leads here, for a little experience; it is only a pointer. In Elwynn at 10 instead? {npc:251507}'s chain in {area:87} teaches the same."] = "10级时，去找{area:186}的猎人训练师{npc:3601}。{area:256}的{npc:3596}、{zone:1457}的{npc:4146}、{zone:1453}的{npc:5515}、{zone:1455}的{npc:5116}或{area:131}的{npc:1231}给予的{quest:6071}也会指引你来这里，能额外获得少量经验；它只是引导任务。10级时人在艾尔文森林？{area:87}的{npc:251507}提供的任务链也教相同的技能。",
 	-- {npc:3601} Dazalar · {item:15911} Taming Rod
-	["{npc:3601}: the first {item:15911}"] = "",
+	["{npc:3601}: the first {item:15911}"] = "向{npc:3601}领取第一根{item:15911}",
 
 	-- Step 12: Webwood Lurker
 	-- {area:186} Dolanaar · {spell:1265843} Web · {npc:3601} Dazalar
 	-- plural, as words: Webwood Lurkers = {npc:1998} Webwood Lurker
-	["Webwood Lurkers (level 5-6) creep through the woods just north-east, south-west and east of {area:186}. The rod's channel only works on a living beast, standing still while it hits you; moving, attacking it or anyone else's help breaks it and costs one of the rod's few charges, and with none left the quest has to be taken again. Their {spell:1265843} roots you but does not break the channel. Each rod goes back to {npc:3601}."] = "",
+	["Webwood Lurkers (level 5-6) creep through the woods just north-east, south-west and east of {area:186}. The rod's channel only works on a living beast, standing still while it hits you; moving, attacking it or anyone else's help breaks it and costs one of the rod's few charges, and with none left the quest has to be taken again. Their {spell:1265843} roots you but does not break the channel. Each rod goes back to {npc:3601}."] = "树林潜伏者（5-6级）在{area:186}东北面、西南面和东面不远处的树林里活动。驯兽棒只能对活着的野兽生效。引导时站着别动，任由它攻击你。移动、攻击野兽或他人协助都会打断引导，并消耗一次充能。驯兽棒的充能有限，用完后要重新接任务。它们的{spell:1265843}会使你定身，但不会打断引导。每根驯兽棒都要交还给{npc:3601}。",
 	-- {item:15921} Taming Rod
-	["Use the {item:15921} on a living spider"] = "",
+	["Use the {item:15921} on a living spider"] = "对活着的树林潜伏者使用{item:15921}",
 
 	-- Step 13: Nightsaber Stalker
 	-- {spell:2641} Dismiss Pet · {area:259} Lake Al'Ameth · {area:186} Dolanaar
 	-- plural, as words: Nightsaber Stalkers = {npc:2043} Nightsaber Stalker
 	["Dismiss the spider first (right-click the pet portrait, {spell:2641}): a released practice pet can turn on you. Nightsaber Stalkers (level 7-8) lie on the hillside south of {area:259}, south of {area:186}; the plain Nightsabers by the village do not count."] = "先解散蜘蛛（右键点击宠物头像，选择{spell:2641}）：放出的练习宠物可能会攻击你。夜刃捕食者（7-8级）栖息在{area:259}南方、{area:186}南方的山坡上；村庄旁的普通夜刃豹不算数。",
 	-- {item:15911} Taming Rod
-	["Use the {item:15911} on a living stalker"] = "",
+	["Use the {item:15911} on a living stalker"] = "对活着的夜刃捕食者使用{item:15911}",
 
 	-- Step 14: Strigid Screecher
 	-- {area:186} Dolanaar
 	-- plural, as words: Strigid Screechers = {npc:1996} Strigid Screecher
 	["Dismiss the cat. Strigid Screechers (level 7-8), owls, perch in the woods south, south-west and west of {area:186}."] = "解散猫科宠物。巨翼恶枭（7—8级）是猫头鹰，栖息在 {area:186} 南面、西南面和西面的树林里。",
 	-- {item:15911} Taming Rod
-	["Use the {item:15911} on a living owl"] = "",
+	["Use the {item:15911} on a living owl"] = "对活着的巨翼恶枭使用{item:15911}",
 
 	-- Step 15: Jocaste in Darnassus
 	-- {npc:4146} Jocaste · {zone:1457} Darnassus
@@ -130,14 +129,14 @@ return {
 	-- {npc:251507} Josephine Carson · {area:87} Goldshire · {npc:258930} Isaac Chan · {zone:2521} Zephras Isle
 	["At 10 go to {npc:251507}, the hunter trainer who stands with the other trainers by the Lion's Pride Inn in {area:87}; {npc:258930}, the pet trainer, is beside her. Skyborne: this is for one who left {zone:2521} without taming; it teaches the same."] = "10级时去找 {npc:251507}，她是猎人训练师，与其他训练师一起站在 {area:87} 的狮王之傲旅店旁；宠物训练师 {npc:258930} 在她身边。天裔角色：这是为离开 {zone:2521} 时尚未学会驯服宠物的角色准备的，教授的内容相同。",
 	-- {npc:251507} Josephine Carson · {item:15911} Taming Rod
-	["{npc:251507}: the first {item:15911}"] = "",
+	["{npc:251507}: the first {item:15911}"] = "向{npc:251507}领取第一根{item:15911}",
 
 	-- Step 17: Rockhide Boar
 	-- {area:87} Goldshire · {area:64} Maclure Vineyards · {spell:6268} Rushing Charge · {spell:75} Auto Shot
 	-- plural, as words: Rockhide Boars = {npc:524} Rockhide Boar
-	["Rockhide Boars (level 7-8) graze in three herds south and south-east of {area:87}, toward the {area:64}. The rod's channel only works on a living beast, standing still while it hits you. Moving, fighting back, a heal from someone else or anyone else hitting the beast breaks it and costs one of the rod's few charges; with none left, the quest has to be taken again. The boars use {spell:6268}, so the rod comes before {spell:75}, and killing a boar does not count. Each rod goes back to Josephine. A Dwarf or Night Elf who took Josephine's rod instead of their home trainer's is led through {area:87} from here."] = "",
+	["Rockhide Boars (level 7-8) graze in three herds south and south-east of {area:87}, toward the {area:64}. The rod's channel only works on a living beast, standing still while it hits you. Moving, fighting back, a heal from someone else or anyone else hitting the beast breaks it and costs one of the rod's few charges; with none left, the quest has to be taken again. The boars use {spell:6268}, so the rod comes before {spell:75}, and killing a boar does not count. Each rod goes back to Josephine. A Dwarf or Night Elf who took Josephine's rod instead of their home trainer's is led through {area:87} from here."] = "石皮野猪（7-8级）分成三群，在{area:87}南面和东南面、朝{area:64}的方向觅食。驯兽棒只能对活着的野兽生效。引导时站着别动，任由它攻击你。移动、还击、受到他人治疗或他人攻击野兽，都会打断引导，并消耗一次充能。驯兽棒的充能有限，用完后要重新接任务。野猪会使用{spell:6268}，所以要用驯兽棒起手，别先用{spell:75}。击杀野猪不计入进度。每根驯兽棒都要交还给约瑟芬·卡森。如果矮人或暗夜精灵从约瑟芬·卡森处领取了驯兽棒，而非从本族训练师处领取，接下来就走{area:87}的路线。",
 	-- {item:266158} Taming Rod
-	["Use the {item:266158} on a living boar"] = "",
+	["Use the {item:266158} on a living boar"] = "对活着的石皮野猪使用{item:266158}",
 	-- {npc:524} Rockhide Boar
 	["Tame {npc:524}"] = "驯服{npc:524}",
 
@@ -145,7 +144,7 @@ return {
 	-- {spell:2641} Dismiss Pet · {area:87} Goldshire · {area:18} Crystal Lake
 	["Dismiss the boar first (right-click the pet portrait, {spell:2641}): a released practice pet can turn on you. Gray Forest Wolves (level 7-8) run in the woods east of {area:87}, east of {area:18}."] = "先解散野猪（右键点击宠物头像，选择{spell:2641}）：放出的练习宠物可能会攻击你。森林灰狼（7-8级）在{area:87}东侧、{area:18}东侧的树林中活动。",
 	-- {item:15911} Taming Rod
-	["Use the {item:15911} on a living wolf"] = "",
+	["Use the {item:15911} on a living wolf"] = "对活着的森林灰狼使用{item:15911}",
 	-- {npc:1922} Gray Forest Wolf
 	["Tame {npc:1922}"] = "驯服{npc:1922}",
 

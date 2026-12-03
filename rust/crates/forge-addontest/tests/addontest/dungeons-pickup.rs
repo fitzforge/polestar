@@ -4168,3 +4168,126 @@ emit(out)"#),
 	assert_eq!(at("questdb"), (json!([1740]), 1), "the quest database loaded: built again: {out}");
 	assert_eq!(at("codex"), (json!([1740]), 1), "the Codex loaded: built again: {out}");
 }
+
+// #4869: the pick-up guide ends at the entrance, and a player who stepped out before the run was over (to repair,
+// after a wipe, waiting for the group) found it on "Guide complete" with no way back to the step. Out of the
+// dungeon mid-run, the way in is live again ("Back into Shadowfang Keep", the arrow to the entrance), at the door
+// too until the player is inside; the guide completes again once the run is over: the last encounter boss down,
+// no quest of the dungeon left with objectives open, an hour out (the instance has reset), or another guide opened.
+const BACK_IN: &str = r#"
+local E, w = Polestar.Engine, stub.world
+D.PickUp("{KEY}")
+w.accept(1016, { 1 })
+stub.advance(0.6)
+local gid = E.GetGuide().id
+local function now()
+	local g, i = E.GetGuide(), E.GetStepIndex()
+	local line
+	for _, v in ipairs(i and E.GetStepView(i).goals or {}) do
+		if v.entrance then line = v.verb .. " " .. v.subject end
+	end
+	local wp = E.GetWaypoint()
+	return { guide = g and g.id == gid, step = i and (i == #g.steps and "last" or i) or false, line = line or false,
+		wp = (i and wp) and { wp.map, wp.x, wp.y } or false, inside = D.Run.Key() or false }
+end
+function enter()
+	w.inInstance = true
+	GetInstanceInfo = function() return "Shadowfang Keep", "party", 1, "Normal", 5, 0, false, 33 end
+	stub.fire("ZONE_CHANGED_NEW_AREA"); stub.advance(0.6)
+end
+function leave()
+	w.inInstance = false
+	GetInstanceInfo = function() return "Silverpine Forest", "none", 0, "", 5, 0, false, 0 end
+	w.moveTo(1421, 50, 40)
+	stub.fire("ZONE_CHANGED_NEW_AREA"); stub.advance(0.6)
+end
+function door() w.moveTo(1421, 44.8, 67.8); stub.advance(0.6) end
+-- Shadowfang Keep's page has no bosses in the fixture: two encounters and a rare after them.
+D.Bosses = function() return { { order = 1, name = "Rethilgore", encounter = 1 }, { order = 2, name = "Archmage Arugal", encounter = 2 }, { order = 3, name = "Rare", role = "rare" } } end
+"#;
+
+#[test]
+fn out_of_the_dungeon_mid_run_the_pick_up_guide_leads_back_in_and_completes_once_the_last_boss_is_down_4869() {
+	let pack = default_pack();
+	let out = run(
+		&pack,
+		&k(&format!(
+			"{BACK_IN}{}",
+			r#"
+local r = { way = now() }
+door(); r.door = now()
+enter(); r.inside = now()
+leave(); r.out = now()
+door(); r.outDoor = now()
+enter(); r.again = now()
+stub.fire("ENCOUNTER_END", 1, "Rethilgore", 1, 5, 1); stub.advance(0.6)
+leave(); r.firstBoss = now()
+enter()
+stub.fire("ENCOUNTER_END", 2, "Archmage Arugal", 1, 5, 1); stub.advance(0.6)
+leave(); r.over = now()
+emit(r)"#
+		)),
+		Opts { done: vec![1098, 1740, 1011, 1014], log: vec![1013], ..Default::default() },
+	)
+	.remove(0);
+	let entrance = json!([1421, 44.8, 67.8]);
+	let complete = json!({ "guide": true, "step": false, "line": false, "wp": false, "inside": false });
+	assert_eq!(out["way"], json!({ "guide": true, "step": "last", "line": "Enter Shadowfang Keep", "wp": entrance, "inside": false }), "{out}");
+	assert_eq!(out["door"], complete, "at the entrance the pick-up guide is done, as before: {out}");
+	assert_eq!(out["inside"]["step"], false, "{out}");
+	assert_eq!(out["inside"]["inside"], "shadowfang-keep", "{out}");
+	let back = json!({ "guide": true, "step": "last", "line": "Back into Shadowfang Keep", "wp": entrance, "inside": false });
+	assert_eq!(out["out"], back, "out mid-run: the way back in, the arrow to the entrance: {out}");
+	assert_eq!(out["outDoor"], back, "at the door it still leads in, until the player is inside: {out}");
+	assert_eq!(out["again"]["step"], false, "back inside: done again: {out}");
+	assert_eq!(out["firstBoss"], back, "the first boss down is no end of the run: {out}");
+	assert_eq!(out["over"], complete, "the last encounter boss down: the run is over, the guide complete: {out}");
+}
+
+#[test]
+fn the_way_back_in_ends_an_hour_out_with_the_dungeon_s_quests_done_or_with_another_guide_opened_4869() {
+	let pack = default_pack();
+	let out = run(
+		&pack,
+		&k(&format!(
+			"{BACK_IN}{}",
+			r#"
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide({ id = "test/other", pack = "test", title = "Other", minLevel = 1, maxLevel = 60, steps = { { goals = { { t = "level", level = 60 } } } } })
+local r = {}
+door(); enter(); leave()
+r.out = now()
+stub.now = stub.now + D.Run.RESUME - 5; stub.advance(0.6)
+r.nearlyHour = now()
+stub.now = stub.now + 10; stub.advance(0.6)
+r.hour = now()
+-- A new run (entered more than an hour after the last was left): out of it mid-run, back in again.
+enter(); leave()
+r.newRun = now()
+-- Another guide opened, then the pick-up tab again: the run is not the pick-up guide's any more.
+E.OpenTab("test/other"); stub.advance(0.6)
+r.opened = tabIds()
+for i, t in ipairs(E.GetTabs()) do if t.guideId == "lookup/pickup/{KEY}" then E.SelectTab(i) end end
+stub.advance(0.6)
+r.otherGuide = now()
+-- Another new run, out of it mid-run; then the quests of the dungeon in the log finished: nothing left in there.
+stub.now = stub.now + D.Run.RESUME + 10; enter(); leave()
+r.again = now()
+w.finish(1013); w.finish(1016); stub.advance(0.6)
+r.questsDone = now()
+emit(r)"#
+		)),
+		Opts { done: vec![1098, 1740, 1011, 1014], log: vec![1013], ..Default::default() },
+	)
+	.remove(0);
+	let complete = json!({ "guide": true, "step": false, "line": false, "wp": false, "inside": false });
+	let back = json!({ "guide": true, "step": "last", "line": "Back into Shadowfang Keep", "wp": [1421, 44.8, 67.8], "inside": false });
+	assert_eq!(out["out"], back, "{out}");
+	assert_eq!(out["nearlyHour"], back, "{out}");
+	assert_eq!(out["hour"], complete, "an hour out: the instance has reset, the run is over: {out}");
+	assert_eq!(out["newRun"], back, "{out}");
+	assert_eq!(out["opened"], json!(["lookup/pickup/shadowfang-keep", "test/other"]), "{out}");
+	assert_eq!(out["otherGuide"], complete, "{out}");
+	assert_eq!(out["again"], back, "{out}");
+	assert_eq!(out["questsDone"], complete, "{out}");
+}

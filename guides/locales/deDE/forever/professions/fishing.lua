@@ -9,24 +9,24 @@ return {
 	-- Step 1: Learn Fishing
 	-- {skill:356} Fishing
 	["Learn {skill:356}"] = "{skill:356} erlernen",
-	["No character level needed."] = "",
+	["No character level needed."] = "Es ist keine Charakterstufe erforderlich.",
 
 	-- Step 2: Buy a Fishing Pole
 	-- {item:6256} Fishing Pole
-	["Buy a {item:6256}"] = "",
+	["Buy a {item:6256}"] = "Kaufe eine {item:6256}",
 	["Equipped like a weapon while you fish."] = "",
 
 	-- Step 3: Buy 2 Shiny Baubles
 	-- plural, as words: Shiny Baubles = {item:6529} Shiny Bauble
-	["Buy 2 Shiny Baubles"] = "",
+	["Buy 2 Shiny Baubles"] = "Kaufe 2 glänzende Köder",
 	-- {skill:356} Fishing
 	["A lure: +25 {skill:356} for ten minutes."] = "",
 
 	-- Step 4: Equip the Fishing Pole
 	-- {item:6256} Fishing Pole
-	["Equip the {item:6256}"] = "",
+	["Equip the {item:6256}"] = "Lege die {item:6256} an",
 	-- {skill:356} Fishing
-	["{skill:356} needs the pole in your hands."] = "",
+	["{skill:356} needs the pole in your hands."] = "{skill:356} braucht die Rute in deinen Händen.",
 
 	-- Step 5: Fish lakes and coasts until 75 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
@@ -41,7 +41,7 @@ return {
 
 	-- Step 7: Train Journeyman Fishing
 	-- {skill:356} Fishing
-	["Train Journeyman {skill:356}"] = "",
+	["Train Journeyman {skill:356}"] = "Ausbildung zum Gesellen: {skill:356}",
 	-- {skill:356} Fishing
 	["Needs {skill:356} skill 50 and level 10."] = "",
 
@@ -68,8 +68,7 @@ return {
 
 	-- Step 12: Read Expert Fishing - The Bass and You
 	-- {item:16083} Expert Fishing - The Bass and You
-	-- was: ["Buy and read {item:16083} (Expert {skill:356})"] = "{item:16083} kaufen und lesen ({skill:356}, Experte)"
-	["Read {item:16083}"] = "",
+	["Read {item:16083}"] = "Lies {item:16083}",
 	-- {skill:356} Fishing
 	["Teaches Expert {skill:356}: skill 125, level 20."] = "",
 
@@ -84,47 +83,47 @@ return {
 	["Fish lakes and coasts until 225 · {skill:356}: Professions tab (K by default)"] = "",
 
 	-- Step 15: Reach level 35
-	["Reach level 35"] = "",
+	["Reach level 35"] = "Erreiche Stufe 35",
 	-- {npc:12919} Nat Pagle
-	["{npc:12919}'s quest needs level 35."] = "",
+	["{npc:12919}'s quest needs level 35."] = "Die Quest von {npc:12919} verlangt Stufe 35.",
 
 	-- Step 16: Accept Nat Pagle, Angler Extreme · Nat Pagle, Dustwallow Marsh
 	-- {quest:6607} Nat Pagle, Angler Extreme · {npc:12919} Nat Pagle · {zone:1445} Dustwallow Marsh
-	["Accept {quest:6607} · {npc:12919}, {zone:1445}"] = "",
-	["His island lies off the coast south of Theramore."] = "",
+	["Accept {quest:6607} · {npc:12919}, {zone:1445}"] = "Nimm {quest:6607} an · {npc:12919}, {zone:1445}",
+	["His island lies off the coast south of Theramore."] = "Seine Insel liegt vor der Küste südlich von Theramore.",
 
 	-- Step 17: Fish a Sar'theris Striker · Desolace · Fishing: Professions tab (K by default)
 	-- {item:16968} Sar'theris Striker · {zone:1443} Desolace · {skill:356} Fishing
-	["Fish a {item:16968} · {zone:1443} · {skill:356}: Professions tab (K by default)"] = "",
-	["It bites only here, about one catch in five."] = "",
+	["Fish a {item:16968} · {zone:1443} · {skill:356}: Professions tab (K by default)"] = "Angle einen {item:16968} · {zone:1443} · {skill:356}: Berufe-Reiter (Standard: K)",
+	["It bites only here, about one catch in five."] = "Er beißt nur hier, etwa bei jedem fünften Fang.",
 
 	-- Step 18: Buy 2 Bright Baubles
 	-- {item:6532} Bright Baubles
-	["Buy 2 {item:6532}"] = "",
+	["Buy 2 {item:6532}"] = "Kaufe 2 {item:6532}",
 	-- {zone:1444} Feralas
-	["Fish get away in {zone:1444} below 300."] = "",
+	["Fish get away in {zone:1444} below 300."] = "Unter 300 entkommen dir in {zone:1444} die Fische.",
 
 	-- Step 19: Fish a Feralas Ahi · Feralas · Fishing: Professions tab (K by default)
 	-- {item:16967} Feralas Ahi · {zone:1444} Feralas · {skill:356} Fishing
-	["Fish a {item:16967} · {zone:1444} · {skill:356}: Professions tab (K by default)"] = "",
+	["Fish a {item:16967} · {zone:1444} · {skill:356}: Professions tab (K by default)"] = "Angle einen {item:16967} · {zone:1444} · {skill:356}: Berufe-Reiter (Standard: K)",
 
 	-- Step 20: Fish a Savage Coast Blue Sailfin · Stranglethorn Vale · Fishing: Professions tab (K by default)
 	-- {item:16969} Savage Coast Blue Sailfin · {zone:1434} Stranglethorn Vale · {skill:356} Fishing
-	["Fish a {item:16969} · {zone:1434} · {skill:356}: Professions tab (K by default)"] = "",
+	["Fish a {item:16969} · {zone:1434} · {skill:356}: Professions tab (K by default)"] = "Angle einen {item:16969} · {zone:1434} · {skill:356}: Berufe-Reiter (Standard: K)",
 
 	-- Step 21: Fish a Misty Reed Mahi Mahi · Swamp of Sorrows · Fishing: Professions tab (K by default)
 	-- {item:16970} Misty Reed Mahi Mahi · {zone:1435} Swamp of Sorrows · {skill:356} Fishing
-	["Fish a {item:16970} · {zone:1435} · {skill:356}: Professions tab (K by default)"] = "",
+	["Fish a {item:16970} · {zone:1435} · {skill:356}: Professions tab (K by default)"] = "Angle einen {item:16970} · {zone:1435} · {skill:356}: Berufe-Reiter (Standard: K)",
 
 	-- Step 22: Hand in Nat Pagle, Angler Extreme · Nat Pagle, Dustwallow Marsh
 	-- {quest:6607} Nat Pagle, Angler Extreme · {npc:12919} Nat Pagle · {zone:1445} Dustwallow Marsh
-	["Hand in {quest:6607} · {npc:12919}, {zone:1445}"] = "",
+	["Hand in {quest:6607} · {npc:12919}, {zone:1445}"] = "Gib {quest:6607} ab · {npc:12919}, {zone:1445}",
 
 	-- Step 23: Train Artisan Fishing
 	-- {skill:356} Fishing
-	["Train Artisan {skill:356}"] = "",
+	["Train Artisan {skill:356}"] = "Ausbildung zum Fachmann: {skill:356}",
 	-- {npc:12919} Nat Pagle
-	["{npc:12919} teaches it after his quest."] = "",
+	["{npc:12919} teaches it after his quest."] = "{npc:12919} bringt es dir nach seiner Quest bei.",
 
 	-- Step 24: Buy 16 Bright Baubles
 	-- {item:6532} Bright Baubles

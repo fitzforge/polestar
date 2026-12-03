@@ -57,7 +57,9 @@
 --     button comes up when the addon spots one and goes when it dies or is
 --     out of sight; every click moves the next name to the front. When the
 --     name in front is the founder's (Rares.IsFounder), its macro targets him
---     and waves instead (Buttons.FounderMacro).
+--     and waves instead (Buttons.FounderMacro); the plain left click or key
+--     press that waved, out of combat, tells Rares.FounderWaved (one wave
+--     and done, #4987).
 --   Bag: while the bags are nearly full (QoL/Space.lua), the cheapest junk
 --     in them with the free slot count; a press arms it, a second press
 --     within a few seconds deletes it. It has no secure action: the delete
@@ -113,7 +115,9 @@
 --     game's own ping key can be a mouse button, and a press of it over one
 --     of them used to fire its secure click and the hooks behind it (#4252).
 --
--- All of them go with the guide window (ns.GuideShown); the step key stays.
+-- All of them go with the guide window (ns.GuideShown), unless "Hide the
+-- buttons with the guide" (qol.hideButtonsWithGuide) is off (Buttons.Shown);
+-- the step key stays.
 -- In the game's Quick Keybind Mode they take a key under the cursor, and the
 -- hidden ones show dimmed in their slots until it closes (QoL/QuickBind.lua).
 --
@@ -192,6 +196,15 @@ end
 
 local Buttons = {}
 QoL.Buttons = Buttons
+
+-- Whether the action buttons show now: with the guide window (ns.GuideShown),
+-- or, with "Hide the buttons with the guide" (qol.hideButtonsWithGuide) off,
+-- while only the window's own on/off or its instance wait (ns.GuideWindowOn)
+-- hides it. Hiding Polestar and the pause take them either way.
+function Buttons.Shown()
+	if ns.GuideShown() then return true end
+	return not QoL.On("hideButtonsWithGuide") and not ns.Hidden() and not ns.PauseHides("window")
+end
 
 -- The holder's spot (it sits where the quest item button does) and each
 -- kind's slot above (+) or below (-) it in a column; in a row, left (+) or
@@ -1295,7 +1308,7 @@ local function applyItem(b, itemID, glowID, spellID, de)
 			b:Hide()
 		end
 		paintGlow(b)
-		-- The travel button under the arrow steps aside for the same cast here (Nav/Prompts.lua).
+		-- The travel button on the arrow (Nav/Prompts.lua) looks again: it no longer steps aside for the same cast.
 		if b.psKind == "hearth" then
 			local prompts = ns.Nav and ns.Nav.prompts
 			if prompts and prompts.Refresh then prompts:Refresh() end
@@ -2756,6 +2769,7 @@ do
 		for i = 1, #TL.rows do
 			if TL.rows[i].applied and paintRowFace(TL.rows[i], units) then wait = true end
 		end
+		TL.hearHealth()
 		-- A model waiting for its creature: the faces again in a second.
 		if wait and not TL.faceRetry then
 			TL.faceRetry = true
@@ -2793,14 +2807,25 @@ do
 		local row = TL.rows[1]
 		if row and row:IsVisible() and characterModel and characterModel:IsVisible() then paintFacesSoon() end
 	end)
-	for _, event in ipairs({ "PLAYER_TARGET_CHANGED", "NAME_PLATE_UNIT_ADDED", "NAME_PLATE_UNIT_REMOVED", "UNIT_NAME_UPDATE" }) do
-		ns.RegisterEvent(event, paintFacesSoon)
+	ns.RegisterEvent("PLAYER_TARGET_CHANGED", paintFacesSoon)
+	-- A player's nameplate or name changes nothing the rows show (closeUnits
+	-- passes players over); a crowded town sends one for every player walking
+	-- by. A unit the client keeps secret repaints.
+	local function unitChanged(_, unit)
+		if type(unit) == "string" and UnitIsPlayer then
+			local player = UnitIsPlayer(unit)
+			if not ns.Compat.IsSecret(player) and player then return end
+		end
+		paintFacesSoon()
+	end
+	for _, event in ipairs({ "NAME_PLATE_UNIT_ADDED", "NAME_PLATE_UNIT_REMOVED", "UNIT_NAME_UPDATE" }) do
+		ns.RegisterEvent(event, unitChanged)
 	end
 	-- A mob that dies stays the target (or keeps its nameplate a moment), and no
 	-- event above says so; its health does. Only for a unit that makes a row close,
 	-- and only once it reads dead: a living one's health changes every frame of a
 	-- fight and changes nothing the rows show (an unreadable answer repaints).
-	ns.RegisterEvent("UNIT_HEALTH", function(_, unit)
+	local function healthChanged(_, unit)
 		unit = ns.Compat.Readable(unit)
 		if not unit then return end
 		for i = 1, #TL.rows do
@@ -2809,7 +2834,27 @@ do
 				return paintFacesSoon()
 			end
 		end
-	end)
+	end
+	-- Heard only while a row has a close unit (paintRowFace, after each paint of
+	-- the faces): with none, no unit's health repaints anything, and a crowded
+	-- town's every unit sends its own.
+	local hearing = false
+	function TL.hearHealth()
+		local any = false
+		for i = 1, #TL.rows do
+			if TL.rows[i].closeUnit then
+				any = true
+				break
+			end
+		end
+		if any == hearing then return end
+		hearing = any
+		if any then
+			ns.RegisterEvent("UNIT_HEALTH", healthChanged)
+		else
+			ns.UnregisterEvent("UNIT_HEALTH", healthChanged)
+		end
+	end
 
 	-- A goal's have/need count ("3/8"), or nil.
 	local function countText(info)
@@ -3437,7 +3482,7 @@ do
 	applyTarget = function(b)
 		-- The Polestar mark is not secure: hidden with Polestar (or the guide) at
 		-- once, in a fight too; the rows follow once it ends.
-		if TL.anchor and not ns.GuideShown() then TL.anchor:Hide() end
+		if TL.anchor and not Buttons.Shown() then TL.anchor:Hide() end
 		QoL.Secure("target", function()
 			local list = target.list
 			-- The list keeps its order: only the single button cycles.
@@ -3600,7 +3645,12 @@ local function applyRare(b)
 	QoL.Secure("rare", function()
 		local list = rare.list
 		local text = rareMacro(list, rare.cycle)
-		b:SetAttribute("type", text and "macro" or nil)
+		-- The founder's wave answers only a plain left click or key (`type1`:
+		-- a modified or right click finds no action, #4987); a rare's macro
+		-- keeps `type`, as before.
+		local founder = text and isFounder(list[rare.cycle]) or false
+		b:SetAttribute("type", (text and not founder) and "macro" or nil)
+		b:SetAttribute("type1", founder and "macro" or nil)
 		b:SetAttribute("macrotext", text)
 		b.applied = list[rare.cycle]
 		b.Label:SetText(b.applied or "")
@@ -3623,7 +3673,7 @@ local bagTooltip
 
 local function applyBag(b)
 	local Space = QoL.Space
-	local low = ns.GuideShown() and Space and Space.Low()
+	local low = Buttons.Shown() and Space and Space.Low()
 	local s = low and Space.Spare()
 	local j = low and not s and Space.Junk()
 	b.spare, b.junk = s or nil, j or nil
@@ -3989,7 +4039,7 @@ local function refresh()
 	-- One view of the current step for all three buttons.
 	local view, raw = QoL.CurrentStep()
 	farWatch = nil
-	local guideShown = ns.GuideShown()
+	local guideShown = Buttons.Shown() -- the guide window's, or kept without it (qol.hideButtonsWithGuide)
 	-- Inside a dungeon, the dungeon tracker's quest item (UI/DungeonTracker.lua)
 	-- when the step has none: it shows while the tracker does, the guide
 	-- window waiting out the dungeon or not.
@@ -4157,8 +4207,33 @@ local function create()
 	end)
 	Buttons.WireCycle(targetButton)
 	rareButton = newButton("PolestarRareButton", "rare", rareTooltip)
-	rareButton:HookScript("PostClick", function(self, _, down)
+	rareButton:HookScript("PostClick", function(self, button, down)
+		-- A wave's mark lasts from its press to that press's release only.
+		if down then self.psWaved = nil end
+		-- The founder's wave ran on the press or the release, as the secure
+		-- handler picks it (useOnKeyDown, else ActionButtonUseKeyDown): that
+		-- one event, from a plain left click or the key, out of combat.
+		if not self.dragging and button == "LeftButton" and isFounder(self.applied) and not QoL.InLockdown()
+			and not (IsModifierKeyDown and IsModifierKeyDown()) then
+			local onDown = self:GetAttribute("useOnKeyDown")
+			if onDown == nil then
+				local get = (C_CVar and C_CVar.GetCVarBool) or GetCVarBool
+				onDown = get and get("ActionButtonUseKeyDown") or false
+			end
+			local R = ns.Rares
+			if (onDown and true or false) == (down and true or false) and R and R.FounderWaved then
+				R.FounderWaved()
+				-- The list just changed under this click (when the press
+				-- waved, it is rebuilt before the release comes): the release
+				-- doesn't move the cycle on, so the first rare stays in front.
+				self.psWaved = true
+			end
+		end
 		if down or self.dragging then return end
+		if self.psWaved then
+			self.psWaved = nil
+			return
+		end
 		local n = #rare.list
 		if n > 1 then
 			rare.cycle = rare.cycle % n + 1
@@ -4338,6 +4413,10 @@ ns.On("SETTING_CHANGED", function(path)
 		or path == "behavior.whileHereStepKey" or path == "behavior" or path == "" then refreshSoon() end
 end)
 ns.On("GUIDE_SHOWN", function() if itemButton then refreshSoon() end end) -- an instance hide (ns.GuideShown)
+-- With the window already hidden and the buttons kept (Buttons.Shown), hiding
+-- Polestar or the pause changes no GUIDE_SHOWN: they take the buttons too.
+ns.On("POLESTAR_HIDDEN", function() if itemButton then refreshSoon() end end)
+ns.On("POLESTAR_PAUSED", function() if itemButton then refreshSoon() end end)
 
 -- Back to the default spots (options button): the set's and the bag button's.
 function Buttons.ResetPositions()
