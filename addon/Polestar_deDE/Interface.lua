@@ -406,7 +406,7 @@
 --   Every quest of a zone at once. Bring one back from Left out.
 --   Free mode is on · following %d quests
 --   Free mode is on · following 1 quest
---   Free mode page
+--   Free mode settings
 --   Hand in to %s
 --   Left out
 --   Pick up whatever quests you like. Free mode puts them in a smart order and the arrow takes you through them, one after another.
@@ -4368,8 +4368,6 @@ L["The route ahead isn't settled yet (a guide to choose or load), so it can't sa
 L["The route hands in every quest in your log."] = "Die Route gibt jede Quest in deinem Log ab."
 L["Clean up quest log (%d)"] = "Questlog aufräumen (%d)"
 L["Hand in finished quests (%d)"] = "Erledigte Quests abgeben (%d)"
-L["None to hand in"] = "Nichts abzugeben"
-L["Quest log is clean"] = "Questlog ist sauber"
 L["Clean up quest log"] = "Questlog aufräumen"
 L["Grey: no XP any more"] = "Grau: keine EP mehr"
 L["The route doesn't need these: it never hands them in, or they give no XP any more. Abandon asks in the game's own window first."] = "Die Route braucht diese nicht: Sie gibt sie nie ab, oder sie bringen keine EP mehr. „Abbrechen“ fragt zuerst im eigenen Fenster des Spiels nach."
@@ -6087,7 +6085,7 @@ L["Why %s first: %s"] = "Warum %s zuerst: %s"
 L["Order: balanced"] = "Reihenfolge: ausgewogen"
 L["ready to hand in"] = "bereit zur Abgabe"
 L["Why first: %s"] = "Warum zuerst: %s"
-L["Free mode page"] = "Freimodus-Seite"
+L["Free mode settings"] = "Freimodus-Einstellungen"
 L["Your quests in Free mode's order, which quest first and the quests left out."] = "Deine Quests in der Reihenfolge des Freimodus, welche Quest zuerst und die ausgelassenen Quests."
 L["Turn on Free mode"] = "Freimodus einschalten"
 L["Turn off Free mode"] = "Freimodus ausschalten"

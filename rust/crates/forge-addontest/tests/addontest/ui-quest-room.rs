@@ -311,7 +311,7 @@ local function handinMenuRow()
 	for _, r in ipairs(PolestarMenu.rows) do
 		if r:IsShown() and r.psItem and r.psItem.icon == "icon-turnin" then row, count = r, count + 1 end
 	end
-	assert(count == 1, "the guide menu must offer exactly one hand-in action")
+	assert(count <= 1, "the guide menu must offer at most one hand-in action")
 	assert(PolestarMenu.psOpts.short, "the grouped menu must show every action without a filter")
 	return row
 end
@@ -362,7 +362,7 @@ emit({{ unneeded = unneeded, cleanup = cleanup, label = label, disabled = disabl
 }
 
 #[test]
-fn the_menu_keeps_an_empty_handin_action_disabled_and_refreshes_readiness_on_open() {
+fn the_menu_leaves_out_an_empty_handin_action_and_refreshes_readiness_on_open() {
 	let out = run(
 		768,
 		&format!(
@@ -370,37 +370,31 @@ fn the_menu_keeps_an_empty_handin_action_disabled_and_refreshes_readiness_on_ope
 for i = 5, 30, 5 do stub.world.abandon(9000 + i) end
 local starts, start = 0, Polestar.Handins.Start
 Polestar.Handins.Start = function(...) starts = starts + 1; return start(...) end
-local row = handinMenuRow()
-local emptyLabel = row.Text:GetText()
-local emptyDisabled = row.psItem.disabled or false
-row:Click()
+local emptyRow = handinMenuRow() ~= nil
 local emptyStarts, emptyTabs = starts, #E.GetTabs()
 stub.world.finish(9001)
-row = handinMenuRow()
+local row = handinMenuRow()
 local readyLabel = row.Text:GetText()
 local readyDisabled = row.psItem.disabled or false
 row:Click()
 local readyId, readyStarts = E.GetGuide() and E.GetGuide().id or false, starts
 E.SetGuide(nil)
 stub.world.abandon(9001)
-row = handinMenuRow()
-local emptyAgain = row.psItem.disabled or false
-row:Click()
-emit({{ emptyLabel = emptyLabel, readyLabel = readyLabel, emptyDisabled = emptyDisabled, emptyStarts = emptyStarts, emptyTabs = emptyTabs,
+local emptyAgain = handinMenuRow() ~= nil
+emit({{ emptyRow = emptyRow, readyLabel = readyLabel, emptyStarts = emptyStarts, emptyTabs = emptyTabs,
 	readyDisabled = readyDisabled, readyId = readyId, readyStarts = readyStarts,
 	emptyAgain = emptyAgain, finalStarts = starts, finalTabs = #E.GetTabs() }})"#
 		),
 	);
-	assert_eq!(out["emptyDisabled"], true, "unfinished quests leave the action visible but disabled: {out}");
-	assert_eq!(out["emptyLabel"], "None to hand in", "{out}");
-	assert_eq!(out["emptyStarts"], 0, "clicking the disabled row cannot call the planner: {out}");
+	assert_eq!(out["emptyRow"], false, "with nothing finished the menu has no hand-in row: {out}");
+	assert_eq!(out["emptyStarts"], 0, "opening the menu does not call the planner: {out}");
 	assert_eq!(out["emptyTabs"], 0, "{out}");
 	assert_eq!(out["readyDisabled"], false, "reopening the menu reads the newly finished quest: {out}");
 	assert_eq!(out["readyLabel"], "Hand in finished quests (1)", "{out}");
 	assert_eq!(out["readyId"], "lookup/carried/log", "the enabled click still uses the real planner: {out}");
 	assert_eq!(out["readyStarts"], 1, "{out}");
-	assert_eq!(out["emptyAgain"], true, "reopening also reflects quests removed from the log: {out}");
-	assert_eq!(out["finalStarts"], 1, "the disabled action does not start again: {out}");
+	assert_eq!(out["emptyAgain"], false, "reopening also reflects quests removed from the log: {out}");
+	assert_eq!(out["finalStarts"], 1, "nothing starts it again: {out}");
 	assert_eq!(out["finalTabs"], 0, "{out}");
 }
 

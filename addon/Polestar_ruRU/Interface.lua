@@ -615,7 +615,7 @@
 --   Every quest of a zone at once. Bring one back from Left out.
 --   Free mode is on · following %d quests
 --   Free mode is on · following 1 quest
---   Free mode page
+--   Free mode settings
 --   Hand in to %s
 --   Left out
 --   Pick up whatever quests you like. Free mode puts them in a smart order and the arrow takes you through them, one after another.
@@ -4592,8 +4592,6 @@ L["The route ahead isn't settled yet (a guide to choose or load), so it can't sa
 L["The route hands in every quest in your log."] = "Маршрут сдаёт все задания из вашего журнала."
 L["Clean up quest log (%d)"] = "Очистить журнал заданий (%d)"
 L["Hand in finished quests (%d)"] = "Сдать выполненные задания (%d)"
-L["None to hand in"] = "Нечего сдавать"
-L["Quest log is clean"] = "Журнал заданий чист"
 L["Clean up quest log"] = "Очистить журнал заданий"
 L["Grey: no XP any more"] = "Серое: опыта больше нет"
 L["The route doesn't need these: it never hands them in, or they give no XP any more. Abandon asks in the game's own window first."] = "Маршруту они не нужны: он их не сдаёт, или они больше не дают опыта. «Отказаться» сначала спрашивает в окне самой игры."
@@ -6245,7 +6243,7 @@ L["Why %s first: %s"] = "Почему %s первым: %s"
 L["Order: balanced"] = "Порядок: баланс"
 L["ready to hand in"] = "готово к сдаче"
 L["Why first: %s"] = "Почему первым: %s"
-L["Free mode page"] = "Страница свободного режима"
+L["Free mode settings"] = "Настройки свободного режима"
 L["Your quests in Free mode's order, which quest first and the quests left out."] = "Ваши задания в порядке свободного режима, какое задание первым и исключенные задания."
 L["Turn on Free mode"] = "Включить свободный режим"
 L["Turn off Free mode"] = "Выключить свободный режим"
