@@ -45,6 +45,15 @@ test('the quests-new-in-Forever mark sits with the quest log, the update notices
 	assert.equal(out.on, true, 'on by default');
 });
 
+test('the new character Install setting is on Profiles, on by default', () => {
+	const out = run(`UI.ShowOptions("profiles")
+		local row = O.Controls("profiles")["ui.installForAlts"]
+		emit({ homes = homes("ui.installForAlts"), present = row ~= nil and row:IsShown(), on = row ~= nil and row.checked })`);
+	assert.deepEqual(out.homes, ['profiles > Profiles > Install & updates']);
+	assert.equal(out.present, true);
+	assert.equal(out.on, true);
+});
+
 // The guide window's own settings: what it shows, when it hides and where it sits.
 const WINDOW_KEYS = ['ui.shown', 'ui.compact', 'ui.wholeStep', 'ui.maxHeight', 'ui.showNotes', 'ui.notesOpen', 'ui.upcoming',
 	'ui.upcomingOpen', 'ui.combat', 'ui.instance', 'ui.growUp', 'ui.barsBottom', 'ui.locked'];

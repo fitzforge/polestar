@@ -76,6 +76,7 @@ const GROUPS: &[Group] = &[
 	Group { name: "questing_freemode", src: include_str!("effects/questing-freemode.lua") },
 	Group { name: "questing_bindings", src: include_str!("effects/questing-bindings.lua") },
 	Group { name: "guide_window", src: include_str!("effects/guide-window.lua") },
+	Group { name: "install", src: include_str!("effects/install.lua") },
 	Group { name: "guide_hud", src: include_str!("effects/guide-hud.lua") },
 	Group { name: "guide_nav", src: include_str!("effects/guide-nav.lua") },
 	Group { name: "guide_whilehere", src: include_str!("effects/guide-whilehere.lua") },
@@ -813,6 +814,11 @@ fn trackers_dungeon() {
 #[test]
 fn pins_world() {
 	check("pins_world");
+}
+
+#[test]
+fn install() {
+	check("install");
 }
 
 #[test]
