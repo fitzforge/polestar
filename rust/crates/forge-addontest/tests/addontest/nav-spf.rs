@@ -2445,12 +2445,16 @@ fn hidden_keeping_the_arrow_measures_the_arrow_s_target_and_keeping_it_while_hid
 		target(0, 0)
 		N.Refresh()
 		r.kept = #fake.of(true)
+		-- Each measure answered before the target moves on: a measure cut short holds the next one until the targets
+		-- have held still (Walk.measureQuiet).
+		fake.settle(fake.of(true)[1], terrain)
 		Polestar.SetHideKeepsArrow(false)
 		target(0, 50)
 		N.Refresh()
 		r.idle = #fake.of(true)
 		Polestar.SetHideKeepsArrow(true)
 		r.keptLater = #fake.of(true)
+		fake.settle(fake.of(true)[2], terrain)
 		-- Another addon following the target (Polestar.Nav.API.Follow) shows the way: its target is measured too.
 		Polestar.SetHideKeepsArrow(false)
 		target(0, -1000)
