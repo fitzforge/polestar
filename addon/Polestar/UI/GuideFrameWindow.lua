@@ -16,20 +16,22 @@ ns.UI.GuideFrame.Part(function(GF)
 	local shownOnEntry = false -- ui.shown when this visit began
 	local dock, noticeQueued
 
+	local function dockHeights()
+		if not F:IsShown() then return 0, 0 end
+		local height = dock.collapsed and (nav:GetHeight() + (GF.StripShown() and GF.StripH() or 0)) or F:GetHeight()
+		height = min(dock.limit, height)
+		return height, height > 0 and max(height, F.psNaturalHeight or height) or 0
+	end
+
 	local function notifyDock()
 		if not (dock and F) or noticeQueued then return end
 		noticeQueued = true
 		ns.After(0, function()
 			noticeQueued = nil
 			if not dock then return end
-			local height = 0
-			if F:IsShown() then
-				height = dock.collapsed and (nav:GetHeight() + (GF.StripShown() and GF.StripH() or 0)) or F:GetHeight()
-				height = min(dock.limit, height)
-			end
+			local height, natural = dockHeights()
 			local animate = dock.animate
 			dock.animate = nil
-			local natural = height > 0 and max(height, F.psNaturalHeight or height) or 0
 			if height ~= dock.height or natural ~= dock.natural then
 				dock.height, dock.natural = height, natural
 				ns.SafeCall(dock.changed, height, animate, natural)
@@ -273,17 +275,29 @@ ns.UI.GuideFrame.Part(function(GF)
 		local api = { version = 1 }
 		ns.API.GuideDock = api
 
+		local function validHost(host)
+			local kind = type(host)
+			if kind ~= "table" and kind ~= "userdata" then return false end
+			if type(host.IsObjectType) ~= "function" or not host:IsObjectType("Frame") then return false end
+			local current = host
+			while current do
+				if current == F then return false end
+				current = current:GetParent()
+			end
+			return true
+		end
+
 		function api.Mount(owner, host, width, limit, changed, collapsed, toggle, embedded)
-			if not (F and type(owner) == "string" and owner ~= "" and host and type(host.GetObjectType) == "function"
+			if not (F and type(owner) == "string" and owner ~= "" and validHost(host)
 				and type(width) == "number" and width >= 200 and width < math.huge
 				and type(limit) == "number" and limit >= 100 and limit < math.huge and type(changed) == "function")
 				or (dock and dock.owner ~= owner) or InCombatLockdown() then return false end
 			local first = not dock
-			local strata, level = F:GetFrameStrata(), F:GetFrameLevel()
-			if dock then strata, level = dock.strata, dock.level end
+			local parent, strata, level = F:GetParent(), F:GetFrameStrata(), F:GetFrameLevel()
+			if dock then parent, strata, level = dock.parent, dock.strata, dock.level end
 			dock = { owner = owner, host = host, width = width, limit = limit, changed = changed,
 				collapsed = collapsed == true, toggle = type(toggle) == "function" and toggle or nil,
-				embedded = embedded == true, strata = strata, level = level }
+				embedded = embedded == true, parent = parent, strata = strata, level = level }
 			if first and not GF.dockWatching then
 				GF.dockWatching = true
 				F:HookScript("OnSizeChanged", notifyDock)
@@ -303,7 +317,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			if not dock or dock.owner ~= owner or InCombatLockdown() then return false end
 			local previous = dock
 			dock = nil
-			F:SetParent(ns.UIParent or UIParent)
+			F:SetParent(previous.parent)
 			F:SetFrameStrata(previous.strata)
 			F:SetFrameLevel(previous.level)
 			F:SetClampedToScreen(true)
@@ -319,8 +333,7 @@ ns.UI.GuideFrame.Part(function(GF)
 				dock.limit = limit
 				GF.Layout()
 			end
-			local height = F:IsShown() and min(limit, F:GetHeight()) or 0
-			return true, height, height > 0 and max(height, F.psNaturalHeight or height) or 0
+			return true, dockHeights()
 		end
 
 		function api.Collapse(owner, collapsed)

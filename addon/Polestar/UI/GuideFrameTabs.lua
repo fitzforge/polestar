@@ -148,7 +148,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	local CHEVRON_W, WHEEL_STEP = 18, 48
 	local function scrollTo(want, animate)
 		local target = max(0, min(viewport.psLimit, want))
-		local from = viewport:GetHorizontalScroll()
+		local from = viewport:GetHorizontalScroll() or 0
 		viewport.psGoal = target
 		W.SetIconState(leftArrow, false, target > 0)
 		W.SetIconState(rightArrow, false, target < viewport.psLimit)
@@ -182,7 +182,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	local function tabButton(i)
 		local b = tabButtons[i]
 		if b then return b end
-		b = CreateFrame("Button", nil, track)
+		b = CreateFrame("Button", nil, strip)
 		b:SetHeight(TAB_H)
 		b:RegisterForClicks("LeftButtonUp", "RightButtonUp", "MiddleButtonUp")
 		b.Selected = b:CreateTexture(nil, "BACKGROUND")
@@ -285,9 +285,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		activeW, otherW = min(TAB_MAX_W, activeW), min(TAB_MAX_W, otherW)
 		local minTab = thin and 108 or 116
-		local overflowing = n > 2 and n * minTab > avail
+		local overflowing = GF.Docked() and n > 2 and n * minTab > avail
 		local viewW = max(1, avail - (overflowing and 2 * CHEVRON_W or 0))
-		if n > 2 and not overflowing then
+		if GF.Docked() and n > 2 and not overflowing then
 			activeW = min(activeW, avail - minTab * (n - 1))
 			otherW = min(TAB_MAX_W, floor((avail - activeW) / (n - 1)))
 		end
@@ -301,7 +301,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		rightArrow:SetShown(overflowing)
 		viewport:EnableMouseWheel(overflowing)
 		strip:EnableMouseWheel(overflowing)
-		local x, activeStart, activeEnd = 0, nil, nil
+		local tabParent = overflowing and track or strip
+		local x, activeStart, activeEnd = overflowing and 0 or 1, nil, nil
 		for i = 1, n do
 			local t = tabs[i]
 			local b = tabButton(i)
@@ -333,7 +334,8 @@ ns.UI.GuideFrame.Part(function(GF)
 			b:SetWidth(w)
 			layoutTab(b)
 			b:ClearAllPoints()
-			b:SetPoint("BOTTOMLEFT", track, "BOTTOMLEFT", x, 0)
+			if b:GetParent() ~= tabParent then b:SetParent(tabParent) end
+			b:SetPoint("BOTTOMLEFT", tabParent, "BOTTOMLEFT", x, 0)
 			b:EnableMouseWheel(overflowing)
 			b.Close:EnableMouseWheel(overflowing)
 			if b.psActive then activeStart, activeEnd = x, x + w end
@@ -360,7 +362,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		if thin or overflowing then
 			strip.Add:SetPoint("RIGHT", strip, "BOTTOMRIGHT", -3, tabH / 2)
 		else
-			strip.Add:SetPoint("LEFT", strip, "BOTTOMLEFT", x + 3, tabH / 2)
+			strip.Add:SetPoint("LEFT", strip, "BOTTOMLEFT", x + 2, tabH / 2)
 		end
 		local full = n >= 6
 		W.SetIconState(strip.Add, false, not full)

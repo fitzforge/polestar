@@ -128,6 +128,74 @@ objectives done, ready to hand in. Each returns `true` or `false`, never
 `nil` (`false` on a client without the call), and reads the game itself: no
 data addon has to be loaded.
 
+### Optional UI hosts
+
+Call these after Polestar has created its live guide window. Check each
+sub-API's version before using it. The host addon owns its tracker,
+presentation, and layout choices; it does not replace Polestar's route
+or save the dock size as a floating-window setting.
+
+```lua
+Polestar.API.controlsVersion                                  -- 1
+Polestar.API.GetControl(id) -> value, default
+Polestar.API.SetControl(id, value) -> bool
+Polestar.API.WatchControls(fn) -> handle
+Polestar.API.OpenOptions()
+```
+
+Use a stable nonempty addon name as `owner`. The dock accepts one owner
+at a time. Its version is 1; it exposes:
+
+- `Mount(owner, host, width, limit, changed, collapsed?, toggle?, embedded?)` returns a boolean.
+- `Resize(owner, limit)` returns true, the visible and preferred heights, or false.
+- `Collapse(owner, collapsed)` and `Unmount(owner)` return booleans.
+
+Pass your addon's own frame rooted in UIParent, outside the
+guide's hierarchy and not under any game panel. Use a width of at
+least 200 and a height limit of at least 100. Mounting, resizing and
+unmounting are refused during combat lockdown. The host receives
+`changed(height, animate, naturalHeight)` when the visible or preferred
+height changes. A hidden guide reports zero. If supplied, `toggle` is the
+host's click handler for changing the collapsed state. `embedded` selects
+tighter in-window spacing.
+
+The supported control IDs are `skip-grey-quests`, `accept-guide-quests`,
+`turn-in-guide-quests`, `arrow-to-follower` and `compact-guide`.
+They are boolean settings in the active profile. `WatchControls` calls
+its listener with `(id, value)`; unregister with `Polestar.Off(handle)`.
+
+### Arrow guidance and optional presenters
+
+`Polestar.Nav.API.Guidance()` is available from Nav API minor 2. It
+provides the current arrow sample only if the player has opted in to
+`arrow-to-follower` and the arrow is active. The result is a read-only
+sample with state `bearing`, `arrived`, or `instruction`; it can expose
+`angle` (radians), `distance` (yards), `label` and `questTime` (seconds).
+The sample is shared for up to 50 ms; do not modify it. No sample is
+returned while suppressed, or if the active state needs the native
+presentation. This call leaves the target and path selection with
+Polestar. The Nav API's follower registration still controls whether
+the native arrow steps aside.
+
+Other version-1 hooks used by a host are:
+
+- `Polestar.Nav.API.TravelAction.SetAnchor(owner, x, y)` moves the existing
+  travel action to screen coordinates relative to the bottom-left of
+  `UIParent`. Pass nil coordinates to clear the anchor. Protected
+  positioning is deferred until after combat.
+- `Polestar.API.TargetCaption.Set(owner, enabled, x, y, size)` places the
+  existing target button at the host's caption. Disabling restores normal
+  placement; it does not change the player's saved button mode.
+- `Polestar.API.TargetMarkers.SetPresenter(owner, fn)` lets a presenter
+  report that it covers a target on the world map, minimap, or both.
+  Pass nil to release the hook, or call `Refresh(owner)` if coverage changes.
+- `Polestar.Nav.API.TransportAlerts.SetPresenter(owner, show, hide)`
+  lets a host present a countdown. Return true from `show` to take over;
+  otherwise Polestar resumes the native banner.
+- `Polestar.Maps.FlightDisplay.SetPresenter(owner, handlesTaxi)` and
+  `Polestar.API.TooltipPresentation.SetOwner(owner, owns)` suppress their
+  corresponding native element only while the host callback returns true.
+
 ### Messages
 
 `Polestar.On(message, handler)` calls `handler(...)` each time Polestar fires
