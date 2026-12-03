@@ -1057,7 +1057,7 @@ end
 -- `noMissing`: so do the party members who lack this goal's quest.
 -- `noEscort`: the escort line already shows on a goal above (once per card).
 -- `noFinder`: so does the group finder line (UI.FinderLine).
-function UI.GoalSubline(goal, shownMap, noParty, noMissing, noEscort, noFinder)
+function UI.GoalSubline(goal, shownMap, noParty, noMissing, noEscort, noFinder, noArea)
 	if goal.unavailable then return UI.GoalDetail(goal) end
 	local parts = {}
 	-- An accept the game does not confirm says so first (not in the quest
@@ -1111,7 +1111,7 @@ function UI.GoalSubline(goal, shownMap, noParty, noMissing, noEscort, noFinder)
 	if goal.keptGreyText and goal.status ~= "skipped" then parts[#parts + 1] = goal.keptGreyText end
 	local source = UI.SourceLine(goal)
 	if source then parts[#parts + 1] = source end
-	local area = UI.AreaLine(goal)
+	local area = not noArea and UI.AreaLine(goal)
 	if area then parts[#parts + 1] = area end
 	local farm = farmSpot(goal)
 	if farm then parts[#parts + 1] = farm end

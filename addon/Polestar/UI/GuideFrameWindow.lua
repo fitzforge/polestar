@@ -4,7 +4,7 @@
 local ADDON, ns = ...
 ns.UI.GuideFrame.Part(function(GF)
 	local UI, Theme, W, Anim, L, floor, max, min = ns.UI, ns.Theme, ns.Widgets, ns.Anim, ns.L, math.floor, math.max, math.min
-	local resetModel, anchorSkip = GF.ResetModel, GF.AnchorSkip
+	local resetModel = GF.ResetModel
 
 	-- The window's parts and sizes, handed over by the core (GF.Bind).
 	local F, nav, grip
@@ -14,12 +14,44 @@ ns.UI.GuideFrame.Part(function(GF)
 	local inCombat = false
 	local inInstance, openInside = false, false -- in a dungeon or raid; opened there by the player
 	local shownOnEntry = false -- ui.shown when this visit began
+	local dock, noticeQueued
+
+	local function dockHeights()
+		if not F:IsShown() then return 0, 0 end
+		local height = dock.collapsed and (nav:GetHeight() + (GF.StripShown() and GF.StripH() or 0)) or F:GetHeight()
+		height = min(dock.limit, height)
+		return height, height > 0 and max(height, F.psNaturalHeight or height) or 0
+	end
+
+	local function notifyDock()
+		if not (dock and F) or noticeQueued then return end
+		noticeQueued = true
+		ns.After(0, function()
+			noticeQueued = nil
+			if not dock then return end
+			local height, natural = dockHeights()
+			local animate = dock.animate
+			dock.animate = nil
+			if height ~= dock.height or natural ~= dock.natural then
+				dock.height, dock.natural = height, natural
+				ns.SafeCall(dock.changed, height, animate, natural)
+			end
+		end)
+	end
+	GF.NotifyDockSize = notifyDock
+
+	function GF.Docked() return dock ~= nil end
+	function GF.DockLimit() return dock and dock.limit end
+	function GF.DockWidth() return dock and dock.width end
+	function GF.Embedded() return dock and dock.embedded == true end
+	function GF.DockToggle() return dock and dock.toggle, dock and dock.collapsed end
 
 	---------------------------------------------------------------------------
 	-- Window state from settings
 	---------------------------------------------------------------------------
 
 	local function targetAlpha()
+		if dock then return 1 end
 		local a = ns.Get("ui.opacity") or 1
 		if inCombat and ns.Get("ui.combat") == "fade" then a = a * GF.Num("combatAlpha") end
 		-- The cursor away from the window: guideWindow.idleAlpha (1: no fade).
@@ -54,6 +86,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		if not F then return end
 		local show = ns.Get("ui.shown") and not GF.RulesHide() and not ns.PauseHides("window")
 		F:SetShown(show and true or false)
+		notifyDock()
 	end
 
 	-- The toggle (/polestar, the key binding, the minimap button) inside, with
@@ -88,6 +121,11 @@ ns.UI.GuideFrame.Part(function(GF)
 
 	function GF.ApplyPosition()
 		if not F then return end
+		if dock then
+			F:ClearAllPoints()
+			F:SetPoint("TOPLEFT", dock.host, "TOPLEFT")
+			return
+		end
 		local pos = ns.Get("ui.pos")
 		F:ClearAllPoints()
 		if type(pos) == "table" and type(pos[1]) == "number" and type(pos[2]) == "number" then
@@ -102,7 +140,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- The corner exactly where the window stands: rounded, the re-pin would move
 	-- it by part of a pixel on the drop and its text would shift on the grid.
 	function GF.SavePosition()
-		if not F then return end
+		if not F or dock then return end
 		local l = F:GetLeft()
 		local _, y = pinCorner()
 		if l and y then ns.Set("ui.pos", { l, y }) end
@@ -110,13 +148,13 @@ ns.UI.GuideFrame.Part(function(GF)
 
 	function GF.ApplyLock()
 		if not F then return end
-		grip:SetShown(not ns.Get("ui.locked"))
+		grip:SetShown(not dock and not ns.Get("ui.locked"))
 	end
 
 	function GF.ApplyWidth()
 		if not F then return end
 		local w = ns.Get("ui.width") or 340
-		F:SetWidth(min(UI.MAX_WIDTH, max(UI.MIN_WIDTH, w)))
+		F:SetWidth(dock and dock.width or min(UI.MAX_WIDTH, max(UI.MIN_WIDTH, w)))
 		GF.Layout()
 	end
 
@@ -139,6 +177,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	GF.ScaleSetting = scaleSetting
 
 	function GF.ApplyScale()
+		if dock then return end
 		local new = scaleSetting()
 		local old = GF.scale or F:GetScale()
 		if old == new then return end
@@ -211,7 +250,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		nav.QuickSettings:SetShown(UI.QuickSettings ~= nil and GF.On("quickSettingsButton"))
 		nav.HandIn:SetShown(GF.On("handInButton"))
 		nav.ChooseGuide:SetShown(GF.On("chooseGuideButton"))
-		anchorSkip()
+		GF.AnchorHeader()
 	end
 
 	-- Every setting applied anew. A copy's place, its scale on its host and
@@ -220,7 +259,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		GF.ApplySkin()
 		if GF.live then
 			GF.scale = scaleSetting()
-			F:SetScale(GF.scale)
+			F:SetScale(dock and 1 or GF.scale)
 			GF.ApplyPosition()
 		end
 		GF.ApplyLock()
@@ -230,6 +269,82 @@ ns.UI.GuideFrame.Part(function(GF)
 		GF.ApplyStyle()
 		GF.ApplyCompact()
 		if GF.live then GF.ApplyVisibility() end
+	end
+
+	if GF.live and ns.API then
+		local api = { version = 1 }
+		ns.API.GuideDock = api
+
+		local function validHost(host)
+			local kind = type(host)
+			if kind ~= "table" and kind ~= "userdata" then return false end
+			if type(host.IsObjectType) ~= "function" or not host:IsObjectType("Frame") then return false end
+			local current = host
+			while current do
+				if current == F then return false end
+				current = current:GetParent()
+			end
+			return true
+		end
+
+		function api.Mount(owner, host, width, limit, changed, collapsed, toggle, embedded)
+			if not (F and type(owner) == "string" and owner ~= "" and validHost(host)
+				and type(width) == "number" and width >= 200 and width < math.huge
+				and type(limit) == "number" and limit >= 100 and limit < math.huge and type(changed) == "function")
+				or (dock and dock.owner ~= owner) or InCombatLockdown() then return false end
+			local first = not dock
+			local parent, strata, level = F:GetParent(), F:GetFrameStrata(), F:GetFrameLevel()
+			if dock then parent, strata, level = dock.parent, dock.strata, dock.level end
+			dock = { owner = owner, host = host, width = width, limit = limit, changed = changed,
+				collapsed = collapsed == true, toggle = type(toggle) == "function" and toggle or nil,
+				embedded = embedded == true, parent = parent, strata = strata, level = level }
+			if first and not GF.dockWatching then
+				GF.dockWatching = true
+				F:HookScript("OnSizeChanged", notifyDock)
+				F:HookScript("OnShow", notifyDock)
+				F:HookScript("OnHide", notifyDock)
+			end
+			F:SetParent(host)
+			F:SetFrameStrata(host:GetFrameStrata())
+			F:SetFrameLevel(host:GetFrameLevel() + 1)
+			F:SetClampedToScreen(false)
+			applyAll()
+			notifyDock()
+			return true
+		end
+
+		function api.Unmount(owner)
+			if not dock or dock.owner ~= owner or InCombatLockdown() then return false end
+			local previous = dock
+			dock = nil
+			F:SetParent(previous.parent)
+			F:SetFrameStrata(previous.strata)
+			F:SetFrameLevel(previous.level)
+			F:SetClampedToScreen(true)
+			applyAll()
+			ns.SafeCall(previous.changed, 0)
+			return true
+		end
+
+		function api.Resize(owner, limit)
+			if not dock or dock.owner ~= owner or InCombatLockdown()
+				or type(limit) ~= "number" or not (limit >= 100 and limit < math.huge) then return false end
+			if dock.limit ~= limit then
+				dock.limit = limit
+				GF.Layout()
+			end
+			return true, dockHeights()
+		end
+
+		function api.Collapse(owner, collapsed)
+			if not dock or dock.owner ~= owner then return false end
+			collapsed = collapsed == true
+			if dock.collapsed == collapsed then return true end
+			dock.collapsed, dock.animate = collapsed, true
+			if dock.embedded then GF.Layout() else GF.LayoutNavigator(F:GetWidth()) end
+			notifyDock()
+			return true
+		end
 	end
 
 	-- A copy, drawn by its host (it hears no setting change): every setting
@@ -308,7 +423,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 
 	local function resizeStart(self)
-		if ns.Get("ui.locked") then return end
+		if dock or ns.Get("ui.locked") then return end
 		-- Grow from the left edge: pin the window by its left corner first.
 		local l = F:GetLeft()
 		local corner, y = pinCorner()

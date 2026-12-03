@@ -121,6 +121,13 @@ ns.UI.GuideFrame.Part(function(GF)
 			add({ text = L["Skip this step"], icon = "skip", disabled = not (hasGuide and E.GetStepIndex and E.GetStepIndex()), onClick = function() GF.SkipStep() end })
 		end
 		group()
+		local Nearby = ns.Nav and ns.Nav.nearby
+		if GF.NearbyInMenu() and Nearby and Nearby.MenuItems then
+			add({ text = L["Nearby services"], icon = "icon-goto", onClick = function() GF.OpenNearby(button) end })
+		end
+		if hasGuide and UI.StepList and GF.On("allStepsButton") and not inHeader("AllSteps") then
+			add({ text = L["All steps"], icon = "layers", onClick = UI.StepList.Toggle })
+		end
 		-- Pin the shown step's quests in the log as along the way, or unpin them (#644).
 		for _, it in ipairs(GF.PinItems(GF.View())) do add(it) end
 		-- Every ready quest, even with no guide or a hand-in already planned.

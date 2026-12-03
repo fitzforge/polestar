@@ -61,6 +61,8 @@ ns.UI.GuideFrame.Part(function(GF)
 	function GF.TabStyle()
 		if not (strip and strip.psHasTabs) or not GF.On("tabs") then return nil end
 		local s = ns.Get("guideWindow.tabStyle")
+		-- An embedded window has no space outside its host for edge tabs.
+		if GF.Embedded and GF.Embedded() and (s == "strip" or s == "edge") then s = "underline" end
 		if s == "strip" and GF.Compact() then s = "edge" end
 		if not STYLES[s] or s == "underline" then return not GF.Compact() and "underline" or nil end
 		return s

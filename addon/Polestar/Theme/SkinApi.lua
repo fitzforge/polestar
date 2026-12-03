@@ -92,7 +92,7 @@ for _, c in ipairs({ "schemes", "skins", "tokens", "legibility", "fonts", "fontS
 	"variants", "resolve", "shadow", "artTint", "media.dart", "tokens.accent2", "tokens.glow", "tokens.pins",
 	"kit.glow", "kit.gameArt", "kit.crossfade", "kit.tintArt", "kit.gradient.horizontal", "kit.color",
 	"media.pins", "arrow.parts", "pin.parts", "skins.installed", "theme.functions", "layouts", "layouts.preset", "guideReach",
-	"guideParts.kind" }) do CAPABILITIES[c] = true end
+	"guideParts.kind", "decorations", "skins.default" }) do CAPABILITIES[c] = true end
 for kind in pairs(PAINT_KINDS) do CAPABILITIES["surfaces." .. kind] = true end
 for name in pairs(HOOKS) do CAPABILITIES["surfaces." .. name] = true end
 
@@ -159,6 +159,16 @@ function Theme.RegisterLayout(id, spec)
 	local ok, msg = I.register.layout(id, spec)
 	if not ok then report("layout", id, spec, "refused: " .. tostring(msg)) end
 	return ok, msg
+end
+
+-- A UI integration can supply the default without replacing a profile's choice.
+function Theme.SetDefaultSkin(id)
+	if not SKINS[id] or FAILED[id] or not (ns.GetDefault and ns.RegisterDefaults) then return false end
+	if ns.GetDefault("ui.skin") ~= id then
+		ns.RegisterDefaults("ui", { skin = id })
+		Theme.Refresh()
+	end
+	return true
 end
 
 -- A registered skin's or scheme's public facts (name, addon, author,

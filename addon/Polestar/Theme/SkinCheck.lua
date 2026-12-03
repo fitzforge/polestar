@@ -196,7 +196,7 @@ local SKIN_FIELDS = { api = true, name = true, addon = true, author = true, vers
 	scheme = true, tokens = true, font = true, fontSizes = true, textShadow = true, icons = true, media = true, arrow = true,
 	mapIcons = true, paint = true, hooks = true, onApply = true, onLeave = true, strict = true, preset = true,
 	-- Skin API 2
-	variants = true, defaultVariant = true, resolve = true, shadow = true, artTint = true }
+	variants = true, defaultVariant = true, resolve = true, shadow = true, artTint = true, decorations = true }
 -- A layout's (Theme.RegisterLayout): the window's structure, no look.
 local LAYOUT_FIELDS = { api = true, name = true, addon = true, author = true, version = true, desc = true, hooks = true,
 	onApply = true, onLeave = true, defaults = true, preset = true }
@@ -539,6 +539,7 @@ local function registerSkin(id, spec)
 	end
 	if spec.arrow ~= nil and not ARROW_STYLES[spec.arrow] then return false, "arrow must be \"3d\", \"flat\", \"halo\" or \"hearth\"" end
 	if spec.mapIcons ~= nil and not MAP_ICONS[spec.mapIcons] then return false, "mapIcons must be \"polestar\", \"halo\" or \"hearth\"" end
+	if spec.decorations ~= nil and type(spec.decorations) ~= "boolean" then return false, "decorations must be a boolean" end
 	local preset
 	ok, preset = readPreset(spec.preset)
 	if not ok then return false, preset end
@@ -592,6 +593,7 @@ local function registerSkin(id, spec)
 	s.scheme, s.tokens, s.arrow, s.mapIcons = spec.scheme, tokens, spec.arrow, spec.mapIcons
 	s.paint, s.hooks, s.onApply, s.onLeave, s.preset = spec.paint, spec.hooks, spec.onApply, spec.onLeave, preset
 	s.resolve, s.shadow, s.artTint = spec.resolve, shadow, artTint
+	s.decorations = spec.decorations
 	s.variants, s.variantBy, s.defaultVariant = variantIds, variantBy, defaultVariant
 	if spec.media then
 		s.media = {}
