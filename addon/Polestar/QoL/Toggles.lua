@@ -197,13 +197,89 @@ end)
 ---------------------------------------------------------------------------
 
 local trackerHidden, trackerHooked = false, false
+local flareHidden = false
+local flareHooked = {}
+
+-- FlareUI replaces Blizzard's ObjectiveTrackerFrame by parking it at scale
+-- 0.001 / alpha 0 (never hiding it, to avoid tainting Blizzard's managed
+-- layout) and rendering quests in FlareUI_ObjectiveTracker (+ its minimized
+-- button FlareUI_ObjectiveTrackerButton).
+local function flareTrackerFrames()
+	local F = _G.FlareUI
+	local db = type(F) == "table" and type(F.db) == "table" and type(F.db.profile) == "table" and F.db.profile.objectivetracker
+	if type(db) == "table" and db.enabled == false then return nil end
+	local ft = _G.FlareUI_ObjectiveTracker
+	if type(ft) == "table" and ft.Hide then
+		local btn = _G.FlareUI_ObjectiveTrackerButton
+		return ft, type(btn) == "table" and btn.Hide and btn or nil
+	end
+	return nil
+end
+
+local function trackerParked(f)
+	if not (f and f.GetScale) then return false end
+	local s = f:GetScale()
+	return type(s) == "number" and s < 0.01
+end
+
+local function hookFlareTracker(f)
+	if not (f and f.HookScript) or flareHooked[f] then return end
+	flareHooked[f] = true
+	f:HookScript("OnShow", function() if flareHidden then Toggles.ApplyTracker() end end)
+end
+
+local function restoreFlareTracker(ft)
+	local F = _G.FlareUI
+	local ot = type(F) == "table" and type(F.ObjectiveTracker) == "table" and F.ObjectiveTracker
+	if ot and type(ot.Render) == "function" then
+		pcall(ot.Render, ot)
+	elseif ft and ft.Show then
+		ft:Show()
+	end
+end
+
+local function syncFlareTrackerItems()
+	local F = _G.FlareUI
+	local ot = type(F) == "table" and type(F.ObjectiveTracker) == "table" and F.ObjectiveTracker
+	if ot and type(ot.UpdateItemButtons) == "function" then
+		pcall(ot.UpdateItemButtons, ot)
+	end
+end
 
 local function applyTracker()
-	local f = ObjectiveTrackerFrame
-	if not (f and f.Hide) then return end
 	-- Not with the gamepad interface (ns.GamepadUI): its HUD navigation starts
 	-- at the tracker (Blizzard_Gamepad GamepadHudMode.lua).
-	if QoL.On("hideQuestTracker") and not ns.GamepadUI() then
+	local wantHide = QoL.On("hideQuestTracker") and not ns.GamepadUI()
+	local ft, btn = flareTrackerFrames()
+	if ft then
+		-- FlareUI owns the tracker: hide/restore FlareUI's frames and leave
+		-- Blizzard's parked ObjectiveTrackerFrame untouched. Sync FlareUI's
+		-- quest item buttons (parented to UIParent) so none stay orphaned.
+		if wantHide then
+			hookFlareTracker(ft)
+			hookFlareTracker(btn)
+			flareHidden = true
+			if ft:IsShown() then ft:Hide() end
+			if btn and btn:IsShown() then btn:Hide() end
+			syncFlareTrackerItems()
+		elseif flareHidden then
+			flareHidden = false
+			restoreFlareTracker(ft)
+		end
+		return
+	end
+	local f = ObjectiveTrackerFrame
+	if not (f and f.Hide) then return end
+	-- Never hide a Blizzard tracker parked by FlareUI (scale < 0.01) or while
+	-- FlareUI_QuestTrackerAPI reports active: hiding it would taint Blizzard's layout.
+	local api = _G.FlareUI_QuestTrackerAPI
+	local apiActive = false
+	if type(api) == "table" and type(api.IsActive) == "function" then
+		local ok, active = pcall(api.IsActive, api)
+		apiActive = ok and active == true
+	end
+	if trackerParked(f) or apiActive then return end
+	if wantHide then
 		if not trackerHooked then
 			trackerHooked = true
 			f:HookScript("OnShow", function() if trackerHidden then Toggles.ApplyTracker() end end)
@@ -217,8 +293,11 @@ local function applyTracker()
 end
 
 function Toggles.ApplyTracker()
-	local f = ObjectiveTrackerFrame
-	if f and f.IsProtected and f:IsProtected() then
+	local ft, btn = flareTrackerFrames()
+	local protected = (ft and ft.IsProtected and ft:IsProtected())
+		or (btn and btn.IsProtected and btn:IsProtected())
+		or (not ft and ObjectiveTrackerFrame and ObjectiveTrackerFrame.IsProtected and ObjectiveTrackerFrame:IsProtected())
+	if protected then
 		QoL.Secure("hideQuestTracker", applyTracker)
 	else
 		applyTracker()

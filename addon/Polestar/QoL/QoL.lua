@@ -15,10 +15,10 @@ ns.QoL = QoL
 local type, pairs, select, tonumber = type, pairs, select, tonumber
 local floor, format = math.floor, string.format
 
--- EllesmereUI modules that already do some of these jobs (docs/SUITE.md,
--- "Modules": Polestar integrates with EllesmereUI, never fights it). While
--- the module is installed and enabled for this character, the overlapping
--- toggle defaults to off; the player can still turn it on.
+-- Other UI suites that already do some of these jobs (docs/SUITE.md,
+-- "Modules": Polestar integrates with EllesmereUI and FlareUI, never fights
+-- them). While the overlapping module or option is active, the toggle defaults
+-- to off; the player can still turn it on.
 local COVERED = {
 	sellJunk = "EllesmereUIQoL",           -- Auto Sell Junk
 	autoRepair = "EllesmereUIQoL",         -- Auto Repair
@@ -29,10 +29,63 @@ local COVERED = {
 	acceptPartyFriends = "EllesmereUIFriends", -- auto-accept invites from friends
 }
 
--- The EllesmereUI module doing `key`'s job, when it is there; nil otherwise.
+-- FlareUI profile keys that overlap Polestar's QoL toggles: "bag" requires
+-- tweaks.enabled == true and FlareUI.BagModuleOn() (or tweaks.bagModule == true);
+-- "tweaks" requires tweaks.enabled == true; "xpbar" checks actionbars.xpbar.questXP.
+local FLARE_COVERED = {
+	sellJunk = { "bag", "sellJunk" },
+	autoRepair = { "bag", "autoRepair" },
+	repairGuild = { "bag", "repairGuild" },
+	fastLoot = { "bag", "fasterLoot" },
+	skipGossip = { "tweaks", "skipGossip" },
+	hideErrors = { "tweaks", "hideErrors" },
+	bagSpace = { "tweaks", "deleteJunkWhenFull" },
+	acceptSummon = { "tweaks", "acceptSummon" },
+	acceptResurrect = { "tweaks", "acceptRes" },
+	questXPOverlay = { "xpbar", "questXP" },
+}
+
+-- Read-only mirror of FlareUI's BagModuleOn() (never call FlareUI.BagModuleOn()
+-- directly because it lazily writes bagModule/bagModuleSeeded into FlareUI's
+-- SavedVariables before FlareUI switches profiles at PLAYER_LOGIN).
+local function flareBagOn(tweaks)
+	if not rawget(tweaks, "bagModuleSeeded") then
+		local bag = rawget(tweaks, "bagModule")
+		if bag == nil then return rawget(tweaks, "enabled") == true end
+		return bag == true
+	end
+	return tweaks.bagModule == true
+end
+
+local function flareCovers(key)
+	local spec = FLARE_COVERED[key]
+	if not spec then return false end
+	local F = _G.FlareUI
+	local profile = type(F) == "table" and type(F.db) == "table" and type(F.db.profile) == "table" and F.db.profile
+	if not profile then return false end
+	local group, field = spec[1], spec[2]
+	if group == "xpbar" then
+		local ab = type(profile.actionbars) == "table" and profile.actionbars
+		if not (ab and ab.enabled == true) then return false end
+		local xp = type(ab.xpbar) == "table" and ab.xpbar
+		return not (xp and xp.enabled == false) and not (xp and xp[field] == false)
+	end
+	local tweaks = type(profile.tweaks) == "table" and profile.tweaks
+	if not (tweaks and tweaks.enabled == true) then return false end
+	if group == "bag" then
+		if not flareBagOn(tweaks) then return false end
+		if field == "fasterLoot" then return tweaks.fasterLoot ~= false end
+		if field == "repairGuild" then return tweaks.autoRepair == true and tweaks.repairGuild == true end
+	end
+	return tweaks[field] == true
+end
+
+-- The addon or module doing `key`'s job, when it is active; nil otherwise.
 function QoL.CoveredBy(key)
 	local name = COVERED[key]
-	return name and ns.Compat.AddOnPresent(name) and name or nil
+	if name and ns.Compat.AddOnPresent(name) then return name end
+	if flareCovers(key) then return "FlareUI" end
+	return nil
 end
 
 local defaults = {
@@ -97,9 +150,23 @@ local defaults = {
 	acceptSummon = false,
 	acceptResurrect = false,
 }
-for key in pairs(COVERED) do
-	if defaults[key] and QoL.CoveredBy(key) then defaults[key] = false end
+local baseDefaults = {}
+for key, val in pairs(defaults) do baseDefaults[key] = val end
+
+local function applyCovered()
+	local changed = false
+	for key, base in pairs(baseDefaults) do
+		local want = base
+		if want == true and QoL.CoveredBy(key) then want = false end
+		if defaults[key] ~= want then
+			defaults[key] = want
+			changed = true
+		end
+	end
+	if changed then ns.RegisterDefaults("qol", defaults) end
+	return changed
 end
+applyCovered()
 ns.RegisterDefaults("qol", defaults)
 
 local paths = {}
@@ -164,8 +231,15 @@ function QoL.Watching(event)
 end
 
 ns.OnInit(function()
+	applyCovered()
 	initialized = true
 	for i = 1, #watches do sync(watches[i]) end
+end)
+
+ns.OnLogin(function()
+	if applyCovered() then
+		for i = 1, #watches do sync(watches[i]) end
+	end
 end)
 
 ns.On("SETTING_CHANGED", function(path)
