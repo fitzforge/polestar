@@ -4,9 +4,11 @@ local ADDON, ns = ...
 ns.UI.GuideFrame.Part(function(GF)
 	local UI, Theme, W, L, floor, max, min = ns.UI, ns.Theme, ns.Widgets, ns.L, math.floor, math.max, math.min
 	local Engine, T, tabButtons = GF.Engine, GF.Text, GF.tabs
+	local Anim = ns.Anim
 
 	-- The window's parts and sizes, handed over by the core (GF.Bind).
 	local F, strip
+	local viewport, track, leftArrow, rightArrow
 	local TAB_H, TAB_MAX_W
 	GF.Bind(function(p, m)
 		F, strip = p.F, p.strip
@@ -143,10 +145,44 @@ ns.UI.GuideFrame.Part(function(GF)
 		return ns.Get("ui.growUp") and ns.Get("ui.barsBottom") and true or false
 	end
 
+	local CHEVRON_W, WHEEL_STEP = 18, 48
+	local function scrollTo(want, animate)
+		local target = max(0, min(viewport.psLimit, want))
+		local from = viewport:GetHorizontalScroll()
+		viewport.psGoal = target
+		W.SetIconState(leftArrow, false, target > 0)
+		W.SetIconState(rightArrow, false, target < viewport.psLimit)
+		Anim.To(viewport, "value", from, target, animate and from ~= target and Anim.FAST or 0, "out")
+	end
+
+	local function wheel(_, delta)
+		if viewport.psLimit > 0 then scrollTo(viewport.psGoal - delta * WHEEL_STEP, true) end
+	end
+
+	local function makeStrip()
+		viewport = CreateFrame("ScrollFrame", nil, strip)
+		if viewport.SetClipsChildren then viewport:SetClipsChildren(true) end
+		viewport:SetScript("OnMouseWheel", wheel)
+		viewport.psLimit, viewport.psGoal = 0, 0
+		viewport.psOnValue = function(self, value) self:SetHorizontalScroll(value) end
+		track = CreateFrame("Frame", nil, viewport)
+		track:SetSize(1, 1)
+		track:SetPoint("TOPLEFT", viewport, "TOPLEFT")
+		viewport:SetScrollChild(track)
+		leftArrow = W.IconButton(strip, "chevron-left", CHEVRON_W, L["Move left"], function()
+			scrollTo(viewport.psGoal - max(WHEEL_STEP, viewport:GetWidth() - 32), true)
+		end, 10)
+		rightArrow = W.IconButton(strip, "chevron-right", CHEVRON_W, L["Move right"], function()
+			scrollTo(viewport.psGoal + max(WHEEL_STEP, viewport:GetWidth() - 32), true)
+		end, 10)
+		strip:SetScript("OnMouseWheel", wheel)
+		strip.ScrollViewport, strip.ScrollLeft, strip.ScrollRight = viewport, leftArrow, rightArrow
+	end
+
 	local function tabButton(i)
 		local b = tabButtons[i]
 		if b then return b end
-		b = CreateFrame("Button", nil, strip)
+		b = CreateFrame("Button", nil, track)
 		b:SetHeight(TAB_H)
 		b:RegisterForClicks("LeftButtonUp", "RightButtonUp", "MiddleButtonUp")
 		b.Selected = b:CreateTexture(nil, "BACKGROUND")
@@ -178,6 +214,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		b.Close:SetAlpha(closeRest())
 		b.Close.psOnEnter = function(c) c:SetAlpha(1); iconTipAbove(c) end
 		b.Close.psOnLeave = function(c) if not c:GetParent():IsMouseOver() then c:SetAlpha(closeRest()) end end
+		b:SetScript("OnMouseWheel", wheel)
+		b.Close:SetScript("OnMouseWheel", wheel)
 		-- Its parts for a skin's hooks.guideTab (Skin API 2), made once.
 		b.psParts = { selected = b.Selected, bar = b.Bar, label = b.Label, range = b.Range, icon = b.Icon, close = b.Close }
 		b:SetScript("OnClick", tabClick)
@@ -228,6 +266,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- other styles draw in UI/TabStyles (GF.RenderTabStyle).
 	function GF.RenderTabs()
 		if not F then return end
+		if not viewport then makeStrip() end
 		local tabs, active = tabsOf(Engine())
 		local n = tabs and #tabs or 0
 		strip.psCount = n
@@ -245,7 +284,24 @@ ns.UI.GuideFrame.Part(function(GF)
 			otherW = floor((avail - activeW) / (n - 1))
 		end
 		activeW, otherW = min(TAB_MAX_W, activeW), min(TAB_MAX_W, otherW)
-		local x = 1
+		local minTab = thin and 108 or 116
+		local overflowing = n > 2 and n * minTab > avail
+		local viewW = max(1, avail - (overflowing and 2 * CHEVRON_W or 0))
+		if n > 2 and not overflowing then
+			activeW = min(activeW, avail - minTab * (n - 1))
+			otherW = min(TAB_MAX_W, floor((avail - activeW) / (n - 1)))
+		end
+		local viewChanged = viewport:GetWidth() ~= viewW
+		viewport:ClearAllPoints()
+		viewport:SetPoint("BOTTOMLEFT", strip, "BOTTOMLEFT", 1 + (overflowing and CHEVRON_W or 0), 0)
+		viewport:SetSize(viewW, tabH)
+		leftArrow:SetPoint("RIGHT", viewport, "LEFT", 0, 0)
+		rightArrow:SetPoint("LEFT", viewport, "RIGHT", 0, 0)
+		leftArrow:SetShown(overflowing)
+		rightArrow:SetShown(overflowing)
+		viewport:EnableMouseWheel(overflowing)
+		strip:EnableMouseWheel(overflowing)
+		local x, activeStart, activeEnd = 0, nil, nil
 		for i = 1, n do
 			local t = tabs[i]
 			local b = tabButton(i)
@@ -266,6 +322,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			b.Bar:SetShown(b.psActive)
 			GF.PaintTab(b)
 			local w = b.psActive and activeW or otherW
+			if overflowing then w = min(viewW, b.psActive and minTab + 22 or minTab) end
 			-- A lone tab takes the room its title and range need, up to the strip,
 			-- in every look: never "The Barre…" beside an empty strip.
 			if n == 1 then
@@ -276,17 +333,34 @@ ns.UI.GuideFrame.Part(function(GF)
 			b:SetWidth(w)
 			layoutTab(b)
 			b:ClearAllPoints()
-			b:SetPoint("BOTTOMLEFT", strip, "BOTTOMLEFT", x, 0)
+			b:SetPoint("BOTTOMLEFT", track, "BOTTOMLEFT", x, 0)
+			b:EnableMouseWheel(overflowing)
+			b.Close:EnableMouseWheel(overflowing)
+			if b.psActive then activeStart, activeEnd = x, x + w end
 			x = x + w
 			b:Show()
 		end
 		for i = n + 1, #tabButtons do tabButtons[i]:Hide() end
+		track:SetSize(max(viewW, x), tabH)
+		if viewport.UpdateScrollChildRect then viewport:UpdateScrollChildRect() end
+		local limit = overflowing and max(0, x - viewW) or 0
+		local previous = viewport.psLimit
+		viewport.psLimit = limit
+		local selected = active and tabs and tabs[active] and tabs[active].guideId
+		local follow = viewport.psSelected ~= selected or viewport.psActiveIndex ~= active or viewChanged or limit ~= previous
+		viewport.psSelected, viewport.psActiveIndex = selected, active
+		local target = min(limit, viewport.psGoal)
+		if follow and limit > 0 and activeStart then
+			if activeStart < target then target = activeStart
+			elseif activeEnd > target + viewW then target = activeEnd - viewW end
+		end
+		if follow or viewport.psGoal ~= target then scrollTo(target, not viewChanged and previous > 0 and limit > 0) end
 		strip.Add:ClearAllPoints()
 		strip.Add:SetSize(addW, addW)
-		if thin then
+		if thin or overflowing then
 			strip.Add:SetPoint("RIGHT", strip, "BOTTOMRIGHT", -3, tabH / 2)
 		else
-			strip.Add:SetPoint("LEFT", strip, "BOTTOMLEFT", x + 2, tabH / 2)
+			strip.Add:SetPoint("LEFT", strip, "BOTTOMLEFT", x + 3, tabH / 2)
 		end
 		local full = n >= 6
 		W.SetIconState(strip.Add, false, not full)

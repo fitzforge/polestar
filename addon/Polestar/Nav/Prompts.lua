@@ -182,6 +182,7 @@ end
 ---------------------------------------------------------------------------
 
 local button
+local actionAnchor
 local want = {}      -- kind, id asked for
 local applied = {}   -- kind, id the secure attributes hold
 
@@ -405,6 +406,7 @@ end
 -- to the arrow frame itself: a secure button's anchor frame can't be moved in
 -- combat.
 local function place(onDial)
+	if actionAnchor then onDial = false end
 	local A = Nav.arrow
 	button.psTile = not onDial
 	button.Bg:SetShown(not onDial)
@@ -414,7 +416,9 @@ local function place(onDial)
 	if not onDial then
 		local relPoint, x, y
 		if A and A.frame then relPoint, x, y = footOf(A.frame) end
-		if relPoint then
+		if actionAnchor then
+			button:SetPoint("TOP", UIParent, "BOTTOMLEFT", actionAnchor.x, actionAnchor.y)
+		elseif relPoint then
 			button:SetPoint("TOP", UIParent, relPoint, x, y - GAP)
 		else
 			button:SetPoint("TOP", UIParent, "TOP", 0, TILE_Y)
@@ -478,6 +482,23 @@ end
 -- combat; in combat, once it ends).
 local function replace()
 	if applied.kind then secure("place", function() place(applied.onDial) end) end
+end
+
+local TravelAction = { version = 1 }
+Nav.API.TravelAction = TravelAction
+
+function TravelAction.SetAnchor(owner, x, y)
+	if type(owner) ~= "string" or (actionAnchor and actionAnchor.owner ~= owner) then return false end
+	if type(x) == "number" and type(y) == "number" then
+		if actionAnchor and actionAnchor.x == x and actionAnchor.y == y then return true end
+		actionAnchor = { owner = owner, x = x, y = y }
+	elseif actionAnchor then
+		actionAnchor = nil
+	else
+		return true
+	end
+	replace()
+	return true
 end
 
 ---------------------------------------------------------------------------

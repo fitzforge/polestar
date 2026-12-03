@@ -84,6 +84,8 @@ ns.UI.GuideFrame.Part(function(GF)
 	local TIP_IN = 16
 	local function layoutCard(width)
 		local tipOpen = GF.TipOpen()
+		local embedded = GF.Embedded()
+		local textX = TEXT_X - (embedded and 8 or 0)
 		local y = 0
 		local cw = width - PAD * 2
 		-- The class-quest card (UI/ClassCard.lua) above the person and the goals:
@@ -154,15 +156,18 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- The guide kind's regions (UI/GuideFrameRegions.lua) where the header sits.
 		y = GF.LayoutRegions(width, y)
 		if person:IsShown() then
-			local nameW = cw - ICON - 10
+			local nameW = width - textX - PAD
+			local top = GF.Gap("stepSpace", embedded and 6 or 10)
+			person.Name:SetPoint("TOPLEFT", person, "TOPLEFT", textX, -top)
+			person.Icon:ClearAllPoints()
+			if embedded then
+				person.Icon:SetPoint("CENTER", person, "TOPLEFT", PAD + ICON / 2 - 8, -GF.GlyphY() - 2)
+			else
+				person.Icon:SetPoint("TOPLEFT", person, "TOPLEFT", PAD - 1, -(top + 1 + floor((GF.Num("titleSize") - 1) * 7 + 0.5)))
+			end
 			person.Name:SetWidth(nameW)
 			person.Where:SetWidth(nameW)
 			person.Why:SetWidth(nameW)
-			-- The room over the title and under the header (GF.Gap "stepSpace",
-			-- "titleSpace"): 10 and 8 by Polestar's own.
-			local top = GF.Gap("stepSpace", 10)
-			person.Name:SetPoint("TOPLEFT", person, "TOPLEFT", TEXT_X, -top)
-			person.Icon:SetPoint("TOPLEFT", person, "TOPLEFT", PAD - 1, -(top + 1 + floor((GF.Num("titleSize") - 1) * 7 + 0.5)))
 			local h = top + person.Name:GetStringHeight()
 			local above = person.Where:IsShown() and person.Where or person.Name
 			if person.Where:IsShown() then h = h + 3 + person.Where:GetStringHeight() end
@@ -171,7 +176,7 @@ ns.UI.GuideFrame.Part(function(GF)
 				person.Why:SetPoint("TOPLEFT", above, "BOTTOMLEFT", 0, -3)
 				h = h + 3 + person.Why:GetStringHeight()
 			end
-			h = floor(h + GF.Gap("titleSpace", 8) + 0.5)
+			h = floor(h + GF.Gap("titleSpace", embedded and 6 or 8) + 0.5)
 			-- A skin may lay the step's header out its own way (Skin API 2,
 			-- hooks.guidePerson(person, width, height)): its answer is the height.
 			local ran, skinH = GF.HookValue("guidePerson", person, cw, h)
@@ -192,10 +197,10 @@ ns.UI.GuideFrame.Part(function(GF)
 			local f = area.items[i]
 			local h
 			if f.psLine then
-				f.Text:SetWidth(max(40, width - TEXT_X - PAD - 18))
+				f.Text:SetWidth(max(40, width - textX - PAD - 18))
 				local inset
 				inset, h = twoLines(f.Text, CARD.lineH)
-				f.Text:SetPoint("TOPLEFT", f, "TOPLEFT", TEXT_X, -inset)
+				f.Text:SetPoint("TOPLEFT", f, "TOPLEFT", textX, -inset)
 			else
 				h = measureRow(f, width)
 			end
@@ -459,6 +464,8 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- edge to the screen's edge, less a margin, never under 30% of the screen
 	-- nor over it; "fixed": its height, but never past that same room.
 	local function capHeight()
+		local docked = GF.DockLimit and GF.DockLimit()
+		if docked then return docked end
 		-- While the grip is dragged, its height (GF.dragShare): ui.maxHeight is written once, on release.
 		local share = GF.dragShare or tonumber(ns.Get("ui.maxHeight")) or 0.5
 		local screen = UIParent:GetHeight() * UIParent:GetEffectiveScale()
@@ -505,7 +512,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 
 	local function placeBars(showFoot)
-		local flip = barsBottom()
+		local flip = barsBottom() and not (GF.Docked and GF.Docked())
 		strip:ClearAllPoints()
 		nav:ClearAllPoints()
 		body:ClearAllPoints()
@@ -660,6 +667,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		local state = GF.State()
 		if not F then return end
 		local width = F:GetWidth()
+		GF.LayoutNavigator(width)
 		local isCompact = compact()
 		local showStrip = stripShown()
 		GF.PlaceTabStyle()
@@ -678,7 +686,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			if b:IsShown() then buttonsW = buttonsW + b:GetWidth() end
 		end
 		local function titleRoom(skipW)
-			return width - PAD - (steps and nav.Steps:GetWidth() + 12 or 0) - 24 - 8 - 8 - (nav.Close:IsShown() and 18 or 0) - skipW - buttonsW
+			return width - PAD - (steps and nav.Steps:GetWidth() + 12 or 0) - 24 - 8 - 8 - (nav.Close:IsShown() and 18 or 0) - skipW - buttonsW - (nav.Fold:IsShown() and nav.Fold:GetWidth() or 0)
 		end
 		local skip = nav.Skip
 		-- Its width with the label: the look's own, or what the label asks once it has been taken off.
@@ -697,7 +705,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- At the minimum width the controls take the row; the title must not sit
 		-- behind Skip (notably in compact mode with one guide, where no strip shows).
 		-- A layout that sets the row out itself (nav.psFitTitle) sizes and hides the title.
-		nav.Title:SetShown((not showStrip or not steps) and GF.On("guideTitle") and nav.Title:GetText() ~= nil and nav.Title:GetText() ~= "" and (nav.psFitTitle or titleW >= 40))
+		nav.Title:SetShown(not (steps and GF.NarrowDock()) and (not showStrip or not steps) and GF.On("guideTitle") and nav.Title:GetText() ~= nil and nav.Title:GetText() ~= "" and (nav.psFitTitle or titleW >= 40))
 		if not nav.psFitTitle then nav.Title:SetWidth(max(40, titleW)) end
 		card:SetWidth(width)
 
@@ -782,11 +790,11 @@ ns.UI.GuideFrame.Part(function(GF)
 		foot:SetShown(showFoot)
 		local stripH = showStrip and SH or 0
 		fit.outer = stripH + NAV_H + (showFoot and PROG_H or 0)
-		fit.limit = roomAbove()
+		fit.limit = (GF.DockLimit and GF.DockLimit()) or roomAbove()
 		-- ui.heightMode (the live window): "fixed" keeps the window at
 		-- its height; with the progress bar under the last goal (ui.footAt) the
 		-- free room goes past the bar (fit.follow).
-		fit.fixedH = GF.live and ns.Get("ui.heightMode") == "fixed" or false
+		fit.fixedH = not GF.Embedded() and GF.live and ns.Get("ui.heightMode") == "fixed" or false
 		fit.follow = showFoot and fit.fixedH and ns.Get("ui.footAt") ~= "edge" or false
 		if fit.from then
 			-- Past the cap (or the top of the screen with Grow upward), the goals

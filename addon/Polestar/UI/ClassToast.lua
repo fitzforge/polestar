@@ -694,8 +694,9 @@ local function compactLayout(f, width)
 	f:SetHeight(floor(CPAD * 2 + h + 0.5))
 end
 
-function layout(f, width)
-	if compactOn() then return compactLayout(f, width) end
+function layout(f, width, forceCompact)
+	f.psCompactLayout = forceCompact or compactOn()
+	if f.psCompactLayout then return compactLayout(f, width) end
 	if f.psModel then showParts(f, f.psModel) end
 	-- The icons back from the compact card: those holding a spell or an item.
 	for _, b in ipairs(f.SpellRow) do b:SetShown(b.spell ~= nil) end
@@ -838,6 +839,7 @@ function layout(f, width)
 	y = y + prev:GetHeight() + PAD
 	f:SetHeight(floor(y + 0.5))
 end
+CT.LayoutCard = layout
 
 -- Where the card goes when its place is "free" and it was never moved: the
 -- screen's top middle, under the alerts.
@@ -1103,7 +1105,7 @@ end
 -- The compact card's tooltip: what its one line leaves out.
 function CT.CompactTip(c)
 	local m = c.psModel
-	if not (m and compactOn()) then return end
+	if not (m and c.psCompactLayout) then return end
 	local lines = {}
 	local facts = factsOf(m)
 	if facts then lines[#lines + 1] = facts end

@@ -70,8 +70,21 @@ function Layers.TargetLook()
 	return glow, glow and ns.Get("nav.targetPulse") and true or nil, k, Layers.TARGET_SCALE * k
 end
 
-local function updateTarget(world, minimap)
-	local target = Nav.GetTarget()
+local presenter, presenterOwner, coveredWorld, coveredMini
+local function coverage(target, world, minimap)
+	if not presenter then return false, false end
+	local goal = goalOf(target)
+	local info
+	if goal and goal.quest and goal.quest == target.quest and goal.t == target.kind
+		and target.stepIndex == ns.Engine.GetStepIndex() and not ns.Paused() and (world or minimap) then
+		info = { questID = goal.quest, action = goal.t, objective = goal.oi, npc = goal.npc,
+			object = goal.object, item = goal.item, map = target.map, x = target.x / 100, y = target.y / 100 }
+	end
+	local ok, w, m = pcall(presenter, info, world, minimap)
+	return ok and info ~= nil and world and w == true, ok and info ~= nil and minimap and m == true
+end
+
+local function drawTarget(target, world, minimap)
 	if not target then
 		Pins.ClearLayer(TARGET)
 		return
@@ -88,6 +101,14 @@ local function updateTarget(world, minimap)
 		{ map = target.map, x = target.x, y = target.y, f = target.f, color = color("arrow"), glow = glow, icon = "map:target",
 			pulse = pulse, grow = grow, area = area, tooltip = targetTooltip, priority = 100 },
 	}, { world = world, minimap = minimap, edge = true, scale = scale, minimapAreas = true })
+end
+
+local function updateTarget(world, minimap, onlyChanged)
+	local target = Nav.GetTarget()
+	local w, m = coverage(target, world, minimap)
+	if onlyChanged and coveredWorld == w and coveredMini == m then return end
+	coveredWorld, coveredMini = w, m
+	drawTarget(target, world and not w, minimap and not m)
 end
 
 -- Every other spot of the target's spawn places, so the player sees where
@@ -529,6 +550,23 @@ end
 local function surfaces()
 	if Nav.PinsHiddenWithGuide() then return false, false end
 	return ns.Get("nav.worldPins") and true or false, ns.Get("nav.minimapPins") and true or false
+end
+
+local targetMarkers = {version = 1}
+if ns.API then ns.API.TargetMarkers = targetMarkers end
+
+function targetMarkers.Refresh(owner)
+	if owner ~= presenterOwner then return end
+	local world, mini = surfaces()
+	updateTarget(world, mini, true)
+end
+
+function targetMarkers.SetPresenter(owner, fn)
+	if type(owner) ~= "string" or owner == "" or (presenterOwner and owner ~= presenterOwner)
+		or (fn ~= nil and type(fn) ~= "function") then return false end
+	presenterOwner, presenter = fn and owner or nil, fn
+	updateTarget(surfaces())
+	return true
 end
 
 -- An update put off for combat: false, "state" (the layers but the node spawn markers) or true (all of them).
