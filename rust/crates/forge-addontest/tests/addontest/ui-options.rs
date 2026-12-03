@@ -1476,6 +1476,35 @@ fn search_finds_auto_accept_quests_and_auto_turn_in_quests_by_their_words_and_th
 	}
 }
 
+// #4274 and #4786: the searches players type find the shopping list's button ("mats", "materials", "shopping") and
+// how long a pause lasts ("pause timer", "how long pause", "auto resume").
+#[test]
+fn search_finds_the_shopping_list_and_how_long_a_pause_lasts_4274_4786() {
+	let out = run_mods(
+		"",
+		r#"
+		local out = {}
+		for _, q in ipairs({ "mats", "materials", "shopping", "shopping list", "pause timer", "how long pause", "auto resume" }) do
+			local ids = {}
+			for _, g in ipairs((O.Search(q))) do for _, c in ipairs(g.controls) do ids[#ids + 1] = c.key or c.label end end
+			out[q] = ids
+		end
+		emit(out)"#,
+	);
+	for (q, want) in [
+		("mats", "Shopping list"),
+		("materials", "Shopping list"),
+		("shopping", "Shopping list"),
+		("shopping list", "Shopping list"),
+		("pause timer", "pause.lasts"),
+		("how long pause", "pause.lasts"),
+		("auto resume", "pause.lasts"),
+	] {
+		let found: Vec<&str> = out[q].as_array().unwrap().iter().filter_map(|x| x.as_str()).collect();
+		assert!(found.contains(&want), "{q}: {want} not in {found:?}");
+	}
+}
+
 // Questing > Buttons > Targeting shows the right click's ping as two key binding rows, after Ping what they target, as
 // the Pause binding shows beside its switch (the key itself: settings-effects.rs, questing_bindings).
 #[test]

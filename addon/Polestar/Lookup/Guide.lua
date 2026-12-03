@@ -724,7 +724,13 @@ local function questStep(q, from, isTarget, opts)
 	end
 	accept.minLevel = q.minLevel
 	Lookup.AcceptPre(accept, q)
-	goals[1] = accept
+	-- A quest handed in on the spot from its giver's window, never in the log
+	-- (the Codex's `direct`): no accept, its items gathered first and counted
+	-- in the bags, then the hand-in, which carries the accept's level and
+	-- prerequisites (#4581: Ealaane offers Eluvi'ana only once the Ancient
+	-- Skyborne Blade is in the bags, and takes it at once).
+	local handIn = q.direct and giver and giver.npc and true or false
+	if not handIn then goals[1] = accept end
 	local here = giver and giver.spawn or from
 	local event, eventAt = nil, nil
 	-- Objectives with no target the data names (events) share one `complete`
@@ -824,7 +830,7 @@ local function questStep(q, from, isTarget, opts)
 				made[#made + 1] = madeLine(o.id, name)
 			end
 			goals[#goals + 1] = spawnSpots(at(itemFrom({ t = "collect", item = o.id, itemName = name,
-				quest = q.id, oi = oi, count = count, title = q.title, group = eliteGroup(dropper) or eliteMark(o) }, o.id), s), spawns)
+				quest = not handIn and q.id or nil, oi = not handIn and oi or nil, count = count, title = q.title, group = eliteGroup(dropper) or eliteMark(o) }, o.id), s), spawns)
 		elseif o.type == "talk" and o.id then
 			-- Speak to an NPC (Hidden Enemies: Neeru Fireblade): the engine counts it by the
 			-- quest's objective line, so it holds the step until done.
@@ -877,7 +883,12 @@ local function questStep(q, from, isTarget, opts)
 	if event then
 		table.insert(goals, eventAt, at({ t = "complete", quest = q.id, title = q.title, text = event.text }, event))
 	end
-	goals[#goals + 1] = endGoal("turnin", q, finish, opts and opts.needed)
+	local turnin = endGoal("turnin", q, finish, opts and opts.needed)
+	if handIn then
+		turnin.direct, turnin.minLevel = true, accept.minLevel
+		turnin.pre, turnin.preAll = accept.pre, accept.preAll
+	end
+	goals[#goals + 1] = turnin
 	local step = { title = q.title, goals = goals }
 	-- How the quest is done beyond its objectives (the Codex's `how`, our
 	-- public words: Powering the Pylons' mana from the rifts, #2714), first.

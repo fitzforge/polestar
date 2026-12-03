@@ -1130,6 +1130,7 @@ L["For %s, later on your route."] = "Pour %s, plus loin sur votre itinéraire."
 L["kill %s as you meet them"] = "tuez %s quand vous les croisez"
 L["Escort, about %d min"] = "Escorte, environ %d min"
 L["Escort"] = "Escorte"
+L["Escort %s"] = "Escortez %s"
 L["%s; 1 in %d runs fails"] = "%s ; 1 tentative sur %d échoue"
 L["%s. Optional: the route doesn't need it."] = "%s. Facultative : l'itinéraire n'en a pas besoin."
 L["Kept for %s"] = "Gardée pour %s"
@@ -1170,6 +1171,7 @@ L["South %s"] = "%s, sud"
 L["Southwest %s"] = "%s, sud-ouest"
 L["West %s"] = "%s, ouest"
 L["Northwest %s"] = "%s, nord-ouest"
+L["Back into"] = "Retourner dans"
 
 -- Core/Automation.lua
 L["Choose a reward to finish the turn-in."] = "Choisissez une récompense pour rendre la quête."
@@ -1304,6 +1306,10 @@ L["Polestar is paused: the arrow follows the guide again once you leave the dung
 L["Fish here until %d"] = "Pêchez ici jusqu'à %d"
 L["Fish here"] = "Pêchez ici"
 L["Search here"] = "Cherchez ici"
+L["Stay with her"] = "Restez avec elle"
+L["Stay with him"] = "Restez avec lui"
+L["Stay close"] = "Restez à proximité"
+L["%s to go"] = "encore %s"
 L["Arrived"] = "Arrivé"
 L["Click the arrow for the next spot"] = "Cliquez sur la flèche pour le point suivant"
 L["Unknown zone"] = "Zone inconnue"
@@ -2392,6 +2398,7 @@ L["Mage"] = "Mage"
 L["Warlock"] = "Démoniste"
 L["Druid"] = "Druide"
 L["Escort: if the NPC is not there, wait for it to respawn"] = "Escorte : si le PNJ n'est pas là, attendez qu'il réapparaisse"
+L["If %s isn't there, wait for the respawn"] = "Si %s n'est pas là, attendez sa réapparition"
 L["Need a group? Press %s for the group finder."] = "Besoin d'un groupe ? Appuyez sur %s pour la recherche de groupe."
 L["Need a group? Open the group finder."] = "Besoin d'un groupe ? Ouvrez la recherche de groupe."
 L["%s XP to go"] = "Encore %s XP"
@@ -2439,6 +2446,7 @@ L["or the Auction House"] = "ou l'hôtel des ventes"
 L["or %s"] = "ou %s"
 L["Optional: buy at the auction house (/polestar ah)"] = "Facultatif : acheter à l'hôtel des ventes (/polestar ah)"
 -- L["%s, outside the instance"] = ""
+-- L["Starts the quest %s"] = ""
 
 -- UI/GuideFrame.lua
 L["Location"] = "Lieu"
@@ -2720,6 +2728,7 @@ L["After the run: hand them in and take the follow-ups."] = "Après le donjon : 
 L["the same, until %d"] = "la même chose, jusqu'à %d"
 -- L["%s · %d of %d"] = ""
 -- L["%s · %d/%d"] = ""
+L["You're in %s"] = "Vous êtes ici : %s"
 
 -- UI/JourneyPanel.lua
 L["Lift to %s"] = "Ascenseur vers %s"
@@ -3604,6 +3613,8 @@ L["Hiding Polestar leaves the arrow, its travel button and its arrival sound. Th
 L["How near the middle of its spawn area you must be for a suggestion to show. It goes again a little further out."] = "À quelle distance du centre de sa zone d'apparition vous devez être pour qu'une suggestion s'affiche. Elle disparaît un peu plus loin."
 L["Flight paths you pass"] = "Trajet aérien sur votre chemin"
 L["Also a friendly flight master near you whose flight path you haven't learned yet. Learning it ticks the guide's later step for it too."] = "Aussi un maître de vol amical près de vous dont vous n'avez pas encore appris le trajet aérien. L'apprendre coche aussi l'étape prévue plus tard pour lui dans le guide."
+L["Flight paths: how far out of your way"] = "Trajet aérien : détour maximal"
+L["The seconds of extra walking a flight master whose flight path you haven't learned may cost, to it and back on your way. One in the town you are in always shows; 0 keeps to those."] = "Les secondes de marche en plus que peut coûter un maître de vol dont vous n'avez pas encore appris le trajet aérien, jusqu'à lui et retour sur votre chemin. Un maître de vol dans la ville où vous êtes s'affiche toujours ; 0 s'en tient à ceux-là."
 L["Detour captions"] = "Légendes de contournement"
 L["Under a walk in the journey, say when it goes round a town of the other faction: \"Detour around Southshore\". It only says so: the route and the arrow stay as they are."] = "Sous une marche du trajet, indique quand elle contourne une ville de l'autre faction : « Contourne Austrivage ». Ce n'est qu'une indication : l'itinéraire et la flèche restent les mêmes."
 L["Manual check-offs and skips, current guide, from your last quest progress on."] = "Coches manuelles et étapes passées, guide actuel, à partir de votre dernière progression de quête."
@@ -3708,6 +3719,10 @@ L["For a Mage with no Rune of Teleportation, also a vendor nearby who sells one,
 -- L["Also a dungeon's quest, or the first quest of its chain, when you walk by its giver: for a dungeon up to 10 levels ahead, while your quest log has 5 free slots. Taken now, it is in your log when you get there."] = ""
 -- L["Hide the pins with the guide"] = ""
 -- L["When the guide window is hidden, hide the guide's pins and route lines on the world map and the minimap too."] = ""
+-- L["A pause outside a dungeon lasts"] = ""
+-- L["How long a pause waits for you to go into a dungeon before Polestar resumes by itself. Inside, it lasts until you are back out alive. With \"Until I resume it\", only you end it."] = ""
+-- L["Until I resume it"] = ""
+-- L["What your profession guide still buys at the Auction House: each material, how many, and its price when known. The guide window's menu and the step's shopping list open it too."] = ""
 
 -- Rares/Rares.lua
 L["Raid warning"] = "Avertissement de raid"
@@ -3745,6 +3760,7 @@ L["The card can't target during a fight. Use the rare button or its key (%s)."] 
 L["The card can't target during a fight. Use the rare button."] = "La carte ne peut pas cibler pendant un combat. Utilisez le bouton de rare."
 L["Wave"] = "Saluer"
 L["Click Target again to target the rare, or use the rare button."] = "Cliquez à nouveau sur Cibler pour cibler le rare, ou utilisez le bouton de rare."
+-- L["Waved"] = ""
 
 -- Rares/Options.lua
 L["1 minute"] = "1 minute"
@@ -4717,6 +4733,14 @@ L["Level %d · Dungeon"] = "Niveau %d · Donjon"
 L["Or run %s (%s) with a group: 1 quest to pick up first."] = "Ou faites %s (%s) en groupe : 1 quête à prendre avant."
 L["Or run %s (%s) with a group: %d quests to pick up first."] = "Ou faites %s (%s) en groupe : %d quêtes à prendre avant."
 L["Or run %s (%s) with a group for a faster climb."] = "Ou faites %s (%s) en groupe pour monter plus vite."
+L["Run %s (%s) with a group: 1 quest, %s toward level %d."] = "Faites %s (%s) en groupe : 1 quête, %s vers le niveau %d."
+L["Run %s (%s) with a group: %d quests, %s toward level %d."] = "Faites %s (%s) en groupe : %d quêtes, %s vers le niveau %d."
+L["Run %s (%s) with a group: 1 quest to pick up first."] = "Faites %s (%s) en groupe : 1 quête à prendre avant."
+L["Run %s (%s) with a group: %d quests to pick up first."] = "Faites %s (%s) en groupe : %d quêtes à prendre avant."
+L["Run %s (%s) with a group for a faster climb to level %d."] = "Faites %s (%s) en groupe pour atteindre plus vite le niveau %d."
+L["grind %s at your pace"] = "farmer %s à votre rythme"
+L["Skip this grind? The next quests are level %d, you are %d."] = "Passer ce farm ? Les quêtes suivantes sont de niveau %d, vous êtes niveau %d."
+L["Skip again within %d seconds to skip it."] = "Passez à nouveau dans les %d secondes pour le passer."
 
 -- UI/WhileHere.lua
 L["While you're here"] = "Tant que vous êtes là"
@@ -5865,7 +5889,6 @@ L["Open the guide window to resume."] = "Ouvrez la fenêtre du guide pour repren
 L["Type /polestar resume, or open the guide window."] = "Tapez /polestar resume, ou ouvrez la fenêtre du guide."
 L["Polestar is paused: the arrow and the guide window step aside. It resumes by itself when you leave the dungeon alive."] = "Polestar est en pause : la flèche et la fenêtre du guide s'effacent. Il reprend tout seul quand vous quittez le donjon en vie."
 L["Polestar is paused"] = "Polestar est en pause"
-L["Paused for two hours without a dungeon: Polestar resumed."] = "En pause depuis deux heures sans donjon : Polestar a repris."
 L["Polestar resumed: the guide window is back."] = "Polestar a repris : la fenêtre du guide est de retour."
 L["Polestar resumed."] = "Polestar a repris."
 L["Polestar resumed: you are back out of the dungeon."] = "Polestar a repris : vous êtes sorti du donjon."
@@ -5875,6 +5898,11 @@ L["Polestar is already paused."] = "Polestar est déjà en pause."
 L["Usage: /polestar pause [on | off]"] = "Usage : /polestar pause [on | off]"
 L["Pause the guide: the arrow and the guide window step aside, and it resumes by itself when you leave the dungeon alive (on, off)"] = "Mettre le guide en pause : la flèche et la fenêtre du guide s'effacent, et il reprend tout seul quand vous quittez le donjon en vie (on, off)"
 L["Resume a paused guide"] = "Reprendre un guide en pause"
+-- L["1 hour"] = ""
+-- L["2 hours"] = ""
+-- L["4 hours"] = ""
+-- L["8 hours"] = ""
+-- L["Paused for %s without a dungeon: Polestar resumed."] = ""
 
 -- UI/StepList.lua
 L["Skipped for you"] = "Passées pour vous"
@@ -5929,6 +5957,9 @@ L["Partial estimate for remaining quest items: %s"] = "Estimation partielle des 
 L["Estimated total for remaining quest items: %s"] = "Total estimé des objets de quête restants : %s"
 -- L["Auction House busy, try again"] = ""
 -- L["Wait…"] = ""
+-- L["Materials: about %s"] = ""
+-- L["Materials: about %s for %d of %d (others not priced yet)"] = ""
+-- L["Shopping list (%d)"] = ""
 
 -- UI/Materials.lua
 L["Open %s"] = "Ouvrir %s"
@@ -6426,6 +6457,7 @@ L["from level %d"] = "dès le niveau %d"
 -- L["Click to pick it"] = ""
 L["Off in Settings"] = "Désactivé dans les réglages"
 L["Show this guide's node spawns"] = "Afficher les points d'apparition de ce guide"
+-- L["Open the shopping list"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "Près de %s, %s"
@@ -6455,6 +6487,9 @@ L["%s spawns on your map"] = "Points d'apparition de %s sur votre carte"
 -- L["+%s"] = ""
 -- L["Run %d of %d: %s is done inside %s."] = ""
 -- L["%s is done inside %s."] = ""
+
+-- UI/RowItems.lua
+-- L["Click to use it."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Retour à %s"
@@ -6982,4 +7017,5 @@ L["%s spawns on your map"] = "Points d'apparition de %s sur votre carte"
 -- L["Travel button under the arrow"] = "Bouton de voyage sous la flèche"
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "Votre pierre de foyer parmi les boutons d'action, à côté des boutons d'objet de quête et de ciblage, quand le guide demande de l'utiliser ; et, quand la prochaine étape de l'itinéraire est une téléportation de classe ou la pierre de foyer, ce sort (le bouton de voyage sous la flèche s'efface alors). Raccourci possible. Le bouton de voyage sous la flèche a son propre interrupteur : désactiver celui-ci laisse l'autre actif."
 -- L["The quest item, Hearthstone, target and rare buttons, the travel button under the arrow, the floating button and the minimap button."] = "Les boutons d'objet de quête, de pierre de foyer, de ciblage et de rare, le bouton de voyage sous la flèche, le bouton flottant et le bouton de la minicarte."
+-- L["Paused for two hours without a dungeon: Polestar resumed."] = "En pause depuis deux heures sans donjon : Polestar a repris."
 -- L["Your Hearthstone in the action button set, beside the quest item and target buttons, while the guide says to hearth; and while the route's next leg is a class teleport or the Hearthstone, that cast (the travel button under the arrow then stands aside). Bindable. The travel button under the arrow is a switch of its own: turning this one off leaves that one on."] = "Votre pierre de foyer parmi les boutons d'action, à côté des boutons d'objet de quête et de ciblage, quand le guide demande de l'utiliser ; et, quand la prochaine étape de l'itinéraire est une téléportation de classe ou la pierre de foyer, ce sort (le bouton de voyage sous la flèche s'efface alors). Raccourci possible. Le bouton de voyage sous la flèche a son propre interrupteur : désactiver celui-ci laisse l'autre actif."

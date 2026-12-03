@@ -75,7 +75,7 @@ function DB.Load()
 	if InCombatLockdown and InCombatLockdown() then return false end
 	tried = true
 	local load = C_AddOns and C_AddOns.LoadAddOn
-	if load then pcall(load, DATA_ADDON) end
+	if load then ns.LoadNoted(load, DATA_ADDON) end
 	return raw ~= nil
 end
 
