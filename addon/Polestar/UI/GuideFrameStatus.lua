@@ -71,10 +71,31 @@ ns.UI.GuideFrame.Part(function(GF)
 		local xp = GF.xp
 		local h = GF.Space("xpRow", GF.XPROW.h) + (xp.psRest and GF.XPROW.restH or 0)
 		local room = GF.Space("xpRoom", (width or 0) - PAD * 2 - 11 - 7, width or 0)
-		if xp.psLine and room > 0 and W.TextWidth(xp.Text, xp.psLine) > room then
-			h = h + math.floor(xp.Text:GetLineHeight() + 0.5)
+		if xp.psLine and room > 0 then
+			local w
+			if xp.psTextSet == xp.psLine and xp.Text.GetText and xp.Text:GetText() == xp.psShownText then
+				w = W.TextWidth(xp.Text)
+			else
+				w = W.TextWidth(xp.Text, xp.psLine)
+				xp.psTextSet = xp.psLine
+				xp.psShownText = xp.Text.GetText and xp.Text:GetText() or xp.psLine
+			end
+			if w > room then h = h + math.floor(xp.Text:GetLineHeight() + 0.5) end
 		end
 		return h
+	end
+
+	-- Tooltip summary for the XP row, computed lazily on hover so UpdateXP stays
+	-- off the hot path and OnShow never leaves the tooltip stale.
+	function GF.XPSummary(stats)
+		local Q = ns.QoL
+		if not (Q and Q.XP and Q.XP.Summary) then return nil end
+		if stats == nil then
+			local d = Derived()
+			if d.XPStats then stats = d.XPStats() end
+		end
+		local ok, summary = pcall(Q.XP.Summary, stats)
+		return ok and summary or nil
 	end
 
 	-- A profession guide's skill line (Engine.SkillBar), in the XP row's place:
@@ -143,19 +164,41 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- Its own line under the XP line; alone, in the XP line's place.
 		if not line then line, restLine = restLine, nil end
 		local had, hadRest = xp.psHas, xp.psRest ~= nil
+		local sameLine = line == xp.psLine
+		local sameRest = restLine == xp.psRest
 		xp.psHas, xp.psRest = line ~= nil, restLine
 		if line then
-			xp.Text:SetText(line)
-			xp.psLine = line
-			local ok, summary = pcall(function() return Q.XP and Q.XP.Summary and Q.XP.Summary(stats) end)
-			xp.psSummary = ok and summary or nil
+			xp.psStats = stats
+			if not sameLine or xp.psTextSet ~= line then
+				xp.Text:SetText(line)
+				xp.psTextSet = line
+				xp.psShownText = xp.Text.GetText and xp.Text:GetText() or line
+				xp.psLine = line
+			end
+		else
+			xp.psLine, xp.psStats, xp.psTextSet, xp.psShownText = nil, nil, nil, nil
 		end
-		xp.Rest:SetText(restLine or "")
-		xp.Rest:SetShown(restLine ~= nil)
+		if not sameRest then
+			xp.Rest:SetText(restLine or "")
+			xp.Rest:SetShown(restLine ~= nil)
+		end
+		local width = (GF.frame and GF.frame:GetWidth() or xp:GetWidth()) or 0
+		local curH = xp:GetHeight() or 0
+		local rowH = GF.Space("xpRow", GF.XPROW.h)
+		local room = GF.Space("xpRoom", width - PAD * 2 - 11 - 7, width)
+		local lineH = xp.Text.GetLineHeight and xp.Text:GetLineHeight() or 0
+		if had == xp.psHas and hadRest == (restLine ~= nil) and sameLine and sameRest
+			and xp.psHeight and math.abs(xp.psHeight - curH) <= 0.5
+			and xp.psMeasuredW and math.abs(width - xp.psMeasuredW) <= 0.5
+			and xp.psRowH == rowH and xp.psRoom and math.abs(room - xp.psRoom) <= 0.5
+			and xp.psLineH == lineH then
+			return
+		end
 		-- At the window's width, as the layout measures it (GF.Layout): the row's own is the window's once laid out
 		-- but 0 before, and where the two disagreed every update laid the whole window out again.
-		local h = GF.XPHeight(GF.frame and GF.frame:GetWidth() or xp:GetWidth())
-		if had ~= xp.psHas or hadRest ~= (restLine ~= nil) or h ~= xp:GetHeight() then
+		local h = GF.XPHeight(width)
+		xp.psHeight, xp.psMeasuredW, xp.psRowH, xp.psRoom, xp.psLineH = h, width, rowH, room, lineH
+		if had ~= xp.psHas or hadRest ~= (restLine ~= nil) or math.abs(h - curH) > 0.5 then
 			xp:SetHeight(h)
 			xp.Icon:SetPoint("LEFT", xp, "LEFT", PAD, restLine and GF.XPROW.iconY or -1)
 			GF.Layout()
