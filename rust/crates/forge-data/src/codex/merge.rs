@@ -523,10 +523,11 @@ fn public_timed(public: &V, quest_id: f64) -> bool {
 /// Parts, whose Repair and Recharge Pylon takes four Coalesced Mana Crystals gathered from the Unstable Mana Rifts):
 /// data/mechanics-public.json's `collect` step that names the NPC, the item and the count, followed in step order by
 /// the `use-item` step with no target whose item spends them -> (the item used, Some([the item gathered, the count,
-/// the NPC])). Without that pair, its `use-item` steps on an NPC when they all name one item -> (that item, None): the
-/// event is that item's use on the NPC (#4377: Rot and Regret's "Woodwyrd extinguished", the Vial of Earth Song Water
-/// on Woodwyrd), as a kill of the NPC is (use_item_on). None otherwise: the objectives' lines then say nothing more
-/// than before.
+/// the NPC])). Without that pair, a `use-item` step on an NPC, when every `use-item` step of the quest (on an NPC or
+/// not) names that one item -> (that item, None): the event is that item's use on the NPC (#4377: Rot and Regret's
+/// "Woodwyrd extinguished", the Vial of Earth Song Water on Woodwyrd), as a kill of the NPC is (use_item_on). A quest
+/// whose steps use other items too (Seal of Ascension, 4743) says nothing about which one an event is. None otherwise:
+/// the objectives' lines then say nothing more than before.
 fn event_use(public: &V, quest_id: f64) -> Option<(f64, Option<[f64; 3]>)> {
 	let mut steps = mechanics_entry(public, quest_id).get("steps").items();
 	steps.sort_by(|a, b| ord(a.get("n").num() - b.get("n").num()));
@@ -541,12 +542,10 @@ fn event_use(public: &V, quest_id: f64) -> Option<(f64, Option<[f64; 3]>)> {
 	if spent.is_some() {
 		return spent;
 	}
-	let mut on_npc = steps
-		.iter()
-		.filter(|s| s.get("action").as_str() == Some("use-item") && s.get("target").get("type").as_str() == Some("npc"))
-		.map(|s| whole_id(&s.get("item")).or_else(|| whole_id(&s.get("item").get("id"))));
-	let first = on_npc.next()??;
-	on_npc.all(|item| item == Some(first)).then_some((first, None))
+	let uses: Vec<&V> = steps.iter().filter(|s| s.get("action").as_str() == Some("use-item")).collect();
+	let item_of = |s: &V| whole_id(&s.get("item")).or_else(|| whole_id(&s.get("item").get("id")));
+	let first = item_of(uses.iter().find(|s| s.get("target").get("type").as_str() == Some("npc"))?)?;
+	uses.iter().all(|s| item_of(s) == Some(first)).then_some((first, None))
 }
 
 fn drives_use_on_mob(e: &V) -> bool {
@@ -2932,14 +2931,16 @@ mod tests {
 	// #4377 (imp): Maraudon's hand-in guide showed Rot and Regret's "Woodwyrd extinguished" as a plain line, though
 	// the Vial of Earth Song Water is used on Woodwyrd for it. The shipped public mechanics' use of the vial on
 	// Woodwyrd makes the quest's event a use of the vial, with nothing gathered for it; the vial's item objective
-	// gets none. Use-item steps on NPCs that name two items say nothing about which an event is: none.
+	// gets none. Use-item steps on NPCs that name two items say nothing about which an event is: none; nor does one
+	// on an NPC beside an untargeted use of another item (as Seal of Ascension's, 4743, are).
 	#[test]
 	fn rot_and_regret_woodwyrd_extinguished_is_a_use_of_the_vial_from_the_shipped_public_mechanics_4377() {
 		let public = include_str!("../../../../../data/mechanics-public.json");
 		let quests = r#"{ "93404": { "id": 93404, "title": "Rot and Regret", "objectives": [
 			{ "type": "item", "id": 258296, "count": 1, "text": "Vial of Earth Song Water" },
 			{ "type": "event", "count": 1, "text": "Woodwyrd extinguished", "map": 2652, "x": 69, "y": 70.6 }
-		] }, "88010": { "id": 88010, "title": "Two Draughts", "objectives": [{ "type": "event", "count": 1, "text": "Patient soothed" }] } }"#;
+		] }, "88010": { "id": 88010, "title": "Two Draughts", "objectives": [{ "type": "event", "count": 1, "text": "Patient soothed" }] },
+		"88020": { "id": 88020, "title": "Orb and Seal", "objectives": [{ "type": "event", "count": 1, "text": "Seal forged" }] } }"#;
 		let mut i = inputs(quests, public);
 		let mechanics = parse_json(public).unwrap();
 		let two = parse_json(
@@ -2950,6 +2951,14 @@ mod tests {
 		)
 		.unwrap();
 		mechanics.get("quests").as_obj().unwrap().set("88010", two);
+		let other = parse_json(
+			r#"{ "steps": [
+			{ "n": 1, "action": "use-item", "item": 88021 },
+			{ "n": 2, "action": "use-item", "target": { "type": "npc", "id": 88022 }, "item": 88023 }
+		] }"#,
+		)
+		.unwrap();
+		mechanics.get("quests").as_obj().unwrap().set("88020", other);
 		i.mechanics_public = mechanics;
 		let codex = merge_codex(&i);
 		let o = codex.quests.get("93404").get("objectives");
@@ -2957,6 +2966,7 @@ mod tests {
 		assert!(o.at(1).get("reagent").is_nullish(), "nothing is gathered for it");
 		assert!(o.at(0).get("useItem").is_nullish(), "the vial is only collected");
 		assert!(codex.quests.get("88010").get("objectives").at(0).get("useItem").is_nullish(), "two items: neither");
+		assert!(codex.quests.get("88020").get("objectives").at(0).get("useItem").is_nullish(), "another item used: neither");
 	}
 
 	// #4046 (Soffish): Get the Scoop's "Plucky" Johnson is a chicken until a /beckon turns him human, and Lookup's
