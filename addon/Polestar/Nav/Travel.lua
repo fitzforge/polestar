@@ -115,6 +115,9 @@ local BIND_MATCH = 60
 local REPLAN_AFTER, REPLAN_MOVED = 30, 50 -- seconds, yards: moved this far since a plan this old, plan again
 local LEARN_FP = 60          -- yards: a flight path learned this close to a flight master is that one
 Travel.LEARN_FP = LEARN_FP -- the planner's copy (planBody is at Lua 5.1's upvalue limit)
+-- yards: a flight master this close to the target is the target's own, the one a trip there lands at. A flight away
+-- from it never leaves it behind for that target (#5001): flying back to it is no going round in circles.
+Travel.TARGET_FP = 300
 -- The near walk over a zone border the crossing data closes (Nav.PlanRoute's p.nearWalk, #1543): a target within
 -- CROSS straight yards (Walk.lua's MEASURE_NEAR: so near, no walk is measured) is walked to straight once the walking
 -- engine has found that walk at most SLACK x the straight yards + PAD long, or longer but within the hold all the way
@@ -200,8 +203,10 @@ end
 -- Whether (wx, wy) on continent c is one of TravelData's own places a walk starts or ends at: a flight master, a
 -- transport's end or the deck it is boarded from (the tram's ends among them), a portal's end or deck, a class
 -- teleport's landing (the server's own spot: Teleport: Orgrimmar's and Teleport: Ironforge's, which the walking maps'
--- terrain does not bear out, #4992). Routing/Path.lua departs from one without terrain evidence: the walking maps
--- often lack the platform, deck or tower top it is on.
+-- terrain does not bear out, #4992), an inn (where the Hearthstone lands: the Salty Sailor Tavern's spot in Booty Bay
+-- was refused, so the route to Krazek upstairs rode through the pass instead of hearthing, #4180). Routing/Path.lua
+-- departs from one without terrain evidence: the walking maps often lack the platform, deck, tower top or inn floor it
+-- is on.
 function Travel.IsEnd(p, c, wx, wy)
 	return p ~= nil and p.c == c and math.abs(p.wx - wx) < .05 and math.abs(p.wy - wy) < .05
 end
@@ -209,6 +214,9 @@ function Travel.CuratedEnd(c, wx, wy)
 	local at = Travel.IsEnd
 	for _, n in ipairs(taxiList) do
 		if at(n, c, wx, wy) then return true end
+	end
+	for _, inn in ipairs(inns) do
+		if at(inn, c, wx, wy) then return true end
 	end
 	for pass = 1, 2 do
 		for _, t in ipairs(pass == 1 and transports or portals) do
@@ -234,6 +242,7 @@ local function clearData()
 	Travel.places = {}
 	pathZone, zoneVersion = {}, zoneVersion + 1
 	Travel.zoneOfPoint, Travel.dockChain = {}, {}
+	Travel.exploredTaxi = {}
 end
 
 -- replace: drop what was registered before (tests and tools use it).
@@ -488,8 +497,9 @@ end
 --         behind = { [nodeID] = true }, cross = { [crossing end] = true } }: left out for this target (skipped
 --         legs; behind: flight masters flown from that the trip has left behind (Travel.Behind), left out
 --         except while the start stands within LEARN_FP yards of one: back there, flying from it is no
---         going back (#4227); a skipped crossing end lets a start nearer the partner than the ends
---         are to each other walk straight to the partner),
+--         going back (#4227), and except the one within TARGET_FP yards of the target (#5001); a skipped
+--         crossing end lets a start nearer the partner than the ends are to each other walk straight to the
+--         partner),
 --       teleports = { { spell, name, to = point, cast, ready, bind, length }, ... } or nil
 --         (`bind`: lands at `hearth`, weighed as the Hearthstone is),
 --       items = { [itemID] = true } or nil: the items portals ask for that the player carries (a portal
@@ -924,14 +934,25 @@ local function planBody(p, S)
 	-- (its flights go only to known ones): Ironforge's beside a player who has Menethil Harbor (#1174). Its flight
 	-- leg reads "Learn the flight path at X, then fly to Y".
 	-- maybeV[v]: one the player may have though Polestar doesn't know it (p.maybe: on a continent no flight map
-	-- has opened on yet, p.seen, #1795), on the start's or the target's continent: flown to and from like a known
-	-- one, each landing there costing more (MAYBE, below), never forbidden; the first flight map there settles it.
-	local taxiV, learnV, maybeV = {}, {}, {}
+	-- has opened on yet, p.seen, #1795, in a place the character has been), on the start's or the target's
+	-- continent: flown to and from like a known one, each landing there costing more (MAYBE, below), never
+	-- forbidden; the first flight map there settles it. One where the character has never been is a learnV one.
+	-- passV[v]: a known flight master skipped or left behind for this target (p.skip), the start not back at it:
+	-- never walked to, flown from or landed at, but a flight may pass over it on its way on. Left out of the plans
+	-- whole, it took every flight beyond it too: Gadgetzan flown away from with Muigin the target, the route from
+	-- Talrendis Point flew to Thalanaar and rode through Tanaris into Un'Goro Crater (#4413), where the flight to
+	-- Marshal's Refuge, by Theramore and Gadgetzan, lands beside him.
+	local taxiV, learnV, maybeV, passV = {}, {}, {}, {}
 	local skip, maybe, seen, level = p.skip, p.maybe, p.seen, p.level
 	for _, node in ipairs((walkOnly or p.noFlights) and {} or taxiList) do
 		if skip and (skip.taxi[node.id] or (skip.behind and skip.behind[node.id]
-			and yards(p.c, p.wx, p.wy, node.c, node.wx, node.wy) > Travel.LEARN_FP)) then
-			-- skipped, or left behind and the start is not back at it: never flown from or through
+			and yards(p.c, p.wx, p.wy, node.c, node.wx, node.wy) > Travel.LEARN_FP
+			and yards(tg.c, tg.wx, tg.wy, node.c, node.wx, node.wy) > Travel.TARGET_FP)) then
+			-- skipped, or left behind, the start not back at it and the target not by it: flown over only
+			if known[node.id] and allowed(node.faction, faction, node.class) then
+				local v = add(TAXI, node.c, node.wx, node.wy, node, node.map, node)
+				taxiV[node.id], passV[v] = v, true
+			end
 		elseif not allowed(node.faction, faction, node.class) then
 			-- the other faction's, or another class's
 		elseif known[node.id] or node.class then
@@ -946,7 +967,7 @@ local function planBody(p, S)
 		end
 	end
 	local boarding = p.liveTaxi and not walkOnly and not p.noFlights and Travel.BoardingAt(p.c, p.wx, p.wy, p.z, faction)
-	if boarding and not taxiV[boarding.node.id] then boarding = nil end
+	if boarding and not (taxiV[boarding.node.id] and not passV[taxiV[boarding.node.id]]) then boarding = nil end
 	local rideTo, rideCost, dockEnd, dockOf, dockSide, portalV = {}, {}, {}, {}, {}, {}
 	for _, t in ipairs(walkOnly and {} or transports) do
 		if allowed(t.faction, faction) and not (skip and skip.transports[t]) then
@@ -1176,7 +1197,7 @@ local function planBody(p, S)
 		for v = 1, keys do
 			-- A place only portals reach has no floor on the walking maps: its walks are drawn straight, never measured.
 			-- The start is measured inside a chain too: its measured walk to the target is offered beside the chain.
-			if v ~= 2 and vc[v] == tg.c and (not sealed(v) or v == 1) and not learnV[v] and not Travel.places[vzone[v]] then
+			if v ~= 2 and vc[v] == tg.c and (not sealed(v) or v == 1) and not learnV[v] and not passV[v] and not Travel.places[vzone[v]] then
 				-- Keep the player's floor and each authored landing/waypoint floor in
 				-- both the measurement request and the lookup. XY can name two decks.
 				local ref = dockEnd[v] or vref[v]
@@ -1405,7 +1426,7 @@ local function planBody(p, S)
 		return false
 	end
 	local function relax(v, d, t, how)
-		if d >= dist[v] then return end
+		if d >= dist[v] or (passV[v] and how ~= FLY) then return end
 		local s = v
 		if how == WALK then
 			s = v + n
@@ -1549,6 +1570,8 @@ local function planBody(p, S)
 				end
 			elseif learnV[u] then
 				-- a flight master not learnt yet: flown out of only, never walked on from (#989's portal stays the way up)
+			elseif passV[u] then
+				-- skipped or left behind: flown over only (below), never walked on from
 			elseif sealed(u) then
 				-- explicit links only (below); a start inside a chain also the walking engine's own walk to the
 				-- target when it measured one (#3449: in Ban'ethil Barrow Den, whose walking maps join it now, the
@@ -1594,14 +1617,14 @@ local function planBody(p, S)
 				if tw[u] and not back and mapZone and zu == mapZone then walk(u, 2, tw[u] / speed, ty[u] / speed, du, tu) end
 			end
 			along = true
-			local ex = extra[u]
+			local ex = not passV[u] and extra[u]
 			if ex then
 				for i = 1, #ex - 1, 2 do
 					if not (ex[i] == 2 and stranded[u]) then straight(u, ex[i], ex[i + 1] * walkRate, du, tu) end
 				end
 			end
 			local lk = links[u]
-			if lk and not learnV[u] then
+			if lk and not learnV[u] and not passV[u] then
 				for i = 1, #lk - 1, 2 do
 					if not (lk[i] == 2 and stranded[u]) then straight(u, lk[i], lk[i + 1] * walkRate, du, tu) end
 				end
@@ -1648,7 +1671,7 @@ local function planBody(p, S)
 					for i = 1, #fl - 1, 2 do direct[fl[i]] = fl[i + 1] end
 					for id in pairs(boarding.reachable) do
 						local v = taxiV[id]
-						if v then
+						if v and not passV[v] then
 							local s
 							if direct[id] then
 								s = Travel.FlightLegSeconds(direct[id])
@@ -1981,16 +2004,43 @@ local function seenSet()
 	return flags.taxiSeen
 end
 
+-- The capitals' own maps have no explored areas (no world map overlays): their zone's map has one for the city.
+Travel.CITY_ZONE = { [1453] = 1429, [1454] = 1411, [1455] = 1426, [1456] = 1412, [1457] = 1438, [1458] = 1420 }
+-- Node id -> whether its spot is explored (true stays; anything else is asked again after a zone change, onZone).
+Travel.exploredTaxi = {}
+
+-- Whether the character has been where flight master `node` stands: its spot explored on the world map
+-- (C_MapExplorationInfo, through Compat.IsAreaExploredAt). -> true, false, or nil when the client can't tell.
+function Travel.TaxiExplored(node)
+	local cache = Travel.exploredTaxi
+	local e = cache[node.id]
+	if e == nil then
+		local C = ns.Compat
+		local map = Travel.CITY_ZONE[node.map] or node.map
+		local x, y
+		if C and C.IsAreaExploredAt and C.WorldToMap then x, y = C.WorldToMap(node.c, node.wx, node.wy, map) end
+		if x then e = C.IsAreaExploredAt(map, x, y) end
+		if e == nil then e = "unknown" end
+		cache[node.id] = e
+	end
+	if e == "unknown" then return nil end
+	return e
+end
+
 -- A flight master the character may have though Polestar doesn't know it (#1795): on a
 -- continent no flight map has opened on yet for it (`seen` lacks it), in a zone whose level
--- range starts at most 5 levels above the character's (a capital's has none), so never one
--- far beyond where it has been. The planner flies to it at a cost (planRoute's maybeV) and
--- the first flight map on that continent settles it. Faction and class are the caller's.
+-- range starts at most 5 levels above the character's (a capital's has none), and where the
+-- character has been (Travel.TaxiExplored; a client that can't tell: anywhere). A flight master
+-- in a place the character has never been is one it can't have: until 0.4.5 a character with no
+-- flight paths was sent from Stormwind by the tram to Ironforge to fly to Menethil Harbor. The
+-- planner flies to it at a cost (planRoute's maybeV) and the first flight map on that continent
+-- settles it. Faction and class are the caller's.
 local function maybeTaxi(node, seen, level)
 	if seen[node.c] then return false end
 	local M = ns.Maps
 	local min = level and M and M.GetZoneLevels and M.GetZoneLevels(node.map)
-	return not min or min <= level + 5
+	if min and min > level + 5 then return false end
+	return Travel.TaxiExplored(node) ~= false
 end
 
 local playerFaction = 0
@@ -2906,7 +2956,7 @@ function Travel.Replan()
 		-- (floorless too: the fresh plan made without the player's floor is not the one kept, and planning once more
 		-- with the floor would take it after all.)
 		legs, ci, boarded, progressYards, legSince, remeasureOwed, floorless = old, oldCi, oldBoarded, oldProgress, oldSince, oldOwed, oldFloorless
-		if pc then planAt, planC, planX, planY = GetTime(), pc, px, py end
+		if pc then planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py) end
 		return
 	end
 	-- The same way as the live route (a zone or a building crossed on the way): the live route stays and takes the
@@ -2915,7 +2965,7 @@ function Travel.Replan()
 	if soft and Travel.KeepSame(old, oldCi, legs, target) then
 		local fresh = legs
 		legs, ci, boarded, progressYards, legSince, remeasureOwed, floorless = old, oldCi, oldBoarded, oldProgress, oldSince, oldOwed, oldFloorless
-		if pc then planAt, planC, planX, planY = GetTime(), pc, px, py end
+		if pc then planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py) end
 		if Travel.TakePrices(fresh) then
 			Travel.version = Travel.version + 1
 			ns.Fire("ROUTE_CHANGED", legs)
@@ -2923,7 +2973,7 @@ function Travel.Replan()
 		return
 	end
 	legsFor = target
-	if pc then planAt, planC, planX, planY = GetTime(), pc, px, py end
+	if pc then planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py) end
 	pricePaths()
 	Travel.version = Travel.version + 1
 	if old or legs then ns.Fire("ROUTE_CHANGED", legs) end
@@ -4093,11 +4143,14 @@ end
 -- route leaves from the flight master within LEARN_FP yards of where it took off. Travel.Landed leaves it out, but
 -- not after a flight that came down within LEARN_FP yards of it: one that never got away), a ride's boat, zeppelin,
 -- tram or portal once it has arrived (Travel.Aim). From Stormwind the route flew to Sentinel Hill, and on landing it
--- planned the flight back, and there the flight to Sentinel Hill again (#1890). Another target may use them again. A
+-- planned the flight back, and there the flight to Sentinel Hill again (#1890). A flight master left out is still flown
+-- over on a flight beyond it, never landed at or left from (planBody's passV, #4413). Another target may use them again. A
 -- flight master left behind counts again once the player is back at it: landed there (Travel.Landed, and with it
 -- every flight master the trip left behind, #4651), or standing within LEARN_FP yards of it (planBody: from there,
 -- flying from it goes nowhere it has been). From Southshore a flight to Menethil Harbor and back left Southshore out,
--- and the route rode round into the Hinterlands instead of flying to Aerie Peak (#4227).
+-- and the route rode round into the Hinterlands instead of flying to Aerie Peak (#4227). The flight master by the
+-- target (within TARGET_FP yards of it) is never left out: after a flight away from Brackenwall Village, the route to
+-- a quest giver there rode from Freewind Post through the Barrens instead of flying back (#5001).
 -- (Fields, not locals: the file's main chunk keeps clear of Lua 5.1's 200.)
 function Travel.Behind(node, transport)
 	local target = Nav.GetTarget()
@@ -4569,7 +4622,7 @@ function Travel.Remeasured()
 		return false
 	else
 		legs, ci, boarded, progressYards, legSince = fresh, 1, false, nil, GetTime()
-		planAt, planC, planX, planY = GetTime(), pc, px, py
+		planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py)
 		legsFor = target
 		pricePaths()
 	end
@@ -4698,7 +4751,32 @@ local function onInfoMessage(_, _, message)
 	Travel.LearnAt(pc, px, py)
 end
 
-local function onZone()
+-- A subzone or indoor change in the zone the route was planned from (Travel.Spot), within REPLAN_MOVED of where it was planned: a
+-- doorway or a building's stairs, where both events come with each step in or out (#5019: Southshore's Town Hall,
+-- the whole journey to Silverpine planned twice a step). The route stands; walking on past REPLAN_MOVED, another map
+-- or any other reason to plan (Travel:Refresh) plans as before.
+-- The player's zone as a plan starts from it there: the map the client puts them on (playerMap) and the walking maps'
+-- zone at the spot (Nav.danger.ZoneAt); a change in either is a change of where the plan starts (#1359).
+function Travel.Spot(pc, px, py)
+	local D = Nav.danger
+	local at = pc and D and D.ZoneAt and D.ZoneAt(pc, px, py)
+	return tostring(playerMap()) .. ":" .. tostring(at)
+end
+function Travel.SameSpot(event)
+	if event ~= "ZONE_CHANGED" and event ~= "ZONE_CHANGED_INDOORS" then return false end
+	if not (legs and planC and Travel.planSpot) then return false end
+	local C = ns.Compat
+	local pc, px, py
+	if C and C.GetPlayerWorldPosition then pc, px, py = C.GetPlayerWorldPosition() end
+	return pc ~= nil and yards(pc, px, py, planC, planX, planY) < REPLAN_MOVED and Travel.Spot(pc, px, py) == Travel.planSpot
+end
+
+local function onZone(event)
+	-- A new subzone may be newly explored: flight masters not explored yet are asked again (Travel.TaxiExplored).
+	local explored = Travel.exploredTaxi
+	for id, e in pairs(explored) do
+		if e ~= true then explored[id] = nil end
+	end
 	if riding() then return end
 	-- A subzone change on a lift ride (the ride leg current, the player within LIFT_LEAVE of its boarding landing) is the
 	-- ride itself. Planned again there, with no height from the client the walk started on the boarding floor, a few
@@ -4712,7 +4790,7 @@ local function onZone()
 			return
 		end
 	end
-	if not dirty then dirty = "zone" end
+	if not dirty and not Travel.SameSpot(event) then dirty = "zone" end
 	Travel:Refresh()
 end
 

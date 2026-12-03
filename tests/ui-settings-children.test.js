@@ -170,6 +170,37 @@ test('Alert for rares, While you\'re here, Show arrow, Plan travel routes and Mi
 	assert.deepEqual(out['nav.tomtom'], ['nav.useTomTomArrow']);
 });
 
+// #4965: flight paths have their own seconds out of the way, under "Flight paths you pass", and Settings search finds
+// them by the words players use.
+test('Flight paths: how far out of your way sits under Flight paths you pass, 60 s of 0 to 180, and search finds it', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua', 'stub_ui.lua'],
+		addons: [{ name: 'Polestar', files: ALL }],
+		script: `Polestar.UI.LoadOptions()
+			uistub.install()
+			stub.login()
+			local O = Polestar.UI.Options
+			local out = { first = {} }
+			for _, c in ipairs(O.AllControls()) do
+				if c.key == "behavior.whileHereFlights" then
+					local k = c.children and c.children[1]
+					out.child = k and { k.key, k.label, k.min, k.max } or false
+				end
+			end
+			out.default = Polestar.Get("behavior.whileHereFlightSeconds")
+			for _, q in ipairs({ "flight path distance", "flight master detour" }) do
+				local groups = O.Search(q)
+				local c = groups[1] and groups[1].controls[1]
+				out.first[q] = c and c.key or false
+			end
+			emit(out)`,
+	}).emitted;
+	assert.deepEqual(out.child, ['behavior.whileHereFlightSeconds', 'Flight paths: how far out of your way', 0, 180]);
+	assert.equal(out.default, 60);
+	assert.equal(out.first['flight path distance'], 'behavior.whileHereFlightSeconds');
+	assert.equal(out.first['flight master detour'], 'behavior.whileHereFlightSeconds');
+});
+
 test('Grow upward, Step slide, Tabs, Target bar, Step tips and Progress bar open their settings under them (Look > Guide window)', () => {
 	const [out] = runAddon({
 		stubs: ['stub_world.lua', 'stub_ui.lua'],
