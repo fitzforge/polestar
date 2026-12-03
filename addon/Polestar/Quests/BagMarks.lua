@@ -256,12 +256,14 @@ local function onItemTooltip(tt, _, itemID)
 	else
 		ns.Hooks.AddLine(tt, L["No quest needs this any more (likely safe to delete)"])
 	end
-	-- The quests it was for, "[12] <Quest>: Done", in their difficulty colours.
+	-- The quests it was for, "[12] <Quest>:" in its difficulty colour, the reason ("Done") under it (#4945:
+	-- no quest line is a double line).
 	if not Q.TooltipQuestName then return end
 	local dim = Q.Color("textDim")
 	for i = 1, math.min(#list, LEFTOVER_LINES) do
 		local name, c = Q.TooltipQuestName(list[i].quest)
-		ns.Hooks.AddLine(tt, name .. ":", WHY[list[i].why], c.r, c.g, c.b, dim.r, dim.g, dim.b)
+		ns.Hooks.AddLine(tt, name .. ":", nil, c.r, c.g, c.b)
+		ns.Hooks.AddLine(tt, "  " .. WHY[list[i].why], nil, dim.r, dim.g, dim.b)
 	end
 end
 

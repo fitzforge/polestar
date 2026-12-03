@@ -97,9 +97,9 @@ test('the leftover tooltip says why, quest by quest', () => {
 		emit(lines)
 	` }).emitted;
 	assert.deepEqual(out, [[
-		'Related quests completed (likely safe to delete)', 'Q10: Done',
-		'No quest needs this any more (likely safe to delete)', 'Q30: Not in your log',
-		'Its quest is grey: abandon it, then this is likely safe to delete', 'Q20: Grey',
+		'Related quests completed (likely safe to delete)', 'Q10:', '  Done',
+		'No quest needs this any more (likely safe to delete)', 'Q30:', '  Not in your log',
+		'Its quest is grey: abandon it, then this is likely safe to delete', 'Q20:', '  Grey',
 	]]);
 });
 

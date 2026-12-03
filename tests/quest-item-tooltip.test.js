@@ -89,14 +89,15 @@ test('quest tooltips name the quest with its level, difficulty colour and state'
 	` }).emitted;
 	assert.deepEqual(out, [
 		0,
-		[['[12] Mail Run:', 'In your quest log', 1, 0.82, 0]],
-		[['[12] Mail Run:', 'Turn in', 1, 0.82, 0]],
-		[['Mail Run:', 'Turn in', 1, 0.82, 0]],
+		[['[12] Mail Run:', false, 1, 0.82, 0], ['  In your quest log', false, 0, 0, 0]],
+		[['[12] Mail Run:', false, 1, 0.82, 0], ['  Turn in', false, 0, 0, 0]],
+		[['Mail Run:', false, 1, 0.82, 0], ['  Turn in', false, 0, 0, 0]],
 		[
 			['Related quests completed (likely safe to delete)', false, false, false, false],
-			['[2] Wolves Across the Border:', 'Done', 0.5, 0.5, 0.5],
+			['[2] Wolves Across the Border:', false, 0.5, 0.5, 0.5],
+			['  Done', false, 0, 0, 0],
 		],
-		[['[12] Mail Run:', 'Kill Kobold Vermin 3/10', 1, 0.82, 0]],
+		[['[12] Mail Run:', false, 1, 0.82, 0], ['  Kill Kobold Vermin 3/10', false, 0, 0, 0]],
 		[902],
 	]);
 });
