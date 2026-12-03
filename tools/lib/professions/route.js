@@ -9,7 +9,7 @@
 // never levelled a profession):
 //   Learn <Profession>            train <Profession> Apprentice (the nearest trainer)
 //   Buy a <tool>                  buy <tool> x1 nearest, where the route says (at the first trainer visit)
-//   Buy N <vendor good>           buy <item> xN nearest: a section's vendor goods at its first need
+//   Buy N <vendor good>           buy <item> xN nearest: a group of crafts' vendor goods, in that group's section
 //   Get N <material>              the material's ways as choice rows: `collect … gather` with the gathering
 //                                 guides' areas, `collect … nearest` farm spots, `auction`; sized to the
 //                                 crafts up to the next trainer visit (gets of one material merge across
@@ -673,7 +673,7 @@ function routeGuide(name, data, opts = {}) {
 		const w = route.materials[k];
 		return !!w && w.length === 1 && w[0] === 'vendor';
 	};
-	// One Get step per material a group of bands needs (vendor goods are a section's; parts come from the bags).
+	// One Get step per material a group of bands needs (vendor goods are bought by vendorSteps; parts come from the bags).
 	const getSteps = (group) => {
 		const need = new Map(); // item -> { n }
 		const add = (k, n) => need.set(k, { n: ((need.get(k) || {}).n || 0) + n });
@@ -707,7 +707,7 @@ function routeGuide(name, data, opts = {}) {
 		const extra = bar ? ' The bars, not the ore.' : '';
 		return text.length + extra.length <= TIP_MAX ? text + extra : text;
 	};
-	// A list's vendor goods, bought at one stop before its first craft.
+	// A group's vendor goods, bought at one stop before its first craft.
 	const vendorSteps = (list) => {
 		const need = new Map();
 		for (const b of list) for (const [k, n] of Object.entries(b.mats || {})) if (vendorOnly(k)) need.set(Number(k), (need.get(Number(k)) || 0) + n);
@@ -892,17 +892,18 @@ function routeGuide(name, data, opts = {}) {
 		trained.add(sec.rank);
 	};
 	const trained = new Set();
-	// A list of bands in order, a section per group: the vendor goods, then per group its gets, the rank when it
-	// is due (after the first gets, so one trip to the trainer trains it and learns the recipe; Apprentice first),
-	// the learns, quests, stations and crafts.
+	// A list of bands in order, a section per group: per group its vendor goods (in the section of the crafts that
+	// use them: the engine passes a section once the skill is past its end, #5199), its gets, the rank when it is
+	// due (after the first gets, so one trip to the trainer trains it and learns the recipe; Apprentice first), the
+	// learns, quests, stations and crafts.
 	const runList = (sec, list) => {
 		curSec = sec;
-		groups(list).forEach((g, i) => {
+		groups(list).forEach((g) => {
 			if (!curWay) specSteps();
 			const real = g.filter((b) => !b.make);
 			if (real.length) section(real[0].from, real[real.length - 1].to);
 			if (!trained.has(sec.rank) && sec.rank === 'Apprentice') trainStep(sec);
-			if (i === 0) vendorSteps(list);
+			vendorSteps(g);
 			if (g[0].disenchant) return disenchantStep(g[0]);
 			getSteps(g);
 			if (!trained.has(sec.rank)) trainStep(sec, g[0]);
