@@ -212,6 +212,37 @@ emit(describe(Polestar.Dungeons.HandinGuide("maraudon")))
 	assert.equal(milked[0].title, 'Willow', 'milked: Willow by the way in first');
 });
 
+// #4377 (imp): Rot and Regret's Woodwyrd is put out with the Vial of Earth Song Water the run gave, but the
+// trip's step for its "Woodwyrd extinguished" line named no item, as for a kill. A placed event the Codex says is
+// done with an item (its useItem) is a use of that item at its place, read by its line; one without stays as it was.
+test("a placed event done with an item (Rot and Regret's vial on Woodwyrd) is a use of that item; a follow-up's too", () => {
+	const [own, follow] = run(`
+ITEMS[90302] = { id = 90302, name = "Vial of Earth Song Water", sources = { { type = "object", object = 90201, chance = 100, instance = INSIDE } } }
+QUESTS[90402] = quest(90402, "Rot and Ruin", 90103, { { type = "item", id = 90302, count = 1, text = "Vial of Earth Song Water" },
+	{ type = "event", count = 1, text = "Treant extinguished", map = 1443, x = 62.5, y = 40, useItem = 90302 } })
+table.insert(PAGE.quests, pq(90402))
+BY_ID[90402] = PAGE.quests[#PAGE.quests]
+on(90402, true, false)
+local def = Polestar.Dungeons.HandinGuide("maraudon")
+local out = {}
+for _, s in ipairs(def.steps) do
+	for _, g in ipairs(s.goals) do
+		if g.quest == 90402 and g.t ~= "turnin" then out[#out + 1] = { s.title, g.t, g.item or false, g.itemName or false, g.logLine or false } end
+	end
+end
+emit(out)
+stub.world.abandon(90402)
+QUESTS[90613] = quest(90613, "Council at the Pool", 90103, { { type = "event", count = 1, text = "Pool cleansed", map = 1443, x = 60, y = 42, useItem = 90302 } })
+QUESTS[90613].pre = { 7028 }
+Polestar.Codex.FollowUps = function(id) return id == 7028 and { QUESTS[90613] } or {} end
+local t = {}
+for _, s in ipairs(describe(Polestar.Dungeons.HandinGuide("maraudon"))) do t[#t + 1] = s.title .. ": " .. table.concat(s.goals, " ") end
+emit(t)
+`);
+	assert.deepEqual(own, [['Treant extinguished', 'use', 90302, 'Vial of Earth Song Water', true]]);
+	assert.ok(follow.includes('Council at the Pool: use:90613:90302'), follow.join(' | '));
+});
+
 // A follow-up the trip accepts after the run whose objectives only the dungeon gives needs another run: its accept
 // says so. One with its work out in the world gets no such note.
 const ACCEPT_NOTES = `
@@ -526,13 +557,14 @@ emit(describe(D.HandinGuide("maraudon")))`,
 
 // The trips before outside work was led (origin/next 59369be43f), Corey's state without the three quests; but for
 // Agamaggan's Blood (93604), which Kog'thug gives once Passing the Blame, a follow-up this trip hands in, is in:
-// the trip now offers the follow-ups of the follow-ups it hands in.
+// the trip now offers the follow-ups of the follow-ups it hands in; and Woodwyrd extinguished is a use of the Vial
+// of Earth Song Water (#4377).
 const step = (title, ...goals) => ({ title, note: false, goals });
 const COREY_TODAY = {
-	Horde: [step('Selendra', 'turnin:7064'), step('Woodwyrd extinguished', 'kill:93404'), step('Woodwyrd', 'turnin:93404', 'accept:93601'),
+	Horde: [step('Selendra', 'turnin:7064'), step('Woodwyrd extinguished', 'use:93404:258296'), step('Woodwyrd', 'turnin:93404', 'accept:93601'),
 		step("Kog'thug the Brave", 'turnin:93601', 'accept:93604'), step('Willow', 'turnin:7028'), step('Keeper Remulos', 'turnin:7066'),
 		step('Olana Brighthoof', 'turnin:96776')],
-	Alliance: [step('Keeper Marandis', 'turnin:7065'), step('Woodwyrd extinguished', 'kill:93404'), step('Woodwyrd', 'turnin:93404', 'accept:93601'),
+	Alliance: [step('Keeper Marandis', 'turnin:7065'), step('Woodwyrd extinguished', 'use:93404:258296'), step('Woodwyrd', 'turnin:93404', 'accept:93601'),
 		step("Kog'thug the Brave", 'turnin:93601', 'accept:93604'), step('Willow', 'turnin:7028'), step('Keeper Remulos', 'turnin:7066')],
 };
 
