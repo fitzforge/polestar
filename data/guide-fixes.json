@@ -23898,6 +23898,50 @@
 			"issue": 4583
 		},
 		{
+			"id": "4928-hinterlands-altar-of-zul-hand-in-last",
+			"faction": "Alliance",
+			"at": { "quest": 2989, "goal": "turnin", "guide": "forever/alliance/40-50/05-the-hinterlands" },
+			"follows": { "quest": 86616, "goal": "turnin" },
+			"note": "#4928: The Altar of Zul's hand-in goes last on the Aerie Peak stop, after the other hand-ins, so the next records can make it a step of its own with the altar before it.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4928: a player took The Altar of Zul at Aerie Peak after Witherbark Cages; the guide's altar step had gone by and the stop showed its hand-in at 0/1" }
+			],
+			"issue": 4928
+		},
+		{
+			"id": "4928-hinterlands-thadius-after-altar-hand-in",
+			"faction": "Alliance",
+			"at": { "quest": 2990, "goal": "accept", "guide": "forever/alliance/40-50/05-the-hinterlands" },
+			"follows": { "quest": 2989, "goal": "turnin" },
+			"note": "#4928: Thadius Grimshade is offered once The Altar of Zul is handed in, so its accept goes with that hand-in.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4928: see 4928-hinterlands-altar-of-zul-hand-in-last" }
+			],
+			"issue": 4928
+		},
+		{
+			"id": "4928-hinterlands-altar-of-zul-hand-in-split",
+			"faction": "Alliance",
+			"at": { "quest": 2989, "goal": "turnin", "guide": "forever/alliance/40-50/05-the-hinterlands" },
+			"split": { "title": "Gryphon Master Talonaxe" },
+			"note": "#4928: The Altar of Zul's hand-in (and Thadius Grimshade's accept) is a step of its own after the Aerie Peak stop, with a copy of the altar step before it (the next record).",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4928: see 4928-hinterlands-altar-of-zul-hand-in-last" }
+			],
+			"issue": 4928
+		},
+		{
+			"id": "4928-hinterlands-altar-of-zul-again",
+			"faction": "Alliance",
+			"at": { "quest": 2989, "goal": "complete", "guide": "forever/alliance/40-50/05-the-hinterlands" },
+			"step": { "copy": true, "after": { "quest": 86616, "goal": "turnin" } },
+			"note": "#4928: the guide does The Altar of Zul on its first step, `when onquest 2989`, for a player who took it in the Tanaris guide. One who takes it later, at Aerie Peak, has had that step go by: a copy of it right before the hand-in sends them to the altar first. A player who did it on the first step passes the copy at once, and one without the quest never sees it.",
+			"source": [
+				{ "kind": "in-game-check", "ref": "#4928: see 4928-hinterlands-altar-of-zul-hand-in-last" }
+			],
+			"issue": 4928
+		},
+		{
 			"id": "item-start-row-lonebrows-journal",
 			"faction": "Alliance",
 			"at": { "quest": 1100, "goal": "accept", "guide": "forever/alliance/30-40/03-ashenvale" },
