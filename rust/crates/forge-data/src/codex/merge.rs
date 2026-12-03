@@ -505,10 +505,28 @@ fn mechanics_entry(mechanics: &V, quest_id: f64) -> V {
 
 /// How a quest is done beyond its objectives, in our own public words (#2714: Powering the Pylons' mana, gathered
 /// with the Mana Sieve before the pylons take it): data/mechanics-public.json's steps' facts, in step order, one
-/// text. None without a public entry or facts.
+/// text. A fact about taking the quest (an `accept` step: Rabine Saturna offers A Reliquary of Purity only after a visit
+/// inside Dire Maul) is not in it: `public_how_accept` has it, for the accept itself (#4898). None without a public
+/// entry or facts.
 fn public_how(public: &V, quest_id: f64) -> Option<String> {
-	let mut steps: Vec<(f64, String)> =
-		mechanics_entry(public, quest_id).get("steps").items().iter().filter_map(|s| s.get("fact").as_str().map(|f| (s.get("n").num(), f.trim().to_string()))).filter(|(_, f)| !f.is_empty()).collect();
+	public_facts(public, quest_id, false)
+}
+
+/// The public facts about taking a quest (the `accept` steps of its mechanics), in step order, one text: the line on
+/// the quest's accept, where the step before its objectives shows it (#4898). None without one.
+fn public_how_accept(public: &V, quest_id: f64) -> Option<String> {
+	public_facts(public, quest_id, true)
+}
+
+fn public_facts(public: &V, quest_id: f64, accept: bool) -> Option<String> {
+	let mut steps: Vec<(f64, String)> = mechanics_entry(public, quest_id)
+		.get("steps")
+		.items()
+		.iter()
+		.filter(|s| (s.get("action").as_str() == Some("accept")) == accept)
+		.filter_map(|s| s.get("fact").as_str().map(|f| (s.get("n").num(), f.trim().to_string())))
+		.filter(|(_, f)| !f.is_empty())
+		.collect();
 	steps.sort_by(|a, b| ord(a.0 - b.0));
 	(!steps.is_empty()).then(|| steps.into_iter().map(|(_, f)| f).collect::<Vec<_>>().join(" "))
 }
@@ -2373,6 +2391,10 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			if let Some(how) = public_how(&inputs.mechanics_public, idf) {
 				o.set("how", how);
 			}
+			// The facts about taking it, on its accept (#4898).
+			if let Some(how) = public_how_accept(&inputs.mechanics_public, idf) {
+				o.set("howAccept", how);
+			}
 			if public_timed(&inputs.mechanics_public, idf) {
 				o.set("timed", true);
 			}
@@ -2929,6 +2951,27 @@ mod tests {
 		let codex = merge_codex(&i);
 		assert_eq!(codex.quests.get("96018").get("how").as_str(), Some("Gather mana with the Mana Sieve first. Then use Repair and Recharge Pylon at each pylon."));
 		assert!(codex.quests.get("88010").get("how").is_nullish(), "private text never ships");
+	}
+
+	// #4898: Rabine Saturna offers A Reliquary of Purity only after a visit inside Dire Maul, a fact about the accept. It
+	// is the quest's `howAccept`, not part of its `how`, which the step before its objectives would show in the wrong place.
+	#[test]
+	fn the_facts_about_taking_a_quest_are_its_how_accept_not_its_how_4898() {
+		let quests = r#"{
+			"5527": { "id": 5527, "title": "A Reliquary of Purity", "objectives": [{ "type": "event", "count": 1, "text": "Done" }] }
+		}"#;
+		let mut i = inputs(quests, r#"{ "quests": {} }"#);
+		i.mechanics_public = parse_json(
+			r#"{ "quests": { "5527": { "steps": [
+			{ "n": 2, "action": "use-item", "fact": "Use the relic at the altar." },
+			{ "n": 1, "action": "accept", "fact": "Offered only after a visit inside the dungeon." }
+		] } } }"#,
+		)
+		.unwrap();
+		let codex = merge_codex(&i);
+		let q = codex.quests.get("5527");
+		assert_eq!(q.get("howAccept").as_str(), Some("Offered only after a visit inside the dungeon."));
+		assert_eq!(q.get("how").as_str(), Some("Use the relic at the altar."));
 	}
 
 	// Mother's Milk (4866): its line ticks at Ragged John only while Mother Smolderweb's poison is still on the player,

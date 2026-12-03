@@ -361,6 +361,35 @@ emit({ a = notes[92401], b = notes[92421], work = notes.work })
 	assert.equal(out.work, 'Bring the limbs back.');
 });
 
+// #4898 (Rabine Saturna, A Reliquary of Purity): what to know about taking a quest (the Codex's howAccept: the
+// giver offers it only after a visit inside the dungeon) is a line on its accept, not on the later step that has
+// its objectives and hand-in, where the Dire Maul pick-up guide showed it two steps after Rabine.
+test('what to know about taking a quest is on its accept, not on the later step with its objectives', () => {
+	const [out] = run(CHAINS_DONE + `
+NPCS[90020] = mob(90020, "Silverpine Reaper", 1421, 44, 43)
+ITEMS[90021] = drop(90021, "Reaper Claw", 90020)
+QUESTS[92430] = quest(92430, "A Reliquary of Purity", 1518, { { type = "item", id = 90021, count = 1, text = "Reaper Claw" } })
+QUESTS[92430]["end"] = { npc = { 250686 }, object = {} }
+QUESTS[92430].how = "Bring the claw back."
+QUESTS[92430].howAccept = "The giver offers it only after a visit inside the dungeon."
+QUESTS[92431] = quest(92431, "Shards of the Felvine", 250686, { { type = "kill", id = 250657, count = 1, text = "Rath'mael" } }, { 92430 })
+PAGE.quests = { pq(92430, "A Reliquary of Purity"), pq(92431, "Shards of the Felvine", { 92430 }), pq(92401, "A Frightened Request"), pq(92421, "Light's Justice"), pq(92422, "The Wrath of Rath'mael", { 356, 99156 }) }
+index()
+local steps = {}
+for i, s in ipairs(Polestar.Dungeons.PickupGuide(INSIDE).steps) do
+	for _, g in ipairs(s.goals) do
+		if g.quest == 92430 and g.t == "accept" then steps.accept = { i = i, note = g.note or false, stepNote = s.note or false } end
+		if g.quest == 92430 and g.t == "turnin" then steps.turnin = { i = i, stepNote = s.note or false } end
+	end
+end
+emit(steps)
+`);
+	assert.ok(out.accept && out.turnin, JSON.stringify(out));
+	assert.ok(out.accept.i < out.turnin.i, 'the accept and the hand-in are separate steps');
+	assert.ok(out.accept.note.endsWith('The giver offers it only after a visit inside the dungeon.'), `on the accept: ${out.accept.note}`);
+	assert.equal(out.turnin.stepNote, 'Bring the claw back.', "the later step says only how it is done, not the offer's condition");
+});
+
 // Warlord's Command (Blackrock Spire, Horde): Warlord Goretooth gives it once Blood and Thunder, a talk with him,
 // is handed in; the data also names Warlord Goretooth's Command as its start item, an item nothing gives.
 const WARLORD = `
