@@ -10,8 +10,7 @@ return {
 	-- {quest:6061} Taming the Beast
 	["{quest:6061} (Horde)"] = "{quest:6061}（部落）",
 	-- {item:15914} Taming Rod · {spell:1515} Tame Beast · {spell:5149} Beast Training
-	-- was: ["Your own pet at 10: three practice tames with a {item:15908} teach {spell:1515}, then {spell:5149}."] = "10级获得自己的宠物：用{item:15908}练习驯服三次，学会{spell:1515}，然后学会{spell:5149}。"
-	["Your own pet at 10: three practice tames with a {item:15914} teach {spell:1515}, then {spell:5149}."] = "",
+	["Your own pet at 10: three practice tames with a {item:15914} teach {spell:1515}, then {spell:5149}."] = "10级就能拥有自己的宠物。用{item:15914}完成三次驯服练习，先学会{spell:1515}，再学会{spell:5149}。",
 
 	-- Step 1: Thotar in Razor Hill
 	-- {npc:3171} Thotar · {area:362} Razor Hill
@@ -19,28 +18,28 @@ return {
 	-- {npc:3171} Thotar · {area:362} Razor Hill · {npc:3407} Sian'dur · {zone:1454} Orgrimmar · {npc:11814} Kali Remik · {area:367} Sen'jin Village · {npc:3038} Kary Thunderhorn · {zone:1456} Thunder Bluff · {quest:6068} The Hunter's Path
 	["At 10 go to {npc:3171}, the hunter trainer inside the barracks in {area:362}. If {npc:3407} in {zone:1454}, {npc:11814} in {area:367} or {npc:3038} in {zone:1456} hands you {quest:6068}, take it and hand it to {npc:3171} for a little experience; it is only a pointer, and you can take the first rod without it."] = "10级时，找 {area:362} 兵营里的猎人训练师 {npc:3171}。如果 {zone:1454} 的 {npc:3407}、{area:367} 的 {npc:11814} 或 {zone:1456} 的 {npc:3038} 给你{quest:6068}，就接下并交给 {npc:3171}，获得少量经验；这只是引导任务，不做也能拿到第一根驯兽棒。",
 	-- {npc:3171} Thotar · {item:15914} Taming Rod
-	["{npc:3171}: the first {item:15914}"] = "",
+	["{npc:3171}: the first {item:15914}"] = "向{npc:3171}领取第一根{item:15914}",
 
 	-- Step 2: Dire Mottled Boar
 	-- {area:362} Razor Hill · {npc:3171} Thotar · {spell:75} Auto Shot
 	-- plural, as words: Dire Mottled Boars = {npc:3099} Dire Mottled Boar
-	["Dire Mottled Boars (level 6-7) roam just north and west of {area:362}. The rod's channel only works on a living beast from inside its range, standing still while the beast hits you. Moving, fighting back, a heal from someone else or anyone else hitting the beast breaks it and costs one of the rod's few charges; with none left, the quest has to be taken again from {npc:3171}. The boars charge from 20 yards, so the rod comes before {spell:75}. The tamed boar becomes your pet for practice. Each rod goes back to {npc:3171}."] = "",
+	["Dire Mottled Boars (level 6-7) roam just north and west of {area:362}. The rod's channel only works on a living beast from inside its range, standing still while the beast hits you. Moving, fighting back, a heal from someone else or anyone else hitting the beast breaks it and costs one of the rod's few charges; with none left, the quest has to be taken again from {npc:3171}. The boars charge from 20 yards, so the rod comes before {spell:75}. The tamed boar becomes your pet for practice. Each rod goes back to {npc:3171}."] = "可怕的杂斑野猪（6-7级）在{area:362}北面和西面不远处游荡。选中活着的野兽，在使用范围内用驯兽棒。引导时站着别动，任由它攻击你。移动、还击、受到他人治疗或他人攻击野兽，都会打断引导，并消耗一次充能。驯兽棒的充能有限，用完后要找{npc:3171}重新接任务。野猪会在20码处冲锋，所以要用驯兽棒起手，别先用{spell:75}。驯服后的野猪会成为供你练习的宠物。每根驯兽棒都要交还给{npc:3171}。",
 	-- {item:15917} Taming Rod
-	["Use the {item:15917} on a living boar"] = "",
+	["Use the {item:15917} on a living boar"] = "对活着的「可怕的杂斑野猪」使用{item:15917}",
 
 	-- Step 3: Surf Crawler
 	-- {spell:2641} Dismiss Pet · {area:367} Sen'jin Village · {area:368} Echo Isles
 	-- plural, as words: Surf Crawlers = {npc:3107} Surf Crawler · Pygmy Surf Crawlers = {npc:3106} Pygmy Surf Crawler
 	["First dismiss the boar (right-click your pet's portrait, {spell:2641}): a released practice pet can turn on you. Surf Crawlers (level 7-8) walk the beaches around {area:367} and the {area:368}; the small Pygmy Surf Crawlers do not count. A crawler runs for help at 15% health, so do not hurt it."] = "先解散野猪（右键点击宠物头像，选择 {spell:2641}）：放走的练习宠物可能会反过来攻击你。海浪蟹（7-8 级）在 {area:367} 和 {area:368} 周围的海滩活动；体型较小的小海浪蟹不算。海浪蟹生命值降到 15% 时会逃跑求援，因此不要伤害它。",
 	-- {item:15914} Taming Rod · {npc:3107} Surf Crawler
-	["Use the {item:15914} on a living {npc:3107}"] = "",
+	["Use the {item:15914} on a living {npc:3107}"] = "对活着的{npc:3107}使用{item:15914}",
 
 	-- Step 4: Armored Scorpid
 	-- {area:362} Razor Hill · {spell:1494} Track Beasts
 	-- plural, as words: Armored Scorpids = {npc:3126} Armored Scorpid
 	["Dismiss the crawler. Armored Scorpids (level 7-8) crawl the dry plains west and south-west of {area:362}, some just south of the road west out of town; {spell:1494} shows them. Their hits can break the channel: start at full health and keep still."] = "解散爬行蟹。硬甲蝎（7-8 级）在 {area:362} 西边和西南的干燥平原爬行，有些就在出镇向西的道路南侧；用 {spell:1494} 可以找到它们。它们的攻击可能打断引导：满血开始，并保持不动。",
 	-- {item:15914} Taming Rod
-	["Use the {item:15914} on a living scorpid"] = "",
+	["Use the {item:15914} on a living scorpid"] = "对活着的硬甲蝎使用{item:15914}",
 
 	-- Step 5: Ormak Grimshot in Orgrimmar
 	-- {npc:3352} Ormak Grimshot · {zone:1454} Orgrimmar
@@ -54,28 +53,28 @@ return {
 	-- {npc:3065} Yaw Sharpmane · {area:222} Bloodhoof Village · {quest:6065} The Hunter's Path · {npc:3038} Kary Thunderhorn · {zone:1456} Thunder Bluff · {npc:3407} Sian'dur · {zone:1454} Orgrimmar · {npc:3171} Thotar · {area:362} Razor Hill
 	["At 10 go to {npc:3065}, who stands at the north edge of {area:222}. {quest:6065} from {npc:3038} in {zone:1456}, {npc:3407} in {zone:1454} or {npc:3171} in {area:362} also leads here, for a little experience; it is only a pointer."] = "10级时，找站在 {area:222} 北缘的 {npc:3065}。{zone:1456} 的 {npc:3038}、{zone:1454} 的 {npc:3407} 或 {area:362} 的 {npc:3171} 提供的{quest:6065}也会指引你来这里，并奖励少量经验；它只是引导任务。",
 	-- {npc:3065} Yaw Sharpmane · {item:15914} Taming Rod
-	["{npc:3065}: the first {item:15914}"] = "",
+	["{npc:3065}: the first {item:15914}"] = "向{npc:3065}领取第一根{item:15914}",
 
 	-- Step 7: Adult Plainstrider
 	-- {area:222} Bloodhoof Village
 	-- plural, as words: Adult Plainstriders = {npc:2956} Adult Plainstrider
-	["Adult Plainstriders (level 6-7) walk the plains south-west and north-west of {area:222}. The rod's channel only works on a living beast, standing still while it hits you; moving, fighting back or anyone else's help breaks it and costs one of the rod's few charges, and with none left the quest has to be taken again. A plainstrider flees at 25% health, so damaging it first loses it. Each rod goes back to Yaw."] = "",
+	["Adult Plainstriders (level 6-7) walk the plains south-west and north-west of {area:222}. The rod's channel only works on a living beast, standing still while it hits you; moving, fighting back or anyone else's help breaks it and costs one of the rod's few charges, and with none left the quest has to be taken again. A plainstrider flees at 25% health, so damaging it first loses it. Each rod goes back to Yaw."] = "成年平原陆行鸟（6-7级）在{area:222}西南面和西北面的平原上活动。驯兽棒只能对活着的野兽生效。引导时站着别动，任由它攻击你。移动、还击或他人协助都会打断引导，并消耗一次充能。驯兽棒的充能有限，用完后要重新接任务。陆行鸟在生命值降到25%时会逃跑，别先打它，以免它跑掉。每根驯兽棒都要交还给雅文·刺鬃。",
 	-- {item:15914} Taming Rod
-	["Use the {item:15914} on a living plainstrider"] = "",
+	["Use the {item:15914} on a living plainstrider"] = "对活着的成年平原陆行鸟使用{item:15914}",
 
 	-- Step 8: Prairie Stalker
 	-- {spell:2641} Dismiss Pet · {area:222} Bloodhoof Village
 	-- plural, as words: Prairie Stalkers = {npc:2959} Prairie Stalker
 	["Dismiss the plainstrider first (right-click the pet portrait, {spell:2641}): a released practice pet may attack you. Prairie Stalkers (level 7-8) roam the grass north of {area:222}."] = "先解散陆行鸟（右键点击宠物头像，选择{spell:2641}）：被释放的练习宠物可能会攻击你。草原捕食者（7-8级）在{area:222}北面的草地游荡。",
 	-- {item:15914} Taming Rod
-	["Use the {item:15914} on a living stalker"] = "",
+	["Use the {item:15914} on a living stalker"] = "对活着的草原捕食者使用{item:15914}",
 
 	-- Step 9: Swoop
 	-- {npc:2970} Swoop
 	-- plural, as words: Swoops = {npc:2970} Swoop · Taloned Swoops = {npc:2971} Taloned Swoop
 	["Dismiss the stalker. Swoops (level 7-9) glide over the plains north-west and north-east of Bloodhoof; the Taloned Swoops do not count. A {npc:2970}'s knockdown breaks the channel, but it lands only once per channel: start the rod just after it has used it."] = "解散捕猎者。猛鹫（7—9级）在血蹄村西北和东北的平原上空滑翔；长爪猛鹫不计数。{npc:2970} 的击倒会打断引导，但每次引导期间只会击中一次：等它刚用过击倒后再使用驯兽棒。",
 	-- {item:15914} Taming Rod · {npc:2970} Swoop
-	["Use the {item:15914} on a living {npc:2970}"] = "",
+	["Use the {item:15914} on a living {npc:2970}"] = "对活着的{npc:2970}使用{item:15914}",
 
 	-- Step 10: Holt Thunderhorn in Thunder Bluff
 	-- {npc:3039} Holt Thunderhorn · {zone:1456} Thunder Bluff
@@ -93,14 +92,14 @@ return {
 	-- {npc:252389} Quel'ana Quickgale · {area:16638} Valanaar · {npc:254411} Quel'dora Quickgale
 	["{npc:252389} stands with the trainers by {area:16638}'s west gate, {npc:254411} beside her."] = "{npc:252389} 与训练师们一起站在 {area:16638} 西门旁，{npc:254411} 就在她身边。",
 	-- {npc:252389} Quel'ana Quickgale · {item:15914} Taming Rod
-	["{npc:252389}: the first {item:15914}"] = "",
+	["{npc:252389}: the first {item:15914}"] = "向{npc:252389}领取第一根{item:15914}",
 
 	-- Step 13: Windsong Crawler
 	-- {area:16638} Valanaar
 	-- plural, as words: Windsong Crawlers = {npc:254588} Windsong Crawler
-	["Windsong Crawlers live only by water: the nearest scuttle along the shore south-west of {area:16638}, among the crabs. The rod's channel only works on a living crawler, standing still while it hits you; moving, fighting back or anyone else's help breaks it and costs a charge. Killing one does not count."] = "",
+	["Windsong Crawlers live only by water: the nearest scuttle along the shore south-west of {area:16638}, among the crabs. The rod's channel only works on a living crawler, standing still while it hits you; moving, fighting back or anyone else's help breaks it and costs a charge. Killing one does not count."] = "风歌爬行者只生活在水边。最近的一批在{area:16638}西南面的海岸上，混在螃蟹中爬行。驯兽棒只能对活着的风歌爬行者生效。引导时站着别动，任由它攻击你。移动、还击或他人协助都会打断引导，并消耗一次充能。击杀爬行者不计入进度。",
 	-- {item:267272} Taming Rod
-	["Use the {item:267272} on a living crawler"] = "",
+	["Use the {item:267272} on a living crawler"] = "对活着的风歌爬行者使用{item:267272}",
 	-- {npc:254588} Windsong Crawler
 	["Tame {npc:254588}"] = "驯服{npc:254588}",
 
@@ -109,7 +108,7 @@ return {
 	-- plural, as words: Ornery Galestriders = {npc:251707} Ornery Galestrider
 	["Dismiss the crawler first (right-click the pet portrait, {spell:2641}). Ornery Galestriders graze in the {area:16626}, the fields a short walk west and south-west of {area:16638}."] = "先解散爬行者（右键点击宠物头像，选择{spell:2641}）。暴躁的疾风陆行鸟在{area:16626}觅食，那片田野位于{area:16638}以西及西南不远处。",
 	-- {item:15914} Taming Rod
-	["Use the {item:15914} on a living galestrider"] = "",
+	["Use the {item:15914} on a living galestrider"] = "对活着的「暴躁的疾风陆行鸟」使用{item:15914}",
 	-- {npc:251707} Ornery Galestrider
 	["Tame {npc:251707}"] = "驯服{npc:251707}",
 
@@ -118,7 +117,7 @@ return {
 	-- plural, as words: Vuldren Alphas = {npc:250874} Vuldren Alpha
 	["Dismiss the galestrider. Vuldren Alphas hunt in the same {area:16626}, a little further south."] = "解散疾风陆行鸟。瓦尔德伦头狼也在{area:16626}猎食，位置稍靠南。",
 	-- {item:15914} Taming Rod
-	["Use the {item:15914} on a living alpha"] = "",
+	["Use the {item:15914} on a living alpha"] = "对活着的瓦尔德伦头狼使用{item:15914}",
 	-- {npc:250874} Vuldren Alpha
 	["Tame {npc:250874}"] = "驯服{npc:250874}",
 	-- {npc:254411} Quel'dora Quickgale · {spell:5149} Beast Training

@@ -8,7 +8,9 @@
 		"400": { "id": 400, "title": "A letter", "level": 5, "minLevel": 1, "faction": null, "races": null, "classes": null, "start": { "npc": [], "object": [], "item": [] }, "end": { "npc": [], "object": [] },
 			"objectives": [], "pre": [], "zone": 1429, "rewards": [], "choices": [], "preAny": [] },
 		"500": { "id": 500, "title": "Dry Branches", "level": 5, "minLevel": 1, "faction": null, "races": null, "classes": null, "start": { "npc": [], "object": [], "item": [] }, "end": { "npc": [], "object": [] },
-			"objectives": [{ "type": "item", "id": 60, "count": 2, "text": "Dry Branch" }], "pre": [], "zone": 1429, "rewards": [], "choices": [], "preAny": [] }
+			"objectives": [{ "type": "item", "id": 60, "count": 2, "text": "Dry Branch" }], "pre": [], "zone": 1429, "rewards": [], "choices": [], "preAny": [] },
+		"600": { "id": 600, "title": "Grim Notes", "level": 5, "minLevel": 1, "faction": null, "races": null, "classes": null, "start": { "npc": [], "object": [], "item": [] }, "end": { "npc": [], "object": [] },
+			"objectives": [{ "type": "event", "id": null, "count": null, "text": "Plant the pike." }], "pre": [], "zone": 1429, "rewards": [], "choices": [], "preAny": [] }
 	},
 	"npcs": {
 		"1": { "id": 1, "name": "Wolf", "level": 5, "levelMax": null, "faction": null, "rare": false, "elite": false, "boss": false, "instance": null, "roles": [], "loot": [],
@@ -16,7 +18,9 @@
 		"2": { "id": 2, "name": "Bear", "level": 5, "levelMax": null, "faction": null, "rare": false, "elite": false, "boss": false, "instance": null, "roles": [], "loot": [],
 			"spawns": [{ "map": 1429, "x": 30, "y": 30 }, { "map": 1429, "x": 40, "y": 40 }, { "map": 1429, "x": 50, "y": 50 }] },
 		"3": { "id": 3, "name": "Spider", "level": 5, "levelMax": null, "faction": null, "rare": false, "elite": false, "boss": false, "instance": null, "roles": [], "loot": [],
-			"spawns": [{ "map": 1430, "x": 60, "y": 60 }] }
+			"spawns": [{ "map": 1430, "x": 60, "y": 60 }] },
+		"4": { "id": 4, "name": "Troll", "level": 5, "levelMax": null, "faction": null, "rare": false, "elite": false, "boss": false, "instance": null, "roles": [], "loot": [],
+			"spawns": [{ "map": 1429, "x": 15, "y": 15 }, { "map": 1429, "x": 25, "y": 25 }] }
 	},
 	"objects": {
 		"7": { "id": 7, "name": "Dry Branch", "treasure": false, "loot": [], "spawns": [{ "map": 1429, "x": 70, "y": 70 }, { "map": 1429, "x": 80, "y": 80 }] }
@@ -25,6 +29,8 @@
 		"50": { "id": 50, "name": "Bear Pelt", "quality": 1, "kind": "item", "spell": null, "reqLevel": null, "repFaction": null, "repStanding": null, "reqSkill": null, "reqSkillRank": null,
 			"sources": [{ "type": "drop", "npc": 2, "chance": 50, "from": ["pfquest"] }] },
 		"60": { "id": 60, "name": "Dry Branch", "quality": 1, "kind": "item", "spell": null, "reqLevel": null, "repFaction": null, "repStanding": null, "reqSkill": null, "reqSkillRank": null,
-			"sources": [{ "type": "object", "object": 7, "chance": 100, "from": ["pfquest"] }] }
+			"sources": [{ "type": "object", "object": 7, "chance": 100, "from": ["pfquest"] }] },
+		"70": { "id": 70, "name": "Troll Skull", "quality": 1, "kind": "item", "spell": null, "reqLevel": null, "repFaction": null, "repStanding": null, "reqSkill": null, "reqSkillRank": null,
+			"sources": [{ "type": "drop", "npc": 4, "chance": 80, "from": ["pfquest"] }] }
 	}
 }

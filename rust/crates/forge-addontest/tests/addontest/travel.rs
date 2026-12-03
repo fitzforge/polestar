@@ -940,6 +940,33 @@ fn back_where_the_trip_flew_from_the_route_flies_again_to_where_it_had_been_4651
 	assert_eq!(out["back"], flown, "back at West Hold: the flight to East Hold again");
 }
 
+// #5001 (Feels, Skyborne Druid 54, 0.4.4.2): at Freewind Post, bound for Nazeer Bloodpike at Brackenwall Village, the
+// route rode through the Barrens into Dustwallow Marsh though he knew Brackenwall's flight path ("Ride to The Barrens
+// 0:04 · Ride to The Barrens 0:18 · Ride to Dustwallow Marsh 1:36 ..."). A flight away from Brackenwall with that target
+// set leaves Brackenwall's flight master behind (#1890), and a flight master left behind was never flown to again for
+// that target, the one the target stands by included. Here: the Kobolds by East Hold, the player's own flight from East
+// Hold to West Hold, then the walk away from West Hold's flight master.
+#[test]
+fn the_flight_master_by_the_target_is_flown_to_again_after_a_flight_away_from_it_5001() {
+	let out = run(r#"
+		known(1, 2)
+		nav.place(0, -700)
+		target(0, -780, "Kobolds")
+		local r = { start = route() }
+		nav.place(0, -795)
+		nav.taxi = true
+		stub.advance(1.5)
+		nav.place(0, 790)
+		nav.taxi = false
+		stub.advance(1.5)
+		nav.place(0, 600)
+		N.travel.Replan()
+		r.away = route()
+		emit(r)"#);
+	assert_eq!(out["start"], json!(["walk|Kobolds"]), "{out}");
+	assert_eq!(out["away"], json!(["walk|Walk to the flight master", "fly|Fly to East Hold", "walk|Kobolds"]), "flown back to the Kobolds' own flight master, not walked: {out}");
+}
+
 // A flight map forgets a known flight path only where it proves it missing: a node one flight from one it lists, on its
 // continent, that it doesn't list (#3290: known nodes were only ever added). The other faction's stays.
 #[test]
@@ -1054,6 +1081,79 @@ fn a_flight_master_in_a_zone_far_above_the_character_is_not_one_it_may_have_1795
 		emit({ far = far, near = route() })"#);
 	assert_eq!(out["far"], json!(["walk|Kobolds"]), "a zone from level 30: never been there at 10");
 	assert_eq!(out["near"], json!(["walk|Walk to the flight master", "fly|Fly to East Hold", "walk|Kobolds"]), "from 15: maybe");
+}
+
+// A flight master on a continent no flight map has opened on is one the character may have (#1795) only where it has
+// been: the flight master's spot explored on the world map (C_MapExplorationInfo). Never there, it can't have the
+// flight path: the plan never flies there (it may still walk there, learn it and fly on), and a guide's flight to it
+// is led as travel (Nav.TaxiMaybe false). Explored since (the next zone change asks again): flown as before.
+#[test]
+fn an_unseen_continent_flies_only_to_a_flight_master_where_the_character_has_been() {
+	let out = run(r#"
+		known(1)
+		Polestar.CharState().flags.taxiSeen = {}
+		nav.explored = { [9000] = function(x) return x < 50 end } -- the west of Testshire only: never at East Hold
+		nav.place(0, 600)
+		target(0, -780, "Kobolds")
+		local r = { never = route(), neverMaybe = N.TaxiMaybe(2) }
+		nav.explored = { [9000] = true }
+		stub.fire("ZONE_CHANGED")
+		target(0, -780, "Kobolds")
+		r.been, r.beenMaybe = route(), N.TaxiMaybe(2)
+		emit(r)"#);
+	assert_eq!(out["never"], json!(["walk|Kobolds"]), "never at East Hold: no flight there: {out}");
+	assert_eq!(out["neverMaybe"], false, "{out}");
+	assert_eq!(out["been"], json!(["walk|Walk to the flight master", "fly|Fly to East Hold", "walk|Kobolds"]), "been there: maybe, flown: {out}");
+	assert_eq!(out["beenMaybe"], true, "{out}");
+}
+
+// The report (Cozy Sleeping Bag, 0.4.4): an Alliance character with no flight paths, who had never opened a flight
+// map in the Eastern Kingdoms, was sent from Stormwind by the tram to Ironforge to fly to Menethil Harbor. Never in
+// the Wetlands, it can't have that flight path: no flight to Menethil. Explored there (a returning player whose flight
+// paths were learnt before Polestar ran, #1795): flown, as before. Once a flight map has opened (Stormwind's, without
+// Menethil Harbor), the real list: no flight there either. The shipped travel data.
+#[test]
+fn a_character_never_in_the_wetlands_is_not_flown_to_menethil_harbor() {
+	let out = run_real(
+		r#"
+		local N, nav = Polestar.Nav, stub.nav
+		nav.faction, nav.level = "Alliance", 20
+		local flags = Polestar.CharState().flags
+		flags.taxi, flags.taxiSeen = {}, {}
+		nav.maps[1437] = { c = 0, left = -389.583, right = -4525, top = -2147.917, bottom = -4904.167, name = "Wetlands" }
+		nav.maps[1429] = { c = 0, left = 1535.417, right = -1935.417, top = -7939.583, bottom = -10254.166, name = "Elwynn Forest" }
+		nav.maps[1426] = { c = 0, left = 1802.083, right = -3122.917, top = -3877.083, bottom = -7160.417, name = "Dun Morogh" }
+		nav.maps[1453] = { c = 0, left = 1722.92, right = -14.584, top = -7995.83, bottom = -9154.17, name = "Stormwind City" }
+		local sw = nav.maps[1453]
+		local px, py = -8830, 620 -- Stormwind's Trade District
+		nav.place(px, py, 0)
+		function nav.Compat.GetPlayerMapPosition()
+			return 1453, (py - sw.left) / (sw.right - sw.left) * 100, (px - sw.top) / (sw.bottom - sw.top) * 100
+		end
+		local wl, tx, ty = nav.maps[1437], -3700, -900 -- in the Wetlands, east of Menethil Harbor
+		local function plan()
+			N.SetTarget(1437, (ty - wl.left) / (wl.right - wl.left) * 100, (tx - wl.top) / (wl.bottom - wl.top) * 100, "Menethil Harbor")
+			local out = {}
+			for _, l in ipairs(N.GetRoute() or {}) do
+				if l.kind == "fly" then out[#out + 1] = "fly:" .. tostring(l.to and l.to.id) else out[#out + 1] = l.kind end
+			end
+			return table.concat(out, ",") .. ","
+		end
+		nav.explored = { [1429] = true, [1426] = true } -- Elwynn (Stormwind) and Dun Morogh (Ironforge), not the Wetlands
+		local r = { never = plan() }
+		nav.explored[1437] = true
+		stub.fire("ZONE_CHANGED")
+		r.been = plan()
+		nav.taxiMap = { mapID = 1415, nodes = { 2 } }
+		stub.fire("TAXIMAP_OPENED", 1)
+		r.listed = plan()
+		emit(r)"#,
+	);
+	let never = out["never"].as_str().unwrap_or("");
+	assert!(!never.is_empty() && !never.contains("fly:7,"), "never in the Wetlands: no flight to Menethil Harbor (7): {out}");
+	assert!(out["been"].as_str().unwrap_or("").contains("fly:7,"), "explored there: flown to Menethil Harbor: {out}");
+	let listed = out["listed"].as_str().unwrap_or("");
+	assert!(!listed.is_empty() && !listed.contains("fly:7,"), "Stormwind's flight map without it: not flown: {out}");
 }
 
 // A flight path learnt with the game's "New flight path discovered" (at its flight master, within 60 yd) is known:
