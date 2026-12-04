@@ -67,7 +67,7 @@ return {
 
 	-- Step 20: Skyboat from Dalaran
 	-- {area:279} Dalaran
-	["Skyboat from {area:279}"] = "Himmelsboot ab {area:279}",
+	["Skyboat from {area:279}"] = "Himmelsboot von {area:279}",
 	-- {spell:5487} Bear Form · {zone:2521} Zephras Isle · {area:279} Dalaran
 	["{spell:5487} is taught on {zone:2521}. Skip this if you are still on the isle; otherwise take the skyboat from the north side of {area:279}."] = "{spell:5487} wird auf {zone:2521} gelehrt. Überspring das, wenn du noch auf der Insel bist; sonst nimm das Himmelsboot an der Nordseite von {area:279}.",
 	-- {zone:2521} Zephras Isle
@@ -75,7 +75,7 @@ return {
 
 	-- Step 21: Skyboat from Thunder Bluff
 	-- {zone:1456} Thunder Bluff
-	["Skyboat from {zone:1456}"] = "Himmelsboot ab {zone:1456}",
+	["Skyboat from {zone:1456}"] = "Himmelsboot von {zone:1456}",
 	-- {spell:5487} Bear Form · {zone:2521} Zephras Isle · {area:17045} Skywatcher Plateau · {zone:1456} Thunder Bluff
 	["{spell:5487} is taught on {zone:2521}. Skip this if you are still on the isle; otherwise take the skyboat from the cliffs south of {area:17045}, north of {zone:1456}."] = "{spell:5487} wird auf {zone:2521} gelehrt. Überspring das, wenn du noch auf der Insel bist; sonst nimm das Himmelsboot an den Klippen südlich des {area:17045}, nördlich von {zone:1456}.",
 
