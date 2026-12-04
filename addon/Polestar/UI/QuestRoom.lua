@@ -274,7 +274,7 @@ function UI.LayoutQuestRoom()
 		elseif #list == 0 then
 			F.Hint:SetText(L["The route hands in every quest in your log."])
 		else
-			F.Hint:SetText(L["The route doesn't need these: it never hands them in, or they give no XP any more. Abandon asks in the game's own window first."])
+			F.Hint:SetText(L["The route doesn't need these: it never hands them in, or they no longer give XP. Abandon asks in the game's own window first."])
 		end
 	end
 	local top = HEAD_H + 12 + F.Hint:GetStringHeight() + 12
