@@ -84,7 +84,9 @@ test("Shen'dralas: each pylon repair is a use of the Pile of Pylon Parts at that
 // (forever-db/corrections/quests.json). Its step of places only became a hidden via in 0.4.4 (#4467), and the
 // arrow dropped it once the player stood nearer the temple, so the guide went from the western pylon straight to
 // the temple (#5279, #5164): it stays a step, and the guide passes it at the pylon.
-test("Shen'dralas: after Strange Pylons, the eastern pylon before the temple (#5279, #5164)", { skip }, () => {
+// CI's public data predates Shen'dralas' quests: the guide compiles there only with the release data.
+const pylons = !skip && Boolean(JSON.parse(fs.readFileSync(path.join(DATA, 'quests.json'), 'utf8'))[92914]);
+test("Shen'dralas: after Strange Pylons, the eastern pylon before the temple (#5279, #5164)", { skip: skip || (!pylons && "release data only: no Shen'dralas quests in this data") }, () => {
 	const pack = buildSimPack(['forever/40-50/shendralas.guide']);
 	try {
 		// Compiled alone, its `next` guides are not in the pack.
