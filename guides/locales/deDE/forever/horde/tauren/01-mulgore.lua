@@ -366,7 +366,7 @@ return {
 
 	-- Step 78: The Moonkin Stone
 	-- {object:177525} Moonkin Stone
-	["The {object:177525}"] = "{object:177525}",
+	["The {object:177525}"] = "Der {object:177525}",
 	-- {zone:1412} Mulgore · {item:15710} Cenarion Lunardust
 	["The stone stands in the pass out of {zone:1412}, on your way east. Use the {item:15710} there and defeat Lunaclaw."] = "Der Stein steht im Pass aus {zone:1412} hinaus, auf deinem Weg nach Osten. Benutze dort {item:15710} und besiege Mondklaue.",
 
@@ -435,7 +435,7 @@ return {
 
 	-- Step 97: Rezlak
 	-- {npc:3293} Rezlak
-	["Back to {npc:3293} by the road."] = "Zurück zu {npc:3293} an der Straße.",
+	["Back to {npc:3293} by the road."] = "Zurück zu {npc:3293} am Weg.",
 
 	-- Step 98: To Orgrimmar
 	-- {zone:1454} Orgrimmar

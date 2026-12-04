@@ -30,17 +30,17 @@ return {
 	-- {spell:1259416} Walk on Air · {npc:251361} Rorian the Dayseeker
 	["{spell:1259416} floats down from the top of the watchtower to {npc:251361}, west of the tower."] = "Spring von der Spitze des Wachturms und benutze {spell:1259416}, um zu {npc:251361} westlich des Turms hinabzuschweben.",
 	-- {npc:251361} Rorian the Dayseeker · {item:4100} Crumpled Note
-	["{npc:251361}: the {item:4100}"] = "{npc:251361}: {item:4100}",
+	["{npc:251361}: the {item:4100}"] = "{npc:251361}: die {item:4100}",
 	-- {npc:251361} Rorian the Dayseeker
 	["{npc:251361}: a note from your trainer"] = "{npc:251361}: eine Notiz von deinem Lehrer",
 	-- {npc:251361} Rorian the Dayseeker · {item:282418} Humming Recall Crystal
 	["{npc:251361}: examine the {item:282418}"] = "{npc:251361}: Untersuche {item:282418}",
 	-- {npc:251361} Rorian the Dayseeker · {item:9547} Simple Note
-	["{npc:251361}: read the {item:9547}"] = "{npc:251361}: Lies {item:9547}",
+	["{npc:251361}: read the {item:9547}"] = "{npc:251361}: Lies die {item:9547}",
 	-- {npc:251374} Windshaper Boro · {npc:251361} Rorian the Dayseeker
 	["{npc:251374}, beside {npc:251361}"] = "{npc:251374}, neben {npc:251361}",
 	-- {npc:251373} Xyton Silverwind · {npc:251361} Rorian the Dayseeker
-	["{npc:251373}, the druid trainer, on the ground floor of the tree behind {npc:251361}"] = "{npc:251373}, der Druidenlehrer, im Erdgeschoss des Baums hinter {npc:251361}",
+	["{npc:251373}, the druid trainer, on the ground floor of the tree behind {npc:251361}"] = "{npc:251373}, der Druidenlehrer, im Erdgeschoss des Baumes hinter {npc:251361}",
 	-- {npc:251373} Xyton Silverwind
 	["Boro and {npc:251373}, while you stand beside them"] = "Boro und {npc:251373}, solange du neben ihnen stehst",
 
@@ -395,7 +395,7 @@ return {
 
 	-- Step 89: Elegael Thornpaw again
 	-- {npc:257944} Elegael Thornpaw
-	["{npc:257944} again"] = "Wieder {npc:257944}",
+	["{npc:257944} again"] = "Wieder zu {npc:257944}",
 
 	-- Step 90: The Al'Aketh camp
 	["The Al'Aketh camp"] = "Das Lager der Al'Aketh",
@@ -430,7 +430,7 @@ return {
 
 	-- Step 97: The Shrine of Akir
 	-- {area:16629} Shrine of Akir
-	["The {area:16629}"] = "{area:16629}",
+	["The {area:16629}"] = "Der {area:16629}",
 	-- {area:16629} Shrine of Akir · {area:16638} Valanaar · {npc:253576} Hyusaa Quickbreeze
 	["The {area:16629} is north of {area:16638}. Fight through the guards up to {npc:253576} at its east side."] = "{area:16629} liegt nördlich von {area:16638}. Kämpf dich durch die Wachen hinauf zu {npc:253576} auf seiner Ostseite.",
 	-- {npc:253590} Valennia Stormfist
