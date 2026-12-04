@@ -266,9 +266,8 @@ local function markTexture(r, g, b)
 	return format("|T%s:12:12:0:0:64:64:0:64:0:64:%d:%d:%d|t", MARK_PATH, r * 255, g * 255, b * 255)
 end
 
--- "Polestar guides" and a line per guide: its name and levels, what it does
--- with the quest on the right. The open guides first, marked and in the
--- accent; the others muted, so the ones being played stand out.
+-- Keep the roles under the guide's name so they don't widen the tooltip.
+-- Open guides come first, marked and in the accent; the others are muted.
 function QG.AddLines(tip, q)
 	if not (enabled and tip) then return false end
 	local list = QG.For(q)
@@ -280,11 +279,13 @@ function QG.AddLines(tip, q)
 	tip:AddLine(" ")
 	tip:AddLine(L["Polestar guides"], ar, ag, ab)
 	for _, e in ipairs(shown(list)) do
-		local label = e.label
+		local roles = "  " .. rolesText(e.roles)
 		if e.open then
-			tip:AddDoubleLine(markTexture(ar, ag, ab) .. " " .. label, rolesText(e.roles), ar, ag, ab, tr, tg, tb)
+			tip:AddLine(markTexture(ar, ag, ab) .. " " .. e.label, ar, ag, ab, true)
+			tip:AddLine(roles, tr, tg, tb, true)
 		else
-			tip:AddDoubleLine(label, rolesText(e.roles), mr, mg, mb, mr, mg, mb)
+			tip:AddLine(e.label, mr, mg, mb, true)
+			tip:AddLine(roles, mr, mg, mb, true)
 		end
 	end
 	return true
