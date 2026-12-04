@@ -509,7 +509,7 @@ function routeGuide(name, data, opts = {}) {
 	const maybe = new Set(); // ... on some ways
 	const stock = new Map(); // parts made earlier (grinding stones)
 	const tools = new Set();
-	const bought = new Set(); // recipe items bought
+	const bought = new Map(); // recipe item -> the section of its last Buy step
 	let level = 1;
 	let skill = 1; // the skill the route has reached
 	// Each section's bands outside forks, in order (learns are batched over them).
@@ -532,11 +532,12 @@ function routeGuide(name, data, opts = {}) {
 		if (key('Alliance') === key('Horde')) one(by.Alliance);
 		else for (const s of SIDES) one(by[s], s);
 	};
-	// A recipe taught by an item a vendor sells: bought on the trip before its first craft.
+	// A recipe taught by an item a vendor sells: bought on the trip before its first craft, and again before its
+	// use in a later section (the engine passes the section of the earlier buy once the skill is past it; #5299).
 	const recipeBuy = (r) => {
 		const by = (route.recipes || {})[r.recipeItem];
-		if (!by || bought.has(r.recipeItem)) return;
-		bought.add(r.recipeItem);
+		if (!by || bought.get(r.recipeItem) === sectionNo()) return;
+		bought.set(r.recipeItem, sectionNo());
 		sellerSteps('recipe', r.recipeItem, by, { tip: by.note || null, also: [`!knows ${r.spell}`] });
 	};
 	// A recipe item used from the bags: done when its spell is cast, and the step it is in holds only while the
@@ -561,6 +562,7 @@ function routeGuide(name, data, opts = {}) {
 				// rank teaches the earlier recipes too); one from an item is used from the bags as before.
 				const item = r.recipeItem && !taught(r);
 				const lines = item ? first.lines : [`  learn ${r.spell} npc ${[...new Set(SIDES.flatMap((s) => sec.teachers[s] || []))].join(',')}`];
+				if (item) recipeBuy(r);
 				// Shown only to a player who does not know it: one who does never sees or counts the step.
 				step('learn', item ? `Use ${itemName(r.recipeItem)}` : `Learn ${r.name}`, { tip: `Taught at ${first.skill}, earlier in the guide.`, lines, also: [`!knows ${r.spell}`] });
 			}
