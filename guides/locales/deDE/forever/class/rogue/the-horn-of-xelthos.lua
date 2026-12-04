@@ -11,7 +11,7 @@ return {
 	["The {item:277210}, C's payment for a solo job inside {area:236}."] = "{item:277210}, Cs Bezahlung für einen Soloauftrag in {area:236}.",
 
 	-- Step 1: C's dead drop
-	["C's dead drop"] = "Cs toter Briefkasten",
+	["C's dead drop"] = "Der tote Briefkasten von C",
 	-- {object:410369} Dead Drop · {area:204} Pyrewood Village · {area:236} Shadowfang Keep
 	-- was: ["The {object:410369} is a chest in a house just outside {area:204} in southern Silverpine, south of {area:236}. Open it and read C's note: the job has to be done alone, out of any group."] = "{object:410369} ist eine Truhe in einem Haus direkt vor {area:204} im südlichen Silberwald, südlich von {area:236}. Öffne sie und lies Cs Notiz: Der Auftrag muss allein erledigt werden, außerhalb jeder Gruppe."
 	["The {object:410369} is a chest in a house just outside {area:204} in southern Silverpine, south of {area:236}. C's note in it says the job has to be done alone, out of any group."] = "Der {object:410369} ist eine Truhe in einem Haus direkt außerhalb von {area:204} im südlichen Silverpine, südlich von {area:236}. C's Notiz darin sagt, die Arbeit muss allein, außerhalb jeder Gruppe, gemacht werden.",
