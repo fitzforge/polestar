@@ -36,8 +36,8 @@ return {
 
 	-- Step 7: The Affray
 	-- {npc:6248} Twiggy Flathead · {npc:6238} Big Will · {spell:1160} Demoralizing Shout
-	["There are 10 minutes, and the grate in the middle of the crowd starts it: {npc:6248} announces the challengers (level 26-27), who come one at a time, 15-20 seconds apart, and only while you stand near the grate. Off the grate between kills there is time to eat or bandage. Six of them, then {npc:6238} (level 33, not elite) walks out; he stays neutral until attacked. {spell:1160} sends the challengers running and more of them pile in at once. If nothing starts, stepping off and on the grate again, or taking the quest again, restarts it."] = "",
-	["the grate"] = "",
+	["There are 10 minutes, and the grate in the middle of the crowd starts it: {npc:6248} announces the challengers (level 26-27), who come one at a time, 15-20 seconds apart, and only while you stand near the grate. Off the grate between kills there is time to eat or bandage. Six of them, then {npc:6238} (level 33, not elite) walks out; he stays neutral until attacked. {spell:1160} sends the challengers running and more of them pile in at once. If nothing starts, stepping off and on the grate again, or taking the quest again, restarts it."] = "Es gibt 10 Minuten, und das Gitter in der Mitte der Menge startet es: {npc:6248} kündigt die Herausforderer (Stufe 26-27) an, die einer nach dem anderen kommen, 15-20 Sekunden auseinander, und nur, solange du am Gitter stehst. Zwischen den Kills hast du außerhalb des Gitters Zeit, zu essen oder zu verbinden. Sechs davon, dann geht {npc:6238} (Stufe 33, nicht Elite) hinaus; er bleibt neutral, bis angegriffen. {spell:1160} schickt die Herausforderer weg, und mehr kommen auf einmal nach. Wenn nichts anspringt, lässt du das Gitter wieder auf und ab oder nimmst die Quest erneut neu.",
+	["the grate"] = "das Gitter",
 
 	-- Step 8: Bath'rah the Windwatcher
 	-- {npc:6176} Bath'rah the Windwatcher · {area:272} Tarren Mill · {zone:1416} Alterac Mountains · {area:271} Southshore · {quest:1712} Cyclonian · {item:6929} Bath'rah's Parchment · {item:3357} Liferoot · {item:6851} Essence of the Exile
