@@ -8905,8 +8905,12 @@ Polestar.QoL.Equip.Placement(Gear, link) -> slot, pct | nil  -- shared with the 
   records them; the two count tables are reused in turn). A new copy of an
   item with an equip location (not a bag) that was not worn at the last
   scan is placed as a quest reward is; an upgrade becomes an offer. Left
-  alone: declined items, `QoL.Kept` items, junk-marked items, and a turn-in
-  item `Equip.Pending` says QoL/Equip.lua is putting on.
+  alone: declined items, `QoL.Kept` items, junk-marked items, a turn-in
+  item `Equip.Pending` says QoL/Equip.lua is putting on, and an item a quest
+  in the log hands over (`QuestDB.HandsOver`; none while the quest database
+  is not loaded, #5269). Besides the bag, equipment and mark events, a scan
+  runs on `QUEST_ACCEPTED` (while `qol.wearOffer` is on) and on
+  `QUESTDB_LOADED`, so such an offer goes once either says so.
 - **Offers** stand until taken, declined or dismissed, or until the item
   leaves the bags or stops being an upgrade (each scan re-places them).
   `WEAR_OFFER` fires when the first one changes. The guide window shows it
