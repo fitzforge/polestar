@@ -1,0 +1,206 @@
+-- Turkish (trTR): the guide forever/alliance/30-40/04-stranglethorn-vale (forever/alliance/30-40/04-stranglethorn-vale.guide).
+-- Laid out as `forge i18n guides sync trTR` writes it, which keeps every translation (docs/TRANSLATING.md, "Guide texts").
+-- Translate the right-hand sides; "" shows the English. Keep each {kind:id} as it is: the game shows its
+-- name there in English (there is no Turkish client; it is listed above the line). Turkish suffixes after a
+-- name follow its English pronunciation, after an apostrophe: {npc:234}'a, {zone:1429}'dan.
+-- The comments are rewritten by sync.
+return {
+	-- Step 1: Boat to Booty Bay
+	-- {area:35} Booty Bay
+	["Boat to {area:35}"] = "{area:35}'e giden gemi",
+	-- {area:392} Ratchet · {area:35} Booty Bay
+	["The boat from {area:392}'s dock crosses to {area:35}, on Stranglethorn's southern cape."] = "{area:392} iskelesinden kalkan gemi, Stranglethorn'un güney burnundaki {area:35}'e geçer.",
+
+	-- Step 2: Booty Bay
+	-- {npc:4631} Wharfmaster Lozgil · {zone:1443} Desolace
+	["{npc:4631} stands on the dock where the boat lands. Bind your hearthstone at the inn: it is your way back here from the north of the jungle at the end of this loop, and again at the end of the second loop, after {zone:1443}."] = "{npc:4631}, geminin yanaştığı iskelede durur. Hearthstone'unu handa bağla: bu turun sonunda ormanın kuzeyinden, ikinci turun sonunda da {zone:1443}'tan sonra buraya dönüş yolun o olacak.",
+	-- {npc:4631} Wharfmaster Lozgil
+	["{npc:4631}, on the dock"] = "{npc:4631}, iskelede",
+	-- {npc:4631} Wharfmaster Lozgil · {npc:2496} Baron Revilgaz
+	["{npc:4631}: for {npc:2496}, upstairs in the tavern"] = "{npc:4631}: hanın üst katındaki {npc:2496} için",
+	-- {npc:3945} Caravaneer Ruzzgot
+	["{npc:3945}, on the dock"] = "{npc:3945}, iskelede",
+	-- {npc:3945} Caravaneer Ruzzgot · {npc:267} Clerk Daltry · {area:42} Darkshire
+	["{npc:3945}: for {npc:267} in {area:42}, where the second Stranglethorn loop starts"] = "{npc:3945}: ikinci Stranglethorn turunun başladığı {area:42}'daki {npc:267} için",
+	-- {npc:2495} Drizzlik
+	["{npc:2495}, by the bank; inside"] = "{npc:2495}, bankanın yanında; içeride",
+	-- {npc:2498} Crank Fizzlebub
+	["{npc:2498}, inside"] = "{npc:2498}, içeride",
+	-- {npc:6807} Innkeeper Skindle · {object:56910} The Salty Sailor Tavern
+	["{npc:6807}, {object:56910}; upstairs"] = "{npc:6807}, {object:56910}; üst katta",
+	-- {npc:2832} Nixxrax Fillamug · {object:56910} The Salty Sailor Tavern
+	["{npc:2832}, in the {object:56910}; upstairs"] = "{npc:2832}, {object:56910}'da; üst katta",
+	-- {npc:773} Krazek · {npc:738} Private Thorsen · {area:99} Rebel Camp
+	["{npc:773}, in the tavern; upstairs: {npc:738} is at the {area:99}, on the way"] = "{npc:773}, handa; üst katta: {npc:738} yol üstündeki {area:99}'te",
+	-- {npc:773} Krazek
+	["{npc:773}: Nesingwary's camp, on the way"] = "{npc:773}: Nesingwary'nin kampı, yol üstünde",
+	-- {npc:737} Kebok
+	["{npc:737}, in the tavern"] = "{npc:737}, handa",
+	-- {npc:2496} Baron Revilgaz
+	["{npc:2496}, upstairs in the tavern"] = "{npc:2496}, hanın üst katında",
+	-- {npc:250660} The Baron · {area:37} Lake Nazferiti
+	-- plural, as words: Venture Co. Agents = {npc:260429} Venture Co. Agent
+	["{npc:250660}'s next errand sends you into the Venture Co. house at {area:37}, among Venture Co. Agents (39): leave it."] = "{npc:250660}'ın bir sonraki işi seni {area:37}'deki Venture Co. evine, Venture Co. Agents'ın (39) arasına gönderiyor: bu görevi alma.",
+
+	-- Step 3: North to Nesingwary's Expedition
+	-- {area:100} Nesingwary's Expedition
+	["North to {area:100}"] = "Kuzeye, {area:100}'a",
+	-- {object:3202} Grom'gol
+	["Follow the main road north the length of the jungle, past the {object:3202} turn-off, to the hunters' camp just west of the road."] = "Ana yolu izleyerek ormanı boydan boya kuzeye kat et; {object:3202} sapağını geçip yolun hemen batısındaki avcı kampına git.",
+
+	-- Step 4: Nesingwary's Expedition
+	-- {npc:773} Krazek · {quest:201} Investigate the Camp
+	["The hunters' tents stand just west of the road. {npc:773}'s {quest:201} only asks you to look around it."] = "Avcıların çadırları yolun hemen batısında. {npc:773}'in {quest:201} görevi yalnızca kampın çevresine bakmanı istiyor.",
+	-- {quest:201} Investigate the Camp
+	["{quest:201}: just look around the hunters' camp"] = "{quest:201}: avcı kampının çevresine bakman yeterli",
+	-- {npc:715} Hemet Nesingwary · {zone:1441} Thousand Needles
+	["{npc:715}, from {zone:1441}"] = "{npc:715}, {zone:1441}'dan",
+
+	-- Step 5: Young tigers and panthers
+	["Young tigers and panthers"] = "Genç kaplanlar ve panterler",
+	["Both roam the grass around the camp and along the road north."] = "İkisi de kampın çevresindeki çimenlikte ve kuzeye giden yol boyunca dolaşır.",
+
+	-- Step 6: River crocolisks
+	["River crocolisks"] = "Nehir crocolisk'leri",
+	-- {area:99} Rebel Camp
+	-- plural, as words: River Crocolisks = {npc:1150} River Crocolisk
+	["River Crocolisks (30-31) swim the river right beside Nesingwary's camp and up toward the {area:99}."] = "River Crocolisks (30-31), Nesingwary'nin kampının hemen yanındaki nehirde ve yukarıya, {area:99}'e doğru yüzer.",
+
+	-- Step 10: Stranglethorn Tigers
+	-- plural, as words: Stranglethorn Tigers = {npc:682} Stranglethorn Tiger
+	["Stranglethorn Tigers"] = "Stranglethorn Tigers",
+	["The adult tigers prowl the hills on both sides of the camp: west of it, and east of it toward the lake. The arrow takes the eastern group."] = "Yetişkin kaplanlar kampın iki yanındaki tepelerde dolaşır: batısında ve doğusunda, göle doğru. Ok doğudaki grubu gösteriyor.",
+
+	-- Step 11: Ajeck Rouack
+	-- {area:99} Rebel Camp
+	["The elder tigers come later, on the way back from the {area:99}"] = "Yaşlı kaplanlar daha sonra, {area:99}'ten dönüş yolunda",
+
+	-- Step 12: Panthers, raptors and elder tigers
+	["Panthers, raptors and elder tigers"] = "Panterler, raptor'lar ve yaşlı kaplanlar",
+	-- plural, as words: Stranglethorn Raptors = {npc:685} Stranglethorn Raptor
+	["Back south past Nesingwary: Panthers and Stranglethorn Raptors run in the clearings west of the camp toward the coast; the elder tigers hold the hills south-west."] = "Nesingwary'yi geçerek güneye geri dön: Panthers ve Stranglethorn Raptors kampın batısında, kıyıya doğru uzanan açıklıklarda koşturur; yaşlı kaplanlar güneybatıdaki tepeleri tutuyor.",
+	-- {item:4614} Pendant of Myzrael
+	["Gluggle (37, rare) on the coast west of camp drops the {item:4614}: four levels over you, leave him unless you are grouped"] = "Kampın batısındaki kıyıda bulunan Gluggle (37, nadir) {item:4614} düşürür: senden dört seviye yüksek, grupta değilsen ona bulaşma",
+	-- {object:661516} Thoroughly Scavenged Supplies
+	-- plural, as words: Stolen Shipments = {item:277953} Stolen Shipment
+	["{object:661516}, a looted crate west of Nesingwary's camp: the Stolen Shipments lie in the Bloodscalp ruins on the coast, for the second Stranglethorn loop"] = "{object:661516}, Nesingwary'nin kampının batısında yağmalanmış bir sandık: Stolen Shipments kıyıdaki Bloodscalp harabelerinde, ikinci Stranglethorn turu için",
+
+	-- Step 13: Sir S. J. Erlgadin
+	-- {area:99} Rebel Camp
+	["Back east to Nesingwary's camp on the way north to the {area:99}."] = "Kuzeye, {area:99}'e giderken doğuya, Nesingwary'nin kampına geri dön.",
+	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
+	["keep it: the Shadowmaw Panthers (37-38) wait for the 40-50 Stranglethorn guide"] = "elinde tut: Shadowmaw Panthers (37-38) 40-50 Stranglethorn rehberini bekliyor",
+
+	-- Step 14: Rebel Camp
+	-- {npc:738} Private Thorsen · {quest:215} Jungle Secrets · {quest:200} Bookie Herod · {area:99} Rebel Camp
+	-- plural, as words: Kurzen's Agents = {npc:775} Kurzen's Agent
+	["Take the road north; the camp sits in the hills to the west.\n{npc:738} offers {quest:215} only while he is out of the camp: about every half hour he walks down the path to the road, where two Kurzen's Agents ambush him. Help him kill them and take the quest at once, before he walks back up. He isn't there? Leave it: the guide passes {quest:200}, which follows from it, as well.\n{npc:738} spends most of his time at the top of the {area:99}'s path, by the huts, and now and then walks down it to the road and back (about eight minutes). If he isn't at the arrow, look along that path."] = "Yol boyunca kuzeye git; kamp batıdaki tepelerde.\n{npc:738} {quest:215} görevini yalnızca kampın dışındayken verir: yaklaşık yarım saatte bir patikadan yola iner, orada iki Kurzen's Agent ona pusu kurar. Onları öldürmesine yardım et ve o geri çıkmadan görevi hemen al. Orada değil mi? Bırak: rehber bu görevden sonra gelen {quest:200} görevini de atlar.\n{npc:738} zamanının çoğunu {area:99} patikasının tepesinde, kulübelerin yanında geçirir ve ara sıra patikadan yola inip geri döner (yaklaşık sekiz dakika). Okun gösterdiği yerde değilse o patika boyunca bak.",
+	-- {npc:738} Private Thorsen
+	["{npc:738}, at the foot of the path"] = "{npc:738}, patikanın dibinde",
+	-- {npc:738} Private Thorsen
+	["{npc:738}: at the top of the path by the huts, or on his walk down it"] = "{npc:738}: patikanın tepesinde, kulübelerin yanında ya da patikadan aşağı yürürken",
+	-- {npc:469} Lieutenant Doren
+	["{npc:469}, in the hut"] = "{npc:469}, kulübede",
+	-- {npc:469} Lieutenant Doren · {quest:200} Bookie Herod · {area:101} Kurzen's Compound
+	["{npc:469}: {quest:200}'s records lie at the edge of {area:101}, next"] = "{npc:469}: {quest:200} kayıtları sırada, {area:101}'un kenarında",
+	-- {npc:770} Corporal Kaleb · {npc:773} Krazek · {area:35} Booty Bay
+	["{npc:770}: for {npc:773} in {area:35}, later in this guide"] = "{npc:770}: bu rehberde daha sonra {area:35}'deki {npc:773} için",
+
+	-- Step 15: Kurzen's Compound: kill these as you meet them
+	-- {area:101} Kurzen's Compound
+	["{area:101}: kill these as you meet them"] = "{area:101}: karşına çıktıkça bunları öldür",
+	-- {area:99} Rebel Camp · {quest:200} Bookie Herod
+	-- plural, as words: Kurzen Elites = {npc:939} Kurzen Elite
+	["The Kurzen rebels hold the camp east of the {area:99}; work its outer edge, where Jungle Fighters and Medicine Men stand, and loot the supply crates by the tents. {quest:200}'s records lie in a hut on the compound's west side. Careful: Kurzen Elites and Witch Doctors (36) hold the compound's eastern half, by the cave: stay on its west side."] = "Kurzen isyancıları {area:99}'in doğusundaki kampı tutuyor; dış kenarda duran Jungle Fighters ve Medicine Men'i kes ve çadırların yanındaki erzak sandıklarını yağmala. {quest:200} kayıtları yerleşkenin batı tarafındaki bir kulübede. Dikkat: Kurzen Elites ve Witch Doctors (36) yerleşkenin doğu yarısını, mağaranın yanını tutuyor: batı tarafında kal.",
+	-- {object:287} Bookie Herod's Records
+	["{object:287}, in the hut"] = "{object:287}, kulübede",
+	["The strongbox is deeper in, by the cave: on the northern loop (04b)"] = "Kasa daha içeride, mağaranın yanında: kuzey turunda (04b)",
+	-- {item:2634} Venom Fern Extract · {object:263} Kurzen Supplies
+	["{item:2634}, from a {object:263} crate"] = "{item:2634}, bir {object:263} sandığından",
+
+	-- Step 16: Level 33.2
+	["Level 33.2"] = "Seviye 33.2",
+	-- {area:796} Scarlet Monastery
+	-- plural, as words: Kurzen Jungle Fighters = {npc:937} Kurzen Jungle Fighter
+	["The elder tigers next are 34-35: short of 33.2? Keep on the Kurzen Jungle Fighters and Medicine Men around the compound's outer edge until level 33.2. Or, with a group, run the {area:796} dungeon (Library) instead."] = "Sıradaki yaşlı kaplanlar 34-35. seviyede: 33.2'ye ulaşamadın mı? Seviye 33.2 olana kadar yerleşkenin dış kenarındaki Kurzen Jungle Fighters ve Medicine Men'i kesmeye devam et. Ya da grupla bunun yerine {area:796} zindanını (Library) yap.",
+	-- {npc:937} Kurzen Jungle Fighter
+	["grind on {npc:937}"] = "{npc:937} keserek XP topla",
+
+	-- Step 18: Stranglethorn Vale: kill these as you meet them
+	-- {zone:1434} Stranglethorn Vale
+	["{zone:1434}: kill these as you meet them"] = "{zone:1434}: karşına çıktıkça bunları öldür",
+	["Careful: Troll camps are close to the tiger area, and trolls can join a fight if you pull carelessly.\nCareful: The raptor nest has young raptors that join the fight when you attack the adults."] = "Dikkat: Troll kampları kaplan bölgesine yakın; dikkatsizce çekersen troll'ler savaşa katılabilir.\nDikkat: Raptor yuvasında, yetişkinlere saldırdığında savaşa katılan genç raptor'lar var.",
+
+	-- Step 19: Nesingwary's Expedition
+	-- {npc:716} Barnil Stonepot · {item:2755} Green Hills of Stranglethorn
+	["{npc:716} collects the {item:2755}: the pages drop from almost every humanoid in the jungle. Turn the pages into chapters as you go."] = "{npc:716} {item:2755} topluyor: sayfalar ormandaki neredeyse her insansı yaratıktan düşer. İlerledikçe sayfaları birleştirip bölümlere dönüştür.",
+	-- {npc:729} Sin'Dall
+	["Keep it for another visit: {npc:729} (37) prowls the Lashtail hill."] = "Başka bir ziyaret için elinde tut: {npc:729} (37) Lashtail tepesinde dolaşıyor.",
+	-- {npc:729} Sin'Dall
+	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor
+	["keep it: the Lashtail Raptors come on the second loop (04b), around {npc:729}'s hill"] = "elinde tut: Lashtail Raptors ikinci turda (04b), {npc:729}'ın tepesinin çevresinde",
+
+	-- Step 20: The Savage Coast
+	-- {area:310} Crystalvein Mine
+	-- plural, as words: Crystal Spine Basilisks = {npc:689} Crystal Spine Basilisk · Lesser Water Elementals = {npc:691} Lesser Water Elemental
+	["From Nesingwary's camp head west to the {area:310} near the coast; the Crystal Spine Basilisks around it drop the shards.\nThe haunted island lies just off the coast south-west of the mine: just reach its edge. Careful: its Lesser Water Elementals are 36-37: don't stay. The Bloodscalp ruins of Zul'Kunda to the north wait for the second Stranglethorn loop."] = "Nesingwary'nin kampından batıya, kıyının yakınındaki {area:310}'a git; çevresindeki Crystal Spine Basilisks parçaları düşürür.\nPerili ada, madenin güneybatısında, kıyının hemen açığında: kenarına varman yeterli. Dikkat: Oradaki Lesser Water Elementals 36-37. seviyede: oyalanma. Kuzeydeki Zul'Kunda Bloodscalp harabeleri ikinci Stranglethorn turunu bekliyor.",
+	["The haunted island"] = "Perili ada",
+
+	-- Step 21: Booty Bay
+	-- {area:35} Booty Bay
+	["Hearth back to {area:35}."] = "Hearthstone ile {area:35}'e dön.",
+	-- {npc:2495} Drizzlik
+	["{npc:2495}, inside"] = "{npc:2495}, içeride",
+	-- {npc:2495} Drizzlik
+	-- plural, as words: Snapjaw Crocolisks = {npc:1152} Snapjaw Crocolisk
+	["{npc:2495}: the Snapjaw Crocolisks, on the northern loop"] = "{npc:2495}: Snapjaw Crocolisks, kuzey turunda",
+	-- {npc:773} Krazek
+	["{npc:773}, upstairs"] = "{npc:773}, üst katta",
+	-- {npc:773} Krazek · {npc:770} Corporal Kaleb
+	["{npc:773}, from {npc:770}"] = "{npc:773}, {npc:770}'den",
+	-- {npc:737} Kebok
+	["{npc:737}'s Bloodscalp ears wait for the second Stranglethorn loop: keep the quest."] = "{npc:737}'un Bloodscalp kulakları ikinci Stranglethorn turunu bekliyor: görevi elinde tut.",
+	-- {npc:2496} Baron Revilgaz
+	["{npc:2496}: the water elementals rise around the haunted island, on the northern loop"] = "{npc:2496}: su elementalleri perili adanın çevresinde, kuzey turunda ortaya çıkar",
+
+	-- Step 22: Fly to Stormwind
+	-- {zone:1453} Stormwind
+	["Fly to {zone:1453}"] = "{zone:1453}'e uç",
+	-- {area:35} Booty Bay
+	["{area:35} flight master"] = "{area:35} uçuş ustası",
+
+	-- Step 24: Collin Mauren
+	-- {npc:4078} Collin Mauren · {object:2164} Slaughtered Lamb · {object:2101} Mage Quarter
+	["{npc:4078} is in the {object:2164}, in the {object:2101}."] = "{npc:4078}, {object:2101}'daki {object:2164}'de.",
+
+	-- Step 25: Class training
+	["Class training"] = "Sınıf eğitimi",
+	-- {object:2096} Trade District · {object:2100} Old Town · {object:2101} Mage Quarter · {npc:5504} Sheldras Moontree · {zone:1455} Ironforge
+	["Your level 34 ranks: the class trainers stand around the {object:2096}, {object:2100}, the Cathedral and the {object:2101}; {npc:5504}, the druid trainer, stands north-west of the {object:2101}. Shamans train in {zone:1455}, later in 30-40."] = "34. seviye rank'lerin: sınıf eğitmenleri {object:2096}, {object:2100}, Cathedral ve {object:2101} çevresinde duruyor; Druid eğitmeni {npc:5504}, {object:2101}'ın kuzeybatısında. Shaman'lar daha sonra, 30-40 içinde {zone:1455}'da eğitim alır.",
+
+	-- Step 27: Fly to Stonetalon Peak
+	-- {area:467} Stonetalon Peak
+	["Fly to {area:467}"] = "{area:467}'e uç",
+	-- {area:467} Stonetalon Peak · {zone:1443} Desolace · {area:415} Astranaar · {area:465} Charred Vale
+	["You know the {area:467} flight: it lands closer to {zone:1443} than {area:415} does. From the peak, follow the road south through the mountains to the {area:465}."] = "{area:467} uçuşu sende var: {area:415}'a göre {zone:1443}'e daha yakın bir yere iner. Tepeden dağların arasından güneye giden yolu izleyerek {area:465}'e git.",
+	-- {area:442} Auberdine
+	["{area:442} flight master"] = "{area:442} uçuş ustası",
+
+	-- Step 28: Fly to Astranaar
+	-- {area:415} Astranaar
+	["Fly to {area:415}"] = "{area:415}'a uç",
+
+	-- Step 29: Fly to Astranaar
+	-- {area:415} Astranaar · {quest:1738} Heartswood
+	["Warlocks fly to {area:415} for the {quest:1738}, on the way west."] = "Warlock'lar batıya giderken {quest:1738} için {area:415}'a uçar.",
+
+	-- Step 30: Heartswood
+	-- {quest:1738} Heartswood · {area:413} Maestra's Post · {area:415} Astranaar · {quest:65602} What Is Love? · {item:190309} Wooden Figurine · {item:190307} Unlit Torch
+	["The {quest:1738} is a glowing tree north of the road to {area:413}, in the hills north-west of {area:415}. For {quest:65602}, the {item:190309} lies in a house among the trees north of {area:413} (26.6,22.0): the {item:190307} on the table outside lights at a campfire, and on the archaeologist's cart it draws the figure in the house away from the figurine upstairs. The road west leads on to Stonetalon."] = "{quest:1738}, {area:415}'ın kuzeybatısındaki tepelerde, {area:413}'a giden yolun kuzeyinde parlayan bir ağaçtır. {quest:65602} görevi için {item:190309}, {area:413}'un kuzeyinde ağaçların arasındaki bir evdedir (26.6,22.0): dışarıdaki masada duran {item:190307} bir kamp ateşinde yanar ve arkeoloğun arabasının üzerinde, evdeki figürü üst kattaki heykelcikten uzaklaştırır. Batıya giden yol Stonetalon'a çıkar.",
+	-- {item:190309} Wooden Figurine · {area:413} Maestra's Post
+	["{item:190309}, north of {area:413}"] = "{item:190309}, {area:413}'un kuzeyinde",
+
+	-- Step 31: Stonetalon Mountains
+	-- {area:608} Nijel's Point
+	["The road to {area:608}"] = "{area:608} yolu",
+}
