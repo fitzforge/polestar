@@ -10,7 +10,7 @@ return {
 	-- {quest:1531} Call of Air
 	["{quest:1531} and the Tempest's Weapons (Horde)"] = "{quest:1531} und die Waffen des Sturms (Horde)",
 	-- {item:5178} Air Totem
-	["The {item:5178} that lets you place air totems, then a weapon of your choice at 40."] = "{item:5178}, mit dem du Lufttotems aufstellen kannst, dann mit 40 eine Waffe deiner Wahl.",
+	["The {item:5178} that lets you place air totems, then a weapon of your choice at 40."] = "Das {item:5178}, mit dem du Lufttotems aufstellst, dann eine Waffe deiner Wahl auf Stufe 40.",
 
 	-- Step 1: Searn Firewarder
 	-- {npc:5892} Searn Firewarder · {object:172957} Valley of Wisdom · {npc:5905} Prate Cloudseer · {zone:1441} Thousand Needles · {spell:10596} Nature Resistance · {item:5178} Air Totem
@@ -47,36 +47,36 @@ return {
 	["Twisted Air Totems"] = "Verdrehte Lufttotems",
 	-- {area:2408} Shadowprey Village · {zone:1443} Desolace · {spell:9654} Jumping Lightning
 	-- plural, as words: Twisted Air Totems = {item:274047} Twisted Air Totem
-	["Five Twisted Air Totems. The Maraudine centaurs (level 36-40) north and north-east of {area:2408} in western {zone:1443} carry them; the Scouts drop one nearly every other kill. Wranglers Net and Disarm, Windchasers heal, Stormers throw {spell:9654}: pull one at a time. Respawn about five minutes."] = "Fünf verdrehte Lufttoteme. Die Maraudine-Zentauren (Stufe 36-40) nördlich und nordöstlich von {area:2408} im Westen von {zone:1443} tragen sie; die Späher lassen bei fast jedem zweiten Kill eines fallen. Zänker werfen Netz und Entwaffnen, Windhetzer heilen, Sturmruferinnen werfen {spell:9654}: Zieh einen nach dem anderen. Respawn etwa fünf Minuten.",
+	["Five Twisted Air Totems. The Maraudine centaurs (level 36-40) north and north-east of {area:2408} in western {zone:1443} carry them; the Scouts drop one nearly every other kill. Wranglers Net and Disarm, Windchasers heal, Stormers throw {spell:9654}: pull one at a time. Respawn about five minutes."] = "Fünf Verdrehte Lufttotems. Die Maraudine-Zentauren (Stufe 36-40) nördlich und nordöstlich von {area:2408} im Westen von {zone:1443} tragen sie; die Späher lassen bei fast jedem zweiten Kill eines fallen. Zänker werfen Netz und Entwaffnen, Windhetzer heilen, Sturmruferinnen werfen {spell:9654}: Zieh einen nach dem anderen. Respawn etwa fünf Minuten.",
 
 	-- Step 13: Twisted Water Totems
 	-- plural, as words: Twisted Water Totems = {item:274046} Twisted Water Totem
 	["Twisted Water Totems"] = "Verdrehte Wassertotems",
 	-- {area:496} Brackenwall Village · {zone:1445} Dustwallow Marsh
 	-- plural, as words: Twisted Water Totems = {item:274046} Twisted Water Totem
-	["Five Twisted Water Totems. The Mirefin murlocs (level 35-38) north-east of {area:496} in northern {zone:1445} carry them."] = "Fünf verdrehte Wassertoteme. Die Mirefin-Murlocs (Stufe 35-38) nordöstlich von {area:496} im Norden von {zone:1445} tragen sie.",
+	["Five Twisted Water Totems. The Mirefin murlocs (level 35-38) north-east of {area:496} in northern {zone:1445} carry them."] = "Fünf Verdrehte Wassertotems. Die Mirefin-Murlocs (Stufe 35-38) nordöstlich von {area:496} im Norden von {zone:1445} tragen sie.",
 
 	-- Step 14: Twisted Fire Totems
 	-- plural, as words: Twisted Fire Totems = {item:274044} Twisted Fire Totem
 	["Twisted Fire Totems"] = "Verdrehte Feuertotems",
 	-- {area:338} Angor Fortress · {zone:1418} Badlands · {npc:3560} Healing Ward
 	-- plural, as words: Twisted Fire Totems = {item:274044} Twisted Fire Totem · Fire Nova Totems = {npc:5879} Fire Nova Totem
-	["Five Twisted Fire Totems. The Stonevault troggs (Skullthumpers, Bonesnappers and Shamans, level 37-41) south of {area:338} in the {zone:1418} carry them; the Shamans drop Fire Nova Totems and a {npc:3560}, the Bonesnappers run for help when hurt. Respawn about five minutes."] = "Fünf verdrehte Feuertoteme. Die Stonevault-Troggs (Skullthumpers, Bonesnappers und Shamans, Stufe 37-41) südlich von {area:338} in den {zone:1418} tragen sie; die Shamans lassen Totems der Feuernova und einen {npc:3560} fallen, die Bonesnappers rufen bei Verletzung um Hilfe. Respawn etwa fünf Minuten.",
+	["Five Twisted Fire Totems. The Stonevault troggs (Skullthumpers, Bonesnappers and Shamans, level 37-41) south of {area:338} in the {zone:1418} carry them; the Shamans drop Fire Nova Totems and a {npc:3560}, the Bonesnappers run for help when hurt. Respawn about five minutes."] = "Fünf Verdrehte Feuertotems. Die Stonevault-Troggs (Skullthumpers, Bonesnappers und Shamans, Stufe 37-41) südlich von {area:338} in den {zone:1418} tragen sie; die Shamans lassen Totem der Feuernova und einen {npc:3560} fallen, die Bonesnappers rufen bei Verletzung um Hilfe. Respawn etwa fünf Minuten.",
 
 	-- Step 15: Twisted Earth Totems
 	-- plural, as words: Twisted Earth Totems = {item:274045} Twisted Earth Totem
 	["Twisted Earth Totems"] = "Verdrehte Erdtotems",
 	-- {area:75} Stonard · {zone:1435} Swamp of Sorrows
 	-- plural, as words: Twisted Earth Totems = {item:274045} Twisted Earth Totem · The Lost Ones = {npc:256028} The Lost One
-	["Five Twisted Earth Totems. The Lost Ones (murlocs, level 34-39) north and north-east of {area:75} in the {zone:1435} carry them; most run for help when hurt."] = "Fünf verdrehte Erdtoteme. Die Verlorenen (Murlocs, Stufe 34-39) nördlich und nordöstlich von {area:75} im {zone:1435} tragen sie; die meisten rufen bei Verletzung um Hilfe.",
+	["Five Twisted Earth Totems. The Lost Ones (murlocs, level 34-39) north and north-east of {area:75} in the {zone:1435} carry them; most run for help when hurt."] = "Fünf Verdrehte Erdtotems. Die Verlorenen (Murlocs, Stufe 34-39) nördlich und nordöstlich von {area:75} im {zone:1435} tragen sie; die meisten rufen bei Verletzung um Hilfe.",
 
 	-- Step 17: The steam pools
 	["The steam pools"] = "Die Dampfbecken",
 	-- {npc:5905} Prate Cloudseer · {item:268582} Corrupted Totems · {area:484} Freewind Post · {npc:216474} Ravaging Tempest · {item:212792} Eye of the Tempest
 	-- was: ["{npc:5905} hands you the {item:268582}. Place the {item:268582} at the steam pools north-west of {area:484} to call the corrupted elementals and then the {npc:216474}; Razormane quilboar join the fight while the ritual runs. A group quest: bring at least one or two friends. The {item:212792} drops about every other kill, and every group member can loot it."] = "{npc:5905} gibt dir {item:268582}. Stelle {item:268582} an den Dampfbecken nordwestlich von {area:484} auf, um die verderbten Elementare und dann {npc:216474} herbeizurufen; Razormane-Quilboar mischen sich in den Kampf ein, während das Ritual läuft. Eine Gruppenquest: Bring mindestens einen oder zwei Freunde mit. {item:212792} fällt etwa bei jedem zweiten Kill, und jedes Gruppenmitglied kann es plündern."
-	["{npc:5905} hands over the {item:268582}. The totems at the steam pools north-west of {area:484} call the corrupted elementals and then the {npc:216474}; Razormane quilboar join the fight while the ritual runs. A group quest: one or two friends at least. The {item:212792} drops about every other kill, and every group member can loot it."] = "",
+	["{npc:5905} hands over the {item:268582}. The totems at the steam pools north-west of {area:484} call the corrupted elementals and then the {npc:216474}; Razormane quilboar join the fight while the ritual runs. A group quest: one or two friends at least. The {item:212792} drops about every other kill, and every group member can loot it."] = "{npc:5905} gibt das {item:268582} hin. Die Totems an den Dampfstellen nordwestlich von {area:484} rufen die verdorbenen Elementare und dann {npc:216474}; Razormane-Quilboar schließen sich während des Rituals an. Gruppenquest: mindestens ein oder zwei Freunde. Das {item:212792} fällt etwa nach jedem zweiten Kill, und jedes Gruppenmitglied kann es mitnehmen.",
 	-- {item:212792} Eye of the Tempest · {npc:216474} Ravaging Tempest
-	["{item:212792}, from the {npc:216474}"] = "{item:212792}, von {npc:216474}",
+	["{item:212792}, from the {npc:216474}"] = "{item:212792}, vom {npc:216474}",
 
 	-- Step 19: Bath'rah the Windwatcher
 	-- {npc:6176} Bath'rah the Windwatcher · {zone:1416} Alterac Mountains · {area:272} Tarren Mill · {item:280607} Lightning's Grasp · {item:280605} Tidebringer's Claw · {item:280604} Rage of the Storm · {item:280696} Elementalist's Guard

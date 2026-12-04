@@ -16,7 +16,7 @@ return {
 	-- {area:1583} Blackrock Spire
 	["Lower {area:1583}: Halycon's pups"] = "Untere {area:1583}: Halycons Welpen",
 	-- {npc:10584} Urok Doomhowl
-	["Halycon's pups are deep in Lower Blackrock Spire (not Upper), beyond {npc:10584}'s ogres: a group dungeon for five, level 55-60. The cage works only on a living pup, and taking damage interrupts it."] = "",
+	["Halycon's pups are deep in Lower Blackrock Spire (not Upper), beyond {npc:10584}'s ogres: a group dungeon for five, level 55-60. The cage works only on a living pup, and taking damage interrupts it."] = "Halycons Welpen tief im unteren Schwarzen Felsenspitze (nicht im Oberen), jenseits der Oger von {npc:10584}: ein Gruppen-Dungeon für fünf, Stufe 55-60. Der Käfig funktioniert nur bei einem lebendigen Welpen, und Schaden unterbricht ihn.",
 	-- {area:1583} Blackrock Spire
 	["Lower {area:1583}"] = "Untere {area:1583}",
 
