@@ -1537,10 +1537,12 @@ local function rankedSource(rg, id)
 end
 
 -- Droppers as { id, name, chance } records, or as names with the records
--- beside them in meta (QuestDB.GetObjectiveMobs).
-local function addDroppers(list, rg, meta)
+-- beside them in meta (QuestDB.GetObjectiveMobs). order: the places in list
+-- to take them in (TL.nearOrder), else list's own order.
+local function addDroppers(list, rg, meta, order)
 	if type(list) ~= "table" then return end
-	for i = 1, #list do
+	for j = 1, #list do
+		local i = order and order[j] or j
 		local e = list[i]
 		if type(e) == "table" then
 			addName(e.name, e.id, rankedSource(rg, e.id), e.chance)
@@ -1549,6 +1551,61 @@ local function addDroppers(list, rg, meta)
 			addName(e, m and m.id, rankedSource(rg, m and m.id), m and m.chance)
 		end
 	end
+end
+
+-- The droppers near the player first (#4842). A goal built from the quest
+-- database (a pinned quest's objective, an off-route While you're here row)
+-- has no sources of its own, and its droppers come ranked by drop chance
+-- over the whole world, so with more of them than the list holds the ones
+-- around the player could take no row: of the eleven that drop Bloodscalp
+-- Ears, the Bloodscalp Hunter the player was fighting came seventh.
+-- TL.nearOrder: the places in list (droppers as addDroppers takes them) by
+-- how far the nearest spawn of each on the player's map is, then by chance;
+-- those with none there after them, by chance. nil without the player's
+-- place (an instance, a secret one) or spawn data: chance order. Kept per
+-- goal (TL.near[key]) while the player stays in the same cell of
+-- TL.NEAR_CELL map units (some 20-40 yards), so a refresh only reads where
+-- the player is.
+TL.near, TL.NEAR_CELL = {}, 1
+function TL.spawnNear(st, _, map, f, x, y)
+	if map ~= st.map then return end
+	local c, wx, wy = ns.Compat.MapToWorld(map, x, y, f)
+	if c == nil or c ~= st.c then return end
+	local d = (wx - st.wx) ^ 2 + (wy - st.wy) ^ 2
+	if not st.best or d < st.best then st.best = d end
+end
+function TL.nearOrder(qdb, key, list, meta)
+	local C = ns.Compat
+	if type(list) ~= "table" or not (key and qdb.EachSpawn and C.GetPlayerMapPosition) then return nil end
+	local map, x, y = C.GetPlayerMapPosition()
+	if not map then return nil end
+	local cx, cy, n = math.floor(x / TL.NEAR_CELL), math.floor(y / TL.NEAR_CELL), #list
+	local e = TL.near[key]
+	if e and e.map == map and e.cx == cx and e.cy == cy and e.n == n then return e.order end
+	local c, wx, wy = C.MapToWorld(map, x, y)
+	if not c then return nil end
+	e = e or { order = {}, dist = {} }
+	TL.near[key] = e
+	e.map, e.cx, e.cy, e.n = map, cx, cy, n
+	local st = { map = map, c = c, wx = wx, wy = wy }
+	local order, dist = wipe(e.order), wipe(e.dist)
+	for i = 1, n do
+		local v = list[i]
+		local id = type(v) == "table" and v.id or (type(meta) == "table" and type(meta[i]) == "table" and meta[i].id) or nil
+		st.best = nil
+		if id then qdb.EachSpawn(id, TL.spawnNear, st) end
+		order[i], dist[i] = i, st.best or false
+	end
+	table.sort(order, function(a, b)
+		local da, db = dist[a], dist[b]
+		if da and db then
+			if da ~= db then return da < db end
+		elseif da or db then
+			return da and true or false
+		end
+		return a < b
+	end)
+	return order
 end
 
 -- A goal's `fromNpcs` entry (raw goal rg), in the client's language by its id.
@@ -1660,11 +1717,15 @@ local function addGoalNames(gv, rg, qdb)
 	for i = 1, type(src) == "table" and #src or 0 do addSource(src[i], rg) end
 	local way = rg.gather or gv.gather
 	if qdb and not (type(way) == "table" and way.skill) then
+		-- With no sources of its own, the droppers near the player first
+		-- (TL.nearOrder); a goal with them keeps their order (#1616).
 		if gv.quest and rg.oi and qdb.GetObjectiveMobs then
 			local mobs, meta = qdb.GetObjectiveMobs(gv.quest, rg.oi)
-			addDroppers(mobs, rg, meta)
+			addDroppers(mobs, rg, meta, not src and TL.nearOrder(qdb, tonumber(gv.quest) and tonumber(rg.oi) and gv.quest * 100 + rg.oi, mobs, meta))
 		elseif (gv.item or rg.item) and qdb.GetItemDroppers then
-			addDroppers(qdb.GetItemDroppers(gv.item or rg.item), rg)
+			local item = gv.item or rg.item
+			local d = qdb.GetItemDroppers(item)
+			addDroppers(d, rg, nil, not src and TL.nearOrder(qdb, tonumber(item) and -item, d))
 		end
 	end
 end
