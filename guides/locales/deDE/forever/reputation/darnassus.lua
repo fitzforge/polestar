@@ -101,11 +101,11 @@ return {
 	["{area:442}: the coast and the woods"] = "{area:442}: die Küste und die Wälder",
 	-- {area:445} Cliffspring Falls
 	-- plural, as words: Rabid Thistle Bears = {npc:2164} Rabid Thistle Bear
-	["The furbolg camp and the Rabid Thistle Bears are in the woods south of town, and the bones lie on the beach south of town. The relics come from the Highborne ghosts of the Ruins of Ameth'Aran to the south-east, where Anaya's ghost also walks, and the mushrooms grow in the {area:445} cave to the north-east."] = "",
+	["The furbolg camp and the Rabid Thistle Bears are in the woods south of town, and the bones lie on the beach south of town. The relics come from the Highborne ghosts of the Ruins of Ameth'Aran to the south-east, where Anaya's ghost also walks, and the mushrooms grow in the {area:445} cave to the north-east."] = "Das Furbolglager und die Tollwütigen Distelbären sind in den Wäldern südlich des Dorfes, und die Knochen liegen am Strand südlich des Dorfes. Die Reliquien kommen von den Highborne-Geistern der Ruins of Ameth'Aran im Südosten, wo auch Anayas Geister zieht, und die Pilze wachsen in der Höhle {area:445} im Nordosten.",
 	["the corrupt furbolg camp south of town"] = "das verderbte Furbolg-Lager südlich der Stadt",
 	-- {npc:2164} Rabid Thistle Bear · {item:7586} Tharnariun's Hope · {npc:3701} Tharnariun Treetender
 	-- was: ["{npc:2164}: use {quest:2139} on it and lead it back to {npc:3701}"] = "{npc:2164}: benutze {quest:2139} an ihm und führe ihn zurück zu {npc:3701}"
-	["{npc:2164}: use {item:7586} on it and lead it back to {npc:3701}"] = "",
+	["{npc:2164}: use {item:7586} on it and lead it back to {npc:3701}"] = "{npc:2164}: benutze {item:7586} an ihm und führe ihn zu {npc:3701} zurück",
 	-- {npc:2164} Rabid Thistle Bear
 	["Capture a {npc:2164}"] = "Fange einen {npc:2164}",
 	-- {quest:954} Bashal'Aran
@@ -130,7 +130,7 @@ return {
 	["{area:442}: the seal, the {npc:6788} and the pelts"] = "{area:442}: das Siegel, der {npc:6788} und die Felle",
 	-- {item:5338} Ancient Moonstone Seal · {quest:956} Bashal'Aran · {npc:6788} Den Mother · {zone:1439} Darkshore
 	-- plural, as words: Moonstalker Sires = {npc:2237} Moonstalker Sire
-	["The {item:5338} drops from the satyrs of {quest:956}. The {npc:6788} lairs north-east of {quest:956}, and Moonstalker Sires and Matriarchs roam southern {zone:1439}."] = "",
+	["The {item:5338} drops from the satyrs of {quest:956}. The {npc:6788} lairs north-east of {quest:956}, and Moonstalker Sires and Matriarchs roam southern {zone:1439}."] = "Das {item:5338} fällt von den Satyren von {quest:956}. Der {npc:6788} lässt sich nordöstlich von {quest:956} nieder, und Mondpirscherpatriarchen und -mütter ziehen durch den Süden von {zone:1439}.",
 	["the seal at the ancient flame"] = "das Siegel an der uralten Flamme",
 
 	-- Step 20: A Donation of Silk
@@ -166,11 +166,11 @@ return {
 
 	-- Step 29: Darnassus: Morrowgrain Research
 	-- {npc:9047} Jenal · {area:1658} Cenarion Enclave
-	["{npc:9047}, beside Fandral in the {area:1658}, takes the soil."] = "",
+	["{npc:9047}, beside Fandral in the {area:1658}, takes the soil."] = "{npc:9047}, neben Fandral im {area:1658}, nimmt den Boden auf.",
 
 	-- Step 33: Darnassus: Morrowgrain Research
 	-- {quest:3764} Un'Goro Soil · {item:11040} Morrowgrain
-	["Each casing needs a seed packet and 2 {quest:3764}, only about one in three holds {item:11040} (1 to 5), and the pouch works once every 10 minutes."] = "",
+	["Each casing needs a seed packet and 2 {quest:3764}, only about one in three holds {item:11040} (1 to 5), and the pouch works once every 10 minutes."] = "Jede Hülle braucht ein Samenpaket und 2 {quest:3764}, nur etwa jeder dritte enthält {item:11040} (1 bis 5), und der Beutel funktioniert alle 10 Minuten.",
 	-- {item:11040} Morrowgrain
 	["{item:11040}: grow it here and open the casings"] = "{item:11040}: lass es hier wachsen und öffne die Hüllen",
 
