@@ -735,6 +735,15 @@
 		{"token": "npc:260995", "name": "食人魔矿工", "source": "client-learning", "build": null, "sha256": "7c5a5f04d49143a5cb049169e1236d73017f3f7e09043e912b2d79708ac38b3c", "ref": 4707},
 		{"token": "npc:264149", "name": "不稳定的法力裂隙", "source": "client-learning", "build": null, "sha256": "7c5a5f04d49143a5cb049169e1236d73017f3f7e09043e912b2d79708ac38b3c", "ref": 4707},
 		{"token": "npc:266862", "name": "青壮苍牙野猪", "source": "client-learning", "build": null, "sha256": "7c5a5f04d49143a5cb049169e1236d73017f3f7e09043e912b2d79708ac38b3c", "ref": 4707},
-		{"token": "npc:276009", "name": "阿瓦拉", "source": "client-wdb", "build": "1.60.1.71139", "sha256": "944795e6b4db702e1529756499e39890e1589084c277c022bc9243a2ef676c69", "ref": 4707}
+		{"token": "npc:276009", "name": "阿瓦拉", "source": "client-wdb", "build": "1.60.1.71139", "sha256": "944795e6b4db702e1529756499e39890e1589084c277c022bc9243a2ef676c69", "ref": 4707},
+		{"token": "quest:93568", "name": "消化了一半的项圈", "source": "client-wdb", "build": "1.60.1.71139", "sha256": "9baadb4f281ad3bab9974b461c28563aa692575df03962c077984cf4e9a95599", "ref": 5286},
+		{"token": "quest:93644", "name": "破烂的日记", "source": "client-wdb", "build": "1.60.1.71139", "sha256": "9baadb4f281ad3bab9974b461c28563aa692575df03962c077984cf4e9a95599", "ref": 5286},
+		{"token": "quest:96383", "name": "传承奖励：鬼灵熊崽", "source": "client-wdb", "build": "1.60.1.71139", "sha256": "9baadb4f281ad3bab9974b461c28563aa692575df03962c077984cf4e9a95599", "ref": 5286},
+		{"token": "quest:98891", "name": "暗矛群岛之战", "source": "client-wdb", "build": "1.60.1.71139", "sha256": "9baadb4f281ad3bab9974b461c28563aa692575df03962c077984cf4e9a95599", "ref": 5286},
+		{"token": "quest:98893", "name": "暗矛群岛之战", "source": "client-wdb", "build": "1.60.1.71139", "sha256": "9baadb4f281ad3bab9974b461c28563aa692575df03962c077984cf4e9a95599", "ref": 5286},
+		{"token": "quest:98899", "name": "暗矛群岛冲突", "source": "client-wdb", "build": "1.60.1.71139", "sha256": "9baadb4f281ad3bab9974b461c28563aa692575df03962c077984cf4e9a95599", "ref": 5286},
+		{"token": "quest:98901", "name": "暗矛群岛冲突", "source": "client-wdb", "build": "1.60.1.71139", "sha256": "9baadb4f281ad3bab9974b461c28563aa692575df03962c077984cf4e9a95599", "ref": 5286},
+		{"token": "quest:99257", "name": "水晶之心", "source": "client-wdb", "build": "1.60.1.71139", "sha256": "9baadb4f281ad3bab9974b461c28563aa692575df03962c077984cf4e9a95599", "ref": 5286},
+		{"token": "quest:99258", "name": "法力狂热", "source": "client-wdb", "build": "1.60.1.71139", "sha256": "9baadb4f281ad3bab9974b461c28563aa692575df03962c077984cf4e9a95599", "ref": 5286}
 	]
 }
