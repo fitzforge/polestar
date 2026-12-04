@@ -99,7 +99,7 @@ return {
 
 	-- Step 20: Call of Earth
 	-- {item:6635} Earth Sapta · {npc:5891} Minor Manifestation of Earth · {area:639} Spirit Rock
-	["Only the {item:6635} shows the {npc:5891} on {area:639}."] = "",
+	["Only the {item:6635} shows the {npc:5891} on {area:639}."] = "Nur das {item:6635} zeigt {npc:5891} auf {area:639}.",
 	-- {npc:5891} Minor Manifestation of Earth · {area:639} Spirit Rock
 	["{npc:5891}, on {area:639}"] = "{npc:5891}, auf dem {area:639}",
 	-- {npc:5887} Canaga Earthcaller · {npc:5873} Stoneskin Totem · {item:5175} Earth Totem
@@ -267,7 +267,7 @@ return {
 	-- Step 57: Level 10
 	["Level 10"] = "Stufe 10",
 	-- {area:362} Razor Hill · {quest:96825} This Fruit Could Bite Back
-	["Top up here to level 10: your class quest at {area:362} needs level 10.\nThe prickly pears for {quest:96825} grow by these huts: pick them while you grind."] = "Hol hier den Rest bis Stufe 10: Deine Klassenquest bei {area:362} benötigt Stufe 10.\nDie Kaktusfeigen für {quest:96825} wachsen bei diesen Hütten: Sammle sie beim Grinden auf.",
+	["Top up here to level 10: your class quest at {area:362} needs level 10.\nThe prickly pears for {quest:96825} grow by these huts: pick them while you grind."] = "Toppe hier auf Stufe 10 auf: deine Klassenquest bei {area:362} braucht Stufe 10.\nDie Kaktusfeigen für {quest:96825} wachsen bei diesen Hütten: sammle sie beim Grinden.",
 	-- {npc:3111} Razormane Quilboar
 	["grind on {npc:3111}"] = "grinde {npc:3111}",
 
@@ -345,13 +345,13 @@ return {
 	-- {area:362} Razor Hill · {npc:3139} Gar'Thok · {npc:3142} Orgnil Soulscar
 	["Back to {area:362}: {npc:3139}, then {npc:3142}."] = "Zurück nach {area:362}: {npc:3139}, dann {npc:3142}.",
 	-- {npc:3169} Tarshaw Jaggedscar · {npc:5810} Uzzek · {area:379} Far Watch Post
-	["{npc:3169}, inside: for {npc:5810} at {area:379}, on the way out"] = "{npc:3169}, drinnen: für {npc:5810} bei {area:379}, auf dem Rückweg",
+	["{npc:3169}, inside: for {npc:5810} at {area:379}, on the way out"] = "{npc:3169}, drinnen: für {npc:5810} bei {area:379}, auf dem Weg nach draußen",
 	-- {npc:3294} Ophek · {npc:5875} Gan'rul Bloodeye · {zone:1454} Orgrimmar
-	["{npc:3294}, by the inn: for {npc:5875} in {zone:1454}"] = "{npc:3294}, beim Gasthaus: für {npc:5875} in {zone:1454}",
+	["{npc:3294}, by the inn: for {npc:5875} in {zone:1454}"] = "{npc:3294}, am Gasthaus: für {npc:5875} in {zone:1454}",
 	-- {npc:3706} Tai'jin · {npc:6018} Ur'kyo · {zone:1454} Orgrimmar
 	["{npc:3706}, for {npc:6018} in {zone:1454}: keep it"] = "{npc:3706}, für {npc:6018} in {zone:1454}: behalte sie",
 	-- {npc:3336} Takrin Pathseeker · {npc:3337} Kargal Battlescar · {area:379} Far Watch Post · {zone:1413} The Barrens
-	["{npc:3336}: {npc:3337} stands at {area:379}, on the {zone:1413} guide's road"] = "{npc:3336}: {npc:3337} steht in {area:379}, an der Straße des {zone:1413}-Guides",
+	["{npc:3336}: {npc:3337} stands at {area:379}, on the {zone:1413} guide's road"] = "{npc:3336}: {npc:3337} steht bei {area:379}, an der Straße des {zone:1413}-Führers",
 
 	-- Step 82: Spitelash naga
 	["Spitelash naga"] = "Naga der Grollflossen",
@@ -373,11 +373,11 @@ return {
 
 	-- Step 87: Valley of Strength
 	-- {zone:1454} Orgrimmar · {area:817} Skull Rock · {npc:268701} Thatog · {object:172982} Valley of Strength · {object:173016} Borstan's Firepit
-	["{zone:1454}'s main gate is just west of {area:817}. {npc:268701} stands by the bank in the {object:172982}; {object:173016} is a few steps north."] = "Das Haupttor von {zone:1454} liegt direkt westlich von {area:817}. {npc:268701} steht bei der Bank in {object:172982}; {object:173016} ist ein paar Schritte nördlich.",
+	["{zone:1454}'s main gate is just west of {area:817}. {npc:268701} stands by the bank in the {object:172982}; {object:173016} is a few steps north."] = "Das Haupttor von {zone:1454} ist direkt westlich von {area:817}. {npc:268701} steht bei der Bank im {object:172982}; {object:173016} ist ein paar Schritte nördlich.",
 
 	-- Step 88: The Drag
 	-- {npc:3348} Kor'geld · {npc:3347} Yelmak · {npc:11046} Whuut
-	["On through the Drag: {npc:3348} and {npc:3347} run the alchemy shop; {npc:11046} is next door."] = "Weiter durch den Drag: {npc:3348} und {npc:3347} führen den Alchemieladen; {npc:11046} ist nebenan.",
+	["On through the Drag: {npc:3348} and {npc:3347} run the alchemy shop; {npc:11046} is next door."] = "Weiter durch den Drag: {npc:3348} und {npc:3347} betreiben den Alchemieladen; {npc:11046} ist direkt daneben.",
 
 	-- Step 89: Valley of Honor
 	-- {object:172958} Valley of Honor
@@ -392,7 +392,7 @@ return {
 	-- Step 92: Valley of Wisdom
 	-- {npc:268684} Thra · {npc:268682} Migi
 	-- plural, as words: Smooth Boulders = {item:277952} Smooth Boulder
-	["{npc:268684} and {npc:268682} sit behind Grommash Hold; the Smooth Boulders lie around them."] = "{npc:268684} und {npc:268682} sitzen hinter dem Grommash Hold; die Glatten Felsbrocken liegen um sie herum.",
+	["{npc:268684} and {npc:268682} sit behind Grommash Hold; the Smooth Boulders lie around them."] = "{npc:268684} und {npc:268682} sitzen hinter Grommash Hold; die Glatten Felsbrocken liegen um sie herum.",
 
 	-- Step 93: Back to Durotar
 	-- {zone:1411} Durotar
@@ -414,7 +414,7 @@ return {
 
 	-- Step 98: Razor Hill
 	-- {area:362} Razor Hill · {npc:3171} Thotar · {npc:5810} Uzzek · {area:379} Far Watch Post · {quest:99051} Threat from Below · {npc:3142} Orgnil Soulscar · {zone:1413} The Barrens
-	["Back to {area:362}: {npc:3171}'s next beast and {npc:5810}'s road to {area:379} start here. Everyone else hands {quest:99051} to {npc:3142} when the {zone:1413} guide passes {area:362} on its way out."] = "Zurück zu {area:362}: {npc:3171}s nächste Bestie und {npc:5810}s Weg zu {area:379} beginnen hier. Alle anderen geben {quest:99051} an {npc:3142} ab, wenn der Guide für {zone:1413} auf seinem Weg nach draußen an {area:362} vorbeikommt.",
+	["Back to {area:362}: {npc:3171}'s next beast and {npc:5810}'s road to {area:379} start here. Everyone else hands {quest:99051} to {npc:3142} when the {zone:1413} guide passes {area:362} on its way out."] = "Zurück nach {area:362}: {npc:3171}s nächstes Tier und {npc:5810}s Straße nach {area:379} beginnen hier. Alle anderen geben {quest:99051} an {npc:3142} ab, wenn der {zone:1413}-Guide auf dem Weg nach draußen an {area:362} vorbeikommt.",
 
 	-- Step 99: Razor Hill
 	-- {npc:3142} Orgnil Soulscar · {quest:99051} Threat from Below
@@ -447,7 +447,7 @@ return {
 
 	-- Step 105: Ormak Grimshot
 	-- {zone:1454} Orgrimmar · {area:817} Skull Rock · {npc:3352} Ormak Grimshot · {object:172958} Valley of Honor
-	["Head to {zone:1454}'s main gate, just west of {area:817}. {npc:3352} stands with the hunter trainers in the {object:172958}."] = "Geh zum Haupttor von {zone:1454}, direkt westlich von {area:817}. {npc:3352} steht bei den Jägertrainern im {object:172958}.",
+	["Head to {zone:1454}'s main gate, just west of {area:817}. {npc:3352} stands with the hunter trainers in the {object:172958}."] = "Geh zum Haupttor von {zone:1454}, direkt westlich von {area:817}. {npc:3352} steht mit den Jägerausbildern im {object:172958}.",
 
 	-- Step 106: Hanashi
 	-- {npc:2704} Hanashi · {object:172958} Valley of Honor
@@ -457,7 +457,7 @@ return {
 	-- {zone:1454} Orgrimmar
 	["To {zone:1454}"] = "Nach {zone:1454}",
 	-- {zone:1454} Orgrimmar · {area:817} Skull Rock · {area:379} Far Watch Post · {quest:829} Neeru Fireblade · {zone:1420} Tirisfal Glades · {zone:1421} Silverpine Forest · {zone:1413} The Barrens
-	["Head to {zone:1454}'s main gate, just west of {area:817} (Warriors: north along the road from {area:379}). The next guide starts in {zone:1454}: {quest:829} takes the cultists' quest, the trainers teach your new ranks, and the zeppelin leaves from the towers outside the gate for {zone:1420} and {zone:1421}. {zone:1413} come after Silverpine."] = "Geh zum Haupttor von {zone:1454}, direkt westlich von {area:817} (Krieger: nach Norden entlang der Straße von {area:379}). Der nächste Guide beginnt in {zone:1454}: {quest:829} nimmt die Quest der Kultisten an, die Lehrer bringen dir deine neuen Ränge bei, und das Zeppelin fährt von den Türmen vor dem Tor nach {zone:1420} und {zone:1421}. {zone:1413} kommt nach Silverpine.",
+	["Head to {zone:1454}'s main gate, just west of {area:817} (Warriors: north along the road from {area:379}). The next guide starts in {zone:1454}: {quest:829} takes the cultists' quest, the trainers teach your new ranks, and the zeppelin leaves from the towers outside the gate for {zone:1420} and {zone:1421}. {zone:1413} come after Silverpine."] = "Geh zum Haupttor von {zone:1454}, direkt westlich von {area:817} (Krieger: nach Norden entlang der Straße von {area:379}). Der nächste Führer beginnt in {zone:1454}: {quest:829} nimmt die Quest der Kultisten an, die Trainer lehren deine neuen Ränge, und der Zeppelin startet von den Türmen außerhalb des Tors nach {zone:1420} und {zone:1421}. {zone:1413} kommt nach Silverpine.",
 	-- {zone:1454} Orgrimmar · {object:172982} Valley of Strength
 	["{zone:1454}'s {object:172982}"] = "{object:172982} von {zone:1454}",
 
