@@ -8,7 +8,7 @@
 return {
 	-- Guide
 	-- {zone:1451} Silithus
-	["About 100 quests in Forever's new endgame zone, 57 to 59, then on to {zone:1451}."] = "在Forever新的终局区域完成约100个任务，57到59级，然后前往{zone:1451}。",
+	["About 100 quests in Forever's new endgame zone, 57 to 59, then on to {zone:1451}."] = "在无限服的新终局区域完成约100个任务，从57级升到59级，然后前往{zone:1451}。",
 
 	-- Step 1: Into Mount Hyjal
 	-- {area:616} Mount Hyjal
@@ -44,7 +44,7 @@ return {
 	-- Step 5: Seeds and owl eggs
 	["Seeds and owl eggs"] = "种子和猫头鹰蛋",
 	-- {npc:266803} Quintus Wainworth · {npc:266802} Thark Gorax
-	["The seeds and the owl eggs lie on the slopes between the Hermit's Abode and the road you came in on: search north-east up towards {npc:266803} and {npc:266802}."] = "种子和猫头鹰蛋在隐士的洞穴与来时道路之间的山坡上。沿坡向东北，朝{npc:266803}和{npc:266802}所在的位置找。",
+	["The seeds and the owl eggs lie on the slopes between the Hermit's Abode and the road you came in on: search north-east up towards {npc:266803} and {npc:266802}."] = "在隐士的洞穴与来时道路之间的山坡上，找红色或黄色的小花采种子。猫头鹰蛋也在这一带。沿坡向东北，朝{npc:266803}和{npc:266802}所在的位置找。",
 
 	-- Step 7: Kaylaena Springwhisper's workshop
 	-- {npc:249235} Kaylaena Springwhisper
