@@ -51,7 +51,7 @@ return {
 	["Bears and the Blackwood camp"] = "Bären und das Lager der Schwarzfelle",
 	-- {area:442} Auberdine
 	-- plural, as words: Rabid Thistle Bears = {npc:2164} Rabid Thistle Bear
-	["Rabid Thistle Bears roam the hills south of {area:442}. Nothing at the furbolg camp needs killing yet."] = "",
+	["Rabid Thistle Bears roam the hills south of {area:442}. Nothing at the furbolg camp needs killing yet."] = "Tollwütige Distelbären streifen durch die Hügel südlich von {area:442}. Am Furbolglager gibt es noch nichts zu töten.",
 	-- {npc:3701} Tharnariun Treetender
 	-- plural, as words: Rabid Thistle Bears = {npc:2164} Rabid Thistle Bear
 	["the Rabid Thistle Bears nearest {npc:3701}"] = "die tollwütigen Distelbären in der Nähe von {npc:3701}",
@@ -69,7 +69,7 @@ return {
 	-- Step 11: The red crystal
 	["The red crystal"] = "Der rote Kristall",
 	-- {object:175524} Mysterious Red Crystal · {area:447} Ameth'Aran
-	["The {object:175524} sits on a ledge in the mountains east of {area:447}."] = "",
+	["The {object:175524} sits on a ledge in the mountains east of {area:447}."] = "Der {object:175524} liegt auf einem Felsvorsprung in den östlichen Bergen östlich von {area:447}.",
 
 	-- Step 12: Bashal'Aran
 	-- {npc:3650} Asterion · {quest:954} Bashal'Aran · {quest:1001} Buzzbox 411 · {quest:4723} Beached Sea Creature
@@ -136,7 +136,7 @@ return {
 
 	-- Step 22: Ameth'Aran
 	-- {area:447} Ameth'Aran
-	["The flame burns in the south of the {area:447} ruins, to the north."] = "",
+	["The flame burns in the south of the {area:447} ruins, to the north."] = "Die Flamme brennt im Süden der Ruinen von {area:447}, im Norden.",
 
 	-- Step 23: Anaya's Pendant
 	-- {npc:3667} Anaya Dawnrunner · {npc:2184} Lady Moongazer
