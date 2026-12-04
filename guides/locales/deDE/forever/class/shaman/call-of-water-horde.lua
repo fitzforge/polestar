@@ -10,7 +10,7 @@ return {
 	-- {quest:63} Call of Water
 	["{quest:63} (Horde)"] = "{quest:63} (Horde)",
 	-- {item:5177} Water Totem · {spell:5394} Healing Stream Totem
-	["The {item:5177} that lets you place water totems, and {spell:5394} with it."] = "{item:5177}, mit dem du Wassertotems aufstellen kannst, und dazu {spell:5394}.",
+	["The {item:5177} that lets you place water totems, and {spell:5394} with it."] = "Das {item:5177}, mit dem du Wassertotems aufstellen kannst, und dazu {spell:5394}.",
 
 	-- Step 1: Searn Firewarder
 	-- {npc:5892} Searn Firewarder · {object:172957} Valley of Wisdom · {npc:5901} Islen Waterseer · {zone:1413} Barrens · {area:362} Razor Hill

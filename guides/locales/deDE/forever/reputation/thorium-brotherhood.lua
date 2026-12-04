@@ -35,7 +35,7 @@ return {
 
 	-- Step 3: Searing Lava Spiders
 	-- plural, as words: Searing Lava Spiders = {npc:5858} Searing Lava Spider
-	["Searing Lava Spiders"] = "Sengende Lavaspinnen",
+	["Searing Lava Spiders"] = "Versengende Lavaspinnen",
 	["The spiders roam the lava pools and plateaus of the south-west."] = "Die Spinnen streifen durch die Lavabecken und Plateaus im Südwesten.",
 
 	-- Step 4: The Slag Pit
