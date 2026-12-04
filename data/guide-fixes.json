@@ -19257,6 +19257,26 @@
 			"issue": 4467
 		},
 		{
+			"id": "5279-keep-shendralas-92914-complete",
+			"at": {
+				"quest": 92914,
+				"goal": "complete",
+				"guide": "forever/40-50/shendralas"
+			},
+			"way": {
+				"keep": {
+					"kind": "phasing",
+					"reason": "riding up to the eastern pylon ticks Strange Pylons' Eastern pylon found (#5279)"
+				}
+			},
+			"note": "#5279, #5164: a leveling step of places only is a hidden via on the way to the next step (#4467), and the arrow drops a via the player stands farther from than the work. The eastern pylon is a line of Strange Pylons' quest log, which ticks as the player rides up to it, so from the western pylon the guide went straight to the temple and the quest could not be finished there. It stays a step of its own.",
+			"source": {
+				"kind": "recording",
+				"ref": "players' in-game recordings: Eastern pylon found ticked as a player rode up to the eastern pylon (Shen'dralas 73.01,23.64), as forever-db/corrections/quests.json records for 92914"
+			},
+			"issue": 5279
+		},
+		{
 			"id": "4467-keep-03-darkshore-return-98393-accept",
 			"faction": "Alliance",
 			"at": {
