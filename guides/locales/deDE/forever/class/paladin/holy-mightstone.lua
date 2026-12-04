@@ -25,7 +25,7 @@ return {
 	-- {quest:5401} Argent Dawn Commission
 	["The {quest:5401}"] = "{quest:5401}",
 	-- {quest:5401} Argent Dawn Commission · {npc:10840} Argent Officer Pureheart · {area:2268} Light's Hope Chapel
-	["The Scourge drop no Scourgestones unless an {quest:5401} is worn. {npc:10840} gives one through her quest, {quest:5401}, handed in straight away (one from {area:2268} works the same). It shows as a buff that never runs out, and it stays on until the 20 stones are in."] = "",
+	["The Scourge drop no Scourgestones unless an {quest:5401} is worn. {npc:10840} gives one through her quest, {quest:5401}, handed in straight away (one from {area:2268} works the same). It shows as a buff that never runs out, and it stays on until the 20 stones are in."] = "Die Geissel fallen keine Verderbnissplitter, solange du kein {quest:5401} trägst. {npc:10840} gibt eines über ihre Quest, {quest:5401}, die du sofort abgibst (einer aus {area:2268} funktioniert genauso). Es zeigt als Buff, der nie ausläuft, und bleibt an, bis die 20 Steine eingesammelt sind.",
 	-- {quest:5401} Argent Dawn Commission
 	["the {quest:5401} trinket: equip it"] = "das {quest:5401}-Schmuckstück: anlegen",
 
@@ -62,7 +62,7 @@ return {
 	-- Step 9: Forging the Mightstone
 	-- {area:3197} Chillwind Camp · {item:20620} Holy Mightstone · {item:20505} Chivalrous Signet · {item:20504} Lightforged Blade · {item:20512} Sanctified Orb · {area:2279} Stratholme · {area:2057} Scholomance
 	-- was: ["Back to Ashlam in {area:3197}: he forges the {item:20620}. Look at the reward window before you hand in: Classic also offered the {item:20505}, the {item:20504} or the {item:20512}, and Forever's notes say that choice may be gone. Use the stone before a fight against undead ({area:2279}, {area:2057}): it lasts ten minutes and is gone after one use."] = "Zurück zu Ashlam im {area:3197}: Er schmiedet {item:20620}. Sieh dir das Belohnungsfenster an, bevor du abgibst: Classic bot außerdem {item:20505}, {item:20504} oder {item:20512}, und die Hinweise von Forever sagen, dass diese Auswahl entfallen könnte. Benutze den Stein vor einem Kampf gegen Untote ({area:2279}, {area:2057}): Er hält zehn Minuten und ist nach einem Einsatz weg."
-	["Back to Ashlam in {area:3197}: he forges the {item:20620}. Classic also offered the {item:20505}, the {item:20504} or the {item:20512}, and Forever's notes say that choice may be gone. The stone is for a fight against undead ({area:2279}, {area:2057}): it lasts ten minutes and is gone after one use."] = "",
+	["Back to Ashlam in {area:3197}: he forges the {item:20620}. Classic also offered the {item:20505}, the {item:20504} or the {item:20512}, and Forever's notes say that choice may be gone. The stone is for a fight against undead ({area:2279}, {area:2057}): it lasts ten minutes and is gone after one use."] = "Zurück zu Ashlam in {area:3197}: er schmiedet das {item:20620}. Classic boten auch das {item:20505}, das {item:20504} oder das {item:20512} an, und Forevers Noten sagen, dass diese Wahl vielleicht weg ist. Der Stein ist für einen Kampf gegen Untoten ({area:2279}, {area:2057}): er hält zehn Minuten und ist nach einer Verwendung weg.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A one-use stone that makes you much stronger against undead for 10 minutes; the old choice rewards are gone."] = "Ein Stein zum einmaligen Gebrauch, der dich 10 Minuten lang viel stärker gegen Untote macht; die alten Belohnungen zur Auswahl gibt es nicht mehr.",
