@@ -18,7 +18,7 @@ return {
 
 	-- Step 3: Get 9 Silverleaf
 	-- {item:765} Silverleaf
-	["Get 9 {item:765}"] = "",
+	["Get 9 {item:765}"] = "9 {item:765} besorgen",
 	["For 9 Elixirs of Minor Force."] = "",
 
 	-- Step 4: Craft 9 Elixirs of Minor Force until 10
@@ -26,12 +26,12 @@ return {
 
 	-- Step 5: Get 45 Silverleaf
 	-- {item:765} Silverleaf
-	["Get 45 {item:765}"] = "",
+	["Get 45 {item:765}"] = "45 {item:765} besorgen",
 	["For 45 Elixirs of Minor Defense."] = "",
 
 	-- Step 6: Get 45 Peacebloom
 	-- {item:2447} Peacebloom
-	["Get 45 {item:2447}"] = "",
+	["Get 45 {item:2447}"] = "45 {item:2447} besorgen",
 
 	-- Step 7: Craft 45 Elixirs of Minor Defense until 55
 	["Craft 45 Elixirs of Minor Defense until 55"] = "",
@@ -43,13 +43,13 @@ return {
 
 	-- Step 9: Get 10 Mageroyal
 	-- {item:785} Mageroyal
-	["Get 10 {item:785}"] = "",
+	["Get 10 {item:785}"] = "10 {item:785} besorgen",
 	-- plural, as words: Minor Mana Potions = {spell:2331} Minor Mana Potion
 	["For 10 Minor Mana Potions."] = "",
 
 	-- Step 10: Get 10 Peacebloom
 	-- {item:2447} Peacebloom
-	["Get 10 {item:2447}"] = "",
+	["Get 10 {item:2447}"] = "10 {item:2447} besorgen",
 
 	-- Step 11: Train Journeyman Alchemy
 	-- {skill:171} Alchemy
@@ -70,12 +70,12 @@ return {
 
 	-- Step 15: Get 28 Peacebloom
 	-- {item:2447} Peacebloom
-	["Get 28 {item:2447}"] = "",
+	["Get 28 {item:2447}"] = "28 {item:2447} besorgen",
 	["For 28 Elixirs of Minor Fortitude."] = "",
 
 	-- Step 16: Get 56 Earthroot
 	-- {item:2449} Earthroot
-	["Get 56 {item:2449}"] = "",
+	["Get 56 {item:2449}"] = "56 {item:2449} besorgen",
 
 	-- Step 17: Learn Elixir of Minor Fortitude
 	["Taught at 55, earlier in the guide."] = "",
@@ -86,12 +86,12 @@ return {
 
 	-- Step 19: Get 30 Mageroyal
 	-- {item:785} Mageroyal
-	["Get 30 {item:785}"] = "",
+	["Get 30 {item:785}"] = "30 {item:785} besorgen",
 	["For 30 Elixirs of Wisdom."] = "",
 
 	-- Step 20: Get 60 Briarthorn
 	-- {item:2450} Briarthorn
-	["Get 60 {item:2450}"] = "",
+	["Get 60 {item:2450}"] = "60 {item:2450} besorgen",
 
 	-- Step 21: Learn Elixir of Wisdom
 	-- {spell:3171} Elixir of Wisdom
@@ -106,7 +106,7 @@ return {
 
 	-- Step 24: Get 10 Stranglekelp
 	-- {object:2045} Stranglekelp
-	["Get 10 {object:2045}"] = "",
+	["Get 10 {object:2045}"] = "10 {object:2045} besorgen",
 
 	-- Step 25: Learn Lesser Mana Potion
 	-- {spell:3173} Lesser Mana Potion
@@ -138,7 +138,7 @@ return {
 
 	-- Step 31: Get 15 Kingsblood
 	-- {item:3356} Kingsblood
-	["Get 15 {item:3356}"] = "",
+	["Get 15 {item:3356}"] = "15 {item:3356} besorgen",
 	["For 15 Elixirs of Fire Power."] = "",
 
 	-- Step 32: Train Expert Alchemy
@@ -154,13 +154,13 @@ return {
 
 	-- Step 35: Get 36 Kingsblood
 	-- {item:3356} Kingsblood
-	["Get 36 {item:3356}"] = "",
+	["Get 36 {item:3356}"] = "36 {item:3356} besorgen",
 	-- plural, as words: Mana Potions = {spell:3452} Mana Potion
 	["For 36 Mana Potions."] = "",
 
 	-- Step 36: Get 36 Stranglekelp
 	-- {object:2045} Stranglekelp
-	["Get 36 {object:2045}"] = "",
+	["Get 36 {object:2045}"] = "36 {object:2045} besorgen",
 
 	-- Step 37: Learn Mana Potion
 	-- {spell:3452} Mana Potion
@@ -172,7 +172,7 @@ return {
 
 	-- Step 39: Get 36 Liferoot
 	-- {item:3357} Liferoot
-	["Get 36 {item:3357}"] = "",
+	["Get 36 {item:3357}"] = "36 {item:3357} besorgen",
 	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion
 	["For 36 Nature Protection Potions."] = "",
 
@@ -206,13 +206,13 @@ return {
 
 	-- Step 47: Get 26 Liferoot
 	-- {item:3357} Liferoot
-	["Get 26 {item:3357}"] = "",
+	["Get 26 {item:3357}"] = "26 {item:3357} besorgen",
 	-- plural, as words: Nature Protection Potions = {item:6052} Nature Protection Potion
 	["For 26 Nature Protection Potions."] = "",
 
 	-- Step 48: Get 26 Stranglekelp
 	-- {object:2045} Stranglekelp
-	["Get 26 {object:2045}"] = "",
+	["Get 26 {object:2045}"] = "26 {object:2045} besorgen",
 
 	-- Step 49: Train Artisan Alchemy
 	-- {skill:171} Alchemy
@@ -228,12 +228,12 @@ return {
 
 	-- Step 52: Get 15 Khadgar's Whisker
 	-- {object:2043} Khadgar's Whisker
-	["Get 15 {object:2043}"] = "",
+	["Get 15 {object:2043}"] = "15 {object:2043} besorgen",
 	["For 15 Elixirs of Greater Intellect."] = "",
 
 	-- Step 53: Get 15 Blindweed
 	-- {item:8839} Blindweed
-	["Get 15 {item:8839}"] = "",
+	["Get 15 {item:8839}"] = "15 {item:8839} besorgen",
 
 	-- Step 54: Learn Elixir of Greater Intellect
 	-- {spell:11465} Elixir of Greater Intellect
@@ -258,12 +258,12 @@ return {
 
 	-- Step 59: Get 10 Khadgar's Whisker
 	-- {object:2043} Khadgar's Whisker
-	["Get 10 {object:2043}"] = "",
+	["Get 10 {object:2043}"] = "10 {object:2043} besorgen",
 	["For 10 Elixirs of Greater Intellect."] = "",
 
 	-- Step 60: Get 10 Blindweed
 	-- {item:8839} Blindweed
-	["Get 10 {item:8839}"] = "",
+	["Get 10 {item:8839}"] = "10 {item:8839} besorgen",
 
 	-- Step 61: Learn Elixir of Greater Intellect
 	["Taught at 235, earlier in the guide."] = "",
@@ -273,7 +273,7 @@ return {
 
 	-- Step 63: Get 44 Sungrass
 	-- {item:8838} Sungrass
-	["Get 44 {item:8838}"] = "",
+	["Get 44 {item:8838}"] = "44 {item:8838} besorgen",
 	["For 44 Elixirs of Greater Defense."] = "",
 
 	-- Step 64: Buy Recipe: Elixir of Superior Defense · Soolie Berryfizz
