@@ -1896,8 +1896,9 @@ end
 -- and every name it leaves over start with one word ("Bloodscalp "), that
 -- row targets by the word instead: the client's /target takes a name by its
 -- start, so one line reaches every kind of them, in a fight too. Its goal's
--- other rows then try only their own names. Only for the target list's own
--- call (TL.keep): the target button and the step key get their names as
+-- other rows then try only their own names. Goals whose leftovers share no
+-- word spread them over their rows (TL.spread). Only for the target list's
+-- own call (TL.keep): the target button and the step key get their names as
 -- before, TL.group all false. TL.groupWord: that word, or nil.
 TL.group, TL.groupDone = {}, {}
 function TL.groupWord(name, more)
@@ -1926,8 +1927,37 @@ function TL.groups(list, n)
 						wipe(marks[j])
 					end
 				end
+			elseif #more[k] > 0 then
+				TL.spread(g, k)
 			end
 		end
+	end
+end
+
+-- The leftovers of goal g (every one of its rows holds them all, TL.extras)
+-- one row each, in turn from its first row to its last (k): a macro holds
+-- only two or three names after the row's own, so with every row trying the
+-- same ones first, the kinds past them were out of reach in a fight (#5305:
+-- more kinds than rows and no shared first word). Spread, five rows reach
+-- about ten of them, and a close one shows on its own row only.
+TL.spreadNames, TL.spreadMarks, TL.spreadRows = {}, {}, {}
+function TL.spread(g, k)
+	local more, marks, of, rows = TL.more, TL.moreMark, TL.goalOf, wipe(TL.spreadRows)
+	for j = 1, k do
+		if of[j] == g then rows[#rows + 1] = j end
+	end
+	local m = #rows
+	if m < 2 then return end
+	local names, flags = wipe(TL.spreadNames), wipe(TL.spreadMarks)
+	for p = 1, #more[k] do names[p], flags[p] = more[k][p], marks[k][p] end
+	for r = 1, m do
+		wipe(more[rows[r]])
+		wipe(marks[rows[r]])
+	end
+	for p = 1, #names do
+		local j = rows[(p - 1) % m + 1]
+		local at = #more[j] + 1
+		more[j][at], marks[j][at] = names[p], flags[p]
 	end
 end
 

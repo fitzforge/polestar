@@ -139,14 +139,35 @@ test('the last row of a goal whose leftovers share its first word targets them a
 	assert.deepEqual(others, [3, 3]);
 });
 
-test('leftovers that share no first word ride on every row of their goal as before (#4126)', () => {
+test('leftovers that share no first word go one to each row of their goal, so a fight reaches every kind (#4126, #5305)', () => {
+	const kinds = ['Ash Crawler', 'Bog Lurker', 'Cave Bat', 'Dune Snake', 'Elm Treant', 'Fen Toad', 'Gulch Rat', 'Hill Boar', 'Iron Golem', 'Jade Wyrm', 'Kelp Crab', 'Loam Mole']
+		.map(n => [n, '']);
+	const [list] = run(kinds, 'emit(rows())');
+	assert.deepEqual(names(list), kinds.slice(0, 5).map(k => k[0]));
+	const left = kinds.slice(5).map(k => k[0]);
+	for (const [i, row] of list.entries()) {
+		assert.match(row.macro, new RegExp(`^${CLEAR.replace(/[[\]]/g, '\\$&')}\\n/targetexact ${kinds[i][0]}\\n`));
+		assert.doesNotMatch(row.macro, /\/target \[noexists\]/);
+	}
+	// The macros are secure and fixed in a fight: each kind is on one of them.
+	for (const name of left) {
+		const holders = list.filter(row => row.macro.includes(`/targetexact [noexists] ${name}\n`));
+		assert.equal(holders.length, 1, `${name} rides on exactly one row`);
+	}
+	assert.match(list[0].macro, /\[noexists\] Fen Toad\n[^]*\[noexists\] Kelp Crab\n/);
+	assert.match(list[1].macro, /\[noexists\] Gulch Rat\n[^]*\[noexists\] Loam Mole\n/);
+	assert.match(list[4].macro, /\[noexists\] Jade Wyrm\n/);
+});
+
+test('leftovers of mixed first words are spread too, never grouped (#4126)', () => {
 	const [list] = run([
 		['Bloodscalp Warrior', ''], ['Bloodscalp Headhunter', ''], ['Bloodscalp Berserker', ''], ['Bloodscalp Axe Thrower', ''],
 		['Bloodscalp Scavenger', ''], ['Bloodscalp Hunter', ''], ['Skullsplitter Mystic', ''], ['Bloodscalp Witch Doctor', ''],
 	], 'emit(rows())');
 	assert.equal(list[4].name, 'Bloodscalp Scavenger');
-	for (const row of list) {
-		assert.doesNotMatch(row.macro, /\/target \[noexists\]/);
-		assert.match(row.macro, /\/targetexact \[noexists\] Bloodscalp Hunter\n/);
-	}
+	for (const row of list) assert.doesNotMatch(row.macro, /\/target \[noexists\]/);
+	assert.match(list[0].macro, /\/targetexact \[noexists\] Bloodscalp Hunter\n/);
+	assert.match(list[1].macro, /\/targetexact \[noexists\] Skullsplitter Mystic\n/);
+	assert.match(list[2].macro, /\/targetexact \[noexists\] Bloodscalp Witch Doctor\n/);
+	assert.doesNotMatch(list[3].macro, /\[noexists\]/);
 });
