@@ -191,7 +191,7 @@ return {
 
 	-- Step 34: Thunder Bluff: Morrowgrain Research
 	-- {npc:9076} Ghede · {item:11020} Evergreen Pouch · {item:11024} Evergreen Herb Casing · {quest:3761} Un'Goro Soil · {item:11040} Morrowgrain
-	["{npc:9076} takes the soil. The {item:11020} grows an {item:11024} from a seed packet and 2 {quest:3761} once every 10 minutes, and about one casing in three holds 1 to 5 {item:11040}, the rest common herbs."] = "",
+	["{npc:9076} takes the soil. The {item:11020} grows an {item:11024} from a seed packet and 2 {quest:3761} once every 10 minutes, and about one casing in three holds 1 to 5 {item:11040}, the rest common herbs."] = "{npc:9076} nimmt den Boden. Das {item:11020} wächst aus einem Saatgutpaket und 2 {quest:3761} zu einem {item:11024} alle 10 Minuten ein; etwa jeder dritte Behältnis hält 1 bis 5 {item:11040}, der Rest sind gewöhnliche Kräuter.",
 	-- {item:11020} Evergreen Pouch
 	["{item:11020}, 1 gold"] = "{item:11020}, 1 Gold",
 	-- {item:11022} Packet of Tharlendris Seeds
