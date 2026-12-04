@@ -45,7 +45,7 @@ return {
 	-- Step 7: Back to Orgrimmar
 	-- {area:1637} Orgrimmar
 	["Back to {area:1637}"] = "Zurück nach {area:1637}",
-	["Crossroads flight master"] = "Flugmeister am Wegekreuz",
+	["Crossroads flight master"] = "Flugmeister des Wegekreuzes",
 
 	-- Step 8: Belgrom Rockmaul
 	-- {npc:4485} Belgrom Rockmaul · {object:172958} Valley of Honor
