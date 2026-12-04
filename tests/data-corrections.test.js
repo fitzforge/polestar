@@ -904,6 +904,16 @@ test('The Crossroads stall that changes by the day gives no Auction House or ban
 	for (const npc of [258878, 258880]) assert.deepEqual(corrections.npcs[npc].set.roles, [], `npc ${npc}`);
 });
 
+// #5282: the repair reminder sent a Horde player in Tarren Mill to Zixil (3537), who walks the Southshore to Tarren
+// Mill road (data/npc-floors.json: players opened his window at 13 spots about 735 yd end to end) and was not there;
+// Ott (3539), the weaponsmith who stays in Tarren Mill, repairs. Nearby only leaves out wanderers that are rares.
+test('Zixil, who walks the Hillsbrad road, is no sell or repair stop (#5282)', () => {
+	assert.deepEqual(corrections.npcs[3537].set.roles, []);
+	const floors = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'npc-floors.json'), 'utf8')).npcs.filter((n) => n.npc === 3537);
+	const far = Math.max(...floors.flatMap((a) => floors.map((b) => Math.hypot(a.wx - b.wx, a.wy - b.wy))));
+	assert.ok(floors.length >= 5 && far > 500, `Zixil's recorded spots: ${floors.length}, ${Math.round(far)} yd apart`);
+});
+
 // #3032: Nearby services' nearest vendor led to Orphan Matron Nightingale, whose vendor flag carries only the
 // Children's Week foods; 36 people's recorded windows with her had no merchant window.
 test('Orphan Matron Nightingale is no everyday vendor (#3032)', () => {
