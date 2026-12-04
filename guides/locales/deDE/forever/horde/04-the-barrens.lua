@@ -32,7 +32,7 @@ return {
 
 	-- Step 5: Fly to Camp Taurajo
 	-- {area:378} Camp Taurajo
-	["Fly to {area:378}"] = "Flieg zum {area:378}",
+	["Fly to {area:378}"] = "Flieg nach {area:378}",
 	-- {area:378} Camp Taurajo · {npc:2995} Tal · {zone:1456} Thunder Bluff
 	["Fly to {area:378}: {npc:2995} on {zone:1456}'s central rise, or the Crossroads' wind rider master if you start this guide there."] = "Flieg zum {area:378}: {npc:2995} auf der mittleren Anhöhe von {zone:1456} oder der Windreitermeister im Wegekreuz, wenn du diesen Guide dort beginnst.",
 
