@@ -9,15 +9,18 @@
 --
 -- Only a new copy counts: what the bags held at login or at the last look
 -- is never offered, and neither is a piece just taken off. Left alone too: an
--- item a later step needs (QoL.Kept), one marked as junk, and a turn-in's
--- item QoL/Equip.lua is putting on itself. An offer whose item has left the
--- bags, or that stopped being an upgrade (something better went on), goes.
+-- item a later step needs (QoL.Kept), one marked as junk, a turn-in's item
+-- QoL/Equip.lua is putting on itself, and one a quest in the log hands over,
+-- known from the quest database (#5269). An offer whose item has left the
+-- bags, or that stopped being an upgrade (something better went on), goes;
+-- the bags are looked at again when a quest is accepted and when the quest
+-- database loads, so an offer for an item the quest handed over goes then.
 --
 -- Fires WEAR_OFFER when the offer shown changes.
 --
 -- Client: C_Item.GetItemInfoInstant (itemEquipLoc), C_Item.EquipItemByName
--- (ItemDocumentation); GetInventoryItemID; BAG_UPDATE_DELAYED,
--- PLAYER_EQUIPMENT_CHANGED.
+-- (ItemDocumentation); GetInventoryItemID; C_QuestLog (Compat.GetLogQuests);
+-- BAG_UPDATE_DELAYED, PLAYER_EQUIPMENT_CHANGED, QUEST_ACCEPTED.
 
 local ADDON, ns = ...
 local L = ns.L
@@ -62,13 +65,27 @@ local function equippable(id)
 	return type(loc) == "string" and loc ~= "" and loc ~= "INVTYPE_NON_EQUIP_IGNORE" and loc ~= "INVTYPE_BAG"
 end
 
+-- A quest in the log hands the item over (QuestDB.HandsOver): the quest's,
+-- not gear to keep, as the Enchanted Moonstalker Cloak A Lost Master hands
+-- over (#5269). Nothing while the quest database is not loaded; this never
+-- loads it.
+local function questHolds(id)
+	local Q = ns.QuestDB
+	if not (Q and Q.HandsOver) then return false end
+	for _, q in ipairs(ns.Compat.GetLogQuests()) do
+		if Q.HandsOver(q, id) then return true end
+	end
+	return false
+end
+
 local function leftAlone(id)
 	if declined(id) then return true end
 	if QoL.Kept and QoL.Kept(id) then return true end
 	local M = QoL.Marks
 	if M and M.Get(id) == "junk" then return true end
 	local E = QoL.Equip
-	return E and E.Pending and E.Pending(id) or false
+	if E and E.Pending and E.Pending(id) then return true end
+	return questHolds(id)
 end
 
 local function placed(G, link)
@@ -195,6 +212,10 @@ ns.OnLogin(Wear.Scan)
 ns.RegisterEvent("BAG_UPDATE_DELAYED", scanSoon)
 ns.RegisterEvent("PLAYER_EQUIPMENT_CHANGED", onEquipment)
 ns.On("ITEM_MARKS", scanSoon)
+-- An item a quest hands over can reach the bags before the quest is in the
+-- log, or before the quest database is loaded: look again at either.
+QoL.WhileOn("wearOffer", "QUEST_ACCEPTED", scanSoon)
+ns.On("QUESTDB_LOADED", scanSoon)
 ns.On("SETTING_CHANGED", function(path)
 	if path == "" or path == "qol" or path == "qol.wearOffer" or (type(path) == "string" and path:sub(1, 5) == "gear.") then announce() end
 end)
