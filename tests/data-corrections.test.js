@@ -1157,6 +1157,11 @@ test('Seeking the Kor Gem counts as done by An Underrated Talent; Zorbin sells a
 	assert.equal(corrections.npcs[8888].set.ghostOnly, true);
 });
 
+// #4705: Gaeriyan (Meet at the Grave) is seen only by the dead, so the death arrow leads to him, not the corpse.
+test('Gaeriyan is a ghost (#4705)', () => {
+	assert.equal(corrections.npcs[9299].set.ghostOnly, true);
+});
+
 // Everlast (#3301): Melizza offers her escort in the Maraudine camp, not along its path.
 test('Melizza Brimbuzzle stands only in the Maraudine camp (#3301)', () => {
 	for (const [x, y] of corrections.npcs[12277].set.spawns[1443].pts) assert.ok(x < 34.5 && y < 55, `${x},${y}`);
