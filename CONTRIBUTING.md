@@ -209,6 +209,7 @@ below.
 
   ```sh
   forge i18n guides sync    # guides/locales/<locale>/: the texts your change added, changed or removed
+                            # (--only forever/alliance/02-westfall: just the guides you changed)
   forge guide compile       # addon/Polestar_Guides*/ and each language's Texts.lua
   ```
 

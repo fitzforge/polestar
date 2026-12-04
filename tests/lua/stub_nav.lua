@@ -103,6 +103,17 @@ end
 function Compat.GetBindLocation() return nav.bind end
 function Compat.GetNpcID(unit) if unit == "npc" then return nav.npcUnit end end
 function Compat.IsShiftKeyDown() return stub.keys.shift end
+-- Whether map point (x, y) (live frame, 0-100) is explored, as Core/Compat.lua reads C_MapExplorationInfo: nil while
+-- nav.explored is nil (a client without the API), else nav.explored[map] == true (the whole map) or, a function,
+-- its answer for (x, y).
+nav.explored = nil
+function Compat.IsAreaExploredAt(map, x, y)
+	local e = nav.explored
+	if e == nil then return nil end
+	local m = e[map]
+	if type(m) == "function" then return m(x, y) and true or false end
+	return m == true
+end
 
 ---------------------------------------------------------------------------
 -- Travel: run speed, Hearthstone cooldown, the flight map
