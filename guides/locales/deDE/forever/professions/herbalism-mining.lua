@@ -71,7 +71,7 @@ return {
 	-- Step 13: Train Expert Herbalism
 	-- {skill:182} Herbalism
 	["Train Expert {skill:182}"] = "",
-	["Needs skill 125; no points past 150 without it."] = "",
+	["Needs skill 125; no points past 150 without it."] = "Braucht Skill 125; ohne ihn keine Punkte über 150.",
 
 	-- Step 14: Train Expert Mining
 	-- {skill:186} Mining
