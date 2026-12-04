@@ -218,7 +218,7 @@ return {
 	["The loose soil is north-east, west of Elbrim's farm, and each grave takes one memento."] = "",
 	-- {object:621813} Loose Soil (no name in this language: may be words) · {item:266148} Farmers' Mementos
 	-- plural, as words: Twilight Raiders = {npc:256952} Twilight Raider
-	["{object:621813}, west of Elbrim's farm: each grave takes one of the {item:266148} the Twilight Raiders drop"] = "{object:621813}，在埃尔布里姆农场以西：每个坟墓需要一个暮光袭击者掉落的{item:266148}",
+	["{object:621813}, west of Elbrim's farm: each grave takes one of the {item:266148} the Twilight Raiders drop"] = "{object:621813}在埃尔布林牧庄西边，每座坟墓需要一件暮光袭击者掉落的{item:266148}。",
 
 	-- Step 43: Apprentice Claire
 	-- {area:16723} Sunnyglade
