@@ -110,7 +110,7 @@ return {
 
 	-- Step 16: Branstock Khalder
 	-- {area:77} Anvilmar · {npc:786} Grelin Whitebeard · {npc:837} Branstock Khalder · {npc:1226} Maxan Anvol · {area:131} Kharanos
-	["{area:77} is on the way north from {npc:786}'s camp to the tunnel: {npc:837}, the priest trainer inside, sends priests of level 5 to {npc:1226} in {area:131}."] = "{area:77} liegt auf dem Weg von {npc:786}s Lager nach Norden zum Tunnel: {npc:837}, der Priesterlehrer drinnen, schickt Priester der Stufe 5 zu {npc:1226} in {area:131}.",
+	["{area:77} is on the way north from {npc:786}'s camp to the tunnel: {npc:837}, the priest trainer inside, sends priests of level 5 to {npc:1226} in {area:131}."] = "{area:77} liegt auf dem Weg von {npc:786}s Lager nach Norden zum Tunnel: {npc:837}, der Priesterlehrer darin, schickt Priester der Stufe 5 zu {npc:1226} in {area:131}.",
 	-- {npc:837} Branstock Khalder · {area:77} Anvilmar
 	["{npc:837}, inside {area:77}"] = "{npc:837}, in {area:77}",
 
@@ -247,7 +247,7 @@ return {
 
 	-- Step 40: Mountaineer Dolf
 	-- {npc:12427} Mountaineer Dolf · {area:131} Kharanos · {spell:613} Lesser Heal · {spell:1243} Power Word: Fortitude
-	["{npc:12427} kneels wounded on the ridge between two low walls just south of {area:131}, across the road from the hunter pet trainer, on the walk back from Rumbleshot's camp. Cast {spell:613} (Rank 2) on him, then {spell:1243}: Rank 1 of {spell:613} does not count."] = "{npc:12427} kniet verwundet auf dem Grat zwischen zwei niedrigen Mauern gleich südlich von {area:131}, gegenüber dem Tierlehrer für Jäger auf der anderen Straßenseite, auf dem Rückweg von Rumbleshots Lager. Wirke {spell:613} (Rang 2) auf ihn, dann {spell:1243}: Rang 1 von {spell:613} zählt nicht.",
+	["{npc:12427} kneels wounded on the ridge between two low walls just south of {area:131}, across the road from the hunter pet trainer, on the walk back from Rumbleshot's camp. Cast {spell:613} (Rank 2) on him, then {spell:1243}: Rank 1 of {spell:613} does not count."] = "{npc:12427} kniet verwundet auf dem Grat zwischen zwei niedrigen Mauern gleich südlich von {area:131}, gegenüber dem Tierausbilder der Jäger auf der anderen Straßenseite, auf dem Rückweg von Rumbleshots Lager. Wirk {spell:613} (Rang 2) auf ihn, dann {spell:1243}: Rang 1 von {spell:613} zählt nicht.",
 	-- {npc:12427} Mountaineer Dolf
 	["Heal and fortify {npc:12427}"] = "Heile und stärke {npc:12427}",
 
@@ -323,7 +323,7 @@ return {
 	-- Step 53: Frostmane Hold
 	-- {area:135} Frostmane Hold · {area:137} Brewnall Village
 	-- plural, as words: Frostmane Hideskinners = {npc:1122} Frostmane Hideskinner
-	["{area:135} is the troll cave in the hills south-west of {area:137}. Kill Headhunters at its mouth, then walk through the cave to its far end: Fully explore {area:135} ticks only in there, not on the hill above it.\nCareful: the Frostmane Hideskinners inside the Hold are level 9-10 and stand in pairs: pull them one at a time back to the mouth."] = "{area:135} ist die Trollhöhle in den Hügeln südwestlich von {area:137}. Töte Kopfjäger an ihrem Eingang und geh bis zum hinteren Ende der Höhle durch: 'Fully explore {area:135}' zählt nur dort drinnen, nicht auf dem Hügel darüber.\nVorsicht: Die Balgabzieher der Frostmane in der Feste sind Stufe 9-10 und stehen paarweise: Zieh sie einzeln zurück zum Eingang.",
+	["{area:135} is the troll cave in the hills south-west of {area:137}. Kill Headhunters at its mouth, then walk through the cave to its far end: Fully explore {area:135} ticks only in there, not on the hill above it.\nCareful: the Frostmane Hideskinners inside the Hold are level 9-10 and stand in pairs: pull them one at a time back to the mouth."] = "{area:135} ist die Trollhöhle in den Hügeln südwestlich von {area:137}. Töte Headhunters am Eingang, dann geh durch die Höhle bis zum anderen Ende: 'Vollständig erkunden: {area:135}' zählt nur drinnen, nicht auf dem Hügel darüber.\nVorsicht: Die Balgabzieher der Frostmane im Hold sind Stufe 9-10 und stehen paarweise: Ziehe sie einzeln zum Eingang zurück.",
 	-- {npc:1123} Frostmane Headhunter
 	["{npc:1123}, below ground"] = "{npc:1123}, unterirdisch",
 
@@ -380,7 +380,7 @@ return {
 	-- Step 66: Taming the Beast
 	-- {item:15908} Taming Rod · {area:131} Kharanos
 	-- plural, as words: Large Crag Boars = {npc:1126} Large Crag Boar · Snow Leopards = {npc:1201} Snow Leopard · Ice Claw Bears = {npc:1196} Ice Claw Bear
-	["Each of Grif Wildheart's quests comes with a {item:15908} for the beast he names, and the rod goes back to him at the {area:131} smithy. Large Crag Boars, Snow Leopards and Ice Claw Bears all roam the fields just south and east of {area:131}."] = "",
+	["Each of Grif Wildheart's quests comes with a {item:15908} for the beast he names, and the rod goes back to him at the {area:131} smithy. Large Crag Boars, Snow Leopards and Ice Claw Bears all roam the fields just south and east of {area:131}."] = "Jede Quest von Grif Wildheart gibt dir {item:15908}: Benutze sie an dem Tier, das er nennt, und bring die Rute dann zu ihm zur Schmiede in {area:131} zurück. Große Klippeneber, Schneeleoparden und Eisklauenbären streifen alle über die Felder gleich südlich und östlich von {area:131}.",
 	-- {npc:1231} Grif Wildheart
 	["{npc:1231}, at the smithy"] = "{npc:1231}, bei der Schmiede",
 	-- {npc:1126} Large Crag Boar · {item:15908} Taming Rod
@@ -452,7 +452,7 @@ return {
 	-- Step 90: Stonesplinter troggs
 	["Stonesplinter troggs"] = "Stonesplinter-Troggs",
 	-- plural, as words: Stonesplinter Scouts = {npc:1162} Stonesplinter Scout
-	["North of the post, west of the road: the Stonesplinter troggs and scouts camp in the hills. Both drop the Trogg Stone Teeth.\nCareful: pull the Stonesplinter Scouts and Troggs one at a time. Stay at the north edge of the valley; Headsplitter patrols the deeper camps."] = "Nördlich des Posts, westlich der Straße: die Stonesplinter-Troggs und -Späher lagern in den Hügeln. Beide lassen die Trogg Stone Teeth fallen.\nVorsicht: ziehe die Späher der Splittersteintroggs und Troggs einzeln. Bleib am Nordrand des Tals; Headsplitter patrouilliert durch die tiefer gelegenen Lager.",
+	["North of the post, west of the road: the Stonesplinter troggs and scouts camp in the hills. Both drop the Trogg Stone Teeth.\nCareful: pull the Stonesplinter Scouts and Troggs one at a time. Stay at the north edge of the valley; Headsplitter patrols the deeper camps."] = "Nördlich des Postens, westlich der Straße: die Splittersteintroggs und -Späher lagern in den Hügeln. Beide lassen die Trogg-Steinzähne fallen.\nVorsicht: zieh die Splittersteintroggs und -Späher einzeln. Bleib am Nordrand des Tals; Headsplitter patrouilliert durch die tiefer gelegenen Lager.",
 
 	-- Step 91: Linen for John Turner
 	-- {npc:6175} John Turner
@@ -508,7 +508,7 @@ return {
 
 	-- Step 97: Thelsamar
 	-- {area:144} Thelsamar · {npc:1340} Mountaineer Kadrell
-	["South down the road to {area:144}, finishing the ears, meat and ichor on the way. {npc:1340} walks the road through town."] = "Auf der Straße nach Süden nach {area:144}; erledige unterwegs die Ohren, das Fleisch und das Sekret. {npc:1340} läuft die Straße durch den Ort ab.",
+	["South down the road to {area:144}, finishing the ears, meat and ichor on the way. {npc:1340} walks the road through town."] = "Folge der Straße nach Süden nach {area:144} und erledige unterwegs die Ohren, das Fleisch und das Sekret. {npc:1340} geht auf der Straße durch den Ort.",
 
 	-- Step 98: The Reagent Pouch
 	-- {item:6652} Reagent Pouch
@@ -652,7 +652,7 @@ return {
 	-- {zone:1453} Stormwind
 	["Tram to {zone:1453}"] = "Tiefenbahn nach {zone:1453}",
 	-- {npc:12997} Monty · {zone:1455} Ironforge · {area:2257} Deeprun Tram · {npc:13018} Nipsy · {zone:1453} Stormwind
-	["{npc:12997} is on the {zone:1455} platform of the {area:2257}, and his brother {npc:13018} is at the {zone:1453} end. The tram has no map inside, so the city markers show the entrances, not the brothers."] = "",
+	["{npc:12997} is on the {zone:1455} platform of the {area:2257}, and his brother {npc:13018} is at the {zone:1453} end. The tram has no map inside, so the city markers show the entrances, not the brothers."] = "{npc:12997} steht auf der {zone:1455}-Plattform des {area:2257}, sein Bruder {npc:13018} am {zone:1453}-Ende. Die Straßenbahn hat innen keine Karte, daher zeigen die Stadtmarker die Eingänge, nicht die Brüder.",
 	-- {npc:12997} Monty · {zone:1455} Ironforge
 	["{npc:12997}, on the {zone:1455} platform"] = "{npc:12997}, auf dem Bahnsteig von {zone:1455}",
 	-- {npc:13016} Deeprun Rat · {item:17117} Rat Catcher's Flute
@@ -692,7 +692,7 @@ return {
 
 	-- Step 135: Defensive Stance
 	-- {npc:5480} Ilsa Corbin · {object:2100} Old Town · {zone:1455} Ironforge · {object:28027} Dwarven District · {npc:6089} Harry Burlguard · {npc:6090} Bartleby · {object:2152} Pig and Whistle Tavern · {quest:1638} A Warrior's Training · {quest:1639} Bartleby the Drunk
-	["{npc:5480} trains warriors in {object:2100}, near Osric's shop; the tram from {zone:1455} arrives in the {object:28027}, north of it. {npc:6089} and {npc:6090} stand together by the {object:2152} there. {npc:6090} fights you for his mug. If {npc:5480} doesn't offer {quest:1638}, go straight to {npc:6089}: he gives {quest:1639} without it."] = "{npc:5480} bildet Krieger in {object:2100} aus, nahe Osrics Laden; die Bahn aus {zone:1455} kommt in {object:28027} an, nördlich davon. {npc:6089} und {npc:6090} stehen dort zusammen bei {object:2152}. {npc:6090} kämpft mit dir um seinen Krug. Bietet {npc:5480} {quest:1638} nicht an, geh direkt zu {npc:6089}: Er gibt dir {quest:1639} auch ohne.",
+	["{npc:5480} trains warriors in {object:2100}, near Osric's shop; the tram from {zone:1455} arrives in the {object:28027}, north of it. {npc:6089} and {npc:6090} stand together by the {object:2152} there. {npc:6090} fights you for his mug. If {npc:5480} doesn't offer {quest:1638}, go straight to {npc:6089}: he gives {quest:1639} without it."] = "{npc:5480} bildet Krieger in {object:2100} aus, nahe Osrics Laden; die Bahn aus {zone:1455} kommt in {object:28027} an, nördlich davon. {npc:6089} und {npc:6090} stehen dort zusammen bei {object:2152}. {npc:6090} kämpft mit dir um seinen Krug. Falls {npc:5480} {quest:1638} nicht anbietet, geh direkt zu {npc:6089}: Er gibt dir {quest:1639} auch ohne sie.",
 
 	-- Step 136: Woo Ping
 	-- {spell:202} Two-Handed Swords · {npc:11867} Woo Ping · {object:2096} Trade District

@@ -101,8 +101,8 @@ return {
 
 	-- Step 19: Dragonmaw Shinbones
 	-- {spell:686} Shadow Bolt · {area:150} Menethil Harbor
-	["Shinbones drop only while the quest is in your log, and only about one in four tests sturdy, so 8 can take 30 or more kills. The Dragonmaw (26-30) run for help at 15%: Raiders net, Centurions shield-bash, Shadowwarders cast {spell:686} and Bonewarders raise skeletons. {area:150} is Alliance."] = "",
-	["from the Dragonmaw orcs"] = "",
+	["Shinbones drop only while the quest is in your log, and only about one in four tests sturdy, so 8 can take 30 or more kills. The Dragonmaw (26-30) run for help at 15%: Raiders net, Centurions shield-bash, Shadowwarders cast {spell:686} and Bonewarders raise skeletons. {area:150} is Alliance."] = "Shinbones fallen nur, solange die Quest in deinem Log ist, und nur etwa jeder vierte testet stabil, also können 8 über 30 oder mehr Kills dauern. Die Dragonmaw (26-30) rufen bei 15% um Hilfe: Räuber netzen, Centurionen Schildschlag, Schattenwärter werfen {spell:686} und Knochenwärter heben Skelette. {area:150} ist Allianz.",
+	["from the Dragonmaw orcs"] = "von den Dragonmaw-Orks",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back to {npc:5878} beside the road east of the {area:380}. {quest:1848} is the first piece; he then sends you to three crafters for the rest."] = "Zurück zu {npc:5878} Firegaze an der Straße östlich vom {area:380}. {quest:1848} ist das erste Teil; danach schickt er dich für den Rest zu drei Handwerkern.",
