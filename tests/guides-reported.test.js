@@ -20310,6 +20310,25 @@ test("forever/50-60/mount-hyjal.guide: Meta's report: Bethra'zel's marker is whe
 	assert.ok(Math.abs(goal.x - 58.6) < 0.5 && Math.abs(goal.y - 32.3) < 0.5, `Bethra'zel at ${goal.x},${goal.y}`);
 });
 
+// Found while fixing #4863: Exorcising Terrordale's censer point was the game map's numbers (14.5,25.5, among the
+// Terrordale Haunting Spirits) typed with no frame, so the guide read it in the Era frame, 77 yd from the nearest green
+// patch. It is now read as live, and the guide walks there from Stormwind: a step to Terrordale's western edge, where
+// the ride from the river arrives (the fly to Chillwind Camp before it is only for a character who knows that flight path).
+test("forever/collectibles/mounts/alliance/paladin-charger.guide: Exorcising Terrordale's censer point is among the Terrordale Haunting Spirits, with a way there (#4863's sweep)", { skip }, () => {
+	const list = goals('forever/collectibles/mounts/alliance/paladin-charger.guide');
+	const censer = list[at(list, 'use 18752 (Exorcism Censer)', (g) => g.t === 'use' && g.item === 18752)];
+	const { point } = makeProjector(data.mapFrames);
+	// A compiled goal's point is in the Era frame with `f: "e"` (typed in the guide), else in the live frame.
+	const where = (g) => point(g.map, g.x, g.y, g.f === 'e' ? null : 'l');
+	const way = list.find(({ goal, s }) => goal.t === 'goto' && s === censer.s - 1);
+	assert.ok(way && way.goal.map === 1423, 'the step before walks into the Eastern Plaguelands');
+	const patches = data.objects[179747].spawns[censer.goal.map];
+	const yd = Math.min(...patches.pts.map(([x, y]) => dist(where(censer.goal), point(censer.goal.map, x, y, patches.f === 'e' ? null : 'l'))));
+	assert.ok(yd <= 15, `within 15 yd of a Terrordale Haunting Spirit (${yd.toFixed(0)} yd)`);
+	const fly = list.find(({ goal, s }) => goal.t === 'fly' && s === censer.s - 2);
+	assert.ok(fly && fly.step.when.some((p) => p.k === 'taxi' && !p.neg), 'the flight to Chillwind Camp only with its flight path');
+});
+
 // #4551 (Scarylucky, 0.4.3.1): the Shadow Hold cultists drop Corrupted Soul Shards only while the player carries a
 // Cenarion Beacon, which Maybess Riverbreeze gives on asking once Cleansing Felwood is done. A Final Blow held a player
 // without one at its six shards; the shard line is optional (as on the Alliance side) and the tip says where the
