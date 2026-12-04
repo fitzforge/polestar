@@ -3,5 +3,7 @@ section: players
 ---
 - Target list: a goal from a pinned quest or a While you're here row lists the
   creatures that drop its item near you first, not the best droppers over the
-  whole world, so a Bloodscalp Ear row names the trolls around you (thanks
-  TTik3r, #4842).
+  whole world. When more kinds drop it than the list has rows and the rest
+  share a first name, the goal's last row targets all of them, in a fight too:
+  "Bloodscalp ×4" reaches every Bloodscalp troll left over and shows the one
+  that is close (thanks TTik3r, #4842).

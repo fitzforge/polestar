@@ -1,7 +1,8 @@
 'use strict';
 // The target list for a goal with more droppers than it has rows (#4842): a
 // goal with no sources of its own (a pinned quest's objective, an off-route
-// While you're here row) lists the droppers near the player first.
+// While you're here row) lists the droppers near the player first, and the
+// goal's last row targets the kinds left over by their shared first word.
 // Real Lua 5.1 modules through stdin, with the real quest database.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
@@ -11,8 +12,7 @@ const { findLua } = require('../tools/lib/lua');
 
 const FILES = { name: 'Polestar', files: [
 	'Core/Init.lua', 'Core/Compat.lua', 'Core/LuaChunks.lua', 'Core/Names.lua',
-	'Theme/Theme.xml', 'QoL/QoL.lua', 'QoL/Data.lua', 'QoL/Buttons.lua',
-	'QoL/Riding.lua', 'Quests/QuestDB.lua',
+	'Theme/Theme.xml', 'QoL/QoL.xml', 'Quests/QuestDB.lua',
 ] };
 
 // droppers: [name, spawns] best chance first; spawns: "map;frame;count;x;y;r..."
@@ -85,4 +85,68 @@ test('droppers with no spawn on the player\'s map keep their drop chance order',
 		['Fen Toad', ''],
 	], 'emit(rows())');
 	assert.deepEqual(names(list), ['Dune Snake', 'Ash Crawler', 'Bog Lurker', 'Cave Bat', 'Elm Treant']);
+});
+
+// Eight kinds that drop the ear, best chance first, none with a spawn.
+const BLOODSCALPS = ['Warrior', 'Headhunter', 'Berserker', 'Axe Thrower', 'Scavenger', 'Hunter', 'Mystic', 'Witch Doctor']
+	.map(n => [`Bloodscalp ${n}`, '']);
+const CLEAR = '/cleartarget [nocombat][dead]';
+
+test('the last row of a goal whose leftovers share its first word targets them all by that word, and shows the close one (#4842)', () => {
+	const [list, inFight, after, gone, pressed, others] = run(BLOODSCALPS, String.raw`
+		emit(rows())
+		-- In a fight a Bloodscalp Mystic comes close: the row shows it, and
+		-- its macro (secure) stays as it was.
+		q.combat(true)
+		q.units.nameplate2 = { name = "Bloodscalp Mystic" }
+		stub.fire("NAME_PLATE_UNIT_ADDED", "nameplate2")
+		stub.runTimers()
+		emit(rows()[5])
+		-- Out of the fight its exact line goes to the Mystic: the click
+		-- targets the one the row shows.
+		q.combat(false)
+		stub.runTimers()
+		emit(rows()[5])
+		-- Its plate goes: back to the word and its own name.
+		q.units.nameplate2 = nil
+		stub.fire("NAME_PLATE_UNIT_REMOVED", "nameplate2")
+		stub.runTimers()
+		emit(rows()[5])
+		-- A press on a living Bloodscalp Hunter moves on to the next Hunter
+		-- and keeps the word's line.
+		q.target = { name = "Bloodscalp Hunter" }
+		q.mouseClick(B.rows[5], "LeftButton")
+		emit(q.ran[#q.ran][2])
+		-- The other callers (target button, step key) see the leftovers on
+		-- every row of the goal, as before.
+		local more = select(5, B.TargetNames(nil, nil, true, true, 5))
+		emit({ #more[1], #more[5] })
+	`);
+	assert.equal(list.length, 5);
+	for (const [i, row] of list.slice(0, 4).entries()) {
+		assert.equal(row.macro, `${CLEAR}\n/targetexact ${BLOODSCALPS[i][0]}\n/cleartarget [dead]`, 'the goal\'s other rows try only their own names');
+	}
+	const own = `${CLEAR}\n/targetexact Bloodscalp Scavenger\n/cleartarget [dead]\n/target [noexists] Bloodscalp\n/cleartarget [dead]`;
+	assert.deepEqual(list[4], { name: 'Bloodscalp ×4', macro: own });
+	assert.deepEqual(inFight, { name: 'Bloodscalp Mystic', macro: own }, 'in a fight the close one shows; the macro is not rebuilt');
+	assert.deepEqual(after, {
+		name: 'Bloodscalp Mystic',
+		macro: `${CLEAR}\n/targetexact Bloodscalp Mystic\n/cleartarget [dead]\n/target [noexists] Bloodscalp\n/cleartarget [dead]`,
+	});
+	assert.deepEqual(gone, { name: 'Bloodscalp ×4', macro: own });
+	assert.match(pressed, /^\/targetexact Bloodscalp Hunter\n/);
+	assert.match(pressed, /\n\/target \[noexists\] Bloodscalp\n\/cleartarget \[dead\]$/);
+	assert.deepEqual(others, [3, 3]);
+});
+
+test('leftovers that share no first word ride on every row of their goal as before (#4126)', () => {
+	const [list] = run([
+		['Bloodscalp Warrior', ''], ['Bloodscalp Headhunter', ''], ['Bloodscalp Berserker', ''], ['Bloodscalp Axe Thrower', ''],
+		['Bloodscalp Scavenger', ''], ['Bloodscalp Hunter', ''], ['Skullsplitter Mystic', ''], ['Bloodscalp Witch Doctor', ''],
+	], 'emit(rows())');
+	assert.equal(list[4].name, 'Bloodscalp Scavenger');
+	for (const row of list) {
+		assert.doesNotMatch(row.macro, /\/target \[noexists\]/);
+		assert.match(row.macro, /\/targetexact \[noexists\] Bloodscalp Hunter\n/);
+	}
 });
