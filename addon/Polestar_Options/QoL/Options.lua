@@ -276,7 +276,7 @@ register(QOL, L["Quests"], L["Rewards, buttons and tracker"], {
 -- Tooltips: a reference to every setting that adds a line to a game tooltip,
 -- by what the tooltip is of, each with the link to its home (`essentials`,
 -- UI/Essentials.lua). A reference with no home registered is left out (the
--- talent plan while it is coming soon; Questie's lines without Questie).
+-- talent plan while it is coming soon).
 -- Each row's sample (UI/Options.lua, O.ShowSample): a game tooltip with the
 -- line the setting adds, in the words and colours its module writes it
 -- (Quests/Tooltips.lua, Gear/Tooltip.lua, Lookup/Spotter.lua, QoL/Marks.lua),
@@ -323,11 +323,9 @@ do
 		end,
 	}
 	-- Whether a setting's home is registered in this build: the talent plan's
-	-- only while it is out (Talents.SOON), Questie's lines while Polestar
-	-- has the setting (they come with their own change); every other always.
+	-- only while it is out (Talents.SOON); every other always.
 	local function homed(key)
 		if key:find("^talents%.") then return ns.Talents ~= nil and not ns.Talents.SOON end
-		if key == "qol.questTooltipsQuestie" then return ns.GetBaseDefault(key) ~= nil end
 		return true
 	end
 	-- The references of `list` ({ key, child }) whose home is registered.
@@ -343,7 +341,7 @@ do
 		if #controls > 0 then register(QOL, L["Tooltips"], name, controls) end
 	end
 	section(L["Quests"], { { "qol.questTooltips" }, { "qol.questDropChance", true }, { "qol.questTooltipsNpc", true },
-		{ "qol.questTooltipsReplace", true }, { "qol.questTooltipsQuestie", true } })
+		{ "qol.questTooltipsReplace", true } })
 	-- Items, mounts and the talent plan in one section: a section of one row
 	-- breaks the page's layout rules (ui_options).
 	section(L["Items"], { { "gear.tooltip" }, { "gear.pickTooltip" }, { "lookup.tooltip" }, { "qol.itemMarks" },
