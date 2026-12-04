@@ -10,7 +10,7 @@ return {
 	-- {skill:393} Skinning
 	["Learn {skill:393}"] = "Lerne {skill:393}",
 	-- {zone:2521} Zephras Isle
-	["No level needed; a {zone:2521} book teaches it too."] = "",
+	["No level needed; a {zone:2521} book teaches it too."] = "Keine Stufe nötig; auch ein Buch in {zone:2521} lehrt es.",
 
 	-- Step 2: Buy a Skinning Knife
 	-- {item:7005} Skinning Knife
@@ -24,7 +24,7 @@ return {
 	-- Step 4: Train Journeyman Skinning
 	-- {skill:393} Skinning
 	["Train Journeyman {skill:393}"] = "",
-	["Needs skill 50; starting-area trainers stop at 75."] = "",
+	["Needs skill 50; starting-area trainers stop at 75."] = "Fertigkeit 50 nötig; Trainer in Startgebieten hören bei 75 auf.",
 
 	-- Step 5: Skin beasts of level 1-15 until 75
 	["Skin beasts of level 1-15 until 75"] = "",
@@ -55,7 +55,7 @@ return {
 	-- Step 12: Train Artisan Skinning
 	-- {skill:393} Skinning
 	["Train Artisan {skill:393}"] = "",
-	["Needs skill 200; no points past 225 without it."] = "",
+	["Needs skill 200; no points past 225 without it."] = "Fertigkeit 200 nötig; ohne sie keine Punkte über 225.",
 
 	-- Step 13: Skin beasts of level 21-40 until 225
 	["Skin beasts of level 21-40 until 225"] = "",

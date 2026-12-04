@@ -10,7 +10,7 @@ return {
 	-- {skill:182} Herbalism
 	["Learn {skill:182}"] = "{skill:182} erlernen",
 	-- {zone:2521} Zephras Isle
-	["No level needed; a {zone:2521} book teaches it too."] = "",
+	["No level needed; a {zone:2521} book teaches it too."] = "Keine Stufe nötig; auch ein Buch in {zone:2521} lehrt es.",
 
 	-- Step 2: Turn on Find Herbs · Professions tab (K by default)
 	-- {spell:2383} Find Herbs
@@ -30,7 +30,7 @@ return {
 	-- Step 5: Train Journeyman Herbalism
 	-- {skill:182} Herbalism
 	["Train Journeyman {skill:182}"] = "",
-	["Needs skill 50; starting-area trainers stop at 75."] = "",
+	["Needs skill 50; starting-area trainers stop at 75."] = "Fertigkeit 50 nötig; Trainer in Startgebieten hören bei 75 auf.",
 
 	-- Step 6: Gather Peacebloom, Silverleaf, Earthroot and Mageroyal until 70
 	-- {item:2447} Peacebloom · {item:765} Silverleaf · {item:2449} Earthroot · {item:785} Mageroyal
