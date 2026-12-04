@@ -1672,8 +1672,13 @@ local function rowOf(view, c)
 	-- (f:Focus(key), optional); off them, the lights go out.
 	if not view.psSearch then
 		local function off() O.PreviewFocus(nil) end
-		w:HookScript("OnEnter", function() O.PreviewFocus(c.key) end)
-		w:HookScript("OnLeave", off)
+		if c.kind == "cards" then
+			w.psOnCardEnter = function() O.PreviewFocus(c.key) end
+			w.psOnCardLeave = off
+		else
+			w:HookScript("OnEnter", function() O.PreviewFocus(c.key) end)
+			w:HookScript("OnLeave", off)
+		end
 		for _, x in ipairs(extras or {}) do
 			-- Move stands for the row's own setting.
 			x:HookScript("OnEnter", function(self) O.PreviewFocus(self.psControl and self.psControl.key or c.key) end)
