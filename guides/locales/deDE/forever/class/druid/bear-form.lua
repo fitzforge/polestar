@@ -35,7 +35,7 @@ return {
 	-- {object:177525} Moonkin Stone
 	["The {object:177525}"] = "Der {object:177525}",
 	-- {object:177525} Moonkin Stone · {area:442} Auberdine · {item:15208} Cenarion Moondust
-	["The {object:177525} stands inside the nearest moonkin cave east of {area:442}: the northern of two small rock-pile caves where the {area:442} road meets the main north-south road. Moonkin (level 11-13) stand outside, and the cave is empty. The {item:15208} calls Lunaclaw (level 12-13), who stays three minutes, and the talk with her spirit afterwards, asking for the strength of her body and heart, is the credit. Another druid's Lunaclaw gives you the spirit too."] = "",
+	["The {object:177525} stands inside the nearest moonkin cave east of {area:442}: the northern of two small rock-pile caves where the {area:442} road meets the main north-south road. Moonkin (level 11-13) stand outside, and the cave is empty. The {item:15208} calls Lunaclaw (level 12-13), who stays three minutes, and the talk with her spirit afterwards, asking for the strength of her body and heart, is the credit. Another druid's Lunaclaw gives you the spirit too."] = "Der {object:177525} steht in der nächsten Moonkin-Höhle östlich von {area:442}: dem nördlichen von zwei kleinen Felshaufenhöhlen, wo die Straße von {area:442} die Haupt-Nord-Süd-Straße trifft. Moonkin (Stufe 11-13) stehen draußen, und die Höhle ist leer. Das {item:15208} ruft Lunaclaw (Stufe 12-13) herbei, die drei Minuten bleibt, und das Gespräch mit ihrem Geist danach, um die Stärke ihres Körpers und Herzens zu bitten, ist der Credit. Auch der Lunaclaw eines anderen Druiden gibt dir den Geist.",
 
 	-- Step 11: Body and Heart
 	-- {area:702} Rut'theran Village · {npc:4217} Mathrengyl Bearwalker
@@ -59,7 +59,7 @@ return {
 
 	-- Step 18: The Moonkin Stone
 	-- {object:177525} Moonkin Stone · {zone:1413} Barrens · {area:378} Camp Taurajo · {zone:1412} Mulgore · {item:15710} Cenarion Lunardust
-	["The {object:177525} stands in the {zone:1413} just south-west of {area:378}, by the road out of {zone:1412}. Level 20 Thunderheads roam close by. The {item:15710} calls Lunaclaw (level 12-13) for three minutes, and the talk with her spirit afterwards, asking for the strength of her body and heart, is the credit. After a death in the fight, Lunaclaw stays by the stone."] = "",
+	["The {object:177525} stands in the {zone:1413} just south-west of {area:378}, by the road out of {zone:1412}. Level 20 Thunderheads roam close by. The {item:15710} calls Lunaclaw (level 12-13) for three minutes, and the talk with her spirit afterwards, asking for the strength of her body and heart, is the credit. After a death in the fight, Lunaclaw stays by the stone."] = "Der {object:177525} steht in {zone:1413} knapp südwestlich von {area:378}, am Weg aus {zone:1412}. Stufe-20-Thunderheads streifen in der Nähe. Das {item:15710} ruft Lunaclaw (Stufe 12-13) für drei Minuten, und das Gespräch mit ihrem Geist danach, um die Stärke ihres Körpers und Herzens zu bitten, ist der Credit. Nach einem Tod im Kampf bleibt Lunaclaw am Stein.",
 
 	-- Step 19: Body and Heart
 	-- {npc:3033} Turak Runetotem · {area:1639} Elder Rise
