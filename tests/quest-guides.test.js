@@ -8,12 +8,13 @@ const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
 
 const FILES = ['Core/Core.xml', 'Theme/Theme.xml', 'Quests/Quests.xml', 'UI/UI.xml'];
+const LATER_TITLE = "Later Zone, the Forgotten Marshes & the Southern Foothills";
 
 const GUIDES = `
 Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
 Polestar.Set("behavior.suggestFrom", "test")
 Polestar.RegisterGuide({
-	id = "test/later", pack = "test", title = "Later Zone", minLevel = 30, maxLevel = 32,
+	id = "test/later", pack = "test", title = "${LATER_TITLE}", minLevel = 30, maxLevel = 32,
 	steps = {
 		{ goals = { { t = "kill", target = "Kobold Vermin", npc = 6, quest = 100, oi = 1, count = 5 } } },
 		{ goals = { { t = "turnin", quest = 100, title = "Pre-quest" } } },
@@ -56,17 +57,25 @@ emit({ rows = rows, none = #QG.For(999), other = #QG.For(200) })`);
 	assert.equal(out.other, 1);
 });
 
-test('AddLines: a "Polestar guides" heading and a line per guide, its levels and what it does', () => {
+test('quest tooltip wraps long guide names and puts their roles underneath (#5276)', () => {
 	const out = run(`GameTooltip:SetOwner(UIParent, "ANCHOR_RIGHT")
 GameTooltip:SetText("Pre-quest")
+local wrapped, add = {}, GameTooltip.AddLine
+function GameTooltip:AddLine(text, r, g, b, wrap)
+	if wrap then wrapped[#wrapped + 1] = text end
+	add(self, text, r, g, b, wrap)
+end
 local added = QG.AddLines(GameTooltip, 100)
-emit({ added = added, lines = GameTooltip.lines, none = QG.AddLines(GameTooltip, 999) })`);
+emit({ added = added, lines = GameTooltip.lines, wrapped = wrapped, none = QG.AddLines(GameTooltip, 999) })`);
 	assert.equal(out.added, true);
 	assert.equal(out.none, false);
 	const text = out.lines.join('\n');
 	assert.match(text, /Polestar guides/);
-	assert.match(text, /Early Zone \(10.12\) \| picks up/);
-	assert.match(text, /Later Zone \(30.32\) \| works, hands in/);
+	assert.match(text, /Early Zone \(10.12\)\n  picks up/);
+	const row = out.lines.findIndex((line) => line.includes(LATER_TITLE));
+	assert.match(out.lines[row], /\(30.32\)$/);
+	assert.equal(out.lines[row + 1], '  works, hands in');
+	assert.ok(out.wrapped.includes(out.lines[row]), 'the long name can wrap without being shortened');
 	assert.doesNotMatch(text, /Orc Zone/);
 });
 
