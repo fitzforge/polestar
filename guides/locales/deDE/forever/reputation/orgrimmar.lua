@@ -106,7 +106,7 @@ return {
 	-- {faction:76} Orgrimmar · {npc:4949} Thrall · {npc:3216} Neeru Fireblade
 	["{faction:76}: {npc:4949} and {npc:3216}"] = "{faction:76}: {npc:4949} und {npc:3216}",
 	-- {npc:3216} Neeru Fireblade · {object:172960} Cleft of Shadow
-	["{npc:3216} is in the {object:172960}, and his whole story counts once he is told he may speak openly."] = "",
+	["{npc:3216} is in the {object:172960}, and his whole story counts once he is told he may speak openly."] = "{npc:3216} ist im {object:172960}, und seine ganze Geschichte zählt, sobald er erfährt, dass er offen sprechen darf.",
 	-- {npc:3216} Neeru Fireblade
 	["{npc:3216}: hear him out"] = "{npc:3216}: hör ihn an",
 
@@ -335,7 +335,7 @@ return {
 	-- {npc:8578} Magus Rimtori
 	["{npc:8578}'s camp"] = "Lager von {npc:8578}",
 	-- {object:151286} Kaldorei Tome of Summoning · {quest:3505} Betrayed · {npc:8578} Magus Rimtori
-	["The {object:151286} is the book inside the ring of stone pillars. For {quest:3505}, breaking the crystals around the circle brings a guard, then {npc:8578}."] = "",
+	["The {object:151286} is the book inside the ring of stone pillars. For {quest:3505}, breaking the crystals around the circle brings a guard, then {npc:8578}."] = "Das {object:151286} ist das Buch im Ring aus Steinpfeilern. Für {quest:3505} lösen die Kristalle um den Kreis einen Wächter aus, dann {npc:8578}.",
 	-- {npc:8578} Magus Rimtori
 	["Find {npc:8578}'s camp"] = "Finde das Lager von {npc:8578}",
 	-- {object:151286} Kaldorei Tome of Summoning
