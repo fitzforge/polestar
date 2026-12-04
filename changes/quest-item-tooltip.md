@@ -5,11 +5,7 @@ section: players
   the quest's level before its name and colour the name by difficulty (grey,
   green, yellow, orange, red). An item a quest in your log handed you says
   "In your quest log" or "Turn in" beside that quest, and a leftover quest
-  item names the quests you handed in for it. With Questie, the new setting
-  Replace Questie's quest lines (under Quest tooltips) shows each quest once:
-  Questie leaves out its lines for the quests Polestar names (in a group
-  only its quest giver and turn-in lines: the rest show your party's
-  progress). (thanks Olivia)
+  item names the quests you handed in for it. (thanks Olivia)
 - Leftover quest items (#4272): the red bag border now also marks a quest
   item whose quest is grey for you, one you abandoned or never took (unless
   the item begins it), or one not for your character, as long as no guide

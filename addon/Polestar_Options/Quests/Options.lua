@@ -92,8 +92,6 @@ if Q then
 				{ kind = "toggle", key = "qol.questTooltipsReplace", label = L["Replace the game's quest lines"], disabled = tooltipsOff, child = true,
 					search = "duplicate, twice, double, native, blizzard",
 					help = L["On mobs and objects, leave out the game's own lines for the quests these tooltips name, so each quest shows once. In a group the game's lines stay: they show your party's progress."] },
-				-- At home under Integrations > Questie (UI/GuideOptions.lua); here a link to it.
-				Ref("toggle", "qol.questTooltipsQuestie", { child = true, disabled = tooltipsOff, needs = function() return ns.Compat.AddOnPresent("Questie") end }),
 				{ kind = "toggle", key = "qol.nameplateIcons", label = L["Nameplate icons"], disabled = dbOff, search = "nameplates, quest mobs, plates, progress",
 					help = L["Show a quest icon and your progress, like 3/10, on nameplates of mobs you still need."] },
 				{ kind = "dropdown", key = "qol.nameplateIconSide", label = L["Nameplate icon position"], disabled = platesOff, child = true,
