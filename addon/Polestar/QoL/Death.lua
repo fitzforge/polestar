@@ -43,7 +43,9 @@
 -- Spirit Healer. Only the live step's own goals count, so no other step takes
 -- the arrow off the corpse (#1382), and only an NPC on the ghost's continent: a
 -- ghost cannot get to another. While it is held, the corpse-or-healer choice
--- behind it moves nothing.
+-- behind it moves nothing, and the note is said once for each such NPC. With
+-- Lookup off and the Codex not loaded (as for an entrance), no NPC is known to
+-- be one and the arrow stays on the corpse.
 --
 -- Client: UnitIsGhost, C_DeathInfo.GetCorpseMapPosition, GetUnitSpeed,
 -- C_UnitAuras.GetPlayerAuraBySpellID (AuraData.duration), IsInInstance,
@@ -226,7 +228,8 @@ end
 local advice = {}
 local current          -- "corpse" | "healer" | nil
 local mine             -- the Nav target we hold
-local heldGhost        -- the goal at a ghost-only NPC the arrow is held on instead ("row:npc"), nil when on the corpse or the Spirit Healer
+local heldGhost        -- the goal at a ghost-only NPC the arrow is held on instead ("step:row:npc"), nil when on the corpse or the Spirit Healer
+local heldNpc          -- that NPC: its note is not said again for its next goal
 local heldX, heldY     -- the Spirit Healer it holds (world yards): a nearer one the advice names moves it (#3610)
 local ticker
 local noted = false
@@ -272,20 +275,31 @@ local function noteFor(a)
 	return format(L["Resurrect at the Spirit Healer (%s)."], D(a.healerYards))
 end
 
--- The open accept or hand-in of the current step at an NPC only the dead see
--- (Codex ghostOnly), as its goal's row in the step's view: nil when there is none.
--- One on another continent than the ghost's (`pc`) is out of its reach.
+-- Whether the Codex marks the NPC seen only by the dead: read only while it is
+-- loaded or Lookup is on, as for Death.EntranceOf.
+local function seenOnlyByDead(id)
+	local C = ns.Codex
+	if not (C and C.Npc) then return false end
+	if not (C.IsLoaded and C.IsLoaded()) and not (ns.Get("lookup.enabled") and C.Load and C.Load()) then return false end
+	local npc = C.Npc(id)
+	return npc and npc.ghostOnly and true or false
+end
+
+-- The open accept or hand-in of the current step at an NPC only the dead see, as
+-- its goal's row in the step's view, and its key ("step:row:npc"): nil when
+-- there is none. One on another continent than the ghost's (`pc`) is out of its
+-- reach.
 local function ghostGoal(pc)
-	local E, C = ns.Engine, ns.Codex
+	local E = ns.Engine
 	local step = E and E.GetStepIndex and E.GetStepIndex()
-	if not (step and C and C.Npc and E.GetStepView) then return nil end
+	if not (step and E.GetStepView) then return nil end
 	local view = E.GetStepView(step, true)
 	if not (view and view.status == "current") then return nil end
 	for _, g in ipairs(view.goals) do
 		if (g.t == "accept" or g.t == "turnin") and (g.status == "active" or g.status == "pending")
-			and g.npc and g.map and g.x and g.y then
-			local npc = C.Npc(g.npc)
-			if npc and npc.ghostOnly and ns.Compat.MapToWorld(g.map, g.x, g.y, g.f) == pc then return g end
+			and g.npc and g.map and g.x and g.y
+			and seenOnlyByDead(g.npc) and ns.Compat.MapToWorld(g.map, g.x, g.y, g.f) == pc then
+			return g, step .. ":" .. g.index .. ":" .. g.npc
 		end
 	end
 	return nil
@@ -294,17 +308,16 @@ end
 local function point(a)
 	local Nav = ns.Nav
 	if not (Nav and Nav.Hold) then return end
-	local gg = a.ghost
-	local key = gg and (gg.index .. ":" .. gg.npc) or nil
-	-- The same ghost-only NPC still held: the choice behind it may swap, the point stays.
+	local gg, key = a.ghost, a.ghostKey
+	-- The same goal still held: the choice behind it may swap, the point stays.
 	if mine and key and key == heldGhost then current = a.choice; return end
 	if mine and a.choice == current and key == heldGhost and (a.choice ~= "healer" or (heldX == a.healerWX and heldY == a.healerWY)) then return end
 	local C = ns.Compat
-	heldGhost = nil
+	heldGhost, heldNpc = nil, nil
 	if gg then
 		mine = Nav.Hold(gg.map, gg.x, gg.y, gg.text, gg.f, gg.z)
 		if mine then
-			heldGhost = key
+			heldGhost, heldNpc = key, gg.npc
 			heldX, heldY = nil, nil
 			current = a.choice
 			return
@@ -361,7 +374,7 @@ local function insideAdvice(name)
 	advice.choice, advice.via = "inside", name
 	advice.note = format(L["Your corpse is inside %s: run back in through its entrance."], name)
 	local changed = current ~= "inside"
-	heldGhost = nil
+	heldGhost, heldNpc = nil, nil
 	local Nav = ns.Nav
 	if (changed or not mine) and Nav and Nav.HoldNothing then mine = Nav.HoldNothing() end
 	if ns.Pins and ns.Pins.ClearLayer then ns.Pins.ClearLayer(LAYER) end
@@ -408,12 +421,12 @@ function Death.Update()
 	advice.corpseZ = not via and cc and corpseFloor(cc, cwx, cwy) or nil
 	advice.healerC, advice.healerWX, advice.healerWY = hc, hwx, hwy
 	advice.healerMap, advice.healerEX, advice.healerEY = hmap, hx, hy
-	advice.ghost = ghostGoal(pc)
+	advice.ghost, advice.ghostKey = ghostGoal(pc)
 	advice.note = advice.ghost
 		and format(L["%s is seen only by the dead: the arrow leads there first. Your corpse is marked on the map."], advice.ghost.npcName or advice.ghost.subject or L["NPC"])
 		or noteFor(advice)
-	local key = advice.ghost and advice.ghost.index .. ":" .. advice.ghost.npc or nil
-	local changed = key ~= heldGhost or (not key and choice ~= current)
+	local npc = advice.ghost and advice.ghost.npc or nil
+	local changed = npc ~= heldNpc or (not npc and choice ~= current)
 	point(advice)
 	pins(advice)
 	if not noted or changed then
@@ -437,7 +450,7 @@ local function release()
 	-- What the arrow guided to underneath (the guide's step, or a point picked
 	-- before dying on the same step) shows again.
 	if mine and Nav and Nav.Unhold then Nav.Unhold() end
-	mine, current, noted, heldX, heldY, heldGhost = nil, nil, false, nil, nil, nil
+	mine, current, noted, heldX, heldY, heldGhost, heldNpc = nil, nil, false, nil, nil, nil, nil
 	if ns.Pins and ns.Pins.ClearLayer then ns.Pins.ClearLayer(LAYER) end
 	pinned.choice, pinned.hx, pinned.cx = nil, nil, nil
 end
