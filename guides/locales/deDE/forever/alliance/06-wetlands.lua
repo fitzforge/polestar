@@ -165,7 +165,7 @@ return {
 	["Goaz Warders"] = "Goazwärter",
 	-- {item:279996} Goaz Stone · {npc:270892} Goaz Warder
 	-- plural, as words: Goaz Warders = {npc:270892} Goaz Warder
-	["The Goaz Warders stand just west of Whelgar's camp, and his {item:279996} works beside one.\n{npc:270892} is elite: grouping up is advised."] = "",
+	["The Goaz Warders stand just west of Whelgar's camp, and his {item:279996} works beside one.\n{npc:270892} is elite: grouping up is advised."] = "Die Goaz-Wächter stehen direkt westlich von Whelgars Lager, und sein {item:279996} funktioniert neben einem.\n{npc:270892} ist Elite: es ist ratsam, sich zu gruppieren.",
 
 	-- Step 31: Prospector Whelgar
 	["Below ground"] = "Unter der Erde",
@@ -513,7 +513,7 @@ return {
 	-- Step 96: Mystral Lake
 	-- {npc:3885} Sentinel Velene Starstrike · {area:420} Silverwind Refuge · {area:421} Mystral Lake · {npc:3897} Krolg · {npc:12759} Tideress
 	-- plural, as words: Befouled Water Elementals = {npc:3917} Befouled Water Elemental
-	["{npc:3885} is at {area:420} on the east shore of {area:421}, just north of the road to {npc:3897}. Befouled Water Elementals wade in the lake, and {npc:12759}, a level 27 water elemental among them, also drops the bracers."] = "",
+	["{npc:3885} is at {area:420} on the east shore of {area:421}, just north of the road to {npc:3897}. Befouled Water Elementals wade in the lake, and {npc:12759}, a level 27 water elemental among them, also drops the bracers."] = "{npc:3885} steht bei {area:420} am östlichen Ufer von {area:421}, direkt nördlich der Straße zu {npc:3897}. Verfluchte Wasser-elemente waten im See, und {npc:12759}, ein Wasser-element der Stufe 27 unter ihnen, lässt auch die Armreifen fallen.",
 	-- {item:5456} Divining Scroll
 	-- plural, as words: Intact Elemental Bracers = {item:12220} Intact Elemental Bracer
 	["Kill the elementals for 5 Intact Elemental Bracers, then use the {item:5456}"] = "Töte die Elementare für 5 intakte Elementararmschienen und benutze dann {item:5456}",
