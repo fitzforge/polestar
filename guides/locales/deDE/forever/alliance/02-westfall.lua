@@ -342,7 +342,7 @@ return {
 	["{npc:7232}, {object:28027}: for his brother in {area:442}"] = "{npc:7232}, {object:28027}: für seinen Bruder in {area:442}",
 
 	-- Step 68: Gelman Stonehand
-	["talk to the trainer"] = "sprich mit dem Lehrer",
+	["talk to the trainer"] = "Sprich mit dem Lehrer",
 
 	-- Step 71: Jennea Cannon
 	-- {npc:5497} Jennea Cannon · {quest:1861} Mirror Lake
