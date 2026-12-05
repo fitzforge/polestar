@@ -403,7 +403,8 @@ fn reset_all_leaves_every_control_at_its_default_and_the_window_s_state_alone() 
 		end
 		stub.advance(0.1)
 		-- State that is no setting (per character: the pause, the arrow kept while hidden, answers, restock amounts)
-		-- is not Reset all's.
+		-- is not Reset all's. A control that shows settings (c.watch: the Play style over its switches) reads what
+		-- they read, checked above as settings.
 		for _, c in ipairs(list) do if not c.key then state[c] = current(c) end end
 		Polestar.ResetSettings()
 		stub.advance(0.1)
@@ -411,7 +412,7 @@ fn reset_all_leaves_every_control_at_its_default_and_the_window_s_state_alone() 
 		for _, c in ipairs(list) do
 			if c.key and not c.get then
 				if not same(Polestar.Get(c.key), Polestar.GetDefault(c.key)) then bad[#bad + 1] = idOf(c) .. " reads " .. show(Polestar.Get(c.key)) end
-			elseif not c.key and not GAME[idOf(c)] and c.page and O.GroupOf(c.page.key) ~= "look" then
+			elseif not c.key and not c.watch and not GAME[idOf(c)] and c.page and O.GroupOf(c.page.key) ~= "look" then
 				if not same(current(c), state[c]) then bad[#bad + 1] = idOf(c) .. " (state) reads " .. show(current(c)) .. ", it held " .. show(state[c]) end
 			end
 		end

@@ -234,19 +234,25 @@ register(QUESTING, L["Rewards & gear"], L["Quest rewards"], {
 
 -- The play style (Core/Automation.lua: Guided, Free mode), Install's first
 -- choice, as one pick over the switches under it; Custom while they match none.
+-- Automation is read when the row is drawn or a setting changes, as the other
+-- rows here reach core (ns.UI, ns.Fire), not as this file loads. No reset of
+-- its own (set(nil) writes nothing): two of its switches live on other pages
+-- (Guide > Automation, Quality of Life > Game), which a reset of this page
+-- leaves to them; picking Guided puts every one back.
 local function playStyle()
-	local A = ns.Automation
-	local watch = {}
-	for _, s in ipairs(A.STYLES) do
-		for k in pairs(s.set) do watch[k] = true end
-	end
+	-- The switches the styles set: the row repaints when one of them changes.
+	local watch = setmetatable({}, { __index = function(_, k)
+		for _, s in ipairs(ns.Automation.STYLES) do
+			if s.set[k] ~= nil then return true end
+		end
+	end })
 	return { kind = "dropdown", label = L["Play style"], watch = watch,
 		help = L["Sets the switches below in one go. Free mode turns off accepting, turning in and the NPC chat helpers; Guided puts them back. Free mode itself starts from its own page."],
 		search = "play style, preset, free mode, guided, automation, hands on, manual, defaults",
-		get = function() return A.StyleOf() or "custom" end,
-		set = function(v) if v ~= "custom" then A.ApplyStyle(v) end end,
+		get = function() return ns.Automation.StyleOf() or "custom" end,
+		set = function(v) if v ~= nil and v ~= "custom" then ns.Automation.ApplyStyle(v) end end,
 		choices = function()
-			local out = {}
+			local A, out = ns.Automation, {}
 			for _, s in ipairs(A.STYLES) do out[#out + 1] = { value = s.value, label = (A.StyleText(s.value)) } end
 			if not A.StyleOf() then out[#out + 1] = { value = "custom", label = L["Custom"], disabled = true } end
 			return out

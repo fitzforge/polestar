@@ -95,7 +95,7 @@ emit(r)`,
 	assert.notEqual(out.again, 'Start Free mode');
 });
 
-test('Settings > Questing has the Play style dropdown: the style in use, Custom while none matches, a pick writes it', () => {
+test('Settings > Questing has the Play style dropdown: the style in use, Custom while none matches, a pick writes it, a reset leaves other pages alone', () => {
 	const [out] = runAddon({
 		stubs: ['stub_world.lua', 'stub_ui.lua'],
 		saved: { Polestar: 'PolestarDB = { settings = {}, optionsLayout = "grouped" }' },
@@ -121,6 +121,14 @@ c.set("custom")
 r.unchanged = Polestar.Get("qol.stepGossip")
 c.set("free")
 r.free, r.freeGet = snap(), c.get()
+-- A reset (right-click, the section's or the page's) writes nothing through the row: the page's own switches go
+-- back, the two homed on other pages stay, and Undo brings back the style it showed.
+c.set(nil)
+r.reset = snap()
+for _, x in ipairs(O.AllControls()) do if x.label == "Play style" then O.ResetPage(x.page) end end
+r.page, r.pageGet = snap(), c.get()
+O.Undo()
+r.undone, r.undoneGet = snap(), c.get()
 emit(r)`,
 	}).emitted;
 	assert.equal(out.found, true);
@@ -131,4 +139,9 @@ emit(r)`,
 	assert.equal(out.unchanged, false, 'Custom writes nothing');
 	assert.deepEqual(out.free, all(false));
 	assert.equal(out.freeGet, 'free');
+	assert.deepEqual(out.reset, all(false), 'its own reset writes nothing');
+	assert.deepEqual(out.page, { ...all(true), 'behavior.closeSkipped': false, 'qol.instantQuestText': false }, 'Reset page leaves the other pages\' switches');
+	assert.equal(out.pageGet, 'custom');
+	assert.deepEqual(out.undone, all(false), 'Undo brings every switch back');
+	assert.equal(out.undoneGet, 'free');
 });
