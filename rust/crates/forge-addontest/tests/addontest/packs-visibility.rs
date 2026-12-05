@@ -307,11 +307,7 @@ fn multi_pack_suggestions_put_each_pack_s_top_guide_first_polestar_winning_ties_
 	);
 	assert_eq!(out["selected"], json!(["joe", "guides"]));
 	assert_eq!(out["top"], out["suggestions"][0], "Guides.Suggest() matches Suggestions()[1]");
-	assert_eq!(
-		out["suggestions"],
-		json!(["forever/horde", "joe/a", "forever/horde2", "joe/b"]),
-		"each ticked pack's #1 comes first (Polestar winning equal ties), then the rest"
-	);
+	assert_eq!(out["suggestions"], json!(["forever/horde", "joe/a", "forever/horde2", "joe/b"]), "each ticked pack's #1 comes first (Polestar winning equal ties), then the rest");
 }
 
 #[test]
