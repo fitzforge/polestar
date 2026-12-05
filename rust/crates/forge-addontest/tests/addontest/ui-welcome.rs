@@ -495,7 +495,7 @@ fn the_targeting_page_picks_how_the_target_button_helps_each_card_writing_its_se
 	assert!(!out["without"].as_array().unwrap().contains(&json!("How should targeting work?")), "no QoL, no page: {}", out["without"]);
 	assert_eq!(out["names"], json!(["A list of names", "One button", "Just a key"]));
 	assert_eq!(out["chosen"], "A list of names", "the defaults: the list");
-	assert_eq!(out["badge"], "Most players");
+	assert_eq!(out["badge"], "Popular");
 	assert_eq!(out["key3"], json!([false, "targeting"]), "Just a key turns the button off; the page waits a beat");
 	assert_eq!(out["turned"], "helpers");
 	assert_eq!(out["one"], json!([true, true]));

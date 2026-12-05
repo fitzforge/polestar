@@ -543,9 +543,9 @@ end
 -- Pick cards ------------------------------------------------------------------
 
 -- A pick page's answers side by side, each a card: an inset night with its
--- picture (MEDIA_H tall), a badge in the
--- night's corner where one is due and the number key that picks it in the
--- other, its name and what it does; the one in use on the selected wash in
+-- picture (MEDIA_H tall) and the number key that picks it in the corner,
+-- its name, a badge under it where one is due, and what it does; the one in
+-- use on the selected wash in
 -- the accent outline, an accent edge along its foot. A click writes the
 -- answer (pk.choose), shows it chosen and PICK_BEAT later (at once under
 -- reduced motion) turns to the next page, unless the player moved on since.
@@ -605,10 +605,7 @@ local function pickCard(p, pk, w, spec)
 	c.Key = W.Text(m, "caption", "textMuted")
 	c.Key:SetPoint("TOPRIGHT", m, "TOPRIGHT", -7, -5)
 	c.Key:SetText(tostring(#pk.cards + 1))
-	if spec.badge then
-		c.Chip = W.Chip(m)
-		c.Chip:SetPoint("TOPLEFT", m, "TOPLEFT", 6, -6)
-	end
+	if spec.badge then c.Chip = W.Chip(c) end
 	c.Title = para(c, "heading", "text", w - 24, 2)
 	c.Title:SetText(spec.name)
 	c.Desc = para(c, "note", "textMuted", w - 24, 3)
@@ -640,8 +637,12 @@ local function layPicks(pk, y)
 	local mediaH = MEDIA_H
 	local textH = 0
 	for _, c in ipairs(pk.cards) do
-		if c.psBadge then W.SetChip(c.Chip, c.psBadge, "accent") end
-		textH = max(textH, c.Title:GetStringHeight() + 4 + c.Desc:GetStringHeight())
+		local h = c.Title:GetStringHeight() + 4 + c.Desc:GetStringHeight()
+		if c.psBadge then
+			W.SetChip(c.Chip, c.psBadge, "accent")
+			h = h + W.CHIP_H + 6
+		end
+		textH = max(textH, h)
 	end
 	for i, c in ipairs(pk.cards) do
 		place(c, (i - 1) * (w + PICK_GAP), y)
@@ -651,7 +652,13 @@ local function layPicks(pk, y)
 		c.Title:ClearAllPoints()
 		c.Title:SetPoint("TOPLEFT", c, "TOPLEFT", 12, -(6 + mediaH + 10))
 		c.Desc:ClearAllPoints()
-		c.Desc:SetPoint("TOPLEFT", c.Title, "BOTTOMLEFT", 0, -4)
+		if c.psBadge then
+			c.Chip:ClearAllPoints()
+			c.Chip:SetPoint("TOPLEFT", c.Title, "BOTTOMLEFT", 0, -4)
+			c.Desc:SetPoint("TOPLEFT", c.Chip, "BOTTOMLEFT", 0, -6)
+		else
+			c.Desc:SetPoint("TOPLEFT", c.Title, "BOTTOMLEFT", 0, -4)
+		end
 		paintPick(c)
 	end
 	return y + 6 + mediaH + 10 + textH + 12
@@ -1293,7 +1300,7 @@ PAGES[#PAGES + 1] = {
 			end }
 		F.Picks.targeting = pk
 		local w = floor((CW - PICK_GAP * 2) / 3)
-		local list = pickCard(p, pk, w, { value = "list", name = L["A list of names"], badge = L["Most players"],
+		local list = pickCard(p, pk, w, { value = "list", name = L["A list of names"], badge = L["Popular"],
 			desc = L["A row for each name the step needs, with its face and count. Click one to target it."] })
 		listMini(list.Media.Art, w - 12)
 		local one = pickCard(p, pk, w, { value = "simple", name = L["One button"],
