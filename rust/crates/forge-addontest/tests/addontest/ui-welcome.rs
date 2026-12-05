@@ -411,16 +411,17 @@ fn the_pages_with_the_stops_name_the_step_dots_back_the_usual_continue_and_the_s
 				finish = F.Finish:IsShown(), start = F.Start:IsShown(), browse = F.Browse:IsVisible() }
 			if i == 1 then F.Picks.welcome.cards[1]:Click(); stub.advance(0.5) elseif i < 3 then F.Next:Click() end
 		end
-		local height = F:GetHeight()
-		local tallest = 0
-		for _, k in ipairs(keys) do local P = F.pages[k]; tallest = math.max(tallest, P.Hero:GetHeight() + P.Body:GetHeight() + 24) end
+		local function own(k) local P = F.pages[k]; return math.ceil(P.Hero:GetHeight() + P.Body:GetHeight() + 24) + 56 + 2 end
+		local height, top = F:GetHeight(), F:GetTop()
+		local fits = math.abs(height - own("finish")) < 0.01
 		F.Back:Click()
-		local back = { key = key(), height = F:GetHeight() }
+		local point, _, _, _, y = F:GetPoint(1)
+		local back = { key = key(), fits = math.abs(F:GetHeight() - own("look")) < 0.01, top = point == "TOP" and math.abs(y - top) < 0.01 }
 		for _ = 1, 3 do F.Back:Click() end
 		local first = key()
 		stub.advance(1)
-		emit({ keys = keys, steps = steps, texts = texts, marks = marks, buttons = buttons, height = height, back = back, first = first,
-			fits = math.abs(height - (math.ceil(tallest) + 56 + 2)) < 0.01, idle = Polestar.Anim.Active() })"#);
+		emit({ keys = keys, steps = steps, texts = texts, marks = marks, buttons = buttons, back = back, first = first,
+			fits = fits, idle = Polestar.Anim.Active() })"#);
 	assert_eq!(out["keys"], json!(["welcome", "look", "finish"]), "no QoL: no Targeting or Helpers");
 	assert_eq!(out["steps"], json!(["1 of 3", "2 of 3", "3 of 3"]));
 	assert_eq!(out["texts"], json!(["How you play", "Look", "Start"]), "the footer names the stop");
@@ -433,8 +434,8 @@ fn the_pages_with_the_stops_name_the_step_dots_back_the_usual_continue_and_the_s
 			{ "back": true, "rest": false, "next": false, "finish": false, "start": true, "browse": true },
 		])
 	);
-	assert_eq!(out["back"], json!({ "key": "look", "height": out["height"].clone() }), "the window keeps its height between pages");
-	assert_eq!(out["fits"], true, "the window takes the tallest page");
+	assert_eq!(out["back"], json!({ "key": "look", "fits": true, "top": true }), "each page its own height, the top edge kept");
+	assert_eq!(out["fits"], true, "the window takes the page shown, no blank room under it");
 	assert_eq!(out["first"], "welcome", "Back stops at the first page");
 	assert_eq!(out["idle"], 0, "nothing runs per frame once it has settled");
 }
@@ -682,20 +683,22 @@ fn the_last_page_says_all_is_set_with_a_row_per_page_start_guide_takes_the_main_
 }
 
 #[test]
-fn the_last_page_says_where_to_change_it_all_later_its_link_opening_the_settings() {
+fn the_last_page_says_where_to_change_it_all_later_over_one_row_of_links_settings_opening_the_settings() {
 	let out = run(r#"
 		Wel.Show("finish")
 		local F = PolestarWelcome
 		local p = F.pages.finish.Body
-		local function note(n) return { head = n.Head:IsShown() and n.Head:GetText(), text = n.Text:IsShown() and plain(n.Text:GetText()), link = n.Link:IsVisible() and n.Link.Label:GetText() } end
-		local later = note(p.Later)
+		local links = {}
+		for i, l in ipairs(p.Links) do links[i] = l:IsVisible() and l.Label:GetText() end
+		local _, _, _, x1, y1 = F.Settings:GetPoint(1)
+		local _, _, _, x2, y2 = F.Browse:GetPoint(1)
+		local later = p.Later:IsShown() and plain(p.Later:GetText())
 		F.Settings:Click()
-		emit({ later = later, settings = { closed = not shown(), page = Polestar.UI.Options and Polestar.UI.Options.page and Polestar.UI.Options.page.key } })"#);
-	assert_eq!(
-		out["later"],
-		json!({ "head": "Change it later", "link": "Settings",
-			"text": "Every choice here is in Settings, and its search finds any setting by name. Install opens again from there, or with /polestar install." })
-	);
+		emit({ later = later, links = links, row = y1 == y2 and x2 > x1,
+			settings = { closed = not shown(), page = Polestar.UI.Options and Polestar.UI.Options.page and Polestar.UI.Options.page.key } })"#);
+	assert_eq!(out["later"], "Every choice here is in Settings, and its search finds any setting by name. Install opens again from there, or with /polestar install.");
+	assert_eq!(out["links"], json!(["Settings", "Join us on Discord", "Community guides"]));
+	assert_eq!(out["row"], true, "the links side by side on one row");
 	assert_eq!(out["settings"]["closed"], true);
 	assert!(truthy(&out["settings"]["page"]), "the settings window opens: {}", out["settings"]);
 }
@@ -719,35 +722,16 @@ fn the_beta_callout_on_the_last_page_follows_ns_routesbeta() {
 }
 
 #[test]
-fn the_last_page_invites_the_player_to_the_discord_community_its_mark_and_the_invite_as_a_link_that_opens_the_copy_window() {
+fn the_last_pages_discord_link_opens_the_copy_window_with_the_invite() {
 	let out = run(r#"
 		Wel.Show("finish")
-		local F = PolestarWelcome
-		local n = F.pages.finish.Body.Discord
-		local mark = n.Glyph
-		local r, g, b = mark:GetVertexColor()
-		local dr, dg, db = Polestar.Theme.Color("discord")
-		local link = F.Discord
-		local seen = { link = link:IsVisible() and link.Label:GetText(),
-			head = n.Head:IsShown() and (n.Head:GetText() or "") ~= "", line = n.Text:IsShown() and (n.Text:GetText() or "") ~= "",
-			mark = mark:IsVisible() and tostring(mark:GetTexture()):find("discord", 1, true) ~= nil,
-			own = r == dr and g == dg and b == db, kind = link:GetObjectType() }
+		local link = PolestarWelcome.Discord
+		local kind = link:GetObjectType()
 		link:Click()
-		emit({ seen = seen, copy = PolestarCopy ~= nil and PolestarCopy:IsShown() and PolestarCopy.Box:GetText(),
+		emit({ kind = kind, copy = PolestarCopy ~= nil and PolestarCopy:IsShown() and PolestarCopy.Box:GetText(),
 			shared = Polestar.DiscordURL })"#);
-	assert_eq!(out["seen"], json!({ "link": "discord.gg/polestar", "head": true, "line": true, "mark": true, "own": true, "kind": "Button" }), "the address reads as a link, not a field");
+	assert_eq!(out["kind"], "Button");
 	assert!(truthy(&out["shared"]) && out["copy"] == out["shared"], "the copy window holds the shared invite: {}", out["copy"]);
-}
-
-#[test]
-fn the_last_page_says_what_community_guides_are_with_a_link_to_browse_them() {
-	let out = run(r#"
-		Wel.Show("finish")
-		local F = PolestarWelcome
-		local n = F.pages.finish.Body.Packs
-		emit({ head = n.Head:IsShown() and (n.Head:GetText() or "") ~= "", line = n.Text:IsShown() and (n.Text:GetText() or "") ~= "",
-			link = n.Link == F.Browse and F.Browse:IsVisible() })"#);
-	assert_eq!(out, json!({ "head": true, "line": true, "link": true }));
 }
 
 #[test]

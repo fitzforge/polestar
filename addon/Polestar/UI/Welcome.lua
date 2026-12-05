@@ -51,10 +51,10 @@
 --   5. finish (Start): the guide on its painting (its level range, who it
 --      is for), its pitch; You're all set over a row per page with its
 --      answer and a Change link back to it (How you play, Targeting and
---      Helpers with QoL, Look); where to change it all later (Settings and
---      its search, /polestar install); the beta note while ns.routesBeta
---      is true; the Discord community (its invite as a link to the copy
---      window); community guides (Browse guides opens the guide menu).
+--      Helpers with QoL, Look); the beta note while ns.routesBeta is true;
+--      where to change it all later (Settings and its search, /polestar
+--      install) over one row of links: Settings, Join us on Discord (the
+--      copy window with the invite), Community guides (the guide menu).
 --      Start guide (Choose a guide without one, Start Free mode with Free
 --      mode picked or in use), shown while that is not open already, opens
 --      it and closes the window; Finish, shown instead, closes it.
@@ -74,7 +74,7 @@
 -- plays like your other characters.") with the same rows; a Change link
 -- opens that page with every page. The page set is fixed when a showing
 -- starts (Change widens it to every page). Any close (Finish, Start guide,
--- Browse guides, the ✕, Escape) sets both flags. The beta notice's old flag
+-- Community guides, the ✕, Escape) sets both flags. The beta notice's old flag
 -- (betaNoticeSeen) is dropped.
 --
 -- It opens a moment after login, never in combat (it waits for the fight to
@@ -98,12 +98,12 @@
 -- the first press lands on its first card; Helpers and Look start on
 -- Continue, the last page on its start button.
 --
--- The window takes the height of its tallest page, laid out in the current
--- language, font and look, so it never jumps; every page starts right under
--- its hero, a shorter pick page's pictures growing a little (STAGE_GROW)
--- and its last line going down to the footer. It is opaque (the world never
--- shows through it). Taller than the screen (a large UI scale, a long
--- translation), it scales itself down to fit; it is dragged by any free
+-- Each page takes its own height, laid out in the current language, font
+-- and look: the window grows or shrinks to the page shown, its top edge
+-- kept where it was, so no page has blank room under it. It is opaque (the
+-- world never shows through it). Taller than the screen (a large UI scale,
+-- a long translation), with its tallest page, it scales itself down to fit
+-- (one scale for every page); it is dragged by any free
 -- spot (ns.DragWindow). Motion: the
 -- window fades in and the hero settles 8px up as it fades in (180ms); a page
 -- change fades the old page out (120ms) and the new one in, rising 6px
@@ -136,7 +136,6 @@ local FOOT_PAD = 24
 local DELAY = 2 -- seconds after login, so the world and the other windows settle first
 local OUT = 0.11 -- a page leaving fades this long
 local MARGIN = 24 -- kept free round the window when it scales itself down to fit the screen
-local STAGE_GROW = 72 -- the most a short pick page's pictures grow by; the rest goes over the footer (render)
 
 local F -- the window
 local current = "welcome" -- the page shown (its key)
@@ -544,7 +543,7 @@ end
 -- Pick cards ------------------------------------------------------------------
 
 -- A pick page's answers side by side, each a card: an inset night with its
--- picture (MEDIA_H tall, centred as the night grows), a badge in the
+-- picture (MEDIA_H tall), a badge in the
 -- night's corner where one is due and the number key that picks it in the
 -- other, its name and what it does; the one in use on the selected wash in
 -- the accent outline, an accent edge along its foot. A click writes the
@@ -634,12 +633,11 @@ local function pickCard(p, pk, w, spec)
 end
 
 -- Lays a pick page's cards out across the page from y, every card as tall
--- as the tallest; `extra`: room the pictures' night may grow into.
--- -> the y under them
-local function layPicks(pk, y, extra)
+-- as the tallest. -> the y under them
+local function layPicks(pk, y)
 	local n = #pk.cards
 	local w = floor((CW - PICK_GAP * (n - 1)) / n)
-	local mediaH = MEDIA_H + min(extra or 0, STAGE_GROW)
+	local mediaH = MEDIA_H
 	local textH = 0
 	for _, c in ipairs(pk.cards) do
 		if c.psBadge then W.SetChip(c.Chip, c.psBadge, "accent") end
@@ -859,7 +857,7 @@ PAGES[#PAGES + 1] = {
 			end
 		end
 	end,
-	layout = function(P, extra)
+	layout = function(P)
 		local h, p = P.Hero, P.Body
 		local id, g = suggested()
 		local painted = false
@@ -882,7 +880,7 @@ PAGES[#PAGES + 1] = {
 		for _, c in ipairs(F.Picks.welcome.cards) do
 			if rawget(c, "Goal") then paintGoalMini(c.Goal, g, c.psGoalW) end
 		end
-		return HELLO_H, layPicks(F.Picks.welcome, y, extra)
+		return HELLO_H, layPicks(F.Picks.welcome, y)
 	end,
 	title = function(P) return P.Body.Title:GetText() end,
 }
@@ -1307,11 +1305,11 @@ PAGES[#PAGES + 1] = {
 		p.Keep = para(p, "note", "textMuted", CW, 3)
 		p.Keep:SetText(L["Marks and pings for your group are in Settings, Targeting."])
 	end,
-	layout = function(P, extra)
+	layout = function(P)
 		local heroH = layoutCompactHero(P.Hero)
 		local p = P.Body
 		paintKeyMini(p.KeyCap)
-		local y = layPicks(F.Picks.targeting, 0, extra) + 14
+		local y = layPicks(F.Picks.targeting, 0) + 14
 		place(p.Keep, 0, y)
 		return heroH, y + p.Keep:GetStringHeight()
 	end,
@@ -1379,9 +1377,10 @@ local function helpersCount()
 	return on, n
 end
 
--- A tile: the chore's icon, its name and line, On or Off on the right; lit
--- (the selected wash, the accent outline and icon) while on.
-local TILE_GAP, TILE_H, TILE_TEXT_X = 8, 50, 12 + 18 + 10
+-- A tile: the chore's icon, its name and line (two lines at most), On or
+-- Off on the right; lit (the selected wash, the accent outline and icon)
+-- while on. Every tile is as tall as the tallest, TILE_H at least.
+local TILE_GAP, TILE_H, TILE_PAD, TILE_TEXT_X = 8, 50, 9, 12 + 18 + 10
 
 local function paintTile(t)
 	local on = helperOn(t.psHelper)
@@ -1418,7 +1417,8 @@ local function helperTile(p, h, name, desc)
 	t.Name:SetText(name)
 	t.Desc = W.Text(t, "note", "textMuted")
 	t.Desc:SetJustifyH("LEFT")
-	t.Desc:SetWordWrap(false)
+	t.Desc:SetWordWrap(true)
+	t.Desc:SetMaxLines(2)
 	t.Desc:SetText(desc)
 	t:SetScript("OnClick", function(self)
 		local v = not helperOn(self.psHelper)
@@ -1433,10 +1433,10 @@ local function helperTile(p, h, name, desc)
 	return t
 end
 
--- Sizes tile t `tw` wide: its name and line between the icon and the
--- wider of On and Off, the two lines centred in the tile.
-local function layTile(t, tw)
-	t:SetSize(tw, TILE_H)
+-- Sets tile t `tw` wide: its name and line between the icon and the wider
+-- of On and Off. -> the height its text needs
+local function sizeTile(t, tw)
+	t:SetWidth(tw)
 	t.State:SetText(L["Off"])
 	local sw = W.TextWidth(t.State)
 	t.State:SetText(L["On"])
@@ -1444,12 +1444,18 @@ local function layTile(t, tw)
 	local textW = tw - TILE_TEXT_X - 12 - sw - 8
 	t.Name:SetWidth(textW)
 	t.Desc:SetWidth(textW)
-	local top = floor((TILE_H - t.Name:GetStringHeight() - 2 - t.Desc:GetStringHeight()) / 2 + 0.5)
+	paintTile(t)
+	return TILE_PAD + t.Name:GetStringHeight() + 2 + t.Desc:GetStringHeight() + TILE_PAD
+end
+
+-- Tile t `th` tall, its two lines centred in it.
+local function layTile(t, th)
+	t:SetHeight(th)
+	local top = floor((th - t.Name:GetStringHeight() - 2 - t.Desc:GetStringHeight()) / 2 + 0.5)
 	t.Name:ClearAllPoints()
 	t.Name:SetPoint("TOPLEFT", t, "TOPLEFT", TILE_TEXT_X, -top)
 	t.Desc:ClearAllPoints()
 	t.Desc:SetPoint("TOPLEFT", t.Name, "BOTTOMLEFT", 0, -2)
-	paintTile(t)
 end
 
 -- The play style the settings match now, over the tiles.
@@ -1477,17 +1483,20 @@ PAGES[#PAGES + 1] = {
 		place(p.Style, 0, 0)
 		local y = p.Style:GetStringHeight() + 12
 		local tw = floor((CW - TILE_GAP) / 2)
-		local k = 0
+		local shown, th = {}, TILE_H
 		for _, t in ipairs(F.Tiles) do
 			local on = helperShown(t.psHelper)
 			t:SetShown(on)
 			if on then
-				layTile(t, tw)
-				place(t, (k % 2) * (tw + TILE_GAP), y + floor(k / 2) * (TILE_H + TILE_GAP))
-				k = k + 1
+				shown[#shown + 1] = t
+				th = max(th, math.ceil(sizeTile(t, tw)))
 			end
 		end
-		return heroH, y + math.ceil(k / 2) * (TILE_H + TILE_GAP) - TILE_GAP
+		for k, t in ipairs(shown) do
+			layTile(t, th)
+			place(t, ((k - 1) % 2) * (tw + TILE_GAP), y + floor((k - 1) / 2) * (th + TILE_GAP))
+		end
+		return heroH, y + math.ceil(#shown / 2) * (th + TILE_GAP) - TILE_GAP
 	end,
 	title = function(P) return P.Hero.Title:GetText() end,
 }
@@ -1956,29 +1965,26 @@ PAGES[#PAGES + 1] = {
 			sumRow(p, L["Look"], "look", lookName),
 		}
 
-		-- Where it all is later: Settings and its search, Install again.
-		p.Later = noteRow(p, "gear", "textMuted", L["Change it later"])
+		-- Where it all is later (Settings and its search, Install again), then
+		-- one row of links: Settings, the Discord invite (the copy window
+		-- holding it, since the game cannot open links), community guides.
+		p.Later = para(p, "note", "textMuted", CW, 3)
 		F.Settings = W.Link(p, L["Settings"], function()
 			close()
 			UI.ShowOptions()
 		end)
 		F.Settings.psTip = nil -- it opens the settings, nothing to copy
-		p.Later.Link = F.Settings
-		p.Beta = noteRow(p, "flag", "warning", L["Our routes are still in beta"])
-		p.Beta.Chip = W.Chip(p)
-		p.Beta.Chip:SetPoint("LEFT", p.Beta.Head, "RIGHT", 8, 0)
-		p.Discord = noteRow(p, "discord", "discord", L["Join us on Discord"])
-		-- The invite as a link (the scheme left off); a click opens the copy
-		-- window holding it, since the game cannot open links.
-		F.Discord = W.Link(p, (ns.DiscordURL:gsub("^%a+://", "")), function() UI.ShowDiscord() end)
-		p.Discord.Link = F.Discord
-		p.Packs = noteRow(p, "guides", "textMuted", L["Community guides"])
-		F.Browse = W.Link(p, L["Browse guides"], function()
+		F.Discord = W.Link(p, L["Join us on Discord"], function() UI.ShowDiscord() end)
+		F.Discord.psTip = nil -- it opens the copy window itself
+		F.Browse = W.Link(p, L["Community guides"], function()
 			close()
 			UI.ShowPicker()
 		end)
 		F.Browse.psTip = nil -- it opens the guide menu, nothing to copy
-		p.Packs.Link = F.Browse
+		p.Links = { F.Settings, F.Discord, F.Browse }
+		p.Beta = noteRow(p, "flag", "warning", L["Our routes are still in beta"])
+		p.Beta.Chip = W.Chip(p)
+		p.Beta.Chip:SetPoint("LEFT", p.Beta.Head, "RIGHT", 8, 0)
 	end,
 	layout = function(P)
 		local h, p = P.Hero, P.Body
@@ -2058,24 +2064,29 @@ PAGES[#PAGES + 1] = {
 		end
 		y = y + 14
 
-		p.Later.Text:SetText((L["Every choice here is in Settings, and its search finds any setting by name. Install opens again from there, or with %s."]):format(cmd("/polestar install")))
-		y = layNote(p, p.Later, y, true)
-
 		local beta = ns.routesBeta and true or false
 		p.Beta.Text:SetText((L["Played to the end in tests, but not yet by players. If a step is wrong, press %s in the guide window and tell us on Discord."]):format(cmd(L["Skip"])))
 		y = layNote(p, p.Beta, y, beta)
 		if beta then W.SetChip(p.Beta.Chip, ns.Upper(L["Beta"]), "warning") else p.Beta.Chip:Hide() end
-		p.Discord.Text:SetText(L["Feedback, bug reports and news."])
-		y = layNote(p, p.Discord, y, true)
-		p.Packs.Text:SetText(L["Guides by other players, installed like any addon. They show under Community guides in the guide list."])
-		y = layNote(p, p.Packs, y, true)
+
+		p.Later:SetText((L["Every choice here is in Settings, and its search finds any setting by name. Install opens again from there, or with %s."]):format(cmd("/polestar install")))
+		place(p.Later, 0, y)
+		y = y + p.Later:GetStringHeight() + 8
+		local x, linkH = 0, 0
+		for _, link in ipairs(p.Links) do
+			link:ClearAllPoints()
+			link:SetPoint("TOPLEFT", p, "TOPLEFT", x, -y)
+			x = x + link:GetWidth() + 20
+			linkH = max(linkH, link:GetHeight())
+		end
+		y = y + linkH
 		-- Start Free mode with Free mode picked (or the style in use), until its tab is open.
 		local free = styleNow() == "free"
 		local _, open = startingGuide()
 		if free then open = ns.Free.IsOn() end
 		setChevronText(F.Start, free and L["Start Free mode"] or g and L["Start guide"] or L["Choose a guide"])
 		F.Start.psOpen = open
-		return START_H, y - 10
+		return START_H, y
 	end,
 	title = function(P) return P.Hero.Title:GetText() end,
 }
@@ -2417,13 +2428,13 @@ local function paintFoot()
 	F.Dots:SetPoint("TOP", F.Foot, "LEFT", mid, -6)
 end
 
--- Lays every page shown out (the window takes the tallest) and shows the
--- current one; `from`: the page left, faded out. Every page's body starts
--- right under its hero; a shorter pick page hands what it has spare to its
--- pictures (layout's `extra`: the cards' night grows, the picture centred
--- in it), and its last line (P.Body.Keep) takes the rest down to the
--- footer's edge, so no blank band opens under the hero. The look page's
--- looks load as it first shows.
+-- Lays every page shown out and shows the current one; `from`: the page
+-- left, faded out (hidden at once when its height differs, so it never
+-- hangs out of the window). Every page's body starts right under its hero
+-- and the window takes the current page's height, its top edge kept where
+-- it was while it is up. The scale that fits the screen comes from the
+-- tallest page, so it holds as the pages turn. The look page's looks load
+-- as it first shows.
 function render(from)
 	local list = pageList()
 	local at
@@ -2433,45 +2444,40 @@ function render(from)
 		current = list[1].key
 	end
 	if current == "look" then loadLooks() end
-	local tallest = 0
-	local heights = {}
+	local tallest, own = 0, 0
 	for _, pg in ipairs(list) do
 		local P = F.pages[pg.key]
-		local heroH, bodyH = pg.layout(P, 0)
-		heights[pg.key] = { heroH, bodyH }
-		tallest = max(tallest, heroH + bodyH + BOTTOM)
-	end
-	tallest = math.ceil(tallest)
-	for _, pg in ipairs(list) do
-		local P = F.pages[pg.key]
-		local heroH, bodyH = heights[pg.key][1], heights[pg.key][2]
-		local spare = floor(tallest - (heroH + bodyH + BOTTOM))
-		if spare > 0 then
-			heroH, bodyH = pg.layout(P, spare)
-			spare = floor(tallest - (heroH + bodyH + BOTTOM))
-			-- No preview took it: the last line goes down to the footer's edge.
-			local keep = rawget(P.Body, "Keep")
-			if spare > 0 and keep and keep:IsShown() then
-				local _, _, _, x, y = keep:GetPoint(1)
-				place(keep, x or 0, -(y or 0) + spare)
-				bodyH = bodyH + spare
-			end
-		end
+		local heroH, bodyH = pg.layout(P)
+		local h = math.ceil(heroH + bodyH + BOTTOM)
 		P.Hero:SetHeight(heroH)
 		P.Body:SetHeight(max(1, bodyH))
 		P.Body:ClearAllPoints()
 		P.Body:SetPoint("TOPLEFT", P, "TOPLEFT", EDGE, -heroH)
-		P:SetHeight(tallest)
+		P:SetHeight(h)
+		tallest = max(tallest, h)
+		if pg.key == current then own = h end
 	end
-	F:SetHeight(1 + tallest + FOOT_H + 1)
+	-- Where the top edge is on the screen, to keep it there.
+	local top, cx
+	if F:IsShown() and F:GetTop() and F:GetCenter() then
+		local s = F:GetEffectiveScale()
+		top, cx = F:GetTop() * s, F:GetCenter() * s
+	end
+	F:SetHeight(1 + own + FOOT_H + 1)
 	if F.Rim and W.LayoutRim then W.LayoutRim(F) end
 	-- Taller or wider than the screen (a large UI scale, a long
-	-- translation): scaled down until it fits, MARGIN clear all round.
+	-- translation): scaled down until the tallest page fits, MARGIN clear
+	-- all round.
 	local sw, sh = UIParent:GetWidth() or 0, UIParent:GetHeight() or 0
 	local fit = 1
-	if sh > 0 then fit = min(fit, (sh - MARGIN * 2) / F:GetHeight()) end
+	if sh > 0 then fit = min(fit, (sh - MARGIN * 2) / (1 + tallest + FOOT_H + 1)) end
 	if sw > 0 then fit = min(fit, (sw - MARGIN * 2) / WIDTH) end
 	F:SetScale(max(0.5, fit))
+	if top then
+		local s = F:GetEffectiveScale()
+		F:ClearAllPoints()
+		F:SetPoint("TOP", UIParent, "BOTTOMLEFT", cx / s, top / s)
+	end
 	local animate = from ~= nil and F:IsShown()
 	for key, P in pairs(F.pages) do
 		if key == current then
@@ -2484,7 +2490,7 @@ function render(from)
 				Anim.Stop(P, "offset")
 				P:SetAlpha(1)
 			end
-		elseif animate and key == from then
+		elseif animate and key == from and P:GetHeight() == own then
 			Anim.To(P, "alpha", P:GetAlpha(), 0, OUT, "out", function(o) if o.psKey ~= current then o:Hide() end end)
 		else
 			P:Hide()
@@ -2666,8 +2672,8 @@ ns.On("SETTING_CHANGED", function()
 		if r:IsShown() then paintLookRow(r) end
 	end
 end)
--- A new look or scheme measures every page anew in its fonts (the window keeps
--- its tallest page's height); hidden, the dots repaint.
+-- A new look or scheme measures every page anew in its fonts (the window takes
+-- the page shown's height); hidden, the dots repaint.
 Theme.OnChanged(function()
 	if not F then return end
 	if F:IsShown() and not F.psRendering then
