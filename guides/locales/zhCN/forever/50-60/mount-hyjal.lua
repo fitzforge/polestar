@@ -490,7 +490,7 @@ return {
 
 	-- Step 111: Corrupted Growth
 	-- {area:16867} Shrine of Aviana · {npc:260825} Phoebe Highfeather
-	["East from the Cradle towards the {area:16867}, where the Wormwing harpies nest: a corrupted growth on the shrine's western slope starts a quest for {npc:260825}."] = "从宁静摇篮向东前往{area:16867}，虫翅鹰身人就在那儿筑巢。神殿西侧山坡上有一处腐化瘤，可从那里接取任务，之后交给{npc:260825}。",
+	["East from the Cradle towards the {area:16867}, where the Wormwing harpies nest: a corrupted growth on the shrine's western slope starts a quest for {npc:260825}."] = "从宁静摇篮向东前往{area:16867}，虫翅鹰身人就在那儿筑巢。神殿西侧山坡上有一处腐化赘生物，可从那里接取任务，之后交给{npc:260825}。",
 	["remove the corrupted knots on the trees just north-west of the shrine, on your way"] = "顺路清除神殿西北边不远处树上的腐化树瘤",
 
 	-- Step 112: Skylord Omnuron
