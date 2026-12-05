@@ -53,7 +53,7 @@ return {
 
 	-- Step 8: Field of Giants
 	-- plural, as words: Silithid Swarmers = {npc:3252} Silithid Swarmer
-	["Silithid Swarmers defend the mounds and release many tiny adds that interrupt spells, and damage shields such as Thorns kill those adds in one hit."] = "",
+	["Silithid Swarmers defend the mounds and release many tiny adds that interrupt spells, and damage shields such as Thorns kill those adds in one hit."] = "Silithid Swarmers verteidigen die Hügel und beschwören viele winzige Adds, die Zauber unterbrechen; Schilde wie Thorns töten diese Adds im einen Treffer.",
 
 	-- Step 10: Brine
 	-- {npc:5899} Brine · {area:378} Camp Taurajo · {area:359} Bael Modan
@@ -105,7 +105,7 @@ return {
 	-- Step 20: The flying machine
 	["The flying machine"] = "Die Flugmaschine",
 	-- {item:5021} Explosive Stick of Gann
-	["The {item:5021} destroys the dwarves' flying machine, on its platform inside the dig site."] = "",
+	["The {item:5021} destroys the dwarves' flying machine, on its platform inside the dig site."] = "Die {item:5021} zerstört das Fluggerät der Zwerge, auf dessen Plattform im Grubenlager.",
 
 	-- Step 22: To Camp Taurajo
 	-- {area:378} Camp Taurajo
@@ -233,7 +233,7 @@ return {
 	["{area:465}: kill these as you meet them"] = "{area:465}: Töte diese, wenn sie dir begegnen",
 	-- {area:465} The Charred Vale · {item:16312} Incendrites
 	-- plural, as words: Burning Destroyers = {npc:4038} Burning Destroyer · Scorched Basilisks = {npc:4041} Scorched Basilisk
-	["{area:465} is south-west of Sun Rock, and its fire elementals drop {item:16312}. Bloodfury Harpies and Ambushers nest on the north side, Slayers and Roguefeathers to the south. Careful: Burning Destroyers, Scorched Basilisks and Bloodfury Storm Witches are level 27, and the valley floor is crowded."] = "",
+	["{area:465} is south-west of Sun Rock, and its fire elementals drop {item:16312}. Bloodfury Harpies and Ambushers nest on the north side, Slayers and Roguefeathers to the south. Careful: Burning Destroyers, Scorched Basilisks and Bloodfury Storm Witches are level 27, and the valley floor is crowded."] = "{area:465} liegt südwestlich von Sun Rock, und seine Feuerelemente lassen {item:16312} fallen. Bloodfury-Harpien und Ambusher nisten auf der Nordseite, Slayers und Roguefeathers auf der Südseite. Vorsicht: Burning Destroyers, Scorched Basilisks und Bloodfury Storm Witches sind Stufe 27, und der Talboden ist überfüllt.",
 	-- {item:277936} Glittering Sunstone
 	["{item:277936}, from any Bloodfury harpy"] = "{item:277936}, von jeder Harpyie der Blutfurien",
 	-- plural, as words: Gaea Dirt Mounds = {object:177929} Gaea Dirt Mound
@@ -257,7 +257,7 @@ return {
 
 	-- Step 49: The Flying Machine Airport
 	-- {zone:1456} Thunder Bluff
-	["Zamah takes the fogger back at the next guide's {zone:1456} stop."] = "",
+	["Zamah takes the fogger back at the next guide's {zone:1456} stop."] = "Zamah Holt den Fogger zurück am {zone:1456}-Halt des nächsten Guides.",
 	-- {item:5638} Toxic Fogger · {object:19594} Venture Co. Copter Pad
 	["Place the {item:5638} on the {object:19594}"] = "Platziere den {item:5638} auf dem {object:19594}",
 
