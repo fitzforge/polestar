@@ -834,6 +834,7 @@
 		{"token": "object:651048", "name": "刺手的松果", "source": "client-wdb", "build": "1.60.1.71139", "sha256": "d5ad44b6d150d075823996e45a0d5956d681fb527bcc49a686abe98a7ddaf452", "ref": 5295},
 		{"token": "object:652442", "name": "无瑕的邪能软泥结晶", "source": "client-wdb", "build": "1.60.1.71139", "sha256": "d5ad44b6d150d075823996e45a0d5956d681fb527bcc49a686abe98a7ddaf452", "ref": 5295},
 		{"token": "object:652449", "name": "骸骨堆", "source": "client-wdb", "build": "1.60.1.71139", "sha256": "d5ad44b6d150d075823996e45a0d5956d681fb527bcc49a686abe98a7ddaf452", "ref": 5295},
-		{"token": "object:577746", "name": "海加尔猫头鹰巢", "source": "client-wdb", "build": "1.60.1.71139", "sha256": "08b5cb85afb7c371f3cbcdfe849b8eeb40918ed0e2667f23615d3b92b1b2c254", "ref": 5295}
+		{"token": "object:577746", "name": "海加尔猫头鹰巢", "source": "client-wdb", "build": "1.60.1.71139", "sha256": "08b5cb85afb7c371f3cbcdfe849b8eeb40918ed0e2667f23615d3b92b1b2c254", "ref": 5295},
+		{"token": "object:651262", "name": "不起眼的墓穴", "source": "client-learning", "build": null, "sha256": "748a2ee1b507e25856a2f4e7164c291d34502159d196dc1a7c5b8a7bf33f80a5", "ref": 5295}
 	]
 }
