@@ -895,6 +895,12 @@
 --   About %s for %d at your level.
 --   %d %s already made
 
+-- Machine-translated, to be reviewed (the drop chance on guide window goals, 5 Dec 2026): translated by an AI model
+-- (Claude Sonnet 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one: keep or fix
+-- its line below, and take its key off this list.
+--   Drop chance on goals
+--   A goal to collect a quest item shows how often it drops, in front of its count: "Centaur Ear 20% · 3/15".
+
 -- Machine-translated, to be reviewed (a paired profession guide's two skill meters, 27 Nov 2026): translated by an
 -- AI model (Claude Opus 5.5) in this file's own wording, and waiting for a native speaker's check. Reviewing one:
 -- keep or fix its line below, and take its key off this list.
@@ -5568,6 +5574,8 @@ L["The lines about your quest log: quests that aren't part of your route, on the
 -- L["Finished goals fold into one \"✓ N done\" line, as in compact mode, instead of staying in place."] = ""
 -- L["Count dungeon quests"] = ""
 -- L["Dungeon quests, and the quests that lead to them, count among the quests that aren't part of your route. Off, they are left out of that line and its list: kept for a later run."] = ""
+L["Drop chance on goals"] = "Chance de butin sur les objectifs"
+L["A goal to collect a quest item shows how often it drops, in front of its count: \"Centaur Ear 20% · 3/15\"."] = "Un objectif de collecte d'un objet de quête affiche la fréquence à laquelle il est lâché, devant son compteur : \"Centaur Ear 20% · 3/15\"."
 
 -- UI/Looks/Toasts.lua
 L["Alert line"] = "File d'alertes"
