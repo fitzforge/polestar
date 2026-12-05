@@ -217,12 +217,13 @@ local headShown = head:IsShown()
 stub.RunScript(head, "OnClick", "LeftButton")
 draw()
 local strip = stack.folds and stack.folds.opt
-local p, rel, _, cx = strip.Chevron:GetPoint(1)
+local p, rel, _, cx, cy = strip.Chevron:GetPoint(1)
 local close = strip:GetParent().Close
-local _, _, _, closeX = close:GetPoint(1)
+local _, _, _, closeX, closeY = close:GetPoint(1)
 local folded = { opt = optional:IsVisible(), strip = strip and strip:IsShown() or false, text = strip and strip.Label:GetText() or false,
 	h = strip and strip:GetParent():GetHeight() or 0, saved = Polestar.Get("ui.atlasFolded.opt"),
-	chevron = { point = p, onStrip = rel == strip, right = -cx, closeLeft = -closeX + close:GetWidth() } }
+	chevron = { point = p, onStrip = rel == strip, right = -cx, closeLeft = -closeX + close:GetWidth(),
+		mid = cy - strip.Chevron:GetHeight() / 2, closeMid = closeY - close:GetHeight() / 2 } }
 local alongShown = parts.along:IsShown()
 stub.RunScript(strip, "OnClick", "LeftButton")
 draw()
@@ -235,6 +236,7 @@ emit({ openH = openH, headShown = headShown, folded = folded, alongShown = along
 	assert.equal(out.folded.chevron.point, 'TOPRIGHT', "the chevron at the folded card's right edge");
 	assert.equal(out.folded.chevron.onStrip, true);
 	assert.ok(out.folded.chevron.right >= out.folded.chevron.closeLeft, `the chevron (${out.folded.chevron.right} from the edge) stays left of the × (${out.folded.chevron.closeLeft})`);
+	assert.equal(out.folded.chevron.mid, out.folded.chevron.closeMid, 'the chevron level with the ×');
 	assert.ok(out.folded.h < out.openH, `the folded card is shorter: ${out.folded.h} vs ${out.openH}`);
 	assert.equal(out.folded.saved, true, 'the fold is kept');
 	assert.equal(out.alongShown, true, 'the other cards stay open');
