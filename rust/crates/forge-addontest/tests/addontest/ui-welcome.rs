@@ -462,6 +462,7 @@ fn use_the_usual_for_the_rest_goes_to_the_last_page_and_writes_nothing() {
 
 // Targeting (with QoL's settings): three pick cards, A list of names (the usual, its badge), One button, Just a
 // key; each writes the target button's two settings at once and turns the page; a line points to marks and pings.
+// #2805 (#2592): the page opens with its settings painted on it (it threw as it bound its old preview to them).
 #[test]
 fn the_targeting_page_picks_how_the_target_button_helps_each_card_writing_its_settings_and_turning_the_page() {
 	let out = run(r#"
