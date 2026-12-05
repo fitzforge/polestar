@@ -1613,7 +1613,7 @@ fn prev_walks_back_over_every_applicable_step_done_or_skipped_and_next_walks_the
 }
 
 // An imported guide's getfp without a taxi node names the town by its first words ("Chillwind"); the flight map
-// names it "Chillwind Camp, Western Plaguelands". Learnt there, the step is done (an RXP guide's step stayed); a
+// names it "Chillwind Camp, Western Plaguelands". Learnt there, the step is done (an imported step stayed); a
 // part of a word ("Chill") is not that town.
 #[test]
 fn a_getfp_naming_the_first_words_of_its_town_is_done_when_that_flight_path_is_learnt() {
