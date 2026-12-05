@@ -463,6 +463,7 @@
 		{"token": "npc:263398", "name": "营地帐篷", "source": "client-wdb", "build": "1.60.1.70862", "sha256": "5492bfb4441d91c78565e1274420ccbba295b62edc1eaf7aa3e4844acf5af46d", "ref": 1448},
 		{"token": "npc:263399", "name": "萨姆·萨斯帕里拉", "source": "client-wdb", "build": "1.60.1.70938", "sha256": "e147facd427e1f662f91fbece132956eab3f54e321225ee76bfe2a655bce32a0", "ref": 3236},
 		{"token": "npc:263612", "name": "隐形的潜伏者", "source": "client-wdb", "build": "1.60.1.70862", "sha256": "5492bfb4441d91c78565e1274420ccbba295b62edc1eaf7aa3e4844acf5af46d", "ref": 1448},
+		{"token": "npc:263919", "name": "希尔什赖克·虫翅", "build": "1.60.1.71309", "source": "client-wdb", "sha256": "e50888f30793563c4cc6b1532677016b181c542a88692f622b5ddfd3a9427b04", "ref": 5295},
 		{"token": "npc:264713", "name": "指挥官哈利恩", "source": "client-wdb", "build": "1.60.1.70862", "sha256": "5492bfb4441d91c78565e1274420ccbba295b62edc1eaf7aa3e4844acf5af46d", "ref": 1448},
 		{"token": "npc:264936", "name": "大地先知法森", "source": "client-wdb", "build": "1.60.1.70862", "sha256": "5492bfb4441d91c78565e1274420ccbba295b62edc1eaf7aa3e4844acf5af46d", "ref": 1448},
 		{"token": "npc:264937", "name": "法森的图腾", "source": "client-wdb", "build": "1.60.1.70862", "sha256": "5492bfb4441d91c78565e1274420ccbba295b62edc1eaf7aa3e4844acf5af46d", "ref": 1448},
