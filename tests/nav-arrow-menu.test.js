@@ -50,8 +50,7 @@ local function findItem(items, text)
 end
 
 local function rightClick(upInside)
-	local fn = A.frame:GetScript("OnMouseUp")
-	fn(A.frame, "RightButton", upInside)
+	stub.RunScript(A.frame, "OnMouseUp", "RightButton", upInside)
 end
 ${script}`,
 	}).emitted;
@@ -260,7 +259,7 @@ test('hiding the arrow closes its open menu, and hovering shows the right-click 
 			Hide = function() end,
 			GetOwner = function() return A.frame end,
 		}
-		A.frame:GetScript("OnEnter")(A.frame)
+		stub.RunScript(A.frame, "OnEnter")
 		rightClick()
 		local shownBeforeHide = W.MenuShown(A.frame)
 		A.frame:Hide()
