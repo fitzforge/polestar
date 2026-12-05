@@ -76,7 +76,7 @@ return {
 
 	-- Step 15: Telf Joolam
 	-- {npc:5900} Telf Joolam · {item:6636} Fire Sapta · {npc:5893} Minor Manifestation of Fire · {item:6655} Glowing Ember
-	["{npc:5900}'s shrine is back east over the bridge and up the trail, and he makes {item:6636} from the tar and pouch. The Sapta shows the {npc:5893} by the brazier next to him, and its {item:6655} goes into the brazier."] = "",
+	["{npc:5900}'s shrine is back east over the bridge and up the trail, and he makes {item:6636} from the tar and pouch. The Sapta shows the {npc:5893} by the brazier next to him, and its {item:6655} goes into the brazier."] = "Der Schrein von {npc:5900} liegt weiter östlich über die Brücke und dem Pfad folgend, und er macht {item:6636} aus Teer und Beutel. Der Sapta zeigt den {npc:5893} beim Herd neben ihm, und sein {item:6655} kommt in den Herd.",
 
 	-- Step 17: Kranal Fiss
 	-- {npc:5907} Kranal Fiss · {npc:2523} Searing Totem · {item:5176} Fire Totem · {item:263412} Totem of Charged Flames
@@ -307,7 +307,7 @@ return {
 	["Raptor nests"] = "Raptornester",
 	-- {item:5165} Sunscale Feather
 	-- plural, as words: Sunscale Scytheclaws = {npc:3256} Sunscale Scytheclaw
-	["Sunscale Scytheclaws guard the three nests. Most Sunscale raptors drop a {item:5165}, and each nest takes one."] = "",
+	["Sunscale Scytheclaws guard the three nests. Most Sunscale raptors drop a {item:5165}, and each nest takes one."] = "Sunscale-Säbelkrallen wachen über die drei Nester. Die meisten Sunscale-Raptoren lassen einen {item:5165} fallen, und jedes Nest nimmt einen.",
 
 	-- Step 66: Raptor Grounds: kill these as you meet them
 	-- {area:1697} Raptor Grounds
@@ -328,7 +328,7 @@ return {
 
 	-- Step 73: Dreadmist Peak
 	-- {npc:3490} Hula'mahi · {npc:3448} Tonga Runetotem · {item:2449} Earthroot
-	["{npc:3490} beside {npc:3448} sells {item:2449}, three at a time until he restocks."] = "",
+	["{npc:3490} beside {npc:3448} sells {item:2449}, three at a time until he restocks."] = "{npc:3490} neben {npc:3448} verkauft {item:2449}, drei auf einmal, bis er nachlädt.",
 	-- {item:2449} Earthroot · {npc:3490} Hula'mahi
 	["{item:2449} from {npc:3490}; herbalists pick it on the plains"] = "{item:2449} von {npc:3490}; Kräuterkundige pflücken es auf den Ebenen",
 
@@ -397,7 +397,7 @@ return {
 
 	-- Step 87: Verog the Dervish
 	-- {npc:3395} Verog the Dervish · {area:388} Stagnant Oasis
-	["{npc:3395} doesn't wander on his own: he comes out when you kill the Kolkar centaurs at the {area:388}."] = "",
+	["{npc:3395} doesn't wander on his own: he comes out when you kill the Kolkar centaurs at the {area:388}."] = "{npc:3395} wandert nicht von selbst umher: Er erscheint, wenn du die Kolkar-Zentauren an der {area:388} tötest.",
 	["Underwater"] = "Unter Wasser",
 	-- {npc:12296} Sickly Gazelle · {item:15826} Curative Animal Salve
 	["{npc:12296}: use the {item:15826} on them; they roam the plains all around the Crossroads"] = "{npc:12296}: Benutze das {item:15826} an ihnen; sie streifen überall um das Wegekreuz durch die Ebenen",
@@ -623,7 +623,7 @@ return {
 
 	-- Step 143: Brine
 	-- {npc:5899} Brine · {area:378} Camp Taurajo
-	["{npc:5899}'s hut is on the ridge above the quilboar watering hole, south of {area:378}."] = "",
+	["{npc:5899}'s hut is on the ridge above the quilboar watering hole, south of {area:378}."] = "Das Haus von {npc:5899} liegt auf dem Kamm über dem Wasserloch der Quilboars, südlich von {area:378}.",
 	-- {item:7766} Empty Brown Waterskin
 	["Fill the {item:7766} at the quilboar watering hole"] = "Füll {item:7766} am Wasserloch der Stacheleber",
 	-- {object:107045} Spring Well · {area:272} Tarren Mill · {area:287} Hillsbrad

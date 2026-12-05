@@ -42,7 +42,7 @@ return {
 
 	-- Step 8: Scarlet forward camp
 	["Scarlet forward camp"] = "Vorgeschobenes Lager des Scharlachroten Kreuzzugs",
-	["The Scarlets around the tents reach level 54, and the Invokers are casters."] = "",
+	["The Scarlets around the tents reach level 54, and the Invokers are casters."] = "Die Scharlachroten um die Zelte erreichen Stufe 54, und die Invoker sind Zauberer.",
 
 	-- Step 9: Bulwark
 	-- {area:152} Bulwark
@@ -96,7 +96,7 @@ return {
 	-- plural, as words: Makrinni Burrowers = {npc:247470} Makrinni Burrower
 	["Makrinni Burrowers"] = "Makrinni-Wühler",
 	-- plural, as words: Makrinni Burrowers = {npc:247470} Makrinni Burrower
-	["The Makrinni Burrowers (50-51) and the buried caches on these sands also give fragments."] = "",
+	["The Makrinni Burrowers (50-51) and the buried caches on these sands also give fragments."] = "Die Makrinni-Wühler (50-51) und die vergrabenen Verstecke auf diesen Sanden liefern ebenfalls Fragmente.",
 
 	-- Step 20: Ekkal
 	-- {zone:1447} Azshara · {npc:235903} Ekkal
@@ -121,7 +121,7 @@ return {
 	["{npc:8578}'s camp"] = "Lager von {npc:8578}",
 	-- {object:151286} Kaldorei Tome of Summoning
 	-- was: ["Rimtori's camp is at the east end of the base camp. Read the {object:151286} there: on Forever the Sin'dorei Tome beside it then asks for the seals of the camp's three officers."] = "Rimtoris Lager ist am Ostende des Stützpunkts. Lies dort {object:151286}: Auf Forever verlangt der Sin'dorei-Foliant daneben dann die Siegel der drei Offiziere des Lagers."
-	["Rimtori's camp is at the east end of the base camp. On Forever the Sin'dorei Tome beside the {object:151286} then asks for the seals of the camp's three officers."] = "",
+	["Rimtori's camp is at the east end of the base camp. On Forever the Sin'dorei Tome beside the {object:151286} then asks for the seals of the camp's three officers."] = "Rimtoris Lager ist am Ostende des Stützpunkts. Auf Forever verlangt der Sin'dorei-Foliant neben dem {object:151286} dann die Siegel der drei Offiziere des Lagers.",
 
 	-- Step 24: Seals of the Sin'dorei
 	-- {npc:247006} Lieutenant Suncrest · {npc:247013} Ranger Lydrea · {npc:246991} Magister Hawkhelm · {npc:250023} Blackmaw Thrall
@@ -135,7 +135,7 @@ return {
 
 	-- Step 25: Magus Rimtori
 	-- {quest:91500} An Explosive Gambit · {quest:91497} Seals of the Sin'dorei
-	["{quest:91500} gives the {quest:91497}. Rimtori does not come from the Tome: the {quest:91497}, used beside one of the camp's tall crystals, blow it up and draw her. Which crystal is linked to her is random: each of the other two summons a hostile infernal instead. She is level 55."] = "",
+	["{quest:91500} gives the {quest:91497}. Rimtori does not come from the Tome: the {quest:91497}, used beside one of the camp's tall crystals, blow it up and draw her. Which crystal is linked to her is random: each of the other two summons a hostile infernal instead. She is level 55."] = "{quest:91500} gibt die {quest:91497}. Rimtori kommt nicht aus dem Foliant: Die {quest:91497}, die neben einem der hohen Kristalle des Lagers benutzt wird, sprengt damit das Foliant auf und lockt sie heran. Welcher Kristall mit ihr verbunden ist, ist Zufall: Jeder der anderen beiden ruft einen feindlichen Infernalischen hervor. Sie ist Stufe 55.",
 	-- {quest:91497} Seals of the Sin'dorei · {npc:8578} Magus Rimtori
 	["Use the {quest:91497} from your bags beside a crystal: {npc:8578} (55) comes to the explosion and drops her head"] = "Benutze {quest:91497} aus deinen Taschen neben einem Kristall: {npc:8578} (55) kommt zur Explosion und lässt ihren Kopf fallen",
 	-- {quest:91538} Sin'dorei Tome of Summoning · {npc:8587} Jediga · {area:1237} Valormok
