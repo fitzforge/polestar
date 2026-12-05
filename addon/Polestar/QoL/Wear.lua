@@ -11,16 +11,17 @@
 -- is never offered, and neither is a piece just taken off. Left alone too: an
 -- item a later step needs (QoL.Kept), one marked as junk, a turn-in's item
 -- QoL/Equip.lua is putting on itself, and one a quest in the log hands over,
--- known from the quest database (#5269). An offer whose item has left the
--- bags, or that stopped being an upgrade (something better went on), goes;
--- the bags are looked at again when a quest is accepted and when the quest
--- database loads, so an offer for an item the quest handed over goes then.
+-- known from the quest database (QuestDB.LogHandsOver, #5269). An offer
+-- whose item has left the bags, or that stopped being an upgrade (something
+-- better went on), goes; the bags are looked at again when a quest is
+-- accepted and when the quest database loads, so an offer for an item the
+-- quest handed over goes then.
 --
 -- Fires WEAR_OFFER when the offer shown changes.
 --
 -- Client: C_Item.GetItemInfoInstant (itemEquipLoc), C_Item.EquipItemByName
--- (ItemDocumentation); GetInventoryItemID; C_QuestLog (Compat.GetLogQuests);
--- BAG_UPDATE_DELAYED, PLAYER_EQUIPMENT_CHANGED, QUEST_ACCEPTED.
+-- (ItemDocumentation); GetInventoryItemID; BAG_UPDATE_DELAYED,
+-- PLAYER_EQUIPMENT_CHANGED, QUEST_ACCEPTED.
 
 local ADDON, ns = ...
 local L = ns.L
@@ -65,19 +66,6 @@ local function equippable(id)
 	return type(loc) == "string" and loc ~= "" and loc ~= "INVTYPE_NON_EQUIP_IGNORE" and loc ~= "INVTYPE_BAG"
 end
 
--- A quest in the log hands the item over (QuestDB.HandsOver): the quest's,
--- not gear to keep, as the Enchanted Moonstalker Cloak A Lost Master hands
--- over (#5269). Nothing while the quest database is not loaded; this never
--- loads it.
-local function questHolds(id)
-	local Q = ns.QuestDB
-	if not (Q and Q.HandsOver) then return false end
-	for _, q in ipairs(ns.Compat.GetLogQuests()) do
-		if Q.HandsOver(q, id) then return true end
-	end
-	return false
-end
-
 local function leftAlone(id)
 	if declined(id) then return true end
 	if QoL.Kept and QoL.Kept(id) then return true end
@@ -85,7 +73,8 @@ local function leftAlone(id)
 	if M and M.Get(id) == "junk" then return true end
 	local E = QoL.Equip
 	if E and E.Pending and E.Pending(id) then return true end
-	return questHolds(id)
+	local Q = ns.QuestDB
+	return Q and Q.LogHandsOver and Q.LogHandsOver(id) or false
 end
 
 local function placed(G, link)
