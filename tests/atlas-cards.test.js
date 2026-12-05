@@ -202,7 +202,8 @@ emit({ house = house, classic = classic })`,
 
 // A card folds to its heading (a click on it) and opens again (a click on
 // the folded card); the fold is kept per card (ui.atlasFolded.<card>), the
-// × still closes the card for the step.
+// × still closes the card for the step. The folded card's chevron stands at
+// its right edge, clear of the ×.
 test('a card folds to its heading and count, and a click opens it again', () => {
 	const out = run(`
 local function card(f)
@@ -216,8 +217,13 @@ local headShown = head:IsShown()
 stub.RunScript(head, "OnClick", "LeftButton")
 draw()
 local strip = stack.folds and stack.folds.opt
-local folded = { opt = optional:IsShown(), strip = strip and strip:IsShown() or false, text = strip and strip.Label:GetText() or false,
-	h = strip and strip:GetParent():GetHeight() or 0, saved = Polestar.Get("ui.atlasFolded.opt") }
+local p, rel, _, cx, cy = strip.Chevron:GetPoint(1)
+local close = strip:GetParent().Close
+local _, _, _, closeX, closeY = close:GetPoint(1)
+local folded = { opt = optional:IsVisible(), strip = strip and strip:IsShown() or false, text = strip and strip.Label:GetText() or false,
+	h = strip and strip:GetParent():GetHeight() or 0, saved = Polestar.Get("ui.atlasFolded.opt"),
+	chevron = { point = p, onStrip = rel == strip, right = -cx, closeLeft = -closeX + close:GetWidth(),
+		mid = cy - strip.Chevron:GetHeight() / 2, closeMid = closeY - close:GetHeight() / 2 } }
 local alongShown = parts.along:IsShown()
 stub.RunScript(strip, "OnClick", "LeftButton")
 draw()
@@ -227,10 +233,38 @@ emit({ openH = openH, headShown = headShown, folded = folded, alongShown = along
 	assert.equal(out.folded.opt, false, 'folded: its rows hide');
 	assert.equal(out.folded.strip, true, 'folded: its heading strip shows');
 	assert.equal(out.folded.text, 'OPTIONAL  ·  1', 'the heading and its count');
+	assert.equal(out.folded.chevron.point, 'TOPRIGHT', "the chevron at the folded card's right edge");
+	assert.equal(out.folded.chevron.onStrip, true);
+	assert.ok(out.folded.chevron.right >= out.folded.chevron.closeLeft, `the chevron (${out.folded.chevron.right} from the edge) stays left of the × (${out.folded.chevron.closeLeft})`);
+	assert.equal(out.folded.chevron.mid, out.folded.chevron.closeMid, 'the chevron level with the ×');
 	assert.ok(out.folded.h < out.openH, `the folded card is shorter: ${out.folded.h} vs ${out.openH}`);
 	assert.equal(out.folded.saved, true, 'the fold is kept');
 	assert.equal(out.alongShown, true, 'the other cards stay open');
 	assert.equal(out.reopened, true, 'a click on the folded card opens it');
 	assert.equal(out.stripAfter, false);
 	assert.equal(out.saved, false);
+});
+
+// While you're here and Along the way are the window's own parts: the window
+// places only the ones shown, so a folded one stays shown (out of sight) and
+// its strip stays on later layouts instead of going away a moment after the click.
+test('a folded Along the way card keeps its strip on the layouts after the click', () => {
+	const out = run(`
+local along = parts.along
+stub.RunScript(along:GetParent().Fold, "OnClick", "LeftButton")
+draw()
+local strip = stack.folds and stack.folds.along
+local function now() return { strip = strip and strip:IsVisible() or false, rows = along:IsVisible() } end
+local first = now()
+GF.Layout()
+stub.advance(3)
+GF.Layout()
+local later = now()
+stub.RunScript(strip, "OnClick", "LeftButton")
+draw()
+emit({ first = first, later = later, reopened = along:IsVisible(), stripAfter = strip:IsVisible() })`);
+	assert.deepEqual(out.first, { strip: true, rows: false }, 'folded: the strip, not the rows');
+	assert.deepEqual(out.later, { strip: true, rows: false }, 'still folded on later layouts, not gone');
+	assert.equal(out.reopened, true, 'a click on the strip opens it');
+	assert.equal(out.stripAfter, false);
 });
