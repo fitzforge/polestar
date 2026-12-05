@@ -761,6 +761,78 @@ function Nearby.MenuItems()
 	return items
 end
 
+-- Nearby services in Polestar's own popover menu (Nav/Prompts.lua's arrow
+-- menu, etc.), with vendor and weapon-master sub-pages. `opts`: optional
+-- `{ onBack = fn, menuOpts = table }` where `onBack` adds a leading Back row
+-- returning to the caller's menu.
+local function openWeaponPage(anchor, entry, opts)
+	local W = ns.Widgets
+	if not (W and W.ShowMenu) then return end
+	local fight = InCombatLockdown and InCombatLockdown()
+	local items = {
+		{ text = L["Back"], icon = "chevron-left", onClick = function() Nearby.ShowMenu(anchor, opts) end },
+		{ separator = true },
+	}
+	for _, w in ipairs(entry.weapons) do
+		local text, off = w.label, fight
+		if w.known then
+			text, off = format(L["%s (known)"], w.label), true
+		elseif w.level then
+			text, off = format(L["%s (from level %d)"], w.label, w.level), true
+		end
+		local line = w.line
+		items[#items + 1] = { text = text, disabled = off, onClick = function() Nearby.Go("weapon", line) end }
+	end
+	W.ShowMenu(anchor, items, opts and opts.menuOpts)
+end
+
+local function openVendorPage(anchor, entry, opts)
+	local W = ns.Widgets
+	if not (W and W.ShowMenu) then return end
+	local fight = InCombatLockdown and InCombatLockdown()
+	local items = {
+		{ text = L["Back"], icon = "chevron-left", onClick = function() Nearby.ShowMenu(anchor, opts) end },
+		{ separator = true },
+	}
+	for _, p in ipairs(entry.page) do
+		local key = p.key
+		items[#items + 1] = { text = p.label, disabled = fight, onClick = function() Nearby.Go(key) end }
+	end
+	W.ShowMenu(anchor, items, opts and opts.menuOpts)
+end
+
+function Nearby.ShowMenu(anchor, opts)
+	local W = ns.Widgets
+	if not (W and W.ShowMenu and anchor) then return end
+	local onBack = opts and opts.onBack
+	if not onBack and W.MenuShown and W.MenuShown(anchor) then return W.HideMenu() end
+	local fight = InCombatLockdown and InCombatLockdown()
+	local items = {}
+	if onBack then
+		items[#items + 1] = { text = L["Back"], icon = "chevron-left", onClick = onBack }
+		items[#items + 1] = { separator = true }
+	elseif Nav.Trip and Nav.Trip() then
+		items[#items + 1] = { text = L["Back to the guide"], icon = "chevron-left", onClick = function() Nav.EndTrip() end }
+		items[#items + 1] = { separator = true }
+	end
+	for _, e in ipairs(Nearby.MenuItems()) do
+		if e.separator then
+			items[#items + 1] = e
+		elseif e.page then
+			items[#items + 1] = { text = e.label .. "  \226\128\186", icon = e.icon, disabled = fight,
+				onClick = function() openVendorPage(anchor, e, opts) end }
+		elseif e.weapons then
+			items[#items + 1] = { text = e.label .. "  \226\128\186", icon = e.icon, disabled = fight,
+				onClick = function() openWeaponPage(anchor, e, opts) end }
+		else
+			local key, line = e.key, e.line
+			items[#items + 1] = { text = e.label, icon = e.icon, disabled = fight,
+				onClick = function() Nearby.Go(key, line) end }
+		end
+	end
+	W.ShowMenu(anchor, items, opts and opts.menuOpts)
+end
+
 -- Not with the gamepad interface (ns.GamepadUI): the game's menus join its
 -- focus as they open, and an entry of Polestar's runs in that flow.
 ns.OnLogin(function()
