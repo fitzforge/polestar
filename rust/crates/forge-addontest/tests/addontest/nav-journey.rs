@@ -238,6 +238,53 @@ fn plan_anywhere_shift_click_on_the_minimap_goes_to_the_spot_under_the_cursor_of
 	assert_eq!(out[2], json!({ "target": true, "said": true }));
 }
 
+// A point of your own stayed on after you got there: the arrow kept pointing at the spot you stood on until it was
+// clicked again. It lets go at the arrival, once the arrival is drawn; a point another addon set is left alone.
+#[test]
+fn plan_anywhere_a_point_of_your_own_lets_go_when_you_get_there_and_the_arrow_is_back_on_the_guide() {
+	let out = run(r#"
+		nav.setWaypoint({ map = 9000, x = 50, y = 50, label = "Guide step", stepIndex = 1, goalIndex = 1, kind = "goto", r = 8 })
+		nav.showWorldMap(9000)
+		keys(true)
+		stub.canvas.cursor = { 0.7, 0.3 }
+		stub.canvasClick()
+		Polestar.Fire("NAV_ARRIVED", N.GetTarget())
+		local drawn = label()
+		stub.runTimers()
+		emit({ drawn = drawn, label = label(), override = N.IsOverride(), said = said("At Testshire 70, 30: the arrow is back on the guide.") })
+		N.SetTarget(9000, 60, 60, "Someone's point")
+		Polestar.Fire("NAV_ARRIVED", N.GetTarget())
+		stub.runTimers()
+		emit({ label = label(), override = N.IsOverride() })
+	"#);
+	assert_eq!(out[0], json!({ "drawn": "Testshire 70, 30", "label": "Guide step", "override": false, "said": true }));
+	assert_eq!(out[1], json!({ "label": "Someone's point", "override": true }), "only the player's own points let go");
+}
+
+// The planned spot's pin on the minimap takes the click from the map under it, so a click there reached nothing: a
+// plain click on it now lets the point go. The guide's own target pin does nothing.
+#[test]
+fn plan_anywhere_a_click_on_the_planned_spot_s_minimap_pin_lets_it_go_the_guide_s_own_pin_does_nothing() {
+	let out = run(r#"
+		nav.setWaypoint({ map = 9000, x = 50, y = 50, label = "Guide step", stepIndex = 1, goalIndex = 1, kind = "goto", r = 8 })
+		nav.viewRadius = 200
+		keys(true)
+		stub.cursor = { 70 + 35, 70 }
+		stub.RunScript(Minimap, "OnMouseUp", "LeftButton")
+		keys(false)
+		local P = Polestar.Pins
+		local pin = P.GetMinimapFrames("nav.target")[1]
+		local planned = label()
+		if pin then nav.click(pin, "LeftButton") end
+		emit({ pin = pin ~= nil, planned = planned, label = label(), override = N.IsOverride(), said = said("The arrow is back on the guide.") })
+		pin = P.GetMinimapFrames("nav.target")[1]
+		if pin then nav.click(pin, "LeftButton") end
+		emit({ pin = pin ~= nil, label = label() })
+	"#);
+	assert_eq!(out[0], json!({ "pin": true, "planned": "Testshire 55, 50", "label": "Guide step", "override": false, "said": true }));
+	assert_eq!(out[1], json!({ "pin": true, "label": "Guide step" }));
+}
+
 #[test]
 fn plan_anywhere_off_in_settings_map_clicks_are_the_map_s_own() {
 	let out = run(r#"

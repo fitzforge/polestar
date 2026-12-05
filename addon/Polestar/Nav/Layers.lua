@@ -46,6 +46,14 @@ local function targetTooltip(tip)
 	tip:SetText(target.label or "")
 	local dist = Nav.GetDistance()
 	if dist then tip:AddLine(ns.FormatDistance(dist), 1, 1, 1) end
+	if Nav.IsOverride() then tip:AddLine(L["Click to go back to the guide"], 0.7, 0.7, 0.7) end
+end
+
+-- A point picked by hand (a map click, /way, a trip) lets go when its pin is
+-- clicked, on the minimap too, where the pin takes the click from the map
+-- under it; a guide goal's pin does nothing.
+local function targetClick(button)
+	if button == "LeftButton" and Nav.IsOverride() then Nav.BackToGuide() end
 end
 
 -- The compiled guide goal the target was picked from, if any.
@@ -86,7 +94,7 @@ local function updateTarget(world, minimap)
 	-- the player picked their own), so map and arrow agree.
 	Pins.SetLayer(TARGET, {
 		{ map = target.map, x = target.x, y = target.y, f = target.f, color = color("arrow"), glow = glow, icon = "map:target",
-			pulse = pulse, grow = grow, area = area, tooltip = targetTooltip, priority = 100 },
+			pulse = pulse, grow = grow, area = area, tooltip = targetTooltip, onClick = targetClick, priority = 100 },
 	}, { world = world, minimap = minimap, edge = true, scale = scale, minimapAreas = true })
 end
 

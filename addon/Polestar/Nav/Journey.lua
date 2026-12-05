@@ -199,6 +199,18 @@ function Journey.OnMinimapClick(dNorth, dWest, radius)
 	return Journey.PlanTo(map, x, y)
 end
 
+-- There: a point of your own (a map or minimap click, /way) lets go once you
+-- reach it, after the arrival is drawn, and the arrow is back on the guide.
+-- It stayed until clicked again, pointing at the spot you stood on.
+ns.On("NAV_ARRIVED", function(t)
+	if not (t and t.mine and Nav.IsOverride() and Nav.GetTarget() == t) then return end
+	ns.After(0, function()
+		if not (Nav.IsOverride() and Nav.GetTarget() == t) then return end
+		Nav.ReleaseTarget()
+		ns.Print(format(L["At %s: the arrow is back on the guide."], t.label or L["Waypoint"]))
+	end)
+end)
+
 ---------------------------------------------------------------------------
 -- Clicks
 ---------------------------------------------------------------------------

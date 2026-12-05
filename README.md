@@ -756,8 +756,8 @@ its source is in [apps/client](apps/client).
 - **`/polestar way <x> <y> [label]`** points the arrow anywhere on the current
   map.
 - **Go anywhere.** Shift-click the world map or the minimap and the arrow
-  takes you there, routed like any goal; Alt-click works over map icons.
-  Click the spot again to let it go.
+  takes you there, routed like any goal; Alt-click works over map icons. It
+  lets go when you get there, or click the spot or its pin again.
 - **Nearby services.** `/polestar near repair` (trainer, a profession,
   class, weapon, reagents, vendor, food, general, arrows, bullets, ranged,
   innkeeper,
