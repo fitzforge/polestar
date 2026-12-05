@@ -627,12 +627,21 @@ do
 			needs = function() return Theme.IsEllesmere() end },
 	} }, true)
 end
-add({ page = L["Integrations"], section = "Spoken", controls = {
-	{ kind = "toggle", key = "behavior.spokenDelay", label = L["Wait for Spoken"],
-		help = L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Spoken has time to notice the window and read it."],
-		search = "voice, narration, read aloud, dialogue, delay",
-		needs = function() return ns.Compat.AddOnPresent("Spoken_Quests") end },
-} }, true)
+-- The wait for a voiceover addon (Automation.VoiceAddon): the section and
+-- its switch name the one installed, Spoken first (its strings kept as they
+-- were, so their translations stay). Read through a guard like the other core
+-- modules here: a test that loads part of the core has no Automation.
+do
+	local function voiceAddon() return ns.Automation and ns.Automation.VoiceAddon and ns.Automation.VoiceAddon() end
+	local wayfarer = voiceAddon() == "WayfarerRU"
+	add({ page = L["Integrations"], section = wayfarer and "Wayfarer" or "Spoken", controls = {
+		{ kind = "toggle", key = "behavior.spokenDelay", label = wayfarer and L["Wait for Wayfarer"] or L["Wait for Spoken"],
+			help = wayfarer and L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Wayfarer has time to notice the window and read it."]
+				or L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so Spoken has time to notice the window and read it."],
+			search = "voice, narration, read aloud, dialogue, delay",
+			needs = function() return voiceAddon() ~= nil end },
+	} }, true)
+end
 
 ---------------------------------------------------------------------------
 -- Custom pages: Recorder status and About
