@@ -140,13 +140,7 @@ fn run_stubs(before: &str, ana: (&str, u32), script: &str, stubs: Vec<&'static s
 	let lines: Vec<String> = pack.scripts.iter().map(|f| format!("assert(loadfile({}))(\"Polestar_Guides\", ns)", serde_json::to_string(f).unwrap())).collect();
 	let loads = format!("do local ns = {{}}\n{}\nend", lines.join("\n"));
 	let setup = SETUP.replace("ANA_CLASS", &format!("{:?}", ana.0)).replace("ANA_ID", &ana.1.to_string());
-	emitted(&RunAddon {
-		stubs,
-		before: format!("{WORLD}\n{before}"),
-		addons: vec![Addon::name("Polestar")],
-		script: format!("{loads}\n{setup}\n{script}"),
-		..Default::default()
-	})
+	emitted(&RunAddon { stubs, before: format!("{WORLD}\n{before}"), addons: vec![Addon::name("Polestar")], script: format!("{loads}\n{setup}\n{script}"), ..Default::default() })
 }
 
 const MAGE_ANA: (&str, u32) = ("MAGE", 8);
@@ -358,7 +352,7 @@ emit({ live = E.GetLiveStep(), sent = texts() })"#,
 	assert_eq!(out[0]["shown"], true);
 	assert!(out[0]["text"].as_str().unwrap().starts_with("Ana asks you to sync to their guide."), "{}", out[0]);
 	assert_eq!(out[0]["focused"], false, "it showed on its own: it waits for the player to take the gamepad");
-	assert_eq!(out[0]["sent"], json!([]), "never answered for you");
+	assert_eq!(out[0]["sent"], json!({}), "never answered for you"); // nothing sent (Lua encodes an empty list as {})
 	assert_eq!(out[1], json!([true, true]));
 	assert_eq!(out[2], json!({ "shown": false, "live": 1, "sent": ["2A|n"] }));
 	assert_eq!(out[3], json!({ "live": 3, "sent": ["2A|y"] }), "accepted: up to her step, Llane (your Warrior step) kept");
@@ -686,6 +680,9 @@ Polestar.Set("party.share", true)
 Polestar.Set("party.waitForGroup", false)
 -- Your release is Ana's (her answer said 0.3.6).
 Polestar.version = "0.3.6"
+-- Her answer's snapshot (3-6 s after it) out of the way: it sends your place again, as a member new to
+-- the party needs.
+stub.advance(6)
 local function place()
 	local out = {}
 	for _, s in ipairs(p.sent) do if s.text:match("^2[KP]|") or s.text:match("^1P|") then out[#out + 1] = s.text:sub(1, 3) end end
@@ -732,7 +729,7 @@ Polestar.Widgets.Modal({ title = "Other", text = "Another question" })
 emit({ texts(), P.AcceptSync() })"#,
 		vec!["stub_world.lua", "stub_party.lua", "stub_gamepad.lua"],
 	);
-	assert_eq!(out[0], json!([]), "her newer request takes the dialog: the older one is not answered no");
+	assert_eq!(out[0], json!({}), "her newer request takes the dialog: the older one is not answered no"); // (Lua encodes an empty list as {})
 	assert_eq!(out[1], json!([["2A|n"], false]), "another dialog took its place: no, and nothing left to accept");
 }
 
@@ -763,5 +760,5 @@ emit(places())"#,
 	);
 	assert_eq!(out[0], json!(["2"]), "tried, refused");
 	assert_eq!(out[1], json!(["2"]), "tried again: the party has your step");
-	assert_eq!(out[2], json!([]), "once out, not again");
+	assert_eq!(out[2], json!({}), "once out, not again"); // (Lua encodes an empty list as {})
 }
