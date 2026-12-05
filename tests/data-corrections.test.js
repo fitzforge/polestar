@@ -610,6 +610,15 @@ test('Dalaran Patrols waits for both Prison Break In and Key to the City, Shrewd
 	assert.deepEqual(blocks(97287), { all: [], any: [96984] }, 'Magus Wordeen Voidglare: Shrewd Negotiations');
 });
 
+// #5184: Lord Grayson Shadowbreaker did not offer Ancient Equine Spirit with Collection of Goods and Grimand's Finest
+// Work handed in, and did one second after Exorcising Terrordale was; While you're here had offered it on Collection
+// of Goods alone.
+test('Ancient Equine Spirit waits for Exorcising Terrordale as well as Collection of Goods (#5184)', () => {
+	const set = (corrections.quests[7643] || {}).set || {};
+	const { all, any } = blockingPrereqs({ id: 7643, start: { npc: [928] }, preAny: [7642], ...set });
+	assert.deepEqual({ all, any }, { all: [7640, 7642], any: [] });
+});
+
 // Ataxia (#2337): Nerlokh offers Khan Jehn only once his Valley of Bones chain is done, ending with Checking Things Out
 // (93122), whose quest data names Khan Jehn as its next quest; the data had no prerequisite, so the quest read as open
 // from the first visit to him (0.3.7.2's centaur reputation guide sent players to take it there).
