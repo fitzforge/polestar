@@ -423,3 +423,94 @@ ns.RegisterEvent("QUEST_GREETING", follow(onGreeting, "greeting"))
 ns.RegisterEvent("GOSSIP_SHOW", follow(onGossip, "gossip"))
 ns.RegisterEvent("QUEST_FINISHED", questClosed)
 ns.RegisterEvent("GOSSIP_CLOSED", gossipClosed)
+
+---------------------------------------------------------------------------
+-- Play styles: how much Polestar does at the NPC, as a set of settings
+-- ({ [key] = value }). Install's "How do you play?" page and the Questing
+-- settings pick one. Picking one puts every key any style names back to its
+-- default, then writes its own values, in one batch (only what changes is
+-- written). Guided is the defaults, so it also undoes the others; Free mode
+-- leaves accepting, turning in and the NPCs' chat to the player, for Free
+-- mode's own quests. Settings are the profile's: a style reaches every
+-- character on it. A key with no default (its module not loaded) is left
+-- alone.
+--
+--   Automation.STYLES                      { { value, set }, ... }, Guided first
+--   Automation.StyleText(value) -> name, desc
+--   Automation.StyleOf() -> value | nil     the style the settings match (nil: the player's own)
+--   Automation.ApplyStyle(value)            pick one (nil: Guided)
+---------------------------------------------------------------------------
+
+Automation.STYLES = {
+	{ value = "guided", set = {} },
+	{ value = "free", set = {
+		["behavior.autoAccept"] = false,
+		["behavior.autoTurnin"] = false,
+		["behavior.closeSkipped"] = false,
+		["qol.skipGossip"] = false,
+		["qol.stepGossip"] = false,
+		["qol.instantQuestText"] = false,
+	} },
+}
+
+function Automation.StyleText(value)
+	if value == "free" then
+		return L["Free mode"], L["You pick your own quests and Polestar plans them. Accepting, turning in and the NPCs' chat stay yours to do. For every character on this profile."]
+	end
+	return L["Guided"], L["Follow a guide's route. Polestar accepts and turns in its quests and skips the chat it can."]
+end
+
+-- The keys any style names, sorted (one order, so a batch writes the same way each time).
+local function styleKeys()
+	local seen, keys = {}, {}
+	for _, s in ipairs(Automation.STYLES) do
+		for k in pairs(s.set) do
+			if not seen[k] then seen[k], keys[#keys + 1] = true, k end
+		end
+	end
+	table.sort(keys)
+	return keys
+end
+
+-- What style s makes key k: its value, else the default.
+local function styleTarget(s, k)
+	local v = s.set[k]
+	if v == nil then return ns.GetDefault(k) end
+	return v
+end
+
+function Automation.StyleOf()
+	local keys = styleKeys()
+	for _, s in ipairs(Automation.STYLES) do
+		local match = true
+		for _, k in ipairs(keys) do
+			if ns.GetDefault(k) ~= nil and ns.Get(k) ~= styleTarget(s, k) then
+				match = false
+				break
+			end
+		end
+		if match then return s.value end
+	end
+	return nil
+end
+
+function Automation.ApplyStyle(value)
+	local style = Automation.STYLES[1]
+	for _, s in ipairs(Automation.STYLES) do
+		if s.value == value then style = s end
+	end
+	local keys = styleKeys()
+	ns.Batch(function()
+		for _, k in ipairs(keys) do
+			local def = ns.GetDefault(k)
+			if def ~= nil then
+				local want = style.set[k]
+				if want == nil then
+					if ns.Get(k) ~= def then ns.Set(k, nil) end
+				elseif ns.Get(k) ~= want then
+					ns.Set(k, want)
+				end
+			end
+		end
+	end)
+end

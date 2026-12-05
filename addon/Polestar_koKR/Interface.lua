@@ -3151,8 +3151,6 @@ L["A skull on the enemy, a star on the friendly NPC. In a group it never takes a
 L["Ping it for my group"] = "파티에 핑 표시"
 L["Your group sees what the target button and the step key found, even behind rocks and buildings."] = "대상 버튼과 단계 키가 찾은 대상을 파티원이 바위나 건물 뒤에서도 볼 수 있습니다."
 L["The next pages set Polestar up for how you play. Each choice works at once, and Skip install keeps everything as it is."] = "다음 페이지들에서 플레이 방식에 맞게 Polestar를 설정합니다. 선택은 바로 적용되며, 설치 건너뛰기를 누르면 모두 그대로 유지됩니다."
-L["Your settings come with you from your other characters. Next, the choice that is this character's own."] = "다른 캐릭터의 설정이 그대로 이어집니다. 다음은 이 캐릭터만의 선택입니다."
-L["Your settings come with you from your other characters."] = "다른 캐릭터의 설정이 그대로 이어집니다."
 L["Skip install keeps these as they are."] = "설치 건너뛰기를 누르면 그대로 유지됩니다."
 L["How the way to your goal shows on the world map and the minimap."] = "지도와 미니맵에 목표까지의 길을 표시하는 방식입니다."
 L["How Polestar helps with your quests."] = "Polestar가 퀘스트를 돕는 방식입니다."

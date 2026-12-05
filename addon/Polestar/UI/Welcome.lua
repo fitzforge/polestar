@@ -22,13 +22,17 @@
 --      and Reputation rows with their counts (every guide); a line on what
 --      the arrow follows (the route's step; a quest of the player's own is
 --      found in Lookup, #3701); a line on what the next pages do;
---   2. questing: quest automation (behavior.autoAccept and autoTurnin as one
+--   2. style: how the player plays (Core/Automation.lua's play styles:
+--      Guided, Free mode) as option rows; a pick writes its settings at once
+--      (Automation.ApplyStyle), so the next pages show them, and Free mode
+--      makes the last page start Free mode;
+--   3. questing: quest automation (behavior.autoAccept and autoTurnin as one
 --      switch), grey quests (behavior.skipGrey) and the guide at login
 --      (behavior.autoSelectGuide), each with its description inline; then
 --      the stat weights the gear advice scores rewards with
 --      (gear.spec.<CLASS>: Automatic or one of the class's specs) as option
 --      cards, while Gear knows the class;
---   3. targeting (with QoL loaded): a stage with the real target list
+--   4. targeting (with QoL loaded): a stage with the real target list
 --      centred in it (Buttons.NewListFaces with faces: the Polestar mark, a
 --      row per name with its face, count and drop) or, with Simple target
 --      button, the single button's face with its key and name plate
@@ -39,7 +43,7 @@
 --      (qol.targetPlate, the single button's), its mark and its ping
 --      (qol.markTarget, qol.pingTarget), and a line naming the step key's
 --      binding, which targets the same without it, and Move frames;
---   4. groups: while the guides have group quests, the guide window's card
+--   5. groups: while the guides have group quests, the guide window's card
 --      at one (the first of the character's guides) as the choice in use
 --      makes it (the banner that asks, the quest in the route, or left
 --      out), then dungeons in the route (behavior.dungeons: Skip them, Ask
@@ -47,7 +51,7 @@
 --      held back (ns.dungeonRoute) and the character's guides have
 --      dungeons) and group quests (behavior.groupQuests: Ask me at each, Do
 --      them with a group, Skip them) as option rows;
---   5. route: the polestar.guide front page's route demo (Elwynn Forest,
+--   6. route: the polestar.guide front page's route demo (Elwynn Forest,
 --      Northshire Abbey to the Westfall bridge): the chosen style's walk in
 --      the route line's look and colour, redrawn when either changes, the
 --      last style's left as a faint dashed ghost; then the route style
@@ -55,7 +59,7 @@
 --      three rows, Fastest, Balanced (Recommended) and Roads, each saying
 --      what it does; then the route line's look (nav.lineStyle: Line, Dots,
 --      Sparkles) as cards each previewing it;
---   6. look: a large live preview of the look under the pointer or the
+--   7. look: a large live preview of the look under the pointer or the
 --      gamepad's focus, else the one in use, with its name and what it is
 --      beside it, over the looks (ui.skin, Theme.SkinChoices) as picture
 --      cards, the built-in ones and the concept looks apart, each drawn by
@@ -65,7 +69,7 @@
 --      preview cards in each scheme's own colours while the house look is
 --      on (not a skin that brings its own grounds); the gamepad's button
 --      names (gamepad.glyphs) while a gamepad is in use;
---   7. finish: the guide on its painting (its level range, who it is for),
+--   8. finish: the guide on its painting (its level range, who it is for),
 --      its pitch; You're all set; what Start guide does, or that the guide
 --      is open; where to change it all later (Settings and its search,
 --      /polestar install); the beta note while ns.routesBeta is true; the
@@ -73,7 +77,8 @@
 --      (its invite as a link to the copy window); community guides (Browse
 --      guides opens the guide menu). Finish closes it; Start guide (Choose a
 --      guide without one), shown while that guide is not the one open, opens
---      it and closes the window.
+--      it and closes the window; with Free mode picked on the style page,
+--      Start Free mode (shown while Free mode's tab is not open) turns it on.
 --
 -- Per character: PolestarCharDB.welcomeSeen, Install's version (SEEN).
 -- A new character (ns.IsNewCharacter: no saved PolestarCharDB when Polestar
@@ -86,11 +91,12 @@
 --
 -- Per account: PolestarDB.welcomeSeen, the account has had its Install. The
 -- settings are the account's (the profile in use), so a later character
--- shown it at login gets the welcome, the choices that are its own (the
--- stat weights, kept per class) and the last page. The page set is fixed
--- when a showing starts. Any close (Skip install, Finish, Start guide,
--- Browse guides, the ✕, Escape) sets both flags. The beta notice's old flag
--- (betaNoticeSeen) is dropped.
+-- shown it at login gets the welcome, the play style (Free mode is the
+-- character's own; the settings a style writes are the profile's), the
+-- choices that are its own (the stat weights, kept per class) and the last
+-- page. The page set is fixed when a showing starts. Any close (Skip install,
+-- Finish, Start guide, Browse guides, the ✕, Escape) sets both flags. The
+-- beta notice's old flag (betaNoticeSeen) is dropped.
 --
 -- It opens a moment after login, never in combat (it waits for the fight to
 -- end, and a fight that starts with it up sends it aside until the fight is
@@ -852,14 +858,11 @@ PAGES[#PAGES + 1] = {
 		y = y + 6 + MEDIA_H + 10 + textH + 12 + 18
 		place(p.Follow, 0, y)
 		y = y + p.Follow:GetStringHeight() + 10
-		-- A later character's settings are the account's: only its own choices follow.
-		local own = #pageList() > 2
+		-- A later character's settings are the account's: only the play style and its own choices follow.
 		if full then
 			p.Ahead:SetText(L["The next pages set Polestar up for how you play. Each choice works at once, and Skip install keeps everything as it is."])
-		elseif own then
-			p.Ahead:SetText(L["Your settings come with you from your other characters. Next, the choice that is this character's own."])
 		else
-			p.Ahead:SetText(L["Your settings come with you from your other characters."])
+			p.Ahead:SetText(L["Your settings come with you from your other characters. Next, how this character plays."])
 		end
 		place(p.Ahead, 0, y)
 		return HELLO_H, y + p.Ahead:GetStringHeight()
@@ -1424,7 +1427,46 @@ do
 	end
 end
 
--- 2. Questing ----------------------------------------------------------------
+-- 2. Play style --------------------------------------------------------------
+
+-- The style picked in this showing: Free mode makes the last page start Free
+-- mode, even if a switch of the next pages changes one of its settings. nil
+-- until a row is clicked (the rows then show the style the settings match).
+local picked
+
+PAGES[#PAGES + 1] = {
+	key = "style",
+	build = function(P)
+		compactHero(P.Hero, L["How do you play?"], L["Pick where to start. Every setting it changes is on the next pages and in Settings."], true)
+		local p = P.Body
+		local A = ns.Automation
+		F.PlayStyle = optionGroup(p, { title = L["Play style"], rows = true,
+			get = function() return picked or A.StyleOf() end,
+			set = function(v)
+				picked = v or A.STYLES[1].value
+				A.ApplyStyle(picked)
+			end,
+			choices = function()
+				local out = {}
+				for i, s in ipairs(A.STYLES) do
+					local name, desc = A.StyleText(s.value)
+					out[i] = { value = s.value, name = name, desc = desc }
+				end
+				return out
+			end })
+		p.Keep = keepLine(p)
+	end,
+	layout = function(P)
+		local heroH = layoutCompactHero(P.Hero)
+		local p = P.Body
+		local y = layGroup(F.PlayStyle, 0, true) + 14
+		place(p.Keep, 0, y)
+		return heroH, y + p.Keep:GetStringHeight()
+	end,
+	title = function(P) return P.Hero.Title:GetText() end,
+}
+
+-- 3. Questing ----------------------------------------------------------------
 
 -- Gear advice's stat weights for the character's class (gear.spec.<CLASS>,
 -- Gear/Weights.lua): kept per class, so a later character of another class
@@ -1492,7 +1534,7 @@ PAGES[#PAGES + 1] = {
 	title = function(P) return P.Hero.Title:GetText() end,
 }
 
--- 3. Targeting -------------------------------------------------------------------
+-- 4. Targeting -------------------------------------------------------------------
 
 -- The target button and its switches (QoL/Buttons.lua), with QoL loaded.
 local function targetShown()
@@ -1704,7 +1746,7 @@ do
 	}
 end
 
--- 4. Groups and dungeons -------------------------------------------------------
+-- 5. Groups and dungeons -------------------------------------------------------
 
 -- Dungeons in the route (behavior.dungeons; Engine's Own.dungeonAnswer):
 -- once the setting exists and the character's guides have dungeons
@@ -1894,7 +1936,7 @@ PAGES[#PAGES + 1] = {
 	title = function(P) return P.Hero.Title:GetText() end,
 }
 
--- 5. Your route ----------------------------------------------------------------
+-- 6. Your route ----------------------------------------------------------------
 
 -- The styles: the setting's value, the name, what it does, the
 -- Recommended tag. Options' Route style dropdown writes the same setting;
@@ -2404,7 +2446,7 @@ PAGES[#PAGES + 1] = {
 	title = function(P) return P.Hero.Title:GetText() end,
 }
 
--- 6. Your look -------------------------------------------------------------------
+-- 7. Your look -------------------------------------------------------------------
 
 -- What the window and the gamepad need of the look page.
 local loadLooks, previewLook, paintLookRow
@@ -2700,7 +2742,7 @@ do
 	}
 end
 
--- 7. Finish ----------------------------------------------------------------------
+-- 8. Finish ----------------------------------------------------------------------
 
 -- The guide Start guide opens (Engine.StartingGuide, else the suggestion),
 -- and whether the guide window shows it already.
@@ -2713,6 +2755,12 @@ end
 
 local function startSuggested()
 	local E = ns.Engine
+	if picked == "free" then
+		close()
+		ns.Free.Toggle()
+		ns.Fire("SHOW_FRAME")
+		return
+	end
 	local id = startingGuide()
 	close()
 	if id and E and E.StartGuide then
@@ -2902,9 +2950,14 @@ PAGES[#PAGES + 1] = {
 			place(p.Pitch, 0, y)
 			y = y + p.Pitch:GetStringHeight() + 12
 		end
+		local free = picked == "free"
 		local _, open = startingGuide()
+		if free then open = ns.Free.IsOn() end
 		local nextLine
-		if open then
+		if free then
+			nextLine = open and L["Free mode is open in the guide window on the right."]
+				or (L["%s opens Free mode in the guide window on the right. Pick up the quests you like; Polestar plans them and the arrow leads."]):format(cmd(L["Start Free mode"]))
+		elseif open then
 			nextLine = L["Your guide is open in the guide window on the right. The arrow points at your next stop."]
 		else
 			nextLine = (L["%s opens the guide window on the right. The arrow points at your first stop."]):format(cmd(g and L["Start guide"] or L["Choose a guide"]))
@@ -2927,7 +2980,7 @@ PAGES[#PAGES + 1] = {
 		y = layNote(p, p.Discord, y, true)
 		p.Packs.Text:SetText(L["Guides by other players, installed like any addon. They show under Community guides in the guide list."])
 		y = layNote(p, p.Packs, y, true)
-		setChevronText(F.Start, g and L["Start guide"] or L["Choose a guide"])
+		setChevronText(F.Start, free and L["Start Free mode"] or g and L["Start guide"] or L["Choose a guide"])
 		F.Start.psOpen = open
 		return START_H, y - 10
 	end,
@@ -3345,6 +3398,7 @@ local function open(why, deferred)
 		ns.CharState().welcomeSeen = SEEN -- shown: a reload or logout from here does not repeat it
 		full = not accountSeen()
 		current = PAGES[1].key
+		picked = nil
 	end
 	if not F then build() end
 	unasked = deferred and true or false
@@ -3353,12 +3407,14 @@ local function open(why, deferred)
 	F:Raise()
 end
 
--- Open Install at `page` (a page key: "welcome", "questing", "groups",
--- "route", "look", "finish"; or its number among the pages shown), the first
+-- Open Install at `page` (a page key: "welcome", "style", "questing",
+-- "targeting", "groups", "route", "look", "finish"; or its number among the
+-- pages shown), the first
 -- by default, with every page. Opens even when already seen (About, the
 -- settings window, /polestar install, the preview).
 function WEL.Show(page)
 	full = true
+	picked = nil
 	local list = pageList()
 	current = list[1].key
 	if type(page) == "number" and list[page] then

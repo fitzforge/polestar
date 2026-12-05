@@ -3151,8 +3151,6 @@ L["A skull on the enemy, a star on the friendly NPC. In a group it never takes a
 L["Ping it for my group"] = "為我的小隊發送信號"
 L["Your group sees what the target button and the step key found, even behind rocks and buildings."] = "小隊成員可以看到目標按鈕與步驟鍵找到的對象，即使隔著岩石與建築。"
 L["The next pages set Polestar up for how you play. Each choice works at once, and Skip install keeps everything as it is."] = "接下來的頁面會依你的玩法設定 Polestar。每項選擇立即生效，「跳過安裝」則保持一切不變。"
-L["Your settings come with you from your other characters. Next, the choice that is this character's own."] = "你的設定會從你的其他角色沿用過來。接下來是此角色專屬的選擇。"
-L["Your settings come with you from your other characters."] = "你的設定會從你的其他角色沿用過來。"
 L["Skip install keeps these as they are."] = "「跳過安裝」會保持這些設定不變。"
 L["How the way to your goal shows on the world map and the minimap."] = "通往目標的路線在地圖與小地圖上如何顯示。"
 L["How Polestar helps with your quests."] = "Polestar 如何幫助你解任務。"

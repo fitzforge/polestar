@@ -1739,8 +1739,6 @@ L["A skull on the enemy, a star on the friendly NPC. In a group it never takes a
 L["Ping it for my group"] = "Für meine Gruppe pingen"
 L["Your group sees what the target button and the step key found, even behind rocks and buildings."] = "Deine Gruppe sieht, was der Ziel-Button und die Schrittetaste gefunden haben, auch hinter Felsen und Gebäuden."
 L["The next pages set Polestar up for how you play. Each choice works at once, and Skip install keeps everything as it is."] = "Die nächsten Seiten richten Polestar so ein, wie du spielst. Jede Wahl wirkt sofort, und „Installation überspringen“ lässt alles, wie es ist."
-L["Your settings come with you from your other characters. Next, the choice that is this character's own."] = "Deine Einstellungen kommen von deinen anderen Charakteren mit. Als Nächstes die Wahl, die nur diesem Charakter gehört."
-L["Your settings come with you from your other characters."] = "Deine Einstellungen kommen von deinen anderen Charakteren mit."
 L["Skip install keeps these as they are."] = "„Installation überspringen“ lässt diese, wie sie sind."
 L["How the way to your goal shows on the world map and the minimap."] = "Wie der Weg zu deinem Ziel auf der Weltkarte und der Minikarte erscheint."
 L["How Polestar helps with your quests."] = "Wie Polestar dir bei deinen Quests hilft."

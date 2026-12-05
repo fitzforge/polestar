@@ -232,7 +232,29 @@ register(QUESTING, L["Rewards & gear"], L["Quest rewards"], {
 		search = "equip upgrades, loot upgrade, wear gear" },
 })
 
+-- The play style (Core/Automation.lua: Guided, Free mode), Install's first
+-- choice, as one pick over the switches under it; Custom while they match none.
+local function playStyle()
+	local A = ns.Automation
+	local watch = {}
+	for _, s in ipairs(A.STYLES) do
+		for k in pairs(s.set) do watch[k] = true end
+	end
+	return { kind = "dropdown", label = L["Play style"], watch = watch,
+		help = L["Sets the switches below in one go. Free mode turns off accepting, turning in and the NPC chat helpers; Guided puts them back. Free mode itself starts from its own page."],
+		search = "play style, preset, free mode, guided, automation, hands on, manual, defaults",
+		get = function() return A.StyleOf() or "custom" end,
+		set = function(v) if v ~= "custom" then A.ApplyStyle(v) end end,
+		choices = function()
+			local out = {}
+			for _, s in ipairs(A.STYLES) do out[#out + 1] = { value = s.value, label = (A.StyleText(s.value)) } end
+			if not A.StyleOf() then out[#out + 1] = { value = "custom", label = L["Custom"], disabled = true } end
+			return out
+		end }
+end
+
 register(QUESTING, L["Quests"], L["Faster questing"], {
+	playStyle(),
 	-- Accepting and turning in the guide's quests (behavior.*, Core/Engine.lua): here with the other questing helpers.
 	C.autoAccept(),
 	C.autoTurnin(),
