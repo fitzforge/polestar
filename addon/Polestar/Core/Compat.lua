@@ -738,6 +738,18 @@ function Compat.AskAbandonQuest(questID)
 	return true
 end
 
+-- Abandon questID directly on an explicit player click from the quest-log
+-- tidy list (UI/QuestRoom.lua, #5077). False when the client offers no way or
+-- the quest is not in the log.
+function Compat.AbandonQuest(questID)
+	local QL = C_QuestLog
+	if not (questID and Compat.IsOnQuest(questID) and QL and QL.SetSelectedQuest and QL.SetAbandonQuest and QL.AbandonQuest) then return false end
+	QL.SetSelectedQuest(questID)
+	QL.SetAbandonQuest()
+	QL.AbandonQuest()
+	return true
+end
+
 -- Share a quest with the party, as the quest log's Share button does. False
 -- when the client offers no way or says it cannot be shared.
 function Compat.ShareQuest(questID)

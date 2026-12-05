@@ -324,3 +324,70 @@ emit({{ label = label, disabled = disabled, id = guide and guide.id or false, qu
 	assert_eq!(out["id"], "lookup/carried/log", "{out}");
 	assert_eq!(out["quests"], json!([9005, 9010, 9015, 9020, 9025, 9030]), "{out}");
 }
+
+#[test]
+fn tidy_list_explains_each_quest_and_abandons_only_what_the_player_ticks_5077() {
+	let out = run(
+		1080,
+		r#"
+Polestar.RegisterGuide({ id = "test/left", pack = "test", title = "Old Zone", faction = "Alliance", minLevel = 20, maxLevel = 30, steps = {
+	{ title = "Work", goals = { { t = "turnin", quest = 9001, title = "Quest 1" } } },
+} })
+Polestar.CharState().closedTabs = { { guideId = "test/left" } }
+Polestar.RoutePlan.Invalidate()
+local abandoned = {}
+Polestar.Compat.AbandonQuest = function(q)
+	abandoned[#abandoned + 1] = q
+	stub.world.abandon(q)
+	return true
+end
+measure()
+local startDisabled = not F.AbandonPicked:IsEnabled()
+local why1 = F.rows[1].Why:GetText()
+local why2 = F.rows[2].Why:GetText()
+local checked0 = F.rows[1].Check:GetChecked()
+F.rows[1].Check:SetChecked(true)
+F.rows[1].Check:Click()
+F.rows[2].Check:SetChecked(true)
+F.rows[2].Check:Click()
+local btnText = F.AbandonPicked.Label:GetText()
+local btnEnabled = F.AbandonPicked:IsEnabled()
+F.AbandonPicked:Click()
+local kept3 = Polestar.Compat.IsOnQuest(9003)
+F.SelectAll:Click()
+local selectAllText = F.SelectAll.Label:GetText()
+emit({ startDisabled = startDisabled, checked0 = checked0, why1 = why1, why2 = why2, btnText = btnText, btnEnabled = btnEnabled,
+	abandoned = abandoned, kept3 = kept3, selectAllText = selectAllText })"#,
+	);
+	assert_eq!(out["startDisabled"], true, "Abandon selected starts disabled with nothing ticked: {out}");
+	assert_eq!(out["checked0"], false, "nothing is ticked by default: {out}");
+	assert_eq!(out["why1"], "From Old Zone (guide you left)", "{out}");
+	assert_eq!(out["why2"], "Not handed in on this route", "{out}");
+	assert_eq!(out["btnText"], "Abandon selected (2)", "{out}");
+	assert_eq!(out["btnEnabled"], true, "{out}");
+	assert_eq!(out["abandoned"], json!([9001, 9002]), "abandons only what the player ticked: {out}");
+	assert_eq!(out["kept3"], true, "unticked quests stay in the log: {out}");
+	assert_eq!(out["selectAllText"], "Clear", "Select all flips to Clear once all are ticked: {out}");
+}
+
+#[test]
+fn tidy_list_never_offers_a_quest_used_by_a_later_step_5077() {
+	let out = run(
+		1080,
+		r#"
+Polestar.RegisterGuide({ id = "test/uses", pack = "test", title = "Uses Later", faction = "Alliance", minLevel = 30, maxLevel = 40, steps = {
+	{ title = "Now", goals = { { t = "goto", map = 1429, x = 70, y = 70 } } },
+	{ title = "Later work", goals = { { t = "kill", target = "Wolf", quest = 9001, count = 8 } } },
+} })
+Polestar.Engine.SetGuide("test/uses")
+stub.advance(0.6)
+local has1, has2 = false, false
+for _, u in ipairs(Polestar.RoutePlan.Unneeded() or {}) do
+	if u.quest == 9001 then has1 = true end
+	if u.quest == 9002 then has2 = true end
+end
+emit({ has1 = has1, has2 = has2 })"#,
+	);
+	assert_eq!(out["has1"], false, "a quest used by a later step is never offered: {out}");
+	assert_eq!(out["has2"], true, "an unused quest is still offered: {out}");
+}
