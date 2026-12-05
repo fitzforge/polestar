@@ -2164,6 +2164,15 @@ local function rankEntries(packId, player, here, zone)
 	return fitting, best and { id = best, key = bestKey } or nil
 end
 
+-- One pack's leveling guides for the player, as plain ids (Guides.Successor).
+-- -> fitting { id, ... }, best id | nil
+local function rank(packId, player, here, zone)
+	local fitting, best = rankEntries(packId, player, here, zone)
+	local out = {}
+	for i = 1, #fitting do out[i] = fitting[i].id end
+	return out, best and best.id or nil
+end
+
 -- Rank leveling guides across `selected` packs (ours filling in where none
 -- has a fitting guide): the #1 fitting guide from each selected pack comes
 -- first (sorted by rank key, Polestar winning equal ties), followed by the

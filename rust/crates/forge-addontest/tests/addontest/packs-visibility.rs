@@ -328,10 +328,10 @@ fn suggest_from_migration_turns_a_saved_string_into_a_list_5361() {
 		addons: vec![Addon::files("Polestar", &["Core/Core.xml"])],
 		saved: vec![("Polestar".into(), r#"PolestarDB = { schema = 1, settings = { behavior = { suggestFrom = "guides" } } }"#.into())],
 		login: true,
-		script: r#"emit({ migrated = Polestar.Get("behavior.suggestFrom"), raw = PolestarDB.settings.behavior.suggestFrom == nil })"#.into(),
+		script: r#"emit({ migrated = Polestar.Get("behavior.suggestFrom"), selected = Polestar.Guides.SuggestSelected() })"#.into(),
 		..Default::default()
 	})[0]
 		.clone();
 	assert_eq!(out_default["migrated"], json!(["guides"]));
-	assert_eq!(out_default["raw"], true, "saved \"guides\" drops back to the default");
+	assert_eq!(out_default["selected"], json!(["guides"]));
 }
