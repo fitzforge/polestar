@@ -34,6 +34,7 @@
 
 const { loadTables } = require('../professions/tables');
 const { BUILD } = require('../maps/overlays');
+const DISCOVERY_POINTS = require('../../../data/exploration-points.json');
 
 const TABLES = ['WorldMapOverlay', 'UiMapXMapArt', 'UiMap', 'AreaTable'];
 const CANVAS_W = 1002;
@@ -50,14 +51,8 @@ function round1(v) {
 	return Math.round(v * 10) / 10;
 }
 
-// Centre of the overlay's hit rect in map percent; the texture's centre when
-// the hit rect is empty, inverted or not inside the texture (Forever moved
-// Eastern Plaguelands' textures with its new frame but kept 11 old hit
-// rects), flagged `fromTexture`. Forever pads many overlay textures to powers
-// of two, so that centre leans towards the texture's lower right; plan.js
-// prefers a known place of the area's name.
 const HIT_SLACK = 4; // pixels a hit rect may stick out of its texture
-function overlayCentre(o) {
+function hitRect(o) {
 	const x0 = num(o.HitRectLeft);
 	const x1 = num(o.HitRectRight);
 	const y0 = num(o.HitRectTop);
@@ -68,14 +63,40 @@ function overlayCentre(o) {
 	const ty1 = ty0 + num(o.TextureHeight);
 	const textured = tx1 > tx0 && ty1 > ty0;
 	const inside = !textured || (x0 >= tx0 - HIT_SLACK && x1 <= tx1 + HIT_SLACK && y0 >= ty0 - HIT_SLACK && y1 <= ty1 + HIT_SLACK);
-	if (x1 > x0 && y1 > y0 && inside) return { x: round1(((x0 + x1) / 2 / CANVAS_W) * 100), y: round1(((y0 + y1) / 2 / CANVAS_H) * 100) };
-	return { x: round1(((tx0 + tx1) / 2 / CANVAS_W) * 100), y: round1(((ty0 + ty1) / 2 / CANVAS_H) * 100), fromTexture: true };
+	return x1 > x0 && y1 > y0 && inside ? { x0, x1, y0, y1 } : null;
+}
+
+// Centre of the hit rect in map percent. When the hit rect is unusable, use
+// the texture centre and flag it so plan.js can prefer a known place.
+function overlayCentre(o) {
+	const rect = hitRect(o);
+	if (rect) {
+		return { x: round1(((rect.x0 + rect.x1) / 2 / CANVAS_W) * 100), y: round1(((rect.y0 + rect.y1) / 2 / CANVAS_H) * 100) };
+	}
+	return {
+		x: round1(((num(o.OffsetX) + num(o.TextureWidth) / 2) / CANVAS_W) * 100),
+		y: round1(((num(o.OffsetY) + num(o.TextureHeight) / 2) / CANVAS_H) * 100),
+		fromTexture: true,
+	};
+}
+
+// Keep the overlay centre for tour ordering, and use the recorded point for
+// the player's waypoint. This keeps existing exploration steps in order.
+function recordedPoint(o, map, override) {
+	const { x, y } = override;
+	const rect = hitRect(o);
+	const px = (x / 100) * CANVAS_W;
+	const py = (y / 100) * CANVAS_H;
+	if (!rect || !Number.isFinite(x) || !Number.isFinite(y) || px <= rect.x0 || px >= rect.x1 || py <= rect.y0 || py >= rect.y1) {
+		throw new Error(`exploration point for map ${map}, overlay ${o.ID}: ${x},${y} is outside the usable hit rect`);
+	}
+	return { x, y };
 }
 
 // -> { [uiMapID]: [{ overlay, x, y, areas: [{ id, name, level }] }] } for the
 // zone maps of the continents and the islands (uiMapIDs; battlegrounds and
 // cities without overlays drop out), each list in overlay ID order.
-function extractAreas({ WorldMapOverlay, UiMapXMapArt, UiMap, AreaTable }, { islands = [] } = {}) {
+function extractAreas({ WorldMapOverlay, UiMapXMapArt, UiMap, AreaTable }, { islands = [], discoveryPoints = DISCOVERY_POINTS } = {}) {
 	const maps = new Map(UiMap.map((m) => [num(m.ID), m]));
 	const island = new Set(islands.map(num));
 	const continentZone = (id) => {
@@ -105,7 +126,10 @@ function extractAreas({ WorldMapOverlay, UiMapXMapArt, UiMap, AreaTable }, { isl
 		if (!list.length) continue;
 		for (const map of mapsOfArt.get(num(o.UiMapArtID)) || []) {
 			if (!continentZone(map)) continue;
-			(out[map] = out[map] || []).push({ overlay: num(o.ID), ...overlayCentre(o), areas: list });
+			const entry = { overlay: num(o.ID), ...overlayCentre(o), areas: list };
+			const override = discoveryPoints[map]?.[o.ID];
+			if (override) entry.discoveryPoint = recordedPoint(o, map, override);
+			(out[map] = out[map] || []).push(entry);
 		}
 	}
 	return out;

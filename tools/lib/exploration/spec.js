@@ -4,9 +4,9 @@
 // ways in Blizzard and the guide sites describe: the Riverglades off the
 // southern Badlands, northern Redridge and the Tanaris ship, Shen'dralas
 // through the Valley of Bones, Hyjal through Darkwhisper Gorge, the Zephras
-// Isle skyboats; the crossings in data/crossings.json). Coordinates never
-// come from here: every point is an overlay centre from the Forever client's
-// map tables (areas.js), every flight master a TaxiNodes row
+// Isle skyboats; the crossings in data/crossings.json). Exploration points
+// come from the Forever client's map overlays and recorded discoveries
+// (areas.js), every flight master from a TaxiNodes row
 // (data/forever/travel.json). The generator fails when a name below does not
 // match those tables.
 //
