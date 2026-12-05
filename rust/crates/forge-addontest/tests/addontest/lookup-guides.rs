@@ -869,3 +869,51 @@ emit({ goals = table.concat(verbs, " "), item = g[1].item or false, x = g[1].x o
 	assert_eq!(first(""), json!({ "goals": "collect accept turnin", "item": 8030, "x": 70, "y": 30, "from": "Old Clawfoot" }), "where the paw drops, first");
 	assert_eq!(first("w.items[8030] = 1")["goals"], "accept turnin", "with the paw in the bags the step starts at the accept");
 }
+
+// #5348 (Dorebellious, Human Paladin 60 in Darkwhisper Gorge: More Components of Importance, step A Shifty Merchant):
+// the Fel Elemental Rod (21939) is only sold, by Vi'el (16015) in the cave at the mouth of Darkwhisper Gorge, and
+// nothing drops it. The collect goal's place came only from drops and objects, so the arrow pointed 11,972 yards
+// away from Vi'el. A quest item that only vendors sell is bought from the nearest seller this character may deal
+// with, as a hand guide's `buy 21939 npc 16015` (guides/forever/class/mage/dungeon-set-2.guide). Here the item is
+// sold by an Alliance vendor at the giver, a Horde one a step nearer the player, and an Alliance one on another map.
+#[test]
+fn a_quest_item_only_vendors_sell_is_bought_from_the_nearest_seller_of_the_character_s_side_5348() {
+	let mut c = ctx();
+	c.codex["quests"]["7031"] = json!({ "id": 7031, "title": "A Shifty Saddle", "level": 18, "minLevel": 15, "faction": null, "races": null, "classes": null,
+		"start": { "npc": [5008], "object": [], "item": [] }, "end": { "npc": [5008], "object": [] },
+		"objectives": [{ "type": "item", "id": 8000, "count": 1, "text": "Amber Strider Reins" }],
+		"pre": [], "preAny": [], "zone": c.home, "rewards": [], "choices": [] });
+	c.pack = write_codex_pack(&c.codex, &CodexOpts::default());
+	let goal = |faction: &str| {
+		emitted(&RunAddon {
+			stubs: vec!["stub_world.lua"],
+			before: world(&c, &format!("w.level = 20\nw.faction = \"{faction}\"\nw.moveTo({}, 51, 50)", c.home)),
+			addons: vec!["Polestar".into()],
+			script: r#"
+stub.login()
+local id = Polestar.Lookup.Guide("quest", 7031)
+local got = { kinds = {} }
+for _, s in ipairs(Polestar.Guides.Get(id).steps) do
+	for _, g in ipairs(s.goals) do
+		got.kinds[#got.kinds + 1] = g.t
+		if g.item == 8000 then got.t, got.npc, got.x, got.y, got.quest = g.t, g.npc or false, g.x or false, g.y or false, g.quest or false end
+	end
+end
+got.kinds = table.concat(got.kinds, " ")
+emit(got)"#
+				.into(),
+			..Default::default()
+		})
+		.remove(0)
+	};
+	let a = goal("Alliance");
+	assert_eq!(a["kinds"], "accept buy turnin", "{a}");
+	assert_eq!(
+		json!({ "t": a["t"], "npc": a["npc"], "x": a["x"], "y": a["y"], "quest": a["quest"] }),
+		json!({ "t": "buy", "npc": 5001, "x": 52, "y": 50, "quest": 7031 }),
+		"an Alliance character buys from Mira Saddler, not the Horde vendor beside her"
+	);
+	let h = goal("Horde");
+	assert_eq!(json!({ "t": h["t"], "npc": h["npc"] }), json!({ "t": "buy", "npc": 5002 }), "a Horde character buys from Grosh Saddler");
+	assert_plays(&c, "quest", 7031, json!([{ "title": "A Shifty Saddle", "goals": "accept buy turnin" }]), "");
+}
