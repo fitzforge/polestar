@@ -3001,7 +3001,6 @@ L["Everything you chose works already, with no reload."] = "你的所有选择�
 L["Every choice here is in Settings, and its search finds any setting by name. Install opens again from there, or with %s."] = "这里的每项选择都在设置中，设置的搜索可按名称找到任何选项。可从那里或用 %s 再次打开安装向导。"
 L["Keeps every setting as it is. Install opens again from Settings, or with /polestar install."] = "保持所有设置不变。可从设置或用 /polestar install 再次打开安装向导。"
 L["Finish"] = "完成"
-L["Install  ·  Step %d of %d"] = "安装向导  ·  步骤 %d/%d"
 L["Polestar Install"] = "Polestar 安装向导"
 L["Simple target button"] = "简易目标按钮"
 L["In your route: the guide takes you to it. Bring a group."] = "在你的路线中：指南会带你过去。请组好小队。"

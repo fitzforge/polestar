@@ -3143,7 +3143,6 @@ L["Everything you chose works already, with no reload."] = "Todo lo que has eleg
 L["Every choice here is in Settings, and its search finds any setting by name. Install opens again from there, or with %s."] = "Cada opción de aquí está en Ajustes, y su búsqueda encuentra cualquier ajuste por su nombre. La instalación se vuelve a abrir desde allí o con %s."
 L["Keeps every setting as it is. Install opens again from Settings, or with /polestar install."] = "Deja todos los ajustes como están. La instalación se vuelve a abrir desde Ajustes o con /polestar install."
 L["Finish"] = "Terminar"
-L["Install  ·  Step %d of %d"] = "Instalación  ·  Paso %d de %d"
 L["Polestar Install"] = "Instalación de Polestar"
 L["Simple target button"] = "Botón de objetivo simple"
 L["In your route: the guide takes you to it. Bring a group."] = "En tu ruta: la guía te lleva hasta ella. Ve con un grupo."

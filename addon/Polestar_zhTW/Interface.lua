@@ -3143,7 +3143,6 @@ L["Everything you chose works already, with no reload."] = "你的所有選擇�
 L["Every choice here is in Settings, and its search finds any setting by name. Install opens again from there, or with %s."] = "這裡的每項選擇都在設定中，設定的搜尋可依名稱找到任何設定。可從那裡或用 %s 再次開啟安裝精靈。"
 L["Keeps every setting as it is. Install opens again from Settings, or with /polestar install."] = "保持所有設定不變。可從設定或用 /polestar install 再次開啟安裝精靈。"
 L["Finish"] = "完成"
-L["Install  ·  Step %d of %d"] = "安裝精靈  ·  第 %d/%d 步"
 L["Polestar Install"] = "Polestar 安裝精靈"
 L["Simple target button"] = "簡易目標按鈕"
 L["In your route: the guide takes you to it. Bring a group."] = "在你的路線中：指南會帶你過去。請組好小隊。"

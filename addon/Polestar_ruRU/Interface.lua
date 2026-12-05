@@ -3127,7 +3127,6 @@ L["Everything you chose works already, with no reload."] = "Всё, что вы 
 L["Every choice here is in Settings, and its search finds any setting by name. Install opens again from there, or with %s."] = "Каждый выбор отсюда есть в настройках, а их поиск находит любую настройку по названию. Установку можно снова открыть оттуда или командой %s."
 L["Keeps every setting as it is. Install opens again from Settings, or with /polestar install."] = "Оставляет все настройки как есть. Установку можно снова открыть в настройках или командой /polestar install."
 L["Finish"] = "Готово"
-L["Install  ·  Step %d of %d"] = "Установка  ·  Шаг %d из %d"
 L["Polestar Install"] = "Установка Polestar"
 L["Simple target button"] = "Простая кнопка цели"
 L["In your route: the guide takes you to it. Bring a group."] = "В маршруте: гайд ведет вас к нему. Соберите группу."

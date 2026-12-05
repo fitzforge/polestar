@@ -3143,7 +3143,6 @@ L["Everything you chose works already, with no reload."] = "선택한 모든 것
 L["Every choice here is in Settings, and its search finds any setting by name. Install opens again from there, or with %s."] = "여기서 고른 것은 모두 설정에 있으며, 설정 검색으로 어떤 설정이든 이름으로 찾을 수 있습니다. 설치는 설정에서 또는 %s 명령으로 다시 열 수 있습니다."
 L["Keeps every setting as it is. Install opens again from Settings, or with /polestar install."] = "모든 설정을 그대로 유지합니다. 설치는 설정에서 또는 /polestar install 명령으로 다시 열 수 있습니다."
 L["Finish"] = "완료"
-L["Install  ·  Step %d of %d"] = "설치  ·  %d/%d단계"
 L["Polestar Install"] = "Polestar 설치"
 L["Simple target button"] = "단순 대상 버튼"
 L["In your route: the guide takes you to it. Bring a group."] = "경로에 포함: 가이드가 안내합니다. 파티를 꾸리십시오."
