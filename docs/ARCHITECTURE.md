@@ -226,8 +226,9 @@ keeps yards for whoever reads it.
 switch). `imports` holds the guides pasted in Settings, Community guides, Import a guide, as decoded
 ("The guide registry", imported guides). `welcomeSeen` (UI/Welcome.lua) is the version of Install (the
 welcome it grew out of, whose flag it keeps) last seen: in `PolestarDB`, the account has had its Install
-(later characters get only their own choices: the stat weights); in `PolestarCharDB`, this character has
-(0 while due).
+(a later character opens on the last page, its answers each with a Change link); in `PolestarCharDB`, this
+character has (0 while due). `groupNextSeen` (`PolestarDB`, UI/GuideFrameBanner.lua): the account's first
+group quest or escort banner asked about the next ones (Ask me each time, Always skip them, Always do them).
 `whatsNewSeen` (`PolestarDB`, UI/WhatsNew.lua) is the version of the release notes last shown; a fresh
 install (`ns.IsNewAccount()`: no saved `PolestarDB` as Polestar loaded) is set to the newest without them.
 `update` (`PolestarDB`, Core/Update.lua) is what the update notices keep: `firstRun` (when this account
@@ -5384,8 +5385,7 @@ permission; `addon/Polestar_Nav/CREDITS.md`).
   to the point the arrow holds in sight (`joinPoint`). Sparkles always start
   abreast of the player.
 - Line style (`nav.lineStyle`, `RouteLines.STYLE_CHOICES`): `"line"`,
-  `"dots"` (the above) or `"sparkle"`, chosen on Install's Your route page
-  (`UI/Welcome.lua`, three cards each previewing its style), in Options
+  `"dots"` (the above) or `"sparkle"`, chosen in Options
   (Guide, Arrow & routes, under "Route lines") and on the settings window's
   Route lines page, which the gear beside "Route lines" opens
   (`UI.ShowOptions("routelines")`; the gear is `W.Toggle`'s `opts.gear`).

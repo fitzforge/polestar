@@ -596,14 +596,14 @@ fn a_window_that_shows_by_itself_waits_the_welcome_at_login_takes_no_button_unti
 		local hint = PolestarPadHints:IsVisible() and PolestarPadHints:GetParent() == PolestarWelcome
 		emit({ shown = PolestarWelcome:IsShown(), owner = G.owner ~= nil, overrides = stub.overrideCount(), a = stub.press("PAD1"), still = PolestarWelcome:IsShown(), hint = hint })
 		Polestar.Bindings.Focus()
-		emit({ owner = G.owner == PolestarWelcome, focusing = G.IsFocusing(), overrides = stub.overrideCount(), next = G.Focused(PolestarWelcome) == PolestarWelcome.Next, down = stub.press("PADDDOWN") })
+		emit({ owner = G.owner == PolestarWelcome, focusing = G.IsFocusing(), overrides = stub.overrideCount(), start = G.Focused(PolestarWelcome) == PolestarWelcome.Start, down = stub.press("PADDDOWN") })
 	"#,
 		"",
 		WELCOME_DUE,
 		true,
 	);
 	assert_eq!(out[0], json!({ "shown": true, "owner": false, "overrides": 0, "a": "game", "still": true, "hint": true }));
-	assert_eq!(out[1], json!({ "owner": true, "focusing": false, "overrides": 11, "next": true, "down": "frame" }));
+	assert_eq!(out[1], json!({ "owner": true, "focusing": false, "overrides": 11, "start": true, "down": "frame" }), "a later character's Install: its last page, on Start guide");
 }
 
 #[test]
@@ -828,19 +828,21 @@ fn button_names_follow_the_gamepad_xbox_letters_playstation_shapes_when_it_says_
 }
 
 #[test]
-fn the_welcome_turns_its_pages_with_lb_rb_and_starts_on_next() {
+fn the_welcome_turns_its_pages_with_lb_rb_its_pick_page_holds_the_focus_and_the_next_page_starts_on_continue() {
 	let out = run(r#"
 		UI.Welcome.Show("welcome")
 		stub.advance(0.3)
-		local first = G.Focused(PolestarWelcome) == PolestarWelcome.Next
+		local held = G.Focused(PolestarWelcome) == nil
 		local _, at = UI.Welcome.Page()
 		stub.press("PADRSHOULDER")
+		stub.advance(0.3)
 		local _, at2 = UI.Welcome.Page()
+		local next = G.Focused(PolestarWelcome) == PolestarWelcome.Next
 		stub.press("PADLSHOULDER")
 		local _, at3 = UI.Welcome.Page()
-		emit({ first = first, at = at, at2 = at2, at3 = at3 })
+		emit({ held = held, at = at, at2 = at2, next = next, at3 = at3 })
 	"#);
-	assert_eq!(out[0], json!({ "first": true, "at": 1, "at2": 2, "at3": 1 }));
+	assert_eq!(out[0], json!({ "held": true, "at": 1, "at2": 2, "next": true, "at3": 1 }));
 }
 
 #[test]
@@ -878,44 +880,43 @@ fn the_report_window_starts_on_copy_report_the_way_to_report_on_discord_once_the
 }
 
 #[test]
-fn the_welcome_s_route_style_cards_the_d_pad_reaches_them_a_picks_one_y_puts_balanced_back() {
+fn installs_pick_cards_the_first_press_lands_on_the_first_the_d_pad_moves_on_a_picks_one_and_the_page_turns() {
 	let out = run(r#"
-		UI.Welcome.Show("route")
+		Polestar.Free = { IsOn = function() return false end, Toggle = function() end } -- Lookup/Free.lua, not loaded here
+		UI.Welcome.Show("welcome")
 		stub.advance(0.3)
-		local card
-		for _ = 1, 20 do
-			local w = G.Focused(PolestarWelcome)
-			if w and w.psStyle == "roads" then card = w break end
-			stub.press("PADDDOWN")
+		local cards = PolestarWelcome.Picks.welcome.cards
+		stub.press("PADDDOWN")
+		local first = G.Focused(PolestarWelcome) == cards[1]
+		for _ = 1, 4 do
+			if G.Focused(PolestarWelcome) == cards[2] then break end
+			stub.press("PADDRIGHT")
 		end
+		local reached = G.Focused(PolestarWelcome) == cards[2]
 		stub.press("PAD1")
-		local picked = { Polestar.Get("nav.routeStyle"), card and card.psSelected or false }
-		stub.press("PAD4")
-		emit({ reached = card ~= nil, picked = picked, reset = Polestar.Get("nav.routeStyle") or "balanced",
-			balanced = PolestarWelcome.Styles[2].psSelected or false, roads = card and card.psSelected or false })
+		local picked = { Polestar.Get("behavior.autoAccept"), cards[2].psSelected or false }
+		stub.advance(0.5)
+		emit({ first = first, reached = reached, picked = picked, page = (UI.Welcome.Page()) })
 	"#);
-	assert_eq!(out[0], json!({ "reached": true, "picked": ["roads", true], "reset": "balanced", "balanced": true, "roads": false }), "Y puts Balanced back and moves the pick to its card");
+	assert_eq!(out[0], json!({ "first": true, "reached": true, "picked": [false, true], "page": "look" }), "A picks Free mode and the page turns after its beat");
 }
 
 #[test]
-fn installs_option_cards_the_d_pad_reaches_them_a_picks_one_y_puts_the_default_back() {
+fn installs_helper_tiles_the_d_pad_reaches_them_and_a_switches_one() {
 	let out = run(r#"
-		uistub.groupQuests = { { quest = 101, title = "Elite" } }
-		UI.Welcome.Show("groups")
+		Polestar.RegisterDefaults("qol", { skipGossip = true, stepGossip = true, instantQuestText = true, autoRepair = true })
+		UI.Welcome.Show("helpers")
 		stub.advance(0.3)
-		local card
+		local tile
 		for _ = 1, 20 do
 			local w = G.Focused(PolestarWelcome)
-			if w and w.psValue == "do" then card = w break end
+			if w and rawget(w, "Name") and w.Name:GetText() == "Repair" then tile = w break end
 			stub.press("PADDDOWN")
 		end
 		stub.press("PAD1")
-		local picked = { Polestar.Get("behavior.groupQuests"), card and card.psSelected or false }
-		stub.press("PAD4")
-		emit({ reached = card ~= nil, picked = picked, reset = Polestar.Get("behavior.groupQuests"),
-			ask = PolestarWelcome.GroupQuests.cards[1].psSelected or false, card = card and card.psSelected or false })
+		emit({ reached = tile ~= nil, repair = Polestar.Get("qol.autoRepair"), lit = tile and tile.psOn })
 	"#);
-	assert_eq!(out[0], json!({ "reached": true, "picked": ["do", true], "reset": "ask", "ask": true, "card": false }), "Y puts Ask me at each back and moves the pick to its card");
+	assert_eq!(out[0], json!({ "reached": true, "repair": false, "lit": false }));
 }
 
 // Make room in your quest log with a log of thirty quests (UI/QuestRoom.lua): its rows scroll inside the window,

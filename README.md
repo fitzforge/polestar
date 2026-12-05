@@ -316,21 +316,19 @@ Players publish their own routes for Polestar as community guides on
 [polestar.guide](https://polestar.guide/community), and the
 [Polestar Client](https://polestar.guide/client) installs them and keeps them
 up to date ([Community guides](#community-guides)). Each new character's
-first login opens **Install**, a short setup a page at a time: a hello and
-what Polestar does; on the account's first character, Questing (quest
-automation, grey quests, the guide at login, the stat weights gear advice
-uses), Targeting (the target button, which lists your step's mobs and NPCs
-so a click targets one, the list following the button with no switch of its
-own; Simple target button for the single square button and who it targets;
-its mark and ping),
-Groups (group quests), Your route (Fastest, Balanced or Roads, and the route
-line) and Your look (Polestar's looks, the game's and the skins, with a
-preview, and the colour scheme); a later character gets only its own choice,
-its class's stat weights. Every choice works the moment you make it, Skip
-install keeps everything as it is, and the last page names the guide
-Polestar suggests and where everything is in Settings. `/polestar install`,
-About's Install and the Install button in the settings window's header open
-it again; the settings search finds it too.
+first login opens **Install**, a short setup: How you play (Guided or Free
+mode), Targeting (a list of names, one button, or just a key), Helpers (the
+chores Polestar does for you, as switches), Look (Polestar's looks, the
+game's and the skins, with a preview, and the colour scheme) and Start. A
+click on a card is your answer and turns the page; "Use the usual for the
+rest" goes straight to Start, which lists every answer with a Change link
+and names the guide Polestar suggests. A later character opens on Start.
+Every choice works the moment you make it, and the ✕ keeps everything as it
+is. Group quests, dungeons, the route style and stat weights are in
+Settings; the first group quest the guide asks about also asks what to do
+with the next ones. `/polestar install`, About's Install and the Install
+button in the settings window's header open it again; the settings search
+finds it too.
 
 > [!NOTE]
 > **Beta.** Every guide compiles, lints and plays to the end in a simulator
@@ -1128,9 +1126,9 @@ each section says what is missing.
   arrows, Undo after any reset, typed values and favourite colours; Move
   frames puts every frame where you want it, with Revert and Save. The
   window loads the first time you open it.
-- **Install**: a new character's welcome, a page at a time (Questing,
-  Targeting, Groups, Your route, Your look), each choice working at once;
-  `/polestar install` opens it again.
+- **Install**: a new character's setup (How you play, Targeting, Helpers,
+  Look, Start), a click on a card answering and turning the page, each
+  choice working at once; `/polestar install` opens it again.
 - **Profiles** are picture cards, each drawn in its own look; click one to
   see who uses it and how many settings it changes before you switch, and
   give a profile its own key (`/polestar profile <name>` switches too). The

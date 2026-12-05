@@ -18,8 +18,8 @@ const ADDON = path.join(ROOT, 'addon', 'Polestar');
 const OUT = path.join(ROOT, 'docs', 'preview');
 const PREVIEW_HEADER = header('svg', 'preview', "the addon's Lua and the client stubs in tests/lua");
 const FILES = ['Core/Core.xml', 'Theme/Theme.xml', 'Gear/Gear.xml', 'Lookup/Lookup.xml', 'Dungeons/Dungeons.xml', 'UI/UI.xml'];
-// The welcome's setup page with the route lines loaded before the UI (its route line cards).
-const WELCOME_ROUTE_FILES = ['Core/Core.xml', 'Theme/Theme.xml', 'Nav/Nav.xml', 'Maps/FlightPaths.lua', 'Maps/RouteStrokes.lua', 'Maps/RouteSparkle.lua', 'Maps/RouteLines.lua', ...FILES.slice(2)];
+// Install's Targeting and Helpers pages show only with QoL loaded (the settings they write).
+const WELCOME_FILES = [...FILES, 'QoL/QoL.xml'];
 // The reward panel scenes also run QoL, which owns the marks.
 const REWARD_FILES = [...FILES, 'QoL/QoL.xml'];
 
@@ -2118,12 +2118,11 @@ Polestar.Dungeons.AttuneGuide = function() return nil, "nothing" end`, { step: '
 	},
 	{
 		file: 'welcome.svg',
-		title: 'Install, once per new character after login: Hello, then Questing, Your route and Your look (on the account\'s first), then You\'re all set with the first guide',
+		title: 'Install, once per new character after login: How you play, Targeting, Helpers and Your look (on the account\'s first), then You\'re all set with the first guide',
 		panels: [
 			{ roots: ['PolestarWelcome'], script: 'Polestar.UI.Welcome.Show("welcome")' },
-			{ roots: ['PolestarWelcome'], script: 'Polestar.UI.Welcome.Show("questing")' },
-			// With the route lines, for the route line's cards.
-			{ roots: ['PolestarWelcome'], files: WELCOME_ROUTE_FILES, script: 'Polestar.UI.Welcome.Show("route")' },
+			{ roots: ['PolestarWelcome'], files: WELCOME_FILES, script: 'Polestar.UI.Welcome.Show("targeting")' },
+			{ roots: ['PolestarWelcome'], files: WELCOME_FILES, script: 'Polestar.UI.Welcome.Show("helpers")' },
 			{ roots: ['PolestarWelcome'], script: 'Polestar.UI.Welcome.Show("look")' },
 			{ roots: ['PolestarWelcome'], get script() { return `${clientArtLua()}Polestar.UI.Welcome.Show("finish")`; } },
 		],
@@ -2521,9 +2520,9 @@ end`,
 	},
 	{
 		file: 'skins-new.svg',
-		title: 'Skins: Install\'s Your route page, Options\' Community guides, the gamepad\'s focus and hints, and the report window, in Halo and Hearth',
+		title: 'Skins: Install\'s Helpers page, Options\' Community guides, the gamepad\'s focus and hints, and the report window, in Halo and Hearth',
 		panels: ['halo', 'hearth'].flatMap((k) => [
-			{ roots: ['PolestarWelcome'], script: `Polestar.Set("ui.skin", "${k}"); Polestar.UI.Welcome.Show("route")` },
+			{ roots: ['PolestarWelcome'], files: WELCOME_FILES, script: `Polestar.Set("ui.skin", "${k}"); Polestar.UI.Welcome.Show("helpers")` },
 			{ roots: OPTIONS, before: PACKS_ADDONS, script: `Polestar.Set("ui.skin", "${k}"); ${PACKS_SCENE}; Polestar.UI.ShowOptions("guidepacks")` },
 			{ roots: PAD_OPTIONS, before: PAD(), script: `Polestar.Set("ui.skin", "${k}"); Polestar.UI.ShowOptions("gamepad"); stub.advance(0.3)` },
 			{ roots: ['PolestarReport'], script: `Polestar.Set("ui.skin", "${k}"); ${TABS}; Polestar.UI.ShowReport()` },
@@ -2552,7 +2551,7 @@ end`,
 	// POLESTAR_CLIENT_ART (local: true), so it never lands in docs/preview.
 	...['forever', 'blizzard', 'classic'].map((k) => ({
 		file: `skins-game-${k}.svg`,
-		title: `Skins: ${k}: the guide window (a hub step, the menu), the settings window (Guide, Theme, Community guides, Gamepad), Install's Your route page and the report window`,
+		title: `Skins: ${k}: the guide window (a hub step, the menu), the settings window (Guide, Theme, Community guides, Gamepad), Install's Helpers page and the report window`,
 		backdrop: 'terrain',
 		local: true,
 		panels: [
@@ -2562,7 +2561,7 @@ end`,
 			{ roots: OPTIONS, script: `Polestar.Set("ui.skin", "${k}"); ${lookTab('theme', 3)}` },
 			{ roots: OPTIONS, before: PACKS_ADDONS, script: `Polestar.Set("ui.skin", "${k}"); ${PACKS_SCENE}; Polestar.UI.ShowOptions("guidepacks")` },
 			{ roots: PAD_OPTIONS, before: PAD(), script: `Polestar.Set("ui.skin", "${k}"); Polestar.UI.ShowOptions("gamepad"); stub.advance(0.3)` },
-			{ roots: ['PolestarWelcome'], script: `Polestar.Set("ui.skin", "${k}"); Polestar.UI.Welcome.Show("route")` },
+			{ roots: ['PolestarWelcome'], files: WELCOME_FILES, script: `Polestar.Set("ui.skin", "${k}"); Polestar.UI.Welcome.Show("helpers")` },
 			{ roots: ['PolestarReport'], script: `Polestar.Set("ui.skin", "${k}"); ${TABS}; Polestar.UI.ShowReport()` },
 		],
 	})),

@@ -111,7 +111,7 @@ function handleOf(f)
 end
 
 function windows()
-	Polestar.UI.Welcome.Show("route")
+	Polestar.UI.Welcome.Show("look")
 	Polestar.Fire("ROUTE_CHOICE", "elwynn")
 	Polestar.Fire("GUIDE_END", uistub.elwynn, { guideId = uistub.elwynn, undone = 0, next = "forever/alliance/02-westfall" })
 	Polestar.UI.ShowPicker()

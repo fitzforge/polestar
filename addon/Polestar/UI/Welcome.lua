@@ -3,63 +3,42 @@
 -- the welcome, whose names the code and the saved flags keep (this file,
 -- UI.Welcome, the frame PolestarWelcome, SHOW_WELCOME, welcomeSeen). Each
 -- page opens under its own hero (the night sky: a gradient, the faint haze,
--- the starlit band); the page below on the 32 edge; a footer with Skip
--- install (Back on the last page) on the left, "Step 2 of 6" over the step
--- dots in the middle (not buttons), and Back and Next on the right (Start
--- guide and Finish on the last page). The gold rim (W.Rim) runs along the
+-- the starlit band); the page below on the 32 edge; a footer with Back on
+-- the left (not on the first page), the stop's name over the step dots in
+-- the middle (not buttons), and the page's way on at the right: "Use the
+-- usual for the rest" on a pick page (straight to the last page, writing
+-- nothing), Continue on Helpers and Look, Start guide (Finish once the
+-- guide is open) on the last page. The gold rim (W.Rim) runs along the
 -- window's top. Each choice writes its real setting the moment it is made
 -- and shows it where it can (the window re-skins, the previews redraw), so
--- nothing waits for the last page and nothing needs a reload; Skip install
--- (the ✕, Escape) leaves every setting as it is. Each choice page ends on
--- "Skip install keeps these as they are."
---   1. welcome: a 208px hero with the start zone's painting engraved faintly
---      into the night, the Little Dipper leading to the emblem in its glow
---      and beam, the wordmark and tagline centred under it; Hello, <name>,
---      one line on what Polestar does, then three cards, each a miniature
---      of the real thing: a goal row of the suggested guide with its accent
---      bar and progress line (the guide window), the gold dart with the
---      guide's first walk (the arrow), the library's Leveling, Professions
---      and Reputation rows with their counts (every guide); a line on what
---      the arrow follows (the route's step; a quest of the player's own is
---      found in Lookup, #3701); a line on what the next pages do;
---   2. style: how the player plays (Core/Automation.lua's play styles:
---      Guided, Free mode) as option rows; a pick writes its settings at once
---      (Automation.ApplyStyle), so the next pages show them, and Free mode
+-- nothing waits for the last page and nothing needs a reload; the ✕ (and
+-- Escape) leaves every setting as it is.
+--
+-- A pick page asks one question with a picture card per answer: a click
+-- (or the card's number key) is the answer, writes it at once, shows it
+-- chosen and a beat later (at once under reduced motion) turns to the next
+-- page. The pages, in order:
+--   1. welcome (How you play): a 208px hero with the start zone's painting
+--      engraved faintly into the night, the Little Dipper leading to the
+--      emblem in its glow and beam, the wordmark and tagline centred under
+--      it; Hello, <name>; "How do you want to level?" with a card per play
+--      style (Core/Automation.lua): Guided, a goal row of the suggested
+--      guide beside the gold dart; Free mode, quest marks joined by a dotted
+--      walk. A pick applies the style (Automation.ApplyStyle), and Free mode
 --      makes the last page start Free mode;
---   3. questing: quest automation (behavior.autoAccept and autoTurnin as one
---      switch), grey quests (behavior.skipGrey) and the guide at login
---      (behavior.autoSelectGuide), each with its description inline; then
---      the stat weights the gear advice scores rewards with
---      (gear.spec.<CLASS>: Automatic or one of the class's specs) as option
---      cards, while Gear knows the class;
---   4. targeting (with QoL loaded): a stage with the real target list
---      centred in it (Buttons.NewListFaces with faces: the Polestar mark, a
---      row per name with its face, count and drop) or, with Simple target
---      button, the single button's face with its key and name plate
---      (Buttons.NewFace), the skull beside the name while it marks, and one
---      line under it on what a click and the key do; it follows the
---      switches under it at once: the target button (qol.targetButton), the
---      single button (qol.targetSimple, its child) and who it targets
---      (qol.targetPlate, the single button's), its mark and its ping
---      (qol.markTarget, qol.pingTarget), and a line naming the step key's
---      binding, which targets the same without it, and Move frames;
---   5. groups: while the guides have group quests, the guide window's card
---      at one (the first of the character's guides) as the choice in use
---      makes it (the banner that asks, the quest in the route, or left
---      out), then dungeons in the route (behavior.dungeons: Skip them, Ask
---      me, Run them; once that setting exists, dungeons in the route are not
---      held back (ns.dungeonRoute) and the character's guides have
---      dungeons) and group quests (behavior.groupQuests: Ask me at each, Do
---      them with a group, Skip them) as option rows;
---   6. route: the polestar.guide front page's route demo (Elwynn Forest,
---      Northshire Abbey to the Westfall bridge): the chosen style's walk in
---      the route line's look and colour, redrawn when either changes, the
---      last style's left as a faint dashed ghost; then the route style
---      (nav.routeStyle, the setting Options' Route style dropdown writes) as
---      three rows, Fastest, Balanced (Recommended) and Roads, each saying
---      what it does; then the route line's look (nav.lineStyle: Line, Dots,
---      Sparkles) as cards each previewing it;
---   7. look: a large live preview of the look under the pointer or the
+--   2. targeting (with QoL loaded): how the target button helps, a pick
+--      page: A list of names (qol.targetButton on, qol.targetSimple off),
+--      One button (both on) or Just a key (the button off: the step key's
+--      binding targets the same names), each with a small picture; a line
+--      says marks and pings are in Settings, Targeting;
+--   3. helpers (with QoL loaded): the chores Polestar can take on as a 2x4
+--      grid of switch tiles (accepting and turning in, NPC chat, quest
+--      text, loot, junk, repairs, upgrades, the guide's flight), each lit
+--      while on, a click switching its settings; a tile whose setting is
+--      not loaded is left out. A line names the play style the settings
+--      match (Guided, Free mode, or your own mix), and Continue counts the
+--      tiles on;
+--   4. look: a large live preview of the look under the pointer or the
 --      gamepad's focus, else the one in use, with its name and what it is
 --      beside it, over the looks (ui.skin, Theme.SkinChoices) as picture
 --      cards, the built-in ones and the concept looks apart, each drawn by
@@ -69,16 +48,16 @@
 --      preview cards in each scheme's own colours while the house look is
 --      on (not a skin that brings its own grounds); the gamepad's button
 --      names (gamepad.glyphs) while a gamepad is in use;
---   8. finish: the guide on its painting (its level range, who it is for),
---      its pitch; You're all set; what Start guide does, or that the guide
---      is open; where to change it all later (Settings and its search,
---      /polestar install); the beta note while ns.routesBeta is true; the
---      Recorder, pointed to and never switched on; the Discord community
---      (its invite as a link to the copy window); community guides (Browse
---      guides opens the guide menu). Finish closes it; Start guide (Choose a
---      guide without one), shown while that guide is not the one open, opens
---      it and closes the window; with Free mode picked on the style page,
---      Start Free mode (shown while Free mode's tab is not open) turns it on.
+--   5. finish (Start): the guide on its painting (its level range, who it
+--      is for), its pitch; You're all set over a row per page with its
+--      answer and a Change link back to it (How you play, Targeting and
+--      Helpers with QoL, Look); where to change it all later (Settings and
+--      its search, /polestar install); the beta note while ns.routesBeta
+--      is true; the Discord community (its invite as a link to the copy
+--      window); community guides (Browse guides opens the guide menu).
+--      Start guide (Choose a guide without one, Start Free mode with Free
+--      mode picked or in use), shown while that is not open already, opens
+--      it and closes the window; Finish, shown instead, closes it.
 --
 -- Per character: PolestarCharDB.welcomeSeen, Install's version (SEEN).
 -- A new character (ns.IsNewCharacter: no saved PolestarCharDB when Polestar
@@ -91,12 +70,12 @@
 --
 -- Per account: PolestarDB.welcomeSeen, the account has had its Install. The
 -- settings are the account's (the profile in use), so a later character
--- shown it at login gets the welcome, the play style (Free mode is the
--- character's own; the settings a style writes are the profile's), the
--- choices that are its own (the stat weights, kept per class) and the last
--- page. The page set is fixed when a showing starts. Any close (Skip install,
--- Finish, Start guide, Browse guides, the ✕, Escape) sets both flags. The
--- beta notice's old flag (betaNoticeSeen) is dropped.
+-- shown it at login opens straight on the last page ("Welcome back. <name>
+-- plays like your other characters.") with the same rows; a Change link
+-- opens that page with every page. The page set is fixed when a showing
+-- starts (Change widens it to every page). Any close (Finish, Start guide,
+-- Browse guides, the ✕, Escape) sets both flags. The beta notice's old flag
+-- (betaNoticeSeen) is dropped.
 --
 -- It opens a moment after login, never in combat (it waits for the fight to
 -- end, and a fight that starts with it up sends it aside until the fight is
@@ -110,16 +89,20 @@
 -- /polestar welcome), About's Install, the settings window's Install button
 -- and its search (SHOW_WELCOME) open it with every page.
 --
--- Keys: Enter takes the footer's main button (Next, Finish on the last
--- page), Backspace goes back; every other key goes on to the game, Escape
--- among them (the game's close of special windows closes it). The gamepad
--- turns the pages with LB / RB and starts on Next (UI/Gamepad.lua).
+-- Keys: Enter takes the footer's main button (Continue, Start guide or
+-- Finish; a pick page has none, so Enter goes on there), Backspace goes
+-- back, and on a pick page 1 to n pick its cards; every other key goes on
+-- to the game, Escape among them (the game's close of special windows
+-- closes it). The gamepad (UI/Gamepad.lua) turns the pages with LB / RB
+-- and reaches every card and tile: on a pick page nothing is focused until
+-- the first press lands on its first card; Helpers and Look start on
+-- Continue, the last page on its start button.
 --
 -- The window takes the height of its tallest page, laid out in the current
 -- language, font and look, so it never jumps; every page starts right under
--- its hero, a shorter one's preview growing a little (STAGE_GROW) and its
--- last line going down to the footer. It is opaque (the world never shows
--- through it). Taller than the screen (a large UI scale, a long
+-- its hero, a shorter pick page's pictures growing a little (STAGE_GROW)
+-- and its last line going down to the footer. It is opaque (the world never
+-- shows through it). Taller than the screen (a large UI scale, a long
 -- translation), it scales itself down to fit; it is dragged by any free
 -- spot (ns.DragWindow). Motion: the
 -- window fades in and the hero settles 8px up as it fades in (180ms); a page
@@ -153,7 +136,7 @@ local FOOT_PAD = 24
 local DELAY = 2 -- seconds after login, so the world and the other windows settle first
 local OUT = 0.11 -- a page leaving fades this long
 local MARGIN = 24 -- kept free round the window when it scales itself down to fit the screen
-local STAGE_GROW = 72 -- the most a short page's preview grows by; the rest goes over the footer (render)
+local STAGE_GROW = 72 -- the most a short pick page's pictures grow by; the rest goes over the footer (render)
 
 local F -- the window
 local current = "welcome" -- the page shown (its key)
@@ -504,15 +487,6 @@ local function sampleGoal(g)
 	return nil
 end
 
--- The library's guides of a category.
-local function countOf(category)
-	local G = ns.Guides
-	local list = G and G.List and G.List() or {}
-	local n = 0
-	for _, h in ipairs(list) do if h.category == category then n = n + 1 end end
-	return n
-end
-
 -- "Your first guide, for your level 1 Human Warrior in Elwynn Forest",
 -- leaving out what is unknown.
 local function forWhom(g)
@@ -541,7 +515,7 @@ end
 ---------------------------------------------------------------------------
 
 local PAGES = {}
-local pageList -- forward: the pages shown now (the welcome page counts what follows it)
+local pageList, go, jump, render -- forward: the pages shown now, a page turn, a jump to a page, the layout
 
 -- The compact hero (the choice pages): the night, the emblem on the right, the
 -- title and its line on the 32 edge.
@@ -567,57 +541,154 @@ local function layoutCompactHero(h)
 	return y + h.Sub:GetStringHeight() + 22
 end
 
--- 1. Welcome --------------------------------------------------------------
+-- Pick cards ------------------------------------------------------------------
 
-local CARD_GAP = 16
-local CARD_W = floor((CW - CARD_GAP * 2) / 3)
-local MEDIA_H = 72
+-- A pick page's answers side by side, each a card: an inset night with its
+-- picture (MEDIA_H tall, centred as the night grows), a badge in the
+-- night's corner where one is due and the number key that picks it in the
+-- other, its name and what it does; the one in use on the selected wash in
+-- the accent outline, an accent edge along its foot. A click writes the
+-- answer (pk.choose), shows it chosen and PICK_BEAT later (at once under
+-- reduced motion) turns to the next page, unless the player moved on since.
+-- pk: { key = the page, cards, chosen() -> the value in use, choose(value) }.
+local PICK_GAP, MEDIA_H, PICK_BEAT = 12, 80, 0.2
+local pickToken = 0 -- the latest pick; an older one's page turn is dropped
 
--- A card: the panel, a hairline, an inset night for its miniature, its
--- title and line.
-local function card(p, title, desc)
-	local c = CreateFrame("Frame", nil, p)
-	c:SetWidth(CARD_W)
-	W.Fill(c, "panel", "BACKGROUND", -6)
+local function paintPick(c)
+	local on = c.psGroup.chosen() == c.psPick
+	c.psSelected = on
+	c.Fill:SetShown(on)
+	c.Sel:SetShown(on)
+	local ar, ag, ab = Theme.Accent()
+	if on then paintOutline(c, ar, ag, ab, 1) else paintOutline(c, Theme.Wash("border")) end
+	c.Sel:SetVertexColor(ar, ag, ab, 1)
+	W.Color(c.Key, on and "accent" or "textMuted")
+	W.Color(c.Desc, on and "textDim" or "textMuted")
+end
+
+local function pick(c)
+	local pk = c.psGroup
+	pk.choose(c.psPick)
+	for _, o in ipairs(pk.cards) do paintPick(o) end
+	pickToken = pickToken + 1
+	local token = pickToken
+	local function turn()
+		if token == pickToken and F and F:IsShown() and current == pk.key then go(1) end
+	end
+	if Anim.Reduced() or not (C_Timer and C_Timer.After) then turn() else ns.After(PICK_BEAT, turn) end
+end
+
+-- A card for answer `spec` ({ value, name, desc, badge }), `w` wide, on page p.
+local function pickCard(p, pk, w, spec)
+	local c = CreateFrame("Button", nil, p)
+	c:SetWidth(w)
+	c.psGroup, c.psPick, c.psBadge = pk, spec.value, spec.badge
+	W.Fill(c, "panel", "BACKGROUND", -7)
+	c.Fill = solid(c, "BACKGROUND", -6)
+	c.Fill:SetAllPoints(c)
+	W.Hover(c)
 	outline(c)
-	c.Media = CreateFrame("Frame", nil, c)
-	c.Media:SetPoint("TOPLEFT", c, "TOPLEFT", 6, -6)
-	c.Media:SetPoint("TOPRIGHT", c, "TOPRIGHT", -6, -6)
-	c.Media:SetHeight(MEDIA_H)
-	if c.Media.SetClipsChildren then c.Media:SetClipsChildren(true) end
-	local m = c.Media
+	local m = CreateFrame("Frame", nil, c)
+	m:SetPoint("TOPLEFT", c, "TOPLEFT", 6, -6)
+	m:SetPoint("TOPRIGHT", c, "TOPRIGHT", -6, -6)
+	m:SetHeight(MEDIA_H)
+	if m.SetClipsChildren then m:SetClipsChildren(true) end
 	m.Ground = solid(m, "BACKGROUND", -7)
 	m.Ground:SetAllPoints(m)
 	m.Stars = m:CreateTexture(nil, "BACKGROUND", nil, -6)
 	m.Stars:SetTexture(Theme.Media("band-stars"))
 	m.Stars:SetAllPoints(m)
-	m.Stars:SetTexCoord(0.4, 0.4 + (CARD_W - 12) / Theme.BAND_W, 0.2, 0.2 + MEDIA_H / Theme.BAND_H)
 	outline(m)
+	m.Art = CreateFrame("Frame", nil, m)
+	m.Art:SetSize(w - 12, MEDIA_H)
+	m.Art:SetPoint("CENTER", m, "CENTER", 0, 0)
+	c.Media = m
+	c.Key = W.Text(m, "caption", "textMuted")
+	c.Key:SetPoint("TOPRIGHT", m, "TOPRIGHT", -7, -5)
+	c.Key:SetText(tostring(#pk.cards + 1))
+	if spec.badge then
+		c.Chip = W.Chip(m)
+		c.Chip:SetPoint("TOPLEFT", m, "TOPLEFT", 6, -6)
+	end
+	c.Title = para(c, "heading", "text", w - 24, 2)
+	c.Title:SetText(spec.name)
+	c.Desc = para(c, "note", "textMuted", w - 24, 3)
+	c.Desc:SetText(spec.desc)
+	c.Sel = solid(c, "OVERLAY", 2)
+	c.Sel:SetPoint("BOTTOMLEFT", c, "BOTTOMLEFT", 0, 0)
+	c.Sel:SetPoint("BOTTOMRIGHT", c, "BOTTOMRIGHT", 0, 0)
+	c.Sel:SetHeight(2)
+	c:SetScript("OnClick", pick)
 	W.Painter(c, function(self)
-		paintOutline(self, Theme.Wash("divider"))
+		self.Fill:SetVertexColor(Theme.Wash("selected"))
 		local sr, sg, sb = Theme.Color("shade")
 		paintOutline(self.Media, sr, sg, sb, 0.6)
 		local r, g, b = Theme.Color("scrim")
 		self.Media.Ground:SetVertexColor(r, g, b, 1)
 		local tr, tg, tb = Theme.Color("star")
 		self.Media.Stars:SetVertexColor(tr, tg, tb, 0.5)
+		paintPick(self)
 	end)
-	c.Title = para(c, "heading", "text", CARD_W - 24, 2)
-	c.Title:SetText(title)
-	c.Desc = para(c, "note", "textMuted", CARD_W - 24, 3)
-	c.Desc:SetText(desc)
+	pk.cards[#pk.cards + 1] = c
 	return c
 end
 
+-- Lays a pick page's cards out across the page from y, every card as tall
+-- as the tallest; `extra`: room the pictures' night may grow into.
+-- -> the y under them
+local function layPicks(pk, y, extra)
+	local n = #pk.cards
+	local w = floor((CW - PICK_GAP * (n - 1)) / n)
+	local mediaH = MEDIA_H + min(extra or 0, STAGE_GROW)
+	local textH = 0
+	for _, c in ipairs(pk.cards) do
+		if c.psBadge then W.SetChip(c.Chip, c.psBadge, "accent") end
+		textH = max(textH, c.Title:GetStringHeight() + 4 + c.Desc:GetStringHeight())
+	end
+	for i, c in ipairs(pk.cards) do
+		place(c, (i - 1) * (w + PICK_GAP), y)
+		c:SetHeight(6 + mediaH + 10 + textH + 12)
+		c.Media:SetHeight(mediaH)
+		c.Media.Stars:SetTexCoord(0.4, 0.4 + (w - 12) / Theme.BAND_W, 0.2, 0.2 + mediaH / Theme.BAND_H)
+		c.Title:ClearAllPoints()
+		c.Title:SetPoint("TOPLEFT", c, "TOPLEFT", 12, -(6 + mediaH + 10))
+		c.Desc:ClearAllPoints()
+		c.Desc:SetPoint("TOPLEFT", c.Title, "BOTTOMLEFT", 0, -4)
+		paintPick(c)
+	end
+	return y + 6 + mediaH + 10 + textH + 12
+end
+
+-- 1. How you play ---------------------------------------------------------
+
+-- The style picked in this showing: Free mode makes the last page start
+-- Free mode, even if a helper switched later changes one of its settings.
+-- nil until a card is clicked (the cards then show the style the settings
+-- match).
+local picked
+
+-- The play style the last page goes by: the one picked, else the one the
+-- settings match (nil: the player's own mix).
+local function styleNow()
+	return picked or ns.Automation.StyleOf()
+end
+
+-- A play style's name ("Your own mix" for none).
+local function styleName(value)
+	return value and (ns.Automation.StyleText(value)) or L["Your own mix"]
+end
+
 -- The guide window's miniature: a goal row with the accent bar, its count
--- and the progress line under it. A long name (a real goal: "Young
--- Stranglethorn Tiger", a German one) takes a second line, as the guide
--- window's rows do, and the box grows down to it.
+-- and the progress line under it, `right` px clear of the picture's right
+-- edge (the dart's room). A long name (a real goal: "Young Stranglethorn
+-- Tiger", a German one) takes a second line, as the guide window's rows
+-- do, and the box grows down to it.
 local MINI_NAME_X = 12 + 11 + 6 -- the name's left edge: the glyph's inset, width and gap
-local function goalMini(m)
+local GUIDED_RIGHT = 64
+local function goalMini(m, right)
 	local box = CreateFrame("Frame", nil, m)
-	box:SetPoint("TOPLEFT", m, "TOPLEFT", 10, -14)
-	box:SetPoint("TOPRIGHT", m, "TOPRIGHT", -10, -14)
+	box:SetPoint("TOPLEFT", m, "TOPLEFT", 10, -23)
+	box:SetPoint("TOPRIGHT", m, "TOPRIGHT", -right, -23)
 	box:SetHeight(34)
 	W.Fill(box, "bg", "BACKGROUND", -5)
 	outline(box)
@@ -649,7 +720,8 @@ local function goalMini(m)
 	return box
 end
 
-local function paintGoalMini(box, g)
+-- Fills the goal row from guide g, the box `boxW` wide.
+local function paintGoalMini(box, g, boxW)
 	local kind, name, n = sampleGoal(g)
 	if not kind then kind, name, n = "collect", L["Supplies"], 5 end
 	local cur = max(1, floor(n * 0.6))
@@ -658,7 +730,7 @@ local function paintGoalMini(box, g)
 	W.Color(box.Name, kind == "kill" and "npc" or "item")
 	box.Count:SetText(cur .. "/" .. n)
 	-- The name between the glyph and the count, its first line level with them.
-	box.Name:SetWidth(max(30, CARD_W - 12 - 20 - MINI_NAME_X - 8 - W.TextWidth(box.Count) - 6))
+	box.Name:SetWidth(max(30, boxW - MINI_NAME_X - 8 - W.TextWidth(box.Count) - 6))
 	local one = box.Name:GetLineHeight()
 	local extra = max(0, floor(box.Name:GetStringHeight() - one + 0.5))
 	box.Name:ClearAllPoints()
@@ -666,91 +738,55 @@ local function paintGoalMini(box, g)
 	box:SetHeight(34 + extra)
 	box.Line:SetPoint("TOPLEFT", box, "TOPLEFT", 12, -(24 + extra))
 	box.Line:SetPoint("TOPRIGHT", box, "TOPRIGHT", -8, -(24 + extra))
-	box.Line.Fill:SetWidth(max(1, (CARD_W - 12 - 20 - 20) * cur / n))
+	box.Line.Fill:SetWidth(max(1, (boxW - 20) * cur / n))
 end
 
--- The arrow's miniature: the gold dart, a distance and where it leads.
-local function arrowMini(m)
-	local a = CreateFrame("Frame", nil, m)
-	a:SetAllPoints(m)
-	a.Dart = W.Tex(a, "ARTWORK", "dart-gold")
-	a.Dart:SetSize(40, 40)
-	a.Dart:SetTexCoord(0, 1, 0, 1)
-	a.Dart:SetRotation(rad(30))
-	a.Yd = W.Text(a, "display", "text")
-	a.Yd:SetText((L["%d yd"]):format(412)) -- an illustration of the arrow's readout
-	a.To = W.Text(a, "small", "textDim")
-	-- A long place ("Geh zu The Savage Coast") takes a second line.
-	a.To:SetWordWrap(true)
-	a.To:SetMaxLines(2)
-	return a
+-- The arrow beside it: the gold dart, turned toward the way on.
+local function dartMini(m)
+	local d = W.Tex(m, "ARTWORK", "dart-gold")
+	d:SetSize(36, 36)
+	d:SetTexCoord(0, 1, 0, 1)
+	d:SetRotation(rad(30))
+	d:SetPoint("CENTER", m, "RIGHT", -GUIDED_RIGHT / 2, 0)
+	return d
 end
 
-local function paintArrowMini(a, g)
-	local walk = g and firstWalk(g)
-	local to = walk and walk[5] or L["your next stop"]
-	a.To:SetText(L["Go to"] .. " " .. colored("place", to))
-	local room = CARD_W - 12 - 16 - 40 - 10
-	local textW = min(room, max(W.TextWidth(a.Yd), W.TextWidth(a.To)))
-	a.To:SetWidth(textW)
-	local total = 40 + 10 + textW
-	local x = floor((CARD_W - 12 - total) / 2)
-	a.Dart:ClearAllPoints()
-	a.Dart:SetPoint("CENTER", a, "LEFT", x + 20, 0)
-	local h = a.Yd:GetStringHeight() + 3 + a.To:GetStringHeight()
-	a.Yd:ClearAllPoints()
-	a.Yd:SetPoint("TOPLEFT", a, "LEFT", x + 50, h / 2)
-	a.To:ClearAllPoints()
-	a.To:SetPoint("TOPLEFT", a.Yd, "BOTTOMLEFT", 0, -3)
-end
-
--- The library's miniature: three rows with their counts, the first chosen.
-local libraryMini
-do
-	local LIBRARY = {
-		{ "Leveling", "icon-level" },
-		{ "Professions", "icon-craft" },
-		{ "Reputation", "icon-rep" },
-	}
-
-	function libraryMini(m)
-		local rows = {}
-		for i, it in ipairs(LIBRARY) do
-			local r = CreateFrame("Frame", nil, m)
-			r:SetPoint("TOPLEFT", m, "TOPLEFT", 10, -(9 + (i - 1) * 20))
-			r:SetPoint("TOPRIGHT", m, "TOPRIGHT", -10, -(9 + (i - 1) * 20))
-			r:SetHeight(17)
-			local sel = i == 1
-			r.Fill = solid(r, "BACKGROUND", -4)
-			r.Fill:SetAllPoints(r)
-			W.Painter(r.Fill, function(t) t:SetVertexColor(Theme.Wash(sel and "selected" or "hover")) end)
-			if sel then
-				r.Bar = solid(r, "ARTWORK", 1)
-				r.Bar:SetPoint("TOPLEFT", r, "TOPLEFT", 0, 0)
-				r.Bar:SetPoint("BOTTOMLEFT", r, "BOTTOMLEFT", 0, 0)
-				r.Bar:SetWidth(2)
-				W.Color(r.Bar, "accent")
+-- Free mode's miniature: quest marks of the player's own picking, in their
+-- glow, joined by a dotted walk; `mw` wide.
+local FREE_PINS = { { 0.12, 0.66 }, { 0.36, 0.3 }, { 0.62, 0.64 }, { 0.87, 0.34 } } -- x, y fractions
+local function freeMini(m, mw)
+	for i, pt in ipairs(FREE_PINS) do
+		local x, y = pt[1] * mw, pt[2] * MEDIA_H
+		if i > 1 then
+			local px, py = FREE_PINS[i - 1][1] * mw, FREE_PINS[i - 1][2] * MEDIA_H
+			local k = floor(sqrt((x - px) ^ 2 + (y - py) ^ 2) / 7)
+			for j = 2, k - 2 do
+				local dot = W.Tex(m, "BORDER", "circle", nil, 1)
+				dot:SetSize(2, 2)
+				dot:SetPoint("CENTER", m, "TOPLEFT", px + (x - px) * j / k, -(py + (y - py) * j / k))
+				W.Painter(dot, function(t)
+					local r, g, b = Theme.Accent()
+					t:SetVertexColor(r, g, b, 0.6)
+				end)
 			end
-			r.Glyph = W.Tex(r, "ARTWORK", it[2], sel and "accent" or "textMuted")
-			r.Glyph:SetSize(11, 11)
-			r.Glyph:SetPoint("LEFT", r, "LEFT", 6, 0)
-			r.Count = W.Text(r, "caption", "textMuted")
-			r.Count:SetPoint("RIGHT", r, "RIGHT", -6, 0)
-			r.Name = W.Text(r, "small", sel and "text" or "textDim")
-			r.Name:SetPoint("LEFT", r.Glyph, "RIGHT", 7, 0)
-			r.Name:SetPoint("RIGHT", r.Count, "LEFT", -6, 0)
-			r.Name:SetJustifyH("LEFT")
-			r.Name:SetWordWrap(false)
-			r.Name:SetText(L[it[1]])
-			r.psCategory = it[1]
-			rows[i] = r
 		end
-		return rows
+		local glow = W.Tex(m, "BORDER", "glow", nil, 2)
+		glow:SetSize(28, 28)
+		glow:SetPoint("CENTER", m, "TOPLEFT", x, -y)
+		W.Painter(glow, function(t)
+			local r, g, b = Theme.Color("quest")
+			t:SetVertexColor(r, g, b, 0.3)
+		end)
+		local mark = W.Tex(m, "ARTWORK", "icon-accept", "quest")
+		mark:SetSize(14, 14)
+		mark:SetPoint("CENTER", glow, "CENTER", 0, 0)
 	end
 end
 
 PAGES[#PAGES + 1] = {
 	key = "welcome",
+	stop = function() return L["How you play"] end,
+	shown = function() return full end,
 	build = function(P)
 		local h = P.Hero
 		h:SetHeight(HELLO_H)
@@ -801,22 +837,29 @@ PAGES[#PAGES + 1] = {
 
 		local p = P.Body
 		p.Title = para(p, "hero", "text", CW, 2)
-		p.Line = para(p, "body", "textDim", CW)
-		p.Line:SetText(L["Polestar guides you step by step: who to talk to, what to kill or collect, and where to go."])
-		p.Cards = {
-			card(p, L["The guide window"], L["Goals tick off as you play."]),
-			card(p, L["The arrow"], L["Points the way. The map marks each place."]),
-			card(p, L["Every guide"], L["Leveling, professions, reputations, mounts and pets."]),
-		}
-		p.Goal = goalMini(p.Cards[1].Media)
-		p.Arrow = arrowMini(p.Cards[2].Media)
-		p.Library = libraryMini(p.Cards[3].Media)
-		-- What the arrow follows (#3701), then what the next pages are for.
-		p.Follow = para(p, "note", "textDim", CW, 3)
-		p.Follow:SetText(L["The arrow follows the route step you're on; to go to a quest you already have, open it in Lookup."])
-		p.Ahead = para(p, "note", "textMuted", CW, 3)
+		p.Ask = para(p, "body", "textDim", CW)
+		p.Ask:SetText(L["How do you want to level?"])
+		local A = ns.Automation
+		local pk = { key = "welcome", cards = {}, chosen = styleNow,
+			choose = function(v)
+				picked = v
+				A.ApplyStyle(v)
+			end }
+		F.Picks.welcome = pk
+		local w = floor((CW - PICK_GAP * (#A.STYLES - 1)) / #A.STYLES)
+		for _, s in ipairs(A.STYLES) do
+			local name, desc = A.StyleText(s.value)
+			local c = pickCard(p, pk, w, { value = s.value, name = name, desc = desc })
+			if s.value == "free" then
+				freeMini(c.Media.Art, w - 12)
+			else
+				c.Goal = goalMini(c.Media.Art, GUIDED_RIGHT)
+				c.psGoalW = w - 12 - 10 - GUIDED_RIGHT
+				dartMini(c.Media.Art)
+			end
+		end
 	end,
-	layout = function(P)
+	layout = function(P, extra)
 		local h, p = P.Hero, P.Body
 		local id, g = suggested()
 		local painted = false
@@ -833,109 +876,18 @@ PAGES[#PAGES + 1] = {
 		local name = known(playerInfo().name)
 		p.Title:SetText(name and (L["Hello, %s"]):format(name) or L["Welcome to Polestar"])
 		place(p.Title, 0, 4)
-		local y = 4 + p.Title:GetStringHeight() + 8
-		place(p.Line, 0, y)
-		y = y + p.Line:GetStringHeight() + 22
-		paintGoalMini(p.Goal, g)
-		paintArrowMini(p.Arrow, g)
-		for _, r in ipairs(p.Library) do
-			local n = countOf(r.psCategory)
-			r.Count:SetText(n > 0 and tostring(n) or "")
+		local y = 4 + p.Title:GetStringHeight() + 6
+		place(p.Ask, 0, y)
+		y = y + p.Ask:GetStringHeight() + 16
+		for _, c in ipairs(F.Picks.welcome.cards) do
+			if rawget(c, "Goal") then paintGoalMini(c.Goal, g, c.psGoalW) end
 		end
-		-- Every card as tall as the tallest.
-		local textH = 0
-		for _, c in ipairs(p.Cards) do
-			textH = max(textH, c.Title:GetStringHeight() + 4 + c.Desc:GetStringHeight())
-		end
-		for i, c in ipairs(p.Cards) do
-			place(c, (i - 1) * (CARD_W + CARD_GAP), y)
-			c:SetHeight(6 + MEDIA_H + 10 + textH + 12)
-			c.Title:ClearAllPoints()
-			c.Title:SetPoint("TOPLEFT", c, "TOPLEFT", 12, -(6 + MEDIA_H + 10))
-			c.Desc:ClearAllPoints()
-			c.Desc:SetPoint("TOPLEFT", c.Title, "BOTTOMLEFT", 0, -4)
-		end
-		y = y + 6 + MEDIA_H + 10 + textH + 12 + 18
-		place(p.Follow, 0, y)
-		y = y + p.Follow:GetStringHeight() + 10
-		-- A later character's settings are the account's: only the play style and its own choices follow.
-		if full then
-			p.Ahead:SetText(L["The next pages set Polestar up for how you play. Each choice works at once, and Skip install keeps everything as it is."])
-		else
-			p.Ahead:SetText(L["Your settings come with you from your other characters. Next, how this character plays."])
-		end
-		place(p.Ahead, 0, y)
-		return HELLO_H, y + p.Ahead:GetStringHeight()
+		return HELLO_H, layPicks(F.Picks.welcome, y, extra)
 	end,
 	title = function(P) return P.Body.Title:GetText() end,
 }
 
--- Choices ------------------------------------------------------------------
-
--- Quest automation is one switch for two settings: on while both are.
-local function autoQuestGet()
-	return ns.Get("behavior.autoAccept") and ns.Get("behavior.autoTurnin")
-end
-
-local function autoQuestSet(v)
-	ns.Set("behavior.autoAccept", v)
-	ns.Set("behavior.autoTurnin", v)
-end
-
--- A toggle row with its description under the label, not only in the
--- tooltip, a hairline under it: the row reaches 12px past the 32 edge on
--- both sides, so the label and the switch sit on the page's edges.
-local ROW_PAD = 11
-local TEXT_W = CW - 30 - 24
-
--- opts: depends (the setting the row waits on, greyed while it is off),
--- child (indented under that setting's row).
-local function toggleRow(p, label, path, desc, opts)
-	local CHILD_X = 18
-	local row = W.Toggle(p, label, path, desc, opts and opts.depends, opts)
-	local indent = opts and opts.child and CHILD_X or 0
-	row:SetWidth(CW + 24)
-	row.Desc = para(row, "note", "textMuted", TEXT_W - indent, 3)
-	row.Desc:SetText(desc)
-	row.Track:ClearAllPoints()
-	row.Track:SetPoint("RIGHT", row, "RIGHT", -12, 0)
-	row.Label:ClearAllPoints()
-	row.Label:SetPoint("TOPLEFT", row, "TOPLEFT", 12 + indent, -ROW_PAD)
-	row.Label:SetWidth(TEXT_W - indent)
-	row.Label:SetWordWrap(true)
-	row.Desc:SetPoint("TOPLEFT", row.Label, "BOTTOMLEFT", 0, -3)
-	row.Rule:ClearAllPoints() -- the row's own hairline, on the page's edges
-	row.Rule:SetPoint("BOTTOMLEFT", row, "BOTTOMLEFT", 12, 0)
-	row.Rule:SetPoint("BOTTOMRIGHT", row, "BOTTOMRIGHT", -12, 0)
-	return row
-end
-
-local function toggleRowHeight(row)
-	return ROW_PAD + row.Label:GetStringHeight() + 3 + row.Desc:GetStringHeight() + ROW_PAD
-end
-
--- Lays toggle rows out from y, those `shown` says no to hidden. -> the y under them
-local function layRows(rows, y, shown)
-	for _, row in ipairs(rows) do
-		local on = shown == nil or shown(row)
-		row:SetShown(on)
-		if on then
-			place(row, -12, y)
-			row:Refresh()
-			local rh = toggleRowHeight(row)
-			row:SetHeight(rh)
-			y = y + rh
-		end
-	end
-	return y
-end
-
--- The line every choice page ends on.
-local function keepLine(p)
-	local fs = para(p, "note", "textMuted", CW, 3)
-	fs:SetText(L["Skip install keeps these as they are."])
-	return fs
-end
+-- Option and scheme cards (the look page) ---------------------------------------
 
 -- Option cards: one setting's few values side by side (four to a row at
 -- most), each a radio ring, its name and what it does under it; the one in
@@ -1160,223 +1112,6 @@ local function schemeCard(p)
 	return c
 end
 
--- The route line's look (nav.lineStyle, Maps/RouteLines.lua): a card per
--- style with a small preview of it on a dark ground, along one gentle path
--- from the player's mark to the goal's; a click applies it, right-click puts
--- the default (the line) back. The sparkles' preview drifts toward the goal
--- only while it shows (its OnUpdate, 20 times a second, moves the textures
--- it made once), and holds still under ui.reduceMotion, as the maps then
--- draw dots.
-local LOOK_PATH = { 0.07, 0.74, 0.22, 0.52, 0.38, 0.44, 0.54, 0.58, 0.7, 0.62, 0.84, 0.42, 0.93, 0.28 } -- x, y fractions
-local LOOK_POINTS = #LOOK_PATH / 2
-local LOOK_DOT_GAP, LOOK_SPARKLES, LOOK_FLOW, LOOK_TICK = 8, 6, 10, 1 / 20
-local NAV_MEDIA = "Interface\\AddOns\\" .. ADDON .. "\\Media\\Nav\\"
-
--- A preview path point in the card's ground, from its top left.
-local function lookPoint(c, i)
-	return LOOK_PATH[i * 2 - 1] * c.psW, LOOK_PATH[i * 2] * PREVIEW_H
-end
-
--- The point `d` px along the preview path, and the path's length.
-local function lookAlong(c, d)
-	local ax, ay = lookPoint(c, 1)
-	for i = 2, LOOK_POINTS do
-		local bx, by = lookPoint(c, i)
-		local len = sqrt((bx - ax) ^ 2 + (by - ay) ^ 2)
-		if d <= len then
-			local t = len > 0 and d / len or 0
-			return ax + (bx - ax) * t, ay + (by - ay) * t
-		end
-		d = d - len
-		ax, ay = bx, by
-	end
-	return ax, ay
-end
-
-local function lookLength(c)
-	local total = 0
-	local ax, ay = lookPoint(c, 1)
-	for i = 2, LOOK_POINTS do
-		local bx, by = lookPoint(c, i)
-		total = total + sqrt((bx - ax) ^ 2 + (by - ay) ^ 2)
-		ax, ay = bx, by
-	end
-	return total
-end
-
--- The route's colour: Dot colour's when one is set, else the arrow's (the accent).
-local function routeColour()
-	local R = ns.RouteLines
-	local tint = R and R.DOT_COLORS and R.DOT_COLORS[ns.Get("nav.dotColor")]
-	if tint then return tint[1], tint[2], tint[3] end
-	local r, g, b = Theme.Color("arrow")
-	return r, g, b
-end
-
-local function centre(t, c, x, y)
-	t:ClearAllPoints()
-	t:SetPoint("CENTER", c.Look, "TOPLEFT", x, -y)
-end
-
--- The sparkles' preview: each sparkle a spacing apart, flowing toward the goal and twinkling.
-local function drawSparkles(c, now)
-	local still = Anim and Anim.Reduced and Anim.Reduced()
-	local spacing = c.psLength / LOOK_SPARKLES
-	local shift = still and spacing / 2 or (now * LOOK_FLOW) % spacing
-	for k, t in ipairs(c.Marks) do
-		local x, y = lookAlong(c, (k - 1) * spacing + shift)
-		centre(t, c, x, y)
-		t:SetAlpha(still and 0.85 or 0.55 + 0.45 * sin(now * 3 + k * 1.7))
-	end
-end
-
-local function lookTick(self, elapsed)
-	local c = self:GetParent()
-	c.psElapsed = (c.psElapsed or 0) + elapsed
-	if c.psElapsed < LOOK_TICK then return end
-	c.psElapsed = 0
-	drawSparkles(c, GetTime and GetTime() or 0)
-end
-
-local function lookCard(p, style)
-	local c = CreateFrame("Button", nil, p)
-	W.Hover(c)
-	outline(c)
-	c.psStyle = style
-	c.Look = CreateFrame("Frame", nil, c)
-	c.Look:SetPoint("TOPLEFT", c, "TOPLEFT", 5, -5)
-	c.Look:SetPoint("TOPRIGHT", c, "TOPRIGHT", -5, -5)
-	c.Look:SetHeight(PREVIEW_H)
-	c.Ground = solid(c.Look, "BACKGROUND", 0)
-	c.Ground:SetAllPoints(c.Look)
-	c.Marks, c.Shadows = {}, {}
-	if style == "line" then
-		for i = 1, LOOK_POINTS - 1 do
-			c.Shadows[i] = c.Look:CreateLine(nil, "ARTWORK", nil, 0)
-			c.Shadows[i]:SetTexture(NAV_MEDIA .. "line-soft")
-			c.Shadows[i]:SetThickness(9)
-			c.Marks[i] = c.Look:CreateLine(nil, "ARTWORK", nil, 1)
-			c.Marks[i]:SetColorTexture(1, 1, 1, 1)
-			c.Marks[i]:SetThickness(3)
-		end
-	elseif style == "sparkle" then
-		for i = 1, LOOK_SPARKLES do
-			local t = c.Look:CreateTexture(nil, "ARTWORK", nil, 1)
-			t:SetTexture(NAV_MEDIA .. "sparkle")
-			t:SetBlendMode("ADD")
-			t:SetSize(12, 12)
-			c.Marks[i] = t
-		end
-		c.Look:SetScript("OnUpdate", lookTick)
-	end
-	c.Start = W.Tex(c.Look, "OVERLAY", "circle", nil, 0)
-	c.Start:SetSize(7, 7)
-	c.Goal = W.Tex(c.Look, "OVERLAY", "circle", nil, 0)
-	c.Goal:SetSize(10, 10)
-	c.Name = W.Text(c, "label", "textDim")
-	c.Name:SetPoint("TOPLEFT", c.Look, "BOTTOMLEFT", 3, 0)
-	c.Name:SetPoint("TOPRIGHT", c.Look, "BOTTOMRIGHT", -3, 0)
-	c.Name:SetHeight(SCHEME_NAME_H)
-	c.Name:SetJustifyH("LEFT")
-	c.Name:SetWordWrap(false)
-	c:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-	c:SetScript("OnClick", function(self, button)
-		if button == "RightButton" then ns.Set("nav.lineStyle", nil) else ns.Set("nav.lineStyle", self.psStyle) end
-	end)
-	return c
-end
-
--- The preview drawn for the card's width, in the theme's and the route's colours.
-local function paintLook(c)
-	if not c.psW then return end
-	local r, g, b = routeColour()
-	local s1, s2, s3 = Theme.Color("scrim")
-	c.Ground:SetVertexColor(Theme.Color("sidebar"))
-	if c.psStyle == "line" then
-		for i = 1, LOOK_POINTS - 1 do
-			local ax, ay = lookPoint(c, i)
-			local bx, by = lookPoint(c, i + 1)
-			c.Shadows[i]:SetStartPoint("TOPLEFT", c.Look, ax, -ay)
-			c.Shadows[i]:SetEndPoint("TOPLEFT", c.Look, bx, -by)
-			c.Marks[i]:SetStartPoint("TOPLEFT", c.Look, ax, -ay)
-			c.Marks[i]:SetEndPoint("TOPLEFT", c.Look, bx, -by)
-			c.Shadows[i]:SetVertexColor(s1, s2, s3, 0.75)
-			c.Marks[i]:SetVertexColor(r, g, b, 1)
-		end
-	elseif c.psStyle == "dots" then
-		local n = floor(c.psLength / LOOK_DOT_GAP) + 1
-		for i = 1, n do
-			local t = c.Marks[i]
-			if not t then
-				t = W.Tex(c.Look, "ARTWORK", "circle", nil, 1)
-				t:SetSize(4, 4)
-				c.Marks[i] = t
-			end
-			centre(t, c, lookAlong(c, (i - 1) * LOOK_DOT_GAP))
-			t:SetVertexColor(r, g, b, 1)
-			t:Show()
-		end
-		for i = n + 1, #c.Marks do c.Marks[i]:Hide() end
-	else
-		for _, t in ipairs(c.Marks) do t:SetVertexColor(r, g, b, 1) end
-		drawSparkles(c, GetTime and GetTime() or 0)
-	end
-	centre(c.Start, c, lookPoint(c, 1))
-	c.Start:SetVertexColor(Theme.Color("text"))
-	centre(c.Goal, c, lookPoint(c, LOOK_POINTS))
-	c.Goal:SetVertexColor(Theme.Accent())
-	local on = ns.Get("nav.lineStyle") == c.psStyle
-	c.psSelected = on
-	if on then
-		local ar, ag, ab = Theme.Accent()
-		paintOutline(c, ar, ag, ab, 1)
-	else
-		paintOutline(c, Theme.Wash("border"))
-	end
-	W.Color(c.Name, on and "text" or "textDim")
-end
-
--- The route line cards (Maps/RouteLines.lua's styles) on page p, for the
--- route page: a heading, its line, a card per style.
-local function buildLines(p)
-	F.Lines = {}
-	local R = ns.RouteLines
-	if not (R and R.STYLE_CHOICES) then return end
-	p.LineTitle = para(p, "body", "text", CW, 2)
-	p.LineTitle:SetText(L["Route line"])
-	p.LineNote = para(p, "note", "textMuted", CW, 3)
-	p.LineNote:SetText(L["How the way to your goal shows on the world map and the minimap."])
-	for i, ch in ipairs(R.STYLE_CHOICES) do
-		local c = lookCard(p, ch.value)
-		c.Name:SetText(ch.label)
-		F.Lines[i] = c
-	end
-end
-
--- Lays the route line cards out from y. -> the y under them
-local function layLines(p, y)
-	if #F.Lines == 0 then return y end
-	place(p.LineTitle, 0, y)
-	y = y + p.LineTitle:GetStringHeight() + 4
-	place(p.LineNote, 0, y)
-	y = y + p.LineNote:GetStringHeight() + 10
-	local count = #F.Lines
-	local lw = floor((CW - SCHEME_GAP * (count - 1)) / count)
-	for i, c in ipairs(F.Lines) do
-		c:SetSize(lw, 5 + PREVIEW_H + SCHEME_NAME_H)
-		c.psW = lw - 10
-		c.psLength = lookLength(c)
-		place(c, (i - 1) * (lw + SCHEME_GAP), y)
-		if not c.psPainted then
-			c.psPainted = true
-			W.Painter(c, paintLook)
-		else
-			paintLook(c)
-		end
-	end
-	return y + 5 + PREVIEW_H + SCHEME_NAME_H
-end
-
 -- The scheme cards (Theme.SchemeChoices) on page p, for the look page.
 local function buildSchemes(p)
 	F.Schemes = {}
@@ -1427,1026 +1162,337 @@ do
 	end
 end
 
--- 2. Play style --------------------------------------------------------------
-
--- The style picked in this showing: Free mode makes the last page start Free
--- mode, even if a switch of the next pages changes one of its settings. nil
--- until a row is clicked (the rows then show the style the settings match).
-local picked
-
-PAGES[#PAGES + 1] = {
-	key = "style",
-	build = function(P)
-		compactHero(P.Hero, L["How do you play?"], L["Pick where to start. Every setting it changes is on the next pages and in Settings."], true)
-		local p = P.Body
-		local A = ns.Automation
-		F.PlayStyle = optionGroup(p, { title = L["Play style"], rows = true,
-			get = function() return picked or A.StyleOf() end,
-			set = function(v)
-				picked = v or A.STYLES[1].value
-				A.ApplyStyle(picked)
-			end,
-			choices = function()
-				local out = {}
-				for i, s in ipairs(A.STYLES) do
-					local name, desc = A.StyleText(s.value)
-					out[i] = { value = s.value, name = name, desc = desc }
-				end
-				return out
-			end })
-		p.Keep = keepLine(p)
-	end,
-	layout = function(P)
-		local heroH = layoutCompactHero(P.Hero)
-		local p = P.Body
-		local y = layGroup(F.PlayStyle, 0, true) + 14
-		place(p.Keep, 0, y)
-		return heroH, y + p.Keep:GetStringHeight()
-	end,
-	title = function(P) return P.Hero.Title:GetText() end,
-}
-
--- 3. Questing ----------------------------------------------------------------
-
--- Gear advice's stat weights for the character's class (gear.spec.<CLASS>,
--- Gear/Weights.lua): kept per class, so a later character of another class
--- has its own. -> class, its entry | nil (no Gear, the class not known yet)
-local function gearClass()
-	local G = ns.Gear
-	local class = G and G.Client and G.Client.PlayerClass and G.Client.PlayerClass()
-	local meta = class and G.CLASSES and G.CLASSES[class]
-	if meta and meta.specs and #meta.specs > 0 and ns.GetDefault("gear.spec." .. class) ~= nil then return class, meta end
-	return nil
-end
-
--- Automatic (the talent tree with the most points), the class's specs, and
--- a custom scale (Settings, Gear advice) while one is in use.
-local function gearChoices()
-	local class, meta = gearClass()
-	if not class then return {} end
-	local out = { { value = "auto", name = L["Automatic (talents)"] } }
-	for _, spec in ipairs(meta.specs) do out[#out + 1] = { value = spec.key, name = L[spec.label] } end
-	local cur = ns.Get("gear.spec." .. class)
-	local id = type(cur) == "string" and cur:match("^custom:(.+)$")
-	local Scales = id and ns.Gear.Scales
-	for _, scale in ipairs(Scales and Scales.List and Scales.List(class) or {}) do
-		if tostring(scale.id) == id then out[#out + 1] = { value = cur, name = (L["Custom: %s"]):format(scale.name) } end
-	end
-	return out
-end
-
-PAGES[#PAGES + 1] = {
-	key = "questing",
-	-- A later character: its stat weights alone.
-	shown = function() return full or gearClass() ~= nil end,
-	build = function(P)
-		compactHero(P.Hero, L["Questing"], L["How Polestar helps with your quests."], true)
-		local p = P.Body
-		F.AutoQuest = toggleRow(p, L["Accept and turn in guide quests for me"], "behavior.autoAccept",
-			L["Only quests in the next steps of your open guides. Never picks between rewards. Hold Shift to skip."],
-			{ get = autoQuestGet, set = autoQuestSet })
-		F.SkipGrey = toggleRow(p, L["Skip grey quests"], "behavior.skipGrey",
-			L["Leaves out grey quests, and quests behind you that pay less than full XP when going back for them costs more time than they give. A quest still paying full XP stays, and so does one a later quest needs. The guide window says what it left out."])
-		F.AutoGuide = toggleRow(p, L["Load a guide for me when I log in"], "behavior.autoSelectGuide",
-			L["Opens the suggested guide when no tab is open."])
-		F.Gear = optionGroup(p, { title = L["Stat weights"],
-			note = L["Gear advice scores quest rewards with them: it names the one to take and marks upgrades. Automatic follows your talents."],
-			get = function()
-				local class = gearClass()
-				return class and ns.Get("gear.spec." .. class)
-			end,
-			set = function(v)
-				local class = gearClass()
-				if class then ns.Set("gear.spec." .. class, v) end
-			end,
-			choices = gearChoices })
-		p.Keep = keepLine(p)
-	end,
-	layout = function(P)
-		local heroH = layoutCompactHero(P.Hero)
-		local p = P.Body
-		local y = layRows({ F.AutoQuest, F.SkipGrey, F.AutoGuide }, 0, function() return full end)
-		local gear = gearClass() ~= nil
-		y = layGroup(F.Gear, (gear and y > 0) and y + 16 or y, gear) + 14
-		place(p.Keep, 0, y)
-		return heroH, y + p.Keep:GetStringHeight()
-	end,
-	title = function(P) return P.Hero.Title:GetText() end,
-}
-
--- 4. Targeting -------------------------------------------------------------------
-
--- The target button and its switches (QoL/Buttons.lua), with QoL loaded.
-local function targetShown()
-	return ns.GetDefault("qol.targetButton") ~= nil
-end
-
-do
-	local PAD = 20 -- round the stage's picture
-	local CAPTION_GAP = 14
-	local SKULL = "Interface\\TargetingFrame\\UI-RaidTargetingIcon_8"
-	local SKULL_SIZE = 18
-	local ITEM = 2834 -- Embalming Ichor, which Rot Hide Mongrels drop for Graverobbers
-
-	-- The preview's step: two names of Tirisfal Glades from the game's data, as
-	-- the settings' Buttons page names them, the first with the item it drops
-	-- for the step (Graverobbers, 358) and both with their counts. Their ids
-	-- give the rows the creature's face where the client draws one.
-	local function itemName()
-		local C = C_Item
-		local n = C and C.GetItemNameByID and C.GetItemNameByID(ITEM)
-		if not n and GetItemInfo then n = GetItemInfo(ITEM) end
-		return known(n) or L["Embalming Ichor"]
-	end
-	local function demo()
-		return {
-			{ name = L["Rot Hide Mongrel"], verb = "kill", id = 1675, cur = 2, max = 5, item = itemName() },
-			{ name = L["Scarlet Warrior"], verb = "kill", id = 1535, cur = 4, max = 10 },
-		}
-	end
-
-	-- The target button's key in the game's short form ("S-T"), or nil while unbound.
-	local function targetKey()
-		local B = ns.QoL and ns.QoL.Buttons
-		if not (B and B.KeyText and B.BindingKey) then return nil end
-		return B.KeyText(B.BindingKey("CLICK PolestarTargetButton:LeftButton"))
-	end
-
-	-- What the picture does, in one line under it.
-	local function caption(on, simple, key)
-		if not on then return L["Off. The step key still targets the same names."] end
-		if simple then
-			return key and (L["Click it, or press %s: each press targets the next name."]):format(cmd(key))
-				or L["Click it: each click targets the next name."]
-		end
-		return key and (L["Click a name to target it, or press %s for the first one close by."]):format(cmd(key))
-			or L["Click a name to target it."]
-	end
-
-	-- The stage: the real target button and its list as the game shows them,
-	-- drawn by their own code on plain frames (Buttons.NewFace and
-	-- Buttons.NewListFaces: no secure template, no clicks), centred in the
-	-- stage with its caption under it. The list: the small Polestar mark in
-	-- the button's slot (the button itself hidden, its key still working) and
-	-- a row per name with the creature's face, its count and the item it
-	-- drops. Simple target button: the one square button with its key and the
-	-- name it targets next (in its kind's colour with Show who it targets).
-	-- Mark what the target button finds: the skull it puts on the mob, beside
-	-- the name. Faint while the button is off. `extra`: room to grow into.
-	local function layStage(stage, extra)
-		local B = ns.QoL and ns.QoL.Buttons
-		local face, list = stage.psFace, stage.psList
-		local on = ns.Get("qol.targetButton") and true or false
-		local simple = (ns.Get("qol.targetSimple") or not list) and true or false
-		local key = targetKey()
-		local alpha = on and 1 or 0.35
-		local picW, picH, room = 0, 0, 0
-		if face and B then
-			local size = B.Size("target")
-			face.aCycle = 1
-			B.Paint(face)
-			face.Hotkey:SetText(key or "")
-			face:SetAlpha(alpha)
-			face:SetShown(simple)
-			if list then
-				if simple then
-					for _, row in ipairs(list.rows) do row:Hide() end
-				else
-					B.PaintListFaces(list, face, demo(), "right")
-					for _, row in ipairs(list.rows) do row:SetAlpha(alpha) end
-				end
-				list.mark:SetShown(not simple)
-				list.mark:SetAlpha(alpha)
-			end
-			-- The stage keeps one height for both pictures (the list, the single
-			-- button), so a switch never moves the rows under it.
-			local n = #demo()
-			local rh = list and list.rows[1]:GetHeight() or 0
-			local listH = list and n * rh + (n - 1) * 2 or 0
-			local side = ns.Get("qol.buttonTextSide") or "right"
-			local stacked = side == "above" or side == "below"
-			local simpleH = size + (stacked and 4 + (face.Label:GetStringHeight() or 12) or 0)
-			room = max(size, listH, simpleH)
-			local skullAt
-			if simple then
-				local lw = W.TextWidth(face.Label)
-				picW = stacked and max(size, lw) or size + 8 + lw
-				picH = simpleH
-				skullAt = face.Label
-			else
-				local g = ns.Get("buttons.spacing") or 8
-				picW = size + g + list.rows[1]:GetWidth()
-				picH = max(size, listH)
-				skullAt = list.rows[1]
-			end
-			local marked = on and ns.Get("qol.markTarget") and true or false
-			stage.Skull:SetShown(marked)
-			if marked then
-				stage.Skull:ClearAllPoints()
-				stage.Skull:SetPoint("LEFT", skullAt, "RIGHT", 6, 0)
-				picW = picW + 6 + SKULL_SIZE
-			end
-			-- The button's corner, so the whole picture is centred; a name over
-			-- the button or on its left comes before it.
-			local top = PAD + floor(extra / 2) + floor((room - picH) / 2)
-			if simple and side == "above" then top = top + picH - size end
-			local x = floor((CW - picW) / 2)
-			if simple and side == "left" then x = x + picW - size - (marked and 6 + SKULL_SIZE or 0) end
-			if simple and stacked then x = floor((CW - size) / 2) end
-			face:ClearAllPoints()
-			face:SetPoint("TOPLEFT", stage, "TOPLEFT", x, -top)
-			if list and not simple then B.PlaceList(face, list.mark, list.rows, nil, "right") end
-		end
-		stage.Caption:SetText(caption(on, simple, key))
-		local capY = PAD + floor(extra / 2) + room + CAPTION_GAP
-		stage.Caption:ClearAllPoints()
-		stage.Caption:SetPoint("TOP", stage, "TOPLEFT", CW / 2, -capY)
-		local h = capY + stage.Caption:GetStringHeight() + PAD + (extra - floor(extra / 2))
-		stage:SetHeight(h)
-		return h
-	end
-
-	local function paintStage(stage)
-		paintOutline(stage, Theme.Wash("border"))
-		local r, g, b = Theme.Color("scrim")
-		stage.Ground:SetVertexColor(r, g, b, 1)
-		if stage.psLaid then layStage(stage, stage.psExtra or 0) end
-	end
-
-	PAGES[#PAGES + 1] = {
-		key = "targeting",
-		shown = function() return full and targetShown() end,
-		build = function(P)
-			compactHero(P.Hero, L["Targeting"], L["Target the mobs and NPCs of your step with one click."])
-			local p = P.Body
-			local stage = CreateFrame("Frame", nil, p)
-			stage:SetWidth(CW)
-			outline(stage)
-			stage.Ground = solid(stage, "BACKGROUND", -7)
-			stage.Ground:SetAllPoints(stage)
-			stage.Caption = W.Text(stage, "note", "textDim")
-			stage.Caption:SetWidth(CW - PAD * 2)
-			stage.Caption:SetJustifyH("CENTER")
-			stage.Skull = stage:CreateTexture(nil, "OVERLAY")
-			stage.Skull:SetTexture(SKULL)
-			stage.Skull:SetSize(SKULL_SIZE, SKULL_SIZE)
-			stage.Skull:Hide()
-			local B = ns.QoL and ns.QoL.Buttons
-			if B and B.NewFace then
-				local face = B.NewFace(stage, "target")
-				local d = demo()
-				face.aList, face.aVerbs, face.aIds, face.aMarks, face.aCycle = { d[1].name, d[2].name }, { "kill", "kill" }, { d[1].id, d[2].id }, { false, false }, 1
-				face:EnableMouse(false)
-				stage.psFace = face
-				if B.NewListFaces then
-					stage.psList = B.NewListFaces(stage, #d, true)
-					stage.psList.mark:EnableMouse(false)
-					for _, row in ipairs(stage.psList.rows) do row:EnableMouse(false) end
-				end
-			end
-			W.Painter(stage, paintStage)
-			stage.Refresh = paintStage
-			W.Bind(stage, "qol.targetPlate", "qol.targetButton")
-			W.Bind(stage, "qol.targetSimple")
-			W.Bind(stage, "qol.markTarget")
-			p.Stage = stage
-			F.TargetButton = toggleRow(p, L["Show a button that targets the step's mobs and NPCs"], "qol.targetButton",
-				L["Each name it can target is a row with the creature's face and the item it drops for the step."])
-			-- The single button instead of the list; who it targets is its own.
-			F.TargetSimple = toggleRow(p, L["Simple target button"], "qol.targetSimple",
-				L["One square button instead of the list: each click targets the next name."],
-				{ depends = "qol.targetButton", child = true })
-			F.TargetPlate = toggleRow(p, L["Show who it targets"], "qol.targetPlate",
-				L["Their name beside the button: green for an NPC, red for a mob, gold for an elite or rare."],
-				{ depends = "qol.targetButton", child = true })
-			W.SetDisabledWhen(F.TargetPlate, function() return not ns.Get("qol.targetSimple") end)
-			F.MarkTarget = toggleRow(p, L["Mark what the target button finds"], "qol.markTarget",
-				L["A skull on the enemy, a star on the friendly NPC. In a group it never takes another player's icon."])
-			F.PingTarget = toggleRow(p, L["Ping it for my group"], "qol.pingTarget",
-				L["Your group sees what the target button and the step key found, even behind rocks and buildings."])
-			p.StepKey = para(p, "note", "textMuted", CW, 3)
-			p.StepKey:SetText((L["No button? The key \"%s\" (Key Bindings, Polestar) targets the same names. Move frames, in Settings, moves the button."]):format(L["Use the step button"]))
-			p.Keep = keepLine(p)
-		end,
-		layout = function(P, extra)
-			local heroH = layoutCompactHero(P.Hero)
-			local p = P.Body
-			place(p.Stage, 0, 0)
-			local grow = min(extra or 0, STAGE_GROW)
-			p.Stage.psLaid, p.Stage.psExtra = true, grow
-			local stageH = layStage(p.Stage, grow)
-			paintStage(p.Stage)
-			local y = layRows({ F.TargetButton, F.TargetSimple, F.TargetPlate, F.MarkTarget, F.PingTarget }, stageH + 8) + 10
-			place(p.StepKey, 0, y)
-			y = y + p.StepKey:GetStringHeight() + 14
-			place(p.Keep, 0, y)
-			return heroH, y + p.Keep:GetStringHeight()
-		end,
-		title = function(P) return P.Hero.Title:GetText() end,
-	}
-end
-
--- 5. Groups and dungeons -------------------------------------------------------
-
--- Dungeons in the route (behavior.dungeons; Engine's Own.dungeonAnswer):
--- once the setting exists and the character's guides have dungeons
--- (Engine.GuideDungeons, none while dungeons in the route are held back:
--- ns.dungeonRoute), as Options offers it. Held back, the page is about group
--- quests only and says nothing of dungeons.
-local function dungeonsShown()
-	local E = ns.Engine
-	return ns.dungeonRoute and ns.GetDefault("behavior.dungeons") ~= nil and E ~= nil and E.GuideDungeons ~= nil and next(E.GuideDungeons() or {}) ~= nil
-end
-
--- Group quests (behavior.groupQuests; Own.groupAnswer): while the guides have any.
-local function groupQuestsShown()
-	local E = ns.Engine
-	return ns.GetDefault("behavior.groupQuests") ~= nil and E ~= nil and E.GroupQuests ~= nil and #(E.GroupQuests() or {}) > 0
-end
-
+-- A setting's value when it is one of `list`, else `default`.
 local function oneOf(path, list, default)
 	local v = ns.Get(path)
 	for _, x in ipairs(list) do if v == x then return v end end
 	return default
 end
 
--- The hero's words, read again at each layout: held back (ns.dungeonRoute), they name no dungeon.
-local function groupsHero()
-	if ns.dungeonRoute then
-		return L["Groups and dungeons"], L["Leveling guides can take you through dungeons and group quests on your way. Choose how much of that you want."]
-	end
-	return L["Groups"], L["Leveling guides mark some elite and escort quests for a group. Choose what the guide does at them."]
+-- 2. Targeting -------------------------------------------------------------------
+
+-- The target button (QoL/Buttons.lua), with QoL loaded.
+local function targetShown()
+	return ns.GetDefault("qol.targetButton") ~= nil
 end
 
--- The preview: the guide window's card at a group quest as the choice in use
--- makes it, on the first group quest of the character's guides. Ask me at
--- each: the banner the guide window shows there ("Group quest: …", what
--- skipping does, Skip it and Do it with a group); Do them with a group: the
--- quest in the route with its Group chip; Skip them: left out, the solo
--- route going on. It follows the cards at once. `extra`: room to grow into.
-local buildGroupStage, layGroupStage
-do
-	local GQ_CARD_W, GQ_PAD, GQ_INSET = 340, 20, 14
+-- How the target button helps: "list" (its list of names), "simple" (the
+-- one button) or "key" (no button: the step key alone).
+local function targetWay()
+	if not ns.Get("qol.targetButton") then return "key" end
+	return ns.Get("qol.targetSimple") and "simple" or "list"
+end
 
-	local function groupDemoTitle()
-		local E = ns.Engine
-		local list = E and E.GroupQuests and E.GroupQuests() or {}
-		local q = list[1]
-		return known(q and (ns.Names.Quest(q.quest) or q.title)) or L["Group quest"]
-	end
+local function targetName(way)
+	if way == "key" then return L["Just a key"] end
+	if way == "simple" then return L["One button"] end
+	return L["A list of names"]
+end
 
-	function buildGroupStage(p)
-		local s = CreateFrame("Frame", nil, p)
-		s:SetWidth(CW)
-		outline(s)
-		s.Ground = solid(s, "BACKGROUND", -7)
-		s.Ground:SetAllPoints(s)
-		local c = CreateFrame("Frame", nil, s)
-		c:SetWidth(GQ_CARD_W)
-		W.Fill(c, "bg", "BACKGROUND", -6)
-		outline(c)
-		c.Bar = solid(c, "ARTWORK", 2)
-		c.Bar:SetPoint("TOPLEFT", c, "TOPLEFT", 0, 0)
-		c.Bar:SetPoint("BOTTOMLEFT", c, "BOTTOMLEFT", 0, 0)
-		c.Bar:SetWidth(2)
-		W.Color(c.Bar, "accent")
-		c.Title = para(c, "goal", "text", GQ_CARD_W - GQ_INSET * 2 - 60, 2)
-		c.Chip = W.Chip(c)
-		c.Text = para(c, "note", "textDim", GQ_CARD_W - GQ_INSET * 2, 3)
-		c.Skip = W.Text(c, "label", "textDim")
-		c.Do = W.Text(c, "label", "accent")
-		s.Card = c
-		s.Caption = W.Text(s, "note", "textMuted")
-		s.Caption:SetWidth(CW - GQ_PAD * 2)
-		s.Caption:SetJustifyH("CENTER")
-		W.Painter(s, function(self)
-			paintOutline(self, Theme.Wash("border"))
-			local r, g, b = Theme.Color("scrim")
-			self.Ground:SetVertexColor(r, g, b, 1)
-			paintOutline(self.Card, Theme.Wash("divider"))
-		end)
-		return s
-	end
+-- The step button's key in the game's short form ("S-T"), or nil while unbound.
+local function stepKey()
+	local B = ns.QoL and ns.QoL.Buttons
+	if not (B and B.KeyText and B.BindingKey) then return nil end
+	return B.KeyText(B.BindingKey("CLICK PolestarStepButton:LeftButton"))
+end
 
-	-- One answer drawn on the card. -> the card's height
-	local function paintGroupCard(c, answer, title)
-		c.Title:SetText(answer == "ask" and (L["Group quest: %s"]):format(colored("quest", title))
-			or colored(answer == "skip" and "textMuted" or "quest", title))
-		c.Chip:SetShown(answer == "do")
-		if answer == "do" then W.SetChip(c.Chip, L["Group"], "accent") end
-		c.Text:SetText(answer == "ask" and L["It needs a group. Skip it and the guide keeps to the solo route."]
-			or answer == "do" and L["In your route: the guide takes you to it. Bring a group."]
-			or L["Left out: the guide keeps to the solo route."])
-		c.Bar:SetShown(answer ~= "skip")
-		c.Skip:SetText(L["Skip it"])
-		c.Do:SetText(L["Do it with a group"])
-		c.Skip:SetShown(answer == "ask")
-		c.Do:SetShown(answer == "ask")
-		place(c.Title, GQ_INSET, GQ_INSET)
-		c.Chip:ClearAllPoints()
-		c.Chip:SetPoint("LEFT", c.Title, "LEFT", W.TextWidth(c.Title) + 8, 0)
-		local y = GQ_INSET + c.Title:GetStringHeight() + 6
-		place(c.Text, GQ_INSET, y)
-		y = y + c.Text:GetStringHeight()
-		if answer == "ask" then
-			y = y + 8
-			place(c.Skip, GQ_INSET, y)
-			place(c.Do, GQ_INSET + W.TextWidth(c.Skip) + 16, y)
-			y = y + c.Skip:GetStringHeight()
-		end
-		return y + GQ_INSET
-	end
+-- The pictures: two names of Tirisfal Glades from the game's data (as the
+-- settings' Buttons page names them) with their counts, as the list's rows;
+-- the one square button beside the name it targets next; the step key's
+-- keycap.
+local function nameRow(m, y, w, name, count)
+	local r = CreateFrame("Frame", nil, m)
+	r:SetSize(w, 18)
+	r:SetPoint("TOP", m, "TOP", 0, -y)
+	W.Fill(r, "bg", "BACKGROUND", -4)
+	outline(r)
+	W.Painter(r, function(self) paintOutline(self, Theme.Wash("border")) end)
+	r.Face = W.Tex(r, "ARTWORK", "icon-kill", "danger")
+	r.Face:SetSize(10, 10)
+	r.Face:SetPoint("LEFT", r, "LEFT", 5, 0)
+	r.Count = W.Text(r, "caption", "textMuted")
+	r.Count:SetPoint("RIGHT", r, "RIGHT", -5, 0)
+	r.Count:SetText(count)
+	r.Name = W.Text(r, "small", "danger")
+	r.Name:SetPoint("LEFT", r.Face, "RIGHT", 5, 0)
+	r.Name:SetPoint("RIGHT", r.Count, "LEFT", -4, 0)
+	r.Name:SetJustifyH("LEFT")
+	r.Name:SetWordWrap(false)
+	r.Name:SetText(name)
+	return r
+end
 
-	local GROUP_CAPTIONS = {
-		ask = L["When you reach one, the guide window asks."],
-		["do"] = L["The guide takes you to each one."],
-		skip = L["The guide leaves them out."],
-	}
+local function listMini(m, mw)
+	nameRow(m, 28, mw - 24, L["Rot Hide Mongrel"], "2/5")
+	nameRow(m, 50, mw - 24, L["Scarlet Warrior"], "4/10")
+end
 
-	function layGroupStage(s, extra)
-		s.psExtra = extra
-		local answer = oneOf("behavior.groupQuests", { "ask", "do", "skip" }, "ask")
-		local title = groupDemoTitle()
-		-- One height for every answer, so a pick never moves the cards under it.
-		local cardH = 0
-		for _, a in ipairs({ "do", "skip", "ask" }) do cardH = max(cardH, paintGroupCard(s.Card, a, title)) end
-		paintGroupCard(s.Card, answer, title)
-		s.Card:SetHeight(cardH)
-		local top = GQ_PAD + floor(extra / 2)
-		place(s.Card, floor((CW - GQ_CARD_W) / 2), top)
-		s.Caption:SetText(GROUP_CAPTIONS[answer])
-		local capY = top + cardH + 12
-		s.Caption:ClearAllPoints()
-		s.Caption:SetPoint("TOP", s, "TOPLEFT", CW / 2, -capY)
-		local h = capY + s.Caption:GetStringHeight() + GQ_PAD + (extra - floor(extra / 2))
-		s:SetHeight(h)
-		return h
-	end
+local function simpleMini(m, mw)
+	local b = CreateFrame("Frame", nil, m)
+	b:SetSize(30, 30)
+	b:SetPoint("LEFT", m, "LEFT", 16, 0)
+	W.Fill(b, "bg", "BACKGROUND", -4)
+	outline(b)
+	W.Painter(b, function(self)
+		local r, g, bl = Theme.Accent()
+		paintOutline(self, r, g, bl, 1)
+	end)
+	b.Glyph = W.Tex(b, "ARTWORK", "qol-target", "accent")
+	b.Glyph:SetSize(18, 18)
+	b.Glyph:SetPoint("CENTER", b, "CENTER", 0, 0)
+	local n = W.Text(m, "small", "danger")
+	n:SetPoint("LEFT", b, "RIGHT", 8, 0)
+	n:SetWidth(mw - 16 - 30 - 8 - 10)
+	n:SetJustifyH("LEFT")
+	n:SetWordWrap(false)
+	n:SetText(L["Rot Hide Mongrel"])
+end
+
+local function keyMini(m, mw)
+	local k = CreateFrame("Frame", nil, m)
+	k:SetHeight(30)
+	k:SetPoint("CENTER", m, "CENTER", 0, 0)
+	W.Fill(k, "panel", "BACKGROUND", -4)
+	outline(k)
+	k.Edge = solid(k, "BORDER", 3)
+	k.Edge:SetPoint("BOTTOMLEFT", k, "BOTTOMLEFT", 0, 0)
+	k.Edge:SetPoint("BOTTOMRIGHT", k, "BOTTOMRIGHT", 0, 0)
+	k.Edge:SetHeight(3)
+	W.Painter(k, function(self)
+		paintOutline(self, Theme.Wash("border"))
+		self.Edge:SetVertexColor(Theme.Wash("border"))
+	end)
+	k.Text = W.Text(k, "label", "text")
+	k.Text:SetPoint("CENTER", k, "CENTER", 0, 1)
+	k.Text:SetWordWrap(false)
+	k.psMax = mw - 20
+	return k
+end
+
+-- The keycap shows the step key as bound now, else the binding's name.
+local function paintKeyMini(k)
+	k.Text:SetWidth(0)
+	k.Text:SetText(stepKey() or L["Use the step button"])
+	local tw = min(W.TextWidth(k.Text), k.psMax - 24)
+	k.Text:SetWidth(tw)
+	k:SetWidth(tw + 24)
 end
 
 PAGES[#PAGES + 1] = {
-	key = "groups",
-	shown = function() return full and (dungeonsShown() or groupQuestsShown()) end,
+	key = "targeting",
+	stop = function() return L["Targeting"] end,
+	shown = function() return full and targetShown() end,
 	build = function(P)
-		compactHero(P.Hero, groupsHero())
+		compactHero(P.Hero, L["How should targeting work?"],
+			L["Steps name the creatures and people to find. Polestar can put them one click away."], true)
 		local p = P.Body
-		p.Stage = buildGroupStage(p)
-		F.GroupStage = p.Stage
-		F.Dungeons = optionGroup(p, { title = L["Dungeons in my route"], rows = true,
-			note = L["For a group of five: the guide picks up a dungeon's quests on its way, sends you to the door at the right level and hands them in after."],
-			get = function() return oneOf("behavior.dungeons", { "skip", "ask", "run" }, "skip") end,
-			set = function(v) ns.Set("behavior.dungeons", v) end,
-			choices = function()
-				return {
-					{ value = "skip", name = L["Skip them"], desc = L["The solo route."] },
-					{ value = "ask", name = L["Ask me"], desc = L["The guide asks at each dungeon."] },
-					{ value = "run", name = L["Run them"], desc = L["Every dungeon on your way."] },
-				}
-			end })
-		F.GroupQuests = optionGroup(p, { title = L["Group quests"], rows = true,
-			get = function() return oneOf("behavior.groupQuests", { "ask", "do", "skip" }, "ask") end,
-			set = function(v) ns.Set("behavior.groupQuests", v) end,
-			choices = function()
-				return {
-					{ value = "ask", name = L["Ask me at each"], desc = L["The guide asks when you reach one."] },
-					{ value = "do", name = L["Do them with a group"], desc = L["For a party levelling together: every one is in the route."] },
-					{ value = "skip", name = L["Skip them"], desc = L["Solo: the route leaves them out."] },
-				}
-			end })
-		p.Keep = keepLine(p)
+		local pk = { key = "targeting", cards = {}, chosen = targetWay,
+			choose = function(v)
+				ns.Batch(function()
+					ns.Set("qol.targetButton", v ~= "key")
+					if v ~= "key" then ns.Set("qol.targetSimple", v == "simple") end
+				end)
+			end }
+		F.Picks.targeting = pk
+		local w = floor((CW - PICK_GAP * 2) / 3)
+		local list = pickCard(p, pk, w, { value = "list", name = L["A list of names"], badge = L["Most players"],
+			desc = L["A row for each name the step needs, with its face and count. Click one to target it."] })
+		listMini(list.Media.Art, w - 12)
+		local one = pickCard(p, pk, w, { value = "simple", name = L["One button"],
+			desc = L["One small square. Each click targets the next name the step needs."] })
+		simpleMini(one.Media.Art, w - 12)
+		local key = pickCard(p, pk, w, { value = "key", name = L["Just a key"],
+			desc = (L["No button on screen. The key \"%s\" (Key Bindings, Polestar) targets the same names."]):format(L["Use the step button"]) })
+		p.KeyCap = keyMini(key.Media.Art, w - 12)
+		p.Keep = para(p, "note", "textMuted", CW, 3)
+		p.Keep:SetText(L["Marks and pings for your group are in Settings, Targeting."])
 	end,
 	layout = function(P, extra)
-		local title, sub = groupsHero()
-		P.Hero.Title:SetText(title)
-		P.Hero.Sub:SetText(sub)
 		local heroH = layoutCompactHero(P.Hero)
 		local p = P.Body
-		local dungeons, quests = dungeonsShown(), groupQuestsShown()
-		local y = 0
-		p.Stage:SetShown(quests)
-		if quests then
-			place(p.Stage, 0, 0)
-			y = layGroupStage(p.Stage, min(extra or 0, STAGE_GROW)) + 16
-		end
-		y = layGroup(F.Dungeons, y, dungeons)
-		y = layGroup(F.GroupQuests, dungeons and quests and y + 18 or y, quests) + 14
+		paintKeyMini(p.KeyCap)
+		local y = layPicks(F.Picks.targeting, 0, extra) + 14
 		place(p.Keep, 0, y)
 		return heroH, y + p.Keep:GetStringHeight()
 	end,
 	title = function(P) return P.Hero.Title:GetText() end,
 }
 
--- 6. Your route ----------------------------------------------------------------
+-- 3. Helpers ---------------------------------------------------------------------
 
--- The styles: the setting's value, the name, what it does, the
--- Recommended tag. Options' Route style dropdown writes the same setting;
--- Nav/Walk.lua searches its walks again when it changes.
-local STYLES = {
-	{ "fastest", L["Fastest"], L["The shortest walk. Cuts across fields and goes straight over hills."] },
-	{ "balanced", L["Balanced"], L["Takes roads when they aren't much longer, and goes round steep hills."], true },
-	{ "roads", L["Roads"], L["Stays on roads, even when it's longer. Slower, but easy to follow."] },
+-- The chores' settings come with QoL.
+local function helpersShown()
+	return ns.GetDefault("qol.skipGossip") ~= nil
+end
+
+-- The chores, as switch tiles: { icon, keys }; a tile is on while every key
+-- is, and a click writes them all. Their words: helperWords, in this order.
+local HELPERS = {
+	{ icon = "icon-accept", keys = { "behavior.autoAccept", "behavior.autoTurnin" } },
+	{ icon = "icon-talk", keys = { "qol.skipGossip", "qol.stepGossip" } },
+	{ icon = "bolt", keys = { "qol.instantQuestText" } },
+	{ icon = "icon-treasure", keys = { "qol.fastLoot" } },
+	{ icon = "icon-sell", keys = { "qol.sellJunk" } },
+	{ icon = "icon-repair", keys = { "qol.autoRepair" } },
+	{ icon = "qol-upgrade", keys = { "qol.rewardEquip" } },
+	{ icon = "icon-fly", keys = { "qol.flightAutoTake" } },
 }
-local MAP_H = 150
-local OPT_L, OPT_R, OPT_T, OPT_B = 12, 14, 8, 9
-local OPT_TEXT_X = OPT_L + 16 + 12
-local OPT_TEXT_W = CW - OPT_TEXT_X - OPT_R
 
--- The style in use: the router reads anything but Fastest or Roads as
--- Balanced, the default.
-local function routeStyle()
-	local s = ns.Get("nav.routeStyle")
-	if s == "fastest" or s == "roads" then return s end
-	return "balanced"
-end
-
-local function paintStyle(c)
-	local on = routeStyle() == c.psStyle
-	c.psSelected = on
-	c.Fill:SetShown(on)
-	c.Bar:SetShown(on)
-	c.Dot:SetShown(on)
-	paintOutline(c, Theme.Wash("divider"))
-	if on then c.Ring:SetVertexColor(Theme.Accent()) else c.Ring:SetVertexColor(Theme.Color("textMuted")) end
-	W.Color(c.Name, "text")
-	if c.psChip then W.SetChip(c.psChip, L["Recommended"], "accent") end
-end
-
--- A style's row: the radio, its name (and tag), what it does. Click sets
--- the style live; right-click puts Balanced back.
-local function styleRow(p, st)
-	local c = CreateFrame("Button", nil, p)
-	c:SetWidth(CW)
-	c.Fill = W.Fill(c, "panelAlt", "BACKGROUND", -6)
-	W.Hover(c)
-	outline(c)
-	c.Bar = solid(c, "ARTWORK", 2)
-	c.Bar:SetPoint("TOPLEFT", c, "TOPLEFT", 0, 0)
-	c.Bar:SetPoint("BOTTOMLEFT", c, "BOTTOMLEFT", 0, 0)
-	c.Bar:SetWidth(2)
-	W.Color(c.Bar, "accent")
-	c.psStyle = st[1]
-	-- The radio: a ring, the accent dot in it while chosen.
-	c.Ring = W.Tex(c, "ARTWORK", "skin-ring", nil, 0)
-	c.Ring:SetSize(19, 19) -- the ring's ink is 14px of it
-	c.Ring:SetPoint("CENTER", c, "LEFT", OPT_L + 8, 0)
-	c.Dot = W.Tex(c, "ARTWORK", "circle", "accent", 2)
-	c.Dot:SetSize(7, 7)
-	c.Dot:SetPoint("CENTER", c.Ring, "CENTER", 0, 0)
-	c.Name = W.Text(c, "heading", "text")
-	c.Name:SetText(st[2])
-	c.Desc = para(c, "note", "textMuted", OPT_TEXT_W, 3)
-	c.Desc:SetText(st[3])
-	if st[4] then c.psChip = W.Chip(c) end
-	c:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-	c:SetScript("OnClick", function(self, button)
-		if button == "RightButton" then ns.Set("nav.routeStyle", nil) else ns.Set("nav.routeStyle", self.psStyle) end
-	end)
-	W.Painter(c, paintStyle)
-	return c
-end
-
-local function layoutStyleRow(c)
-	paintStyle(c)
-	local chipH = c.psChip and W.CHIP_H or 0
-	local nameH = max(c.Name:GetStringHeight(), chipH)
-	c.Name:ClearAllPoints()
-	c.Name:SetPoint("LEFT", c, "TOPLEFT", OPT_TEXT_X, -(OPT_T + nameH / 2))
-	if c.psChip then
-		c.psChip:ClearAllPoints()
-		c.psChip:SetPoint("LEFT", c.Name, "RIGHT", 8, 0)
-	end
-	place(c.Desc, OPT_TEXT_X, OPT_T + nameH + 2)
-	local h = OPT_T + nameH + 2 + c.Desc:GetStringHeight() + OPT_B
-	c:SetHeight(h)
-	return h
-end
-
--- What the route page and the setting changes need of the map.
-local routeMap, paintMap, redrawRoute, restyleRoute
-do
-	-- The map: the polestar.guide front page's route demo, as the site draws it
-	-- (polestar-site: components/landing/Demo.tsx, lib/route-demo.json and the
-	-- route card's styles), one example for everyone: on the Elwynn Forest
-	-- painting, Northshire Abbey's front steps to the Westfall border bridge,
-	-- each route style's walk (the site's illustrations traced over the painted
-	-- map, its yards), corners rounded by 4 of the painting's 1002 px as the
-	-- site's roadPath rounds them. The chosen style's walk shows in the route
-	-- line's own look and colour (Line, Dots or Sparkles: nav.lineStyle); a
-	-- switch leaves the last style's walk as a faint dashed ghost and replays
-	-- the trail from the abbey; under reduced motion all of it at once.
-	local DEMO_MAP, DEMO_GOAL = 1429, 1436 -- Elwynn Forest; Westfall, where the walk goes
-	local DEMO = { -- map percent, x1, y1, x2, y2, ...
-		fastest = { yards = 1359, 48.17, 42.26, 47.52, 43.81, 47.3, 44.3, 47.07, 44.79, 46.35, 46.23, 46.12, 46.72, 45.93, 47.24, 45.79, 47.67, 45.65, 48.22, 45.61, 48.8, 45.61, 49.1, 45.56, 49.68, 45.42, 50.22, 45.3, 50.52, 45.08, 51.02, 44.81, 51.44, 34.53, 64.88, 34.23, 65.26, 33.91, 65.62, 19.66, 81.05 },
-		balanced = { yards = 1519, 48.17, 42.26, 47.99, 42.61, 47.82, 42.98, 47.67, 43.36, 47.65, 43.41, 47.5, 43.85, 47.32, 44.28, 47.1, 44.75, 46.87, 45.17, 46.77, 45.35, 46.51, 45.81, 46.25, 46.26, 46.16, 46.42, 45.93, 46.88, 45.76, 47.38, 45.67, 47.91, 45.71, 48.43, 45.82, 48.95, 45.95, 49.45, 46.11, 50.0, 46.28, 50.51, 46.33, 50.66, 46.41, 51.19, 46.3, 51.71, 41.82, 62.81, 41.6, 63.3, 41.34, 63.76, 37.5, 69.78, 37.26, 70.24, 37.08, 70.77, 36.87, 71.6, 36.75, 72.16, 36.68, 72.75, 36.6, 73.34, 36.49, 73.91, 36.47, 73.99, 36.3, 74.53, 36.09, 75.04, 36.06, 75.11, 35.8, 75.56, 35.49, 75.92, 35.37, 76.03, 35.03, 76.34, 34.68, 76.64, 34.48, 76.8, 34.12, 77.06, 33.74, 77.24, 33.32, 77.4, 32.93, 77.52, 32.54, 77.59, 32.13, 77.65, 31.74, 77.69, 31.34, 77.74, 30.84, 77.8, 30.44, 77.82, 30.04, 77.78, 29.84, 77.75, 29.44, 77.69, 29.04, 77.64, 28.84, 77.6, 28.44, 77.55, 28.05, 77.49, 27.84, 77.45, 27.44, 77.41, 27.05, 77.39, 26.75, 77.39, 26.35, 77.41, 25.95, 77.45, 25.65, 77.49, 25.25, 77.55, 24.85, 77.6, 24.65, 77.64, 24.26, 77.73, 23.87, 77.88, 23.73, 77.95, 23.35, 78.14, 22.97, 78.32, 22.74, 78.42, 22.36, 78.61, 21.98, 78.82, 21.73, 78.97, 21.37, 79.22, 21.02, 79.51, 20.9, 79.62, 20.57, 79.96, 20.25, 80.32, 19.66, 81.05 },
-		roads = { yards = 1596, 48.17, 42.26, 47.99, 42.61, 47.82, 42.98, 47.67, 43.36, 47.65, 43.41, 47.5, 43.85, 47.32, 44.28, 47.1, 44.75, 46.87, 45.17, 46.77, 45.35, 46.51, 45.81, 46.25, 46.26, 46.16, 46.42, 45.93, 46.88, 45.76, 47.38, 45.67, 47.91, 45.71, 48.43, 45.82, 48.95, 45.95, 49.45, 46.11, 50.0, 46.28, 50.51, 46.33, 50.66, 46.51, 51.2, 46.69, 51.73, 46.73, 51.86, 46.89, 52.41, 47.0, 52.98, 47.08, 53.6, 47.11, 54.19, 47.07, 54.78, 46.98, 55.36, 46.93, 55.57, 46.79, 56.13, 46.63, 56.67, 46.59, 56.8, 46.39, 57.32, 46.17, 57.82, 46.14, 57.9, 45.92, 58.4, 45.73, 58.92, 45.69, 59.05, 45.49, 59.56, 45.25, 60.04, 45.17, 60.17, 44.9, 60.62, 44.63, 61.05, 44.49, 61.25, 44.21, 61.68, 43.93, 62.1, 43.8, 62.3, 43.52, 62.73, 43.25, 63.18, 43.17, 63.32, 42.92, 63.78, 42.68, 64.26, 42.65, 64.33, 42.4, 64.8, 42.13, 65.24, 42.1, 65.3, 41.79, 65.65, 41.43, 65.85, 41.31, 65.89, 40.92, 66.01, 40.53, 66.14, 40.31, 66.2, 39.92, 66.32, 39.53, 66.43, 39.31, 66.5, 38.92, 66.62, 38.53, 66.76, 38.47, 66.79, 38.14, 66.96, 37.82, 67.22, 37.55, 67.55, 37.33, 67.96, 37.14, 68.42, 36.98, 68.91, 36.85, 69.47, 36.78, 70.03, 36.77, 70.21, 36.74, 70.81, 36.73, 71.41, 36.73, 71.56, 36.71, 72.15, 36.68, 72.75, 36.6, 73.34, 36.49, 73.91, 36.47, 73.99, 36.3, 74.53, 36.09, 75.04, 36.06, 75.11, 35.8, 75.56, 35.49, 75.92, 35.37, 76.03, 35.03, 76.34, 34.68, 76.64, 34.48, 76.8, 34.12, 77.06, 33.74, 77.24, 33.32, 77.4, 32.93, 77.52, 32.54, 77.59, 32.13, 77.65, 31.74, 77.69, 31.34, 77.74, 30.84, 77.8, 30.44, 77.82, 30.04, 77.78, 29.84, 77.75, 29.44, 77.69, 29.04, 77.64, 28.84, 77.6, 28.44, 77.55, 28.05, 77.49, 27.84, 77.45, 27.44, 77.41, 27.05, 77.39, 26.75, 77.39, 26.35, 77.41, 25.95, 77.45, 25.65, 77.49, 25.25, 77.55, 24.85, 77.6, 24.65, 77.64, 24.26, 77.73, 23.87, 77.88, 23.73, 77.95, 23.35, 78.14, 22.97, 78.32, 22.74, 78.42, 22.36, 78.61, 21.98, 78.82, 21.73, 78.97, 21.37, 79.22, 21.02, 79.51, 20.9, 79.62, 20.57, 79.96, 20.25, 80.32, 19.66, 81.05 },
+-- Each chore's name and line, read as the page builds.
+local function helperWords()
+	return {
+		{ L["Accept and turn in"], L["The route's quests, as you reach them."] },
+		{ L["Skip NPC chat"], L["Picks the chat line the step needs."] },
+		{ L["Instant quest text"], L["Quest text shows whole at once."] },
+		{ L["Fast loot"], L["Loots the moment the window opens."] },
+		{ L["Sell junk"], L["Grey items go at any vendor."] },
+		{ L["Repair"], L["Mends your gear at any repairer."] },
+		{ L["Wear upgrades"], L["Puts on a quest reward that is better."] },
+		{ L["Take the guide's flight"], L["Flies on as the flight map opens."] },
 	}
-	local ROUTE_STYLES = { "fastest", "balanced", "roads" }
-	local LAYER_W = 1002 -- the painting's width in its own px (the site's stroke units)
-	local REPLAY, GHOST_FADE, GHOST_ALPHA = 1.6, 0.9, 0.55
-	-- The site's strokes, in the painting's px: the trail 2.4 wide over a dark
-	-- glow; the ghost 1.3 wide, 2.5 on and 3 off.
-	local TRAIL_W, GHOST_W, GHOST_ON, GHOST_OFF = 2.4, 1.3, 2.5, 3
-	-- The painting zoomed so the walks take WALKS_H of the map's height, their
-	-- middle at WALKS_X of its width.
-	local WALKS_H, WALKS_X = 0.82, 0.3
+end
 
-	-- The box round every style's walk, in map percent.
-	local function walkBounds()
-		local x0, y0, x1, y1 = 100, 100, 0, 0
-		for _, s in ipairs(ROUTE_STYLES) do
-			local w = DEMO[s]
-			for i = 1, #w, 2 do
-				x0, x1 = min(x0, w[i]), max(x1, w[i])
-				y0, y1 = min(y0, w[i + 1]), max(y1, w[i + 1])
-			end
+-- A tile is left out while one of its settings is not loaded.
+local function helperShown(h)
+	for _, k in ipairs(h.keys) do
+		if ns.GetDefault(k) == nil then return false end
+	end
+	return true
+end
+
+local function helperOn(h)
+	for _, k in ipairs(h.keys) do
+		if not ns.Get(k) then return false end
+	end
+	return true
+end
+
+-- The tiles on, of those shown. -> on, shown
+local function helpersCount()
+	local on, n = 0, 0
+	for _, h in ipairs(HELPERS) do
+		if helperShown(h) then
+			n = n + 1
+			if helperOn(h) then on = on + 1 end
 		end
-		return x0, y0, x1, y1
 	end
+	return on, n
+end
 
-	-- The pooled line `i` of a set on `parent`, made once.
-	local function poolLine(parent, set, i, sub, soft)
-		local l = set[i]
-		if not l then
-			l = parent:CreateLine(nil, "ARTWORK", nil, sub)
-			if soft then l:SetTexture(NAV_MEDIA .. "line-soft") else l:SetColorTexture(1, 1, 1, 1) end
-			set[i] = l
-		end
-		return l
+-- A tile: the chore's icon, its name and line, On or Off on the right; lit
+-- (the selected wash, the accent outline and icon) while on.
+local TILE_GAP, TILE_H, TILE_TEXT_X = 8, 50, 12 + 18 + 10
+
+local function paintTile(t)
+	local on = helperOn(t.psHelper)
+	t.psOn = on
+	t.Fill:SetShown(on)
+	if on then
+		local r, g, b = Theme.Accent()
+		paintOutline(t, r, g, b, 1)
+	else
+		paintOutline(t, Theme.Wash("border"))
 	end
+	W.Color(t.Icon, on and "accent" or "textMuted")
+	W.Color(t.Name, on and "text" or "textDim")
+	t.State:SetText(on and L["On"] or L["Off"])
+	W.Color(t.State, on and "accent" or "textMuted")
+end
 
-	-- Calls fn(ax, ay, bx, by) for each stretch of a polyline (px, x1, y1, ...)
-	-- between `from` and `to` px along it, `on` px long with `off` between them
-	-- (on = nil: one stretch).
-	local function stretches(pts, from, to, on, off, fn)
-		local at, k = 0, 0
-		local nextOn, nextOff = from, on and from + on or to
-		for i = 1, #pts - 3, 2 do
-			local ax, ay, bx, by = pts[i], pts[i + 1], pts[i + 2], pts[i + 3]
-			local len = sqrt((bx - ax) ^ 2 + (by - ay) ^ 2)
-			while len > 0 and nextOn < at + len and nextOn < to do
-				local s0 = max(nextOn, at)
-				local s1 = min(nextOff, at + len, to)
-				if s1 > s0 then
-					k = k + 1
-					local t0, t1 = (s0 - at) / len, (s1 - at) / len
-					fn(k, ax + (bx - ax) * t0, ay + (by - ay) * t0, ax + (bx - ax) * t1, ay + (by - ay) * t1)
-				end
-				if s1 < nextOff then break end
-				if not on then break end
-				nextOn = nextOff + off
-				nextOff = nextOn + on
-			end
-			at = at + len
-		end
-		return k
-	end
-
-	-- Shows lines 1..n of a set (as fn set them up), hides the rest.
-	local function hideFrom(set, n)
-		for i = n + 1, #set do set[i]:Hide() end
-	end
-
-	local function lineAt(l, parent, ax, ay, bx, by)
-		l:SetStartPoint("TOPLEFT", parent, ax, -ay)
-		l:SetEndPoint("TOPLEFT", parent, bx, -by)
-		l:Show()
-	end
-
-	-- The walks' points, at least SEG_MIN px apart (the first and the last
-	-- kept). The traced walks have a point every pixel or two on their bends,
-	-- and the client does not draw a line region that short: only the long
-	-- straights showed, as white fragments with gaps between them.
-	local SEG_MIN = 8
-	local function spaced(pts)
-		local n = #pts
-		if n <= 4 then return pts end
-		local out = { pts[1], pts[2] }
-		for i = 3, n - 3, 2 do
-			if sqrt((pts[i] - out[#out - 1]) ^ 2 + (pts[i + 1] - out[#out]) ^ 2) >= SEG_MIN then
-				out[#out + 1], out[#out + 2] = pts[i], pts[i + 1]
-			end
-		end
-		-- The end itself: it takes the place of a last point too close to it.
-		if #out > 2 and sqrt((pts[n - 1] - out[#out - 1]) ^ 2 + (pts[n] - out[#out]) ^ 2) < SEG_MIN then
-			out[#out - 1], out[#out] = pts[n - 1], pts[n]
-		else
-			out[#out + 1], out[#out + 2] = pts[n - 1], pts[n]
-		end
-		return out
-	end
-
-	-- The route line's look (nav.lineStyle, as Maps/RouteLines.lua reads it):
-	-- "line" (the default), "dots" or "sparkle".
-	local function lineStyle()
-		local s = ns.Get("nav.lineStyle")
-		if s == "dots" or s == "sparkle" then return s end
-		return "line"
-	end
-	local DOT_GAP, STAR_GAP = 9, 22
-
-	-- Calls fn(k, x, y) every `gap` px along pts up to `to` px, from gap / 2.
-	local function along(pts, to, gap, fn)
-		local at, k, nextAt = 0, 0, gap / 2
-		for i = 1, #pts - 3, 2 do
-			local ax, ay, bx, by = pts[i], pts[i + 1], pts[i + 2], pts[i + 3]
-			local len = sqrt((bx - ax) ^ 2 + (by - ay) ^ 2)
-			while len > 0 and nextAt <= at + len and nextAt <= to do
-				local t = (nextAt - at) / len
-				k = k + 1
-				fn(k, ax + (bx - ax) * t, ay + (by - ay) * t)
-				nextAt = nextAt + gap
-			end
-			at = at + len
-		end
-		return k
-	end
-
-	local function poolTex(parent, set, i, media, size)
-		local t = set[i]
-		if not t then
-			t = parent:CreateTexture(nil, "ARTWORK", nil, 2)
-			t:SetTexture(media)
-			t:SetSize(size, size)
-			set[i] = t
-		end
-		return t
-	end
-
-	-- The trail: the chosen walk's first `share` (0-1, eased) in the route
-	-- line's look and colour, the line over its dark glow; the goal's pin
-	-- turns the accent once it is whole.
-	local function drawTrail(m, share)
-		m.psShare = share
-		local pts = m.psPts and m.psPts[m.psStyle]
-		if not pts then return end
-		local u, f = m.psUnit, m.Trail
-		local look, to = lineStyle(), m.psLen[m.psStyle] * share
-		local r, g, b = Theme.Color("scrim")
-		local cr, cg, cb = routeColour()
-		local n = 0
-		if look == "line" then
-			n = stretches(pts, 0, to, nil, nil, function(k, ax, ay, bx, by)
-				local glow = poolLine(f, m.TrailGlow, k, 0, true)
-				glow:SetThickness(max(5, TRAIL_W * u * 3))
-				glow:SetVertexColor(r, g, b, 0.8)
-				lineAt(glow, f, ax, ay, bx, by)
-				local core = poolLine(f, m.TrailCore, k, 1)
-				core:SetThickness(max(2, TRAIL_W * u))
-				core:SetVertexColor(cr, cg, cb, 1)
-				lineAt(core, f, ax, ay, bx, by)
-			end)
-		end
-		hideFrom(m.TrailGlow, n)
-		hideFrom(m.TrailCore, n)
-		n = 0
-		if look ~= "line" then
-			local media, size, gap = Theme.Media("circle"), 4, DOT_GAP
-			if look == "sparkle" then media, size, gap = NAV_MEDIA .. "sparkle", 12, STAR_GAP end
-			n = along(pts, to, gap, function(k, x, y)
-				local t = poolTex(f, m.TrailMarks, k, media, size)
-				t:SetTexture(media)
-				t:SetSize(size, size)
-				t:ClearAllPoints()
-				t:SetPoint("CENTER", f, "TOPLEFT", x, -y)
-				t:SetVertexColor(cr, cg, cb, look == "sparkle" and (k % 3 == 0 and 0.6 or 0.95) or 1)
-				t:Show()
-			end)
-		end
-		hideFrom(m.TrailMarks, n)
-		local arrived = share >= 0.995
-		if arrived then m.EndFill:SetVertexColor(Theme.Accent()) else m.EndFill:SetVertexColor(Theme.Color("sidebar")) end
-	end
-
-	-- The ghost: the last style's walk, dashed (each dash long enough for the
-	-- client to draw it).
-	local function drawRoads(m)
-		local u, s, ghost = m.psUnit, m.psStyle, m.psGhost
-		local r, g, b = Theme.Color("scrim")
-		local n = 0
-		if ghost and ghost ~= s then
-			local gp = m.psPts[ghost]
-			n = stretches(gp, 0, m.psLen[ghost], max(SEG_MIN, GHOST_ON * u), max(5, GHOST_OFF * u), function(k, ax, ay, bx, by)
-				local sh = poolLine(m.Ghost, m.GhostShadow, k, 0, true)
-				sh:SetThickness(max(3, GHOST_W * u * 2.5))
-				sh:SetVertexColor(r, g, b, 0.6)
-				lineAt(sh, m.Ghost, ax, ay, bx, by)
-				local l = poolLine(m.Ghost, m.GhostLines, k, 1)
-				l:SetThickness(max(1.5, GHOST_W * u))
-				l:SetVertexColor(1, 1, 1, 0.75)
-				lineAt(l, m.Ghost, ax, ay, bx, by)
-			end)
-		end
-		hideFrom(m.GhostLines, n)
-		hideFrom(m.GhostShadow, n)
-	end
-
-	-- The route line's look changed: the trail drawn again in it.
-	function restyleRoute(m)
-		if m and m.psPts then drawTrail(m, m.psShare or 1) end
-	end
-
-	-- The note: where the walk goes and its yards, as the site's "Go to
-	-- Westfall" (the arrow card's words).
-	local function noteWalk(m)
-		local C = ns.Compat
-		local goal = C and C.MapName and C.MapName(DEMO_GOAL) or "Westfall"
-		m.Note:SetText(L["Go to"] .. " " .. colored("place", goal) .. " \194\183 " .. (L["%d yd"]):format(DEMO[m.psStyle].yards))
-	end
-
-	-- The walk's ends as the site's legs: the start in the accent, the goal in
-	-- the sidebar's colour until the trail reaches it (drawTrail).
-	local function legs(m)
-		m.StartFill:SetVertexColor(Theme.Accent())
-		m.StartRing:SetVertexColor(1, 0.965, 0.87, 1)
-		m.EndRing:SetVertexColor(1, 1, 1, 0.7)
-	end
-
-	function routeMap(p)
-		local m = CreateFrame("Frame", nil, p)
-		m:SetSize(CW, MAP_H)
-		m.Art = UI.ZoneArt.Create(m, CW, MAP_H, "bg")
-		m.Art:SetPoint("TOPLEFT", m, "TOPLEFT", 0, 0)
-		m.Art.psZoom = 1
-		m.Art.psFocusY = MAP_H / 2
-		m.Art.Fade:Hide()
-		m.Art.Rule:Hide()
-		m.Draw = CreateFrame("Frame", nil, m)
-		m.Draw:SetAllPoints(m)
-		m.Draw:SetFrameLevel(m.Art.Over:GetFrameLevel() + 1)
-		local d = m.Draw
-		-- The readout (the zone, then where the walk goes and its yards) on its
-		-- ground: dark on the right (the walks are on the left of
-		-- the painting), clear by 60 %.
-		m.Vig1 = solid(d, "BACKGROUND", -4)
-		m.Vig1:SetPoint("TOPRIGHT", d, "TOPRIGHT", 0, 0)
-		m.Vig1:SetPoint("BOTTOMRIGHT", d, "BOTTOMRIGHT", 0, 0)
-		m.Vig1:SetWidth(floor(CW * 0.34))
-		m.Vig2 = solid(d, "BACKGROUND", -4)
-		m.Vig2:SetPoint("TOPRIGHT", m.Vig1, "TOPLEFT", 0, 0)
-		m.Vig2:SetPoint("BOTTOMRIGHT", m.Vig1, "BOTTOMLEFT", 0, 0)
-		m.Vig2:SetWidth(floor(CW * 0.2))
-		-- The ghost and the trail, each its own layer to fade.
-		for _, k in ipairs({ "Ghost", "Trail" }) do
-			m[k] = CreateFrame("Frame", nil, d)
-			m[k]:SetAllPoints(d)
-		end
-		m.GhostLines, m.GhostShadow, m.TrailCore, m.TrailGlow, m.TrailMarks = {}, {}, {}, {}, {}
-		-- The trail replays eased as the site's (cubic out).
-		m.psOnValue = function(self, v) drawTrail(self, 1 - (1 - v) ^ 3) end
-		local top = CreateFrame("Frame", nil, d)
-		top:SetAllPoints(d)
-		m.Start = CreateFrame("Frame", nil, top)
-		m.Start:SetSize(9, 9)
-		m.StartRing = W.Tex(m.Start, "OVERLAY", "circle", nil, 0)
-		m.StartRing:SetAllPoints(m.Start)
-		m.StartFill = W.Tex(m.Start, "OVERLAY", "circle", nil, 1)
-		m.StartFill:SetSize(7, 7)
-		m.StartFill:SetPoint("CENTER", m.Start, "CENTER", 0, 0)
-		m.End = CreateFrame("Frame", nil, top)
-		m.End:SetSize(11, 11)
-		m.EndRing = W.Tex(m.End, "OVERLAY", "circle", nil, 0)
-		m.EndRing:SetAllPoints(m.End)
-		m.EndFill = W.Tex(m.End, "OVERLAY", "circle", nil, 1)
-		m.EndFill:SetSize(9, 9)
-		m.EndFill:SetPoint("CENTER", m.End, "CENTER", 0, 0)
-		m.Place = W.Text(top, "display", "text")
-		m.Place:SetPoint("TOPRIGHT", d, "TOPRIGHT", -14, -12)
-		m.Place:SetWidth(floor(CW * 0.4))
-		m.Place:SetJustifyH("RIGHT")
-		m.Place:SetWordWrap(false)
-		m.Note = para(top, "note", "textDim", floor(CW * 0.4), 2)
-		m.Note:SetJustifyH("RIGHT")
-		m.Note:SetPoint("TOPRIGHT", m.Place, "BOTTOMRIGHT", 0, -4)
-		outline(m)
-		W.Painter(m, function(self)
-			local s1, s2, s3 = Theme.Color("scrim")
-			hgrad(self.Vig1, s1, s2, s3, 0.35, s1, s2, s3, 0.85)
-			hgrad(self.Vig2, s1, s2, s3, 0, s1, s2, s3, 0.35)
-			legs(self)
-			if self.psPts then
-				drawRoads(self)
-				drawTrail(self, self.psShare or 1)
-			end
-			paintOutline(self, Theme.Wash("border"))
+local function helperTile(p, h, name, desc)
+	local t = CreateFrame("Button", nil, p)
+	t.psHelper = h
+	W.Fill(t, "panel", "BACKGROUND", -7)
+	t.Fill = solid(t, "BACKGROUND", -6)
+	t.Fill:SetAllPoints(t)
+	W.Hover(t)
+	outline(t)
+	t.Icon = W.Tex(t, "ARTWORK", h.icon, "textMuted")
+	t.Icon:SetSize(18, 18)
+	t.Icon:SetPoint("LEFT", t, "LEFT", 12, 0)
+	t.State = W.Text(t, "caption", "textMuted")
+	t.State:SetPoint("RIGHT", t, "RIGHT", -12, 0)
+	t.Name = W.Text(t, "label", "text")
+	t.Name:SetJustifyH("LEFT")
+	t.Name:SetWordWrap(false)
+	t.Name:SetText(name)
+	t.Desc = W.Text(t, "note", "textMuted")
+	t.Desc:SetJustifyH("LEFT")
+	t.Desc:SetWordWrap(false)
+	t.Desc:SetText(desc)
+	t:SetScript("OnClick", function(self)
+		local v = not helperOn(self.psHelper)
+		ns.Batch(function()
+			for _, k in ipairs(self.psHelper.keys) do ns.Set(k, v) end
 		end)
-		return m
-	end
+	end)
+	W.Painter(t, function(self)
+		self.Fill:SetVertexColor(Theme.Wash("selected"))
+		paintTile(self)
+	end)
+	return t
+end
 
-	function paintMap(m)
-		local x0, y0, x1, y1 = walkBounds()
-		local fx, fy = (x0 + x1) / 2, (y0 + y1) / 2
-		m.Art.psZoom = 1
-		local painted = UI.ZoneArt.Paint(m.Art, DEMO_MAP, fx, fy, 3) and true or false
-		local cv = painted and m.Art.psCanvas
-		if cv then
-			-- Zoomed so the walks take WALKS_H of the height, their middle as
-			-- near WALKS_X of the width as the painting's edge allows, clear of
-			-- the readout.
-			m.Art.psZoom = max(1, MAP_H * WALKS_H / max(1, (y1 - y0) * cv[4] / 100))
-			painted = UI.ZoneArt.Paint(m.Art, DEMO_MAP, fx, fy, 3) and true or false
-			cv = painted and m.Art.psCanvas
-			if cv then
-				painted = UI.ZoneArt.Paint(m.Art, DEMO_MAP, fx + (CW * (0.5 - WALKS_X)) / cv[3] * 100, fy, 3) and true or false
-				cv = painted and m.Art.psCanvas
-			end
-		end
-		local sx, sy, ox, oy
-		if cv then
-			sx, sy, ox, oy = cv[3] / 100, cv[4] / 100, cv[1], cv[2]
-		else
-			-- The band stands in: the walks' shape kept (a zone map is about 3:2).
-			local k = MAP_H * WALKS_H / (y1 - y0)
-			sx, sy = k * 1.5, k
-			ox, oy = CW * WALKS_X - fx * sx, MAP_H / 2 - fy * sy
-		end
-		m.psUnit = sx * 100 / LAYER_W -- screen px per painting px
-		m.psPts, m.psLen = {}, {}
-		for _, s in ipairs(ROUTE_STYLES) do
-			local w, pts, len = DEMO[s], {}, 0
-			for i = 1, #w, 2 do
-				local n = #pts
-				pts[n + 1], pts[n + 2] = ox + w[i] * sx, oy + w[i + 1] * sy
-				if n > 0 then len = len + sqrt((pts[n + 1] - pts[n - 1]) ^ 2 + (pts[n + 2] - pts[n]) ^ 2) end
-			end
-			pts = spaced(pts)
-			len = 0
-			for i = 3, #pts - 1, 2 do len = len + sqrt((pts[i] - pts[i - 2]) ^ 2 + (pts[i + 1] - pts[i - 1]) ^ 2) end
-			m.psPts[s], m.psLen[s] = pts, len
-		end
-		local pts = m.psPts.balanced
-		m.Start:ClearAllPoints()
-		m.Start:SetPoint("CENTER", m.Draw, "TOPLEFT", pts[1], -pts[2])
-		m.End:ClearAllPoints()
-		m.End:SetPoint("CENTER", m.Draw, "TOPLEFT", pts[#pts - 1], -pts[#pts])
-		m.psStyle, m.psGhost = routeStyle(), nil
-		Anim.Stop(m, "value")
-		m.Ghost:SetAlpha(GHOST_ALPHA)
-		legs(m)
-		drawRoads(m)
-		drawTrail(m, 1)
-		local C = ns.Compat
-		m.Place:SetText(C and C.MapName and C.MapName(DEMO_MAP) or "Elwynn Forest")
-		noteWalk(m)
-	end
+-- Sizes tile t `tw` wide: its name and line between the icon and the
+-- wider of On and Off, the two lines centred in the tile.
+local function layTile(t, tw)
+	t:SetSize(tw, TILE_H)
+	t.State:SetText(L["Off"])
+	local sw = W.TextWidth(t.State)
+	t.State:SetText(L["On"])
+	sw = max(sw, W.TextWidth(t.State))
+	local textW = tw - TILE_TEXT_X - 12 - sw - 8
+	t.Name:SetWidth(textW)
+	t.Desc:SetWidth(textW)
+	local top = floor((TILE_H - t.Name:GetStringHeight() - 2 - t.Desc:GetStringHeight()) / 2 + 0.5)
+	t.Name:ClearAllPoints()
+	t.Name:SetPoint("TOPLEFT", t, "TOPLEFT", TILE_TEXT_X, -top)
+	t.Desc:ClearAllPoints()
+	t.Desc:SetPoint("TOPLEFT", t.Name, "BOTTOMLEFT", 0, -2)
+	paintTile(t)
+end
 
-	-- A new style: the last one's walk stays as the ghost and the trail
-	-- replays from the abbey (the site's switch); under reduced motion all at
-	-- once.
-	function redrawRoute(m)
-		if not (m and m.psPts) then return end
-		local s = routeStyle()
-		if s == m.psStyle then return end
-		m.psGhost, m.psStyle = m.psStyle, s
-		noteWalk(m)
-		drawRoads(m)
-		if Anim.Reduced() then
-			m.Ghost:SetAlpha(GHOST_ALPHA)
-			Anim.Stop(m, "value")
-			drawTrail(m, 1)
-			return
-		end
-		Anim.To(m.Ghost, "alpha", 1, GHOST_ALPHA, GHOST_FADE, "out")
-		Anim.To(m, "value", 0, 1, REPLAY, "linear")
-	end
+-- The play style the settings match now, over the tiles.
+local function paintStyleLine(p)
+	p.Style:SetText((L["Play style: %s"]):format(colored("text", styleName(ns.Automation.StyleOf()))))
 end
 
 PAGES[#PAGES + 1] = {
-	key = "route",
-	shown = function() return full end,
+	key = "helpers",
+	stop = function() return L["Helpers"] end,
+	shown = function() return full and helpersShown() end,
 	build = function(P)
-		compactHero(P.Hero, L["Your route"], L["How the arrow walks you, and how the way shows on your maps."])
+		compactHero(P.Hero, L["Let Polestar do the chores?"], L["Lit ones are on. Click any to switch it."], true)
 		local p = P.Body
-		p.Map = routeMap(p)
-		F.RouteMap = p.Map
-		F.Styles = {}
-		for i, st in ipairs(STYLES) do F.Styles[i] = styleRow(p, st) end
-		p.Foot = para(p, "note", "textMuted", CW, 3)
-		p.Foot:SetText(L["Every style keeps you out of enemy towns and zones far above your level."])
-		-- The route line's look, with the route lines (Maps/RouteLines.lua).
-		buildLines(p)
-		p.Keep = keepLine(p)
+		F.HelpersPage = p
+		p.Style = para(p, "note", "textMuted", CW, 3)
+		F.Tiles = {}
+		local words = helperWords()
+		for i, h in ipairs(HELPERS) do F.Tiles[i] = helperTile(p, h, words[i][1], words[i][2]) end
 	end,
 	layout = function(P)
 		local heroH = layoutCompactHero(P.Hero)
 		local p = P.Body
-		place(p.Map, 0, 0)
-		paintMap(p.Map)
-		local y = MAP_H + 10
-		for _, c in ipairs(F.Styles) do
-			place(c, 0, y)
-			y = y + layoutStyleRow(c) + 6
+		paintStyleLine(p)
+		place(p.Style, 0, 0)
+		local y = p.Style:GetStringHeight() + 12
+		local tw = floor((CW - TILE_GAP) / 2)
+		local k = 0
+		for _, t in ipairs(F.Tiles) do
+			local on = helperShown(t.psHelper)
+			t:SetShown(on)
+			if on then
+				layTile(t, tw)
+				place(t, (k % 2) * (tw + TILE_GAP), y + floor(k / 2) * (TILE_H + TILE_GAP))
+				k = k + 1
+			end
 		end
-		y = y - 6 + 8
-		place(p.Foot, 0, y)
-		y = y + p.Foot:GetStringHeight() + 16
-		y = layLines(p, y) + 14
-		place(p.Keep, 0, y)
-		return heroH, y + p.Keep:GetStringHeight()
+		return heroH, y + math.ceil(k / 2) * (TILE_H + TILE_GAP) - TILE_GAP
 	end,
 	title = function(P) return P.Hero.Title:GetText() end,
 }
 
--- 7. Your look -------------------------------------------------------------------
+-- 4. Your look -------------------------------------------------------------------
 
 -- What the window and the gamepad need of the look page.
 local loadLooks, previewLook, paintLookRow
@@ -2599,6 +1645,7 @@ do
 
 	PAGES[#PAGES + 1] = {
 		key = "look",
+		stop = function() return L["Look"] end,
 		shown = function() return full end,
 		build = function(P)
 			compactHero(P.Hero, L["Your look"],
@@ -2671,7 +1718,6 @@ do
 					end
 					return out
 				end })
-			p.Keep = keepLine(p)
 		end,
 		layout = function(P)
 			local heroH = layoutCompactHero(P.Hero)
@@ -2732,17 +1778,19 @@ do
 				place(p.MoreLooks, 0, y)
 				y = y + p.MoreLooks:GetStringHeight() + 12
 			end
-			y = layGroup(F.LayoutPick, y + 6, true) + 14
-			local pad = gamepadShown()
-			y = layGroup(F.Glyphs, pad and y + 18 or y, pad) + 14
-			place(p.Keep, 0, y)
-			return heroH, y + p.Keep:GetStringHeight()
+			y = layGroup(F.LayoutPick, y + 6, true)
+			if gamepadShown() then
+				y = layGroup(F.Glyphs, y + 32, true)
+			else
+				layGroup(F.Glyphs, y, false)
+			end
+			return heroH, y
 		end,
 		title = function(P) return P.Hero.Title:GetText() end,
 	}
 end
 
--- 8. Finish ----------------------------------------------------------------------
+-- 5. Start -----------------------------------------------------------------------
 
 -- The guide Start guide opens (Engine.StartingGuide, else the suggestion),
 -- and whether the guide window shows it already.
@@ -2755,7 +1803,7 @@ end
 
 local function startSuggested()
 	local E = ns.Engine
-	if picked == "free" then
+	if styleNow() == "free" then
 		close()
 		ns.Free.Toggle()
 		ns.Fire("SHOW_FRAME")
@@ -2814,8 +1862,44 @@ local function layNote(p, n, y, shown)
 	return top + n.Head:GetStringHeight() + 3 + n.Text:GetStringHeight() + 10
 end
 
+-- A row of the last page's summary: a page's name, its answer, and a
+-- Change link back to it. value() -> the answer, or nil to leave the row
+-- out (its page not on offer).
+local SUM_H = 26
+
+local function sumRow(p, label, page, value)
+	local r = CreateFrame("Frame", nil, p)
+	r:SetSize(CW, SUM_H)
+	r.psRead = value
+	r.Rule = W.Divider(r)
+	r.Rule:SetPoint("BOTTOMLEFT", r, "BOTTOMLEFT", 0, 0)
+	r.Rule:SetPoint("BOTTOMRIGHT", r, "BOTTOMRIGHT", 0, 0)
+	r.Label = W.Text(r, "body", "textDim")
+	r.Label:SetPoint("LEFT", r, "LEFT", 0, 0)
+	r.Label:SetText(label)
+	r.Value = W.Text(r, "body", "text")
+	r.Value:SetJustifyH("LEFT")
+	r.Value:SetWordWrap(false)
+	-- Change opens that page with every page (a later character's showing too).
+	r.Change = W.Link(r, L["Change"], function()
+		full = true
+		jump(page)
+	end)
+	r.Change.psTip = nil -- it opens the page, nothing to copy
+	r.Change:SetPoint("RIGHT", r, "RIGHT", 0, 0)
+	return r
+end
+
+-- The look in use, by name.
+local function lookName()
+	local id = Theme.SkinId and Theme.SkinId() or Theme.SkinKey()
+	local info = Theme.SkinInfo and Theme.SkinInfo(id)
+	return info and known(info.name) or id
+end
+
 PAGES[#PAGES + 1] = {
 	key = "finish",
+	stop = function() return L["Start"] end,
 	build = function(P)
 		local h = P.Hero
 		h:SetHeight(START_H)
@@ -2855,21 +1939,22 @@ PAGES[#PAGES + 1] = {
 
 		local p = P.Body
 		p.Pitch = para(p, "body", "textDim", CW, 5)
-		-- You're all set: everything chosen works already; then what Start
-		-- guide does, or that the guide is open.
-		p.Next = CreateFrame("Frame", nil, p)
-		p.Next:SetWidth(CW)
-		W.Fill(p.Next, "panel", "BACKGROUND", -6)
-		outline(p.Next)
-		W.Painter(p.Next, function(self) paintOutline(self, Theme.Wash("divider")) end)
-		p.Next.Glyph = W.Tex(p.Next, "ARTWORK", "check", "success")
-		p.Next.Glyph:SetSize(16, 16)
-		p.Next.Glyph:SetPoint("TOPLEFT", p.Next, "TOPLEFT", 12, -12)
-		p.Next.Head = W.Text(p.Next, "title", "text")
-		p.Next.Head:SetText(L["You're all set"])
-		p.Next.Head:SetPoint("TOPLEFT", p.Next, "TOPLEFT", 12 + 24, -10)
-		p.Next.Text = para(p.Next, "note", "textDim", CW - 24 - 24, 3)
-		p.Next.Text:SetPoint("TOPLEFT", p.Next.Head, "BOTTOMLEFT", 0, -3)
+		-- You're all set (a later character: welcome back) over a row per
+		-- page with its answer and a Change link back to it.
+		p.Glyph = W.Tex(p, "ARTWORK", "check", "success")
+		p.Glyph:SetSize(16, 16)
+		p.Head = para(p, "title", "text", CW, 3)
+		p.Back = para(p, "note", "textDim", CW, 3)
+		p.Back:SetText(L["Your setup comes with you. Start now, or change it first."])
+		p.Rows = {
+			sumRow(p, L["How you play"], "welcome", function() return styleName(styleNow()) end),
+			sumRow(p, L["Targeting"], "targeting", function() return targetShown() and targetName(targetWay()) or nil end),
+			sumRow(p, L["Helpers"], "helpers", function()
+				if not helpersShown() then return nil end
+				return (L["%d of %d on"]):format(helpersCount())
+			end),
+			sumRow(p, L["Look"], "look", lookName),
+		}
 
 		-- Where it all is later: Settings and its search, Install again.
 		p.Later = noteRow(p, "gear", "textMuted", L["Change it later"])
@@ -2887,14 +1972,6 @@ PAGES[#PAGES + 1] = {
 		-- window holding it, since the game cannot open links.
 		F.Discord = W.Link(p, (ns.DiscordURL:gsub("^%a+://", "")), function() UI.ShowDiscord() end)
 		p.Discord.Link = F.Discord
-		-- The Recorder: its own addon, pointed to here and never switched on.
-		p.Recorder = noteRow(p, "record", "textMuted", L["Help improve the routes"])
-		F.Recorder = W.Link(p, L["Recorder"], function()
-			close()
-			UI.ShowOptions("recorder")
-		end)
-		F.Recorder.psTip = nil
-		p.Recorder.Link = F.Recorder
 		p.Packs = noteRow(p, "guides", "textMuted", L["Community guides"])
 		F.Browse = W.Link(p, L["Browse guides"], function()
 			close()
@@ -2941,7 +2018,7 @@ PAGES[#PAGES + 1] = {
 		h.Title:ClearAllPoints()
 		h.Title:SetPoint("TOPLEFT", h.Text, "TOPLEFT", EDGE, -(factY - lift - 8 - h.Title:GetStringHeight()))
 
-		-- The page: the pitch, all set and what Start guide does, the notes.
+		-- The page: the pitch, the answers, the notes.
 		local y = 8
 		local pitch = g and known(g.pitch)
 		p.Pitch:SetShown(pitch ~= nil)
@@ -2950,22 +2027,36 @@ PAGES[#PAGES + 1] = {
 			place(p.Pitch, 0, y)
 			y = y + p.Pitch:GetStringHeight() + 12
 		end
-		local free = picked == "free"
-		local _, open = startingGuide()
-		if free then open = ns.Free.IsOn() end
-		local nextLine
-		if free then
-			nextLine = open and L["Free mode is open in the guide window on the right."]
-				or (L["%s opens Free mode in the guide window on the right. Pick up the quests you like; Polestar plans them and the arrow leads."]):format(cmd(L["Start Free mode"]))
-		elseif open then
-			nextLine = L["Your guide is open in the guide window on the right. The arrow points at your next stop."]
-		else
-			nextLine = (L["%s opens the guide window on the right. The arrow points at your first stop."]):format(cmd(g and L["Start guide"] or L["Choose a guide"]))
+		local name = known(playerInfo().name)
+		local back = not full and name
+		p.Glyph:SetShown(not back)
+		p.Head:SetWidth(back and CW or CW - 24)
+		p.Head:SetText(back and (L["Welcome back. %s plays like your other characters."]):format(name) or L["You're all set"])
+		place(p.Glyph, 0, y + 2)
+		place(p.Head, back and 0 or 24, y)
+		y = y + p.Head:GetStringHeight() + 4
+		p.Back:SetShown(back and true or false)
+		if back then
+			place(p.Back, 0, y)
+			y = y + p.Back:GetStringHeight() + 4
 		end
-		p.Next.Text:SetText(L["Everything you chose works already, with no reload."] .. " " .. nextLine)
-		place(p.Next, 0, y)
-		p.Next:SetHeight(10 + p.Next.Head:GetStringHeight() + 3 + p.Next.Text:GetStringHeight() + 12)
-		y = y + p.Next:GetHeight() + 14
+		y = y + 4
+		-- The answers in one column after the widest name.
+		local labelW = 0
+		for _, r in ipairs(p.Rows) do labelW = max(labelW, W.TextWidth(r.Label)) end
+		for _, r in ipairs(p.Rows) do
+			local v = r.psRead()
+			r:SetShown(v ~= nil)
+			if v then
+				r.Value:SetText(v)
+				r.Value:ClearAllPoints()
+				r.Value:SetPoint("LEFT", r, "LEFT", labelW + 24, 0)
+				r.Value:SetWidth(max(40, CW - labelW - 24 - r.Change:GetWidth() - 16))
+				place(r, 0, y)
+				y = y + SUM_H
+			end
+		end
+		y = y + 14
 
 		p.Later.Text:SetText((L["Every choice here is in Settings, and its search finds any setting by name. Install opens again from there, or with %s."]):format(cmd("/polestar install")))
 		y = layNote(p, p.Later, y, true)
@@ -2974,12 +2065,14 @@ PAGES[#PAGES + 1] = {
 		p.Beta.Text:SetText((L["Played to the end in tests, but not yet by players. If a step is wrong, press %s in the guide window and tell us on Discord."]):format(cmd(L["Skip"])))
 		y = layNote(p, p.Beta, y, beta)
 		if beta then W.SetChip(p.Beta.Chip, ns.Upper(L["Beta"]), "warning") else p.Beta.Chip:Hide() end
-		p.Recorder.Text:SetText(L["The Polestar Recorder, an optional addon of its own, records your play without names so the routes get better. Its page in Settings says how it works."])
-		y = layNote(p, p.Recorder, y, true)
 		p.Discord.Text:SetText(L["Feedback, bug reports and news."])
 		y = layNote(p, p.Discord, y, true)
 		p.Packs.Text:SetText(L["Guides by other players, installed like any addon. They show under Community guides in the guide list."])
 		y = layNote(p, p.Packs, y, true)
+		-- Start Free mode with Free mode picked (or the style in use), until its tab is open.
+		local free = styleNow() == "free"
+		local _, open = startingGuide()
+		if free then open = ns.Free.IsOn() end
 		setChevronText(F.Start, free and L["Start Free mode"] or g and L["Start guide"] or L["Choose a guide"])
 		F.Start.psOpen = open
 		return START_H, y - 10
@@ -3000,8 +2093,6 @@ end
 -- The window
 ---------------------------------------------------------------------------
 
-local render -- forward
-
 -- The hero settles 8px up as it fades in (on open).
 local function settle(P)
 	Anim.Anchor(P.Hero, "TOPLEFT", P, "TOPLEFT", 0, 0)
@@ -3009,7 +2100,7 @@ local function settle(P)
 	Anim.To(P.Hero, "offset", -8, 0, Anim.BASE, "out")
 end
 
-local function go(delta)
+function go(delta)
 	local list = pageList()
 	local at = 1
 	for i, pg in ipairs(list) do if pg.key == current then at = i end end
@@ -3022,6 +2113,14 @@ local function go(delta)
 	render(from)
 end
 
+-- Straight to page `key`, one of the pages shown.
+function jump(key)
+	if key == current then return end
+	local from = current
+	current = key
+	render(from)
+end
+
 local DOT, DOT_ON, DOT_GAP = 4, 16, 6
 
 -- A key's name in the client's language (the game's own), for the footer's tooltips.
@@ -3030,21 +2129,37 @@ local function keyName(key)
 	return type(text) == "string" and text ~= "" and text or key
 end
 
--- The footer's main button: Next, or Finish on the last page.
+-- The footer's main button: Continue, Start guide, or Finish.
 local function primary()
-	local _, at, count = WEL.Page()
-	if at and count and at >= count then return close() end
-	go(1)
+	if F.Next:IsShown() then
+		go(1)
+	elseif F.Start:IsShown() then
+		startSuggested()
+	elseif F.Finish:IsShown() then
+		close()
+	end
 end
 
--- Enter takes the footer's main button, Backspace goes back; every other key
--- goes on to the game, Escape too (the game's close of special windows
--- closes this one). Never in a fight: the window steps aside for one.
+-- Enter takes the footer's main button (a pick page has none: Enter goes
+-- on there), Backspace goes back, a number key picks that card of a pick
+-- page; every other key goes on to the game, Escape too (the game's close
+-- of special windows closes this one). Never in a fight: the window steps
+-- aside for one.
 local function onKey(self, key)
-	local mine = (key == "ENTER" or key == "BACKSPACE") and not inCombat()
-	if self.SetPropagateKeyboardInput and not inCombat() then self:SetPropagateKeyboardInput(not mine) end
+	if inCombat() then return end
+	local pk = F.Picks[current]
+	local card = pk and key:match("^%d$") and pk.cards[tonumber(key)]
+	local mine = key == "BACKSPACE" or card ~= nil
+		or (key == "ENTER" and (F.Next:IsShown() or F.Start:IsShown() or F.Finish:IsShown()))
+	if self.SetPropagateKeyboardInput then self:SetPropagateKeyboardInput(not mine) end
 	if not mine then return end
-	if key == "BACKSPACE" then go(-1) else primary() end
+	if key == "BACKSPACE" then
+		go(-1)
+	elseif card then
+		pick(card)
+	else
+		primary()
+	end
 end
 
 local function drag(frame)
@@ -3054,6 +2169,7 @@ end
 local function build()
 	F = CreateFrame("Frame", "PolestarWelcome", ns.UIParent)
 	F.Groups = {} -- the option cards' groups (optionGroup), repainted as settings change
+	F.Picks = {} -- the pick pages' cards (pickCard), by page key
 	F:SetFrameStrata("DIALOG")
 	F:SetToplevel(true)
 	F:SetClampedToScreen(true)
@@ -3094,9 +2210,10 @@ local function build()
 	F.Close:HookScript("OnHide", F.PlaceScrim)
 	W.FrameClose(F, F.Close)
 
-	-- The footer: Skip install (Back on the last page) on the left, "Step 2
-	-- of 6" over the step dots in the middle, Back and Next (Start guide and
-	-- Finish on the last page) on the right. Each says its key.
+	-- The footer: Back on the left (not on the first page), the stop's name
+	-- over the step dots in the middle, the page's way on at the right: "Use
+	-- the usual for the rest" on a pick page, Continue, or Start guide
+	-- (Finish once it is open) on the last page. Each button says its key.
 	local foot = CreateFrame("Frame", nil, F)
 	foot:SetPoint("BOTTOMLEFT", F, "BOTTOMLEFT", 1, 1)
 	foot:SetPoint("BOTTOMRIGHT", F, "BOTTOMRIGHT", -1, 1)
@@ -3107,26 +2224,28 @@ local function build()
 	rule:SetPoint("TOPLEFT", foot, "TOPLEFT", 0, 0)
 	rule:SetPoint("TOPRIGHT", foot, "TOPRIGHT", 0, 0)
 	F.Foot = foot
-	F.Skip = W.Button(foot, L["Skip install"], close, { ghost = true })
-	F.Skip:SetPoint("LEFT", foot, "LEFT", FOOT_PAD, 0)
-	F.Skip.psTip = L["Skip install"]
-	F.Skip.psTipLines = { L["Keeps every setting as it is. Install opens again from Settings, or with /polestar install."], keyName("ESCAPE") }
-	F.Next = W.Button(foot, L["Next"], function() go(1) end, { primary = true })
-	chevron(F.Next)
-	setChevronText(F.Next, L["Next"])
-	F.Next:SetPoint("RIGHT", foot, "RIGHT", -FOOT_PAD, 0)
-	F.Next.psTip = L["Next"]
-	F.Next.psTipLines = { keyName("ENTER") }
+	F.Close.psTipLines = { L["Keeps every setting as it is. Install opens again from Settings, or with /polestar install."], keyName("ESCAPE") }
 	F.Back = W.Button(foot, L["Back"], function() go(-1) end)
+	F.Back:SetPoint("LEFT", foot, "LEFT", FOOT_PAD, 0)
 	F.Back.psTip = L["Back"]
 	F.Back.psTipLines = { keyName("BACKSPACE") }
+	F.Next = W.Button(foot, L["Continue"], function() go(1) end, { primary = true })
+	chevron(F.Next)
+	setChevronText(F.Next, L["Continue"])
+	F.Next:SetPoint("RIGHT", foot, "RIGHT", -FOOT_PAD, 0)
+	F.Next.psTip = L["Continue"]
+	F.Next.psTipLines = { keyName("ENTER") }
+	-- On a pick page: straight to the last page, writing nothing.
+	F.Rest = W.Link(foot, L["Use the usual for the rest"], function() jump("finish") end)
+	F.Rest.psTip = nil
+	F.Rest:SetPoint("RIGHT", foot, "RIGHT", -FOOT_PAD, 0)
 	F.Finish = W.Button(foot, L["Finish"], close, { primary = true })
 	F.Finish:SetPoint("RIGHT", foot, "RIGHT", -FOOT_PAD, 0)
 	F.Finish.psTip = L["Finish"]
 	F.Finish.psTipLines = { L["Everything you chose works already, with no reload."], keyName("ENTER") }
-	F.Start = W.Button(foot, L["Start guide"], startSuggested)
+	F.Start = W.Button(foot, L["Start guide"], startSuggested, { primary = true })
 	chevron(F.Start)
-	F.Start:SetPoint("RIGHT", F.Finish, "LEFT", -8, 0)
+	F.Start:SetPoint("RIGHT", foot, "RIGHT", -FOOT_PAD, 0)
 	F.Step = W.Text(foot, "caption", "textDim")
 	F.Dots = CreateFrame("Frame", nil, foot)
 	F.Dots:SetHeight(DOT)
@@ -3153,7 +2272,8 @@ local function build()
 		F.pages[pg.key] = P
 	end
 	if W.Rim then F.Rim = W.Rim(F) end
-	-- Enter and Backspace (onKey); the rest goes on to the game. Every key
+	-- Enter, Backspace and a pick page's number keys (onKey); the rest goes
+	-- on to the game. Every key
 	-- goes on again once let go, so none stays held back.
 	F:EnableKeyboard(true)
 	F:SetScript("OnKeyDown", onKey)
@@ -3183,14 +2303,23 @@ local function build()
 	end)
 	ns.CloseOnEscape("PolestarWelcome")
 	WEL.frame = F
-	-- A gamepad (UI/Gamepad.lua): LB / RB turn the pages, A on Next (Finish on
-	-- the last page) by default. Shown by itself, it waits for the player
-	-- before it takes the gamepad.
+	-- A gamepad (UI/Gamepad.lua): LB / RB turn the pages. On a pick page
+	-- nothing is focused until the first press lands on its first card;
+	-- Helpers and Look start on Continue, the last page on its start button
+	-- (Finish once the guide is open). Shown by itself, it waits for the
+	-- player before it takes the gamepad.
 	if ns.Gamepad and ns.Gamepad.Register then
 		ns.Gamepad.Register(F, {
 			unasked = function() return unasked end,
 			initial = function(rows)
-				for i, w in ipairs(rows) do if w == F.Next or w == F.Finish then return i end end
+				local pk = F.Picks[current]
+				for i, w in ipairs(rows) do
+					if pk then
+						if w == pk.cards[1] then return i, true end
+					elseif w == F.Next or w == F.Start or (w == F.Finish and not F.Start:IsShown()) then
+						return i
+					end
+				end
 			end,
 			prevTab = function() go(-1) end,
 			nextTab = function()
@@ -3198,15 +2327,14 @@ local function build()
 				if at and count and at < count then go(1) end
 			end,
 			tabsLabel = L["Pages"],
-			-- An option card, a look, a colour scheme's card, a route style's
-			-- row or a route line's card: Y puts the default back.
+			-- An option card, a look or a colour scheme's card: Y puts the default back.
 			reset = function(w)
-				if w and (w.psValue ~= nil or w.psStyle or w.psLook) then
+				if w and (w.psValue ~= nil or w.psLook) then
 					w:Click("RightButton")
 					return true
 				end
 			end,
-			resetLabel = function(w) return (w.psValue ~= nil or w.psStyle or w.psLook) and L["Default"] or nil end,
+			resetLabel = function(w) return (w.psValue ~= nil or w.psLook) and L["Default"] or nil end,
 			-- A look under the gamepad's focus shows in the preview, as under the pointer.
 			onFocus = function(w)
 				if w and w.psLook and F.LookPage then previewLook(F.LookPage, w.psLook) end
@@ -3259,13 +2387,43 @@ local function paintDots(at, n, animate)
 	end
 end
 
+-- The footer for the page shown: the stop's name, Back, and the way on.
+-- The name and its dots stay centred unless the buttons come within 12px;
+-- then they centre in the room between them.
+local function paintFoot()
+	local list = pageList()
+	local at, pg = 1, list[1]
+	for i, x in ipairs(list) do if x.key == current then at, pg = i, x end end
+	local last = at == #list
+	local picking = F.Picks[current] ~= nil
+	F.Step:SetText(pg.stop())
+	F.Back:SetShown(at > 1)
+	F.Rest:SetShown(picking)
+	F.Next:SetShown(not picking and not last)
+	if F.Next:IsShown() then
+		setChevronText(F.Next, current == "helpers" and (L["Continue with %d on"]):format((helpersCount())) or L["Continue"])
+	end
+	-- Start guide while there is a guide to start that is not the one open, else Finish.
+	F.Start:SetShown(last and not F.Start.psOpen)
+	F.Finish:SetShown(last and not F.Start:IsShown())
+	local right = picking and F.Rest or last and (F.Start:IsShown() and F.Start or F.Finish) or F.Next
+	local leftW, rightW = at > 1 and F.Back:GetWidth() or 0, right:GetWidth()
+	local lo, hi = FOOT_PAD + leftW + 12, INNER - FOOT_PAD - rightW - 12
+	local dw, mid = max(F.Dots:GetWidth(), W.TextWidth(F.Step)), INNER / 2
+	if mid - dw / 2 < lo or mid + dw / 2 > hi then mid = (lo + hi) / 2 end
+	F.Step:ClearAllPoints()
+	F.Step:SetPoint("BOTTOM", F.Foot, "LEFT", mid, 2)
+	F.Dots:ClearAllPoints()
+	F.Dots:SetPoint("TOP", F.Foot, "LEFT", mid, -6)
+end
+
 -- Lays every page shown out (the window takes the tallest) and shows the
 -- current one; `from`: the page left, faded out. Every page's body starts
--- right under its hero; a shorter page hands what it has spare to its
--- preview (layout's `extra`: the stage grows and its picture stays centred
--- in it), and a page with no preview keeps its last line ("Skip install
--- keeps these as they are.") on the footer's edge, so no blank band opens
--- under the hero. The look page's looks load as it first shows.
+-- right under its hero; a shorter pick page hands what it has spare to its
+-- pictures (layout's `extra`: the cards' night grows, the picture centred
+-- in it), and its last line (P.Body.Keep) takes the rest down to the
+-- footer's edge, so no blank band opens under the hero. The look page's
+-- looks load as it first shows.
 function render(from)
 	local list = pageList()
 	local at
@@ -3334,35 +2492,8 @@ function render(from)
 	end
 	F.PlaceScrim()
 
-	local last = at == #list
 	paintDots(at, #list, animate)
-	F.Step:SetText((L["Install  \194\183  Step %d of %d"]):format(at, #list))
-	F.Skip:SetShown(not last)
-	F.Next:SetShown(not last)
-	F.Finish:SetShown(last)
-	-- Start guide while there is a guide to start that is not the one open.
-	F.Start:SetShown(last and not F.Start.psOpen)
-	-- Back sits beside Next; on the last page it takes Skip install's place,
-	-- so Finish keeps the right.
-	F.Back:SetShown(at > 1)
-	F.Back:ClearAllPoints()
-	if last then
-		F.Back:SetPoint("LEFT", F.Foot, "LEFT", FOOT_PAD, 0)
-	else
-		F.Back:SetPoint("RIGHT", F.Next, "LEFT", -8, 0)
-	end
-	-- The step and its dots stay centred unless the buttons come within
-	-- 12px; then they centre in the room between them.
-	local leftW = last and (at > 1 and F.Back:GetWidth() or 0) or F.Skip:GetWidth()
-	local rightW = last and (F.Finish:GetWidth() + (F.Start:IsShown() and (8 + F.Start:GetWidth()) or 0))
-		or (F.Next:GetWidth() + (at > 1 and (8 + F.Back:GetWidth()) or 0))
-	local lo, hi = FOOT_PAD + leftW + 12, INNER - FOOT_PAD - rightW - 12
-	local dw, mid = max(F.Dots:GetWidth(), W.TextWidth(F.Step)), INNER / 2
-	if mid - dw / 2 < lo or mid + dw / 2 > hi then mid = (lo + hi) / 2 end
-	F.Step:ClearAllPoints()
-	F.Step:SetPoint("BOTTOM", F.Foot, "LEFT", mid, 2)
-	F.Dots:ClearAllPoints()
-	F.Dots:SetPoint("TOP", F.Foot, "LEFT", mid, -6)
+	paintFoot()
 	F.psAt, F.psCount = at, #list
 end
 
@@ -3407,10 +2538,9 @@ local function open(why, deferred)
 	F:Raise()
 end
 
--- Open Install at `page` (a page key: "welcome", "style", "questing",
--- "targeting", "groups", "route", "look", "finish"; or its number among the
--- pages shown), the first
--- by default, with every page. Opens even when already seen (About, the
+-- Open Install at `page` (a page key: "welcome", "targeting", "helpers",
+-- "look", "finish"; or its number among the pages shown), the first by
+-- default, with every page. Opens even when already seen (About, the
 -- settings window, /polestar install, the preview).
 function WEL.Show(page)
 	full = true
@@ -3486,16 +2616,6 @@ local function yieldToFight()
 	if F and F:IsShown() then stepAside() end
 end
 
--- The route line cards follow their setting, the route's colour and reduced motion.
-do
-	local LINE_SETTINGS = { ["nav.lineStyle"] = true, ["nav.dotColor"] = true, ["nav"] = true, ["ui.reduceMotion"] = true, ["ui"] = true, [""] = true }
-	ns.On("SETTING_CHANGED", function(path)
-		if not (F and F.Lines and LINE_SETTINGS[path or ""]) then return end
-		for _, c in ipairs(F.Lines) do paintLook(c) end
-		restyleRoute(F.RouteMap)
-	end)
-end
-
 -- The character's flag, set as the addon loads: due (0) for a new character,
 -- seen for one Polestar already knew, so only new characters get it unasked.
 ns.OnInit(function()
@@ -3525,20 +2645,18 @@ end)
 ns.On("ROUTE_CHOICE", yieldToRouteChoice)
 ns.On("SHOW_WELCOME", function(page) WEL.Show(page) end)
 
--- The quest switch stands for two settings; the widgets refresh it for the
--- one it is bound to (behavior.autoAccept), this for the other. A route
--- style set anywhere (the rows, Options) moves the rows' pick; the option
--- cards and the looks follow their settings however they change.
-ns.On("SETTING_CHANGED", function(path)
+-- The pick cards, the helpers' tiles with their play style line and count,
+-- the option cards and the looks follow their settings however they change.
+ns.On("SETTING_CHANGED", function()
 	if not F then return end
-	if path == "behavior.autoTurnin" and F.AutoQuest then F.AutoQuest:Refresh() end
-	if (path == "nav.routeStyle" or path == "nav" or path == "") and F.Styles then
-		for _, c in ipairs(F.Styles) do paintStyle(c) end
-		redrawRoute(F.RouteMap)
+	for _, pk in pairs(F.Picks) do
+		for _, c in ipairs(pk.cards) do paintPick(c) end
 	end
-	if (path == "behavior.groupQuests" or path == "behavior" or path == "") and F.GroupStage and F.GroupStage:IsShown() then
-		layGroupStage(F.GroupStage, F.GroupStage.psExtra or 0)
+	for _, t in ipairs(F.Tiles or {}) do
+		if t:IsShown() then paintTile(t) end
 	end
+	if F.HelpersPage then paintStyleLine(F.HelpersPage) end
+	if F:IsShown() and current == "helpers" then paintFoot() end
 	for _, g in ipairs(F.Groups) do
 		for _, c in ipairs(g.cards) do
 			if c:IsShown() then paintOption(c) end

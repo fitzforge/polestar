@@ -303,10 +303,12 @@ test('Install greets a new character on a profile that saw the beta notice, walk
 		local Wel = UI.Welcome
 		local first = PolestarWelcome ~= nil and PolestarWelcome:IsShown()
 		local pages = {}
+		-- A pick page turns once a card is picked (the first: the defaults), the others on Continue.
 		repeat
 			pages[#pages + 1] = select(4, Wel.Page())
-			local more = PolestarWelcome.Next:IsShown()
-			if more then PolestarWelcome.Next:Click() end
+			local pk = PolestarWelcome.Picks[(Wel.Page())]
+			local more = pk ~= nil or PolestarWelcome.Next:IsShown()
+			if pk then pk.cards[1]:Click(); stub.advance(0.5) elseif more then PolestarWelcome.Next:Click() end
 		until not more or #pages > 8
 		local next = PolestarWelcome.Next:IsShown()
 		PolestarWelcome.Browse:Click()
@@ -317,9 +319,8 @@ test('Install greets a new character on a profile that saw the beta notice, walk
 			seen = PolestarDB.welcomeSeen, char = PolestarCharDB.welcomeSeen, old = PolestarDB.betaNoticeSeen or false,
 			reopened = PolestarWelcome:IsShown(), title = select(4, Wel.Page()) })`, { saved });
 	assert.equal(out.first, true);
-	// Groups: group quests only while dungeons in the route are held back (Core/Init.lua's ns.dungeonRoute).
-	assert.deepEqual(out.pages, ['Hello, Testchar', 'How do you play?', 'Questing', 'Targeting', 'Groups', 'Your route', 'Your look', out.guide], 'the last page names the suggested guide');
-	assert.equal(out.next, false, 'the last page has Finish and the guide buttons, not Next');
+	assert.deepEqual(out.pages, ['Hello, Testchar', 'How should targeting work?', 'Let Polestar do the chores?', 'Your look', out.guide], 'the last page names the suggested guide');
+	assert.equal(out.next, false, 'the last page has the guide buttons, not Continue');
 	assert.equal(out.closed, true);
 	assert.equal(out.seen, 1);
 	assert.equal(out.char, 1);

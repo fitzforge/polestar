@@ -1,7 +1,7 @@
 'use strict';
 // Play styles (addon/Polestar/Core/Automation.lua): Guided (the defaults) and
 // Free mode (accepting, turning in and the NPCs' chat left to the player), as
-// Install's "How do you play?" page (UI/Welcome.lua) and the Questing page's
+// Install's "How you play" page (UI/Welcome.lua) and the Questing page's
 // Play style dropdown (Polestar_Options/QoL/Options.lua) pick them. Against
 // the real addon and the fakes of tests/lua/.
 
@@ -41,7 +41,7 @@ emit(r)`,
 	assert.equal(out.stored, 0, 'Guided stores nothing: a later default still reaches the player');
 });
 
-test('Install asks how you play after the welcome; Free mode writes its settings and the last page starts Free mode, not the guide', () => {
+test('Install opens on how you play; a Free mode pick writes its settings, turns the page and the last page starts Free mode, not the guide', () => {
 	const [out] = runAddon({
 		stubs: ['stub_world.lua'],
 		addons: ['Polestar'],
@@ -55,16 +55,23 @@ UI.Welcome.Show()
 stub.advance(0.5)
 local F = UI.Welcome.frame
 local r = { pages = {} }
-F.Next:Click()
 r.title = select(4, UI.Welcome.Page())
-for _, c in ipairs(F.PlayStyle.cards) do
-	if c:IsShown() then r.pages[#r.pages + 1] = c.Name:GetText() end
-	if c.psValue == "free" then c:GetScript("OnClick")(c, "LeftButton") end
+local pk = F.Picks.welcome
+for _, c in ipairs(pk.cards) do
+	if c:IsShown() then r.pages[#r.pages + 1] = c.Title:GetText() end
+end
+for _, c in ipairs(pk.cards) do
+	if c.psPick == "free" then c:Click() end
 end
 r.settings = snap()
+r.chosen = pk.cards[2].psSelected
+stub.advance(0.5)
+r.after = UI.Welcome.Page()
 -- On to the last page; a switch on the way back on does not undo the pick.
 Polestar.Set("behavior.autoAccept", true)
-while F.Next:IsShown() do F.Next:Click() end
+F.Rest:Click()
+stub.advance(0.5)
+r.last = UI.Welcome.Page()
 r.start, r.startShown = F.Start.Label:GetText(), F.Start:IsShown()
 F.Start:Click()
 r.closed, r.toggled, r.started = not F:IsShown(), toggled, started
@@ -74,8 +81,11 @@ stub.advance(0.5)
 r.again = F.Start.Label:GetText()
 emit(r)`,
 	}).emitted;
-	assert.equal(out.title, 'How do you play?');
+	assert.equal(out.title, 'Hello, Testchar');
 	assert.deepEqual(out.pages, ['Guided', 'Free mode']);
+	assert.equal(out.chosen, true, 'the pick shows chosen');
+	assert.equal(out.after, 'targeting', 'the pick turns to the next page');
+	assert.equal(out.last, 'finish');
 	assert.deepEqual(out.settings, all(false));
 	assert.equal(out.start, 'Start Free mode');
 	assert.equal(out.startShown, true);

@@ -1234,7 +1234,9 @@ end
 --   Y          spec.reset(w), else a setting row's right-click (its default)
 --   X          spec.x(w)
 --   LB / RB    spec.prevTab() / spec.nextTab()
--- Optional: spec.initial(rows) -> index; spec.key(key, w) -> true when it
+-- Optional: spec.initial(rows) -> index[, hold] (hold: nothing focused until
+-- the player presses; the first d-pad or A press lands on rows[index]
+-- without acting); spec.key(key, w) -> true when it
 -- handled the key; spec.actionLabel(w), spec.xLabel(w), spec.backLabel,
 -- spec.tabsLabel, spec.resetLabel(w) word the hint bar; spec.onFocus(w).
 ---------------------------------------------------------------------------
@@ -1605,12 +1607,18 @@ end
 
 -- Keeps the focus on a widget still there (a page change, a list redrawn).
 -- Until the player presses a button, the focus follows spec.initial (a
--- window fills its page after it shows).
+-- window fills its page after it shows); a held initial leaves nothing
+-- focused until then.
 local function validate(e)
 	local rows = rowsOf(e)
 	local still = e.focus and indexOf(rows, e.focus)
 	if still and (e.settled or not e.spec.initial) then return rows end
-	local at = not e.settled and e.spec.initial and e.spec.initial(rows)
+	local at, hold
+	if not e.settled and e.spec.initial then at, hold = e.spec.initial(rows) end
+	if at and hold then
+		if e.focus then focus(e, nil) end
+		return rows
+	end
 	if at then
 		if rows[at] ~= e.focus then focus(e, rows[at]) end
 		return rows
@@ -1706,6 +1714,17 @@ local function navKey(key, isRepeat)
 	local e = G.entry
 	if not e then return end
 	validate(e)
+	-- Held by spec.initial: the first d-pad or A press only lands the focus.
+	if not e.settled and not e.focus and e.spec.initial
+		and (key == "PADDUP" or key == "PADDDOWN" or key == "PADDLEFT" or key == "PADDRIGHT" or key == "PAD1") then
+		local rows = rowsOf(e)
+		local at, hold = e.spec.initial(rows)
+		if hold and rows[at] then
+			e.index, e.settled = at, true
+			focus(e, rows[at])
+			return
+		end
+	end
 	-- A button pressed: the focus is the player's now (LB / RB start a page afresh).
 	if key ~= "PADLSHOULDER" and key ~= "PADRSHOULDER" then e.settled = true end
 	local w = e.focus

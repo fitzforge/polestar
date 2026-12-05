@@ -153,7 +153,7 @@ fn a_fresh_install_gets_the_welcome_not_whats_new_even_after_the_welcome_closes(
 		r#"
 		stub.advance(4)
 		local during = { welcome = welcome(), shown = shown() }
-		PolestarWelcome.Skip:Click()
+		PolestarWelcome.Close:Click()
 		stub.advance(10)
 		emit({ during = during, after = shown(), flag = PolestarDB.whatsNewSeen })"#,
 		None,
@@ -185,7 +185,7 @@ fn a_new_character_on_an_updated_account_gets_the_welcome_first_and_whats_new_on
 		local during = { welcome = welcome(), shown = shown() }
 		stub.advance(10)
 		local still = shown()
-		PolestarWelcome.Skip:Click()
+		PolestarWelcome.Close:Click()
 		emit({ during = during, still = still, after = shown(), welcome = welcome() })"#,
 		Some(UPDATED.to_string()),
 		"",
