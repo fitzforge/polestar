@@ -227,10 +227,12 @@ test("a long tab shows no section index under its tabs, and no empty run past it
 	assert.ok(out.range + out.view <= out.bottom + 64, `no empty run past the last section (${out.range} + ${out.view} vs ${out.bottom})`);
 });
 
-// Closing the window after a Guide window or Look setting changed offers a
-// reload (recommended, skippable); a Guiding or Arrow setting doesn't, nor
-// does the window stepping aside for Move frames.
-test('closing after a Guide window or Look change offers a reload; Guiding and Arrow changes do not', () => {
+// Closing the window after a setting flagged `reload` changed offers a reload
+// (recommended, skippable); a Guiding or Arrow setting doesn't, nor does a
+// Guide window or Look setting that applies live (no flag), nor does the
+// window stepping aside for Move frames. No shipped setting is flagged yet,
+// so the test flags ui.width, a Guide window setting, as one that needs it.
+test('closing after a flagged setting changed offers a reload; live and other changes do not', () => {
 	const [out] = run(`
 		local G = O.Grouped
 		local W = Polestar.Widgets
@@ -249,13 +251,20 @@ test('closing after a Guide window or Look change offers a reload; Guiding and A
 		Polestar.UI.ShowOptions("guide")
 		Polestar.Set("ui.scale", 1.2)
 		O.frame:Hide(); G._offerReload()
+		local live = #asked
+		O.HomeControl("ui.width").reload = true
+		Polestar.UI.ShowOptions("guide")
+		Polestar.Set("ui.width", 400)
+		O.frame:Hide(); G._offerReload()
 		local look = #asked
 		O.frame:Hide(); G._offerReload()
+		O.HomeControl("ui.width").reload = nil
 		W.Modal = modal
-		emit({ guiding = guiding, arrow = arrow, look = look, again = #asked, first = asked[1] })`);
+		emit({ guiding = guiding, arrow = arrow, live = live, look = look, again = #asked, first = asked[1] })`);
 	assert.equal(out.guiding, 0, 'a Guiding setting asks nothing');
 	assert.equal(out.arrow, 0, 'an Arrow setting asks nothing');
-	assert.equal(out.look, 1, 'a Guide window or Look setting asks once');
+	assert.equal(out.live, 0, 'a Guide window or Look setting that applies live asks nothing');
+	assert.equal(out.look, 1, 'a setting flagged reload asks once');
 	assert.equal(out.again, 1, 'and not again with nothing new');
 	assert.deepEqual(out.first, { title: 'Reload to finish?', action: 'Reload UI', cancel: 'Not now' });
 });
