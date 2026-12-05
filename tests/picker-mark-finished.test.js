@@ -66,3 +66,41 @@ test('a guide in no tab is marked finished and back from its right-click', () =>
 	assert.deepEqual(out.openMenu, ['Mark as not finished', true], 'off for a guide open in a tab');
 	assert.equal(out.openRefused, false, 'not for a guide open in a tab');
 });
+
+// Swamp of Sorrows in game: the catch-up passed the guide whole this session
+// (Own.passedWhole: its quests left out as too low), so the list holds its
+// check until every quest is turned in. A hand mark is the player's call:
+// checked at once, and the button offers to take it back.
+const PASSED = `
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.Set("behavior.suggestFrom", "test")
+for _, id in ipairs({ "test/a", "test/b" }) do
+	Polestar.RegisterGuide({ id = id, pack = "test", title = id, minLevel = 1, maxLevel = 20,
+		steps = { { goals = { { t = "accept", quest = 7, title = "Kobold Camp Cleanup" } } } } })
+end
+stub.login()
+local E = Polestar.Engine
+E.SetGuide("test/a")
+local Own
+for i = 1, 200 do
+	local n, v = debug.getupvalue(E.GetGuideState, i)
+	if not n then break end
+	if n == "Own" then Own = v end
+end
+Own.passedWhole["test/b"] = true
+Polestar.UI.ShowPicker()
+local P = Polestar.UI.Picker
+P.SetView("browse"); P.SetCategory("All")
+P.Select("test/b"); P.Render()
+local mark
+for _, c in ipairs({ PolestarPicker.Main:GetChildren() }) do mark = mark or rawget(c, "Mark") end
+mark:GetScript("OnClick")(mark, "LeftButton")
+P.Select("test/b"); P.Render()
+emit({ state = E.GetGuideState("test/b"), label = P.detail.label, mark = P.detail.mark or false })`;
+
+test('a guide the catch-up passed whole is checked once marked finished by hand', () => {
+	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: PASSED }).emitted[0];
+	assert.equal(out.state, 'done');
+	assert.equal(out.label, 'Marked as finished');
+	assert.equal(out.mark, 'Mark as not finished');
+});

@@ -13162,14 +13162,15 @@ end
 -- save records it: guideDone, or a leveling guide's end in guideEnds, or open
 -- and finished; a guide the catch-up passed whole is done only once every
 -- quest the character can take in it is turned in, not for its quests left
--- out); doneSteps/totalSteps when the guide is open in a tab.
+-- out, unless the player marked it finished by hand: guideMarked);
+-- doneSteps/totalSteps when the guide is open in a tab.
 function Engine.GetGuideState(id)
 	local g = id and Guides.Get(id)
 	if not g then return nil end
 	if not player then refreshPlayer() end
 	local open = tabIndexOf(id)
 	local done, total
-	local finished = completedFired[id]
+	local finished, marked = completedFired[id], false
 	if open then
 		local was = loaded
 		use(tabs[open])
@@ -13181,8 +13182,9 @@ function Engine.GetGuideState(id)
 		local saved, ends = s.guideDone, s.guideEnds
 		finished = finished or (type(saved) == "table" and saved[id] == true)
 			or (type(ends) == "table" and ends[id] == true)
+		marked = s.guideMarked[id] == true
 	end
-	if finished and not (Own.passedWhole[id] and Own.allQuestsDone(g) == false) then return "done", done, total end
+	if finished and (marked or not (Own.passedWhole[id] and Own.allQuestsDone(g) == false)) then return "done", done, total end
 	local s = ns.CharState()
 	local started = type(s.flags.started) == "table" and s.flags.started[id]
 	if open or started or s.manual[id] or s.skipped[id] then return "started", done, total end
