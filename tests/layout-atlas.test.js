@@ -517,6 +517,53 @@ emit(out)`,
 
 // The layout's hooks, captured from a stand-in RegisterLayout, with the
 // window on screen: `h` the hooks, `parts` the window's parts.
+// "Other" (the next spot) hangs under the drop chance: the row grows by its button.
+test('under Atlas a row with a drop chance and an "Other" button holds the button', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar', own(SKIN_ATLAS, LAYOUT_ATLAS)],
+		script: `${GUIDE}
+local T, GF, E, Q = Polestar.Theme, Polestar.UI.GuideFrame, Polestar.Engine, Polestar.QuestDB
+Q.SetMeta({})
+Q.IsRunning = function() return true end
+local function npc(id) Q.AddChunk("npcs", id, id, string.char(10) .. id .. string.char(9) .. "'Mob " .. id .. ";1429;0;1;45.3;30.3;11" .. string.char(10)) end
+npc(901001); npc(901002)
+Q.AddChunk("items", 901000, 901000, string.char(10) .. "901000" .. string.char(9) .. "'Pelt;2;901001;5;901002;80;0" .. string.char(10))
+Polestar.Set("ui.shown", true)
+T.SetLayout("atlas")
+local hookValue = T.SkinHookValue
+T.SkinHookValue = function(name, ...)
+	if name == "guideTakes" then return false end
+	return hookValue(name, ...)
+end
+local view = E.GetStepView
+E.GetStepView = function(index, ...)
+	local v = view(index, ...)
+	if not v or v.index ~= E.GetStepIndex() then return v end
+	local copy = {}
+	for k, x in pairs(v) do copy[k] = x end
+	copy.goals = { { index = 1, t = "collect", item = 901000, status = "active", text = "Collect Pelt", progress = { cur = 3, max = 8 } } }
+	return copy
+end
+GF.Layout(); if GF.Render then GF.Render() end; stub.advance(1); GF.Layout(); stub.advance(1)
+for _, row in ipairs(T.GuideParts().rows or {}) do
+	if row:IsShown() and (row.Text:GetText() or ""):find("Pelt", 1, true) then
+		local width = row:GetWidth()
+		row.Alt:Hide()
+		local without = GF.MeasureRow(row, width)
+		row.Alt:Show()
+		local with = GF.MeasureRow(row, width)
+		emit({ without = without, with = with, alt = row.Alt:GetHeight(), under = row.psSkinCountUnder ~= nil })
+		return
+	end
+end
+emit(false)`,
+	}).emitted;
+	assert.ok(out, 'the collect row is drawn');
+	assert.equal(out.under, true, 'the drop chance stands under the count');
+	assert.ok(out.with > out.without, `the row grows where the button reaches past the count and the chance (${out.without} -> ${out.with}, button ${out.alt})`);
+});
+
 const HOOKS = `${GUIDE}
 local T = Polestar.Theme
 local spec

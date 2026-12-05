@@ -1366,8 +1366,12 @@ GF.Part(function(GF)
 			h = h + 3 + r.Sub:GetStringHeight()
 		end
 		-- The line under the skin's count stands beside the text's second line or the line under the text; the row
-		-- grows only where it reaches past both.
-		if scu then h = max(h, 4 + sc:GetStringHeight() + 1 + scu:GetStringHeight()) end
+		-- grows only where it reaches past both. "Other" hangs under it (Atlas), so the row holds it too.
+		if scu then
+			local under = 4 + sc:GetStringHeight() + 1 + scu:GetStringHeight()
+			if r.Alt:IsShown() then under = under + 1 + r.Alt:GetHeight() end
+			h = max(h, under)
+		end
 		return max(ROW_MIN, floor(h + 6 + ROW_PAD * 2 + 0.5))
 	end
 
