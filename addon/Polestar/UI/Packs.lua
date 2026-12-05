@@ -534,13 +534,54 @@ function P.Build(view)
 	none:SetText(L["No community addons installed."])
 	local suggestH = W.SectionHeader(view)
 	W.SetSection(suggestH, L["Suggestions"])
-	local source = W.Dropdown(view, L["Suggest guides from"], "behavior.suggestFrom", P.SourceChoices,
-		L["Where the guide for your level is suggested from. Polestar's guides fill in where a community addon has none for you."], nil,
-		{ get = function()
-			local G = registry()
-			return G and G.SuggestSource and G.SuggestSource() or "guides"
-		end })
-	view.Source = source
+	local suggestNote = W.Text(view, "note", "textDim")
+	suggestNote:SetWordWrap(true)
+	suggestNote:SetJustifyH("LEFT")
+	suggestNote:SetText(L["Where the guide for your level is suggested from. Polestar's guides fill in where a community addon has none for you."])
+	view.sourceRows = {}
+
+	local function selectedList()
+		local G = registry()
+		return G and G.SuggestSelected and G.SuggestSelected() or { "guides" }
+	end
+	local function isSelected(id)
+		for _, s in ipairs(selectedList()) do
+			if s == id then return true end
+		end
+		return false
+	end
+	local function canUncheck(id)
+		local sel = selectedList()
+		return not (#sel == 1 and sel[1] == id)
+	end
+	local function setSelected(id, on)
+		if on == nil then
+			ns.Set("behavior.suggestFrom", nil)
+			return
+		end
+		if not on and not canUncheck(id) then return end
+		local picked = {}
+		for _, s in ipairs(selectedList()) do picked[s] = true end
+		picked[id] = on and true or nil
+		local G = registry()
+		local next = {}
+		for _, s in ipairs(G and G.SuggestSources and G.SuggestSources() or { "guides" }) do
+			if picked[s] then next[#next + 1] = s end
+		end
+		if #next == 0 then next[1] = "guides" end
+		ns.Set("behavior.suggestFrom", (#next == 1 and next[1] == "guides") and nil or next)
+	end
+	local function sourceRow(i)
+		local row = view.sourceRows[i]
+		if row then return row end
+		row = W.Toggle(view, "", "behavior.suggestFrom", nil, nil, {
+			get = function() return row ~= nil and isSelected(row.psPackId) or false end,
+			set = function(on) if row then setSelected(row.psPackId, on) end end,
+		})
+		W.SetDisabledWhen(row, function() return row ~= nil and not canUncheck(row.psPackId) end)
+		view.sourceRows[i] = row
+		return row
+	end
 	local aboutH = W.SectionHeader(view)
 	W.SetSection(aboutH, L["About community guides"])
 	local about = W.Text(view, "note", "textDim")
@@ -601,10 +642,24 @@ function P.Build(view)
 		suggestH:SetPoint("TOPLEFT", view, "TOPLEFT", SH.pad, -y)
 		suggestH:SetWidth(width)
 		y = y + 44
-		source:ClearAllPoints()
-		source:SetPoint("TOPLEFT", view, "TOPLEFT", SH.pad, -y)
-		source:Refresh()
-		y = y + W.LayoutRow(source, width) + 16
+		suggestNote:SetWidth(width)
+		suggestNote:ClearAllPoints()
+		suggestNote:SetPoint("TOPLEFT", view, "TOPLEFT", SH.pad, -y)
+		y = y + suggestNote:GetStringHeight() + 8
+		local choices = P.SourceChoices()
+		for i, c in ipairs(choices) do
+			local row = sourceRow(i)
+			row.psPackId = c.value
+			row.psLabel, row.psTip = c.text, c.text
+			row.Label:SetText(c.text)
+			row:ClearAllPoints()
+			row:SetPoint("TOPLEFT", view, "TOPLEFT", SH.pad, -y)
+			row:Refresh()
+			row:Show()
+			y = y + W.LayoutRow(row, width)
+		end
+		for i = #choices + 1, #view.sourceRows do view.sourceRows[i]:Hide() end
+		y = y + 16
 
 		aboutH:ClearAllPoints()
 		aboutH:SetPoint("TOPLEFT", view, "TOPLEFT", SH.pad, -y)
