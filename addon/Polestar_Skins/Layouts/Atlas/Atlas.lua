@@ -932,7 +932,8 @@ local function foldButton(b)
 	return f
 end
 
--- A folded card: its heading and count, a chevron; a click opens it.
+-- A folded card: its heading and count, a chevron at its right edge; a
+-- click opens it.
 local function foldStrip(stack, key, text, count, info)
 	stack.folds = stack.folds or {}
 	local f = stack.folds[key]
@@ -958,9 +959,11 @@ local function foldStrip(stack, key, text, count, info)
 	capsLabel(f.Label)
 	f.Label:SetText(Core.upper(text or "") .. ((count and count > 0) and ("  \194\183  " .. count) or ""))
 	local y = cardHead(f, f.Label)
+	-- On the heading's line at the right edge, left of the card's × (shown on hover; 4 in, 18 wide).
 	f.Chevron:SetVertexColor(Theme.Color("textMuted"))
 	f.Chevron:ClearAllPoints()
-	f.Chevron:SetPoint("LEFT", f.Label, "LEFT", math.ceil(f.Label:GetStringWidth() or 0) + 6, 0)
+	local mid = math.floor(((f.Label:GetStringHeight() or 10) - 10) / 2 + 0.5)
+	f.Chevron:SetPoint("TOPRIGHT", f, "TOPRIGHT", -24, -(OPT_TOP + mid))
 	f:SetHeight(cardFoot(y))
 	return f
 end
