@@ -2660,8 +2660,9 @@ ns.On("SHOW_WELCOME", function(page) WEL.Show(page) end)
 
 -- The pick cards, the helpers' tiles with their play style line and count,
 -- the option cards and the looks follow their settings however they change.
+-- Hidden, nothing: the next showing renders every page from its settings.
 ns.On("SETTING_CHANGED", function()
-	if not F then return end
+	if not (F and F:IsShown()) then return end
 	for _, pk in pairs(F.Picks) do
 		for _, c in ipairs(pk.cards) do paintPick(c) end
 	end
@@ -2669,7 +2670,7 @@ ns.On("SETTING_CHANGED", function()
 		if t:IsShown() then paintTile(t) end
 	end
 	if F.HelpersPage then paintStyleLine(F.HelpersPage) end
-	if F:IsShown() and current == "helpers" then paintFoot() end
+	if current == "helpers" then paintFoot() end
 	for _, g in ipairs(F.Groups) do
 		for _, c in ipairs(g.cards) do
 			if c:IsShown() then paintOption(c) end
