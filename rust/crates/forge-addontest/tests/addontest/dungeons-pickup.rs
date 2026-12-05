@@ -1025,10 +1025,7 @@ emit(Polestar.CharState().dungeonPickup["{KEY}"])"#),
 		Opts::default(),
 	)
 	.remove(0);
-	let saved = format!(
-		"PolestarCharDB = {{ schema = 1, tabs = {{ {GID:?} }}, activeTab = 1, dungeonPickup = {{ [{KEY:?}] = {} }} }}",
-		lua_value(&first)
-	);
+	let saved = format!("PolestarCharDB = {{ schema = 1, tabs = {{ {GID:?} }}, activeTab = 1, dungeonPickup = {{ [{KEY:?}] = {} }} }}", lua_value(&first));
 	let [map, x, y] = BARRENS;
 	let cold = format!(
 		r#"{saved}
