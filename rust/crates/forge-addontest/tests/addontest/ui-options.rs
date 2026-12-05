@@ -273,6 +273,17 @@ fn integrations_lists_questie_only_when_it_is_installed_or_loaded_else_says_none
 		+ SHOW));
 	assert_eq!(installed["headers"], json!(["Questie"]));
 	assert_eq!(installed["toggle"], true);
+
+	// Turned off in the AddOns list for this character: the client still reads it as loadable, its enable
+	// state is none, and the page has no Questie card.
+	let off = run(&(r#"
+		table.insert(stub.addons, { name = "Questie", enabled = false })
+		function C_AddOns.DoesAddOnExist(name) return name == "Questie" end
+		"#
+	.to_string()
+		+ SHOW));
+	assert_eq!(off["empty"], true);
+	assert_eq!(off["toggle"], false);
 }
 
 // Players and macros still type the old page names (/polestar options navigation); each lands on the page and
