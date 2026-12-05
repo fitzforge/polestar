@@ -44,6 +44,12 @@ return {
 	probes = {
 		["behavior.autoAccept"] = function() return counted("AcceptQuest", function() w.questDetail(197, 7) end) end,
 		["behavior.autoTurnin"] = function() return counted("CompleteQuest", function() w.questProgress(197, 783, { completable = true }) end) end,
+		-- The play style (Core/Automation.lua) over the switches under it: Free mode leaves the accept and the
+		-- hand-in to the player, Guided puts them back.
+		["Questing:Play style"] = function()
+			return { counted("AcceptQuest", function() w.questDetail(197, 7) end),
+				counted("CompleteQuest", function() w.questProgress(197, 783, { completable = true }) end) }
+		end,
 		-- The guide window's objective rows: a secure click target over each.
 		["qol.guideNameTarget"] = function()
 			local n = 0
