@@ -377,7 +377,7 @@ fn tidy_list_never_offers_a_quest_used_by_a_later_step_5077() {
 		r#"
 Polestar.RegisterGuide({ id = "test/uses", pack = "test", title = "Uses Later", faction = "Alliance", minLevel = 30, maxLevel = 40, steps = {
 	{ title = "Now", goals = { { t = "goto", map = 1429, x = 70, y = 70 } } },
-	{ title = "Later work", goals = { { t = "kill", quest = 9001, count = 8 } } },
+	{ title = "Later work", goals = { { t = "kill", target = "Wolf", quest = 9001, count = 8 } } },
 } })
 Polestar.Engine.SetGuide("test/uses")
 stub.advance(0.6)
