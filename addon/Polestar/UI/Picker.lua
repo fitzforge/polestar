@@ -1893,13 +1893,13 @@ local function buildDetails()
 	d:SetWidth(DETAIL_W)
 	d:SetFrameLevel(win.Content:GetFrameLevel() + 6)
 	d:EnableMouse(true)
-	W.Fill(d, "panel")
+	W.Fill(d, "pane")
 	local rule = W.Divider(d, true)
 	rule:SetPoint("TOPLEFT", d, "TOPLEFT", 0, 0)
 	rule:SetPoint("BOTTOMLEFT", d, "BOTTOMLEFT", 0, 0)
 	local inner = DETAIL_W - DPAD * 2
 
-	d.Art = ZoneArt.Create(d, DETAIL_W, ART_H, "panel")
+	d.Art = ZoneArt.Create(d, DETAIL_W, ART_H, "pane")
 	d.Art.psZoom = 1.5 -- the wider band shows more of the zone
 	d.Art:SetPoint("TOPLEFT", d, "TOPLEFT", 0, 0)
 	ns.DragWindow(d.Art, win)
