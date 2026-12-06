@@ -9,8 +9,8 @@
 -- compiler writes it into a community addon's Guides.lua. A string is data,
 -- never code: the client's own decoders (C_EncodingUtil, as Polestar_Nav's
 -- walking maps use them) unpack it, the JSON is read here by hand, and the
--- guide is built field by field from a fixed set of keys (SCHEMA below, the
--- compiler's own key lists: a test holds them equal) before the registry's
+-- guide is built field by field from a fixed set of keys (the compiler's
+-- keys plus import-only options) before the registry's
 -- checks (Guides.Validate) see it. Nothing in a string is ever run.
 --
 -- Imported guides belong to the pack `imported` (Core/Guides.lua: reserved,
@@ -271,7 +271,7 @@ local GUIDE = rec({
 	collects = LN, reward = list(rec({ item = N, itemName = S, quality = N, choice = B, group = N, spell = N, spellName = S, text = S })),
 	why = S, zone = N, zoneName = S, next = S, nextChoices = LS, nextWhen = { map = list(WHEN) }, pitch = S, pros = LS, cons = LS, author = S, version = N, group = B,
 	names = { map = SM }, written = { map = S }, sections = list(rec({ skill = S, skillLine = N, from = N, to = N })),
-	fresh = rec({ from = S, share = N, xp = N, needs = LN }), steps = list(STEP),
+	fresh = rec({ from = S, share = N, xp = N, needs = LN }), steps = list(STEP), loop = B,
 })
 local PAYLOAD = rec({ format = N, license = S, guide = GUIDE, frames = { idmap = rec({ c = N, left = N, right = N, top = N, bottom = N }) } })
 
@@ -533,6 +533,30 @@ local function placed(c)
 	return type(c.x) == "number" and type(c.y) == "number" and c.x >= 0 and c.x <= 100 and c.y >= 0 and c.y <= 100
 end
 
+-- Looping routes are made of stops that can become open again at the end
+-- of every lap. The usual guide checks still validate the coordinates.
+local LOOP_GOAL = { t = true, text = true, note = true, map = true, x = true, y = true, z = true, f = true, r = true }
+local function loopRoute(g)
+	if g.next or g.nextChoices or g.nextWhen or g.fresh or g.sections or g.group or not g.steps or #g.steps < 2 then return false end
+	for _, step in ipairs(g.steps) do
+		if step.only or step.when or step.along or step.skipto or step.via or step.keep or step.section then return false end
+		local stop
+		for _, goal in ipairs(step.goals or {}) do
+			if goal.t == "goto" then
+				if stop or not (goal.map and goal.x and goal.y) then return false end
+				stop = true
+			elseif goal.t ~= "note" then
+				return false
+			end
+			for key in pairs(goal) do
+				if not LOOP_GOAL[key] then return false end
+			end
+		end
+		if not stop then return false end
+	end
+	return true
+end
+
 -- Can entry be imported? -> nil, or why not. Every reason a pasted string
 -- and a stored guide are refused for, after the shape (build).
 local function check(entry)
@@ -558,6 +582,9 @@ local function check(entry)
 	local where, count, cap = crowded(g)
 	if where then
 		return (L["Its guide has %d entries in %s; an import string holds %d there at most."]):format(count, escape(where), cap)
+	end
+	if g.loop and not loopRoute(g) then
+		return L["A looping import needs at least two plain waypoint steps, with one fixed waypoint per step and no onward guide."]
 	end
 	local ahead = { g.next }
 	for _, t in ipairs(g.nextChoices or {}) do ahead[#ahead + 1] = t end

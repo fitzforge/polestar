@@ -438,11 +438,14 @@ local function chainNeeds(g, level)
 	return set
 end
 
+function Own.looping(g)
+	return g.pack == "imported" and g.loop == true
+end
+
 -- Whether every step of guide g is to be done, grey quests and quests behind
--- the player's progress included: any guide but a leveling one (an item, a
--- mount, a reputation, a profession, a class quest).
+-- the player's progress included: a looping guide or any non-leveling guide.
 function Own.everyStep(g)
-	return g ~= nil and not (g.category == nil or g.category == "Leveling")
+	return g ~= nil and (Own.looping(g) or (g.category ~= nil and g.category ~= "Leveling"))
 end
 
 -- behavior.skipGrey: an accept for a quest already grey for the character
@@ -3083,7 +3086,7 @@ end
 function Own.withFeeders(id, again)
 	if (Own.feedTried[id] and not again) or not logReady or not ns.IsLoggedIn() then return end
 	local g = Guides.Get(id)
-	if not g or not (g.category == nil or g.category == "Leveling") then return end
+	if not g or Own.everyStep(g) then return end
 	g = g.base or g
 	Own.feedTried[id] = true
 	if not player then refreshPlayer() end
@@ -6297,6 +6300,7 @@ end
 -- travel checks ask the steps after it again: Own.travelOnto), as
 -- Own.doneMemo keeps each goal's.
 local function stepDoneLive(s)
+	if Own.looping(guide) then return Own.goalsDone(s) end
 	-- The route passes over an along step (Own.alongListed), a via step (a
 	-- leveling step of places only: a hint on the way to the step after it,
 	-- Own.viasOf), a hearth-only one (Own.hearthOnly: the arrow's route
@@ -7062,7 +7066,7 @@ end
 -- the travel route (Own.flightJudged), and an accept waiting for a level
 -- holds a dungeon guide or a dungeon run (Own.holdsBefore).
 local function computeCurrent()
-	if placing then place() end
+	if placing and not Own.looping(guide) then place() end
 	local steps = guide.steps
 	local sk = skippedFor(guide.id)
 	for s = 1, #steps do
@@ -9999,15 +10003,48 @@ function Own.updated(g)
 	return own ~= shapeOf(g.base or g)
 end
 
+function Own.clearLapProgress(s, id)
+	for _, field in ipairs({ "manual", "skipped", "skipStored", "pins", "guideDone", "guideEnds", "guideEndsOld" }) do
+		local saved = s[field]
+		if type(saved) == "table" then saved[id] = nil end
+	end
+end
+
+-- Imports are account-wide, while each character saves their own progress.
+-- Remember the change of mode as each character first uses the new guide.
+function Own.updateLoopMode(g, s)
+	local modes = type(s.loopingGuides) == "table" and s.loopingGuides or nil
+	if not Own.looping(g) then
+		if modes then modes[g.id] = nil end
+		return false
+	end
+	if modes and modes[g.id] then return false end
+	if not modes then
+		modes = {}
+		s.loopingGuides = modes
+	end
+	local id = g.id
+	modes[id] = true
+	Own.clearLapProgress(s, id)
+	for _, field in ipairs({ "when", "whenPassed", "added", "gone", "behind", "passedBefore", "opened" }) do
+		local saved = s[field]
+		if type(saved) == "table" then saved[id] = nil end
+	end
+	Own.goneGen = Own.goneGen + 1
+	completedFired[id] = nil
+	return true
+end
+
 local function checkShape(g)
 	local s = ns.CharState()
+	local startsLooping = Own.updateLoopMode(g, s)
 	if type(s.shapes) ~= "table" then s.shapes = {} end
 	if type(s.stepKeys) ~= "table" then s.stepKeys = {} end
 	if type(s.shapeVersions) ~= "table" then s.shapeVersions = {} end
 	if type(s.ownShapes) ~= "table" then s.ownShapes = {} end
 	local h = shapeOf(g)
 	local stored = s.shapes[g.id]
-	if stored ~= nil and stored ~= h then
+	if not startsLooping and stored ~= nil and stored ~= h then
 		local old = s.stepKeys[g.id]
 		-- Saved before step keys existed: nothing to match them by, all dropped.
 		local map = type(old) == "table" and Own.matchSteps(old, Own.stepKeys(g)) or {}
@@ -11130,9 +11167,33 @@ function Own.arriveStep(s, c, px, py)
 	return hit
 end
 
+-- The first stop can be where the last lap ended. After that first stop,
+-- wait for movement before accepting another arrival at the same position.
+Own.lapStart = setmetatable({}, { __mode = "k" })
+
+function Own.restartLap()
+	Own.clearLapProgress(ns.CharState(), guide.id)
+	for _, step in ipairs(guide.steps) do
+		for _, goal in ipairs(step.goals) do
+			arrived[goal], Own.outside[goal] = nil, nil
+		end
+	end
+	local c, x, y = Compat().GetPlayerWorldPosition()
+	Own.lapStart[guide] = c and { c, x, y } or nil
+	pin, pinDone, aim, lastSig, passedUpTo = nil, nil, nil, nil, 0
+end
+
 -- Loaded tab: the current step's arrivals; true if any.
 function Own.arriveLoaded(c, px, py)
 	if not (guide and current) then return false end
+	local start = Own.lapStart[guide]
+	if start then
+		if c ~= start[1] or px ~= start[2] or py ~= start[3] then
+			Own.lapStart[guide] = nil
+		elseif current ~= 1 then
+			return false
+		end
+	end
 	return Own.arriveStep(current, c, px, py)
 end
 
@@ -12710,6 +12771,10 @@ local function evaluateLoaded(active)
 		stored = passed > passedUpTo and latchPassed(passedUpTo + 1, passed)
 		passedUpTo = passed
 	end
+	if not computed and Own.looping(guide) then
+		Own.restartLap()
+		computed = computeCurrent()
+	end
 	if computed then
 		sawIncomplete = true
 		Own.startWaits(computed)
@@ -13308,7 +13373,7 @@ function Engine.GetGuideState(id)
 		finished = finished or (type(saved) == "table" and saved[id] == true)
 			or (type(ends) == "table" and ends[id] == true)
 	end
-	if finished and not (Own.passedWhole[id] and Own.allQuestsDone(g) == false) then return "done", done, total end
+	if finished and not Own.looping(g) and not (Own.passedWhole[id] and Own.allQuestsDone(g) == false) then return "done", done, total end
 	local s = ns.CharState()
 	local started = type(s.flags.started) == "table" and s.flags.started[id]
 	if open or started or s.manual[id] or s.skipped[id] then return "started", done, total end
@@ -21051,6 +21116,11 @@ end
 -- yet, nothing is kept.
 function Engine.ResetProgress()
 	if not guide then return end
+	if Own.looping(guide) then
+		Own.restartLap()
+		evaluate()
+		return
+	end
 	refreshPlayer()
 	local state = ns.CharState()
 	local id = guide.id

@@ -1064,8 +1064,18 @@ wrap it). The payload is JSON:
 |---|---|---|
 | `format` | yes | the guide data's format (above): 10 when the guide has a `taxi` when predicate, an `auction` goal or a `gather` collect, 5 when it uses `money`/`task`/`enter`/`cast`/`abandon`/`destroy` goals or a `money` when predicate, 4 when a step has `when`, `along` or `label` or a `level` goal has `frac`, else 3; Polestar refuses a format it does not read |
 | `license` | yes | the licence of the guide, from the pack's `pack.json` |
-| `guide` | yes | one guide exactly as `RegisterGuide(def)` takes it, without `pack`: the keys above, numbers rounded as `Guides.lua` writes them, `preTitles` with the quest ids as the object's keys |
+| `guide` | yes | one guide as `RegisterGuide(def)` takes it, without `pack` and with the optional import field `loop` described below. Numbers are rounded as `Guides.lua` writes them, and `preTitles` has quest IDs as its keys. |
 | `frames` | no | `RegisterMapFrames`'s `era` table for the maps its goals use, by uiMapID. Polestar takes a frame only for a map the guide's goals or their smart targets stand on, and only where no one (Polestar, a community addon, an earlier import) has registered one |
+
+An imported guide can set `guide.loop` to `true` to repeat an ordered route.
+It must have at least two steps. Each step has one required, fixed-coordinate
+`goto` and may have notes. Use plain waypoint steps without conditions, jumps,
+alternate targets, or onward guide links. Each stop counts when the player
+arrives within its radius, checks it off, or skips it. After the last open
+stop, Polestar clears the lap's marks and points to the first stop again.
+When an update enables looping, each character starts a fresh lap the first
+time they use the updated guide. Omit `loop` or set it to `false` for ordinary
+completion.
 
 Polestar reads it as data only. The client's own decoders
 (`C_EncodingUtil.DecodeBase64` and `DecompressString`, the ones the walking

@@ -194,7 +194,11 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- After "No group? Skip it": the quests kept in the log, until closed.
 		if ns.dungeonRoute and notices.dungeonKept then return "dungeonKept", notices.dungeonKept end
 		local k = notices.stepSkip
-		if k and g ~= nil and g.id == k.guideId and (not view or view.index ~= k.step) then return "stepSkip", k end
+		if k and g ~= nil and g.id == k.guideId and (not view or view.index ~= k.step) then
+			if g.pack ~= "imported" or g.loop ~= true then return "stepSkip", k end
+			local skipped = ns.CharState().skipped[g.id]
+			if skipped and skipped[k.step] then return "stepSkip", k end
+		end
 		local s = notices.skipped
 		if s and g ~= nil and g.id == s.guideId and E.GetStepIndex() == s.to then return "skipped", s end
 		-- At the live step's group quest answered "do": "No group? Skip it" (closed: for that quest, this session).
