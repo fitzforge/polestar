@@ -2,7 +2,8 @@
 // Quests done at one place are one stop in Free mode (#5078; Polestar_FreeMode/Order.lua Order.Stops, Free.lua): Fitz
 // at Roguefeather Den with Test of Endurance (Grenka Bloodscreech) and Stop the Screeching (the den's Windcallers and
 // Roguefeathers) had them as two steps, the arrow going from one to the other as kills counted. Now one step with each
-// quest's objectives under its name; once a quest is finished its hand-in is a stop of its own.
+// quest's objectives under its name, the step named by the place; once a quest is finished its hand-in is a stop of
+// its own.
 // The Codex is tests/fixtures/codex/free-mode.json plus the den, scaled down into Hale's Reach (map 9001): Grenka and
 // the harpies around 20,70, Dorn Plainstalker (Test of Endurance's hand-in) at 70,30, Jandia (Stop the Screeching's)
 // at 45,55.
@@ -34,7 +35,7 @@ const maps = Object.entries(codex.frames)
 	.map(([id, f]) => `w.addMap(${id}, { name = ${JSON.stringify(codex.zones[id].name)}, c = ${f.c}, left = ${f.left}, right = ${f.right}, top = ${f.top}, bottom = ${f.bottom} })`)
 	.join('\n');
 
-function run(script) {
+function run(script, explored = true) {
 	return runAddon({
 		stubs: ['stub_world.lua'],
 		before: `${pack.stubLua}
@@ -42,7 +43,8 @@ local w = stub.world
 ${maps}
 w.level, w.race, w.raceName, w.faction = 20, "Human", "Human", "Alliance"
 w.class, w.className = "WARRIOR", "Warrior"
-w.moveTo(9001, 22, 72)`,
+w.moveTo(9001, 22, 72)
+${explored ? 'w.addArea(9001, 15, 65, 25, 75, 4100); w.areas[4100] = "Roguefeather Den"; w.explore(4100)' : ''}`,
 		addons: [{ name: 'Polestar', files: ['Core/Core.xml', 'Theme/Theme.xml', 'Lookup/Lookup.xml'] }],
 		login: true,
 		script: `local E, F, w = Polestar.Engine, Polestar.Free, stub.world
@@ -59,16 +61,17 @@ local function titles()
 end
 local function goals(i)
 	local out = {}
-	for _, g in ipairs(E.GetGuide().steps[i].goals) do out[#out + 1] = g.t .. (g.quest and (" " .. g.quest) or "") .. (g.t == "note" and (" " .. g.text) or "") end
+	for _, g in ipairs(E.GetGuide().steps[i].goals) do out[#out + 1] = g.t .. (g.quest and (" " .. g.quest) or "") .. (g.heading and (" " .. g.text) or "") end
 	return out
 end
 ${script}`,
 	}).emitted;
 }
 
-test('two quests at one den are one stop, each quest\'s objectives under its name (#5078)', () => {
-	const [o] = run(`emit({ titles = titles(), goals = goals(1), live = E.GetStepView(E.GetStepIndex()).title })`);
-	assert.equal(o.titles[0], 'Test of Endurance \u00b7 Stop the Screeching', o.titles.join(' | '));
+test('two quests at one den are one stop, named by the den, each quest\'s objectives under its name (#5078)', () => {
+	const [o] = run(`emit({ titles = titles(), goals = goals(1), live = E.GetStepView(E.GetStepIndex()).title, quests = E.GetStepView(1).quests })`);
+	assert.equal(o.titles[0], 'Roguefeather Den', o.titles.join(' | '));
+	assert.equal(o.quests, 2, '"2 quests" under the title');
 	assert.deepEqual(o.goals, ['note Test of Endurance', 'kill 7301', 'note Stop the Screeching', 'kill 7302', 'kill 7302']);
 	assert.equal(o.live, o.titles[0]);
 	assert.ok(o.titles.includes('Lurkers in the Marsh'), 'the marsh, far off, is its own stop');
@@ -83,8 +86,13 @@ emit({ titles = titles() })
 w.progress(7301, 1, 1)
 stub.advance(1)
 emit({ titles = titles(), goals = goals(1) })`);
-	assert.equal(kills.titles[0], 'Test of Endurance \u00b7 Stop the Screeching');
-	assert.ok(!done.titles.includes('Test of Endurance \u00b7 Stop the Screeching'), done.titles.join(' | '));
+	assert.equal(kills.titles[0], 'Roguefeather Den');
+	assert.ok(!done.titles.includes('Roguefeather Den'), done.titles.join(' | '));
 	assert.ok(done.titles.includes('Stop the Screeching'));
 	assert.ok(done.titles.includes('Test of Endurance'), 'its hand-in at Dorn, a stop of its own');
+});
+
+test('a stop where no area is explored is named by its zone', () => {
+	const [o] = run(`emit({ titles = titles() })`, false);
+	assert.equal(o.titles[0], "Hale's Reach", o.titles.join(' | '));
 });

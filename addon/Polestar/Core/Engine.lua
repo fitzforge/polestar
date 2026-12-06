@@ -8046,6 +8046,10 @@ local function goalView(s, g, goal, stepStatus, group)
 		-- A line the window paints in the accent (a pick-up guide's "Comes
 		-- back at level N", Dungeons/Pickup.lua).
 		accent = goal.accent == true or nil,
+		-- A note that heads the goals after it (Free mode's stop of several
+		-- quests: each quest's name above its objectives), painted as a quest's
+		-- name, no glyph.
+		heading = goal.heading == true or nil,
 		map = map, x = x, y = y, f = f, z = z,
 		quest = goal.quest, oi = goal.oi, npc = npc, npcName = npcName, item = goal.item,
 		-- A learn goal's recipe makes this item: the profession window shows its icon and tooltip (UI/GuideFrame.lua, GF.RecipeArt).
@@ -15963,7 +15967,8 @@ function Own.stepView(i)
 	-- `image`: the step's picture ({ file, w, h, texture }, Guides.lua);
 	-- `why`: why the step holds nothing for this character now, one line
 	-- (Own.stepWhy); `chosen`: why a planner put the step here (Free mode's
-	-- first quest, step.chosen), one line; `section`: the skill-range
+	-- first quest, step.chosen), one line; `quests`: how many quests it is
+	-- for (step.quests); `section`: the skill-range
 	-- heading it is under (Engine.GetSection). The live travel step's title reads the way the
 	-- planner chose (Own.travelWay, #3922); a live step that carries the way
 	-- to its work reads "<title> · <zone>", with that way as its `travel`
@@ -15987,6 +15992,9 @@ function Own.stepView(i)
 		along = step.along, label = step.label,
 		why = (passed and not held) and passed or Own.stepWhy(step, goals),
 		chosen = type(step.chosen) == "string" and step.chosen or nil,
+		-- How many quests a planner's step is for (Free mode's stop of several
+		-- quests), said on the line under its title.
+		quests = type(step.quests) == "number" and step.quests or nil,
 		section = Engine.GetSection(i),
 	}
 end

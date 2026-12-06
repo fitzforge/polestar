@@ -9235,9 +9235,12 @@ Polestar.FreeOrder.Sort(rows, rule, pin, last, dist) ; .Why(rows, rule, pin) ; .
   events cost one flag test (`TABS_CHANGED` keeps it).
 - **Stops** (#5078, `Order.Stops`, `Order.STOP`). Quests still open on the
   same mobs, or whose open objectives lie within 120 yd of one another both
-  ways, in one tier, are one stop: one step titled with their titles ("Test of
-  Endurance · Stop the Screeching"), under a note line with each quest's name
-  its objectives still to do there, and no hand-ins (a quest finished changes
+  ways, in one tier, are one stop: one step named by its place (the area the
+  character has explored there, `Compat.ExploredAreaName`: "Roguefeather
+  Den"; else its zone), "2 quests" on the line under it (the step's
+  `quests`, the view's), each quest's name a `heading` note (painted as a
+  quest's name, no glyph) over its objectives still to do there, and no
+  hand-ins (a quest finished changes
   the plan, and its hand-in is a stop of its own). The stop takes its first
   quest's place in the order; the arrow never flips between its quests as
   kills count. A finished quest, or a group's quest waiting for a group, is

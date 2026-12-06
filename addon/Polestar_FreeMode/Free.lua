@@ -698,22 +698,31 @@ local function stepQuests(step)
 	return out
 end
 
--- One step for a stop of several quests (#5078): their titles, and under a
--- line with each quest's name its objectives still to do there (the hand-ins
--- wait: each quest becomes a stop of its own once it is ready, the plan
--- changing with it). A stop of one quest is that quest's own step.
+-- One step for a stop of several quests (#5078): named by its place (the
+-- explored area there: "Roguefeather Den", else its zone), how many quests
+-- on the line under it; each quest's name heads its objectives still to do
+-- there (the hand-ins wait: each quest becomes a stop of its own once it is
+-- ready, the plan changing with it). A stop of one quest is that quest's own
+-- step.
 local function stopStep(stop)
 	if #stop == 1 then return stop[1].step end
-	local titles, goals, notes = {}, {}, {}
+	local goals, notes = {}, {}
 	for _, r in ipairs(stop) do
-		titles[#titles + 1] = r.title
-		goals[#goals + 1] = { t = "note", text = r.title }
+		goals[#goals + 1] = { t = "note", text = r.title, heading = true }
 		for _, g in ipairs(r.step.goals) do
 			if g.t ~= "turnin" and g.t ~= "complete" then goals[#goals + 1] = g end
 		end
 		if r.step.note then notes[#notes + 1] = r.step.note end
 	end
-	return { title = concat(titles, " \194\183 "), goals = goals, note = #notes > 0 and concat(notes, " ") or nil, chosen = stop[1].step.chosen }
+	local K, p = ns.Compat, stop[1].place
+	local x, y = p and p.x, p and p.y
+	if p and p.f == "e" and K.MapToWorld and K.WorldToMap then
+		-- The client's map is live coordinates; the place's frame may be Era's.
+		local c, wx, wy = K.MapToWorld(p.map, p.x, p.y, "e")
+		if c then x, y = K.WorldToMap(c, wx, wy, p.map) end
+	end
+	local title = p and (x and K.ExploredAreaName(p.map, x, y) or K.MapName(p.map)) or stop[1].title
+	return { title = title, quests = #stop, goals = goals, note = #notes > 0 and concat(notes, " ") or nil, chosen = stop[1].step.chosen }
 end
 
 -- The quests whose step the player skipped in Free mode's list (Engine.Skip),
