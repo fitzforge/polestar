@@ -102,6 +102,12 @@ test('filled locale guide texts keep the English tokens and line breaks', () => 
 				if (text.includes('	')) {
 					violations.push(`${shown}: tab character in value in "${key.slice(0, 60)}"`);
 				}
+				// A value under a third of a long key's length is a truncation or
+				// a value pasted from another entry, not a translation. Chinese
+				// locales legitimately compress far beyond that, so they are out.
+				if (locale !== 'zhCN' && locale !== 'zhTW' && key.length >= 80 && text.length < key.length / 3) {
+					violations.push(`${shown}: value is under a third of the key's length in "${key.slice(0, 60)}"`);
+				}
 				if (text === key) {
 					const words = key.replace(/\{[a-z]+:\d+\}/g, '').match(/[A-Za-z]+/g) || [];
 					const content = words.filter((w) => /^[a-z]/.test(w) && !FUNCTION_WORDS.has(w.toLowerCase()));
