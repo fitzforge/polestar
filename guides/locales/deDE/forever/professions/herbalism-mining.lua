@@ -10,7 +10,7 @@ return {
 	-- {skill:182} Herbalism
 	["Learn {skill:182}"] = "{skill:182} erlernen",
 	-- {zone:2521} Zephras Isle
-	["No level needed; a {zone:2521} book teaches it too."] = "",
+	["No level needed; a {zone:2521} book teaches it too."] = "Keine Stufe nötig; auch ein Buch in {zone:2521} lehrt es.",
 
 	-- Step 2: Learn Mining
 	-- {skill:186} Mining
@@ -19,11 +19,11 @@ return {
 	-- Step 3: Buy a Mining Pick
 	-- {item:2901} Mining Pick
 	["Buy a {item:2901}"] = "Kaufe eine {item:2901}",
-	["A tool: it stays in your bags, and every vein needs it."] = "",
+	["A tool: it stays in your bags, and every vein needs it."] = "Ein Werkzeug: Es bleibt in deinen Taschen, und jede Ader braucht es.",
 
 	-- Step 4: Turn on Find Minerals · Professions tab (K by default)
 	-- {spell:2580} Find Minerals
-	["Turn on {spell:2580} · Professions tab (K by default)"] = "",
+	["Turn on {spell:2580} · Professions tab (K by default)"] = "Schalte {spell:2580} an · Berufe-Reiter (Standard: K)",
 	["One kind at a time; the map marks both."] = "",
 
 	-- Step 5: Gather Peacebloom and Silverleaf and mine Copper until 15
@@ -40,7 +40,7 @@ return {
 	-- Step 7: Train Journeyman Herbalism
 	-- {skill:182} Herbalism
 	["Train Journeyman {skill:182}"] = "Ausbildung zum Gesellen: {skill:182}",
-	["Needs skill 50; starting-area trainers stop at 75."] = "",
+	["Needs skill 50; starting-area trainers stop at 75."] = "Fertigkeit 50 nötig; Trainer in Startgebieten hören bei 75 auf.",
 
 	-- Step 8: Train Journeyman Mining
 	-- {skill:186} Mining
@@ -102,7 +102,7 @@ return {
 	-- Step 19: Train Artisan Herbalism
 	-- {skill:182} Herbalism
 	["Train Artisan {skill:182}"] = "Ausbildung zum Fachmann: {skill:182}",
-	["Needs skill 200; no points past 225 without it."] = "",
+	["Needs skill 200; no points past 225 without it."] = "Fertigkeit 200 nötig; ohne sie keine Punkte über 225.",
 
 	-- Step 20: Train Artisan Mining
 	-- {skill:186} Mining
